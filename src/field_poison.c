@@ -11,6 +11,8 @@
 #include "task.h"
 #include "text.h"
 #include "constants/species.h"
+#include "constants/battle.h"
+#include "constants/field_poison.h"
 
 static bool32 IsMonValidSpecies(struct Pokemon *pokemon)
 {
@@ -40,7 +42,7 @@ static bool32 AllMonsFainted(void)
 static void FaintFromFieldPoison(u8 partyIdx)
 {
     struct Pokemon *pokemon = &gPlayerParty[partyIdx];
-    u32 status = 0;
+    u32 status = STATUS1_NONE;
 
     AdjustFriendship(pokemon, FRIENDSHIP_EVENT_FAINT_FIELD_PSN);
     SetMonData(pokemon, MON_DATA_STATUS, &status);
@@ -91,9 +93,9 @@ static void Task_TryFieldPoisonWhiteOut(u8 taskId)
         break;
     case 2:  // done checking all mons
         if (AllMonsFainted())
-            gSpecialVar_Result = 1;
+            gSpecialVar_Result = FLDPSN_WHITEOUT;
         else
-            gSpecialVar_Result = 0;
+            gSpecialVar_Result = FLDPSN_NO_WHITEOUT;
         ScriptContext_Enable();
         DestroyTask(taskId);
         break;
@@ -142,11 +144,11 @@ s32 DoPoisonFieldEffect(void)
     }
     if (numFainted != 0)
     {
-        return 2;
+        return FLDPSN_FNT;
     }
     if (numPoisoned != 0)
     {
-        return 1;
+        return FLDPSN_PSN;
     }
-    return 0;
+    return FLDPSN_NONE;
 }

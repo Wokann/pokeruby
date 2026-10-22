@@ -1,6 +1,7 @@
 #include "constants/global.h"
 #include "constants/decorations.h"
 #include "constants/field_effects.h"
+#include "constants/field_poison.h"
 #include "constants/flags.h"
 #include "constants/game_stat.h"
 #include "constants/items.h"
