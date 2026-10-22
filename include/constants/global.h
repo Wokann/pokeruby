@@ -46,6 +46,7 @@
 #define GIFT_RIBBONS_COUNT   11
 #define MAIL_WORDS_COUNT     9
 #define SECRET_BASES_COUNT  20
+#define SAVED_TRENDS_COUNT 5
 #define POKE_NEWS_COUNT     16
 #define PC_ITEMS_COUNT      50
 #define BAG_ITEMS_COUNT     20

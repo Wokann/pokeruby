@@ -1,6 +1,7 @@
 #if DEBUG
 #include "global.h"
 #include "constants/rgb.h"
+#include "constants/easy_chat.h"
 #include "load_save.h"
 #include "constants/species.h"
 #include "constants/opponents.h"
@@ -72,18 +73,18 @@ const struct {
     const u8 * text;
     u32 round1Points;
 } gUnknown_Debug_083C4EC0[] = {
-    {gUnknown_Debug_083C4E54, 0x0},
-    {gUnknown_Debug_083C4E5C, 0x1},
-    {gUnknown_Debug_083C4E6B, 0xD},
-    {gUnknown_Debug_083C4E77, 0x3},
-    {gUnknown_Debug_083C4E85, 0x4},
+    {gUnknown_Debug_083C4E54, EASY_CHAT_TYPE_PROFILE},
+    {gUnknown_Debug_083C4E5C, EASY_CHAT_TYPE_BATTLE_START},
+    {gUnknown_Debug_083C4E6B, EASY_CHAT_TYPE_GOOD_SAYING},
+    {gUnknown_Debug_083C4E77, EASY_CHAT_TYPE_BATTLE_LOST},
+    {gUnknown_Debug_083C4E85, EASY_CHAT_TYPE_MAIL},
     {gUnknown_Debug_083C4E8A, 0x5},
-    {gUnknown_Debug_083C4E9A, 0x6},
-    {gUnknown_Debug_083C4EA6, 0x7},
-    {gUnknown_Debug_083C4EB0, 0xC}
+    {gUnknown_Debug_083C4E9A, EASY_CHAT_TYPE_BARD_SONG},
+    {gUnknown_Debug_083C4EA6, EASY_CHAT_TYPE_FAN_CLUB},
+    {gUnknown_Debug_083C4EB0, EASY_CHAT_TYPE_BATTLE_TOWER_INTERVIEW}
 };
 
-const u16 gUnknown_Debug_083C4F08[] = {0x45b, 0x430, 0x20f};
+const u16 gUnknown_Debug_083C4F08[] = {EC_WORD_FLAME_BODY, EC_WORD_INNER_FOCUS, EC_WORD_GET};
 
 const u8 gUnknown_Debug_083C4F0E[] = _("BARD");
 const u8 gUnknown_Debug_083C4F13[] = _("HIPSTER");
@@ -142,8 +143,8 @@ const struct {
     const struct MenuAction *menuActions;
     u8 nitems;
 } gUnknown_Debug_83C5068[] = {
-    {gUnknown_Debug_083C5010, 9},
-    {gUnknown_Debug_083C5058, 2}
+    {gUnknown_Debug_083C5010, ARRAY_COUNT(gUnknown_Debug_083C5010)},
+    {gUnknown_Debug_083C5058, ARRAY_COUNT(gUnknown_Debug_083C5058)}
 };
 
 const u8 gUnknown_Debug_083C5078[] = _("CHANP");
@@ -209,7 +210,7 @@ bool8 TayaDebugMenu_Trend(void)
     Menu_DrawStdWindowFrame(0, 0, 30, 11);
     pair = gSaveBlock1.dewfordTrends;
 
-    for (i = 0; i < 5; i++)
+    for (i = 0; i < SAVED_TRENDS_COUNT; i++)
     {
         u8 * r4;
 
@@ -247,11 +248,11 @@ bool8 TayaDebugMenu_TrendR(void)
     u16 i;
     u16 j;
 
-    for (i = 0; i < 5; i++)
+    for (i = 0; i < SAVED_TRENDS_COUNT; i++)
     {
-        for (j = 0; j < 2; j++)
+        for (j = 0; j < (int)ARRAY_COUNT(gSaveBlock1.dewfordTrends[i].words); j++)
         {
-            gSaveBlock1.dewfordTrends[i].words[j] = GetRandomEasyChatWordFromGroup(Random() % 22);
+            gSaveBlock1.dewfordTrends[i].words[j] = GetRandomEasyChatWordFromGroup(Random() % EC_NUM_GROUPS);
         }
     }
     Menu_EraseScreen();
@@ -276,24 +277,24 @@ bool8 debug_sub_809089C(void)
 
     switch (input)
     {
-        case -1:
+        case MENU_B_PRESSED:
             CloseMenu();
             return TRUE;
-        case -2:
+        case MENU_NOTHING_CHOSEN:
             return FALSE;
         default:
             gSpecialVar_0x8004 = gUnknown_Debug_083C4EC0[input].round1Points;
             switch (gSpecialVar_0x8004)
             {
                 case 5:
-                case 7:
+                case EASY_CHAT_TYPE_FAN_CLUB:
                 case 8:
-                case 11:
-                case 12:
+                case EASY_CHAT_TYPE_CONTEST_INTERVIEW:
+                case EASY_CHAT_TYPE_BATTLE_TOWER_INTERVIEW:
                     gSpecialVar_0x8005 = 0;
                     gSpecialVar_0x8006 = 0;
                 default:
-                    FadeScreen(1, 0);
+                    FadeScreen(FADE_TO_BLACK, 0);
                     gMenuCallback = debug_sub_8090880;
                     break;
             }
@@ -316,7 +317,7 @@ bool8 debug_sub_8090984(void)
 
     switch (input)
     {
-        case -1:
+        case MENU_B_PRESSED:
             CloseMenu();
             return TRUE;
         default:
@@ -327,7 +328,7 @@ bool8 debug_sub_8090984(void)
                 return TRUE;
             }
             break;
-        case -2:
+        case MENU_NOTHING_CHOSEN:
             return FALSE;
     }
 
@@ -339,7 +340,7 @@ bool8 debug_sub_8090984(void)
     {
         u16 i;
 
-        for (i = 0; i < 3; i++)
+        for (i = 0; i < (int)ARRAY_COUNT(gUnknown_Debug_083C4F08); i++)
         {
             union OldMan *mauvilleMan = &gSaveBlock1.oldMan;
             mauvilleMan->bard.songLyrics[i] = gUnknown_Debug_083C4F08[i];
@@ -351,7 +352,7 @@ bool8 debug_sub_8090984(void)
     {
         u16 i;
 
-        for (i = 0; i < 33; i++)
+        for (i = 0; i < NUM_TRENDY_SAYINGS; i++)
         {
             UnlockTrendySaying(i);
         }
@@ -425,7 +426,7 @@ bool8 TayaDebugMenu_TownFlags(void)
 
 bool8 TayaDebugMenu_AwardARibbon(void)
 {
-    BlendPalettes(0xFFFFFFFF, 16, RGB(0, 0, 0));
+    BlendPalettes(PALETTES_ALL, 16, RGB_BLACK);
     SetMainCallback2(debug_sub_80915BC);
     CloseMenu();
     return TRUE;
@@ -436,7 +437,7 @@ void debug_sub_8090C44(void)
     ConvertIntToDecimalStringN(eTayaLuckyNumber.charbuf, eTayaLuckyNumber.curLuckyId, STR_CONV_MODE_LEADING_ZEROS, 5);
     Menu_PrintText(eTayaLuckyNumber.charbuf, 1, 1);
     StringFill(eTayaLuckyNumber.charbuf, CHAR_SPACE, 5);
-    eTayaLuckyNumber.charbuf[eTayaLuckyNumber.digit] = 0x79;
+    eTayaLuckyNumber.charbuf[eTayaLuckyNumber.digit] = CHAR_UP_ARROW;
     Menu_PrintText(eTayaLuckyNumber.charbuf, 1, 3);
 }
 
@@ -465,8 +466,8 @@ bool8 debug_sub_8090C88(void)
             for (r4 = 0; r4 < eTayaLuckyNumber.digit; r4++)
                 eTayaLuckyNumber.digitDeltaMagnitude /= 10;
             eTayaLuckyNumber.tempLuckyId += eTayaLuckyNumber.digitDeltaMagnitude;
-            if (eTayaLuckyNumber.tempLuckyId > 0xFFFF)
-                eTayaLuckyNumber.tempLuckyId = 0xFFFF;
+            if (eTayaLuckyNumber.tempLuckyId > USHRT_MAX)
+                eTayaLuckyNumber.tempLuckyId = USHRT_MAX;
             if (eTayaLuckyNumber.curLuckyId != eTayaLuckyNumber.tempLuckyId)
             {
                 eTayaLuckyNumber.curLuckyId = eTayaLuckyNumber.tempLuckyId;
@@ -551,17 +552,17 @@ bool8 TayaDebugMenu_PokenavD(void)
     
     Menu_DisplayDialogueFrame();
     
-    for (i = 0; i < 14; i++)
+    for (i = 0; i < TOTAL_BOXES_COUNT; i++)
     {
         StringCopy(gSharedMem, gUnknown_Debug_083C4F94);
         gSharedMem[i + 1] = EOS;
         Menu_PrintText(gSharedMem, 2, 15);
-        for (j = 0; j < 30; j++)
+        for (j = 0; j < IN_BOX_COUNT; j++)
         {
             struct BoxPokemon *boxPokemon;
             u32 otId = Random() + 1;
-            u16 level = (Random() % 100) + 1;
-            u16 species = (Random() % 386) + 1;
+            u16 level = (Random() % MAX_LEVEL) + MIN_LEVEL;
+            u16 species = (Random() % NATIONAL_DEX_COUNT) + 1;
             if (species >= SPECIES_OLD_UNOWN_B)
             {
                 species += SPECIES_TREECKO - SPECIES_OLD_UNOWN_B;
@@ -569,24 +570,24 @@ bool8 TayaDebugMenu_PokenavD(void)
                     species = SPECIES_BULBASAUR;
             }
             boxPokemon = gPokemonStorage.boxes[i] + j;
-            CreateBoxMon(boxPokemon, species, level, 32, FALSE, 0, TRUE, otId);
+            CreateBoxMon(boxPokemon, species, level, USE_RANDOM_IVS, FALSE, 0, OT_ID_PRESET, otId);
 
-            otId = Random() & 0xff;
+            otId = Random() & MAX_CONDITION;
             SetBoxMonData(boxPokemon, MON_DATA_COOL, &otId);
 
-            otId = Random() & 0xff;
+            otId = Random() & MAX_CONDITION;
             SetBoxMonData(boxPokemon, MON_DATA_BEAUTY, &otId);
 
-            otId = Random() & 0xff;
+            otId = Random() & MAX_CONDITION;
             SetBoxMonData(boxPokemon, MON_DATA_CUTE, &otId);
 
-            otId = Random() & 0xff;
+            otId = Random() & MAX_CONDITION;
             SetBoxMonData(boxPokemon, MON_DATA_SMART, &otId);
 
-            otId = Random() & 0xff;
+            otId = Random() & MAX_CONDITION;
             SetBoxMonData(boxPokemon, MON_DATA_TOUGH, &otId);
 
-            otId = Random() & 0xff;
+            otId = Random() & MAX_SHEEN;
             SetBoxMonData(boxPokemon, MON_DATA_SHEEN, &otId);
 
             otId = (Random() & 3) + 1;
@@ -657,19 +658,19 @@ bool8 TayaDebugMenu_8091190(void)
         default:
             gMenuCallback = gUnknown_Debug_83C5068[sTayaTopMenuPage].menuActions[input].func;
             return FALSE;
-        case -2:
+        case MENU_NOTHING_CHOSEN:
             r4 = sTayaTopMenuPage;
             if (JOY_NEW(DPAD_LEFT))
             {
                 sTayaTopMenuPage--;
                 if (sTayaTopMenuPage < 0)
-                    sTayaTopMenuPage = 1;
+                    sTayaTopMenuPage = ((int)ARRAY_COUNT(gUnknown_Debug_83C5068) - 1);
             }
 
             if (JOY_NEW(DPAD_RIGHT))
             {
                 sTayaTopMenuPage++;
-                if ((u8)sTayaTopMenuPage > 1)
+                if ((u8)sTayaTopMenuPage > ((int)ARRAY_COUNT(gUnknown_Debug_83C5068) - 1))
                     sTayaTopMenuPage = 0;
             }
             if (r4 != sTayaTopMenuPage)
@@ -680,7 +681,7 @@ bool8 TayaDebugMenu_8091190(void)
                 InitMenu(0, 1, 1, gUnknown_Debug_83C5068[sTayaTopMenuPage].nitems, 0, 10);
             }
             return FALSE;
-        case -1:
+        case MENU_B_PRESSED:
             CloseMenu();
             return TRUE;
     }
@@ -691,8 +692,8 @@ bool8 InitTayaDebugWindow(void)
     sTayaTopMenuPage = 0;
     Menu_EraseScreen();
     Menu_DrawStdWindowFrame(0, 0, 11, 19);
-    Menu_PrintItems(1, 1, 9, gUnknown_Debug_83C5068[0].menuActions);
-    InitMenu(0, 1, 1, 9, 0, 10);
+    Menu_PrintItems(1, 1, ARRAY_COUNT(gUnknown_Debug_083C5010), gUnknown_Debug_83C5068[0].menuActions);
+    InitMenu(0, 1, 1, ARRAY_COUNT(gUnknown_Debug_083C5010), 0, 10);
     gMenuCallback = TayaDebugMenu_8091190;
     return FALSE;
 }
@@ -709,7 +710,7 @@ bool8 debug_sub_80912D8(void)
 
 bool8 debug_sub_8091300(void)
 {
-    FadeScreen(1, 0);
+    FadeScreen(FADE_TO_BLACK, 0);
     gMenuCallback = debug_sub_80912D8;
     return FALSE;
 }
@@ -729,31 +730,31 @@ void debug_sub_8091334(void)
     switch (eTayaMonData.state)
     {
         case 0:
-            eTayaMonData.redraw = 0;
+            eTayaMonData.redraw = FALSE;
             if (JOY_NEW(DPAD_UP))
             {
                 if (eTayaMonData.y != 0)
                 {
                     eTayaMonData.y--;
-                    eTayaMonData.redraw = 1;
+                    eTayaMonData.redraw = TRUE;
                 }
             }
             if (JOY_NEW(DPAD_DOWN))
             {
-                if (eTayaMonData.x != 2)
+                if (eTayaMonData.x != ((int)ARRAY_COUNT(eTayaMonData.data[0]) - 1))
                 {
-                    if (eTayaMonData.y < 5)
+                    if (eTayaMonData.y < ((int)ARRAY_COUNT(eTayaMonData.data) - 1))
                     {
                         eTayaMonData.y++;
-                        eTayaMonData.redraw = 1;
+                        eTayaMonData.redraw = TRUE;
                     }
                 }
                 else
                 {
-                    if (eTayaMonData.y < 4)
+                    if (eTayaMonData.y < ((int)ARRAY_COUNT(eTayaMonData.data) - 2))
                     {
                         eTayaMonData.y++;
-                        eTayaMonData.redraw = 1;
+                        eTayaMonData.redraw = TRUE;
                     }
                 }
             }
@@ -762,25 +763,25 @@ void debug_sub_8091334(void)
                 if (eTayaMonData.x != 0)
                 {
                     eTayaMonData.x--;
-                    eTayaMonData.redraw = 1;
+                    eTayaMonData.redraw = TRUE;
                 }
             }
             if (JOY_NEW(DPAD_RIGHT))
             {
-                if (eTayaMonData.y != 5)
+                if (eTayaMonData.y != ((int)ARRAY_COUNT(eTayaMonData.data) - 1))
                 {
-                    if (eTayaMonData.x < 2)
+                    if (eTayaMonData.x < ((int)ARRAY_COUNT(eTayaMonData.data[0]) - 1))
                     {
                         eTayaMonData.x++;
-                        eTayaMonData.redraw = 1;
+                        eTayaMonData.redraw = TRUE;
                     }
                 }
                 else
                 {
-                    if (eTayaMonData.x < 1)
+                    if (eTayaMonData.x < ((int)ARRAY_COUNT(eTayaMonData.data[0]) - 2))
                     {
                         eTayaMonData.x++;
-                        eTayaMonData.redraw = 1;
+                        eTayaMonData.redraw = TRUE;
                     }
                 }
             }
@@ -799,18 +800,18 @@ void debug_sub_8091334(void)
             }
             else if (JOY_NEW(B_BUTTON))
             {
-                BlendPalettes(0xFFFFFFFF, 16, RGB(0, 0, 0));
+                BlendPalettes(PALETTES_ALL, 16, RGB_BLACK);
                 SetMainCallback2(CB2_ReturnToFieldFadeFromBlack);
             }
             break;
         case 1:
-            eTayaMonData.redraw = 0;
+            eTayaMonData.redraw = FALSE;
             if (JOY_NEW(DPAD_UP))
             {
                 if (eTayaMonData.data[eTayaMonData.y][eTayaMonData.x] < eTayaMonData.maxVal)
                 {
                     eTayaMonData.data[eTayaMonData.y][eTayaMonData.x]++;
-                    eTayaMonData.redraw = 1;
+                    eTayaMonData.redraw = TRUE;
                 }
             }
             if (JOY_NEW(DPAD_DOWN))
@@ -818,7 +819,7 @@ void debug_sub_8091334(void)
                 if (eTayaMonData.data[eTayaMonData.y][eTayaMonData.x] != 0)
                 {
                     eTayaMonData.data[eTayaMonData.y][eTayaMonData.x]--;
-                    eTayaMonData.redraw = 1;
+                    eTayaMonData.redraw = TRUE;
                 }
             }
             if (eTayaMonData.redraw)
@@ -850,9 +851,9 @@ void debug_sub_80915BC(void)
     u8 j;
     REG_BG0HOFS = 0;
     REG_BG0VOFS = 0;
-    for (i = 0; i < 6; i++)
+    for (i = 0; i < (int)ARRAY_COUNT(eTayaMonData.data); i++)
     {
-        for (j = 0; j < 3; j++)
+        for (j = 0; j < (int)ARRAY_COUNT(eTayaMonData.data[0]); j++)
         {
             u16 param = gUnknown_Debug_083C50EC[i][j].param;
             if (param)
@@ -882,13 +883,13 @@ void debug_sub_80916AC(void)
     u8 i;
     u8 j;
 
-    for (i = 0; i < 6; i++)
+    for (i = 0; i < (int)ARRAY_COUNT(eTayaMonData.data); i++)
     {
         u8 * buffer = eTayaMonData.charbuf;
-        for (j = 0; j < 3 && !(i == 5 && j == 2); j++)
+        for (j = 0; j < (int)ARRAY_COUNT(eTayaMonData.data[0]) && !(i == ((int)ARRAY_COUNT(eTayaMonData.data) - 1) && j == ((int)ARRAY_COUNT(eTayaMonData.data[0]) - 1)); j++)
         {
             if (eTayaMonData.x == j && eTayaMonData.y == i)
-                *buffer++ = 0xEF;
+                *buffer++ = CHAR_BLACK_TRIANGLE;
             else
             {
                 *buffer++ = CHAR_SPACE;
