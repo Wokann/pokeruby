@@ -1,6 +1,8 @@
 #ifndef GUARD_TRAINER_CARD_H
 #define GUARD_TRAINER_CARD_H
 
+#define TRAINER_CARD_PROFILE_LENGTH 4
+
 struct TrainerCard {
     /*0x00*/ u8 gender;
     /*0x01*/ u8 stars;
@@ -24,8 +26,8 @@ struct TrainerCard {
     /*0x20*/ u16 pokemonTrades;
     /*0x22*/ u16 var_22;
     /*0x24*/ u32 money;
-    /*0x28*/ u16 easyChatProfile[4];
-    /*0x30*/ u8 playerName[8];
+    /*0x28*/ u16 easyChatProfile[TRAINER_CARD_PROFILE_LENGTH];
+    /*0x30*/ u8 playerName[PLAYER_NAME_LENGTH + 1];
 };
 
 void ShowPlayerTrainerCard(void (*callback)(void));
