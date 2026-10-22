@@ -7,6 +7,10 @@
 #include "constants/species.h"
 #include "string_util.h"
 #include "text.h"
+#include "constants/party_menu.h"
+#include "constants/pokemon_size_record.h"
+
+#define DEFAULT_MAX_SIZE 0x8100
 
 const u16 Unknown_083D17EC[] = INCBIN_U16("graphics/unknown/unknown_3D17EC.gbapal");
 
@@ -61,7 +65,7 @@ static u8 TranslateBigMonSizeTableIndex(u16 a)
 {
     u8 i;
 
-    for (i = 1; i < 15; i++)
+    for (i = 1; i < (int)ARRAY_COUNT(sBigMonSizeTable) - 1; i++)
     {
         if (a < sBigMonSizeTable[i].unk4)
             return i - 1;
@@ -99,16 +103,16 @@ static void FormatMonSizeRecord(u8 *string, u32 size)
     size = (f64)(size * 10) / (CM_PER_INCH * 10);
 #endif
 
-    string = ConvertIntToDecimalStringN(string, size / 10, 0, 8);
+    string = ConvertIntToDecimalStringN(string, size / 10, STR_CONV_MODE_LEFT_ALIGN, 8);
     string = StringAppend(string, decimalPoint);
-    ConvertIntToDecimalStringN(string, size % 10, 0, 1);
+    ConvertIntToDecimalStringN(string, size % 10, STR_CONV_MODE_LEFT_ALIGN, 1);
 }
 
 static u8 CompareMonSize(u16 species, u16 *sizeRecord)
 {
-    if (gSpecialVar_Result == 0xFF)
+    if (gSpecialVar_Result == PARTY_NOTHING_CHOSEN)
     {
-        return 0;
+        return COMPARE_SIZE_NONE;
     }
     else
     {
@@ -117,7 +121,7 @@ static u8 CompareMonSize(u16 species, u16 *sizeRecord)
         // UB: Too few arguments for function 'GetMonData'
         if (GetMonData(pkmn, MON_DATA_IS_EGG) == TRUE || GetMonData(pkmn, MON_DATA_SPECIES) != species)
         {
-            return 1;
+            return COMPARE_SIZE_INCORRECT_SPECIES;
         }
         else
         {
@@ -131,12 +135,12 @@ static u8 CompareMonSize(u16 species, u16 *sizeRecord)
             FormatMonSizeRecord(gStringVar2, newSize);
             if (newSize <= oldSize)
             {
-                return 2;
+                return COMPARE_SIZE_SMALLER;
             }
             else
             {
                 *sizeRecord = sizeParams;
-                return 3;
+                return COMPARE_SIZE_LARGER;
             }
         }
     }
@@ -149,7 +153,7 @@ static void GetMonSizeRecordInfo(u16 species, u16 *sizeRecord)
 
     FormatMonSizeRecord(gStringVar3, size);
     StringCopy(gStringVar1, gSpeciesNames[species]);
-    if (*sizeRecord == 0x8100)
+    if (*sizeRecord == DEFAULT_MAX_SIZE)
         StringCopy(gStringVar2, gText_Marco);
     else
         StringCopy(gStringVar2, gSaveBlock2.playerName);
@@ -157,7 +161,7 @@ static void GetMonSizeRecordInfo(u16 species, u16 *sizeRecord)
 
 void InitShroomishSizeRecord(void)
 {
-    VarSet(VAR_SHROOMISH_SIZE_RECORD, 0x8100);
+    VarSet(VAR_SHROOMISH_SIZE_RECORD, DEFAULT_MAX_SIZE);
 }
 
 void GetShroomishSizeRecordInfo(void)
@@ -176,7 +180,7 @@ void CompareShroomishSize(void)
 
 void InitBarboachSizeRecord(void)
 {
-    VarSet(VAR_BARBOACH_SIZE_RECORD, 0x8100);
+    VarSet(VAR_BARBOACH_SIZE_RECORD, DEFAULT_MAX_SIZE);
 }
 
 void GetBarboachSizeRecordInfo(void)
@@ -197,7 +201,7 @@ void GiveGiftRibbonToParty(u8 index, u8 ribbonId)
 {
     s32 i;
     bool32 gotRibbon = FALSE;
-    u8 data = 1;
+    u8 data = TRUE;
     u8 array[] = {
         MON_DATA_MARINE_RIBBON,
         MON_DATA_LAND_RIBBON,
@@ -208,14 +212,14 @@ void GiveGiftRibbonToParty(u8 index, u8 ribbonId)
         MON_DATA_WORLD_RIBBON,
     };
 
-    if (index < 11 && ribbonId < 65)
+    if (index < GIFT_RIBBONS_COUNT && ribbonId < MAX_GIFT_RIBBON + 1)
     {
         gSaveBlock1.giftRibbons[index] = ribbonId;
-        for (i = 0; i < 6; i++)
+        for (i = 0; i < PARTY_SIZE; i++)
         {
             struct Pokemon *mon = &gPlayerParty[i];
 
-            if (GetMonData(mon, MON_DATA_SPECIES) != 0 && GetMonData(mon, MON_DATA_SANITY_IS_EGG) == 0)
+            if (GetMonData(mon, MON_DATA_SPECIES) != SPECIES_NONE && GetMonData(mon, MON_DATA_SANITY_IS_EGG) == FALSE)
             {
                 SetMonData(mon, array[index], &data);
                 gotRibbon = TRUE;

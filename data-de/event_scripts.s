@@ -18,6 +18,7 @@
 #include "constants/battle_setup.h"
 #include "constants/map_scripts.h"
 #include "constants/pokemon.h"
+#include "constants/pokemon_size_record.h"
 #include "constants/berry.h"
 #include "constants/script_menu.h"
 #include "constants/field_weather.h"

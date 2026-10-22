@@ -12,11 +12,11 @@ SootopolisCity_MonSizeRecordHouse_EventScript_ShroomishBrother:: @ 815B401
 	compare VAR_RESULT, 255
 	goto_if_eq SootopolisCity_MonSizeRecordHouse_EventScript_CancelShowShroomish
 	special CompareShroomishSize
-	compare VAR_RESULT, 1
+	compare VAR_RESULT, COMPARE_SIZE_INCORRECT_SPECIES
 	goto_if_eq SootopolisCity_MonSizeRecordHouse_EventScript_NotShroomish
-	compare VAR_RESULT, 2
+	compare VAR_RESULT, COMPARE_SIZE_SMALLER
 	goto_if_eq SootopolisCity_MonSizeRecordHouse_EventScript_SmallShroomish
-	compare VAR_RESULT, 3
+	compare VAR_RESULT, COMPARE_SIZE_LARGER
 	goto_if_eq SootopolisCity_MonSizeRecordHouse_EventScript_BigShroomish
 	release
 	end
@@ -61,11 +61,11 @@ SootopolisCity_MonSizeRecordHouse_EventScript_BarboachBrother:: @ 815B492
 	compare VAR_RESULT, 255
 	goto_if_eq SootopolisCity_MonSizeRecordHouse_EventScript_CancelShowBarboach
 	special CompareBarboachSize
-	compare VAR_RESULT, 1
+	compare VAR_RESULT, COMPARE_SIZE_INCORRECT_SPECIES
 	goto_if_eq SootopolisCity_MonSizeRecordHouse_EventScript_NotBarboach
-	compare VAR_RESULT, 2
+	compare VAR_RESULT, COMPARE_SIZE_SMALLER
 	goto_if_eq SootopolisCity_MonSizeRecordHouse_EventScript_SmallBarboach
-	compare VAR_RESULT, 3
+	compare VAR_RESULT, COMPARE_SIZE_LARGER
 	goto_if_eq SootopolisCity_MonSizeRecordHouse_EventScript_BigBarboach
 	release
 	end
