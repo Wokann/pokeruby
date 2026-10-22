@@ -192,7 +192,7 @@ bool8 IsMoveHm(u16 move);
 extern MainCallback gPostMenuFieldCallback;
 extern u8 gSelectedMonPartyId;
 extern u8 gSelectedOrderFromParty[3];
-extern u8 gBattlePartyCurrentOrder[3];
+extern u8 gBattlePartyCurrentOrder[PARTY_SIZE / 2];
 
 void HandleBattlePartyMenu(u8 taskId);
 bool8 SetUpBattlePartyMenu(void);
