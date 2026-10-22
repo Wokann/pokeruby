@@ -112,6 +112,8 @@
 // gTileset_Fallarbor
 #define METATILE_Fallarbor_AshField     0x218
 #define METATILE_Fallarbor_AshGrass     0x20A
+#define METATILE_Fallarbor_BrownCaveIndent           0x208
+#define METATILE_Fallarbor_BrownCaveOpen             0x210
 #define METATILE_Fallarbor_Door_DarkRoof   0x2F7
 #define METATILE_Fallarbor_Door_LightRoof  0x2A5
 #define METATILE_Fallarbor_NormalGrass  0x212
@@ -128,10 +130,14 @@
 #define METATILE_Fortree_SecretBase_LongGrass_TopLeft      0x279
 #define METATILE_Fortree_SecretBase_LongGrass_TopMid       0x27A
 #define METATILE_Fortree_SecretBase_LongGrass_TopRight     0x27B
+#define METATILE_Fortree_SecretBase_Shrub                  0x271
+#define METATILE_Fortree_SecretBase_ShrubOpen              0x278
 #define METATILE_Fortree_WoodBridge1_Top               0x297
 #define METATILE_Fortree_WoodBridge1_Bottom               0x29F
 
 // gTileset_General
+#define METATILE_General_BlueCaveIndent        0x1B0
+#define METATILE_General_BlueCaveOpen          0x1B1
 #define METATILE_General_CalmWater            0x170
 #define METATILE_General_CaveEntrance_Bottom  0x0A7
 #define METATILE_General_CaveEntrance_Top     0x09F
@@ -149,6 +155,8 @@
 #define METATILE_General_MuddySlope_Frame1    0x0E9
 #define METATILE_General_MuddySlope_Frame2    0x0EA
 #define METATILE_General_MuddySlope_Frame3    0x0EB
+#define METATILE_General_RedCaveIndent         0x1A0
+#define METATILE_General_RedCaveOpen           0x1A1
 #define METATILE_General_ReflectiveWater      0x0A1
 #define METATILE_General_RockWall_GrassBase   0x079
 #define METATILE_General_RockWall_RockBase    0x07C
@@ -157,6 +165,10 @@
 #define METATILE_General_RoughDeepWater       0x14F
 #define METATILE_General_RoughWater           0x14E
 #define METATILE_General_SandPit_Center       0x121
+#define METATILE_General_SecretBase_TreeLeft   0x026
+#define METATILE_General_SecretBase_TreeRight  0x027
+#define METATILE_General_SecretBase_VineLeft   0x036
+#define METATILE_General_SecretBase_VineRight  0x037
 #define METATILE_General_Shore_BottomLeft     0x1BD
 #define METATILE_General_Shore_BottomMid      0x1BE
 #define METATILE_General_Shore_BottomRight    0x1BF
@@ -164,6 +176,8 @@
 #define METATILE_General_TallGrass_TreeLeft   0x1C6
 #define METATILE_General_TallGrass_TreeRight  0x1C7
 #define METATILE_General_TallGrass_TreeUp     0x025
+#define METATILE_General_YellowCaveIndent      0x1A8
+#define METATILE_General_YellowCaveOpen        0x1A9
 
 // gTileset_GenericBuilding
 #define METATILE_GenericBuilding_Doorway_ClosedBottom    0x295
@@ -328,6 +342,11 @@
 // gTileset_Rustboro
 #define METATILE_Rustboro_Door_Gray  0x21F
 #define METATILE_Rustboro_Door_Tan   0x22F
+
+// gTileset_SecretBase
+#define METATILE_SecretBase_Ground                      0x20A
+#define METATILE_SecretBase_PC                          0x220
+#define METATILE_SecretBase_RegisterPC                  0x221
 
 // gTileset_Shop
 #define METATILE_Shop_Door_Elevator   0x285
