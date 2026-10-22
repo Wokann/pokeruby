@@ -45,14 +45,14 @@ const u8 gSandPillar2_Gfx[] = INCBIN_U8("graphics/field_effects/pics/sand_pillar
 static const struct OamData sOam_SecretPower =
 {
     .y = 0,
-    .affineMode = 0,
-    .objMode = 0,
+    .affineMode = ST_OAM_AFFINE_OFF,
+    .objMode = ST_OAM_OBJ_NORMAL,
     .mosaic = 0,
-    .bpp = 0,
-    .shape = 0,
+    .bpp = ST_OAM_4BPP,
+    .shape = SPRITE_SHAPE(16x16),
     .x = 0,
     .matrixNum = 0,
-    .size = 1,
+    .size = SPRITE_SIZE(16x16),
     .tileNum = 0,
     .priority = 2,
     .paletteNum = 0,
@@ -139,36 +139,36 @@ static const union AnimCmd *const sAnimTable_SecretPowerShrub[] =
 
 static const struct SpriteFrameImage sPicTable_SecretPowerCave[] =
 {
-    {gSpriteImage_83D198C, 0x80},
-    {gSpriteImage_83D1A0C, 0x80},
-    {gSpriteImage_83D1A8C, 0x80},
-    {gSpriteImage_83D1B0C, 0x80},
-    {gSpriteImage_83D1B8C, 0x80},
+    obj_frame_tiles(gSpriteImage_83D198C),
+    obj_frame_tiles(gSpriteImage_83D1A0C),
+    obj_frame_tiles(gSpriteImage_83D1A8C),
+    obj_frame_tiles(gSpriteImage_83D1B0C),
+    obj_frame_tiles(gSpriteImage_83D1B8C),
 };
 
 static const struct SpriteFrameImage sPicTable_SecretPowerTree[] =
 {
-    {gSpriteImage_83D1ECC, 0x80},
-    {gSpriteImage_83D1F4C, 0x80},
-    {gSpriteImage_83D1FCC, 0x80},
-    {gSpriteImage_83D204C, 0x80},
-    {gSpriteImage_83D20CC, 0x80},
+    obj_frame_tiles(gSpriteImage_83D1ECC),
+    obj_frame_tiles(gSpriteImage_83D1F4C),
+    obj_frame_tiles(gSpriteImage_83D1FCC),
+    obj_frame_tiles(gSpriteImage_83D204C),
+    obj_frame_tiles(gSpriteImage_83D20CC),
 };
 
 static const struct SpriteFrameImage sPicTable_SecretPowerShrub[] =
 {
-    {gSpriteImage_83D1C4C, 0x80},
-    {gSpriteImage_83D1CCC, 0x80},
-    {gSpriteImage_83D1D4C, 0x80},
-    {gSpriteImage_83D1DCC, 0x80},
-    {gSpriteImage_83D1E4C, 0x80},
+    obj_frame_tiles(gSpriteImage_83D1C4C),
+    obj_frame_tiles(gSpriteImage_83D1CCC),
+    obj_frame_tiles(gSpriteImage_83D1D4C),
+    obj_frame_tiles(gSpriteImage_83D1DCC),
+    obj_frame_tiles(gSpriteImage_83D1E4C),
 };
 
 static void SpriteCB_CaveEntranceInit(struct Sprite *);
 static const struct SpriteTemplate sSpriteTemplate_SecretPowerCave =
 {
-    .tileTag = 0xFFFF,
-    .paletteTag = 4099,
+    .tileTag = TAG_NONE,
+    .paletteTag = FLDEFF_PAL_TAG_SECRET_POWER_TREE,
     .oam = &sOam_SecretPower,
     .anims = sAnimTable_SecretPowerCave,
     .images = sPicTable_SecretPowerCave,
@@ -179,8 +179,8 @@ static const struct SpriteTemplate sSpriteTemplate_SecretPowerCave =
 static void SpriteCB_TreeEntranceInit(struct Sprite *);
 static const struct SpriteTemplate sSpriteTemplate_SecretPowerTree =
 {
-    .tileTag = 0xFFFF,
-    .paletteTag = 4104,
+    .tileTag = TAG_NONE,
+    .paletteTag = FLDEFF_PAL_TAG_SECRET_POWER_PLANT,
     .oam = &sOam_SecretPower,
     .anims = sAnimTable_SecretPowerTree,
     .images = sPicTable_SecretPowerTree,
@@ -191,8 +191,8 @@ static const struct SpriteTemplate sSpriteTemplate_SecretPowerTree =
 static void SpriteCB_ShrubEntranceInit(struct Sprite *);
 static const struct SpriteTemplate sSpriteTemplate_SecretPowerShrub =
 {
-    .tileTag = 0xFFFF,
-    .paletteTag = 4104,
+    .tileTag = TAG_NONE,
+    .paletteTag = FLDEFF_PAL_TAG_SECRET_POWER_PLANT,
     .oam = &sOam_SecretPower,
     .anims = sAnimTable_SecretPowerShrub,
     .images = sPicTable_SecretPowerShrub,
@@ -200,8 +200,8 @@ static const struct SpriteTemplate sSpriteTemplate_SecretPowerShrub =
     .callback = SpriteCB_ShrubEntranceInit,
 };
 
-const struct SpritePalette gSpritePalette_SecretPower_Cave = {sSecretPowerCave_Pal, 0x1003};
-const struct SpritePalette gSpritePalette_SecretPower_Plant = {sSecretPowerPlant_Pal, 0x1008};
+const struct SpritePalette gSpritePalette_SecretPower_Cave = {sSecretPowerCave_Pal, FLDEFF_PAL_TAG_SECRET_POWER_TREE};
+const struct SpritePalette gSpritePalette_SecretPower_Plant = {sSecretPowerPlant_Pal, FLDEFF_PAL_TAG_SECRET_POWER_PLANT};
 
 static void FieldCallback_SecretBaseCave(void);
 static void StartSecretBaseCaveFieldEffect(void);
@@ -253,7 +253,7 @@ void Debug_SetUpFieldMove_SecretPower(void)
 
     CheckPlayerHasSecretBase();
 
-    if (gSpecialVar_Result == 1 || GetPlayerFacingDirection() != DIR_NORTH)
+    if (gSpecialVar_Result == TRUE || GetPlayerFacingDirection() != DIR_NORTH)
     {
         UnlockPlayerFieldControls();
         return;
@@ -292,7 +292,7 @@ bool8 SetUpFieldMove_SecretPower(void)
     u8 behavior;
 
     CheckPlayerHasSecretBase();
-    if (gSpecialVar_Result == 1 || GetPlayerFacingDirection() != DIR_NORTH)
+    if (gSpecialVar_Result == TRUE || GetPlayerFacingDirection() != DIR_NORTH)
         return FALSE;
 
     GetXYCoordsOneStepInFrontOfPlayer(&gPlayerFacingPosition.x, &gPlayerFacingPosition.y);
