@@ -37,11 +37,26 @@ static u8 (*const sDirectionalApproachDistanceFuncs[])(struct ObjectEvent *train
     GetTrainerApproachDistanceEast,
 };
 
+enum {
+    TRSEE_NONE,
+    TRSEE_EXCLAMATION,
+    TRSEE_EXCLAMATION_WAIT,
+    TRSEE_MOVE_TO_PLAYER,
+    TRSEE_PLAYER_FACE,
+    TRSEE_PLAYER_FACE_WAIT,
+    TRSEE_REVEAL_DISGUISE,
+    TRSEE_REVEAL_DISGUISE_WAIT,
+    TRSEE_REVEAL_BURIED,
+    TRSEE_BURIED_POP_OUT,
+    TRSEE_BURIED_JUMP,
+    TRSEE_REVEAL_BURIED_WAIT,
+};
+
 bool8 CheckForTrainersWantingBattle(void)
 {
     u8 objEventId;
 
-    for (objEventId = 0; objEventId < 16; objEventId++)
+    for (objEventId = 0; objEventId < OBJECT_EVENTS_COUNT; objEventId++)
     {
         if (gObjectEvents[objEventId].active
          && (gObjectEvents[objEventId].trainerType == TRAINER_TYPE_NORMAL ||  gObjectEvents[objEventId].trainerType == TRAINER_TYPE_BURIED)
@@ -146,9 +161,9 @@ static u8 GetTrainerApproachDistanceEast(struct ObjectEvent *trainerObj, s16 ran
 }
 
 #ifdef BUGFIX_TRAINERAPPROACH
-#define COLLISION_MASK ~1
+#define COLLISION_MASK ~(1 << (COLLISION_OUTSIDE_RANGE - 1))
 #else
-#define COLLISION_MASK 1
+#define COLLISION_MASK (1 << (COLLISION_OUTSIDE_RANGE - 1))
 #endif
 
 static u8 CheckPathBetweenTrainerAndPlayer(struct ObjectEvent *trainerObj, u8 approachDistance, u8 direction)
@@ -182,14 +197,17 @@ static u8 CheckPathBetweenTrainerAndPlayer(struct ObjectEvent *trainerObj, u8 ap
 
     trainerObj->range.as_nybbles.rangeX = rangeX;
     trainerObj->range.as_nybbles.rangeY = rangeY;
-    if (collision == 4)
+    if (collision == COLLISION_OBJECT_EVENT)
         return approachDistance;
 
     return FALSE;
 }
 
+#define tFuncId             data[0]
 #define tTrainerObjHi   data[1]
 #define tTrainerObjLo   data[2]
+#define tTrainerRange       data[3]
+#define tOutOfAshSpriteId   data[4]
 
 static void InitTrainerApproachTask(struct ObjectEvent *trainerObj, u8 range)
 {
@@ -198,7 +216,7 @@ static void InitTrainerApproachTask(struct ObjectEvent *trainerObj, u8 range)
 
     task->tTrainerObjHi = (u32)(trainerObj) >> 16;
     task->tTrainerObjLo = (u32)(trainerObj);
-    task->data[3] = range;
+    task->tTrainerRange = range;
 }
 
 static void StartTrainerApproach(TaskFunc followupFunc)
@@ -207,7 +225,7 @@ static void StartTrainerApproach(TaskFunc followupFunc)
     u8 taskId = FindTaskIdByFunc(taskFunc);
 
     SetTaskFuncWithFollowupFunc(taskId, taskFunc, followupFunc);
-    gTasks[taskId].data[0] = 1;
+    gTasks[taskId].tFuncId = TRSEE_EXCLAMATION;
     taskFunc(taskId);
 }
 
@@ -226,18 +244,18 @@ static bool8 WaitRevealBuriedTrainer(u8 taskId, struct Task *task, struct Object
 
 static bool8 (*const sTrainerSeeFuncList[])(u8 taskId, struct Task *task, struct ObjectEvent *trainerObj) =
 {
-    TrainerSeeIdle,
-    TrainerExclamationMark,
-    WaitTrainerExclamationMark,
-    TrainerMoveToPlayer,
-    PlayerFaceApproachingTrainer,
-    WaitPlayerFaceApproachingTrainer,
-    RevealDisguisedTrainer,
-    WaitRevealDisguisedTrainer,
-    RevealBuriedTrainer,
-    PopOutOfAshBuriedTrainer,
-    JumpInPlaceBuriedTrainer,
-    WaitRevealBuriedTrainer,
+    [TRSEE_NONE]                 = TrainerSeeIdle,
+    [TRSEE_EXCLAMATION]          = TrainerExclamationMark,
+    [TRSEE_EXCLAMATION_WAIT]     = WaitTrainerExclamationMark,
+    [TRSEE_MOVE_TO_PLAYER]       = TrainerMoveToPlayer,
+    [TRSEE_PLAYER_FACE]          = PlayerFaceApproachingTrainer,
+    [TRSEE_PLAYER_FACE_WAIT]     = WaitPlayerFaceApproachingTrainer,
+    [TRSEE_REVEAL_DISGUISE]      = RevealDisguisedTrainer,
+    [TRSEE_REVEAL_DISGUISE_WAIT] = WaitRevealDisguisedTrainer,
+    [TRSEE_REVEAL_BURIED]        = RevealBuriedTrainer,
+    [TRSEE_BURIED_POP_OUT]       = PopOutOfAshBuriedTrainer,
+    [TRSEE_BURIED_JUMP]          = JumpInPlaceBuriedTrainer,
+    [TRSEE_REVEAL_BURIED_WAIT]   = WaitRevealBuriedTrainer,
 };
 
 static void Task_RunTrainerSeeFuncList(u8 taskId)
@@ -251,7 +269,7 @@ static void Task_RunTrainerSeeFuncList(u8 taskId)
     }
     else
     {
-        while (sTrainerSeeFuncList[task->data[0]](taskId, task, trainerObj))
+        while (sTrainerSeeFuncList[task->tFuncId](taskId, task, trainerObj))
             ;
     }
 }
@@ -269,7 +287,7 @@ static bool8 TrainerExclamationMark(u8 taskId, struct Task *task, struct ObjectE
     FieldEffectStart(FLDEFF_EXCLAMATION_MARK_ICON);
     direction = GetFaceDirectionMovementAction(trainerObj->facingDirection);
     ObjectEventSetHeldMovement(trainerObj, direction);
-    task->data[0]++;
+    task->tFuncId++;
     return TRUE;
 }
 
@@ -281,11 +299,11 @@ static bool8 WaitTrainerExclamationMark(u8 taskId, struct Task *task, struct Obj
     }
     else
     {
-        task->data[0]++;
+        task->tFuncId++;
         if (trainerObj->movementType == MOVEMENT_TYPE_TREE_DISGUISE || trainerObj->movementType == MOVEMENT_TYPE_MOUNTAIN_DISGUISE)
-            task->data[0] = 6;
+            task->tFuncId = TRSEE_REVEAL_DISGUISE;
         if (trainerObj->movementType == MOVEMENT_TYPE_BURIED)
-            task->data[0] = 8;
+            task->tFuncId = TRSEE_REVEAL_BURIED;
         return TRUE;
     }
 }
@@ -294,15 +312,15 @@ static bool8 TrainerMoveToPlayer(u8 taskId, struct Task *task, struct ObjectEven
 {
     if (!(ObjectEventIsMovementOverridden(trainerObj)) || ObjectEventClearHeldMovementIfFinished(trainerObj))
     {
-        if (task->data[3])
+        if (task->tTrainerRange)
         {
             ObjectEventSetHeldMovement(trainerObj, GetWalkNormalMovementAction(trainerObj->facingDirection));
-            task->data[3]--;
+            task->tTrainerRange--;
         }
         else
         {
             ObjectEventSetHeldMovement(trainerObj, MOVEMENT_ACTION_FACE_PLAYER);
-            task->data[0]++;
+            task->tFuncId++;
         }
     }
     return FALSE;
@@ -325,7 +343,7 @@ static bool8 PlayerFaceApproachingTrainer(u8 taskId, struct Task *task, struct O
 
     CancelPlayerForcedMovement();
     ObjectEventSetHeldMovement(&gObjectEvents[gPlayerAvatar.objectEventId], GetFaceDirectionMovementAction(GetOppositeDirection(trainerObj->facingDirection)));
-    task->data[0]++;
+    task->tFuncId++;
     return FALSE;
 }
 
@@ -345,7 +363,7 @@ static bool8 RevealDisguisedTrainer(u8 taskId, struct Task *task, struct ObjectE
      || ObjectEventClearHeldMovementIfFinished(trainerObj))
     {
         ObjectEventSetHeldMovement(trainerObj, MOVEMENT_ACTION_REVEAL_TRAINER);
-        task->data[0]++;
+        task->tFuncId++;
     }
     return FALSE;
 }
@@ -353,7 +371,7 @@ static bool8 RevealDisguisedTrainer(u8 taskId, struct Task *task, struct ObjectE
 static bool8 WaitRevealDisguisedTrainer(u8 taskId, struct Task *task, struct ObjectEvent *trainerObj)
 {
     if (ObjectEventClearHeldMovementIfFinished(trainerObj))
-        task->data[0] = 3;
+        task->tFuncId = TRSEE_MOVE_TO_PLAYER;
 
     return FALSE;
 }
@@ -364,7 +382,7 @@ static bool8 RevealBuriedTrainer(u8 taskId, struct Task *task, struct ObjectEven
      || ObjectEventClearHeldMovementIfFinished(trainerObj))
     {
         ObjectEventSetHeldMovement(trainerObj, MOVEMENT_ACTION_FACE_PLAYER);
-        task->data[0]++;
+        task->tFuncId++;
     }
     return FALSE;
 }
@@ -377,8 +395,8 @@ static bool8 PopOutOfAshBuriedTrainer(u8 taskId, struct Task *task, struct Objec
         gFieldEffectArguments[1] = trainerObj->currentCoords.y;
         gFieldEffectArguments[2] = gSprites[trainerObj->spriteId].subpriority - 1;
         gFieldEffectArguments[3] = 2;
-        task->data[4] = FieldEffectStart(FLDEFF_ASH_PUFF);
-        task->data[0]++;
+        task->tOutOfAshSpriteId = FieldEffectStart(FLDEFF_ASH_PUFF);
+        task->tFuncId++;
     }
     return FALSE;
 }
@@ -387,16 +405,16 @@ static bool8 JumpInPlaceBuriedTrainer(u8 taskId, struct Task *task, struct Objec
 {
     struct Sprite *sprite;
 
-    if (gSprites[task->data[4]].animCmdIndex == 2)
+    if (gSprites[task->tOutOfAshSpriteId].animCmdIndex == 2)
     {
         trainerObj->fixedPriority = 0;
-        trainerObj->triggerGroundEffectsOnMove = 1;
+        trainerObj->triggerGroundEffectsOnMove = TRUE;
 
         sprite = &gSprites[trainerObj->spriteId];
         sprite->oam.priority = 2;
         ObjectEventClearHeldMovementIfFinished(trainerObj);
         ObjectEventSetHeldMovement(trainerObj, GetJumpInPlaceMovementAction(trainerObj->facingDirection));
-        task->data[0]++;
+        task->tFuncId++;
     }
     return FALSE;
 }
@@ -404,7 +422,7 @@ static bool8 JumpInPlaceBuriedTrainer(u8 taskId, struct Task *task, struct Objec
 static bool8 WaitRevealBuriedTrainer(u8 taskId, struct Task *task, struct ObjectEvent *trainerObj)
 {
     if (!FieldEffectActiveListContains(FLDEFF_ASH_PUFF))
-        task->data[0] = 3;
+        task->tFuncId = TRSEE_MOVE_TO_PLAYER;
 
     return FALSE;
 }
@@ -417,20 +435,25 @@ static bool8 (*const sTrainerSeeFuncList2[])(u8 taskId, struct Task *task, struc
     WaitRevealBuriedTrainer,
 };
 
+#undef tTrainerRange
+#undef tOutOfAshSpriteId
+
+#define tObjEvent data[1]
+
 static void Task_SetBuriedTrainerMovement(u8 taskId)
 {
     struct Task *task = &gTasks[taskId];
     struct ObjectEvent *objEvent;
 
     // another objEvent loaded into by loadword?
-    LoadWordFromTwoHalfwords(&task->data[1], (u32 *)&objEvent);
+    LoadWordFromTwoHalfwords(&task->tObjEvent, (u32 *)&objEvent);
     if (!task->data[7])
     {
         ObjectEventClearHeldMovement(objEvent);
         task->data[7]++;
     }
-    sTrainerSeeFuncList2[task->data[0]](taskId, task, objEvent);
-    if (task->data[0] == 3 && !FieldEffectActiveListContains(FLDEFF_ASH_PUFF))
+    sTrainerSeeFuncList2[task->tFuncId](taskId, task, objEvent);
+    if (task->tFuncId == ((int)ARRAY_COUNT(sTrainerSeeFuncList2) - 1) && !FieldEffectActiveListContains(FLDEFF_ASH_PUFF))
     {
         SetTrainerMovementType(objEvent, GetTrainerFacingDirectionMovementType(objEvent->facingDirection));
         OverrideMovementTypeForObjectEvent(objEvent, GetTrainerFacingDirectionMovementType(objEvent->facingDirection));
@@ -444,7 +467,7 @@ static void Task_SetBuriedTrainerMovement(u8 taskId)
 
 void SetBuriedTrainerMovement(struct ObjectEvent *objEvent)
 {
-    StoreWordInTwoHalfwords(&gTasks[CreateTask(Task_SetBuriedTrainerMovement, 0)].data[1], (u32)objEvent);
+    StoreWordInTwoHalfwords(&gTasks[CreateTask(Task_SetBuriedTrainerMovement, 0)].tObjEvent, (u32)objEvent);
 }
 
 static void Task_EndTrainerApproach(u8 taskId);
@@ -461,7 +484,7 @@ static void Task_EndTrainerApproach(u8 taskId)
 }
 
 static const struct OamData sOamData_Icons = {
-    .size = 1, .priority = 1
+    .size = SPRITE_SIZE(16x16), .priority = 1
 };
 
 static const struct SpriteFrameImage sSpriteImageTable_ExclamationQuestionMark[] = {
@@ -489,18 +512,25 @@ static const union AnimCmd *const sSpriteAnimTable_Icons[] = {
 };
 
 static const struct SpriteTemplate sSpriteTemplate_ExclamationQuestionMark = {
-    0xffff, 0xffff, &sOamData_Icons, sSpriteAnimTable_Icons, sSpriteImageTable_ExclamationQuestionMark, gDummySpriteAffineAnimTable, SpriteCB_TrainerIcons
+    TAG_NONE, TAG_NONE, &sOamData_Icons, sSpriteAnimTable_Icons, sSpriteImageTable_ExclamationQuestionMark, gDummySpriteAffineAnimTable, SpriteCB_TrainerIcons
 };
 static const struct SpriteTemplate sSpriteTemplate_HeartIcon = {
-    0xffff, 4100, &sOamData_Icons, sSpriteAnimTable_Icons, sSpriteImageTable_HeartIcon, gDummySpriteAffineAnimTable, SpriteCB_TrainerIcons
+    TAG_NONE, FLDEFF_PAL_TAG_GENERAL_0, &sOamData_Icons, sSpriteAnimTable_Icons, sSpriteImageTable_HeartIcon, gDummySpriteAffineAnimTable, SpriteCB_TrainerIcons
 };
+
+#define sLocalId    data[0]
+#define sMapNum     data[1]
+#define sMapGroup   data[2]
+#define sYVelocity  data[3]
+#define sYOffset    data[4]
+#define sFldEffId   data[7]
 
 u8 FldEff_ExclamationMarkIcon(void)
 {
     u8 spriteId = CreateSpriteAtEnd(&sSpriteTemplate_ExclamationQuestionMark, 0, 0, 0x53);
 
-    if (spriteId != 64)
-        SetIconSpriteData(&gSprites[spriteId], 0, 0);
+    if (spriteId != MAX_SPRITES)
+        SetIconSpriteData(&gSprites[spriteId], FLDEFF_EXCLAMATION_MARK_ICON, 0);
 
     return 0;
 }
@@ -509,8 +539,8 @@ u8 FldEff_QuestionMarkIcon(void)
 {
     u8 spriteId = CreateSpriteAtEnd(&sSpriteTemplate_ExclamationQuestionMark, 0, 0, 0x52);
 
-    if (spriteId != 64)
-        SetIconSpriteData(&gSprites[spriteId], 33, 1);
+    if (spriteId != MAX_SPRITES)
+        SetIconSpriteData(&gSprites[spriteId], FLDEFF_QUESTION_MARK_ICON, 1);
 
     return 0;
 }
@@ -519,8 +549,8 @@ u8 FldEff_HeartIcon(void)
 {
     u8 spriteId = CreateSpriteAtEnd(&sSpriteTemplate_HeartIcon, 0, 0, 0x52);
 
-    if (spriteId != 64)
-        SetIconSpriteData(&gSprites[spriteId], 46, 0);
+    if (spriteId != MAX_SPRITES)
+        SetIconSpriteData(&gSprites[spriteId], FLDEFF_HEART_ICON, 0);
 
     return 0;
 }
@@ -530,11 +560,11 @@ static void SetIconSpriteData(struct Sprite *sprite, u16 fldEffId, u8 spriteAnim
     sprite->oam.priority = 1;
     sprite->coordOffsetEnabled = 1;
 
-    sprite->data[0] = gFieldEffectArguments[0];
-    sprite->data[1] = gFieldEffectArguments[1];
-    sprite->data[2] = gFieldEffectArguments[2];
-    sprite->data[3] = -5;
-    sprite->data[7] = fldEffId;
+    sprite->sLocalId = gFieldEffectArguments[0];
+    sprite->sMapNum = gFieldEffectArguments[1];
+    sprite->sMapGroup = gFieldEffectArguments[2];
+    sprite->sYVelocity = -5;
+    sprite->sFldEffId = fldEffId;
 
     StartSpriteAnim(sprite, spriteAnimNum);
 }
@@ -543,22 +573,29 @@ static void SpriteCB_TrainerIcons(struct Sprite *sprite)
 {
     u8 objEventId;
 
-    if (TryGetObjectEventIdByLocalIdAndMap(sprite->data[0], sprite->data[1], sprite->data[2], &objEventId)
+    if (TryGetObjectEventIdByLocalIdAndMap(sprite->sLocalId, sprite->sMapNum, sprite->sMapGroup, &objEventId)
      || sprite->animEnded)
     {
-        FieldEffectStop(sprite, (u8)sprite->data[7]);
+        FieldEffectStop(sprite, (u8)sprite->sFldEffId);
     }
     else
     {
         struct Sprite *objEventSprite = &gSprites[gObjectEvents[objEventId].spriteId];
-        sprite->data[4] += sprite->data[3];
+        sprite->sYOffset += sprite->sYVelocity;
         sprite->x = objEventSprite->x;
         sprite->y = objEventSprite->y - 16;
         sprite->x2 = objEventSprite->x2;
-        sprite->y2 = objEventSprite->y2 + sprite->data[4];
-        if (sprite->data[4])
-            sprite->data[3]++;
+        sprite->y2 = objEventSprite->y2 + sprite->sYOffset;
+        if (sprite->sYOffset)
+            sprite->sYVelocity++;
         else
-            sprite->data[3] = 0;
+            sprite->sYVelocity = 0;
     }
 }
+
+#undef sLocalId
+#undef sMapNum
+#undef sMapGroup
+#undef sYVelocity
+#undef sYOffset
+#undef sFldEffId
