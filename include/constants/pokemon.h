@@ -102,6 +102,7 @@ enum
 #define MON_FEMALE     0xFE
 #define MON_GENDERLESS 0xFF
 
+#define TYPE_NONE     255
 #define TYPE_NORMAL   0x00
 #define TYPE_FIGHTING 0x01
 #define TYPE_FLYING   0x02

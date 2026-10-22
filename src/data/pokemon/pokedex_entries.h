@@ -1,6 +1,7 @@
 
 const struct PokedexEntry gPokedexEntries[] =
 {
+    [NATIONAL_DEX_NONE] =
     {  //Dummy
         .categoryName = _("UNKNOWN"),
         .height = 0,
@@ -12,6 +13,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_BULBASAUR] =
     {  //Bulbasaur
         .categoryName = _("SEED"),
         .height = 7,
@@ -23,6 +25,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_IVYSAUR] =
     {  //Ivysaur
         .categoryName = _("SEED"),
         .height = 10,
@@ -34,6 +37,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_VENUSAUR] =
     {  //Venusaur
         .categoryName = _("SEED"),
         .height = 20,
@@ -45,6 +49,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 388,
         .trainerOffset = 6,
     },
+    [NATIONAL_DEX_CHARMANDER] =
     {  //Charmander
         .categoryName = _("LIZARD"),
         .height = 6,
@@ -56,6 +61,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_CHARMELEON] =
     {  //Charmeleon
         .categoryName = _("FLAME"),
         .height = 11,
@@ -67,6 +73,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_CHARIZARD] =
     {  //Charizard
         .categoryName = _("FLAME"),
         .height = 17,
@@ -78,6 +85,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 302,
         .trainerOffset = 3,
     },
+    [NATIONAL_DEX_SQUIRTLE] =
     {  //Squirtle
         .categoryName = _("TINY TURTLE"),
         .height = 5,
@@ -89,6 +97,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_WARTORTLE] =
     {  //Wartortle
         .categoryName = _("TURTLE"),
         .height = 10,
@@ -100,6 +109,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_BLASTOISE] =
     {  //Blastoise
         .categoryName = _("SHELLFISH"),
         .height = 16,
@@ -111,6 +121,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 293,
         .trainerOffset = 2,
     },
+    [NATIONAL_DEX_CATERPIE] =
     {  //Caterpie
         .categoryName = _("WORM"),
         .height = 3,
@@ -122,6 +133,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_METAPOD] =
     {  //Metapod
         .categoryName = _("COCOON"),
         .height = 7,
@@ -133,6 +145,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_BUTTERFREE] =
     {  //Butterfree
         .categoryName = _("BUTTERFLY"),
         .height = 11,
@@ -144,6 +157,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_WEEDLE] =
     {  //Weedle
         .categoryName = _("HAIRY BUG"),
         .height = 3,
@@ -155,6 +169,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_KAKUNA] =
     {  //Kakuna
         .categoryName = _("COCOON"),
         .height = 6,
@@ -166,6 +181,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_BEEDRILL] =
     {  //Beedrill
         .categoryName = _("POISON BEE"),
         .height = 10,
@@ -177,6 +193,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_PIDGEY] =
     {  //Pidgey
         .categoryName = _("TINY BIRD"),
         .height = 3,
@@ -188,6 +205,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_PIDGEOTTO] =
     {  //Pidgeotto
         .categoryName = _("BIRD"),
         .height = 11,
@@ -199,6 +217,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_PIDGEOT] =
     {  //Pidgeot
         .categoryName = _("BIRD"),
         .height = 15,
@@ -210,6 +229,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_RATTATA] =
     {  //Rattata
         .categoryName = _("MOUSE"),
         .height = 3,
@@ -221,6 +241,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_RATICATE] =
     {  //Raticate
         .categoryName = _("MOUSE"),
         .height = 7,
@@ -232,6 +253,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_SPEAROW] =
     {  //Spearow
         .categoryName = _("TINY BIRD"),
         .height = 3,
@@ -243,6 +265,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_FEAROW] =
     {  //Fearow
         .categoryName = _("BEAK"),
         .height = 12,
@@ -254,6 +277,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_EKANS] =
     {  //Ekans
         .categoryName = _("SNAKE"),
         .height = 20,
@@ -265,6 +289,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_ARBOK] =
     {  //Arbok
         .categoryName = _("COBRA"),
         .height = 35,
@@ -276,6 +301,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 296,
         .trainerOffset = 2,
     },
+    [NATIONAL_DEX_PIKACHU] =
     {  //Pikachu
         .categoryName = _("MOUSE"),
         .height = 4,
@@ -287,6 +313,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_RAICHU] =
     {  //Raichu
         .categoryName = _("MOUSE"),
         .height = 8,
@@ -298,6 +325,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_SANDSHREW] =
     {  //Sandshrew
         .categoryName = _("MOUSE"),
         .height = 6,
@@ -309,6 +337,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_SANDSLASH] =
     {  //Sandslash
         .categoryName = _("MOUSE"),
         .height = 10,
@@ -320,6 +349,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_NIDORAN_F] =
     {  //NidoranF
         .categoryName = _("POISON PIN"),
         .height = 4,
@@ -331,6 +361,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_NIDORINA] =
     {  //Nidorina
         .categoryName = _("POISON PIN"),
         .height = 8,
@@ -342,6 +373,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_NIDOQUEEN] =
     {  //Nidoqueen
         .categoryName = _("DRILL"),
         .height = 13,
@@ -353,6 +385,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_NIDORAN_M] =
     {  //NidoranM
         .categoryName = _("POISON PIN"),
         .height = 5,
@@ -364,6 +397,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_NIDORINO] =
     {  //Nidorino
         .categoryName = _("POISON PIN"),
         .height = 9,
@@ -375,6 +409,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_NIDOKING] =
     {  //Nidoking
         .categoryName = _("DRILL"),
         .height = 14,
@@ -386,6 +421,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_CLEFAIRY] =
     {  //Clefairy
         .categoryName = _("FAIRY"),
         .height = 6,
@@ -397,6 +433,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_CLEFABLE] =
     {  //Clefable
         .categoryName = _("FAIRY"),
         .height = 13,
@@ -408,6 +445,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_VULPIX] =
     {  //Vulpix
         .categoryName = _("FOX"),
         .height = 6,
@@ -419,6 +457,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_NINETALES] =
     {  //Ninetales
         .categoryName = _("FOX"),
         .height = 11,
@@ -430,6 +469,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_JIGGLYPUFF] =
     {  //Jigglypuff
         .categoryName = _("BALLOON"),
         .height = 5,
@@ -441,6 +481,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_WIGGLYTUFF] =
     {  //Wigglytuff
         .categoryName = _("BALLOON"),
         .height = 10,
@@ -452,6 +493,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_ZUBAT] =
     {  //Zubat
         .categoryName = _("BAT"),
         .height = 8,
@@ -463,6 +505,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_GOLBAT] =
     {  //Golbat
         .categoryName = _("BAT"),
         .height = 16,
@@ -474,6 +517,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_ODDISH] =
     {  //Oddish
         .categoryName = _("WEED"),
         .height = 5,
@@ -485,6 +529,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_GLOOM] =
     {  //Gloom
         .categoryName = _("WEED"),
         .height = 8,
@@ -496,6 +541,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_VILEPLUME] =
     {  //Vileplume
         .categoryName = _("FLOWER"),
         .height = 12,
@@ -507,6 +553,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_PARAS] =
     {  //Paras
         .categoryName = _("MUSHROOM"),
         .height = 3,
@@ -518,6 +565,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_PARASECT] =
     {  //Parasect
         .categoryName = _("MUSHROOM"),
         .height = 10,
@@ -529,6 +577,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_VENONAT] =
     {  //Venonat
         .categoryName = _("INSECT"),
         .height = 10,
@@ -540,6 +589,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = -1,
     },
+    [NATIONAL_DEX_VENOMOTH] =
     {  //Venomoth
         .categoryName = _("POISON MOTH"),
         .height = 15,
@@ -551,6 +601,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 1,
     },
+    [NATIONAL_DEX_DIGLETT] =
     {  //Diglett
         .categoryName = _("MOLE"),
         .height = 2,
@@ -562,6 +613,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_DUGTRIO] =
     {  //Dugtrio
         .categoryName = _("MOLE"),
         .height = 7,
@@ -573,6 +625,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_MEOWTH] =
     {  //Meowth
         .categoryName = _("SCRATCH CAT"),
         .height = 4,
@@ -584,6 +637,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_PERSIAN] =
     {  //Persian
         .categoryName = _("CLASSY CAT"),
         .height = 10,
@@ -595,6 +649,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_PSYDUCK] =
     {  //Psyduck
         .categoryName = _("DUCK"),
         .height = 8,
@@ -606,6 +661,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_GOLDUCK] =
     {  //Golduck
         .categoryName = _("DUCK"),
         .height = 17,
@@ -617,6 +673,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 273,
         .trainerOffset = 1,
     },
+    [NATIONAL_DEX_MANKEY] =
     {  //Mankey
         .categoryName = _("PIG MONKEY"),
         .height = 5,
@@ -628,6 +685,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_PRIMEAPE] =
     {  //Primeape
         .categoryName = _("PIG MONKEY"),
         .height = 10,
@@ -639,6 +697,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_GROWLITHE] =
     {  //Growlithe
         .categoryName = _("PUPPY"),
         .height = 7,
@@ -650,6 +709,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_ARCANINE] =
     {  //Arcanine
         .categoryName = _("LEGENDARY"),
         .height = 19,
@@ -661,6 +721,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 312,
         .trainerOffset = 4,
     },
+    [NATIONAL_DEX_POLIWAG] =
     {  //Poliwag
         .categoryName = _("TADPOLE"),
         .height = 6,
@@ -672,6 +733,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_POLIWHIRL] =
     {  //Poliwhirl
         .categoryName = _("TADPOLE"),
         .height = 10,
@@ -683,6 +745,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_POLIWRATH] =
     {  //Poliwrath
         .categoryName = _("TADPOLE"),
         .height = 13,
@@ -694,6 +757,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_ABRA] =
     {  //Abra
         .categoryName = _("PSI"),
         .height = 9,
@@ -705,6 +769,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_KADABRA] =
     {  //Kadabra
         .categoryName = _("PSI"),
         .height = 13,
@@ -716,6 +781,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_ALAKAZAM] =
     {  //Alakazam
         .categoryName = _("PSI"),
         .height = 15,
@@ -727,6 +793,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_MACHOP] =
     {  //Machop
         .categoryName = _("SUPERPOWER"),
         .height = 8,
@@ -738,6 +805,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_MACHOKE] =
     {  //Machoke
         .categoryName = _("SUPERPOWER"),
         .height = 15,
@@ -749,6 +817,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 257,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_MACHAMP] =
     {  //Machamp
         .categoryName = _("SUPERPOWER"),
         .height = 16,
@@ -760,6 +829,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 269,
         .trainerOffset = -1,
     },
+    [NATIONAL_DEX_BELLSPROUT] =
     {  //Bellsprout
         .categoryName = _("FLOWER"),
         .height = 7,
@@ -771,6 +841,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_WEEPINBELL] =
     {  //Weepinbell
         .categoryName = _("FLYCATCHER"),
         .height = 10,
@@ -782,6 +853,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_VICTREEBEL] =
     {  //Victreebel
         .categoryName = _("FLYCATCHER"),
         .height = 17,
@@ -793,6 +865,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 312,
         .trainerOffset = 3,
     },
+    [NATIONAL_DEX_TENTACOOL] =
     {  //Tentacool
         .categoryName = _("JELLYFISH"),
         .height = 9,
@@ -804,6 +877,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_TENTACRUEL] =
     {  //Tentacruel
         .categoryName = _("JELLYFISH"),
         .height = 16,
@@ -815,6 +889,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 312,
         .trainerOffset = 1,
     },
+    [NATIONAL_DEX_GEODUDE] =
     {  //Geodude
         .categoryName = _("ROCK"),
         .height = 4,
@@ -826,6 +901,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_GRAVELER] =
     {  //Graveler
         .categoryName = _("ROCK"),
         .height = 10,
@@ -837,6 +913,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_GOLEM] =
     {  //Golem
         .categoryName = _("MEGATON"),
         .height = 14,
@@ -848,6 +925,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 296,
         .trainerOffset = 2,
     },
+    [NATIONAL_DEX_PONYTA] =
     {  //Ponyta
         .categoryName = _("FIRE HORSE"),
         .height = 10,
@@ -859,6 +937,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_RAPIDASH] =
     {  //Rapidash
         .categoryName = _("FIRE HORSE"),
         .height = 17,
@@ -870,6 +949,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 289,
         .trainerOffset = 1,
     },
+    [NATIONAL_DEX_SLOWPOKE] =
     {  //Slowpoke
         .categoryName = _("DOPEY"),
         .height = 12,
@@ -881,6 +961,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_SLOWBRO] =
     {  //Slowbro
         .categoryName = _("HERMIT CRAB"),
         .height = 16,
@@ -892,6 +973,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 296,
         .trainerOffset = 2,
     },
+    [NATIONAL_DEX_MAGNEMITE] =
     {  //Magnemite
         .categoryName = _("MAGNET"),
         .height = 3,
@@ -903,6 +985,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_MAGNETON] =
     {  //Magneton
         .categoryName = _("MAGNET"),
         .height = 10,
@@ -914,6 +997,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_FARFETCHD] =
     {  //Farfetchd
         .categoryName = _("WILD DUCK"),
         .height = 8,
@@ -925,6 +1009,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 293,
         .trainerOffset = 2,
     },
+    [NATIONAL_DEX_DODUO] =
     {  //Doduo
         .categoryName = _("TWIN BIRD"),
         .height = 14,
@@ -936,6 +1021,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 257,
         .trainerOffset = -1,
     },
+    [NATIONAL_DEX_DODRIO] =
     {  //Dodrio
         .categoryName = _("TRIPLE BIRD"),
         .height = 18,
@@ -947,6 +1033,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 268,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_SEEL] =
     {  //Seel
         .categoryName = _("SEA LION"),
         .height = 11,
@@ -958,6 +1045,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_DEWGONG] =
     {  //Dewgong
         .categoryName = _("SEA LION"),
         .height = 17,
@@ -969,6 +1057,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 275,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_GRIMER] =
     {  //Grimer
         .categoryName = _("SLUDGE"),
         .height = 9,
@@ -980,6 +1069,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_MUK] =
     {  //Muk
         .categoryName = _("SLUDGE"),
         .height = 12,
@@ -991,6 +1081,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_SHELLDER] =
     {  //Shellder
         .categoryName = _("BIVALVE"),
         .height = 3,
@@ -1002,6 +1093,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_CLOYSTER] =
     {  //Cloyster
         .categoryName = _("BIVALVE"),
         .height = 15,
@@ -1013,6 +1105,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 269,
         .trainerOffset = 1,
     },
+    [NATIONAL_DEX_GASTLY] =
     {  //Gastly
         .categoryName = _("GAS"),
         .height = 13,
@@ -1024,6 +1117,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_HAUNTER] =
     {  //Haunter
         .categoryName = _("GAS"),
         .height = 16,
@@ -1035,6 +1129,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 293,
         .trainerOffset = 2,
     },
+    [NATIONAL_DEX_GENGAR] =
     {  //Gengar
         .categoryName = _("SHADOW"),
         .height = 15,
@@ -1046,6 +1141,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 302,
         .trainerOffset = 2,
     },
+    [NATIONAL_DEX_ONIX] =
     {  //Onix
         .categoryName = _("ROCK SNAKE"),
         .height = 88,
@@ -1057,6 +1153,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 515,
         .trainerOffset = 14,
     },
+    [NATIONAL_DEX_DROWZEE] =
     {  //Drowzee
         .categoryName = _("HYPNOSIS"),
         .height = 10,
@@ -1068,6 +1165,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_HYPNO] =
     {  //Hypno
         .categoryName = _("HYPNOSIS"),
         .height = 16,
@@ -1079,6 +1177,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 257,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_KRABBY] =
     {  //Krabby
         .categoryName = _("RIVER CRAB"),
         .height = 4,
@@ -1090,6 +1189,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_KINGLER] =
     {  //Kingler
         .categoryName = _("PINCER"),
         .height = 13,
@@ -1101,6 +1201,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_VOLTORB] =
     {  //Voltorb
         .categoryName = _("BALL"),
         .height = 5,
@@ -1112,6 +1213,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_ELECTRODE] =
     {  //Electrode
         .categoryName = _("BALL"),
         .height = 12,
@@ -1123,6 +1225,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_EXEGGCUTE] =
     {  //Exeggcute
         .categoryName = _("EGG"),
         .height = 4,
@@ -1134,6 +1237,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_EXEGGUTOR] =
     {  //Exeggutor
         .categoryName = _("COCONUT"),
         .height = 20,
@@ -1145,6 +1249,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 309,
         .trainerOffset = 5,
     },
+    [NATIONAL_DEX_CUBONE] =
     {  //Cubone
         .categoryName = _("LONELY"),
         .height = 4,
@@ -1156,6 +1261,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_MAROWAK] =
     {  //Marowak
         .categoryName = _("BONE KEEPER"),
         .height = 10,
@@ -1167,6 +1273,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_HITMONLEE] =
     {  //Hitmonlee
         .categoryName = _("KICKING"),
         .height = 15,
@@ -1178,6 +1285,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 259,
         .trainerOffset = 1,
     },
+    [NATIONAL_DEX_HITMONCHAN] =
     {  //Hitmonchan
         .categoryName = _("PUNCHING"),
         .height = 14,
@@ -1189,6 +1297,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 277,
         .trainerOffset = 2,
     },
+    [NATIONAL_DEX_LICKITUNG] =
     {  //Lickitung
         .categoryName = _("LICKING"),
         .height = 12,
@@ -1200,6 +1309,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_KOFFING] =
     {  //Koffing
         .categoryName = _("POISON GAS"),
         .height = 6,
@@ -1211,6 +1321,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_WEEZING] =
     {  //Weezing
         .categoryName = _("POISON GAS"),
         .height = 12,
@@ -1222,6 +1333,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_RHYHORN] =
     {  //Rhyhorn
         .categoryName = _("SPIKES"),
         .height = 10,
@@ -1233,6 +1345,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_RHYDON] =
     {  //Rhydon
         .categoryName = _("DRILL"),
         .height = 19,
@@ -1244,6 +1357,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 299,
         .trainerOffset = 2,
     },
+    [NATIONAL_DEX_CHANSEY] =
     {  //Chansey
         .categoryName = _("EGG"),
         .height = 11,
@@ -1255,6 +1369,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_TANGELA] =
     {  //Tangela
         .categoryName = _("VINE"),
         .height = 10,
@@ -1266,6 +1381,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_KANGASKHAN] =
     {  //Kangaskhan
         .categoryName = _("PARENT"),
         .height = 22,
@@ -1277,6 +1393,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 387,
         .trainerOffset = 8,
     },
+    [NATIONAL_DEX_HORSEA] =
     {  //Horsea
         .categoryName = _("DRAGON"),
         .height = 4,
@@ -1288,6 +1405,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_SEADRA] =
     {  //Seadra
         .categoryName = _("DRAGON"),
         .height = 12,
@@ -1299,6 +1417,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_GOLDEEN] =
     {  //Goldeen
         .categoryName = _("GOLDFISH"),
         .height = 6,
@@ -1310,6 +1429,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_SEAKING] =
     {  //Seaking
         .categoryName = _("GOLDFISH"),
         .height = 13,
@@ -1321,6 +1441,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_STARYU] =
     {  //Staryu
         .categoryName = _("STAR SHAPE"),
         .height = 8,
@@ -1332,6 +1453,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_STARMIE] =
     {  //Starmie
         .categoryName = _("MYSTERIOUS"),
         .height = 11,
@@ -1343,6 +1465,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_MR_MIME] =
     {  //Mrmime
         .categoryName = _("BARRIER"),
         .height = 13,
@@ -1354,6 +1477,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_SCYTHER] =
     {  //Scyther
         .categoryName = _("MANTIS"),
         .height = 15,
@@ -1365,6 +1489,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 293,
         .trainerOffset = 2,
     },
+    [NATIONAL_DEX_JYNX] =
     {  //Jynx
         .categoryName = _("HUMAN SHAPE"),
         .height = 14,
@@ -1376,6 +1501,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 300,
         .trainerOffset = 1,
     },
+    [NATIONAL_DEX_ELECTABUZZ] =
     {  //Electabuzz
         .categoryName = _("ELECTRIC"),
         .height = 11,
@@ -1387,6 +1513,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_MAGMAR] =
     {  //Magmar
         .categoryName = _("SPITFIRE"),
         .height = 13,
@@ -1398,6 +1525,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_PINSIR] =
     {  //Pinsir
         .categoryName = _("STAG BEETLE"),
         .height = 15,
@@ -1409,6 +1537,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 257,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_TAUROS] =
     {  //Tauros
         .categoryName = _("WILD BULL"),
         .height = 14,
@@ -1420,6 +1549,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_MAGIKARP] =
     {  //Magikarp
         .categoryName = _("FISH"),
         .height = 9,
@@ -1431,6 +1561,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_GYARADOS] =
     {  //Gyarados
         .categoryName = _("ATROCIOUS"),
         .height = 65,
@@ -1442,6 +1573,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 481,
         .trainerOffset = 13,
     },
+    [NATIONAL_DEX_LAPRAS] =
     {  //Lapras
         .categoryName = _("TRANSPORT"),
         .height = 25,
@@ -1453,6 +1585,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 423,
         .trainerOffset = 8,
     },
+    [NATIONAL_DEX_DITTO] =
     {  //Ditto
         .categoryName = _("TRANSFORM"),
         .height = 3,
@@ -1464,6 +1597,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_EEVEE] =
     {  //Eevee
         .categoryName = _("EVOLUTION"),
         .height = 3,
@@ -1475,6 +1609,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_VAPOREON] =
     {  //Vaporeon
         .categoryName = _("BUBBLE JET"),
         .height = 10,
@@ -1486,6 +1621,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_JOLTEON] =
     {  //Jolteon
         .categoryName = _("LIGHTNING"),
         .height = 8,
@@ -1497,6 +1633,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_FLAREON] =
     {  //Flareon
         .categoryName = _("FLAME"),
         .height = 9,
@@ -1508,6 +1645,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_PORYGON] =
     {  //Porygon
         .categoryName = _("VIRTUAL"),
         .height = 8,
@@ -1519,6 +1657,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_OMANYTE] =
     {  //Omanyte
         .categoryName = _("SPIRAL"),
         .height = 4,
@@ -1530,6 +1669,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_OMASTAR] =
     {  //Omastar
         .categoryName = _("SPIRAL"),
         .height = 10,
@@ -1541,6 +1681,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_KABUTO] =
     {  //Kabuto
         .categoryName = _("SHELLFISH"),
         .height = 5,
@@ -1552,6 +1693,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_KABUTOPS] =
     {  //Kabutops
         .categoryName = _("SHELLFISH"),
         .height = 13,
@@ -1563,6 +1705,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_AERODACTYL] =
     {  //Aerodactyl
         .categoryName = _("FOSSIL"),
         .height = 18,
@@ -1574,6 +1717,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 302,
         .trainerOffset = 4,
     },
+    [NATIONAL_DEX_SNORLAX] =
     {  //Snorlax
         .categoryName = _("SLEEPING"),
         .height = 21,
@@ -1585,6 +1729,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 423,
         .trainerOffset = 11,
     },
+    [NATIONAL_DEX_ARTICUNO] =
     {  //Articuno
         .categoryName = _("FREEZE"),
         .height = 17,
@@ -1596,6 +1741,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 309,
         .trainerOffset = 2,
     },
+    [NATIONAL_DEX_ZAPDOS] =
     {  //Zapdos
         .categoryName = _("ELECTRIC"),
         .height = 16,
@@ -1607,6 +1753,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 318,
         .trainerOffset = 3,
     },
+    [NATIONAL_DEX_MOLTRES] =
     {  //Moltres
         .categoryName = _("FLAME"),
         .height = 20,
@@ -1618,6 +1765,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 387,
         .trainerOffset = 8,
     },
+    [NATIONAL_DEX_DRATINI] =
     {  //Dratini
         .categoryName = _("DRAGON"),
         .height = 18,
@@ -1629,6 +1777,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 386,
         .trainerOffset = 6,
     },
+    [NATIONAL_DEX_DRAGONAIR] =
     {  //Dragonair
         .categoryName = _("DRAGON"),
         .height = 40,
@@ -1640,6 +1789,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 411,
         .trainerOffset = 5,
     },
+    [NATIONAL_DEX_DRAGONITE] =
     {  //Dragonite
         .categoryName = _("DRAGON"),
         .height = 22,
@@ -1651,6 +1801,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 309,
         .trainerOffset = 4,
     },
+    [NATIONAL_DEX_MEWTWO] =
     {  //Mewtwo
         .categoryName = _("GENETIC"),
         .height = 20,
@@ -1662,6 +1813,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 309,
         .trainerOffset = 4,
     },
+    [NATIONAL_DEX_MEW] =
     {  //Mew
         .categoryName = _("NEW SPECIES"),
         .height = 4,
@@ -1673,6 +1825,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_CHIKORITA] =
     {  //Chikorita
         .categoryName = _("LEAF"),
         .height = 9,
@@ -1684,6 +1837,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_BAYLEEF] =
     {  //Bayleef
         .categoryName = _("LEAF"),
         .height = 12,
@@ -1695,6 +1849,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_MEGANIUM] =
     {  //Meganium
         .categoryName = _("HERB"),
         .height = 18,
@@ -1706,6 +1861,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 277,
         .trainerOffset = 1,
     },
+    [NATIONAL_DEX_CYNDAQUIL] =
     {  //Cyndaquil
         .categoryName = _("FIRE MOUSE"),
         .height = 5,
@@ -1717,6 +1873,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_QUILAVA] =
     {  //Quilava
         .categoryName = _("VOLCANO"),
         .height = 9,
@@ -1728,6 +1885,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_TYPHLOSION] =
     {  //Typhlosion
         .categoryName = _("VOLCANO"),
         .height = 17,
@@ -1739,6 +1897,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 268,
         .trainerOffset = 1,
     },
+    [NATIONAL_DEX_TOTODILE] =
     {  //Totodile
         .categoryName = _("BIG JAW"),
         .height = 6,
@@ -1750,6 +1909,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_CROCONAW] =
     {  //Croconaw
         .categoryName = _("BIG JAW"),
         .height = 11,
@@ -1761,6 +1921,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_FERALIGATR] =
     {  //Feraligatr
         .categoryName = _("BIG JAW"),
         .height = 23,
@@ -1772,6 +1933,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 342,
         .trainerOffset = 7,
     },
+    [NATIONAL_DEX_SENTRET] =
     {  //Sentret
         .categoryName = _("SCOUT"),
         .height = 8,
@@ -1783,6 +1945,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_FURRET] =
     {  //Furret
         .categoryName = _("LONG BODY"),
         .height = 18,
@@ -1794,6 +1957,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_HOOTHOOT] =
     {  //Hoothoot
         .categoryName = _("OWL"),
         .height = 7,
@@ -1805,6 +1969,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_NOCTOWL] =
     {  //Noctowl
         .categoryName = _("OWL"),
         .height = 16,
@@ -1816,6 +1981,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_LEDYBA] =
     {  //Ledyba
         .categoryName = _("FIVE STAR"),
         .height = 10,
@@ -1827,6 +1993,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_LEDIAN] =
     {  //Ledian
         .categoryName = _("FIVE STAR"),
         .height = 14,
@@ -1838,6 +2005,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_SPINARAK] =
     {  //Spinarak
         .categoryName = _("STRING SPIT"),
         .height = 5,
@@ -1849,6 +2017,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_ARIADOS] =
     {  //Ariados
         .categoryName = _("LONG LEG"),
         .height = 11,
@@ -1860,6 +2029,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_CROBAT] =
     {  //Crobat
         .categoryName = _("BAT"),
         .height = 18,
@@ -1871,6 +2041,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 281,
         .trainerOffset = 1,
     },
+    [NATIONAL_DEX_CHINCHOU] =
     {  //Chinchou
         .categoryName = _("ANGLER"),
         .height = 5,
@@ -1882,6 +2053,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_LANTURN] =
     {  //Lanturn
         .categoryName = _("LIGHT"),
         .height = 12,
@@ -1893,6 +2065,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_PICHU] =
     {  //Pichu
         .categoryName = _("TINY MOUSE"),
         .height = 3,
@@ -1904,6 +2077,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_CLEFFA] =
     {  //Cleffa
         .categoryName = _("STAR SHAPE"),
         .height = 3,
@@ -1915,6 +2089,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_IGGLYBUFF] =
     {  //Igglybuff
         .categoryName = _("BALLOON"),
         .height = 3,
@@ -1926,6 +2101,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_TOGEPI] =
     {  //Togepi
         .categoryName = _("SPIKE BALL"),
         .height = 3,
@@ -1937,6 +2113,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_TOGETIC] =
     {  //Togetic
         .categoryName = _("HAPPINESS"),
         .height = 6,
@@ -1948,6 +2125,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_NATU] =
     {  //Natu
         .categoryName = _("TINY BIRD"),
         .height = 2,
@@ -1959,6 +2137,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_XATU] =
     {  //Xatu
         .categoryName = _("MYSTIC"),
         .height = 15,
@@ -1970,6 +2149,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 318,
         .trainerOffset = 4,
     },
+    [NATIONAL_DEX_MAREEP] =
     {  //Mareep
         .categoryName = _("WOOL"),
         .height = 6,
@@ -1981,6 +2161,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_FLAAFFY] =
     {  //Flaaffy
         .categoryName = _("WOOL"),
         .height = 8,
@@ -1992,6 +2173,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_AMPHAROS] =
     {  //Ampharos
         .categoryName = _("LIGHT"),
         .height = 14,
@@ -2003,6 +2185,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_BELLOSSOM] =
     {  //Bellossom
         .categoryName = _("FLOWER"),
         .height = 4,
@@ -2014,6 +2197,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_MARILL] =
     {  //Marill
         .categoryName = _("AQUA MOUSE"),
         .height = 4,
@@ -2025,6 +2209,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_AZUMARILL] =
     {  //Azumarill
         .categoryName = _("AQUA RABBIT"),
         .height = 8,
@@ -2036,6 +2221,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_SUDOWOODO] =
     {  //Sudowoodo
         .categoryName = _("IMITATION"),
         .height = 12,
@@ -2047,6 +2233,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_POLITOED] =
     {  //Politoed
         .categoryName = _("FROG"),
         .height = 11,
@@ -2058,6 +2245,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_HOPPIP] =
     {  //Hoppip
         .categoryName = _("COTTONWEED"),
         .height = 4,
@@ -2069,6 +2257,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_SKIPLOOM] =
     {  //Skiploom
         .categoryName = _("COTTONWEED"),
         .height = 6,
@@ -2080,6 +2269,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_JUMPLUFF] =
     {  //Jumpluff
         .categoryName = _("COTTONWEED"),
         .height = 8,
@@ -2091,6 +2281,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_AIPOM] =
     {  //Aipom
         .categoryName = _("LONG TAIL"),
         .height = 8,
@@ -2102,6 +2293,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_SUNKERN] =
     {  //Sunkern
         .categoryName = _("SEED"),
         .height = 3,
@@ -2113,6 +2305,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_SUNFLORA] =
     {  //Sunflora
         .categoryName = _("SUN"),
         .height = 8,
@@ -2124,6 +2317,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_YANMA] =
     {  //Yanma
         .categoryName = _("CLEAR WING"),
         .height = 12,
@@ -2135,6 +2329,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_WOOPER] =
     {  //Wooper
         .categoryName = _("WATER FISH"),
         .height = 4,
@@ -2146,6 +2341,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_QUAGSIRE] =
     {  //Quagsire
         .categoryName = _("WATER FISH"),
         .height = 14,
@@ -2157,6 +2353,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_ESPEON] =
     {  //Espeon
         .categoryName = _("SUN"),
         .height = 9,
@@ -2168,6 +2365,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_UMBREON] =
     {  //Umbreon
         .categoryName = _("MOONLIGHT"),
         .height = 10,
@@ -2179,6 +2377,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_MURKROW] =
     {  //Murkrow
         .categoryName = _("DARKNESS"),
         .height = 5,
@@ -2190,6 +2389,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 1,
     },
+    [NATIONAL_DEX_SLOWKING] =
     {  //Slowking
         .categoryName = _("ROYAL"),
         .height = 20,
@@ -2201,6 +2401,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 309,
         .trainerOffset = 5,
     },
+    [NATIONAL_DEX_MISDREAVUS] =
     {  //Misdreavus
         .categoryName = _("SCREECH"),
         .height = 7,
@@ -2212,6 +2413,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_UNOWN] =
     {  //Unown
         .categoryName = _("SYMBOL"),
         .height = 5,
@@ -2223,6 +2425,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_WOBBUFFET] =
     {  //Wobbuffet
         .categoryName = _("PATIENT"),
         .height = 13,
@@ -2234,6 +2437,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_GIRAFARIG] =
     {  //Girafarig
         .categoryName = _("LONG NECK"),
         .height = 15,
@@ -2245,6 +2449,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_PINECO] =
     {  //Pineco
         .categoryName = _("BAGWORM"),
         .height = 6,
@@ -2256,6 +2461,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_FORRETRESS] =
     {  //Forretress
         .categoryName = _("BAGWORM"),
         .height = 12,
@@ -2267,6 +2473,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_DUNSPARCE] =
     {  //Dunsparce
         .categoryName = _("LAND SNAKE"),
         .height = 15,
@@ -2278,6 +2485,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_GLIGAR] =
     {  //Gligar
         .categoryName = _("FLYSCORPION"),
         .height = 11,
@@ -2289,6 +2497,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_STEELIX] =
     {  //Steelix
         .categoryName = _("IRON SNAKE"),
         .height = 92,
@@ -2300,6 +2509,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 516,
         .trainerOffset = 13,
     },
+    [NATIONAL_DEX_SNUBBULL] =
     {  //Snubbull
         .categoryName = _("FAIRY"),
         .height = 6,
@@ -2311,6 +2521,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_GRANBULL] =
     {  //Granbull
         .categoryName = _("FAIRY"),
         .height = 14,
@@ -2322,6 +2533,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_QWILFISH] =
     {  //Qwilfish
         .categoryName = _("BALLOON"),
         .height = 5,
@@ -2333,6 +2545,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_SCIZOR] =
     {  //Scizor
         .categoryName = _("PINCER"),
         .height = 18,
@@ -2344,6 +2557,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_SHUCKLE] =
     {  //Shuckle
         .categoryName = _("MOLD"),
         .height = 6,
@@ -2355,6 +2569,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_HERACROSS] =
     {  //Heracross
         .categoryName = _("SINGLE HORN"),
         .height = 15,
@@ -2366,6 +2581,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_SNEASEL] =
     {  //Sneasel
         .categoryName = _("SHARP CLAW"),
         .height = 9,
@@ -2377,6 +2593,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_TEDDIURSA] =
     {  //Teddiursa
         .categoryName = _("LITTLE BEAR"),
         .height = 6,
@@ -2388,6 +2605,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_URSARING] =
     {  //Ursaring
         .categoryName = _("HIBERNATOR"),
         .height = 18,
@@ -2399,6 +2617,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_SLUGMA] =
     {  //Slugma
         .categoryName = _("LAVA"),
         .height = 7,
@@ -2410,6 +2629,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_MAGCARGO] =
     {  //Magcargo
         .categoryName = _("LAVA"),
         .height = 8,
@@ -2421,6 +2641,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_SWINUB] =
     {  //Swinub
         .categoryName = _("PIG"),
         .height = 4,
@@ -2432,6 +2653,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_PILOSWINE] =
     {  //Piloswine
         .categoryName = _("SWINE"),
         .height = 11,
@@ -2443,6 +2665,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_CORSOLA] =
     {  //Corsola
         .categoryName = _("CORAL"),
         .height = 6,
@@ -2454,6 +2677,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_REMORAID] =
     {  //Remoraid
         .categoryName = _("JET"),
         .height = 6,
@@ -2465,6 +2689,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_OCTILLERY] =
     {  //Octillery
         .categoryName = _("JET"),
         .height = 9,
@@ -2476,6 +2701,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_DELIBIRD] =
     {  //Delibird
         .categoryName = _("DELIVERY"),
         .height = 9,
@@ -2487,6 +2713,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_MANTINE] =
     {  //Mantine
         .categoryName = _("KITE"),
         .height = 21,
@@ -2498,6 +2725,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 342,
         .trainerOffset = 7,
     },
+    [NATIONAL_DEX_SKARMORY] =
     {  //Skarmory
         .categoryName = _("ARMOR BIRD"),
         .height = 17,
@@ -2509,6 +2737,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 271,
         .trainerOffset = 1,
     },
+    [NATIONAL_DEX_HOUNDOUR] =
     {  //Houndour
         .categoryName = _("DARK"),
         .height = 6,
@@ -2520,6 +2749,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_HOUNDOOM] =
     {  //Houndoom
         .categoryName = _("DARK"),
         .height = 14,
@@ -2531,6 +2761,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_KINGDRA] =
     {  //Kingdra
         .categoryName = _("DRAGON"),
         .height = 18,
@@ -2542,6 +2773,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 287,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_PHANPY] =
     {  //Phanpy
         .categoryName = _("LONG NOSE"),
         .height = 5,
@@ -2553,6 +2785,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_DONPHAN] =
     {  //Donphan
         .categoryName = _("ARMOR"),
         .height = 11,
@@ -2564,6 +2797,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_PORYGON2] =
     {  //Porygon2
         .categoryName = _("VIRTUAL"),
         .height = 6,
@@ -2575,6 +2809,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_STANTLER] =
     {  //Stantler
         .categoryName = _("BIG HORN"),
         .height = 14,
@@ -2586,6 +2821,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_SMEARGLE] =
     {  //Smeargle
         .categoryName = _("PAINTER"),
         .height = 12,
@@ -2597,6 +2833,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_TYROGUE] =
     {  //Tyrogue
         .categoryName = _("SCUFFLE"),
         .height = 7,
@@ -2608,6 +2845,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_HITMONTOP] =
     {  //Hitmontop
         .categoryName = _("HANDSTAND"),
         .height = 14,
@@ -2619,6 +2857,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 257,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_SMOOCHUM] =
     {  //Smoochum
         .categoryName = _("KISS"),
         .height = 4,
@@ -2630,6 +2869,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_ELEKID] =
     {  //Elekid
         .categoryName = _("ELECTRIC"),
         .height = 6,
@@ -2641,6 +2881,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_MAGBY] =
     {  //Magby
         .categoryName = _("LIVE COAL"),
         .height = 7,
@@ -2652,6 +2893,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_MILTANK] =
     {  //Miltank
         .categoryName = _("MILK COW"),
         .height = 12,
@@ -2663,6 +2905,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_BLISSEY] =
     {  //Blissey
         .categoryName = _("HAPPINESS"),
         .height = 15,
@@ -2674,6 +2917,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 310,
         .trainerOffset = 3,
     },
+    [NATIONAL_DEX_RAIKOU] =
     {  //Raikou
         .categoryName = _("THUNDER"),
         .height = 19,
@@ -2685,6 +2929,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 345,
         .trainerOffset = 7,
     },
+    [NATIONAL_DEX_ENTEI] =
     {  //Entei
         .categoryName = _("VOLCANO"),
         .height = 21,
@@ -2696,6 +2941,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 345,
         .trainerOffset = 7,
     },
+    [NATIONAL_DEX_SUICUNE] =
     {  //Suicune
         .categoryName = _("AURORA"),
         .height = 20,
@@ -2707,6 +2953,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 345,
         .trainerOffset = 7,
     },
+    [NATIONAL_DEX_LARVITAR] =
     {  //Larvitar
         .categoryName = _("ROCK SKIN"),
         .height = 6,
@@ -2718,6 +2965,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_PUPITAR] =
     {  //Pupitar
         .categoryName = _("HARD SHELL"),
         .height = 12,
@@ -2729,6 +2977,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_TYRANITAR] =
     {  //Tyranitar
         .categoryName = _("ARMOR"),
         .height = 20,
@@ -2740,6 +2989,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 345,
         .trainerOffset = 7,
     },
+    [NATIONAL_DEX_LUGIA] =
     {  //Lugia
         .categoryName = _("DIVING"),
         .height = 52,
@@ -2751,6 +3001,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 721,
         .trainerOffset = 19,
     },
+    [NATIONAL_DEX_HO_OH] =
     {  //HoOh
         .categoryName = _("RAINBOW"),
         .height = 38,
@@ -2762,6 +3013,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 610,
         .trainerOffset = 17,
     },
+    [NATIONAL_DEX_CELEBI] =
     {  //Celebi
         .categoryName = _("TIME TRAVEL"),
         .height = 6,
@@ -2773,6 +3025,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_TREECKO] =
     {  //Treecko
         .categoryName = _("WOOD GECKO"),
         .height = 5,
@@ -2784,6 +3037,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_GROVYLE] =
     {  //Grovyle
         .categoryName = _("WOOD GECKO"),
         .height = 9,
@@ -2795,6 +3049,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_SCEPTILE] =
     {  //Sceptile
         .categoryName = _("FOREST"),
         .height = 17,
@@ -2806,6 +3061,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 275,
         .trainerOffset = 2,
     },
+    [NATIONAL_DEX_TORCHIC] =
     {  //Torchic
         .categoryName = _("CHICK"),
         .height = 4,
@@ -2817,6 +3073,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_COMBUSKEN] =
     {  //Combusken
         .categoryName = _("YOUNG FOWL"),
         .height = 9,
@@ -2828,6 +3085,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_BLAZIKEN] =
     {  //Blaziken
         .categoryName = _("BLAZE"),
         .height = 19,
@@ -2839,6 +3097,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 301,
         .trainerOffset = 4,
     },
+    [NATIONAL_DEX_MUDKIP] =
     {  //Mudkip
         .categoryName = _("MUD FISH"),
         .height = 4,
@@ -2850,6 +3109,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_MARSHTOMP] =
     {  //Marshtomp
         .categoryName = _("MUD FISH"),
         .height = 7,
@@ -2861,6 +3121,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_SWAMPERT] =
     {  //Swampert
         .categoryName = _("MUD FISH"),
         .height = 15,
@@ -2872,6 +3133,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_POOCHYENA] =
     {  //Poochyena
         .categoryName = _("BITE"),
         .height = 5,
@@ -2883,6 +3145,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_MIGHTYENA] =
     {  //Mightyena
         .categoryName = _("BITE"),
         .height = 10,
@@ -2894,6 +3157,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_ZIGZAGOON] =
     {  //Zigzagoon
         .categoryName = _("TINYRACCOON"),
         .height = 4,
@@ -2905,6 +3169,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_LINOONE] =
     {  //Linoone
         .categoryName = _("RUSHING"),
         .height = 5,
@@ -2916,6 +3181,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_WURMPLE] =
     {  //Wurmple
         .categoryName = _("WORM"),
         .height = 3,
@@ -2927,6 +3193,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_SILCOON] =
     {  //Silcoon
         .categoryName = _("COCOON"),
         .height = 6,
@@ -2938,6 +3205,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_BEAUTIFLY] =
     {  //Beautifly
         .categoryName = _("BUTTERFLY"),
         .height = 10,
@@ -2949,6 +3217,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_CASCOON] =
     {  //Cascoon
         .categoryName = _("COCOON"),
         .height = 7,
@@ -2960,6 +3229,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_DUSTOX] =
     {  //Dustox
         .categoryName = _("POISON MOTH"),
         .height = 12,
@@ -2971,6 +3241,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_LOTAD] =
     {  //Lotad
         .categoryName = _("WATER WEED"),
         .height = 5,
@@ -2982,6 +3253,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_LOMBRE] =
     {  //Lombre
         .categoryName = _("JOLLY"),
         .height = 12,
@@ -2993,6 +3265,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_LUDICOLO] =
     {  //Ludicolo
         .categoryName = _("CAREFREE"),
         .height = 15,
@@ -3004,6 +3277,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 268,
         .trainerOffset = -1,
     },
+    [NATIONAL_DEX_SEEDOT] =
     {  //Seedot
         .categoryName = _("ACORN"),
         .height = 5,
@@ -3015,6 +3289,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_NUZLEAF] =
     {  //Nuzleaf
         .categoryName = _("WILY"),
         .height = 10,
@@ -3026,6 +3301,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_SHIFTRY] =
     {  //Shiftry
         .categoryName = _("WICKED"),
         .height = 13,
@@ -3037,6 +3313,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_TAILLOW] =
     {  //Taillow
         .categoryName = _("TINYSWALLOW"),
         .height = 3,
@@ -3048,6 +3325,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_SWELLOW] =
     {  //Swellow
         .categoryName = _("SWALLOW"),
         .height = 7,
@@ -3059,6 +3337,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_WINGULL] =
     {  //Wingull
         .categoryName = _("SEAGULL"),
         .height = 6,
@@ -3070,6 +3349,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_PELIPPER] =
     {  //Pelipper
         .categoryName = _("WATER BIRD"),
         .height = 12,
@@ -3081,6 +3361,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_RALTS] =
     {  //Ralts
         .categoryName = _("FEELING"),
         .height = 4,
@@ -3092,6 +3373,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_KIRLIA] =
     {  //Kirlia
         .categoryName = _("EMOTION"),
         .height = 8,
@@ -3103,6 +3385,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_GARDEVOIR] =
     {  //Gardevoir
         .categoryName = _("EMBRACE"),
         .height = 16,
@@ -3114,6 +3397,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_SURSKIT] =
     {  //Surskit
         .categoryName = _("POND SKATER"),
         .height = 5,
@@ -3125,6 +3409,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_MASQUERAIN] =
     {  //Masquerain
         .categoryName = _("EYEBALL"),
         .height = 8,
@@ -3136,6 +3421,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_SHROOMISH] =
     {  //Shroomish
         .categoryName = _("MUSHROOM"),
         .height = 4,
@@ -3147,6 +3433,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_BRELOOM] =
     {  //Breloom
         .categoryName = _("MUSHROOM"),
         .height = 12,
@@ -3158,6 +3445,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_SLAKOTH] =
     {  //Slakoth
         .categoryName = _("SLACKER"),
         .height = 8,
@@ -3169,6 +3457,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_VIGOROTH] =
     {  //Vigoroth
         .categoryName = _("WILD MONKEY"),
         .height = 14,
@@ -3180,6 +3469,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_SLAKING] =
     {  //Slaking
         .categoryName = _("LAZY"),
         .height = 20,
@@ -3191,6 +3481,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 300,
         .trainerOffset = 1,
     },
+    [NATIONAL_DEX_NINCADA] =
     {  //Nincada
         .categoryName = _("TRAINEE"),
         .height = 5,
@@ -3202,6 +3493,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_NINJASK] =
     {  //Ninjask
         .categoryName = _("NINJA"),
         .height = 8,
@@ -3213,6 +3505,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_SHEDINJA] =
     {  //Shedinja
         .categoryName = _("SHED"),
         .height = 8,
@@ -3224,6 +3517,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_WHISMUR] =
     {  //Whismur
         .categoryName = _("WHISPER"),
         .height = 6,
@@ -3235,6 +3529,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_LOUDRED] =
     {  //Loudred
         .categoryName = _("BIG VOICE"),
         .height = 10,
@@ -3246,6 +3541,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_EXPLOUD] =
     {  //Exploud
         .categoryName = _("LOUD NOISE"),
         .height = 15,
@@ -3257,6 +3553,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_MAKUHITA] =
     {  //Makuhita
         .categoryName = _("GUTS"),
         .height = 10,
@@ -3268,6 +3565,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_HARIYAMA] =
     {  //Hariyama
         .categoryName = _("ARM THRUST"),
         .height = 23,
@@ -3279,6 +3577,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 343,
         .trainerOffset = 7,
     },
+    [NATIONAL_DEX_AZURILL] =
     {  //Azurill
         .categoryName = _("POLKA DOT"),
         .height = 2,
@@ -3290,6 +3589,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_NOSEPASS] =
     {  //Nosepass
         .categoryName = _("COMPASS"),
         .height = 10,
@@ -3301,6 +3601,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 289,
         .trainerOffset = 3,
     },
+    [NATIONAL_DEX_SKITTY] =
     {  //Skitty
         .categoryName = _("KITTEN"),
         .height = 6,
@@ -3312,6 +3613,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_DELCATTY] =
     {  //Delcatty
         .categoryName = _("PRIM"),
         .height = 11,
@@ -3323,6 +3625,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_SABLEYE] =
     {  //Sableye
         .categoryName = _("DARKNESS"),
         .height = 5,
@@ -3334,6 +3637,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_MAWILE] =
     {  //Mawile
         .categoryName = _("DECEIVER"),
         .height = 6,
@@ -3345,6 +3649,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_ARON] =
     {  //Aron
         .categoryName = _("IRON ARMOR"),
         .height = 4,
@@ -3356,6 +3661,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_LAIRON] =
     {  //Lairon
         .categoryName = _("IRON ARMOR"),
         .height = 9,
@@ -3367,6 +3673,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_AGGRON] =
     {  //Aggron
         .categoryName = _("IRON ARMOR"),
         .height = 21,
@@ -3378,6 +3685,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 350,
         .trainerOffset = 6,
     },
+    [NATIONAL_DEX_MEDITITE] =
     {  //Meditite
         .categoryName = _("MEDITATE"),
         .height = 6,
@@ -3389,6 +3697,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_MEDICHAM] =
     {  //Medicham
         .categoryName = _("MEDITATE"),
         .height = 13,
@@ -3400,6 +3709,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_ELECTRIKE] =
     {  //Electrike
         .categoryName = _("LIGHTNING"),
         .height = 6,
@@ -3411,6 +3721,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_MANECTRIC] =
     {  //Manectric
         .categoryName = _("DISCHARGE"),
         .height = 15,
@@ -3422,6 +3733,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 257,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_PLUSLE] =
     {  //Plusle
         .categoryName = _("CHEERING"),
         .height = 4,
@@ -3433,6 +3745,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_MINUN] =
     {  //Minun
         .categoryName = _("CHEERING"),
         .height = 4,
@@ -3444,6 +3757,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_VOLBEAT] =
     {  //Volbeat
         .categoryName = _("FIREFLY"),
         .height = 7,
@@ -3455,6 +3769,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_ILLUMISE] =
     {  //Illumise
         .categoryName = _("FIREFLY"),
         .height = 6,
@@ -3466,6 +3781,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_ROSELIA] =
     {  //Roselia
         .categoryName = _("THORN"),
         .height = 3,
@@ -3477,6 +3793,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_GULPIN] =
     {  //Gulpin
         .categoryName = _("STOMACH"),
         .height = 4,
@@ -3488,6 +3805,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_SWALOT] =
     {  //Swalot
         .categoryName = _("POISON BAG"),
         .height = 17,
@@ -3499,6 +3817,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 345,
         .trainerOffset = 3,
     },
+    [NATIONAL_DEX_CARVANHA] =
     {  //Carvanha
         .categoryName = _("SAVAGE"),
         .height = 8,
@@ -3510,6 +3829,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_SHARPEDO] =
     {  //Sharpedo
         .categoryName = _("BRUTAL"),
         .height = 18,
@@ -3521,6 +3841,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 317,
         .trainerOffset = 3,
     },
+    [NATIONAL_DEX_WAILMER] =
     {  //Wailmer
         .categoryName = _("BALL WHALE"),
         .height = 20,
@@ -3532,6 +3853,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 493,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_WAILORD] =
     {  //Wailord
         .categoryName = _("FLOAT WHALE"),
         .height = 145,
@@ -3543,6 +3865,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 1352,
         .trainerOffset = 18,
     },
+    [NATIONAL_DEX_NUMEL] =
     {  //Numel
         .categoryName = _("NUMB"),
         .height = 7,
@@ -3554,6 +3877,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_CAMERUPT] =
     {  //Camerupt
         .categoryName = _("ERUPTION"),
         .height = 19,
@@ -3565,6 +3889,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 345,
         .trainerOffset = 6,
     },
+    [NATIONAL_DEX_TORKOAL] =
     {  //Torkoal
         .categoryName = _("COAL"),
         .height = 5,
@@ -3576,6 +3901,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_SPOINK] =
     {  //Spoink
         .categoryName = _("BOUNCE"),
         .height = 7,
@@ -3587,6 +3913,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_GRUMPIG] =
     {  //Grumpig
         .categoryName = _("MANIPULATE"),
         .height = 9,
@@ -3598,6 +3925,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_SPINDA] =
     {  //Spinda
         .categoryName = _("SPOT PANDA"),
         .height = 11,
@@ -3609,6 +3937,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_TRAPINCH] =
     {  //Trapinch
         .categoryName = _("ANT PIT"),
         .height = 7,
@@ -3620,6 +3949,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_VIBRAVA] =
     {  //Vibrava
         .categoryName = _("VIBRATION"),
         .height = 11,
@@ -3631,6 +3961,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_FLYGON] =
     {  //Flygon
         .categoryName = _("MYSTIC"),
         .height = 20,
@@ -3642,6 +3973,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 268,
         .trainerOffset = 1,
     },
+    [NATIONAL_DEX_CACNEA] =
     {  //Cacnea
         .categoryName = _("CACTUS"),
         .height = 4,
@@ -3653,6 +3985,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_CACTURNE] =
     {  //Cacturne
         .categoryName = _("SCARECROW"),
         .height = 13,
@@ -3664,6 +3997,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_SWABLU] =
     {  //Swablu
         .categoryName = _("COTTON BIRD"),
         .height = 4,
@@ -3675,6 +4009,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_ALTARIA] =
     {  //Altaria
         .categoryName = _("HUMMING"),
         .height = 11,
@@ -3686,6 +4021,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_ZANGOOSE] =
     {  //Zangoose
         .categoryName = _("CAT FERRET"),
         .height = 13,
@@ -3697,6 +4033,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_SEVIPER] =
     {  //Seviper
         .categoryName = _("FANG SNAKE"),
         .height = 27,
@@ -3708,6 +4045,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_LUNATONE] =
     {  //Lunatone
         .categoryName = _("METEORITE"),
         .height = 10,
@@ -3719,6 +4057,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_SOLROCK] =
     {  //Solrock
         .categoryName = _("METEORITE"),
         .height = 12,
@@ -3730,6 +4069,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_BARBOACH] =
     {  //Barboach
         .categoryName = _("WHISKERS"),
         .height = 4,
@@ -3741,6 +4081,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_WHISCASH] =
     {  //Whiscash
         .categoryName = _("WHISKERS"),
         .height = 9,
@@ -3752,6 +4093,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_CORPHISH] =
     {  //Corphish
         .categoryName = _("RUFFIAN"),
         .height = 6,
@@ -3763,6 +4105,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_CRAWDAUNT] =
     {  //Crawdaunt
         .categoryName = _("ROGUE"),
         .height = 11,
@@ -3774,6 +4117,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_BALTOY] =
     {  //Baltoy
         .categoryName = _("CLAY DOLL"),
         .height = 5,
@@ -3785,6 +4129,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_CLAYDOL] =
     {  //Claydol
         .categoryName = _("CLAY DOLL"),
         .height = 15,
@@ -3796,6 +4141,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 280,
         .trainerOffset = 1,
     },
+    [NATIONAL_DEX_LILEEP] =
     {  //Lileep
         .categoryName = _("SEA LILY"),
         .height = 10,
@@ -3807,6 +4153,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_CRADILY] =
     {  //Cradily
         .categoryName = _("BARNACLE"),
         .height = 15,
@@ -3818,6 +4165,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_ANORITH] =
     {  //Anorith
         .categoryName = _("OLD SHRIMP"),
         .height = 7,
@@ -3829,6 +4177,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_ARMALDO] =
     {  //Armaldo
         .categoryName = _("PLATE"),
         .height = 15,
@@ -3840,6 +4189,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 271,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_FEEBAS] =
     {  //Feebas
         .categoryName = _("FISH"),
         .height = 6,
@@ -3851,6 +4201,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_MILOTIC] =
     {  //Milotic
         .categoryName = _("TENDER"),
         .height = 62,
@@ -3862,6 +4213,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 360,
         .trainerOffset = 7,
     },
+    [NATIONAL_DEX_CASTFORM] =
     {  //Castform
         .categoryName = _("WEATHER"),
         .height = 3,
@@ -3873,6 +4225,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_KECLEON] =
     {  //Kecleon
         .categoryName = _("COLOR SWAP"),
         .height = 10,
@@ -3884,6 +4237,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_SHUPPET] =
     {  //Shuppet
         .categoryName = _("PUPPET"),
         .height = 6,
@@ -3895,6 +4249,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_BANETTE] =
     {  //Banette
         .categoryName = _("MARIONETTE"),
         .height = 11,
@@ -3906,6 +4261,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_DUSKULL] =
     {  //Duskull
         .categoryName = _("REQUIEM"),
         .height = 8,
@@ -3917,6 +4273,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_DUSCLOPS] =
     {  //Dusclops
         .categoryName = _("BECKON"),
         .height = 16,
@@ -3928,6 +4285,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 299,
         .trainerOffset = 1,
     },
+    [NATIONAL_DEX_TROPIUS] =
     {  //Tropius
         .categoryName = _("FRUIT"),
         .height = 20,
@@ -3939,6 +4297,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 344,
         .trainerOffset = 7,
     },
+    [NATIONAL_DEX_CHIMECHO] =
     {  //Chimecho
         .categoryName = _("WIND CHIME"),
         .height = 6,
@@ -3950,6 +4309,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_ABSOL] =
     {  //Absol
         .categoryName = _("DISASTER"),
         .height = 12,
@@ -3961,6 +4321,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_WYNAUT] =
     {  //Wynaut
         .categoryName = _("BRIGHT"),
         .height = 6,
@@ -3972,6 +4333,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_SNORUNT] =
     {  //Snorunt
         .categoryName = _("SNOW HAT"),
         .height = 7,
@@ -3983,6 +4345,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_GLALIE] =
     {  //Glalie
         .categoryName = _("FACE"),
         .height = 15,
@@ -3994,6 +4357,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 344,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_SPHEAL] =
     {  //Spheal
         .categoryName = _("CLAP"),
         .height = 8,
@@ -4005,6 +4369,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_SEALEO] =
     {  //Sealeo
         .categoryName = _("BALL ROLL"),
         .height = 11,
@@ -4016,6 +4381,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_WALREIN] =
     {  //Walrein
         .categoryName = _("ICE BREAK"),
         .height = 14,
@@ -4027,6 +4393,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_CLAMPERL] =
     {  //Clamperl
         .categoryName = _("BIVALVE"),
         .height = 4,
@@ -4038,6 +4405,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_HUNTAIL] =
     {  //Huntail
         .categoryName = _("DEEP SEA"),
         .height = 17,
@@ -4049,6 +4417,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_GOREBYSS] =
     {  //Gorebyss
         .categoryName = _("SOUTH SEA"),
         .height = 18,
@@ -4060,6 +4429,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_RELICANTH] =
     {  //Relicanth
         .categoryName = _("LONGEVITY"),
         .height = 10,
@@ -4071,6 +4441,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_LUVDISC] =
     {  //Luvdisc
         .categoryName = _("RENDEZVOUS"),
         .height = 6,
@@ -4082,6 +4453,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_BAGON] =
     {  //Bagon
         .categoryName = _("ROCK HEAD"),
         .height = 6,
@@ -4093,6 +4465,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_SHELGON] =
     {  //Shelgon
         .categoryName = _("ENDURANCE"),
         .height = 11,
@@ -4104,6 +4477,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_SALAMENCE] =
     {  //Salamence
         .categoryName = _("DRAGON"),
         .height = 15,
@@ -4115,6 +4489,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_BELDUM] =
     {  //Beldum
         .categoryName = _("IRON BALL"),
         .height = 6,
@@ -4126,6 +4501,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_METANG] =
     {  //Metang
         .categoryName = _("IRON CLAW"),
         .height = 12,
@@ -4137,6 +4513,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_METAGROSS] =
     {  //Metagross
         .categoryName = _("IRON LEG"),
         .height = 16,
@@ -4148,6 +4525,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 447,
         .trainerOffset = 9,
     },
+    [NATIONAL_DEX_REGIROCK] =
     {  //Regirock
         .categoryName = _("ROCK PEAK"),
         .height = 17,
@@ -4159,6 +4537,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 309,
         .trainerOffset = 1,
     },
+    [NATIONAL_DEX_REGICE] =
     {  //Regice
         .categoryName = _("ICEBERG"),
         .height = 18,
@@ -4170,6 +4549,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 301,
         .trainerOffset = 2,
     },
+    [NATIONAL_DEX_REGISTEEL] =
     {  //Registeel
         .categoryName = _("IRON"),
         .height = 19,
@@ -4181,6 +4561,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 359,
         .trainerOffset = 6,
     },
+    [NATIONAL_DEX_LATIAS] =
     {  //Latias
         .categoryName = _("EON"),
         .height = 14,
@@ -4192,6 +4573,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_LATIOS] =
     {  //Latios
         .categoryName = _("EON"),
         .height = 20,
@@ -4203,6 +4585,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 294,
         .trainerOffset = 3,
     },
+    [NATIONAL_DEX_KYOGRE] =
     {  //Kyogre
         .categoryName = _("SEA BASIN"),
         .height = 45,
@@ -4214,6 +4597,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 614,
         .trainerOffset = 13,
     },
+    [NATIONAL_DEX_GROUDON] =
     {  //Groudon
         .categoryName = _("CONTINENT"),
         .height = 35,
@@ -4225,6 +4609,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 515,
         .trainerOffset = 14,
     },
+    [NATIONAL_DEX_RAYQUAZA] =
     {  //Rayquaza
         .categoryName = _("SKY HIGH"),
         .height = 70,
@@ -4236,6 +4621,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 448,
         .trainerOffset = 12,
     },
+    [NATIONAL_DEX_JIRACHI] =
     {  //Jirachi
         .categoryName = _("WISH"),
         .height = 3,
@@ -4247,6 +4633,7 @@ const struct PokedexEntry gPokedexEntries[] =
         .trainerScale = 256,
         .trainerOffset = 0,
     },
+    [NATIONAL_DEX_DEOXYS] =
     {  //Deoxys
         .categoryName = _("DNA"),
         .height = 17,
