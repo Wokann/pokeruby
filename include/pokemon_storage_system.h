@@ -109,7 +109,7 @@ struct PokemonStorageSystemData {
     u16 scrollUnused6;
     u8 boxTitleTiles[0x400];
     u8 boxTitleCycleId;
-    u16 boxTitlePal[0x10];
+    u16 boxTitlePal[PLTT_SIZE_4BPP / sizeof(u16)];
     u16 boxTitlePalOffset;
     u16 boxTitleAltPalOffset;
     struct Sprite *curBoxTitleSprites[2];
@@ -120,7 +120,7 @@ struct PokemonStorageSystemData {
     u16 unkUnused1;
     s16 wallpaperSetId;
     s16 wallpaperId;
-    u16 wallpaperTilemap[360];
+    u16 wallpaperTilemap[20 * 18];
     u8 wallpaperChangeState;
     struct Sprite *movingMonSprite;
     struct Sprite *partySprites[PARTY_SIZE]; // party

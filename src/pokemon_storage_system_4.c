@@ -7,6 +7,7 @@
 #include "ewram.h"
 #include "data.h"
 #include "constants/moves.h"
+#include "constants/items.h"
 #include "constants/species.h"
 #include "palette.h"
 #include "string_util.h"
@@ -17,6 +18,93 @@
 #include "pokemon_storage_system.h"
 #include "sound.h"
 #include "constants/songs.h"
+
+enum {
+    CURSOR_AREA_IN_BOX,
+    CURSOR_AREA_IN_PARTY,
+    CURSOR_AREA_BOX_TITLE,
+    CURSOR_AREA_BUTTONS,
+};
+
+enum {
+    CURSOR_ANIM_BOUNCE,
+    CURSOR_ANIM_STILL,
+    CURSOR_ANIM_OPEN,
+    CURSOR_ANIM_FIST,
+};
+
+enum {
+    MODE_PARTY,
+    MODE_BOX,
+    MODE_MOVE,
+};
+
+enum {
+    CHANGE_GRAB,
+    CHANGE_PLACE,
+    CHANGE_SHIFT,
+};
+
+enum {
+    MENU_CANCEL,
+    MENU_STORE,
+    MENU_WITHDRAW,
+    MENU_MOVE,
+    MENU_SHIFT,
+    MENU_PLACE,
+    MENU_SUMMARY,
+    MENU_RELEASE,
+    MENU_MARK,
+    MENU_JUMP,
+    MENU_WALLPAPER,
+    MENU_NAME,
+    MENU_SCENERY_1,
+    MENU_SCENERY_2,
+    MENU_SCENERY_3,
+    MENU_ETCETERA,
+    MENU_FOREST,
+    MENU_CITY,
+    MENU_DESERT,
+    MENU_SAVANNA,
+    MENU_CRAG,
+    MENU_VOLCANO,
+    MENU_SNOW,
+    MENU_CAVE,
+    MENU_BEACH,
+    MENU_SEAFLOOR,
+    MENU_RIVER,
+    MENU_SKY,
+    MENU_POLKADOT,
+    MENU_POKECENTER,
+    MENU_MACHINE,
+    MENU_SIMPLE,
+};
+
+enum {
+    INPUT_NONE = 0,
+    INPUT_MOVE_CURSOR = 1,
+    INPUT_CLOSE_BOX = 4,
+    INPUT_SHOW_PARTY = 5,
+    INPUT_HIDE_PARTY = 6,
+    INPUT_BOX_OPTIONS = 7,
+    INPUT_IN_MENU = 8,
+    INPUT_SCROLL_RIGHT = 9,
+    INPUT_SCROLL_LEFT = 10,
+    INPUT_DEPOSIT = 11,
+    INPUT_WITHDRAW = 12,
+    INPUT_MOVE_MON = 13,
+    INPUT_SHIFT_MON = 14,
+    INPUT_PLACE_MON = 15,
+    INPUT_PRESSED_B = 16,
+};
+
+enum {
+    GFXTAG_BOX_TITLE = 3,
+    GFXTAG_BOX_TITLE_ALT = 4,
+    GFXTAG_ARROW = 6,
+    PALTAG_BOX_TITLE = 0xDAC8,
+};
+
 // Static type declarations
 
 struct Wallpaper {
@@ -34,12 +122,12 @@ EWRAM_DATA u8 unk_2038790 = 0;
 EWRAM_DATA u32 unk_2038794 = 0;
 EWRAM_DATA u32 unk_2038798 = 0;
 #endif
-EWRAM_DATA static s8 sCursorArea = 0;
+EWRAM_DATA static s8 sCursorArea = CURSOR_AREA_IN_BOX;
 EWRAM_DATA static s8 sCursorPosition = 0;
 EWRAM_DATA static bool8 sIsMonBeingMoved = FALSE;
 EWRAM_DATA static u8 sMovingMonOrigBoxId = 0;
 EWRAM_DATA static u8 sMovingMonOrigBoxPos = 0;
-EWRAM_DATA static bool8 sAutoActionOn = 0;
+EWRAM_DATA static bool8 sAutoActionOn = FALSE;
 EWRAM_DATA static u8 sSavedCursorPosition = 0;
 EWRAM_DATA static struct UnkUtil *sUnkUtil = NULL;
 
@@ -91,12 +179,12 @@ static void UnkUtil_DmaRun(struct UnkUtilData*);
 const u16 PCPal_Arrow[] = INCBIN_U16("graphics/pokemon_storage/arrow.gbapal");
 static const u8 sArrow_Gfx[] = INCBIN_U8("graphics/pokemon_storage/arrow.4bpp");
 
-static const struct SpriteSheet sSpriteSheet_Arrow = {sArrow_Gfx, 0x80, 6};
+static const struct SpriteSheet sSpriteSheet_Arrow = {sArrow_Gfx, sizeof(sArrow_Gfx), GFXTAG_ARROW};
 const struct SpritePalette gUnknown_083BB290 = {PCPal_Arrow, 0xdacf};
 
 static const struct OamData sOamData_BoxTitle = {
-    .shape = ST_OAM_H_RECTANGLE,
-    .size = 2,
+    .shape = SPRITE_SHAPE(32x16),
+    .size = SPRITE_SIZE(32x16),
     .priority = 2
 };
 
@@ -116,17 +204,17 @@ static const union AnimCmd *const sAnims_BoxTitle[] = {
 };
 
 static const struct SpriteTemplate sSpriteTemplate_BoxTitle = {
-    3,
-    0xdac8,
-    &sOamData_BoxTitle,
-    sAnims_BoxTitle,
-    NULL,
-    gDummySpriteAffineAnimTable,
-    SpriteCallbackDummy
+    .tileTag = GFXTAG_BOX_TITLE,
+    .paletteTag = PALTAG_BOX_TITLE,
+    .oam = &sOamData_BoxTitle,
+    .anims = sAnims_BoxTitle,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCallbackDummy
 };
 
 static const struct OamData sOamData_Arrow = {
-    .shape = ST_OAM_V_RECTANGLE,
+    .shape = SPRITE_SHAPE(8x16),
     .priority = 2
 };
 
@@ -146,13 +234,13 @@ static const union AnimCmd *const sAnims_Arrow[] = {
 };
 
 static const struct SpriteTemplate sSpriteTemplate_Arrow = {
-    6,
-    0xdacf,
-    &sOamData_Arrow,
-    sAnims_Arrow,
-    NULL,
-    gDummySpriteAffineAnimTable,
-    SpriteCB_Arrow
+    .tileTag = GFXTAG_ARROW,
+    .paletteTag = 0xdacf,
+    .oam = &sOamData_Arrow,
+    .anims = sAnims_Arrow,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCB_Arrow
 };
 
 const u16 HandCursorPalette[] = INCBIN_U16("graphics/pokemon_storage/hand_cursor_pal.bin");
@@ -161,9 +249,9 @@ const u8 gHandCursor_Gfx[] = INCBIN_U8("graphics/pokemon_storage/hand_cursor.4bp
 const u8 gHandCursorShadow_Gfx[] = INCBIN_U8("graphics/pokemon_storage/hand_cursor_shadow.4bpp");
 
 static bool8 (*const sPlaceChangeFuncs[])(void) = {
-    MonPlaceChange_Grab,
-    MonPlaceChange_Place,
-    MonPlaceChange_Shift
+    [CHANGE_GRAB] = MonPlaceChange_Grab,
+    [CHANGE_PLACE] = MonPlaceChange_Place,
+    [CHANGE_SHIFT] = MonPlaceChange_Shift
 };
 
 extern const struct SpriteSheet gHandCursorSpriteSheets[3];
@@ -179,7 +267,7 @@ void sub_8099BF8(u8 boxId)
 {
     gPokemonStorageSystemPtr->wallpaperOffset = FALSE;
     gPokemonStorageSystemPtr->bg2_X = 0;
-    DmaFill32(3, 0, BG_SCREEN_ADDR(26), 0x1000);
+    DmaFill32(3, 0, BG_SCREEN_ADDR(26), 2 * BG_SCREEN_SIZE);
     LoadWallpaperGfx(boxId, 0);
     InitBoxTitle(boxId);
     CreateBoxScrollArrows();
@@ -230,10 +318,10 @@ static s8 DetermineBoxScrollDirection(u8 boxId)
 
     for (i = 0; currentBox != boxId; i++)
     {
-        if (++currentBox >= 14)
+        if (++currentBox >= TOTAL_BOXES_COUNT)
             currentBox = 0;
     }
-    return i <= 6 ? 1 : -1;
+    return i <= (TOTAL_BOXES_COUNT / 2 - 1) ? 1 : -1;
 }
 
 void SetWallpaperForCurrentBox(u8 wallpaperId)
@@ -281,7 +369,7 @@ static void LoadWallpaperGfx(u8 boxId, s8 direction)
         ClearLowestWallpaperTiles(BG_SCREEN_ADDR(26));
     }
     wallpaper = sWallpapers +gPokemonStorage.boxWallpapers[boxId];
-    LoadPalette(wallpaper->palettes, gPokemonStorageSystemPtr->wallpaperOffset * 0x30 + 0x40, 0x60);
+    LoadPalette(wallpaper->palettes, gPokemonStorageSystemPtr->wallpaperOffset * BG_PLTT_ID(3) + BG_PLTT_ID(4), 3 * PLTT_SIZE_4BPP);
     LZ77UnCompWram(wallpaper->tilemap, gPokemonStorageSystemPtr->wallpaperTilemap);
     CopyWallpaperTilemap(BG_SCREEN_ADDR(26), gPokemonStorageSystemPtr->wallpaperTilemap, direction, gPokemonStorageSystemPtr->wallpaperOffset);
     LZ77UnCompVram(wallpaper->tiles, BG_CHAR_ADDR(2) + (gPokemonStorageSystemPtr->wallpaperOffset << 13));
@@ -314,7 +402,7 @@ static void CopyWallpaperTilemap(u16 *buffer, const u16 *tilemap, s8 direction, 
 
     s16 rectWidth; // The width of the wallpaper, or it's first half.
     s16 rectWidth2; // Used in case of two halves.
-    s16 rectX = ((gPokemonStorageSystemPtr->bg2_X / 8 + 10) + (direction * 24)) & 0x3F;
+    s16 rectX = ((gPokemonStorageSystemPtr->bg2_X / TILE_WIDTH + 10) + (direction * 24)) & 0x3F;
 
     s16 fillX; // For blanking; used when direction is set.
 
@@ -423,7 +511,7 @@ static void CopyWallpaperTilemap(u16 *buffer, const u16 *tilemap, s8 direction, 
 static void ClearLowestWallpaperTiles(u16 *buffer)
 {
     u16 x;
-    s16 rectX = ((gPokemonStorageSystemPtr->bg2_X / 8) + 30) & 0x3F;
+    s16 rectX = ((gPokemonStorageSystemPtr->bg2_X / TILE_WIDTH) + 30) & 0x3F;
 
     if (rectX < 32)
         buffer += rectX + 0x260;
@@ -445,12 +533,12 @@ static void ClearLowestWallpaperTiles(u16 *buffer)
 void sub_809A1BC(const u8 *dst, const u8 *string)
 {
     u8 *r5 = gUnknown_083B6DB8;
-    DmaClear16(3, r5, 0x200);
+    DmaClear16(3, r5, 16 * TILE_SIZE_4BPP);
     Text_InitWindow8004E3C(&gWindowTemplate_81E6D38, r5, string);
-    DmaCopy16(3, r5 + 0x000, dst + 0x000, 0x80);
-    DmaCopy16(3, r5 + 0x100, dst + 0x080, 0x80);
-    DmaCopy16(3, r5 + 0x080, dst + 0x100, 0x80);
-    DmaCopy16(3, r5 + 0x180, dst + 0x180, 0x80);
+    DmaCopy16(3, r5 + 0x000, dst + 0x000, 4 * TILE_SIZE_4BPP);
+    DmaCopy16(3, r5 + 8 * TILE_SIZE_4BPP, dst + 4 * TILE_SIZE_4BPP, 4 * TILE_SIZE_4BPP);
+    DmaCopy16(3, r5 + 4 * TILE_SIZE_4BPP, dst + 8 * TILE_SIZE_4BPP, 4 * TILE_SIZE_4BPP);
+    DmaCopy16(3, r5 + 12 * TILE_SIZE_4BPP, dst + 12 * TILE_SIZE_4BPP, 4 * TILE_SIZE_4BPP);
 }
 
 static const struct SpriteTemplate sSpriteTemplate_BoxTitle;
@@ -461,10 +549,10 @@ static void InitBoxTitle(u8 boxId)
     s16 x;
     u16 i;
 
-    struct SpriteSheet spriteSheet = {gPokemonStorageSystemPtr->boxTitleTiles, 0x200, 3};
+    struct SpriteSheet spriteSheet = {gPokemonStorageSystemPtr->boxTitleTiles, 16 * TILE_SIZE_4BPP, GFXTAG_BOX_TITLE};
     struct SpritePalette palettes[] = {
-        {gPokemonStorageSystemPtr->boxTitlePal, 0xdac8},
-        {gPokemonStorageSystemPtr->boxTitlePal, 0xdac9},
+        {gPokemonStorageSystemPtr->boxTitlePal, PALTAG_BOX_TITLE},
+        {gPokemonStorageSystemPtr->boxTitlePal, (PALTAG_BOX_TITLE + 1)},
         {}
     };
 
@@ -473,16 +561,16 @@ static void InitBoxTitle(u8 boxId)
     gPokemonStorageSystemPtr->boxTitlePal[15] = sBoxTitleColors[wallpaperId][1];
     LoadSpritePalettes(palettes);
     gPokemonStorageSystemPtr->wallpaperPalBits = 0x3f0;
-    tagIndex = IndexOfSpritePaletteTag(0xdac8);
-    gPokemonStorageSystemPtr->boxTitlePalOffset = 0x10e + 16 * tagIndex;
+    tagIndex = IndexOfSpritePaletteTag(PALTAG_BOX_TITLE);
+    gPokemonStorageSystemPtr->boxTitlePalOffset = OBJ_PLTT_ID(tagIndex) + 14;
     gPokemonStorageSystemPtr->wallpaperPalBits |= 0x10000 << tagIndex;
-    tagIndex = IndexOfSpritePaletteTag(0xdac9);
-    gPokemonStorageSystemPtr->boxTitleAltPalOffset = 0x10e + 16 * tagIndex;
+    tagIndex = IndexOfSpritePaletteTag((PALTAG_BOX_TITLE + 1));
+    gPokemonStorageSystemPtr->boxTitleAltPalOffset = OBJ_PLTT_ID(tagIndex) + 14;
     gPokemonStorageSystemPtr->wallpaperPalBits |= 0x10000 << tagIndex;
     sub_809A1BC(gPokemonStorageSystemPtr->boxTitleTiles, gPokemonStorage.boxNames[boxId]);
     LoadSpriteSheet(&spriteSheet);
     x = sub_809A6D0(GetStringWidthInMenuWindow(gPokemonStorage.boxNames[boxId]));
-    for (i = 0; i < 2; i++)
+    for (i = 0; i < (int)ARRAY_COUNT(gPokemonStorageSystemPtr->curBoxTitleSprites); i++)
     {
         u8 spriteId = CreateSprite(&sSpriteTemplate_BoxTitle, x + i * 32, 0x1c, 23);
         gPokemonStorageSystemPtr->curBoxTitleSprites[i] = gSprites + spriteId;
@@ -491,44 +579,50 @@ static void InitBoxTitle(u8 boxId)
     gPokemonStorageSystemPtr->boxTitleCycleId = 0;
 }
 
+#define sSpeed         data[0]
+#define sIncomingX     data[1]
+#define sIncomingDelay data[2]
+#define sOutgoingDelay data[1]
+#define sOutgoingX     data[2]
+
 static void CreateIncomingBoxTitle(u8 boxId, s8 direction)
 {
     u16 palOffset;
     s16 x;
     s16 adjustedX;
     u16 i;
-    struct SpriteSheet spriteSheet = {gPokemonStorageSystemPtr->boxTitleTiles, 0x200, 3};
+    struct SpriteSheet spriteSheet = {gPokemonStorageSystemPtr->boxTitleTiles, 16 * TILE_SIZE_4BPP, GFXTAG_BOX_TITLE};
     struct SpriteTemplate template = sSpriteTemplate_BoxTitle;
 
     gPokemonStorageSystemPtr->boxTitleCycleId = gPokemonStorageSystemPtr->boxTitleCycleId ? FALSE : TRUE;
     if (gPokemonStorageSystemPtr->boxTitleCycleId == 0)
     {
-        spriteSheet.tag = 3;
+        spriteSheet.tag = GFXTAG_BOX_TITLE;
         palOffset = gPokemonStorageSystemPtr->boxTitlePalOffset;
     }
     else
     {
-        spriteSheet.tag = 4;
+        spriteSheet.tag = GFXTAG_BOX_TITLE_ALT;
         palOffset = gPokemonStorageSystemPtr->boxTitlePalOffset;
-        template.tileTag = 4;
-        template.paletteTag = 0xdac9;
+        template.tileTag = GFXTAG_BOX_TITLE_ALT;
+        template.paletteTag = (PALTAG_BOX_TITLE + 1);
     }
     sub_809A1BC(gPokemonStorageSystemPtr->boxTitleTiles, gPokemonStorage.boxNames[boxId]);
     LoadSpriteSheet(&spriteSheet);
-    LoadPalette(sBoxTitleColors[gPokemonStorage.boxWallpapers[boxId]], palOffset, 0x04);
+    LoadPalette(sBoxTitleColors[gPokemonStorage.boxWallpapers[boxId]], palOffset, sizeof(sBoxTitleColors[0]));
     x = sub_809A6D0(GetStringWidthInMenuWindow(gPokemonStorage.boxNames[boxId]));
     adjustedX = x + direction * 192;
-    for (i = 0; i < 2; i++)
+    for (i = 0; i < (int)ARRAY_COUNT(gPokemonStorageSystemPtr->nextBoxTitleSprites); i++)
     {
         u8 spriteId = CreateSprite(&template, i * 32 + adjustedX, 0x1c, 23);
         gPokemonStorageSystemPtr->nextBoxTitleSprites[i] = gSprites + spriteId;
-        gPokemonStorageSystemPtr->nextBoxTitleSprites[i]->data[0] = (-direction) * 6;
-        gPokemonStorageSystemPtr->nextBoxTitleSprites[i]->data[1] = i * 32 + x;
-        gPokemonStorageSystemPtr->nextBoxTitleSprites[i]->data[2] = 1;
+        gPokemonStorageSystemPtr->nextBoxTitleSprites[i]->sSpeed = (-direction) * 6;
+        gPokemonStorageSystemPtr->nextBoxTitleSprites[i]->sIncomingX = i * 32 + x;
+        gPokemonStorageSystemPtr->nextBoxTitleSprites[i]->sIncomingDelay = 1;
         gPokemonStorageSystemPtr->nextBoxTitleSprites[i]->callback = SpriteCB_IncomingBoxTitle;
         StartSpriteAnim(gPokemonStorageSystemPtr->nextBoxTitleSprites[i], i);
-        gPokemonStorageSystemPtr->curBoxTitleSprites[i]->data[0] = (-direction) * 6;
-        gPokemonStorageSystemPtr->curBoxTitleSprites[i]->data[1] = 1;
+        gPokemonStorageSystemPtr->curBoxTitleSprites[i]->sSpeed = (-direction) * 6;
+        gPokemonStorageSystemPtr->curBoxTitleSprites[i]->sOutgoingDelay = 1;
         gPokemonStorageSystemPtr->curBoxTitleSprites[i]->callback = SpriteCB_OutgoingBoxTitle;
     }
 }
@@ -536,48 +630,58 @@ static void CreateIncomingBoxTitle(u8 boxId, s8 direction)
 static void CycleBoxTitleSprites(void)
 {
     if (gPokemonStorageSystemPtr->boxTitleCycleId == 0)
-        FreeSpriteTilesByTag(4);
+        FreeSpriteTilesByTag(GFXTAG_BOX_TITLE_ALT);
     else
-        FreeSpriteTilesByTag(3);
+        FreeSpriteTilesByTag(GFXTAG_BOX_TITLE);
     gPokemonStorageSystemPtr->curBoxTitleSprites[0] = gPokemonStorageSystemPtr->nextBoxTitleSprites[0];
     gPokemonStorageSystemPtr->curBoxTitleSprites[1] = gPokemonStorageSystemPtr->nextBoxTitleSprites[1];
 }
 
 static void SpriteCB_IncomingBoxTitle(struct Sprite *sprite)
 {
-    if (sprite->data[2])
-        sprite->data[2]--;
-    else if ((sprite->x += sprite->data[0]) == sprite->data[1])
+    if (sprite->sIncomingDelay)
+        sprite->sIncomingDelay--;
+    else if ((sprite->x += sprite->sSpeed) == sprite->sIncomingX)
         sprite->callback = SpriteCallbackDummy;
 }
 
 static void SpriteCB_OutgoingBoxTitle(struct Sprite *sprite)
 {
-    if (sprite->data[1])
-        sprite->data[1]--;
+    if (sprite->sOutgoingDelay)
+        sprite->sOutgoingDelay--;
     else
     {
-        sprite->x += sprite->data[0];
-        sprite->data[2] = sprite->x + sprite->x2;
-        if (sprite->data[2] < 0x40 || sprite->data[2] > 0x100)
+        sprite->x += sprite->sSpeed;
+        sprite->sOutgoingX = sprite->x + sprite->x2;
+        if (sprite->sOutgoingX < 0x40 || sprite->sOutgoingX > (DISPLAY_WIDTH + 16))
             DestroySprite(sprite);
     }
 }
+
+#undef sSpeed
+#undef sIncomingX
+#undef sIncomingDelay
+#undef sOutgoingDelay
+#undef sOutgoingX
 
 static void CycleBoxTitleColor(void)
 {
     u8 boxId = StorageGetCurrentBox();
     u8 wallpaperId = gPokemonStorage.boxWallpapers[boxId];
     if (gPokemonStorageSystemPtr->boxTitleCycleId == 0)
-        CpuCopy16(sBoxTitleColors[wallpaperId], gPlttBufferUnfaded + gPokemonStorageSystemPtr->boxTitlePalOffset, 4);
+        CpuCopy16(sBoxTitleColors[wallpaperId], gPlttBufferUnfaded + gPokemonStorageSystemPtr->boxTitlePalOffset, PLTT_SIZEOF(2));
     else
-        CpuCopy16(sBoxTitleColors[wallpaperId], gPlttBufferUnfaded + gPokemonStorageSystemPtr->boxTitleAltPalOffset, 4);
+        CpuCopy16(sBoxTitleColors[wallpaperId], gPlttBufferUnfaded + gPokemonStorageSystemPtr->boxTitleAltPalOffset, PLTT_SIZEOF(2));
 }
 
 s16 sub_809A6D0(u8 width)
 {
-    return 0xb0 - width / 2;
+    return (DISPLAY_WIDTH - 64) - width / 2;
 }
+
+#define sState data[0]
+#define sTimer data[1]
+#define sSpeed data[3]
 
 static void CreateBoxScrollArrows(void)
 {
@@ -585,14 +689,14 @@ static void CreateBoxScrollArrows(void)
 
     LoadSpriteSheet(&sSpriteSheet_Arrow);
     LoadSpritePalette(&gUnknown_083BB290);
-    for (i = 0; i < 2; i++)
+    for (i = 0; i < (int)ARRAY_COUNT(gPokemonStorageSystemPtr->arrowSprites); i++)
     {
         u8 spriteId = CreateSprite(&sSpriteTemplate_Arrow, 0x5c + i * 0x88, 0x1c, 21);
         if (spriteId != MAX_SPRITES)
         {
             struct Sprite *sprite = gSprites + spriteId;
             StartSpriteAnim(sprite, i);
-            sprite->data[3] = (i == 0) ? -1 : 1;
+            sprite->sSpeed = (i == 0) ? -1 : 1;
             gPokemonStorageSystemPtr->arrowSprites[i] = sprite;
         }
     }
@@ -604,24 +708,24 @@ static void StartBoxScrollArrowsSlide(s8 direction)
 {
     u16 i;
 
-    for (i = 0; i < 2; i++)
+    for (i = 0; i < (int)ARRAY_COUNT(gPokemonStorageSystemPtr->arrowSprites); i++)
     {
         gPokemonStorageSystemPtr->arrowSprites[i]->x2 = 0;
-        gPokemonStorageSystemPtr->arrowSprites[i]->data[0] = 2;
+        gPokemonStorageSystemPtr->arrowSprites[i]->sState = 2;
     }
     if (direction < 0)
     {
-        gPokemonStorageSystemPtr->arrowSprites[0]->data[1] = 29;
-        gPokemonStorageSystemPtr->arrowSprites[1]->data[1] = 5;
+        gPokemonStorageSystemPtr->arrowSprites[0]->sTimer = 29;
+        gPokemonStorageSystemPtr->arrowSprites[1]->sTimer = 5;
         gPokemonStorageSystemPtr->arrowSprites[0]->data[2] = 0x48;
         gPokemonStorageSystemPtr->arrowSprites[1]->data[2] = 0x48;
     }
     else
     {
-        gPokemonStorageSystemPtr->arrowSprites[0]->data[1] = 5;
-        gPokemonStorageSystemPtr->arrowSprites[1]->data[1] = 29;
-        gPokemonStorageSystemPtr->arrowSprites[0]->data[2] = 0xF8;
-        gPokemonStorageSystemPtr->arrowSprites[1]->data[2] = 0xF8;
+        gPokemonStorageSystemPtr->arrowSprites[0]->sTimer = 5;
+        gPokemonStorageSystemPtr->arrowSprites[1]->sTimer = 29;
+        gPokemonStorageSystemPtr->arrowSprites[0]->data[2] = DISPLAY_WIDTH + 8;
+        gPokemonStorageSystemPtr->arrowSprites[1]->data[2] = DISPLAY_WIDTH + 8;
     }
     gPokemonStorageSystemPtr->arrowSprites[0]->data[7] = 0;
     gPokemonStorageSystemPtr->arrowSprites[1]->data[7] = 1;
@@ -631,7 +735,7 @@ static void StopBoxScrollArrowsSlide(void)
 {
     u16 i;
 
-    for (i = 0; i < 2; i++)
+    for (i = 0; i < (int)ARRAY_COUNT(gPokemonStorageSystemPtr->arrowSprites); i++)
     {
         gPokemonStorageSystemPtr->arrowSprites[i]->x = 0x88 * i + 0x5c;
         gPokemonStorageSystemPtr->arrowSprites[i]->x2 = 0;
@@ -645,35 +749,35 @@ void AnimateBoxScrollArrows(bool8 animate)
     u16 i;
     if (animate)
     {
-        for (i = 0; i < 2; i++)
+        for (i = 0; i < (int)ARRAY_COUNT(gPokemonStorageSystemPtr->arrowSprites); i++)
         {
-            gPokemonStorageSystemPtr->arrowSprites[i]->data[0] = 1;
-            gPokemonStorageSystemPtr->arrowSprites[i]->data[1] = 0;
+            gPokemonStorageSystemPtr->arrowSprites[i]->sState = 1;
+            gPokemonStorageSystemPtr->arrowSprites[i]->sTimer = 0;
             gPokemonStorageSystemPtr->arrowSprites[i]->data[2] = 0;
             gPokemonStorageSystemPtr->arrowSprites[i]->data[4] = 0;
         }
     }
         else
     {
-        for (i = 0; i < 2; i++)
+        for (i = 0; i < (int)ARRAY_COUNT(gPokemonStorageSystemPtr->arrowSprites); i++)
         {
-            gPokemonStorageSystemPtr->arrowSprites[i]->data[0] = 0;
+            gPokemonStorageSystemPtr->arrowSprites[i]->sState = 0;
         }
     }
 }
 
 static void SpriteCB_Arrow(struct Sprite *sprite)
 {
-    switch (sprite->data[0])
+    switch (sprite->sState)
     {
         case 0:
             sprite->x2 = 0;
             break;
         case 1:
-            if (++sprite->data[1] > 3)
+            if (++sprite->sTimer > 3)
             {
-                sprite->data[1] = 0;
-                sprite->x2 += sprite->data[3];
+                sprite->sTimer = 0;
+                sprite->x2 += sprite->sSpeed;
                 if (++sprite->data[2] > 5)
                 {
                     sprite->data[2] = 0;
@@ -682,17 +786,17 @@ static void SpriteCB_Arrow(struct Sprite *sprite)
             }
             break;
         case 2:
-            sprite->data[0] = 3;
+            sprite->sState = 3;
             break;
         case 3:
             sprite->x -= gPokemonStorageSystemPtr->scrollSpeed;
-            if (sprite->x < 0x49 || sprite->x > 0xf7)
+            if (sprite->x < 0x49 || sprite->x > (DISPLAY_WIDTH + 8 - 1))
                 sprite->invisible = TRUE;
-            if (--sprite->data[1] == 0)
+            if (--sprite->sTimer == 0)
             {
                 sprite->x = sprite->data[2];
                 sprite->invisible = FALSE;
-                sprite->data[0] = 4;
+                sprite->sState = 4;
             }
             break;
         case 4:
@@ -701,12 +805,16 @@ static void SpriteCB_Arrow(struct Sprite *sprite)
     }
 }
 
+#undef sState
+#undef sTimer
+#undef sSpeed
+
 struct Sprite *CreateChooseBoxArrows(u16 x, u16 y, u8 animId, u8 priority, u8 subpriority)
 {
     u8 spriteId = CreateSprite(&sSpriteTemplate_Arrow, x, y, subpriority);
     if (spriteId == MAX_SPRITES)
         return NULL;
-    animId %= 2;
+    animId %= (int)ARRAY_COUNT(sAnims_Arrow);
     StartSpriteAnim(gSprites + spriteId, animId);
     gSprites[spriteId].oam.priority = priority;
     gSprites[spriteId].callback = SpriteCallbackDummy;
@@ -715,15 +823,15 @@ struct Sprite *CreateChooseBoxArrows(u16 x, u16 y, u8 animId, u8 priority, u8 su
 
 void InitCursor(void)
 {
-    if (gPokemonStorageSystemPtr->boxOption != 1)
-        sCursorArea = 0;
+    if (gPokemonStorageSystemPtr->boxOption != OPTION_DEPOSIT)
+        sCursorArea = CURSOR_AREA_IN_BOX;
     else
-        sCursorArea = 1;
+        sCursorArea = CURSOR_AREA_IN_PARTY;
     sCursorPosition = 0;
     sIsMonBeingMoved = FALSE;
     sMovingMonOrigBoxId = 0;
     sMovingMonOrigBoxPos = 0;
-    sAutoActionOn = 0;
+    sAutoActionOn = FALSE;
     ClearSavedCursorPos();
     CreateCursorSprites();
     gPokemonStorageSystemPtr->cursorPrevHorizPos = 1;
@@ -743,17 +851,17 @@ static void GetCursorCoordsByPos(u8 cursorArea, u8 cursorPosition, u16 *x, u16 *
 {
     switch (cursorArea)
     {
-        case 0:
-            *x = (cursorPosition % 6) * 24 + 100;
-            *y = (cursorPosition / 6) * 24 +  32;
+        case CURSOR_AREA_IN_BOX:
+            *x = (cursorPosition % IN_BOX_COLUMNS) * 24 + 100;
+            *y = (cursorPosition / IN_BOX_COLUMNS) * 24 +  32;
             break;
-        case 1:
+        case CURSOR_AREA_IN_PARTY:
             if (cursorPosition == 0)
             {
                 *x = 0x68;
                 *y = 0x34;
             }
-            else if (cursorPosition == 6)
+            else if (cursorPosition == PARTY_SIZE)
             {
                 *x = 0x98;
                 *y = 0x84;
@@ -764,11 +872,11 @@ static void GetCursorCoordsByPos(u8 cursorArea, u8 cursorPosition, u16 *x, u16 *
                 *y = (cursorPosition - 1) * 24 + 4;
             }
             break;
-        case 2:
+        case CURSOR_AREA_BOX_TITLE:
             *x = 0xa2;
             *y = 0x0c;
             break;
-        case 3:
+        case CURSOR_AREA_BUTTONS:
             *y = sIsMonBeingMoved ? 8 : 14;
             *x = cursorPosition * 0x58 + 0x78;
             break;
@@ -783,9 +891,9 @@ static u16 GetSpeciesAtCursorPosition(void)
 {
     switch (sCursorArea)
     {
-        case 1:
+        case CURSOR_AREA_IN_PARTY:
             return GetMonData(gPlayerParty + sCursorPosition, MON_DATA_SPECIES);
-        case 0:
+        case CURSOR_AREA_IN_BOX:
             return GetBoxMonData(gPokemonStorage.boxes[StorageGetCurrentBox()] + sCursorPosition, MON_DATA_SPECIES);
         default:
             return SPECIES_NONE;
@@ -803,25 +911,25 @@ bool8 UpdateCursorPos(void)
         gPokemonStorageSystemPtr->cursorNewY += gPokemonStorageSystemPtr->cursorSpeedY;
         gPokemonStorageSystemPtr->cursorSprite->x = gPokemonStorageSystemPtr->cursorNewX >> 8;
         gPokemonStorageSystemPtr->cursorSprite->y = gPokemonStorageSystemPtr->cursorNewY >> 8;
-        if (gPokemonStorageSystemPtr->cursorSprite->x > 0x100)
+        if (gPokemonStorageSystemPtr->cursorSprite->x > (DISPLAY_WIDTH + 16))
         {
-            tmp = gPokemonStorageSystemPtr->cursorSprite->x - 0x100;
+            tmp = gPokemonStorageSystemPtr->cursorSprite->x - (DISPLAY_WIDTH + 16);
             gPokemonStorageSystemPtr->cursorSprite->x = tmp + 0x40;
         }
         if (gPokemonStorageSystemPtr->cursorSprite->x < 0x40)
         {
             tmp = 0x40 - gPokemonStorageSystemPtr->cursorSprite->x;
-            gPokemonStorageSystemPtr->cursorSprite->x = 0x100 - tmp;
+            gPokemonStorageSystemPtr->cursorSprite->x = (DISPLAY_WIDTH + 16) - tmp;
         }
-        if (gPokemonStorageSystemPtr->cursorSprite->y > 0xb0)
+        if (gPokemonStorageSystemPtr->cursorSprite->y > (DISPLAY_HEIGHT + 16))
         {
-            tmp = gPokemonStorageSystemPtr->cursorSprite->y - 0xb0;
+            tmp = gPokemonStorageSystemPtr->cursorSprite->y - (DISPLAY_HEIGHT + 16);
             gPokemonStorageSystemPtr->cursorSprite->y = tmp - 0x10;
         }
         if (gPokemonStorageSystemPtr->cursorSprite->y < -0x10)
         {
             tmp = -0x10 - gPokemonStorageSystemPtr->cursorSprite->y;
-            gPokemonStorageSystemPtr->cursorSprite->y = 0xb0 - tmp;
+            gPokemonStorageSystemPtr->cursorSprite->y = (DISPLAY_HEIGHT + 16) - tmp;
         }
         if (gPokemonStorageSystemPtr->cursorFlipTimer && --gPokemonStorageSystemPtr->cursorFlipTimer == 0)
             gPokemonStorageSystemPtr->cursorSprite->vFlip = gPokemonStorageSystemPtr->cursorSprite->vFlip ? FALSE : TRUE;
@@ -895,17 +1003,17 @@ static void SetCursorPosition(u8 newCursorArea, u8 newCursorPosition)
     InitNewCursorPos(newCursorArea, newCursorPosition);
     InitCursorMove();
     if (!sIsMonBeingMoved)
-        StartSpriteAnim(gPokemonStorageSystemPtr->cursorSprite, 1);
-    if (newCursorArea == 1 && sCursorArea != 1)
+        StartSpriteAnim(gPokemonStorageSystemPtr->cursorSprite, CURSOR_ANIM_STILL);
+    if (newCursorArea == CURSOR_AREA_IN_PARTY && sCursorArea != CURSOR_AREA_IN_PARTY)
     {
         gPokemonStorageSystemPtr->cursorPrevHorizPos = newCursorArea;
         gPokemonStorageSystemPtr->cursorShadowSprite->invisible = TRUE;
     }
     switch (newCursorArea)
     {
-        case 0:
+        case CURSOR_AREA_IN_BOX:
             break;
-        case 1 ... 3:
+        case CURSOR_AREA_IN_PARTY ... CURSOR_AREA_BUTTONS:
             gPokemonStorageSystemPtr->cursorShadowSprite->invisible = TRUE;
             gPokemonStorageSystemPtr->cursorShadowSprite->oam.priority = 1;
             break;
@@ -917,17 +1025,17 @@ static void DoCursorNewPosUpdate(void)
     sCursorArea = gPokemonStorageSystemPtr->newCursorArea;
     sCursorPosition = gPokemonStorageSystemPtr->newCursorPosition;
     if (!sIsMonBeingMoved)
-        StartSpriteAnim(gPokemonStorageSystemPtr->cursorSprite, 0);
+        StartSpriteAnim(gPokemonStorageSystemPtr->cursorSprite, CURSOR_ANIM_BOUNCE);
     TryRefreshDisplayMon();
     switch (sCursorArea)
     {
-        case 2:
+        case CURSOR_AREA_BOX_TITLE:
             AnimateBoxScrollArrows(TRUE);
             break;
-        case 1:
+        case CURSOR_AREA_IN_PARTY:
             gPokemonStorageSystemPtr->cursorShadowSprite->subpriority = 12;
             break;
-        case 0:
+        case CURSOR_AREA_IN_BOX:
             gPokemonStorageSystemPtr->cursorShadowSprite->oam.priority = 2;
             gPokemonStorageSystemPtr->cursorShadowSprite->subpriority = 20;
             gPokemonStorageSystemPtr->cursorShadowSprite->invisible = FALSE;
@@ -948,12 +1056,12 @@ void SetCursorInParty(void)
     }
     if (gPokemonStorageSystemPtr->cursorSprite->vFlip)
         gPokemonStorageSystemPtr->cursorFlipTimer = 1;
-    SetCursorPosition(1, partyCount);
+    SetCursorPosition(CURSOR_AREA_IN_PARTY, partyCount);
 }
 
 void SetCursorBoxPosition(u8 cursorBoxPosition)
 {
-    SetCursorPosition(0, cursorBoxPosition);
+    SetCursorPosition(CURSOR_AREA_IN_BOX, cursorBoxPosition);
 }
 
 void ClearSavedCursorPos(void)
@@ -989,13 +1097,13 @@ static bool8 MonPlaceChange_Grab(void)
         case 0:
             if (sIsMonBeingMoved)
                 return FALSE;
-            StartSpriteAnim(gPokemonStorageSystemPtr->cursorSprite, 2);
+            StartSpriteAnim(gPokemonStorageSystemPtr->cursorSprite, CURSOR_ANIM_OPEN);
             gPokemonStorageSystemPtr->monPlaceChangeState++;
             break;
         case 1:
             if (!MonPlaceChange_CursorDown())
             {
-                StartSpriteAnim(gPokemonStorageSystemPtr->cursorSprite, 3);
+                StartSpriteAnim(gPokemonStorageSystemPtr->cursorSprite, CURSOR_ANIM_FIST);
                 MoveMon();
                 gPokemonStorageSystemPtr->monPlaceChangeState++;
             }
@@ -1017,7 +1125,7 @@ static bool8 MonPlaceChange_Place(void)
         case 0:
             if (!MonPlaceChange_CursorDown())
             {
-                StartSpriteAnim(gPokemonStorageSystemPtr->cursorSprite, 2);
+                StartSpriteAnim(gPokemonStorageSystemPtr->cursorSprite, CURSOR_ANIM_OPEN);
                 PlaceMon();
                 gPokemonStorageSystemPtr->monPlaceChangeState++;
             }
@@ -1025,7 +1133,7 @@ static bool8 MonPlaceChange_Place(void)
         case 1:
             if (!MonPlaceChange_CursorUp())
             {
-                StartSpriteAnim(gPokemonStorageSystemPtr->cursorSprite, 0);
+                StartSpriteAnim(gPokemonStorageSystemPtr->cursorSprite, CURSOR_ANIM_BOUNCE);
                 gPokemonStorageSystemPtr->monPlaceChangeState++;
             }
             break;
@@ -1042,23 +1150,23 @@ static bool8 MonPlaceChange_Shift(void)
         case 0:
             switch (sCursorArea)
             {
-                case 1:
-                    gPokemonStorageSystemPtr->shiftBoxId = 14;
+                case CURSOR_AREA_IN_PARTY:
+                    gPokemonStorageSystemPtr->shiftBoxId = TOTAL_BOXES_COUNT;
                     break;
-                case 0:
+                case CURSOR_AREA_IN_BOX:
                     gPokemonStorageSystemPtr->shiftBoxId = StorageGetCurrentBox();
                     break;
                 default:
                     return FALSE;
             }
-            StartSpriteAnim(gPokemonStorageSystemPtr->cursorSprite, 2);
+            StartSpriteAnim(gPokemonStorageSystemPtr->cursorSprite, CURSOR_ANIM_OPEN);
             SaveMonSpriteAtPos(gPokemonStorageSystemPtr->shiftBoxId, sCursorPosition);
             gPokemonStorageSystemPtr->monPlaceChangeState++;
             break;
         case 1:
             if (!MoveShiftingMons())
             {
-                StartSpriteAnim(gPokemonStorageSystemPtr->cursorSprite, 3);
+                StartSpriteAnim(gPokemonStorageSystemPtr->cursorSprite, CURSOR_ANIM_FIST);
                 SetShiftedMonData(gPokemonStorageSystemPtr->shiftBoxId, sCursorPosition);
                 gPokemonStorageSystemPtr->monPlaceChangeState++;
             }
@@ -1102,13 +1210,13 @@ static void MoveMon(void)
 {
     switch (sCursorArea)
     {
-        case 1:
-            SetMovingMonData(14, sCursorPosition);
-            SetMovingMonSprite(0, sCursorPosition);
+        case CURSOR_AREA_IN_PARTY:
+            SetMovingMonData(TOTAL_BOXES_COUNT, sCursorPosition);
+            SetMovingMonSprite(MODE_PARTY, sCursorPosition);
             break;
-        case 0:
+        case CURSOR_AREA_IN_BOX:
             SetMovingMonData(StorageGetCurrentBox(), sCursorPosition);
-            SetMovingMonSprite(1, sCursorPosition);
+            SetMovingMonSprite(MODE_BOX, sCursorPosition);
             break;
         default:
             return;
@@ -1121,11 +1229,11 @@ static void PlaceMon(void)
     u8 boxId;
     switch (sCursorArea)
     {
-        case 1:
-            SetPlacedMonData(14, sCursorPosition);
-            SetPlacedMonSprite(14, sCursorPosition);
+        case CURSOR_AREA_IN_PARTY:
+            SetPlacedMonData(TOTAL_BOXES_COUNT, sCursorPosition);
+            SetPlacedMonSprite(TOTAL_BOXES_COUNT, sCursorPosition);
             break;
-        case 0:
+        case CURSOR_AREA_IN_BOX:
             boxId = StorageGetCurrentBox();
             SetPlacedMonData(boxId, sCursorPosition);
             SetPlacedMonSprite(boxId, sCursorPosition);
@@ -1143,7 +1251,7 @@ void RefreshDisplayMon(void)
 
 static void SetMovingMonData(u8 boxId, u8 position)
 {
-    if (boxId == 14)
+    if (boxId == TOTAL_BOXES_COUNT)
         gPokemonStorageSystemPtr->movingMon = gPlayerParty[sCursorPosition];
     else
         BoxMonToMon(gPokemonStorage.boxes[boxId] + position, &gPokemonStorageSystemPtr->movingMon);
@@ -1154,7 +1262,7 @@ static void SetMovingMonData(u8 boxId, u8 position)
 
 static void SetPlacedMonData(u8 boxId, u8 position)
 {
-    if (boxId == 14)
+    if (boxId == TOTAL_BOXES_COUNT)
     {
         gPlayerParty[position] = gPokemonStorageSystemPtr->movingMon;
     }
@@ -1167,7 +1275,7 @@ static void SetPlacedMonData(u8 boxId, u8 position)
 
 static void PurgeMonOrBoxMon(u8 boxId, u8 position)
 {
-    if (boxId == 14)
+    if (boxId == TOTAL_BOXES_COUNT)
         ZeroMonData(gPlayerParty + position);
     else
         ZeroBoxMonData(gPokemonStorage.boxes[boxId] + position);
@@ -1175,13 +1283,13 @@ static void PurgeMonOrBoxMon(u8 boxId, u8 position)
 
 static void SetShiftedMonData(u8 boxId, u8 position)
 {
-    if (boxId == 14)
+    if (boxId == TOTAL_BOXES_COUNT)
         gPokemonStorageSystemPtr->tempMon = gPlayerParty[position];
     else
         BoxMonToMon(gPokemonStorage.boxes[boxId] + position, &gPokemonStorageSystemPtr->tempMon);
     SetPlacedMonData(boxId, position);
     gPokemonStorageSystemPtr->movingMon = gPokemonStorageSystemPtr->tempMon;
-    SetDisplayMonData(&gPokemonStorageSystemPtr->movingMon, 0);
+    SetDisplayMonData(&gPokemonStorageSystemPtr->movingMon, MODE_PARTY);
     sMovingMonOrigBoxId = boxId;
     sMovingMonOrigBoxPos = position;
 }
@@ -1199,19 +1307,19 @@ bool8 TryStorePartyMonInBox(u8 boxId)
     }
     else
     {
-        SetMovingMonData(14, sCursorPosition);
+        SetMovingMonData(TOTAL_BOXES_COUNT, sCursorPosition);
         SetPlacedMonData(boxId, boxPosition);
         DestroyPartyMonIcon(sCursorPosition);
     }
     if (boxId == StorageGetCurrentBox())
         CreateBoxMonIconAtPos(boxPosition);
-    StartSpriteAnim(gPokemonStorageSystemPtr->cursorSprite, 1);
+    StartSpriteAnim(gPokemonStorageSystemPtr->cursorSprite, CURSOR_ANIM_STILL);
     return TRUE;
 }
 
 void ResetSelectionAfterDeposit(void)
 {
-    StartSpriteAnim(gPokemonStorageSystemPtr->cursorSprite, 0);
+    StartSpriteAnim(gPokemonStorageSystemPtr->cursorSprite, CURSOR_ANIM_BOUNCE);
     TryRefreshDisplayMon();
 }
 
@@ -1220,11 +1328,11 @@ void InitReleaseMon(void)
     u8 mode;
 
     if (sIsMonBeingMoved)
-        mode = 2;
-    else if (sCursorArea == 1)
-        mode = 0;
+        mode = MODE_MOVE;
+    else if (sCursorArea == CURSOR_AREA_IN_PARTY)
+        mode = MODE_PARTY;
     else
-        mode = 1;
+        mode = MODE_BOX;
     SetReleaseMon(mode, sCursorPosition);
     StringCopy(gPokemonStorageSystemPtr->releaseMonName, gPokemonStorageSystemPtr->displayMonName);
 }
@@ -1233,7 +1341,7 @@ bool8 TryHideReleaseMon(void)
 {
     if (!TryHideReleaseMonSprite())
     {
-        StartSpriteAnim(gPokemonStorageSystemPtr->cursorSprite, 0);
+        StartSpriteAnim(gPokemonStorageSystemPtr->cursorSprite, CURSOR_ANIM_BOUNCE);
         return FALSE;
     }
     return TRUE;
@@ -1247,8 +1355,8 @@ void ReleaseMon(void)
     else
     {
         u8 boxId;
-        if (sCursorArea == 1)
-            boxId = 14;
+        if (sCursorArea == CURSOR_AREA_IN_PARTY)
+            boxId = TOTAL_BOXES_COUNT;
         else
             boxId = StorageGetCurrentBox();
         PurgeMonOrBoxMon(boxId, sCursorPosition);
@@ -1259,7 +1367,7 @@ void ReleaseMon(void)
 void TrySetCursorFistAnim(void)
 {
     if (sIsMonBeingMoved)
-        StartSpriteAnim(gPokemonStorageSystemPtr->cursorSprite, 3);
+        StartSpriteAnim(gPokemonStorageSystemPtr->cursorSprite, CURSOR_ANIM_FIST);
 }
 
 void InitCanReleaseMonVars(void)
@@ -1273,10 +1381,10 @@ void InitCanReleaseMonVars(void)
     }
     else
     {
-        if (sCursorArea == 1)
+        if (sCursorArea == CURSOR_AREA_IN_PARTY)
         {
             gPokemonStorageSystemPtr->tempMon = gPlayerParty[sCursorPosition];
-            gPokemonStorageSystemPtr->releaseBoxId = 14;
+            gPokemonStorageSystemPtr->releaseBoxId = TOTAL_BOXES_COUNT;
         }
         else
         {
@@ -1294,11 +1402,11 @@ void InitCanReleaseMonVars(void)
     gPokemonStorageSystemPtr->unk_267e = knownMoves & 1;
     gPokemonStorageSystemPtr->unk_267f = (knownMoves >> 1) & 1;
     if (gPokemonStorageSystemPtr->unk_267e || gPokemonStorageSystemPtr->unk_267f)
-        gPokemonStorageSystemPtr->releaseStatusResolved = 0;
+        gPokemonStorageSystemPtr->releaseStatusResolved = FALSE;
     else
     {
-        gPokemonStorageSystemPtr->releaseStatusResolved = 1;
-        gPokemonStorageSystemPtr->canReleaseMon = 1;
+        gPokemonStorageSystemPtr->releaseStatusResolved = TRUE;
+        gPokemonStorageSystemPtr->canReleaseMon = TRUE;
     }
     gPokemonStorageSystemPtr->releaseCheckState = 0;
 }
@@ -1315,7 +1423,7 @@ s8 RunCanReleaseMon(void)
         case 0:
             for (i = 0; i < PARTY_SIZE; i++)
             {
-                if (gPokemonStorageSystemPtr->releaseBoxId != 14 || gPokemonStorageSystemPtr->releaseBoxPos != i)
+                if (gPokemonStorageSystemPtr->releaseBoxId != TOTAL_BOXES_COUNT || gPokemonStorageSystemPtr->releaseBoxPos != i)
                 {
                     knownMoves = GetMonData(gPlayerParty + i, MON_DATA_KNOWN_MOVES, gPokemonStorageSystemPtr->restrictedMoveList);
                     if (knownMoves & 1)
@@ -1326,8 +1434,8 @@ s8 RunCanReleaseMon(void)
             }
             if (gPokemonStorageSystemPtr->unk_267e == 0 && gPokemonStorageSystemPtr->unk_267f == 0)
             {
-                gPokemonStorageSystemPtr->releaseStatusResolved = 1;
-                gPokemonStorageSystemPtr->canReleaseMon = 1;
+                gPokemonStorageSystemPtr->releaseStatusResolved = TRUE;
+                gPokemonStorageSystemPtr->canReleaseMon = TRUE;
             }
             else
             {
@@ -1347,21 +1455,21 @@ s8 RunCanReleaseMon(void)
                     if (knownMoves & 2)
                         gPokemonStorageSystemPtr->unk_267f = 0;
                 }
-                if (++gPokemonStorageSystemPtr->releaseCheckBoxPos >= 30)
+                if (++gPokemonStorageSystemPtr->releaseCheckBoxPos >= IN_BOX_COUNT)
                 {
                     gPokemonStorageSystemPtr->releaseCheckBoxPos = 0;
-                    if (++gPokemonStorageSystemPtr->releaseCheckBoxId >= 14)
+                    if (++gPokemonStorageSystemPtr->releaseCheckBoxId >= TOTAL_BOXES_COUNT)
                     {
-                        gPokemonStorageSystemPtr->releaseStatusResolved = 1;
-                        gPokemonStorageSystemPtr->canReleaseMon = 0;
+                        gPokemonStorageSystemPtr->releaseStatusResolved = TRUE;
+                        gPokemonStorageSystemPtr->canReleaseMon = FALSE;
                         break;
                     }
                 }
             }
             if (gPokemonStorageSystemPtr->unk_267e == 0 && gPokemonStorageSystemPtr->unk_267f == 0)
             {
-                gPokemonStorageSystemPtr->releaseStatusResolved = 1;
-                gPokemonStorageSystemPtr->canReleaseMon = 1;
+                gPokemonStorageSystemPtr->releaseStatusResolved = TRUE;
+                gPokemonStorageSystemPtr->canReleaseMon = TRUE;
             }
             break;
     }
@@ -1378,7 +1486,7 @@ void LoadSavedMovingMon(void)
 {
     if (sIsMonBeingMoved)
     {
-        if (sMovingMonOrigBoxId == 14)
+        if (sMovingMonOrigBoxId == TOTAL_BOXES_COUNT)
             gPokemonStorageSystemPtr->movingMon = sSavedMovingMon;
         else
             gPokemonStorageSystemPtr->movingMon.box = sSavedMovingMon.box;
@@ -1393,21 +1501,21 @@ void InitSummaryScreenData(void)
         gPokemonStorageSystemPtr->summaryMon.mon = &sSavedMovingMon;
         gPokemonStorageSystemPtr->summaryStartPos = 0;
         gPokemonStorageSystemPtr->summaryMaxPos = 0;
-        gPokemonStorageSystemPtr->summaryScreenMode = 0;
+        gPokemonStorageSystemPtr->summaryScreenMode = SUMMARY_MODE_NORMAL;
     }
-    else if (sCursorArea == 1)
+    else if (sCursorArea == CURSOR_AREA_IN_PARTY)
     {
         gPokemonStorageSystemPtr->summaryMon.mon = gPlayerParty;
         gPokemonStorageSystemPtr->summaryStartPos = sCursorPosition;
         gPokemonStorageSystemPtr->summaryMaxPos = CountPartyMons() - 1;
-        gPokemonStorageSystemPtr->summaryScreenMode = 0;
+        gPokemonStorageSystemPtr->summaryScreenMode = SUMMARY_MODE_NORMAL;
     }
     else
     {
         gPokemonStorageSystemPtr->summaryMon.box = gPokemonStorage.boxes[gPokemonStorage.currentBox];
         gPokemonStorageSystemPtr->summaryStartPos = sCursorPosition;
-        gPokemonStorageSystemPtr->summaryMaxPos = 30 - 1;
-        gPokemonStorageSystemPtr->summaryScreenMode = 5;
+        gPokemonStorageSystemPtr->summaryMaxPos = IN_BOX_COUNT - 1;
+        gPokemonStorageSystemPtr->summaryScreenMode = PSS_MODE_PC_NORMAL;
     }
 }
 
@@ -1448,16 +1556,16 @@ void sub_809BDD8(u8 markings)
         SetMonData(&gPokemonStorageSystemPtr->movingMon, MON_DATA_MARKINGS, &markings);
     else
     {
-        if (sCursorArea == 1)
+        if (sCursorArea == CURSOR_AREA_IN_PARTY)
             SetMonData(gPlayerParty + sCursorPosition, MON_DATA_MARKINGS, &markings);
-        if (sCursorArea == 0)
+        if (sCursorArea == CURSOR_AREA_IN_BOX)
             SetBoxMonData(gPokemonStorage.boxes[StorageGetCurrentBox()] + sCursorPosition, MON_DATA_MARKINGS, &markings);
     }
 }
 
 bool8 IsRemovingLastPartyMon(void)
 {
-    if (sCursorArea == 1 && !sIsMonBeingMoved && CountPartyAliveNonEggMonsExcept(sCursorPosition) == 0)
+    if (sCursorArea == CURSOR_AREA_IN_PARTY && !sIsMonBeingMoved && CountPartyAliveNonEggMonsExcept(sCursorPosition) == 0)
         return TRUE;
     return FALSE;
 }
@@ -1466,7 +1574,7 @@ bool8 CanShiftMon(void)
 {
     if (sIsMonBeingMoved)
     {
-        if (sCursorArea == 1 && CountPartyAliveNonEggMonsExcept(sCursorPosition) == 0)
+        if (sCursorArea == CURSOR_AREA_IN_PARTY && CountPartyAliveNonEggMonsExcept(sCursorPosition) == 0)
         {
             if (gPokemonStorageSystemPtr->displayMonIsEgg || GetMonData(&gPokemonStorageSystemPtr->movingMon, MON_DATA_HP) == 0)
                 return FALSE;
@@ -1483,34 +1591,34 @@ bool8 IsMonBeingMoved(void)
 
 static bool8 IsCursorOnBoxTitle(void)
 {
-    return sCursorArea == 2 ? TRUE : FALSE;
+    return sCursorArea == CURSOR_AREA_BOX_TITLE ? TRUE : FALSE;
 }
 
 bool8 IsCursorOnCloseBox(void)
 {
-    return (sCursorArea == 3 && sCursorPosition == 1) ? TRUE : FALSE;
+    return (sCursorArea == CURSOR_AREA_BUTTONS && sCursorPosition == 1) ? TRUE : FALSE;
 }
 
 static void TryRefreshDisplayMon(void)
 {
-    gPokemonStorageSystemPtr->setMosaic = sIsMonBeingMoved ? 0 : 1;
+    gPokemonStorageSystemPtr->setMosaic = sIsMonBeingMoved ? FALSE : TRUE;
     if (!sIsMonBeingMoved)
     {
         switch (sCursorArea)
         {
-            case 1:
+            case CURSOR_AREA_IN_PARTY:
                 if (sCursorPosition < PARTY_SIZE)
                 {
-                    SetDisplayMonData(gPlayerParty + sCursorPosition, 0);
+                    SetDisplayMonData(gPlayerParty + sCursorPosition, MODE_PARTY);
                     break;
                 }
                 // fallthrough
-            case 2:
-            case 3:
-                SetDisplayMonData(NULL, 2);
+            case CURSOR_AREA_BOX_TITLE:
+            case CURSOR_AREA_BUTTONS:
+                SetDisplayMonData(NULL, MODE_MOVE);
                 break;
-            case 0:
-                SetDisplayMonData(gPokemonStorage.boxes[StorageGetCurrentBox()] + sCursorPosition, 1);
+            case CURSOR_AREA_IN_BOX:
+                SetDisplayMonData(gPokemonStorage.boxes[StorageGetCurrentBox()] + sCursorPosition, MODE_BOX);
                 break;
         }
     }
@@ -1519,7 +1627,7 @@ static void TryRefreshDisplayMon(void)
 static void ReshowDisplayMon(void)
 {
     if (sIsMonBeingMoved)
-        SetDisplayMonData(&sSavedMovingMon.box, 0);
+        SetDisplayMonData(&sSavedMovingMon.box, MODE_PARTY);
     else
         TryRefreshDisplayMon();
 }
@@ -1528,8 +1636,8 @@ static void SetDisplayMonData(void *pokemon, u8 mode)
 {
     u8 *txtPtr;
     u16 gender = MON_MALE;
-    gPokemonStorageSystemPtr->displayMonItemId = 0;
-    if (mode == 0)
+    gPokemonStorageSystemPtr->displayMonItemId = ITEM_NONE;
+    if (mode == MODE_PARTY)
     {
         struct Pokemon *mon = (struct Pokemon *)pokemon;
         gPokemonStorageSystemPtr->displayMonSpecies = GetMonData(pokemon, MON_DATA_SPECIES_OR_EGG);
@@ -1546,7 +1654,7 @@ static void SetDisplayMonData(void *pokemon, u8 mode)
             gPokemonStorageSystemPtr->displayMonItemId = GetMonData(mon, MON_DATA_HELD_ITEM);
         }
     }
-    else if (mode == 1)
+    else if (mode == MODE_BOX)
     {
         struct BoxPokemon *boxMon = (struct BoxPokemon *)pokemon;
         gPokemonStorageSystemPtr->displayMonSpecies = GetBoxMonData(pokemon, MON_DATA_SPECIES_OR_EGG);
@@ -1580,10 +1688,10 @@ static void SetDisplayMonData(void *pokemon, u8 mode)
     {
         txtPtr = gPokemonStorageSystemPtr->displayMonNameText;
         txtPtr[0] = EXT_CTRL_CODE_BEGIN;
-        txtPtr[1] = 0x04; // COLOR_HIGHLIGHT_SHADOW
-        txtPtr[2] = 0x0F; // WHITE2
-        txtPtr[3] = 0x00; // TRANSPARENT
-        txtPtr[4] = 0x01; // DARK_GRAY
+        txtPtr[1] = EXT_CTRL_CODE_COLOR_HIGHLIGHT_SHADOW;
+        txtPtr[2] = TEXT_COLOR_WHITE2;
+        txtPtr[3] = TEXT_COLOR_TRANSPARENT;
+        txtPtr[4] = TEXT_COLOR_DARK_GRAY;
         txtPtr = gPokemonStorageSystemPtr->displayMonNameText + 5;
         txtPtr = StringCopy(txtPtr, gPokemonStorageSystemPtr->displayMonName);
         gPokemonStorageSystemPtr->displayMonSpeciesName[0] = EOS;
@@ -1596,62 +1704,62 @@ static void SetDisplayMonData(void *pokemon, u8 mode)
             gender = MON_GENDERLESS;
         txtPtr = gPokemonStorageSystemPtr->displayMonNameText;
         txtPtr[0] = EXT_CTRL_CODE_BEGIN;
-        txtPtr[1] = 0x04; // COLOR_HIGHLIGHT_SHADOW
-        txtPtr[2] = 0x0F; // WHITE2
-        txtPtr[3] = 0x00; // TRANSPARENT
-        txtPtr[4] = 0x01; // DARK_GRAY
+        txtPtr[1] = EXT_CTRL_CODE_COLOR_HIGHLIGHT_SHADOW;
+        txtPtr[2] = TEXT_COLOR_WHITE2;
+        txtPtr[3] = TEXT_COLOR_TRANSPARENT;
+        txtPtr[4] = TEXT_COLOR_DARK_GRAY;
         txtPtr = gPokemonStorageSystemPtr->displayMonNameText + 5;
         txtPtr = StringCopy(txtPtr, gPokemonStorageSystemPtr->displayMonName);
         txtPtr = gPokemonStorageSystemPtr->displayMonSpeciesName;
         txtPtr[0] = EXT_CTRL_CODE_BEGIN;
-        txtPtr[1] = 0x04; // COLOR_HIGHLIGHT_SHADOW
-        txtPtr[2] = 0x0F; // WHITE2
-        txtPtr[3] = 0x00; // TRANSPARENT
-        txtPtr[4] = 0x01; // DARK_GRAY
+        txtPtr[1] = EXT_CTRL_CODE_COLOR_HIGHLIGHT_SHADOW;
+        txtPtr[2] = TEXT_COLOR_WHITE2;
+        txtPtr[3] = TEXT_COLOR_TRANSPARENT;
+        txtPtr[4] = TEXT_COLOR_DARK_GRAY;
         txtPtr[5] = EXT_CTRL_CODE_BEGIN;
-        txtPtr[6] = 0x13; // CLEAR_TO
+        txtPtr[6] = EXT_CTRL_CODE_CLEAR_TO;
         txtPtr[7] = 7;
         txtPtr[8] = CHAR_SLASH;
         txtPtr = gPokemonStorageSystemPtr->displayMonSpeciesName + 9;
         txtPtr = StringCopy(txtPtr, gSpeciesNames[gPokemonStorageSystemPtr->displayMonSpecies]);
         txtPtr[0] = EXT_CTRL_CODE_BEGIN;
-        txtPtr[1] = 0x13; // CLEAR_TO
+        txtPtr[1] = EXT_CTRL_CODE_CLEAR_TO;
         txtPtr[2] = 0x50;
         txtPtr[3] = EOS;
         txtPtr = gPokemonStorageSystemPtr->displayMonGenderLvlText;
         txtPtr[0] = EXT_CTRL_CODE_BEGIN;
-        txtPtr[1] = 0x04; // COLOR_HIGHLIGHT_SHADOW
-        txtPtr[2] = 0x0F; // WHITE2
-        txtPtr[3] = 0x00; // TRANSPARENT
-        txtPtr[4] = 0x01; // DARK_GRAY
+        txtPtr[1] = EXT_CTRL_CODE_COLOR_HIGHLIGHT_SHADOW;
+        txtPtr[2] = TEXT_COLOR_WHITE2;
+        txtPtr[3] = TEXT_COLOR_TRANSPARENT;
+        txtPtr[4] = TEXT_COLOR_DARK_GRAY;
         txtPtr[5] = EXT_CTRL_CODE_BEGIN;
-        txtPtr[6] = 0x13; // CLEAR_TO
+        txtPtr[6] = EXT_CTRL_CODE_CLEAR_TO;
         txtPtr[7] = 8;
         txtPtr = gPokemonStorageSystemPtr->displayMonGenderLvlText + 8;
-        txtPtr[0] = 0x34; // LV
+        txtPtr[0] = CHAR_LV;
         txtPtr = gPokemonStorageSystemPtr->displayMonGenderLvlText + 9;
         txtPtr = AlignInt1InMenuWindow(txtPtr, gPokemonStorageSystemPtr->displayMonLevel, 0x22, STR_CONV_MODE_RIGHT_ALIGN);
         txtPtr[0] = EXT_CTRL_CODE_BEGIN;
-        txtPtr[1] = 0x11; // CLEAR
+        txtPtr[1] = EXT_CTRL_CODE_CLEAR;
         txtPtr[2] = 8;
         txtPtr += 3;
         switch (gender)
         {
             case MON_MALE:
                 txtPtr[0] = EXT_CTRL_CODE_BEGIN;
-                txtPtr[1] = 0x04; // COLOR_HIGHLIGHT_SHADOW
-                txtPtr[2] = 0x04; // BLUE
-                txtPtr[3] = 0x00; // TRANSPARENT
-                txtPtr[4] = 0x05; // YELLOW
+                txtPtr[1] = EXT_CTRL_CODE_COLOR_HIGHLIGHT_SHADOW;
+                txtPtr[2] = TEXT_COLOR_BLUE;
+                txtPtr[3] = TEXT_COLOR_TRANSPARENT;
+                txtPtr[4] = TEXT_COLOR_YELLOW;
                 txtPtr[5] = CHAR_MALE;
                 txtPtr += 6;
                 break;
             case MON_FEMALE:
                 txtPtr[0] = EXT_CTRL_CODE_BEGIN;
-                txtPtr[1] = 0x04; // COLOR_HIGHLIGHT_SHADOW
-                txtPtr[2] = 0x06; // CYAN
-                txtPtr[3] = 0x00; // TRANSPARENT
-                txtPtr[4] = 0x07; // MAGENTA
+                txtPtr[1] = EXT_CTRL_CODE_COLOR_HIGHLIGHT_SHADOW;
+                txtPtr[2] = TEXT_COLOR_CYAN;
+                txtPtr[3] = TEXT_COLOR_TRANSPARENT;
+                txtPtr[4] = TEXT_COLOR_MAGENTA;
                 txtPtr[5] = CHAR_FEMALE;
                 txtPtr += 6;
                 break;
@@ -1661,18 +1769,18 @@ static void SetDisplayMonData(void *pokemon, u8 mode)
         if (gPokemonStorageSystemPtr->displayMonItemId)
         {
             txtPtr[0] = EXT_CTRL_CODE_BEGIN;
-            txtPtr[1] = 0x04; // COLOR_HIGHLIGHT_SHADOW
-            txtPtr[2] = 0x0F; // WHITE2
-            txtPtr[3] = 0x00; // TRANSPARENT
-            txtPtr[4] = 0x01; // DARK_GRAY
+            txtPtr[1] = EXT_CTRL_CODE_COLOR_HIGHLIGHT_SHADOW;
+            txtPtr[2] = TEXT_COLOR_WHITE2;
+            txtPtr[3] = TEXT_COLOR_TRANSPARENT;
+            txtPtr[4] = TEXT_COLOR_DARK_GRAY;
             txtPtr = gPokemonStorageSystemPtr->displayMonItemName + 5;
             txtPtr[0] = EXT_CTRL_CODE_BEGIN;
-            txtPtr[1] = 0x06; // size
+            txtPtr[1] = EXT_CTRL_CODE_FONT;
             txtPtr[2] = 0x04;
             txtPtr = gPokemonStorageSystemPtr->displayMonItemName + 8;
             txtPtr = StringCopy(txtPtr, GetItemName(gPokemonStorageSystemPtr->displayMonItemId));
             txtPtr[0] = EXT_CTRL_CODE_BEGIN;
-            txtPtr[1] = 0x07; // UNKNOWN_7;
+            txtPtr[1] = EXT_CTRL_CODE_RESET_FONT;
             txtPtr += 2;
         }
         txtPtr[0] = EOS;
@@ -1693,26 +1801,26 @@ u8 InBoxInput_Normal(void)
 
         if (JOY_REPEAT(DPAD_UP))
         {
-            retVal = 1;
-            if (sCursorPosition >= 6)
+            retVal = INPUT_MOVE_CURSOR;
+            if (sCursorPosition >= IN_BOX_COLUMNS)
             {
-                cursorPosition -= 6;
+                cursorPosition -= IN_BOX_COLUMNS;
             }
             else
             {
-                cursorArea = 2;
+                cursorArea = CURSOR_AREA_BOX_TITLE;
                 cursorPosition = 0;
             }
             break;
         }
         if (JOY_REPEAT(DPAD_DOWN))
         {
-            retVal = 1;
-            cursorPosition += 6;
-            if (cursorPosition >= 30)
+            retVal = INPUT_MOVE_CURSOR;
+            cursorPosition += IN_BOX_COLUMNS;
+            if (cursorPosition >= IN_BOX_COUNT)
             {
-                cursorArea = 3;
-                cursorPosition -= 30;
+                cursorArea = CURSOR_AREA_BUTTONS;
+                cursorPosition -= IN_BOX_COUNT;
                 cursorPosition /= 3;
                 gPokemonStorageSystemPtr->cursorVerticalWrap = 1;
                 gPokemonStorageSystemPtr->cursorFlipTimer = 1;
@@ -1721,68 +1829,68 @@ u8 InBoxInput_Normal(void)
         }
         if (JOY_REPEAT(DPAD_LEFT))
         {
-            retVal = 1;
-            if (sCursorPosition % 6)
+            retVal = INPUT_MOVE_CURSOR;
+            if (sCursorPosition % IN_BOX_COLUMNS)
                 cursorPosition--;
             else
             {
                 gPokemonStorageSystemPtr->cursorHorizontalWrap = -1;
-                cursorPosition += 5;
+                cursorPosition += (IN_BOX_COLUMNS - 1);
             }
             break;
         }
         if (JOY_REPEAT(DPAD_RIGHT))
         {
-            retVal = 1;
-            if ((sCursorPosition + 1) % 6)
+            retVal = INPUT_MOVE_CURSOR;
+            if ((sCursorPosition + 1) % IN_BOX_COLUMNS)
                 cursorPosition++;
             else
             {
                 gPokemonStorageSystemPtr->cursorHorizontalWrap = 1;
-                cursorPosition -= 5;
+                cursorPosition -= (IN_BOX_COLUMNS - 1);
             }
             break;
         }
         if (JOY_NEW(START_BUTTON))
         {
-            retVal = 1;
-            cursorArea = 2;
+            retVal = INPUT_MOVE_CURSOR;
+            cursorArea = CURSOR_AREA_BOX_TITLE;
             cursorPosition = 0;
             break;
         }
         if ((JOY_NEW(A_BUTTON)) && SetMenuTexts_Mon())
         {
-            if (sAutoActionOn == 0)
-                return 8;
+            if (sAutoActionOn == FALSE)
+                return INPUT_IN_MENU;
             switch (GetMenuItemTextId(0))
             {
-            case 1:
-                return 11;
-            case 2:
-                return 12;
-            case 3:
-                return 13;
-            case 4:
-                return 14;
-            case 5:
-                return 15;
+            case MENU_STORE:
+                return INPUT_DEPOSIT;
+            case MENU_WITHDRAW:
+                return INPUT_WITHDRAW;
+            case MENU_MOVE:
+                return INPUT_MOVE_MON;
+            case MENU_SHIFT:
+                return INPUT_SHIFT_MON;
+            case MENU_PLACE:
+                return INPUT_PLACE_MON;
             }
         }
         if (JOY_NEW(B_BUTTON))
-            return 16;
+            return INPUT_PRESSED_B;
         if (gSaveBlock2.optionsButtonMode == OPTIONS_BUTTON_MODE_LR)
         {
             if (JOY_HELD(L_BUTTON))
-                return 10;
+                return INPUT_SCROLL_LEFT;
             if (JOY_HELD(R_BUTTON))
-                return 9;
+                return INPUT_SCROLL_RIGHT;
         }
         if (JOY_NEW(SELECT_BUTTON))
         {
             ToggleCursorAutoAction();
-            return 0;
+            return INPUT_NONE;
         }
-        retVal = 0;
+        retVal = INPUT_NONE;
     } while (0);
     if (retVal)
         SetCursorPosition(cursorArea, cursorPosition);
@@ -1804,29 +1912,29 @@ u8 HandleInput_InParty(void)
         gPokemonStorageSystemPtr->cursorVerticalWrap = 0;
         gPokemonStorageSystemPtr->cursorFlipTimer = 0;
         gotoBox = FALSE;
-        retVal = 0;
+        retVal = INPUT_NONE;
 
         if (JOY_REPEAT(DPAD_UP))
         {
             if (--cursorPosition < 0)
-                cursorPosition = 6;
+                cursorPosition = PARTY_SIZE;
             if (cursorPosition != sCursorPosition)
-                retVal = 1;
+                retVal = INPUT_MOVE_CURSOR;
             break;
         }
 
         if (JOY_REPEAT(DPAD_DOWN))
         {
-            if (++cursorPosition > 6)
+            if (++cursorPosition > PARTY_SIZE)
                 cursorPosition = 0;
             if (cursorPosition != sCursorPosition)
-                retVal = 1;
+                retVal = INPUT_MOVE_CURSOR;
             break;
         }
 
         if (JOY_REPEAT(DPAD_LEFT) && sCursorPosition != 0)
         {
-            retVal = 1;
+            retVal = INPUT_MOVE_CURSOR;
             gPokemonStorageSystemPtr->cursorPrevHorizPos = sCursorPosition;
             cursorPosition = 0;
             break;
@@ -1836,13 +1944,13 @@ u8 HandleInput_InParty(void)
         {
             if (sCursorPosition == 0)
             {
-                retVal = 1;
+                retVal = INPUT_MOVE_CURSOR;
                 cursorPosition = gPokemonStorageSystemPtr->cursorPrevHorizPos;
             }
             else
             {
-                retVal = 6;
-                cursorArea = 0;
+                retVal = INPUT_HIDE_PARTY;
+                cursorArea = CURSOR_AREA_IN_BOX;
                 cursorPosition = 0;
             }
             break;
@@ -1850,46 +1958,46 @@ u8 HandleInput_InParty(void)
 
         if (JOY_NEW(A_BUTTON))
         {
-            if (sCursorPosition == 6)
+            if (sCursorPosition == PARTY_SIZE)
             {
-                if (gPokemonStorageSystemPtr->boxOption == 1)
-                    return 4;
+                if (gPokemonStorageSystemPtr->boxOption == OPTION_DEPOSIT)
+                    return INPUT_CLOSE_BOX;
 
                 gotoBox = TRUE;
             }
             else if (SetMenuTexts_Mon())
             {
                 if (!sAutoActionOn)
-                    return 8;
+                    return INPUT_IN_MENU;
 
                 switch (GetMenuItemTextId(0))
                 {
-                case 1:
-                    return 11;
-                case 2:
-                    return 12;
-                case 3:
-                    return 13;
-                case 4:
-                    return 14;
-                case 5:
-                    return 15;
+                case MENU_STORE:
+                    return INPUT_DEPOSIT;
+                case MENU_WITHDRAW:
+                    return INPUT_WITHDRAW;
+                case MENU_MOVE:
+                    return INPUT_MOVE_MON;
+                case MENU_SHIFT:
+                    return INPUT_SHIFT_MON;
+                case MENU_PLACE:
+                    return INPUT_PLACE_MON;
                 }
             }
         }
 
         if (JOY_NEW(B_BUTTON))
         {
-            if (gPokemonStorageSystemPtr->boxOption == 1)
-                return 16;
+            if (gPokemonStorageSystemPtr->boxOption == OPTION_DEPOSIT)
+                return INPUT_PRESSED_B;
 
             gotoBox = TRUE;
         }
 
         if (gotoBox)
         {
-            retVal = 6;
-            cursorArea = 0;
+            retVal = INPUT_HIDE_PARTY;
+            cursorArea = CURSOR_AREA_IN_BOX;
             cursorPosition = 0;
             break;
         }
@@ -1897,11 +2005,11 @@ u8 HandleInput_InParty(void)
         if (JOY_NEW(SELECT_BUTTON))
         {
             ToggleCursorAutoAction();
-            return 0;
+            return INPUT_NONE;
         }
     } while (0);
 
-    if (retVal != 0)
+    if (retVal != INPUT_NONE)
     {
         SetCursorPosition(cursorArea, cursorPosition);
     }
@@ -1923,55 +2031,55 @@ u8 HandleInput_OnBox(void)
 
         if (JOY_REPEAT(DPAD_UP))
         {
-            retVal = 1;
-            cursorArea = 3;
+            retVal = INPUT_MOVE_CURSOR;
+            cursorArea = CURSOR_AREA_BUTTONS;
             cursorPosition = 0;
             gPokemonStorageSystemPtr->cursorFlipTimer = 1;
             break;
         }
         else if (JOY_REPEAT(DPAD_DOWN))
         {
-            retVal = 1;
-            cursorArea = 0;
+            retVal = INPUT_MOVE_CURSOR;
+            cursorArea = CURSOR_AREA_IN_BOX;
             cursorPosition = 2;
             break;
         }
 
         if (JOY_HELD(DPAD_LEFT))
-            return 10;
+            return INPUT_SCROLL_LEFT;
         if (JOY_HELD(DPAD_RIGHT))
-            return 9;
+            return INPUT_SCROLL_RIGHT;
 
         if (gSaveBlock2.optionsButtonMode == OPTIONS_BUTTON_MODE_LR)
         {
             if (JOY_HELD(L_BUTTON))
-                return 10;
+                return INPUT_SCROLL_LEFT;
             if (JOY_HELD(R_BUTTON))
-                return 9;
+                return INPUT_SCROLL_RIGHT;
         }
 
         if (JOY_NEW(A_BUTTON))
         {
             AnimateBoxScrollArrows(FALSE);
             AddBoxOptionsMenu();
-            return 7;
+            return INPUT_BOX_OPTIONS;
         }
 
         if (JOY_NEW(B_BUTTON))
-            return 16;
+            return INPUT_PRESSED_B;
 
         if (JOY_NEW(SELECT_BUTTON))
         {
             ToggleCursorAutoAction();
-            return 0;
+            return INPUT_NONE;
         }
 
-        retVal = 0;
+        retVal = INPUT_NONE;
     } while (0);
 
-    if (retVal != 0)
+    if (retVal != INPUT_NONE)
     {
-        if (cursorArea != 2)
+        if (cursorArea != CURSOR_AREA_BOX_TITLE)
             AnimateBoxScrollArrows(FALSE);
         SetCursorPosition(cursorArea, cursorPosition);
     }
@@ -1995,21 +2103,21 @@ u8 HandleInput_OnButtons(void)
 
         if (JOY_REPEAT(DPAD_UP))
         {
-            retVal = 1;
-            cursorArea = 0;
+            retVal = INPUT_MOVE_CURSOR;
+            cursorArea = CURSOR_AREA_IN_BOX;
             gPokemonStorageSystemPtr->cursorVerticalWrap = -1;
             if (sCursorPosition == 0)
-                cursorPosition = 24;
+                cursorPosition = IN_BOX_COUNT - IN_BOX_COLUMNS;
             else
-                cursorPosition = 29;
+                cursorPosition = IN_BOX_COUNT - 1;
             gPokemonStorageSystemPtr->cursorFlipTimer = 1;
             break;
         }
 
         if (JOY_REPEAT(DPAD_DOWN | START_BUTTON))
         {
-            retVal = 1;
-            cursorArea = 2;
+            retVal = INPUT_MOVE_CURSOR;
+            cursorArea = CURSOR_AREA_BOX_TITLE;
             cursorPosition = 0;
             gPokemonStorageSystemPtr->cursorFlipTimer = 1;
             break;
@@ -2017,7 +2125,7 @@ u8 HandleInput_OnButtons(void)
 
         if (JOY_REPEAT(DPAD_LEFT))
         {
-            retVal = 1;
+            retVal = INPUT_MOVE_CURSOR;
             if (--cursorPosition < 0)
             {
                 gPokemonStorageSystemPtr->cursorHorizontalWrap = -1;
@@ -2028,7 +2136,7 @@ u8 HandleInput_OnButtons(void)
 
         if (JOY_REPEAT(DPAD_RIGHT))
         {
-            retVal = 1;
+            retVal = INPUT_MOVE_CURSOR;
             if (++cursorPosition > 1)
             {
                 gPokemonStorageSystemPtr->cursorHorizontalWrap = 1;
@@ -2038,20 +2146,20 @@ u8 HandleInput_OnButtons(void)
         }
 
         if (JOY_NEW(A_BUTTON))
-            return (cursorPosition == 0) ? 5 : 4;
+            return (cursorPosition == 0) ? INPUT_SHOW_PARTY : INPUT_CLOSE_BOX;
         if (JOY_NEW(B_BUTTON))
-            return 16;
+            return INPUT_PRESSED_B;
 
         if (JOY_NEW(SELECT_BUTTON))
         {
             ToggleCursorAutoAction();
-            return 0;
+            return INPUT_NONE;
         }
 
-        retVal = 0;
+        retVal = INPUT_NONE;
     } while (0);
 
-    if (retVal != 0)
+    if (retVal != INPUT_NONE)
     {
         SetCursorPosition(cursorArea, cursorPosition);
     }
@@ -2069,28 +2177,28 @@ u8 HandleInput(void)
         i++;
     }
 
-    return 0;
+    return INPUT_NONE;
 }
 
 static void AddBoxOptionsMenu(void)
 {
     sub_809CDCC();
-    SetMenuText(9);
-    SetMenuText(10);
-    SetMenuText(11);
-    SetMenuText(0);
+    SetMenuText(MENU_JUMP);
+    SetMenuText(MENU_WALLPAPER);
+    SetMenuText(MENU_NAME);
+    SetMenuText(MENU_CANCEL);
 }
 
 #if DEBUG
 u8 debug_sub_80AA40C(void)
 {
     if (!GetSpeciesAtCursorPosition())
-        return 0;
+        return FALSE;
 
     sub_809CDCC();
     SetMenuText(32);
-    SetMenuText(6);
-    return 1;
+    SetMenuText(MENU_SUMMARY);
+    return TRUE;
 }
 #endif
 
@@ -2108,51 +2216,51 @@ static bool8 SetMenuTexts_Mon(void)
 
     switch (gPokemonStorageSystemPtr->boxOption)
     {
-    case 1:
+    case OPTION_DEPOSIT:
         if (species)
-            SetMenuText(1);
+            SetMenuText(MENU_STORE);
         else
-            return 0;
+            return FALSE;
         break;
-    case 0:
+    case OPTION_WITHDRAW:
         if (species)
-            SetMenuText(2);
+            SetMenuText(MENU_WITHDRAW);
         else
-            return 0;
+            return FALSE;
         break;
-    case 2:
+    case OPTION_MOVE_MONS:
         if (sIsMonBeingMoved)
         {
             if (species)
-                SetMenuText(4);
+                SetMenuText(MENU_SHIFT);
             else
-                SetMenuText(5);
+                SetMenuText(MENU_PLACE);
         }
         else
         {
             if (species)
-                SetMenuText(3);
+                SetMenuText(MENU_MOVE);
             else
-                return 0;
+                return FALSE;
         }
         break;
     default:
-        return 0;
+        return FALSE;
     }
 
-    SetMenuText(6);
-    if (gPokemonStorageSystemPtr->boxOption == 2)
+    SetMenuText(MENU_SUMMARY);
+    if (gPokemonStorageSystemPtr->boxOption == OPTION_MOVE_MONS)
     {
         if (!sCursorArea)
-            SetMenuText(2);
+            SetMenuText(MENU_WITHDRAW);
         else
-            SetMenuText(1);
+            SetMenuText(MENU_STORE);
     }
 
-    SetMenuText(8);
-    SetMenuText(7);
-    SetMenuText(0);
-    return 1;
+    SetMenuText(MENU_MARK);
+    SetMenuText(MENU_RELEASE);
+    SetMenuText(MENU_CANCEL);
+    return TRUE;
 }
 
 void SpriteCB_CursorShadow(struct Sprite *sprite)
@@ -2163,7 +2271,7 @@ void SpriteCB_CursorShadow(struct Sprite *sprite)
 
 void sub_809CB94(struct Pokemon *mon)
 {
-    if (sCursorArea == 1)
+    if (sCursorArea == CURSOR_AREA_IN_PARTY)
     {
         mon->box = gPlayerParty[sCursorPosition].box;
     }
@@ -2182,8 +2290,8 @@ static void CreateCursorSprites(void)
     struct SpriteSheet spriteSheets[3];
     struct SpritePalette spritePalettes[3];
 
-    memcpy(spriteSheets, gHandCursorSpriteSheets, 24);
-    memcpy(spritePalettes, gHandCursorSpritePalettes, 24);
+    memcpy(spriteSheets, gHandCursorSpriteSheets, sizeof(spriteSheets));
+    memcpy(spritePalettes, gHandCursorSpritePalettes, sizeof(spritePalettes));
     LoadSpriteSheets(spriteSheets);
     LoadSpritePalettes(spritePalettes);
     gPokemonStorageSystemPtr->cursorPalNums[0] = IndexOfSpritePaletteTag(0xDAC6);
@@ -2196,14 +2304,14 @@ static void CreateCursorSprites(void)
         gPokemonStorageSystemPtr->cursorSprite = &gSprites[spriteId];
         gPokemonStorageSystemPtr->cursorSprite->oam.paletteNum = gPokemonStorageSystemPtr->cursorPalNums[sAutoActionOn];
         if (sIsMonBeingMoved)
-            StartSpriteAnim(gPokemonStorageSystemPtr->cursorSprite, 3);
+            StartSpriteAnim(gPokemonStorageSystemPtr->cursorSprite, CURSOR_ANIM_FIST);
     }
     else
     {
         gPokemonStorageSystemPtr->cursorSprite = NULL;
     }
 
-    if (sCursorArea == 1)
+    if (sCursorArea == CURSOR_AREA_IN_PARTY)
     {
         subpriority = 12;
         priority = 1;
@@ -2251,7 +2359,7 @@ void SetMenuText(u8 textId)
         menu->text = gMenuTexts[textId];
         menu->textId = textId;
         width = GetStringWidthInMenuWindow(menu->text);
-        var0 = (width + 7) / 8;
+        var0 = (width + (TILE_WIDTH - 1)) / TILE_WIDTH;
         if (var0 > gPokemonStorageSystemPtr->menuWidth)
             gPokemonStorageSystemPtr->menuWidth = var0;
 
@@ -2288,7 +2396,7 @@ void AddMenu(void)
 
 s16 HandleMenuInput(void)
 {
-    s32 input = -2;
+    s32 input = MENU_NOTHING_CHOSEN;
 
     do
     {
@@ -2316,7 +2424,7 @@ s16 HandleMenuInput(void)
             input = Menu_GetCursorPos();
         }
 
-        if (input != -2)
+        if (input != MENU_NOTHING_CHOSEN)
         {
             Menu_DestroyCursor();
             Menu_EraseWindowRect(
@@ -2368,9 +2476,9 @@ bool8 sub_809D034(u8 *dest, u16 dLeft, u16 dTop, const u8 *src, u16 sLeft, u16 s
         return FALSE;
 
     data = &sUnkUtil->data[sUnkUtil->numActive++];
-    data->size = width * 2;
-    data->dest = dest + (dTop * 64) + (dLeft * 2);
-    data->src = src + (sTop * 64) + (sLeft * 2);
+    data->size = width * (int)sizeof(u16);
+    data->dest = dest + (dTop * (32 * (int)sizeof(u16))) + (dLeft * (int)sizeof(u16));
+    data->src = src + (sTop * (32 * (int)sizeof(u16))) + (sLeft * (int)sizeof(u16));
     data->height = height;
     data->func = sub_809D0BC;
     return TRUE;
@@ -2386,22 +2494,22 @@ void sub_809D0BC(struct UnkUtilData *data)
     for (i = 0; i < height; i++)
     {
         CpuCopy16(src, dest, width);
-        dest += 64;
-        src += 64;
+        dest += (32 * (int)sizeof(u16));
+        src += (32 * (int)sizeof(u16));
     }
 }
 
 void sub_809D104(u8 *dest, u16 dLeft, u16 dTop, const u8 *src, u16 sLeft, u16 sTop, u16 width, u16 height)
 {
-    const u8 *from = src + (sTop * 64) + (sLeft * 2);
-    u8 *to = dest + (dTop * 64) + (dLeft * 2);
-    u8 *end = dest + (dTop + height) * 64;
-    int width2 = width * 2;
+    const u8 *from = src + (sTop * (32 * (int)sizeof(u16))) + (sLeft * (int)sizeof(u16));
+    u8 *to = dest + (dTop * (32 * (int)sizeof(u16))) + (dLeft * (int)sizeof(u16));
+    u8 *end = dest + (dTop + height) * (32 * (int)sizeof(u16));
+    int width2 = width * (int)sizeof(u16);
     while (to < end)
     {
         CpuCopy16(from, to, width2);
-        to += 64;
-        from += 64;
+        to += (32 * (int)sizeof(u16));
+        from += (32 * (int)sizeof(u16));
     }
 }
 
@@ -2413,8 +2521,8 @@ bool8 UnkUtil_DmaAdd(void *dest, u16 dLeft, u16 dTop, u16 width, u16 height)
         return FALSE;
 
     data = &sUnkUtil->data[sUnkUtil->numActive++];
-    data->size = width * 2;
-    data->dest = dest + ((dTop * 32) + dLeft) * 2;
+    data->size = width * (int)sizeof(u16);
+    data->dest = dest + ((dTop * 32) + dLeft) * (int)sizeof(u16);
     data->height = height;
     data->func = UnkUtil_DmaRun;
     return TRUE;
@@ -2426,7 +2534,7 @@ static void UnkUtil_DmaRun(struct UnkUtilData *data)
 
     for (i = 0; i < data->height; i++)
     {
-        Dma3FillLarge_(0, data->dest, data->size, 16);
-        data->dest += 64;
+        Dma3FillLarge16_(0, data->dest, data->size);
+        data->dest += (32 * (int)sizeof(u16));
     }
 }

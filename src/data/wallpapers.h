@@ -1,3 +1,23 @@
+enum {
+    WALLPAPER_FOREST,
+    WALLPAPER_CITY,
+    WALLPAPER_DESERT,
+    WALLPAPER_SAVANNA,
+    WALLPAPER_CRAG,
+    WALLPAPER_VOLCANO,
+    WALLPAPER_SNOW,
+    WALLPAPER_CAVE,
+    WALLPAPER_BEACH,
+    WALLPAPER_SEAFLOOR,
+    WALLPAPER_RIVER,
+    WALLPAPER_SKY,
+    WALLPAPER_POLKADOT,
+    WALLPAPER_POKECENTER,
+    WALLPAPER_MACHINE,
+    WALLPAPER_PLAIN,
+    WALLPAPER_COUNT,
+};
+
 const u16 gWallpaperPalettes_Forest[] = INCBIN_U16("graphics/pokemon_storage/box_bg1.gbapal");
 const u16 gWallpaperPalettes_Forest_2[] = INCBIN_U16("graphics/pokemon_storage/wallpapers/forest/frame.gbapal");
 const u16 gWallpaperPalettes_Forest_2_3[] = INCBIN_U16("graphics/pokemon_storage/wallpapers/forest/bg.gbapal");
@@ -129,40 +149,43 @@ static const u8 sWallpaperTilemap_Plain[] = INCBIN_U8("graphics/pokemon_storage/
 
 static const u16 sWallpaperTilemap_Unused[] = INCBIN_U16("graphics/pokemon_storage/wallpapers/unused.bin");
 
-static const u16 sBoxTitleColors[][2] = {
-    {0x1CE7, 0x7FFF},
-    {0x1CE7, 0x7FFF},
-    {0x1CE7, 0x7FFF},
-    {0x1CE7, 0x7FFF},
-    {0x1CE7, 0x7FFF},
-    {0x1CE7, 0x7FFF},
-    {0x1CE7, 0x7FFF},
-    {0x1CE7, 0x7FFF},
-    {0x1CE7, 0x7FFF},
-    {0x1CE7, 0x7FFF},
-    {0x1CE7, 0x7FFF},
-    {0x1CE7, 0x7FFF},
-    {0x1CE7, 0x7FFF},
-    {0x1CE7, 0x7FFF},
-    {0x1CE7, 0x7FFF},
-    {0x1CE7, 0x7FFF}
+static const u16 sBoxTitleColors[WALLPAPER_COUNT][2] = {
+    [WALLPAPER_FOREST] = {RGB(7, 7, 7), RGB_WHITE},
+    [WALLPAPER_CITY] = {RGB(7, 7, 7), RGB_WHITE},
+    [WALLPAPER_DESERT] = {RGB(7, 7, 7), RGB_WHITE},
+    [WALLPAPER_SAVANNA] = {RGB(7, 7, 7), RGB_WHITE},
+    [WALLPAPER_CRAG] = {RGB(7, 7, 7), RGB_WHITE},
+    [WALLPAPER_VOLCANO] = {RGB(7, 7, 7), RGB_WHITE},
+    [WALLPAPER_SNOW] = {RGB(7, 7, 7), RGB_WHITE},
+    [WALLPAPER_CAVE] = {RGB(7, 7, 7), RGB_WHITE},
+    [WALLPAPER_BEACH] = {RGB(7, 7, 7), RGB_WHITE},
+    [WALLPAPER_SEAFLOOR] = {RGB(7, 7, 7), RGB_WHITE},
+    [WALLPAPER_RIVER] = {RGB(7, 7, 7), RGB_WHITE},
+    [WALLPAPER_SKY] = {RGB(7, 7, 7), RGB_WHITE},
+    [WALLPAPER_POLKADOT] = {RGB(7, 7, 7), RGB_WHITE},
+    [WALLPAPER_POKECENTER] = {RGB(7, 7, 7), RGB_WHITE},
+    [WALLPAPER_MACHINE] = {RGB(7, 7, 7), RGB_WHITE},
+    [WALLPAPER_PLAIN] = {RGB(7, 7, 7), RGB_WHITE}
 };
 
-static const struct Wallpaper sWallpapers[] = {
-    {sWallpaperTiles_Forest, 0x3D0, sWallpaperTilemap_Forest, gWallpaperPalettes_Forest}, // Forest
-    {sWallpaperTiles_City, 0x208, sWallpaperTilemap_City, gWallpaperPalettes_City}, // City
-    {sWallpaperTiles_Desert, 0x2EC, sWallpaperTilemap_Desert, gWallpaperPalettes_Desert}, // Desert
-    {sWallpaperTiles_Savanna, 0x220, sWallpaperTilemap_Savanna, gWallpaperPalettes_Savanna}, // Savanna
-    {sWallpaperTiles_Crag, 0x350, sWallpaperTilemap_Crag, gWallpaperPalettes_Crag}, // Crag
-    {sWallpaperTiles_Volcano, 0x334, sWallpaperTilemap_Volcano, gWallpaperPalettes_Volcano}, // Volcano
-    {sWallpaperTiles_Snow, 0x2B8, sWallpaperTilemap_Snow, gWallpaperPalettes_Snow}, // Snow
-    {sWallpaperTiles_Cave, 0x344, sWallpaperTilemap_Cave, gWallpaperPalettes_Cave}, // Cave
-    {sWallpaperTiles_Beach, 0x384, sWallpaperTilemap_Beach, gWallpaperPalettes_Beach}, // Beach
-    {sWallpaperTiles_Seafloor, 0x2B4, sWallpaperTilemap_Seafloor, gWallpaperPalettes_Seafloor}, // Seafloor
-    {sWallpaperTiles_River, 0x294, sWallpaperTilemap_River, gWallpaperPalettes_River}, // River
-    {sWallpaperTiles_Sky, 0x298, sWallpaperTilemap_Sky, gWallpaperPalettes_Sky}, // Sky
-    {sWallpaperTiles_PolkaDot, 0x1FC, sWallpaperTilemap_PolkaDot, gWallpaperPalettes_PolkaDot}, // Polkadot
-    {sWallpaperTiles_Pokecenter, 0x3A4, sWallpaperTilemap_Pokecenter, gWallpaperPalettes_Pokecenter}, // Pokecenter
-    {sWallpaperTiles_Machine, 0x2F0, sWallpaperTilemap_Machine, gWallpaperPalettes_Machine}, // Machine
-    {sWallpaperTiles_Plain, 0xFC, sWallpaperTilemap_Plain, gWallpaperPalettes_Plain} // Plain
+#define WALLPAPER_ENTRY(name) {sWallpaperTiles_##name, sizeof(sWallpaperTiles_##name), sWallpaperTilemap_##name, gWallpaperPalettes_##name}
+
+static const struct Wallpaper sWallpapers[WALLPAPER_COUNT] = {
+    [WALLPAPER_FOREST] = WALLPAPER_ENTRY(Forest), // Forest
+    [WALLPAPER_CITY] = WALLPAPER_ENTRY(City), // City
+    [WALLPAPER_DESERT] = WALLPAPER_ENTRY(Desert), // Desert
+    [WALLPAPER_SAVANNA] = WALLPAPER_ENTRY(Savanna), // Savanna
+    [WALLPAPER_CRAG] = WALLPAPER_ENTRY(Crag), // Crag
+    // Ruby records the compressed tiles together with their following four-byte filler.
+    [WALLPAPER_VOLCANO] = {sWallpaperTiles_Volcano, sizeof(sWallpaperTiles_Volcano) + sizeof(filler_83b871c), sWallpaperTilemap_Volcano, gWallpaperPalettes_Volcano}, // Volcano
+    [WALLPAPER_SNOW] = WALLPAPER_ENTRY(Snow), // Snow
+    [WALLPAPER_CAVE] = WALLPAPER_ENTRY(Cave), // Cave
+    [WALLPAPER_BEACH] = WALLPAPER_ENTRY(Beach), // Beach
+    [WALLPAPER_SEAFLOOR] = WALLPAPER_ENTRY(Seafloor), // Seafloor
+    [WALLPAPER_RIVER] = WALLPAPER_ENTRY(River), // River
+    [WALLPAPER_SKY] = WALLPAPER_ENTRY(Sky), // Sky
+    [WALLPAPER_POLKADOT] = WALLPAPER_ENTRY(PolkaDot), // Polkadot
+    [WALLPAPER_POKECENTER] = WALLPAPER_ENTRY(Pokecenter), // Pokecenter
+    [WALLPAPER_MACHINE] = WALLPAPER_ENTRY(Machine), // Machine
+    [WALLPAPER_PLAIN] = WALLPAPER_ENTRY(Plain) // Plain
 };
