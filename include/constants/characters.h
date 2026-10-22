@@ -4,6 +4,7 @@
 #define CHAR_SPACE          0x00
 #define CHAR_LV             0x34
 #define CHAR_BARD_WORD_DELIMIT 0x37  // separates words in the bard song. Not sure if it's used for anything else
+#define CHAR_UP_ARROW          0x79
 #define CHAR_0              0xA1
 #define CHAR_EXCL_MARK      0xAB
 #define CHAR_QUESTION_MARK  0xAC
@@ -72,6 +73,7 @@
 #define CHAR_x              0xEC
 #define CHAR_y              0xED
 #define CHAR_z              0xEE
+#define CHAR_BLACK_TRIANGLE    0xEF
 #define CHAR_COLON          0xF0
 #define CHAR_PROMPT_SCROLL  0xFA // waits for button press and scrolls dialog
 #define CHAR_PROMPT_CLEAR   0xFB // waits for button press and clears dialog
