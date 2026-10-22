@@ -3,8 +3,9 @@
 #include "event_object_movement.h"
 #include "task.h"
 #include "util.h"
+#include "constants/event_object_movement.h"
 
-static EWRAM_DATA const u8 *sMovementScripts[16] = {0};
+static EWRAM_DATA const u8 *sMovementScripts[OBJECT_EVENTS_COUNT] = {0};
 
 static void ScriptMovement_StartMoveObjects(u8 priority);
 static u8 GetMoveObjectsTaskId(void);
@@ -37,7 +38,7 @@ bool8 ScriptMovement_IsObjectMovementFinished(u8 localId, u8 mapNum, u8 mapGroup
         return TRUE;
     taskId = GetMoveObjectsTaskId();
     moveScrId = GetMovementScriptIdFromObjectEventId(taskId, objEventId);
-    if (moveScrId == 16)
+    if (moveScrId == OBJECT_EVENTS_COUNT)
         return TRUE;
     return IsMovementScriptFinished(taskId, moveScrId);
 }
@@ -47,7 +48,7 @@ void ScriptMovement_UnfreezeObjectEvents(void)
     u8 taskId;
 
     taskId = GetMoveObjectsTaskId();
-    if (taskId != 0xFF)
+    if (taskId != TASK_NONE)
     {
         ScriptMovement_UnfreezeActiveObjects(taskId);
         DestroyTask(taskId);
@@ -60,7 +61,7 @@ static void ScriptMovement_StartMoveObjects(u8 priority)
     u8 i;
 
     taskId = CreateTask(ScriptMovement_MoveObjects, priority);
-    for (i = 1; i < 16; i++)
+    for (i = 1; i < NUM_TASK_DATA; i++)
         gTasks[taskId].data[i] = 0xFFFF;
 }
 
@@ -74,9 +75,9 @@ static bool8 ScriptMovement_TryAddNewMovement(u8 taskId, u8 objEventId, const u8
     u8 moveScrId;
 
     moveScrId = GetMovementScriptIdFromObjectEventId(taskId, objEventId);
-    if (moveScrId != 16)
+    if (moveScrId != OBJECT_EVENTS_COUNT)
     {
-        if (IsMovementScriptFinished(taskId, moveScrId) == 0)
+        if (IsMovementScriptFinished(taskId, moveScrId) == FALSE)
         {
             return TRUE;
         }
@@ -87,7 +88,7 @@ static bool8 ScriptMovement_TryAddNewMovement(u8 taskId, u8 objEventId, const u8
         }
     }
     moveScrId = GetMovementScriptIdFromObjectEventId(taskId, 0xFF);
-    if (moveScrId == 16)
+    if (moveScrId == OBJECT_EVENTS_COUNT)
     {
         return TRUE;
     }
@@ -104,12 +105,12 @@ static u8 GetMovementScriptIdFromObjectEventId(u8 taskId, u8 objEventId)
     u8 i;
 
     moveScriptId = (u8 *)&gTasks[taskId].data[1];
-    for (i = 0; i < 16; i++, moveScriptId++)
+    for (i = 0; i < OBJECT_EVENTS_COUNT; i++, moveScriptId++)
     {
         if (*moveScriptId == objEventId)
             return i;
     }
-    return 16;
+    return OBJECT_EVENTS_COUNT;
 }
 
 static void LoadObjectEventIdPtrFromMovementScript(u8 taskId, u8 moveScrId, u8 **pObjEventId)
@@ -182,7 +183,7 @@ static void ScriptMovement_UnfreezeActiveObjects(u8 taskId)
     u8 i;
 
     pObjEventId = (u8 *)&gTasks[taskId].data[1];
-    for (i = 0; i < 16; i++, pObjEventId++)
+    for (i = 0; i < OBJECT_EVENTS_COUNT; i++, pObjEventId++)
     {
         if (*pObjEventId != 0xFF)
             UnfreezeObjectEvent(&gObjectEvents[*pObjEventId]);
@@ -194,7 +195,7 @@ static void ScriptMovement_MoveObjects(u8 taskId)
     u8 i;
     u8 objEventId;
 
-    for (i = 0; i < 16; i++)
+    for (i = 0; i < OBJECT_EVENTS_COUNT; i++)
     {
         LoadObjectEventIdFromMovementScript(taskId, i, &objEventId);
         if (objEventId != 0xFF)
@@ -211,7 +212,7 @@ static void ScriptMovement_TakeStep(u8 taskId, u8 moveScrId, u8 objEventId, cons
         return;
 
     nextMoveActionId = *movementScript;
-    if (nextMoveActionId == 0xFE)
+    if (nextMoveActionId == MOVEMENT_ACTION_STEP_END)
     {
         SetMovementScriptFinished(taskId, moveScrId);
         FreezeObjectEvent(&gObjectEvents[objEventId]);
