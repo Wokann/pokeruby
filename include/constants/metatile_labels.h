@@ -346,6 +346,7 @@
 // gTileset_SecretBase
 #define METATILE_SecretBase_Ground                      0x20A
 #define METATILE_SecretBase_PC                          0x220
+#define METATILE_SecretBase_PC_On                       0x224
 #define METATILE_SecretBase_RegisterPC                  0x221
 
 // gTileset_Shop
