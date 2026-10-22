@@ -32,7 +32,7 @@ static EWRAM_DATA struct RecordMixingDaycareMail sRecordMixMail = {0};
 u32 gRecordStructSize;
 
 static bool8 sReadyToReceive;
-static u8 gUnknown_0300071C[4];
+static u8 gUnknown_0300071C[MAX_LINK_PLAYERS];
 
 static struct SecretBase *sSecretBasesSave = gSaveBlock1.secretBases;
 static TVShow *sTvShowsSave = gSaveBlock1.tvShows;
@@ -43,6 +43,8 @@ static struct RecordMixingDaycareMail *sRecordMixMailSave = &sRecordMixMail;
 static struct RSBattleTowerRecord *sBattleTowerSave = &gSaveBlock2.battleTower.playerRecord;
 
 #define BUFFER_CHUNK_SIZE 200
+
+#define NUM_SWAP_COMBOS 3
 
 static void PrepareExchangePacket(void);
 static void ReceiveExchangePacket(u32 multiplayerId);
@@ -79,7 +81,7 @@ struct PlayerRecordRS
     TVShow tvShows[TV_SHOWS_COUNT];
     struct PokeNews pokeNews[POKE_NEWS_COUNT];
     union OldMan oldMan;
-    struct DewfordTrend dewfordTrends[5];
+    struct DewfordTrend dewfordTrends[SAVED_TRENDS_COUNT];
     struct RecordMixingDaycareMail daycareMail;
     struct RSBattleTowerRecord battleTowerRecord;
     u16 giftItem;
@@ -140,6 +142,8 @@ static void Task_RecordMixing_SoundEffect(u8 taskId)
 
 
 #define tState        data[0]
+#define tTimer       data[8]
+#define tLinkTaskId  data[10]
 #define tSoundTaskId  data[15]
 
 void Task_RecordMixing_Main(u8 taskId)
@@ -150,16 +154,16 @@ void Task_RecordMixing_Main(u8 taskId)
     {
     case 0:        // init
         SetLocalLinkPlayerId(gSpecialVar_0x8005);
-        VarSet(VAR_TEMP_0, 1);
-        sReadyToReceive = 0;
+        VarSet(VAR_TEMP_MIXED_RECORDS, 1);
+        sReadyToReceive = FALSE;
         PrepareExchangePacket();
         CreateRecordMixingLights();
         tState = 1;
-        data[10] = CreateTask(Task_MixingRecordsRecv, 0x50);
+        tLinkTaskId = CreateTask(Task_MixingRecordsRecv, 0x50);
         tSoundTaskId = CreateTask(Task_RecordMixing_SoundEffect, 0x51);
         break;
     case 1:        // wait for Task_MixingRecordsRecv
-        if (!gTasks[data[10]].isActive)
+        if (!gTasks[tLinkTaskId].isActive)
         {
             tState = 2;
             FlagSet(FLAG_SYS_MIX_RECORD);
@@ -168,27 +172,27 @@ void Task_RecordMixing_Main(u8 taskId)
         }
         break;
     case 2:
-        data[10] = CreateTask(Task_DoRecordMixing, 10);
+        tLinkTaskId = CreateTask(Task_DoRecordMixing, 10);
         tState = 3;
         PlaySE(SE_M_BATON_PASS);
         break;
     case 3:        // wait for Task_DoRecordMixing
-        if (!gTasks[data[10]].isActive)
+        if (!gTasks[tLinkTaskId].isActive)
         {
             tState = 4;
-            data[10] = CreateTask_ReestablishCableClubLink();
+            tLinkTaskId = CreateTask_ReestablishCableClubLink();
             Menu_ClearWindowText();
             Menu_PrintText(gText_RecordMixingComplete, 2, 15);
-            data[8] = 0;
+            tTimer = 0;
         }
         break;
     case 4:        // wait 60 frames
-        data[8]++;
-        if (data[8] > 60)
+        tTimer++;
+        if (tTimer > 60)
             tState = 5;
         break;
     case 5:
-        if (!gTasks[data[10]].isActive)
+        if (!gTasks[tLinkTaskId].isActive)
         {
             SetLinkWaitingForScript();
             Menu_EraseScreen();
@@ -198,6 +202,21 @@ void Task_RecordMixing_Main(u8 taskId)
         break;
     }
 }
+
+#undef tTimer
+#undef tLinkTaskId
+#undef tSoundTaskId
+
+// Task data for Task_MixingRecordsRecv and subsequent tasks
+#define tSentRecord    data[2] // Pointer spans data[2] and data[3].
+#define tNumChunksSent data[4]
+#define tMultiplayerId data[5]
+#define tCopyTaskId    data[10]
+
+// Task data for Task_CopyReceiveBuffer
+#define tParentTaskId     data[0]
+#define tNumChunksRecv(i) data[1 + (i)]
+#define tRecvRecords      data[5] // Pointer spans data[5] and data[6].
 
 static void Task_MixingRecordsRecv(u8 taskId)
 {
@@ -225,7 +244,7 @@ static void Task_MixingRecordsRecv(u8 taskId)
         {
             u8 players = GetLinkPlayerCount_2();
 
-            if (IsLinkMaster() == 1)
+            if (IsLinkMaster() == TRUE)
             {
                 if (players == GetSavedPlayerCount())
                 {
@@ -266,7 +285,7 @@ static void Task_MixingRecordsRecv(u8 taskId)
     case 1:        // wait for handshake
         if (gReceivedRemoteLinkPlayers)
         {
-            ConvertIntToDecimalStringN(gStringVar1, GetMultiplayerId_(), 2, 2);
+            ConvertIntToDecimalStringN(gStringVar1, GetMultiplayerId_(), STR_CONV_MODE_LEADING_ZEROS, 2);
             task->tState = 5;
         }
         break;
@@ -276,13 +295,13 @@ static void Task_MixingRecordsRecv(u8 taskId)
 
             task->data[6] = GetLinkPlayerCount_2();
             task->tState = 0;
-            task->data[5] = GetMultiplayerId_();
+            task->tMultiplayerId = GetMultiplayerId_();
             task->func = Task_SendPacket;
-            StorePtrInTaskData(&eSentRecord, &task->data[2]);
+            StorePtrInTaskData(&eSentRecord, &task->tSentRecord);
             subTaskId = CreateTask(Task_CopyReceiveBuffer, 0x50);
-            task->data[10] = subTaskId;
-            gTasks[subTaskId].data[0] = taskId;
-            StorePtrInTaskData((u8 *)&eReceivedRecords, &gTasks[subTaskId].data[5]);
+            task->tCopyTaskId = subTaskId;
+            gTasks[subTaskId].tParentTaskId = taskId;
+            StorePtrInTaskData((u8 *)&eReceivedRecords, &gTasks[subTaskId].tRecvRecords);
         }
         break;
     case 5:        // wait 60 frames
@@ -305,7 +324,7 @@ static void Task_SendPacket(u8 taskId)
     {
     case 0: //Copy record data to send buffer
         {
-            void *recordData = (u8 *)LoadPtrFromTaskData(&task->data[2]) + BUFFER_CHUNK_SIZE * task->data[4];
+            void *recordData = (u8 *)LoadPtrFromTaskData(&task->tSentRecord) + BUFFER_CHUNK_SIZE * task->tNumChunksSent;
 
             memcpy(gBlockSendBuffer, recordData, BUFFER_CHUNK_SIZE);
             task->tState++;
@@ -313,20 +332,20 @@ static void Task_SendPacket(u8 taskId)
         break;
     case 1:
         if (GetMultiplayerId() == 0)
-            SendBlockRequest(1);
+            SendBlockRequest(BLOCK_REQ_SIZE_200);
         task->tState++;
         break;
     case 2:
         break;
     case 3:
-        task->data[4]++;
-        if ((u16)task->data[4] == 24)
+        task->tNumChunksSent++;
+        if ((u16)task->tNumChunksSent == (s32)(sizeof(struct PlayerRecordRS) / BUFFER_CHUNK_SIZE + 1))
             task->tState++;
         else
             task->tState = 0;
         break;
     case 4:
-        if (!gTasks[task->data[10]].isActive)
+        if (!gTasks[task->tCopyTaskId].isActive)
             task->func = Task_SendPacket_SwitchToReceive;
     }
 }
@@ -348,19 +367,19 @@ static void Task_CopyReceiveBuffer(u8 taskId)
 
             if ((recvStatus >> player) & 1)
             {
-                dest = LoadPtrFromTaskData(&task->data[5]) + task->data[player + 1] * BUFFER_CHUNK_SIZE + player * sizeof(struct PlayerRecordRS);
+                dest = LoadPtrFromTaskData(&task->tRecvRecords) + task->tNumChunksRecv(player) * BUFFER_CHUNK_SIZE + player * sizeof(struct PlayerRecordRS);
                 src = GetPlayerRecvBuffer(player);
-                if ((task->data[player + 1] + 1) * BUFFER_CHUNK_SIZE > sizeof(struct PlayerRecordRS))
-                    memcpy(dest, src, sizeof(struct PlayerRecordRS) - task->data[player + 1] * BUFFER_CHUNK_SIZE);
+                if ((task->tNumChunksRecv(player) + 1) * BUFFER_CHUNK_SIZE > sizeof(struct PlayerRecordRS))
+                    memcpy(dest, src, sizeof(struct PlayerRecordRS) - task->tNumChunksRecv(player) * BUFFER_CHUNK_SIZE);
                 else
                     memcpy(dest, src, BUFFER_CHUNK_SIZE);
                 ResetBlockReceivedFlag(player);
-                task->data[player + 1]++;
-                if ((u16)task->data[player + 1] == 0x18)
+                task->tNumChunksRecv(player)++;
+                if ((u16)task->tNumChunksRecv(player) == (s32)(sizeof(struct PlayerRecordRS) / BUFFER_CHUNK_SIZE + 1))
                     handledPlayers++;
             }
         }
-        gTasks[task->data[0]].data[0]++;
+        gTasks[task->tParentTaskId].tState++;
     }
     if (handledPlayers == GetLinkPlayerCount())
         DestroyTask(taskId);
@@ -370,7 +389,7 @@ static void Task_WaitReceivePacket(u8 taskId)
 {
     struct Task *task = &gTasks[taskId];
 
-    if (!gTasks[task->data[10]].isActive)
+    if (!gTasks[task->tCopyTaskId].isActive)
         DestroyTask(taskId);
 }
 
@@ -379,14 +398,14 @@ static void Task_ReceivePacket(u8 taskId)
     struct Task *task = &gTasks[taskId];
 
     task->func = Task_WaitReceivePacket;
-    if (sReadyToReceive == 1)
-        ReceiveExchangePacket(task->data[5]);
+    if (sReadyToReceive == TRUE)
+        ReceiveExchangePacket(task->tMultiplayerId);
 }
 
 static void Task_SendPacket_SwitchToReceive(u8 taskId)
 {
     gTasks[taskId].func = Task_ReceivePacket;
-    sReadyToReceive = 1;
+    sReadyToReceive = TRUE;
 }
 
 static void *LoadPtrFromTaskData(const u16 *taskData)
@@ -409,6 +428,14 @@ static u16 *GetPlayerRecvBuffer(u8 player)
 {
     return gBlockRecvBuffer[player];
 }
+
+#undef tSentRecord
+#undef tNumChunksSent
+#undef tMultiplayerId
+#undef tCopyTaskId
+#undef tParentTaskId
+#undef tNumChunksRecv
+#undef tRecvRecords
 
 void sub_80B9A78(void)
 {
@@ -445,17 +472,17 @@ static void ShufflePlayerIndices(u8 *data)
     switch (players)
     {
     case 2:
-        for (i = 0; i < 2; i++)
+        for (i = 0; i < ARRAY_COUNT(sPlayerIdxOrders_2Player); i++)
             data[i] = sPlayerIdxOrders_2Player[i];
         break;
     case 3:
-        linkTrainerId = GetLinkPlayerTrainerId(0) % 2;
-        for (i = 0; i < 3; i++)
+        linkTrainerId = GetLinkPlayerTrainerId(0) % ARRAY_COUNT(sPlayerIdxOrders_3Player);
+        for (i = 0; i < ARRAY_COUNT(sPlayerIdxOrders_3Player[0]); i++)
             data[i] = sPlayerIdxOrders_3Player[linkTrainerId][i];
         break;
     case 4:
-        linkTrainerId = GetLinkPlayerTrainerId(0) % 9;
-        for (i = 0; i < 4; i++)
+        linkTrainerId = GetLinkPlayerTrainerId(0) % ARRAY_COUNT(sPlayerIdxOrders_4Player);
+        for (i = 0; i < ARRAY_COUNT(sPlayerIdxOrders_4Player[0]); i++)
             data[i] = sPlayerIdxOrders_4Player[linkTrainerId][i];
         break;
     default:
@@ -465,13 +492,13 @@ static void ShufflePlayerIndices(u8 *data)
 
 static void ReceiveOldManData(u8 *records, size_t recordSize, u8 multiplayerId)
 {
-    u8 mixIndices[4];
+    u8 mixIndices[MAX_LINK_PLAYERS];
     u8 *ptr;
 
     ShufflePlayerIndices(mixIndices);
     //Probably not how it was originally written, but this matches.
-    memcpy(records + multiplayerId * recordSize, (ptr = sOldManSave), 0x40);
-    memcpy(ptr, records + mixIndices[multiplayerId] * recordSize, 0x40);
+    memcpy(records + multiplayerId * recordSize, (ptr = sOldManSave), sizeof(union OldMan));
+    memcpy(ptr, records + mixIndices[multiplayerId] * recordSize, sizeof(union OldMan));
     ResetMauvilleOldManFlag();
 }
 
@@ -487,17 +514,22 @@ static u8 GetDaycareMailItemId(struct DaycareMail *mail)
     return mail->message.itemId;
 }
 
+enum {
+    MULTIPLAYER_ID,
+    DAYCARE_SLOT,
+};
+
 static void SwapDaycareMail(u8 *records, size_t recordSize, u8 idxs[][2], u8 playerSlot1, u8 playerSlot2)
 {
-    struct DaycareMail *r6 = (struct DaycareMail *)(records + recordSize * idxs[playerSlot1][0]);
-    struct DaycareMail *src = r6 + idxs[playerSlot1][1];
+    struct DaycareMail *r6 = (struct DaycareMail *)(records + recordSize * idxs[playerSlot1][MULTIPLAYER_ID]);
+    struct DaycareMail *src = r6 + idxs[playerSlot1][DAYCARE_SLOT];
     struct DaycareMail temp = *src;
-    struct DaycareMail *r8 = (struct DaycareMail *)(records + recordSize * idxs[playerSlot2][0]);
+    struct DaycareMail *r8 = (struct DaycareMail *)(records + recordSize * idxs[playerSlot2][MULTIPLAYER_ID]);
 
-    r6 += idxs[playerSlot1][1];
-    *r6 = *(r8 + idxs[playerSlot2][1]);
+    r6 += idxs[playerSlot1][DAYCARE_SLOT];
+    *r6 = *(r8 + idxs[playerSlot2][DAYCARE_SLOT]);
 
-    r8 += idxs[playerSlot2][1];
+    r8 += idxs[playerSlot2][DAYCARE_SLOT];
     *r8 = temp;
 }
 
@@ -511,14 +543,14 @@ static u8 CalculateDaycareMailRandSum(const u8 *src)
     return sum;
 }
 
-static const u8 sDaycareMailSwapIds_3Player[][2] =
+static const u8 sDaycareMailSwapIds_3Player[NUM_SWAP_COMBOS][2] =
 {
     {0, 1},
     {1, 2},
     {2, 0},
 };
 
-static const u8 sDaycareMailSwapIds_4Player[3][4] =
+static const u8 sDaycareMailSwapIds_4Player[NUM_SWAP_COMBOS][MAX_LINK_PLAYERS] =
 {
     {0, 1, 2, 3},
     {0, 2, 1, 3},
@@ -534,23 +566,23 @@ static void ReceiveDaycareMailData(struct RecordMixingDaycareMail *records, size
         struct RecordMixingDaycareMail *mixMail;
         u8 playerSlot1, playerSlot2;
         void *ptr;
-        u8 unusedArr1[4];
-        u8 unusedArr2[4];
-        struct RecordMixingDaycareMail *unusedMixMail[4];
-        bool8 canHoldItem[4][2];
-        u8 idxs[4][2];
+        u8 unusedArr1[MAX_LINK_PLAYERS];
+        u8 unusedArr2[MAX_LINK_PLAYERS];
+        struct RecordMixingDaycareMail *unusedMixMail[MAX_LINK_PLAYERS];
+        bool8 canHoldItem[MAX_LINK_PLAYERS][DAYCARE_MON_COUNT];
+        u8 idxs[MAX_LINK_PLAYERS][2];
         u8 numDaycareCanHold;
         u16 oldSeed;
 
         oldSeed = Random();
         SeedRng(gLinkPlayers[0].trainerId);
         linkPlayerCount = GetLinkPlayerCount();
-        for (i = 0; i < 4; i++)
+        for (i = 0; i < MAX_LINK_PLAYERS; i++)
         {
             unusedArr1[i] = 0xFF;
             unusedArr2[i] = 0;
-            canHoldItem[i][0] = 0;
-            canHoldItem[i][1] = 0;
+            canHoldItem[i][0] = FALSE;
+            canHoldItem[i][1] = FALSE;
         }
         numDaycareCanHold = 0;
         for (i = 0; i < linkPlayerCount; i++)
@@ -562,7 +594,7 @@ static void ReceiveDaycareMailData(struct RecordMixingDaycareMail *records, size
             for (j = 0; j < mixMail->numDaycareMons; j ++)
             {
                 if (!mixMail->cantHoldItem[j])
-                    canHoldItem[i][j] = 1;
+                    canHoldItem[i][j] = TRUE;
             }
         }
 
@@ -575,47 +607,47 @@ static void ReceiveDaycareMailData(struct RecordMixingDaycareMail *records, size
 
             if (canHoldItem[i][0] == TRUE && canHoldItem[i][1] == FALSE)
             {
-                idxs[j][0] = i;
-                idxs[j][1] = 0;
+                idxs[j][MULTIPLAYER_ID] = i;
+                idxs[j][DAYCARE_SLOT] = 0;
                 j++;
             }
             else if (canHoldItem[i][0] == FALSE && canHoldItem[i][1] == TRUE)
             {
-                idxs[j][0] = i;
-                idxs[j][1] = 1;
+                idxs[j][MULTIPLAYER_ID] = i;
+                idxs[j][DAYCARE_SLOT] = 1;
                 j++;
             }
             else if (canHoldItem[i][0] == TRUE && canHoldItem[i][1] == TRUE)
             {
                 u32 itemId1, itemId2;
 
-                idxs[j][0] = i;
+                idxs[j][MULTIPLAYER_ID] = i;
                 itemId1 = GetDaycareMailItemId(&mixMail->mail[0]);
                 itemId2 = GetDaycareMailItemId(&mixMail->mail[1]);
                 if (!itemId1 && itemId2)
                 {
                     register u8 one asm("r0") = 1; // boo, a fakematch
-                    idxs[j][1] = one;
+                    idxs[j][DAYCARE_SLOT] = one;
                 }
                 else if ((itemId1 && itemId2) || (!itemId1 && !itemId2))
                 {
-                    idxs[j][1] = Random() % 2;
+                    idxs[j][DAYCARE_SLOT] = Random() % DAYCARE_MON_COUNT;
                 }
                 else if (itemId1 && !itemId2)
                 {
-                    idxs[j][1] = 0;
+                    idxs[j][DAYCARE_SLOT] = 0;
                 }
                 j++;
             }
         }
 
-        for (i = 0; i < 4; i++)
+        for (i = 0; i < MAX_LINK_PLAYERS; i++)
         {
             mixMail = &records[recordSize * multiplayerId];
             unusedMixMail[i] = mixMail;
         }
 
-        tableId = CalculateDaycareMailRandSum((void *)shows) % 3;
+        tableId = CalculateDaycareMailRandSum((void *)shows) % NUM_SWAP_COMBOS;
         switch (numDaycareCanHold)
         {
         case 2:
@@ -648,32 +680,32 @@ static void ReceiveDaycareMailData(struct RecordMixingDaycareMail *records, size
 
 static void ReceiveGiftItem(u16 *item, u8 multiplayerId)
 {
-    if (multiplayerId != 0 && *item != 0)
+    if (multiplayerId != 0 && *item != ITEM_NONE)
     {
         if (GetPocketByItemId(*item) == POCKET_KEY_ITEMS)
         {
             if (!CheckBagHasItem(*item, 1) && !CheckPCHasItem(*item, 1) && AddBagItem(*item, 1))
             {
-                VarSet(VAR_TEMP_1, *item);
+                VarSet(VAR_TEMP_RECORD_MIX_GIFT_ITEM, *item);
                 StringCopy(gStringVar1, gLinkPlayers[0].name);
                 if (*item == ITEM_EON_TICKET)
                     FlagSet(FLAG_ENABLE_SHIP_SOUTHERN_ISLAND);
             }
             else
             {
-                VarSet(VAR_TEMP_1, ITEM_NONE);
+                VarSet(VAR_TEMP_RECORD_MIX_GIFT_ITEM, ITEM_NONE);
             }
         }
         else
         {
             if (AddBagItem(*item, 1) == TRUE)
             {
-                VarSet(VAR_TEMP_1, *item);
+                VarSet(VAR_TEMP_RECORD_MIX_GIFT_ITEM, *item);
                 StringCopy(gStringVar1, gLinkPlayers[0].name);
             }
             else
             {
-                VarSet(VAR_TEMP_1, ITEM_NONE);
+                VarSet(VAR_TEMP_RECORD_MIX_GIFT_ITEM, ITEM_NONE);
             }
         }
     }
@@ -683,24 +715,24 @@ static void Task_DoRecordMixing(u8 taskId)
 {
     struct Task *task = &gTasks[taskId];
 
-    switch (task->data[0])
+    switch (task->tState)
     {
     case 0:
-        task->data[0]++;
+        task->tState++;
         break;
     case 1:
-        task->data[0]++;
+        task->tState++;
         break;
     case 2:
         SetContinueGameWarpStatusToDynamicWarp();
         WriteSaveBlock2();
-        task->data[0]++;
+        task->tState++;
         break;
     case 3:
         if (WriteSaveBlock1Sector() != 0)
         {
             ClearContinueGameWarpStatus2();
-            task->data[0]++;
+            task->tState++;
             task->data[1] = 0;
         }
         break;
@@ -709,7 +741,7 @@ static void Task_DoRecordMixing(u8 taskId)
         if (task->data[1] > 10)
         {
             SetCloseLinkCallback();
-            task->data[0]++;
+            task->tState++;
         }
         break;
     case 5:
