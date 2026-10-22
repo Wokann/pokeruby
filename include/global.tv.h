@@ -25,7 +25,7 @@ struct TVShowFanClubLetter
     /*0x01*/ bool8 active;
     /*0x02*/ u16 species;
     /*0x04*/ u16 words[6];
-    /*0x10*/ u8 playerName[8];
+    /*0x10*/ u8 playerName[PLAYER_NAME_LENGTH + 1];
     /*0x18*/ u8 language;
 };
 
@@ -35,7 +35,7 @@ struct TVShowRecentHappenings
     /*0x01*/ bool8 active;
     /*0x02*/ u16 species;
     /*0x04*/ u16 words[6];
-    /*0x10*/ u8 playerName[8];
+    /*0x10*/ u8 playerName[PLAYER_NAME_LENGTH + 1];
     /*0x18*/ u8 language;
     /*0x19*/ u8 pad19[10];
 };
@@ -47,11 +47,11 @@ struct TVShowFanclubOpinions
     /*0x02*/ u16 species;
     /*0x04*/ u8 friendshipHighNybble:4;
     /*0x04*/ u8 questionAsked:4;
-    /*0x05*/ u8 playerName[8];
+    /*0x05*/ u8 playerName[PLAYER_NAME_LENGTH + 1];
     /*0x0D*/ u8 language;
     /*0x0E*/ u8 pokemonNameLanguage;
     /*0x0F*/ u8 filler_0F;
-    /*0x10*/ u8 nickname[8];
+    /*0x10*/ u8 nickname[PLAYER_NAME_LENGTH + 1];
     /*0x18*/ u16 words18[2];
     /*0x1C*/ u16 words[4];
 };
@@ -69,7 +69,7 @@ struct TVShowNameRaterShow
     /*0x00*/ u8 kind;
     /*0x01*/ bool8 active;
     /*0x02*/ u16 species;
-    /*0x04*/ u8 pokemonName[11];
+    /*0x04*/ u8 pokemonName[POKEMON_NAME_LENGTH + 1];
     /*0x0F*/ u8 trainerName[11];
     /*0x1A*/ u8 random;
     /*0x1B*/ u8 random2;
@@ -84,13 +84,13 @@ struct TVShowBravoTrainerPokemonProfiles
     /*0x01*/ bool8 active;
     /*0x02*/ u16 species;
     /*0x04*/ u16 words[2];
-    /*0x08*/ u8 pokemonNickname[11];
+    /*0x08*/ u8 pokemonNickname[POKEMON_NAME_LENGTH + 1];
     /*0x13*/ u8 contestCategory:3;
     /*0x13*/ u8 contestRank:2;
     /*0x13*/ u8 contestResult:2;
     /*0x13*/ u8 var13_7:1;
     /*0x14*/ u16 move;
-    /*0x16*/ u8 playerName[8];
+    /*0x16*/ u8 playerName[PLAYER_NAME_LENGTH + 1];
     /*0x1E*/ u8 language;
     /*0x1F*/ u8 pokemonNameLanguage;
 };
@@ -99,9 +99,9 @@ struct TVShowBravoTrainerBattleTowerSpotlight
 {
     /*0x00*/ u8 kind;
     /*0x01*/ bool8 active;
-    /*0x02*/ u8 playerName[8];
+    /*0x02*/ u8 playerName[PLAYER_NAME_LENGTH + 1];
     /*0x0A*/ u16 species;
-    /*0x0C*/ u8 opponentName[8];
+    /*0x0C*/ u8 opponentName[PLAYER_NAME_LENGTH + 1];
     /*0x14*/ u16 defeatedSpecies;
     /*0x16*/ u16 numFights;
     /*0x18*/ u16 words[1];
@@ -117,11 +117,11 @@ struct TVShowPokemonToday
     /*0x01*/ bool8 active;
     /*0x02*/ u8 language;
     /*0x03*/ u8 language2;
-    /*0x04*/ u8 nickname[11];
+    /*0x04*/ u8 nickname[POKEMON_NAME_LENGTH + 1];
     /*0x0F*/ u8 ball;
     /*0x10*/ u16 species;
     /*0x12*/ u8 nBallsUsed;
-    /*0x13*/ u8 playerName[8];
+    /*0x13*/ u8 playerName[PLAYER_NAME_LENGTH + 1];
 };
 
 struct TVShowSmartShopper
@@ -134,7 +134,7 @@ struct TVShowSmartShopper
     /*0x06*/ u16 itemIds[SMARTSHOPPER_NUM_ITEMS];
     /*0x0C*/ u16 itemAmounts[SMARTSHOPPER_NUM_ITEMS];
     /*0x12*/ u8 shopLocation;
-    /*0x13*/ u8 playerName[8];
+    /*0x13*/ u8 playerName[PLAYER_NAME_LENGTH + 1];
 };
 
 struct TVShowPokemonTodayFailed
@@ -148,7 +148,7 @@ struct TVShowPokemonTodayFailed
     /*0x10*/ u8 nBallsUsed;
     /*0x11*/ u8 outcome;
     /*0x12*/ u8 location;
-    /*0x13*/ u8 playerName[8];
+    /*0x13*/ u8 playerName[PLAYER_NAME_LENGTH + 1];
 };
 
 struct TVShowPokemonAngler
@@ -160,7 +160,7 @@ struct TVShowPokemonAngler
     /*0x04*/ u16 species;
     /*0x06*/ u8 language;
              u8 pad07[12];
-    /*0x13*/ u8 playerName[8];
+    /*0x13*/ u8 playerName[PLAYER_NAME_LENGTH + 1];
 };
 
 struct TVShowWorldOfMasters
@@ -174,7 +174,7 @@ struct TVShowWorldOfMasters
     /*0x0a*/ u8 location;
     /*0x0b*/ u8 language;
              u8 pad0c[7];
-    /*0x13*/ u8 playerName[8];
+    /*0x13*/ u8 playerName[PLAYER_NAME_LENGTH + 1];
 };
 
 struct TVShowMassOutbreak
@@ -183,7 +183,7 @@ struct TVShowMassOutbreak
     /*0x01*/ bool8 active;
     /*0x02*/ u8 unused1;
     /*0x03*/ u8 unused3;
-    /*0x04*/ u16 moves[4];
+    /*0x04*/ u16 moves[MAX_MON_MOVES];
     /*0x0C*/ u16 species;
     /*0x0E*/ u16 unused2;
     /*0x10*/ u8 locationMapNum;
