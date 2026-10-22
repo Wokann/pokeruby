@@ -24,14 +24,30 @@ static void ChooseBoxMenu_PrintInfo(void);
 void sub_80966F4(const u8 *sourceString, u16 x, u16 y);
 static void SpriteCB_ChooseBoxArrow(struct Sprite *sprite);
 
-static EWRAM_DATA u8 sPreviousBoxOption = 0;
+enum {
+    OPTION_WITHDRAW,
+    OPTION_DEPOSIT,
+    OPTION_MOVE_MONS,
+    OPTION_EXIT,
+    OPTIONS_COUNT
+};
+
+enum {
+    STATE_LOAD,
+    STATE_FADE_IN,
+    STATE_HANDLE_INPUT,
+    STATE_ERROR_MSG,
+    STATE_ENTER_PC,
+};
+
+static EWRAM_DATA u8 sPreviousBoxOption = OPTION_WITHDRAW;
 static EWRAM_DATA struct ChooseBoxMenu *sChooseBoxMenu = NULL;
 
-static const struct PSS_MenuStringPtrs sMainMenuTexts[] = {
-    {gText_WithdrawPokemon, gText_WithdrawMonDescription},
-    {gText_DepositPokemon,  gText_DepositMonDescription},
-    {gText_MovePokemon,     gText_MoveMonDescription},
-    {gText_SeeYa,        gText_SeeYaDescription}
+static const struct PSS_MenuStringPtrs sMainMenuTexts[OPTIONS_COUNT] = {
+    [OPTION_WITHDRAW] = {gText_WithdrawPokemon, gText_WithdrawMonDescription},
+    [OPTION_DEPOSIT] = {gText_DepositPokemon,  gText_DepositMonDescription},
+    [OPTION_MOVE_MONS] = {gText_MovePokemon,     gText_MoveMonDescription},
+    [OPTION_EXIT] = {gText_SeeYa,        gText_SeeYaDescription}
 };
 
 #if DEBUG
@@ -66,7 +82,7 @@ static const union AnimCmd *const sAnims_ChooseBoxMenu[] = {
 };
 
 static const union AffineAnimCmd sAffineAnim_ChooseBoxMenu[] = {
-    AFFINEANIMCMD_FRAME(0xe0, 0xe0, 0, 0),
+    AFFINEANIMCMD_FRAME(Q_8_8(0.875), Q_8_8(0.875), 0, 0),
     AFFINEANIMCMD_END
 };
 
@@ -85,9 +101,9 @@ u8 CountMonsInBox(u8 boxId)
     u16 i;
     u16 count;
 
-    for (i = 0, count = 0; i < 30; i++)
+    for (i = 0, count = 0; i < IN_BOX_COUNT; i++)
     {
-        if (GetBoxMonData(gPokemonStorage.boxes[boxId] + i, MON_DATA_SPECIES) != 0)
+        if (GetBoxMonData(gPokemonStorage.boxes[boxId] + i, MON_DATA_SPECIES) != SPECIES_NONE)
             count++;
     }
     return count;
@@ -97,9 +113,9 @@ s16 GetFirstFreeBoxSpot(u8 boxId)
 {
     u16 i;
 
-    for (i = 0; i < 30; i++)
+    for (i = 0; i < IN_BOX_COUNT; i++)
     {
-        if (GetBoxMonData(gPokemonStorage.boxes[boxId] + i, MON_DATA_SPECIES) == 0)
+        if (GetBoxMonData(gPokemonStorage.boxes[boxId] + i, MON_DATA_SPECIES) == SPECIES_NONE)
             return i;
     }
     return -1;
@@ -113,7 +129,7 @@ u8 CountPartyNonEggMons(void)
     for (i = 0, count = 0; i < PARTY_SIZE; i++)
     {
         struct Pokemon *pokemon = gPlayerParty + i;
-        if (GetMonData(pokemon, MON_DATA_SPECIES) != 0 && !GetMonData(pokemon, MON_DATA_IS_EGG))
+        if (GetMonData(pokemon, MON_DATA_SPECIES) != SPECIES_NONE && !GetMonData(pokemon, MON_DATA_IS_EGG))
             count++;
     }
     return count;
@@ -129,7 +145,7 @@ u8 CountPartyAliveNonEggMonsExcept(u8 slotToIgnore)
         if (i != slotToIgnore)
         {
             struct Pokemon *pokemon = gPlayerParty + i;
-            if (GetMonData(pokemon, MON_DATA_SPECIES) != 0 && !GetMonData(pokemon, MON_DATA_IS_EGG) && GetMonData(pokemon, MON_DATA_HP) != 0)
+            if (GetMonData(pokemon, MON_DATA_SPECIES) != SPECIES_NONE && !GetMonData(pokemon, MON_DATA_IS_EGG) && GetMonData(pokemon, MON_DATA_HP) != 0)
                 count++;
         }
     }
@@ -148,7 +164,7 @@ u8 CountPartyMons(void)
 
     for (i = 0, count = 0; i < PARTY_SIZE; i++)
     {
-        if (GetMonData(gPlayerParty + i, MON_DATA_SPECIES) != 0)
+        if (GetMonData(gPlayerParty + i, MON_DATA_SPECIES) != SPECIES_NONE)
             count++;
     }
     return count;
@@ -169,7 +185,7 @@ void sub_8095C8C(u16 *dest, u16 dest_left, u16 dest_top, const u16 *src, u16 src
 {
     u16 i;
 
-    dest_width *= 2;
+    dest_width *= (int)sizeof(u16);
     dest += dest_top * 0x20 + dest_left;
     src += src_top * src_width + src_left;
     for (i = 0; i < dest_height; i++)
@@ -185,7 +201,7 @@ static void UNUSED UnusedWriteRectDma(u16 *dest, u16 dest_left, u16 dest_top, u1
     u16 i;
 
     dest += dest_top * 0x20 + dest_left;
-    width *= 2;
+    width *= (int)sizeof(u16);
     for (i = 0; i < height; dest += 0x20, i++)
         Dma3FillLarge16_(0, dest, width);
 }
@@ -206,7 +222,7 @@ s16 AdvanceStorageMonIndex(struct BoxPokemon *boxMons, s8 currIndex, u8 maxIndex
     {
         for (i = currIndex + direction; i >= 0 && i <= maxIndex; i += direction)
         {
-            if (GetBoxMonData(boxMons + i, MON_DATA_SPECIES) != 0)
+            if (GetBoxMonData(boxMons + i, MON_DATA_SPECIES) != SPECIES_NONE)
                 return i;
         }
     }
@@ -214,7 +230,7 @@ s16 AdvanceStorageMonIndex(struct BoxPokemon *boxMons, s8 currIndex, u8 maxIndex
     {
         for (i = currIndex + direction; i >= 0 && i <= maxIndex; i += direction)
         {
-            if (GetBoxMonData(boxMons + i, MON_DATA_SPECIES) != 0 && !GetBoxMonData(boxMons + i, MON_DATA_IS_EGG))
+            if (GetBoxMonData(boxMons + i, MON_DATA_SPECIES) != SPECIES_NONE && !GetBoxMonData(boxMons + i, MON_DATA_IS_EGG))
                 return i;
         }
     }
@@ -226,43 +242,48 @@ void StorageSystemClearMessageWindow(void)
     Menu_BlankWindowRect(2, 15, 27, 18);
 }
 
+#define tState data[0]
+#define tSelectedOption data[1]
+#define tInput data[2]
+#define tNextOption data[3]
+
 static void Task_PCMainMenu(u8 taskId)
 {
     struct Task *task = gTasks + taskId;
-    switch (task->data[0])
+    switch (task->tState)
     {
-        case 0:
-            CreateMainMenu(task->data[1]);
+        case STATE_LOAD:
+            CreateMainMenu(task->tSelectedOption);
             Menu_DisplayDialogueFrame();
-            Menu_PrintText(sMainMenuTexts[task->data[1]].desc, 2, 15);
-            task->data[0]++;
+            Menu_PrintText(sMainMenuTexts[task->tSelectedOption].desc, 2, 15);
+            task->tState++;
             break;
-        case 1:
+        case STATE_FADE_IN:
             if (IsWeatherNotFadingIn())
             {
-                task->data[0]++;
+                task->tState++;
             }
             break;
-        case 2:
-            task->data[2] = Menu_ProcessInput();
-            switch(task->data[2])
+        case STATE_HANDLE_INPUT:
+            task->tInput = Menu_ProcessInput();
+            switch(task->tInput)
             {
-                case -2:
-                    task->data[3] = task->data[1];
-                    if (JOY_NEW(DPAD_UP) && --task->data[3] < 0)
-                        task->data[3] = 3;
+                case MENU_NOTHING_CHOSEN:
+                    task->tNextOption = task->tSelectedOption;
+                    if (JOY_NEW(DPAD_UP) && --task->tNextOption < 0)
+                        task->tNextOption = (OPTIONS_COUNT - 1);
 
-                    if (JOY_NEW(DPAD_DOWN) && ++task->data[3] > 3)
-                        task->data[3] = 0;
-                    if (task->data[1] != task->data[3])
+                    if (JOY_NEW(DPAD_DOWN) && ++task->tNextOption > (OPTIONS_COUNT - 1))
+                        task->tNextOption = OPTION_WITHDRAW;
+                    if (task->tSelectedOption != task->tNextOption)
                     {
-                        task->data[1] = task->data[3];
+                        task->tSelectedOption = task->tNextOption;
                         StorageSystemClearMessageWindow();
-                        Menu_PrintText(sMainMenuTexts[task->data[1]].desc, 2, 15);
+                        Menu_PrintText(sMainMenuTexts[task->tSelectedOption].desc, 2, 15);
                     }
                     break;
-                case -1:
-                case  3:
+                case MENU_B_PRESSED:
+                case OPTION_EXIT:
                     Menu_DestroyCursor();
                     Menu_EraseWindowRect(0, 0, 13, 9);
                     UnlockPlayerFieldControls();
@@ -270,58 +291,58 @@ static void Task_PCMainMenu(u8 taskId)
                     DestroyTask(taskId);
                     break;
                 default:
-                    if (task->data[2] == 0 && CountPartyMons() == PARTY_SIZE)
+                    if (task->tInput == OPTION_WITHDRAW && CountPartyMons() == PARTY_SIZE)
                     {
                         StorageSystemClearMessageWindow();
                         Menu_PrintText(gText_PartyFull, 2, 15);
-                        task->data[0] = 3;
+                        task->tState = STATE_ERROR_MSG;
                     }
-                    else if (task->data[2] == 1 && CountPartyMons() == 1)
+                    else if (task->tInput == OPTION_DEPOSIT && CountPartyMons() == 1)
                     {
                         StorageSystemClearMessageWindow();
                         Menu_PrintText(gText_JustOnePkmn, 2, 15);
-                        task->data[0] = 3;
+                        task->tState = STATE_ERROR_MSG;
                     }
                     else
                     {
-                        FadeScreen(1, 0);
-                        task->data[0] = 4;
+                        FadeScreen(FADE_TO_BLACK, 0);
+                        task->tState = STATE_ENTER_PC;
                     }
                     break;
             }
             break;
-        case 3:
+        case STATE_ERROR_MSG:
             if (JOY_NEW(A_BUTTON | B_BUTTON))
             {
                 StorageSystemClearMessageWindow();
-                Menu_PrintText(sMainMenuTexts[task->data[1]].desc, 2, 15);
-                task->data[0] = 2;
+                Menu_PrintText(sMainMenuTexts[task->tSelectedOption].desc, 2, 15);
+                task->tState = STATE_HANDLE_INPUT;
             }
             else if (JOY_NEW(DPAD_UP))
             {
-                if (--task->data[1] < 0)
-                    task->data[1] = 3;
-                Menu_MoveCursor(-1);
-                task->data[1] = Menu_GetCursorPos();
+                if (--task->tSelectedOption < 0)
+                    task->tSelectedOption = (OPTIONS_COUNT - 1);
+                Menu_MoveCursor(MENU_CURSOR_DELTA_UP);
+                task->tSelectedOption = Menu_GetCursorPos();
                 StorageSystemClearMessageWindow();
-                Menu_PrintText(sMainMenuTexts[task->data[1]].desc, 2, 15);
-                task->data[0] = 2;
+                Menu_PrintText(sMainMenuTexts[task->tSelectedOption].desc, 2, 15);
+                task->tState = STATE_HANDLE_INPUT;
             }
             else if (JOY_NEW(DPAD_DOWN))
             {
-                if (++task->data[1] > 3)
-                    task->data[1] = 0;
-                Menu_MoveCursor(1);
-                task->data[1] = Menu_GetCursorPos();
+                if (++task->tSelectedOption > (OPTIONS_COUNT - 1))
+                    task->tSelectedOption = OPTION_WITHDRAW;
+                Menu_MoveCursor(MENU_CURSOR_DELTA_DOWN);
+                task->tSelectedOption = Menu_GetCursorPos();
                 StorageSystemClearMessageWindow();
-                Menu_PrintText(sMainMenuTexts[task->data[1]].desc, 2, 15);
-                task->data[0] = 2;
+                Menu_PrintText(sMainMenuTexts[task->tSelectedOption].desc, 2, 15);
+                task->tState = STATE_HANDLE_INPUT;
             }
             break;
-        case 4:
+        case STATE_ENTER_PC:
             if (!gPaletteFade.active)
             {
-                EnterPokeStorage(task->data[2]);
+                EnterPokeStorage(task->tInput);
                 DestroyTask(taskId);
             }
             break;
@@ -331,24 +352,29 @@ static void Task_PCMainMenu(u8 taskId)
 void ShowPokemonStorageSystemPC(void)
 {
     u8 taskId = CreateTask(Task_PCMainMenu, 80);
-    gTasks[taskId].data[0] = 0;
-    gTasks[taskId].data[1] = 0;
+    gTasks[taskId].tState = STATE_LOAD;
+    gTasks[taskId].tSelectedOption = OPTION_WITHDRAW;
     LockPlayerFieldControls();
 }
 
 static void FieldTask_ReturnToPcMenu(void)
 {
     u8 taskId = CreateTask(Task_PCMainMenu, 80);
-    gTasks[taskId].data[0] = 0;
-    gTasks[taskId].data[1] = sPreviousBoxOption;
+    gTasks[taskId].tState = STATE_LOAD;
+    gTasks[taskId].tSelectedOption = sPreviousBoxOption;
     FadeInFromBlack();
 }
+
+#undef tState
+#undef tSelectedOption
+#undef tInput
+#undef tNextOption
 
 static void CreateMainMenu(u8 whichMenu)
 {
     Menu_DrawStdWindowFrame(0, 0, 13, 9);
-    Menu_PrintItems(1, 1, 4, (const struct MenuAction *)sMainMenuTexts);
-    InitMenu(0, 1, 1, 4, whichMenu, 12);
+    Menu_PrintItems(1, 1, OPTIONS_COUNT, (const struct MenuAction *)sMainMenuTexts);
+    InitMenu(0, 1, 1, OPTIONS_COUNT, whichMenu, 12);
 }
 
 void CB2_ExitPokeStorage(void)
@@ -364,19 +390,19 @@ void ResetPokemonStorageSystem(void)
     u16 boxPosition;
 
     gPokemonStorage.currentBox = 0;
-    for (boxId = 0; boxId < 14; boxId++)
+    for (boxId = 0; boxId < TOTAL_BOXES_COUNT; boxId++)
     {
-        for (boxPosition = 0; boxPosition < 30; boxPosition++)
+        for (boxPosition = 0; boxPosition < IN_BOX_COUNT; boxPosition++)
         {
             ZeroBoxMonData(gPokemonStorage.boxes[boxId] + boxPosition);
         }
     }
-    for (boxId = 0; boxId < 14; boxId++)
+    for (boxId = 0; boxId < TOTAL_BOXES_COUNT; boxId++)
     {
         u8 *dest = StringCopy(gPokemonStorage.boxNames[boxId], gText_Box);
         ConvertIntToDecimalStringN(dest, boxId + 1, STR_CONV_MODE_LEFT_ALIGN, 2);
     }
-    for (boxId = 0; boxId < 14; boxId++)
+    for (boxId = 0; boxId < TOTAL_BOXES_COUNT; boxId++)
     {
         gPokemonStorage.boxWallpapers[boxId] = boxId & 0x03;
     }
@@ -562,8 +588,8 @@ void LoadChooseBoxMenuGfx(struct ChooseBoxMenu *menu, u16 tileTag, u16 palTag, u
         sChooseBoxMenu_Pal, palTag
     };
     struct SpriteSheet sheets[] = {
-        {sChooseBoxMenuCenter_Gfx, 0x800, tileTag},
-        {sChooseBoxMenuSides_Gfx,  0x180, tileTag + 1},
+        {sChooseBoxMenuCenter_Gfx, sizeof(sChooseBoxMenuCenter_Gfx), tileTag},
+        {sChooseBoxMenuSides_Gfx,  sizeof(sChooseBoxMenuSides_Gfx), tileTag + 1},
         {}
     };
     LoadSpritePalette(&palette);
@@ -596,7 +622,7 @@ u8 HandleChooseBoxMenuInput(void)
     if (JOY_NEW(B_BUTTON))
     {
         PlaySE(SE_SELECT);
-        return 201;
+        return BOXID_CANCELED;
     }
     if (JOY_NEW(A_BUTTON))
     {
@@ -613,7 +639,7 @@ u8 HandleChooseBoxMenuInput(void)
         PlaySE(SE_SELECT);
         ChooseBoxMenu_MoveRight();
     }
-    return 200;
+    return BOXID_NONE_CHOSEN;
 }
 
 static void ChooseBoxMenu_CreateSprites(u8 curBox)
@@ -622,7 +648,7 @@ static void ChooseBoxMenu_CreateSprites(u8 curBox)
     u8 spriteId;
     struct SpriteTemplate template;
     struct OamData oamData = {};
-    oamData.size = 3;
+    oamData.size = SPRITE_SIZE(64x64);
     oamData.paletteNum = 1;
     template = (struct SpriteTemplate){
         0, 0, &oamData, gDummySpriteAnimTable, NULL, gDummySpriteAffineAnimTable, SpriteCallbackDummy
@@ -635,11 +661,11 @@ static void ChooseBoxMenu_CreateSprites(u8 curBox)
     spriteId = CreateSprite(&template, 0xA0, 0x60, 0);
     sChooseBoxMenu->menuSprite = gSprites + spriteId;
 
-    oamData.shape = ST_OAM_V_RECTANGLE;
-    oamData.size = 1;
+    oamData.shape = SPRITE_SHAPE(8x32);
+    oamData.size = SPRITE_SIZE(8x32);
     template.tileTag = sChooseBoxMenu->tileTag + 1;
     template.anims = sAnims_ChooseBoxMenu;
-    for (i = 0; i < 4; i++)
+    for (i = 0; i < (int)ARRAY_COUNT(sChooseBoxMenu->menuSideSprites); i++)
     {
         u16 anim;
         spriteId = CreateSprite(&template, 0x7c, 0x50, sChooseBoxMenu->subpriority);
@@ -653,12 +679,12 @@ static void ChooseBoxMenu_CreateSprites(u8 curBox)
         if (i & 1)
         {
             sChooseBoxMenu->menuSideSprites[i]->y = 0x70;
-            sChooseBoxMenu->menuSideSprites[i]->oam.size = 0;
+            sChooseBoxMenu->menuSideSprites[i]->oam.size = SPRITE_SIZE(8x16);
             anim++;
         }
         StartSpriteAnim(sChooseBoxMenu->menuSideSprites[i], anim);
     }
-    for (i = 0; i < 2; i++)
+    for (i = 0; i < (int)ARRAY_COUNT(sChooseBoxMenu->arrowSprites); i++)
     {
         sChooseBoxMenu->arrowSprites[i] = CreateChooseBoxArrows(72 * i + 0x7c, 0x58, i, 0, sChooseBoxMenu->subpriority);
         if (sChooseBoxMenu->arrowSprites[i])
@@ -678,7 +704,7 @@ static void ChooseBoxMenu_DestroySprites(void)
         DestroySprite(sChooseBoxMenu->menuSprite);
         sChooseBoxMenu->menuSprite = NULL;
     }
-    for (i = 0; i < 4; i++)
+    for (i = 0; i < (int)ARRAY_COUNT(sChooseBoxMenu->menuSideSprites); i++)
     {
         if (sChooseBoxMenu->menuSideSprites[i])
         {
@@ -686,7 +712,7 @@ static void ChooseBoxMenu_DestroySprites(void)
             sChooseBoxMenu->menuSideSprites[i] = NULL;
         }
     }
-    for (i = 0; i < 2; i++)
+    for (i = 0; i < (int)ARRAY_COUNT(sChooseBoxMenu->arrowSprites); i++)
     {
         if (sChooseBoxMenu->arrowSprites[i])
             DestroySprite(sChooseBoxMenu->arrowSprites[i]);
@@ -695,14 +721,14 @@ static void ChooseBoxMenu_DestroySprites(void)
 
 static void ChooseBoxMenu_MoveRight(void)
 {
-    if (++sChooseBoxMenu->curBox > 13)
+    if (++sChooseBoxMenu->curBox > (TOTAL_BOXES_COUNT - 1))
         sChooseBoxMenu->curBox = 0;
     ChooseBoxMenu_PrintInfo();
 }
 
 static void ChooseBoxMenu_MoveLeft(void)
 {
-    sChooseBoxMenu->curBox = (sChooseBoxMenu->curBox == 0 ? 13 : sChooseBoxMenu->curBox - 1);
+    sChooseBoxMenu->curBox = (sChooseBoxMenu->curBox == 0 ? (TOTAL_BOXES_COUNT - 1) : sChooseBoxMenu->curBox - 1);
     ChooseBoxMenu_PrintInfo();
 }
 
@@ -713,9 +739,9 @@ static void ChooseBoxMenu_PrintInfo(void)
 
     stringVar[0] = EXT_CTRL_CODE_BEGIN;
     stringVar[1] = EXT_CTRL_CODE_COLOR_HIGHLIGHT_SHADOW;
-    stringVar[2] = 0x0F; // TEXT_COLOR_WHITE2
-    stringVar[3] = 0x01; // TEXT_COLOR_DARK_GRAY
-    stringVar[4] = 0x0E; // TEXT_COLOR_LIGHT_BLUE
+    stringVar[2] = TEXT_COLOR_WHITE2;
+    stringVar[3] = TEXT_COLOR_DARK_GRAY;
+    stringVar[4] = TEXT_COLOR_LIGHT_BLUE;
     stringVar += 5;
 
     stringVar = StringCopy(stringVar, gPokemonStorage.boxNames[sChooseBoxMenu->curBox]);
@@ -740,11 +766,11 @@ static void ChooseBoxMenu_PrintInfo(void)
 
 void sub_80966F4(const u8 *sourceString, u16 x, u16 y)
 {
-    u16 *vdest = (u16 *)(BG_CHAR_ADDR(4) + (GetSpriteTileStartByTag(sChooseBoxMenu->tileTag) * 32) + y * 256 + x * 32);
+    u16 *vdest = (u16 *)(OBJ_VRAM0 + (GetSpriteTileStartByTag(sChooseBoxMenu->tileTag) * TILE_SIZE_4BPP) + y * TILE_OFFSET_4BPP(8) + x * TILE_SIZE_4BPP);
     u8 *tileBuff = gUnknown_083B6DB8;
-    DmaFill16(3, 0x1111, tileBuff, 0x400);
+    DmaFill16(3, 0x1111, tileBuff, TILE_OFFSET_4BPP(8 * 4));
     Text_InitWindow8004E3C(&gWindowTemplate_81E6D38, tileBuff, sourceString);
-    DmaCopy16(3, tileBuff, vdest, 0x400);
+    DmaCopy16(3, tileBuff, vdest, TILE_OFFSET_4BPP(8 * 4));
 }
 
 static void SpriteCB_ChooseBoxArrow(struct Sprite *sprite)

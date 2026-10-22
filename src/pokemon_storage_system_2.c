@@ -940,8 +940,8 @@ void sub_809746C(void)
         break;
     case 1:
         boxId = HandleChooseBoxMenuInput();
-        if (boxId == 200);
-        else if (boxId == 201)
+        if (boxId == BOXID_NONE_CHOSEN);
+        else if (boxId == BOXID_CANCELED)
         {
             ClearBottomWindow();
             DestroyChooseBoxMenuSprites();
@@ -1288,13 +1288,13 @@ void sub_8097A64(void)
         gPokemonStorageSystemPtr->newCurrBoxId = HandleChooseBoxMenuInput();
         switch (gPokemonStorageSystemPtr->newCurrBoxId)
         {
-        case 200:
+        case BOXID_NONE_CHOSEN:
             break;
         default:
             ClearBottomWindow();
             DestroyChooseBoxMenuSprites();
             FreeChooseBoxMenu();
-            if (gPokemonStorageSystemPtr->newCurrBoxId == 201 || gPokemonStorageSystemPtr->newCurrBoxId == gPokemonStorage.currentBox)
+            if (gPokemonStorageSystemPtr->newCurrBoxId == BOXID_CANCELED || gPokemonStorageSystemPtr->newCurrBoxId == gPokemonStorage.currentBox)
             {
                 AnimateBoxScrollArrows(TRUE);
                 SetPSSCallback(sub_8096C84);
