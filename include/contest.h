@@ -174,7 +174,7 @@ struct Contest
                 bool16 sliderHeartsAnimating:1;
                 bool16 waitForLink:1;
     /*0x1920C*/ u8 mainTaskId;
-    /*0x1920D*/ u8 unk1920D[4];
+    /*0x1920D*/ u8 unk1920D[CONTESTANT_COUNT];
     /*0x19211*/ u8 judgeAttentionTaskId;
     /*0x19212*/ u8 blendTaskId;
     /*0x19213*/ u8 filler19213;
@@ -308,6 +308,7 @@ void SetStartledString(u8 contestant, u8 jam);
 #define eContestExcitement              (*(struct ContestExcitement *)(gSharedMem + 0x19328))
 #define eContestGfxState                ((struct ContestGraphicsState *)(gSharedMem + 0x19338))
 #define eUnzippedContestAudience_Gfx    (&gSharedMem[0x15800]) // overlaps other contest vars
+#define eContestAudienceFrame2_Gfx     (eUnzippedContestAudience_Gfx + 0x1000)
 #define eContestDebugMode         (gSharedMem[0x18000])
 #define eContestTempSave                (*(struct ContestTempSave *)(gSharedMem + 0x18004))
 
