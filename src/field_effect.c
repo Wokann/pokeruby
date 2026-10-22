@@ -26,6 +26,8 @@
 #include "trig.h"
 #include "util.h"
 #include "constants/event_object_movement.h"
+#include "constants/metatile_behaviors.h"
+#include "constants/rgb.h"
 #include "constants/field_effects.h"
 #include "constants/songs.h"
 
@@ -227,9 +229,9 @@ bool8 (*const gFieldEffectScriptFuncs[])(u8 **, u32 *) = {
     FieldEffectCmd_loadfadedpal_callnative,
 };
 
-static const struct OamData sOam_64x64 = {.size = 3};
-static const struct OamData sOam_8x8 = {.size = 0};
-static const struct OamData sOam_16x16 = {.size = 1};
+static const struct OamData sOam_64x64 = {.size = SPRITE_SIZE(64x64)};
+static const struct OamData sOam_8x8 = {.size = SPRITE_SIZE(8x8)};
+static const struct OamData sOam_16x16 = {.size = SPRITE_SIZE(16x16)};
 
 static const struct SpriteFrameImage sPicTable_NewGameBirch[] = {
     obj_frame_tiles(sNewGameBirch_Gfx)
@@ -246,7 +248,7 @@ static const union AnimCmd *const sAnimTable_NewGameBirch[] = {
 };
 
 static const struct SpriteTemplate sSpriteTemplate_NewGameBirch = {
-    .tileTag = 0xffff,
+    .tileTag = TAG_NONE,
     .paletteTag = 4102,
     .oam = &sOam_64x64,
     .anims = (const union AnimCmd *const *)&sAnimTable_NewGameBirch,
@@ -255,11 +257,11 @@ static const struct SpriteTemplate sSpriteTemplate_NewGameBirch = {
     .callback = SpriteCallbackDummy
 };
 
-const struct SpritePalette gSpritePalette_PokeballGlow = {.data = sPokeballGlow_Pal, .tag = 0x1007};
-const struct SpritePalette gSpritePalette_HofMonitor = {.data = sHofMonitor_Pal, .tag = 0x1010};
+const struct SpritePalette gSpritePalette_PokeballGlow = {.data = sPokeballGlow_Pal, .tag = FLDEFF_PAL_TAG_POKEBALL_GLOW};
+const struct SpritePalette gSpritePalette_HofMonitor = {.data = sHofMonitor_Pal, .tag = FLDEFF_PAL_TAG_HOF_MONITOR};
 static const struct OamData sOam_32x16 = {
-    .shape = 1,
-    .size = 2
+    .shape = SPRITE_SHAPE(32x16),
+    .size = SPRITE_SIZE(32x16)
 };
 
 static const struct SpriteFrameImage sPicTable_PokeballGlow[] = {
@@ -280,19 +282,19 @@ static const struct SpriteFrameImage sPicTable_HofMonitorSmall[] = {
 };
 
 static const struct Subsprite sSubsprites_PokecenterMonitor[] = {
-    {.x = -12, .y = -8, .priority = 2, .tileOffset = 0, .shape = 1, .size = 0},
-    {.x =   4, .y = -8, .priority = 2, .tileOffset = 2, .shape = 0, .size = 0},
-    {.x = -12, .y =  0, .priority = 2, .tileOffset = 3, .shape = 1, .size = 0},
-    {.x =   4, .y =  0, .priority = 2, .tileOffset = 5, .shape = 0, .size = 0}
+    {.x = -12, .y = -8, .priority = 2, .tileOffset = 0, .shape = SPRITE_SHAPE(16x8), .size = SPRITE_SIZE(16x8)},
+    {.x =   4, .y = -8, .priority = 2, .tileOffset = 2, .shape = SPRITE_SHAPE(8x8), .size = SPRITE_SIZE(8x8)},
+    {.x = -12, .y =  0, .priority = 2, .tileOffset = 3, .shape = SPRITE_SHAPE(16x8), .size = SPRITE_SIZE(16x8)},
+    {.x =   4, .y =  0, .priority = 2, .tileOffset = 5, .shape = SPRITE_SHAPE(8x8), .size = SPRITE_SIZE(8x8)}
 };
 
 static const struct SubspriteTable sSubspriteTable_PokecenterMonitor = subsprite_table(sSubsprites_PokecenterMonitor);
 
 static const struct Subsprite sSubsprites_HofMonitorBig[] = {
-    {.x = -32, .y = -8, .priority = 2, .tileOffset =  0, .shape = 1, .size = 1},
-    {.x =   0, .y = -8, .priority = 2, .tileOffset =  4, .shape = 1, .size = 1},
-    {.x = -32, .y =  0, .priority = 2, .tileOffset =  8, .shape = 1, .size = 1},
-    {.x =   0, .y =  0, .priority = 2, .tileOffset = 12, .shape = 1, .size = 1}
+    {.x = -32, .y = -8, .priority = 2, .tileOffset =  0, .shape = SPRITE_SHAPE(32x8), .size = SPRITE_SIZE(32x8)},
+    {.x =   0, .y = -8, .priority = 2, .tileOffset =  4, .shape = SPRITE_SHAPE(32x8), .size = SPRITE_SIZE(32x8)},
+    {.x = -32, .y =  0, .priority = 2, .tileOffset =  8, .shape = SPRITE_SHAPE(32x8), .size = SPRITE_SIZE(32x8)},
+    {.x =   0, .y =  0, .priority = 2, .tileOffset = 12, .shape = SPRITE_SHAPE(32x8), .size = SPRITE_SIZE(32x8)}
 };
 
 static const struct SubspriteTable sSubspriteTable_HofMonitorBig = subsprite_table(sSubsprites_HofMonitorBig);
@@ -324,8 +326,8 @@ static const union AnimCmd *const sAnims_HofMonitor[] = {
 };
 
 static const struct SpriteTemplate sSpriteTemplate_PokeballGlow = {
-    .tileTag = 0xffff,
-    .paletteTag = 4103,
+    .tileTag = TAG_NONE,
+    .paletteTag = FLDEFF_PAL_TAG_POKEBALL_GLOW,
     .oam = &sOam_8x8,
     .anims = sAnims_Flicker,
     .images = sPicTable_PokeballGlow,
@@ -335,8 +337,8 @@ static const struct SpriteTemplate sSpriteTemplate_PokeballGlow = {
 
 
 static const struct SpriteTemplate sSpriteTemplate_PokecenterMonitor = {
-    .tileTag = 0xffff,
-    .paletteTag = 4100,
+    .tileTag = TAG_NONE,
+    .paletteTag = FLDEFF_PAL_TAG_GENERAL_0,
     .oam = &sOam_16x16,
     .anims = sAnims_Flicker,
     .images = sPicTable_PokecenterMonitor,
@@ -346,8 +348,8 @@ static const struct SpriteTemplate sSpriteTemplate_PokecenterMonitor = {
 
 
 static const struct SpriteTemplate sSpriteTemplate_HofMonitorBig = {
-    .tileTag = 0xffff,
-    .paletteTag = 4112,
+    .tileTag = TAG_NONE,
+    .paletteTag = FLDEFF_PAL_TAG_HOF_MONITOR,
     .oam = &sOam_16x16,
     .anims = sAnims_HofMonitor,
     .images = sPicTable_HofMonitorBig,
@@ -357,8 +359,8 @@ static const struct SpriteTemplate sSpriteTemplate_HofMonitorBig = {
 
 
 static const struct SpriteTemplate sSpriteTemplate_HofMonitorSmall = {
-    .tileTag = 0xffff,
-    .paletteTag = 4112,
+    .tileTag = TAG_NONE,
+    .paletteTag = FLDEFF_PAL_TAG_HOF_MONITOR,
     .oam = &sOam_32x16,
     .anims = sAnims_HofMonitor,
     .images = sPicTable_HofMonitorSmall,
@@ -391,7 +393,7 @@ static void (*const sPokeballGlowEffectFuncs[])(struct Sprite *) = {
     PokeballGlowEffect_Idle
 };
 
-static const struct Coords16 sPokeballCoordOffsets[] = {
+static const struct Coords16 sPokeballCoordOffsets[PARTY_SIZE] = {
     {.x = 0, .y = 0},
     {.x = 6, .y = 0},
     {.x = 0, .y = 4},
@@ -611,7 +613,7 @@ void FieldEffectFreeTilesIfUnused(u16 tileStart)
     u8 i;
     u16 tag = GetSpriteTileTagByTileStart(tileStart);
 
-    if (tag != 0xFFFF)
+    if (tag != TAG_NONE)
     {
         for (i = 0; i < MAX_SPRITES; i++)
             if (gSprites[i].inUse && gSprites[i].usingSheet && tileStart == gSprites[i].sheetTileStart)
@@ -625,7 +627,7 @@ void FieldEffectFreePaletteIfUnused(u8 paletteNum)
     u8 i;
     u16 tag = GetSpritePaletteTagByPaletteNum(paletteNum);
 
-    if (tag != 0xFFFF)
+    if (tag != TAG_NONE)
     {
         for (i = 0; i < MAX_SPRITES; i++)
             if (gSprites[i].inUse && gSprites[i].oam.paletteNum == paletteNum)
@@ -694,7 +696,7 @@ u8 CreateTrainerSprite(u8 trainerSpriteID, s16 x, s16 y, u8 subpriority, u8 *buf
 void LoadTrainerGfx_TrainerCard(u8 gender, u16 palOffset, u8 *dest)
 {
     LZDecompressVram(gTrainerFrontPicTable[gender].data, dest);
-    LoadCompressedPalette(gTrainerFrontPicPaletteTable[gender].data, palOffset, 0x20);
+    LoadCompressedPalette(gTrainerFrontPicPaletteTable[gender].data, palOffset, PLTT_SIZE_4BPP);
 }
 
 u8 AddNewGameBirchObject(s16 x, s16 y, u8 subpriority)
@@ -730,7 +732,7 @@ void FreeResourcesAndDestroySprite(struct Sprite *sprite)
 {
     ResetPreservedPalettesInWeather();
     FreeSpritePaletteByTag(GetSpritePaletteTagByPaletteNum(sprite->oam.paletteNum));
-    if (sprite->oam.affineMode != 0)
+    if (sprite->oam.affineMode != ST_OAM_AFFINE_OFF)
     {
         FreeOamMatrix(sprite->oam.matrixNum);
     }
@@ -746,9 +748,9 @@ void MultiplyInvertedPaletteRGBComponents(u16 i, u8 r, u8 g, u8 b)
     u16 color;
 
     color = gPlttBufferUnfaded[i];
-    curRed = color & 0x1f;
-    curGreen = (color & (0x1f << 5)) >> 5;
-    curBlue = (color & (0x1f << 10)) >> 10;
+    curRed = color & RGB_RED;
+    curGreen = (color & RGB_GREEN) >> 5;
+    curBlue = (color & RGB_BLUE) >> 10;
     curRed += (((0x1f - curRed) * r) >> 4);
     curGreen += (((0x1f - curGreen) * g) >> 4);
     curBlue += (((0x1f - curBlue) * b) >> 4);
@@ -767,9 +769,9 @@ void MultiplyPaletteRGBComponents(u16 i, u8 r, u8 g, u8 b)
     u16 color;
 
     color = gPlttBufferUnfaded[i];
-    curRed = color & 0x1f;
-    curGreen = (color & (0x1f << 5)) >> 5;
-    curBlue = (color & (0x1f << 10)) >> 10;
+    curRed = color & RGB_RED;
+    curGreen = (color & RGB_GREEN) >> 5;
+    curBlue = (color & RGB_BLUE) >> 10;
     curRed -= ((curRed * r) >> 4);
     curGreen -= ((curGreen * g) >> 4);
     curBlue -= ((curBlue * b) >> 4);
@@ -780,6 +782,23 @@ void MultiplyPaletteRGBComponents(u16 i, u8 r, u8 g, u8 b)
 }
 
 
+#define tState           data[0]
+#define tNumMons         data[1]
+#define tFirstBallX      data[2]
+#define tFirstBallY      data[3]
+#define tMonitorX        data[4]
+#define tMonitorY        data[5]
+#define tBallSpriteId    data[6]
+#define tMonitorSpriteId data[7]
+#define tStartHofFlash   data[15]
+#define sState      data[0]
+#define sTimer      data[1]
+#define sCounter    data[2]
+#define sPlayHealSe data[5]
+#define sNumMons    data[6]
+#define sSpriteId   data[7]
+#define sEffectSpriteId data[0]
+
 bool8 FldEff_PokecenterHeal(void)
 {
     u8 nPokemon;
@@ -787,11 +806,11 @@ bool8 FldEff_PokecenterHeal(void)
 
     nPokemon = CalculatePlayerPartyCount();
     task = &gTasks[CreateTask(Task_PokecenterHeal, 0xff)];
-    task->data[1] = nPokemon;
-    task->data[2] = 0x5d;
-    task->data[3] = 0x24;
-    task->data[4] = 0x7c;
-    task->data[5] = 0x18;
+    task->tNumMons = nPokemon;
+    task->tFirstBallX = 0x5d;
+    task->tFirstBallY = 0x24;
+    task->tMonitorX = 0x7c;
+    task->tMonitorY = 0x18;
     return FALSE;
 }
 
@@ -799,38 +818,38 @@ static void Task_PokecenterHeal(u8 taskId)
 {
     struct Task *task;
     task = &gTasks[taskId];
-    sPokecenterHealEffectFuncs[task->data[0]](task);
+    sPokecenterHealEffectFuncs[task->tState](task);
 }
 
 static void PokecenterHealEffect_Init(struct Task *task)
 {
-    task->data[0]++;
-    task->data[6] = CreateGlowingPokeballsEffect(task->data[1], task->data[2], task->data[3], 1);
-    task->data[7] = CreatePokecenterMonitorSprite(task->data[4], task->data[5]);
+    task->tState++;
+    task->tBallSpriteId = CreateGlowingPokeballsEffect(task->tNumMons, task->tFirstBallX, task->tFirstBallY, TRUE);
+    task->tMonitorSpriteId = CreatePokecenterMonitorSprite(task->tMonitorX, task->tMonitorY);
 }
 
 static void PokecenterHealEffect_WaitForBallPlacement(struct Task *task)
 {
-    if (gSprites[task->data[6]].data[0] > 1)
+    if (gSprites[task->tBallSpriteId].sState > 1)
     {
-        gSprites[task->data[7]].data[0]++;
-        task->data[0]++;
+        gSprites[task->tMonitorSpriteId].sState++;
+        task->tState++;
     }
 }
 
 static void PokecenterHealEffect_WaitForBallFlashing(struct Task *task)
 {
-    if (gSprites[task->data[6]].data[0] > 4)
+    if (gSprites[task->tBallSpriteId].sState > 4)
     {
-        task->data[0]++;
+        task->tState++;
     }
 }
 
 static void PokecenterHealEffect_WaitForSoundAndEnd(struct Task *task)
 {
-    if (gSprites[task->data[6]].data[0] > 6)
+    if (gSprites[task->tBallSpriteId].sState > 6)
     {
-        DestroySprite(&gSprites[task->data[6]]);
+        DestroySprite(&gSprites[task->tBallSpriteId]);
         FieldEffectActiveListRemove(FLDEFF_POKECENTER_HEAL);
         DestroyTask(FindTaskIdByFunc(Task_PokecenterHeal));
     }
@@ -844,9 +863,9 @@ bool8 FldEff_HallOfFameRecord(void)
 
     nPokemon = CalculatePlayerPartyCount();
     task = &gTasks[CreateTask(Task_HallOfFameRecord, 0xff)];
-    task->data[1] = nPokemon;
-    task->data[2] = 0x75;
-    task->data[3] = 0x34;
+    task->tNumMons = nPokemon;
+    task->tFirstBallX = 0x75;
+    task->tFirstBallY = 0x34;
     return FALSE;
 }
 
@@ -854,44 +873,44 @@ static void Task_HallOfFameRecord(u8 taskId)
 {
     struct Task *task;
     task = &gTasks[taskId];
-    sHallOfFameRecordEffectFuncs[task->data[0]](task);
+    sHallOfFameRecordEffectFuncs[task->tState](task);
 }
 
 static void HallOfFameRecordEffect_Init(struct Task *task)
 {
     u8 taskId;
-    task->data[0]++;
-    task->data[6] = CreateGlowingPokeballsEffect(task->data[1], task->data[2], task->data[3], 0);
+    task->tState++;
+    task->tBallSpriteId = CreateGlowingPokeballsEffect(task->tNumMons, task->tFirstBallX, task->tFirstBallY, FALSE);
     taskId = FindTaskIdByFunc(Task_HallOfFameRecord);
-    CreateHofMonitorSprite(taskId, 0x78, 0x18, 0);
-    CreateHofMonitorSprite(taskId, 0x28, 0x08, 1);
-    CreateHofMonitorSprite(taskId, 0x48, 0x08, 1);
-    CreateHofMonitorSprite(taskId, 0xa8, 0x08, 1);
-    CreateHofMonitorSprite(taskId, 0xc8, 0x08, 1);
+    CreateHofMonitorSprite(taskId, 0x78, 0x18, FALSE);
+    CreateHofMonitorSprite(taskId, 0x28, 0x08, TRUE);
+    CreateHofMonitorSprite(taskId, 0x48, 0x08, TRUE);
+    CreateHofMonitorSprite(taskId, 0xa8, 0x08, TRUE);
+    CreateHofMonitorSprite(taskId, 0xc8, 0x08, TRUE);
 }
 
 static void HallOfFameRecordEffect_WaitForBallPlacement(struct Task *task)
 {
-    if (gSprites[task->data[6]].data[0] > 1)
+    if (gSprites[task->tBallSpriteId].sState > 1)
     {
-        task->data[15]++; // was this ever initialized? is this ever used?
-        task->data[0]++;
+        task->tStartHofFlash++; // was this ever initialized? is this ever used?
+        task->tState++;
     }
 }
 
 static void HallOfFameRecordEffect_WaitForBallFlashing(struct Task *task)
 {
-    if (gSprites[task->data[6]].data[0] > 4)
+    if (gSprites[task->tBallSpriteId].sState > 4)
     {
-        task->data[0]++;
+        task->tState++;
     }
 }
 
 static void HallOfFameRecordEffect_WaitForSoundAndEnd(struct Task *task)
 {
-    if (gSprites[task->data[6]].data[0] > 6)
+    if (gSprites[task->tBallSpriteId].sState > 6)
     {
-        DestroySprite(&gSprites[task->data[6]]);
+        DestroySprite(&gSprites[task->tBallSpriteId]);
         FieldEffectActiveListRemove(FLDEFF_HALL_OF_FAME_RECORD);
         DestroyTask(FindTaskIdByFunc(Task_HallOfFameRecord));
     }
@@ -906,46 +925,46 @@ static u8 CreateGlowingPokeballsEffect(s16 numMons, s16 x, s16 y, bool16 playHea
     sprite = &gSprites[spriteId];
     sprite->x2 = x;
     sprite->y2 = y;
-    sprite->data[5] = playHealSe;
-    sprite->data[6] = numMons;
-    sprite->data[7] = spriteId;
+    sprite->sPlayHealSe = playHealSe;
+    sprite->sNumMons = numMons;
+    sprite->sSpriteId = spriteId;
     return spriteId;
 }
 
 static void SpriteCB_PokeballGlowEffect(struct Sprite *sprite)
 {
-    sPokeballGlowEffectFuncs[sprite->data[0]](sprite);
+    sPokeballGlowEffectFuncs[sprite->sState](sprite);
 }
 
 static void PokeballGlowEffect_PlaceBalls(struct Sprite *sprite)
 {
     u8 spriteId;
-    if (sprite->data[1] == 0 || (--sprite->data[1]) == 0)
+    if (sprite->sTimer == 0 || (--sprite->sTimer) == 0)
     {
-        sprite->data[1] = 25;
-        spriteId = CreateSpriteAtEnd(&sSpriteTemplate_PokeballGlow, sPokeballCoordOffsets[sprite->data[2]].x + sprite->x2, sPokeballCoordOffsets[sprite->data[2]].y + sprite->y2, 0);
+        sprite->sTimer = 25;
+        spriteId = CreateSpriteAtEnd(&sSpriteTemplate_PokeballGlow, sPokeballCoordOffsets[sprite->sCounter].x + sprite->x2, sPokeballCoordOffsets[sprite->sCounter].y + sprite->y2, 0);
         gSprites[spriteId].oam.priority = 2;
-        gSprites[spriteId].data[0] = sprite->data[7];
-        sprite->data[2]++;
-        sprite->data[6]--;
+        gSprites[spriteId].sEffectSpriteId = sprite->sSpriteId;
+        sprite->sCounter++;
+        sprite->sNumMons--;
         PlaySE(SE_BALL);
     }
-    if (sprite->data[6] == 0)
+    if (sprite->sNumMons == 0)
     {
-        sprite->data[1] = 32;
-        sprite->data[0]++;
+        sprite->sTimer = 32;
+        sprite->sState++;
     }
 }
 
 static void PokeballGlowEffect_TryPlaySe(struct Sprite *sprite)
 {
-    if ((--sprite->data[1]) == 0)
+    if ((--sprite->sTimer) == 0)
     {
-        sprite->data[0]++;
-        sprite->data[1] = 8;
-        sprite->data[2] = 0;
+        sprite->sState++;
+        sprite->sTimer = 8;
+        sprite->sCounter = 0;
         sprite->data[3] = 0;
-        if (sprite->data[5])
+        if (sprite->sPlayHealSe)
         {
             PlayFanfare(MUS_HEAL);
         }
@@ -955,73 +974,73 @@ static void PokeballGlowEffect_TryPlaySe(struct Sprite *sprite)
 static void PokeballGlowEffect_Flash1(struct Sprite *sprite)
 {
     u8 phase;
-    if ((--sprite->data[1]) == 0)
+    if ((--sprite->sTimer) == 0)
     {
-        sprite->data[1] = 8;
-        sprite->data[2]++;
-        sprite->data[2] &= 3;
-        if (sprite->data[2] == 0)
+        sprite->sTimer = 8;
+        sprite->sCounter++;
+        sprite->sCounter &= 3;
+        if (sprite->sCounter == 0)
         {
             sprite->data[3]++;
         }
     }
-    phase = (sprite->data[2] + 3) & 3;
-    MultiplyInvertedPaletteRGBComponents((IndexOfSpritePaletteTag(0x1007) << 4) + 0x108, sPokeballGlowReds[phase], sPokeballGlowGreens[phase], sPokeballGlowBlues[phase]);
-    phase = (sprite->data[2] + 2) & 3;
-    MultiplyInvertedPaletteRGBComponents((IndexOfSpritePaletteTag(0x1007) << 4) + 0x106, sPokeballGlowReds[phase], sPokeballGlowGreens[phase], sPokeballGlowBlues[phase]);
-    phase = (sprite->data[2] + 1) & 3;
-    MultiplyInvertedPaletteRGBComponents((IndexOfSpritePaletteTag(0x1007) << 4) + 0x102, sPokeballGlowReds[phase], sPokeballGlowGreens[phase], sPokeballGlowBlues[phase]);
-    phase = sprite->data[2];
-    MultiplyInvertedPaletteRGBComponents((IndexOfSpritePaletteTag(0x1007) << 4) + 0x105, sPokeballGlowReds[phase], sPokeballGlowGreens[phase], sPokeballGlowBlues[phase]);
-    MultiplyInvertedPaletteRGBComponents((IndexOfSpritePaletteTag(0x1007) << 4) + 0x103, sPokeballGlowReds[phase], sPokeballGlowGreens[phase], sPokeballGlowBlues[phase]);
+    phase = (sprite->sCounter + 3) & 3;
+    MultiplyInvertedPaletteRGBComponents(OBJ_PLTT_ID(IndexOfSpritePaletteTag(FLDEFF_PAL_TAG_POKEBALL_GLOW)) + 8, sPokeballGlowReds[phase], sPokeballGlowGreens[phase], sPokeballGlowBlues[phase]);
+    phase = (sprite->sCounter + 2) & 3;
+    MultiplyInvertedPaletteRGBComponents(OBJ_PLTT_ID(IndexOfSpritePaletteTag(FLDEFF_PAL_TAG_POKEBALL_GLOW)) + 6, sPokeballGlowReds[phase], sPokeballGlowGreens[phase], sPokeballGlowBlues[phase]);
+    phase = (sprite->sCounter + 1) & 3;
+    MultiplyInvertedPaletteRGBComponents(OBJ_PLTT_ID(IndexOfSpritePaletteTag(FLDEFF_PAL_TAG_POKEBALL_GLOW)) + 2, sPokeballGlowReds[phase], sPokeballGlowGreens[phase], sPokeballGlowBlues[phase]);
+    phase = sprite->sCounter;
+    MultiplyInvertedPaletteRGBComponents(OBJ_PLTT_ID(IndexOfSpritePaletteTag(FLDEFF_PAL_TAG_POKEBALL_GLOW)) + 5, sPokeballGlowReds[phase], sPokeballGlowGreens[phase], sPokeballGlowBlues[phase]);
+    MultiplyInvertedPaletteRGBComponents(OBJ_PLTT_ID(IndexOfSpritePaletteTag(FLDEFF_PAL_TAG_POKEBALL_GLOW)) + 3, sPokeballGlowReds[phase], sPokeballGlowGreens[phase], sPokeballGlowBlues[phase]);
     if (sprite->data[3] > 2)
     {
-        sprite->data[0]++;
-        sprite->data[1] = 8;
-        sprite->data[2] = 0;
+        sprite->sState++;
+        sprite->sTimer = 8;
+        sprite->sCounter = 0;
     }
 }
 
 static void PokeballGlowEffect_Flash2(struct Sprite *sprite)
 {
     u8 phase;
-    if ((--sprite->data[1]) == 0)
+    if ((--sprite->sTimer) == 0)
     {
-        sprite->data[1] = 8;
-        sprite->data[2]++;
-        sprite->data[2] &= 3;
-        if (sprite->data[2] == 3)
+        sprite->sTimer = 8;
+        sprite->sCounter++;
+        sprite->sCounter &= 3;
+        if (sprite->sCounter == 3)
         {
-            sprite->data[0]++;
-            sprite->data[1] = 30;
+            sprite->sState++;
+            sprite->sTimer = 30;
         }
     }
-    phase = sprite->data[2];
-    MultiplyInvertedPaletteRGBComponents((IndexOfSpritePaletteTag(0x1007) << 4) + 0x108, sPokeballGlowReds[phase], sPokeballGlowGreens[phase], sPokeballGlowBlues[phase]);
-    MultiplyInvertedPaletteRGBComponents((IndexOfSpritePaletteTag(0x1007) << 4) + 0x106, sPokeballGlowReds[phase], sPokeballGlowGreens[phase], sPokeballGlowBlues[phase]);
-    MultiplyInvertedPaletteRGBComponents((IndexOfSpritePaletteTag(0x1007) << 4) + 0x102, sPokeballGlowReds[phase], sPokeballGlowGreens[phase], sPokeballGlowBlues[phase]);
-    MultiplyInvertedPaletteRGBComponents((IndexOfSpritePaletteTag(0x1007) << 4) + 0x105, sPokeballGlowReds[phase], sPokeballGlowGreens[phase], sPokeballGlowBlues[phase]);
-    MultiplyInvertedPaletteRGBComponents((IndexOfSpritePaletteTag(0x1007) << 4) + 0x103, sPokeballGlowReds[phase], sPokeballGlowGreens[phase], sPokeballGlowBlues[phase]);
+    phase = sprite->sCounter;
+    MultiplyInvertedPaletteRGBComponents(OBJ_PLTT_ID(IndexOfSpritePaletteTag(FLDEFF_PAL_TAG_POKEBALL_GLOW)) + 8, sPokeballGlowReds[phase], sPokeballGlowGreens[phase], sPokeballGlowBlues[phase]);
+    MultiplyInvertedPaletteRGBComponents(OBJ_PLTT_ID(IndexOfSpritePaletteTag(FLDEFF_PAL_TAG_POKEBALL_GLOW)) + 6, sPokeballGlowReds[phase], sPokeballGlowGreens[phase], sPokeballGlowBlues[phase]);
+    MultiplyInvertedPaletteRGBComponents(OBJ_PLTT_ID(IndexOfSpritePaletteTag(FLDEFF_PAL_TAG_POKEBALL_GLOW)) + 2, sPokeballGlowReds[phase], sPokeballGlowGreens[phase], sPokeballGlowBlues[phase]);
+    MultiplyInvertedPaletteRGBComponents(OBJ_PLTT_ID(IndexOfSpritePaletteTag(FLDEFF_PAL_TAG_POKEBALL_GLOW)) + 5, sPokeballGlowReds[phase], sPokeballGlowGreens[phase], sPokeballGlowBlues[phase]);
+    MultiplyInvertedPaletteRGBComponents(OBJ_PLTT_ID(IndexOfSpritePaletteTag(FLDEFF_PAL_TAG_POKEBALL_GLOW)) + 3, sPokeballGlowReds[phase], sPokeballGlowGreens[phase], sPokeballGlowBlues[phase]);
 }
 
 static void PokeballGlowEffect_WaitAfterFlash(struct Sprite *sprite)
 {
-    if ((--sprite->data[1]) == 0)
+    if ((--sprite->sTimer) == 0)
     {
-        sprite->data[0]++;
+        sprite->sState++;
     }
 }
 
 static void PokeballGlowEffect_Dummy(struct Sprite *sprite)
 {
-    sprite->data[0]++;
+    sprite->sState++;
 }
 
 static void PokeballGlowEffect_WaitForSound(struct Sprite *sprite)
 {
-    if (sprite->data[5] == 0 || IsFanfareTaskInactive())
+    if (sprite->sPlayHealSe == FALSE || IsFanfareTaskInactive())
     {
-        sprite->data[0]++;
+        sprite->sState++;
     }
 }
 
@@ -1031,7 +1050,7 @@ static void PokeballGlowEffect_Idle(struct Sprite *sprite)
 
 static void SpriteCB_PokeballGlow(struct Sprite *sprite)
 {
-    if (gSprites[sprite->data[0]].data[0] > 4)
+    if (gSprites[sprite->sEffectSpriteId].sState > 4)
     {
         FieldEffectFreeGraphicsResources(sprite);
     }
@@ -1080,7 +1099,7 @@ static void CreateHofMonitorSprite(s16 taskId, s16 x, s16 y, bool8 isSmallMonito
 
 static void SpriteCB_HallOfFameMonitor(struct Sprite *sprite)
 {
-    if (gTasks[sprite->data[0]].data[15])
+    if (gTasks[sprite->data[0]].tStartHofFlash)
     {
         if (sprite->data[1] == 0 || (--sprite->data[1]) == 0)
         {
@@ -1095,6 +1114,23 @@ static void SpriteCB_HallOfFameMonitor(struct Sprite *sprite)
     }
 }
 
+
+#undef tState
+#undef tNumMons
+#undef tFirstBallX
+#undef tFirstBallY
+#undef tMonitorX
+#undef tMonitorY
+#undef tBallSpriteId
+#undef tMonitorSpriteId
+#undef tStartHofFlash
+#undef sState
+#undef sTimer
+#undef sCounter
+#undef sPlayHealSe
+#undef sNumMons
+#undef sSpriteId
+#undef sEffectSpriteId
 
 void ReturnToFieldFromFlyMapSelect(void)
 {
@@ -1122,7 +1158,7 @@ static void Task_UseFly(u8 taskId)
             return;
         }
         gFieldEffectArguments[0] = gLastFieldPokeMenuOpened;
-        if ((int)gFieldEffectArguments[0] > 5)
+        if ((int)gFieldEffectArguments[0] > PARTY_SIZE - 1)
         {
             gFieldEffectArguments[0] = 0;
         }
@@ -1145,7 +1181,7 @@ static void FieldCallback_FlyIntoMap(void)
     FadeInFromBlack();
     CreateTask(Task_FlyIntoMap, 0);
     gObjectEvents[gPlayerAvatar.objectEventId].invisible = TRUE;
-    if (gPlayerAvatar.flags & 0x08)
+    if (gPlayerAvatar.flags & PLAYER_AVATAR_FLAG_SURFING)
     {
         ObjectEventTurn(&gObjectEvents[gPlayerAvatar.objectEventId], DIR_WEST);
     }
@@ -1175,6 +1211,14 @@ static void Task_FlyIntoMap(u8 taskId)
     }
 }
 
+#define tState      data[0]
+#define tFallOffset data[1]
+#define tTotalFall  data[2]
+#define tSetTrigger data[3]
+#define tSubsprMode data[4]
+#define tVertShake  data[1] // re-used
+#define tNumShakes  data[2]
+
 void FieldCB_FallWarpExit(void)
 {
     Overworld_PlaySpecialMapMusic();
@@ -1189,7 +1233,7 @@ static void Task_FallWarpFieldEffect(u8 taskId)
 {
     struct Task *task;
     task = &gTasks[taskId];
-    while (sFallWarpFieldEffectFuncs[task->data[0]](task)); // return code signifies whether to continue blocking here
+    while (sFallWarpFieldEffectFuncs[task->tState](task)); // return code signifies whether to continue blocking here
 }
 
 static bool8 FallWarpEffect_Init(struct Task *task) // sFallWarpFieldEffectFuncs[0]
@@ -1202,11 +1246,11 @@ static bool8 FallWarpEffect_Init(struct Task *task) // sFallWarpFieldEffectFuncs
     gObjectEvents[gPlayerAvatar.objectEventId].invisible = TRUE;
     gPlayerAvatar.preventStep = TRUE;
     ObjectEventSetHeldMovement(playerObject, GetFaceDirectionMovementAction(GetPlayerFacingDirection()));
-    task->data[4] = playerSprite->subspriteMode;
+    task->tSubsprMode = playerSprite->subspriteMode;
     playerObject->fixedPriority = 1;
     playerSprite->oam.priority = 1;
-    playerSprite->subspriteMode = 2;
-    task->data[0]++;
+    playerSprite->subspriteMode = SUBSPRITES_IGNORE_PRIORITY;
+    task->tState++;
     return TRUE;
 }
 
@@ -1214,7 +1258,7 @@ static bool8 FallWarpEffect_WaitWeather(struct Task *task) // sFallWarpFieldEffe
 {
     if (IsWeatherNotFadingIn())
     {
-        task->data[0]++;
+        task->tState++;
     }
     return FALSE;
 }
@@ -1226,11 +1270,11 @@ static bool8 FallWarpEffect_StartFall(struct Task *task) // sFallWarpFieldEffect
     sprite = &gSprites[gPlayerAvatar.spriteId];
     centerToCornerVecY = -(sprite->centerToCornerVecY << 1);
     sprite->y2 = -(sprite->y + sprite->centerToCornerVecY + gSpriteCoordOffsetY + centerToCornerVecY);
-    task->data[1] = 1;
-    task->data[2] = 0;
+    task->tFallOffset = 1;
+    task->tTotalFall = 0;
     gObjectEvents[gPlayerAvatar.objectEventId].invisible = FALSE;
     PlaySE(SE_FALL);
-    task->data[0]++;
+    task->tState++;
     return FALSE;
 }
 
@@ -1241,20 +1285,20 @@ static bool8 FallWarpEffect_Fall(struct Task *task)
 
     objectEvent = &gObjectEvents[gPlayerAvatar.objectEventId];
     sprite = &gSprites[gPlayerAvatar.spriteId];
-    sprite->y2 += task->data[1];
-    if (task->data[1] < 8)
+    sprite->y2 += task->tFallOffset;
+    if (task->tFallOffset < 8)
     {
-        task->data[2] += task->data[1];
-        if (task->data[2] & 0xf)
+        task->tTotalFall += task->tFallOffset;
+        if (task->tTotalFall & 0xf)
         {
-            task->data[1] <<= 1;
+            task->tFallOffset <<= 1;
         }
     }
-    if (task->data[3] == 0 && sprite->y2 >= -16)
+    if (task->tSetTrigger == FALSE && sprite->y2 >= -16)
     {
-        task->data[3]++;
+        task->tSetTrigger++;
         objectEvent->fixedPriority = 0;
-        sprite->subspriteMode = task->data[4];
+        sprite->subspriteMode = task->tSubsprMode;
         objectEvent->triggerGroundEffectsOnMove = 1;
     }
     if (sprite->y2 >= 0)
@@ -1263,32 +1307,32 @@ static bool8 FallWarpEffect_Fall(struct Task *task)
         objectEvent->triggerGroundEffectsOnStop = 1;
         objectEvent->landingJump = 1;
         sprite->y2 = 0;
-        task->data[0]++;
+        task->tState++;
     }
     return FALSE;
 }
 
 static bool8 FallWarpEffect_Land(struct Task *task)
 {
-    task->data[0]++;
-    task->data[1] = 4;
-    task->data[2] = 0;
+    task->tState++;
+    task->tVertShake = 4;
+    task->tNumShakes = 0;
     SetCameraPanningCallback(NULL);
     return TRUE;
 }
 
 static bool8 FallWarpEffect_CameraShake(struct Task *task)
 {
-    SetCameraPanning(0, task->data[1]);
-    task->data[1] = -task->data[1];
-    task->data[2]++;
-    if ((task->data[2] & 3) == 0)
+    SetCameraPanning(0, task->tVertShake);
+    task->tVertShake = -task->tVertShake;
+    task->tNumShakes++;
+    if ((task->tNumShakes & 3) == 0)
     {
-        task->data[1] >>= 1;
+        task->tVertShake >>= 1;
     }
-    if (task->data[1] == 0)
+    if (task->tVertShake == 0)
     {
-        task->data[0]++;
+        task->tState++;
     }
     return FALSE;
 }
@@ -1304,14 +1348,24 @@ static bool8 FallWarpEffect_End(struct Task *task)
     return FALSE;
 }
 
+#undef tState
+#undef tFallOffset
+#undef tTotalFall
+#undef tSetTrigger
+#undef tSubsprMode
+#undef tVertShake
+#undef tNumShakes
+#define tState   data[0]
+#define tGoingUp data[1]
+
 void StartEscalatorWarp(u8 metatileBehavior, u8 priority)
 {
     u8 taskId;
     taskId = CreateTask(Task_EscalatorWarpOut, priority);
-    gTasks[taskId].data[1] = 0;
-    if (metatileBehavior == 0x6a)
+    gTasks[taskId].tGoingUp = FALSE;
+    if (metatileBehavior == MB_UP_ESCALATOR)
     {
-        gTasks[taskId].data[1] = 1;
+        gTasks[taskId].tGoingUp = TRUE;
     }
 }
 
@@ -1319,15 +1373,15 @@ static void Task_EscalatorWarpOut(u8 taskId)
 {
     struct Task *task;
     task = &gTasks[taskId];
-    while (sEscalatorWarpOutFieldEffectFuncs[task->data[0]](task));
+    while (sEscalatorWarpOutFieldEffectFuncs[task->tState](task));
 }
 
 static bool8 EscalatorWarpOut_Init(struct Task *task)
 {
     FreezeObjectEvents();
     CameraObjectFreeze();
-    StartEscalator(task->data[1]);
-    task->data[0]++;
+    StartEscalator(task->tGoingUp);
+    task->tState++;
     return FALSE;
 }
 
@@ -1338,12 +1392,12 @@ static bool8 EscalatorWarpOut_WaitForPlayer(struct Task *task)
     if (!ObjectEventIsMovementOverridden(objectEvent) || ObjectEventClearHeldMovementIfFinished(objectEvent))
     {
         ObjectEventSetHeldMovement(objectEvent, GetFaceDirectionMovementAction(GetPlayerFacingDirection()));
-        task->data[0]++;
+        task->tState++;
         task->data[2] = 0;
         task->data[3] = 0;
-        if ((u8)task->data[1] == 0)
+        if ((u8)task->tGoingUp == FALSE)
         {
-            task->data[0] = 4;
+            task->tState = 4;
         }
         PlaySE(SE_ESCALATOR);
     }
@@ -1356,7 +1410,7 @@ static bool8 EscalatorWarpOut_Up_Ride(struct Task *task)
     if (task->data[2] > 3)
     {
         FadeOutAtEndOfEscalator();
-        task->data[0]++;
+        task->tState++;
     }
     return FALSE;
 }
@@ -1374,7 +1428,7 @@ static bool8 EscalatorWarpOut_Down_Ride(struct Task *task)
     if (task->data[2] > 3)
     {
         FadeOutAtEndOfEscalator();
-        task->data[0]++;
+        task->tState++;
     }
     return FALSE;
 }
@@ -1430,6 +1484,9 @@ static void WarpAtEndOfEscalator(void)
     }
 }
 
+#undef tState
+#undef tGoingUp
+
 static void FieldCallback_EscalatorWarpIn(void)
 {
     Overworld_PlaySpecialMapMusic();
@@ -1439,11 +1496,13 @@ static void FieldCallback_EscalatorWarpIn(void)
     gFieldCallback = NULL;
 }
 
+#define tState data[0]
+
 static void Task_EscalatorWarpIn(u8 taskId)
 {
     struct Task *task;
     task = &gTasks[taskId];
-    while (sEscalatorWarpInFieldEffectFuncs[task->data[0]](task));
+    while (sEscalatorWarpInFieldEffectFuncs[task->tState](task));
 }
 
 static bool8 EscalatorWarpIn_Init(struct Task *task)
@@ -1457,15 +1516,15 @@ static bool8 EscalatorWarpIn_Init(struct Task *task)
     ObjectEventSetHeldMovement(objectEvent, GetFaceDirectionMovementAction(DIR_EAST));
     PlayerGetDestCoords(&x, &y);
     behavior = MapGridGetMetatileBehaviorAt(x, y);
-    task->data[0]++;
+    task->tState++;
     task->data[1] = 16;
-    if (behavior == 0x6b)
+    if (behavior == MB_DOWN_ESCALATOR)
     {
-        behavior = 1;
-        task->data[0] = 3;
+        behavior = TRUE;
+        task->tState = 3;
     } else
     {
-        behavior = 0;
+        behavior = FALSE;
     }
     StartEscalator(behavior);
     return TRUE;
@@ -1477,7 +1536,7 @@ static bool8 EscalatorWarpIn_Down_Init(struct Task *task)
     sprite = &gSprites[gPlayerAvatar.spriteId];
     sprite->x2 = Cos(0x84, task->data[1]);
     sprite->y2 = Sin(0x94, task->data[1]);
-    task->data[0]++;
+    task->tState++;
     return FALSE;
 }
 
@@ -1496,7 +1555,7 @@ static bool8 EscalatorWarpIn_Down_Ride(struct Task *task)
     {
         sprite->x2 = 0;
         sprite->y2 = 0;
-        task->data[0] = 5;
+        task->tState = 5;
     }
     return FALSE;
 }
@@ -1507,7 +1566,7 @@ static bool8 EscalatorWarpIn_Up_Init(struct Task *task)
     sprite = &gSprites[gPlayerAvatar.spriteId];
     sprite->x2 = Cos(0x7c, task->data[1]);
     sprite->y2 = Sin(0x76, task->data[1]);
-    task->data[0]++;
+    task->tState++;
     return FALSE;
 }
 
@@ -1526,7 +1585,7 @@ static bool8 EscalatorWarpIn_Up_Ride(struct Task *task)
     {
         sprite->x2 = 0;
         sprite->y2 = 0;
-        task->data[0]++;
+        task->tState++;
     }
     return FALSE;
 }
@@ -1539,7 +1598,7 @@ static bool8 EscalatorWarpIn_WaitForMovement(struct Task *task)
         return FALSE;
     }
     StopEscalator();
-    task->data[0]++;
+    task->tState++;
     return TRUE;
 }
 
@@ -1558,25 +1617,29 @@ static bool8 EscalatorWarpIn_End(struct Task *task)
 }
 
 
+#undef tState
+#define tState data[0]
+#define tMonId data[1]
+
 bool8 FldEff_UseWaterfall(void)
 {
     u8 taskId;
     taskId = CreateTask(Task_UseWaterfall, 0xff);
-    gTasks[taskId].data[1] = gFieldEffectArguments[0];
+    gTasks[taskId].tMonId = gFieldEffectArguments[0];
     Task_UseWaterfall(taskId);
     return FALSE;
 }
 
 static void Task_UseWaterfall(u8 taskId)
 {
-    while (sWaterfallFieldEffectFuncs[gTasks[taskId].data[0]](&gTasks[taskId], &gObjectEvents[gPlayerAvatar.objectEventId]));
+    while (sWaterfallFieldEffectFuncs[gTasks[taskId].tState](&gTasks[taskId], &gObjectEvents[gPlayerAvatar.objectEventId]));
 }
 
 static bool8 WaterfallFieldEffect_Init(struct Task *task, struct ObjectEvent *objectEvent)
 {
     LockPlayerFieldControls();
     gPlayerAvatar.preventStep = TRUE;
-    task->data[0]++;
+    task->tState++;
     return FALSE;
 }
 
@@ -1586,9 +1649,9 @@ static bool8 WaterfallFieldEffect_ShowMon(struct Task *task, struct ObjectEvent 
     if (!ObjectEventIsMovementOverridden(objectEvent))
     {
         ObjectEventClearHeldMovementIfFinished(objectEvent);
-        gFieldEffectArguments[0] = task->data[1];
+        gFieldEffectArguments[0] = task->tMonId;
         FieldEffectStart(FLDEFF_FIELD_MOVE_SHOW_MON_INIT);
-        task->data[0]++;
+        task->tState++;
     }
     return FALSE;
 }
@@ -1599,14 +1662,14 @@ static bool8 WaterfallFieldEffect_WaitForShowMon(struct Task *task, struct Objec
     {
         return FALSE;
     }
-    task->data[0]++;
+    task->tState++;
     return TRUE;
 }
 
 static bool8 WaterfallFieldEffect_RideUp(struct Task *task, struct ObjectEvent *objectEvent)
 {
     ObjectEventSetHeldMovement(objectEvent, GetWalkSlowMovementAction(DIR_NORTH));
-    task->data[0]++;
+    task->tState++;
     return FALSE;
 }
 
@@ -1618,7 +1681,7 @@ static bool8 WaterfallFieldEffect_ContinueRideOrEnd(struct Task *task, struct Ob
     }
     if (MetatileBehavior_IsWaterfall(objectEvent->currentMetatileBehavior))
     {
-        task->data[0] = 3;
+        task->tState = 3;
         return TRUE;
     }
     UnlockPlayerFieldControls();
@@ -1628,6 +1691,9 @@ static bool8 WaterfallFieldEffect_ContinueRideOrEnd(struct Task *task, struct Ob
     return FALSE;
 }
 
+
+#undef tState
+#undef tMonId
 
 bool8 FldEff_UseDive(void)
 {
@@ -1757,7 +1823,7 @@ static bool8 LavaridgeGymB1FWarpEffect_Rise(struct Task *task, struct ObjectEven
         task->data[5]++;
         objectEvent->fixedPriority = 1;
         sprite->oam.priority = 1;
-        sprite->subspriteMode = 2;
+        sprite->subspriteMode = SUBSPRITES_IGNORE_PRIORITY;
     }
     if (task->data[1] == 0 && task->data[4] != 0)
     {
@@ -1855,9 +1921,9 @@ u8 FldEff_AshLaunch(void)
 {
     u8 spriteId;
     SetSpritePosToOffsetMapCoords((s16 *)&gFieldEffectArguments[0], (s16 *)&gFieldEffectArguments[1], 8, 8);
-    spriteId = CreateSpriteAtEnd(gFieldEffectObjectTemplatePointers[33], gFieldEffectArguments[0], gFieldEffectArguments[1], gFieldEffectArguments[2]);
+    spriteId = CreateSpriteAtEnd(gFieldEffectObjectTemplatePointers[FLDEFFOBJ_ASH_LAUNCH], gFieldEffectArguments[0], gFieldEffectArguments[1], gFieldEffectArguments[2]);
     gSprites[spriteId].oam.priority = gFieldEffectArguments[3];
-    gSprites[spriteId].coordOffsetEnabled = 1;
+    gSprites[spriteId].coordOffsetEnabled = TRUE;
     return spriteId;
 }
 
@@ -1950,9 +2016,9 @@ u8 FldEff_AshPuff(void)
 {
     u8 spriteId;
     SetSpritePosToOffsetMapCoords((s16 *)&gFieldEffectArguments[0], (s16 *)&gFieldEffectArguments[1], 8, 8);
-    spriteId = CreateSpriteAtEnd(gFieldEffectObjectTemplatePointers[32], gFieldEffectArguments[0], gFieldEffectArguments[1], gFieldEffectArguments[2]);
+    spriteId = CreateSpriteAtEnd(gFieldEffectObjectTemplatePointers[FLDEFFOBJ_ASH_PUFF], gFieldEffectArguments[0], gFieldEffectArguments[1], gFieldEffectArguments[2]);
     gSprites[spriteId].oam.priority = gFieldEffectArguments[3];
-    gSprites[spriteId].coordOffsetEnabled = 1;
+    gSprites[spriteId].coordOffsetEnabled = TRUE;
     return spriteId;
 }
 
@@ -1964,6 +2030,12 @@ void SpriteCB_AshPuff(struct Sprite *sprite)
     }
 }
 
+#define tState     data[0]
+#define tSpinDelay data[1]
+#define tNumTurns  data[2]
+#define tTimer     data[14]
+#define tStartDir  data[15]
+
 void StartEscapeRopeFieldEffect(void)
 {
     LockPlayerFieldControls();
@@ -1973,14 +2045,14 @@ void StartEscapeRopeFieldEffect(void)
 
 static void Task_EscapeRopeWarpOut(u8 taskId)
 {
-    sEscapeRopeWarpOutEffectFuncs[gTasks[taskId].data[0]](&gTasks[taskId]);
+    sEscapeRopeWarpOutEffectFuncs[gTasks[taskId].tState](&gTasks[taskId]);
 }
 
 static void EscapeRopeWarpOutEffect_Init(struct Task *task)
 {
-    task->data[0]++;
-    task->data[14] = 64;
-    task->data[15] = GetPlayerFacingDirection();
+    task->tState++;
+    task->tTimer = 64;
+    task->tStartDir = GetPlayerFacingDirection();
 }
 
 static void EscapeRopeWarpOutEffect_Spin(struct Task *task)
@@ -1994,7 +2066,7 @@ static void EscapeRopeWarpOutEffect_Spin(struct Task *task)
         DIR_SOUTH,
     };
 
-    if (task->data[14] != 0 && (--task->data[14]) == 0)
+    if (task->tTimer != 0 && (--task->tTimer) == 0)
     {
         TryFadeOutOldMapMusic();
         WarpFadeOutScreen();
@@ -2003,22 +2075,22 @@ static void EscapeRopeWarpOutEffect_Spin(struct Task *task)
     objectEvent = &gObjectEvents[gPlayerAvatar.objectEventId];
     if (!ObjectEventIsMovementOverridden(objectEvent) || ObjectEventClearHeldMovementIfFinished(objectEvent))
     {
-        if (task->data[14] == 0 && !gPaletteFade.active && BGMusicStopped() == TRUE)
+        if (task->tTimer == 0 && !gPaletteFade.active && BGMusicStopped() == TRUE)
         {
-            SetObjectEventDirection(objectEvent, task->data[15]);
+            SetObjectEventDirection(objectEvent, task->tStartDir);
             SetWarpDestinationToEscapeWarp();
             WarpIntoMap();
             gFieldCallback = FieldCallback_EscapeRopeWarpIn;
             SetMainCallback2(CB2_LoadMap);
             DestroyTask(FindTaskIdByFunc(Task_EscapeRopeWarpOut));
         }
-        else if (task->data[1] == 0 || (--task->data[1]) == 0)
+        else if (task->tSpinDelay == 0 || (--task->tSpinDelay) == 0)
         {
             ObjectEventSetHeldMovement(objectEvent, GetFaceDirectionMovementAction(spinDirections[objectEvent->facingDirection]));
-            if (task->data[2] < 12)
-                task->data[2]++;
+            if (task->tNumTurns < 12)
+                task->tNumTurns++;
 
-            task->data[1] = 8 >> (task->data[2] >> 2);
+            task->tSpinDelay = 8 >> (task->tNumTurns >> 2);
         }
     }
 }
@@ -2042,15 +2114,15 @@ static void FieldCallback_EscapeRopeWarpIn(void)
 
 static void Task_EscapeRopeWarpIn(u8 taskId)
 {
-    sEscapeRopeWarpInEffectFuncs[gTasks[taskId].data[0]](&gTasks[taskId]);
+    sEscapeRopeWarpInEffectFuncs[gTasks[taskId].tState](&gTasks[taskId]);
 }
 
 static void EscapeRopeWarpInEffect_Init(struct Task *task)
 {
     if (IsWeatherNotFadingIn())
     {
-        task->data[0]++;
-        task->data[15] = GetPlayerFacingDirection();
+        task->tState++;
+        task->tStartDir = GetPlayerFacingDirection();
     }
 }
 
@@ -2058,13 +2130,13 @@ static void EscapeRopeWarpInEffect_Spin(struct Task *task)
 {
     u8 spinDirections[5] = {DIR_SOUTH, DIR_WEST, DIR_EAST, DIR_NORTH, DIR_SOUTH};
     struct ObjectEvent *objectEvent = &gObjectEvents[gPlayerAvatar.objectEventId];
-    if (task->data[1] == 0 || (--task->data[1]) == 0)
+    if (task->tSpinDelay == 0 || (--task->tSpinDelay) == 0)
     {
         if (ObjectEventIsMovementOverridden(objectEvent) && !ObjectEventClearHeldMovementIfFinished(objectEvent))
         {
             return;
         }
-        if (task->data[2] >= 32 && task->data[15] == GetPlayerFacingDirection())
+        if (task->tNumTurns >= 32 && task->tStartDir == GetPlayerFacingDirection())
         {
             objectEvent->invisible = FALSE;
             UnlockPlayerFieldControls();
@@ -2073,15 +2145,22 @@ static void EscapeRopeWarpInEffect_Spin(struct Task *task)
             return;
         }
         ObjectEventSetHeldMovement(objectEvent, GetFaceDirectionMovementAction(spinDirections[objectEvent->facingDirection]));
-        if (task->data[2] < 32)
+        if (task->tNumTurns < 32)
         {
-            task->data[2]++;
+            task->tNumTurns++;
         }
-        task->data[1] = task->data[2] >> 2;
+        task->tSpinDelay = task->tNumTurns >> 2;
     }
     objectEvent->invisible ^= 1;
 }
 
+
+#undef tState
+#undef tSpinDelay
+#undef tNumTurns
+#undef tTimer
+#undef tStartDir
+#define tState data[0]
 
 void FldEff_TeleportWarpOut(void)
 {
@@ -2097,7 +2176,7 @@ static void (*const sTeleportWarpOutFieldEffectFuncs[])(struct Task *) = {
 
 static void Task_TeleportWarpOut(u8 taskId)
 {
-    sTeleportWarpOutFieldEffectFuncs[gTasks[taskId].data[0]](&gTasks[taskId]);
+    sTeleportWarpOutFieldEffectFuncs[gTasks[taskId].tState](&gTasks[taskId]);
 }
 
 static void TeleportWarpOutFieldEffect_Init(struct Task *task)
@@ -2106,7 +2185,7 @@ static void TeleportWarpOutFieldEffect_Init(struct Task *task)
     FreezeObjectEvents();
     CameraObjectFreeze();
     task->data[15] = GetPlayerFacingDirection();
-    task->data[0]++;
+    task->tState++;
 }
 
 static void TeleportWarpOutFieldEffect_SpinGround(struct Task *task)
@@ -2121,7 +2200,7 @@ static void TeleportWarpOutFieldEffect_SpinGround(struct Task *task)
     }
     if (task->data[2] > 7 && task->data[15] == objectEvent->facingDirection)
     {
-        task->data[0]++;
+        task->tState++;
         task->data[1] = 4;
         task->data[2] = 8;
         task->data[3] = 1;
@@ -2145,13 +2224,13 @@ static void TeleportWarpOutFieldEffect_SpinExit(struct Task *task)
     {
         task->data[3] <<= 1;
     }
-    if (task->data[4] > 8 && (sprite->oam.priority = 1, sprite->subspriteMode != 0))
+    if (task->data[4] > 8 && (sprite->oam.priority = 1, sprite->subspriteMode != SUBSPRITES_OFF))
     {
-        sprite->subspriteMode = 2;
+        sprite->subspriteMode = SUBSPRITES_IGNORE_PRIORITY;
     }
-    if (task->data[4] >= 0xa8)
+    if (task->data[4] >= DISPLAY_HEIGHT + 8)
     {
-        task->data[0]++;
+        task->tState++;
         TryFadeOutOldMapMusic();
         WarpFadeOutScreen();
     }
@@ -2222,15 +2301,15 @@ static void TeleportWarpInFieldEffect_SpinEnter(struct Task *task)
         if (task->data[13] == 0)
         {
             task->data[13]++;
-            objectEvent->triggerGroundEffectsOnMove = 1;
+            objectEvent->triggerGroundEffectsOnMove = TRUE;
             sprite->subspriteMode = task->data[14];
         }
     } else
     {
         sprite->oam.priority = 1;
-        if (sprite->subspriteMode != 0)
+        if (sprite->subspriteMode != SUBSPRITES_OFF)
         {
-            sprite->subspriteMode = 2;
+            sprite->subspriteMode = SUBSPRITES_IGNORE_PRIORITY;
         }
     }
     if (sprite->y2 >= -0x30 && task->data[1] > 1 && !(sprite->y2 & 1))
@@ -2270,6 +2349,18 @@ static void TeleportWarpInFieldEffect_SpinGround(struct Task *task)
 }
 
 
+#define tState       data[0]
+#define tWinHoriz    data[1]
+#define tWinVert     data[2]
+#define tWinIn       data[3]
+#define tWinOut      data[4]
+#define tBgHoriz     data[5]
+#define tBgVert      data[6]
+#define tMonSpriteId data[15]
+#define sSpecies       data[0]
+#define sOnscreenTimer data[1]
+#define sSlidOffscreen data[7]
+
 bool8 FldEff_FieldMoveShowMon(void)
 {
     u8 taskId;
@@ -2280,14 +2371,16 @@ bool8 FldEff_FieldMoveShowMon(void)
     {
         taskId = CreateTask(Task_FieldMoveShowMonIndoors, 0xff);
     }
-    gTasks[taskId].data[15] = InitFieldMoveMonSprite(gFieldEffectArguments[0], gFieldEffectArguments[1], gFieldEffectArguments[2]);
+    gTasks[taskId].tMonSpriteId = InitFieldMoveMonSprite(gFieldEffectArguments[0], gFieldEffectArguments[1], gFieldEffectArguments[2]);
     return FALSE;
 }
+
+#define SHOW_MON_CRY_NO_DUCKING (1u << 31)
 
 bool8 FldEff_FieldMoveShowMonInit(void)
 {
     struct Pokemon *pokemon;
-    bool32 noDucking = gFieldEffectArguments[0] & 0x80000000;
+    bool32 noDucking = gFieldEffectArguments[0] & SHOW_MON_CRY_NO_DUCKING;
     pokemon = &gPlayerParty[(u8)gFieldEffectArguments[0]];
     gFieldEffectArguments[0] = GetMonData(pokemon, MON_DATA_SPECIES);
     gFieldEffectArguments[1] = GetMonData(pokemon, MON_DATA_OT_ID);
@@ -2310,7 +2403,7 @@ static void (*const sFieldMoveShowMonOutdoorsEffectFuncs[])(struct Task *) = {
 
 static void Task_FieldMoveShowMonOutdoors(u8 taskId)
 {
-    sFieldMoveShowMonOutdoorsEffectFuncs[gTasks[taskId].data[0]](&gTasks[taskId]);
+    sFieldMoveShowMonOutdoorsEffectFuncs[gTasks[taskId].tState](&gTasks[taskId]);
 }
 
 static void FieldMoveShowMonOutdoorsEffect_Init(struct Task *task)
@@ -2318,16 +2411,16 @@ static void FieldMoveShowMonOutdoorsEffect_Init(struct Task *task)
     task->data[11] = REG_WININ;
     task->data[12] = REG_WINOUT;
     StoreWordInTwoHalfwords(&task->data[13], (u32)gMain.vblankCallback);
-    task->data[1] = 0xf0f1;
-    task->data[2] = 0x5051;
-    task->data[3] = 0x3f;
-    task->data[4] = 0x3e;
-    REG_WIN0H = task->data[1];
-    REG_WIN0V = task->data[2];
-    REG_WININ = task->data[3];
-    REG_WINOUT = task->data[4];
+    task->tWinHoriz = WIN_RANGE(DISPLAY_WIDTH, DISPLAY_WIDTH + 1);
+    task->tWinVert = WIN_RANGE(DISPLAY_HEIGHT / 2, DISPLAY_HEIGHT / 2 + 1);
+    task->tWinIn = WININ_WIN0_BG_ALL | WININ_WIN0_OBJ | WININ_WIN0_CLR;
+    task->tWinOut = WINOUT_WIN01_BG1 | WINOUT_WIN01_BG2 | WINOUT_WIN01_BG3 | WINOUT_WIN01_OBJ | WINOUT_WIN01_CLR;
+    REG_WIN0H = task->tWinHoriz;
+    REG_WIN0V = task->tWinVert;
+    REG_WININ = task->tWinIn;
+    REG_WINOUT = task->tWinOut;
     SetVBlankCallback(VBlankCB_FieldMoveShowMonOutdoors);
-    task->data[0]++;
+    task->tState++;
 }
 
 static void FieldMoveShowMonOutdoorsEffect_LoadGfx(struct Task *task)
@@ -2338,9 +2431,9 @@ static void FieldMoveShowMonOutdoorsEffect_LoadGfx(struct Task *task)
     delta = ((REG_BG0CNT >> 8) << 11);
     CpuCopy16(sFieldMoveStreaksOutdoors_Gfx, (void *)(VRAM + offset), 0x200);
     CpuFill32(0, (void *)(VRAM + delta), 0x800);
-    LoadPalette(sFieldMoveStreaksOutdoors_Pal, 0xf0, 0x20);
+    LoadPalette(sFieldMoveStreaksOutdoors_Pal, BG_PLTT_ID(15), sizeof(sFieldMoveStreaksOutdoors_Pal));
     LoadFieldMoveOutdoorStreaksTilemap(delta);
-    task->data[0]++;
+    task->tState++;
 }
 
 static void FieldMoveShowMonOutdoorsEffect_CreateBanner(struct Task *task)
@@ -2348,10 +2441,10 @@ static void FieldMoveShowMonOutdoorsEffect_CreateBanner(struct Task *task)
     s16 horiz;
     s16 vertHi;
     s16 vertLo;
-    task->data[5] -= 16;
-    horiz = ((u16)task->data[1] >> 8);
-    vertHi = ((u16)task->data[2] >> 8);
-    vertLo = ((u16)task->data[2] & 0xff);
+    task->tBgHoriz -= 16;
+    horiz = ((u16)task->tWinHoriz >> 8);
+    vertHi = ((u16)task->tWinVert >> 8);
+    vertLo = ((u16)task->tWinVert & 0xff);
     horiz -= 16;
     vertHi -= 2;
     vertLo += 2;
@@ -2359,29 +2452,29 @@ static void FieldMoveShowMonOutdoorsEffect_CreateBanner(struct Task *task)
     {
         horiz = 0;
     }
-    if (vertHi < 0x28)
+    if (vertHi < DISPLAY_HEIGHT / 4)
     {
-        vertHi = 0x28;
+        vertHi = DISPLAY_HEIGHT / 4;
     }
-    if (vertLo > 0x78)
+    if (vertLo > DISPLAY_WIDTH / 2)
     {
-        vertLo = 0x78;
+        vertLo = DISPLAY_WIDTH / 2;
     }
-    task->data[1] = (horiz << 8) | (task->data[1] & 0xff);
-    task->data[2] = (vertHi << 8) | vertLo;
-    if (horiz == 0 && vertHi == 0x28 && vertLo == 0x78)
+    task->tWinHoriz = (horiz << 8) | (task->tWinHoriz & 0xff);
+    task->tWinVert = (vertHi << 8) | vertLo;
+    if (horiz == 0 && vertHi == DISPLAY_HEIGHT / 4 && vertLo == DISPLAY_WIDTH / 2)
     {
-        gSprites[task->data[15]].callback = SpriteCB_FieldMoveMonSlideOnscreen;
-        task->data[0]++;
+        gSprites[task->tMonSpriteId].callback = SpriteCB_FieldMoveMonSlideOnscreen;
+        task->tState++;
     }
 }
 
 static void FieldMoveShowMonOutdoorsEffect_WaitForMon(struct Task *task)
 {
-    task->data[5] -= 16;
-    if (gSprites[task->data[15]].data[7])
+    task->tBgHoriz -= 16;
+    if (gSprites[task->tMonSpriteId].sSlidOffscreen)
     {
-        task->data[0]++;
+        task->tState++;
     }
 }
 
@@ -2389,23 +2482,23 @@ static void FieldMoveShowMonOutdoorsEffect_ShrinkBanner(struct Task *task)
 {
     s16 vertHi;
     s16 vertLo;
-    task->data[5] -= 16;
-    vertHi = (task->data[2] >> 8);
-    vertLo = (task->data[2] & 0xff);
+    task->tBgHoriz -= 16;
+    vertHi = (task->tWinVert >> 8);
+    vertLo = (task->tWinVert & 0xff);
     vertHi += 6;
     vertLo -= 6;
-    if (vertHi > 0x50)
+    if (vertHi > DISPLAY_HEIGHT / 2)
     {
-        vertHi = 0x50;
+        vertHi = DISPLAY_HEIGHT / 2;
     }
-    if (vertLo < 0x51)
+    if (vertLo < DISPLAY_HEIGHT / 2 + 1)
     {
-        vertLo = 0x51;
+        vertLo = DISPLAY_HEIGHT / 2 + 1;
     }
-    task->data[2] = (vertHi << 8) | vertLo;
-    if (vertHi == 0x50 && vertLo == 0x51)
+    task->tWinVert = (vertHi << 8) | vertLo;
+    if (vertHi == DISPLAY_HEIGHT / 2 && vertLo == DISPLAY_HEIGHT / 2 + 1)
     {
-        task->data[0]++;
+        task->tState++;
     }
 }
 
@@ -2414,11 +2507,11 @@ static void FieldMoveShowMonOutdoorsEffect_RestoreBg(struct Task *task)
     u16 bg0cnt;
     bg0cnt = (REG_BG0CNT >> 8) << 11;
     CpuFill32(0, (void *)VRAM + bg0cnt, 0x800);
-    task->data[1] = 0xf1;
-    task->data[2] = 0xa1;
-    task->data[3] = task->data[11];
-    task->data[4] = task->data[12];
-    task->data[0]++;
+    task->tWinHoriz = DISPLAY_WIDTH + 1;
+    task->tWinVert = DISPLAY_HEIGHT + 1;
+    task->tWinIn = task->data[11];
+    task->tWinOut = task->data[12];
+    task->tState++;
 }
 
 static void FieldMoveShowMonOutdoorsEffect_End(struct Task *task)
@@ -2428,7 +2521,7 @@ static void FieldMoveShowMonOutdoorsEffect_End(struct Task *task)
     SetVBlankCallback(callback);
     Text_LoadWindowTemplate(&gMenuTextWindowTemplate);
     InitMenuWindow(&gMenuTextWindowTemplate);
-    FreeResourcesAndDestroySprite(&gSprites[task->data[15]]);
+    FreeResourcesAndDestroySprite(&gSprites[task->tMonSpriteId]);
     FieldEffectActiveListRemove(FLDEFF_FIELD_MOVE_SHOW_MON);
     DestroyTask(FindTaskIdByFunc(Task_FieldMoveShowMonOutdoors));
 }
@@ -2440,12 +2533,12 @@ static void VBlankCB_FieldMoveShowMonOutdoors(void)
     task = &gTasks[FindTaskIdByFunc(Task_FieldMoveShowMonOutdoors)];
     LoadWordFromTwoHalfwords((u16 *)&task->data[13], (u32 *)&callback);
     callback();
-    REG_WIN0H = task->data[1];
-    REG_WIN0V = task->data[2];
-    REG_WININ = task->data[3];
-    REG_WINOUT = task->data[4];
-    REG_BG0HOFS = task->data[5];
-    REG_BG0VOFS = task->data[6];
+    REG_WIN0H = task->tWinHoriz;
+    REG_WIN0V = task->tWinVert;
+    REG_WININ = task->tWinIn;
+    REG_WINOUT = task->tWinOut;
+    REG_BG0HOFS = task->tBgHoriz;
+    REG_BG0VOFS = task->tBgVert;
 }
 
 static void LoadFieldMoveOutdoorStreaksTilemap(u16 offs)
@@ -2453,7 +2546,7 @@ static void LoadFieldMoveOutdoorStreaksTilemap(u16 offs)
     u16 i;
     u16 *dest;
     dest = (u16 *)(VRAM + 0x140 + offs);
-    for (i = 0; i < 0x140; i++, dest++)
+    for (i = 0; i < (int)ARRAY_COUNT(sFieldMoveStreaksOutdoors_Tilemap); i++, dest++)
     {
         *dest = sFieldMoveStreaksOutdoors_Tilemap[i] | 0xf000;
     }
@@ -2470,18 +2563,33 @@ static void (*const sFieldMoveShowMonIndoorsEffectFuncs[])(struct Task *) = {
     FieldMoveShowMonIndoorsEffect_End
 };
 
+#undef tState
+#undef tWinHoriz
+#undef tWinVert
+#undef tWinIn
+#undef tWinOut
+#undef tBgHoriz
+#undef tBgVert
+#undef tMonSpriteId
+#define tState       data[0]
+#define tBgHoriz     data[1]
+#define tBgVert      data[2]
+#define tBgOffsetIdx data[3]
+#define tBgOffset    data[4]
+#define tMonSpriteId data[15]
+
 static void Task_FieldMoveShowMonIndoors(u8 taskId)
 {
-    sFieldMoveShowMonIndoorsEffectFuncs[gTasks[taskId].data[0]](&gTasks[taskId]);
+    sFieldMoveShowMonIndoorsEffectFuncs[gTasks[taskId].tState](&gTasks[taskId]);
 }
 
 static void FieldMoveShowMonIndoorsEffect_Init(struct Task *task)
 {
-    REG_BG0HOFS = task->data[1];
-    REG_BG0VOFS = task->data[2];
+    REG_BG0HOFS = task->tBgHoriz;
+    REG_BG0VOFS = task->tBgVert;
     StoreWordInTwoHalfwords((u16 *)&task->data[13], (u32)gMain.vblankCallback);
     SetVBlankCallback(VBlankCB_FieldMoveShowMonIndoors);
-    task->data[0]++;
+    task->tState++;
 }
 
 static void FieldMoveShowMonIndoorsEffect_LoadGfx(struct Task *task)
@@ -2493,18 +2601,18 @@ static void FieldMoveShowMonIndoorsEffect_LoadGfx(struct Task *task)
     task->data[12] = delta;
     CpuCopy16(sFieldMoveStreaksIndoors_Gfx, (void *)(VRAM + offset), 0x80);
     CpuFill32(0, (void *)(VRAM + delta), 0x800);
-    LoadPalette(sFieldMoveStreaksIndoors_Pal, 0xf0, 0x20);
-    task->data[0]++;
+    LoadPalette(sFieldMoveStreaksIndoors_Pal, BG_PLTT_ID(15), sizeof(sFieldMoveStreaksIndoors_Pal));
+    task->tState++;
 }
 
 static void FieldMoveShowMonIndoorsEffect_SlideBannerOn(struct Task *task)
 {
     if (SlideIndoorBannerOnscreen(task))
     {
-        REG_WIN1H = 0x00f0;
-        REG_WIN1V = 0x2878;
-        gSprites[task->data[15]].callback = SpriteCB_FieldMoveMonSlideOnscreen;
-        task->data[0]++;
+        REG_WIN1H = WIN_RANGE(0, DISPLAY_WIDTH);
+        REG_WIN1V = WIN_RANGE(DISPLAY_HEIGHT / 4, DISPLAY_HEIGHT - DISPLAY_HEIGHT / 4);
+        gSprites[task->tMonSpriteId].callback = SpriteCB_FieldMoveMonSlideOnscreen;
+        task->tState++;
     }
     AnimateIndoorShowMonBg(task);
 }
@@ -2512,20 +2620,20 @@ static void FieldMoveShowMonIndoorsEffect_SlideBannerOn(struct Task *task)
 static void FieldMoveShowMonIndoorsEffect_WaitForMon(struct Task *task)
 {
     AnimateIndoorShowMonBg(task);
-    if (gSprites[task->data[15]].data[7])
+    if (gSprites[task->tMonSpriteId].sSlidOffscreen)
     {
-        task->data[0]++;
+        task->tState++;
     }
 }
 
 static void FieldMoveShowMonIndoorsEffect_RestoreBg(struct Task *task)
 {
     AnimateIndoorShowMonBg(task);
-    task->data[3] = task->data[1] & 7;
-    task->data[4] = 0;
-    REG_WIN1H = 0xffff;
-    REG_WIN1V = 0xffff;
-    task->data[0]++;
+    task->tBgOffsetIdx = task->tBgHoriz & 7;
+    task->tBgOffset = 0;
+    REG_WIN1H = WIN_RANGE(0xFF, 0xFF);
+    REG_WIN1V = WIN_RANGE(0xFF, 0xFF);
+    task->tState++;
 }
 
 static void FieldMoveShowMonIndoorsEffect_SlideBannerOff(struct Task *task)
@@ -2533,7 +2641,7 @@ static void FieldMoveShowMonIndoorsEffect_SlideBannerOff(struct Task *task)
     AnimateIndoorShowMonBg(task);
     if (SlideIndoorBannerOffscreen(task))
     {
-        task->data[0]++;
+        task->tState++;
     }
 }
 
@@ -2547,7 +2655,7 @@ static void FieldMoveShowMonIndoorsEffect_End(struct Task *task)
     SetVBlankCallback(intrCallback);
     Text_LoadWindowTemplate(&gMenuTextWindowTemplate);
     InitMenuWindow(&gMenuTextWindowTemplate);
-    FreeResourcesAndDestroySprite(&gSprites[task->data[15]]);
+    FreeResourcesAndDestroySprite(&gSprites[task->tMonSpriteId]);
     FieldEffectActiveListRemove(FLDEFF_FIELD_MOVE_SHOW_MON);
     DestroyTask(FindTaskIdByFunc(Task_FieldMoveShowMonIndoors));
 }
@@ -2559,14 +2667,14 @@ static void VBlankCB_FieldMoveShowMonIndoors(void)
     task = &gTasks[FindTaskIdByFunc(Task_FieldMoveShowMonIndoors)];
     LoadWordFromTwoHalfwords((u16 *)&task->data[13], (u32 *)&intrCallback);
     intrCallback();
-    REG_BG0HOFS = task->data[1];
-    REG_BG0VOFS = task->data[2];
+    REG_BG0HOFS = task->tBgHoriz;
+    REG_BG0VOFS = task->tBgVert;
 }
 
 static void AnimateIndoorShowMonBg(struct Task *task)
 {
-    task->data[1] -= 16;
-    task->data[3] += 16;
+    task->tBgHoriz -= 16;
+    task->tBgOffsetIdx += 16;
 }
 
 static bool8 SlideIndoorBannerOnscreen(struct Task *task)
@@ -2575,15 +2683,15 @@ static bool8 SlideIndoorBannerOnscreen(struct Task *task)
     u16 srcOffs;
     u16 dstOffs;
     u16 *dest;
-    if (task->data[4] >= 32)
+    if (task->tBgOffset >= 32)
     {
         return TRUE;
     }
-    dstOffs = (task->data[3] >> 3) & 0x1f;
-    if (dstOffs >= task->data[4])
+    dstOffs = (task->tBgOffsetIdx >> 3) & 0x1f;
+    if (dstOffs >= task->tBgOffset)
     {
         dstOffs = (32 - dstOffs) & 0x1f;
-        srcOffs = (32 - task->data[4]) & 0x1f;
+        srcOffs = (32 - task->tBgOffset) & 0x1f;
         dest = (u16 *)(VRAM + 0x140 + (u16)task->data[12]);
         for (i = 0; i < 10; i++)
         {
@@ -2593,7 +2701,7 @@ static bool8 SlideIndoorBannerOnscreen(struct Task *task)
             dest[((dstOffs + 1) & 0x1f) + i * 32] = sFieldMoveStreaksIndoors_Tilemap[((srcOffs + 1) & 0x1f) + i * 32] | 0xf000;
             dest[((dstOffs + 1) & 0x1f) + i * 32] |= 0xf000;
         }
-        task->data[4] += 2;
+        task->tBgOffset += 2;
     }
     return FALSE;
 }
@@ -2603,37 +2711,44 @@ static bool8 SlideIndoorBannerOffscreen(struct Task *task)
     u16 i;
     u16 dstOffs;
     u16 *dest;
-    if (task->data[4] >= 32)
+    if (task->tBgOffset >= 32)
     {
         return TRUE;
     }
-    dstOffs = task->data[3] >> 3;
-    if (dstOffs >= task->data[4])
+    dstOffs = task->tBgOffsetIdx >> 3;
+    if (dstOffs >= task->tBgOffset)
     {
-        dstOffs = (task->data[1] >> 3) & 0x1f;
+        dstOffs = (task->tBgHoriz >> 3) & 0x1f;
         dest = (u16 *)(VRAM + 0x140 + (u16)task->data[12]);
         for (i=0; i<10; i++)
         {
             dest[dstOffs + i * 32] = 0xf000;
             dest[((dstOffs + 1) & 0x1f) + i * 32] = 0xf000;
         }
-        task->data[4] += 2;
+        task->tBgOffset += 2;
     }
     return FALSE;
 }
+
+#undef tState
+#undef tBgHoriz
+#undef tBgVert
+#undef tBgOffsetIdx
+#undef tBgOffset
+#undef tMonSpriteId
 
 static u8 InitFieldMoveMonSprite(u32 species, u32 otId, u32 personality)
 {
     bool16 noDucking;
     u8 monSprite;
     struct Sprite *sprite;
-    noDucking = (species & 0x80000000) >> 16;
-    species &= 0x7fffffff;
+    noDucking = (species & SHOW_MON_CRY_NO_DUCKING) >> 16;
+    species &= ~SHOW_MON_CRY_NO_DUCKING;
     monSprite = CreateMonSprite_FieldMove(species, otId, personality, 0x140, 0x50, 0);
     sprite = &gSprites[monSprite];
     sprite->callback = SpriteCallbackDummy;
     sprite->oam.priority = 0;
-    sprite->data[0] = species;
+    sprite->sSpecies = species;
     sprite->data[6] = noDucking;
     return monSprite;
 }
@@ -2641,17 +2756,17 @@ static u8 InitFieldMoveMonSprite(u32 species, u32 otId, u32 personality)
 
 static void SpriteCB_FieldMoveMonSlideOnscreen(struct Sprite *sprite)
 {
-    if ((sprite->x -= 20) <= 0x78)
+    if ((sprite->x -= 20) <= DISPLAY_WIDTH / 2)
     {
-        sprite->x = 0x78;
-        sprite->data[1] = 30;
+        sprite->x = DISPLAY_WIDTH / 2;
+        sprite->sOnscreenTimer = 30;
         sprite->callback = SpriteCB_FieldMoveMonWaitAfterCry;
         if (sprite->data[6])
         {
-            PlayCry_NormalNoDucking(sprite->data[0], 0, 0x7d, 0xa);
+            PlayCry_NormalNoDucking(sprite->sSpecies, 0, CRY_VOLUME_RS, CRY_PRIORITY_NORMAL);
         } else
         {
-            PlayCry_Normal(sprite->data[0], 0);
+            PlayCry_Normal(sprite->sSpecies, 0);
         }
     }
 }
@@ -2659,7 +2774,7 @@ static void SpriteCB_FieldMoveMonSlideOnscreen(struct Sprite *sprite)
 
 static void SpriteCB_FieldMoveMonWaitAfterCry(struct Sprite *sprite)
 {
-    if ((--sprite->data[1]) == 0)
+    if ((--sprite->sOnscreenTimer) == 0)
     {
         sprite->callback = SpriteCB_FieldMoveMonSlideOffscreen;
     }
@@ -2669,7 +2784,7 @@ static void SpriteCB_FieldMoveMonSlideOffscreen(struct Sprite *sprite)
 {
     if (sprite->x < -0x40)
     {
-        sprite->data[7] = 1;
+        sprite->sSlidOffscreen = TRUE;
     } else
     {
         sprite->x -= 20;
@@ -2677,11 +2792,21 @@ static void SpriteCB_FieldMoveMonSlideOffscreen(struct Sprite *sprite)
 }
 
 
+#undef tState
+#undef tMonSpriteId
+#undef sSpecies
+#undef sSlidOffscreen
+#undef sOnscreenTimer
+#define tState data[0]
+#define tDestX data[1]
+#define tDestY data[2]
+#define tMonId data[15]
+
 u8 FldEff_UseSurf(void)
 {
     u8 taskId;
     taskId = CreateTask(Task_SurfFieldEffect, 0xff);
-    gTasks[taskId].data[15] = gFieldEffectArguments[0];
+    gTasks[taskId].tMonId = gFieldEffectArguments[0];
     Overworld_ClearSavedMusic();
     Overworld_ChangeMusicTo(MUS_SURF);
     return FALSE;
@@ -2697,7 +2822,7 @@ static void (*const sSurfFieldEffectFuncs[])(struct Task *) = {
 
 static void Task_SurfFieldEffect(u8 taskId)
 {
-    sSurfFieldEffectFuncs[gTasks[taskId].data[0]](&gTasks[taskId]);
+    sSurfFieldEffectFuncs[gTasks[taskId].tState](&gTasks[taskId]);
 }
 
 static void SurfFieldEffect_Init(struct Task *task)
@@ -2705,10 +2830,10 @@ static void SurfFieldEffect_Init(struct Task *task)
     LockPlayerFieldControls();
     FreezeObjectEvents();
     gPlayerAvatar.preventStep = TRUE;
-    SetPlayerAvatarStateMask(8);
-    PlayerGetDestCoords(&task->data[1], &task->data[2]);
-    MoveCoords(gObjectEvents[gPlayerAvatar.objectEventId].movementDirection, &task->data[1], &task->data[2]);
-    task->data[0]++;
+    SetPlayerAvatarStateMask(PLAYER_AVATAR_FLAG_SURFING);
+    PlayerGetDestCoords(&task->tDestX, &task->tDestY);
+    MoveCoords(gObjectEvents[gPlayerAvatar.objectEventId].movementDirection, &task->tDestX, &task->tDestY);
+    task->tState++;
 }
 
 static void SurfFieldEffect_FieldMovePose(struct Task *task)
@@ -2719,7 +2844,7 @@ static void SurfFieldEffect_FieldMovePose(struct Task *task)
     {
         SetPlayerAvatarFieldMove();
         ObjectEventSetHeldMovement(objectEvent, MOVEMENT_ACTION_START_ANIM_IN_DIRECTION);
-        task->data[0]++;
+        task->tState++;
     }
 }
 
@@ -2729,9 +2854,9 @@ static void SurfFieldEffect_ShowMon(struct Task *task)
     objectEvent = &gObjectEvents[gPlayerAvatar.objectEventId];
     if (ObjectEventCheckHeldMovementStatus(objectEvent))
     {
-        gFieldEffectArguments[0] = task->data[15] | 0x80000000;
+        gFieldEffectArguments[0] = task->tMonId | SHOW_MON_CRY_NO_DUCKING;
         FieldEffectStart(FLDEFF_FIELD_MOVE_SHOW_MON_INIT);
-        task->data[0]++;
+        task->tState++;
     }
 }
 
@@ -2744,11 +2869,11 @@ static void SurfFieldEffect_JumpOnSurfBlob(struct Task *task)
         ObjectEventSetGraphicsId(objectEvent, GetPlayerAvatarGraphicsIdByStateId(PLAYER_AVATAR_STATE_SURFING));
         ObjectEventClearHeldMovementIfFinished(objectEvent);
         ObjectEventSetHeldMovement(objectEvent, GetJumpSpecialMovementAction(objectEvent->movementDirection));
-        gFieldEffectArguments[0] = task->data[1];
-        gFieldEffectArguments[1] = task->data[2];
+        gFieldEffectArguments[0] = task->tDestX;
+        gFieldEffectArguments[1] = task->tDestY;
         gFieldEffectArguments[2] = gPlayerAvatar.objectEventId;
         objectEvent->fieldEffectSpriteId = FieldEffectStart(FLDEFF_SURF_BLOB);
-        task->data[0]++;
+        task->tState++;
     }
 }
 
@@ -2759,9 +2884,9 @@ static void SurfFieldEffect_End(struct Task *task)
     if (ObjectEventClearHeldMovementIfFinished(objectEvent))
     {
         gPlayerAvatar.preventStep = FALSE;
-        gPlayerAvatar.flags &= 0xdf;
+        gPlayerAvatar.flags &= ~PLAYER_AVATAR_FLAG_CONTROLLABLE;
         ObjectEventSetHeldMovement(objectEvent, GetFaceDirectionMovementAction(objectEvent->movementDirection));
-        SetSurfBlob_BobState(objectEvent->fieldEffectSpriteId, 1);
+        SetSurfBlob_BobState(objectEvent->fieldEffectSpriteId, BOB_PLAYER_AND_MON);
         UnfreezeObjectEvents();
         UnlockPlayerFieldControls();
         FieldEffectActiveListRemove(FLDEFF_USE_SURF);
@@ -2770,11 +2895,16 @@ static void SurfFieldEffect_End(struct Task *task)
 }
 
 
+#undef tState
+#undef tDestX
+#undef tDestY
+#undef tMonId
+
 u8 FldEff_NPCFlyOut(void)
 {
     u8 spriteId;
     struct Sprite *sprite;
-    spriteId = CreateSprite(gFieldEffectObjectTemplatePointers[26], 0x78, 0, 1);
+    spriteId = CreateSprite(gFieldEffectObjectTemplatePointers[FLDEFFOBJ_BIRD], 0x78, 0, 1);
     sprite = &gSprites[spriteId];
     sprite->oam.paletteNum = 0;
     sprite->oam.priority = 1;
@@ -2793,7 +2923,7 @@ static void SpriteCB_NPCFlyOut(struct Sprite *sprite)
     if (sprite->data[0])
     {
         npcSprite = &gSprites[sprite->data[1]];
-        npcSprite->coordOffsetEnabled = 0;
+        npcSprite->coordOffsetEnabled = FALSE;
         npcSprite->x = sprite->x + sprite->x2;
         npcSprite->y = sprite->y + sprite->y2 - 8;
         npcSprite->x2 = 0;
@@ -2806,11 +2936,19 @@ static void SpriteCB_NPCFlyOut(struct Sprite *sprite)
 }
 
 
+#define tState          data[0]
+#define tMonId          data[1]
+#define tBirdSpriteId   data[1] //re-used
+#define tTimer          data[2]
+#define tAvatarFlags    data[15]
+#define sPlayerSpriteId data[6]
+#define sAnimCompleted  data[7]
+
 u8 FldEff_UseFly(void)
 {
     u8 taskId;
     taskId = CreateTask(Task_FlyOut, 0xfe);
-    gTasks[taskId].data[1] = gFieldEffectArguments[0];
+    gTasks[taskId].tMonId = gFieldEffectArguments[0];
     return 0;
 }
 
@@ -2828,7 +2966,7 @@ static void (*const sFlyOutFieldEffectFuncs[])(struct Task *) = {
 
 static void Task_FlyOut(u8 taskId)
 {
-    sFlyOutFieldEffectFuncs[gTasks[taskId].data[0]](&gTasks[taskId]);
+    sFlyOutFieldEffectFuncs[gTasks[taskId].tState](&gTasks[taskId]);
 }
 
 static void FlyOutFieldEffect_FieldMovePose(struct Task *task)
@@ -2837,12 +2975,12 @@ static void FlyOutFieldEffect_FieldMovePose(struct Task *task)
     objectEvent = &gObjectEvents[gPlayerAvatar.objectEventId];
     if (!ObjectEventIsMovementOverridden(objectEvent) || ObjectEventClearHeldMovementIfFinished(objectEvent))
     {
-        task->data[15] = gPlayerAvatar.flags;
+        task->tAvatarFlags = gPlayerAvatar.flags;
         gPlayerAvatar.preventStep = TRUE;
-        SetPlayerAvatarStateMask(1);
+        SetPlayerAvatarStateMask(PLAYER_AVATAR_FLAG_ON_FOOT);
         SetPlayerAvatarFieldMove();
         ObjectEventSetHeldMovement(objectEvent, MOVEMENT_ACTION_START_ANIM_IN_DIRECTION);
-        task->data[0]++;
+        task->tState++;
     }
 }
 
@@ -2852,8 +2990,8 @@ static void FlyOutFieldEffect_ShowMon(struct Task *task)
     objectEvent = &gObjectEvents[gPlayerAvatar.objectEventId];
     if (ObjectEventClearHeldMovementIfFinished(objectEvent))
     {
-        task->data[0]++;
-        gFieldEffectArguments[0] = task->data[1];
+        task->tState++;
+        gFieldEffectArguments[0] = task->tMonId;
         FieldEffectStart(FLDEFF_FIELD_MOVE_SHOW_MON_INIT);
     }
 }
@@ -2864,22 +3002,22 @@ static void FlyOutFieldEffect_BirdLeaveBall(struct Task *task)
     if (!FieldEffectActiveListContains(FLDEFF_FIELD_MOVE_SHOW_MON))
     {
         objectEvent = &gObjectEvents[gPlayerAvatar.objectEventId];
-        if (task->data[15] & 0x08)
+        if (task->tAvatarFlags & PLAYER_AVATAR_FLAG_SURFING)
         {
-            SetSurfBlob_BobState(objectEvent->fieldEffectSpriteId, 2);
-            SetSurfBlob_DontSyncAnim(objectEvent->fieldEffectSpriteId, 0);
+            SetSurfBlob_BobState(objectEvent->fieldEffectSpriteId, BOB_JUST_MON);
+            SetSurfBlob_DontSyncAnim(objectEvent->fieldEffectSpriteId, FALSE);
         }
-        task->data[1] = CreateFlyBirdSprite();
-        task->data[0]++;
+        task->tBirdSpriteId = CreateFlyBirdSprite();
+        task->tState++;
     }
 }
 
 static void FlyOutFieldEffect_WaitBirdLeave(struct Task *task)
 {
-    if (GetFlyBirdAnimCompleted(task->data[1]))
+    if (GetFlyBirdAnimCompleted(task->tBirdSpriteId))
     {
-        task->data[0]++;
-        task->data[2] = 16;
+        task->tState++;
+        task->tTimer = 16;
         SetPlayerAvatarTransitionFlags(PLAYER_AVATAR_FLAG_ON_FOOT);
         ObjectEventSetHeldMovement(&gObjectEvents[gPlayerAvatar.objectEventId], MOVEMENT_ACTION_FACE_LEFT);
     }
@@ -2889,54 +3027,54 @@ static void FlyOutFieldEffect_BirdSwoopDown(struct Task *task)
 {
     struct ObjectEvent *objectEvent;
     objectEvent = &gObjectEvents[gPlayerAvatar.objectEventId];
-    if ((task->data[2] == 0 || (--task->data[2]) == 0) && ObjectEventClearHeldMovementIfFinished(objectEvent))
+    if ((task->tTimer == 0 || (--task->tTimer) == 0) && ObjectEventClearHeldMovementIfFinished(objectEvent))
     {
-        task->data[0]++;
+        task->tState++;
         PlaySE(SE_M_FLY);
-        StartFlyBirdSwoopDown(task->data[1]);
+        StartFlyBirdSwoopDown(task->tBirdSpriteId);
     }
 }
 
 static void FlyOutFieldEffect_JumpOnBird(struct Task *task)
 {
     struct ObjectEvent *objectEvent;
-    if ((++task->data[2]) >= 8)
+    if ((++task->tTimer) >= 8)
     {
         objectEvent = &gObjectEvents[gPlayerAvatar.objectEventId];
         ObjectEventSetGraphicsId(objectEvent, GetPlayerAvatarGraphicsIdByStateId(PLAYER_AVATAR_STATE_SURFING));
-        StartSpriteAnim(&gSprites[objectEvent->spriteId], 0x16);
-        objectEvent->inanimate = 1;
+        StartSpriteAnim(&gSprites[objectEvent->spriteId], ANIM_GET_ON_OFF_POKEMON_WEST);
+        objectEvent->inanimate = TRUE;
         ObjectEventSetHeldMovement(objectEvent, MOVEMENT_ACTION_JUMP_IN_PLACE_LEFT);
-        if (task->data[15] & 0x08)
+        if (task->tAvatarFlags & PLAYER_AVATAR_FLAG_SURFING)
         {
             DestroySprite(&gSprites[objectEvent->fieldEffectSpriteId]);
         }
-        task->data[0]++;
-        task->data[2] = 0;
+        task->tState++;
+        task->tTimer = 0;
     }
 }
 
 static void FlyOutFieldEffect_FlyOffWithBird(struct Task *task)
 {
     struct ObjectEvent *objectEvent;
-    if ((++task->data[2]) >= 10)
+    if ((++task->tTimer) >= 10)
     {
         objectEvent = &gObjectEvents[gPlayerAvatar.objectEventId];
         ObjectEventClearHeldMovementIfActive(objectEvent);
-        objectEvent->inanimate = 0;
-        objectEvent->hasShadow = 0;
-        SetFlyBirdPlayerSpriteId(task->data[1], objectEvent->spriteId);
+        objectEvent->inanimate = FALSE;
+        objectEvent->hasShadow = FALSE;
+        SetFlyBirdPlayerSpriteId(task->tBirdSpriteId, objectEvent->spriteId);
         CameraObjectFreeze();
-        task->data[0]++;
+        task->tState++;
     }
 }
 
 static void FlyOutFieldEffect_WaitFlyOff(struct Task *task)
 {
-    if (GetFlyBirdAnimCompleted(task->data[1]))
+    if (GetFlyBirdAnimCompleted(task->tBirdSpriteId))
     {
         WarpFadeOutScreen();
-        task->data[0]++;
+        task->tState++;
     }
 }
 
@@ -2953,7 +3091,7 @@ static u8 CreateFlyBirdSprite(void)
 {
     u8 spriteId;
     struct Sprite *sprite;
-    spriteId = CreateSprite(gFieldEffectObjectTemplatePointers[26], 0xff, 0xb4, 0x1);
+    spriteId = CreateSprite(gFieldEffectObjectTemplatePointers[FLDEFFOBJ_BIRD], 0xff, 0xb4, 0x1);
     sprite = &gSprites[spriteId];
     sprite->oam.paletteNum = 0;
     sprite->oam.priority = 1;
@@ -2963,7 +3101,7 @@ static u8 CreateFlyBirdSprite(void)
 
 static u8 GetFlyBirdAnimCompleted(u8 spriteId)
 {
-    return gSprites[spriteId].data[7];
+    return gSprites[spriteId].sAnimCompleted;
 }
 
 static void StartFlyBirdSwoopDown(u8 spriteId)
@@ -2971,17 +3109,17 @@ static void StartFlyBirdSwoopDown(u8 spriteId)
     struct Sprite *sprite;
     sprite = &gSprites[spriteId];
     sprite->callback = SpriteCB_FlyBirdSwoopDown;
-    sprite->x = 0x78;
+    sprite->x = DISPLAY_WIDTH / 2;
     sprite->y = 0x00;
     sprite->x2 = 0;
     sprite->y2 = 0;
     memset(&sprite->data[0], 0, 8 * sizeof(u16) /* zero all data cells */);
-    sprite->data[6] = 0x40;
+    sprite->sPlayerSpriteId = MAX_SPRITES;
 }
 
 static void SetFlyBirdPlayerSpriteId(u8 birdSpriteId, u8 playerSpriteId)
 {
-    gSprites[birdSpriteId].data[6] = playerSpriteId;
+    gSprites[birdSpriteId].sPlayerSpriteId = playerSpriteId;
 }
 
 static const union AffineAnimCmd sAffineAnim_FlyBirdLeaveBall[] = {
@@ -3003,11 +3141,11 @@ static const union AffineAnimCmd *const sAffineAnims_FlyBird[] = {
 
 static void SpriteCB_FlyBirdLeaveBall(struct Sprite *sprite)
 {
-    if (sprite->data[7] == 0)
+    if (sprite->sAnimCompleted == FALSE)
     {
         if (sprite->data[0] == 0)
         {
-            sprite->oam.affineMode = 3;
+            sprite->oam.affineMode = ST_OAM_AFFINE_DOUBLE;
             sprite->affineAnims = sAffineAnims_FlyBird;
             InitSpriteAffineAnim(sprite);
             StartSpriteAffineAnim(sprite, 0);
@@ -3026,10 +3164,10 @@ static void SpriteCB_FlyBirdLeaveBall(struct Sprite *sprite)
         }
         if (sprite->data[1] > 0x81)
         {
-            sprite->data[7]++;
-            sprite->oam.affineMode = 0;
+            sprite->sAnimCompleted++;
+            sprite->oam.affineMode = ST_OAM_AFFINE_OFF;
             FreeOamMatrix(sprite->oam.matrixNum);
-            CalcCenterToCornerVec(sprite, sprite->oam.shape, sprite->oam.size, 0);
+            CalcCenterToCornerVec(sprite, sprite->oam.shape, sprite->oam.size, ST_OAM_AFFINE_OFF);
         }
     }
 }
@@ -3040,10 +3178,10 @@ static void SpriteCB_FlyBirdSwoopDown(struct Sprite *sprite)
     sprite->x2 = Cos(sprite->data[2], 0x8c);
     sprite->y2 = Sin(sprite->data[2], 0x48);
     sprite->data[2] = (sprite->data[2] + 4) & 0xff;
-    if (sprite->data[6] != 0x40)
+    if (sprite->sPlayerSpriteId != MAX_SPRITES)
     {
-        sprite1 = &gSprites[sprite->data[6]];
-        sprite1->coordOffsetEnabled = 0;
+        sprite1 = &gSprites[sprite->sPlayerSpriteId];
+        sprite1->coordOffsetEnabled = FALSE;
         sprite1->x = sprite->x + sprite->x2;
         sprite1->y = sprite->y + sprite->y2 - 8;
         sprite1->x2 = 0;
@@ -3051,17 +3189,17 @@ static void SpriteCB_FlyBirdSwoopDown(struct Sprite *sprite)
     }
     if (sprite->data[2] >= 0x80)
     {
-        sprite->data[7] = 1;
+        sprite->sAnimCompleted = TRUE;
     }
 }
 
 static void SpriteCB_FlyBirdReturnToBall(struct Sprite *sprite)
 {
-    if (sprite->data[7] == 0)
+    if (sprite->sAnimCompleted == FALSE)
     {
         if (sprite->data[0] == 0)
         {
-            sprite->oam.affineMode = 3;
+            sprite->oam.affineMode = ST_OAM_AFFINE_DOUBLE;
             sprite->affineAnims = sAffineAnims_FlyBird;
             InitSpriteAffineAnim(sprite);
             StartSpriteAffineAnim(sprite, 1);
@@ -3091,8 +3229,8 @@ static void SpriteCB_FlyBirdReturnToBall(struct Sprite *sprite)
         }
         if (sprite->data[3] >= 60)
         {
-            sprite->data[7]++;
-            sprite->oam.affineMode = 0;
+            sprite->sAnimCompleted++;
+            sprite->oam.affineMode = ST_OAM_AFFINE_OFF;
             FreeOamMatrix(sprite->oam.matrixNum);
             sprite->invisible = TRUE;
         }
@@ -3124,7 +3262,7 @@ static void (*const sFlyInFieldEffectFuncs[])(struct Task *) = {
 
 static void Task_FlyIn(u8 taskId)
 {
-    sFlyInFieldEffectFuncs[gTasks[taskId].data[0]](&gTasks[taskId]);
+    sFlyInFieldEffectFuncs[gTasks[taskId].tState](&gTasks[taskId]);
 }
 
 static void FlyInFieldEffect_BirdSwoopDown(struct Task *task)
@@ -3133,23 +3271,23 @@ static void FlyInFieldEffect_BirdSwoopDown(struct Task *task)
     objectEvent = &gObjectEvents[gPlayerAvatar.objectEventId];
     if (!ObjectEventIsMovementOverridden(objectEvent) || ObjectEventClearHeldMovementIfFinished(objectEvent))
     {
-        task->data[0]++;
-        task->data[2] = 17;
-        task->data[15] = gPlayerAvatar.flags;
+        task->tState++;
+        task->tTimer = 17;
+        task->tAvatarFlags = gPlayerAvatar.flags;
         gPlayerAvatar.preventStep = TRUE;
-        SetPlayerAvatarStateMask(0x01);
-        if (task->data[15] & 0x08)
+        SetPlayerAvatarStateMask(PLAYER_AVATAR_FLAG_ON_FOOT);
+        if (task->tAvatarFlags & PLAYER_AVATAR_FLAG_SURFING)
         {
-            SetSurfBlob_BobState(objectEvent->fieldEffectSpriteId, 0);
+            SetSurfBlob_BobState(objectEvent->fieldEffectSpriteId, BOB_NONE);
         }
         ObjectEventSetGraphicsId(objectEvent, GetPlayerAvatarGraphicsIdByStateId(PLAYER_AVATAR_STATE_SURFING));
         CameraObjectFreeze();
         ObjectEventTurn(objectEvent, DIR_WEST);
-        StartSpriteAnim(&gSprites[objectEvent->spriteId], 0x16);
+        StartSpriteAnim(&gSprites[objectEvent->spriteId], ANIM_GET_ON_OFF_POKEMON_WEST);
         objectEvent->invisible = FALSE;
-        task->data[1] = CreateFlyBirdSprite();
-        StartFlyBirdSwoopDown(task->data[1]);
-        SetFlyBirdPlayerSpriteId(task->data[1], objectEvent->spriteId);
+        task->tBirdSpriteId = CreateFlyBirdSprite();
+        StartFlyBirdSwoopDown(task->tBirdSpriteId);
+        SetFlyBirdPlayerSpriteId(task->tBirdSpriteId, objectEvent->spriteId);
     }
 }
 
@@ -3157,17 +3295,17 @@ static void FlyInFieldEffect_FlyInWithBird(struct Task *task)
 {
     struct ObjectEvent *objectEvent;
     struct Sprite *sprite;
-    if (task->data[2] == 0 || (--task->data[2]) == 0)
+    if (task->tTimer == 0 || (--task->tTimer) == 0)
     {
         objectEvent = &gObjectEvents[gPlayerAvatar.objectEventId];
         sprite = &gSprites[objectEvent->spriteId];
-        SetFlyBirdPlayerSpriteId(task->data[1], 0x40);
+        SetFlyBirdPlayerSpriteId(task->tBirdSpriteId, MAX_SPRITES);
         sprite->x += sprite->x2;
         sprite->y += sprite->y2;
         sprite->x2 = 0;
         sprite->y2 = 0;
-        task->data[0]++;
-        task->data[2] = 0;
+        task->tState++;
+        task->tTimer = 0;
     }
 }
 
@@ -3194,10 +3332,10 @@ static void FlyInFieldEffect_JumpOffBird(struct Task *task)
         8
     };
     struct Sprite *sprite = &gSprites[gPlayerAvatar.spriteId];
-    sprite->y2 = sYPositions[task->data[2]];
-    if ((++task->data[2]) >= 18)
+    sprite->y2 = sYPositions[task->tTimer];
+    if ((++task->tTimer) >= (int)ARRAY_COUNT(sYPositions))
     {
-        task->data[0]++;
+        task->tState++;
     }
 }
 
@@ -3205,18 +3343,18 @@ static void FlyInFieldEffect_FieldMovePose(struct Task *task)
 {
     struct ObjectEvent *objectEvent;
     struct Sprite *sprite;
-    if (GetFlyBirdAnimCompleted(task->data[1]))
+    if (GetFlyBirdAnimCompleted(task->tBirdSpriteId))
     {
         objectEvent = &gObjectEvents[gPlayerAvatar.objectEventId];
         sprite = &gSprites[objectEvent->spriteId];
-        objectEvent->inanimate = 0;
+        objectEvent->inanimate = FALSE;
         MoveObjectEventToMapCoords(objectEvent, objectEvent->currentCoords.x, objectEvent->currentCoords.y);
         sprite->x2 = 0;
         sprite->y2 = 0;
-        sprite->coordOffsetEnabled = 1;
+        sprite->coordOffsetEnabled = TRUE;
         SetPlayerAvatarFieldMove();
         ObjectEventSetHeldMovement(objectEvent, MOVEMENT_ACTION_START_ANIM_IN_DIRECTION);
-        task->data[0]++;
+        task->tState++;
     }
 }
 
@@ -3224,17 +3362,17 @@ static void FlyInFieldEffect_BirdReturnToBall(struct Task *task)
 {
     if (ObjectEventClearHeldMovementIfFinished(&gObjectEvents[gPlayerAvatar.objectEventId]))
     {
-        task->data[0]++;
-        StartFlyBirdReturnToBall(task->data[1]);
+        task->tState++;
+        StartFlyBirdReturnToBall(task->tBirdSpriteId);
     }
 }
 
 static void FlyInFieldEffect_WaitBirdReturn(struct Task *task)
 {
-    if (GetFlyBirdAnimCompleted(task->data[1]))
+    if (GetFlyBirdAnimCompleted(task->tBirdSpriteId))
     {
-        DestroySprite(&gSprites[task->data[1]]);
-        task->data[0]++;
+        DestroySprite(&gSprites[task->tBirdSpriteId]);
+        task->tState++;
         task->data[1] = 0x10;
     }
 }
@@ -3247,16 +3385,24 @@ static void FlyInFieldEffect_End(struct Task *task)
     {
         objectEvent = &gObjectEvents[gPlayerAvatar.objectEventId];
         state = PLAYER_AVATAR_STATE_NORMAL;
-        if (task->data[15] & 0x08)
+        if (task->tAvatarFlags & PLAYER_AVATAR_FLAG_SURFING)
         {
             state = PLAYER_AVATAR_STATE_SURFING;
-            SetSurfBlob_BobState(objectEvent->fieldEffectSpriteId, 1);
+            SetSurfBlob_BobState(objectEvent->fieldEffectSpriteId, BOB_PLAYER_AND_MON);
         }
         ObjectEventSetGraphicsId(objectEvent, GetPlayerAvatarGraphicsIdByStateId(state));
         ObjectEventTurn(objectEvent, DIR_SOUTH);
-        gPlayerAvatar.flags = task->data[15];
+        gPlayerAvatar.flags = task->tAvatarFlags;
         gPlayerAvatar.preventStep = FALSE;
         FieldEffectActiveListRemove(FLDEFF_FLY_IN);
         DestroyTask(FindTaskIdByFunc(Task_FlyIn));
     }
 }
+
+#undef tState
+#undef tMonId
+#undef tBirdSpriteId
+#undef tTimer
+#undef tAvatarFlags
+#undef sPlayerSpriteId
+#undef sAnimCompleted
