@@ -91,7 +91,7 @@ void PrintSavePokedexCount(s16 x, s16 y)
     char pokedex[16];
 
     Menu_PrintText(gText_SavingPokedex, x, y);
-    ConvertIntToDecimalStringN(pokedex, GetCaughtMonsCount(), 1, 3);
+    ConvertIntToDecimalStringN(pokedex, GetCaughtMonsCount(), STR_CONV_MODE_RIGHT_ALIGN, 3);
     MenuPrint_RightAligned(pokedex, x + 12, y);
 }
 
@@ -100,7 +100,7 @@ void PrintSavePlayTime(s16 x, s16 y)
     char playtime[16];
 
     Menu_PrintText(gText_SavingTime, x, y);
-    FormatPlayTime(playtime, gSaveBlock2.playTimeHours, gSaveBlock2.playTimeMinutes, 1);
+    FormatPlayTime(playtime, gSaveBlock2.playTimeHours, gSaveBlock2.playTimeMinutes, TRUE);
     MenuPrint_RightAligned(playtime, x + 12, y);
 }
 
@@ -121,9 +121,9 @@ u16 GetCaughtMonsCount(void)
     u16 caughtMonsCount;
 
     if (IsNationalPokedexEnabled())
-        caughtMonsCount = GetNationalPokedexCount(1);
+        caughtMonsCount = GetNationalPokedexCount(FLAG_GET_CAUGHT);
     else
-        caughtMonsCount = GetHoennPokedexCount(1);
+        caughtMonsCount = GetHoennPokedexCount(FLAG_GET_CAUGHT);
 
     return caughtMonsCount;
 }
@@ -137,15 +137,15 @@ void FormatPlayTime(char *playtime, u16 hours, u16 minutes, u16 colon)
     // playtime[1] is the character to render between hours and minutes.
     // playtime[2] is minutes.
 
-    playtime[0] = 0;
+    playtime[0] = CHAR_SPACE;
 
     if (_colon)
-        playtime[1] = 0xF0; // set middle character to ":"
+        playtime[1] = CHAR_COLON; // set middle character to ":"
     else
-        playtime[1] = 0;
+        playtime[1] = CHAR_SPACE;
 
-    playtime[2] = 0;
+    playtime[2] = CHAR_SPACE;
     playtime += 3;
 
-    ConvertIntToDecimalStringN(playtime, minutes, 2, 2);
+    ConvertIntToDecimalStringN(playtime, minutes, STR_CONV_MODE_LEADING_ZEROS, 2);
 }
