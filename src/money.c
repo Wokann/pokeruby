@@ -1,11 +1,14 @@
 #include "global.h"
 #include "money.h"
+#include "constants/characters.h"
 #include "event_data.h"
 #include "decompress.h"
 #include "menu.h"
 #include "sprite.h"
 #include "string_util.h"
 #include "graphics.h"
+
+#define MAX_MONEY 999999
 
 #define MONEY_LABEL_TAG (0x2722)
 
@@ -14,14 +17,14 @@ static EWRAM_DATA u8 sMoneyLabelSpriteId = 0;
 static const struct OamData sOamData_MoneyLabel =
 {
     .y = 0,
-    .affineMode = 0,
-    .objMode = 0,
-    .mosaic = 0,
-    .bpp = 0,
-    .shape = 1,
+    .affineMode = ST_OAM_AFFINE_OFF,
+    .objMode = ST_OAM_OBJ_NORMAL,
+    .mosaic = FALSE,
+    .bpp = ST_OAM_4BPP,
+    .shape = SPRITE_SHAPE(32x16),
     .x = 0,
     .matrixNum = 0,
-    .size = 2,
+    .size = SPRITE_SIZE(32x16),
     .tileNum = 0,
     .priority = 0,
     .paletteNum = 0,
@@ -41,8 +44,8 @@ static const union AnimCmd *const sSpriteAnimTable_MoneyLabel[] =
 
 static const struct SpriteTemplate sSpriteTemplate_MoneyLabel =
 {
-    .tileTag = 10018,
-    .paletteTag = 10018,
+    .tileTag = MONEY_LABEL_TAG,
+    .paletteTag = MONEY_LABEL_TAG,
     .oam = &sOamData_MoneyLabel,
     .anims = sSpriteAnimTable_MoneyLabel,
     .images = NULL,
@@ -50,8 +53,21 @@ static const struct SpriteTemplate sSpriteTemplate_MoneyLabel =
     .callback = SpriteCallbackDummy,
 };
 
-static const struct CompressedSpriteSheet sSpriteSheet_MoneyLabel[] = {gShopMenuMoney_Gfx, 256, MONEY_LABEL_TAG};
-static const struct CompressedSpritePalette sSpritePalette_MoneyLabel[] = {gShopMenu_Pal, MONEY_LABEL_TAG};
+static const struct CompressedSpriteSheet sSpriteSheet_MoneyLabel[] =
+{
+    {
+        .data = gShopMenuMoney_Gfx,
+        .size = 8 * TILE_SIZE_4BPP,
+        .tag = MONEY_LABEL_TAG,
+    },
+};
+static const struct CompressedSpritePalette sSpritePalette_MoneyLabel[] =
+{
+    {
+        .data = gShopMenu_Pal,
+        .tag = MONEY_LABEL_TAG,
+    },
+};
 
 bool8 IsEnoughMoney(u32 budget, u32 cost)
 {
@@ -67,14 +83,14 @@ void AddMoney(u32 *moneyPtr, u32 toAdd)
 {
     if (*moneyPtr > *moneyPtr + toAdd)
     {
-        *moneyPtr = 999999;
+        *moneyPtr = MAX_MONEY;
         return;
     }
 
     *moneyPtr += toAdd;
-    if (*moneyPtr > 999999)
+    if (*moneyPtr > MAX_MONEY)
     {
-        *moneyPtr = 999999;
+        *moneyPtr = MAX_MONEY;
     }
 }
 
@@ -113,7 +129,7 @@ void GetMoneyAmountText(u8 *buffer, u32 amount, u8 arg2)
         width = 1;
 
     buffer[0] = EXT_CTRL_CODE_BEGIN;
-    buffer[1] = 0x14;
+    buffer[1] = EXT_CTRL_CODE_MIN_LETTER_SPACING;
     buffer[2] = 0x06;
     buffer += 3;
 
@@ -129,7 +145,7 @@ void GetMoneyAmountText(u8 *buffer, u32 amount, u8 arg2)
     buffer = ConvertIntToDecimalStringSimple(buffer, amount);
 
     buffer[0] = EXT_CTRL_CODE_BEGIN;
-    buffer[1] = 0x14;
+    buffer[1] = EXT_CTRL_CODE_MIN_LETTER_SPACING;
     buffer[2] = 0x00;
     buffer[3] = EOS;
 }
@@ -142,14 +158,14 @@ void PrintMoneyAmount(u32 amount, u8 size, u8 x, u8 y)
     GetMoneyAmountText(buffer, amount, size);
     stringWidth = GetStringWidthInMenuWindow(buffer);
 
-    if (stringWidth >= (size + 1) * 8)
+    if (stringWidth >= (size + 1) * TILE_WIDTH)
     {
         Menu_PrintText(buffer, x, y);
     }
     else
     {
         int xPlusOne = x + 1;
-        Menu_PrintTextPixelCoords(buffer, (xPlusOne + size) * 8 - stringWidth, y * 8, 1);
+        Menu_PrintTextPixelCoords(buffer, (xPlusOne + size) * TILE_WIDTH - stringWidth, y * TILE_HEIGHT, TRUE);
     }
 }
 
@@ -168,10 +184,10 @@ void sub_80B7AEC(u32 arg0, u8 right, u8 top)
     MenuPrint_RightAligned(buffer, right, top);
 
 #ifdef ENGLISH
-    ptr[0] = 0xFC;
-    ptr[1] = 0x14;
+    ptr[0] = EXT_CTRL_CODE_BEGIN;
+    ptr[1] = EXT_CTRL_CODE_MIN_LETTER_SPACING;
     ptr[2] = 0x00;
-    ptr[3] = 0xFF;
+    ptr[3] = EOS;
 #endif
 }
 
@@ -307,7 +323,7 @@ void DrawMoneyBox(u32 amount, u8 x, u8 y)
     LoadCompressedSpriteSheet(sSpriteSheet_MoneyLabel);
     LoadCompressedSpritePalette(sSpritePalette_MoneyLabel);
 
-    sMoneyLabelSpriteId = CreateSprite(&sSpriteTemplate_MoneyLabel, x * 8 + 19, y * 8 + 11, 0);
+    sMoneyLabelSpriteId = CreateSprite(&sSpriteTemplate_MoneyLabel, x * TILE_WIDTH + 19, y * TILE_HEIGHT + 11, 0);
 }
 
 void HideMoneyBox(u8 x, u8 y)
