@@ -42,6 +42,15 @@ enum
 #define CONTEST_SAVE_FOR_MUSEUM ((u8)-1)
 #define CONTEST_SAVE_FOR_ARTIST ((u8)-2)
 
+// The number of possible captions for a Contest painting, per category
+#define NUM_PAINTING_CAPTIONS 3
+
+#define CANT_ENTER_CONTEST             0
+#define CAN_ENTER_CONTEST_EQUAL_RANK   1
+#define CAN_ENTER_CONTEST_HIGH_RANK    2
+#define CANT_ENTER_CONTEST_EGG         3
+#define CANT_ENTER_CONTEST_FAINTED     4
+
 #define CONTEST_AI_CHECK_BAD_MOVE   (1 << 0)
 #define CONTEST_AI_CHECK_COMBO      (1 << 1)
 #define CONTEST_AI_CHECK_BORING     (1 << 2)
@@ -132,6 +141,13 @@ enum
     CONTEST_EFFECT_BETTER_WHEN_AUDIENCE_EXCITED,
     CONTEST_EFFECT_DONT_EXCITE_AUDIENCE
 };
+
+// Each of the above effects is grouped into one of these effect type categories
+#define CONTEST_EFFECT_TYPE_APPEAL         0
+#define CONTEST_EFFECT_TYPE_AVOID_STARTLE  1
+#define CONTEST_EFFECT_TYPE_STARTLE_MON    2
+#define CONTEST_EFFECT_TYPE_STARTLE_MONS   3
+#define CONTEST_EFFECT_TYPE_UNKNOWN        8
 
 enum
 {
