@@ -24,6 +24,9 @@
 #include "constants/songs.h"
 
 
+#define CUT_NORMAL_SIDE 3
+#define CUT_SPRITE_ARRAY_COUNT 8
+
 #define sCutGrassSpriteArrayPtr (gSharedMem + 0x1FFF0) // 8 sprite IDs
 
 // this file's functions
@@ -40,14 +43,14 @@ static void CutGrassSpriteCallbackEnd(struct Sprite *);
 static const struct OamData sOamData_CutGrass =
 {
     .y = 0,
-    .affineMode = 0,
-    .objMode = 0,
-    .mosaic = 0,
-    .bpp = 0,
-    .shape = 0,
+    .affineMode = ST_OAM_AFFINE_OFF,
+    .objMode = ST_OAM_OBJ_NORMAL,
+    .mosaic = FALSE,
+    .bpp = ST_OAM_4BPP,
+    .shape = SPRITE_SHAPE(8x8),
     .x = 0,
     .matrixNum = 0,
-    .size = 0,
+    .size = SPRITE_SIZE(8x8),
     .tileNum = 1,
     .priority = 1,
     .paletteNum = 1,
@@ -67,15 +70,15 @@ static const union AnimCmd *const sSpriteAnimTable_CutGrass[] =
 
 static const struct SpriteFrameImage sSpriteImageTable_CutGrass[] =
 {
-    {gFieldEffectPic_CutGrass, 0x20},
+    {gFieldEffectPic_CutGrass, TILE_SIZE_4BPP},
 };
 
-const struct SpritePalette gSpritePalette_CutGrass = {gFieldEffectPal_CutGrass, 0x1000};
+const struct SpritePalette gSpritePalette_CutGrass = {gFieldEffectPal_CutGrass, FLDEFF_PAL_TAG_CUT_GRASS};
 
 static const struct SpriteTemplate sSpriteTemplate_CutGrass =
 {
-    .tileTag = 0xFFFF,
-    .paletteTag = 0x1000,
+    .tileTag = TAG_NONE,
+    .paletteTag = FLDEFF_PAL_TAG_CUT_GRASS,
     .oam = &sOamData_CutGrass,
     .anims = sSpriteAnimTable_CutGrass,
     .images = sSpriteImageTable_CutGrass,
@@ -99,10 +102,10 @@ void Debug_SetUpFieldMove_Cut(void)
     }
 
     PlayerGetDestCoords(&gPlayerFacingPosition.x, &gPlayerFacingPosition.y);
-    for (i = 0; i < 3; i++)
+    for (i = 0; i < CUT_NORMAL_SIDE; i++)
     {
         y = i - 1 + gPlayerFacingPosition.y;
-        for (j = 0; j < 3; j++)
+        for (j = 0; j < CUT_NORMAL_SIDE; j++)
         {
             x = j - 1 + gPlayerFacingPosition.x;
             if (MapGridGetElevationAt(x, y) == gPlayerFacingPosition.elevation)
@@ -140,10 +143,10 @@ bool8 SetUpFieldMove_Cut(void)
     else
     {
         PlayerGetDestCoords(&gPlayerFacingPosition.x, &gPlayerFacingPosition.y);
-        for (i = 0; i < 3; i++)
+        for (i = 0; i < CUT_NORMAL_SIDE; i++)
         {
             y = i - 1 + gPlayerFacingPosition.y;
-            for (j = 0; j < 3; j++)
+            for (j = 0; j < CUT_NORMAL_SIDE; j++)
             {
                 x = j - 1 + gPlayerFacingPosition.x;
                 if (MapGridGetElevationAt(x, y) == gPlayerFacingPosition.elevation)
@@ -212,10 +215,10 @@ bool8 FldEff_CutGrass(void)
 
     PlaySE(SE_M_CUT);
     PlayerGetDestCoords(&gPlayerFacingPosition.x, &gPlayerFacingPosition.y);
-    for (i = 0; i < 3; i++)
+    for (i = 0; i < CUT_NORMAL_SIDE; i++)
     {
         y = i - 1 + gPlayerFacingPosition.y;
-        for (j = 0; j < 3; j++)
+        for (j = 0; j < CUT_NORMAL_SIDE; j++)
         {
             x = j - 1 + gPlayerFacingPosition.x;
             if (MapGridGetElevationAt(x, y) == (s8)gPlayerFacingPosition.elevation)
@@ -234,14 +237,14 @@ bool8 FldEff_CutGrass(void)
     DrawWholeMapView();
 
     // populate sprite ID array
-    for (i = 0; i < 8; i++)
+    for (i = 0; i < CUT_SPRITE_ARRAY_COUNT; i++)
     {
         sCutGrassSpriteArrayPtr[i] = CreateSprite(&sSpriteTemplate_CutGrass,
         gSprites[gPlayerAvatar.spriteId].oam.x + 8, gSprites[gPlayerAvatar.spriteId].oam.y + 20, 0);
         gSprites[sCutGrassSpriteArrayPtr[i]].data[2] = 32 * i;
     }
 
-    return 0;
+    return FALSE;
 }
 
 // set map grid metatile depending on x, y
@@ -285,28 +288,37 @@ static void SetCutGrassMetatile(s16 x, s16 y)
     }
 }
 
+enum
+{
+    LONG_GRASS_NONE,
+    LONG_GRASS_FIELD,
+    LONG_GRASS_BASE_LEFT,
+    LONG_GRASS_BASE_CENTER,
+    LONG_GRASS_BASE_RIGHT
+};
+
 static s32 GetLongGrassCaseAt(s16 x, s16 y)
 {
     u16 metatileId = MapGridGetMetatileIdAt(x, y);
 
     if(metatileId == METATILE_ID(General, Grass))
-        return 1;
+        return LONG_GRASS_FIELD;
     else if(metatileId == METATILE_ID(Fortree, SecretBase_LongGrass_TopLeft))
-        return 2;
+        return LONG_GRASS_BASE_LEFT;
     else if(metatileId == METATILE_ID(Fortree, SecretBase_LongGrass_TopMid))
-        return 3;
+        return LONG_GRASS_BASE_CENTER;
     else if(metatileId == METATILE_ID(Fortree, SecretBase_LongGrass_TopRight))
-        return 4;
+        return LONG_GRASS_BASE_RIGHT;
     else
-        return 0;
+        return LONG_GRASS_NONE;
 }
 
 static void SetCutGrassMetatiles(s16 x, s16 y)
 {
     s16 i;
-    u16 lowerY = y + 3;
+    u16 lowerY = y + CUT_NORMAL_SIDE;
 
-    for (i = 0; i < 3; i++)
+    for (i = 0; i < CUT_NORMAL_SIDE; i++)
     {
         u16 currentX = x + i;
         s16 currentXsigned = x + i;
@@ -314,21 +326,21 @@ static void SetCutGrassMetatiles(s16 x, s16 y)
         {
             switch ((u8)GetLongGrassCaseAt(currentXsigned, y + 1))
             {
-            case 1:
+            case LONG_GRASS_FIELD:
                 MapGridSetMetatileIdAt(currentXsigned, y + 1, METATILE_ID(Fortree, LongGrass_Root));
                 break;
-            case 2:
+            case LONG_GRASS_BASE_LEFT:
                 MapGridSetMetatileIdAt(currentXsigned, y + 1, METATILE_ID(Fortree, SecretBase_LongGrass_BottomLeft));
                 break;
-            case 3:
+            case LONG_GRASS_BASE_CENTER:
                 MapGridSetMetatileIdAt(currentXsigned, y + 1, METATILE_ID(Fortree, SecretBase_LongGrass_BottomMid));
                 break;
-            case 4:
+            case LONG_GRASS_BASE_RIGHT:
                 MapGridSetMetatileIdAt(currentXsigned, y + 1, METATILE_ID(Fortree, SecretBase_LongGrass_BottomRight));
                 break;
             }
         }
-        if (MapGridGetMetatileIdAt((s16)currentX, (s16)lowerY) == 1)
+        if (MapGridGetMetatileIdAt((s16)currentX, (s16)lowerY) == METATILE_ID(General, Grass))
         {
             if (MapGridGetMetatileIdAt((s16)currentX, (s16)lowerY + 1) == METATILE_ID(Fortree, LongGrass_Root))
                 MapGridSetMetatileIdAt((s16)currentX, (s16)lowerY + 1, METATILE_ID(General, Grass));
@@ -373,7 +385,7 @@ static void CutGrassSpriteCallbackEnd(struct Sprite *sprite)
 {
     u8 i;
 
-    for (i = 1; i < 8; i++)
+    for (i = 1; i < CUT_SPRITE_ARRAY_COUNT; i++)
         DestroySprite(&gSprites[sCutGrassSpriteArrayPtr[i]]);
     FieldEffectStop(&gSprites[sCutGrassSpriteArrayPtr[0]], FLDEFF_CUT_GRASS);
     ScriptUnfreezeObjectEvents();
