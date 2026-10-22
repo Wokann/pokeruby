@@ -127,8 +127,8 @@ u8 CountPlayerMuseumPaintings(void)
     u8 count = 0;
     int i;
 
-    for (i = 0; i < 5; i++)
-        if (gSaveBlock1.museumPortraits[i].species != 0)
+    for (i = 0; i < (int)ARRAY_COUNT(gSaveBlock1.museumPortraits); i++)
+        if (gSaveBlock1.museumPortraits[i].species != SPECIES_NONE)
             count++;
 
     return count;
@@ -136,7 +136,7 @@ u8 CountPlayerMuseumPaintings(void)
 
 void GetContestantNamesAtRank(void)
 {
-    s16 conditions[4];
+    s16 conditions[CONTESTANT_COUNT];
     s32 i;
     s32 j;
     s16 condition;
@@ -146,13 +146,13 @@ void GetContestantNamesAtRank(void)
     u8 rank;
 
     // Get round 1 points
-    for (i = 0; i < 4; i++)
+    for (i = 0; i < CONTESTANT_COUNT; i++)
         conditions[i] = gContestMonRound1Points[i];
 
     // Sort round 1 points
-    for (i = 0; i < 3; i++)
+    for (i = 0; i < CONTESTANT_COUNT - 1; i++)
     {
-        for (j = 3; j > i; j--)
+        for (j = CONTESTANT_COUNT - 1; j > i; j--)
         {
             if (conditions[j - 1] < conditions[j])
             {
@@ -169,7 +169,7 @@ void GetContestantNamesAtRank(void)
     numAtCondition = 0;
     tieRank = 0;
 
-    for (i = 0; i < 4; i++)
+    for (i = 0; i < CONTESTANT_COUNT; i++)
     {
         if (conditions[i] == condition)
         {
@@ -180,7 +180,7 @@ void GetContestantNamesAtRank(void)
     }
 
     // Get rank of first contestant with the same number of points
-    for (i = 0; i < 4; i++)
+    for (i = 0; i < CONTESTANT_COUNT; i++)
     {
         if (conditions[i] == condition)
             break;
@@ -189,7 +189,7 @@ void GetContestantNamesAtRank(void)
 
     // Get contestant id of player at rank (taking ties into account)
     contestantOffset = tieRank;
-    for (i = 0; i < 4; i++)
+    for (i = 0; i < CONTESTANT_COUNT; i++)
     {
         if (condition == gContestMonRound1Points[i])
         {
@@ -202,7 +202,7 @@ void GetContestantNamesAtRank(void)
     // Use contestant id to get names
     Contest_CopyAndConvertNicknameI_Intl(gStringVar1, i);
 
-    if (gLinkContestFlags & 1)
+    if (gLinkContestFlags & LINK_CONTEST_FLAG_IS_LINK)
         Contest_CopyAndConvertTrainerName_Intl(gStringVar2, gLinkPlayers[i].name);
     else
         Contest_CopyAndConvertTrainerName_Intl(gStringVar2, gContestMons[i].trainerName);
@@ -213,7 +213,7 @@ void GetContestantNamesAtRank(void)
     else if (tieRank == numAtCondition)
         gSpecialVar_0x8006 = rank;
     else
-        gSpecialVar_0x8006 = rank + 4;
+        gSpecialVar_0x8006 = rank + CONTESTANT_COUNT;
 }
 
 static void ExitContestPainting(void)
@@ -229,9 +229,9 @@ void ShowContestPainting(void)
     {
         sub_80AAF30();
         gCurContestWinnerIsForArtist = TRUE;
-        gCurContestWinnerSaveIdx = GetContestWinnerSaveIdx(CONTEST_SAVE_FOR_ARTIST, 0);
-        SaveContestWinner(3);
-        gUnknown_0203856C = 0;
+        gCurContestWinnerSaveIdx = GetContestWinnerSaveIdx(CONTEST_SAVE_FOR_ARTIST, FALSE);
+        SaveContestWinner(CONTEST_RANK_MASTER);
+        gUnknown_0203856C = FALSE;
     }
     SetMainCallback2(CB2_ContestPainting);
     gMain.savedCallback = ExitContestPainting;
@@ -251,7 +251,7 @@ bool8 GiveMonArtistRibbon(void)
 
     if(hasArtistRibbon == FALSE
     && gContestFinalStandings[gContestPlayerMonIndex] == 0
-    && gSpecialVar_ContestRank == 3
+    && gSpecialVar_ContestRank == CONTEST_RANK_MASTER
     && gContestMonTotalPoints[gContestPlayerMonIndex] >= 800)
     {
         hasArtistRibbon = TRUE;
@@ -277,7 +277,7 @@ void ShowContestEntryMonPic(void)
     u8 spriteId;
     u8 taskId;
 
-    if(FindTaskIdByFunc(Task_ShowContestEntryMonPic) == 0xFF)
+    if(FindTaskIdByFunc(Task_ShowContestEntryMonPic) == TASK_NONE)
     {
         u8 left = CONTEST_ENTRY_PIC_LEFT;
         u8 top = CONTEST_ENTRY_PIC_TOP;
@@ -294,14 +294,14 @@ void ShowContestEntryMonPic(void)
           gMonFrontPicCoords[species].size,
           gMonFrontPicCoords[species].y_offset,
           gMonSpriteGfx_Sprite_ptr[0],
-          gMonSpriteGfx_Sprite_ptr[1],
+          gMonSpriteGfx_Sprite_ptr[B_POSITION_OPPONENT_LEFT],
           species,
           personality);
         palette = GetMonSpritePalStructFromOtIdPersonality(species, otId, personality);
         LoadCompressedSpritePalette(palette);
-        SetMultiuseSpriteTemplateToPokemon(species, 1);
+        SetMultiuseSpriteTemplateToPokemon(species, B_POSITION_OPPONENT_LEFT);
         gMultiuseSpriteTemplate.paletteTag = palette->tag;
-        spriteId = CreateSprite(&gMultiuseSpriteTemplate, 0x78, 0x40, 0);
+        spriteId = CreateSprite(&gMultiuseSpriteTemplate, (left + 1) * 8 + 32, (top * 8) + 40, 0);
         gTasks[taskId].data[2] = spriteId;
         gTasks[taskId].data[3] = left;
         gTasks[taskId].data[4] = top;
@@ -314,7 +314,7 @@ void HideContestEntryMonPic(void)
 {
     u8 taskId = FindTaskIdByFunc(Task_ShowContestEntryMonPic);
 
-    if(taskId != 0xFF)
+    if(taskId != TASK_NONE)
         gTasks[taskId].data[0]++;
 }
 
@@ -350,10 +350,10 @@ static void Task_ShowContestEntryMonPic(u8 taskId)
 
 void GetContestMultiplayerId(void)
 {
-    if(gLinkContestFlags & 1)
+    if(gLinkContestFlags & LINK_CONTEST_FLAG_IS_LINK)
         gSpecialVar_Result = GetMultiplayerId();
     else
-        gSpecialVar_Result = 4;
+        gSpecialVar_Result = MAX_LINK_PLAYERS;
 }
 
 void GenerateContestRand(void)
@@ -361,9 +361,9 @@ void GenerateContestRand(void)
     u16 random;
     u16 *result;
 
-    if(gLinkContestFlags & 1)
+    if(gLinkContestFlags & LINK_CONTEST_FLAG_IS_LINK)
     {
-        gContestRngValue = 1103515245 * gContestRngValue + 24691;
+        gContestRngValue = ISO_RANDOMIZE1(gContestRngValue);
         random = gContestRngValue >> 16;
         result = &gSpecialVar_Result;
     }
@@ -391,7 +391,7 @@ void HealPlayerParty(void)
         ppBonuses = GetMonData(&gPlayerParty[i], MON_DATA_PP_BONUSES);
 
         // restore PP.
-        for(j = 0; j < 4; j++)
+        for(j = 0; j < MAX_MON_MOVES; j++)
         {
             arg[0] = CalculatePPWithBonus(GetMonData(&gPlayerParty[i], MON_DATA_MOVE1 + j), ppBonuses, j);
             SetMonData(&gPlayerParty[i], MON_DATA_PP1 + j, arg);
@@ -413,7 +413,7 @@ u8 ScriptGiveMon(u16 species, u8 level, u16 item, u32 unused1, u32 unused2, u8 u
     u8 heldItem[2];
     struct Pokemon mon;
 
-    CreateMon(&mon, species, level, 32, 0, 0, 0, 0);
+    CreateMon(&mon, species, level, USE_RANDOM_IVS, FALSE, 0, OT_ID_PLAYER_ID, 0);
     heldItem[0] = item;
     heldItem[1] = item >> 8;
     SetMonData(&mon, MON_DATA_HELD_ITEM, heldItem);
@@ -422,10 +422,10 @@ u8 ScriptGiveMon(u16 species, u8 level, u16 item, u32 unused1, u32 unused2, u8 u
 
     switch(sentToPc)
     {
-    case 0:
-    case 1:
-        GetSetPokedexFlag(nationalDexNum, 2);
-        GetSetPokedexFlag(nationalDexNum, 3);
+    case MON_GIVEN_TO_PARTY:
+    case MON_GIVEN_TO_PC:
+        GetSetPokedexFlag(nationalDexNum, FLAG_SET_SEEN);
+        GetSetPokedexFlag(nationalDexNum, FLAG_SET_CAUGHT);
         break;
     }
     return sentToPc;
@@ -463,7 +463,7 @@ static bool8 CheckPartyMonHasHeldItem(u16 item)
 {
     int i;
 
-    for(i = 0; i < 6; i++)
+    for(i = 0; i < PARTY_SIZE; i++)
     {
         u16 species = GetMonData(&gPlayerParty[i], MON_DATA_SPECIES_OR_EGG);
         if(species != SPECIES_NONE && species != SPECIES_EGG && GetMonData(&gPlayerParty[i], MON_DATA_HELD_ITEM) == item)
@@ -487,7 +487,7 @@ void CreateScriptedWildMon(u16 species, u8 level, u16 item)
     u8 heldItem[2];
 
     ZeroEnemyPartyMons();
-    CreateMon(&gEnemyParty[0], species, level, 0x20, 0, 0, 0, 0);
+    CreateMon(&gEnemyParty[0], species, level, USE_RANDOM_IVS, FALSE, 0, OT_ID_PLAYER_ID, 0);
 
     if(item)
     {
@@ -499,7 +499,7 @@ void CreateScriptedWildMon(u16 species, u8 level, u16 item)
 
 void ScriptSetMonMoveSlot(u8 monIndex, u16 move, u8 slot)
 {
-    if(monIndex > 6)
+    if(monIndex > PARTY_SIZE)
         monIndex = gPlayerPartyCount - 1;
 
     SetMonMoveSlot(&gPlayerParty[monIndex], move, slot);
@@ -518,10 +518,10 @@ static void CB2_ReturnFromChooseHalfParty(void)
     switch(var)
     {
     case 0:
-        gSpecialVar_Result = 0;
+        gSpecialVar_Result = FALSE;
         break;
     default:
-        gSpecialVar_Result = 1;
+        gSpecialVar_Result = TRUE;
         break;
     }
 
@@ -542,11 +542,11 @@ void SetBattleTowerPlayerParty(void)
     {
     case 0: // player quit battle tower?
         LoadPlayerParty();
-        gSpecialVar_Result = 0;
+        gSpecialVar_Result = FALSE;
         break;
     default: // load battle tower.
         ReducePlayerPartyToSelectedMons();
-        gSpecialVar_Result = 1;
+        gSpecialVar_Result = TRUE;
         break;
     }
 
