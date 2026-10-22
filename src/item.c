@@ -1,4 +1,5 @@
 #include "global.h"
+#include "constants/characters.h"
 #include "constants/hold_effects.h"
 #include "item.h"
 #include "constants/items.h"
@@ -41,7 +42,7 @@ s8 CountUsedBagPocketSlots(u8 pocket)
 
     for (i = 0; i < gBagPockets[pocket].capacity; i++)
     {
-        if (gBagPockets[pocket].itemSlots[i].itemId == 0)
+        if (gBagPockets[pocket].itemSlots[i].itemId == ITEM_NONE)
             return i;
     }
     return -1;
@@ -53,7 +54,7 @@ bool8 IsBagPocketNonEmpty(u8 pocket)
 
     for (i = 0; i < gBagPockets[pocket - 1].capacity; i++)
     {
-        if (gBagPockets[pocket - 1].itemSlots[i].itemId != 0)
+        if (gBagPockets[pocket - 1].itemSlots[i].itemId != ITEM_NONE)
             return TRUE;
     }
     return FALSE;
@@ -64,7 +65,7 @@ bool8 CheckBagHasItem(u16 itemId, u16 count)
     u8 i;
     u8 pocket;
 
-    if (GetItemPocket(itemId) == 0)
+    if (GetItemPocket(itemId) == POCKET_NONE)
         return FALSE;
     pocket = GetItemPocket(itemId) - 1;
     //Check for item slots that contain the item
@@ -90,13 +91,13 @@ bool8 CheckBagHasSpace(u16 itemId, u16 count)
     u8 pocket;
     u16 slotCapacity;
 
-    if (GetItemPocket(itemId) == 0)
+    if (GetItemPocket(itemId) == POCKET_NONE)
         return FALSE;
     pocket = GetItemPocket(itemId) - 1;
     if (pocket != POCKET_BERRIES - 1)
-        slotCapacity = 99;
+        slotCapacity = MAX_BAG_ITEM_CAPACITY;
     else
-        slotCapacity = 999;
+        slotCapacity = MAX_BERRY_CAPACITY;
 
     //Check space in any existing item slots that already contain this item
     for (i = 0; i < gBagPockets[pocket].capacity; i++)
@@ -118,7 +119,7 @@ bool8 CheckBagHasSpace(u16 itemId, u16 count)
     {
         for (i = 0; i < gBagPockets[pocket].capacity; i++)
         {
-            if (gBagPockets[pocket].itemSlots[i].itemId == 0)
+            if (gBagPockets[pocket].itemSlots[i].itemId == ITEM_NONE)
             {
                 if (count <= slotCapacity)
                     return TRUE;
@@ -142,15 +143,15 @@ bool8 AddBagItem(u16 itemId, u16 count)
     u16 slotCapacity;
     struct ItemSlot newItems[64];
 
-    if (GetItemPocket(itemId) == 0)
+    if (GetItemPocket(itemId) == POCKET_NONE)
         return FALSE;
     pocket = GetItemPocket(itemId) - 1;
     //Copy the bag pocket
     memcpy(newItems, gBagPockets[pocket].itemSlots, gBagPockets[pocket].capacity * sizeof(struct ItemSlot));
     if (pocket != POCKET_BERRIES - 1)
-        slotCapacity = 99;
+        slotCapacity = MAX_BAG_ITEM_CAPACITY;
     else
-        slotCapacity = 999;
+        slotCapacity = MAX_BERRY_CAPACITY;
 
     //Use any item slots that already contain this item
     for (i = 0; i < gBagPockets[pocket].capacity; i++)
@@ -178,7 +179,7 @@ bool8 AddBagItem(u16 itemId, u16 count)
     {
         for (i = 0; i < gBagPockets[pocket].capacity; i++)
         {
-            if (newItems[i].itemId == 0)
+            if (newItems[i].itemId == ITEM_NONE)
             {
                 newItems[i].itemId = itemId;
                 if (count <= slotCapacity)
@@ -206,7 +207,7 @@ bool8 RemoveBagItem(u16 itemId, u16 count)
     u8 pocket;
     u16 totalQuantity = 0;
 
-    if (GetItemPocket(itemId) == 0 || itemId == 0)
+    if (GetItemPocket(itemId) == POCKET_NONE || itemId == ITEM_NONE)
         return FALSE;
     pocket = GetItemPocket(itemId) - 1;
 
@@ -232,7 +233,7 @@ bool8 RemoveBagItem(u16 itemId, u16 count)
             gBagPockets[pocket].itemSlots[gCurSelectedItemSlotIndex].quantity = 0;
         }
         if (gBagPockets[pocket].itemSlots[gCurSelectedItemSlotIndex].quantity == 0)
-            gBagPockets[pocket].itemSlots[gCurSelectedItemSlotIndex].itemId = 0;
+            gBagPockets[pocket].itemSlots[gCurSelectedItemSlotIndex].itemId = ITEM_NONE;
         if (count == 0)
             return TRUE;
     }
@@ -252,7 +253,7 @@ bool8 RemoveBagItem(u16 itemId, u16 count)
                 gBagPockets[pocket].itemSlots[i].quantity = 0;
             }
             if (gBagPockets[pocket].itemSlots[i].quantity == 0)
-                gBagPockets[pocket].itemSlots[i].itemId = 0;
+                gBagPockets[pocket].itemSlots[i].itemId = ITEM_NONE;
             if (count == 0)
                 return TRUE;
         }
@@ -271,7 +272,7 @@ void ClearItemSlots(struct ItemSlot *itemSlots, u8 itemCount)
 
     for (i = 0; i < itemCount; i++)
     {
-        itemSlots[i].itemId = 0;
+        itemSlots[i].itemId = ITEM_NONE;
         itemSlots[i].quantity = 0;
     }
 }
@@ -282,7 +283,7 @@ static s32 FindFreePCItemSlot(void)
 
     for (i = 0; i < PC_ITEMS_COUNT; i++)
     {
-        if (gSaveBlock1.pcItems[i].itemId == 0)
+        if (gSaveBlock1.pcItems[i].itemId == ITEM_NONE)
             return i;
     }
     return -1;
@@ -295,7 +296,7 @@ u8 CountUsedPCItemSlots(void)
 
     for (i = 0; i < PC_ITEMS_COUNT; i++)
     {
-        if (gSaveBlock1.pcItems[i].itemId != 0)
+        if (gSaveBlock1.pcItems[i].itemId != ITEM_NONE)
             usedSlots++;
     }
     return usedSlots;
@@ -327,14 +328,14 @@ bool8 AddPCItem(u16 itemId, u16 count)
     {
         if (newItems[i].itemId == itemId)
         {
-            if (newItems[i].quantity + count <= 999)
+            if (newItems[i].quantity + count <= MAX_PC_ITEM_CAPACITY)
             {
                 newItems[i].quantity += count;
                 memcpy(gSaveBlock1.pcItems, newItems, sizeof(gSaveBlock1.pcItems));
                 return TRUE;
             }
-            count += newItems[i].quantity - 999;
-            newItems[i].quantity = 999;
+            count += newItems[i].quantity - MAX_PC_ITEM_CAPACITY;
+            newItems[i].quantity = MAX_PC_ITEM_CAPACITY;
             if (count == 0)
             {
                 memcpy(gSaveBlock1.pcItems, newItems, sizeof(gSaveBlock1.pcItems));
@@ -363,7 +364,7 @@ void RemovePCItem(u8 index, u16 count)
     gSaveBlock1.pcItems[index].quantity -= count;
     if (gSaveBlock1.pcItems[index].quantity == 0)
     {
-        gSaveBlock1.pcItems[index].itemId = 0;
+        gSaveBlock1.pcItems[index].itemId = ITEM_NONE;
         CompactPCItems();
     }
 }
@@ -377,7 +378,7 @@ static void CompactPCItems(void)
     {
         for (j = i + 1; j <= PC_ITEMS_COUNT - 1; j++)
         {
-            if (gSaveBlock1.pcItems[i].itemId == 0)
+            if (gSaveBlock1.pcItems[i].itemId == ITEM_NONE)
             {
                 struct ItemSlot temp = gSaveBlock1.pcItems[i];
                 gSaveBlock1.pcItems[i] = gSaveBlock1.pcItems[j];
@@ -403,7 +404,7 @@ void SwapRegisteredBike(void)
 static u16 SanitizeItemId(u16 itemId)
 {
     if (itemId >= ARRAY_COUNT(gItems))
-        return 0;
+        return ITEM_NONE;
     else
         return itemId;
 }
@@ -446,15 +447,15 @@ bool32 ItemId_CopyDescription(u8 *dest, u32 itemId, u32 textLine)
 
     for (;;)
     {
-        if (*description == 0xFF || *description == 0xFE)
+        if (*description == EOS || *description == CHAR_NEWLINE)
         {
             curTextLine--;
             if (curTextLine == 0)
             {
-                *str = 0xFF;
+                *str = EOS;
                 return TRUE;
             }
-            if (*description == 0xFF)
+            if (*description == EOS)
                 return FALSE;
             str = dest;
             description++;
