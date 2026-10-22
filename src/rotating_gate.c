@@ -4,12 +4,13 @@
 #include "event_object_movement.h"
 #include "fieldmap.h"
 #include "constants/maps.h"
+#include "constants/vars.h"
 #include "constants/songs.h"
 #include "sound.h"
 #include "sprite.h"
 
 #define ROTATING_GATE_TILE_TAG 0x1300
-#define ROTATING_GATE_PUZZLE_MAX 14
+#define ROTATING_GATE_PUZZLE_MAX ((int)MAX_GATES)
 #define GATE_ARM_MAX_LENGTH 2
 
 #define GATE_ROT(rotationDirection, arm, longArm)                                             \
@@ -224,6 +225,9 @@ static const struct RotatingGatePuzzle sRotatingGate_TrickHousePuzzleConfig[] =
     {12, 20, GATE_SHAPE_T1, GATE_ORIENTATION_90},
 };
 
+#define MAX_GATES max(ARRAY_COUNT(sRotatingGate_FortreePuzzleConfig), \
+                      ARRAY_COUNT(sRotatingGate_TrickHousePuzzleConfig))
+
 static const u8 sRotatingGateTiles_2[] = INCBIN_U8("graphics/rotating_gates/l2.4bpp");
 static const u8 sRotatingGateTiles_3[] = INCBIN_U8("graphics/rotating_gates/l3.4bpp");
 static const u8 sRotatingGateTiles_4[] = INCBIN_U8("graphics/rotating_gates/l4.4bpp");
@@ -237,13 +241,13 @@ static const struct OamData sOamData_RotatingGateLarge =
 {
     .y = 0,
     .affineMode = ST_OAM_AFFINE_NORMAL,
-    .objMode = 0,
-    .mosaic = 0,
+    .objMode = ST_OAM_OBJ_NORMAL,
+    .mosaic = FALSE,
     .bpp = ST_OAM_4BPP,
-    .shape = ST_OAM_SQUARE,
+    .shape = SPRITE_SHAPE(64x64),
     .x = 0,
     .matrixNum = 0,
-    .size = 3,
+    .size = SPRITE_SIZE(64x64),
     .tileNum = 0,
     .priority = 2,
     .paletteNum = 5,
@@ -254,13 +258,13 @@ static const struct OamData sOamData_RotatingGateRegular =
 {
     .y = 0,
     .affineMode = ST_OAM_AFFINE_NORMAL,
-    .objMode = 0,
-    .mosaic = 0,
+    .objMode = ST_OAM_OBJ_NORMAL,
+    .mosaic = FALSE,
     .bpp = ST_OAM_4BPP,
-    .shape = ST_OAM_SQUARE,
+    .shape = SPRITE_SHAPE(32x32),
     .x = 0,
     .matrixNum = 0,
-    .size = 2,
+    .size = SPRITE_SIZE(32x32),
     .tileNum = 0,
     .priority = 2,
     .paletteNum = 5,
@@ -269,14 +273,14 @@ static const struct OamData sOamData_RotatingGateRegular =
 
 static const struct SpriteSheet sRotatingGatesGraphicsTable[] =
 {
-    {sRotatingGateTiles_1, 0x200, ROTATING_GATE_TILE_TAG + GATE_SHAPE_L1},
-    {sRotatingGateTiles_2, 0x800, ROTATING_GATE_TILE_TAG + GATE_SHAPE_L2},
-    {sRotatingGateTiles_3, 0x800, ROTATING_GATE_TILE_TAG + GATE_SHAPE_L3},
-    {sRotatingGateTiles_4, 0x800, ROTATING_GATE_TILE_TAG + GATE_SHAPE_L4},
-    {sRotatingGateTiles_5, 0x200, ROTATING_GATE_TILE_TAG + GATE_SHAPE_T1},
-    {sRotatingGateTiles_6, 0x800, ROTATING_GATE_TILE_TAG + GATE_SHAPE_T2},
-    {sRotatingGateTiles_7, 0x800, ROTATING_GATE_TILE_TAG + GATE_SHAPE_T3},
-    {sRotatingGateTiles_8, 0x800, ROTATING_GATE_TILE_TAG + GATE_SHAPE_T4},
+    {sRotatingGateTiles_1, sizeof(sRotatingGateTiles_1), ROTATING_GATE_TILE_TAG + GATE_SHAPE_L1},
+    {sRotatingGateTiles_2, sizeof(sRotatingGateTiles_2), ROTATING_GATE_TILE_TAG + GATE_SHAPE_L2},
+    {sRotatingGateTiles_3, sizeof(sRotatingGateTiles_3), ROTATING_GATE_TILE_TAG + GATE_SHAPE_L3},
+    {sRotatingGateTiles_4, sizeof(sRotatingGateTiles_4), ROTATING_GATE_TILE_TAG + GATE_SHAPE_L4},
+    {sRotatingGateTiles_5, sizeof(sRotatingGateTiles_5), ROTATING_GATE_TILE_TAG + GATE_SHAPE_T1},
+    {sRotatingGateTiles_6, sizeof(sRotatingGateTiles_6), ROTATING_GATE_TILE_TAG + GATE_SHAPE_T2},
+    {sRotatingGateTiles_7, sizeof(sRotatingGateTiles_7), ROTATING_GATE_TILE_TAG + GATE_SHAPE_T3},
+    {sRotatingGateTiles_8, sizeof(sRotatingGateTiles_8), ROTATING_GATE_TILE_TAG + GATE_SHAPE_T4},
     {NULL},
 };
 
@@ -303,136 +307,136 @@ static const union AnimCmd *const sSpriteAnimTable_RotatingGateRegular[] =
 
 static const union AffineAnimCmd sSpriteAffineAnim_Rotated0[] =
 {
-    AFFINEANIMCMD_FRAME(0x100, 0x100, 0, 0),
+    AFFINEANIMCMD_FRAME(Q_8_8(1.0), Q_8_8(1.0), 0, 0),
     AFFINEANIMCMD_JUMP(0),
 };
 
 static const union AffineAnimCmd sSpriteAffineAnim_Rotated90[] =
 {
-    AFFINEANIMCMD_FRAME(0x100, 0x100, -64, 0),
+    AFFINEANIMCMD_FRAME(Q_8_8(1.0), Q_8_8(1.0), -64, 0),
     AFFINEANIMCMD_JUMP(0),
 };
 
 static const union AffineAnimCmd sSpriteAffineAnim_Rotated180[] =
 {
-    AFFINEANIMCMD_FRAME(0x100, 0x100, -128, 0),
+    AFFINEANIMCMD_FRAME(Q_8_8(1.0), Q_8_8(1.0), -128, 0),
     AFFINEANIMCMD_JUMP(0),
 };
 
 static const union AffineAnimCmd sSpriteAffineAnim_Rotated270[] =
 {
-    AFFINEANIMCMD_FRAME(0x100, 0x100, 64, 0),
+    AFFINEANIMCMD_FRAME(Q_8_8(1.0), Q_8_8(1.0), 64, 0),
     AFFINEANIMCMD_JUMP(0),
 };
 
 static const union AffineAnimCmd sSpriteAffineAnim_RotatingClockwise0to90[] =
 {
-    AFFINEANIMCMD_FRAME(0x100, 0x100, 0, 0),
+    AFFINEANIMCMD_FRAME(Q_8_8(1.0), Q_8_8(1.0), 0, 0),
     AFFINEANIMCMD_FRAME(0x0, 0x0, -4, 16),
     AFFINEANIMCMD_END,
 };
 
 static const union AffineAnimCmd sSpriteAffineAnim_RotatingClockwise90to180[] =
 {
-    AFFINEANIMCMD_FRAME(0x100, 0x100, -64, 0),
+    AFFINEANIMCMD_FRAME(Q_8_8(1.0), Q_8_8(1.0), -64, 0),
     AFFINEANIMCMD_FRAME(0x0, 0x0, -4, 16),
     AFFINEANIMCMD_END,
 };
 
 static const union AffineAnimCmd sSpriteAffineAnim_RotatingClockwise180to270[] =
 {
-    AFFINEANIMCMD_FRAME(0x100, 0x100, -128, 0),
+    AFFINEANIMCMD_FRAME(Q_8_8(1.0), Q_8_8(1.0), -128, 0),
     AFFINEANIMCMD_FRAME(0x0, 0x0, -4, 16),
     AFFINEANIMCMD_END,
 };
 
 static const union AffineAnimCmd sSpriteAffineAnim_RotatingClockwise270to360[] =
 {
-    AFFINEANIMCMD_FRAME(0x100, 0x100, 64, 0),
+    AFFINEANIMCMD_FRAME(Q_8_8(1.0), Q_8_8(1.0), 64, 0),
     AFFINEANIMCMD_FRAME(0x0, 0x0, -4, 16),
     AFFINEANIMCMD_END,
 };
 
 static const union AffineAnimCmd sSpriteAffineAnim_RotatingAnticlockwise360to270[] =
 {
-    AFFINEANIMCMD_FRAME(0x100, 0x100, 0, 0),
+    AFFINEANIMCMD_FRAME(Q_8_8(1.0), Q_8_8(1.0), 0, 0),
     AFFINEANIMCMD_FRAME(0x0, 0x0, 4, 16),
     AFFINEANIMCMD_END,
 };
 
 static const union AffineAnimCmd sSpriteAffineAnim_RotatingAnticlockwise270to180[] =
 {
-    AFFINEANIMCMD_FRAME(0x100, 0x100, 64, 0),
+    AFFINEANIMCMD_FRAME(Q_8_8(1.0), Q_8_8(1.0), 64, 0),
     AFFINEANIMCMD_FRAME(0x0, 0x0, 4, 16),
     AFFINEANIMCMD_END,
 };
 
 static const union AffineAnimCmd sSpriteAffineAnim_RotatingAnticlockwise180to90[] =
 {
-    AFFINEANIMCMD_FRAME(0x100, 0x100, -128, 0),
+    AFFINEANIMCMD_FRAME(Q_8_8(1.0), Q_8_8(1.0), -128, 0),
     AFFINEANIMCMD_FRAME(0x0, 0x0, 4, 16),
     AFFINEANIMCMD_END,
 };
 
 static const union AffineAnimCmd sSpriteAffineAnim_RotatingAnticlockwise90to0[] =
 {
-    AFFINEANIMCMD_FRAME(0x100, 0x100, -64, 0),
+    AFFINEANIMCMD_FRAME(Q_8_8(1.0), Q_8_8(1.0), -64, 0),
     AFFINEANIMCMD_FRAME(0x0, 0x0, 4, 16),
     AFFINEANIMCMD_END,
 };
 
 static const union AffineAnimCmd sSpriteAffineAnim_RotatingClockwise0to90Faster[] =
 {
-    AFFINEANIMCMD_FRAME(0x100, 0x100, 0, 0),
+    AFFINEANIMCMD_FRAME(Q_8_8(1.0), Q_8_8(1.0), 0, 0),
     AFFINEANIMCMD_FRAME(0x0, 0x0, -8, 8),
     AFFINEANIMCMD_END,
 };
 
 static const union AffineAnimCmd sSpriteAffineAnim_RotatingClockwise90to180Faster[] =
 {
-    AFFINEANIMCMD_FRAME(0x100, 0x100, -64, 0),
+    AFFINEANIMCMD_FRAME(Q_8_8(1.0), Q_8_8(1.0), -64, 0),
     AFFINEANIMCMD_FRAME(0x0, 0x0, -8, 8),
     AFFINEANIMCMD_END,
 };
 
 static const union AffineAnimCmd sSpriteAffineAnim_RotatingClockwise180to270Faster[] =
 {
-    AFFINEANIMCMD_FRAME(0x100, 0x100, -128, 0),
+    AFFINEANIMCMD_FRAME(Q_8_8(1.0), Q_8_8(1.0), -128, 0),
     AFFINEANIMCMD_FRAME(0x0, 0x0, -8, 8),
     AFFINEANIMCMD_END,
 };
 
 static const union AffineAnimCmd sSpriteAffineAnim_RotatingClockwise270to360Faster[] =
 {
-    AFFINEANIMCMD_FRAME(0x100, 0x100, 64, 0),
+    AFFINEANIMCMD_FRAME(Q_8_8(1.0), Q_8_8(1.0), 64, 0),
     AFFINEANIMCMD_FRAME(0x0, 0x0, -8, 8),
     AFFINEANIMCMD_END,
 };
 
 static const union AffineAnimCmd sSpriteAffineAnim_RotatingAnticlockwise360to270Faster[] =
 {
-    AFFINEANIMCMD_FRAME(0x100, 0x100, 0, 0),
+    AFFINEANIMCMD_FRAME(Q_8_8(1.0), Q_8_8(1.0), 0, 0),
     AFFINEANIMCMD_FRAME(0x0, 0x0, 8, 8),
     AFFINEANIMCMD_END,
 };
 
 static const union AffineAnimCmd sSpriteAffineAnim_RotatingAnticlockwise270to180Faster[] =
 {
-    AFFINEANIMCMD_FRAME(0x100, 0x100, 64, 0),
+    AFFINEANIMCMD_FRAME(Q_8_8(1.0), Q_8_8(1.0), 64, 0),
     AFFINEANIMCMD_FRAME(0x0, 0x0, 8, 8),
     AFFINEANIMCMD_END,
 };
 
 static const union AffineAnimCmd sSpriteAffineAnim_RotatingAnticlockwise180to90Faster[] =
 {
-    AFFINEANIMCMD_FRAME(0x100, 0x100, -128, 0),
+    AFFINEANIMCMD_FRAME(Q_8_8(1.0), Q_8_8(1.0), -128, 0),
     AFFINEANIMCMD_FRAME(0x0, 0x0, 8, 8),
     AFFINEANIMCMD_END,
 };
 
 static const union AffineAnimCmd sSpriteAffineAnim_RotatingAnticlockwise90to0Faster[] =
 {
-    AFFINEANIMCMD_FRAME(0x100, 0x100, -64, 0),
+    AFFINEANIMCMD_FRAME(Q_8_8(1.0), Q_8_8(1.0), -64, 0),
     AFFINEANIMCMD_FRAME(0x0, 0x0, 8, 8),
     AFFINEANIMCMD_END,
 };
@@ -464,7 +468,7 @@ static const union AffineAnimCmd *const sSpriteAffineAnimTable_RotatingGate[] =
 static const struct SpriteTemplate sSpriteTemplate_RotatingGateLarge =
 {
     .tileTag = ROTATING_GATE_TILE_TAG,
-    .paletteTag = 0xFFFF,
+    .paletteTag = TAG_NONE,
     .oam = &sOamData_RotatingGateLarge,
     .anims = sSpriteAnimTable_RotatingGateLarge,
     .images = NULL,
@@ -475,7 +479,7 @@ static const struct SpriteTemplate sSpriteTemplate_RotatingGateLarge =
 static const struct SpriteTemplate sSpriteTemplate_RotatingGateRegular =
 {
     .tileTag = ROTATING_GATE_TILE_TAG,
-    .paletteTag = 0xFFFF,
+    .paletteTag = TAG_NONE,
     .oam = &sOamData_RotatingGateRegular,
     .anims = sSpriteAnimTable_RotatingGateRegular,
     .images = NULL,
@@ -533,7 +537,7 @@ static const struct Coords8 sRotatingGate_ArmPositionsAntiClockwiseRotation[] = 
 
 // Describes where the gates "arms" are in the order north, east, south, west.
 // These are adjusted using the current orientation to perform collision checking
-static const u8 sRotatingGate_ArmLayout[][4 * 2] =
+static const u8 sRotatingGate_ArmLayout[][4 * GATE_ARM_MAX_LENGTH] =
 {
     // L-shape gates
     {
@@ -642,7 +646,7 @@ static void RotatingGate_ResetAllGateOrientations(void)
     s32 i;
     u8 *ptr;
 
-    ptr = (u8 *)GetVarPointer(0x4000);
+    ptr = (u8 *)GetVarPointer(VAR_TEMP_0);
 
     for (i = 0; i < sRotatingGate_PuzzleCount; i++)
     {
@@ -652,12 +656,12 @@ static void RotatingGate_ResetAllGateOrientations(void)
 
 static s32 RotatingGate_GetGateOrientation(u8 gateId)
 {
-    return ((u8 *)GetVarPointer(0x4000))[gateId];
+    return ((u8 *)GetVarPointer(VAR_TEMP_0))[gateId];
 }
 
 static void RotatingGate_SetGateOrientation(u8 gateId, u8 orientation)
 {
-    ((u8 *)GetVarPointer(0x4000))[gateId] = orientation;
+    ((u8 *)GetVarPointer(VAR_TEMP_0))[gateId] = orientation;
 }
 
 static void RotatingGate_RotateInDirection(u8 gateId, u32 rotationDirection)
@@ -693,12 +697,12 @@ static void RotatingGate_LoadPuzzleConfig(void)
     case PUZZLE_FORTREE_CITY_GYM:
         sRotatingGate_PuzzleConfig = sRotatingGate_FortreePuzzleConfig;
         sRotatingGate_PuzzleCount =
-            sizeof(sRotatingGate_FortreePuzzleConfig) / sizeof(struct RotatingGatePuzzle);
+            ARRAY_COUNT(sRotatingGate_FortreePuzzleConfig);
         break;
     case PUZZLE_ROUTE110_TRICK_HOUSE_PUZZLE6:
         sRotatingGate_PuzzleConfig = sRotatingGate_TrickHousePuzzleConfig;
         sRotatingGate_PuzzleCount =
-            sizeof(sRotatingGate_TrickHousePuzzleConfig) / sizeof(struct RotatingGatePuzzle);
+            ARRAY_COUNT(sRotatingGate_TrickHousePuzzleConfig);
         break;
     case PUZZLE_NONE:
     default:
@@ -718,16 +722,16 @@ static void RotatingGate_CreateGatesWithinViewport(s16 deltaX, s16 deltaY)
     // Calculate the bounding box of the camera
     // Same as RotatingGate_DestroyGatesOutsideViewport
     s16 x = gSaveBlock1.pos.x - 2;
-    s16 x2 = gSaveBlock1.pos.x + 0x11;
+    s16 x2 = gSaveBlock1.pos.x + MAP_OFFSET_W + 2;
     s16 y = gSaveBlock1.pos.y - 2;
-    s16 y2 = gSaveBlock1.pos.y + 0xe;
+    s16 y2 = gSaveBlock1.pos.y + MAP_OFFSET_H;
 
     s16 x3, y3;
 
     for (i = 0; i < sRotatingGate_PuzzleCount; i++)
     {
-        x3 = sRotatingGate_PuzzleConfig[i].x + 7;
-        y3 = sRotatingGate_PuzzleConfig[i].y + 7;
+        x3 = sRotatingGate_PuzzleConfig[i].x + MAP_OFFSET;
+        y3 = sRotatingGate_PuzzleConfig[i].y + MAP_OFFSET;
 
         if (y <= y3 && y2 >= y3 && x <= x3 && x2 >= x3 &&
             sRotatingGate_GateSpriteIds[i] == MAX_SPRITES)
@@ -758,12 +762,12 @@ static u8 RotatingGate_CreateGate(u8 gateId, s16 deltaX, s16 deltaY)
     if (spriteId == MAX_SPRITES)
         return MAX_SPRITES;
 
-    x = gate->x + 7;
-    y = gate->y + 7;
+    x = gate->x + MAP_OFFSET;
+    y = gate->y + MAP_OFFSET;
 
     sprite = &gSprites[spriteId];
     sprite->data[0] = gateId;
-    sprite->coordOffsetEnabled = 1;
+    sprite->coordOffsetEnabled = TRUE;
 
     GetMapCoordsFromSpritePos(x + deltaX, y + deltaY, &sprite->x, &sprite->y);
     RotatingGate_HideGatesOutsideViewport(sprite);
@@ -785,20 +789,20 @@ static void SpriteCallback_RotatingGate(struct Sprite *sprite)
 
     if (rotationDirection == ROTATE_ANTICLOCKWISE)
     {
-        affineAnimation = orientation + 4;
+        affineAnimation = orientation + GATE_ORIENTATION_MAX;
 
-        if (GetPlayerSpeed() != 1)
-            affineAnimation += 8;
+        if (GetPlayerSpeed() != PLAYER_SPEED_NORMAL)
+            affineAnimation += 2 * GATE_ORIENTATION_MAX;
 
         PlaySE(SE_ROTATING_GATE);
         StartSpriteAffineAnim(sprite, affineAnimation);
     }
     else if (rotationDirection == ROTATE_CLOCKWISE)
     {
-        affineAnimation = orientation + 8;
+        affineAnimation = orientation + 2 * GATE_ORIENTATION_MAX;
 
-        if (GetPlayerSpeed() != 1)
-            affineAnimation += 8;
+        if (GetPlayerSpeed() != PLAYER_SPEED_NORMAL)
+            affineAnimation += 2 * GATE_ORIENTATION_MAX;
 
         PlaySE(SE_ROTATING_GATE);
         StartSpriteAffineAnim(sprite, affineAnimation);
@@ -850,14 +854,14 @@ static void RotatingGate_DestroyGatesOutsideViewport(void)
 
     // Same as RotatingGate_CreateGatesWithinViewport
     x = gSaveBlock1.pos.x - 2;
-    x2 = gSaveBlock1.pos.x + 0x11;
+    x2 = gSaveBlock1.pos.x + MAP_OFFSET_W + 2;
     y = gSaveBlock1.pos.y - 2;
-    y2 = gSaveBlock1.pos.y + 0xe;
+    y2 = gSaveBlock1.pos.y + MAP_OFFSET_H;
 
     for (i = 0; i < sRotatingGate_PuzzleCount; i++)
     {
-        xGate = sRotatingGate_PuzzleConfig[i].x + 7;
-        yGate = sRotatingGate_PuzzleConfig[i].y + 7;
+        xGate = sRotatingGate_PuzzleConfig[i].x + MAP_OFFSET;
+        yGate = sRotatingGate_PuzzleConfig[i].y + MAP_OFFSET;
 
         if (sRotatingGate_GateSpriteIds[i] == MAX_SPRITES)
             continue;
@@ -887,13 +891,13 @@ static s32 RotatingGate_CanRotate(u8 gateId, s32 rotationDirection)
     else if (rotationDirection == ROTATE_CLOCKWISE)
         armPos = sRotatingGate_ArmPositionsClockwiseRotation;
     else
-        return 0;
+        return FALSE;
 
     orientation = RotatingGate_GetGateOrientation(gateId);
 
     shape = sRotatingGate_PuzzleConfig[gateId].shape;
-    x = sRotatingGate_PuzzleConfig[gateId].x + 7;
-    y = sRotatingGate_PuzzleConfig[gateId].y + 7;
+    x = sRotatingGate_PuzzleConfig[gateId].x + MAP_OFFSET;
+    y = sRotatingGate_PuzzleConfig[gateId].y + MAP_OFFSET;
 
     // Loop through the gate's "arms" clockwise (north, south, east, west)
     for (i = GATE_ARM_NORTH; i <= GATE_ARM_WEST; i++)
@@ -902,17 +906,17 @@ static s32 RotatingGate_CanRotate(u8 gateId, s32 rotationDirection)
         for (j = 0; j < GATE_ARM_MAX_LENGTH; j++)
         {
             armOrientation = orientation + i;
-            armIndex = 2 * (armOrientation % 4) + j;
+            armIndex = GATE_ARM_MAX_LENGTH * (armOrientation % GATE_ORIENTATION_MAX) + j;
 
-            if (sRotatingGate_ArmLayout[shape][i * 2 + j])
+            if (sRotatingGate_ArmLayout[shape][i * GATE_ARM_MAX_LENGTH + j])
             {
                 if (MapGridGetCollisionAt(x + armPos[armIndex].deltaX, y + armPos[armIndex].deltaY) == 1)
-                    return 0;
+                    return FALSE;
             }
         }
     }
 
-    return 1;
+    return TRUE;
 }
 
 static s32 RotatingGate_HasArm(u8 gateId, u8 armInfo)
@@ -925,9 +929,9 @@ static s32 RotatingGate_HasArm(u8 gateId, u8 armInfo)
     arm = armInfo >> 1;
     isLongArm = armInfo & 1;
 
-    armOrientation = (arm - RotatingGate_GetGateOrientation(gateId) + 4) % 4;
+    armOrientation = (arm - RotatingGate_GetGateOrientation(gateId) + GATE_ORIENTATION_MAX) % GATE_ORIENTATION_MAX;
     shape = sRotatingGate_PuzzleConfig[gateId].shape;
-    return sRotatingGate_ArmLayout[shape][armOrientation * 2 + isLongArm];
+    return sRotatingGate_ArmLayout[shape][armOrientation * GATE_ARM_MAX_LENGTH + isLongArm];
 }
 
 static void RotatingGate_TriggerRotationAnimation(u8 gateId, s32 rotationDirection)
@@ -996,8 +1000,8 @@ bool8 CheckForRotatingGatePuzzleCollision(u8 direction, s16 x, s16 y)
         return FALSE;
     for (i = 0; i < sRotatingGate_PuzzleCount; i++)
     {
-        s16 gateX = sRotatingGate_PuzzleConfig[i].x + 7;
-        s16 gateY = sRotatingGate_PuzzleConfig[i].y + 7;
+        s16 gateX = sRotatingGate_PuzzleConfig[i].x + MAP_OFFSET;
+        s16 gateY = sRotatingGate_PuzzleConfig[i].y + MAP_OFFSET;
 
         if (gateX - 2 <= x && x <= gateX + 1 && gateY - 2 <= y && y <= gateY + 1)
         {
