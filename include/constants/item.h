@@ -2,6 +2,8 @@
 #define GUARD_ITEM_CONSTANTS_H
 
 // These constants are used in gItems
+#define POCKET_NONE        0
+
 enum
 {
     POCKET_ITEMS = 1,
