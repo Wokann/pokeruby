@@ -372,6 +372,8 @@
 #define ITEMS_COUNT 349
 #define ITEM_FIELD_ARROW ITEMS_COUNT
 
+#define FIRST_MAIL_INDEX ITEM_ORANGE_MAIL
+
 #define MAIL_NONE 0xFF
 
 #define NUM_TECHNICAL_MACHINES 50
@@ -389,12 +391,19 @@
 #define LAST_BERRY_INDEX              ITEM_ENIGMA_BERRY
 
 #define ITEM_TO_BERRY(itemId)(((itemId - FIRST_BERRY_INDEX) + 1))
+#define ITEM_TO_MAIL(itemId) ((itemId) - FIRST_MAIL_INDEX)
 
 // Secondary IDs for rods
 enum {
     OLD_ROD,
     GOOD_ROD,
     SUPER_ROD,
+};
+
+// Secondary IDs for bikes
+enum {
+    MACH_BIKE,
+    ACRO_BIKE,
 };
 
 // Item type IDs (used to determine the exit callback)
