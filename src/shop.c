@@ -1,6 +1,8 @@
 #include "global.h"
 #include "list_menu.h"
 #include "constants/rgb.h"
+#include "constants/characters.h"
+#include "constants/event_object_movement.h"
 #include "dma3.h"
 #include "shop.h"
 #include "decompress.h"
@@ -33,9 +35,12 @@
 #include "ewram.h"
 extern bool8 SellMenu_QuantityRoller(u8, u8);
 
+#define MAX_ITEMS_SHOWN 8
+#define SHOP_MENU_PALETTE_ID 12
+
 extern const u8 gShopMenu_Gfx[];
 extern const u16 gShopMenu_Tilemap[];
-extern const u16 gShopMenu_Pal[16];
+extern const u16 gShopMenu_Pal[PLTT_SIZE_4BPP / sizeof(u16)];
 
 enum
 {
@@ -101,8 +106,8 @@ static struct MartInfo sMartInfo;
 
 // ewram
 EWRAM_DATA u32 gMartTotalCost = 0;
-EWRAM_DATA s16 gMartViewportObjects[16][4] = {0};
-EWRAM_DATA struct ItemSlot gMartPurchaseHistory[3] = {0};
+EWRAM_DATA s16 gMartViewportObjects[OBJECT_EVENTS_COUNT][4] = {0};
+EWRAM_DATA struct ItemSlot gMartPurchaseHistory[SMARTSHOPPER_NUM_ITEMS] = {0};
 static EWRAM_DATA u8 sPurchaseHistoryId = 0;
 
 EWRAM_DATA u8 gEscalatorAnim_TaskId = 0; // This really should be in fldeff_escalator, but being in a new file aligns the ewram, which doesnt match the ROM.
@@ -118,7 +123,22 @@ static const struct MenuAction2 sShopMenuActions_BuySellQuit[] =
 static const u8 gMartBuySellOptionList[] = {SHOP_BUY, SHOP_SELL, SHOP_EXIT};
 static const u8 gMartBuyNoSellOptionList[] = {SHOP_BUY, SHOP_EXIT};
 
-static const u16 gUnusedMartArray[] = {0x2, 0x3, 0x4, 0xD, 0x121, 0xE, 0xE, 0xE, 0xE, 0xE, 0xE, 0x0, 0x0};
+static const u16 gUnusedMartArray[] =
+{
+    ITEM_ULTRA_BALL,
+    ITEM_GREAT_BALL,
+    ITEM_POKE_BALL,
+    ITEM_POTION,
+    ITEM_TM_FOCUS_PUNCH,
+    ITEM_ANTIDOTE,
+    ITEM_ANTIDOTE,
+    ITEM_ANTIDOTE,
+    ITEM_ANTIDOTE,
+    ITEM_ANTIDOTE,
+    ITEM_ANTIDOTE,
+    ITEM_NONE,
+    ITEM_NONE
+};
 
 static const struct YesNoFuncTable sShopPurchaseYesNoFuncs[] =
 {
@@ -134,15 +154,15 @@ static u8 CreateShopMenu(u8 martType)
 
     if (martType == MART_TYPE_NORMAL)
     {
-        sMartInfo.numChoices = 2;
+        sMartInfo.numChoices = (s32)ARRAY_COUNT(gMartBuySellOptionList) - 1;
         Menu_DrawStdWindowFrame(0, 0, 10, 7);
-        Menu_PrintItemsReordered(1, 1, 3, sShopMenuActions_BuySellQuit, gMartBuySellOptionList);
+        Menu_PrintItemsReordered(1, 1, ARRAY_COUNT(gMartBuySellOptionList), sShopMenuActions_BuySellQuit, gMartBuySellOptionList);
     }
     else
     {
-        sMartInfo.numChoices = 1;
+        sMartInfo.numChoices = (s32)ARRAY_COUNT(gMartBuyNoSellOptionList) - 1;
         Menu_DrawStdWindowFrame(0, 0, 10, 5);
-        Menu_PrintItemsReordered(1, 1, 2, sShopMenuActions_BuySellQuit, gMartBuyNoSellOptionList);
+        Menu_PrintItemsReordered(1, 1, ARRAY_COUNT(gMartBuyNoSellOptionList), sShopMenuActions_BuySellQuit, gMartBuyNoSellOptionList);
     }
     InitMenu(0, 1, 1, sMartInfo.numChoices + 1, 0, 9); // add 1 for cancel
 
@@ -203,20 +223,23 @@ static void Task_ShopMenu(u8 taskId)
     }
 }
 
+#define tCallbackHi data[8]
+#define tCallbackLo data[9]
+
 static void Task_HandleShopMenuBuy(u8 taskId)
 {
-    gTasks[taskId].data[8] = (u32)CB2_InitBuyMenu >> 16;
-    gTasks[taskId].data[9] = (u32)CB2_InitBuyMenu;
+    gTasks[taskId].tCallbackHi = (u32)CB2_InitBuyMenu >> 16;
+    gTasks[taskId].tCallbackLo = (u32)CB2_InitBuyMenu;
     gTasks[taskId].func = Task_GoToBuyOrSellMenu;
-    FadeScreen(1, 0);
+    FadeScreen(FADE_TO_BLACK, 0);
 }
 
 static void Task_HandleShopMenuSell(u8 taskId)
 {
-    gTasks[taskId].data[8] = (u32)CB2_GoToSellMenu >> 16;
-    gTasks[taskId].data[9] = (u32)CB2_GoToSellMenu;
+    gTasks[taskId].tCallbackHi = (u32)CB2_GoToSellMenu >> 16;
+    gTasks[taskId].tCallbackLo = (u32)CB2_GoToSellMenu;
     gTasks[taskId].func = Task_GoToBuyOrSellMenu;
-    FadeScreen(1, 0);
+    FadeScreen(FADE_TO_BLACK, 0);
 }
 
 static void Task_HandleShopMenuQuit(u8 taskId)
@@ -235,10 +258,13 @@ static void Task_GoToBuyOrSellMenu(u8 taskId)
 {
     if (!gPaletteFade.active)
     {
-        SetMainCallback2((void *)((u16)gTasks[taskId].data[8] << 16 | (u16)gTasks[taskId].data[9]));
+        SetMainCallback2((void *)((u16)gTasks[taskId].tCallbackHi << 16 | (u16)gTasks[taskId].tCallbackLo));
         DestroyTask(taskId);
     }
 }
+
+#undef tCallbackHi
+#undef tCallbackLo
 
 static void ShowShopMenuAfterExitingBuyOrSellMenu(u8 taskId)
 {
@@ -248,7 +274,7 @@ static void ShowShopMenuAfterExitingBuyOrSellMenu(u8 taskId)
 
 static void Task_ReturnToShopMenu(u8 taskId)
 {
-    if (IsWeatherNotFadingIn() == 1)
+    if (IsWeatherNotFadingIn() == TRUE)
     {
         if (sMartInfo.martType == MART_TYPE_DECOR2)
             DisplayItemMessageOnField(taskId, gText_CanIHelpWithAnythingElse, ShowShopMenuAfterExitingBuyOrSellMenu, 0);
@@ -287,9 +313,9 @@ static void VBlankCB_BuyMenu(void)
     LoadOam();
     ProcessSpriteCopyRequests();
     TransferPlttBuffer();
-    DmaCopy16Defvars(3, gBGTilemapBuffers[1], (void *)(VRAM + 0xE800), 0x800);
-    DmaCopy16Defvars(3, gBGTilemapBuffers[2], (void *)(VRAM + 0xE000), 0x800);
-    DmaCopy16Defvars(3, gBGTilemapBuffers[3], (void *)(VRAM + 0xF000), 0x800);
+    DmaCopy16Defvars(3, gBGTilemapBuffers[1], BG_SCREEN_ADDR(29), BG_SCREEN_SIZE);
+    DmaCopy16Defvars(3, gBGTilemapBuffers[2], BG_SCREEN_ADDR(28), BG_SCREEN_SIZE);
+    DmaCopy16Defvars(3, gBGTilemapBuffers[3], BG_SCREEN_ADDR(30), BG_SCREEN_SIZE);
 }
 
 static void CB2_InitBuyMenu(void)
@@ -302,12 +328,12 @@ static void CB2_InitBuyMenu(void)
     REG_BG2VOFS = 0;
     REG_BG3HOFS = 0;
     REG_BG3VOFS = 0;
-    gPaletteFade.bufferTransferDisabled = 1;
+    gPaletteFade.bufferTransferDisabled = TRUE;
 
     Dma3FillLarge32_(0, (void*)OAM, OAM_SIZE);
-    LZDecompressVram(gShopMenu_Gfx, (void*)(VRAM + 0x7C00));
+    LZDecompressVram(gShopMenu_Gfx, (void*)(VRAM + TILE_OFFSET_4BPP(0x3E0)));
     LZDecompressWram(gShopMenu_Tilemap, ewram18000);
-    LoadCompressedPalette(gShopMenu_Pal, 0xC0, sizeof(gShopMenu_Pal));
+    LoadCompressedPalette(gShopMenu_Pal, BG_PLTT_ID(SHOP_MENU_PALETTE_ID), sizeof(gShopMenu_Pal));
     FreeAllSpritePalettes();
     ResetPaletteFade();
     ResetSpriteData();
@@ -319,13 +345,13 @@ static void CB2_InitBuyMenu(void)
     sMartInfo.scrollOffset = 0;
     Menu_EraseWindowRect(0, 0, 0x20, 0x20);
     DrawMoneyBox(gSaveBlock1.money, 0, 0);
-    Shop_InitMenus(0, 7);
+    Shop_InitMenus(0, MAX_ITEMS_SHOWN - 1);
     Shop_PrintItemDesc();
     BuyMenuAddScrollIndicatorArrows();
     CreateTask(Task_BuyMenu, 0x8);
     sub_80B3240();
-    BeginNormalPaletteFade(0xFFFFFFFF, 0, 16, 0, RGB(0, 0, 0));
-    gPaletteFade.bufferTransferDisabled = 0;
+    BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
+    gPaletteFade.bufferTransferDisabled = FALSE;
     SetVBlankCallback(VBlankCB_BuyMenu);
     SetMainCallback2(CB2_BuyMenu);
 }
@@ -334,15 +360,15 @@ static void sub_80B3240(void)
 {
     u16 colors[2] = {RGB(14, 15, 16), RGB_WHITE};
 
-    LoadPalette(&colors[1], 0xD1, sizeof colors[1]);
-    LoadPalette(&colors[0], 0xD8, sizeof colors[0]);
+    LoadPalette(&colors[1], BG_PLTT_ID(13) + 1, sizeof colors[1]);
+    LoadPalette(&colors[0], BG_PLTT_ID(13) + 8, sizeof colors[0]);
 }
 
 static void BuyMenuAddScrollIndicatorArrows(void)
 {
     ClearVerticalScrollIndicatorPalettes();
 
-    if (sMartInfo.itemCount >= 8)
+    if (sMartInfo.itemCount >= MAX_ITEMS_SHOWN)
     {
         CreateVerticalScrollIndicators(SCROLL_ARROW_UP, 172, 12);
         CreateVerticalScrollIndicators(SCROLL_ARROW_DOWN, 172, 148);
@@ -357,7 +383,7 @@ static void Shop_TryDrawVerticalScrollIndicators(void)
     else
         SetVerticalScrollIndicators(SCROLL_ARROW_UP, VISIBLE);
 
-    if (sMartInfo.scrollOffset + 7 >= sMartInfo.itemCount)
+    if (sMartInfo.scrollOffset + (MAX_ITEMS_SHOWN - 1) >= sMartInfo.itemCount)
         SetVerticalScrollIndicators(SCROLL_ARROW_DOWN, INVISIBLE);
     else
         SetVerticalScrollIndicators(SCROLL_ARROW_DOWN, VISIBLE);
@@ -366,8 +392,8 @@ static void Shop_TryDrawVerticalScrollIndicators(void)
 // what is the point of this function? the tiles always get overwritten by BuyMenuDrawTextboxBG.
 static void BuyMenuDrawTextboxBG_Old(u16 *array, s16 offset1, s16 offset2)
 {
-    array[offset1 + offset2] = 0xC3E1;
-    array[offset1 + offset2 + 1] = 0xC3E1;
+    array[offset1 + offset2] = ((SHOP_MENU_PALETTE_ID << 12) | 0x3E1);
+    array[offset1 + offset2 + 1] = ((SHOP_MENU_PALETTE_ID << 12) | 0x3E1);
 }
 
 static void BuyMenuDrawMapMetatileLayer(u16 *dest, s16 offset1, s16 offset2, const u16 *src)
@@ -386,15 +412,15 @@ static void BuyMenuDrawMapMetatile(s16 x, s16 y, const u16 *src, u8 metatileLaye
 
     switch (metatileLayerType)
     {
-    case 0:
+    case METATILE_LAYER_TYPE_NORMAL:
         BuyMenuDrawMapMetatileLayer(gBGTilemapBuffers[2], x, y, src);
         BuyMenuDrawMapMetatileLayer(gBGTilemapBuffers[1], x, y, src + 4);
         break;
-    case 1:
+    case METATILE_LAYER_TYPE_COVERED:
         BuyMenuDrawMapMetatileLayer(gBGTilemapBuffers[3], x, y, src);
         BuyMenuDrawMapMetatileLayer(gBGTilemapBuffers[2], x, y, src + 4);
         break;
-    case 2:
+    case METATILE_LAYER_TYPE_SPLIT:
         BuyMenuDrawMapMetatileLayer(gBGTilemapBuffers[3], x, y, src);
         BuyMenuDrawMapMetatileLayer(gBGTilemapBuffers[1], x, y, src + 4);
         break;
@@ -430,17 +456,17 @@ static void BuyMenuDrawMapBg(void)
             {
                 u8 metatileLayerType = MapGridGetMetatileLayerTypeAt(facingX + x, facingY + y);
 
-                if (metatileId < 512)
-                    BuyMenuDrawMapMetatile(x, y, (u16 *)gMapHeader.mapLayout->primaryTileset->metatiles + metatileId * 8, metatileLayerType);
+                if (metatileId < NUM_METATILES_IN_PRIMARY)
+                    BuyMenuDrawMapMetatile(x, y, (u16 *)gMapHeader.mapLayout->primaryTileset->metatiles + metatileId * NUM_TILES_PER_METATILE, metatileLayerType);
                 else
-                    BuyMenuDrawMapMetatile(x, y, (u16 *)gMapHeader.mapLayout->secondaryTileset->metatiles + (metatileId - 512) * 8, metatileLayerType);
+                    BuyMenuDrawMapMetatile(x, y, (u16 *)gMapHeader.mapLayout->secondaryTileset->metatiles + (metatileId - NUM_METATILES_IN_PRIMARY) * NUM_TILES_PER_METATILE, metatileLayerType);
             }
             else
             {
-                if (metatileId < 512)
-                    BuyMenuDrawMapPartialMetatile(x, y, (u16 *)gMapHeader.mapLayout->primaryTileset->metatiles + metatileId * 8);
+                if (metatileId < NUM_METATILES_IN_PRIMARY)
+                    BuyMenuDrawMapPartialMetatile(x, y, (u16 *)gMapHeader.mapLayout->primaryTileset->metatiles + metatileId * NUM_TILES_PER_METATILE);
                 else
-                    BuyMenuDrawMapPartialMetatile(x, y, (u16 *)gMapHeader.mapLayout->secondaryTileset->metatiles + (metatileId - 512) * 8);
+                    BuyMenuDrawMapPartialMetatile(x, y, (u16 *)gMapHeader.mapLayout->secondaryTileset->metatiles + (metatileId - NUM_METATILES_IN_PRIMARY) * NUM_TILES_PER_METATILE);
             }
 
             if (y == 0 && x != 0 && x != 6)
@@ -466,27 +492,27 @@ static void BuyMenuCollectObjectEventData(void)
 
     GetXYCoordsOneStepInFrontOfPlayer(&facingX, &facingY);
     playerHeight = PlayerGetElevation();
-    for (y = 0; y < 16; y++)
-        gMartViewportObjects[y][OBJ_EVENT_ID] = 16;
+    for (y = 0; y < OBJECT_EVENTS_COUNT; y++)
+        gMartViewportObjects[y][OBJ_EVENT_ID] = OBJECT_EVENTS_COUNT;
     for (y = 0; y < 5; y++)
     {
         for (x = 0; x < 7; x++)
         {
             u8 objEventId = GetObjectEventIdByPosition(facingX - 3 + x, facingY - 2 + y, playerHeight);
 
-            if (objEventId != 16)
+            if (objEventId != OBJECT_EVENTS_COUNT)
             {
                 gMartViewportObjects[numObjects][OBJ_EVENT_ID] = objEventId;
                 gMartViewportObjects[numObjects][X_COORD] = x;
                 gMartViewportObjects[numObjects][Y_COORD] = y;
                 if (gObjectEvents[objEventId].facingDirection == DIR_SOUTH)
-                    gMartViewportObjects[numObjects][ANIM_NUM] = 0;
+                    gMartViewportObjects[numObjects][ANIM_NUM] = ANIM_STD_FACE_SOUTH;
                 if (gObjectEvents[objEventId].facingDirection == DIR_NORTH)
-                    gMartViewportObjects[numObjects][ANIM_NUM] = 1;
+                    gMartViewportObjects[numObjects][ANIM_NUM] = ANIM_STD_FACE_NORTH;
                 if (gObjectEvents[objEventId].facingDirection == DIR_WEST)
-                    gMartViewportObjects[numObjects][ANIM_NUM] = 2;
+                    gMartViewportObjects[numObjects][ANIM_NUM] = ANIM_STD_FACE_WEST;
                 if (gObjectEvents[objEventId].facingDirection == DIR_EAST)
-                    gMartViewportObjects[numObjects][ANIM_NUM] = 3;
+                    gMartViewportObjects[numObjects][ANIM_NUM] = ANIM_STD_FACE_EAST;
                 numObjects++;
             }
         }
@@ -497,9 +523,9 @@ static void BuyMenuDrawObjectEvents(void)
 {
     u8 i;
 
-    for (i = 0; i < 16; i++) // max objects?
+    for (i = 0; i < OBJECT_EVENTS_COUNT; i++) // max objects?
     {
-        if (gMartViewportObjects[i][OBJ_EVENT_ID] == 16)
+        if (gMartViewportObjects[i][OBJ_EVENT_ID] == OBJECT_EVENTS_COUNT)
             continue;
 
         StartSpriteAnim(&gSprites[CreateObjectGraphicsSprite(
@@ -516,18 +542,18 @@ static void BuyMenuCopyMenuBgToBg1TilemapBuffer(void)
 {
     s16 i;
     
-    for (i = 0; i < 0x400; i++)
+    for (i = 0; i < (s32)ARRAY_COUNT(gBGTilemapBuffers[1]); i++)
     {
         if (ewram18000[i] != 0)
-            gBGTilemapBuffers[1][i] = ewram18000[i] + 0xC3E0;
+            gBGTilemapBuffers[1][i] = ewram18000[i] + ((SHOP_MENU_PALETTE_ID << 12) | 0x3E0);
     }
 }
 
 static void Shop_InitMenus(int firstItemId, int lastItemId)
 {
     BuyMenuCopyMenuBgToBg1TilemapBuffer();
-    Shop_DisplayPriceInList(firstItemId, lastItemId, 0);
-    InitMenu(0, 0xE, 0x2, 0x8, sMartInfo.cursor, 0xF);
+    Shop_DisplayPriceInList(firstItemId, lastItemId, FALSE);
+    InitMenu(0, 0xE, 0x2, MAX_ITEMS_SHOWN, sMartInfo.cursor, 0xF);
 }
 
 // after printing the item quantity and price, restore the textbox tiles before the Yes/No prompt.
@@ -537,7 +563,7 @@ static void BuyMenuDrawTextboxBG_Restore(void)
 
     for (i = 0; i < 8; i++)
         for (j = 0; j < 14; j++)
-            gBGTilemapBuffers[1][32 * (i + 12) + j] = ewram18000[0x180 + 32 * i + j] + 0xC3E0;
+            gBGTilemapBuffers[1][32 * (i + 12) + j] = ewram18000[0x180 + 32 * i + j] + ((SHOP_MENU_PALETTE_ID << 12) | 0x3E0);
 }
 
 static void Shop_PrintItemDesc(void)
@@ -551,15 +577,15 @@ static void BuyMenuPrintItemQuantityAndPrice(u8 taskId)
 {
     u16 itemListIndex = sMartInfo.scrollOffset + sMartInfo.cursor;
     u16 itemId = sMartInfo.itemList[itemListIndex];
-    u32 price = (GetItemPrice(itemId) >> IsPokeNewsActive(1));
+    u32 price = (GetItemPrice(itemId) >> IsPokeNewsActive(POKENEWS_SLATEPORT));
 
     PrintMoneyAmount(gTasks[taskId].tItemCount * price, 6, 6, 11);
     gStringVar1[0] = EXT_CTRL_CODE_BEGIN;
-    gStringVar1[1] = 0x14;
+    gStringVar1[1] = EXT_CTRL_CODE_MIN_LETTER_SPACING;
     gStringVar1[2] = 0x6;
-    ConvertIntToDecimalStringN(&gStringVar1[3], gTasks[taskId].tItemCount, 1, 2);
+    ConvertIntToDecimalStringN(&gStringVar1[3], gTasks[taskId].tItemCount, STR_CONV_MODE_RIGHT_ALIGN, BAG_ITEM_CAPACITY_DIGITS);
     Menu_PrintText(gText_xVar1, 1, 11);
-    sub_80A3FA0(gBGTilemapBuffers[1], 1, 11, 12, 2, 0xC3E1);
+    sub_80A3FA0(gBGTilemapBuffers[1], 1, 11, 12, 2, ((SHOP_MENU_PALETTE_ID << 12) | 0x3E1));
 }
 
 static void Shop_DisplayNormalPriceInList(u16 itemId, u8 y, bool32 hasControlCode)
@@ -569,7 +595,7 @@ static void Shop_DisplayNormalPriceInList(u16 itemId, u8 y, bool32 hasControlCod
     if (hasControlCode)
     {
         stringPtr[0] = EXT_CTRL_CODE_BEGIN;
-        stringPtr[1] = 0x1;
+        stringPtr[1] = EXT_CTRL_CODE_COLOR;
         stringPtr[2] = 0x2;
         stringPtr += 3;
     }
@@ -582,7 +608,7 @@ static void Shop_DisplayNormalPriceInList(u16 itemId, u8 y, bool32 hasControlCod
     if (hasControlCode)
         stringPtr = &gStringVar1[3];
 
-    GetMoneyAmountText(stringPtr, (GetItemPrice(itemId) >> IsPokeNewsActive(1)), 0x4);
+    GetMoneyAmountText(stringPtr, (GetItemPrice(itemId) >> IsPokeNewsActive(POKENEWS_SLATEPORT)), 0x4);
     Menu_PrintTextPixelCoords(&gStringVar1[0], 0xCA, y << 3, 1);
 }
 
@@ -593,7 +619,7 @@ static void Shop_DisplayDecorationPriceInList(u16 itemId, u8 y, bool32 hasContro
     if (hasControlCode)
     {
         stringPtr[0] = EXT_CTRL_CODE_BEGIN;
-        stringPtr[1] = 0x1;
+        stringPtr[1] = EXT_CTRL_CODE_COLOR;
         stringPtr[2] = 0x2;
         stringPtr += 3;
     }
@@ -631,7 +657,7 @@ static void Shop_DisplayPriceInList(int firstItemId, int lastItemId, bool32 hasC
             Shop_DisplayDecorationPriceInList(sMartInfo.itemList[sMartInfo.scrollOffset + i], (i << 1) + 2, hasControlCode);
     }
 
-    if (i != 8 && sMartInfo.scrollOffset + i == sMartInfo.itemCount)
+    if (i != MAX_ITEMS_SHOWN && sMartInfo.scrollOffset + i == sMartInfo.itemCount)
     {
         Menu_BlankWindowRect(0xE, (i << 1) + 2, 0x1C, (i << 1) + 3);
         Menu_PrintText(gText_Cancel2, 0xE, (i << 1) + 2);
@@ -663,11 +689,11 @@ static void Task_ReturnToItemListAfterItemPurchase(u8 taskId)
 {
     if (JOY_NEW(A_BUTTON) || JOY_NEW(B_BUTTON))
     {
-        Shop_DisplayPriceInList(sMartInfo.cursor, sMartInfo.cursor, 0);
+        Shop_DisplayPriceInList(sMartInfo.cursor, sMartInfo.cursor, FALSE);
         PlaySE(SE_SELECT);
 
         if (sMartInfo.itemList[sMartInfo.scrollOffset + sMartInfo.cursor] == ITEM_POKE_BALL && gTasks[taskId].tItemCount >= 10 && AddBagItem(ITEM_PREMIER_BALL, 1) == TRUE)
-            DisplayItemMessageOnField(taskId, gText_ThrowInPremierBall, BuyMenuReturnToItemList, 0xC3E1);
+            DisplayItemMessageOnField(taskId, gText_ThrowInPremierBall, BuyMenuReturnToItemList, ((SHOP_MENU_PALETTE_ID << 12) | 0x3E1));
         else
             BuyMenuReturnToItemList(taskId);
     }
@@ -684,7 +710,7 @@ static void BuyMenuSubtractMoney(u8 taskId)
 
 static void Shop_DoPricePrintAndReturnToBuyMenu(u8 taskId)
 {
-    Shop_DisplayPriceInList(sMartInfo.cursor, sMartInfo.cursor, 0);
+    Shop_DisplayPriceInList(sMartInfo.cursor, sMartInfo.cursor, FALSE);
     BuyMenuReturnToItemList(taskId);
 }
 
@@ -701,12 +727,12 @@ static void BuyMenuTryMakePurchase(u8 taskId)
         {
             if (AddBagItem(sMartInfo.itemList[sMartInfo.scrollOffset + sMartInfo.cursor], gTasks[taskId].tItemCount))
             {
-                DisplayItemMessageOnField(taskId, gText_HereYouGoThankYou, BuyMenuSubtractMoney, 0xC3E1);
+                DisplayItemMessageOnField(taskId, gText_HereYouGoThankYou, BuyMenuSubtractMoney, ((SHOP_MENU_PALETTE_ID << 12) | 0x3E1));
                 RecordItemPurchase(taskId);
             }
             else
             {
-                DisplayItemMessageOnField(taskId, gText_NoMoreRoomForThis, Shop_DoPricePrintAndReturnToBuyMenu, 0xC3E1);
+                DisplayItemMessageOnField(taskId, gText_NoMoreRoomForThis, Shop_DoPricePrintAndReturnToBuyMenu, ((SHOP_MENU_PALETTE_ID << 12) | 0x3E1));
             }
         }
         else // a normal mart is only type 0, so types 1 and 2 are decoration marts.
@@ -714,33 +740,33 @@ static void BuyMenuTryMakePurchase(u8 taskId)
             if (DecorationAdd(sMartInfo.itemList[sMartInfo.scrollOffset + sMartInfo.cursor]))
             {
                 if (sMartInfo.martType == MART_TYPE_DECOR)
-                    DisplayItemMessageOnField(taskId, gText_ThankYouIllSendItHome, BuyMenuSubtractMoney, 0xC3E1);
+                    DisplayItemMessageOnField(taskId, gText_ThankYouIllSendItHome, BuyMenuSubtractMoney, ((SHOP_MENU_PALETTE_ID << 12) | 0x3E1));
                 else
-                    DisplayItemMessageOnField(taskId, gText_ThanksIllSendItHome, BuyMenuSubtractMoney, 0xC3E1);
+                    DisplayItemMessageOnField(taskId, gText_ThanksIllSendItHome, BuyMenuSubtractMoney, ((SHOP_MENU_PALETTE_ID << 12) | 0x3E1));
             }
             else
             {
                 StringExpandPlaceholders(gStringVar4, gText_SpaceForVar1Full);
-                DisplayItemMessageOnField(taskId, gStringVar4, Shop_DoPricePrintAndReturnToBuyMenu, 0xC3E1);
+                DisplayItemMessageOnField(taskId, gStringVar4, Shop_DoPricePrintAndReturnToBuyMenu, ((SHOP_MENU_PALETTE_ID << 12) | 0x3E1));
             }
         }
     }
     else
     {
-        DisplayItemMessageOnField(taskId, gText_YouDontHaveMoney, Shop_DoPricePrintAndReturnToBuyMenu, 0xC3E1);
+        DisplayItemMessageOnField(taskId, gText_YouDontHaveMoney, Shop_DoPricePrintAndReturnToBuyMenu, ((SHOP_MENU_PALETTE_ID << 12) | 0x3E1));
     }
 }
 
 static void BuyMenuConfirmPurchase(u8 taskId)
 {
     DisplayYesNoMenu(7, 8, 1);
-    sub_80A3FA0(gBGTilemapBuffers[1], 8, 9, 4, 4, 0xC3E1);
+    sub_80A3FA0(gBGTilemapBuffers[1], 8, 9, 4, 4, ((SHOP_MENU_PALETTE_ID << 12) | 0x3E1));
     DoYesNoFuncWithChoice(taskId, sShopPurchaseYesNoFuncs);
 }
 
 static void Task_CancelItemPurchase(u8 taskId)
 {
-    Shop_DisplayPriceInList(sMartInfo.cursor, sMartInfo.cursor, 0);
+    Shop_DisplayPriceInList(sMartInfo.cursor, sMartInfo.cursor, FALSE);
     Menu_EraseWindowRect(0x7, 0x8, 0xD, 0xD);
     sub_80A3FA0(gBGTilemapBuffers[1], 0x8, 0x9, 0x4, 0x4, 0);
     BuyMenuReturnToItemList(taskId);
@@ -753,20 +779,20 @@ static void Task_BuyHowManyDialogueHandleInput(u8 taskId)
 
     if (JOY_NEW(A_BUTTON))
     {
-        gMartTotalCost = (GetItemPrice(sMartInfo.itemList[sMartInfo.scrollOffset + sMartInfo.cursor]) >> IsPokeNewsActive(1)) * gTasks[taskId].tItemCount; // set total cost of your purchase.
+        gMartTotalCost = (GetItemPrice(sMartInfo.itemList[sMartInfo.scrollOffset + sMartInfo.cursor]) >> IsPokeNewsActive(POKENEWS_SLATEPORT)) * gTasks[taskId].tItemCount; // set total cost of your purchase.
         Menu_EraseWindowRect(0, 0xA, 0xD, 0xD);
         sub_80A3FA0(gBGTilemapBuffers[1], 0x1, 0xB, 0xC, 0x2, 0);
         BuyMenuDrawTextboxBG_Restore();
         BuyMenuDrawMapBg();
         CopyItemName(sMartInfo.itemList[sMartInfo.scrollOffset + sMartInfo.cursor], gStringVar1);
-        ConvertIntToDecimalStringN(gStringVar2, gTasks[taskId].tItemCount, 0, 0x2);
-        ConvertIntToDecimalStringN(gStringVar3, gMartTotalCost, 0, 0x8);
+        ConvertIntToDecimalStringN(gStringVar2, gTasks[taskId].tItemCount, STR_CONV_MODE_LEFT_ALIGN, BAG_ITEM_CAPACITY_DIGITS);
+        ConvertIntToDecimalStringN(gStringVar3, gMartTotalCost, STR_CONV_MODE_LEFT_ALIGN, 0x8);
         StringExpandPlaceholders(gStringVar4, gText_Var1AndYouWantedVar2);
-        DisplayItemMessageOnField(taskId, gStringVar4, BuyMenuConfirmPurchase, 0xC3E1);
+        DisplayItemMessageOnField(taskId, gStringVar4, BuyMenuConfirmPurchase, ((SHOP_MENU_PALETTE_ID << 12) | 0x3E1));
     }
     else if (JOY_NEW(B_BUTTON))
     {
-        Shop_DisplayPriceInList(sMartInfo.cursor, sMartInfo.cursor, 0);
+        Shop_DisplayPriceInList(sMartInfo.cursor, sMartInfo.cursor, FALSE);
         BuyMenuReturnToItemList(taskId);
     }
 }
@@ -780,9 +806,9 @@ static void Task_BuyHowManyDialogueInit(u8 taskId)
     Menu_DrawStdWindowFrame(0, 0xA, 0xD, 0xD);
     BuyMenuPrintItemQuantityAndPrice(taskId);
 
-    maxQuantity = gSaveBlock1.money / (GetItemPrice(sMartInfo.itemList[sMartInfo.scrollOffset + sMartInfo.cursor]) >> IsPokeNewsActive(1));
-    if (maxQuantity > 99)
-        sMartInfo.maxQuantity = 99;
+    maxQuantity = gSaveBlock1.money / (GetItemPrice(sMartInfo.itemList[sMartInfo.scrollOffset + sMartInfo.cursor]) >> IsPokeNewsActive(POKENEWS_SLATEPORT));
+    if (maxQuantity > MAX_BAG_ITEM_CAPACITY)
+        sMartInfo.maxQuantity = MAX_BAG_ITEM_CAPACITY;
     else
         sMartInfo.maxQuantity = maxQuantity;
 
@@ -1078,7 +1104,7 @@ static void Task_BuyMenu(u8 taskId)
                 PlaySE(SE_SELECT);
                 sMartInfo.scrollOffset--; // since cursor is at the top and there are choices above the top, scroll the menu up by updating scrollOffset.
                 Shop_MoveItemListUp();
-                Shop_DisplayPriceInList(0, 0, 0);
+                Shop_DisplayPriceInList(0, 0, FALSE);
                 Shop_PrintItemDescText();
                 Shop_TryDrawVerticalScrollIndicators();
             }
@@ -1091,7 +1117,7 @@ static void Task_BuyMenu(u8 taskId)
         }
         else if (JOY_REPEAT(DPAD_ANY) == DPAD_DOWN) // only down can be pressed
         {
-            if (sMartInfo.cursor == 7) // are you at the bottom of the menu?
+            if (sMartInfo.cursor == MAX_ITEMS_SHOWN - 1) // are you at the bottom of the menu?
             {
                 if (sMartInfo.scrollOffset + sMartInfo.cursor == sMartInfo.itemCount) // are you at cancel?
                     return;
@@ -1099,7 +1125,7 @@ static void Task_BuyMenu(u8 taskId)
                 PlaySE(SE_SELECT);
                 sMartInfo.scrollOffset++;
                 Shop_MoveItemListDown();
-                Shop_DisplayPriceInList(7, 7, 0);
+                Shop_DisplayPriceInList(MAX_ITEMS_SHOWN - 1, MAX_ITEMS_SHOWN - 1, FALSE);
                 Shop_PrintItemDescText();
                 Shop_TryDrawVerticalScrollIndicators();
             }
@@ -1119,22 +1145,22 @@ static void Task_BuyMenu(u8 taskId)
                 PauseVerticalScrollIndicator(SCROLL_ARROW_UP);
                 PauseVerticalScrollIndicator(SCROLL_ARROW_DOWN);
                 SetVerticalScrollIndicators(SCROLL_ARROW_DOWN, INVISIBLE);
-                Shop_DisplayPriceInList(sMartInfo.cursor, sMartInfo.cursor, 1);
+                Shop_DisplayPriceInList(sMartInfo.cursor, sMartInfo.cursor, TRUE);
                 Menu_DestroyCursor();
                 Menu_EraseWindowRect(0, 0xC, 0xD, 0x13);
 
                 if (sMartInfo.martType == MART_TYPE_NORMAL)
                 {
-                    gMartTotalCost = (GetItemPrice(sMartInfo.itemList[sMartInfo.scrollOffset + sMartInfo.cursor]) >> IsPokeNewsActive(1)); // set 1x price
+                    gMartTotalCost = (GetItemPrice(sMartInfo.itemList[sMartInfo.scrollOffset + sMartInfo.cursor]) >> IsPokeNewsActive(POKENEWS_SLATEPORT)); // set 1x price
                     if (!IsEnoughMoney(gSaveBlock1.money, gMartTotalCost))
                     {
-                        DisplayItemMessageOnField(taskId, gText_YouDontHaveMoney, Shop_DoPricePrintAndReturnToBuyMenu, 0xC3E1); // tail merge
+                        DisplayItemMessageOnField(taskId, gText_YouDontHaveMoney, Shop_DoPricePrintAndReturnToBuyMenu, ((SHOP_MENU_PALETTE_ID << 12) | 0x3E1)); // tail merge
                     }
                     else // _080B42BA
                     {
                         CopyItemName(sMartInfo.itemList[sMartInfo.scrollOffset + sMartInfo.cursor], gStringVar1);
                         StringExpandPlaceholders(gStringVar4, gText_Var1CertainlyHowMany);
-                        DisplayItemMessageOnField(taskId, gStringVar4, Task_BuyHowManyDialogueInit, 0xC3E1);
+                        DisplayItemMessageOnField(taskId, gStringVar4, Task_BuyHowManyDialogueInit, ((SHOP_MENU_PALETTE_ID << 12) | 0x3E1));
                     }
                 }
                 else // _080B428C
@@ -1143,18 +1169,18 @@ static void Task_BuyMenu(u8 taskId)
 
                     if (!IsEnoughMoney(gSaveBlock1.money, gMartTotalCost))
                     {
-                        DisplayItemMessageOnField(taskId, gText_YouDontHaveMoney, Shop_DoPricePrintAndReturnToBuyMenu, 0xC3E1); // tail merge
+                        DisplayItemMessageOnField(taskId, gText_YouDontHaveMoney, Shop_DoPricePrintAndReturnToBuyMenu, ((SHOP_MENU_PALETTE_ID << 12) | 0x3E1)); // tail merge
                     }
                     else
                     {    
                         StringCopy(gStringVar1, gDecorations[sMartInfo.itemList[sMartInfo.scrollOffset + sMartInfo.cursor]].name);
-                        ConvertIntToDecimalStringN(gStringVar2, gMartTotalCost, 0, 0x8);
+                        ConvertIntToDecimalStringN(gStringVar2, gMartTotalCost, STR_CONV_MODE_LEFT_ALIGN, 0x8);
 
                         if (sMartInfo.martType == MART_TYPE_DECOR)
                             StringExpandPlaceholders(gStringVar4, gText_Var1IsItThatllBeVar2);
                         else
                             StringExpandPlaceholders(gStringVar4, gText_YouWantedVar1ThatllBeVar2);
-                        DisplayItemMessageOnField(taskId, gStringVar4, BuyMenuConfirmPurchase, 0xC3E1);
+                        DisplayItemMessageOnField(taskId, gStringVar4, BuyMenuConfirmPurchase, ((SHOP_MENU_PALETTE_ID << 12) | 0x3E1));
                     }
                 }
             }
@@ -1177,7 +1203,7 @@ static void BuyMenuReturnToItemList(u8 taskId)
     Menu_EraseWindowRect(0, 0xA, 0xD, 0xD);
     sub_80A3FA0(gBGTilemapBuffers[1], 0x1, 0xB, 0xC, 0x2, 0);
     BuyMenuDrawMapBg();
-    Shop_InitMenus(6, 7);
+    Shop_InitMenus(MAX_ITEMS_SHOWN - 2, MAX_ITEMS_SHOWN - 1);
     Shop_PrintItemDesc();
     StartVerticalScrollIndicators(SCROLL_ARROW_UP);
     StartVerticalScrollIndicators(SCROLL_ARROW_DOWN);
@@ -1188,7 +1214,7 @@ static void BuyMenuReturnToItemList(u8 taskId)
 static void ExitBuyMenu(u8 taskId)
 {
     gFieldCallback = MapPostLoadHook_ReturnToShopMenu;
-    BeginNormalPaletteFade(0xFFFFFFFF, 0, 0, 16, RGB(0, 0, 0));
+    BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
     gTasks[taskId].func = Task_ExitBuyMenu;
 }
 
@@ -1207,7 +1233,7 @@ static void RecordItemPurchase(u8 taskId)
 {
     u16 i;
 
-    for (i = 0; i < 3; i++)
+    for (i = 0; i < (s32)ARRAY_COUNT(gMartPurchaseHistory); i++)
     {
         if (gMartPurchaseHistory[i].itemId == sMartInfo.itemList[sMartInfo.scrollOffset + sMartInfo.cursor]
          && gMartPurchaseHistory[i].quantity != 0)
@@ -1220,7 +1246,7 @@ static void RecordItemPurchase(u8 taskId)
         }
     }
 
-    if (sPurchaseHistoryId < 3)
+    if (sPurchaseHistoryId < (s32)ARRAY_COUNT(gMartPurchaseHistory))
     {
         gMartPurchaseHistory[sPurchaseHistoryId].itemId = sMartInfo.itemList[sMartInfo.scrollOffset + sMartInfo.cursor];
         gMartPurchaseHistory[sPurchaseHistoryId].quantity = gTasks[taskId].tItemCount;
@@ -1233,7 +1259,7 @@ static void RecordItemPurchase(u8 taskId)
 static void ClearItemPurchases(void)
 {
     sPurchaseHistoryId = 0;
-    ClearItemSlots(gMartPurchaseHistory, 3);
+    ClearItemSlots(gMartPurchaseHistory, ARRAY_COUNT(gMartPurchaseHistory));
 }
 
 void CreatePokemartMenu(const u16 *itemsForSale)
