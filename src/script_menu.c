@@ -56,7 +56,7 @@ bool8 ScriptMenu_MultichoiceWithDefault(u8 left, u8 top, u8 multichoiceId, bool8
 static u16 GetStringWidthInTilesForScriptMenu(const u8 *str)
 {
     // each tile on screen is 8x8, so it needs the number of tiles and not pixels, hence the division by 8.
-    return (Text_GetStringWidthFromWindowTemplate((struct WindowTemplate *)&gMenuTextWindowTemplate, str) + 7) / 8;
+    return (Text_GetStringWidthFromWindowTemplate((struct WindowTemplate *)&gMenuTextWindowTemplate, str) + (TILE_WIDTH - 1)) / TILE_WIDTH;
 }
 
 static void DrawMultichoiceMenu(u8 left, u8 top, u8 count, const struct MenuAction *actions, bool8 ignoreBPress, u8 cursorPos)
@@ -77,10 +77,10 @@ static void DrawMultichoiceMenu(u8 left, u8 top, u8 count, const struct MenuActi
     right = width;
     right = (right + left) + 1;
 
-    if (right > 29)
+    if (right > (DISPLAY_TILE_WIDTH - 1))
     {
-        left = left + (29 - right);
-        right = 29;
+        left = left + ((DISPLAY_TILE_WIDTH - 1) - right);
+        right = (DISPLAY_TILE_WIDTH - 1);
     }
 
     bottom = top + (2 * count + 1);
@@ -125,14 +125,14 @@ static void Task_HandleMultichoiceInput(u8 taskId)
         else
             selection = Menu_ProcessInput();
 
-        if (selection != -2)
+        if (selection != MENU_NOTHING_CHOSEN)
         {
-            if (selection == -1)
+            if (selection == MENU_B_PRESSED)
             {
                 if (gTasks[taskId].tIgnoreBPress)
                     return;
                 PlaySE(SE_SELECT);
-                gSpecialVar_Result = 127;
+                gSpecialVar_Result = MULTI_B_PRESSED;
             }
             else
             {
@@ -195,7 +195,7 @@ bool8 ScriptMenu_YesNo(u8 left, u8 top)
     else
     {
         gSpecialVar_Result = 0xFF;
-        DisplayYesNoMenu(left, top, 1);
+        DisplayYesNoMenu(left, top, TRUE);
         taskId = CreateTask(Task_HandleYesNoInput, 0x50);
         gTasks[taskId].tLeft = left;
         gTasks[taskId].tTop = top;
@@ -224,15 +224,15 @@ static void Task_HandleYesNoInput(u8 taskId)
 
     switch (Menu_ProcessInputNoWrap())
     {
-    case -2:
+    case MENU_NOTHING_CHOSEN:
         return;
-    case -1:
+    case MENU_B_PRESSED:
     case 1:
         PlaySE(SE_SELECT);
-        gSpecialVar_Result = 0;
+        gSpecialVar_Result = FALSE;
         break;
     case 0:
-        gSpecialVar_Result = 1;
+        gSpecialVar_Result = TRUE;
         break;
     }
 
@@ -287,14 +287,14 @@ static void Task_HandleMultichoiceGridInput(u8 taskId)
 {
     s8 selection = Menu_ProcessInputGridLayout();
 
-    if (selection != -2)
+    if (selection != MENU_NOTHING_CHOSEN)
     {
-        if (selection == -1)
+        if (selection == MENU_B_PRESSED)
         {
             if (gTasks[taskId].tIgnoreBPress)
                 return;
             PlaySE(SE_SELECT);
-            gSpecialVar_Result = 127;
+            gSpecialVar_Result = MULTI_B_PRESSED;
         }
         else
         {
@@ -382,7 +382,7 @@ static void CreatePCMultichoice(void)
 
     Menu_PrintText(gText_PlayersPC, 1, 3);
     InitMenu(0, 1, 1, numChoices, 0, width + 1);
-    StartScriptMenuTask(0, 0, width + 2, 2 * numChoices + 1, 0, numChoices);
+    StartScriptMenuTask(0, 0, width + 2, 2 * numChoices + 1, FALSE, numChoices);
 }
 
 void ScriptMenu_DisplayPCStartupPrompt(void)
@@ -424,7 +424,7 @@ bool8 ScriptMenu_ShowPokemonPic(u16 species, u8 x, u8 y)
     u8 taskId;
     u8 spriteId;
 
-    if (FindTaskIdByFunc(Task_PokemonPicWindow) != 0xFF)
+    if (FindTaskIdByFunc(Task_PokemonPicWindow) != TASK_NONE)
     {
         return FALSE;
     }
@@ -434,7 +434,7 @@ bool8 ScriptMenu_ShowPokemonPic(u16 species, u8 x, u8 y)
         taskId = CreateTask(Task_PokemonPicWindow, 0x50);
         gTasks[taskId].tState = 0;
         gTasks[taskId].tMonSpecies = species;
-        spriteId = CreateMonSprite_PicBox(species, x * 8 + 40, y * 8 + 40, 0);
+        spriteId = CreateMonSprite_PicBox(species, x * TILE_WIDTH + 40, y * TILE_HEIGHT + 40, 0);
         gTasks[taskId].tMonSpriteId = spriteId;
         gTasks[taskId].tWindowX = x;
         gTasks[taskId].tWindowY = y;
@@ -448,7 +448,7 @@ bool8 (*ScriptMenu_HidePokemonPic(void))(void)
 {
     u8 taskId = FindTaskIdByFunc(Task_PokemonPicWindow);
 
-    if (taskId == 0xFF)
+    if (taskId == TASK_NONE)
         return NULL;
     gTasks[taskId].tState++;
     return IsPicboxClosed;
@@ -456,7 +456,7 @@ bool8 (*ScriptMenu_HidePokemonPic(void))(void)
 
 static bool8 IsPicboxClosed(void)
 {
-    if (FindTaskIdByFunc(Task_PokemonPicWindow) == 0xFF)
+    if (FindTaskIdByFunc(Task_PokemonPicWindow) == TASK_NONE)
         return TRUE;
     else
         return FALSE;
