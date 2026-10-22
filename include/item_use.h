@@ -32,4 +32,11 @@ void ItemUseInBattle_EnigmaBerry(u8 taskId);
 void ItemUseOutOfBattle_CannotUse(u8 taskId);
 u8 CheckIfItemIsTMHMOrEvolutionStone(u16 itemId);
 
+enum ItemTMHMOrEvolutionStone
+{
+    ITEM_IS_OTHER,
+    ITEM_IS_TM_HM,
+    ITEM_IS_EVOLUTION_STONE,
+};
+
 #endif // GUARD_ITEM_USE_H

@@ -11,6 +11,8 @@
 #define EASY_CHAT_TYPE_BATTLE_TOWER_INTERVIEW  12
 #define EASY_CHAT_TYPE_GOOD_SAYING             13
 
+#define EASY_CHAT_PERSON_DISPLAY_NONE    3
+
 #define EC_GROUP_POKEMON      0x0
 #define EC_GROUP_TRAINER        0x1
 #define EC_GROUP_STATUS         0x2
