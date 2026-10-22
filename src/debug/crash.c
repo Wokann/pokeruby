@@ -31,11 +31,11 @@ void Crash(u8 *text)
     REG_IME = 0;
     REG_IE |= INTR_FLAG_VBLANK;
     REG_IME = savedIme;
-    REG_DISPSTAT = 8;
+    REG_DISPSTAT = DISPSTAT_VBLANK_INTR;
     ResetTasks();
     ResetSpriteData();
     SetMainCallback2(CB2_CrashIdle);
-    DmaFill32Large(3, 0, (void *)VRAM, 0x18000, 0x1000);
+    DmaFill32Large(3, 0, (void *)VRAM, VRAM_SIZE, 0x1000);
     Text_LoadWindowTemplate(&gWindowTemplate_81E6FD8);
     Text_InitWindowWithTemplate(&gWindowTemplate_Contest_MoveDescription, &gWindowTemplate_81E6FD8);
     LoadFontDefaultPalette(&gWindowTemplate_81E6FD8);
