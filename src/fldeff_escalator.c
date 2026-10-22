@@ -8,15 +8,25 @@
 
 extern u8 gEscalatorAnim_TaskId;
 
+#define ESCALATOR_STAGES     3
+#define LAST_ESCALATOR_STAGE (ESCALATOR_STAGES - 1)
+
+#define tState            data[0]
+#define tTransitionStage  data[1]
+#define tGoingUp          data[2]
+#define tDrawingEscalator data[3]
+#define tPlayerX          data[4]
+#define tPlayerY          data[5]
+
 static void SetEscalatorMetatile(u8 taskId, const s16 *metatileIds, u16 metatileMasks)
 {
-    s16 x = gTasks[taskId].data[4] - 1;
-    s16 y = gTasks[taskId].data[5] - 1;
-    s16 transitionStage = gTasks[taskId].data[1];
+    s16 x = gTasks[taskId].tPlayerX - 1;
+    s16 y = gTasks[taskId].tPlayerY - 1;
+    s16 transitionStage = gTasks[taskId].tTransitionStage;
     s16 i;
     s16 j;
     
-    if (gTasks[taskId].data[2] == 0)
+    if (gTasks[taskId].tGoingUp == FALSE)
     {
         for (i = 0; i < 3; i++)
         {
@@ -26,7 +36,7 @@ static void SetEscalatorMetatile(u8 taskId, const s16 *metatileIds, u16 metatile
                 
                 if (metatileIds[transitionStage] == metatileId)
                 {
-                    if (transitionStage != 2)
+                    if (transitionStage != LAST_ESCALATOR_STAGE)
                         MapGridSetMetatileIdAt(x + j, y + i, metatileMasks | metatileIds[transitionStage + 1]);
                     else
                         MapGridSetMetatileIdAt(x + j, y + i, metatileMasks | metatileIds[0]);
@@ -42,55 +52,55 @@ static void SetEscalatorMetatile(u8 taskId, const s16 *metatileIds, u16 metatile
             {
                 s16 metatileId = MapGridGetMetatileIdAt(x + j, y + i);
                 
-                if (metatileIds[2 - transitionStage] == metatileId)
+                if (metatileIds[LAST_ESCALATOR_STAGE - transitionStage] == metatileId)
                 {
-                    if (transitionStage != 2)
+                    if (transitionStage != LAST_ESCALATOR_STAGE)
                         MapGridSetMetatileIdAt(x + j, y + i, metatileMasks | metatileIds[1 - transitionStage]);
                     else
-                        MapGridSetMetatileIdAt(x + j, y + i, metatileMasks | metatileIds[2]);
+                        MapGridSetMetatileIdAt(x + j, y + i, metatileMasks | metatileIds[LAST_ESCALATOR_STAGE]);
                 }
             }
         }
     }
 }
 
-static const u16 sEscalatorMetatiles_1F_0[] = {
+static const u16 sEscalatorMetatiles_1F_0[ESCALATOR_STAGES] = {
     METATILE_ID(PokemonCenter, Escalator1F_Tile0_Frame2),
     METATILE_ID(PokemonCenter, Escalator1F_Tile0_Frame1),
     METATILE_ID(PokemonCenter, Escalator1F_Tile0_Frame0)
 };
 
-static const u16 sEscalatorMetatiles_1F_1[] = {
+static const u16 sEscalatorMetatiles_1F_1[ESCALATOR_STAGES] = {
     METATILE_ID(PokemonCenter, Escalator1F_Tile1_Frame2),
     METATILE_ID(PokemonCenter, Escalator1F_Tile1_Frame1),
     METATILE_ID(PokemonCenter, Escalator1F_Tile1_Frame0)
 };
 
-static const u16 sEscalatorMetatiles_1F_2[] = {
+static const u16 sEscalatorMetatiles_1F_2[ESCALATOR_STAGES] = {
     METATILE_ID(PokemonCenter, Escalator1F_Tile2_Frame2),
     METATILE_ID(PokemonCenter, Escalator1F_Tile2_Frame1),
     METATILE_ID(PokemonCenter, Escalator1F_Tile2_Frame0)
 };
 
-static const u16 sEscalatorMetatiles_1F_3[] = {
+static const u16 sEscalatorMetatiles_1F_3[ESCALATOR_STAGES] = {
     METATILE_ID(PokemonCenter, Escalator1F_Tile3_Frame2),
     METATILE_ID(PokemonCenter, Escalator1F_Tile3_Frame1),
     METATILE_ID(PokemonCenter, Escalator1F_Tile3_Frame0)
 };
 
-static const u16 sEscalatorMetatiles_2F_0[] = {
+static const u16 sEscalatorMetatiles_2F_0[ESCALATOR_STAGES] = {
     METATILE_ID(PokemonCenter, Escalator2F_Tile0_Frame0),
     METATILE_ID(PokemonCenter, Escalator2F_Tile0_Frame1),
     METATILE_ID(PokemonCenter, Escalator2F_Tile0_Frame2)
 };
 
-static const u16 sEscalatorMetatiles_2F_1[] = {
+static const u16 sEscalatorMetatiles_2F_1[ESCALATOR_STAGES] = {
     METATILE_ID(PokemonCenter, Escalator2F_Tile1_Frame0),
     METATILE_ID(PokemonCenter, Escalator2F_Tile1_Frame1),
     METATILE_ID(PokemonCenter, Escalator2F_Tile1_Frame2)
 };
 
-static const u16 sEscalatorMetatiles_2F_2[] = {
+static const u16 sEscalatorMetatiles_2F_2[ESCALATOR_STAGES] = {
     METATILE_ID(PokemonCenter, Escalator2F_Tile2_Frame0),
     METATILE_ID(PokemonCenter, Escalator2F_Tile2_Frame1),
     METATILE_ID(PokemonCenter, Escalator2F_Tile2_Frame2)
@@ -100,9 +110,9 @@ static void Task_DrawEscalator(u8 taskId)
 {
     s16 *data = gTasks[taskId].data;
 
-    data[3] = 1;
+    tDrawingEscalator = TRUE;
 
-    switch (data[0])
+    switch (tState)
     {
         case 0:
             SetEscalatorMetatile(taskId, sEscalatorMetatiles_1F_0, 0);
@@ -127,12 +137,12 @@ static void Task_DrawEscalator(u8 taskId)
             break;
     }
 
-    data[0] = (data[0] + 1) & 7;
-    if (!data[0])
+    tState = (tState + 1) & 7;
+    if (!tState)
     {
         DrawWholeMapView();
-        data[1] = (data[1] + 1) % 3;
-        data[3] = 0;
+        tTransitionStage = (tTransitionStage + 1) % ESCALATOR_STAGES;
+        tDrawingEscalator = FALSE;
     }
 }
 
@@ -141,10 +151,10 @@ u8 CreateEscalatorTask(bool16 goingUp)
     u8 taskId = CreateTask(Task_DrawEscalator, 0);
     s16 *data = gTasks[taskId].data;
 
-    PlayerGetDestCoords(&data[4], &data[5]);
-    data[0] = 0;
-    data[1] = 0;
-    data[2] = goingUp;
+    PlayerGetDestCoords(&tPlayerX, &tPlayerY);
+    tState = 0;
+    tTransitionStage = 0;
+    tGoingUp = goingUp;
     Task_DrawEscalator(taskId);
     return taskId;
 }
@@ -161,8 +171,16 @@ void StopEscalator(void)
 
 bool8 IsEscalatorMoving(void)
 {
-    if (gTasks[gEscalatorAnim_TaskId].data[3] == 0 && gTasks[gEscalatorAnim_TaskId].data[1] == 2)
+    if (gTasks[gEscalatorAnim_TaskId].tDrawingEscalator == FALSE
+     && gTasks[gEscalatorAnim_TaskId].tTransitionStage == LAST_ESCALATOR_STAGE)
         return FALSE;
     else
         return TRUE;
 }
+
+#undef tState
+#undef tTransitionStage
+#undef tGoingUp
+#undef tDrawingEscalator
+#undef tPlayerX
+#undef tPlayerY
