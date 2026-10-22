@@ -1,4 +1,6 @@
 #include "global.h"
+#include "constants/characters.h"
+#include "constants/moves.h"
 #include "constants/rgb.h"
 #include "matsuda_debug_menu.h"
 #include "battle.h"
@@ -67,10 +69,10 @@ u8 InitMatsudaDebugMenu(void)
 {
     Menu_EraseScreen();
     Menu_DrawStdWindowFrame(0, 0, 17, 18);
-    Menu_PrintItems(1, 1, 7, gMatsudaDebugMenuActions);
-    InitMenu(0, 1, 1, 7, 0, 16);
+    Menu_PrintItems(1, 1, ARRAY_COUNT(gMatsudaDebugMenuActions), gMatsudaDebugMenuActions);
+    InitMenu(0, 1, 1, ARRAY_COUNT(gMatsudaDebugMenuActions), 0, 16);
     gMenuCallback = sub_80A9B78;
-    return 0;
+    return FALSE;
 }
 
 static bool8 sub_80A9B78(void)
@@ -79,12 +81,12 @@ static bool8 sub_80A9B78(void)
 
     switch (choice)
     {
-    case -2:
+    case MENU_NOTHING_CHOSEN:
         return FALSE;
     default:
         gMenuCallback = gMatsudaDebugMenuActions[choice].func;
         return FALSE;
-    case -1:
+    case MENU_B_PRESSED:
         CloseMenu();
         return TRUE;
     }
@@ -92,9 +94,9 @@ static bool8 sub_80A9B78(void)
 
 u8 MatsudaDebugMenu_ContestResults(void)
 {
-    BeginNormalPaletteFade(0xFFFFFFFF, 0, 0, 16, RGB(0, 0, 0));
+    BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB(0, 0, 0));
     CreateTask(Task_StartShowContestResults, 0xFF);
-    return 1;
+    return TRUE;
 }
 
 static void Task_StartShowContestResults(u8 taskId)
@@ -103,7 +105,7 @@ static void Task_StartShowContestResults(u8 taskId)
     {
         DestroyTask(taskId);
 
-        if (!(gLinkContestFlags & 1))
+        if (!(gLinkContestFlags & LINK_CONTEST_FLAG_IS_LINK))
             CalculateFinalScores();
 
         CB2_StartShowContestResults();
@@ -114,13 +116,13 @@ u8 MatsudaDebugMenu_Contest(void)
 {
     gLinkContestFlags = 0;
     sub_80AA10C();
-    return 0;
+    return FALSE;
 }
 
 u8 MatsudaDebugMenu_ContestComm(void)
 {
     sub_80AA10C();
-    return 0;
+    return FALSE;
 }
 
 u8 MatsudaDebugMenu_CommTest(void)
@@ -133,7 +135,7 @@ u8 MatsudaDebugMenu_CommTest(void)
     newTaskId2 = CreateTask(sub_80A9E04, 1);
     gTasks[newTaskId2].data[10] = newTaskId;
     gTasks[newTaskId].data[10] = newTaskId2;
-    return 1;
+    return TRUE;
 }
 
 static void Task_StartCommunication(u8 taskId)
@@ -171,9 +173,9 @@ static void Task_LinkContest_Disconnect(u8 taskId)
 static void sub_80A9D58(u8 taskId)
 {
    int i;
-   u8 leaderIds[4];
+   u8 leaderIds[CONTESTANT_COUNT];
 
-   for (i = 0; i < 4; i++)
+   for (i = 0; i < CONTESTANT_COUNT; i++)
        leaderIds[i] = gTasks[taskId].data[5 + i];
 
    gContestLinkLeaderIndex = LinkContest_GetLeaderIndex(leaderIds);
@@ -206,7 +208,7 @@ static void sub_80A9E3C(u8 taskId)
 
     OpenLink();
 
-    for (i = 0; i < 4; i++)
+    for (i = 0; i < MAX_LINK_PLAYERS; i++)
         gBlockRecvBuffer[i][0] = 255;
 
     gTasks[taskId].data[0] = 0;
@@ -221,7 +223,7 @@ static void sub_80A9E80(u8 taskId)
         gTasks[taskId].data[0]++;
     else
     {
-        if (GetLinkPlayerCount_2() > 3)
+        if (GetLinkPlayerCount_2() > MAX_LINK_PLAYERS - 1)
         {
             gTasks[taskId].data[0] = 0;
 
@@ -255,9 +257,9 @@ static void sub_80A9F10(u8 taskId)
     if (gReceivedRemoteLinkPlayers)
     {
         gContestPlayerMonIndex = GetMultiplayerId();
-        if (GetLinkPlayerCount() == 4)
+        if (GetLinkPlayerCount() == MAX_LINK_PLAYERS)
         {
-            gLinkContestFlags = 1;
+            gLinkContestFlags = LINK_CONTEST_FLAG_IS_LINK;
             SwitchTaskToFollowupFunc(taskId);
         }
     }
@@ -337,20 +339,20 @@ const u8 gUnknown_083C928E[][2] =
 const u8 gUnknown_083C9296[] = {0x08, 0x80, 0x08, 0x80, 0x10, 0x10, 0x30, 0xA8, 0x30, 0xA8, 0x30, 0xA8, 0x08, 0x80, 0x08, 0x80, 0x10, 0x88};
 const u8 gUnknown_083C92A8[] = {0x08, 0x18, 0x28, 0x38, 0x48, 0x58, 0x78, 0x88, 0x98};
 
-const struct SpriteSheet gUnknown_083C92B4[] = {Unknown_083C922D, 32, 0x4B0};
+const struct SpriteSheet gUnknown_083C92B4[] = {Unknown_083C922D, TILE_SIZE_4BPP, 0x4B0};
 const struct SpritePalette gUnknown_083C92BC[] = {Unknown_083C924E, 0x4B0};
 
 const struct OamData gOamData_83C92C4 =
     {
         .y = 0,
-        .affineMode = 0,
-        .objMode = 0,
-        .mosaic = 0,
-        .bpp = 0,
-        .shape = 0,
+        .affineMode = ST_OAM_AFFINE_OFF,
+        .objMode = ST_OAM_OBJ_NORMAL,
+        .mosaic = FALSE,
+        .bpp = ST_OAM_4BPP,
+        .shape = SPRITE_SHAPE(8x8),
         .x = 0,
         .matrixNum = 0,
-        .size = 0,
+        .size = SPRITE_SIZE(8x8),
         .tileNum = 0,
         .priority = 0,
         .paletteNum = 0,
@@ -439,15 +441,15 @@ static const u8 *const gMatsudaDebugMenuTextList3[] =
 static const struct OamData gUnknown_083C9400 =
     {
         .y = 0,
-        .affineMode = 0,
-        .objMode = 0,
-        .mosaic = 0,
-        .bpp = 0,
-        .shape = 1,
+        .affineMode = ST_OAM_AFFINE_OFF,
+        .objMode = ST_OAM_OBJ_NORMAL,
+        .mosaic = FALSE,
+        .bpp = ST_OAM_4BPP,
+        .shape = SPRITE_SHAPE(32x8),
         .x = 0,
         .matrixNum = 0,
-        .size = 1,
-        .tileNum = 1023,
+        .size = SPRITE_SIZE(32x8),
+        .tileNum = TOTAL_OBJ_TILE_COUNT - 1,
         .priority = 0,
         .paletteNum = 15,
         .affineParam = 0,
@@ -485,8 +487,8 @@ static void sub_80AA10C(void)
     u8 zero;
     u8 spriteId;
 
-    gPaletteFade.bufferTransferDisabled = 1;
-    SetVBlankCallback(0);
+    gPaletteFade.bufferTransferDisabled = TRUE;
+    SetVBlankCallback(NULL);
     sub_80A9F50();
     ScanlineEffect_Clear();
     ResetPaletteFade();
@@ -496,15 +498,15 @@ static void sub_80AA10C(void)
     sub_80A9FE4();
     SetVBlankCallback(sub_80AA090);
     SetMainCallback2(sub_80AA064);
-    gPaletteFade.bufferTransferDisabled = 0;
+    gPaletteFade.bufferTransferDisabled = FALSE;
     gContestMonPartyIndex = 0;
 
     if (!(gContestMons[0].nickname[0]))
-        SetContestants(0, 0);
+        SetContestants(CONTEST_CATEGORY_COOL, CONTEST_RANK_NORMAL);
 
     CreateContestMonFromParty(gContestMonPartyIndex);
 
-    for (i = 0; i < 6; i++)
+    for (i = 0; i < (s32)ARRAY_COUNT(gMatsudaDebugMenuTextList1); i++)
     {
         Text_InitWindowAndPrintText(&gMenuWindow, gMatsudaDebugMenuTextList1[i],
             (0xA * i + 0x2A), gMatsudaDebugMenuContestTopLeft[i][0],
@@ -519,13 +521,13 @@ static void sub_80AA10C(void)
     Text_InitWindowAndPrintText(&gMenuWindow, gMatsudaDebugMenu_BattlePointsText, 0xDC, zero, 0xC);
     LoadSpriteSheet(gUnknown_083C92B4);
     LoadSpritePalette(gUnknown_083C92BC);
-    sub_80AA280(3);
-    sub_80AA658(3);
-    sub_80AA614(3, zero);
+    sub_80AA280(CONTESTANT_COUNT - 1);
+    sub_80AA658(CONTESTANT_COUNT - 1);
+    sub_80AA614(CONTESTANT_COUNT - 1, zero);
     spriteId = CreateSprite(&gSpriteTemplate_83C92CC, gUnknown_083C9296[3], gUnknown_083C92A8[1], 5);
     gSprites[spriteId].data[0] = 1;
     gSprites[spriteId].data[1] = 1;
-    gSprites[spriteId].data[2] = 3;
+    gSprites[spriteId].data[2] = CONTESTANT_COUNT - 1;
     gSprites[spriteId].data[3] = zero; // only this assignment of zero is necessary. other replacements of 0 with zero do not change the asm, compiler will treat it the same.
 }
 
@@ -537,7 +539,7 @@ void sub_80AA280(u8 var) // no?
     StringCopy(gSharedMem, gMatsudaDebugMenu_StartText);
     StringAppend(gSharedMem, gContestMons[var].trainerName);
 
-    for (i = 0; i < 4; i++)
+    for (i = 0; i < CONTESTANT_COUNT; i++)
     {
         if (var == i)
             Text_InitWindowAndPrintText(&gMenuWindow, gSharedMem, 10 * i + 2, gUnknown_083C926E[i][0], gUnknown_083C926E[i][1]);
@@ -619,7 +621,7 @@ void sub_80AA658(u8 var)
     sub_80AA460(var);
     sub_80AA4A8(var);
 
-    for (i = 0; i < 4; i++)
+    for (i = 0; i < MAX_MON_MOVES; i++)
         sub_80AA4F0(var, i);
 }
 
@@ -647,12 +649,12 @@ void sub_80AA754(struct Sprite *sprite)
         break;
     case DPAD_UP:
         if (sprite->data[1] == 0)
-            sprite->data[1] = 8;
+            sprite->data[1] = (s32)ARRAY_COUNT(gUnknown_083C92E4) - 1;
         else
             sprite->data[1]--;
         break;
     case DPAD_DOWN:
-        if (sprite->data[1] == 8)
+        if (sprite->data[1] == (s32)ARRAY_COUNT(gUnknown_083C92E4) - 1)
             sprite->data[1] = 0;
         else
             sprite->data[1]++;
@@ -715,8 +717,8 @@ static u8 sub_80AA908(u32 a1, u8 a2, s8 a3) // first param is unused.
 {
     s16 val = a2 + a3;
 
-    if (val > 255)
-        val = 255;
+    if (val > MAX_CONDITION)
+        val = MAX_CONDITION;
     else if (val < 0)
         val = 0;
 
@@ -776,10 +778,10 @@ static u16 sub_80AAAC8(u32 a1, u16 a2, s8 a3) // first param is unused.
 {
     s16 val = a2 + a3;
 
-    if (val > 354)
+    if (val > MOVES_COUNT - 1)
         val = 1;
     else if (val < 0)
-        val = 354;
+        val = MOVES_COUNT - 1;
 
     return val;
 }
@@ -821,10 +823,10 @@ void sub_80AABF0(struct Sprite *sprite, s8 var2)
     s8 a = (var2 > 0) ? 1 : -1;
     s8 r4 = sprite->data[3] + a;
 
-    if (r4 < 0)
-        r4 = 0;
-    else if (r4 > 4)
-        r4 = 4;
+    if (r4 < CONTEST_CATEGORY_COOL)
+        r4 = CONTEST_CATEGORY_COOL;
+    else if (r4 > CONTEST_CATEGORY_TOUGH)
+        r4 = CONTEST_CATEGORY_TOUGH;
     sub_80AA5BC(r4);
     sprite->data[3] = r4;
     gSpecialVar_ContestCategory = sprite->data[3];
@@ -837,10 +839,10 @@ void sub_80AAC5C(struct Sprite *sprite, s8 var2)
 {
     if (var2 > 0)
         gSpecialVar_ContestRank++;
-    else if (gSpecialVar_ContestRank != 0)
+    else if (gSpecialVar_ContestRank != CONTEST_RANK_NORMAL)
         gSpecialVar_ContestRank--;
-    if (gSpecialVar_ContestRank > 3)
-        gSpecialVar_ContestRank = 3;
+    if (gSpecialVar_ContestRank > CONTEST_RANK_MASTER)
+        gSpecialVar_ContestRank = CONTEST_RANK_MASTER;
     sub_80AA5E8(gSpecialVar_ContestRank);
     SetContestants(gSpecialVar_ContestCategory, gSpecialVar_ContestRank);
     sub_80AA280(sprite->data[2]);
@@ -853,7 +855,7 @@ void sub_80AACC4(void)
     if (!gPaletteFade.active)
     {
         SetDebugMonForContest();
-        if (!(gLinkContestFlags & 1))
+        if (!(gLinkContestFlags & LINK_CONTEST_FLAG_IS_LINK))
             CalculateRound1Points(gSharedMem[0]);
         SetMainCallback2(CB2_StartContest);
     }
@@ -865,7 +867,7 @@ void sub_80AAD08(struct Sprite *sprite, s8 var2)
     {
         gSharedMem[0] = sprite->data[3];
         SetMainCallback2(sub_80AACC4);
-        BeginNormalPaletteFade(0xFFFFFFFF, 0, 0, 16, RGB(0, 0, 0));
+        BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB(0, 0, 0));
     }
 }
 
@@ -876,7 +878,7 @@ void sub_80AAD44(struct Sprite *sprite, s8 var2)
         int i;
 
         SetDebugMonForContest();
-        for (i = 0; i < 4; i++)
+        for (i = 0; i < CONTESTANT_COUNT; i++)
             gContestMonRound1Points[i] = CalculateContestantRound1Points(i, gSpecialVar_ContestCategory);
         SetMainCallback2(CB2_ReturnToFieldWithOpenMenu);
     }
@@ -891,7 +893,7 @@ void sub_80AAD84(u8 *string, u8 b, u8 c, u8 d)
     u8 sp20[32];
     u8 str2[2];
 
-    DmaClear32(3, (void *)(VRAM + 0x18000 - (d + 1) * 256), 0x100);
+    DmaClear32(3, (void *)(VRAM + VRAM_SIZE - (d + 1) * 256), 0x100);
 
     len = StringLength(string);
     if (len > 8)
@@ -902,13 +904,13 @@ void sub_80AAD84(u8 *string, u8 b, u8 c, u8 d)
         str2[0] = string[i];
         str2[1] = EOS;
         RenderTextHandleBold(sp0, str2);
-        DmaCopy32Defvars(3, sp20, (void *)(VRAM + 0x18000 - (d + 1) * 256 + i * 32), sizeof(sp0));
+        DmaCopy32Defvars(3, sp20, (void *)(VRAM + VRAM_SIZE - (d + 1) * 256 + i * 32), sizeof(sp0));
     }
 
     r7 = 124 - d * 2;
 
     gMain.oamBuffer[r7] = gUnknown_083C9400;
-    gMain.oamBuffer[r7].tileNum = 1024 - (d + 1) * 8;
+    gMain.oamBuffer[r7].tileNum = TOTAL_OBJ_TILE_COUNT - (d + 1) * 8;
     gMain.oamBuffer[r7].x = b;
     gMain.oamBuffer[r7].y = c;
 
@@ -925,10 +927,10 @@ void unref_sub_80AAEE8(s32 a, u8 b, u8 c, u8 d)
 
     if (a < 0)
     {
-        string[0] = 0xAE;
+        string[0] = CHAR_HYPHEN;
         offset = 1;
     }
-    ConvertIntToDecimalStringN(string + offset, (a < 0) ? -a : a, 0, 8);
+    ConvertIntToDecimalStringN(string + offset, (a < 0) ? -a : a, STR_CONV_MODE_LEFT_ALIGN, 8);
     sub_80AAD84(string, b, c, d);
 }
 
@@ -937,23 +939,23 @@ void sub_80AAF30(void)
     s32 i;
 
     gUnknown_0203856C = 1;
-    gContestPlayerMonIndex = 3;
+    gContestPlayerMonIndex = CONTESTANT_COUNT - 1;
     CreateContestMonFromParty(0);
 
-    for (i = 3; i > -1; i--)
-        gContestFinalStandings[i] = 3 - i;
+    for (i = CONTESTANT_COUNT - 1; i > -1; i--)
+        gContestFinalStandings[i] = CONTESTANT_COUNT - 1 - i;
 
-    for (i = 0; i < 3; i++)
+    for (i = 0; i < CONTESTANT_COUNT - 1; i++)
     {
         gContestMonRound1Points[i] = 0;
         gContestMonAppealPointTotals[i] = 0;
         gContestMonTotalPoints[i] = 0;
-        gContestMons[i] = gContestMons[3];
+        gContestMons[i] = gContestMons[CONTESTANT_COUNT - 1];
     }
 
-    gContestMonRound1Points[3] = 0x12C;
-    gContestMonAppealPointTotals[3] = 0x190;
-    gContestMonTotalPoints[3] = 0x190;
+    gContestMonRound1Points[CONTESTANT_COUNT - 1] = 0x12C;
+    gContestMonAppealPointTotals[CONTESTANT_COUNT - 1] = 0x190;
+    gContestMonTotalPoints[CONTESTANT_COUNT - 1] = 0x190;
     SaveContestWinner(CONTEST_SAVE_FOR_ARTIST);
 }
 
@@ -961,7 +963,7 @@ u8 MatsudaDebugMenu_SetHighScore(void)
 {
     sub_80AAF30();
     CloseMenu();
-    return 1;
+    return TRUE;
 }
 
 u8 MatsudaDebugMenu_ResetHighScore(void)
@@ -969,26 +971,26 @@ u8 MatsudaDebugMenu_ResetHighScore(void)
     s32 i;
 
     gUnknown_0203856C = 0;
-    for (i = 0; i < 4; i++)
+    for (i = 0; i < CONTESTANT_COUNT; i++)
     {
         gContestMonRound1Points[i] = 0;
         gContestMonAppealPointTotals[i] = 0;
         gContestMonTotalPoints[i] = 0;
     }
     CloseMenu();
-    return 1;
+    return TRUE;
 }
 
 u8 MatsudaDebugMenu_SetArtMuseumItems(void)
 {
     s32 i;
 
-    gContestPlayerMonIndex = 3;
+    gContestPlayerMonIndex = CONTESTANT_COUNT - 1;
     CreateContestMonFromParty(0);
-    for (i = 3; i > -1; i--)
-        gContestFinalStandings[i] = 3 - i;
-    for (gSpecialVar_ContestCategory = 0; gSpecialVar_ContestCategory < 5; gSpecialVar_ContestCategory++)
-        SaveContestWinner(0xFF);
+    for (i = CONTESTANT_COUNT - 1; i > -1; i--)
+        gContestFinalStandings[i] = CONTESTANT_COUNT - 1 - i;
+    for (gSpecialVar_ContestCategory = CONTEST_CATEGORY_COOL; gSpecialVar_ContestCategory < CONTEST_CATEGORIES_COUNT; gSpecialVar_ContestCategory++)
+        SaveContestWinner(CONTEST_SAVE_FOR_MUSEUM);
     CloseMenu();
-    return 1;
+    return TRUE;
 }

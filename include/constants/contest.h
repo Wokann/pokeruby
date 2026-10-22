@@ -3,6 +3,8 @@
 
 #define MAX_CONTEST_MOVE_HEARTS 8
 
+#define LINK_CONTEST_FLAG_IS_LINK       (1 << 0)
+
 enum
 {
     CONTEST_RANK_NORMAL,
