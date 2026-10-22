@@ -123,8 +123,8 @@ struct PokemonStorageSystemData {
     u16 wallpaperTilemap[360];
     u8 wallpaperChangeState;
     struct Sprite *movingMonSprite;
-    struct Sprite *partySprites[6]; // party
-    struct Sprite *boxMonsSprites[30]; // box
+    struct Sprite *partySprites[PARTY_SIZE]; // party
+    struct Sprite *boxMonsSprites[IN_BOX_COUNT]; // box
     struct Sprite **shiftMonSpritePtr;
     struct Sprite **releaseMonSpritePtr;
     u16 numIconsPerSpecies[MAX_MON_ICONS];
