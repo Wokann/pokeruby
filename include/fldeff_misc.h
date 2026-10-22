@@ -28,8 +28,8 @@ extern const struct SpritePalette gSpritePalette_SecretPower_Plant;
 extern const struct SpritePalette gSpritePalette_SandPillar;
 extern const u16 gTilesetPalettes_SecretBase[][16];
 
-extern const u8 gSandPillar0_Gfx[];
-extern const u8 gSandPillar1_Gfx[];
-extern const u8 gSandPillar2_Gfx[];
+extern const u8 gSandPillar0_Gfx[16 * 32 / 2];
+extern const u8 gSandPillar1_Gfx[16 * 32 / 2];
+extern const u8 gSandPillar2_Gfx[16 * 32 / 2];
 
 #endif //GUARD_FLDEFF_MISC_H
