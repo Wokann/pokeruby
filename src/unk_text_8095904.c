@@ -21,10 +21,10 @@ void sub_8095904(const u8 *src, u8 *dest, u8 bgOverride, u16 width, u8 bg, u8 *b
         for (i = 0; i < strlen; i++)
         {
             glyphs = (const u8 *)((u32)(gFont3LatinGlyphs) +
-                                  (u32)((src[i] & 0xfff0) * 0x40 + (src[i] & 0xf) * 0x20));
-            CpuCopy16(glyphs, dest, 32);
-            CpuCopy16(glyphs + 0x200, dest + width, 32);
-            dest += 32;
+                                  (u32)((src[i] & 0xfff0) * TILE_OFFSET_4BPP(2) + (src[i] & 0xf) * TILE_SIZE_4BPP));
+            CpuCopy16(glyphs, dest, TILE_SIZE_4BPP);
+            CpuCopy16(glyphs + TILE_OFFSET_4BPP(16), dest + width, TILE_SIZE_4BPP);
+            dest += TILE_SIZE_4BPP;
         }
     }
     else
@@ -33,24 +33,24 @@ void sub_8095904(const u8 *src, u8 *dest, u8 bgOverride, u16 width, u8 bg, u8 *b
         u16 size, j, r9, k;
         k = 0;
         bgHi = bg << 4;
-        size = strlen * 32;
+        size = strlen * TILE_SIZE_4BPP;
         for (j = 0; j < 2; j++)
         {
             for (i = 0; i < strlen; i++) // r5
             {
                 glyphs = (const u8 *)((u32)(gFont3LatinGlyphs) +
-                                      (u32)((src[i] & 0xfff0) * 0x40 + (src[i] & 0xf) * 0x20)) +
-                         (j * 0x200);
+                                      (u32)((src[i] & 0xfff0) * TILE_OFFSET_4BPP(2) + (src[i] & 0xf) * TILE_SIZE_4BPP)) +
+                         (j * TILE_OFFSET_4BPP(16));
 
-                for (r9 = 0; r9 < 32; r9++)
+                for (r9 = 0; r9 < TILE_SIZE_4BPP; r9++)
                 {
                     r3 = *glyphs & 0xf0;
                     r2 = *glyphs & 0x0f;
-                    if (r3 == 0)
+                    if (r3 == TEXT_COLOR_TRANSPARENT)
                     {
                         r3 = bgHi;
                     }
-                    if (r2 == 0)
+                    if (r2 == TEXT_COLOR_TRANSPARENT)
                     {
                         r2 = bg;
                     }
@@ -90,10 +90,10 @@ void unref_sub_8095A48(const u8 *src, u8 *dest, u8 bgOverride, u8 width, u8 *buf
         }
         while (i < 4)
         {
-            tmpBuffer[i++] = 0;
+            tmpBuffer[i++] = CHAR_SPACE;
         }
         tmpBuffer[i] = EOS;
-        sub_8095904(tmpBuffer, dest, bgOverride, 0x80, width, buffer);
-        dest += 0x100;
+        sub_8095904(tmpBuffer, dest, bgOverride, TILE_OFFSET_4BPP(4), width, buffer);
+        dest += TILE_OFFSET_4BPP(2 * 4);
     }
 }
