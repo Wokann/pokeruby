@@ -64,6 +64,8 @@
 #define POKEMON_NAME_LENGTH 10
 #define POKEMON_NAME_BUFFER_SIZE max(20, POKEMON_NAME_LENGTH + 1) // Frequently used buffer size. Larger than necessary
 #define PLAYER_NAME_LENGTH 7
+#define MOVE_NAME_LENGTH 12
+#define ABILITY_NAME_LENGTH 12
 #define TRAINER_NAME_LENGTH 10
 
 #define TRAINER_ID_LENGTH 4

@@ -2,6 +2,9 @@
 #include "global.h"
 #include "constants/trainers.h"
 #include "constants/rgb.h"
+#include "constants/characters.h"
+#include "constants/pokedex.h"
+#include "constants/pokemon.h"
 #include "decompress.h"
 #include "ewram.h"
 #include "random.h"
@@ -86,14 +89,14 @@ struct WatanabeEwram18000_2 {
     u8 unk9;
     u8 unkA;
     struct PlttData unkC;
-    u16 personality2[16];
+    u16 personality2[PLTT_SIZE_4BPP / sizeof(u16)];
 };
 
 #define eWatanabe17000 (*(struct WatanabeEwram17000 *)(gSharedMem + 0x17000))
 #define eWatanabe18000 (*(struct WatanabeEwram18000 *)(gSharedMem + 0x18000))
 #define eWatanabe18000_2 (*(struct WatanabeEwram18000_2 *)(gSharedMem + 0x18000))
 
-EWRAM_DATA u8 gUnknown_Debug_20389EC[0x20] = { 0 };
+EWRAM_DATA u8 gUnknown_Debug_20389EC[PLTT_SIZE_4BPP] = { 0 };
 EWRAM_DATA u8 gUnknown_Debug_2038A0C[0x10] = { 0 };
 EWRAM_DATA struct WatanabeEwram18000 * gUnknown_Debug_2038A1C = NULL;
 EWRAM_DATA struct WatanabeEwram18000_2 * gUnknown_Debug_2038A20 = NULL;
@@ -170,7 +173,7 @@ u8 byte_83F88EC[];
 u16 word_83F888C[];
 
 struct SpriteSheet stru_83F8828[] = {
-    {byte_83F88EC, 0x800, SPRITETAG_WATANABE},
+    {byte_83F88EC, 64 * TILE_SIZE_4BPP, SPRITETAG_WATANABE},
     {}
 };
 struct SpritePalette stru_83F8838[] = {
@@ -283,14 +286,14 @@ void debug_80C376C(u16 a0, u8 a1, u8 a2)
 
 void debug_80C3800(u16 a0, u8 a1, u8 a2)
 {
-    u8 sp00[11];
+    u8 sp00[POKEMON_NAME_LENGTH + 1];
     u8 i;
 
-    for (i = 0; i < 10; i++)
+    for (i = 0; i < POKEMON_NAME_LENGTH; i++)
         sp00[i] = CHAR_SPACE;
     sp00[i] = EOS;
 
-    for (i = 0; gSpeciesNames[a0][i] != EOS && i < 10; i++)
+    for (i = 0; gSpeciesNames[a0][i] != EOS && i < POKEMON_NAME_LENGTH; i++)
         sp00[i] = gSpeciesNames[a0][i];
 
     Menu_PrintText(sp00, a1, a2);
@@ -387,18 +390,18 @@ void InitSizeComparison(void)
     u16 imeBak;
     debug_80C35DC();
     gReservedSpritePaletteCount = 1;
-    LoadPalette(gUnknown_Debug_20389EC, 0x100, 0x20);
+    LoadPalette(gUnknown_Debug_20389EC, OBJ_PLTT_ID(0), PLTT_SIZE_4BPP);
 
     imeBak = REG_IME;
     REG_IME = 0;
     REG_IE |= INTR_FLAG_VBLANK;
     REG_IME = imeBak;
-    BeginNormalPaletteFade(0xFFFFFFFF, 0, 16, 0, RGB(0, 0, 0));
+    BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
     SetVBlankCallback(debug_80C3758);
     SetMainCallback2(debug_80C370C);
     REG_DISPCNT = DISPCNT_MODE_0 | DISPCNT_OBJ_1D_MAP | DISPCNT_BG0_ON | DISPCNT_OBJ_ON;
     taskId = CreateTask(debug_80C3A50, 0);
-    gTasks[taskId].data[0] = 0xfc;
+    gTasks[taskId].data[0] = NATIONAL_DEX_TREECKO;
 }
 
 const u8 gUnknown_Debug_083F7FDA[] = DTR("ひりつ", "SCALE");
@@ -813,7 +816,7 @@ void debug_80C3D2C(u8 taskId)
     if (JOY_NEW(B_BUTTON))
     {
         PlaySE(SE_SELECT);
-        BeginNormalPaletteFade(0xFFFFFFFF, 0, 0, 16, RGB(0, 0, 0));
+        BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
         SetMainCallback2(debug_80C370C);
         gTasks[taskId].func = debug_80C373C;
     }
@@ -851,8 +854,8 @@ void debug_80C3D2C(u8 taskId)
                 gTasks[taskId].data[6] -= 16;
             else
                 gTasks[taskId].data[6] -= 1;
-            if (gTasks[taskId].data[6] < 0x100)
-                gTasks[taskId].data[6] = 0x100;
+            if (gTasks[taskId].data[6] < Q_8_8(1.0))
+                gTasks[taskId].data[6] = Q_8_8(1.0);
         }
         else
         {
@@ -860,8 +863,8 @@ void debug_80C3D2C(u8 taskId)
                 gTasks[taskId].data[7] -= 16;
             else
                 gTasks[taskId].data[7] -= 1;
-            if (gTasks[taskId].data[7] < 0x100)
-                gTasks[taskId].data[7] = 0x100;
+            if (gTasks[taskId].data[7] < Q_8_8(1.0))
+                gTasks[taskId].data[7] = Q_8_8(1.0);
         }
     }
     else if (JOY_REPEAT(DPAD_UP))
@@ -888,20 +891,20 @@ void debug_80C3D2C(u8 taskId)
     }
     else if (JOY_REPEAT(START_BUTTON))
     {
-        if (gTasks[taskId].data[0] < 0x182)
+        if (gTasks[taskId].data[0] < NATIONAL_DEX_COUNT)
             gTasks[taskId].data[0]++;
         else
-            gTasks[taskId].data[0] = 1;
+            gTasks[taskId].data[0] = NATIONAL_DEX_BULBASAUR;
         DestroySprite(gSprites + gTasks[taskId].data[2]);
         DestroySprite(gSprites + gTasks[taskId].data[3]);
         gTasks[taskId].func = debug_80C3A50;
     }
     else if (JOY_REPEAT(SELECT_BUTTON))
     {
-        if (gTasks[taskId].data[0] > 1)
+        if (gTasks[taskId].data[0] > NATIONAL_DEX_BULBASAUR)
             gTasks[taskId].data[0]--;
         else
-            gTasks[taskId].data[0] = 0x182;
+            gTasks[taskId].data[0] = NATIONAL_DEX_COUNT;
         DestroySprite(gSprites + gTasks[taskId].data[2]);
         DestroySprite(gSprites + gTasks[taskId].data[3]);
         gTasks[taskId].func = debug_80C3A50;
@@ -930,7 +933,7 @@ void debug_80C405C(u8 * dest, u16 species)
 {
     u8 i;
 
-    for (i = 0; i < 10; i++)
+    for (i = 0; i < POKEMON_NAME_LENGTH; i++)
         dest[i] = CHAR_SPACE;
     dest[i] = EOS;
 
@@ -938,7 +941,7 @@ void debug_80C405C(u8 * dest, u16 species)
 
     if (species != SPECIES_NONE)
     {
-        for (i = 0; gSpeciesNames[species][i] != EOS && i < 10; i++)
+        for (i = 0; gSpeciesNames[species][i] != EOS && i < POKEMON_NAME_LENGTH; i++)
             dest[i] = gSpeciesNames[species][i];
     }
 }
@@ -985,7 +988,7 @@ void InitBattleForDebug(void)
     gUnknown_Debug_2038A0C[5] = 0;
     gUnknown_Debug_2038A0C[6] = 0;
     gUnknown_Debug_2038A0C[7] = 0;
-    gUnknown_Debug_2038A0C[8] = 0;
+    gUnknown_Debug_2038A0C[8] = MALE;
     gUnknown_Debug_2038A0C[12] = 0;
     byte_3005E30 = 0;
     ZeroPlayerPartyMons();
@@ -1014,10 +1017,10 @@ const u8 gUnknown_Debug_083F8058[] = DTR("{COLOR BLUE}2VS2つうしんたいせ�
 
 const struct WatanabeDebugMenuItem gUnknown_Debug_083F8068[] = {
 	{gUnknown_Debug_083F802E, {.type1 = {0x00, 0x01}}},
-	{gUnknown_Debug_083F8036, {.type1 = {0x08, 0x01}}},
-	{gUnknown_Debug_083F803F, {.type1 = {0x09, 0x02}}},
-	{gUnknown_Debug_083F8048, {.type1 = {0x0A, 0x01}}},
-	{gUnknown_Debug_083F8058, {.type1 = {0x0B, 0x02}}}
+	{gUnknown_Debug_083F8036, {.type1 = {BATTLE_TYPE_TRAINER, 0x01}}},
+	{gUnknown_Debug_083F803F, {.type1 = {BATTLE_TYPE_TRAINER | BATTLE_TYPE_DOUBLE, 0x02}}},
+	{gUnknown_Debug_083F8048, {.type1 = {BATTLE_TYPE_TRAINER | BATTLE_TYPE_LINK, 0x01}}},
+	{gUnknown_Debug_083F8058, {.type1 = {BATTLE_TYPE_TRAINER | BATTLE_TYPE_LINK | BATTLE_TYPE_DOUBLE, 0x02}}}
 };
 
 const u8 gUnknown_Debug_083F8090[] = DTR("きほんタイプ", "Base type");
@@ -1055,15 +1058,15 @@ const u8 gUnknown_Debug_083F8141[] = DTR("どうくつ", "CAVE");
 const u8 gUnknown_Debug_083F8146[] = DTR("そのた", "OTHER");
 
 const struct WatanabeDebugMenuItem gUnknown_Debug_083F814C[] = {
-	{gUnknown_Debug_083F8128, {.type3 = 0x0}},
-	{gUnknown_Debug_083F812B, {.type3 = 0x1}},
-	{gUnknown_Debug_083F8132, {.type3 = 0x2}},
-	{gUnknown_Debug_083F8135, {.type3 = 0x3}},
-	{gUnknown_Debug_083F8138, {.type3 = 0x4}},
-	{gUnknown_Debug_083F813B, {.type3 = 0x5}},
-	{gUnknown_Debug_083F813E, {.type3 = 0x6}},
-	{gUnknown_Debug_083F8141, {.type3 = 0x7}},
-	{gUnknown_Debug_083F8146, {.type3 = 0x8}}
+	{gUnknown_Debug_083F8128, {.type3 = BATTLE_ENVIRONMENT_GRASS}},
+	{gUnknown_Debug_083F812B, {.type3 = BATTLE_ENVIRONMENT_LONG_GRASS}},
+	{gUnknown_Debug_083F8132, {.type3 = BATTLE_ENVIRONMENT_SAND}},
+	{gUnknown_Debug_083F8135, {.type3 = BATTLE_ENVIRONMENT_UNDERWATER}},
+	{gUnknown_Debug_083F8138, {.type3 = BATTLE_ENVIRONMENT_WATER}},
+	{gUnknown_Debug_083F813B, {.type3 = BATTLE_ENVIRONMENT_POND}},
+	{gUnknown_Debug_083F813E, {.type3 = BATTLE_ENVIRONMENT_MOUNTAIN}},
+	{gUnknown_Debug_083F8141, {.type3 = BATTLE_ENVIRONMENT_CAVE}},
+	{gUnknown_Debug_083F8146, {.type3 = BATTLE_ENVIRONMENT_BUILDING}}
 };
 
 void debug_80C41D4(void)
@@ -1088,8 +1091,8 @@ void debug_80C4214(UNUSED u8 a0)
     REG_WIN0V = 0;
     REG_WIN1H = 0;
     REG_WIN1V = 0;
-    REG_WININ = 0x1111;
-    REG_WINOUT = 0x0031;
+    REG_WININ = WININ_WIN0_BG0 | WININ_WIN0_OBJ | WININ_WIN1_BG0 | WININ_WIN1_OBJ;
+    REG_WINOUT = WINOUT_WIN01_BG0 | WINOUT_WIN01_OBJ | WINOUT_WIN01_CLR;
     REG_BLDCNT = BLDCNT_TGT1_BG0 | BLDCNT_TGT1_BD | BLDCNT_EFFECT_DARKEN;
     REG_BLDALPHA = 0;
     REG_BLDY = 7;
@@ -1102,8 +1105,8 @@ void debug_80C4214(UNUSED u8 a0)
     SetVBlankCallback(debug_80C3758);
     SetMainCallback2(debug_80C370C);
     REG_DISPCNT = DISPCNT_MODE_0 | DISPCNT_OBJ_1D_MAP | DISPCNT_BG0_ON | DISPCNT_OBJ_ON | DISPCNT_WIN0_ON | DISPCNT_WIN1_ON;
-    REG_WIN0H = 0x01EF;
-    REG_WIN0V = 0x819F;
+    REG_WIN0H = WIN_RANGE(1, 239);
+    REG_WIN0V = WIN_RANGE(129, 159);
 }
 
 void debug_80C42B8(u8 taskId)
@@ -1127,8 +1130,8 @@ void debug_80C42B8(u8 taskId)
 void debug_80C4348(u8 taskId)
 {
     debug_80C38E4(gUnknown_Debug_2038A0C[1] * 2 + 3, 1, 1, 14, 1);
-    REG_WIN1H = 0x0177;
-    REG_WIN1V = 0x017F;
+    REG_WIN1H = WIN_RANGE(1, 119);
+    REG_WIN1V = WIN_RANGE(1, 127);
     gTasks[taskId].func = debug_80C43A8;
 }
 
@@ -1164,7 +1167,7 @@ void debug_80C43A8(u8 taskId)
         gUnknown_Debug_2038A0C[1]--;
         gTasks[taskId].func = debug_80C4348;
     }
-    else if (JOY_REPEAT(DPAD_DOWN) && gUnknown_Debug_2038A0C[1] < 5 && GetMonData(gPlayerParty + gUnknown_Debug_2038A0C[1], MON_DATA_SPECIES) != SPECIES_NONE)
+    else if (JOY_REPEAT(DPAD_DOWN) && gUnknown_Debug_2038A0C[1] < PARTY_SIZE - 1 && GetMonData(gPlayerParty + gUnknown_Debug_2038A0C[1], MON_DATA_SPECIES) != SPECIES_NONE)
     {
         gUnknown_Debug_2038A0C[1]++;
         gTasks[taskId].func = debug_80C4348;
@@ -1174,8 +1177,8 @@ void debug_80C43A8(u8 taskId)
 void debug_80C44EC(u8 taskId)
 {
     debug_80C38E4(gUnknown_Debug_2038A0C[2] * 2 + 3, 16, 1, 14, 1);
-    REG_WIN1H = 0x79EF;
-    REG_WIN1V = 0x017F;
+    REG_WIN1H = WIN_RANGE(121, 239);
+    REG_WIN1V = WIN_RANGE(1, 127);
     gTasks[taskId].func = debug_80C4550;
 }
 
@@ -1211,7 +1214,7 @@ void debug_80C4550(u8 taskId)
         gUnknown_Debug_2038A0C[2]--;
         gTasks[taskId].func = debug_80C44EC;
     }
-    else if (JOY_REPEAT(DPAD_DOWN) && gUnknown_Debug_2038A0C[2] < 5 && GetMonData(gEnemyParty + gUnknown_Debug_2038A0C[2], MON_DATA_SPECIES) != SPECIES_NONE)
+    else if (JOY_REPEAT(DPAD_DOWN) && gUnknown_Debug_2038A0C[2] < PARTY_SIZE - 1 && GetMonData(gEnemyParty + gUnknown_Debug_2038A0C[2], MON_DATA_SPECIES) != SPECIES_NONE)
     {
         gUnknown_Debug_2038A0C[2]++;
         gTasks[taskId].func = debug_80C44EC;
@@ -1285,8 +1288,8 @@ void debug_80C47BC(u8 taskId)
 void debug_80C48A0(u8 taskId)
 {
     debug_80C38E4(2 * gUnknown_Debug_2038A0C[3] + 3, 1, 1, 14, 1);
-    REG_WIN1H = 0x0177;
-    REG_WIN1V = 0x017F;
+    REG_WIN1H = WIN_RANGE(1, 119);
+    REG_WIN1V = WIN_RANGE(1, 127);
     gTasks[taskId].func = debug_80C4900;
 }
 
@@ -1295,7 +1298,7 @@ void debug_80C4900(u8 taskId)
     if (JOY_NEW(B_BUTTON))
     {
         PlaySE(SE_SELECT);
-        BeginNormalPaletteFade(0xFFFFFFFF, 0, 0, 16, RGB(0, 0, 0));
+        BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
         SetMainCallback2(debug_80C370C);
         LoadPlayerParty();
         gSaveBlock2.playerGender = gUnknown_Debug_2038A0C[13];
@@ -1334,8 +1337,8 @@ void debug_80C4900(u8 taskId)
 void debug_80C4A60(u8 taskId)
 {
     debug_80C38E4(gUnknown_Debug_2038A0C[5] * 2 + 3, 16, 1, 14, 1);
-    REG_WIN1H = 0x79EF;
-    REG_WIN1V = 0x017F;
+    REG_WIN1H = WIN_RANGE(121, 239);
+    REG_WIN1V = WIN_RANGE(1, 127);
     gTasks[taskId].func = debug_80C4AC4;
 }
 
@@ -1382,7 +1385,7 @@ void debug_80C4AC4(u8 taskId)
         }
         gTasks[taskId].func = debug_80C4A60;
     }
-    else if (JOY_REPEAT(DPAD_DOWN) && gUnknown_Debug_2038A0C[5] < 9)
+    else if (JOY_REPEAT(DPAD_DOWN) && gUnknown_Debug_2038A0C[5] < (s32)ARRAY_COUNT(gUnknown_Debug_083F80D8) - 1)
     {
         if (gUnknown_Debug_2038A0C[5] < 5)
             gUnknown_Debug_2038A0C[5]++;
@@ -1403,7 +1406,7 @@ void debug_80C4C44(u8 a0)
 
     for (i = 0; i < 6; i++)
     {
-        if (i + a0 < 10)
+        if (i + a0 < (s32)ARRAY_COUNT(gUnknown_Debug_083F80D8))
         {
             for (j = 0; gUnknown_Debug_083F80D8[i + a0].text[j] != EOS && j < 12; j++)
             {
@@ -1415,7 +1418,7 @@ void debug_80C4C44(u8 a0)
             }
             sp00[14] = EOS;
             sp00[0] = EXT_CTRL_CODE_BEGIN;
-            sp00[1] = 0x01;
+            sp00[1] = EXT_CTRL_CODE_COLOR;
             if (byte_3005E30 & (1 << (i + a0)))
                 sp00[2] = 0x03;
             else
@@ -1446,8 +1449,8 @@ void debug_80C4D14(u8 taskId)
 void debug_80C4DB8(u8 taskId)
 {
     debug_80C38E4(2 * gUnknown_Debug_2038A0C[7] + 3, 1, 1, 14, 1);
-    REG_WIN1H = 0x0177;
-    REG_WIN1V = 0x017F;
+    REG_WIN1H = WIN_RANGE(1, 119);
+    REG_WIN1V = WIN_RANGE(1, 127);
     gTasks[taskId].func = debug_80C4E18;
 }
 
@@ -1475,7 +1478,7 @@ void debug_80C4E18(u8 taskId)
         }
         gTasks[taskId].func = debug_80C4DB8;
     }
-    else if (JOY_REPEAT(DPAD_DOWN) && gUnknown_Debug_2038A0C[7] < 8)
+    else if (JOY_REPEAT(DPAD_DOWN) && gUnknown_Debug_2038A0C[7] < (s32)ARRAY_COUNT(gUnknown_Debug_083F814C) - 1)
     {
         if (gUnknown_Debug_2038A0C[7] < 5)
             gUnknown_Debug_2038A0C[7]++;
@@ -1495,7 +1498,7 @@ void debug_80C4F00(u8 a0)
 
     for (i = 0; i < 6; i++)
     {
-        if (i < 9)
+        if (i < (s32)ARRAY_COUNT(gUnknown_Debug_083F814C))
             Menu_PrintText(gUnknown_Debug_083F814C[i + a0].text, 2, 2 * i + 3);
     }
 }
@@ -1527,8 +1530,8 @@ void debug_80C4F48(u8 taskId)
 void debug_80C5038(u8 taskId)
 {
     debug_80C38E4(gUnknown_Debug_2038A0C[8] * 2 + 3, 1, 1, 14, 1);
-    REG_WIN1H = 0x0177;
-    REG_WIN1V = 0x017F;
+    REG_WIN1H = WIN_RANGE(1, 119);
+    REG_WIN1V = WIN_RANGE(1, 127);
     gTasks[taskId].func = debug_80C5098;
 }
 
@@ -1544,12 +1547,12 @@ void debug_80C5098(u8 taskId)
         gSaveBlock2.playerGender = gUnknown_Debug_2038A0C[8];
         gTasks[taskId].func = debug_80C42B8;
     }
-    else if (JOY_REPEAT(DPAD_UP) && gUnknown_Debug_2038A0C[8] > 0)
+    else if (JOY_REPEAT(DPAD_UP) && gUnknown_Debug_2038A0C[8] > MALE)
     {
         gUnknown_Debug_2038A0C[8]--;
         gTasks[taskId].func = debug_80C5038;
     }
-    else if (JOY_REPEAT(DPAD_DOWN) && gUnknown_Debug_2038A0C[8] < 1)
+    else if (JOY_REPEAT(DPAD_DOWN) && gUnknown_Debug_2038A0C[8] < FEMALE)
     {
         gUnknown_Debug_2038A0C[8]++;
         gTasks[taskId].func = debug_80C5038;
@@ -1594,12 +1597,12 @@ void debug_80C5208(void)
 
     gUnknown_Debug_2038A1C = &eWatanabe18000;
 
-    for (i = 0; i < 64; i++)
+    for (i = 0; i < (s32)ARRAY_COUNT(gUnknown_Debug_2038A1C->unk64); i++)
     {
         gUnknown_Debug_2038A1C->unk64[i] = 0;
     }
 
-    gUnknown_Debug_2038A1C->unk64[0] = 0xfc;
+    gUnknown_Debug_2038A1C->unk64[0] = NATIONAL_DEX_TREECKO;
     gUnknown_Debug_2038A1C->unk64[3] = gSaveBlock2.playerTrainerId[0] | (gSaveBlock2.playerTrainerId[1] << 8) | (gSaveBlock2.playerTrainerId[2] << 16) | (gSaveBlock2.playerTrainerId[3] << 24);
     gUnknown_Debug_2038A1C->unk64[4] = (Random() << 16) | Random();
     gUnknown_Debug_2038A1C->unk64[1] = 1;
@@ -1625,10 +1628,10 @@ bool8 debug_80C527C(struct Pokemon *pokemon)
 }
 
 const u8 Str_83F8237[] = _("Kind");
-const struct WatanabeDebugMenuItemSubstruct _83F823C = {1, 0x00000182, 0x00, 0x03};
+const struct WatanabeDebugMenuItemSubstruct _83F823C = {NATIONAL_DEX_BULBASAUR, NATIONAL_DEX_COUNT, 0x00, 0x03};
 
 const u8 Str_83F8248[] = _("Level");
-const struct WatanabeDebugMenuItemSubstruct _83F8250 = {1, 0x00000064, 0x00, 0x03};
+const struct WatanabeDebugMenuItemSubstruct _83F8250 = {MIN_LEVEL, MAX_LEVEL, 0x00, 0x03};
 
 const u8 Str_83F825C[] = _("EXP Points");
 const struct WatanabeDebugMenuItemSubstruct _83F8268 = {1, 0x001E8480, 0x00, 0x07};
@@ -1643,19 +1646,19 @@ const u8 Str_83F829C[] = _("Sex");
 const struct WatanabeDebugMenuItemSubstruct _83F82A0 = {0, 0x00000002, 0x00, 0xFF};
 
 const u8 Str_83F82AC[] = _("Character");
-const struct WatanabeDebugMenuItemSubstruct _83F82B8 = {0, 0x00000018, 0x00, 0xFF};
+const struct WatanabeDebugMenuItemSubstruct _83F82B8 = {NATURE_HARDY, NUM_NATURES - 1, 0x00, 0xFF};
 
 const u8 Str_83F82C4[] = _("Move1");
-const struct WatanabeDebugMenuItemSubstruct _83F82CC = {0, 0x00000162, 0x00, 0x03};
+const struct WatanabeDebugMenuItemSubstruct _83F82CC = {MOVE_NONE, MOVES_COUNT - 1, 0x00, 0x03};
 
 const u8 Str_83F82D8[] = _("Move2");
-const struct WatanabeDebugMenuItemSubstruct _83F82E0 = {0, 0x00000162, 0x00, 0x03};
+const struct WatanabeDebugMenuItemSubstruct _83F82E0 = {MOVE_NONE, MOVES_COUNT - 1, 0x00, 0x03};
 
 const u8 Str_83F82EC[] = _("Move3");
-const struct WatanabeDebugMenuItemSubstruct _83F82F4 = {0, 0x00000162, 0x00, 0x03};
+const struct WatanabeDebugMenuItemSubstruct _83F82F4 = {MOVE_NONE, MOVES_COUNT - 1, 0x00, 0x03};
 
 const u8 Str_83F8300[] = _("Move4");
-const struct WatanabeDebugMenuItemSubstruct _83F8308 = {0, 0x00000162, 0x00, 0x03};
+const struct WatanabeDebugMenuItemSubstruct _83F8308 = {MOVE_NONE, MOVES_COUNT - 1, 0x00, 0x03};
 
 const u8 Str_83F8314[] = _("Hold");
 const struct WatanabeDebugMenuItemSubstruct _83F831C = {0, 0x000000FF, 0x00, 0x03};
@@ -1664,67 +1667,67 @@ const u8 Str_83F8328[] = _("SP. Ability");
 const struct WatanabeDebugMenuItemSubstruct _83F8334 = {0, 0x00000001, 0x00, 0xFF};
 
 const u8 Str_83F8340[] = _("HPrnd");
-const struct WatanabeDebugMenuItemSubstruct _83F8348 = {0, 0x0000001F, 0x00, 0x02};
+const struct WatanabeDebugMenuItemSubstruct _83F8348 = {0, MAX_PER_STAT_IVS, 0x00, 0x02};
 
 const u8 Str_83F8354[] = _("HPexp");
-const struct WatanabeDebugMenuItemSubstruct _83F835C = {0, 0x000000FF, 0x00, 0x03};
+const struct WatanabeDebugMenuItemSubstruct _83F835C = {0, MAX_PER_STAT_EVS, 0x00, 0x03};
 
 const u8 Str_83F8368[] = _("ATKrnd");
-const struct WatanabeDebugMenuItemSubstruct _83F8370 = {0, 0x0000001F, 0x00, 0x02};
+const struct WatanabeDebugMenuItemSubstruct _83F8370 = {0, MAX_PER_STAT_IVS, 0x00, 0x02};
 
 const u8 Str_83F837C[] = _("ATKexp");
-const struct WatanabeDebugMenuItemSubstruct _83F8384 = {0, 0x000000FF, 0x00, 0x03};
+const struct WatanabeDebugMenuItemSubstruct _83F8384 = {0, MAX_PER_STAT_EVS, 0x00, 0x03};
 
 const u8 Str_83F8390[] = _("DEFrnd");
-const struct WatanabeDebugMenuItemSubstruct _83F8398 = {0, 0x0000001F, 0x00, 0x02};
+const struct WatanabeDebugMenuItemSubstruct _83F8398 = {0, MAX_PER_STAT_IVS, 0x00, 0x02};
 
 const u8 Str_83F83A4[] = _("DEFexp");
-const struct WatanabeDebugMenuItemSubstruct _83F83AC = {0, 0x000000FF, 0x00, 0x03};
+const struct WatanabeDebugMenuItemSubstruct _83F83AC = {0, MAX_PER_STAT_EVS, 0x00, 0x03};
 
 const u8 Str_83F83B8[] = _("SPDrnd");
-const struct WatanabeDebugMenuItemSubstruct _83F83C0 = {0, 0x0000001F, 0x00, 0x02};
+const struct WatanabeDebugMenuItemSubstruct _83F83C0 = {0, MAX_PER_STAT_IVS, 0x00, 0x02};
 
 const u8 Str_83F83CC[] = _("SPDexp");
-const struct WatanabeDebugMenuItemSubstruct _83F83D4 = {0, 0x000000FF, 0x00, 0x03};
+const struct WatanabeDebugMenuItemSubstruct _83F83D4 = {0, MAX_PER_STAT_EVS, 0x00, 0x03};
 
 const u8 Str_83F83E0[] = _("SP. ATK$rnd");
-const struct WatanabeDebugMenuItemSubstruct _83F83EC = {0, 0x0000001F, 0x00, 0x02};
+const struct WatanabeDebugMenuItemSubstruct _83F83EC = {0, MAX_PER_STAT_IVS, 0x00, 0x02};
 
 const u8 Str_83F83F8[] = _("SP. ATK$exp");
-const struct WatanabeDebugMenuItemSubstruct _83F8404 = {0, 0x000000FF, 0x00, 0x03};
+const struct WatanabeDebugMenuItemSubstruct _83F8404 = {0, MAX_PER_STAT_EVS, 0x00, 0x03};
 
 const u8 Str_83F8410[] = _("SP. DEF$rnd");
-const struct WatanabeDebugMenuItemSubstruct _83F841C = {0, 0x0000001F, 0x00, 0x02};
+const struct WatanabeDebugMenuItemSubstruct _83F841C = {0, MAX_PER_STAT_IVS, 0x00, 0x02};
 
 const u8 Str_83F8428[] = _("SP. DEF$exp");
-const struct WatanabeDebugMenuItemSubstruct _83F8434 = {0, 0x000000FF, 0x00, 0x03};
+const struct WatanabeDebugMenuItemSubstruct _83F8434 = {0, MAX_PER_STAT_EVS, 0x00, 0x03};
 
 const u8 Str_83F8440[] = _("Cool");
-const struct WatanabeDebugMenuItemSubstruct _83F8448 = {0, 0x000000FF, 0x00, 0x03};
+const struct WatanabeDebugMenuItemSubstruct _83F8448 = {0, MAX_CONDITION, 0x00, 0x03};
 
 const u8 Str_83F8454[] = _("Beauty");
-const struct WatanabeDebugMenuItemSubstruct _83F845C = {0, 0x000000FF, 0x00, 0x03};
+const struct WatanabeDebugMenuItemSubstruct _83F845C = {0, MAX_CONDITION, 0x00, 0x03};
 
 const u8 Str_83F8468[] = _("Cute");
-const struct WatanabeDebugMenuItemSubstruct _83F8470 = {0, 0x000000FF, 0x00, 0x03};
+const struct WatanabeDebugMenuItemSubstruct _83F8470 = {0, MAX_CONDITION, 0x00, 0x03};
 
 const u8 Str_83F847C[] = _("Smart");
-const struct WatanabeDebugMenuItemSubstruct _83F8484 = {0, 0x000000FF, 0x00, 0x03};
+const struct WatanabeDebugMenuItemSubstruct _83F8484 = {0, MAX_CONDITION, 0x00, 0x03};
 
 const u8 Str_83F8490[] = _("Tough");
-const struct WatanabeDebugMenuItemSubstruct _83F8498 = {0, 0x000000FF, 0x00, 0x03};
+const struct WatanabeDebugMenuItemSubstruct _83F8498 = {0, MAX_CONDITION, 0x00, 0x03};
 
 const u8 Str_83F84A4[] = _("Sheen");
-const struct WatanabeDebugMenuItemSubstruct _83F84AC = {0, 0x000000FF, 0x00, 0x03};
+const struct WatanabeDebugMenuItemSubstruct _83F84AC = {0, MAX_SHEEN, 0x00, 0x03};
 
 const u8 Str_83F84B8[] = _("Tameness");
-const struct WatanabeDebugMenuItemSubstruct _83F84C4 = {0, 0x000000FF, 0x00, 0x03};
+const struct WatanabeDebugMenuItemSubstruct _83F84C4 = {0, MAX_FRIENDSHIP, 0x00, 0x03};
 
 const u8 Str_83F84D0[] = _("{PK}RUS");
 const struct WatanabeDebugMenuItemSubstruct _83F84D8 = {0, 0x000000FF, 0x00, 0x03};
 
 const u8 Str_83F84E4[] = _("EGG$");
-const struct WatanabeDebugMenuItemSubstruct _83F84EC = {0, 0x00000001, 0x00, 0xFF};
+const struct WatanabeDebugMenuItemSubstruct _83F84EC = {FALSE, TRUE, 0x00, 0xFF};
 
 const u8 Str_83F84F8[] = _("Status");
 const struct WatanabeDebugMenuItemSubstruct _83F8500 = {0, 0x00000006, 0x00, 0xFF};
@@ -1781,27 +1784,27 @@ const struct WatanabeDebugMenuItem gUnknown_Debug_083F8554[] = {
 };
 
 const u8 gUnknown_Debug_083F866C[] = {
-    0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0xFF
+    0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, EOS
 };
 
 const u8 gUnknown_Debug_083F8674[] = {
-    0x22, 0x1F, 0x20, 0xFF
+    0x22, 0x1F, 0x20, EOS
 };
 
 const u8 gUnknown_Debug_083F8678[] = {
-    0x07, 0x08, 0x09, 0x0A, 0x0B, 0x0C, 0xFF
+    0x07, 0x08, 0x09, 0x0A, 0x0B, 0x0C, EOS
 };
 
 const u8 gUnknown_Debug_083F867F[] = {
-    0x0D, 0x0E, 0x0F, 0x10, 0x11, 0x12, 0xFE, 0xFF
+    0x0D, 0x0E, 0x0F, 0x10, 0x11, 0x12, 0xFE, EOS
 };
 
 const u8 gUnknown_Debug_083F8687[] = {
-    0x13, 0x14, 0x15, 0x16, 0x17, 0x18, 0xFD, 0xFF
+    0x13, 0x14, 0x15, 0x16, 0x17, 0x18, 0xFD, EOS
 };
 
 const u8 gUnknown_Debug_083F868F[] = {
-    0x19, 0x1A, 0x1B, 0x1C, 0x1D, 0x1E, 0xFF
+    0x19, 0x1A, 0x1B, 0x1C, 0x1D, 0x1E, EOS
 };
 
 const struct WatanabeDebugMenuItem gUnknown_Debug_083F8698[] = {
@@ -1832,13 +1835,13 @@ const u8 gUnknown_Debug_083F86E0[] = _("PSN2");
 #endif
 
 const struct WatanabeDebugMenuItem gUnknown_Debug_083F86E8[] = {
-    {gUnknown_Debug_083F86C8, {.type3 = 0x0}},
-    {gUnknown_Debug_083F86CC, {.type3 = 0x1}},
-    {gUnknown_Debug_083F86D0, {.type3 = 0x8}},
-    {gUnknown_Debug_083F86D4, {.type3 = 0x10}},
-    {gUnknown_Debug_083F86D8, {.type3 = 0x20}},
-    {gUnknown_Debug_083F86DC, {.type3 = 0x40}},
-    {gUnknown_Debug_083F86E0, {.type3 = 0x80}}
+    {gUnknown_Debug_083F86C8, {.type3 = STATUS1_NONE}},
+    {gUnknown_Debug_083F86CC, {.type3 = STATUS1_SLEEP_TURN(1)}},
+    {gUnknown_Debug_083F86D0, {.type3 = STATUS1_POISON}},
+    {gUnknown_Debug_083F86D4, {.type3 = STATUS1_BURN}},
+    {gUnknown_Debug_083F86D8, {.type3 = STATUS1_FREEZE}},
+    {gUnknown_Debug_083F86DC, {.type3 = STATUS1_PARALYSIS}},
+    {gUnknown_Debug_083F86E0, {.type3 = STATUS1_TOXIC_POISON}}
 };
 
 #if (ENGLISH && REVISION == 0)
@@ -1853,7 +1856,7 @@ void InitCreatePokemon(void)
     u8 sp04[] = _("Create POKéMON   LR:Shift  START:Add");
 
     debug_80C35DC();
-    BeginNormalPaletteFade(0xFFFFFFFF, 0, 16, 0, RGB(0, 0, 0));
+    BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
     REG_BLDCNT = 0x0000;
     REG_BLDALPHA = 0x0000;
     REG_BLDY = 0x0000;
@@ -1902,7 +1905,7 @@ void debug_80C53F0(u8 taskId)
     }
     else if (JOY_NEW(B_BUTTON))
     {
-        BeginNormalPaletteFade(0xFFFFFFFF, 0, 0, 16, RGB(0, 0, 0));
+        BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
         SetMainCallback2(debug_80C370C);
         gTasks[taskId].func = debug_80C373C;
     }
@@ -1922,8 +1925,8 @@ void debug_80C53F0(u8 taskId)
     else if (JOY_NEW(SELECT_BUTTON))
     {
         u32 r4 = gUnknown_Debug_2038A1C->unk64[0];
-        GetSetPokedexFlag(r4, 2);
-        GetSetPokedexFlag(r4, 3);
+        GetSetPokedexFlag(r4, FLAG_SET_SEEN);
+        GetSetPokedexFlag(r4, FLAG_SET_CAUGHT);
         PlaySE(SE_SELECT);
     }
     else if (JOY_NEW(DPAD_UP))
@@ -1940,7 +1943,7 @@ void debug_80C53F0(u8 taskId)
         gUnknown_Debug_2038A1C->unk169 = 0;
         gTasks[taskId].func = debug_80C53C0;
     }
-    else if (JOY_NEW(R_BUTTON) && gUnknown_Debug_2038A1C->unk168 < 5)
+    else if (JOY_NEW(R_BUTTON) && gUnknown_Debug_2038A1C->unk168 < (s32)ARRAY_COUNT(gUnknown_Debug_083F8698) - 1)
     {
         gUnknown_Debug_2038A1C->unk168++;
         gUnknown_Debug_2038A1C->unk169 = 0;
@@ -2043,9 +2046,9 @@ u8 debug_80C5738(u8 * a0, u8 a1, u8 a2)
             debug_80C6678(a0 + 10, gUnknown_Debug_2038A1C->unk64[a1], r2, a2);
             a0[10 + r5] = CHAR_SPACE;
             a0[11 + r5] = EXT_CTRL_CODE_BEGIN;
-            a0[12 + r5] = 0x01;
+            a0[12 + r5] = EXT_CTRL_CODE_COLOR;
             a0[13 + r5] = a2;
-            debug_80C689C(a0 + 14 + r5, gSpeciesNames[NationalPokedexNumToSpecies(gUnknown_Debug_2038A1C->unk64[a1])], 10);
+            debug_80C689C(a0 + 14 + r5, gSpeciesNames[NationalPokedexNumToSpecies(gUnknown_Debug_2038A1C->unk64[a1])], POKEMON_NAME_LENGTH);
             break;
         case 5:
             switch (gUnknown_Debug_2038A1C->unk64[a1])
@@ -2065,15 +2068,15 @@ u8 debug_80C5738(u8 * a0, u8 a1, u8 a2)
             debug_80C6678(a0 + 10, gUnknown_Debug_2038A1C->unk64[a1], r2, a2);
             a0[10 + r5] = CHAR_SPACE;
             a0[11 + r5] = EXT_CTRL_CODE_BEGIN;
-            a0[12 + r5] = 0x01;
+            a0[12 + r5] = EXT_CTRL_CODE_COLOR;
             a0[13 + r5] = a2;
-            debug_80C689C(a0 + 14 + r5, gMoveNames[gUnknown_Debug_2038A1C->unk64[a1]], 12);
+            debug_80C689C(a0 + 14 + r5, gMoveNames[gUnknown_Debug_2038A1C->unk64[a1]], MOVE_NAME_LENGTH);
             break;
         case 11:
             debug_80C6678(a0 + 10, gUnknown_Debug_2038A1C->unk64[a1], r2, a2);
             a0[10 + r5] = CHAR_SPACE;
             a0[11 + r5] = EXT_CTRL_CODE_BEGIN;
-            a0[12 + r5] = 0x01;
+            a0[12 + r5] = EXT_CTRL_CODE_COLOR;
             a0[13 + r5] = a2;
             if (gUnknown_Debug_2038A1C->unk64[a1] != ITEM_NONE)
                 debug_80C689C(a0 + 14 + r5, GetItemName(gUnknown_Debug_2038A1C->unk64[a1]), 9);
@@ -2082,7 +2085,7 @@ u8 debug_80C5738(u8 * a0, u8 a1, u8 a2)
             break;
         case 12:
             a0 += 12;
-            debug_80C689C(a0, gAbilityNames[GetAbilityBySpecies(NationalPokedexNumToSpecies(gUnknown_Debug_2038A1C->unk64[0]), gUnknown_Debug_2038A1C->unk64[a1])], 12);
+            debug_80C689C(a0, gAbilityNames[GetAbilityBySpecies(NationalPokedexNumToSpecies(gUnknown_Debug_2038A1C->unk64[0]), gUnknown_Debug_2038A1C->unk64[a1])], ABILITY_NAME_LENGTH);
             break;
         case 34:
             debug_80C689C(a0 + 10, gUnknown_Debug_083F86E8[gUnknown_Debug_2038A1C->unk64[a1]].text, 4);
@@ -2140,13 +2143,13 @@ void debug_80C5B74(u32 a0, u8 a1)
 
 void debug_80C5C94(void)
 {
-    u32 ivs = gUnknown_Debug_2038A1C->unk64[13] & 0x1f;
-    ivs |= (gUnknown_Debug_2038A1C->unk64[15] & 0x1f) << 5;
-    ivs |= (gUnknown_Debug_2038A1C->unk64[17] & 0x1f) << 10;
-    ivs |= (gUnknown_Debug_2038A1C->unk64[19] & 0x1f) << 15;
-    ivs |= (gUnknown_Debug_2038A1C->unk64[21] & 0x1f) << 20;
-    ivs |= (gUnknown_Debug_2038A1C->unk64[23] & 0x1f) << 25;
-    CreateMon(&gUnknown_Debug_2038A1C->pokemon, NationalPokedexNumToSpecies(gUnknown_Debug_2038A1C->unk64[0]), gUnknown_Debug_2038A1C->unk64[1], ivs, TRUE, gUnknown_Debug_2038A1C->unk64[4], TRUE, gUnknown_Debug_2038A1C->unk64[3]);
+    u32 ivs = gUnknown_Debug_2038A1C->unk64[13] & MAX_IV_MASK;
+    ivs |= (gUnknown_Debug_2038A1C->unk64[15] & MAX_IV_MASK) << 5;
+    ivs |= (gUnknown_Debug_2038A1C->unk64[17] & MAX_IV_MASK) << 10;
+    ivs |= (gUnknown_Debug_2038A1C->unk64[19] & MAX_IV_MASK) << 15;
+    ivs |= (gUnknown_Debug_2038A1C->unk64[21] & MAX_IV_MASK) << 20;
+    ivs |= (gUnknown_Debug_2038A1C->unk64[23] & MAX_IV_MASK) << 25;
+    CreateMon(&gUnknown_Debug_2038A1C->pokemon, NationalPokedexNumToSpecies(gUnknown_Debug_2038A1C->unk64[0]), gUnknown_Debug_2038A1C->unk64[1], ivs, TRUE, gUnknown_Debug_2038A1C->unk64[4], OT_ID_PRESET, gUnknown_Debug_2038A1C->unk64[3]);
     gUnknown_Debug_2038A1C->unk64[5] = (u8)(GetMonGender(&gUnknown_Debug_2038A1C->pokemon) + 2);
     gUnknown_Debug_2038A1C->unk64[6] = GetNature(&gUnknown_Debug_2038A1C->pokemon);
     gUnknown_Debug_2038A1C->unk64[7] = GetMonData(&gUnknown_Debug_2038A1C->pokemon, MON_DATA_MOVE1);
@@ -2220,14 +2223,14 @@ void debug_80C5FFC(void)
     u8 one;
     u16 ff;
 
-    ivs = gUnknown_Debug_2038A1C->unk64[13] & 0x1f;
-    ivs |= (gUnknown_Debug_2038A1C->unk64[15] & 0x1f) << 5;
-    ivs |= (gUnknown_Debug_2038A1C->unk64[17] & 0x1f) << 10;
-    ivs |= (gUnknown_Debug_2038A1C->unk64[19] & 0x1f) << 15;
-    ivs |= (gUnknown_Debug_2038A1C->unk64[21] & 0x1f) << 20;
-    ivs |= (gUnknown_Debug_2038A1C->unk64[23] & 0x1f) << 25;
+    ivs = gUnknown_Debug_2038A1C->unk64[13] & MAX_IV_MASK;
+    ivs |= (gUnknown_Debug_2038A1C->unk64[15] & MAX_IV_MASK) << 5;
+    ivs |= (gUnknown_Debug_2038A1C->unk64[17] & MAX_IV_MASK) << 10;
+    ivs |= (gUnknown_Debug_2038A1C->unk64[19] & MAX_IV_MASK) << 15;
+    ivs |= (gUnknown_Debug_2038A1C->unk64[21] & MAX_IV_MASK) << 20;
+    ivs |= (gUnknown_Debug_2038A1C->unk64[23] & MAX_IV_MASK) << 25;
 
-    CreateMon(&gUnknown_Debug_2038A1C->pokemon, NationalPokedexNumToSpecies(gUnknown_Debug_2038A1C->unk64[0]), gUnknown_Debug_2038A1C->unk64[1], ivs, TRUE, gUnknown_Debug_2038A1C->unk64[4], TRUE, gUnknown_Debug_2038A1C->unk64[3]);
+    CreateMon(&gUnknown_Debug_2038A1C->pokemon, NationalPokedexNumToSpecies(gUnknown_Debug_2038A1C->unk64[0]), gUnknown_Debug_2038A1C->unk64[1], ivs, TRUE, gUnknown_Debug_2038A1C->unk64[4], OT_ID_PRESET, gUnknown_Debug_2038A1C->unk64[3]);
 
     if (gUnknown_Debug_2038A1C->unk64[7] != MOVE_NONE)
         SetMonMoveSlot(&gUnknown_Debug_2038A1C->pokemon, gUnknown_Debug_2038A1C->unk64[7], 0);
@@ -2317,7 +2320,7 @@ void debug_80C6384(void)
     for (i = 0; gUnknown_Debug_083F8698[gUnknown_Debug_2038A1C->unk168].text[i] != EOS; i++)
     {
         gUnknown_Debug_2038A1C->unk16b[0] = EXT_CTRL_CODE_BEGIN;
-        gUnknown_Debug_2038A1C->unk16b[1] = 0x01;
+        gUnknown_Debug_2038A1C->unk16b[1] = EXT_CTRL_CODE_COLOR;
         gUnknown_Debug_2038A1C->unk16b[2] = 0x01;
         debug_80C5738(gUnknown_Debug_2038A1C->unk16b + 3, gUnknown_Debug_083F8698[gUnknown_Debug_2038A1C->unk168].text[i], 1);
         Menu_PrintText(gUnknown_Debug_2038A1C->unk16b, 2, 2 * i + 5);
@@ -2332,7 +2335,7 @@ void debug_80C643C(void)
     for (i = 0; gUnknown_Debug_083F8698[gUnknown_Debug_2038A1C->unk168].text[i] != EOS; i++)
     {
         gUnknown_Debug_2038A1C->unk16b[0] = EXT_CTRL_CODE_BEGIN;
-        gUnknown_Debug_2038A1C->unk16b[1] = 0x01;
+        gUnknown_Debug_2038A1C->unk16b[1] = EXT_CTRL_CODE_COLOR;
         if (i == gUnknown_Debug_2038A1C->unk169)
         {
             gUnknown_Debug_2038A1C->unk16b[2] = 0x02;
@@ -2395,7 +2398,7 @@ void debug_80C6544(u8 a0)
 void debug_80C6630(u8 * a0, u8 a1, u8 a2, u8 a3)
 {
     *a0++ = EXT_CTRL_CODE_BEGIN;
-    *a0++ = 0x01;
+    *a0++ = EXT_CTRL_CODE_COLOR;
     if (a2 == 2)
     {
         if (a3 != gUnknown_Debug_2038A1C->unk16a)
@@ -2499,7 +2502,7 @@ void debug_80C68CC(u16 a0, u8 a1, u8 a2, u8 a3)
 }
 
 struct OamData gOamData_83F8848 = {
-    .y = 0xa0
+    .y = DISPLAY_HEIGHT
 };
 
 union AnimCmd gSpriteAnim_83F8850[] = {
@@ -2542,16 +2545,16 @@ void InitSeePokemonGraphics(void)
     u8 spriteId;
     debug_80C35DC();
     DmaCopy16Defvars(3, byte_83F88EC, BG_SCREEN_ADDR(28), sizeof(byte_83F88EC));
-    LoadPalette(word_83F888C, 0x80, sizeof(word_83F888C));
-    pal = RGB(31, 31, 31);
+    LoadPalette(word_83F888C, BG_PLTT_ID(8), sizeof(word_83F888C));
+    pal = RGB_WHITE;
     LoadPalette(&pal, 0, sizeof(pal));
-    BeginNormalPaletteFade(0xFFFFFFFF, 0, 16, 0, RGB(0, 0, 0));
+    BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
     REG_WIN0H = 0;
     REG_WIN0V = 0;
     REG_WIN1H = 0;
     REG_WIN1V = 0;
-    REG_WININ = 0x3F;
-    REG_WINOUT = 0x1F;
+    REG_WININ = WININ_WIN0_ALL;
+    REG_WINOUT = WINOUT_WIN01_BG_ALL | WINOUT_WIN01_OBJ;
     REG_BLDCNT = BLDCNT_TGT1_BG0 | BLDCNT_TGT1_OBJ | BLDCNT_TGT1_BD | BLDCNT_EFFECT_DARKEN;
     REG_BLDALPHA = 0;
     REG_BLDY = 0x07;
@@ -2569,7 +2572,7 @@ void InitSeePokemonGraphics(void)
     REG_DISPCNT = DISPCNT_OBJ_1D_MAP | DISPCNT_BG0_ON | DISPCNT_BG1_ON | DISPCNT_OBJ_ON | DISPCNT_WIN0_ON;
     CreateTask(debug_80C6B00, 0);
     gUnknown_Debug_2038A20 = &eWatanabe18000_2;
-    gUnknown_Debug_2038A20->totalPoints = 0x115;
+    gUnknown_Debug_2038A20->totalPoints = SPECIES_TREECKO;
     gUnknown_Debug_2038A20->excitementAppealBonus = 0;
     gUnknown_Debug_2038A20->unk3 = 0;
     gUnknown_Debug_2038A20->contestant = 0;
@@ -2643,28 +2646,28 @@ void debug_80C6B00(u8 taskId)
     Menu_PrintText(gUnknown_Debug_083F87E0, 17, 5);
 
     Menu_DrawStdWindowFrame(10, 8, 29, 12);
-    for (i = 0; i < 15; i++)
+    for (i = 0; i < (s32)(PLTT_SIZE_4BPP / sizeof(u16)) - 1; i++)
         ((u16 *)(VRAM + 0xFA56))[i] = 0xA311 + i;
-    for (i = 0; i < 15; i++)
+    for (i = 0; i < (s32)(PLTT_SIZE_4BPP / sizeof(u16)) - 1; i++)
         ((u16 *)(VRAM + 0xF256))[i] = 0x8301 + i;
 
     Menu_PrintText(gUnknown_Debug_083F87F4, 20, 10);
     Menu_DrawStdWindowFrame(10, 13, 29, 19);
 
     sp00[0] = 0x23;
-    for (i = 0; i < 18; i++)
+    for (i = 0; i < (s32)ARRAY_COUNT(sp00); i++)
         ((u16 *)(VRAM + 0xF396))[i] = 0x9300 + sp00[i];
     sp00[0] = 0x24;
-    for (i = 0; i < 18; i++)
+    for (i = 0; i < (s32)ARRAY_COUNT(sp00); i++)
         ((u16 *)(VRAM + 0xF3D6))[i] = 0x9300 + sp00[i];
     sp00[0] = 0x25;
-    for (i = 0; i < 18; i++)
+    for (i = 0; i < (s32)ARRAY_COUNT(sp00); i++)
         ((u16 *)(VRAM + 0xF416))[i] = 0x9300 + sp00[i];
 
     Menu_PrintText(gUnknown_Debug_083F8801, 15, 17);
 
-    REG_WIN0H = 0x51EF;
-    REG_WIN0V = 0x699F;
+    REG_WIN0H = WIN_RANGE(81, 239);
+    REG_WIN0V = WIN_RANGE(105, 159);
 
     gTasks[taskId].func = debug_80C6CB8;
 }
@@ -2673,14 +2676,14 @@ void debug_80C6CB8(u8 taskId)
 {
     DecompressPicFromTable_2(gMonFrontPicTable + gUnknown_Debug_2038A20->totalPoints, gMonFrontPicCoords[gUnknown_Debug_2038A20->totalPoints].size, gMonFrontPicCoords[gUnknown_Debug_2038A20->totalPoints].y_offset, gMonSpriteGfx_Sprite_ptr[0], gMonSpriteGfx_Sprite_ptr[1], gUnknown_Debug_2038A20->totalPoints);
     LoadCompressedSpritePalette(gMonPaletteTable + gUnknown_Debug_2038A20->totalPoints);
-    SetMultiuseSpriteTemplateToPokemon(gUnknown_Debug_2038A20->totalPoints, 1);
+    SetMultiuseSpriteTemplateToPokemon(gUnknown_Debug_2038A20->totalPoints, B_POSITION_OPPONENT_LEFT);
     gUnknown_Debug_2038A20->excitementAppealBonus = CreateSprite(&gMultiuseSpriteTemplate, 0x28, 0x28, 0);
     gSprites[gUnknown_Debug_2038A20->excitementAppealBonus].callback = debug_69;
     gSprites[gUnknown_Debug_2038A20->excitementAppealBonus].oam.priority = 0;
 
     DecompressPicFromTable_2(gMonBackPicTable + gUnknown_Debug_2038A20->totalPoints, gMonBackPicCoords[gUnknown_Debug_2038A20->totalPoints].size, gMonBackPicCoords[gUnknown_Debug_2038A20->totalPoints].y_offset, gMonSpriteGfx_Sprite_ptr[0], gMonSpriteGfx_Sprite_ptr[2], gUnknown_Debug_2038A20->totalPoints);
     LoadCompressedSpritePalette(gMonPaletteTable + gUnknown_Debug_2038A20->totalPoints);
-    SetMultiuseSpriteTemplateToPokemon(gUnknown_Debug_2038A20->totalPoints, 2);
+    SetMultiuseSpriteTemplateToPokemon(gUnknown_Debug_2038A20->totalPoints, B_POSITION_PLAYER_RIGHT);
     gUnknown_Debug_2038A20->unk3 = CreateSprite(&gMultiuseSpriteTemplate, 0x28, 0x78, 0);
     gSprites[gUnknown_Debug_2038A20->unk3].callback = debug_69;
     gSprites[gUnknown_Debug_2038A20->unk3].oam.priority = 0;
@@ -2698,8 +2701,8 @@ void debug_80C6CB8(u8 taskId)
     debug_80C376C(gUnknown_Debug_2038A20->totalPoints, 26, 5);
 
     gUnknown_Debug_2038A20->unk6 = gSprites[gUnknown_Debug_2038A20->excitementAppealBonus].oam.paletteNum;
-    CpuCopy16(gPlttBufferUnfaded + gUnknown_Debug_2038A20->unk6 * 16 + 0x100, gPlttBufferUnfaded + 0x80, 0x20);
-    CpuCopy16(gPlttBufferUnfaded + gUnknown_Debug_2038A20->unk6 * 16 + 0x100, gPlttBufferFaded + 0x80, 0x20);
+    CpuCopy16(gPlttBufferUnfaded + OBJ_PLTT_ID(gUnknown_Debug_2038A20->unk6), gPlttBufferUnfaded + BG_PLTT_ID(8), PLTT_SIZE_4BPP);
+    CpuCopy16(gPlttBufferUnfaded + OBJ_PLTT_ID(gUnknown_Debug_2038A20->unk6), gPlttBufferFaded + BG_PLTT_ID(8), PLTT_SIZE_4BPP);
 
     gTasks[taskId].func = debug_80C6EE8;
 
@@ -2711,11 +2714,11 @@ void debug_80C6CB8(u8 taskId)
 void debug_80C6EE8(u8 taskId)
 {
     u16 hue;
-    CpuCopy16(gPlttBufferUnfaded + 0x80, gUnknown_Debug_2038A20->personality2, 32);
-    hue = gPlttBufferUnfaded[gUnknown_Debug_2038A20->unk7 + 0x81];
-    gUnknown_Debug_2038A20->unkC.r = hue & 0x1f;
-    gUnknown_Debug_2038A20->unkC.g = (hue & 0x3e0) >> 5;
-    gUnknown_Debug_2038A20->unkC.b = (hue & 0x7c00) >> 10;
+    CpuCopy16(gPlttBufferUnfaded + BG_PLTT_ID(8), gUnknown_Debug_2038A20->personality2, PLTT_SIZE_4BPP);
+    hue = gPlttBufferUnfaded[gUnknown_Debug_2038A20->unk7 + (BG_PLTT_ID(8) + 1)];
+    gUnknown_Debug_2038A20->unkC.r = hue & RGB_RED;
+    gUnknown_Debug_2038A20->unkC.g = (hue & RGB_GREEN) >> 5;
+    gUnknown_Debug_2038A20->unkC.b = (hue & RGB_BLUE) >> 10;
     gUnknown_Debug_2038A20->unkC.unused_15 = 0;
     debug_80C68CC(gUnknown_Debug_2038A20->unk7 + 1, 11, 10, 2);
     Menu_PrintText(gUnknown_Debug_083F8813, 13, 10);
@@ -3102,19 +3105,19 @@ void debug_80C7294(u8 taskId)
     if (JOY_NEW(A_BUTTON))
     {
         gUnknown_Debug_2038A20->contestant = 0;
-        REG_WIN0H = 0x51EF;
-        REG_WIN0V = 0x699F;
+        REG_WIN0H = WIN_RANGE(81, 239);
+        REG_WIN0V = WIN_RANGE(105, 159);
         gTasks[taskId].func = debug_80C6EE8;
     }
     else if (JOY_NEW(B_BUTTON))
     {
         gUnknown_Debug_2038A20->contestant = 0;
-        REG_WIN0H = 0x51EF;
-        REG_WIN0V = 0x699F;
-        CpuCopy16(gUnknown_Debug_2038A20->personality2, gPlttBufferUnfaded + 0x80, 32);
-        CpuCopy16(gUnknown_Debug_2038A20->personality2, gPlttBufferFaded + 0x80, 32);
-        CpuCopy16(gUnknown_Debug_2038A20->personality2, gPlttBufferUnfaded + 0x100 + gUnknown_Debug_2038A20->unk6 * 16, 32);
-        CpuCopy16(gUnknown_Debug_2038A20->personality2, gPlttBufferFaded + 0x100 + gUnknown_Debug_2038A20->unk6 * 16, 32);
+        REG_WIN0H = WIN_RANGE(81, 239);
+        REG_WIN0V = WIN_RANGE(105, 159);
+        CpuCopy16(gUnknown_Debug_2038A20->personality2, gPlttBufferUnfaded + BG_PLTT_ID(8), PLTT_SIZE_4BPP);
+        CpuCopy16(gUnknown_Debug_2038A20->personality2, gPlttBufferFaded + BG_PLTT_ID(8), PLTT_SIZE_4BPP);
+        CpuCopy16(gUnknown_Debug_2038A20->personality2, gPlttBufferUnfaded + OBJ_PLTT_ID(gUnknown_Debug_2038A20->unk6), PLTT_SIZE_4BPP);
+        CpuCopy16(gUnknown_Debug_2038A20->personality2, gPlttBufferFaded + OBJ_PLTT_ID(gUnknown_Debug_2038A20->unk6), PLTT_SIZE_4BPP);
         gTasks[taskId].func = debug_80C6EE8;
     }
     else if (JOY_REPEAT(DPAD_DOWN) && gUnknown_Debug_2038A20->unkA < 2)
@@ -3171,11 +3174,11 @@ void debug_80C7294(u8 taskId)
 
 void debug_80C74E4(u8 taskId)
 {
-    u16 pal = (gUnknown_Debug_2038A20->unkC.r & 0x001f) + ((gUnknown_Debug_2038A20->unkC.g << 5) & 0x03e0) + ((gUnknown_Debug_2038A20->unkC.b << 10) & 0x7c00);
-    gPlttBufferUnfaded[gUnknown_Debug_2038A20->unk7 + 0x81] = pal;
-    gPlttBufferFaded[gUnknown_Debug_2038A20->unk7 + 0x81] = pal;
-    gPlttBufferUnfaded[0x101 + gUnknown_Debug_2038A20->unk6 * 16 + gUnknown_Debug_2038A20->unk7] = pal;
-    gPlttBufferFaded[0x101 + gUnknown_Debug_2038A20->unk6 * 16 + gUnknown_Debug_2038A20->unk7] = pal;
+    u16 pal = (gUnknown_Debug_2038A20->unkC.r & RGB_RED) + ((gUnknown_Debug_2038A20->unkC.g << 5) & RGB_GREEN) + ((gUnknown_Debug_2038A20->unkC.b << 10) & RGB_BLUE);
+    gPlttBufferUnfaded[gUnknown_Debug_2038A20->unk7 + (BG_PLTT_ID(8) + 1)] = pal;
+    gPlttBufferFaded[gUnknown_Debug_2038A20->unk7 + (BG_PLTT_ID(8) + 1)] = pal;
+    gPlttBufferUnfaded[OBJ_PLTT_ID(gUnknown_Debug_2038A20->unk6) + 1 + gUnknown_Debug_2038A20->unk7] = pal;
+    gPlttBufferFaded[OBJ_PLTT_ID(gUnknown_Debug_2038A20->unk6) + 1 + gUnknown_Debug_2038A20->unk7] = pal;
     debug_80C68CC(pal, 14, 10, 4);
     gTasks[taskId].func = debug_80C7294;
 }
@@ -3215,16 +3218,16 @@ void InitSeeTrainers(void)
     u8 spriteId;
     u16 imeBak;
     debug_80C35DC();
-    DmaCopy16Defvars(3, byte_83F88EC, VRAM + 0xe000, 0x800);
-    LoadPalette(word_83F888C, 0x80, 0x60);
-    BeginNormalPaletteFade(0xFFFFFFFF, 0, 16, 0, RGB(0, 0, 0));
+    DmaCopy16Defvars(3, byte_83F88EC, BG_SCREEN_ADDR(28), sizeof(byte_83F88EC));
+    LoadPalette(word_83F888C, BG_PLTT_ID(8), sizeof(word_83F888C));
+    BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
     REG_WIN0H = 0;
     REG_WIN0V = 0;
     REG_WIN1H = 0;
     REG_WIN1V = 0;
-    REG_WININ = 0x3F;
-    REG_WINOUT = 0x1F;
-    REG_BLDCNT = 0xF1;
+    REG_WININ = WININ_WIN0_ALL;
+    REG_WINOUT = WINOUT_WIN01_BG_ALL | WINOUT_WIN01_OBJ;
+    REG_BLDCNT = BLDCNT_TGT1_BG0 | BLDCNT_TGT1_OBJ | BLDCNT_TGT1_BD | BLDCNT_EFFECT_DARKEN;
     REG_BLDALPHA = 0;
     REG_BLDY = 7;
     imeBak = REG_IME;
@@ -3233,9 +3236,9 @@ void InitSeeTrainers(void)
     REG_IME = imeBak;
     SetVBlankCallback(debug_80C3758);
     SetMainCallback2(debug_80C370C);
-    REG_BG0CNT = 0x1F0B;
-    REG_BG1CNT = 0x1E0A;
-    REG_DISPCNT = 0x3340;
+    REG_BG0CNT = BGCNT_PRIORITY(3) | BGCNT_CHARBASE(2) | BGCNT_SCREENBASE(31);
+    REG_BG1CNT = BGCNT_PRIORITY(2) | BGCNT_CHARBASE(2) | BGCNT_SCREENBASE(30);
+    REG_DISPCNT = DISPCNT_OBJ_1D_MAP | DISPCNT_BG0_ON | DISPCNT_BG1_ON | DISPCNT_OBJ_ON | DISPCNT_WIN0_ON;
     CreateTask(debug_80C777C, 0);
     gUnknown_Debug_2038A20 = &eWatanabe18000_2;
     gUnknown_Debug_2038A20->totalPoints = 0;
@@ -3270,28 +3273,28 @@ void debug_80C777C(u8 taskId)
     Menu_PrintText(gUnknown_Debug_083F87E0, 15, 5);
 
     Menu_DrawStdWindowFrame(10, 8, 29, 12);
-    for (i = 0; i < 15; i++)
+    for (i = 0; i < (s32)(PLTT_SIZE_4BPP / sizeof(u16)) - 1; i++)
         ((u16 *)(VRAM + 0xFA56))[i] = 0xA311 + i;
-    for (i = 0; i < 15; i++)
+    for (i = 0; i < (s32)(PLTT_SIZE_4BPP / sizeof(u16)) - 1; i++)
         ((u16 *)(VRAM + 0xF256))[i] = 0x8301 + i;
 
     Menu_PrintText(gUnknown_Debug_083F87F4, 20, 10);
     Menu_DrawStdWindowFrame(10, 13, 29, 19);
 
     sp00[0] = 0x23;
-    for (i = 0; i < 18; i++)
+    for (i = 0; i < (s32)ARRAY_COUNT(sp00); i++)
         ((u16 *)(VRAM + 0xF396))[i] = 0x9300 + sp00[i];
     sp00[0] = 0x24;
-    for (i = 0; i < 18; i++)
+    for (i = 0; i < (s32)ARRAY_COUNT(sp00); i++)
         ((u16 *)(VRAM + 0xF3D6))[i] = 0x9300 + sp00[i];
     sp00[0] = 0x25;
-    for (i = 0; i < 18; i++)
+    for (i = 0; i < (s32)ARRAY_COUNT(sp00); i++)
         ((u16 *)(VRAM + 0xF416))[i] = 0x9300 + sp00[i];
 
     Menu_PrintText(gUnknown_Debug_083F8801, 15, 17);
 
-    REG_WIN0H = 0x51EF;
-    REG_WIN0V = 0x699F;
+    REG_WIN0H = WIN_RANGE(81, 239);
+    REG_WIN0V = WIN_RANGE(105, 159);
 
     gTasks[taskId].func = debug_80C7934;
 }
@@ -3300,7 +3303,7 @@ void debug_80C7934(u8 taskId)
 {
     DecompressPicFromTable_2(gTrainerFrontPicTable + gUnknown_Debug_2038A20->totalPoints, gTrainerFrontPicCoords[gUnknown_Debug_2038A20->totalPoints].size, gTrainerFrontPicCoords[gUnknown_Debug_2038A20->totalPoints].y_offset, gMonSpriteGfx_Sprite_ptr[0], gMonSpriteGfx_Sprite_ptr[1], gUnknown_Debug_2038A20->totalPoints);
     LoadCompressedSpritePalette(gTrainerFrontPicPaletteTable + gUnknown_Debug_2038A20->totalPoints);
-    SetMultiuseSpriteTemplateToTrainerBack(gUnknown_Debug_2038A20->totalPoints, 1);
+    SetMultiuseSpriteTemplateToTrainerBack(gUnknown_Debug_2038A20->totalPoints, B_POSITION_OPPONENT_LEFT);
     gUnknown_Debug_2038A20->excitementAppealBonus = CreateSprite(&gMultiuseSpriteTemplate, 0x28, 0x28, 0);
     gSprites[gUnknown_Debug_2038A20->excitementAppealBonus].callback = debug_69;
     gSprites[gUnknown_Debug_2038A20->excitementAppealBonus].oam.priority = 0;
@@ -3308,8 +3311,8 @@ void debug_80C7934(u8 taskId)
     debug_80C376C(gUnknown_Debug_2038A20->totalPoints, 26, 5);
 
     gUnknown_Debug_2038A20->unk6 = gSprites[gUnknown_Debug_2038A20->excitementAppealBonus].oam.paletteNum;
-    CpuCopy16(gPlttBufferUnfaded + gUnknown_Debug_2038A20->unk6 * 16 + 0x100, gPlttBufferUnfaded + 0x80, 0x20);
-    CpuCopy16(gPlttBufferUnfaded + gUnknown_Debug_2038A20->unk6 * 16 + 0x100, gPlttBufferFaded + 0x80, 0x20);
+    CpuCopy16(gPlttBufferUnfaded + OBJ_PLTT_ID(gUnknown_Debug_2038A20->unk6), gPlttBufferUnfaded + BG_PLTT_ID(8), PLTT_SIZE_4BPP);
+    CpuCopy16(gPlttBufferUnfaded + OBJ_PLTT_ID(gUnknown_Debug_2038A20->unk6), gPlttBufferFaded + BG_PLTT_ID(8), PLTT_SIZE_4BPP);
 
     gTasks[taskId].func = debug_80C7A54;
 
@@ -3319,11 +3322,11 @@ void debug_80C7934(u8 taskId)
 void debug_80C7A54(u8 taskId)
 {
     u16 hue;
-    CpuCopy16(gPlttBufferUnfaded + 0x80, gUnknown_Debug_2038A20->personality2, 32);
-    hue = gPlttBufferUnfaded[gUnknown_Debug_2038A20->unk7 + 0x81];
-    gUnknown_Debug_2038A20->unkC.r = hue & 0x1f;
-    gUnknown_Debug_2038A20->unkC.g = (hue & 0x3e0) >> 5;
-    gUnknown_Debug_2038A20->unkC.b = (hue & 0x7c00) >> 10;
+    CpuCopy16(gPlttBufferUnfaded + BG_PLTT_ID(8), gUnknown_Debug_2038A20->personality2, PLTT_SIZE_4BPP);
+    hue = gPlttBufferUnfaded[gUnknown_Debug_2038A20->unk7 + (BG_PLTT_ID(8) + 1)];
+    gUnknown_Debug_2038A20->unkC.r = hue & RGB_RED;
+    gUnknown_Debug_2038A20->unkC.g = (hue & RGB_GREEN) >> 5;
+    gUnknown_Debug_2038A20->unkC.b = (hue & RGB_BLUE) >> 10;
     gUnknown_Debug_2038A20->unkC.unused_15 = 0;
     debug_80C68CC(gUnknown_Debug_2038A20->unk7 + 1, 11, 10, 2);
     Menu_PrintText(gUnknown_Debug_083F8813, 13, 10);
@@ -3693,19 +3696,19 @@ void debug_80C7DDC(u8 taskId)
     if (JOY_NEW(A_BUTTON))
     {
         gUnknown_Debug_2038A20->contestant = 0;
-        REG_WIN0H = 0x51EF;
-        REG_WIN0V = 0x699F;
+        REG_WIN0H = WIN_RANGE(81, 239);
+        REG_WIN0V = WIN_RANGE(105, 159);
         gTasks[taskId].func = debug_80C7A54;
     }
     else if (JOY_NEW(B_BUTTON))
     {
         gUnknown_Debug_2038A20->contestant = 0;
-        REG_WIN0H = 0x51EF;
-        REG_WIN0V = 0x699F;
-        CpuCopy16(gUnknown_Debug_2038A20->personality2, gPlttBufferUnfaded + 0x80, 32);
-        CpuCopy16(gUnknown_Debug_2038A20->personality2, gPlttBufferFaded + 0x80, 32);
-        CpuCopy16(gUnknown_Debug_2038A20->personality2, gPlttBufferUnfaded + 0x100 + gUnknown_Debug_2038A20->unk6 * 16, 32);
-        CpuCopy16(gUnknown_Debug_2038A20->personality2, gPlttBufferFaded + 0x100 + gUnknown_Debug_2038A20->unk6 * 16, 32);
+        REG_WIN0H = WIN_RANGE(81, 239);
+        REG_WIN0V = WIN_RANGE(105, 159);
+        CpuCopy16(gUnknown_Debug_2038A20->personality2, gPlttBufferUnfaded + BG_PLTT_ID(8), PLTT_SIZE_4BPP);
+        CpuCopy16(gUnknown_Debug_2038A20->personality2, gPlttBufferFaded + BG_PLTT_ID(8), PLTT_SIZE_4BPP);
+        CpuCopy16(gUnknown_Debug_2038A20->personality2, gPlttBufferUnfaded + OBJ_PLTT_ID(gUnknown_Debug_2038A20->unk6), PLTT_SIZE_4BPP);
+        CpuCopy16(gUnknown_Debug_2038A20->personality2, gPlttBufferFaded + OBJ_PLTT_ID(gUnknown_Debug_2038A20->unk6), PLTT_SIZE_4BPP);
         gTasks[taskId].func = debug_80C7A54;
     }
     else if (JOY_REPEAT(DPAD_DOWN) && gUnknown_Debug_2038A20->unkA < 2)
@@ -3762,11 +3765,11 @@ void debug_80C7DDC(u8 taskId)
 
 void debug_80C802C(u8 taskId)
 {
-    u16 pal = (gUnknown_Debug_2038A20->unkC.r & 0x001f) + ((gUnknown_Debug_2038A20->unkC.g << 5) & 0x03e0) + ((gUnknown_Debug_2038A20->unkC.b << 10) & 0x7c00);
-    gPlttBufferUnfaded[gUnknown_Debug_2038A20->unk7 + 0x81] = pal;
-    gPlttBufferFaded[gUnknown_Debug_2038A20->unk7 + 0x81] = pal;
-    gPlttBufferUnfaded[0x101 + gUnknown_Debug_2038A20->unk6 * 16 + gUnknown_Debug_2038A20->unk7] = pal;
-    gPlttBufferFaded[0x101 + gUnknown_Debug_2038A20->unk6 * 16 + gUnknown_Debug_2038A20->unk7] = pal;
+    u16 pal = (gUnknown_Debug_2038A20->unkC.r & RGB_RED) + ((gUnknown_Debug_2038A20->unkC.g << 5) & RGB_GREEN) + ((gUnknown_Debug_2038A20->unkC.b << 10) & RGB_BLUE);
+    gPlttBufferUnfaded[gUnknown_Debug_2038A20->unk7 + (BG_PLTT_ID(8) + 1)] = pal;
+    gPlttBufferFaded[gUnknown_Debug_2038A20->unk7 + (BG_PLTT_ID(8) + 1)] = pal;
+    gPlttBufferUnfaded[OBJ_PLTT_ID(gUnknown_Debug_2038A20->unk6) + 1 + gUnknown_Debug_2038A20->unk7] = pal;
+    gPlttBufferFaded[OBJ_PLTT_ID(gUnknown_Debug_2038A20->unk6) + 1 + gUnknown_Debug_2038A20->unk7] = pal;
     debug_80C68CC(pal, 14, 10, 4);
     gTasks[taskId].func = debug_80C7DDC;
 }

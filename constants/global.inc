@@ -3,7 +3,7 @@
 
 	.set NULL, 0
 
-	.set MOVE_NAME_LENGTH,    13
+	.set MOVE_NAME_BUFFER_SIZE,    13
 
 	.set SPRITE_SIZE_8x8,   (OAM_SIZE_0 >> 28) | (OAM_SQUARE >> 14)
 	.set SPRITE_SIZE_16x16, (OAM_SIZE_1 >> 28) | (OAM_SQUARE >> 14)
