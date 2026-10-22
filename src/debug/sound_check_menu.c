@@ -125,22 +125,22 @@ void CB2_StartSoundCheckMenu(void)
     ResetSpriteData();
     Text_LoadWindowTemplate(&gWindowTemplate_81E6C3C);
     InitMenuWindow(&gMenuTextWindowTemplate);
-    BeginNormalPaletteFade(0xFFFFFFFF, 0, 16, 0, RGB(0, 0, 0));
+    BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
     REG_WIN0H = WIN_RANGE(0, 0);
     REG_WIN0V = WIN_RANGE(0, 0);
     REG_WIN1H = WIN_RANGE(0, 0);
     REG_WIN1V = WIN_RANGE(0, 0);
-    REG_WININ = 0x1111;
-    REG_WINOUT = 0x31;
-    REG_BLDCNT = 0xE1;
+    REG_WININ = WININ_WIN0_BG0 | WININ_WIN0_OBJ | WININ_WIN1_BG0 | WININ_WIN1_OBJ;
+    REG_WINOUT = WINOUT_WIN01_BG0 | WINOUT_WIN01_OBJ | WINOUT_WIN01_CLR;
+    REG_BLDCNT = BLDCNT_TGT1_BG0 | BLDCNT_TGT1_BD | BLDCNT_EFFECT_DARKEN;
     REG_BLDALPHA = 0;
     REG_BLDY = 7;
-    REG_IE = 1; // could be a typo of REG_IME
-    REG_IE |= 1;
-    REG_DISPSTAT |= 8;
+    REG_IE = INTR_FLAG_VBLANK; // could be a typo of REG_IME
+    REG_IE |= INTR_FLAG_VBLANK;
+    REG_DISPSTAT |= DISPSTAT_VBLANK_INTR;
     SetVBlankCallback(VBlankCB_SoundCheckMenu);
     SetMainCallback2(CB2_SoundCheckMenu);
-    REG_DISPCNT = 0x7140;
+    REG_DISPCNT = DISPCNT_OBJ_1D_MAP | DISPCNT_BG0_ON | DISPCNT_OBJ_ON | DISPCNT_WIN0_ON | DISPCNT_WIN1_ON;
     taskId = CreateTask(Task_InitSoundCheckMenu, 0);
     gTasks[taskId].tWindowSelected = MUS_WINDOW;
     gTasks[taskId].tBgmIndex = 0;
@@ -258,7 +258,7 @@ bool8 Task_ProcessSoundCheckMenuInput(u8 taskId)
     else if (JOY_NEW(B_BUTTON))
     {
         m4aSongNumStart(SE_SELECT);
-        BeginNormalPaletteFade(0xFFFFFFFF, 0, 0, 16, RGB(0, 0, 0));
+        BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
         gTasks[taskId].func = sub_80BA68C;
     }
     else if (JOY_REPEAT(DPAD_UP))
@@ -357,7 +357,7 @@ void PrintSoundNumber(u16 soundIndex, u16 x, u16 y) // PrintSoundNumber ?
     u8 divisorValue;
 
     for (i = 0; i < 3; i++)
-        str[i] = 0; // initialize array
+        str[i] = CHAR_SPACE; // initialize array
 
     str[3] = CHAR_ELLIPSIS;
     str[4] = EOS;
@@ -384,7 +384,7 @@ void sub_80BA79C(const u8 *const string, u16 x, u16 y)
     u8 str[11];
 
     for (i = 0; i <= 10; i++)
-        str[i] = 0; // format string.
+        str[i] = CHAR_SPACE; // format string.
 
     str[10] = EOS; // the above for loop formats the last element of the array unnecessarily.
 
@@ -411,7 +411,7 @@ void Task_DrawDriverTestMenu(u8 taskId) // Task_DrawDriverTestMenu
     u8 reverseStr[] = DTR("はんてん‥‥‥‥", "REVERSE"); // 反転 (reverse)
     u8 stereoStr[] = DTR("すてれお‥‥‥‥", "STEREO"); // stereo
 
-    REG_DISPCNT = 0x3140;
+    REG_DISPCNT = DISPCNT_OBJ_1D_MAP | DISPCNT_BG0_ON | DISPCNT_OBJ_ON | DISPCNT_WIN0_ON;
     Menu_DrawStdWindowFrame(0, 0, 29, 19);
     Menu_PrintText(bbackStr, 19, 4);
     Menu_PrintText(aplayStr, 19, 2);
@@ -453,7 +453,7 @@ void Task_ProcessDriverTestInput(u8 taskId)
 {
     if (JOY_NEW(B_BUTTON))
     {
-        REG_DISPCNT = 0x7140;
+        REG_DISPCNT = DISPCNT_OBJ_1D_MAP | DISPCNT_BG0_ON | DISPCNT_OBJ_ON | DISPCNT_WIN0_ON | DISPCNT_WIN1_ON;
         REG_WIN0H = WIN_RANGE(17, 223);
         REG_WIN0V = WIN_RANGE(1, 31);
         Menu_EraseWindowRect(0, 0, 29, 19);
@@ -679,7 +679,7 @@ void sub_80BAF84(u8 taskId)
     u8 panStr[] = _("PAN");
     u8 playingStr[] = DTR("さいせいちゆう‥", "PLAYING");
 
-    REG_DISPCNT = 0x3140;
+    REG_DISPCNT = DISPCNT_OBJ_1D_MAP | DISPCNT_BG0_ON | DISPCNT_OBJ_ON | DISPCNT_WIN0_ON;
     Menu_DrawStdWindowFrame(0, 0, 29, 19);
     Menu_PrintText(seStr, 3, 2);
     Menu_PrintText(panStr, 3, 4);
@@ -727,7 +727,7 @@ void sub_80BB038(u8 taskId)
      // _080BB0A2
     if (JOY_NEW(B_BUTTON))
     {
-        REG_DISPCNT = 0x7140;
+        REG_DISPCNT = DISPCNT_OBJ_1D_MAP | DISPCNT_BG0_ON | DISPCNT_OBJ_ON | DISPCNT_WIN0_ON | DISPCNT_WIN1_ON;
         REG_WIN0H = WIN_RANGE(17, 223);
         REG_WIN0V = WIN_RANGE(1, 31);
         Menu_EraseWindowRect(0, 0, 29, 19);
@@ -1214,7 +1214,7 @@ void Task_InitCryTest(u8 taskId)
     ResetSpriteData();
     FreeAllSpritePalettes();
 
-    cryStruct.charBase = 0x2000;
+    cryStruct.charBase = TILE_OFFSET_4BPP(0x100);
     cryStruct.screenBase = 29;
     cryStruct.paletteNo = 12;
     cryStruct.yPos = 30;
@@ -1240,12 +1240,12 @@ void Task_InitCryTest(u8 taskId)
 
     Menu_DrawStdWindowFrame(0, 16, 5, 19);
     PrintCryNumber();
-    BeginNormalPaletteFade(0xFFFFFFFF, 0, 16, 0, RGB(0, 0, 0));
+    BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
     REG_BG2HOFS = 0;
     REG_BG2VOFS = 0;
-    REG_BG2CNT = 0xF01;
-    REG_BG3CNT = 0x1D03;
-    REG_DISPCNT = 0x1d40;
+    REG_BG2CNT = BGCNT_PRIORITY(1) | BGCNT_SCREENBASE(15);
+    REG_BG3CNT = BGCNT_PRIORITY(3) | BGCNT_SCREENBASE(29);
+    REG_DISPCNT = DISPCNT_OBJ_1D_MAP | DISPCNT_BG0_ON | DISPCNT_BG2_ON | DISPCNT_BG3_ON | DISPCNT_OBJ_ON;
     m4aMPlayFadeOutTemporarily(&gMPlayInfo_BGM, 2);
     gTasks[taskId].func = Task_ProcessCryTestInput;
 }
@@ -1276,7 +1276,7 @@ void Task_ProcessCryTestInput(u8 taskId)
     }
     if (JOY_NEW(B_BUTTON))
     {
-        REG_DISPCNT = 0x7140;
+        REG_DISPCNT = DISPCNT_OBJ_1D_MAP | DISPCNT_BG0_ON | DISPCNT_OBJ_ON | DISPCNT_WIN0_ON | DISPCNT_WIN1_ON;
         REG_WIN0H = WIN_RANGE(17, 223);
         REG_WIN0V = WIN_RANGE(1, 31);
         Menu_EraseWindowRect(0, 0, 29, 19);
