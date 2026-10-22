@@ -63,7 +63,7 @@ void unref_sub_8083CF0(void)
     int id = SIO_MULTI_CNT->id;
     gUnknown_03004DA0[0] = EOS;
     StringAppend(gUnknown_03004DA0, gUnknown_0839B24A);
-    for (i = 0; i < 10; i++)
+    for (i = 0; i < (int)ARRAY_COUNT(gUnknown_0839B22C); i++)
         if ((gLinkPartnersHeldKeys[id ^ 1] >> i) & 1)
             StringAppend(gUnknown_03004DA0, gUnknown_0839B22C[i]);
 }
@@ -95,53 +95,53 @@ u8 MoriDebugMenu_SearchChild(u8 a1, u8 a2, u8 *ptr)
     Menu_DrawStdWindowFrame(0, 14, 30, 19);
     Menu_PrintText(localPtr, 1, 15);
     gMenuCallback = sub_8083D4C;
-    return 0;
+    return FALSE;
 }
 
 u8 MoriDebugMenu_Egg(void)
 {
-    if (CountPokemonInDaycare(&gSaveBlock1.daycare) == 2 && GetDaycareCompatibilityScoreFromSave() )
+    if (CountPokemonInDaycare(&gSaveBlock1.daycare) == DAYCARE_MON_COUNT && GetDaycareCompatibilityScoreFromSave() )
         TriggerPendingDaycareEgg();
     CloseMenu();
 
-    return 1;
+    return TRUE;
 }
 
 u8 MoriDebugMenu_MaleEgg(void)
 {
-    if (CountPokemonInDaycare(&gSaveBlock1.daycare) == 2 && GetDaycareCompatibilityScoreFromSave() )
+    if (CountPokemonInDaycare(&gSaveBlock1.daycare) == DAYCARE_MON_COUNT && GetDaycareCompatibilityScoreFromSave() )
         TriggerPendingDaycareMaleEgg();
     CloseMenu();
 
-    return 1;
+    return TRUE;
 }
 
 u8 MoriDebugMenu_1000Steps(void)
 {
     Debug_AddDaycareSteps(1000);
     CloseMenu();
-    return 1;
+    return TRUE;
 }
 
 u8 MoriDebugMenu_10000Steps(void)
 {
     Debug_AddDaycareSteps(10000);
     CloseMenu();
-    return 1;
+    return TRUE;
 }
 
 u8 MoriDebugMenu_MoveTutor(void)
 {
     TeachMoveRelearnerMove();
     CloseMenu();
-    return 1;
+    return TRUE;
 }
 
 u8 MoriDebugMenu_BreedEgg(void)
 {
     u8 loopCounter;
 
-    for (loopCounter = 0; loopCounter <= 5; loopCounter++)
+    for (loopCounter = 0; loopCounter < PARTY_SIZE; loopCounter++)
     {
         //UB: Too few arguments for function 'GetMonData'
         if ( GetMonData(&gPlayerParty[loopCounter], MON_DATA_IS_EGG) )
@@ -152,25 +152,25 @@ u8 MoriDebugMenu_BreedEgg(void)
     }
     gSaveBlock1.daycare.misc.countersEtc.stepCounter = -3;
     CloseMenu();
-    return 1;
+    return TRUE;
 }
 
 u8 MoriDebugMenu_LongName(void)
 {
     SetMonData(gPlayerParty, MON_DATA_NICKNAME, gUnknown_0839B257);
     CloseMenu();
-    return 1;
+    return TRUE;
 }
 
 u8 MoriDebugMenu_PokeblockCase(void)
 {
     s32 loopCounter;
 
-    for (loopCounter = 0; loopCounter <= 39; loopCounter++)
+    for (loopCounter = 0; loopCounter < POKEBLOCKS_COUNT; loopCounter++)
         TryClearPokeblock(loopCounter);
 
     CloseMenu();
-    return 1;
+    return TRUE;
 }
 
 bool8 MoriDebugMenuProcessInput(void)
@@ -182,9 +182,9 @@ bool8 MoriDebugMenuProcessInput(void)
     default:
         gMenuCallback = gMoriDebugMenuActions[choice].func;
         return FALSE;
-    case -2:
+    case MENU_NOTHING_CHOSEN:
         return FALSE;
-    case -1:
+    case MENU_B_PRESSED:
         CloseMenu();
         return TRUE;
     }
@@ -194,8 +194,8 @@ s8 InitMoriDebugMenu(void)
 {
     Menu_EraseScreen();
     Menu_DrawStdWindowFrame(0, 0, 10, 19);
-    Menu_PrintItems(1, 1, 9, gMoriDebugMenuActions);
-    InitMenu(0, 1, 1, 9, 0, 9);
+    Menu_PrintItems(1, 1, ARRAY_COUNT(gMoriDebugMenuActions), gMoriDebugMenuActions);
+    InitMenu(0, 1, 1, ARRAY_COUNT(gMoriDebugMenuActions), 0, 9);
     gMenuCallback = MoriDebugMenuProcessInput;
-    return 0;
+    return FALSE;
 }
