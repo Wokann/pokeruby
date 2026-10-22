@@ -21,13 +21,26 @@
 
 #define MAX_ENCOUNTER_RATE 2880
 
+#define NUM_FISHING_SPOTS_1 131
+#define NUM_FISHING_SPOTS_2 167
+#define NUM_FISHING_SPOTS_3 149
+#define NUM_FISHING_SPOTS (NUM_FISHING_SPOTS_1 + NUM_FISHING_SPOTS_2 + NUM_FISHING_SPOTS_3)
+
+enum {
+    WILD_AREA_LAND,
+    WILD_AREA_WATER,
+    WILD_AREA_ROCKS,
+};
+
+#define HEADER_NONE 0xFFFF
+
 static const struct WildPokemon sWildFeebas = {20, 25, SPECIES_FEEBAS};
 
 static const u16 sRoute119WaterTileData[] =
 {
 	0, 0x2D, 0,
-	0x2E, 0x5B, 0x83,
-	0x5C, 0x8B, 0x12A,
+	0x2E, 0x5B, NUM_FISHING_SPOTS_1,
+	0x5C, 0x8B, NUM_FISHING_SPOTS_1 + NUM_FISHING_SPOTS_2,
 };
 
 extern const u8 EventScript_RepelWoreOff[];
@@ -61,7 +74,7 @@ static u16 GetFeebasFishingSpotId(s16 targetX, s16 targetY, u8 section)
     {
         for (x = 0; x < gMapHeader.mapLayout->width; x++)
         {
-            if (MetatileBehavior_IsSurfableAndNotWaterfall(MapGridGetMetatileBehaviorAt(x + 7, y + 7)) == TRUE)
+            if (MetatileBehavior_IsSurfableAndNotWaterfall(MapGridGetMetatileBehaviorAt(x + MAP_OFFSET, y + MAP_OFFSET)) == TRUE)
             {
                 spotId++;
                 if (targetX == x && targetY == y)
@@ -75,7 +88,7 @@ static u16 GetFeebasFishingSpotId(s16 targetX, s16 targetY, u8 section)
 static bool8 CheckFeebas(void)
 {
     u8 i;
-    u16 feebasSpots[6];
+    u16 feebasSpots[NUM_FEEBAS_SPOTS];
     s16 x;
     s16 y;
     u8 route119Section = 0;
@@ -85,8 +98,8 @@ static bool8 CheckFeebas(void)
      && gSaveBlock1.location.mapNum == MAP_NUM(MAP_ROUTE119))
     {
         GetXYCoordsOneStepInFrontOfPlayer(&x, &y);
-        x -= 7;
-        y -= 7;
+        x -= MAP_OFFSET;
+        y -= MAP_OFFSET;
 
         if (y >= sRoute119WaterTileData[3 * 0 + 0] && y <= sRoute119WaterTileData[3 * 0 + 1])
             route119Section = 0;
@@ -101,9 +114,9 @@ static bool8 CheckFeebas(void)
         FeebasSeedRng(gSaveBlock1.dewfordTrends[0].rand);
         for (i = 0; i != NUM_FEEBAS_SPOTS;)
         {
-            feebasSpots[i] = FeebasRandom() % 447;
+            feebasSpots[i] = FeebasRandom() % NUM_FISHING_SPOTS;
             if (feebasSpots[i] == 0)
-                feebasSpots[i] = 447;
+                feebasSpots[i] = NUM_FISHING_SPOTS;
             if (feebasSpots[i] < 1 || feebasSpots[i] >= 4)
                 i++;
         }
@@ -119,7 +132,7 @@ static bool8 CheckFeebas(void)
 
 u16 FeebasRandom(void)
 {
-    sFeebasRngValue = 12345 + 0x41C64E6D * sFeebasRngValue;
+    sFeebasRngValue = ISO_RANDOMIZE2(sFeebasRngValue);
     return sFeebasRngValue >> 16;
 }
 
@@ -132,11 +145,11 @@ void FeebasSeedRng(u16 seed)
 u16 FeebasDebug_GetTrueNumberOfWaterTilesInMapThird(u8 arg0)
 {
     if (arg0 == 0)
-        return 131;
+        return NUM_FISHING_SPOTS_1;
     if (arg0 == 1)
-        return 167;
+        return NUM_FISHING_SPOTS_2;
     if (arg0 == 2)
-        return 149;
+        return NUM_FISHING_SPOTS_3;
     return 0;
 }
 #endif
@@ -252,13 +265,13 @@ static u16 GetCurrentMapWildMonHeaderId(void)
 {
     u16 i;
 
-    for (i = 0; gWildMonHeaders[i].mapGroup != 0xFF; i++)
+    for (i = 0; gWildMonHeaders[i].mapGroup != MAP_GROUP(MAP_UNDEFINED); i++)
     {
         if (gWildMonHeaders[i].mapGroup == gSaveBlock1.location.mapGroup &&
         gWildMonHeaders[i].mapNum == gSaveBlock1.location.mapNum)
             return i;
     }
-    return -1;
+    return HEADER_NONE;
 }
 
 static u8 PickWildMonNature(void)
@@ -266,18 +279,18 @@ static u8 PickWildMonNature(void)
     u8 i;
     u8 j;
     struct Pokeblock *safariPokeblock;
-    u8 natures[25];
+    u8 natures[NUM_NATURES];
 
     if (GetSafariZoneFlag() == TRUE && Random() % 100 < 80)
     {
         safariPokeblock = SafariZoneGetActivePokeblock();
         if (safariPokeblock != NULL)
         {
-            for (i = 0; i < 25; i++)
+            for (i = 0; i < NUM_NATURES; i++)
                 natures[i] = i;
-            for (i = 0; i < 24; i++)
+            for (i = 0; i < NUM_NATURES - 1; i++)
             {
-                for (j = i + 1; j < 25; j++)
+                for (j = i + 1; j < NUM_NATURES; j++)
                 {
                     if (Random() & 1)
                     {
@@ -288,20 +301,20 @@ static u8 PickWildMonNature(void)
                     }
                 }
             }
-            for (i = 0; i < 25; i++)
+            for (i = 0; i < NUM_NATURES; i++)
             {
                 if (PokeblockGetGain(natures[i], safariPokeblock) > 0)
                     return natures[i];
             }
         }
     }
-    return Random() % 25;
+    return Random() % NUM_NATURES;
 }
 
 static void CreateWildMon(u16 species, u8 level)
 {
     ZeroEnemyPartyMons();
-    CreateMonWithNature(&gEnemyParty[0], species, level, 0x20, PickWildMonNature());
+    CreateMonWithNature(&gEnemyParty[0], species, level, USE_RANDOM_IVS, PickWildMonNature());
 }
 
 static bool8 TryGenerateWildMon(const struct WildPokemonInfo *wildMonInfo, u8 area, bool8 checkRepel)
@@ -311,13 +324,13 @@ static bool8 TryGenerateWildMon(const struct WildPokemonInfo *wildMonInfo, u8 ar
 
     switch (area)
     {
-    case 0:
+    case WILD_AREA_LAND:
         wildMonIndex = ChooseWildMonIndex_Land();
         break;
-    case 1:
+    case WILD_AREA_WATER:
         wildMonIndex = ChooseWildMonIndex_WaterRock();
         break;
-    case 2:
+    case WILD_AREA_ROCKS:
         wildMonIndex = ChooseWildMonIndex_WaterRock();
         break;
     }
@@ -349,7 +362,7 @@ static bool8 SetUpMassOutbreakEncounter(bool8 checkRepel)
     else
     {
         CreateWildMon(gSaveBlock1.outbreakPokemonSpecies, gSaveBlock1.outbreakPokemonLevel);
-        for (i = 0; i < 4; i++)
+        for (i = 0; i < MAX_MON_MOVES; i++)
             SetMonMoveSlot(&gEnemyParty[0], gSaveBlock1.outbreakPokemonMoves[i], i);
         return TRUE;
     }
@@ -357,7 +370,7 @@ static bool8 SetUpMassOutbreakEncounter(bool8 checkRepel)
 
 static bool8 DoMassOutbreakEncounterTest(void)
 {
-    if (gSaveBlock1.outbreakPokemonSpecies != 0
+    if (gSaveBlock1.outbreakPokemonSpecies != SPECIES_NONE
      && gSaveBlock1.location.mapNum == gSaveBlock1.outbreakLocationMapNum
      && gSaveBlock1.location.mapGroup == gSaveBlock1.outbreakLocationMapGroup)
     {
@@ -431,20 +444,20 @@ bool8 StandardWildEncounter(u16 curMetatileBehavior, u16 prevMetatileBehavior)
     struct Roamer *roamer;
 
     if (gWildEncountersDisabled == TRUE)
-        return 0;
+        return FALSE;
     else
     {
         headerId = GetCurrentMapWildMonHeaderId();
-        if (headerId != 0xFFFF)
+        if (headerId != HEADER_NONE)
         {
             if (MetatileBehavior_IsLandWildEncounter(curMetatileBehavior) == TRUE)
             {
                 if (gWildMonHeaders[headerId].landMonsInfo)
                 {
                     if (prevMetatileBehavior != curMetatileBehavior && !AllowWildCheckOnNewMetatile())
-                        return 0;
+                        return FALSE;
 
-                    if (WildEncounterCheck(gWildMonHeaders[headerId].landMonsInfo->encounterRate, 0) == TRUE)
+                    if (WildEncounterCheck(gWildMonHeaders[headerId].landMonsInfo->encounterRate, FALSE) == TRUE)
                     {
                         if (TryStartRoamerEncounter() == TRUE)
                         {
@@ -452,17 +465,17 @@ bool8 StandardWildEncounter(u16 curMetatileBehavior, u16 prevMetatileBehavior)
                             if (IsWildLevelAllowedByRepel(roamer->level))
                             {
                                 BattleSetup_StartRoamerBattle();
-                                return 1;
+                                return TRUE;
                             }
                         }
                         else
                         {
-                            if (DoMassOutbreakEncounterTest() == TRUE && SetUpMassOutbreakEncounter(1) == TRUE)
+                            if (DoMassOutbreakEncounterTest() == TRUE && SetUpMassOutbreakEncounter(TRUE) == TRUE)
                             {
                                 BattleSetup_StartWildBattle();
-                                return 1;
+                                return TRUE;
                             }
-                            if (TryGenerateWildMon(gWildMonHeaders[headerId].landMonsInfo, 0, TRUE) == TRUE)
+                            if (TryGenerateWildMon(gWildMonHeaders[headerId].landMonsInfo, WILD_AREA_LAND, TRUE) == TRUE)
                             {
                                 goto label;
                             }
@@ -476,9 +489,9 @@ bool8 StandardWildEncounter(u16 curMetatileBehavior, u16 prevMetatileBehavior)
                 if (gWildMonHeaders[headerId].waterMonsInfo)
                 {
                     if (prevMetatileBehavior != curMetatileBehavior && !AllowWildCheckOnNewMetatile())
-                        return 0;
+                        return FALSE;
 
-                    if (WildEncounterCheck(gWildMonHeaders[headerId].waterMonsInfo->encounterRate, 0) == TRUE)
+                    if (WildEncounterCheck(gWildMonHeaders[headerId].waterMonsInfo->encounterRate, FALSE) == TRUE)
                     {
                         if (TryStartRoamerEncounter() == TRUE)
                         {
@@ -486,18 +499,18 @@ bool8 StandardWildEncounter(u16 curMetatileBehavior, u16 prevMetatileBehavior)
                             if (IsWildLevelAllowedByRepel(roamer->level))
                             {
                                 BattleSetup_StartRoamerBattle();
-                                return 1;
+                                return TRUE;
                             }
                         }
                         else
                         {
                             //_08085268
-                            if (TryGenerateWildMon(gWildMonHeaders[headerId].waterMonsInfo, 1, TRUE) == TRUE)
+                            if (TryGenerateWildMon(gWildMonHeaders[headerId].waterMonsInfo, WILD_AREA_WATER, TRUE) == TRUE)
                             {
                             label:
                                 //_0808527A
                                 BattleSetup_StartWildBattle();
-                                return 1;
+                                return TRUE;
                             }
                         }
                     }
@@ -505,31 +518,31 @@ bool8 StandardWildEncounter(u16 curMetatileBehavior, u16 prevMetatileBehavior)
             }
         }
     }
-    return 0;
+    return FALSE;
 }
 
 void RockSmashWildEncounter(void)
 {
     u16 headerId = GetCurrentMapWildMonHeaderId();
 
-    if (headerId != 0xFFFF)
+    if (headerId != HEADER_NONE)
     {
         const struct WildPokemonInfo *wildPokemonInfo = gWildMonHeaders[headerId].rockSmashMonsInfo;
 
         if (wildPokemonInfo == NULL)
         {
-            gSpecialVar_Result = 0;
+            gSpecialVar_Result = FALSE;
             return;
         }
-        else if (WildEncounterCheck(wildPokemonInfo->encounterRate, 1) == TRUE
-         && TryGenerateWildMon(wildPokemonInfo, 2, TRUE) == TRUE)
+        else if (WildEncounterCheck(wildPokemonInfo->encounterRate, TRUE) == TRUE
+         && TryGenerateWildMon(wildPokemonInfo, WILD_AREA_ROCKS, TRUE) == TRUE)
         {
             BattleSetup_StartWildBattle();
-            gSpecialVar_Result = 1;
+            gSpecialVar_Result = TRUE;
             return;
         }
     }
-    gSpecialVar_Result = 0;
+    gSpecialVar_Result = FALSE;
     return;
 }
 
@@ -541,9 +554,9 @@ bool8 SweetScentWildEncounter(void)
     const struct WildPokemonInfo *wildPokemonInfo;
 
     PlayerGetDestCoords(&x, &y);
-    if ((headerId = GetCurrentMapWildMonHeaderId()) != 0xFFFF)
+    if ((headerId = GetCurrentMapWildMonHeaderId()) != HEADER_NONE)
     {
-        if (MetatileBehavior_IsLandWildEncounter(MapGridGetMetatileBehaviorAt(x, y)) == 1)
+        if (MetatileBehavior_IsLandWildEncounter(MapGridGetMetatileBehaviorAt(x, y)) == TRUE)
         {
             wildPokemonInfo = gWildMonHeaders[headerId].landMonsInfo;
             if (wildPokemonInfo == NULL)
@@ -556,11 +569,11 @@ bool8 SweetScentWildEncounter(void)
             if (DoMassOutbreakEncounterTest() == TRUE)
                 SetUpMassOutbreakEncounter(FALSE);
             else
-                TryGenerateWildMon(wildPokemonInfo, 0, FALSE);
+                TryGenerateWildMon(wildPokemonInfo, WILD_AREA_LAND, FALSE);
             BattleSetup_StartWildBattle();
             return TRUE;
         }
-        else if (MetatileBehavior_IsWaterWildEncounter(MapGridGetMetatileBehaviorAt(x, y)) == 1)
+        else if (MetatileBehavior_IsWaterWildEncounter(MapGridGetMetatileBehaviorAt(x, y)) == TRUE)
         {
             wildPokemonInfo = gWildMonHeaders[headerId].waterMonsInfo;
             if (wildPokemonInfo == NULL)
@@ -570,7 +583,7 @@ bool8 SweetScentWildEncounter(void)
                 BattleSetup_StartRoamerBattle();
                 return TRUE;
             }
-            TryGenerateWildMon(wildPokemonInfo, 1, FALSE);
+            TryGenerateWildMon(wildPokemonInfo, WILD_AREA_WATER, FALSE);
             BattleSetup_StartWildBattle();
             return TRUE;
         }
@@ -582,7 +595,7 @@ bool8 DoesCurrentMapHaveFishingMons(void)
 {
     u16 headerId = GetCurrentMapWildMonHeaderId();
 
-    if (headerId != 0xFFFF && gWildMonHeaders[headerId].fishingMonsInfo != NULL)
+    if (headerId != HEADER_NONE && gWildMonHeaders[headerId].fishingMonsInfo != NULL)
         return TRUE;
     else
         return FALSE;
@@ -618,13 +631,13 @@ u16 GetLocalWildMon(bool8 *isWaterMon)
 
     *isWaterMon = FALSE;
     headerId = GetCurrentMapWildMonHeaderId();
-    if (headerId == 0xFFFF)
-        return 0;
+    if (headerId == HEADER_NONE)
+        return SPECIES_NONE;
     landMonsInfo = gWildMonHeaders[headerId].landMonsInfo;
     waterMonsInfo = gWildMonHeaders[headerId].waterMonsInfo;
     //Neither
     if (landMonsInfo == NULL && waterMonsInfo == NULL)
-        return 0;
+        return SPECIES_NONE;
     //Land Pokemon
     if (landMonsInfo != NULL && waterMonsInfo == NULL)
         return landMonsInfo->wildPokemon[ChooseWildMonIndex_Land()].species;
@@ -648,14 +661,14 @@ u16 GetLocalWaterMon(void)
 {
     u16 headerId = GetCurrentMapWildMonHeaderId();
 
-    if (headerId != 0xFFFF)
+    if (headerId != HEADER_NONE)
     {
         const struct WildPokemonInfo *waterMonsInfo = gWildMonHeaders[headerId].waterMonsInfo;
 
         if (waterMonsInfo)
             return waterMonsInfo->wildPokemon[ChooseWildMonIndex_WaterRock()].species;
     }
-    return 0;
+    return SPECIES_NONE;
 }
 
 bool8 UpdateRepelCounter(void)
@@ -685,7 +698,7 @@ static bool8 IsWildLevelAllowedByRepel(u8 wildLevel)
     }
     else
     {
-        for (i = 0; i < 6; i++)
+        for (i = 0; i < PARTY_SIZE; i++)
         {
             // UB: Too few arguments for function 'GetMonData'
             if (GetMonData(&gPlayerParty[i], MON_DATA_HP) && !GetMonData(&gPlayerParty[i], MON_DATA_IS_EGG))
@@ -713,6 +726,6 @@ static void ApplyFluteEncounterRateMod(u32 *encRate)
 static void ApplyCleanseTagEncounterRateMod(u32 *encRate)
 {
     // UB: Too few arguments for function 'GetMonData'
-    if (GetMonData(&gPlayerParty[0], MON_DATA_HELD_ITEM) == 0xBE)
+    if (GetMonData(&gPlayerParty[0], MON_DATA_HELD_ITEM) == ITEM_CLEANSE_TAG)
         *encRate = *encRate * 2 / 3;
 }
