@@ -381,6 +381,10 @@
 #define MAX_PC_ITEM_CAPACITY   999
 #define MAX_BERRY_CAPACITY     999
 
+#define BAG_ITEM_CAPACITY_DIGITS 2
+#define BERRY_CAPACITY_DIGITS 3
+#define MAX_ITEM_DIGITS BERRY_CAPACITY_DIGITS
+
 #define FIRST_BERRY_INDEX             ITEM_CHERI_BERRY
 #define LAST_BERRY_INDEX              ITEM_ENIGMA_BERRY
 
@@ -391,6 +395,22 @@ enum {
     OLD_ROD,
     GOOD_ROD,
     SUPER_ROD,
+};
+
+// Item type IDs (used to determine the exit callback)
+enum {
+    ITEM_USE_MAIL,
+    ITEM_USE_PARTY_MENU,
+    ITEM_USE_FIELD,
+    ITEM_USE_PBLOCK_CASE,
+    ITEM_USE_BAG_MENU, // No exit callback, stays in bag menu
+};
+
+// Item battle usage IDs (only checked to see if nonzero)
+enum {
+    ITEM_B_USE_NONE,
+    ITEM_B_USE_MEDICINE,
+    ITEM_B_USE_OTHER,
 };
 
 // Check if the item is one that can be used on a Pokemon.
