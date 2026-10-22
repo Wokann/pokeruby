@@ -1,7 +1,9 @@
 #ifndef GUARD_SHOP_H
 #define GUARD_SHOP_H
 
-extern struct ItemSlot gMartPurchaseHistory[3];
+#include "constants/tv.h"
+
+extern struct ItemSlot gMartPurchaseHistory[SMARTSHOPPER_NUM_ITEMS];
 
 void CreatePokemartMenu(const u16 *itemsForSale);
 void CreateDecorationShop1Menu(const u16 *itemsForSale);
