@@ -16,6 +16,12 @@ static void de_sub_80C9274(bool32 arg0);
 static void de_sub_80C9294(bool32 arg0);
 #endif
 
+#define tState         data[0]
+#define tDelayTimer    data[1]
+#define tCategories(i) data[(i) + 1]
+#define tLeaderIds(i)  data[(i) + 5]
+#define tCategory      data[9]
+
 static void LinkContest_SendBlock(const void *src, u16 size)
 {
     memcpy(gDecompressionBuffer, src, size);
@@ -49,10 +55,10 @@ void Task_LinkContest_Init(u8 taskId)
 #if ENGLISH
     u8 i;
 
-    for (i = 0; i < 4; i++)
+    for (i = 0; i < CONTESTANT_COUNT; i++)
         gBlockRecvBuffer[i][0] = 0xff;
 #endif
-    gTasks[taskId].data[0] = 0;
+    gTasks[taskId].tState = 0;
     gTasks[taskId].func = Task_LinkContest_StartInitFlags;
 }
 
@@ -77,14 +83,14 @@ static void Task_LinkContest_InitFlags(u8 taskId)
 u8 GetMonNicknameLanguage(const u8 *nickname)
 {
     u8 language = GAME_LANGUAGE;
-    if (nickname[0] == EXT_CTRL_CODE_BEGIN && nickname[1] == 0x15)
+    if (nickname[0] == EXT_CTRL_CODE_BEGIN && nickname[1] == EXT_CTRL_CODE_JPN)
         return language;
     if (StringLength(nickname) < PLAYER_NAME_LENGTH - 1)
     {
         while (*nickname != EOS)
         {
             if (((*nickname >= CHAR_A && *nickname <= CHAR_z) ||
-                    (*nickname >= CHAR_0 + 0 && *nickname <= CHAR_0 + 9) ||
+                    (*nickname >= CHAR_0 && *nickname <= CHAR_9) ||
                     *nickname == CHAR_SPACE ||
                     *nickname == CHAR_PERIOD ||
                     *nickname == CHAR_COMMA ||
@@ -117,10 +123,10 @@ void Task_LinkContest_CommunicateMonsRS(u8 taskId)
     int i;
     u8 *name;
 
-    switch (gTasks[taskId].data[0]) {
+    switch (gTasks[taskId].tState) {
 #if ENGLISH
         default:
-            gTasks[taskId].data[0] = 0;
+            gTasks[taskId].tState = 0;
             SwitchTaskToFollowupFunc(taskId);
             break;
 #elif GERMAN
@@ -131,19 +137,19 @@ void Task_LinkContest_CommunicateMonsRS(u8 taskId)
                 if (IsLinkTaskFinished()) {
 #if ENGLISH
                     memcpy(gBlockSendBuffer, gContestMons + gContestPlayerMonIndex, sizeof(struct ContestPokemon));
-                    SendBlockRequest(2);
-                    gTasks[taskId].data[0]++;
+                    SendBlockRequest(BLOCK_REQ_SIZE_100);
+                    gTasks[taskId].tState++;
 #elif GERMAN
-                    if (gTasks[taskId].data[0] == 0)
+                    if (gTasks[taskId].tState == 0)
                     {
-                        gTasks[taskId].data[0] = 3;
+                        gTasks[taskId].tState = 3;
                     }
                     else
                     {
                         memcpy(gBlockSendBuffer, gContestMons + gContestPlayerMonIndex, sizeof(struct ContestPokemon));
                         de_sub_80C9274(FALSE);
-                        SendBlockRequest(2);
-                        gTasks[taskId].data[0] = 1;
+                        SendBlockRequest(BLOCK_REQ_SIZE_100);
+                        gTasks[taskId].tState = 1;
                     }
 #endif
                 }
@@ -154,7 +160,7 @@ void Task_LinkContest_CommunicateMonsRS(u8 taskId)
 #if GERMAN
                 de_sub_80C9294(FALSE);
 #endif
-                gTasks[taskId].data[0]++;
+                gTasks[taskId].tState++;
             }
             break;
         case 1:
@@ -168,42 +174,42 @@ void Task_LinkContest_CommunicateMonsRS(u8 taskId)
                     {
                         ConvertInternationalString(name, GetMonNicknameLanguage(name));
                     }
-                    else if (name[10] == EXT_CTRL_CODE_BEGIN)
+                    else if (name[POKEMON_NAME_LENGTH] == EXT_CTRL_CODE_BEGIN)
                     {
                         ConvertInternationalString(name, LANGUAGE_JAPANESE);
                     } else
                     {
-                        name[5] = name[10];
-                        name[10] = EOS;
+                        name[5] = name[POKEMON_NAME_LENGTH];
+                        name[POKEMON_NAME_LENGTH] = EOS;
                     }
                     name = gContestMons[i].trainerName;
                     if (gLinkPlayers[i].language == LANGUAGE_JAPANESE)
                     {
-                        name[7] = EOS;
+                        name[PLAYER_NAME_LENGTH] = EOS;
                         name[6] = name[4];
                         name[5] = name[3];
                         name[4] = name[2];
                         name[3] = name[1];
                         name[2] = name[0];
-                        name[1] = 0x15;
+                        name[1] = EXT_CTRL_CODE_JPN;
                         name[0] = EXT_CTRL_CODE_BEGIN;
                     }
                     else
                     {
-                        name[5] = name[7];
-                        name[7] = EOS;
+                        name[5] = name[PLAYER_NAME_LENGTH];
+                        name[PLAYER_NAME_LENGTH] = EOS;
                     }
                 }
-                gTasks[taskId].data[0]++;
+                gTasks[taskId].tState++;
             }
             break;
 #if GERMAN
         case 2:
-            gTasks[taskId].data[0] = 0;
+            gTasks[taskId].tState = 0;
             SwitchTaskToFollowupFunc(taskId);
             break;
         default:
-            gTasks[taskId].data[0]++;
+            gTasks[taskId].tState++;
             break;
 #endif
     }
@@ -211,10 +217,10 @@ void Task_LinkContest_CommunicateMonsRS(u8 taskId)
 
 void Task_LinkContest_CommunicateRngRS(u8 taskId)
 {
-    switch (gTasks[taskId].data[0])
+    switch (gTasks[taskId].tState)
     {
         default:
-            gTasks[taskId].data[0] = 0;
+            gTasks[taskId].tState = 0;
             SwitchTaskToFollowupFunc(taskId);
             break;
         case 0:
@@ -222,21 +228,21 @@ void Task_LinkContest_CommunicateRngRS(u8 taskId)
             {
                 if (IsLinkTaskFinished())
                 {
-                    LinkContest_SendBlock(&gRngValue, sizeof(u32));
-                    gTasks[taskId].data[0]++;
+                    LinkContest_SendBlock(&gRngValue, sizeof(gRngValue));
+                    gTasks[taskId].tState++;
                 }
             }
             else
             {
-                gTasks[taskId].data[0]++;
+                gTasks[taskId].tState++;
             }
             break;
         case 1:
             if (LinkContest_GetBlockReceived(0))
             {
-                memcpy(&gRngValue, gBlockRecvBuffer[0], sizeof(u32));
-                memcpy(&gContestRngValue, gBlockRecvBuffer[0], sizeof(u32));
-                gTasks[taskId].data[0]++;
+                memcpy(&gRngValue, gBlockRecvBuffer[0], sizeof(gRngValue));
+                memcpy(&gContestRngValue, gBlockRecvBuffer[0], sizeof(gContestRngValue));
+                gTasks[taskId].tState++;
             }
             break;
     }
@@ -246,35 +252,35 @@ void Task_LinkContest_CommunicateCategoryRS(u8 taskId)
 {
     int i;
 
-    switch (gTasks[taskId].data[0])
+    switch (gTasks[taskId].tState)
     {
 #if ENGLISH
         default:
-            gTasks[taskId].data[0] = 0;
+            gTasks[taskId].tState = 0;
             SwitchTaskToFollowupFunc(taskId);
             break;
 #elif GERMAN
         case 8:
 #endif
         case 0:
-            gBlockSendBuffer[0] = gTasks[taskId].data[9];
+            gBlockSendBuffer[0] = gTasks[taskId].tCategory;
             if (GetMultiplayerId() == 0)
             {
                 if (IsLinkTaskFinished())
                 {
 #if ENGLISH
-                    SendBlockRequest(2);
-                    gTasks[taskId].data[0]++;
+                    SendBlockRequest(BLOCK_REQ_SIZE_100);
+                    gTasks[taskId].tState++;
 #elif GERMAN
-                    if (gTasks[taskId].data[0] == 0)
+                    if (gTasks[taskId].tState == 0)
                     {
-                        gTasks[taskId].data[0] = 3;
+                        gTasks[taskId].tState = 3;
                     }
                     else
                     {
                         de_sub_80C9274(TRUE);
-                        SendBlockRequest(2);
-                        gTasks[taskId].data[0] = 1;
+                        SendBlockRequest(BLOCK_REQ_SIZE_100);
+                        gTasks[taskId].tState = 1;
                     }
 #endif
                 }
@@ -284,7 +290,7 @@ void Task_LinkContest_CommunicateCategoryRS(u8 taskId)
 #if GERMAN
                 de_sub_80C9294(TRUE);
 #endif
-                gTasks[taskId].data[0]++;
+                gTasks[taskId].tState++;
             }
             break;
         case 1:
@@ -292,18 +298,18 @@ void Task_LinkContest_CommunicateCategoryRS(u8 taskId)
             {
                 for (i = 0; i < MAX_LINK_PLAYERS; i++)
                 {
-                    gTasks[taskId].data[i + 1] = gBlockRecvBuffer[i][0];
+                    gTasks[taskId].tCategories(i) = gBlockRecvBuffer[i][0];
                 }
-                gTasks[taskId].data[0]++;
+                gTasks[taskId].tState++;
             }
             break;
 #if GERMAN
         case 2:
-            gTasks[taskId].data[0] = 0;
+            gTasks[taskId].tState = 0;
             SwitchTaskToFollowupFunc(taskId);
             break;
         default:
-            gTasks[taskId].data[0]++;
+            gTasks[taskId].tState++;
             break;
 #endif
     }
@@ -311,23 +317,23 @@ void Task_LinkContest_CommunicateCategoryRS(u8 taskId)
 
 void Task_LinkContest_CommunicateMonIdxs(u8 taskId)
 {
-    switch (gTasks[taskId].data[0])
+    switch (gTasks[taskId].tState)
     {
         default:
-            gTasks[taskId].data[0] = 0;
+            gTasks[taskId].tState = 0;
             SwitchTaskToFollowupFunc(taskId);
             break;
         case 0:
             if (IsLinkTaskFinished())
             {
-                LinkContest_SendBlock(&gContestPlayerMonIndex, sizeof(u8));
-                gTasks[taskId].data[0]++;
+                LinkContest_SendBlock(&gContestPlayerMonIndex, sizeof(gContestPlayerMonIndex));
+                gTasks[taskId].tState++;
             }
             break;
         case 1:
             if (LinkContest_GetBlockReceivedFromAllPlayers())
             {
-                gTasks[taskId].data[0]++;
+                gTasks[taskId].tState++;
             }
             break;
     }
@@ -337,17 +343,17 @@ void Task_LinkContest_CommunicateMoveSelections(u8 taskId)
 {
     int i;
 
-    switch (gTasks[taskId].data[0])
+    switch (gTasks[taskId].tState)
     {
         default:
-            gTasks[taskId].data[0] = 0;
+            gTasks[taskId].tState = 0;
             SwitchTaskToFollowupFunc(taskId);
             break;
         case 0:
             if (IsLinkTaskFinished())
             {
-                LinkContest_SendBlock(&eContestantStatus[gContestPlayerMonIndex].currMove, sizeof(u16));
-                gTasks[taskId].data[0]++;
+                LinkContest_SendBlock(&eContestantStatus[gContestPlayerMonIndex].currMove, sizeof(eContestantStatus[gContestPlayerMonIndex].currMove));
+                gTasks[taskId].tState++;
             }
             break;
         case 1:
@@ -357,7 +363,7 @@ void Task_LinkContest_CommunicateMoveSelections(u8 taskId)
                 {
                     *&eContestantStatus[i].currMove = gBlockRecvBuffer[i][0];
                 }
-                gTasks[taskId].data[0]++;
+                gTasks[taskId].tState++;
             }
             break;
     }
@@ -365,30 +371,30 @@ void Task_LinkContest_CommunicateMoveSelections(u8 taskId)
 
 void Task_LinkContest_CommunicateFinalStandings(u8 taskId)
 {
-    switch (gTasks[taskId].data[0])
+    switch (gTasks[taskId].tState)
     {
         case 0:
             if (IsLinkTaskFinished())
             {
                 LinkContest_SendBlock(gContestMonTotalPoints, sizeof gContestMonTotalPoints);
-                gTasks[taskId].data[0]++;
+                gTasks[taskId].tState++;
             }
             break;
         case 1:
             if (LinkContest_GetBlockReceivedFromAllPlayers())
             {
                 memcpy(gContestMonTotalPoints, gBlockRecvBuffer[gContestLinkLeaderIndex], sizeof gContestMonTotalPoints);
-                gTasks[taskId].data[0]++;
+                gTasks[taskId].tState++;
             }
             break;
         case 2:
         case 5:
         case 8:
         case 11:
-            if (gTasks[taskId].data[1]++ > 10)
+            if (gTasks[taskId].tDelayTimer++ > 10)
             {
-                gTasks[taskId].data[1] = 0;
-                gTasks[taskId].data[0]++;
+                gTasks[taskId].tDelayTimer = 0;
+                gTasks[taskId].tState++;
             }
             break;
         case 3:
@@ -396,46 +402,46 @@ void Task_LinkContest_CommunicateFinalStandings(u8 taskId)
             {
                 LinkContest_SendBlock(
                     gContestMonAppealPointTotals, sizeof gContestMonAppealPointTotals);
-                gTasks[taskId].data[0]++;
+                gTasks[taskId].tState++;
             }
             break;
         case 4:
             if (LinkContest_GetBlockReceivedFromAllPlayers())
             {
                 memcpy(gContestMonAppealPointTotals, gBlockRecvBuffer[gContestLinkLeaderIndex], sizeof gContestMonAppealPointTotals);
-                gTasks[taskId].data[0]++;
+                gTasks[taskId].tState++;
             }
             break;
         case 6:
             if (IsLinkTaskFinished())
             {
                 LinkContest_SendBlock(gContestMonRound2Points, sizeof gContestMonRound2Points);
-                gTasks[taskId].data[0]++;
+                gTasks[taskId].tState++;
             }
             break;
         case 7:
             if (LinkContest_GetBlockReceivedFromAllPlayers())
             {
                 memcpy(gContestMonRound2Points, gBlockRecvBuffer[gContestLinkLeaderIndex], sizeof gContestMonRound2Points);
-                gTasks[taskId].data[0]++;
+                gTasks[taskId].tState++;
             }
             break;
         case 9:
             if (IsLinkTaskFinished())
             {
                 LinkContest_SendBlock(gContestFinalStandings, sizeof gContestFinalStandings);
-                gTasks[taskId].data[0]++;
+                gTasks[taskId].tState++;
             }
             break;
         case 10:
             if (LinkContest_GetBlockReceivedFromAllPlayers())
             {
                 memcpy(gContestFinalStandings, gBlockRecvBuffer[gContestLinkLeaderIndex], sizeof gContestFinalStandings);
-                gTasks[taskId].data[0]++;
+                gTasks[taskId].tState++;
             }
             break;
         default:
-            gTasks[taskId].data[0] = 0;
+            gTasks[taskId].tState = 0;
             SwitchTaskToFollowupFunc(taskId);
             break;
     }
@@ -443,76 +449,76 @@ void Task_LinkContest_CommunicateFinalStandings(u8 taskId)
 
 void Task_LinkContest_CommunicateAppealsState(u8 taskId)
 {
-    switch (gTasks[taskId].data[0])
+    switch (gTasks[taskId].tState)
     {
         case 0:
             if (IsLinkTaskFinished())
             {
-                LinkContest_SendBlock(eContestantStatus, 4 * sizeof(struct ContestantStatus));
-                gTasks[taskId].data[0]++;
+                LinkContest_SendBlock(eContestantStatus, CONTESTANT_COUNT * sizeof(struct ContestantStatus));
+                gTasks[taskId].tState++;
             }
             break;
         case 1:
             if (LinkContest_GetBlockReceivedFromAllPlayers())
             {
-                memcpy(eContestantStatus, gBlockRecvBuffer[gContestLinkLeaderIndex], 4 * sizeof(struct ContestantStatus));
-                gTasks[taskId].data[0]++;
+                memcpy(eContestantStatus, gBlockRecvBuffer[gContestLinkLeaderIndex], CONTESTANT_COUNT * sizeof(struct ContestantStatus));
+                gTasks[taskId].tState++;
             }
             break;
         case 2:
         case 5:
         case 8:
         case 11:
-            if (gTasks[taskId].data[1]++ > 10)
+            if (gTasks[taskId].tDelayTimer++ > 10)
             {
-                gTasks[taskId].data[1] = 0;
-                gTasks[taskId].data[0]++;
+                gTasks[taskId].tDelayTimer = 0;
+                gTasks[taskId].tState++;
             }
             break;
         case 3:
             if (IsLinkTaskFinished())
             {
                 LinkContest_SendBlock(&eContestAppealResults, sizeof eContestAppealResults);
-                gTasks[taskId].data[0]++;
+                gTasks[taskId].tState++;
             }
             break;
         case 4:
             if (LinkContest_GetBlockReceivedFromAllPlayers())
             {
                 memcpy(&eContestAppealResults, gBlockRecvBuffer[gContestLinkLeaderIndex], sizeof eContestAppealResults);
-                gTasks[taskId].data[0]++;
+                gTasks[taskId].tState++;
             }
             break;
         case 6:
             if (IsLinkTaskFinished())
             {
                 LinkContest_SendBlock(&eContestExcitement, sizeof eContestExcitement);
-                gTasks[taskId].data[0]++;
+                gTasks[taskId].tState++;
             }
             break;
         case 7:
             if (LinkContest_GetBlockReceivedFromAllPlayers())
             {
                 memcpy(&eContestExcitement, gBlockRecvBuffer[gContestLinkLeaderIndex], sizeof eContestExcitement);
-                gTasks[taskId].data[0]++;
+                gTasks[taskId].tState++;
             }
             break;
         case 9:
             if (IsLinkTaskFinished())
             {
                 LinkContest_SendBlock(gContestantTurnOrder, sizeof gContestantTurnOrder);
-                gTasks[taskId].data[0]++;
+                gTasks[taskId].tState++;
             }
             break;
         case 10:
             if (LinkContest_GetBlockReceivedFromAllPlayers())
             {
                 memcpy(gContestantTurnOrder, gBlockRecvBuffer[gContestLinkLeaderIndex], sizeof gContestantTurnOrder);
-                gTasks[taskId].data[0]++;
+                gTasks[taskId].tState++;
             }
             break;
         default:
-            gTasks[taskId].data[0] = 0;
+            gTasks[taskId].tState = 0;
             SwitchTaskToFollowupFunc(taskId);
             break;
     }
@@ -522,11 +528,11 @@ void Task_LinkContest_CommunicateLeaderIdsRS(u8 taskId)
 {
     int i;
 
-    switch (gTasks[taskId].data[0])
+    switch (gTasks[taskId].tState)
     {
 #if ENGLISH
         default:
-            gTasks[taskId].data[0] = 0;
+            gTasks[taskId].tState = 0;
             SwitchTaskToFollowupFunc(taskId);
             break;
 #elif GERMAN
@@ -539,18 +545,18 @@ void Task_LinkContest_CommunicateLeaderIdsRS(u8 taskId)
                 if (IsLinkTaskFinished())
                 {
 #if ENGLISH
-                    SendBlockRequest(2);
-                    gTasks[taskId].data[0]++;
+                    SendBlockRequest(BLOCK_REQ_SIZE_100);
+                    gTasks[taskId].tState++;
 #elif GERMAN
-                    if (gTasks[taskId].data[0] == 0)
+                    if (gTasks[taskId].tState == 0)
                     {
-                        gTasks[taskId].data[0] = 3;
+                        gTasks[taskId].tState = 3;
                     }
                     else
                     {
                         de_sub_80C9274(FALSE);
-                        SendBlockRequest(2);
-                        gTasks[taskId].data[0] = 1;
+                        SendBlockRequest(BLOCK_REQ_SIZE_100);
+                        gTasks[taskId].tState = 1;
                     }
 #endif
                 }
@@ -560,7 +566,7 @@ void Task_LinkContest_CommunicateLeaderIdsRS(u8 taskId)
 #if GERMAN
                 de_sub_80C9294(FALSE);
 #endif
-                gTasks[taskId].data[0]++;
+                gTasks[taskId].tState++;
             }
             break;
         case 1:
@@ -568,18 +574,18 @@ void Task_LinkContest_CommunicateLeaderIdsRS(u8 taskId)
             {
                 for (i = 0; i < MAX_LINK_PLAYERS; i++)
                 {
-                    gTasks[taskId].data[5 + i] = gBlockRecvBuffer[i][0];
+                    gTasks[taskId].tLeaderIds(i) = gBlockRecvBuffer[i][0];
                 }
-                gTasks[taskId].data[0]++;
+                gTasks[taskId].tState++;
             }
             break;
 #if GERMAN
         case 2:
-            gTasks[taskId].data[0] = 0;
+            gTasks[taskId].tState = 0;
             SwitchTaskToFollowupFunc(taskId);
             break;
         default:
-            gTasks[taskId].data[0]++;
+            gTasks[taskId].tState++;
             break;
 #endif
     }
@@ -587,24 +593,24 @@ void Task_LinkContest_CommunicateLeaderIdsRS(u8 taskId)
 
 void Task_LinkContest_CommunicateRound1Points(u8 taskId)
 {
-    switch (gTasks[taskId].data[0])
+    switch (gTasks[taskId].tState)
     {
         default:
-            gTasks[taskId].data[0] = 0;
+            gTasks[taskId].tState = 0;
             SwitchTaskToFollowupFunc(taskId);
             break;
         case 0:
             if (IsLinkTaskFinished())
             {
                 LinkContest_SendBlock(gContestMonRound1Points, sizeof gContestMonRound1Points);
-                gTasks[taskId].data[0]++;
+                gTasks[taskId].tState++;
             }
             break;
         case 1:
             if (LinkContest_GetBlockReceivedFromAllPlayers())
             {
                 memcpy(gContestMonRound1Points, gBlockRecvBuffer[gContestLinkLeaderIndex], sizeof gContestMonRound1Points);
-                gTasks[taskId].data[0]++;
+                gTasks[taskId].tState++;
             }
             break;
     }
@@ -612,24 +618,24 @@ void Task_LinkContest_CommunicateRound1Points(u8 taskId)
 
 void Task_LinkContest_CommunicateTurnOrder(u8 taskId)
 {
-    switch (gTasks[taskId].data[0])
+    switch (gTasks[taskId].tState)
     {
         default:
-            gTasks[taskId].data[0] = 0;
+            gTasks[taskId].tState = 0;
             SwitchTaskToFollowupFunc(taskId);
             break;
         case 0:
             if (IsLinkTaskFinished())
             {
                 LinkContest_SendBlock(gContestantTurnOrder, sizeof gContestantTurnOrder);
-                gTasks[taskId].data[0]++;
+                gTasks[taskId].tState++;
             }
             break;
         case 1:
             if (LinkContest_GetBlockReceivedFromAllPlayers())
             {
                 memcpy(gContestantTurnOrder, gBlockRecvBuffer[gContestLinkLeaderIndex], sizeof gContestantTurnOrder);
-                gTasks[taskId].data[0]++;
+                gTasks[taskId].tState++;
             }
             break;
     }
