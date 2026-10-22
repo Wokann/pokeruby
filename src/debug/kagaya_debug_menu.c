@@ -15,6 +15,8 @@
 #include "slot_machine.h"
 #include "start_menu.h"
 #include "trainer_card.h"
+#include "constants/field_effects.h"
+#include "constants/slot_machine.h"
 void InitKagayaDebugMenu_B(void);
 u8 debug_sub_80B061C(void);
 u8 KagayaDebugMenu_TrainerCard(void);
@@ -39,15 +41,15 @@ const struct MenuAction _83EBB64[] =
 u8 InitKagayaDebugMenu_A(void)
 {
     InitKagayaDebugMenu_B();
-    return 0;
+    return FALSE;
 }
 
 void InitKagayaDebugMenu_B(void)
 {
     Menu_EraseScreen();
     Menu_DrawStdWindowFrame(0, 0, 14, 7);
-    Menu_PrintItems(2, 1, 3, _83EBB64);
-    InitMenu(0, 1, 1, 3, 0, 13);
+    Menu_PrintItems(2, 1, ARRAY_COUNT(_83EBB64), _83EBB64);
+    InitMenu(0, 1, 1, ARRAY_COUNT(_83EBB64), 0, 13);
     gMenuCallback = debug_sub_80B061C;
 }
 
@@ -55,27 +57,27 @@ u8 debug_sub_80B061C(void)
 {
     s8 input = Menu_ProcessInput();
 
-    if (input == -2)
+    if (input == MENU_NOTHING_CHOSEN)
     {
-        return 0;
+        return FALSE;
     }
-    else if (input == -1)
+    else if (input == MENU_B_PRESSED)
     {
         CloseMenu();
-        return 1;
+        return TRUE;
     }
     else
     {
         gMenuCallback = _83EBB64[input].func;
-        return 0;
+        return FALSE;
     }
 }
 
 u8 KagayaDebugMenu_TrainerCard(void)
 {
-    BeginNormalPaletteFade(0xFFFFFFFF, 0, 0, 16, RGB(0, 0, 0));
+    BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
     gMenuCallback = debug_sub_80B068C;
-    return 0;
+    return FALSE;
 }
 
 u8 debug_sub_80B068C(void)
@@ -85,16 +87,16 @@ u8 debug_sub_80B068C(void)
         debug_sub_80A0710(CB2_ReturnToFieldWithOpenMenu);
         CloseMenu();
         LockPlayerFieldControls();
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
 u8 KagayaDebugMenu_CardToExchange(void)
 {
-    BeginNormalPaletteFade(0xFFFFFFFF, 0, 0, 16, RGB(0, 0, 0));
+    BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
     gMenuCallback = debug_sub_80B06E0;
-    return 0;
+    return FALSE;
 }
 
 u8 debug_sub_80B06E0(void)
@@ -104,53 +106,53 @@ u8 debug_sub_80B06E0(void)
         debug_sub_80A073C(CB2_ReturnToFieldWithOpenMenu);
         CloseMenu();
         LockPlayerFieldControls();
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
 u8 KagayaDebugMenu_SlotMachine(void)
 {
-    BeginNormalPaletteFade(0xFFFFFFFF, 0, 0, 16, RGB(0, 0, 0));
+    BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
     gMenuCallback = Kagaya_80B0734;
-    return 0;
+    return FALSE;
 }
 
 u8 Kagaya_80B0734(void)
 {
     if (!UpdatePaletteFade())
     {
-        debug_sub_811609C(Random() % 6, CB2_ReturnToFieldWithOpenMenu);
+        debug_sub_811609C(Random() % NUM_SLOT_MACHINE_IDS, CB2_ReturnToFieldWithOpenMenu);
         CloseMenu();
         LockPlayerFieldControls();
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
 u8 debug_sub_80B0770(void)
 {
-    if (!(gPlayerAvatar.flags & 8))
+    if (!(gPlayerAvatar.flags & PLAYER_AVATAR_FLAG_SURFING))
     {
         CloseMenu();
         if (IsPlayerFacingSurfableFishableWater())
         {
             gFieldEffectArguments[0] = 0;
-            FieldEffectStart(9);
+            FieldEffectStart(FLDEFF_USE_SURF);
         }
     }
     else
     {
         CloseMenu();
     }
-    return 1;
+    return TRUE;
 }
 
 u8 debug_sub_80B07B0(void)
 {
-    BeginNormalPaletteFade(0xFFFFFFFF, 0, 0, 16, RGB(0, 0, 0));
+    BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
     gMenuCallback = debug_sub_80B07DC;
-    return 0;
+    return FALSE;
 }
 
 u8 debug_sub_80B07DC(void)
@@ -159,9 +161,9 @@ u8 debug_sub_80B07DC(void)
     {
         CloseMenu();
         SetMainCallback2(CB2_OpenFlyMap);
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
 u8 debug_sub_80B0800(void)
@@ -174,9 +176,9 @@ u8 debug_sub_80B0800(void)
     {
         gFieldEffectArguments[0] = 0;
         gFieldEffectArguments[1] = r2 - 1;
-        FieldEffectStart(0x2C);
+        FieldEffectStart(FLDEFF_USE_DIVE);
     }
-    return 1;
+    return TRUE;
 }
 
 #endif // DEBUG
