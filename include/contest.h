@@ -1,6 +1,7 @@
 #ifndef GUARD_CONTEST_H
 #define GUARD_CONTEST_H
 
+#include "palette.h"
 #include "constants/contest.h"
 
 enum
@@ -70,11 +71,17 @@ enum
     CONTEST_STRING_NONE = 255
 };
 
+enum {
+    CONDITION_NO_CHANGE,
+    CONDITION_GAIN,
+    CONDITION_LOSE,
+};
+
 struct ContestPokemon
 {
     /*0x00*/ u16 species;
     /*0x02*/ u8 nickname[POKEMON_NAME_LENGTH + 1];
-    /*0x0D*/ u8 trainerName[8];
+    /*0x0D*/ u8 trainerName[PLAYER_NAME_LENGTH + 1];
     /*0x15*/ u8 trainerGfxId;
     /*0x18*/ u32 aiFlags;
     /*0x1C*/ u8 whichRank:2;
@@ -83,7 +90,7 @@ struct ContestPokemon
              u8 aiPool_Cute:1;
              u8 aiPool_Smart:1;
              u8 aiPool_Tough:1;
-    /*0x1E*/ u16 moves[4]; // moves
+    /*0x1E*/ u16 moves[MAX_MON_MOVES]; // moves
     /*0x26*/ u8 cool; // cool
     /*0x27*/ u8 beauty; // beauty
     /*0x28*/ u8 cute; // cute
@@ -99,7 +106,7 @@ struct ContestAIInfo {
  /*0x00*/ u8 aiState;
  /*0x02*/ u16 nextMove;
  /*0x04*/ u8 nextMoveIndex;
- /*0x05*/ u8 moveScores[4];
+ /*0x05*/ u8 moveScores[MAX_MON_MOVES];
  /*0x09*/ u8 aiAction;
  /*0x0A*/ u8 filler[0x6]; // TODO: don't know what's here
  /*0x10*/ u8 currentAIFlag;
@@ -111,7 +118,7 @@ struct ContestAIInfo {
  /*0x41*/ u8 contestantId;
 };
 
-extern struct ContestPokemon gContestMons[];
+extern struct ContestPokemon gContestMons[CONTESTANT_COUNT];
 
 void ResetLinkContestBoolean(void);
 void LoadContestBgAfterMoveAnim(void);
@@ -134,8 +141,8 @@ s8 Contest_GetMoveExcitement(u16 move);
 struct ContestTempSave
 {
     /*0x18004*/ u16 cachedWindowPalettes[16][16];
-    /*0x18204*/ u16 cachedPlttBufferUnfaded[0x200];
-    /*0x18604*/ u16 cachedPlttBufferFaded[0x200];
+    /*0x18204*/ u16 cachedPlttBufferUnfaded[PLTT_BUFFER_SIZE];
+    /*0x18604*/ u16 cachedPlttBufferFaded[PLTT_BUFFER_SIZE];
     /*0x18A04*/ u8 savedJunk[0x800];
 };
 
@@ -154,7 +161,7 @@ struct Contest
 {
     /*0x19204*/ u8 playerMoveChoice;
     /*0x19205*/ u8 appealNumber;
-    /*0x19206*/ u8 unk19206[4];    // seems to only be used by an unref function
+    /*0x19206*/ u8 unk19206[CONTESTANT_COUNT];    // seems to only be used by an unref function
     /*0x1920A*/ bool16 unk1920A_0:1;  // Task active flags?
                 bool16 unk1920A_1:1;
                 bool16 unk1920A_2:1;
@@ -175,10 +182,10 @@ struct Contest
     /*0x19215*/ u8 currentContestant;
     /*0x19216*/ u8 judgeSpeechBubbleSpriteId;
     /*0x19217*/ s8 applauseLevel;
-    /*0x19218*/ u8 prevTurnOrder[4];
+    /*0x19218*/ u8 prevTurnOrder[CONTESTANT_COUNT];
     /*0x1921C*/ u32 unusedRng;   // saved RNG value?
-                u16 moveHistory[5][4];  // move history?
-                u8 excitementHistory[5][4];  // excitement history
+                u16 moveHistory[CONTEST_NUM_APPEALS][CONTESTANT_COUNT];  // move history?
+                u8 excitementHistory[CONTEST_NUM_APPEALS][CONTESTANT_COUNT];  // excitement history
                 u8 applauseMeterSpriteId;    // sprite ID
     /*0x1925D*/ u8 contestSetupState;
     /*0x1925E*/ u8 moveAnimTurnCount;
@@ -252,11 +259,11 @@ struct ContestExcitement
 
 struct ContestAppealMoveResults
 {
-    u8 turnOrder[4];
+    u8 turnOrder[CONTESTANT_COUNT];
     s16 jam;
     s16 jam2;
     u8 jamQueue[5];
-    u8 unnervedPokes[4];
+    u8 unnervedPokes[CONTESTANT_COUNT];
     u8 contestant;
 };
 
@@ -271,13 +278,13 @@ struct ContestFinalStandings
 extern u8 gContestPlayerMonIndex;
 extern u8 gLinkContestFlags;
 extern u32 gContestRngValue;
-extern u8 gContestantTurnOrder[4];
-extern s16 gContestMonRound1Points[4];
-extern s16 gContestMonTotalPoints[4];
-extern s16 gContestMonAppealPointTotals[4];
-extern s16 gContestMonRound2Points[4];
-extern u8 gContestFinalStandings[4];
-extern u8 gContestantTurnOrder[4];
+extern u8 gContestantTurnOrder[CONTESTANT_COUNT];
+extern s16 gContestMonRound1Points[CONTESTANT_COUNT];
+extern s16 gContestMonTotalPoints[CONTESTANT_COUNT];
+extern s16 gContestMonAppealPointTotals[CONTESTANT_COUNT];
+extern s16 gContestMonRound2Points[CONTESTANT_COUNT];
+extern u8 gContestFinalStandings[CONTESTANT_COUNT];
+extern u8 gContestantTurnOrder[CONTESTANT_COUNT];
 extern u8 gContestLinkLeaderIndex;
 extern u16 gSpecialVar_ContestRank;
 extern u16 gSpecialVar_ContestCategory;
