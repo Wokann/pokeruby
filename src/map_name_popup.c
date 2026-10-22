@@ -5,6 +5,21 @@
 #include "region_map.h"
 #include "task.h"
 
+enum {
+    STATE_SLIDE_IN,
+    STATE_WAIT,
+    STATE_SLIDE_OUT,
+    STATE_ERASE = 4,
+};
+
+#define POPUP_OFFSCREEN_Y  32
+#define POPUP_SLIDE_SPEED  2
+
+#define tState         data[0]
+#define tOnscreenTimer data[1]
+#define tYOffset       data[2]
+#define tIncomingPopUp data[3]
+
 static EWRAM_DATA u8 sPopupTaskId = 0;
 
 static void Task_MapNamePopUpWindow(u8 taskId);
@@ -14,7 +29,7 @@ static bool8 UNUSED StartMenu_ShowMapNamePopup(void)
 {
     CloseMenu();
     ShowMapNamePopup();
-    return 1;
+    return TRUE;
 }
 
 void ShowMapNamePopup(void)
@@ -24,16 +39,16 @@ void ShowMapNamePopup(void)
         if (!FuncIsActiveTask(Task_MapNamePopUpWindow))
         {
             sPopupTaskId = CreateTask(Task_MapNamePopUpWindow, 90);
-            REG_BG0VOFS = 32;
+            REG_BG0VOFS = POPUP_OFFSCREEN_Y;
             ShowMapNamePopUpWindow();
-            gTasks[sPopupTaskId].data[0] = 0;
-            gTasks[sPopupTaskId].data[2] = 32;
+            gTasks[sPopupTaskId].tState = STATE_SLIDE_IN;
+            gTasks[sPopupTaskId].tYOffset = POPUP_OFFSCREEN_Y;
         }
         else
         {
-            if (gTasks[sPopupTaskId].data[0] != 2)
-                gTasks[sPopupTaskId].data[0] = 2;
-            gTasks[sPopupTaskId].data[3] = 1;
+            if (gTasks[sPopupTaskId].tState != STATE_SLIDE_OUT)
+                gTasks[sPopupTaskId].tState = STATE_SLIDE_OUT;
+            gTasks[sPopupTaskId].tIncomingPopUp = TRUE;
         }
     }
 }
@@ -42,47 +57,47 @@ static void Task_MapNamePopUpWindow(u8 taskId)
 {
     struct Task *task = &gTasks[taskId];
 
-    switch (task->data[0])
+    switch (task->tState)
     {
-    case 0:
-        task->data[2] -= 2;
-        if (task->data[2] <= 0 )
+    case STATE_SLIDE_IN:
+        task->tYOffset -= POPUP_SLIDE_SPEED;
+        if (task->tYOffset <= 0 )
         {
-            task->data[0] = 1;
-            gTasks[sPopupTaskId].data[1] = 0;
+            task->tState = STATE_WAIT;
+            gTasks[sPopupTaskId].tOnscreenTimer = 0;
         }
         break;
-    case 1:
-        task->data[1]++;
-        if (task->data[1] > 120 )
+    case STATE_WAIT:
+        task->tOnscreenTimer++;
+        if (task->tOnscreenTimer > 120 )
         {
-            task->data[1] = 0;
-            task->data[0] = 2;
+            task->tOnscreenTimer = 0;
+            task->tState = STATE_SLIDE_OUT;
         }
         break;
-    case 2:
-        task->data[2] += 2;
-        if (task->data[2] > 31)
+    case STATE_SLIDE_OUT:
+        task->tYOffset += POPUP_SLIDE_SPEED;
+        if (task->tYOffset > (POPUP_OFFSCREEN_Y - 1))
         {
-            if (task->data[3])
+            if (task->tIncomingPopUp)
             {
                 ShowMapNamePopUpWindow();
-                task->data[0] = 0;
-                task->data[3] = 0;
+                task->tState = STATE_SLIDE_IN;
+                task->tIncomingPopUp = FALSE;
             }
             else
             {
-                task->data[0] = 4;
+                task->tState = STATE_ERASE;
                 return;
             }
         }
         break;
-    case 4:
+    case STATE_ERASE:
         HideMapNamePopUpWindow();
         return;
     }
 
-    REG_BG0VOFS = task->data[2];
+    REG_BG0VOFS = task->tYOffset;
 }
 
 void HideMapNamePopUpWindow(void)
