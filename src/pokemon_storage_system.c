@@ -25,14 +25,6 @@ void sub_80966F4(const u8 *sourceString, u16 x, u16 y);
 static void SpriteCB_ChooseBoxArrow(struct Sprite *sprite);
 
 enum {
-    OPTION_WITHDRAW,
-    OPTION_DEPOSIT,
-    OPTION_MOVE_MONS,
-    OPTION_EXIT,
-    OPTIONS_COUNT
-};
-
-enum {
     STATE_LOAD,
     STATE_FADE_IN,
     STATE_HANDLE_INPUT,

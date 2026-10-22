@@ -10,6 +10,16 @@
 #define IN_BOX_COUNT            (IN_BOX_ROWS * IN_BOX_COLUMNS)
 #define BOX_NAME_LENGTH         8
 
+enum {
+    OPTION_WITHDRAW,
+    OPTION_DEPOSIT,
+    OPTION_MOVE_MONS,
+    OPTION_EXIT,
+    OPTIONS_COUNT
+};
+
+#define MAX_MON_ICONS max(IN_BOX_COUNT + PARTY_SIZE + 1, 40)
+
 #define BOXID_NONE_CHOSEN 200
 #define BOXID_CANCELED    201
 
@@ -117,8 +127,8 @@ struct PokemonStorageSystemData {
     struct Sprite *boxMonsSprites[30]; // box
     struct Sprite **shiftMonSpritePtr;
     struct Sprite **releaseMonSpritePtr;
-    u16 numIconsPerSpecies[40];
-    u16 iconSpeciesList[40];
+    u16 numIconsPerSpecies[MAX_MON_ICONS];
+    u16 iconSpeciesList[MAX_MON_ICONS];
     u8 shiftTimer;
     u8 numPartyToCompact;
     u16 iconScrollDistance;
@@ -200,9 +210,9 @@ struct PokemonStorageSystemData {
     u16 displayMonPalOffset;
     u16 *displayMonTilePtr;
     struct Sprite *displayMonSprite;
-    u16 displayMonPalBuffer[0x10];
+    u16 displayMonPalBuffer[PLTT_SIZE_4BPP / sizeof(u16)];
     u8 filler_2724[0x60];
-    u8 tileBuffer[0x800];
+    u8 tileBuffer[MON_PIC_SIZE];
     u8 filler_2f84[0x1800];
     u8 unk_4784[0x800];
 };
