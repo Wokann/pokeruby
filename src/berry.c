@@ -12,6 +12,7 @@
 #include "main.h"
 #include "menu.h"
 #include "random.h"
+#include "siirtc.h"
 #include "task.h"
 #include "string_util.h"
 #include "text.h"
@@ -285,6 +286,7 @@ static const u8 sBerryDescriptionPart2_Enigma[] = _("die Macht der Sterne zu bes
 
 const struct Berry gBerries[] =
 {
+    [ITEM_CHERI_BERRY - FIRST_BERRY_INDEX] =
     {
         .name = NAME_CHERI_BERRY,
         .firmness = BERRY_FIRMNESS_SOFT,
@@ -301,6 +303,7 @@ const struct Berry gBerries[] =
         .sour = 0,
         .smoothness = 25,
     },
+    [ITEM_CHESTO_BERRY - FIRST_BERRY_INDEX] =
     {
         .name = NAME_CHESTO_BERRY,
         .firmness = BERRY_FIRMNESS_SUPER_HARD,
@@ -317,6 +320,7 @@ const struct Berry gBerries[] =
         .sour = 0,
         .smoothness = 25,
     },
+    [ITEM_PECHA_BERRY - FIRST_BERRY_INDEX] =
     {
         .name = NAME_PECHA_BERRY,
         .firmness = BERRY_FIRMNESS_VERY_SOFT,
@@ -333,6 +337,7 @@ const struct Berry gBerries[] =
         .sour = 0,
         .smoothness = 25,
     },
+    [ITEM_RAWST_BERRY - FIRST_BERRY_INDEX] =
     {
         .name = NAME_RAWST_BERRY,
         .firmness = BERRY_FIRMNESS_HARD,
@@ -349,6 +354,7 @@ const struct Berry gBerries[] =
         .sour = 0,
         .smoothness = 25,
     },
+    [ITEM_ASPEAR_BERRY - FIRST_BERRY_INDEX] =
     {
         .name = NAME_ASPEAR_BERRY,
         .firmness = BERRY_FIRMNESS_SUPER_HARD,
@@ -365,6 +371,7 @@ const struct Berry gBerries[] =
         .sour = 10,
         .smoothness = 25,
     },
+    [ITEM_LEPPA_BERRY - FIRST_BERRY_INDEX] =
     {
         .name = NAME_LEPPA_BERRY,
         .firmness = BERRY_FIRMNESS_VERY_HARD,
@@ -381,6 +388,7 @@ const struct Berry gBerries[] =
         .sour = 10,
         .smoothness = 20,
     },
+    [ITEM_ORAN_BERRY - FIRST_BERRY_INDEX] =
     {
         .name = NAME_ORAN_BERRY,
         .firmness = BERRY_FIRMNESS_SUPER_HARD,
@@ -397,6 +405,7 @@ const struct Berry gBerries[] =
         .sour = 10,
         .smoothness = 20,
     },
+    [ITEM_PERSIM_BERRY - FIRST_BERRY_INDEX] =
     {
         .name = NAME_PERSIM_BERRY,
         .firmness = BERRY_FIRMNESS_HARD,
@@ -413,6 +422,7 @@ const struct Berry gBerries[] =
         .sour = 10,
         .smoothness = 20,
     },
+    [ITEM_LUM_BERRY - FIRST_BERRY_INDEX] =
     {
         .name = NAME_LUM_BERRY,
         .firmness = BERRY_FIRMNESS_SUPER_HARD,
@@ -429,6 +439,7 @@ const struct Berry gBerries[] =
         .sour = 10,
         .smoothness = 20,
     },
+    [ITEM_SITRUS_BERRY - FIRST_BERRY_INDEX] =
     {
         .name = NAME_SITRUS_BERRY,
         .firmness = BERRY_FIRMNESS_VERY_HARD,
@@ -445,6 +456,7 @@ const struct Berry gBerries[] =
         .sour = 10,
         .smoothness = 20,
     },
+    [ITEM_FIGY_BERRY - FIRST_BERRY_INDEX] =
     {
         .name = NAME_FIGY_BERRY,
         .firmness = BERRY_FIRMNESS_SOFT,
@@ -461,6 +473,7 @@ const struct Berry gBerries[] =
         .sour = 0,
         .smoothness = 25,
     },
+    [ITEM_WIKI_BERRY - FIRST_BERRY_INDEX] =
     {
         .name = NAME_WIKI_BERRY,
         .firmness = BERRY_FIRMNESS_HARD,
@@ -477,6 +490,7 @@ const struct Berry gBerries[] =
         .sour = 0,
         .smoothness = 25,
     },
+    [ITEM_MAGO_BERRY - FIRST_BERRY_INDEX] =
     {
         .name = NAME_MAGO_BERRY,
         .firmness = BERRY_FIRMNESS_HARD,
@@ -493,6 +507,7 @@ const struct Berry gBerries[] =
         .sour = 0,
         .smoothness = 25,
     },
+    [ITEM_AGUAV_BERRY - FIRST_BERRY_INDEX] =
     {
         .name = NAME_AGUAV_BERRY,
         .firmness = BERRY_FIRMNESS_SUPER_HARD,
@@ -509,6 +524,7 @@ const struct Berry gBerries[] =
         .sour = 0,
         .smoothness = 25,
     },
+    [ITEM_IAPAPA_BERRY - FIRST_BERRY_INDEX] =
     {
         .name = NAME_IAPAPA_BERRY,
         .firmness = BERRY_FIRMNESS_SOFT,
@@ -525,6 +541,7 @@ const struct Berry gBerries[] =
         .sour = 10,
         .smoothness = 25,
     },
+    [ITEM_RAZZ_BERRY - FIRST_BERRY_INDEX] =
     {
         .name = NAME_RAZZ_BERRY,
         .firmness = BERRY_FIRMNESS_VERY_HARD,
@@ -541,6 +558,7 @@ const struct Berry gBerries[] =
         .sour = 0,
         .smoothness = 20,
     },
+    [ITEM_BLUK_BERRY - FIRST_BERRY_INDEX] =
     {
         .name = NAME_BLUK_BERRY,
         .firmness = BERRY_FIRMNESS_SOFT,
@@ -557,6 +575,7 @@ const struct Berry gBerries[] =
         .sour = 0,
         .smoothness = 20,
     },
+    [ITEM_NANAB_BERRY - FIRST_BERRY_INDEX] =
     {
         .name = NAME_NANAB_BERRY,
         .firmness = BERRY_FIRMNESS_VERY_HARD,
@@ -573,6 +592,7 @@ const struct Berry gBerries[] =
         .sour = 0,
         .smoothness = 20,
     },
+    [ITEM_WEPEAR_BERRY - FIRST_BERRY_INDEX] =
     {
         .name = NAME_WEPEAR_BERRY,
         .firmness = BERRY_FIRMNESS_SUPER_HARD,
@@ -589,6 +609,7 @@ const struct Berry gBerries[] =
         .sour = 10,
         .smoothness = 20,
     },
+    [ITEM_PINAP_BERRY - FIRST_BERRY_INDEX] =
     {
         .name = NAME_PINAP_BERRY,
         .firmness = BERRY_FIRMNESS_HARD,
@@ -605,6 +626,7 @@ const struct Berry gBerries[] =
         .sour = 10,
         .smoothness = 20,
     },
+    [ITEM_POMEG_BERRY - FIRST_BERRY_INDEX] =
     {
         .name = NAME_POMEG_BERRY,
         .firmness = BERRY_FIRMNESS_VERY_HARD,
@@ -621,6 +643,7 @@ const struct Berry gBerries[] =
         .sour = 0,
         .smoothness = 20,
     },
+    [ITEM_KELPSY_BERRY - FIRST_BERRY_INDEX] =
     {
         .name = NAME_KELPSY_BERRY,
         .firmness = BERRY_FIRMNESS_HARD,
@@ -637,6 +660,7 @@ const struct Berry gBerries[] =
         .sour = 10,
         .smoothness = 20,
     },
+    [ITEM_QUALOT_BERRY - FIRST_BERRY_INDEX] =
     {
         .name = NAME_QUALOT_BERRY,
         .firmness = BERRY_FIRMNESS_HARD,
@@ -653,6 +677,7 @@ const struct Berry gBerries[] =
         .sour = 10,
         .smoothness = 20,
     },
+    [ITEM_HONDEW_BERRY - FIRST_BERRY_INDEX] =
     {
         .name = NAME_HONDEW_BERRY,
         .firmness = BERRY_FIRMNESS_HARD,
@@ -669,6 +694,7 @@ const struct Berry gBerries[] =
         .sour = 0,
         .smoothness = 20,
     },
+    [ITEM_GREPA_BERRY - FIRST_BERRY_INDEX] =
     {
         .name = NAME_GREPA_BERRY,
         .firmness = BERRY_FIRMNESS_SOFT,
@@ -685,6 +711,7 @@ const struct Berry gBerries[] =
         .sour = 10,
         .smoothness = 20,
     },
+    [ITEM_TAMATO_BERRY - FIRST_BERRY_INDEX] =
     {
         .name = NAME_TAMATO_BERRY,
         .firmness = BERRY_FIRMNESS_SOFT,
@@ -701,6 +728,7 @@ const struct Berry gBerries[] =
         .sour = 0,
         .smoothness = 30,
     },
+    [ITEM_CORNN_BERRY - FIRST_BERRY_INDEX] =
     {
         .name = NAME_CORNN_BERRY,
         .firmness = BERRY_FIRMNESS_HARD,
@@ -717,6 +745,7 @@ const struct Berry gBerries[] =
         .sour = 0,
         .smoothness = 30,
     },
+    [ITEM_MAGOST_BERRY - FIRST_BERRY_INDEX] =
     {
         .name = NAME_MAGOST_BERRY,
         .firmness = BERRY_FIRMNESS_HARD,
@@ -733,6 +762,7 @@ const struct Berry gBerries[] =
         .sour = 0,
         .smoothness = 30,
     },
+    [ITEM_RABUTA_BERRY - FIRST_BERRY_INDEX] =
     {
         .name = NAME_RABUTA_BERRY,
         .firmness = BERRY_FIRMNESS_SOFT,
@@ -749,6 +779,7 @@ const struct Berry gBerries[] =
         .sour = 10,
         .smoothness = 30,
     },
+    [ITEM_NOMEL_BERRY - FIRST_BERRY_INDEX] =
     {
         .name = NAME_NOMEL_BERRY,
         .firmness = BERRY_FIRMNESS_SUPER_HARD,
@@ -765,6 +796,7 @@ const struct Berry gBerries[] =
         .sour = 20,
         .smoothness = 30,
     },
+    [ITEM_SPELON_BERRY - FIRST_BERRY_INDEX] =
     {
         .name = NAME_SPELON_BERRY,
         .firmness = BERRY_FIRMNESS_SOFT,
@@ -781,6 +813,7 @@ const struct Berry gBerries[] =
         .sour = 0,
         .smoothness = 70,
     },
+    [ITEM_PAMTRE_BERRY - FIRST_BERRY_INDEX] =
     {
         .name = NAME_PAMTRE_BERRY,
         .firmness = BERRY_FIRMNESS_VERY_SOFT,
@@ -797,6 +830,7 @@ const struct Berry gBerries[] =
         .sour = 0,
         .smoothness = 70,
     },
+    [ITEM_WATMEL_BERRY - FIRST_BERRY_INDEX] =
     {
         .name = NAME_WATMEL_BERRY,
         .firmness = BERRY_FIRMNESS_SOFT,
@@ -813,6 +847,7 @@ const struct Berry gBerries[] =
         .sour = 0,
         .smoothness = 70,
     },
+    [ITEM_DURIN_BERRY - FIRST_BERRY_INDEX] =
     {
         .name = NAME_DURIN_BERRY,
         .firmness = BERRY_FIRMNESS_HARD,
@@ -829,6 +864,7 @@ const struct Berry gBerries[] =
         .sour = 10,
         .smoothness = 70,
     },
+    [ITEM_BELUE_BERRY - FIRST_BERRY_INDEX] =
     {
         .name = NAME_BELUE_BERRY,
         .firmness = BERRY_FIRMNESS_VERY_SOFT,
@@ -845,6 +881,7 @@ const struct Berry gBerries[] =
         .sour = 40,
         .smoothness = 70,
     },
+    [ITEM_LIECHI_BERRY - FIRST_BERRY_INDEX] =
     {
         .name = NAME_LIECHI_BERRY,
         .firmness = BERRY_FIRMNESS_VERY_HARD,
@@ -861,6 +898,7 @@ const struct Berry gBerries[] =
         .sour = 10,
         .smoothness = 80,
     },
+    [ITEM_GANLON_BERRY - FIRST_BERRY_INDEX] =
     {
         .name = NAME_GANLON_BERRY,
         .firmness = BERRY_FIRMNESS_VERY_HARD,
@@ -877,6 +915,7 @@ const struct Berry gBerries[] =
         .sour = 0,
         .smoothness = 80,
     },
+    [ITEM_SALAC_BERRY - FIRST_BERRY_INDEX] =
     {
         .name = NAME_SALAC_BERRY,
         .firmness = BERRY_FIRMNESS_VERY_HARD,
@@ -893,6 +932,7 @@ const struct Berry gBerries[] =
         .sour = 40,
         .smoothness = 80,
     },
+    [ITEM_PETAYA_BERRY - FIRST_BERRY_INDEX] =
     {
         .name = NAME_PETAYA_BERRY,
         .firmness = BERRY_FIRMNESS_VERY_HARD,
@@ -909,6 +949,7 @@ const struct Berry gBerries[] =
         .sour = 0,
         .smoothness = 80,
     },
+    [ITEM_APICOT_BERRY - FIRST_BERRY_INDEX] =
     {
         .name = NAME_APICOT_BERRY,
         .firmness = BERRY_FIRMNESS_HARD,
@@ -925,6 +966,7 @@ const struct Berry gBerries[] =
         .sour = 40,
         .smoothness = 80,
     },
+    [ITEM_LANSAT_BERRY - FIRST_BERRY_INDEX] =
     {
         .name = NAME_LANSAT_BERRY,
         .firmness = BERRY_FIRMNESS_SOFT,
@@ -941,6 +983,7 @@ const struct Berry gBerries[] =
         .sour = 10,
         .smoothness = 30,
     },
+    [ITEM_STARF_BERRY - FIRST_BERRY_INDEX] =
     {
         .name = NAME_STARF_BERRY,
         .firmness = BERRY_FIRMNESS_SUPER_HARD,
@@ -957,6 +1000,7 @@ const struct Berry gBerries[] =
         .sour = 10,
         .smoothness = 30,
     },
+    [ITEM_ENIGMA_BERRY - FIRST_BERRY_INDEX] =
     {
         .name = NAME_ENIGMA_BERRY,
         .firmness = BERRY_FIRMNESS_UNKNOWN,
@@ -993,23 +1037,27 @@ static u16 GetStageDurationByBerryType(u8 berry);
 
 #if DEBUG
 
+#define tPlayerX          data[4]
+
 u8 debug_sub_80C2B04(void)
 {
-    u8 taskId = CreateEscalatorTask(0);
+    u8 taskId = CreateEscalatorTask(FALSE);
 
-    gTasks[taskId].data[4]--;
+    gTasks[taskId].tPlayerX--;
     CloseMenu();
     return 1;
 }
 
 u8 debug_sub_80C2B30(void)
 {
-    u8 taskId = CreateEscalatorTask(1);
+    u8 taskId = CreateEscalatorTask(TRUE);
 
-    gTasks[taskId].data[4]--;
+    gTasks[taskId].tPlayerX--;
     CloseMenu();
     return 1;
 }
+
+#undef tPlayerX
 
 #endif
 
@@ -1077,7 +1125,7 @@ void debug_sub_80C2C18(const u8 *name, u8 holdEffect, u8 holdEffectParam)
 {
     s32 i;
 
-    gSaveBlock1.enigmaBerry.berry = gBerries[0];
+    gSaveBlock1.enigmaBerry.berry = gBerries[ITEM_CHERI_BERRY - FIRST_BERRY_INDEX];
     StringCopy(gSaveBlock1.enigmaBerry.berry.name, name);
     StringCopy(gSaveBlock1.enigmaBerry.description1, gUnknown_Debug_083F7F84);
     StringCopy(gSaveBlock1.enigmaBerry.description2, gUnknown_Debug_083F7F90);
@@ -1087,7 +1135,7 @@ void debug_sub_80C2C18(const u8 *name, u8 holdEffect, u8 holdEffectParam)
         gSaveBlock1.enigmaBerry.pic[i] = gSpriteImage_UnusedCherry[i];
     for (i = 0; i < 16; i++)
         gSaveBlock1.enigmaBerry.palette[i] = gSpritePalette_UnusedCherry[i];
-    for (i = 0; i < 18; i++)
+    for (i = 0; i < BERRY_ITEM_EFFECT_COUNT; i++)
         gSaveBlock1.enigmaBerry.itemEffect[i] = gUnknown_Debug_839B6CE[i];
     gSaveBlock1.enigmaBerry.holdEffect = holdEffect;
     gSaveBlock1.enigmaBerry.holdEffectParam = holdEffectParam;
@@ -1220,10 +1268,10 @@ static bool32 BerryTreeGrow(struct BerryTree *tree)
         tree->stage++;
         break;
     case BERRY_STAGE_BERRIES:
-        tree->watered1 = 0;
-        tree->watered2 = 0;
-        tree->watered3 = 0;
-        tree->watered4 = 0;
+        tree->watered1 = FALSE;
+        tree->watered2 = FALSE;
+        tree->watered3 = FALSE;
+        tree->watered4 = FALSE;
         tree->berryYield = 0;
         tree->stage = BERRY_STAGE_SPROUTED;
         if (++tree->regrowthCount == BERRY_REGROW_LIMIT)
@@ -1387,10 +1435,10 @@ static u8 CalcBerryYieldInternal(u16 max, u16 min, u8 water)
         randMax = (max - min) * (water);
         rand = randMin + Random() % (randMax - randMin + 1);
 
-        if ((rand % 4) > 1)
-            extraYield = rand / 4 + 1;
+        if ((rand % NUM_WATER_STAGES) > (NUM_WATER_STAGES / 2 - 1))
+            extraYield = rand / NUM_WATER_STAGES + 1;
         else
-            extraYield = rand / 4;
+            extraYield = rand / NUM_WATER_STAGES;
         return extraYield + min;
     }
 }
@@ -1411,7 +1459,7 @@ static u8 GetBerryCountByBerryTreeId(u8 id)
 
 static u16 GetStageDurationByBerryType(u8 berry)
 {
-    return GetBerryInfo(berry)->stageDuration * 60;
+    return GetBerryInfo(berry)->stageDuration * MINUTES_PER_HOUR;
 }
 
 void ObjectEventInteractionGetBerryTreeData(void)
@@ -1451,7 +1499,7 @@ void ObjectEventInteractionPlantBerryTree(void)
 {
     u8 berry = ItemIdToBerryType(gSpecialVar_ItemId);
 
-    PlantBerryTree(GetObjectEventBerryTreeId(gSelectedObjectEvent), berry, 1, TRUE);
+    PlantBerryTree(GetObjectEventBerryTreeId(gSelectedObjectEvent), berry, BERRY_STAGE_PLANTED, TRUE);
     ObjectEventInteractionGetBerryTreeData();
 }
 
