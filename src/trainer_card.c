@@ -40,9 +40,9 @@ struct TrainerCardData
     /*0x0B*/ bool8 showContestRecord;
     /*0x0C*/ bool8 showMixingRecord;
     /*0x0D*/ bool8 hasTrades;
-    /*0x0E*/ bool8 badgeCount[8];
+    /*0x0E*/ bool8 badgeCount[NUM_BADGES];
     /*0x16*/ u8 filler_16[10];
-    /*0x20*/ u8 easyChatProfile[4][0x10];
+    /*0x20*/ u8 easyChatProfile[TRAINER_CARD_PROFILE_LENGTH][0x10];
     /*0x60*/ MainCallback *callback2;
     /*0x64*/ struct TrainerCard trainerCard;
     /*0x9C*/ u8 language; // 0x9C
@@ -208,7 +208,7 @@ static u8 gDebug_03000748;
 void ShowPlayerTrainerCard(MainCallback callback)
 {
 #if DEBUG
-    gDebug_03000748 = 0;
+    gDebug_03000748 = FALSE;
 #endif
     TrainerCard_InitScreenForPlayer(callback);
     SetMainCallback2(CB2_InitTrainerCard);
@@ -218,7 +218,7 @@ void ShowPlayerTrainerCard(MainCallback callback)
 void ShowTrainerCardInLink(u8 playerIndex, MainCallback callback)
 {
 #if DEBUG
-    gDebug_03000748 = 0;
+    gDebug_03000748 = FALSE;
 #endif
     TrainerCard_InitScreenForLinkPlayer(playerIndex, callback);
     SetMainCallback2(CB2_InitTrainerCard);
@@ -318,7 +318,7 @@ static void VblankCb_TrainerCard(void)
         sData->showColon ^= 1;
     }
     if (sData->allowDMACopy)
-        DmaCopy16(3, &gScanlineEffectRegBuffers[0], &gScanlineEffectRegBuffers[1], 0x140);
+        DmaCopy16(3, &gScanlineEffectRegBuffers[0], &gScanlineEffectRegBuffers[1], DISPLAY_HEIGHT * sizeof(u16));
 }
 
 static void TrainerCard_InitScreenForPlayer(MainCallback callback)
@@ -414,7 +414,7 @@ void TrainerCard_GenerateCardForPlayer(struct TrainerCard *trainerCard)
     }
 
     hasAllPaintings = FALSE;
-    if (CountPlayerMuseumPaintings() > 4)
+    if (CountPlayerMuseumPaintings() > (CONTEST_CATEGORIES_COUNT - 1))
     {
         hasAllPaintings = TRUE;
     }
@@ -422,12 +422,12 @@ void TrainerCard_GenerateCardForPlayer(struct TrainerCard *trainerCard)
 
     trainerCard->money = gSaveBlock1.money;
 
-    for (i = 0; i < 4; i++)
+    for (i = 0; i < TRAINER_CARD_PROFILE_LENGTH; i++)
     {
         trainerCard->easyChatProfile[i] = gSaveBlock1.easyChats.easyChatProfile[i];
     }
 
-    for (i = 0; i < 8; i++)
+    for (i = 0; i < (PLAYER_NAME_LENGTH + 1); i++)
     {
         trainerCard->playerName[i] = gSaveBlock2.playerName[i];
     }
@@ -503,12 +503,12 @@ static void sub_8093550(void)
 
 void sub_8093598(void)
 {
-    DmaFill16Large(3, 0, (void *)VRAM, 0x10000, 0x1000);
+    DmaFill16Large(3, 0, (void *)VRAM, BG_VRAM_SIZE, 0x1000);
 }
 
 void sub_80935EC(void)
 {
-    DmaFill16Defvars(3, 0, (void *)OAM, 0x400);
+    DmaFill16Defvars(3, 0, (void *)OAM, OAM_SIZE);
 }
 
 void sub_8093610(void)
@@ -541,22 +541,22 @@ static void InitTrainerCardData(void)
     sData->onBack = FALSE;
     sData->allowDMACopy = FALSE;
     sData->starCount = sData->trainerCard.stars;
-    sData->showColon = 0;
+    sData->showColon = FALSE;
     sData->timeColonBlinkTimer = 0;
-    for (i = 0; i < 4; i++)
+    for (i = 0; i < TRAINER_CARD_PROFILE_LENGTH; i++)
         CopyEasyChatWord(sData->easyChatProfile[i], sData->trainerCard.easyChatProfile[i]);
     SetDataFromTrainerCard();
 }
 
 static void SetDataFromTrainerCard(void)
 {
-    sData->hasPokedex = 0;
-    sData->hasHofResult = 0;
-    sData->hasLinkResults = 0;
-    sData->hasBattleTowerWins = 0;
-    sData->showContestRecord = 0;
-    sData->showMixingRecord = 0;
-    sData->hasTrades = 0;
+    sData->hasPokedex = FALSE;
+    sData->hasHofResult = FALSE;
+    sData->hasLinkResults = FALSE;
+    sData->hasBattleTowerWins = FALSE;
+    sData->showContestRecord = FALSE;
+    sData->showMixingRecord = FALSE;
+    sData->hasTrades = FALSE;
     memset(sData->badgeCount, 0, sizeof(sData->badgeCount));
 
     if (sData->trainerCard.hasPokedex)
@@ -602,7 +602,7 @@ static void SetDataFromTrainerCard(void)
     }
 
 #if DEBUG
-    if (gDebug_03000748 != 0)
+    if (gDebug_03000748 != FALSE)
     {
         sData->hasHofResult = TRUE;
         sData->hasLinkResults = TRUE;
@@ -670,7 +670,7 @@ bool8 TrainerCard_Init(struct Task *task)
     sData->showColon = gSaveBlock2.playTimeSeconds & 1;
     sData->timeColonBlinkTimer = gSaveBlock2.playTimeVBlanks;
     TrainerCard_CreatePrintPlayTimeTask();
-    BeginNormalPaletteFade(0xFFFFFFFF, 0, 16, 0, RGB(0, 0, 0));
+    BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
     sData->mainState++; /* Advance state machine */
     return FALSE;
 }
@@ -711,7 +711,7 @@ bool8 TrainerCard_WaitForKeys(struct Task *task)
         sData->starCount++;
         sData->starCount %= 5;
         TrainerCard_LoadPalettes();
-        if (sData->onBack == 0)
+        if (sData->onBack == FALSE)
             TrainerCard_DrawStars();
     }
 #endif
@@ -737,7 +737,7 @@ bool8 TrainerCard_WaitForFlipToFinish(struct Task *task)
 bool8 TrainerCard_FadeOut(struct Task *task)
 {
     TrainerCard_DestoryPlayTimeTask();
-    BeginNormalPaletteFade(0xFFFFFFFF, 0, 0, 16, RGB(0, 0, 0));
+    BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
     sData->mainState++; /* Advance state machine */
     return FALSE;
 }
@@ -759,7 +759,7 @@ static void TrainerCard_DestoryPlayTimeTask(void)
 {
     u8 taskId = FindTaskIdByFunc(PrintTimeOnCard);
 
-    if (taskId != 0xFF)
+    if (taskId != TASK_NONE)
         DestroyTask(taskId);
 }
 
@@ -777,6 +777,9 @@ static void PrintTimeOnCard(u8 taskId)
     Menu_PrintText(buffer, 10, 12);
 }
 
+#define tFlipState data[0]
+#define tCardTop data[1]
+
 static void FlipTrainerCard(void)
 {
     u8 taskId;
@@ -787,7 +790,7 @@ static void FlipTrainerCard(void)
 
 static bool8 IsCardFlipTaskActive(void)
 {
-    if (FindTaskIdByFunc(Task_DoCardFlipTask) == 0xFF)
+    if (FindTaskIdByFunc(Task_DoCardFlipTask) == TASK_NONE)
         return TRUE;
     else
         return FALSE;
@@ -795,7 +798,7 @@ static bool8 IsCardFlipTaskActive(void)
 
 static void Task_DoCardFlipTask(u8 taskId)
 {
-    while (sTrainerCardFlipTasks[gTasks[taskId].data[0]](&gTasks[taskId]) != 0)
+    while (sTrainerCardFlipTasks[gTasks[taskId].tFlipState](&gTasks[taskId]) != 0)
         ;
 }
 
@@ -805,11 +808,11 @@ static bool8 Task_BeginCardFlip(struct Task *task)
 
     sData->allowDMACopy = FALSE;
     ScanlineEffect_Clear();
-    for (i = 0; i < 0xA0; i++)
+    for (i = 0; i < DISPLAY_HEIGHT; i++)
         gScanlineEffectRegBuffers[1][i] = -4;
     SetHBlankCallback(HblankCb_TrainerCard);
     sData->allowDMACopy = TRUE;
-    task->data[0]++;
+    task->tFlipState++;
     return FALSE;
 }
 
@@ -819,15 +822,15 @@ static bool8 Task_AnimateCardFlipDown(struct Task *task)
     u32 cardHeight, r5, r10, cardTop, r6, var_24, cardBottom, var;
 
     sData->allowDMACopy = FALSE;
-    task->data[1] += 3;
-    if (task->data[1] > 79)
-        task->data[1] = 79;
+    task->tCardTop += 3;
+    if (task->tCardTop > 79)
+        task->tCardTop = 79;
 
-    cardTop = task->data[1];
-    cardBottom = 160 - cardTop;
+    cardTop = task->tCardTop;
+    cardBottom = DISPLAY_HEIGHT - cardTop;
     cardHeight = cardBottom - cardTop;
     r6 = -cardTop << 16;
-    r5 = 0xA00000 / cardHeight;
+    r5 = (DISPLAY_HEIGHT << 16) / cardHeight;
     r5 += 0xFFFF0000;
     var_24 = r6 + r5 * cardHeight;
     r10 = r5 / cardHeight;
@@ -844,14 +847,14 @@ static bool8 Task_AnimateCardFlipDown(struct Task *task)
         r5 -= r10;
         gScanlineEffectRegBuffers[0][i] = var + -4;
     }
-    for (var = var_24 >> 16; i < 160;
+    for (var = var_24 >> 16; i < DISPLAY_HEIGHT;
         // WHAT?!
         gScanlineEffectRegBuffers[0][i] = var + -4,
         i++);
 
     sData->allowDMACopy = TRUE;
-    if (task->data[1] > 74)
-        task->data[0]++;
+    if (task->tCardTop > 74)
+        task->tFlipState++;
 
     return FALSE;
 }
@@ -864,7 +867,7 @@ static bool8 Task_DrawFlippedCardSide(struct Task *task)
         /* This code never runs because it is impossible to flip the back side back to the front side */
         TrainerCard_CreatePrintPlayTimeTask();
     }
-    task->data[0]++;
+    task->tFlipState++;
     return TRUE;
 }
 
@@ -874,15 +877,15 @@ static bool8 Task_AnimateCardFlipUp(struct Task *task)
     u32 cardHeight, r5, r10, cardTop, r6, var_24, cardBottom, var;
 
     sData->allowDMACopy = FALSE;
-    task->data[1] -= 3;
-    if (task->data[1] <= 0)
-        task->data[1] = 0;
+    task->tCardTop -= 3;
+    if (task->tCardTop <= 0)
+        task->tCardTop = 0;
 
-    cardTop = task->data[1];
-    cardBottom = 160 - cardTop;
+    cardTop = task->tCardTop;
+    cardBottom = DISPLAY_HEIGHT - cardTop;
     cardHeight = cardBottom - cardTop;
     r6 = -cardTop << 16;
-    r5 = 0xA00000 / cardHeight;
+    r5 = (DISPLAY_HEIGHT << 16) / cardHeight;
     r5 += 0xFFFF0000;
     var_24 = r6 + r5 * cardHeight;
     r10 = r5 / cardHeight;
@@ -899,14 +902,14 @@ static bool8 Task_AnimateCardFlipUp(struct Task *task)
         r5 += r10;
         gScanlineEffectRegBuffers[0][i] = var + -4;
     }
-    for (var = var_24 >> 16; i < 160;
+    for (var = var_24 >> 16; i < DISPLAY_HEIGHT;
         // WHAT?!
         gScanlineEffectRegBuffers[0][i] = var + -4,
         i++);
 
     sData->allowDMACopy = TRUE;
-    if (task->data[1] <= 0)
-        task->data[0]++;
+    if (task->tCardTop <= 0)
+        task->tFlipState++;
 
     return FALSE;
 }
@@ -922,6 +925,9 @@ static bool8 Task_EndCardFlip(struct Task *task)
     DestroyTask(taskId);
     return FALSE;
 }
+
+#undef tFlipState
+#undef tCardTop
 
 static void HblankCb_TrainerCard(void)
 {
@@ -971,32 +977,33 @@ static void TrainerCard_ResetOffsetRegisters(void)
 static void TrainerCard_CopyGraphics(void)
 {
     TrainerCard_LoadPalettes();
-    LoadPalette(gUnknown_083B5F6C, 0xE0, 32);
-    DmaCopyLarge16(3, gHoennTrainerCard_Gfx, (void *)VRAM, 0x1480, 0x1000);
-    DmaCopy16Defvars(3, sHoennTrainerCardBadges_Gfx, (void *)(VRAM + 0x1480), 0x400);
+    LoadPalette(gUnknown_083B5F6C, BG_PLTT_ID(14), PLTT_SIZE_4BPP);
+    // Preserve the Native 164-tile copy, including 4 tiles past the 160-tile gfx.
+    DmaCopyLarge16(3, gHoennTrainerCard_Gfx, (void *)VRAM, (164 * TILE_SIZE_4BPP), 0x1000);
+    DmaCopy16Defvars(3, sHoennTrainerCardBadges_Gfx, (void *)(VRAM + (164 * TILE_SIZE_4BPP)), sizeof(sHoennTrainerCardBadges_Gfx));
 }
 
 static const u16 *const sHoennTrainerCardPals[];
 
 static void TrainerCard_LoadPalettes(void)
 {
-    LoadPalette(sHoennTrainerCardPals[sData->starCount], 0, 48 * 2);
-    LoadPalette(sHoennTrainerCardBadges_Pal, 48, 16 * 2);
-    LoadPalette(sTrainerCardStar_Pal, 64, 16 * 2);
+    LoadPalette(sHoennTrainerCardPals[sData->starCount], BG_PLTT_ID(0), 3 * PLTT_SIZE_4BPP);
+    LoadPalette(sHoennTrainerCardBadges_Pal, BG_PLTT_ID(3), PLTT_SIZE_4BPP);
+    LoadPalette(sTrainerCardStar_Pal, BG_PLTT_ID(4), PLTT_SIZE_4BPP);
     if (sData->trainerCard.gender != MALE)
-        LoadPalette(sHoennTrainerCardFemaleBg_Pal, 16, 16 * 2);
+        LoadPalette(sHoennTrainerCardFemaleBg_Pal, BG_PLTT_ID(1), PLTT_SIZE_4BPP);
 }
 
 static void TrainerCard_LoadTrainerGraphics(void)
 {
-    LoadTrainerGfx_TrainerCard(sData->trainerCard.gender, 80, (void *)(VRAM + 0x1880));
+    LoadTrainerGfx_TrainerCard(sData->trainerCard.gender, BG_PLTT_ID(5), (void *)(VRAM + ((164 + 32) * TILE_SIZE_4BPP)));
 }
 
 static void TrainerCard_LoadCardTileMap(void)
 {
     const void *arr[] = {gHoennTrainerCardFront_Tilemap, gHoennTrainerCardFrontLink_Tilemap};
 
-    CpuFastSet(arr[sData->isLink], (void *)(VRAM + 0x4800), 0x140);
+    CpuFastCopy(arr[sData->isLink], BG_SCREEN_ADDR(9), DISPLAY_TILE_HEIGHT * 32 * sizeof(u16));
 }
 
 // I don't really know where to put the data. It's in such a weird order.
@@ -1020,18 +1027,18 @@ const u16 gTrainerCardBadgesMap[][4] = INCBIN_U16("graphics/trainer_card/83B5F8C
 
 static void sub_8093F48(void)
 {
-    CpuFastSet(gHoennTrainerCardBack_Tilemap, (void *)(VRAM + 0x4800), 320);
+    CpuFastCopy(gHoennTrainerCardBack_Tilemap, BG_SCREEN_ADDR(9), DISPLAY_TILE_HEIGHT * 32 * sizeof(u16));
 }
 
 static void sub_8093F64(void)
 {
-    CpuFastSet(gHoennTrainerCardBg_Tilemap, (void *)(VRAM + 0x5000), 320);
+    CpuFastCopy(gHoennTrainerCardBg_Tilemap, BG_SCREEN_ADDR(10), DISPLAY_TILE_HEIGHT * 32 * sizeof(u16));
 }
 
 static void TrainerCard_LoadTrainerTilemap(void)
 {
     u16 r5 = 0xC4;
-    u16 *ptr = (u16 *)(VRAM + 0x4000);
+    u16 *ptr = (u16 *)BG_SCREEN_ADDR(8);
     s16 i;
     s16 j;
 
@@ -1044,7 +1051,7 @@ static void TrainerCard_LoadTrainerTilemap(void)
 
 static void TrainerCard_DrawStars(void)
 {
-    u16 *ptr = (u16 *)(VRAM + 0x4000);
+    u16 *ptr = (u16 *)BG_SCREEN_ADDR(8);
     s16 i = 15;
     s16 var = 15 + sData->starCount;
 
@@ -1064,11 +1071,11 @@ static void TrainerCard_DisplayBadges(void)
 {
     if (!sData->isLink)
     {
-        u16 *ptr = (u16 *)(VRAM + 0x4000);
+        u16 *ptr = (u16 *)BG_SCREEN_ADDR(8);
         s16 i;
         s16 r2;
 
-        for (i = 0, r2 = 4; i < 8; i++, r2 += 3)
+        for (i = 0, r2 = 4; i < NUM_BADGES; i++, r2 += 3)
         {
             if (sData->badgeCount[i] != 0)
             {
@@ -1086,13 +1093,13 @@ static void TrainerCard_ClearTrainerGraphics(void)
     s16 i;
     u16 *ptr;
 
-    for (i = 0, ptr = (u16 *)(VRAM + 0x4000); i < 0x400; i++, ptr++)
+    for (i = 0, ptr = (u16 *)BG_SCREEN_ADDR(8); i < (int)(BG_SCREEN_SIZE / sizeof(u16)); i++, ptr++)
         *ptr = 0;
 }
 
 static void TrainerCard_ClearPokedexLabel(void)
 {
-    u16 *ptr = (u16 *)(VRAM + 0x4800);
+    u16 *ptr = (u16 *)BG_SCREEN_ADDR(9);
     u16 i;
 
     for (i = 3; i < 17; i++)
@@ -1158,7 +1165,7 @@ static void PrintPokedexOnCard(void)
 
     if (
 #if DEBUG
-     gDebug_03000748 == 0 &&
+     gDebug_03000748 == FALSE &&
 #endif
      !sData->hasPokedex)
     {
@@ -1179,7 +1186,7 @@ static void TrainerCard_Front_GetPlayTimeString(u8 *arg1, s16 colon)
 
     playTimeHours = gSaveBlock2.playTimeHours;
     playTimeMinutes = gSaveBlock2.playTimeMinutes;
-    if (sData->isLink != 0)
+    if (sData->isLink != FALSE)
     {
         playTimeHours = sData->trainerCard.playTimeHours;
         playTimeMinutes = sData->trainerCard.playTimeMinutes;
@@ -1192,18 +1199,18 @@ static void PrintProfilePhraseOnCard(void)
 {
     u8 *str;
 
-    if (sData->isLink != 0)
+    if (sData->isLink != FALSE)
     {
         str = gStringVar1;
         str = StringCopy(str, sData->easyChatProfile[0]);
-        str[0] = 00;
+        str[0] = CHAR_SPACE;
         str++;
         str = StringCopy(str, sData->easyChatProfile[1]);
         Menu_PrintText(gStringVar1, 2, 14);
 
         str = gStringVar1;
         str = StringCopy(str, sData->easyChatProfile[2]);
-        str[0] = 00;
+        str[0] = CHAR_SPACE;
         str++;
         str = StringCopy(str, sData->easyChatProfile[3]);
         Menu_PrintText(gStringVar1, 2, 16);
@@ -1229,7 +1236,7 @@ static void PrintNameOnCardBack(void)
 
 static void TrainerCard_Back_PrintHallOfFameTime_Label(void)
 {
-    if (sData->hasHofResult != 0)
+    if (sData->hasHofResult != FALSE)
         Menu_PrintText(gText_HallOfFameDebut, 3, 5);
 }
 
@@ -1237,7 +1244,7 @@ static void PrintHofDebutTimeOnCard(void)
 {
     u8 *str;
 
-    if (sData->hasHofResult != 0)
+    if (sData->hasHofResult != FALSE)
     {
         str = gStringVar1;
         str = ConvertIntToDecimalStringN(str, sData->trainerCard.hofDebutHours, STR_CONV_MODE_RIGHT_ALIGN, 3);
@@ -1251,7 +1258,7 @@ static void PrintHofDebutTimeOnCard(void)
 
 static void TrainerCard_Back_PrintLinkBattlesLabel(void)
 {
-    if (sData->hasLinkResults != 0)
+    if (sData->hasLinkResults != FALSE)
         Menu_PrintText(gText_LinkCableBattles, 3, 7);
 }
 
@@ -1259,7 +1266,7 @@ static void PrintLinkBattleResultsOnCard(void)
 {
     u8 buffer[16];
 
-    if (sData->hasLinkResults != 0)
+    if (sData->hasLinkResults != FALSE)
     {
         ConvertIntToDecimalStringSimple(buffer, sData->trainerCard.linkBattleWins);
         MenuPrint_RightAligned(buffer, 22, 7);
@@ -1271,7 +1278,7 @@ static void PrintLinkBattleResultsOnCard(void)
 
 static void TrainerCard_Back_PrintBattleTower_Label(void)
 {
-    if (sData->hasBattleTowerWins != 0)
+    if (sData->hasBattleTowerWins != FALSE)
         Menu_PrintText(gText_BattleTower, 3, 15);
 }
 
@@ -1279,7 +1286,7 @@ static void PrintBattleFacilityStringOnCard(void)
 {
     u8 buffer[16];
 
-    if (sData->hasBattleTowerWins != 0)
+    if (sData->hasBattleTowerWins != FALSE)
     {
         AlignInt2InMenuWindow(buffer, sData->trainerCard.battleTowerWins, 24, 1);
         Menu_PrintTextPixelCoords(buffer, 112, 120, 0);
@@ -1291,7 +1298,7 @@ static void PrintBattleFacilityStringOnCard(void)
 
 static void TrainerCard_Back_PrintLinkContests_Label(void)
 {
-    if (sData->showContestRecord != 0)
+    if (sData->showContestRecord != FALSE)
         Menu_PrintText(gText_WonContestsWFriends, 3, 13);
 }
 
@@ -1299,7 +1306,7 @@ static void PrintContestStringOnCard(void)
 {
     u8 buffer[8];
 
-    if (sData->showContestRecord != 0)
+    if (sData->showContestRecord != FALSE)
     {
         ConvertIntToDecimalStringN(buffer, sData->trainerCard.contestsWithFriends, STR_CONV_MODE_RIGHT_ALIGN, 3);
         MenuPrint_RightAligned(buffer, 28, 13);
@@ -1308,7 +1315,7 @@ static void PrintContestStringOnCard(void)
 
 static void TrainerCard_Back_PrintLinkPokeblocks_Label(void)
 {
-    if (sData->showMixingRecord != 0)
+    if (sData->showMixingRecord != FALSE)
         Menu_PrintText(gText_PokeblocksWithFriends, 3, 11);
 }
 
@@ -1316,7 +1323,7 @@ static void PrintPokeblockStringOnCard(void)
 {
     u8 buffer[8];
 
-    if (sData->showMixingRecord != 0)
+    if (sData->showMixingRecord != FALSE)
     {
         ConvertIntToDecimalStringN(buffer, sData->trainerCard.pokeblocksWithFriends, STR_CONV_MODE_RIGHT_ALIGN, 5);
         MenuPrint_RightAligned(buffer, 28, 11);
@@ -1325,7 +1332,7 @@ static void PrintPokeblockStringOnCard(void)
 
 static void TrainerCard_Back_PrintPokemonTrades_Label(void)
 {
-    if (sData->hasTrades != 0)
+    if (sData->hasTrades != FALSE)
         Menu_PrintText(gText_PokemonTrades, 3, 9);
 }
 
@@ -1333,7 +1340,7 @@ static void PrintTradesStringOnCard(void)
 {
     u8 buffer[8];
 
-    if (sData->hasTrades != 0)
+    if (sData->hasTrades != FALSE)
     {
         ConvertIntToDecimalStringN(buffer, sData->trainerCard.pokemonTrades, STR_CONV_MODE_RIGHT_ALIGN, 5);
         MenuPrint_RightAligned(buffer, 28, 9);
