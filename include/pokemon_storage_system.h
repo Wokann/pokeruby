@@ -10,6 +10,9 @@
 #define IN_BOX_COUNT            (IN_BOX_ROWS * IN_BOX_COLUMNS)
 #define BOX_NAME_LENGTH         8
 
+#define BOXID_NONE_CHOSEN 200
+#define BOXID_CANCELED    201
+
 struct PokemonStorage
 {
     /*0x0000*/ u8 currentBox;
