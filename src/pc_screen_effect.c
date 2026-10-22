@@ -12,8 +12,8 @@ static void HBlankIntrOn(IntrFunc);
 static void HBlankIntrOff(void);
 
 struct OamData gOamData_83D18D8 = {
-    .shape = ST_OAM_H_RECTANGLE,
-    .size = 1
+    .shape = SPRITE_SHAPE(32x8),
+    .size = SPRITE_SIZE(32x8)
 };
 
 union AnimCmd gSpriteAnim_83D18E0[] = {
@@ -58,7 +58,7 @@ void sub_80C5CD4(struct PCScreenEffectStruct *unkStruct)
     unkStruct->unk0C = 1;
     unkStruct->unk0A = 0;
     unkStruct->unk08 = 0;
-    unkStruct->selectedPalettes  = ~(0x10000 << IndexOfSpritePaletteTag(unkStruct->paletteTag)) & 0xFFFF0000;
+    unkStruct->selectedPalettes  = ~(0x10000 << IndexOfSpritePaletteTag(unkStruct->paletteTag)) & PALETTES_OBJECTS;
 
     if (unkStruct->unk04 == 0)
         unkStruct->unk04 = 16;
@@ -70,13 +70,13 @@ void sub_80C5CD4(struct PCScreenEffectStruct *unkStruct)
 
     for (i = 0; i < 8; i++)
     {
-        u8 spriteId = CreateSprite(&sprTemplate, 32 * i + 8, 80, 0);
+        u8 spriteId = CreateSprite(&sprTemplate, 32 * i + 8, DISPLAY_HEIGHT / 2, 0);
         if (spriteId == MAX_SPRITES)
             break;
         gSprites[spriteId].data[0] = (i < 4) ? -unkStruct->unk04 : unkStruct->unk04;
     }
 
-    REG_BLDCNT = 191;
+    REG_BLDCNT = BLDCNT_TGT1_ALL | BLDCNT_EFFECT_LIGHTEN;
     REG_BLDY = 16;
 }
 
@@ -94,9 +94,9 @@ bool8 sub_80C5DCC(void)
 
     gUnknown_020387EC->unk0C += gUnknown_020387EC->unk06;
 
-    if (gUnknown_020387EC->unk0C >= 80)
+    if (gUnknown_020387EC->unk0C >= DISPLAY_HEIGHT / 2)
     {
-        gUnknown_020387EC->unk0C = 80;
+        gUnknown_020387EC->unk0C = DISPLAY_HEIGHT / 2;
         REG_BLDCNT = 0;
         REG_BLDY = 0;
         HBlankIntrOff();
@@ -134,10 +134,10 @@ void sub_80C5E38(struct PCScreenEffectStruct * a0)
     LoadSpriteSheet(&spriteSheet);
     LoadSpritePalette(&spritePalette);
 
-    a0->unk0C = 0x50;
+    a0->unk0C = DISPLAY_HEIGHT / 2;
     a0->unk08 = 0;
     a0->unk0A = 0;
-    a0->selectedPalettes = 0xffff0000 & ~(0x10000 << IndexOfSpritePaletteTag(a0->paletteTag));
+    a0->selectedPalettes = PALETTES_OBJECTS & ~(0x10000 << IndexOfSpritePaletteTag(a0->paletteTag));
     if (a0->unk04 == 0)
         a0->unk04 = 16;
     if (a0->unk06 == 0)
@@ -148,7 +148,7 @@ void sub_80C5E38(struct PCScreenEffectStruct * a0)
     {
         if (i < 4)
         {
-            spriteId = CreateSprite(&spriteTemplate, i * 32 - 0x70, 0x50, 0);
+            spriteId = CreateSprite(&spriteTemplate, i * 32 - 0x70, DISPLAY_HEIGHT / 2, 0);
             if (spriteId == MAX_SPRITES)
                 break;
             gSprites[spriteId].data[0] = a0->unk04;
@@ -157,14 +157,14 @@ void sub_80C5E38(struct PCScreenEffectStruct * a0)
         else
         {
             // Fakematching
-            spriteId = CreateSprite(&spriteTemplate, ((i << 21) + (0x80 << 16)) >> 16, 0x50, 0);
+            spriteId = CreateSprite(&spriteTemplate, ((i << 21) + (0x80 << 16)) >> 16, DISPLAY_HEIGHT / 2, 0);
             if (spriteId == MAX_SPRITES)
                 break;
             gSprites[spriteId].data[0] = -a0->unk04;
             gSprites[spriteId].data[1] = -1;
         }
         gSprites[spriteId].data[2] = i * 32 + 8;
-        gSprites[spriteId].data[4] = 0;
+        gSprites[spriteId].data[4] = FALSE;
         gSprites[spriteId].invisible = TRUE;
     }
     REG_BLDCNT = BLDCNT_TGT1_BG0 | BLDCNT_TGT1_BG1 | BLDCNT_TGT1_BG2 | BLDCNT_TGT1_BG3 | BLDCNT_TGT1_OBJ | BLDCNT_TGT1_BD | BLDCNT_EFFECT_DARKEN;
@@ -189,7 +189,7 @@ bool8 sub_80C5F98(void)
         case 1:
             if (gUnknown_020387EC->unk0A == 8)
             {
-                BlendPalettes(0xFFFFFFFF, 16, RGB(0, 0, 0));
+                BlendPalettes(PALETTES_ALL, 16, RGB_BLACK);
                 gUnknown_020387EC->unk08++;
             }
             break;
@@ -210,7 +210,7 @@ bool8 sub_80C5F98(void)
 static void sub_80C603C(void)
 {
     vu16 vcount = REG_VCOUNT & 0xFF;
-    if (vcount == 0x50)
+    if (vcount == DISPLAY_HEIGHT / 2)
         REG_BLDCNT = BLDCNT_TGT1_BG0 | BLDCNT_TGT1_BG1 | BLDCNT_TGT1_BG2 | BLDCNT_TGT1_BG3 | BLDCNT_EFFECT_LIGHTEN;
     else
         REG_BLDCNT = BLDCNT_TGT1_BG0 | BLDCNT_TGT1_BG1 | BLDCNT_TGT1_BG2 | BLDCNT_TGT1_BG3 | BLDCNT_TGT1_OBJ | BLDCNT_TGT1_BD | BLDCNT_EFFECT_DARKEN;
@@ -219,7 +219,7 @@ static void sub_80C603C(void)
 static void sub_80C6078(void)
 {
     vu16 vcount = REG_VCOUNT & 0xFF;
-    if (vcount > 0x50 - gUnknown_020387EC->unk0C && vcount < 0x50 + gUnknown_020387EC->unk0C)
+    if (vcount > DISPLAY_HEIGHT / 2 - gUnknown_020387EC->unk0C && vcount < DISPLAY_HEIGHT / 2 + gUnknown_020387EC->unk0C)
         REG_BLDY = 0;
     else
         REG_BLDY = 16;
@@ -228,7 +228,7 @@ static void sub_80C6078(void)
 static void sub_80C60CC(struct Sprite *sprite)
 {
     sprite->x += sprite->data[0];
-    if (sprite->x < -0x08 || sprite->x > 0xf8)
+    if (sprite->x < -0x08 || sprite->x > DISPLAY_WIDTH + 8)
     {
         DestroySprite(sprite);
         gUnknown_020387EC->unk0A++;
@@ -244,20 +244,20 @@ static void sub_80C60CC(struct Sprite *sprite)
 
 static void sub_80C6130(struct Sprite *sprite)
 {
-    if (sprite->data[4] == 0 && gUnknown_020387EC->unk0C == 1)
+    if (sprite->data[4] == FALSE && gUnknown_020387EC->unk0C == 1)
     {
         sprite->x += sprite->data[0];
-        if (sprite->x > -0x10 && sprite->x < 0x100)
+        if (sprite->x > -0x10 && sprite->x < DISPLAY_WIDTH + 16)
             sprite->invisible = FALSE;
         if (sprite->data[1] > 0)
         {
             if (sprite->x >= sprite->data[2])
-                sprite->data[4] = 1;
+                sprite->data[4] = TRUE;
         }
         else
         {
             if (sprite->x <= sprite->data[2])
-                sprite->data[4] = 1;
+                sprite->data[4] = TRUE;
         }
         if (sprite->data[4])
         {
