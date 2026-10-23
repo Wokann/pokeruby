@@ -45,7 +45,8 @@ enum DecorationCategory {
     /*4*/ DECORCAT_MAT,
     /*5*/ DECORCAT_POSTER,
     /*6*/ DECORCAT_DOLL,
-    /*7*/ DECORCAT_CUSHION
+    /*7*/ DECORCAT_CUSHION,
+    DECORCAT_COUNT
 };
 
 struct Decoration

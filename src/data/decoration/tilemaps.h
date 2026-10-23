@@ -29,15 +29,67 @@ static const u8 sDecorTilemap_2x4_X[] = {4, 5, 4, 5, 6, 7, 6, 7, 4, 5, 4, 5, 6, 
 static const u8 sDecorTilemap_3x3_X[] = {4, 5, 4, 5, 4, 5, 6, 7, 6, 7, 6, 7, 4, 5, 4, 5, 4, 5, 6, 7, 6, 7, 6, 7, 4, 5, 4, 5, 4, 5, 6, 7, 6, 7, 6, 7};
 static const u8 sDecorTilemap_3x2_X[] = {4, 5, 4, 5, 4, 5, 6, 7, 6, 7, 6, 7, 4, 5, 4, 5, 4, 5, 6, 7, 6, 7, 6, 7};
 
+#define DECORSIZE(width, height) ((width) * (height) * 4)
+
 static const struct UnkStruct_803EC860 sDecorTilemaps[] = {
-    {sDecorTilemap_1x1_Tiles, sDecorTilemap_1x1_Y, sDecorTilemap_1x1_X, 0x4},
-    {sDecorTilemap_2x1_Tiles, sDecorTilemap_2x1_Y, sDecorTilemap_2x1_X, 0x8},
-    {sDecorTilemap_3x1_Tiles, sDecorTilemap_3x1_Y, sDecorTilemap_3x1_X, 0xc},
-    {sDecorTilemap_4x2_Tiles, sDecorTilemap_4x2_Y, sDecorTilemap_4x2_X, 0x20},
-    {sDecorTilemap_2x2_Tiles, sDecorTilemap_2x2_Y, sDecorTilemap_2x2_X, 0x10},
-    {sDecorTilemap_2x1_Tiles, sDecorTilemap_1x2_Y, sDecorTilemap_1x2_X, 0x8},
-    {sDecorTilemap_1x3_Tiles, sDecorTilemap_1x3_Y, sDecorTilemap_1x3_X, 0xc},
-    {sDecorTilemap_4x2_Tiles, sDecorTilemap_2x4_Y, sDecorTilemap_2x4_X, 0x20},
-    {sDecorTilemap_3x3_Tiles, sDecorTilemap_3x3_Y, sDecorTilemap_3x3_X, 0x24},
-    {sDecorTilemap_3x2_Tiles, sDecorTilemap_3x2_Y, sDecorTilemap_3x2_X, 0x18}
+    [DECORSHAPE_1x1] = {
+        .tiles = sDecorTilemap_1x1_Tiles,
+        .y     = sDecorTilemap_1x1_Y,
+        .x     = sDecorTilemap_1x1_X,
+        .size  = DECORSIZE(1, 1)
+    },
+    [DECORSHAPE_2x1] = {
+        .tiles = sDecorTilemap_2x1_Tiles,
+        .y     = sDecorTilemap_2x1_Y,
+        .x     = sDecorTilemap_2x1_X,
+        .size  = DECORSIZE(2, 1)
+    },
+    [DECORSHAPE_3x1] = {
+        .tiles = sDecorTilemap_3x1_Tiles,
+        .y     = sDecorTilemap_3x1_Y,
+        .x     = sDecorTilemap_3x1_X,
+        .size  = DECORSIZE(3, 1)
+    },
+    [DECORSHAPE_4x2] = {
+        .tiles = sDecorTilemap_4x2_Tiles,
+        .y     = sDecorTilemap_4x2_Y,
+        .x     = sDecorTilemap_4x2_X,
+        .size  = DECORSIZE(4, 2)
+    },
+    [DECORSHAPE_2x2] = {
+        .tiles = sDecorTilemap_2x2_Tiles,
+        .y     = sDecorTilemap_2x2_Y,
+        .x     = sDecorTilemap_2x2_X,
+        .size  = DECORSIZE(2, 2)
+    },
+    [DECORSHAPE_1x2] = {
+        .tiles = sDecorTilemap_2x1_Tiles,
+        .y     = sDecorTilemap_1x2_Y,
+        .x     = sDecorTilemap_1x2_X,
+        .size  = DECORSIZE(1, 2)
+    },
+    [DECORSHAPE_1x3] = {
+        .tiles = sDecorTilemap_1x3_Tiles,
+        .y     = sDecorTilemap_1x3_Y,
+        .x     = sDecorTilemap_1x3_X,
+        .size  = DECORSIZE(1, 3)
+    },
+    [DECORSHAPE_2x4] = {
+        .tiles = sDecorTilemap_4x2_Tiles,
+        .y     = sDecorTilemap_2x4_Y,
+        .x     = sDecorTilemap_2x4_X,
+        .size  = DECORSIZE(2, 4)
+    },
+    [DECORSHAPE_3x3] = {
+        .tiles = sDecorTilemap_3x3_Tiles,
+        .y     = sDecorTilemap_3x3_Y,
+        .x     = sDecorTilemap_3x3_X,
+        .size  = DECORSIZE(3, 3)
+    },
+    [DECORSHAPE_3x2] = {
+        .tiles = sDecorTilemap_3x2_Tiles,
+        .y     = sDecorTilemap_3x2_Y,
+        .x     = sDecorTilemap_3x2_X,
+        .size  = DECORSIZE(3, 2)
+    }
 };
