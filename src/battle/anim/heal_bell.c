@@ -47,11 +47,11 @@ const struct SpriteTemplate gBellSpriteTemplate =
 
 static const u16 sMusicNotePaletteTagsTable[] =
 {
-    10206,
-    9999,
-    9998,
-    9997,
-    9996,
+    ANIM_TAG_MUSIC_NOTES_2,
+    ANIM_SPRITES_START - 1,
+    ANIM_SPRITES_START - 2,
+    ANIM_SPRITES_START - 3,
+    ANIM_SPRITES_START - 4,
     0,
 };
 
@@ -73,10 +73,10 @@ void sub_80D1ADC(u8 taskId)
     const void *src;
     void *dest;
     void *what;
-    paletteNums[0] = IndexOfSpritePaletteTag(0x27DE);
+    paletteNums[0] = IndexOfSpritePaletteTag(ANIM_TAG_MUSIC_NOTES_2);
     for (i = 1; i <= 4; i++)
     {
-        paletteNums[i] = AllocSpritePalette(0x2710 - i);
+        paletteNums[i] = AllocSpritePalette(ANIM_SPRITES_START - i);
     }
 
     src = &gBattleAnimSpritePal_MusicNotes2;
@@ -85,7 +85,7 @@ void sub_80D1ADC(u8 taskId)
     for (i = 0; i <= 4; i++)
     {
         what = ((IsContest()) ? gSharedMem + 0x14800 : gSharedMem + 0x18000) + (i << 5);
-        LoadPalette(what, (u16)((paletteNums[i] << 4) + 0x100), 32);
+        LoadPalette(what, (u16)(OBJ_PLTT_ID(paletteNums[i])), PLTT_SIZE_4BPP);
     }
 
     DestroyAnimVisualTask(taskId);
@@ -113,13 +113,13 @@ static void SetMusicNotePalette(struct Sprite *sprite, u8 a, u8 b)
 
 static void AnimHealBellMusicNote(struct Sprite *sprite)
 {
-    InitSpritePosToAnimAttacker(sprite, 0);
-    if (GetBattlerSide(gBattleAnimAttacker) != 0)
+    InitSpritePosToAnimAttacker(sprite, FALSE);
+    if (GetBattlerSide(gBattleAnimAttacker) != B_SIDE_PLAYER)
         gBattleAnimArgs[2] = -gBattleAnimArgs[2];
 
     sprite->data[0] = gBattleAnimArgs[4];
-    sprite->data[2] = GetBattlerSpriteCoord(gBattleAnimAttacker, 0) + gBattleAnimArgs[2];
-    sprite->data[4] = GetBattlerSpriteCoord(gBattleAnimAttacker, 1) + gBattleAnimArgs[3];
+    sprite->data[2] = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_X) + gBattleAnimArgs[2];
+    sprite->data[4] = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_Y) + gBattleAnimArgs[3];
     sprite->callback = StartAnimLinearTranslation;
     StoreSpriteCallbackInData6(sprite, DestroyAnimSprite);
     SetMusicNotePalette(sprite, gBattleAnimArgs[5], gBattleAnimArgs[6]);
