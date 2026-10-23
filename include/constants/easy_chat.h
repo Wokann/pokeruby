@@ -3,14 +3,19 @@
 
 #define EASY_CHAT_TYPE_PROFILE                 0
 #define EASY_CHAT_TYPE_BATTLE_START            1
+#define EASY_CHAT_TYPE_BATTLE_WON              2
 #define EASY_CHAT_TYPE_BATTLE_LOST             3
 #define EASY_CHAT_TYPE_MAIL                    4
 #define EASY_CHAT_TYPE_BARD_SONG               6
 #define EASY_CHAT_TYPE_FAN_CLUB                7
+#define EASY_CHAT_TYPE_TRENDY_PHRASE           9
+#define EASY_CHAT_TYPE_GABBY_AND_TY            10
 #define EASY_CHAT_TYPE_CONTEST_INTERVIEW       11
 #define EASY_CHAT_TYPE_BATTLE_TOWER_INTERVIEW  12
 #define EASY_CHAT_TYPE_GOOD_SAYING             13
 
+#define EASY_CHAT_PERSON_REPORTER_MALE   0
+#define EASY_CHAT_PERSON_REPORTER_FEMALE 1
 #define EASY_CHAT_PERSON_DISPLAY_NONE    3
 
 #define EC_GROUP_POKEMON      0x0

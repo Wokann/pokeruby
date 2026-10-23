@@ -35,7 +35,7 @@ static const u16 sBerryMasterWifePhrases[][2] =
     {EC_WORD_CONTEST, EC_WORD_CHALLENGE},
     {EC_POKEMON(LATIAS), EC_WORD_OVERWHELMING},
     {EC_POKEMON(LATIOS), EC_WORD_COOL},
-    {EC_WORD_SUPER, 0xFFFF},
+    {EC_WORD_SUPER, EC_EMPTY_WORD},
 #endif
 };
 
@@ -196,31 +196,31 @@ bool8 sub_80EB680(u16 *, u16, u16, u16);
 
 void ShowEasyChatScreen(void)
 {
-    u8 displayedPersonType = 3;
+    u8 displayedPersonType = EASY_CHAT_PERSON_DISPLAY_NONE;
     u16 *words;
 
     switch (gSpecialVar_0x8004)
     {
-    case 0:
+    case EASY_CHAT_TYPE_PROFILE:
         words = gSaveBlock1.easyChats.easyChatProfile;
         break;
-    case 1:
+    case EASY_CHAT_TYPE_BATTLE_START:
         words = gSaveBlock1.easyChats.easyChatBattleStart;
         break;
-    case 2:
+    case EASY_CHAT_TYPE_BATTLE_WON:
         words = gSaveBlock1.easyChats.easyChatBattleWon;
         break;
-    case 3:
+    case EASY_CHAT_TYPE_BATTLE_LOST:
         words = gSaveBlock1.easyChats.easyChatBattleLost;
         break;
-    case 4:
+    case EASY_CHAT_TYPE_MAIL:
         words = gSaveBlock1.mail[gSpecialVar_0x8005].words;
         break;
-    case 6:
+    case EASY_CHAT_TYPE_BARD_SONG:
         {
             struct MauvilleManBard *bard = &gSaveBlock1.oldMan.bard;
             u16 i;
-            for (i = 0; i < 6; i++)
+            for (i = 0; i < NUM_BARD_SONG_WORDS; i++)
                 bard->newSongLyrics[i] = bard->songLyrics[i];
             words = bard->newSongLyrics;
         }
@@ -230,36 +230,36 @@ void ShowEasyChatScreen(void)
         words = gSaveBlock1.tvShows[gSpecialVar_0x8005].fanclubLetter.words;
         displayedPersonType = gSpecialVar_0x8006;
         break;
-    case 7:
+    case EASY_CHAT_TYPE_FAN_CLUB:
         // TODO: Is this the right TV show?
         words = &gSaveBlock1.tvShows[gSpecialVar_0x8005].fanclubOpinions.words[gSpecialVar_0x8006];
-        displayedPersonType = 1;
+        displayedPersonType = EASY_CHAT_PERSON_REPORTER_FEMALE;
         break;
     case 8:
         // TODO: Is this the right TV show?
         words = &gSaveBlock1.tvShows[gSpecialVar_0x8005].fanclubOpinions.species;
-        displayedPersonType = 0;
+        displayedPersonType = EASY_CHAT_PERSON_REPORTER_MALE;
         break;
-    case 9:
+    case EASY_CHAT_TYPE_TRENDY_PHRASE:
         words = NULL;
         break;
-    case 10:
+    case EASY_CHAT_TYPE_GABBY_AND_TY:
         words = &gSaveBlock1.gabbyAndTyData.quote;
-        *words = 0xFFFF;
-        displayedPersonType = 1;
+        *words = EC_EMPTY_WORD;
+        displayedPersonType = EASY_CHAT_PERSON_REPORTER_FEMALE;
         break;
-    case 11:
+    case EASY_CHAT_TYPE_CONTEST_INTERVIEW:
         // TODO: Is this the right TV show?
         words = &gSaveBlock1.tvShows[gSpecialVar_0x8005].bravoTrainer.words[gSpecialVar_0x8006];
-        displayedPersonType = 0;
+        displayedPersonType = EASY_CHAT_PERSON_REPORTER_MALE;
         break;
-    case 12:
+    case EASY_CHAT_TYPE_BATTLE_TOWER_INTERVIEW:
         // TODO: Is this the right TV show?
         words = gSaveBlock1.tvShows[gSpecialVar_0x8005].bravoTrainerTower.words;
-        displayedPersonType = 1;
+        displayedPersonType = EASY_CHAT_PERSON_REPORTER_FEMALE;
         break;
-    case 13:
-        gEasyChatStruct->unk9C7C = 0xFFFF;
+    case EASY_CHAT_TYPE_GOOD_SAYING:
+        gEasyChatStruct->unk9C7C = EC_EMPTY_WORD;
         gEasyChatStruct->unk9C7E = -1;
         words = &gEasyChatStruct->unk9C7C;
         break;
@@ -275,7 +275,7 @@ void sub_80E62A0(u8 type, u16 *words, void (*exitCallback)(void), u8 displayedPe
     gEasyChatStruct->savedPhrase = words;
     gEasyChatStruct->type = type;
     gEasyChatStruct->displayedPersonType = displayedPersonType;
-    if (type == 9)
+    if (type == EASY_CHAT_TYPE_TRENDY_PHRASE)
     {
         gEasyChatStruct->savedPhrase = &gEasyChatStruct->unk9C7C;
         gEasyChatStruct->unk9C7C = gSaveBlock1.dewfordTrends[0].words[0];
@@ -291,7 +291,7 @@ void sub_80E62F8(void)
     case 0:
     default:
         REG_DISPCNT = 0;
-        SetVBlankCallback(0);
+        SetVBlankCallback(NULL);
         ResetPaletteFade();
         ResetSpriteData();
         ScanlineEffect_Clear();
@@ -325,10 +325,10 @@ void sub_80E62F8(void)
         SetVBlankCallback(sub_80E6A6C);
         break;
     case 7:
-        BeginNormalPaletteFade(0xFFFFFFFF, 0, 16, 0, RGB(0, 0, 0));
+        BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
         break;
     case 8:
-        REG_DISPCNT = 0x1F40;
+        REG_DISPCNT = DISPCNT_MODE_0 | DISPCNT_OBJ_1D_MAP | DISPCNT_BG0_ON | DISPCNT_BG1_ON | DISPCNT_BG2_ON | DISPCNT_BG3_ON | DISPCNT_OBJ_ON;
         SetMainCallback2(sub_80E6A88);
         FlagSet(FLAG_SYS_CHAT_USED);
         break;
@@ -409,14 +409,14 @@ void sub_80E6554(void)
         for (r5 = 0; r5 < 2; r5++)
         {
             gEasyChatStruct->unlockedGroupIds[r7][r5] = r4++;
-            if (r4 == 17)
+            if (r4 == EC_GROUP_EVENTS)
                 break;
         }
-        if (r4 == 17)
+        if (r4 == EC_GROUP_EVENTS)
             break;
     }
-    gEasyChatStruct->numUnlockedGroups = 17;
-    while (r4 < 22)
+    gEasyChatStruct->numUnlockedGroups = EC_GROUP_ADJECTIVES + 1;
+    while (r4 < EC_NUM_GROUPS)
     {
         if (IsEasyChatGroupUnlocked(r4) != 0)
         {
@@ -427,12 +427,12 @@ void sub_80E6554(void)
                 r5 = 0;
             }
             gEasyChatStruct->unlockedGroupIds[r7][r5] = r4;
-            gEasyChatStruct->unk78[r4 - 17] = 1;  // hmm...
+            gEasyChatStruct->unk78[r4 - EC_GROUP_EVENTS] = 1;  // hmm...
             gEasyChatStruct->numUnlockedGroups++;
         }
         else
         {
-            gEasyChatStruct->unk78[r4 - 17] = 0;
+            gEasyChatStruct->unk78[r4 - EC_GROUP_EVENTS] = 0;
         }
         r4++;
     }
@@ -491,9 +491,9 @@ void sub_80E6690(void)
 
     r3 = gEasyChatStruct->unk9F6E;
     r3[0] = EXT_CTRL_CODE_BEGIN;
-    r3[1] = 0x11;
+    r3[1] = EXT_CTRL_CODE_CLEAR;
     r3[2] = 0xE0;
-    r3[3] = 0xFF;
+    r3[3] = EOS;
 }
 
 // Default profile phrase
@@ -528,22 +528,22 @@ void InitEasyChatPhrases(void)
     u16 i;
     u16 j;
 
-    for (i = 0; i < 4; i++)
+    for (i = 0; i < ARRAY_COUNT(sDefaultProfileWords); i++)
         gSaveBlock1.easyChats.easyChatProfile[i] = sDefaultProfileWords[i];
 
-    for (i = 0; i < 6; i++)
+    for (i = 0; i < EASY_CHAT_BATTLE_WORDS_COUNT; i++)
         gSaveBlock1.easyChats.easyChatBattleStart[i] = sDefaultBattleStartWords[i];
 
-    for (i = 0; i < 6; i++)
+    for (i = 0; i < EASY_CHAT_BATTLE_WORDS_COUNT; i++)
     {
-        gSaveBlock1.easyChats.easyChatBattleWon[i] = 0xFFFF;
-        gSaveBlock1.easyChats.easyChatBattleLost[i] = 0xFFFF;
+        gSaveBlock1.easyChats.easyChatBattleWon[i] = EC_EMPTY_WORD;
+        gSaveBlock1.easyChats.easyChatBattleLost[i] = EC_EMPTY_WORD;
     }
 
-    for (i = 0; i < 16; i++)
+    for (i = 0; i < MAIL_COUNT; i++)
     {
-        for (j = 0; j < 9; j++)
-            gSaveBlock1.mail[i].words[j] = 0xFFFF;
+        for (j = 0; j < MAIL_WORDS_COUNT; j++)
+            gSaveBlock1.mail[i].words[j] = EC_EMPTY_WORD;
     }
 
     for (i = 0; i < 64; i++)
@@ -623,23 +623,23 @@ void sub_80E69F8(void)
 {
     switch (gEasyChatStruct->type)
     {
-    case 0:
-    case 1:
-    case 2:
-    case 3:
-    case 4:
-    case 6:
-    case 9:
-    case 13:
+    case EASY_CHAT_TYPE_PROFILE:
+    case EASY_CHAT_TYPE_BATTLE_START:
+    case EASY_CHAT_TYPE_BATTLE_WON:
+    case EASY_CHAT_TYPE_BATTLE_LOST:
+    case EASY_CHAT_TYPE_MAIL:
+    case EASY_CHAT_TYPE_BARD_SONG:
+    case EASY_CHAT_TYPE_TRENDY_PHRASE:
+    case EASY_CHAT_TYPE_GOOD_SAYING:
     default:
         sub_80E9368(gEasyChatStruct->type);
         break;
     case 5:
-    case 7:
+    case EASY_CHAT_TYPE_FAN_CLUB:
     case 8:
-    case 10:
-    case 11:
-    case 12:
+    case EASY_CHAT_TYPE_GABBY_AND_TY:
+    case EASY_CHAT_TYPE_CONTEST_INTERVIEW:
+    case EASY_CHAT_TYPE_BATTLE_TOWER_INTERVIEW:
         sub_80E9368(gEasyChatStruct->type);
         sub_80E8BF4(gEasyChatStruct->displayedPersonType, gEasyChatStruct->frameId);
         break;
@@ -720,7 +720,7 @@ void sub_80E6BC0(void)
     {
     case 0:
         sub_80E8398(2);
-        if (gEasyChatStruct->type == 6)
+        if (gEasyChatStruct->type == EASY_CHAT_TYPE_BARD_SONG)
         {
             sub_80E91D4(6);
             gEasyChatStruct->funcState = 100;
@@ -768,15 +768,15 @@ void sub_80E6C84(void)
         sub_80E91D4(3);
         DisplayYesNoMenu(23, 8, 0);
         Menu_MoveCursor(1);
-        if (gEasyChatStruct->type == 9
-         || gEasyChatStruct->type == 4
-         || gEasyChatStruct->type == 7
+        if (gEasyChatStruct->type == EASY_CHAT_TYPE_TRENDY_PHRASE
+         || gEasyChatStruct->type == EASY_CHAT_TYPE_MAIL
+         || gEasyChatStruct->type == EASY_CHAT_TYPE_FAN_CLUB
          || gEasyChatStruct->type == 8
-         || gEasyChatStruct->type == 10
-         || gEasyChatStruct->type == 11
-         || gEasyChatStruct->type == 12
+         || gEasyChatStruct->type == EASY_CHAT_TYPE_GABBY_AND_TY
+         || gEasyChatStruct->type == EASY_CHAT_TYPE_CONTEST_INTERVIEW
+         || gEasyChatStruct->type == EASY_CHAT_TYPE_BATTLE_TOWER_INTERVIEW
          || gEasyChatStruct->type == 5
-         || gEasyChatStruct->type == 13)
+         || gEasyChatStruct->type == EASY_CHAT_TYPE_GOOD_SAYING)
             gEasyChatStruct->funcState = 2;
         else
             gEasyChatStruct->funcState++;
@@ -829,7 +829,7 @@ void sub_80E6D7C(void)
             gEasyChatStruct->funcState = 10;
             break;
         }
-        if (gEasyChatStruct->type == 9)
+        if (gEasyChatStruct->type == EASY_CHAT_TYPE_TRENDY_PHRASE)
         {
             if (sub_80E7FA8() == 0)
             {
@@ -837,14 +837,14 @@ void sub_80E6D7C(void)
                 gEasyChatStruct->funcState = 10;
                 break;
             }
-            if (gEasyChatStruct->currentPhrase[0] == 0xFFFF || gEasyChatStruct->currentPhrase[1] == 0xFFFF)
+            if (gEasyChatStruct->currentPhrase[0] == EC_EMPTY_WORD || gEasyChatStruct->currentPhrase[1] == EC_EMPTY_WORD)
             {
                 sub_80E91D4(9);
                 gEasyChatStruct->funcState = 10;
                 break;
             }
         }
-        if (gEasyChatStruct->type == 4 && sub_80E7FA8() == 0)
+        if (gEasyChatStruct->type == EASY_CHAT_TYPE_MAIL && sub_80E7FA8() == 0)
         {
             sub_80E682C(sub_80E6C84);
         }
@@ -863,16 +863,16 @@ void sub_80E6D7C(void)
         case 0:
             gSpecialVar_Result = (sub_80E7FA8() != 0);
             SaveCurrentPhrase();
-            if (gEasyChatStruct->type == 0)
+            if (gEasyChatStruct->type == EASY_CHAT_TYPE_PROFILE)
                 gSpecialVar_0x8004 = sub_80E8094();
-            if (gEasyChatStruct->type == 9)  // dewford trend?
+            if (gEasyChatStruct->type == EASY_CHAT_TYPE_TRENDY_PHRASE)  // dewford trend?
             {
                 sub_80E81C0();
                 gSpecialVar_0x8004 = TrySetTrendyPhrase(&gEasyChatStruct->unk9C7C);
             }
-            if (gEasyChatStruct->type == 13)
+            if (gEasyChatStruct->type == EASY_CHAT_TYPE_GOOD_SAYING)
             {
-                if (gEasyChatStruct->currentPhrase[0] == 0xFFFF || gEasyChatStruct->currentPhrase[1] == 0xFFFF)
+                if (gEasyChatStruct->currentPhrase[0] == EC_EMPTY_WORD || gEasyChatStruct->currentPhrase[1] == EC_EMPTY_WORD)
                     gSpecialVar_Result = 0;
                 gSpecialVar_0x8004 = sub_80E810C();
             }
@@ -882,7 +882,7 @@ void sub_80E6D7C(void)
         case 1:
             Menu_DestroyCursor();
             sub_80E81FC();
-            if (gEasyChatStruct->type == 6 && sub_80E7FA8() != 0)
+            if (gEasyChatStruct->type == EASY_CHAT_TYPE_BARD_SONG && sub_80E7FA8() != 0)
             {
                 gEasyChatStruct->funcState = 100;
             }
@@ -962,9 +962,9 @@ void sub_80E6FC8(void)
                     sub_80E682C(sub_80E718C);
                     break;
                 case 2:
-                    if (gEasyChatStruct->type != 6)
+                    if (gEasyChatStruct->type != EASY_CHAT_TYPE_BARD_SONG)
                     {
-                        sub_80E7F00(gEasyChatStruct->unk27, 0xFFFF);
+                        sub_80E7F00(gEasyChatStruct->unk27, EC_EMPTY_WORD);
                         sub_80E7574();
                         sub_80E95A4();
                     }
@@ -1142,7 +1142,7 @@ void sub_80E7324(void)
             gEasyChatStruct->funcState++;
         break;
     case 4:
-        if (gEasyChatStruct->type == 6 && sub_80E7FA8() != 0)
+        if (gEasyChatStruct->type == EASY_CHAT_TYPE_BARD_SONG && sub_80E7FA8() != 0)
             sub_80E682C(sub_80E6D7C);
         else
             sub_80E682C(sub_80E6AC4);
@@ -1224,7 +1224,7 @@ void sub_80E752C(void)
     switch (gEasyChatStruct->funcState)
     {
     case 0:
-        BeginNormalPaletteFade(0xFFFFFFFF, 0, 0, 16, RGB(0, 0, 0));
+        BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
         gEasyChatStruct->funcState++;
         break;
     case 1:
@@ -1236,7 +1236,7 @@ void sub_80E752C(void)
 
 void sub_80E7574(void)
 {
-    if (gEasyChatStruct->type == 1
+    if (gEasyChatStruct->type == EASY_CHAT_TYPE_BATTLE_START
      && gEasyChatStruct->unk7E[gEasyChatStruct->mainCursorRow] == 2
      && GetEasyChatWordStringLength(gEasyChatStruct->currentPhrase[gEasyChatStruct->unk27]) != 7)
         gEasyChatStruct->unk7D = 1;
@@ -1567,7 +1567,7 @@ void sub_80E7D6C(void)
     u16 i;
 
     for (i = 0; i < gEasyChatStruct->maxWords; i++)
-        sub_80E7F00(i, 0xFFFF);
+        sub_80E7F00(i, EC_EMPTY_WORD);
 }
 
 static void SaveCurrentPhrase(void)
@@ -1645,7 +1645,7 @@ u8 sub_80E7FA8(void)
         sub_80EB218(gEasyChatStruct->unk9E41, gEasyChatStruct->currentPhrase[i], 0);
         r1 = gEasyChatStruct->unk9E14;
         r2 = gEasyChatStruct->unk9E41;
-        while (*r1 == *r2 && *r1 != 0xFF)
+        while (*r1 == *r2 && *r1 != EOS)
         {
             r1++;
             r2++;
@@ -1662,7 +1662,7 @@ static bool8 IsCurrentPhraseEmpty(void)
 
     for (i = 0; i < gEasyChatStruct->maxWords; i++)
     {
-        if (gEasyChatStruct->currentPhrase[i] != 0xFFFF)
+        if (gEasyChatStruct->currentPhrase[i] != EC_EMPTY_WORD)
             return FALSE;
     }
     return TRUE;
@@ -1681,12 +1681,12 @@ bool8 sub_80E8094(void)
         sub_80EB218(gEasyChatStruct->unk9E41, gMysteryEventPhrase[i], 0);
         r3 = gEasyChatStruct->unk9E14;
         r4 = gEasyChatStruct->unk9E41;
-        while (*r3 != 0xFF && *r4 != 0xFF)
+        while (*r3 != EOS && *r4 != EOS)
         {
             if (*r3++ != *r4++)
                 return FALSE;
         }
-        if (*r3 != 0xFF || *r4 != 0xFF)
+        if (*r3 != EOS || *r4 != EOS)
             return FALSE;
     }
     return TRUE;
