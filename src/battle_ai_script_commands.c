@@ -10,6 +10,7 @@
 #include "constants/battle_move_effects.h"
 #include "data.h"
 #include "item.h"
+#include "constants/items.h"
 #include "constants/moves.h"
 #include "pokemon.h"
 #include "random.h"
@@ -18,10 +19,10 @@
 #include "util.h"
 #include "ewram.h"
 
-#define AI_ACTION_DONE          0x0001
-#define AI_ACTION_FLEE          0x0002
-#define AI_ACTION_WATCH         0x0004
-#define AI_ACTION_DO_NOT_ATTACK 0x0008
+#define AI_ACTION_DONE          (1 << 0)
+#define AI_ACTION_FLEE          (1 << 1)
+#define AI_ACTION_WATCH         (1 << 2)
+#define AI_ACTION_DO_NOT_ATTACK (1 << 3)
 
 #define AI_THINKING_STRUCT                ((struct AI_ThinkingStruct *)(gSharedMem + 0x16800))
 
@@ -245,6 +246,7 @@ static const BattleAICmdFunc sBattleAICmdTable[] =
     Cmd_if_target_not_taunted,              // 0x5D
 };
 
+#define IGNORED_MOVES_END 0xFFFF
 static const u16 sIgnoredPowerfulMoveEffects[] =
 {
     EFFECT_EXPLOSION,
@@ -259,7 +261,7 @@ static const u16 sIgnoredPowerfulMoveEffects[] =
     EFFECT_SUPERPOWER,
     EFFECT_ERUPTION,
     EFFECT_OVERHEAT,
-    0xFFFF
+    IGNORED_MOVES_END
 };
 
 // if the AI is a Link battle, safari, battle tower, or ereader, it will ignore considering item uses.
@@ -271,12 +273,12 @@ void BattleAI_HandleItemUseBeforeAISetup(void)
     MEMSET_ALT(BATTLE_HISTORY, 0, sizeof(struct BattleHistory), i, data);
 
     if ((gBattleTypeFlags & BATTLE_TYPE_TRAINER)
-     && gTrainerBattleOpponent_A != 0x400
+     && gTrainerBattleOpponent_A != TRAINER_SECRET_BASE
      && !(gBattleTypeFlags & (BATTLE_TYPE_LINK | BATTLE_TYPE_SAFARI | BATTLE_TYPE_BATTLE_TOWER | BATTLE_TYPE_EREADER_TRAINER)))
     {
         for (i = 0; i < MAX_TRAINER_ITEMS; i++)
         {
-            if (gTrainers[gTrainerBattleOpponent_A].items[i] != 0)
+            if (gTrainers[gTrainerBattleOpponent_A].items[i] != ITEM_NONE)
             {
                 BATTLE_HISTORY->trainerItems[BATTLE_HISTORY->itemsNo] = gTrainers[gTrainerBattleOpponent_A].items[i];
                 BATTLE_HISTORY->itemsNo++;
@@ -299,7 +301,7 @@ void BattleAI_SetupAIData(void)
     for (i = 0; i < MAX_MON_MOVES; i++)
         AI_THINKING_STRUCT->score[i] = 100;
 
-    moveLimitations = CheckMoveLimitations(gActiveBattler, 0, 0xFF);
+    moveLimitations = CheckMoveLimitations(gActiveBattler, 0, MOVE_LIMITATIONS_ALL);
 
     // do not consider moves the AI cannot select
     // also, roll simulated RNG for moves that have a degree of
@@ -318,21 +320,21 @@ void BattleAI_SetupAIData(void)
 
     if (gBattleTypeFlags & BATTLE_TYPE_DOUBLE)
     {
-        gBattlerTarget = Random() & 2; // just pick somebody to target.
+        gBattlerTarget = Random() & BIT_FLANK; // just pick somebody to target.
 
         if (gAbsentBattlerFlags & gBitTable[gBattlerTarget])
-            gBattlerTarget ^= 2;
+            gBattlerTarget ^= BIT_FLANK;
     }
     else
-        gBattlerTarget = gActiveBattler ^ 1;
+        gBattlerTarget = BATTLE_OPPOSITE(gActiveBattler);
 
     // special AI flag cases.
     if (gBattleTypeFlags & BATTLE_TYPE_SAFARI)
-        AI_THINKING_STRUCT->aiFlags = 0x40000000;
+        AI_THINKING_STRUCT->aiFlags = AI_SCRIPT_SAFARI;
     else if (gBattleTypeFlags & BATTLE_TYPE_ROAMER)
-        AI_THINKING_STRUCT->aiFlags = 0x20000000;
+        AI_THINKING_STRUCT->aiFlags = AI_SCRIPT_ROAMING;
     else if (gBattleTypeFlags & BATTLE_TYPE_FIRST_BATTLE)
-        AI_THINKING_STRUCT->aiFlags = 0x80000000;
+        AI_THINKING_STRUCT->aiFlags = AI_SCRIPT_FIRST_BATTLE;
 #if GERMAN || (ENGLISH && DEBUG && REVISION == 0)
     else if (gBattleTypeFlags & (BATTLE_TYPE_EREADER_TRAINER | BATTLE_TYPE_BATTLE_TOWER) || gTrainerBattleOpponent_A == TRAINER_SECRET_BASE)
         AI_THINKING_STRUCT->aiFlags = 7;
@@ -367,9 +369,9 @@ u8 BattleAI_GetAIActionToUse(void)
 
     // special flee or watch cases for safari.
     if (AI_THINKING_STRUCT->aiAction & (AI_ACTION_FLEE)) // flee
-        return 4;
+        return AI_CHOICE_FLEE;
     if (AI_THINKING_STRUCT->aiAction & (AI_ACTION_WATCH)) // watch
-        return 5;
+        return AI_CHOICE_WATCH;
 
     numOfBestMoves = 1;
     currentMoveArray[0] = AI_THINKING_STRUCT->score[0];
@@ -440,9 +442,9 @@ void sub_810745C(void)
 {
     s32 i;
 
-    for (i = 0; i < 8; i++)
+    for (i = 0; i < (int)ARRAY_COUNT(BATTLE_HISTORY->usedMoves[0]); i++)
     {
-        if (BATTLE_HISTORY->usedMoves[gBattlerTarget >> 1][i] == 0)
+        if (BATTLE_HISTORY->usedMoves[gBattlerTarget >> 1][i] == MOVE_NONE)
         {
             BATTLE_HISTORY->usedMoves[gBattlerTarget >> 1][i] = gLastMoves[gBattlerTarget];
             return;
@@ -454,20 +456,20 @@ void unref_sub_81074A0(u8 battler)
 {
     s32 i;
 
-    for (i = 0; i < 8; i++)
-        BATTLE_HISTORY->usedMoves[battler / 2][i] = 0;
+    for (i = 0; i < (int)ARRAY_COUNT(BATTLE_HISTORY->usedMoves[0]); i++)
+        BATTLE_HISTORY->usedMoves[battler / 2][i] = MOVE_NONE;
 }
 
 void RecordAbilityBattle(u8 battler, u8 abilityId)
 {
-    if (GetBattlerSide(battler) == 0)
-        BATTLE_HISTORY->abilities[GetBattlerPosition(battler) & 1] = abilityId;
+    if (GetBattlerSide(battler) == B_SIDE_PLAYER)
+        BATTLE_HISTORY->abilities[GetBattlerPosition(battler) & BIT_SIDE] = abilityId;
 }
 
 void RecordItemEffectBattle(u8 battler, u8 itemEffect)
 {
-    if (GetBattlerSide(battler) == 0)
-        BATTLE_HISTORY->itemEffects[GetBattlerPosition(battler) & 1] = itemEffect;
+    if (GetBattlerSide(battler) == B_SIDE_PLAYER)
+        BATTLE_HISTORY->itemEffects[GetBattlerPosition(battler) & BIT_SIDE] = itemEffect;
 }
 
 static void Cmd_if_random_less_than(void)
@@ -690,7 +692,7 @@ static void Cmd_if_side_affecting(void)
     else
         battler = gBattlerTarget;
 
-    side = GetBattlerPosition(battler) & 1;
+    side = GetBattlerPosition(battler) & BIT_SIDE;
     status = T1_READ_32(gAIScriptPtr + 2);
 
     if ((gSideStatuses[side] & status) != 0)
@@ -709,7 +711,7 @@ static void Cmd_if_not_side_affecting(void)
     else
         battler = gBattlerTarget;
 
-    side = GetBattlerPosition(battler) & 1;
+    side = GetBattlerPosition(battler) & BIT_SIDE;
     status = T1_READ_32(gAIScriptPtr + 2);
 
     if ((gSideStatuses[side] & status) == 0)
@@ -880,7 +882,7 @@ static void Cmd_if_user_has_attacking_move(void)
 
     for (i = 0; i < MAX_MON_MOVES; i++)
     {
-        if (gBattleMons[gBattlerAttacker].moves[i] != 0
+        if (gBattleMons[gBattlerAttacker].moves[i] != MOVE_NONE
             && gBattleMoves[gBattleMons[gBattlerAttacker].moves[i]].power != 0)
             break;
     }
@@ -896,7 +898,7 @@ static void Cmd_if_user_has_no_attacking_moves(void)
 
     for (i = 0; i < MAX_MON_MOVES; i++)
     {
-        if (gBattleMons[gBattlerAttacker].moves[i] != 0
+        if (gBattleMons[gBattlerAttacker].moves[i] != MOVE_NONE
          && gBattleMoves[gBattleMons[gBattlerAttacker].moves[i]].power != 0)
             break;
     }
@@ -916,19 +918,19 @@ static void Cmd_get_type(void)
 {
     switch (gAIScriptPtr[1])
     {
-    case 1: // player primary type
+    case AI_TYPE1_USER: // AI user primary type
         AI_THINKING_STRUCT->funcResult = gBattleMons[gBattlerAttacker].type1;
         break;
-    case 0: // enemy primary type
+    case AI_TYPE1_TARGET: // target primary type
         AI_THINKING_STRUCT->funcResult = gBattleMons[gBattlerTarget].type1;
         break;
-    case 3: // player secondary type
+    case AI_TYPE2_USER: // AI user secondary type
         AI_THINKING_STRUCT->funcResult = gBattleMons[gBattlerAttacker].type2;
         break;
-    case 2: // enemy secondary type
+    case AI_TYPE2_TARGET: // target secondary type
         AI_THINKING_STRUCT->funcResult = gBattleMons[gBattlerTarget].type2;
         break;
-    case 4: // type of move being pointed to
+    case AI_TYPE_MOVE: // type of move being pointed to
         AI_THINKING_STRUCT->funcResult = gBattleMoves[AI_THINKING_STRUCT->moveConsidered].type;
         break;
     }
@@ -946,14 +948,14 @@ static void Cmd_get_how_powerful_move_is(void)
     s32 i, checkedMove;
     s32 moveDmgs[MAX_MON_MOVES];
 
-    for (i = 0; sIgnoredPowerfulMoveEffects[i] != 0xFFFF; i++)
+    for (i = 0; sIgnoredPowerfulMoveEffects[i] != IGNORED_MOVES_END; i++)
     {
         if (gBattleMoves[AI_THINKING_STRUCT->moveConsidered].effect == sIgnoredPowerfulMoveEffects[i])
             break;
     }
 
     if (gBattleMoves[AI_THINKING_STRUCT->moveConsidered].power > 1
-        && sIgnoredPowerfulMoveEffects[i] == 0xFFFF)
+        && sIgnoredPowerfulMoveEffects[i] == IGNORED_MOVES_END)
     {
         gDynamicBasePower = 0;
         gBattleStruct->dynamicMoveType = 0;
@@ -963,14 +965,14 @@ static void Cmd_get_how_powerful_move_is(void)
 
         for (checkedMove = 0; checkedMove < MAX_MON_MOVES; checkedMove++)
         {
-            for (i = 0; sIgnoredPowerfulMoveEffects[i] != 0xFFFF; i++)
+            for (i = 0; sIgnoredPowerfulMoveEffects[i] != IGNORED_MOVES_END; i++)
             {
                 if (gBattleMoves[gBattleMons[gBattlerAttacker].moves[checkedMove]].effect == sIgnoredPowerfulMoveEffects[i])
                     break;
             }
 
             if (gBattleMons[gBattlerAttacker].moves[checkedMove] != MOVE_NONE
-                && sIgnoredPowerfulMoveEffects[i] == 0xFFFF
+                && sIgnoredPowerfulMoveEffects[i] == IGNORED_MOVES_END
                 && gBattleMoves[gBattleMons[gBattlerAttacker].moves[checkedMove]].power > 1)
             {
                 gCurrentMove = gBattleMons[gBattlerAttacker].moves[checkedMove];
@@ -993,13 +995,13 @@ static void Cmd_get_how_powerful_move_is(void)
         }
 
         if (checkedMove == MAX_MON_MOVES)
-            AI_THINKING_STRUCT->funcResult = 2; // Is the most powerful.
+            AI_THINKING_STRUCT->funcResult = MOVE_MOST_POWERFUL; // Is the most powerful.
         else
-            AI_THINKING_STRUCT->funcResult = 1; // Not the most powerful.
+            AI_THINKING_STRUCT->funcResult = MOVE_NOT_MOST_POWERFUL; // Not the most powerful.
     }
     else
     {
-        AI_THINKING_STRUCT->funcResult = 0; // Highly discouraged in terms of power.
+        AI_THINKING_STRUCT->funcResult = MOVE_POWER_OTHER; // Highly discouraged in terms of power.
     }
 
     gAIScriptPtr++;
@@ -1069,7 +1071,7 @@ static void Cmd_count_usable_party_mons(void)
     else
         battler = gBattlerTarget;
 
-    if (GetBattlerSide(battler) == 0)
+    if (GetBattlerSide(battler) == B_SIDE_PLAYER)
         party = gPlayerParty;
     else
         party = gEnemyParty;
@@ -1078,7 +1080,7 @@ static void Cmd_count_usable_party_mons(void)
     {
         u32 position;
         battlerOnField1 = gBattlerPartyIndexes[battler];
-        position = GetBattlerPosition(battler) ^ 2;
+        position = BATTLE_PARTNER(GetBattlerPosition(battler));
         battlerOnField2 = gBattlerPartyIndexes[GetBattlerAtPosition(position)];
     }
     else
@@ -1087,7 +1089,7 @@ static void Cmd_count_usable_party_mons(void)
         battlerOnField2 = gBattlerPartyIndexes[battler];
     }
 
-    for (i = 0; i < 6; i++)
+    for (i = 0; i < PARTY_SIZE; i++)
     {
         if (i != battlerOnField1 && i != battlerOnField2
          && GetMonData(&party[i], MON_DATA_HP) != 0
@@ -1124,9 +1126,9 @@ static void BattleAICmd_get_ability(void)
 
     if (GetBattlerSide(battler) == B_SIDE_PLAYER)
     {
-        u16 side = GetBattlerPosition(battler) & 1;
+        u16 side = GetBattlerPosition(battler) & BIT_SIDE;
 
-        if (BATTLE_HISTORY->abilities[side] != 0)
+        if (BATTLE_HISTORY->abilities[side] != ABILITY_NONE)
         {
             AI_THINKING_STRUCT->funcResult = BATTLE_HISTORY->abilities[side];
             gAIScriptPtr += 2;
@@ -1188,7 +1190,7 @@ static void Cmd_get_highest_type_effectiveness(void)
 
     for (i = 0; i < MAX_MON_MOVES; i++)
     {
-        gBattleMoveDamage = 40;
+        gBattleMoveDamage = AI_EFFECTIVENESS_x1;
         gCurrentMove = gBattleMons[gBattlerAttacker].moves[i];
 
         if (gCurrentMove)
@@ -1197,16 +1199,16 @@ static void Cmd_get_highest_type_effectiveness(void)
 
             // reduce by 1/3.
             if (gBattleMoveDamage == 120)
-                gBattleMoveDamage = 80;
+                gBattleMoveDamage = AI_EFFECTIVENESS_x2;
             if (gBattleMoveDamage == 240)
-                gBattleMoveDamage = 160;
+                gBattleMoveDamage = AI_EFFECTIVENESS_x4;
             if (gBattleMoveDamage == 30)
-                gBattleMoveDamage = 20;
+                gBattleMoveDamage = AI_EFFECTIVENESS_x0_5;
             if (gBattleMoveDamage == 15)
-                gBattleMoveDamage = 10;
+                gBattleMoveDamage = AI_EFFECTIVENESS_x0_25;
 
-            if (gMoveResultFlags & 8) // if it's a status move, it wont do anything.
-                gBattleMoveDamage = 0;
+            if (gMoveResultFlags & MOVE_RESULT_DOESNT_AFFECT_FOE)
+                gBattleMoveDamage = AI_EFFECTIVENESS_x0;
 
             if (AI_THINKING_STRUCT->funcResult < gBattleMoveDamage)
                 AI_THINKING_STRUCT->funcResult = gBattleMoveDamage;
@@ -1225,22 +1227,22 @@ static void Cmd_if_type_effectiveness(void)
     gMoveResultFlags = 0;
     gCritMultiplier = 1;
 
-    gBattleMoveDamage = 40;
+    gBattleMoveDamage = AI_EFFECTIVENESS_x1;
     gCurrentMove = AI_THINKING_STRUCT->moveConsidered;
 
     TypeCalc(gCurrentMove, gBattlerAttacker, gBattlerTarget);
 
     if (gBattleMoveDamage == 120)
-        gBattleMoveDamage = 80;
+        gBattleMoveDamage = AI_EFFECTIVENESS_x2;
     if (gBattleMoveDamage == 240)
-        gBattleMoveDamage = 160;
+        gBattleMoveDamage = AI_EFFECTIVENESS_x4;
     if (gBattleMoveDamage == 30)
-        gBattleMoveDamage = 20;
+        gBattleMoveDamage = AI_EFFECTIVENESS_x0_5;
     if (gBattleMoveDamage == 15)
-        gBattleMoveDamage = 10;
+        gBattleMoveDamage = AI_EFFECTIVENESS_x0_25;
 
-    if (gMoveResultFlags & 8)
-        gBattleMoveDamage = 0;
+    if (gMoveResultFlags & MOVE_RESULT_DOESNT_AFFECT_FOE)
+        gBattleMoveDamage = AI_EFFECTIVENESS_x0;
 
     // store gBattleMoveDamage in a u8 variable because gAIScriptPtr[1] is a u8.
     damageVar = gBattleMoveDamage;
@@ -1269,7 +1271,7 @@ static void BattleAICmd_if_status_in_party(void)
     // for whatever reason, game freak put the party pointer into 2 variables instead of 1. it's possible at some point the switch encompassed the whole function and used each respective variable creating largely duplicate code.
     switch (gAIScriptPtr[1])
     {
-    case 1:
+    case AI_USER:
         party = partyPtr = gEnemyParty;
         break;
     default:
@@ -1279,7 +1281,7 @@ static void BattleAICmd_if_status_in_party(void)
 
     statusToCompareTo = T1_READ_32(gAIScriptPtr + 2);
 
-    for (i = 0; i < 6; i++)
+    for (i = 0; i < PARTY_SIZE; i++)
     {
         u16 species = GetMonData(&party[i], MON_DATA_SPECIES);
         u16 hp = GetMonData(&party[i], MON_DATA_HP);
@@ -1305,7 +1307,7 @@ static void BattleAICmd_if_status_not_in_party(void)
 
     switch (gAIScriptPtr[1])
     {
-    case 1:
+    case AI_USER:
         party = partyPtr = gEnemyParty;
         break;
     default:
@@ -1315,7 +1317,7 @@ static void BattleAICmd_if_status_not_in_party(void)
 
     statusToCompareTo = T1_READ_32(gAIScriptPtr + 2);
 
-    for (i = 0; i < 6; i++)
+    for (i = 0; i < PARTY_SIZE; i++)
     {
         u16 species = GetMonData(&party[i], MON_DATA_SPECIES);
         u16 hp = GetMonData(&party[i], MON_DATA_HP);
@@ -1481,7 +1483,7 @@ static void BattleAICmd_if_has_move(void)
 
     switch (gAIScriptPtr[1])
     {
-    case 1:
+    case AI_USER:
     case 3:
         for (i = 0; i < MAX_MON_MOVES; i++)
         {
@@ -1493,14 +1495,14 @@ static void BattleAICmd_if_has_move(void)
         else
             gAIScriptPtr = T1_READ_PTR(gAIScriptPtr + 4);
         break;
-    case 0:
+    case AI_TARGET:
     case 2:
-        for (i = 0; i < 8; i++)
+        for (i = 0; i < (int)ARRAY_COUNT(BATTLE_HISTORY->usedMoves[0]); i++)
         {
             if (BATTLE_HISTORY->usedMoves[gBattlerTarget >> 1][i] == *movePtr)
                 break;
         }
-        if (i == 8)
+        if (i == (int)ARRAY_COUNT(BATTLE_HISTORY->usedMoves[0]))
             gAIScriptPtr += 8;
          else
             gAIScriptPtr = T1_READ_PTR(gAIScriptPtr + 4);
@@ -1515,7 +1517,7 @@ static void BattleAICmd_if_dont_have_move(void)
 
     switch (gAIScriptPtr[1])
     {
-    case 1:
+    case AI_USER:
     case 3:
         for (i = 0; i < MAX_MON_MOVES; i++)
         {
@@ -1527,14 +1529,14 @@ static void BattleAICmd_if_dont_have_move(void)
         else
             gAIScriptPtr = T1_READ_PTR(gAIScriptPtr + 4);
         break;
-    case 0:
+    case AI_TARGET:
     case 2:
-        for (i = 0; i < 8; i++)
+        for (i = 0; i < (int)ARRAY_COUNT(BATTLE_HISTORY->usedMoves[0]); i++)
         {
             if (BATTLE_HISTORY->usedMoves[gBattlerTarget >> 1][i] == *movePtr)
                 break;
         }
-        if (i != 8)
+        if (i != (int)ARRAY_COUNT(BATTLE_HISTORY->usedMoves[0]))
             gAIScriptPtr += 8;
         else
             gAIScriptPtr = T1_READ_PTR(gAIScriptPtr + 4);
@@ -1548,11 +1550,11 @@ static void BattleAICmd_if_move_effect(void)
 
     switch (gAIScriptPtr[1])
     {
-    case 1:
+    case AI_USER:
     case 3:
         for (i = 0; i < MAX_MON_MOVES; i++)
         {
-            if (gBattleMons[gBattlerAttacker].moves[i] != 0 && gBattleMoves[gBattleMons[gBattlerAttacker].moves[i]].effect == gAIScriptPtr[2])
+            if (gBattleMons[gBattlerAttacker].moves[i] != MOVE_NONE && gBattleMoves[gBattleMons[gBattlerAttacker].moves[i]].effect == gAIScriptPtr[2])
                 break;
         }
         if (i != MAX_MON_MOVES)
@@ -1560,11 +1562,11 @@ static void BattleAICmd_if_move_effect(void)
         else
             gAIScriptPtr += 7;
         break;
-    case 0:
+    case AI_TARGET:
     case 2:
-        for (i = 0; i < 8; i++)
+        for (i = 0; i < (int)ARRAY_COUNT(BATTLE_HISTORY->usedMoves[0]); i++)
         {
-            if (gBattleMons[gBattlerAttacker].moves[i] != 0 && gBattleMoves[BATTLE_HISTORY->usedMoves[gBattlerTarget >> 1][i]].effect == gAIScriptPtr[2])
+            if (gBattleMons[gBattlerAttacker].moves[i] != MOVE_NONE && gBattleMoves[BATTLE_HISTORY->usedMoves[gBattlerTarget >> 1][i]].effect == gAIScriptPtr[2])
                 break;
         }
         gAIScriptPtr = T1_READ_PTR(gAIScriptPtr + 3);
@@ -1577,11 +1579,11 @@ static void BattleAICmd_if_not_move_effect(void)
 
     switch (gAIScriptPtr[1])
     {
-    case 1:
+    case AI_USER:
     case 3:
         for (i = 0; i < MAX_MON_MOVES; i++)
         {
-            if (gBattleMons[gBattlerAttacker].moves[i] != 0 && gBattleMoves[gBattleMons[gBattlerAttacker].moves[i]].effect == gAIScriptPtr[2])
+            if (gBattleMons[gBattlerAttacker].moves[i] != MOVE_NONE && gBattleMoves[gBattleMons[gBattlerAttacker].moves[i]].effect == gAIScriptPtr[2])
                 break;
         }
         if (i != MAX_MON_MOVES)
@@ -1589,11 +1591,11 @@ static void BattleAICmd_if_not_move_effect(void)
         else
             gAIScriptPtr = T1_READ_PTR(gAIScriptPtr + 3);
         break;
-    case 0:
+    case AI_TARGET:
     case 2:
-        for (i = 0; i < 8; i++)
+        for (i = 0; i < (int)ARRAY_COUNT(BATTLE_HISTORY->usedMoves[0]); i++)
         {
-            if (BATTLE_HISTORY->usedMoves[gBattlerTarget >> 1][i] != 0 && gBattleMoves[BATTLE_HISTORY->usedMoves[gBattlerTarget >> 1][i]].effect == gAIScriptPtr[2])
+            if (BATTLE_HISTORY->usedMoves[gBattlerTarget >> 1][i] != MOVE_NONE && gBattleMoves[BATTLE_HISTORY->usedMoves[gBattlerTarget >> 1][i]].effect == gAIScriptPtr[2])
                 break;
         }
         gAIScriptPtr += 7;
@@ -1611,7 +1613,7 @@ static void Cmd_if_any_move_disabled_or_encored(void)
 
     if (gAIScriptPtr[2] == 0)
     {
-        if (gDisableStructs[battler].disabledMove == 0)
+        if (gDisableStructs[battler].disabledMove == MOVE_NONE)
         {
             gAIScriptPtr += 7;
             return;
@@ -1624,7 +1626,7 @@ static void Cmd_if_any_move_disabled_or_encored(void)
         gAIScriptPtr += 7;
         return;
     }
-    else if (gDisableStructs[battler].encoredMove != 0)
+    else if (gDisableStructs[battler].encoredMove != MOVE_NONE)
     {
         gAIScriptPtr = T1_READ_PTR(gAIScriptPtr + 3);
         return;
@@ -1688,9 +1690,9 @@ static void BattleAICmd_get_hold_effect(void)
     else
         battler = gBattlerTarget;
 
-    if (GetBattlerSide(battler) == 0)
+    if (GetBattlerSide(battler) == B_SIDE_PLAYER)
     {
-        side = (GetBattlerPosition(battler) & 1);
+        side = (GetBattlerPosition(battler) & BIT_SIDE);
         AI_THINKING_STRUCT->funcResult = BATTLE_HISTORY->itemEffects[side];
     }
     else

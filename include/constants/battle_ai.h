@@ -17,4 +17,29 @@ enum
     AI_WEATHER_HAIL,
 };
 
+// get_type command
+#define AI_TYPE1_TARGET 0
+#define AI_TYPE1_USER 1
+#define AI_TYPE2_TARGET 2
+#define AI_TYPE2_USER 3
+#define AI_TYPE_MOVE 4
+
+// type effectiveness
+#define AI_EFFECTIVENESS_x4     160
+#define AI_EFFECTIVENESS_x2     80
+#define AI_EFFECTIVENESS_x1     40
+#define AI_EFFECTIVENESS_x0_5   20
+#define AI_EFFECTIVENESS_x0_25  10
+#define AI_EFFECTIVENESS_x0     0
+
+// get_how_powerful_move_is
+#define MOVE_POWER_OTHER        0
+#define MOVE_NOT_MOST_POWERFUL  1
+#define MOVE_MOST_POWERFUL      2
+
+// script's table id to bit
+#define AI_SCRIPT_ROAMING               (1 << 29)
+#define AI_SCRIPT_SAFARI                (1 << 30)
+#define AI_SCRIPT_FIRST_BATTLE          (1 << 31)
+
 #endif // GUARD_CONSTANTS_BATTLE_AI_H
