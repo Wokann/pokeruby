@@ -50,9 +50,9 @@ const struct SpriteTemplate gAirCutterSliceSpriteTemplate =
 // arg 2: slice direction; 0 = right-to-left, 1 = left-to-right
 static void AnimCuttingSlice(struct Sprite *sprite)
 {
-    sprite->x = GetBattlerSpriteCoord(gBattleAnimTarget, 0);
-    sprite->y = GetBattlerSpriteCoord(gBattleAnimTarget, 1);
-    if (GetBattlerSide(gBattleAnimTarget) == 0)
+    sprite->x = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_X);
+    sprite->y = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_Y);
+    if (GetBattlerSide(gBattleAnimTarget) == B_SIDE_PLAYER)
         sprite->y += 8;
 
     sprite->callback = AnimSlice_Step;
@@ -81,28 +81,28 @@ static void AnimAirCutterSlice(struct Sprite *sprite)
     switch (gBattleAnimArgs[3])
     {
     case 1:
-        x = GetBattlerSpriteCoord(gBattleAnimTarget ^ 2, 0);
-        y = GetBattlerSpriteCoord(gBattleAnimTarget ^ 2, 1);
+        x = GetBattlerSpriteCoord(BATTLE_PARTNER(gBattleAnimTarget), BATTLER_COORD_X);
+        y = GetBattlerSpriteCoord(BATTLE_PARTNER(gBattleAnimTarget), BATTLER_COORD_Y);
         break;
     case 2:
-        x = GetBattlerSpriteCoord(gBattleAnimTarget, 0);
-        y = GetBattlerSpriteCoord(gBattleAnimTarget, 1);
-        if (IsBattlerSpriteVisible(gBattleAnimTarget ^ 2))
+        x = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_X);
+        y = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_Y);
+        if (IsBattlerSpriteVisible(BATTLE_PARTNER(gBattleAnimTarget)))
         {
-            x = (GetBattlerSpriteCoord(gBattleAnimTarget ^ 2, 0) + x) / 2;
-            y = (GetBattlerSpriteCoord(gBattleAnimTarget ^ 2, 1) + y) / 2;
+            x = (GetBattlerSpriteCoord(BATTLE_PARTNER(gBattleAnimTarget), BATTLER_COORD_X) + x) / 2;
+            y = (GetBattlerSpriteCoord(BATTLE_PARTNER(gBattleAnimTarget), BATTLER_COORD_Y) + y) / 2;
         }
         break;
     case 0:
     default:
-        x = GetBattlerSpriteCoord(gBattleAnimTarget, 0);
-        y = GetBattlerSpriteCoord(gBattleAnimTarget, 1);
+        x = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_X);
+        y = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_Y);
         break;
     }
 
     sprite->x = x;
     sprite->y = y;
-    if (GetBattlerSide(gBattleAnimTarget) == 0)
+    if (GetBattlerSide(gBattleAnimTarget) == B_SIDE_PLAYER)
         sprite->y += 8;
 
     sprite->callback = AnimSlice_Step;
