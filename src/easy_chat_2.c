@@ -75,7 +75,33 @@ static u16 GetRandomUnlockedTrendySaying(void);
 static bool8 EasyChatIsNationalPokedexEnabled(void);
 static u16 sub_80EB9D8(void);
 
-EWRAM_DATA u8 gUnknown_020388AC = 0;
+#define NUM_ALPHABET_ROWS    4
+#define NUM_GROUP_NAME_ROWS  4
+#define NUM_WORD_SELECT_ROWS 4
+#define NUM_ALPHABET_COLUMNS    7
+#define NUM_GROUP_NAME_COLUMNS  2
+#define NUM_WORD_SELECT_COLUMNS 2
+
+enum {
+    GFXTAG_TRIANGLE_CURSOR,
+    GFXTAG_RECTANGLE_CURSOR,
+    GFXTAG_SCROLL_INDICATOR,
+    GFXTAG_START_SELECT_BUTTONS,
+};
+
+enum {
+    PALTAG_TRIANGLE_CURSOR,
+    PALTAG_RECTANGLE_CURSOR,
+};
+
+enum {
+    RECTCURSOR_ANIM_ON_GROUP,
+    RECTCURSOR_ANIM_ON_BUTTON,
+    RECTCURSOR_ANIM_ON_OTHERS,
+    RECTCURSOR_ANIM_ON_LETTER,
+};
+
+EWRAM_DATA u8 gUnknown_020388AC = RECTCURSOR_ANIM_ON_GROUP;
 
 static u8 gUnknown_03000740;
 
@@ -91,16 +117,16 @@ void sub_80E8218(void)
 {
     struct SpriteSheet interviewSpriteSheets[] =
     {
-        {sTriangleCursor_Gfx, 0x20, 0},
-        {gEasyChatRectangleCursor_Gfx, 0x700, 1},
-        {sScrollIndicator_Gfx, 0x100, 2},
-        {sStartSelectButtons_Gfx, 0x100, 3},
+        {sTriangleCursor_Gfx, sizeof(sTriangleCursor_Gfx), GFXTAG_TRIANGLE_CURSOR},
+        {gEasyChatRectangleCursor_Gfx, 0x700, GFXTAG_RECTANGLE_CURSOR},
+        {sScrollIndicator_Gfx, sizeof(sScrollIndicator_Gfx), GFXTAG_SCROLL_INDICATOR},
+        {sStartSelectButtons_Gfx, sizeof(sStartSelectButtons_Gfx), GFXTAG_START_SELECT_BUTTONS},
         {NULL, 0, 0},
     };
     struct SpritePalette interviewSpritePalettes[] =
     {
-        {sTriangleCursor_Pal, 0},
-        {gEasyChatRectangleCursor_Pal, 1},
+        {sTriangleCursor_Pal, PALTAG_TRIANGLE_CURSOR},
+        {gEasyChatRectangleCursor_Pal, PALTAG_RECTANGLE_CURSOR},
         {NULL, 0},
     };
 
@@ -114,14 +140,14 @@ void sub_80E8218(void)
 static const struct OamData sOamData_TriangleCursor =
 {
     .y = 0,
-    .affineMode = 0,
-    .objMode = 0,
-    .mosaic = 0,
-    .bpp = 0,
-    .shape = 0,
+    .affineMode = ST_OAM_AFFINE_OFF,
+    .objMode = ST_OAM_OBJ_NORMAL,
+    .mosaic = FALSE,
+    .bpp = ST_OAM_4BPP,
+    .shape = SPRITE_SHAPE(8x8),
     .x = 0,
     .matrixNum = 0,
-    .size = 0,
+    .size = SPRITE_SIZE(8x8),
     .tileNum = 0,
     .priority = 0,
     .paletteNum = 0,
@@ -130,8 +156,8 @@ static const struct OamData sOamData_TriangleCursor =
 
 static const struct SpriteTemplate sSpriteTemplate_TriangleCursor =
 {
-    .tileTag = 0,
-    .paletteTag = 0,
+    .tileTag = GFXTAG_TRIANGLE_CURSOR,
+    .paletteTag = PALTAG_TRIANGLE_CURSOR,
     .oam = &sOamData_TriangleCursor,
     .anims = gDummySpriteAnimTable,
     .images = NULL,
@@ -216,14 +242,14 @@ void sub_80E8398(u8 a)
 const struct OamData gOamData_83DBC14 =
 {
     .y = 0,
-    .affineMode = 0,
-    .objMode = 1,
-    .mosaic = 0,
-    .bpp = 0,
-    .shape = 1,
+    .affineMode = ST_OAM_AFFINE_OFF,
+    .objMode = ST_OAM_OBJ_BLEND,
+    .mosaic = FALSE,
+    .bpp = ST_OAM_4BPP,
+    .shape = SPRITE_SHAPE(32x16),
     .x = 0,
     .matrixNum = 0,
-    .size = 2,
+    .size = SPRITE_SIZE(32x16),
     .tileNum = 0,
     .priority = 1,
     .paletteNum = 0,
@@ -338,8 +364,8 @@ void sub_80E8420(void)
 {
     struct SpriteTemplate spriteTemplate_83DBCAC =
     {
-        .tileTag = 1,
-        .paletteTag = 1,
+        .tileTag = GFXTAG_RECTANGLE_CURSOR,
+        .paletteTag = PALTAG_RECTANGLE_CURSOR,
         .oam = &gOamData_83DBC14,
         .anims = gSpriteAnimTable_83DBC7C,
         .images = NULL,
@@ -365,10 +391,10 @@ void sub_80E8420(void)
     gEasyChatStruct->unkA0->data[0] = 0;
     gEasyChatStruct->unkA4->data[0] = 0;
 
-    gEasyChatStruct->unk9C->data[3] = 0x0101 + IndexOfSpritePaletteTag(1) * 16;
+    gEasyChatStruct->unk9C->data[3] = 0x0101 + IndexOfSpritePaletteTag(PALTAG_RECTANGLE_CURSOR) * 16;
     sub_80E8534();
     gEasyChatStruct->unk96 = 1;
-    REG_BLDCNT = 0x3F40;
+    REG_BLDCNT = BLDCNT_EFFECT_BLEND | BLDCNT_TGT2_ALL;
 }
 
 void sub_80E8504(void)
@@ -381,13 +407,13 @@ void sub_80E8504(void)
 void sub_80E8534(void)
 {
     if (gEasyChatStruct->unk1B7 != 0)
-        gUnknown_020388AC = 1;
+        gUnknown_020388AC = RECTCURSOR_ANIM_ON_BUTTON;
     else if (gEasyChatStruct->inAlphabetMode == 0)
-        gUnknown_020388AC = 0;
-    else if (gEasyChatStruct->unk1A8 == 0 && gEasyChatStruct->unk1A9 == 6)
-        gUnknown_020388AC = 2;
+        gUnknown_020388AC = RECTCURSOR_ANIM_ON_GROUP;
+    else if (gEasyChatStruct->unk1A8 == 0 && gEasyChatStruct->unk1A9 == NUM_ALPHABET_COLUMNS - 1)
+        gUnknown_020388AC = RECTCURSOR_ANIM_ON_OTHERS;
     else
-        gUnknown_020388AC = 3;
+        gUnknown_020388AC = RECTCURSOR_ANIM_ON_LETTER;
 
     gEasyChatStruct->unk9C->data[2] = gUnknown_020388AC;
     gEasyChatStruct->unkA0->data[2] = gUnknown_020388AC;
@@ -402,7 +428,7 @@ void sub_80E8534(void)
     gEasyChatStruct->unk9C->data[1] = 0;
 }
 
-const s8 gUnknown_083DBCC4[][7] =
+const s8 gUnknown_083DBCC4[][NUM_ALPHABET_COLUMNS] =
 {
     {1,  3,  5,  8, 10, 12, 15},
     {1,  3,  5,  8, 10, 12,  0},
@@ -420,7 +446,7 @@ void sub_80E85F8(struct Sprite *sprite)
 
     sprite->data[1] = (sprite->data[1] + 5) & 0xFF;
 
-    REG_BLDALPHA = (sprite->data[6] << 8) | sprite->data[5];
+    REG_BLDALPHA = BLDALPHA_BLEND(sprite->data[5], sprite->data[6]);
 
     if (gEasyChatStruct->unk96 != 0)
     {
@@ -432,11 +458,11 @@ void sub_80E85F8(struct Sprite *sprite)
 
         switch (sprite->data[2])
         {
-        case 0:
+        case RECTCURSOR_ANIM_ON_GROUP:
             sprite->x = gEasyChatStruct->unk1A9 * 88 + 32;
             sprite->y = (gEasyChatStruct->unk1A8 - gEasyChatStruct->keyboardScrollOffset) * 16 + 96;
             break;
-        case 1:
+        case RECTCURSOR_ANIM_ON_BUTTON:
 #if ENGLISH
             sprite->x = 216;
 #else
@@ -444,11 +470,11 @@ void sub_80E85F8(struct Sprite *sprite)
 #endif
             sprite->y = gEasyChatStruct->unk1A8 * 16 + 96;
             break;
-        case 2:
+        case RECTCURSOR_ANIM_ON_OTHERS:
             sprite->x = 151;
             sprite->y = 96;
             break;
-        case 3:
+        case RECTCURSOR_ANIM_ON_LETTER:
             sprite->x = gUnknown_083DBCC4[gEasyChatStruct->unk1A8][gEasyChatStruct->unk1A9] * 8 + 31;
             sprite->y = (gEasyChatStruct->unk1A8 - gEasyChatStruct->keyboardScrollOffset) * 16 + 96;
             break;
@@ -459,7 +485,7 @@ void sub_80E85F8(struct Sprite *sprite)
 
 void sub_80E872C(struct Sprite *sprite)
 {
-    if (gEasyChatStruct->unk96 != 0 && sprite->data[2] == 0)
+    if (gEasyChatStruct->unk96 != 0 && sprite->data[2] == RECTCURSOR_ANIM_ON_GROUP)
     {
         sprite->x = gEasyChatStruct->unk9C->x + 32;
         sprite->y = gEasyChatStruct->unk9C->y;
@@ -472,17 +498,17 @@ void sub_80E8760(struct Sprite *sprite)
     {
         switch (sprite->data[2])
         {
-        case 0:
+        case RECTCURSOR_ANIM_ON_GROUP:
             sprite->x = gEasyChatStruct->unk9C->x + 64;
             sprite->y = gEasyChatStruct->unk9C->y;
             break;
 #if GERMAN
-        case 1:
+        case RECTCURSOR_ANIM_ON_BUTTON:
             sprite->x = gEasyChatStruct->unk9C->x + 28;
             sprite->y = gEasyChatStruct->unk9C->y;
             break;
 #endif
-        case 2:
+        case RECTCURSOR_ANIM_ON_OTHERS:
             sprite->x = gEasyChatStruct->unk9C->x + 21;
             sprite->y = gEasyChatStruct->unk9C->y;
             break;
@@ -544,7 +570,7 @@ void sub_80E88F0(void)
 {
     u16 i;
 
-    for (i = 0; i < 2; i++)
+    for (i = 0; i < ARRAY_COUNT(gEasyChatStruct->unkAC); i++)
     {
         gEasyChatStruct->unkAC[i]->invisible = TRUE;
         gEasyChatStruct->unkAC[i]->data[1] = 0;
@@ -564,7 +590,7 @@ void sub_80E8958(u8 animNum)
         r9 = 100;
         gEasyChatStruct->unk9C6C = &gEasyChatStruct->keyboardScrollOffset;
         if (gEasyChatStruct->inAlphabetMode == 0)
-            gEasyChatStruct->unk9C71 = gEasyChatStruct->keyboardLastRow - 4;
+            gEasyChatStruct->unk9C71 = gEasyChatStruct->keyboardLastRow - NUM_GROUP_NAME_ROWS;
         else
             gEasyChatStruct->unk9C71 = 0;
     }
@@ -572,8 +598,8 @@ void sub_80E8958(u8 animNum)
     {
         r9 = 120;
         gEasyChatStruct->unk9C6C = &gEasyChatStruct->wordSelectScrollOffset;
-        gEasyChatStruct->unk9C71 = gEasyChatStruct->unk9A28 - 4;
-        for (i = 0; i < 2; i++)
+        gEasyChatStruct->unk9C71 = gEasyChatStruct->unk9A28 - NUM_WORD_SELECT_ROWS;
+        for (i = 0; i < ARRAY_COUNT(gEasyChatStruct->unkB4); i++)
         {
             gEasyChatStruct->unkB4[i]->invisible = FALSE;
             gEasyChatStruct->unkB4[i]->data[1] = 1;
@@ -583,7 +609,7 @@ void sub_80E8958(u8 animNum)
     if (gEasyChatStruct->unk9C71 < 0)
         gEasyChatStruct->unk9C71 = 0;
 
-    for (i = 0; i < 2; i++)
+    for (i = 0; i < ARRAY_COUNT(gEasyChatStruct->unkAC); i++)
     {
         gEasyChatStruct->unkAC[i]->x = r9;
         gEasyChatStruct->unkAC[i]->invisible = FALSE;
@@ -597,14 +623,14 @@ void sub_80E8958(u8 animNum)
 static const struct OamData sOamData_ScrollIndicator =
 {
     .y = 0,
-    .affineMode = 0,
-    .objMode = 0,
-    .mosaic = 0,
-    .bpp = 0,
-    .shape = 0,
+    .affineMode = ST_OAM_AFFINE_OFF,
+    .objMode = ST_OAM_OBJ_NORMAL,
+    .mosaic = FALSE,
+    .bpp = ST_OAM_4BPP,
+    .shape = SPRITE_SHAPE(16x16),
     .x = 0,
     .matrixNum = 0,
-    .size = 1,
+    .size = SPRITE_SIZE(16x16),
     .tileNum = 0,
     .priority = 1,
     .paletteNum = 0,
@@ -651,8 +677,8 @@ void sub_80E8A7C(void)
 {
     struct SpriteTemplate spriteTemplate_83DBD18 =
     {
-        .tileTag = 2,
-        .paletteTag = 0,
+        .tileTag = GFXTAG_SCROLL_INDICATOR,
+        .paletteTag = PALTAG_TRIANGLE_CURSOR,
         .oam = &sOamData_ScrollIndicator,
         .anims = gSpriteAnimTable_83DBCF8,
         .images = NULL,
@@ -662,7 +688,7 @@ void sub_80E8A7C(void)
     u16 i;
     u8 spriteId;
 
-    for (i = 0; i < 2; i++)
+    for (i = 0; i < ARRAY_COUNT(gEasyChatStruct->unkAC); i++)
     {
         spriteId = CreateSprite(&spriteTemplate_83DBD18, 0, 84 + i * 72 , 0);
         gEasyChatStruct->unkAC[i] = &gSprites[spriteId];
@@ -670,16 +696,16 @@ void sub_80E8A7C(void)
         gEasyChatStruct->unkAC[i]->vFlip = i;
     }
 
-    spriteTemplate_83DBD18.tileTag = 3;
+    spriteTemplate_83DBD18.tileTag = GFXTAG_START_SELECT_BUTTONS;
     spriteTemplate_83DBD18.anims = gSpriteAnimTable_83DBD10;
 
-    for (i = 0; i < 2; i++)
+    for (i = 0; i < ARRAY_COUNT(gEasyChatStruct->unkB4); i++)
     {
         spriteId = CreateSprite(&spriteTemplate_83DBD18, 142 + i * 40, 88, 0);
         gEasyChatStruct->unkB4[i] = &gSprites[spriteId];
         gEasyChatStruct->unkB4[i]->data[0] = i;
-        gEasyChatStruct->unkB4[i]->oam.shape = 1;
-        gEasyChatStruct->unkB4[i]->oam.size = 1;
+        gEasyChatStruct->unkB4[i]->oam.shape = SPRITE_SHAPE(32x8);
+        gEasyChatStruct->unkB4[i]->oam.size = SPRITE_SIZE(32x8);
         StartSpriteAnim(gEasyChatStruct->unkB4[i], i);
     }
 
@@ -737,11 +763,11 @@ void sub_80E8BF4(u8 displayedPersonType, u8 frameId)
 
     switch (displayedPersonType)
     {
-    case 0:  // Male reporter
+    case EASY_CHAT_PERSON_REPORTER_MALE:  // Male reporter
     default:
         gabbyTyGfxId = OBJ_EVENT_GFX_REPORTER_M;
         break;
-    case 1:  // Female reporter
+    case EASY_CHAT_PERSON_REPORTER_FEMALE:  // Female reporter
         gabbyTyGfxId = OBJ_EVENT_GFX_REPORTER_F;
         break;
     }
@@ -770,14 +796,14 @@ void sub_80E8BF4(u8 displayedPersonType, u8 frameId)
 const struct OamData gOamData_83DBD40 =
 {
     .y = 0,
-    .affineMode = 0,
-    .objMode = 0,
-    .mosaic = 0,
-    .bpp = 0,
-    .shape = 0,
+    .affineMode = ST_OAM_AFFINE_OFF,
+    .objMode = ST_OAM_OBJ_NORMAL,
+    .mosaic = FALSE,
+    .bpp = ST_OAM_4BPP,
+    .shape = SPRITE_SHAPE(64x64),
     .x = 0,
     .matrixNum = 0,
-    .size = 3,
+    .size = SPRITE_SIZE(64x64),
     .tileNum = 0,
     .priority = 0,
     .paletteNum = 0,
@@ -802,14 +828,14 @@ const struct SpritePalette gUnknown_083DBD68 = {gEasyChatMode_Pal, 0x0005};
 static const struct OamData sOamData_ModeWindow =
 {
     .y = 0,
-    .affineMode = 0,
-    .objMode = 0,
-    .mosaic = 0,
-    .bpp = 0,
-    .shape = 1,
+    .affineMode = ST_OAM_AFFINE_OFF,
+    .objMode = ST_OAM_OBJ_NORMAL,
+    .mosaic = FALSE,
+    .bpp = ST_OAM_4BPP,
+    .shape = SPRITE_SHAPE(64x32),
     .x = 0,
     .matrixNum = 0,
-    .size = 3,
+    .size = SPRITE_SIZE(64x32),
     .tileNum = 0,
     .priority = 0,
     .paletteNum = 0,
@@ -959,31 +985,31 @@ void sub_80E8DD8(void)
     REG_BG3HOFS = 0;
     REG_BG3VOFS = 0;
 
-    REG_BG0CNT = 0x8B00;
-    REG_BG1CNT = 0x0D09;
+    REG_BG0CNT = BGCNT_PRIORITY(0) | BGCNT_CHARBASE(0) | BGCNT_16COLOR | BGCNT_SCREENBASE(11) | BGCNT_TXT256x512;
+    REG_BG1CNT = BGCNT_PRIORITY(1) | BGCNT_CHARBASE(2) | BGCNT_16COLOR | BGCNT_SCREENBASE(13) | BGCNT_TXT256x256;
 
-    CpuCopy16(gUnknown_08E945D0, gEasyChatStruct->unk1C8, 0x500);
+    CpuCopy16(gUnknown_08E945D0, gEasyChatStruct->unk1C8, sizeof(gEasyChatStruct->unk1C8));
     LZ77UnCompWram(gUnknown_08E953D0, gEasyChatStruct->unk6C8);
-    LZ77UnCompVram(gMenuWordGroupFrame_Gfx, (void *)(VRAM + 0x8000));
-    CpuCopy16(gEasyChatStruct->unk1C8, (void *)(VRAM + 0x6800), 0x500);
-    LoadPalette(gMenuWordGroupFrame1_Pal, 64, 64);
+    LZ77UnCompVram(gMenuWordGroupFrame_Gfx, BG_CHAR_ADDR(2));
+    CpuCopy16(gEasyChatStruct->unk1C8, BG_SCREEN_ADDR(13), sizeof(gEasyChatStruct->unk1C8));
+    LoadPalette(gMenuWordGroupFrame1_Pal, BG_PLTT_ID(4), 2 * PLTT_SIZE_4BPP);
 
-    REG_BG2CNT = 0x0E02;
+    REG_BG2CNT = BGCNT_PRIORITY(2) | BGCNT_CHARBASE(0) | BGCNT_16COLOR | BGCNT_SCREENBASE(14) | BGCNT_TXT256x256;
 
-    DmaClear16(3, (void *)(VRAM + 0x7000), 0x800);
-    DmaCopy16Defvars(3, gUnknown_08E9AB00, (void *)(VRAM + 0x6000), 64);
-    LZ77UnCompVram(gUnknown_08E9AB60, (void *)(VRAM + 0x7000));
-    LoadPalette(gUnknown_08E9AB40, 0, 32);
-    LoadPalette(sTitleText_Pal, 16, 32);
+    DmaClear16(3, BG_SCREEN_ADDR(14), BG_SCREEN_SIZE);
+    DmaCopy16Defvars(3, gUnknown_08E9AB00, BG_SCREEN_ADDR(12), 64);
+    LZ77UnCompVram(gUnknown_08E9AB60, BG_SCREEN_ADDR(14));
+    LoadPalette(gUnknown_08E9AB40, BG_PLTT_ID(0), PLTT_SIZE_4BPP);
+    LoadPalette(sTitleText_Pal, BG_PLTT_ID(1), sizeof(sTitleText_Pal));
 
-    REG_BG3CNT = 0x0F0F;
+    REG_BG3CNT = BGCNT_PRIORITY(3) | BGCNT_CHARBASE(3) | BGCNT_16COLOR | BGCNT_SCREENBASE(15) | BGCNT_TXT256x256;
 
-    DmaClear32(3, (void *)(VRAM + 0x7800), 0x800);
-    LoadPalette(sText_Pal, 32, 32);
-    gPlttBufferUnfaded[63] = RGB(31, 31, 31);
+    DmaClear32(3, BG_SCREEN_ADDR(15), BG_SCREEN_SIZE);
+    LoadPalette(sText_Pal, BG_PLTT_ID(2), sizeof(sText_Pal));
+    gPlttBufferUnfaded[63] = RGB_WHITE;
     gPlttBufferUnfaded[49] = RGB(27, 26, 27);
     gPlttBufferUnfaded[56] = RGB(28, 28, 28);
-    gPlttBufferFaded[63] = RGB(31, 31, 31);
+    gPlttBufferFaded[63] = RGB_WHITE;
     gPlttBufferFaded[49] = RGB(27, 26, 27);
     gPlttBufferFaded[56] = RGB(28, 28, 28);
 
@@ -994,7 +1020,7 @@ void sub_80E8DD8(void)
     sub_80E91D4(0);
     sub_80E95A4();
 
-    REG_BLDCNT = 0;
+    REG_BLDCNT = BLDCNT_EFFECT_NONE;
 }
 
 // The components are ORed in the reverse order from the normal RGB macro
@@ -1101,10 +1127,10 @@ void sub_80E91D4(u8 a)
     case 3:
         switch (gEasyChatStruct->type)
         {
-        case 9:
+        case EASY_CHAT_TYPE_TRENDY_PHRASE:
             sub_80E91B0(gText_QuitGivingInfo, 4, 15, 4);
             break;
-        case 4:
+        case EASY_CHAT_TYPE_MAIL:
             sub_80E91B0(gText_StopGivingPkmnMail, 4, 15, 4);
             break;
         default:
@@ -1141,33 +1167,33 @@ void sub_80E9368(u8 a)
 
     switch (a)
     {
-    case 0:
+    case EASY_CHAT_TYPE_PROFILE:
         titleText = gText_Profile;
         break;
-    case 1:
+    case EASY_CHAT_TYPE_BATTLE_START:
         titleText = gText_AtTheBattlesStart;
         break;
-    case 2:
+    case EASY_CHAT_TYPE_BATTLE_WON:
         titleText = gText_UponWinningABattle;
         break;
-    case 3:
+    case EASY_CHAT_TYPE_BATTLE_LOST:
         titleText = gText_UponLosingABattle;
         break;
-    case 6:
+    case EASY_CHAT_TYPE_BARD_SONG:
         titleText = gText_TheBardsSong;
         break;
-    case 9:
+    case EASY_CHAT_TYPE_TRENDY_PHRASE:
         titleText = gText_WhatsHipAndHappening;
         break;
     case 5:
-    case 7:
+    case EASY_CHAT_TYPE_FAN_CLUB:
     case 8:
-    case 10:
-    case 11:
-    case 12:
+    case EASY_CHAT_TYPE_GABBY_AND_TY:
+    case EASY_CHAT_TYPE_CONTEST_INTERVIEW:
+    case EASY_CHAT_TYPE_BATTLE_TOWER_INTERVIEW:
         titleText = gText_Interview;
         break;
-    case 13:
+    case EASY_CHAT_TYPE_GOOD_SAYING:
         titleText = gText_GoodSaying;
         break;
     default:
@@ -1177,11 +1203,11 @@ void sub_80E9368(u8 a)
 
     BasicInitMenuWindow(&gWindowTemplate_81E6D8C);
     gEasyChatStruct->unk9F8E[0] = EXT_CTRL_CODE_BEGIN;
-    gEasyChatStruct->unk9F8E[1] = 5;
+    gEasyChatStruct->unk9F8E[1] = EXT_CTRL_CODE_PALETTE;
     gEasyChatStruct->unk9F8E[2] = 1;
     if (titleText != NULL)
     {
-        AlignStringInMenuWindow(gEasyChatStruct->unk9F8E + 3, titleText, 240, 2);
+        AlignStringInMenuWindow(gEasyChatStruct->unk9F8E + 3, titleText, DISPLAY_WIDTH, 2);
         Menu_PrintText(gEasyChatStruct->unk9F8E, 0, 0);
     }
     else
@@ -1189,7 +1215,7 @@ void sub_80E9368(u8 a)
         u8 *str = gEasyChatStruct->unk9F8E + 3;
 
         str[0] = EXT_CTRL_CODE_BEGIN;
-        str[1] = 0x11;
+        str[1] = EXT_CTRL_CODE_CLEAR;
         str[2] = 0x10;
         str[3] = EOS;
 
@@ -1204,22 +1230,22 @@ void sub_80E948C(void)
     switch (gEasyChatStruct->frameId)
     {
     case 4:
-        sub_809D104((void *)(VRAM + 0x6800), 3, 3, gUnknown_08E94AD0, 0, 26, 24, 6);
+        sub_809D104(BG_SCREEN_ADDR(13), 3, 3, gUnknown_08E94AD0, 0, 26, 24, 6);
         break;
     case 5:
-        sub_809D104((void *)(VRAM + 0x6800), 14, 2, gUnknown_08E94AD0, 0, 18, 13, 8);
+        sub_809D104(BG_SCREEN_ADDR(13), 14, 2, gUnknown_08E94AD0, 0, 18, 13, 8);
         break;
     case 0:
-        sub_809D104((void *)(VRAM + 0x6800), 2, 2, gUnknown_08E94AD0, 0, 10, 26, 8);
+        sub_809D104(BG_SCREEN_ADDR(13), 2, 2, gUnknown_08E94AD0, 0, 10, 26, 8);
         break;
     case 1:
-        sub_809D104((void *)(VRAM + 0x6800), 2, 0, gUnknown_08E94AD0, 0, 0, 26, 10);
+        sub_809D104(BG_SCREEN_ADDR(13), 2, 0, gUnknown_08E94AD0, 0, 0, 26, 10);
         break;
     case 2:
-        sub_809D104((void *)(VRAM + 0x6800), 14, 3, gUnknown_08E94AD0, 13, 18, 13, 4);
+        sub_809D104(BG_SCREEN_ADDR(13), 14, 3, gUnknown_08E94AD0, 13, 18, 13, 4);
         break;
     case 3:
-        sub_809D104((void *)(VRAM + 0x6800), 3, 2, gUnknown_08E94AD0, 0, 32, 24, 4);
+        sub_809D104(BG_SCREEN_ADDR(13), 3, 2, gUnknown_08E94AD0, 0, 32, 24, 4);
         break;
     }
 }
@@ -1269,9 +1295,9 @@ void sub_80E9620(u16 a, u16 b)
                 Menu_PrintText(gUnknown_083DBEA8, r6, r7);
                 break;
             }
-            if (gEasyChatStruct->currentPhrase[r10] == 0xFFFF)
+            if (gEasyChatStruct->currentPhrase[r10] == EC_EMPTY_WORD)
             {
-                sub_8095C8C((void *)(VRAM + 0x7000), r6, r7, gUnknown_083DBE1C, 0, 0, 9, 2, 9);
+                sub_8095C8C(BG_SCREEN_ADDR(14), r6, r7, gUnknown_083DBE1C, 0, 0, 9, 2, 9);
                 r6 += 11;
             }
             else
@@ -1330,7 +1356,7 @@ void sub_80E97C0(u16 a, u16 b)
         {
             if (r7 >= gEasyChatStruct->maxWords)
                 break;
-            if (gEasyChatStruct->currentPhrase[r7] != 0xFFFF)
+            if (gEasyChatStruct->currentPhrase[r7] != EC_EMPTY_WORD)
             {
                 r2 = sub_80EB218(r2, gEasyChatStruct->currentPhrase[r7], 0);
                 *r2++ = CHAR_SPACE;
@@ -1340,7 +1366,7 @@ void sub_80E97C0(u16 a, u16 b)
 
         r1 = gEasyChatStruct->numColumns * 11;
         r2[0] = EXT_CTRL_CODE_BEGIN;
-        r2[1] = 0x13;
+        r2[1] = EXT_CTRL_CODE_CLEAR_TO;
         r2[2] = r1 * 8;
         r2[3] = EOS;
 
@@ -1400,20 +1426,20 @@ void sub_80E9940(u8 *a, u8 b)
 
 #if ENGLISH
 
-static const u8 sEasyChatKeyboardAlphabet[][32] =
+static const u8 sEasyChatKeyboardAlphabet[NUM_ALPHABET_ROWS][32] =
 {
-	_("{UNKNOWN_14 8} A B C  D E F  {UNKNOWN_14 0}others"),
-	_("{UNKNOWN_14 8} G H I  J K L      "),
-	_("{UNKNOWN_14 8} M N O  P Q R S    "),
-	_("{UNKNOWN_14 8} T U V  W X Y Z    "),
+	_("{MIN_LETTER_SPACING 8} A B C  D E F  {MIN_LETTER_SPACING 0}others"),
+	_("{MIN_LETTER_SPACING 8} G H I  J K L      "),
+	_("{MIN_LETTER_SPACING 8} M N O  P Q R S    "),
+	_("{MIN_LETTER_SPACING 8} T U V  W X Y Z    "),
 };
 
 #else
 
-const u8 unk_83E7EB0[] = _("{UNKNOWN_14 8} A B C  D E F  {UNKNOWN_14 0}mehr");
-const u8 unk_83E7ECA[] = _("{UNKNOWN_14 8} G H I  J K L      ");
-const u8 unk_83E7EE1[] = _("{UNKNOWN_14 8} M N O  P Q R S    ");
-const u8 unk_83E7EF8[] = _("{UNKNOWN_14 8} T U V  W X Y Z    ");
+const u8 unk_83E7EB0[] = _("{MIN_LETTER_SPACING 8} A B C  D E F  {MIN_LETTER_SPACING 0}mehr");
+const u8 unk_83E7ECA[] = _("{MIN_LETTER_SPACING 8} G H I  J K L      ");
+const u8 unk_83E7EE1[] = _("{MIN_LETTER_SPACING 8} M N O  P Q R S    ");
+const u8 unk_83E7EF8[] = _("{MIN_LETTER_SPACING 8} T U V  W X Y Z    ");
 static const u8 *const sEasyChatKeyboardAlphabet[] =
 {
     unk_83E7EB0,
@@ -1432,7 +1458,7 @@ void sub_80E9974(void)
     {
         u16 i;
 
-        for (i = gEasyChatStruct->keyboardScrollOffset; i < gEasyChatStruct->keyboardScrollOffset + 4; i++)
+        for (i = gEasyChatStruct->keyboardScrollOffset; i < gEasyChatStruct->keyboardScrollOffset + NUM_GROUP_NAME_ROWS; i++)
             sub_80E9940(gEasyChatStruct->unk9DC9, i);
     }
     else
@@ -1468,10 +1494,10 @@ void sub_80E9A7C(u8 *dest, u16 b)
     u16 i;
     u16 r5 = b * 2;
 
-    for (i = 0; i < 2; i++)
+    for (i = 0; i < NUM_GROUP_NAME_COLUMNS; i++)
     {
         dest[0] = EXT_CTRL_CODE_BEGIN;
-        dest[1] = 0x12;
+        dest[1] = EXT_CTRL_CODE_SKIP_TO;
         dest[2] = 88 * i;
         dest += 3;
 
@@ -1500,7 +1526,7 @@ void sub_80E9AF8(u16 a)
 
     r8 = gEasyChatStruct->unk9E14;
     r8[0] = EXT_CTRL_CODE_BEGIN;
-    r8[1] = 0x11;
+    r8[1] = EXT_CTRL_CODE_CLEAR;
     r8[2] = 0x10;
     r8 += 3;
 
@@ -1535,12 +1561,12 @@ void sub_80E9C74(u16 a)
 
 void sub_80E9C94(void)
 {
-    u16 r5 = min(gEasyChatStruct->unk9A28, 4);
+    u16 r5 = min(gEasyChatStruct->unk9A28, NUM_WORD_SELECT_ROWS);
     u16 i;
 
     for (i = 0; i < r5; i++)
         sub_80E9AF8(gEasyChatStruct->wordSelectScrollOffset + i);
-    while (i < 4)
+    while (i < NUM_WORD_SELECT_ROWS)
         sub_80E9C74(i++);
 }
 
@@ -1552,7 +1578,7 @@ void sub_80E9D00(void)
     if (gEasyChatStruct->unk1C0 > 0)
     {
         r4 = gEasyChatStruct->unk1C0;
-        r5 = gEasyChatStruct->wordSelectScrollOffset + 4;
+        r5 = gEasyChatStruct->wordSelectScrollOffset + NUM_WORD_SELECT_ROWS;
     }
     else
     {
@@ -1578,7 +1604,7 @@ void sub_80E9D7C(void)
     else
     {
         r6 = gEasyChatStruct->unk1C0;
-        r4 = gEasyChatStruct->keyboardScrollOffset + 4;
+        r4 = gEasyChatStruct->keyboardScrollOffset + NUM_GROUP_NAME_ROWS;
     }
     for (i = 0; i < r6; i++)
     {
@@ -2039,7 +2065,7 @@ void sub_80EAC5C(void)
     if (gEasyChatStruct->unkBC != 0)
     {
         for (i = 0; i < gEasyChatStruct->unkC2; i++)
-            sub_80EACBC((void *)(VRAM + 0x6800), gEasyChatStruct->unkC8[i], &gEasyChatStruct->unk148[i]);
+            sub_80EACBC(BG_SCREEN_ADDR(13), gEasyChatStruct->unkC8[i], &gEasyChatStruct->unk148[i]);
         gEasyChatStruct->unkBC = 0;
     }
 }
@@ -2103,7 +2129,7 @@ bool8 sub_80EADC0(u8 groupId, u16 wordIndex)
             return FALSE;
         return IsTrendySayingUnlocked(wordIndex);
     case EC_GROUP_POKEMON:
-        return GetSetPokedexFlag(SpeciesToNationalPokedexNum(wordIndex), 0);
+        return GetSetPokedexFlag(SpeciesToNationalPokedexNum(wordIndex), FLAG_GET_SEEN);
     case EC_GROUP_EVENTS:
     case EC_GROUP_MOVE_1:
     case EC_GROUP_MOVE_2:
@@ -2122,7 +2148,7 @@ u16 sub_80EAE88(u8 groupId)
     switch (groupId)
     {
     case EC_GROUP_POKEMON:
-        return GetHoennPokedexCount(0);
+        return GetHoennPokedexCount(FLAG_GET_SEEN);
     case EC_GROUP_TRENDY_SAYING:
         return GetNumTrendySayingsUnlocked();
     default:
@@ -2329,7 +2355,7 @@ void sub_80EAECC(void)
     u16 r5;
     bool8 r7;
 
-    for (i = 0; i < 27; i++)
+    for (i = 0; i < EC_NUM_ALPHABET_GROUPS; i++)
     {
         u16 word = gEasyChatWordsByLetter[i];
         u16 sp0 = gEasyChatWordsByLetter[i + 1];
@@ -2375,7 +2401,7 @@ void LoadEasyChatStrings(void)
     u16 group;
     u16 index;
 
-    for (group = 0; group <= EC_GROUP_POKEMON_NATIONAL; group++)
+    for (group = 0; group < EC_NUM_GROUPS; group++)
     {
         if (group != EC_GROUP_POKEMON
          && group != EC_GROUP_POKEMON_NATIONAL
@@ -2420,10 +2446,10 @@ void sub_80EB0B0(void)
         {
             if (sub_80EADC0(groupId, sp0[i]))
             {
-                gEasyChatStruct->selectedGroupWords[r9][r7] = ((groupId & 0x7F) << 9) | (sp0[i] & 0x1FF);
+                gEasyChatStruct->selectedGroupWords[r9][r7] = EC_WORD(groupId, sp0[i]);
                 gEasyChatStruct->unk4178[groupId]++;
                 r7++;
-                if (r7 > 1)
+                if (r7 >= NUM_WORD_SELECT_COLUMNS)
                 {
                     r7 = 0;
                     r9++;
@@ -2442,7 +2468,7 @@ void sub_80EB0B0(void)
         {
             gEasyChatStruct->selectedGroupWords[r6][r3] = gEasyChatStruct->unlockedAlphabetWords[groupId][i];
             r3++;
-            if (r3 > 1)
+            if (r3 >= NUM_WORD_SELECT_COLUMNS)
             {
                 r3 = 0;
                 r6++;
@@ -2459,7 +2485,7 @@ u8 *sub_80EB218(u8 *dest, u16 easyChatWord, u16 c)
     {
         wordText = StringCopy(dest, gText_ThreeQuestionMarks);
     }
-    else if (easyChatWord == 0xFFFF)
+    else if (easyChatWord == EC_EMPTY_WORD)
     {
         wordText = dest;
         wordText[0] = EOS;  // Why? It's going to get overwritten.
@@ -2486,7 +2512,7 @@ u8 *sub_80EB218(u8 *dest, u16 easyChatWord, u16 c)
     }
 
     wordText[0] = EXT_CTRL_CODE_BEGIN;
-    wordText[1] = 0x13;
+    wordText[1] = EXT_CTRL_CODE_CLEAR_TO;
     wordText[2] = c * 8;
     wordText += 3;
 
@@ -2504,7 +2530,7 @@ u16 GetEasyChatWordStringLength(u16 easyChatWord)
     {
         return StringLength(gText_ThreeQuestionMarks);
     }
-    else if (easyChatWord == 0xFFFF)
+    else if (easyChatWord == EC_EMPTY_WORD)
     {
         return 0;
     }
@@ -2543,7 +2569,7 @@ static bool8 IsEasyChatWordInvalid(u16 easyChatWord)
     const u16 *list;
     u16 i;
 
-    if (easyChatWord == 0xFFFF)
+    if (easyChatWord == EC_EMPTY_WORD)
     {
         return FALSE;
     }
@@ -2552,7 +2578,7 @@ static bool8 IsEasyChatWordInvalid(u16 easyChatWord)
         u16 groupId = EC_GROUP(easyChatWord);
         u16 index = EC_INDEX(easyChatWord);
 
-        if (groupId <= EC_GROUP_POKEMON_NATIONAL)
+        if (groupId < EC_NUM_GROUPS)
         {
             switch (groupId)
             {
@@ -2620,7 +2646,7 @@ u8 *CopyEasyChatWord(u8 *dest, u16 easyChatWord)
     if (IsEasyChatWordInvalid(easyChatWord))
         return StringCopy(dest, gText_ThreeQuestionMarks);
 
-    if (easyChatWord == 0xFFFF)
+    if (easyChatWord == EC_EMPTY_WORD)
     {
         *dest = EOS;
         return dest;
@@ -2669,7 +2695,7 @@ u8 *ConvertEasyChatWordsToString(u8 *dest, u16 *src, u16 columns, u16 rows)
         {
             dest = CopyEasyChatWord(dest, src[0]);
 
-            if (src[0] != 0xFFFF)
+            if (src[0] != EC_EMPTY_WORD)
             {
                 dest[0] = CHAR_SPACE;
                 dest++;
@@ -2707,7 +2733,7 @@ u8 *sub_80EB544(u8 *dest, u16 *src, u16 columns, u16 rows)
         {
             dest = CopyEasyChatWord(dest, src[0]);
 
-            if (src[0] != 0xFFFF)
+            if (src[0] != EC_EMPTY_WORD)
             {
                 dest[0] = CHAR_SPACE;
                 dest++;
@@ -2740,7 +2766,7 @@ u16 unref_sub_80EB5E0(u16 easyChatWord)
     int groupId, word;
 
 
-    if (easyChatWord == 0xFFFF)
+    if (easyChatWord == EC_EMPTY_WORD)
         return 0;
 
     groupId = EC_GROUP(easyChatWord);
@@ -2807,7 +2833,7 @@ void unref_sub_80EB684(u8 arg0, u16 arg1)
     c -= 1;
     while (c != 0xFFFF)
     {
-        *ptr = -1;
+        *ptr = EC_EMPTY_WORD;
         ptr++;
         c -= 1;
     }
@@ -2817,9 +2843,9 @@ void InitializeEasyChatWordArray(u16 *words, u16 length)
 {
     u16 i;
 
-    for (i = length - 1; i != 0xFFFF; i--)
+    for (i = length - 1; i != EC_EMPTY_WORD; i--)
     {
-        *words = 0xFFFF;
+        *words = EC_EMPTY_WORD;
         words++;
     }
 
@@ -2837,13 +2863,13 @@ u16 GetRandomEasyChatWordFromGroup(u16 groupId)
         index = ((u16 *) gEasyChatGroupWords[groupId])[index];
     }
 
-    return ((groupId & 0x7F) << 9) | (index & 0x1FF);
+    return EC_WORD(groupId, index);
 }
 
 u16 sub_80EB784(u16 groupId)
 {
     if (!IsEasyChatGroupUnlocked(groupId))
-        return -1;
+        return EC_EMPTY_WORD;
 
     if (groupId != EC_GROUP_POKEMON)
     {
@@ -2865,12 +2891,12 @@ void ShowEasyChatProfile(void)
 
     switch (gSpecialVar_0x8004)
     {
-    case 0:
+    case EASY_CHAT_TYPE_PROFILE:
         easyChatWords = gSaveBlock1.easyChats.easyChatProfile;
         columns = 2;
         rows = 2;
         break;
-    case 1:
+    case EASY_CHAT_TYPE_BATTLE_START:
         easyChatWords = gSaveBlock1.easyChats.easyChatBattleStart;
         if (sub_80EB680(gSaveBlock1.easyChats.easyChatBattleStart, 3, 2, 20))
         {
@@ -2883,12 +2909,12 @@ void ShowEasyChatProfile(void)
             rows = 2;
         }
         break;
-    case 2:
+    case EASY_CHAT_TYPE_BATTLE_WON:
         easyChatWords = gSaveBlock1.easyChats.easyChatBattleWon;
         columns = 3;
         rows = 2;
         break;
-    case 3:
+    case EASY_CHAT_TYPE_BATTLE_LOST:
         easyChatWords = gSaveBlock1.easyChats.easyChatBattleLost;
         columns = 3;
         rows = 2;
@@ -2929,7 +2955,7 @@ void UnlockTrendySaying(u8 wordIndex)
     int shift;
     int byteOffset;
 
-    if (wordIndex < 33)
+    if (wordIndex < NUM_TRENDY_SAYINGS)
     {
         byteOffset = wordIndex / 8;
         shift = wordIndex % 8;
@@ -2941,7 +2967,7 @@ static u8 GetNumTrendySayingsUnlocked(void)
 {
     u8 i, numUnlocked;
 
-    for (i = 0, numUnlocked = 0; i < 33; i++)
+    for (i = 0, numUnlocked = 0; i < NUM_TRENDY_SAYINGS; i++)
     {
         if (IsTrendySayingUnlocked(i))
             numUnlocked++;
@@ -2955,23 +2981,23 @@ u16 UnlockRandomTrendySaying(void)
     u16 numUnlocked, numToSkip;
 
     numUnlocked = GetNumTrendySayingsUnlocked();
-    if (numUnlocked == 33)
-        return -1;
+    if (numUnlocked == NUM_TRENDY_SAYINGS)
+        return EC_EMPTY_WORD;
 
-    numToSkip = Random() % (33 - numUnlocked);
-    for (i = 0; i < 33; i++)
+    numToSkip = Random() % (NUM_TRENDY_SAYINGS - numUnlocked);
+    for (i = 0; i < NUM_TRENDY_SAYINGS; i++)
     {
         if (IsTrendySayingUnlocked(i) == 0)
         {
             if (numToSkip == 0)
             {
                 UnlockTrendySaying(i);
-                return (i & 0x1FF) | 0x2800;
+                return EC_WORD(EC_GROUP_TRENDY_SAYING, i);
             }
             numToSkip--;
         }
     }
-    return -1;
+    return EC_EMPTY_WORD;
 }
 
 static u16 GetRandomUnlockedTrendySaying(void)
@@ -2981,20 +3007,20 @@ static u16 GetRandomUnlockedTrendySaying(void)
 
     n = GetNumTrendySayingsUnlocked();
     if (n == 0)
-        return -1;
+        return EC_EMPTY_WORD;
 
     n = Random() % n;
-    for (i = 0; i < 33; i++)
+    for (i = 0; i < NUM_TRENDY_SAYINGS; i++)
     {
         if (IsTrendySayingUnlocked(i))
         {
             if (n == 0)
-                return (i & 0x1FF) | 0x2800;
+                return EC_WORD(EC_GROUP_TRENDY_SAYING, i);
             n--;
         }
     }
 
-    return -1;
+    return EC_EMPTY_WORD;
 }
 
 static bool8 EasyChatIsNationalPokedexEnabled(void)
@@ -3009,25 +3035,25 @@ static u16 sub_80EB9D8(void)
     u16 i;
     u8 numWords;
 
-    index = sub_80EAE88(0);
+    index = sub_80EAE88(EC_GROUP_POKEMON);
 
     if (index == 0)
-        return -1;
+        return EC_EMPTY_WORD;
 
     index = Random() % index;
     species = (u16 *)gEasyChatGroupWords[EC_GROUP_POKEMON];
     for (i = 0, numWords = gEasyChatGroupSizes[EC_GROUP_POKEMON]; i < numWords; i++)
     {
         const u16 dexNum = SpeciesToNationalPokedexNum(*species);
-        const u8 local2 = GetSetPokedexFlag(dexNum, 0);
+        const u8 local2 = GetSetPokedexFlag(dexNum, FLAG_GET_SEEN);
 
         if (local2)
         {
             if (index == 0)
-                return *species & 0x1FF;
+                return EC_WORD(EC_GROUP_POKEMON, *species);
             index--;
         }
         species++;
     }
-    return -1;
+    return EC_EMPTY_WORD;
 }
