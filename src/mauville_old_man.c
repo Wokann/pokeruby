@@ -19,7 +19,7 @@
 #include "task.h"
 #include "trader.h"
 
-#define WORD_TO_PITCH_TABLE_INDEX(a) (((a) % 4) + (((a) / 8) & 1))
+#define WORD_TO_PITCH_TABLE_INDEX(a) (((a) % (NUM_BARD_PITCH_TABLES_PER_SIZE - 1)) + (((a) / 8) & 1))
 
 struct BardSong gBardSong;
 
@@ -81,7 +81,7 @@ static void SetupBard(void)
 
     bard->id = MAUVILLE_MAN_BARD;
     bard->hasChangedSong = FALSE;
-    for (i = 0; i < 6; i++)
+    for (i = 0; i < NUM_BARD_SONG_WORDS; i++)
         bard->songLyrics[i] = sDefaultBardSongLyrics[i];
 }
 
@@ -145,23 +145,23 @@ void debug_sub_810B32C(u8 a)
 
     switch (a)
     {
-    case 0:
+    case MAUVILLE_MAN_BARD:
         SetupBard();
         break;
-    case 1:
-        for (i = 0; i < 8; i++)
+    case MAUVILLE_MAN_HIPSTER:
+        for (i = 0; i < ARRAY_COUNT(savedArr); i++)
             savedArr[i] = gSaveBlock1.unlockedTrendySayings[i];
         SetupHipster();
-        for (i = 0; i < 8; i++)
+        for (i = 0; i < ARRAY_COUNT(savedArr); i++)
             gSaveBlock1.unlockedTrendySayings[i] = savedArr[i];
         break;
-    case 2:
+    case MAUVILLE_MAN_TRADER:
         SetupTrader();
         break;
-    case 3:
+    case MAUVILLE_MAN_STORYTELLER:
         SetupStoryteller();
         break;
-    case 4:
+    case MAUVILLE_MAN_GIDDY:
         SetupGiddy();
         break;
     }
@@ -196,10 +196,10 @@ void SaveBardSongLyrics(void)
 
     StringCopy(bard->playerName, gSaveBlock2.playerName);
 
-    for (i = 0; i < 4; i++)
+    for (i = 0; i < TRAINER_ID_LENGTH; i++)
         bard->playerTrainerId[i] = gSaveBlock2.playerTrainerId[i];
 
-    for (i = 0; i < 6; i++)
+    for (i = 0; i < NUM_BARD_SONG_WORDS; i++)
         bard->songLyrics[i] = bard->newSongLyrics[i];
 
     bard->hasChangedSong = TRUE;
@@ -256,7 +256,7 @@ static void PrepareSongText(void)
         if (paragraphNum == 0)
         {
             *(wordEnd++) = EXT_CTRL_CODE_BEGIN;
-            *(wordEnd++) = 15;
+            *(wordEnd++) = EXT_CTRL_CODE_FILL_WINDOW;
         }
     }
 }
@@ -287,7 +287,7 @@ void HipsterTryTeachWord(void)
 {
     u16 word = UnlockRandomTrendySaying();
 
-    if (word == 0xFFFF)
+    if (word == EC_EMPTY_WORD)
     {
         gSpecialVar_Result = FALSE;
     }
@@ -302,7 +302,7 @@ void GiddyShouldTellAnotherTale(void)
 {
     struct MauvilleManGiddy *giddy = &gSaveBlock1.oldMan.giddy;
 
-    if (giddy->taleCounter == 10)
+    if (giddy->taleCounter == GIDDY_MAX_TALES)
     {
         gSpecialVar_Result = FALSE;
         giddy->taleCounter = 0;
@@ -320,12 +320,12 @@ void GenerateGiddyLine(void)
     if (giddy->taleCounter == 0)
         InitGiddyTaleList();
 
-    if (giddy->randomWords[giddy->taleCounter] != 0xFFFF) // is not the last element of the array?
+    if (giddy->randomWords[giddy->taleCounter] != EC_EMPTY_WORD) // is not the last element of the array?
     {
         u8 *stringPtr;
         u32 adjective = Random();
 
-        adjective %= 8;
+        adjective %= ARRAY_COUNT(sGiddyAdjectives);
         stringPtr = CopyEasyChatWord(gStringVar4, giddy->randomWords[giddy->taleCounter]);
         stringPtr = StringCopy(stringPtr, GiddyText_Is);
         stringPtr = StringCopy(stringPtr, sGiddyAdjectives[adjective]);
@@ -337,7 +337,7 @@ void GenerateGiddyLine(void)
     }
 
     if (!(Random() % 10))
-        giddy->taleCounter = 10;
+        giddy->taleCounter = GIDDY_MAX_TALES;
     else
         giddy->taleCounter++;
 
@@ -361,12 +361,12 @@ static void InitGiddyTaleList(void)
     u16 temp;
     u16 var;
 
-    for (i = 0; i < 8; i++)
+    for (i = 0; i < GIDDY_MAX_QUESTIONS; i++)
     {
         giddy->questionList[i] = i;
     }
 
-    for (i = 0; i < 8; i++)
+    for (i = 0; i < GIDDY_MAX_QUESTIONS; i++)
     {
         var = Random() % (i + 1);
         temp = giddy->questionList[i];
@@ -375,7 +375,7 @@ static void InitGiddyTaleList(void)
     }
 
     totalWords = 0;
-    for (i = 0; i < 6; i++)
+    for (i = 0; i < ARRAY_COUNT(wordGroupsAndCount); i++)
     {
         wordGroupsAndCount[i][1] = sub_80EAE88(wordGroupsAndCount[i][0]);
         totalWords += wordGroupsAndCount[i][1];
@@ -383,23 +383,23 @@ static void InitGiddyTaleList(void)
 
     giddy->questionNum = 0;
     temp = 0;
-    for (i = 0; i < 10; i++)
+    for (i = 0; i < GIDDY_MAX_TALES; i++)
     {
         var = Random() % 10;
-        if (var < 3 && temp < 8)
+        if (var < 3 && temp < GIDDY_MAX_QUESTIONS)
         {
-            giddy->randomWords[i] = 0xFFFF;
+            giddy->randomWords[i] = EC_EMPTY_WORD;
             temp++;
         }
         else
         {
             s16 randWord = Random() % totalWords;
-            for (var = 0; i < 6; var++)
+            for (var = 0; i < ARRAY_COUNT(wordGroupsAndCount); var++)
             {
                 if ((randWord -= wordGroupsAndCount[var][1]) <= 0)
                     break;
             }
-            if (var == 6)
+            if (var == ARRAY_COUNT(wordGroupsAndCount))
                 var = 0;
             giddy->randomWords[i] = sub_80EB784(wordGroupsAndCount[var][0]);
         }
@@ -452,7 +452,21 @@ void ResetMauvilleOldManFlag(void)
     SetMauvilleOldManObjEventGfx();
 }
 
+enum {
+    BARD_STATE_INIT,
+    BARD_STATE_WAIT_BGM,
+    BARD_STATE_GET_WORD,
+    BARD_STATE_HANDLE_WORD,
+    BARD_STATE_WAIT_WORD,
+    BARD_STATE_PAUSE,
+};
+
+#define BARD_SONG_BASE_VOLUME 0x100
+#define BARD_SONG_BASE_PITCH  0x200
+
 #define tState data[0]
+#define tWordState          data[1]
+#define tDelay              data[2]
 #define tCharIndex data[3]
 #define tLyricsIndex data[4]
 #define tUseNewSongLyrics data[5]
@@ -468,7 +482,7 @@ static void BardSing(struct Task *task, struct BardSong *song)
 {
     switch (task->tState)
     {
-    case 0:  // Initialize song
+    case BARD_STATE_INIT:  // Initialize song
         {
             struct MauvilleManBard *bard = &gSaveBlock1.oldMan.bard;
             u16 *lyrics;
@@ -479,11 +493,11 @@ static void BardSing(struct Task *task, struct BardSong *song)
                 lyrics = bard->songLyrics;
             else
                 lyrics = bard->newSongLyrics;
-            for (i = 0; i < 6; i++)
+            for (i = 0; i < NUM_BARD_SONG_WORDS; i++)
                 song->lyrics[i] = lyrics[i];
 
             // Clear phonemes
-            for (i = 0; i < 6; i++)
+            for (i = 0; i < MAX_BARD_SOUNDS_PER_WORD; i++)
             {
                 song->sounds[i].sound = 0xFFFF;
                 song->sounds[i].length = 0;
@@ -495,9 +509,9 @@ static void BardSing(struct Task *task, struct BardSong *song)
             song->length = 0;
         }
         break;
-    case 1:  // Wait for BGM to end
+    case BARD_STATE_WAIT_BGM:  // Wait for BGM to end
         break;
-    case 2:  // Initialize word
+    case BARD_STATE_GET_WORD:  // Initialize word
         {
             u16 easyChatWord = song->lyrics[song->lyricsIndex];
             const struct BardSoundTemplate *sounds = GetWordSoundTemplates(EC_GROUP(easyChatWord), EC_INDEX(easyChatWord));
@@ -506,8 +520,8 @@ static void BardSing(struct Task *task, struct BardSong *song)
             GetWordPhonemes(song, sounds, WORD_TO_PITCH_TABLE_INDEX(easyChatWord));
         }
         break;
-    case 3:
-    case 4:
+    case BARD_STATE_HANDLE_WORD:
+    case BARD_STATE_WAIT_WORD:
         {
             struct BardSound *phoneme = &song->sounds[song->soundIndex];
 
@@ -516,7 +530,7 @@ static void BardSing(struct Task *task, struct BardSong *song)
             case 0:
                 if (song->timer == 0)  // Timer has expired. Move to next phoneme
                 {
-                    if (song->soundIndex == 6 || phoneme->sound == 0xFF)
+                    if (song->soundIndex == MAX_BARD_SOUNDS_PER_WORD || phoneme->sound == PHONEME_ID_NONE)
                     {
                         song->state = 0xFE;
                         break;
@@ -538,8 +552,8 @@ static void BardSing(struct Task *task, struct BardSong *song)
                         song->pitch += 64;
                     else
                         song->pitch -= 64;
-                    m4aMPlayVolumeControl(&gMPlayInfo_SE2, 0xFFFF, song->volume);
-                    m4aMPlayPitchControl(&gMPlayInfo_SE2, 0xFFFF, song->pitch);
+                    m4aMPlayVolumeControl(&gMPlayInfo_SE2, TRACKS_ALL, song->volume);
+                    m4aMPlayPitchControl(&gMPlayInfo_SE2, TRACKS_ALL, song->pitch);
                     song->voiceInflection++;
                 }
                 song->timer--;
@@ -549,10 +563,10 @@ static void BardSing(struct Task *task, struct BardSong *song)
                 song->state = 0;
                 if (phoneme->sound <= 50)
                 {
-                    song->volume = 0x100 + phoneme->volume * 16;
-                    m4aMPlayVolumeControl(&gMPlayInfo_SE2, 0xFFFF, song->volume);
-                    song->pitch = 0x200 + phoneme->pitch;
-                    m4aMPlayPitchControl(&gMPlayInfo_SE2, 0xFFFF, song->pitch);
+                    song->volume = BARD_SONG_BASE_VOLUME + phoneme->volume * 16;
+                    m4aMPlayVolumeControl(&gMPlayInfo_SE2, TRACKS_ALL, song->volume);
+                    song->pitch = BARD_SONG_BASE_PITCH + phoneme->pitch;
+                    m4aMPlayPitchControl(&gMPlayInfo_SE2, TRACKS_ALL, song->pitch);
                 }
                 break;
             case 0xFE:
@@ -562,7 +576,7 @@ static void BardSing(struct Task *task, struct BardSong *song)
             }
         }
         break;
-    case 5:
+    case BARD_STATE_PAUSE:
         break;
     }
 }
@@ -574,22 +588,22 @@ static void Task_BardSong(u8 taskId)
     BardSing(task, &gBardSong);
     switch (task->tState)
     {
-    case 0:  // Initialize song
+    case BARD_STATE_INIT:  // Initialize song
         PrepareSongText();
         Text_InitWindowWithTemplate(gMenuWindowPtr, &gMenuTextWindowTemplate);
         Contest_StartTextPrinter(gMenuWindowPtr, gStringVar4, 2, 4, 15);
-        task->data[1] = 0;
-        task->data[2] = 0;
+        task->tWordState = 0;
+        task->tDelay = 0;
         task->tCharIndex = 0;
         task->tLyricsIndex = 0;
         FadeOutBGMTemporarily(4);
-        task->tState = 1;
+        task->tState = BARD_STATE_WAIT_BGM;
         break;
-    case 1:  // Wait for BGM to end
+    case BARD_STATE_WAIT_BGM:  // Wait for BGM to end
         if (IsBGMPausedOrStopped())
-            task->tState = 2;
+            task->tState = BARD_STATE_GET_WORD;
         break;
-    case 2:  // Initialize word
+    case BARD_STATE_GET_WORD:  // Initialize word
         {
             struct MauvilleManBard *bard = &gSaveBlock1.oldMan.bard;
             u8 *str = gStringVar4 + task->tCharIndex;
@@ -611,25 +625,25 @@ static void Task_BardSong(u8 taskId)
             if (gBardSong.length <= 0)
                 gBardSong.length = 1;
             task->tLyricsIndex++;
-            if (task->data[2] == 0)
+            if (task->tDelay == 0)
             {
-                task->tState = 3;
-                task->data[1] = 0;
+                task->tState = BARD_STATE_HANDLE_WORD;
+                task->tWordState = 0;
             }
             else
             {
-                task->tState = 5;
-                task->data[1] = 0;
+                task->tState = BARD_STATE_PAUSE;
+                task->tWordState = 0;
             }
         }
         break;
-    case 5:
-        if (task->data[2] == 0)
-            task->tState = 3;
+    case BARD_STATE_PAUSE:
+        if (task->tDelay == 0)
+            task->tState = BARD_STATE_HANDLE_WORD;
         else
-            task->data[2]--;
+            task->tDelay--;
         break;
-    case 3:
+    case BARD_STATE_HANDLE_WORD:
         if (gStringVar4[task->tCharIndex] == EOS)
         {
             FadeInNewBGM(MUS_POKE_CENTER, 6);
@@ -641,52 +655,52 @@ static void Task_BardSong(u8 taskId)
         {
             Text_PrintWindowSimple(gMenuWindowPtr);
             task->tCharIndex++;
-            task->tState = 2;
-            task->data[2] = 0;
+            task->tState = BARD_STATE_GET_WORD;
+            task->tDelay = 0;
         }
         else if (gStringVar4[task->tCharIndex] == CHAR_NEWLINE)
         {
             task->tCharIndex++;
-            task->tState = 2;
-            task->data[2] = 0;
+            task->tState = BARD_STATE_GET_WORD;
+            task->tDelay = 0;
         }
         else if (gStringVar4[task->tCharIndex] == EXT_CTRL_CODE_BEGIN)
         {
             task->tCharIndex += 2;  // skip over control codes
-            task->tState = 2;
-            task->data[2] = 8;
+            task->tState = BARD_STATE_GET_WORD;
+            task->tDelay = 8;
         }
         else if (gStringVar4[task->tCharIndex] == CHAR_BARD_WORD_DELIMIT)
         {
             gStringVar4[task->tCharIndex] = CHAR_SPACE;  // restore it back to a space
             Text_PrintWindowSimple(gMenuWindowPtr);
             task->tCharIndex++;
-            task->data[2] = 0;
+            task->tDelay = 0;
         }
         else
         {
-            switch (task->data[1])
+            switch (task->tWordState)
             {
             case 0:
                 Text_PrintWindowSimple(gMenuWindowPtr);
-                task->data[1]++;
+                task->tWordState++;
                 break;
             case 1:
-                task->data[1]++;
+                task->tWordState++;
                 break;
             case 2:
                 task->tCharIndex++;
-                task->data[1] = 0;
-                task->data[2] = gBardSong.length;
-                task->tState = 4;
+                task->tWordState = 0;
+                task->tDelay = gBardSong.length;
+                task->tState = BARD_STATE_WAIT_WORD;
                 break;
             }
         }
         break;
-    case 4:
-        task->data[2]--;
-        if (task->data[2] == 0)
-            task->tState = 3;
+    case BARD_STATE_WAIT_WORD:
+        task->tDelay--;
+        if (task->tDelay == 0)
+            task->tState = BARD_STATE_HANDLE_WORD;
         break;
     }
 }
@@ -708,41 +722,41 @@ struct Story
 static const struct Story sStorytellerStories[] =
 {
     {0x32, 1, MauvilleCity_PokemonCenter_1F_Text_SavedGameTitle,  MauvilleCity_PokemonCenter_1F_Text_SavedGameAction,  MauvilleCity_PokemonCenter_1F_Text_SavedGameStory},
-    {0x02, 1, MauvilleCity_PokemonCenter_1F_Text_TrendsStartedTitle,  MauvilleCity_PokemonCenter_1F_Text_TrendsStartedAction,  MauvilleCity_PokemonCenter_1F_Text_TrendsStartedStory},
-    {0x03, 1, MauvilleCity_PokemonCenter_1F_Text_BerriesPlantedTitle,  MauvilleCity_PokemonCenter_1F_Text_BerriesPlantedAction,  MauvilleCity_PokemonCenter_1F_Text_BerriesPlantedStory},
-    {0x04, 1, MauvilleCity_PokemonCenter_1F_Text_BikeTradesTitle,  MauvilleCity_PokemonCenter_1F_Text_BikeTradesAction,  MauvilleCity_PokemonCenter_1F_Text_BikeTradesStory},
-    {0x06, 1, MauvilleCity_PokemonCenter_1F_Text_InterviewsTitle,  MauvilleCity_PokemonCenter_1F_Text_InterviewsAction,  MauvilleCity_PokemonCenter_1F_Text_InterviewsStory},
-    {0x09, 1, MauvilleCity_PokemonCenter_1F_Text_TrainerBattlesTitle,  MauvilleCity_PokemonCenter_1F_Text_TrainerBattlesAction,  MauvilleCity_PokemonCenter_1F_Text_TrainerBattlesStory},
-    {0x0B, 1, MauvilleCity_PokemonCenter_1F_Text_PokemonCaughtTitle,  MauvilleCity_PokemonCenter_1F_Text_PokemonCaughtAction,  MauvilleCity_PokemonCenter_1F_Text_PokemonCaughtStory},
-    {0x0C, 1, MauvilleCity_PokemonCenter_1F_Text_FishingPokemonCaughtTitle,  MauvilleCity_PokemonCenter_1F_Text_FishingPokemonCaughtAction,  MauvilleCity_PokemonCenter_1F_Text_FishingPokemonCaughtStory},
-    {0x0D, 1, MauvilleCity_PokemonCenter_1F_Text_EggsHatchedTitle,  MauvilleCity_PokemonCenter_1F_Text_EggsHatchedAction,  MauvilleCity_PokemonCenter_1F_Text_EggsHatchedStory},
-    {0x0E, 1, MauvilleCity_PokemonCenter_1F_Text_PokemonEvolvedTitle, MauvilleCity_PokemonCenter_1F_Text_PokemonEvolvedAction, MauvilleCity_PokemonCenter_1F_Text_PokemonEvolvedStory},
-    {0x0F, 1, MauvilleCity_PokemonCenter_1F_Text_UsedPokemonCenterTitle, MauvilleCity_PokemonCenter_1F_Text_UsedPokemonCenterAction, MauvilleCity_PokemonCenter_1F_Text_UsedPokemonCenterStory},
-    {0x10, 1, MauvilleCity_PokemonCenter_1F_Text_RestedAtHomeTitle, MauvilleCity_PokemonCenter_1F_Text_RestedAtHomeAction, MauvilleCity_PokemonCenter_1F_Text_RestedAtHomeStory},
-    {0x11, 1, MauvilleCity_PokemonCenter_1F_Text_SafariGamesTitle, MauvilleCity_PokemonCenter_1F_Text_SafariGamesAction, MauvilleCity_PokemonCenter_1F_Text_SafariGamesStory},
-    {0x12, 1, MauvilleCity_PokemonCenter_1F_Text_UsedCutTitle, MauvilleCity_PokemonCenter_1F_Text_UsedCutAction, MauvilleCity_PokemonCenter_1F_Text_UsedCutStory},
-    {0x13, 1, MauvilleCity_PokemonCenter_1F_Text_UsedRockSmashTitle, MauvilleCity_PokemonCenter_1F_Text_UsedRockSmashAction, MauvilleCity_PokemonCenter_1F_Text_UsedRockSmashStory},
-    {0x14, 1, MauvilleCity_PokemonCenter_1F_Text_MovedBasesTitle, MauvilleCity_PokemonCenter_1F_Text_MovedBasesAction, MauvilleCity_PokemonCenter_1F_Text_MovedBasesStory},
-    {0x1A, 1, MauvilleCity_PokemonCenter_1F_Text_UsedSplashTitle, MauvilleCity_PokemonCenter_1F_Text_UsedSplashAction, MauvilleCity_PokemonCenter_1F_Text_UsedSplashStory},
-    {0x1B, 1, MauvilleCity_PokemonCenter_1F_Text_UsedStruggleTitle, MauvilleCity_PokemonCenter_1F_Text_UsedStruggleAction, MauvilleCity_PokemonCenter_1F_Text_UsedStruggleStory},
-    {0x1C, 1, MauvilleCity_PokemonCenter_1F_Text_SlotJackpotsTitle, MauvilleCity_PokemonCenter_1F_Text_SlotJackpotsAction, MauvilleCity_PokemonCenter_1F_Text_SlotJackpotsStory},
-    {0x1D, 2, MauvilleCity_PokemonCenter_1F_Text_RouletteWinsTitle, MauvilleCity_PokemonCenter_1F_Text_RouletteWinsAction, MauvilleCity_PokemonCenter_1F_Text_RouletteWinsStory},
-    {0x1E, 1, MauvilleCity_PokemonCenter_1F_Text_BattleTowerChallengesTitle, MauvilleCity_PokemonCenter_1F_Text_BattleTowerChallengesAction, MauvilleCity_PokemonCenter_1F_Text_BattleTowerChallengesStory},
-    {0x21, 1, MauvilleCity_PokemonCenter_1F_Text_MadePokeblocksTitle, MauvilleCity_PokemonCenter_1F_Text_MadePokeblocksAction, MauvilleCity_PokemonCenter_1F_Text_MadePokeblocksStory},
-    {0x24, 1, MauvilleCity_PokemonCenter_1F_Text_EnteredContestsTitle, MauvilleCity_PokemonCenter_1F_Text_EnteredContestsAction, MauvilleCity_PokemonCenter_1F_Text_EnteredContestsStory},
-    {0x25, 1, MauvilleCity_PokemonCenter_1F_Text_WonContestsTitle, MauvilleCity_PokemonCenter_1F_Text_WonContestsAction, MauvilleCity_PokemonCenter_1F_Text_WonContestsStory},
-    {0x26, 1, MauvilleCity_PokemonCenter_1F_Text_TimesShoppedTitle, MauvilleCity_PokemonCenter_1F_Text_TimesShoppedAction, MauvilleCity_PokemonCenter_1F_Text_TimesShoppedStory},
-    {0x27, 1, MauvilleCity_PokemonCenter_1F_Text_UsedItemFinderTitle, MauvilleCity_PokemonCenter_1F_Text_UsedItemFinderAction, MauvilleCity_PokemonCenter_1F_Text_UsedItemFinderStory},
-    {0x28, 1, MauvilleCity_PokemonCenter_1F_Text_TimesRainedTitle, MauvilleCity_PokemonCenter_1F_Text_TimesRainedAction, MauvilleCity_PokemonCenter_1F_Text_TimesRainedStory},
-    {0x29, 1, MauvilleCity_PokemonCenter_1F_Text_CheckedPokedexTitle, MauvilleCity_PokemonCenter_1F_Text_CheckedPokedexAction, MauvilleCity_PokemonCenter_1F_Text_CheckedPokedexStory},
-    {0x2A, 1, MauvilleCity_PokemonCenter_1F_Text_ReceivedRibbonsTitle, MauvilleCity_PokemonCenter_1F_Text_ReceivedRibbonsAction, MauvilleCity_PokemonCenter_1F_Text_ReceivedRibbonsStory},
-    {0x2B, 1, MauvilleCity_PokemonCenter_1F_Text_LedgesJumpedTitle, MauvilleCity_PokemonCenter_1F_Text_LedgesJumpedAction, MauvilleCity_PokemonCenter_1F_Text_LedgesJumpedStory},
-    {0x2C, 1, MauvilleCity_PokemonCenter_1F_Text_TVWatchedTitle, MauvilleCity_PokemonCenter_1F_Text_TVWatchedAction, MauvilleCity_PokemonCenter_1F_Text_TVWatchedStory},
-    {0x2D, 1, MauvilleCity_PokemonCenter_1F_Text_CheckedClockTitle, MauvilleCity_PokemonCenter_1F_Text_CheckedClockAction, MauvilleCity_PokemonCenter_1F_Text_CheckedClockStory},
-    {0x2E, 1, MauvilleCity_PokemonCenter_1F_Text_WonLotteryTitle, MauvilleCity_PokemonCenter_1F_Text_WonLotteryAction, MauvilleCity_PokemonCenter_1F_Text_WonLotteryStory},
-    {0x2F, 1, MauvilleCity_PokemonCenter_1F_Text_UsedDaycareTitle, MauvilleCity_PokemonCenter_1F_Text_UsedDaycareAction, MauvilleCity_PokemonCenter_1F_Text_UsedDaycareStory},
-    {0x30, 1, MauvilleCity_PokemonCenter_1F_Text_RodeCableCarTitle, MauvilleCity_PokemonCenter_1F_Text_RodeCableCarAction, MauvilleCity_PokemonCenter_1F_Text_RodeCableCarStory},
-    {0x31, 1, MauvilleCity_PokemonCenter_1F_Text_HotSpringsTitle, MauvilleCity_PokemonCenter_1F_Text_HotSpringsAction, MauvilleCity_PokemonCenter_1F_Text_HotSpringsStory},
+    {GAME_STAT_STARTED_TRENDS, 1, MauvilleCity_PokemonCenter_1F_Text_TrendsStartedTitle,  MauvilleCity_PokemonCenter_1F_Text_TrendsStartedAction,  MauvilleCity_PokemonCenter_1F_Text_TrendsStartedStory},
+    {GAME_STAT_PLANTED_BERRIES, 1, MauvilleCity_PokemonCenter_1F_Text_BerriesPlantedTitle,  MauvilleCity_PokemonCenter_1F_Text_BerriesPlantedAction,  MauvilleCity_PokemonCenter_1F_Text_BerriesPlantedStory},
+    {GAME_STAT_TRADED_BIKES, 1, MauvilleCity_PokemonCenter_1F_Text_BikeTradesTitle,  MauvilleCity_PokemonCenter_1F_Text_BikeTradesAction,  MauvilleCity_PokemonCenter_1F_Text_BikeTradesStory},
+    {GAME_STAT_GOT_INTERVIEWED, 1, MauvilleCity_PokemonCenter_1F_Text_InterviewsTitle,  MauvilleCity_PokemonCenter_1F_Text_InterviewsAction,  MauvilleCity_PokemonCenter_1F_Text_InterviewsStory},
+    {GAME_STAT_TRAINER_BATTLES, 1, MauvilleCity_PokemonCenter_1F_Text_TrainerBattlesTitle,  MauvilleCity_PokemonCenter_1F_Text_TrainerBattlesAction,  MauvilleCity_PokemonCenter_1F_Text_TrainerBattlesStory},
+    {GAME_STAT_POKEMON_CAPTURES, 1, MauvilleCity_PokemonCenter_1F_Text_PokemonCaughtTitle,  MauvilleCity_PokemonCenter_1F_Text_PokemonCaughtAction,  MauvilleCity_PokemonCenter_1F_Text_PokemonCaughtStory},
+    {GAME_STAT_FISHING_ENCOUNTERS, 1, MauvilleCity_PokemonCenter_1F_Text_FishingPokemonCaughtTitle,  MauvilleCity_PokemonCenter_1F_Text_FishingPokemonCaughtAction,  MauvilleCity_PokemonCenter_1F_Text_FishingPokemonCaughtStory},
+    {GAME_STAT_HATCHED_EGGS, 1, MauvilleCity_PokemonCenter_1F_Text_EggsHatchedTitle,  MauvilleCity_PokemonCenter_1F_Text_EggsHatchedAction,  MauvilleCity_PokemonCenter_1F_Text_EggsHatchedStory},
+    {GAME_STAT_EVOLVED_POKEMON, 1, MauvilleCity_PokemonCenter_1F_Text_PokemonEvolvedTitle, MauvilleCity_PokemonCenter_1F_Text_PokemonEvolvedAction, MauvilleCity_PokemonCenter_1F_Text_PokemonEvolvedStory},
+    {GAME_STAT_USED_POKECENTER, 1, MauvilleCity_PokemonCenter_1F_Text_UsedPokemonCenterTitle, MauvilleCity_PokemonCenter_1F_Text_UsedPokemonCenterAction, MauvilleCity_PokemonCenter_1F_Text_UsedPokemonCenterStory},
+    {GAME_STAT_RESTED_AT_HOME, 1, MauvilleCity_PokemonCenter_1F_Text_RestedAtHomeTitle, MauvilleCity_PokemonCenter_1F_Text_RestedAtHomeAction, MauvilleCity_PokemonCenter_1F_Text_RestedAtHomeStory},
+    {GAME_STAT_ENTERED_SAFARI_ZONE, 1, MauvilleCity_PokemonCenter_1F_Text_SafariGamesTitle, MauvilleCity_PokemonCenter_1F_Text_SafariGamesAction, MauvilleCity_PokemonCenter_1F_Text_SafariGamesStory},
+    {GAME_STAT_USED_CUT, 1, MauvilleCity_PokemonCenter_1F_Text_UsedCutTitle, MauvilleCity_PokemonCenter_1F_Text_UsedCutAction, MauvilleCity_PokemonCenter_1F_Text_UsedCutStory},
+    {GAME_STAT_USED_ROCK_SMASH, 1, MauvilleCity_PokemonCenter_1F_Text_UsedRockSmashTitle, MauvilleCity_PokemonCenter_1F_Text_UsedRockSmashAction, MauvilleCity_PokemonCenter_1F_Text_UsedRockSmashStory},
+    {GAME_STAT_MOVED_SECRET_BASE, 1, MauvilleCity_PokemonCenter_1F_Text_MovedBasesTitle, MauvilleCity_PokemonCenter_1F_Text_MovedBasesAction, MauvilleCity_PokemonCenter_1F_Text_MovedBasesStory},
+    {GAME_STAT_USED_SPLASH, 1, MauvilleCity_PokemonCenter_1F_Text_UsedSplashTitle, MauvilleCity_PokemonCenter_1F_Text_UsedSplashAction, MauvilleCity_PokemonCenter_1F_Text_UsedSplashStory},
+    {GAME_STAT_USED_STRUGGLE, 1, MauvilleCity_PokemonCenter_1F_Text_UsedStruggleTitle, MauvilleCity_PokemonCenter_1F_Text_UsedStruggleAction, MauvilleCity_PokemonCenter_1F_Text_UsedStruggleStory},
+    {GAME_STAT_SLOT_JACKPOTS, 1, MauvilleCity_PokemonCenter_1F_Text_SlotJackpotsTitle, MauvilleCity_PokemonCenter_1F_Text_SlotJackpotsAction, MauvilleCity_PokemonCenter_1F_Text_SlotJackpotsStory},
+    {GAME_STAT_CONSECUTIVE_ROULETTE_WINS, 2, MauvilleCity_PokemonCenter_1F_Text_RouletteWinsTitle, MauvilleCity_PokemonCenter_1F_Text_RouletteWinsAction, MauvilleCity_PokemonCenter_1F_Text_RouletteWinsStory},
+    {GAME_STAT_ENTERED_BATTLE_TOWER, 1, MauvilleCity_PokemonCenter_1F_Text_BattleTowerChallengesTitle, MauvilleCity_PokemonCenter_1F_Text_BattleTowerChallengesAction, MauvilleCity_PokemonCenter_1F_Text_BattleTowerChallengesStory},
+    {GAME_STAT_POKEBLOCKS, 1, MauvilleCity_PokemonCenter_1F_Text_MadePokeblocksTitle, MauvilleCity_PokemonCenter_1F_Text_MadePokeblocksAction, MauvilleCity_PokemonCenter_1F_Text_MadePokeblocksStory},
+    {GAME_STAT_ENTERED_CONTEST, 1, MauvilleCity_PokemonCenter_1F_Text_EnteredContestsTitle, MauvilleCity_PokemonCenter_1F_Text_EnteredContestsAction, MauvilleCity_PokemonCenter_1F_Text_EnteredContestsStory},
+    {GAME_STAT_WON_CONTEST, 1, MauvilleCity_PokemonCenter_1F_Text_WonContestsTitle, MauvilleCity_PokemonCenter_1F_Text_WonContestsAction, MauvilleCity_PokemonCenter_1F_Text_WonContestsStory},
+    {GAME_STAT_SHOPPED, 1, MauvilleCity_PokemonCenter_1F_Text_TimesShoppedTitle, MauvilleCity_PokemonCenter_1F_Text_TimesShoppedAction, MauvilleCity_PokemonCenter_1F_Text_TimesShoppedStory},
+    {GAME_STAT_USED_ITEMFINDER, 1, MauvilleCity_PokemonCenter_1F_Text_UsedItemFinderTitle, MauvilleCity_PokemonCenter_1F_Text_UsedItemFinderAction, MauvilleCity_PokemonCenter_1F_Text_UsedItemFinderStory},
+    {GAME_STAT_GOT_RAINED_ON, 1, MauvilleCity_PokemonCenter_1F_Text_TimesRainedTitle, MauvilleCity_PokemonCenter_1F_Text_TimesRainedAction, MauvilleCity_PokemonCenter_1F_Text_TimesRainedStory},
+    {GAME_STAT_CHECKED_POKEDEX, 1, MauvilleCity_PokemonCenter_1F_Text_CheckedPokedexTitle, MauvilleCity_PokemonCenter_1F_Text_CheckedPokedexAction, MauvilleCity_PokemonCenter_1F_Text_CheckedPokedexStory},
+    {GAME_STAT_RECEIVED_RIBBONS, 1, MauvilleCity_PokemonCenter_1F_Text_ReceivedRibbonsTitle, MauvilleCity_PokemonCenter_1F_Text_ReceivedRibbonsAction, MauvilleCity_PokemonCenter_1F_Text_ReceivedRibbonsStory},
+    {GAME_STAT_JUMPED_DOWN_LEDGES, 1, MauvilleCity_PokemonCenter_1F_Text_LedgesJumpedTitle, MauvilleCity_PokemonCenter_1F_Text_LedgesJumpedAction, MauvilleCity_PokemonCenter_1F_Text_LedgesJumpedStory},
+    {GAME_STAT_WATCHED_TV, 1, MauvilleCity_PokemonCenter_1F_Text_TVWatchedTitle, MauvilleCity_PokemonCenter_1F_Text_TVWatchedAction, MauvilleCity_PokemonCenter_1F_Text_TVWatchedStory},
+    {GAME_STAT_CHECKED_CLOCK, 1, MauvilleCity_PokemonCenter_1F_Text_CheckedClockTitle, MauvilleCity_PokemonCenter_1F_Text_CheckedClockAction, MauvilleCity_PokemonCenter_1F_Text_CheckedClockStory},
+    {GAME_STAT_WON_POKEMON_LOTTERY, 1, MauvilleCity_PokemonCenter_1F_Text_WonLotteryTitle, MauvilleCity_PokemonCenter_1F_Text_WonLotteryAction, MauvilleCity_PokemonCenter_1F_Text_WonLotteryStory},
+    {GAME_STAT_USED_DAYCARE, 1, MauvilleCity_PokemonCenter_1F_Text_UsedDaycareTitle, MauvilleCity_PokemonCenter_1F_Text_UsedDaycareAction, MauvilleCity_PokemonCenter_1F_Text_UsedDaycareStory},
+    {GAME_STAT_RODE_CABLE_CAR, 1, MauvilleCity_PokemonCenter_1F_Text_RodeCableCarTitle, MauvilleCity_PokemonCenter_1F_Text_RodeCableCarAction, MauvilleCity_PokemonCenter_1F_Text_RodeCableCarStory},
+    {GAME_STAT_ENTERED_HOT_SPRINGS, 1, MauvilleCity_PokemonCenter_1F_Text_HotSpringsTitle, MauvilleCity_PokemonCenter_1F_Text_HotSpringsAction, MauvilleCity_PokemonCenter_1F_Text_HotSpringsStory},
 };
 
 static void StorytellerSetup(void)
@@ -752,7 +766,7 @@ static void StorytellerSetup(void)
 
     storyteller->id = MAUVILLE_MAN_STORYTELLER;
     storyteller->alreadyRecorded = FALSE;
-    for (i = 0; i < 4; i++)
+    for (i = 0; i < NUM_STORYTELLER_TALES; i++)
     {
         storyteller->gameStatIDs[i] = 0;
         storyteller->trainerNames[0][i] = EOS;  // Maybe they meant storyteller->trainerNames[i][0] instead?
@@ -770,7 +784,7 @@ static void Storyteller_ResetFlag(void)
 static u32 StorytellerGetGameStat(u8 stat)
 {
     if (stat == NUM_GAME_STATS)
-        stat = 0;
+        stat = GAME_STAT_SAVED_GAME;
     return GetGameStat(stat);
 }
 
@@ -778,12 +792,12 @@ static const struct Story *GetStoryByStat(u32 stat)
 {
     s32 i;
 
-    for (i = 0; i < 36; i++)
+    for (i = 0; i < (s32)ARRAY_COUNT(sStorytellerStories); i++)
     {
         if (sStorytellerStories[i].stat == stat)
             return &sStorytellerStories[i];
     }
-    return &sStorytellerStories[35];
+    return &sStorytellerStories[ARRAY_COUNT(sStorytellerStories) - 1];
 }
 
 static const u8 *GetStoryTitleByStat(u32 stat)
@@ -805,7 +819,7 @@ static u8 GetFreeStorySlot(void)
 {
     u8 i;
 
-    for (i = 0; i < 4; i++)
+    for (i = 0; i < NUM_STORYTELLER_TALES; i++)
     {
         struct MauvilleManStoryteller *storyteller = &gSaveBlock1.oldMan.storyteller;
 
@@ -846,8 +860,8 @@ static void GetStoryByStattellerPlayerName(u32 player, void *dst)
 {
     u8 *name = gSaveBlock1.oldMan.storyteller.trainerNames[player];
 
-    memset(dst, EOS, 8);
-    memcpy(dst, name, 7);
+    memset(dst, EOS, PLAYER_NAME_LENGTH + 1);
+    memcpy(dst, name, PLAYER_NAME_LENGTH);
 }
 
 static void StorytellerSetPlayerName(u32 player, const u8 *src)
@@ -855,7 +869,7 @@ static void StorytellerSetPlayerName(u32 player, const u8 *src)
     u8 *name = gSaveBlock1.oldMan.storyteller.trainerNames[player];
     u8 len = StringLength(src);
 
-    memset(name, EOS, 7);
+    memset(name, EOS, PLAYER_NAME_LENGTH);
     StringCopyN(name, src, len);
 }
 
@@ -866,7 +880,7 @@ static void StorytellerRecordNewStat(u32 player, u32 stat)
     storyteller->gameStatIDs[player] = stat;
     StorytellerSetPlayerName(player, gSaveBlock2.playerName);
     StorytellerSetRecordedTrainerStat(player, StorytellerGetGameStat(stat));
-    ConvertIntToDecimalStringN(gStringVar1, StorytellerGetGameStat(stat), 0, 10);
+    ConvertIntToDecimalStringN(gStringVar1, StorytellerGetGameStat(stat), STR_CONV_MODE_LEFT_ALIGN, 10);
     StringCopy(gStringVar2, GetStoryActionByStat(stat));
 }
 
@@ -889,7 +903,7 @@ static void ScrambleStatList(u8 *arr, s32 count)
 // What purpose does this struct even serve? Only the length field is used.
 static const struct {u32 length; struct MauvilleManStoryteller *unused1; u32 unused2;} sStorytellerStuff =
 {
-    36,
+    ARRAY_COUNT(sStorytellerStories),
     &gSaveBlock1.oldMan.storyteller,  // unused
     12,                                    // unused
 };
@@ -900,19 +914,19 @@ static bool8 StorytellerInitializeRandomStat(void)
     s32 i;
     s32 j;
 
-    ScrambleStatList(storyIds, 36);
-    for (i = 0; i < 36; i++)
+    ScrambleStatList(storyIds, ARRAY_COUNT(sStorytellerStories));
+    for (i = 0; i < (s32)ARRAY_COUNT(sStorytellerStories); i++)
     {
         u8 stat = sStorytellerStories[storyIds[i]].stat;
         u8 minVal = sStorytellerStories[storyIds[i]].minVal;
         struct MauvilleManStoryteller *storyteller = &gSaveBlock1.oldMan.storyteller;
 
-        for (j = 0; j < 4; j++)
+        for (j = 0; j < NUM_STORYTELLER_TALES; j++)
         {
             if (gSaveBlock1.oldMan.storyteller.gameStatIDs[j] == stat)
                 break;
         }
-        if (j == 4 && StorytellerGetGameStat(stat) >= minVal)
+        if (j == NUM_STORYTELLER_TALES && StorytellerGetGameStat(stat) >= minVal)
         {
             storyteller->alreadyRecorded = TRUE;
             StorytellerRecordNewStat(GetFreeStorySlot(), stat);
@@ -927,7 +941,7 @@ static void StorytellerDisplayStory(u32 player)
     struct MauvilleManStoryteller *storyteller = &gSaveBlock1.oldMan.storyteller;
     u8 stat = storyteller->gameStatIDs[player];
 
-    ConvertIntToDecimalStringN(gStringVar1, StorytellerGetRecordedTrainerStat(player), 0, 10);
+    ConvertIntToDecimalStringN(gStringVar1, StorytellerGetRecordedTrainerStat(player), STR_CONV_MODE_LEFT_ALIGN, 10);
     StringCopy(gStringVar2, GetStoryActionByStat(stat));
     GetStoryByStattellerPlayerName(player, gStringVar3);
     ShowFieldMessage(GetStoryTextByStat(stat));
@@ -938,7 +952,7 @@ static void PrintStoryList(void)
     s32 i;
 
     Menu_DrawStdWindowFrame(0, 0, 25, 4 + GetFreeStorySlot() * 2);
-    for (i = 0; i < 4; i++)
+    for (i = 0; i < NUM_STORYTELLER_TALES; i++)
     {
         struct MauvilleManStoryteller *storyteller = &gSaveBlock1.oldMan.storyteller;
         u8 gameStatID = storyteller->gameStatIDs[i];
@@ -966,9 +980,9 @@ static void Task_StoryListMenu(u8 taskId)
         break;
     case 1:
         selection = Menu_ProcessInput();
-        if (selection == -2)
+        if (selection == MENU_NOTHING_CHOSEN)
             break;
-        if (selection == -1 || selection == GetFreeStorySlot())
+        if (selection == MENU_B_PRESSED || selection == GetFreeStorySlot())
         {
             gSpecialVar_Result = 0;
         }

@@ -1,6 +1,9 @@
 #ifndef GUARD_BARD_MUSIC_H
 #define GUARD_BARD_MUSIC_H
 
+#define MAX_BARD_SOUNDS_PER_WORD 6
+#define NUM_BARD_PITCH_TABLES_PER_SIZE 5
+
 // Exported type declarations
 
 
@@ -31,8 +34,8 @@ struct BardSong
     /*0x06*/ u16 volume;
     /*0x08*/ s16 pitch;
     /*0x0A*/ s16 voiceInflection;
-    /*0x0C*/ u16 lyrics[6];
-    /*0x18*/ struct BardSound sounds[6];
+    /*0x0C*/ u16 lyrics[NUM_BARD_SONG_WORDS];
+    /*0x18*/ struct BardSound sounds[MAX_BARD_SOUNDS_PER_WORD];
 };
 
 // Exported RAM declarations
