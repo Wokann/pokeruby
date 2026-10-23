@@ -33,7 +33,7 @@ static const struct SpriteTemplate sUnusedSpinningFistSpriteTemplate =
 
 static void AnimUnusedSpinningFist(struct Sprite *sprite)
 {
-    if (GetBattlerSide(gBattleAnimAttacker) != 0)
+    if (GetBattlerSide(gBattleAnimAttacker) != B_SIDE_PLAYER)
     {
         sprite->x -= gBattleAnimArgs[0];
     }
