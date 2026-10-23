@@ -93,17 +93,17 @@ static void Task_DoFieldMove_WaitForMon(u8 taskId)
     if (!FieldEffectActiveListContains(FLDEFF_FIELD_MOVE_SHOW_MON))
     {
         gFieldEffectArguments[1] = GetPlayerFacingDirection();
-        if (gFieldEffectArguments[1] == 1)
-            gFieldEffectArguments[2] = 0;
-        if (gFieldEffectArguments[1] == 2)
-            gFieldEffectArguments[2] = 1;
-        if (gFieldEffectArguments[1] == 3)
-            gFieldEffectArguments[2] = 2;
-        if (gFieldEffectArguments[1] == 4)
-            gFieldEffectArguments[2] = 3;
+        if (gFieldEffectArguments[1] == DIR_SOUTH)
+            gFieldEffectArguments[2] = ANIM_STD_FACE_SOUTH;
+        if (gFieldEffectArguments[1] == DIR_NORTH)
+            gFieldEffectArguments[2] = ANIM_STD_FACE_NORTH;
+        if (gFieldEffectArguments[1] == DIR_WEST)
+            gFieldEffectArguments[2] = ANIM_STD_FACE_WEST;
+        if (gFieldEffectArguments[1] == DIR_EAST)
+            gFieldEffectArguments[2] = ANIM_STD_FACE_EAST;
         ObjectEventSetGraphicsId(&gObjectEvents[gPlayerAvatar.objectEventId], GetPlayerAvatarGraphicsIdByCurrentState());
         StartSpriteAnim(&gSprites[gPlayerAvatar.spriteId], gFieldEffectArguments[2]);
-        FieldEffectActiveListRemove(6);
+        FieldEffectActiveListRemove(FLDEFF_FIELD_MOVE_SHOW_MON);
         gTasks[taskId].func = Task_DoFieldMove_RunFunc;
     }
 }
@@ -156,8 +156,8 @@ int FldEff_UseRockSmash(void)
 {
     u8 taskId = CreateFieldMoveTask();
 
-    gTasks[taskId].data[8] = (u32)FieldMove_RockSmash >> 16;
-    gTasks[taskId].data[9] = (u32)FieldMove_RockSmash;
+    gTasks[taskId].data[8] = HIHALF((u32)FieldMove_RockSmash);
+    gTasks[taskId].data[9] = LOHALF((u32)FieldMove_RockSmash);
     IncrementGameStat(GAME_STAT_USED_ROCK_SMASH);
     return 0;
 }
@@ -194,8 +194,8 @@ int FldEff_UseDig(void)
 {
     u8 taskId = CreateFieldMoveTask();
 
-    gTasks[taskId].data[8] = (u32)StartDigFieldEffect >> 16;
-    gTasks[taskId].data[9] = (u32)StartDigFieldEffect;
+    gTasks[taskId].data[8] = HIHALF((u32)StartDigFieldEffect);
+    gTasks[taskId].data[9] = LOHALF((u32)StartDigFieldEffect);
     if (!ShouldDoBrailleDigEffect())
         SetPlayerAvatarTransitionFlags(PLAYER_AVATAR_FLAG_ON_FOOT);
     return 0;
