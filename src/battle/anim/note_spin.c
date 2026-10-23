@@ -69,7 +69,7 @@ static void AnimPerishSongMusicNote2(struct Sprite *sprite)
 
     if (++sprite->data[0] == sprite->data[1])
     {
-        SetGrayscaleOrOriginalPalette(sprite->oam.paletteNum + 16, 0);
+        SetGrayscaleOrOriginalPalette(sprite->oam.paletteNum + 16, FALSE);
     }
 
     if (sprite->data[0] == sprite->data[1] + 80)
