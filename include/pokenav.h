@@ -6,6 +6,12 @@
 #include "region_map.h"
 #include "mon_markings.h"
 
+enum {
+    POKENAV_GFX_MAIN_MENU,
+    POKENAV_GFX_CONDITION_MENU,
+    POKENAV_GFX_RIBBONS_MENU,
+};
+
 struct TrainersEyeStruct {
     /*0x0*/ u16 opponentId;
     /*0x2*/ u16 regionMapSectionId;
@@ -137,8 +143,8 @@ struct UnkPokenavStruct {
     /*0x87DC*/ s16 unk87DC;
     /*0x87DE*/ u8 unk87DE;
     /*0x87E0*/ bool8 (*unk87E0)(void);
-    /*0x87E4*/ struct Sprite *unk87E4[7];
-    /*0x8800*/ struct Sprite *conditionSparkleSprites[10];
+    /*0x87E4*/ struct Sprite *unk87E4[PARTY_SIZE + 1];
+    /*0x8800*/ struct Sprite *conditionSparkleSprites[MAX_CONDITION_SPARKLES];
     /*0x8828*/ u8 unk8828;
     /*0x8829*/ u8 nameText[3][64];
     /*0x88E9*/ u8 locationText[3][24];
@@ -157,12 +163,12 @@ struct UnkPokenavStruct {
     /*0x8fee*/ u16 toLoadListIndex;
 
     // ConditionGraph
-    /*0x8ff0*/ u8 conditions[4][5];
-    /*0x9004*/ struct UCoords16 savedPositions[4][5];
-    /*0x9054*/ struct UCoords16 newPositions[10][5];
-    /*0x911C*/ struct UCoords16 curPositions[5];
-    /*0x9130*/ u16 scanlineRight[66][2];
-    /*0x9238*/ u16 scanlineLeft[66][2];
+    /*0x8ff0*/ u8 conditions[CONDITION_GRAPH_LOAD_MAX][CONDITION_COUNT];
+    /*0x9004*/ struct UCoords16 savedPositions[CONDITION_GRAPH_LOAD_MAX][CONDITION_COUNT];
+    /*0x9054*/ struct UCoords16 newPositions[CONDITION_GRAPH_UPDATE_STEPS][CONDITION_COUNT];
+    /*0x911C*/ struct UCoords16 curPositions[CONDITION_COUNT];
+    /*0x9130*/ u16 scanlineRight[CONDITION_GRAPH_HEIGHT][2];
+    /*0x9238*/ u16 scanlineLeft[CONDITION_GRAPH_HEIGHT][2];
     /*0x9340*/ u16 bottom;
     /*0x9342*/ u16 updateCounter;
     /*0x9344*/ bool8 needsDraw;
