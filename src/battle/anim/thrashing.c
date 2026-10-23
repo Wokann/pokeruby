@@ -23,7 +23,7 @@ const union AffineAnimCmd gThrashMoveMonAffineAnimCmds[] =
 void AnimTask_ThrashMoveMonHorizontal(u8 taskId)
 {
     struct Task *task = &gTasks[taskId];
-    u8 spriteId = GetAnimBattlerSpriteId(0);
+    u8 spriteId = GetAnimBattlerSpriteId(ANIM_ATTACKER);
     task->data[0] = spriteId;
     task->data[1] = 0;
     PrepareAffineAnimInTaskData(task, spriteId, gThrashMoveMonAffineAnimCmds);
@@ -41,7 +41,7 @@ static void AnimTask_ThrashMoveMonHorizontal_Step(u8 taskId)
 void AnimTask_ThrashMoveMonVertical(u8 taskId)
 {
     struct Task *task = &gTasks[taskId];
-    task->data[0] = GetAnimBattlerSpriteId(0);
+    task->data[0] = GetAnimBattlerSpriteId(ANIM_ATTACKER);
     task->data[1] = 0;
     task->data[2] = 4;
     task->data[3] = 7;
@@ -51,7 +51,7 @@ void AnimTask_ThrashMoveMonVertical(u8 taskId)
     task->data[7] = 0;
     task->data[8] = 0;
     task->data[9] = 2;
-    if (GetBattlerSide(gBattleAnimAttacker) == 1)
+    if (GetBattlerSide(gBattleAnimAttacker) == B_SIDE_OPPONENT)
         task->data[2] *= -1;
 
     task->func = AnimTask_ThrashMoveMonVertical_Step;
