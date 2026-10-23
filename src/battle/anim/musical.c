@@ -98,10 +98,10 @@ const struct SpriteTemplate gWavyMusicNotesSpriteTemplate =
 
 const u16 gParticlesColorBlendTable[][6] =
 {
-    {10072, RGB(31, 31, 31), RGB(31, 26, 28), RGB(31, 22, 26), RGB(31, 17, 24), RGB(31, 13, 22)},
-    {10097, RGB(31, 31, 31), RGB(25, 31, 26), RGB(20, 31, 21), RGB(15, 31, 16), RGB(10, 31, 12)},
-    {10185, RGB(31, 31, 31), RGB(31, 31, 24), RGB(31, 31, 17), RGB(31, 31, 10), RGB(31, 31, 3)},
-    {10175, RGB(31, 31, 31), RGB(26, 28, 31), RGB(21, 26, 31), RGB(16, 24, 31), RGB(12, 22, 31)},
+    {ANIM_TAG_MUSIC_NOTES,     RGB_WHITE, RGB(31, 26, 28), RGB(31, 22, 26), RGB(31, 17, 24), RGB(31, 13, 22)},
+    {ANIM_TAG_BENT_SPOON,      RGB_WHITE, RGB(25, 31, 26), RGB(20, 31, 21), RGB(15, 31, 16), RGB(10, 31, 12)},
+    {ANIM_TAG_SPHERE_TO_CUBE,  RGB_WHITE, RGB(31, 31, 24), RGB(31, 31, 17), RGB(31, 31, 10), RGB(31, 31, 3)},
+    {ANIM_TAG_LARGE_FRESH_EGG, RGB_WHITE, RGB(26, 28, 31), RGB(21, 26, 31), RGB(16, 24, 31), RGB(12, 22, 31)},
 };
 
 const struct SpriteTemplate gFastFlyingMusicNotesSpriteTemplate =
@@ -162,20 +162,20 @@ void AnimTask_MusicNotesRainbowBlend(u8 taskId)
     index = IndexOfSpritePaletteTag(gParticlesColorBlendTable[0][0]);
     if (index != 0xFF)
     {
-        index = (index << 4) + 0x100;
-        for (i = 1; i < 6; i++)
+        index = OBJ_PLTT_ID(index);
+        for (i = 1; i < ARRAY_COUNT(gParticlesColorBlendTable[0]); i++)
         {
             gPlttBufferFaded[index + i] = gParticlesColorBlendTable[0][i];
         }
     }
 
-    for (j = 1; j < 4; j++)
+    for (j = 1; j < ARRAY_COUNT(gParticlesColorBlendTable); j++)
     {
         index = AllocSpritePalette(gParticlesColorBlendTable[j][0]);
         if (index != 0xFF)
         {
-            index = (index << 4) + 0x100;
-            for (i = 1; i < 6; i++)
+            index = OBJ_PLTT_ID(index);
+            for (i = 1; i < ARRAY_COUNT(gParticlesColorBlendTable[0]); i++)
             {
                 gPlttBufferFaded[index + i] = gParticlesColorBlendTable[j][i];
             }
@@ -188,13 +188,22 @@ void AnimTask_MusicNotesRainbowBlend(u8 taskId)
 void AnimTask_MusicNotesClearRainbowBlend(u8 taskId)
 {
     u16 i;
-    for (i = 1; i < 4; i++)
+    for (i = 1; i < ARRAY_COUNT(gParticlesColorBlendTable); i++)
     {
         FreeSpritePaletteByTag(gParticlesColorBlendTable[i][0]);
     }
 
     DestroyAnimVisualTask(taskId);
 }
+
+#define sMoveTimer      data[0]
+#define sBlendTableIdx  data[1]
+#define sBlendTimer     data[2]
+#define sBlendCycleTime data[3]
+#define sX              data[4]
+#define sY              data[5]
+#define sVelocX         data[6]
+#define sVelocY         data[7]
 
 static void AnimWavyMusicNotes(struct Sprite *sprite)
 {
@@ -206,9 +215,9 @@ static void AnimWavyMusicNotes(struct Sprite *sprite)
     if ((index = IndexOfSpritePaletteTag(gParticlesColorBlendTable[gBattleAnimArgs[1]][0])) != 0xFF)
         sprite->oam.paletteNum = index;
 
-    sprite->data[1] = gBattleAnimArgs[1];
-    sprite->data[2] = 0;
-    sprite->data[3] = gBattleAnimArgs[2];
+    sprite->sBlendTableIdx = gBattleAnimArgs[1];
+    sprite->sBlendTimer = 0;
+    sprite->sBlendCycleTime = gBattleAnimArgs[2];
     if (IsContest())
     {
         x = 0x30;
@@ -216,13 +225,13 @@ static void AnimWavyMusicNotes(struct Sprite *sprite)
     }
     else
     {
-        x = GetBattlerSpriteCoord(gBattleAnimTarget, 2);
-        y = GetBattlerSpriteCoord(gBattleAnimTarget, 3);
+        x = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_X_2);
+        y = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_Y_PIC_OFFSET);
     }
 
-    sprite->data[4] = sprite->x << 4;
-    sprite->data[5] = sprite->y << 4;
-    AnimWavyMusicNotes_CalcVelocity(x - sprite->x, y - sprite->y, &sprite->data[6], &sprite->data[7], 0x28);
+    sprite->sX = sprite->x << 4;
+    sprite->sY = sprite->y << 4;
+    AnimWavyMusicNotes_CalcVelocity(x - sprite->x, y - sprite->y, &sprite->sVelocX, &sprite->sVelocY, 0x28);
     sprite->callback = AnimWavyMusicNotes_Step;
 }
 
@@ -248,29 +257,29 @@ static void AnimWavyMusicNotes_Step(struct Sprite *sprite)
     s16 y;
     int x;
     u8 index;
-    sprite->data[0]++;
-    trigIdx = sprite->data[0] * 5 - ((sprite->data[0] * 5 / 256) << 8);
-    sprite->data[4] += sprite->data[6];
-    sprite->data[5] += sprite->data[7];
-    sprite->x = sprite->data[4] >> 4;
-    sprite->y = sprite->data[5] >> 4;
+    sprite->sMoveTimer++;
+    trigIdx = sprite->sMoveTimer * 5 - ((sprite->sMoveTimer * 5 / 256) << 8);
+    sprite->sX += sprite->sVelocX;
+    sprite->sY += sprite->sVelocY;
+    sprite->x = sprite->sX >> 4;
+    sprite->y = sprite->sY >> 4;
     sprite->y2 = Sin(trigIdx, 15);
     y = (u16)sprite->y;
     x = (u16)sprite->x;
 
-    if ((u32)((x + 16) << 16) > (0x110) << 16 || y < -16 || y > 0x80)
+    if ((u32)((x + 16) << 16) > (DISPLAY_WIDTH + 32) << 16 || y < -16 || y > DISPLAY_HEIGHT - 32)
     {
         DestroySpriteAndMatrix(sprite);
     }
     else
     {
-        if (sprite->data[3] && ++sprite->data[2] > sprite->data[3])
+        if (sprite->sBlendCycleTime && ++sprite->sBlendTimer > sprite->sBlendCycleTime)
         {
-            sprite->data[2] = 0;
-            if (++sprite->data[1] > 3)
-                sprite->data[1] = 0;
+            sprite->sBlendTimer = 0;
+            if (++sprite->sBlendTableIdx > (int)ARRAY_COUNT(gParticlesColorBlendTable) - 1)
+                sprite->sBlendTableIdx = 0;
 
-            index = IndexOfSpritePaletteTag(gParticlesColorBlendTable[sprite->data[1]][0]);
+            index = IndexOfSpritePaletteTag(gParticlesColorBlendTable[sprite->sBlendTableIdx][0]);
             if (index != 0xFF)
                 sprite->oam.paletteNum = index;
         }
@@ -283,14 +292,14 @@ static void AnimWavyMusicNotes_Step(struct Sprite *sprite)
 static void AnimFlyingMusicNotes(struct Sprite *sprite)
 {
     int a; 
-    if (GetBattlerSide(gBattleAnimAttacker) == 1)
+    if (GetBattlerSide(gBattleAnimAttacker) == B_SIDE_OPPONENT)
     {
         a = gBattleAnimArgs[1]; 
         *(u16*)&gBattleAnimArgs[1] = -a;
     }
 
-    sprite->x = GetBattlerSpriteCoord(gBattleAnimAttacker, 2) + gBattleAnimArgs[1];
-    sprite->y = GetBattlerSpriteCoord(gBattleAnimAttacker, 3) + gBattleAnimArgs[2];
+    sprite->x = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_X_2) + gBattleAnimArgs[1];
+    sprite->y = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_Y_PIC_OFFSET) + gBattleAnimArgs[2];
     StartSpriteAnim(sprite, gBattleAnimArgs[0]);
     sprite->data[2] = 0;
     sprite->data[3] = 0;
@@ -328,7 +337,7 @@ static void AnimBellyDrumHand(struct Sprite *sprite)
     s16 a;
     if (gBattleAnimArgs[0] == 1)
     {
-        sprite->oam.matrixNum = 8;
+        sprite->oam.matrixNum = ST_OAM_HFLIP;
         a = 16;
     }
     else
@@ -336,8 +345,8 @@ static void AnimBellyDrumHand(struct Sprite *sprite)
         a = -16;
     }
 
-    sprite->x = GetBattlerSpriteCoord(gBattleAnimAttacker, 2) + a;
-    sprite->y = GetBattlerSpriteCoord(gBattleAnimAttacker, 3) + 8;
+    sprite->x = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_X_2) + a;
+    sprite->y = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_Y_PIC_OFFSET) + 8;
     sprite->data[0] = 8;
     sprite->callback = WaitAnimForDuration;
     StoreSpriteCallbackInData6(sprite, DestroyAnimSprite);
@@ -357,7 +366,7 @@ static void AnimSlowFlyingMusicNotes(struct Sprite *sprite)
     if (index != 0xFF)
         sprite->oam.paletteNum = index;
 
-    xDiff = (gBattleAnimArgs[0] == 0) ? 0xFFE0 : 0x20;
+    xDiff = (gBattleAnimArgs[0] == 0) ? -32 : 32;
     sprite->data[0] = 40;
     sprite->data[1] = sprite->x;
     sprite->data[2] = xDiff + sprite->data[1];
@@ -370,7 +379,7 @@ static void AnimSlowFlyingMusicNotes(struct Sprite *sprite)
 
 static void AnimSlowFlyingMusicNotes_Step(struct Sprite *sprite)
 {
-    if (AnimTranslateLinear(sprite) == 0)
+    if (AnimTranslateLinear(sprite) == FALSE)
     {
         s16 xDiff;
         xDiff = Sin(sprite->data[5], 8);
