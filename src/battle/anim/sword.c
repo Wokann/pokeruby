@@ -35,7 +35,7 @@ const struct SpriteTemplate gSwordsDanceBladeSpriteTemplate =
 
 static void AnimSwordsDanceBlade(struct Sprite *sprite)
 {
-    InitSpritePosToAnimAttacker(sprite, 0);
+    InitSpritePosToAnimAttacker(sprite, FALSE);
     sprite->callback = RunStoredCallbackWhenAffineAnimEnds;
     StoreSpriteCallbackInData6(sprite, AnimSwordsDanceBlade_Step);
 }
