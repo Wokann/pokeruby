@@ -12,6 +12,7 @@
 #define RGB_RED        RGB(31, 0, 0)
 #define RGB_GREEN      RGB(0, 31, 0)
 #define RGB_BLUE       RGB(0, 0, 31)
+#define RGB_YELLOW     RGB(31, 31, 0)
 #define RGB_CYAN       RGB(0, 31, 31)
 
 #define RGB_ALPHA       (1 << 15)
