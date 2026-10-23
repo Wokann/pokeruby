@@ -17,6 +17,7 @@
 #include "item_menu.h"
 #include "constants/flags.h"
 #include "constants/items.h"
+#include "constants/item_effects.h"
 #include "mail.h"
 #include "main.h"
 #include "event_object_lock.h"
@@ -86,11 +87,15 @@ static const u8 *const sSSTidalBetaStrings[] =
     gSSTidalBetaString2,
 };
 
+// Set by UseRegisteredKeyItemOnField in item_menu.c.
+#define tUsingRegisteredKeyItem data[2]
+#define tEnigmaBerryType       data[15]
+
 static const MainCallback sItemUseCallbacks[] =
 {
-    CB2_ShowPartyMenuForItemUse,
-    CB2_ReturnToField,
-    CB2_InitPokeblockMenu,
+    [ITEM_USE_PARTY_MENU - 1] = CB2_ShowPartyMenuForItemUse,
+    [ITEM_USE_FIELD - 1] = CB2_ReturnToField,
+    [ITEM_USE_PBLOCK_CASE - 1] = CB2_InitPokeblockMenu,
 };
 
 static const u8 sClockwiseDirections[] = { DIR_NORTH, DIR_EAST, DIR_SOUTH, DIR_WEST };
@@ -106,7 +111,7 @@ static void SetUpItemUseCallback(u8 taskId)
     u8 type;
 
     if (gSpecialVar_ItemId == ITEM_ENIGMA_BERRY)
-        type = gTasks[taskId].data[15] - 1;
+        type = gTasks[taskId].tEnigmaBerryType - 1;
     else
         type = GetItemType(gSpecialVar_ItemId) - 1;
 
@@ -118,18 +123,18 @@ static void SetUpItemUseCallback(u8 taskId)
 void ItemMenu_ConfirmNormalFade(u8 var)
 {
     SetUpItemUseCallback(var);
-    BeginNormalPaletteFade(0xFFFFFFFF, 0, 0, 16, RGB(0, 0, 0));
+    BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
 }
 
 void ItemMenu_ConfirmComplexFade(u8 var)
 {
     SetUpItemUseCallback(var);
-    FadeScreen(1, 0);
+    FadeScreen(FADE_TO_BLACK, 0);
 }
 
 static void SetUpItemUseOnFieldCallback(u8 taskId)
 {
-    if (gTasks[taskId].data[2] != 1)
+    if (gTasks[taskId].tUsingRegisteredKeyItem != TRUE)
     {
         gFieldCallback = ExecuteItemUseFromBlackPalette;
         ItemMenu_ConfirmNormalFade(taskId);
@@ -169,11 +174,11 @@ static void DisplayCannotDismountBikeMessage(u8 taskId, bool8 isUsingRegisteredK
 u8 CheckIfItemIsTMHMOrEvolutionStone(u16 itemId)
 {
     if (GetItemFieldFunc(itemId) == ItemUseOutOfBattle_TMHM)
-        return 1;
+        return ITEM_IS_TM_HM;
     else if (GetItemFieldFunc(itemId) == ItemUseOutOfBattle_EvolutionStone)
-        return 2;
+        return ITEM_IS_EVOLUTION_STONE;
     else
-        return 0;
+        return ITEM_IS_OTHER;
 }
 
 void ItemMenu_ReadMail(u8 taskId)
@@ -183,14 +188,14 @@ void ItemMenu_ReadMail(u8 taskId)
     if (!gPaletteFade.active)
     {
         mailStruct.itemId = gSpecialVar_ItemId;
-        ReadMail(&mailStruct, sub_80A5D04, 0);
+        ReadMail(&mailStruct, sub_80A5D04, FALSE);
         DestroyTask(taskId);
     }
 }
 
 void ItemUseOutOfBattle_Mail(u8 taskId)
 {
-    BeginNormalPaletteFade(0xFFFFFFFF, 0, 0, 16, RGB(0, 0, 0));
+    BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
     gTasks[taskId].func = ItemMenu_ReadMail;
 }
 
@@ -208,7 +213,7 @@ void ItemUseOutOfBattle_Bike(u8 taskId)
         || MetatileBehavior_IsIsolatedVerticalRail(tileBehavior) == TRUE
         || MetatileBehavior_IsIsolatedHorizontalRail(tileBehavior) == TRUE)
     {
-        DisplayCannotDismountBikeMessage(taskId, gTasks[taskId].data[2]);
+        DisplayCannotDismountBikeMessage(taskId, gTasks[taskId].tUsingRegisteredKeyItem);
     }
     else
     {
@@ -218,15 +223,15 @@ void ItemUseOutOfBattle_Bike(u8 taskId)
             SetUpItemUseOnFieldCallback(taskId);
         }
         else
-            DisplayDadsAdviceCannotUseItemMessage(taskId, gTasks[taskId].data[2]);
+            DisplayDadsAdviceCannotUseItemMessage(taskId, gTasks[taskId].tUsingRegisteredKeyItem);
     }
 }
 
 static void ItemUseOnFieldCB_Bike(u8 taskId)
 {
-    if (GetItemSecondaryId(gSpecialVar_ItemId) == 0)
+    if (GetItemSecondaryId(gSpecialVar_ItemId) == MACH_BIKE)
         GetOnOffBike(PLAYER_AVATAR_FLAG_MACH_BIKE);
-    if (GetItemSecondaryId(gSpecialVar_ItemId) == 1)
+    if (GetItemSecondaryId(gSpecialVar_ItemId) == ACRO_BIKE)
         GetOnOffBike(PLAYER_AVATAR_FLAG_ACRO_BIKE);
 
     ScriptUnfreezeObjectEvents();
@@ -272,7 +277,7 @@ void ItemUseOutOfBattle_Rod(u8 taskId)
         SetUpItemUseOnFieldCallback(taskId);
     }
     else
-        DisplayDadsAdviceCannotUseItemMessage(taskId, gTasks[taskId].data[2]);
+        DisplayDadsAdviceCannotUseItemMessage(taskId, gTasks[taskId].tUsingRegisteredKeyItem);
 }
 
 static void ItemUseOnFieldCB_Rod(u8 taskId)
@@ -296,6 +301,14 @@ static void ItemUseOnFieldCB_Itemfinder(u8 taskId)
         DisplayItemMessageOnField(taskId, gText_ItemFinderNothing, Task_CloseItemfinderMessage, 0);
 }
 
+// Define itemfinder task data
+#define tItemDistanceX      data[0]
+#define tItemDistanceY      data[1]
+#define tItemFound          data[2]
+#define tCounter            data[3]
+#define tItemfinderBeeps    data[4]
+#define tFacingDir          data[5]
+
 static void Task_UseItemfinder(u8 taskId)
 {
     u8 playerDir;
@@ -303,11 +316,11 @@ static void Task_UseItemfinder(u8 taskId)
     u8 i;
     s16 *data = gTasks[taskId].data;
 
-    if (!data[3])
+    if (!tCounter)
     {
-        if (data[4] == 4)
+        if (tItemfinderBeeps == 4)
         {
-            playerDirToItem = GetDirectionToHiddenItem(data[0], data[1]);
+            playerDirToItem = GetDirectionToHiddenItem(tItemDistanceX, tItemDistanceY);
             if (playerDirToItem)
             {
                 PlayerFaceHiddenItem(sClockwiseDirections[playerDirToItem - 1]);
@@ -318,20 +331,20 @@ static void Task_UseItemfinder(u8 taskId)
                 playerDir = GetPlayerFacingDirection();
 
                 // rotate player clockwise depending on current direction.
-                for (i = 0; i < 4; i++)
+                for (i = 0; i < (int)ARRAY_COUNT(sClockwiseDirections); i++)
                     if (playerDir == sClockwiseDirections[i])
-                        data[5] = (i + 1) & 3;
+                        tFacingDir = (i + 1) & 3;
 
                 gTasks[taskId].func = Task_StandingOnHiddenItem;
-                data[3] = 0;
-                data[2] = 0;
+                tCounter = 0;
+                tItemFound = 0;
             }
             return;
         }
         PlaySE(SE_ITEMFINDER); // play the itemfinder jingle 4 times before executing the itemfinder.
-        data[4]++;
+        tItemfinderBeeps++;
     }
-    data[3] = (data[3] + 1) & 0x1F;
+    tCounter = (tCounter + 1) & 0x1F;
 }
 
 static void Task_CloseItemfinderMessage(u8 taskId)
@@ -349,16 +362,16 @@ static bool8 ItemfinderCheckForHiddenItems(const struct MapEvents *events, u8 ta
     s16 newDistanceX, newDistanceY, i;
 
     PlayerGetDestCoords(&playerX, &playerY);
-    gTasks[taskId].data[2] = FALSE;
+    gTasks[taskId].tItemFound = FALSE;
 
     for (i = 0; i < events->bgEventCount; i++)
     {
         if ((events->bgEvents[i].kind == BG_EVENT_HIDDEN_ITEM) && !FlagGet(events->bgEvents[i].bgUnion.hiddenItem.hiddenItemId + FLAG_HIDDEN_ITEMS_START))
         {
             // do a distance lookup of each item so long as the index remains less than the objects on the current map.
-            distanceX = (u16)events->bgEvents[i].x + 7;
+            distanceX = (u16)events->bgEvents[i].x + MAP_OFFSET;
             newDistanceX = distanceX - playerX;
-            distanceY = (u16)events->bgEvents[i].y + 7;
+            distanceY = (u16)events->bgEvents[i].y + MAP_OFFSET;
             newDistanceY = distanceY - playerY;
 
             // is item in range?
@@ -369,7 +382,7 @@ static bool8 ItemfinderCheckForHiddenItems(const struct MapEvents *events, u8 ta
     CheckForHiddenItemsInMapConnection(taskId);
 
     // hidden item detected?
-    if (gTasks[taskId].data[2] == TRUE)
+    if (gTasks[taskId].tItemFound == TRUE)
         return TRUE;
     else
         return FALSE;
@@ -406,28 +419,28 @@ static bool8 IsHiddenItemPresentInConnection(const struct MapConnection *connect
     switch (connection->direction)
     {
     // same weird temp variable behavior seen in IsHiddenItemPresentAtCoords
-    case 2:
-        localOffset = connection->offset + 7;
+    case CONNECTION_NORTH:
+        localOffset = connection->offset + MAP_OFFSET;
         connectionX = x - localOffset;
-        localLength = connectionHeader->mapLayout->height - 7;
+        localLength = connectionHeader->mapLayout->height - MAP_OFFSET;
         connectionY = localLength + y; // additions are reversed for some reason
         break;
-    case 1:
-        localOffset = connection->offset + 7;
+    case CONNECTION_SOUTH:
+        localOffset = connection->offset + MAP_OFFSET;
         connectionX = x - localOffset;
-        localLength = gMapHeader.mapLayout->height + 7;
+        localLength = gMapHeader.mapLayout->height + MAP_OFFSET;
         connectionY = y - localLength;
         break;
-    case 3:
-        localLength = connectionHeader->mapLayout->width - 7;
+    case CONNECTION_WEST:
+        localLength = connectionHeader->mapLayout->width - MAP_OFFSET;
         connectionX = localLength + x; // additions are reversed for some reason
-        localOffset = connection->offset + 7;
+        localOffset = connection->offset + MAP_OFFSET;
         connectionY = y - localOffset;
         break;
-    case 4:
-        localLength = gMapHeader.mapLayout->width + 7;
+    case CONNECTION_EAST:
+        localLength = gMapHeader.mapLayout->width + MAP_OFFSET;
         connectionX = x - localLength;
-        localOffset = connection->offset + 7;
+        localOffset = connection->offset + MAP_OFFSET;
         connectionY = y - localOffset;
         break;
     default:
@@ -440,11 +453,11 @@ static void CheckForHiddenItemsInMapConnection(u8 taskId)
 {
     s16 playerX, playerY;
     s16 x, y;
-    s16 width = gMapHeader.mapLayout->width + 7;
-    s16 height = gMapHeader.mapLayout->height + 7;
+    s16 width = gMapHeader.mapLayout->width + MAP_OFFSET;
+    s16 height = gMapHeader.mapLayout->height + MAP_OFFSET;
 
-    s16 var1 = 7;
-    s16 var2 = 7;
+    s16 var1 = MAP_OFFSET;
+    s16 var2 = MAP_OFFSET;
 
     PlayerGetDestCoords(&playerX, &playerY);
 
@@ -470,24 +483,24 @@ static void SetDistanceOfClosestHiddenItem(u8 taskId, s16 itemDistanceX, s16 ite
     s16 *data = gTasks[taskId].data;
     s16 oldItemAbsX, oldItemAbsY, newItemAbsX, newItemAbsY;
 
-    if (data[2] == FALSE)
+    if (tItemFound == FALSE)
     {
-        data[0] = itemDistanceX;
-        data[1] = itemDistanceY;
-        data[2] = TRUE;
+        tItemDistanceX = itemDistanceX;
+        tItemDistanceY = itemDistanceY;
+        tItemFound = TRUE;
     }
     else
     {
         // Other items have been found, check if this one is closer
-        if (data[0] < 0)
-            oldItemAbsX = data[0] * -1; // item is to the left
+        if (tItemDistanceX < 0)
+            oldItemAbsX = tItemDistanceX * -1; // item is to the left
         else
-            oldItemAbsX = data[0]; // item is to the right
+            oldItemAbsX = tItemDistanceX; // item is to the right
 
-        if (data[1] < 0)
-            oldItemAbsY = data[1] * -1; // item is to the north
+        if (tItemDistanceY < 0)
+            oldItemAbsY = tItemDistanceY * -1; // item is to the north
         else
-            oldItemAbsY = data[1]; // item is to the south
+            oldItemAbsY = tItemDistanceY; // item is to the south
 
         if (itemDistanceX < 0)
             newItemAbsX = itemDistanceX * -1;
@@ -501,15 +514,15 @@ static void SetDistanceOfClosestHiddenItem(u8 taskId, s16 itemDistanceX, s16 ite
 
         if (oldItemAbsX + oldItemAbsY > newItemAbsX + newItemAbsY)
         {
-            data[0] = itemDistanceX;
-            data[1] = itemDistanceY;
+            tItemDistanceX = itemDistanceX;
+            tItemDistanceY = itemDistanceY;
         }
         else
         {
-            if (oldItemAbsX + oldItemAbsY == newItemAbsX + newItemAbsY && (oldItemAbsY > newItemAbsY || (oldItemAbsY == newItemAbsY && data[1] < itemDistanceY)))
+            if (oldItemAbsX + oldItemAbsY == newItemAbsX + newItemAbsY && (oldItemAbsY > newItemAbsY || (oldItemAbsY == newItemAbsY && tItemDistanceY < itemDistanceY)))
             {
-                data[0] = itemDistanceX;
-                data[1] = itemDistanceY;
+                tItemDistanceX = itemDistanceX;
+                tItemDistanceY = itemDistanceY;
             }
         }
     }
@@ -580,25 +593,33 @@ static void Task_StandingOnHiddenItem(u8 taskId)
     s16 *data = gTasks[taskId].data;
 
     if (ObjectEventCheckHeldMovementStatus(&gObjectEvents[GetObjectEventIdByLocalIdAndMap(LOCALID_PLAYER, 0, 0)]) == TRUE
-    || data[2] == FALSE)
+    || tItemFound == FALSE)
     {
-        PlayerFaceHiddenItem(sClockwiseDirections[data[5]]);
-        data[2] = 1;
-        data[5] = (data[5] + 1) & 3;
-        data[3]++;
+        PlayerFaceHiddenItem(sClockwiseDirections[tFacingDir]);
+        tItemFound = TRUE;
+        tFacingDir = (tFacingDir + 1) & 3;
+        tCounter++;
 
-        if (data[3] == 4)
+        if (tCounter == 4)
             DisplayItemMessageOnField(taskId, gText_ItemFinderOnTop, Task_CloseItemfinderMessage, 0);
     }
 }
+
+// Undefine itemfinder task data
+#undef tItemDistanceX
+#undef tItemDistanceY
+#undef tItemFound
+#undef tCounter
+#undef tItemfinderBeeps
+#undef tFacingDir
 
 void ItemUseOutOfBattle_PokeblockCase(u8 taskId)
 {
     if (MenuHelpers_IsLinkActive() == TRUE)
     {
-        DisplayDadsAdviceCannotUseItemMessage(taskId, gTasks[taskId].data[2]);
+        DisplayDadsAdviceCannotUseItemMessage(taskId, gTasks[taskId].tUsingRegisteredKeyItem);
     }
-    else if (gTasks[taskId].data[2] != TRUE)
+    else if (gTasks[taskId].tUsingRegisteredKeyItem != TRUE)
     {
         sub_810BA7C(0);
         ItemMenu_ConfirmNormalFade(taskId);
@@ -613,10 +634,10 @@ void ItemUseOutOfBattle_PokeblockCase(u8 taskId)
 
 void ItemUseOutOfBattle_CoinCase(u8 taskId)
 {
-    ConvertIntToDecimalStringN(gStringVar1, GetCoins(), 0, 4);
+    ConvertIntToDecimalStringN(gStringVar1, GetCoins(), STR_CONV_MODE_LEFT_ALIGN, 4);
     StringExpandPlaceholders(gStringVar4, gText_CoinCase);
 
-    if (!gTasks[taskId].data[2])
+    if (!gTasks[taskId].tUsingRegisteredKeyItem)
     {
         Menu_EraseWindowRect(0, 13, 13, 20);
         DisplayItemMessageOnField(taskId, gStringVar4, CloseItemMessage, 1);
@@ -642,7 +663,7 @@ static void SSTicketWaitForAButtonPress2(u8 taskId)
 // unused
 void ItemUseOutOfBattle_SSTicket(u8 taskId)
 {
-    if (gTasks[taskId].data[2] == 0)
+    if (gTasks[taskId].tUsingRegisteredKeyItem == 0)
     {
         Menu_EraseWindowRect(0, 13, 13, 20);
         DisplayItemMessageOnField(taskId, sSSTidalBetaStrings[GetItemSecondaryId(gSpecialVar_ItemId)], SSTicketWaitForAButtonPress, 1);
@@ -662,7 +683,7 @@ void ItemUseOutOfBattle_Berry(u8 taskId)
         gTasks[taskId].data[8] = (u32)CB2_ReturnToField >> 16;
         gTasks[taskId].data[9] = (u32)CB2_ReturnToField;
         gTasks[taskId].func = Task_CloseBagMenu;
-        BeginNormalPaletteFade(0xFFFFFFFF, 0, 0, 0x10, RGB(0, 0, 0));
+        BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 0x10, RGB_BLACK);
     }
     else
     {
@@ -687,7 +708,7 @@ void ItemUseOutOfBattle_WailmerPail(u8 taskId)
     }
     else
     {
-        DisplayDadsAdviceCannotUseItemMessage(taskId, gTasks[taskId].data[2]);
+        DisplayDadsAdviceCannotUseItemMessage(taskId, gTasks[taskId].tUsingRegisteredKeyItem);
     }
 }
 
@@ -877,7 +898,7 @@ void ItemUseOutOfBattle_EscapeRope(u8 taskId)
     }
     else
     {
-        DisplayDadsAdviceCannotUseItemMessage(taskId, gTasks[taskId].data[2]);
+        DisplayDadsAdviceCannotUseItemMessage(taskId, gTasks[taskId].tUsingRegisteredKeyItem);
     }
 }
 
@@ -947,7 +968,7 @@ void sub_80CA394(u8 taskId)
 static void ItemUseInBattle_ShowPartyMenu(u8 taskId)
 {
     gTasks[taskId].func = sub_80CA394;
-    BeginNormalPaletteFade(0xFFFFFFFF, 0, 0, 16, RGB(0, 0, 0));
+    BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
 }
 
 void ItemUseInBattle_Medicine(u8 taskId)
@@ -996,7 +1017,7 @@ void ItemUseInBattle_Escape(u8 taskId)
     }
     else
     {
-        DisplayDadsAdviceCannotUseItemMessage(taskId, gTasks[taskId].data[2]);
+        DisplayDadsAdviceCannotUseItemMessage(taskId, gTasks[taskId].tUsingRegisteredKeyItem);
     }
 }
 
@@ -1004,41 +1025,41 @@ void ItemUseOutOfBattle_EnigmaBerry(u8 taskId)
 {
     switch (GetItemEffectType(gSpecialVar_ItemId) - 1)
     {
-    case 1:
-    case 2:
-    case 3:
-    case 4:
-    case 5:
-    case 6:
-    case 10:
-    case 11:
-    case 12:
-    case 13:
-    case 14:
-    case 15:
-    case 16:
-        gTasks[taskId].data[15] = 1;
+    case (ITEM_EFFECT_HEAL_HP - 1):
+    case (ITEM_EFFECT_CURE_POISON - 1):
+    case (ITEM_EFFECT_CURE_SLEEP - 1):
+    case (ITEM_EFFECT_CURE_BURN - 1):
+    case (ITEM_EFFECT_CURE_FREEZE - 1):
+    case (ITEM_EFFECT_CURE_PARALYSIS - 1):
+    case (ITEM_EFFECT_CURE_ALL_STATUS - 1):
+    case (ITEM_EFFECT_ATK_EV - 1):
+    case (ITEM_EFFECT_HP_EV - 1):
+    case (ITEM_EFFECT_SPATK_EV - 1):
+    case (ITEM_EFFECT_SPDEF_EV - 1):
+    case (ITEM_EFFECT_SPEED_EV - 1):
+    case (ITEM_EFFECT_DEF_EV - 1):
+        gTasks[taskId].tEnigmaBerryType = ITEM_USE_PARTY_MENU;
         ItemUseOutOfBattle_Medicine(taskId);
         break;
-    case 9:
-        gTasks[taskId].data[15] = 1;
+    case (ITEM_EFFECT_SACRED_ASH - 1):
+        gTasks[taskId].tEnigmaBerryType = ITEM_USE_PARTY_MENU;
         ItemUseOutOfBattle_SacredAsh(taskId);
         break;
-    case 0:
-        gTasks[taskId].data[15] = 1;
+    case (ITEM_EFFECT_RAISE_LEVEL - 1):
+        gTasks[taskId].tEnigmaBerryType = ITEM_USE_PARTY_MENU;
         ItemUseOutOfBattle_RareCandy(taskId);
         break;
-    case 18:
-    case 19:
-        gTasks[taskId].data[15] = 1;
+    case (ITEM_EFFECT_PP_UP - 1):
+    case (ITEM_EFFECT_PP_MAX - 1):
+        gTasks[taskId].tEnigmaBerryType = ITEM_USE_PARTY_MENU;
         ItemUseOutOfBattle_PPUp(taskId);
         break;
-    case 20:
-        gTasks[taskId].data[15] = 1;
+    case (ITEM_EFFECT_HEAL_PP - 1):
+        gTasks[taskId].tEnigmaBerryType = ITEM_USE_PARTY_MENU;
         ItemUseOutOfBattle_PPRecovery(taskId);
         break;
     default:
-        gTasks[taskId].data[15] = 4;
+        gTasks[taskId].tEnigmaBerryType = ITEM_USE_BAG_MENU;
         ItemUseOutOfBattle_CannotUse(taskId);
     }
 }
@@ -1047,21 +1068,21 @@ void ItemUseInBattle_EnigmaBerry(u8 taskId)
 {
     switch (GetItemEffectType(gSpecialVar_ItemId))
     {
-    case 0:
+    case ITEM_EFFECT_X_ITEM:
         ItemUseInBattle_StatIncrease(taskId);
         break;
-    case 2:
-    case 3:
-    case 4:
-    case 5:
-    case 6:
-    case 7:
-    case 8:
-    case 9:
-    case 11:
+    case ITEM_EFFECT_HEAL_HP:
+    case ITEM_EFFECT_CURE_POISON:
+    case ITEM_EFFECT_CURE_SLEEP:
+    case ITEM_EFFECT_CURE_BURN:
+    case ITEM_EFFECT_CURE_FREEZE:
+    case ITEM_EFFECT_CURE_PARALYSIS:
+    case ITEM_EFFECT_CURE_CONFUSION:
+    case ITEM_EFFECT_CURE_INFATUATION:
+    case ITEM_EFFECT_CURE_ALL_STATUS:
         ItemUseInBattle_Medicine(taskId);
         break;
-    case 21:
+    case ITEM_EFFECT_HEAL_PP:
         ItemUseInBattle_PPRecovery(taskId);
         break;
     default:
@@ -1071,5 +1092,8 @@ void ItemUseInBattle_EnigmaBerry(u8 taskId)
 
 void ItemUseOutOfBattle_CannotUse(u8 taskId)
 {
-    DisplayDadsAdviceCannotUseItemMessage(taskId, gTasks[taskId].data[2]);
+    DisplayDadsAdviceCannotUseItemMessage(taskId, gTasks[taskId].tUsingRegisteredKeyItem);
 }
+
+#undef tEnigmaBerryType
+#undef tUsingRegisteredKeyItem
