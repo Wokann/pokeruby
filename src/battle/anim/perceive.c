@@ -43,6 +43,6 @@ static void AnimEyeSparkle_Step(struct Sprite *sprite)
 
 static void AnimEyeSparkle(struct Sprite *sprite)
 {
-    InitSpritePosToAnimAttacker(sprite, 1);
+    InitSpritePosToAnimAttacker(sprite, TRUE);
     sprite->callback = AnimEyeSparkle_Step;
 }
