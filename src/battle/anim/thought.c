@@ -66,25 +66,25 @@ const struct SpriteTemplate gThoughtBubbleSpriteTemplate =
 
 void SetSpriteNextToMonHead(u8 battler, struct Sprite *sprite)
 {
-    if (GetBattlerSide(battler) == 0)
-        sprite->x = GetBattlerSpriteCoordAttr(battler, 5) + 8;
+    if (GetBattlerSide(battler) == B_SIDE_PLAYER)
+        sprite->x = GetBattlerSpriteCoordAttr(battler, BATTLER_COORD_ATTR_RIGHT) + 8;
     else
-        sprite->x = GetBattlerSpriteCoordAttr(battler, 4) - 8;
+        sprite->x = GetBattlerSpriteCoordAttr(battler, BATTLER_COORD_ATTR_LEFT) - 8;
 
-    sprite->y = GetBattlerSpriteCoord(battler, 3) - (s16)GetBattlerSpriteCoordAttr(battler, 0) / 4;
+    sprite->y = GetBattlerSpriteCoord(battler, BATTLER_COORD_Y_PIC_OFFSET) - (s16)GetBattlerSpriteCoordAttr(battler, BATTLER_COORD_ATTR_HEIGHT) / 4;
 }
 
 static void AnimThoughtBubble(struct Sprite *sprite)
 {
     u8 animNum;
     u8 battler;
-    if (gBattleAnimArgs[0] == 0)
+    if (gBattleAnimArgs[0] == ANIM_ATTACKER)
         battler = gBattleAnimAttacker;
     else
         battler = gBattleAnimTarget;
 
     SetSpriteNextToMonHead(battler, sprite);
-    animNum = (GetBattlerSide(battler) == 0) ? 0 : 1;
+    animNum = (GetBattlerSide(battler) == B_SIDE_PLAYER) ? 0 : 1;
     sprite->data[0] = gBattleAnimArgs[1];
     sprite->data[1] = animNum + 2;
     StartSpriteAnim(sprite, animNum);
