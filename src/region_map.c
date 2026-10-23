@@ -7,6 +7,8 @@
 #include "m4a.h"
 #include "main.h"
 #include "constants/maps.h"
+#include "constants/map_types.h"
+#include "constants/field_specials.h"
 #include "menu.h"
 #include "palette.h"
 #include "party_menu.h"
@@ -23,6 +25,14 @@
 #include "ewram.h"
 #include "heal_location.h"
 #include "constants/heal_locations.h"
+#define FLYDESTICON_RED_OUTLINE 6
+
+enum {
+    TAG_CURSOR,
+    TAG_PLAYER_ICON,
+    TAG_FLY_ICON,
+};
+
 #define MAP_WIDTH 28
 #define MAP_HEIGHT 15
 #define MAPCURSOR_X_MIN 1
@@ -112,7 +122,7 @@ void sub_80FA904(struct RegionMap *regionMap, bool8 zoomed)
     sRegionMap = regionMap;
     sRegionMap->initStep = 0;
     sRegionMap->zoomed = zoomed;
-    sRegionMap->inputCallback = (zoomed == 0) ? ProcessRegionMapInput_Full : ProcessRegionMapInput_Zoomed;
+    sRegionMap->inputCallback = (zoomed == FALSE) ? ProcessRegionMapInput_Full : ProcessRegionMapInput_Zoomed;
 }
 
 bool8 sub_80FA940(void)
@@ -120,13 +130,13 @@ bool8 sub_80FA940(void)
     switch (sRegionMap->initStep)
     {
     case 0:
-        LZ77UnCompVram(sRegionMapBg_GfxLZ, (void *)(VRAM + 0x8000));
+        LZ77UnCompVram(sRegionMapBg_GfxLZ, BG_CHAR_ADDR(2));
         break;
     case 1:
-        LZ77UnCompVram(sRegionMapBg_TilemapLZ, (void *)(VRAM + 0xE000));
+        LZ77UnCompVram(sRegionMapBg_TilemapLZ, BG_SCREEN_ADDR(28));
         break;
     case 2:
-        LoadPalette(sRegionMapBg_Pal, 0x70, 0x60);  // Why isn't this the right size?
+        LoadPalette(sRegionMapBg_Pal, BG_PLTT_ID(7), 3 * PLTT_SIZE_4BPP);  // Why isn't this the right size?
         break;
     case 3:
         LZ77UnCompWram(sRegionMapCursorSmallGfxLZ, sRegionMap->cursorSmallImage);
@@ -140,7 +150,7 @@ bool8 sub_80FA940(void)
         sRegionMap->playerIconSpritePosY = sRegionMap->cursorPosY;
         sRegionMap->mapSecType = sub_80FB758(sRegionMap->mapSecId);
         sRegionMap->mapSecId = GetOverworldMapFromUnderwaterMap_(sRegionMap->mapSecId);
-        GetMapSectionName(sRegionMap->mapSecName, sRegionMap->mapSecId, 16);
+        GetMapSectionName(sRegionMap->mapSecName, sRegionMap->mapSecId, MAP_NAME_LENGTH);
         break;
     case 6:
         if (sRegionMap->zoomed == FALSE)
@@ -163,7 +173,7 @@ bool8 sub_80FA940(void)
         sRegionMap->playerIconSprite = NULL;
         sRegionMap->cursorMovementFrameCounter = 0;
         sRegionMap->blinkPlayerIcon = FALSE;
-        REG_BG2CNT = 0xBC8A;
+        REG_BG2CNT = BGCNT_PRIORITY(2) | BGCNT_CHARBASE(2) | BGCNT_256COLOR | BGCNT_SCREENBASE(28) | BGCNT_WRAP | BGCNT_AFF512x512;
         sRegionMap->initStep++;
     default:
         return FALSE;
@@ -257,7 +267,7 @@ static u8 MoveRegionMapCursor_Full(void)
     if (mapSecId != sRegionMap->mapSecId)
     {
         sRegionMap->mapSecId = mapSecId;
-        GetMapSectionName(sRegionMap->mapSecName, sRegionMap->mapSecId, 16);
+        GetMapSectionName(sRegionMap->mapSecName, sRegionMap->mapSecId, MAP_NAME_LENGTH);
     }
     GetPositionOfCursorWithinMapSec();
     sRegionMap->inputCallback = ProcessRegionMapInput_Full;
@@ -326,7 +336,7 @@ static u8 MoveRegionMapCursor_Zoomed(void)
             if (mapSecId != sRegionMap->mapSecId)
             {
                 sRegionMap->mapSecId = mapSecId;
-                GetMapSectionName(sRegionMap->mapSecName, sRegionMap->mapSecId, 16);
+                GetMapSectionName(sRegionMap->mapSecName, sRegionMap->mapSecId, MAP_NAME_LENGTH);
             }
             GetPositionOfCursorWithinMapSec();
         }
@@ -377,7 +387,7 @@ bool8 UpdateRegionMapZoom(void)
     bool8 retVal;
 
     if (sRegionMap->unk6E >= 16)
-        return 0;
+        return FALSE;
     sRegionMap->unk6E++;
     if (sRegionMap->unk6E == 16)
     {
@@ -390,7 +400,7 @@ bool8 UpdateRegionMapZoom(void)
         sRegionMap->inputCallback = (sRegionMap->zoomed == FALSE) ? ProcessRegionMapInput_Full : ProcessRegionMapInput_Zoomed;
         CreateRegionMapCursor(sRegionMap->cursorTileTag, sRegionMap->cursorPaletteTag);
         UnhideRegionMapPlayerIcon();
-        retVal = 0;
+        retVal = FALSE;
     }
     else
     {
@@ -427,7 +437,7 @@ bool8 UpdateRegionMapZoom(void)
                 sRegionMap->unk50 = 0;
             }
         }
-        retVal = 1;
+        retVal = TRUE;
     }
     CalcZoomScrollParams(sRegionMap->scrollX, sRegionMap->scrollY, 0x38, 0x48, sRegionMap->unk4C >> 8, sRegionMap->unk4C >> 8, 0);
     return retVal;
@@ -494,7 +504,7 @@ static mapsec_u16_t GetMapSecIdAt(u16 x, u16 y)
         return MAPSEC_NONE;
     y -= MAPCURSOR_Y_MIN;
     x -= MAPCURSOR_X_MIN;
-    return sRegionMap_MapSectionLayout[x + y * 28];
+    return sRegionMap_MapSectionLayout[x + y * MAP_WIDTH];
 }
 
 static void InitializeCursorPosition(void)
@@ -507,7 +517,7 @@ static void InitializeCursorPosition(void)
     u16 dimensionScale;
     u16 xOnMap;
 
-    if (gSaveBlock1.location.mapGroup == 25
+    if (gSaveBlock1.location.mapGroup == MAP_GROUP(MAP_SS_TIDAL_CORRIDOR)
      && (gSaveBlock1.location.mapNum == MAP_NUM(MAP_SS_TIDAL_CORRIDOR)
       || gSaveBlock1.location.mapNum == MAP_NUM(MAP_SS_TIDAL_LOWER_DECK)
       || gSaveBlock1.location.mapNum == MAP_NUM(MAP_SS_TIDAL_ROOMS)))
@@ -519,11 +529,11 @@ static void InitializeCursorPosition(void)
     switch (GetMapTypeByGroupAndId(gSaveBlock1.location.mapGroup, gSaveBlock1.location.mapNum) - 1)
     {
     default:
-    case 0:
-    case 1:
-    case 2:
-    case 4:
-    case 5:
+    case MAP_TYPE_TOWN - 1:
+    case MAP_TYPE_CITY - 1:
+    case MAP_TYPE_ROUTE - 1:
+    case MAP_TYPE_UNDERWATER - 1:
+    case MAP_TYPE_OCEAN_ROUTE - 1:
         sRegionMap->mapSecId = gMapHeader.regionMapSectionId;
         sRegionMap->playerIsInCave = FALSE;
         mapWidth = gMapHeader.mapLayout->width;
@@ -533,8 +543,8 @@ static void InitializeCursorPosition(void)
         if (sRegionMap->mapSecId == MAPSEC_UNDERWATER_SEAFLOOR_CAVERN)
             sRegionMap->playerIsInCave = TRUE;
         break;
-    case 3:
-    case 6:
+    case MAP_TYPE_UNDERGROUND - 1:
+    case MAP_TYPE_7 - 1:
         mapHeader = Overworld_GetMapHeaderByGroupAndId(gSaveBlock1.escapeWarp.mapGroup, gSaveBlock1.escapeWarp.mapNum);
         sRegionMap->mapSecId = mapHeader->regionMapSectionId;
         sRegionMap->playerIsInCave = TRUE;
@@ -543,7 +553,7 @@ static void InitializeCursorPosition(void)
         x = gSaveBlock1.escapeWarp.x;
         y = gSaveBlock1.escapeWarp.y;
         break;
-    case 8:
+    case MAP_TYPE_SECRET_BASE - 1:
         mapHeader = Overworld_GetMapHeaderByGroupAndId(gSaveBlock1.dynamicWarp.mapGroup, gSaveBlock1.dynamicWarp.mapNum);
         sRegionMap->mapSecId = mapHeader->regionMapSectionId;
         sRegionMap->playerIsInCave = TRUE;
@@ -552,7 +562,7 @@ static void InitializeCursorPosition(void)
         x = gSaveBlock1.dynamicWarp.x;
         y = gSaveBlock1.dynamicWarp.y;
         break;
-    case 7:
+    case MAP_TYPE_INDOOR - 1:
         {
             struct WarpData *warp;
 
@@ -637,20 +647,20 @@ static void RegionMap_InitializeStateBasedOnSSTidalLocation(void)
 
     switch (GetSSTidalLocation(&mapGroup, &mapNum, &xOnMap, &yOnMap))
     {
-    case 1:
+    case SS_TIDAL_LOCATION_SLATEPORT:
         sRegionMap->mapSecId = MAPSEC_SLATEPORT_CITY;
         break;
-    case 2:
+    case SS_TIDAL_LOCATION_LILYCOVE:
         sRegionMap->mapSecId = MAPSEC_LILYCOVE_CITY;
         break;
-    case 3:
+    case SS_TIDAL_LOCATION_ROUTE124:
         sRegionMap->mapSecId = MAPSEC_ROUTE_124;
         break;
-    case 4:
+    case SS_TIDAL_LOCATION_ROUTE131:
         sRegionMap->mapSecId = MAPSEC_ROUTE_131;
         break;
     default:
-    case 0:
+    case SS_TIDAL_LOCATION_CURRENTS:
         {
             const struct MapHeader *mapHeader = Overworld_GetMapHeaderByGroupAndId(mapGroup, mapNum);
             u16 dimensionScale;
@@ -682,46 +692,46 @@ static u16 sub_80FB758(mapsec_u16_t mapSecId)
     switch (mapSecId)
     {
     case MAPSEC_NONE:
-        return 0;
+        return MAPSECTYPE_NONE;
     case MAPSEC_LITTLEROOT_TOWN:
-        return FlagGet(FLAG_VISITED_LITTLEROOT_TOWN) ? 2 : 3;
+        return FlagGet(FLAG_VISITED_LITTLEROOT_TOWN) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
     case MAPSEC_OLDALE_TOWN:
-        return FlagGet(FLAG_VISITED_OLDALE_TOWN) ? 2 : 3;
+        return FlagGet(FLAG_VISITED_OLDALE_TOWN) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
     case MAPSEC_DEWFORD_TOWN:
-        return FlagGet(FLAG_VISITED_DEWFORD_TOWN) ? 2 : 3;
+        return FlagGet(FLAG_VISITED_DEWFORD_TOWN) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
     case MAPSEC_LAVARIDGE_TOWN:
-        return FlagGet(FLAG_VISITED_LAVARIDGE_TOWN) ? 2 : 3;
+        return FlagGet(FLAG_VISITED_LAVARIDGE_TOWN) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
     case MAPSEC_FALLARBOR_TOWN:
-        return FlagGet(FLAG_VISITED_FALLARBOR_TOWN) ? 2 : 3;
+        return FlagGet(FLAG_VISITED_FALLARBOR_TOWN) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
     case MAPSEC_VERDANTURF_TOWN:
-        return FlagGet(FLAG_VISITED_VERDANTURF_TOWN) ? 2 : 3;
+        return FlagGet(FLAG_VISITED_VERDANTURF_TOWN) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
     case MAPSEC_PACIFIDLOG_TOWN:
-        return FlagGet(FLAG_VISITED_PACIFIDLOG_TOWN) ? 2 : 3;
+        return FlagGet(FLAG_VISITED_PACIFIDLOG_TOWN) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
     case MAPSEC_PETALBURG_CITY:
-        return FlagGet(FLAG_VISITED_PETALBURG_CITY) ? 2 : 3;
+        return FlagGet(FLAG_VISITED_PETALBURG_CITY) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
     case MAPSEC_SLATEPORT_CITY:
-        return FlagGet(FLAG_VISITED_SLATEPORT_CITY) ? 2 : 3;
+        return FlagGet(FLAG_VISITED_SLATEPORT_CITY) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
     case MAPSEC_MAUVILLE_CITY:
-        return FlagGet(FLAG_VISITED_MAUVILLE_CITY) ? 2 : 3;
+        return FlagGet(FLAG_VISITED_MAUVILLE_CITY) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
     case MAPSEC_RUSTBORO_CITY:
-        return FlagGet(FLAG_VISITED_RUSTBORO_CITY) ? 2 : 3;
+        return FlagGet(FLAG_VISITED_RUSTBORO_CITY) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
     case MAPSEC_FORTREE_CITY:
-        return FlagGet(FLAG_VISITED_FORTREE_CITY) ? 2 : 3;
+        return FlagGet(FLAG_VISITED_FORTREE_CITY) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
     case MAPSEC_LILYCOVE_CITY:
-        return FlagGet(FLAG_VISITED_LILYCOVE_CITY) ? 2 : 3;
+        return FlagGet(FLAG_VISITED_LILYCOVE_CITY) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
     case MAPSEC_MOSSDEEP_CITY:
-        return FlagGet(FLAG_VISITED_MOSSDEEP_CITY) ? 2 : 3;
+        return FlagGet(FLAG_VISITED_MOSSDEEP_CITY) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
     case MAPSEC_SOOTOPOLIS_CITY:
-        return FlagGet(FLAG_VISITED_SOOTOPOLIS_CITY) ? 2 : 3;
+        return FlagGet(FLAG_VISITED_SOOTOPOLIS_CITY) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
     case MAPSEC_EVER_GRANDE_CITY:
-        return FlagGet(FLAG_VISITED_EVER_GRANDE_CITY) ? 2 : 3;
+        return FlagGet(FLAG_VISITED_EVER_GRANDE_CITY) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
 
     case MAPSEC_BATTLE_TOWER:
-        return FlagGet(FLAG_LANDMARK_BATTLE_TOWER) ? 4 : 0;
+        return FlagGet(FLAG_LANDMARK_BATTLE_TOWER) ? 4 : MAPSECTYPE_NONE;
     case MAPSEC_SOUTHERN_ISLAND:
-        return FlagGet(FLAG_LANDMARK_SOUTHERN_ISLAND) ? 1 : 0;
+        return FlagGet(FLAG_LANDMARK_SOUTHERN_ISLAND) ? MAPSECTYPE_ROUTE : MAPSECTYPE_NONE;
     default:
-        return 1;
+        return MAPSECTYPE_ROUTE;
     }
 }
 
@@ -773,12 +783,12 @@ static void GetPositionOfCursorWithinMapSec(void)
     posWithinMapSec = 0;
     while (1)
     {
-        if (x <= 1)
+        if (x <= MAPCURSOR_X_MIN)
         {
             if (RegionMap_IsMapSecIdInNextRow(y))
             {
                 y--;
-                x = 0x1D;
+                x = MAPCURSOR_X_MAX + 1;
             }
             else
             {
@@ -816,14 +826,14 @@ static bool8 RegionMap_IsMapSecIdInNextRow(u16 a)
 static const struct OamData sRegionMapCursorOam =
 {
     .y = 0,
-    .affineMode = 0,
-    .objMode = 0,
-    .mosaic = 0,
-    .bpp = 0,
-    .shape = 0,
+    .affineMode = ST_OAM_AFFINE_OFF,
+    .objMode = ST_OAM_OBJ_NORMAL,
+    .mosaic = FALSE,
+    .bpp = ST_OAM_4BPP,
+    .shape = SPRITE_SHAPE(16x16),
     .x = 0,
     .matrixNum = 0,
-    .size = 1,
+    .size = SPRITE_SIZE(16x16),
     .tileNum = 0,
     .priority = 1,
     .paletteNum = 0,
@@ -894,37 +904,37 @@ void CreateRegionMapCursor(u16 tileTag, u16 paletteTag)
     if (sRegionMap->zoomed == FALSE)
     {
         spriteSheet.data = sRegionMap->cursorSmallImage;
-        spriteSheet.size = 0x100;
+        spriteSheet.size = sizeof(sRegionMap->cursorSmallImage);
         spriteTemplate.callback = SpriteCB_CursorMapFull;
     }
     else
     {
         spriteSheet.data = sRegionMap->cursorLargeImage;
-        spriteSheet.size = 0x600;
+        spriteSheet.size = sizeof(sRegionMap->cursorLargeImage);
         spriteTemplate.callback = SpriteCB_CursorMapZoomed;
     }
     LoadSpriteSheet(&spriteSheet);
     LoadSpritePalette(&spritePalette);
     spriteId = CreateSprite(&spriteTemplate, 0x38, 0x48, 0);
-    if (spriteId != 64)
+    if (spriteId != MAX_SPRITES)
     {
         sRegionMap->cursorSprite = &gSprites[spriteId];
         if (sRegionMap->zoomed == TRUE)
         {
-            sRegionMap->cursorSprite->oam.size = 2;
+            sRegionMap->cursorSprite->oam.size = SPRITE_SIZE(32x32);
             sRegionMap->cursorSprite->x -= 8;
             sRegionMap->cursorSprite->y -= 8;
             StartSpriteAnim(sRegionMap->cursorSprite, 1);
         }
         else
         {
-            sRegionMap->cursorSprite->oam.size = 1;
+            sRegionMap->cursorSprite->oam.size = SPRITE_SIZE(16x16);
             sRegionMap->cursorSprite->x = sRegionMap->cursorPosX * 8 + 4;
             sRegionMap->cursorSprite->y = sRegionMap->cursorPosY * 8 + 4;
         }
         sRegionMap->cursorSprite->data[1] = 2;
-        sRegionMap->cursorSprite->data[2] = IndexOfSpritePaletteTag(paletteTag) * 16 + 0x0101;
-        sRegionMap->cursorSprite->data[3] = 1;
+        sRegionMap->cursorSprite->data[2] = OBJ_PLTT_ID(IndexOfSpritePaletteTag(paletteTag)) + 1;
+        sRegionMap->cursorSprite->data[3] = TRUE;
     }
 }
 
@@ -940,25 +950,25 @@ void FreeRegionMapCursorSprite(void)
 
 void SetUnkCursorSpriteData(void)
 {
-    sRegionMap->cursorSprite->data[3] = 1;
+    sRegionMap->cursorSprite->data[3] = TRUE;
 }
 
 void ClearUnkCursorSpriteData(void)
 {
-    sRegionMap->cursorSprite->data[3] = 0;
+    sRegionMap->cursorSprite->data[3] = FALSE;
 }
 
 static const struct OamData sRegionMapPlayerIconOam =
 {
     .y = 0,
-    .affineMode = 0,
-    .objMode = 0,
-    .mosaic = 0,
-    .bpp = 0,
-    .shape = 0,
+    .affineMode = ST_OAM_AFFINE_OFF,
+    .objMode = ST_OAM_OBJ_NORMAL,
+    .mosaic = FALSE,
+    .bpp = ST_OAM_4BPP,
+    .shape = SPRITE_SHAPE(16x16),
     .x = 0,
     .matrixNum = 0,
-    .size = 1,
+    .size = SPRITE_SIZE(16x16),
     .tileNum = 0,
     .priority = 2,
     .paletteNum = 0,
@@ -982,7 +992,7 @@ void CreateRegionMapPlayerIcon(u16 tileTag, u16 paletteTag)
     struct SpriteSheet playerIconSpriteSheet =
     {
         .data = sRegionMapPlayerIcon_BrendanGfx,
-        .size = 128,
+        .size = sizeof(sRegionMapPlayerIcon_BrendanGfx),
         .tag = tileTag,
     };
     struct SpritePalette playerIconSpritePalette =
@@ -1056,20 +1066,25 @@ static void UnhideRegionMapPlayerIcon(void)
     }
 }
 
+#define sY       data[0]
+#define sX       data[1]
+#define sVisible data[2]
+#define sTimer   data[7]
+
 static void SpriteCB_PlayerIconMapZoomed(struct Sprite *sprite)
 {
     sprite->x2 = -(sRegionMap->scrollX * 2);
     sprite->y2 = -(sRegionMap->scrollY * 2);
-    sprite->data[0] = sprite->y + sprite->y2 + sprite->centerToCornerVecY;
-    sprite->data[1] = sprite->x + sprite->x2 + sprite->centerToCornerVecX;
+    sprite->sY = sprite->y + sprite->y2 + sprite->centerToCornerVecY;
+    sprite->sX = sprite->x + sprite->x2 + sprite->centerToCornerVecX;
 
     // Determine if sprite is on screen
-    if (sprite->data[0] < -8 || sprite->data[0] > 0xA8 || sprite->data[1] < -8 || sprite->data[1] > 0xF8)
-        sprite->data[2] = FALSE;
+    if (sprite->sY < -8 || sprite->sY > DISPLAY_HEIGHT + 8 || sprite->sX < -8 || sprite->sX > DISPLAY_WIDTH + 8)
+        sprite->sVisible = FALSE;
     else
-        sprite->data[2] = TRUE;
+        sprite->sVisible = TRUE;
 
-    if (sprite->data[2] == TRUE)
+    if (sprite->sVisible == TRUE)
         SpriteCB_PlayerIcon(sprite);
     else
         sprite->invisible = TRUE;
@@ -1085,10 +1100,10 @@ static void SpriteCB_PlayerIcon(struct Sprite *sprite)
     if (sRegionMap->blinkPlayerIcon)
     {
         // Toggle visibility every 16 frames
-        sprite->data[7]++;
-        if (sprite->data[7] > 16)
+        sprite->sTimer++;
+        if (sprite->sTimer > 16)
         {
-            sprite->data[7] = 0;
+            sprite->sTimer = 0;
             sprite->invisible = !sprite->invisible;
         }
     }
@@ -1103,6 +1118,11 @@ void TrySetPlayerIconBlink(void)
     if (sRegionMap->playerIsInCave)
         sRegionMap->blinkPlayerIcon = TRUE;
 }
+
+#undef sY
+#undef sX
+#undef sVisible
+#undef sTimer
 
 const u8 *GetMapSectionName(u8 *dest, mapsec_u16_t regionMapId, u16 padLength)
 {
@@ -1225,7 +1245,7 @@ static const struct MultiNameFlyDest sMultiNameFlyDestinations[1] =
 
 struct RegionMapState *const gRegionMapState = &eRegionMapState;
 
-static const struct SpritePalette sFlyTargetIconsSpritePalette = {sFlyTargetIcons_Pal, 2};
+static const struct SpritePalette sFlyTargetIconsSpritePalette = {sFlyTargetIcons_Pal, TAG_FLY_ICON};
 
 // Fly targets that are not cities or towns
 static const u16 sRedOutlineFlyDestinations[][2] =
@@ -1238,14 +1258,14 @@ static const u16 sRedOutlineFlyDestinations[][2] =
 static const struct OamData sFlyDestIcon_OamData =
 {
     .y = 0,
-    .affineMode = 0,
-    .objMode = 0,
-    .mosaic = 0,
-    .bpp = 0,
-    .shape = 0,
+    .affineMode = ST_OAM_AFFINE_OFF,
+    .objMode = ST_OAM_OBJ_NORMAL,
+    .mosaic = FALSE,
+    .bpp = ST_OAM_4BPP,
+    .shape = SPRITE_SHAPE(8x8),
     .x = 0,
     .matrixNum = 0,
-    .size = 0,
+    .size = SPRITE_SIZE(8x8),
     .tileNum = 0,
     .priority = 2,
     .paletteNum = 0,
@@ -1296,19 +1316,19 @@ static const union AnimCmd sFlyDestIcon_Anim_RedOutline[] =
 
 static const union AnimCmd *const sFlyDestIcon_Anims[] =
 {
-    sFlyDestIcon_Anim_8x8CanFly,
-    sFlyDestIcon_Anim_16x8CanFly,
-    sFlyDestIcon_Anim_8x16CanFly,
-    sFlyDestIcon_Anim_8x8CantFly,
-    sFlyDestIcon_Anim_16x8CantFly,
-    sFlyDestIcon_Anim_8x16CantFly,
-    sFlyDestIcon_Anim_RedOutline,
+    [SPRITE_SHAPE(8x8)] = sFlyDestIcon_Anim_8x8CanFly,
+    [SPRITE_SHAPE(16x8)] = sFlyDestIcon_Anim_16x8CanFly,
+    [SPRITE_SHAPE(8x16)] = sFlyDestIcon_Anim_8x16CanFly,
+    [SPRITE_SHAPE(8x8) + 3] = sFlyDestIcon_Anim_8x8CantFly,
+    [SPRITE_SHAPE(16x8) + 3] = sFlyDestIcon_Anim_16x8CantFly,
+    [SPRITE_SHAPE(8x16) + 3] = sFlyDestIcon_Anim_8x16CantFly,
+    [FLYDESTICON_RED_OUTLINE] = sFlyDestIcon_Anim_RedOutline,
 };
 
 static const struct SpriteTemplate sFlyDestIconSpriteTemplate =
 {
-    .tileTag = 2,
-    .paletteTag = 2,
+    .tileTag = TAG_FLY_ICON,
+    .paletteTag = TAG_FLY_ICON,
     .oam = &sFlyDestIcon_OamData,
     .anims = sFlyDestIcon_Anims,
     .images = NULL,
@@ -1344,34 +1364,34 @@ void CB2_OpenFlyMap(void)
         Menu_EraseScreen();
         break;
     case 3:
-        InitRegionMap(&gRegionMapState->regionMap, 0);
-        CreateRegionMapCursor(0, 0);
-        CreateRegionMapPlayerIcon(1, 1);
+        InitRegionMap(&gRegionMapState->regionMap, FALSE);
+        CreateRegionMapCursor(TAG_CURSOR, TAG_CURSOR);
+        CreateRegionMapPlayerIcon(TAG_PLAYER_ICON, TAG_PLAYER_ICON);
         gRegionMapState->mapSecId = gRegionMapState->regionMap.mapSecId;
         StringFill(gRegionMapState->blankMapName, CHAR_SPACE, 12);
         PrintFlyTargetName();
         break;
     case 4:
-        LZ77UnCompVram(sRegionMapFrameGfxLZ, (void *)(VRAM + 0xC000));
+        LZ77UnCompVram(sRegionMapFrameGfxLZ, BG_CHAR_ADDR(3));
         break;
     case 5:
-        LZ77UnCompVram(sRegionMapFrameTilemapLZ, (void *)(VRAM + 0xF000));
+        LZ77UnCompVram(sRegionMapFrameTilemapLZ, BG_SCREEN_ADDR(30));
         break;
     case 6:
-        LoadPalette(sRegionMapFramePal, 16, 32);
+        LoadPalette(sRegionMapFramePal, BG_PLTT_ID(1), sizeof(sRegionMapFramePal));
         Menu_PrintTextPixelCoords(gText_FlyToWhere, 1, 0x90, 1);
         break;
     case 7:
         LoadFlyDestIcons();
         break;
     case 8:
-        BlendPalettes(0xFFFFFFFF, 16, RGB(0, 0, 0));
+        BlendPalettes(PALETTES_ALL, 16, RGB_BLACK);
         SetVBlankCallback(VBlankCB_FlyMap);
         break;
     case 9:
-        REG_BLDCNT = 0;
-        REG_BG1CNT = 0x1E0D;
-        REG_DISPCNT = 0x1741;
+        REG_BLDCNT = BLDCNT_EFFECT_NONE;
+        REG_BG1CNT = BGCNT_PRIORITY(1) | BGCNT_CHARBASE(3) | BGCNT_16COLOR | BGCNT_SCREENBASE(30) | BGCNT_TXT256x256;
+        REG_DISPCNT = DISPCNT_MODE_1 | DISPCNT_OBJ_1D_MAP | DISPCNT_BG0_ON | DISPCNT_BG1_ON | DISPCNT_BG2_ON | DISPCNT_OBJ_ON;
         SetFlyMapCallback(CB_FadeInFlyMap);
         SetMainCallback2(CB2_FlyRegionMap);
         break;
@@ -1403,7 +1423,7 @@ void SetFlyMapCallback(void (*callback)(void))
 
 static void PrintFlyTargetName(void)
 {
-    if (gRegionMapState->regionMap.mapSecType == 2 || gRegionMapState->regionMap.mapSecType == 4)
+    if (gRegionMapState->regionMap.mapSecType == MAPSECTYPE_CITY_CANFLY || gRegionMapState->regionMap.mapSecType == 4)
     {
         bool8 namePrinted = FALSE;
         u16 i;
@@ -1444,8 +1464,8 @@ static void LoadFlyDestIcons(void)
 
     LZ77UnCompWram(sFlyTargetIcons_Gfx, gRegionMapState->unk_888);
     spriteSheet.data = (u8 *)gRegionMapState->unk_888;
-    spriteSheet.size = 0x1C0;
-    spriteSheet.tag = 2;
+    spriteSheet.size = sizeof(gRegionMapState->unk_888);
+    spriteSheet.tag = TAG_FLY_ICON;
     LoadSpriteSheet(&spriteSheet);
     LoadSpritePalette(&sFlyTargetIconsSpritePalette);
     CreateFlyDestIcons();
@@ -1453,12 +1473,15 @@ static void LoadFlyDestIcons(void)
 }
 
 // Draws a light overlay on cities and towns that the player can fly to
+#define sIconMapSec   data[0]
+#define sFlickerTimer data[1]
+
 static void CreateFlyDestIcons(void)
 {
     u16 canFlyFlag = FLAG_VISITED_LITTLEROOT_TOWN;
     mapsec_u16_t mapSecId;
 
-    for (mapSecId = 0; mapSecId < 16; mapSecId++)
+    for (mapSecId = MAPSEC_LITTLEROOT_TOWN; mapSecId < MAPSEC_EVER_GRANDE_CITY + 1; mapSecId++)
     {
         u16 x;
         u16 y;
@@ -1468,16 +1491,16 @@ static void CreateFlyDestIcons(void)
         u8 spriteId;
 
         GetMapSecDimensions(mapSecId, &x, &y, &width, &height);
-        x = (x + 1) * 8 + 4;
-        y = (y + 2) * 8 + 4;
+        x = (x + MAPCURSOR_X_MIN) * 8 + 4;
+        y = (y + MAPCURSOR_Y_MIN) * 8 + 4;
         if (width == 2)
-            shape = 1;
+            shape = SPRITE_SHAPE(16x8);
         else if (height == 2)
-            shape = 2;
+            shape = SPRITE_SHAPE(8x16);
         else
-            shape = 0;
+            shape = SPRITE_SHAPE(8x8);
         spriteId = CreateSprite(&sFlyDestIconSpriteTemplate, x, y, 10);
-        if (spriteId != 64)
+        if (spriteId != MAX_SPRITES)
         {
             gSprites[spriteId].oam.shape = shape;
             if (FlagGet(canFlyFlag))
@@ -1485,7 +1508,7 @@ static void CreateFlyDestIcons(void)
             else
                 shape += 3;
             StartSpriteAnim(&gSprites[spriteId], shape);
-            gSprites[spriteId].data[0] = mapSecId;
+            gSprites[spriteId].sIconMapSec = mapSecId;
         }
         canFlyFlag++;
     }
@@ -1510,15 +1533,15 @@ static void TryCreateRedOutlineFlyDestIcons(void)
             u8 spriteId;
 
             GetMapSecDimensions(mapSecId, &x, &y, &width, &height);
-            x = (x + 1) * 8;
-            y = (y + 2) * 8;
+            x = (x + MAPCURSOR_X_MIN) * 8;
+            y = (y + MAPCURSOR_Y_MIN) * 8;
             spriteId = CreateSprite(&sFlyDestIconSpriteTemplate, x, y, 10);
-            if (spriteId != 64)
+            if (spriteId != MAX_SPRITES)
             {
-                gSprites[spriteId].oam.size = 1;
+                gSprites[spriteId].oam.size = SPRITE_SIZE(16x16);
                 gSprites[spriteId].callback = SpriteCB_FlyDestIcon;
-                StartSpriteAnim(&gSprites[spriteId], 6);
-                gSprites[spriteId].data[0] = mapSecId;
+                StartSpriteAnim(&gSprites[spriteId], FLYDESTICON_RED_OUTLINE);
+                gSprites[spriteId].sIconMapSec = mapSecId;
             }
         }
     }
@@ -1527,29 +1550,32 @@ static void TryCreateRedOutlineFlyDestIcons(void)
 static void SpriteCB_FlyDestIcon(struct Sprite *sprite)
 {
     // Blink if our mapSectionId is the one selected on the map
-    if (gRegionMapState->regionMap.mapSecId == sprite->data[0])
+    if (gRegionMapState->regionMap.mapSecId == sprite->sIconMapSec)
     {
         // Toggle visibility every 16 frames
-        sprite->data[1]++;
-        if (sprite->data[1] > 16)
+        sprite->sFlickerTimer++;
+        if (sprite->sFlickerTimer > 16)
         {
-            sprite->data[1] = 0;
+            sprite->sFlickerTimer = 0;
             sprite->invisible = !sprite->invisible;
         }
     }
     else
     {
-        sprite->data[1] = 16;
+        sprite->sFlickerTimer = 16;
         sprite->invisible = FALSE;
     }
 }
+
+#undef sIconMapSec
+#undef sFlickerTimer
 
 static void CB_FadeInFlyMap(void)
 {
     switch (gRegionMapState->state)
     {
     case 0:
-        BeginNormalPaletteFade(0xFFFFFFFF, 0, 16, 0, RGB(0, 0, 0));
+        BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
         gRegionMapState->state++;
         break;
     case 1:
@@ -1574,16 +1600,16 @@ static void CB_HandleFlyMapInput(void)
             PrintFlyTargetName();
             break;
         case MAP_INPUT_A_BUTTON:
-            if (gRegionMapState->regionMap.mapSecType == 2 || gRegionMapState->regionMap.mapSecType == 4)
+            if (gRegionMapState->regionMap.mapSecType == MAPSECTYPE_CITY_CANFLY || gRegionMapState->regionMap.mapSecType == 4)
             {
                 m4aSongNumStart(SE_SELECT);
-                gRegionMapState->choseFlyLocation = 1;
+                gRegionMapState->choseFlyLocation = TRUE;
                 SetFlyMapCallback(sub_80FC69C);
             }
             break;
         case MAP_INPUT_B_BUTTON:
             m4aSongNumStart(SE_SELECT);
-            gRegionMapState->choseFlyLocation = 0;
+            gRegionMapState->choseFlyLocation = FALSE;
             SetFlyMapCallback(sub_80FC69C);
             break;
         }
@@ -1595,14 +1621,14 @@ void sub_80FC69C(void)
     switch (gRegionMapState->state)
     {
     case 0:
-        BeginNormalPaletteFade(0xFFFFFFFF, 0, 0, 16, RGB(0, 0, 0));
+        BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
         gRegionMapState->state++;
         break;
     case 1:
         if (UpdatePaletteFade() != 0)
             break;
         FreeRegionMapIconResources();
-        if (gRegionMapState->choseFlyLocation != 0)
+        if (gRegionMapState->choseFlyLocation != FALSE)
         {
             switch (gRegionMapState->regionMap.mapSecId)
             {
@@ -1622,7 +1648,7 @@ void sub_80FC69C(void)
                 if (sMapHealLocations[gRegionMapState->regionMap.mapSecId][2] != HEAL_LOCATION_NONE)
                     SetWarpDestinationToHealLocation(sMapHealLocations[gRegionMapState->regionMap.mapSecId][2]);
                 else
-                    SetWarpDestinationToMapWarp(sMapHealLocations[gRegionMapState->regionMap.mapSecId][0], sMapHealLocations[gRegionMapState->regionMap.mapSecId][1], -1);
+                    SetWarpDestinationToMapWarp(sMapHealLocations[gRegionMapState->regionMap.mapSecId][0], sMapHealLocations[gRegionMapState->regionMap.mapSecId][1], WARP_ID_NONE);
                 break;
             }
             ReturnToFieldFromFlyMapSelect();
@@ -1673,7 +1699,7 @@ void debug_sub_8110D84(void)
     switch (gRegionMapState->state)
     {
     case 0:
-        BeginNormalPaletteFade(0xFFFFFFFF, 0, 16, 0, RGB(0, 0, 0));
+        BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
         gRegionMapState->state++;
         break;
     case 1:
@@ -1683,22 +1709,22 @@ void debug_sub_8110D84(void)
     case 2:
         switch (DoRegionMapInputCallback())
         {
-        case 0:
+        case MAP_INPUT_NONE:
             break;
-        case 3:
+        case MAP_INPUT_MOVE_END:
             debug_sub_8110CCC();
             break;
-        case 4:
-            if (gRegionMapState->regionMap.mapSecType != 0)
+        case MAP_INPUT_A_BUTTON:
+            if (gRegionMapState->regionMap.mapSecType != MAPSECTYPE_NONE)
             {
                 m4aSongNumStart(SE_SELECT);
-                gSharedMem[0xA6E] = 1;  // TODO: what is this?
+                gRegionMapState->choseFlyLocation = TRUE;
                 SetFlyMapCallback(sub_80FC69C);
             }
             break;
-        case 5:
+        case MAP_INPUT_B_BUTTON:
             m4aSongNumStart(SE_SELECT);
-            BeginNormalPaletteFade(0xFFFFFFFF, 0, 0, 16, RGB(0, 0, 0));
+            BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
             gRegionMapState->state++;
             break;
         }
@@ -1708,7 +1734,7 @@ void debug_sub_8110D84(void)
             SetMainCallback2(CB2_ReturnToFieldWithOpenMenu);
         break;
     case 4:
-        if (DoRegionMapInputCallback() != 0)
+        if (DoRegionMapInputCallback() != MAP_INPUT_NONE)
         {
             debug_sub_8110CCC();
         }
@@ -1720,14 +1746,14 @@ void debug_sub_8110D84(void)
         }
         break;
     case 5:
-        if (UpdateRegionMapZoom() == 0)
+        if (UpdateRegionMapZoom() == FALSE)
         {
-            CreateRegionMapCursor(0, 0);
+            CreateRegionMapCursor(TAG_CURSOR, TAG_CURSOR);
             gRegionMapState->state++;
         }
         break;
     case 6:
-        if (DoRegionMapInputCallback() != 0)
+        if (DoRegionMapInputCallback() != MAP_INPUT_NONE)
         {
             debug_sub_8110CCC();
         }
@@ -1739,9 +1765,9 @@ void debug_sub_8110D84(void)
         }
         break;
     case 7:
-        if (UpdateRegionMapZoom() == 0)
+        if (UpdateRegionMapZoom() == FALSE)
         {
-            CreateRegionMapCursor(0, 0);
+            CreateRegionMapCursor(TAG_CURSOR, TAG_CURSOR);
             gRegionMapState->state = 3;
         }
         break;
