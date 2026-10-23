@@ -12,7 +12,7 @@ static void AnimTask_Withdraw_Step(u8 taskId);
 
 void AnimTask_Withdraw(u8 taskId)
 {
-    PrepareBattlerSpriteForRotScale(gBattlerSpriteIds[gBattleAnimAttacker], 0);
+    PrepareBattlerSpriteForRotScale(gBattlerSpriteIds[gBattleAnimAttacker], ST_OAM_OBJ_NORMAL);
     gTasks[taskId].func = AnimTask_Withdraw_Step;
 }
 
@@ -20,7 +20,7 @@ static void AnimTask_Withdraw_Step(u8 taskId)
 {
     u8 spriteId = gBattlerSpriteIds[gBattleAnimAttacker];
     s16 rotation;
-    if (GetBattlerSide(gBattleAnimAttacker) == 0)
+    if (GetBattlerSide(gBattleAnimAttacker) == B_SIDE_PLAYER)
     {
         rotation = -gTasks[taskId].data[0];
     }
