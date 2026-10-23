@@ -222,13 +222,13 @@ static void AnimWaterGunDroplet(struct Sprite *sprite)
 
 static void AnimSmallBubblePair(struct Sprite *sprite)
 {
-    if (gBattleAnimArgs[3] != 0)
+    if (gBattleAnimArgs[3] != ANIM_ATTACKER)
     {
         InitSpritePosToAnimTarget(sprite, TRUE);
     }
     else
     {
-        InitSpritePosToAnimAttacker(sprite, 1);
+        InitSpritePosToAnimAttacker(sprite, TRUE);
     }
 
     sprite->data[7] = gBattleAnimArgs[2];
@@ -258,7 +258,7 @@ void AnimTask_CreateSurfWave(u8 taskId)
     vu8 cpuDelay; // explanation below
 
     REG_BLDCNT = BLDCNT_TGT1_BG1 | BLDCNT_EFFECT_BLEND | BLDCNT_TGT2_ALL;
-    REG_BLDALPHA = 0x1000;
+    REG_BLDALPHA = BLDALPHA_BLEND(0, 16);
     REG_BG1CNT_BITFIELD.priority = 1;
     REG_BG1CNT_BITFIELD.screenSize = 1;
     GetBattleAnimBg1Data(&animBg);
@@ -281,7 +281,7 @@ void AnimTask_CreateSurfWave(u8 taskId)
     if (!IsContest())
     {
         REG_BG1CNT_BITFIELD.charBaseBlock = 1;
-        if (GetBattlerSide(gBattleAnimAttacker) == 1)
+        if (GetBattlerSide(gBattleAnimAttacker) == B_SIDE_OPPONENT)
             LZDecompressVram(&gBattleAnimBgTilemap_SurfOpponent, animBg.bgTilemap);
         else
             LZDecompressVram(&gBattleAnimBgTilemap_SurfPlayer, animBg.bgTilemap);
@@ -292,15 +292,15 @@ void AnimTask_CreateSurfWave(u8 taskId)
         RelocateBattleBgPal(animBg.paletteId, (u16 *)animBg.bgTilemap, 0, 1);
     }
     LZDecompressVram(&gBattleAnimBgImage_Surf, animBg.bgTiles);
-    if (gBattleAnimArgs[0] == 0)
-        LoadCompressedPalette(&gBattleAnimBgPalette_Surf, 16 * animBg.paletteId, 32);
+    if (gBattleAnimArgs[0] == ANIM_SURF_PAL_SURF)
+        LoadCompressedPalette(&gBattleAnimBgPalette_Surf, BG_PLTT_ID(animBg.paletteId), PLTT_SIZE_4BPP);
     else
-        LoadCompressedPalette(&gBattleAnimBackgroundImageMuddyWater_Pal, 16 * animBg.paletteId, 32);
+        LoadCompressedPalette(&gBattleAnimBackgroundImageMuddyWater_Pal, BG_PLTT_ID(animBg.paletteId), PLTT_SIZE_4BPP);
     taskId2 = CreateTask(AnimTask_SurfWaveScanlineEffect, gTasks[taskId].priority + 1);
     gTasks[taskId].data[15] = taskId2;
     gTasks[taskId2].data[0] = 0;
-    gTasks[taskId2].data[1] = 0x1000;
-    gTasks[taskId2].data[2] = 0x1000;
+    gTasks[taskId2].data[1] = BLDALPHA_BLEND(0, 16);
+    gTasks[taskId2].data[2] = BLDALPHA_BLEND(0, 16);
     if (IsContest())
     {
         *BGptrX = -80;
@@ -357,12 +357,12 @@ static void sub_80D3B60(u8 taskId)
     gTasks[taskId].data[2] += gTasks[taskId].data[1];
     if (++gTasks[taskId].data[5] == 4)
     {
-        rgbBuffer = gPlttBufferFaded[animBg.paletteId * 16 + 7];
+        rgbBuffer = gPlttBufferFaded[BG_PLTT_ID(animBg.paletteId) + 7];
         for (i = 6; i != 0; i--)
         {
-            gPlttBufferFaded[animBg.paletteId * 16 + 1 + i] = gPlttBufferFaded[animBg.paletteId * 16 + 1 + i - 1];
+            gPlttBufferFaded[BG_PLTT_ID(animBg.paletteId) + 1 + i] = gPlttBufferFaded[BG_PLTT_ID(animBg.paletteId) + 1 + i - 1];
         }
-        gPlttBufferFaded[animBg.paletteId * 16 + 1] = rgbBuffer;
+        gPlttBufferFaded[BG_PLTT_ID(animBg.paletteId) + 1] = rgbBuffer;
         gTasks[taskId].data[5] = 0;
     }
     if (++gTasks[taskId].data[6] > 1)
@@ -371,13 +371,13 @@ static void sub_80D3B60(u8 taskId)
         gTasks[taskId].data[6] = 0;
         if (++gTasks[taskId].data[3] <= 13)
         {
-            gTasks[gTasks[taskId].data[15]].data[1] = gTasks[taskId].data[3] | ((16 - gTasks[taskId].data[3]) << 8);
+            gTasks[gTasks[taskId].data[15]].data[1] = BLDALPHA_BLEND(gTasks[taskId].data[3], 16 - gTasks[taskId].data[3]);
             gTasks[taskId].data[4]++;
         }
         if (gTasks[taskId].data[3] > 54)
         {
             gTasks[taskId].data[4]--;
-            gTasks[gTasks[taskId].data[15]].data[1] = gTasks[taskId].data[4] | ((16 - gTasks[taskId].data[4]) << 8);
+            gTasks[gTasks[taskId].data[15]].data[1] = BLDALPHA_BLEND(gTasks[taskId].data[4], 16 - gTasks[taskId].data[4]);
         }
     }
     if (!(gTasks[gTasks[taskId].data[15]].data[1] & 0x1F))
@@ -392,7 +392,7 @@ static void sub_80D3B60(u8 taskId)
         *BGptrY = 0;
 
         REG_BLDCNT = 0;
-        REG_BLDALPHA = 0;
+        REG_BLDALPHA = BLDALPHA_BLEND(0, 0);
 
         gTasks[gTasks[taskId].data[15]].data[15] = 0xffff;
         DestroyAnimVisualTask(taskId);
@@ -644,8 +644,8 @@ static u8 GetWaterSpoutPowerForAnim(void)
 static void CreateWaterSpoutLaunchDroplets(struct Task *task, u8 taskId)
 {
     s16 i;
-    s16 attackerCoordX = GetBattlerSpriteCoord(gBattleAnimAttacker, 2);
-    s16 attackerCoordY = GetBattlerSpriteCoord(gBattleAnimAttacker, 3);
+    s16 attackerCoordX = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_X_2);
+    s16 attackerCoordY = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_Y_PIC_OFFSET);
     s16 trigIndex = 172;
     u8 subpriority = GetBattlerSpriteSubpriority(gBattleAnimAttacker) - 1;
     s16 increment = 4 - task->data[1];
@@ -732,18 +732,18 @@ static void AnimTask_WaterSpoutRain_Step(u8 taskId)
             }
             if (task->data[10] != 0 && task->data[13] == 0)
             {
-                gBattleAnimArgs[0] = 1;
+                gBattleAnimArgs[0] = ANIM_TARGET;
                 gBattleAnimArgs[1] = 0;
                 gBattleAnimArgs[2] = 12;
                 taskId2 = CreateTask(AnimTask_HorizontalShake, 80);
-                if (taskId2 != 0xFF)
+                if (taskId2 != TASK_NONE)
                 {
                     gTasks[taskId2].func(taskId2);
                     gAnimVisualTaskCount++;
                 }
-                gBattleAnimArgs[0] = 3;
+                gBattleAnimArgs[0] = ANIM_DEF_PARTNER;
                 taskId2 = CreateTask(AnimTask_HorizontalShake, 80);
-                if (taskId2 != 0xFF)
+                if (taskId2 != TASK_NONE)
                 {
                     gTasks[taskId2].func(taskId2);
                     gAnimVisualTaskCount++;
@@ -775,7 +775,7 @@ static void CreateWaterSpoutRainDroplet(struct Task *task, u8 taskId)
     }
     task->data[11]++;
     task->data[8] = (task->data[8] + 39) & 0xFF;
-    task->data[7] = ((task->data[7] * 0x41c64e6d + 0x3039) % task->data[5]) + task->data[4];
+    task->data[7] = (ISO_RANDOMIZE2(task->data[7]) % task->data[5]) + task->data[4];
 }
 
 static void AnimWaterSpoutRain(struct Sprite *sprite)
@@ -818,8 +818,8 @@ void AnimTask_WaterSport(u8 taskId)
 {
     struct Task *task = &gTasks[taskId];
 
-    task->data[3] = GetBattlerSpriteCoord(gBattleAnimAttacker, 2);
-    task->data[4] = GetBattlerSpriteCoord(gBattleAnimAttacker, 3);
+    task->data[3] = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_X_2);
+    task->data[4] = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_Y_PIC_OFFSET);
     task->data[7] = (GetBattlerSide(gBattleAnimAttacker) == B_SIDE_PLAYER) ? 1 : -1;
     if (IsContest())
         task->data[7] *= -1;
@@ -991,8 +991,8 @@ static void AnimWaterPulseRingBubble(struct Sprite *sprite)
 void AnimWaterPulseRing(struct Sprite *sprite)
 {
     InitSpritePosToAnimAttacker(sprite, TRUE);
-    sprite->data[1] = GetBattlerSpriteCoord(gBattleAnimTarget, 2);
-    sprite->data[2] = GetBattlerSpriteCoord(gBattleAnimTarget, 3);
+    sprite->data[1] = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_X_2);
+    sprite->data[2] = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_Y_PIC_OFFSET);
     sprite->data[3] = gBattleAnimArgs[2];
     sprite->data[4] = gBattleAnimArgs[3];
     sprite->callback = AnimWaterPulseRing_Step;
