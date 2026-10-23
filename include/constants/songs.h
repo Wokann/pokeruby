@@ -376,4 +376,6 @@
 
 #define MUS_ROUTE118  0x7FFF  // Map is split into 2 music sections. controlled by GetCurrLocationDefaultMusic().
 
+#define PHONEME_ID_NONE             0xFF
+
 #endif  // GUARD_CONSTANTS_SONGS_H
