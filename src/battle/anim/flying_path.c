@@ -66,8 +66,8 @@ const union AnimCmd *const gLeafBladeAnimTable[] =
 
 const struct SpriteTemplate gLeafBladeSpriteTemplate =
 {
-    .tileTag = 10063,
-    .paletteTag = 10063,
+    .tileTag = ANIM_TAG_LEAF,
+    .paletteTag = ANIM_TAG_LEAF,
     .oam = &gOamData_AffineOff_ObjNormal_16x16,
     .anims = gLeafBladeAnimTable,
     .images = NULL,
@@ -80,15 +80,15 @@ void AnimTask_LeafBlade(u8 taskId)
     struct Task *task = &gTasks[taskId];
 
     task->data[4] = GetBattlerSpriteSubpriority(gBattleAnimTarget) - 1;
-    task->data[6] = GetBattlerSpriteCoord(gBattleAnimTarget, 2);
-    task->data[7] = GetBattlerSpriteCoord(gBattleAnimTarget, 3);
-    task->data[10] = GetBattlerSpriteCoordAttr(gBattleAnimTarget, 1);
-    task->data[11] = GetBattlerSpriteCoordAttr(gBattleAnimTarget, 0);
-    task->data[5] = (GetBattlerSide(gBattleAnimTarget) == 1) ? 1 : -1;
+    task->data[6] = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_X_2);
+    task->data[7] = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_Y_PIC_OFFSET);
+    task->data[10] = GetBattlerSpriteCoordAttr(gBattleAnimTarget, BATTLER_COORD_ATTR_WIDTH);
+    task->data[11] = GetBattlerSpriteCoordAttr(gBattleAnimTarget, BATTLER_COORD_ATTR_HEIGHT);
+    task->data[5] = (GetBattlerSide(gBattleAnimTarget) == B_SIDE_OPPONENT) ? 1 : -1;
     task->data[9] = 0x38 - (task->data[5] * 64);
     task->data[8] = task->data[7] - task->data[9] + task->data[6];
     task->data[2] = CreateSprite(&gLeafBladeSpriteTemplate, task->data[8], task->data[9], task->data[4]);
-    if (task->data[2] == 0x40)
+    if (task->data[2] == MAX_SPRITES)
         DestroyAnimVisualTask(taskId);
 
     gSprites[task->data[2]].data[0] = 10;
@@ -110,7 +110,7 @@ static void AnimTask_LeafBlade_Step(u8 taskId)
     {
     case 4:
         AnimTask_LeafBlade_Step2(task, taskId);
-        if (TranslateAnimHorizontalArc(sprite) == 0)
+        if (TranslateAnimHorizontalArc(sprite) == FALSE)
         {
             break;
         }
@@ -122,7 +122,7 @@ static void AnimTask_LeafBlade_Step(u8 taskId)
         break;
     case 8:
         AnimTask_LeafBlade_Step2(task, taskId);
-        if (TranslateAnimHorizontalArc(sprite) == 0)
+        if (TranslateAnimHorizontalArc(sprite) == FALSE)
         {
             break;
         }
@@ -134,7 +134,7 @@ static void AnimTask_LeafBlade_Step(u8 taskId)
         break;
     case 0:
         AnimTask_LeafBlade_Step2(task, taskId);
-        if (TranslateAnimHorizontalArc(sprite) == 0)
+        if (TranslateAnimHorizontalArc(sprite) == FALSE)
             break;
 
         task->data[15] = 1;
@@ -160,7 +160,7 @@ static void AnimTask_LeafBlade_Step(u8 taskId)
         break;
     case 2:
         AnimTask_LeafBlade_Step2(task, taskId);
-        if (TranslateAnimHorizontalArc(sprite) == 0)
+        if (TranslateAnimHorizontalArc(sprite) == FALSE)
             break;
 
         task->data[15] = 3;
@@ -203,7 +203,7 @@ static void AnimTask_LeafBlade_Step(u8 taskId)
         break;
     case 6:
         AnimTask_LeafBlade_Step2(task, taskId);
-        if (TranslateAnimHorizontalArc(sprite) == 0)
+        if (TranslateAnimHorizontalArc(sprite) == FALSE)
             break;
 
         task->data[15] = 7;
@@ -246,7 +246,7 @@ static void AnimTask_LeafBlade_Step(u8 taskId)
         break;
     case 10:
         AnimTask_LeafBlade_Step2(task, taskId);
-        if (TranslateAnimHorizontalArc(sprite) == 0)
+        if (TranslateAnimHorizontalArc(sprite) == FALSE)
         {
             break;
         }
@@ -278,7 +278,7 @@ static void AnimTask_LeafBlade_Step(u8 taskId)
     }
     case 12:
         AnimTask_LeafBlade_Step2(task, taskId);
-        if (TranslateAnimHorizontalArc(sprite) != 0)
+        if (TranslateAnimHorizontalArc(sprite) != FALSE)
         {
             DestroySprite(sprite);
             task->data[0]++;
@@ -322,7 +322,7 @@ static void AnimTask_LeafBlade_Step2(struct Task *task, u8 taskId)
         spriteX = gSprites[task->data[2]].x + gSprites[task->data[2]].x2;
         spriteY = gSprites[task->data[2]].y + gSprites[task->data[2]].y2;
         spriteId = CreateSprite(&gLeafBladeSpriteTemplate, spriteX, spriteY, task->data[4]);
-        if (spriteId != 0x40)
+        if (spriteId != MAX_SPRITES)
         {
             gSprites[spriteId].data[6] = taskId;
             gSprites[spriteId].data[7] = 12;
