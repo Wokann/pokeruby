@@ -1,5 +1,6 @@
 #include "global.h"
 #include "battle_anim.h"
+#include "battle_anim_internal.h"
 #include "trig.h"
 #include "sound.h"
 
@@ -66,6 +67,8 @@ const s8 gTrickBagCoordinates[][3] =
 
 static void AnimTrickBag(struct Sprite *sprite)
 {
+    CMD_ARGS(initialY, waveOffset);
+
     int a;
     int b;
 
@@ -73,14 +76,14 @@ static void AnimTrickBag(struct Sprite *sprite)
     {
         if (!IsContest())
         {
-            sprite->data[1] = gBattleAnimArgs[1];
+            sprite->data[1] = cmd->waveOffset;
             sprite->x = 120;
         }
         else
         {
-            a = gBattleAnimArgs[1] - 32;
+            a = cmd->waveOffset - 32;
             if (a < 0)
-                b = gBattleAnimArgs[1] + 0xDF;
+                b = cmd->waveOffset + 0xDF;
             else
                 b = a;
 
@@ -88,8 +91,8 @@ static void AnimTrickBag(struct Sprite *sprite)
             sprite->x = 70;
         }
 
-        sprite->y = gBattleAnimArgs[0];
-        sprite->data[2] = gBattleAnimArgs[0];
+        sprite->y = cmd->initialY;
+        sprite->data[2] = cmd->initialY;
         sprite->data[4] = 20;
         sprite->x2 = Cos(sprite->data[1], 60);
         sprite->y2 = Sin(sprite->data[1], 20);
