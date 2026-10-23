@@ -5,6 +5,7 @@
 #include "sound.h"
 #include "main.h"
 #include "util.h"
+#include "palette.h"
 
 static void AnimBlendThinRing(struct Sprite *sprite);
 static void AnimHyperVoiceRing(struct Sprite *sprite);
@@ -214,15 +215,15 @@ static void AnimBlendThinRing(struct Sprite *sprite)
         battler = gBattleAnimTarget;
 
     r4 = gBattleAnimArgs[3] ^ 1;
-    if (IsDoubleBattle() && IsBattlerSpriteVisible(battler ^ 2))
+    if (IsDoubleBattle() && IsBattlerSpriteVisible(BATTLE_PARTNER(battler)))
     {
         SetAverageBattlerPositions(battler, r4, &x, &y);
         if (r4 == 0)
-            r4 = GetBattlerSpriteCoord(battler, 0);
+            r4 = GetBattlerSpriteCoord(battler, BATTLER_COORD_X);
         else
-            r4 = GetBattlerSpriteCoord(battler, 2);
+            r4 = GetBattlerSpriteCoord(battler, BATTLER_COORD_X_2);
 
-        if (GetBattlerSide(battler) != 0)
+        if (GetBattlerSide(battler) != B_SIDE_PLAYER)
             gBattleAnimArgs[0] -= (x - r4) - gBattleAnimArgs[0];  // This is weird.
         else
             gBattleAnimArgs[0] = x - r4;
@@ -265,30 +266,30 @@ static void AnimHyperVoiceRing(struct Sprite *sprite)
 
     if (gBattleAnimArgs[6] == 0)
     {
-        xCoordType = 0;
-        yCoordType = 1;
+        xCoordType = BATTLER_COORD_X;
+        yCoordType = BATTLER_COORD_Y;
     }
     else
     {
-        xCoordType = 2;
-        yCoordType = 3;
+        xCoordType = BATTLER_COORD_X_2;
+        yCoordType = BATTLER_COORD_Y_PIC_OFFSET;
     }
 
-    if (GetBattlerSide(battler1) != 0)
+    if (GetBattlerSide(battler1) != B_SIDE_PLAYER)
     {
         startX = GetBattlerSpriteCoord(battler1, xCoordType) + gBattleAnimArgs[0];
-        if (IsBattlerSpriteVisible(battler2 ^ 2))
-            sprite->subpriority = gSprites[gBattlerSpriteIds[battler2 ^ 2]].subpriority - 1;
+        if (IsBattlerSpriteVisible(BATTLE_PARTNER(battler2)))
+            sprite->subpriority = gSprites[gBattlerSpriteIds[BATTLE_PARTNER(battler2)]].subpriority - 1;
         else
             sprite->subpriority = gSprites[gBattlerSpriteIds[battler2]].subpriority - 1;
     }
     else
     {
         startX = GetBattlerSpriteCoord(battler1, xCoordType) - gBattleAnimArgs[0];
-        if (gMain.inBattle && IsBattlerSpriteVisible(battler1 ^ 2))
+        if (gMain.inBattle && IsBattlerSpriteVisible(BATTLE_PARTNER(battler1)))
         {
-            if (gSprites[gBattlerSpriteIds[battler1]].x < gSprites[gBattlerSpriteIds[battler1 ^ 2]].x)
-                sprite->subpriority = gSprites[gBattlerSpriteIds[battler1 ^ 2]].subpriority + 1;
+            if (gSprites[gBattlerSpriteIds[battler1]].x < gSprites[gBattlerSpriteIds[BATTLE_PARTNER(battler1)]].x)
+                sprite->subpriority = gSprites[gBattlerSpriteIds[BATTLE_PARTNER(battler1)]].subpriority + 1;
             else
                 sprite->subpriority = gSprites[gBattlerSpriteIds[battler1]].subpriority - 1;
         }
@@ -300,7 +301,7 @@ static void AnimHyperVoiceRing(struct Sprite *sprite)
     }
 
     startY = GetBattlerSpriteCoord(battler1, yCoordType) + gBattleAnimArgs[1];
-    if (gMain.inBattle && IsBattlerSpriteVisible(battler2 ^ 2))
+    if (gMain.inBattle && IsBattlerSpriteVisible(BATTLE_PARTNER(battler2)))
     {
         SetAverageBattlerPositions(battler2, gBattleAnimArgs[6], &x, &y);
     }
@@ -328,10 +329,10 @@ static void AnimHyperVoiceRing(struct Sprite *sprite)
 
 static void AnimUproarRing(struct Sprite *sprite)
 {
-    u8 index = IndexOfSpritePaletteTag(0x27DB);
+    u8 index = IndexOfSpritePaletteTag(ANIM_TAG_THIN_RING);
     if (index != 0xFF)
     {
-        BlendPalette(((index << 20) + 0x1010000) >> 16, 15, gBattleAnimArgs[5], gBattleAnimArgs[4]);
+        BlendPalette((OBJ_PLTT_ID(index) + 1), 15, gBattleAnimArgs[5], gBattleAnimArgs[4]);
     }
 
     StartSpriteAffineAnim(sprite, 1);
@@ -342,8 +343,8 @@ static void AnimUproarRing(struct Sprite *sprite)
 static void AnimSoftBoiledEgg(struct Sprite *sprite)
 {
     s16 r1;
-    InitSpritePosToAnimAttacker(sprite, 0);
-    r1 = (GetBattlerSide(gBattleAnimAttacker)) ? -0xA0 : 0xA0;
+    InitSpritePosToAnimAttacker(sprite, FALSE);
+    r1 = GetBattlerSide(gBattleAnimAttacker) != B_SIDE_PLAYER ? -0xA0 : 0xA0;
     sprite->data[0] = 0x380;
     sprite->data[1] = r1;
     sprite->data[7] = gBattleAnimArgs[2];
@@ -356,7 +357,7 @@ static void AnimSoftBoiledEgg_Step1(struct Sprite *sprite)
     sprite->y2 -= (sprite->data[0] >> 8);
     sprite->x2 = sprite->data[1] >> 8;
     sprite->data[0] -= 32;
-    add = (GetBattlerSide(gBattleAnimAttacker)) ? -0xA0 : 0xA0;
+    add = GetBattlerSide(gBattleAnimAttacker) != B_SIDE_PLAYER ? -0xA0 : 0xA0;
     sprite->data[1] += add;
     if (sprite->y2 > 0)
     {
@@ -405,8 +406,8 @@ static void AnimSoftBoiledEgg_Step3_Callback1(struct Sprite *sprite)
     {
         sprite->data[0] = 16;
         sprite->data[1] = 0;
-        REG_BLDCNT = 0x3F40;
-        REG_BLDALPHA = sprite->data[0];
+        REG_BLDCNT = BLDCNT_TGT2_ALL | BLDCNT_EFFECT_BLEND;
+        REG_BLDALPHA = BLDALPHA_BLEND((u16)sprite->data[0], 0);
         sprite->callback = AnimSoftBoiledEgg_Step3_Callback2;
     }
 }
@@ -416,7 +417,7 @@ static void AnimSoftBoiledEgg_Step3_Callback2(struct Sprite *sprite)
     if (sprite->data[1]++ % 3 == 0)
     {
         sprite->data[0]--;
-        REG_BLDALPHA = sprite->data[0] | ((16 - sprite->data[0]) << 8);
+        REG_BLDALPHA = BLDALPHA_BLEND(sprite->data[0], 16 - sprite->data[0]);
         if (sprite->data[0] == 0)
             sprite->callback = AnimSoftBoiledEgg_Step4;
     }
