@@ -23,23 +23,23 @@ const struct SpriteTemplate gProtectSpriteTemplate =
 
 static void AnimProtect(struct Sprite *sprite)
 {
-    if (IsContest() != 0)
+    if (IsContest() != FALSE)
     {
         gBattleAnimArgs[1] += 8;
     }
 
-    sprite->x = GetBattlerSpriteCoord2(gBattleAnimAttacker, 0) + gBattleAnimArgs[0];
-    sprite->y = GetBattlerSpriteCoord2(gBattleAnimAttacker, 1) + gBattleAnimArgs[1];
-    if (GetBattlerSide(gBattleAnimAttacker) == 0 || IsContest())
+    sprite->x = GetBattlerSpriteCoord2(gBattleAnimAttacker, BATTLER_COORD_X) + gBattleAnimArgs[0];
+    sprite->y = GetBattlerSpriteCoord2(gBattleAnimAttacker, BATTLER_COORD_Y) + gBattleAnimArgs[1];
+    if (GetBattlerSide(gBattleAnimAttacker) == B_SIDE_PLAYER || IsContest())
         sprite->oam.priority = GetBattlerSpriteBGPriority(gBattleAnimAttacker) + 1;
     else
         sprite->oam.priority = GetBattlerSpriteBGPriority(gBattleAnimAttacker);
 
     sprite->data[0] = gBattleAnimArgs[2];
-    sprite->data[2] = (IndexOfSpritePaletteTag(0x2828) << 4) + 0x100;
+    sprite->data[2] = OBJ_PLTT_ID(IndexOfSpritePaletteTag(ANIM_TAG_PROTECT));
     sprite->data[7] = 16;
-    REG_BLDCNT = 0x3F40;
-    REG_BLDALPHA = (sprite->data[7] << 8) | (16 - sprite->data[7]);
+    REG_BLDCNT = BLDCNT_TGT2_ALL | BLDCNT_EFFECT_BLEND;
+    REG_BLDALPHA = BLDALPHA_BLEND(16 - sprite->data[7], sprite->data[7]);
     sprite->callback = AnimProtect_Step;
 }
 
@@ -67,7 +67,7 @@ static void AnimProtect_Step(struct Sprite *sprite)
     {
         sprite->data[6] = 0;
         sprite->data[7] -= 1;
-        REG_BLDALPHA = (sprite->data[7] << 8) | (16 - sprite->data[7]);;
+        REG_BLDALPHA = BLDALPHA_BLEND(16 - sprite->data[7], sprite->data[7]);;
     }
 
     if (sprite->data[0] >0)
@@ -78,7 +78,7 @@ static void AnimProtect_Step(struct Sprite *sprite)
     {
         sprite->data[6] = 0;
         sprite->data[7]++;
-        REG_BLDALPHA = (sprite->data[7] << 8) | (16 - sprite->data[7]);
+        REG_BLDALPHA = BLDALPHA_BLEND(16 - sprite->data[7], sprite->data[7]);
         if (sprite->data[7] == 16)
         {
             sprite->invisible = TRUE;
