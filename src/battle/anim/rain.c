@@ -32,8 +32,8 @@ static const union AnimCmd *const sAnims_RainDrop[] =
 
 const struct SpriteTemplate gRainDropSpriteTemplate =
 {
-    .tileTag = 10115,
-    .paletteTag = 10115,
+    .tileTag = ANIM_TAG_RAIN_DROPS,
+    .paletteTag = ANIM_TAG_RAIN_DROPS,
     .oam = &gOamData_AffineOff_ObjNormal_16x32,
     .anims = sAnims_RainDrop,
     .images = NULL,
@@ -41,29 +41,39 @@ const struct SpriteTemplate gRainDropSpriteTemplate =
     .callback = AnimRainDrop,
 };
 
+#define tRaindropSpawnTimer    data[0]
+#define tRaindropUnused        data[1]
+#define tRaindropSpawnInterval data[2]
+#define tRaindropSpawnDuration data[3] // number of frames over which we spawn raindrops
+
 void AnimTask_CreateRaindrops(u8 taskId)
 {
-    if (gTasks[taskId].data[0] == 0)
+    if (gTasks[taskId].tRaindropSpawnTimer == 0)
     {
-        gTasks[taskId].data[1] = gBattleAnimArgs[0];
-        gTasks[taskId].data[2] = gBattleAnimArgs[1];
-        gTasks[taskId].data[3] = gBattleAnimArgs[2];
+        gTasks[taskId].tRaindropUnused = gBattleAnimArgs[0];
+        gTasks[taskId].tRaindropSpawnInterval = gBattleAnimArgs[1];
+        gTasks[taskId].tRaindropSpawnDuration = gBattleAnimArgs[2];
     }
 
-    gTasks[taskId].data[0]++;
+    gTasks[taskId].tRaindropSpawnTimer++;
 
-    if (gTasks[taskId].data[0] % gTasks[taskId].data[2] == 1)
+    if (gTasks[taskId].tRaindropSpawnTimer % gTasks[taskId].tRaindropSpawnInterval == 1)
     {
-        u8 x = Random() % 240;
-        u8 y = Random() % 80;
+        u8 x = Random() % DISPLAY_WIDTH;
+        u8 y = Random() % (DISPLAY_HEIGHT / 2);
         CreateSprite(&gRainDropSpriteTemplate, x, y, 4);
     }
 
-    if (gTasks[taskId].data[0] == gTasks[taskId].data[3])
+    if (gTasks[taskId].tRaindropSpawnTimer == gTasks[taskId].tRaindropSpawnDuration)
     {
         DestroyAnimVisualTask(taskId);
     }
 }
+
+#undef tRaindropSpawnTimer
+#undef tRaindropUnused
+#undef tRaindropSpawnInterval
+#undef tRaindropSpawnDuration
 
 static void AnimRainDrop(struct Sprite *sprite)
 {
