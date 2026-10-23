@@ -42,7 +42,7 @@ void sub_80F6C20(void)
 
     gPokenavStructPtr->unkD158 = 0;
 
-    for (i = 0; i < 56; i++)
+    for (i = 0; i < REMATCH_TABLE_ENTRIES; i++)
     {
         if (HasTrainerBeenFought(gRematchTable[i].trainerIds[0]))
         {
@@ -54,7 +54,7 @@ void sub_80F6C20(void)
         }
     }
 
-    for (i = 0; i < 13; i++)
+    for (i = 0; i < ARRAY_COUNT(sGymLeaderTrainersEye); i++)
     {
         {
             if (HasTrainerBeenFought(sGymLeaderTrainersEye[i].opponentId))
@@ -62,7 +62,7 @@ void sub_80F6C20(void)
                 gPokenavStructPtr->trainersEye[gPokenavStructPtr->unkD158].opponentId = sGymLeaderTrainersEye[i].opponentId;
                 gPokenavStructPtr->trainersEye[gPokenavStructPtr->unkD158].regionMapSectionId = sGymLeaderTrainersEye[i].regionMapSectionId;
                 gPokenavStructPtr->trainersEye[gPokenavStructPtr->unkD158].rematchNo = 0;
-                gPokenavStructPtr->trainersEye[gPokenavStructPtr->unkD158].rematchTableIdx = i + 0x38;
+                gPokenavStructPtr->trainersEye[gPokenavStructPtr->unkD158].rematchTableIdx = i + REMATCH_TABLE_ENTRIES;
                 gPokenavStructPtr->unkD158++;
             }
         }
@@ -128,8 +128,8 @@ void sub_80F6F10(void)
     gPokenavStructPtr->unkD15F = 0;
     REG_BLDCNT = BLDCNT_TGT1_BG3 | BLDCNT_EFFECT_DARKEN;
     REG_BLDY = 0;
-    REG_WININ = 0x3F3F;
-    REG_WINOUT = 0x1F1F;
+    REG_WININ = WININ_WIN0_ALL | WININ_WIN1_ALL;
+    REG_WINOUT = WINOUT_WIN01_BG_ALL | WINOUT_WIN01_OBJ | WINOUT_WINOBJ_BG_ALL | WINOUT_WINOBJ_OBJ;
     sub_80F6FB8(0);
 }
 
@@ -150,19 +150,19 @@ void sub_80F6FB8(bool8 a0)
 {
     if (!a0)
     {
-        REG_WIN0H = -0x1710;
-        REG_WIN0V = 0x888;
+        REG_WIN0H = WIN_RANGE(232, DISPLAY_WIDTH);
+        REG_WIN0V = WIN_RANGE(8, 136);
     }
     else
     {
-        REG_WIN0H = -0x1710;
-        REG_WIN0V = 0x818;
+        REG_WIN0H = WIN_RANGE(232, DISPLAY_WIDTH);
+        REG_WIN0V = WIN_RANGE(8, 24);
     }
 }
 
 void sub_80F6FFC(void)
 {
-    REG_BLDCNT = 0;
+    REG_BLDCNT = BLDCNT_EFFECT_NONE;
     REG_BLDY = 0;
 }
 
@@ -181,16 +181,16 @@ void sub_80F700C(u8 *str, u16 arg1)
 #endif
 
         str2[0] = EXT_CTRL_CODE_BEGIN;
-        str2[1] = 0x13;
+        str2[1] = EXT_CTRL_CODE_CLEAR_TO;
         str2[2] = 0x4B;
         str2 += 3;
         str2 = StringCopy(str2, trainer->trainerName);
     }
 
     str2[0] = EXT_CTRL_CODE_BEGIN;
-    str2[1] = 0x13;
+    str2[1] = EXT_CTRL_CODE_CLEAR_TO;
     str2[2] = 0x80;
-    str2[3] = 0xFF;
+    str2[3] = EOS;
 }
 
 void sub_80F708C(s8 a0)
@@ -259,5 +259,5 @@ bool8 sub_80F70FC(void)
 void CalculateNumAdditionalSparkles(u8 monIndex)
 {
     u8 sheen = GetMonData(&gPlayerParty[monIndex], MON_DATA_SHEEN);
-    gPokenavStructPtr->numSparkles[gPokenavStructPtr->loadId] = sheen != 255 ? sheen / 29 : 9;
+    gPokenavStructPtr->numSparkles[gPokenavStructPtr->loadId] = GET_NUM_CONDITION_SPARKLES(sheen);
 }
