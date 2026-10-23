@@ -1072,13 +1072,20 @@
 #define EC_WORD_UGLY           (EC_GROUP_TRENDY_SAYING << 9) | 0x20
 #define NUM_TRENDY_SAYINGS                                                 33
 
+#define EC_NUM_ALPHABET_GROUPS 27 // 26 (1 for each letter) + 1 (Others)
+#define EC_MASK_BITS 9
+#define EC_MASK_GROUP ((1 << (16 - EC_MASK_BITS)) - 1)
+#define EC_MASK_INDEX ((1 << EC_MASK_BITS) - 1)
+
 #define EC_POKEMON(mon) ((EC_GROUP_POKEMON << 9) | SPECIES_##mon)
 #define EC_POKEMON_NATIONAL(mon) ((EC_GROUP_POKEMON_NATIONAL << 9) | SPECIES_##mon)
 #define EC_MOVE(move) ((EC_GROUP_MOVE_1 << 9) | MOVE_##move)
 #define EC_MOVE2(move) ((EC_GROUP_MOVE_2 << 9) | MOVE_##move)
 
-#define EC_GROUP(word) ((word) >> 9)
-#define EC_INDEX(word) ((word) & 0x1FF)
+#define EC_GROUP(word) ((word) >> EC_MASK_BITS)
+#define EC_INDEX(word) ((word) & EC_MASK_INDEX)
+
+#define EC_WORD(group, index) ((((group) & EC_MASK_GROUP) << EC_MASK_BITS) | ((index) & EC_MASK_INDEX))
 
 #define EC_EMPTY_WORD 0xFFFF
 
