@@ -61,14 +61,14 @@ static void AnimViceGripPincer(struct Sprite *sprite)
     sprite->x += startXOffset;
     sprite->y += startYOffset;
     sprite->data[0] = 6;
-    sprite->data[2] = GetBattlerSpriteCoord(gBattleAnimTarget, 2) + endXOffset;
-    sprite->data[4] = GetBattlerSpriteCoord(gBattleAnimTarget, 3) + endYOffset;
+    sprite->data[2] = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_X_2) + endXOffset;
+    sprite->data[4] = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_Y_PIC_OFFSET) + endYOffset;
     sprite->callback = StartAnimLinearTranslation;
     StoreSpriteCallbackInData6(sprite, AnimViceGripPincer_Step);
 }
 
 static void AnimViceGripPincer_Step(struct Sprite *sprite)
 {
-    if (sprite->animEnded == 1)
+    if (sprite->animEnded)
         DestroyAnimSprite(sprite);
 }
