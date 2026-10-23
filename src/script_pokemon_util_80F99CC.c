@@ -1,5 +1,6 @@
 #include "global.h"
 #include "constants/rgb.h"
+#include "constants/moves.h"
 #include "choose_party.h"
 #include "contest.h"
 #include "data.h"
@@ -26,7 +27,7 @@ void ChooseContestMon(void)
     LockPlayerFieldControls();
     taskId = CreateTask((void *)OpenPartyMenuFromScriptContext, 0xA);
     gTasks[taskId].data[0] = PARTY_MENU_TYPE_CONTEST;
-    BeginNormalPaletteFade(0xFFFFFFFF, 0, 0, 16, RGB(0, 0, 0));
+    BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
 }
 
 void ChoosePartyMon(void)
@@ -36,7 +37,7 @@ void ChoosePartyMon(void)
     LockPlayerFieldControls();
     taskId = CreateTask((void *)OpenPartyMenuFromScriptContext, 0xA);
     gTasks[taskId].data[0] = PARTY_MENU_TYPE_CHOOSE_MON;
-    BeginNormalPaletteFade(0xFFFFFFFF, 0, 0, 16, RGB(0, 0, 0));
+    BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
 }
 
 void ChooseMonForMoveRelearner(void)
@@ -46,14 +47,14 @@ void ChooseMonForMoveRelearner(void)
     LockPlayerFieldControls();
     taskId = CreateTask((void *)OpenPartyMenuFromScriptContext, 0xA);
     gTasks[taskId].data[0] = PARTY_MENU_TYPE_MOVE_RELEARNER;
-    BeginNormalPaletteFade(0xFFFFFFFF, 0, 0, 16, RGB(0, 0, 0));
+    BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
 }
 
 void OpenPartyMenuFromScriptContext(u8 taskId)
 {
     if (!gPaletteFade.active)
     {
-        gPaletteFade.bufferTransferDisabled = 1;
+        gPaletteFade.bufferTransferDisabled = TRUE;
         OpenPartyMenu((u8) gTasks[taskId].data[0], 0);
         DestroyTask(taskId);
     }
@@ -85,7 +86,7 @@ bool8 SetupContestPartyMenu(void)
         ePartyMenu2.pmSetupState++;
         break;
     case 3:
-        if (sub_806BD58(ePartyMenu2.menuHandlerTaskId, ePartyMenu2.pmMonIndex) != 1)
+        if (sub_806BD58(ePartyMenu2.menuHandlerTaskId, ePartyMenu2.pmMonIndex) != TRUE)
         {
             ePartyMenu2.pmMonIndex++;
             break;
@@ -109,7 +110,7 @@ bool8 SetupContestPartyMenu(void)
         ePartyMenu2.pmSetupState++;
         break;
     case 7: // the only case that can return true.
-        if (DrawPartyMonBackground(ePartyMenu2.pmMonIndex) != 1)
+        if (DrawPartyMonBackground(ePartyMenu2.pmMonIndex) != TRUE)
         {
             ePartyMenu2.pmMonIndex++;
             break;
@@ -132,13 +133,13 @@ void sub_80F9C00(void)
     {
         switch (GetContestEntryEligibility(&gPlayerParty[slot]))
         {
-        case 0:
-        case 3:
-        case 4:
+        case CANT_ENTER_CONTEST:
+        case CANT_ENTER_CONTEST_EGG:
+        case CANT_ENTER_CONTEST_FAINTED:
             DrawMonDescriptorStatus(slot, 0x7E);
             break;
-        case 1:
-        case 2:
+        case CAN_ENTER_CONTEST_EQUAL_RANK:
+        case CAN_ENTER_CONTEST_HIGH_RANK:
             DrawMonDescriptorStatus(slot, 0x70);
             break;
         }
@@ -159,8 +160,8 @@ void HandleSelectPartyMenu(u8 taskId)
             break;
         case B_BUTTON:
             PlaySE(SE_SELECT);
-            gContestMonPartyIndex = 0xFF;
-            gSpecialVar_0x8004 = 0xFF;
+            gContestMonPartyIndex = PARTY_NOTHING_CHOSEN;
+            gSpecialVar_0x8004 = PARTY_NOTHING_CHOSEN;
             sub_8123138(taskId);
             break;
         }
@@ -193,7 +194,7 @@ bool8 SetupMoveTutorPartyMenu(void)
         ePartyMenu2.pmSetupState++;
         break;
     case 3:
-        if (sub_806BD58(ePartyMenu2.menuHandlerTaskId, ePartyMenu2.pmMonIndex) != 1)
+        if (sub_806BD58(ePartyMenu2.menuHandlerTaskId, ePartyMenu2.pmMonIndex) != TRUE)
         {
             ePartyMenu2.pmMonIndex++;
         }
@@ -216,7 +217,7 @@ bool8 SetupMoveTutorPartyMenu(void)
         ePartyMenu2.pmSetupState++;
         break;
     case 7: // the only case that can return true.
-        if (DrawPartyMonBackground(ePartyMenu2.pmMonIndex) != 1)
+        if (DrawPartyMonBackground(ePartyMenu2.pmMonIndex) != TRUE)
         {
             ePartyMenu2.pmMonIndex++;
         }
@@ -258,7 +259,7 @@ void HandleMoveTutorPartyMenu(u8 taskId)
             break;
         case B_BUTTON:
             PlaySE(SE_SELECT);
-            gSpecialVar_0x8004 = 0xFF;
+            gSpecialVar_0x8004 = PARTY_NOTHING_CHOSEN;
             sub_8123138(taskId);
         }
     }
@@ -266,7 +267,7 @@ void HandleMoveTutorPartyMenu(u8 taskId)
 
 void MoveDeleterChooseMoveToForget(void)
 {
-    ShowSelectMovePokemonSummaryScreen(&gPlayerParty[0], gSpecialVar_0x8004, gPlayerPartyCount - 1, CB2_ReturnToField, 0);
+    ShowSelectMovePokemonSummaryScreen(&gPlayerParty[0], gSpecialVar_0x8004, gPlayerPartyCount - 1, CB2_ReturnToField, MOVE_NONE);
     sMonSummaryScreen.mode = PSS_MODE_MOVE_DELETER;
     gFieldCallback = FieldCB_ContinueScriptHandleMusic;
 }
@@ -277,8 +278,8 @@ void GetNumMovesSelectedMonHas(void) // count pokemon moves
 
     gSpecialVar_Result = 0;
 
-    for (i = 0; i < 4; i++) // checks MOVE1-MOVE4
-        if (GetMonData(&gPlayerParty[gSpecialVar_0x8004], MON_DATA_MOVE1 + i))
+    for (i = 0; i < MAX_MON_MOVES; i++) // checks MOVE1-MOVE4
+        if (GetMonData(&gPlayerParty[gSpecialVar_0x8004], MON_DATA_MOVE1 + i) != MOVE_NONE)
             gSpecialVar_Result++;
 }
 
@@ -317,18 +318,18 @@ void MoveDeleterForgetMove(void)
 {
     u16 i;
 
-    SetMonMoveSlot(&gPlayerParty[gSpecialVar_0x8004], 0, gSpecialVar_0x8005);
+    SetMonMoveSlot(&gPlayerParty[gSpecialVar_0x8004], MOVE_NONE, gSpecialVar_0x8005);
     RemoveMonPPBonus(&gPlayerParty[gSpecialVar_0x8004], gSpecialVar_0x8005);
 
-    for (i = gSpecialVar_0x8005; i < 3; i++)
+    for (i = gSpecialVar_0x8005; i < MAX_MON_MOVES - 1; i++)
         ShiftMoveSlot(&gPlayerParty[gSpecialVar_0x8004], i, i + 1);
 }
 
 void IsSelectedMonEgg(void)
 {
     struct Pokemon *party = &gPlayerParty[gSpecialVar_0x8004];
-    gSpecialVar_Result = 0;
+    gSpecialVar_Result = FALSE;
 
     if (GetMonData(party, MON_DATA_IS_EGG))
-        gSpecialVar_Result = 1;
+        gSpecialVar_Result = TRUE;
 }
