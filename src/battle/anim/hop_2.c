@@ -2,6 +2,7 @@
 #include "battle_anim.h"
 #include "trig.h"
 #include "sound.h"
+#include "constants/songs.h"
 
 extern void InitItemBagData(struct Sprite *sprite, s16 c);
 extern bool8 moveAlongLinearPath(struct Sprite *sprite);
@@ -31,9 +32,9 @@ static void AnimItemSteal(struct Sprite *sprite)
     s16 attackerX;
     s16 attackerY;
     InitSpritePosToAnimTarget(sprite, FALSE);
-    attackerX = GetBattlerSpriteCoord(gBattleAnimAttacker, 0);
-    attackerY = GetBattlerSpriteCoord(gBattleAnimAttacker, 1);
-    if ((gBattleAnimTarget ^ 2) == gBattleAnimAttacker)
+    attackerX = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_X);
+    attackerY = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_Y);
+    if (BATTLE_PARTNER(gBattleAnimTarget) == gBattleAnimAttacker)
     {
         sprite->data[6] = attackerX;
         sprite->data[7] = attackerY + 10;
@@ -66,7 +67,7 @@ static void AnimItemSteal_Step3(struct Sprite *sprite)
     sprite->y2 = Sin(sprite->data[0] + 0x80, 30 - sprite->data[1] * 8);
     if (sprite->y2 == 0)
     {
-        PlaySE12WithPanning(0x7D, BattleAnimAdjustPanning(SOUND_PAN_TARGET));
+        PlaySE12WithPanning(SE_M_BUBBLE2, BattleAnimAdjustPanning(SOUND_PAN_TARGET));
     }
 
     if (moveAlongLinearPath(sprite))
@@ -74,6 +75,6 @@ static void AnimItemSteal_Step3(struct Sprite *sprite)
         sprite->y2 = 0;
         sprite->data[0] = 0;
         sprite->callback = AnimItemSteal_Step2;
-        PlaySE12WithPanning(0x7D, BattleAnimAdjustPanning(SOUND_PAN_ATTACKER));
+        PlaySE12WithPanning(SE_M_BUBBLE2, BattleAnimAdjustPanning(SOUND_PAN_ATTACKER));
     }
 }
