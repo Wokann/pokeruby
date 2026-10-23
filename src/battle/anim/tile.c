@@ -114,8 +114,8 @@ static void AnimConversion(struct Sprite *sprite)
 {
     if (sprite->data[0] == 0)
     {
-        sprite->x = GetBattlerSpriteCoord(gBattleAnimAttacker, 0) + gBattleAnimArgs[0];
-        sprite->y = GetBattlerSpriteCoord(gBattleAnimAttacker, 1) + gBattleAnimArgs[1];
+        sprite->x = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_X) + gBattleAnimArgs[0];
+        sprite->y = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_Y) + gBattleAnimArgs[1];
         if (IsContest())
             sprite->y += 10;
         sprite->data[0]++;
@@ -142,7 +142,7 @@ void AnimTask_ConversionAlphaBlend(u8 taskId)
         {
             gTasks[taskId].data[0] = 0;
             gTasks[taskId].data[1]++;
-            REG_BLDALPHA = (gTasks[taskId].data[1] << 8) | (16 - gTasks[taskId].data[1]);
+            REG_BLDALPHA = BLDALPHA_BLEND(16 - gTasks[taskId].data[1], gTasks[taskId].data[1]);
             if (gTasks[taskId].data[1] == 16)
                 gTasks[taskId].data[2]++;
         }
@@ -152,7 +152,7 @@ void AnimTask_ConversionAlphaBlend(u8 taskId)
 static void AnimConversion2(struct Sprite *sprite)
 {
     InitSpritePosToAnimTarget(sprite, FALSE);
-    sprite->animPaused = 1;
+    sprite->animPaused = TRUE;
     sprite->data[0] = gBattleAnimArgs[2];
     sprite->callback = AnimConversion2_Step;
 }
@@ -165,10 +165,10 @@ static void AnimConversion2_Step(struct Sprite *sprite)
     }
     else
     {
-        sprite->animPaused = 0;
+        sprite->animPaused = FALSE;
         sprite->data[0] = 30;
-        sprite->data[2] = GetBattlerSpriteCoord(gBattleAnimAttacker, 2);
-        sprite->data[4] = GetBattlerSpriteCoord(gBattleAnimAttacker, 3);
+        sprite->data[2] = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_X_2);
+        sprite->data[4] = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_Y_PIC_OFFSET);
         sprite->callback = StartAnimLinearTranslation;
         StoreSpriteCallbackInData6(sprite, DestroyAnimSprite);
     }
@@ -180,7 +180,7 @@ void AnimTask_Conversion2AlphaBlend(u8 taskId)
     {
         gTasks[taskId].data[0] = 0;
         gTasks[taskId].data[1]++;
-        REG_BLDALPHA = gTasks[taskId].data[1] | ((16 - gTasks[taskId].data[1]) << 8);
+        REG_BLDALPHA = BLDALPHA_BLEND(gTasks[taskId].data[1], 16 - gTasks[taskId].data[1]);
         if (gTasks[taskId].data[1] == 16)
             DestroyAnimVisualTask(taskId);
     }
@@ -191,10 +191,10 @@ static void UNUSED AnimTask_HideBattlersHealthbox(u8 taskId)
     u8 i;
     for (i = 0; i < gBattlersCount; i++)
     {
-        if (gBattleAnimArgs[0] == 1 && GetBattlerSide(i) == 0)
+        if (gBattleAnimArgs[0] == TRUE && GetBattlerSide(i) == B_SIDE_PLAYER)
             SetHealthboxSpriteInvisible(gHealthboxSpriteIds[i]);
 
-        if (gBattleAnimArgs[1] == 1 && GetBattlerSide(i) == 1)
+        if (gBattleAnimArgs[1] == TRUE && GetBattlerSide(i) == B_SIDE_OPPONENT)
             SetHealthboxSpriteInvisible(gHealthboxSpriteIds[i]);
     }
 
