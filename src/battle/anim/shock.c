@@ -57,10 +57,10 @@ const struct SpriteTemplate gZapCannonBallSpriteTemplate =
 
 static void AnimUnusedCirclingShock(struct Sprite *sprite)
 {
-    sprite->x = GetBattlerSpriteCoord(gBattleAnimTarget, 2);
-    sprite->y = GetBattlerSpriteCoord(gBattleAnimTarget, 3);
+    sprite->x = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_X_2);
+    sprite->y = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_Y_PIC_OFFSET);
 
-    if (GetBattlerSide(gBattleAnimAttacker) != 0)
+    if (GetBattlerSide(gBattleAnimAttacker) != B_SIDE_PLAYER)
     {
         sprite->x -= gBattleAnimArgs[0];
         sprite->y -= gBattleAnimArgs[1];
@@ -88,27 +88,27 @@ static void AnimSparkElectricity(struct Sprite *sprite)
 
     switch (gBattleAnimArgs[4])
     {
-    case 0:
+    case ANIM_ATTACKER:
         battler = gBattleAnimAttacker;
         break;
-    case 1:
+    case ANIM_TARGET:
     default:
         battler = gBattleAnimTarget;
         break;
-    case 2:
-        if (!IsBattlerSpriteVisible(gBattleAnimAttacker ^ 2))
+    case ANIM_ATK_PARTNER:
+        if (!IsBattlerSpriteVisible(BATTLE_PARTNER(gBattleAnimAttacker)))
         {
             battler = gBattleAnimAttacker;
         }
         else
         {
-            battler = gBattleAnimAttacker ^ 2;
+            battler = BATTLE_PARTNER(gBattleAnimAttacker);
         }
         break;
-    case 3:
-        if (IsBattlerSpriteVisible(gBattleAnimAttacker ^ 2))
+    case ANIM_DEF_PARTNER:
+        if (IsBattlerSpriteVisible(BATTLE_PARTNER(gBattleAnimAttacker)))
         {
-            battler = gBattleAnimTarget ^ 2;
+            battler = BATTLE_PARTNER(gBattleAnimTarget);
         }
         else
         {
@@ -119,13 +119,13 @@ static void AnimSparkElectricity(struct Sprite *sprite)
 
     if (gBattleAnimArgs[5] == 0)
     {
-        sprite->x = GetBattlerSpriteCoord(battler, 0);
-        sprite->y = GetBattlerSpriteCoord(battler, 1);
+        sprite->x = GetBattlerSpriteCoord(battler, BATTLER_COORD_X);
+        sprite->y = GetBattlerSpriteCoord(battler, BATTLER_COORD_Y);
     }
     else
     {
-        sprite->x = GetBattlerSpriteCoord(battler, 2);
-        sprite->y = GetBattlerSpriteCoord(battler, 3);
+        sprite->x = GetBattlerSpriteCoord(battler, BATTLER_COORD_X_2);
+        sprite->y = GetBattlerSpriteCoord(battler, BATTLER_COORD_Y_PIC_OFFSET);
     }
 
     sprite->x2 = (gSineTable[gBattleAnimArgs[0]] * gBattleAnimArgs[1]) >> 8;
