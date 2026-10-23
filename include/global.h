@@ -310,8 +310,8 @@ struct MauvilleManHipster
 struct MauvilleOldManTrader
 {
     u8 id;
-    u8 decorations[4];
-    u8 playerNames[4][11];
+    u8 decorations[NUM_TRADER_ITEMS];
+    u8 playerNames[NUM_TRADER_ITEMS][11];
     bool8 alreadyTraded;
 };
 

@@ -16,7 +16,7 @@
 #include "task.h"
 #include "trader.h"
 
-static const u8 * const sDefaultTraderNames[] =
+static const u8 * const sDefaultTraderNames[NUM_TRADER_ITEMS] =
 {
     gText_Tristan,
     gText_Philip,
@@ -24,7 +24,7 @@ static const u8 * const sDefaultTraderNames[] =
     gText_Roberto,
 };
 
-static const u8 sDefaultTraderDecorations[] =
+static const u8 sDefaultTraderDecorations[NUM_TRADER_ITEMS] =
 {
     DECOR_DUSKULL_DOLL,
     DECOR_BALL_CUSHION,
@@ -38,11 +38,11 @@ void sub_810993C(void)
     u8 buffer[12];
     struct MauvilleOldManTrader *trader = &gSaveBlock1.oldMan.trader;
 
-    for (i = 0; i < 3; i++)
+    for (i = 0; i < NUM_TRADER_ITEMS - 1; i++)
     {
-        for (j = i + 1; j < 4; j++)
+        for (j = i + 1; j < NUM_TRADER_ITEMS; j++)
         {
-            if (trader->decorations[i] == 0)
+            if (trader->decorations[i] == DECOR_NONE)
             {
                 u8 temp = trader->decorations[i];
                 trader->decorations[i] = trader->decorations[j];
@@ -63,7 +63,7 @@ void TraderSetup(void)
     trader->id = MAUVILLE_MAN_TRADER;
     trader->alreadyTraded = FALSE;
 
-    for (i = 0; i < 4; i++)
+    for (i = 0; i < NUM_TRADER_ITEMS; i++)
     {
         StringCopy(trader->playerNames[i], sDefaultTraderNames[i]);
         trader->decorations[i] = sDefaultTraderDecorations[i];
@@ -90,7 +90,7 @@ void CreateAvailableDecorationsMenu(u8 taskId)
     u8 numDecorations = 0;
     struct MauvilleOldManTrader *trader = &gSaveBlock1.oldMan.trader;
 
-    for (i = 0; i < 4; i++)
+    for (i = 0; i < NUM_TRADER_ITEMS; i++)
     {
         if (trader->decorations[i])
         {
@@ -100,7 +100,7 @@ void CreateAvailableDecorationsMenu(u8 taskId)
 
     Menu_DrawStdWindowFrame(0, 1, 12, numChoices * 2 + 2);
 
-    for (i = 0; i < 4; i++)
+    for (i = 0; i < NUM_TRADER_ITEMS; i++)
     {
         if (trader->decorations[i])
         {
@@ -159,7 +159,7 @@ void Task_HandleGetDecorationMenuInput(u8 taskId)
         gSpecialVar_0x8005 = Menu_GetCursorPos();
         if (gTasks[taskId].data[1] == gSpecialVar_0x8005)
         {
-            sub_8109B34(taskId, 0);
+            sub_8109B34(taskId, DECOR_NONE);
         }
         else
         {
@@ -170,7 +170,7 @@ void Task_HandleGetDecorationMenuInput(u8 taskId)
     else if (JOY_NEW(B_BUTTON))
     {
         PlaySE(SE_SELECT);
-        sub_8109B34(taskId, 0);
+        sub_8109B34(taskId, DECOR_NONE);
     }
 }
 
@@ -184,7 +184,7 @@ void DoesPlayerHaveNoDecorations(void)
 {
     u8 i;
 
-    for (i = 0; i < 8; i++)
+    for (i = 0; i < DECORCAT_COUNT; i++)
     {
         if (GetNumOwnedDecorationsInCategory(i))
         {
@@ -214,7 +214,7 @@ void TraderShowDecorationMenu(void)
 void sub_8109D04(u8 taskId)
 {
     Menu_DestroyCursor();
-    Menu_EraseWindowRect(0, 0, 29, 19);
+    Menu_EraseWindowRect(0, 0, DISPLAY_TILE_WIDTH - 1, DISPLAY_TILE_HEIGHT - 1);
     DestroyVerticalScrollIndicator(SCROLL_ARROW_UP);
     DestroyVerticalScrollIndicator(SCROLL_ARROW_DOWN);
     sub_80F9520(gUnknown_020388F7, 8);
@@ -236,8 +236,8 @@ void sub_8109D04(u8 taskId)
 void sub_8109DAC(u8 taskId)
 {
     Menu_DestroyCursor();
-    Menu_EraseWindowRect(0, 0, 29, 19);
-    gSpecialVar_0x8006 = 0;
+    Menu_EraseWindowRect(0, 0, DISPLAY_TILE_WIDTH - 1, DISPLAY_TILE_HEIGHT - 1);
+    gSpecialVar_0x8006 = DECOR_NONE;
     DestroyTask(taskId);
     ScriptContext_Enable();
 }
