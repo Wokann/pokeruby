@@ -22,7 +22,7 @@ const struct SpriteTemplate gMagentaHeartSpriteTemplate =
 static void AnimMagentaHeart(struct Sprite *sprite)
 {
     if (++sprite->data[0] == 1)
-        InitSpritePosToAnimAttacker(sprite, 0);
+        InitSpritePosToAnimAttacker(sprite, FALSE);
 
     sprite->x2 = Sin(sprite->data[1], 8);
     sprite->y2 = sprite->data[2] >> 8;
