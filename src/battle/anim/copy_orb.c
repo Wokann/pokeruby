@@ -1,5 +1,6 @@
 #include "global.h"
 #include "battle_anim.h"
+#include "battle_anim_internal.h"
 #include "trig.h"
 
 extern const union AnimCmd *const gPowerAbsorptionOrbAnimTable[];
@@ -38,18 +39,20 @@ const struct SpriteTemplate gMimicOrbSpriteTemplate =
 
 static void AnimMimicOrb(struct Sprite *sprite)
 {
+    CMD_ARGS(initialX, initialY);
+
     switch (sprite->data[0])
     {
     case 0:
     {
-        if (GetBattlerSide(gBattleAnimTarget) == 0)
+        if (GetBattlerSide(gBattleAnimTarget) == B_SIDE_PLAYER)
         {
-            s16 initialX = gBattleAnimArgs[0];
-            gBattleAnimArgs[0] = -initialX;
+            s16 initialX = cmd->initialX;
+            cmd->initialX = -initialX;
         }
 
-        sprite->x = GetBattlerSpriteCoord(gBattleAnimTarget, 0) + gBattleAnimArgs[0];
-        sprite->y = GetBattlerSpriteCoord(gBattleAnimTarget, 1) + gBattleAnimArgs[1];
+        sprite->x = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_X) + cmd->initialX;
+        sprite->y = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_Y) + cmd->initialY;
         sprite->invisible = TRUE;
         sprite->data[0]++;
         break;
@@ -61,8 +64,8 @@ static void AnimMimicOrb(struct Sprite *sprite)
         {
             ChangeSpriteAffineAnim(sprite, 1);
             sprite->data[0] = 25;
-            sprite->data[2] = GetBattlerSpriteCoord(gBattleAnimAttacker, 2);
-            sprite->data[4] = GetBattlerSpriteCoord(gBattleAnimAttacker, 3);
+            sprite->data[2] = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_X_2);
+            sprite->data[4] = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_Y_PIC_OFFSET);
             sprite->callback = InitAndRunAnimFastLinearTranslation;
             StoreSpriteCallbackInData6(sprite, DestroyAnimSprite);
             break;
