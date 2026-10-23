@@ -34,8 +34,8 @@ const struct SpriteTemplate gRazorWindTornadoSpriteTemplate =
 
 static void AnimRazorWindTornado(struct Sprite *sprite)
 {
-    InitSpritePosToAnimAttacker(sprite, 0);
-    if (GetBattlerSide(gBattleAnimAttacker) == 0)
+    InitSpritePosToAnimAttacker(sprite, FALSE);
+    if (GetBattlerSide(gBattleAnimAttacker) == B_SIDE_PLAYER)
         sprite->y += 16;
 
     sprite->data[0] = gBattleAnimArgs[4];
