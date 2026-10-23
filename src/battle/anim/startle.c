@@ -16,16 +16,16 @@ static const union AffineAnimCmd sAffineAnims_StretchBattlerUp[] =
 // target
 void AnimTask_StretchTargetUp(u8 taskId)
 {
-    u8 spriteId = GetAnimBattlerSpriteId(1);
+    u8 spriteId = GetAnimBattlerSpriteId(ANIM_TARGET);
     if (++gTasks[taskId].data[0] == 1)
     {
-        PrepareAffineAnimInTaskData(&gTasks[taskId], GetAnimBattlerSpriteId(1), sAffineAnims_StretchBattlerUp);
+        PrepareAffineAnimInTaskData(&gTasks[taskId], GetAnimBattlerSpriteId(ANIM_TARGET), sAffineAnims_StretchBattlerUp);
         gSprites[spriteId].x2 = 4;
     }
     else
     {
         gSprites[spriteId].x2 = -gSprites[spriteId].x2;
-        if (RunAffineAnimFromTaskData(&gTasks[taskId]) == 0)
+        if (!RunAffineAnimFromTaskData(&gTasks[taskId]))
         {
             gSprites[spriteId].x2 = 0;
             gSprites[spriteId].y2 = 0;
@@ -37,16 +37,16 @@ void AnimTask_StretchTargetUp(u8 taskId)
 // attacker
 void AnimTask_StretchAttackerUp(u8 taskId)
 {
-    u8 spriteId = GetAnimBattlerSpriteId(0);
+    u8 spriteId = GetAnimBattlerSpriteId(ANIM_ATTACKER);
     if (++gTasks[taskId].data[0] == 1)
     {
-        PrepareAffineAnimInTaskData(&gTasks[taskId], GetAnimBattlerSpriteId(0), sAffineAnims_StretchBattlerUp);
+        PrepareAffineAnimInTaskData(&gTasks[taskId], GetAnimBattlerSpriteId(ANIM_ATTACKER), sAffineAnims_StretchBattlerUp);
         gSprites[spriteId].x2 = 4;
     }
     else
     {
         gSprites[spriteId].x2 = -gSprites[spriteId].x2;
-        if (RunAffineAnimFromTaskData(&gTasks[taskId]) == 0)
+        if (!RunAffineAnimFromTaskData(&gTasks[taskId]))
         {
             gSprites[spriteId].x2 = 0;
             gSprites[spriteId].y2 = 0;
