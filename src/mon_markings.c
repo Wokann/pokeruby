@@ -8,6 +8,11 @@
 #include "sprite.h"
 #include "mon_markings.h"
 
+#define ANIM_CURSOR (NUM_MON_MARKINGS * 2)
+#define ANIM_TEXT   (ANIM_CURSOR + 1)
+#define SELECTION_OK NUM_MON_MARKINGS
+#define SELECTION_CANCEL (SELECTION_OK + 1)
+
 #ifdef GERMAN
 #define MENU_TEXT_SPRITE_X_OFFSET 24
 #else
@@ -20,14 +25,14 @@ static const u8 sMonMarkings_Gfx[] = INCBIN_U8("graphics/interface/mon_markings.
 static const struct OamData sOamData_MenuWindow =
 {
     .y = 0,
-    .affineMode = 0,
-    .objMode = 0,
-    .mosaic = 0,
-    .bpp = 0,
-    .shape = 0,
+    .affineMode = ST_OAM_AFFINE_OFF,
+    .objMode = ST_OAM_OBJ_NORMAL,
+    .mosaic = FALSE,
+    .bpp = ST_OAM_4BPP,
+    .shape = SPRITE_SHAPE(64x64),
     .x = 0,
     .matrixNum = 0,
-    .size = 3,
+    .size = SPRITE_SIZE(64x64),
     .tileNum = 0,
     .priority = 0,
     .paletteNum = 0,
@@ -37,14 +42,14 @@ static const struct OamData sOamData_MenuWindow =
 static const struct OamData sOamData_8x8 =
 {
     .y = 0,
-    .affineMode = 0,
-    .objMode = 0,
-    .mosaic = 0,
-    .bpp = 0,
-    .shape = 0,
+    .affineMode = ST_OAM_AFFINE_OFF,
+    .objMode = ST_OAM_OBJ_NORMAL,
+    .mosaic = FALSE,
+    .bpp = ST_OAM_4BPP,
+    .shape = SPRITE_SHAPE(8x8),
     .x = 0,
     .matrixNum = 0,
-    .size = 0,
+    .size = SPRITE_SIZE(8x8),
     .tileNum = 0,
     .priority = 0,
     .paletteNum = 0,
@@ -121,8 +126,8 @@ static const union AnimCmd *const sAnims_MenuSprite[] =
     sAnim_Marking_TriangleOn,
     sAnim_Marking_HeartOff,
     sAnim_Marking_HeartOn,
-    sAnim_Cursor,
-    sAnim_OKCancelText,
+    [ANIM_CURSOR] = sAnim_Cursor,
+    [ANIM_TEXT] = sAnim_OKCancelText,
 };
 
 static const union AnimCmd sAnim_MenuWindow_UpperHalf[] =
@@ -146,14 +151,14 @@ static const union AnimCmd *const sAnims_MenuWindow[] =
 static const struct OamData sOamData_MarkingCombo =
 {
     .y = 0,
-    .affineMode = 0,
-    .objMode = 0,
-    .mosaic = 0,
-    .bpp = 0,
-    .shape = 1,
+    .affineMode = ST_OAM_AFFINE_OFF,
+    .objMode = ST_OAM_OBJ_NORMAL,
+    .mosaic = FALSE,
+    .bpp = ST_OAM_4BPP,
+    .shape = SPRITE_SHAPE(32x8),
     .x = 0,
     .matrixNum = 0,
-    .size = 1,
+    .size = SPRITE_SIZE(32x8),
     .tileNum = 0,
     .priority = 0,
     .paletteNum = 0,
@@ -302,7 +307,7 @@ static void BufferMenuWindowTiles(void)
 static bool8 BufferMenuFrameTiles(void)
 {
     u16 i;
-    u8 *dest = sMenu->windowSpriteTiles + sMenu->tileLoadState * 0x100;
+    u8 *dest = sMenu->windowSpriteTiles + sMenu->tileLoadState * (TILE_SIZE_4BPP * 8);
 
     switch (sMenu->tileLoadState)
     {
@@ -352,7 +357,7 @@ void OpenMonMarkingsMenu(u8 markings, s16 x, s16 y)
     u16 i;
     sMenu->cursorPos = 0;
     sMenu->markings = markings;
-    for (i = 0; i < 4; i++)
+    for (i = 0; i < NUM_MON_MARKINGS; i++)
         sMenu->markingsArray[i] = (sMenu->markings >> i) & 1;
     DestroyMenuCursor();
     CreateMonMarkingsMenuSprites(x, y, sMenu->baseTileTag, sMenu->basePaletteTag);
@@ -370,14 +375,14 @@ void FreeMonMarkingsMenu(void)
     FreeSpritePaletteByTag(sMenu->basePaletteTag);
     FreeSpritePaletteByTag(sMenu->basePaletteTag + 1);
 
-    for (i = 0; i < 2; i++)
+    for (i = 0; i < ARRAY_COUNT(sMenu->windowSprites); i++)
     {
         if (!sMenu->windowSprites[i])
             return;
         DestroySprite(sMenu->windowSprites[i]);
     }
 
-    for (i = 0; i < 4; i++)
+    for (i = 0; i < NUM_MON_MARKINGS; i++)
     {
         if (!sMenu->markingSprites[i])
             return;
@@ -395,7 +400,7 @@ bool8 HandleMonMarkingsMenuInput(void)
     u16 i;
     struct SpriteSheet sheets[3] =
     {
-        { sMenu->windowSpriteTiles, 0x1000, sMenu->baseTileTag },
+        { sMenu->windowSpriteTiles, sizeof(sMenu->windowSpriteTiles), sMenu->baseTileTag },
         { gMonMarkingsMenu_Gfx, 0x520, sMenu->baseTileTag + 1 },
         { NULL, 0, 0 }
     };
@@ -412,7 +417,7 @@ bool8 HandleMonMarkingsMenuInput(void)
         PlaySE(SE_SELECT);
         pos = --sMenu->cursorPos;
         if (pos < 0)
-            sMenu->cursorPos = 5;
+            sMenu->cursorPos = SELECTION_CANCEL;
         return TRUE;
     }
 
@@ -421,7 +426,7 @@ bool8 HandleMonMarkingsMenuInput(void)
         s8 pos;
         PlaySE(SE_SELECT);
         pos = ++sMenu->cursorPos;
-        if (pos > 5)
+        if (pos > SELECTION_CANCEL)
             sMenu->cursorPos = 0;
         return TRUE;
     }
@@ -432,12 +437,12 @@ bool8 HandleMonMarkingsMenuInput(void)
 
         switch (sMenu->cursorPos)
         {
-        case 4:
+        case SELECTION_OK:
             sMenu->markings = 0;
-            for (i = 0; i < 4; i++)
+            for (i = 0; i < NUM_MON_MARKINGS; i++)
                 sMenu->markings |= sMenu->markingsArray[i] << i;
             return FALSE;
-        case 5:
+        case SELECTION_CANCEL:
             return FALSE;
         }
 
@@ -454,6 +459,8 @@ bool8 HandleMonMarkingsMenuInput(void)
     return TRUE;
 }
 
+#define sMarkingId data[0]
+
 static void CreateMonMarkingsMenuSprites(s16 x, s16 y, u16 baseTileTag, u16 basePaletteTag)
 {
     u16 i;
@@ -461,7 +468,7 @@ static void CreateMonMarkingsMenuSprites(s16 x, s16 y, u16 baseTileTag, u16 base
 
     struct SpriteSheet sheets[] =
     {
-        { sMenu->windowSpriteTiles, 0x1000, baseTileTag },
+        { sMenu->windowSpriteTiles, sizeof(sMenu->windowSpriteTiles), baseTileTag },
         { gMonMarkingsMenu_Gfx, 0x520, baseTileTag + 1 },
         { NULL, 0 }
     };
@@ -488,10 +495,10 @@ static void CreateMonMarkingsMenuSprites(s16 x, s16 y, u16 baseTileTag, u16 base
     AllocTilesForSpriteSheets(sheets);
     LoadSpritePalettes(palettes);
 
-    for (i = 0; i < 2; i++)
+    for (i = 0; i < ARRAY_COUNT(sMenu->windowSprites); i++)
     {
         spriteId = CreateSprite(&template, x + 32, y + 32, 2);
-        if (spriteId != 64)
+        if (spriteId != MAX_SPRITES)
         {
             sMenu->windowSprites[i] = &gSprites[spriteId];
             StartSpriteAnim(&gSprites[spriteId], i);
@@ -511,13 +518,13 @@ static void CreateMonMarkingsMenuSprites(s16 x, s16 y, u16 baseTileTag, u16 base
     template.callback = SpriteCB_Marking;
     template.oam = &sOamData_8x8;
 
-    for (i = 0; i < 4; i++)
+    for (i = 0; i < NUM_MON_MARKINGS; i++)
     {
         spriteId = CreateSprite(&template, x + 32, y + 16 + 16 * i, 1);
-        if (spriteId != 64)
+        if (spriteId != MAX_SPRITES)
         {
             sMenu->markingSprites[i] = &gSprites[spriteId];
-            gSprites[spriteId].data[0] = i;
+            gSprites[spriteId].sMarkingId = i;
         }
         else
         {
@@ -530,15 +537,15 @@ static void CreateMonMarkingsMenuSprites(s16 x, s16 y, u16 baseTileTag, u16 base
 
     spriteId = CreateSprite(&template, 0, 0, 1);
 
-    if (spriteId != 64)
+    if (spriteId != MAX_SPRITES)
     {
         sMenu->textSprite = &gSprites[spriteId];
-        sMenu->textSprite->oam.shape = ST_OAM_H_RECTANGLE;
-        sMenu->textSprite->oam.size = 3;
-        StartSpriteAnim(sMenu->textSprite, 9);
+        sMenu->textSprite->oam.shape = SPRITE_SHAPE(64x32);
+        sMenu->textSprite->oam.size = SPRITE_SIZE(64x32);
+        StartSpriteAnim(sMenu->textSprite, ANIM_TEXT);
         sMenu->textSprite->x = x + MENU_TEXT_SPRITE_X_OFFSET;
         sMenu->textSprite->y = y + 80;
-        CalcCenterToCornerVec(sMenu->textSprite, 1, 2, 0);
+        CalcCenterToCornerVec(sMenu->textSprite, SPRITE_SHAPE(32x16), SPRITE_SIZE(32x16), ST_OAM_AFFINE_OFF);
     }
     else
     {
@@ -557,11 +564,13 @@ static void SpriteCB_Dummy(struct Sprite *sprite)
 
 static void SpriteCB_Marking(struct Sprite *sprite)
 {
-    if (sMenu->markingsArray[sprite->data[0]])
-        StartSpriteAnim(sprite, 2 * sprite->data[0] + 1);
+    if (sMenu->markingsArray[sprite->sMarkingId])
+        StartSpriteAnim(sprite, 2 * sprite->sMarkingId + 1);
     else
-        StartSpriteAnim(sprite, 2 * sprite->data[0]);
+        StartSpriteAnim(sprite, 2 * sprite->sMarkingId);
 }
+
+#undef sMarkingId
 
 static void SpriteCB_Cursor(struct Sprite *sprite)
 {
@@ -572,7 +581,7 @@ struct Sprite *CreateMonMarkingAllCombosSprite(u16 tileTag, u16 paletteTag, cons
 {
     if (!palette)
         palette = sMonMarkings_Pal;
-    return CreateMarkingComboSprite(tileTag, paletteTag, palette, 16);
+    return CreateMarkingComboSprite(tileTag, paletteTag, palette, 1 << NUM_MON_MARKINGS);
 }
 
 struct Sprite *CreateMonMarkingComboSprite(u16 tileTag, u16 paletteTag, const u16 *palette)
@@ -586,7 +595,7 @@ static struct Sprite *CreateMarkingComboSprite(u16 tileTag, u16 paletteTag, cons
 {
     u8 spriteId;
     struct SpriteTemplate template;
-    struct SpriteSheet sheet = { sMonMarkings_Gfx, 0x80, tileTag };
+    struct SpriteSheet sheet = { sMonMarkings_Gfx, (TILE_SIZE_4BPP * 4), tileTag };
     struct SpritePalette sprPalette = { palette, paletteTag };
 
     template.tileTag = tileTag;
@@ -597,13 +606,13 @@ static struct Sprite *CreateMarkingComboSprite(u16 tileTag, u16 paletteTag, cons
     template.affineAnims = gDummySpriteAffineAnimTable;
     template.callback = SpriteCB_Dummy;
 
-    sheet.size = size * 0x80;
+    sheet.size = size * (TILE_SIZE_4BPP * 4);
 
     LoadSpriteSheet(&sheet);
     LoadSpritePalette(&sprPalette);
 
     spriteId = CreateSprite(&template, 0, 0, 0);
-    if (spriteId != 64)
+    if (spriteId != MAX_SPRITES)
         return  &gSprites[spriteId];
     else
         return NULL;
@@ -611,5 +620,5 @@ static struct Sprite *CreateMarkingComboSprite(u16 tileTag, u16 paletteTag, cons
 
 void UpdateMonMarkingTiles(u8 markings, void *dest)
 {
-    DmaCopy16Defvars(3, sMonMarkings_Gfx + markings * 0x80, dest, 0x80);
+    DmaCopy16Defvars(3, sMonMarkings_Gfx + markings * (TILE_SIZE_4BPP * 4), dest, (TILE_SIZE_4BPP * 4));
 }

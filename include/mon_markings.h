@@ -1,17 +1,19 @@
 #ifndef MON_MARKINGS_H
 #define MON_MARKINGS_H
 
+#define NUM_MON_MARKINGS 4
+
 struct MonMarkingsMenu
 {
     /*0x0000*/ u16 baseTileTag;
     /*0x0002*/ u16 basePaletteTag;
     /*0x0004*/ u8 markings; // bit flags
     /*0x0005*/ s8 cursorPos;
-    /*0x0006*/ bool8 markingsArray[4];
+    /*0x0006*/ bool8 markingsArray[NUM_MON_MARKINGS];
     /*0x000A*/ u8 cursorBaseY;
     /*0x000B*/ bool8 spriteSheetLoadRequired;
     /*0x000C*/ struct Sprite *windowSprites[2]; // upper and lower halves of menu window
-    /*0x0014*/ struct Sprite *markingSprites[4];
+    /*0x0014*/ struct Sprite *markingSprites[NUM_MON_MARKINGS];
     /*0x0024*/ struct Sprite *textSprite;
     /*0x0028*/ const u8 *frameTiles;
     /*0x002C*/ const u16 *framePalette;
