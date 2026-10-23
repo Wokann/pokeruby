@@ -48,8 +48,8 @@ static const union AffineAnimCmd *const sAffineAnims_SmallExplosion[] =
 
 static const struct SpriteTemplate sSmallExplosionSpriteTemplate =
 {
-    .tileTag = 10007,
-    .paletteTag = 10007,
+    .tileTag = ANIM_TAG_EXPLOSION_6,
+    .paletteTag = ANIM_TAG_EXPLOSION_6,
     .oam = &gOamData_AffineNormal_ObjNormal_32x32,
     .anims = sAnims_SmallExplosion,
     .images = NULL,
@@ -59,7 +59,7 @@ static const struct SpriteTemplate sSmallExplosionSpriteTemplate =
 
 static void AnimMovingClamp(struct Sprite *sprite)
 {
-    InitSpritePosToAnimAttacker(sprite, 1);
+    InitSpritePosToAnimAttacker(sprite, TRUE);
     sprite->data[0] = gBattleAnimArgs[2];
     sprite->data[1] = gBattleAnimArgs[3];
     sprite->data[5] = gBattleAnimArgs[4];
