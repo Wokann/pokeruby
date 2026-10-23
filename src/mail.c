@@ -3,6 +3,7 @@
 #include "mail.h"
 #include "data.h"
 #include "easy_chat.h"
+#include "constants/easy_chat.h"
 #include "event_data.h"
 #include "constants/items.h"
 #include "constants/species.h"
@@ -23,6 +24,13 @@
 #include "text.h"
 #include "scanline_effect.h"
 #include "ewram.h"
+
+enum {
+    ICON_TYPE_NONE,
+    ICON_TYPE_BEAD,
+    ICON_TYPE_DREAM,
+};
+
 struct MailLineLayout
 {
     u8 unk_0_0:2;
@@ -73,121 +81,120 @@ struct MailGraphics
     u16 textShadow;
 };
 
-static const u16 sBgColors[][2] =
-{
-    {0x6ACD, 0x51A5},
-    {0x45FC, 0x38D4},
+static const u16 sBgColors[GENDER_COUNT][2] = {
+    [MALE]   = { RGB(13, 22, 26), RGB(5, 13, 20) },
+    [FEMALE] = { RGB(28, 15, 17), RGB(20, 6, 14) }
 };
 
 static const struct MailGraphics sMailGraphics[] =
 {
-    {
+    [ITEM_TO_MAIL(ITEM_ORANGE_MAIL)] = {
         .palette = gMailPalette_Orange,
         .tiles = gMailTiles_Orange,
         .tileMap = gMailTilemap_Orange,
         .var0C = 0x2C0,
         .var0E = 0,
-        .textColor = 0x294A,
-        .textShadow = 0x6739,
+        .textColor = RGB(10, 10, 10),
+        .textShadow = RGB(25, 25, 25),
     },
-    {
+    [ITEM_TO_MAIL(ITEM_HARBOR_MAIL)] = {
         .palette = gMailPalette_Harbor,
         .tiles = gMailTiles_Harbor,
         .tileMap = gMailTilemap_Harbor,
         .var0C = 0x2E0,
         .var0E = 0,
-        .textColor = 0x7FFF,
-        .textShadow = 0x4631,
+        .textColor = RGB_WHITE,
+        .textShadow = RGB(17, 17, 17),
     },
-    {
+    [ITEM_TO_MAIL(ITEM_GLITTER_MAIL)] = {
         .palette = gMailPalette_Glitter,
         .tiles = gMailTiles_Glitter,
         .tileMap = gMailTilemap_Glitter,
         .var0C = 0x400,
         .var0E = 0,
-        .textColor = 0x294A,
-        .textShadow = 0x6739,
+        .textColor = RGB(10, 10, 10),
+        .textShadow = RGB(25, 25, 25),
     },
-    {
+    [ITEM_TO_MAIL(ITEM_MECH_MAIL)] = {
         .palette = gMailPalette_Mech,
         .tiles = gMailTiles_Mech,
         .tileMap = gMailTilemap_Mech,
         .var0C = 0x1E0,
         .var0E = 0,
-        .textColor = 0x7FFF,
-        .textShadow = 0x4631,
+        .textColor = RGB_WHITE,
+        .textShadow = RGB(17, 17, 17),
     },
-    {
+    [ITEM_TO_MAIL(ITEM_WOOD_MAIL)] = {
         .palette = gMailPalette_Wood,
         .tiles = gMailTiles_Wood,
         .tileMap = gMailTilemap_Wood,
         .var0C = 0x2E0,
         .var0E = 0,
-        .textColor = 0x7FFF,
-        .textShadow = 0x4631,
+        .textColor = RGB_WHITE,
+        .textShadow = RGB(17, 17, 17),
     },
-    {
+    [ITEM_TO_MAIL(ITEM_WAVE_MAIL)] = {
         .palette = gMailPalette_Wave,
         .tiles = gMailTiles_Wave,
         .tileMap = gMailTilemap_Wave,
         .var0C = 0x300,
         .var0E = 0,
-        .textColor = 0x294A,
-        .textShadow = 0x6739,
+        .textColor = RGB(10, 10, 10),
+        .textShadow = RGB(25, 25, 25),
     },
-    {
+    [ITEM_TO_MAIL(ITEM_BEAD_MAIL)] = {
         .palette = gMailPalette_Bead,
         .tiles = gMailTiles_Bead,
         .tileMap = gMailTilemap_Bead,
         .var0C = 0x140,
         .var0E = 0,
-        .textColor = 0x7FFF,
-        .textShadow = 0x4631,
+        .textColor = RGB_WHITE,
+        .textShadow = RGB(17, 17, 17),
     },
-    {
+    [ITEM_TO_MAIL(ITEM_SHADOW_MAIL)] = {
         .palette = gMailPalette_Shadow,
         .tiles = gMailTiles_Shadow,
         .tileMap = gMailTilemap_Shadow,
         .var0C = 0x300,
         .var0E = 0,
-        .textColor = 0x7FFF,
-        .textShadow = 0x4631,
+        .textColor = RGB_WHITE,
+        .textShadow = RGB(17, 17, 17),
     },
-    {
+    [ITEM_TO_MAIL(ITEM_TROPIC_MAIL)] = {
         .palette = gMailPalette_Tropic,
         .tiles = gMailTiles_Tropic,
         .tileMap = gMailTilemap_Tropic,
         .var0C = 0x220,
         .var0E = 0,
-        .textColor = 0x294A,
-        .textShadow = 0x6739,
+        .textColor = RGB(10, 10, 10),
+        .textShadow = RGB(25, 25, 25),
     },
-    {
+    [ITEM_TO_MAIL(ITEM_DREAM_MAIL)] = {
         .palette = gMailPalette_Dream,
         .tiles = gMailTiles_Dream,
         .tileMap = gMailTilemap_Dream,
         .var0C = 0x340,
         .var0E = 0,
-        .textColor = 0x294A,
-        .textShadow = 0x6739,
+        .textColor = RGB(10, 10, 10),
+        .textShadow = RGB(25, 25, 25),
     },
-    {
+    [ITEM_TO_MAIL(ITEM_FAB_MAIL)] = {
         .palette = gMailPalette_Fab,
         .tiles = gMailTiles_Fab,
         .tileMap = gMailTilemap_Fab,
         .var0C = 0x2A0,
         .var0E = 0,
-        .textColor = 0x294A,
-        .textShadow = 0x6739,
+        .textColor = RGB(10, 10, 10),
+        .textShadow = RGB(25, 25, 25),
     },
-    {
+    [ITEM_TO_MAIL(ITEM_RETRO_MAIL)] = {
         .palette = gMailPalette_Retro,
         .tiles = gMailTiles_Retro,
         .tileMap = gMailTilemap_Retro,
         .var0C = 0x520,
         .var0E = 0,
-        .textColor = 0x294A,
-        .textShadow = 0x6739,
+        .textColor = RGB(10, 10, 10),
+        .textShadow = RGB(25, 25, 25),
     },
 };
 
@@ -200,18 +207,18 @@ static const struct MailLineLayout sLineLayouts_Wide[] =
 
 static const struct MailLayout sMailLayouts_Wide[] =
 {
-    {3, 15, 27, 4, 3, sLineLayouts_Wide},
-    {3, 15, 27, 4, 3, sLineLayouts_Wide},
-    {3, 15, 27, 4, 3, sLineLayouts_Wide},
-    {3, 15, 27, 4, 3, sLineLayouts_Wide},
-    {3, 15, 27, 4, 3, sLineLayouts_Wide},
-    {3, 15, 27, 4, 3, sLineLayouts_Wide},
-    {3, 15, 27, 4, 3, sLineLayouts_Wide},
-    {3, 15, 27, 4, 3, sLineLayouts_Wide},
-    {3, 15, 27, 4, 3, sLineLayouts_Wide},
-    {3, 15, 27, 4, 3, sLineLayouts_Wide},
-    {3, 16, 27, 4, 3, sLineLayouts_Wide},
-    {3, 15, 27, 4, 3, sLineLayouts_Wide},
+    [ITEM_TO_MAIL(ITEM_ORANGE_MAIL)] = {ARRAY_COUNT(sLineLayouts_Wide), 15, 27, 4, 3, sLineLayouts_Wide},
+    [ITEM_TO_MAIL(ITEM_HARBOR_MAIL)] = {ARRAY_COUNT(sLineLayouts_Wide), 15, 27, 4, 3, sLineLayouts_Wide},
+    [ITEM_TO_MAIL(ITEM_GLITTER_MAIL)] = {ARRAY_COUNT(sLineLayouts_Wide), 15, 27, 4, 3, sLineLayouts_Wide},
+    [ITEM_TO_MAIL(ITEM_MECH_MAIL)] = {ARRAY_COUNT(sLineLayouts_Wide), 15, 27, 4, 3, sLineLayouts_Wide},
+    [ITEM_TO_MAIL(ITEM_WOOD_MAIL)] = {ARRAY_COUNT(sLineLayouts_Wide), 15, 27, 4, 3, sLineLayouts_Wide},
+    [ITEM_TO_MAIL(ITEM_WAVE_MAIL)] = {ARRAY_COUNT(sLineLayouts_Wide), 15, 27, 4, 3, sLineLayouts_Wide},
+    [ITEM_TO_MAIL(ITEM_BEAD_MAIL)] = {ARRAY_COUNT(sLineLayouts_Wide), 15, 27, 4, 3, sLineLayouts_Wide},
+    [ITEM_TO_MAIL(ITEM_SHADOW_MAIL)] = {ARRAY_COUNT(sLineLayouts_Wide), 15, 27, 4, 3, sLineLayouts_Wide},
+    [ITEM_TO_MAIL(ITEM_TROPIC_MAIL)] = {ARRAY_COUNT(sLineLayouts_Wide), 15, 27, 4, 3, sLineLayouts_Wide},
+    [ITEM_TO_MAIL(ITEM_DREAM_MAIL)] = {ARRAY_COUNT(sLineLayouts_Wide), 15, 27, 4, 3, sLineLayouts_Wide},
+    [ITEM_TO_MAIL(ITEM_FAB_MAIL)] = {ARRAY_COUNT(sLineLayouts_Wide), 16, 27, 4, 3, sLineLayouts_Wide},
+    [ITEM_TO_MAIL(ITEM_RETRO_MAIL)] = {ARRAY_COUNT(sLineLayouts_Wide), 15, 27, 4, 3, sLineLayouts_Wide},
 };
 
 static const struct MailLineLayout sLineLayouts_Tall[] =
@@ -225,18 +232,18 @@ static const struct MailLineLayout sLineLayouts_Tall[] =
 
 static const struct MailLayout sMailLayouts_Tall[] =
 {
-    {5, 15, 15, 4, 3, sLineLayouts_Tall},
-    {5, 15, 15, 4, 3, sLineLayouts_Tall},
-    {5, 15, 16, 4, 3, sLineLayouts_Tall},
-    {5, 15, 15, 4, 3, sLineLayouts_Tall},
-    {5, 15, 15, 4, 3, sLineLayouts_Tall},
-    {5, 15, 16, 4, 3, sLineLayouts_Tall},
-    {5, 15, 16, 4, 3, sLineLayouts_Tall},
-    {5, 15, 15, 4, 3, sLineLayouts_Tall},
-    {5, 15, 15, 4, 3, sLineLayouts_Tall},
-    {5, 15, 15, 4, 3, sLineLayouts_Tall},
-    {5, 16, 15, 4, 3, sLineLayouts_Tall},
-    {5, 15, 15, 4, 3, sLineLayouts_Tall},
+    [ITEM_TO_MAIL(ITEM_ORANGE_MAIL)] = {ARRAY_COUNT(sLineLayouts_Tall), 15, 15, 4, 3, sLineLayouts_Tall},
+    [ITEM_TO_MAIL(ITEM_HARBOR_MAIL)] = {ARRAY_COUNT(sLineLayouts_Tall), 15, 15, 4, 3, sLineLayouts_Tall},
+    [ITEM_TO_MAIL(ITEM_GLITTER_MAIL)] = {ARRAY_COUNT(sLineLayouts_Tall), 15, 16, 4, 3, sLineLayouts_Tall},
+    [ITEM_TO_MAIL(ITEM_MECH_MAIL)] = {ARRAY_COUNT(sLineLayouts_Tall), 15, 15, 4, 3, sLineLayouts_Tall},
+    [ITEM_TO_MAIL(ITEM_WOOD_MAIL)] = {ARRAY_COUNT(sLineLayouts_Tall), 15, 15, 4, 3, sLineLayouts_Tall},
+    [ITEM_TO_MAIL(ITEM_WAVE_MAIL)] = {ARRAY_COUNT(sLineLayouts_Tall), 15, 16, 4, 3, sLineLayouts_Tall},
+    [ITEM_TO_MAIL(ITEM_BEAD_MAIL)] = {ARRAY_COUNT(sLineLayouts_Tall), 15, 16, 4, 3, sLineLayouts_Tall},
+    [ITEM_TO_MAIL(ITEM_SHADOW_MAIL)] = {ARRAY_COUNT(sLineLayouts_Tall), 15, 15, 4, 3, sLineLayouts_Tall},
+    [ITEM_TO_MAIL(ITEM_TROPIC_MAIL)] = {ARRAY_COUNT(sLineLayouts_Tall), 15, 15, 4, 3, sLineLayouts_Tall},
+    [ITEM_TO_MAIL(ITEM_DREAM_MAIL)] = {ARRAY_COUNT(sLineLayouts_Tall), 15, 15, 4, 3, sLineLayouts_Tall},
+    [ITEM_TO_MAIL(ITEM_FAB_MAIL)] = {ARRAY_COUNT(sLineLayouts_Tall), 16, 15, 4, 3, sLineLayouts_Tall},
+    [ITEM_TO_MAIL(ITEM_RETRO_MAIL)] = {ARRAY_COUNT(sLineLayouts_Tall), 15, 15, 4, 3, sLineLayouts_Tall},
 };
 
 #if DEBUG
@@ -324,50 +331,50 @@ void ReadMail(struct Mail *mail, MainCallback exitCallback, bool8 hasText)
 #endif
     {
         sMailRead->language = GAME_LANGUAGE;
-        sMailRead->international = 1;
+        sMailRead->international = TRUE;
         sMailRead->unusedParserSingle = CopyEasyChatWord;
         sMailRead->unusedParserMultiple = ConvertEasyChatWordsToString;
         if (IS_ITEM_MAIL(mail->itemId))
         {
-            sMailRead->mailType = mail->itemId - 0x79;
+            sMailRead->mailType = ITEM_TO_MAIL(mail->itemId);
         }
         else
         {
-            sMailRead->mailType = 0;
+            sMailRead->mailType = ITEM_TO_MAIL(FIRST_MAIL_INDEX);
             hasText = FALSE;
         }
     }
 
     switch (sMailRead->international)
     {
-    case 0:
+    case FALSE:
     default:
         sMailRead->layout = &sMailLayouts_Wide[sMailRead->mailType];
         break;
-    case 1:
+    case TRUE:
         sMailRead->layout = &sMailLayouts_Tall[sMailRead->mailType];
         break;
     }
 
     species = MailSpeciesToSpecies(mail->species, buffer);
-    if (species >= 1 && species <= 411)
+    if (species > SPECIES_NONE && species < NUM_SPECIES)
     {
         switch (sMailRead->mailType)
         {
-        case 6:
-            sMailRead->iconType = 1;
+        case ITEM_TO_MAIL(ITEM_BEAD_MAIL):
+            sMailRead->iconType = ICON_TYPE_BEAD;
             break;
-        case 9:
-            sMailRead->iconType = 2;
+        case ITEM_TO_MAIL(ITEM_DREAM_MAIL):
+            sMailRead->iconType = ICON_TYPE_DREAM;
             break;
         default:
-            sMailRead->iconType = 0;
+            sMailRead->iconType = ICON_TYPE_NONE;
             break;
         }
     }
     else
     {
-        sMailRead->iconType = 0;
+        sMailRead->iconType = ICON_TYPE_NONE;
     }
 
     sMailRead->mail = mail;
@@ -387,7 +394,7 @@ static bool8 MailReadBuildGraphics(void)
     case 0:
         SetVBlankCallback(NULL);
         ScanlineEffect_Stop();
-        REG_DISPCNT = 0;
+        REG_DISPCNT = DISPCNT_MODE_0;
         RETURN_UP_STATE;
 
     case 1: CpuFill16(0, (void *)OAM, OAM_SIZE);
@@ -415,8 +422,8 @@ static bool8 MailReadBuildGraphics(void)
         REG_BG2HOFS = 0;
         REG_BG3HOFS = 0;
         REG_BG3VOFS = 0;
-        REG_BLDCNT = 0;
-        REG_BLDALPHA = 0;
+        REG_BLDCNT = BLDCNT_EFFECT_NONE;
+        REG_BLDALPHA = BLDALPHA_BLEND(0, 0);
         RETURN_UP_STATE;
 
     case 6:
@@ -438,41 +445,41 @@ static bool8 MailReadBuildGraphics(void)
         Menu_EraseScreen();
         RETURN_UP_STATE;
 
-    case 10: CpuFill16(1, (void *)(VRAM + 0x4800), 0x800);
+    case 10: CpuFill16(1, BG_SCREEN_ADDR(9), BG_SCREEN_SIZE);
         RETURN_UP_STATE;
 
     case 11:
-        LoadPalette(sMailGraphics[sMailRead->mailType].palette, 0, 16 * 2);
+        LoadPalette(sMailGraphics[sMailRead->mailType].palette, BG_PLTT_ID(0), PLTT_SIZE_4BPP);
         RETURN_UP_STATE;
 
     case 12:
-        LZ77UnCompVram(sMailGraphics[sMailRead->mailType].tileMap, (void *)(VRAM + 0x4000));
+        LZ77UnCompVram(sMailGraphics[sMailRead->mailType].tileMap, BG_SCREEN_ADDR(8));
         RETURN_UP_STATE;
 
     case 13:
-        LZ77UnCompVram(sMailGraphics[sMailRead->mailType].tiles, (void *)(VRAM));
+        LZ77UnCompVram(sMailGraphics[sMailRead->mailType].tiles, BG_CHAR_ADDR(0));
 
-        gPlttBufferUnfaded[241] = sMailGraphics[sMailRead->mailType].textColor;
-        gPlttBufferUnfaded[248] = sMailGraphics[sMailRead->mailType].textShadow;
-        gPlttBufferUnfaded[10] = sBgColors[gSaveBlock2.playerGender][0];
-        gPlttBufferUnfaded[11] = sBgColors[gSaveBlock2.playerGender][1];
+        gPlttBufferUnfaded[BG_PLTT_ID(15) + 1] = sMailGraphics[sMailRead->mailType].textColor;
+        gPlttBufferUnfaded[BG_PLTT_ID(15) + 8] = sMailGraphics[sMailRead->mailType].textShadow;
+        gPlttBufferUnfaded[BG_PLTT_ID(0) + 10] = sBgColors[gSaveBlock2.playerGender][0];
+        gPlttBufferUnfaded[BG_PLTT_ID(0) + 11] = sBgColors[gSaveBlock2.playerGender][1];
         RETURN_UP_STATE;
 
     case 14:
-        if (sMailRead->hasText != 0)
+        if (sMailRead->hasText != FALSE)
         {
             BufferMailText();
         }
         RETURN_UP_STATE;
 
     case 15:
-        if (sMailRead->hasText != 0)
+        if (sMailRead->hasText != FALSE)
         {
             PrintMailText();
         }
 
         SetVBlankCallback(VBlankCB_MailRead);
-        gPaletteFade.bufferTransferDisabled = 1;
+        gPaletteFade.bufferTransferDisabled = TRUE;
         RETURN_UP_STATE;
 
     case 16:
@@ -483,12 +490,12 @@ static bool8 MailReadBuildGraphics(void)
 
         switch (sMailRead->iconType)
         {
-        case 1:
+        case ICON_TYPE_BEAD:
             LoadMonIconPalette(icon);
             sMailRead->monIconSpriteId = CreateMonIconNoPersonality(icon, SpriteCallbackDummy, 96, 128, 0);
             break;
 
-        case 2:
+        case ICON_TYPE_DREAM:
             LoadMonIconPalette(icon);
             sMailRead->monIconSpriteId = CreateMonIconNoPersonality(icon, SpriteCallbackDummy, 40, 128, 0);
             break;
@@ -507,10 +514,10 @@ static bool8 MailReadBuildGraphics(void)
         REG_BG0CNT = BGCNT_PRIORITY(0) | BGCNT_CHARBASE(2) | BGCNT_SCREENBASE(31) | BGCNT_16COLOR | BGCNT_TXT256x512;
         REG_BG1CNT = BGCNT_PRIORITY(1) | BGCNT_CHARBASE(0) | BGCNT_SCREENBASE(8)  | BGCNT_16COLOR | BGCNT_TXT256x256;
         REG_BG2CNT = BGCNT_PRIORITY(2) | BGCNT_CHARBASE(0) | BGCNT_SCREENBASE(9)  | BGCNT_16COLOR | BGCNT_TXT256x256;
-        REG_BLDCNT = 0;
+        REG_BLDCNT = BLDCNT_EFFECT_NONE;
         REG_DISPCNT = DISPCNT_MODE_0 | DISPCNT_OBJ_1D_MAP | DISPCNT_BG0_ON | DISPCNT_BG1_ON | DISPCNT_BG2_ON | DISPCNT_OBJ_ON;
-        BeginNormalPaletteFade(0xFFFFFFFF, 0, 16, 0, RGB(0, 0, 0));
-        gPaletteFade.bufferTransferDisabled = 0;
+        BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
+        gPaletteFade.bufferTransferDisabled = FALSE;
         sMailRead->callback = CB2_WaitForPaletteExitOnKeyPress;
         return TRUE;
 
@@ -526,12 +533,12 @@ static void CB2_InitMailRead(void)
 {
     do
     {
-        if (MailReadBuildGraphics() == 1)
+        if (MailReadBuildGraphics() == TRUE)
         {
             SetMainCallback2(CB2_MailRead);
             return;
         }
-    } while (MenuHelpers_IsLinkActive() != 1);
+    } while (MenuHelpers_IsLinkActive() != TRUE);
 }
 
 static u8 *sub_80F8D7C(u8 *dest, u8 *src)
@@ -559,7 +566,7 @@ static void BufferMailText(void)
         numWords += sMailRead->layout->lines[i].numEasyChatWords;
     }
     ptr = sMailRead->playerName;
-    if (sMailRead->international == 0)
+    if (sMailRead->international == FALSE)
     {
         ptr = sub_80F8D7C(ptr, sMailRead->mail->playerName);
         StringCopy(ptr, gText_FromSpace);
@@ -582,12 +589,12 @@ static void PrintMailText(void)
 
     for (i = 0; i < sMailRead->layout->numLines; i++)
     {
-        if (sMailRead->message[i][0] == 0xFF)
+        if (sMailRead->message[i][0] == EOS)
         {
             continue;
         }
 
-        if (sMailRead->message[i][0] == 0x00)
+        if (sMailRead->message[i][0] == CHAR_SPACE)
         {
             continue;
         }
@@ -610,7 +617,7 @@ static void VBlankCB_MailRead(void)
 
 static void CB2_MailRead(void)
 {
-    if (sMailRead->iconType != 0)
+    if (sMailRead->iconType != ICON_TYPE_NONE)
     {
         AnimateSprites();
         BuildOamBuffer();
@@ -624,7 +631,7 @@ static void CB2_WaitForPaletteExitOnKeyPress(void)
     u8 local0;
 
     local0 = UpdatePaletteFade();
-    if (local0 == 0)
+    if (local0 == FALSE)
     {
         sMailRead->callback = CB2_ExitOnKeyPress;
     }
@@ -634,7 +641,7 @@ static void CB2_ExitOnKeyPress(void)
 {
     if (JOY_NEW(A_BUTTON | B_BUTTON))
     {
-        BeginNormalPaletteFade(0xFFFFFFFF, 0, 0, 16, RGB(0, 0, 0));
+        BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
         sMailRead->callback = CB2_ExitMailReadFreeVars;
     }
 }
@@ -646,8 +653,8 @@ static void CB2_ExitMailReadFreeVars(void)
         SetMainCallback2(sMailRead->exitCallback);
         switch (sMailRead->iconType)
         {
-        case 2:
-        case 1:
+        case ICON_TYPE_DREAM:
+        case ICON_TYPE_BEAD:
             FreeMonIconPalette(GetIconSpeciesNoPersonality(sMailRead->mail->species));
             FreeAndDestroyMonIconSprite(&gSprites[sMailRead->monIconSpriteId]);
             break;
@@ -670,13 +677,13 @@ void debug_sub_810C910(u8 taskId)
 {
     if (!gPaletteFade.active)
     {
-        gUnknown_Debug_0300079C = 1;
+        gUnknown_Debug_0300079C = TRUE;
         Menu_EraseScreen();
         DestroyTask(taskId);
-        if (gSaveBlock1.mail[gSpecialVar_0x8005].itemId == 0)
-            ReadMail(&gSaveBlock1.mail[gSpecialVar_0x8005], debug_sub_810D388, 0);
+        if (gSaveBlock1.mail[gSpecialVar_0x8005].itemId == ITEM_NONE)
+            ReadMail(&gSaveBlock1.mail[gSpecialVar_0x8005], debug_sub_810D388, FALSE);
         else
-            ReadMail(&gSaveBlock1.mail[gSpecialVar_0x8005], debug_sub_810D388, 1);
+            ReadMail(&gSaveBlock1.mail[gSpecialVar_0x8005], debug_sub_810D388, TRUE);
     }
 }
 
@@ -684,19 +691,19 @@ void debug_sub_810C990(u8 taskId)
 {
     if (JOY_NEW(DPAD_LEFT | DPAD_DOWN))
     {
-        gSpecialVar_0x8006 = (gSpecialVar_0x8006 + 11) % 12;
+        gSpecialVar_0x8006 = (gSpecialVar_0x8006 + ((s32)ARRAY_COUNT(sMailGraphics) - 1)) % (s32)ARRAY_COUNT(sMailGraphics);
         Menu_DrawStdWindowFrame(1, 1, 10, 4);
         Menu_PrintText(_84115C4[gSpecialVar_0x8006], 2, 2);
     }
     else if (JOY_NEW(DPAD_UP | DPAD_RIGHT))
     {
-        gSpecialVar_0x8006 = (gSpecialVar_0x8006 + 1) % 12;
+        gSpecialVar_0x8006 = (gSpecialVar_0x8006 + 1) % (s32)ARRAY_COUNT(sMailGraphics);
         Menu_DrawStdWindowFrame(1, 1, 10, 4);
         Menu_PrintText(_84115C4[gSpecialVar_0x8006], 2, 2);
     }
     else if (JOY_NEW(A_BUTTON))
     {
-        BeginNormalPaletteFade(0xFFFFFFFF, 0, 0, 16, RGB(0, 0, 0));
+        BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
         gTasks[taskId].func = debug_sub_810C910;
     }
     else if (JOY_NEW(B_BUTTON))
@@ -744,7 +751,7 @@ void debug_sub_810CB50(u8 taskId)
 
     if (JOY_NEW(A_BUTTON))
     {
-        ConvertIntToDecimalStringN(gStringVar1, gSpecialVar_0x8005, 2, 1);
+        ConvertIntToDecimalStringN(gStringVar1, gSpecialVar_0x8005, STR_CONV_MODE_LEADING_ZEROS, 1);
         StringCopy(gStringVar2, gSpeciesNames[gTasks[taskId].data[0]]);
         gSaveBlock1.mail[gSpecialVar_0x8005].species = gTasks[taskId].data[0];
         StringExpandPlaceholders(gStringVar4, sp8);
@@ -765,18 +772,18 @@ void debug_sub_810CB50(u8 taskId)
     }
     else if (JOY_NEW(DPAD_LEFT | DPAD_DOWN))
     {
-        gTasks[taskId].data[0] = (gTasks[taskId].data[0] + 0x19B) % 0x19C;
+        gTasks[taskId].data[0] = (gTasks[taskId].data[0] + (NUM_SPECIES - 1)) % NUM_SPECIES;
         r2 = TRUE;
     }
     else if (JOY_NEW(DPAD_UP | DPAD_RIGHT))
     {
-        gTasks[taskId].data[0] = (gTasks[taskId].data[0] + 1) % 0x19C;
+        gTasks[taskId].data[0] = (gTasks[taskId].data[0] + 1) % NUM_SPECIES;
         r2 = TRUE;
     }
 
     if (r2)
     {
-        ConvertIntToDecimalStringN(gStringVar1, gTasks[taskId].data[0], 2, 3);
+        ConvertIntToDecimalStringN(gStringVar1, gTasks[taskId].data[0], STR_CONV_MODE_LEADING_ZEROS, 3);
         StringCopy(gStringVar2, gSpeciesNames[gTasks[taskId].data[0]]);
         StringExpandPlaceholders(gStringVar4, sp0);
         Menu_DrawStdWindowFrame(0, 0, 12, 3);
@@ -789,12 +796,12 @@ void debug_sub_810CCEC(u8 taskId)
     u8 string1[] = DTR("メール{STR_VAR_1}を　だれに　もたせる？", "Give MAIL {STR_VAR_1} to who?");
     u8 string2[] = _("000　{STR_VAR_1}");
 
-    ConvertIntToDecimalStringN(gStringVar1, gSpecialVar_0x8005, 1, 1);
+    ConvertIntToDecimalStringN(gStringVar1, gSpecialVar_0x8005, STR_CONV_MODE_RIGHT_ALIGN, 1);
     StringExpandPlaceholders(gStringVar4, string1);
     Menu_DisplayDialogueFrame();
     Menu_PrintText(gStringVar4, 4, 15);
 
-    StringCopy(gStringVar1, gSpeciesNames[0]);
+    StringCopy(gStringVar1, gSpeciesNames[SPECIES_NONE]);
     StringExpandPlaceholders(gStringVar4, string2);
     Menu_DrawStdWindowFrame(0, 0, 12, 3);
     Menu_PrintText(string2, 1, 1);  // This probably should have been gStringVar4
@@ -807,7 +814,7 @@ u8 debug_sub_810CD9C(void)
     CloseMenu();
     ScriptContext_Stop();
     LockPlayerFieldControls();
-    gUnknown_Debug_0300079C = 0;
+    gUnknown_Debug_0300079C = FALSE;
     gSpecialVar_0x8004 = gSpecialVar_0x8005 = gSpecialVar_0x8006 = 0;
     SetMainCallback2(debug_sub_810D388);
     return 1;
@@ -842,15 +849,15 @@ u8 debug_sub_810CE48(void)
 
     switch (input)
     {
-    case -1:
+    case MENU_B_PRESSED:
         Menu_EraseScreen();
         debug_sub_810D340();
         return 0;
-    case -2:
+    case MENU_NOTHING_CHOSEN:
         return 0;
     default:
         gSpecialVar_0x8005 = input;
-        gSpecialVar_0x8006 %= 12;
+        gSpecialVar_0x8006 %= (s32)ARRAY_COUNT(sMailGraphics);
         CreateTask(debug_sub_810CA7C, 0);
         gMain.watchedKeysPressed = TRUE;  // huh?
         gMain.watchedKeysMask = 0;
@@ -862,7 +869,7 @@ u8 debug_sub_810CEA4(void)
 {
     if (!gPaletteFade.active)
     {
-        gSpecialVar_0x8004 = 4;
+        gSpecialVar_0x8004 = EASY_CHAT_TYPE_MAIL;
         ShowEasyChatScreen();
         return 1;
     }
@@ -879,10 +886,10 @@ u8 debug_sub_810CED0(void)
 
     switch (input)
     {
-    case -1:
+    case MENU_B_PRESSED:
         Menu_EraseScreen();
         break;
-    case -2:
+    case MENU_NOTHING_CHOSEN:
         return 0;
     default:
         gSpecialVar_0x8005 = input;
@@ -916,11 +923,11 @@ u8 debug_sub_810CFA4(void)
 
     switch (input)
     {
-    case -1:
+    case MENU_B_PRESSED:
         Menu_EraseScreen();
         debug_sub_810D340();
         return 0;
-    case -2:
+    case MENU_NOTHING_CHOSEN:
         return 0;
     default:
         gSpecialVar_0x8005 = input;
@@ -951,16 +958,16 @@ u8 debug_sub_810D030(void)
 
     switch (input)
     {
-    case -1:
+    case MENU_B_PRESSED:
         Menu_EraseScreen();
         debug_sub_810D340();
         return 0;
-    case -2:
+    case MENU_NOTHING_CHOSEN:
         return 0;
     default:
         gSpecialVar_0x8005 = input;
         if (gSaveBlock1.mail[gSpecialVar_0x8005].itemId != 0xFFFF
-         && gSaveBlock1.mail[gSpecialVar_0x8005].itemId != 0)
+         && gSaveBlock1.mail[gSpecialVar_0x8005].itemId != ITEM_NONE)
         {
             Menu_EraseScreen();
             Menu_DisplayDialogueFrame();
@@ -972,13 +979,13 @@ u8 debug_sub_810D030(void)
         {
             s8 i;
 
-            gSaveBlock1.mail[gSpecialVar_0x8005].itemId = 0;
-            gSaveBlock1.mail[gSpecialVar_0x8005].species = 0;
+            gSaveBlock1.mail[gSpecialVar_0x8005].itemId = ITEM_NONE;
+            gSaveBlock1.mail[gSpecialVar_0x8005].species = SPECIES_NONE;
             gSaveBlock1.mail[gSpecialVar_0x8005].playerName[0] = EOS;
             *(u32 *)gSaveBlock1.mail[gSpecialVar_0x8005].trainerId = 0;
-            for (i = 0; i < 9; i++)
-                gSaveBlock1.mail[gSpecialVar_0x8005].words[i] = 0xFFFF;
-            ConvertIntToDecimalStringN(gStringVar1, gSpecialVar_0x8005, 1, 1);
+            for (i = 0; i < MAIL_WORDS_COUNT; i++)
+                gSaveBlock1.mail[gSpecialVar_0x8005].words[i] = EC_EMPTY_WORD;
+            ConvertIntToDecimalStringN(gStringVar1, gSpecialVar_0x8005, STR_CONV_MODE_RIGHT_ALIGN, 1);
             StringExpandPlaceholders(gStringVar4, text1);
             Menu_EraseScreen();
             Menu_DisplayDialogueFrame();
@@ -993,24 +1000,24 @@ void debug_sub_810D174(u8 a)
 {
     u8 string[] = DTR("メール{STR_VAR_1}　{STR_VAR_2}　{STR_VAR_3}", "MAIL{STR_VAR_1} {STR_VAR_2} {STR_VAR_3}");
     u8 buffer[9][20];
-    struct MenuAction menuActions[9];
+    struct MenuAction menuActions[ARRAY_COUNT(buffer)];
     u8 i;
 
-    for (i = 0; i < 9; i++)
+    for (i = 0; i < (s32)ARRAY_COUNT(menuActions); i++)
     {
-        ConvertIntToDecimalStringN(gStringVar1, i, 1, 1);
+        ConvertIntToDecimalStringN(gStringVar1, i, STR_CONV_MODE_RIGHT_ALIGN, 1);
         if (gSaveBlock1.mail[i].itemId == 0xFFFF)
         {
-            ConvertIntToDecimalStringN(gStringVar2, 1, 1, 1);
+            ConvertIntToDecimalStringN(gStringVar2, 1, STR_CONV_MODE_RIGHT_ALIGN, 1);
         }
         else if (IS_ITEM_MAIL(gSaveBlock1.mail[i].itemId))
         {
-            ConvertIntToDecimalStringN(gStringVar2, 2, 1, 1);
+            ConvertIntToDecimalStringN(gStringVar2, 2, STR_CONV_MODE_RIGHT_ALIGN, 1);
         }
         else
         {
-            ConvertIntToDecimalStringN(gStringVar2, 0, 1, 1);
-            gSaveBlock1.mail[i].itemId = 0;
+            ConvertIntToDecimalStringN(gStringVar2, 0, STR_CONV_MODE_RIGHT_ALIGN, 1);
+            gSaveBlock1.mail[i].itemId = ITEM_NONE;
         }
         StringCopy(gStringVar3, gSpeciesNames[gSaveBlock1.mail[i].species]);
         StringExpandPlaceholders(buffer[i], string);
@@ -1018,8 +1025,8 @@ void debug_sub_810D174(u8 a)
         menuActions[i].func = NULL;
     }
     Menu_DrawStdWindowFrame(0, 0, 16, 19);
-    Menu_PrintItems(2, 1, 9, menuActions);
-    InitMenu(0, 1, 1, 9, 0, 15);
+    Menu_PrintItems(2, 1, ARRAY_COUNT(menuActions), menuActions);
+    InitMenu(0, 1, 1, ARRAY_COUNT(menuActions), 0, 15);
     switch (a)
     {
     case 0:
@@ -1043,10 +1050,10 @@ u8 debug_sub_810D2F4(void)
 
     switch (input)
     {
-    case -1:
+    case MENU_B_PRESSED:
         SetMainCallback2(debug_sub_810CDF0);
         return 1;
-    case -2:
+    case MENU_NOTHING_CHOSEN:
         return 0;
     }
 
@@ -1080,8 +1087,8 @@ const struct MenuAction _84116BC[] =
 void debug_sub_810D340(void)
 {
     Menu_DrawStdWindowFrame(0, 0, 9, 9);
-    Menu_PrintItems(2, 1, 4, _84116BC);
-    InitMenu(0, 1, 1, 4, 0, 8);
+    Menu_PrintItems(2, 1, ARRAY_COUNT(_84116BC), _84116BC);
+    InitMenu(0, 1, 1, ARRAY_COUNT(_84116BC), 0, 8);
     gMenuCallback = debug_sub_810D2F4;
 }
 
@@ -1093,7 +1100,7 @@ void debug_sub_810D388(void)
         if (gUnknown_Debug_0300079C != 0)
         {
             gMain.state = 2;
-            gUnknown_Debug_0300079C = 0;
+            gUnknown_Debug_0300079C = FALSE;
             return;
         }
         else
@@ -1101,7 +1108,7 @@ void debug_sub_810D388(void)
             ScanlineEffect_Stop();
             ResetPaletteFade();
             SetVBlankCallback(VBlankCB_MailRead);
-            BeginNormalPaletteFade(0xFFFFFFFF, 0, 0, 16, RGB(0, 0, 0));
+            BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
         }
         break;
     case 1:
@@ -1130,17 +1137,17 @@ void debug_sub_810D388(void)
         Menu_EraseScreen();
         break;
     case 5:
-        LoadPalette(sMailGraphics[0].palette, 0, 32);
-        LZ77UnCompVram(sMailGraphics[0].tiles, (void *)VRAM);
-        DmaFill16(3, 1, (void *)(VRAM + 0x4000), 0x500);
+        LoadPalette(sMailGraphics[ITEM_TO_MAIL(FIRST_MAIL_INDEX)].palette, BG_PLTT_ID(0), PLTT_SIZE_4BPP);
+        LZ77UnCompVram(sMailGraphics[ITEM_TO_MAIL(FIRST_MAIL_INDEX)].tiles, BG_CHAR_ADDR(0));
+        DmaFill16(3, 1, BG_SCREEN_ADDR(8), 0x500);
         break;
     case 6:
-        REG_BG0CNT = 0x9F08;
-        REG_BG1CNT = 0x0801;
-        REG_BLDCNT = 0;
-        REG_DISPCNT = 0x0340;
+        REG_BG0CNT = BGCNT_PRIORITY(0) | BGCNT_CHARBASE(2) | BGCNT_SCREENBASE(31) | BGCNT_16COLOR | BGCNT_TXT256x512;
+        REG_BG1CNT = BGCNT_PRIORITY(1) | BGCNT_CHARBASE(0) | BGCNT_SCREENBASE(8) | BGCNT_16COLOR | BGCNT_TXT256x256;
+        REG_BLDCNT = BLDCNT_EFFECT_NONE;
+        REG_DISPCNT = DISPCNT_MODE_0 | DISPCNT_OBJ_1D_MAP | DISPCNT_BG0_ON | DISPCNT_BG1_ON;
         debug_sub_810D340();
-        BeginNormalPaletteFade(0xFFFFFFFF, 0, 16, 0, RGB(0, 0, 0));
+        BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
         SetVBlankCallback(VBlankCB_MailRead);
         break;
     case 7:
