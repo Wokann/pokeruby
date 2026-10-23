@@ -3,6 +3,12 @@
 
 #include "global.h"
 
+#define MAX_CONDITION_SPARKLES 10
+#define CONDITION_GRAPH_TOP_Y  56
+#define CONDITION_GRAPH_BOTTOM_Y 121
+#define CONDITION_GRAPH_CENTER_X 155
+#define CONDITION_GRAPH_CENTER_Y ((CONDITION_GRAPH_BOTTOM_Y + CONDITION_GRAPH_TOP_Y) / 2 + 3)
+
 struct ConditionGraph
 {
     /*0x000*/ u8 conditions[4][5];

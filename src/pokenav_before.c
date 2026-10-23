@@ -13,6 +13,7 @@
 #include "landmark.h"
 #include "link.h"
 #include "menu.h"
+#include "menu_specialized.h"
 #include "overworld.h"
 #include "palette.h"
 #include "region_map.h"
@@ -253,13 +254,13 @@ const struct OamData gOamData_83E4318 =
 {
     .y = 0,
     .affineMode = ST_OAM_AFFINE_OFF,
-    .objMode = 0,
-    .mosaic = 0,
-    .bpp = 0,
-    .shape = 1,
+    .objMode = ST_OAM_OBJ_NORMAL,
+    .mosaic = FALSE,
+    .bpp = ST_OAM_4BPP,
+    .shape = SPRITE_SHAPE(32x16),
     .x = 0,
     .matrixNum = 0,
-    .size = 2,
+    .size = SPRITE_SIZE(32x16),
     .tileNum = 0,
     .priority = 1,
     .paletteNum = 0,
@@ -460,8 +461,7 @@ const struct SpriteTemplate gSpriteTemplate_83E4454 =
     .callback = SpriteCallbackDummy,
 };
 
-// sizeof(PokenavBlueLightTiles) ?
-const struct SpriteSheet gSpriteSheet_PokenavBlueLight = {PokenavBlueLightTiles, 0x100, 25};
+const struct SpriteSheet gSpriteSheet_PokenavBlueLight = {PokenavBlueLightTiles, sizeof(PokenavBlueLightTiles), 25};
 
 const struct SpritePalette gSpritePalette_PokenavBlueLight = {PokenavBlueLightPalette, 17};
 
@@ -469,13 +469,13 @@ const struct OamData gOamData_83E447C =
 {
     .y = 0,
     .affineMode = ST_OAM_AFFINE_OFF,
-    .objMode = 0,
-    .mosaic = 0,
-    .bpp = 0,
-    .shape = 1,
+    .objMode = ST_OAM_OBJ_NORMAL,
+    .mosaic = FALSE,
+    .bpp = ST_OAM_4BPP,
+    .shape = SPRITE_SHAPE(32x16),
     .x = 0,
     .matrixNum = 0,
-    .size = 2,
+    .size = SPRITE_SIZE(32x16),
     .tileNum = 0,
     .priority = 1,
     .paletteNum = 0,
@@ -502,20 +502,20 @@ const struct SpritePalette gUnknown_083E449C[] =
 {
     {gPokenavMenuOptions3_Pal, 2},
     {gPokenavCondition5_Pal, 3},
-    {0x0, 0},
+    {NULL, 0},
 };
 
 static const struct OamData sOamData_LeftHeader =
 {
     .y = 0,
     .affineMode = ST_OAM_AFFINE_OFF,
-    .objMode = 0,
-    .mosaic = 0,
-    .bpp = 0,
-    .shape = ST_OAM_H_RECTANGLE,
+    .objMode = ST_OAM_OBJ_NORMAL,
+    .mosaic = FALSE,
+    .bpp = ST_OAM_4BPP,
+    .shape = SPRITE_SHAPE(64x32),
     .x = 0,
     .matrixNum = 0,
-    .size = 3,
+    .size = SPRITE_SIZE(64x32),
     .tileNum = 0,
     .priority = 1,
     .paletteNum = 0,
@@ -575,13 +575,13 @@ static const struct OamData sOamData_SubmenuLeftHeader =
 {
     .y = 0,
     .affineMode = ST_OAM_AFFINE_OFF,
-    .objMode = 0,
-    .mosaic = 0,
-    .bpp = 0,
-    .shape = ST_OAM_H_RECTANGLE,
+    .objMode = ST_OAM_OBJ_NORMAL,
+    .mosaic = FALSE,
+    .bpp = ST_OAM_4BPP,
+    .shape = SPRITE_SHAPE(32x16),
     .x = 0,
     .matrixNum = 0,
-    .size = 2,
+    .size = SPRITE_SIZE(32x16),
     .tileNum = 0,
     .priority = 1,
     .paletteNum = 0,
@@ -632,20 +632,20 @@ static const struct OamData sOam_ConditionMonPic =
 {
     .y = 0,
     .affineMode = ST_OAM_AFFINE_OFF,
-    .objMode = 0,
-    .mosaic = 0,
-    .bpp = 0,
-    .shape = ST_OAM_SQUARE,
+    .objMode = ST_OAM_OBJ_NORMAL,
+    .mosaic = FALSE,
+    .bpp = ST_OAM_4BPP,
+    .shape = SPRITE_SHAPE(64x64),
     .x = 0,
     .matrixNum = 0,
-    .size = 3,
+    .size = SPRITE_SIZE(64x64),
     .tileNum = 0,
     .priority = 1,
     .paletteNum = 0,
     .affineParam = 0,
 };
 
-const struct SpriteSheet gUnknown_083E4568 = {NULL, 0x800, 6};
+const struct SpriteSheet gUnknown_083E4568 = {NULL, MON_PIC_SIZE, 6};
 
 void MonPicGfxSpriteCallback(struct Sprite *);
 
@@ -666,7 +666,7 @@ extern const u8 gPokenavArrow_Gfx[];
 const struct SpriteSheet gUnknown_083E4590[] = 
 {
     {gPokenavArrow_Gfx, 0x40, 9},
-    {sListArrow_Gfx, 0x80, 10},
+    {sListArrow_Gfx, sizeof(sListArrow_Gfx), 10},
     {},
 };
 
@@ -678,13 +678,13 @@ const struct OamData gOamData_83E45B0 =
 {
     .y = 0,
     .affineMode = ST_OAM_AFFINE_OFF,
-    .objMode = 0,
-    .mosaic = 0,
-    .bpp = 0,
-    .shape = ST_OAM_V_RECTANGLE,
+    .objMode = ST_OAM_OBJ_NORMAL,
+    .mosaic = FALSE,
+    .bpp = ST_OAM_4BPP,
+    .shape = SPRITE_SHAPE(8x16),
     .x = 0,
     .matrixNum = 0,
-    .size = 0,
+    .size = SPRITE_SIZE(8x16),
     .tileNum = 0,
     .priority = 2,
     .paletteNum = 0,
@@ -726,13 +726,13 @@ const struct OamData gOamData_83E45E8 =
 {
     .y = 0,
     .affineMode = ST_OAM_AFFINE_OFF,
-    .objMode = 0,
-    .mosaic = 0,
-    .bpp = 0,
-    .shape = ST_OAM_H_RECTANGLE,
+    .objMode = ST_OAM_OBJ_NORMAL,
+    .mosaic = FALSE,
+    .bpp = ST_OAM_4BPP,
+    .shape = SPRITE_SHAPE(16x8),
     .x = 0,
     .matrixNum = 0,
-    .size = 0,
+    .size = SPRITE_SIZE(16x8),
     .tileNum = 0,
     .priority = 2,
     .paletteNum = 0,
@@ -756,13 +756,13 @@ static const struct OamData sOam_ConditionSelectionIcon =
 {
     .y = 0,
     .affineMode = ST_OAM_AFFINE_OFF,
-    .objMode = 0,
-    .mosaic = 0,
-    .bpp = 0,
-    .shape = ST_OAM_SQUARE,
+    .objMode = ST_OAM_OBJ_NORMAL,
+    .mosaic = FALSE,
+    .bpp = ST_OAM_4BPP,
+    .shape = SPRITE_SHAPE(16x16),
     .x = 0,
     .matrixNum = 0,
-    .size = 1,
+    .size = SPRITE_SIZE(16x16),
     .tileNum = 0,
     .priority = 2,
     .paletteNum = 0,
@@ -789,8 +789,8 @@ static const union AnimCmd *const sAnims_ConditionSelectionIcon[] =
 
 const struct SpriteSheet gUnknown_083E4628[] = 
 {
-    {sConditionPokeball_Gfx, 0x100, 3},
-    {sConditionPokeballPlaceholder_Gfx, 0x20, 4},
+    {sConditionPokeball_Gfx, sizeof(sConditionPokeball_Gfx), 3},
+    {sConditionPokeballPlaceholder_Gfx, sizeof(sConditionPokeballPlaceholder_Gfx), 4},
     {gPokenavConditionCancel_Gfx, 0x100, 5},
     {},
 };
@@ -820,53 +820,68 @@ const struct SpriteTemplate gSpriteTemplate_83E4660 =
 
 const u16 gMonMarkings_Pal[] = INCBIN_U16("graphics/pokenav/condition/mon_markings.gbapal");
 
+enum {
+    RIBBONGFX_CHAMPION,
+    RIBBONGFX_CONTEST_NORMAL,
+    RIBBONGFX_CONTEST_SUPER,
+    RIBBONGFX_CONTEST_HYPER,
+    RIBBONGFX_CONTEST_MASTER,
+    RIBBONGFX_WINNING,
+    RIBBONGFX_VICTORY,
+    RIBBONGFX_ARTIST,
+    RIBBONGFX_EFFORT,
+    RIBBONGFX_GIFT_1,
+    RIBBONGFX_GIFT_2,
+    RIBBONGFX_GIFT_3,
+};
+
 const u16 gRibbonGfxData[][2] =
 {
-    {0, 0},
-    {1, 0},
-    {2, 0},
-    {3, 0},
-    {4, 0},
-    {1, 1},
-    {2, 1},
-    {3, 1},
-    {4, 1},
-    {1, 2},
-    {2, 2},
-    {3, 2},
-    {4, 2},
-    {1, 3},
-    {2, 3},
-    {3, 3},
-    {4, 3},
-    {1, 4},
-    {2, 4},
-    {3, 4},
-    {4, 4},
-    {5, 0},
-    {6, 0},
-    {7, 1},
-    {8, 2},
-    {9, 1},
-    {9, 3},
-    {9, 4},
-    {10, 3},
-    {10, 4},
-    {11, 0},
-    {11, 1},
+    [CHAMPION_RIBBON] = {RIBBONGFX_CHAMPION, 0},
+    [COOL_RIBBON_NORMAL] = {RIBBONGFX_CONTEST_NORMAL, 0},
+    [COOL_RIBBON_SUPER] = {RIBBONGFX_CONTEST_SUPER, 0},
+    [COOL_RIBBON_HYPER] = {RIBBONGFX_CONTEST_HYPER, 0},
+    [COOL_RIBBON_MASTER] = {RIBBONGFX_CONTEST_MASTER, 0},
+    [BEAUTY_RIBBON_NORMAL] = {RIBBONGFX_CONTEST_NORMAL, 1},
+    [BEAUTY_RIBBON_SUPER] = {RIBBONGFX_CONTEST_SUPER, 1},
+    [BEAUTY_RIBBON_HYPER] = {RIBBONGFX_CONTEST_HYPER, 1},
+    [BEAUTY_RIBBON_MASTER] = {RIBBONGFX_CONTEST_MASTER, 1},
+    [CUTE_RIBBON_NORMAL] = {RIBBONGFX_CONTEST_NORMAL, 2},
+    [CUTE_RIBBON_SUPER] = {RIBBONGFX_CONTEST_SUPER, 2},
+    [CUTE_RIBBON_HYPER] = {RIBBONGFX_CONTEST_HYPER, 2},
+    [CUTE_RIBBON_MASTER] = {RIBBONGFX_CONTEST_MASTER, 2},
+    [SMART_RIBBON_NORMAL] = {RIBBONGFX_CONTEST_NORMAL, 3},
+    [SMART_RIBBON_SUPER] = {RIBBONGFX_CONTEST_SUPER, 3},
+    [SMART_RIBBON_HYPER] = {RIBBONGFX_CONTEST_HYPER, 3},
+    [SMART_RIBBON_MASTER] = {RIBBONGFX_CONTEST_MASTER, 3},
+    [TOUGH_RIBBON_NORMAL] = {RIBBONGFX_CONTEST_NORMAL, 4},
+    [TOUGH_RIBBON_SUPER] = {RIBBONGFX_CONTEST_SUPER, 4},
+    [TOUGH_RIBBON_HYPER] = {RIBBONGFX_CONTEST_HYPER, 4},
+    [TOUGH_RIBBON_MASTER] = {RIBBONGFX_CONTEST_MASTER, 4},
+    [WINNING_RIBBON] = {RIBBONGFX_WINNING, 0},
+    [VICTORY_RIBBON] = {RIBBONGFX_VICTORY, 0},
+    [ARTIST_RIBBON] = {RIBBONGFX_ARTIST, 1},
+    [EFFORT_RIBBON] = {RIBBONGFX_EFFORT, 2},
+    [MARINE_RIBBON] = {RIBBONGFX_GIFT_1, 1},
+    [LAND_RIBBON] = {RIBBONGFX_GIFT_1, 3},
+    [SKY_RIBBON] = {RIBBONGFX_GIFT_1, 4},
+    [COUNTRY_RIBBON] = {RIBBONGFX_GIFT_2, 3},
+    [NATIONAL_RIBBON] = {RIBBONGFX_GIFT_2, 4},
+    [EARTH_RIBBON] = {RIBBONGFX_GIFT_3, 0},
+    [WORLD_RIBBON] = {RIBBONGFX_GIFT_3, 1},
 };
 
 static const struct OamData sOamData_RibbonIconBig =
 {
     .y = 0,
     .affineMode = ST_OAM_AFFINE_NORMAL,
-    .objMode = 0,
-    .mosaic = 0,
-    .bpp = 0,
-    .shape = ST_OAM_SQUARE,
+    .objMode = ST_OAM_OBJ_NORMAL,
+    .mosaic = FALSE,
+    .bpp = ST_OAM_4BPP,
+    .shape = SPRITE_SHAPE(32x32),
     .x = 0,
     .matrixNum = 0,
-    .size = 2,
+    .size = SPRITE_SIZE(32x32),
     .tileNum = 0,
     .priority = 0,
     .paletteNum = 0,
@@ -914,7 +929,7 @@ const struct SpriteTemplate gSpriteTemplate_RibbonIconBig =
 const struct SpriteSheet gUnknown_083E4784 = {sPokenavSparkle_Gfx, sizeof(sPokenavSparkle_Gfx), 0x0017};
 const struct SpritePalette gUnknown_083E478C = {sPokenavSparkle_Pal, 0x000f};
 
-const s16 gConditionSparkleCoords[][2] =
+const s16 gConditionSparkleCoords[MAX_CONDITION_SPARKLES][2] =
 {
     { 0 , -35},
     { 20, -28},
@@ -932,13 +947,13 @@ static const struct OamData sOam_ConditionSparkle =
 {
     .y = 0,
     .affineMode = ST_OAM_AFFINE_OFF,
-    .objMode = 0,
-    .mosaic = 0,
-    .bpp = 0,
-    .shape = ST_OAM_SQUARE,
+    .objMode = ST_OAM_OBJ_NORMAL,
+    .mosaic = FALSE,
+    .bpp = ST_OAM_4BPP,
+    .shape = SPRITE_SHAPE(16x16),
     .x = 0,
     .matrixNum = 0,
-    .size = 1,
+    .size = SPRITE_SIZE(16x16),
     .tileNum = 0,
     .priority = 0,
     .paletteNum = 0,
@@ -1006,13 +1021,13 @@ static const struct OamData sSpinningPokenavSpriteOam =
 {
     .y = 0,
     .affineMode = ST_OAM_AFFINE_OFF,
-    .objMode = 0,
-    .mosaic = 0,
-    .bpp = 0,
-    .shape = ST_OAM_SQUARE,
+    .objMode = ST_OAM_OBJ_NORMAL,
+    .mosaic = FALSE,
+    .bpp = ST_OAM_4BPP,
+    .shape = SPRITE_SHAPE(32x32),
     .x = 0,
     .matrixNum = 0,
-    .size = 2,
+    .size = SPRITE_SIZE(32x32),
     .tileNum = 0,
     .priority = 0,
     .paletteNum = 0,
@@ -1038,13 +1053,13 @@ const struct OamData gOamData_83E4870 =
 {
     .y = 0,
     .affineMode = ST_OAM_AFFINE_OFF,
-    .objMode = 0,
-    .mosaic = 0,
-    .bpp = 0,
-    .shape = ST_OAM_H_RECTANGLE,
+    .objMode = ST_OAM_OBJ_NORMAL,
+    .mosaic = FALSE,
+    .bpp = ST_OAM_4BPP,
+    .shape = SPRITE_SHAPE(32x16),
     .x = 0,
     .matrixNum = 0,
-    .size = 2,
+    .size = SPRITE_SIZE(32x16),
     .tileNum = 0,
     .priority = 3,
     .paletteNum = 0,
@@ -1062,7 +1077,7 @@ const struct SpriteTemplate gSpriteTemplate_83E4878 =
     .callback = SpriteCallbackDummy,
 };
 
-const u8 gConditionToLineLength[] =
+const u8 gConditionToLineLength[MAX_CONDITION + 1] =
 {   
     4,   5,  6,  7,  8,  9,  9, 10, 10, 11, 11, 12, 12, 13, 13, 13, 
     13, 14, 14, 14, 14, 15, 15, 15, 15, 16, 16, 16, 16, 16, 16, 17, 
@@ -1084,10 +1099,10 @@ const u8 gConditionToLineLength[] =
 
 const struct ScanlineEffectParams gConditionGraphScanline =
 {
-    (void *)REG_ADDR_WIN0H,
-    ((DMA_ENABLE | DMA_START_HBLANK | DMA_32BIT | DMA_REPEAT | DMA_DEST_RELOAD) << 16) | 1,
-    1,
-    0,
+    .dmaDest = &REG_WIN0H,
+    .dmaControl = SCANLINE_EFFECT_DMACNT_32BIT,
+    .initState = 1,
+    .unused9 = 0,
 };
 
 const u16 gUnknown_083E499C[] = 
@@ -1199,11 +1214,11 @@ void sub_80EBC10()
     gPokenavStructPtr->unk8768 = 0;
     gPokenavStructPtr->unkCED0 = 0;
 
-    for (i = 0; i < 5; ++i)
+    for (i = 0; i < ARRAY_COUNT(gPokenavStructPtr->conditions[3]); ++i)
     {
         gPokenavStructPtr->conditions[3][i] = 0;
-        gPokenavStructPtr->savedPositions[3][i].x = 0x9B;
-        gPokenavStructPtr->savedPositions[3][i].y = 0x5B;
+        gPokenavStructPtr->savedPositions[3][i].x = CONDITION_GRAPH_CENTER_X;
+        gPokenavStructPtr->savedPositions[3][i].y = CONDITION_GRAPH_CENTER_Y;
     }
 
     gPokenavStructPtr->regionMap.needUpdateVideoRegs = 0;
@@ -1286,7 +1301,7 @@ void sub_80EBDD8()
     {
     case 0:
         SetVBlankCallback(NULL);
-        REG_DISPCNT = 0;
+        REG_DISPCNT = DISPCNT_MODE_0;
         gPokenavStructPtr->cursorPos = gPokenavStructPtr->unk6DDC;
         gPokenavStructPtr->unk6DAE = 5;
         gPokenavStructPtr->unk304++;
@@ -1335,7 +1350,7 @@ void sub_80EBDD8()
         gPokenavStructPtr->unk304++;
         break;
     case 11:
-        BeginNormalPaletteFade(0xFFFFFFFF, 0, 16, 0, RGB(0, 0, 0));
+        BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
         gPokenavStructPtr->unk304++;
         break;
     case 12:
@@ -1408,7 +1423,7 @@ void sub_80EC00C()
 			gPokenavStructPtr->unk304++;
         break;
     case 6:
-        BeginNormalPaletteFade(gPokenavStructPtr->unk308, -1, 16, 0, RGB(0, 0, 0));
+        BeginNormalPaletteFade(gPokenavStructPtr->unk308, -1, 16, 0, RGB_BLACK);
         SetVBlankCallback(&sub_80EBD18);
         gPokenavStructPtr->unk304++;
         break;
@@ -1533,7 +1548,7 @@ void sub_80EC268()
 			}
 			else
 			{
-				PlaySE(0x20);
+				PlaySE(SE_FAILURE);
 				sub_80EF428(0, 5);
 				gPokenavStructPtr->unk304 = 0xFF;
 			}
@@ -1548,7 +1563,7 @@ void sub_80EC268()
         }
         else
         {
-            PlaySE(0x20);
+            PlaySE(SE_FAILURE);
             sub_80EF428(0, 6);
             gPokenavStructPtr->unk304 = 0xFF;
         }
@@ -1595,7 +1610,7 @@ void sub_80EC4A0()
     case 2:
         if (!sub_80EEF34())
         {
-            BeginNormalPaletteFade(gPokenavStructPtr->unk308, -1, 0, 16, RGB(0, 0, 0));
+            BeginNormalPaletteFade(gPokenavStructPtr->unk308, -1, 0, 16, RGB_BLACK);
             gPokenavStructPtr->unk304++;
         }
         break;
@@ -1641,7 +1656,7 @@ void sub_80EC4A0()
 			gPokenavStructPtr->unk304++;
         break;
     case 0xC:
-        BeginNormalPaletteFade(gPokenavStructPtr->unk308, -1, 16, 0, RGB(0, 0, 0));
+        BeginNormalPaletteFade(gPokenavStructPtr->unk308, -1, 16, 0, RGB_BLACK);
         gPokenavStructPtr->unk304++;
         break;
     case 0xD:
@@ -1666,17 +1681,17 @@ void sub_80EC67C()
     case 0:
         switch (DoRegionMapInputCallback())
         {
-        case 1:
+        case MAP_INPUT_MOVE_START:
             sub_80EED9C();
             break;
-        case 3:
+        case MAP_INPUT_MOVE_END:
             sub_80EF9F8();
             break;
-        case 4:
+        case MAP_INPUT_A_BUTTON:
             PlaySE(SE_SELECT);
             gPokenavStructPtr->unk304 = 1;
             break;
-        case 5:
+        case MAP_INPUT_B_BUTTON:
             PlaySE(SE_SELECT);
             gPokenavStructPtr->unk304 = 4;
             break;
@@ -1716,7 +1731,7 @@ void sub_80EC67C()
 		}
         break;
     case 4:
-        BeginNormalPaletteFade(gPokenavStructPtr->unk308, -1, 0, 16, RGB(0, 0, 0));
+        BeginNormalPaletteFade(gPokenavStructPtr->unk308, -1, 0, 16, RGB_BLACK);
         gPokenavStructPtr->unk304++;
         break;
     case 5:
@@ -1862,7 +1877,7 @@ void sub_80ECA10()
         gPokenavStructPtr->unk304++;
         break;
     case 6:
-        BeginNormalPaletteFade(gPokenavStructPtr->unk308, -1, 16, 0, RGB(0, 0, 0));
+        BeginNormalPaletteFade(gPokenavStructPtr->unk308, -1, 16, 0, RGB_BLACK);
         SetVBlankCallback(&sub_80EBD18);
         gPokenavStructPtr->unk304++;
         break;
@@ -1921,19 +1936,19 @@ void sub_80ECC08()
             switch ((s8)gPokenavStructPtr->cursorPos)
             {
             case 0:
-                gPokenavStructPtr->conditionDataId = 22;
+                gPokenavStructPtr->conditionDataId = MON_DATA_COOL;
                 break;
             case 1:
-                gPokenavStructPtr->conditionDataId = 23;
+                gPokenavStructPtr->conditionDataId = MON_DATA_BEAUTY;
                 break;
             case 2:
-                gPokenavStructPtr->conditionDataId = 24;
+                gPokenavStructPtr->conditionDataId = MON_DATA_CUTE;
                 break;
             case 3:
-                gPokenavStructPtr->conditionDataId = 33;
+                gPokenavStructPtr->conditionDataId = MON_DATA_SMART;
                 break;
             case 4:
-                gPokenavStructPtr->conditionDataId = 47;
+                gPokenavStructPtr->conditionDataId = MON_DATA_TOUGH;
                 break;
             case 5:
                 sub_80EBDBC(&sub_80EC9A8);
@@ -1963,7 +1978,7 @@ void sub_80ECD80()
     switch (gPokenavStructPtr->unk304)
     {
     case 0:
-        BeginNormalPaletteFade(gPokenavStructPtr->unk308, -1, 0, 16, RGB(0, 0, 0));
+        BeginNormalPaletteFade(gPokenavStructPtr->unk308, -1, 0, 16, RGB_BLACK);
         gPokenavStructPtr->unk304++;
         break;
     case 1:
@@ -2017,7 +2032,7 @@ void sub_80ECD80()
 			gPokenavStructPtr->unk304++;
         break;
     case 12:
-        BeginNormalPaletteFade(gPokenavStructPtr->unk308, -1, 16, 0, RGB(0, 0, 0));
+        BeginNormalPaletteFade(gPokenavStructPtr->unk308, -1, 16, 0, RGB_BLACK);
         SetVBlankCallback(&sub_80EBD18);
         gPokenavStructPtr->unk304++;
         break;
@@ -2089,7 +2104,7 @@ void sub_80ED01C()
     case 2:
         if (!sub_80EEF34())
         {
-			BeginNormalPaletteFade(gPokenavStructPtr->unk308, -1, 0, 16, RGB(0, 0, 0));
+			BeginNormalPaletteFade(gPokenavStructPtr->unk308, -1, 0, 16, RGB_BLACK);
 			gPokenavStructPtr->unk304++;
 		}
         break;
@@ -2141,7 +2156,7 @@ void sub_80ED01C()
 			gPokenavStructPtr->unk304++;
         break;
     case 13:
-        BeginNormalPaletteFade(gPokenavStructPtr->unk308, -1, 16, 0, RGB(0, 0, 0));
+        BeginNormalPaletteFade(gPokenavStructPtr->unk308, -1, 16, 0, RGB_BLACK);
         SetVBlankCallback(&sub_80EBD18);
         gPokenavStructPtr->unk304++;
         break;
@@ -2265,7 +2280,7 @@ void sub_80ED3D0()
         break;
     case 6:
         sub_80F3008(0);
-        BeginNormalPaletteFade(gPokenavStructPtr->unk308, -1, 16, 0, RGB(0, 0, 0));
+        BeginNormalPaletteFade(gPokenavStructPtr->unk308, -1, 16, 0, RGB_BLACK);
         SetVBlankCallback(&sub_80EBD18);
         gPokenavStructPtr->unk304++;
         break;
@@ -2289,7 +2304,7 @@ void sub_80ED4D8()
     switch (gPokenavStructPtr->unk304)
     {
     case 0:
-        BeginNormalPaletteFade(gPokenavStructPtr->unk308, -1, 0, 16, RGB(0, 0, 0));
+        BeginNormalPaletteFade(gPokenavStructPtr->unk308, -1, 0, 16, RGB_BLACK);
         gPokenavStructPtr->unk304++;
         break;
     case 1:
@@ -2320,7 +2335,7 @@ void sub_80ED4D8()
     case 6:
         sub_80F35B4();
         sub_80EEFBC(0x2);
-        BeginNormalPaletteFade(gPokenavStructPtr->unk308, -1, 16, 0, RGB(0, 0, 0));
+        BeginNormalPaletteFade(gPokenavStructPtr->unk308, -1, 16, 0, RGB_BLACK);
         SetVBlankCallback(sub_80EBD4C);
         gPokenavStructPtr->unk304++;
         break;
@@ -2358,7 +2373,7 @@ void sub_80ED620()
     case 2:
         if (!sub_80EEF34())
         {
-            BeginNormalPaletteFade(gPokenavStructPtr->unk308, -1, 0x0, 16, RGB(0, 0, 0));
+            BeginNormalPaletteFade(gPokenavStructPtr->unk308, -1, 0x0, 16, RGB_BLACK);
             gPokenavStructPtr->unk304++;
         }
         break;
@@ -2399,7 +2414,7 @@ void sub_80ED620()
         break;
     case 10:
         sub_80F33A8();
-        BeginNormalPaletteFade(gPokenavStructPtr->unk308, -1, 16, 0, RGB(0, 0, 0));
+        BeginNormalPaletteFade(gPokenavStructPtr->unk308, -1, 16, 0, RGB_BLACK);
         SetVBlankCallback(&sub_80EBD4C);
         gPokenavStructPtr->unk304++;
         break;
@@ -2608,7 +2623,7 @@ void sub_80EDB88()
     case 2:
         if (!sub_80EEF34())
         {
-            BeginNormalPaletteFade(gPokenavStructPtr->unk308, -1, 0, 16, RGB(0, 0, 0));
+            BeginNormalPaletteFade(gPokenavStructPtr->unk308, -1, 0, 16, RGB_BLACK);
             gPokenavStructPtr->unk304++;
         }
         break;
@@ -2665,7 +2680,7 @@ void sub_80EDB88()
 			gPokenavStructPtr->unk304++;
         break;
     case 15:
-        BeginNormalPaletteFade(gPokenavStructPtr->unk308, -1, 16, 0, RGB(0, 0, 0));
+        BeginNormalPaletteFade(gPokenavStructPtr->unk308, -1, 16, 0, RGB_BLACK);
         SetVBlankCallback(&sub_80EBD18);
         gPokenavStructPtr->unk304++;
         break;
@@ -2739,7 +2754,7 @@ void sub_80EDE70()
     switch (gPokenavStructPtr->unk304)
     {
     case 0:
-        BeginNormalPaletteFade(gPokenavStructPtr->unk308, -1, 0, 16, RGB(0, 0, 0));
+        BeginNormalPaletteFade(gPokenavStructPtr->unk308, -1, 0, 16, RGB_BLACK);
         gPokenavStructPtr->unk304++;
         break;
     case 1:
@@ -2762,7 +2777,7 @@ void sub_80EDEE4()
     switch (gPokenavStructPtr->unk304)
     {
     case 0:
-        BeginNormalPaletteFade(gPokenavStructPtr->unk308, -1, 0, 16, RGB(0, 0, 0));
+        BeginNormalPaletteFade(gPokenavStructPtr->unk308, -1, 0, 16, RGB_BLACK);
         gPokenavStructPtr->unk304++;
         break;
     case 1:
@@ -2796,7 +2811,7 @@ void sub_80EDEE4()
 			gPokenavStructPtr->unk304++;
         break;
     case 7:
-        BeginNormalPaletteFade(gPokenavStructPtr->unk308, -1, 16, 0, RGB(0, 0, 0));
+        BeginNormalPaletteFade(gPokenavStructPtr->unk308, -1, 16, 0, RGB_BLACK);
         SetVBlankCallback(&sub_80EBD18);
         gPokenavStructPtr->unk304++;
         break;
@@ -2828,13 +2843,13 @@ void sub_80EE06C()
         gPokenavStructPtr->unk304++;
         break;
     case 1:
-        if (JOY_REPEAT(0x40) && (gPokenavStructPtr->unk87DC))
+        if (JOY_REPEAT(DPAD_UP) && (gPokenavStructPtr->unk87DC))
         {
 			PlaySE(SE_SELECT);
 			sub_80F6A4C(-1);
 			gPokenavStructPtr->unk304++;
         }
-		else if (JOY_REPEAT(0x80) && gPokenavStructPtr->unk87DC < gPokenavStructPtr->unk8774)
+		else if (JOY_REPEAT(DPAD_DOWN) && gPokenavStructPtr->unk87DC < gPokenavStructPtr->unk8774)
 		{
             PlaySE(SE_SELECT);
             sub_80F6A4C(1);
@@ -2914,7 +2929,7 @@ void sub_80EE294()
     switch (gPokenavStructPtr->unk304)
     {
     case 0:
-        BeginNormalPaletteFade(gPokenavStructPtr->unk308, -1, 0, 16, RGB(0, 0, 0));
+        BeginNormalPaletteFade(gPokenavStructPtr->unk308, -1, 0, 16, RGB_BLACK);
         gPokenavStructPtr->unk304++;
         break;
     case 1:
@@ -2946,7 +2961,7 @@ void sub_80EE294()
 			gPokenavStructPtr->unk304++;
         break;
     case 6:
-        BeginNormalPaletteFade(gPokenavStructPtr->unk308, -1, 16, 0, RGB(0, 0, 0));
+        BeginNormalPaletteFade(gPokenavStructPtr->unk308, -1, 16, 0, RGB_BLACK);
         gPokenavStructPtr->unk304++;
         break;
     case 7:
@@ -2983,7 +2998,7 @@ void sub_80EE3D8()
     case 2:
         if (!sub_80EEF34())
         {
-            BeginNormalPaletteFade(gPokenavStructPtr->unk308, -1, 0, 16, RGB(0, 0, 0));
+            BeginNormalPaletteFade(gPokenavStructPtr->unk308, -1, 0, 16, RGB_BLACK);
             gPokenavStructPtr->unk304++;
         }
         break;
@@ -3025,7 +3040,7 @@ void sub_80EE3D8()
         break;
     case 11:
         sub_80F6F10();
-        BeginNormalPaletteFade(gPokenavStructPtr->unk308, -1, 16, 0, RGB(0, 0, 0));
+        BeginNormalPaletteFade(gPokenavStructPtr->unk308, -1, 16, 0, RGB_BLACK);
         SetVBlankCallback(&sub_80EBD68);
         gPokenavStructPtr->unk304++;
         break;
@@ -3136,13 +3151,13 @@ void sub_80EE658()
 			gPokenavStructPtr->unk304++;
         break;
     case 8:
-        if (JOY_HELD(0x40) && gPokenavStructPtr->unk87DC)
+        if (JOY_HELD(DPAD_UP) && gPokenavStructPtr->unk87DC)
         {
 			PlaySE(SE_SELECT);
 			sub_80F708C(-1);
 			gPokenavStructPtr->unk304 = 0x10;
         }
-        else if (JOY_HELD(0x80) && gPokenavStructPtr->unk87DC < gPokenavStructPtr->unk8774)
+        else if (JOY_HELD(DPAD_DOWN) && gPokenavStructPtr->unk87DC < gPokenavStructPtr->unk8774)
         {
 			PlaySE(SE_SELECT);
 			sub_80F708C(1);
@@ -3206,7 +3221,7 @@ void sub_80EE8F4()
     switch (gPokenavStructPtr->unk304)
     {
     case 0:
-        BeginNormalPaletteFade(gPokenavStructPtr->unk308, -1, 0, 16, RGB(0, 0, 0));
+        BeginNormalPaletteFade(gPokenavStructPtr->unk308, -1, 0, 16, RGB_BLACK);
         gPokenavStructPtr->unk304++;
         break;
     case 1:
@@ -3228,8 +3243,8 @@ void sub_80EE96C()
 {
     if (!gPokenavStructPtr->unk304)
     {
-        PlaySE(0x6F);
-        BeginNormalPaletteFade(0xFFFFFFFF, 0, 0, 16, RGB(0, 0, 0));
+        PlaySE(SE_POKENAV_OFF);
+        BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
         gPokenavStructPtr->unk304++;
     }
     else
@@ -3377,32 +3392,32 @@ bool8 sub_80EEC90()
 
 void sub_80EED0C()
 {
-    REG_DISPCNT = 512;
+    REG_DISPCNT = DISPCNT_MODE_0 | DISPCNT_BG1_ON;
 }
 
 void sub_80EED1C()
 {
-    REG_DISPCNT = 0x92 << 5;
+    REG_DISPCNT = DISPCNT_MODE_0 | DISPCNT_OBJ_1D_MAP | DISPCNT_BG1_ON | DISPCNT_OBJ_ON;
 }
 
 void sub_80EED2C(u8 param1)
 {
     switch (param1) {
     case 0:
-        REG_DISPCNT = 0xFA << 5;
+        REG_DISPCNT = DISPCNT_MODE_0 | DISPCNT_OBJ_1D_MAP | DISPCNT_BG_ALL_ON | DISPCNT_OBJ_ON;
         break;
     case 1:
-        REG_DISPCNT = 0x1741;
+        REG_DISPCNT = DISPCNT_MODE_1 | DISPCNT_OBJ_1D_MAP | DISPCNT_BG0_ON | DISPCNT_BG1_ON | DISPCNT_BG2_ON | DISPCNT_OBJ_ON;
         break;
     case 3:
     case 4:
-        REG_DISPCNT = 0xFA << 5;
+        REG_DISPCNT = DISPCNT_MODE_0 | DISPCNT_OBJ_1D_MAP | DISPCNT_BG_ALL_ON | DISPCNT_OBJ_ON;
         break;
     case 2:
-        REG_DISPCNT = 0x7b40;
+        REG_DISPCNT = DISPCNT_MODE_0 | DISPCNT_OBJ_1D_MAP | DISPCNT_BG0_ON | DISPCNT_BG1_ON | DISPCNT_BG3_ON | DISPCNT_OBJ_ON | DISPCNT_WIN0_ON | DISPCNT_WIN1_ON;
         break;
     case 5:
-        REG_DISPCNT = 0xFD << 6;
+        REG_DISPCNT = DISPCNT_MODE_0 | DISPCNT_OBJ_1D_MAP | DISPCNT_BG_ALL_ON | DISPCNT_OBJ_ON | DISPCNT_WIN0_ON;
         break;
     }
 }
