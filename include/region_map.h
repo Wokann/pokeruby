@@ -1,6 +1,8 @@
 #ifndef GUARD_REGION_MAP_H
 #define GUARD_REGION_MAP_H
 
+#define MAP_NAME_LENGTH 16
+
 enum
 {
     MAP_INPUT_NONE,
