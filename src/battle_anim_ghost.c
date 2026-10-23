@@ -219,16 +219,16 @@ static const struct SpriteTemplate sMonMoveCircularSpriteTemplate =
 
 static void sub_80DDB6C(struct Sprite *sprite)
 {
-    InitSpritePosToAnimAttacker(sprite, 1);
+    InitSpritePosToAnimAttacker(sprite, TRUE);
     sprite->data[0] = gBattleAnimArgs[2];
     sprite->data[1] = sprite->x;
-    sprite->data[2] = GetBattlerSpriteCoord(gBattleAnimTarget, 2);
+    sprite->data[2] = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_X_2);
     sprite->data[3] = sprite->y;
-    sprite->data[4] = GetBattlerSpriteCoord(gBattleAnimTarget, 3);
+    sprite->data[4] = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_Y_PIC_OFFSET);
     InitAnimLinearTranslationWithSpeed(sprite);
     sprite->callback = AnimConfuseRayBallBounce_Step1;
     sprite->data[6] = 16;
-    REG_BLDCNT = 0x3F40;
+    REG_BLDCNT = BLDCNT_EFFECT_BLEND | BLDCNT_TGT2_ALL;
     REG_BLDALPHA = sprite->data[6];
 }
 
@@ -341,10 +341,10 @@ static void AnimConfuseRayBallSpiral_Step(struct Sprite *sprite)
 void sub_80DDDF0(u8 taskId)
 {
     u8 spriteId;
-    REG_BLDCNT = 0x3F40;
-    REG_BLDALPHA = 0x1000;
-    spriteId = GetAnimBattlerSpriteId(0);
-    PrepareBattlerSpriteForRotScale(spriteId, 1);
+    REG_BLDCNT = BLDCNT_EFFECT_BLEND | BLDCNT_TGT2_ALL;
+    REG_BLDALPHA = BLDALPHA_BLEND(0, 16);
+    spriteId = GetAnimBattlerSpriteId(ANIM_ATTACKER);
+    PrepareBattlerSpriteForRotScale(spriteId, ST_OAM_OBJ_BLEND);
     SetSpriteRotScale(spriteId, 128, 128, 0);
     gSprites[spriteId].invisible = FALSE;
     gTasks[taskId].data[0] = 128;
@@ -362,7 +362,7 @@ static void sub_80DDE7C(u8 taskId)
         gTasks[taskId].data[10] = 0;
         gTasks[taskId].data[2] += 1;
         gTasks[taskId].data[3] -= 1;
-        REG_BLDALPHA = gTasks[taskId].data[3] << 8 | gTasks[taskId].data[2];
+        REG_BLDALPHA = BLDALPHA_BLEND(gTasks[taskId].data[2], gTasks[taskId].data[3]);
         if (gTasks[taskId].data[2] != 9)
             return;
 
@@ -379,7 +379,7 @@ static void sub_80DDED0(u8 taskId)
         return;
     }
 
-    spriteId = GetAnimBattlerSpriteId(0);
+    spriteId = GetAnimBattlerSpriteId(ANIM_ATTACKER);
     gTasks[taskId].data[0] += 8;
     if (gTasks[taskId].data[0] <= 0xFF)
     {
@@ -404,8 +404,8 @@ static void AnimShadowBall(struct Sprite *sprite)
     u16 oldPosX, oldPosY;
     oldPosX = sprite->x;
     oldPosY = sprite->y;
-    sprite->x = GetBattlerSpriteCoord(gBattleAnimAttacker, 2);
-    sprite->y = GetBattlerSpriteCoord(gBattleAnimAttacker, 3);
+    sprite->x = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_X_2);
+    sprite->y = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_Y_PIC_OFFSET);
     sprite->data[0] = 0;
     sprite->data[1] = gBattleAnimArgs[0];
     sprite->data[2] = gBattleAnimArgs[1];
@@ -435,8 +435,8 @@ static void AnimShadowBall_Step(struct Sprite *sprite)
         sprite->data[2] -= 1;
         if (sprite->data[2] > 0)
             break;
-        sprite->data[1] = GetBattlerSpriteCoord(gBattleAnimTarget, 2);
-        sprite->data[2] = GetBattlerSpriteCoord(gBattleAnimTarget, 3);
+        sprite->data[1] = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_X_2);
+        sprite->data[2] = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_Y_PIC_OFFSET);
         sprite->data[4] = sprite->x << 4;
         sprite->data[5] = sprite->y << 4;
         sprite->data[6] = ((sprite->data[1] - sprite->x) << 4) / sprite->data[3];
@@ -451,8 +451,8 @@ static void AnimShadowBall_Step(struct Sprite *sprite)
         sprite->data[3] -= 1;
         if (sprite->data[3] > 0)
             break;
-        sprite->x = GetBattlerSpriteCoord(gBattleAnimTarget, 2);
-        sprite->y = GetBattlerSpriteCoord(gBattleAnimTarget, 3);
+        sprite->x = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_X_2);
+        sprite->y = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_Y_PIC_OFFSET);
         sprite->data[0] += 1;
         break;
     case 3:
@@ -495,7 +495,7 @@ static void AnimLick_Step(struct Sprite *sprite)
 
         if (r5)
         {
-            sprite->invisible ^= 1;
+            sprite->invisible ^= TRUE;
             sprite->data[2]++;
             sprite->data[1] = 0;
             if (sprite->data[2] == 5)
@@ -520,7 +520,7 @@ void sub_80DE1B0(u8 taskId)
     struct Task *task;
     
     task = &gTasks[taskId];
-    task->data[0] = CloneBattlerSpriteWithBlend(1);
+    task->data[0] = CloneBattlerSpriteWithBlend(ANIM_TARGET);
     if (task->data[0] < 0)
     {
         DestroyAnimVisualTask(taskId);
@@ -530,10 +530,10 @@ void sub_80DE1B0(u8 taskId)
     task->data[2] = 15;
     task->data[3] = 2;
     task->data[4] = 0;
-    REG_BLDCNT = 0x3F40;
-    REG_BLDALPHA = (task->data[3] << 8) | task->data[2];
+    REG_BLDCNT = BLDCNT_EFFECT_BLEND | BLDCNT_TGT2_ALL;
+    REG_BLDALPHA = BLDALPHA_BLEND(task->data[2], task->data[3]);
     gSprites[task->data[0]].data[0] = 80;
-    if (GetBattlerSide(gBattleAnimTarget) == 0)
+    if (GetBattlerSide(gBattleAnimTarget) == B_SIDE_PLAYER)
     {
         gSprites[task->data[0]].data[1] = -144;
         gSprites[task->data[0]].data[2] = 112;
@@ -566,7 +566,7 @@ static void sub_80DE2DC(u8 taskId)
         if (task->data[5] == 3)
             if (task->data[3] <= 15)
                 task->data[3] += 1;
-        REG_BLDALPHA = (task->data[3] << 8) | task->data[2];
+        REG_BLDALPHA = BLDALPHA_BLEND(task->data[2], task->data[3]);
         if (task->data[3] != 16 || task->data[2] != 0)
             break;
         if (task->data[1] <= 80)
@@ -605,17 +605,17 @@ static void sub_80DE3D4(u8 taskId)
     switch (task->data[15])
     {
     case 0:
-        task->data[14] = AllocSpritePalette(0x2771);
+        task->data[14] = AllocSpritePalette(ANIM_TAG_BENT_SPOON);
         if (task->data[14] == 0xFF)
         {
             DestroyAnimVisualTask(taskId);
         }
         else
         {
-            task->data[0] = CloneBattlerSpriteWithBlend(1);
+            task->data[0] = CloneBattlerSpriteWithBlend(ANIM_TARGET);
             if (task->data[0] < 0)
             {
-                FreeSpritePaletteByTag(0x2771);
+                FreeSpritePaletteByTag(ANIM_TAG_BENT_SPOON);
                 DestroyAnimVisualTask(taskId);
             }
             else
@@ -626,20 +626,20 @@ static void sub_80DE3D4(u8 taskId)
                 task->data[1] = 0;
                 task->data[2] = 0;
                 task->data[3] = 16;
-                task->data[13] = GetAnimBattlerSpriteId(1);
-                task->data[4] = (gSprites[task->data[13]].oam.paletteNum + 16) * 16;
+                task->data[13] = GetAnimBattlerSpriteId(ANIM_TARGET);
+                task->data[4] = OBJ_PLTT_ID2(gSprites[task->data[13]].oam.paletteNum);
                 if (position == 1)
-                    REG_DISPCNT &= 0xFDFF;
+                    REG_DISPCNT &= (u16)~DISPCNT_BG1_ON;
                 else
-                    REG_DISPCNT &= 0xFBFF;
+                    REG_DISPCNT &= (u16)~DISPCNT_BG2_ON;
 
                 task->data[15]++;
             }
         }
         break;
     case 1:
-        task->data[14] = (task->data[14] + 16) * 16;
-        CpuSet(&gPlttBufferUnfaded[task->data[4]], &gPlttBufferFaded[task->data[14]], 0x4000008);
+        task->data[14] = OBJ_PLTT_ID2(task->data[14]);
+        CpuCopy32(&gPlttBufferUnfaded[task->data[4]], &gPlttBufferFaded[task->data[14]], PLTT_SIZE_4BPP);
         BlendPalette(task->data[4], 16, 10, RGB(13, 0, 15));
         task->data[15]++;
         break;
@@ -649,19 +649,19 @@ static void sub_80DE3D4(u8 taskId)
             startLine = 0;
 
         if (position == 1)
-            task->data[10] = ScanlineEffect_InitWave(startLine, startLine + 64, 2, 6, 0, 4, 1);
+            task->data[10] = ScanlineEffect_InitWave(startLine, startLine + 64, 2, 6, 0, SCANLINE_EFFECT_REG_BG1HOFS, TRUE);
         else
-            task->data[10] = ScanlineEffect_InitWave(startLine, startLine + 64, 2, 6, 0, 8, 1);
+            task->data[10] = ScanlineEffect_InitWave(startLine, startLine + 64, 2, 6, 0, SCANLINE_EFFECT_REG_BG2HOFS, TRUE);
 
         task->data[15]++;
         break;
     case 3:
         if (position == 1)
-            REG_BLDCNT = 0x3F42;
+            REG_BLDCNT = BLDCNT_EFFECT_BLEND | BLDCNT_TGT2_ALL | BLDCNT_TGT1_BG1;
         else
-            REG_BLDCNT = 0x3F44;
+            REG_BLDCNT = BLDCNT_EFFECT_BLEND | BLDCNT_TGT2_ALL | BLDCNT_TGT1_BG2;
 
-        REG_BLDALPHA = 0x1000;
+        REG_BLDALPHA = BLDALPHA_BLEND(0, 16);
         task->data[15]++;
         break;
     case 4:
@@ -690,7 +690,7 @@ static void sub_80DE61C(u8 taskId)
     if (task->data[5] == 1)
         task->data[3] = 16 - (gSineTable[task->data[1]] / 18);
 
-    REG_BLDALPHA = (task->data[3] << 8) | task->data[2];
+    REG_BLDALPHA = BLDALPHA_BLEND(task->data[2], task->data[3]);
     if (task->data[1] == 128)
     {
         task->data[15] = 0;
@@ -708,11 +708,11 @@ static void sub_80DE6B0(u8 taskId)
     {
     case 0:
         gScanlineEffect.state = 3;
-        task->data[14] = GetAnimBattlerSpriteId(1);
+        task->data[14] = GetAnimBattlerSpriteId(ANIM_TARGET);
         if (rank == 1)
-            REG_DISPCNT &= 0xFDFF;
+            REG_DISPCNT &= (u16)~DISPCNT_BG1_ON;
         else
-            REG_DISPCNT &= 0xFBFF;
+            REG_DISPCNT &= (u16)~DISPCNT_BG2_ON;
         break;
     case 1:
         BlendPalette(task->data[4], 16, 0, RGB(13, 0, 15));
@@ -720,7 +720,7 @@ static void sub_80DE6B0(u8 taskId)
     case 2:
         gSprites[task->data[14]].invisible = TRUE;
         DestroySpriteWithActiveSheet(&gSprites[task->data[0]]);
-        FreeSpritePaletteByTag(0x2771);
+        FreeSpritePaletteByTag(ANIM_TAG_BENT_SPOON);
         REG_BLDCNT = 0;
         REG_BLDALPHA = 0;
         if (rank == 1)
@@ -741,19 +741,19 @@ static void AnimDestinyBondWhiteShadow(struct Sprite *sprite)
     s16 battler2X, battler2Y;
     s16 yDiff;
 
-    if (gBattleAnimArgs[0] == 0)
+    if (gBattleAnimArgs[0] == ANIM_ATTACKER)
     {
-        battler1X = GetBattlerSpriteCoord(gBattleAnimAttacker, 0);
-        battler1Y = GetBattlerSpriteCoord(gBattleAnimAttacker, 1) + 28;
-        battler2X = GetBattlerSpriteCoord(gBattleAnimTarget, 0);
-        battler2Y = GetBattlerSpriteCoord(gBattleAnimTarget, 1) + 28;
+        battler1X = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_X);
+        battler1Y = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_Y) + 28;
+        battler2X = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_X);
+        battler2Y = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_Y) + 28;
     }
     else
     {
-        battler1X = GetBattlerSpriteCoord(gBattleAnimTarget, 0);
-        battler1Y = GetBattlerSpriteCoord(gBattleAnimTarget, 1) + 28;
-        battler2X = GetBattlerSpriteCoord(gBattleAnimAttacker, 0);
-        battler2Y = GetBattlerSpriteCoord(gBattleAnimAttacker, 1) + 28;
+        battler1X = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_X);
+        battler1Y = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_Y) + 28;
+        battler2X = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_X);
+        battler2Y = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_Y) + 28;
     }
 
     yDiff = battler2Y - battler1Y;
@@ -794,8 +794,8 @@ void sub_80DE918(u8 taskId)
     s16 x, y;
 
     task = &gTasks[taskId];
-    REG_BLDCNT = 0x3F40;
-    REG_BLDALPHA = 0x1000;
+    REG_BLDCNT = BLDCNT_EFFECT_BLEND | BLDCNT_TGT2_ALL;
+    REG_BLDALPHA = BLDALPHA_BLEND(0, 16);
     task->data[5] = 0;
     task->data[6] = 0;
     task->data[7] = 0;
@@ -803,21 +803,21 @@ void sub_80DE918(u8 taskId)
     task->data[9] = 16;
     task->data[10] = gBattleAnimArgs[0];
 
-    baseX = GetBattlerSpriteCoord(gBattleAnimAttacker, 2);
-    baseY = GetBattlerSpriteCoordAttr(gBattleAnimAttacker, 3);
+    baseX = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_X_2);
+    baseY = GetBattlerSpriteCoordAttr(gBattleAnimAttacker, BATTLER_COORD_ATTR_BOTTOM);
     if (!IsContest())
     {
-        for (battler = 0; battler < 4; battler++)
+        for (battler = 0; battler < MAX_BATTLERS_COUNT; battler++)
         {
             if (battler != gBattleAnimAttacker
-             && battler != (gBattleAnimAttacker ^ 2)
+             && battler != BATTLE_PARTNER(gBattleAnimAttacker)
              && IsBattlerSpriteVisible(battler))
             {
                 spriteId = CreateSprite(&gDestinyBondWhiteShadowSpriteTemplate, baseX, baseY, 55);
                 if (spriteId != MAX_SPRITES)
                 {
-                    x = GetBattlerSpriteCoord(battler, 2);
-                    y = GetBattlerSpriteCoordAttr(battler, 3);
+                    x = GetBattlerSpriteCoord(battler, BATTLER_COORD_X_2);
+                    y = GetBattlerSpriteCoordAttr(battler, BATTLER_COORD_ATTR_BOTTOM);
                     gSprites[spriteId].data[0] = baseX << 4;
                     gSprites[spriteId].data[1] = baseY << 4;
                     gSprites[spriteId].data[2] = ((x - baseX) << 4) / gBattleAnimArgs[1];
@@ -882,7 +882,7 @@ static void sub_80DEB38(u8 taskId)
                         task->data[9]--;
                 }
 
-                REG_BLDALPHA = (task->data[9] << 8) | task->data[8];
+                REG_BLDALPHA = BLDALPHA_BLEND(task->data[8], task->data[9]);
                 if (task->data[7] >= 24)
                 {
                     task->data[7] = 0;
@@ -912,7 +912,7 @@ static void sub_80DEB38(u8 taskId)
                     task->data[9]++;
             }
 
-            REG_BLDALPHA = (task->data[9] << 8) | task->data[8];
+            REG_BLDALPHA = BLDALPHA_BLEND(task->data[8], task->data[9]);
             if (task->data[8] == 0 && task->data[9] == 16)
             {
                 for (i = 0; i < task->data[12]; i++)
@@ -941,9 +941,11 @@ void sub_80DECB0(u8 taskId)
 
     gBattle_WIN0H = 0;
     gBattle_WIN0V = 0;
-    REG_WININ = 0x3F3F;
-    REG_WINOUT = 0x3F1F;
-    REG_BLDCNT = 0xC8;
+    REG_WININ = (WININ_WIN0_BG_ALL | WININ_WIN0_OBJ | WININ_WIN0_CLR)
+                | (WININ_WIN1_BG_ALL | WININ_WIN1_OBJ | WININ_WIN1_CLR);
+    REG_WINOUT = (WINOUT_WIN01_BG_ALL | WINOUT_WIN01_OBJ)
+                 | (WINOUT_WINOBJ_BG_ALL | WINOUT_WINOBJ_OBJ | WINOUT_WINOBJ_CLR);
+    REG_BLDCNT = BLDCNT_TGT1_BG3 | BLDCNT_EFFECT_DARKEN;
     REG_BLDY = 0x10;
 
     if (GetBattlerSide(gBattleAnimAttacker) != B_SIDE_PLAYER || IsContest())
@@ -951,12 +953,12 @@ void sub_80DECB0(u8 taskId)
     else
         startX = 200;
 
-    gBattle_WIN0H = (startX << 8) | startX;
+    gBattle_WIN0H = WIN_RANGE(startX, startX);
     startY = 40;
-    gBattle_WIN0V = (startY << 8) | startY;
+    gBattle_WIN0V = WIN_RANGE(startY, startY);
 
     leftDistance = startX;
-    rightDistance = 240 - startX;
+    rightDistance = DISPLAY_WIDTH - startX;
     topDistance = startY;
     bottomDistance = 72;
     gTasks[taskId].data[1] = leftDistance;
@@ -995,16 +997,16 @@ static void AnimTask_CurseStretchingBlackBg_Step1(u8 taskId)
     else
     {
         left = 0;
-        right = 240;
+        right = DISPLAY_WIDTH;
         top = 0;
         bottom = 112;
-        selectedPalettes = GetBattlePalettesMask(1, 0, 0, 0, 0, 0, 0);
-        BeginNormalPaletteFade(selectedPalettes, 0, 16, 16, RGB(0, 0, 0));
+        selectedPalettes = GetBattlePalettesMask(TRUE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE);
+        BeginNormalPaletteFade(selectedPalettes, 0, 16, 16, RGB_BLACK);
         gTasks[taskId].func = sub_80DEEE8;
     }
 
-    gBattle_WIN0H = (left << 8) | right;
-    gBattle_WIN0V = (top  << 8) | bottom;
+    gBattle_WIN0H = WIN_RANGE(left, right);
+    gBattle_WIN0V = WIN_RANGE(top, bottom);
 }
 
 static void sub_80DEEE8(u8 taskId)
@@ -1013,8 +1015,10 @@ static void sub_80DEEE8(u8 taskId)
     {
         gBattle_WIN0H = 0;
         gBattle_WIN0V = 0;
-        REG_WININ = 0x3F3F;
-        REG_WINOUT = 0x3F3F;
+        REG_WININ = (WININ_WIN0_BG_ALL | WININ_WIN0_OBJ | WININ_WIN0_CLR)
+                    | (WININ_WIN1_BG_ALL | WININ_WIN1_OBJ | WININ_WIN1_CLR);
+        REG_WINOUT = (WINOUT_WIN01_BG_ALL | WINOUT_WIN01_OBJ | WINOUT_WIN01_CLR)
+                     | (WINOUT_WINOBJ_BG_ALL | WINOUT_WINOBJ_OBJ | WINOUT_WINOBJ_CLR);
         REG_BLDCNT = 0;
         REG_BLDY = 0;
         DestroyAnimVisualTask(taskId);
@@ -1026,12 +1030,12 @@ static void AnimCurseNail(struct Sprite *sprite)
     s16 xDelta;
     s16 xDelta2;
 
-    InitSpritePosToAnimAttacker(sprite, 1);
+    InitSpritePosToAnimAttacker(sprite, TRUE);
     if (GetBattlerSide(gBattleAnimAttacker) == B_SIDE_PLAYER)
     {
         xDelta = 24;
         xDelta2 = -2;
-        sprite->oam.matrixNum = 8;
+        sprite->oam.matrixNum = ST_OAM_HFLIP;
     }
     else
     {
@@ -1080,8 +1084,8 @@ static void sub_80DF018(struct Sprite *sprite)
 {
     if (sprite->data[0] == 0)
     {
-        REG_BLDCNT = 0x3F40;
-        REG_BLDALPHA = 0x0010;
+        REG_BLDCNT = BLDCNT_EFFECT_BLEND | BLDCNT_TGT2_ALL;
+        REG_BLDALPHA = BLDALPHA_BLEND(16, 0);
         sprite->data[0]++;
         sprite->data[1] = 0;
         sprite->data[2] = 0;
@@ -1128,8 +1132,8 @@ static void sub_80DF0B8(struct Sprite *sprite)
     sprite->data[7]++;
     if (sprite->data[7] == 1)
     {
-        sprite->data[6] = 0x050B;
-        REG_BLDCNT = 0x3F40;
+        sprite->data[6] = BLDALPHA_BLEND(11, 5);
+        REG_BLDCNT = BLDCNT_EFFECT_BLEND | BLDCNT_TGT2_ALL;
         REG_BLDALPHA = sprite->data[6];
     }
     else if (sprite->data[7] > 30)
@@ -1144,8 +1148,8 @@ static void sub_80DF0B8(struct Sprite *sprite)
         if ((s16)coeffA < 0)
             coeffA = 0;
 
-        REG_BLDALPHA = (coeffB << 8) | coeffA;
-        sprite->data[6] = (coeffB << 8) | coeffA;
+        REG_BLDALPHA = BLDALPHA_BLEND(coeffA, coeffB);
+        sprite->data[6] = BLDALPHA_BLEND(coeffA, coeffB);
         if (coeffB == 16 && coeffA == 0)
         {
             sprite->invisible = TRUE;
@@ -1167,16 +1171,16 @@ void sub_80DF1A4(u8 taskId)
 
     task->data[0] = 0;
     task->data[1] = 16;
-    task->data[9] = GetBattlerSpriteCoord(gBattleAnimAttacker, 2);
+    task->data[9] = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_X_2);
     task->data[10] = GetBattlerYCoordWithElevation(gBattleAnimAttacker);
-    task->data[11] = (GetBattlerSpriteCoordAttr(gBattleAnimAttacker, 1) / 2) + 8;
+    task->data[11] = (GetBattlerSpriteCoordAttr(gBattleAnimAttacker, BATTLER_COORD_ATTR_WIDTH) / 2) + 8;
     task->data[7] = 0;
     task->data[5] = GetBattlerSpriteBGPriority(gBattleAnimAttacker);
     task->data[6] = GetBattlerSpriteSubpriority(gBattleAnimAttacker) - 2;
     task->data[3] = 0;
     task->data[4] = 16;
-    REG_BLDCNT = 0x3F40;
-    REG_BLDALPHA = 0x1000;
+    REG_BLDCNT = BLDCNT_EFFECT_BLEND | BLDCNT_TGT2_ALL;
+    REG_BLDALPHA = BLDALPHA_BLEND(0, 16);
     task->data[8] = 0;
     task->func = sub_80DF24C;
 }
@@ -1225,7 +1229,7 @@ static void sub_80DF24C(u8 taskId)
             task->data[0]++;
         }
 
-        REG_BLDALPHA = (task->data[4] << 8) | task->data[3];
+        REG_BLDALPHA = BLDALPHA_BLEND(task->data[3], task->data[4]);
         break;
     case 2:
         if (++task->data[1] > 30)
@@ -1252,7 +1256,7 @@ static void sub_80DF24C(u8 taskId)
             task->data[0]++;
         }
 
-        REG_BLDALPHA = (task->data[4] << 8) | task->data[3];
+        REG_BLDALPHA = BLDALPHA_BLEND(task->data[3], task->data[4]);
         break;
     case 4:
         if (task->data[7] == 0)
