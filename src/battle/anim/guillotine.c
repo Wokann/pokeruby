@@ -64,9 +64,9 @@ static void AnimGuillotinePincer(struct Sprite *sprite)
     sprite->y += startYOffset;
     sprite->data[0] = 6;
     sprite->data[1] = sprite->x;
-    sprite->data[2] = GetBattlerSpriteCoord(gBattleAnimTarget, 2) + endXOffset;
+    sprite->data[2] = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_X_2) + endXOffset;
     sprite->data[3] = sprite->y;
-    sprite->data[4] = GetBattlerSpriteCoord(gBattleAnimTarget, 3) + endYOffset;
+    sprite->data[4] = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_Y_PIC_OFFSET) + endYOffset;
     InitAnimLinearTranslation(sprite);
     sprite->data[5] = gBattleAnimArgs[0];
     sprite->data[6] = sprite->data[0];
@@ -75,10 +75,10 @@ static void AnimGuillotinePincer(struct Sprite *sprite)
 
 static void AnimGuillotinePincer_Step1(struct Sprite *sprite)
 {
-    if (AnimTranslateLinear(sprite) && sprite->animEnded == 1)
+    if (AnimTranslateLinear(sprite) && sprite->animEnded)
     {
         SeekSpriteAnim(sprite, 0);
-        sprite->animPaused = 1;
+        sprite->animPaused = TRUE;
         sprite->x += sprite->x2;
         sprite->y += sprite->y2;
         sprite->x2 = 2;
@@ -107,7 +107,7 @@ static void AnimGuillotinePincer_Step2(struct Sprite *sprite)
         sprite->x2 = 0;
         sprite->data[4] = 0;
         sprite->data[3] = 0;
-        sprite->animPaused = 0;
+        sprite->animPaused = FALSE;
         StartSpriteAnim(sprite, sprite->data[5] ^ 1);
         sprite->callback = AnimGuillotinePincer_Step3;
     }
@@ -115,6 +115,6 @@ static void AnimGuillotinePincer_Step2(struct Sprite *sprite)
 
 static void AnimGuillotinePincer_Step3(struct Sprite *sprite)
 {
-    if (AnimTranslateLinear(sprite) != 0)
+    if (AnimTranslateLinear(sprite))
         DestroyAnimSprite(sprite);
 }
