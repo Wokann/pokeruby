@@ -36,7 +36,7 @@ const struct SpriteTemplate gMoonlightSparkleSpriteTemplate =
 
 static void AnimMoonlightSparkle(struct Sprite *sprite)
 {
-    sprite->x = GetBattlerSpriteCoord(gBattleAnimAttacker, 2) + gBattleAnimArgs[0];
+    sprite->x = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_X_2) + gBattleAnimArgs[0];
     sprite->y = gBattleAnimArgs[1];
     sprite->data[0] = 0;
     sprite->data[1] = 0;
@@ -51,7 +51,7 @@ static void AnimMoonlightSparkle_Step(struct Sprite *sprite)
     if (++sprite->data[1] > 1)
     {
         sprite->data[1] = 0;
-        if (sprite->data[2] <= 0x77)
+        if (sprite->data[2] < 120)
         {
             sprite->y++;
             sprite->data[2]++;
