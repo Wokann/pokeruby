@@ -3,6 +3,7 @@
 #include "trig.h"
 #include "sound.h"
 #include "random.h"
+#include "constants/songs.h"
 
 
 static void AnimBulletSeed(struct Sprite *sprite);
@@ -36,12 +37,12 @@ const struct SpriteTemplate gBulletSeedSpriteTemplate =
 
 static void AnimBulletSeed(struct Sprite *sprite)
 {
-    InitSpritePosToAnimAttacker(sprite, 1);
+    InitSpritePosToAnimAttacker(sprite, TRUE);
     sprite->data[0] = 20;
-    sprite->data[2] = GetBattlerSpriteCoord(gBattleAnimTarget, 2);
-    sprite->data[4] = GetBattlerSpriteCoord(gBattleAnimTarget, 3);
+    sprite->data[2] = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_X_2);
+    sprite->data[4] = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_Y_PIC_OFFSET);
     sprite->callback = StartAnimLinearTranslation;
-    sprite->affineAnimPaused = 1;
+    sprite->affineAnimPaused = TRUE;
     StoreSpriteCallbackInData6(sprite, sub_80D0030);
 }
 
@@ -50,7 +51,7 @@ static void sub_80D0030(struct Sprite *sprite)
     int i;
     u16 rand;
     s16 *ptr;
-    PlaySE12WithPanning(0xA6, BattleAnimAdjustPanning(SOUND_PAN_TARGET));
+    PlaySE12WithPanning(SE_M_HORN_ATTACK, BattleAnimAdjustPanning(SOUND_PAN_TARGET));
     sprite->x += sprite->x2;
     sprite->y += sprite->y2;
     sprite->y2 = 0;
@@ -66,7 +67,7 @@ static void sub_80D0030(struct Sprite *sprite)
     rand = Random();
     sprite->data[7] = (rand % 0xA0) + 0xA0;
     sprite->callback = AnimBulletSeed_Step2;
-    sprite->affineAnimPaused = 0;
+    sprite->affineAnimPaused = FALSE;
 }
 
 static void AnimBulletSeed_Step2(struct Sprite *sprite)
