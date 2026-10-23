@@ -1,6 +1,7 @@
 #include "global.h"
 #include "image_processing_effects.h"
 #include "contest_painting.h"
+#include "palette.h"
 #include "constants/rgb.h"
 
 u16 *gCanvasPixels;
@@ -131,7 +132,7 @@ static void ApplyImageEffect_RedChannelGrayscale(u8 delta)
         {
             if (!IS_ALPHA(*pixel))
             {
-                u8 grayValue = (31 & *pixel);
+                u8 grayValue = (*pixel & RGB_RED);
                 grayValue += delta;
                 if (grayValue > 31)
                     grayValue = 31;
@@ -153,7 +154,7 @@ static void ApplyImageEffect_RedChannelGrayscaleHighlight(u8 highlight)
         {
             if (!IS_ALPHA(*pixel))
             {
-                u8 grayValue = (31 & *pixel);
+                u8 grayValue = (*pixel & RGB_RED);
                 if (grayValue > 31 - highlight)
                     grayValue = 31 - (highlight >> 1);
 
@@ -166,7 +167,7 @@ static void ApplyImageEffect_RedChannelGrayscaleHighlight(u8 highlight)
 static void ApplyImageEffect_Pointillism(void)
 {
     u32 i;
-    for (i = 0; i < 3200; i++)
+    for (i = 0; i < ARRAY_COUNT(sPointillismPoints); i++)
         AddPointillismPoints(i);
 }
 
@@ -303,9 +304,9 @@ static void ApplyImageEffect_Shimmer(void)
     u16 prevPixel;
 
     pixel = gCanvasPixels;
-    for (i = 0; i < 64; i++)
+    for (i = 0; i < MAX_DIMENSION; i++)
     {
-        for (j = 0; j < 64; j++, pixel++)
+        for (j = 0; j < MAX_DIMENSION; j++, pixel++)
         {
             if (!IS_ALPHA(*pixel))
             {
@@ -314,16 +315,16 @@ static void ApplyImageEffect_Shimmer(void)
         }
     }
 
-    for (j = 0; j < 64; j++)
+    for (j = 0; j < MAX_DIMENSION; j++)
     {
         pixel = &gCanvasPixels[j];
         prevPixel = *pixel;
         *pixel = RGB_ALPHA;
-        for (i = 1, pixel += 64; i < 63; i++, pixel += 64)
+        for (i = 1, pixel += MAX_DIMENSION; i < MAX_DIMENSION - 1; i++, pixel += MAX_DIMENSION)
         {
             if (!IS_ALPHA(*pixel))
             {
-                *pixel = QuantizePixel_BlurHard(&prevPixel, pixel, pixel + 64);
+                *pixel = QuantizePixel_BlurHard(&prevPixel, pixel, pixel + MAX_DIMENSION);
                 prevPixel = *pixel;
             }
         }
@@ -332,11 +333,11 @@ static void ApplyImageEffect_Shimmer(void)
         pixel = &gCanvasPixels[j];
         prevPixel = *pixel;
         *pixel = RGB_ALPHA;
-        for (i = 1, pixel += 64; i < 63; i++, pixel += 64)
+        for (i = 1, pixel += MAX_DIMENSION; i < MAX_DIMENSION - 1; i++, pixel += MAX_DIMENSION)
         {
             if (!IS_ALPHA(*pixel))
             {
-                *pixel = QuantizePixel_BlurHard(&prevPixel, pixel, pixel + 64);
+                *pixel = QuantizePixel_BlurHard(&prevPixel, pixel, pixel + MAX_DIMENSION);
                 prevPixel = *pixel;
             }
         }
@@ -345,9 +346,9 @@ static void ApplyImageEffect_Shimmer(void)
     }
 
     pixel = gCanvasPixels;
-    for (i = 0; i < 64; i++)
+    for (i = 0; i < MAX_DIMENSION; i++)
     {
-        for (j = 0; j < 64; j++, pixel++)
+        for (j = 0; j < MAX_DIMENSION; j++, pixel++)
         {
             if (!IS_ALPHA(*pixel))
             {
@@ -580,7 +581,7 @@ static u16 QuantizePixel_BlackAndWhite(u16 *color)
 
 static u16 QuantizePixel_BlackOutline(u16 *pixelA, u16 *pixelB)
 {
-    if (*pixelA)
+    if (*pixelA != RGB_BLACK)
     {
         if (IS_ALPHA(*pixelA))
             return RGB_ALPHA;
@@ -766,7 +767,7 @@ void ConvertImageProcessingToGBA(struct ImageProcessingContext *context)
         {
             for (j = 0; j < width; j++)
             {
-                for (k = 0; k < 8; k++)
+                for (k = 0; k < TILE_HEIGHT; k++)
                 {
                     dest = dest_ + ((i * width + j) << 5) + (k << 2);
                     src = src_ + ((((i << 3) + k) << 3) * width) + (j << 3);
@@ -785,7 +786,7 @@ void ConvertImageProcessingToGBA(struct ImageProcessingContext *context)
         {
             for (j = 0; j < width; j++)
             {
-                for (k = 0; k < 8; k++)
+                for (k = 0; k < TILE_HEIGHT; k++)
                 {
                     dest = dest_ + ((i * width + j) << 4) + (k << 1);
                     src = src_ + ((((i << 3) + k) << 3) * width) + (j << 3);
@@ -800,7 +801,7 @@ void ConvertImageProcessingToGBA(struct ImageProcessingContext *context)
 
 void ApplyImageProcessingQuantization(struct ImageProcessingContext *context)
 {
-    gCanvasPaletteStart = context->paletteStart * 16;
+    gCanvasPaletteStart = PLTT_ID(context->paletteStart);
     gCanvasPalette = &context->canvasPalette[gCanvasPaletteStart];
     gCanvasPixels = context->canvasPixels;
     gCanvasColumnStart = context->columnStart;
@@ -893,7 +894,7 @@ static void QuantizePalette_Standard(bool8 useLimitedPalette)
         maxIndex = 0xFF;
 
     for (i = 0; i < maxIndex; i++)
-        gCanvasPalette[i] = 0;
+        gCanvasPalette[i] = RGB_BLACK;
 
     gCanvasPalette[maxIndex] = RGB2(15, 15, 15);
     for (j = 0; j < gCanvasRowEnd; j++)
