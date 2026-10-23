@@ -134,6 +134,8 @@ enum
 #define EARTH_RIBBON         30
 #define WORLD_RIBBON         31
 
+#define FIRST_GIFT_RIBBON MARINE_RIBBON
+
 #define MON_MALE       0x00
 #define MON_FEMALE     0xFE
 #define MON_GENDERLESS 0xFF

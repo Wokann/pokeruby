@@ -11,6 +11,13 @@ enum
     MAP_INPUT_B_BUTTON,
 };
 
+enum {
+    MAPSECTYPE_NONE,
+    MAPSECTYPE_ROUTE,
+    MAPSECTYPE_CITY_CANFLY,
+    MAPSECTYPE_CITY_CANTFLY,
+};
+
 struct RegionMapLocation
 {
     u8 x, y;
