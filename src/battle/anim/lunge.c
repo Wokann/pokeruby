@@ -77,8 +77,8 @@ static void AnimBowMon_Step1_Callback(struct Sprite *sprite)
     if (sprite->data[0] == 0)
     {
         sprite->data[3] = gBattlerSpriteIds[gBattleAnimAttacker];
-        PrepareBattlerSpriteForRotScale(sprite->data[3], 0);
-        sprite->data[4] = (sprite->data[6] = GetBattlerSide(gBattleAnimAttacker)) ? 0x300 : 0xFFFFFD00;
+        PrepareBattlerSpriteForRotScale(sprite->data[3], ST_OAM_OBJ_NORMAL);
+        sprite->data[4] = (sprite->data[6] = GetBattlerSide(gBattleAnimAttacker)) ? 0x300 : -0x300;
         sprite->data[5] = 0;
     }
 
@@ -117,7 +117,7 @@ static void AnimBowMon_Step3_Callback(struct Sprite *sprite)
     {
         sprite->data[3] = gBattlerSpriteIds[gBattleAnimAttacker];
         sprite->data[6] = GetBattlerSide(gBattleAnimAttacker);
-        if (GetBattlerSide(gBattleAnimAttacker))
+        if (GetBattlerSide(gBattleAnimAttacker) != B_SIDE_PLAYER)
         {
             sprite->data[4] = 0xFC00;
             sprite->data[5] = 0xC00;
@@ -158,9 +158,9 @@ static void AnimTipMon_Step(struct Sprite *sprite)
         sprite->data[1] = 0;
         sprite->data[2] = gBattlerSpriteIds[gBattleAnimAttacker];
         sprite->data[3] = GetBattlerSide(gBattleAnimAttacker);
-        sprite->data[4] = (sprite->data[3] != 0) ? 0x200 : -0x200;
+        sprite->data[4] = (sprite->data[3] != B_SIDE_PLAYER) ? 0x200 : -0x200;
         sprite->data[5] = 0;
-        PrepareBattlerSpriteForRotScale(sprite->data[2], 0);
+        PrepareBattlerSpriteForRotScale(sprite->data[2], ST_OAM_OBJ_NORMAL);
         sprite->data[0]++;
     case 1:
         sprite->data[5] += sprite->data[4];
@@ -204,7 +204,7 @@ void AnimTask_SkullBashPosition(u8 taskId)
         gTasks[taskId].data[3] = 8;
         gTasks[taskId].data[4] = 0;
         gTasks[taskId].data[5] = 3;
-        if (side == 0)
+        if (side == B_SIDE_PLAYER)
             gTasks[taskId].data[5] *= -1;
 
         gTasks[taskId].func = AnimTask_SkullBashPositionSet;
@@ -213,7 +213,7 @@ void AnimTask_SkullBashPosition(u8 taskId)
         gTasks[taskId].data[3] = 8;
         gTasks[taskId].data[4] = 0x600;
         gTasks[taskId].data[5] = 0xC0;
-        if (side == 0)
+        if (side == B_SIDE_PLAYER)
         {
             gTasks[taskId].data[4] = -gTasks[taskId].data[4];
             gTasks[taskId].data[5] = -gTasks[taskId].data[5];
@@ -240,8 +240,8 @@ static void AnimTask_SkullBashPositionSet(u8 taskId)
         {
             task->data[3] = 8;
             task->data[4] = 0;
-            task->data[5] = (task->data[1] == 0) ? -0xC0 : 0xC0;
-            PrepareBattlerSpriteForRotScale(task->data[0], 0);
+            task->data[5] = (task->data[1] == B_SIDE_PLAYER) ? -0xC0 : 0xC0;
+            PrepareBattlerSpriteForRotScale(task->data[0], ST_OAM_OBJ_NORMAL);
             task->data[2]++;
         }
         break;
@@ -257,7 +257,7 @@ static void AnimTask_SkullBashPositionSet(u8 taskId)
         {
             task->data[3] = 8;
             task->data[4] = gSprites[task->data[0]].x2;
-            task->data[5] = (task->data[1] == 0) ? 0x2 : -0x2;
+            task->data[5] = (task->data[1] == B_SIDE_PLAYER) ? 0x2 : -0x2;
             task->data[6] = 1;
             task->data[2]++;
         }
@@ -296,7 +296,7 @@ static void AnimTask_SkullBashPositionSet(u8 taskId)
         {
             task->data[3] = 3;
             task->data[4] = gSprites[task->data[0]].x2;
-            task->data[5] = (task->data[1] == 0) ? 8 : -8;
+            task->data[5] = (task->data[1] == B_SIDE_PLAYER) ? 8 : -8;
             task->data[2]++;
         }
         break;
