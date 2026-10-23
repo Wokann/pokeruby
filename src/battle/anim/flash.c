@@ -14,7 +14,7 @@ static void AnimTask_MoonlightEndFade_Step(u8 taskId);
 
 void AnimTask_MoonlightEndFade(u8 taskId)
 {
-    int a = GetBattlePalettesMask(1, 0, 0, 0, 0, 0, 0) & 0xFFFF;
+    int a = GetBattlePalettesMask(TRUE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE) & PALETTES_BG;
     int b;
     int c;
     int d;
@@ -29,11 +29,11 @@ void AnimTask_MoonlightEndFade(u8 taskId)
     gTasks[taskId].data[7] = 13;
     gTasks[taskId].data[8] = 14;
     gTasks[taskId].data[9] = 15;
-    b = GetBattleMonSpritePalettesMask(1, 1, 1, 1);
+    b = GetBattleMonSpritePalettesMask(TRUE, TRUE, TRUE, TRUE);
     c = a | b;
     StorePointerInVars(&gTasks[taskId].data[14], &gTasks[taskId].data[15], (void*)c);
-    b = b | (0x10000 << IndexOfSpritePaletteTag(0x27D2));
-    d = IndexOfSpritePaletteTag(0x27D3);
+    b = b | (0x10000 << IndexOfSpritePaletteTag(ANIM_TAG_MOON));
+    d = IndexOfSpritePaletteTag(ANIM_TAG_GREEN_SPARKLE);
     BeginNormalPaletteFade((0x10000 << d) | b, 0, 0, 16, RGB(27, 29, 31));
     gTasks[taskId].func = AnimTask_MoonlightEndFade_Step;
     AnimTask_MoonlightEndFade_Step(taskId);
