@@ -33,7 +33,7 @@ static const struct SpriteTemplate sBouncingMusicNoteSpriteTemplate =
 static void AnimBouncingMusicNote(struct Sprite *sprite)
 {
     u8 battler;
-    if (gBattleAnimArgs[0] == 0)
+    if (gBattleAnimArgs[0] == ANIM_ATTACKER)
         battler = gBattleAnimAttacker;
     else
         battler = gBattleAnimTarget;
