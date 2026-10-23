@@ -1,5 +1,6 @@
 #include "global.h"
 #include "battle_anim.h"
+#include "battle_anim_internal.h"
 #include "trig.h"
 
 static void AnimSporeParticle(struct Sprite *sprite);
@@ -29,8 +30,8 @@ const union AnimCmd *const gSporeParticleAnimTable[] =
 
 const struct SpriteTemplate gSporeParticleSpriteTemplate =
 {
-    .tileTag = 10158,
-    .paletteTag = 10158,
+    .tileTag = ANIM_TAG_SPORE,
+    .paletteTag = ANIM_TAG_SPORE,
     .oam = &gOamData_AffineOff_ObjNormal_16x16,
     .anims = gSporeParticleAnimTable,
     .images = NULL,
@@ -84,15 +85,17 @@ const struct SpriteTemplate gPetalDanceSmallFlowerSpriteTemplate =
 
 static void AnimSporeParticle(struct Sprite *sprite)
 {
+    CMD_ARGS(x, y, waveOffset, duration, blend);
+
     InitSpritePosToAnimTarget(sprite, TRUE);
-    StartSpriteAnim(sprite, gBattleAnimArgs[4]);
-    if (gBattleAnimArgs[4] == 1)
+    StartSpriteAnim(sprite, cmd->blend);
+    if (cmd->blend == TRUE)
     {
-        sprite->oam.objMode = 1;
+        sprite->oam.objMode = ST_OAM_OBJ_BLEND;
     }
 
-    sprite->data[0] = gBattleAnimArgs[3];
-    sprite->data[1] = gBattleAnimArgs[2];
+    sprite->data[0] = cmd->duration;
+    sprite->data[1] = cmd->waveOffset;
     sprite->callback = AnimSporeParticle_Step;
     AnimSporeParticle_Step(sprite);
 }
@@ -147,12 +150,14 @@ void AnimTask_SporeDoubleBattle(u8 taskId)
 
 static void AnimPetalDanceBigFlower(struct Sprite *sprite)
 {
-    InitSpritePosToAnimAttacker(sprite, 0);
-    sprite->data[0] = gBattleAnimArgs[3];
+    CMD_ARGS(initialX, initialY, targetY, duration);
+
+    InitSpritePosToAnimAttacker(sprite, FALSE);
+    sprite->data[0] = cmd->duration;
     sprite->data[1] = sprite->x;
     sprite->data[2] = sprite->x;
     sprite->data[3] = sprite->y;
-    sprite->data[4] = GetBattlerSpriteCoord(gBattleAnimAttacker, 3) + gBattleAnimArgs[2];
+    sprite->data[4] = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_Y_PIC_OFFSET) + cmd->targetY;
     InitAnimLinearTranslation(sprite);
     sprite->data[5] = 0x40;
     sprite->callback = AnimPetalDanceBigFlower_Step;
@@ -184,12 +189,14 @@ static void AnimPetalDanceBigFlower_Step(struct Sprite *sprite)
 
 static void AnimPetalDanceSmallFlower(struct Sprite *sprite)
 {
-    InitSpritePosToAnimAttacker(sprite, 1);
-    sprite->data[0] = gBattleAnimArgs[3];
+    CMD_ARGS(initialX, initialY, targetY, duration);
+
+    InitSpritePosToAnimAttacker(sprite, TRUE);
+    sprite->data[0] = cmd->duration;
     sprite->data[1] = sprite->x;
     sprite->data[2] = sprite->x;
     sprite->data[3] = sprite->y;
-    sprite->data[4] = GetBattlerSpriteCoord(gBattleAnimAttacker, 3) + gBattleAnimArgs[2];
+    sprite->data[4] = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_Y_PIC_OFFSET) + cmd->targetY;
     InitAnimLinearTranslation(sprite);
     sprite->data[5] = 0x40;
     sprite->callback = AnimPetalDanceSmallFlower_Step;
@@ -203,7 +210,7 @@ static void AnimPetalDanceSmallFlower_Step(struct Sprite *sprite)
         sprite->x2 += Sin(sprite->data[5], 8);
         if ((u16)(sprite->data[5] - 0x3B) < 5 || (u16)(sprite->data[5] - 0xBB) < 5)
         {
-            sprite->oam.matrixNum ^= 8;
+            sprite->oam.matrixNum ^= ST_OAM_HFLIP;
         }
 
         sprite->data[5] = (sprite->data[5] + 5) & 0xFF;
