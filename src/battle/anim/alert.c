@@ -42,16 +42,16 @@ void sub_80CF610(struct Sprite *sprite)
     SetSpriteCoordsToAnimAttackerCoords(sprite);
     SetAnimSpriteInitialXOffset(sprite, gBattleAnimArgs[0]);
     sprite->y += gBattleAnimArgs[1];
-    if (GetBattlerSide(gBattleAnimAttacker) != 0)
+    if (GetBattlerSide(gBattleAnimAttacker) != B_SIDE_PLAYER)
     {
-        sprite->hFlip = 1;
+        sprite->hFlip = TRUE;
         if (gBattleAnimArgs[2] != 0)
-            sprite->vFlip = 1;
+            sprite->vFlip = TRUE;
     }
     else
     {
         if (gBattleAnimArgs[2] != 0)
-            sprite->vFlip = 1;
+            sprite->vFlip = TRUE;
     }
 
     sprite->callback = RunStoredCallbackWhenAnimEnds;
