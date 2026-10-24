@@ -18,11 +18,11 @@ int GameClear(void)
 
     if (FlagGet(FLAG_SYS_GAME_CLEAR) == TRUE)
     {
-        gHasHallOfFameRecords = 1;
+        gHasHallOfFameRecords = TRUE;
     }
     else
     {
-        gHasHallOfFameRecords = 0;
+        gHasHallOfFameRecords = FALSE;
         FlagSet(FLAG_SYS_GAME_CLEAR);
     }
 
@@ -38,7 +38,7 @@ int GameClear(void)
 
     ribbonGet = FALSE;
 
-    for (i = 0; i < 6; i++)
+    for (i = 0; i < PARTY_SIZE; i++)
     {
         u8 val;
         u8 *ptr = &val;
@@ -46,7 +46,7 @@ int GameClear(void)
          && !GetMonData(&gPlayerParty[i], MON_DATA_SANITY_IS_EGG)
          && !GetMonData(&gPlayerParty[i], MON_DATA_CHAMPION_RIBBON))
         {
-            *ptr = 1;
+            *ptr = TRUE;
             SetMonData(&gPlayerParty[i], MON_DATA_CHAMPION_RIBBON, ptr);
             ribbonGet = TRUE;
         }
