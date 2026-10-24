@@ -49,7 +49,7 @@ bool8 SetUpFieldMove_SoftBoiled(void) {
 
 void ChooseMonForSoftboiled(u8 taskId) {
     ePartyMenu.unkC = Task_TryUseSoftboiledOnPartyMon;
-    ePartyMenu2.pmUnk272 = 3;
+    ePartyMenu2.pmUnk272 = PARTY_MSG_USE_ON_WHICH_MON;
     DoPokemonMenu_Switch(taskId);
 }
 
@@ -64,7 +64,7 @@ static void Task_TryUseSoftboiledOnPartyMon(u8 taskId) {
     userPartyId = sprites[ePartyMenu.slotId].data[0];
     recipientPartyId = sprites[ePartyMenu.slotId2].data[0];
 
-    if (userPartyId > 5 || recipientPartyId > 5)
+    if (userPartyId > PARTY_SIZE - 1 || recipientPartyId > PARTY_SIZE - 1)
     {
         sub_806CD44(taskId);
         return;
@@ -106,14 +106,14 @@ static void Task_ChooseNewMonForSoftboiled(u8 taskId) {
     }
 
     Menu_EraseWindowRect(WINDOW_LEFT, 14, WINDOW_RIGHT, 19);
-    PrintPartyMenuPromptText(3, 0);
+    PrintPartyMenuPromptText(PARTY_MSG_USE_ON_WHICH_MON, 0);
     gTasks[taskId].func = HandlePartyMenuSwitchPokemonInput;
 }
 
 static void CantUseSoftboiledOnMon(u8 taskId) {
     gUnknown_0202E8F4 = 0;
     PartyMenuEraseMsgBoxAndFrame();
-    DisplayPartyMenuMessage(gText_CantBeUsedOnPkmn, 1);
+    DisplayPartyMenuMessage(gText_CantBeUsedOnPkmn, TRUE);
     gTasks[taskId].func = Task_ChooseNewMonForSoftboiled;
 }
 
@@ -123,6 +123,6 @@ static void Task_FinishSoftboiled(u8 taskId)
     ePartyMenu2.unk261 = 2;
     DestroySprite(&gSprites[ePartyMenu.slotId]);
     Menu_EraseWindowRect(WINDOW_LEFT, 14, WINDOW_RIGHT, 19);
-    PrintPartyMenuPromptText(0, 0);
+    PrintPartyMenuPromptText(PARTY_MSG_CHOOSE_MON, 0);
     SwitchTaskToFollowupFunc(ePartyMenu.unk0);
 }
