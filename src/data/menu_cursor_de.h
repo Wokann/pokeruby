@@ -20,15 +20,15 @@ const u8 OutlineCursorTiles_15[] = INCBIN_U8("graphics/interface/outline_cursor_
 
 const struct OamData gOamData_842F11C = {
     .objMode = ST_OAM_OBJ_NORMAL,
-    .shape = ST_OAM_V_RECTANGLE
+    .shape = SPRITE_SHAPE(8x16)
 };
 const struct OamData gOamData_842F124 = {
     .objMode = ST_OAM_OBJ_WINDOW,
-    .shape = ST_OAM_V_RECTANGLE
+    .shape = SPRITE_SHAPE(8x16)
 };
 const struct OamData gOamData_842F12C = {
     .objMode = ST_OAM_OBJ_NORMAL,
-    .shape = ST_OAM_V_RECTANGLE
+    .shape = SPRITE_SHAPE(8x16)
 };
 
 const union AnimCmd gSpriteAnim_842F134[] = {
@@ -89,160 +89,160 @@ const struct SpriteTemplate gSpriteTemplate_842F250[] = {
     {
         0xfff0, 0xfff0, &gOamData_842F11C, gSpriteAnimTable_842F13C, NULL, gDummySpriteAffineAnimTable, SpriteCallbackDummy
     }, {
-        0xfff0, 0xffff, &gOamData_842F11C, gSpriteAnimTable_842F13C, NULL, gDummySpriteAffineAnimTable, SpriteCallbackDummy
+        0xfff0, TAG_NONE, &gOamData_842F11C, gSpriteAnimTable_842F13C, NULL, gDummySpriteAffineAnimTable, SpriteCallbackDummy
     }, {
-        0xfff0, 0xffff, &gOamData_842F124, gSpriteAnimTable_842F13C, NULL, gDummySpriteAffineAnimTable, SpriteCallbackDummy
+        0xfff0, TAG_NONE, &gOamData_842F124, gSpriteAnimTable_842F13C, NULL, gDummySpriteAffineAnimTable, SpriteCallbackDummy
     }
 };
 const struct SpriteTemplate gSpriteTemplate_842F298[] = {
     {
         0xfff1, 0xfff1, &gOamData_842F12C, gSpriteAnimTable_842F13C, NULL, gDummySpriteAffineAnimTable, SpriteCallbackDummy
     }, {
-        0xfff1, 0xffff, &gOamData_842F12C, gSpriteAnimTable_842F13C, NULL, gDummySpriteAffineAnimTable, SpriteCallbackDummy
+        0xfff1, TAG_NONE, &gOamData_842F12C, gSpriteAnimTable_842F13C, NULL, gDummySpriteAffineAnimTable, SpriteCallbackDummy
     }
 };
 
 
 const struct Subsprite gSubspriteTable_842F2C8[] = {
-    {  -1,  -1, ST_OAM_V_RECTANGLE, 1,   0, 0 },
-    {   1,  -1, ST_OAM_V_RECTANGLE, 1,   8, 0 }
+    {  -1, -1, SPRITE_SHAPE(8x32), SPRITE_SIZE(8x32), 0, 0 },
+    {   1, -1, SPRITE_SHAPE(8x32), SPRITE_SIZE(8x32), 8, 0 }
 };
 
 const struct Subsprite gSubspriteTable_842F2D8[] = {
-    {  -1,  -1, ST_OAM_V_RECTANGLE, 1,   0, 0 },
-    {   1,  -1, ST_OAM_V_RECTANGLE, 1,   4, 0 },
-    {   9,  -1, ST_OAM_V_RECTANGLE, 1,   8, 0 }
+    {  -1, -1, SPRITE_SHAPE(8x32), SPRITE_SIZE(8x32), 0, 0 },
+    {   1, -1, SPRITE_SHAPE(8x32), SPRITE_SIZE(8x32), 4, 0 },
+    {   9, -1, SPRITE_SHAPE(8x32), SPRITE_SIZE(8x32), 8, 0 }
 };
 
 const struct Subsprite gSubspriteTable_842F2F0[] = {
-    {  -1,  -1, ST_OAM_V_RECTANGLE, 1,   0, 0 },
-    {   1,  -1, ST_OAM_V_RECTANGLE, 1,   4, 0 },
-    {   9,  -1, ST_OAM_V_RECTANGLE, 1,   4, 0 },
-    {  17,  -1, ST_OAM_V_RECTANGLE, 1,   8, 0 }
+    {  -1, -1, SPRITE_SHAPE(8x32), SPRITE_SIZE(8x32), 0, 0 },
+    {   1, -1, SPRITE_SHAPE(8x32), SPRITE_SIZE(8x32), 4, 0 },
+    {   9, -1, SPRITE_SHAPE(8x32), SPRITE_SIZE(8x32), 4, 0 },
+    {  17, -1, SPRITE_SHAPE(8x32), SPRITE_SIZE(8x32), 8, 0 }
 };
 
 const struct Subsprite gSubspriteTable_842F310[] = {
-    {  -1,  -1, ST_OAM_V_RECTANGLE, 1,   0, 0 },
-    {   1,  -1, ST_OAM_SQUARE, 2,  12, 0 },
-    {  25,  -1, ST_OAM_V_RECTANGLE, 1,   8, 0 }
+    {  -1, -1, SPRITE_SHAPE(8x32), SPRITE_SIZE(8x32), 0, 0 },
+    {   1, -1, SPRITE_SHAPE(32x32), SPRITE_SIZE(32x32), 12, 0 },
+    {  25, -1, SPRITE_SHAPE(8x32), SPRITE_SIZE(8x32), 8, 0 }
 };
 
 const struct Subsprite gSubspriteTable_842F328[] = {
-    {  -1,  -1, ST_OAM_V_RECTANGLE, 1,   0, 0 },
-    {   1,  -1, ST_OAM_SQUARE, 2,  12, 0 },
-    {  33,  -1, ST_OAM_V_RECTANGLE, 1,   8, 0 }
+    {  -1, -1, SPRITE_SHAPE(8x32), SPRITE_SIZE(8x32), 0, 0 },
+    {   1, -1, SPRITE_SHAPE(32x32), SPRITE_SIZE(32x32), 12, 0 },
+    {  33, -1, SPRITE_SHAPE(8x32), SPRITE_SIZE(8x32), 8, 0 }
 };
 
 const struct Subsprite gSubspriteTable_842F340[] = {
-    {  -1,  -1, ST_OAM_V_RECTANGLE, 1,   0, 0 },
-    {   1,  -1, ST_OAM_V_RECTANGLE, 1,   4, 0 },
-    {   9,  -1, ST_OAM_SQUARE, 2,  12, 0 },
-    {  41,  -1, ST_OAM_V_RECTANGLE, 1,   8, 0 }
+    {  -1, -1, SPRITE_SHAPE(8x32), SPRITE_SIZE(8x32), 0, 0 },
+    {   1, -1, SPRITE_SHAPE(8x32), SPRITE_SIZE(8x32), 4, 0 },
+    {   9, -1, SPRITE_SHAPE(32x32), SPRITE_SIZE(32x32), 12, 0 },
+    {  41, -1, SPRITE_SHAPE(8x32), SPRITE_SIZE(8x32), 8, 0 }
 };
 
 const struct Subsprite gSubspriteTable_842F360[] = {
-    {  -1,  -1, ST_OAM_V_RECTANGLE, 1,   0, 0 },
-    {   1,  -1, ST_OAM_SQUARE, 2,  12, 0 },
-    {  17,  -1, ST_OAM_SQUARE, 2,  12, 0 },
-    {  49,  -1, ST_OAM_V_RECTANGLE, 1,   8, 0 }
+    {  -1, -1, SPRITE_SHAPE(8x32), SPRITE_SIZE(8x32), 0, 0 },
+    {   1, -1, SPRITE_SHAPE(32x32), SPRITE_SIZE(32x32), 12, 0 },
+    {  17, -1, SPRITE_SHAPE(32x32), SPRITE_SIZE(32x32), 12, 0 },
+    {  49, -1, SPRITE_SHAPE(8x32), SPRITE_SIZE(8x32), 8, 0 }
 };
 
 const struct Subsprite gSubspriteTable_842F380[] = {
-    {  -1,  -1, ST_OAM_V_RECTANGLE, 1,   0, 0 },
-    {   1,  -1, ST_OAM_SQUARE, 2,  12, 0 },
-    {  25,  -1, ST_OAM_SQUARE, 2,  12, 0 },
-    {  57,  -1, ST_OAM_V_RECTANGLE, 1,   8, 0 }
+    {  -1, -1, SPRITE_SHAPE(8x32), SPRITE_SIZE(8x32), 0, 0 },
+    {   1, -1, SPRITE_SHAPE(32x32), SPRITE_SIZE(32x32), 12, 0 },
+    {  25, -1, SPRITE_SHAPE(32x32), SPRITE_SIZE(32x32), 12, 0 },
+    {  57, -1, SPRITE_SHAPE(8x32), SPRITE_SIZE(8x32), 8, 0 }
 };
 
 const struct Subsprite gSubspriteTable_842F3A0[] = {
-    {  -1,  -1, ST_OAM_V_RECTANGLE, 1,   0, 0 },
-    {   1,  -1, ST_OAM_SQUARE, 2,  12, 0 },
-    {  33,  -1, ST_OAM_SQUARE, 2,  12, 0 },
-    {  65,  -1, ST_OAM_V_RECTANGLE, 1,   8, 0 }
+    {  -1, -1, SPRITE_SHAPE(8x32), SPRITE_SIZE(8x32), 0, 0 },
+    {   1, -1, SPRITE_SHAPE(32x32), SPRITE_SIZE(32x32), 12, 0 },
+    {  33, -1, SPRITE_SHAPE(32x32), SPRITE_SIZE(32x32), 12, 0 },
+    {  65, -1, SPRITE_SHAPE(8x32), SPRITE_SIZE(8x32), 8, 0 }
 };
 
 const struct Subsprite gSubspriteTable_842F3C0[] = {
-    {  -1,  -1, ST_OAM_V_RECTANGLE, 1,   0, 0 },
-    {   1,  -1, ST_OAM_V_RECTANGLE, 1,   4, 0 },
-    {   9,  -1, ST_OAM_SQUARE, 2,  12, 0 },
-    {  41,  -1, ST_OAM_SQUARE, 2,  12, 0 },
-    {  73,  -1, ST_OAM_V_RECTANGLE, 1,   8, 0 }
+    {  -1, -1, SPRITE_SHAPE(8x32), SPRITE_SIZE(8x32), 0, 0 },
+    {   1, -1, SPRITE_SHAPE(8x32), SPRITE_SIZE(8x32), 4, 0 },
+    {   9, -1, SPRITE_SHAPE(32x32), SPRITE_SIZE(32x32), 12, 0 },
+    {  41, -1, SPRITE_SHAPE(32x32), SPRITE_SIZE(32x32), 12, 0 },
+    {  73, -1, SPRITE_SHAPE(8x32), SPRITE_SIZE(8x32), 8, 0 }
 };
 
 const struct Subsprite gSubspriteTable_842F3E8[] = {
-    {  -1,  -1, ST_OAM_V_RECTANGLE, 1,   0, 0 },
-    {   1,  -1, ST_OAM_SQUARE, 2,  12, 0 },
-    {  33,  -1, ST_OAM_SQUARE, 2,  12, 0 },
-    {  49,  -1, ST_OAM_SQUARE, 2,  12, 0 },
-    {  81,  -1, ST_OAM_V_RECTANGLE, 1,   8, 0 }
+    {  -1, -1, SPRITE_SHAPE(8x32), SPRITE_SIZE(8x32), 0, 0 },
+    {   1, -1, SPRITE_SHAPE(32x32), SPRITE_SIZE(32x32), 12, 0 },
+    {  33, -1, SPRITE_SHAPE(32x32), SPRITE_SIZE(32x32), 12, 0 },
+    {  49, -1, SPRITE_SHAPE(32x32), SPRITE_SIZE(32x32), 12, 0 },
+    {  81, -1, SPRITE_SHAPE(8x32), SPRITE_SIZE(8x32), 8, 0 }
 };
 
 const struct Subsprite gSubspriteTable_842F410[] = {
-    {  -1,  -1, ST_OAM_V_RECTANGLE, 1,   0, 0 },
-    {   1,  -1, ST_OAM_SQUARE, 2,  12, 0 },
-    {  33,  -1, ST_OAM_SQUARE, 2,  12, 0 },
-    {  57,  -1, ST_OAM_SQUARE, 2,  12, 0 },
-    {  89,  -1, ST_OAM_V_RECTANGLE, 1,   8, 0 }
+    {  -1, -1, SPRITE_SHAPE(8x32), SPRITE_SIZE(8x32), 0, 0 },
+    {   1, -1, SPRITE_SHAPE(32x32), SPRITE_SIZE(32x32), 12, 0 },
+    {  33, -1, SPRITE_SHAPE(32x32), SPRITE_SIZE(32x32), 12, 0 },
+    {  57, -1, SPRITE_SHAPE(32x32), SPRITE_SIZE(32x32), 12, 0 },
+    {  89, -1, SPRITE_SHAPE(8x32), SPRITE_SIZE(8x32), 8, 0 }
 };
 
 const struct Subsprite gSubspriteTable_842F438[] = {
-    {  -1,  -1, ST_OAM_V_RECTANGLE, 1,   0, 0 },
-    {   1,  -1, ST_OAM_SQUARE, 2,  12, 0 },
-    {  33,  -1, ST_OAM_SQUARE, 2,  12, 0 },
-    {  65,  -1, ST_OAM_SQUARE, 2,  12, 0 },
-    {  97,  -1, ST_OAM_V_RECTANGLE, 1,   8, 0 }
+    {  -1, -1, SPRITE_SHAPE(8x32), SPRITE_SIZE(8x32), 0, 0 },
+    {   1, -1, SPRITE_SHAPE(32x32), SPRITE_SIZE(32x32), 12, 0 },
+    {  33, -1, SPRITE_SHAPE(32x32), SPRITE_SIZE(32x32), 12, 0 },
+    {  65, -1, SPRITE_SHAPE(32x32), SPRITE_SIZE(32x32), 12, 0 },
+    {  97, -1, SPRITE_SHAPE(8x32), SPRITE_SIZE(8x32), 8, 0 }
 };
 
 const struct Subsprite gSubspriteTable_842F460[] = {
-    {  -1,  -1, ST_OAM_V_RECTANGLE, 1,   0, 0 },
-    {   1,  -1, ST_OAM_V_RECTANGLE, 1,   4, 0 },
-    {   9,  -1, ST_OAM_SQUARE, 2,  12, 0 },
-    {  41,  -1, ST_OAM_SQUARE, 2,  12, 0 },
-    {  73,  -1, ST_OAM_SQUARE, 2,  12, 0 },
-    { 105,  -1, ST_OAM_V_RECTANGLE, 1,   8, 0 }
+    {  -1, -1, SPRITE_SHAPE(8x32), SPRITE_SIZE(8x32), 0, 0 },
+    {   1, -1, SPRITE_SHAPE(8x32), SPRITE_SIZE(8x32), 4, 0 },
+    {   9, -1, SPRITE_SHAPE(32x32), SPRITE_SIZE(32x32), 12, 0 },
+    {  41, -1, SPRITE_SHAPE(32x32), SPRITE_SIZE(32x32), 12, 0 },
+    {  73, -1, SPRITE_SHAPE(32x32), SPRITE_SIZE(32x32), 12, 0 },
+    { 105, -1, SPRITE_SHAPE(8x32), SPRITE_SIZE(8x32), 8, 0 }
 };
 
 const struct Subsprite gSubspriteTable_842F490[] = {
-    {  -1,  -1, ST_OAM_V_RECTANGLE, 1,   0, 0 },
-    {   1,  -1, ST_OAM_SQUARE, 2,  12, 0 },
-    {  33,  -1, ST_OAM_SQUARE, 2,  12, 0 },
-    {  65,  -1, ST_OAM_SQUARE, 2,  12, 0 },
-    {  81,  -1, ST_OAM_SQUARE, 2,  12, 0 },
-    { 113,  -1, ST_OAM_V_RECTANGLE, 1,   8, 0 }
+    {  -1, -1, SPRITE_SHAPE(8x32), SPRITE_SIZE(8x32), 0, 0 },
+    {   1, -1, SPRITE_SHAPE(32x32), SPRITE_SIZE(32x32), 12, 0 },
+    {  33, -1, SPRITE_SHAPE(32x32), SPRITE_SIZE(32x32), 12, 0 },
+    {  65, -1, SPRITE_SHAPE(32x32), SPRITE_SIZE(32x32), 12, 0 },
+    {  81, -1, SPRITE_SHAPE(32x32), SPRITE_SIZE(32x32), 12, 0 },
+    { 113, -1, SPRITE_SHAPE(8x32), SPRITE_SIZE(8x32), 8, 0 }
 };
 
 const struct Subsprite gSubspriteTable_842F4C0[] = {
-    {  -1,  -1, ST_OAM_V_RECTANGLE, 1,   0, 0 },
-    {   1,  -1, ST_OAM_SQUARE, 2,  12, 0 },
-    {  33,  -1, ST_OAM_SQUARE, 2,  12, 0 },
-    {  65,  -1, ST_OAM_SQUARE, 2,  12, 0 },
-    {  89,  -1, ST_OAM_SQUARE, 2,  12, 0 },
-    { 121,  -1, ST_OAM_V_RECTANGLE, 1,   8, 0 }
+    {  -1, -1, SPRITE_SHAPE(8x32), SPRITE_SIZE(8x32), 0, 0 },
+    {   1, -1, SPRITE_SHAPE(32x32), SPRITE_SIZE(32x32), 12, 0 },
+    {  33, -1, SPRITE_SHAPE(32x32), SPRITE_SIZE(32x32), 12, 0 },
+    {  65, -1, SPRITE_SHAPE(32x32), SPRITE_SIZE(32x32), 12, 0 },
+    {  89, -1, SPRITE_SHAPE(32x32), SPRITE_SIZE(32x32), 12, 0 },
+    { 121, -1, SPRITE_SHAPE(8x32), SPRITE_SIZE(8x32), 8, 0 }
 };
 
 const struct Subsprite gSubspriteTable_842F4F0[] = {
-    {  -1,  -1, ST_OAM_V_RECTANGLE, 1,   0, 0 },
-    {   1,  -1, ST_OAM_SQUARE, 2,  12, 0 },
-    {  33,  -1, ST_OAM_SQUARE, 2,  12, 0 },
-    {  65,  -1, ST_OAM_SQUARE, 2,  12, 0 },
-    {  97,  -1, ST_OAM_SQUARE, 2,  12, 0 },
-    { 129,  -1, ST_OAM_V_RECTANGLE, 1,   8, 0 }
+    {  -1, -1, SPRITE_SHAPE(8x32), SPRITE_SIZE(8x32), 0, 0 },
+    {   1, -1, SPRITE_SHAPE(32x32), SPRITE_SIZE(32x32), 12, 0 },
+    {  33, -1, SPRITE_SHAPE(32x32), SPRITE_SIZE(32x32), 12, 0 },
+    {  65, -1, SPRITE_SHAPE(32x32), SPRITE_SIZE(32x32), 12, 0 },
+    {  97, -1, SPRITE_SHAPE(32x32), SPRITE_SIZE(32x32), 12, 0 },
+    { 129, -1, SPRITE_SHAPE(8x32), SPRITE_SIZE(8x32), 8, 0 }
 };
 
 const struct Subsprite gSubspriteTable_842F520[] = {
-    {  -1,  -1, ST_OAM_V_RECTANGLE, 1,   0, 0 },
-    {   1,  -1, ST_OAM_V_RECTANGLE, 1,   4, 0 },
-    {   9,  -1, ST_OAM_SQUARE, 2,  12, 0 },
-    {  41,  -1, ST_OAM_SQUARE, 2,  12, 0 },
-    {  73,  -1, ST_OAM_SQUARE, 2,  12, 0 },
-    { 105,  -1, ST_OAM_SQUARE, 2,  12, 0 },
-    { 137,  -1, ST_OAM_V_RECTANGLE, 1,   8, 0 }
+    {  -1, -1, SPRITE_SHAPE(8x32), SPRITE_SIZE(8x32), 0, 0 },
+    {   1, -1, SPRITE_SHAPE(8x32), SPRITE_SIZE(8x32), 4, 0 },
+    {   9, -1, SPRITE_SHAPE(32x32), SPRITE_SIZE(32x32), 12, 0 },
+    {  41, -1, SPRITE_SHAPE(32x32), SPRITE_SIZE(32x32), 12, 0 },
+    {  73, -1, SPRITE_SHAPE(32x32), SPRITE_SIZE(32x32), 12, 0 },
+    { 105, -1, SPRITE_SHAPE(32x32), SPRITE_SIZE(32x32), 12, 0 },
+    { 137, -1, SPRITE_SHAPE(8x32), SPRITE_SIZE(8x32), 8, 0 }
 };
 
 const struct Subsprite gSubspriteTable_842F558[] = {
-    {  -1,  -1, ST_OAM_V_RECTANGLE, 0,   0, 0 },
-    {   7,  -1, ST_OAM_SQUARE, 2,  12, 0 },
-    {  35,  -1, ST_OAM_V_RECTANGLE, 0,   8, 0 }
+    {  -1, -1, SPRITE_SHAPE(8x16), SPRITE_SIZE(8x16), 0, 0 },
+    {   7, -1, SPRITE_SHAPE(32x32), SPRITE_SIZE(32x32), 12, 0 },
+    {  35, -1, SPRITE_SHAPE(8x16), SPRITE_SIZE(8x16), 8, 0 }
 };
 
 const struct Subsprite *const gUnknown_0842F5BC[] = {
@@ -285,25 +285,25 @@ const struct SubspriteTable gSubspriteTables_842F5C0[] = {
 };
 
 const struct SubspriteTable gSubspriteTables_842F6C0[] = {
-    {2, gSubspriteTable_842F2C8},
-    {2, gSubspriteTable_842F2C8},
-    {3, gSubspriteTable_842F2D8},
-    {4, gSubspriteTable_842F2F0},
-    {3, gSubspriteTable_842F310},
-    {3, gSubspriteTable_842F328},
-    {4, gSubspriteTable_842F340},
-    {4, gSubspriteTable_842F360},
-    {4, gSubspriteTable_842F380},
-    {4, gSubspriteTable_842F3A0},
-    {5, gSubspriteTable_842F3C0},
-    {5, gSubspriteTable_842F3E8},
-    {5, gSubspriteTable_842F410},
-    {5, gSubspriteTable_842F438},
-    {6, gSubspriteTable_842F460},
-    {6, gSubspriteTable_842F490},
-    {6, gSubspriteTable_842F4C0},
-    {6, gSubspriteTable_842F4F0},
-    {7, gSubspriteTable_842F520}
+    {ARRAY_COUNT(gSubspriteTable_842F2C8), gSubspriteTable_842F2C8},
+    {ARRAY_COUNT(gSubspriteTable_842F2C8), gSubspriteTable_842F2C8},
+    {ARRAY_COUNT(gSubspriteTable_842F2D8), gSubspriteTable_842F2D8},
+    {ARRAY_COUNT(gSubspriteTable_842F2F0), gSubspriteTable_842F2F0},
+    {ARRAY_COUNT(gSubspriteTable_842F310), gSubspriteTable_842F310},
+    {ARRAY_COUNT(gSubspriteTable_842F328), gSubspriteTable_842F328},
+    {ARRAY_COUNT(gSubspriteTable_842F340), gSubspriteTable_842F340},
+    {ARRAY_COUNT(gSubspriteTable_842F360), gSubspriteTable_842F360},
+    {ARRAY_COUNT(gSubspriteTable_842F380), gSubspriteTable_842F380},
+    {ARRAY_COUNT(gSubspriteTable_842F3A0), gSubspriteTable_842F3A0},
+    {ARRAY_COUNT(gSubspriteTable_842F3C0), gSubspriteTable_842F3C0},
+    {ARRAY_COUNT(gSubspriteTable_842F3E8), gSubspriteTable_842F3E8},
+    {ARRAY_COUNT(gSubspriteTable_842F410), gSubspriteTable_842F410},
+    {ARRAY_COUNT(gSubspriteTable_842F438), gSubspriteTable_842F438},
+    {ARRAY_COUNT(gSubspriteTable_842F460), gSubspriteTable_842F460},
+    {ARRAY_COUNT(gSubspriteTable_842F490), gSubspriteTable_842F490},
+    {ARRAY_COUNT(gSubspriteTable_842F4C0), gSubspriteTable_842F4C0},
+    {ARRAY_COUNT(gSubspriteTable_842F4F0), gSubspriteTable_842F4F0},
+    {ARRAY_COUNT(gSubspriteTable_842F520), gSubspriteTable_842F520}
 };
 
 const struct SubspriteTable gUnknown_0842F758[] = {
@@ -311,35 +311,35 @@ const struct SubspriteTable gUnknown_0842F758[] = {
 };
 
 const struct Subsprite gUnknown_0842F760 = {
-    .y = -1, .shape = ST_OAM_V_RECTANGLE, .size = 1
+    .y = -1, .shape = SPRITE_SHAPE(8x32), .size = SPRITE_SIZE(8x32)
 };
 
 const struct Subsprite gUnknown_0842F768 = {
-    .y = -1, .shape = ST_OAM_V_RECTANGLE, .size = 1, .tileOffset = 8
+    .y = -1, .shape = SPRITE_SHAPE(8x32), .size = SPRITE_SIZE(8x32), .tileOffset = 8
 };
 
 const struct Subsprite gUnknown_0842F770 = {
-    .y = -1, .shape = ST_OAM_SQUARE, .size = 2, .tileOffset = 12
+    .y = -1, .shape = SPRITE_SHAPE(32x32), .size = SPRITE_SIZE(32x32), .tileOffset = 12
 };
 
 const struct Subsprite gUnknown_0842F778 = {
-    .y = -1, .shape = ST_OAM_V_RECTANGLE, .size = 1, .tileOffset = 4
+    .y = -1, .shape = SPRITE_SHAPE(8x32), .size = SPRITE_SIZE(8x32), .tileOffset = 4
 };
 
 const struct Subsprite gUnknown_0842F780 = {
-    .y = -1, .shape = ST_OAM_V_RECTANGLE, .size = 1
+    .y = -1, .shape = SPRITE_SHAPE(8x32), .size = SPRITE_SIZE(8x32)
 };
 
 const struct Subsprite gUnknown_0842F788 = {
-    .y = -1, .shape = ST_OAM_SQUARE, .size = 2, .tileOffset = 12
+    .y = -1, .shape = SPRITE_SHAPE(32x32), .size = SPRITE_SIZE(32x32), .tileOffset = 12
 };
 
 const struct Subsprite gUnknown_0842F790 = {
-    .y = -1, .shape = ST_OAM_V_RECTANGLE, .size = 1, .tileOffset = 4
+    .y = -1, .shape = SPRITE_SHAPE(8x32), .size = SPRITE_SIZE(8x32), .tileOffset = 4
 };
 
 const struct Subsprite gUnknown_0842F798 = {
-    .y = -1, .shape = ST_OAM_V_RECTANGLE, .size = 1, .tileOffset = 8
+    .y = -1, .shape = SPRITE_SHAPE(8x32), .size = SPRITE_SIZE(8x32), .tileOffset = 8
 };
 
 #endif //GUARD_DATA_MENU_CURSOR_H

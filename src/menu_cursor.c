@@ -3,7 +3,7 @@
 #include "palette.h"
 #include "sprite.h"
 
-EWRAM_DATA static u16 gUnknown_0203A360[0x10] = {};
+EWRAM_DATA static u16 gUnknown_0203A360[PLTT_SIZE_4BPP / sizeof(u16)] = {};
 EWRAM_DATA static struct Subsprite gMenuCursorSubsprites[10] = {0};
 EWRAM_DATA static u8 gUnknown_0203A3D0 = 0;
 EWRAM_DATA static u8 gUnknown_0203A3D1 = 0;
@@ -19,9 +19,9 @@ EWRAM_DATA static u8 gUnknown_0203A3D4 = 0;
 
 void sub_814A590(void)
 {
-    gUnknown_0203A3D0 = 0x40;
-    gUnknown_0203A3D1 = 0x40;
-    gUnknown_0203A3D2 = 0x40;
+    gUnknown_0203A3D0 = MAX_SPRITES;
+    gUnknown_0203A3D1 = MAX_SPRITES;
+    gUnknown_0203A3D2 = MAX_SPRITES;
     gUnknown_0203A3D3 = 0;
     gUnknown_0203A3D4 = 0;
 }
@@ -31,11 +31,11 @@ u8 MenuCursor_Create814A5C0(u8 subpriority, u16 paletteTag, u8 a3, u16 a4, u8 ro
     int v9;
     struct Sprite *sprite;
 
-    if (gUnknown_0203A3D0 != 0x40 || gUnknown_0203A3D1 != 0x40)
+    if (gUnknown_0203A3D0 != MAX_SPRITES || gUnknown_0203A3D1 != MAX_SPRITES)
         DestroyMenuCursor();
 
     v9 = 1;
-    if (paletteTag == 0xFFFF)
+    if (paletteTag == TAG_NONE)
     {
         gUnknown_0203A360[a3 & 0xF] = a4;
         if (LoadSpritePalette(&gUnknown_0842F240) != 0xFF)
@@ -46,30 +46,30 @@ u8 MenuCursor_Create814A5C0(u8 subpriority, u16 paletteTag, u8 a3, u16 a4, u8 ro
     }
 
     LoadSpriteSheetDeferred(&gUnknown_0842F140[a3 & 0xF]);
-    gUnknown_0203A3D0 = CreateSprite(&gSpriteTemplate_842F250[v9], 0, 160, subpriority);
-    gUnknown_0203A3D1 = CreateSprite(&gSpriteTemplate_842F250[2], 0, 160, subpriority);
-    if (gUnknown_0203A3D0 != 0x40)
+    gUnknown_0203A3D0 = CreateSprite(&gSpriteTemplate_842F250[v9], 0, DISPLAY_HEIGHT, subpriority);
+    gUnknown_0203A3D1 = CreateSprite(&gSpriteTemplate_842F250[2], 0, DISPLAY_HEIGHT, subpriority);
+    if (gUnknown_0203A3D0 != MAX_SPRITES)
     {
         sprite = &gSprites[gUnknown_0203A3D0];
-        if (paletteTag == 0xFFFF)
+        if (paletteTag == TAG_NONE)
             sprite->oam.paletteNum = 0;
         else
             sprite->oam.paletteNum = IndexOfSpritePaletteTag(paletteTag);
     }
-    if (gUnknown_0203A3D1 != 0x40)
+    if (gUnknown_0203A3D1 != MAX_SPRITES)
     {
         sprite = &gSprites[gUnknown_0203A3D1];
-        if (paletteTag == 0xFFFF)
+        if (paletteTag == TAG_NONE)
             sprite->oam.paletteNum = 0;
         else
             sprite->oam.paletteNum = IndexOfSpritePaletteTag(paletteTag);
 
         if (!(REG_DISPCNT & (DISPCNT_WIN0_ON | DISPCNT_WIN1_ON)))
-            *(u8 *)(REG_ADDR_WINOUT) |= 0x1F;
+            *(u8 *)(REG_ADDR_WINOUT) |= WINOUT_WIN01_BG_ALL | WINOUT_WIN01_OBJ;
         gUnknown_0203A3D3 = REG_DISPCNT >> 0xF;
         gUnknown_0203A3D4 = *(u8 *)(REG_BASE + REG_OFFSET_WINOUT + 1);
         REG_DISPCNT |= DISPCNT_OBJWIN_ON;
-        *(u8 *)(REG_ADDR_WINOUT + 1) = 0x10;
+        *(u8 *)(REG_ADDR_WINOUT + 1) = WINOUT_WINOBJ_OBJ >> 8;
     }
     sub_814A958(rowWidth);
     return gUnknown_0203A3D0;
@@ -82,7 +82,7 @@ u8 sub_814A758(u8 subpriority, u8 palNum, u8 a3, u8 rowWidth)
     struct Sprite *sprite;
 
     result = MenuCursor_Create814A5C0(subpriority, 0, a3, 0, rowWidth);
-    if (result != 0x40)
+    if (result != MAX_SPRITES)
     {
         sprite = &gSprites[gUnknown_0203A3D0];
         sprite->oam.paletteNum = palNum;
@@ -96,7 +96,7 @@ u8 unref_sub_814A7AC(u8 subpriority, u16 a2, u8 rowWidth)
     u8 palNum = 0;
     u16 val2 = 0xF;
 
-    for (i = 0; i <= 0xFF; i++)
+    for (i = 0; i < BG_PLTT_SIZE / sizeof(u16); i++)
     {
         if (gPlttBufferUnfaded[i] == a2)
         {
@@ -110,17 +110,17 @@ u8 unref_sub_814A7AC(u8 subpriority, u16 a2, u8 rowWidth)
 
 void DestroyMenuCursor(void)
 {
-    if (gUnknown_0203A3D0 != 0x40)
+    if (gUnknown_0203A3D0 != MAX_SPRITES)
     {
         LoadTilesForSpriteSheet(&gUnknown_0842F140[0]);
         DestroySpriteAndFreeResources(&gSprites[gUnknown_0203A3D0]);
-        gUnknown_0203A3D0 = 0x40;
+        gUnknown_0203A3D0 = MAX_SPRITES;
     }
 
-    if (gUnknown_0203A3D1 != 0x40)
+    if (gUnknown_0203A3D1 != MAX_SPRITES)
     {
         DestroySpriteAndFreeResources(&gSprites[gUnknown_0203A3D1]);
-        gUnknown_0203A3D1 = 0x40;
+        gUnknown_0203A3D1 = MAX_SPRITES;
         if (!gUnknown_0203A3D3)
             REG_DISPCNT &= ~DISPCNT_OBJWIN_ON;
         *(u8 *)(REG_BASE + REG_OFFSET_WINOUT + 1) = gUnknown_0203A3D4;
@@ -133,7 +133,7 @@ void MenuCursor_SetPos814A880(u8 x, u8 y)
 {
     struct Sprite *sprite;
 
-    if (gUnknown_0203A3D0 != 0x40)
+    if (gUnknown_0203A3D0 != MAX_SPRITES)
     {
         sprite = &gSprites[gUnknown_0203A3D0];
         sprite->invisible = FALSE;
@@ -143,7 +143,7 @@ void MenuCursor_SetPos814A880(u8 x, u8 y)
         sprite->y = y;
     }
 
-    if (gUnknown_0203A3D1 != 0x40)
+    if (gUnknown_0203A3D1 != MAX_SPRITES)
     {
         sprite = &gSprites[gUnknown_0203A3D1];
         sprite->invisible = FALSE;
@@ -160,13 +160,13 @@ void sub_814A904(void)
 {
     struct Sprite *sprite;
 
-    if (gUnknown_0203A3D0 != 0x40)
+    if (gUnknown_0203A3D0 != MAX_SPRITES)
     {
         sprite = &gSprites[gUnknown_0203A3D0];
         sprite->invisible = TRUE;
     }
 
-    if (gUnknown_0203A3D1 != 0x40)
+    if (gUnknown_0203A3D1 != MAX_SPRITES)
     {
         sprite = &gSprites[gUnknown_0203A3D1];
         sprite->invisible = TRUE;
@@ -187,7 +187,7 @@ void sub_814A958(u8 rowWidth)
     s16 r5;
     s16 i;
 
-    *subsprites = (struct Subsprite){.x = 0, .y = 0, .shape = 2, .size = 0, .tileOffset = 0, .priority = 0};
+    *subsprites = (struct Subsprite){.x = 0, .y = 0, .shape = SPRITE_SHAPE(8x16), .size = SPRITE_SIZE(8x16), .tileOffset = 0, .priority = 0};
     subsprites->x = r2;
     subsprites++;
     count = 1;
@@ -230,9 +230,9 @@ void sub_814A958(u8 rowWidth)
     *subsprites = gUnknown_0842F790;
     subsprites->x = r2 - 7 + i;
     count++;
-    if (gUnknown_0203A3D0 != 64)
+    if (gUnknown_0203A3D0 != MAX_SPRITES)
         SetSubspriteTables(&gSprites[gUnknown_0203A3D0], gSubspriteTables_842F5C0 + count);
-    if (gUnknown_0203A3D1 != 64)
+    if (gUnknown_0203A3D1 != MAX_SPRITES)
         SetSubspriteTables(&gSprites[gUnknown_0203A3D1], gSubspriteTables_842F5C0 + count);
 }
 #else
@@ -607,13 +607,13 @@ void sub_814AABC(void (*callback)(struct Sprite *))
 {
     struct Sprite *sprite;
 
-    if (gUnknown_0203A3D0 != 0x40)
+    if (gUnknown_0203A3D0 != MAX_SPRITES)
     {
         sprite = &gSprites[gUnknown_0203A3D0];
         sprite->callback = callback;
     }
 
-    if (gUnknown_0203A3D1 != 0x40)
+    if (gUnknown_0203A3D1 != MAX_SPRITES)
     {
         sprite = &gSprites[gUnknown_0203A3D1];
         sprite->callback = callback;
@@ -629,12 +629,12 @@ void sub_814AAF8(u16 a1)
     u8 v3;
     u16 v4;
 
-    if (gUnknown_0203A3D0 != 0x40)
+    if (gUnknown_0203A3D0 != MAX_SPRITES)
     {
         sprite = &gSprites[gUnknown_0203A3D0];
-        if (sprite->template->paletteTag == 0xFFFF)
+        if (sprite->template->paletteTag == TAG_NONE)
         {
-            for (palNum = 0, v3 = 0xF, v4 = 0; v4 <= 0xFF; v4++)
+            for (palNum = 0, v3 = 0xF, v4 = 0; v4 < BG_PLTT_SIZE / sizeof(u16); v4++)
             {
                 if (gPlttBufferUnfaded[v4] == a1)
                 {
@@ -653,12 +653,12 @@ void sub_814AB84(void)
 {
     struct Sprite *sprite;
 
-    if (gUnknown_0203A3D1 != 0x40)
+    if (gUnknown_0203A3D1 != MAX_SPRITES)
     {
         sprite = &gSprites[gUnknown_0203A3D1];
         FreeSpriteOamMatrix(sprite);
         DestroySprite(sprite);
-        gUnknown_0203A3D1 = 0x40;
+        gUnknown_0203A3D1 = MAX_SPRITES;
 
         if (!gUnknown_0203A3D3)
             REG_DISPCNT &= ~DISPCNT_OBJWIN_ON;
@@ -671,14 +671,14 @@ void unref_sub_814ABE4(int a1)
 {
     struct Sprite *sprite;
 
-    CpuCopy16(gUnknown_0842F5BC[a1], &gMenuCursorSubsprites, 80);
+    CpuCopy16(gUnknown_0842F5BC[a1], &gMenuCursorSubsprites, sizeof(gMenuCursorSubsprites));
 
-    if (gUnknown_0203A3D0 != 0x40)
+    if (gUnknown_0203A3D0 != MAX_SPRITES)
     {
         sprite = &gSprites[gUnknown_0203A3D0];
         SetSubspriteTables(sprite, &gUnknown_0842F758[a1]);
     }
-    if (gUnknown_0203A3D1 != 0x40)
+    if (gUnknown_0203A3D1 != MAX_SPRITES)
     {
         sprite = &gSprites[gUnknown_0203A3D1];
         SetSubspriteTables(sprite, &gUnknown_0842F758[a1]);
@@ -691,12 +691,12 @@ u8 CreateBlendedOutlineCursor(u8 subpriority, u16 paletteTag, u8 a3, u16 a4, u8 
     int v8;
     struct Sprite *sprite;
 
-    if (gUnknown_0203A3D2 != 0x40)
+    if (gUnknown_0203A3D2 != MAX_SPRITES)
         MenuCursor_Destroy814AD44();
 
     v8 = 1;
 
-    if (paletteTag == 0xFFFF)
+    if (paletteTag == TAG_NONE)
     {
         gUnknown_0203A360[a3 & 0xF] = a4;
         if (LoadSpritePalette(&gUnknown_0842F248) != 0xFF )
@@ -708,16 +708,16 @@ u8 CreateBlendedOutlineCursor(u8 subpriority, u16 paletteTag, u8 a3, u16 a4, u8 
 
     LoadSpriteSheetDeferred(&gUnknown_0842F1C0[a3 & 0xF]);
 #if ENGLISH
-    gUnknown_0203A3D2 = CreateSprite(&gSpriteTemplate_842F298[v8], 0, 160, subpriority);
+    gUnknown_0203A3D2 = CreateSprite(&gSpriteTemplate_842F298[v8], 0, DISPLAY_HEIGHT, subpriority);
 #elif GERMAN
-    gUnknown_0203A3D2 = CreateSprite(&gSpriteTemplate_842F298[v8], 0, 161, subpriority);
+    gUnknown_0203A3D2 = CreateSprite(&gSpriteTemplate_842F298[v8], 0, DISPLAY_HEIGHT + 1, subpriority);
 #endif
 
-    if (gUnknown_0203A3D2 != 0x40)
+    if (gUnknown_0203A3D2 != MAX_SPRITES)
     {
         sprite = &gSprites[gUnknown_0203A3D2];
 
-        if (paletteTag == 0xFFFF)
+        if (paletteTag == TAG_NONE)
             sprite->oam.paletteNum = 0;
         else
             sprite->oam.paletteNum = IndexOfSpritePaletteTag(paletteTag);
@@ -729,11 +729,11 @@ u8 CreateBlendedOutlineCursor(u8 subpriority, u16 paletteTag, u8 a3, u16 a4, u8 
 
 void MenuCursor_Destroy814AD44(void)
 {
-    if (gUnknown_0203A3D2 != 0x40)
+    if (gUnknown_0203A3D2 != MAX_SPRITES)
     {
         LoadTilesForSpriteSheet(&gUnknown_0842F1C0[0]);
         DestroySpriteAndFreeResources(&gSprites[gUnknown_0203A3D2]);
-        gUnknown_0203A3D2 = 0x40;
+        gUnknown_0203A3D2 = MAX_SPRITES;
     }
     return;
 }
@@ -741,7 +741,7 @@ void MenuCursor_Destroy814AD44(void)
 void MenuCursor_SetPos814AD7C(u8 x, u8 y)
 {
     struct Sprite *sprite;
-    if (gUnknown_0203A3D2 != 0x40)
+    if (gUnknown_0203A3D2 != MAX_SPRITES)
     {
         sprite = &gSprites[gUnknown_0203A3D2];
         sprite->invisible = FALSE;
@@ -756,7 +756,7 @@ void MenuCursor_SetPos814AD7C(u8 x, u8 y)
 void sub_814ADC8()
 {
     struct Sprite *sprite;
-    if (gUnknown_0203A3D2 != 0x40)
+    if (gUnknown_0203A3D2 != MAX_SPRITES)
     {
         sprite = &gSprites[gUnknown_0203A3D2];
         sprite->invisible = TRUE;
@@ -766,10 +766,10 @@ void sub_814ADC8()
 
 void sub_814ADF4(u8 a1)
 {
-    if (a1 > 0x12)
+    if (a1 > ARRAY_COUNT(gSubspriteTables_842F6C0) - 1)
         a1 = 0;
 
-    if (gUnknown_0203A3D2 != 0x40)
+    if (gUnknown_0203A3D2 != MAX_SPRITES)
         SetSubspriteTables(&gSprites[gUnknown_0203A3D2], &gSubspriteTables_842F6C0[a1]);
     return;
 }
