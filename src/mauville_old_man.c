@@ -536,11 +536,11 @@ static void BardSing(struct Task *task, struct BardSong *song)
                         break;
                     }
                     song->timer = phoneme->length;
-                    if (phoneme->sound <= 50)
+                    if (phoneme->sound < NUM_PHONEME_SONGS)
                     {
                         u16 phonemeTripletId = phoneme->sound / 3;
 
-                        m4aSongNumStart(249 + phonemeTripletId * 3);
+                        m4aSongNumStart((FIRST_PHONEME_SONG + 1) + phonemeTripletId * 3);
                     }
                     song->state = 1;
                 }
@@ -561,7 +561,7 @@ static void BardSing(struct Task *task, struct BardSong *song)
             case 1:
                 song->soundIndex++;
                 song->state = 0;
-                if (phoneme->sound <= 50)
+                if (phoneme->sound < NUM_PHONEME_SONGS)
                 {
                     song->volume = BARD_SONG_BASE_VOLUME + phoneme->volume * 16;
                     m4aMPlayVolumeControl(&gMPlayInfo_SE2, TRACKS_ALL, song->volume);

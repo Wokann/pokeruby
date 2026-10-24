@@ -2,1408 +2,5568 @@
 #define GUARD_DATA_BARD_MUSIC_MOVES_H
 
 #if ENGLISH
-const struct BardSoundTemplate gBardSounds_Moves1[][6] = {
+const struct BardSoundTemplate gBardSounds_Moves1[][MAX_BARD_SOUNDS_PER_WORD] = {
     { // THUNDERBOLT
-        {0x2A}, {0x30}, {0x1A}, {0xFF}, {0xFF}, {0xFF}
-    }, { // IRON_TAIL
-        {0x12}, {0x1B}, {0x05}, {0x33}, {0xFF}, {0xFF}
-    }, { // ICE_BALL
-        {0x12}, {0x1B}, {0x33}, {0x33}, {0xFF}, {0xFF}
-    }, { // YAWN
-        {0x1B}, {0x33}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // LOVELY_KISS
-        {0x2C}, {0x2C}, {0x0C}, {0x11}, {0x33}, {0xFF}
-    }, { // NIGHTMARE
-        {0x12}, {0x05}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // MORNING_SUN
-        {0x1A}, {0x0E}, {0x2C}, {0x33}, {0xFF}, {0xFF}
-    }, { // VITAL_THROW
-        {0x12}, {0x24}, {0x18}, {0x33}, {0xFF}, {0xFF}
-    }, { // DIG
-        {0x11}, {0x33}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // THRASH
-        {0x30}, {0x02}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // SWEET_SCENT
-        {0x0E}, {0x0B}, {0x33}, {0x33}, {0xFF}, {0xFF}
-    }, { // CHARM
-        {0x15}, {0x33}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // RAIN_DANCE
-        {0x03}, {0x00}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // CONFUSE_RAY
-        {0x1B}, {0x2D}, {0x03}, {0x33}, {0xFF}, {0xFF}
-    }, { // HAIL
-        {0x05}, {0x33}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // AROMATHERAPY
-        {0x2A}, {0x18}, {0x2C}, {0x00}, {0x1B}, {0x0E}
-    }, { // BUBBLE
-        {0x2C}, {0x24}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // ENCORE
-        {0x1B}, {0x18}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // CUT
-        {0x2A}, {0x33}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // RAGE
-        {0x03}, {0x33}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // SUPER_FANG
-        {0x27}, {0x30}, {0x01}, {0x33}, {0xFF}, {0xFF}
-    }, { // PAIN_SPLIT
-        {0x03}, {0x0F}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // TORMENT
-        {0x18}, {0x09}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // STRING_SHOT
-        {0x32}, {0x0C}, {0x1B}, {0xFF}, {0xFF}, {0xFF}
-    }, { // SWAGGER
-        {0x02}, {0x30}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // SNORE
-        {0x18}, {0x33}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // HEAL_BELL
-        {0x0E}, {0x0A}, {0x33}, {0x33}, {0xFF}, {0xFF}
-    }, { // SCREECH
-        {0x30}, {0x0D}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // ROCK_THROW
-        {0x1B}, {0x18}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // ROCK_SMASH
-        {0x1B}, {0x00}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // ROCK_SLIDE
-        {0x1B}, {0x12}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // WEATHER_BALL
-        {0x09}, {0x30}, {0x1B}, {0x33}, {0xFF}, {0xFF}
-    }, { // WHIRLPOOL
-        {0x30}, {0x27}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // FAKE_TEARS
-        {0x03}, {0x0E}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // SING
-        {0x0C}, {0x33}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // SPITE
-        {0x12}, {0x33}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // AIR_CUTTER
-        {0x05}, {0x2A}, {0x30}, {0x33}, {0xFF}, {0xFF}
-    }, { // AEROBLAST
-        {0x05}, {0x18}, {0x00}, {0x33}, {0xFF}, {0xFF}
-    }, { // SMOKESCREEN
-        {0x1A}, {0x0E}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // PURSUIT
-        {0x30}, {0x27}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // DOUBLE_SLAP
-        {0x2A}, {0x0A}, {0x02}, {0xFF}, {0xFF}, {0xFF}
-    }, { // MIRROR_MOVE
-        {0x0C}, {0x32}, {0x29}, {0xFF}, {0xFF}, {0xFF}
-    }, { // OVERHEAT
-        {0x18}, {0x30}, {0x0C}, {0xFF}, {0xFF}, {0xFF}
-    }, { // AURORA_BEAM
-        {0x1B}, {0x1A}, {0x2C}, {0x0C}, {0x33}, {0xFF}
-    }, { // MEMENTO
-        {0x2A}, {0x09}, {0x18}, {0xFF}, {0xFF}, {0xFF}
-    }, { // OCTAZOOKA
-        {0x1B}, {0x2C}, {0x28}, {0x2C}, {0xFF}, {0xFF}
-    }, { // FLATTER
-        {0x00}, {0x30}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // ASTONISH
-        {0x2A}, {0x1B}, {0x11}, {0xFF}, {0xFF}, {0xFF}
-    }, { // WILL_O_WISP
-        {0x11}, {0x18}, {0x11}, {0xFF}, {0xFF}, {0xFF}
-    }, { // RETURN
-        {0x0C}, {0x30}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // GRUDGE
-        {0x2B}, {0x33}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // STRENGTH
-        {0x32}, {0x03}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // COUNTER
-        {0x21}, {0x30}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // FLAME_WHEEL
-        {0x03}, {0x0E}, {0x33}, {0x33}, {0xFF}, {0xFF}
-    }, { // FLAMETHROWER
-        {0x00}, {0x1A}, {0x30}, {0xFF}, {0xFF}, {0xFF}
-    }, { // ODOR_SLEUTH
-        {0x18}, {0x30}, {0x27}, {0x33}, {0xFF}, {0xFF}
-    }, { // SHARPEN
-        {0x1B}, {0x09}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // DOUBLE_TEAM
-        {0x2C}, {0x2C}, {0x0C}, {0xFF}, {0xFF}, {0xFF}
-    }, { // GUST
-        {0x2C}, {0x33}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // HARDEN
-        {0x1B}, {0x09}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // DISABLE
-        {0x11}, {0x03}, {0x24}, {0xFF}, {0xFF}, {0xFF}
-    }, { // RAZOR_WIND
-        {0x05}, {0x30}, {0x0F}, {0x33}, {0xFF}, {0xFF}
-    }, { // BIDE
-        {0x0B}, {0x32}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // CRUNCH
-        {0x30}, {0x2A}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // BITE
-        {0x12}, {0x33}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // THUNDER
-        {0x2A}, {0x30}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // THUNDER_PUNCH
-        {0x2A}, {0x30}, {0x2C}, {0xFF}, {0xFF}, {0xFF}
-    }, { // ENDEAVOR
-        {0x09}, {0x09}, {0x30}, {0xFF}, {0xFF}, {0xFF}
-    }, { // FACADE
-        {0x2C}, {0x1B}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // KARATE_CHOP
-        {0x2C}, {0x1D}, {0x0E}, {0x1D}, {0xFF}, {0xFF}
-    }, { // CLAMP
-        {0x00}, {0x33}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // WITHDRAW
-        {0x11}, {0x1B}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // CONSTRICT
-        {0x1B}, {0x11}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // BRICK_BREAK
-        {0x11}, {0x05}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // ROCK_TOMB
-        {0x1B}, {0x27}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // FOCUS_ENERGY
-        {0x1A}, {0x2C}, {0x0B}, {0x30}, {0x0C}, {0xFF}
-    }, { // FOCUS_PUNCH
-        {0x18}, {0x2C}, {0x2C}, {0xFF}, {0xFF}, {0xFF}
-    }, { // GIGA_DRAIN
-        {0x11}, {0x2A}, {0x03}, {0x33}, {0xFF}, {0xFF}
-    }, { // REVERSAL
-        {0x0C}, {0x30}, {0x24}, {0xFF}, {0xFF}, {0xFF}
-    }, { // SMELLING_SALT
-        {0x09}, {0x0C}, {0x1B}, {0xFF}, {0xFF}, {0xFF}
-    }, { // SPORE
-        {0x1A}, {0x33}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // LEECH_LIFE
-        {0x0C}, {0x12}, {0x33}, {0x33}, {0xFF}, {0xFF}
-    }, { // SLASH
-        {0x00}, {0x33}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // SILVER_WIND
-        {0x11}, {0x30}, {0x0F}, {0xFF}, {0xFF}, {0xFF}
-    }, { // METAL_SOUND
-        {0x09}, {0x1B}, {0x21}, {0xFF}, {0xFF}, {0xFF}
-    }, { // GRASS_WHISTLE
-        {0x00}, {0x11}, {0x24}, {0xFF}, {0xFF}, {0xFF}
-    }, { // TICKLE
-        {0x11}, {0x24}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // SPIDER_WEB
-        {0x12}, {0x30}, {0x09}, {0xFF}, {0xFF}, {0xFF}
-    }, { // CRABHAMMER
-        {0x02}, {0x00}, {0x30}, {0x33}, {0xFF}, {0xFF}
-    }, { // HAZE
-        {0x03}, {0x33}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // MEAN_LOOK
-        {0x0C}, {0x24}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // CROSS_CHOP
-        {0x1B}, {0x1D}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // OUTRAGE
-        {0x21}, {0x03}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // LOW_KICK
-        {0x18}, {0x11}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // ANCIENT_POWER
-        {0x03}, {0x0C}, {0x21}, {0x32}, {0x33}, {0xFF}
-    }, { // SYNTHESIS
-        {0x0F}, {0x2A}, {0x0F}, {0xFF}, {0xFF}, {0xFF}
-    }, { // AGILITY
-        {0x2A}, {0x11}, {0x11}, {0x0E}, {0xFF}, {0xFF}
-    }, { // RAPID_SPIN
-        {0x00}, {0x0F}, {0x0F}, {0xFF}, {0xFF}, {0xFF}
-    }, { // ICY_WIND
-        {0x12}, {0x0C}, {0x0F}, {0xFF}, {0xFF}, {0xFF}
-    }, { // MIND_READER
-        {0x12}, {0x0C}, {0x30}, {0xFF}, {0xFF}, {0xFF}
-    }, { // COSMIC_POWER
-        {0x1B}, {0x11}, {0x21}, {0x30}, {0xFF}, {0xFF}
-    }, { // SKY_ATTACK
-        {0x12}, {0x2A}, {0x00}, {0xFF}, {0xFF}, {0xFF}
-    }, { // POWDER_SNOW
-        {0x21}, {0x30}, {0x18}, {0xFF}, {0xFF}, {0xFF}
-    }, { // FOLLOW_ME
-        {0x15}, {0x18}, {0x0C}, {0x33}, {0xFF}, {0xFF}
-    }, { // METEOR_MASH
-        {0x0C}, {0x0C}, {0x18}, {0x00}, {0x33}, {0x33}
-    }, { // ENDURE
-        {0x09}, {0x30}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // ROLLOUT
-        {0x1A}, {0x21}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // SCARY_FACE
-        {0x03}, {0x0C}, {0x03}, {0xFF}, {0xFF}, {0xFF}
-    }, { // PSYBEAM
-        {0x12}, {0x0C}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // PSYWAVE
-        {0x12}, {0x03}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // PSYCHIC
-        {0x12}, {0x0F}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // HYPNOSIS
-        {0x11}, {0x18}, {0x11}, {0xFF}, {0xFF}, {0xFF}
-    }, { // UPROAR
-        {0x2C}, {0x1A}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // WATER_SPOUT
-        {0x1B}, {0x30}, {0x21}, {0xFF}, {0xFF}, {0xFF}
-    }, { // SIGNAL_BEAM
-        {0x11}, {0x1B}, {0x0C}, {0x33}, {0xFF}, {0xFF}
-    }, { // PSYCH_UP
-        {0x12}, {0x2A}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // SUBMISSION
-        {0x2A}, {0x11}, {0x0B}, {0xFF}, {0xFF}, {0xFF}
-    }, { // RECOVER
-        {0x0C}, {0x2C}, {0x30}, {0xFF}, {0xFF}, {0xFF}
-    }, { // EARTHQUAKE
-        {0x30}, {0x05}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // NATURE_POWER
-        {0x03}, {0x30}, {0x21}, {0x30}, {0xFF}, {0xFF}
-    }, { // LICK
-        {0x11}, {0x33}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // FLAIL
-        {0x05}, {0x2A}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // TAIL_WHIP
-        {0x05}, {0x11}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // SELF_DESTRUCT
-        {0x09}, {0x0C}, {0x2A}, {0x33}, {0xFF}, {0xFF}
-    }, { // STUN_SPORE
-        {0x2C}, {0x1A}, {0x33}, {0x33}, {0xFF}, {0xFF}
-    }, { // BIND
-        {0x14}, {0x33}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // SHADOW_PUNCH
-        {0x00}, {0x18}, {0x2C}, {0xFF}, {0xFF}, {0xFF}
-    }, { // SHADOW_BALL
-        {0x00}, {0x18}, {0x1B}, {0xFF}, {0xFF}, {0xFF}
-    }, { // CHARGE
-        {0x1B}, {0x33}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // MIST
-        {0x11}, {0x33}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // FISSURE
-        {0x11}, {0x32}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // EXTREME_SPEED
-        {0x09}, {0x0C}, {0x0C}, {0x33}, {0xFF}, {0xFF}
-    }, { // EXTRASENSORY
-        {0x09}, {0x2A}, {0x09}, {0x18}, {0x0C}, {0xFF}
-    }, { // SAFEGUARD
-        {0x03}, {0x1B}, {0x33}, {0x33}, {0xFF}, {0xFF}
-    }, { // ABSORB
-        {0x2A}, {0x1A}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // SKY_UPPERCUT
-        {0x12}, {0x2C}, {0x30}, {0x2A}, {0xFF}, {0xFF}
-    }, { // SKILL_SWAP
-        {0x11}, {0x1B}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // SKETCH
-        {0x09}, {0x33}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // HEADBUTT
-        {0x09}, {0x2A}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // DOUBLE_EDGE
-        {0x2C}, {0x24}, {0x0A}, {0xFF}, {0xFF}, {0xFF}
-    }, { // SANDSTORM
-        {0x00}, {0x1A}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // SAND_ATTACK
-        {0x00}, {0x2A}, {0x00}, {0xFF}, {0xFF}, {0xFF}
-    }, { // SAND_TOMB
-        {0x00}, {0x27}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // SPARK
-        {0x1B}, {0x33}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // SWIFT
-        {0x11}, {0x33}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // KINESIS
-        {0x0F}, {0x0C}, {0x11}, {0xFF}, {0xFF}, {0xFF}
-    }, { // SMOG
-        {0x1B}, {0x33}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // GROWTH
-        {0x30}, {0x18}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // SACRED_FIRE
-        {0x03}, {0x11}, {0x12}, {0x30}, {0x33}, {0xFF}
-    }, { // SHEER_COLD
-        {0x0E}, {0x30}, {0x18}, {0xFF}, {0xFF}, {0xFF}
-    }, { // SOLAR_BEAM
-        {0x18}, {0x30}, {0x0C}, {0x33}, {0xFF}, {0xFF}
-    }, { // SONIC_BOOM
-        {0x1B}, {0x11}, {0x27}, {0x33}, {0xFF}, {0xFF}
-    }, { // FLY
-        {0x12}, {0x33}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }
+        { .songId = PHONEME_ID(PH_STRUT_BLEND) },
+        { .songId = PHONEME_ID(PH_NURSE_BLEND) },
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // IRON_TAIL
+        { .songId = PHONEME_ID(PH_PRICE_BLEND) },
+        { .songId = PHONEME_ID(PH_THOUGHT_BLEND) },
+        { .songId = PHONEME_ID(PH_FACE_SOLO) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // ICE_BALL
+        { .songId = PHONEME_ID(PH_PRICE_BLEND) },
+        { .songId = PHONEME_ID(PH_THOUGHT_BLEND) },
+        PREV_BARD_SOUND,
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // YAWN
+        { .songId = PHONEME_ID(PH_THOUGHT_BLEND) },
+        PREV_BARD_SOUND,
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // LOVELY_KISS
+        { .songId = PHONEME_ID(PH_STRUT_SOLO) },
+        { .songId = PHONEME_ID(PH_STRUT_SOLO) },
+        { .songId = PHONEME_ID(PH_FLEECE_BLEND) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // NIGHTMARE
+        { .songId = PHONEME_ID(PH_PRICE_BLEND) },
+        { .songId = PHONEME_ID(PH_FACE_SOLO) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // MORNING_SUN
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        { .songId = PHONEME_ID(PH_FLEECE_SOLO) },
+        { .songId = PHONEME_ID(PH_STRUT_SOLO) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // VITAL_THROW
+        { .songId = PHONEME_ID(PH_PRICE_BLEND) },
+        { .songId = PHONEME_ID(PH_FOOT_BLEND) },
+        { .songId = PHONEME_ID(PH_GOAT_BLEND) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // DIG
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        PREV_BARD_SOUND,
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // THRASH
+        { .songId = PHONEME_ID(PH_NURSE_BLEND) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // SWEET_SCENT
+        { .songId = PHONEME_ID(PH_FLEECE_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        PREV_BARD_SOUND,
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // CHARM
+        { .songId = PHONEME_ID(PH_LOT_BLEND) },
+        PREV_BARD_SOUND,
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // RAIN_DANCE
+        { .songId = PHONEME_ID(PH_FACE_BLEND) },
+        { .songId = PHONEME_ID(PH_TRAP_BLEND) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // CONFUSE_RAY
+        { .songId = PHONEME_ID(PH_THOUGHT_BLEND) },
+        { .songId = PHONEME_ID(PH_CURE_BLEND) },
+        { .songId = PHONEME_ID(PH_FACE_BLEND) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // HAIL
+        { .songId = PHONEME_ID(PH_FACE_SOLO) },
+        PREV_BARD_SOUND,
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // AROMATHERAPY
+        { .songId = PHONEME_ID(PH_STRUT_BLEND) },
+        { .songId = PHONEME_ID(PH_GOAT_BLEND) },
+        { .songId = PHONEME_ID(PH_STRUT_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_BLEND) },
+        { .songId = PHONEME_ID(PH_THOUGHT_BLEND) },
+        { .songId = PHONEME_ID(PH_FLEECE_SOLO) },
+    },
+    { // BUBBLE
+        { .songId = PHONEME_ID(PH_STRUT_SOLO) },
+        { .songId = PHONEME_ID(PH_FOOT_BLEND) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // ENCORE
+        { .songId = PHONEME_ID(PH_THOUGHT_BLEND) },
+        { .songId = PHONEME_ID(PH_GOAT_BLEND) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // CUT
+        { .songId = PHONEME_ID(PH_STRUT_BLEND) },
+        PREV_BARD_SOUND,
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // RAGE
+        { .songId = PHONEME_ID(PH_FACE_BLEND) },
+        PREV_BARD_SOUND,
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // SUPER_FANG
+        { .songId = PHONEME_ID(PH_GOOSE_BLEND) },
+        { .songId = PHONEME_ID(PH_NURSE_BLEND) },
+        { .songId = PHONEME_ID(PH_TRAP_HELD) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // PAIN_SPLIT
+        { .songId = PHONEME_ID(PH_FACE_BLEND) },
+        { .songId = PHONEME_ID(PH_KIT_BLEND) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // TORMENT
+        { .songId = PHONEME_ID(PH_GOAT_BLEND) },
+        { .songId = PHONEME_ID(PH_DRESS_BLEND) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // STRING_SHOT
+        { .songId = PHONEME_ID(PH_NURSE_SOLO) },
+        { .songId = PHONEME_ID(PH_FLEECE_BLEND) },
+        { .songId = PHONEME_ID(PH_THOUGHT_BLEND) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // SWAGGER
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_NURSE_BLEND) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // SNORE
+        { .songId = PHONEME_ID(PH_GOAT_BLEND) },
+        PREV_BARD_SOUND,
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // HEAL_BELL
+        { .songId = PHONEME_ID(PH_FLEECE_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_HELD) },
+        PREV_BARD_SOUND,
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // SCREECH
+        { .songId = PHONEME_ID(PH_NURSE_BLEND) },
+        { .songId = PHONEME_ID(PH_FLEECE_HELD) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // ROCK_THROW
+        { .songId = PHONEME_ID(PH_THOUGHT_BLEND) },
+        { .songId = PHONEME_ID(PH_GOAT_BLEND) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // ROCK_SMASH
+        { .songId = PHONEME_ID(PH_THOUGHT_BLEND) },
+        { .songId = PHONEME_ID(PH_TRAP_BLEND) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // ROCK_SLIDE
+        { .songId = PHONEME_ID(PH_THOUGHT_BLEND) },
+        { .songId = PHONEME_ID(PH_PRICE_BLEND) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // WEATHER_BALL
+        { .songId = PHONEME_ID(PH_DRESS_BLEND) },
+        { .songId = PHONEME_ID(PH_NURSE_BLEND) },
+        { .songId = PHONEME_ID(PH_THOUGHT_BLEND) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // WHIRLPOOL
+        { .songId = PHONEME_ID(PH_NURSE_BLEND) },
+        { .songId = PHONEME_ID(PH_GOOSE_BLEND) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // FAKE_TEARS
+        { .songId = PHONEME_ID(PH_FACE_BLEND) },
+        { .songId = PHONEME_ID(PH_FLEECE_SOLO) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // SING
+        { .songId = PHONEME_ID(PH_FLEECE_BLEND) },
+        PREV_BARD_SOUND,
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // SPITE
+        { .songId = PHONEME_ID(PH_PRICE_BLEND) },
+        PREV_BARD_SOUND,
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // AIR_CUTTER
+        { .songId = PHONEME_ID(PH_FACE_SOLO) },
+        { .songId = PHONEME_ID(PH_STRUT_BLEND) },
+        { .songId = PHONEME_ID(PH_NURSE_BLEND) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // AEROBLAST
+        { .songId = PHONEME_ID(PH_FACE_SOLO) },
+        { .songId = PHONEME_ID(PH_GOAT_BLEND) },
+        { .songId = PHONEME_ID(PH_TRAP_BLEND) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // SMOKESCREEN
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        { .songId = PHONEME_ID(PH_FLEECE_SOLO) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // PURSUIT
+        { .songId = PHONEME_ID(PH_NURSE_BLEND) },
+        { .songId = PHONEME_ID(PH_GOOSE_BLEND) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // DOUBLE_SLAP
+        { .songId = PHONEME_ID(PH_STRUT_BLEND) },
+        { .songId = PHONEME_ID(PH_DRESS_HELD) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // MIRROR_MOVE
+        { .songId = PHONEME_ID(PH_FLEECE_BLEND) },
+        { .songId = PHONEME_ID(PH_NURSE_SOLO) },
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // OVERHEAT
+        { .songId = PHONEME_ID(PH_GOAT_BLEND) },
+        { .songId = PHONEME_ID(PH_NURSE_BLEND) },
+        { .songId = PHONEME_ID(PH_FLEECE_BLEND) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // AURORA_BEAM
+        { .songId = PHONEME_ID(PH_THOUGHT_BLEND) },
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        { .songId = PHONEME_ID(PH_STRUT_SOLO) },
+        { .songId = PHONEME_ID(PH_FLEECE_BLEND) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // MEMENTO
+        { .songId = PHONEME_ID(PH_STRUT_BLEND) },
+        { .songId = PHONEME_ID(PH_DRESS_BLEND) },
+        { .songId = PHONEME_ID(PH_GOAT_BLEND) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // OCTAZOOKA
+        { .songId = PHONEME_ID(PH_THOUGHT_BLEND) },
+        { .songId = PHONEME_ID(PH_STRUT_SOLO) },
+        { .songId = PHONEME_ID(PH_GOOSE_HELD) },
+        { .songId = PHONEME_ID(PH_STRUT_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // FLATTER
+        { .songId = PHONEME_ID(PH_TRAP_BLEND) },
+        { .songId = PHONEME_ID(PH_NURSE_BLEND) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // ASTONISH
+        { .songId = PHONEME_ID(PH_STRUT_BLEND) },
+        { .songId = PHONEME_ID(PH_THOUGHT_BLEND) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // WILL_O_WISP
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_GOAT_BLEND) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // RETURN
+        { .songId = PHONEME_ID(PH_FLEECE_BLEND) },
+        { .songId = PHONEME_ID(PH_NURSE_BLEND) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // GRUDGE
+        { .songId = PHONEME_ID(PH_STRUT_HELD) },
+        PREV_BARD_SOUND,
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // STRENGTH
+        { .songId = PHONEME_ID(PH_NURSE_SOLO) },
+        { .songId = PHONEME_ID(PH_FACE_BLEND) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // COUNTER
+        { .songId = PHONEME_ID(PH_MOUTH_BLEND) },
+        { .songId = PHONEME_ID(PH_NURSE_BLEND) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // FLAME_WHEEL
+        { .songId = PHONEME_ID(PH_FACE_BLEND) },
+        { .songId = PHONEME_ID(PH_FLEECE_SOLO) },
+        PREV_BARD_SOUND,
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // FLAMETHROWER
+        { .songId = PHONEME_ID(PH_TRAP_BLEND) },
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        { .songId = PHONEME_ID(PH_NURSE_BLEND) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // ODOR_SLEUTH
+        { .songId = PHONEME_ID(PH_GOAT_BLEND) },
+        { .songId = PHONEME_ID(PH_NURSE_BLEND) },
+        { .songId = PHONEME_ID(PH_GOOSE_BLEND) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // SHARPEN
+        { .songId = PHONEME_ID(PH_THOUGHT_BLEND) },
+        { .songId = PHONEME_ID(PH_DRESS_BLEND) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // DOUBLE_TEAM
+        { .songId = PHONEME_ID(PH_STRUT_SOLO) },
+        { .songId = PHONEME_ID(PH_STRUT_SOLO) },
+        { .songId = PHONEME_ID(PH_FLEECE_BLEND) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // GUST
+        { .songId = PHONEME_ID(PH_STRUT_SOLO) },
+        PREV_BARD_SOUND,
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // HARDEN
+        { .songId = PHONEME_ID(PH_THOUGHT_BLEND) },
+        { .songId = PHONEME_ID(PH_DRESS_BLEND) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // DISABLE
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_FACE_BLEND) },
+        { .songId = PHONEME_ID(PH_FOOT_BLEND) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // RAZOR_WIND
+        { .songId = PHONEME_ID(PH_FACE_SOLO) },
+        { .songId = PHONEME_ID(PH_NURSE_BLEND) },
+        { .songId = PHONEME_ID(PH_KIT_BLEND) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // BIDE
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_NURSE_SOLO) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // CRUNCH
+        { .songId = PHONEME_ID(PH_NURSE_BLEND) },
+        { .songId = PHONEME_ID(PH_STRUT_BLEND) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // BITE
+        { .songId = PHONEME_ID(PH_PRICE_BLEND) },
+        PREV_BARD_SOUND,
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // THUNDER
+        { .songId = PHONEME_ID(PH_STRUT_BLEND) },
+        { .songId = PHONEME_ID(PH_NURSE_BLEND) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // THUNDER_PUNCH
+        { .songId = PHONEME_ID(PH_STRUT_BLEND) },
+        { .songId = PHONEME_ID(PH_NURSE_BLEND) },
+        { .songId = PHONEME_ID(PH_STRUT_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // ENDEAVOR
+        { .songId = PHONEME_ID(PH_DRESS_BLEND) },
+        { .songId = PHONEME_ID(PH_DRESS_BLEND) },
+        { .songId = PHONEME_ID(PH_NURSE_BLEND) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // FACADE
+        { .songId = PHONEME_ID(PH_STRUT_SOLO) },
+        { .songId = PHONEME_ID(PH_THOUGHT_BLEND) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // KARATE_CHOP
+        { .songId = PHONEME_ID(PH_STRUT_SOLO) },
+        { .songId = PHONEME_ID(PH_THOUGHT_SOLO) },
+        { .songId = PHONEME_ID(PH_FLEECE_SOLO) },
+        { .songId = PHONEME_ID(PH_THOUGHT_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // CLAMP
+        { .songId = PHONEME_ID(PH_TRAP_BLEND) },
+        PREV_BARD_SOUND,
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // WITHDRAW
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_THOUGHT_BLEND) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // CONSTRICT
+        { .songId = PHONEME_ID(PH_THOUGHT_BLEND) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // BRICK_BREAK
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_FACE_SOLO) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // ROCK_TOMB
+        { .songId = PHONEME_ID(PH_THOUGHT_BLEND) },
+        { .songId = PHONEME_ID(PH_GOOSE_BLEND) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // FOCUS_ENERGY
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        { .songId = PHONEME_ID(PH_STRUT_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_NURSE_BLEND) },
+        { .songId = PHONEME_ID(PH_FLEECE_BLEND) },
+        NULL_BARD_SOUND,
+    },
+    { // FOCUS_PUNCH
+        { .songId = PHONEME_ID(PH_GOAT_BLEND) },
+        { .songId = PHONEME_ID(PH_STRUT_SOLO) },
+        { .songId = PHONEME_ID(PH_STRUT_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // GIGA_DRAIN
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_STRUT_BLEND) },
+        { .songId = PHONEME_ID(PH_FACE_BLEND) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // REVERSAL
+        { .songId = PHONEME_ID(PH_FLEECE_BLEND) },
+        { .songId = PHONEME_ID(PH_NURSE_BLEND) },
+        { .songId = PHONEME_ID(PH_FOOT_BLEND) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // SMELLING_SALT
+        { .songId = PHONEME_ID(PH_DRESS_BLEND) },
+        { .songId = PHONEME_ID(PH_FLEECE_BLEND) },
+        { .songId = PHONEME_ID(PH_THOUGHT_BLEND) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // SPORE
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        PREV_BARD_SOUND,
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // LEECH_LIFE
+        { .songId = PHONEME_ID(PH_FLEECE_BLEND) },
+        { .songId = PHONEME_ID(PH_PRICE_BLEND) },
+        PREV_BARD_SOUND,
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // SLASH
+        { .songId = PHONEME_ID(PH_TRAP_BLEND) },
+        PREV_BARD_SOUND,
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // SILVER_WIND
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_NURSE_BLEND) },
+        { .songId = PHONEME_ID(PH_KIT_BLEND) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // METAL_SOUND
+        { .songId = PHONEME_ID(PH_DRESS_BLEND) },
+        { .songId = PHONEME_ID(PH_THOUGHT_BLEND) },
+        { .songId = PHONEME_ID(PH_MOUTH_BLEND) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // GRASS_WHISTLE
+        { .songId = PHONEME_ID(PH_TRAP_BLEND) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_FOOT_BLEND) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // TICKLE
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_FOOT_BLEND) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // SPIDER_WEB
+        { .songId = PHONEME_ID(PH_PRICE_BLEND) },
+        { .songId = PHONEME_ID(PH_NURSE_BLEND) },
+        { .songId = PHONEME_ID(PH_DRESS_BLEND) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // CRABHAMMER
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_BLEND) },
+        { .songId = PHONEME_ID(PH_NURSE_BLEND) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // HAZE
+        { .songId = PHONEME_ID(PH_FACE_BLEND) },
+        PREV_BARD_SOUND,
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // MEAN_LOOK
+        { .songId = PHONEME_ID(PH_FLEECE_BLEND) },
+        { .songId = PHONEME_ID(PH_FOOT_BLEND) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // CROSS_CHOP
+        { .songId = PHONEME_ID(PH_THOUGHT_BLEND) },
+        { .songId = PHONEME_ID(PH_THOUGHT_SOLO) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // OUTRAGE
+        { .songId = PHONEME_ID(PH_MOUTH_BLEND) },
+        { .songId = PHONEME_ID(PH_FACE_BLEND) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // LOW_KICK
+        { .songId = PHONEME_ID(PH_GOAT_BLEND) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // ANCIENT_POWER
+        { .songId = PHONEME_ID(PH_FACE_BLEND) },
+        { .songId = PHONEME_ID(PH_FLEECE_BLEND) },
+        { .songId = PHONEME_ID(PH_MOUTH_BLEND) },
+        { .songId = PHONEME_ID(PH_NURSE_SOLO) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // SYNTHESIS
+        { .songId = PHONEME_ID(PH_KIT_BLEND) },
+        { .songId = PHONEME_ID(PH_STRUT_BLEND) },
+        { .songId = PHONEME_ID(PH_KIT_BLEND) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // AGILITY
+        { .songId = PHONEME_ID(PH_STRUT_BLEND) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_FLEECE_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // RAPID_SPIN
+        { .songId = PHONEME_ID(PH_TRAP_BLEND) },
+        { .songId = PHONEME_ID(PH_KIT_BLEND) },
+        { .songId = PHONEME_ID(PH_KIT_BLEND) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // ICY_WIND
+        { .songId = PHONEME_ID(PH_PRICE_BLEND) },
+        { .songId = PHONEME_ID(PH_FLEECE_BLEND) },
+        { .songId = PHONEME_ID(PH_KIT_BLEND) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // MIND_READER
+        { .songId = PHONEME_ID(PH_PRICE_BLEND) },
+        { .songId = PHONEME_ID(PH_FLEECE_BLEND) },
+        { .songId = PHONEME_ID(PH_NURSE_BLEND) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // COSMIC_POWER
+        { .songId = PHONEME_ID(PH_THOUGHT_BLEND) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_MOUTH_BLEND) },
+        { .songId = PHONEME_ID(PH_NURSE_BLEND) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // SKY_ATTACK
+        { .songId = PHONEME_ID(PH_PRICE_BLEND) },
+        { .songId = PHONEME_ID(PH_STRUT_BLEND) },
+        { .songId = PHONEME_ID(PH_TRAP_BLEND) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // POWDER_SNOW
+        { .songId = PHONEME_ID(PH_MOUTH_BLEND) },
+        { .songId = PHONEME_ID(PH_NURSE_BLEND) },
+        { .songId = PHONEME_ID(PH_GOAT_BLEND) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // FOLLOW_ME
+        { .songId = PHONEME_ID(PH_LOT_BLEND) },
+        { .songId = PHONEME_ID(PH_GOAT_BLEND) },
+        { .songId = PHONEME_ID(PH_FLEECE_BLEND) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // METEOR_MASH
+        { .songId = PHONEME_ID(PH_FLEECE_BLEND) },
+        { .songId = PHONEME_ID(PH_FLEECE_BLEND) },
+        { .songId = PHONEME_ID(PH_GOAT_BLEND) },
+        { .songId = PHONEME_ID(PH_TRAP_BLEND) },
+        PREV_BARD_SOUND,
+        PREV_BARD_SOUND,
+    },
+    { // ENDURE
+        { .songId = PHONEME_ID(PH_DRESS_BLEND) },
+        { .songId = PHONEME_ID(PH_NURSE_BLEND) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // ROLLOUT
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        { .songId = PHONEME_ID(PH_MOUTH_BLEND) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // SCARY_FACE
+        { .songId = PHONEME_ID(PH_FACE_BLEND) },
+        { .songId = PHONEME_ID(PH_FLEECE_BLEND) },
+        { .songId = PHONEME_ID(PH_FACE_BLEND) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // PSYBEAM
+        { .songId = PHONEME_ID(PH_PRICE_BLEND) },
+        { .songId = PHONEME_ID(PH_FLEECE_BLEND) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // PSYWAVE
+        { .songId = PHONEME_ID(PH_PRICE_BLEND) },
+        { .songId = PHONEME_ID(PH_FACE_BLEND) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // PSYCHIC
+        { .songId = PHONEME_ID(PH_PRICE_BLEND) },
+        { .songId = PHONEME_ID(PH_KIT_BLEND) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // HYPNOSIS
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_GOAT_BLEND) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // UPROAR
+        { .songId = PHONEME_ID(PH_STRUT_SOLO) },
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // WATER_SPOUT
+        { .songId = PHONEME_ID(PH_THOUGHT_BLEND) },
+        { .songId = PHONEME_ID(PH_NURSE_BLEND) },
+        { .songId = PHONEME_ID(PH_MOUTH_BLEND) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // SIGNAL_BEAM
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_THOUGHT_BLEND) },
+        { .songId = PHONEME_ID(PH_FLEECE_BLEND) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // PSYCH_UP
+        { .songId = PHONEME_ID(PH_PRICE_BLEND) },
+        { .songId = PHONEME_ID(PH_STRUT_BLEND) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // SUBMISSION
+        { .songId = PHONEME_ID(PH_STRUT_BLEND) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // RECOVER
+        { .songId = PHONEME_ID(PH_FLEECE_BLEND) },
+        { .songId = PHONEME_ID(PH_STRUT_SOLO) },
+        { .songId = PHONEME_ID(PH_NURSE_BLEND) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // EARTHQUAKE
+        { .songId = PHONEME_ID(PH_NURSE_BLEND) },
+        { .songId = PHONEME_ID(PH_FACE_SOLO) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // NATURE_POWER
+        { .songId = PHONEME_ID(PH_FACE_BLEND) },
+        { .songId = PHONEME_ID(PH_NURSE_BLEND) },
+        { .songId = PHONEME_ID(PH_MOUTH_BLEND) },
+        { .songId = PHONEME_ID(PH_NURSE_BLEND) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // LICK
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        PREV_BARD_SOUND,
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // FLAIL
+        { .songId = PHONEME_ID(PH_FACE_SOLO) },
+        { .songId = PHONEME_ID(PH_STRUT_BLEND) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // TAIL_WHIP
+        { .songId = PHONEME_ID(PH_FACE_SOLO) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // SELF_DESTRUCT
+        { .songId = PHONEME_ID(PH_DRESS_BLEND) },
+        { .songId = PHONEME_ID(PH_FLEECE_BLEND) },
+        { .songId = PHONEME_ID(PH_STRUT_BLEND) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // STUN_SPORE
+        { .songId = PHONEME_ID(PH_STRUT_SOLO) },
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        PREV_BARD_SOUND,
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // BIND
+        { .songId = PHONEME_ID(PH_PRICE_SOLO) },
+        PREV_BARD_SOUND,
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // SHADOW_PUNCH
+        { .songId = PHONEME_ID(PH_TRAP_BLEND) },
+        { .songId = PHONEME_ID(PH_GOAT_BLEND) },
+        { .songId = PHONEME_ID(PH_STRUT_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // SHADOW_BALL
+        { .songId = PHONEME_ID(PH_TRAP_BLEND) },
+        { .songId = PHONEME_ID(PH_GOAT_BLEND) },
+        { .songId = PHONEME_ID(PH_THOUGHT_BLEND) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // CHARGE
+        { .songId = PHONEME_ID(PH_THOUGHT_BLEND) },
+        PREV_BARD_SOUND,
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // MIST
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        PREV_BARD_SOUND,
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // FISSURE
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_NURSE_SOLO) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // EXTREME_SPEED
+        { .songId = PHONEME_ID(PH_DRESS_BLEND) },
+        { .songId = PHONEME_ID(PH_FLEECE_BLEND) },
+        { .songId = PHONEME_ID(PH_FLEECE_BLEND) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // EXTRASENSORY
+        { .songId = PHONEME_ID(PH_DRESS_BLEND) },
+        { .songId = PHONEME_ID(PH_STRUT_BLEND) },
+        { .songId = PHONEME_ID(PH_DRESS_BLEND) },
+        { .songId = PHONEME_ID(PH_GOAT_BLEND) },
+        { .songId = PHONEME_ID(PH_FLEECE_BLEND) },
+        NULL_BARD_SOUND,
+    },
+    { // SAFEGUARD
+        { .songId = PHONEME_ID(PH_FACE_BLEND) },
+        { .songId = PHONEME_ID(PH_THOUGHT_BLEND) },
+        PREV_BARD_SOUND,
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // ABSORB
+        { .songId = PHONEME_ID(PH_STRUT_BLEND) },
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // SKY_UPPERCUT
+        { .songId = PHONEME_ID(PH_PRICE_BLEND) },
+        { .songId = PHONEME_ID(PH_STRUT_SOLO) },
+        { .songId = PHONEME_ID(PH_NURSE_BLEND) },
+        { .songId = PHONEME_ID(PH_STRUT_BLEND) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // SKILL_SWAP
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_THOUGHT_BLEND) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // SKETCH
+        { .songId = PHONEME_ID(PH_DRESS_BLEND) },
+        PREV_BARD_SOUND,
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // HEADBUTT
+        { .songId = PHONEME_ID(PH_DRESS_BLEND) },
+        { .songId = PHONEME_ID(PH_STRUT_BLEND) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // DOUBLE_EDGE
+        { .songId = PHONEME_ID(PH_STRUT_SOLO) },
+        { .songId = PHONEME_ID(PH_FOOT_BLEND) },
+        { .songId = PHONEME_ID(PH_DRESS_HELD) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // SANDSTORM
+        { .songId = PHONEME_ID(PH_TRAP_BLEND) },
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // SAND_ATTACK
+        { .songId = PHONEME_ID(PH_TRAP_BLEND) },
+        { .songId = PHONEME_ID(PH_STRUT_BLEND) },
+        { .songId = PHONEME_ID(PH_TRAP_BLEND) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // SAND_TOMB
+        { .songId = PHONEME_ID(PH_TRAP_BLEND) },
+        { .songId = PHONEME_ID(PH_GOOSE_BLEND) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // SPARK
+        { .songId = PHONEME_ID(PH_THOUGHT_BLEND) },
+        PREV_BARD_SOUND,
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // SWIFT
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        PREV_BARD_SOUND,
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // KINESIS
+        { .songId = PHONEME_ID(PH_KIT_BLEND) },
+        { .songId = PHONEME_ID(PH_FLEECE_BLEND) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // SMOG
+        { .songId = PHONEME_ID(PH_THOUGHT_BLEND) },
+        PREV_BARD_SOUND,
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // GROWTH
+        { .songId = PHONEME_ID(PH_NURSE_BLEND) },
+        { .songId = PHONEME_ID(PH_GOAT_BLEND) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // SACRED_FIRE
+        { .songId = PHONEME_ID(PH_FACE_BLEND) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_PRICE_BLEND) },
+        { .songId = PHONEME_ID(PH_NURSE_BLEND) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // SHEER_COLD
+        { .songId = PHONEME_ID(PH_FLEECE_SOLO) },
+        { .songId = PHONEME_ID(PH_NURSE_BLEND) },
+        { .songId = PHONEME_ID(PH_GOAT_BLEND) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // SOLAR_BEAM
+        { .songId = PHONEME_ID(PH_GOAT_BLEND) },
+        { .songId = PHONEME_ID(PH_NURSE_BLEND) },
+        { .songId = PHONEME_ID(PH_FLEECE_BLEND) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // SONIC_BOOM
+        { .songId = PHONEME_ID(PH_THOUGHT_BLEND) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_GOOSE_BLEND) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // FLY
+        { .songId = PHONEME_ID(PH_PRICE_BLEND) },
+        PREV_BARD_SOUND,
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
 };
 
-const struct BardSoundTemplate gBardSounds_Moves2[][6] = {
+const struct BardSoundTemplate gBardSounds_Moves2[][MAX_BARD_SOUNDS_PER_WORD] = {
     { // TACKLE
-        {0x00}, {0x24}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // EXPLOSION
-        {0x09}, {0x18}, {0x2C}, {0x33}, {0x33}, {0xFF}
-    }, { // DIVE
-        {0x12}, {0x33}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // FIRE_BLAST
-        {0x12}, {0x30}, {0x00}, {0x33}, {0xFF}, {0xFF}
-    }, { // WATERFALL
-        {0x1D}, {0x30}, {0x1D}, {0x33}, {0xFF}, {0xFF}
-    }, { // MUDDY_WATER
-        {0x2A}, {0x0C}, {0x1B}, {0x30}, {0xFF}, {0xFF}
-    }, { // STOCKPILE
-        {0x1B}, {0x14}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // SLAM
-        {0x00}, {0x33}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // TWISTER
-        {0x11}, {0x30}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // BULLET_SEED
-        {0x2A}, {0x09}, {0x0C}, {0x33}, {0xFF}, {0xFF}
-    }, { // TWINEEDLE
-        {0x0F}, {0x0C}, {0x24}, {0xFF}, {0xFF}, {0xFF}
-    }, { // SOFT_BOILED
-        {0x1B}, {0x1E}, {0x0B}, {0x33}, {0xFF}, {0xFF}
-    }, { // EGG_BOMB
-        {0x09}, {0x1B}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // FAINT_ATTACK
-        {0x03}, {0x2A}, {0x00}, {0xFF}, {0xFF}, {0xFF}
-    }, { // BARRAGE
-        {0x30}, {0x1B}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // MINIMIZE
-        {0x0F}, {0x0F}, {0x12}, {0x33}, {0xFF}, {0xFF}
-    }, { // SEISMIC_TOSS
-        {0x12}, {0x11}, {0x1B}, {0x33}, {0xFF}, {0xFF}
-    }, { // SUPERSONIC
-        {0x27}, {0x30}, {0x1B}, {0x11}, {0xFF}, {0xFF}
-    }, { // TAUNT
-        {0x1B}, {0x33}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // MOONLIGHT
-        {0x27}, {0x12}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // PECK
-        {0x09}, {0x33}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // ARM_THRUST
-        {0x1B}, {0x2C}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // HORN_ATTACK
-        {0x18}, {0x2A}, {0x00}, {0xFF}, {0xFF}, {0xFF}
-    }, { // HORN_DRILL
-        {0x18}, {0x11}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // WING_ATTACK
-        {0x0C}, {0x2A}, {0x00}, {0xFF}, {0xFF}, {0xFF}
-    }, { // AERIAL_ACE
-        {0x03}, {0x0C}, {0x2A}, {0x03}, {0xFF}, {0xFF}
-    }, { // SWORDS_DANCE
-        {0x1A}, {0x30}, {0x01}, {0x33}, {0xFF}, {0xFF}
-    }, { // VINE_WHIP
-        {0x12}, {0x11}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // CONVERSION
-        {0x2A}, {0x30}, {0x2C}, {0x33}, {0xFF}, {0xFF}
-    }, { // CONVERSION_2
-        {0x2A}, {0x30}, {0x2C}, {0x27}, {0x33}, {0xFF}
-    }, { // HELPING_HAND
-        {0x09}, {0x0C}, {0x00}, {0x33}, {0xFF}, {0xFF}
-    }, { // IRON_DEFENSE
-        {0x12}, {0x1B}, {0x0C}, {0x09}, {0xFF}, {0xFF}
-    }, { // TELEPORT
-        {0x09}, {0x0C}, {0x1A}, {0x33}, {0xFF}, {0xFF}
-    }, { // THUNDER_SHOCK
-        {0x2A}, {0x30}, {0x1B}, {0xFF}, {0xFF}, {0xFF}
-    }, { // SHOCK_WAVE
-        {0x1B}, {0x03}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // QUICK_ATTACK
-        {0x27}, {0x11}, {0x2A}, {0x00}, {0xFF}, {0xFF}
-    }, { // SWEET_KISS
-        {0x0E}, {0x11}, {0x33}, {0x33}, {0xFF}, {0xFF}
-    }, { // THUNDER_WAVE
-        {0x2A}, {0x30}, {0x05}, {0x33}, {0xFF}, {0xFF}
-    }, { // ZAP_CANNON
-        {0x00}, {0x01}, {0x2C}, {0x33}, {0xFF}, {0xFF}
-    }, { // BLOCK
-        {0x1B}, {0x33}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // HOWL
-        {0x21}, {0x33}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // POISON_GAS
-        {0x1E}, {0x1B}, {0x00}, {0x33}, {0xFF}, {0xFF}
-    }, { // TOXIC
-        {0x1B}, {0x11}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // POISON_FANG
-        {0x1E}, {0x2A}, {0x00}, {0xFF}, {0xFF}, {0xFF}
-    }, { // POISON_POWDER
-        {0x1E}, {0x2C}, {0x21}, {0x30}, {0xFF}, {0xFF}
-    }, { // POISON_STING
-        {0x1E}, {0x2C}, {0x0E}, {0x33}, {0xFF}, {0xFF}
-    }, { // SPIKE_CANNON
-        {0x14}, {0x00}, {0x1D}, {0xFF}, {0xFF}, {0xFF}
-    }, { // ACID_ARMOR
-        {0x00}, {0x11}, {0x1B}, {0x30}, {0xFF}, {0xFF}
-    }, { // TAKE_DOWN
-        {0x03}, {0x23}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // JUMP_KICK
-        {0x2C}, {0x11}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // BOUNCE
-        {0x21}, {0x33}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // HI_JUMP_KICK
-        {0x12}, {0x2C}, {0x11}, {0x33}, {0xFF}, {0xFF}
-    }, { // TRI_ATTACK
-        {0x12}, {0x2A}, {0x00}, {0xFF}, {0xFF}, {0xFF}
-    }, { // DRAGON_CLAW
-        {0x00}, {0x1B}, {0x1D}, {0xFF}, {0xFF}, {0xFF}
-    }, { // TRICK
-        {0x11}, {0x33}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // TRIPLE_KICK
-        {0x11}, {0x24}, {0x11}, {0xFF}, {0xFF}, {0xFF}
-    }, { // DRILL_PECK
-        {0x11}, {0x0B}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // MUD_SPORT
-        {0x2A}, {0x18}, {0x30}, {0xFF}, {0xFF}, {0xFF}
-    }, { // MUD_SLAP
-        {0x2C}, {0x00}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // THIEF
-        {0x0C}, {0x33}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // AMNESIA
-        {0x02}, {0x0E}, {0x2C}, {0x33}, {0xFF}, {0xFF}
-    }, { // NIGHT_SHADE
-        {0x12}, {0x05}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // GROWL
-        {0x21}, {0x33}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // SLACK_OFF
-        {0x00}, {0x1B}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // SURF
-        {0x30}, {0x33}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // ROLE_PLAY
-        {0x18}, {0x03}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // NEEDLE_ARM
-        {0x0C}, {0x2A}, {0x1D}, {0xFF}, {0xFF}, {0xFF}
-    }, { // DOUBLE_KICK
-        {0x2A}, {0x2C}, {0x11}, {0xFF}, {0xFF}, {0xFF}
-    }, { // SUNNY_DAY
-        {0x2A}, {0x0E}, {0x05}, {0xFF}, {0xFF}, {0xFF}
-    }, { // LEER
-        {0x0E}, {0x30}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // WISH
-        {0x0F}, {0x33}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // FAKE_OUT
-        {0x03}, {0x21}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // SLEEP_TALK
-        {0x0E}, {0x1D}, {0x33}, {0x33}, {0xFF}, {0xFF}
-    }, { // PAY_DAY
-        {0x05}, {0x05}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // ASSIST
-        {0x2A}, {0x11}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // HEAT_WAVE
-        {0x0C}, {0x03}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // SLEEP_POWDER
-        {0x0C}, {0x21}, {0x30}, {0xFF}, {0xFF}, {0xFF}
-    }, { // REST
-        {0x09}, {0x33}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // INGRAIN
-        {0x0F}, {0x03}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // CONFUSION
-        {0x2C}, {0x29}, {0x2C}, {0x33}, {0xFF}, {0xFF}
-    }, { // BODY_SLAM
-        {0x1D}, {0x0C}, {0x02}, {0xFF}, {0xFF}, {0xFF}
-    }, { // SWALLOW
-        {0x1B}, {0x18}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // CURSE
-        {0x30}, {0x33}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // HYDRO_PUMP
-        {0x12}, {0x18}, {0x2A}, {0xFF}, {0xFF}, {0xFF}
-    }, { // HYPER_VOICE
-        {0x12}, {0x30}, {0x1E}, {0xFF}, {0xFF}, {0xFF}
-    }, { // HYPER_BEAM
-        {0x12}, {0x30}, {0x0C}, {0x33}, {0xFF}, {0xFF}
-    }, { // SUPERPOWER
-        {0x27}, {0x30}, {0x21}, {0x30}, {0xFF}, {0xFF}
-    }, { // STEEL_WING
-        {0x0E}, {0x0D}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // SPIT_UP
-        {0x11}, {0x2A}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // DYNAMIC_PUNCH
-        {0x12}, {0x00}, {0x11}, {0x2C}, {0xFF}, {0xFF}
-    }, { // GUILLOTINE
-        {0x0C}, {0x2C}, {0x0E}, {0x33}, {0xFF}, {0xFF}
-    }, { // VICE_GRIP
-        {0x14}, {0x11}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // KNOCK_OFF
-        {0x1B}, {0x1D}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // POUND
-        {0x21}, {0x33}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // RAZOR_LEAF
-        {0x05}, {0x30}, {0x0C}, {0xFF}, {0xFF}, {0xFF}
-    }, { // BATON_PASS
-        {0x2A}, {0x1B}, {0x00}, {0x33}, {0xFF}, {0xFF}
-    }, { // PETAL_DANCE
-        {0x09}, {0x2C}, {0x02}, {0x33}, {0xFF}, {0xFF}
-    }, { // SPLASH
-        {0x00}, {0x33}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // BUBBLE_BEAM
-        {0x2A}, {0x24}, {0x0C}, {0x33}, {0xFF}, {0xFF}
-    }, { // BELLY_DRUM
-        {0x09}, {0x0C}, {0x2A}, {0x33}, {0xFF}, {0xFF}
-    }, { // BARRIER
-        {0x05}, {0x0E}, {0x30}, {0xFF}, {0xFF}, {0xFF}
-    }, { // LIGHT_SCREEN
-        {0x12}, {0x0C}, {0x33}, {0x33}, {0xFF}, {0xFF}
-    }, { // SCRATCH
-        {0x00}, {0x33}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // HYPER_FANG
-        {0x12}, {0x30}, {0x00}, {0xFF}, {0xFF}, {0xFF}
-    }, { // EMBER
-        {0x09}, {0x30}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // SECRET_POWER
-        {0x0C}, {0x09}, {0x21}, {0x30}, {0xFF}, {0xFF}
-    }, { // DIZZY_PUNCH
-        {0x11}, {0x0E}, {0x2C}, {0xFF}, {0xFF}, {0xFF}
-    }, { // BULK_UP
-        {0x2C}, {0x2C}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // IMPRISON
-        {0x0F}, {0x0F}, {0x2C}, {0x33}, {0xFF}, {0xFF}
-    }, { // FEATHER_DANCE
-        {0x09}, {0x30}, {0x00}, {0xFF}, {0xFF}, {0xFF}
-    }, { // WHIRLWIND
-        {0x2C}, {0x1D}, {0x0E}, {0x1D}, {0xFF}, {0xFF}
-    }, { // BEAT_UP
-        {0x0C}, {0x2C}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // BLIZZARD
-        {0x0F}, {0x32}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // STOMP
-        {0x1D}, {0x33}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // FLASH
-        {0x00}, {0x33}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // TEETER_DANCE
-        {0x0C}, {0x30}, {0x00}, {0xFF}, {0xFF}, {0xFF}
-    }, { // CRUSH_CLAW
-        {0x2C}, {0x1B}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // BLAZE_KICK
-        {0x05}, {0x11}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // PRESENT
-        {0x09}, {0x09}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // ERUPTION
-        {0x0C}, {0x2C}, {0x1D}, {0x33}, {0xFF}, {0xFF}
-    }, { // SLUDGE
-        {0x2C}, {0x33}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // SLUDGE_BOMB
-        {0x2B}, {0x1B}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // GLARE
-        {0x05}, {0x30}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // TRANSFORM
-        {0x00}, {0x1A}, {0x33}, {0x33}, {0xFF}, {0xFF}
-    }, { // POISON_TAIL
-        {0x1E}, {0x2C}, {0x05}, {0x33}, {0xFF}, {0xFF}
-    }, { // ROAR
-        {0x1A}, {0x30}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // BONE_RUSH
-        {0x18}, {0x2C}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // CAMOUFLAGE
-        {0x00}, {0x18}, {0x1B}, {0x33}, {0xFF}, {0xFF}
-    }, { // COVET
-        {0x2A}, {0x09}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // TAIL_GLOW
-        {0x04}, {0x1A}, {0x33}, {0x33}, {0xFF}, {0xFF}
-    }, { // BONE_CLUB
-        {0x18}, {0x2C}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // BONEMERANG
-        {0x18}, {0x30}, {0x00}, {0x33}, {0xFF}, {0xFF}
-    }, { // FIRE_SPIN
-        {0x12}, {0x30}, {0x0F}, {0x33}, {0xFF}, {0xFF}
-    }, { // FIRE_PUNCH
-        {0x12}, {0x30}, {0x2A}, {0xFF}, {0xFF}, {0xFF}
-    }, { // PERISH_SONG
-        {0x09}, {0x11}, {0x1B}, {0x33}, {0xFF}, {0xFF}
-    }, { // WRAP
-        {0x00}, {0x33}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // SPIKES
-        {0x12}, {0x33}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // MAGNITUDE
-        {0x00}, {0x0F}, {0x27}, {0xFF}, {0xFF}, {0xFF}
-    }, { // MAGICAL_LEAF
-        {0x00}, {0x11}, {0x24}, {0x0C}, {0x33}, {0xFF}
-    }, { // MAGIC_COAT
-        {0x00}, {0x11}, {0x18}, {0xFF}, {0xFF}, {0xFF}
-    }, { // MUD_SHOT
-        {0x2C}, {0x1D}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // MACH_PUNCH
-        {0x1B}, {0x2C}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // PROTECT
-        {0x18}, {0x09}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // DEFENSE_CURL
-        {0x0E}, {0x0B}, {0x32}, {0xFF}, {0xFF}, {0xFF}
-    }, { // ROLLING_KICK
-        {0x18}, {0x0C}, {0x11}, {0xFF}, {0xFF}, {0xFF}
-    }, { // SUBSTITUTE
-        {0x2A}, {0x11}, {0x27}, {0xFF}, {0xFF}, {0xFF}
-    }, { // DETECT
-        {0x0C}, {0x09}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // PIN_MISSILE
-        {0x0F}, {0x11}, {0x24}, {0xFF}, {0xFF}, {0xFF}
-    }, { // WATER_SPORT
-        {0x1B}, {0x30}, {0x1A}, {0x33}, {0xFF}, {0xFF}
-    }, { // WATER_GUN
-        {0x1D}, {0x32}, {0x2C}, {0xFF}, {0xFF}, {0xFF}
-    }, { // MIST_BALL
-        {0x11}, {0x1B}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // WATER_PULSE
-        {0x1B}, {0x30}, {0x2C}, {0x33}, {0xFF}, {0xFF}
-    }, { // FURY_ATTACK
-        {0x30}, {0x0C}, {0x2A}, {0x02}, {0xFF}, {0xFF}
-    }, { // FURY_SWIPES
-        {0x30}, {0x0C}, {0x12}, {0x33}, {0xFF}, {0xFF}
-    }, { // DESTINY_BOND
-        {0x09}, {0x0F}, {0x0C}, {0x1B}, {0xFF}, {0xFF}
-    }, { // FALSE_SWIPE
-        {0x1B}, {0x12}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // FORESIGHT
-        {0x1A}, {0x14}, {0x33}, {0x33}, {0xFF}, {0xFF}
-    }, { // MIRROR_COAT
-        {0x09}, {0x30}, {0x18}, {0xFF}, {0xFF}, {0xFF}
-    }, { // FUTURE_SIGHT
-        {0x27}, {0x30}, {0x12}, {0x33}, {0xFF}, {0xFF}
-    }, { // MILK_DRINK
-        {0x11}, {0x0E}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // CALM_MIND
-        {0x1B}, {0x12}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // MEGA_DRAIN
-        {0x03}, {0x2C}, {0x03}, {0x33}, {0xFF}, {0xFF}
-    }, { // MEGA_KICK
-        {0x03}, {0x2A}, {0x11}, {0xFF}, {0xFF}, {0xFF}
-    }, { // MEGA_PUNCH
-        {0x03}, {0x2A}, {0x2C}, {0xFF}, {0xFF}, {0xFF}
-    }, { // MEGAHORN
-        {0x03}, {0x2A}, {0x1A}, {0x33}, {0xFF}, {0xFF}
-    }, { // HIDDEN_POWER
-        {0x0F}, {0x09}, {0x21}, {0x30}, {0xFF}, {0xFF}
-    }, { // METAL_CLAW
-        {0x09}, {0x24}, {0x1B}, {0x33}, {0xFF}, {0xFF}
-    }, { // ATTRACT
-        {0x2A}, {0x00}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // MIMIC
-        {0x11}, {0x11}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // FRUSTRATION
-        {0x2C}, {0x03}, {0x1B}, {0x33}, {0xFF}, {0xFF}
-    }, { // LEECH_SEED
-        {0x0C}, {0x0E}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // METRONOME
-        {0x09}, {0x18}, {0x18}, {0xFF}, {0xFF}, {0xFF}
-    }, { // DREAM_EATER
-        {0x0E}, {0x0C}, {0x30}, {0x33}, {0xFF}, {0xFF}
-    }, { // ACID
-        {0x00}, {0x11}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // MEDITATE
-        {0x09}, {0x11}, {0x03}, {0x33}, {0xFF}, {0xFF}
-    }, { // SNATCH
-        {0x00}, {0xFF}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // LUSTER_PURGE
-        {0x2A}, {0x30}, {0x32}, {0xFF}, {0xFF}, {0xFF}
-    }, { // LEAF_BLADE
-        {0x0C}, {0x05}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // RECYCLE
-        {0x0C}, {0x12}, {0x24}, {0xFF}, {0xFF}, {0xFF}
-    }, { // REFLECT
-        {0x0C}, {0x09}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // REFRESH
-        {0x0C}, {0x09}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // REVENGE
-        {0x0C}, {0x09}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // DRAGON_RAGE
-        {0x00}, {0x1B}, {0x05}, {0x33}, {0x33}, {0xFF}
-    }, { // DRAGON_BREATH
-        {0x00}, {0x1B}, {0x0B}, {0x33}, {0x33}, {0xFF}
-    }, { // DRAGON_DANCE
-        {0x00}, {0x1B}, {0x00}, {0x33}, {0xFF}, {0xFF}
-    }, { // ICE_PUNCH
-        {0x2C}, {0x1D}, {0x0E}, {0x1D}, {0xFF}, {0xFF}
-    }, { // ICE_BEAM
-        {0x12}, {0x0C}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // FURY_CUTTER
-        {0x30}, {0x0C}, {0x2A}, {0x30}, {0xFF}, {0xFF}
-    }, { // COMET_PUNCH
-        {0x1D}, {0x0B}, {0x2C}, {0x33}, {0xFF}, {0xFF}
-    }, { // SKULL_BASH
-        {0x2A}, {0x33}, {0x00}, {0xFF}, {0xFF}, {0xFF}
-    }, { // LOCK_ON
-        {0x1B}, {0x1D}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // ROCK_BLAST
-        {0x1B}, {0x00}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // COTTON_SPORE
-        {0x1D}, {0x1D}, {0x1A}, {0x33}, {0xFF}, {0xFF}
-    }, { // STRUGGLE
-        {0x2A}, {0x24}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }
+        { .songId = PHONEME_ID(PH_TRAP_BLEND) },
+        { .songId = PHONEME_ID(PH_FOOT_BLEND) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // EXPLOSION
+        { .songId = PHONEME_ID(PH_DRESS_BLEND) },
+        { .songId = PHONEME_ID(PH_GOAT_BLEND) },
+        { .songId = PHONEME_ID(PH_STRUT_SOLO) },
+        PREV_BARD_SOUND,
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // DIVE
+        { .songId = PHONEME_ID(PH_PRICE_BLEND) },
+        PREV_BARD_SOUND,
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // FIRE_BLAST
+        { .songId = PHONEME_ID(PH_PRICE_BLEND) },
+        { .songId = PHONEME_ID(PH_NURSE_BLEND) },
+        { .songId = PHONEME_ID(PH_TRAP_BLEND) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // WATERFALL
+        { .songId = PHONEME_ID(PH_THOUGHT_SOLO) },
+        { .songId = PHONEME_ID(PH_NURSE_BLEND) },
+        { .songId = PHONEME_ID(PH_THOUGHT_SOLO) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // MUDDY_WATER
+        { .songId = PHONEME_ID(PH_STRUT_BLEND) },
+        { .songId = PHONEME_ID(PH_FLEECE_BLEND) },
+        { .songId = PHONEME_ID(PH_THOUGHT_BLEND) },
+        { .songId = PHONEME_ID(PH_NURSE_BLEND) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // STOCKPILE
+        { .songId = PHONEME_ID(PH_THOUGHT_BLEND) },
+        { .songId = PHONEME_ID(PH_PRICE_SOLO) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // SLAM
+        { .songId = PHONEME_ID(PH_TRAP_BLEND) },
+        PREV_BARD_SOUND,
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // TWISTER
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_NURSE_BLEND) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // BULLET_SEED
+        { .songId = PHONEME_ID(PH_STRUT_BLEND) },
+        { .songId = PHONEME_ID(PH_DRESS_BLEND) },
+        { .songId = PHONEME_ID(PH_FLEECE_BLEND) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // TWINEEDLE
+        { .songId = PHONEME_ID(PH_KIT_BLEND) },
+        { .songId = PHONEME_ID(PH_FLEECE_BLEND) },
+        { .songId = PHONEME_ID(PH_FOOT_BLEND) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // SOFT_BOILED
+        { .songId = PHONEME_ID(PH_THOUGHT_BLEND) },
+        { .songId = PHONEME_ID(PH_CHOICE_BLEND) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // EGG_BOMB
+        { .songId = PHONEME_ID(PH_DRESS_BLEND) },
+        { .songId = PHONEME_ID(PH_THOUGHT_BLEND) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // FAINT_ATTACK
+        { .songId = PHONEME_ID(PH_FACE_BLEND) },
+        { .songId = PHONEME_ID(PH_STRUT_BLEND) },
+        { .songId = PHONEME_ID(PH_TRAP_BLEND) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // BARRAGE
+        { .songId = PHONEME_ID(PH_NURSE_BLEND) },
+        { .songId = PHONEME_ID(PH_THOUGHT_BLEND) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // MINIMIZE
+        { .songId = PHONEME_ID(PH_KIT_BLEND) },
+        { .songId = PHONEME_ID(PH_KIT_BLEND) },
+        { .songId = PHONEME_ID(PH_PRICE_BLEND) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // SEISMIC_TOSS
+        { .songId = PHONEME_ID(PH_PRICE_BLEND) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_THOUGHT_BLEND) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // SUPERSONIC
+        { .songId = PHONEME_ID(PH_GOOSE_BLEND) },
+        { .songId = PHONEME_ID(PH_NURSE_BLEND) },
+        { .songId = PHONEME_ID(PH_THOUGHT_BLEND) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // TAUNT
+        { .songId = PHONEME_ID(PH_THOUGHT_BLEND) },
+        PREV_BARD_SOUND,
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // MOONLIGHT
+        { .songId = PHONEME_ID(PH_GOOSE_BLEND) },
+        { .songId = PHONEME_ID(PH_PRICE_BLEND) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // PECK
+        { .songId = PHONEME_ID(PH_DRESS_BLEND) },
+        PREV_BARD_SOUND,
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // ARM_THRUST
+        { .songId = PHONEME_ID(PH_THOUGHT_BLEND) },
+        { .songId = PHONEME_ID(PH_STRUT_SOLO) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // HORN_ATTACK
+        { .songId = PHONEME_ID(PH_GOAT_BLEND) },
+        { .songId = PHONEME_ID(PH_STRUT_BLEND) },
+        { .songId = PHONEME_ID(PH_TRAP_BLEND) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // HORN_DRILL
+        { .songId = PHONEME_ID(PH_GOAT_BLEND) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // WING_ATTACK
+        { .songId = PHONEME_ID(PH_FLEECE_BLEND) },
+        { .songId = PHONEME_ID(PH_STRUT_BLEND) },
+        { .songId = PHONEME_ID(PH_TRAP_BLEND) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // AERIAL_ACE
+        { .songId = PHONEME_ID(PH_FACE_BLEND) },
+        { .songId = PHONEME_ID(PH_FLEECE_BLEND) },
+        { .songId = PHONEME_ID(PH_STRUT_BLEND) },
+        { .songId = PHONEME_ID(PH_FACE_BLEND) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // SWORDS_DANCE
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        { .songId = PHONEME_ID(PH_NURSE_BLEND) },
+        { .songId = PHONEME_ID(PH_TRAP_HELD) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // VINE_WHIP
+        { .songId = PHONEME_ID(PH_PRICE_BLEND) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // CONVERSION
+        { .songId = PHONEME_ID(PH_STRUT_BLEND) },
+        { .songId = PHONEME_ID(PH_NURSE_BLEND) },
+        { .songId = PHONEME_ID(PH_STRUT_SOLO) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // CONVERSION_2
+        { .songId = PHONEME_ID(PH_STRUT_BLEND) },
+        { .songId = PHONEME_ID(PH_NURSE_BLEND) },
+        { .songId = PHONEME_ID(PH_STRUT_SOLO) },
+        { .songId = PHONEME_ID(PH_GOOSE_BLEND) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // HELPING_HAND
+        { .songId = PHONEME_ID(PH_DRESS_BLEND) },
+        { .songId = PHONEME_ID(PH_FLEECE_BLEND) },
+        { .songId = PHONEME_ID(PH_TRAP_BLEND) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // IRON_DEFENSE
+        { .songId = PHONEME_ID(PH_PRICE_BLEND) },
+        { .songId = PHONEME_ID(PH_THOUGHT_BLEND) },
+        { .songId = PHONEME_ID(PH_FLEECE_BLEND) },
+        { .songId = PHONEME_ID(PH_DRESS_BLEND) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // TELEPORT
+        { .songId = PHONEME_ID(PH_DRESS_BLEND) },
+        { .songId = PHONEME_ID(PH_FLEECE_BLEND) },
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // THUNDER_SHOCK
+        { .songId = PHONEME_ID(PH_STRUT_BLEND) },
+        { .songId = PHONEME_ID(PH_NURSE_BLEND) },
+        { .songId = PHONEME_ID(PH_THOUGHT_BLEND) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // SHOCK_WAVE
+        { .songId = PHONEME_ID(PH_THOUGHT_BLEND) },
+        { .songId = PHONEME_ID(PH_FACE_BLEND) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // QUICK_ATTACK
+        { .songId = PHONEME_ID(PH_GOOSE_BLEND) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_STRUT_BLEND) },
+        { .songId = PHONEME_ID(PH_TRAP_BLEND) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // SWEET_KISS
+        { .songId = PHONEME_ID(PH_FLEECE_SOLO) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        PREV_BARD_SOUND,
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // THUNDER_WAVE
+        { .songId = PHONEME_ID(PH_STRUT_BLEND) },
+        { .songId = PHONEME_ID(PH_NURSE_BLEND) },
+        { .songId = PHONEME_ID(PH_FACE_SOLO) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // ZAP_CANNON
+        { .songId = PHONEME_ID(PH_TRAP_BLEND) },
+        { .songId = PHONEME_ID(PH_TRAP_HELD) },
+        { .songId = PHONEME_ID(PH_STRUT_SOLO) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // BLOCK
+        { .songId = PHONEME_ID(PH_THOUGHT_BLEND) },
+        PREV_BARD_SOUND,
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // HOWL
+        { .songId = PHONEME_ID(PH_MOUTH_BLEND) },
+        PREV_BARD_SOUND,
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // POISON_GAS
+        { .songId = PHONEME_ID(PH_CHOICE_BLEND) },
+        { .songId = PHONEME_ID(PH_THOUGHT_BLEND) },
+        { .songId = PHONEME_ID(PH_TRAP_BLEND) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // TOXIC
+        { .songId = PHONEME_ID(PH_THOUGHT_BLEND) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // POISON_FANG
+        { .songId = PHONEME_ID(PH_CHOICE_BLEND) },
+        { .songId = PHONEME_ID(PH_STRUT_BLEND) },
+        { .songId = PHONEME_ID(PH_TRAP_BLEND) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // POISON_POWDER
+        { .songId = PHONEME_ID(PH_CHOICE_BLEND) },
+        { .songId = PHONEME_ID(PH_STRUT_SOLO) },
+        { .songId = PHONEME_ID(PH_MOUTH_BLEND) },
+        { .songId = PHONEME_ID(PH_NURSE_BLEND) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // POISON_STING
+        { .songId = PHONEME_ID(PH_CHOICE_BLEND) },
+        { .songId = PHONEME_ID(PH_STRUT_SOLO) },
+        { .songId = PHONEME_ID(PH_FLEECE_SOLO) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // SPIKE_CANNON
+        { .songId = PHONEME_ID(PH_PRICE_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_BLEND) },
+        { .songId = PHONEME_ID(PH_THOUGHT_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // ACID_ARMOR
+        { .songId = PHONEME_ID(PH_TRAP_BLEND) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_THOUGHT_BLEND) },
+        { .songId = PHONEME_ID(PH_NURSE_BLEND) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // TAKE_DOWN
+        { .songId = PHONEME_ID(PH_FACE_BLEND) },
+        { .songId = PHONEME_ID(PH_MOUTH_SOLO) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // JUMP_KICK
+        { .songId = PHONEME_ID(PH_STRUT_SOLO) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // BOUNCE
+        { .songId = PHONEME_ID(PH_MOUTH_BLEND) },
+        PREV_BARD_SOUND,
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // HI_JUMP_KICK
+        { .songId = PHONEME_ID(PH_PRICE_BLEND) },
+        { .songId = PHONEME_ID(PH_STRUT_SOLO) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // TRI_ATTACK
+        { .songId = PHONEME_ID(PH_PRICE_BLEND) },
+        { .songId = PHONEME_ID(PH_STRUT_BLEND) },
+        { .songId = PHONEME_ID(PH_TRAP_BLEND) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // DRAGON_CLAW
+        { .songId = PHONEME_ID(PH_TRAP_BLEND) },
+        { .songId = PHONEME_ID(PH_THOUGHT_BLEND) },
+        { .songId = PHONEME_ID(PH_THOUGHT_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // TRICK
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        PREV_BARD_SOUND,
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // TRIPLE_KICK
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_FOOT_BLEND) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // DRILL_PECK
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // MUD_SPORT
+        { .songId = PHONEME_ID(PH_STRUT_BLEND) },
+        { .songId = PHONEME_ID(PH_GOAT_BLEND) },
+        { .songId = PHONEME_ID(PH_NURSE_BLEND) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // MUD_SLAP
+        { .songId = PHONEME_ID(PH_STRUT_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_BLEND) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // THIEF
+        { .songId = PHONEME_ID(PH_FLEECE_BLEND) },
+        PREV_BARD_SOUND,
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // AMNESIA
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_FLEECE_SOLO) },
+        { .songId = PHONEME_ID(PH_STRUT_SOLO) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // NIGHT_SHADE
+        { .songId = PHONEME_ID(PH_PRICE_BLEND) },
+        { .songId = PHONEME_ID(PH_FACE_SOLO) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // GROWL
+        { .songId = PHONEME_ID(PH_MOUTH_BLEND) },
+        PREV_BARD_SOUND,
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // SLACK_OFF
+        { .songId = PHONEME_ID(PH_TRAP_BLEND) },
+        { .songId = PHONEME_ID(PH_THOUGHT_BLEND) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // SURF
+        { .songId = PHONEME_ID(PH_NURSE_BLEND) },
+        PREV_BARD_SOUND,
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // ROLE_PLAY
+        { .songId = PHONEME_ID(PH_GOAT_BLEND) },
+        { .songId = PHONEME_ID(PH_FACE_BLEND) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // NEEDLE_ARM
+        { .songId = PHONEME_ID(PH_FLEECE_BLEND) },
+        { .songId = PHONEME_ID(PH_STRUT_BLEND) },
+        { .songId = PHONEME_ID(PH_THOUGHT_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // DOUBLE_KICK
+        { .songId = PHONEME_ID(PH_STRUT_BLEND) },
+        { .songId = PHONEME_ID(PH_STRUT_SOLO) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // SUNNY_DAY
+        { .songId = PHONEME_ID(PH_STRUT_BLEND) },
+        { .songId = PHONEME_ID(PH_FLEECE_SOLO) },
+        { .songId = PHONEME_ID(PH_FACE_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // LEER
+        { .songId = PHONEME_ID(PH_FLEECE_SOLO) },
+        { .songId = PHONEME_ID(PH_NURSE_BLEND) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // WISH
+        { .songId = PHONEME_ID(PH_KIT_BLEND) },
+        PREV_BARD_SOUND,
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // FAKE_OUT
+        { .songId = PHONEME_ID(PH_FACE_BLEND) },
+        { .songId = PHONEME_ID(PH_MOUTH_BLEND) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // SLEEP_TALK
+        { .songId = PHONEME_ID(PH_FLEECE_SOLO) },
+        { .songId = PHONEME_ID(PH_THOUGHT_SOLO) },
+        PREV_BARD_SOUND,
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // PAY_DAY
+        { .songId = PHONEME_ID(PH_FACE_SOLO) },
+        { .songId = PHONEME_ID(PH_FACE_SOLO) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // ASSIST
+        { .songId = PHONEME_ID(PH_STRUT_BLEND) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // HEAT_WAVE
+        { .songId = PHONEME_ID(PH_FLEECE_BLEND) },
+        { .songId = PHONEME_ID(PH_FACE_BLEND) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // SLEEP_POWDER
+        { .songId = PHONEME_ID(PH_FLEECE_BLEND) },
+        { .songId = PHONEME_ID(PH_MOUTH_BLEND) },
+        { .songId = PHONEME_ID(PH_NURSE_BLEND) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // REST
+        { .songId = PHONEME_ID(PH_DRESS_BLEND) },
+        PREV_BARD_SOUND,
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // INGRAIN
+        { .songId = PHONEME_ID(PH_KIT_BLEND) },
+        { .songId = PHONEME_ID(PH_FACE_BLEND) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // CONFUSION
+        { .songId = PHONEME_ID(PH_STRUT_SOLO) },
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        { .songId = PHONEME_ID(PH_STRUT_SOLO) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // BODY_SLAM
+        { .songId = PHONEME_ID(PH_THOUGHT_SOLO) },
+        { .songId = PHONEME_ID(PH_FLEECE_BLEND) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // SWALLOW
+        { .songId = PHONEME_ID(PH_THOUGHT_BLEND) },
+        { .songId = PHONEME_ID(PH_GOAT_BLEND) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // CURSE
+        { .songId = PHONEME_ID(PH_NURSE_BLEND) },
+        PREV_BARD_SOUND,
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // HYDRO_PUMP
+        { .songId = PHONEME_ID(PH_PRICE_BLEND) },
+        { .songId = PHONEME_ID(PH_GOAT_BLEND) },
+        { .songId = PHONEME_ID(PH_STRUT_BLEND) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // HYPER_VOICE
+        { .songId = PHONEME_ID(PH_PRICE_BLEND) },
+        { .songId = PHONEME_ID(PH_NURSE_BLEND) },
+        { .songId = PHONEME_ID(PH_CHOICE_BLEND) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // HYPER_BEAM
+        { .songId = PHONEME_ID(PH_PRICE_BLEND) },
+        { .songId = PHONEME_ID(PH_NURSE_BLEND) },
+        { .songId = PHONEME_ID(PH_FLEECE_BLEND) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // SUPERPOWER
+        { .songId = PHONEME_ID(PH_GOOSE_BLEND) },
+        { .songId = PHONEME_ID(PH_NURSE_BLEND) },
+        { .songId = PHONEME_ID(PH_MOUTH_BLEND) },
+        { .songId = PHONEME_ID(PH_NURSE_BLEND) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // STEEL_WING
+        { .songId = PHONEME_ID(PH_FLEECE_SOLO) },
+        { .songId = PHONEME_ID(PH_FLEECE_HELD) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // SPIT_UP
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_STRUT_BLEND) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // DYNAMIC_PUNCH
+        { .songId = PHONEME_ID(PH_PRICE_BLEND) },
+        { .songId = PHONEME_ID(PH_TRAP_BLEND) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_STRUT_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // GUILLOTINE
+        { .songId = PHONEME_ID(PH_FLEECE_BLEND) },
+        { .songId = PHONEME_ID(PH_STRUT_SOLO) },
+        { .songId = PHONEME_ID(PH_FLEECE_SOLO) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // VICE_GRIP
+        { .songId = PHONEME_ID(PH_PRICE_SOLO) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // KNOCK_OFF
+        { .songId = PHONEME_ID(PH_THOUGHT_BLEND) },
+        { .songId = PHONEME_ID(PH_THOUGHT_SOLO) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // POUND
+        { .songId = PHONEME_ID(PH_MOUTH_BLEND) },
+        PREV_BARD_SOUND,
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // RAZOR_LEAF
+        { .songId = PHONEME_ID(PH_FACE_SOLO) },
+        { .songId = PHONEME_ID(PH_NURSE_BLEND) },
+        { .songId = PHONEME_ID(PH_FLEECE_BLEND) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // BATON_PASS
+        { .songId = PHONEME_ID(PH_STRUT_BLEND) },
+        { .songId = PHONEME_ID(PH_THOUGHT_BLEND) },
+        { .songId = PHONEME_ID(PH_TRAP_BLEND) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // PETAL_DANCE
+        { .songId = PHONEME_ID(PH_DRESS_BLEND) },
+        { .songId = PHONEME_ID(PH_STRUT_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // SPLASH
+        { .songId = PHONEME_ID(PH_TRAP_BLEND) },
+        PREV_BARD_SOUND,
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // BUBBLE_BEAM
+        { .songId = PHONEME_ID(PH_STRUT_BLEND) },
+        { .songId = PHONEME_ID(PH_FOOT_BLEND) },
+        { .songId = PHONEME_ID(PH_FLEECE_BLEND) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // BELLY_DRUM
+        { .songId = PHONEME_ID(PH_DRESS_BLEND) },
+        { .songId = PHONEME_ID(PH_FLEECE_BLEND) },
+        { .songId = PHONEME_ID(PH_STRUT_BLEND) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // BARRIER
+        { .songId = PHONEME_ID(PH_FACE_SOLO) },
+        { .songId = PHONEME_ID(PH_FLEECE_SOLO) },
+        { .songId = PHONEME_ID(PH_NURSE_BLEND) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // LIGHT_SCREEN
+        { .songId = PHONEME_ID(PH_PRICE_BLEND) },
+        { .songId = PHONEME_ID(PH_FLEECE_BLEND) },
+        PREV_BARD_SOUND,
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // SCRATCH
+        { .songId = PHONEME_ID(PH_TRAP_BLEND) },
+        PREV_BARD_SOUND,
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // HYPER_FANG
+        { .songId = PHONEME_ID(PH_PRICE_BLEND) },
+        { .songId = PHONEME_ID(PH_NURSE_BLEND) },
+        { .songId = PHONEME_ID(PH_TRAP_BLEND) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // EMBER
+        { .songId = PHONEME_ID(PH_DRESS_BLEND) },
+        { .songId = PHONEME_ID(PH_NURSE_BLEND) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // SECRET_POWER
+        { .songId = PHONEME_ID(PH_FLEECE_BLEND) },
+        { .songId = PHONEME_ID(PH_DRESS_BLEND) },
+        { .songId = PHONEME_ID(PH_MOUTH_BLEND) },
+        { .songId = PHONEME_ID(PH_NURSE_BLEND) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // DIZZY_PUNCH
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_FLEECE_SOLO) },
+        { .songId = PHONEME_ID(PH_STRUT_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // BULK_UP
+        { .songId = PHONEME_ID(PH_STRUT_SOLO) },
+        { .songId = PHONEME_ID(PH_STRUT_SOLO) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // IMPRISON
+        { .songId = PHONEME_ID(PH_KIT_BLEND) },
+        { .songId = PHONEME_ID(PH_KIT_BLEND) },
+        { .songId = PHONEME_ID(PH_STRUT_SOLO) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // FEATHER_DANCE
+        { .songId = PHONEME_ID(PH_DRESS_BLEND) },
+        { .songId = PHONEME_ID(PH_NURSE_BLEND) },
+        { .songId = PHONEME_ID(PH_TRAP_BLEND) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // WHIRLWIND
+        { .songId = PHONEME_ID(PH_STRUT_SOLO) },
+        { .songId = PHONEME_ID(PH_THOUGHT_SOLO) },
+        { .songId = PHONEME_ID(PH_FLEECE_SOLO) },
+        { .songId = PHONEME_ID(PH_THOUGHT_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // BEAT_UP
+        { .songId = PHONEME_ID(PH_FLEECE_BLEND) },
+        { .songId = PHONEME_ID(PH_STRUT_SOLO) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // BLIZZARD
+        { .songId = PHONEME_ID(PH_KIT_BLEND) },
+        { .songId = PHONEME_ID(PH_NURSE_SOLO) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // STOMP
+        { .songId = PHONEME_ID(PH_THOUGHT_SOLO) },
+        PREV_BARD_SOUND,
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // FLASH
+        { .songId = PHONEME_ID(PH_TRAP_BLEND) },
+        PREV_BARD_SOUND,
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // TEETER_DANCE
+        { .songId = PHONEME_ID(PH_FLEECE_BLEND) },
+        { .songId = PHONEME_ID(PH_NURSE_BLEND) },
+        { .songId = PHONEME_ID(PH_TRAP_BLEND) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // CRUSH_CLAW
+        { .songId = PHONEME_ID(PH_STRUT_SOLO) },
+        { .songId = PHONEME_ID(PH_THOUGHT_BLEND) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // BLAZE_KICK
+        { .songId = PHONEME_ID(PH_FACE_SOLO) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // PRESENT
+        { .songId = PHONEME_ID(PH_DRESS_BLEND) },
+        { .songId = PHONEME_ID(PH_DRESS_BLEND) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // ERUPTION
+        { .songId = PHONEME_ID(PH_FLEECE_BLEND) },
+        { .songId = PHONEME_ID(PH_STRUT_SOLO) },
+        { .songId = PHONEME_ID(PH_THOUGHT_SOLO) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // SLUDGE
+        { .songId = PHONEME_ID(PH_STRUT_SOLO) },
+        PREV_BARD_SOUND,
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // SLUDGE_BOMB
+        { .songId = PHONEME_ID(PH_STRUT_HELD) },
+        { .songId = PHONEME_ID(PH_THOUGHT_BLEND) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // GLARE
+        { .songId = PHONEME_ID(PH_FACE_SOLO) },
+        { .songId = PHONEME_ID(PH_NURSE_BLEND) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // TRANSFORM
+        { .songId = PHONEME_ID(PH_TRAP_BLEND) },
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        PREV_BARD_SOUND,
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // POISON_TAIL
+        { .songId = PHONEME_ID(PH_CHOICE_BLEND) },
+        { .songId = PHONEME_ID(PH_STRUT_SOLO) },
+        { .songId = PHONEME_ID(PH_FACE_SOLO) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // ROAR
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        { .songId = PHONEME_ID(PH_NURSE_BLEND) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // BONE_RUSH
+        { .songId = PHONEME_ID(PH_GOAT_BLEND) },
+        { .songId = PHONEME_ID(PH_STRUT_SOLO) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // CAMOUFLAGE
+        { .songId = PHONEME_ID(PH_TRAP_BLEND) },
+        { .songId = PHONEME_ID(PH_GOAT_BLEND) },
+        { .songId = PHONEME_ID(PH_THOUGHT_BLEND) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // COVET
+        { .songId = PHONEME_ID(PH_STRUT_BLEND) },
+        { .songId = PHONEME_ID(PH_DRESS_BLEND) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // TAIL_GLOW
+        { .songId = PHONEME_ID(PH_FACE_HELD) },
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        PREV_BARD_SOUND,
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // BONE_CLUB
+        { .songId = PHONEME_ID(PH_GOAT_BLEND) },
+        { .songId = PHONEME_ID(PH_STRUT_SOLO) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // BONEMERANG
+        { .songId = PHONEME_ID(PH_GOAT_BLEND) },
+        { .songId = PHONEME_ID(PH_NURSE_BLEND) },
+        { .songId = PHONEME_ID(PH_TRAP_BLEND) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // FIRE_SPIN
+        { .songId = PHONEME_ID(PH_PRICE_BLEND) },
+        { .songId = PHONEME_ID(PH_NURSE_BLEND) },
+        { .songId = PHONEME_ID(PH_KIT_BLEND) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // FIRE_PUNCH
+        { .songId = PHONEME_ID(PH_PRICE_BLEND) },
+        { .songId = PHONEME_ID(PH_NURSE_BLEND) },
+        { .songId = PHONEME_ID(PH_STRUT_BLEND) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // PERISH_SONG
+        { .songId = PHONEME_ID(PH_DRESS_BLEND) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_THOUGHT_BLEND) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // WRAP
+        { .songId = PHONEME_ID(PH_TRAP_BLEND) },
+        PREV_BARD_SOUND,
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // SPIKES
+        { .songId = PHONEME_ID(PH_PRICE_BLEND) },
+        PREV_BARD_SOUND,
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // MAGNITUDE
+        { .songId = PHONEME_ID(PH_TRAP_BLEND) },
+        { .songId = PHONEME_ID(PH_KIT_BLEND) },
+        { .songId = PHONEME_ID(PH_GOOSE_BLEND) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // MAGICAL_LEAF
+        { .songId = PHONEME_ID(PH_TRAP_BLEND) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_FOOT_BLEND) },
+        { .songId = PHONEME_ID(PH_FLEECE_BLEND) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // MAGIC_COAT
+        { .songId = PHONEME_ID(PH_TRAP_BLEND) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_GOAT_BLEND) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // MUD_SHOT
+        { .songId = PHONEME_ID(PH_STRUT_SOLO) },
+        { .songId = PHONEME_ID(PH_THOUGHT_SOLO) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // MACH_PUNCH
+        { .songId = PHONEME_ID(PH_THOUGHT_BLEND) },
+        { .songId = PHONEME_ID(PH_STRUT_SOLO) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // PROTECT
+        { .songId = PHONEME_ID(PH_GOAT_BLEND) },
+        { .songId = PHONEME_ID(PH_DRESS_BLEND) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // DEFENSE_CURL
+        { .songId = PHONEME_ID(PH_FLEECE_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_NURSE_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // ROLLING_KICK
+        { .songId = PHONEME_ID(PH_GOAT_BLEND) },
+        { .songId = PHONEME_ID(PH_FLEECE_BLEND) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // SUBSTITUTE
+        { .songId = PHONEME_ID(PH_STRUT_BLEND) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_GOOSE_BLEND) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // DETECT
+        { .songId = PHONEME_ID(PH_FLEECE_BLEND) },
+        { .songId = PHONEME_ID(PH_DRESS_BLEND) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // PIN_MISSILE
+        { .songId = PHONEME_ID(PH_KIT_BLEND) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_FOOT_BLEND) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // WATER_SPORT
+        { .songId = PHONEME_ID(PH_THOUGHT_BLEND) },
+        { .songId = PHONEME_ID(PH_NURSE_BLEND) },
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // WATER_GUN
+        { .songId = PHONEME_ID(PH_THOUGHT_SOLO) },
+        { .songId = PHONEME_ID(PH_NURSE_SOLO) },
+        { .songId = PHONEME_ID(PH_STRUT_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // MIST_BALL
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_THOUGHT_BLEND) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // WATER_PULSE
+        { .songId = PHONEME_ID(PH_THOUGHT_BLEND) },
+        { .songId = PHONEME_ID(PH_NURSE_BLEND) },
+        { .songId = PHONEME_ID(PH_STRUT_SOLO) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // FURY_ATTACK
+        { .songId = PHONEME_ID(PH_NURSE_BLEND) },
+        { .songId = PHONEME_ID(PH_FLEECE_BLEND) },
+        { .songId = PHONEME_ID(PH_STRUT_BLEND) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // FURY_SWIPES
+        { .songId = PHONEME_ID(PH_NURSE_BLEND) },
+        { .songId = PHONEME_ID(PH_FLEECE_BLEND) },
+        { .songId = PHONEME_ID(PH_PRICE_BLEND) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // DESTINY_BOND
+        { .songId = PHONEME_ID(PH_DRESS_BLEND) },
+        { .songId = PHONEME_ID(PH_KIT_BLEND) },
+        { .songId = PHONEME_ID(PH_FLEECE_BLEND) },
+        { .songId = PHONEME_ID(PH_THOUGHT_BLEND) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // FALSE_SWIPE
+        { .songId = PHONEME_ID(PH_THOUGHT_BLEND) },
+        { .songId = PHONEME_ID(PH_PRICE_BLEND) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // FORESIGHT
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        { .songId = PHONEME_ID(PH_PRICE_SOLO) },
+        PREV_BARD_SOUND,
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // MIRROR_COAT
+        { .songId = PHONEME_ID(PH_DRESS_BLEND) },
+        { .songId = PHONEME_ID(PH_NURSE_BLEND) },
+        { .songId = PHONEME_ID(PH_GOAT_BLEND) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // FUTURE_SIGHT
+        { .songId = PHONEME_ID(PH_GOOSE_BLEND) },
+        { .songId = PHONEME_ID(PH_NURSE_BLEND) },
+        { .songId = PHONEME_ID(PH_PRICE_BLEND) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // MILK_DRINK
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_FLEECE_SOLO) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // CALM_MIND
+        { .songId = PHONEME_ID(PH_THOUGHT_BLEND) },
+        { .songId = PHONEME_ID(PH_PRICE_BLEND) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // MEGA_DRAIN
+        { .songId = PHONEME_ID(PH_FACE_BLEND) },
+        { .songId = PHONEME_ID(PH_STRUT_SOLO) },
+        { .songId = PHONEME_ID(PH_FACE_BLEND) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // MEGA_KICK
+        { .songId = PHONEME_ID(PH_FACE_BLEND) },
+        { .songId = PHONEME_ID(PH_STRUT_BLEND) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // MEGA_PUNCH
+        { .songId = PHONEME_ID(PH_FACE_BLEND) },
+        { .songId = PHONEME_ID(PH_STRUT_BLEND) },
+        { .songId = PHONEME_ID(PH_STRUT_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // MEGAHORN
+        { .songId = PHONEME_ID(PH_FACE_BLEND) },
+        { .songId = PHONEME_ID(PH_STRUT_BLEND) },
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // HIDDEN_POWER
+        { .songId = PHONEME_ID(PH_KIT_BLEND) },
+        { .songId = PHONEME_ID(PH_DRESS_BLEND) },
+        { .songId = PHONEME_ID(PH_MOUTH_BLEND) },
+        { .songId = PHONEME_ID(PH_NURSE_BLEND) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // METAL_CLAW
+        { .songId = PHONEME_ID(PH_DRESS_BLEND) },
+        { .songId = PHONEME_ID(PH_FOOT_BLEND) },
+        { .songId = PHONEME_ID(PH_THOUGHT_BLEND) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // ATTRACT
+        { .songId = PHONEME_ID(PH_STRUT_BLEND) },
+        { .songId = PHONEME_ID(PH_TRAP_BLEND) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // MIMIC
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // FRUSTRATION
+        { .songId = PHONEME_ID(PH_STRUT_SOLO) },
+        { .songId = PHONEME_ID(PH_FACE_BLEND) },
+        { .songId = PHONEME_ID(PH_THOUGHT_BLEND) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // LEECH_SEED
+        { .songId = PHONEME_ID(PH_FLEECE_BLEND) },
+        { .songId = PHONEME_ID(PH_FLEECE_SOLO) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // METRONOME
+        { .songId = PHONEME_ID(PH_DRESS_BLEND) },
+        { .songId = PHONEME_ID(PH_GOAT_BLEND) },
+        { .songId = PHONEME_ID(PH_GOAT_BLEND) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // DREAM_EATER
+        { .songId = PHONEME_ID(PH_FLEECE_SOLO) },
+        { .songId = PHONEME_ID(PH_FLEECE_BLEND) },
+        { .songId = PHONEME_ID(PH_NURSE_BLEND) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // ACID
+        { .songId = PHONEME_ID(PH_TRAP_BLEND) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // MEDITATE
+        { .songId = PHONEME_ID(PH_DRESS_BLEND) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_FACE_BLEND) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // SNATCH
+        { .songId = PHONEME_ID(PH_TRAP_BLEND) },
+        NULL_BARD_SOUND,
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // LUSTER_PURGE
+        { .songId = PHONEME_ID(PH_STRUT_BLEND) },
+        { .songId = PHONEME_ID(PH_NURSE_BLEND) },
+        { .songId = PHONEME_ID(PH_NURSE_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // LEAF_BLADE
+        { .songId = PHONEME_ID(PH_FLEECE_BLEND) },
+        { .songId = PHONEME_ID(PH_FACE_SOLO) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // RECYCLE
+        { .songId = PHONEME_ID(PH_FLEECE_BLEND) },
+        { .songId = PHONEME_ID(PH_PRICE_BLEND) },
+        { .songId = PHONEME_ID(PH_FOOT_BLEND) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // REFLECT
+        { .songId = PHONEME_ID(PH_FLEECE_BLEND) },
+        { .songId = PHONEME_ID(PH_DRESS_BLEND) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // REFRESH
+        { .songId = PHONEME_ID(PH_FLEECE_BLEND) },
+        { .songId = PHONEME_ID(PH_DRESS_BLEND) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // REVENGE
+        { .songId = PHONEME_ID(PH_FLEECE_BLEND) },
+        { .songId = PHONEME_ID(PH_DRESS_BLEND) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // DRAGON_RAGE
+        { .songId = PHONEME_ID(PH_TRAP_BLEND) },
+        { .songId = PHONEME_ID(PH_THOUGHT_BLEND) },
+        { .songId = PHONEME_ID(PH_FACE_SOLO) },
+        PREV_BARD_SOUND,
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // DRAGON_BREATH
+        { .songId = PHONEME_ID(PH_TRAP_BLEND) },
+        { .songId = PHONEME_ID(PH_THOUGHT_BLEND) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        PREV_BARD_SOUND,
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // DRAGON_DANCE
+        { .songId = PHONEME_ID(PH_TRAP_BLEND) },
+        { .songId = PHONEME_ID(PH_THOUGHT_BLEND) },
+        { .songId = PHONEME_ID(PH_TRAP_BLEND) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // ICE_PUNCH
+        { .songId = PHONEME_ID(PH_STRUT_SOLO) },
+        { .songId = PHONEME_ID(PH_THOUGHT_SOLO) },
+        { .songId = PHONEME_ID(PH_FLEECE_SOLO) },
+        { .songId = PHONEME_ID(PH_THOUGHT_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // ICE_BEAM
+        { .songId = PHONEME_ID(PH_PRICE_BLEND) },
+        { .songId = PHONEME_ID(PH_FLEECE_BLEND) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // FURY_CUTTER
+        { .songId = PHONEME_ID(PH_NURSE_BLEND) },
+        { .songId = PHONEME_ID(PH_FLEECE_BLEND) },
+        { .songId = PHONEME_ID(PH_STRUT_BLEND) },
+        { .songId = PHONEME_ID(PH_NURSE_BLEND) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // COMET_PUNCH
+        { .songId = PHONEME_ID(PH_THOUGHT_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_STRUT_SOLO) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // SKULL_BASH
+        { .songId = PHONEME_ID(PH_STRUT_BLEND) },
+        PREV_BARD_SOUND,
+        { .songId = PHONEME_ID(PH_TRAP_BLEND) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // LOCK_ON
+        { .songId = PHONEME_ID(PH_THOUGHT_BLEND) },
+        { .songId = PHONEME_ID(PH_THOUGHT_SOLO) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // ROCK_BLAST
+        { .songId = PHONEME_ID(PH_THOUGHT_BLEND) },
+        { .songId = PHONEME_ID(PH_TRAP_BLEND) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // COTTON_SPORE
+        { .songId = PHONEME_ID(PH_THOUGHT_SOLO) },
+        { .songId = PHONEME_ID(PH_THOUGHT_SOLO) },
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // STRUGGLE
+        { .songId = PHONEME_ID(PH_STRUT_BLEND) },
+        { .songId = PHONEME_ID(PH_FOOT_BLEND) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
 };
 #elif GERMAN
-const struct BardSoundTemplate gBardSounds_Moves1[][6] = {
+const struct BardSoundTemplate gBardSounds_Moves1[][MAX_BARD_SOUNDS_PER_WORD] = {
     { // THUNDERBOLT
-        {0x1A}, {0x0B}, {0x11}, {0xFF}, {0xFF}, {0xFF}
-    }, { // IRON_TAIL
-        {0x0B}, {0x0B}, {0x0B}, {0x11}, {0xFF}, {0xFF}
-    }, { // ICE_BALL
-        {0x1A}, {0x0B}, {0x29}, {0x0B}, {0xFF}, {0xFF}
-    }, { // YAWN
-        {0x0B}, {0x0B}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // LOVELY_KISS
-        {0x1A}, {0x0B}, {0x29}, {0xFF}, {0xFF}, {0xFF}
-    }, { // NIGHTMARE
-        {0x02}, {0x02}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // MORNING_SUN
-        {0x1A}, {0x0B}, {0x02}, {0x29}, {0x0B}, {0xFF}
-    }, { // VITAL_THROW
-        {0x11}, {0x0B}, {0x29}, {0xFF}, {0xFF}, {0xFF}
-    }, { // DIG
-        {0x02}, {0x29}, {0x0B}, {0xFF}, {0xFF}, {0xFF}
-    }, { // THRASH
-        {0x29}, {0x0B}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // SWEET_SCENT
-        {0x1A}, {0x29}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // CHARM
-        {0x02}, {0x0B}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // RAIN_DANCE
-        {0x0B}, {0x0B}, {0x02}, {0xFF}, {0xFF}, {0xFF}
-    }, { // CONFUSE_RAY
-        {0x1A}, {0x29}, {0x02}, {0xFF}, {0xFF}, {0xFF}
-    }, { // HAIL
-        {0x02}, {0x0B}, {0x29}, {0xFF}, {0xFF}, {0xFF}
-    }, { // AROMATHERAPY
-        {0x02}, {0x1A}, {0x02}, {0x29}, {0xFF}, {0xFF}
-    }, { // BUBBLE
-        {0x29}, {0x0B}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // ENCORE
-        {0x29}, {0x02}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // CUT
-        {0x0B}, {0x0B}, {0x11}, {0x0B}, {0xFF}, {0xFF}
-    }, { // RAGE
-        {0x02}, {0x0B}, {0x0B}, {0x11}, {0xFF}, {0xFF}
-    }, { // SUPER_FANG
-        {0x29}, {0x0B}, {0x02}, {0x02}, {0xFF}, {0xFF}
-    }, { // PAIN_SPLIT
-        {0x0B}, {0x11}, {0x0B}, {0x11}, {0x0B}, {0xFF}
-    }, { // TORMENT
-        {0x1A}, {0x0B}, {0x0B}, {0xFF}, {0xFF}, {0xFF}
-    }, { // STRING_SHOT
-        {0x02}, {0x0B}, {0x29}, {0xFF}, {0xFF}, {0xFF}
-    }, { // SWAGGER
-        {0x02}, {0x0B}, {0x0B}, {0x0B}, {0x11}, {0xFF}
-    }, { // SNORE
-        {0x02}, {0x0B}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // HEAL_BELL
-        {0x11}, {0x02}, {0x1A}, {0x0B}, {0xFF}, {0xFF}
-    }, { // SCREECH
-        {0x0B}, {0x11}, {0x0B}, {0x0B}, {0x11}, {0xFF}
-    }, { // ROCK_THROW
-        {0x0B}, {0x11}, {0x29}, {0xFF}, {0xFF}, {0xFF}
-    }, { // ROCK_SMASH
-        {0x0B}, {0x11}, {0x0B}, {0x0B}, {0xFF}, {0xFF}
-    }, { // ROCK_SLIDE
-        {0x0B}, {0x11}, {0x02}, {0x0B}, {0xFF}, {0xFF}
-    }, { // WEATHER_BALL
-        {0x0B}, {0x0B}, {0x1A}, {0x1A}, {0x1A}, {0x0B}
-    }, { // WHIRLPOOL
-        {0x11}, {0x29}, {0x29}, {0xFF}, {0xFF}, {0xFF}
-    }, { // FAKE_TEARS
-        {0x29}, {0x0B}, {0x0B}, {0xFF}, {0xFF}, {0xFF}
-    }, { // SING
-        {0x0B}, {0x02}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // SPITE
-        {0x1A}, {0xFF}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // AIR_CUTTER
-        {0x11}, {0x11}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // AEROBLAST
-        {0x29}, {0x1A}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // SMOKESCREEN
-        {0x02}, {0x29}, {0x1A}, {0x0B}, {0xFF}, {0xFF}
-    }, { // PURSUIT
-        {0x0B}, {0x1A}, {0x29}, {0xFF}, {0xFF}, {0xFF}
-    }, { // DOUBLE_SLAP
-        {0x29}, {0x0B}, {0x11}, {0xFF}, {0xFF}, {0xFF}
-    }, { // MIRROR_MOVE
-        {0x11}, {0x0B}, {0x11}, {0xFF}, {0xFF}, {0xFF}
-    }, { // OVERHEAT
-        {0x11}, {0x0B}, {0x1A}, {0x0B}, {0xFF}, {0xFF}
-    }, { // AURORA_BEAM
-        {0x02}, {0x29}, {0x1A}, {0x02}, {0x02}, {0xFF}
-    }, { // MEMENTO
-        {0x0B}, {0x0B}, {0x1A}, {0x1A}, {0x11}, {0xFF}
-    }, { // OCTAZOOKA
-        {0x1A}, {0x02}, {0x29}, {0x29}, {0x02}, {0xFF}
-    }, { // FLATTER
-        {0x0B}, {0x11}, {0x0B}, {0xFF}, {0xFF}, {0xFF}
-    }, { // ASTONISH
-        {0x0B}, {0x02}, {0x29}, {0xFF}, {0xFF}, {0xFF}
-    }, { // WILL_O_WISP
-        {0x11}, {0x11}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // RETURN
-        {0x11}, {0x0B}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // GRUDGE
-        {0x02}, {0x11}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // STRENGTH
-        {0x0B}, {0x0B}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // COUNTER
-        {0x1A}, {0x0B}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // FLAME_WHEEL
-        {0x02}, {0x0B}, {0x02}, {0xFF}, {0xFF}, {0xFF}
-    }, { // FLAMETHROWER
-        {0x02}, {0x0B}, {0x29}, {0xFF}, {0xFF}, {0xFF}
-    }, { // ODOR_SLEUTH
-        {0x11}, {0x0B}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // SHARPEN
-        {0x0B}, {0x0B}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // DOUBLE_TEAM
-        {0x1A}, {0x0B}, {0x11}, {0xFF}, {0xFF}, {0xFF}
-    }, { // GUST
-        {0x11}, {0x1A}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // HARDEN
-        {0x0B}, {0x0B}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // DISABLE
-        {0x02}, {0x29}, {0x0B}, {0x0B}, {0xFF}, {0xFF}
-    }, { // RAZOR_WIND
-        {0x11}, {0x0B}, {0x29}, {0xFF}, {0xFF}, {0xFF}
-    }, { // BIDE
-        {0x0B}, {0x02}, {0x29}, {0x0B}, {0xFF}, {0xFF}
-    }, { // CRUNCH
-        {0x11}, {0x0B}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // BITE
-        {0x11}, {0xFF}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // THUNDER
-        {0x1A}, {0x0B}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // THUNDER_PUNCH
-        {0x1A}, {0x0B}, {0x02}, {0xFF}, {0xFF}, {0xFF}
-    }, { // ENDEAVOR
-        {0x1A}, {0x11}, {0x29}, {0x02}, {0x11}, {0x1A}
-    }, { // FACADE
-        {0x02}, {0x02}, {0x0B}, {0xFF}, {0xFF}, {0xFF}
-    }, { // KARATE_CHOP
-        {0x02}, {0x02}, {0x0B}, {0x02}, {0xFF}, {0xFF}
-    }, { // CLAMP
-        {0x02}, {0x0B}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // WITHDRAW
-        {0x02}, {0x0B}, {0x29}, {0xFF}, {0xFF}, {0xFF}
-    }, { // CONSTRICT
-        {0x29}, {0x02}, {0x0B}, {0x29}, {0xFF}, {0xFF}
-    }, { // BRICK_BREAK
-        {0x29}, {0x29}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // ROCK_TOMB
-        {0x0B}, {0x02}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // FOCUS_ENERGY
-        {0x0B}, {0x0B}, {0x11}, {0x1A}, {0x29}, {0xFF}
-    }, { // FOCUS_PUNCH
-        {0x02}, {0x29}, {0x0B}, {0x02}, {0xFF}, {0xFF}
-    }, { // GIGA_DRAIN
-        {0x11}, {0x02}, {0x02}, {0x29}, {0x0B}, {0xFF}
-    }, { // REVERSAL
-        {0x0B}, {0x0B}, {0x02}, {0xFF}, {0xFF}, {0xFF}
-    }, { // SMELLING_SALT
-        {0x11}, {0x02}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // SPORE
-        {0x11}, {0x1A}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // LEECH_LIFE
-        {0x29}, {0x02}, {0x29}, {0x0B}, {0xFF}, {0xFF}
-    }, { // SLASH
-        {0x11}, {0x0B}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // SILVER_WIND
-        {0x11}, {0x0B}, {0x02}, {0x29}, {0xFF}, {0xFF}
-    }, { // METAL_SOUND
-        {0x0B}, {0x02}, {0x02}, {0x29}, {0xFF}, {0xFF}
-    }, { // GRASS_WHISTLE
-        {0x02}, {0x0B}, {0x0B}, {0xFF}, {0xFF}, {0xFF}
-    }, { // TICKLE
-        {0x02}, {0x02}, {0x1A}, {0x0B}, {0xFF}, {0xFF}
-    }, { // SPIDER_WEB
-        {0x11}, {0x0B}, {0x0B}, {0xFF}, {0xFF}, {0xFF}
-    }, { // CRABHAMMER
-        {0x02}, {0x02}, {0x0B}, {0xFF}, {0xFF}, {0xFF}
-    }, { // HAZE
-        {0x29}, {0x0B}, {0x0B}, {0x0B}, {0xFF}, {0xFF}
-    }, { // MEAN_LOOK
-        {0x1A}, {0x1A}, {0x11}, {0xFF}, {0xFF}, {0xFF}
-    }, { // CROSS_CHOP
-        {0x0B}, {0x29}, {0x11}, {0xFF}, {0xFF}, {0xFF}
-    }, { // OUTRAGE
-        {0x29}, {0x02}, {0x02}, {0xFF}, {0xFF}, {0xFF}
-    }, { // LOW_KICK
-        {0x29}, {0x11}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // ANCIENT_POWER
-        {0x02}, {0x11}, {0x02}, {0xFF}, {0xFF}, {0xFF}
-    }, { // SYNTHESIS
-        {0x11}, {0x0B}, {0x0B}, {0xFF}, {0xFF}, {0xFF}
-    }, { // AGILITY
-        {0x02}, {0x11}, {0x11}, {0x0B}, {0xFF}, {0xFF}
-    }, { // RAPID_SPIN
-        {0x29}, {0x1A}, {0x0B}, {0x0B}, {0xFF}, {0xFF}
-    }, { // ICY_WIND
-        {0x0B}, {0x11}, {0x29}, {0xFF}, {0xFF}, {0xFF}
-    }, { // MIND_READER
-        {0x11}, {0x0B}, {0x0B}, {0x0B}, {0xFF}, {0xFF}
-    }, { // COSMIC_POWER
-        {0x1A}, {0x11}, {0x02}, {0xFF}, {0xFF}, {0xFF}
-    }, { // SKY_ATTACK
-        {0x11}, {0x0B}, {0x0B}, {0x0B}, {0xFF}, {0xFF}
-    }, { // POWDER_SNOW
-        {0x29}, {0x0B}, {0x0B}, {0x0B}, {0xFF}, {0xFF}
-    }, { // FOLLOW_ME
-        {0x1A}, {0x0B}, {0x11}, {0xFF}, {0xFF}, {0xFF}
-    }, { // METEOR_MASH
-        {0x0B}, {0x0B}, {0x11}, {0xFF}, {0xFF}, {0xFF}
-    }, { // ENDURE
-        {0x02}, {0x29}, {0x02}, {0x29}, {0xFF}, {0xFF}
-    }, { // ROLLOUT
-        {0x02}, {0x0B}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // SCARY_FACE
-        {0x11}, {0x02}, {0x0B}, {0xFF}, {0xFF}, {0xFF}
-    }, { // PSYBEAM
-        {0x11}, {0x02}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // PSYWAVE
-        {0x11}, {0x0B}, {0x0B}, {0xFF}, {0xFF}, {0xFF}
-    }, { // PSYCHIC
-        {0x11}, {0x1A}, {0x11}, {0x0B}, {0x0B}, {0xFF}
-    }, { // HYPNOSIS
-        {0x11}, {0x1A}, {0x0B}, {0xFF}, {0xFF}, {0xFF}
-    }, { // UPROAR
-        {0x02}, {0x29}, {0x29}, {0xFF}, {0xFF}, {0xFF}
-    }, { // WATER_SPOUT
-        {0x1A}, {0x0B}, {0x0B}, {0xFF}, {0xFF}, {0xFF}
-    }, { // SIGNAL_BEAM
-        {0x02}, {0x0B}, {0x0B}, {0x29}, {0x0B}, {0xFF}
-    }, { // PSYCH_UP
-        {0x11}, {0x1A}, {0x29}, {0xFF}, {0xFF}, {0xFF}
-    }, { // SUBMISSION
-        {0x11}, {0x0B}, {0x1A}, {0x0B}, {0xFF}, {0xFF}
-    }, { // RECOVER
-        {0x0B}, {0x0B}, {0x29}, {0xFF}, {0xFF}, {0xFF}
-    }, { // EARTHQUAKE
-        {0x0B}, {0x0B}, {0x0B}, {0xFF}, {0xFF}, {0xFF}
-    }, { // NATURE_POWER
-        {0x02}, {0x29}, {0x02}, {0xFF}, {0xFF}, {0xFF}
-    }, { // LICK
-        {0x0B}, {0x0B}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // FLAIL
-        {0x0B}, {0x0B}, {0x0B}, {0xFF}, {0xFF}, {0xFF}
-    }, { // TAIL_WHIP
-        {0x29}, {0x0B}, {0x02}, {0xFF}, {0xFF}, {0xFF}
-    }, { // SELF_DESTRUCT
-        {0x11}, {0x02}, {0x0B}, {0xFF}, {0xFF}, {0xFF}
-    }, { // STUN_SPORE
-        {0x02}, {0x0B}, {0x1A}, {0x0B}, {0xFF}, {0xFF}
-    }, { // BIND
-        {0x02}, {0x0B}, {0x11}, {0xFF}, {0xFF}, {0xFF}
-    }, { // SHADOW_PUNCH
-        {0x11}, {0x0B}, {0x02}, {0x29}, {0xFF}, {0xFF}
-    }, { // SHADOW_BALL
-        {0x29}, {0x02}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // CHARGE
-        {0x02}, {0x0B}, {0x1A}, {0x02}, {0xFF}, {0xFF}
-    }, { // MIST
-        {0x0B}, {0x11}, {0x0B}, {0x0B}, {0xFF}, {0xFF}
-    }, { // FISSURE
-        {0x0B}, {0x1A}, {0x11}, {0x29}, {0xFF}, {0xFF}
-    }, { // EXTREME_SPEED
-        {0x29}, {0x1A}, {0x0B}, {0x1A}, {0xFF}, {0xFF}
-    }, { // EXTRASENSORY
-        {0x1A}, {0x0B}, {0x0B}, {0x1A}, {0xFF}, {0xFF}
-    }, { // SAFEGUARD
-        {0x1A}, {0x11}, {0x02}, {0xFF}, {0xFF}, {0xFF}
-    }, { // ABSORB
-        {0x02}, {0x1A}, {0x0B}, {0xFF}, {0xFF}, {0xFF}
-    }, { // SKY_UPPERCUT
-        {0x11}, {0x0B}, {0x11}, {0xFF}, {0xFF}, {0xFF}
-    }, { // SKILL_SWAP
-        {0x0B}, {0x0B}, {0x0B}, {0x0B}, {0xFF}, {0xFF}
-    }, { // SKETCH
-        {0x02}, {0x02}, {0x0B}, {0xFF}, {0xFF}, {0xFF}
-    }, { // HEADBUTT
-        {0x1A}, {0x29}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // DOUBLE_EDGE
-        {0x11}, {0x11}, {0x1A}, {0x02}, {0x0B}, {0xFF}
-    }, { // SANDSTORM
-        {0x02}, {0x29}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // SAND_ATTACK
-        {0x02}, {0x11}, {0x0B}, {0xFF}, {0xFF}, {0xFF}
-    }, { // SAND_TOMB
-        {0x02}, {0x02}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // SPARK
-        {0x29}, {0x0B}, {0x29}, {0xFF}, {0xFF}, {0xFF}
-    }, { // SWIFT
-        {0x0B}, {0x02}, {0x29}, {0x0B}, {0xFF}, {0xFF}
-    }, { // KINESIS
-        {0x11}, {0x02}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // SMOG
-        {0x1A}, {0xFF}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // GROWTH
-        {0x02}, {0x29}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // SACRED_FIRE
-        {0x0B}, {0x29}, {0x0B}, {0x0B}, {0x29}, {0x0B}
-    }, { // SHEER_COLD
-        {0x0B}, {0x11}, {0x0B}, {0x0B}, {0x0B}, {0xFF}
-    }, { // SOLAR_BEAM
-        {0x1A}, {0x02}, {0x02}, {0xFF}, {0xFF}, {0xFF}
-    }, { // SONIC_BOOM
-        {0x29}, {0x02}, {0x02}, {0xFF}, {0xFF}, {0xFF}
-    }, { // FLY
-        {0x11}, {0x0B}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // IRON_TAIL
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // ICE_BALL
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // YAWN
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // LOVELY_KISS
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // NIGHTMARE
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // MORNING_SUN
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+    },
+    { // VITAL_THROW
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // DIG
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // THRASH
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // SWEET_SCENT
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // CHARM
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // RAIN_DANCE
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // CONFUSE_RAY
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // HAIL
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // AROMATHERAPY
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // BUBBLE
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // ENCORE
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // CUT
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // RAGE
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // SUPER_FANG
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // PAIN_SPLIT
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+    },
+    { // TORMENT
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // STRING_SHOT
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // SWAGGER
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        NULL_BARD_SOUND,
+    },
+    { // SNORE
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // HEAL_BELL
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // SCREECH
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        NULL_BARD_SOUND,
+    },
+    { // ROCK_THROW
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // ROCK_SMASH
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // ROCK_SLIDE
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // WEATHER_BALL
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+    },
+    { // WHIRLPOOL
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // FAKE_TEARS
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // SING
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // SPITE
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // AIR_CUTTER
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // AEROBLAST
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // SMOKESCREEN
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // PURSUIT
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // DOUBLE_SLAP
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // MIRROR_MOVE
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // OVERHEAT
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // AURORA_BEAM
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        NULL_BARD_SOUND,
+    },
+    { // MEMENTO
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        NULL_BARD_SOUND,
+    },
+    { // OCTAZOOKA
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        NULL_BARD_SOUND,
+    },
+    { // FLATTER
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // ASTONISH
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // WILL_O_WISP
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // RETURN
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // GRUDGE
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // STRENGTH
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // COUNTER
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // FLAME_WHEEL
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // FLAMETHROWER
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // ODOR_SLEUTH
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // SHARPEN
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // DOUBLE_TEAM
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // GUST
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // HARDEN
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // DISABLE
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // RAZOR_WIND
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // BIDE
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // CRUNCH
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // BITE
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // THUNDER
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // THUNDER_PUNCH
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // ENDEAVOR
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+    },
+    { // FACADE
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // KARATE_CHOP
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // CLAMP
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // WITHDRAW
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // CONSTRICT
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // BRICK_BREAK
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // ROCK_TOMB
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // FOCUS_ENERGY
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        NULL_BARD_SOUND,
+    },
+    { // FOCUS_PUNCH
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // GIGA_DRAIN
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+    },
+    { // REVERSAL
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // SMELLING_SALT
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // SPORE
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // LEECH_LIFE
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // SLASH
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // SILVER_WIND
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // METAL_SOUND
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // GRASS_WHISTLE
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // TICKLE
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // SPIDER_WEB
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // CRABHAMMER
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // HAZE
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // MEAN_LOOK
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // CROSS_CHOP
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // OUTRAGE
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // LOW_KICK
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // ANCIENT_POWER
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // SYNTHESIS
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // AGILITY
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // RAPID_SPIN
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // ICY_WIND
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // MIND_READER
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // COSMIC_POWER
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // SKY_ATTACK
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // POWDER_SNOW
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // FOLLOW_ME
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // METEOR_MASH
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // ENDURE
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // ROLLOUT
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // SCARY_FACE
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // PSYBEAM
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // PSYWAVE
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // PSYCHIC
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+    },
+    { // HYPNOSIS
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // UPROAR
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // WATER_SPOUT
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // SIGNAL_BEAM
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+    },
+    { // PSYCH_UP
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // SUBMISSION
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // RECOVER
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // EARTHQUAKE
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // NATURE_POWER
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // LICK
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // FLAIL
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // TAIL_WHIP
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // SELF_DESTRUCT
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // STUN_SPORE
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // BIND
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // SHADOW_PUNCH
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // SHADOW_BALL
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // CHARGE
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // MIST
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // FISSURE
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // EXTREME_SPEED
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // EXTRASENSORY
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // SAFEGUARD
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // ABSORB
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // SKY_UPPERCUT
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // SKILL_SWAP
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // SKETCH
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // HEADBUTT
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // DOUBLE_EDGE
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+    },
+    { // SANDSTORM
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // SAND_ATTACK
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // SAND_TOMB
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // SPARK
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // SWIFT
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // KINESIS
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // SMOG
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // GROWTH
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // SACRED_FIRE
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+    },
+    { // SHEER_COLD
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+    },
+    { // SOLAR_BEAM
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // SONIC_BOOM
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // FLY
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
 };
 
-const struct BardSoundTemplate gBardSounds_Moves2[][6] = {
+const struct BardSoundTemplate gBardSounds_Moves2[][MAX_BARD_SOUNDS_PER_WORD] = {
     { // TACKLE
-        {0x02}, {0x0B}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // EXPLOSION
-        {0x0B}, {0x1A}, {0x11}, {0x1A}, {0xFF}, {0xFF}
-    }, { // DIVE
-        {0x02}, {0x29}, {0x0B}, {0xFF}, {0xFF}, {0xFF}
-    }, { // FIRE_BLAST
-        {0x0B}, {0x29}, {0x0B}, {0x29}, {0xFF}, {0xFF}
-    }, { // WATERFALL
-        {0x02}, {0x02}, {0x0B}, {0xFF}, {0xFF}, {0xFF}
-    }, { // MUDDY_WATER
-        {0x0B}, {0x11}, {0x0B}, {0xFF}, {0xFF}, {0xFF}
-    }, { // STOCKPILE
-        {0x1A}, {0x0B}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // SLAM
-        {0x02}, {0xFF}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // TWISTER
-        {0x11}, {0x1A}, {0x0B}, {0xFF}, {0xFF}, {0xFF}
-    }, { // BULLET_SEED
-        {0x29}, {0x0B}, {0x02}, {0x02}, {0xFF}, {0xFF}
-    }, { // TWINEEDLE
-        {0x29}, {0x1A}, {0x02}, {0x0B}, {0xFF}, {0xFF}
-    }, { // SOFT_BOILED
-        {0x0B}, {0x11}, {0x0B}, {0x11}, {0xFF}, {0xFF}
-    }, { // EGG_BOMB
-        {0x0B}, {0x11}, {0x0B}, {0x1A}, {0x0B}, {0xFF}
-    }, { // FAINT_ATTACK
-        {0x11}, {0x0B}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // BARRAGE
-        {0x02}, {0x02}, {0x1A}, {0xFF}, {0xFF}, {0xFF}
-    }, { // MINIMIZE
-        {0x1A}, {0x11}, {0x02}, {0x1A}, {0xFF}, {0xFF}
-    }, { // SEISMIC_TOSS
-        {0x0B}, {0x1A}, {0x29}, {0xFF}, {0xFF}, {0xFF}
-    }, { // SUPERSONIC
-        {0x29}, {0x0B}, {0x02}, {0xFF}, {0xFF}, {0xFF}
-    }, { // TAUNT
-        {0x0B}, {0x0B}, {0x0B}, {0xFF}, {0xFF}, {0xFF}
-    }, { // MOONLIGHT
-        {0x1A}, {0x0B}, {0x11}, {0xFF}, {0xFF}, {0xFF}
-    }, { // PECK
-        {0x02}, {0x0B}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // ARM_THRUST
-        {0x02}, {0x1A}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // HORN_ATTACK
-        {0x1A}, {0x02}, {0x02}, {0x0B}, {0xFF}, {0xFF}
-    }, { // HORN_DRILL
-        {0x1A}, {0x1A}, {0x0B}, {0xFF}, {0xFF}, {0xFF}
-    }, { // WING_ATTACK
-        {0x11}, {0x0B}, {0x02}, {0xFF}, {0xFF}, {0xFF}
-    }, { // AERIAL_ACE
-        {0x02}, {0x0B}, {0x1A}, {0x02}, {0xFF}, {0xFF}
-    }, { // SWORDS_DANCE
-        {0x0B}, {0x02}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // VINE_WHIP
-        {0x02}, {0x0B}, {0x11}, {0xFF}, {0xFF}, {0xFF}
-    }, { // CONVERSION
-        {0x29}, {0x02}, {0x29}, {0xFF}, {0xFF}, {0xFF}
-    }, { // CONVERSION_2
-        {0x29}, {0x02}, {0x29}, {0x0B}, {0x11}, {0xFF}
-    }, { // HELPING_HAND
-        {0x0B}, {0x0B}, {0x02}, {0xFF}, {0xFF}, {0xFF}
-    }, { // IRON_DEFENSE
-        {0x0B}, {0x11}, {0x0B}, {0x02}, {0x0B}, {0xFF}
-    }, { // TELEPORT
-        {0x0B}, {0x0B}, {0x1A}, {0xFF}, {0xFF}, {0xFF}
-    }, { // THUNDER_SHOCK
-        {0x1A}, {0x0B}, {0x1A}, {0xFF}, {0xFF}, {0xFF}
-    }, { // SHOCK_WAVE
-        {0x1A}, {0x0B}, {0x0B}, {0xFF}, {0xFF}, {0xFF}
-    }, { // QUICK_ATTACK
-        {0x29}, {0x29}, {0x11}, {0xFF}, {0xFF}, {0xFF}
-    }, { // SWEET_KISS
-        {0x11}, {0x0B}, {0x29}, {0xFF}, {0xFF}, {0xFF}
-    }, { // THUNDER_WAVE
-        {0x1A}, {0x0B}, {0x0B}, {0x0B}, {0xFF}, {0xFF}
-    }, { // ZAP_CANNON
-        {0x11}, {0x02}, {0x1A}, {0x0B}, {0xFF}, {0xFF}
-    }, { // BLOCK
-        {0x11}, {0x0B}, {0x29}, {0xFF}, {0xFF}, {0xFF}
-    }, { // HOWL
-        {0x02}, {0x29}, {0x0B}, {0xFF}, {0xFF}, {0xFF}
-    }, { // POISON_GAS
-        {0x11}, {0x1A}, {0x0B}, {0xFF}, {0xFF}, {0xFF}
-    }, { // TOXIC
-        {0x1A}, {0x11}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // POISON_FANG
-        {0x11}, {0x02}, {0x02}, {0xFF}, {0xFF}, {0xFF}
-    }, { // POISON_POWDER
-        {0x11}, {0x29}, {0x0B}, {0xFF}, {0xFF}, {0xFF}
-    }, { // POISON_STING
-        {0x11}, {0x02}, {0x0B}, {0xFF}, {0xFF}, {0xFF}
-    }, { // SPIKE_CANNON
-        {0x1A}, {0x02}, {0x1A}, {0x0B}, {0xFF}, {0xFF}
-    }, { // ACID_ARMOR
-        {0x0B}, {0x29}, {0x0B}, {0x02}, {0x0B}, {0xFF}
-    }, { // TAKE_DOWN
-        {0x1A}, {0x11}, {0x0B}, {0xFF}, {0xFF}, {0xFF}
-    }, { // JUMP_KICK
-        {0x29}, {0x11}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // BOUNCE
-        {0x29}, {0x0B}, {0x0B}, {0xFF}, {0xFF}, {0xFF}
-    }, { // HI_JUMP_KICK
-        {0x29}, {0x11}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // TRI_ATTACK
-        {0x11}, {0x0B}, {0x0B}, {0xFF}, {0xFF}, {0xFF}
-    }, { // DRAGON_CLAW
-        {0x02}, {0x0B}, {0x02}, {0x29}, {0x0B}, {0xFF}
-    }, { // TRICK
-        {0x11}, {0x0B}, {0x29}, {0xFF}, {0xFF}, {0xFF}
-    }, { // TRIPLE_KICK
-        {0x0B}, {0x11}, {0x02}, {0x11}, {0xFF}, {0xFF}
-    }, { // DRILL_PECK
-        {0x1A}, {0x02}, {0x0B}, {0xFF}, {0xFF}, {0xFF}
-    }, { // MUD_SPORT
-        {0x0B}, {0x29}, {0x0B}, {0xFF}, {0xFF}, {0xFF}
-    }, { // MUD_SLAP
-        {0x0B}, {0x0B}, {0x0B}, {0xFF}, {0xFF}, {0xFF}
-    }, { // THIEF
-        {0x02}, {0x29}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // AMNESIA
-        {0x02}, {0x0B}, {0x11}, {0xFF}, {0xFF}, {0xFF}
-    }, { // NIGHT_SHADE
-        {0x02}, {0x0B}, {0x0B}, {0xFF}, {0xFF}, {0xFF}
-    }, { // GROWL
-        {0x0B}, {0x29}, {0x0B}, {0xFF}, {0xFF}, {0xFF}
-    }, { // SLACK_OFF
-        {0x02}, {0x0B}, {0x11}, {0xFF}, {0xFF}, {0xFF}
-    }, { // SURF
-        {0x0B}, {0x0B}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // ROLE_PLAY
-        {0x1A}, {0x0B}, {0x02}, {0x29}, {0xFF}, {0xFF}
-    }, { // NEEDLE_ARM
-        {0x11}, {0x0B}, {0x02}, {0x0B}, {0xFF}, {0xFF}
-    }, { // DOUBLE_KICK
-        {0x1A}, {0x0B}, {0x11}, {0xFF}, {0xFF}, {0xFF}
-    }, { // SUNNY_DAY
-        {0x1A}, {0x0B}, {0x02}, {0xFF}, {0xFF}, {0xFF}
-    }, { // LEER
-        {0x11}, {0x0B}, {0x11}, {0xFF}, {0xFF}, {0xFF}
-    }, { // WISH
-        {0x29}, {0x02}, {0x29}, {0xFF}, {0xFF}, {0xFF}
-    }, { // FAKE_OUT
-        {0x1A}, {0x0B}, {0x11}, {0xFF}, {0xFF}, {0xFF}
-    }, { // SLEEP_TALK
-        {0x02}, {0x0B}, {0x0B}, {0xFF}, {0xFF}, {0xFF}
-    }, { // PAY_DAY
-        {0x02}, {0x02}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // ASSIST
-        {0x29}, {0x29}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // HEAT_WAVE
-        {0x11}, {0x0B}, {0x0B}, {0x0B}, {0xFF}, {0xFF}
-    }, { // SLEEP_POWDER
-        {0x02}, {0x29}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // REST
-        {0x0B}, {0x1A}, {0x29}, {0xFF}, {0xFF}, {0xFF}
-    }, { // INGRAIN
-        {0x0B}, {0x29}, {0x0B}, {0xFF}, {0xFF}, {0xFF}
-    }, { // CONFUSION
-        {0x1A}, {0x29}, {0x11}, {0x1A}, {0xFF}, {0xFF}
-    }, { // BODY_SLAM
-        {0x1A}, {0x11}, {0x02}, {0xFF}, {0xFF}, {0xFF}
-    }, { // SWALLOW
-        {0x0B}, {0x0B}, {0x0B}, {0xFF}, {0xFF}, {0xFF}
-    }, { // CURSE
-        {0x29}, {0xFF}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // HYDRO_PUMP
-        {0x11}, {0x1A}, {0x29}, {0x0B}, {0xFF}, {0xFF}
-    }, { // HYPER_VOICE
-        {0x02}, {0x0B}, {0x0B}, {0xFF}, {0xFF}, {0xFF}
-    }, { // HYPER_BEAM
-        {0x11}, {0x0B}, {0x02}, {0xFF}, {0xFF}, {0xFF}
-    }, { // SUPERPOWER
-        {0x02}, {0x1A}, {0x1A}, {0xFF}, {0xFF}, {0xFF}
-    }, { // STEEL_WING
-        {0x02}, {0x11}, {0x0B}, {0xFF}, {0xFF}, {0xFF}
-    }, { // SPIT_UP
-        {0x0B}, {0x0B}, {0x0B}, {0xFF}, {0xFF}, {0xFF}
-    }, { // DYNAMIC_PUNCH
-        {0x29}, {0x02}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // GUILLOTINE
-        {0x11}, {0x1A}, {0x11}, {0x0B}, {0xFF}, {0xFF}
-    }, { // VICE_GRIP
-        {0x02}, {0x0B}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // KNOCK_OFF
-        {0x02}, {0x02}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // POUND
-        {0x29}, {0xFF}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // RAZOR_LEAF
-        {0x02}, {0x11}, {0x02}, {0xFF}, {0xFF}, {0xFF}
-    }, { // BATON_PASS
-        {0x02}, {0x0B}, {0x0B}, {0xFF}, {0xFF}, {0xFF}
-    }, { // PETAL_DANCE
-        {0x0B}, {0x0B}, {0x02}, {0xFF}, {0xFF}, {0xFF}
-    }, { // SPLASH
-        {0x02}, {0x0B}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // BUBBLE_BEAM
-        {0x29}, {0x02}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // BELLY_DRUM
-        {0x02}, {0x29}, {0x1A}, {0x0B}, {0xFF}, {0xFF}
-    }, { // BARRIER
-        {0x02}, {0x11}, {0x0B}, {0x0B}, {0xFF}, {0xFF}
-    }, { // LIGHT_SCREEN
-        {0x11}, {0x11}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // SCRATCH
-        {0x02}, {0x0B}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // HYPER_FANG
-        {0x11}, {0x0B}, {0x02}, {0x02}, {0xFF}, {0xFF}
-    }, { // EMBER
-        {0x29}, {0xFF}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // SECRET_POWER
-        {0x0B}, {0x0B}, {0x11}, {0x02}, {0x29}, {0x0B}
-    }, { // DIZZY_PUNCH
-        {0x11}, {0x02}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // BULK_UP
-        {0x1A}, {0x0B}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // IMPRISON
-        {0x0B}, {0x0B}, {0x0B}, {0xFF}, {0xFF}, {0xFF}
-    }, { // FEATHER_DANCE
-        {0x02}, {0x29}, {0x0B}, {0x0B}, {0x11}, {0x0B}
-    }, { // WHIRLWIND
-        {0x11}, {0x0B}, {0x11}, {0xFF}, {0xFF}, {0xFF}
-    }, { // BEAT_UP
-        {0x11}, {0x0B}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // BLIZZARD
-        {0x11}, {0x02}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // STOMP
-        {0x02}, {0x0B}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // FLASH
-        {0x11}, {0xFF}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // TEETER_DANCE
-        {0x02}, {0x29}, {0x0B}, {0x02}, {0xFF}, {0xFF}
-    }, { // CRUSH_CLAW
-        {0x0B}, {0x02}, {0x02}, {0x29}, {0x0B}, {0xFF}
-    }, { // BLAZE_KICK
-        {0x0B}, {0x29}, {0x0B}, {0x0B}, {0x0B}, {0xFF}
-    }, { // PRESENT
-        {0x0B}, {0x0B}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // ERUPTION
-        {0x0B}, {0x29}, {0x11}, {0x1A}, {0xFF}, {0xFF}
-    }, { // SLUDGE
-        {0x02}, {0x02}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // SLUDGE_BOMB
-        {0x02}, {0x1A}, {0x0B}, {0xFF}, {0xFF}, {0xFF}
-    }, { // GLARE
-        {0x11}, {0x11}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // TRANSFORM
-        {0x02}, {0x0B}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // POISON_TAIL
-        {0x11}, {0x0B}, {0x11}, {0xFF}, {0xFF}, {0xFF}
-    }, { // ROAR
-        {0x11}, {0x0B}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // BONE_RUSH
-        {0x1A}, {0x0B}, {0x02}, {0xFF}, {0xFF}, {0xFF}
-    }, { // CAMOUFLAGE
-        {0x02}, {0x29}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // COVET
-        {0x0B}, {0x11}, {0x0B}, {0xFF}, {0xFF}, {0xFF}
-    }, { // TAIL_GLOW
-        {0x0B}, {0x11}, {0x02}, {0xFF}, {0xFF}, {0xFF}
-    }, { // BONE_CLUB
-        {0x1A}, {0x0B}, {0x0B}, {0x29}, {0x0B}, {0xFF}
-    }, { // BONEMERANG
-        {0x1A}, {0x0B}, {0x02}, {0xFF}, {0xFF}, {0xFF}
-    }, { // FIRE_SPIN
-        {0x0B}, {0x29}, {0x0B}, {0x11}, {0x0B}, {0xFF}
-    }, { // FIRE_PUNCH
-        {0x0B}, {0x29}, {0x0B}, {0x02}, {0xFF}, {0xFF}
-    }, { // PERISH_SONG
-        {0x02}, {0x0B}, {0x02}, {0xFF}, {0xFF}, {0xFF}
-    }, { // WRAP
-        {0x11}, {0x0B}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // SPIKES
-        {0x02}, {0x0B}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // MAGNITUDE
-        {0x11}, {0x0B}, {0x11}, {0x0B}, {0xFF}, {0xFF}
-    }, { // MAGICAL_LEAF
-        {0x02}, {0x29}, {0x0B}, {0x02}, {0xFF}, {0xFF}
-    }, { // MAGIC_COAT
-        {0x02}, {0x11}, {0x02}, {0x0B}, {0xFF}, {0xFF}
-    }, { // MUD_SHOT
-        {0x0B}, {0x29}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // MACH_PUNCH
-        {0x0B}, {0x1A}, {0x11}, {0xFF}, {0xFF}, {0xFF}
-    }, { // PROTECT
-        {0x29}, {0x11}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // DEFENSE_CURL
-        {0x0B}, {0x11}, {0x11}, {0x0B}, {0xFF}, {0xFF}
-    }, { // ROLLING_KICK
-        {0x0B}, {0x0B}, {0x11}, {0xFF}, {0xFF}, {0xFF}
-    }, { // SUBSTITUTE
-        {0x0B}, {0x0B}, {0x02}, {0x1A}, {0xFF}, {0xFF}
-    }, { // DETECT
-        {0x0B}, {0x0B}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // PIN_MISSILE
-        {0x02}, {0x0B}, {0x02}, {0x0B}, {0x0B}, {0xFF}
-    }, { // WATER_SPORT
-        {0x02}, {0x02}, {0x0B}, {0xFF}, {0xFF}, {0xFF}
-    }, { // WATER_GUN
-        {0x02}, {0x02}, {0x02}, {0x0B}, {0xFF}, {0xFF}
-    }, { // MIST_BALL
-        {0x0B}, {0x0B}, {0x02}, {0xFF}, {0xFF}, {0xFF}
-    }, { // WATER_PULSE
-        {0x02}, {0x02}, {0x0B}, {0x0B}, {0xFF}, {0xFF}
-    }, { // FURY_ATTACK
-        {0x29}, {0x11}, {0x0B}, {0x02}, {0xFF}, {0xFF}
-    }, { // FURY_SWIPES
-        {0x02}, {0x29}, {0x11}, {0x0B}, {0xFF}, {0xFF}
-    }, { // DESTINY_BOND
-        {0x02}, {0x02}, {0x29}, {0xFF}, {0xFF}, {0xFF}
-    }, { // FALSE_SWIPE
-        {0x29}, {0x02}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // FORESIGHT
-        {0x0B}, {0x11}, {0x0B}, {0xFF}, {0xFF}, {0xFF}
-    }, { // MIRROR_COAT
-        {0x11}, {0x0B}, {0x02}, {0xFF}, {0xFF}, {0xFF}
-    }, { // FUTURE_SIGHT
-        {0x0B}, {0x0B}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // MILK_DRINK
-        {0x11}, {0x0B}, {0x0B}, {0xFF}, {0xFF}, {0xFF}
-    }, { // CALM_MIND
-        {0x0B}, {0x02}, {0x0B}, {0x29}, {0xFF}, {0xFF}
-    }, { // MEGA_DRAIN
-        {0x0B}, {0x02}, {0x02}, {0x29}, {0x0B}, {0xFF}
-    }, { // MEGA_KICK
-        {0x0B}, {0x02}, {0x11}, {0xFF}, {0xFF}, {0xFF}
-    }, { // MEGA_PUNCH
-        {0x0B}, {0x02}, {0x11}, {0xFF}, {0xFF}, {0xFF}
-    }, { // MEGAHORN
-        {0x11}, {0x0B}, {0x0B}, {0xFF}, {0xFF}, {0xFF}
-    }, { // HIDDEN_POWER
-        {0x02}, {0x0B}, {0x0B}, {0x0B}, {0xFF}, {0xFF}
-    }, { // METAL_CLAW
-        {0x0B}, {0x02}, {0x02}, {0x29}, {0x0B}, {0xFF}
-    }, { // ATTRACT
-        {0x02}, {0x11}, {0x29}, {0xFF}, {0xFF}, {0xFF}
-    }, { // MIMIC
-        {0x11}, {0x11}, {0x11}, {0xFF}, {0xFF}, {0xFF}
-    }, { // FRUSTRATION
-        {0x29}, {0x02}, {0x11}, {0x1A}, {0xFF}, {0xFF}
-    }, { // LEECH_SEED
-        {0x0B}, {0x0B}, {0x02}, {0x0B}, {0xFF}, {0xFF}
-    }, { // METRONOME
-        {0x0B}, {0x1A}, {0x1A}, {0xFF}, {0xFF}, {0xFF}
-    }, { // DREAM_EATER
-        {0x02}, {0x29}, {0x0B}, {0x0B}, {0xFF}, {0xFF}
-    }, { // ACID
-        {0x0B}, {0x29}, {0x0B}, {0xFF}, {0xFF}, {0xFF}
-    }, { // MEDITATE
-        {0x0B}, {0x11}, {0x02}, {0x11}, {0x1A}, {0xFF}
-    }, { // SNATCH
-        {0x11}, {0x0B}, {0x02}, {0x0B}, {0xFF}, {0xFF}
-    }, { // LUSTER_PURGE
-        {0x0B}, {0x11}, {0x0B}, {0x0B}, {0xFF}, {0xFF}
-    }, { // LEAF_BLADE
-        {0x02}, {0x29}, {0x11}, {0x0B}, {0xFF}, {0xFF}
-    }, { // RECYCLE
-        {0x02}, {0x29}, {0x0B}, {0x0B}, {0x11}, {0x29}
-    }, { // REFLECT
-        {0x0B}, {0x0B}, {0x1A}, {0xFF}, {0xFF}, {0xFF}
-    }, { // REFRESH
-        {0x0B}, {0x11}, {0x29}, {0xFF}, {0xFF}, {0xFF}
-    }, { // REVENGE
-        {0x0B}, {0x0B}, {0x29}, {0xFF}, {0xFF}, {0xFF}
-    }, { // DRAGON_RAGE
-        {0x02}, {0x0B}, {0x29}, {0xFF}, {0xFF}, {0xFF}
-    }, { // DRAGON_BREATH
-        {0x0B}, {0x29}, {0x1A}, {0x0B}, {0xFF}, {0xFF}
-    }, { // DRAGON_DANCE
-        {0x02}, {0x0B}, {0x02}, {0xFF}, {0xFF}, {0xFF}
-    }, { // ICE_PUNCH
-        {0x0B}, {0x11}, {0x11}, {0xFF}, {0xFF}, {0xFF}
-    }, { // ICE_BEAM
-        {0x0B}, {0x11}, {0x02}, {0xFF}, {0xFF}, {0xFF}
-    }, { // FURY_CUTTER
-        {0x1A}, {0x11}, {0x0B}, {0xFF}, {0xFF}, {0xFF}
-    }, { // COMET_PUNCH
-        {0x1A}, {0x0B}, {0x0B}, {0x11}, {0xFF}, {0xFF}
-    }, { // SKULL_BASH
-        {0x0B}, {0x0B}, {0x29}, {0x0B}, {0xFF}, {0xFF}
-    }, { // LOCK_ON
-        {0x11}, {0x29}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // ROCK_BLAST
-        {0x0B}, {0x29}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // COTTON_SPORE
-        {0x02}, {0x29}, {0x1A}, {0x02}, {0x02}, {0xFF}
-    }, { // STRUGGLE
-        {0x0B}, {0x0B}, {0x11}, {0x0B}, {0xFF}, {0xFF}
-    }
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // EXPLOSION
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // DIVE
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // FIRE_BLAST
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // WATERFALL
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // MUDDY_WATER
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // STOCKPILE
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // SLAM
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // TWISTER
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // BULLET_SEED
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // TWINEEDLE
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // SOFT_BOILED
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // EGG_BOMB
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+    },
+    { // FAINT_ATTACK
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // BARRAGE
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // MINIMIZE
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // SEISMIC_TOSS
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // SUPERSONIC
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // TAUNT
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // MOONLIGHT
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // PECK
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // ARM_THRUST
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // HORN_ATTACK
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // HORN_DRILL
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // WING_ATTACK
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // AERIAL_ACE
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // SWORDS_DANCE
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // VINE_WHIP
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // CONVERSION
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // CONVERSION_2
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        NULL_BARD_SOUND,
+    },
+    { // HELPING_HAND
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // IRON_DEFENSE
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+    },
+    { // TELEPORT
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // THUNDER_SHOCK
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // SHOCK_WAVE
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // QUICK_ATTACK
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // SWEET_KISS
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // THUNDER_WAVE
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // ZAP_CANNON
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // BLOCK
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // HOWL
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // POISON_GAS
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // TOXIC
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // POISON_FANG
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // POISON_POWDER
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // POISON_STING
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // SPIKE_CANNON
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // ACID_ARMOR
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+    },
+    { // TAKE_DOWN
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // JUMP_KICK
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // BOUNCE
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // HI_JUMP_KICK
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // TRI_ATTACK
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // DRAGON_CLAW
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+    },
+    { // TRICK
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // TRIPLE_KICK
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // DRILL_PECK
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // MUD_SPORT
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // MUD_SLAP
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // THIEF
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // AMNESIA
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // NIGHT_SHADE
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // GROWL
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // SLACK_OFF
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // SURF
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // ROLE_PLAY
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // NEEDLE_ARM
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // DOUBLE_KICK
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // SUNNY_DAY
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // LEER
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // WISH
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // FAKE_OUT
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // SLEEP_TALK
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // PAY_DAY
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // ASSIST
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // HEAT_WAVE
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // SLEEP_POWDER
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // REST
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // INGRAIN
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // CONFUSION
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // BODY_SLAM
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // SWALLOW
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // CURSE
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // HYDRO_PUMP
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // HYPER_VOICE
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // HYPER_BEAM
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // SUPERPOWER
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // STEEL_WING
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // SPIT_UP
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // DYNAMIC_PUNCH
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // GUILLOTINE
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // VICE_GRIP
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // KNOCK_OFF
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // POUND
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // RAZOR_LEAF
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // BATON_PASS
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // PETAL_DANCE
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // SPLASH
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // BUBBLE_BEAM
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // BELLY_DRUM
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // BARRIER
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // LIGHT_SCREEN
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // SCRATCH
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // HYPER_FANG
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // EMBER
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // SECRET_POWER
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+    },
+    { // DIZZY_PUNCH
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // BULK_UP
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // IMPRISON
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // FEATHER_DANCE
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+    },
+    { // WHIRLWIND
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // BEAT_UP
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // BLIZZARD
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // STOMP
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // FLASH
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // TEETER_DANCE
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // CRUSH_CLAW
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+    },
+    { // BLAZE_KICK
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+    },
+    { // PRESENT
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // ERUPTION
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // SLUDGE
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // SLUDGE_BOMB
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // GLARE
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // TRANSFORM
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // POISON_TAIL
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // ROAR
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // BONE_RUSH
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // CAMOUFLAGE
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // COVET
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // TAIL_GLOW
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // BONE_CLUB
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+    },
+    { // BONEMERANG
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // FIRE_SPIN
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+    },
+    { // FIRE_PUNCH
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // PERISH_SONG
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // WRAP
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // SPIKES
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // MAGNITUDE
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // MAGICAL_LEAF
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // MAGIC_COAT
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // MUD_SHOT
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // MACH_PUNCH
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // PROTECT
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // DEFENSE_CURL
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // ROLLING_KICK
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // SUBSTITUTE
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // DETECT
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // PIN_MISSILE
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+    },
+    { // WATER_SPORT
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // WATER_GUN
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // MIST_BALL
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // WATER_PULSE
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // FURY_ATTACK
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // FURY_SWIPES
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // DESTINY_BOND
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // FALSE_SWIPE
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // FORESIGHT
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // MIRROR_COAT
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // FUTURE_SIGHT
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // MILK_DRINK
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // CALM_MIND
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // MEGA_DRAIN
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+    },
+    { // MEGA_KICK
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // MEGA_PUNCH
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // MEGAHORN
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // HIDDEN_POWER
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // METAL_CLAW
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+    },
+    { // ATTRACT
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // MIMIC
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // FRUSTRATION
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // LEECH_SEED
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // METRONOME
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // DREAM_EATER
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // ACID
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // MEDITATE
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        NULL_BARD_SOUND,
+    },
+    { // SNATCH
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // LUSTER_PURGE
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // LEAF_BLADE
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // RECYCLE
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+    },
+    { // REFLECT
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // REFRESH
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // REVENGE
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // DRAGON_RAGE
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // DRAGON_BREATH
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // DRAGON_DANCE
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // ICE_PUNCH
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // ICE_BEAM
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // FURY_CUTTER
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // COMET_PUNCH
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // SKULL_BASH
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // LOCK_ON
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // ROCK_BLAST
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    { // COTTON_SPORE
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        NULL_BARD_SOUND,
+    },
+    { // STRUGGLE
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
 };
 #endif // ENGLISH/GERMAN
 

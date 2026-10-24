@@ -2,288 +2,1114 @@
 #define GUARD_DATA_BARD_MUSIC_ENDINGS_H
 
 #if ENGLISH
-static const struct BardSoundTemplate sBardSoundTemplates_Endings[][6] = {
-     { // WILL
-        {0x10}, {0x33}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // WILL BE HERE
-        {0x10}, {0x0C}, {0x30}, {0xFF}, {0xFF}, {0xFF}
-    }, { // OR
-        {0x1A}, {0x33}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // TIMES
-        {0x14}, {0x33}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // WONDER
-        {0x2C}, {0x32}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // IS IT?
-        {0x11}, {0x09}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // BE
-        {0x0E}, {0x33}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // GIMME
-        {0x11}, {0x0E}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // COULD
-        {0x26}, {0x33}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // LIKELY TO
-        {0x14}, {0x0E}, {0x27}, {0x33}, {0xFF}, {0xFF}
-    }, { // WOULD
-        {0x26}, {0x33}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // IS
-        {0x10}, {0x33}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // ISN'T IT?
-        {0x11}, {0x09}, {0x11}, {0xFF}, {0xFF}, {0xFF}
-    }, { // LET'S
-        {0x0B}, {0xFF}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // OTHER
-        {0x2C}, {0x32}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // ARE
-        {0x1C}, {0x33}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // WAS
-        {0x2C}, {0x33}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // WERE
-        {0x32}, {0x33}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // THOSE
-        {0x18}, {0x33}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // ISN'T
-        {0x0F}, {0x09}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // WON'T
-        {0x1A}, {0x33}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // CAN'T
-        {0x00}, {0x33}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // CAN
-        {0x00}, {0x33}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // DON'T
-        {0x1A}, {0x33}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // DO
-        {0x27}, {0xFF}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // DOES
-        {0x2C}, {0x33}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // WHOM
-        {0x27}, {0x33}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // WHICH
-        {0x11}, {0x33}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // WASN'T
-        {0x2C}, {0x0F}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // WEREN'T
-        {0x32}, {0x0F}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // HAVE
-        {0x00}, {0x33}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // HAVEN'T
-        {0x00}, {0x0F}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // A
-        {0x03}, {0x33}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // AN
-        {0x02}, {0x33}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // NOT
-        {0x17}, {0x33}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // THERE
-        {0x0B}, {0x32}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // OK?
-        {0x1A}, {0x04}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // SO
-        {0x1A}, {0x33}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // MAYBE
-        {0x03}, {0x0E}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // ABOUT
-        {0x2A}, {0x23}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // OVER
-        {0x18}, {0x32}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // IT
-        {0x11}, {0x33}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // ALL
-        {0x06}, {0x33}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // FOR
-        {0x26}, {0x33}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // ON
-        {0x1C}, {0x33}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // OFF
-        {0x1D}, {0xFF}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // AS
-        {0x01}, {0x33}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // TO
-        {0x27}, {0x33}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // WITH
-        {0x11}, {0x33}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // BETTER
-        {0x09}, {0x32}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // EVER
-        {0x09}, {0x32}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // SINCE
-        {0x0F}, {0x33}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // OF
-        {0x2A}, {0x33}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // BELONGS TO
-        {0x27}, {0x33}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // AT
-        {0x02}, {0x33}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // IN
-        {0x0F}, {0x33}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // OUT
-        {0x21}, {0xFF}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // TOO
-        {0x27}, {0x33}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // LIKE
-        {0x14}, {0x33}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // DID
-        {0x11}, {0x33}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // DIDN'T
-        {0x11}, {0x0F}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // DOESN'T
-        {0x2C}, {0x0F}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // WITHOUT
-        {0x11}, {0x23}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // AFTER
-        {0x00}, {0x32}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // BEFORE
-        {0x0C}, {0x26}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // WHILE
-        {0x14}, {0x33}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // THAN
-        {0x02}, {0x33}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // ONCE
-        {0x2C}, {0x33}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }, { // ANYWHERE
-        {0x0E}, {0x33}, {0x33}, {0xFF}, {0xFF}, {0xFF}
-    }
+static const struct BardSoundTemplate sBardSoundTemplates_Endings[][MAX_BARD_SOUNDS_PER_WORD] = {
+    [EC_INDEX(EC_WORD_WILL)] = {
+        { .songId = PHONEME_ID(PH_KIT_HELD) },
+        PREV_BARD_SOUND,
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    [EC_INDEX(EC_WORD_WILL_BE_HERE)] = {
+        { .songId = PHONEME_ID(PH_KIT_HELD) },
+        { .songId = PHONEME_ID(PH_FLEECE_BLEND) },
+        { .songId = PHONEME_ID(PH_NURSE_BLEND) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    [EC_INDEX(EC_WORD_OR)] = {
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        PREV_BARD_SOUND,
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    [EC_INDEX(EC_WORD_TIMES)] = {
+        { .songId = PHONEME_ID(PH_PRICE_SOLO) },
+        PREV_BARD_SOUND,
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    [EC_INDEX(EC_WORD_WONDER)] = {
+        { .songId = PHONEME_ID(PH_STRUT_SOLO) },
+        { .songId = PHONEME_ID(PH_NURSE_SOLO) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    [EC_INDEX(EC_WORD_IS_IT_QUES)] = {
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_BLEND) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    [EC_INDEX(EC_WORD_BE)] = {
+        { .songId = PHONEME_ID(PH_FLEECE_SOLO) },
+        PREV_BARD_SOUND,
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    [EC_INDEX(EC_WORD_GIMME)] = {
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_FLEECE_SOLO) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    [EC_INDEX(EC_WORD_COULD)] = {
+        { .songId = PHONEME_ID(PH_FOOT_SOLO) },
+        PREV_BARD_SOUND,
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    [EC_INDEX(EC_WORD_LIKELY_TO)] = {
+        { .songId = PHONEME_ID(PH_PRICE_SOLO) },
+        { .songId = PHONEME_ID(PH_FLEECE_SOLO) },
+        { .songId = PHONEME_ID(PH_GOOSE_BLEND) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    [EC_INDEX(EC_WORD_WOULD)] = {
+        { .songId = PHONEME_ID(PH_FOOT_SOLO) },
+        PREV_BARD_SOUND,
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    [EC_INDEX(EC_WORD_IS)] = {
+        { .songId = PHONEME_ID(PH_KIT_HELD) },
+        PREV_BARD_SOUND,
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    [EC_INDEX(EC_WORD_ISN_T_IT_QUES)] = {
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_BLEND) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    [EC_INDEX(EC_WORD_LET_S)] = {
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    [EC_INDEX(EC_WORD_OTHER)] = {
+        { .songId = PHONEME_ID(PH_STRUT_SOLO) },
+        { .songId = PHONEME_ID(PH_NURSE_SOLO) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    [EC_INDEX(EC_WORD_ARE)] = {
+        { .songId = PHONEME_ID(PH_THOUGHT_HELD) },
+        PREV_BARD_SOUND,
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    [EC_INDEX(EC_WORD_WAS)] = {
+        { .songId = PHONEME_ID(PH_STRUT_SOLO) },
+        PREV_BARD_SOUND,
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    [EC_INDEX(EC_WORD_WERE)] = {
+        { .songId = PHONEME_ID(PH_NURSE_SOLO) },
+        PREV_BARD_SOUND,
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    [EC_INDEX(EC_WORD_THOSE)] = {
+        { .songId = PHONEME_ID(PH_GOAT_BLEND) },
+        PREV_BARD_SOUND,
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    [EC_INDEX(EC_WORD_ISN_T)] = {
+        { .songId = PHONEME_ID(PH_KIT_BLEND) },
+        { .songId = PHONEME_ID(PH_DRESS_BLEND) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    [EC_INDEX(EC_WORD_WON_T)] = {
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        PREV_BARD_SOUND,
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    [EC_INDEX(EC_WORD_CAN_T)] = {
+        { .songId = PHONEME_ID(PH_TRAP_BLEND) },
+        PREV_BARD_SOUND,
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    [EC_INDEX(EC_WORD_CAN)] = {
+        { .songId = PHONEME_ID(PH_TRAP_BLEND) },
+        PREV_BARD_SOUND,
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    [EC_INDEX(EC_WORD_DON_T)] = {
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        PREV_BARD_SOUND,
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    [EC_INDEX(EC_WORD_DO)] = {
+        { .songId = PHONEME_ID(PH_GOOSE_BLEND) },
+        NULL_BARD_SOUND,
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    [EC_INDEX(EC_WORD_DOES)] = {
+        { .songId = PHONEME_ID(PH_STRUT_SOLO) },
+        PREV_BARD_SOUND,
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    [EC_INDEX(EC_WORD_WHOM)] = {
+        { .songId = PHONEME_ID(PH_GOOSE_BLEND) },
+        PREV_BARD_SOUND,
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    [EC_INDEX(EC_WORD_WHICH)] = {
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        PREV_BARD_SOUND,
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    [EC_INDEX(EC_WORD_WASN_T)] = {
+        { .songId = PHONEME_ID(PH_STRUT_SOLO) },
+        { .songId = PHONEME_ID(PH_KIT_BLEND) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    [EC_INDEX(EC_WORD_WEREN_T)] = {
+        { .songId = PHONEME_ID(PH_NURSE_SOLO) },
+        { .songId = PHONEME_ID(PH_KIT_BLEND) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    [EC_INDEX(EC_WORD_HAVE)] = {
+        { .songId = PHONEME_ID(PH_TRAP_BLEND) },
+        PREV_BARD_SOUND,
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    [EC_INDEX(EC_WORD_HAVEN_T)] = {
+        { .songId = PHONEME_ID(PH_TRAP_BLEND) },
+        { .songId = PHONEME_ID(PH_KIT_BLEND) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    [EC_INDEX(EC_WORD_A)] = {
+        { .songId = PHONEME_ID(PH_FACE_BLEND) },
+        PREV_BARD_SOUND,
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    [EC_INDEX(EC_WORD_AN)] = {
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        PREV_BARD_SOUND,
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    [EC_INDEX(EC_WORD_NOT)] = {
+        { .songId = PHONEME_ID(PH_LOT_SOLO) },
+        PREV_BARD_SOUND,
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    [EC_INDEX(EC_WORD_THERE)] = {
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_NURSE_SOLO) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    [EC_INDEX(EC_WORD_OK_QUES)] = {
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        { .songId = PHONEME_ID(PH_FACE_HELD) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    [EC_INDEX(EC_WORD_SO)] = {
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        PREV_BARD_SOUND,
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    [EC_INDEX(EC_WORD_MAYBE)] = {
+        { .songId = PHONEME_ID(PH_FACE_BLEND) },
+        { .songId = PHONEME_ID(PH_FLEECE_SOLO) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    [EC_INDEX(EC_WORD_ABOUT)] = {
+        { .songId = PHONEME_ID(PH_STRUT_BLEND) },
+        { .songId = PHONEME_ID(PH_MOUTH_SOLO) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    [EC_INDEX(EC_WORD_OVER)] = {
+        { .songId = PHONEME_ID(PH_GOAT_BLEND) },
+        { .songId = PHONEME_ID(PH_NURSE_SOLO) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    [EC_INDEX(EC_WORD_IT)] = {
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        PREV_BARD_SOUND,
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    [EC_INDEX(EC_WORD_ALL)] = {
+        { .songId = PHONEME_ID(PH_CLOTH_BLEND) },
+        PREV_BARD_SOUND,
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    [EC_INDEX(EC_WORD_FOR)] = {
+        { .songId = PHONEME_ID(PH_FOOT_SOLO) },
+        PREV_BARD_SOUND,
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    [EC_INDEX(EC_WORD_ON)] = {
+        { .songId = PHONEME_ID(PH_THOUGHT_HELD) },
+        PREV_BARD_SOUND,
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    [EC_INDEX(EC_WORD_OFF)] = {
+        { .songId = PHONEME_ID(PH_THOUGHT_SOLO) },
+        NULL_BARD_SOUND,
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    [EC_INDEX(EC_WORD_AS)] = {
+        { .songId = PHONEME_ID(PH_TRAP_HELD) },
+        PREV_BARD_SOUND,
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    [EC_INDEX(EC_WORD_TO)] = {
+        { .songId = PHONEME_ID(PH_GOOSE_BLEND) },
+        PREV_BARD_SOUND,
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    [EC_INDEX(EC_WORD_WITH)] = {
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        PREV_BARD_SOUND,
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    [EC_INDEX(EC_WORD_BETTER)] = {
+        { .songId = PHONEME_ID(PH_DRESS_BLEND) },
+        { .songId = PHONEME_ID(PH_NURSE_SOLO) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    [EC_INDEX(EC_WORD_EVER)] = {
+        { .songId = PHONEME_ID(PH_DRESS_BLEND) },
+        { .songId = PHONEME_ID(PH_NURSE_SOLO) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    [EC_INDEX(EC_WORD_SINCE)] = {
+        { .songId = PHONEME_ID(PH_KIT_BLEND) },
+        PREV_BARD_SOUND,
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    [EC_INDEX(EC_WORD_OF)] = {
+        { .songId = PHONEME_ID(PH_STRUT_BLEND) },
+        PREV_BARD_SOUND,
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    [EC_INDEX(EC_WORD_BELONGS_TO)] = {
+        { .songId = PHONEME_ID(PH_GOOSE_BLEND) },
+        PREV_BARD_SOUND,
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    [EC_INDEX(EC_WORD_AT)] = {
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        PREV_BARD_SOUND,
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    [EC_INDEX(EC_WORD_IN)] = {
+        { .songId = PHONEME_ID(PH_KIT_BLEND) },
+        PREV_BARD_SOUND,
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    [EC_INDEX(EC_WORD_OUT)] = {
+        { .songId = PHONEME_ID(PH_MOUTH_BLEND) },
+        NULL_BARD_SOUND,
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    [EC_INDEX(EC_WORD_TOO)] = {
+        { .songId = PHONEME_ID(PH_GOOSE_BLEND) },
+        PREV_BARD_SOUND,
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    [EC_INDEX(EC_WORD_LIKE)] = {
+        { .songId = PHONEME_ID(PH_PRICE_SOLO) },
+        PREV_BARD_SOUND,
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    [EC_INDEX(EC_WORD_DID)] = {
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        PREV_BARD_SOUND,
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    [EC_INDEX(EC_WORD_DIDN_T)] = {
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_KIT_BLEND) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    [EC_INDEX(EC_WORD_DOESN_T)] = {
+        { .songId = PHONEME_ID(PH_STRUT_SOLO) },
+        { .songId = PHONEME_ID(PH_KIT_BLEND) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    [EC_INDEX(EC_WORD_WITHOUT)] = {
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_MOUTH_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    [EC_INDEX(EC_WORD_AFTER)] = {
+        { .songId = PHONEME_ID(PH_TRAP_BLEND) },
+        { .songId = PHONEME_ID(PH_NURSE_SOLO) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    [EC_INDEX(EC_WORD_BEFORE)] = {
+        { .songId = PHONEME_ID(PH_FLEECE_BLEND) },
+        { .songId = PHONEME_ID(PH_FOOT_SOLO) },
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    [EC_INDEX(EC_WORD_WHILE)] = {
+        { .songId = PHONEME_ID(PH_PRICE_SOLO) },
+        PREV_BARD_SOUND,
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    [EC_INDEX(EC_WORD_THAN)] = {
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        PREV_BARD_SOUND,
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    [EC_INDEX(EC_WORD_ONCE)] = {
+        { .songId = PHONEME_ID(PH_STRUT_SOLO) },
+        PREV_BARD_SOUND,
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    [EC_INDEX(EC_WORD_ANYWHERE)] = {
+        { .songId = PHONEME_ID(PH_FLEECE_SOLO) },
+        PREV_BARD_SOUND,
+        PREV_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
 };
 #elif GERMAN
-static const struct BardSoundTemplate sBardSoundTemplates_Endings[][6] = {
-    { // WILL
-        {0x0B}, {0x0B}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // WILL BE HERE
-        {0x11}, {0x02}, {0x0B}, {0x11}, {0xFF}, {0xFF}
-    }, { // OR
-        {0x1A}, {0x0B}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // TIMES
-        {0x0B}, {0x11}, {0x0B}, {0xFF}, {0xFF}, {0xFF}
-    }, { // WONDER
-        {0x29}, {0x0B}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // IS IT?
-        {0x0B}, {0x11}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // BE
-        {0x0B}, {0x11}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // GIMME
-        {0x11}, {0x11}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // COULD
-        {0x0B}, {0x0B}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // LIKELY TO
-        {0x0B}, {0x29}, {0x11}, {0xFF}, {0xFF}, {0xFF}
-    }, { // WOULD
-        {0x11}, {0x0B}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // IS
-        {0x11}, {0xFF}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // ISN'T IT?
-        {0x11}, {0x02}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // LET'S
-        {0x02}, {0x29}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // OTHER
-        {0x02}, {0x0B}, {0x0B}, {0xFF}, {0xFF}, {0xFF}
-    }, { // ARE
-        {0x11}, {0xFF}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // WAS
-        {0x02}, {0xFF}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // WERE
-        {0x29}, {0x0B}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // THOSE
-        {0x11}, {0xFF}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // ISN'T
-        {0x11}, {0x0B}, {0x11}, {0xFF}, {0xFF}, {0xFF}
-    }, { // WON'T
-        {0x0B}, {0x0B}, {0x11}, {0xFF}, {0xFF}, {0xFF}
-    }, { // CAN'T
-        {0x02}, {0xFF}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // CAN
-        {0x0B}, {0x0B}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // DON'T
-        {0x11}, {0xFF}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // DO
-        {0x02}, {0x0B}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // DOES
-        {0x29}, {0xFF}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // WHOM
-        {0x0B}, {0xFF}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // WHICH
-        {0x0B}, {0x0B}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // WASN'T
-        {0x02}, {0x11}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // WEREN'T
-        {0x1A}, {0x0B}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // HAVE
-        {0x02}, {0x0B}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // HAVEN'T
-        {0x02}, {0x0B}, {0x11}, {0xFF}, {0xFF}, {0xFF}
-    }, { // A
-        {0x0B}, {0x11}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // AN
-        {0x0B}, {0x11}, {0x0B}, {0xFF}, {0xFF}, {0xFF}
-    }, { // NOT
-        {0x11}, {0x29}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // THERE
-        {0x02}, {0xFF}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // OK?
-        {0x1A}, {0x0B}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // SO
-        {0x1A}, {0xFF}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // MAYBE
-        {0x11}, {0x0B}, {0x11}, {0xFF}, {0xFF}, {0xFF}
-    }, { // ABOUT
-        {0x29}, {0x0B}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // OVER
-        {0x11}, {0x0B}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // IT
-        {0x0B}, {0xFF}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // ALL
-        {0x02}, {0x0B}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // FOR
-        {0x11}, {0xFF}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // ON
-        {0x02}, {0xFF}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // OFF
-        {0x02}, {0xFF}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // AS
-        {0x0B}, {0x02}, {0x29}, {0x1A}, {0xFF}, {0xFF}
-    }, { // TO
-        {0x29}, {0xFF}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // WITH
-        {0x11}, {0xFF}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // BETTER
-        {0x0B}, {0x0B}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // EVER
-        {0x0B}, {0x02}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // SINCE
-        {0x0B}, {0x11}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // OF
-        {0x0B}, {0x11}, {0x0B}, {0xFF}, {0xFF}, {0xFF}
-    }, { // BELONGS TO
-        {0x0B}, {0x0B}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // AT
-        {0x0B}, {0x11}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // IN
-        {0x11}, {0xFF}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // OUT
-        {0x02}, {0x29}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // TOO
-        {0x02}, {0x29}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // LIKE
-        {0x0B}, {0x11}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // DID
-        {0x0B}, {0x02}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // DIDN'T
-        {0x11}, {0x0B}, {0x02}, {0xFF}, {0xFF}, {0xFF}
-    }, { // DOESN'T
-        {0x02}, {0xFF}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // WITHOUT
-        {0x1A}, {0x0B}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // AFTER
-        {0x02}, {0xFF}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // BEFORE
-        {0x1A}, {0x0B}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // WHILE
-        {0x0B}, {0x0B}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // THAN
-        {0x02}, {0xFF}, {0xFF}, {0xFF}, {0xFF}, {0xFF}
-    }, { // ONCE
-        {0x0B}, {0x11}, {0x02}, {0xFF}, {0xFF}, {0xFF}
-    }, { // ANYWHERE
-        {0x11}, {0x0B}, {0x1A}, {0xFF}, {0xFF}, {0xFF}
-    }
+static const struct BardSoundTemplate sBardSoundTemplates_Endings[][MAX_BARD_SOUNDS_PER_WORD] = {
+    [EC_INDEX(EC_WORD_WILL)] = {
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    [EC_INDEX(EC_WORD_WILL_BE_HERE)] = {
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    [EC_INDEX(EC_WORD_OR)] = {
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    [EC_INDEX(EC_WORD_TIMES)] = {
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    [EC_INDEX(EC_WORD_WONDER)] = {
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    [EC_INDEX(EC_WORD_IS_IT_QUES)] = {
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    [EC_INDEX(EC_WORD_BE)] = {
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    [EC_INDEX(EC_WORD_GIMME)] = {
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    [EC_INDEX(EC_WORD_COULD)] = {
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    [EC_INDEX(EC_WORD_LIKELY_TO)] = {
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    [EC_INDEX(EC_WORD_WOULD)] = {
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    [EC_INDEX(EC_WORD_IS)] = {
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    [EC_INDEX(EC_WORD_ISN_T_IT_QUES)] = {
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    [EC_INDEX(EC_WORD_LET_S)] = {
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    [EC_INDEX(EC_WORD_OTHER)] = {
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    [EC_INDEX(EC_WORD_ARE)] = {
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    [EC_INDEX(EC_WORD_WAS)] = {
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    [EC_INDEX(EC_WORD_WERE)] = {
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    [EC_INDEX(EC_WORD_THOSE)] = {
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    [EC_INDEX(EC_WORD_ISN_T)] = {
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    [EC_INDEX(EC_WORD_WON_T)] = {
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    [EC_INDEX(EC_WORD_CAN_T)] = {
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    [EC_INDEX(EC_WORD_CAN)] = {
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    [EC_INDEX(EC_WORD_DON_T)] = {
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    [EC_INDEX(EC_WORD_DO)] = {
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    [EC_INDEX(EC_WORD_DOES)] = {
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    [EC_INDEX(EC_WORD_WHOM)] = {
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    [EC_INDEX(EC_WORD_WHICH)] = {
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    [EC_INDEX(EC_WORD_WASN_T)] = {
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    [EC_INDEX(EC_WORD_WEREN_T)] = {
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    [EC_INDEX(EC_WORD_HAVE)] = {
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    [EC_INDEX(EC_WORD_HAVEN_T)] = {
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    [EC_INDEX(EC_WORD_A)] = {
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    [EC_INDEX(EC_WORD_AN)] = {
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    [EC_INDEX(EC_WORD_NOT)] = {
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    [EC_INDEX(EC_WORD_THERE)] = {
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    [EC_INDEX(EC_WORD_OK_QUES)] = {
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    [EC_INDEX(EC_WORD_SO)] = {
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    [EC_INDEX(EC_WORD_MAYBE)] = {
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    [EC_INDEX(EC_WORD_ABOUT)] = {
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    [EC_INDEX(EC_WORD_OVER)] = {
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    [EC_INDEX(EC_WORD_IT)] = {
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    [EC_INDEX(EC_WORD_ALL)] = {
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    [EC_INDEX(EC_WORD_FOR)] = {
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    [EC_INDEX(EC_WORD_ON)] = {
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    [EC_INDEX(EC_WORD_OFF)] = {
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    [EC_INDEX(EC_WORD_AS)] = {
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    [EC_INDEX(EC_WORD_TO)] = {
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    [EC_INDEX(EC_WORD_WITH)] = {
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    [EC_INDEX(EC_WORD_BETTER)] = {
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    [EC_INDEX(EC_WORD_EVER)] = {
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    [EC_INDEX(EC_WORD_SINCE)] = {
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    [EC_INDEX(EC_WORD_OF)] = {
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    [EC_INDEX(EC_WORD_BELONGS_TO)] = {
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    [EC_INDEX(EC_WORD_AT)] = {
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    [EC_INDEX(EC_WORD_IN)] = {
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    [EC_INDEX(EC_WORD_OUT)] = {
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    [EC_INDEX(EC_WORD_TOO)] = {
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        { .songId = PHONEME_ID(PH_GOOSE_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    [EC_INDEX(EC_WORD_LIKE)] = {
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    [EC_INDEX(EC_WORD_DID)] = {
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    [EC_INDEX(EC_WORD_DIDN_T)] = {
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    [EC_INDEX(EC_WORD_DOESN_T)] = {
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    [EC_INDEX(EC_WORD_WITHOUT)] = {
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    [EC_INDEX(EC_WORD_AFTER)] = {
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    [EC_INDEX(EC_WORD_BEFORE)] = {
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    [EC_INDEX(EC_WORD_WHILE)] = {
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    [EC_INDEX(EC_WORD_THAN)] = {
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    [EC_INDEX(EC_WORD_ONCE)] = {
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_TRAP_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
+    [EC_INDEX(EC_WORD_ANYWHERE)] = {
+        { .songId = PHONEME_ID(PH_KIT_SOLO) },
+        { .songId = PHONEME_ID(PH_DRESS_SOLO) },
+        { .songId = PHONEME_ID(PH_GOAT_SOLO) },
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+        NULL_BARD_SOUND,
+    },
 };
 #endif // ENGLISH/GERMAN
 
