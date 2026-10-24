@@ -12,8 +12,8 @@ LittlerootTown_MaysHouse_2F_OnTransition:: @ 8152A5B
 	end
 
 LittlerootTown_MaysHouse_2F_EventScript_RivalCheckingNotebook:: @ 8152A7A
-	setobjectxyperm 1, 7, 2
-	setobjectmovementtype 1, 7
+	setobjectxyperm LOCALID_RIVALS_HOUSE_2F_RIVAL, 7, 2
+	setobjectmovementtype LOCALID_RIVALS_HOUSE_2F_RIVAL, MOVEMENT_TYPE_FACE_UP
 	return
 
 LittlerootTown_MaysHouse_2F_OnWarp:: @ 8152A86
@@ -22,7 +22,7 @@ LittlerootTown_MaysHouse_2F_OnWarp:: @ 8152A86
 
 LittlerootTown_MaysHouse_2F_EventScript_CheckInitDecor:: @ 8152A90
 	checkplayergender
-	compare VAR_RESULT, 1
+	compare VAR_RESULT, FEMALE
 	goto_if_eq SecretBase_EventScript_InitDecorations
 	end
 
@@ -30,15 +30,15 @@ RivalsHouse_2F_EventScript_Rival:: @ 8152A9D
 	lockall
 	goto_if_set FLAG_MET_RIVAL_LILYCOVE, RivalsHouse_2F_EventScript_RivalPostLilycove
 	checkplayergender
-	compare VAR_RESULT, 0
+	compare VAR_RESULT, MALE
 	call_if_eq RivalsHouse_2F_EventScript_May
-	compare VAR_RESULT, 1
+	compare VAR_RESULT, FEMALE
 	call_if_eq RivalsHouse_2F_EventScript_Brendan
 	playse SE_EXIT
 	removeobject VAR_LAST_TALKED
 	setvar VAR_LITTLEROOT_RIVAL_STATE, 3
 	setvar VAR_LITTLEROOT_TOWN_STATE, 1
-	savebgm 0
+	savebgm MUS_DUMMY
 	fadedefaultbgm
 	releaseall
 	end
@@ -54,11 +54,11 @@ RivalsHouse_2F_EventScript_May:: @ 8152AD4
 	waitmovement 0
 	msgbox RivalsHouse_2F_Text_MayWhoAreYou, MSGBOX_DEFAULT
 	closemessage
-	compare VAR_FACING, 4
+	compare VAR_FACING, DIR_EAST
 	call_if_eq LittlerootTown_BrendansHouse_2F_EventScript_152B29
-	compare VAR_FACING, 2
+	compare VAR_FACING, DIR_NORTH
 	call_if_eq LittlerootTown_BrendansHouse_2F_EventScript_152B34
-	compare VAR_FACING, 3
+	compare VAR_FACING, DIR_WEST
 	call_if_eq LittlerootTown_BrendansHouse_2F_EventScript_152B3F
 	return
 
@@ -88,11 +88,11 @@ RivalsHouse_2F_EventScript_Brendan:: @ 8152B4A
 	waitmovement 0
 	msgbox RivalsHouse_2F_Text_BrendanWhoAreYou, MSGBOX_DEFAULT
 	closemessage
-	compare VAR_FACING, 4
+	compare VAR_FACING, DIR_EAST
 	call_if_eq LittlerootTown_BrendansHouse_2F_EventScript_152B9F
-	compare VAR_FACING, 2
+	compare VAR_FACING, DIR_NORTH
 	call_if_eq LittlerootTown_BrendansHouse_2F_EventScript_152B9F
-	compare VAR_FACING, 3
+	compare VAR_FACING, DIR_WEST
 	call_if_eq LittlerootTown_BrendansHouse_2F_EventScript_152BAA
 	return
 
@@ -110,9 +110,9 @@ RivalsHouse_2F_EventScript_RivalPostLilycove:: @ 8152BB5
 	applymovement VAR_LAST_TALKED, Common_Movement_FacePlayer
 	waitmovement 0
 	checkplayergender
-	compare VAR_RESULT, 0
+	compare VAR_RESULT, MALE
 	call_if_eq RivalsHouse_2F_EventScript_MayPostLilycove
-	compare VAR_RESULT, 1
+	compare VAR_RESULT, FEMALE
 	call_if_eq RivalsHouse_2F_EventScript_BrendanPostLilycove
 	setflag FLAG_MET_RIVAL_IN_HOUSE_AFTER_LILYCOVE
 	releaseall
@@ -187,9 +187,9 @@ LittlerootTown_BrendansHouse_2F_Movement_152C30:: @ 8152C30
 LittlerootTown_MaysHouse_2F_EventScript_PC:: @ 8152C39
 	lockall
 	checkplayergender
-	compare VAR_RESULT, 0
+	compare VAR_RESULT, MALE
 	goto_if_eq LittlerootTown_MaysHouse_2F_EventScript_CheckRivalsPC
-	compare VAR_RESULT, 1
+	compare VAR_RESULT, FEMALE
 	goto_if_eq LittlerootTown_MaysHouse_2F_EventScript_CheckPlayersPC
 	end
 
@@ -199,7 +199,7 @@ LittlerootTown_MaysHouse_2F_EventScript_CheckRivalsPC:: @ 8152C52
 	end
 
 LittlerootTown_MaysHouse_2F_EventScript_CheckPlayersPC:: @ 8152C5C
-	setvar VAR_0x8004, 2
+	setvar VAR_0x8004, PC_LOCATION_MAYS_HOUSE
 	special DoPCTurnOnEffect
 	playse SE_PC_ON
 	msgbox gText_PlayerHouseBootPC, MSGBOX_DEFAULT
@@ -209,7 +209,7 @@ LittlerootTown_MaysHouse_2F_EventScript_CheckPlayersPC:: @ 8152C5C
 	end
 
 LittlerootTown_MaysHouse_2F_EventScript_TurnOffPlayerPC:: @ 8152C75
-	setvar VAR_0x8004, 2
+	setvar VAR_0x8004, PC_LOCATION_MAYS_HOUSE
 	playse SE_PC_OFF
 	special DoPCTurnOffEffect
 	releaseall
