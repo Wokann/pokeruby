@@ -21,19 +21,19 @@ Route101_EventScript_StartBirchRescue:: @ 814E948
 	playbgm MUS_HELP, TRUE
 	msgbox Route101_Text_HelpMe, MSGBOX_DEFAULT
 	closemessage
-	setobjectxy 2, 0, 15
+	setobjectxy LOCALID_ROUTE101_BIRCH, 0, 15
 	setobjectxy 4, 0, 16
 	applymovement LOCALID_PLAYER, Route101_Movement_EnterScene
-	applymovement 2, Route101_Movement_BirchRunAway1
+	applymovement LOCALID_ROUTE101_BIRCH, Route101_Movement_BirchRunAway1
 	applymovement 4, Route101_Movement_14EA1F
 	waitmovement 0
 	applymovement 4, Route101_Movement_14EA00
-	applymovement 2, Route101_Movement_BirchRunInCircles
+	applymovement LOCALID_ROUTE101_BIRCH, Route101_Movement_BirchRunInCircles
 	waitmovement 0
-	applymovement 2, Common_Movement_WalkInPlaceFasterRight
+	applymovement LOCALID_ROUTE101_BIRCH, Common_Movement_WalkInPlaceFasterRight
 	waitmovement 0
 	applymovement 4, Route101_Movement_14EA27
-	applymovement 2, Route101_Movement_14EA58
+	applymovement LOCALID_ROUTE101_BIRCH, Route101_Movement_14EA58
 	waitmovement 0
 	msgbox Route101_Text_PleaseHelp, MSGBOX_DEFAULT
 	closemessage
@@ -226,7 +226,7 @@ Route101_EventScript_BirchsBag:: @ 814EA7F
 	waitmovement 0
 	special ChooseStarter
 	waitstate
-	applymovement 2, Route101_Movement_BirchApproachPlayer
+	applymovement LOCALID_ROUTE101_BIRCH, Route101_Movement_BirchApproachPlayer
 	waitmovement 0
 	msgbox Route101_Text_YouSavedMe, MSGBOX_DEFAULT
 	special HealPlayerParty
@@ -236,7 +236,7 @@ Route101_EventScript_BirchsBag:: @ 814EA7F
 	setvar VAR_BIRCH_LAB_STATE, 2
 	setvar VAR_ROUTE101_STATE, 3
 	clearflag FLAG_HIDE_MAP_NAME_POPUP
-	warp MAP_LITTLEROOT_TOWN_PROFESSOR_BIRCHS_LAB, 255, 6, 5
+	warp MAP_LITTLEROOT_TOWN_PROFESSOR_BIRCHS_LAB, WARP_ID_NONE, 6, 5
 	waitstate
 	release
 	end

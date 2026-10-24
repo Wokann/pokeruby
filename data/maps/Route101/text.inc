@@ -36,4 +36,4 @@ Route101_Text_WildPokemonInTallGrass:: @ 816D2CB
 
 Route101_Text_RouteSign:: @ 816D349
 	.string "ROUTE 101\n"
-	.string "{0x79} OLDALE TOWN$"
+	.string "{UP_ARROW} OLDALE TOWN$"
