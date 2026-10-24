@@ -264,6 +264,7 @@
 // can be spawned for the camera to track instead of the player. Additionally, the value 0 is reserved as an "empty" indicator.
 #define LOCALID_NONE                         0
 #define LOCALID_CAMERA                     127
+#define LOCALID_BERRY_BLENDER_PLAYER_END   240
 #define LOCALID_PLAYER                     255
 
 #endif  // GUARD_CONSTANTS_EVENT_OBJECTS_H

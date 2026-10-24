@@ -42,6 +42,10 @@
 #include "constants/moves.h"
 #include "constants/species.h"
 #include "constants/weather.h"
+#include "constants/field_specials.h"
+#include "constants/script_menu.h"
+#include "constants/slot_machine.h"
+#include "constants/tv.h"
 
 EWRAM_DATA bool8 gBikeCyclingChallenge = FALSE;
 EWRAM_DATA u8 gBikeCollisions = 0;
@@ -179,8 +183,8 @@ static void RecordCyclingRoadResults(u32 numFrames, u8 numBikeCollisions) {
 
     if (framesRecord > numFrames || framesRecord == 0)
     {
-        VarSet(VAR_CYCLING_ROAD_RECORD_TIME_L, numFrames);
-        VarSet(VAR_CYCLING_ROAD_RECORD_TIME_H, numFrames >> 16);
+        VarSet(VAR_CYCLING_ROAD_RECORD_TIME_L, LOHALF(numFrames));
+        VarSet(VAR_CYCLING_ROAD_RECORD_TIME_H, HIHALF(numFrames));
         VarSet(VAR_CYCLING_ROAD_RECORD_COLLISIONS, numBikeCollisions);
     }
 }
@@ -225,7 +229,7 @@ void ResetSSTidalFlag(void)
 
 bool32 CountSSTidalStep(u16 delta)
 {
-    if (!FlagGet(FLAG_SYS_CRUISE_MODE) || (*GetVarPointer(VAR_CRUISE_STEP_COUNT) += delta) <= 0xcc)
+    if (!FlagGet(FLAG_SYS_CRUISE_MODE) || (*GetVarPointer(VAR_CRUISE_STEP_COUNT) += delta) <= SS_TIDAL_MAX_STEPS - 1)
     {
         return FALSE;
     }
@@ -237,19 +241,19 @@ u8 GetSSTidalLocation(s8 *mapGroup, s8 *mapNum, s16 *x, s16 *y)
     u16 *varCruiseStepCount = GetVarPointer(VAR_CRUISE_STEP_COUNT);
     switch (*GetVarPointer(VAR_SS_TIDAL_STATE))
     {
-        case 1:
-        case 8:
-            return 1;
-        case 3:
-        case 9:
-            return 4;
-        case 4:
-        case 5:
-            return 2;
-        case 6:
-        case 10:
-            return 3;
-        case 2:
+        case SS_TIDAL_BOARD_SLATEPORT:
+        case SS_TIDAL_LAND_SLATEPORT:
+            return SS_TIDAL_LOCATION_SLATEPORT;
+        case SS_TIDAL_HALFWAY_LILYCOVE:
+        case SS_TIDAL_EXIT_CURRENTS_RIGHT:
+            return SS_TIDAL_LOCATION_ROUTE131;
+        case SS_TIDAL_LAND_LILYCOVE:
+        case SS_TIDAL_BOARD_LILYCOVE:
+            return SS_TIDAL_LOCATION_LILYCOVE;
+        case SS_TIDAL_DEPART_LILYCOVE:
+        case SS_TIDAL_EXIT_CURRENTS_LEFT:
+            return SS_TIDAL_LOCATION_ROUTE124;
+        case SS_TIDAL_DEPART_SLATEPORT:
             if (*varCruiseStepCount < 60)
             {
                 *mapNum = MAP_NUM(MAP_ROUTE134);
@@ -266,7 +270,7 @@ u8 GetSSTidalLocation(s8 *mapGroup, s8 *mapNum, s16 *x, s16 *y)
                 *x = *varCruiseStepCount - 140;
             }
             break;
-        case 7:
+        case SS_TIDAL_HALFWAY_SLATEPORT:
             if (*varCruiseStepCount < 66)
             {
                 *mapNum = MAP_NUM(MAP_ROUTE132);
@@ -285,7 +289,7 @@ u8 GetSSTidalLocation(s8 *mapGroup, s8 *mapNum, s16 *x, s16 *y)
     }
     *mapGroup = MAP_GROUP(MAP_ROUTE132);
     *y = 20;
-    return 0;
+    return SS_TIDAL_LOCATION_CURRENTS;
 }
 
 u8 GetLinkPartnerNames(void)
@@ -355,9 +359,9 @@ void SpawnBerryBlenderLinkPlayerSprites(void)
         if (myLinkPlayerNumber != i)
         {
             rivalAvatarGraphicsId = GetRivalAvatarGraphicsIdByStateIdAndGender(PLAYER_AVATAR_STATE_NORMAL, gLinkPlayers[i].gender);
-            SpawnSpecialObjectEventParameterized(rivalAvatarGraphicsId, facingDirectionMovementTypes[j], 0xf0 - i, coordOffsets[j][0] + x + 7, coordOffsets[j][1] + y + 7, 0);
+            SpawnSpecialObjectEventParameterized(rivalAvatarGraphicsId, facingDirectionMovementTypes[j], LOCALID_BERRY_BLENDER_PLAYER_END - i, coordOffsets[j][0] + x + MAP_OFFSET, coordOffsets[j][1] + y + MAP_OFFSET, 0);
             j++;
-            if (j == 4)
+            if (j == MAX_LINK_PLAYERS)
             {
                 j = 0;
             }
@@ -366,9 +370,9 @@ void SpawnBerryBlenderLinkPlayerSprites(void)
 }
 
 static const struct UCoords8 sMauvilleGymSwitchCoords[3] = {
-    { 7, 16},
-    {15, 18},
-    {11, 22}
+    {0 + MAP_OFFSET,  9 + MAP_OFFSET},
+    {8 + MAP_OFFSET, 11 + MAP_OFFSET},
+    {4 + MAP_OFFSET, 15 + MAP_OFFSET}
 };
 
 void MauvilleGymPressSwitch(void)
@@ -390,9 +394,9 @@ void MauvilleGymPressSwitch(void)
 void MauvilleGymSetDefaultBarriers(void)
 {
     int x, y;
-    for (y = 12; y < 24; y++)
+    for (y = 5 + MAP_OFFSET; y < 17 + MAP_OFFSET; y++)
     {
-        for (x = 7; x < 16; x++)
+        for (x = 0 + MAP_OFFSET; x < 9 + MAP_OFFSET; x++)
         {
             switch (MapGridGetMetatileIdAt(x, y))
             {
@@ -492,9 +496,9 @@ void MauvilleGymDeactivatePuzzle(void)
         MapGridSetMetatileIdAt(switchCoords->x, switchCoords->y, METATILE_ID(MauvilleGym, PressedSwitch));
         switchCoords++;
     }
-    for (y = 12; y < 24; y++)
+    for (y = 5 + MAP_OFFSET; y < 17 + MAP_OFFSET; y++)
     {
-        for (x = 7; x < 16; x++)
+        for (x = 0 + MAP_OFFSET; x < 9 + MAP_OFFSET; x++)
         {
             switch (MapGridGetMetatileIdAt(x, y))
             {
@@ -566,7 +570,7 @@ static void Task_PetalburgGymSlideOpenRoomDoors(u8 taskId)
     {
         PetalburgGymSetDoorMetatiles(gSpecialVar_0x8004, sPetalburgGymSlidingDoorMetatiles[sSlidingDoorFrame]);
         sSlidingDoorNextFrameCounter = 0;
-        if ((++sSlidingDoorFrame) == 5)
+        if ((++sSlidingDoorFrame) == ARRAY_COUNT(sPetalburgGymSlidingDoorMetatiles))
         {
             DestroyTask(taskId);
             ScriptContext_Enable();
@@ -638,8 +642,8 @@ static void PetalburgGymSetDoorMetatiles(u8 roomNumber, u16 metatileId)
 
     for (i = 0; i < nDoors; i++)
     {
-        MapGridSetMetatileIdAt(doorCoordsX[i] + 7, doorCoordsY[i] + 7, metatileId | 0xc00);
-        MapGridSetMetatileIdAt(doorCoordsX[i] + 7, doorCoordsY[i] + 8, (metatileId + 8) | 0xc00);
+        MapGridSetMetatileIdAt(doorCoordsX[i] + MAP_OFFSET, doorCoordsY[i] + MAP_OFFSET, metatileId | MAPGRID_COLLISION_MASK);
+        MapGridSetMetatileIdAt(doorCoordsX[i] + MAP_OFFSET, doorCoordsY[i] + MAP_OFFSET + 1, (metatileId + METATILE_ROW_WIDTH) | MAPGRID_COLLISION_MASK);
     }
 
     DrawWholeMapView();
@@ -647,7 +651,7 @@ static void PetalburgGymSetDoorMetatiles(u8 roomNumber, u16 metatileId)
 
 void PetalburgGymUnlockRoomDoors(void)
 {
-    PetalburgGymSetDoorMetatiles(gSpecialVar_0x8004, sPetalburgGymSlidingDoorMetatiles[4]);
+    PetalburgGymSetDoorMetatiles(gSpecialVar_0x8004, sPetalburgGymSlidingDoorMetatiles[ARRAY_COUNT(sPetalburgGymSlidingDoorMetatiles) - 1]);
 }
 
 void ShowFieldMessageStringVar4(void)
@@ -699,11 +703,11 @@ void CableCarWarp(void)
 {
     if (gSpecialVar_0x8004 != 0)
     {
-        SetWarpDestination(MAP_GROUP(MAP_ROUTE112_CABLE_CAR_STATION), MAP_NUM(MAP_ROUTE112_CABLE_CAR_STATION), -1, 6, 4);
+        SetWarpDestination(MAP_GROUP(MAP_ROUTE112_CABLE_CAR_STATION), MAP_NUM(MAP_ROUTE112_CABLE_CAR_STATION), WARP_ID_NONE, 6, 4);
     }
     else
     {
-        SetWarpDestination(MAP_GROUP(MAP_MT_CHIMNEY_CABLE_CAR_STATION), MAP_NUM(MAP_MT_CHIMNEY_CABLE_CAR_STATION), -1, 6, 4);
+        SetWarpDestination(MAP_GROUP(MAP_MT_CHIMNEY_CABLE_CAR_STATION), MAP_NUM(MAP_MT_CHIMNEY_CABLE_CAR_STATION), WARP_ID_NONE, 6, 4);
     }
 }
 
@@ -725,31 +729,31 @@ u16 GetWeekCount(void)
 u8 GetLeadMonFriendshipScore(void)
 {
     struct Pokemon *pokemon = &gPlayerParty[GetLeadMonIndex()];
-    if (GetMonData(pokemon, MON_DATA_FRIENDSHIP) == 255)
+    if (GetMonData(pokemon, MON_DATA_FRIENDSHIP) == MAX_FRIENDSHIP)
     {
-        return 6;
+        return FRIENDSHIP_MAX;
     }
     if (GetMonData(pokemon, MON_DATA_FRIENDSHIP) >= 200)
     {
-        return 5;
+        return FRIENDSHIP_200_TO_254;
     }
     if (GetMonData(pokemon, MON_DATA_FRIENDSHIP) >= 150)
     {
-        return 4;
+        return FRIENDSHIP_150_TO_199;
     }
     if (GetMonData(pokemon, MON_DATA_FRIENDSHIP) >= 100)
     {
-        return 3;
+        return FRIENDSHIP_100_TO_149;
     }
     if (GetMonData(pokemon, MON_DATA_FRIENDSHIP) >= 50)
     {
-        return 2;
+        return FRIENDSHIP_50_TO_99;
     }
     if (GetMonData(pokemon, MON_DATA_FRIENDSHIP) >= 1)
     {
-        return 1;
+        return FRIENDSHIP_1_TO_49;
     }
-    return 0;
+    return FRIENDSHIP_NONE;
 }
 
 static void CB2_FieldShowRegionMap(void)
@@ -767,23 +771,29 @@ static void PCTurnOnEffect(struct Task *task);
 static void PCTurnOnEffect_SetMetatile(s16 isScreenOn, s8 dx, s8 dy);
 static void PCTurnOffEffect(void);
 
+#define tPaused data[0]
+#define tTaskId data[1]
+#define tFlickerCount data[2]
+#define tTimer data[3]
+#define tIsScreenOn data[4]
+
 void DoPCTurnOnEffect(void)
 {
     if (FuncIsActiveTask(Task_PCTurnOnEffect) != TRUE)
     {
         u8 taskId = CreateTask(Task_PCTurnOnEffect, 8);
-        gTasks[taskId].data[0] = 0;
-        gTasks[taskId].data[1] = taskId;
-        gTasks[taskId].data[2] = 0;
-        gTasks[taskId].data[3] = 0;
-        gTasks[taskId].data[4] = 0;
+        gTasks[taskId].tPaused = FALSE;
+        gTasks[taskId].tTaskId = taskId;
+        gTasks[taskId].tFlickerCount = 0;
+        gTasks[taskId].tTimer = 0;
+        gTasks[taskId].tIsScreenOn = FALSE;
     }
 }
 
 static void Task_PCTurnOnEffect(u8 taskId)
 {
     struct Task *task = &gTasks[taskId];
-    if (task->data[0] == 0)
+    if (task->tPaused == FALSE)
     {
         PCTurnOnEffect(task);
     }
@@ -794,9 +804,9 @@ static void PCTurnOnEffect(struct Task *task)
     u8 playerDirection;
     s8 dx = 0;
     s8 dy = 0;
-    if (task->data[3] == 6)
+    if (task->tTimer == 6)
     {
-        task->data[3] = 0;
+        task->tTimer = 0;
         playerDirection = GetPlayerFacingDirection();
         switch (playerDirection)
         {
@@ -813,15 +823,15 @@ static void PCTurnOnEffect(struct Task *task)
                 dy = -1;
                 break;
         }
-        PCTurnOnEffect_SetMetatile(task->data[4], dx, dy);
+        PCTurnOnEffect_SetMetatile(task->tIsScreenOn, dx, dy);
         DrawWholeMapView();
-        task->data[4] ^= 1;
-        if ((++task->data[2]) == 5)
+        task->tIsScreenOn ^= 1;
+        if ((++task->tFlickerCount) == 5)
         {
-            DestroyTask(task->data[1]);
+            DestroyTask(task->tTaskId);
         }
     }
-    task->data[3]++;
+    task->tTimer++;
 }
 
 static void PCTurnOnEffect_SetMetatile(s16 isScreenOn, s8 dx, s8 dy)
@@ -829,35 +839,35 @@ static void PCTurnOnEffect_SetMetatile(s16 isScreenOn, s8 dx, s8 dy)
     u16 metatileId = 0;
     if (isScreenOn != 0)
     {
-        if (gSpecialVar_0x8004 == 0)
+        if (gSpecialVar_0x8004 == PC_LOCATION_OTHER)
         {
             metatileId = METATILE_ID(Building, PC_Off);
         }
-        else if (gSpecialVar_0x8004 == 1)
+        else if (gSpecialVar_0x8004 == PC_LOCATION_BRENDANS_HOUSE)
         {
             metatileId = METATILE_ID(BrendansMaysHouse, BrendanPC_Off);
         }
-        else if (gSpecialVar_0x8004 == 2)
+        else if (gSpecialVar_0x8004 == PC_LOCATION_MAYS_HOUSE)
         {
             metatileId = METATILE_ID(BrendansMaysHouse, MayPC_Off);
         }
     }
     else
     {
-        if (gSpecialVar_0x8004 == 0)
+        if (gSpecialVar_0x8004 == PC_LOCATION_OTHER)
         {
             metatileId = METATILE_ID(Building, PC_On);
         }
-        else if (gSpecialVar_0x8004 == 1)
+        else if (gSpecialVar_0x8004 == PC_LOCATION_BRENDANS_HOUSE)
         {
             metatileId = METATILE_ID(BrendansMaysHouse, BrendanPC_On);
         }
-        else if (gSpecialVar_0x8004 == 2)
+        else if (gSpecialVar_0x8004 == PC_LOCATION_MAYS_HOUSE)
         {
             metatileId = METATILE_ID(BrendansMaysHouse, MayPC_On);
         }
     }
-    MapGridSetMetatileIdAt(gSaveBlock1.pos.x + dx + 7, gSaveBlock1.pos.y + dy + 7, metatileId | 0xc00);
+    MapGridSetMetatileIdAt(gSaveBlock1.pos.x + dx + MAP_OFFSET, gSaveBlock1.pos.y + dy + MAP_OFFSET, metatileId | MAPGRID_COLLISION_MASK);
 }
 
 void DoPCTurnOffEffect(void)
@@ -886,19 +896,19 @@ static void PCTurnOffEffect(void)
             dy = -1;
             break;
     }
-    if (gSpecialVar_0x8004 == 0)
+    if (gSpecialVar_0x8004 == PC_LOCATION_OTHER)
     {
         metatileId = METATILE_ID(Building, PC_Off);
     }
-    else if (gSpecialVar_0x8004 == 1)
+    else if (gSpecialVar_0x8004 == PC_LOCATION_BRENDANS_HOUSE)
     {
         metatileId = METATILE_ID(BrendansMaysHouse, BrendanPC_Off);
     }
-    else if (gSpecialVar_0x8004 == 2)
+    else if (gSpecialVar_0x8004 == PC_LOCATION_MAYS_HOUSE)
     {
         metatileId = METATILE_ID(BrendansMaysHouse, MayPC_Off);
     }
-    MapGridSetMetatileIdAt(gSaveBlock1.pos.x + dx + 7, gSaveBlock1.pos.y + dy + 7, metatileId | MAPGRID_COLLISION_MASK);
+    MapGridSetMetatileIdAt(gSaveBlock1.pos.x + dx + MAP_OFFSET, gSaveBlock1.pos.y + dy + MAP_OFFSET, metatileId | MAPGRID_COLLISION_MASK);
     DrawWholeMapView();
 }
 
@@ -910,18 +920,18 @@ void DoLotteryCornerComputerEffect(void)
     if (FuncIsActiveTask(Task_LotteryCornerComputerEffect) != TRUE)
     {
         u8 taskId = CreateTask(Task_LotteryCornerComputerEffect, 8);
-        gTasks[taskId].data[0] = 0;
-        gTasks[taskId].data[1] = taskId;
-        gTasks[taskId].data[2] = 0;
-        gTasks[taskId].data[3] = 0;
-        gTasks[taskId].data[4] = 0;
+        gTasks[taskId].tPaused = FALSE;
+        gTasks[taskId].tTaskId = taskId;
+        gTasks[taskId].tFlickerCount = 0;
+        gTasks[taskId].tTimer = 0;
+        gTasks[taskId].tIsScreenOn = FALSE;
     }
 }
 
 static void Task_LotteryCornerComputerEffect(u8 taskId)
 {
     struct Task *task = &gTasks[taskId];
-    if (task->data[0] == 0)
+    if (task->tPaused == FALSE)
     {
         LotteryCornerComputerEffect(task);
     }
@@ -929,35 +939,41 @@ static void Task_LotteryCornerComputerEffect(u8 taskId)
 
 static void LotteryCornerComputerEffect(struct Task *task)
 {
-    if (task->data[3] == 6)
+    if (task->tTimer == 6)
     {
-        task->data[3] = 0;
-        if (task->data[4] != 0)
+        task->tTimer = 0;
+        if (task->tIsScreenOn != 0)
         {
-            MapGridSetMetatileIdAt(18, 8, METATILE_ID(Shop, Laptop1_Normal) | MAPGRID_COLLISION_MASK);
-            MapGridSetMetatileIdAt(18, 9, METATILE_ID(Shop, Laptop2_Normal) | MAPGRID_COLLISION_MASK);
+            MapGridSetMetatileIdAt(11 + MAP_OFFSET, 1 + MAP_OFFSET, METATILE_ID(Shop, Laptop1_Normal) | MAPGRID_COLLISION_MASK);
+            MapGridSetMetatileIdAt(11 + MAP_OFFSET, 2 + MAP_OFFSET, METATILE_ID(Shop, Laptop2_Normal) | MAPGRID_COLLISION_MASK);
         }
         else
         {
-            MapGridSetMetatileIdAt(18, 8, METATILE_ID(Shop, Laptop1_Flash) | MAPGRID_COLLISION_MASK);
-            MapGridSetMetatileIdAt(18, 9, METATILE_ID(Shop, Laptop2_Flash) | MAPGRID_COLLISION_MASK);
+            MapGridSetMetatileIdAt(11 + MAP_OFFSET, 1 + MAP_OFFSET, METATILE_ID(Shop, Laptop1_Flash) | MAPGRID_COLLISION_MASK);
+            MapGridSetMetatileIdAt(11 + MAP_OFFSET, 2 + MAP_OFFSET, METATILE_ID(Shop, Laptop2_Flash) | MAPGRID_COLLISION_MASK);
         }
         DrawWholeMapView();
-        task->data[4] ^= 1;
-        if ((++task->data[2]) == 5)
+        task->tIsScreenOn ^= 1;
+        if ((++task->tFlickerCount) == 5)
         {
-            DestroyTask(task->data[1]);
+            DestroyTask(task->tTaskId);
         }
     }
-    task->data[3]++;
+    task->tTimer++;
 }
 
 void EndLotteryCornerComputerEffect(void)
 {
-    MapGridSetMetatileIdAt(18, 8, METATILE_ID(Shop, Laptop1_Normal) | MAPGRID_COLLISION_MASK);
-    MapGridSetMetatileIdAt(18, 9, METATILE_ID(Shop, Laptop2_Normal) | MAPGRID_COLLISION_MASK);
+    MapGridSetMetatileIdAt(11 + MAP_OFFSET, 1 + MAP_OFFSET, METATILE_ID(Shop, Laptop1_Normal) | MAPGRID_COLLISION_MASK);
+    MapGridSetMetatileIdAt(11 + MAP_OFFSET, 2 + MAP_OFFSET, METATILE_ID(Shop, Laptop2_Normal) | MAPGRID_COLLISION_MASK);
     DrawWholeMapView();
 }
+
+#undef tPaused
+#undef tTaskId
+#undef tFlickerCount
+#undef tTimer
+#undef tIsScreenOn
 
 static void sub_810E874(void);
 void DisplayCurrentElevatorFloor(void);
@@ -990,7 +1006,7 @@ const u8 *const gUnknown_083F8380[] = {
     gText_B2F,
     gText_B3F,
     gText_B4F,
-    gText_Rooftop
+    [DEPT_STORE_FLOORNUM_ROOFTOP] = gText_Rooftop
 };
 
 void SetDepartmentStoreFloorVar(void)
@@ -1014,7 +1030,7 @@ void SetDepartmentStoreFloorVar(void)
             deptStoreFloor = 4;
             break;
         case MAP_NUM(MAP_LILYCOVE_CITY_DEPARTMENT_STORE_ROOFTOP):
-            deptStoreFloor = 15;
+            deptStoreFloor = DEPT_STORE_FLOORNUM_ROOFTOP;
             break;
         default:
             deptStoreFloor = 0;
@@ -1028,9 +1044,9 @@ void ScriptAddElevatorMenuItem(u8 a0, u8 a1, u8 a2, u8 a3)
     u8 i;
     if (gSpecialVar_0x8004 == 0)
     {
-        for (i = 0; i < 20; i++)
+        for (i = 0; i < (int)ARRAY_COUNT(gUnknown_03000760); i++)
         {
-            gUnknown_03000760[i].var0 = 16;
+            gUnknown_03000760[i].var0 = (int)ARRAY_COUNT(gUnknown_083F8380);
         }
     }
     gUnknown_03000760[gSpecialVar_0x8004].var0 = a0;
@@ -1045,8 +1061,8 @@ void ScriptShowElevatorMenu(void)
     u8 i = 0;
     gUnknown_0203925A = 0;
     gUnknown_0203925B = 0;
-    ScriptAddElevatorMenuItem(16, 0, 0, 0);
-    while (gUnknown_03000760[i].var0 != 16)
+    ScriptAddElevatorMenuItem((int)ARRAY_COUNT(gUnknown_083F8380), 0, 0, 0);
+    while (gUnknown_03000760[i].var0 != (int)ARRAY_COUNT(gUnknown_083F8380))
     {
         gUnknown_0203925A++;
         i++;
@@ -1072,7 +1088,7 @@ static void sub_810E874(void)
         Menu_DrawStdWindowFrame(0, 0, 8, 2 * gUnknown_0203925A + 1);
         InitMenu(0, 1, 1, gUnknown_0203925A, 0, 7);
     }
-    for (i = 0; i < 5 && gUnknown_03000760[i].var0 != 16; i ++)
+    for (i = 0; i < 5 && gUnknown_03000760[i].var0 != (int)ARRAY_COUNT(gUnknown_083F8380); i ++)
     {
         Menu_PrintText(gUnknown_083F8380[gUnknown_03000760[i].var0], 1, 2 * i + 1);
     }
@@ -1141,7 +1157,7 @@ or decreasing the amount of references to i.*/
 bool8 sub_810EAC8(u8 prevMenuPos, u8 dpadInput)
 {
     u8 i;
-    bool8 flag = 0;
+    bool8 flag = FALSE;
     u8 newPos = 0;
     if (gUnknown_0203925A < 5)
     {
@@ -1152,7 +1168,7 @@ bool8 sub_810EAC8(u8 prevMenuPos, u8 dpadInput)
         if (prevMenuPos == 0)
         {
             newPos = gUnknown_0203925B;
-            flag = 1;
+            flag = TRUE;
         }
     }
     else if (dpadInput == DPAD_DOWN)
@@ -1160,14 +1176,14 @@ bool8 sub_810EAC8(u8 prevMenuPos, u8 dpadInput)
         if (prevMenuPos == 4)
         {
             newPos = gUnknown_0203925B - 4;
-            flag = 1;
+            flag = TRUE;
         }
     }
     if (flag)
     {
         sub_810EB90(newPos, 5);
         Menu_BlankWindowRect(2, 1, 7, 10);
-        for (i=0; i<5 && gUnknown_03000760[newPos].var0 != 16; newPos++, i++)
+        for (i=0; i<5 && gUnknown_03000760[newPos].var0 != (int)ARRAY_COUNT(gUnknown_083F8380); newPos++, i++)
         {
             Menu_PrintText(gUnknown_083F8380[gUnknown_03000760[newPos].var0], 1, i * 2 + 1);
 #ifndef NONMATCHING
@@ -1202,14 +1218,19 @@ void sub_810EB90(u8 newPos, u8 maxItems)
     }
 }
 
+// Ruby stores its fixed movement delay in slot 5, not a total-moves field.
+#define tTimer data[1]
+#define tMoveCounter data[2]
+#define tVerticalPan data[4]
+
 void ShakeScreenInElevator(void)
 {
     u8 taskId = CreateTask(sub_810EC34, 9);
     gTasks[taskId].data[0] = 1;
-    gTasks[taskId].data[1] = 0;
-    gTasks[taskId].data[2] = 0;
+    gTasks[taskId].tTimer = 0;
+    gTasks[taskId].tMoveCounter = 0;
     gTasks[taskId].data[3] = 0;
-    gTasks[taskId].data[4] = 1;
+    gTasks[taskId].tVerticalPan = 1;
     gTasks[taskId].data[5] = 3;
     SetCameraPanningCallback(NULL);
     sub_810ECFC();
@@ -1219,16 +1240,16 @@ void ShakeScreenInElevator(void)
 void sub_810EC34(u8 taskId)
 {
     struct Task *task = &gTasks[taskId];
-    task->data[1] ++;
-    if (task->data[1] % task->data[5] == 0)
+    task->tTimer ++;
+    if (task->tTimer % task->data[5] == 0)
     {
-        task->data[1] = 0;
-        task->data[2] ++;
+        task->tTimer = 0;
+        task->tMoveCounter ++;
         if (task->data[3] == 0)
         {
-            task->data[4] = -task->data[4];
-            SetCameraPanning(0, task->data[4]);
-            if (task->data[2] == 23)
+            task->tVerticalPan = -task->tVerticalPan;
+            SetCameraPanning(0, task->tVerticalPan);
+            if (task->tMoveCounter == 23)
             {
                 PlaySE(SE_DING_DONG);
                 sub_810EC9C(taskId);
@@ -1237,6 +1258,10 @@ void sub_810EC34(u8 taskId)
         }
     }
 }
+
+#undef tTimer
+#undef tMoveCounter
+#undef tVerticalPan
 
 void sub_810EC9C(u8 taskId)
 {
@@ -1262,6 +1287,10 @@ void sub_810ECD4(void)
     }
 }
 
+// Native light cycles and timer use different slots from Emerald.
+#define tMoveCounter data[2]
+#define tTimer data[3]
+
 void sub_810ECFC(void)
 {
     if (FuncIsActiveTask(sub_810ED40) != TRUE)
@@ -1269,8 +1298,8 @@ void sub_810ECFC(void)
         u8 taskId = CreateTask(sub_810ED40, 8);
         gTasks[taskId].data[0] = 0;
         gTasks[taskId].data[1] = taskId;
-        gTasks[taskId].data[2] = 0;
-        gTasks[taskId].data[3] = 0;
+        gTasks[taskId].tMoveCounter = 0;
+        gTasks[taskId].tTimer = 0;
         gTasks[taskId].data[4] = 0;
     }
 }
@@ -1282,49 +1311,52 @@ void sub_810ED40(u8 taskId)
 
 void sub_810ED60(struct Task *task)
 {
-    if (task->data[3] == 8)
+    if (task->tTimer == 8)
     {
-        task->data[3] = 0;
+        task->tTimer = 0;
         if (task->data[4] != 0)
         {
-            MapGridSetMetatileIdAt( 7,  7, METATILE_BattleTower_Elevator_Top0 | MAPGRID_COLLISION_MASK);
-            MapGridSetMetatileIdAt( 8,  7, METATILE_BattleTower_Elevator_Top1 | MAPGRID_COLLISION_MASK);
-            MapGridSetMetatileIdAt( 9,  7, METATILE_BattleTower_Elevator_Top1 | MAPGRID_COLLISION_MASK);
-            MapGridSetMetatileIdAt(10,  7, METATILE_BattleTower_Elevator_Top2 | MAPGRID_COLLISION_MASK);
-            MapGridSetMetatileIdAt( 7,  8, METATILE_BattleTower_Elevator_Mid0 | MAPGRID_COLLISION_MASK);
-            MapGridSetMetatileIdAt( 8,  8, METATILE_BattleTower_Elevator_Mid1 | MAPGRID_COLLISION_MASK);
-            MapGridSetMetatileIdAt( 9,  8, METATILE_BattleTower_Elevator_Mid1 | MAPGRID_COLLISION_MASK);
-            MapGridSetMetatileIdAt(10,  8, METATILE_BattleTower_Elevator_Mid2 | MAPGRID_COLLISION_MASK);
-            MapGridSetMetatileIdAt( 7,  9, METATILE_BattleTower_Elevator_Bottom0 | MAPGRID_COLLISION_MASK);
-            MapGridSetMetatileIdAt( 8,  9, METATILE_BattleTower_Elevator_Bottom1 | MAPGRID_COLLISION_MASK);
-            MapGridSetMetatileIdAt( 9,  9, METATILE_BattleTower_Elevator_Bottom1 | MAPGRID_COLLISION_MASK);
-            MapGridSetMetatileIdAt(10,  9, METATILE_BattleTower_Elevator_Bottom2 | MAPGRID_COLLISION_MASK);
+            MapGridSetMetatileIdAt(MAP_OFFSET, MAP_OFFSET, METATILE_BattleTower_Elevator_Top0 | MAPGRID_COLLISION_MASK);
+            MapGridSetMetatileIdAt(MAP_OFFSET + 1, MAP_OFFSET, METATILE_BattleTower_Elevator_Top1 | MAPGRID_COLLISION_MASK);
+            MapGridSetMetatileIdAt(MAP_OFFSET + 2, MAP_OFFSET, METATILE_BattleTower_Elevator_Top1 | MAPGRID_COLLISION_MASK);
+            MapGridSetMetatileIdAt(MAP_OFFSET + 3, MAP_OFFSET, METATILE_BattleTower_Elevator_Top2 | MAPGRID_COLLISION_MASK);
+            MapGridSetMetatileIdAt(MAP_OFFSET, MAP_OFFSET + 1, METATILE_BattleTower_Elevator_Mid0 | MAPGRID_COLLISION_MASK);
+            MapGridSetMetatileIdAt(MAP_OFFSET + 1, MAP_OFFSET + 1, METATILE_BattleTower_Elevator_Mid1 | MAPGRID_COLLISION_MASK);
+            MapGridSetMetatileIdAt(MAP_OFFSET + 2, MAP_OFFSET + 1, METATILE_BattleTower_Elevator_Mid1 | MAPGRID_COLLISION_MASK);
+            MapGridSetMetatileIdAt(MAP_OFFSET + 3, MAP_OFFSET + 1, METATILE_BattleTower_Elevator_Mid2 | MAPGRID_COLLISION_MASK);
+            MapGridSetMetatileIdAt(MAP_OFFSET, MAP_OFFSET + 2, METATILE_BattleTower_Elevator_Bottom0 | MAPGRID_COLLISION_MASK);
+            MapGridSetMetatileIdAt(MAP_OFFSET + 1, MAP_OFFSET + 2, METATILE_BattleTower_Elevator_Bottom1 | MAPGRID_COLLISION_MASK);
+            MapGridSetMetatileIdAt(MAP_OFFSET + 2, MAP_OFFSET + 2, METATILE_BattleTower_Elevator_Bottom1 | MAPGRID_COLLISION_MASK);
+            MapGridSetMetatileIdAt(MAP_OFFSET + 3, MAP_OFFSET + 2, METATILE_BattleTower_Elevator_Bottom2 | MAPGRID_COLLISION_MASK);
         }
         else
         {
-            MapGridSetMetatileIdAt( 7,  7, (METATILE_BattleTower_Elevator_Top0 + 3) | MAPGRID_COLLISION_MASK);
-            MapGridSetMetatileIdAt( 8,  7, (METATILE_BattleTower_Elevator_Top1 + 3) | MAPGRID_COLLISION_MASK);
-            MapGridSetMetatileIdAt( 9,  7, (METATILE_BattleTower_Elevator_Top1 + 3) | MAPGRID_COLLISION_MASK);
-            MapGridSetMetatileIdAt(10,  7, (METATILE_BattleTower_Elevator_Top2 + 3) | MAPGRID_COLLISION_MASK);
-            MapGridSetMetatileIdAt( 7,  8, (METATILE_BattleTower_Elevator_Mid0 + 3) | MAPGRID_COLLISION_MASK);
-            MapGridSetMetatileIdAt( 8,  8, (METATILE_BattleTower_Elevator_Mid1 + 3) | MAPGRID_COLLISION_MASK);
-            MapGridSetMetatileIdAt( 9,  8, (METATILE_BattleTower_Elevator_Mid1 + 3) | MAPGRID_COLLISION_MASK);
-            MapGridSetMetatileIdAt(10,  8, (METATILE_BattleTower_Elevator_Mid2 + 3) | MAPGRID_COLLISION_MASK);
-            MapGridSetMetatileIdAt( 7,  9, (METATILE_BattleTower_Elevator_Bottom0 + 3) | MAPGRID_COLLISION_MASK);
-            MapGridSetMetatileIdAt( 8,  9, (METATILE_BattleTower_Elevator_Bottom1 + 3) | MAPGRID_COLLISION_MASK);
-            MapGridSetMetatileIdAt( 9,  9, (METATILE_BattleTower_Elevator_Bottom1 + 3) | MAPGRID_COLLISION_MASK);
-            MapGridSetMetatileIdAt(10,  9, (METATILE_BattleTower_Elevator_Bottom2 + 3) | MAPGRID_COLLISION_MASK);
+            MapGridSetMetatileIdAt(MAP_OFFSET, MAP_OFFSET, (METATILE_BattleTower_Elevator_Top0 + 3) | MAPGRID_COLLISION_MASK);
+            MapGridSetMetatileIdAt(MAP_OFFSET + 1, MAP_OFFSET, (METATILE_BattleTower_Elevator_Top1 + 3) | MAPGRID_COLLISION_MASK);
+            MapGridSetMetatileIdAt(MAP_OFFSET + 2, MAP_OFFSET, (METATILE_BattleTower_Elevator_Top1 + 3) | MAPGRID_COLLISION_MASK);
+            MapGridSetMetatileIdAt(MAP_OFFSET + 3, MAP_OFFSET, (METATILE_BattleTower_Elevator_Top2 + 3) | MAPGRID_COLLISION_MASK);
+            MapGridSetMetatileIdAt(MAP_OFFSET, MAP_OFFSET + 1, (METATILE_BattleTower_Elevator_Mid0 + 3) | MAPGRID_COLLISION_MASK);
+            MapGridSetMetatileIdAt(MAP_OFFSET + 1, MAP_OFFSET + 1, (METATILE_BattleTower_Elevator_Mid1 + 3) | MAPGRID_COLLISION_MASK);
+            MapGridSetMetatileIdAt(MAP_OFFSET + 2, MAP_OFFSET + 1, (METATILE_BattleTower_Elevator_Mid1 + 3) | MAPGRID_COLLISION_MASK);
+            MapGridSetMetatileIdAt(MAP_OFFSET + 3, MAP_OFFSET + 1, (METATILE_BattleTower_Elevator_Mid2 + 3) | MAPGRID_COLLISION_MASK);
+            MapGridSetMetatileIdAt(MAP_OFFSET, MAP_OFFSET + 2, (METATILE_BattleTower_Elevator_Bottom0 + 3) | MAPGRID_COLLISION_MASK);
+            MapGridSetMetatileIdAt(MAP_OFFSET + 1, MAP_OFFSET + 2, (METATILE_BattleTower_Elevator_Bottom1 + 3) | MAPGRID_COLLISION_MASK);
+            MapGridSetMetatileIdAt(MAP_OFFSET + 2, MAP_OFFSET + 2, (METATILE_BattleTower_Elevator_Bottom1 + 3) | MAPGRID_COLLISION_MASK);
+            MapGridSetMetatileIdAt(MAP_OFFSET + 3, MAP_OFFSET + 2, (METATILE_BattleTower_Elevator_Bottom2 + 3) | MAPGRID_COLLISION_MASK);
         }
         DrawWholeMapView();
         task->data[4] ^= 1;
-        task->data[2]++;
-        if (task->data[2] == 8)
+        task->tMoveCounter++;
+        if (task->tMoveCounter == 8)
         {
             DestroyTask(task->data[1]);
         }
     }
-    task->data[3]++;
+    task->tTimer++;
 }
+
+#undef tMoveCounter
+#undef tTimer
 
 void sub_810EEDC(void)
 {
@@ -1342,7 +1374,7 @@ void sub_810EEDC(void)
 void SetTrickHouseNuggetFlag(void)
 {
     u16 *specVar = &gSpecialVar_0x8004;
-    u16 flag = 0x259;
+    u16 flag = FLAG_HIDDEN_ITEM_TRICK_HOUSE_NUGGET;
     *specVar = flag;
     FlagSet(flag);
 }
@@ -1350,7 +1382,7 @@ void SetTrickHouseNuggetFlag(void)
 void ResetTrickHouseNuggetFlag(void)
 {
     u16 *specVar = &gSpecialVar_0x8004;
-    u16 flag = 0x259;
+    u16 flag = FLAG_HIDDEN_ITEM_TRICK_HOUSE_NUGGET;
     *specVar = flag;
     FlagClear(flag);
 }
@@ -1485,7 +1517,7 @@ void sub_810F118(u8 taskId)
     if (JOY_NEW(B_BUTTON))
     {
         Menu_DestroyCursor();
-        gSpecialVar_Result = 0x7f;
+        gSpecialVar_Result = MULTI_B_PRESSED;
         PlaySE(SE_SELECT);
         sub_810EEDC();
         Menu_EraseWindowRect(0, 0, 29, 12);
@@ -1499,7 +1531,7 @@ or decreasing the amount of references to i.*/
 bool8 sub_810F1F4(u8 prevCursorPos, u8 dpadInput)
 {
     u8 i;
-    u8 flag = 0;
+    u8 flag = FALSE;
     u8 newPos = 0;
     if (gUnknown_0203925A < 5)
     {
@@ -1580,7 +1612,7 @@ void GlassWorkshopUpdateScrollIndicators(u8 newPos, u8 maxItems)
 
 void SpawnCameraObject(void)
 {
-    u8 objectEventId = SpawnSpecialObjectEventParameterized(7, MOVEMENT_TYPE_FACE_DOWN, LOCALID_CAMERA, gSaveBlock1.pos.x + 7, gSaveBlock1.pos.y + 7, 3);
+    u8 objectEventId = SpawnSpecialObjectEventParameterized(OBJ_EVENT_GFX_BOY_1, MOVEMENT_TYPE_FACE_DOWN, LOCALID_CAMERA, gSaveBlock1.pos.x + MAP_OFFSET, gSaveBlock1.pos.y + MAP_OFFSET, ELEVATION_DEFAULT);
     gObjectEvents[objectEventId].invisible = TRUE;
     CameraObjectSetFollowedSpriteId(gObjectEvents[objectEventId].spriteId);
 }
@@ -1611,18 +1643,18 @@ void BufferEReaderTrainerName(void)
     GetEreaderTrainerName(gStringVar1);
 }
 
-static const u8 sSlotMachineRandomSeeds[] = {12, 2, 4, 5, 1, 8, 7, 11, 3, 10, 9, 6};
-static const u8 sSlotMachineIds[] = {0, 1, 1, 2, 2, 2, 3, 3, 3, 4, 4, 5};
-static const u8 sSlotMachineServiceDayIds[] = {3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 5, 5};
+static const u8 sSlotMachineRandomSeeds[SLOT_MACHINE_COUNT] = {12, 2, 4, 5, 1, 8, 7, 11, 3, 10, 9, 6};
+static const u8 sSlotMachineIds[SLOT_MACHINE_COUNT] = {SLOT_MACHINE_UNLUCKIEST, SLOT_MACHINE_UNLUCKIER, SLOT_MACHINE_UNLUCKIER, SLOT_MACHINE_UNLUCKY, SLOT_MACHINE_UNLUCKY, SLOT_MACHINE_UNLUCKY, SLOT_MACHINE_LUCKY, SLOT_MACHINE_LUCKY, SLOT_MACHINE_LUCKY, SLOT_MACHINE_LUCKIER, SLOT_MACHINE_LUCKIER, SLOT_MACHINE_LUCKIEST};
+static const u8 sSlotMachineServiceDayIds[SLOT_MACHINE_COUNT] = {SLOT_MACHINE_LUCKY, SLOT_MACHINE_LUCKY, SLOT_MACHINE_LUCKY, SLOT_MACHINE_LUCKY, SLOT_MACHINE_LUCKY, SLOT_MACHINE_LUCKY, SLOT_MACHINE_LUCKIER, SLOT_MACHINE_LUCKIER, SLOT_MACHINE_LUCKIER, SLOT_MACHINE_LUCKIER, SLOT_MACHINE_LUCKIEST, SLOT_MACHINE_LUCKIEST};
 
 u16 GetSlotMachineId(void)
 {
     u32 rnd = gSaveBlock1.dewfordTrends[0].trendiness + gSaveBlock1.dewfordTrends[0].rand + sSlotMachineRandomSeeds[gSpecialVar_0x8004];
-    if (IsPokeNewsActive(2))
+    if (IsPokeNewsActive(POKENEWS_GAME_CORNER))
     {
-        return sSlotMachineServiceDayIds[rnd % 12];
+        return sSlotMachineServiceDayIds[rnd % SLOT_MACHINE_COUNT];
     }
-    return sSlotMachineIds[rnd % 12];
+    return sSlotMachineIds[rnd % SLOT_MACHINE_COUNT];
 }
 
 bool8 FoundAbandonedShipRoom1Key(void)
@@ -1689,7 +1721,7 @@ void GivLeadMonEffortRibbon(void)
 
 bool8 Special_AreLeadMonEVsMaxedOut(void)
 {
-    if (GetMonEVCount(&gPlayerParty[GetLeadMonIndex()]) >= 510)
+    if (GetMonEVCount(&gPlayerParty[GetLeadMonIndex()]) >= MAX_TOTAL_EVS)
     {
         return TRUE;
     }
@@ -1716,13 +1748,13 @@ u8 TryUpdateRusturfTunnelState(void)
 
 void SetShoalItemFlag(u16 unused)
 {
-    FlagSet(0x85f);
+    FlagSet(FLAG_SYS_SHOAL_ITEM);
 }
 
 void LoadWallyZigzagoon(void)
 {
     u16 monData;
-    CreateMon(&gPlayerParty[0], SPECIES_ZIGZAGOON, 7, 0x20, FALSE, 0, FALSE, 0);
+    CreateMon(&gPlayerParty[0], SPECIES_ZIGZAGOON, 7, USE_RANDOM_IVS, FALSE, 0, OT_ID_PLAYER_ID, 0);
     monData = TRUE;
     SetMonData(&gPlayerParty[0], MON_DATA_ABILITY_NUM, &monData);
     monData = MOVE_TACKLE;
@@ -1751,9 +1783,9 @@ bool8 IsStarterInParty(void)
 bool8 CheckFreePokemonStorageSpace(void)
 {
     u16 i, j;
-    for (i=0; i<14; i++)
+    for (i=0; i<TOTAL_BOXES_COUNT; i++)
     {
-        for (j=0; j<30; j++)
+        for (j=0; j<IN_BOX_COUNT; j++)
         {
             if (GetBoxMonData(&gPokemonStorage.boxes[i][j], MON_DATA_SPECIES, NULL) == SPECIES_NONE)
             {
@@ -1766,7 +1798,7 @@ bool8 CheckFreePokemonStorageSpace(void)
 
 bool8 IsPokerusInParty(void)
 {
-    if (!CheckPartyPokerus(gPlayerParty, 0x3f))
+    if (!CheckPartyPokerus(gPlayerParty, (1 << PARTY_SIZE) - 1))
     {
         return FALSE;
     }
@@ -1776,15 +1808,21 @@ bool8 IsPokerusInParty(void)
 static void sub_810F7A8(u8 taskId);
 static void StopCameraShake(u8 taskId);
 
+// Ruby stores its fixed delay in slot 5; slot 3 is a separate pause field.
+#define tHorizontalPan data[0]
+#define tDelayCounter data[1]
+#define tVerticalPan data[4]
+#define tDelay data[5]
+
 void ShakeCamera(void)
 {
     u8 taskId = CreateTask(sub_810F7A8, 9);
-    gTasks[taskId].data[0] = gSpecialVar_0x8005;
-    gTasks[taskId].data[1] = 0;
+    gTasks[taskId].tHorizontalPan = gSpecialVar_0x8005;
+    gTasks[taskId].tDelayCounter = 0;
     gTasks[taskId].data[2] = 0;
     gTasks[taskId].data[3] = 0;
-    gTasks[taskId].data[4] = gSpecialVar_0x8004;
-    gTasks[taskId].data[5] = 5;
+    gTasks[taskId].tVerticalPan = gSpecialVar_0x8004;
+    gTasks[taskId].tDelay = 5;
     SetCameraPanningCallback(NULL);
     PlaySE(SE_M_STRENGTH);
 }
@@ -1792,16 +1830,16 @@ void ShakeCamera(void)
 static void sub_810F7A8(u8 taskId)
 {
     struct Task *task = &gTasks[taskId];
-    task->data[1]++;
-    if ((task->data[1] % task->data[5]) == 0)
+    task->tDelayCounter++;
+    if ((task->tDelayCounter % task->tDelay) == 0)
     {
-        task->data[1] = 0;
+        task->tDelayCounter = 0;
         task->data[2]++;
         if (task->data[3] == 0)
         {
-            task->data[0] = -task->data[0];
-            task->data[4] = -task->data[4];
-            SetCameraPanning(task->data[0], task->data[4]);
+            task->tHorizontalPan = -task->tHorizontalPan;
+            task->tVerticalPan = -task->tVerticalPan;
+            SetCameraPanning(task->tHorizontalPan, task->tVerticalPan);
             if (task->data[2] == 8)
             {
                 StopCameraShake(taskId);
@@ -1810,6 +1848,11 @@ static void sub_810F7A8(u8 taskId)
         }
     }
 }
+
+#undef tHorizontalPan
+#undef tDelayCounter
+#undef tVerticalPan
+#undef tDelay
 
 static void StopCameraShake(u8 taskId)
 {
@@ -1844,7 +1887,7 @@ u8 GetLeadMonIndex(void)
     u8 partyCount = CalculatePlayerPartyCount();
     for (i = 0; i < partyCount; i++)
     {
-        if (GetMonData(&gPlayerParty[i], MON_DATA_SPECIES_OR_EGG, NULL) != SPECIES_EGG && GetMonData(&gPlayerParty[i], MON_DATA_SPECIES_OR_EGG, NULL) != 0)
+        if (GetMonData(&gPlayerParty[i], MON_DATA_SPECIES_OR_EGG, NULL) != SPECIES_EGG && GetMonData(&gPlayerParty[i], MON_DATA_SPECIES_OR_EGG, NULL) != SPECIES_NONE)
             return i;
     }
 
@@ -1900,20 +1943,20 @@ void BufferLottoTicketNumber(void)
     else if (gSpecialVar_Result >= 1000)
     {
         gStringVar1[0] = CHAR_0;
-        ConvertIntToDecimalStringN(gStringVar1 + 1, gSpecialVar_Result, 0, CountDigits(gSpecialVar_Result));
+        ConvertIntToDecimalStringN(gStringVar1 + 1, gSpecialVar_Result, STR_CONV_MODE_LEFT_ALIGN, CountDigits(gSpecialVar_Result));
     }
     else if (gSpecialVar_Result >= 100)
     {
         gStringVar1[0] = CHAR_0;
         gStringVar1[1] = CHAR_0;
-        ConvertIntToDecimalStringN(gStringVar1 + 2, gSpecialVar_Result, 0, CountDigits(gSpecialVar_Result));
+        ConvertIntToDecimalStringN(gStringVar1 + 2, gSpecialVar_Result, STR_CONV_MODE_LEFT_ALIGN, CountDigits(gSpecialVar_Result));
     }
     else if (gSpecialVar_Result >= 10)
     {
         gStringVar1[0] = CHAR_0;
         gStringVar1[1] = CHAR_0;
         gStringVar1[2] = CHAR_0;
-        ConvertIntToDecimalStringN(gStringVar1 + 3, gSpecialVar_Result, 0, CountDigits(gSpecialVar_Result));
+        ConvertIntToDecimalStringN(gStringVar1 + 3, gSpecialVar_Result, STR_CONV_MODE_LEFT_ALIGN, CountDigits(gSpecialVar_Result));
     }
     else
     {
@@ -1921,13 +1964,31 @@ void BufferLottoTicketNumber(void)
         gStringVar1[1] = CHAR_0;
         gStringVar1[2] = CHAR_0;
         gStringVar1[3] = CHAR_0;
-        ConvertIntToDecimalStringN(gStringVar1 + 4, gSpecialVar_Result, 0, CountDigits(gSpecialVar_Result));
+        ConvertIntToDecimalStringN(gStringVar1 + 4, gSpecialVar_Result, STR_CONV_MODE_LEFT_ALIGN, CountDigits(gSpecialVar_Result));
     }
 }
 
-static const u8 sCounterIncrements[] = {2, 1, 2, 1};
-const u8 gUnknown_083F8408[] = {8,  9, 10, 11, 12, 13, 14, 15};
-const u8 gUnknown_083F8410[] = {8, 13, 14, 11, 10, 12, 15,  9};
+#define FANCLUB_BITFIELD (gSaveBlock1.vars[VAR_FANCLUB_FAN_COUNTER - VARS_START])
+#define FANCLUB_COUNTER 0x007F
+
+#define GET_TRAINER_FAN_CLUB_FLAG(flag)  (FANCLUB_BITFIELD >> (flag) & 1)
+#define SET_TRAINER_FAN_CLUB_FLAG(flag)  (FANCLUB_BITFIELD |= 1 << (flag))
+#define FLIP_TRAINER_FAN_CLUB_FLAG(flag) (FANCLUB_BITFIELD ^= 1 << (flag))
+
+#define GET_TRAINER_FAN_CLUB_COUNTER         (FANCLUB_BITFIELD & FANCLUB_COUNTER)
+#define SET_TRAINER_FAN_CLUB_COUNTER(count)  (FANCLUB_BITFIELD = (FANCLUB_BITFIELD & (u16)~FANCLUB_COUNTER) | (count))
+#define INCR_TRAINER_FAN_CLUB_COUNTER(count) (FANCLUB_BITFIELD += (count))
+#define CLEAR_TRAINER_FAN_CLUB_COUNTER       (FANCLUB_BITFIELD &= (u16)~FANCLUB_COUNTER)
+
+static const u8 sCounterIncrements[] =
+{
+    [FANCOUNTER_DEFEATED_DRAKE] = 2,
+    [FANCOUNTER_BATTLED_AT_BASE] = 1,
+    [FANCOUNTER_FINISHED_CONTEST] = 2,
+    [FANCOUNTER_USED_BATTLE_TOWER] = 1,
+};
+const u8 gUnknown_083F8408[] = {FANCLUB_MEMBER1, FANCLUB_MEMBER2, FANCLUB_MEMBER3, FANCLUB_MEMBER4, FANCLUB_MEMBER5, FANCLUB_MEMBER6, FANCLUB_MEMBER7, FANCLUB_MEMBER8};
+const u8 gUnknown_083F8410[] = {FANCLUB_MEMBER1, FANCLUB_MEMBER6, FANCLUB_MEMBER7, FANCLUB_MEMBER4, FANCLUB_MEMBER3, FANCLUB_MEMBER5, FANCLUB_MEMBER8, FANCLUB_MEMBER2};
 
 static bool8 DidPlayerGetFirstFans(void);
 void TryLoseFansFromPlayTime(void);
@@ -1953,7 +2014,7 @@ void TryLoseFansFromPlayTimeAfterLinkBattle(void)
 
 void UpdateTrainerFanClubGameClear(void)
 {
-    if (!((gSaveBlock1.vars[VAR_FANCLUB_FAN_COUNTER - VARS_START] >> 7) & 1))
+    if (!GET_TRAINER_FAN_CLUB_FLAG(FANCLUB_GOT_FIRST_FANS))
     {
         SetPlayerGotFirstFans();
         SetInitialFansOfPlayer();
@@ -1970,43 +2031,43 @@ u8 TryGainNewFanFromCounter(u8 incrementId)
 {
     if (VarGet(VAR_LILYCOVE_FAN_CLUB_STATE) == 2)
     {
-        if ((gSaveBlock1.vars[VAR_FANCLUB_FAN_COUNTER - VARS_START] & 0x7f) + sCounterIncrements[incrementId] >= 20)
+        if (GET_TRAINER_FAN_CLUB_COUNTER + sCounterIncrements[incrementId] >= 20)
         {
             if (GetNumFansOfPlayerInTrainerFanClub() < 3)
             {
                 PlayerGainRandomTrainerFan();
-                gSaveBlock1.vars[VAR_FANCLUB_FAN_COUNTER - VARS_START] &= 0xff80;
+                CLEAR_TRAINER_FAN_CLUB_COUNTER;
             }
             else
             {
-                gSaveBlock1.vars[VAR_FANCLUB_FAN_COUNTER - VARS_START] = (gSaveBlock1.vars[VAR_FANCLUB_FAN_COUNTER - VARS_START] & 0xff80) | 20;
+                SET_TRAINER_FAN_CLUB_COUNTER(20);
             }
         }
         else
         {
-            gSaveBlock1.vars[VAR_FANCLUB_FAN_COUNTER - VARS_START] += sCounterIncrements[incrementId];
+            INCR_TRAINER_FAN_CLUB_COUNTER(sCounterIncrements[incrementId]);
         }
     }
-    return gSaveBlock1.vars[VAR_FANCLUB_FAN_COUNTER - VARS_START] & 0x7f;
+    return GET_TRAINER_FAN_CLUB_COUNTER;
 }
 
 int PlayerGainRandomTrainerFan(void)
 {
     u8 i;
     int idx = 0;
-    for (i=0; i<8; i++)
+    for (i=0; i<NUM_TRAINER_FAN_CLUB_MEMBERS; i++)
     {
-        if (!((gSaveBlock1.vars[VAR_FANCLUB_FAN_COUNTER - VARS_START] >> gUnknown_083F8408[i]) & 0x01))
+        if (!GET_TRAINER_FAN_CLUB_FLAG(gUnknown_083F8408[i]))
         {
             idx = i;
             if (Random() & 1)
             {
-                gSaveBlock1.vars[VAR_FANCLUB_FAN_COUNTER - VARS_START] |= (1 << gUnknown_083F8408[i]);
+                SET_TRAINER_FAN_CLUB_FLAG(gUnknown_083F8408[i]);
                 return idx;
             }
         }
     }
-    gSaveBlock1.vars[VAR_FANCLUB_FAN_COUNTER - VARS_START] |= (1 << gUnknown_083F8408[idx]);
+    SET_TRAINER_FAN_CLUB_FLAG(gUnknown_083F8408[idx]);
     return idx;
 }
 
@@ -2018,21 +2079,21 @@ int PlayerLoseRandomTrainerFan(void)
     {
         return 0;
     }
-    for (i=0; i<8; i++)
+    for (i=0; i<NUM_TRAINER_FAN_CLUB_MEMBERS; i++)
     {
-        if ((gSaveBlock1.vars[VAR_FANCLUB_FAN_COUNTER - VARS_START] >> gUnknown_083F8410[i]) & 1)
+        if (GET_TRAINER_FAN_CLUB_FLAG(gUnknown_083F8410[i]))
         {
             idx = i;
             if (Random() & 1)
             {
-                gSaveBlock1.vars[VAR_FANCLUB_FAN_COUNTER - VARS_START] ^= (1 << gUnknown_083F8410[i]);
+                FLIP_TRAINER_FAN_CLUB_FLAG(gUnknown_083F8410[i]);
                 return idx;
             }
         }
     }
-    if ((gSaveBlock1.vars[VAR_FANCLUB_FAN_COUNTER - VARS_START] >> gUnknown_083F8410[idx]) & 1)
+    if (GET_TRAINER_FAN_CLUB_FLAG(gUnknown_083F8410[idx]))
     {
-        gSaveBlock1.vars[VAR_FANCLUB_FAN_COUNTER - VARS_START] ^= (1 << gUnknown_083F8410[idx]);
+        FLIP_TRAINER_FAN_CLUB_FLAG(gUnknown_083F8410[idx]);
     }
     return idx;
 }
@@ -2041,9 +2102,9 @@ u16 GetNumFansOfPlayerInTrainerFanClub(void)
 {
     u8 i;
     u8 numFans = 0;
-    for (i = 0; i < 8; i++)
+    for (i = 0; i < NUM_TRAINER_FAN_CLUB_MEMBERS; i++)
     {
-        if ((gSaveBlock1.vars[VAR_FANCLUB_FAN_COUNTER - VARS_START] >> (i + 8)) & 1)
+        if (GET_TRAINER_FAN_CLUB_FLAG(i + FANCLUB_MEMBER1))
         {
             numFans++;
         }
@@ -2057,14 +2118,14 @@ void TryLoseFansFromPlayTime(void)
     u8 i = 0;
     if (gSaveBlock2.playTimeHours < 999)
     {
-        while (1)
+        while (TRUE)
         {
             if (GetNumFansOfPlayerInTrainerFanClub() < 5)
             {
                 gSaveBlock1.vars[VAR_FANCLUB_LOSE_FAN_TIMER - VARS_START] = gSaveBlock2.playTimeHours;
                 break;
             }
-            else if (i == 8)
+            else if (i == NUM_TRAINER_FAN_CLUB_MEMBERS)
             {
                 break;
             }
@@ -2081,14 +2142,14 @@ void TryLoseFansFromPlayTime(void)
 
 bool8 IsFanClubMemberFanOfPlayer(void)
 {
-    return (gSaveBlock1.vars[VAR_FANCLUB_FAN_COUNTER - VARS_START] >> gSpecialVar_0x8004) & 0x01;
+    return GET_TRAINER_FAN_CLUB_FLAG(gSpecialVar_0x8004);
 }
 
 static void SetInitialFansOfPlayer(void)
 {
-    gSaveBlock1.vars[VAR_FANCLUB_FAN_COUNTER - VARS_START] |= 0x2000;
-    gSaveBlock1.vars[VAR_FANCLUB_FAN_COUNTER - VARS_START] |= 0x100;
-    gSaveBlock1.vars[VAR_FANCLUB_FAN_COUNTER - VARS_START] |= 0x400;
+    SET_TRAINER_FAN_CLUB_FLAG(FANCLUB_MEMBER6);
+    SET_TRAINER_FAN_CLUB_FLAG(FANCLUB_MEMBER1);
+    SET_TRAINER_FAN_CLUB_FLAG(FANCLUB_MEMBER3);
 }
 
 void sub_810FE1C(void *linkRecords, u8 whichLinkTrainer, u8 whichNPCTrainer);
@@ -2099,31 +2160,31 @@ void BufferStreakTrainerText(void)
     u8 whichNPCTrainer = 0;
     switch (gSpecialVar_0x8004)
     {
-        case 8:
+        case FANCLUB_MEMBER1:
             break;
-        case 9:
+        case FANCLUB_MEMBER2:
             break;
-        case 10:
+        case FANCLUB_MEMBER3:
             whichLinkTrainer = 0;
             whichNPCTrainer = 3;
             break;
-        case 11:
+        case FANCLUB_MEMBER4:
             whichLinkTrainer = 0;
             whichNPCTrainer = 1;
             break;
-        case 12:
+        case FANCLUB_MEMBER5:
             whichLinkTrainer = 1;
             whichNPCTrainer = 0;
             break;
-        case 13:
+        case FANCLUB_MEMBER6:
             whichLinkTrainer = 0;
             whichNPCTrainer = 4;
             break;
-        case 14:
+        case FANCLUB_MEMBER7:
             whichLinkTrainer = 1;
             whichNPCTrainer = 5;
             break;
-        case 15:
+        case FANCLUB_MEMBER8:
             break;
     }
     sub_810FE1C(gSaveBlock1.linkBattleRecords, whichLinkTrainer, whichNPCTrainer);
@@ -2131,7 +2192,7 @@ void BufferStreakTrainerText(void)
 
 void sub_810FE1C(void *linkRecords, u8 whichLinkTrainer, u8 whichNPCTrainer)
 {
-    u8 *curRecord = (linkRecords + 16 * whichLinkTrainer);
+    u8 *curRecord = (linkRecords + sizeof(struct LinkBattleRecord) * whichLinkTrainer);
     if (*curRecord == EOS)
     {
         switch (whichNPCTrainer)
@@ -2161,11 +2222,11 @@ void sub_810FE1C(void *linkRecords, u8 whichLinkTrainer, u8 whichNPCTrainer)
     }
     else
     {
-        StringCopyN(gStringVar1, curRecord, 7);
-        gStringVar1[7] = EOS;
-        if (gStringVar1[0] == 0xfc && gStringVar1[1] == 0x15)
+        StringCopyN(gStringVar1, curRecord, PLAYER_NAME_LENGTH);
+        gStringVar1[PLAYER_NAME_LENGTH] = EOS;
+        if (gStringVar1[0] == EXT_CTRL_CODE_BEGIN && gStringVar1[1] == EXT_CTRL_CODE_JPN)
         {
-            ConvertInternationalString(gStringVar1, 1);
+            ConvertInternationalString(gStringVar1, LANGUAGE_JAPANESE);
         }
     }
 }
@@ -2175,7 +2236,7 @@ void UpdateTrainerFansAfterLinkBattle(void)
     if (VarGet(VAR_LILYCOVE_FAN_CLUB_STATE) == 2)
     {
         TryLoseFansFromPlayTimeAfterLinkBattle();
-        if (gBattleOutcome == 1)
+        if (gBattleOutcome == B_OUTCOME_WON)
         {
             PlayerGainRandomTrainerFan();
         }
@@ -2188,12 +2249,12 @@ void UpdateTrainerFansAfterLinkBattle(void)
 
 static bool8 DidPlayerGetFirstFans(void)
 {
-    return (gSaveBlock1.vars[VAR_FANCLUB_FAN_COUNTER - VARS_START] >> 7) & 0x01;
+    return GET_TRAINER_FAN_CLUB_FLAG(FANCLUB_GOT_FIRST_FANS);
 }
 
 void SetPlayerGotFirstFans(void)
 {
-    gSaveBlock1.vars[VAR_FANCLUB_FAN_COUNTER - VARS_START] |= 0x80;
+    SET_TRAINER_FAN_CLUB_FLAG(FANCLUB_GOT_FIRST_FANS);
 }
 
 u8 Script_TryGainNewFanFromCounter(void)
