@@ -1,4 +1,5 @@
 #include "global.h"
+#include "constants/rgb.h"
 #include "gba/m4a_internal.h"
 #include "intro.h"
 #include "data.h"
@@ -24,6 +25,11 @@
 
 // define register constants for the inline asm
 asm(".include \"constants/gba_constants.inc\"\n");
+
+#define TAG_BICYCLE 1001
+#define TAG_BRENDAN 1002
+#define TAG_MAY     1003
+#define TAG_MOVING_SCENERY 2000
 
 struct IntroCreditsSpriteMetadata
 {
@@ -76,12 +82,24 @@ static void SpriteCB_Bicycle(struct Sprite *sprite);
 void nullsub_83(struct Sprite *sprite);
 static void Task_BicycleBgAnimation(u8 taskId);
 
-static const struct SpriteTemplate sSpriteTemplate_MovingScenery = {
-    2000, 0xFFFF, &gDummyOamData, gDummySpriteAnimTable, NULL, gDummySpriteAffineAnimTable, SpriteCB_MovingScenery
+static const struct SpriteTemplate sSpriteTemplate_MovingScenery =
+{
+    .tileTag = TAG_MOVING_SCENERY,
+    .paletteTag = TAG_NONE,
+    .oam = &gDummyOamData,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCB_MovingScenery
 };
 
-static const struct CompressedSpriteSheet sSpriteSheet_Clouds[] = {
-    { sClouds_Gfx, 0x400, 2000 },
+static const struct CompressedSpriteSheet sSpriteSheet_Clouds[] =
+{
+    {
+        .data = sClouds_Gfx,
+        .size = 0x400,
+        .tag = TAG_MOVING_SCENERY
+    },
     {}
 };
 
@@ -112,20 +130,98 @@ static const union AnimCmd *const sAnims_Clouds[] = {
     sAnim_Cloud_Smallest
 };
 
-static const struct IntroCreditsSpriteMetadata sSpriteMetadata_Clouds[] = {
-    {  0, ST_OAM_SQUARE,      2,   72, 32, 100, 0xc00 },
-    {  0, ST_OAM_SQUARE,      2,  158, 32, 100, 0xc00 },
-    {  1, ST_OAM_SQUARE,      1,  192, 40, 101, 0x800 },
-    {  1, ST_OAM_SQUARE,      1,   56, 40, 101, 0x800 },
-    {  2, ST_OAM_H_RECTANGLE, 0,  100, 44, 102, 0x400 },
-    {  2, ST_OAM_H_RECTANGLE, 0,  152, 44, 102, 0x400 },
-    {  3, ST_OAM_H_RECTANGLE, 0,    8, 46, 103, 0x100 },
-    {  3, ST_OAM_H_RECTANGLE, 0,   56, 46, 103, 0x100 },
-    {  3, ST_OAM_H_RECTANGLE, 0,  240, 46, 103, 0x100 },
+static const struct IntroCreditsSpriteMetadata sSpriteMetadata_Clouds[] =
+{
+    {
+        .animNum = 0,
+        .shape = SPRITE_SHAPE(32x32),
+        .size = SPRITE_SIZE(32x32),
+        .x = 72,
+        .y = 32,
+        .subpriority = 100,
+        .xOff = 0xc00
+    },
+    {
+        .animNum = 0,
+        .shape = SPRITE_SHAPE(32x32),
+        .size = SPRITE_SIZE(32x32),
+        .x = 158,
+        .y = 32,
+        .subpriority = 100,
+        .xOff = 0xc00
+    },
+    {
+        .animNum = 1,
+        .shape = SPRITE_SHAPE(16x16),
+        .size = SPRITE_SIZE(16x16),
+        .x = 192,
+        .y = 40,
+        .subpriority = 101,
+        .xOff = 0x800
+    },
+    {
+        .animNum = 1,
+        .shape = SPRITE_SHAPE(16x16),
+        .size = SPRITE_SIZE(16x16),
+        .x = 56,
+        .y = 40,
+        .subpriority = 101,
+        .xOff = 0x800
+    },
+    {
+        .animNum = 2,
+        .shape = SPRITE_SHAPE(16x8),
+        .size = SPRITE_SIZE(16x8),
+        .x = 100,
+        .y = 44,
+        .subpriority = 102,
+        .xOff = 0x400
+    },
+    {
+        .animNum = 2,
+        .shape = SPRITE_SHAPE(16x8),
+        .size = SPRITE_SIZE(16x8),
+        .x = 152,
+        .y = 44,
+        .subpriority = 102,
+        .xOff = 0x400
+    },
+    {
+        .animNum = 3,
+        .shape = SPRITE_SHAPE(16x8),
+        .size = SPRITE_SIZE(16x8),
+        .x = 8,
+        .y = 46,
+        .subpriority = 103,
+        .xOff = 0x100
+    },
+    {
+        .animNum = 3,
+        .shape = SPRITE_SHAPE(16x8),
+        .size = SPRITE_SIZE(16x8),
+        .x = 56,
+        .y = 46,
+        .subpriority = 103,
+        .xOff = 0x100
+    },
+    {
+        .animNum = 3,
+        .shape = SPRITE_SHAPE(16x8),
+        .size = SPRITE_SIZE(16x8),
+        .x = 240,
+        .y = 46,
+        .subpriority = 103,
+        .xOff = 0x100
+    },
 };
 
-static const struct CompressedSpriteSheet sSpriteSheet_TreesSmall[] = {
-    { sTreesSmall_Gfx, 0x400, 2000 },
+static const struct CompressedSpriteSheet sSpriteSheet_TreesSmall[] =
+{
+    {
+        .data = sTreesSmall_Gfx,
+        .size = 0x400,
+        .tag = TAG_MOVING_SCENERY
+    },
     {}
 };
 
@@ -150,23 +246,125 @@ static const union AnimCmd *const sAnims_Trees[] = {
     sAnim_Trees_2
 };
 
-static const struct IntroCreditsSpriteMetadata sSpriteMetadata_Trees[] = {
-    {  0, ST_OAM_SQUARE,      2,   16, 88, 100, 0x2000 },
-    {  0, ST_OAM_SQUARE,      2,   80, 88, 100, 0x2000 },
-    {  0, ST_OAM_SQUARE,      2,  144, 88, 100, 0x2000 },
-    {  0, ST_OAM_SQUARE,      2,  208, 88, 100, 0x2000 },
-    {  1, ST_OAM_V_RECTANGLE, 2,   40, 88, 101, 0x1000 },
-    {  1, ST_OAM_V_RECTANGLE, 2,  104, 88, 101, 0x1000 },
-    {  1, ST_OAM_V_RECTANGLE, 2,  168, 88, 101, 0x1000 },
-    {  1, ST_OAM_V_RECTANGLE, 2,  232, 88, 101, 0x1000 },
-    {  2, ST_OAM_V_RECTANGLE, 2,   56, 88, 102, 0x800  },
-    {  2, ST_OAM_V_RECTANGLE, 2,  120, 88, 102, 0x800  },
-    {  2, ST_OAM_V_RECTANGLE, 2,  184, 88, 102, 0x800  },
-    {  2, ST_OAM_V_RECTANGLE, 2,  248, 88, 102, 0x800  },
+static const struct IntroCreditsSpriteMetadata sSpriteMetadata_Trees[] =
+{
+    {
+        .animNum = 0,
+        .shape = SPRITE_SHAPE(32x32),
+        .size = SPRITE_SIZE(32x32),
+        .x = 16,
+        .y = 88,
+        .subpriority = 100,
+        .xOff = 0x2000,
+    },
+    {
+        .animNum = 0,
+        .shape = SPRITE_SHAPE(32x32),
+        .size = SPRITE_SIZE(32x32),
+        .x = 80,
+        .y = 88,
+        .subpriority = 100,
+        .xOff = 0x2000,
+    },
+    {
+        .animNum = 0,
+        .shape = SPRITE_SHAPE(32x32),
+        .size = SPRITE_SIZE(32x32),
+        .x = 144,
+        .y = 88,
+        .subpriority = 100,
+        .xOff = 0x2000,
+    },
+    {
+        .animNum = 0,
+        .shape = SPRITE_SHAPE(32x32),
+        .size = SPRITE_SIZE(32x32),
+        .x = 208,
+        .y = 88,
+        .subpriority = 100,
+        .xOff = 0x2000,
+    },
+    {
+        .animNum = 1,
+        .shape = SPRITE_SHAPE(16x32),
+        .size = SPRITE_SIZE(16x32),
+        .x = 40,
+        .y = 88,
+        .subpriority = 101,
+        .xOff = 0x1000,
+    },
+    {
+        .animNum = 1,
+        .shape = SPRITE_SHAPE(16x32),
+        .size = SPRITE_SIZE(16x32),
+        .x = 104,
+        .y = 88,
+        .subpriority = 101,
+        .xOff = 0x1000,
+    },
+    {
+        .animNum = 1,
+        .shape = SPRITE_SHAPE(16x32),
+        .size = SPRITE_SIZE(16x32),
+        .x = 168,
+        .y = 88,
+        .subpriority = 101,
+        .xOff = 0x1000,
+    },
+    {
+        .animNum = 1,
+        .shape = SPRITE_SHAPE(16x32),
+        .size = SPRITE_SIZE(16x32),
+        .x = 232,
+        .y = 88,
+        .subpriority = 101,
+        .xOff = 0x1000,
+    },
+    {
+        .animNum = 2,
+        .shape = SPRITE_SHAPE(16x32),
+        .size = SPRITE_SIZE(16x32),
+        .x = 56,
+        .y = 88,
+        .subpriority = 102,
+        .xOff = 0x800,
+    },
+    {
+        .animNum = 2,
+        .shape = SPRITE_SHAPE(16x32),
+        .size = SPRITE_SIZE(16x32),
+        .x = 120,
+        .y = 88,
+        .subpriority = 102,
+        .xOff = 0x800,
+    },
+    {
+        .animNum = 2,
+        .shape = SPRITE_SHAPE(16x32),
+        .size = SPRITE_SIZE(16x32),
+        .x = 184,
+        .y = 88,
+        .subpriority = 102,
+        .xOff = 0x800,
+    },
+    {
+        .animNum = 2,
+        .shape = SPRITE_SHAPE(16x32),
+        .size = SPRITE_SIZE(16x32),
+        .x = 248,
+        .y = 88,
+        .subpriority = 102,
+        .xOff = 0x800,
+    }
 };
 
-static const struct CompressedSpriteSheet sSpriteSheet_HouseSilhouette[] = {
-    { sHouseSilhouette_Gfx, 0x400, 2000 },
+static const struct CompressedSpriteSheet sSpriteSheet_HouseSilhouette[] =
+{
+    {
+        .data = sHouseSilhouette_Gfx,
+        .size = 0x400,
+        .tag = TAG_MOVING_SCENERY
+    },
     {}
 };
 
@@ -179,17 +377,70 @@ static const union AnimCmd *const sAnims_HouseSilhouette[] = {
     sAnim_HouseSilhouette
 };
 
-static const struct IntroCreditsSpriteMetadata sSpriteMetadata_HouseSilhouette[] = {
-    { 0, ST_OAM_SQUARE, 2,   24, 88, 100, 0x1000 },
-    { 0, ST_OAM_SQUARE, 2,   64, 88, 100, 0x1000 },
-    { 0, ST_OAM_SQUARE, 2,  104, 88, 100, 0x1000 },
-    { 0, ST_OAM_SQUARE, 2,  144, 88, 100, 0x1000 },
-    { 0, ST_OAM_SQUARE, 2,  184, 88, 100, 0x1000 },
-    { 0, ST_OAM_SQUARE, 2,  224, 88, 100, 0x1000 },
+static const struct IntroCreditsSpriteMetadata sSpriteMetadata_HouseSilhouette[] =
+{
+    {
+        .animNum = 0,
+        .shape = SPRITE_SHAPE(32x32),
+        .size = SPRITE_SIZE(32x32),
+        .x = 24,
+        .y = 88,
+        .subpriority = 100,
+        .xOff = 0x1000,
+    },
+    {
+        .animNum = 0,
+        .shape = SPRITE_SHAPE(32x32),
+        .size = SPRITE_SIZE(32x32),
+        .x = 64,
+        .y = 88,
+        .subpriority = 100,
+        .xOff = 0x1000,
+    },
+    {
+        .animNum = 0,
+        .shape = SPRITE_SHAPE(32x32),
+        .size = SPRITE_SIZE(32x32),
+        .x = 104,
+        .y = 88,
+        .subpriority = 100,
+        .xOff = 0x1000,
+    },
+    {
+        .animNum = 0,
+        .shape = SPRITE_SHAPE(32x32),
+        .size = SPRITE_SIZE(32x32),
+        .x = 144,
+        .y = 88,
+        .subpriority = 100,
+        .xOff = 0x1000,
+    },
+    {
+        .animNum = 0,
+        .shape = SPRITE_SHAPE(32x32),
+        .size = SPRITE_SIZE(32x32),
+        .x = 184,
+        .y = 88,
+        .subpriority = 100,
+        .xOff = 0x1000,
+    },
+    {
+        .animNum = 0,
+        .shape = SPRITE_SHAPE(32x32),
+        .size = SPRITE_SIZE(32x32),
+        .x = 224,
+        .y = 88,
+        .subpriority = 100,
+        .xOff = 0x1000,
+    }
 };
 
-static const struct OamData sOamData_Player = {
-    .y = 160, .shape = ST_OAM_SQUARE, .size = 3, .priority = 1
+static const struct OamData sOamData_Player =
+{
+    .y = DISPLAY_HEIGHT,
+    .shape = SPRITE_SHAPE(64x64),
+    .size = SPRITE_SIZE(64x64),
+    .priority = 1
 };
 
 static const union AnimCmd sAnim_Player[] = {
@@ -204,16 +455,34 @@ static const union AnimCmd *const sAnims_Player[] = {
     sAnim_Player
 };
 
-static const struct SpriteTemplate sSpriteTemplate_Brendan = {
-    1002, 1002, &sOamData_Player, sAnims_Player, NULL, gDummySpriteAffineAnimTable, SpriteCB_Player
+static const struct SpriteTemplate sSpriteTemplate_Brendan =
+{
+    .tileTag = TAG_BRENDAN,
+    .paletteTag = TAG_BRENDAN,
+    .oam = &sOamData_Player,
+    .anims = sAnims_Player,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCB_Player
 };
 
-static const struct SpriteTemplate sSpriteTemplate_May = {
-    1003, 1003, &sOamData_Player, sAnims_Player, NULL, gDummySpriteAffineAnimTable, SpriteCB_Player
+static const struct SpriteTemplate sSpriteTemplate_May =
+{
+    .tileTag = TAG_MAY,
+    .paletteTag = TAG_MAY,
+    .oam = &sOamData_Player,
+    .anims = sAnims_Player,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCB_Player
 };
 
-static const struct OamData sOamData_Bicycle = {
-    .y = 160, .shape = ST_OAM_H_RECTANGLE, .size = 3, .priority = 1
+static const struct OamData sOamData_Bicycle =
+{
+    .y = DISPLAY_HEIGHT,
+    .shape = SPRITE_SHAPE(64x32),
+    .size = SPRITE_SIZE(64x32),
+    .priority = 1
 };
 
 static const union AnimCmd sAnim_Bicycle[] = {
@@ -228,16 +497,34 @@ static const union AnimCmd *const sAnims_Bicycle[] = {
     sAnim_Bicycle
 };
 
-static const struct SpriteTemplate sSpriteTemplate_BrendanBicycle = {
-    1001, 1002, &sOamData_Bicycle, sAnims_Bicycle, NULL, gDummySpriteAffineAnimTable, SpriteCB_Bicycle
+static const struct SpriteTemplate sSpriteTemplate_BrendanBicycle =
+{
+    .tileTag = TAG_BICYCLE,
+    .paletteTag = TAG_BRENDAN,
+    .oam = &sOamData_Bicycle,
+    .anims = sAnims_Bicycle,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCB_Bicycle
 };
 
-static const struct SpriteTemplate sSpriteTemplate_MayBicycle = {
-    1001, 1003, &sOamData_Bicycle, sAnims_Bicycle, NULL, gDummySpriteAffineAnimTable, SpriteCB_Bicycle
+static const struct SpriteTemplate sSpriteTemplate_MayBicycle =
+{
+    .tileTag = TAG_BICYCLE,
+    .paletteTag = TAG_MAY,
+    .oam = &sOamData_Bicycle,
+    .anims = sAnims_Bicycle,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCB_Bicycle
 };
 
-const struct OamData gOamData_8416D5C = {
-    .y = 160, .shape = ST_OAM_SQUARE, .size = 3, .priority = 1
+const struct OamData gOamData_8416D5C =
+{
+    .y = DISPLAY_HEIGHT,
+    .shape = SPRITE_SHAPE(64x64),
+    .size = SPRITE_SIZE(64x64),
+    .priority = 1
 };
 
 const union AnimCmd gSpriteAnim_8416D64[] = {
@@ -255,50 +542,92 @@ const union AnimCmd *const gSpriteAnimTable_8416D74[] = {
     gSpriteAnim_8416D6C
 };
 
-const struct SpriteTemplate gSpriteTemplate_8416D7C = {
-    1004, 1004, &gOamData_8416D5C, gSpriteAnimTable_8416D74, NULL, gDummySpriteAffineAnimTable, nullsub_83
+const struct SpriteTemplate gSpriteTemplate_8416D7C =
+{
+    .tileTag = 1004,
+    .paletteTag = 1004,
+    .oam = &gOamData_8416D5C,
+    .anims = gSpriteAnimTable_8416D74,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = nullsub_83
 };
 
-const struct SpriteTemplate gSpriteTemplate_8416D94 = {
-    1005, 1005, &gOamData_8416D5C, gSpriteAnimTable_8416D74, NULL, gDummySpriteAffineAnimTable, nullsub_83
+const struct SpriteTemplate gSpriteTemplate_8416D94 =
+{
+    .tileTag = 1005,
+    .paletteTag = 1005,
+    .oam = &gOamData_8416D5C,
+    .anims = gSpriteAnimTable_8416D74,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = nullsub_83
 };
 
-const struct CompressedSpriteSheet gSpriteSheet_CreditsBrendan[] = {
-    { sBrendanCredits_Gfx, 0x3800, 1002 },
+const struct CompressedSpriteSheet gSpriteSheet_CreditsBrendan[] =
+{
+    {
+        .data = sBrendanCredits_Gfx,
+        .size = 0x3800,
+        .tag = TAG_BRENDAN
+    },
     {}
 };
-const struct CompressedSpriteSheet gSpriteSheet_CreditsMay[] = {
-    { sMayCredits_Gfx, 0x3800, 1003 },
+const struct CompressedSpriteSheet gSpriteSheet_CreditsMay[] =
+{
+    {
+        .data = sMayCredits_Gfx,
+        .size = 0x3800,
+        .tag = TAG_MAY
+    },
     {}
 };
-const struct CompressedSpriteSheet gSpriteSheet_IntroBicycle[] = {
-    { sBicycle_Gfx, 0x1000, 1001 },
+const struct CompressedSpriteSheet gSpriteSheet_IntroBicycle[] =
+{
+    {
+        .data = sBicycle_Gfx,
+        .size = 0x1000,
+        .tag = TAG_BICYCLE
+    },
     {}
 };
-const struct CompressedSpriteSheet gIntro2LatiosSpriteSheet[] = {
-    { sLatios_Gfx, 0x1000, 1004 },
-    {}
+const struct CompressedSpriteSheet gIntro2LatiosSpriteSheet[] =
+{
+    { .data = sLatios_Gfx, .size = 0x1000, .tag = 1004 },
+    {},
 };
-const struct CompressedSpriteSheet gIntro2LatiasSpriteSheet[] = {
-    { sLatias_Gfx, 0x1000, 1005 },
+const struct CompressedSpriteSheet gIntro2LatiasSpriteSheet[] =
+{
+    { .data = sLatias_Gfx, .size = 0x1000, .tag = 1005 },
+    {},
+};
+
+const struct SpritePalette gSpritePalettes_Credits[] =
+{
+    { .data = sBrendanCredits_Pal, .tag = TAG_BRENDAN },
+    { .data = sMayCredits_Pal, .tag = TAG_MAY },
+    { .data = sLatios_Pal, .tag = 1004 },
+    { .data = sLatias_Pal, .tag = 1005 },
+    {},
+};
+
+const struct CompressedSpriteSheet gSpriteSheet_CreditsRivalBrendan[] =
+{
+    {
+        .data = sBrendanCredits_Gfx,
+        .size = 0x2000,
+        .tag = TAG_BRENDAN
+    },
     {}
 };
 
-const struct SpritePalette gSpritePalettes_Credits[] = {
-    {sBrendanCredits_Pal, 1002},
-    {sMayCredits_Pal,     1003},
-    {sLatios_Pal,  1004},
-    {sLatias_Pal,  1005},
-    {}
-};
-
-const struct CompressedSpriteSheet gSpriteSheet_CreditsRivalBrendan[] = {
-    { sBrendanCredits_Gfx, 0x2000, 1002},
-    {}
-};
-
-const struct CompressedSpriteSheet gSpriteSheet_CreditsRivalMay[] = {
-    { sMayCredits_Gfx, 0x2000, 1003},
+const struct CompressedSpriteSheet gSpriteSheet_CreditsRivalMay[] =
+{
+    {
+        .data = sMayCredits_Gfx,
+        .size = 0x2000,
+        .tag = TAG_MAY
+    },
     {}
 };
 
@@ -313,30 +642,30 @@ static void CreateTreeSprites(void);
 
 void LoadIntroPart2Graphics(u8 scenery)
 {
-    LZ77UnCompVram(&sGrass_Gfx, (void *)(VRAM + 0x4000));
-    LZ77UnCompVram(&sGrass_Tilemap, (void *)(VRAM + 0x7800));
-    LoadPalette(&sGrass_Pal, 240, 32);
+    LZ77UnCompVram(&sGrass_Gfx, (void *)(BG_CHAR_ADDR(1)));
+    LZ77UnCompVram(&sGrass_Tilemap, (void *)(BG_SCREEN_ADDR(15)));
+    LoadPalette(&sGrass_Pal, BG_PLTT_ID(15), sizeof(sGrass_Pal));
     switch (scenery)
     {
     case 0:
     default:
         LZ77UnCompVram(&sCloudsBg_Gfx, (void *)(VRAM));
-        LZ77UnCompVram(&sCloudsBg_Tilemap, (void *)(VRAM + 0x3000));
-        LoadPalette(&sCloudsBg_Pal, 0, 96);
+        LZ77UnCompVram(&sCloudsBg_Tilemap, (void *)(BG_SCREEN_ADDR(6)));
+        LoadPalette(&sCloudsBg_Pal, BG_PLTT_ID(0), sizeof(sCloudsBg_Pal));
         LoadCompressedSpriteSheet(sSpriteSheet_Clouds);
-        LoadPalette(&sClouds_Pal, 256, 32);
+        LoadPalette(&sClouds_Pal, OBJ_PLTT_ID(0), sizeof(sClouds_Pal));
         CreateCloudSprites();
         break;
     case 1:
         LZ77UnCompVram(&sTrees_Gfx, (void *)(VRAM));
-        LZ77UnCompVram(&sTrees_Tilemap, (void *)(VRAM + 0x3000));
-        LoadPalette(&sTrees_Pal, 0, 32);
+        LZ77UnCompVram(&sTrees_Tilemap, (void *)(BG_SCREEN_ADDR(6)));
+        LoadPalette(&sTrees_Pal, BG_PLTT_ID(0), sizeof(sTrees_Pal));
         LoadCompressedSpriteSheet(sSpriteSheet_TreesSmall);
-        LoadPalette(&sTreesSmall_Pal, 256, 32);
+        LoadPalette(&sTreesSmall_Pal, OBJ_PLTT_ID(0), sizeof(sTreesSmall_Pal));
         CreateTreeSprites();
         break;
     }
-    gIntroCredits_MovingSceneryState = 0;
+    gIntroCredits_MovingSceneryState = INTROCRED_SCENERY_NORMAL;
     gReservedSpritePaletteCount = 8;
 }
 
@@ -344,17 +673,17 @@ void SetIntroPart2BgCnt(u8 scenery)
 {
     if (scenery == 1)
     {
-        REG_BG3CNT = 0x603;
-        REG_BG2CNT = 0x702;
-        REG_BG1CNT = 0xF05;
-        REG_DISPCNT = 0x1E40;
+        REG_BG3CNT = BGCNT_PRIORITY(3) | BGCNT_CHARBASE(0) | BGCNT_16COLOR | BGCNT_SCREENBASE(6) | BGCNT_TXT256x256;
+        REG_BG2CNT = BGCNT_PRIORITY(2) | BGCNT_CHARBASE(0) | BGCNT_16COLOR | BGCNT_SCREENBASE(7) | BGCNT_TXT256x256;
+        REG_BG1CNT = BGCNT_PRIORITY(1) | BGCNT_CHARBASE(1) | BGCNT_16COLOR | BGCNT_SCREENBASE(15) | BGCNT_TXT256x256;
+        REG_DISPCNT = DISPCNT_MODE_0 | DISPCNT_OBJ_1D_MAP | DISPCNT_BG1_ON | DISPCNT_BG2_ON | DISPCNT_BG3_ON | DISPCNT_OBJ_ON;
     }
     else
     {
-        REG_BG3CNT = 0x603;
-        REG_BG2CNT = 0x702;
-        REG_BG1CNT = 0xF05;
-        REG_DISPCNT = 0x1E40;
+        REG_BG3CNT = BGCNT_PRIORITY(3) | BGCNT_CHARBASE(0) | BGCNT_16COLOR | BGCNT_SCREENBASE(6) | BGCNT_TXT256x256;
+        REG_BG2CNT = BGCNT_PRIORITY(2) | BGCNT_CHARBASE(0) | BGCNT_16COLOR | BGCNT_SCREENBASE(7) | BGCNT_TXT256x256;
+        REG_BG1CNT = BGCNT_PRIORITY(1) | BGCNT_CHARBASE(1) | BGCNT_16COLOR | BGCNT_SCREENBASE(15) | BGCNT_TXT256x256;
+        REG_DISPCNT = DISPCNT_MODE_0 | DISPCNT_OBJ_1D_MAP | DISPCNT_BG1_ON | DISPCNT_BG2_ON | DISPCNT_BG3_ON | DISPCNT_OBJ_ON;
     }
 }
 
@@ -362,77 +691,88 @@ static void CreateHouseSprites(void);
 
 void LoadCreditsSceneGraphics(u8 scene)
 {
-    LZ77UnCompVram(&sGrass_Gfx, (void *)(VRAM + 0x4000));
-    LZ77UnCompVram(&sGrass_Tilemap, (void *)(VRAM + 0x7800));
+    LZ77UnCompVram(&sGrass_Gfx, (void *)(BG_CHAR_ADDR(1)));
+    LZ77UnCompVram(&sGrass_Tilemap, (void *)(BG_SCREEN_ADDR(15)));
     switch (scene)
     {
-    case 0:
+    case SCENE_OCEAN_MORNING:
     default:
-        LoadPalette(&sGrass_Pal, 240, 32);
+        LoadPalette(&sGrass_Pal, BG_PLTT_ID(15), sizeof(sGrass_Pal));
         LZ77UnCompVram(&sCloudsBg_Gfx, (void *)(VRAM));
-        LZ77UnCompVram(&sCloudsBg_Tilemap, (void *)(VRAM + 0x3000));
-        LoadPalette(&sCloudsBg_Pal, 0, 96);
+        LZ77UnCompVram(&sCloudsBg_Tilemap, (void *)(BG_SCREEN_ADDR(6)));
+        LoadPalette(&sCloudsBg_Pal, BG_PLTT_ID(0), sizeof(sCloudsBg_Pal));
         LoadCompressedSpriteSheet(sSpriteSheet_Clouds);
-        LZ77UnCompVram(&sClouds_Gfx, (void *)(VRAM + 0x10000));
-        LoadPalette(&sClouds_Pal, 256, 32);
+        LZ77UnCompVram(&sClouds_Gfx, (void *)(OBJ_VRAM0));
+        LoadPalette(&sClouds_Pal, OBJ_PLTT_ID(0), sizeof(sClouds_Pal));
         CreateCloudSprites();
         break;
-    case 1:
-        LoadPalette(&sGrassSunset_Pal, 240, 32);
+    case SCENE_OCEAN_SUNSET:
+        LoadPalette(&sGrassSunset_Pal, BG_PLTT_ID(15), sizeof(sGrassSunset_Pal));
         LZ77UnCompVram(&sCloudsBg_Gfx, (void *)(VRAM));
-        LZ77UnCompVram(&sCloudsBg_Tilemap, (void *)(VRAM + 0x3000));
-        LoadPalette(&sCloudsBgSunset_Pal, 0, 96);
+        LZ77UnCompVram(&sCloudsBg_Tilemap, (void *)(BG_SCREEN_ADDR(6)));
+        LoadPalette(&sCloudsBgSunset_Pal, BG_PLTT_ID(0), sizeof(sCloudsBgSunset_Pal));
         LoadCompressedSpriteSheet(sSpriteSheet_Clouds);
-        LZ77UnCompVram(&sClouds_Gfx, (void *)(VRAM + 0x10000));
-        LoadPalette(&sCloudsSunset_Pal, 256, 32);
+        LZ77UnCompVram(&sClouds_Gfx, (void *)(OBJ_VRAM0));
+        LoadPalette(&sCloudsSunset_Pal, OBJ_PLTT_ID(0), sizeof(sCloudsSunset_Pal));
         CreateCloudSprites();
         break;
-    case 2:
-    case 3:
-        LoadPalette(&sGrassSunset_Pal, 240, 32);
+    case SCENE_FOREST_RIVAL_ARRIVE:
+    case SCENE_FOREST_CATCH_RIVAL:
+        LoadPalette(&sGrassSunset_Pal, BG_PLTT_ID(15), sizeof(sGrassSunset_Pal));
         LZ77UnCompVram(&sTrees_Gfx, (void *)(VRAM));
-        LZ77UnCompVram(&sTrees_Tilemap, (void *)(VRAM + 0x3000));
-        LoadPalette(&sTreesSunset_Pal, 0, 32);
+        LZ77UnCompVram(&sTrees_Tilemap, (void *)(BG_SCREEN_ADDR(6)));
+        LoadPalette(&sTreesSunset_Pal, BG_PLTT_ID(0), sizeof(sTreesSunset_Pal));
         LoadCompressedSpriteSheet(sSpriteSheet_TreesSmall);
-        LoadPalette(&sTreesSunset_Pal, 256, 32);
+        LoadPalette(&sTreesSunset_Pal, OBJ_PLTT_ID(0), sizeof(sTreesSunset_Pal));
         CreateTreeSprites();
         break;
-    case 4:
-        LoadPalette(&sGrassNight_Pal, 240, 32);
+    case SCENE_CITY_NIGHT:
+        LoadPalette(&sGrassNight_Pal, BG_PLTT_ID(15), sizeof(sGrassNight_Pal));
         LZ77UnCompVram(&sHouses_Gfx, (void *)(VRAM));
-        LZ77UnCompVram(&sHouses_Tilemap, (void *)(VRAM + 0x3000));
-        LoadPalette(&sHouses_Pal, 0, 64);
+        LZ77UnCompVram(&sHouses_Tilemap, (void *)(BG_SCREEN_ADDR(6)));
+        LoadPalette(&sHouses_Pal, BG_PLTT_ID(0), sizeof(sHouses_Pal));
         LoadCompressedSpriteSheet(sSpriteSheet_HouseSilhouette);
-        LoadPalette(&sHouseSilhouette_Pal, 256, 32);
+        LoadPalette(&sHouseSilhouette_Pal, OBJ_PLTT_ID(0), sizeof(sHouseSilhouette_Pal));
         CreateHouseSprites();
         break;
     }
     gReservedSpritePaletteCount = 8;
-    gIntroCredits_MovingSceneryState = 0;
+    gIntroCredits_MovingSceneryState = INTROCRED_SCENERY_NORMAL;
 }
 
 void SetCreditsSceneBgCnt(u8 scene)
 {
-    REG_BG3CNT = 0x603;
-    REG_BG2CNT = 0x702;
-    REG_BG1CNT = 0xF05;
-    REG_DISPCNT = 0x1F40;
+    REG_BG3CNT = BGCNT_PRIORITY(3) | BGCNT_CHARBASE(0) | BGCNT_16COLOR | BGCNT_SCREENBASE(6) | BGCNT_TXT256x256;
+    REG_BG2CNT = BGCNT_PRIORITY(2) | BGCNT_CHARBASE(0) | BGCNT_16COLOR | BGCNT_SCREENBASE(7) | BGCNT_TXT256x256;
+    REG_BG1CNT = BGCNT_PRIORITY(1) | BGCNT_CHARBASE(1) | BGCNT_16COLOR | BGCNT_SCREENBASE(15) | BGCNT_TXT256x256;
+    REG_DISPCNT = DISPCNT_MODE_0 | DISPCNT_OBJ_1D_MAP | DISPCNT_BG_ALL_ON | DISPCNT_OBJ_ON;
 }
+
+#define tMode     data[0] // Can be 0-2, but only != 0 matters. Determines vertical movement for bg2
+#define tBg1Speed data[1]
+#define tBg1PosHi data[2]
+#define tBg1PosLo data[3]
+#define tBg2Speed data[4]
+#define tBg2PosHi data[5]
+#define tBg2PosLo data[6]
+#define tBg3Speed data[7]
+#define tBg3PosHi data[8]
+#define tBg3PosLo data[9]
 
 u8 CreateBicycleBgAnimationTask(u8 mode, u16 bg1Speed, u16 bg2Speed, u16 bg3Speed)
 {
     u8 taskId = CreateTask(&Task_BicycleBgAnimation, 0);
 
-    gTasks[taskId].data[0] = mode;
-    gTasks[taskId].data[1] = bg1Speed;
-    gTasks[taskId].data[2] = 0;
-    gTasks[taskId].data[3] = 0;
-    gTasks[taskId].data[4] = bg2Speed;
-    gTasks[taskId].data[5] = 0;
-    gTasks[taskId].data[6] = 0;
-    gTasks[taskId].data[7] = bg3Speed;
-    gTasks[taskId].data[8] = 8;
-    gTasks[taskId].data[9] = 0;
+    gTasks[taskId].tMode = mode;
+    gTasks[taskId].tBg1Speed = bg1Speed;
+    gTasks[taskId].tBg1PosHi = 0;
+    gTasks[taskId].tBg1PosLo = 0;
+    gTasks[taskId].tBg2Speed = bg2Speed;
+    gTasks[taskId].tBg2PosHi = 0;
+    gTasks[taskId].tBg2PosLo = 0;
+    gTasks[taskId].tBg3Speed = bg3Speed;
+    gTasks[taskId].tBg3PosHi = 8;
+    gTasks[taskId].tBg3PosLo = 0;
     Task_BicycleBgAnimation(taskId);
     return taskId;
 }
@@ -444,42 +784,53 @@ static void Task_BicycleBgAnimation(u8 taskId)
     s16 bg3Speed;
     s32 offset;
 
-    bg1Speed = gTasks[taskId].data[1];
+    bg1Speed = gTasks[taskId].tBg1Speed;
     if (bg1Speed != 0)
     {
-        offset = (gTasks[taskId].data[2] << 16) + (u16)gTasks[taskId].data[3];
+        offset = (gTasks[taskId].tBg1PosHi << 16) + (u16)gTasks[taskId].tBg1PosLo;
         offset -= 16 * (u16)bg1Speed;
-        gTasks[taskId].data[2] = offset >> 16;
-        gTasks[taskId].data[3] = offset;
-        REG_BG1HOFS = gTasks[taskId].data[2];
+        gTasks[taskId].tBg1PosHi = offset >> 16;
+        gTasks[taskId].tBg1PosLo = offset;
+        REG_BG1HOFS = gTasks[taskId].tBg1PosHi;
         REG_BG1VOFS = gIntroCredits_MovingSceneryVBase + gIntroCredits_MovingSceneryVOffset;
     }
 
-    bg2Speed = gTasks[taskId].data[4];
+    bg2Speed = gTasks[taskId].tBg2Speed;
     if (bg2Speed != 0)
     {
-        offset = (gTasks[taskId].data[5] << 16) + (u16)gTasks[taskId].data[6];
+        offset = (gTasks[taskId].tBg2PosHi << 16) + (u16)gTasks[taskId].tBg2PosLo;
         offset -= 16 * (u16)bg2Speed;
-        gTasks[taskId].data[5] = offset >> 16;
-        gTasks[taskId].data[6] = offset;
-        REG_BG2HOFS = gTasks[taskId].data[5];
-        if (gTasks[taskId].data[0] != 0)
+        gTasks[taskId].tBg2PosHi = offset >> 16;
+        gTasks[taskId].tBg2PosLo = offset;
+        REG_BG2HOFS = gTasks[taskId].tBg2PosHi;
+        if (gTasks[taskId].tMode != 0)
             REG_BG2VOFS = gIntroCredits_MovingSceneryVBase + gIntroCredits_MovingSceneryVOffset;
         else
             REG_BG2VOFS = gIntroCredits_MovingSceneryVBase;
     }
 
-    bg3Speed = gTasks[taskId].data[7];
+    bg3Speed = gTasks[taskId].tBg3Speed;
     if (bg3Speed != 0)
     {
-        offset = (gTasks[taskId].data[8] << 16) + (u16)gTasks[taskId].data[9];
+        offset = (gTasks[taskId].tBg3PosHi << 16) + (u16)gTasks[taskId].tBg3PosLo;
         offset -= 16 * (u16)bg3Speed;
-        gTasks[taskId].data[8] = offset >> 16;
-        gTasks[taskId].data[9] = offset;
-        REG_BG3HOFS = gTasks[taskId].data[8];
+        gTasks[taskId].tBg3PosHi = offset >> 16;
+        gTasks[taskId].tBg3PosLo = offset;
+        REG_BG3HOFS = gTasks[taskId].tBg3PosHi;
         REG_BG3VOFS = gIntroCredits_MovingSceneryVBase;
     }
 }
+
+#undef tMode
+#undef tBg1Speed
+#undef tBg1PosHi
+#undef tBg1PosLo
+#undef tBg2Speed
+#undef tBg2PosHi
+#undef tBg2PosLo
+#undef tBg3Speed
+#undef tBg3PosHi
+#undef tBg3PosLo
 
 void CycleSceneryPalette(u8 mode)
 {
@@ -494,51 +845,55 @@ void CycleSceneryPalette(u8 mode)
                 break;
             if (gMain.vblankCounter1 & 4)
             {
-                x = gPlttBufferUnfaded[9];
-                y = gPlttBufferUnfaded[10];
+                x = gPlttBufferUnfaded[BG_PLTT_ID(0) + 9];
+                y = gPlttBufferUnfaded[BG_PLTT_ID(0) + 10];
             }
             else
             {
-                x = gPlttBufferUnfaded[10];
-                y = gPlttBufferUnfaded[9];
+                x = gPlttBufferUnfaded[BG_PLTT_ID(0) + 10];
+                y = gPlttBufferUnfaded[BG_PLTT_ID(0) + 9];
             }
-            LoadPalette(&x, 9, 2);
-            LoadPalette(&y, 10, 2);
+            LoadPalette(&x, BG_PLTT_ID(0) + 9, sizeof(x));
+            LoadPalette(&y, BG_PLTT_ID(0) + 10, sizeof(y));
             break;
         case 2:
             if (gMain.vblankCounter1 & 3 || gPaletteFade.active)
                 break;
             if (gMain.vblankCounter1 & 4)
             {
-                x = 0x3D27;
-                y = 0x295;
+                x = RGB(7, 9, 15);
+                y = RGB(21, 20, 0);
             }
             else
             {
-                x = 0x31C;
-                y = 0x3D27;
+                x = RGB(28, 24, 0);
+                y = RGB(7, 9, 15);
             }
-            LoadPalette(&x, 12, 2);
-            LoadPalette(&y, 13, 2);
+            LoadPalette(&x, BG_PLTT_ID(0) + 12, sizeof(x));
+            LoadPalette(&y, BG_PLTT_ID(0) + 13, sizeof(y));
             break;
         case 1:
             break;
     }
 }
 
+#define tHasVerticalMove data[0]
+#define tXOffset         data[1]
+#define tXPos            data[2]
+
 static void SpriteCB_MovingScenery(struct Sprite *sprite)
 {
-    if (gIntroCredits_MovingSceneryState)
+    if (gIntroCredits_MovingSceneryState != INTROCRED_SCENERY_NORMAL)
     {
         DestroySprite(sprite);
     }
     else
     {
-        s32 x = ((sprite->x << 16) | (u16)sprite->data[2]) + (u16)sprite->data[1];
+        s32 x = ((sprite->x << 16) | (u16)sprite->tXPos) + (u16)sprite->tXOffset;
         sprite->x = x >> 16;
-        sprite->data[2] = x;
-        if (sprite->x > 255) sprite->x = 0xFFE0;
-        if (sprite->data[0])
+        sprite->tXPos = x;
+        if (sprite->x > 255) sprite->x = -32;
+        if (sprite->tHasVerticalMove)
         {
             sprite->y2 = -(gIntroCredits_MovingSceneryVBase + gIntroCredits_MovingSceneryVOffset);
         }
@@ -556,45 +911,51 @@ static void CreateMovingScenerySprites(bool8 hasVerticalMove, const struct Intro
     for(i = 0; i < numSprites; i++)
     {
         u8 sprite = CreateSprite(&sSpriteTemplate_MovingScenery, metadata[i].x, metadata[i].y, metadata[i].subpriority);
-        CalcCenterToCornerVec(&gSprites[sprite], metadata[i].shape, metadata[i].size, 0);
+        CalcCenterToCornerVec(&gSprites[sprite], metadata[i].shape, metadata[i].size, ST_OAM_AFFINE_OFF);
         gSprites[sprite].oam.priority = 3;
         gSprites[sprite].oam.shape = metadata[i].shape;
         gSprites[sprite].oam.size = metadata[i].size;
         gSprites[sprite].oam.paletteNum = 0;
         gSprites[sprite].anims = anims;
         StartSpriteAnim(&gSprites[sprite], metadata[i].animNum);
-        gSprites[sprite].data[0] = hasVerticalMove;
-        gSprites[sprite].data[1] = metadata[i].xOff;
-        gSprites[sprite].data[2] = 0;
+        gSprites[sprite].tHasVerticalMove = hasVerticalMove;
+        gSprites[sprite].tXOffset = metadata[i].xOff;
+        gSprites[sprite].tXPos = 0;
     }
 }
 
+#undef tHasVerticalMove
+#undef tXOffset
+#undef tXPos
+
 static void CreateCloudSprites(void)
 {
-    CreateMovingScenerySprites(0, sSpriteMetadata_Clouds, sAnims_Clouds, 9);
+    CreateMovingScenerySprites(FALSE, sSpriteMetadata_Clouds, sAnims_Clouds, ARRAY_COUNT(sSpriteMetadata_Clouds));
 }
 
 static void CreateTreeSprites(void)
 {
-    CreateMovingScenerySprites(1, sSpriteMetadata_Trees, sAnims_Trees, 12);
+    CreateMovingScenerySprites(TRUE, sSpriteMetadata_Trees, sAnims_Trees, ARRAY_COUNT(sSpriteMetadata_Trees));
 }
 
 static void CreateHouseSprites(void)
 {
-    CreateMovingScenerySprites(1, sSpriteMetadata_HouseSilhouette, sAnims_HouseSilhouette, 6);
+    CreateMovingScenerySprites(TRUE, sSpriteMetadata_HouseSilhouette, sAnims_HouseSilhouette, ARRAY_COUNT(sSpriteMetadata_HouseSilhouette));
 }
 
 static void SpriteCB_Player(struct Sprite *sprite)
 {
 }
 
+#define sPlayerSpriteId data[0]
+
 static void SpriteCB_Bicycle(struct Sprite* sprite)
 {
-    sprite->invisible = gSprites[sprite->data[0]].invisible;
-    sprite->x = gSprites[sprite->data[0]].x;
-    sprite->y = gSprites[sprite->data[0]].y + 8;
-    sprite->x2 = gSprites[sprite->data[0]].x2;
-    sprite->y2 = gSprites[sprite->data[0]].y2;
+    sprite->invisible = gSprites[sprite->sPlayerSpriteId].invisible;
+    sprite->x = gSprites[sprite->sPlayerSpriteId].x;
+    sprite->y = gSprites[sprite->sPlayerSpriteId].y + 8;
+    sprite->x2 = gSprites[sprite->sPlayerSpriteId].x2;
+    sprite->y2 = gSprites[sprite->sPlayerSpriteId].y2;
 }
 
 
@@ -603,7 +964,7 @@ u8 CreateIntroBrendanSprite(s16 x, s16 y)
 {
     u8 playerSpriteId = CreateSprite(&sSpriteTemplate_Brendan, x, y, 0);
     u8 bicycleSpriteId = CreateSprite(&sSpriteTemplate_BrendanBicycle, x, y + 8, 1);
-    gSprites[bicycleSpriteId].data[0] = playerSpriteId;
+    gSprites[bicycleSpriteId].sPlayerSpriteId = playerSpriteId;
     return playerSpriteId;
 }
 
@@ -611,27 +972,31 @@ u8 CreateIntroMaySprite(s16 x, s16 y)
 {
     u8 playerSpriteId = CreateSprite(&sSpriteTemplate_May, x, y, 0);
     u8 bicycleSpriteId = CreateSprite(&sSpriteTemplate_MayBicycle, x, y + 8, 1);
-    gSprites[bicycleSpriteId].data[0] = playerSpriteId;
+    gSprites[bicycleSpriteId].sPlayerSpriteId = playerSpriteId;
     return playerSpriteId;
 }
+
+#undef sPlayerSpriteId
 
 void nullsub_83(struct Sprite *sprite)
 {
 }
 
+#define sLeftSpriteId data[0]
+
 void sub_81493C4(struct Sprite* sprite)
 {
-    sprite->invisible = gSprites[sprite->data[0]].invisible;
-    sprite->y = gSprites[sprite->data[0]].y;
-    sprite->x2 = gSprites[sprite->data[0]].x2;
-    sprite->y2 = gSprites[sprite->data[0]].y2;
+    sprite->invisible = gSprites[sprite->sLeftSpriteId].invisible;
+    sprite->y = gSprites[sprite->sLeftSpriteId].y;
+    sprite->x2 = gSprites[sprite->sLeftSpriteId].x2;
+    sprite->y2 = gSprites[sprite->sLeftSpriteId].y2;
 }
 
 u8 intro_create_latios_sprite(s16 x, s16 y)
 {
     u8 leftSpriteId = CreateSprite(&gSpriteTemplate_8416D7C, x - 32, y, 2);
     u8 rightSpriteId = CreateSprite(&gSpriteTemplate_8416D7C, x + 32, y, 2);
-    gSprites[rightSpriteId].data[0] = leftSpriteId;
+    gSprites[rightSpriteId].sLeftSpriteId = leftSpriteId;
     StartSpriteAnim(&gSprites[rightSpriteId], 1);
     gSprites[rightSpriteId].callback = &sub_81493C4;
     return leftSpriteId;
@@ -641,8 +1006,10 @@ u8 intro_create_latias_sprite(s16 x, s16 y)
 {
     u8 leftSpriteId = CreateSprite(&gSpriteTemplate_8416D94, x - 32, y, 2);
     u8 rightSpriteId = CreateSprite(&gSpriteTemplate_8416D94, x + 32, y, 2);
-    gSprites[rightSpriteId].data[0] = leftSpriteId;
+    gSprites[rightSpriteId].sLeftSpriteId = leftSpriteId;
     StartSpriteAnim(&gSprites[rightSpriteId], 1);
     gSprites[rightSpriteId].callback = &sub_81493C4;
     return leftSpriteId;
 }
+
+#undef sLeftSpriteId
