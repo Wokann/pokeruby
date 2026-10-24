@@ -32,29 +32,29 @@ int InitSogabeDebugMenu(void)
 {
     Menu_EraseScreen();
     Menu_DrawStdWindowFrame(0, 0, 16, 18);
-    Menu_PrintItems(2, 1, 8, gUnknown_0842C29C);
-    InitMenu(0, 1, 1, 8, 0, 15);
+    Menu_PrintItems(2, 1, ARRAY_COUNT(gUnknown_0842C29C), gUnknown_0842C29C);
+    InitMenu(0, 1, 1, ARRAY_COUNT(gUnknown_0842C29C), 0, 15);
     gMenuCallback = sub_814A464;
-    return 0;
+    return FALSE;
 }
 
 static u8 sub_814A464(void)
 {
     s8 result = Menu_ProcessInput();
-    if (result == -2)
+    if (result == MENU_NOTHING_CHOSEN)
     {
-        return 0;
+        return FALSE;
     }
-    else if (result == -1)
+    else if (result == MENU_B_PRESSED)
     {
         CloseMenu();
-        return 1;
+        return TRUE;
     }
     else
     {
         gBattleCommunication[0] = result;
         gMenuCallback = gUnknown_0842C29C[result].func;
-        return 0;
+        return FALSE;
     }
 }
 
@@ -67,5 +67,5 @@ static u8 sub_814A4B8(void)
     gSaveBlock2.battleTower.curChallengeBattleNum[0] = 1;
     gSaveBlock2.battleTower.curChallengeBattleNum[1] = 1;
     CloseMenu();
-    return 1;
+    return TRUE;
 }
