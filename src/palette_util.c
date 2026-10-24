@@ -15,7 +15,7 @@ void RouletteFlash_Reset(struct RouletteFlashUtil *flash)
 
 u8 RouletteFlash_Add(struct RouletteFlashUtil *flash, u8 id, const struct RouletteFlashSettings *settings)
 {
-    if (!(id < 16) || (flash->palettes[id].available))
+    if (!(id < ARRAY_COUNT(flash->palettes)) || (flash->palettes[id].available))
         return 0xFF;
 
     flash->palettes[id].settings.color = settings->color;
@@ -27,11 +27,11 @@ u8 RouletteFlash_Add(struct RouletteFlashUtil *flash, u8 id, const struct Roulet
     flash->palettes[id].settings.unk7_5 = settings->unk7_5;
     flash->palettes[id].settings.colorDeltaDir = settings->colorDeltaDir;
     flash->palettes[id].state = 0;
-    flash->palettes[id].available = 1;
+    flash->palettes[id].available = TRUE;
     flash->palettes[id].fadeCycleCounter = 0;
     flash->palettes[id].delayCounter = 0;
     if (flash->palettes[id].settings.colorDeltaDir < 0)
-        flash->palettes[id].colorDelta = 0xFF;
+        flash->palettes[id].colorDelta = -1;
     else
         flash->palettes[id].colorDelta = 1;
     return id;
@@ -39,7 +39,7 @@ u8 RouletteFlash_Add(struct RouletteFlashUtil *flash, u8 id, const struct Roulet
 
 u8 RouletteFlash_Remove(struct RouletteFlashUtil *flash, u8 id)
 {
-    if (id >= 16)
+    if (id >= ARRAY_COUNT(flash->palettes))
         return 0xFF;
     if (!flash->palettes[id].available)
         return 0xFF;
@@ -132,13 +132,13 @@ void RouletteFlash_Run(struct RouletteFlashUtil *flash)
 
     if (flash->enabled)
     {
-        for (i = 0; i < 16; i++)
+        for (i = 0; i < ARRAY_COUNT(flash->palettes); i++)
         {
             if ((flash->flags >> i) & 1)
             {
-                if (--flash->palettes[i].delayCounter == 0xFF) // if underflow ?
+                if (--flash->palettes[i].delayCounter == (u8)-1)
                 {
-                    if (flash->palettes[i].settings.color & 0x8000) // PlttData->unused_15 ?
+                    if (flash->palettes[i].settings.color & FLASHUTIL_USE_EXISTING_COLOR)
                         RouletteFlash_FadePalette(&flash->palettes[i]);
                     else
                         RouletteFlash_FlashPalette(&flash->palettes[i]);
@@ -154,7 +154,7 @@ void RouletteFlash_Enable(struct RouletteFlashUtil *flash, u16 flags)
     u8 i = 0;
 
     flash->enabled++;
-    for (i = 0; i < 16; i++)
+    for (i = 0; i < ARRAY_COUNT(flash->palettes); i++)
     {
         if ((flags >> i) & 1)
         {
@@ -171,7 +171,7 @@ void RouletteFlash_Stop(struct RouletteFlashUtil *flash, u16 flags)
 {
     u8 i;
 
-    for (i = 0; i < 16; i++)
+    for (i = 0; i < ARRAY_COUNT(flash->palettes); i++)
     {
         if ((flash->flags >> i) & 1)
         {
@@ -187,9 +187,9 @@ void RouletteFlash_Stop(struct RouletteFlashUtil *flash, u16 flags)
                     flash->palettes[i].fadeCycleCounter = 0;
                     flash->palettes[i].delayCounter = 0;
                     if (flash->palettes[i].settings.colorDeltaDir < 0)
-                        flash->palettes[i].colorDelta = 0xFF;
+                        flash->palettes[i].colorDelta = -1;
                     else
-                        flash->palettes[i].colorDelta = 0x1;
+                        flash->palettes[i].colorDelta = 1;
                 }
             }
         }
