@@ -26,6 +26,59 @@
 extern const u16 gIntroCopyright_Tilemap[];
 extern void *const gUnknown_0840B5A0[];
 
+enum {
+    COPYRIGHT_INITIALIZE,
+    COPYRIGHT_START_FADE = 140,
+    COPYRIGHT_START_INTRO,
+};
+
+enum {
+    DROP_ANIM_UPPER_HALF,
+    DROP_ANIM_LOWER_HALF,
+    DROP_ANIM_REFLECTION,
+    DROP_ANIM_RIPPLE,
+};
+
+enum {
+    GAMEFREAK_G,
+    GAMEFREAK_A,
+    GAMEFREAK_M,
+    GAMEFREAK_E,
+    GAMEFREAK_F,
+    GAMEFREAK_R,
+    GAMEFREAK_K,
+};
+
+enum {
+    PRESENTS_P,
+    PRESENTS_R,
+    PRESENTS_E,
+    PRESENTS_S,
+    PRESENTS_N,
+    PRESENTS_T,
+};
+
+#define TIMER_BIG_DROP_START             76
+#define TIMER_BIG_DROP_FALLS            251
+#define TIMER_SMALL_DROP_1              368
+#define TIMER_SMALL_DROP_2              384
+#define TIMER_END_PAN_UP                904
+#define TIMER_END_SCENE_1              1007
+#define TIMER_START_SCENE_2            1026
+#define TIMER_PLAYER_DRIFT_BACK        1109
+#define TIMER_PLAYER_MOVE_FORWARD      1214
+#define TIMER_PLAYER_MOVE_BACKWARD     1398
+#define TIMER_PLAYER_EXIT              1727
+#define TIMER_START_SCENE_3            2068
+#define GFXTAG_DROPS_LOGO 2000
+#define PALTAG_DROPS      2000
+#define PALTAG_LOGO       2001
+#define NUM_GF_LETTERS 9 // Letters in "Game Freak"
+#define NARROW_HEIGHT 32
+
+#define tState data[0]
+#define sState data[0]
+
 static EWRAM_DATA u16 sIntroCharacterGender = 0;
 static EWRAM_DATA u16 gUnknown_0203931A = 0;
 
@@ -80,15 +133,15 @@ static const u16 gIntro1EonPalette[] = INCBIN_U16("graphics/intro/scene_1/lati.g
 static const u8 sIntroLati_Gfx[] = INCBIN_U8("graphics/intro/scene_1/lati.4bpp.lz");
 static const struct OamData sOamData_WaterDrop =
 {
-    .y = 160,
-    .affineMode = 0,
-    .objMode = 0,
-    .mosaic = 0,
-    .bpp = 0,
-    .shape = 0,
+    .y = DISPLAY_HEIGHT,
+    .affineMode = ST_OAM_AFFINE_OFF,
+    .objMode = ST_OAM_OBJ_NORMAL,
+    .mosaic = FALSE,
+    .bpp = ST_OAM_4BPP,
+    .shape = SPRITE_SHAPE(32x32),
     .x = 0,
     .matrixNum = 0,
-    .size = 2,
+    .size = SPRITE_SIZE(32x32),
     .tileNum = 0,
     .priority = 0,
     .paletteNum = 0,
@@ -116,16 +169,16 @@ static const union AnimCmd sAnim_WaterDrop_Ripple[] =
 };
 static const union AnimCmd *const sAnims_WaterDrop[] =
 {
-    sAnim_WaterDrop_UpperHalf,
-    sAnim_WaterDrop_LowerHalf,
-    sAnim_WaterDrop_Reflection,
-    sAnim_WaterDrop_Ripple,
+    [DROP_ANIM_UPPER_HALF] = sAnim_WaterDrop_UpperHalf,
+    [DROP_ANIM_LOWER_HALF] = sAnim_WaterDrop_LowerHalf,
+    [DROP_ANIM_REFLECTION] = sAnim_WaterDrop_Reflection,
+    [DROP_ANIM_RIPPLE] = sAnim_WaterDrop_Ripple,
 };
 static void SpriteCB_WaterDrop(struct Sprite *sprite);
 static const struct SpriteTemplate sSpriteTemplate_WaterDrop =
 {
-    .tileTag = 2000,
-    .paletteTag = 2000,
+    .tileTag = GFXTAG_DROPS_LOGO,
+    .paletteTag = PALTAG_DROPS,
     .oam = &sOamData_WaterDrop,
     .anims = sAnims_WaterDrop,
     .images = NULL,
@@ -171,15 +224,15 @@ static const union AnimCmd *const sAnims_PlayerBicycle[] =
 };
 static const struct OamData sOamData_GameFreakLetter =
 {
-    .y = 160,
-    .affineMode = 0,
-    .objMode = 0,
-    .mosaic = 0,
-    .bpp = 0,
-    .shape = 0,
+    .y = DISPLAY_HEIGHT,
+    .affineMode = ST_OAM_AFFINE_OFF,
+    .objMode = ST_OAM_OBJ_NORMAL,
+    .mosaic = FALSE,
+    .bpp = ST_OAM_4BPP,
+    .shape = SPRITE_SHAPE(16x16),
     .x = 0,
     .matrixNum = 0,
-    .size = 1,
+    .size = SPRITE_SIZE(16x16),
     .tileNum = 0,
     .priority = 0,
     .paletteNum = 0,
@@ -187,15 +240,15 @@ static const struct OamData sOamData_GameFreakLetter =
 };
 static const struct OamData sOamData_PresentsLetter =
 {
-    .y = 160,
-    .affineMode = 0,
-    .objMode = 0,
-    .mosaic = 0,
-    .bpp = 0,
-    .shape = 0,
+    .y = DISPLAY_HEIGHT,
+    .affineMode = ST_OAM_AFFINE_OFF,
+    .objMode = ST_OAM_OBJ_NORMAL,
+    .mosaic = FALSE,
+    .bpp = ST_OAM_4BPP,
+    .shape = SPRITE_SHAPE(8x8),
     .x = 0,
     .matrixNum = 0,
-    .size = 0,
+    .size = SPRITE_SIZE(8x8),
     .tileNum = 0,
     .priority = 0,
     .paletteNum = 0,
@@ -203,15 +256,15 @@ static const struct OamData sOamData_PresentsLetter =
 };
 static const struct OamData sOamData_GameFreakLogo =
 {
-    .y = 160,
-    .affineMode = 0,
-    .objMode = 0,
-    .mosaic = 0,
-    .bpp = 0,
-    .shape = 2,
+    .y = DISPLAY_HEIGHT,
+    .affineMode = ST_OAM_AFFINE_OFF,
+    .objMode = ST_OAM_OBJ_NORMAL,
+    .mosaic = FALSE,
+    .bpp = ST_OAM_4BPP,
+    .shape = SPRITE_SHAPE(32x64),
     .x = 0,
     .matrixNum = 0,
-    .size = 3,
+    .size = SPRITE_SIZE(32x64),
     .tileNum = 0,
     .priority = 0,
     .paletteNum = 0,
@@ -296,22 +349,22 @@ static const union AnimCmd gSpriteAnim_8416DA4[] =
 #endif
 static const union AnimCmd *const sAnims_GameFreakLetter[] =
 {
-    sAnim_GameFreakLetter_G,
-    sAnim_GameFreakLetter_A,
-    sAnim_GameFreakLetter_M,
-    sAnim_GameFreakLetter_E,
-    sAnim_GameFreakLetter_F,
-    sAnim_GameFreakLetter_R,
-    sAnim_GameFreakLetter_K,
+    [GAMEFREAK_G] = sAnim_GameFreakLetter_G,
+    [GAMEFREAK_A] = sAnim_GameFreakLetter_A,
+    [GAMEFREAK_M] = sAnim_GameFreakLetter_M,
+    [GAMEFREAK_E] = sAnim_GameFreakLetter_E,
+    [GAMEFREAK_F] = sAnim_GameFreakLetter_F,
+    [GAMEFREAK_R] = sAnim_GameFreakLetter_R,
+    [GAMEFREAK_K] = sAnim_GameFreakLetter_K,
 };
 static const union AnimCmd *const sAnims_PresentsLetter[] =
 {
-    sAnim_PresentsLetter_P,
-    sAnim_PresentsLetter_R,
-    sAnim_PresentsLetter_E,
-    sAnim_PresentsLetter_S,
-    sAnim_PresentsLetter_N,
-    sAnim_PresentsLetter_T,
+    [PRESENTS_P] = sAnim_PresentsLetter_P,
+    [PRESENTS_R] = sAnim_PresentsLetter_R,
+    [PRESENTS_E] = sAnim_PresentsLetter_E,
+    [PRESENTS_S] = sAnim_PresentsLetter_S,
+    [PRESENTS_N] = sAnim_PresentsLetter_N,
+    [PRESENTS_T] = sAnim_PresentsLetter_T,
 #if GERMAN
     gSpriteAnim_8416DA4,
 #endif
@@ -320,34 +373,34 @@ static const union AnimCmd *const sAnims_GameFreakLogo[] =
 {
     sAnim_GameFreakLogo,
 };
-static const s16 sGameFreakLetterData[][2] =
+static const s16 sGameFreakLetterData[NUM_GF_LETTERS][2] =
 {
-    {0, -72},
-    {1, -56},
-    {2, -40},
-    {3, -24},
-    {4, 8},
-    {5, 24},
-    {3, 40},
-    {1, 56},
-    {6, 72},
+    {GAMEFREAK_G, -72},
+    {GAMEFREAK_A, -56},
+    {GAMEFREAK_M, -40},
+    {GAMEFREAK_E, -24},
+    {GAMEFREAK_F, 8},
+    {GAMEFREAK_R, 24},
+    {GAMEFREAK_E, 40},
+    {GAMEFREAK_A, 56},
+    {GAMEFREAK_K, 72},
 };
 static const s16 sPresentsLetterData[][2] =
 {
-    {0, -28},
-    {1, -20},
-    {2, -12},
-    {3, -4},
-    {2, 4},
-    {4, 12},
-    {5, 20},
-    {3, 28},
+    {PRESENTS_P, -28},
+    {PRESENTS_R, -20},
+    {PRESENTS_E, -12},
+    {PRESENTS_S, -4},
+    {PRESENTS_E, 4},
+    {PRESENTS_N, 12},
+    {PRESENTS_T, 20},
+    {PRESENTS_S, 28},
 };
 static void sub_813D908(struct Sprite *sprite);
 static const struct SpriteTemplate sSpriteTemplate_GameFreakLetter =
 {
-    .tileTag = 2000,
-    .paletteTag = 2001,
+    .tileTag = GFXTAG_DROPS_LOGO,
+    .paletteTag = PALTAG_LOGO,
     .oam = &sOamData_GameFreakLetter,
     .anims = sAnims_GameFreakLetter,
     .images = NULL,
@@ -356,8 +409,8 @@ static const struct SpriteTemplate sSpriteTemplate_GameFreakLetter =
 };
 static const struct SpriteTemplate sSpriteTemplate_PresentsLetter =
 {
-    .tileTag = 2000,
-    .paletteTag = 2001,
+    .tileTag = GFXTAG_DROPS_LOGO,
+    .paletteTag = PALTAG_LOGO,
     .oam = &sOamData_PresentsLetter,
     .anims = sAnims_PresentsLetter,
     .images = NULL,
@@ -366,8 +419,8 @@ static const struct SpriteTemplate sSpriteTemplate_PresentsLetter =
 };
 static const struct SpriteTemplate sSpriteTemplate_GameFreakLogo =
 {
-    .tileTag = 2000,
-    .paletteTag = 2001,
+    .tileTag = GFXTAG_DROPS_LOGO,
+    .paletteTag = PALTAG_LOGO,
     .oam = &sOamData_GameFreakLogo,
     .anims = sAnims_GameFreakLogo,
     .images = NULL,
@@ -376,15 +429,15 @@ static const struct SpriteTemplate sSpriteTemplate_GameFreakLogo =
 };
 static const struct OamData gOamData_840AFDC =
 {
-    .y = 160,
-    .affineMode = 0,
-    .objMode = 0,
-    .mosaic = 0,
-    .bpp = 0,
-    .shape = 1,
+    .y = DISPLAY_HEIGHT,
+    .affineMode = ST_OAM_AFFINE_OFF,
+    .objMode = ST_OAM_OBJ_NORMAL,
+    .mosaic = FALSE,
+    .bpp = ST_OAM_4BPP,
+    .shape = SPRITE_SHAPE(64x32),
     .x = 0,
     .matrixNum = 0,
-    .size = 3,
+    .size = SPRITE_SIZE(64x32),
     .tileNum = 0,
     .priority = 0,
     .paletteNum = 0,
@@ -412,7 +465,7 @@ static const struct SpriteTemplate gSpriteTemplate_840AFF0 =
 };
 static const struct CompressedSpriteSheet sSpriteSheet_WaterDropsAndLogo[] =
 {
-    {gIntroDropsLogo_Gfx, 0x1400, 2000},
+    {gIntroDropsLogo_Gfx, 0x1400, GFXTAG_DROPS_LOGO},
     {NULL},
 };
 const struct CompressedSpriteSheet gUnknown_0840B018[] =
@@ -422,8 +475,8 @@ const struct CompressedSpriteSheet gUnknown_0840B018[] =
 };
 static const struct SpritePalette sSpritePalettes_Intro1[] =
 {
-    {sIntroDrops_Pal, 2000},
-    {sIntroLogo_Pal, 2001},
+    {sIntroDrops_Pal, PALTAG_DROPS},
+    {sIntroLogo_Pal, PALTAG_LOGO},
     {gIntro1EonPalette, 2002},
     {NULL},
 };
@@ -451,15 +504,15 @@ static const union AnimCmd *const gUnknown_0840B064[] =
 };
 static const struct OamData gOamData_840B070 =
 {
-    .y = 160,
-    .affineMode = 0,
-    .objMode = 0,
-    .mosaic = 0,
-    .bpp = 0,
-    .shape = 0,
+    .y = DISPLAY_HEIGHT,
+    .affineMode = ST_OAM_AFFINE_OFF,
+    .objMode = ST_OAM_OBJ_NORMAL,
+    .mosaic = FALSE,
+    .bpp = ST_OAM_4BPP,
+    .shape = SPRITE_SHAPE(16x16),
     .x = 0,
     .matrixNum = 0,
-    .size = 1,
+    .size = SPRITE_SIZE(16x16),
     .tileNum = 0,
     .priority = 1,
     .paletteNum = 0,
@@ -487,15 +540,15 @@ static const struct SpriteTemplate gSpriteTemplate_840B084 =
 };
 static const struct OamData gOamData_840B09C =
 {
-    .y = 160,
-    .affineMode = 0,
-    .objMode = 0,
-    .mosaic = 0,
-    .bpp = 0,
-    .shape = 0,
+    .y = DISPLAY_HEIGHT,
+    .affineMode = ST_OAM_AFFINE_OFF,
+    .objMode = ST_OAM_OBJ_NORMAL,
+    .mosaic = FALSE,
+    .bpp = ST_OAM_4BPP,
+    .shape = SPRITE_SHAPE(8x8),
     .x = 0,
     .matrixNum = 0,
-    .size = 0,
+    .size = SPRITE_SIZE(8x8),
     .tileNum = 0,
     .priority = 1,
     .paletteNum = 0,
@@ -523,15 +576,15 @@ static const struct SpriteTemplate gSpriteTemplate_840B0B0 =
 };
 static const struct OamData gOamData_840B0C8 =
 {
-    .y = 160,
-    .affineMode = 0,
-    .objMode = 0,
-    .mosaic = 0,
-    .bpp = 0,
-    .shape = 0,
+    .y = DISPLAY_HEIGHT,
+    .affineMode = ST_OAM_AFFINE_OFF,
+    .objMode = ST_OAM_OBJ_NORMAL,
+    .mosaic = FALSE,
+    .bpp = ST_OAM_4BPP,
+    .shape = SPRITE_SHAPE(8x8),
     .x = 0,
     .matrixNum = 0,
-    .size = 0,
+    .size = SPRITE_SIZE(8x8),
     .tileNum = 0,
     .priority = 1,
     .paletteNum = 0,
@@ -570,15 +623,15 @@ static const struct SpriteTemplate gSpriteTemplate_840B0F4 =
 };
 static const struct OamData gOamData_840B10C =
 {
-    .y = 160,
-    .affineMode = 0,
-    .objMode = 0,
-    .mosaic = 0,
-    .bpp = 0,
-    .shape = 0,
+    .y = DISPLAY_HEIGHT,
+    .affineMode = ST_OAM_AFFINE_OFF,
+    .objMode = ST_OAM_OBJ_NORMAL,
+    .mosaic = FALSE,
+    .bpp = ST_OAM_4BPP,
+    .shape = SPRITE_SHAPE(16x16),
     .x = 0,
     .matrixNum = 0,
-    .size = 1,
+    .size = SPRITE_SIZE(16x16),
     .tileNum = 0,
     .priority = 1,
     .paletteNum = 0,
@@ -607,15 +660,15 @@ static const struct SpriteTemplate gSpriteTemplate_840B124 =
 };
 static const struct OamData gOamData_840B13C =
 {
-    .y = 160,
-    .affineMode = 0,
-    .objMode = 0,
-    .mosaic = 0,
-    .bpp = 0,
-    .shape = 0,
+    .y = DISPLAY_HEIGHT,
+    .affineMode = ST_OAM_AFFINE_OFF,
+    .objMode = ST_OAM_OBJ_NORMAL,
+    .mosaic = FALSE,
+    .bpp = ST_OAM_4BPP,
+    .shape = SPRITE_SHAPE(16x16),
     .x = 0,
     .matrixNum = 0,
-    .size = 1,
+    .size = SPRITE_SIZE(16x16),
     .tileNum = 0,
     .priority = 1,
     .paletteNum = 0,
@@ -656,15 +709,15 @@ static const struct SpriteTemplate gSpriteTemplate_840B170 =
 static const u16 gUnknown_0840B188[] = {0x200, 0x1C0, 0x180, 0x140, 0x100, 0xE0, 0xC0, 0xA0, 0x80, 0x80};
 static const struct OamData gOamData_840B19C =
 {
-    .y = 160,
-    .affineMode = 0,
-    .objMode = 0,
-    .mosaic = 0,
-    .bpp = 0,
-    .shape = 0,
+    .y = DISPLAY_HEIGHT,
+    .affineMode = ST_OAM_AFFINE_OFF,
+    .objMode = ST_OAM_OBJ_NORMAL,
+    .mosaic = FALSE,
+    .bpp = ST_OAM_4BPP,
+    .shape = SPRITE_SHAPE(16x16),
     .x = 0,
     .matrixNum = 0,
-    .size = 1,
+    .size = SPRITE_SIZE(16x16),
     .tileNum = 0,
     .priority = 1,
     .paletteNum = 0,
@@ -703,15 +756,15 @@ static const struct SpriteTemplate gSpriteTemplate_840B1C8 =
 };
 static const struct OamData gOamData_840B1E0 =
 {
-    .y = 160,
-    .affineMode = 0,
-    .objMode = 0,
-    .mosaic = 0,
-    .bpp = 0,
-    .shape = 0,
+    .y = DISPLAY_HEIGHT,
+    .affineMode = ST_OAM_AFFINE_OFF,
+    .objMode = ST_OAM_OBJ_NORMAL,
+    .mosaic = FALSE,
+    .bpp = ST_OAM_4BPP,
+    .shape = SPRITE_SHAPE(64x64),
     .x = 0,
     .matrixNum = 0,
-    .size = 3,
+    .size = SPRITE_SIZE(64x64),
     .tileNum = 0,
     .priority = 1,
     .paletteNum = 0,
@@ -836,7 +889,7 @@ static void MainCB2_EndIntro(void)
 static void LoadCopyrightGraphics(u16 tilesetAddress, u16 tilemapAddress, u16 paletteOffset)
 {
     LZ77UnCompVram(gIntroCopyright_Gfx, (void *)(VRAM + tilesetAddress));
-    LoadPalette(gIntroCopyright_Pal, paletteOffset, 0x20);
+    LoadPalette(gIntroCopyright_Pal, paletteOffset, PLTT_SIZE_4BPP);
     CpuCopy16(gIntroCopyright_Tilemap, (void *)(VRAM + tilemapAddress), 0x500);
 }
 
@@ -851,12 +904,12 @@ static u8 SetUpCopyrightScreen(void)
 
     switch (gMain.state)
     {
-    case 0:
+    case COPYRIGHT_INITIALIZE:
         SetVBlankCallback(NULL);
         REG_BLDCNT = 0;
         REG_BLDALPHA = 0;
         REG_BLDY = 0;
-        *(u16 *)PLTT = 0x7FFF;
+        *(u16 *)PLTT = RGB_WHITE;
         REG_DISPCNT = 0;
         REG_BG0HOFS = 0;
         REG_BG0VOFS = 0;
@@ -864,12 +917,12 @@ static u8 SetUpCopyrightScreen(void)
         DmaFill32(3, 0, (void *)OAM, OAM_SIZE);
         DmaFill16(3, 0, (void *)(PLTT + 2), PLTT_SIZE - 2);
         ResetPaletteFade();
-        LoadCopyrightGraphics(0, 0x3800, 0);
+        LoadCopyrightGraphics(0, 0x3800, BG_PLTT_ID(0));
         ScanlineEffect_Stop();
         ResetTasks();
         ResetSpriteData();
         FreeAllSpritePalettes();
-        BeginNormalPaletteFade(0xFFFFFFFF, 0, 16, 0, RGB_WHITEALPHA);
+        BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_WHITEALPHA);
         REG_BG0CNT = BGCNT_PRIORITY(0)
                    | BGCNT_CHARBASE(0)
                    | BGCNT_SCREENBASE(7)
@@ -889,15 +942,15 @@ static u8 SetUpCopyrightScreen(void)
         gMain.state++;
         GameCubeMultiBoot_Main(&gMultibootProgramStruct);
         break;
-    case 140:
+    case COPYRIGHT_START_FADE:
         GameCubeMultiBoot_Main(&gMultibootProgramStruct);
         if (gMultibootProgramStruct.gcmb_field_2 != 1)
         {
-            BeginNormalPaletteFade(0xFFFFFFFF, 0, 0, 16, RGB(0, 0, 0));
+            BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
             gMain.state++;
         }
         break;
-    case 141:
+    case COPYRIGHT_START_INTRO:
         if (UpdatePaletteFade())
             break;
         CreateTask(Task_Scene1_Load, 0);
@@ -924,7 +977,7 @@ void CB2_InitCopyrightScreenAfterBootup(void)
         ResetMenuAndMonGlobals();
         Save_ResetSaveCounters();
         LoadGameSave(SAVE_NORMAL);
-        if (gSaveFileStatus == 0 || gSaveFileStatus == 2)
+        if (gSaveFileStatus == SAVE_STATUS_EMPTY || gSaveFileStatus == SAVE_STATUS_CORRUPT)
             Sav2_ClearSetDefault();
         SetPokemonCryStereo(gSaveBlock2.optionsSound);
     }
@@ -935,25 +988,27 @@ void CB2_InitCopyrightScreenAfterTitleScreen(void)
     SetUpCopyrightScreen();
 }
 
+#define sBigDropSpriteId data[0]
+
 static void Task_Scene1_Load(u8 taskId)
 {
     SetVBlankCallback(NULL);
-    sIntroCharacterGender = Random() & 1;
+    sIntroCharacterGender = Random() & (GENDER_COUNT - 1);
     IntroResetGpuRegs();
     REG_BG3VOFS = 0;
     REG_BG2VOFS = 0x50;
     REG_BG1VOFS = 0x18;
     REG_BG0VOFS = 0x28;
     LZ77UnCompVram(sIntro1Bg_Gfx, (void *)VRAM);
-    LZ77UnCompVram(sIntro1Bg0_Tilemap, (void *)(VRAM + 0x8000));
-    DmaClear16(3, VRAM + 0x8800, 0x800);
-    LZ77UnCompVram(sIntro1Bg1_Tilemap, (void *)(VRAM + 0x9000));
-    DmaClear16(3, VRAM + 0x9800, 0x800);
-    LZ77UnCompVram(sIntro1Bg2_Tilemap, (void *)(VRAM + 0xA000));
-    DmaClear16(3, VRAM + 0xA800, 0x800);
-    LZ77UnCompVram(sIntro1Bg3_Tilemap, (void *)(VRAM + 0xB000));
-    DmaClear16(3, VRAM + 0xB800, 0x800);
-    LoadPalette(sIntro1Bg_Pal, 0, sizeof(sIntro1Bg_Pal));
+    LZ77UnCompVram(sIntro1Bg0_Tilemap, BG_SCREEN_ADDR(16));
+    DmaClear16(3, BG_SCREEN_ADDR(17), BG_SCREEN_SIZE);
+    LZ77UnCompVram(sIntro1Bg1_Tilemap, BG_SCREEN_ADDR(18));
+    DmaClear16(3, BG_SCREEN_ADDR(19), BG_SCREEN_SIZE);
+    LZ77UnCompVram(sIntro1Bg2_Tilemap, BG_SCREEN_ADDR(20));
+    DmaClear16(3, BG_SCREEN_ADDR(21), BG_SCREEN_SIZE);
+    LZ77UnCompVram(sIntro1Bg3_Tilemap, BG_SCREEN_ADDR(22));
+    DmaClear16(3, BG_SCREEN_ADDR(23), BG_SCREEN_SIZE);
+    LoadPalette(sIntro1Bg_Pal, BG_PLTT_ID(0), sizeof(sIntro1Bg_Pal));
     REG_BG3CNT = BGCNT_PRIORITY(3) | BGCNT_CHARBASE(0) | BGCNT_SCREENBASE(22) | BGCNT_16COLOR | BGCNT_TXT256x512;
     REG_BG2CNT = BGCNT_PRIORITY(2) | BGCNT_CHARBASE(0) | BGCNT_SCREENBASE(20) | BGCNT_16COLOR | BGCNT_TXT256x512;
     REG_BG1CNT = BGCNT_PRIORITY(1) | BGCNT_CHARBASE(0) | BGCNT_SCREENBASE(18) | BGCNT_16COLOR | BGCNT_TXT256x512;
@@ -961,41 +1016,46 @@ static void Task_Scene1_Load(u8 taskId)
     LoadCompressedSpriteSheet(&sSpriteSheet_WaterDropsAndLogo[0]);
     LoadCompressedSpriteSheet(&gUnknown_0840B018[0]);
     LoadSpritePalettes(sSpritePalettes_Intro1);
-    CpuCopy16(gPlttBufferUnfaded + 0x100, gPlttBufferUnfaded + 0x1F0, 0x20);
-    CpuCopy16(gPlttBufferUnfaded + 0x100, gPlttBufferUnfaded + 0x1E1, 0x1E);
-    CpuCopy16(gPlttBufferUnfaded + 0x100, gPlttBufferUnfaded + 0x1D2, 0x1C);
-    CpuCopy16(gPlttBufferUnfaded + 0x100, gPlttBufferUnfaded + 0x1C3, 0x1A);
-    CpuCopy16(gPlttBufferUnfaded + 0x100, gPlttBufferUnfaded + 0x1B4, 0x18);
-    CpuCopy16(gPlttBufferUnfaded + 0x100, gPlttBufferUnfaded + 0x1A5, 0x16);
-    CpuCopy16(gPlttBufferUnfaded + 0x100, gPlttBufferUnfaded + 0x196, 0x14);
-    gTasks[taskId].data[0] = CreateWaterDrop(236, -14, 0x200, 1, 0x78, FALSE);
+    CpuCopy16(gPlttBufferUnfaded + OBJ_PLTT_ID(0), gPlttBufferUnfaded + OBJ_PLTT_ID(15) + 0, PLTT_SIZEOF(16 - 0));
+    CpuCopy16(gPlttBufferUnfaded + OBJ_PLTT_ID(0), gPlttBufferUnfaded + OBJ_PLTT_ID(14) + 1, PLTT_SIZEOF(16 - 1));
+    CpuCopy16(gPlttBufferUnfaded + OBJ_PLTT_ID(0), gPlttBufferUnfaded + OBJ_PLTT_ID(13) + 2, PLTT_SIZEOF(16 - 2));
+    CpuCopy16(gPlttBufferUnfaded + OBJ_PLTT_ID(0), gPlttBufferUnfaded + OBJ_PLTT_ID(12) + 3, PLTT_SIZEOF(16 - 3));
+    CpuCopy16(gPlttBufferUnfaded + OBJ_PLTT_ID(0), gPlttBufferUnfaded + OBJ_PLTT_ID(11) + 4, PLTT_SIZEOF(16 - 4));
+    CpuCopy16(gPlttBufferUnfaded + OBJ_PLTT_ID(0), gPlttBufferUnfaded + OBJ_PLTT_ID(10) + 5, PLTT_SIZEOF(16 - 5));
+    CpuCopy16(gPlttBufferUnfaded + OBJ_PLTT_ID(0), gPlttBufferUnfaded + OBJ_PLTT_ID(9) + 6, PLTT_SIZEOF(16 - 6));
+    gTasks[taskId].sBigDropSpriteId = CreateWaterDrop(236, -14, 0x200, 1, 0x78, FALSE);
     gTasks[taskId].func = Task_Scene1_FadeIn;
 }
 
 static void Task_Scene1_FadeIn(u8 taskId)
 {
-    BeginNormalPaletteFade(0xFFFFFFFF, 0, 16, 0, RGB(0, 0, 0));
+    BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
     SetVBlankCallback(VBlankCB_Intro);
     REG_DISPCNT = DISPCNT_MODE_0 | DISPCNT_OBJ_1D_MAP | DISPCNT_BG_ALL_ON | DISPCNT_OBJ_ON;
     gTasks[taskId].func = Task_Scene1_WaterDrops;
     gIntroFrameCounter = 0;
-    m4aSongNumStart(0x19E);
+    m4aSongNumStart(MUS_INTRO);
     ResetSerial();
 }
+
+#define tBg2PosHi data[1]
+#define tBg2PosLo data[2]
+#define tBg1PosHi data[3]
+#define tBg1PosLo data[4]
 
 static void Task_Scene1_WaterDrops(u8 taskId)
 {
     //start moving rock
-    if (gIntroFrameCounter == 76)
-        gSprites[gTasks[taskId].data[0]].data[0] = 1;
+    if (gIntroFrameCounter == TIMER_BIG_DROP_START)
+        gSprites[gTasks[taskId].sBigDropSpriteId].sState = 1;
 
     //drop rock
-    if (gIntroFrameCounter == 251)
-        gSprites[gTasks[taskId].data[0]].data[0] = 2;
+    if (gIntroFrameCounter == TIMER_BIG_DROP_FALLS)
+        gSprites[gTasks[taskId].sBigDropSpriteId].sState = 2;
 
-    if (gIntroFrameCounter == 368)
+    if (gIntroFrameCounter == TIMER_SMALL_DROP_1)
         CreateWaterDrop(48, 0, 0x400, 5, 0x70, TRUE);
-    if (gIntroFrameCounter == 384)
+    if (gIntroFrameCounter == TIMER_SMALL_DROP_2)
         CreateWaterDrop(200, 60, 0x400, 9, 0x80, TRUE);
 
     if (gIntroFrameCounter == 560)
@@ -1003,31 +1063,33 @@ static void Task_Scene1_WaterDrops(u8 taskId)
 
     if (gIntroFrameCounter > 739)
     {
-        gTasks[taskId].data[1] = 0x50;
-        gTasks[taskId].data[2] = 0;
-        gTasks[taskId].data[3] = 0x18;
-        gTasks[taskId].data[4] = 0;
+        gTasks[taskId].tBg2PosHi = 0x50;
+        gTasks[taskId].tBg2PosLo = 0;
+        gTasks[taskId].tBg1PosHi = 0x18;
+        gTasks[taskId].tBg1PosLo = 0;
         gTasks[taskId].data[5] = 0x28;
         gTasks[taskId].data[6] = 0;
         gTasks[taskId].func = Task_Scene1_PanUp;
     }
 }
 
+#undef sBigDropSpriteId
+
 static void Task_Scene1_PanUp(u8 taskId)
 {
-    if (gIntroFrameCounter < 904)
+    if (gIntroFrameCounter < TIMER_END_PAN_UP)
     {
         s32 offset;
 
         //slide backgrounds downward
-        offset = (gTasks[taskId].data[1] << 16) + (u16)gTasks[taskId].data[2] - 0xC000;
-        gTasks[taskId].data[1] = offset >> 16;
-        gTasks[taskId].data[2] = offset;
-        REG_BG2VOFS = gTasks[taskId].data[1];
-        offset = (gTasks[taskId].data[3] << 16) + (u16)gTasks[taskId].data[4] - 0x10000;
-        gTasks[taskId].data[3] = offset >> 16;
-        gTasks[taskId].data[4] = offset;
-        REG_BG1VOFS = gTasks[taskId].data[3];
+        offset = (gTasks[taskId].tBg2PosHi << 16) + (u16)gTasks[taskId].tBg2PosLo - 0xC000;
+        gTasks[taskId].tBg2PosHi = offset >> 16;
+        gTasks[taskId].tBg2PosLo = offset;
+        REG_BG2VOFS = gTasks[taskId].tBg2PosHi;
+        offset = (gTasks[taskId].tBg1PosHi << 16) + (u16)gTasks[taskId].tBg1PosLo - 0x10000;
+        gTasks[taskId].tBg1PosHi = offset >> 16;
+        gTasks[taskId].tBg1PosLo = offset;
+        REG_BG1VOFS = gTasks[taskId].tBg1PosHi;
         offset = (gTasks[taskId].data[5] << 16) + (u16)gTasks[taskId].data[6] - 0x18000;
         gTasks[taskId].data[5] = offset >> 16;
         gTasks[taskId].data[6] = offset;
@@ -1036,7 +1098,7 @@ static void Task_Scene1_PanUp(u8 taskId)
         //show Lati@s sprite
         if (gIntroFrameCounter == 880)
         {
-            u8 spriteId = CreateSprite(&gSpriteTemplate_840AFF0, 200, 160, 10);
+            u8 spriteId = CreateSprite(&gSpriteTemplate_840AFF0, 200, DISPLAY_HEIGHT, 10);
 
             gSprites[spriteId].invisible = TRUE;
         }
@@ -1044,17 +1106,22 @@ static void Task_Scene1_PanUp(u8 taskId)
     else
     {
         //fade to white
-        if (gIntroFrameCounter > 1007)
+        if (gIntroFrameCounter > TIMER_END_SCENE_1)
         {
-            BeginNormalPaletteFade(0xFFFFFFFF, 0, 0, 16, RGB_WHITEALPHA);
+            BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_WHITEALPHA);
             gTasks[taskId].func = Task_Scene1_End;
         }
     }
 }
 
+#undef tBg2PosHi
+#undef tBg2PosLo
+#undef tBg1PosHi
+#undef tBg1PosLo
+
 static void Task_Scene1_End(u8 taskId)
 {
-    if (gIntroFrameCounter > 1026)
+    if (gIntroFrameCounter > TIMER_START_SCENE_2)
         gTasks[taskId].func = Task_Scene2_Load;
 }
 
@@ -1074,11 +1141,14 @@ static void Task_Scene2_Load(u8 taskId)
     gTasks[taskId].func = Task_Scene2_CreateSprites;
 }
 
+#define tBgAnimTaskId data[0]
+#define tPlayerSpriteId data[1]
+
 static void Task_Scene2_CreateSprites(u8 taskId)
 {
     u8 spriteId;
 
-    if (sIntroCharacterGender == 0)
+    if (sIntroCharacterGender == MALE)
         LoadCompressedSpriteSheet(gSpriteSheet_CreditsBrendan);
     else
         LoadCompressedSpriteSheet(gSpriteSheet_CreditsMay);
@@ -1089,13 +1159,13 @@ static void Task_Scene2_CreateSprites(u8 taskId)
     LoadCompressedSpriteSheet(gIntro2LatiosSpriteSheet);
 #endif
     LoadSpritePalettes(gSpritePalettes_Credits);
-    if (sIntroCharacterGender == 0)
+    if (sIntroCharacterGender == MALE)
         spriteId = CreateIntroBrendanSprite(0x110, 100);
     else
         spriteId = CreateIntroMaySprite(0x110, 100);
     gSprites[spriteId].callback = SpriteCB_PlayerOnBicycle;
     gSprites[spriteId].anims = sAnims_PlayerBicycle;
-    gTasks[taskId].data[1] = spriteId;
+    gTasks[taskId].tPlayerSpriteId = spriteId;
 #ifdef SAPPHIRE
     spriteId = intro_create_latias_sprite(-0x40, 0x3C);
 #else
@@ -1103,13 +1173,13 @@ static void Task_Scene2_CreateSprites(u8 taskId)
 #endif
     gSprites[spriteId].callback = sub_813D880;
     gTasks[taskId].data[2] = spriteId;
-    BeginNormalPaletteFade(0xFFFFFFFF, 0, 16, 0, RGB_WHITEALPHA);
+    BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_WHITEALPHA);
     SetVBlankCallback(VBlankCB_Intro);
 #ifdef SAPPHIRE
-    gTasks[taskId].data[0] = CreateBicycleBgAnimationTask(0, 0x4000, 0x40, 0x10);
+    gTasks[taskId].tBgAnimTaskId = CreateBicycleBgAnimationTask(0, 0x4000, 0x40, 0x10);
     SetIntroPart2BgCnt(0);
 #else
-    gTasks[taskId].data[0] = CreateBicycleBgAnimationTask(1, 0x4000, 0x400, 0x10);
+    gTasks[taskId].tBgAnimTaskId = CreateBicycleBgAnimationTask(1, 0x4000, 0x400, 0x10);
     SetIntroPart2BgCnt(1);
 #endif
     gTasks[taskId].func = Task_Scene2_BikeRide;
@@ -1122,21 +1192,21 @@ static void Task_Scene2_BikeRide(u8 taskId)
 
     if (gIntroFrameCounter > 1823)
     {
-        BeginNormalPaletteFade(0xFFFFFFFF, 16, 0, 16, RGB_WHITEALPHA);
+        BeginNormalPaletteFade(PALETTES_ALL, 16, 0, 16, RGB_WHITEALPHA);
         gTasks[taskId].func = Task_Scene2_End;
     }
-    if (gIntroFrameCounter == 1109)
-        gSprites[gTasks[taskId].data[1]].data[0] = 1;
-    if (gIntroFrameCounter == 1214)
-        gSprites[gTasks[taskId].data[1]].data[0] = 0;
+    if (gIntroFrameCounter == TIMER_PLAYER_DRIFT_BACK)
+        gSprites[gTasks[taskId].tPlayerSpriteId].sState = 1;
+    if (gIntroFrameCounter == TIMER_PLAYER_MOVE_FORWARD)
+        gSprites[gTasks[taskId].tPlayerSpriteId].sState = 0;
     if (gIntroFrameCounter == 1394)
-        gSprites[gTasks[taskId].data[2]].data[0] = 1;
-    if (gIntroFrameCounter == 1398)
-        gSprites[gTasks[taskId].data[1]].data[0] = 2;
+        gSprites[gTasks[taskId].data[2]].sState = 1;
+    if (gIntroFrameCounter == TIMER_PLAYER_MOVE_BACKWARD)
+        gSprites[gTasks[taskId].tPlayerSpriteId].sState = 2;
     if (gIntroFrameCounter == 1586)
-        gSprites[gTasks[taskId].data[1]].data[0] = 3;
-    if (gIntroFrameCounter == 1727)
-        gSprites[gTasks[taskId].data[1]].data[0] = 4;
+        gSprites[gTasks[taskId].tPlayerSpriteId].sState = 3;
+    if (gIntroFrameCounter == TIMER_PLAYER_EXIT)
+        gSprites[gTasks[taskId].tPlayerSpriteId].sState = 4;
 
     //TODO: Clean this up
     a = (((u16)gTasks[taskId].data[3] << 16) >> 18) & 0x7F;
@@ -1153,50 +1223,61 @@ static void Task_Scene2_BikeRide(u8 taskId)
 
 static void Task_Scene2_End(u8 taskId)
 {
-    if (gIntroFrameCounter > 2068)
+    if (gIntroFrameCounter > TIMER_START_SCENE_3)
     {
-        DestroyTask(gTasks[taskId].data[0]);
+        DestroyTask(gTasks[taskId].tBgAnimTaskId);
         gTasks[taskId].func = Task_Scene3_Load;
     }
 }
+
+#undef tBgAnimTaskId
+#undef tPlayerSpriteId
+
+#define tAlpha data[0]
+#define tZoomDiv data[1]
+#define tZoomDivSpeed data[2]
 
 static void Task_Scene3_Load(u8 taskId)
 {
     IntroResetGpuRegs();
     LZ77UnCompVram(sIntroPokeball_Gfx, (void *)VRAM);
-    LZ77UnCompVram(sIntroPokeball_Tilemap, (void *)(VRAM + 0x4000));
-    LoadPalette(sIntroPokeball_Pal, 0, 0x200);
-    gTasks[taskId].data[0] = 0;
-    gTasks[taskId].data[1] = 0;
-    gTasks[taskId].data[2] = 0;
+    LZ77UnCompVram(sIntroPokeball_Tilemap, BG_SCREEN_ADDR(8));
+    LoadPalette(sIntroPokeball_Pal, BG_PLTT_ID(0), PLTT_SIZE_8BPP);
+    gTasks[taskId].tAlpha = 0;
+    gTasks[taskId].tZoomDiv = 0;
+    gTasks[taskId].tZoomDivSpeed = 0;
     gTasks[taskId].data[3] = 0;
-    PanFadeAndZoomScreen(0x78, 0x50, 0, 0);
+    PanFadeAndZoomScreen(DISPLAY_WIDTH / 2, DISPLAY_HEIGHT / 2, 0, 0);
     ResetSpriteData();
     FreeAllSpritePalettes();
-    BeginNormalPaletteFade(0xFFFFFFFF, 0, 16, 0, RGB_WHITEALPHA);
+    BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_WHITEALPHA);
     REG_BG2CNT = BGCNT_PRIORITY(3) | BGCNT_CHARBASE(0) | BGCNT_SCREENBASE(8) | BGCNT_256COLOR | BGCNT_AFF256x256;
     REG_DISPCNT = DISPCNT_MODE_1 | DISPCNT_OBJ_1D_MAP | DISPCNT_BG2_ON | DISPCNT_OBJ_ON;
     gTasks[taskId].func = Task_Scene3_SpinPokeball;
     gIntroFrameCounter = 0;
-    m4aSongNumStart(0x1BA);
+    m4aSongNumStart(MUS_INTRO_BATTLE);
 }
 
 static void Task_Scene3_SpinPokeball(u8 taskId)
 {
-    gTasks[taskId].data[0] += 0x400;
-    if (gTasks[taskId].data[1] <= 0x6BF)
+    gTasks[taskId].tAlpha += 0x400;
+    if (gTasks[taskId].tZoomDiv <= 0x6BF)
     {
-        gTasks[taskId].data[1] += gTasks[taskId].data[2];
-        gTasks[taskId].data[2]++;
+        gTasks[taskId].tZoomDiv += gTasks[taskId].tZoomDivSpeed;
+        gTasks[taskId].tZoomDivSpeed++;
     }
     else
     {
         gTasks[taskId].func = Task_IntroWaitToSetupPart3DoubleFight;
     }
-    PanFadeAndZoomScreen(0x78, 0x50, 0x10000 / gTasks[taskId].data[1], gTasks[taskId].data[0]);
+    PanFadeAndZoomScreen(DISPLAY_WIDTH / 2, DISPLAY_HEIGHT / 2, 0x10000 / gTasks[taskId].tZoomDiv, gTasks[taskId].tAlpha);
     if (gIntroFrameCounter == 44)
-        BeginNormalPaletteFade(0xFFFFFFFF, 0, 0, 16, RGB_WHITEALPHA);
+        BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_WHITEALPHA);
 }
+
+#undef tAlpha
+#undef tZoomDiv
+#undef tZoomDivSpeed
 
 static void Task_IntroWaitToSetupPart3DoubleFight(u8 taskId)
 {
@@ -1229,9 +1310,9 @@ static void Task_IntroLoadPart3Streaks(u8 taskId)
     sub_813D084(1);
     gPlttBufferUnfaded[0xF2] = RGB_BLACK;
     gPlttBufferFaded[0xF2] = RGB_BLACK;
-    LZ77UnCompVram(sIntroStreaks_Gfx, (void *)(VRAM + 0x4000));
-    LZ77UnCompVram(sIntroStreaks_Tilemap, (void *)(VRAM + 0x7000));
-    LoadPalette(sIntroStreaks_Pal, 0, 0x20);
+    LZ77UnCompVram(sIntroStreaks_Gfx, BG_CHAR_ADDR(1));
+    LZ77UnCompVram(sIntroStreaks_Tilemap, BG_SCREEN_ADDR(14));
+    LoadPalette(sIntroStreaks_Pal, BG_PLTT_ID(0), PLTT_SIZE_4BPP);
     ResetSpriteData();
     FreeAllSpritePalettes();
     gReservedSpritePaletteCount = 8;
@@ -1244,10 +1325,10 @@ static void Task_IntroLoadPart3Streaks(u8 taskId)
 
 static void task_intro_14(u8 taskId)
 {
-    REG_WIN0H = 0xF0;
-    REG_WIN0V = 0xA0;
-    REG_WININ = 0x1C;
-    REG_WINOUT = 0x1D;
+    REG_WIN0H = WIN_RANGE(0, DISPLAY_WIDTH);
+    REG_WIN0V = WIN_RANGE(0, DISPLAY_HEIGHT);
+    REG_WININ = WININ_WIN0_BG2 | WININ_WIN0_BG3 | WININ_WIN0_OBJ;
+    REG_WINOUT = WINOUT_WIN01_BG0 | WINOUT_WIN01_BG2 | WINOUT_WIN01_BG3 | WINOUT_WIN01_OBJ;
     REG_BG3CNT = BGCNT_PRIORITY(3)
                | BGCNT_CHARBASE(0)
                | BGCNT_SCREENBASE(6)
@@ -1269,7 +1350,7 @@ static void Task_Scene3_NarrowWindow(u8 taskId)
 {
     u16 foo = gTasks[taskId].data[0];
 
-    if (gTasks[taskId].data[0] != 32)
+    if (gTasks[taskId].data[0] != NARROW_HEIGHT)
     {
         u32 bar; //needed to match for some reason
 
@@ -1278,7 +1359,7 @@ static void Task_Scene3_NarrowWindow(u8 taskId)
     }
     else
     {
-        REG_WIN0V = 0x2080;
+        REG_WIN0V = WIN_RANGE(NARROW_HEIGHT, DISPLAY_HEIGHT - NARROW_HEIGHT);
         gTasks[taskId].func = Task_Scene3_EndNarrowWindow;
     }
 }
@@ -1398,7 +1479,7 @@ static void Task_IntroPokemonBattle(u8 taskId)
     if (gIntroFrameCounter == 800)
         PlaySE(SE_INTRO_BLAST);
     if (gIntroFrameCounter == 850)
-        BeginNormalPaletteFade(0xFFFFFFFF, 4, 0, 16, RGB_WHITEALPHA);
+        BeginNormalPaletteFade(PALETTES_ALL, 4, 0, 16, RGB_WHITEALPHA);
     if (gIntroFrameCounter == 946)
         gTasks[taskId].func = Task_EndIntroMovie;
 }
@@ -1415,12 +1496,12 @@ static void task_intro_20(u8 taskId)
 #define DISPCNT_FLAGS (DISPCNT_MODE_0 | DISPCNT_OBJ_1D_MAP | DISPCNT_BG0_ON | DISPCNT_BG2_ON | DISPCNT_BG3_ON | DISPCNT_OBJ_ON | DISPCNT_WIN0_ON)
 
     gTasks[taskId].data[15]++;
-    switch (gTasks[taskId].data[0])
+    switch (gTasks[taskId].tState)
     {
     case 0:
         REG_DISPCNT = DISPCNT_MODE_0 | DISPCNT_OBJ_1D_MAP | DISPCNT_BG0_ON | DISPCNT_BG3_ON | DISPCNT_OBJ_ON | DISPCNT_WIN0_ON;
         REG_BG2CNT = 0;
-        gTasks[taskId].data[0] = 0xFF;
+        gTasks[taskId].tState = 0xFF;
         break;
     case 2:
         BeginNormalPaletteFade(0x1, 0, 16, 0, RGB_WHITEALPHA);
@@ -1428,7 +1509,7 @@ static void task_intro_20(u8 taskId)
         REG_DISPCNT = DISPCNT_FLAGS;
         gTasks[taskId].data[1] = 0;
         gTasks[taskId].data[2] = 0;
-        gTasks[taskId].data[0] = 20;
+        gTasks[taskId].tState = 20;
         //fall through
     case 20:
         REG_BG2VOFS = gTasks[taskId].data[1];
@@ -1442,7 +1523,7 @@ static void task_intro_20(u8 taskId)
         REG_DISPCNT = DISPCNT_FLAGS;
         gTasks[taskId].data[1] = 0;
         gTasks[taskId].data[2] = 0;
-        gTasks[taskId].data[0] = 0x1E;
+        gTasks[taskId].tState = 0x1E;
         //fall through
     case 0x1E:
         REG_BG2VOFS = gTasks[taskId].data[1];
@@ -1457,7 +1538,7 @@ static void task_intro_20(u8 taskId)
         gTasks[taskId].data[1] = 0;
         gTasks[taskId].data[2] = 0;
         gTasks[taskId].data[3] = 8;
-        gTasks[taskId].data[0] = 0x28;
+        gTasks[taskId].tState = 0x28;
         //fall through
     case 0x28:
         REG_BG2VOFS = gTasks[taskId].data[1];
@@ -1493,15 +1574,15 @@ static void IntroResetGpuRegs(void)
 
 static void sub_813CCE8(u8 taskId)
 {
-    switch (gTasks[taskId].data[0])
+    switch (gTasks[taskId].tState)
     {
     default:
     case 0:
-        REG_BLDCNT = 0x3F50;
-        REG_BLDALPHA = 0x1000;
+        REG_BLDCNT = BLDCNT_TGT1_OBJ | BLDCNT_EFFECT_BLEND | BLDCNT_TGT2_ALL;
+        REG_BLDALPHA = BLDALPHA_BLEND(0, 16);
         REG_BLDY = 0;
         gTasks[taskId].data[1] = 0x40;
-        gTasks[taskId].data[0] = 1;
+        gTasks[taskId].tState = 1;
         break;
     case 1:
         if (gTasks[taskId].data[1] != 0)
@@ -1516,7 +1597,7 @@ static void sub_813CCE8(u8 taskId)
         {
             REG_BLDALPHA = gTitleScreenAlphaBlend[0];
             gTasks[taskId].data[1] = 0x80;
-            gTasks[taskId].data[0]++;
+            gTasks[taskId].tState++;
         }
         break;
     case 2:
@@ -1528,7 +1609,7 @@ static void sub_813CCE8(u8 taskId)
         else
         {
             gTasks[taskId].data[1] = 0;  //redundant?
-            gTasks[taskId].data[0]++;
+            gTasks[taskId].tState++;
         }
         break;
     case 3:
@@ -1545,7 +1626,7 @@ static void sub_813CCE8(u8 taskId)
             //_0813CDE0
             REG_BLDALPHA = gTitleScreenAlphaBlend[0x1F];
             gTasks[taskId].data[1] = 0x10;
-            gTasks[taskId].data[0]++;
+            gTasks[taskId].tState++;
         }
         break;
     case 4:
@@ -1595,7 +1676,7 @@ static u16 sub_813CE88(u16 species, s16 x, s16 y, u16 d, u8 front)
     else
         LoadSpecialPokePic(&gMonBackPicTable[species], gMonBackPicCoords[species].size, gMonBackPicCoords[species].y_offset, (void *)EWRAM, gUnknown_0840B5A0[d], species, 0, 0);
     lzPaletteData = GetMonSpritePalFromSpeciesAndPersonality(species, 0, 0xFFFF);
-    LoadCompressedPalette(lzPaletteData, 0x100 + d * 0x10, 0x20);
+    LoadCompressedPalette(lzPaletteData, OBJ_PLTT_ID(d), PLTT_SIZE_4BPP);
     sub_8143648(d, d);
     spriteId = CreateSprite(&gMultiuseSpriteTemplate, x, y, (d + 1) * 4);
     gSprites[spriteId].oam.paletteNum = d;
@@ -1608,7 +1689,7 @@ static u8 sub_813CFA8(u16 a, u16 b, u16 c, u16 d)
     u8 spriteId;
 
     DecompressPicFromTable_2(&gTrainerBackPicTable[a], gTrainerBackPicCoords[a].size, gTrainerBackPicCoords[a].y_offset, (void *)EWRAM, gUnknown_0840B5A0[d], a);
-    LoadCompressedPalette(gTrainerBackPicPaletteTable[a].data, 0x100 + d * 0x10, 0x20);
+    LoadCompressedPalette(gTrainerBackPicPaletteTable[a].data, OBJ_PLTT_ID(d), PLTT_SIZE_4BPP);
     sub_8143680(d, d);
     gMultiuseSpriteTemplate.anims = gUnknown_0840B064;
     spriteId = CreateSprite(&gMultiuseSpriteTemplate, b, c, 1);
@@ -1634,8 +1715,8 @@ static void sub_813D084(u8 a)
         color = RGB(12, 12, 20);
         break;
     }
-    gPlttBufferUnfaded[241] = color;
-    gPlttBufferFaded[241] = color;
+    gPlttBufferUnfaded[BG_PLTT_ID(15) + 1] = color;
+    gPlttBufferFaded[BG_PLTT_ID(15) + 1] = color;
 }
 
 static void SpriteCB_WaterDrop_Ripple(struct Sprite *sprite)
@@ -1672,13 +1753,13 @@ static void SpriteCB_WaterDropHalf(struct Sprite *sprite)
         sprite->invisible = TRUE;
         sprite->x += sprite->x2;
         sprite->y += sprite->y2;
-        StartSpriteAnim(sprite, 3);
+        StartSpriteAnim(sprite, DROP_ANIM_RIPPLE);
         sprite->data[2] = 1024;
         sprite->data[3] = 8 * (sprite->data[1] & 3);
         sprite->callback = SpriteCB_WaterDrop_Ripple;
-        sprite->oam.shape = 1;
-        sprite->oam.size = 3;
-        CalcCenterToCornerVec(sprite, 1, 3, 2);
+        sprite->oam.shape = SPRITE_SHAPE(64x32);
+        sprite->oam.size = SPRITE_SIZE(64x32);
+        CalcCenterToCornerVec(sprite, SPRITE_SHAPE(64x32), SPRITE_SIZE(64x32), ST_OAM_AFFINE_ERASE);
     }
     else
     {
@@ -1691,7 +1772,7 @@ static void SpriteCB_WaterDropHalf(struct Sprite *sprite)
 
 static void SpriteCB_WaterDrop(struct Sprite *sprite)
 {
-    if (sprite->data[0] != 0)
+    if (sprite->sState != 0)
         sprite->callback = SpriteCB_WaterDrop_Slide;
 }
 
@@ -1767,7 +1848,7 @@ static void SpriteCB_WaterDrop_ReachLeafEnd(struct Sprite *sprite)
 
 static void SpriteCB_WaterDrop_DangleFromLeaf(struct Sprite *sprite)
 {
-    if (sprite->data[0] != 2)
+    if (sprite->sState != 2)
     {
         s16 r2;
 
@@ -1794,13 +1875,13 @@ static void SpriteCB_WaterDrop_Fall(struct Sprite *sprite)
         sprite->invisible = TRUE;
         sprite->x += sprite->x2;
         sprite->y += sprite->y2;
-        StartSpriteAnim(sprite, 3);
+        StartSpriteAnim(sprite, DROP_ANIM_RIPPLE);
         sprite->data[2] = 1024;
         sprite->data[3] = 8 * (sprite->data[1] & 3);
         sprite->callback = SpriteCB_WaterDrop_Ripple;
-        sprite->oam.shape = 1;
-        sprite->oam.size = 3;
-        CalcCenterToCornerVec(sprite, 1, 3, 2);
+        sprite->oam.shape = SPRITE_SHAPE(64x32);
+        sprite->oam.size = SPRITE_SIZE(64x32);
+        CalcCenterToCornerVec(sprite, SPRITE_SHAPE(64x32), SPRITE_SIZE(64x32), ST_OAM_AFFINE_ERASE);
     }
 }
 
@@ -1817,13 +1898,13 @@ static void SpriteCB_WaterDropShort(struct Sprite *sprite)
         sprite->invisible = TRUE;
         sprite->x += sprite->x2;
         sprite->y += sprite->y2;
-        StartSpriteAnim(sprite, 3);
+        StartSpriteAnim(sprite, DROP_ANIM_RIPPLE);
         sprite->data[2] = 1024;
         sprite->data[3] = 8 * (sprite->data[1] & 3);
         sprite->callback = SpriteCB_WaterDrop_Ripple;
-        sprite->oam.shape = 1;
-        sprite->oam.size = 3;
-        CalcCenterToCornerVec(sprite, 1, 3, 2);
+        sprite->oam.shape = SPRITE_SHAPE(64x32);
+        sprite->oam.size = SPRITE_SIZE(64x32);
+        CalcCenterToCornerVec(sprite, SPRITE_SHAPE(64x32), SPRITE_SIZE(64x32), ST_OAM_AFFINE_ERASE);
     }
 }
 
@@ -1833,17 +1914,17 @@ static u8 CreateWaterDrop(s16 x, s16 y, u16 c, u16 d, u16 e, u8 fallImmediately)
     u8 oldSpriteId;
 
     spriteId = CreateSprite(&sSpriteTemplate_WaterDrop, x, y, 0);
-    gSprites[spriteId].data[0] = 0;
+    gSprites[spriteId].sState = 0;
     gSprites[spriteId].data[7] = 0;
     gSprites[spriteId].data[1] = d;
     gSprites[spriteId].data[2] = c;
     gSprites[spriteId].data[3] = c;
     gSprites[spriteId].data[5] = e;
     gSprites[spriteId].data[6] = c;
-    gSprites[spriteId].oam.affineMode = 3;
+    gSprites[spriteId].oam.affineMode = ST_OAM_AFFINE_DOUBLE;
     gSprites[spriteId].oam.matrixNum = d;
-    CalcCenterToCornerVec(&gSprites[spriteId], 0, 2, 2);
-    StartSpriteAnim(&gSprites[spriteId], 2);
+    CalcCenterToCornerVec(&gSprites[spriteId], SPRITE_SHAPE(32x32), SPRITE_SIZE(32x32), ST_OAM_AFFINE_ERASE);
+    StartSpriteAnim(&gSprites[spriteId], DROP_ANIM_REFLECTION);
     if (!fallImmediately)
         gSprites[spriteId].callback = SpriteCB_WaterDrop;
     else
@@ -1853,18 +1934,18 @@ static u8 CreateWaterDrop(s16 x, s16 y, u16 c, u16 d, u16 e, u8 fallImmediately)
     spriteId = CreateSprite(&sSpriteTemplate_WaterDrop, x, y, 0);
     gSprites[spriteId].data[7] = oldSpriteId;
     gSprites[spriteId].data[1] = d + 1;
-    gSprites[spriteId].oam.affineMode = 3;
+    gSprites[spriteId].oam.affineMode = ST_OAM_AFFINE_DOUBLE;
     gSprites[spriteId].oam.matrixNum = d + 1;
-    CalcCenterToCornerVec(&gSprites[spriteId], 0, 2, 2);
+    CalcCenterToCornerVec(&gSprites[spriteId], SPRITE_SHAPE(32x32), SPRITE_SIZE(32x32), ST_OAM_AFFINE_ERASE);
     gSprites[spriteId].callback = SpriteCB_WaterDropHalf;
 
     spriteId = CreateSprite(&sSpriteTemplate_WaterDrop, x, y, 0);
     gSprites[spriteId].data[7] = oldSpriteId;
     gSprites[spriteId].data[1] = d + 2;
-    StartSpriteAnim(&gSprites[spriteId], 1);
-    gSprites[spriteId].oam.affineMode = 3;
+    StartSpriteAnim(&gSprites[spriteId], DROP_ANIM_LOWER_HALF);
+    gSprites[spriteId].oam.affineMode = ST_OAM_AFFINE_DOUBLE;
     gSprites[spriteId].oam.matrixNum = d + 2;
-    CalcCenterToCornerVec(&gSprites[spriteId], 0, 2, 2);
+    CalcCenterToCornerVec(&gSprites[spriteId], SPRITE_SHAPE(32x32), SPRITE_SIZE(32x32), ST_OAM_AFFINE_ERASE);
     gSprites[spriteId].callback = SpriteCB_WaterDropHalf;
 
     SetOamMatrix(d, c + 32, 0, 0, c + 32);
@@ -1876,7 +1957,7 @@ static u8 CreateWaterDrop(s16 x, s16 y, u16 c, u16 d, u16 e, u8 fallImmediately)
 
 static void SpriteCB_PlayerOnBicycle(struct Sprite *sprite)
 {
-    switch (sprite->data[0])
+    switch (sprite->sState)
     {
     case 0:
         StartSpriteAnimIfDifferent(sprite, 0);
@@ -1928,7 +2009,7 @@ static void SpriteCB_PlayerOnBicycle(struct Sprite *sprite)
 
 static void sub_813D880(struct Sprite *sprite)
 {
-    switch (sprite->data[0])
+    switch (sprite->sState)
     {
     case 0:
         break;
@@ -1936,13 +2017,13 @@ static void sub_813D880(struct Sprite *sprite)
         if (sprite->x2 + sprite->x < 304)
             sprite->x2 += 8;
         else
-            sprite->data[0] = 2;
+            sprite->sState = 2;
         break;
     case 2:
         if (sprite->x2 + sprite->x > 120)
             sprite->x2 -= 1;
         else
-            sprite->data[0] = 3;
+            sprite->sState = 3;
         break;
     case 3:
         if (sprite->x2 > 0)
@@ -1974,13 +2055,13 @@ static u8 CreateGameFreakLogoSprites(s16 x, s16 y, u8 c)
     u8 spriteId;
     u16 i;
 
-    for (i = 0; i < 9; i++)
+    for (i = 0; i < NUM_GF_LETTERS; i++)
     {
         spriteId = CreateSprite(&sSpriteTemplate_GameFreakLetter, sGameFreakLetterData[i][1] + x, y - 4, 0);
         gSprites[spriteId].data[0] = c;
         StartSpriteAnim(&gSprites[spriteId], sGameFreakLetterData[i][0]);
     }
-    for (i = 0; i < 8; i++)
+    for (i = 0; i < ARRAY_COUNT(sPresentsLetterData); i++)
     {
         spriteId = CreateSprite(&sSpriteTemplate_PresentsLetter, sPresentsLetterData[i][1] + x, y + 12, 0);
         gSprites[spriteId].data[0] = c;
@@ -1992,22 +2073,27 @@ static u8 CreateGameFreakLogoSprites(s16 x, s16 y, u8 c)
     return spriteId;
 }
 
+#define sScale data[1]
+#define sRot data[2]
+#define sPos data[3]
+#define sTimer data[7]
+
 static void sub_813DA64(struct Sprite *sprite)
 {
-    sprite->data[7]++;
+    sprite->sTimer++;
 
-    switch (sprite->data[0])
+    switch (sprite->sState)
     {
     case 0:
     default:
-        sprite->oam.affineMode = 3;
+        sprite->oam.affineMode = ST_OAM_AFFINE_DOUBLE;
         sprite->oam.matrixNum = 1;
-        CalcCenterToCornerVec(sprite, 1, 3, 3);
+        CalcCenterToCornerVec(sprite, SPRITE_SHAPE(64x32), SPRITE_SIZE(64x32), ST_OAM_AFFINE_DOUBLE);
         sprite->invisible = FALSE;
-        sprite->data[0] = 1;
-        sprite->data[1] = 128;
-        sprite->data[2] = -24;
-        sprite->data[3] = 0;
+        sprite->sState = 1;
+        sprite->sScale = 128;
+        sprite->sRot = -24;
+        sprite->sPos = 0;
         break;
     case 1:
     {
@@ -2018,40 +2104,45 @@ static void sub_813DA64(struct Sprite *sprite)
         s16 c;
         s16 d;
 
-        if (sprite->data[3] < 0x50)
+        if (sprite->sPos < 0x50)
         {
-            sprite->y2 = -Sin((u8)sprite->data[3], 0x78);
-            sprite->x2 = -Sin((u8)sprite->data[3], 0x8C);
-            if (sprite->data[3] > 64)
+            sprite->y2 = -Sin((u8)sprite->sPos, 0x78);
+            sprite->x2 = -Sin((u8)sprite->sPos, 0x8C);
+            if (sprite->sPos > 64)
                 sprite->oam.priority = 3;
         }
-        sin = gSineTable[(u8)sprite->data[2]];
-        cos = gSineTable[(u8)(sprite->data[2] + 64)];
-        d =  cos * sprite->data[1] / 256;
-        c = -sin * sprite->data[1] / 256;
-        b =  sin * sprite->data[1] / 256;
-        a  = cos * sprite->data[1] / 256;
+        sin = gSineTable[(u8)sprite->sRot];
+        cos = gSineTable[(u8)(sprite->sRot + 64)];
+        d =  cos * sprite->sScale / 256;
+        c = -sin * sprite->sScale / 256;
+        b =  sin * sprite->sScale / 256;
+        a  = cos * sprite->sScale / 256;
 
         SetOamMatrix(1, a, b, c, d);
 
-        if (sprite->data[1] < 0x100)
-            sprite->data[1] += 8;
+        if (sprite->sScale < 0x100)
+            sprite->sScale += 8;
         else
-            sprite->data[1] += 32;
-        if (sprite->data[2] < 0x18)
-            sprite->data[2] += 1;
-        if (sprite->data[3] < 64)
-            sprite->data[3] += 2;
-        else if (!(sprite->data[7] & 3))
-            sprite->data[3] += 1;
+            sprite->sScale += 32;
+        if (sprite->sRot < 0x18)
+            sprite->sRot += 1;
+        if (sprite->sPos < 64)
+            sprite->sPos += 2;
+        else if (!(sprite->sTimer & 3))
+            sprite->sPos += 1;
         break;
     }
     }
 }
 
+#undef sScale
+#undef sRot
+#undef sPos
+#undef sTimer
+
 static void sub_813DB9C(struct Sprite *sprite)
 {
-    switch (sprite->data[0])
+    switch (sprite->sState)
     {
     case 0:
     default:
@@ -2059,7 +2150,7 @@ static void sub_813DB9C(struct Sprite *sprite)
             sprite->hFlip = TRUE;
         else
             sprite->hFlip = FALSE;
-        sprite->data[0] = 1;
+        sprite->sState = 1;
         //fall through
     case 1:
         if (sprite->y > 96)
@@ -2072,7 +2163,7 @@ static void sub_813DB9C(struct Sprite *sprite)
         }
         else
         {
-            sprite->data[0]++;
+            sprite->sState++;
             sprite->data[3] = 8;
         }
         break;
@@ -2083,19 +2174,19 @@ static void sub_813DB9C(struct Sprite *sprite)
         }
         else
         {
-            sprite->data[0]++;
+            sprite->sState++;
             sprite->data[3] = 0;  //redundant?
         }
         break;
     case 3:
-        sprite->oam.affineMode = 3;
+        sprite->oam.affineMode = ST_OAM_AFFINE_DOUBLE;
         sprite->oam.matrixNum = sprite->data[1];
-        CalcCenterToCornerVec(sprite, 0, 3, 3);
+        CalcCenterToCornerVec(sprite, SPRITE_SHAPE(64x64), SPRITE_SIZE(64x64), ST_OAM_AFFINE_DOUBLE);
         if (sprite->data[2] != 0)
             SetOamMatrix(sprite->data[1], -256, 0, 0, 256);
         else
             SetOamMatrix(sprite->data[1], 256, 0, 0, 256);
-        sprite->data[0]++;
+        sprite->sState++;
         sprite->data[4] = 0;
         break;
     case 4:
@@ -2127,15 +2218,15 @@ static void sub_813DB9C(struct Sprite *sprite)
 
 static void sub_813DD58(struct Sprite *sprite)
 {
-    switch (sprite->data[0])
+    switch (sprite->sState)
     {
     case 0:
     default:
         sprite->invisible = FALSE;
-        sprite->oam.affineMode = 1;
+        sprite->oam.affineMode = ST_OAM_AFFINE_NORMAL;
         sprite->oam.matrixNum = sprite->data[1];
         sprite->data[3] = 2048;
-        sprite->data[0] = 1;
+        sprite->sState = 1;
         //fall through
     case 1:
         if (sprite->data[3] > 256)
@@ -2152,7 +2243,7 @@ static void sub_813DD58(struct Sprite *sprite)
                 SetOamMatrix(sprite->data[1], -256, 0, 0, 256);
             else
                 SetOamMatrix(sprite->data[1], 256, 0, 0, 256);
-            sprite->data[0]++;
+            sprite->sState++;
         }
         break;
     case 2:
@@ -2170,7 +2261,7 @@ static void sub_813DD58(struct Sprite *sprite)
 
 static void sub_813DE70(struct Sprite *sprite)
 {
-    switch (sprite->data[0])
+    switch (sprite->sState)
     {
     case 0:
     default:
@@ -2183,7 +2274,7 @@ static void sub_813DE70(struct Sprite *sprite)
             StartSpriteAnim(sprite, 1);
             sprite->data[6] = CreateSprite(&gSpriteTemplate_840B084, 16, 104, 100);
             sprite->data[7] = CreateSprite(&gSpriteTemplate_840B084, 12, 106, 101);
-            sprite->data[0] = 1;
+            sprite->sState = 1;
         }
         break;
     case 1:
@@ -2192,13 +2283,13 @@ static void sub_813DE70(struct Sprite *sprite)
         StartSpriteAnim(sprite, 2);
         gSprites[sprite->data[6]].data[0] = 1;
         gSprites[sprite->data[7]].data[0] = 2;
-        sprite->data[0]++;
+        sprite->sState++;
         break;
     case 3:
         if (sprite->y > 160)
         {
             sprite->invisible = TRUE;
-            sprite->data[0] = 1;
+            sprite->sState = 1;
         }
         else
         {
@@ -2231,7 +2322,7 @@ static void sub_813DE70(struct Sprite *sprite)
         sub_813E580(r5, r4);
 
         BeginNormalPaletteFade(0xFF0000, 0, 16, 16, RGB(31, 23, 31));
-        sprite->data[0] = 1;
+        sprite->sState = 1;
         break;
     }
     case 5:
@@ -2248,7 +2339,7 @@ static void sub_813DE70(struct Sprite *sprite)
 
 static void sub_813E10C(struct Sprite *sprite)
 {
-    switch (sprite->data[0])
+    switch (sprite->sState)
     {
     case 0:
     default:
@@ -2265,7 +2356,7 @@ static void sub_813E10C(struct Sprite *sprite)
             sprite->y += sprite->y2;
             sprite->x2 = 0;
             sprite->y2 = 0;
-            sprite->data[0] = 1;
+            sprite->sState = 1;
             sprite->data[1] = 0;
         }
         break;
@@ -2308,7 +2399,7 @@ static void sub_813E10C(struct Sprite *sprite)
             sprite->y += sprite->y2;
             sprite->x2 = 0;
             sprite->y2 = 0;
-            sprite->data[0] = 1;
+            sprite->sState = 1;
         }
         break;
     }
@@ -2316,7 +2407,7 @@ static void sub_813E10C(struct Sprite *sprite)
 
 static void sub_813E210(struct Sprite *sprite)
 {
-    switch (sprite->data[0])
+    switch (sprite->sState)
     {
     case 0:
     default:
@@ -2333,7 +2424,7 @@ static void sub_813E210(struct Sprite *sprite)
             sprite->y += sprite->y2;
             sprite->x2 = 0;
             sprite->y2 = 0;
-            sprite->data[0] = 1;
+            sprite->sState = 1;
             sprite->data[1] = 0;
         }
         break;
@@ -2376,7 +2467,7 @@ static void sub_813E210(struct Sprite *sprite)
             sprite->y += sprite->y2;
             sprite->x2 = 0;
             sprite->y2 = 0;
-            sprite->data[0] = 1;
+            sprite->sState = 1;
         }
         break;
     }
@@ -2387,15 +2478,15 @@ static void sub_813E30C(struct Sprite *sprite)
     u16 r4, r1;
 
     sprite->data[7]++;
-    switch (sprite->data[0])
+    switch (sprite->sState)
     {
     case 0:
     default:
         break;
     case 1:
-        sprite->oam.affineMode = 1;
+        sprite->oam.affineMode = ST_OAM_AFFINE_NORMAL;
         sprite->oam.matrixNum = 1;
-        sprite->data[0] = 10;
+        sprite->sState = 10;
         sprite->data[4] = 36;
         //fall through
     case 10:
@@ -2414,9 +2505,9 @@ static void sub_813E30C(struct Sprite *sprite)
         SetOamMatrix(1, r1, r4, -r4, r1);
         break;
     case 2:
-        sprite->oam.affineMode = 1;
+        sprite->oam.affineMode = ST_OAM_AFFINE_NORMAL;
         sprite->oam.matrixNum = 2;
-        sprite->data[0] = 20;
+        sprite->sState = 20;
         sprite->data[4] = 36;
         //fall through
     case 20:
@@ -2476,7 +2567,7 @@ static void sub_813E580(u16 x, u16 y)
     for (i = 0; i < 8; i++)
     {
         spriteId = CreateSprite(&gSpriteTemplate_840B0B0, x, y, 0);
-        gSprites[spriteId].oam.affineMode = 1;
+        gSprites[spriteId].oam.affineMode = ST_OAM_AFFINE_NORMAL;
         gSprites[spriteId].oam.matrixNum = 16;
         gSprites[spriteId].data[0] = i;
         gSprites[spriteId].data[1] = 32;
@@ -2532,7 +2623,7 @@ static void sub_813E6C0(struct Sprite *sprite)
                 s16 _var2 = var2;
 
                 spriteId = CreateSprite(&gSpriteTemplate_840B0DC, _var1, _var2, r3);
-                if (spriteId != 64)
+                if (spriteId != MAX_SPRITES)
                 {
                     gSprites[spriteId].data[0] = sprite->data[0];
                     gSprites[spriteId].data[1] = (((sprite->data[7] >> 2) & 7) << 5) + i * 85;
@@ -2552,7 +2643,7 @@ static void sub_813E7C0(u8 a)
     u8 spriteId;
 
     spriteId = CreateSprite(&gSpriteTemplate_840B0F4, 0, 0, 0);
-    if (spriteId != 64)
+    if (spriteId != MAX_SPRITES)
     {
         gSprites[spriteId].data[0] = a;
         gSprites[spriteId].data[1] = -12;
@@ -2594,7 +2685,7 @@ static void sub_813E930(u8 a)
     for (i = 0; i < 8; i++)
     {
         spriteId = CreateSprite(&gSpriteTemplate_840B124, gSprites[a].x, gSprites[a].y, 0);
-        if (spriteId != 64)
+        if (spriteId != MAX_SPRITES)
         {
             gSprites[spriteId].data[0] = a;
             gSprites[spriteId].data[1] = i * 32;
@@ -2650,11 +2741,11 @@ static void sub_813EA60(struct Sprite *sprite)
                 r1 = sprite->data[1] + gSprites[sprite->data[0]].x;
                 r2 = sprite->data[2] + gSprites[sprite->data[0]].y;
                 spriteId = CreateSprite(&gSpriteTemplate_840B150, r1, r2, gSprites[sprite->data[0]].subpriority + 1);
-                if (spriteId != 64)
+                if (spriteId != MAX_SPRITES)
                 {
-                    gSprites[spriteId].oam.affineMode = 3;
+                    gSprites[spriteId].oam.affineMode = ST_OAM_AFFINE_DOUBLE;
                     gSprites[spriteId].oam.matrixNum = 18;
-                    CalcCenterToCornerVec(&gSprites[spriteId], 0, 1, 3);
+                    CalcCenterToCornerVec(&gSprites[spriteId], SPRITE_SHAPE(16x16), SPRITE_SIZE(16x16), ST_OAM_AFFINE_DOUBLE);
                     gSprites[spriteId].data[0] = sprite->data[0];
                     gSprites[spriteId].data[3] = gUnknown_0840B168[(sprite->data[7] >> 1) & 7];
                     gSprites[spriteId].data[4] = r1;
@@ -2672,7 +2763,7 @@ static void InitIntroTorchicAttackAnim(u8 a)
     u8 i;
 
     spriteId = CreateSprite(&gSpriteTemplate_840B170, 0, 0, 0);
-    if (spriteId != 64)
+    if (spriteId != MAX_SPRITES)
     {
         gSprites[spriteId].data[0] = a;
         gSprites[spriteId].data[1] = 0;
@@ -2728,11 +2819,11 @@ static void sub_813EC90(struct Sprite *sprite)
                 r1 = sprite->data[1] + gSprites[sprite->data[0]].x;
                 r2 = sprite->data[2] + gSprites[sprite->data[0]].y;
                 spriteId = CreateSprite(&gSpriteTemplate_840B1B0, r1, r2, gSprites[sprite->data[0]].subpriority + 1);
-                if (spriteId != 64)
+                if (spriteId != MAX_SPRITES)
                 {
-                    gSprites[spriteId].oam.affineMode = 3;
+                    gSprites[spriteId].oam.affineMode = ST_OAM_AFFINE_DOUBLE;
                     gSprites[spriteId].oam.matrixNum = 17;
-                    CalcCenterToCornerVec(&gSprites[spriteId], 0, 1, 3);
+                    CalcCenterToCornerVec(&gSprites[spriteId], SPRITE_SHAPE(16x16), SPRITE_SIZE(16x16), ST_OAM_AFFINE_DOUBLE);
                     gSprites[spriteId].data[0] = sprite->data[0];
                     gSprites[spriteId].data[1] = ((sprite->data[7] >> 2) & 7) << 5;
                     gSprites[spriteId].data[2] = sprite->data[3];
@@ -2755,7 +2846,7 @@ static void InitIntroMudkipAttackAnim(u8 a)
     u8 spriteId;
 
     spriteId = CreateSprite(&gSpriteTemplate_840B1C8, 0, 0, 0);
-    if (spriteId != 64)
+    if (spriteId != MAX_SPRITES)
     {
         gSprites[spriteId].data[0] = a;
         gSprites[spriteId].data[1] = 0;
@@ -2769,17 +2860,17 @@ static void sub_813EDFC(struct Sprite *sprite)
     u16 foo;
 
     //I'm not sure why a switch statement was used here.
-    //if (sprite->data[0] != 1) would have been more appropriate.
-    switch (sprite->data[0])
+    //if (sprite->sState != 1) would have been more appropriate.
+    switch (sprite->sState)
     {
     case 0:
     default:
         sprite->invisible = FALSE;
-        sprite->oam.affineMode = 3;
+        sprite->oam.affineMode = ST_OAM_AFFINE_DOUBLE;
         sprite->oam.matrixNum = 18;
-        CalcCenterToCornerVec(sprite, 0, 3, 3);
+        CalcCenterToCornerVec(sprite, SPRITE_SHAPE(64x64), SPRITE_SIZE(64x64), ST_OAM_AFFINE_DOUBLE);
         sprite->data[1] = 0;
-        sprite->data[0] = 1;
+        sprite->sState = 1;
         //fall through
     case 1:
         break;
