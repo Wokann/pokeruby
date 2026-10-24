@@ -33,7 +33,7 @@ struct Struct2000000
 extern struct Struct2000000 gSharedMem;
 
 static EWRAM_DATA u8 sBerrySpriteId = 0;
-static EWRAM_DATA s16 sFlavorCircleIds[5] = {0};
+static EWRAM_DATA s16 sFlavorCircleIds[FLAVOR_COUNT] = {0};
 
 static const u8 *const sBerryFirmnessStrings[] =
 {
@@ -94,7 +94,7 @@ static bool8 InitBerryTagScreen(void)
         break;
     case 1:
         ResetPaletteFade();
-        gPaletteFade.bufferTransferDisabled = 1;
+        gPaletteFade.bufferTransferDisabled = TRUE;
         gMain.state += 1;
         break;
     case 2:
@@ -150,8 +150,8 @@ static bool8 InitBerryTagScreen(void)
         gMain.state += 1;
         break;
     case 12:
-        BeginNormalPaletteFade(0xFFFFFFFF, 0, 16, 0, RGB(0, 0, 0));
-        gPaletteFade.bufferTransferDisabled = 0;
+        BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
+        gPaletteFade.bufferTransferDisabled = FALSE;
         SetMainCallback2(CB2_BerryTagScreen);
         return TRUE;
     }
@@ -179,6 +179,8 @@ static void HandleInitBackgrounds(void)
     gBattle_BG1_Y = 0;
 }
 
+#define BG_TILE 0x42
+
 bool8 LoadBerryTagGfx(void)
 {
     u16 i;
@@ -190,26 +192,26 @@ bool8 LoadBerryTagGfx(void)
         gSharedMem.gfxState += 1;
         break;
     case 1:
-        LZDecompressVram(gBerryTag_Gfx, (void *)VRAM + 0x2800);
+        LZDecompressVram(gBerryTag_Gfx, BG_SCREEN_ADDR(5));
         gSharedMem.gfxState += 1;
         break;
     case 2:
-        LZDecompressVram(gBerryTag_Tilemap, (void *)VRAM + 0x3000);
+        LZDecompressVram(gBerryTag_Tilemap, BG_SCREEN_ADDR(6));
         gSharedMem.gfxState += 1;
         break;
     case 3:
-        for (i = 0; i < 0x400; i++)
+        for (i = 0; i < ARRAY_COUNT(gBGTilemapBuffers[2]); i++)
         {
             if (gSaveBlock2.playerGender == MALE)
-                gBGTilemapBuffers[2][i] = 0x4042;
+                gBGTilemapBuffers[2][i] = (4 << 12) | BG_TILE;
             else
-                gBGTilemapBuffers[2][i] = 0x5042;
+                gBGTilemapBuffers[2][i] = (5 << 12) | BG_TILE;
         }
-        DmaCopy16Defvars(3, gBGTilemapBuffers[2], (void *)(VRAM + 0x3800), 0x800);
+        DmaCopy16Defvars(3, gBGTilemapBuffers[2], BG_SCREEN_ADDR(7), sizeof(gBGTilemapBuffers[2]));
         gSharedMem.gfxState += 1;
         break;
     case 4:
-        LoadCompressedPalette(gBerryCheck_Pal, 0, 96 * 2);
+        LoadCompressedPalette(gBerryCheck_Pal, BG_PLTT_ID(0), 6 * PLTT_SIZE_4BPP);
         gSharedMem.gfxState += 1;
         break;
     case 5:
@@ -239,7 +241,7 @@ static void Task_CloseBerryTagScreen(u8 taskId)
 static void PrepareToCloseBerryTagScreen(u8 taskId)
 {
     PlaySE(SE_SELECT);
-    BeginNormalPaletteFade(0xFFFFFFFF, 0, 0, 16, RGB(0, 0, 0));
+    BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
     gTasks[taskId].func = Task_CloseBerryTagScreen;
 }
 
@@ -310,7 +312,7 @@ static void PrintAllBerryData(void)
     }
 
     Menu_PrintText(gText_FirmSlash, 11, 9);
-    if (berryInfo->firmness != 0)
+    if (berryInfo->firmness != BERRY_FIRMNESS_UNKNOWN)
         Menu_PrintText(sBerryFirmnessStrings[berryInfo->firmness - 1], 16, 9);
     else
         Menu_PrintText(gText_ThreeMarks, 16, 9);
@@ -322,27 +324,27 @@ static void CreateFlavorCircleSprites(u8 berry)
     u16 i;
 
     berryInfo = GetBerryInfo(berry + 1);
-    for (i = 0; i < 5; i++)
+    for (i = 0; i < FLAVOR_COUNT; i++)
         sFlavorCircleIds[i] = (u16)sFlavorCircleIds[i] | 0xFFFF;
 
     // argument is the center of the circle
     if (berryInfo->spicy)
-        sFlavorCircleIds[0] = CreateBerryFlavorCircleSprite(48);
+        sFlavorCircleIds[FLAVOR_SPICY] = CreateBerryFlavorCircleSprite(48);
     if (berryInfo->dry)
-        sFlavorCircleIds[1] = CreateBerryFlavorCircleSprite(88);
+        sFlavorCircleIds[FLAVOR_DRY] = CreateBerryFlavorCircleSprite(88);
     if (berryInfo->sweet)
-        sFlavorCircleIds[2] = CreateBerryFlavorCircleSprite(128);
+        sFlavorCircleIds[FLAVOR_SWEET] = CreateBerryFlavorCircleSprite(128);
     if (berryInfo->bitter)
-        sFlavorCircleIds[3] = CreateBerryFlavorCircleSprite(168);
+        sFlavorCircleIds[FLAVOR_BITTER] = CreateBerryFlavorCircleSprite(168);
     if (berryInfo->sour)
-        sFlavorCircleIds[4] = CreateBerryFlavorCircleSprite(208);
+        sFlavorCircleIds[FLAVOR_SOUR] = CreateBerryFlavorCircleSprite(208);
 }
 
 static void DestroyFlavorCircleSprites(void)
 {
     u16 i;
 
-    for (i = 0; i < 5; i++)
+    for (i = 0; i < FLAVOR_COUNT; i++)
     {
         if (sFlavorCircleIds[i] != -1)
         {
@@ -352,9 +354,11 @@ static void DestroyFlavorCircleSprites(void)
     }
 }
 
+#define DISPLAY_SPEED 16
+
 static void TryChangeDisplayedBerry(u8 taskId, s8 toMove)
 {
-    u8 berryPocket = 3;
+    u8 berryPocket = BERRIES_POCKET;
     s16 *data = gTasks[taskId].data;
 
     if (gBagPocketScrollStates[berryPocket].scrollPosition + gBagPocketScrollStates[berryPocket].cursorPosition == 0
@@ -375,9 +379,9 @@ static void TryChangeDisplayedBerry(u8 taskId, s8 toMove)
     gTasks[taskId].func = Task_DisplayAnotherBerry;
 
     if (toMove < 0)
-        data[0] = -16;
+        data[0] = -DISPLAY_SPEED;
     else
-        data[0] = 16;
+        data[0] = DISPLAY_SPEED;
 
 }
 
@@ -402,7 +406,7 @@ static void Task_DisplayAnotherBerry(u8 taskId)
 
 static void HandleBagCursorPositionChange(s8 toMove)
 {
-    u8 berryPocket = 3;
+    u8 berryPocket = BERRIES_POCKET;
 
     if (toMove > 0)
     {
