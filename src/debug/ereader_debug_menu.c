@@ -2,6 +2,7 @@
 #include "debug.h"
 #include "constants/species.h"
 #include "constants/items.h"
+#include "constants/region_map_sections.h"
 #include "string_util.h"
 #include "new_game.h"
 #include "load_save.h"
@@ -167,7 +168,7 @@ void debug_sub_813C638(struct Pokemon * mon, u16 species, u8 level, u16 itemId)
 {
     u32 _itemId;
     ZeroMonData(mon);
-    CreateMon(mon, species, level, 32, FALSE, 0, TRUE, 9999);
+    CreateMon(mon, species, level, USE_RANDOM_IVS, FALSE, 0, OT_ID_PRESET, 9999);
     SetMonData(mon, MON_DATA_OT_NAME, Str_842E240);
     SetMonData(mon, MON_DATA_NICKNAME, Str_842E248);
     _itemId = itemId;
@@ -183,10 +184,10 @@ void debug_sub_813C6AC(struct Pokemon *mon, struct Mail *mail)
     {
         u8 * name = mail->playerName;
         u8 * id = mail->trainerId;
-        u8 nameBuf[8];
+        u8 nameBuf[PLAYER_NAME_LENGTH + 1];
         int i;
 
-        for (i = 0; i < 9; i++)
+        for (i = 0; i < MAIL_WORDS_COUNT; i++)
             mail->words[i] = i + 1;
 
         GetMonData(mon, MON_DATA_OT_NAME, nameBuf);
@@ -212,7 +213,7 @@ size_t debug_sub_813C740(u8 * dest)
     u8 * end = gUnknown_Debug_845E443End;
     struct Pokemon *mon = gEnemyParty;
     size_t size = end - src;
-    u8 dataBuffer[11];
+    u8 dataBuffer[POKEMON_NAME_LENGTH + 1];
 
     memcpy(dest, src, size);
     debug_sub_813C638(mon, SPECIES_PIKACHU, 5, ITEM_NONE);
@@ -220,7 +221,7 @@ size_t debug_sub_813C740(u8 * dest)
     SetMonData(mon, MON_DATA_IS_EGG, dataBuffer);
     dataBuffer[0] = 3;
     SetMonData(mon, MON_DATA_FRIENDSHIP, dataBuffer);
-    dataBuffer[0] = 255;
+    dataBuffer[0] = METLOC_FATEFUL_ENCOUNTER;
     SetMonData(mon, MON_DATA_MET_LOCATION, dataBuffer);
 
     StringCopyN(dataBuffer, Str_842E238, POKEMON_NAME_LENGTH + 1);
@@ -348,7 +349,7 @@ const struct UnkDebugMenu3Items gUnknown_Debug_842E2D0[] = {
 
 extern u8 gUnknown_Debug_845E306[];
 
-const u8 gUnknown_Debug_842E350 = 16;
+const u8 gUnknown_Debug_842E350 = ARRAY_COUNT(gUnknown_Debug_842E2D0);
 
 u8 *const gUnknown_Debug_842E354[] = {
     gUnknown_Debug_845DAE1,
