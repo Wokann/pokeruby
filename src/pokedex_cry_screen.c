@@ -7,7 +7,16 @@
 #include "ewram.h"
 #include "trig.h"
 #include "sound.h"
+#include "constants/sound.h"
 
+#define MIN_NEEDLE_POS  32
+#define MAX_NEEDLE_POS -32
+
+#define NEEDLE_MOVE_INCREMENT  5
+
+#define WAVEFORM_WINDOW_HEIGHT 56
+
+#define TAG_NEEDLE 0x2000
 
 struct PokedexCryMeterNeedle {
     s8 rotation;
@@ -149,13 +158,14 @@ static const u8 sWaveformTileDataNybbleMasks[] = {0xF0, 0x0F};
 
 // Waveform is blue in the middle (8) grading to white at peaks (15)
 // Split into two arrays for the two vertical slice halves
-static const u8 sWaveformColor[][16] = {
+static const u8 sWaveformColor[][16] =
+{
     {
-        0x0F, 0x0E, 0x0D, 0x0C, 0x0B, 0x0A, 0x09, 0x08,
-        0x08, 0x09, 0x0A, 0x0B, 0x0C, 0x0D, 0x0E, 0x0F
+        15,      14,      13,      12,      11,      10,       9,       8,
+         8,       9,      10,      11,      12,      13,      14,      15,
     }, {
-        0xF0, 0xE0, 0xD0, 0xC0, 0xB0, 0xA0, 0x90, 0x80,
-        0x80, 0x90, 0xA0, 0xB0, 0xC0, 0xD0, 0xE0, 0xF0
+        15 << 4, 14 << 4, 13 << 4, 12 << 4, 11 << 4, 10 << 4,  9 << 4,  8 << 4,
+         8 << 4,  9 << 4, 10 << 4, 11 << 4, 12 << 4, 13 << 4, 14 << 4, 15 << 4,
     }
 };
 
@@ -168,30 +178,40 @@ static union AnimCmd sSpriteAnim_CryMeterNeedle[] = {
 
 static const union AnimCmd *sSpriteAnimTable_CryMeterNeedle[] = { sSpriteAnim_CryMeterNeedle };
 
-static struct OamData sOamData_CryMeterNeedle = {
-    .y = 160,
+static struct OamData sOamData_CryMeterNeedle =
+{
+    .y = DISPLAY_HEIGHT,
     .affineMode = ST_OAM_AFFINE_NORMAL,
-    .size = 3,
-    .priority = 1
+    .objMode = ST_OAM_OBJ_NORMAL,
+    .bpp = ST_OAM_4BPP,
+    .shape = SPRITE_SHAPE(64x64),
+    .x = 0,
+    .size = SPRITE_SIZE(64x64),
+    .tileNum = 0,
+    .priority = 1,
+    .paletteNum = 0,
 };
 
-static struct SpriteTemplate sCryMeterNeedleSpriteTemplate = {
-    0x2000,
-    0x2000,
-    &sOamData_CryMeterNeedle,
-    sSpriteAnimTable_CryMeterNeedle,
-    NULL,
-    gDummySpriteAffineAnimTable,
-    SpriteCB_CryMeterNeedle
+static struct SpriteTemplate sCryMeterNeedleSpriteTemplate =
+{
+    .tileTag = TAG_NEEDLE,
+    .paletteTag = TAG_NEEDLE,
+    .oam = &sOamData_CryMeterNeedle,
+    .anims = sSpriteAnimTable_CryMeterNeedle,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCB_CryMeterNeedle
 };
 
-static struct SpriteSheet sCryMeterNeedleSpriteSheets[] = {
-    {sCryMeterNeedle_Gfx, 0x800, 0x2000},
+static struct SpriteSheet sCryMeterNeedleSpriteSheets[] =
+{
+    {sCryMeterNeedle_Gfx, sizeof(sCryMeterNeedle_Gfx), TAG_NEEDLE},
     {}
 };
 
-static struct SpritePalette sCryMeterNeedleSpritePalettes[] = {
-    {sCryMeterNeedle_Pal, 0x2000},
+static struct SpritePalette sCryMeterNeedleSpritePalettes[] =
+{
+    {sCryMeterNeedle_Pal, TAG_NEEDLE},
     {}
 };
 
@@ -218,14 +238,14 @@ bool8 LoadCryWaveformWindow(struct CryScreenWindow *window, u8 bgId)
         sDexCryScreen->cryOverrideCountdown = 0;
         sDexCryScreen->cryRepeatDelay = 0;
         sDexCryScreen->cryState = 0;
-        sDexCryScreen->waveformPreviousY = 28;
+        sDexCryScreen->waveformPreviousY = WAVEFORM_WINDOW_HEIGHT / 2;
         sDexCryScreen->playhead = 0;
-        ShiftWaveformOver(bgId, -8 * window->xPos, 1);
-        for (i = 0; i < 7; i++)
+        ShiftWaveformOver(bgId, -8 * window->xPos, TRUE);
+        for (i = 0; i < WAVEFORM_WINDOW_HEIGHT / TILE_HEIGHT; i++)
         {
             for (j = 0; j < 32; j++)
             {
-                DmaCopy16(3, sCryScreenBg_Gfx, &sCryWaveformWindowTiledata[((32 * i) + j) * 32], 32);
+                DmaCopy16(3, sCryScreenBg_Gfx, &sCryWaveformWindowTiledata[((32 * i) + j) * TILE_SIZE_4BPP], TILE_SIZE_4BPP);
             }
         }
         gDexCryScreenState++;
@@ -233,7 +253,7 @@ bool8 LoadCryWaveformWindow(struct CryScreenWindow *window, u8 bgId)
     case 1:
         screenBase = window->screenBase * 0x800;
         tileNum = (window->paletteNo << 12) + ((window->charBase >> 5) & 0x1FF);
-        for (i = 0; i < 7; i++)
+        for (i = 0; i < WAVEFORM_WINDOW_HEIGHT / TILE_HEIGHT; i++)
         {
             for (j = 0; j < 32; j++)
             {
@@ -248,7 +268,7 @@ bool8 LoadCryWaveformWindow(struct CryScreenWindow *window, u8 bgId)
         break;
     case 2:
         DrawWaveformWindow();
-        LoadPalette(sCryScreenBg_Pal, window->paletteNo * 16, 32);
+        LoadPalette(sCryScreenBg_Pal, BG_PLTT_ID(window->paletteNo), PLTT_SIZE_4BPP);
         finished = TRUE;
         break;
     }
@@ -317,7 +337,7 @@ void CryScreenPlayButton(u16 species)
 
 static void PlayCryScreenCry(u16 species)
 {
-    PlayCry_NormalNoDucking(species, 0, 125, 10);
+    PlayCry_NormalNoDucking(species, 0, CRY_VOLUME_RS, CRY_PRIORITY_NORMAL);
     sDexCryScreen->cryState = 1;
 }
 
@@ -336,7 +356,7 @@ static void BufferCryWaveformSegment(void)
     u8 i;
 
     buffer = GetSrcBufferForCryWaveformSegment(gPcmDmaCounter);
-    for (i = 0; i < 16; i++)
+    for (i = 0; i < ARRAY_COUNT(sDexCryScreen->cryWaveformBuffer); i++)
         sDexCryScreen->cryWaveformBuffer[i] = buffer[i * 2] * 2;
 
 }
@@ -352,12 +372,12 @@ static void AdvancePlayhead(u8 bgId)
     u8 i;
     u16 offset;
 
-    ShiftWaveformOver(bgId, sDexCryScreen->playhead, 0);
+    ShiftWaveformOver(bgId, sDexCryScreen->playhead, FALSE);
     sDexCryScreen->playhead += 2;
     offset = (sDexCryScreen->playhead / 8 + sDexCryScreen->playStartPos + 1) % 32;
-    for (i = 0; i < 7; i++)
+    for (i = 0; i < WAVEFORM_WINDOW_HEIGHT / TILE_HEIGHT; i++)
     {
-        DmaCopy16(3, sCryScreenBg_Gfx, &sCryWaveformWindowTiledata[32 * (32 * i + offset)], 32);
+        DmaCopy16(3, sCryScreenBg_Gfx, &sCryWaveformWindowTiledata[TILE_SIZE_4BPP * (32 * i + offset)], TILE_SIZE_4BPP);
     }
 }
 
@@ -374,8 +394,8 @@ static void DrawWaveformSegment(u8 position, u8 amplitude)
 
     temp = (amplitude + 127) * 256;
     y = temp / 1152.0;
-    if (y > 71 - 16)
-        y = 71 - 16;
+    if (y > WAVEFORM_WINDOW_HEIGHT - 1)
+        y = WAVEFORM_WINDOW_HEIGHT - 1;
     currentPointY = y;
     nybble = VERT_SLICE;
     if (y > sDexCryScreen->waveformPreviousY)
@@ -406,7 +426,7 @@ static void DrawWaveformSegment(u8 position, u8 amplitude)
 
 static void DrawWaveformWindow(void)
 {
-    DmaCopy16(3, sCryWaveformWindowTiledata, VRAM + sDexCryScreen->charBase, 0x1c00);
+    DmaCopy16(3, sCryWaveformWindowTiledata, VRAM + sDexCryScreen->charBase, WAVEFORM_WINDOW_HEIGHT / TILE_HEIGHT * 32 * TILE_SIZE_4BPP);
 }
 
 static void ShiftWaveformOver(u8 bgId, s16 offset, bool8 rsVertical)
@@ -447,7 +467,7 @@ bool8 LoadCryMeter(struct CryScreenWindow *window, UNUSED u8 arg1) {
     {
     case 0:
         LZ77UnCompVram(gCryMeter_Gfx, (void *) (VRAM + window->charBase));
-        LoadPalette(gCryMeter_Pal, window->paletteNo * 16, 0x20);
+        LoadPalette(gCryMeter_Pal, BG_PLTT_ID(window->paletteNo), PLTT_SIZE_4BPP);
         gDexCryScreenState++;
         break;
 
@@ -481,8 +501,8 @@ bool8 LoadCryMeter(struct CryScreenWindow *window, UNUSED u8 arg1) {
         LoadSpriteSheets(sCryMeterNeedleSpriteSheets);
         LoadSpritePalettes(sCryMeterNeedleSpritePalettes);
         sCryMeterNeedle->spriteId = CreateSprite(&sCryMeterNeedleSpriteTemplate, 40 + window->xPos * 8, 56 + window->yPos * 8, 1);
-        sCryMeterNeedle->rotation = 0x20;
-        sCryMeterNeedle->targetRotation = 0x20;
+        sCryMeterNeedle->rotation = MIN_NEEDLE_POS;
+        sCryMeterNeedle->targetRotation = MIN_NEEDLE_POS;
         sCryMeterNeedle->moveIncrement = 0;
 
         finished = TRUE;
@@ -514,18 +534,18 @@ static void SpriteCB_CryMeterNeedle(struct Sprite * sprite)
     switch (sDexCryScreen->cryState)
     {
         case 0:
-            sCryMeterNeedle->targetRotation = 0x20;
+            sCryMeterNeedle->targetRotation = MIN_NEEDLE_POS;
             if (sCryMeterNeedle->rotation > 0)
             {
                 if (sCryMeterNeedle->moveIncrement != 1)
                     sCryMeterNeedle->moveIncrement--;
             }
             else
-                sCryMeterNeedle->moveIncrement = 5;
+                sCryMeterNeedle->moveIncrement = NEEDLE_MOVE_INCREMENT;
             break;
         case 2:
             peakAmplitude = 0;
-            for (i = 0; i < 16; i++)
+            for (i = 0; i < ARRAY_COUNT(sDexCryScreen->cryWaveformBuffer); i++)
             {
                 if (peakAmplitude < sDexCryScreen->cryWaveformBuffer[i])
                     peakAmplitude = sDexCryScreen->cryWaveformBuffer[i];
@@ -557,8 +577,8 @@ static void SpriteCB_CryMeterNeedle(struct Sprite * sprite)
             sCryMeterNeedle->targetRotation = 0;
         }
     }
-    affine.xScale = 0x100;
-    affine.yScale = 0x100;
+    affine.xScale = Q_8_8(1);
+    affine.yScale = Q_8_8(1);
     affine.rotation = sCryMeterNeedle->rotation * 256;
     ObjAffineSet(&affine, &matrix, 1, 2);
     SetOamMatrix(0, matrix.a, matrix.b, matrix.c, matrix.d);
@@ -570,9 +590,9 @@ static void SpriteCB_CryMeterNeedle(struct Sprite * sprite)
 
 static void SetCryMeterNeedleTarget(s8 offset)
 {
-    u16 rotation = (0x20 - offset) & 0xff;
-    if (rotation > 0x20 && rotation < 0xe0)
-        rotation = 0xe0;
+    u16 rotation = (MIN_NEEDLE_POS - offset) & 0xff;
+    if (rotation > MIN_NEEDLE_POS && rotation < (u8)MAX_NEEDLE_POS)
+        rotation = (u8)MAX_NEEDLE_POS;
     sCryMeterNeedle->targetRotation = rotation;
-    sCryMeterNeedle->moveIncrement = 5;
+    sCryMeterNeedle->moveIncrement = NEEDLE_MOVE_INCREMENT;
 }
