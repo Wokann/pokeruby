@@ -1,6 +1,21 @@
 #ifndef GUARD_INTRO_CREDITS_GRAPHICS_H
 #define GUARD_INTRO_CREDITS_GRAPHICS_H
 
+// States for gIntroCredits_MovingSceneryState
+enum {
+    INTROCRED_SCENERY_NORMAL,
+    INTROCRED_SCENERY_DESTROY,
+};
+
+// Scenes for the Credits sequence
+enum {
+    SCENE_OCEAN_MORNING,
+    SCENE_OCEAN_SUNSET,
+    SCENE_FOREST_RIVAL_ARRIVE,
+    SCENE_FOREST_CATCH_RIVAL,
+    SCENE_CITY_NIGHT,
+};
+
 extern u16 gIntroCredits_MovingSceneryVBase;
 extern s16 gIntroCredits_MovingSceneryVOffset;
 extern s16 gIntroCredits_MovingSceneryState;

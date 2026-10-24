@@ -106,8 +106,8 @@ enum
 #define UNK_DEF_1F3 (554)
 #endif
 
-#define COLOR_DARK_GREEN 0x1967
-#define COLOR_LIGHT_GREEN 0x328D
+#define COLOR_DARK_GREEN RGB(7, 11, 6)
+#define COLOR_LIGHT_GREEN RGB(13, 20, 12)
 
 enum
 {
@@ -149,6 +149,38 @@ enum
 };
 
 
+enum {
+    POS_LEFT,
+    POS_CENTER,
+    POS_RIGHT,
+};
+
+enum {
+    MODE_NONE,
+    MODE_BIKE_SCENE,
+    MODE_SHOW_MONS,
+};
+
+#define TAG_MON_BG 1001
+#define MONBG_OFFSET (MON_PIC_SIZE * 3)
+#define TIMER_STOP  0x7FFF
+
+#define tState data[0]
+#define tTaskId_BgScenery  data[0] // ID for Task_BicycleBgAnimation (created by CreateBicycleBgAnimationTask)
+#define tTaskId_BikeScene  data[1] // ID for Task_BikeScene
+#define tTaskId_SceneryPal data[2] // ID for Task_CycleSceneryPalette
+#define tTaskId_ShowMons   data[3] // ID for Task_ShowMons
+#define tEndCredits        data[4]
+#define tPlayerSpriteId    data[5]
+#define tRivalSpriteId     data[6]
+#define tSceneNum          data[7]
+#define tNextMode          data[11]
+#define tTheEndDelay       data[12]
+#define tCurrentMode       data[13]
+#define tPrintedPage       data[14]
+#define tTaskId_UpdatePage data[15]
+#define tCurrentPage data[2]
+
 struct CreditsData
 {
     u16 monToShow[NUM_MON_SLIDES]; // List of Pokemon species ids that will show during the credits
@@ -171,8 +203,8 @@ struct CreditsEntry
 
 static EWRAM_DATA s16 sUnkVar = 0;
 static EWRAM_DATA u16 sSavedTaskId = 0; // TASK A
-EWRAM_DATA bool8 gHasHallOfFameRecords = 0;
-static EWRAM_DATA bool8 sUsedSpeedUp = 0;
+EWRAM_DATA bool8 gHasHallOfFameRecords = FALSE;
+static EWRAM_DATA bool8 sUsedSpeedUp = FALSE;
 
 
 // data/hall_of_fame
@@ -334,20 +366,20 @@ static const union AnimCmd *const sAnims_Rival[] =
     sAnim_Rival_Still,
 };
 
-static const struct SpriteSheet sSpriteSheet_MonBg[] = {{gDecompressionBuffer, 0x1800, 1001}, {0}};
-static const struct SpritePalette sSpritePalette_MonBg[] = {{(u16 *)(gDecompressionBuffer + 0x1800), 1001}, {0}};
+static const struct SpriteSheet sSpriteSheet_MonBg[] = {{gDecompressionBuffer, MONBG_OFFSET, TAG_MON_BG}, {0}};
+static const struct SpritePalette sSpritePalette_MonBg[] = {{(u16 *)(gDecompressionBuffer + MONBG_OFFSET), TAG_MON_BG}, {0}};
 
 static const struct OamData sOamData_MonBg =
 {
-    .y = 160,
-    .affineMode = 0,
-    .objMode = 0,
-    .mosaic = 0,
-    .bpp = 0,
-    .shape = 0,
+    .y = DISPLAY_HEIGHT,
+    .affineMode = ST_OAM_AFFINE_OFF,
+    .objMode = ST_OAM_OBJ_NORMAL,
+    .mosaic = FALSE,
+    .bpp = ST_OAM_4BPP,
+    .shape = SPRITE_SHAPE(64x64),
     .x = 0,
     .matrixNum = 0,
-    .size = 3,
+    .size = SPRITE_SIZE(64x64),
     .tileNum = 0,
     .priority = 1,
     .paletteNum = 0,
@@ -374,15 +406,15 @@ static const union AnimCmd sAnim_MonBg_Blue[] =
 
 static const union AnimCmd *const sAnims_MonBg[] =
 {
-    sAnim_MonBg_Yellow,
-    sAnim_MonBg_Red,
-    sAnim_MonBg_Blue,
+    [POS_LEFT] = sAnim_MonBg_Yellow,
+    [POS_CENTER] = sAnim_MonBg_Red,
+    [POS_RIGHT] = sAnim_MonBg_Blue,
 };
 
 static const struct SpriteTemplate sSpriteTemplate_CreditsMonBg =
 {
-    .tileTag = 1001,
-    .paletteTag = 1001,
+    .tileTag = TAG_MON_BG,
+    .paletteTag = TAG_MON_BG,
     .oam = &sOamData_MonBg,
     .anims = sAnims_MonBg,
     .images = NULL,
@@ -442,9 +474,11 @@ static void CB2_Credits(void)
         AnimateSprites();
         BuildOamBuffer();
         UpdatePaletteFade();
-        sUsedSpeedUp = 1;
+        sUsedSpeedUp = TRUE;
     }
 }
+
+#define tMainTaskId data[1]
 
 void CB2_StartCreditsSequence(void)
 {
@@ -461,23 +495,23 @@ void CB2_StartCreditsSequence(void)
 
     taskId = CreateTask(Task_WaitPaletteFade, 0);
 
-    gTasks[taskId].data[TDA_4] = 0;
-    gTasks[taskId].data[TDA_7] = 0;
-    gTasks[taskId].data[TDA_11] = 0;
-    gTasks[taskId].data[TDA_13] = 1;
+    gTasks[taskId].tEndCredits = FALSE;
+    gTasks[taskId].tSceneNum = SCENE_OCEAN_MORNING;
+    gTasks[taskId].tNextMode = MODE_NONE;
+    gTasks[taskId].tCurrentMode = MODE_BIKE_SCENE;
 
     while (TRUE)
     {
-        if (LoadBikeScene(0, taskId))
+        if (LoadBikeScene(SCENE_OCEAN_MORNING, taskId))
             break;
     }
 
-    bikeTaskId = gTasks[taskId].data[TDA_TASK_C_ID];
-    gTasks[bikeTaskId].data[TDC_0] = 40;
+    bikeTaskId = gTasks[taskId].tTaskId_BikeScene;
+    gTasks[bikeTaskId].tState = 40;
 
     Text_LoadWindowTemplate(&gWindowTemplate_81E7208);
     InitMenuWindow(&gWindowTemplate_81E7208);
-    LoadPalette(&sCredits_Pal, 0x80, sizeof(sCredits_Pal));
+    LoadPalette(&sCredits_Pal, BG_PLTT_ID(8), sizeof(sCredits_Pal));
 
     CpuCopy16(&gUnknown_0840B7FC, (void *)(VRAM + 0xBEE0), sizeof(gUnknown_0840B7FC));
 
@@ -485,10 +519,10 @@ void CB2_StartCreditsSequence(void)
 
     pageTaskId = CreateTask(Task_UpdatePage, 0);
 
-    gTasks[pageTaskId].data[TDB_TASK_A_ID] = taskId;
-    gTasks[taskId].data[TDA_TASK_B_ID] = pageTaskId;
+    gTasks[pageTaskId].tMainTaskId = taskId;
+    gTasks[taskId].tTaskId_UpdatePage = pageTaskId;
 
-    BeginNormalPaletteFade(0xFFFFFFFF, 0, 16, 0, RGB(0, 0, 0));
+    BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
 
     savedIme = REG_IME;
     REG_IME = 0;
@@ -500,14 +534,14 @@ void CB2_StartCreditsSequence(void)
     SetVBlankCallback(VBlankCB_Credits);
     m4aSongNumStart(MUS_CREDITS);
     SetMainCallback2(CB2_Credits);
-    sUsedSpeedUp = 0;
+    sUsedSpeedUp = FALSE;
 
     pCreditsData = &sCreditsData;
 
     DeterminePokemonToShow();
 
     pCreditsData->imgCounter = 0;
-    pCreditsData->nextImgPos = 0;
+    pCreditsData->nextImgPos = POS_LEFT;
     pCreditsData->currShownMon = 0;
 
     sSavedTaskId = taskId;
@@ -523,33 +557,33 @@ static void Task_CreditsMain(u8 taskId)
 {
     u16 mode;
 
-    if (gTasks[taskId].data[TDA_4])
+    if (gTasks[taskId].tEndCredits)
     {
         s16 bikeTaskId;
 
-        bikeTaskId = gTasks[taskId].data[TDA_TASK_C_ID];
-        gTasks[bikeTaskId].data[TDC_0] = 30;
+        bikeTaskId = gTasks[taskId].tTaskId_BikeScene;
+        gTasks[bikeTaskId].tState = 30;
 
-        gTasks[taskId].data[TDA_12] = 0x100;
+        gTasks[taskId].tTheEndDelay = 0x100;
         gTasks[taskId].func = Task_CreditsTheEnd1;
         return;
     }
 
     sUnkVar = 0;
-    mode = gTasks[taskId].data[TDA_11];
+    mode = gTasks[taskId].tNextMode;
 
-    if (gTasks[taskId].data[TDA_11] == 1)
+    if (gTasks[taskId].tNextMode == MODE_BIKE_SCENE)
     {
-        gTasks[taskId].data[TDA_13] = mode;
-        gTasks[taskId].data[TDA_11] = 0;
-        BeginNormalPaletteFade(0xFFFFFFFF, 0, 0, 16, RGB(0, 0, 0));
+        gTasks[taskId].tCurrentMode = mode;
+        gTasks[taskId].tNextMode = MODE_NONE;
+        BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
         gTasks[taskId].func = Task_ReadyBikeScene;
     }
-    else if (gTasks[taskId].data[TDA_11] == 2)
+    else if (gTasks[taskId].tNextMode == MODE_SHOW_MONS)
     {
-        gTasks[taskId].data[TDA_13] = mode;
-        gTasks[taskId].data[TDA_11] = 0;
-        BeginNormalPaletteFade(0xFFFFFFFF, 0, 0, 16, RGB(0, 0, 0));
+        gTasks[taskId].tCurrentMode = mode;
+        gTasks[taskId].tNextMode = MODE_NONE;
+        BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
         gTasks[taskId].func = Task_ReadyShowMons;
     }
 }
@@ -570,9 +604,9 @@ static void Task_SetBikeScene(u8 taskId)
 
     SetVBlankCallback(NULL);
 
-    if (LoadBikeScene(gTasks[taskId].data[TDA_7], taskId))
+    if (LoadBikeScene(gTasks[taskId].tSceneNum, taskId))
     {
-        BeginNormalPaletteFade(0xFFFFFFFF, 0, 16, 0, RGB(0, 0, 0));
+        BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
 
         backup = REG_IME;
         REG_IME = 0;
@@ -608,20 +642,20 @@ static void Task_LoadShowMons(u8 taskId)
         FreeAllSpritePalettes();
         gReservedSpritePaletteCount = 8;
         LZ77UnCompVram(&gBirchBagGrass_Gfx, (void *)VRAM);
-        LZ77UnCompVram(&gBirchGrassTilemap, (void *)(VRAM + 0x3800));
-        LoadPalette(gBirchBagGrass_Pal[0] + 1, 1, 31 * 2);
+        LZ77UnCompVram(&gBirchGrassTilemap, BG_SCREEN_ADDR(7));
+        LoadPalette(gBirchBagGrass_Pal[0] + 1, BG_PLTT_ID(0) + 1, PLTT_SIZEOF(2 * 16 - 1));
 
-        for (i = 0; i < 0x800; i++)
+        for (i = 0; i < MON_PIC_SIZE; i++)
             gDecompressionBuffer[i] = 0x11;
-        for (i = 0; i < 0x800; i++)
-            (gDecompressionBuffer + 0x800)[i] = 0x22;
-        for (i = 0; i < 0x800; i++)
-            (gDecompressionBuffer + 0x1000)[i] = 0x33;
+        for (i = 0; i < MON_PIC_SIZE; i++)
+            (gDecompressionBuffer + MON_PIC_SIZE)[i] = 0x22;
+        for (i = 0; i < MON_PIC_SIZE; i++)
+            (gDecompressionBuffer + MON_PIC_SIZE * 2)[i] = 0x33;
 
-        ((u16 *)(gDecompressionBuffer + 0x1800))[0] = RGB( 0,  0,  0); // black
-        ((u16 *)(gDecompressionBuffer + 0x1800))[1] = RGB(31, 31, 20); // light yellow
-        ((u16 *)(gDecompressionBuffer + 0x1800))[2] = RGB(31, 20, 20); // light red
-        ((u16 *)(gDecompressionBuffer + 0x1800))[3] = RGB(20, 20, 31); // light blue
+        ((u16 *)(gDecompressionBuffer + MONBG_OFFSET))[0] = RGB_BLACK; // black
+        ((u16 *)(gDecompressionBuffer + MONBG_OFFSET))[1] = RGB(31, 31, 20); // light yellow
+        ((u16 *)(gDecompressionBuffer + MONBG_OFFSET))[2] = RGB(31, 20, 20); // light red
+        ((u16 *)(gDecompressionBuffer + MONBG_OFFSET))[3] = RGB(20, 20, 31); // light blue
 
         LoadSpriteSheet(sSpriteSheet_MonBg);
         LoadSpritePalette(sSpritePalette_MonBg);
@@ -630,19 +664,19 @@ static void Task_LoadShowMons(u8 taskId)
         break;
     }
     case 1:
-        gTasks[taskId].data[TDA_TASK_D_ID] = CreateTask(Task_ShowMons, 0);
-        gTasks[gTasks[taskId].data[TDA_TASK_D_ID]].data[TDD_STATE] = 1;
-        gTasks[gTasks[taskId].data[TDA_TASK_D_ID]].data[TDD_TASK_A_ID] = taskId;
-        gTasks[gTasks[taskId].data[TDA_TASK_D_ID]].data[TDD_2] = gTasks[taskId].data[TDA_7];
+        gTasks[taskId].tTaskId_ShowMons = CreateTask(Task_ShowMons, 0);
+        gTasks[gTasks[taskId].tTaskId_ShowMons].tState = 1;
+        gTasks[gTasks[taskId].tTaskId_ShowMons].tMainTaskId = taskId;
+        gTasks[gTasks[taskId].tTaskId_ShowMons].data[TDD_2] = gTasks[taskId].tSceneNum;
 
-        BeginNormalPaletteFade(0xFFFFFFFF, 0, 16, 0, RGB(0, 0, 0));
+        BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
         REG_BG3HOFS = 0;
         REG_BG3VOFS = 32;
         REG_BG3CNT = BGCNT_PRIORITY(3) | BGCNT_CHARBASE(0) | BGCNT_SCREENBASE(7) | BGCNT_16COLOR | BGCNT_TXT256x256;
         REG_DISPCNT = DISPCNT_MODE_0 | DISPCNT_OBJ_1D_MAP | DISPCNT_BG0_ON | DISPCNT_BG3_ON | DISPCNT_OBJ_ON;
 
         gMain.state = 0;
-        gIntroCredits_MovingSceneryState = 0;
+        gIntroCredits_MovingSceneryState = INTROCRED_SCENERY_NORMAL;
         gTasks[taskId].func = Task_WaitPaletteFade;
         break;
     }
@@ -650,13 +684,13 @@ static void Task_LoadShowMons(u8 taskId)
 
 static void Task_CreditsTheEnd1(u8 taskId)
 {
-    if (gTasks[taskId].data[TDA_12])
+    if (gTasks[taskId].tTheEndDelay)
     {
-        gTasks[taskId].data[TDA_12] -= 1;
+        gTasks[taskId].tTheEndDelay -= 1;
         return;
     }
 
-    BeginNormalPaletteFade(0xFFFFFFFF, 12, 0, 16, RGB(0, 0, 0));
+    BeginNormalPaletteFade(PALETTES_ALL, 12, 0, 16, RGB_BLACK);
     gTasks[taskId].func = Task_CreditsTheEnd2;
 }
 
@@ -669,6 +703,8 @@ static void Task_CreditsTheEnd2(u8 taskId)
     }
 }
 
+#define tDelay data[0]
+
 static void Task_CreditsTheEnd3(u8 taskId)
 {
     u16 backup;
@@ -678,7 +714,7 @@ static void Task_CreditsTheEnd3(u8 taskId)
     LoadTheEndScreen(0, 0x3800, 0);
     ResetSpriteData();
     FreeAllSpritePalettes();
-    BeginNormalPaletteFade(0xFFFFFFFF, 8, 16, 0, RGB(0, 0, 0));
+    BeginNormalPaletteFade(PALETTES_ALL, 8, 16, 0, RGB_BLACK);
 
     REG_BG0CNT = BGCNT_PRIORITY(0) | BGCNT_CHARBASE(0) | BGCNT_SCREENBASE(7) | BGCNT_16COLOR | BGCNT_TXT256x256;
     backup = REG_IME;
@@ -688,19 +724,19 @@ static void Task_CreditsTheEnd3(u8 taskId)
     REG_DISPSTAT |= DISPSTAT_VBLANK_INTR;
     REG_DISPCNT = DISPCNT_MODE_0 | DISPCNT_OBJ_1D_MAP | DISPCNT_BG0_ON;
 
-    gTasks[taskId].data[TDA_0] = 0x100;
+    gTasks[taskId].tDelay = 0x100;
     gTasks[taskId].func = Task_CreditsTheEnd4;
 }
 
 static void Task_CreditsTheEnd4(u8 taskId)
 {
-    if (gTasks[taskId].data[TDA_0])
+    if (gTasks[taskId].tDelay)
     {
-        gTasks[taskId].data[TDA_0] -= 1;
+        gTasks[taskId].tDelay -= 1;
         return;
     }
 
-    BeginNormalPaletteFade(0xFFFFFFFF, 6, 0, 16, RGB(0, 0, 0));
+    BeginNormalPaletteFade(PALETTES_ALL, 6, 0, 16, RGB_BLACK);
     gTasks[taskId].func = Task_CreditsTheEnd5;
 }
 
@@ -710,8 +746,8 @@ static void Task_CreditsTheEnd5(u8 taskId)
     {
         DrawTheEnd(0x3800, 0);
 
-        BeginNormalPaletteFade(0xFFFFFFFF, 0, 0, 0, RGB(0, 0, 0));
-        gTasks[taskId].data[TDA_0] = 7200;
+        BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 0, RGB_BLACK);
+        gTasks[taskId].tDelay = 7200;
         gTasks[taskId].func = Task_CreditsTheEnd6;
     }
 }
@@ -720,10 +756,10 @@ static void Task_CreditsTheEnd6(u8 taskId)
 {
     if (!gPaletteFade.active)
     {
-        if (gTasks[taskId].data[TDA_0] == 0)
+        if (gTasks[taskId].tDelay == 0)
         {
             FadeOutBGM(4);
-            BeginNormalPaletteFade(0xFFFFFFFF, 8, 0, 16, RGB_WHITEALPHA);
+            BeginNormalPaletteFade(PALETTES_ALL, 8, 0, 16, RGB_WHITEALPHA);
             gTasks[taskId].func = Task_CreditsSoftReset;
             return;
         }
@@ -731,27 +767,29 @@ static void Task_CreditsTheEnd6(u8 taskId)
         if (gMain.newKeys)
         {
             FadeOutBGM(4);
-            BeginNormalPaletteFade(0xFFFFFFFF, 8, 0, 16, RGB_WHITEALPHA);
+            BeginNormalPaletteFade(PALETTES_ALL, 8, 0, 16, RGB_WHITEALPHA);
             gTasks[taskId].func = Task_CreditsSoftReset;
             return;
         }
 
-        if (gTasks[taskId].data[TDA_0] == 7144)
+        if (gTasks[taskId].tDelay == 7144)
         {
             FadeOutBGM(8);
         }
 
-        if (gTasks[taskId].data[TDA_0] == 6840)
+        if (gTasks[taskId].tDelay == 6840)
             m4aSongNumStart(MUS_END);
 
-        gTasks[taskId].data[TDA_0] -= 1;
+        gTasks[taskId].tDelay -= 1;
     }
 }
+
+#undef tDelay
 
 static void Task_CreditsSoftReset(u8 taskId)
 {
     if (!gPaletteFade.active)
-        SoftReset(0xFF);
+        SoftReset(RESET_ALL);
 }
 
 static void ResetGpuAndVram(void)
@@ -776,11 +814,13 @@ static void ResetGpuAndVram(void)
     DmaFill16(3, 0, (void *)(PLTT + 2), PLTT_SIZE - 2);
 }
 
+#define tDelay data[3]
+
 static void Task_UpdatePage(u8 taskId)
 {
     u16 i;
 
-    switch (gTasks[taskId].data[TDB_0])
+    switch (gTasks[taskId].tState)
     {
     case 0:
     case 6:
@@ -790,67 +830,67 @@ static void Task_UpdatePage(u8 taskId)
     default:
         if (!gPaletteFade.active)
         {
-            gTasks[taskId].data[TDB_0] = 1;
-            gTasks[taskId].data[TDB_3] = 0x58;
-            gTasks[gTasks[taskId].data[TDB_TASK_A_ID]].data[TDA_14] = 0;
+            gTasks[taskId].tState = 1;
+            gTasks[taskId].tDelay = 0x58;
+            gTasks[gTasks[taskId].tMainTaskId].tPrintedPage = FALSE;
             sUnkVar = 0;
         }
         return;
     case 1:
-        if (gTasks[taskId].data[TDB_3] != 0)
+        if (gTasks[taskId].tDelay != 0)
         {
-            gTasks[taskId].data[TDB_3] -= 1;
+            gTasks[taskId].tDelay -= 1;
             return;
         }
-        gTasks[taskId].data[TDB_0] += 1;
+        gTasks[taskId].tState += 1;
         return;
     case 2:
         REG_DISPCNT &= ~DISPCNT_BG0_ON;
-        if (gTasks[gTasks[taskId].data[TDB_TASK_A_ID]].func == Task_CreditsMain)
+        if (gTasks[gTasks[taskId].tMainTaskId].func == Task_CreditsMain)
         {
-            if (gTasks[taskId].data[TDB_CURRENT_PAGE] < PAGE_COUNT)
+            if (gTasks[taskId].tCurrentPage < PAGE_COUNT)
             {
-                for (i = 0; i < 5; i++)
-                    MenuPrint_Centered(sCreditsEntryPointerTable[gTasks[taskId].data[TDB_CURRENT_PAGE]][i]->text, 0, 9 + i * 2, 240);
+                for (i = 0; i < ENTRIES_PER_PAGE; i++)
+                    MenuPrint_Centered(sCreditsEntryPointerTable[gTasks[taskId].tCurrentPage][i]->text, 0, 9 + i * 2, DISPLAY_WIDTH);
 
-                gTasks[taskId].data[TDB_CURRENT_PAGE] += 1;
-                gTasks[taskId].data[TDB_0] += 1;
+                gTasks[taskId].tCurrentPage += 1;
+                gTasks[taskId].tState += 1;
 
-                gTasks[gTasks[taskId].data[TDB_TASK_A_ID]].data[TDA_14] = 1;
+                gTasks[gTasks[taskId].tMainTaskId].tPrintedPage = TRUE;
 
-                if (gTasks[gTasks[taskId].data[TDB_TASK_A_ID]].data[TDA_13] == 1)
+                if (gTasks[gTasks[taskId].tMainTaskId].tCurrentMode == MODE_BIKE_SCENE)
                     BeginNormalPaletteFade(0x300, 0, 16, 0, COLOR_LIGHT_GREEN);
                 else
                     BeginNormalPaletteFade(0x300, 0, 16, 0, COLOR_DARK_GREEN);
                 return;
             }
-            gTasks[taskId].data[TDB_0] = 10;
+            gTasks[taskId].tState = 10;
             return;
         }
-        gTasks[gTasks[taskId].data[TDB_TASK_A_ID]].data[TDA_14] = 0;
+        gTasks[gTasks[taskId].tMainTaskId].tPrintedPage = FALSE;
         return;
     case 3:
         REG_DISPCNT |= DISPCNT_BG0_ON;
         if (!gPaletteFade.active)
         {
-            gTasks[taskId].data[TDB_3] = UNK_DEFINE_82;
-            gTasks[taskId].data[TDB_0] += 1;
+            gTasks[taskId].tDelay = UNK_DEFINE_82;
+            gTasks[taskId].tState += 1;
         }
         return;
     case 4:
-        if (gTasks[taskId].data[TDB_3] != 0)
+        if (gTasks[taskId].tDelay != 0)
         {
-            gTasks[taskId].data[TDB_3] -= 1;
+            gTasks[taskId].tDelay -= 1;
             return;
         }
 
-        if (CheckChangeScene((u8)gTasks[taskId].data[TDB_CURRENT_PAGE], (u8)gTasks[taskId].data[TDB_TASK_A_ID]))
+        if (CheckChangeScene((u8)gTasks[taskId].tCurrentPage, (u8)gTasks[taskId].tMainTaskId))
         {
-            gTasks[taskId].data[TDB_0] += 1;
+            gTasks[taskId].tState += 1;
             return;
         }
-        gTasks[taskId].data[TDB_0] += 1;
-        if (gTasks[gTasks[taskId].data[TDB_TASK_A_ID]].data[TDA_13] == 1)
+        gTasks[taskId].tState += 1;
+        if (gTasks[gTasks[taskId].tMainTaskId].tCurrentMode == MODE_BIKE_SCENE)
             BeginNormalPaletteFade(0x300, 0, 0, 16, COLOR_LIGHT_GREEN);
         else
             BeginNormalPaletteFade(0x300, 0, 0, 16, COLOR_DARK_GREEN);
@@ -859,12 +899,12 @@ static void Task_UpdatePage(u8 taskId)
         if (!gPaletteFade.active)
         {
             Menu_EraseWindowRect(0, 9, 29, 19);
-            gTasks[taskId].data[TDB_0] = 2;
+            gTasks[taskId].tState = 2;
         }
         return;
 
     case 10:
-        gTasks[gTasks[taskId].data[TDB_TASK_A_ID]].data[TDA_4] = 1;
+        gTasks[gTasks[taskId].tMainTaskId].tEndCredits = TRUE;
         DestroyTask(taskId);
         return;
     }
@@ -877,56 +917,56 @@ static u8 CheckChangeScene(u8 page, u8 taskId)
     if (page == PAGE_PROGRAMMERS_1)
     {
         // Grass patch
-        gTasks[taskId].data[TDA_11] = 2;
+        gTasks[taskId].tNextMode = MODE_SHOW_MONS;
     }
 
     if (page == PAGE_POKEMON_GRAHPIC_DESIGNERS_3)
     {
         // Bike + ocean + sunset
-        gTasks[taskId].data[TDA_7] = 1;
-        gTasks[taskId].data[TDA_11] = 1;
+        gTasks[taskId].tSceneNum = SCENE_OCEAN_SUNSET;
+        gTasks[taskId].tNextMode = MODE_BIKE_SCENE;
     }
 
     if (page == PAGE_GAME_DESIGNERS_2)
     {
         // Grass patch
-        gTasks[taskId].data[TDA_11] = 2;
+        gTasks[taskId].tNextMode = MODE_SHOW_MONS;
     }
 
     if (page == PAGE_MAP_DATA_DESIGNERS)
     {
         // Bike + forest + sunset
-        gTasks[taskId].data[TDA_7] = 2;
-        gTasks[taskId].data[TDA_11] = 1;
+        gTasks[taskId].tSceneNum = SCENE_FOREST_RIVAL_ARRIVE;
+        gTasks[taskId].tNextMode = MODE_BIKE_SCENE;
     }
 
     if (page == PAGE_SPECIAL_THANKS_1)
     {
         // Grass patch
-        gTasks[taskId].data[TDA_11] = 2;
+        gTasks[taskId].tNextMode = MODE_SHOW_MONS;
     }
 
     if (page == PAGE_TASK_MANAGERS)
     {
         // Bike + forest + sunset
-        gTasks[taskId].data[TDA_7] = 3;
-        gTasks[taskId].data[TDA_11] = 1;
+        gTasks[taskId].tSceneNum = SCENE_FOREST_CATCH_RIVAL;
+        gTasks[taskId].tNextMode = MODE_BIKE_SCENE;
     }
 
     if (page == PAGE_TRANSLATION_COORDINATOR)
     {
         // Grass patch
-        gTasks[taskId].data[TDA_11] = 2;
+        gTasks[taskId].tNextMode = MODE_SHOW_MONS;
     }
 
     if (page == LAST_PAGE)
     {
         // Bike + town + night
-        gTasks[taskId].data[TDA_7] = 4;
-        gTasks[taskId].data[TDA_11] = 1;
+        gTasks[taskId].tSceneNum = SCENE_CITY_NIGHT;
+        gTasks[taskId].tNextMode = MODE_BIKE_SCENE;
     }
 
-    if (gTasks[taskId].data[TDA_11] != 0)
+    if (gTasks[taskId].tNextMode != MODE_NONE)
     {
         // Returns true if changed?
         return TRUE;
@@ -940,18 +980,18 @@ static void Task_ShowMons(u8 taskId)
     struct CreditsData *r6 = &sCreditsData;
     u8 spriteId;
 
-    switch (gTasks[taskId].data[TDD_STATE])
+    switch (gTasks[taskId].tState)
     {
     case 0:
         break;
     case 1:
-        if (r6->nextImgPos == 0 && gTasks[gTasks[taskId].data[TDD_TASK_A_ID]].data[TDA_14] == 0)
+        if (r6->nextImgPos == POS_LEFT && gTasks[gTasks[taskId].tMainTaskId].tPrintedPage == FALSE)
             break;
-        gTasks[gTasks[taskId].data[TDD_TASK_A_ID]].data[TDA_14] = 0;
-        gTasks[taskId].data[TDD_STATE]++;
+        gTasks[gTasks[taskId].tMainTaskId].tPrintedPage = FALSE;
+        gTasks[taskId].tState++;
         break;
     case 2:
-        if (r6->imgCounter == NUM_MON_SLIDES || gTasks[gTasks[taskId].data[TDD_TASK_A_ID]].func != Task_CreditsMain)
+        if (r6->imgCounter == NUM_MON_SLIDES || gTasks[gTasks[taskId].tMainTaskId].func != Task_CreditsMain)
             break;
         spriteId = CreateCreditsMonSprite(r6->monToShow[r6->currShownMon], sMonSpritePos[r6->nextImgPos][0], sMonSpritePos[r6->nextImgPos][1], r6->nextImgPos);
         if (r6->currShownMon < r6->numMonToShow - 1)
@@ -965,158 +1005,170 @@ static void Task_ShowMons(u8 taskId)
             gSprites[spriteId].data[3] = 512;
         }
         r6->imgCounter++;
-        if (r6->nextImgPos == 2)
-            r6->nextImgPos = 0;
+        if (r6->nextImgPos == POS_RIGHT)
+            r6->nextImgPos = POS_LEFT;
         else
             r6->nextImgPos++;
-        gTasks[taskId].data[TDD_3] = 50;
-        gTasks[taskId].data[TDD_STATE]++;
+        gTasks[taskId].tDelay = 50;
+        gTasks[taskId].tState++;
         break;
     case 3:
-        if (gTasks[taskId].data[TDD_3] != 0)
-            gTasks[taskId].data[TDD_3]--;
+        if (gTasks[taskId].tDelay != 0)
+            gTasks[taskId].tDelay--;
         else
-            gTasks[taskId].data[TDD_STATE] = 1;
+            gTasks[taskId].tState = 1;
         break;
     }
 }
 
+#undef tDelay
+#undef tMainTaskId
+
+#define tPlayer data[2]
+#define tRival  data[3]
+#define tDelay  data[4]
+#define tSinIdx data[5]
+#define sState  data[0]
+
 static void Task_BikeScene(u8 taskId)
 {
-    switch (gTasks[taskId].data[TDC_0])
+    switch (gTasks[taskId].tState)
     {
     case 0:
-        gIntroCredits_MovingSceneryVOffset = Sin((gTasks[taskId].data[TDC_5] >> 1) & 0x7F, 12);
-        gTasks[taskId].data[TDC_5]++;
+        gIntroCredits_MovingSceneryVOffset = Sin((gTasks[taskId].tSinIdx >> 1) & 0x7F, 12);
+        gTasks[taskId].tSinIdx++;
         break;
     case 1:
         if (gIntroCredits_MovingSceneryVOffset != 0)
         {
-            gIntroCredits_MovingSceneryVOffset = Sin((gTasks[taskId].data[TDC_5] >> 1) & 0x7F, 12);
-            gTasks[taskId].data[TDC_5]++;
+            gIntroCredits_MovingSceneryVOffset = Sin((gTasks[taskId].tSinIdx >> 1) & 0x7F, 12);
+            gTasks[taskId].tSinIdx++;
         }
         else
         {
-            gSprites[gTasks[taskId].data[TDC_2]].data[0] = 2;
-            gTasks[taskId].data[TDC_5] = 0;
-            gTasks[taskId].data[TDC_0]++;
+            gSprites[gTasks[taskId].tPlayer].sState = 2;
+            gTasks[taskId].tSinIdx = 0;
+            gTasks[taskId].tState++;
         }
         break;
     case 2:
-        if (gTasks[taskId].data[TDC_5] < 64)
+        if (gTasks[taskId].tSinIdx < 64)
         {
-            gTasks[taskId].data[TDC_5]++;
-            gIntroCredits_MovingSceneryVOffset = Sin(gTasks[taskId].data[TDC_5] & 0x7F, 20);
+            gTasks[taskId].tSinIdx++;
+            gIntroCredits_MovingSceneryVOffset = Sin(gTasks[taskId].tSinIdx & 0x7F, 20);
         }
         else
         {
-            gTasks[taskId].data[TDC_0]++;
+            gTasks[taskId].tState++;
         }
         break;
     case 3:
-        gSprites[gTasks[taskId].data[TDC_2]].data[0] = 3;
-        gSprites[gTasks[taskId].data[TDC_3]].data[0] = 1;
-        gTasks[taskId].data[TDC_4] = 120;
-        gTasks[taskId].data[TDC_0]++;
+        gSprites[gTasks[taskId].tPlayer].sState = 3;
+        gSprites[gTasks[taskId].tRival].sState = 1;
+        gTasks[taskId].tDelay = 120;
+        gTasks[taskId].tState++;
         break;
     case 4:
-        if (gTasks[taskId].data[TDC_4] != 0)
+        if (gTasks[taskId].tDelay != 0)
         {
-            gTasks[taskId].data[TDC_4]--;
+            gTasks[taskId].tDelay--;
         }
         else
         {
-            gTasks[taskId].data[TDC_5] = 64;
-            gTasks[taskId].data[TDC_0]++;
+            gTasks[taskId].tSinIdx = 64;
+            gTasks[taskId].tState++;
         }
         break;
     case 5:
-        if (gTasks[taskId].data[TDC_5] > 0)
+        if (gTasks[taskId].tSinIdx > 0)
         {
-            gTasks[taskId].data[TDC_5]--;
-            gIntroCredits_MovingSceneryVOffset = Sin(gTasks[taskId].data[TDC_5] & 0x7F, 20);
+            gTasks[taskId].tSinIdx--;
+            gIntroCredits_MovingSceneryVOffset = Sin(gTasks[taskId].tSinIdx & 0x7F, 20);
         }
         else
         {
-            gSprites[gTasks[taskId].data[TDC_2]].data[0] = 1;
-            gTasks[taskId].data[TDC_0]++;
+            gSprites[gTasks[taskId].tPlayer].sState = 1;
+            gTasks[taskId].tState++;
         }
         break;
     case 6:
-        gTasks[taskId].data[TDC_0] = 50;
+        gTasks[taskId].tState = 50;
         break;
     case 10:
-        gSprites[gTasks[taskId].data[TDC_3]].data[0] = 2;
-        gTasks[taskId].data[TDC_0] = 50;
+        gSprites[gTasks[taskId].tRival].sState = 2;
+        gTasks[taskId].tState = 50;
         break;
     case 20:
-        gSprites[gTasks[taskId].data[TDC_2]].data[0] = 4;
-        gTasks[taskId].data[TDC_0] = 50;
+        gSprites[gTasks[taskId].tPlayer].sState = 4;
+        gTasks[taskId].tState = 50;
         break;
     case 30:
-        gSprites[gTasks[taskId].data[TDC_2]].data[0] = 5;
-        gSprites[gTasks[taskId].data[TDC_3]].data[0] = 3;
-        gTasks[taskId].data[TDC_0] = 50;
+        gSprites[gTasks[taskId].tPlayer].sState = 5;
+        gSprites[gTasks[taskId].tRival].sState = 3;
+        gTasks[taskId].tState = 50;
         break;
     case 50:
-        gTasks[taskId].data[TDC_0] = 0;
+        gTasks[taskId].tState = 0;
         break;
     }
 }
+
+#define tTimer      data[1]
+#define tMainTaskId data[2]
 
 static void Task_CycleSceneryPalette(u8 taskId)
 {
     s16 bikeTaskId;
 
-    switch (gTasks[taskId].data[TDE_0])
+    switch (gTasks[taskId].tState)
     {
     default:
-    case 0:
-        if (gTasks[taskId].data[TDE_1] != 0x7FFF)
+    case SCENE_OCEAN_MORNING:
+        if (gTasks[taskId].tTimer != TIMER_STOP)
         {
 
-            if (gTasks[gTasks[gTasks[taskId].data[TDE_TASK_A_ID]].data[TDA_TASK_B_ID]].data[TDB_CURRENT_PAGE] == PAGE_ART_DIRECTOR)
+            if (gTasks[gTasks[gTasks[taskId].tMainTaskId].tTaskId_UpdatePage].tCurrentPage == PAGE_ART_DIRECTOR)
             {
-                gTasks[gTasks[gTasks[taskId].data[TDE_TASK_A_ID]].data[TDA_TASK_C_ID]].data[TDC_0] = 20;
-                gTasks[taskId].data[TDE_1] = 0x7FFF;
+                gTasks[gTasks[gTasks[taskId].tMainTaskId].tTaskId_BikeScene].tState = 20;
+                gTasks[taskId].tTimer = TIMER_STOP;
             }
         }
         CycleSceneryPalette(0);
         break;
-    case 1:
+    case SCENE_OCEAN_SUNSET:
         CycleSceneryPalette(0);
         break;
-    case 2:
-        if (gTasks[taskId].data[TDE_1] != 0x7FFF)
+    case SCENE_FOREST_RIVAL_ARRIVE:
+        if (gTasks[taskId].tTimer != TIMER_STOP)
         {
-            bikeTaskId = gTasks[gTasks[taskId].data[TDE_TASK_A_ID]].data[TDA_TASK_C_ID];
+            bikeTaskId = gTasks[gTasks[taskId].tMainTaskId].tTaskId_BikeScene;
 
             // Floor to multiple of 128
-            if ((gTasks[bikeTaskId].data[TDC_5] & -128) == 640)
+            if ((gTasks[bikeTaskId].tSinIdx & -128) == 640)
             {
-                gTasks[bikeTaskId].data[TDC_0] = 1;
-                gTasks[taskId].data[TDE_1] = 0x7FFF;
+                gTasks[bikeTaskId].tState = 1;
+                gTasks[taskId].tTimer = TIMER_STOP;
             }
         }
         CycleSceneryPalette(1);
         break;
-    case 3:
-        if (gTasks[taskId].data[TDE_1] != 0x7FFF)
+    case SCENE_FOREST_CATCH_RIVAL:
+        if (gTasks[taskId].tTimer != TIMER_STOP)
         {
 
-            if (gTasks[taskId].data[TDE_1] == UNK_DEF_1F3)
+            if (gTasks[taskId].tTimer == UNK_DEF_1F3)
             {
-                gTasks[gTasks[gTasks[taskId].data[TDE_TASK_A_ID]].data[TDA_TASK_C_ID]].data[TDC_0] = 10;
-                gTasks[taskId].data[TDE_1] = 0x7FFF;
+                gTasks[gTasks[gTasks[taskId].tMainTaskId].tTaskId_BikeScene].tState = 10;
+                gTasks[taskId].tTimer = TIMER_STOP;
             }
             else
             {
-                gTasks[taskId].data[TDE_1] += 1;
+                gTasks[taskId].tTimer += 1;
             }
         }
         CycleSceneryPalette(1);
         break;
-    case 4:
+    case SCENE_CITY_NIGHT:
         CycleSceneryPalette(2);
         break;
     }
@@ -1126,78 +1178,85 @@ static void SetBikeScene(u8 scene, u8 taskId)
 {
     switch (scene)
     {
-    case 0:
-        gSprites[gTasks[taskId].data[TDA_PLAYER_CYCLIST]].invisible = FALSE;
-        gSprites[gTasks[taskId].data[TDA_RIVAL_CYCLIST]].invisible = FALSE;
-        gSprites[gTasks[taskId].data[TDA_PLAYER_CYCLIST]].x = 272;
-        gSprites[gTasks[taskId].data[TDA_RIVAL_CYCLIST]].x = 272;
-        gSprites[gTasks[taskId].data[TDA_PLAYER_CYCLIST]].y = 46;
-        gSprites[gTasks[taskId].data[TDA_RIVAL_CYCLIST]].y = 46;
-        gSprites[gTasks[taskId].data[TDA_PLAYER_CYCLIST]].data[0] = 0;
-        gSprites[gTasks[taskId].data[TDA_RIVAL_CYCLIST]].data[0] = 0;
-        gTasks[taskId].data[TDA_0] = CreateBicycleBgAnimationTask(0, 0x2000, 0x20, 8);
+    case SCENE_OCEAN_MORNING:
+        gSprites[gTasks[taskId].tPlayerSpriteId].invisible = FALSE;
+        gSprites[gTasks[taskId].tRivalSpriteId].invisible = FALSE;
+        gSprites[gTasks[taskId].tPlayerSpriteId].x = DISPLAY_WIDTH + 32;
+        gSprites[gTasks[taskId].tRivalSpriteId].x = DISPLAY_WIDTH + 32;
+        gSprites[gTasks[taskId].tPlayerSpriteId].y = 46;
+        gSprites[gTasks[taskId].tRivalSpriteId].y = 46;
+        gSprites[gTasks[taskId].tPlayerSpriteId].sState = 0;
+        gSprites[gTasks[taskId].tRivalSpriteId].sState = 0;
+        gTasks[taskId].tTaskId_BgScenery = CreateBicycleBgAnimationTask(0, 0x2000, 0x20, 8);
         break;
-    case 1:
-        gSprites[gTasks[taskId].data[TDA_PLAYER_CYCLIST]].invisible = FALSE;
-        gSprites[gTasks[taskId].data[TDA_RIVAL_CYCLIST]].invisible = FALSE;
-        gSprites[gTasks[taskId].data[TDA_PLAYER_CYCLIST]].x = 120;
-        gSprites[gTasks[taskId].data[TDA_RIVAL_CYCLIST]].x = 272;
-        gSprites[gTasks[taskId].data[TDA_PLAYER_CYCLIST]].y = 46;
-        gSprites[gTasks[taskId].data[TDA_RIVAL_CYCLIST]].y = 46;
-        gSprites[gTasks[taskId].data[TDA_PLAYER_CYCLIST]].data[0] = 0;
-        gSprites[gTasks[taskId].data[TDA_RIVAL_CYCLIST]].data[0] = 0;
-        gTasks[taskId].data[TDA_0] = CreateBicycleBgAnimationTask(0, 0x2000, 0x20, 8);
+    case SCENE_OCEAN_SUNSET:
+        gSprites[gTasks[taskId].tPlayerSpriteId].invisible = FALSE;
+        gSprites[gTasks[taskId].tRivalSpriteId].invisible = FALSE;
+        gSprites[gTasks[taskId].tPlayerSpriteId].x = 120;
+        gSprites[gTasks[taskId].tRivalSpriteId].x = DISPLAY_WIDTH + 32;
+        gSprites[gTasks[taskId].tPlayerSpriteId].y = 46;
+        gSprites[gTasks[taskId].tRivalSpriteId].y = 46;
+        gSprites[gTasks[taskId].tPlayerSpriteId].sState = 0;
+        gSprites[gTasks[taskId].tRivalSpriteId].sState = 0;
+        gTasks[taskId].tTaskId_BgScenery = CreateBicycleBgAnimationTask(0, 0x2000, 0x20, 8);
         break;
-    case 2:
-        gSprites[gTasks[taskId].data[TDA_PLAYER_CYCLIST]].invisible = FALSE;
-        gSprites[gTasks[taskId].data[TDA_RIVAL_CYCLIST]].invisible = FALSE;
-        gSprites[gTasks[taskId].data[TDA_PLAYER_CYCLIST]].x = 120;
-        gSprites[gTasks[taskId].data[TDA_RIVAL_CYCLIST]].x = 272;
-        gSprites[gTasks[taskId].data[TDA_PLAYER_CYCLIST]].y = 46;
-        gSprites[gTasks[taskId].data[TDA_RIVAL_CYCLIST]].y = 46;
-        gSprites[gTasks[taskId].data[TDA_PLAYER_CYCLIST]].data[0] = 0;
-        gSprites[gTasks[taskId].data[TDA_RIVAL_CYCLIST]].data[0] = 0;
-        gTasks[taskId].data[TDA_0] = CreateBicycleBgAnimationTask(1, 0x2000, 0x200, 8);
+    case SCENE_FOREST_RIVAL_ARRIVE:
+        gSprites[gTasks[taskId].tPlayerSpriteId].invisible = FALSE;
+        gSprites[gTasks[taskId].tRivalSpriteId].invisible = FALSE;
+        gSprites[gTasks[taskId].tPlayerSpriteId].x = 120;
+        gSprites[gTasks[taskId].tRivalSpriteId].x = DISPLAY_WIDTH + 32;
+        gSprites[gTasks[taskId].tPlayerSpriteId].y = 46;
+        gSprites[gTasks[taskId].tRivalSpriteId].y = 46;
+        gSprites[gTasks[taskId].tPlayerSpriteId].sState = 0;
+        gSprites[gTasks[taskId].tRivalSpriteId].sState = 0;
+        gTasks[taskId].tTaskId_BgScenery = CreateBicycleBgAnimationTask(1, 0x2000, 0x200, 8);
         break;
-    case 3:
-        gSprites[gTasks[taskId].data[TDA_PLAYER_CYCLIST]].invisible = FALSE;
-        gSprites[gTasks[taskId].data[TDA_RIVAL_CYCLIST]].invisible = FALSE;
-        gSprites[gTasks[taskId].data[TDA_PLAYER_CYCLIST]].x = 120;
-        gSprites[gTasks[taskId].data[TDA_RIVAL_CYCLIST]].x = -32;
-        gSprites[gTasks[taskId].data[TDA_PLAYER_CYCLIST]].y = 46;
-        gSprites[gTasks[taskId].data[TDA_RIVAL_CYCLIST]].y = 46;
-        gSprites[gTasks[taskId].data[TDA_PLAYER_CYCLIST]].data[0] = 0;
-        gSprites[gTasks[taskId].data[TDA_RIVAL_CYCLIST]].data[0] = 0;
-        gTasks[taskId].data[TDA_0] = CreateBicycleBgAnimationTask(1, 0x2000, 0x200, 8);
+    case SCENE_FOREST_CATCH_RIVAL:
+        gSprites[gTasks[taskId].tPlayerSpriteId].invisible = FALSE;
+        gSprites[gTasks[taskId].tRivalSpriteId].invisible = FALSE;
+        gSprites[gTasks[taskId].tPlayerSpriteId].x = 120;
+        gSprites[gTasks[taskId].tRivalSpriteId].x = -32;
+        gSprites[gTasks[taskId].tPlayerSpriteId].y = 46;
+        gSprites[gTasks[taskId].tRivalSpriteId].y = 46;
+        gSprites[gTasks[taskId].tPlayerSpriteId].sState = 0;
+        gSprites[gTasks[taskId].tRivalSpriteId].sState = 0;
+        gTasks[taskId].tTaskId_BgScenery = CreateBicycleBgAnimationTask(1, 0x2000, 0x200, 8);
         break;
-    case 4:
-        gSprites[gTasks[taskId].data[TDA_PLAYER_CYCLIST]].invisible = FALSE;
-        gSprites[gTasks[taskId].data[TDA_RIVAL_CYCLIST]].invisible = FALSE;
-        gSprites[gTasks[taskId].data[TDA_PLAYER_CYCLIST]].x = 88;
-        gSprites[gTasks[taskId].data[TDA_RIVAL_CYCLIST]].x = 152;
-        gSprites[gTasks[taskId].data[TDA_PLAYER_CYCLIST]].y = 46;
-        gSprites[gTasks[taskId].data[TDA_RIVAL_CYCLIST]].y = 46;
-        gSprites[gTasks[taskId].data[TDA_PLAYER_CYCLIST]].data[0] = 0;
-        gSprites[gTasks[taskId].data[TDA_RIVAL_CYCLIST]].data[0] = 0;
-        gTasks[taskId].data[TDA_0] = CreateBicycleBgAnimationTask(2, 0x2000, 0x200, 8);
+    case SCENE_CITY_NIGHT:
+        gSprites[gTasks[taskId].tPlayerSpriteId].invisible = FALSE;
+        gSprites[gTasks[taskId].tRivalSpriteId].invisible = FALSE;
+        gSprites[gTasks[taskId].tPlayerSpriteId].x = 88;
+        gSprites[gTasks[taskId].tRivalSpriteId].x = 152;
+        gSprites[gTasks[taskId].tPlayerSpriteId].y = 46;
+        gSprites[gTasks[taskId].tRivalSpriteId].y = 46;
+        gSprites[gTasks[taskId].tPlayerSpriteId].sState = 0;
+        gSprites[gTasks[taskId].tRivalSpriteId].sState = 0;
+        gTasks[taskId].tTaskId_BgScenery = CreateBicycleBgAnimationTask(2, 0x2000, 0x200, 8);
         break;
     }
 
-    gTasks[taskId].data[TDA_TASK_E_ID] = CreateTask(Task_CycleSceneryPalette, 0);
-    gTasks[gTasks[taskId].data[TDA_TASK_E_ID]].data[TDE_0] = scene;
-    gTasks[gTasks[taskId].data[TDA_TASK_E_ID]].data[TDE_1] = 0;
-    gTasks[gTasks[taskId].data[TDA_TASK_E_ID]].data[TDE_TASK_A_ID] = taskId;
+    gTasks[taskId].tTaskId_SceneryPal = CreateTask(Task_CycleSceneryPalette, 0);
+    gTasks[gTasks[taskId].tTaskId_SceneryPal].tState = scene;
+    gTasks[gTasks[taskId].tTaskId_SceneryPal].tTimer = 0;
+    gTasks[gTasks[taskId].tTaskId_SceneryPal].tMainTaskId = taskId;
 
-    gTasks[taskId].data[TDA_TASK_C_ID] = CreateTask(Task_BikeScene, 0);
-    gTasks[gTasks[taskId].data[TDA_TASK_C_ID]].data[TDC_0] = 0;
-    gTasks[gTasks[taskId].data[TDA_TASK_C_ID]].data[TDC_1] = taskId;
-    gTasks[gTasks[taskId].data[TDA_TASK_C_ID]].data[TDC_2] = gTasks[taskId].data[TDA_PLAYER_CYCLIST];
-    gTasks[gTasks[taskId].data[TDA_TASK_C_ID]].data[TDC_3] = gTasks[taskId].data[TDA_RIVAL_CYCLIST];
-    gTasks[gTasks[taskId].data[TDA_TASK_C_ID]].data[TDC_4] = 0;
+    gTasks[taskId].tTaskId_BikeScene = CreateTask(Task_BikeScene, 0);
+    gTasks[gTasks[taskId].tTaskId_BikeScene].tState = 0;
+    gTasks[gTasks[taskId].tTaskId_BikeScene].data[TDC_1] = taskId;
+    gTasks[gTasks[taskId].tTaskId_BikeScene].tPlayer = gTasks[taskId].tPlayerSpriteId;
+    gTasks[gTasks[taskId].tTaskId_BikeScene].tRival = gTasks[taskId].tRivalSpriteId;
+    gTasks[gTasks[taskId].tTaskId_BikeScene].tDelay = 0;
 
-    if (scene == 2)
-        gTasks[gTasks[taskId].data[TDA_TASK_C_ID]].data[TDC_5] = UNK_DEFINE_45;
+    if (scene == SCENE_FOREST_RIVAL_ARRIVE)
+        gTasks[gTasks[taskId].tTaskId_BikeScene].tSinIdx = UNK_DEFINE_45;
 }
+
+#undef tTimer
+#undef tMainTaskId
+#undef tPlayer
+#undef tRival
+#undef tDelay
+#undef tSinIdx
 
 static bool8 LoadBikeScene(u8 scene, u8 taskId)
 {
@@ -1235,12 +1294,12 @@ static bool8 LoadBikeScene(u8 scene, u8 taskId)
             LoadSpritePalettes(gSpritePalettes_Credits);
 
             spriteId = CreateIntroBrendanSprite(120, 46);
-            gTasks[taskId].data[TDA_PLAYER_CYCLIST] = spriteId;
+            gTasks[taskId].tPlayerSpriteId = spriteId;
             gSprites[spriteId].callback = SpriteCB_Player;
             gSprites[spriteId].anims = sAnims_Player;
 
-            spriteId = CreateIntroMaySprite(272, 46);
-            gTasks[taskId].data[TDA_RIVAL_CYCLIST] = spriteId;
+            spriteId = CreateIntroMaySprite(DISPLAY_WIDTH + 32, 46);
+            gTasks[taskId].tRivalSpriteId = spriteId;
             gSprites[spriteId].callback = SpriteCB_Rival;
             gSprites[spriteId].anims = sAnims_Rival;
         }
@@ -1252,12 +1311,12 @@ static bool8 LoadBikeScene(u8 scene, u8 taskId)
             LoadSpritePalettes(gSpritePalettes_Credits);
 
             spriteId = CreateIntroMaySprite(120, 46);
-            gTasks[taskId].data[TDA_PLAYER_CYCLIST] = spriteId;
+            gTasks[taskId].tPlayerSpriteId = spriteId;
             gSprites[spriteId].callback = SpriteCB_Player;
             gSprites[spriteId].anims = sAnims_Player;
 
-            spriteId = CreateIntroBrendanSprite(272, 46);
-            gTasks[taskId].data[TDA_RIVAL_CYCLIST] = spriteId;
+            spriteId = CreateIntroBrendanSprite(DISPLAY_WIDTH + 32, 46);
+            gTasks[taskId].tRivalSpriteId = spriteId;
             gSprites[spriteId].callback = SpriteCB_Rival;
             gSprites[spriteId].anims = sAnims_Rival;
         };
@@ -1274,31 +1333,31 @@ static bool8 LoadBikeScene(u8 scene, u8 taskId)
 
 static void ResetCreditsTasks(u8 taskId)
 {
-    if (gTasks[taskId].data[TDA_0] != 0)
+    if (gTasks[taskId].tTaskId_BgScenery != 0)
     {
-        DestroyTask(gTasks[taskId].data[TDA_0]);
-        gTasks[taskId].data[TDA_0] = 0;
+        DestroyTask(gTasks[taskId].tTaskId_BgScenery);
+        gTasks[taskId].tTaskId_BgScenery = 0;
     }
 
-    if (gTasks[taskId].data[TDA_TASK_C_ID] != 0)
+    if (gTasks[taskId].tTaskId_BikeScene != 0)
     {
-        DestroyTask(gTasks[taskId].data[TDA_TASK_C_ID]);
-        gTasks[taskId].data[TDA_TASK_C_ID] = 0;
+        DestroyTask(gTasks[taskId].tTaskId_BikeScene);
+        gTasks[taskId].tTaskId_BikeScene = 0;
     }
 
-    if (gTasks[taskId].data[TDA_TASK_E_ID] != 0)
+    if (gTasks[taskId].tTaskId_SceneryPal != 0)
     {
-        DestroyTask(gTasks[taskId].data[TDA_TASK_E_ID]);
-        gTasks[taskId].data[TDA_TASK_E_ID] = 0;
+        DestroyTask(gTasks[taskId].tTaskId_SceneryPal);
+        gTasks[taskId].tTaskId_SceneryPal = 0;
     }
 
-    if (gTasks[taskId].data[TDA_TASK_D_ID] != 0)
+    if (gTasks[taskId].tTaskId_ShowMons != 0)
     {
-        DestroyTask(gTasks[taskId].data[TDA_TASK_D_ID]);
-        gTasks[taskId].data[TDA_TASK_D_ID] = 0;
+        DestroyTask(gTasks[taskId].tTaskId_ShowMons);
+        gTasks[taskId].tTaskId_ShowMons = 0;
     }
 
-    gIntroCredits_MovingSceneryState = 1;
+    gIntroCredits_MovingSceneryState = INTROCRED_SCENERY_DESTROY;
 }
 
 static void LoadTheEndScreen(u16 tileOffsetLoad, u16 tileOffsetWrite, u16 palOffset)
@@ -1335,9 +1394,9 @@ static u16 GetLetterMapTile(u8 baseTiles)
         return 1;
 
     if (baseTiles & (1 << 7))
-        out |= 1 << 11;
+        out |= BG_TILE_V_FLIP(0);
     if (baseTiles & (1 << 6))
-        out |= 1 << 10;
+        out |= BG_TILE_H_FLIP(0);
 
     return out;
 }
@@ -1379,13 +1438,13 @@ static void DrawTheEnd(u16 offset, u16 palette)
 
 static void SpriteCB_Player(struct Sprite *sprite)
 {
-    if (gIntroCredits_MovingSceneryState != 0)
+    if (gIntroCredits_MovingSceneryState != INTROCRED_SCENERY_NORMAL)
     {
         DestroySprite(sprite);
         return;
     }
 
-    switch (sprite->data[0])
+    switch (sprite->sState)
     {
     case 0:
         StartSpriteAnimIfDifferent(sprite, 0);
@@ -1403,7 +1462,7 @@ static void SpriteCB_Player(struct Sprite *sprite)
         break;
     case 4:
         StartSpriteAnimIfDifferent(sprite, 0);
-        if (sprite->x > 120)
+        if (sprite->x > DISPLAY_WIDTH / 2)
             sprite->x -= 1;
         break;
     case 5:
@@ -1416,13 +1475,13 @@ static void SpriteCB_Player(struct Sprite *sprite)
 
 static void SpriteCB_Rival(struct Sprite *sprite)
 {
-    if (gIntroCredits_MovingSceneryState != 0)
+    if (gIntroCredits_MovingSceneryState != INTROCRED_SCENERY_NORMAL)
     {
         DestroySprite(sprite);
         return;
     }
 
-    switch (sprite->data[0])
+    switch (sprite->sState)
     {
     case 0:
         sprite->y2 = 0;
@@ -1451,46 +1510,48 @@ static void SpriteCB_Rival(struct Sprite *sprite)
     }
 }
 
+#define sPosition data[1]
+
 static void SpriteCB_CreditsMon(struct Sprite *sprite)
 {
-    if (gIntroCredits_MovingSceneryState)
+    if (gIntroCredits_MovingSceneryState != INTROCRED_SCENERY_NORMAL)
     {
         DestroySprite(sprite);
         return;
     }
 
     sprite->data[7] += 1;
-    switch (sprite->data[0])
+    switch (sprite->sState)
     {
     case 0:
     default:
-        sprite->oam.affineMode = 1;
-        sprite->oam.matrixNum = sprite->data[1];
+        sprite->oam.affineMode = ST_OAM_AFFINE_NORMAL;
+        sprite->oam.matrixNum = sprite->sPosition;
         sprite->data[2] = 16;
-        SetOamMatrix(sprite->data[1], 0x10000 / sprite->data[2], 0, 0, 0x10000 / sprite->data[2]);
+        SetOamMatrix(sprite->sPosition, 0x10000 / sprite->data[2], 0, 0, 0x10000 / sprite->data[2]);
         sprite->invisible = FALSE;
-        sprite->data[0] = 1;
+        sprite->sState = 1;
         break;
     case 1:
         if (sprite->data[2] < 256)
         {
             sprite->data[2] += 8;
-            SetOamMatrix(sprite->data[1], 0x10000 / sprite->data[2], 0, 0, 0x10000 / sprite->data[2]);
+            SetOamMatrix(sprite->sPosition, 0x10000 / sprite->data[2], 0, 0, 0x10000 / sprite->data[2]);
         }
         else
         {
-            sprite->data[0] += 1;
+            sprite->sState += 1;
         }
-        switch (sprite->data[1])
+        switch (sprite->sPosition)
         {
-        case 1:
+        case POS_LEFT + 1:
             if ((sprite->data[7] & 3) == 0)
                 sprite->y += 1;
             sprite->x -= 2;
             break;
-        case 2:
+        case POS_CENTER + 1:
             break;
-        case 3:
+        case POS_RIGHT + 1:
             if ((sprite->data[7] & 3) == 0)
                 sprite->y += 1;
             sprite->x += 2;
@@ -1504,11 +1565,11 @@ static void SpriteCB_CreditsMon(struct Sprite *sprite)
         }
         else
         {
-            REG_BLDCNT = 0xF40;
-            REG_BLDALPHA = 0x10;
-            sprite->oam.objMode = 1;
+            REG_BLDCNT = BLDCNT_EFFECT_BLEND | BLDCNT_TGT2_BG0 | BLDCNT_TGT2_BG1 | BLDCNT_TGT2_BG2 | BLDCNT_TGT2_BG3;
+            REG_BLDALPHA = BLDALPHA_BLEND(16, 0);
+            sprite->oam.objMode = ST_OAM_OBJ_BLEND;
             sprite->data[3] = 16;
-            sprite->data[0] += 1;
+            sprite->sState += 1;
         }
         break;
     case 3:
@@ -1526,7 +1587,7 @@ static void SpriteCB_CreditsMon(struct Sprite *sprite)
         else
         {
             sprite->invisible = TRUE;
-            sprite->data[0] = 10;
+            sprite->sState = 10;
         }
         break;
     case 10:
@@ -1536,6 +1597,8 @@ static void SpriteCB_CreditsMon(struct Sprite *sprite)
         break;
     }
 }
+
+#define sMonSpriteId data[0]
 
 static u8 CreateCreditsMonSprite(u16 species, u16 x, u16 y, u16 position)
 {
@@ -1566,22 +1629,22 @@ static u8 CreateCreditsMonSprite(u16 species, u16 x, u16 y, u16 position)
         gUnknown_0840B5A0[position],
         species,
         personality,
-        1
+        TRUE
     );
 
     lzPaletteData = GetMonSpritePalFromSpeciesAndPersonality(species, 0, 0xFFFF);
-    LoadCompressedPalette(lzPaletteData, 0x100 + (position * 16), 0x20);
+    LoadCompressedPalette(lzPaletteData, OBJ_PLTT_ID(position), PLTT_SIZE_4BPP);
     sub_8143648(position, position);
 
     monSpriteId = CreateSprite(&gMultiuseSpriteTemplate, x, y, 0);
     gSprites[monSpriteId].oam.paletteNum = position;
     gSprites[monSpriteId].oam.priority = 1;
-    gSprites[monSpriteId].data[1] = position + 1;
+    gSprites[monSpriteId].sPosition = position + 1;
     gSprites[monSpriteId].invisible = TRUE;
     gSprites[monSpriteId].callback = SpriteCB_CreditsMon;
 
     bgSpriteId = CreateSprite(&sSpriteTemplate_CreditsMonBg, gSprites[monSpriteId].x, gSprites[monSpriteId].y, 1);
-    gSprites[bgSpriteId].data[0] = monSpriteId;
+    gSprites[bgSpriteId].sMonSpriteId = monSpriteId;
 
     StartSpriteAnimIfDifferent(&gSprites[bgSpriteId], position);
 
@@ -1590,20 +1653,24 @@ static u8 CreateCreditsMonSprite(u16 species, u16 x, u16 y, u16 position)
 
 static void SpriteCB_CreditsMonBg(struct Sprite *sprite)
 {
-    if (gSprites[sprite->data[0]].data[0] == 10
-     || gIntroCredits_MovingSceneryState != 0)
+    if (gSprites[sprite->sMonSpriteId].sState == 10
+     || gIntroCredits_MovingSceneryState != INTROCRED_SCENERY_NORMAL)
     {
         DestroySprite(sprite);
         return;
     }
 
-    sprite->invisible = gSprites[sprite->data[0]].invisible;
-    sprite->oam.objMode = gSprites[sprite->data[0]].oam.objMode;
-    sprite->oam.affineMode = gSprites[sprite->data[0]].oam.affineMode;
-    sprite->oam.matrixNum = gSprites[sprite->data[0]].oam.matrixNum;
-    sprite->x = gSprites[sprite->data[0]].x;
-    sprite->y = gSprites[sprite->data[0]].y;
+    sprite->invisible = gSprites[sprite->sMonSpriteId].invisible;
+    sprite->oam.objMode = gSprites[sprite->sMonSpriteId].oam.objMode;
+    sprite->oam.affineMode = gSprites[sprite->sMonSpriteId].oam.affineMode;
+    sprite->oam.matrixNum = gSprites[sprite->sMonSpriteId].oam.matrixNum;
+    sprite->x = gSprites[sprite->sMonSpriteId].x;
+    sprite->y = gSprites[sprite->sMonSpriteId].y;
 }
+
+#undef sState
+#undef sPosition
+#undef sMonSpriteId
 
 static void DeterminePokemonToShow(void)
 {
@@ -1614,17 +1681,17 @@ static void DeterminePokemonToShow(void)
     u16 dexNum;
     u16 j;
 
-    for (dexNum = 1, seenTypesCount = 0; dexNum < 386; dexNum++)
+    for (dexNum = 1, seenTypesCount = 0; dexNum < NATIONAL_DEX_COUNT; dexNum++)
     {
-        if (GetSetPokedexFlag(dexNum, 1))
+        if (GetSetPokedexFlag(dexNum, FLAG_GET_CAUGHT))
         {
             creditsData->caughtMonIds[seenTypesCount] = dexNum;
             seenTypesCount++;
         }
     }
 
-    for (dexNum = seenTypesCount; dexNum < 386; dexNum++)
-        creditsData->caughtMonIds[dexNum] = 0;
+    for (dexNum = seenTypesCount; dexNum < NATIONAL_DEX_COUNT; dexNum++)
+        creditsData->caughtMonIds[dexNum] = NATIONAL_DEX_NONE;
 
     creditsData->numCaughtMon = seenTypesCount;
     if (creditsData->numCaughtMon < NUM_MON_SLIDES)
@@ -1639,12 +1706,12 @@ static void DeterminePokemonToShow(void)
         creditsData->monToShow[j] = creditsData->caughtMonIds[page];
 
         j++;
-        creditsData->caughtMonIds[page] = 0;
+        creditsData->caughtMonIds[page] = NATIONAL_DEX_NONE;
         creditsData->numCaughtMon--;
         if (page != creditsData->numCaughtMon)
         {
             creditsData->caughtMonIds[page] = creditsData->caughtMonIds[creditsData->numCaughtMon];
-            creditsData->caughtMonIds[creditsData->numCaughtMon] = 0;
+            creditsData->caughtMonIds[creditsData->numCaughtMon] = NATIONAL_DEX_NONE;
         }
     }
     while (creditsData->numCaughtMon != 0 && j < NUM_MON_SLIDES);
