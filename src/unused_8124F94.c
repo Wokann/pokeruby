@@ -40,15 +40,15 @@ void unref_sub_8124F94(struct UnknownStruct1 *a)
 
 u8 unref_sub_8124FD8(struct UnknownStruct1 *a, const struct UnknownStruct2 *b)
 {
-    while (1)
+    while (TRUE)
     {
         s32 r6;
         s32 temp;
 
         // Couldn't get it to match any other way
-        if (a->unk1 < 32 && b->src == NULL)
+        if (a->unk1 < ARRAY_COUNT(a->unk88) && b->src == NULL)
             return 0;
-        if (a->unk1 >= 32)
+        if (a->unk1 >= ARRAY_COUNT(a->unk88))
             break;
 
         a->unk88[a->unk1].src = b->src;
@@ -77,26 +77,26 @@ u8 unref_sub_8124FD8(struct UnknownStruct1 *a, const struct UnknownStruct2 *b)
 
 u8 unref_sub_81250A4(struct UnknownStruct1 *a, struct UnknownStruct3 *b)
 {
-    while (1)
+    while (TRUE)
     {
         // Couldn't get it to match any other way
-        if (a->paletteNum < 16 && b->paletteSrc == NULL)
+        if (a->paletteNum < ARRAY_COUNT(a->unk8) && b->paletteSrc == NULL)
             return 0;
-        if (a->paletteNum >= 16)
+        if (a->paletteNum >= ARRAY_COUNT(a->unk8))
             break;
 
         a->unk8[a->paletteNum].paletteSrc = b->paletteSrc;
         a->unk8[a->paletteNum].unk4 = b->unk4;
         if (b->paletteCount == 0)
         {
-            LoadPalette(b->paletteSrc, a->paletteNum * 16, 32);
+            LoadPalette(b->paletteSrc, PLTT_ID(a->paletteNum), PLTT_SIZE_4BPP);
         }
         else
         {
             u16 palette[16];
 
             LZDecompressWram(b->paletteSrc, palette);
-            LoadPalette(palette, a->paletteNum * 16, 32);
+            LoadPalette(palette, PLTT_ID(a->paletteNum), PLTT_SIZE_4BPP);
         }
         a->unk8[a->paletteNum].paletteCount = a->paletteNum;
         a->paletteNum = a->paletteNum + 1;
@@ -114,12 +114,12 @@ u8 unref_sub_8125118(struct UnknownStruct1 *a, struct UnknownStruct3 *b)
     LZDecompressWram(b->paletteSrc, palettes);
     for (i = a->paletteNum; i < r7; i++)
     {
-        if (a->paletteNum + i >= 16)
+        if (a->paletteNum + i >= (s32)ARRAY_COUNT(a->unk8))
             return 1;
         a->unk8[i].paletteSrc = b->paletteSrc;
         a->unk8[i].unk4 = b->unk4 + i;
         a->unk8[i].paletteCount = a->paletteNum;
-        LoadPalette(palettes[i], a->paletteNum * 16, sizeof(palettes[i]));
+        LoadPalette(palettes[i], PLTT_ID(a->paletteNum), sizeof(palettes[i]));
         a->paletteNum++;
     }
     return 0;
