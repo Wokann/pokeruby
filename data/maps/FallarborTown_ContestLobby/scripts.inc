@@ -7,14 +7,14 @@ FallarborTown_ContestLobby_OnTransition:: @ 81539C7
 	end
 
 FallarborTown_ContestLobby_EventScript_ContestReceptionist:: @ 81539CD
-	setvar VAR_0x800B, 6
-	setvar VAR_CONTEST_RANK, 1
+	setvar VAR_0x800B, STDSTRING_SUPER
+	setvar VAR_CONTEST_RANK, CONTEST_RANK_SUPER
 	call LilycoveCity_ContestLobby_EventScript_SpeakToContestReceptionist
 	call FallarborTown_ContestLobby_EventScript_LeadToContestHall
 	special SetContestTrainerGfxIds
 	call LilycoveCity_ContestLobby_EventScript_SetPlayerGfx
-	setvar VAR_CONTEST_TYPE, 2
-	warp MAP_LINK_CONTEST_ROOM1, 255, 7, 5
+	setvar VAR_CONTEST_TYPE, CONTEST_TYPE_NPC_SUPER
+	warp MAP_LINK_CONTEST_ROOM1, WARP_ID_NONE, 7, 5
 	waitstate
 	end
 
@@ -23,14 +23,14 @@ FallarborTown_ContestLobby_EventScript_LeadToContestHall:: @ 81539F8
 	applymovement 1, FallarborTown_ContestLobby_Movement_ReceptionistApproachCounter
 	waitmovement 0
 	playse SE_BRIDGE_WALK
-	setmetatile 4, 2, METATILE_Contest_WallShadow, 1
-	setmetatile 4, 3, METATILE_Contest_FloorShadow, 1
+	setmetatile 4, 2, METATILE_Contest_WallShadow, TRUE
+	setmetatile 4, 3, METATILE_Contest_FloorShadow, TRUE
 	special DrawWholeMapView
 	applymovement 1, FallarborTown_ContestLobby_Movement_ReceptionistExitCounter
 	waitmovement 0
 	playse SE_BRIDGE_WALK
-	setmetatile 4, 2, METATILE_Contest_CounterFlap_Top, 1
-	setmetatile 4, 3, METATILE_Contest_CounterFlap_Bottom, 1
+	setmetatile 4, 2, METATILE_Contest_CounterFlap_Top, TRUE
+	setmetatile 4, 3, METATILE_Contest_CounterFlap_Bottom, TRUE
 	special DrawWholeMapView
 	delay 20
 	applymovement 1, FallarborTown_ContestLobby_Movement_ReceptionistFacePlayer
