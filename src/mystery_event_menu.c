@@ -58,24 +58,24 @@ void CB2_InitMysteryEventMenu(void)
     AnimateSprites();
     BuildOamBuffer();
     UpdatePaletteFade();
-    FillPalette(0, 0, 2);
+    FillPalette(RGB_BLACK, BG_PLTT_ID(0), PLTT_SIZEOF(1));
     SetMainCallback2(CB2_MysteryEventMenu);
 }
 
 static bool8 GetEventLoadMessage(u8 *dest, u32 status)
 {
-    bool8 retVal = 1;
+    bool8 retVal = TRUE;
 
-    if (status == 0)
+    if (status == MEVENT_STATUS_LOAD_OK)
     {
         StringCopy(dest, gText_EventSafelyLoaded);
-        retVal = 0;
+        retVal = FALSE;
     }
 
-    if (status == 2)
-        retVal = 0;
+    if (status == MEVENT_STATUS_SUCCESS)
+        retVal = FALSE;
 
-    if (status == 1)
+    if (status == MEVENT_STATUS_LOAD_ERROR)
         StringCopy(dest, gText_LoadErrorEndingSession);
 
     return retVal;
@@ -89,7 +89,7 @@ static void CB2_MysteryEventMenu(void)
     {
     case 0:
         Menu_DrawStdWindowFrame(0, 14, 29, 19);
-        BeginNormalPaletteFade(0xFFFFFFFF, 0, 16, 0, RGB(0, 0, 0));
+        BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
         gMain.state++;
         break;
     case 1:
@@ -102,12 +102,12 @@ static void CB2_MysteryEventMenu(void)
         if (Menu_UpdateWindowText())
         {
             gMain.state++;
-            gLinkType = 21761;
+            gLinkType = LINKTYPE_MYSTERY_EVENT;
             OpenLink();
         }
         break;
     case 3:
-        if ((gLinkStatus & 0x20) && (gLinkStatus & 0x1C) > 4)
+        if ((gLinkStatus & LINK_STAT_MASTER) && (gLinkStatus & LINK_STAT_PLAYER_COUNT) > 4)
         {
             PlaySE(SE_PIN);
             MenuPrintMessageDefaultCoords(gText_PressAToLoadEvent);
@@ -128,7 +128,7 @@ static void CB2_MysteryEventMenu(void)
     case 5:
         if (GetLinkPlayerCount_2() != 2)
         {
-            GetEventLoadMessage(gStringVar4, 1);
+            GetEventLoadMessage(gStringVar4, MEVENT_STATUS_LOAD_ERROR);
             MenuPrintMessageDefaultCoords(gStringVar4);
             gMain.state = 13;
             break;
@@ -154,11 +154,11 @@ static void CB2_MysteryEventMenu(void)
             if (!gReceivedRemoteLinkPlayers)
                 break;
 
-            if (GetLinkPlayerDataExchangeStatusTimed() == 3)
+            if (GetLinkPlayerDataExchangeStatusTimed() == EXCHANGE_DIFF_SELECTIONS)
             {
                 SetCloseLinkCallback();
                 Menu_EraseWindowRect(6, 5, 23, 8);
-                GetEventLoadMessage(gStringVar4, 1);
+                GetEventLoadMessage(gStringVar4, MEVENT_STATUS_LOAD_ERROR);
                 MenuPrintMessageDefaultCoords(gStringVar4);
                 gMain.state = 13;
                 break;
@@ -173,7 +173,7 @@ static void CB2_MysteryEventMenu(void)
             {
                 CloseLink();
                 Menu_EraseWindowRect(6, 5, 23, 8);
-                GetEventLoadMessage(gStringVar4, 1);
+                GetEventLoadMessage(gStringVar4, MEVENT_STATUS_LOAD_ERROR);
                 MenuPrintMessageDefaultCoords(gStringVar4);
                 gMain.state = 13;
                 break;
@@ -218,11 +218,11 @@ static void CB2_MysteryEventMenu(void)
             if (!gReceivedRemoteLinkPlayers)
                 break;
 
-            if (GetLinkPlayerDataExchangeStatusTimed() == 3)
+            if (GetLinkPlayerDataExchangeStatusTimed() == EXCHANGE_DIFF_SELECTIONS)
             {
                 SetCloseLinkCallback();
                 Menu_EraseWindowRect(6, 5, 23, 8);
-                GetEventLoadMessage(gStringVar4, 1);
+                GetEventLoadMessage(gStringVar4, MEVENT_STATUS_LOAD_ERROR);
                 MenuPrintMessageDefaultCoords(gStringVar4);
                 ptr = (u8 *)&gMain;
                 offset1 = offsetof(struct Main, state);
@@ -249,7 +249,7 @@ static void CB2_MysteryEventMenu(void)
                 CloseLink();
                 Menu_EraseWindowRect(6, 5, 23, 8);
             label:
-                GetEventLoadMessage(gStringVar4, 1);
+                GetEventLoadMessage(gStringVar4, MEVENT_STATUS_LOAD_ERROR);
                 MenuPrintMessageDefaultCoords(gStringVar4);
                 ptr = (u8 *)&gMain;
                 offset2 = offsetof(struct Main, state);
@@ -314,7 +314,7 @@ static void CB2_MysteryEventMenu(void)
         }
         break;
     case 15:
-        BeginNormalPaletteFade(0xFFFFFFFF, 0, 0, 16, RGB(0, 0, 0));
+        BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
         gMain.state++;
         break;
     case 16:
@@ -323,13 +323,13 @@ static void CB2_MysteryEventMenu(void)
         break;
     }
 
-    if (gLinkStatus & 0x40)
+    if (gLinkStatus & LINK_STAT_CONN_ESTABLISHED)
     {
         if (!IsLinkMaster())
         {
             CloseLink();
             Menu_EraseWindowRect(6, 5, 23, 8);
-            GetEventLoadMessage(gStringVar4, 1);
+            GetEventLoadMessage(gStringVar4, MEVENT_STATUS_LOAD_ERROR);
             MenuPrintMessageDefaultCoords(gStringVar4);
             gMain.state = 13;
         }
@@ -406,7 +406,7 @@ void debug_sub_815D15C(void)
     AnimateSprites();
     BuildOamBuffer();
     UpdatePaletteFade();
-    FillPalette(0, 0, 2);
+    FillPalette(RGB_BLACK, BG_PLTT_ID(0), PLTT_SIZEOF(1));
     SetMainCallback2(debug_sub_815D1D8);
 }
 
@@ -416,7 +416,7 @@ void debug_sub_815D1D8(void)
     {
     case 0:
         Menu_DrawStdWindowFrame(3, 14, 27, 19);
-        BeginNormalPaletteFade(0xFFFFFFFF, 0, 16, 0, RGB(0, 0, 0));
+        BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
         gMain.state++;
         break;
     case 1:
@@ -432,7 +432,7 @@ void debug_sub_815D1D8(void)
         if (Menu_UpdateWindowText())
         {
             gMain.state++;
-            gLinkType = 0x5501;
+            gLinkType = LINKTYPE_MYSTERY_EVENT;
             OpenLink();
         }
         break;
@@ -475,7 +475,7 @@ void debug_sub_815D1D8(void)
     case 10:
         if (JOY_NEW(A_BUTTON))
         {
-            BeginNormalPaletteFade(0xFFFFFFFF, 0, 0, 16, RGB(0, 0, 0));
+            BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
             gMain.state++;
         }
         break;
