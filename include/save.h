@@ -13,6 +13,16 @@
 #define NUM_SECTORS_PER_SLOT 14  // Number of sectors occupied by a save slot
 #define NUM_HOF_SECTORS 2
 
+#define NUM_SAVE_SLOTS 2
+#define SECTOR_ID_SAVEBLOCK2          0
+#define SECTOR_ID_SAVEBLOCK1_START    1
+#define SECTOR_ID_SAVEBLOCK1_END      4
+#define SECTOR_ID_PKMN_STORAGE_START  5
+#define SECTOR_ID_PKMN_STORAGE_END   13
+#define SECTOR_ID_HOF_2              29
+#define FULL_SAVE_SLOT 0xFFFF
+#define SECTOR_SIGNATURE_OFFSET offsetof(struct SaveSector, signature)
+
 #define SAVE_STATUS_EMPTY 0
 #define SAVE_STATUS_OK 1
 #define SAVE_STATUS_CORRUPT  2
