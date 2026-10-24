@@ -9,6 +9,12 @@
 #include "strings.h"
 #include "text.h"
 #include "ewram.h"
+
+enum {
+    TAG_PLAYER_ICON,
+    TAG_CURSOR,
+};
+
 static void MCB2_InitRegionMapRegisters(void);
 static void VBCB_FieldUpdateRegionMap(void);
 static void MCB2_FieldUpdateRegionMap(void);
@@ -36,9 +42,9 @@ static void MCB2_InitRegionMapRegisters(void)
     REG_BG3VOFS = 0;
     ResetSpriteData();
     FreeAllSpritePalettes();
-    InitRegionMap(&eRegionMapState.regionMap, 0);
-    CreateRegionMapPlayerIcon(0, 0);
-    CreateRegionMapCursor(1, 1);
+    InitRegionMap(&eRegionMapState.regionMap, FALSE);
+    CreateRegionMapPlayerIcon(TAG_PLAYER_ICON, TAG_PLAYER_ICON);
+    CreateRegionMapCursor(TAG_CURSOR, TAG_CURSOR);
     Text_LoadWindowTemplate(&gWindowTemplate_81E709C);
     InitMenuWindow(&gWindowTemplate_81E709C);
     Menu_EraseScreen();
@@ -49,7 +55,7 @@ static void MCB2_InitRegionMapRegisters(void)
     PrintRegionMapSecName();
     SetMainCallback2(MCB2_FieldUpdateRegionMap);
     SetVBlankCallback(VBCB_FieldUpdateRegionMap);
-    BeginNormalPaletteFade(0xFFFFFFFF, 0, 16, 0, RGB(0, 0, 0));
+    BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
 }
 
 static void VBCB_FieldUpdateRegionMap(void)
@@ -82,16 +88,16 @@ static void FieldUpdateRegionMap(void)
     case 2:
         switch (DoRegionMapInputCallback())
         {
-        case 3:
+        case MAP_INPUT_MOVE_END:
             PrintRegionMapSecName();
             break;
-        case 4:
-        case 5:
+        case MAP_INPUT_A_BUTTON:
+        case MAP_INPUT_B_BUTTON:
             eRegionMapState.unk_888[0]++;
         }
         break;
     case 3:
-        BeginNormalPaletteFade(0xFFFFFFFF, 0, 0, 16, RGB(0, 0, 0));
+        BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
         eRegionMapState.unk_888[0]++;
         break;
     case 4:
@@ -107,6 +113,6 @@ static void FieldUpdateRegionMap(void)
 static void PrintRegionMapSecName(void)
 {
     Menu_BlankWindowRect(17, 17, 28, 18);
-    if (eRegionMapState.regionMap.mapSecType)
+    if (eRegionMapState.regionMap.mapSecType != MAPSECTYPE_NONE)
         Menu_PrintText(eRegionMapState.regionMap.mapSecName, 17, 17);
 }
