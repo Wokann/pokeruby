@@ -13,15 +13,15 @@ bool8 unref_sub_812AECC(u8 *script)
     u8 status = RunMysteryEventScript(script);
     switch (status)
     {
-    case 0:
+    case MEVENT_STATUS_LOAD_OK:
         return FALSE;
-    case 1:
+    case MEVENT_STATUS_LOAD_ERROR:
         PlaySE(SE_BOO);
         return TRUE;
-    case 2:
+    case MEVENT_STATUS_SUCCESS:
         sub_812AF10();
         return FALSE;
-    case 3:
+    case MEVENT_STATUS_FAILURE:
         PlaySE(SE_BOO);
         sub_812AF10();
         return TRUE;
