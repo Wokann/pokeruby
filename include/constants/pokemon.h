@@ -183,6 +183,15 @@ enum {
     BODY_COLOR_PINK
 };
 
+// Constants for GetLeadMonFriendshipScore
+#define FRIENDSHIP_NONE        0
+#define FRIENDSHIP_1_TO_49     1
+#define FRIENDSHIP_50_TO_99    2
+#define FRIENDSHIP_100_TO_149  3
+#define FRIENDSHIP_150_TO_199  4
+#define FRIENDSHIP_200_TO_254  5
+#define FRIENDSHIP_MAX         6
+
 // Friendship value that the majority of species use.
 #define STANDARD_FRIENDSHIP 70
 
