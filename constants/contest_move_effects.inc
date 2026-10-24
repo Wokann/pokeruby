@@ -1,3 +1,5 @@
+	@ Also provided by constants/contest.h in assembly units that include it.
+	.ifndef CONTEST_EFFECT_HIGHLY_APPEALING
 	enum_start
 	enum CONTEST_EFFECT_HIGHLY_APPEALING                      @  0
 	enum CONTEST_EFFECT_USER_MORE_EASILY_STARTLED             @  1
@@ -47,3 +49,4 @@
 	enum CONTEST_EFFECT_BADLY_STARTLE_MONS_WITH_GOOD_APPEALS  @ 45
 	enum CONTEST_EFFECT_BETTER_WHEN_AUDIENCE_EXCITED          @ 46
 	enum CONTEST_EFFECT_DONT_EXCITE_AUDIENCE                  @ 47
+	.endif

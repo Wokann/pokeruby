@@ -1,3 +1,5 @@
+	@ Also provided by constants/contest.h in assembly units that include it.
+	.ifndef COMBO_STARTER_RAIN_DANCE
 	.set COMBO_STARTER_RAIN_DANCE,    0x01
 	.set COMBO_STARTER_RAGE,          0x02
 	.set COMBO_STARTER_FOCUS_ENERGY,  0x03
@@ -60,3 +62,4 @@
 	.set COMBO_STARTER_POUND,         0x3C
 	.set COMBO_STARTER_SMOG,          0x3D
 	.set COMBO_STARTER_CALM_MIND,     0x3E
+	.endif
