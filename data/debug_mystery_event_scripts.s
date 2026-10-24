@@ -1,4 +1,5 @@
 .if DEBUG
+#include "constants/comparison_operators.h"
 #include "constants/decorations.h"
 #include "constants/flags.h"
 #include "constants/game_stat.h"
