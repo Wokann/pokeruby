@@ -1,4 +1,5 @@
 #include "constants/global.h"
+#include "constants/cable_club.h"
 #include "constants/coins.h"
 #include "constants/comparison_operators.h"
 #include "constants/contest.h"
@@ -30,6 +31,7 @@
 #include "constants/berry.h"
 #include "constants/script_menu.h"
 #include "constants/field_weather.h"
+#include "constants/tv.h"
 	.include "asm/macros.inc"
 	.include "asm/macros/event.inc"
 	.include "constants/constants.inc"
