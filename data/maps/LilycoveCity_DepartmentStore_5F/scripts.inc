@@ -17,8 +17,8 @@ LilycoveCity_DepartmentStore_5F_Pokemart_Dolls:: @ 815A078
 	.2byte DECOR_PIKACHU_DOLL
 	.2byte DECOR_MARILL_DOLL
 	.2byte DECOR_JIGGLYPUFF_DOLL
-	.2byte 91
-	.2byte 92
+	.2byte DECOR_DUSKULL_DOLL
+	.2byte DECOR_WYNAUT_DOLL
 	.2byte DECOR_BALTOY_DOLL
 	.2byte DECOR_KECLEON_DOLL
 	.2byte DECOR_AZURILL_DOLL
@@ -41,10 +41,10 @@ LilycoveCity_DepartmentStore_5F_EventScript_ClerkMidLeft:: @ 815A094
 
 	.align 2
 LilycoveCity_DepartmentStore_5F_Pokemart_Cushions:: @ 815A0AC
-	.2byte 101
-	.2byte 102
+	.2byte DECOR_PIKA_CUSHION
+	.2byte DECOR_ROUND_CUSHION
 	.2byte DECOR_ZIGZAG_CUSHION
-	.2byte 105
+	.2byte DECOR_SPIN_CUSHION
 	.2byte DECOR_DIAMOND_CUSHION
 	.2byte DECOR_BALL_CUSHION
 	.2byte DECOR_GRASS_CUSHION
@@ -72,7 +72,7 @@ LilycoveCity_DepartmentStore_5F_Pokemart_Posters:: @ 815A0DC
 	.2byte DECOR_BLUE_POSTER
 	.2byte DECOR_CUTE_POSTER
 	.2byte DECOR_PIKA_POSTER
-	.2byte 72
+	.2byte DECOR_LONG_POSTER
 	.2byte DECOR_SEA_POSTER
 	.2byte DECOR_SKY_POSTER
 	.2byte ITEM_NONE
@@ -91,10 +91,10 @@ LilycoveCity_DepartmentStore_5F_EventScript_ClerkFarRight:: @ 815A0F2
 
 	.align 2
 LilycoveCity_DepartmentStore_5F_Pokemart_Mats:: @ 815A10C
-	.2byte 59
-	.2byte 60
-	.2byte 61
-	.2byte 62
+	.2byte DECOR_SURF_MAT
+	.2byte DECOR_THUNDER_MAT
+	.2byte DECOR_FIRE_BLAST_MAT
+	.2byte DECOR_POWDER_SNOW_MAT
 	.2byte DECOR_ATTRACT_MAT
 	.2byte DECOR_FISSURE_MAT
 	.2byte DECOR_SPIKES_MAT
