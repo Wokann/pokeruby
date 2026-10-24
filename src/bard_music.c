@@ -1,6 +1,11 @@
 #include "global.h"
 #include "bard_music.h"
 #include "easy_chat.h"
+#include "constants/easy_chat.h"
+#include "constants/songs.h"
+
+#define BASE_PITCH_TABLE_INDEX (NUM_BARD_PITCH_TABLES_PER_SIZE * MAX_BARD_SOUNDS_PER_WORD)
+#define PITCH_END 0x1800
 
 #include "data/bard_music/word_pitch.h"
 #include "data/bard_music/length_table.h"
@@ -14,14 +19,14 @@ static s16 GetWordPitch(int tableIndex, int pitchIndex)
 #if ENGLISH
 const struct BardSoundTemplate *GetWordSoundTemplates(u16 group, u16 word)
 {
-    const struct BardSoundTemplate (*sounds)[6] = sBardSoundTemplatesTable[group];
+    const struct BardSoundTemplate (*sounds)[MAX_BARD_SOUNDS_PER_WORD] = sBardSoundTemplatesTable[group];
 
     return sounds[word];
 }
 #elif GERMAN
 const struct BardSoundTemplate *GetWordSoundTemplates(u16 group, u16 word)
 {
-    const struct BardSoundTemplate (*sounds)[6] = sBardSoundTemplatesTable[group];
+    const struct BardSoundTemplate (*sounds)[MAX_BARD_SOUNDS_PER_WORD] = sBardSoundTemplatesTable[group];
     u32 index = de_sub_80EB748(group, word);
 
     return sounds[index];
@@ -34,10 +39,10 @@ s32 GetWordPhonemes(struct BardSong *song, const struct BardSoundTemplate *sound
     s32 j;
     s32 thirty;
 
-    for (i = 0; i < 6; i++)
+    for (i = 0; i < MAX_BARD_SOUNDS_PER_WORD; i++)
     {
         song->sounds[i].sound = soundTemplates[i].songId;
-        if (soundTemplates[i].songId != 0xFF)
+        if (soundTemplates[i].songId != PHONEME_ID_NONE)
         {
             s32 length = soundTemplates[i].lengthAdjustment + sPhonemeLengths[soundTemplates[i].songId];
 
@@ -47,7 +52,7 @@ s32 GetWordPhonemes(struct BardSong *song, const struct BardSoundTemplate *sound
         }
     }
 
-    for (j = 0, thirty = 30; j < i; j++)
+    for (j = 0, thirty = BASE_PITCH_TABLE_INDEX; j < i; j++)
         song->sounds[j].pitch = GetWordPitch(thirty + pitchTableIndex, j);
 
     song->lyricsIndex++;

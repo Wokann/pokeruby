@@ -253,6 +253,60 @@
 #define SE_M_HAZE                    246 // SE_W114
 #define SE_M_HYPER_BEAM2             247 // SE_W063B
 
+// These PH_* constants are phoneme sounds used by the "bard" NPC (see src/bard_music.c and src/mauville_old_man.c).
+// Each comes in a triplet of PH_*_BLEND, PH_*_HELD, and PH_*_SOLO, and the name of each triplet incorporates the English phonetic sound it represents.
+#define PH_TRAP_BLEND               248
+#define PH_TRAP_HELD                249
+#define PH_TRAP_SOLO                250
+#define PH_FACE_BLEND               251
+#define PH_FACE_HELD                252
+#define PH_FACE_SOLO                253
+#define PH_CLOTH_BLEND              254
+#define PH_CLOTH_HELD               255
+#define PH_CLOTH_SOLO               256
+#define PH_DRESS_BLEND              257
+#define PH_DRESS_HELD               258
+#define PH_DRESS_SOLO               259
+#define PH_FLEECE_BLEND             260
+#define PH_FLEECE_HELD              261
+#define PH_FLEECE_SOLO              262
+#define PH_KIT_BLEND                263
+#define PH_KIT_HELD                 264
+#define PH_KIT_SOLO                 265
+#define PH_PRICE_BLEND              266
+#define PH_PRICE_HELD               267
+#define PH_PRICE_SOLO               268
+#define PH_LOT_BLEND                269
+#define PH_LOT_HELD                 270
+#define PH_LOT_SOLO                 271
+#define PH_GOAT_BLEND               272
+#define PH_GOAT_HELD                273
+#define PH_GOAT_SOLO                274
+#define PH_THOUGHT_BLEND            275
+#define PH_THOUGHT_HELD             276
+#define PH_THOUGHT_SOLO             277
+#define PH_CHOICE_BLEND             278
+#define PH_CHOICE_HELD              279
+#define PH_CHOICE_SOLO              280
+#define PH_MOUTH_BLEND              281
+#define PH_MOUTH_HELD               282
+#define PH_MOUTH_SOLO               283
+#define PH_FOOT_BLEND               284
+#define PH_FOOT_HELD                285
+#define PH_FOOT_SOLO                286
+#define PH_GOOSE_BLEND              287
+#define PH_GOOSE_HELD               288
+#define PH_GOOSE_SOLO               289
+#define PH_STRUT_BLEND              290
+#define PH_STRUT_HELD               291
+#define PH_STRUT_SOLO               292
+#define PH_CURE_BLEND               293
+#define PH_CURE_HELD                294
+#define PH_CURE_SOLO                295
+#define PH_NURSE_BLEND              296
+#define PH_NURSE_HELD               297
+#define PH_NURSE_SOLO               298
+
 // Music
 #define MUS_STOP                     349 // MUS_STOP
 #define MUS_LITTLEROOT_TEST          350 // MUS_TETSUJI
@@ -376,6 +430,10 @@
 
 #define MUS_ROUTE118  0x7FFF  // Map is split into 2 music sections. controlled by GetCurrLocationDefaultMusic().
 
+#define FIRST_PHONEME_SONG          PH_TRAP_BLEND
+#define LAST_PHONEME_SONG           PH_NURSE_SOLO
+#define NUM_PHONEME_SONGS           (LAST_PHONEME_SONG - FIRST_PHONEME_SONG + 1)
+#define PHONEME_ID(song)            ((song) - FIRST_PHONEME_SONG)
 #define PHONEME_ID_NONE             0xFF
 
 #endif  // GUARD_CONSTANTS_SONGS_H
