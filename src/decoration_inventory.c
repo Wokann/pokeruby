@@ -5,17 +5,17 @@
 #include "task.h"
 #include "constants/decorations.h"
 
-#define DECOR_INV(ptr) {.items = ptr, .size = sizeof ptr}
+#define DECOR_INV(ptr) {.items = ptr, .size = ARRAY_COUNT(ptr)}
 
-struct DecorationInventory const gDecorationInventories[] = {
-    DECOR_INV(gSaveBlock1.decorationDesks),
-    DECOR_INV(gSaveBlock1.decorationChairs),
-    DECOR_INV(gSaveBlock1.decorationPlants),
-    DECOR_INV(gSaveBlock1.decorationOrnaments),
-    DECOR_INV(gSaveBlock1.decorationMats),
-    DECOR_INV(gSaveBlock1.decorationPosters),
-    DECOR_INV(gSaveBlock1.decorationDolls),
-    DECOR_INV(gSaveBlock1.decorationCushions)
+struct DecorationInventory const gDecorationInventories[DECORCAT_COUNT] = {
+    [DECORCAT_DESK] = DECOR_INV(gSaveBlock1.decorationDesks),
+    [DECORCAT_CHAIR] = DECOR_INV(gSaveBlock1.decorationChairs),
+    [DECORCAT_PLANT] = DECOR_INV(gSaveBlock1.decorationPlants),
+    [DECORCAT_ORNAMENT] = DECOR_INV(gSaveBlock1.decorationOrnaments),
+    [DECORCAT_MAT] = DECOR_INV(gSaveBlock1.decorationMats),
+    [DECORCAT_POSTER] = DECOR_INV(gSaveBlock1.decorationPosters),
+    [DECORCAT_DOLL] = DECOR_INV(gSaveBlock1.decorationDolls),
+    [DECORCAT_CUSHION] = DECOR_INV(gSaveBlock1.decorationCushions)
 };
 
 static void ClearDecorationInventory(u8 category)
@@ -30,7 +30,7 @@ static void ClearDecorationInventory(u8 category)
 void ClearDecorationInventories(void)
 {
     u8 category;
-    for (category = 0; category < 8; category++)
+    for (category = 0; category < DECORCAT_COUNT; category++)
     {
         ClearDecorationInventory(category);
     }
@@ -120,7 +120,7 @@ void CondenseDecorationsInCategory(u8 category)
     {
         for (j = i + 1; j < gDecorationInventories[category].size; j++)
         {
-            if (gDecorationInventories[category].items[j] != 0 && (gDecorationInventories[category].items[i] == DECOR_NONE || gDecorationInventories[category].items[i] > gDecorationInventories[category].items[j]))
+            if (gDecorationInventories[category].items[j] != DECOR_NONE && (gDecorationInventories[category].items[i] == DECOR_NONE || gDecorationInventories[category].items[i] > gDecorationInventories[category].items[j]))
             {
                 tmp = gDecorationInventories[category].items[i];
                 gDecorationInventories[category].items[i] = gDecorationInventories[category].items[j];
@@ -147,7 +147,7 @@ u8 GetNumOwnedDecorations(void)
 {
     u8 category;
     u8 count = 0;
-    for (category = 0; category < 8; category++)
+    for (category = 0; category < DECORCAT_COUNT; category++)
         count += GetNumOwnedDecorationsInCategory(category);
 
     return count;
