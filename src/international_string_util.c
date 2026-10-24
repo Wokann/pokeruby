@@ -10,18 +10,18 @@ void PadNameString(u8 *dest, u8 padChar)
     StripExtCtrlCodes(dest);
     length = StringLength(dest);
 
-    if (padChar == 0xFC)
+    if (padChar == EXT_CTRL_CODE_BEGIN)
     {
-        while (length < 6)
+        while (length < PLAYER_NAME_LENGTH - 1)
         {
-            dest[length] = 0xFC;
-            dest[length + 1] = 7;
+            dest[length] = EXT_CTRL_CODE_BEGIN;
+            dest[length + 1] = EXT_CTRL_CODE_RESET_FONT;
             length += 2;
         }
     }
     else
     {
-        while (length < 6)
+        while (length < PLAYER_NAME_LENGTH - 1)
         {
             dest[length] = padChar;
             length++;
@@ -33,8 +33,8 @@ void PadNameString(u8 *dest, u8 padChar)
 
 void ConvertInternationalPlayerName(u8 *str)
 {
-    if (StringLength(str) < 6)
-        ConvertInternationalString(str, 1);
+    if (StringLength(str) < PLAYER_NAME_LENGTH - 1)
+        ConvertInternationalString(str, LANGUAGE_JAPANESE);
     else
         StripExtCtrlCodes(str);
 }
