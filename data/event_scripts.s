@@ -6,6 +6,7 @@
 #include "constants/field_effects.h"
 #include "constants/field_poison.h"
 #include "constants/field_specials.h"
+#include "constants/field_tasks.h"
 #include "constants/flags.h"
 #include "constants/game_stat.h"
 #include "constants/items.h"
