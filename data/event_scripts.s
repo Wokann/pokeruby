@@ -1,4 +1,6 @@
 #include "constants/global.h"
+#include "constants/battle.h"
+#include "constants/battle_frontier.h"
 #include "constants/cable_club.h"
 #include "constants/coins.h"
 #include "constants/comparison_operators.h"
