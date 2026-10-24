@@ -1,6 +1,8 @@
 #ifndef GUARD_PALETTE_UTIL_H
 #define GUARD_PALETTE_UTIL_H
 
+#define FLASHUTIL_USE_EXISTING_COLOR (1 << 15)
+
 struct RouletteFlashSettings
 {
     u16 color;
