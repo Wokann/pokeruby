@@ -8,7 +8,7 @@ RustboroCity_PokemonCenter_1F_OnTransition:: @ 8157B7F
 	end
 
 RustboroCity_PokemonCenter_1F_EventScript_Nurse:: @ 8157B88
-	setvar VAR_0x800B, 1
+	setvar VAR_0x800B, LOCALID_RUSTBORO_NURSE
 	call Common_EventScript_PkmnCenterNurse
 	waitmessage
 	waitbuttonpress
