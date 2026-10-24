@@ -27,6 +27,7 @@
 #include "safari_zone.h"
 #include "event_data.h"
 #include "pokeblock.h"
+#include "pokemon.h"
 #include "ewram.h"
 struct UnkPokeblockStruct
 {
@@ -92,11 +93,26 @@ static const u8 *sPokeblockActionIds;
 
 // rodata
 
+#define MAX_MENU_ITEMS 9
+#define TILE_HIGHLIGHT_NONE 0x0005 // Tile number for the bg of an unselected menu item
+#define TILE_HIGHLIGHT_BLUE 0x1005 // Tile number for the bg of a selected menu item
+#define TILE_HIGHLIGHT_RED  0x2005 // Tile number for the bg of a menu item to swap
+#define POKEBLOCK_MAX_FEEL 99
+
 #define TAG_POKEBLOCK_CASE 14800
 
-const s8 gPokeblockFlavorCompatibilityTable[] =
+enum
 {
-    // Cool, Beauty, Cute, Smart, Tough
+    PKBL_USE_ON_FIELD,
+    PKBL_TOSS,
+    PKBL_CANCEL,
+    PKBL_USE_IN_BATTLE,
+    PKBL_USE_ON_FEEDER,
+};
+
+const s8 gPokeblockFlavorCompatibilityTable[NUM_NATURES * FLAVOR_COUNT] =
+{
+    // Spicy, Dry, Sweet, Bitter, Sour
           0,      0,    0,     0,     0, // Hardy
           1,      0,    0,     0,    -1, // Lonely
           1,      0,   -1,     0,     0, // Brave
@@ -134,44 +150,55 @@ void (*const gUnknown_083F7EA8[])(void) =
 
 const u8 *const gPokeblockNames[] =
 {
-    NULL,
-    gText_RedPokeblock,
-    gText_BluePokeblock,
-    gText_PinkPokeblock,
-    gText_GreenPokeblock,
-    gText_YellowPokeblock,
-    gText_PurplePokeblock,
-    gText_IndigoPokeblock,
-    gText_BrownPokeblock,
-    gText_LiteBluePokeblock,
-    gText_OlivePokeblock,
-    gText_GrayPokeblock,
-    gText_BlackPokeblock,
-    gText_WhitePokeblock,
-    gText_GoldPokeblock
+    [PBLOCK_CLR_NONE] = NULL,
+    [PBLOCK_CLR_RED] = gText_RedPokeblock,
+    [PBLOCK_CLR_BLUE] = gText_BluePokeblock,
+    [PBLOCK_CLR_PINK] = gText_PinkPokeblock,
+    [PBLOCK_CLR_GREEN] = gText_GreenPokeblock,
+    [PBLOCK_CLR_YELLOW] = gText_YellowPokeblock,
+    [PBLOCK_CLR_PURPLE] = gText_PurplePokeblock,
+    [PBLOCK_CLR_INDIGO] = gText_IndigoPokeblock,
+    [PBLOCK_CLR_BROWN] = gText_BrownPokeblock,
+    [PBLOCK_CLR_LITE_BLUE] = gText_LiteBluePokeblock,
+    [PBLOCK_CLR_OLIVE] = gText_OlivePokeblock,
+    [PBLOCK_CLR_GRAY] = gText_GrayPokeblock,
+    [PBLOCK_CLR_BLACK] = gText_BlackPokeblock,
+    [PBLOCK_CLR_WHITE] = gText_WhitePokeblock,
+    [PBLOCK_CLR_GOLD] = gText_GoldPokeblock
 };
 
 static const struct MenuAction2 sPokeblockMenuActions[] =
 {
-    {gMenuText_Use,     PokeblockAction_UseOnField},
-    {gMenuText_Toss,    PokeblockAction_Toss},
-    {gText_Cancel2, PokeblockAction_Cancel},
-    {gMenuText_Use,     PokeblockAction_UseInBattle},
-    {gMenuText_Use,     PokeblockAction_UseOnPokeblockFeeder},
+    [PKBL_USE_ON_FIELD] = {gMenuText_Use,     PokeblockAction_UseOnField},
+    [PKBL_TOSS] = {gMenuText_Toss,    PokeblockAction_Toss},
+    [PKBL_CANCEL] = {gText_Cancel2, PokeblockAction_Cancel},
+    [PKBL_USE_IN_BATTLE] = {gMenuText_Use,     PokeblockAction_UseInBattle},
+    [PKBL_USE_ON_FEEDER] = {gMenuText_Use,     PokeblockAction_UseOnPokeblockFeeder},
 };
 
-static const u8 sActionsOnField[] = {0, 1, 2};
-static const u8 sActionsInBattle[] = {3, 2};
-static const u8 sActionsOnPokeblockFeeder[] = {4, 2};
+static const u8 sActionsOnField[] = {PKBL_USE_ON_FIELD, PKBL_TOSS, PKBL_CANCEL};
+static const u8 sActionsInBattle[] = {PKBL_USE_IN_BATTLE, PKBL_CANCEL};
+static const u8 sActionsOnPokeblockFeeder[] = {PKBL_USE_ON_FEEDER, PKBL_CANCEL};
 
 static const struct YesNoFuncTable sTossYesNoFuncTable = {sub_810C610, CloseTossPokeblockWindow};
 
-static const u8 sContestStatsMonData[] = {0x16, 0x17, 0x18, 0x21, 0x2f};
+static const u8 sContestStatsMonData[] = {MON_DATA_COOL, MON_DATA_BEAUTY, MON_DATA_CUTE, MON_DATA_SMART, MON_DATA_TOUGH};
 
 static const struct OamData sOamData_PokeblockCase =
 {
-    .size = 3,
-    .priority = 2
+    .y = 0,
+    .affineMode = ST_OAM_AFFINE_OFF,
+    .objMode = ST_OAM_OBJ_NORMAL,
+    .mosaic = FALSE,
+    .bpp = ST_OAM_4BPP,
+    .shape = SPRITE_SHAPE(64x64),
+    .x = 0,
+    .matrixNum = 0,
+    .size = SPRITE_SIZE(64x64),
+    .tileNum = 0,
+    .priority = 2,
+    .paletteNum = 0,
+    .affineParam = 0,
 };
 
 static const union AnimCmd sSpriteAnim_PokeblockCase[] =
@@ -214,22 +241,22 @@ const struct CompressedSpritePalette gPokeblockCase_SpritePal =
 
 static const struct SpriteTemplate sSpriteTemplate_PokeblockCase =
 {
-    TAG_POKEBLOCK_CASE,
-    TAG_POKEBLOCK_CASE,
-    &sOamData_PokeblockCase,
-    sSpriteAnimTable_PokeblockCase,
-    NULL,
-    gDummySpriteAffineAnimTable,
-    SpriteCallbackDummy
+    .tileTag = TAG_POKEBLOCK_CASE,
+    .paletteTag = TAG_POKEBLOCK_CASE,
+    .oam = &sOamData_PokeblockCase,
+    .anims = sSpriteAnimTable_PokeblockCase,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCallbackDummy
 };
 
 static const struct Pokeblock sFavoritePokeblocksTable[] =
 {
-    { PBLOCK_CLR_RED,      20,  0,  0,  0,  0, 20 },
-    { PBLOCK_CLR_BLUE,      0, 20,  0,  0,  0, 20 },
-    { PBLOCK_CLR_PINK,      0,  0, 20,  0,  0, 20 },
-    { PBLOCK_CLR_GREEN,     0,  0,  0, 20,  0, 20 },
-    { PBLOCK_CLR_YELLOW,    0,  0,  0,  0, 20, 20 },
+    [FLAVOR_SPICY] = { PBLOCK_CLR_RED,      20,  0,  0,  0,  0, 20 },
+    [FLAVOR_DRY] = { PBLOCK_CLR_BLUE,      0, 20,  0,  0,  0, 20 },
+    [FLAVOR_SWEET] = { PBLOCK_CLR_PINK,      0,  0, 20,  0,  0, 20 },
+    [FLAVOR_BITTER] = { PBLOCK_CLR_GREEN,     0,  0,  0, 20,  0, 20 },
+    [FLAVOR_SOUR] = { PBLOCK_CLR_YELLOW,    0,  0,  0,  0, 20, 20 },
 #if DEBUG
     { PBLOCK_CLR_PURPLE,   20,  0, 20,  0,  0, 20 },
     { PBLOCK_CLR_INDIGO,    0, 20,  0, 20,  0, 20 },
@@ -240,7 +267,7 @@ static const struct Pokeblock sFavoritePokeblocksTable[] =
 	{ PBLOCK_CLR_BLACK,     3,  3,  3,  4,  3,  0 },
     { PBLOCK_CLR_WHITE,     1,  1,  1,  1,  1,  1 },
     { PBLOCK_CLR_GOLD,     20,  0,  0,  0,  0, 20 },
-	{ 0 },
+	{ PBLOCK_CLR_NONE },
 #endif
 };
 
@@ -259,7 +286,7 @@ static void VBlankCB_PokeblockMenu(void)
     LoadOam();
     ProcessSpriteCopyRequests();
     TransferPlttBuffer();
-    DmaCopy16Defvars(3, gBGTilemapBuffers[2], (void *)(VRAM + 0x7800), sizeof gBGTilemapBuffers[2]);
+    DmaCopy16Defvars(3, gBGTilemapBuffers[2], BG_SCREEN_ADDR(15), sizeof gBGTilemapBuffers[2]);
 }
 
 static bool8 InitPokeblockMenu(void)
@@ -368,7 +395,7 @@ static bool8 InitPokeblockMenu(void)
             }
             break;
         case 18:
-            BeginNormalPaletteFade(0xFFFFFFFF, 0, 16, 0, RGB(0, 0, 0));
+            BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
             gPaletteFade.bufferTransferDisabled = FALSE;
             SetMainCallback2(CB2_PokeblockMenu);
             return TRUE;
@@ -400,7 +427,7 @@ static bool8 LoadPokeblockMenuGfx(void)
             ePokeblockGfxState++;
             break;
         case 2:
-            LoadCompressedPalette(gMenuPokeblock_Pal, 0, 0xc0);
+            LoadCompressedPalette(gMenuPokeblock_Pal, BG_PLTT_ID(0), 6 * PLTT_SIZE_4BPP);
             ePokeblockGfxState++;
             break;
         case 3:
@@ -427,15 +454,15 @@ void sub_810BA7C(u8 caseId)
     {
         default:
             sPokeblockActionIds = sActionsOnField;
-            sNumPokeblockActions = sizeof sActionsOnField;
+            sNumPokeblockActions = ARRAY_COUNT(sActionsOnField);
             break;
         case 2:
             sPokeblockActionIds = sActionsInBattle;
-            sNumPokeblockActions = sizeof sActionsInBattle;
+            sNumPokeblockActions = ARRAY_COUNT(sActionsInBattle);
             break;
         case 3:
             sPokeblockActionIds = sActionsOnPokeblockFeeder;
-            sNumPokeblockActions = sizeof sActionsOnPokeblockFeeder;
+            sNumPokeblockActions = ARRAY_COUNT(sActionsOnPokeblockFeeder);
             break;
     }
 }
@@ -457,7 +484,7 @@ void debug_sub_8120F98(void)
 {
     u8 i;
 
-    for (i = 0; i < 40 && sFavoritePokeblocksTable[i].color != 0; i++)
+    for (i = 0; i < POKEBLOCKS_COUNT && sFavoritePokeblocksTable[i].color != PBLOCK_CLR_NONE; i++)
         gSaveBlock1.pokeblocks[i] = sFavoritePokeblocksTable[i];
 }
 #endif
@@ -484,14 +511,14 @@ static void sub_810BB88(u8 a0)
     u8 y;
     u8 *buf;
     BasicInitMenuWindow(&gWindowTemplate_81E6E34);
-    for (i = a0; i <= a0 + 8; i++)
+    for (i = a0; i <= a0 + (MAX_MENU_ITEMS - 1); i++)
     {
         y = (i - a0) << 1;
         if (i == gUnknown_02039248.unk2)
         {
             buf = AlignStringInMenuWindow(gStringVar1, gText_StowCase, 0x78, 0);
             Menu_PrintText(gStringVar1, 15, y + 1);
-            if (i != a0 + 8)
+            if (i != a0 + (MAX_MENU_ITEMS - 1))
             {
                 Menu_EraseWindowRect(15, y + 3, 29, 18);
             }
@@ -499,7 +526,7 @@ static void sub_810BB88(u8 a0)
         }
         buf = AlignStringInMenuWindow(gStringVar1, gPokeblockNames[gSaveBlock1.pokeblocks[i].color], 0x5e, 0);
         buf[0] = EXT_CTRL_CODE_BEGIN;
-        buf[1] = 0x14;
+        buf[1] = EXT_CTRL_CODE_MIN_LETTER_SPACING;
         buf[2] = 0x06;
         buf += 3;
         ConvertIntToDecimalStringN(buf, GetHighestPokeblocksFlavorLevel(&gSaveBlock1.pokeblocks[i]), STR_CONV_MODE_RIGHT_ALIGN, 3);
@@ -517,11 +544,11 @@ static void CompactPokeblockSlots(void)
 {
     u16 i, j;
     struct Pokeblock temp;
-    for (i=0; i<39; i++)
+    for (i=0; i<POKEBLOCKS_COUNT - 1; i++)
     {
-        for (j=i+1; j<40; j++)
+        for (j=i+1; j<POKEBLOCKS_COUNT; j++)
         {
-            if (gSaveBlock1.pokeblocks[i].color == 0)
+            if (gSaveBlock1.pokeblocks[i].color == PBLOCK_CLR_NONE)
             {
                 temp = gSaveBlock1.pokeblocks[i];
                 gSaveBlock1.pokeblocks[i] = gSaveBlock1.pokeblocks[j];
@@ -535,20 +562,20 @@ static void sub_810BD08(void)
 {
     u8 i;
     gUnknown_02039248.unk2 = 0;
-    for (i=0; i<40; i++)
+    for (i=0; i<POKEBLOCKS_COUNT; i++)
     {
-        if (gSaveBlock1.pokeblocks[i].color != 0)
+        if (gSaveBlock1.pokeblocks[i].color != PBLOCK_CLR_NONE)
             gUnknown_02039248.unk2++;
     }
-    if (gUnknown_02039248.unk2 < 8)
+    if (gUnknown_02039248.unk2 < MAX_MENU_ITEMS - 1)
     {
         gUnknown_02039248.unk3 = gUnknown_02039248.unk2;
     }
     else
     {
-        gUnknown_02039248.unk3 = 8;
+        gUnknown_02039248.unk3 = MAX_MENU_ITEMS - 1;
     }
-    if (gUnknown_02039248.scrollOffset + 8 > gUnknown_02039248.unk2 && gUnknown_02039248.scrollOffset != 0)
+    if (gUnknown_02039248.scrollOffset + (MAX_MENU_ITEMS - 1) > gUnknown_02039248.unk2 && gUnknown_02039248.scrollOffset != 0)
     {
         gUnknown_02039248.scrollOffset--;
     }
@@ -571,11 +598,11 @@ static void sub_810BDAC(bool8 flag)
     u16 v0;
     if (!flag)
     {
-        DrawPokeblockMenuHighlight(0x1005, 0x1014);
+        DrawPokeblockMenuHighlight(TILE_HIGHLIGHT_BLUE, 0x1014);
     }
     else
     {
-        DrawPokeblockMenuHighlight(0x2005, 0x2014);
+        DrawPokeblockMenuHighlight(TILE_HIGHLIGHT_RED, 0x2014);
     }
     if (gUnknown_02039248.scrollOffset)
     {
@@ -593,12 +620,12 @@ static void sub_810BDAC(bool8 flag)
     {
         SetVerticalScrollIndicators(SCROLL_ARROW_DOWN, INVISIBLE);
     }
-    for (i=0; i<5; i++)
+    for (i=0; i<FLAVOR_COUNT; i++)
     {
         v0 = ((i % 3) << 6) + 0x1a1 + (i / 3) * 6;
         if (gUnknown_02039248.selectedRow + gUnknown_02039248.scrollOffset != gUnknown_02039248.unk2)
         {
-            if (GetPokeblockData(&gSaveBlock1.pokeblocks[gUnknown_02039248.selectedRow + gUnknown_02039248.scrollOffset], i + 1) > 0)
+            if (GetPokeblockData(&gSaveBlock1.pokeblocks[gUnknown_02039248.selectedRow + gUnknown_02039248.scrollOffset], PBLOCK_SPICY + i) > 0)
             {
                 gBGTilemapBuffers[2][v0] = (i << 12) + 23;
                 gBGTilemapBuffers[2][v0 + 32] = (i << 12) + 24;
@@ -642,7 +669,7 @@ static void Task_HandlePokeblockMenuInput(u8 taskId)
         {
             if (gUnknown_02039248.selectedRow != 0)
             {
-                DrawPokeblockMenuHighlight(5, 20);
+                DrawPokeblockMenuHighlight(TILE_HIGHLIGHT_NONE, 20);
                 gUnknown_02039248.selectedRow--;
                 sub_810BF38(FALSE);
             }
@@ -657,7 +684,7 @@ static void Task_HandlePokeblockMenuInput(u8 taskId)
         {
             if (gUnknown_02039248.selectedRow != gUnknown_02039248.unk3)
             {
-                DrawPokeblockMenuHighlight(5, 20);
+                DrawPokeblockMenuHighlight(TILE_HIGHLIGHT_NONE, 20);
                 gUnknown_02039248.selectedRow++;
                 sub_810BF38(FALSE);
             }
@@ -706,50 +733,50 @@ static void Task_HandlePokeblocksSwapInput(u8 taskId)
     {
         if (gUnknown_02039248.selectedRow != 0)
         {
-            DrawPokeblockMenuHighlight(5, 20);
+            DrawPokeblockMenuHighlight(TILE_HIGHLIGHT_NONE, 20);
             gUnknown_02039248.selectedRow--;
             sub_810BF38(TRUE);
-            sub_810C1C8(taskId, 1);
+            sub_810C1C8(taskId, TRUE);
         }
         else if (gUnknown_02039248.scrollOffset != 0)
         {
-            sub_810C1C8(taskId, 0);
+            sub_810C1C8(taskId, FALSE);
             gUnknown_02039248.scrollOffset--;
             sub_810BB88(gUnknown_02039248.scrollOffset);
             sub_810BF38(TRUE);
-            sub_810C1C8(taskId, 1);
+            sub_810C1C8(taskId, TRUE);
         }
     }
     else if (JOY_REPEAT(DPAD_DOWN))
     {
         if (gUnknown_02039248.selectedRow != gUnknown_02039248.unk3)
         {
-            DrawPokeblockMenuHighlight(5, 20);
+            DrawPokeblockMenuHighlight(TILE_HIGHLIGHT_NONE, 20);
             gUnknown_02039248.selectedRow++;
             sub_810BF38(TRUE);
-            sub_810C1C8(taskId, 1);
+            sub_810C1C8(taskId, TRUE);
         }
         else if (gUnknown_02039248.scrollOffset + gUnknown_02039248.selectedRow != gUnknown_02039248.unk2)
         {
-            sub_810C1C8(taskId, 0);
+            sub_810C1C8(taskId, FALSE);
             gUnknown_02039248.scrollOffset++;
             sub_810BB88(gUnknown_02039248.scrollOffset);
             sub_810BF38(TRUE);
-            sub_810C1C8(taskId, 1);
+            sub_810C1C8(taskId, TRUE);
         }
     }
     else if (JOY_NEW(A_BUTTON) || JOY_NEW(SELECT_BUTTON))
     {
         PlaySE(SE_SELECT);
-        sub_810C1C8(taskId, 0);
+        sub_810C1C8(taskId, FALSE);
         sub_810C23C(taskId);
         gTasks[taskId].func = Task_HandlePokeblockMenuInput;
     }
     else if (JOY_NEW(B_BUTTON))
     {
         PlaySE(SE_SELECT);
-        sub_810C1C8(taskId, 0);
-        sub_810BDAC(0);
+        sub_810C1C8(taskId, FALSE);
+        sub_810BDAC(FALSE);
         gTasks[taskId].func = Task_HandlePokeblockMenuInput;
     }
 }
@@ -759,13 +786,13 @@ static void sub_810C1C8(u8 taskId, u8 flag)
     u8 i;
     u32 x;
     s16 y;
-    u16 v0 = 0x1005;
+    u16 v0 = TILE_HIGHLIGHT_BLUE;
     if (!flag)
     {
-        v0 = 0x0005;
+        v0 = TILE_HIGHLIGHT_NONE;
     }
     y = gTasks[taskId].data[0] - gUnknown_02039248.scrollOffset;
-    if ((u16)y <= 8 && y != gUnknown_02039248.selectedRow)
+    if ((u16)y <= MAX_MENU_ITEMS - 1 && y != gUnknown_02039248.selectedRow)
     {
         for (i=0; i<14; i++)
         {
@@ -816,7 +843,7 @@ static void Task_FreeDataAndExitPokeblockCase(u8 taskId)
 
 static void FadePaletteAndSetTaskToClosePokeblockCase(u8 taskId)
 {
-    BeginNormalPaletteFade(0xFFFFFFFF, 0, 0, 16, RGB(0, 0, 0));
+    BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
     if (gUnknown_02039244 > 1)
     {
         gSpecialVar_ItemId = ITEM_NONE;
@@ -881,7 +908,7 @@ static void sub_810C4C4(u8 taskId)
 
 static void PokeblockAction_UseOnField(u8 taskId)
 {
-    BeginNormalPaletteFade(0xFFFFFFFF, 0, 0, 16, RGB(0, 0, 0));
+    BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
     gTasks[taskId].func = sub_810C4C4;
 }
 
@@ -974,7 +1001,7 @@ static void PokeblockAction_UseInBattle(u8 taskId)
     {
         gSpecialVar_ItemId += 3;
     }
-    BeginNormalPaletteFade(0xFFFFFFFF, 0, 0, 16, RGB(0, 0, 0));
+    BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
     gTasks[taskId].func = Task_FreeDataAndExitPokeblockCase;
 }
 
@@ -984,31 +1011,34 @@ static void PokeblockAction_UseOnPokeblockFeeder(u8 taskId)
     StringCopy(gStringVar1, gPokeblockNames[gSaveBlock1.pokeblocks[gSpecialVar_ItemId].color]);
     gSpecialVar_Result = gSpecialVar_ItemId;
     TryClearPokeblock(gSpecialVar_ItemId);
-    BeginNormalPaletteFade(0xFFFFFFFF, 0, 0, 16, RGB(0, 0, 0));
+    BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
     gTasks[taskId].func = Task_FreeDataAndExitPokeblockCase;
 }
 
+#define sState data[0]
+#define sTimer data[1]
+
 static void SpriteCB_ShakePokeblockCase(struct Sprite *sprite)
 {
-    if (sprite->data[0] > 1)
+    if (sprite->sState > 1)
     {
-        sprite->data[0] = 0;
+        sprite->sState = 0;
     }
-    switch (sprite->data[0])
+    switch (sprite->sState)
     {
         case 0:
-            sprite->oam.affineMode = 1;
+            sprite->oam.affineMode = ST_OAM_AFFINE_NORMAL;
             sprite->affineAnims = sAffineAnims_PokeblockCaseShake;
             InitSpriteAffineAnim(sprite);
-            sprite->data[0] = 1;
-            sprite->data[1] = 0;
+            sprite->sState = 1;
+            sprite->sTimer = 0;
             break;
         case 1:
-            if (++sprite->data[1] > 11)
+            if (++sprite->sTimer > 11)
             {
-                sprite->oam.affineMode = 0;
-                sprite->data[0] = 0;
-                sprite->data[1] = 0;
+                sprite->oam.affineMode = ST_OAM_AFFINE_OFF;
+                sprite->sState = 0;
+                sprite->sTimer = 0;
                 FreeOamMatrix(sprite->oam.matrixNum);
                 sprite->callback = SpriteCallbackDummy;
             }
@@ -1016,9 +1046,12 @@ static void SpriteCB_ShakePokeblockCase(struct Sprite *sprite)
     }
 }
 
+#undef sState
+#undef sTimer
+
 static void ClearPokeblock(u8 pokeblockIdx)
 {
-    gSaveBlock1.pokeblocks[pokeblockIdx].color  = 0;
+    gSaveBlock1.pokeblocks[pokeblockIdx].color  = PBLOCK_CLR_NONE;
     gSaveBlock1.pokeblocks[pokeblockIdx].spicy  = 0;
     gSaveBlock1.pokeblocks[pokeblockIdx].dry    = 0;
     gSaveBlock1.pokeblocks[pokeblockIdx].sweet  = 0;
@@ -1040,10 +1073,10 @@ u8 GetHighestPokeblocksFlavorLevel(struct Pokeblock *pokeblock)
 {
     u8 contestStat;
     u8 currFlavor;
-    u8 maxFlavor = GetPokeblockData(pokeblock, 1);
-    for (contestStat=1; contestStat<5; contestStat++)
+    u8 maxFlavor = GetPokeblockData(pokeblock, PBLOCK_SPICY);
+    for (contestStat=FLAVOR_SPICY + 1; contestStat<FLAVOR_COUNT; contestStat++)
     {
-        currFlavor = GetPokeblockData(pokeblock, contestStat + 1);
+        currFlavor = GetPokeblockData(pokeblock, PBLOCK_SPICY + contestStat);
         if (maxFlavor < currFlavor)
         {
             maxFlavor = currFlavor;
@@ -1054,9 +1087,9 @@ u8 GetHighestPokeblocksFlavorLevel(struct Pokeblock *pokeblock)
 
 u8 GetPokeblocksFeel(struct Pokeblock *pokeblock)
 {
-    u8 feel = GetPokeblockData(pokeblock, 6);
-    if (feel > 99)
-        feel = 99;
+    u8 feel = GetPokeblockData(pokeblock, PBLOCK_FEEL);
+    if (feel > POKEBLOCK_MAX_FEEL)
+        feel = POKEBLOCK_MAX_FEEL;
     return feel;
 }
 
@@ -1065,7 +1098,7 @@ s8 GetFirstFreePokeblockSlot(void)
     u8 i;
     for (i=0; i<ARRAY_COUNT(gSaveBlock1.pokeblocks); i++)
     {
-        if (gSaveBlock1.pokeblocks[i].color == 0)
+        if (gSaveBlock1.pokeblocks[i].color == PBLOCK_CLR_NONE)
         {
             return i;
         }
@@ -1086,7 +1119,7 @@ bool8 AddPokeblock(const struct Pokeblock *pokeblock)
 
 bool8 TryClearPokeblock(u8 pokeblockIdx)
 {
-    if (gSaveBlock1.pokeblocks[pokeblockIdx].color == 0)
+    if (gSaveBlock1.pokeblocks[pokeblockIdx].color == PBLOCK_CLR_NONE)
     {
         return FALSE;
     }
@@ -1118,12 +1151,12 @@ s16 PokeblockGetGain(u8 nature, const struct Pokeblock *pokeblock)
     u8 flavor;
     s16 curGain;
     s16 totalGain = 0;
-    for (flavor=0; flavor<5; flavor++)
+    for (flavor=0; flavor<FLAVOR_COUNT; flavor++)
     {
-        curGain = GetPokeblockData(pokeblock, flavor + 1);
+        curGain = GetPokeblockData(pokeblock, PBLOCK_SPICY + flavor);
         if (curGain > 0)
         {
-            totalGain += curGain * gPokeblockFlavorCompatibilityTable[5 * nature + flavor];
+            totalGain += curGain * gPokeblockFlavorCompatibilityTable[FLAVOR_COUNT * nature + flavor];
         }
     }
     return totalGain;
@@ -1138,11 +1171,11 @@ void PokeblockCopyName(struct Pokeblock *pokeblock, u8 *dest)
 bool8 CopyMonFavoritePokeblockName(u8 nature, u8 *dest)
 {
     u8 flavor;
-    for (flavor=0; flavor<5; flavor++)
+    for (flavor=0; flavor<FLAVOR_COUNT; flavor++)
     {
         if (PokeblockGetGain(nature, &sFavoritePokeblocksTable[flavor]) > 0)
         {
-            StringCopy(dest, gPokeblockNames[flavor + 1]);
+            StringCopy(dest, gPokeblockNames[PBLOCK_CLR_RED + flavor]);
             return TRUE;
         }
     }
