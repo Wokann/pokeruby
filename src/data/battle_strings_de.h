@@ -1,280 +1,280 @@
 #include "constants/moves.h"
 
-static const u8 sText_Trainer1LoseText[] = _("{STRING 33}");
-static const u8 sText_PkmnGainedEXP[] = _("{STRING 0} erhält{PLAYER}\n{STRING 42} E-Punkte!\p");
+static const u8 sText_Trainer1LoseText[] = _("{B_TRAINER1_LOSE_TEXT}");
+static const u8 sText_PkmnGainedEXP[] = _("{B_BUFF1} erhält{B_BUFF2}\n{B_BUFF3} E-Punkte!\p");
 static const u8 sText_EmptyString4[] = _("");
 static const u8 sText_ABoosted[] = _(" spezielle");
-static const u8 sText_PkmnGrewToLv[] = _("{STRING 0} erreicht\nLv. {PLAYER}!{UNKNOWN_A}\p");
-static const u8 sText_PkmnLearnedMove[] = _("{STRING 0} erlernt\n{PLAYER}!{UNKNOWN_A}\p");
-static const u8 sText_TryToLearnMove1[] = _("{STRING 0} versucht,\n{PLAYER} zu lernen.\p");
-static const u8 sText_TryToLearnMove2[] = _("Aber {STRING 0} kann nicht\nmehr als vier Attacken erlernen.\p");
-static const u8 sText_TryToLearnMove3[] = _("Soll eine Attacke zu Gunsten von\n{PLAYER} vergessen werden?");
-static const u8 sText_PkmnForgotMove[] = _("{STRING 0} hat\n{PLAYER} vergessen!\p");
-static const u8 sText_StopLearningMove[] = _("{PAUSE 32}{PLAYER}\nnicht erlernen?");
-static const u8 sText_DidNotLearnMove[] = _("{STRING 0} hat {PLAYER}\nnicht erlernt.\p");
+static const u8 sText_PkmnGrewToLv[] = _("{B_BUFF1} erreicht\nLv. {B_BUFF2}!{WAIT_SE}\p");
+static const u8 sText_PkmnLearnedMove[] = _("{B_BUFF1} erlernt\n{B_BUFF2}!{WAIT_SE}\p");
+static const u8 sText_TryToLearnMove1[] = _("{B_BUFF1} versucht,\n{B_BUFF2} zu lernen.\p");
+static const u8 sText_TryToLearnMove2[] = _("Aber {B_BUFF1} kann nicht\nmehr als vier Attacken erlernen.\p");
+static const u8 sText_TryToLearnMove3[] = _("Soll eine Attacke zu Gunsten von\n{B_BUFF2} vergessen werden?");
+static const u8 sText_PkmnForgotMove[] = _("{B_BUFF1} hat\n{B_BUFF2} vergessen!\p");
+static const u8 sText_StopLearningMove[] = _("{PAUSE 32}{B_BUFF2}\nnicht erlernen?");
+static const u8 sText_DidNotLearnMove[] = _("{B_BUFF1} hat {B_BUFF2}\nnicht erlernt.\p");
 static const u8 sText_UseNextPkmn[] = _("Nächstes POKéMON einsetzen?");
-static const u8 sText_AttackMissed[] = _("Attacke von {EVIL_LEGENDARY}\nging daneben!");
-static const u8 sText_PkmnProtectedItself[] = _("{GOOD_LEGENDARY}\nschützt sich selbst!");
-static const u8 sText_AvoidedDamage[] = _("{GOOD_LEGENDARY} vermeidet\nSchaden mit {STRING 22}!");
-static const u8 sText_PkmnMakesGroundMiss[] = _("{GOOD_LEGENDARY} wehrt BODEN-\nAttacken mit {STRING 22} ab!");
-static const u8 sText_PkmnAvoidedAttack[] = _("{GOOD_LEGENDARY} wehrt die\nAttacke ab!");
-static const u8 sText_ItDoesntAffect[] = _("Es hat keine Wirkung auf\n{GOOD_LEGENDARY}...");
-static const u8 sText_AttackerFainted[] = _("{EVIL_LEGENDARY}\nwurde besiegt!\p");
-static const u8 sText_TargetFainted[] = _("{GOOD_LEGENDARY}\nwurde besiegt!\p");
-static const u8 sText_PlayerGotMoney[] = _("{STRING 32} gewinnt ¥{STRING 0}!\p");
-static const u8 sText_PlayerWhiteout[] = _("{STRING 32} hat kein\nkampffähiges POKéMON mehr!\p");
-static const u8 sText_PlayerWhiteout2[] = _("{STRING 32} fällt in Ohnmacht!{PAUSE_UNTIL_PRESS}");
-static const u8 sText_PreventsEscape[] = _("{STRING 16} verhindert\neine Flucht mit {STRING 23}!\p");
+static const u8 sText_AttackMissed[] = _("Attacke von {B_ATK_NAME_WITH_PREFIX}\nging daneben!");
+static const u8 sText_PkmnProtectedItself[] = _("{B_DEF_NAME_WITH_PREFIX}\nschützt sich selbst!");
+static const u8 sText_AvoidedDamage[] = _("{B_DEF_NAME_WITH_PREFIX} vermeidet\nSchaden mit {B_DEF_ABILITY}!");
+static const u8 sText_PkmnMakesGroundMiss[] = _("{B_DEF_NAME_WITH_PREFIX} wehrt BODEN-\nAttacken mit {B_DEF_ABILITY} ab!");
+static const u8 sText_PkmnAvoidedAttack[] = _("{B_DEF_NAME_WITH_PREFIX} wehrt die\nAttacke ab!");
+static const u8 sText_ItDoesntAffect[] = _("Es hat keine Wirkung auf\n{B_DEF_NAME_WITH_PREFIX}...");
+static const u8 sText_AttackerFainted[] = _("{B_ATK_NAME_WITH_PREFIX}\nwurde besiegt!\p");
+static const u8 sText_TargetFainted[] = _("{B_DEF_NAME_WITH_PREFIX}\nwurde besiegt!\p");
+static const u8 sText_PlayerGotMoney[] = _("{B_PLAYER_NAME} gewinnt ¥{B_BUFF1}!\p");
+static const u8 sText_PlayerWhiteout[] = _("{B_PLAYER_NAME} hat kein\nkampffähiges POKéMON mehr!\p");
+static const u8 sText_PlayerWhiteout2[] = _("{B_PLAYER_NAME} fällt in Ohnmacht!{PAUSE_UNTIL_PRESS}");
+static const u8 sText_PreventsEscape[] = _("{B_SCR_ACTIVE_NAME_WITH_PREFIX} verhindert\neine Flucht mit {B_SCR_ACTIVE_ABILITY}!\p");
 static const u8 sText_CantEscape2[] = _("Flucht unmöglich!\p");
-static const u8 sText_AttackerCantEscape[] = _("{EVIL_LEGENDARY}\nkann nicht fliehen!");
-static const u8 sText_HitXTimes[] = _("{STRING 0}-mal getroffen!");
-static const u8 sText_PkmnFellAsleep[] = _("{STRING 14}\nist eingeschlafen!");
-static const u8 sText_PkmnMadeSleep[] = _("{STRING 23} von\n{STRING 16} lässt\l{STRING 14} einschlafen!");
-static const u8 sText_PkmnAlreadyAsleep[] = _("{GOOD_LEGENDARY} schläft\nbereits!");
-static const u8 sText_PkmnAlreadyAsleep2[] = _("{EVIL_LEGENDARY} schläft\nbereits!");
-static const u8 sText_PkmnWasntAffected[] = _("{GOOD_LEGENDARY}\nist unversehrt!");
-static const u8 sText_PkmnWasPoisoned[] = _("{STRING 14}\nwurde vergiftet!");
-static const u8 sText_PkmnPoisonedBy[] = _("{STRING 23} von\n{STRING 16} vergiftete\l{STRING 14}!");
-static const u8 sText_PkmnHurtByPoison[] = _("{EVIL_LEGENDARY} wurde durch\nGift verletzt!");
-static const u8 sText_PkmnAlreadyPoisoned[] = _("{GOOD_LEGENDARY} ist bereits\nvergiftet.");
-static const u8 sText_PkmnBadlyPoisoned[] = _("{STRING 14} wurde schwer\nvergiftet!");
-static const u8 sText_PkmnEnergyDrained[] = _("{GOOD_LEGENDARY} wurde\nEnergie abgesaugt!");
-static const u8 sText_PkmnWasBurned[] = _("{STRING 14} brennt!");
-static const u8 sText_PkmnBurnedBy[] = _("{STRING 23} von\n{STRING 16} verbrennt\l{STRING 14}!");
-static const u8 sText_PkmnHurtByBurn[] = _("Die Verbrennung schadet\n{EVIL_LEGENDARY}!");
-static const u8 sText_PkmnAlreadyHasBurn[] = _("{GOOD_LEGENDARY} brennt\nbereits.");
-static const u8 sText_PkmnWasFrozen[] = _("{STRING 14} erstarrt\nzu Eis!");
-static const u8 sText_PkmnFrozenBy[] = _("{STRING 14} wurde durch\n{STRING 23} von\l{STRING 16} eingefroren!");
-static const u8 sText_PkmnIsFrozen[] = _("{EVIL_LEGENDARY} ist\neingefroren!");
-static const u8 sText_PkmnWasDefrosted[] = _("{GOOD_LEGENDARY} wurde\naufgetaut!");
-static const u8 sText_PkmnWasDefrosted2[] = _("{EVIL_LEGENDARY} wurde\naufgetaut!");
-static const u8 sText_PkmnWasDefrostedBy[] = _("{EVIL_LEGENDARY} wurde\ndurch {STRING 17} aufgetaut!");
-static const u8 sText_PkmnWasParalyzed[] = _("{STRING 14} ist\nparalysiert! Es greift\leventuell nicht an!");
-static const u8 sText_PkmnWasParalyzedBy[] = _("{STRING 23} von\n{STRING 16} paralysierte\p{STRING 14}!\nEs greift eventuell nicht an!");
-static const u8 sText_PkmnIsParalyzed[] = _("{EVIL_LEGENDARY} ist\nparalysiert! Es kann\lnicht angreifen!");
-static const u8 sText_PkmnIsAlreadyParalyzed[] = _("{GOOD_LEGENDARY} ist\nbereits paralysiert!");
-static const u8 sText_PkmnHealedParalysis[] = _("{GOOD_LEGENDARY} wurde von der\nParalyse geheilt!");
-static const u8 sText_PkmnDreamEaten[] = _("Der Traum von {GOOD_LEGENDARY}\nwurde gefressen!");
-static const u8 sText_StatsWontIncrease[] = _("{STRING 0} von\n{EVIL_LEGENDARY} kann nicht\lmehr erhöht werden!");
-static const u8 sText_StatsWontDecrease[] = _("{STRING 0} von\n{GOOD_LEGENDARY} kann nicht\lweiter gesenkt werden!");
-static const u8 sText_TeamStoppedWorking[] = _("{STRING 0} in deinem Team\nfunktioniert nicht mehr!");
-static const u8 sText_FoeStoppedWorking[] = _("{STRING 0} des Gegners\nfunktioniert nicht mehr!");
-static const u8 sText_PkmnIsConfused[] = _("{EVIL_LEGENDARY} ist\nverwirrt!");
-static const u8 sText_PkmnHealedConfusion[] = _("{EVIL_LEGENDARY} ist nicht\nmehr verwirrt!");
-static const u8 sText_PkmnWasConfused[] = _("{STRING 14} wurde\nverwirrt!");
-static const u8 sText_PkmnAlreadyConfused[] = _("{GOOD_LEGENDARY} ist\nbereits verwirrt!");
-static const u8 sText_PkmnFellInLove[] = _("{GOOD_LEGENDARY}\nhat sich verliebt!");
-static const u8 sText_PkmnInLove[] = _("{EVIL_LEGENDARY} hat sich in\n{STRING 16} verliebt!");
-static const u8 sText_PkmnImmobilizedByLove[] = _("{EVIL_LEGENDARY} ist starr\nvor Liebe!");
-static const u8 sText_PkmnBlownAway[] = _("{GOOD_LEGENDARY} wurde\nweggeweht!");
-static const u8 sText_PkmnChangedType[] = _("{EVIL_LEGENDARY} verwandelt\nsich zu Typ {STRING 0}!");
-static const u8 sText_PkmnFlinched[] = _("{EVIL_LEGENDARY} schreckt\nzurück!");
-static const u8 sText_PkmnRegainedHealth[] = _("{GOOD_LEGENDARY} erholt sich!");
-static const u8 sText_PkmnHPFull[] = _("{GOOD_LEGENDARY} hat alle KP!");
-static const u8 sText_PkmnRaisedSpDef[] = _("{STRING 17} von\n{STRING 38} erhöht\ldie SP. VER.");
-static const u8 sText_PkmnRaisedSpDefALittle[] = _("Die SP. VER. wird etwas durch\n{STRING 17} von\l{STRING 38} erhöht.");
-static const u8 sText_PkmnRaisedDef[] = _("{STRING 17} von\n{STRING 38}\lerhöht die VERTEIDIGUNG!");
-static const u8 sText_PkmnRaisedDefALittle[] = _("{STRING 17} von\n{STRING 38}\lerhöht etwas die VERTEIDIGUNG!");
-static const u8 sText_PkmnCoveredByVeil[] = _("{STRING 38} wird von\neinem Schleier umhüllt!");
-static const u8 sText_PkmnUsedSafeguard[] = _("{GOOD_LEGENDARY} wird durch\nBODYGUARD geschützt!");
-static const u8 sText_PkmnSafeguardExpired[] = _("BODYGUARD von\n{STRING 40} lässt nach!");
-static const u8 sText_PkmnWentToSleep[] = _("{EVIL_LEGENDARY} ist\neingeschlafen!");
-static const u8 sText_PkmnSleptHealthy[] = _("{EVIL_LEGENDARY} schläft und\nerholt sich!");
-static const u8 sText_PkmnWhippedWhirlwind[] = _("{EVIL_LEGENDARY} entfacht\neinen Wirbelwind!");
-static const u8 sText_PkmnTookSunlight[] = _("{EVIL_LEGENDARY} absorbiert\nSonnenlicht!");
-static const u8 sText_PkmnLoweredHead[] = _("{EVIL_LEGENDARY} zieht seinen\nKopf ein!");
-static const u8 sText_PkmnIsGlowing[] = _("{EVIL_LEGENDARY} leuchtet!");
-static const u8 sText_PkmnFlewHigh[] = _("{EVIL_LEGENDARY} fliegt\nhoch empor!");
-static const u8 sText_PkmnDugHole[] = _("{EVIL_LEGENDARY} gräbt sich\nein!");
-static const u8 sText_PkmnHidUnderwater[] = _("{EVIL_LEGENDARY} taucht\nunter!");
-static const u8 sText_PkmnSprangUp[] = _("{EVIL_LEGENDARY} springt auf!");
-static const u8 sText_PkmnSqueezedByBind[] = _("{EVIL_LEGENDARY} setzt bei\n{GOOD_LEGENDARY}\lKLAMMERGRIFF ein!");
-static const u8 sText_PkmnTrappedInVortex[] = _("{GOOD_LEGENDARY} wurde in\neinem Strudel gefangen!");
-static const u8 sText_PkmnTrappedBySandTomb[] = _("{GOOD_LEGENDARY} wurde durch\nSANDGRAB gefangen!");
-static const u8 sText_PkmnWrappedBy[] = _("{GOOD_LEGENDARY} wurde von\n{EVIL_LEGENDARY} umWICKELt!");
-static const u8 sText_PkmnClamped[] = _("{GOOD_LEGENDARY} wurde von\n{EVIL_LEGENDARY} geSCHNAPPT!");
-static const u8 sText_PkmnHurtBy[] = _("{EVIL_LEGENDARY} wurde durch\n{STRING 0} verletzt!");
-static const u8 sText_PkmnFreedFrom[] = _("{EVIL_LEGENDARY} wurde von\n{STRING 0} befreit!");
-static const u8 sText_PkmnCrashed[] = _("{EVIL_LEGENDARY} macht weiter\nund bricht zusammen!");
-const u8 gText_PkmnShroudedInMist[] = _("{STRING 38} wird in\nWEISSNEBEL gehüllt!");
-static const u8 sText_PkmnProtectedByMist[] = _("{STRING 16} wird durch\nWEISSNEBEL geschützt!");
-const u8 gText_PkmnGettingPumped[] = _("{EVIL_LEGENDARY} pumpt\nsich auf!");
-static const u8 sText_PkmnHitWithRecoil[] = _("{EVIL_LEGENDARY} wurde vom\nRückstoß getroffen!");
-static const u8 sText_PkmnProtectedItself2[] = _("{EVIL_LEGENDARY} schützt\nsich selbst!");
-static const u8 sText_PkmnBuffetedBySandstorm[] = _("{EVIL_LEGENDARY} wird vom\nSandsturm getroffen!");
-static const u8 sText_PkmnPeltedByHail[] = _("{EVIL_LEGENDARY} wird vom\nHAGELSTURM getroffen!");
-static const u8 sText_PkmnsXWoreOff[] = _("{STRING 0} von\n{STRING 36} lässt nach!");
-static const u8 sText_PkmnSeeded[] = _("{GOOD_LEGENDARY} wurde\nbepflanzt!");
-static const u8 sText_PkmnEvadedAttack[] = _("{GOOD_LEGENDARY} ist\nausgewichen!");
-static const u8 sText_PkmnSappedByLeechSeed[] = _("EGELSAMEN schadet\n{EVIL_LEGENDARY}!");
-static const u8 sText_PkmnFastAsleep[] = _("{EVIL_LEGENDARY} schläft tief\nund fest.");
-static const u8 sText_PkmnWokeUp[] = _("{EVIL_LEGENDARY} ist\naufgewacht!");
-static const u8 sText_PkmnUproarKeptAwake[] = _("AUFRUHR von {STRING 16}\nhält es wach!");
-static const u8 sText_PkmnWokeUpInUproar[] = _("{EVIL_LEGENDARY} wird durch\nAUFRUHR wach!");
-static const u8 sText_PkmnCausedUproar[] = _("{EVIL_LEGENDARY} verursacht\nAUFRUHR!");
-static const u8 sText_PkmnMakingUproar[] = _("{EVIL_LEGENDARY} macht\neinen AUFRUHR!");
-static const u8 sText_PkmnCalmedDown[] = _("{EVIL_LEGENDARY}\nberuhigt sich.");
-static const u8 sText_PkmnCantSleepInUproar[] = _("{GOOD_LEGENDARY} kann bei dem\nAUFRUHR nicht schlafen!");
-static const u8 sText_PkmnStockpiled[] = _("{EVIL_LEGENDARY} HORTET\n{STRING 0}!");
-static const u8 sText_PkmnCantStockpile[] = _("{EVIL_LEGENDARY} kann nicht\nweiter HORTEN!");
-static const u8 sText_PkmnCantSleepInUproar2[] = _("{GOOD_LEGENDARY} kann bei dem\nAUFRUHR nicht schlafen!");
-static const u8 sText_UproarKeptPkmnAwake[] = _("Aber der AUFRUHR hält\n{GOOD_LEGENDARY} wach!");
-static const u8 sText_PkmnStayedAwakeUsing[] = _("{GOOD_LEGENDARY} hält sich mit\n{STRING 22} wach!");
-static const u8 sText_PkmnStoringEnergy[] = _("{EVIL_LEGENDARY} speichert\nEnergie!");
-static const u8 sText_PkmnUnleashedEnergy[] = _("{EVIL_LEGENDARY} erzeugt\nEnergie!");
-static const u8 sText_PkmnFatigueConfusion[] = _("{EVIL_LEGENDARY} ist vor\nErschöpfung verwirrt!");
-static const u8 sText_PlayerPickedUpMoney[] = _("{STRING 32} hebt\n¥{STRING 0} auf!\p");
-static const u8 sText_PkmnUnaffected[] = _("{GOOD_LEGENDARY} ist\nunversehrt!");
-static const u8 sText_PkmnTransformedInto[] = _("{EVIL_LEGENDARY} verwandelt\nsich in {STRING 0}!");
-static const u8 sText_PkmnMadeSubstitute[] = _("{EVIL_LEGENDARY} setzt einen\nDELEGATOR ein!");
-static const u8 sText_PkmnHasSubstitute[] = _("{EVIL_LEGENDARY} hat bereits\neinen DELEGATOR!");
-static const u8 sText_SubstituteDamaged[] = _("Der DELEGATOR steckt den\nSchlag für {GOOD_LEGENDARY}\lein!\p");
-static const u8 sText_PkmnSubstituteFaded[] = _("DELEGATOR von\n{GOOD_LEGENDARY} lässt nach!\p");
-static const u8 sText_PkmnMustRecharge[] = _("{EVIL_LEGENDARY} muss sich\nwieder aufladen!");
-static const u8 sText_PkmnRageBuilding[] = _("{GOOD_LEGENDARY} verfällt in\nRASEREI!");
-static const u8 sText_PkmnMoveWasDisabled[] = _("{STRING 0} von\n{GOOD_LEGENDARY}\lwurde blockiert!");
-static const u8 sText_PkmnMoveDisabledNoMore[] = _("{EVIL_LEGENDARY} ist nicht\nmehr blockiert!");
-static const u8 sText_PkmnGotEncore[] = _("{GOOD_LEGENDARY} gibt\neine ZUGABE!");
-static const u8 sText_PkmnEncoreEnded[] = _("ZUGABE von {EVIL_LEGENDARY}\nist beendet!");
-static const u8 sText_PkmnTookAim[] = _("{EVIL_LEGENDARY} zielt\nauf {GOOD_LEGENDARY}!");
-static const u8 sText_PkmnSketchedMove[] = _("{EVIL_LEGENDARY} setzt\nNACHAHMER bei {STRING 0} ein!");
-static const u8 sText_PkmnTryingToTakeFoe[] = _("{EVIL_LEGENDARY} versucht den\nGegner mit sich zu nehmen!");
-static const u8 sText_PkmnTookFoe[] = _("{GOOD_LEGENDARY} nimmt\n{EVIL_LEGENDARY} mit sich!");
-static const u8 sText_PkmnReducedPP[] = _("{STRING 0} von\n{GOOD_LEGENDARY} wird um\l{PLAYER} reduziert!");
-static const u8 sText_PkmnStoleItem[] = _("{EVIL_LEGENDARY} stiehlt\n{STRING 19} von\l{GOOD_LEGENDARY}!");
-static const u8 sText_TargetCantEscapeNow[] = _("{GOOD_LEGENDARY} kann\nnicht fliehen!");
-static const u8 sText_PkmnFellIntoNightmare[] = _("{GOOD_LEGENDARY} bekommt\nNACHTMAHR!");
-static const u8 sText_PkmnLockedInNightmare[] = _("{EVIL_LEGENDARY} ist in\nNACHTMAHR gefangen!");
-static const u8 sText_PkmnLaidCurse[] = _("{EVIL_LEGENDARY} nimmt einen\nTeil seiner KP und legt einen\lFLUCH auf {GOOD_LEGENDARY}!");
-static const u8 sText_PkmnAfflictedByCurse[] = _("{EVIL_LEGENDARY} wurde durch\nFLUCH verletzt!");
-static const u8 sText_SpikesScattered[] = _("POKéMON-Team von {STRING 37}\nverteilt STACHELN um sich!");
-static const u8 sText_PkmnHurtBySpikes[] = _("{STRING 16} wurde durch\nSTACHLER verletzt!");
-static const u8 sText_PkmnIdentified[] = _("{EVIL_LEGENDARY} erkennt\n{GOOD_LEGENDARY}!");
-static const u8 sText_PkmnPerishCountFell[] = _("ABGESANG von {EVIL_LEGENDARY}\nsteht bei {STRING 0}!");
-static const u8 sText_PkmnBracedItself[] = _("{EVIL_LEGENDARY} macht sich\nbereit!");
-static const u8 sText_PkmnEnduredHit[] = _("{GOOD_LEGENDARY} setzt\nAUSDAUER ein!");
-static const u8 sText_MagnitudeStrength[] = _("INTENSITÄT {STRING 0}!");
-static const u8 sText_PkmnCutHPMaxedAttack[] = _("{EVIL_LEGENDARY} nutzt seine\nKP und hebt den ANGR-Wert!");
-static const u8 sText_PkmnCopiedStatChanges[] = _("{EVIL_LEGENDARY} kopiert die\nStatusveränderungen\lvon {GOOD_LEGENDARY}!");
-static const u8 sText_PkmnGotFree[] = _("{EVIL_LEGENDARY} befreit\nsich von {STRING 0}\lvon {GOOD_LEGENDARY}!");
-static const u8 sText_PkmnShedLeechSeed[] = _("{EVIL_LEGENDARY} befreit sich\nvon EGELSAMEN!");
-static const u8 sText_PkmnBlewAwaySpikes[] = _("{EVIL_LEGENDARY} blies den\nSTACHLER weg!");
-static const u8 sText_PkmnFledFromBattle[] = _("{EVIL_LEGENDARY} ist\ngeflüchtet!");
-static const u8 sText_PkmnForesawAttack[] = _("{EVIL_LEGENDARY} sah eine\nAttacke voraus!");
-static const u8 sText_PkmnTookAttack[] = _("{GOOD_LEGENDARY} wurde von\nder Attacke {STRING 0} getroffen!");
-static const u8 sText_PkmnChoseXAsDestiny[] = _("{EVIL_LEGENDARY} wählte\n{STRING 17} als Vorhersehung aus!");
-static const u8 sText_PkmnAttack[] = _("Angriff von {STRING 0}!");
-static const u8 sText_PkmnCenterAttention[] = _("{EVIL_LEGENDARY} zieht alle\nAufmerksamkeit auf sich!");
-static const u8 sText_PkmnChargingPower[] = _("{EVIL_LEGENDARY} lädt\nsich auf!");
-static const u8 sText_NaturePowerTurnedInto[] = _("NATUR-KRAFT wurde zu\n{STRING 17}!");
-static const u8 sText_PkmnStatusNormal[] = _("Status von {EVIL_LEGENDARY}\nwird normal!");
-static const u8 sText_PkmnSubjectedToTorment[] = _("{GOOD_LEGENDARY} wird von\nFOLTERKNECHT unterworfen!");
-static const u8 sText_PkmnTighteningFocus[] = _("{EVIL_LEGENDARY} verstärkt\nseinen Fokus!");
-static const u8 sText_PkmnFellForTaunt[] = _("{GOOD_LEGENDARY} fällt auf\nVERHÖHNER herein!");
-static const u8 sText_PkmnReadyToHelp[] = _("{EVIL_LEGENDARY} will\n{GOOD_LEGENDARY} helfen!");
-static const u8 sText_PkmnSwitchedItems[] = _("{EVIL_LEGENDARY} tauscht\nItems mit anderem PKMN!");
-static const u8 sText_PkmnObtainedX[] = _("{EVIL_LEGENDARY} erhält\n{STRING 0}.");
-static const u8 sText_PkmnObtainedX2[] = _("{GOOD_LEGENDARY} erhält\n{PLAYER}.");
-static const u8 sText_PkmnObtainedXYObtainedZ[] = _("{EVIL_LEGENDARY} erhält\n{STRING 0}.\p{GOOD_LEGENDARY} erhält\n{PLAYER}.");
-static const u8 sText_PkmnCopiedFoe[] = _("{EVIL_LEGENDARY}\nkopiert {STRING 22} von\l{GOOD_LEGENDARY}!");
-static const u8 sText_PkmnMadeWish[] = _("{EVIL_LEGENDARY} spricht einen\nWUNSCHTRAUM aus!");
-static const u8 sText_PkmnWishCameTrue[] = _("WUNSCHTRAUM von\n{STRING 0} erfüllt sich!");
-static const u8 sText_PkmnPlantedRoots[] = _("{EVIL_LEGENDARY} pflanzt seine\nWurzeln!");
-static const u8 sText_PkmnAbsorbedNutrients[] = _("{EVIL_LEGENDARY} nimmt über\nseine Wurzeln Nährstoffe auf!");
-static const u8 sText_PkmnAnchoredItself[] = _("{GOOD_LEGENDARY}\nverankert sich mit seinen Wurzeln!");
-static const u8 sText_PkmnWasMadeDrowsy[] = _("{EVIL_LEGENDARY} macht\n{GOOD_LEGENDARY} schläfrig!");
-static const u8 sText_PkmnKnockedOff[] = _("{EVIL_LEGENDARY}\nentreißt {STRING 19} von\l{GOOD_LEGENDARY}!");
-static const u8 sText_PkmnSwappedAbilities[] = _("{EVIL_LEGENDARY} tauscht die\nFähigkeiten mit einem PKMN!");
-static const u8 sText_PkmnSealedOpponentMove[] = _("{EVIL_LEGENDARY} versiegelt\ndie Attacke/n des Gegners!");
-static const u8 sText_PkmnWantsGrudge[] = _("{EVIL_LEGENDARY} möchte, dass\nder Gegner ein NACHSPIEL erträgt!");
-static const u8 sText_PkmnLostPPGrudge[] = _("{STRING 0} von\n{EVIL_LEGENDARY} hat aufgrund\lvon NACHSPIEL alle AP verloren!");
-static const u8 sText_PkmnShroudedItself[] = _("{EVIL_LEGENDARY} verhüllt sich\nselbst in {STRING 17}!");
-static const u8 sText_PkmnMoveBounced[] = _("{STRING 17} von\n{EVIL_LEGENDARY} prallte am\lMAGIEMANTEL ab!");
-static const u8 sText_PkmnWaitsForTarget[] = _("{EVIL_LEGENDARY} wartet auf\neine gegnerische Attacke!");
-static const u8 sText_PkmnSnatchedMove[] = _("{GOOD_LEGENDARY} ÜBERNAHM\nAttacke von {STRING 16}!");
+static const u8 sText_AttackerCantEscape[] = _("{B_ATK_NAME_WITH_PREFIX}\nkann nicht fliehen!");
+static const u8 sText_HitXTimes[] = _("{B_BUFF1}-mal getroffen!");
+static const u8 sText_PkmnFellAsleep[] = _("{B_EFF_NAME_WITH_PREFIX}\nist eingeschlafen!");
+static const u8 sText_PkmnMadeSleep[] = _("{B_SCR_ACTIVE_ABILITY} von\n{B_SCR_ACTIVE_NAME_WITH_PREFIX} lässt\l{B_EFF_NAME_WITH_PREFIX} einschlafen!");
+static const u8 sText_PkmnAlreadyAsleep[] = _("{B_DEF_NAME_WITH_PREFIX} schläft\nbereits!");
+static const u8 sText_PkmnAlreadyAsleep2[] = _("{B_ATK_NAME_WITH_PREFIX} schläft\nbereits!");
+static const u8 sText_PkmnWasntAffected[] = _("{B_DEF_NAME_WITH_PREFIX}\nist unversehrt!");
+static const u8 sText_PkmnWasPoisoned[] = _("{B_EFF_NAME_WITH_PREFIX}\nwurde vergiftet!");
+static const u8 sText_PkmnPoisonedBy[] = _("{B_SCR_ACTIVE_ABILITY} von\n{B_SCR_ACTIVE_NAME_WITH_PREFIX} vergiftete\l{B_EFF_NAME_WITH_PREFIX}!");
+static const u8 sText_PkmnHurtByPoison[] = _("{B_ATK_NAME_WITH_PREFIX} wurde durch\nGift verletzt!");
+static const u8 sText_PkmnAlreadyPoisoned[] = _("{B_DEF_NAME_WITH_PREFIX} ist bereits\nvergiftet.");
+static const u8 sText_PkmnBadlyPoisoned[] = _("{B_EFF_NAME_WITH_PREFIX} wurde schwer\nvergiftet!");
+static const u8 sText_PkmnEnergyDrained[] = _("{B_DEF_NAME_WITH_PREFIX} wurde\nEnergie abgesaugt!");
+static const u8 sText_PkmnWasBurned[] = _("{B_EFF_NAME_WITH_PREFIX} brennt!");
+static const u8 sText_PkmnBurnedBy[] = _("{B_SCR_ACTIVE_ABILITY} von\n{B_SCR_ACTIVE_NAME_WITH_PREFIX} verbrennt\l{B_EFF_NAME_WITH_PREFIX}!");
+static const u8 sText_PkmnHurtByBurn[] = _("Die Verbrennung schadet\n{B_ATK_NAME_WITH_PREFIX}!");
+static const u8 sText_PkmnAlreadyHasBurn[] = _("{B_DEF_NAME_WITH_PREFIX} brennt\nbereits.");
+static const u8 sText_PkmnWasFrozen[] = _("{B_EFF_NAME_WITH_PREFIX} erstarrt\nzu Eis!");
+static const u8 sText_PkmnFrozenBy[] = _("{B_EFF_NAME_WITH_PREFIX} wurde durch\n{B_SCR_ACTIVE_ABILITY} von\l{B_SCR_ACTIVE_NAME_WITH_PREFIX} eingefroren!");
+static const u8 sText_PkmnIsFrozen[] = _("{B_ATK_NAME_WITH_PREFIX} ist\neingefroren!");
+static const u8 sText_PkmnWasDefrosted[] = _("{B_DEF_NAME_WITH_PREFIX} wurde\naufgetaut!");
+static const u8 sText_PkmnWasDefrosted2[] = _("{B_ATK_NAME_WITH_PREFIX} wurde\naufgetaut!");
+static const u8 sText_PkmnWasDefrostedBy[] = _("{B_ATK_NAME_WITH_PREFIX} wurde\ndurch {B_CURRENT_MOVE} aufgetaut!");
+static const u8 sText_PkmnWasParalyzed[] = _("{B_EFF_NAME_WITH_PREFIX} ist\nparalysiert! Es greift\leventuell nicht an!");
+static const u8 sText_PkmnWasParalyzedBy[] = _("{B_SCR_ACTIVE_ABILITY} von\n{B_SCR_ACTIVE_NAME_WITH_PREFIX} paralysierte\p{B_EFF_NAME_WITH_PREFIX}!\nEs greift eventuell nicht an!");
+static const u8 sText_PkmnIsParalyzed[] = _("{B_ATK_NAME_WITH_PREFIX} ist\nparalysiert! Es kann\lnicht angreifen!");
+static const u8 sText_PkmnIsAlreadyParalyzed[] = _("{B_DEF_NAME_WITH_PREFIX} ist\nbereits paralysiert!");
+static const u8 sText_PkmnHealedParalysis[] = _("{B_DEF_NAME_WITH_PREFIX} wurde von der\nParalyse geheilt!");
+static const u8 sText_PkmnDreamEaten[] = _("Der Traum von {B_DEF_NAME_WITH_PREFIX}\nwurde gefressen!");
+static const u8 sText_StatsWontIncrease[] = _("{B_BUFF1} von\n{B_ATK_NAME_WITH_PREFIX} kann nicht\lmehr erhöht werden!");
+static const u8 sText_StatsWontDecrease[] = _("{B_BUFF1} von\n{B_DEF_NAME_WITH_PREFIX} kann nicht\lweiter gesenkt werden!");
+static const u8 sText_TeamStoppedWorking[] = _("{B_BUFF1} in deinem Team\nfunktioniert nicht mehr!");
+static const u8 sText_FoeStoppedWorking[] = _("{B_BUFF1} des Gegners\nfunktioniert nicht mehr!");
+static const u8 sText_PkmnIsConfused[] = _("{B_ATK_NAME_WITH_PREFIX} ist\nverwirrt!");
+static const u8 sText_PkmnHealedConfusion[] = _("{B_ATK_NAME_WITH_PREFIX} ist nicht\nmehr verwirrt!");
+static const u8 sText_PkmnWasConfused[] = _("{B_EFF_NAME_WITH_PREFIX} wurde\nverwirrt!");
+static const u8 sText_PkmnAlreadyConfused[] = _("{B_DEF_NAME_WITH_PREFIX} ist\nbereits verwirrt!");
+static const u8 sText_PkmnFellInLove[] = _("{B_DEF_NAME_WITH_PREFIX}\nhat sich verliebt!");
+static const u8 sText_PkmnInLove[] = _("{B_ATK_NAME_WITH_PREFIX} hat sich in\n{B_SCR_ACTIVE_NAME_WITH_PREFIX} verliebt!");
+static const u8 sText_PkmnImmobilizedByLove[] = _("{B_ATK_NAME_WITH_PREFIX} ist starr\nvor Liebe!");
+static const u8 sText_PkmnBlownAway[] = _("{B_DEF_NAME_WITH_PREFIX} wurde\nweggeweht!");
+static const u8 sText_PkmnChangedType[] = _("{B_ATK_NAME_WITH_PREFIX} verwandelt\nsich zu Typ {B_BUFF1}!");
+static const u8 sText_PkmnFlinched[] = _("{B_ATK_NAME_WITH_PREFIX} schreckt\nzurück!");
+static const u8 sText_PkmnRegainedHealth[] = _("{B_DEF_NAME_WITH_PREFIX} erholt sich!");
+static const u8 sText_PkmnHPFull[] = _("{B_DEF_NAME_WITH_PREFIX} hat alle KP!");
+static const u8 sText_PkmnRaisedSpDef[] = _("{B_CURRENT_MOVE} von\n{B_ATK_PREFIX2} erhöht\ldie SP. VER.");
+static const u8 sText_PkmnRaisedSpDefALittle[] = _("Die SP. VER. wird etwas durch\n{B_CURRENT_MOVE} von\l{B_ATK_PREFIX2} erhöht.");
+static const u8 sText_PkmnRaisedDef[] = _("{B_CURRENT_MOVE} von\n{B_ATK_PREFIX2}\lerhöht die VERTEIDIGUNG!");
+static const u8 sText_PkmnRaisedDefALittle[] = _("{B_CURRENT_MOVE} von\n{B_ATK_PREFIX2}\lerhöht etwas die VERTEIDIGUNG!");
+static const u8 sText_PkmnCoveredByVeil[] = _("{B_ATK_PREFIX2} wird von\neinem Schleier umhüllt!");
+static const u8 sText_PkmnUsedSafeguard[] = _("{B_DEF_NAME_WITH_PREFIX} wird durch\nBODYGUARD geschützt!");
+static const u8 sText_PkmnSafeguardExpired[] = _("BODYGUARD von\n{B_ATK_PREFIX3} lässt nach!");
+static const u8 sText_PkmnWentToSleep[] = _("{B_ATK_NAME_WITH_PREFIX} ist\neingeschlafen!");
+static const u8 sText_PkmnSleptHealthy[] = _("{B_ATK_NAME_WITH_PREFIX} schläft und\nerholt sich!");
+static const u8 sText_PkmnWhippedWhirlwind[] = _("{B_ATK_NAME_WITH_PREFIX} entfacht\neinen Wirbelwind!");
+static const u8 sText_PkmnTookSunlight[] = _("{B_ATK_NAME_WITH_PREFIX} absorbiert\nSonnenlicht!");
+static const u8 sText_PkmnLoweredHead[] = _("{B_ATK_NAME_WITH_PREFIX} zieht seinen\nKopf ein!");
+static const u8 sText_PkmnIsGlowing[] = _("{B_ATK_NAME_WITH_PREFIX} leuchtet!");
+static const u8 sText_PkmnFlewHigh[] = _("{B_ATK_NAME_WITH_PREFIX} fliegt\nhoch empor!");
+static const u8 sText_PkmnDugHole[] = _("{B_ATK_NAME_WITH_PREFIX} gräbt sich\nein!");
+static const u8 sText_PkmnHidUnderwater[] = _("{B_ATK_NAME_WITH_PREFIX} taucht\nunter!");
+static const u8 sText_PkmnSprangUp[] = _("{B_ATK_NAME_WITH_PREFIX} springt auf!");
+static const u8 sText_PkmnSqueezedByBind[] = _("{B_ATK_NAME_WITH_PREFIX} setzt bei\n{B_DEF_NAME_WITH_PREFIX}\lKLAMMERGRIFF ein!");
+static const u8 sText_PkmnTrappedInVortex[] = _("{B_DEF_NAME_WITH_PREFIX} wurde in\neinem Strudel gefangen!");
+static const u8 sText_PkmnTrappedBySandTomb[] = _("{B_DEF_NAME_WITH_PREFIX} wurde durch\nSANDGRAB gefangen!");
+static const u8 sText_PkmnWrappedBy[] = _("{B_DEF_NAME_WITH_PREFIX} wurde von\n{B_ATK_NAME_WITH_PREFIX} umWICKELt!");
+static const u8 sText_PkmnClamped[] = _("{B_DEF_NAME_WITH_PREFIX} wurde von\n{B_ATK_NAME_WITH_PREFIX} geSCHNAPPT!");
+static const u8 sText_PkmnHurtBy[] = _("{B_ATK_NAME_WITH_PREFIX} wurde durch\n{B_BUFF1} verletzt!");
+static const u8 sText_PkmnFreedFrom[] = _("{B_ATK_NAME_WITH_PREFIX} wurde von\n{B_BUFF1} befreit!");
+static const u8 sText_PkmnCrashed[] = _("{B_ATK_NAME_WITH_PREFIX} macht weiter\nund bricht zusammen!");
+const u8 gText_PkmnShroudedInMist[] = _("{B_ATK_PREFIX2} wird in\nWEISSNEBEL gehüllt!");
+static const u8 sText_PkmnProtectedByMist[] = _("{B_SCR_ACTIVE_NAME_WITH_PREFIX} wird durch\nWEISSNEBEL geschützt!");
+const u8 gText_PkmnGettingPumped[] = _("{B_ATK_NAME_WITH_PREFIX} pumpt\nsich auf!");
+static const u8 sText_PkmnHitWithRecoil[] = _("{B_ATK_NAME_WITH_PREFIX} wurde vom\nRückstoß getroffen!");
+static const u8 sText_PkmnProtectedItself2[] = _("{B_ATK_NAME_WITH_PREFIX} schützt\nsich selbst!");
+static const u8 sText_PkmnBuffetedBySandstorm[] = _("{B_ATK_NAME_WITH_PREFIX} wird vom\nSandsturm getroffen!");
+static const u8 sText_PkmnPeltedByHail[] = _("{B_ATK_NAME_WITH_PREFIX} wird vom\nHAGELSTURM getroffen!");
+static const u8 sText_PkmnsXWoreOff[] = _("{B_BUFF1} von\n{B_ATK_PREFIX1} lässt nach!");
+static const u8 sText_PkmnSeeded[] = _("{B_DEF_NAME_WITH_PREFIX} wurde\nbepflanzt!");
+static const u8 sText_PkmnEvadedAttack[] = _("{B_DEF_NAME_WITH_PREFIX} ist\nausgewichen!");
+static const u8 sText_PkmnSappedByLeechSeed[] = _("EGELSAMEN schadet\n{B_ATK_NAME_WITH_PREFIX}!");
+static const u8 sText_PkmnFastAsleep[] = _("{B_ATK_NAME_WITH_PREFIX} schläft tief\nund fest.");
+static const u8 sText_PkmnWokeUp[] = _("{B_ATK_NAME_WITH_PREFIX} ist\naufgewacht!");
+static const u8 sText_PkmnUproarKeptAwake[] = _("AUFRUHR von {B_SCR_ACTIVE_NAME_WITH_PREFIX}\nhält es wach!");
+static const u8 sText_PkmnWokeUpInUproar[] = _("{B_ATK_NAME_WITH_PREFIX} wird durch\nAUFRUHR wach!");
+static const u8 sText_PkmnCausedUproar[] = _("{B_ATK_NAME_WITH_PREFIX} verursacht\nAUFRUHR!");
+static const u8 sText_PkmnMakingUproar[] = _("{B_ATK_NAME_WITH_PREFIX} macht\neinen AUFRUHR!");
+static const u8 sText_PkmnCalmedDown[] = _("{B_ATK_NAME_WITH_PREFIX}\nberuhigt sich.");
+static const u8 sText_PkmnCantSleepInUproar[] = _("{B_DEF_NAME_WITH_PREFIX} kann bei dem\nAUFRUHR nicht schlafen!");
+static const u8 sText_PkmnStockpiled[] = _("{B_ATK_NAME_WITH_PREFIX} HORTET\n{B_BUFF1}!");
+static const u8 sText_PkmnCantStockpile[] = _("{B_ATK_NAME_WITH_PREFIX} kann nicht\nweiter HORTEN!");
+static const u8 sText_PkmnCantSleepInUproar2[] = _("{B_DEF_NAME_WITH_PREFIX} kann bei dem\nAUFRUHR nicht schlafen!");
+static const u8 sText_UproarKeptPkmnAwake[] = _("Aber der AUFRUHR hält\n{B_DEF_NAME_WITH_PREFIX} wach!");
+static const u8 sText_PkmnStayedAwakeUsing[] = _("{B_DEF_NAME_WITH_PREFIX} hält sich mit\n{B_DEF_ABILITY} wach!");
+static const u8 sText_PkmnStoringEnergy[] = _("{B_ATK_NAME_WITH_PREFIX} speichert\nEnergie!");
+static const u8 sText_PkmnUnleashedEnergy[] = _("{B_ATK_NAME_WITH_PREFIX} erzeugt\nEnergie!");
+static const u8 sText_PkmnFatigueConfusion[] = _("{B_ATK_NAME_WITH_PREFIX} ist vor\nErschöpfung verwirrt!");
+static const u8 sText_PlayerPickedUpMoney[] = _("{B_PLAYER_NAME} hebt\n¥{B_BUFF1} auf!\p");
+static const u8 sText_PkmnUnaffected[] = _("{B_DEF_NAME_WITH_PREFIX} ist\nunversehrt!");
+static const u8 sText_PkmnTransformedInto[] = _("{B_ATK_NAME_WITH_PREFIX} verwandelt\nsich in {B_BUFF1}!");
+static const u8 sText_PkmnMadeSubstitute[] = _("{B_ATK_NAME_WITH_PREFIX} setzt einen\nDELEGATOR ein!");
+static const u8 sText_PkmnHasSubstitute[] = _("{B_ATK_NAME_WITH_PREFIX} hat bereits\neinen DELEGATOR!");
+static const u8 sText_SubstituteDamaged[] = _("Der DELEGATOR steckt den\nSchlag für {B_DEF_NAME_WITH_PREFIX}\lein!\p");
+static const u8 sText_PkmnSubstituteFaded[] = _("DELEGATOR von\n{B_DEF_NAME_WITH_PREFIX} lässt nach!\p");
+static const u8 sText_PkmnMustRecharge[] = _("{B_ATK_NAME_WITH_PREFIX} muss sich\nwieder aufladen!");
+static const u8 sText_PkmnRageBuilding[] = _("{B_DEF_NAME_WITH_PREFIX} verfällt in\nRASEREI!");
+static const u8 sText_PkmnMoveWasDisabled[] = _("{B_BUFF1} von\n{B_DEF_NAME_WITH_PREFIX}\lwurde blockiert!");
+static const u8 sText_PkmnMoveDisabledNoMore[] = _("{B_ATK_NAME_WITH_PREFIX} ist nicht\nmehr blockiert!");
+static const u8 sText_PkmnGotEncore[] = _("{B_DEF_NAME_WITH_PREFIX} gibt\neine ZUGABE!");
+static const u8 sText_PkmnEncoreEnded[] = _("ZUGABE von {B_ATK_NAME_WITH_PREFIX}\nist beendet!");
+static const u8 sText_PkmnTookAim[] = _("{B_ATK_NAME_WITH_PREFIX} zielt\nauf {B_DEF_NAME_WITH_PREFIX}!");
+static const u8 sText_PkmnSketchedMove[] = _("{B_ATK_NAME_WITH_PREFIX} setzt\nNACHAHMER bei {B_BUFF1} ein!");
+static const u8 sText_PkmnTryingToTakeFoe[] = _("{B_ATK_NAME_WITH_PREFIX} versucht den\nGegner mit sich zu nehmen!");
+static const u8 sText_PkmnTookFoe[] = _("{B_DEF_NAME_WITH_PREFIX} nimmt\n{B_ATK_NAME_WITH_PREFIX} mit sich!");
+static const u8 sText_PkmnReducedPP[] = _("{B_BUFF1} von\n{B_DEF_NAME_WITH_PREFIX} wird um\l{B_BUFF2} reduziert!");
+static const u8 sText_PkmnStoleItem[] = _("{B_ATK_NAME_WITH_PREFIX} stiehlt\n{B_LAST_ITEM} von\l{B_DEF_NAME_WITH_PREFIX}!");
+static const u8 sText_TargetCantEscapeNow[] = _("{B_DEF_NAME_WITH_PREFIX} kann\nnicht fliehen!");
+static const u8 sText_PkmnFellIntoNightmare[] = _("{B_DEF_NAME_WITH_PREFIX} bekommt\nNACHTMAHR!");
+static const u8 sText_PkmnLockedInNightmare[] = _("{B_ATK_NAME_WITH_PREFIX} ist in\nNACHTMAHR gefangen!");
+static const u8 sText_PkmnLaidCurse[] = _("{B_ATK_NAME_WITH_PREFIX} nimmt einen\nTeil seiner KP und legt einen\lFLUCH auf {B_DEF_NAME_WITH_PREFIX}!");
+static const u8 sText_PkmnAfflictedByCurse[] = _("{B_ATK_NAME_WITH_PREFIX} wurde durch\nFLUCH verletzt!");
+static const u8 sText_SpikesScattered[] = _("POKéMON-Team von {B_DEF_PREFIX1}\nverteilt STACHELN um sich!");
+static const u8 sText_PkmnHurtBySpikes[] = _("{B_SCR_ACTIVE_NAME_WITH_PREFIX} wurde durch\nSTACHLER verletzt!");
+static const u8 sText_PkmnIdentified[] = _("{B_ATK_NAME_WITH_PREFIX} erkennt\n{B_DEF_NAME_WITH_PREFIX}!");
+static const u8 sText_PkmnPerishCountFell[] = _("ABGESANG von {B_ATK_NAME_WITH_PREFIX}\nsteht bei {B_BUFF1}!");
+static const u8 sText_PkmnBracedItself[] = _("{B_ATK_NAME_WITH_PREFIX} macht sich\nbereit!");
+static const u8 sText_PkmnEnduredHit[] = _("{B_DEF_NAME_WITH_PREFIX} setzt\nAUSDAUER ein!");
+static const u8 sText_MagnitudeStrength[] = _("INTENSITÄT {B_BUFF1}!");
+static const u8 sText_PkmnCutHPMaxedAttack[] = _("{B_ATK_NAME_WITH_PREFIX} nutzt seine\nKP und hebt den ANGR-Wert!");
+static const u8 sText_PkmnCopiedStatChanges[] = _("{B_ATK_NAME_WITH_PREFIX} kopiert die\nStatusveränderungen\lvon {B_DEF_NAME_WITH_PREFIX}!");
+static const u8 sText_PkmnGotFree[] = _("{B_ATK_NAME_WITH_PREFIX} befreit\nsich von {B_BUFF1}\lvon {B_DEF_NAME_WITH_PREFIX}!");
+static const u8 sText_PkmnShedLeechSeed[] = _("{B_ATK_NAME_WITH_PREFIX} befreit sich\nvon EGELSAMEN!");
+static const u8 sText_PkmnBlewAwaySpikes[] = _("{B_ATK_NAME_WITH_PREFIX} blies den\nSTACHLER weg!");
+static const u8 sText_PkmnFledFromBattle[] = _("{B_ATK_NAME_WITH_PREFIX} ist\ngeflüchtet!");
+static const u8 sText_PkmnForesawAttack[] = _("{B_ATK_NAME_WITH_PREFIX} sah eine\nAttacke voraus!");
+static const u8 sText_PkmnTookAttack[] = _("{B_DEF_NAME_WITH_PREFIX} wurde von\nder Attacke {B_BUFF1} getroffen!");
+static const u8 sText_PkmnChoseXAsDestiny[] = _("{B_ATK_NAME_WITH_PREFIX} wählte\n{B_CURRENT_MOVE} als Vorhersehung aus!");
+static const u8 sText_PkmnAttack[] = _("Angriff von {B_BUFF1}!");
+static const u8 sText_PkmnCenterAttention[] = _("{B_ATK_NAME_WITH_PREFIX} zieht alle\nAufmerksamkeit auf sich!");
+static const u8 sText_PkmnChargingPower[] = _("{B_ATK_NAME_WITH_PREFIX} lädt\nsich auf!");
+static const u8 sText_NaturePowerTurnedInto[] = _("NATUR-KRAFT wurde zu\n{B_CURRENT_MOVE}!");
+static const u8 sText_PkmnStatusNormal[] = _("Status von {B_ATK_NAME_WITH_PREFIX}\nwird normal!");
+static const u8 sText_PkmnSubjectedToTorment[] = _("{B_DEF_NAME_WITH_PREFIX} wird von\nFOLTERKNECHT unterworfen!");
+static const u8 sText_PkmnTighteningFocus[] = _("{B_ATK_NAME_WITH_PREFIX} verstärkt\nseinen Fokus!");
+static const u8 sText_PkmnFellForTaunt[] = _("{B_DEF_NAME_WITH_PREFIX} fällt auf\nVERHÖHNER herein!");
+static const u8 sText_PkmnReadyToHelp[] = _("{B_ATK_NAME_WITH_PREFIX} will\n{B_DEF_NAME_WITH_PREFIX} helfen!");
+static const u8 sText_PkmnSwitchedItems[] = _("{B_ATK_NAME_WITH_PREFIX} tauscht\nItems mit anderem PKMN!");
+static const u8 sText_PkmnObtainedX[] = _("{B_ATK_NAME_WITH_PREFIX} erhält\n{B_BUFF1}.");
+static const u8 sText_PkmnObtainedX2[] = _("{B_DEF_NAME_WITH_PREFIX} erhält\n{B_BUFF2}.");
+static const u8 sText_PkmnObtainedXYObtainedZ[] = _("{B_ATK_NAME_WITH_PREFIX} erhält\n{B_BUFF1}.\p{B_DEF_NAME_WITH_PREFIX} erhält\n{B_BUFF2}.");
+static const u8 sText_PkmnCopiedFoe[] = _("{B_ATK_NAME_WITH_PREFIX}\nkopiert {B_DEF_ABILITY} von\l{B_DEF_NAME_WITH_PREFIX}!");
+static const u8 sText_PkmnMadeWish[] = _("{B_ATK_NAME_WITH_PREFIX} spricht einen\nWUNSCHTRAUM aus!");
+static const u8 sText_PkmnWishCameTrue[] = _("WUNSCHTRAUM von\n{B_BUFF1} erfüllt sich!");
+static const u8 sText_PkmnPlantedRoots[] = _("{B_ATK_NAME_WITH_PREFIX} pflanzt seine\nWurzeln!");
+static const u8 sText_PkmnAbsorbedNutrients[] = _("{B_ATK_NAME_WITH_PREFIX} nimmt über\nseine Wurzeln Nährstoffe auf!");
+static const u8 sText_PkmnAnchoredItself[] = _("{B_DEF_NAME_WITH_PREFIX}\nverankert sich mit seinen Wurzeln!");
+static const u8 sText_PkmnWasMadeDrowsy[] = _("{B_ATK_NAME_WITH_PREFIX} macht\n{B_DEF_NAME_WITH_PREFIX} schläfrig!");
+static const u8 sText_PkmnKnockedOff[] = _("{B_ATK_NAME_WITH_PREFIX}\nentreißt {B_LAST_ITEM} von\l{B_DEF_NAME_WITH_PREFIX}!");
+static const u8 sText_PkmnSwappedAbilities[] = _("{B_ATK_NAME_WITH_PREFIX} tauscht die\nFähigkeiten mit einem PKMN!");
+static const u8 sText_PkmnSealedOpponentMove[] = _("{B_ATK_NAME_WITH_PREFIX} versiegelt\ndie Attacke/n des Gegners!");
+static const u8 sText_PkmnWantsGrudge[] = _("{B_ATK_NAME_WITH_PREFIX} möchte, dass\nder Gegner ein NACHSPIEL erträgt!");
+static const u8 sText_PkmnLostPPGrudge[] = _("{B_BUFF1} von\n{B_ATK_NAME_WITH_PREFIX} hat aufgrund\lvon NACHSPIEL alle AP verloren!");
+static const u8 sText_PkmnShroudedItself[] = _("{B_ATK_NAME_WITH_PREFIX} verhüllt sich\nselbst in {B_CURRENT_MOVE}!");
+static const u8 sText_PkmnMoveBounced[] = _("{B_CURRENT_MOVE} von\n{B_ATK_NAME_WITH_PREFIX} prallte am\lMAGIEMANTEL ab!");
+static const u8 sText_PkmnWaitsForTarget[] = _("{B_ATK_NAME_WITH_PREFIX} wartet auf\neine gegnerische Attacke!");
+static const u8 sText_PkmnSnatchedMove[] = _("{B_DEF_NAME_WITH_PREFIX} ÜBERNAHM\nAttacke von {B_SCR_ACTIVE_NAME_WITH_PREFIX}!");
 static const u8 sText_ElectricityWeakened[] = _("Die Stärke der Elektrizität\nwurde geschwächt!");
 static const u8 sText_FireWeakened[] = _("Die Stärke des Feuers\nwurde geschwächt!");
-static const u8 sText_XFoundOneY[] = _("{EVIL_LEGENDARY} hat 1\n{STRING 19} gefunden!");
+static const u8 sText_XFoundOneY[] = _("{B_ATK_NAME_WITH_PREFIX} hat 1\n{B_LAST_ITEM} gefunden!");
 static const u8 sText_SoothingAroma[] = _("Ein wohltuendes Aroma\nbreitet sich aus!");
 static const u8 sText_ItemsCantBeUsedNow[] = _("Hier können Items nicht eingesetzt\nwerden.{PAUSE 64}");
-static const u8 sText_ForXCommaYZ[] = _("Für {STRING 16} war\n{STRING 19} {STRING 0}");
-static const u8 sText_PkmnUsedXToGetPumped[] = _("{STRING 16} setzt\n{STRING 19} ein, um zu drängeln!");
-static const u8 sText_PkmnLostFocus[] = _("{EVIL_LEGENDARY} hat seinen\nFokus verloren und kann\lnicht angreifen!");
-static const u8 sText_PkmnWasDraggedOut[] = _("{GOOD_LEGENDARY} wurde\nauserwählt!\p");
+static const u8 sText_ForXCommaYZ[] = _("Für {B_SCR_ACTIVE_NAME_WITH_PREFIX} war\n{B_LAST_ITEM} {B_BUFF1}");
+static const u8 sText_PkmnUsedXToGetPumped[] = _("{B_SCR_ACTIVE_NAME_WITH_PREFIX} setzt\n{B_LAST_ITEM} ein, um zu drängeln!");
+static const u8 sText_PkmnLostFocus[] = _("{B_ATK_NAME_WITH_PREFIX} hat seinen\nFokus verloren und kann\lnicht angreifen!");
+static const u8 sText_PkmnWasDraggedOut[] = _("{B_DEF_NAME_WITH_PREFIX} wurde\nauserwählt!\p");
 static const u8 sText_TheWallShattered[] = _("Die Mauer brach zusammen!");
 static const u8 sText_ButNoEffect[] = _("Es ist wirkungslos!");
-static const u8 sText_PkmnHasNoMovesLeft[] = _("{STRING 15} hat keine\nAttacken mehr übrig!\p");
-static const u8 sText_PkmnMoveIsDisabled[] = _("{STRING 17} von\n{STRING 15} ist blockiert!\p");
-static const u8 sText_PkmnCantUseMoveTorment[] = _("{STRING 15} kann\naufgrund von FOLTERKNECHT\pdie Attacke nicht 2-mal\nhintereinander einsetzen!");
-static const u8 sText_PkmnCantUseMoveTaunt[] = _("{STRING 15} kann\n{STRING 17} nach VERHÖHNER\lnicht einsetzen!\p");
-static const u8 sText_PkmnCantUseMoveSealed[] = _("{STRING 15} kann die ver-\nsiegelte Attacke {STRING 17}\lnicht einsetzen!\p");
-static const u8 sText_PkmnMadeItRain[] = _("{STRING 23} von\n{STRING 16} lässt\les regnen!");
-static const u8 sText_PkmnRaisedSpeed[] = _("{STRING 23} von\n{STRING 16} erhöht\lseine INIT.!");
-static const u8 sText_PkmnProtectedBy[] = _("{GOOD_LEGENDARY} wurde durch\n{STRING 22} geschützt!");
-static const u8 sText_PkmnPreventsUsage[] = _("{STRING 22} von\n{GOOD_LEGENDARY} hindert\p{EVIL_LEGENDARY} daran,\n{STRING 17} einzusetzen!");
-static const u8 sText_PkmnRestoredHPUsing[] = _("{GOOD_LEGENDARY} füllt KP mit\nHilfe von {STRING 22} auf!");
-static const u8 sText_PkmnsXMadeYUseless[] = _("{STRING 22} von\n{GOOD_LEGENDARY} hebt die\lWirkung von {STRING 17} auf!");
-static const u8 sText_PkmnChangedTypeWith[] = _("{STRING 22} von\n{GOOD_LEGENDARY} macht es zu\leinem {STRING 0}-Typ!");
-static const u8 sText_PkmnPreventsParalysisWith[] = _("{STRING 22} von\n{STRING 14} verhindert\leine Paralyse!");
-static const u8 sText_PkmnPreventsRomanceWith[] = _("{STRING 22} von\n{GOOD_LEGENDARY} verhindert\leine Romanze!");
-static const u8 sText_PkmnPreventsPoisoningWith[] = _("{STRING 22} von\n{STRING 14} verhindert\leine Vergiftung!");
-static const u8 sText_PkmnPreventsConfusionWith[] = _("{STRING 22} von\n{GOOD_LEGENDARY} verhindert\lVerwirrung!");
-static const u8 sText_PkmnRaisedFirePowerWith[] = _("{STRING 22} von\n{GOOD_LEGENDARY} erhöht die\lFEUER-Kraft!");
-static const u8 sText_PkmnAnchorsItselfWith[] = _("{GOOD_LEGENDARY} verankert\nsich mit Hilfe von {STRING 22}!");
-static const u8 sText_PkmnCutsAttackWith[] = _("{STRING 23} von\n{STRING 16} vermindert\lANGRIFF von {GOOD_LEGENDARY}!");
-static const u8 sText_PkmnPreventsStatLossWith[] = _("{STRING 23} von\n{STRING 16} verhindert\lStatusveränderungen!");
-static const u8 sText_PkmnHurtsWith[] = _("{STRING 22} von\n{GOOD_LEGENDARY} verletzt\l{EVIL_LEGENDARY}!");
-static const u8 sText_PkmnTraced[] = _("FÄHRTE von\n{STRING 16}\perkennt {PLAYER}\nvon {STRING 0}!");
-static const u8 sText_PkmnsXPreventsBurns[] = _("{STRING 24} von\n{STRING 14} verhindert\lVerbrennung!");
-static const u8 sText_PkmnsXBlocksY[] = _("{STRING 22} von\n{GOOD_LEGENDARY} blockiert\l{STRING 17}!");
-static const u8 sText_PkmnsXBlocksY2[] = _("{STRING 23} von\n{STRING 16} blockiert\l{STRING 17}!");
-static const u8 sText_PkmnsXRestoredHPALittle2[] = _("{STRING 21} von\n{EVIL_LEGENDARY} füllt\leinige KP auf!");
-static const u8 sText_PkmnsXWhippedUpSandstorm[] = _("{STRING 23} von\n{STRING 16} entfacht\leinen Sandsturm!");
-static const u8 sText_PkmnsXIntensifiedSun[] = _("{STRING 23} von\n{STRING 16} intensiviert\ldie Sonnenstrahlen!");
-static const u8 sText_PkmnsXPreventsYLoss[] = _("{STRING 23} von\n{STRING 16} verhindert \lden Verlust von {STRING 0}!");
-static const u8 sText_PkmnsXInfatuatedY[] = _("{EVIL_LEGENDARY} ist vernarrt\nin {STRING 22} von\l{GOOD_LEGENDARY}!");
-static const u8 sText_PkmnsXMadeYIneffective[] = _("{STRING 22} von\n{GOOD_LEGENDARY} macht\l{STRING 17} wirkungslos!");
-static const u8 sText_PkmnsXCuredYProblem[] = _("{STRING 23} von\n{STRING 16} heilte sein\lProblem mit {STRING 0}!");
+static const u8 sText_PkmnHasNoMovesLeft[] = _("{B_ACTIVE_NAME_WITH_PREFIX} hat keine\nAttacken mehr übrig!\p");
+static const u8 sText_PkmnMoveIsDisabled[] = _("{B_CURRENT_MOVE} von\n{B_ACTIVE_NAME_WITH_PREFIX} ist blockiert!\p");
+static const u8 sText_PkmnCantUseMoveTorment[] = _("{B_ACTIVE_NAME_WITH_PREFIX} kann\naufgrund von FOLTERKNECHT\pdie Attacke nicht 2-mal\nhintereinander einsetzen!");
+static const u8 sText_PkmnCantUseMoveTaunt[] = _("{B_ACTIVE_NAME_WITH_PREFIX} kann\n{B_CURRENT_MOVE} nach VERHÖHNER\lnicht einsetzen!\p");
+static const u8 sText_PkmnCantUseMoveSealed[] = _("{B_ACTIVE_NAME_WITH_PREFIX} kann die ver-\nsiegelte Attacke {B_CURRENT_MOVE}\lnicht einsetzen!\p");
+static const u8 sText_PkmnMadeItRain[] = _("{B_SCR_ACTIVE_ABILITY} von\n{B_SCR_ACTIVE_NAME_WITH_PREFIX} lässt\les regnen!");
+static const u8 sText_PkmnRaisedSpeed[] = _("{B_SCR_ACTIVE_ABILITY} von\n{B_SCR_ACTIVE_NAME_WITH_PREFIX} erhöht\lseine INIT.!");
+static const u8 sText_PkmnProtectedBy[] = _("{B_DEF_NAME_WITH_PREFIX} wurde durch\n{B_DEF_ABILITY} geschützt!");
+static const u8 sText_PkmnPreventsUsage[] = _("{B_DEF_ABILITY} von\n{B_DEF_NAME_WITH_PREFIX} hindert\p{B_ATK_NAME_WITH_PREFIX} daran,\n{B_CURRENT_MOVE} einzusetzen!");
+static const u8 sText_PkmnRestoredHPUsing[] = _("{B_DEF_NAME_WITH_PREFIX} füllt KP mit\nHilfe von {B_DEF_ABILITY} auf!");
+static const u8 sText_PkmnsXMadeYUseless[] = _("{B_DEF_ABILITY} von\n{B_DEF_NAME_WITH_PREFIX} hebt die\lWirkung von {B_CURRENT_MOVE} auf!");
+static const u8 sText_PkmnChangedTypeWith[] = _("{B_DEF_ABILITY} von\n{B_DEF_NAME_WITH_PREFIX} macht es zu\leinem {B_BUFF1}-Typ!");
+static const u8 sText_PkmnPreventsParalysisWith[] = _("{B_DEF_ABILITY} von\n{B_EFF_NAME_WITH_PREFIX} verhindert\leine Paralyse!");
+static const u8 sText_PkmnPreventsRomanceWith[] = _("{B_DEF_ABILITY} von\n{B_DEF_NAME_WITH_PREFIX} verhindert\leine Romanze!");
+static const u8 sText_PkmnPreventsPoisoningWith[] = _("{B_DEF_ABILITY} von\n{B_EFF_NAME_WITH_PREFIX} verhindert\leine Vergiftung!");
+static const u8 sText_PkmnPreventsConfusionWith[] = _("{B_DEF_ABILITY} von\n{B_DEF_NAME_WITH_PREFIX} verhindert\lVerwirrung!");
+static const u8 sText_PkmnRaisedFirePowerWith[] = _("{B_DEF_ABILITY} von\n{B_DEF_NAME_WITH_PREFIX} erhöht die\lFEUER-Kraft!");
+static const u8 sText_PkmnAnchorsItselfWith[] = _("{B_DEF_NAME_WITH_PREFIX} verankert\nsich mit Hilfe von {B_DEF_ABILITY}!");
+static const u8 sText_PkmnCutsAttackWith[] = _("{B_SCR_ACTIVE_ABILITY} von\n{B_SCR_ACTIVE_NAME_WITH_PREFIX} vermindert\lANGRIFF von {B_DEF_NAME_WITH_PREFIX}!");
+static const u8 sText_PkmnPreventsStatLossWith[] = _("{B_SCR_ACTIVE_ABILITY} von\n{B_SCR_ACTIVE_NAME_WITH_PREFIX} verhindert\lStatusveränderungen!");
+static const u8 sText_PkmnHurtsWith[] = _("{B_DEF_ABILITY} von\n{B_DEF_NAME_WITH_PREFIX} verletzt\l{B_ATK_NAME_WITH_PREFIX}!");
+static const u8 sText_PkmnTraced[] = _("FÄHRTE von\n{B_SCR_ACTIVE_NAME_WITH_PREFIX}\perkennt {B_BUFF2}\nvon {B_BUFF1}!");
+static const u8 sText_PkmnsXPreventsBurns[] = _("{B_EFF_ABILITY} von\n{B_EFF_NAME_WITH_PREFIX} verhindert\lVerbrennung!");
+static const u8 sText_PkmnsXBlocksY[] = _("{B_DEF_ABILITY} von\n{B_DEF_NAME_WITH_PREFIX} blockiert\l{B_CURRENT_MOVE}!");
+static const u8 sText_PkmnsXBlocksY2[] = _("{B_SCR_ACTIVE_ABILITY} von\n{B_SCR_ACTIVE_NAME_WITH_PREFIX} blockiert\l{B_CURRENT_MOVE}!");
+static const u8 sText_PkmnsXRestoredHPALittle2[] = _("{B_ATK_ABILITY} von\n{B_ATK_NAME_WITH_PREFIX} füllt\leinige KP auf!");
+static const u8 sText_PkmnsXWhippedUpSandstorm[] = _("{B_SCR_ACTIVE_ABILITY} von\n{B_SCR_ACTIVE_NAME_WITH_PREFIX} entfacht\leinen Sandsturm!");
+static const u8 sText_PkmnsXIntensifiedSun[] = _("{B_SCR_ACTIVE_ABILITY} von\n{B_SCR_ACTIVE_NAME_WITH_PREFIX} intensiviert\ldie Sonnenstrahlen!");
+static const u8 sText_PkmnsXPreventsYLoss[] = _("{B_SCR_ACTIVE_ABILITY} von\n{B_SCR_ACTIVE_NAME_WITH_PREFIX} verhindert \lden Verlust von {B_BUFF1}!");
+static const u8 sText_PkmnsXInfatuatedY[] = _("{B_ATK_NAME_WITH_PREFIX} ist vernarrt\nin {B_DEF_ABILITY} von\l{B_DEF_NAME_WITH_PREFIX}!");
+static const u8 sText_PkmnsXMadeYIneffective[] = _("{B_DEF_ABILITY} von\n{B_DEF_NAME_WITH_PREFIX} macht\l{B_CURRENT_MOVE} wirkungslos!");
+static const u8 sText_PkmnsXCuredYProblem[] = _("{B_SCR_ACTIVE_ABILITY} von\n{B_SCR_ACTIVE_NAME_WITH_PREFIX} heilte sein\lProblem mit {B_BUFF1}!");
 static const u8 sText_ItSuckedLiquidOoze[] = _("Es saugte\nKLOAKENSOSSE auf!");
-static const u8 sText_PkmnTransformed[] = _("{STRING 16}\nverwandelte sich!");
-static const u8 sText_PkmnsXTookAttack[] = _("{STRING 22} von\n{GOOD_LEGENDARY} übernahm\lden Angriff!");
-const u8 gText_PkmnsXPreventsSwitching[] = _("{STRING 20} von\n{STRING 0} verhindert\pWechsel!\p");
-static const u8 sText_PreventedFromWorking[] = _("{STRING 22} von\n{GOOD_LEGENDARY} macht\p{STRING 0} von\n{STRING 16} wirkungslos!");
-static const u8 sText_PkmnsXMadeItIneffective[] = _("{STRING 23} von\n{STRING 16} machte\les wirkungslos!");
-static const u8 sText_PkmnsXPreventsFlinching[] = _("{STRING 24} von\n{STRING 14} verhindert\lein Zurückschrecken!");
-static const u8 sText_PkmnsXPreventsYsZ[] = _("{STRING 21} von\n{EVIL_LEGENDARY} macht\p{STRING 22} von\n{GOOD_LEGENDARY} wirkungslos!");
-static const u8 sText_PkmnsXCuredItsYProblem[] = _("{STRING 23} von\n{STRING 16} heilte sein\lProblem mit {STRING 0}!");
-static const u8 sText_PkmnsXHadNoEffectOnY[] = _("{STRING 23} von\n{STRING 16} hat keine\lWirkung auf {STRING 14}!");
+static const u8 sText_PkmnTransformed[] = _("{B_SCR_ACTIVE_NAME_WITH_PREFIX}\nverwandelte sich!");
+static const u8 sText_PkmnsXTookAttack[] = _("{B_DEF_ABILITY} von\n{B_DEF_NAME_WITH_PREFIX} übernahm\lden Angriff!");
+const u8 gText_PkmnsXPreventsSwitching[] = _("{B_LAST_ABILITY} von\n{B_BUFF1} verhindert\pWechsel!\p");
+static const u8 sText_PreventedFromWorking[] = _("{B_DEF_ABILITY} von\n{B_DEF_NAME_WITH_PREFIX} macht\p{B_BUFF1} von\n{B_SCR_ACTIVE_NAME_WITH_PREFIX} wirkungslos!");
+static const u8 sText_PkmnsXMadeItIneffective[] = _("{B_SCR_ACTIVE_ABILITY} von\n{B_SCR_ACTIVE_NAME_WITH_PREFIX} machte\les wirkungslos!");
+static const u8 sText_PkmnsXPreventsFlinching[] = _("{B_EFF_ABILITY} von\n{B_EFF_NAME_WITH_PREFIX} verhindert\lein Zurückschrecken!");
+static const u8 sText_PkmnsXPreventsYsZ[] = _("{B_ATK_ABILITY} von\n{B_ATK_NAME_WITH_PREFIX} macht\p{B_DEF_ABILITY} von\n{B_DEF_NAME_WITH_PREFIX} wirkungslos!");
+static const u8 sText_PkmnsXCuredItsYProblem[] = _("{B_SCR_ACTIVE_ABILITY} von\n{B_SCR_ACTIVE_NAME_WITH_PREFIX} heilte sein\lProblem mit {B_BUFF1}!");
+static const u8 sText_PkmnsXHadNoEffectOnY[] = _("{B_SCR_ACTIVE_ABILITY} von\n{B_SCR_ACTIVE_NAME_WITH_PREFIX} hat keine\lWirkung auf {B_EFF_NAME_WITH_PREFIX}!");
 static const u8 sText_StatSharply[] = _("steigt stark!");
 const u8 gText_StatRose[] = _("steigt.");
 static const u8 sText_StatHarshly[] = _("sinkt stark!");
 static const u8 sText_StatFell[] = _("sinkt.");
-static const u8 sText_AttackersStatRose[] = _("{STRING 0} von\n{EVIL_LEGENDARY} {PLAYER}");
-const u8 gText_DefendersStatRose[] = _("{STRING 0} von\n{GOOD_LEGENDARY} {PLAYER}");
-static const u8 sText_UsingItemTheStatOfPkmnRose[] = _("{STRING 19}: {STRING 0} von\n{STRING 16} {PLAYER}");
-static const u8 sText_AttackersStatFell[] = _("{STRING 0} von\n{EVIL_LEGENDARY} {PLAYER}");
-static const u8 sText_DefendersStatFell[] = _("{STRING 0} von\n{GOOD_LEGENDARY} {PLAYER}");
-static const u8 sText_StatsWontIncrease2[] = _("Status von {EVIL_LEGENDARY}\nkann nicht weiter erhöht werden!");
-static const u8 sText_StatsWontDecrease2[] = _("Status von {GOOD_LEGENDARY}\nkann nicht weiter sinken!");
+static const u8 sText_AttackersStatRose[] = _("{B_BUFF1} von\n{B_ATK_NAME_WITH_PREFIX} {B_BUFF2}");
+const u8 gText_DefendersStatRose[] = _("{B_BUFF1} von\n{B_DEF_NAME_WITH_PREFIX} {B_BUFF2}");
+static const u8 sText_UsingItemTheStatOfPkmnRose[] = _("{B_LAST_ITEM}: {B_BUFF1} von\n{B_SCR_ACTIVE_NAME_WITH_PREFIX} {B_BUFF2}");
+static const u8 sText_AttackersStatFell[] = _("{B_BUFF1} von\n{B_ATK_NAME_WITH_PREFIX} {B_BUFF2}");
+static const u8 sText_DefendersStatFell[] = _("{B_BUFF1} von\n{B_DEF_NAME_WITH_PREFIX} {B_BUFF2}");
+static const u8 sText_StatsWontIncrease2[] = _("Status von {B_ATK_NAME_WITH_PREFIX}\nkann nicht weiter erhöht werden!");
+static const u8 sText_StatsWontDecrease2[] = _("Status von {B_DEF_NAME_WITH_PREFIX}\nkann nicht weiter sinken!");
 static const u8 sText_CriticalHit[] = _("Ein Volltreffer!");
 static const u8 sText_OneHitKO[] = _("Ein K.O.-Treffer!");
-static const u8 sText_123Poof[] = _("{PAUSE 32}1, {PAUSE 15}2 und...{PAUSE 15} ...{PAUSE 15} ...{PAUSE 15}\n{PAUSE 15}{PLAY_SE 0x38 0x00}Schwupp!\p");
+static const u8 sText_123Poof[] = _("{PAUSE 32}1, {PAUSE 15}2 und...{PAUSE 15} ...{PAUSE 15} ...{PAUSE 15}\n{PAUSE 15}{PLAY_SE SE_BALL_BOUNCE_1}Schwupp!\p");
 static const u8 sText_AndEllipsis[] = _("Und...\p");
 static const u8 sText_HMMovesCantBeForgotten[] = _("VM-Attacken können jetzt \nnicht vergessen werden.\p");
 static const u8 sText_NotVeryEffective[] = _("Das ist nicht sehr effektiv...");
 static const u8 sText_SuperEffective[] = _("Das ist sehr effektiv!");
-static const u8 sText_GotAwaySafely[] = _("{PLAY_SE 0x11 0x00}Du bist entkommen!\p");
-static const u8 sText_PkmnFledUsingIts[] = _("{PLAY_SE 0x11 0x00}{EVIL_LEGENDARY} floh\ndurch Einsatz von {STRING 19}!\p");
-static const u8 sText_PkmnFledUsing[] = _("{PLAY_SE 0x11 0x00}{EVIL_LEGENDARY} floh\ndurch Einsatz von {STRING 21}!\p");
-static const u8 sText_WildPkmnFled[] = _("{PLAY_SE 0x11 0x00}Wildes {STRING 0} floh!");
-static const u8 sText_PlayerDefeatedLinkTrainer[] = _("Spieler besiegte\n{STRING 29}!");
-static const u8 sText_TwoLinkTrainersDefeated[] = _("Spieler besiegte\n{STRING 30} und {STRING 29}!");
-static const u8 sText_PlayerLostAgainstLinkTrainer[] = _("Spieler verlor gegen\n{STRING 29}!");
-static const u8 sText_PlayerLostToTwo[] = _("Spieler verlor gegen\n{STRING 30} und {STRING 29}!");
-static const u8 sText_PlayerBattledToDrawLinkTrainer[] = _("Patt zwischen Spieler und\n{STRING 29}!");
-static const u8 sText_PlayerBattledToDrawVsTwo[] = _("Patt zwischen Spieler, {STRING 30}\nund {STRING 29}!");
-static const u8 sText_WildFled[] = _("{PLAY_SE 0x11 0x00}{STRING 29} floh!");
-static const u8 sText_TwoWildFled[] = _("{PLAY_SE 0x11 0x00}{STRING 29} und\n{STRING 30} flohen!");
+static const u8 sText_GotAwaySafely[] = _("{PLAY_SE SE_FLEE}Du bist entkommen!\p");
+static const u8 sText_PkmnFledUsingIts[] = _("{PLAY_SE SE_FLEE}{B_ATK_NAME_WITH_PREFIX} floh\ndurch Einsatz von {B_LAST_ITEM}!\p");
+static const u8 sText_PkmnFledUsing[] = _("{PLAY_SE SE_FLEE}{B_ATK_NAME_WITH_PREFIX} floh\ndurch Einsatz von {B_ATK_ABILITY}!\p");
+static const u8 sText_WildPkmnFled[] = _("{PLAY_SE SE_FLEE}Wildes {B_BUFF1} floh!");
+static const u8 sText_PlayerDefeatedLinkTrainer[] = _("Spieler besiegte\n{B_LINK_OPPONENT1_NAME}!");
+static const u8 sText_TwoLinkTrainersDefeated[] = _("Spieler besiegte\n{B_LINK_OPPONENT2_NAME} und {B_LINK_OPPONENT1_NAME}!");
+static const u8 sText_PlayerLostAgainstLinkTrainer[] = _("Spieler verlor gegen\n{B_LINK_OPPONENT1_NAME}!");
+static const u8 sText_PlayerLostToTwo[] = _("Spieler verlor gegen\n{B_LINK_OPPONENT2_NAME} und {B_LINK_OPPONENT1_NAME}!");
+static const u8 sText_PlayerBattledToDrawLinkTrainer[] = _("Patt zwischen Spieler und\n{B_LINK_OPPONENT1_NAME}!");
+static const u8 sText_PlayerBattledToDrawVsTwo[] = _("Patt zwischen Spieler, {B_LINK_OPPONENT2_NAME}\nund {B_LINK_OPPONENT1_NAME}!");
+static const u8 sText_WildFled[] = _("{PLAY_SE SE_FLEE}{B_LINK_OPPONENT1_NAME} floh!");
+static const u8 sText_TwoWildFled[] = _("{PLAY_SE SE_FLEE}{B_LINK_OPPONENT1_NAME} und\n{B_LINK_OPPONENT2_NAME} flohen!");
 static const u8 sText_NoRunningFromTrainers[] = _("Du kannst aus TRAINER-Kämpfen\nnicht fliehen!\p");
 static const u8 sText_CantEscape[] = _("Flucht unmöglich!\p");
 static const u8 sText_DontLeaveBirch[] = _("PROF. BIRK: Du... Du kannst mich doch\nnicht einfach im Stich lassen!\p");
@@ -307,53 +307,53 @@ static const u8 sText_BellChimed[] = _("Eine Glocke läutet!");
 static const u8 sText_FaintInThree[] = _("Alle betroffenen POKéMON werden\nin 3 Runden K.O. gehen!");
 static const u8 sText_NoPPLeft[] = _("Es sind keine AP mehr für\ndiese Attacke übrig!\p");
 static const u8 sText_ButNoPPLeft[] = _("Aber es waren keine AP mehr\nfür diese Attacke übrig!");
-static const u8 sText_PkmnIgnoresAsleep[] = _("{EVIL_LEGENDARY} ignoriert die\nBefehle. Es schläft!");
-static const u8 sText_PkmnIgnoredOrders[] = _("{EVIL_LEGENDARY} ignoriert den\nBefehl!");
-static const u8 sText_PkmnBeganToNap[] = _("{EVIL_LEGENDARY} macht\nein Nickerchen!");
-static const u8 sText_PkmnLoafing[] = _("{EVIL_LEGENDARY} faulenzt!");
-static const u8 sText_PkmnWontObey[] = _("{EVIL_LEGENDARY} ist\nungehorsam!");
-static const u8 sText_PkmnTurnedAway[] = _("{EVIL_LEGENDARY} wendet\nsich ab!");
-static const u8 sText_PkmnPretendNotNotice[] = _("{EVIL_LEGENDARY} gibt vor,\nnichts zu bemerken!");
-static const u8 sText_EnemyAboutToSwitchPkmn[] = _("Als Nächstes wird {PLAYER} von\n{STRING 25} {STRING 26} eingesetzt.\pWird {STRING 32} das\nPOKéMON wechseln?");
-static const u8 sText_PkmnLearnedMove2[] = _("{EVIL_LEGENDARY} hat\n{STRING 0} gelernt!");
-static const u8 sText_PlayerDefeatedLinkTrainerTrainer1[] = _("Spieler besiegte\n{STRING 25} {STRING 26}!\p");
-static const u8 sText_CreptCloser[] = _("{STRING 32} schleicht sich näher an\n{STR_VAR_2} heran!");
-static const u8 sText_CantGetCloser[] = _("{STRING 32} kann nicht näher herangehen!");
-static const u8 sText_PkmnWatchingCarefully[] = _("{STR_VAR_2} beobachtet\nalles aufmerksam!");
-static const u8 sText_PkmnCuriousAboutX[] = _("{STR_VAR_2} ist\nneugierig auf {STRING 0}!");
-static const u8 sText_PkmnEnthralledByX[] = _("{STR_VAR_2} ist begeistert\nvon {STRING 0}!");
-static const u8 sText_PkmnIgnoredX[] = _("{STR_VAR_2} ignoriert\n{STRING 0} völlig!");
-static const u8 sText_ThrewPokeblockAtPkmn[] = _("{STRING 32} wirft {STR_VAR_2} einen\n{POKEBLOCK} zu!");
-static const u8 sText_OutOfSafariBalls[] = _("{PLAY_SE 0x49 0x00}ANSAGE: Du hast keine\nSAFARIBÄLLE mehr! Game over!\p");
-static const u8 sText_WildPkmnAppeared[] = _("Ein wildes {STR_VAR_2} erscheint!\p");
-static const u8 sText_LegendaryPkmnAppeared[] = _("Ein wildes {STR_VAR_2} erscheint!\p");
-static const u8 sText_WildPkmnAppearedPause[] = _("Ein wildes {STR_VAR_2} erscheint!{PAUSE 127}");
-static const u8 sText_TwoWildPkmnAppeared[] = _("Ein wildes {KUN} und\nein wildes {STR_VAR_2} erscheinen!\p");
-static const u8 sText_Trainer1WantsToBattle[] = _("Eine Herausforderung von\n{STRING 25} {STRING 26}!\p");
-static const u8 sText_LinkTrainerWantsToBattle[] = _("Eine Herausforderung von\n{STRING 29}!");
-static const u8 sText_TwoLinkTrainersWantToBattle[] = _("{STRING 29} und {STRING 30}\nmöchten kämpfen!");
-static const u8 sText_Trainer1SentOutPkmn[] = _("{STR_VAR_2} wird von\n{STRING 25} {STRING 26} in den\lKampf geschickt!");
-static const u8 sText_Trainer1SentOutTwoPkmn[] = _("{STR_VAR_2} und {KUN}\nwerden von\p{STRING 25} {STRING 26}\nin den Kampf geschickt!");
-static const u8 sText_Trainer1SentOutPkmn2[] = _("{STRING 0} wird von\n{STRING 25} {STRING 26}\lin den Kampf geschickt!");
-static const u8 sText_LinkTrainerSentOutPkmn[] = _("{STRING 29} schickt\n{STR_VAR_2} in den Kampf!");
-static const u8 sText_LinkTrainerSentOutTwoPkmn[] = _("{STRING 29} schickt\n{STR_VAR_2} und {KUN}!");
-static const u8 sText_TwoLinkTrainersSentOutPkmn[] = _("{STRING 29} schickt\n{VERSION}!\p{STRING 30} schickt\n{GOOD_TEAM}!");
-static const u8 sText_LinkTrainerSentOutPkmn2[] = _("{STRING 29} schickt\n{STRING 0}!");
-static const u8 sText_LinkTrainerMultiSentOutPkmn[] = _("{STRING 31} schickt\n{STRING 0}!");
-static const u8 sText_GoPkmn[] = _("Los! {STR_VAR_1}!");
-static const u8 sText_GoTwoPkmn[] = _("Los! {STR_VAR_1} und\n{STR_VAR_3}!");
-static const u8 sText_GoPkmn2[] = _("Los! {STRING 0}!");
-static const u8 sText_DoItPkmn[] = _("Du schaffst es! {STRING 0}!");
-static const u8 sText_GoForItPkmn[] = _("Streng dich an, {STRING 0}!");
-static const u8 sText_YourFoesWeakGetEmPkmn[] = _("Mach es fertig!\nLos, {STRING 0}!");
-static const u8 sText_LinkPartnerSentOutPkmnGoPkmn[] = _("{STRING 28} schickt\n{EVIL_TEAM}!\pLos! {RIVAL}!");
-static const u8 sText_PkmnThatsEnough[] = _("{STRING 0}, genug!\nKomm zurück!");
-static const u8 sText_PkmnComeBack[] = _("{STRING 0}, komm zurück!");
-static const u8 sText_PkmnOkComeBack[] = _("{STRING 0}, O.K.!\nKomm zurück!");
-static const u8 sText_PkmnGoodComeBack[] = _("{STRING 0}, gut!\nKomm zurück!");
-static const u8 sText_Trainer1WithdrewPkmn[] = _("{STRING 0} wurde\nvon {STRING 25} {STRING 26}\lzurückgerufen!");
-static const u8 sText_LinkTrainer1WithdrewPkmn[] = _("{STRING 29} ruft\n{STRING 0} zurück!");
-static const u8 sText_LinkTrainer2WithdrewPkmn[] = _("{STRING 31} ruft\n{STRING 0} zurück!");
+static const u8 sText_PkmnIgnoresAsleep[] = _("{B_ATK_NAME_WITH_PREFIX} ignoriert die\nBefehle. Es schläft!");
+static const u8 sText_PkmnIgnoredOrders[] = _("{B_ATK_NAME_WITH_PREFIX} ignoriert den\nBefehl!");
+static const u8 sText_PkmnBeganToNap[] = _("{B_ATK_NAME_WITH_PREFIX} macht\nein Nickerchen!");
+static const u8 sText_PkmnLoafing[] = _("{B_ATK_NAME_WITH_PREFIX} faulenzt!");
+static const u8 sText_PkmnWontObey[] = _("{B_ATK_NAME_WITH_PREFIX} ist\nungehorsam!");
+static const u8 sText_PkmnTurnedAway[] = _("{B_ATK_NAME_WITH_PREFIX} wendet\nsich ab!");
+static const u8 sText_PkmnPretendNotNotice[] = _("{B_ATK_NAME_WITH_PREFIX} gibt vor,\nnichts zu bemerken!");
+static const u8 sText_EnemyAboutToSwitchPkmn[] = _("Als Nächstes wird {B_BUFF2} von\n{B_TRAINER1_CLASS} {B_TRAINER1_NAME} eingesetzt.\pWird {B_PLAYER_NAME} das\nPOKéMON wechseln?");
+static const u8 sText_PkmnLearnedMove2[] = _("{B_ATK_NAME_WITH_PREFIX} hat\n{B_BUFF1} gelernt!");
+static const u8 sText_PlayerDefeatedLinkTrainerTrainer1[] = _("Spieler besiegte\n{B_TRAINER1_CLASS} {B_TRAINER1_NAME}!\p");
+static const u8 sText_CreptCloser[] = _("{B_PLAYER_NAME} schleicht sich näher an\n{B_OPPONENT_MON1_NAME} heran!");
+static const u8 sText_CantGetCloser[] = _("{B_PLAYER_NAME} kann nicht näher herangehen!");
+static const u8 sText_PkmnWatchingCarefully[] = _("{B_OPPONENT_MON1_NAME} beobachtet\nalles aufmerksam!");
+static const u8 sText_PkmnCuriousAboutX[] = _("{B_OPPONENT_MON1_NAME} ist\nneugierig auf {B_BUFF1}!");
+static const u8 sText_PkmnEnthralledByX[] = _("{B_OPPONENT_MON1_NAME} ist begeistert\nvon {B_BUFF1}!");
+static const u8 sText_PkmnIgnoredX[] = _("{B_OPPONENT_MON1_NAME} ignoriert\n{B_BUFF1} völlig!");
+static const u8 sText_ThrewPokeblockAtPkmn[] = _("{B_PLAYER_NAME} wirft {B_OPPONENT_MON1_NAME} einen\n{POKEBLOCK} zu!");
+static const u8 sText_OutOfSafariBalls[] = _("{PLAY_SE SE_DING_DONG}ANSAGE: Du hast keine\nSAFARIBÄLLE mehr! Game over!\p");
+static const u8 sText_WildPkmnAppeared[] = _("Ein wildes {B_OPPONENT_MON1_NAME} erscheint!\p");
+static const u8 sText_LegendaryPkmnAppeared[] = _("Ein wildes {B_OPPONENT_MON1_NAME} erscheint!\p");
+static const u8 sText_WildPkmnAppearedPause[] = _("Ein wildes {B_OPPONENT_MON1_NAME} erscheint!{PAUSE 127}");
+static const u8 sText_TwoWildPkmnAppeared[] = _("Ein wildes {B_OPPONENT_MON2_NAME} und\nein wildes {B_OPPONENT_MON1_NAME} erscheinen!\p");
+static const u8 sText_Trainer1WantsToBattle[] = _("Eine Herausforderung von\n{B_TRAINER1_CLASS} {B_TRAINER1_NAME}!\p");
+static const u8 sText_LinkTrainerWantsToBattle[] = _("Eine Herausforderung von\n{B_LINK_OPPONENT1_NAME}!");
+static const u8 sText_TwoLinkTrainersWantToBattle[] = _("{B_LINK_OPPONENT1_NAME} und {B_LINK_OPPONENT2_NAME}\nmöchten kämpfen!");
+static const u8 sText_Trainer1SentOutPkmn[] = _("{B_OPPONENT_MON1_NAME} wird von\n{B_TRAINER1_CLASS} {B_TRAINER1_NAME} in den\lKampf geschickt!");
+static const u8 sText_Trainer1SentOutTwoPkmn[] = _("{B_OPPONENT_MON1_NAME} und {B_OPPONENT_MON2_NAME}\nwerden von\p{B_TRAINER1_CLASS} {B_TRAINER1_NAME}\nin den Kampf geschickt!");
+static const u8 sText_Trainer1SentOutPkmn2[] = _("{B_BUFF1} wird von\n{B_TRAINER1_CLASS} {B_TRAINER1_NAME}\lin den Kampf geschickt!");
+static const u8 sText_LinkTrainerSentOutPkmn[] = _("{B_LINK_OPPONENT1_NAME} schickt\n{B_OPPONENT_MON1_NAME} in den Kampf!");
+static const u8 sText_LinkTrainerSentOutTwoPkmn[] = _("{B_LINK_OPPONENT1_NAME} schickt\n{B_OPPONENT_MON1_NAME} und {B_OPPONENT_MON2_NAME}!");
+static const u8 sText_TwoLinkTrainersSentOutPkmn[] = _("{B_LINK_OPPONENT1_NAME} schickt\n{B_LINK_OPPONENT_MON1_NAME}!\p{B_LINK_OPPONENT2_NAME} schickt\n{B_LINK_OPPONENT_MON2_NAME}!");
+static const u8 sText_LinkTrainerSentOutPkmn2[] = _("{B_LINK_OPPONENT1_NAME} schickt\n{B_BUFF1}!");
+static const u8 sText_LinkTrainerMultiSentOutPkmn[] = _("{B_LINK_SCR_TRAINER_NAME} schickt\n{B_BUFF1}!");
+static const u8 sText_GoPkmn[] = _("Los! {B_PLAYER_MON1_NAME}!");
+static const u8 sText_GoTwoPkmn[] = _("Los! {B_PLAYER_MON1_NAME} und\n{B_PLAYER_MON2_NAME}!");
+static const u8 sText_GoPkmn2[] = _("Los! {B_BUFF1}!");
+static const u8 sText_DoItPkmn[] = _("Du schaffst es! {B_BUFF1}!");
+static const u8 sText_GoForItPkmn[] = _("Streng dich an, {B_BUFF1}!");
+static const u8 sText_YourFoesWeakGetEmPkmn[] = _("Mach es fertig!\nLos, {B_BUFF1}!");
+static const u8 sText_LinkPartnerSentOutPkmnGoPkmn[] = _("{B_LINK_PARTNER_NAME} schickt\n{B_LINK_PLAYER_MON2_NAME}!\pLos! {B_LINK_PLAYER_MON1_NAME}!");
+static const u8 sText_PkmnThatsEnough[] = _("{B_BUFF1}, genug!\nKomm zurück!");
+static const u8 sText_PkmnComeBack[] = _("{B_BUFF1}, komm zurück!");
+static const u8 sText_PkmnOkComeBack[] = _("{B_BUFF1}, O.K.!\nKomm zurück!");
+static const u8 sText_PkmnGoodComeBack[] = _("{B_BUFF1}, gut!\nKomm zurück!");
+static const u8 sText_Trainer1WithdrewPkmn[] = _("{B_BUFF1} wurde\nvon {B_TRAINER1_CLASS} {B_TRAINER1_NAME}\lzurückgerufen!");
+static const u8 sText_LinkTrainer1WithdrewPkmn[] = _("{B_LINK_OPPONENT1_NAME} ruft\n{B_BUFF1} zurück!");
+static const u8 sText_LinkTrainer2WithdrewPkmn[] = _("{B_LINK_SCR_TRAINER_NAME} ruft\n{B_BUFF1} zurück!");
 static const u8 sText_WildPkmnPrefix[] = _(" (Wild)");
 static const u8 sText_FoePkmnPrefix[] = _(" (Gegner)");
 static const u8 sText_FoePkmnPrefix2[] = _("Gegner");
@@ -362,7 +362,7 @@ static const u8 sText_FoePkmnPrefix3[] = _("Gegner");
 static const u8 sText_AllyPkmnPrefix2[] = _("Anwender");
 static const u8 sText_FoePkmnPrefix4[] = _("Gegner");
 static const u8 sText_AllyPkmnPrefix3[] = _("Anwender");
-static const u8 sText_AttackerUsedX[] = _("{EVIL_LEGENDARY} setzt\n{PLAYER} ein!");
+static const u8 sText_AttackerUsedX[] = _("{B_ATK_NAME_WITH_PREFIX} setzt\n{B_BUFF2} ein!");
 static const u8 sText_ExclamationMark[] = _("");
 static const u8 sText_ExclamationMark2[] = _("");
 static const u8 sText_ExclamationMark3[] = _("");
@@ -381,9 +381,9 @@ static const u8 sText_PokeblockWasTooDry[] = _("zu trocken!");
 static const u8 sText_PokeblockWasTooSweet[] = _("zu süß!");
 static const u8 sText_PokeblockWasTooBitter[] = _("zu bitter!");
 static const u8 sText_PokeblockWasTooSour[] = _("zu sauer!");
-static const u8 sText_PlayerUsedItem[] = _("{STRING 32} setzt\n{STRING 19} ein!");
-static const u8 sText_WallyUsedItem[] = _("HEIKO setzt\n{STRING 19} ein!");
-static const u8 sText_Trainer1UsedItem[] = _("{STRING 19} wird von\n{STRING 25} {STRING 26} eingesetzt!");
+static const u8 sText_PlayerUsedItem[] = _("{B_PLAYER_NAME} setzt\n{B_LAST_ITEM} ein!");
+static const u8 sText_WallyUsedItem[] = _("HEIKO setzt\n{B_LAST_ITEM} ein!");
+static const u8 sText_Trainer1UsedItem[] = _("{B_LAST_ITEM} wird von\n{B_TRAINER1_CLASS} {B_TRAINER1_NAME} eingesetzt!");
 static const u8 sText_TrainerBlockedBall[] = _("Der TRAINER hat den BALL abgeblockt!");
 static const u8 sText_DontBeAThief[] = _("Sei kein Dieb!");
 static const u8 sText_ItDodgedBall[] = _("Es ist dem BALL ausgewichen! Dieses\nPOKéMON kann nicht gefangen werden!");
@@ -392,49 +392,49 @@ static const u8 sText_PkmnBrokeFree[] = _("Mist!\nDas POKéMON hat sich befreit!
 static const u8 sText_ItAppearedCaught[] = _("Oh!\nFast hätte es geklappt!");
 static const u8 sText_AarghAlmostHadIt[] = _("Mist!\nDas war knapp!");
 static const u8 sText_ShootSoClose[] = _("Verflixt!\nEs hätte beinahe geklappt!");
-static const u8 sText_GotchaPkmnCaughtPlayer[] = _("Toll!\n{STR_VAR_2} wurde gefangen!{UNKNOWN_A}{PLAY_BGM 0x60 0x01}\p");
-static const u8 sText_GotchaPkmnCaughtWally[] = _("Toll!\n{STR_VAR_2} wurde gefangen!{UNKNOWN_A}{PLAY_BGM 0x60 0x01}{PAUSE 127}");
-static const u8 sText_GiveNicknameCaptured[] = _("Möchtest du dem {STR_VAR_2}\neinen Spitznamen geben?");
-static const u8 sText_PkmnSentToPC[] = _("{STR_VAR_2} wurde auf\n{STRING 35} PC übertragen.");
+static const u8 sText_GotchaPkmnCaughtPlayer[] = _("Toll!\n{B_OPPONENT_MON1_NAME} wurde gefangen!{WAIT_SE}{PLAY_BGM MUS_CAUGHT}\p");
+static const u8 sText_GotchaPkmnCaughtWally[] = _("Toll!\n{B_OPPONENT_MON1_NAME} wurde gefangen!{WAIT_SE}{PLAY_BGM MUS_CAUGHT}{PAUSE 127}");
+static const u8 sText_GiveNicknameCaptured[] = _("Möchtest du dem {B_OPPONENT_MON1_NAME}\neinen Spitznamen geben?");
+static const u8 sText_PkmnSentToPC[] = _("{B_OPPONENT_MON1_NAME} wurde auf\n{B_PC_CREATOR_NAME} PC übertragen.");
 static const u8 sText_Someones[] = _("einen");
 static const u8 sText_Lanettes[] = _("LANETTES");
-static const u8 sText_PkmnDataAddedToDex[] = _("Für {STR_VAR_2} wurde ein Eintrag\nim POKéDEX angelegt.\p");
+static const u8 sText_PkmnDataAddedToDex[] = _("Für {B_OPPONENT_MON1_NAME} wurde ein Eintrag\nim POKéDEX angelegt.\p");
 static const u8 sText_ItIsRaining[] = _("Es regnet.");
 static const u8 sText_SandstormIsRaging[] = _("Ein Sandsturm tobt.");
 static const u8 sText_BoxIsFull[] = _("Die BOXEN sind voll!\nDu kannst keines mehr fangen!\p");
 static const u8 sText_EnigmaBerry[] = _("ENIGMABEERE");
 static const u8 sText_BerrySuffix[] = _("{STR_VAR_1}BEERE");
-static const u8 sText_PkmnsItemCuredParalysis[] = _("{STRING 19} von\n{STRING 16}\lheilte die Paralyse!");
-static const u8 sText_PkmnsItemCuredPoison[] = _("{STRING 19} von\n{STRING 16}\lheilte die Vergiftung!");
-static const u8 sText_PkmnsItemHealedBurn[] = _("{STRING 19} von\n{STRING 16}\lheilte die Verbrennung!");
-static const u8 sText_PkmnsItemDefrostedIt[] = _("{STRING 19} von\n{STRING 16} taute es auf!");
-static const u8 sText_PkmnsItemWokeIt[] = _("{STRING 19} von\n{STRING 16} \lweckte es auf!");
-static const u8 sText_PkmnsItemSnappedOut[] = _("{STRING 19} von\n{STRING 16}\lhebt die Verwirrung auf!");
-static const u8 sText_PkmnsItemCuredProblem[] = _("{STRING 19} von\n{STRING 16} \lheilte sein {STRING 0}-Problem!");
-static const u8 sText_PkmnsItemNormalizedStatus[] = _("{STRING 19} von\n{STRING 16} normalisierte\lseine Statuswerte!");
-static const u8 sText_PkmnsItemRestoredHealth[] = _("{STRING 19} füllte\nKP von {STRING 16} auf!");
-static const u8 sText_PkmnsItemRestoredPP[] = _("{STRING 19} von\n{STRING 16} füllte AP von\l{STRING 0} auf!");
-static const u8 sText_PkmnsItemRestoredStatus[] = _("{STRING 19} von\n{STRING 16}\pstellte seine\nStatuswerte wieder her!");
-static const u8 sText_PkmnsItemRestoredHPALittle[] = _("{STRING 19} von\n{STRING 16}\lfüllte einige KP auf!");
-static const u8 sText_ItemAllowsOnlyYMove[] = _("{STRING 19} erlaubt\nnur den Einsatz von {STRING 17}!\p");
-static const u8 sText_PkmnHungOnWithX[] = _("{GOOD_LEGENDARY} hält\nmit Hilfe von\l{STRING 19} durch!");
+static const u8 sText_PkmnsItemCuredParalysis[] = _("{B_LAST_ITEM} von\n{B_SCR_ACTIVE_NAME_WITH_PREFIX}\lheilte die Paralyse!");
+static const u8 sText_PkmnsItemCuredPoison[] = _("{B_LAST_ITEM} von\n{B_SCR_ACTIVE_NAME_WITH_PREFIX}\lheilte die Vergiftung!");
+static const u8 sText_PkmnsItemHealedBurn[] = _("{B_LAST_ITEM} von\n{B_SCR_ACTIVE_NAME_WITH_PREFIX}\lheilte die Verbrennung!");
+static const u8 sText_PkmnsItemDefrostedIt[] = _("{B_LAST_ITEM} von\n{B_SCR_ACTIVE_NAME_WITH_PREFIX} taute es auf!");
+static const u8 sText_PkmnsItemWokeIt[] = _("{B_LAST_ITEM} von\n{B_SCR_ACTIVE_NAME_WITH_PREFIX} \lweckte es auf!");
+static const u8 sText_PkmnsItemSnappedOut[] = _("{B_LAST_ITEM} von\n{B_SCR_ACTIVE_NAME_WITH_PREFIX}\lhebt die Verwirrung auf!");
+static const u8 sText_PkmnsItemCuredProblem[] = _("{B_LAST_ITEM} von\n{B_SCR_ACTIVE_NAME_WITH_PREFIX} \lheilte sein {B_BUFF1}-Problem!");
+static const u8 sText_PkmnsItemNormalizedStatus[] = _("{B_LAST_ITEM} von\n{B_SCR_ACTIVE_NAME_WITH_PREFIX} normalisierte\lseine Statuswerte!");
+static const u8 sText_PkmnsItemRestoredHealth[] = _("{B_LAST_ITEM} füllte\nKP von {B_SCR_ACTIVE_NAME_WITH_PREFIX} auf!");
+static const u8 sText_PkmnsItemRestoredPP[] = _("{B_LAST_ITEM} von\n{B_SCR_ACTIVE_NAME_WITH_PREFIX} füllte AP von\l{B_BUFF1} auf!");
+static const u8 sText_PkmnsItemRestoredStatus[] = _("{B_LAST_ITEM} von\n{B_SCR_ACTIVE_NAME_WITH_PREFIX}\pstellte seine\nStatuswerte wieder her!");
+static const u8 sText_PkmnsItemRestoredHPALittle[] = _("{B_LAST_ITEM} von\n{B_SCR_ACTIVE_NAME_WITH_PREFIX}\lfüllte einige KP auf!");
+static const u8 sText_ItemAllowsOnlyYMove[] = _("{B_LAST_ITEM} erlaubt\nnur den Einsatz von {B_CURRENT_MOVE}!\p");
+static const u8 sText_PkmnHungOnWithX[] = _("{B_DEF_NAME_WITH_PREFIX} hält\nmit Hilfe von\l{B_LAST_ITEM} durch!");
 const u8 gText_EmptyString3[] = _("");
 static const u8 sText_YouThrowABallNowRight[] = _("Nun muss man einen BALL werfen, oder?\nIch... Ich werde mein Bestes geben!");
 const u8 gText_PkmnIsEvolving[] = _("Hey?\n{STR_VAR_1} entwickelt sich!");
-const u8 gText_CongratsPkmnEvolved[] = _("Glückwunsch! Dein {STR_VAR_1}\nwurde zu {STR_VAR_2}!{UNKNOWN_A}\p");
+const u8 gText_CongratsPkmnEvolved[] = _("Glückwunsch! Dein {STR_VAR_1}\nwurde zu {STR_VAR_2}!{WAIT_SE}\p");
 const u8 gText_PkmnStoppedEvolving[] = _("Hm? Die Entwicklung\nwurde abgebrochen!\p");
-const u8 gText_WhatWillPkmnDo[] = _("Was soll\n{STRING 15} tun?");
-const u8 gText_WhatWillPkmnDo2[] = _("Was wird {STRING 32}\ntun?");
+const u8 gText_WhatWillPkmnDo[] = _("Was soll\n{B_ACTIVE_NAME_WITH_PREFIX} tun?");
+const u8 gText_WhatWillPkmnDo2[] = _("Was wird {B_PLAYER_NAME}\ntun?");
 const u8 gText_WhatWillWallyDo[] = _("Was wird\nHEIKO tun?");
 const u8 gText_LinkStandby[] = _("{PAUSE 16}Verbindung...");
-const u8 gText_BattleMenu[] = _("{PALETTE 5}{COLOR_HIGHLIGHT_SHADOW SKY_BLUE LIGHT_BLUE WHITE2}KAMPF{CLEAR_TO 46}BEUTEL\nPOKéMON{CLEAR_TO 46}FLUCHT");
-const u8 gText_SafariZoneMenu[] = _("{PALETTE 5}{COLOR_HIGHLIGHT_SHADOW SKY_BLUE LIGHT_BLUE WHITE2}BALL{CLEAR_TO 46}{POKEBLOCK}\nNÄHER{CLEAR_TO 46}FLUCHT");
-const u8 gText_MoveInterfacePPType[] = _("{PALETTE 5}{COLOR_HIGHLIGHT_SHADOW SKY_BLUE LIGHT_BLUE WHITE2}AP\nTYP/");
-const u8 gText_MoveInterfaceDynamicColors[] = _("{PALETTE 5}{COLOR_HIGHLIGHT_SHADOW SKY_BLUE LIGHT_BLUE WHITE2}");
-const u8 gText_WhichMoveToForget4[] = _("{COLOR_HIGHLIGHT_SHADOW SKY_BLUE LIGHT_BLUE WHITE2}{PALETTE 5}Welche Attacke soll vergessen werden?");
-const u8 gText_BattleYesNoChoice[] = _("{PALETTE 5}{COLOR_HIGHLIGHT_SHADOW SKY_BLUE LIGHT_BLUE WHITE2}Ja\nNein");
-const u8 gText_BattleSwitchWhich[] = _("{PALETTE 5}{COLOR_HIGHLIGHT_SHADOW SKY_BLUE LIGHT_BLUE WHITE2}\nWohin?");
-const u8 gText_BattleSwitchWhich2[] = _("{PALETTE 5}{COLOR_HIGHLIGHT_SHADOW SKY_BLUE LIGHT_BLUE WHITE2}");
+const u8 gText_BattleMenu[] = _("{PALETTE 5}{COLOR_HIGHLIGHT_SHADOW DYNAMIC_COLOR4 DYNAMIC_COLOR5 DYNAMIC_COLOR6}KAMPF{CLEAR_TO 46}BEUTEL\nPOKéMON{CLEAR_TO 46}FLUCHT");
+const u8 gText_SafariZoneMenu[] = _("{PALETTE 5}{COLOR_HIGHLIGHT_SHADOW DYNAMIC_COLOR4 DYNAMIC_COLOR5 DYNAMIC_COLOR6}BALL{CLEAR_TO 46}{POKEBLOCK}\nNÄHER{CLEAR_TO 46}FLUCHT");
+const u8 gText_MoveInterfacePPType[] = _("{PALETTE 5}{COLOR_HIGHLIGHT_SHADOW DYNAMIC_COLOR4 DYNAMIC_COLOR5 DYNAMIC_COLOR6}AP\nTYP/");
+const u8 gText_MoveInterfaceDynamicColors[] = _("{PALETTE 5}{COLOR_HIGHLIGHT_SHADOW DYNAMIC_COLOR4 DYNAMIC_COLOR5 DYNAMIC_COLOR6}");
+const u8 gText_WhichMoveToForget4[] = _("{COLOR_HIGHLIGHT_SHADOW DYNAMIC_COLOR4 DYNAMIC_COLOR5 DYNAMIC_COLOR6}{PALETTE 5}Welche Attacke soll vergessen werden?");
+const u8 gText_BattleYesNoChoice[] = _("{PALETTE 5}{COLOR_HIGHLIGHT_SHADOW DYNAMIC_COLOR4 DYNAMIC_COLOR5 DYNAMIC_COLOR6}Ja\nNein");
+const u8 gText_BattleSwitchWhich[] = _("{PALETTE 5}{COLOR_HIGHLIGHT_SHADOW DYNAMIC_COLOR4 DYNAMIC_COLOR5 DYNAMIC_COLOR6}\nWohin?");
+const u8 gText_BattleSwitchWhich2[] = _("{PALETTE 5}{COLOR_HIGHLIGHT_SHADOW DYNAMIC_COLOR4 DYNAMIC_COLOR5 DYNAMIC_COLOR6}");
 const u8 gText_RightArrow[] = _("{RIGHT_ARROW}");
 const u8 gText_Plus[] = _("+");
 const u8 gText_Dash[] = _("-");
@@ -486,530 +486,530 @@ const u8 BattleText_Ice[] = _("eine EIS-Att.");
 const u8 BattleText_Dragon[] = _("eine DRACHEN-Att.");
 const u8 BattleText_Dark[] = _("eine UNLICHT-Att.");
 
-const u8 *const gStatNamesTable[] =
+const u8 *const gStatNamesTable[NUM_BATTLE_STATS] =
 {
-    sText_HP2,
-    sText_Attack2,
-    sText_Defense2,
-    sText_Speed,
-    sText_SpAtk2,
-    sText_SpDef2,
-    sText_Accuracy,
-    sText_Evasiveness,
+    [STAT_HP]      = sText_HP2,
+    [STAT_ATK]     = sText_Attack2,
+    [STAT_DEF]     = sText_Defense2,
+    [STAT_SPEED]   = sText_Speed,
+    [STAT_SPATK]   = sText_SpAtk2,
+    [STAT_SPDEF]   = sText_SpDef2,
+    [STAT_ACC]     = sText_Accuracy,
+    [STAT_EVASION] = sText_Evasiveness,
 };
 
-const u8 *const gPokeblockWasTooXStringTable[] =
+const u8 *const gPokeblockWasTooXStringTable[FLAVOR_COUNT] =
 {
-    sText_PokeblockWasTooSpicy,
-    sText_PokeblockWasTooDry,
-    sText_PokeblockWasTooSweet,
-    sText_PokeblockWasTooBitter,
-    sText_PokeblockWasTooSour,
+    [FLAVOR_SPICY]  = sText_PokeblockWasTooSpicy,
+    [FLAVOR_DRY]    = sText_PokeblockWasTooDry,
+    [FLAVOR_SWEET]  = sText_PokeblockWasTooSweet,
+    [FLAVOR_BITTER] = sText_PokeblockWasTooBitter,
+    [FLAVOR_SOUR]   = sText_PokeblockWasTooSour,
 };
 
-const u8 *const gBattleStringsTable[] =
+const u8 *const gBattleStringsTable[BATTLESTRINGS_NO] =
 {
-    sText_Trainer1LoseText,
-    sText_PkmnGainedEXP,
-    sText_PkmnGrewToLv,
-    sText_PkmnLearnedMove,
-    sText_TryToLearnMove1,
-    sText_TryToLearnMove2,
-    sText_TryToLearnMove3,
-    sText_PkmnForgotMove,
-    sText_StopLearningMove,
-    sText_DidNotLearnMove,
-    sText_PkmnLearnedMove2,
-    sText_AttackMissed,
-    sText_PkmnProtectedItself,
-    sText_StatsWontIncrease2,
-    sText_AvoidedDamage,
-    sText_ItDoesntAffect,
-    sText_AttackerFainted,
-    sText_TargetFainted,
-    sText_PlayerGotMoney,
-    sText_PlayerWhiteout,
-    sText_PlayerWhiteout2,
-    sText_PreventsEscape,
-    sText_HitXTimes,
-    sText_PkmnFellAsleep,
-    sText_PkmnMadeSleep,
-    sText_PkmnAlreadyAsleep,
-    sText_PkmnAlreadyAsleep2,
-    sText_PkmnWasntAffected,
-    sText_PkmnWasPoisoned,
-    sText_PkmnPoisonedBy,
-    sText_PkmnHurtByPoison,
-    sText_PkmnAlreadyPoisoned,
-    sText_PkmnBadlyPoisoned,
-    sText_PkmnEnergyDrained,
-    sText_PkmnWasBurned,
-    sText_PkmnBurnedBy,
-    sText_PkmnHurtByBurn,
-    sText_PkmnWasFrozen,
-    sText_PkmnFrozenBy,
-    sText_PkmnIsFrozen,
-    sText_PkmnWasDefrosted,
-    sText_PkmnWasDefrosted2,
-    sText_PkmnWasDefrostedBy,
-    sText_PkmnWasParalyzed,
-    sText_PkmnWasParalyzedBy,
-    sText_PkmnIsParalyzed,
-    sText_PkmnIsAlreadyParalyzed,
-    sText_PkmnHealedParalysis,
-    sText_PkmnDreamEaten,
-    sText_StatsWontIncrease,
-    sText_StatsWontDecrease,
-    sText_TeamStoppedWorking,
-    sText_FoeStoppedWorking,
-    sText_PkmnIsConfused,
-    sText_PkmnHealedConfusion,
-    sText_PkmnWasConfused,
-    sText_PkmnAlreadyConfused,
-    sText_PkmnFellInLove,
-    sText_PkmnInLove,
-    sText_PkmnImmobilizedByLove,
-    sText_PkmnBlownAway,
-    sText_PkmnChangedType,
-    sText_PkmnFlinched,
-    sText_PkmnRegainedHealth,
-    sText_PkmnHPFull,
-    sText_PkmnRaisedSpDef,
-    sText_PkmnRaisedDef,
-    sText_PkmnCoveredByVeil,
-    sText_PkmnUsedSafeguard,
-    sText_PkmnSafeguardExpired,
-    sText_PkmnWentToSleep,
-    sText_PkmnSleptHealthy,
-    sText_PkmnWhippedWhirlwind,
-    sText_PkmnTookSunlight,
-    sText_PkmnLoweredHead,
-    sText_PkmnIsGlowing,
-    sText_PkmnFlewHigh,
-    sText_PkmnDugHole,
-    sText_PkmnSqueezedByBind,
-    sText_PkmnTrappedInVortex,
-    sText_PkmnWrappedBy,
-    sText_PkmnClamped,
-    sText_PkmnHurtBy,
-    sText_PkmnFreedFrom,
-    sText_PkmnCrashed,
-    gText_PkmnShroudedInMist,
-    sText_PkmnProtectedByMist,
-    gText_PkmnGettingPumped,
-    sText_PkmnHitWithRecoil,
-    sText_PkmnProtectedItself2,
-    sText_PkmnBuffetedBySandstorm,
-    sText_PkmnPeltedByHail,
-    sText_PkmnSeeded,
-    sText_PkmnEvadedAttack,
-    sText_PkmnSappedByLeechSeed,
-    sText_PkmnFastAsleep,
-    sText_PkmnWokeUp,
-    sText_PkmnUproarKeptAwake,
-    sText_PkmnWokeUpInUproar,
-    sText_PkmnCausedUproar,
-    sText_PkmnMakingUproar,
-    sText_PkmnCalmedDown,
-    sText_PkmnCantSleepInUproar,
-    sText_PkmnStockpiled,
-    sText_PkmnCantStockpile,
-    sText_PkmnCantSleepInUproar2,
-    sText_UproarKeptPkmnAwake,
-    sText_PkmnStayedAwakeUsing,
-    sText_PkmnStoringEnergy,
-    sText_PkmnUnleashedEnergy,
-    sText_PkmnFatigueConfusion,
-    sText_PlayerPickedUpMoney,
-    sText_PkmnUnaffected,
-    sText_PkmnTransformedInto,
-    sText_PkmnMadeSubstitute,
-    sText_PkmnHasSubstitute,
-    sText_SubstituteDamaged,
-    sText_PkmnSubstituteFaded,
-    sText_PkmnMustRecharge,
-    sText_PkmnRageBuilding,
-    sText_PkmnMoveWasDisabled,
-    sText_PkmnMoveIsDisabled,
-    sText_PkmnMoveDisabledNoMore,
-    sText_PkmnGotEncore,
-    sText_PkmnEncoreEnded,
-    sText_PkmnTookAim,
-    sText_PkmnSketchedMove,
-    sText_PkmnTryingToTakeFoe,
-    sText_PkmnTookFoe,
-    sText_PkmnReducedPP,
-    sText_PkmnStoleItem,
-    sText_TargetCantEscapeNow,
-    sText_PkmnFellIntoNightmare,
-    sText_PkmnLockedInNightmare,
-    sText_PkmnLaidCurse,
-    sText_PkmnAfflictedByCurse,
-    sText_SpikesScattered,
-    sText_PkmnHurtBySpikes,
-    sText_PkmnIdentified,
-    sText_PkmnPerishCountFell,
-    sText_PkmnBracedItself,
-    sText_PkmnEnduredHit,
-    sText_MagnitudeStrength,
-    sText_PkmnCutHPMaxedAttack,
-    sText_PkmnCopiedStatChanges,
-    sText_PkmnGotFree,
-    sText_PkmnShedLeechSeed,
-    sText_PkmnBlewAwaySpikes,
-    sText_PkmnFledFromBattle,
-    sText_PkmnForesawAttack,
-    sText_PkmnTookAttack,
-    sText_PkmnAttack,
-    sText_PkmnCenterAttention,
-    sText_PkmnChargingPower,
-    sText_NaturePowerTurnedInto,
-    sText_PkmnStatusNormal,
-    sText_PkmnHasNoMovesLeft,
-    sText_PkmnSubjectedToTorment,
-    sText_PkmnCantUseMoveTorment,
-    sText_PkmnTighteningFocus,
-    sText_PkmnFellForTaunt,
-    sText_PkmnCantUseMoveTaunt,
-    sText_PkmnReadyToHelp,
-    sText_PkmnSwitchedItems,
-    sText_PkmnCopiedFoe,
-    sText_PkmnMadeWish,
-    sText_PkmnWishCameTrue,
-    sText_PkmnPlantedRoots,
-    sText_PkmnAbsorbedNutrients,
-    sText_PkmnAnchoredItself,
-    sText_PkmnWasMadeDrowsy,
-    sText_PkmnKnockedOff,
-    sText_PkmnSwappedAbilities,
-    sText_PkmnSealedOpponentMove,
-    sText_PkmnCantUseMoveSealed,
-    sText_PkmnWantsGrudge,
-    sText_PkmnLostPPGrudge,
-    sText_PkmnShroudedItself,
-    sText_PkmnMoveBounced,
-    sText_PkmnWaitsForTarget,
-    sText_PkmnSnatchedMove,
-    sText_PkmnMadeItRain,
-    sText_PkmnRaisedSpeed,
-    sText_PkmnProtectedBy,
-    sText_PkmnPreventsUsage,
-    sText_PkmnRestoredHPUsing,
-    sText_PkmnChangedTypeWith,
-    sText_PkmnPreventsParalysisWith,
-    sText_PkmnPreventsRomanceWith,
-    sText_PkmnPreventsPoisoningWith,
-    sText_PkmnPreventsConfusionWith,
-    sText_PkmnRaisedFirePowerWith,
-    sText_PkmnAnchorsItselfWith,
-    sText_PkmnCutsAttackWith,
-    sText_PkmnPreventsStatLossWith,
-    sText_PkmnHurtsWith,
-    sText_PkmnTraced,
-    sText_StatSharply,
-    gText_StatRose,
-    sText_StatHarshly,
-    sText_StatFell,
-    sText_AttackersStatRose,
-    gText_DefendersStatRose,
-    sText_AttackersStatFell,
-    sText_DefendersStatFell,
-    sText_CriticalHit,
-    sText_OneHitKO,
-    sText_123Poof,
-    sText_AndEllipsis,
-    sText_NotVeryEffective,
-    sText_SuperEffective,
-    sText_GotAwaySafely,
-    sText_WildPkmnFled,
-    sText_NoRunningFromTrainers,
-    sText_CantEscape,
-    sText_DontLeaveBirch,
-    sText_ButNothingHappened,
-    sText_ButItFailed,
-    sText_ItHurtConfusion,
-    sText_MirrorMoveFailed,
-    sText_StartedToRain,
-    sText_DownpourStarted,
-    sText_RainContinues,
-    sText_DownpourContinues,
-    sText_RainStopped,
-    sText_SandstormBrewed,
-    sText_SandstormRages,
-    sText_SandstormSubsided,
-    sText_SunlightGotBright,
-    sText_SunlightStrong,
-    sText_SunlightFaded,
-    sText_StartedHail,
-    sText_HailContinues,
-    sText_HailStopped,
-    sText_FailedToSpitUp,
-    sText_FailedToSwallow,
-    sText_WindBecameHeatWave,
-    sText_StatChangesGone,
-    sText_CoinsScattered,
-    sText_TooWeakForSubstitute,
-    sText_SharedPain,
-    sText_BellChimed,
-    sText_FaintInThree,
-    sText_NoPPLeft,
-    sText_ButNoPPLeft,
-    sText_PlayerUsedItem,
-    sText_WallyUsedItem,
-    sText_TrainerBlockedBall,
-    sText_DontBeAThief,
-    sText_ItDodgedBall,
-    sText_YouMissedPkmn,
-    sText_PkmnBrokeFree,
-    sText_ItAppearedCaught,
-    sText_AarghAlmostHadIt,
-    sText_ShootSoClose,
-    sText_GotchaPkmnCaughtPlayer,
-    sText_GotchaPkmnCaughtWally,
-    sText_GiveNicknameCaptured,
-    sText_PkmnSentToPC,
-    sText_PkmnDataAddedToDex,
-    sText_ItIsRaining,
-    sText_SandstormIsRaging,
-    sText_CantEscape2,
-    sText_PkmnIgnoresAsleep,
-    sText_PkmnIgnoredOrders,
-    sText_PkmnBeganToNap,
-    sText_PkmnLoafing,
-    sText_PkmnWontObey,
-    sText_PkmnTurnedAway,
-    sText_PkmnPretendNotNotice,
-    sText_EnemyAboutToSwitchPkmn,
-    sText_CreptCloser,
-    sText_CantGetCloser,
-    sText_PkmnWatchingCarefully,
-    sText_PkmnCuriousAboutX,
-    sText_PkmnEnthralledByX,
-    sText_PkmnIgnoredX,
-    sText_ThrewPokeblockAtPkmn,
-    sText_OutOfSafariBalls,
-    sText_PkmnsItemCuredParalysis,
-    sText_PkmnsItemCuredPoison,
-    sText_PkmnsItemHealedBurn,
-    sText_PkmnsItemDefrostedIt,
-    sText_PkmnsItemWokeIt,
-    sText_PkmnsItemSnappedOut,
-    sText_PkmnsItemCuredProblem,
-    sText_PkmnsItemRestoredHealth,
-    sText_PkmnsItemRestoredPP,
-    sText_PkmnsItemRestoredStatus,
-    sText_PkmnsItemRestoredHPALittle,
-    sText_ItemAllowsOnlyYMove,
-    sText_PkmnHungOnWithX,
-    gText_EmptyString3,
-    sText_PkmnsXPreventsBurns,
-    sText_PkmnsXBlocksY,
-    sText_PkmnsXRestoredHPALittle2,
-    sText_PkmnsXWhippedUpSandstorm,
-    sText_PkmnsXPreventsYLoss,
-    sText_PkmnsXInfatuatedY,
-    sText_PkmnsXMadeYIneffective,
-    sText_PkmnsXCuredYProblem,
-    sText_ItSuckedLiquidOoze,
-    sText_PkmnTransformed,
-    sText_ElectricityWeakened,
-    sText_FireWeakened,
-    sText_PkmnHidUnderwater,
-    sText_PkmnSprangUp,
-    sText_HMMovesCantBeForgotten,
-    sText_XFoundOneY,
-    sText_PlayerDefeatedLinkTrainerTrainer1,
-    sText_SoothingAroma,
-    sText_ItemsCantBeUsedNow,
-    sText_ForXCommaYZ,
-    sText_UsingItemTheStatOfPkmnRose,
-    sText_PkmnUsedXToGetPumped,
-    sText_PkmnsXMadeYUseless,
-    sText_PkmnTrappedBySandTomb,
-    sText_EmptyString4,
-    sText_ABoosted,
-    sText_PkmnsXIntensifiedSun,
-    sText_PkmnMakesGroundMiss,
-    sText_YouThrowABallNowRight,
-    sText_PkmnsXTookAttack,
-    sText_PkmnChoseXAsDestiny,
-    sText_PkmnLostFocus,
-    sText_UseNextPkmn,
-    sText_PkmnFledUsingIts,
-    sText_PkmnFledUsing,
-    sText_PkmnWasDraggedOut,
-    sText_PreventedFromWorking,
-    sText_PkmnsItemNormalizedStatus,
-    sText_Trainer1UsedItem,
-    sText_BoxIsFull,
-    sText_PkmnAvoidedAttack,
-    sText_PkmnsXMadeItIneffective,
-    sText_PkmnsXPreventsFlinching,
-    sText_PkmnAlreadyHasBurn,
-    sText_StatsWontDecrease2,
-    sText_PkmnsXBlocksY2,
-    sText_PkmnsXWoreOff,
-    sText_PkmnRaisedDefALittle,
-    sText_PkmnRaisedSpDefALittle,
-    sText_TheWallShattered,
-    sText_PkmnsXPreventsYsZ,
-    sText_PkmnsXCuredItsYProblem,
-    sText_AttackerCantEscape,
-    sText_PkmnObtainedX,
-    sText_PkmnObtainedX2,
-    sText_PkmnObtainedXYObtainedZ,
-    sText_ButNoEffect,
-    sText_PkmnsXHadNoEffectOnY,
+    [STRINGID_TRAINER1LOSETEXT - BATTLESTRINGS_TABLE_START]           = sText_Trainer1LoseText,
+    [STRINGID_PKMNGAINEDEXP - BATTLESTRINGS_TABLE_START]              = sText_PkmnGainedEXP,
+    [STRINGID_PKMNGREWTOLV - BATTLESTRINGS_TABLE_START]               = sText_PkmnGrewToLv,
+    [STRINGID_PKMNLEARNEDMOVE - BATTLESTRINGS_TABLE_START]            = sText_PkmnLearnedMove,
+    [STRINGID_TRYTOLEARNMOVE1 - BATTLESTRINGS_TABLE_START]            = sText_TryToLearnMove1,
+    [STRINGID_TRYTOLEARNMOVE2 - BATTLESTRINGS_TABLE_START]            = sText_TryToLearnMove2,
+    [STRINGID_TRYTOLEARNMOVE3 - BATTLESTRINGS_TABLE_START]            = sText_TryToLearnMove3,
+    [STRINGID_PKMNFORGOTMOVE - BATTLESTRINGS_TABLE_START]             = sText_PkmnForgotMove,
+    [STRINGID_STOPLEARNINGMOVE - BATTLESTRINGS_TABLE_START]           = sText_StopLearningMove,
+    [STRINGID_DIDNOTLEARNMOVE - BATTLESTRINGS_TABLE_START]            = sText_DidNotLearnMove,
+    [STRINGID_PKMNLEARNEDMOVE2 - BATTLESTRINGS_TABLE_START]           = sText_PkmnLearnedMove2,
+    [STRINGID_ATTACKMISSED - BATTLESTRINGS_TABLE_START]               = sText_AttackMissed,
+    [STRINGID_PKMNPROTECTEDITSELF - BATTLESTRINGS_TABLE_START]        = sText_PkmnProtectedItself,
+    [STRINGID_STATSWONTINCREASE2 - BATTLESTRINGS_TABLE_START]         = sText_StatsWontIncrease2,
+    [STRINGID_AVOIDEDDAMAGE - BATTLESTRINGS_TABLE_START]              = sText_AvoidedDamage,
+    [STRINGID_ITDOESNTAFFECT - BATTLESTRINGS_TABLE_START]             = sText_ItDoesntAffect,
+    [STRINGID_ATTACKERFAINTED - BATTLESTRINGS_TABLE_START]            = sText_AttackerFainted,
+    [STRINGID_TARGETFAINTED - BATTLESTRINGS_TABLE_START]              = sText_TargetFainted,
+    [STRINGID_PLAYERGOTMONEY - BATTLESTRINGS_TABLE_START]             = sText_PlayerGotMoney,
+    [STRINGID_PLAYERWHITEOUT - BATTLESTRINGS_TABLE_START]             = sText_PlayerWhiteout,
+    [STRINGID_PLAYERWHITEOUT2 - BATTLESTRINGS_TABLE_START]            = sText_PlayerWhiteout2,
+    [STRINGID_PREVENTSESCAPE - BATTLESTRINGS_TABLE_START]             = sText_PreventsEscape,
+    [STRINGID_HITXTIMES - BATTLESTRINGS_TABLE_START]                  = sText_HitXTimes,
+    [STRINGID_PKMNFELLASLEEP - BATTLESTRINGS_TABLE_START]             = sText_PkmnFellAsleep,
+    [STRINGID_PKMNMADESLEEP - BATTLESTRINGS_TABLE_START]              = sText_PkmnMadeSleep,
+    [STRINGID_PKMNALREADYASLEEP - BATTLESTRINGS_TABLE_START]          = sText_PkmnAlreadyAsleep,
+    [STRINGID_PKMNALREADYASLEEP2 - BATTLESTRINGS_TABLE_START]         = sText_PkmnAlreadyAsleep2,
+    [STRINGID_PKMNWASNTAFFECTED - BATTLESTRINGS_TABLE_START]          = sText_PkmnWasntAffected,
+    [STRINGID_PKMNWASPOISONED - BATTLESTRINGS_TABLE_START]            = sText_PkmnWasPoisoned,
+    [STRINGID_PKMNPOISONEDBY - BATTLESTRINGS_TABLE_START]             = sText_PkmnPoisonedBy,
+    [STRINGID_PKMNHURTBYPOISON - BATTLESTRINGS_TABLE_START]           = sText_PkmnHurtByPoison,
+    [STRINGID_PKMNALREADYPOISONED - BATTLESTRINGS_TABLE_START]        = sText_PkmnAlreadyPoisoned,
+    [STRINGID_PKMNBADLYPOISONED - BATTLESTRINGS_TABLE_START]          = sText_PkmnBadlyPoisoned,
+    [STRINGID_PKMNENERGYDRAINED - BATTLESTRINGS_TABLE_START]          = sText_PkmnEnergyDrained,
+    [STRINGID_PKMNWASBURNED - BATTLESTRINGS_TABLE_START]              = sText_PkmnWasBurned,
+    [STRINGID_PKMNBURNEDBY - BATTLESTRINGS_TABLE_START]               = sText_PkmnBurnedBy,
+    [STRINGID_PKMNHURTBYBURN - BATTLESTRINGS_TABLE_START]             = sText_PkmnHurtByBurn,
+    [STRINGID_PKMNWASFROZEN - BATTLESTRINGS_TABLE_START]              = sText_PkmnWasFrozen,
+    [STRINGID_PKMNFROZENBY - BATTLESTRINGS_TABLE_START]               = sText_PkmnFrozenBy,
+    [STRINGID_PKMNISFROZEN - BATTLESTRINGS_TABLE_START]               = sText_PkmnIsFrozen,
+    [STRINGID_PKMNWASDEFROSTED - BATTLESTRINGS_TABLE_START]           = sText_PkmnWasDefrosted,
+    [STRINGID_PKMNWASDEFROSTED2 - BATTLESTRINGS_TABLE_START]          = sText_PkmnWasDefrosted2,
+    [STRINGID_PKMNWASDEFROSTEDBY - BATTLESTRINGS_TABLE_START]         = sText_PkmnWasDefrostedBy,
+    [STRINGID_PKMNWASPARALYZED - BATTLESTRINGS_TABLE_START]           = sText_PkmnWasParalyzed,
+    [STRINGID_PKMNWASPARALYZEDBY - BATTLESTRINGS_TABLE_START]         = sText_PkmnWasParalyzedBy,
+    [STRINGID_PKMNISPARALYZED - BATTLESTRINGS_TABLE_START]            = sText_PkmnIsParalyzed,
+    [STRINGID_PKMNISALREADYPARALYZED - BATTLESTRINGS_TABLE_START]     = sText_PkmnIsAlreadyParalyzed,
+    [STRINGID_PKMNHEALEDPARALYSIS - BATTLESTRINGS_TABLE_START]        = sText_PkmnHealedParalysis,
+    [STRINGID_PKMNDREAMEATEN - BATTLESTRINGS_TABLE_START]             = sText_PkmnDreamEaten,
+    [STRINGID_STATSWONTINCREASE - BATTLESTRINGS_TABLE_START]          = sText_StatsWontIncrease,
+    [STRINGID_STATSWONTDECREASE - BATTLESTRINGS_TABLE_START]          = sText_StatsWontDecrease,
+    [STRINGID_TEAMSTOPPEDWORKING - BATTLESTRINGS_TABLE_START]         = sText_TeamStoppedWorking,
+    [STRINGID_FOESTOPPEDWORKING - BATTLESTRINGS_TABLE_START]          = sText_FoeStoppedWorking,
+    [STRINGID_PKMNISCONFUSED - BATTLESTRINGS_TABLE_START]             = sText_PkmnIsConfused,
+    [STRINGID_PKMNHEALEDCONFUSION - BATTLESTRINGS_TABLE_START]        = sText_PkmnHealedConfusion,
+    [STRINGID_PKMNWASCONFUSED - BATTLESTRINGS_TABLE_START]            = sText_PkmnWasConfused,
+    [STRINGID_PKMNALREADYCONFUSED - BATTLESTRINGS_TABLE_START]        = sText_PkmnAlreadyConfused,
+    [STRINGID_PKMNFELLINLOVE - BATTLESTRINGS_TABLE_START]             = sText_PkmnFellInLove,
+    [STRINGID_PKMNINLOVE - BATTLESTRINGS_TABLE_START]                 = sText_PkmnInLove,
+    [STRINGID_PKMNIMMOBILIZEDBYLOVE - BATTLESTRINGS_TABLE_START]      = sText_PkmnImmobilizedByLove,
+    [STRINGID_PKMNBLOWNAWAY - BATTLESTRINGS_TABLE_START]              = sText_PkmnBlownAway,
+    [STRINGID_PKMNCHANGEDTYPE - BATTLESTRINGS_TABLE_START]            = sText_PkmnChangedType,
+    [STRINGID_PKMNFLINCHED - BATTLESTRINGS_TABLE_START]               = sText_PkmnFlinched,
+    [STRINGID_PKMNREGAINEDHEALTH - BATTLESTRINGS_TABLE_START]         = sText_PkmnRegainedHealth,
+    [STRINGID_PKMNHPFULL - BATTLESTRINGS_TABLE_START]                 = sText_PkmnHPFull,
+    [STRINGID_PKMNRAISEDSPDEF - BATTLESTRINGS_TABLE_START]            = sText_PkmnRaisedSpDef,
+    [STRINGID_PKMNRAISEDDEF - BATTLESTRINGS_TABLE_START]              = sText_PkmnRaisedDef,
+    [STRINGID_PKMNCOVEREDBYVEIL - BATTLESTRINGS_TABLE_START]          = sText_PkmnCoveredByVeil,
+    [STRINGID_PKMNUSEDSAFEGUARD - BATTLESTRINGS_TABLE_START]          = sText_PkmnUsedSafeguard,
+    [STRINGID_PKMNSAFEGUARDEXPIRED - BATTLESTRINGS_TABLE_START]       = sText_PkmnSafeguardExpired,
+    [STRINGID_PKMNWENTTOSLEEP - BATTLESTRINGS_TABLE_START]            = sText_PkmnWentToSleep,
+    [STRINGID_PKMNSLEPTHEALTHY - BATTLESTRINGS_TABLE_START]           = sText_PkmnSleptHealthy,
+    [STRINGID_PKMNWHIPPEDWHIRLWIND - BATTLESTRINGS_TABLE_START]       = sText_PkmnWhippedWhirlwind,
+    [STRINGID_PKMNTOOKSUNLIGHT - BATTLESTRINGS_TABLE_START]           = sText_PkmnTookSunlight,
+    [STRINGID_PKMNLOWEREDHEAD - BATTLESTRINGS_TABLE_START]            = sText_PkmnLoweredHead,
+    [STRINGID_PKMNISGLOWING - BATTLESTRINGS_TABLE_START]              = sText_PkmnIsGlowing,
+    [STRINGID_PKMNFLEWHIGH - BATTLESTRINGS_TABLE_START]               = sText_PkmnFlewHigh,
+    [STRINGID_PKMNDUGHOLE - BATTLESTRINGS_TABLE_START]                = sText_PkmnDugHole,
+    [STRINGID_PKMNSQUEEZEDBYBIND - BATTLESTRINGS_TABLE_START]         = sText_PkmnSqueezedByBind,
+    [STRINGID_PKMNTRAPPEDINVORTEX - BATTLESTRINGS_TABLE_START]        = sText_PkmnTrappedInVortex,
+    [STRINGID_PKMNWRAPPEDBY - BATTLESTRINGS_TABLE_START]              = sText_PkmnWrappedBy,
+    [STRINGID_PKMNCLAMPED - BATTLESTRINGS_TABLE_START]                = sText_PkmnClamped,
+    [STRINGID_PKMNHURTBY - BATTLESTRINGS_TABLE_START]                 = sText_PkmnHurtBy,
+    [STRINGID_PKMNFREEDFROM - BATTLESTRINGS_TABLE_START]              = sText_PkmnFreedFrom,
+    [STRINGID_PKMNCRASHED - BATTLESTRINGS_TABLE_START]                = sText_PkmnCrashed,
+    [STRINGID_PKMNSHROUDEDINMIST - BATTLESTRINGS_TABLE_START]         = gText_PkmnShroudedInMist,
+    [STRINGID_PKMNPROTECTEDBYMIST - BATTLESTRINGS_TABLE_START]        = sText_PkmnProtectedByMist,
+    [STRINGID_PKMNGETTINGPUMPED - BATTLESTRINGS_TABLE_START]          = gText_PkmnGettingPumped,
+    [STRINGID_PKMNHITWITHRECOIL - BATTLESTRINGS_TABLE_START]          = sText_PkmnHitWithRecoil,
+    [STRINGID_PKMNPROTECTEDITSELF2 - BATTLESTRINGS_TABLE_START]       = sText_PkmnProtectedItself2,
+    [STRINGID_PKMNBUFFETEDBYSANDSTORM - BATTLESTRINGS_TABLE_START]    = sText_PkmnBuffetedBySandstorm,
+    [STRINGID_PKMNPELTEDBYHAIL - BATTLESTRINGS_TABLE_START]           = sText_PkmnPeltedByHail,
+    [STRINGID_PKMNSEEDED - BATTLESTRINGS_TABLE_START]                 = sText_PkmnSeeded,
+    [STRINGID_PKMNEVADEDATTACK - BATTLESTRINGS_TABLE_START]           = sText_PkmnEvadedAttack,
+    [STRINGID_PKMNSAPPEDBYLEECHSEED - BATTLESTRINGS_TABLE_START]      = sText_PkmnSappedByLeechSeed,
+    [STRINGID_PKMNFASTASLEEP - BATTLESTRINGS_TABLE_START]             = sText_PkmnFastAsleep,
+    [STRINGID_PKMNWOKEUP - BATTLESTRINGS_TABLE_START]                 = sText_PkmnWokeUp,
+    [STRINGID_PKMNUPROARKEPTAWAKE - BATTLESTRINGS_TABLE_START]        = sText_PkmnUproarKeptAwake,
+    [STRINGID_PKMNWOKEUPINUPROAR - BATTLESTRINGS_TABLE_START]         = sText_PkmnWokeUpInUproar,
+    [STRINGID_PKMNCAUSEDUPROAR - BATTLESTRINGS_TABLE_START]           = sText_PkmnCausedUproar,
+    [STRINGID_PKMNMAKINGUPROAR - BATTLESTRINGS_TABLE_START]           = sText_PkmnMakingUproar,
+    [STRINGID_PKMNCALMEDDOWN - BATTLESTRINGS_TABLE_START]             = sText_PkmnCalmedDown,
+    [STRINGID_PKMNCANTSLEEPINUPROAR - BATTLESTRINGS_TABLE_START]      = sText_PkmnCantSleepInUproar,
+    [STRINGID_PKMNSTOCKPILED - BATTLESTRINGS_TABLE_START]             = sText_PkmnStockpiled,
+    [STRINGID_PKMNCANTSTOCKPILE - BATTLESTRINGS_TABLE_START]          = sText_PkmnCantStockpile,
+    [STRINGID_PKMNCANTSLEEPINUPROAR2 - BATTLESTRINGS_TABLE_START]     = sText_PkmnCantSleepInUproar2,
+    [STRINGID_UPROARKEPTPKMNAWAKE - BATTLESTRINGS_TABLE_START]        = sText_UproarKeptPkmnAwake,
+    [STRINGID_PKMNSTAYEDAWAKEUSING - BATTLESTRINGS_TABLE_START]       = sText_PkmnStayedAwakeUsing,
+    [STRINGID_PKMNSTORINGENERGY - BATTLESTRINGS_TABLE_START]          = sText_PkmnStoringEnergy,
+    [STRINGID_PKMNUNLEASHEDENERGY - BATTLESTRINGS_TABLE_START]        = sText_PkmnUnleashedEnergy,
+    [STRINGID_PKMNFATIGUECONFUSION - BATTLESTRINGS_TABLE_START]       = sText_PkmnFatigueConfusion,
+    [STRINGID_PLAYERPICKEDUPMONEY - BATTLESTRINGS_TABLE_START]        = sText_PlayerPickedUpMoney,
+    [STRINGID_PKMNUNAFFECTED - BATTLESTRINGS_TABLE_START]             = sText_PkmnUnaffected,
+    [STRINGID_PKMNTRANSFORMEDINTO - BATTLESTRINGS_TABLE_START]        = sText_PkmnTransformedInto,
+    [STRINGID_PKMNMADESUBSTITUTE - BATTLESTRINGS_TABLE_START]         = sText_PkmnMadeSubstitute,
+    [STRINGID_PKMNHASSUBSTITUTE - BATTLESTRINGS_TABLE_START]          = sText_PkmnHasSubstitute,
+    [STRINGID_SUBSTITUTEDAMAGED - BATTLESTRINGS_TABLE_START]          = sText_SubstituteDamaged,
+    [STRINGID_PKMNSUBSTITUTEFADED - BATTLESTRINGS_TABLE_START]        = sText_PkmnSubstituteFaded,
+    [STRINGID_PKMNMUSTRECHARGE - BATTLESTRINGS_TABLE_START]           = sText_PkmnMustRecharge,
+    [STRINGID_PKMNRAGEBUILDING - BATTLESTRINGS_TABLE_START]           = sText_PkmnRageBuilding,
+    [STRINGID_PKMNMOVEWASDISABLED - BATTLESTRINGS_TABLE_START]        = sText_PkmnMoveWasDisabled,
+    [STRINGID_PKMNMOVEISDISABLED - BATTLESTRINGS_TABLE_START]         = sText_PkmnMoveIsDisabled,
+    [STRINGID_PKMNMOVEDISABLEDNOMORE - BATTLESTRINGS_TABLE_START]     = sText_PkmnMoveDisabledNoMore,
+    [STRINGID_PKMNGOTENCORE - BATTLESTRINGS_TABLE_START]              = sText_PkmnGotEncore,
+    [STRINGID_PKMNENCOREENDED - BATTLESTRINGS_TABLE_START]            = sText_PkmnEncoreEnded,
+    [STRINGID_PKMNTOOKAIM - BATTLESTRINGS_TABLE_START]                = sText_PkmnTookAim,
+    [STRINGID_PKMNSKETCHEDMOVE - BATTLESTRINGS_TABLE_START]           = sText_PkmnSketchedMove,
+    [STRINGID_PKMNTRYINGTOTAKEFOE - BATTLESTRINGS_TABLE_START]        = sText_PkmnTryingToTakeFoe,
+    [STRINGID_PKMNTOOKFOE - BATTLESTRINGS_TABLE_START]                = sText_PkmnTookFoe,
+    [STRINGID_PKMNREDUCEDPP - BATTLESTRINGS_TABLE_START]              = sText_PkmnReducedPP,
+    [STRINGID_PKMNSTOLEITEM - BATTLESTRINGS_TABLE_START]              = sText_PkmnStoleItem,
+    [STRINGID_TARGETCANTESCAPENOW - BATTLESTRINGS_TABLE_START]        = sText_TargetCantEscapeNow,
+    [STRINGID_PKMNFELLINTONIGHTMARE - BATTLESTRINGS_TABLE_START]      = sText_PkmnFellIntoNightmare,
+    [STRINGID_PKMNLOCKEDINNIGHTMARE - BATTLESTRINGS_TABLE_START]      = sText_PkmnLockedInNightmare,
+    [STRINGID_PKMNLAIDCURSE - BATTLESTRINGS_TABLE_START]              = sText_PkmnLaidCurse,
+    [STRINGID_PKMNAFFLICTEDBYCURSE - BATTLESTRINGS_TABLE_START]       = sText_PkmnAfflictedByCurse,
+    [STRINGID_SPIKESSCATTERED - BATTLESTRINGS_TABLE_START]            = sText_SpikesScattered,
+    [STRINGID_PKMNHURTBYSPIKES - BATTLESTRINGS_TABLE_START]           = sText_PkmnHurtBySpikes,
+    [STRINGID_PKMNIDENTIFIED - BATTLESTRINGS_TABLE_START]             = sText_PkmnIdentified,
+    [STRINGID_PKMNPERISHCOUNTFELL - BATTLESTRINGS_TABLE_START]        = sText_PkmnPerishCountFell,
+    [STRINGID_PKMNBRACEDITSELF - BATTLESTRINGS_TABLE_START]           = sText_PkmnBracedItself,
+    [STRINGID_PKMNENDUREDHIT - BATTLESTRINGS_TABLE_START]             = sText_PkmnEnduredHit,
+    [STRINGID_MAGNITUDESTRENGTH - BATTLESTRINGS_TABLE_START]          = sText_MagnitudeStrength,
+    [STRINGID_PKMNCUTHPMAXEDATTACK - BATTLESTRINGS_TABLE_START]       = sText_PkmnCutHPMaxedAttack,
+    [STRINGID_PKMNCOPIEDSTATCHANGES - BATTLESTRINGS_TABLE_START]      = sText_PkmnCopiedStatChanges,
+    [STRINGID_PKMNGOTFREE - BATTLESTRINGS_TABLE_START]                = sText_PkmnGotFree,
+    [STRINGID_PKMNSHEDLEECHSEED - BATTLESTRINGS_TABLE_START]          = sText_PkmnShedLeechSeed,
+    [STRINGID_PKMNBLEWAWAYSPIKES - BATTLESTRINGS_TABLE_START]         = sText_PkmnBlewAwaySpikes,
+    [STRINGID_PKMNFLEDFROMBATTLE - BATTLESTRINGS_TABLE_START]         = sText_PkmnFledFromBattle,
+    [STRINGID_PKMNFORESAWATTACK - BATTLESTRINGS_TABLE_START]          = sText_PkmnForesawAttack,
+    [STRINGID_PKMNTOOKATTACK - BATTLESTRINGS_TABLE_START]             = sText_PkmnTookAttack,
+    [STRINGID_PKMNATTACK - BATTLESTRINGS_TABLE_START]                 = sText_PkmnAttack,
+    [STRINGID_PKMNCENTERATTENTION - BATTLESTRINGS_TABLE_START]        = sText_PkmnCenterAttention,
+    [STRINGID_PKMNCHARGINGPOWER - BATTLESTRINGS_TABLE_START]          = sText_PkmnChargingPower,
+    [STRINGID_NATUREPOWERTURNEDINTO - BATTLESTRINGS_TABLE_START]      = sText_NaturePowerTurnedInto,
+    [STRINGID_PKMNSTATUSNORMAL - BATTLESTRINGS_TABLE_START]           = sText_PkmnStatusNormal,
+    [STRINGID_PKMNHASNOMOVESLEFT - BATTLESTRINGS_TABLE_START]         = sText_PkmnHasNoMovesLeft,
+    [STRINGID_PKMNSUBJECTEDTOTORMENT - BATTLESTRINGS_TABLE_START]     = sText_PkmnSubjectedToTorment,
+    [STRINGID_PKMNCANTUSEMOVETORMENT - BATTLESTRINGS_TABLE_START]     = sText_PkmnCantUseMoveTorment,
+    [STRINGID_PKMNTIGHTENINGFOCUS - BATTLESTRINGS_TABLE_START]        = sText_PkmnTighteningFocus,
+    [STRINGID_PKMNFELLFORTAUNT - BATTLESTRINGS_TABLE_START]           = sText_PkmnFellForTaunt,
+    [STRINGID_PKMNCANTUSEMOVETAUNT - BATTLESTRINGS_TABLE_START]       = sText_PkmnCantUseMoveTaunt,
+    [STRINGID_PKMNREADYTOHELP - BATTLESTRINGS_TABLE_START]            = sText_PkmnReadyToHelp,
+    [STRINGID_PKMNSWITCHEDITEMS - BATTLESTRINGS_TABLE_START]          = sText_PkmnSwitchedItems,
+    [STRINGID_PKMNCOPIEDFOE - BATTLESTRINGS_TABLE_START]              = sText_PkmnCopiedFoe,
+    [STRINGID_PKMNMADEWISH - BATTLESTRINGS_TABLE_START]               = sText_PkmnMadeWish,
+    [STRINGID_PKMNWISHCAMETRUE - BATTLESTRINGS_TABLE_START]           = sText_PkmnWishCameTrue,
+    [STRINGID_PKMNPLANTEDROOTS - BATTLESTRINGS_TABLE_START]           = sText_PkmnPlantedRoots,
+    [STRINGID_PKMNABSORBEDNUTRIENTS - BATTLESTRINGS_TABLE_START]      = sText_PkmnAbsorbedNutrients,
+    [STRINGID_PKMNANCHOREDITSELF - BATTLESTRINGS_TABLE_START]         = sText_PkmnAnchoredItself,
+    [STRINGID_PKMNWASMADEDROWSY - BATTLESTRINGS_TABLE_START]          = sText_PkmnWasMadeDrowsy,
+    [STRINGID_PKMNKNOCKEDOFF - BATTLESTRINGS_TABLE_START]             = sText_PkmnKnockedOff,
+    [STRINGID_PKMNSWAPPEDABILITIES - BATTLESTRINGS_TABLE_START]       = sText_PkmnSwappedAbilities,
+    [STRINGID_PKMNSEALEDOPPONENTMOVE - BATTLESTRINGS_TABLE_START]     = sText_PkmnSealedOpponentMove,
+    [STRINGID_PKMNCANTUSEMOVESEALED - BATTLESTRINGS_TABLE_START]      = sText_PkmnCantUseMoveSealed,
+    [STRINGID_PKMNWANTSGRUDGE - BATTLESTRINGS_TABLE_START]            = sText_PkmnWantsGrudge,
+    [STRINGID_PKMNLOSTPPGRUDGE - BATTLESTRINGS_TABLE_START]           = sText_PkmnLostPPGrudge,
+    [STRINGID_PKMNSHROUDEDITSELF - BATTLESTRINGS_TABLE_START]         = sText_PkmnShroudedItself,
+    [STRINGID_PKMNMOVEBOUNCED - BATTLESTRINGS_TABLE_START]            = sText_PkmnMoveBounced,
+    [STRINGID_PKMNWAITSFORTARGET - BATTLESTRINGS_TABLE_START]         = sText_PkmnWaitsForTarget,
+    [STRINGID_PKMNSNATCHEDMOVE - BATTLESTRINGS_TABLE_START]           = sText_PkmnSnatchedMove,
+    [STRINGID_PKMNMADEITRAIN - BATTLESTRINGS_TABLE_START]             = sText_PkmnMadeItRain,
+    [STRINGID_PKMNRAISEDSPEED - BATTLESTRINGS_TABLE_START]            = sText_PkmnRaisedSpeed,
+    [STRINGID_PKMNPROTECTEDBY - BATTLESTRINGS_TABLE_START]            = sText_PkmnProtectedBy,
+    [STRINGID_PKMNPREVENTSUSAGE - BATTLESTRINGS_TABLE_START]          = sText_PkmnPreventsUsage,
+    [STRINGID_PKMNRESTOREDHPUSING - BATTLESTRINGS_TABLE_START]        = sText_PkmnRestoredHPUsing,
+    [STRINGID_PKMNCHANGEDTYPEWITH - BATTLESTRINGS_TABLE_START]        = sText_PkmnChangedTypeWith,
+    [STRINGID_PKMNPREVENTSPARALYSISWITH - BATTLESTRINGS_TABLE_START]  = sText_PkmnPreventsParalysisWith,
+    [STRINGID_PKMNPREVENTSROMANCEWITH - BATTLESTRINGS_TABLE_START]    = sText_PkmnPreventsRomanceWith,
+    [STRINGID_PKMNPREVENTSPOISONINGWITH - BATTLESTRINGS_TABLE_START]  = sText_PkmnPreventsPoisoningWith,
+    [STRINGID_PKMNPREVENTSCONFUSIONWITH - BATTLESTRINGS_TABLE_START]  = sText_PkmnPreventsConfusionWith,
+    [STRINGID_PKMNRAISEDFIREPOWERWITH - BATTLESTRINGS_TABLE_START]    = sText_PkmnRaisedFirePowerWith,
+    [STRINGID_PKMNANCHORSITSELFWITH - BATTLESTRINGS_TABLE_START]      = sText_PkmnAnchorsItselfWith,
+    [STRINGID_PKMNCUTSATTACKWITH - BATTLESTRINGS_TABLE_START]         = sText_PkmnCutsAttackWith,
+    [STRINGID_PKMNPREVENTSSTATLOSSWITH - BATTLESTRINGS_TABLE_START]   = sText_PkmnPreventsStatLossWith,
+    [STRINGID_PKMNHURTSWITH - BATTLESTRINGS_TABLE_START]              = sText_PkmnHurtsWith,
+    [STRINGID_PKMNTRACED - BATTLESTRINGS_TABLE_START]                 = sText_PkmnTraced,
+    [STRINGID_STATSHARPLY - BATTLESTRINGS_TABLE_START]                = sText_StatSharply,
+    [STRINGID_STATROSE - BATTLESTRINGS_TABLE_START]                   = gText_StatRose,
+    [STRINGID_STATHARSHLY - BATTLESTRINGS_TABLE_START]                = sText_StatHarshly,
+    [STRINGID_STATFELL - BATTLESTRINGS_TABLE_START]                   = sText_StatFell,
+    [STRINGID_ATTACKERSSTATROSE - BATTLESTRINGS_TABLE_START]          = sText_AttackersStatRose,
+    [STRINGID_DEFENDERSSTATROSE - BATTLESTRINGS_TABLE_START]          = gText_DefendersStatRose,
+    [STRINGID_ATTACKERSSTATFELL - BATTLESTRINGS_TABLE_START]          = sText_AttackersStatFell,
+    [STRINGID_DEFENDERSSTATFELL - BATTLESTRINGS_TABLE_START]          = sText_DefendersStatFell,
+    [STRINGID_CRITICALHIT - BATTLESTRINGS_TABLE_START]                = sText_CriticalHit,
+    [STRINGID_ONEHITKO - BATTLESTRINGS_TABLE_START]                   = sText_OneHitKO,
+    [STRINGID_123POOF - BATTLESTRINGS_TABLE_START]                    = sText_123Poof,
+    [STRINGID_ANDELLIPSIS - BATTLESTRINGS_TABLE_START]                = sText_AndEllipsis,
+    [STRINGID_NOTVERYEFFECTIVE - BATTLESTRINGS_TABLE_START]           = sText_NotVeryEffective,
+    [STRINGID_SUPEREFFECTIVE - BATTLESTRINGS_TABLE_START]             = sText_SuperEffective,
+    [STRINGID_GOTAWAYSAFELY - BATTLESTRINGS_TABLE_START]              = sText_GotAwaySafely,
+    [STRINGID_WILDPKMNFLED - BATTLESTRINGS_TABLE_START]               = sText_WildPkmnFled,
+    [STRINGID_NORUNNINGFROMTRAINERS - BATTLESTRINGS_TABLE_START]      = sText_NoRunningFromTrainers,
+    [STRINGID_CANTESCAPE - BATTLESTRINGS_TABLE_START]                 = sText_CantEscape,
+    [STRINGID_DONTLEAVEBIRCH - BATTLESTRINGS_TABLE_START]             = sText_DontLeaveBirch,
+    [STRINGID_BUTNOTHINGHAPPENED - BATTLESTRINGS_TABLE_START]         = sText_ButNothingHappened,
+    [STRINGID_BUTITFAILED - BATTLESTRINGS_TABLE_START]                = sText_ButItFailed,
+    [STRINGID_ITHURTCONFUSION - BATTLESTRINGS_TABLE_START]            = sText_ItHurtConfusion,
+    [STRINGID_MIRRORMOVEFAILED - BATTLESTRINGS_TABLE_START]           = sText_MirrorMoveFailed,
+    [STRINGID_STARTEDTORAIN - BATTLESTRINGS_TABLE_START]              = sText_StartedToRain,
+    [STRINGID_DOWNPOURSTARTED - BATTLESTRINGS_TABLE_START]            = sText_DownpourStarted,
+    [STRINGID_RAINCONTINUES - BATTLESTRINGS_TABLE_START]              = sText_RainContinues,
+    [STRINGID_DOWNPOURCONTINUES - BATTLESTRINGS_TABLE_START]          = sText_DownpourContinues,
+    [STRINGID_RAINSTOPPED - BATTLESTRINGS_TABLE_START]                = sText_RainStopped,
+    [STRINGID_SANDSTORMBREWED - BATTLESTRINGS_TABLE_START]            = sText_SandstormBrewed,
+    [STRINGID_SANDSTORMRAGES - BATTLESTRINGS_TABLE_START]             = sText_SandstormRages,
+    [STRINGID_SANDSTORMSUBSIDED - BATTLESTRINGS_TABLE_START]          = sText_SandstormSubsided,
+    [STRINGID_SUNLIGHTGOTBRIGHT - BATTLESTRINGS_TABLE_START]          = sText_SunlightGotBright,
+    [STRINGID_SUNLIGHTSTRONG - BATTLESTRINGS_TABLE_START]             = sText_SunlightStrong,
+    [STRINGID_SUNLIGHTFADED - BATTLESTRINGS_TABLE_START]              = sText_SunlightFaded,
+    [STRINGID_STARTEDHAIL - BATTLESTRINGS_TABLE_START]                = sText_StartedHail,
+    [STRINGID_HAILCONTINUES - BATTLESTRINGS_TABLE_START]              = sText_HailContinues,
+    [STRINGID_HAILSTOPPED - BATTLESTRINGS_TABLE_START]                = sText_HailStopped,
+    [STRINGID_FAILEDTOSPITUP - BATTLESTRINGS_TABLE_START]             = sText_FailedToSpitUp,
+    [STRINGID_FAILEDTOSWALLOW - BATTLESTRINGS_TABLE_START]            = sText_FailedToSwallow,
+    [STRINGID_WINDBECAMEHEATWAVE - BATTLESTRINGS_TABLE_START]         = sText_WindBecameHeatWave,
+    [STRINGID_STATCHANGESGONE - BATTLESTRINGS_TABLE_START]            = sText_StatChangesGone,
+    [STRINGID_COINSSCATTERED - BATTLESTRINGS_TABLE_START]             = sText_CoinsScattered,
+    [STRINGID_TOOWEAKFORSUBSTITUTE - BATTLESTRINGS_TABLE_START]       = sText_TooWeakForSubstitute,
+    [STRINGID_SHAREDPAIN - BATTLESTRINGS_TABLE_START]                 = sText_SharedPain,
+    [STRINGID_BELLCHIMED - BATTLESTRINGS_TABLE_START]                 = sText_BellChimed,
+    [STRINGID_FAINTINTHREE - BATTLESTRINGS_TABLE_START]               = sText_FaintInThree,
+    [STRINGID_NOPPLEFT - BATTLESTRINGS_TABLE_START]                   = sText_NoPPLeft,
+    [STRINGID_BUTNOPPLEFT - BATTLESTRINGS_TABLE_START]                = sText_ButNoPPLeft,
+    [STRINGID_PLAYERUSEDITEM - BATTLESTRINGS_TABLE_START]             = sText_PlayerUsedItem,
+    [STRINGID_WALLYUSEDITEM - BATTLESTRINGS_TABLE_START]              = sText_WallyUsedItem,
+    [STRINGID_TRAINERBLOCKEDBALL - BATTLESTRINGS_TABLE_START]         = sText_TrainerBlockedBall,
+    [STRINGID_DONTBEATHIEF - BATTLESTRINGS_TABLE_START]               = sText_DontBeAThief,
+    [STRINGID_ITDODGEDBALL - BATTLESTRINGS_TABLE_START]               = sText_ItDodgedBall,
+    [STRINGID_YOUMISSEDPKMN - BATTLESTRINGS_TABLE_START]              = sText_YouMissedPkmn,
+    [STRINGID_PKMNBROKEFREE - BATTLESTRINGS_TABLE_START]              = sText_PkmnBrokeFree,
+    [STRINGID_ITAPPEAREDCAUGHT - BATTLESTRINGS_TABLE_START]           = sText_ItAppearedCaught,
+    [STRINGID_AARGHALMOSTHADIT - BATTLESTRINGS_TABLE_START]           = sText_AarghAlmostHadIt,
+    [STRINGID_SHOOTSOCLOSE - BATTLESTRINGS_TABLE_START]               = sText_ShootSoClose,
+    [STRINGID_GOTCHAPKMNCAUGHTPLAYER - BATTLESTRINGS_TABLE_START]     = sText_GotchaPkmnCaughtPlayer,
+    [STRINGID_GOTCHAPKMNCAUGHTWALLY - BATTLESTRINGS_TABLE_START]      = sText_GotchaPkmnCaughtWally,
+    [STRINGID_GIVENICKNAMECAPTURED - BATTLESTRINGS_TABLE_START]       = sText_GiveNicknameCaptured,
+    [STRINGID_PKMNSENTTOPC - BATTLESTRINGS_TABLE_START]               = sText_PkmnSentToPC,
+    [STRINGID_PKMNDATAADDEDTODEX - BATTLESTRINGS_TABLE_START]         = sText_PkmnDataAddedToDex,
+    [STRINGID_ITISRAINING - BATTLESTRINGS_TABLE_START]                = sText_ItIsRaining,
+    [STRINGID_SANDSTORMISRAGING - BATTLESTRINGS_TABLE_START]          = sText_SandstormIsRaging,
+    [STRINGID_CANTESCAPE2 - BATTLESTRINGS_TABLE_START]                = sText_CantEscape2,
+    [STRINGID_PKMNIGNORESASLEEP - BATTLESTRINGS_TABLE_START]          = sText_PkmnIgnoresAsleep,
+    [STRINGID_PKMNIGNOREDORDERS - BATTLESTRINGS_TABLE_START]          = sText_PkmnIgnoredOrders,
+    [STRINGID_PKMNBEGANTONAP - BATTLESTRINGS_TABLE_START]             = sText_PkmnBeganToNap,
+    [STRINGID_PKMNLOAFING - BATTLESTRINGS_TABLE_START]                = sText_PkmnLoafing,
+    [STRINGID_PKMNWONTOBEY - BATTLESTRINGS_TABLE_START]               = sText_PkmnWontObey,
+    [STRINGID_PKMNTURNEDAWAY - BATTLESTRINGS_TABLE_START]             = sText_PkmnTurnedAway,
+    [STRINGID_PKMNPRETENDNOTNOTICE - BATTLESTRINGS_TABLE_START]       = sText_PkmnPretendNotNotice,
+    [STRINGID_ENEMYABOUTTOSWITCHPKMN - BATTLESTRINGS_TABLE_START]     = sText_EnemyAboutToSwitchPkmn,
+    [STRINGID_CREPTCLOSER - BATTLESTRINGS_TABLE_START]                = sText_CreptCloser,
+    [STRINGID_CANTGETCLOSER - BATTLESTRINGS_TABLE_START]              = sText_CantGetCloser,
+    [STRINGID_PKMNWATCHINGCAREFULLY - BATTLESTRINGS_TABLE_START]      = sText_PkmnWatchingCarefully,
+    [STRINGID_PKMNCURIOUSABOUTX - BATTLESTRINGS_TABLE_START]          = sText_PkmnCuriousAboutX,
+    [STRINGID_PKMNENTHRALLEDBYX - BATTLESTRINGS_TABLE_START]          = sText_PkmnEnthralledByX,
+    [STRINGID_PKMNIGNOREDX - BATTLESTRINGS_TABLE_START]               = sText_PkmnIgnoredX,
+    [STRINGID_THREWPOKEBLOCKATPKMN - BATTLESTRINGS_TABLE_START]       = sText_ThrewPokeblockAtPkmn,
+    [STRINGID_OUTOFSAFARIBALLS - BATTLESTRINGS_TABLE_START]           = sText_OutOfSafariBalls,
+    [STRINGID_PKMNSITEMCUREDPARALYSIS - BATTLESTRINGS_TABLE_START]    = sText_PkmnsItemCuredParalysis,
+    [STRINGID_PKMNSITEMCUREDPOISON - BATTLESTRINGS_TABLE_START]       = sText_PkmnsItemCuredPoison,
+    [STRINGID_PKMNSITEMHEALEDBURN - BATTLESTRINGS_TABLE_START]        = sText_PkmnsItemHealedBurn,
+    [STRINGID_PKMNSITEMDEFROSTEDIT - BATTLESTRINGS_TABLE_START]       = sText_PkmnsItemDefrostedIt,
+    [STRINGID_PKMNSITEMWOKEIT - BATTLESTRINGS_TABLE_START]            = sText_PkmnsItemWokeIt,
+    [STRINGID_PKMNSITEMSNAPPEDOUT - BATTLESTRINGS_TABLE_START]        = sText_PkmnsItemSnappedOut,
+    [STRINGID_PKMNSITEMCUREDPROBLEM - BATTLESTRINGS_TABLE_START]      = sText_PkmnsItemCuredProblem,
+    [STRINGID_PKMNSITEMRESTOREDHEALTH - BATTLESTRINGS_TABLE_START]    = sText_PkmnsItemRestoredHealth,
+    [STRINGID_PKMNSITEMRESTOREDPP - BATTLESTRINGS_TABLE_START]        = sText_PkmnsItemRestoredPP,
+    [STRINGID_PKMNSITEMRESTOREDSTATUS - BATTLESTRINGS_TABLE_START]    = sText_PkmnsItemRestoredStatus,
+    [STRINGID_PKMNSITEMRESTOREDHPALITTLE - BATTLESTRINGS_TABLE_START] = sText_PkmnsItemRestoredHPALittle,
+    [STRINGID_ITEMALLOWSONLYYMOVE - BATTLESTRINGS_TABLE_START]        = sText_ItemAllowsOnlyYMove,
+    [STRINGID_PKMNHUNGONWITHX - BATTLESTRINGS_TABLE_START]            = sText_PkmnHungOnWithX,
+    [STRINGID_EMPTYSTRING3 - BATTLESTRINGS_TABLE_START]               = gText_EmptyString3,
+    [STRINGID_PKMNSXPREVENTSBURNS - BATTLESTRINGS_TABLE_START]        = sText_PkmnsXPreventsBurns,
+    [STRINGID_PKMNSXBLOCKSY - BATTLESTRINGS_TABLE_START]              = sText_PkmnsXBlocksY,
+    [STRINGID_PKMNSXRESTOREDHPALITTLE2 - BATTLESTRINGS_TABLE_START]   = sText_PkmnsXRestoredHPALittle2,
+    [STRINGID_PKMNSXWHIPPEDUPSANDSTORM - BATTLESTRINGS_TABLE_START]   = sText_PkmnsXWhippedUpSandstorm,
+    [STRINGID_PKMNSXPREVENTSYLOSS - BATTLESTRINGS_TABLE_START]        = sText_PkmnsXPreventsYLoss,
+    [STRINGID_PKMNSXINFATUATEDY - BATTLESTRINGS_TABLE_START]          = sText_PkmnsXInfatuatedY,
+    [STRINGID_PKMNSXMADEYINEFFECTIVE - BATTLESTRINGS_TABLE_START]     = sText_PkmnsXMadeYIneffective,
+    [STRINGID_PKMNSXCUREDYPROBLEM - BATTLESTRINGS_TABLE_START]        = sText_PkmnsXCuredYProblem,
+    [STRINGID_ITSUCKEDLIQUIDOOZE - BATTLESTRINGS_TABLE_START]         = sText_ItSuckedLiquidOoze,
+    [STRINGID_PKMNTRANSFORMED - BATTLESTRINGS_TABLE_START]            = sText_PkmnTransformed,
+    [STRINGID_ELECTRICITYWEAKENED - BATTLESTRINGS_TABLE_START]        = sText_ElectricityWeakened,
+    [STRINGID_FIREWEAKENED - BATTLESTRINGS_TABLE_START]               = sText_FireWeakened,
+    [STRINGID_PKMNHIDUNDERWATER - BATTLESTRINGS_TABLE_START]          = sText_PkmnHidUnderwater,
+    [STRINGID_PKMNSPRANGUP - BATTLESTRINGS_TABLE_START]               = sText_PkmnSprangUp,
+    [STRINGID_HMMOVESCANTBEFORGOTTEN - BATTLESTRINGS_TABLE_START]     = sText_HMMovesCantBeForgotten,
+    [STRINGID_XFOUNDONEY - BATTLESTRINGS_TABLE_START]                 = sText_XFoundOneY,
+    [STRINGID_PLAYERDEFEATEDTRAINER1 - BATTLESTRINGS_TABLE_START]     = sText_PlayerDefeatedLinkTrainerTrainer1,
+    [STRINGID_SOOTHINGAROMA - BATTLESTRINGS_TABLE_START]              = sText_SoothingAroma,
+    [STRINGID_ITEMSCANTBEUSEDNOW - BATTLESTRINGS_TABLE_START]         = sText_ItemsCantBeUsedNow,
+    [STRINGID_FORXCOMMAYZ - BATTLESTRINGS_TABLE_START]                = sText_ForXCommaYZ,
+    [STRINGID_USINGITEMSTATOFPKMNROSE - BATTLESTRINGS_TABLE_START]    = sText_UsingItemTheStatOfPkmnRose,
+    [STRINGID_PKMNUSEDXTOGETPUMPED - BATTLESTRINGS_TABLE_START]       = sText_PkmnUsedXToGetPumped,
+    [STRINGID_PKMNSXMADEYUSELESS - BATTLESTRINGS_TABLE_START]         = sText_PkmnsXMadeYUseless,
+    [STRINGID_PKMNTRAPPEDBYSANDTOMB - BATTLESTRINGS_TABLE_START]      = sText_PkmnTrappedBySandTomb,
+    [STRINGID_EMPTYSTRING4 - BATTLESTRINGS_TABLE_START]               = sText_EmptyString4,
+    [STRINGID_ABOOSTED - BATTLESTRINGS_TABLE_START]                   = sText_ABoosted,
+    [STRINGID_PKMNSXINTENSIFIEDSUN - BATTLESTRINGS_TABLE_START]       = sText_PkmnsXIntensifiedSun,
+    [STRINGID_PKMNMAKESGROUNDMISS - BATTLESTRINGS_TABLE_START]        = sText_PkmnMakesGroundMiss,
+    [STRINGID_YOUTHROWABALLNOWRIGHT - BATTLESTRINGS_TABLE_START]      = sText_YouThrowABallNowRight,
+    [STRINGID_PKMNSXTOOKATTACK - BATTLESTRINGS_TABLE_START]           = sText_PkmnsXTookAttack,
+    [STRINGID_PKMNCHOSEXASDESTINY - BATTLESTRINGS_TABLE_START]        = sText_PkmnChoseXAsDestiny,
+    [STRINGID_PKMNLOSTFOCUS - BATTLESTRINGS_TABLE_START]              = sText_PkmnLostFocus,
+    [STRINGID_USENEXTPKMN - BATTLESTRINGS_TABLE_START]                = sText_UseNextPkmn,
+    [STRINGID_PKMNFLEDUSINGITS - BATTLESTRINGS_TABLE_START]           = sText_PkmnFledUsingIts,
+    [STRINGID_PKMNFLEDUSING - BATTLESTRINGS_TABLE_START]              = sText_PkmnFledUsing,
+    [STRINGID_PKMNWASDRAGGEDOUT - BATTLESTRINGS_TABLE_START]          = sText_PkmnWasDraggedOut,
+    [STRINGID_PREVENTEDFROMWORKING - BATTLESTRINGS_TABLE_START]       = sText_PreventedFromWorking,
+    [STRINGID_PKMNSITEMNORMALIZEDSTATUS - BATTLESTRINGS_TABLE_START]  = sText_PkmnsItemNormalizedStatus,
+    [STRINGID_TRAINER1USEDITEM - BATTLESTRINGS_TABLE_START]           = sText_Trainer1UsedItem,
+    [STRINGID_BOXISFULL - BATTLESTRINGS_TABLE_START]                  = sText_BoxIsFull,
+    [STRINGID_PKMNAVOIDEDATTACK - BATTLESTRINGS_TABLE_START]          = sText_PkmnAvoidedAttack,
+    [STRINGID_PKMNSXMADEITINEFFECTIVE - BATTLESTRINGS_TABLE_START]    = sText_PkmnsXMadeItIneffective,
+    [STRINGID_PKMNSXPREVENTSFLINCHING - BATTLESTRINGS_TABLE_START]    = sText_PkmnsXPreventsFlinching,
+    [STRINGID_PKMNALREADYHASBURN - BATTLESTRINGS_TABLE_START]         = sText_PkmnAlreadyHasBurn,
+    [STRINGID_STATSWONTDECREASE2 - BATTLESTRINGS_TABLE_START]         = sText_StatsWontDecrease2,
+    [STRINGID_PKMNSXBLOCKSY2 - BATTLESTRINGS_TABLE_START]             = sText_PkmnsXBlocksY2,
+    [STRINGID_PKMNSXWOREOFF - BATTLESTRINGS_TABLE_START]              = sText_PkmnsXWoreOff,
+    [STRINGID_PKMNRAISEDDEFALITTLE - BATTLESTRINGS_TABLE_START]       = sText_PkmnRaisedDefALittle,
+    [STRINGID_PKMNRAISEDSPDEFALITTLE - BATTLESTRINGS_TABLE_START]     = sText_PkmnRaisedSpDefALittle,
+    [STRINGID_THEWALLSHATTERED - BATTLESTRINGS_TABLE_START]           = sText_TheWallShattered,
+    [STRINGID_PKMNSXPREVENTSYSZ - BATTLESTRINGS_TABLE_START]          = sText_PkmnsXPreventsYsZ,
+    [STRINGID_PKMNSXCUREDITSYPROBLEM - BATTLESTRINGS_TABLE_START]     = sText_PkmnsXCuredItsYProblem,
+    [STRINGID_ATTACKERCANTESCAPE - BATTLESTRINGS_TABLE_START]         = sText_AttackerCantEscape,
+    [STRINGID_PKMNOBTAINEDX - BATTLESTRINGS_TABLE_START]              = sText_PkmnObtainedX,
+    [STRINGID_PKMNOBTAINEDX2 - BATTLESTRINGS_TABLE_START]             = sText_PkmnObtainedX2,
+    [STRINGID_PKMNOBTAINEDXYOBTAINEDZ - BATTLESTRINGS_TABLE_START]    = sText_PkmnObtainedXYObtainedZ,
+    [STRINGID_BUTNOEFFECT - BATTLESTRINGS_TABLE_START]                = sText_ButNoEffect,
+    [STRINGID_PKMNSXHADNOEFFECTONY - BATTLESTRINGS_TABLE_START]       = sText_PkmnsXHadNoEffectOnY,
 };
 
 // below are lists of battle string enums and NOT pointers to the strings.
 const u16 gMissStringIds[] =
 {
-    STRINGID_ATTACKMISSED,
-    STRINGID_PKMNPROTECTEDITSELF,
-    STRINGID_PKMNAVOIDEDATTACK,
-    STRINGID_AVOIDEDDAMAGE,
-    STRINGID_PKMNMAKESGROUNDMISS,
+    [B_MSG_MISSED]      = STRINGID_ATTACKMISSED,
+    [B_MSG_PROTECTED]   = STRINGID_PKMNPROTECTEDITSELF,
+    [B_MSG_AVOIDED_ATK] = STRINGID_PKMNAVOIDEDATTACK,
+    [B_MSG_AVOIDED_DMG] = STRINGID_AVOIDEDDAMAGE,
+    [B_MSG_GROUND_MISS] = STRINGID_PKMNMAKESGROUNDMISS,
 };
 
 const u16 gNoEscapeStringIds[] =
 {
-    STRINGID_CANTESCAPE,
-    STRINGID_DONTLEAVEBIRCH,
-    STRINGID_PREVENTSESCAPE,
-    STRINGID_CANTESCAPE2,
-    STRINGID_ATTACKERCANTESCAPE,
+    [B_MSG_CANT_ESCAPE]          = STRINGID_CANTESCAPE,
+    [B_MSG_DONT_LEAVE_BIRCH]     = STRINGID_DONTLEAVEBIRCH,
+    [B_MSG_PREVENTS_ESCAPE]      = STRINGID_PREVENTSESCAPE,
+    [B_MSG_CANT_ESCAPE_2]        = STRINGID_CANTESCAPE2,
+    [B_MSG_ATTACKER_CANT_ESCAPE] = STRINGID_ATTACKERCANTESCAPE,
 };
 
 const u16 gMoveWeatherChangeStringIds[] =
 {
-    STRINGID_STARTEDTORAIN,
-    STRINGID_DOWNPOURSTARTED,
-    STRINGID_BUTITFAILED,
-    STRINGID_SANDSTORMBREWED,
-    STRINGID_SUNLIGHTGOTBRIGHT,
-    STRINGID_STARTEDHAIL,
+    [B_MSG_STARTED_RAIN]      = STRINGID_STARTEDTORAIN,
+    [B_MSG_STARTED_DOWNPOUR]  = STRINGID_DOWNPOURSTARTED,
+    [B_MSG_WEATHER_FAILED]    = STRINGID_BUTITFAILED,
+    [B_MSG_STARTED_SANDSTORM] = STRINGID_SANDSTORMBREWED,
+    [B_MSG_STARTED_SUNLIGHT]  = STRINGID_SUNLIGHTGOTBRIGHT,
+    [B_MSG_STARTED_HAIL]      = STRINGID_STARTEDHAIL,
 };
 
 const u16 gSandStormHailContinuesStringIds[] =
 {
-    STRINGID_SANDSTORMRAGES,
-    STRINGID_HAILCONTINUES,
+    [B_MSG_SANDSTORM] = STRINGID_SANDSTORMRAGES,
+    [B_MSG_HAIL]      = STRINGID_HAILCONTINUES,
 };
 
 const u16 gSandStormHailDmgStringIds[] =
 {
-    STRINGID_PKMNBUFFETEDBYSANDSTORM,
-    STRINGID_PKMNPELTEDBYHAIL,
+    [B_MSG_SANDSTORM] = STRINGID_PKMNBUFFETEDBYSANDSTORM,
+    [B_MSG_HAIL]      = STRINGID_PKMNPELTEDBYHAIL,
 };
 
 const u16 gSandStormHailEndStringIds[] =
 {
-    STRINGID_SANDSTORMSUBSIDED,
-    STRINGID_HAILSTOPPED,
+    [B_MSG_SANDSTORM] = STRINGID_SANDSTORMSUBSIDED,
+    [B_MSG_HAIL]      = STRINGID_HAILSTOPPED,
 };
 
 const u16 gRainContinuesStringIds[] =
 {
-    STRINGID_RAINCONTINUES,
-    STRINGID_DOWNPOURCONTINUES,
-    STRINGID_RAINSTOPPED,
+    [B_MSG_RAIN_CONTINUES]     = STRINGID_RAINCONTINUES,
+    [B_MSG_DOWNPOUR_CONTINUES] = STRINGID_DOWNPOURCONTINUES,
+    [B_MSG_RAIN_STOPPED]       = STRINGID_RAINSTOPPED,
 };
 
 const u16 gProtectLikeUsedStringIds[] =
 {
-    STRINGID_PKMNPROTECTEDITSELF2,
-    STRINGID_PKMNBRACEDITSELF,
-    STRINGID_BUTITFAILED,
+    [B_MSG_PROTECTED_ITSELF] = STRINGID_PKMNPROTECTEDITSELF2,
+    [B_MSG_BRACED_ITSELF]    = STRINGID_PKMNBRACEDITSELF,
+    [B_MSG_PROTECT_FAILED]   = STRINGID_BUTITFAILED,
 };
 
 const u16 gReflectLightScreenSafeguardStringIds[] =
 {
-    STRINGID_BUTITFAILED,
-    STRINGID_PKMNRAISEDDEF,
-    STRINGID_PKMNRAISEDDEFALITTLE,
-    STRINGID_PKMNRAISEDSPDEF,
-    STRINGID_PKMNRAISEDSPDEFALITTLE,
-    STRINGID_PKMNCOVEREDBYVEIL,
+    [B_MSG_SIDE_STATUS_FAILED]     = STRINGID_BUTITFAILED,
+    [B_MSG_SET_REFLECT_SINGLE]     = STRINGID_PKMNRAISEDDEF,
+    [B_MSG_SET_REFLECT_DOUBLE]     = STRINGID_PKMNRAISEDDEFALITTLE,
+    [B_MSG_SET_LIGHTSCREEN_SINGLE] = STRINGID_PKMNRAISEDSPDEF,
+    [B_MSG_SET_LIGHTSCREEN_DOUBLE] = STRINGID_PKMNRAISEDSPDEFALITTLE,
+    [B_MSG_SET_SAFEGUARD]          = STRINGID_PKMNCOVEREDBYVEIL,
 };
 
 const u16 gLeechSeedStringIds[] =
 {
-    STRINGID_PKMNSEEDED,
-    STRINGID_PKMNEVADEDATTACK,
-    STRINGID_ITDOESNTAFFECT,
-    STRINGID_PKMNSAPPEDBYLEECHSEED,
-    STRINGID_ITSUCKEDLIQUIDOOZE,
+    [B_MSG_LEECH_SEED_SET]   = STRINGID_PKMNSEEDED,
+    [B_MSG_LEECH_SEED_MISS]  = STRINGID_PKMNEVADEDATTACK,
+    [B_MSG_LEECH_SEED_FAIL]  = STRINGID_ITDOESNTAFFECT,
+    [B_MSG_LEECH_SEED_DRAIN] = STRINGID_PKMNSAPPEDBYLEECHSEED,
+    [B_MSG_LEECH_SEED_OOZE]  = STRINGID_ITSUCKEDLIQUIDOOZE,
 };
 
 const u16 gRestUsedStringIds[] =
 {
-    STRINGID_PKMNWENTTOSLEEP,
-    STRINGID_PKMNSLEPTHEALTHY,
+    [B_MSG_REST]          = STRINGID_PKMNWENTTOSLEEP,
+    [B_MSG_REST_STATUSED] = STRINGID_PKMNSLEPTHEALTHY,
 };
 
 const u16 gUproarOverTurnStringIds[] =
 {
-    STRINGID_PKMNMAKINGUPROAR,
-    STRINGID_PKMNCALMEDDOWN,
+    [B_MSG_UPROAR_CONTINUES] = STRINGID_PKMNMAKINGUPROAR,
+    [B_MSG_UPROAR_ENDS]      = STRINGID_PKMNCALMEDDOWN,
 };
 
 const u16 gStockpileUsedStringIds[] =
 {
-    STRINGID_PKMNSTOCKPILED,
-    STRINGID_PKMNCANTSTOCKPILE,
+    [B_MSG_STOCKPILED]     = STRINGID_PKMNSTOCKPILED,
+    [B_MSG_CANT_STOCKPILE] = STRINGID_PKMNCANTSTOCKPILE,
 };
 
 const u16 gWokeUpStringIds[] =
 {
-    STRINGID_PKMNWOKEUP,
-    STRINGID_PKMNWOKEUPINUPROAR,
+    [B_MSG_WOKE_UP]        = STRINGID_PKMNWOKEUP,
+    [B_MSG_WOKE_UP_UPROAR] = STRINGID_PKMNWOKEUPINUPROAR,
 };
 
 const u16 gSwallowFailStringIds[] =
 {
-    STRINGID_FAILEDTOSWALLOW,
-    STRINGID_PKMNHPFULL,
+    [B_MSG_SWALLOW_FAILED]  = STRINGID_FAILEDTOSWALLOW,
+    [B_MSG_SWALLOW_FULL_HP] = STRINGID_PKMNHPFULL,
 };
 
 const u16 gUproarAwakeStringIds[] =
 {
-    STRINGID_PKMNCANTSLEEPINUPROAR2,
-    STRINGID_UPROARKEPTPKMNAWAKE,
-    STRINGID_PKMNSTAYEDAWAKEUSING,
+    [B_MSG_CANT_SLEEP_UPROAR]  = STRINGID_PKMNCANTSLEEPINUPROAR2,
+    [B_MSG_UPROAR_KEPT_AWAKE]  = STRINGID_UPROARKEPTPKMNAWAKE,
+    [B_MSG_STAYED_AWAKE_USING] = STRINGID_PKMNSTAYEDAWAKEUSING,
 };
 
 const u16 gStatUpStringIds[] =
 {
-    STRINGID_ATTACKERSSTATROSE,
-    STRINGID_DEFENDERSSTATROSE,
-    STRINGID_STATSWONTINCREASE,
-    STRINGID_EMPTYSTRING3,
-    STRINGID_USINGITEMSTATOFPKMNROSE,
-    STRINGID_PKMNUSEDXTOGETPUMPED,
+    [B_MSG_ATTACKER_STAT_ROSE] = STRINGID_ATTACKERSSTATROSE,
+    [B_MSG_DEFENDER_STAT_ROSE] = STRINGID_DEFENDERSSTATROSE,
+    [B_MSG_STAT_WONT_INCREASE] = STRINGID_STATSWONTINCREASE,
+    [B_MSG_STAT_ROSE_EMPTY]    = STRINGID_EMPTYSTRING3,
+    [B_MSG_STAT_ROSE_ITEM]     = STRINGID_USINGITEMSTATOFPKMNROSE,
+    [B_MSG_USED_DIRE_HIT]      = STRINGID_PKMNUSEDXTOGETPUMPED,
 };
 
 const u16 gStatDownStringIds[] =
 {
-    STRINGID_ATTACKERSSTATFELL,
-    STRINGID_DEFENDERSSTATFELL,
-    STRINGID_STATSWONTDECREASE,
-    STRINGID_EMPTYSTRING3,
+    [B_MSG_ATTACKER_STAT_FELL] = STRINGID_ATTACKERSSTATFELL,
+    [B_MSG_DEFENDER_STAT_FELL] = STRINGID_DEFENDERSSTATFELL,
+    [B_MSG_STAT_WONT_DECREASE] = STRINGID_STATSWONTDECREASE,
+    [B_MSG_STAT_FELL_EMPTY]    = STRINGID_EMPTYSTRING3,
 };
 
 const u16 gFirstTurnOfTwoStringIds[] =
 {
-    STRINGID_PKMNWHIPPEDWHIRLWIND,
-    STRINGID_PKMNTOOKSUNLIGHT,
-    STRINGID_PKMNLOWEREDHEAD,
-    STRINGID_PKMNISGLOWING,
-    STRINGID_PKMNFLEWHIGH,
-    STRINGID_PKMNDUGHOLE,
-    STRINGID_PKMNHIDUNDERWATER,
-    STRINGID_PKMNSPRANGUP,
+    [B_MSG_TURN1_RAZOR_WIND] = STRINGID_PKMNWHIPPEDWHIRLWIND,
+    [B_MSG_TURN1_SOLAR_BEAM] = STRINGID_PKMNTOOKSUNLIGHT,
+    [B_MSG_TURN1_SKULL_BASH] = STRINGID_PKMNLOWEREDHEAD,
+    [B_MSG_TURN1_SKY_ATTACK] = STRINGID_PKMNISGLOWING,
+    [B_MSG_TURN1_FLY]        = STRINGID_PKMNFLEWHIGH,
+    [B_MSG_TURN1_DIG]        = STRINGID_PKMNDUGHOLE,
+    [B_MSG_TURN1_DIVE]       = STRINGID_PKMNHIDUNDERWATER,
+    [B_MSG_TURN1_BOUNCE]     = STRINGID_PKMNSPRANGUP,
 };
 
-const u16 gWrappedStringIds[] =
+const u16 gWrappedStringIds[NUM_TRAPPING_MOVES] =
 {
     STRINGID_PKMNSQUEEZEDBYBIND,
     STRINGID_PKMNWRAPPEDBY,
@@ -1021,62 +1021,62 @@ const u16 gWrappedStringIds[] =
 
 const u16 gMistUsedStringIds[] =
 {
-    STRINGID_PKMNSHROUDEDINMIST,
-    STRINGID_BUTITFAILED,
+    [B_MSG_SET_MIST]    = STRINGID_PKMNSHROUDEDINMIST,
+    [B_MSG_MIST_FAILED] = STRINGID_BUTITFAILED,
 };
 
 const u16 gFocusEnergyUsedStringIds[] =
 {
-    STRINGID_PKMNGETTINGPUMPED,
-    STRINGID_BUTITFAILED,
+    [B_MSG_GETTING_PUMPED]      = STRINGID_PKMNGETTINGPUMPED,
+    [B_MSG_FOCUS_ENERGY_FAILED] = STRINGID_BUTITFAILED,
 };
 
 const u16 gTransformUsedStringIds[] =
 {
-    STRINGID_PKMNTRANSFORMEDINTO,
-    STRINGID_BUTITFAILED,
+    [B_MSG_TRANSFORMED]      = STRINGID_PKMNTRANSFORMEDINTO,
+    [B_MSG_TRANSFORM_FAILED] = STRINGID_BUTITFAILED,
 };
 
 const u16 gSubstituteUsedStringIds[] =
 {
-    STRINGID_PKMNMADESUBSTITUTE,
-    STRINGID_TOOWEAKFORSUBSTITUTE,
+    [B_MSG_SET_SUBSTITUTE]    = STRINGID_PKMNMADESUBSTITUTE,
+    [B_MSG_SUBSTITUTE_FAILED] = STRINGID_TOOWEAKFORSUBSTITUTE,
 };
 
 const u16 gGotPoisonedStringIds[] =
 {
-    STRINGID_PKMNWASPOISONED,
-    STRINGID_PKMNPOISONEDBY,
+    [B_MSG_STATUSED]            = STRINGID_PKMNWASPOISONED,
+    [B_MSG_STATUSED_BY_ABILITY] = STRINGID_PKMNPOISONEDBY,
 };
 
 const u16 gGotParalyzedStringIds[] =
 {
-    STRINGID_PKMNWASPARALYZED,
-    STRINGID_PKMNWASPARALYZEDBY,
+    [B_MSG_STATUSED]            = STRINGID_PKMNWASPARALYZED,
+    [B_MSG_STATUSED_BY_ABILITY] = STRINGID_PKMNWASPARALYZEDBY,
 };
 
 const u16 gFellAsleepStringIds[] =
 {
-    STRINGID_PKMNFELLASLEEP,
-    STRINGID_PKMNMADESLEEP,
+    [B_MSG_STATUSED]            = STRINGID_PKMNFELLASLEEP,
+    [B_MSG_STATUSED_BY_ABILITY] = STRINGID_PKMNMADESLEEP,
 };
 
 const u16 gGotBurnedStringIds[] =
 {
-    STRINGID_PKMNWASBURNED,
-    STRINGID_PKMNBURNEDBY,
+    [B_MSG_STATUSED]            = STRINGID_PKMNWASBURNED,
+    [B_MSG_STATUSED_BY_ABILITY] = STRINGID_PKMNBURNEDBY,
 };
 
 const u16 gGotFrozenStringIds[] =
 {
-    STRINGID_PKMNWASFROZEN,
-    STRINGID_PKMNFROZENBY,
+    [B_MSG_STATUSED]            = STRINGID_PKMNWASFROZEN,
+    [B_MSG_STATUSED_BY_ABILITY] = STRINGID_PKMNFROZENBY,
 };
 
 const u16 gGotDefrostedStringIds[] =
 {
-    STRINGID_PKMNWASDEFROSTED2,
-    STRINGID_PKMNWASDEFROSTEDBY,
+    [B_MSG_DEFROSTED]         = STRINGID_PKMNWASDEFROSTED2,
+    [B_MSG_DEFROSTED_BY_MOVE] = STRINGID_PKMNWASDEFROSTEDBY,
 };
 
 const u16 gKOFailedStringIds[] =
@@ -1089,131 +1089,131 @@ const u16 gKOFailedStringIds[] =
 
 const u16 gAbsorbDrainStringIds[] =
 {
-    STRINGID_PKMNENERGYDRAINED,
-    STRINGID_ITSUCKEDLIQUIDOOZE,
+    [B_MSG_ABSORB]      = STRINGID_PKMNENERGYDRAINED,
+    [B_MSG_ABSORB_OOZE] = STRINGID_ITSUCKEDLIQUIDOOZE,
 };
 
 const u16 gSportsUsedStringIds[] =
 {
-    STRINGID_ELECTRICITYWEAKENED,
-    STRINGID_FIREWEAKENED,
+    [B_MSG_WEAKEN_ELECTRIC] = STRINGID_ELECTRICITYWEAKENED,
+    [B_MSG_WEAKEN_FIRE]     = STRINGID_FIREWEAKENED,
 };
 
 const u16 gPartyStatusHealStringIds[] =
 {
-    STRINGID_BELLCHIMED,
-    STRINGID_BELLCHIMED,
-    STRINGID_BELLCHIMED,
-    STRINGID_BELLCHIMED,
-    STRINGID_SOOTHINGAROMA,
+    [B_MSG_BELL]                     = STRINGID_BELLCHIMED,
+    [B_MSG_BELL_SOUNDPROOF_ATTACKER] = STRINGID_BELLCHIMED,
+    [B_MSG_BELL_SOUNDPROOF_PARTNER]  = STRINGID_BELLCHIMED,
+    [B_MSG_BELL_BOTH_SOUNDPROOF]     = STRINGID_BELLCHIMED,
+    [B_MSG_SOOTHING_AROMA]           = STRINGID_SOOTHINGAROMA,
 };
 
 const u16 gFutureMoveUsedStringIds[] =
 {
-    STRINGID_PKMNFORESAWATTACK,
-    STRINGID_PKMNCHOSEXASDESTINY,
+    [B_MSG_FUTURE_SIGHT] = STRINGID_PKMNFORESAWATTACK,
+    [B_MSG_DOOM_DESIRE]  = STRINGID_PKMNCHOSEXASDESTINY,
 };
 
 const u16 gBallEscapeStringIds[] =
 {
-    STRINGID_PKMNBROKEFREE,
-    STRINGID_ITAPPEAREDCAUGHT,
-    STRINGID_AARGHALMOSTHADIT,
-    STRINGID_SHOOTSOCLOSE,
+    [BALL_NO_SHAKES]     = STRINGID_PKMNBROKEFREE,
+    [BALL_1_SHAKE]       = STRINGID_ITAPPEAREDCAUGHT,
+    [BALL_2_SHAKES]      = STRINGID_AARGHALMOSTHADIT,
+    [BALL_3_SHAKES_FAIL] = STRINGID_SHOOTSOCLOSE,
 };
 
 const u16 gWeatherStartsStringIds[] =
 {
-    STRINGID_ITISRAINING,
-    STRINGID_ITISRAINING,
-    STRINGID_ITISRAINING,
-    STRINGID_ITISRAINING,
-    STRINGID_ITISRAINING,
-    STRINGID_ITISRAINING,
-    STRINGID_ITISRAINING,
-    STRINGID_ITISRAINING,
-    STRINGID_SANDSTORMISRAGING,
-    STRINGID_ITISRAINING,
-    STRINGID_ITISRAINING,
-    STRINGID_ITISRAINING,
-    STRINGID_SUNLIGHTSTRONG,
-    STRINGID_ITISRAINING,
-    STRINGID_ITISRAINING,
-    STRINGID_ITISRAINING,
+    [WEATHER_NONE]               = STRINGID_ITISRAINING,
+    [WEATHER_SUNNY_CLOUDS]       = STRINGID_ITISRAINING,
+    [WEATHER_SUNNY]              = STRINGID_ITISRAINING,
+    [WEATHER_RAIN]               = STRINGID_ITISRAINING,
+    [WEATHER_SNOW]               = STRINGID_ITISRAINING,
+    [WEATHER_RAIN_THUNDERSTORM]  = STRINGID_ITISRAINING,
+    [WEATHER_FOG_HORIZONTAL]     = STRINGID_ITISRAINING,
+    [WEATHER_VOLCANIC_ASH]       = STRINGID_ITISRAINING,
+    [WEATHER_SANDSTORM]          = STRINGID_SANDSTORMISRAGING,
+    [WEATHER_FOG_DIAGONAL]       = STRINGID_ITISRAINING,
+    [WEATHER_UNDERWATER]         = STRINGID_ITISRAINING,
+    [WEATHER_SHADE]              = STRINGID_ITISRAINING,
+    [WEATHER_DROUGHT]            = STRINGID_SUNLIGHTSTRONG,
+    [WEATHER_DOWNPOUR]           = STRINGID_ITISRAINING,
+    [WEATHER_UNDERWATER_BUBBLES] = STRINGID_ITISRAINING,
+    [15]                         = STRINGID_ITISRAINING,
 };
 
 const u16 gInobedientStringIds[] =
 {
-    STRINGID_PKMNLOAFING,
-    STRINGID_PKMNWONTOBEY,
-    STRINGID_PKMNTURNEDAWAY,
-    STRINGID_PKMNPRETENDNOTNOTICE,
+    [B_MSG_LOAFING]            = STRINGID_PKMNLOAFING,
+    [B_MSG_WONT_OBEY]          = STRINGID_PKMNWONTOBEY,
+    [B_MSG_TURNED_AWAY]        = STRINGID_PKMNTURNEDAWAY,
+    [B_MSG_PRETEND_NOT_NOTICE] = STRINGID_PKMNPRETENDNOTNOTICE,
 };
 
 const u16 gSafariGetNearStringIds[] =
 {
-    STRINGID_CREPTCLOSER,
-    STRINGID_CANTGETCLOSER,
+    [B_MSG_CREPT_CLOSER]    = STRINGID_CREPTCLOSER,
+    [B_MSG_CANT_GET_CLOSER] = STRINGID_CANTGETCLOSER,
 };
 
 const u16 gSafariPokeblockResultStringIds[] =
 {
-    STRINGID_PKMNCURIOUSABOUTX,
-    STRINGID_PKMNENTHRALLEDBYX,
-    STRINGID_PKMNIGNOREDX,
+    [B_MSG_MON_CURIOUS]    = STRINGID_PKMNCURIOUSABOUTX,
+    [B_MSG_MON_ENTHRALLED] = STRINGID_PKMNENTHRALLEDBYX,
+    [B_MSG_MON_IGNORED]    = STRINGID_PKMNIGNOREDX,
 };
 
 const u16 gTrainerItemCuredStatusStringIds[] =
 {
-    STRINGID_PKMNSITEMSNAPPEDOUT,
-    STRINGID_PKMNSITEMCUREDPARALYSIS,
-    STRINGID_PKMNSITEMDEFROSTEDIT,
-    STRINGID_PKMNSITEMHEALEDBURN,
-    STRINGID_PKMNSITEMCUREDPOISON,
-    STRINGID_PKMNSITEMWOKEIT,
+    [AI_HEAL_CONFUSION] = STRINGID_PKMNSITEMSNAPPEDOUT,
+    [AI_HEAL_PARALYSIS] = STRINGID_PKMNSITEMCUREDPARALYSIS,
+    [AI_HEAL_FREEZE]    = STRINGID_PKMNSITEMDEFROSTEDIT,
+    [AI_HEAL_BURN]      = STRINGID_PKMNSITEMHEALEDBURN,
+    [AI_HEAL_POISON]    = STRINGID_PKMNSITEMCUREDPOISON,
+    [AI_HEAL_SLEEP]     = STRINGID_PKMNSITEMWOKEIT,
 };
 
 const u16 gBerryEffectStringIds[] =
 {
-    STRINGID_PKMNSITEMCUREDPROBLEM,
-    STRINGID_PKMNSITEMNORMALIZEDSTATUS,
+    [B_MSG_CURED_PROBLEM]     = STRINGID_PKMNSITEMCUREDPROBLEM,
+    [B_MSG_NORMALIZED_STATUS] = STRINGID_PKMNSITEMNORMALIZEDSTATUS,
 };
 
 const u16 gBRNPreventionStringIds[] =
 {
-    STRINGID_PKMNSXPREVENTSBURNS,
-    STRINGID_PKMNSXPREVENTSYSZ,
-    STRINGID_PKMNSXHADNOEFFECTONY,
+    [B_MSG_ABILITY_PREVENTS_MOVE_STATUS]    = STRINGID_PKMNSXPREVENTSBURNS,
+    [B_MSG_ABILITY_PREVENTS_ABILITY_STATUS] = STRINGID_PKMNSXPREVENTSYSZ,
+    [B_MSG_STATUS_HAD_NO_EFFECT]            = STRINGID_PKMNSXHADNOEFFECTONY,
 };
 
 const u16 gPRLZPreventionStringIds[] =
 {
-    STRINGID_PKMNPREVENTSPARALYSISWITH,
-    STRINGID_PKMNSXPREVENTSYSZ,
-    STRINGID_PKMNSXHADNOEFFECTONY,
+    [B_MSG_ABILITY_PREVENTS_MOVE_STATUS]    = STRINGID_PKMNPREVENTSPARALYSISWITH,
+    [B_MSG_ABILITY_PREVENTS_ABILITY_STATUS] = STRINGID_PKMNSXPREVENTSYSZ,
+    [B_MSG_STATUS_HAD_NO_EFFECT]            = STRINGID_PKMNSXHADNOEFFECTONY,
 };
 
 const u16 gPSNPreventionStringIds[] =
 {
-    STRINGID_PKMNPREVENTSPOISONINGWITH,
-    STRINGID_PKMNSXPREVENTSYSZ,
-    STRINGID_PKMNSXHADNOEFFECTONY,
+    [B_MSG_ABILITY_PREVENTS_MOVE_STATUS]    = STRINGID_PKMNPREVENTSPOISONINGWITH,
+    [B_MSG_ABILITY_PREVENTS_ABILITY_STATUS] = STRINGID_PKMNSXPREVENTSYSZ,
+    [B_MSG_STATUS_HAD_NO_EFFECT]            = STRINGID_PKMNSXHADNOEFFECTONY,
 };
 
 const u16 gItemSwapStringIds[] =
 {
-    STRINGID_PKMNOBTAINEDX,
-    STRINGID_PKMNOBTAINEDX2,
-    STRINGID_PKMNOBTAINEDXYOBTAINEDZ,
+    [B_MSG_ITEM_SWAP_TAKEN] = STRINGID_PKMNOBTAINEDX,
+    [B_MSG_ITEM_SWAP_GIVEN] = STRINGID_PKMNOBTAINEDX2,
+    [B_MSG_ITEM_SWAP_BOTH]  = STRINGID_PKMNOBTAINEDXYOBTAINEDZ,
 };
 
 const u16 gFlashFireStringIds[] =
 {
-    STRINGID_PKMNRAISEDFIREPOWERWITH,
-    STRINGID_PKMNSXMADEYINEFFECTIVE,
+    [B_MSG_FLASH_FIRE_BOOST]    = STRINGID_PKMNRAISEDFIREPOWERWITH,
+    [B_MSG_FLASH_FIRE_NO_BOOST] = STRINGID_PKMNSXMADEYINEFFECTIVE,
 };
 
-const u16 gTrappingMoves[] =
+const u16 gTrappingMoves[NUM_TRAPPING_MOVES + 1] =
 {
     MOVE_BIND,
     MOVE_WRAP,
@@ -1234,24 +1234,24 @@ const u8 *const gStatNamesTable2[] =
     sText_Speed,
 };
 
-static const u8 *const sATypeMove_Table[] =
+static const u8 *const sATypeMove_Table[NUMBER_OF_MON_TYPES] =
 {
-    BattleText_Normal,
-    BattleText_Fighting,
-    BattleText_Flying,
-    BattleText_Poison,
-    BattleText_Ground,
-    BattleText_Rock,
-    BattleText_Bug,
-    BattleText_Ghost,
-    BattleText_Steel,
-    BattleText_Typeless,
-    BattleText_Fire,
-    BattleText_Water,
-    BattleText_Grass,
-    BattleText_Electric,
-    BattleText_Psychic,
-    BattleText_Ice,
-    BattleText_Dragon,
-    BattleText_Dark,
+    [TYPE_NORMAL]   = BattleText_Normal,
+    [TYPE_FIGHTING] = BattleText_Fighting,
+    [TYPE_FLYING]   = BattleText_Flying,
+    [TYPE_POISON]   = BattleText_Poison,
+    [TYPE_GROUND]   = BattleText_Ground,
+    [TYPE_ROCK]     = BattleText_Rock,
+    [TYPE_BUG]      = BattleText_Bug,
+    [TYPE_GHOST]    = BattleText_Ghost,
+    [TYPE_STEEL]    = BattleText_Steel,
+    [TYPE_MYSTERY]  = BattleText_Typeless,
+    [TYPE_FIRE]     = BattleText_Fire,
+    [TYPE_WATER]    = BattleText_Water,
+    [TYPE_GRASS]    = BattleText_Grass,
+    [TYPE_ELECTRIC] = BattleText_Electric,
+    [TYPE_PSYCHIC]  = BattleText_Psychic,
+    [TYPE_ICE]      = BattleText_Ice,
+    [TYPE_DRAGON]   = BattleText_Dragon,
+    [TYPE_DARK]     = BattleText_Dark,
 };
