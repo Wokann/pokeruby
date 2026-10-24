@@ -1,13 +1,14 @@
 #include "global.h"
 #include "coins.h"
 #include "constants/coins.h"
+#include "constants/characters.h"
 #include "menu.h"
 #include "string_util.h"
 #include "strings.h"
 
 void UpdateCoinsWindow(s32 coins, u8 x, u8 y)
 {
-    PrintCoins(coins, 4, x + 2, y + 1);
+    PrintCoins(coins, MAX_COIN_DIGITS, x + 2, y + 1);
 }
 
 void ShowCoinsWindow(u32 coinAmount, u8 x, u8 y)
@@ -36,12 +37,12 @@ void PrintCoins(s32 coins, u8 b, u8 x, u8 y)
     if (foo)
     {
         ptr[0] = EXT_CTRL_CODE_BEGIN;
-        ptr[1] = 0x11;
+        ptr[1] = EXT_CTRL_CODE_CLEAR;
         ptr[2] = 8 - (foo);
         ptr += 3;
     }
     ptr[0] = EXT_CTRL_CODE_BEGIN;
-    ptr[1] = 0x11;
+    ptr[1] = EXT_CTRL_CODE_CLEAR;
     ptr[2] = (b - StringLength(string)) * 6;
     ptr += 3;
     StringCopy(ptr, string);
