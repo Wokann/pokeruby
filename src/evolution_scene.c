@@ -21,6 +21,9 @@
 #include "menu.h"
 #include "pokedex.h"
 #include "constants/species.h"
+#include "constants/battle_string_ids.h"
+#include "constants/items.h"
+#include "constants/moves.h"
 #include "sound.h"
 #include "constants/songs.h"
 #include "overworld.h"
@@ -113,8 +116,8 @@ static void CB2_BeginEvolutionScene(void)
 #define tEvoWasStopped      data[11]
 #define tPartyId            data[12]
 
-#define TASK_BIT_CAN_STOP       0x1
-#define TASK_BIT_LEARN_MOVE     0x80
+#define TASK_BIT_CAN_STOP       (1 << 0)
+#define TASK_BIT_LEARN_MOVE     (1 << 7)
 
 static void Task_BeginEvolutionScene(u8 taskId)
 {
@@ -122,7 +125,7 @@ static void Task_BeginEvolutionScene(u8 taskId)
     switch (gTasks[taskId].tState)
     {
     case 0:
-        BeginNormalPaletteFade(0xFFFFFFFF, 0, 0, 16, RGB(0, 0, 0));
+        BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
         gTasks[taskId].tState++;
         break;
     case 1:
@@ -152,8 +155,8 @@ void BeginEvolutionScene(struct Pokemon* mon, u16 postEvoSpecies, bool8 canStopE
 {
     u8 taskId = CreateTask(Task_BeginEvolutionScene, 0);
     gTasks[taskId].tState = 0;
-    gTasks[taskId].tMonPtrLo = (u32)(mon);
-    gTasks[taskId].tMonPtrHi = (u32)(mon) >> 0x10;
+    gTasks[taskId].tMonPtrLo = LOHALF((u32)mon);
+    gTasks[taskId].tMonPtrHi = HIHALF((u32)mon);
     gTasks[taskId].tPostEvoSpecies = postEvoSpecies;
     gTasks[taskId].tCanStop = canStopEvo;
     gTasks[taskId].tPartyId = partyId;
@@ -162,7 +165,7 @@ void BeginEvolutionScene(struct Pokemon* mon, u16 postEvoSpecies, bool8 canStopE
 
 void EvolutionScene(struct Pokemon* mon, u16 postEvoSpecies, bool8 canStopEvo, u8 partyId)
 {
-    u8 name[20];
+    u8 name[POKEMON_NAME_BUFFER_SIZE];
     u16 currSpecies;
     u32 trainerId, personality;
     const struct CompressedSpritePalette** pokePal;
@@ -215,11 +218,11 @@ void EvolutionScene(struct Pokemon* mon, u16 postEvoSpecies, bool8 canStopEvo, u
                              gMonFrontPicCoords[currSpecies].size,
                              gMonFrontPicCoords[currSpecies].y_offset,
                              (void*)EWRAM,
-                             gMonSpriteGfx_Sprite_ptr[1], currSpecies);
+                             gMonSpriteGfx_Sprite_ptr[B_POSITION_OPPONENT_LEFT], currSpecies);
     pokePal = (void*) GetMonSpritePalStructFromOtIdPersonality(currSpecies, trainerId, personality);
-    LoadCompressedPalette(*pokePal, 0x110, 0x20);
+    LoadCompressedPalette(*pokePal, OBJ_PLTT_ID(1), PLTT_SIZE_4BPP);
 
-    SetMultiuseSpriteTemplateToPokemon(currSpecies, 1);
+    SetMultiuseSpriteTemplateToPokemon(currSpecies, B_POSITION_OPPONENT_LEFT);
     gMultiuseSpriteTemplate.affineAnims = gDummySpriteAffineAnimTable;
     sEvoInfo.preEvoSpriteId = id = CreateSprite(&gMultiuseSpriteTemplate, 120, 64, 30);
 
@@ -232,11 +235,11 @@ void EvolutionScene(struct Pokemon* mon, u16 postEvoSpecies, bool8 canStopEvo, u
                              gMonFrontPicCoords[postEvoSpecies].size,
                              gMonFrontPicCoords[postEvoSpecies].y_offset,
                              (void*)EWRAM,
-                             gMonSpriteGfx_Sprite_ptr[3], postEvoSpecies);
+                             gMonSpriteGfx_Sprite_ptr[B_POSITION_OPPONENT_RIGHT], postEvoSpecies);
     pokePal = (void*) GetMonSpritePalStructFromOtIdPersonality(postEvoSpecies, trainerId, personality);
-    LoadCompressedPalette(*pokePal, 0x120, 0x20);
+    LoadCompressedPalette(*pokePal, OBJ_PLTT_ID(2), PLTT_SIZE_4BPP);
 
-    SetMultiuseSpriteTemplateToPokemon(postEvoSpecies, 3);
+    SetMultiuseSpriteTemplateToPokemon(postEvoSpecies, B_POSITION_OPPONENT_RIGHT);
     gMultiuseSpriteTemplate.affineAnims = gDummySpriteAffineAnimTable;
     sEvoInfo.postEvoSpriteId = id = CreateSprite(&gMultiuseSpriteTemplate, 120, 64, 30);
     gSprites[id].callback = SpriteCallbackDummy_2;
@@ -249,14 +252,14 @@ void EvolutionScene(struct Pokemon* mon, u16 postEvoSpecies, bool8 canStopEvo, u
     gTasks[id].tState = 0;
     gTasks[id].tPreEvoSpecies = currSpecies;
     gTasks[id].tPostEvoSpecies = postEvoSpecies;
-    gTasks[id].tMonPtrLo = (u32)(mon);
-    gTasks[id].tMonPtrHi = (u32)(mon) >> 0x10;
+    gTasks[id].tMonPtrLo = LOHALF((u32)mon);
+    gTasks[id].tMonPtrHi = HIHALF((u32)mon);
     gTasks[id].tCanStop = canStopEvo;
     gTasks[id].tLearnsFirstMove = TRUE;
     gTasks[id].tEvoWasStopped = FALSE;
     gTasks[id].tPartyId = partyId;
 
-    memcpy((void *)(EWRAM + 0x9000), &gPlttBufferUnfaded[0x20], 0x60);
+    memcpy((void *)(EWRAM + 0x9000), &gPlttBufferUnfaded[BG_PLTT_ID(2)], 3 * PLTT_SIZE_4BPP);
 
     REG_DISPCNT = DISPCNT_OBJ_ON | DISPCNT_BG_ALL_ON | DISPCNT_OBJ_1D_MAP;
     SetHBlankCallback(EvoDummyFunc);
@@ -312,11 +315,11 @@ static void CB2_EvolutionSceneLoadGraphics(void)
                              gMonFrontPicCoords[postEvoSpecies].size,
                              gMonFrontPicCoords[postEvoSpecies].y_offset,
                              (void*)EWRAM,
-                             gMonSpriteGfx_Sprite_ptr[3], postEvoSpecies);
+                             gMonSpriteGfx_Sprite_ptr[B_POSITION_OPPONENT_RIGHT], postEvoSpecies);
     pokePal = (void*) GetMonSpritePalStructFromOtIdPersonality(postEvoSpecies, trainerId, personality);
-    LoadCompressedPalette(*pokePal, 0x120, 0x20);
+    LoadCompressedPalette(*pokePal, OBJ_PLTT_ID(2), PLTT_SIZE_4BPP);
 
-    SetMultiuseSpriteTemplateToPokemon(postEvoSpecies, 3);
+    SetMultiuseSpriteTemplateToPokemon(postEvoSpecies, B_POSITION_OPPONENT_RIGHT);
     gMultiuseSpriteTemplate.affineAnims = gDummySpriteAffineAnimTable;
     sEvoInfo.postEvoSpriteId = id = CreateSprite(&gMultiuseSpriteTemplate, 120, 64, 30);
 
@@ -327,7 +330,7 @@ static void CB2_EvolutionSceneLoadGraphics(void)
     SetHBlankCallback(EvoDummyFunc);
     SetVBlankCallback(VBlankCB_EvolutionScene);
     SetMainCallback2(CB2_EvolutionSceneUpdate);
-    BeginNormalPaletteFade(0xFFFFFFFF, 0, 16, 0, RGB(0, 0, 0));
+    BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
 }
 
 static void CB2_TradeEvolutionSceneLoadGraphics(void)
@@ -382,9 +385,9 @@ static void CB2_TradeEvolutionSceneLoadGraphics(void)
                                      gMonFrontPicCoords[postEvoSpecies].size,
                                      gMonFrontPicCoords[postEvoSpecies].y_offset,
                                      (void*)EWRAM,
-                                     gMonSpriteGfx_Sprite_ptr[3], postEvoSpecies);
+                                     gMonSpriteGfx_Sprite_ptr[B_POSITION_OPPONENT_RIGHT], postEvoSpecies);
             pokePal = (void*) GetMonSpritePalStructFromOtIdPersonality(postEvoSpecies, trainerId, personality);
-            LoadCompressedPalette(*pokePal, 0x120, 0x20);
+            LoadCompressedPalette(*pokePal, OBJ_PLTT_ID(2), PLTT_SIZE_4BPP);
             gMain.state++;
         }
         break;
@@ -392,7 +395,7 @@ static void CB2_TradeEvolutionSceneLoadGraphics(void)
         {
             u8 id;
 
-            SetMultiuseSpriteTemplateToPokemon(postEvoSpecies, 3);
+            SetMultiuseSpriteTemplateToPokemon(postEvoSpecies, B_POSITION_OPPONENT_RIGHT);
             gMultiuseSpriteTemplate.affineAnims = gDummySpriteAffineAnimTable;
             sEvoInfo.postEvoSpriteId = id = CreateSprite(&gMultiuseSpriteTemplate, 120, 64, 30);
 
@@ -402,7 +405,7 @@ static void CB2_TradeEvolutionSceneLoadGraphics(void)
         }
         break;
     case 6:
-        BeginNormalPaletteFade(0xFFFFFFFF, 0, 16, 0, RGB(0, 0, 0));
+        BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
         SetMainCallback2(CB2_TradeEvolutionSceneUpdate);
         REG_DISPCNT = DISPCNT_OBJ_ON | DISPCNT_BG0_ON | DISPCNT_BG1_ON | DISPCNT_OBJ_1D_MAP;
         break;
@@ -411,7 +414,7 @@ static void CB2_TradeEvolutionSceneLoadGraphics(void)
 
 void TradeEvolutionScene(struct Pokemon* mon, u16 postEvoSpecies, u8 preEvoSpriteId, u8 partyId)
 {
-    u8 name[20];
+    u8 name[POKEMON_NAME_BUFFER_SIZE];
     u16 currSpecies;
     u32 trainerId, personality;
     const struct CompressedSpritePalette** pokePal;
@@ -432,11 +435,11 @@ void TradeEvolutionScene(struct Pokemon* mon, u16 postEvoSpecies, u8 preEvoSprit
                              gMonFrontPicCoords[postEvoSpecies].size,
                              gMonFrontPicCoords[postEvoSpecies].y_offset,
                              (void*)EWRAM,
-                             gMonSpriteGfx_Sprite_ptr[1], postEvoSpecies);
+                             gMonSpriteGfx_Sprite_ptr[B_POSITION_OPPONENT_LEFT], postEvoSpecies);
     pokePal = (void*) GetMonSpritePalStructFromOtIdPersonality(postEvoSpecies, trainerId, personality);
-    LoadCompressedPalette(*pokePal, 0x120, 0x20);
+    LoadCompressedPalette(*pokePal, OBJ_PLTT_ID(2), PLTT_SIZE_4BPP);
 
-    SetMultiuseSpriteTemplateToPokemon(postEvoSpecies, 1);
+    SetMultiuseSpriteTemplateToPokemon(postEvoSpecies, B_POSITION_OPPONENT_LEFT);
     gMultiuseSpriteTemplate.affineAnims = gDummySpriteAffineAnimTable;
     sEvoInfo.postEvoSpriteId = id = CreateSprite(&gMultiuseSpriteTemplate, 120, 64, 30);
 
@@ -450,8 +453,8 @@ void TradeEvolutionScene(struct Pokemon* mon, u16 postEvoSpecies, u8 preEvoSprit
     gTasks[id].tState = 0;
     gTasks[id].tPreEvoSpecies = currSpecies;
     gTasks[id].tPostEvoSpecies = postEvoSpecies;
-    gTasks[id].tMonPtrLo = (u32)(mon);
-    gTasks[id].tMonPtrHi = (u32)(mon) >> 0x10;
+    gTasks[id].tMonPtrLo = LOHALF((u32)mon);
+    gTasks[id].tMonPtrHi = HIHALF((u32)mon);
     gTasks[id].tLearnsFirstMove = TRUE;
     gTasks[id].tEvoWasStopped = FALSE;
     gTasks[id].tPartyId = partyId;
@@ -481,7 +484,7 @@ static void CreateShedinja(u16 preEvoSpecies, struct Pokemon* mon)
 {
     u32 data = 0;
 
-    if (gEvolutionTable[preEvoSpecies][0].method == EVO_LEVEL_NINJASK && gPlayerPartyCount < 6)
+    if (gEvolutionTable[preEvoSpecies][0].method == EVO_LEVEL_NINJASK && gPlayerPartyCount < PARTY_SIZE)
     {
         s32 i;
         struct Pokemon* shedinja = &gPlayerParty[gPlayerPartyCount];
@@ -492,19 +495,19 @@ static void CreateShedinja(u16 preEvoSpecies, struct Pokemon* mon)
         SetMonData(shedinja, MON_DATA_HELD_ITEM, (void*)&data);
         SetMonData(shedinja, MON_DATA_MARKINGS, (void*)&data);
         SetMonData(shedinja, MON_DATA_ENCRYPT_SEPARATOR, (void*)&data);
-        for (i = MON_DATA_COOL_RIBBON; i < MON_DATA_COOL_RIBBON + 5; i++)
+        for (i = MON_DATA_COOL_RIBBON; i < MON_DATA_COOL_RIBBON + CONTEST_CATEGORIES_COUNT; i++)
             SetMonData(shedinja, i, (void*)&data);
         for (i = MON_DATA_CHAMPION_RIBBON; i <= MON_DATA_EVENT_LEGAL; i++)
             SetMonData(shedinja, i, (void*)&data);
         SetMonData(shedinja, MON_DATA_STATUS, (void*)&data);
-        data = 0xFF;
+        data = MAIL_NONE;
         SetMonData(shedinja, MON_DATA_MAIL, (void*)&data);
 
         CalculateMonStats(shedinja);
         CalculatePlayerPartyCount();
 
-        GetSetPokedexFlag(SpeciesToNationalPokedexNum(gEvolutionTable[preEvoSpecies][1].targetSpecies), 2);
-        GetSetPokedexFlag(SpeciesToNationalPokedexNum(gEvolutionTable[preEvoSpecies][1].targetSpecies), 3);
+        GetSetPokedexFlag(SpeciesToNationalPokedexNum(gEvolutionTable[preEvoSpecies][1].targetSpecies), FLAG_SET_SEEN);
+        GetSetPokedexFlag(SpeciesToNationalPokedexNum(gEvolutionTable[preEvoSpecies][1].targetSpecies), FLAG_SET_CAUGHT);
 
         if (GetMonData(shedinja, MON_DATA_SPECIES) == SPECIES_SHEDINJA
             && GetMonData(shedinja, MON_DATA_LANGUAGE) == LANGUAGE_JAPANESE
@@ -512,6 +515,31 @@ static void CreateShedinja(u16 preEvoSpecies, struct Pokemon* mon)
                 SetMonData(shedinja, MON_DATA_NICKNAME, sText_ShedinjaJapaneseName);
     }
 }
+
+// Shared state roles and IDs; Ruby's other evolution stages differ.
+enum {
+    EVOSTATE_FADE_IN,
+    EVOSTATE_INTRO_MSG,
+    EVOSTATE_INTRO_SOUND = 3,
+    EVOSTATE_START_MUSIC,
+    EVOSTATE_SPARKLE_ARC = 6,
+    EVOSTATE_CYCLE_MON_SPRITE,
+    EVOSTATE_WAIT_CYCLE_MON_SPRITE,
+    EVOSTATE_SPARKLE_CIRCLE,
+    EVOSTATE_SPARKLE_SPRAY,
+    EVOSTATE_EVO_SOUND,
+    EVOSTATE_RESTORE_SCREEN,
+};
+
+enum {
+    MVSTATE_INTRO_MSG_1,
+    MVSTATE_INTRO_MSG_2,
+    MVSTATE_INTRO_MSG_3,
+    MVSTATE_PRINT_YES_NO,
+    MVSTATE_HANDLE_YES_NO,
+    MVSTATE_SHOW_MOVE_SELECT,
+    MVSTATE_HANDLE_MOVE_SELECT,
+};
 
 // Task data from CycleEvolutionMonSprite
 #define tEvoStopped data[8]
@@ -522,7 +550,7 @@ static void Task_EvolutionScene(u8 taskId)
     struct Pokemon* mon = (struct Pokemon*)(gTasks[taskId].tMonPtrLo | (gTasks[taskId].tMonPtrHi << 0x10));
 
     // check if B Button was held, so the evolution gets stopped
-    if (gMain.heldKeys == B_BUTTON && gTasks[taskId].tState == 8 && gTasks[taskId].tBits & TASK_BIT_CAN_STOP)
+    if (gMain.heldKeys == B_BUTTON && gTasks[taskId].tState == EVOSTATE_WAIT_CYCLE_MON_SPRITE && gTasks[taskId].tBits & TASK_BIT_CAN_STOP)
     {
         gTasks[taskId].tState = 16;
         if (gTasks[sEvoGraphicsTaskId].isActive)
@@ -530,12 +558,12 @@ static void Task_EvolutionScene(u8 taskId)
     }
     switch (gTasks[taskId].tState)
     {
-    case 0:
-        BeginNormalPaletteFade(0xFFFFFFFF, 0, 16, 0, RGB(0, 0, 0));
+    case EVOSTATE_FADE_IN:
+        BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
         gSprites[sEvoInfo.preEvoSpriteId].invisible = FALSE;
         gTasks[taskId].tState++;
         break;
-    case 1: // print 'whoa, poke is evolving!!!' msg
+    case EVOSTATE_INTRO_MSG: // print 'whoa, poke is evolving!!!' msg
         if (!gPaletteFade.active)
         {
             StringExpandPlaceholders(gStringVar4, gText_PkmnIsEvolving);
@@ -550,19 +578,19 @@ static void Task_EvolutionScene(u8 taskId)
             gTasks[taskId].tState++;
         }
         break;
-    case 3: // wait for cry, play tu du SE
+    case EVOSTATE_INTRO_SOUND: // wait for cry, play tu du SE
         if (IsCryFinished())
         {
             PlaySE(MUS_EVOLUTION_INTRO);
             gTasks[taskId].tState++;
         }
         break;
-    case 4: // play evolution music and fade screen black
+    case EVOSTATE_START_MUSIC: // play evolution music and fade screen black
         if (!IsSEPlaying())
         {
             PlayNewMapMusic(MUS_EVOLUTION);
             gTasks[taskId].tState++;
-            BeginNormalPaletteFade(0x1C, 4, 0, 16, RGB(0, 0, 0));
+            BeginNormalPaletteFade(0x1C, 4, 0, 16, RGB_BLACK);
         }
         break;
     case 5: // after screen fade, preapre evo sparkles
@@ -572,7 +600,7 @@ static void Task_EvolutionScene(u8 taskId)
             gTasks[taskId].tState++;
         }
         break;
-    case 6: // another set of evo sparkles
+    case EVOSTATE_SPARKLE_ARC: // another set of evo sparkles
         if (!gTasks[sEvoGraphicsTaskId].isActive)
         {
             gTasks[taskId].tState++;
@@ -580,14 +608,14 @@ static void Task_EvolutionScene(u8 taskId)
             sEvoGraphicsTaskId = EvolutionSparkles_ArcDown();
         }
         break;
-    case 7: // launch task that flashes pre evo with post evo sprites
+    case EVOSTATE_CYCLE_MON_SPRITE: // launch task that flashes pre evo with post evo sprites
         if (!gTasks[sEvoGraphicsTaskId].isActive)
         {
             sEvoGraphicsTaskId = CycleEvolutionMonSprite(sEvoInfo.preEvoSpriteId, sEvoInfo.postEvoSpriteId);
             gTasks[taskId].tState++;
         }
         break;
-    case 8: // wait for the above task to finish
+    case EVOSTATE_WAIT_CYCLE_MON_SPRITE: // wait for the above task to finish
         if (--sEvoInfo.delayTimer == 0)
         {
             sEvoInfo.delayTimer = 3;
@@ -595,31 +623,31 @@ static void Task_EvolutionScene(u8 taskId)
                 gTasks[taskId].tState++;
         }
         break;
-    case 9: // post evo sparkles
+    case EVOSTATE_SPARKLE_CIRCLE: // post evo sparkles
         sEvoGraphicsTaskId = EvolutionSparkles_CircleInward();
         gTasks[taskId].tState++;
         break;
-    case 10:
+    case EVOSTATE_SPARKLE_SPRAY:
         if (!gTasks[sEvoGraphicsTaskId].isActive)
         {
             sEvoGraphicsTaskId = EvolutionSparkles_SprayAndFlash(gTasks[taskId].tPostEvoSpecies);
             gTasks[taskId].tState++;
         }
         break;
-    case 11: // play tu du sound after evolution
+    case EVOSTATE_EVO_SOUND: // play tu du sound after evolution
         if (!gTasks[sEvoGraphicsTaskId].isActive)
         {
             PlaySE(SE_EXP);
             gTasks[taskId].tState++;
         }
         break;
-    case 12: // play poke cry after evolution and return screed to pre-fade state
+    case EVOSTATE_RESTORE_SCREEN: // play poke cry after evolution and return screed to pre-fade state
         if (IsSEPlaying())
         {
             m4aMPlayAllStop();
             PlayCry_Normal(gTasks[taskId].tPostEvoSpecies, 0);
-            memcpy(&gPlttBufferUnfaded[0x20], (void *)(EWRAM + 0x9000), 0x60);
-            BeginNormalPaletteFade(0x1C, 0, 16, 0, RGB(0, 0, 0));
+            memcpy(&gPlttBufferUnfaded[BG_PLTT_ID(2)], (void *)(EWRAM + 0x9000), 3 * PLTT_SIZE_4BPP);
+            BeginNormalPaletteFade(0x1C, 0, 16, 0, RGB_BLACK);
             gTasks[taskId].tState++;
         }
         break;
@@ -633,8 +661,8 @@ static void Task_EvolutionScene(u8 taskId)
             SetMonData(mon, MON_DATA_SPECIES, (void*)(&gTasks[taskId].tPostEvoSpecies));
             CalculateMonStats(mon);
             EvolutionRenameMon(mon, gTasks[taskId].tPreEvoSpecies, gTasks[taskId].tPostEvoSpecies);
-            GetSetPokedexFlag(SpeciesToNationalPokedexNum(gTasks[taskId].tPostEvoSpecies), 2);
-            GetSetPokedexFlag(SpeciesToNationalPokedexNum(gTasks[taskId].tPostEvoSpecies), 3);
+            GetSetPokedexFlag(SpeciesToNationalPokedexNum(gTasks[taskId].tPostEvoSpecies), FLAG_SET_SEEN);
+            GetSetPokedexFlag(SpeciesToNationalPokedexNum(gTasks[taskId].tPostEvoSpecies), FLAG_SET_CAUGHT);
             IncrementGameStat(GAME_STAT_EVOLVED_POKEMON);
         }
         break;
@@ -642,26 +670,26 @@ static void Task_EvolutionScene(u8 taskId)
         if (gWindowTemplate_Contest_MoveDescription.state == 0)
         {
             var = MonTryLearningNewMove(mon, gTasks[taskId].tLearnsFirstMove);
-            if (var != 0 && !gTasks[taskId].tEvoWasStopped)
+            if (var != MOVE_NONE && !gTasks[taskId].tEvoWasStopped)
             {
-                u8 nickname[20];
+                u8 nickname[POKEMON_NAME_BUFFER_SIZE];
 
                 Overworld_PlaySpecialMapMusic();
                 gTasks[taskId].tBits |= TASK_BIT_LEARN_MOVE;
                 gTasks[taskId].tLearnsFirstMove = FALSE;
-                gTasks[taskId].tLearnMoveState = 0;
+                gTasks[taskId].tLearnMoveState = MVSTATE_INTRO_MSG_1;
                 GetMonData(mon, MON_DATA_NICKNAME, nickname);
                 StringCopy_Nickname(gBattleTextBuff1, nickname);
-                if (var == 0xFFFF) // no place to learn it
+                if (var == MON_HAS_MAX_MOVES) // no place to learn it
                     gTasks[taskId].tState = 21;
-                else if (var == 0xFFFE) // it already knows that move
+                else if (var == MON_ALREADY_KNOWS_MOVE) // it already knows that move
                     break;
                 else
                     gTasks[taskId].tState = 19; // has less than 4 moves, so it's been learned
             }
             else // no move to learn
             {
-                BeginNormalPaletteFade(0xFFFFFFFF, 0, 0, 16, RGB(0, 0, 0));
+                BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
                 gTasks[taskId].tState++;
             }
         }
@@ -681,7 +709,7 @@ static void Task_EvolutionScene(u8 taskId)
         if (!gTasks[sEvoGraphicsTaskId].isActive)
         {
             m4aMPlayAllStop();
-            BeginNormalPaletteFade(0x6001C, 0, 16, 0, RGB(31, 31, 31));
+            BeginNormalPaletteFade(0x6001C, 0, 16, 0, RGB_WHITE);
             gTasks[taskId].tState++;
         }
         break;
@@ -706,7 +734,7 @@ static void Task_EvolutionScene(u8 taskId)
         {
             BufferMoveToLearnIntoBattleTextBuff2();
             PlayFanfare(MUS_LEVEL_UP);
-            BattleStringExpandPlaceholdersToDisplayedString(gBattleStringsTable[3]);
+            BattleStringExpandPlaceholdersToDisplayedString(gBattleStringsTable[STRINGID_PKMNLEARNEDMOVE - BATTLESTRINGS_TABLE_START]);
             Contest_StartTextPrinter(&gWindowTemplate_Contest_MoveDescription, gDisplayedStringBattle, 144, 2, 15);
             gTasks[taskId].tLearnsFirstMove = 0x40; // re-used as a counter
             gTasks[taskId].tState++;
@@ -719,35 +747,35 @@ static void Task_EvolutionScene(u8 taskId)
     case 21: // try to learn a new move
         switch (gTasks[taskId].tLearnMoveState)
         {
-        case 0:
+        case MVSTATE_INTRO_MSG_1:
             if (gWindowTemplate_Contest_MoveDescription.state == 0 && !IsSEPlaying())
             {
                 BufferMoveToLearnIntoBattleTextBuff2();
-                BattleStringExpandPlaceholdersToDisplayedString(gBattleStringsTable[4]);
+                BattleStringExpandPlaceholdersToDisplayedString(gBattleStringsTable[STRINGID_TRYTOLEARNMOVE1 - BATTLESTRINGS_TABLE_START]);
                 Contest_StartTextPrinter(&gWindowTemplate_Contest_MoveDescription, gDisplayedStringBattle, 144, 2, 15);
                 gTasks[taskId].tLearnMoveState++;
             }
             break;
-        case 1:
+        case MVSTATE_INTRO_MSG_2:
             if (gWindowTemplate_Contest_MoveDescription.state == 0 && !IsSEPlaying())
             {
-                BattleStringExpandPlaceholdersToDisplayedString(gBattleStringsTable[5]);
+                BattleStringExpandPlaceholdersToDisplayedString(gBattleStringsTable[STRINGID_TRYTOLEARNMOVE2 - BATTLESTRINGS_TABLE_START]);
                 Contest_StartTextPrinter(&gWindowTemplate_Contest_MoveDescription, gDisplayedStringBattle, 144, 2, 15);
                 gTasks[taskId].tLearnMoveState++;
             }
             break;
-        case 2:
+        case MVSTATE_INTRO_MSG_3:
             if (gWindowTemplate_Contest_MoveDescription.state != 0)
                 break;
             if (!IsSEPlaying())
             {
-                BattleStringExpandPlaceholdersToDisplayedString(gBattleStringsTable[6]);
+                BattleStringExpandPlaceholdersToDisplayedString(gBattleStringsTable[STRINGID_TRYTOLEARNMOVE3 - BATTLESTRINGS_TABLE_START]);
                 Contest_StartTextPrinter(&gWindowTemplate_Contest_MoveDescription, gDisplayedStringBattle, 144, 2, 15);
-                gTasks[taskId].tLearnMoveYesState = 5;
+                gTasks[taskId].tLearnMoveYesState = MVSTATE_SHOW_MOVE_SELECT;
                 gTasks[taskId].tLearnMoveNoState = 9;
                 gTasks[taskId].tLearnMoveState++;
             }
-        case 3:
+        case MVSTATE_PRINT_YES_NO:
             if (gWindowTemplate_Contest_MoveDescription.state == 0 && !IsSEPlaying())
             {
                 sub_8023A80();
@@ -756,7 +784,7 @@ static void Task_EvolutionScene(u8 taskId)
                 sub_802BC6C();
             }
             break;
-        case 4:
+        case MVSTATE_HANDLE_YES_NO:
             if (JOY_NEW(DPAD_UP) && sEvoCursorPos != 0)
             {
                 PlaySE(SE_SELECT);
@@ -774,7 +802,7 @@ static void Task_EvolutionScene(u8 taskId)
             if (JOY_NEW(A_BUTTON))
             {
                 sub_8023AD8();
-                BattleStringExpandPlaceholdersToDisplayedString(gBattleStringsTable[292]);
+                BattleStringExpandPlaceholdersToDisplayedString(gBattleStringsTable[STRINGID_EMPTYSTRING3 - BATTLESTRINGS_TABLE_START]);
                 Contest_StartTextPrinter(&gWindowTemplate_Contest_MoveDescription, gDisplayedStringBattle, 144, 2, 15);
                 PlaySE(SE_SELECT);
                 if (sEvoCursorPos != 0)
@@ -782,20 +810,20 @@ static void Task_EvolutionScene(u8 taskId)
                 else
                 {
                     gTasks[taskId].tLearnMoveState = gTasks[taskId].tLearnMoveYesState;
-                    if (gTasks[taskId].tLearnMoveState == 5)
-                        BeginNormalPaletteFade(0xFFFFFFFF, 0, 0, 16, RGB(0, 0, 0));
+                    if (gTasks[taskId].tLearnMoveState == MVSTATE_SHOW_MOVE_SELECT)
+                        BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
                 }
             }
             if (JOY_NEW(B_BUTTON))
             {
                 sub_8023AD8();
-                BattleStringExpandPlaceholdersToDisplayedString(gBattleStringsTable[292]);
+                BattleStringExpandPlaceholdersToDisplayedString(gBattleStringsTable[STRINGID_EMPTYSTRING3 - BATTLESTRINGS_TABLE_START]);
                 Contest_StartTextPrinter(&gWindowTemplate_Contest_MoveDescription, gDisplayedStringBattle, 144, 2, 15);
                 PlaySE(SE_SELECT);
                 gTasks[taskId].tLearnMoveState = gTasks[taskId].tLearnMoveNoState;
             }
             break;
-        case 5:
+        case MVSTATE_SHOW_MOVE_SELECT:
             if (!gPaletteFade.active)
             {
                 ShowSelectMovePokemonSummaryScreen(gPlayerParty, gTasks[taskId].tPartyId,
@@ -804,18 +832,18 @@ static void Task_EvolutionScene(u8 taskId)
                 gTasks[taskId].tLearnMoveState++;
             }
             break;
-        case 6:
+        case MVSTATE_HANDLE_MOVE_SELECT:
             if (!gPaletteFade.active && gMain.callback2 == CB2_EvolutionSceneUpdate)
             {
                 var = GetMoveSlotToReplace(); // moveID
-                if (var == 4)
+                if (var == MAX_MON_MOVES)
                     gTasks[taskId].tLearnMoveState = 9;
                 else
                 {
                     u16 move = GetMonData(mon, var + MON_DATA_MOVE1);
                     if (IsHMMove2(move))
                     {
-                        BattleStringExpandPlaceholdersToDisplayedString(gBattleStringsTable[307]);
+                        BattleStringExpandPlaceholdersToDisplayedString(gBattleStringsTable[STRINGID_HMMOVESCANTBEFORGOTTEN - BATTLESTRINGS_TABLE_START]);
                         Contest_StartTextPrinter(&gWindowTemplate_Contest_MoveDescription,
                             gDisplayedStringBattle,
                             144,
@@ -825,14 +853,10 @@ static void Task_EvolutionScene(u8 taskId)
                     }
                     else
                     {
-                        gBattleTextBuff2[0] = 0xFD;
-                        gBattleTextBuff2[1] = 2;
-                        gBattleTextBuff2[2] = move;
-                        gBattleTextBuff2[3] = (move & 0xFF00) >> 8;
-                        gBattleTextBuff2[4] = EOS;
+                        PREPARE_MOVE_BUFFER(gBattleTextBuff2, move)
                         RemoveMonPPBonus(mon, var);
                         SetMonMoveSlot(mon, gMoveToLearn, var);
-                        BattleStringExpandPlaceholdersToDisplayedString(gBattleStringsTable[207]);
+                        BattleStringExpandPlaceholdersToDisplayedString(gBattleStringsTable[STRINGID_123POOF - BATTLESTRINGS_TABLE_START]);
                         Contest_StartTextPrinter(&gWindowTemplate_Contest_MoveDescription,
                             gDisplayedStringBattle,
                             144,
@@ -846,7 +870,7 @@ static void Task_EvolutionScene(u8 taskId)
         case 7:
             if (gWindowTemplate_Contest_MoveDescription.state == 0 && !IsSEPlaying())
             {
-                BattleStringExpandPlaceholdersToDisplayedString(gBattleStringsTable[7]);
+                BattleStringExpandPlaceholdersToDisplayedString(gBattleStringsTable[STRINGID_PKMNFORGOTMOVE - BATTLESTRINGS_TABLE_START]);
                 Contest_StartTextPrinter(&gWindowTemplate_Contest_MoveDescription, gDisplayedStringBattle, 144, 2, 15);
                 gTasks[taskId].tLearnMoveState++;
             }
@@ -854,31 +878,63 @@ static void Task_EvolutionScene(u8 taskId)
         case 8:
             if (gWindowTemplate_Contest_MoveDescription.state == 0 && !IsSEPlaying())
             {
-                BattleStringExpandPlaceholdersToDisplayedString(gBattleStringsTable[208]);
+                BattleStringExpandPlaceholdersToDisplayedString(gBattleStringsTable[STRINGID_ANDELLIPSIS - BATTLESTRINGS_TABLE_START]);
                 Contest_StartTextPrinter(&gWindowTemplate_Contest_MoveDescription, gDisplayedStringBattle, 144, 2, 15);
                 gTasks[taskId].tState = 19;
             }
             break;
         case 9:
-            BattleStringExpandPlaceholdersToDisplayedString(gBattleStringsTable[8]);
+            BattleStringExpandPlaceholdersToDisplayedString(gBattleStringsTable[STRINGID_STOPLEARNINGMOVE - BATTLESTRINGS_TABLE_START]);
             Contest_StartTextPrinter(&gWindowTemplate_Contest_MoveDescription, gDisplayedStringBattle, 144, 2, 15);
             gTasks[taskId].tLearnMoveYesState = 10;
-            gTasks[taskId].tLearnMoveNoState = 0;
-            gTasks[taskId].tLearnMoveState = 3;
+            gTasks[taskId].tLearnMoveNoState = MVSTATE_INTRO_MSG_1;
+            gTasks[taskId].tLearnMoveState = MVSTATE_PRINT_YES_NO;
             break;
         case 10:
-            BattleStringExpandPlaceholdersToDisplayedString(gBattleStringsTable[9]);
+            BattleStringExpandPlaceholdersToDisplayedString(gBattleStringsTable[STRINGID_DIDNOTLEARNMOVE - BATTLESTRINGS_TABLE_START]);
             Contest_StartTextPrinter(&gWindowTemplate_Contest_MoveDescription, gDisplayedStringBattle, 144, 2, 15);
             gTasks[taskId].tState = 14;
             break;
         case 11:
             if (gWindowTemplate_Contest_MoveDescription.state == 0 && !IsSEPlaying())
-                gTasks[taskId].tLearnMoveState = 5;
+                gTasks[taskId].tLearnMoveState = MVSTATE_SHOW_MOVE_SELECT;
             break;
         }
         break;
     }
 }
+
+// Shared trade-state roles and IDs; preserve Ruby's other stages.
+enum {
+    T_EVOSTATE_INTRO_MSG,
+    T_EVOSTATE_INTRO_CRY,
+    T_EVOSTATE_INTRO_SOUND,
+    T_EVOSTATE_START_MUSIC,
+    T_EVOSTATE_SPARKLE_ARC = 5,
+    T_EVOSTATE_CYCLE_MON_SPRITE,
+    T_EVOSTATE_WAIT_CYCLE_MON_SPRITE,
+    T_EVOSTATE_SPARKLE_CIRCLE,
+    T_EVOSTATE_SPARKLE_SPRAY,
+    T_EVOSTATE_EVO_SOUND,
+    T_EVOSTATE_SET_MON_EVOLVED = 12,
+    T_EVOSTATE_TRY_LEARN_MOVE,
+    T_EVOSTATE_END,
+};
+
+enum {
+    T_MVSTATE_INTRO_MSG_1,
+    T_MVSTATE_INTRO_MSG_2,
+    T_MVSTATE_INTRO_MSG_3,
+    T_MVSTATE_PRINT_YES_NO,
+    T_MVSTATE_HANDLE_YES_NO,
+    T_MVSTATE_SHOW_MOVE_SELECT,
+    T_MVSTATE_HANDLE_MOVE_SELECT,
+    T_MVSTATE_FORGET_MSG,
+    T_MVSTATE_LEARNED_MOVE,
+    T_MVSTATE_ASK_CANCEL,
+    T_MVSTATE_CANCEL,
+    T_MVSTATE_RETRY_AFTER_HM,
+};
 
 static void Task_TradeEvolutionScene(u8 taskId)
 {
@@ -887,7 +943,7 @@ static void Task_TradeEvolutionScene(u8 taskId)
 
     switch (gTasks[taskId].tState)
     {
-    case 0:
+    case T_EVOSTATE_INTRO_MSG:
         StringExpandPlaceholders(gStringVar4, gText_PkmnIsEvolving);
         Contest_StartTextPrinter(&gTradeAnim->window,
             gStringVar4,
@@ -896,14 +952,14 @@ static void Task_TradeEvolutionScene(u8 taskId)
             15);
         gTasks[taskId].tState++;
         break;
-    case 1:
+    case T_EVOSTATE_INTRO_CRY:
         if (gTradeAnim->window.state == 0)
         {
             PlayCry_Normal(gTasks[taskId].tPreEvoSpecies, 0);
             gTasks[taskId].tState++;
         }
         break;
-    case 2:
+    case T_EVOSTATE_INTRO_SOUND:
         if (IsCryFinished())
         {
             m4aSongNumStop(MUS_EVOLUTION);
@@ -911,12 +967,12 @@ static void Task_TradeEvolutionScene(u8 taskId)
             gTasks[taskId].tState++;
         }
         break;
-    case 3:
+    case T_EVOSTATE_START_MUSIC:
         if (!IsSEPlaying())
         {
             PlayBGM(MUS_EVOLUTION);
             gTasks[taskId].tState++;
-            BeginNormalPaletteFade(0x1C, 4, 0, 16, RGB(0, 0, 0));
+            BeginNormalPaletteFade(0x1C, 4, 0, 16, RGB_BLACK);
         }
         break;
     case 4:
@@ -927,7 +983,7 @@ static void Task_TradeEvolutionScene(u8 taskId)
             gTasks[taskId].tState++;
         }
         break;
-    case 5:
+    case T_EVOSTATE_SPARKLE_ARC:
         if (!gTasks[sEvoGraphicsTaskId].isActive)
         {
             gTasks[taskId].tState++;
@@ -935,14 +991,14 @@ static void Task_TradeEvolutionScene(u8 taskId)
             sEvoGraphicsTaskId = EvolutionSparkles_ArcDown();
         }
         break;
-    case 6:
+    case T_EVOSTATE_CYCLE_MON_SPRITE:
         if (!gTasks[sEvoGraphicsTaskId].isActive)
         {
             sEvoGraphicsTaskId = CycleEvolutionMonSprite(sEvoInfo.preEvoSpriteId, sEvoInfo.postEvoSpriteId);
             gTasks[taskId].tState++;
         }
         break;
-    case 7:
+    case T_EVOSTATE_WAIT_CYCLE_MON_SPRITE:
         if (--sEvoInfo.delayTimer == 0)
         {
             sEvoInfo.delayTimer = 3;
@@ -950,18 +1006,18 @@ static void Task_TradeEvolutionScene(u8 taskId)
                 gTasks[taskId].tState++;
         }
         break;
-    case 8:
+    case T_EVOSTATE_SPARKLE_CIRCLE:
         sEvoGraphicsTaskId = EvolutionSparkles_CircleInward();
         gTasks[taskId].tState++;
         break;
-    case 9:
+    case T_EVOSTATE_SPARKLE_SPRAY:
         if (!gTasks[sEvoGraphicsTaskId].isActive)
         {
             sEvoGraphicsTaskId = EvolutionSparkles_SprayAndFlash_Trade(gTasks[taskId].tPostEvoSpecies);
             gTasks[taskId].tState++;
         }
         break;
-    case 10:
+    case T_EVOSTATE_EVO_SOUND:
         if (!gTasks[sEvoGraphicsTaskId].isActive)
         {
             PlaySE(SE_EXP);
@@ -972,12 +1028,12 @@ static void Task_TradeEvolutionScene(u8 taskId)
         if (IsSEPlaying())
         {
             PlayCry_Normal(gTasks[taskId].tPostEvoSpecies, 0);
-            memcpy(&gPlttBufferUnfaded[0x20], (void *)(EWRAM + 0x9000), 0x60);
-            BeginNormalPaletteFade(0x1, 0, 16, 0, RGB(0, 0, 0));
+            memcpy(&gPlttBufferUnfaded[BG_PLTT_ID(2)], (void *)(EWRAM + 0x9000), 3 * PLTT_SIZE_4BPP);
+            BeginNormalPaletteFade(0x1, 0, 16, 0, RGB_BLACK);
             gTasks[taskId].tState++;
         }
         break;
-    case 12:
+    case T_EVOSTATE_SET_MON_EVOLVED:
         if (IsCryFinished() && !gPaletteFade.active)
         {
             StringExpandPlaceholders(gStringVar4, gText_CongratsPkmnEvolved);
@@ -991,27 +1047,27 @@ static void Task_TradeEvolutionScene(u8 taskId)
             SetMonData(mon, MON_DATA_SPECIES, (void*)(&gTasks[taskId].tPostEvoSpecies));
             CalculateMonStats(mon);
             EvolutionRenameMon(mon, gTasks[taskId].tPreEvoSpecies, gTasks[taskId].tPostEvoSpecies);
-            GetSetPokedexFlag(SpeciesToNationalPokedexNum(gTasks[taskId].tPostEvoSpecies), 2);
-            GetSetPokedexFlag(SpeciesToNationalPokedexNum(gTasks[taskId].tPostEvoSpecies), 3);
+            GetSetPokedexFlag(SpeciesToNationalPokedexNum(gTasks[taskId].tPostEvoSpecies), FLAG_SET_SEEN);
+            GetSetPokedexFlag(SpeciesToNationalPokedexNum(gTasks[taskId].tPostEvoSpecies), FLAG_SET_CAUGHT);
             IncrementGameStat(GAME_STAT_EVOLVED_POKEMON);
         }
         break;
-    case 13:
+    case T_EVOSTATE_TRY_LEARN_MOVE:
         if (gTradeAnim->window.state == 0 && IsFanfareTaskInactive() == TRUE)
         {
             var = MonTryLearningNewMove(mon, gTasks[taskId].tLearnsFirstMove);
-            if (var != 0 && !gTasks[taskId].tEvoWasStopped)
+            if (var != MOVE_NONE && !gTasks[taskId].tEvoWasStopped)
             {
-                u8 nickname[20];
+                u8 nickname[POKEMON_NAME_BUFFER_SIZE];
 
                 gTasks[taskId].tBits |= TASK_BIT_LEARN_MOVE;
                 gTasks[taskId].tLearnsFirstMove = FALSE;
-                gTasks[taskId].tLearnMoveState = 0;
+                gTasks[taskId].tLearnMoveState = T_MVSTATE_INTRO_MSG_1;
                 GetMonData(mon, MON_DATA_NICKNAME, nickname);
                 StringCopy_Nickname(gBattleTextBuff1, nickname);
-                if (var == 0xFFFF)
+                if (var == MON_HAS_MAX_MOVES)
                     gTasks[taskId].tState = 17;
-                else if (var == 0xFFFE)
+                else if (var == MON_ALREADY_KNOWS_MOVE)
                     break;
                 else
                     gTasks[taskId].tState = 15;
@@ -1028,7 +1084,7 @@ static void Task_TradeEvolutionScene(u8 taskId)
             }
         }
         break;
-    case 14:
+    case T_EVOSTATE_END:
         if (gTradeAnim->window.state == 0)
         {
             DestroyTask(taskId);
@@ -1040,7 +1096,7 @@ static void Task_TradeEvolutionScene(u8 taskId)
         {
             BufferMoveToLearnIntoBattleTextBuff2();
             PlayFanfare(MUS_LEVEL_UP);
-            BattleStringExpandPlaceholdersToDisplayedString(gBattleStringsTable[3]);
+            BattleStringExpandPlaceholdersToDisplayedString(gBattleStringsTable[STRINGID_PKMNLEARNEDMOVE - BATTLESTRINGS_TABLE_START]);
             Contest_StartTextPrinter(&gTradeAnim->window,
                 gDisplayedStringBattle,
                 gTradeAnim->textWindowBaseTileNum,
@@ -1052,16 +1108,16 @@ static void Task_TradeEvolutionScene(u8 taskId)
         break;
     case 16:
         if (gTradeAnim->window.state == 0 && IsFanfareTaskInactive() == TRUE && --gTasks[taskId].tLearnsFirstMove == 0)
-            gTasks[taskId].tState = 13;
+            gTasks[taskId].tState = T_EVOSTATE_TRY_LEARN_MOVE;
         break;
     case 17:
         switch (gTasks[taskId].tLearnMoveState)
         {
-        case 0:
+        case T_MVSTATE_INTRO_MSG_1:
             if (gTradeAnim->window.state == 0 && !IsSEPlaying())
             {
                 BufferMoveToLearnIntoBattleTextBuff2();
-                BattleStringExpandPlaceholdersToDisplayedString(gBattleStringsTable[4]);
+                BattleStringExpandPlaceholdersToDisplayedString(gBattleStringsTable[STRINGID_TRYTOLEARNMOVE1 - BATTLESTRINGS_TABLE_START]);
                 Contest_StartTextPrinter(&gTradeAnim->window,
                     gDisplayedStringBattle,
                     gTradeAnim->textWindowBaseTileNum,
@@ -1070,10 +1126,10 @@ static void Task_TradeEvolutionScene(u8 taskId)
                 gTasks[taskId].tLearnMoveState++;
             }
             break;
-        case 1:
+        case T_MVSTATE_INTRO_MSG_2:
             if (gTradeAnim->window.state == 0 && !IsSEPlaying())
             {
-                BattleStringExpandPlaceholdersToDisplayedString(gBattleStringsTable[5]);
+                BattleStringExpandPlaceholdersToDisplayedString(gBattleStringsTable[STRINGID_TRYTOLEARNMOVE2 - BATTLESTRINGS_TABLE_START]);
                 Contest_StartTextPrinter(&gTradeAnim->window,
                     gDisplayedStringBattle,
                     gTradeAnim->textWindowBaseTileNum,
@@ -1082,35 +1138,35 @@ static void Task_TradeEvolutionScene(u8 taskId)
                 gTasks[taskId].tLearnMoveState++;
             }
             break;
-        case 2:
+        case T_MVSTATE_INTRO_MSG_3:
             if (gTradeAnim->window.state != 0)
                 break;
             if (!IsSEPlaying())
             {
-                BattleStringExpandPlaceholdersToDisplayedString(gBattleStringsTable[6]);
+                BattleStringExpandPlaceholdersToDisplayedString(gBattleStringsTable[STRINGID_TRYTOLEARNMOVE3 - BATTLESTRINGS_TABLE_START]);
                 Contest_StartTextPrinter(&gTradeAnim->window,
                     gDisplayedStringBattle,
                     gTradeAnim->textWindowBaseTileNum,
                     2,
                     15);
-                gTasks[taskId].tLearnMoveYesState = 5;
-                gTasks[taskId].tLearnMoveNoState = 9;
+                gTasks[taskId].tLearnMoveYesState = T_MVSTATE_SHOW_MOVE_SELECT;
+                gTasks[taskId].tLearnMoveNoState = T_MVSTATE_ASK_CANCEL;
                 gTasks[taskId].tLearnMoveState++;
             }
-        case 3:
+        case T_MVSTATE_PRINT_YES_NO:
             if (gTradeAnim->window.state == 0 && !IsSEPlaying())
             {
                 TextWindow_DrawStdFrame(&gTradeAnim->window, 24, 8, 29, 13);
                 sEvoCursorPos = 0;
                 Text_InitWindow(&gTradeAnim->window, gText_YesNo, gTradeAnim->textWindowBaseTileNum + 128, 25, 9);
                 Text_PrintWindow8002F44(&gTradeAnim->window);
-                MenuCursor_Create814A5C0(0, 0xFFFF, 0xC, 0x2D9F, 0x20);
+                MenuCursor_Create814A5C0(0, TAG_NONE, 0xC, RGB(31, 12, 11), 0x20);
                 sub_81150D8();
                 gTasks[taskId].tLearnMoveState++;
                 sEvoCursorPos = 0;
             }
             break;
-        case 4:
+        case T_MVSTATE_HANDLE_YES_NO:
             if (JOY_NEW(DPAD_UP) && sEvoCursorPos != 0)
             {
                 PlaySE(SE_SELECT);
@@ -1129,7 +1185,7 @@ static void Task_TradeEvolutionScene(u8 taskId)
             {
                 Text_EraseWindowRect(&gTradeAnim->window, 0x18, 8, 0x1D, 0xD);
                 DestroyMenuCursor();
-                BattleStringExpandPlaceholdersToDisplayedString(gBattleStringsTable[292]);
+                BattleStringExpandPlaceholdersToDisplayedString(gBattleStringsTable[STRINGID_EMPTYSTRING3 - BATTLESTRINGS_TABLE_START]);
                 Contest_StartTextPrinter(&gTradeAnim->window,
                     gDisplayedStringBattle,
                     gTradeAnim->textWindowBaseTileNum,
@@ -1141,15 +1197,15 @@ static void Task_TradeEvolutionScene(u8 taskId)
                 else
                 {
                     gTasks[taskId].tLearnMoveState = gTasks[taskId].tLearnMoveYesState;
-                    if (gTasks[taskId].tLearnMoveState == 5)
-                        BeginNormalPaletteFade(0xFFFFFFFF, 0, 0, 16, RGB(0, 0, 0));
+                    if (gTasks[taskId].tLearnMoveState == T_MVSTATE_SHOW_MOVE_SELECT)
+                        BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
                 }
             }
             if (JOY_NEW(B_BUTTON))
             {
                 Text_EraseWindowRect(&gTradeAnim->window, 0x18, 8, 0x1D, 0xD);
                 DestroyMenuCursor();
-                BattleStringExpandPlaceholdersToDisplayedString(gBattleStringsTable[292]);
+                BattleStringExpandPlaceholdersToDisplayedString(gBattleStringsTable[STRINGID_EMPTYSTRING3 - BATTLESTRINGS_TABLE_START]);
                 Contest_StartTextPrinter(&gTradeAnim->window,
                     gDisplayedStringBattle,
                     gTradeAnim->textWindowBaseTileNum,
@@ -1159,7 +1215,7 @@ static void Task_TradeEvolutionScene(u8 taskId)
                 gTasks[taskId].tLearnMoveState = gTasks[taskId].tLearnMoveNoState;
             }
             break;
-        case 5:
+        case T_MVSTATE_SHOW_MOVE_SELECT:
             if (!gPaletteFade.active)
             {
                 ShowSelectMovePokemonSummaryScreen(gPlayerParty, gTasks[taskId].tPartyId,
@@ -1168,35 +1224,31 @@ static void Task_TradeEvolutionScene(u8 taskId)
                 gTasks[taskId].tLearnMoveState++;
             }
             break;
-        case 6:
+        case T_MVSTATE_HANDLE_MOVE_SELECT:
             if (!gPaletteFade.active && gMain.callback2 == CB2_TradeEvolutionSceneUpdate)
             {
                 var = GetMoveSlotToReplace(); // moveID
-                if (var == 4)
-                    gTasks[taskId].tLearnMoveState = 9;
+                if (var == MAX_MON_MOVES)
+                    gTasks[taskId].tLearnMoveState = T_MVSTATE_ASK_CANCEL;
                 else
                 {
                     u16 move = GetMonData(mon, var + MON_DATA_MOVE1);
                     if (IsHMMove2(move))
                     {
-                        BattleStringExpandPlaceholdersToDisplayedString(gBattleStringsTable[307]);
+                        BattleStringExpandPlaceholdersToDisplayedString(gBattleStringsTable[STRINGID_HMMOVESCANTBEFORGOTTEN - BATTLESTRINGS_TABLE_START]);
                         Contest_StartTextPrinter(&gTradeAnim->window,
                             gDisplayedStringBattle,
                             gTradeAnim->textWindowBaseTileNum,
                             2,
                             15);
-                        gTasks[taskId].tLearnMoveState = 11;
+                        gTasks[taskId].tLearnMoveState = T_MVSTATE_RETRY_AFTER_HM;
                     }
                     else
                     {
-                        gBattleTextBuff2[0] = 0xFD;
-                        gBattleTextBuff2[1] = 2;
-                        gBattleTextBuff2[2] = move;
-                        gBattleTextBuff2[3] = (move & 0xFF00) >> 8;
-                        gBattleTextBuff2[4] = EOS;
+                        PREPARE_MOVE_BUFFER(gBattleTextBuff2, move)
                         RemoveMonPPBonus(mon, var);
                         SetMonMoveSlot(mon, gMoveToLearn, var);
-                        BattleStringExpandPlaceholdersToDisplayedString(gBattleStringsTable[207]);
+                        BattleStringExpandPlaceholdersToDisplayedString(gBattleStringsTable[STRINGID_123POOF - BATTLESTRINGS_TABLE_START]);
                         Contest_StartTextPrinter(&gTradeAnim->window,
                             gDisplayedStringBattle,
                             gTradeAnim->textWindowBaseTileNum,
@@ -1207,10 +1259,10 @@ static void Task_TradeEvolutionScene(u8 taskId)
                 }
             }
             break;
-        case 7:
+        case T_MVSTATE_FORGET_MSG:
             if (gTradeAnim->window.state == 0 && !IsSEPlaying())
             {
-                BattleStringExpandPlaceholdersToDisplayedString(gBattleStringsTable[7]);
+                BattleStringExpandPlaceholdersToDisplayedString(gBattleStringsTable[STRINGID_PKMNFORGOTMOVE - BATTLESTRINGS_TABLE_START]);
                 Contest_StartTextPrinter(&gTradeAnim->window,
                     gDisplayedStringBattle,
                     gTradeAnim->textWindowBaseTileNum,
@@ -1219,10 +1271,10 @@ static void Task_TradeEvolutionScene(u8 taskId)
                 gTasks[taskId].tLearnMoveState++;
             }
             break;
-        case 8:
+        case T_MVSTATE_LEARNED_MOVE:
             if (gTradeAnim->window.state == 0 && !IsSEPlaying())
             {
-                BattleStringExpandPlaceholdersToDisplayedString(gBattleStringsTable[208]);
+                BattleStringExpandPlaceholdersToDisplayedString(gBattleStringsTable[STRINGID_ANDELLIPSIS - BATTLESTRINGS_TABLE_START]);
                 Contest_StartTextPrinter(&gTradeAnim->window,
                     gDisplayedStringBattle,
                     gTradeAnim->textWindowBaseTileNum,
@@ -1231,29 +1283,29 @@ static void Task_TradeEvolutionScene(u8 taskId)
                 gTasks[taskId].tState = 15;
             }
             break;
-        case 9:
-            BattleStringExpandPlaceholdersToDisplayedString(gBattleStringsTable[8]);
+        case T_MVSTATE_ASK_CANCEL:
+            BattleStringExpandPlaceholdersToDisplayedString(gBattleStringsTable[STRINGID_STOPLEARNINGMOVE - BATTLESTRINGS_TABLE_START]);
             Contest_StartTextPrinter(&gTradeAnim->window,
                 gDisplayedStringBattle,
                 gTradeAnim->textWindowBaseTileNum,
                 2,
                 15);
-            gTasks[taskId].tLearnMoveYesState = 10;
-            gTasks[taskId].tLearnMoveNoState = 0;
-            gTasks[taskId].tLearnMoveState = 3;
+            gTasks[taskId].tLearnMoveYesState = T_MVSTATE_CANCEL;
+            gTasks[taskId].tLearnMoveNoState = T_MVSTATE_INTRO_MSG_1;
+            gTasks[taskId].tLearnMoveState = T_MVSTATE_PRINT_YES_NO;
             break;
-        case 10:
-            BattleStringExpandPlaceholdersToDisplayedString(gBattleStringsTable[9]);
+        case T_MVSTATE_CANCEL:
+            BattleStringExpandPlaceholdersToDisplayedString(gBattleStringsTable[STRINGID_DIDNOTLEARNMOVE - BATTLESTRINGS_TABLE_START]);
             Contest_StartTextPrinter(&gTradeAnim->window,
                 gDisplayedStringBattle,
                 gTradeAnim->textWindowBaseTileNum,
                 2,
                 15);
-            gTasks[taskId].tState = 13;
+            gTasks[taskId].tState = T_EVOSTATE_TRY_LEARN_MOVE;
             break;
-        case 11:
+        case T_MVSTATE_RETRY_AFTER_HM:
             if (gTradeAnim->window.state == 0 && !IsSEPlaying())
-                gTasks[taskId].tLearnMoveState = 5;
+                gTasks[taskId].tLearnMoveState = T_MVSTATE_SHOW_MOVE_SELECT;
             break;
         }
         break;
