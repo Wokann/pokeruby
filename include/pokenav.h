@@ -32,10 +32,10 @@ struct UsePokeblockSession {
     /*0x54*/ u8 numEnhancements;
     /*0x55*/ u8 unk55;
     /*0x56*/ bool8 monInTopHalf;
-    /*0x57*/ u8 conditionsBeforeBlock[5];
-    /*0x5c*/ u8 conditionsAfterBlock[5];
-    /*0x61*/ u8 enhancements[5];
-    /*0x66*/ s16 pokeblockStatBoosts[5];
+    /*0x57*/ u8 conditionsBeforeBlock[CONDITION_COUNT];
+    /*0x5c*/ u8 conditionsAfterBlock[CONDITION_COUNT];
+    /*0x61*/ u8 enhancements[CONDITION_COUNT];
+    /*0x66*/ s16 pokeblockStatBoosts[CONDITION_COUNT];
 };
 
 struct UnkPokenavStruct_Sub3 {
