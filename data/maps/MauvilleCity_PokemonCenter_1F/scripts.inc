@@ -13,7 +13,7 @@ MauvilleCity_PokemonCenter_1F_EventScript_SetMauvilleOldManGfx:: @ 8157365
 	end
 
 MauvilleCity_PokemonCenter_1F_EventScript_Nurse:: @ 8157369
-	setvar VAR_0x800B, 1
+	setvar VAR_0x800B, LOCALID_MAUVILLE_NURSE
 	call Common_EventScript_PkmnCenterNurse
 	waitmessage
 	waitbuttonpress
