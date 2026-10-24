@@ -36,8 +36,8 @@ Route102_Text_CatchWholeBunchOfPokemon:: @ 816D51A
 
 Route102_Text_RouteSignOldale:: @ 816D547
 	.string "ROUTE 102\n"
-	.string "{0x7C} OLDALE TOWN$"
+	.string "{RIGHT_ARROW} OLDALE TOWN$"
 
 Route102_Text_RouteSignPetalburg:: @ 816D55F
 	.string "ROUTE 102\n"
-	.string "{0x7B} PETALBURG CITY$"
+	.string "{LEFT_ARROW} PETALBURG CITY$"
