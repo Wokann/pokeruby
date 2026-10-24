@@ -8,13 +8,13 @@ SlateportCity_ContestLobby_MapScript1_OnTransition:: @ 8155417
 
 SlateportCity_ContestLobby_EventScript_ContestReceptionist:: @ 815541D
 	setvar VAR_0x800B, 7
-	setvar VAR_CONTEST_RANK, 2
+	setvar VAR_CONTEST_RANK, CONTEST_RANK_HYPER
 	call LilycoveCity_ContestLobby_EventScript_SpeakToContestReceptionist
 	call SlateportCity_ContestLobby_EventScript_155448
 	special SetContestTrainerGfxIds
 	call LilycoveCity_ContestLobby_EventScript_SetPlayerGfx
-	setvar VAR_CONTEST_TYPE, 3
-	warp MAP_LINK_CONTEST_ROOM1, 255, 7, 5
+	setvar VAR_CONTEST_TYPE, CONTEST_TYPE_NPC_HYPER
+	warp MAP_LINK_CONTEST_ROOM1, WARP_ID_NONE, 7, 5
 	waitstate
 	end
 
@@ -23,14 +23,14 @@ SlateportCity_ContestLobby_EventScript_155448:: @ 8155448
 	applymovement 1, SlateportCity_ContestLobby_Movement_1554CC
 	waitmovement 0
 	playse SE_BRIDGE_WALK
-	setmetatile 4, 2, METATILE_Contest_WallShadow, 1
-	setmetatile 4, 3, METATILE_Contest_FloorShadow, 1
+	setmetatile 4, 2, METATILE_Contest_WallShadow, TRUE
+	setmetatile 4, 3, METATILE_Contest_FloorShadow, TRUE
 	special DrawWholeMapView
 	applymovement 1, SlateportCity_ContestLobby_Movement_1554CF
 	waitmovement 0
 	playse SE_BRIDGE_WALK
-	setmetatile 4, 2, METATILE_Contest_CounterFlap_Top, 1
-	setmetatile 4, 3, METATILE_Contest_CounterFlap_Bottom, 1
+	setmetatile 4, 2, METATILE_Contest_CounterFlap_Top, TRUE
+	setmetatile 4, 3, METATILE_Contest_CounterFlap_Bottom, TRUE
 	special DrawWholeMapView
 	delay 20
 	applymovement 1, SlateportCity_ContestLobby_Movement_1554DC
