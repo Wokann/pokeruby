@@ -3,6 +3,10 @@
 #include "battle.h"
 #include "battle_anim.h"
 #include "battle_message.h"
+#include "battle_controllers.h"
+#include "battle_ai_switch_items.h"
+#include "constants/berry.h"
+#include "constants/weather.h"
 #include "battle_tower.h"
 #include "item.h"
 #include "event_data.h"
@@ -73,7 +77,7 @@ static const u16 sGrammarMoveUsedTable[] =
     MOVE_MUDDY_WATER,
     MOVE_IRON_DEFENSE,
     MOVE_BOUNCE,
-    0,
+    MOVE_NONE,
     MOVE_TELEPORT,
     MOVE_RECOVER,
     MOVE_BIDE,
@@ -81,7 +85,7 @@ static const u16 sGrammarMoveUsedTable[] =
     MOVE_FLAIL,
     MOVE_TAUNT,
     MOVE_BULK_UP,
-    0,
+    MOVE_NONE,
     MOVE_MEDITATE,
     MOVE_AGILITY,
     MOVE_MIMIC,
@@ -100,7 +104,7 @@ static const u16 sGrammarMoveUsedTable[] =
     MOVE_FAKE_TEARS,
     MOVE_WATER_SPORT,
     MOVE_CALM_MIND,
-    0,
+    MOVE_NONE,
     MOVE_POUND,
     MOVE_SCRATCH,
     MOVE_VICE_GRIP,
@@ -148,12 +152,12 @@ static const u16 sGrammarMoveUsedTable[] =
     MOVE_ENDEAVOR,
     MOVE_TICKLE,
     MOVE_COVET,
-    0,
+    MOVE_NONE,
 };
 
-static const u8 sText_EmptyStatus[] = {0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF}; // empty flags
+static const u8 sText_EmptyStatus[] = {EOS, EOS, EOS, EOS, EOS, EOS, EOS, EOS}; // empty flags
 
-static EWRAM_DATA u8 sBattlerAbilities[4] = {0};
+static EWRAM_DATA u8 sBattlerAbilities[MAX_BATTLERS_COUNT] = {0};
 
 struct StatusFlagString
 {
@@ -191,11 +195,11 @@ void BufferStringBattle(u16 stringID)
     gBattleStruct->hpScale = gBattleMsgDataPtr->hpScale;
     gPotentialItemEffectBattler = gBattleMsgDataPtr->itemEffectBattler;
     gBattleStruct->stringMoveType = gBattleMsgDataPtr->moveType;
-    for (i = 0; i < 4; i++)
+    for (i = 0; i < MAX_BATTLERS_COUNT; i++)
     {
         sBattlerAbilities[i] = gBattleMsgDataPtr->abilities[i];
     }
-    for (i = 0; i < 0x10; i++)
+    for (i = 0; i < TEXT_BUFF_ARRAY_COUNT; i++)
     {
         gBattleTextBuff1[i] = gBattleMsgDataPtr->textBuffs[0][i];
         gBattleTextBuff2[i] = gBattleMsgDataPtr->textBuffs[1][i];
@@ -203,7 +207,7 @@ void BufferStringBattle(u16 stringID)
     }
     switch (stringID)
     {
-    case 0: // first battle msg
+    case STRINGID_INTROMSG: // first battle msg
         if (gBattleTypeFlags & BATTLE_TYPE_TRAINER)
         {
             if (gBattleTypeFlags & BATTLE_TYPE_LINK)
@@ -233,8 +237,8 @@ void BufferStringBattle(u16 stringID)
                 stringPtr = sText_WildPkmnAppeared;
         }
         break;
-    case 1: // poke first send-out
-        if (GetBattlerSide(gActiveBattler) == 0)
+    case STRINGID_INTROSENDOUT: // poke first send-out
+        if (GetBattlerSide(gActiveBattler) == B_SIDE_PLAYER)
         {
             if (gBattleTypeFlags & BATTLE_TYPE_DOUBLE)
             {
@@ -273,8 +277,8 @@ void BufferStringBattle(u16 stringID)
             }
         }
         break;
-    case 2: // sending poke to ball msg
-        if (GetBattlerSide(gActiveBattler) == 0)
+    case STRINGID_RETURNMON: // sending poke to ball msg
+        if (GetBattlerSide(gActiveBattler) == B_SIDE_PLAYER)
         {
             if (gBattleStruct->hpScale == 0)
                 stringPtr = sText_PkmnThatsEnough;
@@ -303,8 +307,8 @@ void BufferStringBattle(u16 stringID)
             }
         }
         break;
-    case 3: // switch-in msg
-        if (GetBattlerSide(gBattleStruct->battler) == 0)
+    case STRINGID_SWITCHINMON: // switch-in msg
+        if (GetBattlerSide(gBattleStruct->battler) == B_SIDE_PLAYER)
         {
             if (gBattleStruct->hpScale == 0 || gBattleTypeFlags & BATTLE_TYPE_DOUBLE)
                 stringPtr = sText_GoPkmn2;
@@ -333,21 +337,21 @@ void BufferStringBattle(u16 stringID)
             }
         }
         break;
-    case 4: // pokemon used a move msg
+    case STRINGID_USEDMOVE: // pokemon used a move msg
         ChooseMoveUsedParticle(gBattleTextBuff1);
-        if (gBattleMsgDataPtr->currentMove > 0x162)
+        if (gBattleMsgDataPtr->currentMove >= MOVES_COUNT)
             StringCopy(gBattleTextBuff2, sATypeMove_Table[gBattleStruct->stringMoveType]);
         else
             StringCopy(gBattleTextBuff2, gMoveNames[gBattleMsgDataPtr->currentMove]);
         ChooseTypeOfMoveUsedString(gBattleTextBuff2);
         stringPtr = sText_AttackerUsedX;
         break;
-    case 5: // battle end
-        if (gBattleTextBuff1[0] & 0x80)
+    case STRINGID_BATTLEEND: // battle end
+        if (gBattleTextBuff1[0] & B_OUTCOME_LINK_BATTLE_RAN)
         {
-            gBattleTextBuff1[0] &= ~(0x80);
-            if (GetBattlerSide(gActiveBattler) == 1 && gBattleTextBuff1[0] != 3)
-                gBattleTextBuff1[0] ^= 3;
+            gBattleTextBuff1[0] &= ~(B_OUTCOME_LINK_BATTLE_RAN);
+            if (GetBattlerSide(gActiveBattler) == B_SIDE_OPPONENT && gBattleTextBuff1[0] != B_OUTCOME_DREW)
+                gBattleTextBuff1[0] ^= (B_OUTCOME_LOST | B_OUTCOME_WON);
             if (gBattleTextBuff1[0] == B_OUTCOME_LOST || gBattleTextBuff1[0] == B_OUTCOME_DREW)
                 stringPtr = sText_GotAwaySafely;
             else
@@ -360,8 +364,8 @@ void BufferStringBattle(u16 stringID)
         }
         else
         {
-            if (GetBattlerSide(gActiveBattler) == 1 && gBattleTextBuff1[0] != 3)
-                gBattleTextBuff1[0] ^= 3;
+            if (GetBattlerSide(gActiveBattler) == B_SIDE_OPPONENT && gBattleTextBuff1[0] != B_OUTCOME_DREW)
+                gBattleTextBuff1[0] ^= (B_OUTCOME_LOST | B_OUTCOME_WON);
             if (gBattleTypeFlags & BATTLE_TYPE_MULTI)
             {
                 switch (gBattleTextBuff1[0])
@@ -424,10 +428,10 @@ static const u8* TryGetStatusString(u8* src)
     u32 chars1, chars2;
     u8* statusPtr;
 
-    memcpy(status, sText_EmptyStatus, 8);
+    memcpy(status, sText_EmptyStatus, sizeof(status));
 
     statusPtr = status;
-    for (i = 0; i < sizeof(struct StatusFlagString); i++)
+    for (i = 0; i < ARRAY_COUNT(status); i++)
     {
         if (*src == EOS) break; // oneline required to match with -g
         *statusPtr = *src;
@@ -436,7 +440,7 @@ static const u8* TryGetStatusString(u8* src)
     }
     chars1 = *(u32*)(&status[0]);
     chars2 = *(u32*)(&status[4]);
-    for (i = 0; i < 7; i++)
+    for (i = 0; i < ARRAY_COUNT(gStatusConditionStringsTable); i++)
     {
         if (chars1 == *(u32*)(&gStatusConditionStringsTable[i].flag[0]) && chars2 == *(u32*)(&gStatusConditionStringsTable[i].flag[4]))
             return gStatusConditionStringsTable[i].ptr;
@@ -451,7 +455,7 @@ extern const u8 *de_sub_8041024(s32, u32);
 
 #ifdef ENGLISH
 #define HANDLE_NICKNAME_STRING_CASE(battler, monIndex)                     \
-    if (GetBattlerSide(battler) != 0)                                         \
+    if (GetBattlerSide(battler) != B_SIDE_PLAYER)                                         \
     {                                                                   \
         if (gBattleTypeFlags & BATTLE_TYPE_TRAINER)                     \
             toCpy = sText_FoePkmnPrefix;                                  \
@@ -473,7 +477,7 @@ extern const u8 *de_sub_8041024(s32, u32);
     toCpy = text;
 #else
 #define HANDLE_NICKNAME_STRING_CASE(battler, monIndex)                     \
-    if (GetBattlerSide(battler) != 0)                                         \
+    if (GetBattlerSide(battler) != B_SIDE_PLAYER)                                         \
     {                                                                   \
         GetMonData(&gEnemyParty[monIndex], MON_DATA_NICKNAME, text);    \
         StringGet_Nickname(text);                                       \
@@ -506,7 +510,7 @@ u32 BattleStringExpandPlaceholders(const u8* src, u8* dst)
 
     while (*src != EOS)
     {
-        if (*src == B_BUFF_PLACEHOLDER_BEGIN)
+        if (*src == PLACEHOLDER_BEGIN)
         {
             src++;
             switch (*src)
@@ -543,22 +547,22 @@ u32 BattleStringExpandPlaceholders(const u8* src, u8* dst)
                     toCpy = gBattleTextBuff3;
                 break;
             case B_TXT_PLAYER_MON1_NAME: // first player poke name
-                GetMonData(&gPlayerParty[gBattlerPartyIndexes[GetBattlerAtPosition(0)]], MON_DATA_NICKNAME, text);
+                GetMonData(&gPlayerParty[gBattlerPartyIndexes[GetBattlerAtPosition(B_POSITION_PLAYER_LEFT)]], MON_DATA_NICKNAME, text);
                 StringGet_Nickname(text);
                 toCpy = text;
                 break;
             case B_TXT_OPPONENT_MON1_NAME: // first enemy poke name
-                GetMonData(&gEnemyParty[gBattlerPartyIndexes[GetBattlerAtPosition(1)]], MON_DATA_NICKNAME, text);
+                GetMonData(&gEnemyParty[gBattlerPartyIndexes[GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT)]], MON_DATA_NICKNAME, text);
                 StringGet_Nickname(text);
                 toCpy = text;
                 break;
             case B_TXT_PLAYER_MON2_NAME: // second player poke name
-                GetMonData(&gPlayerParty[gBattlerPartyIndexes[GetBattlerAtPosition(2)]], MON_DATA_NICKNAME, text);
+                GetMonData(&gPlayerParty[gBattlerPartyIndexes[GetBattlerAtPosition(B_POSITION_PLAYER_RIGHT)]], MON_DATA_NICKNAME, text);
                 StringGet_Nickname(text);
                 toCpy = text;
                 break;
             case B_TXT_OPPONENT_MON2_NAME: // second enemy poke name
-                GetMonData(&gEnemyParty[gBattlerPartyIndexes[GetBattlerAtPosition(3)]], MON_DATA_NICKNAME, text);
+                GetMonData(&gEnemyParty[gBattlerPartyIndexes[GetBattlerAtPosition(B_POSITION_OPPONENT_RIGHT)]], MON_DATA_NICKNAME, text);
                 StringGet_Nickname(text);
                 toCpy = text;
                 break;
@@ -583,13 +587,13 @@ u32 BattleStringExpandPlaceholders(const u8* src, u8* dst)
                 toCpy = text;
                 break;
             case B_TXT_ATK_NAME_WITH_PREFIX_MON1: // attacker name with prefix, only bank 0/1
-                HANDLE_NICKNAME_STRING_CASE(gBattlerAttacker, gBattlerPartyIndexes[GetBattlerAtPosition(GetBattlerPosition(gBattlerAttacker) & 1)])
+                HANDLE_NICKNAME_STRING_CASE(gBattlerAttacker, gBattlerPartyIndexes[GetBattlerAtPosition(GET_BATTLER_SIDE(gBattlerAttacker))])
                 break;
             case B_TXT_ATK_PARTNER_NAME: // attacker partner name, only bank 0/1
-                if (GetBattlerSide(gBattlerAttacker) == 0)
-                    GetMonData(&gPlayerParty[gBattlerPartyIndexes[GetBattlerAtPosition(GetBattlerPosition(gBattlerAttacker) & 1) + 2]], MON_DATA_NICKNAME, text);
+                if (GetBattlerSide(gBattlerAttacker) == B_SIDE_PLAYER)
+                    GetMonData(&gPlayerParty[gBattlerPartyIndexes[GetBattlerAtPosition(GET_BATTLER_SIDE(gBattlerAttacker)) + 2]], MON_DATA_NICKNAME, text);
                 else
-                    GetMonData(&gEnemyParty[gBattlerPartyIndexes[GetBattlerAtPosition(GetBattlerPosition(gBattlerAttacker) & 1) + 2]], MON_DATA_NICKNAME, text);
+                    GetMonData(&gEnemyParty[gBattlerPartyIndexes[GetBattlerAtPosition(GET_BATTLER_SIDE(gBattlerAttacker)) + 2]], MON_DATA_NICKNAME, text);
 
                 StringGet_Nickname(text);
                 toCpy = text;
@@ -691,8 +695,8 @@ u32 BattleStringExpandPlaceholders(const u8* src, u8* dst)
             case B_TXT_TRAINER1_NAME: // trainer name
                 if (gTrainerBattleOpponent_A == TRAINER_SECRET_BASE)
                 {
-                    memset(text, 0xFF, 8);
-                    memcpy(text, eSecretBaseRecord->trainerName, 7);
+                    memset(text, EOS, PLAYER_NAME_LENGTH + 1);
+                    memcpy(text, eSecretBaseRecord->trainerName, PLAYER_NAME_LENGTH);
                     toCpy = text;
                 }
                 else if (gBattleTypeFlags & BATTLE_TYPE_BATTLE_TOWER)
@@ -712,13 +716,13 @@ u32 BattleStringExpandPlaceholders(const u8* src, u8* dst)
                 toCpy = gLinkPlayers[multiplayerId].name;
                 break;
             case B_TXT_LINK_PARTNER_NAME: // link partner name?
-                toCpy = gLinkPlayers[GetBattlerMultiplayerId(2 ^ gLinkPlayers[multiplayerId].id)].name;
+                toCpy = gLinkPlayers[GetBattlerMultiplayerId(BATTLE_PARTNER(gLinkPlayers[multiplayerId].id))].name;
                 break;
             case B_TXT_LINK_OPPONENT1_NAME: // link opponent 1 name?
-                toCpy = gLinkPlayers[GetBattlerMultiplayerId(1 ^ gLinkPlayers[multiplayerId].id)].name;
+                toCpy = gLinkPlayers[GetBattlerMultiplayerId(BATTLE_OPPOSITE(gLinkPlayers[multiplayerId].id))].name;
                 break;
             case B_TXT_LINK_OPPONENT2_NAME: // link opponent 2 name?
-                toCpy = gLinkPlayers[GetBattlerMultiplayerId(3 ^ gLinkPlayers[multiplayerId].id)].name;
+                toCpy = gLinkPlayers[GetBattlerMultiplayerId(BATTLE_PARTNER(BATTLE_OPPOSITE(gLinkPlayers[multiplayerId].id)))].name;
                 break;
             case B_TXT_LINK_SCR_TRAINER_NAME: // link scripting active name
                 toCpy = gLinkPlayers[GetBattlerMultiplayerId(gBattleStruct->battler)].name;
@@ -739,37 +743,37 @@ u32 BattleStringExpandPlaceholders(const u8* src, u8* dst)
                     toCpy = sText_Someones;
                 break;
             case B_TXT_ATK_PREFIX2:
-                if (GetBattlerSide(gBattlerAttacker) == 0)
+                if (GetBattlerSide(gBattlerAttacker) == B_SIDE_PLAYER)
                     toCpy = sText_AllyPkmnPrefix2;
                 else
                     toCpy = sText_FoePkmnPrefix3;
                 break;
             case B_TXT_DEF_PREFIX2:
-                if (GetBattlerSide(gBattlerTarget) == 0)
+                if (GetBattlerSide(gBattlerTarget) == B_SIDE_PLAYER)
                     toCpy = sText_AllyPkmnPrefix2;
                 else
                     toCpy = sText_FoePkmnPrefix3;
                 break;
             case B_TXT_ATK_PREFIX1:
-                if (GetBattlerSide(gBattlerAttacker) == 0)
+                if (GetBattlerSide(gBattlerAttacker) == B_SIDE_PLAYER)
                     toCpy = sText_AllyPkmnPrefix;
                 else
                     toCpy = sText_FoePkmnPrefix2;
                 break;
             case B_TXT_DEF_PREFIX1:
-                if (GetBattlerSide(gBattlerTarget) == 0)
+                if (GetBattlerSide(gBattlerTarget) == B_SIDE_PLAYER)
                     toCpy = sText_AllyPkmnPrefix;
                 else
                     toCpy = sText_FoePkmnPrefix2;
                 break;
             case B_TXT_ATK_PREFIX3:
-                if (GetBattlerSide(gBattlerAttacker) == 0)
+                if (GetBattlerSide(gBattlerAttacker) == B_SIDE_PLAYER)
                     toCpy = sText_AllyPkmnPrefix3;
                 else
                     toCpy = sText_FoePkmnPrefix4;
                 break;
             case B_TXT_DEF_PREFIX3:
-                if (GetBattlerSide(gBattlerTarget) == 0)
+                if (GetBattlerSide(gBattlerTarget) == B_SIDE_PLAYER)
                     toCpy = sText_AllyPkmnPrefix3;
                 else
                     toCpy = sText_FoePkmnPrefix4;
@@ -810,14 +814,14 @@ static void ExpandBattleTextBuffPlaceholders(const u8* src, u8* dst)
     u16 hword;
 
     *dst = EOS;
-    while (src[srcID] != EOS)
+    while (src[srcID] != B_BUFF_EOS)
     {
         switch (src[srcID])
         {
         case B_BUFF_STRING: // battle string
             hword = T1_READ_16(&src[srcID + 1]);
 #ifdef GERMAN
-            if (hword == 209 || hword == 211)
+            if (hword == STRINGID_STATSHARPLY || hword == STRINGID_STATHARSHLY)
                 srcID += 3;
 #endif
             StringAppend(dst, gBattleStringsTable[hword - BATTLESTRINGS_TABLE_START]);
@@ -836,7 +840,7 @@ static void ExpandBattleTextBuffPlaceholders(const u8* src, u8* dst)
                 value = T1_READ_32(&src[srcID + 3]);
                 break;
             }
-            ConvertIntToDecimalStringN(dst, value, 0, src[srcID + 2]);
+            ConvertIntToDecimalStringN(dst, value, STR_CONV_MODE_LEFT_ALIGN, src[srcID + 2]);
             srcID += src[srcID + 1] + 3;
             break;
         case B_BUFF_MOVE: // move name
@@ -849,7 +853,7 @@ static void ExpandBattleTextBuffPlaceholders(const u8* src, u8* dst)
             break;
         case B_BUFF_MON_NICK_WITH_PREFIX: // poke nick with prefix
 #ifdef ENGLISH
-            if (GetBattlerSide(src[srcID + 1]) == 0)
+            if (GetBattlerSide(src[srcID + 1]) == B_SIDE_PLAYER)
             {
                 GetMonData(&gPlayerParty[src[srcID + 2]], MON_DATA_NICKNAME, nickname);
             }
@@ -864,7 +868,7 @@ static void ExpandBattleTextBuffPlaceholders(const u8* src, u8* dst)
             StringGet_Nickname(nickname);
             StringAppend(dst, nickname);
 #else
-            if (GetBattlerSide(src[srcID + 1]) == 0)
+            if (GetBattlerSide(src[srcID + 1]) == B_SIDE_PLAYER)
             {
                 GetMonData(&gPlayerParty[src[srcID + 2]], MON_DATA_NICKNAME, nickname);
                 StringGet_Nickname(nickname);
@@ -892,7 +896,7 @@ static void ExpandBattleTextBuffPlaceholders(const u8* src, u8* dst)
             srcID += 3;
             break;
         case B_BUFF_MON_NICK: // poke nick without prefix
-            if (GetBattlerSide(src[srcID + 1]) == 0)
+            if (GetBattlerSide(src[srcID + 1]) == B_SIDE_PLAYER)
                 GetMonData(&gPlayerParty[src[srcID + 2]], MON_DATA_NICKNAME, dst);
             else
                 GetMonData(&gEnemyParty[src[srcID + 2]], MON_DATA_NICKNAME, dst);
@@ -949,7 +953,7 @@ static void ChooseMoveUsedParticle(u8* textBuff)
 
     while (counter != 4)
     {
-        if (sGrammarMoveUsedTable[i] == 0)
+        if (sGrammarMoveUsedTable[i] == MOVE_NONE)
             counter++;
         if (sGrammarMoveUsedTable[i++] == gBattleMsgDataPtr->currentMove)
             break;
@@ -992,7 +996,7 @@ static void ChooseTypeOfMoveUsedString(u8* dst)
 
     while (counter != 4)
     {
-        if (sGrammarMoveUsedTable[i] == 0)
+        if (sGrammarMoveUsedTable[i] == MOVE_NONE)
             counter++;
         if (sGrammarMoveUsedTable[i++] == gBattleMsgDataPtr->currentMove)
             break;
