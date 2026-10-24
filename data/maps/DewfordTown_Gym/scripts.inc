@@ -119,7 +119,7 @@ DewfordTown_Gym_EventScript_BrawlyDefeated:: @ 8153177
 
 DewfordTown_Gym_EventScript_GiveBulkUp2:: @ 81531B5
 	giveitem ITEM_TM_BULK_UP
-	compare VAR_RESULT, 0
+	compare VAR_RESULT, FALSE
 	goto_if_eq Common_EventScript_ShowBagIsFull
 	msgbox DewfordTown_Gym_Text_ExplainBulkUp, MSGBOX_DEFAULT
 	setflag FLAG_RECEIVED_TM_BULK_UP
