@@ -23,6 +23,7 @@
 #include "strings2.h"
 #include "task.h"
 #include "trig.h"
+#include "constants/moves.h"
 #include "constants/songs.h"
 extern u8 gTileBuffer[];
 
@@ -46,6 +47,45 @@ static void DrawMoveSelectionWindow(void);
 static void DrawMoveInfoWindow(bool8, int);
 static void RedrawMoveInfoWindow(void);
 static void UpdateMoveTutorMenuCursorPosition(struct Sprite *);
+
+#define MENU_STATE_FADE_TO_BLACK 0
+#define MENU_STATE_WAIT_FOR_FADE 1
+#define MENU_STATE_UNREACHABLE 2
+#define MENU_STATE_SETUP_BATTLE_MODE 3
+#define MENU_STATE_IDLE_BATTLE_MODE 4
+#define MENU_STATE_SETUP_CONTEST_MODE 5
+#define MENU_STATE_IDLE_CONTEST_MODE 6
+#define MENU_STATE_PRINT_TEACH_MOVE_PROMPT 8
+#define MENU_STATE_TEACH_MOVE_CONFIRM 9
+#define MENU_STATE_PRINT_GIVE_UP_PROMPT 12
+#define MENU_STATE_GIVE_UP_CONFIRM 13
+#define MENU_STATE_FADE_AND_RETURN 14
+#define MENU_STATE_RETURN_TO_FIELD 15
+#define MENU_STATE_PRINT_TRYING_TO_LEARN_PROMPT 16
+#define MENU_STATE_WAIT_FOR_TRYING_TO_LEARN 17
+#define MENU_STATE_CONFIRM_DELETE_OLD_MOVE 18
+#define MENU_STATE_PRINT_WHICH_MOVE_PROMPT 19
+#define MENU_STATE_SHOW_MOVE_SUMMARY_SCREEN 20
+#define MENU_STATE_PRINT_STOP_TEACHING 24
+#define MENU_STATE_WAIT_FOR_STOP_TEACHING 25
+#define MENU_STATE_CONFIRM_STOP_TEACHING 26
+#define MENU_STATE_CHOOSE_SETUP_STATE 27
+#define MENU_STATE_FADE_FROM_SUMMARY_SCREEN 28
+#define MENU_STATE_TRY_OVERWRITE_MOVE 29
+#define MENU_STATE_DOUBLE_FANFARE_FORGOT_MOVE 30
+#define MENU_STATE_PRINT_TEXT_THEN_FANFARE 31
+#define MENU_STATE_WAIT_FOR_FANFARE 32
+#define MENU_STATE_WAIT_FOR_A_BUTTON 33
+
+enum {
+    APPEAL_HEART_EMPTY,
+    APPEAL_HEART_FULL,
+    JAM_HEART_EMPTY,
+    JAM_HEART_FULL,
+};
+
+#define GFXTAG_UI       5525
+#define PALTAG_UI       5526
 
 struct MoveTutorMenu
 {
@@ -113,9 +153,9 @@ const struct MoveTutorMoveInfoHeaders gMoveTutorMoveInfoHeaders[][4] =
 const u32 unkDataFF00FFEF = 0xFF00FFEF;
 const u8 *const gTileBuffer_ = gTileBuffer;
 
-static const struct OamData sHeartSpriteOamData = {.shape = 0};
-const struct OamData gOamData_8402D58 = {.shape = 2};
-const struct OamData gOamData_8402D60 = {.shape = 1};
+static const struct OamData sHeartSpriteOamData = {.shape = SPRITE_SHAPE(8x8)};
+const struct OamData gOamData_8402D58 = {.shape = SPRITE_SHAPE(8x16)};
+const struct OamData gOamData_8402D60 = {.shape = SPRITE_SHAPE(16x8)};
 
 const union AnimCmd gSpriteAnim_8402D68[] =
 {
@@ -135,13 +175,13 @@ const union AnimCmd *const gSpriteAnimTable_8402D78[] =
     gSpriteAnim_8402D70,
 };
 
-static const struct SpriteSheet sMoveRelearnerSpriteSheet = {sUI_Tiles, sizeof(sUI_Tiles), 5525};
-static const struct SpritePalette sMoveRelearnerPalette = {sUI_Pal, 5526};
+static const struct SpriteSheet sMoveRelearnerSpriteSheet = {sUI_Tiles, sizeof(sUI_Tiles), GFXTAG_UI};
+static const struct SpritePalette sMoveRelearnerPalette = {sUI_Pal, PALTAG_UI};
 
 const struct SpriteTemplate gSpriteTemplate_8402D90 =
 {
-    .tileTag = 5525,
-    .paletteTag = 5526,
+    .tileTag = GFXTAG_UI,
+    .paletteTag = PALTAG_UI,
     .oam = &gOamData_8402D58,
     .anims = gSpriteAnimTable_8402D78,
     .images = NULL,
@@ -169,8 +209,8 @@ const union AnimCmd *const gSpriteAnimTable_8402DB8[] =
 
 const struct SpriteTemplate gSpriteTemplate_8402DC0 =
 {
-    .tileTag = 5525,
-    .paletteTag = 5526,
+    .tileTag = GFXTAG_UI,
+    .paletteTag = PALTAG_UI,
     .oam = &gOamData_8402D60,
     .anims = gSpriteAnimTable_8402DB8,
     .images = NULL,
@@ -204,16 +244,16 @@ static const union AnimCmd sHeartSprite_JamFullFrame[] =
 
 static const union AnimCmd *const sHeartSpriteAnimationCommands[] =
 {
-    sHeartSprite_AppealEmptyFrame,
-    sHeartSprite_AppealFullFrame,
-    sHeartSprite_JamEmptyFrame,
-    sHeartSprite_JamFullFrame,
+    [APPEAL_HEART_EMPTY] = sHeartSprite_AppealEmptyFrame,
+    [APPEAL_HEART_FULL] = sHeartSprite_AppealFullFrame,
+    [JAM_HEART_EMPTY] = sHeartSprite_JamEmptyFrame,
+    [JAM_HEART_FULL] = sHeartSprite_JamFullFrame,
 };
 
 static const struct SpriteTemplate sConstestMoveHeartSprite =
 {
-    .tileTag = 5525,
-    .paletteTag = 5526,
+    .tileTag = GFXTAG_UI,
+    .paletteTag = PALTAG_UI,
     .oam = &sHeartSpriteOamData,
     .anims = sHeartSpriteAnimationCommands,
     .images = NULL,
@@ -234,7 +274,7 @@ void TeachMoveRelearnerMove(void)
 {
     LockPlayerFieldControls();
     CreateTask(Task_WaitForFadeOut, 10);
-    BeginNormalPaletteFade(0xFFFFFFFF, 0, 0, 16, RGB(0, 0, 0));
+    BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
 }
 
 static void Task_WaitForFadeOut(u8 taskId)
@@ -275,7 +315,7 @@ static void CB2_InitLearnMove(void)
     LoadSpriteSheet(&sMoveRelearnerSpriteSheet);
     LoadSpritePalette(&sMoveRelearnerPalette);
     CreateUISprites();
-    FillPalette(0, 0, 2);
+    FillPalette(RGB_BLACK, 0, PLTT_SIZEOF(1));
     RunTasks();
     AnimateSprites();
     BuildOamBuffer();
@@ -310,7 +350,7 @@ static void CB2_InitLearnMoveReturnFromSelectMove(void)
     LoadSpriteSheet(&sMoveRelearnerSpriteSheet);
     LoadSpritePalette(&sMoveRelearnerPalette);
     CreateUISprites();
-    FillPalette(0, 0, 2);
+    FillPalette(RGB_BLACK, 0, PLTT_SIZEOF(1));
     RunTasks();
     AnimateSprites();
     BuildOamBuffer();
@@ -328,7 +368,7 @@ static void CB2_MoveRelearnerMain(void)
     }
     if (sMoveRelearnerStruct->redrawMoveSelectionWindow)
     {
-        sMoveRelearnerStruct->redrawMoveSelectionWindow = 0;
+        sMoveRelearnerStruct->redrawMoveSelectionWindow = FALSE;
         DrawMoveSelectionWindow();
     }
     if (sMoveRelearnerStruct->redrawMoveInfoWindow)
@@ -352,87 +392,87 @@ static void DoMoveRelearnerMain(void)
 {
     switch (sMoveRelearnerStruct->state)
     {
-    case 0:
+    case MENU_STATE_FADE_TO_BLACK:
         sMoveRelearnerStruct->state++;
         DrawLearnMoveMenuWindow();
         DrawBattleMoveInfoHeaders(FALSE);
         DrawMoveSelectionWindow();
         gSprites[1].x = 0x48;
         sMoveRelearnerStruct->redrawMoveInfoWindow = TRUE;
-        BeginNormalPaletteFade(0xFFFFFFFF, 0, 16, 0, RGB(0, 0, 0));
+        BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
         REG_DISPCNT = DISPCNT_OBJ_ON | DISPCNT_BG0_ON | DISPCNT_BG1_ON | DISPCNT_OBJ_1D_MAP;
         break;
-    case 1:
+    case MENU_STATE_WAIT_FOR_FADE:
         if (!gPaletteFade.active)
-            sMoveRelearnerStruct->state = 4;
+            sMoveRelearnerStruct->state = MENU_STATE_IDLE_BATTLE_MODE;
         break;
-    case 2:
+    case MENU_STATE_UNREACHABLE:
         sMoveRelearnerStruct->state++;
         break;
-    case 3:
+    case MENU_STATE_SETUP_BATTLE_MODE:
         DrawBattleMoveInfoHeaders(FALSE);
         DrawMoveSelectionWindow();
         sMoveRelearnerStruct->redrawMoveInfoWindow = TRUE;
         sMoveRelearnerStruct->state++;
         gSprites[1].x = 0x48;
         break;
-    case 4:
+    case MENU_STATE_IDLE_BATTLE_MODE:
         if (!ChangeToContestMoveInfoWindow())
             HandleMoveTutorMenuInput();
         return;
-    case 5:
+    case MENU_STATE_SETUP_CONTEST_MODE:
         DrawContestMoveInfoHeaders(FALSE);
         DrawMoveSelectionWindow();
         sMoveRelearnerStruct->redrawMoveInfoWindow = TRUE;
         gSprites[1].x = 0x48;
         sMoveRelearnerStruct->state++;
         break;
-    case 6:
+    case MENU_STATE_IDLE_CONTEST_MODE:
         if (!ChangeToBattleMoveInfoWindow())
             HandleMoveTutorMenuInput();
         break;
-    case 8:
+    case MENU_STATE_PRINT_TEACH_MOVE_PROMPT:
         if (Menu_UpdateWindowText())
         {
             DisplayYesNoMenu(21, 7, 1);
             sMoveRelearnerStruct->state++;
         }
         break;
-    case 9:
+    case MENU_STATE_TEACH_MOVE_CONFIRM:
         {
             s8 selection = Menu_ProcessInputNoWrap_();
             if (selection == 0)
             {
                 RedrawMoveInfoWindow();
-                if (GiveMoveToMon(&gPlayerParty[sMoveRelearnerStruct->partyMonIndex], sMoveRelearnerStruct->movesToLearn[sMoveRelearnerStruct->menuSelection]) != 0xFFFF)
+                if (GiveMoveToMon(&gPlayerParty[sMoveRelearnerStruct->partyMonIndex], sMoveRelearnerStruct->movesToLearn[sMoveRelearnerStruct->menuSelection]) != MON_HAS_MAX_MOVES)
                 {
                     PrintMessageWithPlaceholders(gText_MoveRelearnerPkmnLearnedMove);
-                    gSpecialVar_0x8004 = 1;
-                    sMoveRelearnerStruct->state = 31;
+                    gSpecialVar_0x8004 = TRUE;
+                    sMoveRelearnerStruct->state = MENU_STATE_PRINT_TEXT_THEN_FANFARE;
                 }
                 else
                 {
-                    sMoveRelearnerStruct->state = 16;
+                    sMoveRelearnerStruct->state = MENU_STATE_PRINT_TRYING_TO_LEARN_PROMPT;
                 }
             }
-            else if (selection == -1 || selection == 1)
+            else if (selection == MENU_B_PRESSED || selection == 1)
             {
                 RedrawMoveInfoWindow();
                 if (sMoveRelearnerStruct->showContestInfo == FALSE)
-                    sMoveRelearnerStruct->state = 3;
+                    sMoveRelearnerStruct->state = MENU_STATE_SETUP_BATTLE_MODE;
                 if (sMoveRelearnerStruct->showContestInfo == TRUE)
-                    sMoveRelearnerStruct->state = 5;
+                    sMoveRelearnerStruct->state = MENU_STATE_SETUP_CONTEST_MODE;
             }
         }
         break;
-    case 12:
+    case MENU_STATE_PRINT_GIVE_UP_PROMPT:
         if (Menu_UpdateWindowText())
         {
             DisplayYesNoMenu(21, 7, 1);
             sMoveRelearnerStruct->state++;
         }
         break;
-    case 13:
+    case MENU_STATE_GIVE_UP_CONFIRM:
         {
             s8 selection = Menu_ProcessInputNoWrap_();
 
@@ -440,30 +480,30 @@ static void DoMoveRelearnerMain(void)
             {
                 RedrawMoveInfoWindow();
                 gSpecialVar_0x8004 = selection;
-                sMoveRelearnerStruct->state = 14;
+                sMoveRelearnerStruct->state = MENU_STATE_FADE_AND_RETURN;
             }
-            else if (selection == -1 || selection == 1)
+            else if (selection == MENU_B_PRESSED || selection == 1)
             {
                 RedrawMoveInfoWindow();
                 if (sMoveRelearnerStruct->showContestInfo == FALSE)
-                    sMoveRelearnerStruct->state = 3;
+                    sMoveRelearnerStruct->state = MENU_STATE_SETUP_BATTLE_MODE;
                 if (sMoveRelearnerStruct->showContestInfo == TRUE)
-                    sMoveRelearnerStruct->state = 5;
+                    sMoveRelearnerStruct->state = MENU_STATE_SETUP_CONTEST_MODE;
             }
         }
         break;
-    case 16:
+    case MENU_STATE_PRINT_TRYING_TO_LEARN_PROMPT:
         PrintMessageWithPlaceholders(gText_MoveRelearnerPkmnTryingToLearnMove);
         sMoveRelearnerStruct->state++;
         break;
-    case 17:
+    case MENU_STATE_WAIT_FOR_TRYING_TO_LEARN:
         if (Menu_UpdateWindowText())
         {
             DisplayYesNoMenu(21, 7, 1);
-            sMoveRelearnerStruct->state = 18;
+            sMoveRelearnerStruct->state = MENU_STATE_CONFIRM_DELETE_OLD_MOVE;
         }
         break;
-    case 18:
+    case MENU_STATE_CONFIRM_DELETE_OLD_MOVE:
         {
             s8 selection = Menu_ProcessInputNoWrap_();
 
@@ -471,88 +511,88 @@ static void DoMoveRelearnerMain(void)
             {
                 RedrawMoveInfoWindow();
                 PrintMessageWithPlaceholders(gText_MoveRelearnerWhichMoveToForget);
-                sMoveRelearnerStruct->state = 19;
+                sMoveRelearnerStruct->state = MENU_STATE_PRINT_WHICH_MOVE_PROMPT;
             }
-            else if (selection == -1 || selection == 1)
+            else if (selection == MENU_B_PRESSED || selection == 1)
             {
                 RedrawMoveInfoWindow();
-                sMoveRelearnerStruct->state = 24;
+                sMoveRelearnerStruct->state = MENU_STATE_PRINT_STOP_TEACHING;
             }
         }
         break;
-    case 24:
+    case MENU_STATE_PRINT_STOP_TEACHING:
         PrintMessageWithPlaceholders(gText_MoveRelearnerStopTryingToTeachMove);
         sMoveRelearnerStruct->state++;
         break;
-    case 25:
+    case MENU_STATE_WAIT_FOR_STOP_TEACHING:
         if (Menu_UpdateWindowText())
         {
-            sMoveRelearnerStruct->state = 26;
+            sMoveRelearnerStruct->state = MENU_STATE_CONFIRM_STOP_TEACHING;
             DisplayYesNoMenu(21, 7, 1);
         }
         break;
-    case 26:
+    case MENU_STATE_CONFIRM_STOP_TEACHING:
         {
             s8 selection = Menu_ProcessInputNoWrap_();
 
             if (selection == 0)
             {
                 RedrawMoveInfoWindow();
-                sMoveRelearnerStruct->state = 27;
+                sMoveRelearnerStruct->state = MENU_STATE_CHOOSE_SETUP_STATE;
             }
-            else if (selection == -1 || selection == 1)
+            else if (selection == MENU_B_PRESSED || selection == 1)
             {
                 RedrawMoveInfoWindow();
 
                 // What's the point? It gets set to 16, anyway.
                 if (sMoveRelearnerStruct->showContestInfo == FALSE)
-                    sMoveRelearnerStruct->state = 3;
+                    sMoveRelearnerStruct->state = MENU_STATE_SETUP_BATTLE_MODE;
                 if (sMoveRelearnerStruct->showContestInfo == TRUE)
-                    sMoveRelearnerStruct->state = 5;
-                sMoveRelearnerStruct->state = 16;
+                    sMoveRelearnerStruct->state = MENU_STATE_SETUP_CONTEST_MODE;
+                sMoveRelearnerStruct->state = MENU_STATE_PRINT_TRYING_TO_LEARN_PROMPT;
             }
         }
         break;
-    case 27:
+    case MENU_STATE_CHOOSE_SETUP_STATE:
         if (Menu_UpdateWindowText())
         {
             if (sMoveRelearnerStruct->showContestInfo == FALSE)
-                sMoveRelearnerStruct->state = 3;
+                sMoveRelearnerStruct->state = MENU_STATE_SETUP_BATTLE_MODE;
             if (sMoveRelearnerStruct->showContestInfo == TRUE)
-                sMoveRelearnerStruct->state = 5;
+                sMoveRelearnerStruct->state = MENU_STATE_SETUP_CONTEST_MODE;
         }
         break;
-    case 19:
+    case MENU_STATE_PRINT_WHICH_MOVE_PROMPT:
         if (Menu_UpdateWindowText())
         {
-            sMoveRelearnerStruct->state = 20;
-            BeginNormalPaletteFade(0xFFFFFFFF, 0, 0, 16, RGB(0, 0, 0));
+            sMoveRelearnerStruct->state = MENU_STATE_SHOW_MOVE_SUMMARY_SCREEN;
+            BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
         }
         break;
-    case 20:
+    case MENU_STATE_SHOW_MOVE_SUMMARY_SCREEN:
         if (!gPaletteFade.active)
         {
             ShowSelectMovePokemonSummaryScreen(gPlayerParty, sMoveRelearnerStruct->partyMonIndex, gPlayerPartyCount - 1, CB2_InitLearnMoveReturnFromSelectMove, sMoveRelearnerStruct->movesToLearn[sMoveRelearnerStruct->menuSelection]);
-            sMoveRelearnerStruct->state = 28;
+            sMoveRelearnerStruct->state = MENU_STATE_FADE_FROM_SUMMARY_SCREEN;
         }
         break;
     case 21:
         if (Menu_UpdateWindowText())
-            sMoveRelearnerStruct->state = 14;
+            sMoveRelearnerStruct->state = MENU_STATE_FADE_AND_RETURN;
         break;
     case 22:
-        BeginNormalPaletteFade(0xFFFFFFFF, 0, 16, 0, RGB(0, 0, 0));
+        BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
         break;
-    case 14:
-        BeginNormalPaletteFade(0xFFFFFFFF, 0, 0, 16, RGB(0, 0, 0));
+    case MENU_STATE_FADE_AND_RETURN:
+        BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
         sMoveRelearnerStruct->state++;
         break;
-    case 15:
+    case MENU_STATE_RETURN_TO_FIELD:
         if (!gPaletteFade.active)
             SetMainCallback2(CB2_ReturnToField);
         break;
-    case 28:
-        BeginNormalPaletteFade(0xFFFFFFFF, 0, 16, 0, RGB(0, 0, 0));
+    case MENU_STATE_FADE_FROM_SUMMARY_SCREEN:
+        BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
         sMoveRelearnerStruct->state++;
         DrawLearnMoveMenuWindow();
         DrawMoveSelectionWindow();
@@ -565,12 +605,12 @@ static void DoMoveRelearnerMain(void)
         }
         DrawMoveInfoWindow(sMoveRelearnerStruct->showContestInfo, 1);
         break;
-    case 29:
+    case MENU_STATE_TRY_OVERWRITE_MOVE:
         if (!gPaletteFade.active)
         {
-            if (sMoveRelearnerStruct->forgetMoveIndex == 4)
+            if (sMoveRelearnerStruct->forgetMoveIndex == MAX_MON_MOVES)
             {
-                sMoveRelearnerStruct->state = 24;
+                sMoveRelearnerStruct->state = MENU_STATE_PRINT_STOP_TEACHING;
             }
             else
             {
@@ -581,35 +621,35 @@ static void DoMoveRelearnerMain(void)
                 SetMonMoveSlot(&gPlayerParty[sMoveRelearnerStruct->partyMonIndex], sMoveRelearnerStruct->movesToLearn[sMoveRelearnerStruct->menuSelection], sMoveRelearnerStruct->forgetMoveIndex);
                 StringCopy(gStringVar2, gMoveNames[sMoveRelearnerStruct->movesToLearn[sMoveRelearnerStruct->menuSelection]]);
                 PrintMessageWithPlaceholders(gText_MoveRelearnerAndPoof);
-                sMoveRelearnerStruct->state = 30;
-                gSpecialVar_0x8004 = 1;
+                sMoveRelearnerStruct->state = MENU_STATE_DOUBLE_FANFARE_FORGOT_MOVE;
+                gSpecialVar_0x8004 = TRUE;
             }
         }
         break;
-    case 30:
+    case MENU_STATE_DOUBLE_FANFARE_FORGOT_MOVE:
         if (Menu_UpdateWindowText())
         {
             PrintMessageWithPlaceholders(gText_MoveRelearnerPkmnForgotMoveAndLearnedNew);
-            sMoveRelearnerStruct->state = 31;
+            sMoveRelearnerStruct->state = MENU_STATE_PRINT_TEXT_THEN_FANFARE;
             PlayFanfare(MUS_LEVEL_UP);
         }
         break;
-    case 31:
+    case MENU_STATE_PRINT_TEXT_THEN_FANFARE:
         if (Menu_UpdateWindowText())
         {
             PlayFanfare(MUS_LEVEL_UP);
-            sMoveRelearnerStruct->state = 32;
+            sMoveRelearnerStruct->state = MENU_STATE_WAIT_FOR_FANFARE;
         }
         break;
-    case 32:
+    case MENU_STATE_WAIT_FOR_FANFARE:
         if (IsFanfareTaskInactive())
-            sMoveRelearnerStruct->state = 33;
+            sMoveRelearnerStruct->state = MENU_STATE_WAIT_FOR_A_BUTTON;
         break;
-    case 33:
+    case MENU_STATE_WAIT_FOR_A_BUTTON:
         if (JOY_NEW(A_BUTTON))
         {
             PlaySE(SE_SELECT);
-            sMoveRelearnerStruct->state = 14;
+            sMoveRelearnerStruct->state = MENU_STATE_FADE_AND_RETURN;
         }
         break;
     }
@@ -620,7 +660,7 @@ static void DrawLearnMoveMenuWindow(void)
     u32 i;
 
     BasicInitMenuWindow(&gMoveTutorMenuFramesWindowTemplate);
-    for (i = 0; i < 4; i++)
+    for (i = 0; i < ARRAY_COUNT(gMoveTutorMenuWindowFrameDimensions); i++)
     {
         Menu_DrawStdWindowFrame(
           gMoveTutorMenuWindowFrameDimensions[i][0],
@@ -662,7 +702,7 @@ static u8 ChangeToContestMoveInfoWindow(void)
     if (result != 0)
     {
         PlaySE(SE_SELECT);
-        sMoveRelearnerStruct->state = 5;
+        sMoveRelearnerStruct->state = MENU_STATE_SETUP_CONTEST_MODE;
         sMoveRelearnerStruct->showContestInfo = TRUE;
     }
 
@@ -708,7 +748,7 @@ static u8 ChangeToBattleMoveInfoWindow(void)
     if (result != 0)
     {
         PlaySE(SE_SELECT);
-        sMoveRelearnerStruct->state = 3;
+        sMoveRelearnerStruct->state = MENU_STATE_SETUP_BATTLE_MODE;
         sMoveRelearnerStruct->showContestInfo = FALSE;
     }
 
@@ -719,7 +759,7 @@ static void ResetMoveTutorMenu(void)
 {
     s32 i;
 
-    sMoveRelearnerStruct->state = 0;
+    sMoveRelearnerStruct->state = MENU_STATE_FADE_TO_BLACK;
     sMoveRelearnerStruct->unk2 = 0;
     sMoveRelearnerStruct->curMenuChoice = 0;
     sMoveRelearnerStruct->cursorPos = 0;
@@ -727,11 +767,11 @@ static void ResetMoveTutorMenu(void)
     sMoveRelearnerStruct->numMenuChoices = 0;
     sMoveRelearnerStruct->menuSelection = 0;
     sMoveRelearnerStruct->redrawCursor = FALSE;
-    sMoveRelearnerStruct->redrawMoveSelectionWindow = 0;
+    sMoveRelearnerStruct->redrawMoveSelectionWindow = FALSE;
     sMoveRelearnerStruct->redrawMoveInfoWindow = FALSE;
     sMoveRelearnerStruct->showContestInfo = FALSE;
     for (i = 0; i < MAX_LEVEL_UP_MOVES; i++)
-        sMoveRelearnerStruct->movesToLearn[i] = 0;
+        sMoveRelearnerStruct->movesToLearn[i] = MOVE_NONE;
 }
 
 static void UpdateMoveTutorMenuCursorPosition(struct Sprite *sprite)
@@ -777,16 +817,16 @@ static void CreateUISprites(void)
     for (i = 0; i < 8; i++)
     {
         sMoveRelearnerStruct->spriteIDs[i + 4] = CreateSprite(&sConstestMoveHeartSprite, (i - (i / 4) * 4) * 8 + 0x1C, (i / 4) * 8 + 0x34, 0);
-        StartSpriteAnim(&gSprites[sMoveRelearnerStruct->spriteIDs[i + 4]], 2);
+        StartSpriteAnim(&gSprites[sMoveRelearnerStruct->spriteIDs[i + 4]], JAM_HEART_EMPTY);
     }
 
     for (i = 0; i < 8; i++)
     {
         sMoveRelearnerStruct->spriteIDs[i + 12] = CreateSprite(&sConstestMoveHeartSprite, (i - (i / 4) * 4) * 8 + 0x1C, (i / 4) * 8 + 0x5C, 0);
-        StartSpriteAnim(&gSprites[sMoveRelearnerStruct->spriteIDs[i + 12]], 2);
+        StartSpriteAnim(&gSprites[sMoveRelearnerStruct->spriteIDs[i + 12]], JAM_HEART_EMPTY);
     }
 
-    for (i = 0; i < 20; i++)
+    for (i = 0; i < (s32)ARRAY_COUNT(sMoveRelearnerStruct->spriteIDs); i++)
         gSprites[sMoveRelearnerStruct->spriteIDs[i]].invisible = TRUE;
 
     CreateBlendedOutlineCursor(16, 0xFFFF, 12, 0x2D9F, 18);
@@ -856,7 +896,7 @@ static void HandleMoveTutorMenuInput(void)
         PlaySE(SE_SELECT);
         if (sMoveRelearnerStruct->menuSelection != sMoveRelearnerStruct->numMenuChoices - 1)
         {
-            sMoveRelearnerStruct->state = 8;
+            sMoveRelearnerStruct->state = MENU_STATE_PRINT_TEACH_MOVE_PROMPT;
             StringCopy(gStringVar2, sMoveRelearnerStruct->moveNames[sMoveRelearnerStruct->menuSelection]);
             StringExpandPlaceholders(gStringVar4, gText_MoveRelearnerTeachMoveConfirm);
             MenuPrintMessage(gStringVar4, 3, 15);
@@ -865,13 +905,13 @@ static void HandleMoveTutorMenuInput(void)
         {
             StringExpandPlaceholders(gStringVar4, gText_MoveRelearnerGiveUp);
             MenuPrintMessage(gStringVar4, 3, 15);
-            sMoveRelearnerStruct->state = 12;
+            sMoveRelearnerStruct->state = MENU_STATE_PRINT_GIVE_UP_PROMPT;
         }
     }
     else if (JOY_NEW(B_BUTTON))
     {
         PlaySE(SE_SELECT);
-        sMoveRelearnerStruct->state = 12;
+        sMoveRelearnerStruct->state = MENU_STATE_PRINT_GIVE_UP_PROMPT;
         StringExpandPlaceholders(gStringVar4, gText_MoveRelearnerGiveUp);
         MenuPrintMessage(gStringVar4, 3, 15);
     }
@@ -975,9 +1015,9 @@ void PrintMoveInfo(u16 moveId, const u8 *moveInfoCoords)
         for (i = 0; i < 8; i++)
         {
             if (i < numHearts)
-                StartSpriteAnim(&gSprites[sMoveRelearnerStruct->spriteIDs[i + 4]], 1);
+                StartSpriteAnim(&gSprites[sMoveRelearnerStruct->spriteIDs[i + 4]], APPEAL_HEART_FULL);
             else
-                StartSpriteAnim(&gSprites[sMoveRelearnerStruct->spriteIDs[i + 4]], 0);
+                StartSpriteAnim(&gSprites[sMoveRelearnerStruct->spriteIDs[i + 4]], APPEAL_HEART_EMPTY);
         }
         break;
     case 7:
@@ -988,9 +1028,9 @@ void PrintMoveInfo(u16 moveId, const u8 *moveInfoCoords)
         for (i = 0; i < 8; i++)
         {
             if (i < numHearts)
-                StartSpriteAnim(&gSprites[sMoveRelearnerStruct->spriteIDs[i + 12]], 3);
+                StartSpriteAnim(&gSprites[sMoveRelearnerStruct->spriteIDs[i + 12]], JAM_HEART_FULL);
             else
-                StartSpriteAnim(&gSprites[sMoveRelearnerStruct->spriteIDs[i + 12]], 2);
+                StartSpriteAnim(&gSprites[sMoveRelearnerStruct->spriteIDs[i + 12]], JAM_HEART_EMPTY);
         }
         break;
     }
@@ -1008,7 +1048,7 @@ static void DrawMoveInfoWindow(bool8 contestInfo, int unused)
         {
             for (i = 0; i < 16; i++)
                 gSprites[sMoveRelearnerStruct->spriteIDs[i + 4]].invisible = FALSE;
-            for (i = 0; i < 3; i++)
+            for (i = 0; i < (s32)ARRAY_COUNT(sContestMoveInfoCoordIds); i++)
                 PrintMoveInfo(moveId, sMoveInfoTextCoords[sContestMoveInfoCoordIds[i]]);
             sub_8072AB0(gContestEffectDescriptionPointers[gContestMoves[moveId].effect], 0x58, 0x48, 0x90, 32, 1);
         }
@@ -1016,7 +1056,7 @@ static void DrawMoveInfoWindow(bool8 contestInfo, int unused)
         {
             u8 var;
 
-            for (i = 0; i < 4; i++)
+            for (i = 0; i < (s32)ARRAY_COUNT(sBattleMoveInfoCoordIds); i++)
                 PrintMoveInfo(moveId, sMoveInfoTextCoords[sBattleMoveInfoCoordIds[i]]);
             var = sub_8072A18(gMoveDescriptionPointers[moveId - 1], 0x58, 0x48, 0x90, 1);
             if (var < 2)
