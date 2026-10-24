@@ -370,9 +370,11 @@ struct DayCare {
     struct DayCareMisc misc;
 };
 
+#define LINK_B_RECORDS_COUNT 5
+
 struct LinkBattleRecord
 {
-    u8 name[8];
+    u8 name[PLAYER_NAME_LENGTH + 1];
     u16 trainerId;
     u16 wins;
     u16 losses;
@@ -529,7 +531,7 @@ struct SaveBlock1 /* 0x02025734 */
     /*0x2DFC*/ struct ContestWinner contestWinners[8];
     /*0x2EFC*/ struct ContestWinner museumPortraits[5];
     /*0x2F9C*/ struct DayCare daycare;
-    /*0x30B8*/ struct LinkBattleRecord linkBattleRecords[5];
+    /*0x30B8*/ struct LinkBattleRecord linkBattleRecords[LINK_B_RECORDS_COUNT];
     /*0x3108*/ u8 filler_3108[8];
     /*0x3110*/ u8 giftRibbons[GIFT_RIBBONS_COUNT];
     /*0x311B*/ struct ExternalEventData externalEventData;

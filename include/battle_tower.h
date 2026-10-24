@@ -13,6 +13,8 @@ struct RSBattleTowerRecord // record mixing
     /*0xA0*/ u32 checksum;
 };
 
+#define MAX_STREAK 9999
+
 #define BATTLE_TOWER_EREADER_TRAINER_ID 200
 #define BATTLE_TOWER_RECORD_MIXING_TRAINER_BASE_ID 100
 
