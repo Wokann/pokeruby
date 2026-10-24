@@ -52,7 +52,7 @@ bool8 SetUpFieldMove_Strength(void)
     else
     {
         if (CheckObjectGraphicsInFrontOfPlayer(OBJ_EVENT_GFX_PUSHABLE_BOULDER) != TRUE)
-            return 0;
+            return FALSE;
         gSpecialVar_Result = gLastFieldPokeMenuOpened;
         gFieldCallback = FieldCallback_PrepareFadeInFromMenu;
         gPostMenuFieldCallback = FieldCallback_Strength;
@@ -91,7 +91,7 @@ static void sub_811AA9C(void)
     }
     else
     {
-        FieldEffectActiveListRemove(40);
+        FieldEffectActiveListRemove(FLDEFF_USE_STRENGTH);
         ScriptContext_Enable();
     }
 }
