@@ -6,18 +6,18 @@ MossdeepCity_GameCorner_1F_MapScripts:: @ 815AC52
 
 MossdeepCity_GameCorner_1F_MapScript1_OnLoad:: @ 815AC62
 	special ValidateEReaderTrainer
-	compare VAR_RESULT, 1
+	compare VAR_RESULT, TRUE
 	call_if_eq MossdeepCity_GameCorner_1F_EventScript_15AC71
 	end
 
 MossdeepCity_GameCorner_1F_EventScript_15AC71:: @ 815AC71
-	setmetatile 3, 0, METATILE_GenericBuilding_Doorway_ClosedTop, 1
-	setmetatile 3, 1, METATILE_GenericBuilding_Doorway_ClosedBottom, 1
+	setmetatile 3, 0, METATILE_GenericBuilding_Doorway_ClosedTop, TRUE
+	setmetatile 3, 1, METATILE_GenericBuilding_Doorway_ClosedBottom, TRUE
 	return
 
 MossdeepCity_GameCorner_1F_MapScript1_OnTransition:: @ 815AC84
 	special ValidateEReaderTrainer
-	compare VAR_RESULT, 0
+	compare VAR_RESULT, FALSE
 	call_if_eq MossdeepCity_GameCorner_1F_EventScript_15AC9E
 	compare VAR_GAME_CORNER_STATE, 0
 	call_if_ne MossdeepCity_GameCorner_1F_EventScript_MoveOldManToDoor
@@ -25,13 +25,13 @@ MossdeepCity_GameCorner_1F_MapScript1_OnTransition:: @ 815AC84
 
 MossdeepCity_GameCorner_1F_EventScript_15AC9E:: @ 815AC9E
 	setvar VAR_TEMP_1, 1
-	setobjectxyperm 1, 3, 2
-	setobjectmovementtype 1, 8
+	setobjectxyperm LOCALID_MYSTERY_EVENTS_OLD_MAN, 3, 2
+	setobjectmovementtype LOCALID_MYSTERY_EVENTS_OLD_MAN, MOVEMENT_TYPE_FACE_DOWN
 	return
 
 MossdeepCity_GameCorner_1F_EventScript_MoveOldManToDoor:: @ 815ACAF
-	setobjectxyperm 1, 2, 2
-	setobjectmovementtype 1, 10
+	setobjectxyperm LOCALID_MYSTERY_EVENTS_OLD_MAN, 2, 2
+	setobjectmovementtype LOCALID_MYSTERY_EVENTS_OLD_MAN, MOVEMENT_TYPE_FACE_RIGHT
 	return
 
 MossdeepCity_GameCorner_1F_OnFrame:: @ 815ACBB
@@ -44,9 +44,9 @@ MossdeepCity_GameCorner_1F_EventScript_OldManCommentOnBattle:: @ 815ACD5
 	lockall
 	applymovement LOCALID_PLAYER, MossdeepCity_GameCorner_1F_Movement_PlayerExitStairs
 	waitmovement 0
-	applymovement 1, MossdeepCity_GameCorner_1F_Movement_OldManWalkBehindPlayer
+	applymovement LOCALID_MYSTERY_EVENTS_OLD_MAN, MossdeepCity_GameCorner_1F_Movement_OldManWalkBehindPlayer
 	waitmovement 0
-	copyobjectxytoperm 1
+	copyobjectxytoperm LOCALID_MYSTERY_EVENTS_OLD_MAN
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterUp
 	waitmovement 0
 	compare VAR_GAME_CORNER_STATE, 1
@@ -104,20 +104,20 @@ MossdeepCity_GameCorner_1F_EventScript_15AD59:: @ 815AD59
 	call_if_eq MossdeepCity_GameCorner_1F_EventScript_DeclineBattle
 	special LoadPlayerParty
 	call Common_EventScript_SaveGame
-	compare VAR_RESULT, 0
+	compare VAR_RESULT, FALSE
 	goto_if_eq MossdeepCity_GameCorner_1F_EventScript_DeclineBattle
 	erasebox 0, 0, 15, 10
 	special SavePlayerParty
 	special ReducePlayerPartyToSelectedMons
 	msgbox RS_MysteryEventsHouse_Text_HopeToSeeAGoodMatch, MSGBOX_DEFAULT
 	closemessage
-	compare VAR_FACING, 2
+	compare VAR_FACING, DIR_NORTH
 	call_if_eq MossdeepCity_GameCorner_1F_EventScript_EnterBasementNorth
-	compare VAR_FACING, 4
+	compare VAR_FACING, DIR_EAST
 	call_if_eq MossdeepCity_GameCorner_1F_EventScript_EnterBasementEast
-	compare VAR_FACING, 3
+	compare VAR_FACING, DIR_WEST
 	call_if_eq MossdeepCity_GameCorner_1F_EventScript_EnterBasementWest
-	warp MAP_MOSSDEEP_CITY_GAME_CORNER_B1F, 255, 3, 1
+	warp MAP_MOSSDEEP_CITY_GAME_CORNER_B1F, WARP_ID_NONE, 3, 1
 	waitstate
 	release
 	end

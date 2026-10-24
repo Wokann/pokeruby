@@ -18,15 +18,15 @@ MossdeepCity_GameCorner_B1F_EventScript_15AE6E:: @ 815AE6E
 	special CopyEReaderTrainerGreeting
 	msgbox gStringVar4, MSGBOX_DEFAULT
 	closemessage
-	setvar VAR_0x8004, 2
+	setvar VAR_0x8004, SPECIAL_BATTLE_EREADER
 	setvar VAR_0x8005, 0
 	special DoSpecialTrainerBattle
 	waitstate
-	compare VAR_RESULT, 3
+	compare VAR_RESULT, B_OUTCOME_DREW
 	call_if_eq MossdeepCity_GameCorner_B1F_EventScript_BattleTie
-	compare VAR_RESULT, 1
+	compare VAR_RESULT, B_OUTCOME_WON
 	call_if_eq MossdeepCity_GameCorner_B1F_EventScript_BattleWon
-	compare VAR_RESULT, 2
+	compare VAR_RESULT, B_OUTCOME_LOST
 	call_if_eq MossdeepCity_GameCorner_B1F_EventScript_BattleLost
 	closemessage
 	special HealPlayerParty
@@ -34,7 +34,7 @@ MossdeepCity_GameCorner_B1F_EventScript_15AE6E:: @ 815AE6E
 	waitmovement 0
 	special LoadPlayerParty
 	setvar VAR_TEMP_1, 1
-	warp MAP_MOSSDEEP_CITY_GAME_CORNER_1F, 255, 3, 1
+	warp MAP_MOSSDEEP_CITY_GAME_CORNER_1F, WARP_ID_NONE, 3, 1
 	waitstate
 	releaseall
 	end

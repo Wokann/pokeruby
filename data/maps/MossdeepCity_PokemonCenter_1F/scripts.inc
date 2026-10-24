@@ -7,7 +7,7 @@ MossdeepCity_PokemonCenter_1F_OnTransition:: @ 815A8D6
 	end
 
 MossdeepCity_PokemonCenter_1F_EventScript_Nurse:: @ 815A8DA
-	setvar VAR_0x800B, 1
+	setvar VAR_0x800B, LOCALID_MOSSDEEP_NURSE
 	call Common_EventScript_PkmnCenterNurse
 	waitmessage
 	waitbuttonpress
