@@ -2,6 +2,8 @@
 #include "global.h"
 #include "constants/rgb.h"
 #include "constants/items.h"
+#include "constants/berry.h"
+#include "constants/decorations.h"
 #include "constants/species.h"
 #include "constants/songs.h"
 #include "sound.h"
@@ -25,6 +27,8 @@
 #include "menu.h"
 #include "menu_helpers.h"
 #include "pokeblock.h"
+
+#define NUM_FEEBAS_SPOTS 6
 static bool8 TopMenu_HandleJoypad(void);
 static bool8 SwitchToPkmnListMenu(void);
 static bool8 MakeBasesToMax(void);
@@ -89,12 +93,12 @@ static bool8 TopMenu_HandleJoypad(void)
 {
     if (JOY_NEW(DPAD_UP))
     {
-        Menu_MoveCursor(-1);
+        Menu_MoveCursor(MENU_CURSOR_DELTA_UP);
     }
 
     if (JOY_NEW(DPAD_DOWN))
     {
-        Menu_MoveCursor(+1);
+        Menu_MoveCursor(MENU_CURSOR_DELTA_DOWN);
     }
 
     if (JOY_NEW(A_BUTTON))
@@ -135,7 +139,7 @@ static bool8 SwitchToPkmnListMenu(void)
     Menu_EraseScreen();
     gMain.savedCallback = CB2_ReturnToFieldWithOpenMenu;
     CreateTask(Task_SwitchToPkmnListMenu, 0);
-    BeginNormalPaletteFade(0xFFFFFFFF, 0, 0, 16, RGB(0, 0, 0));
+    BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
     return TRUE;
 }
 
@@ -244,20 +248,20 @@ static bool8 MakeBasesToMax(void)
     u8 i;
     CloseMenu();
 
-    for (i = 1; i < 20; i++)
+    for (i = 1; i < SECRET_BASES_COUNT; i++)
     {
         if (gSaveBlock1.secretBases[i].secretBaseId == 0)
         {
             u8 j;
 
-            for (j = 0; j < 7; j++)
+            for (j = 0; j < PLAYER_NAME_LENGTH; j++)
             {
                 gSaveBlock1.secretBases[i].trainerName[j] = gSaveBlock2.playerName[j];
                 if (gSaveBlock1.secretBases[i].trainerName[j] == EOS)
                     break;
             }
 
-            if (j == 7)
+            if (j == PLAYER_NAME_LENGTH)
                 gSaveBlock1.secretBases[i].trainerName[j - 1] = CHAR_A + i - 1;
             else
                 gSaveBlock1.secretBases[i].trainerName[j] = CHAR_A + i - 1;
@@ -273,16 +277,16 @@ static bool8 MakeBasesToMax(void)
                 }
             } while (j != i);
 
-            gSaveBlock1.secretBases[i].gender = Random() % 2;
+            gSaveBlock1.secretBases[i].gender = Random() % GENDER_COUNT;
 
-            for (j = 0; j < 4; j++)
+            for (j = 0; j < TRAINER_ID_LENGTH; j++)
             {
                 gSaveBlock1.secretBases[i].trainerId[j] = Random();
             }
 
-            for (j = 0; j < 16; j++)
+            for (j = 0; j < DECOR_MAX_SECRET_BASE; j++)
             {
-                gSaveBlock1.secretBases[i].decorations[j] = 0;
+                gSaveBlock1.secretBases[i].decorations[j] = DECOR_NONE;
                 gSaveBlock1.secretBases[i].decorationPositions[j] = 0;
             }
 
@@ -345,7 +349,7 @@ static bool8 BaseLocation_HandleJoypad(void)
     if (JOY_NEW(DPAD_LEFT))
     {
         if (sSecretBaseIdx == 0)
-            sSecretBaseIdx = 19;
+            sSecretBaseIdx = SECRET_BASES_COUNT - 1;
         else
             sSecretBaseIdx--;
         BaseLocation_Redraw();
@@ -354,7 +358,7 @@ static bool8 BaseLocation_HandleJoypad(void)
 
     if (JOY_NEW(DPAD_RIGHT))
     {
-        if (sSecretBaseIdx == 19)
+        if (sSecretBaseIdx == SECRET_BASES_COUNT - 1)
             sSecretBaseIdx = 0;
         else
             sSecretBaseIdx++;
@@ -411,7 +415,7 @@ static void MoveYourBase_PrintSBOwnerID(void)
 static void MoveYourBase_PrintSBOwnerName(void)
 {
     Menu_BlankWindowRect(2, 3, 11, 4);
-    *StringCopyN(gStringVar1, gSaveBlock1.secretBases[sSecretBaseIdx].trainerName, 7) = EOS;
+    *StringCopyN(gStringVar1, gSaveBlock1.secretBases[sSecretBaseIdx].trainerName, PLAYER_NAME_LENGTH) = EOS;
     Menu_PrintText(gStringVar1, 2, 3);
 }
 
@@ -470,7 +474,7 @@ static void MoveYourBase_EditOwnerNameChar(s8 a0)
 
     if (a0 == 100)
     {
-        for (i = sMoveYourBase_XCursorPos; i < 7; i++)
+        for (i = sMoveYourBase_XCursorPos; i < PLAYER_NAME_LENGTH; i++)
         {
             namePtr[i] = EOS;
         }
@@ -497,7 +501,7 @@ static void MoveYourBase_EditOwnerNameChar(s8 a0)
                 break;
             case 4: // 0-9
                 r3 = CHAR_0;
-                r2 = CHAR_0 + 9;
+                r2 = CHAR_9;
                 break;
         }
 
@@ -512,7 +516,7 @@ static void MoveYourBase_EditOwnerNameChar(s8 a0)
 
 static bool8 MoveYourBase_HandleJoypad_2(void)
 {
-    u32 r4 = sMoveYourBase_CursorPos == 0 ? 7 : 10;
+    u32 r4 = sMoveYourBase_CursorPos == 0 ? PLAYER_NAME_LENGTH : 10;
 
     if (JOY_REPEAT(DPAD_UP))
     {
@@ -595,7 +599,7 @@ static bool8 MoveYourBase_JoypadAction(void)
     if (JOY_NEW(DPAD_LEFT))
     {
         if (sSecretBaseIdx == 0)
-            sSecretBaseIdx = 19;
+            sSecretBaseIdx = SECRET_BASES_COUNT - 1;
         else
             sSecretBaseIdx--;
         MoveYourBase_Redraw();
@@ -604,7 +608,7 @@ static bool8 MoveYourBase_JoypadAction(void)
 
     if (JOY_NEW(DPAD_RIGHT))
     {
-        if (sSecretBaseIdx == 19)
+        if (sSecretBaseIdx == SECRET_BASES_COUNT - 1)
             sSecretBaseIdx = 0;
         else
             sSecretBaseIdx++;
@@ -659,13 +663,13 @@ static bool8 MovingPKMN_HandleJoypad(void)
 {
     if (JOY_NEW(DPAD_UP))
     {
-        Menu_MoveCursor(-1);
+        Menu_MoveCursor(MENU_CURSOR_DELTA_UP);
         return FALSE;
     }
 
     if (JOY_NEW(DPAD_DOWN))
     {
-        Menu_MoveCursor(+1);
+        Menu_MoveCursor(MENU_CURSOR_DELTA_DOWN);
         return FALSE;
     }
 
@@ -714,10 +718,10 @@ static bool8 Give999OfAllBerries(void)
 {
     u16 i;
 
-    for (i = 0; i < 43; i++)
+    for (i = 0; i < LAST_BERRY_INDEX - FIRST_BERRY_INDEX + 1; i++)
     {
         gSaveBlock1.bagPocket_Berries[i].itemId = ITEM_CHERI_BERRY + i;
-        gSaveBlock1.bagPocket_Berries[i].quantity = 999;
+        gSaveBlock1.bagPocket_Berries[i].quantity = MAX_BERRY_CAPACITY;
     }
 
     CloseMenu();
@@ -775,7 +779,7 @@ static u16 FishingPoints_CountFishingTilesInMapThird(u8 section)
     {
         for (x = 0; x < gMapHeader.mapLayout->width; x++)
         {
-            if (MetatileBehavior_IsSurfableAndNotWaterfall(MapGridGetMetatileBehaviorAt(x + 7, y + 7)) == TRUE)
+            if (MetatileBehavior_IsSurfableAndNotWaterfall(MapGridGetMetatileBehaviorAt(x + MAP_OFFSET, y + MAP_OFFSET)) == TRUE)
             {
                 retval++;
             }
@@ -794,14 +798,14 @@ static u16 FishingPoints_GetIndexOfCurrentFishingSpot(void)
     u16 y;
 
     GetXYCoordsOneStepInFrontOfPlayer(&targetX, &targetY);
-    targetX -= 7;
-    targetY -= 7;
+    targetX -= MAP_OFFSET;
+    targetY -= MAP_OFFSET;
 
     for (y = 0; y < gMapHeader.mapLayout->height; y++)
     {
         for (x = 0; x < gMapHeader.mapLayout->width; x++)
         {
-            if (MetatileBehavior_IsSurfableAndNotWaterfall(MapGridGetMetatileBehaviorAt(x + 7, y + 7)) == TRUE)
+            if (MetatileBehavior_IsSurfableAndNotWaterfall(MapGridGetMetatileBehaviorAt(x + MAP_OFFSET, y + MAP_OFFSET)) == TRUE)
             {
                 spotId++;
                 if (targetX == x && targetY == y)
@@ -855,7 +859,7 @@ static bool8 FishingPoints(void)
     nWaterTiles = FishingPoints_CountFishingTilesInMapThird(0) + FishingPoints_CountFishingTilesInMapThird(1) + FishingPoints_CountFishingTilesInMapThird(2);
     nFeebas = 0;
 
-    while (nFeebas != 6)
+    while (nFeebas != NUM_FEEBAS_SPOTS)
     {
         u16 randTile = FeebasRandom() % nWaterTiles;
         if (randTile == 0)
@@ -913,7 +917,7 @@ void NakaGenderTest(void)
             NakaGenderTest_PrintSpeciesLevel(i);
         }
         else
-            sNakaGenderTestData[i].level = 1;
+            sNakaGenderTestData[i].level = MIN_LEVEL;
         sNakaGenderTestData[i].unk3 = 0;
     }
 
@@ -968,7 +972,7 @@ static void NakaGenderTest_AdjustSpecies(u8 i, s8 dirn)
         sNakaGenderTestData[i].species -= SPECIES_CHIMECHO;
     if (sNakaGenderTestData[i].species < 0)
         sNakaGenderTestData[i].species += SPECIES_CHIMECHO;
-    CreateMon(gPlayerParty + i, sNakaGenderTestData[i].species, sNakaGenderTestData[i].level, 0x20, FALSE, 0, FALSE, 0);
+    CreateMon(gPlayerParty + i, sNakaGenderTestData[i].species, sNakaGenderTestData[i].level, USE_RANDOM_IVS, FALSE, 0, OT_ID_PLAYER_ID, 0);
     sNakaGenderTestData[i].unk3 = 1;
 }
 
@@ -983,10 +987,10 @@ static void NakaGenderTest_AdjustLevel(u8 i, s8 dirn)
     if (sNakaGenderTestData[i].species != SPECIES_NONE)
     {
         sNakaGenderTestData[i].level += dirn;
-        if (sNakaGenderTestData[i].level > 100)
-            sNakaGenderTestData[i].level = 1;
-        if (sNakaGenderTestData[i].level < 1)
-            sNakaGenderTestData[i].level = 100;
+        if (sNakaGenderTestData[i].level > MAX_LEVEL)
+            sNakaGenderTestData[i].level = MIN_LEVEL;
+        if (sNakaGenderTestData[i].level < MIN_LEVEL)
+            sNakaGenderTestData[i].level = MAX_LEVEL;
         SetMonData(gPlayerParty + i, MON_DATA_EXP, gExperienceTables[gSpeciesInfo[sNakaGenderTestData[i].species].growthRate] + sNakaGenderTestData[i].level);
 // TODO: check other revisions
 #if (ENGLISH && REVISION == 0)
@@ -1004,9 +1008,9 @@ static void NakaGenderTest_PartyCompactionEnsureAtLeastOne(void)
     u8 j;
 
     Menu_EraseWindowRect(0, 0, 29, 19);
-    for (i = 0; i < 5; i++)
+    for (i = 0; i < PARTY_SIZE - 1; i++)
     {
-        for (j = i + 1; j < 6; j++)
+        for (j = i + 1; j < PARTY_SIZE; j++)
         {
             if (GetMonData(gPlayerParty + i, MON_DATA_SPECIES, NULL) == SPECIES_NONE)
             {
@@ -1019,7 +1023,7 @@ static void NakaGenderTest_PartyCompactionEnsureAtLeastOne(void)
     CalculatePlayerPartyCount();
     if (gPlayerPartyCount == 0)
     {
-        CreateMon(gPlayerParty + 0, SPECIES_BULBASAUR, 10, 0x20, FALSE, 0, FALSE, 0);
+        CreateMon(gPlayerParty + 0, SPECIES_BULBASAUR, 10, USE_RANDOM_IVS, FALSE, 0, OT_ID_PLAYER_ID, 0);
         gPlayerPartyCount = 1;
     }
 }
@@ -1029,8 +1033,8 @@ static void NakaGenderTest_JoypadAction(u8 i)
     u8 q;
     u8 r;
     PlaySE(SE_SELECT);
-    q = sNakaGenderTest_CursorPosition / 6;
-    r = sNakaGenderTest_CursorPosition % 6;
+    q = sNakaGenderTest_CursorPosition / PARTY_SIZE;
+    r = sNakaGenderTest_CursorPosition % PARTY_SIZE;
     Menu_BlankWindowRect(_843E5D1[q], r * 2 + 1, _843E5D1[q], r * 2 + 2);
 
     if (i == 0)
@@ -1038,35 +1042,35 @@ static void NakaGenderTest_JoypadAction(u8 i)
         if (r != 0)
             sNakaGenderTest_CursorPosition--;
         else
-            sNakaGenderTest_CursorPosition = q * 6 + 5;
+            sNakaGenderTest_CursorPosition = q * PARTY_SIZE + (PARTY_SIZE - 1);
     }
 
     if (i == 1)
     {
-        if (r != 5)
+        if (r != PARTY_SIZE - 1)
             sNakaGenderTest_CursorPosition++;
         else
-            sNakaGenderTest_CursorPosition = q * 6;
+            sNakaGenderTest_CursorPosition = q * PARTY_SIZE;
     }
 
     if (i == 2)
     {
         if (q != 0)
-            sNakaGenderTest_CursorPosition -= 6;
+            sNakaGenderTest_CursorPosition -= PARTY_SIZE;
         else
-            sNakaGenderTest_CursorPosition = 12 + r;
+            sNakaGenderTest_CursorPosition = PARTY_SIZE * 2 + r;
     }
 
     if (i == 3)
     {
         if (q != 2)
-            sNakaGenderTest_CursorPosition += 6;
+            sNakaGenderTest_CursorPosition += PARTY_SIZE;
         else
             sNakaGenderTest_CursorPosition = r;
     }
 
-    q = sNakaGenderTest_CursorPosition / 6;
-    r = sNakaGenderTest_CursorPosition % 6;
+    q = sNakaGenderTest_CursorPosition / PARTY_SIZE;
+    r = sNakaGenderTest_CursorPosition % PARTY_SIZE;
     PrintTriangleCursorWithPalette(_843E5D1[q], r * 2 + 1, 0xFF);
 }
 
@@ -1098,49 +1102,49 @@ static bool8 NakaGenderTest_HandleJoypad(void)
 
     if (JOY_REPEAT(A_BUTTON))
     {
-        if (sNakaGenderTest_CursorPosition < 6)
+        if (sNakaGenderTest_CursorPosition < PARTY_SIZE)
             NakaGenderTest_AdjustSpecies(sNakaGenderTest_CursorPosition, +1);
-        if (sNakaGenderTest_CursorPosition >= 6 && sNakaGenderTest_CursorPosition < 12)
-            NakaGenderTest_RerollPokemon(sNakaGenderTest_CursorPosition % 6);
-        if (sNakaGenderTest_CursorPosition >= 12 && sNakaGenderTest_CursorPosition < 18)
-            NakaGenderTest_AdjustLevel(sNakaGenderTest_CursorPosition % 6, +1);
-        NakaGenderTest_RedrawCurrent(sNakaGenderTest_CursorPosition % 6);
+        if (sNakaGenderTest_CursorPosition >= PARTY_SIZE && sNakaGenderTest_CursorPosition < PARTY_SIZE * 2)
+            NakaGenderTest_RerollPokemon(sNakaGenderTest_CursorPosition % PARTY_SIZE);
+        if (sNakaGenderTest_CursorPosition >= PARTY_SIZE * 2 && sNakaGenderTest_CursorPosition < PARTY_SIZE * 3)
+            NakaGenderTest_AdjustLevel(sNakaGenderTest_CursorPosition % PARTY_SIZE, +1);
+        NakaGenderTest_RedrawCurrent(sNakaGenderTest_CursorPosition % PARTY_SIZE);
         return FALSE;
     }
 
     if (JOY_REPEAT(B_BUTTON))
     {
-        if (sNakaGenderTest_CursorPosition < 6)
+        if (sNakaGenderTest_CursorPosition < PARTY_SIZE)
             NakaGenderTest_AdjustSpecies(sNakaGenderTest_CursorPosition, -1);
-        if (sNakaGenderTest_CursorPosition >= 6 && sNakaGenderTest_CursorPosition < 12)
-            NakaGenderTest_RerollPokemon(sNakaGenderTest_CursorPosition % 6);
-        if (sNakaGenderTest_CursorPosition >= 12 && sNakaGenderTest_CursorPosition < 18)
-            NakaGenderTest_AdjustLevel(sNakaGenderTest_CursorPosition % 6, -1);
-        NakaGenderTest_RedrawCurrent(sNakaGenderTest_CursorPosition % 6);
+        if (sNakaGenderTest_CursorPosition >= PARTY_SIZE && sNakaGenderTest_CursorPosition < PARTY_SIZE * 2)
+            NakaGenderTest_RerollPokemon(sNakaGenderTest_CursorPosition % PARTY_SIZE);
+        if (sNakaGenderTest_CursorPosition >= PARTY_SIZE * 2 && sNakaGenderTest_CursorPosition < PARTY_SIZE * 3)
+            NakaGenderTest_AdjustLevel(sNakaGenderTest_CursorPosition % PARTY_SIZE, -1);
+        NakaGenderTest_RedrawCurrent(sNakaGenderTest_CursorPosition % PARTY_SIZE);
         return FALSE;
     }
 
     if (JOY_REPEAT(R_BUTTON))
     {
-        if (sNakaGenderTest_CursorPosition < 6)
+        if (sNakaGenderTest_CursorPosition < PARTY_SIZE)
             NakaGenderTest_AdjustSpecies(sNakaGenderTest_CursorPosition, +10);
-        if (sNakaGenderTest_CursorPosition >= 6 && sNakaGenderTest_CursorPosition < 12)
-            NakaGenderTest_RerollPokemon(sNakaGenderTest_CursorPosition % 6);
-        if (sNakaGenderTest_CursorPosition >= 12 && sNakaGenderTest_CursorPosition < 18)
-            NakaGenderTest_AdjustLevel(sNakaGenderTest_CursorPosition % 6, +1);
-        NakaGenderTest_RedrawCurrent(sNakaGenderTest_CursorPosition % 6);
+        if (sNakaGenderTest_CursorPosition >= PARTY_SIZE && sNakaGenderTest_CursorPosition < PARTY_SIZE * 2)
+            NakaGenderTest_RerollPokemon(sNakaGenderTest_CursorPosition % PARTY_SIZE);
+        if (sNakaGenderTest_CursorPosition >= PARTY_SIZE * 2 && sNakaGenderTest_CursorPosition < PARTY_SIZE * 3)
+            NakaGenderTest_AdjustLevel(sNakaGenderTest_CursorPosition % PARTY_SIZE, +1);
+        NakaGenderTest_RedrawCurrent(sNakaGenderTest_CursorPosition % PARTY_SIZE);
         return FALSE;
     }
 
     if (JOY_REPEAT(L_BUTTON))
     {
-        if (sNakaGenderTest_CursorPosition < 6)
+        if (sNakaGenderTest_CursorPosition < PARTY_SIZE)
             NakaGenderTest_AdjustSpecies(sNakaGenderTest_CursorPosition, -10);
-        if (sNakaGenderTest_CursorPosition >= 6 && sNakaGenderTest_CursorPosition < 12)
-            NakaGenderTest_RerollPokemon(sNakaGenderTest_CursorPosition % 6);
-        if (sNakaGenderTest_CursorPosition >= 12 && sNakaGenderTest_CursorPosition < 18)
-            NakaGenderTest_AdjustLevel(sNakaGenderTest_CursorPosition % 6, -1);
-        NakaGenderTest_RedrawCurrent(sNakaGenderTest_CursorPosition % 6);
+        if (sNakaGenderTest_CursorPosition >= PARTY_SIZE && sNakaGenderTest_CursorPosition < PARTY_SIZE * 2)
+            NakaGenderTest_RerollPokemon(sNakaGenderTest_CursorPosition % PARTY_SIZE);
+        if (sNakaGenderTest_CursorPosition >= PARTY_SIZE * 2 && sNakaGenderTest_CursorPosition < PARTY_SIZE * 3)
+            NakaGenderTest_AdjustLevel(sNakaGenderTest_CursorPosition % PARTY_SIZE, -1);
+        NakaGenderTest_RedrawCurrent(sNakaGenderTest_CursorPosition % PARTY_SIZE);
         return FALSE;
     }
 
@@ -1183,7 +1187,7 @@ static u8 NakaGenderTest_ForceRerollPokemon(u8 i)
     } while (GetGenderFromSpeciesAndPersonality(species, personality) != ratio);
 
     GetMonData(gPlayerParty + i, MON_DATA_IVS);
-    CreateMon(gPlayerParty + i, sNakaGenderTestData[i].species, sNakaGenderTestData[i].level, 0x20, TRUE, personality, FALSE, 0);
+    CreateMon(gPlayerParty + i, sNakaGenderTestData[i].species, sNakaGenderTestData[i].level, USE_RANDOM_IVS, TRUE, personality, OT_ID_PLAYER_ID, 0);
     return ratio;
 }
 
@@ -1201,9 +1205,9 @@ static u8 SetPokeblock_CalcColor(u8 * dest, struct Pokeblock * pokeblock)
     u8 numNeutralFlavors = 0;
     u8 i;
     u8 numLowFlavors;
-    s16 flavors[6];
+    s16 flavors[FLAVOR_COUNT + 1];
 
-    for (i = 0; i < 6; i++)
+    for (i = 0; i < FLAVOR_COUNT + 1; i++)
     {
         flavors[i] = GetPokeblockData(pokeblock, i + PBLOCK_SPICY);
         if (i != PBLOCK_FEEL - 1)
@@ -1217,31 +1221,31 @@ static u8 SetPokeblock_CalcColor(u8 * dest, struct Pokeblock * pokeblock)
         }
     }
 
-    if (flavors[0] >= 50)
+    if (flavors[FLAVOR_SPICY] >= 50)
     {
         StringCopy(dest, gText_GoldPokeblock);
         return PBLOCK_CLR_GOLD;
     }
 
-    if (flavors[1] >= 50)
+    if (flavors[FLAVOR_DRY] >= 50)
     {
         StringCopy(dest, gText_GoldPokeblock);
         return PBLOCK_CLR_GOLD;
     }
 
-    if (flavors[2] >= 50)
+    if (flavors[FLAVOR_SWEET] >= 50)
     {
         StringCopy(dest, gText_GoldPokeblock);
         return PBLOCK_CLR_GOLD;
     }
 
-    if (flavors[3] >= 50)
+    if (flavors[FLAVOR_BITTER] >= 50)
     {
         StringCopy(dest, gText_GoldPokeblock);
         return PBLOCK_CLR_GOLD;
     }
 
-    if (flavors[4] >= 50)
+    if (flavors[FLAVOR_SOUR] >= 50)
     {
         StringCopy(dest, gText_GoldPokeblock);
         return PBLOCK_CLR_GOLD;
@@ -1254,12 +1258,12 @@ static u8 SetPokeblock_CalcColor(u8 * dest, struct Pokeblock * pokeblock)
     }
 
     numLowFlavors = 0;
-    for (i = 0; i < 5; i++)
+    for (i = 0; i < FLAVOR_COUNT; i++)
     {
         if (flavors[i] == 2)
             numLowFlavors++;
     }
-    if (numLowFlavors == 3 || numNeutralFlavors == 5 || numBadFlavors == 4)
+    if (numLowFlavors == 3 || numNeutralFlavors == FLAVOR_COUNT || numBadFlavors == 4)
     {
         StringCopy(dest, gText_BlackPokeblock);
         return PBLOCK_CLR_BLACK;
@@ -1273,13 +1277,13 @@ static u8 SetPokeblock_CalcColor(u8 * dest, struct Pokeblock * pokeblock)
 
     if (numGoodFlavors == 2 || numBadFlavors == 2)
     {
-        u8 firstNonzeroFlavor = 6;
+        u8 firstNonzeroFlavor = FLAVOR_COUNT + 1;
         u8 lastNonzeroFlavor = 0;
-        for (i = 0; i < 5; i++)
+        for (i = 0; i < FLAVOR_COUNT; i++)
         {
             if (flavors[i] != 0)
             {
-                if (firstNonzeroFlavor == 6)
+                if (firstNonzeroFlavor == FLAVOR_COUNT + 1)
                     firstNonzeroFlavor = i;
                 else
                     lastNonzeroFlavor = i;
@@ -1289,31 +1293,31 @@ static u8 SetPokeblock_CalcColor(u8 * dest, struct Pokeblock * pokeblock)
             // Suspiciously looks like a temp could've been here.
             lastNonzeroFlavor = firstNonzeroFlavor;
 
-        if (lastNonzeroFlavor == 0)
+        if (lastNonzeroFlavor == FLAVOR_SPICY)
         {
             StringCopy(dest, gText_PurplePokeblock);
             return PBLOCK_CLR_PURPLE;
         }
 
-        if (lastNonzeroFlavor == 1)
+        if (lastNonzeroFlavor == FLAVOR_DRY)
         {
             StringCopy(dest, gText_IndigoPokeblock);
             return PBLOCK_CLR_INDIGO;
         }
 
-        if (lastNonzeroFlavor == 2)
+        if (lastNonzeroFlavor == FLAVOR_SWEET)
         {
             StringCopy(dest, gText_BrownPokeblock);
             return PBLOCK_CLR_BROWN;
         }
 
-        if (lastNonzeroFlavor == 3)
+        if (lastNonzeroFlavor == FLAVOR_BITTER)
         {
             StringCopy(dest, gText_LiteBluePokeblock);
             return PBLOCK_CLR_LITE_BLUE;
         }
 
-        if (lastNonzeroFlavor == 4)
+        if (lastNonzeroFlavor == FLAVOR_SOUR)
         {
             StringCopy(dest, gText_OlivePokeblock);
             return PBLOCK_CLR_OLIVE;
@@ -1322,31 +1326,31 @@ static u8 SetPokeblock_CalcColor(u8 * dest, struct Pokeblock * pokeblock)
 
     if (numGoodFlavors == 1 || numBadFlavors == 1)
     {
-        if (flavors[0] != 0)
+        if (flavors[FLAVOR_SPICY] != 0)
         {
             StringCopy(dest, gText_RedPokeblock);
             return PBLOCK_CLR_RED;
         }
 
-        if (flavors[1] != 0)
+        if (flavors[FLAVOR_DRY] != 0)
         {
             StringCopy(dest, gText_BluePokeblock);
             return PBLOCK_CLR_BLUE;
         }
 
-        if (flavors[2] != 0)
+        if (flavors[FLAVOR_SWEET] != 0)
         {
             StringCopy(dest, gText_PinkPokeblock);
             return PBLOCK_CLR_PINK;
         }
 
-        if (flavors[3] != 0)
+        if (flavors[FLAVOR_BITTER] != 0)
         {
             StringCopy(dest, gText_GreenPokeblock);
             return PBLOCK_CLR_GREEN;
         }
 
-        if (flavors[4] != 0)
+        if (flavors[FLAVOR_SOUR] != 0)
         {
             StringCopy(dest, gText_YellowPokeblock);
             return PBLOCK_CLR_YELLOW;
@@ -1354,7 +1358,7 @@ static u8 SetPokeblock_CalcColor(u8 * dest, struct Pokeblock * pokeblock)
     }
 
     StringCopy(dest, gText_FiveMarks);
-    return 0; // PBLOCK_CLR_UNKNOWN
+    return PBLOCK_CLR_NONE;
 }
 #else
 NAKED
@@ -1763,32 +1767,32 @@ static void SetPokeblock_PrintFlavorValue(u8 a0)
 {
     struct Pokeblock *pkblk = &sPokeblock;
 
-    if (a0 == 0)
+    if (a0 == FLAVOR_SPICY)
     {
         NakaDebug_PrintNum3Chars(gStringVar1, pkblk->spicy);
         Menu_PrintText(gStringVar1, 8, 3);
     }
-    else if (a0 == 1)
+    else if (a0 == FLAVOR_DRY)
     {
         NakaDebug_PrintNum3Chars(gStringVar1, pkblk->dry);
         Menu_PrintText(gStringVar1, 8, 5);
     }
-    else if (a0 == 2)
+    else if (a0 == FLAVOR_SWEET)
     {
         NakaDebug_PrintNum3Chars(gStringVar1, pkblk->sweet);
         Menu_PrintText(gStringVar1, 8, 7);
     }
-    else if (a0 == 3)
+    else if (a0 == FLAVOR_BITTER)
     {
         NakaDebug_PrintNum3Chars(gStringVar1, pkblk->bitter);
         Menu_PrintText(gStringVar1, 8, 9);
     }
-    else if (a0 == 4)
+    else if (a0 == FLAVOR_SOUR)
     {
         NakaDebug_PrintNum3Chars(gStringVar1, pkblk->sour);
         Menu_PrintText(gStringVar1, 8, 11);
     }
-    else if (a0 == 5)
+    else if (a0 == (PBLOCK_FEEL - PBLOCK_SPICY))
     {
         NakaDebug_PrintNum3Chars(gStringVar1, pkblk->feel);
         Menu_PrintText(gStringVar1, 8, 13);
@@ -1799,17 +1803,17 @@ static void SetPokeblock_AdjustFlavor(u8 a0, s8 a1)
 {
     struct Pokeblock *pkblk = &sPokeblock;
 
-    if (a0 == 0)
+    if (a0 == FLAVOR_SPICY)
         pkblk->spicy += a1;
-    else if (a0 == 1)
+    else if (a0 == FLAVOR_DRY)
         pkblk->dry += a1;
-    else if (a0 == 2)
+    else if (a0 == FLAVOR_SWEET)
         pkblk->sweet += a1;
-    else if (a0 == 3)
+    else if (a0 == FLAVOR_BITTER)
         pkblk->bitter += a1;
-    else if (a0 == 4)
+    else if (a0 == FLAVOR_SOUR)
         pkblk->sour += a1;
-    else if (a0 == 5)
+    else if (a0 == (PBLOCK_FEEL - PBLOCK_SPICY))
         pkblk->feel += a1;
 }
 
@@ -1833,10 +1837,10 @@ static void SetPokeblock_Init(void)
     Menu_PrintText(gText_Sour, 2, 11);
     Menu_PrintText(gText_Tasty, 2, 13);
 
-    for (i = 0; i < 6; i++)
+    for (i = 0; i < FLAVOR_COUNT + 1; i++)
         SetPokeblock_PrintFlavorValue(i);
 
-    InitMenu(0, 1, 3, 6, 0, 11);
+    InitMenu(0, 1, 3, FLAVOR_COUNT + 1, 0, 11);
 }
 
 static void SetPokeblock_GivePokeblock(void)
@@ -1873,7 +1877,7 @@ static void SetPokeblock_GivePokeblock(void)
     AddPokeblock(pkblk);
     SetPokeblock_RecomputeAndPrintColor();
 
-    for (i = 0; i < 6; i++)
+    for (i = 0; i < FLAVOR_COUNT + 1; i++)
         SetPokeblock_PrintFlavorValue(i);
 }
 
@@ -1881,13 +1885,13 @@ static bool8 SetPokeblock_HandleJoypad(void)
 {
     if (JOY_REPEAT(DPAD_UP))
     {
-        Menu_MoveCursor(-1);
+        Menu_MoveCursor(MENU_CURSOR_DELTA_UP);
         return FALSE;
     }
 
     if (JOY_REPEAT(DPAD_DOWN))
     {
-        Menu_MoveCursor(+1);
+        Menu_MoveCursor(MENU_CURSOR_DELTA_DOWN);
         return FALSE;
     }
 
@@ -2025,7 +2029,7 @@ static void EVTest_MovePartyCursor(s8 a0)
     {
         if (sEVTest_CursorPosition == 0)
         {
-            for (i = 5; i >= 0; i--)
+            for (i = PARTY_SIZE - 1; i >= 0; i--)
             {
                 if (GetMonData(gPlayerParty + i, MON_DATA_SPECIES) != SPECIES_NONE)
                 {
@@ -2041,7 +2045,7 @@ static void EVTest_MovePartyCursor(s8 a0)
     if (a0 == 1)
     {
         sEVTest_CursorPosition += a0;
-        if (sEVTest_CursorPosition == 6)
+        if (sEVTest_CursorPosition == PARTY_SIZE)
             sEVTest_CursorPosition = 0;
         else if (GetMonData(gPlayerParty + sEVTest_CursorPosition, MON_DATA_SPECIES) == SPECIES_NONE)
             sEVTest_CursorPosition = 0;
@@ -2166,13 +2170,13 @@ static bool8 RNGTest_HandleJoypad(void)
 
     if (JOY_REPEAT(DPAD_UP))
     {
-        Menu_MoveCursor(-1);
+        Menu_MoveCursor(MENU_CURSOR_DELTA_UP);
         return FALSE;
     }
 
     if (JOY_REPEAT(DPAD_DOWN))
     {
-        Menu_MoveCursor(+1);
+        Menu_MoveCursor(MENU_CURSOR_DELTA_DOWN);
         return FALSE;
     }
 
