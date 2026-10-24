@@ -13,6 +13,8 @@
 #include "sprite.h"
 #include "pokemon.h"
 #include "pokenav.h"
+#include "menu_specialized.h"
+#include "constants/berry.h"
 #include "graphics.h"
 #include "scanline_effect.h"
 #include "palette.h"
@@ -30,24 +32,31 @@ const u16 gUsePokeblockUpDown_Pal[] = INCBIN_U16("graphics/pokeblock/use_screen/
 const u8 gUsePokeblockUpDown_Gfx[] = INCBIN_U8("graphics/pokeblock/use_screen/updown.4bpp");
 #endif
 
-static const u32 sConditionToMonData[] = {
-    MON_DATA_COOL,
-    MON_DATA_TOUGH,
-    MON_DATA_SMART,
-    MON_DATA_CUTE,
-    MON_DATA_BEAUTY
+static const u32 sConditionToMonData[CONDITION_COUNT] =
+{
+    [CONDITION_COOL]   = MON_DATA_COOL,
+    [CONDITION_TOUGH]  = MON_DATA_TOUGH,
+    [CONDITION_SMART]  = MON_DATA_SMART,
+    [CONDITION_CUTE]   = MON_DATA_CUTE,
+    [CONDITION_BEAUTY] = MON_DATA_BEAUTY
 };
 
-static const u8 sConditionToFlavor[] = {
-    0, 4, 3, 2, 1
+static const u8 sConditionToFlavor[CONDITION_COUNT] =
+{
+    [CONDITION_COOL]   = FLAVOR_SPICY,
+    [CONDITION_TOUGH]  = FLAVOR_SOUR,
+    [CONDITION_SMART]  = FLAVOR_BITTER,
+    [CONDITION_CUTE]   = FLAVOR_SWEET,
+    [CONDITION_BEAUTY] = FLAVOR_DRY
 };
 
-static const u8 *const sConditionNames[] = {
-    gText_Coolness,
-    gText_Toughness,
-    gText_Smartness,
-    gText_Cuteness,
-    gText_Beauty3
+static const u8 *const sConditionNames[CONDITION_COUNT] =
+{
+    [CONDITION_COOL]   = gText_Coolness,
+    [CONDITION_TOUGH]  = gText_Toughness,
+    [CONDITION_SMART]  = gText_Smartness,
+    [CONDITION_CUTE]   = gText_Cuteness,
+    [CONDITION_BEAUTY] = gText_Beauty3
 };
 
 static const struct SpriteSheet sSpriteSheet_UpDown = {
@@ -61,17 +70,18 @@ static const struct SpritePalette sSpritePalette_UpDown = {
     TAG_UP_DOWN
 };
 
-static const s16 sUpDownCoordsOnGraph[][2] = {
-    {0x9c, 0x1e},
-    {0x75, 0x35},
-    {0x75, 0x70},
-    {0xc5, 0x70},
-    {0xc5, 0x35}
+static const s16 sUpDownCoordsOnGraph[CONDITION_COUNT][2] =
+{
+    [CONDITION_COOL]   = {156, 30},
+    [CONDITION_TOUGH]  = {117, 53},
+    [CONDITION_SMART]  = {117, 112},
+    [CONDITION_CUTE]   = {197, 112},
+    [CONDITION_BEAUTY] = {197, 53}
 };
 
 static const struct OamData sOam_UpDown = {
-    .shape = 1,
-    .size = 2,
+    .shape = SPRITE_SHAPE(32x16),
+    .size = SPRITE_SIZE(32x16),
     .priority = 1
 };
 
@@ -90,14 +100,15 @@ static const union AnimCmd *const sAnims_UpDown[] = {
     sAnim_Down
 };
 
-static const struct SpriteTemplate sSpriteTemplate_UpDown = {
-    TAG_UP_DOWN,
-    TAG_UP_DOWN,
-    &sOam_UpDown,
-    sAnims_UpDown,
-    NULL,
-    gDummySpriteAffineAnimTable,
-    SpriteCallbackDummy
+static const struct SpriteTemplate sSpriteTemplate_UpDown =
+{
+    .tileTag = TAG_UP_DOWN,
+    .paletteTag = TAG_UP_DOWN,
+    .oam = &sOam_UpDown,
+    .anims = sAnims_UpDown,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCallbackDummy,
 };
 
 static EWRAM_DATA struct UsePokeblockSession *sInfo = NULL;
@@ -151,7 +162,7 @@ static void CB2_ReturnAndChooseMonToGivePokeblock(void)
     sInfo->pokeblock = sPokeblock;
     sInfo->exitCallback = sExitCallback;
     gPokeblockMonId = GetSelectionIdFromPartyId(gPokeblockMonId);
-    sInfo->monInTopHalf = gPokeblockMonId < 4 ? 0 : 1;
+    sInfo->monInTopHalf = gPokeblockMonId < 4 ? FALSE : TRUE;
     gPokenavStructPtr->unkD162 = 2;
     SetUsePokeblockCallback(LoadUsePokeblockMenu);
     SetMainCallback2(CB2_ReturnToUsePokeblockMenu);
@@ -299,7 +310,7 @@ static void LoadUsePokeblockMenu(void)
             sInfo->mainState++;
             break;
         case 16:
-            DmaClear32(3, BG_SCREEN_ADDR(31), 0x800);
+            DmaClear32(3, BG_SCREEN_ADDR(31), BG_SCREEN_SIZE);
             REG_BG1VOFS = 0;
             REG_BG1HOFS = 0;
             REG_BG1CNT = BGCNT_SCREENBASE(31);
@@ -325,12 +336,12 @@ static void LoadUsePokeblockMenu(void)
             sInfo->mainState++;
             break;
         case 21:
-            REG_WIN0H = 0xf0;
-            REG_WIN1H = 0x9b;
-            REG_WIN0V = 0x3273;
-            REG_WIN1V = 0x3273;
-            REG_WININ = 0x3f3f;
-            REG_WINOUT = 0x1b;
+            REG_WIN0H = WIN_RANGE(0, DISPLAY_WIDTH);
+            REG_WIN1H = WIN_RANGE(0, 155);
+            REG_WIN0V = WIN_RANGE(50, 115);
+            REG_WIN1V = WIN_RANGE(50, 115);
+            REG_WININ = WININ_WIN0_BG_ALL | WININ_WIN0_OBJ | WININ_WIN0_CLR | WININ_WIN1_BG_ALL | WININ_WIN1_OBJ | WININ_WIN1_CLR;
+            REG_WINOUT = WINOUT_WIN01_BG0 | WINOUT_WIN01_BG1 | WINOUT_WIN01_BG3 | WINOUT_WIN01_OBJ;
             REG_BG0VOFS = 0x28;
             REG_DISPCNT = DISPCNT_OBJ_1D_MAP | DISPCNT_BG_ALL_ON | DISPCNT_OBJ_ON | DISPCNT_WIN0_ON | DISPCNT_WIN1_ON;
             // fallthrough
@@ -354,7 +365,7 @@ static void ShowUsePokeblockMenu(void)
     switch (sInfo->mainState)
     {
         case 0:
-            BeginNormalPaletteFade(0xFFFFFFFF, 0, 16, 0, RGB(0, 0, 0));
+            BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
             SetVBlankCallback(VBlankCB_UsePokeblockMenu);
             sInfo->mainState++;
             break;
@@ -369,78 +380,89 @@ static void ShowUsePokeblockMenu(void)
     }
 }
 
+enum {
+    STATE_HANDLE_INPUT,
+    STATE_UPDATE_SELECTION,
+    STATE_2,
+    STATE_CLOSE,
+    STATE_4, // unused state
+    STATE_CONFIRM_SELECTION,
+    STATE_HANDLE_CONFIRMATION,
+    STATE_WAIT_MSG,
+};
+
 static void UsePokeblockMenu(void)
 {
     switch (sInfo->mainState)
     {
-        case 0:
+        case STATE_HANDLE_INPUT:
             if (JOY_HELD(DPAD_UP))
             {
                 PlaySE(SE_SELECT);
                 sub_80F5060(TRUE);
                 DestroyConditionSparkleSprites();
-                sInfo->mainState = 1;
+                sInfo->mainState = STATE_UPDATE_SELECTION;
             }
             else if (JOY_HELD(DPAD_DOWN))
             {
                 PlaySE(SE_SELECT);
                 sub_80F5060(FALSE);
                 DestroyConditionSparkleSprites();
-                sInfo->mainState = 1;
+                sInfo->mainState = STATE_UPDATE_SELECTION;
             }
             else if (JOY_NEW(B_BUTTON))
             {
                 PlaySE(SE_SELECT);
-                sInfo->mainState = 3;
+                sInfo->mainState = STATE_CLOSE;
             }
             else if (JOY_NEW(A_BUTTON))
             {
                 PlaySE(SE_SELECT);
                 if (gPokenavStructPtr->unk87DC == gPokenavStructPtr->unk87DA - 1)
                 {
-                    sInfo->mainState = 3;
+                    sInfo->mainState = STATE_CLOSE;
                 }
                 else
                 {
-                    sInfo->mainState = 5;
+                    sInfo->mainState = STATE_CONFIRM_SELECTION;
                 }
             }
             break;
-        case 1:
+        case STATE_UPDATE_SELECTION:
             if (!gpu_sync_bg_show())
             {
                 sInfo->mainState++;
             }
             break;
-        case 2:
+        case STATE_2:
             if (!Overworld_IsRecvQueueAtMax())
             {
                 sub_80F1934();
                 CreateConditionSparkleSprites();
-                sInfo->mainState = 0;
+                sInfo->mainState = STATE_HANDLE_INPUT;
             }
             break;
-        case 3:
+        case STATE_CLOSE:
             SetUsePokeblockCallback(CloseUsePokeblockMenu);
             break;
-        case 4:
+        case STATE_4:
             break;
-        case 5:
+        case STATE_CONFIRM_SELECTION:
             AskUsePokeblock();
             sInfo->mainState++;
             break;
-        case 6:
+        case STATE_HANDLE_CONFIRMATION:
             switch (HandleAskUsePokeblockInput())
             {
                 case 1:
-                case -1:
-                    sInfo->mainState = 0;
+                case MENU_B_PRESSED:
+                    sInfo->mainState = STATE_HANDLE_INPUT;
                     break;
                 case 0:
                     if (IsSheenMaxed())
                     {
                         PrintWontEatAnymore();
-                        sInfo->mainState = 7;
+                        sInfo->mainState = STATE_WAIT_MSG;
                     }
                     else
                     {
@@ -449,11 +471,11 @@ static void UsePokeblockMenu(void)
                     break;
             }
             break;
-        case 7:
+        case STATE_WAIT_MSG:
             if (JOY_NEW(A_BUTTON | B_BUTTON))
             {
                 EraseMenuWindow();
-                sInfo->mainState = 0;
+                sInfo->mainState = STATE_HANDLE_INPUT;
             }
             break;
     }
@@ -467,7 +489,7 @@ static void FeedPokeblockToMon(void)
             gPokeblockMonId = GetPartyIdFromSelectionId(gPokenavStructPtr->unk87DC);
             sExitCallback = sInfo->exitCallback;
             sPokeblock = sInfo->pokeblock;
-            BeginNormalPaletteFade(0xFFFFFFFF, 0, 0, 16, RGB(0, 0, 0));
+            BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
             sInfo->mainState++;
             break;
         case 1:
@@ -509,7 +531,7 @@ static void ShowUsePokeblockMenuForResults(void)
             }
             break;
         case 3:
-            BlendPalettes(0xFFFFFFFF, 16, RGB(0, 0, 0));
+            BlendPalettes(PALETTES_ALL, 16, RGB_BLACK);
             sInfo->mainState++;
             break;
         case 4:
@@ -518,7 +540,7 @@ static void ShowUsePokeblockMenuForResults(void)
             break;
         case 5:
             SetVBlankCallback(VBlankCB_UsePokeblockMenu);
-            BeginNormalPaletteFade(0xFFFFFFFF, 0, 16, 0, RGB(0, 0, 0));
+            BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
             sInfo->mainState++;
             break;
         case 6:
@@ -549,8 +571,8 @@ static void ShowPokeblockResults(void)
             break;
         case 2:
             CalculateConditionEnhancements();
-            sub_80F567C(sInfo->conditionsAfterBlock, gPokenavStructPtr->savedPositions[3]);
-            sub_80F5550(gPokenavStructPtr->savedPositions[gPokenavStructPtr->loadId], gPokenavStructPtr->savedPositions[3]);
+            sub_80F567C(sInfo->conditionsAfterBlock, gPokenavStructPtr->savedPositions[CONDITION_GRAPH_LOAD_MAX - 1]);
+            sub_80F5550(gPokenavStructPtr->savedPositions[gPokenavStructPtr->loadId], gPokenavStructPtr->savedPositions[CONDITION_GRAPH_LOAD_MAX - 1]);
             LoadAndCreateUpDownSprites();
             sInfo->mainState++;
             break;
@@ -585,7 +607,7 @@ static void CloseUsePokeblockMenu(void)
     switch (sInfo->mainState)
     {
         case 0:
-            BeginNormalPaletteFade(0xFFFFFFFF, 0, 0, 16, RGB(0, 0, 0));
+            BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
             sInfo->mainState++;
             break;
         case 1:
@@ -631,8 +653,8 @@ static void PrintFirstEnhancement(void)
 {
     BasicInitMenuWindow(&gWindowTemplate_81E709C);
     Menu_DrawStdWindowFrame(0, 16, 29, 19);
-    for (sInfo->condition = 0; sInfo->condition < 5 && sInfo->enhancements[sInfo->condition] == 0; sInfo->condition++);
-    if (sInfo->condition < 5)
+    for (sInfo->condition = 0; sInfo->condition < CONDITION_COUNT && sInfo->enhancements[sInfo->condition] == 0; sInfo->condition++);
+    if (sInfo->condition < CONDITION_COUNT)
     {
         BufferEnhancedText(sInfo->stringBuffer, sInfo->condition, sInfo->enhancements[sInfo->condition]);
     }
@@ -648,14 +670,14 @@ static bool8 TryPrintNextEnhancement(void)
     while (1)
     {
         sInfo->condition++;
-        if (sInfo->condition < 5)
+        if (sInfo->condition < CONDITION_COUNT)
         {
             if (sInfo->enhancements[sInfo->condition] != 0)
                 break;
         }
         else
         {
-            sInfo->condition = 5;
+            sInfo->condition = CONDITION_COUNT;
             return FALSE;
         }
     }
@@ -707,7 +729,7 @@ static void BufferEnhancedText(u8 *dest, u8 condition, s16 enhancement)
 static void GetMonConditions(struct Pokemon *mon, u8 *data)
 {
     u16 i;
-    for (i=0; i<5; i++)
+    for (i=0; i<CONDITION_COUNT; i++)
     {
         data[i] = GetMonData(mon, sConditionToMonData[i]);
     }
@@ -718,24 +740,24 @@ static void AddPokeblockToConditions(struct Pokeblock *pokeblock, struct Pokemon
     u16 i;
     s16 stat;
     u8 data;
-    if (GetMonData(mon, MON_DATA_SHEEN) != 255)
+    if (GetMonData(mon, MON_DATA_SHEEN) != MAX_SHEEN)
     {
         CalculatePokeblockEffectiveness(pokeblock, mon);
-        for (i=0; i<5; i++)
+        for (i=0; i<CONDITION_COUNT; i++)
         {
             data = GetMonData(mon, sConditionToMonData[i]);
             stat = data + sInfo->pokeblockStatBoosts[i];
             if (stat < 0)
                 stat = 0;
-            if (stat > 255)
-                stat = 255;
+            if (stat > MAX_CONDITION)
+                stat = MAX_CONDITION;
             data = stat;
             SetMonData(mon, sConditionToMonData[i], &data);
         }
         stat = (u8)GetMonData(mon, MON_DATA_SHEEN);
         stat = stat + pokeblock->feel;
-        if (stat > 255)
-            stat = 255;
+        if (stat > MAX_SHEEN)
+            stat = MAX_SHEEN;
         data = stat;
         SetMonData(mon, MON_DATA_SHEEN, &data);
     }
@@ -749,7 +771,7 @@ static void CalculateConditionEnhancements(void)
     GetMonConditions(mon, sInfo->conditionsBeforeBlock);
     AddPokeblockToConditions(sInfo->pokeblock, mon);
     GetMonConditions(mon, sInfo->conditionsAfterBlock);
-    for (i=0; i<5; i++)
+    for (i=0; i<CONDITION_COUNT; i++)
     {
         sInfo->enhancements[i] = sInfo->conditionsAfterBlock[i] - sInfo->conditionsBeforeBlock[i];
     }
@@ -762,18 +784,18 @@ static void CalculatePokeblockEffectiveness(struct Pokeblock *pokeblock, struct 
     s16 amount;
     s8 boost;
     s8 flavor;
-    sInfo->pokeblockStatBoosts[0] = pokeblock->spicy;
-    sInfo->pokeblockStatBoosts[1] = pokeblock->sour;
-    sInfo->pokeblockStatBoosts[2] = pokeblock->bitter;
-    sInfo->pokeblockStatBoosts[3] = pokeblock->sweet;
-    sInfo->pokeblockStatBoosts[4] = pokeblock->dry;
+    sInfo->pokeblockStatBoosts[CONDITION_COOL] = pokeblock->spicy;
+    sInfo->pokeblockStatBoosts[CONDITION_TOUGH] = pokeblock->sour;
+    sInfo->pokeblockStatBoosts[CONDITION_SMART] = pokeblock->bitter;
+    sInfo->pokeblockStatBoosts[CONDITION_CUTE] = pokeblock->sweet;
+    sInfo->pokeblockStatBoosts[CONDITION_BEAUTY] = pokeblock->dry;
     if (gPokeblockGain > 0)
         direction = 1;
     else if (gPokeblockGain < 0)
         direction = -1;
     else
         return;
-    for (i=0; i<5; i++)
+    for (i=0; i<CONDITION_COUNT; i++)
     {
         amount = sInfo->pokeblockStatBoosts[i];
         boost = amount / 10;
@@ -791,7 +813,7 @@ static bool8 IsSheenMaxed(void)
 {
     struct Pokemon *pokemon = gPlayerParty;
     pokemon += gPokenavStructPtr->unk893c[gPokenavStructPtr->unk87DC].monId;
-    if (GetMonData(pokemon, MON_DATA_SHEEN) == 255)
+    if (GetMonData(pokemon, MON_DATA_SHEEN) == MAX_SHEEN)
         return TRUE;
     return FALSE;
 }
@@ -837,7 +859,7 @@ static void LoadAndCreateUpDownSprites(void)
     LoadSpriteSheet(&sSpriteSheet_UpDown);
     LoadSpritePalette(&sSpritePalette_UpDown);
     sInfo->numEnhancements = 0;
-    for (i=0; i<5; i++)
+    for (i=0; i<CONDITION_COUNT; i++)
     {
         if (sInfo->enhancements[i] != 0)
         {
@@ -854,15 +876,19 @@ static void LoadAndCreateUpDownSprites(void)
     }
 }
 
+#define tTimer data[0]
+
 static void SpriteCB_UpDown(struct Sprite *sprite)
 {
-    if (sprite->data[0] <= 5)
+    if (sprite->tTimer <= 5)
         sprite->y2 -= 2;
-    else if (sprite->data[0] <= 11)
+    else if (sprite->tTimer <= 11)
         sprite->y2 += 2;
-    if ((++sprite->data[0]) > 60)
+    if ((++sprite->tTimer) > 60)
     {
         DestroySprite(sprite);
         sInfo->numEnhancements--;
     }
 }
+
+#undef tTimer
