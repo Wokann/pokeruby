@@ -4,6 +4,7 @@
 #include "ewram.h"
 #include "sound.h"
 #include "task.h"
+#include "constants/species.h"
 
 extern u16 gBattlerPartyIndexes[];
 
@@ -135,12 +136,12 @@ static void SoundTask_LoopSEAdjustPanning_Step(u8 taskId)
 //         Move_HOWL, Move_ROAR, Move_GROWL
 void sub_812B18C(u8 taskId)
 {
-    u16 species = 0;
+    u16 species = SPECIES_NONE;
     s8 pan = BattleAnimAdjustPanning(SOUND_PAN_ATTACKER);
 
     if (IsContest())
     {
-        if (!gBattleAnimArgs[0])
+        if (gBattleAnimArgs[0] == ANIM_ATTACKER)
             species = gContestResources__moveAnim.species;
         else
             DestroyAnimVisualTask(taskId);
@@ -148,16 +149,16 @@ void sub_812B18C(u8 taskId)
     else
     {
         u8 battler;
-        if (gBattleAnimArgs[0] == 0)
+        if (gBattleAnimArgs[0] == ANIM_ATTACKER)
             battler = gBattleAnimAttacker;
-        else if (gBattleAnimArgs[0] == 1)
+        else if (gBattleAnimArgs[0] == ANIM_TARGET)
             battler = gBattleAnimTarget;
-        else if (gBattleAnimArgs[0] == 2)
-            battler = gBattleAnimAttacker ^ 0x2;
+        else if (gBattleAnimArgs[0] == ANIM_ATK_PARTNER)
+            battler = BATTLE_PARTNER(gBattleAnimAttacker);
         else
-            battler = gBattleAnimTarget ^ 0x2;
+            battler = BATTLE_PARTNER(gBattleAnimTarget);
 
-        if (gBattleAnimArgs[0] == 1 || gBattleAnimArgs[0] == 3)
+        if (gBattleAnimArgs[0] == ANIM_TARGET || gBattleAnimArgs[0] == ANIM_DEF_PARTNER)
         {
             if (!IsBattlerSpriteVisible(battler))
             {
@@ -166,13 +167,13 @@ void sub_812B18C(u8 taskId)
             }
         }
 
-        if (GetBattlerSide(battler))
-            species = GetMonData(&gEnemyParty[gBattlerPartyIndexes[battler]], 0xB);
+        if (GetBattlerSide(battler) != B_SIDE_PLAYER)
+            species = GetMonData(&gEnemyParty[gBattlerPartyIndexes[battler]], MON_DATA_SPECIES);
         else
-            species = GetMonData(&gPlayerParty[gBattlerPartyIndexes[battler]], 0xB);
+            species = GetMonData(&gPlayerParty[gBattlerPartyIndexes[battler]], MON_DATA_SPECIES);
     }
 
-    if (species != 0)
+    if (species != SPECIES_NONE)
     {
         s16 mode = gBattleAnimArgs[1];
         if (mode == 0xFF)
@@ -195,7 +196,7 @@ void sub_812B2B8(u8 taskId)
     else
         species = gAnimBattlerSpecies[gBattleAnimAttacker];
 
-    if (species != 0)
+    if (species != SPECIES_NONE)
         PlayCry_ByMode(species, pan, 4);
 
     DestroyAnimVisualTask(taskId);
