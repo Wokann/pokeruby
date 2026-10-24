@@ -6,6 +6,7 @@
 #include "battle_setup.h"
 #include "battle_transition.h"
 #include "constants/battle_frontier.h"
+#include "constants/characters.h"
 #include "constants/easy_chat.h"
 #include "constants/event_objects.h"
 #include "constants/items.h"
@@ -40,69 +41,69 @@
 
 static const u16 sBattleTowerHeldItems[] =
 {
-    ITEM_NONE,
-    ITEM_KINGS_ROCK,
-    ITEM_SITRUS_BERRY,
-    ITEM_ORAN_BERRY,
-    ITEM_CHESTO_BERRY,
-    ITEM_HARD_STONE,
-    ITEM_FOCUS_BAND,
-    ITEM_PERSIM_BERRY,
-    ITEM_MIRACLE_SEED,
-    ITEM_BERRY_JUICE,
-    ITEM_MACHO_BRACE,
-    ITEM_SILVER_POWDER,
-    ITEM_CHERI_BERRY,
-    ITEM_BLACK_GLASSES,
-    ITEM_BLACK_BELT,
-    ITEM_SOUL_DEW,
-    ITEM_CHOICE_BAND,
-    ITEM_MAGNET,
-    ITEM_SILK_SCARF,
-    ITEM_WHITE_HERB,
-    ITEM_DEEP_SEA_SCALE,
-    ITEM_DEEP_SEA_TOOTH,
-    ITEM_MYSTIC_WATER,
-    ITEM_SHARP_BEAK,
-    ITEM_QUICK_CLAW,
-    ITEM_LEFTOVERS,
-    ITEM_RAWST_BERRY,
-    ITEM_LIGHT_BALL,
-    ITEM_POISON_BARB,
-    ITEM_NEVER_MELT_ICE,
-    ITEM_ASPEAR_BERRY,
-    ITEM_SPELL_TAG,
-    ITEM_BRIGHT_POWDER,
-    ITEM_LEPPA_BERRY,
-    ITEM_SCOPE_LENS,
-    ITEM_TWISTED_SPOON,
-    ITEM_METAL_COAT,
-    ITEM_MENTAL_HERB,
-    ITEM_CHARCOAL,
-    ITEM_PECHA_BERRY,
-    ITEM_SOFT_SAND,
-    ITEM_LUM_BERRY,
-    ITEM_DRAGON_SCALE,
-    ITEM_DRAGON_FANG,
-    ITEM_IAPAPA_BERRY,
-    ITEM_WIKI_BERRY,
-    ITEM_SEA_INCENSE,
-    ITEM_SHELL_BELL,
-    ITEM_SALAC_BERRY,
-    ITEM_LANSAT_BERRY,
-    ITEM_APICOT_BERRY,
-    ITEM_STARF_BERRY,
-    ITEM_LIECHI_BERRY,
-    ITEM_STICK,
-    ITEM_LAX_INCENSE,
-    ITEM_AGUAV_BERRY,
-    ITEM_FIGY_BERRY,
-    ITEM_THICK_CLUB,
-    ITEM_MAGO_BERRY,
-    ITEM_METAL_POWDER,
-    ITEM_PETAYA_BERRY,
-    ITEM_LUCKY_PUNCH,
-    ITEM_GANLON_BERRY,
+    [BATTLE_TOWER_ITEM_NONE]           = ITEM_NONE,
+    [BATTLE_TOWER_ITEM_KINGS_ROCK]     = ITEM_KINGS_ROCK,
+    [BATTLE_TOWER_ITEM_SITRUS_BERRY]   = ITEM_SITRUS_BERRY,
+    [BATTLE_TOWER_ITEM_ORAN_BERRY]     = ITEM_ORAN_BERRY,
+    [BATTLE_TOWER_ITEM_CHESTO_BERRY]   = ITEM_CHESTO_BERRY,
+    [BATTLE_TOWER_ITEM_HARD_STONE]     = ITEM_HARD_STONE,
+    [BATTLE_TOWER_ITEM_FOCUS_BAND]     = ITEM_FOCUS_BAND,
+    [BATTLE_TOWER_ITEM_PERSIM_BERRY]   = ITEM_PERSIM_BERRY,
+    [BATTLE_TOWER_ITEM_MIRACLE_SEED]   = ITEM_MIRACLE_SEED,
+    [BATTLE_TOWER_ITEM_BERRY_JUICE]    = ITEM_BERRY_JUICE,
+    [BATTLE_TOWER_ITEM_MACHO_BRACE]    = ITEM_MACHO_BRACE,
+    [BATTLE_TOWER_ITEM_SILVER_POWDER]  = ITEM_SILVER_POWDER,
+    [BATTLE_TOWER_ITEM_CHERI_BERRY]    = ITEM_CHERI_BERRY,
+    [BATTLE_TOWER_ITEM_BLACK_GLASSES]  = ITEM_BLACK_GLASSES,
+    [BATTLE_TOWER_ITEM_BLACK_BELT]     = ITEM_BLACK_BELT,
+    [BATTLE_TOWER_ITEM_SOUL_DEW]       = ITEM_SOUL_DEW,
+    [BATTLE_TOWER_ITEM_CHOICE_BAND]    = ITEM_CHOICE_BAND,
+    [BATTLE_TOWER_ITEM_MAGNET]         = ITEM_MAGNET,
+    [BATTLE_TOWER_ITEM_SILK_SCARF]     = ITEM_SILK_SCARF,
+    [BATTLE_TOWER_ITEM_WHITE_HERB]     = ITEM_WHITE_HERB,
+    [BATTLE_TOWER_ITEM_DEEP_SEA_SCALE] = ITEM_DEEP_SEA_SCALE,
+    [BATTLE_TOWER_ITEM_DEEP_SEA_TOOTH] = ITEM_DEEP_SEA_TOOTH,
+    [BATTLE_TOWER_ITEM_MYSTIC_WATER]   = ITEM_MYSTIC_WATER,
+    [BATTLE_TOWER_ITEM_SHARP_BEAK]     = ITEM_SHARP_BEAK,
+    [BATTLE_TOWER_ITEM_QUICK_CLAW]     = ITEM_QUICK_CLAW,
+    [BATTLE_TOWER_ITEM_LEFTOVERS]      = ITEM_LEFTOVERS,
+    [BATTLE_TOWER_ITEM_RAWST_BERRY]    = ITEM_RAWST_BERRY,
+    [BATTLE_TOWER_ITEM_LIGHT_BALL]     = ITEM_LIGHT_BALL,
+    [BATTLE_TOWER_ITEM_POISON_BARB]    = ITEM_POISON_BARB,
+    [BATTLE_TOWER_ITEM_NEVER_MELT_ICE] = ITEM_NEVER_MELT_ICE,
+    [BATTLE_TOWER_ITEM_ASPEAR_BERRY]   = ITEM_ASPEAR_BERRY,
+    [BATTLE_TOWER_ITEM_SPELL_TAG]      = ITEM_SPELL_TAG,
+    [BATTLE_TOWER_ITEM_BRIGHT_POWDER]  = ITEM_BRIGHT_POWDER,
+    [BATTLE_TOWER_ITEM_LEPPA_BERRY]    = ITEM_LEPPA_BERRY,
+    [BATTLE_TOWER_ITEM_SCOPE_LENS]     = ITEM_SCOPE_LENS,
+    [BATTLE_TOWER_ITEM_TWISTED_SPOON]  = ITEM_TWISTED_SPOON,
+    [BATTLE_TOWER_ITEM_METAL_COAT]     = ITEM_METAL_COAT,
+    [BATTLE_TOWER_ITEM_MENTAL_HERB]    = ITEM_MENTAL_HERB,
+    [BATTLE_TOWER_ITEM_CHARCOAL]       = ITEM_CHARCOAL,
+    [BATTLE_TOWER_ITEM_PECHA_BERRY]    = ITEM_PECHA_BERRY,
+    [BATTLE_TOWER_ITEM_SOFT_SAND]      = ITEM_SOFT_SAND,
+    [BATTLE_TOWER_ITEM_LUM_BERRY]      = ITEM_LUM_BERRY,
+    [BATTLE_TOWER_ITEM_DRAGON_SCALE]   = ITEM_DRAGON_SCALE,
+    [BATTLE_TOWER_ITEM_DRAGON_FANG]    = ITEM_DRAGON_FANG,
+    [BATTLE_TOWER_ITEM_IAPAPA_BERRY]   = ITEM_IAPAPA_BERRY,
+    [BATTLE_TOWER_ITEM_WIKI_BERRY]     = ITEM_WIKI_BERRY,
+    [BATTLE_TOWER_ITEM_SEA_INCENSE]    = ITEM_SEA_INCENSE,
+    [BATTLE_TOWER_ITEM_SHELL_BELL]     = ITEM_SHELL_BELL,
+    [BATTLE_TOWER_ITEM_SALAC_BERRY]    = ITEM_SALAC_BERRY,
+    [BATTLE_TOWER_ITEM_LANSAT_BERRY]   = ITEM_LANSAT_BERRY,
+    [BATTLE_TOWER_ITEM_APICOT_BERRY]   = ITEM_APICOT_BERRY,
+    [BATTLE_TOWER_ITEM_STARF_BERRY]    = ITEM_STARF_BERRY,
+    [BATTLE_TOWER_ITEM_LIECHI_BERRY]   = ITEM_LIECHI_BERRY,
+    [BATTLE_TOWER_ITEM_STICK]          = ITEM_STICK,
+    [BATTLE_TOWER_ITEM_LAX_INCENSE]    = ITEM_LAX_INCENSE,
+    [BATTLE_TOWER_ITEM_AGUAV_BERRY]    = ITEM_AGUAV_BERRY,
+    [BATTLE_TOWER_ITEM_FIGY_BERRY]     = ITEM_FIGY_BERRY,
+    [BATTLE_TOWER_ITEM_THICK_CLUB]     = ITEM_THICK_CLUB,
+    [BATTLE_TOWER_ITEM_MAGO_BERRY]     = ITEM_MAGO_BERRY,
+    [BATTLE_TOWER_ITEM_METAL_POWDER]   = ITEM_METAL_POWDER,
+    [BATTLE_TOWER_ITEM_PETAYA_BERRY]   = ITEM_PETAYA_BERRY,
+    [BATTLE_TOWER_ITEM_LUCKY_PUNCH]    = ITEM_LUCKY_PUNCH,
+    [BATTLE_TOWER_ITEM_GANLON_BERRY]   = ITEM_GANLON_BERRY,
 };
 
 #include "data/battle_tower/level_50_mons.h"
@@ -331,8 +332,8 @@ bool8 ShouldBattleEReaderTrainer(u8 levelType, u16 winStreak)
     u8 trainerTeamLevel;
     u8 monLevel;
     s32 i;
-    u16 validPartySpecies[6];
-    u16 validPartyHeldItems[6];
+    u16 validPartySpecies[PARTY_SIZE];
+    u16 validPartyHeldItems[PARTY_SIZE];
     u8 numValid;
 
     numValid = 0;
@@ -342,12 +343,12 @@ bool8 ShouldBattleEReaderTrainer(u8 levelType, u16 winStreak)
     if (gSpecialVar_Result != 0 || gSaveBlock2.battleTower.ereaderTrainer.winStreak != winStreak)
         return FALSE;
 
-    if (levelType != 0)
-        trainerTeamLevel = 100;
+    if (levelType != FRONTIER_LVL_50)
+        trainerTeamLevel = MAX_LEVEL;
     else
-        trainerTeamLevel = 50;
+        trainerTeamLevel = FRONTIER_MAX_LEVEL_50;
 
-    for (i = 0; i < 3; i++)
+    for (i = 0; i < FRONTIER_PARTY_SIZE; i++)
     {
         monLevel = gSaveBlock2.battleTower.ereaderTrainer.party[i].level;
         if (gSaveBlock2.battleTower.ereaderTrainer.party[i].level != trainerTeamLevel)
@@ -364,7 +365,7 @@ bool8 ShouldBattleEReaderTrainer(u8 levelType, u16 winStreak)
             &numValid);
     }
 
-    return (numValid == 3);
+    return (numValid == FRONTIER_PARTY_SIZE);
 }
 
 // Tries to choose an E-Reader or record-mixing trainer for the next Battle
@@ -376,7 +377,7 @@ bool8 ChooseSpecialBattleTowerTrainer(void)
     u16 winStreak;
     bool8 retVal;
     s32 numCandidates;
-    u32 trainerIds[5];
+    u32 trainerIds[BATTLE_TOWER_RECORD_COUNT];
 
     numCandidates = 0;
     battleTowerLevelType = gSaveBlock2.battleTower.battleTowerLevelType;
@@ -390,7 +391,7 @@ bool8 ChooseSpecialBattleTowerTrainer(void)
     else
     {
         // Check if one of the battle tower trainers from record mixing should be the next trainer.
-        for (recordIndex = 0; recordIndex < 5; recordIndex++)
+        for (recordIndex = 0; recordIndex < BATTLE_TOWER_RECORD_COUNT; recordIndex++)
         {
             struct RSBattleTowerRecord *record = &gSaveBlock2.battleTower.records[recordIndex];
             u32 recordHasData = 0;
@@ -445,7 +446,7 @@ void ChooseNextBattleTowerTrainer(void)
 
     if (gSaveBlock2.battleTower.curStreakChallengesNum[levelType] <= 7)
     {
-        if (gSaveBlock2.battleTower.curChallengeBattleNum[levelType] == 7)
+        if (gSaveBlock2.battleTower.curChallengeBattleNum[levelType] == FRONTIER_STAGES_PER_CHALLENGE)
         {
             while (1)
             {
@@ -496,7 +497,7 @@ void ChooseNextBattleTowerTrainer(void)
 
     SetBattleTowerTrainerGfxId(gSaveBlock2.battleTower.battleTowerTrainerId);
     // Don't bother saving this trainer, since it's the last one in the challenge.
-    if (gSaveBlock2.battleTower.curChallengeBattleNum[levelType] < 7)
+    if (gSaveBlock2.battleTower.curChallengeBattleNum[levelType] < FRONTIER_STAGES_PER_CHALLENGE)
         gSaveBlock2.battleTower.battledTrainerIds[gSaveBlock2.battleTower.curChallengeBattleNum[levelType] - 1] = gSaveBlock2.battleTower.battleTowerTrainerId;
 }
 
@@ -512,24 +513,24 @@ void SetBattleTowerTrainerGfxId(u8 trainerId)
     else
         facilityClass = gSaveBlock2.battleTower.ereaderTrainer.facilityClass;
 
-    for (i = 0; i < 30; i++)
+    for (i = 0; i < ARRAY_COUNT(gTowerMaleFacilityClasses); i++)
     {
         if (gTowerMaleFacilityClasses[i] == facilityClass)
             break;
     }
-    if (i != 30)
+    if (i != ARRAY_COUNT(gTowerMaleFacilityClasses))
     {
         u8 trainerObjectGfxId = gTowerMaleTrainerGfxIds[i];
         VarSet(VAR_OBJ_GFX_ID_0, trainerObjectGfxId);
         return;
     }
 
-    for (i = 0; i < 20; i++)
+    for (i = 0; i < ARRAY_COUNT(gTowerFemaleFacilityClasses); i++)
     {
         if (gTowerFemaleFacilityClasses[i] == facilityClass)
             break;
     }
-    if (i != 20)
+    if (i != ARRAY_COUNT(gTowerFemaleFacilityClasses))
     {
         u8 trainerObjectGfxId = gTowerFemaleTrainerGfxIds[i];
         VarSet(VAR_OBJ_GFX_ID_0, trainerObjectGfxId);
@@ -561,7 +562,7 @@ void PutNewBattleTowerRecord(struct RSBattleTowerRecord *record)
             if (gSaveBlock2.battleTower.records[i].trainerId[j] != newRecord->trainerId[j])
                 break;
         }
-        if (j == 4)
+        if (j == TRAINER_ID_LENGTH)
         {
             for (k = 0; k < PLAYER_NAME_LENGTH; k++)
             {
@@ -663,17 +664,17 @@ void get_trainer_name(u8* dest)
 
     if (gSaveBlock2.battleTower.battleTowerTrainerId == BATTLE_TOWER_EREADER_TRAINER_ID)
     {
-        for (i = 0; i < 7; i++)
+        for (i = 0; i < PLAYER_NAME_LENGTH; i++)
             dest[i] = gSaveBlock2.battleTower.ereaderTrainer.name[i];
     }
     else if (gSaveBlock2.battleTower.battleTowerTrainerId < BATTLE_TOWER_RECORD_MIXING_TRAINER_BASE_ID)
     {
-        for (i = 0; i < 7; i++)
+        for (i = 0; i < PLAYER_NAME_LENGTH; i++)
             dest[i] = gBattleTowerTrainers[gSaveBlock2.battleTower.battleTowerTrainerId].trainerName[i];
     }
     else
     {
-        for (i = 0; i < 7; i++)
+        for (i = 0; i < PLAYER_NAME_LENGTH; i++)
             dest[i] = gSaveBlock2.battleTower.records[gSaveBlock2.battleTower.battleTowerTrainerId - BATTLE_TOWER_RECORD_MIXING_TRAINER_BASE_ID].name[i];
     }
 
@@ -683,7 +684,7 @@ void get_trainer_name(u8* dest)
 void FillBattleTowerTrainerParty(void)
 {
     s32 partyIndex, j;
-    u16 chosenMonIndices[3];
+    u16 chosenMonIndices[FRONTIER_PARTY_SIZE];
     u8 friendship;
     u8 level;
     u8 fixedIV;
@@ -694,7 +695,7 @@ void FillBattleTowerTrainerParty(void)
 
     battleMonsOffset = 0;
     monPoolSize = 60;
-    friendship = 255;
+    friendship = MAX_FRIENDSHIP;
 
     ZeroEnemyPartyMons();
 
@@ -732,26 +733,26 @@ void FillBattleTowerTrainerParty(void)
     }
     else if (gSaveBlock2.battleTower.battleTowerTrainerId < 80)
     {
-        fixedIV = 31;
+        fixedIV = MAX_PER_STAT_IVS;
         battleMonsOffset = 180;
     }
     else if (gSaveBlock2.battleTower.battleTowerTrainerId < BATTLE_TOWER_RECORD_MIXING_TRAINER_BASE_ID)
     {
-        fixedIV = 31;
+        fixedIV = MAX_PER_STAT_IVS;
         battleMonsOffset = 200;
         monPoolSize = 100;
     }
     else if (gSaveBlock2.battleTower.battleTowerTrainerId == BATTLE_TOWER_EREADER_TRAINER_ID)
     {
         // Load E-Reader trainer's party.
-        for (partyIndex = 0; partyIndex < 3; partyIndex++)
+        for (partyIndex = 0; partyIndex < FRONTIER_PARTY_SIZE; partyIndex++)
             CreateBattleTowerMon(&gEnemyParty[partyIndex], &gSaveBlock2.battleTower.ereaderTrainer.party[partyIndex]);
         return;
     }
     else
     {
         // Load a battle tower record's party. (From record mixing)
-        for (partyIndex = 0; partyIndex < 3; partyIndex++)
+        for (partyIndex = 0; partyIndex < FRONTIER_PARTY_SIZE; partyIndex++)
         {
             CreateBattleTowerMon(
                 &gEnemyParty[partyIndex],
@@ -762,15 +763,15 @@ void FillBattleTowerTrainerParty(void)
 
     // Use the appropriate list of pokemon and level depending on the
     // current challenge type. (level 50 or level 100 challenge)
-    if (gSaveBlock2.battleTower.battleTowerLevelType != 0)
+    if (gSaveBlock2.battleTower.battleTowerLevelType != FRONTIER_LVL_50)
     {
         battleTowerMons = gBattleTowerLevel100Mons;
-        level = 100;
+        level = MAX_LEVEL;
     }
     else
     {
         battleTowerMons = gBattleTowerLevel50Mons;
-        level = 50;
+        level = FRONTIER_MAX_LEVEL_50;
     }
 
     teamFlags = gBattleTowerTrainers[gSaveBlock2.battleTower.battleTowerTrainerId].teamFlags;
@@ -781,7 +782,7 @@ void FillBattleTowerTrainerParty(void)
     // set, as well.  If any of those conditions are not met, then the loop starts over
     // and another pokemon is chosen at random.
     partyIndex = 0;
-    while (partyIndex != 3)
+    while (partyIndex != FRONTIER_PARTY_SIZE)
     {
         // Pick a random pokemon index based on the number of pokemon available to choose from
         // and the starting offset in the battle tower pokemon array.
@@ -803,7 +804,7 @@ void FillBattleTowerTrainerParty(void)
             // Ensure this pokemon's held item isn't a duplicate.
             for (j = 0; j < partyIndex; j++)
             {
-                if (GetMonData(&gEnemyParty[j], MON_DATA_HELD_ITEM, NULL) != 0
+                if (GetMonData(&gEnemyParty[j], MON_DATA_HELD_ITEM, NULL) != ITEM_NONE
                  && GetMonData(&gEnemyParty[j], MON_DATA_HELD_ITEM, NULL) == sBattleTowerHeldItems[battleTowerMons[battleMonIndex].itemTableId])
                     break;
             }
@@ -835,7 +836,7 @@ void FillBattleTowerTrainerParty(void)
                 battleTowerMons[battleMonIndex].evSpread);
 
             // Give the chosen pokemon its specified moves.
-            for (j = 0; j < 4; j++)
+            for (j = 0; j < MAX_MON_MOVES; j++)
             {
                 SetMonMoveSlot(&gEnemyParty[partyIndex], battleTowerMons[battleMonIndex].moves[j], j);
                 if (battleTowerMons[battleMonIndex].moves[j] == MOVE_FRUSTRATION)
@@ -931,14 +932,14 @@ void CheckMonBattleTowerBanlist(u16 species, u16 heldItem, u16 hp, u8 battleTowe
     if (gBattleTowerBannedSpecies[counter] != 0xFFFF)
         return;
 
-    if (battleTowerLevelType == 0 && monLevel > 50)
+    if (battleTowerLevelType == FRONTIER_LVL_50 && monLevel > FRONTIER_MAX_LEVEL_50)
         return;
 
     for (i = 0; i < *numValid && validPartySpecies[i] != species ; i++);
     if (i != *numValid)
         return;
 
-    if (heldItem != 0)
+    if (heldItem != ITEM_NONE)
     {
         for (i = 0; i < *numValid && validPartyHeldItems[i] != heldItem ; i++);
         if (i != *numValid)
@@ -958,8 +959,8 @@ void CheckPartyBattleTowerBanlist(void)
     u8 level;
     u16 hp;
     u32 caughtBannedMons;
-    u16 validPartySpecies[6];
-    u16 validPartyHeldItems[6];
+    u16 validPartySpecies[PARTY_SIZE];
+    u16 validPartyHeldItems[PARTY_SIZE];
     u8 counter;
 
     counter = 0;
@@ -974,9 +975,9 @@ void CheckPartyBattleTowerBanlist(void)
         CheckMonBattleTowerBanlist(species, heldItem, hp, gSpecialVar_Result, level, validPartySpecies, validPartyHeldItems, &counter);
     }
 
-    if (counter < 3)
+    if (counter < FRONTIER_PARTY_SIZE)
     {
-        gStringVar1[0] = 0xFF;
+        gStringVar1[0] = EOS;
         gSpecialVar_0x8004 = 1;
         counter = 0;
 
@@ -1028,16 +1029,16 @@ static void HandleSpecialTrainerBattleEnd(void)
 
     switch (gSpecialVar_0x8004)
     {
-    case 0:
+    case SPECIAL_BATTLE_TOWER:
         break;
-    case 1:
+    case SPECIAL_BATTLE_SECRET_BASE:
         for (i = 0; i < PARTY_SIZE; i++)
         {
             itemBefore = GetMonData(&gSaveBlock1.playerParty[i], MON_DATA_HELD_ITEM);
             SetMonData(&gPlayerParty[i], MON_DATA_HELD_ITEM, &itemBefore);
         }
         break;
-    case 2:
+    case SPECIAL_BATTLE_EREADER:
         CopyEReaderTrainerFarewellMessage();
         break;
     }
@@ -1063,7 +1064,7 @@ void DoSpecialTrainerBattle(void)
 
     switch (gSpecialVar_0x8004)
     {
-    case 0: // battle tower battle
+    case SPECIAL_BATTLE_TOWER: // battle tower battle
         gBattleTypeFlags = (BATTLE_TYPE_BATTLE_TOWER | BATTLE_TYPE_TRAINER);
         gTrainerBattleOpponent_A = 0;
 
@@ -1074,7 +1075,7 @@ void DoSpecialTrainerBattle(void)
         transition = BattleSetup_GetBattleTowerBattleTransition();
         BattleTransition_StartOnField(transition);
         break;
-    case 1: // secret base battle
+    case SPECIAL_BATTLE_SECRET_BASE: // secret base battle
         for (i = 0; i < PARTY_SIZE; i++)
         {
             itemBefore = GetMonData(&gPlayerParty[i], MON_DATA_HELD_ITEM);
@@ -1086,10 +1087,10 @@ void DoSpecialTrainerBattle(void)
         transition = BattleSetup_GetBattleTowerBattleTransition();
         BattleTransition_StartOnField(transition);
         break;
-    case 2: // e-reader trainer battle
+    case SPECIAL_BATTLE_EREADER: // e-reader trainer battle
         ZeroEnemyPartyMons();
 
-        for (i = 0; i < 3; i++)
+        for (i = 0; i < FRONTIER_PARTY_SIZE; i++)
             CreateBattleTowerMon(&gEnemyParty[i], &gSaveBlock2.battleTower.ereaderTrainer.party[i]);
 
         gBattleTypeFlags = (BATTLE_TYPE_EREADER_TRAINER | BATTLE_TYPE_TRAINER);
@@ -1127,7 +1128,7 @@ void SetBattleTowerProperty(void)
         gSaveBlock2.battleTower.battleTowerTrainerId = gSpecialVar_0x8005;
         break;
     case 5:
-        for (i = 0; i < 3; i++)
+        for (i = 0; i < FRONTIER_PARTY_SIZE; i++)
             gSaveBlock2.battleTower.selectedPartyMons[i] = gSelectedOrderFromParty[i];
         break;
     case 6:
@@ -1138,8 +1139,8 @@ void SetBattleTowerProperty(void)
         gSaveBlock2.battleTower.curChallengeBattleNum[battleTowerLevelType]++;
         SaveCurrentWinStreak();
         gSpecialVar_Result = gSaveBlock2.battleTower.curChallengeBattleNum[battleTowerLevelType];
-        gStringVar1[0] = gSaveBlock2.battleTower.curChallengeBattleNum[battleTowerLevelType] + 0xA1;
-        gStringVar1[1] = 0xFF;
+        gStringVar1[0] = gSaveBlock2.battleTower.curChallengeBattleNum[battleTowerLevelType] + CHAR_0;
+        gStringVar1[1] = EOS;
         break;
     case 7:
         if (gSaveBlock2.battleTower.curStreakChallengesNum[battleTowerLevelType] < 1430)
@@ -1224,7 +1225,7 @@ void SetBattleTowerParty(void)
 {
     s32 i;
 
-    for (i = 0; i < 3; i++)
+    for (i = 0; i < FRONTIER_PARTY_SIZE; i++)
         gSelectedOrderFromParty[i] = gSaveBlock2.battleTower.selectedPartyMons[i];
 
     ReducePlayerPartyToSelectedMons();
@@ -1243,8 +1244,8 @@ static void SaveCurrentWinStreak(void)
         winStreak = gSaveBlock2.battleTower.recordWinStreaks[0];
         SetGameStat(GAME_STAT_BATTLE_TOWER_BEST_STREAK, winStreak);
 
-        if (winStreak > 9999)
-            gSaveBlock2.battleTower.bestBattleTowerWinStreak = 9999;
+        if (winStreak > MAX_STREAK)
+            gSaveBlock2.battleTower.bestBattleTowerWinStreak = MAX_STREAK;
         else
             gSaveBlock2.battleTower.bestBattleTowerWinStreak = winStreak;
     }
@@ -1253,8 +1254,8 @@ static void SaveCurrentWinStreak(void)
         winStreak = gSaveBlock2.battleTower.recordWinStreaks[1];
         SetGameStat(GAME_STAT_BATTLE_TOWER_BEST_STREAK, winStreak);
 
-        if (winStreak > 9999)
-            gSaveBlock2.battleTower.bestBattleTowerWinStreak = 9999;
+        if (winStreak > MAX_STREAK)
+            gSaveBlock2.battleTower.bestBattleTowerWinStreak = MAX_STREAK;
         else
             gSaveBlock2.battleTower.bestBattleTowerWinStreak = winStreak;
     }
@@ -1270,12 +1271,12 @@ static void SaveBattleTowerRecord(void)
     if (gSaveBlock2.playerGender != MALE)
     {
         trainerClass = gTowerFemaleFacilityClasses[(gSaveBlock2.playerTrainerId[0] + gSaveBlock2.playerTrainerId[1]
-                                    + gSaveBlock2.playerTrainerId[2] + gSaveBlock2.playerTrainerId[3]) % 20u];
+                                    + gSaveBlock2.playerTrainerId[2] + gSaveBlock2.playerTrainerId[3]) % ARRAY_COUNT(gTowerFemaleFacilityClasses)];
     }
     else
     {
         trainerClass = gTowerMaleFacilityClasses[(gSaveBlock2.playerTrainerId[0] + gSaveBlock2.playerTrainerId[1]
-                                    + gSaveBlock2.playerTrainerId[2] + gSaveBlock2.playerTrainerId[3]) % 30u];
+                                    + gSaveBlock2.playerTrainerId[2] + gSaveBlock2.playerTrainerId[3]) % ARRAY_COUNT(gTowerMaleFacilityClasses)];
     }
 
     playerRecord->lvlMode = battleTowerLevelType;
@@ -1286,10 +1287,10 @@ static void SaveBattleTowerRecord(void)
 
     playerRecord->winStreak = GetCurrentBattleTowerWinStreak(battleTowerLevelType);
 
-    for (i = 0; i < 6; i++)
+    for (i = 0; i < EASY_CHAT_BATTLE_WORDS_COUNT; i++)
         playerRecord->greeting[i] = gSaveBlock1.easyChats.easyChatBattleStart[i];
 
-    for (i = 0; i < 3; i++)
+    for (i = 0; i < FRONTIER_PARTY_SIZE; i++)
         ConvertPokemonToBattleTowerPokemon(&gPlayerParty[gSaveBlock2.battleTower.selectedPartyMons[i] - 1], &playerRecord->party[i]);
 
     CalcRubyBattleTowerChecksum(&gSaveBlock2.battleTower.playerRecord);
@@ -1338,7 +1339,7 @@ void ValidateBattleTowerRecordChecksums(void)
     if (gSaveBlock2.battleTower.playerRecord.checksum != checksum)
         ClearBattleTowerRecord(&gSaveBlock2.battleTower.playerRecord);
 
-    for (recordIndex = 0; recordIndex < 5; recordIndex++)
+    for (recordIndex = 0; recordIndex < BATTLE_TOWER_RECORD_COUNT; recordIndex++)
     {
         record = &gSaveBlock2.battleTower.records[recordIndex];
         checksum = 0;
@@ -1381,11 +1382,11 @@ void SetTowerInterviewData(void)
 
 u16 GetCurrentBattleTowerWinStreak(u8 battleTowerLevelType)
 {
-    u16 winStreak = ((gSaveBlock2.battleTower.curStreakChallengesNum[battleTowerLevelType] - 1) * 7 - 1)
+    u16 winStreak = ((gSaveBlock2.battleTower.curStreakChallengesNum[battleTowerLevelType] - 1) * FRONTIER_STAGES_PER_CHALLENGE - 1)
                     + gSaveBlock2.battleTower.curChallengeBattleNum[battleTowerLevelType];
 
-    if (winStreak > 9999)
-        return 9999;
+    if (winStreak > MAX_STREAK)
+        return MAX_STREAK;
     else
         return winStreak;
 }
@@ -1407,11 +1408,11 @@ void GiveBattleTowerPrize(void)
     if (AddBagItem(gSaveBlock2.battleTower.prizeItem, 1) == TRUE)
     {
         CopyItemName(gSaveBlock2.battleTower.prizeItem, gStringVar1);
-        gSpecialVar_Result = 1;
+        gSpecialVar_Result = TRUE;
     }
     else
     {
-        gSpecialVar_Result = 0;
+        gSpecialVar_Result = FALSE;
         gSaveBlock2.battleTower.var_4AE[battleTowerLevelType] = 6;
     }
 }
@@ -1424,22 +1425,22 @@ void AwardBattleTowerRibbons(void)
     u8 ribbonType;
     u8 battleTowerLevelType = gSaveBlock2.battleTower.battleTowerLevelType;
 
-    if (battleTowerLevelType != 0)
+    if (battleTowerLevelType != FRONTIER_LVL_50)
         ribbonType = MON_DATA_VICTORY_RIBBON;
     else
         ribbonType = MON_DATA_WINNING_RIBBON;
 
-    gSpecialVar_Result = 0;
+    gSpecialVar_Result = FALSE;
 
     if (GetCurrentBattleTowerWinStreak(battleTowerLevelType) > 55)
     {
-        for (i = 0; i < 3; i++)
+        for (i = 0; i < FRONTIER_PARTY_SIZE; i++)
         {
             partyIndex = gSaveBlock2.battleTower.selectedPartyMons[i] - 1;
             pokemon = &gPlayerParty[partyIndex];
             if (!GetMonData(pokemon, ribbonType))
             {
-                gSpecialVar_Result = 1;
+                gSpecialVar_Result = TRUE;
                 SetMonData(pokemon, ribbonType, &gSpecialVar_Result);
             }
         }
@@ -1462,12 +1463,12 @@ void FillEReaderTrainerWithPlayerData(void)
     if (gSaveBlock2.playerGender != MALE)
     {
         ereaderTrainer->facilityClass = gTowerFemaleFacilityClasses[(gSaveBlock2.playerTrainerId[0] + gSaveBlock2.playerTrainerId[1]
-                                                        + gSaveBlock2.playerTrainerId[2] + gSaveBlock2.playerTrainerId[3]) % 20u];
+                                                        + gSaveBlock2.playerTrainerId[2] + gSaveBlock2.playerTrainerId[3]) % ARRAY_COUNT(gTowerFemaleFacilityClasses)];
     }
     else
     {
         ereaderTrainer->facilityClass = gTowerMaleFacilityClasses[(gSaveBlock2.playerTrainerId[0] + gSaveBlock2.playerTrainerId[1]
-                                                        + gSaveBlock2.playerTrainerId[2] + gSaveBlock2.playerTrainerId[3]) % 30u];
+                                                        + gSaveBlock2.playerTrainerId[2] + gSaveBlock2.playerTrainerId[3]) % ARRAY_COUNT(gTowerMaleFacilityClasses)];
     }
 
     CopyTrainerId(ereaderTrainer->trainerId, gSaveBlock2.playerTrainerId);
@@ -1476,7 +1477,7 @@ void FillEReaderTrainerWithPlayerData(void)
     ereaderTrainer->winStreak = 1;
 
     j = 7;
-    for (i = 0; i < 6; i++)
+    for (i = 0; i < EASY_CHAT_BATTLE_WORDS_COUNT; i++)
     {
         ereaderTrainer->greeting[i] = gSaveBlock1.easyChats.easyChatBattleStart[i];
         ereaderTrainer->farewellPlayerLost[i] = j;
@@ -1484,7 +1485,7 @@ void FillEReaderTrainerWithPlayerData(void)
         j++;
     }
 
-    for (i = 0; i < 3; i++)
+    for (i = 0; i < FRONTIER_PARTY_SIZE; i++)
         ConvertPokemonToBattleTowerPokemon(&gPlayerParty[i], &ereaderTrainer->party[i]);
 
     SetEReaderTrainerChecksum(ereaderTrainer);
@@ -1504,10 +1505,10 @@ void GetEreaderTrainerName(u8 *trainerName)
 {
     s32 i;
 
-    for (i = 0; i < 7; i++)
+    for (i = 0; i < PLAYER_NAME_LENGTH; i++)
         trainerName[i] = gSaveBlock2.battleTower.ereaderTrainer.name[i];
 
-    trainerName[i] = 0xFF;
+    trainerName[i] = EOS;
 }
 
 // Checks if the saved E-Reader trainer is valid.
@@ -1517,7 +1518,7 @@ void ValidateEReaderTrainer(void)
     u32 checksum;
     struct BattleTowerEReaderTrainer *ereaderTrainer;
 
-    gSpecialVar_Result = 0;
+    gSpecialVar_Result = FALSE;
     ereaderTrainer = &gSaveBlock2.battleTower.ereaderTrainer;
 
     checksum = 0;
@@ -1526,7 +1527,7 @@ void ValidateEReaderTrainer(void)
 
     if (checksum == 0)
     {
-        gSpecialVar_Result = 1;
+        gSpecialVar_Result = TRUE;
         return;
     }
 
@@ -1537,7 +1538,7 @@ void ValidateEReaderTrainer(void)
     if (gSaveBlock2.battleTower.ereaderTrainer.checksum != checksum)
     {
         ClearEReaderTrainer(&gSaveBlock2.battleTower.ereaderTrainer);
-        gSpecialVar_Result = 1;
+        gSpecialVar_Result = TRUE;
     }
 }
 
@@ -1577,7 +1578,7 @@ void TryHideBattleTowerReporter(void)
 {
     s32 i;
 
-    for (i = 0; i < 2; i++)
+    for (i = 0; i < (s32) ARRAY_COUNT(gSaveBlock2.battleTower.var_4AE); i++)
     {
         if (gSaveBlock2.battleTower.var_4AE[i] == 1)
             HideBattleTowerReporter();

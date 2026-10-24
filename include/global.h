@@ -570,7 +570,7 @@ struct BattleTowerPokemon
 {
     /*0x00*/u16 species;
     /*0x02*/u16 heldItem;
-    /*0x04*/u16 moves[4];
+    /*0x04*/u16 moves[MAX_MON_MOVES];
     /*0x0C*/u8 level;
     /*0x0D*/u8 ppBonuses;
     /*0x0E*/u8 hpEV;
@@ -596,10 +596,10 @@ struct BattleTowerPokemon
 struct BattleTowerTrainer
 {
     /*0x00*/ u8 facilityClass;
-    /*0x01*/ u8 trainerName[8];
+    /*0x01*/ u8 trainerName[PLAYER_NAME_LENGTH + 1];
     /*0x09*/ u8 teamFlags;
              u8 filler0A[2];
-    /*0x0C*/ u16 speechBefore[6];
+    /*0x0C*/ u16 speechBefore[EASY_CHAT_BATTLE_WORDS_COUNT];
 };
 
 struct BattleTowerEReaderTrainer
@@ -607,12 +607,12 @@ struct BattleTowerEReaderTrainer
     /*0x00*/ u8 unk0;
     /*0x01*/ u8 facilityClass;
     /*0x02*/ u16 winStreak;
-    /*0x04*/ u8 name[8];
-    /*0x0C*/ u8 trainerId[4];
-    /*0x10*/ u16 greeting[6];
-    /*0x1C*/ u16 farewellPlayerLost[6];
-    /*0x28*/ u16 farewellPlayerWon[6];
-    /*0x34*/ struct BattleTowerPokemon party[3];
+    /*0x04*/ u8 name[PLAYER_NAME_LENGTH + 1];
+    /*0x0C*/ u8 trainerId[TRAINER_ID_LENGTH];
+    /*0x10*/ u16 greeting[EASY_CHAT_BATTLE_WORDS_COUNT];
+    /*0x1C*/ u16 farewellPlayerLost[EASY_CHAT_BATTLE_WORDS_COUNT];
+    /*0x28*/ u16 farewellPlayerWon[EASY_CHAT_BATTLE_WORDS_COUNT];
+    /*0x34*/ struct BattleTowerPokemon party[FRONTIER_PARTY_SIZE];
     /*0xB8*/ u32 checksum;
 };
 
@@ -623,10 +623,10 @@ struct BattleTowerEReaderTrainer
 struct BattleTowerData
 {
     /*0x0000, 0x00A8*/ struct RSBattleTowerRecord playerRecord;
-    /*0x00A4, 0x014C*/ struct RSBattleTowerRecord records[5]; // from record mixing
+    /*0x00A4, 0x014C*/ struct RSBattleTowerRecord records[BATTLE_TOWER_RECORD_COUNT]; // from record mixing
     /*0x03D8, 0x0480*/ u16 firstMonSpecies; // species of the first pokemon in the player's battle tower party
     /*0x03DA, 0x0482*/ u16 defeatedBySpecies; // species of the pokemon that defated the player
-    /*0x03DC, 0x0484*/ u8 defeatedByTrainerName[8];
+    /*0x03DC, 0x0484*/ u8 defeatedByTrainerName[PLAYER_NAME_LENGTH + 1];
     /*0x03E4, 0x048C*/ u8 firstMonNickname[POKEMON_NAME_LENGTH]; // nickname of the first pokemon in the player's battle tower party
     /*0x03F0, 0x0498*/ struct BattleTowerEReaderTrainer ereaderTrainer;
     /*0x04AC, 0x0554*/ u8 battleTowerLevelType:1; // 0 = level 50; 1 = level 100
@@ -637,9 +637,9 @@ struct BattleTowerData
     /*0x04B4, 0x055C*/ u16 curStreakChallengesNum[2]; // 1-based index of the current challenge in the current streak.
     /*0x04B8, 0x0560*/ u16 recordWinStreaks[2];
     /*0x04BC, 0x0564*/ u8 battleTowerTrainerId; // index for gBattleTowerTrainers table
-    /*0x04BD, 0x0565*/ u8 selectedPartyMons[0x3]; // indices of the 3 selected player party mons.
+    /*0x04BD, 0x0565*/ u8 selectedPartyMons[FRONTIER_PARTY_SIZE]; // indices of the 3 selected player party mons.
     /*0x04C0, 0x0568*/ u16 prizeItem;
-    /*0x04C2, 0x056A*/ u8 battledTrainerIds[6];
+    /*0x04C2, 0x056A*/ u8 battledTrainerIds[FRONTIER_STAGES_PER_CHALLENGE - 1];
     /*0x04C8, 0x0570*/ u16 totalBattleTowerWins;
     /*0x04CA, 0x0572*/ u16 bestBattleTowerWinStreak;
     /*0x04CC, 0x0574*/ u16 currentWinStreaks[2];
