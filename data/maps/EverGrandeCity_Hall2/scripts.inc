@@ -7,5 +7,5 @@ EverGrandeCity_Hall2_OnWarp:: @ 815BA27
 	.2byte 0
 
 EverGrandeCity_Hall2_EventScript_TurnPlayerNorth:: @ 815BA31
-	turnobject LOCALID_PLAYER, 2
+	turnobject LOCALID_PLAYER, DIR_NORTH
 	end

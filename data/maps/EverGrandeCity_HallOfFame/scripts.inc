@@ -8,7 +8,7 @@ EverGrandeCity_HallOfFame_OnWarp:: @ 815BB8F
 	.2byte 0
 
 EverGrandeCity_HallOfFame_EventScript_TurnPlayerNorth:: @ 815BB99
-	turnobject LOCALID_PLAYER, 2
+	turnobject LOCALID_PLAYER, DIR_NORTH
 	end
 
 EverGrandeCity_HallOfFame_OnFrame:: @ 815BB9E
@@ -44,15 +44,15 @@ EverGrandeCity_HallOfFame_EventScript_EnterHallOfFame:: @ 815BBA8
 	setvar VAR_TEMP_1, 1
 	call EverGrandeCity_HallOfFame_EventScript_SetGameClearFlags
 	checkplayergender
-	compare VAR_RESULT, 0
+	compare VAR_RESULT, MALE
 	goto_if_eq EverGrandeCity_HallOfFame_EventScript_GameClearMale
-	compare VAR_RESULT, 1
+	compare VAR_RESULT, FEMALE
 	goto_if_eq EverGrandeCity_HallOfFame_EventScript_GameClearFemale
 	end
 
 EverGrandeCity_HallOfFame_EventScript_GameClearMale:: @ 815BC41
 	setrespawn HEAL_LOCATION_LITTLEROOT_TOWN_BRENDANS_HOUSE_2F
-	fadescreenspeed 1, 24
+	fadescreenspeed FADE_TO_BLACK, 24
 	special GameClear
 	waitstate
 	releaseall
@@ -60,7 +60,7 @@ EverGrandeCity_HallOfFame_EventScript_GameClearMale:: @ 815BC41
 
 EverGrandeCity_HallOfFame_EventScript_GameClearFemale:: @ 815BC4D
 	setrespawn HEAL_LOCATION_LITTLEROOT_TOWN_MAYS_HOUSE_2F
-	fadescreenspeed 1, 24
+	fadescreenspeed FADE_TO_BLACK, 24
 	special GameClear
 	waitstate
 	releaseall
