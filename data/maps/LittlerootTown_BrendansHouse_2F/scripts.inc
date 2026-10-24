@@ -12,8 +12,8 @@ LittlerootTown_BrendansHouse_2F_OnTransition:: @ 81527AF
 	end
 
 LittlerootTown_BrendansHouse_2F_EventScript_RivalCheckingNotebook:: @ 81527CE
-	setobjectxyperm 1, 1, 2
-	setobjectmovementtype 1, 7
+	setobjectxyperm LOCALID_RIVALS_HOUSE_2F_RIVAL, 1, 2
+	setobjectmovementtype LOCALID_RIVALS_HOUSE_2F_RIVAL, MOVEMENT_TYPE_FACE_UP
 	return
 
 LittlerootTown_BrendansHouse_2F_OnWarp:: @ 81527DA
@@ -22,16 +22,16 @@ LittlerootTown_BrendansHouse_2F_OnWarp:: @ 81527DA
 
 LittlerootTown_BrendansHouse_2F_EventScript_CheckInitDecor:: @ 81527E4
 	checkplayergender
-	compare VAR_RESULT, 0
+	compare VAR_RESULT, MALE
 	goto_if_eq SecretBase_EventScript_InitDecorations
 	end
 
 @ 81527F1
 	lockall
 	checkplayergender
-	compare VAR_RESULT, 0
+	compare VAR_RESULT, MALE
 	goto_if_eq LittlerootTown_BrendansHouse_2F_EventScript_15280A
-	compare VAR_RESULT, 1
+	compare VAR_RESULT, FEMALE
 	goto_if_eq LittlerootTown_BrendansHouse_2F_EventScript_152814
 	end
 
@@ -48,14 +48,14 @@ LittlerootTown_BrendansHouse_2F_EventScript_152814:: @ 8152814
 LittlerootTown_BrendansHouse_2F_EventScript_PC:: @ 815281E
 	lockall
 	checkplayergender
-	compare VAR_RESULT, 0
+	compare VAR_RESULT, MALE
 	goto_if_eq LittlerootTown_BrendansHouse_2F_EventScript_CheckPlayersPC
-	compare VAR_RESULT, 1
+	compare VAR_RESULT, FEMALE
 	goto_if_eq LittlerootTown_BrendansHouse_2F_EventScript_CheckRivalsPC
 	end
 
 LittlerootTown_BrendansHouse_2F_EventScript_CheckPlayersPC:: @ 8152837
-	setvar VAR_0x8004, 1
+	setvar VAR_0x8004, PC_LOCATION_BRENDANS_HOUSE
 	special DoPCTurnOnEffect
 	playse SE_PC_ON
 	msgbox gText_PlayerHouseBootPC, MSGBOX_DEFAULT
@@ -65,7 +65,7 @@ LittlerootTown_BrendansHouse_2F_EventScript_CheckPlayersPC:: @ 8152837
 	end
 
 LittlerootTown_BrendansHouse_2F_EventScript_TurnOffPlayerPC:: @ 8152850
-	setvar VAR_0x8004, 1
+	setvar VAR_0x8004, PC_LOCATION_BRENDANS_HOUSE
 	playse SE_PC_OFF
 	special DoPCTurnOffEffect
 	releaseall
