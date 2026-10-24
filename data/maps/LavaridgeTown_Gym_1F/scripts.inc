@@ -37,23 +37,23 @@ LavaridgeTown_Gym_1F_EventScript_EndSetTrainerTempVars:: @ 81536FE
 
 LavaridgeTown_Gym_1F_EventScript_CheckBuryTrainers:: @ 81536FF
 	goto_if_defeated TRAINER_COLE, LavaridgeTown_Gym_1F_EventScript_CheckBuryZane
-	setobjectmovementtype 2, 63
+	setobjectmovementtype LOCALID_COLE, MOVEMENT_TYPE_BURIED
 
 LavaridgeTown_Gym_1F_EventScript_CheckBuryZane:: @ 815370C
 	goto_if_defeated TRAINER_ZANE, LavaridgeTown_Gym_1F_EventScript_CheckBuryAxle
-	setobjectmovementtype 3, 63
+	setobjectmovementtype 3, MOVEMENT_TYPE_BURIED
 
 LavaridgeTown_Gym_1F_EventScript_CheckBuryAxle:: @ 8153719
 	goto_if_defeated TRAINER_AXLE, LavaridgeTown_Gym_1F_EventScript_CheckBurySadie
-	setobjectmovementtype 4, 63
+	setobjectmovementtype LOCALID_AXLE, MOVEMENT_TYPE_BURIED
 
 LavaridgeTown_Gym_1F_EventScript_CheckBurySadie:: @ 8153726
 	goto_if_defeated TRAINER_SADIE, LavaridgeTown_Gym_1F_EventScript_CheckBuryAndy
-	setobjectmovementtype 5, 63
+	setobjectmovementtype 5, MOVEMENT_TYPE_BURIED
 
 LavaridgeTown_Gym_1F_EventScript_CheckBuryAndy:: @ 8153733
 	goto_if_defeated TRAINER_ANDY, LavaridgeTown_Gym_1F_EventScript_EndCheckBuryTrainers
-	setobjectmovementtype 7, 63
+	setobjectmovementtype 7, MOVEMENT_TYPE_BURIED
 
 LavaridgeTown_Gym_1F_EventScript_EndCheckBuryTrainers:: @ 8153740
 	return
@@ -84,7 +84,7 @@ LavaridgeTown_Gym_1F_EventScript_FlanneryDefeated:: @ 8153766
 
 LavaridgeTown_Gym_1F_EventScript_GiveOverheat2:: @ 81537A7
 	giveitem ITEM_TM_OVERHEAT
-	compare VAR_RESULT, 0
+	compare VAR_RESULT, FALSE
 	goto_if_eq Common_EventScript_ShowBagIsFull
 	msgbox LavaridgeTown_Gym_1F_Text_ExplainOverheat, MSGBOX_DEFAULT
 	setflag FLAG_RECEIVED_TM_OVERHEAT
@@ -92,7 +92,7 @@ LavaridgeTown_Gym_1F_EventScript_GiveOverheat2:: @ 81537A7
 	end
 
 LavaridgeTown_Gym_1F_EventScript_Cole:: @ 81537CB
-	trainerbattle TRAINER_BATTLE_CONTINUE_SCRIPT, TRAINER_COLE, 2, LavaridgeTown_Gym_1F_Text_ColeIntro, LavaridgeTown_Gym_1F_Text_ColeDefeat, LavaridgeTown_Gym_EventScript_CheckTrainerScript
+	trainerbattle TRAINER_BATTLE_CONTINUE_SCRIPT, TRAINER_COLE, LOCALID_COLE, LavaridgeTown_Gym_1F_Text_ColeIntro, LavaridgeTown_Gym_1F_Text_ColeDefeat, LavaridgeTown_Gym_EventScript_CheckTrainerScript
 	msgbox LavaridgeTown_Gym_1F_Text_ColePostBattle, MSGBOX_AUTOCLOSE
 	end
 
@@ -102,7 +102,7 @@ LavaridgeTown_Gym_EventScript_CheckTrainerScript:: @ 81537E6
 	end
 
 LavaridgeTown_Gym_1F_EventScript_Axle:: @ 81537ED
-	trainerbattle TRAINER_BATTLE_CONTINUE_SCRIPT, TRAINER_AXLE, 4, LavaridgeTown_Gym_1F_Text_AxleIntro, LavaridgeTown_Gym_1F_Text_AxleDefeat, LavaridgeTown_Gym_EventScript_CheckTrainerScript
+	trainerbattle TRAINER_BATTLE_CONTINUE_SCRIPT, TRAINER_AXLE, LOCALID_AXLE, LavaridgeTown_Gym_1F_Text_AxleIntro, LavaridgeTown_Gym_1F_Text_AxleDefeat, LavaridgeTown_Gym_EventScript_CheckTrainerScript
 	msgbox LavaridgeTown_Gym_1F_Text_AxlePostBattle, MSGBOX_AUTOCLOSE
 	end
 
