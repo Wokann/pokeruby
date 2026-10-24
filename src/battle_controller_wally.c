@@ -1,5 +1,6 @@
 #include "global.h"
 #include "constants/rgb.h"
+#include "constants/battle_string_ids.h"
 #include "item_menu.h"
 #include "reshow_battle_screen.h"
 #include "battle.h"
@@ -1114,7 +1115,7 @@ static void WallyHandleMoveAnimation(void)
     gWeatherMoveAnim = gBattleBufferA[gActiveBattler][12] | (gBattleBufferA[gActiveBattler][13] << 8);
     gAnimDisableStructPtr = (struct DisableStruct *)&gBattleBufferA[gActiveBattler][16];
     gTransformedPersonalities[gActiveBattler] = gAnimDisableStructPtr->transformedMonPersonality;
-    if (IsMoveWithoutAnimation(move, gAnimMoveTurn) != 0)
+    if (IsMoveWithoutAnimation(move, gAnimMoveTurn) != FALSE)
     {
         // Dead code. IsMoveWithoutAnimation always returns 0.
         WallyBufferExecCompleted();
@@ -1134,7 +1135,7 @@ static void WallyDoMoveAnimation(void)
     {
     case 0:
         if (gBattleSpriteInfo[gActiveBattler].behindSubstitute)
-            InitAndLaunchSpecialAnimation(gActiveBattler, gActiveBattler, gActiveBattler, 5);
+            InitAndLaunchSpecialAnimation(gActiveBattler, gActiveBattler, gActiveBattler, B_ANIM_SUBSTITUTE_TO_MON);
         gBattleHealthBoxInfo[gActiveBattler].animationState = 1;
         break;
     case 1:
@@ -1150,8 +1151,8 @@ static void WallyDoMoveAnimation(void)
         if (!gAnimScriptActive)
         {
             SetBattlerSpriteAffineMode(ST_OAM_AFFINE_NORMAL);
-            if (gBattleSpriteInfo[gActiveBattler].behindSubstitute == 1)
-                InitAndLaunchSpecialAnimation(gActiveBattler, gActiveBattler, gActiveBattler, 6);
+            if (gBattleSpriteInfo[gActiveBattler].behindSubstitute == TRUE)
+                InitAndLaunchSpecialAnimation(gActiveBattler, gActiveBattler, gActiveBattler, B_ANIM_MON_TO_SUBSTITUTE);
             gBattleHealthBoxInfo[gActiveBattler].animationState = 3;
         }
         break;
@@ -1175,7 +1176,7 @@ static void WallyHandlePrintString(void)
     gBattle_BG0_X = 0;
     gBattle_BG0_Y = 0;
     stringId = (u16 *)&gBattleBufferA[gActiveBattler][2];
-    if (*stringId == 2)
+    if (*stringId == STRINGID_RETURNMON)
         DestroyMenuCursor();
     BufferStringBattle(*stringId);
     Contest_StartTextPrinter(&gWindowTemplate_Contest_MoveDescription, gDisplayedStringBattle, 0x90, 2, 15);
@@ -1195,7 +1196,7 @@ static void WallyHandleChooseAction(void)
     s32 i;
 
     gBattle_BG0_X = 0;
-    gBattle_BG0_Y = 160;
+    gBattle_BG0_Y = DISPLAY_HEIGHT;
     gWindowTemplate_Contest_MoveDescription.paletteNum = 0;
     Text_FillWindowRectDefPalette(&gWindowTemplate_Contest_MoveDescription, 10, 2, 15, 27, 18);
     Text_FillWindowRectDefPalette(&gWindowTemplate_Contest_MoveDescription, 10, 2, 35, 16, 36);
@@ -1234,7 +1235,7 @@ static void WallyHandleChooseMove(void)
         {
             DestroyMenuCursor();
             PlaySE(SE_SELECT);
-            BtlController_EmitTwoReturnValues(B_COMM_TO_ENGINE, 10, 0x100);
+            BtlController_EmitTwoReturnValues(B_COMM_TO_ENGINE, B_ACTION_EXEC_SCRIPT, 0x100);
             WallyBufferExecCompleted();
         }
         break;
@@ -1541,7 +1542,7 @@ static void WallyHandleEndLinkBattle(void)
 {
     gBattleOutcome = gBattleBufferA[gActiveBattler][1];
     FadeOutMapMusic(5);
-    BeginFastPaletteFade(3);
+    BeginFastPaletteFade(FAST_FADE_OUT_TO_BLACK);
     WallyBufferExecCompleted();
 
     if ((gBattleTypeFlags & BATTLE_TYPE_LINK) && !(gBattleTypeFlags & BATTLE_TYPE_IS_MASTER))
