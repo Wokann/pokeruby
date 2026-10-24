@@ -7,6 +7,8 @@
 #include "item.h"
 #include "item_menu.h"
 #include "constants/items.h"
+#include "constants/item.h"
+#include "constants/rgb.h"
 #include "main.h"
 #include "menu.h"
 #include "menu_helpers.h"
@@ -135,18 +137,18 @@ static void Mailbox_Cancel(u8 taskId);
 
 static const u8 *const sItemStorage_OptionDescriptions[] =
 {
-    gText_TakeOutItemsFromPC,
-    gText_StoreItemsInPC,
-    gText_ThrowAwayItemsInPC,
-    gText_GoBackPrevMenu
+    [MENU_WITHDRAW] = gText_TakeOutItemsFromPC,
+    [MENU_DEPOSIT]  = gText_StoreItemsInPC,
+    [MENU_TOSS]     = gText_ThrowAwayItemsInPC,
+    [MENU_EXIT]     = gText_GoBackPrevMenu
 };
 
 static const struct MenuAction2 sPlayerPCMenuActions[] =
 {
-    { gText_ItemStorage, PlayerPC_ItemStorage },
-    { gText_Mailbox, PlayerPC_Mailbox },
-    { gText_Decoration, PlayerPC_Decoration },
-    { gText_TurnOff, PlayerPC_TurnOff }
+    [MENU_ITEMSTORAGE] = { gText_ItemStorage, PlayerPC_ItemStorage },
+    [MENU_MAILBOX]     = { gText_Mailbox, PlayerPC_Mailbox },
+    [MENU_DECORATION]  = { gText_Decoration, PlayerPC_Decoration },
+    [MENU_TURNOFF]     = { gText_TurnOff, PlayerPC_TurnOff }
 };
 
 static const u8 sBedroomPC_OptionOrder[] =
@@ -156,6 +158,7 @@ static const u8 sBedroomPC_OptionOrder[] =
     MENU_DECORATION,
     MENU_TURNOFF
 };
+#define NUM_BEDROOM_PC_OPTIONS ARRAY_COUNT(sBedroomPC_OptionOrder)
 
 static const u8 sPlayerPC_OptionOrder[] =
 {
@@ -163,13 +166,14 @@ static const u8 sPlayerPC_OptionOrder[] =
     MENU_MAILBOX,
     MENU_TURNOFF
 };
+#define NUM_PLAYER_PC_OPTIONS ARRAY_COUNT(sPlayerPC_OptionOrder)
 
 static const struct MenuAction2 sItemStorage_MenuActions[] =
 {
-    { gText_WithdrawItem, ItemStorage_Withdraw },
-    { gText_DepositItem, ItemStorage_Deposit },
-    { gText_TossItem, ItemStorage_Toss },
-    { gText_Exit, ItemStorage_Exit }
+    [MENU_WITHDRAW] = { gText_WithdrawItem, ItemStorage_Withdraw },
+    [MENU_DEPOSIT]  = { gText_DepositItem, ItemStorage_Deposit },
+    [MENU_TOSS]     = { gText_TossItem, ItemStorage_Toss },
+    [MENU_EXIT]     = { gText_Exit, ItemStorage_Exit }
 };
 
 static const struct YesNoFuncTable ItemTossYesNoFuncs[] = // ItemTossYesNoFuncs
@@ -193,10 +197,10 @@ static const struct ItemSlot sNewGamePCItems[] =
 
 static const struct MenuAction2 gMailboxMailOptions[] =
 {
-    { gText_Read, Mailbox_DoMailRead },
-    { gText_MoveToBag, Mailbox_MoveToBag },
-    { gText_Give2, Mailbox_Give },
-    { gText_Cancel2, Mailbox_Cancel }
+    [MAILBOX_READ]        = { gText_Read, Mailbox_DoMailRead },
+    [MAILBOX_MOVE_TO_BAG] = { gText_MoveToBag, Mailbox_MoveToBag },
+    [MAILBOX_GIVE]        = { gText_Give2, Mailbox_Give },
+    [MAILBOX_CANCEL]      = { gText_Cancel2, Mailbox_Cancel }
 };
 
 static const u8 gNonSelectedItemFormattedText[] = _("{STR_VAR_1}{CLEAR_TO 80}");
@@ -238,14 +242,14 @@ void NewGameInitPCItems(void)
 void BedroomPC(void)
 {
     sTopMenuOptionOrder = sBedroomPC_OptionOrder;
-    sTopMenuNumOptions = 4;
+    sTopMenuNumOptions = NUM_BEDROOM_PC_OPTIONS;
     DisplayItemMessageOnField(CreateTask(TaskDummy, 0), gText_WhatWouldYouLike, InitPlayerPCMenu, 0);
 }
 
 void PlayerPC(void)
 {
     sTopMenuOptionOrder = sPlayerPC_OptionOrder;
-    sTopMenuNumOptions = 3;
+    sTopMenuNumOptions = NUM_PLAYER_PC_OPTIONS;
     DisplayItemMessageOnField(CreateTask(TaskDummy, 0), gText_WhatWouldYouLike, InitPlayerPCMenu, 0);
 }
 
@@ -320,7 +324,7 @@ static void PlayerPC_Decoration(u8 taskId)
 
 static void PlayerPC_TurnOff(u8 taskId)
 {
-    if (sTopMenuNumOptions == 4) // if the option count is 4, we are at the bedroom PC and not player PC, so do gender specific handling.
+    if (sTopMenuNumOptions == NUM_BEDROOM_PC_OPTIONS) // if the option count is 4, we are at the bedroom PC and not player PC, so do gender specific handling.
     {
         Menu_EraseWindowRect(0, 0, 0x1D, 0x13);
 
@@ -341,8 +345,8 @@ static void InitItemStorageMenu(u8 var)
 {
     Menu_EraseWindowRect(0, 0, 10, 9);
     Menu_DrawStdWindowFrame(0, 0, 11, 9);
-    Menu_PrintItems(1, 1, 4, (struct MenuAction *)sItemStorage_MenuActions);
-    InitMenu(0, 1, 1, 4, var, 10);
+    Menu_PrintItems(1, 1, ARRAY_COUNT(sItemStorage_MenuActions), (struct MenuAction *)sItemStorage_MenuActions);
+    InitMenu(0, 1, 1, ARRAY_COUNT(sItemStorage_MenuActions), var, 10);
     ItemStorageMenuPrint(sItemStorage_OptionDescriptions[var]);
 }
 
@@ -391,7 +395,7 @@ static void Task_ItemStorage_Deposit(u8 taskId)
 static void ItemStorage_Deposit(u8 taskId)
 {
     TASK.FUNC = Task_ItemStorage_Deposit;
-    FadeScreen(1, 0);
+    FadeScreen(FADE_TO_BLACK, 0);
 }
 
 static void ItemStorage_HandleReturnToProcessInput(u8 taskId)
@@ -423,7 +427,7 @@ static void ItemStorage_Withdraw(u8 taskId)
         PAGE_INDEX = 0;
         ITEMS_ABOVE_TOP = 0;
         SetPlayerPCListCount(taskId);
-        ItemStorage_CreateListMenu(taskId, 0);
+        ItemStorage_CreateListMenu(taskId, MENU_WITHDRAW);
         TASK.FUNC = ItemStorage_ProcessInput;
     }
     else
@@ -445,7 +449,7 @@ static void ItemStorage_Toss(u8 taskId)
         PAGE_INDEX = 0;
         ITEMS_ABOVE_TOP = 0;
         SetPlayerPCListCount(taskId);
-        ItemStorage_CreateListMenu(taskId, 2);
+        ItemStorage_CreateListMenu(taskId, MENU_TOSS);
         TASK.FUNC = ItemStorage_ProcessInput;
     }
     else
@@ -712,7 +716,7 @@ static void ItemStorage_DoItemWithdraw(u8 taskId)
     if(AddBagItem(gSaveBlock1.pcItems[trueIndex].itemId, tQuantity) == TRUE) // add item works.
     {
         CopyItemName(gSaveBlock1.pcItems[trueIndex].itemId, gStringVar1);
-        ConvertIntToDecimalStringN(gStringVar2, tQuantity, 0, 3);
+        ConvertIntToDecimalStringN(gStringVar2, tQuantity, STR_CONV_MODE_LEFT_ALIGN, 3);
         ItemStorage_PrintItemPcResponse(MSG_WITHDREW_ITEM);
         TASK.FUNC = ItemStorage_HandleRemoveItem;
     }
@@ -732,7 +736,7 @@ static void ItemStorage_DoItemToss(u8 taskId)
     if(GetItemImportance(gSaveBlock1.pcItems[pos].itemId) == FALSE)
     {
         CopyItemName(gSaveBlock1.pcItems[pos].itemId, gStringVar1);
-        ConvertIntToDecimalStringN(gStringVar2, tQuantity, 0, 3);
+        ConvertIntToDecimalStringN(gStringVar2, tQuantity, STR_CONV_MODE_LEFT_ALIGN, 3);
         ItemStorage_PrintItemPcResponse(MSG_OKAY_TO_THROW_AWAY);
         DisplayYesNoMenu(7, 6, 1);
         DoYesNoFuncWithChoice(taskId, (struct YesNoFuncTable *)&ItemTossYesNoFuncs);
@@ -918,15 +922,15 @@ static void ItemStorage_DrawItemList(u8 taskId)
 
             switch (GetPocketByItemId(gSaveBlock1.pcItems[i].itemId) - 1)
             {
-            case 0:
-            case 1:
-            case 3:
+            case ITEMS_POCKET:
+            case BALLS_POCKET:
+            case BERRIES_POCKET:
                 ItemStorage_DrawNormalItemEntry((struct ItemSlot *)&gSaveBlock1.pcItems[i], yCoord + 2, tempArg);
                 break;
-            case 4:
+            case KEYITEMS_POCKET:
                 ItemStorage_DrawKeyItemEntry((struct ItemSlot *)&gSaveBlock1.pcItems[i], yCoord + 2, tempArg);
                 break;
-            case 2:
+            case TMHM_POCKET:
                 ItemStorage_DrawTMHMEntry((struct ItemSlot *)&gSaveBlock1.pcItems[i], yCoord + 2, tempArg);
                 break;
             }
@@ -1023,22 +1027,22 @@ static void ItemStorage_CreateListMenu(u8 taskId, u8 var)
 static void ItemStorage_LoadPalette(void)
 {
     u16 arr[] = {
-        0x5294,
-        0x6B5A,
-        0x7FFF
+        RGB(20, 20, 20),
+        RGB(26, 26, 26),
+        RGB_WHITE
     };
 
-    LoadPalette(&arr[2], 0xDF, 2);
-    LoadPalette(&arr[1], 0xD1, 2);
-    LoadPalette(&arr[0], 0xD8, 2);
+    LoadPalette(&arr[2], BG_PLTT_ID(13) + 15, PLTT_SIZEOF(1));
+    LoadPalette(&arr[1], BG_PLTT_ID(13) + 1, PLTT_SIZEOF(1));
+    LoadPalette(&arr[0], BG_PLTT_ID(13) + 8, PLTT_SIZEOF(1));
 }
 
 static u8 GetMailboxMailCount(void)
 {
     u8 mailInPC, i;
 
-    for(mailInPC = 0, i = 6; i < 16; i++)
-        if(gSaveBlock1.mail[i].itemId != 0)
+    for(mailInPC = 0, i = PARTY_SIZE; i < MAIL_COUNT; i++)
+        if(gSaveBlock1.mail[i].itemId != ITEM_NONE)
             mailInPC++;
 
     return mailInPC;
@@ -1049,11 +1053,11 @@ static void Mailbox_CompactMailList(void)
     struct Mail mailBuffer;
     u8 i, j;
 
-    for (i=6; i<15; i++)
+    for (i=PARTY_SIZE; i<MAIL_COUNT - 1; i++)
     {
-        for (j=i+1; j<16; j++)
+        for (j=i+1; j<MAIL_COUNT; j++)
         {
-            if (gSaveBlock1.mail[i].itemId == 0)
+            if (gSaveBlock1.mail[i].itemId == ITEM_NONE)
             {
                 mailBuffer = gSaveBlock1.mail[i];
                 gSaveBlock1.mail[i] = gSaveBlock1.mail[j];
@@ -1079,7 +1083,7 @@ static void Mailbox_DrawMailList(u8 taskId) // taskId is unused
         }
         else
         {
-            StringCopy(gStringVar1, gSaveBlock1.mail[i + 6].playerName);
+            StringCopy(gStringVar1, gSaveBlock1.mail[i + PARTY_SIZE].playerName);
             ConvertInternationalPlayerName(gStringVar1);
             Menu_PrintText(gStringVar1, 0x15, yCoord + 2);
         }
@@ -1178,7 +1182,7 @@ static void Mailbox_CloseScrollIndicators(void)
 static void Mailbox_PrintWhatToDoWithPlayerMailText(u8 taskId)
 {
     Menu_EraseWindowRect(0, 0, 0x1D, 0x13);
-    StringCopy(gStringVar1, gSaveBlock1.mail[eMailboxInfo.itemsAbove + 6 + eMailboxInfo.cursorPos].playerName);
+    StringCopy(gStringVar1, gSaveBlock1.mail[eMailboxInfo.itemsAbove + PARTY_SIZE + eMailboxInfo.cursorPos].playerName);
     ConvertInternationalPlayerName(gStringVar1);
     StringExpandPlaceholders(gStringVar4, gText_WhatToDoWithVar1sMail);
     DisplayItemMessageOnField(taskId, gStringVar4, Mailbox_PrintMailOptions, 0);
@@ -1199,8 +1203,8 @@ static void Mailbox_TurnOff(u8 taskId)
 static void Mailbox_PrintMailOptions(u8 taskId) // Mailbox_PrintMailOptions
 {
     Menu_DrawStdWindowFrame(0, 0, 0xC, 0x9);
-    Menu_PrintItems(1, 1, 4, (struct MenuAction *)gMailboxMailOptions);
-    InitMenu(0, 1, 1, 4, 0, 0xB);
+    Menu_PrintItems(1, 1, ARRAY_COUNT(gMailboxMailOptions), (struct MenuAction *)gMailboxMailOptions);
+    InitMenu(0, 1, 1, ARRAY_COUNT(gMailboxMailOptions), 0, 0xB);
     TASK.FUNC = Mailbox_MailOptionsProcessInput;
 }
 
@@ -1230,7 +1234,7 @@ static void Mailbox_MailOptionsProcessInput(u8 taskId)
 
 static void Mailbox_DoMailRead(u8 taskId)
 {
-    FadeScreen(1, 0);
+    FadeScreen(FADE_TO_BLACK, 0);
     TASK.FUNC = Mailbox_FadeAndReadMail;
 }
 
@@ -1238,7 +1242,7 @@ static void Mailbox_FadeAndReadMail(u8 taskId)
 {
     if(!gPaletteFade.active)
     {
-        ReadMail(&gSaveBlock1.mail[eMailboxInfo.itemsAbove + 6 + eMailboxInfo.cursorPos], Mailbox_ReturnToFieldFromReadMail, 1);
+        ReadMail(&gSaveBlock1.mail[eMailboxInfo.itemsAbove + PARTY_SIZE + eMailboxInfo.cursorPos], Mailbox_ReturnToFieldFromReadMail, TRUE);
         DestroyTask(taskId);
     }
 }
@@ -1279,7 +1283,7 @@ static void Mailbox_AskConfirmMoveToBag(u8 taskId)
 
 static void Mailbox_DoMailMoveToBag(u8 taskId)
 {
-    struct Mail *mail = &gSaveBlock1.mail[eMailboxInfo.itemsAbove + 6 + eMailboxInfo.cursorPos];
+    struct Mail *mail = &gSaveBlock1.mail[eMailboxInfo.itemsAbove + PARTY_SIZE + eMailboxInfo.cursorPos];
 
     Menu_EraseWindowRect(0x14, 8, 0x1A, 0xD);
 
@@ -1314,7 +1318,7 @@ static void Mailbox_Give(u8 taskId)
         Mailbox_NoPokemonForMail(taskId); // cannot be reached normally
     else
     {
-        FadeScreen(1, 0);
+        FadeScreen(FADE_TO_BLACK, 0);
         TASK.FUNC = Mailbox_DoGiveMailPokeMenu;
     }
 }
