@@ -1,4 +1,5 @@
 #include "constants/global.h"
+#include "constants/coins.h"
 #include "constants/comparison_operators.h"
 #include "constants/contest.h"
 #include "constants/decorations.h"
