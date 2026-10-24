@@ -41,7 +41,7 @@ void CB2_ShowDiploma(void)
 
     SetVBlankCallback(NULL);
 
-    REG_DISPCNT = 0;
+    REG_DISPCNT = DISPCNT_MODE_0;
     REG_BG3CNT = 0;
     REG_BG2CNT = 0;
     REG_BG1CNT = 0;
@@ -60,18 +60,18 @@ void CB2_ShowDiploma(void)
     DmaFill16(3, 0, PLTT, PLTT_SIZE);
 
     LZ77UnCompVram(sDiplomaTiles, (void *)VRAM);
-    LZ77UnCompVram(sDiplomaTilemap, (void *)(VRAM + 0x3000));
+    LZ77UnCompVram(sDiplomaTilemap, BG_SCREEN_ADDR(6));
 
     ScanlineEffect_Stop();
     ResetTasks();
     ResetSpriteData();
     ResetPaletteFade();
     FreeAllSpritePalettes();
-    LoadPalette(sDiplomaPalettes, 0, 64);
+    LoadPalette(sDiplomaPalettes, BG_PLTT_ID(0), sizeof(sDiplomaPalettes));
     Text_LoadWindowTemplate(&gWindowTemplate_81E6C3C);
     InitMenuWindow(&gMenuTextWindowTemplate);
     DisplayDiplomaText();
-    BeginNormalPaletteFade(0xFFFFFFFF, 0, 16, 0, RGB(0, 0, 0));
+    BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
 
     savedIme = REG_IME;
     REG_IME = 0;
@@ -109,7 +109,7 @@ static void Task_DiplomaWaitForKeyPress(u8 taskId)
 {
     if (JOY_NEW(A_BUTTON | B_BUTTON))
     {
-        BeginNormalPaletteFade(0xFFFFFFFF, 0, 0, 16, RGB(0, 0, 0));
+        BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
         gTasks[taskId].func = Task_DiplomaFadeOut;
     }
 }
@@ -127,7 +127,7 @@ static void DisplayDiplomaText(void)
 {
     if (HasAllMons())
     {
-        REG_BG3HOFS = 256;
+        REG_BG3HOFS = DISPLAY_WIDTH + 16;
         StringCopy(gStringVar1, gText_DexNational);
     }
     else
