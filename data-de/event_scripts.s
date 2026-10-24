@@ -1,4 +1,5 @@
 #include "constants/global.h"
+#include "constants/comparison_operators.h"
 #include "constants/decorations.h"
 #include "constants/field_effects.h"
 #include "constants/field_poison.h"
@@ -29,6 +30,7 @@
 	.section script_data, "aw", %progbits
 
 @ 814AE30
+	.set ALLOCATE_SCRIPT_CMD_TABLE, 1
 	.include "data/script_cmd_table.inc"
 
 	.align 2
