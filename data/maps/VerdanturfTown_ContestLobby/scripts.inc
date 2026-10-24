@@ -7,14 +7,14 @@ VerdanturfTown_ContestLobby_OnTransition:: @ 8153D70
 	end
 
 VerdanturfTown_ContestLobby_EventScript_ContestReceptionist:: @ 8153D76
-	setvar VAR_0x800B, 5
-	setvar VAR_CONTEST_RANK, 0
+	setvar VAR_0x800B, STDSTRING_NORMAL
+	setvar VAR_CONTEST_RANK, CONTEST_RANK_NORMAL
 	call LilycoveCity_ContestLobby_EventScript_SpeakToContestReceptionist
 	call VerdanturfTown_ContestLobby_EventScript_LeadToContestHall
 	special SetContestTrainerGfxIds
 	call LilycoveCity_ContestLobby_EventScript_SetPlayerGfx
-	setvar VAR_CONTEST_TYPE, 1
-	warp MAP_LINK_CONTEST_ROOM1, 255, 7, 5
+	setvar VAR_CONTEST_TYPE, CONTEST_TYPE_NPC_NORMAL
+	warp MAP_LINK_CONTEST_ROOM1, WARP_ID_NONE, 7, 5
 	waitstate
 	end
 
@@ -23,14 +23,14 @@ VerdanturfTown_ContestLobby_EventScript_LeadToContestHall:: @ 8153DA1
 	applymovement 1, VerdanturfTown_ContestLobby_Movement_ReceptionistApproachCounter
 	waitmovement 0
 	playse SE_BRIDGE_WALK
-	setmetatile 4, 2, METATILE_Contest_WallShadow, 1
-	setmetatile 4, 3, METATILE_Contest_FloorShadow, 1
+	setmetatile 4, 2, METATILE_Contest_WallShadow, TRUE
+	setmetatile 4, 3, METATILE_Contest_FloorShadow, TRUE
 	special DrawWholeMapView
 	applymovement 1, VerdanturfTown_ContestLobby_Movement_ReceptionistExitCounter
 	waitmovement 0
 	playse SE_BRIDGE_WALK
-	setmetatile 4, 2, METATILE_Contest_CounterFlap_Top, 1
-	setmetatile 4, 3, METATILE_Contest_CounterFlap_Bottom, 1
+	setmetatile 4, 2, METATILE_Contest_CounterFlap_Top, TRUE
+	setmetatile 4, 3, METATILE_Contest_CounterFlap_Bottom, TRUE
 	special DrawWholeMapView
 	delay 20
 	applymovement 1, VerdanturfTown_ContestLobby_Movement_ReceptionistFacePlayer
@@ -104,7 +104,7 @@ VerdanturfTown_ContestLobby_EventScript_AttractGiver:: @ 8153E47
 	goto_if_set FLAG_RECEIVED_TM_ATTRACT, VerdanturfTown_ContestLobby_EventScript_ReceivedAttract
 	msgbox VerdanturfTown_ContestLobby_Text_AttractionRunsDeep, MSGBOX_DEFAULT
 	giveitem ITEM_TM_ATTRACT
-	compare VAR_RESULT, 0
+	compare VAR_RESULT, FALSE
 	goto_if_eq Common_EventScript_ShowBagIsFull
 	setflag FLAG_RECEIVED_TM_ATTRACT
 	release
