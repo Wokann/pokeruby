@@ -62,7 +62,7 @@ static void Task_ClearSaveDataScreenYesNoChoice(u8 taskId)
         sub_8071F40(gText_ClearingData);
         gTasks[taskId].func = Task_ClearSaveData;
         break;
-    case -1:
+    case MENU_B_PRESSED:
     case 1:
         PlaySE(SE_SELECT);
         DestroyTask(taskId);
@@ -102,7 +102,7 @@ static u8 SetupClearSaveDataScreen(void)
     default:
         SetVBlankCallback(NULL);
 
-        REG_DISPCNT = 0;
+        REG_DISPCNT = DISPCNT_MODE_0;
         REG_BG0HOFS = 0;
         REG_BG0VOFS = 0;
         REG_BG3HOFS = 0;
@@ -117,27 +117,27 @@ static u8 SetupClearSaveDataScreen(void)
 
         DmaFill16(3, 0, (void *)VRAM, VRAM_SIZE);
         DmaFill32(3, 0, (void *)OAM, OAM_SIZE);
-        DmaFill16(3, 0, (void *)(PLTT + 2), PLTT_SIZE - 2);
+        DmaFill16(3, 0, (void *)(PLTT + PLTT_SIZEOF(1)), PLTT_SIZE - PLTT_SIZEOF(1));
 
         ResetPaletteFade();
 
-        gPlttBufferUnfaded[0] = 0x7fff;
-        gPlttBufferFaded[0] = 0x7fff;
-        gPlttBufferUnfaded[1] = 0x3945;
-        gPlttBufferFaded[1] = 0x3945;
+        gPlttBufferUnfaded[0] = RGB_WHITE;
+        gPlttBufferFaded[0] = RGB_WHITE;
+        gPlttBufferUnfaded[1] = RGB(5, 10, 14);
+        gPlttBufferFaded[1] = RGB(5, 10, 14);
 
-        for (i = 0; i < 0x10; i++)
-            ((u16 *)(VRAM + 0x20))[i] = 0x1111;
+        for (i = 0; i < TILE_SIZE_4BPP / sizeof(u16); i++)
+            ((u16 *)(VRAM + TILE_SIZE_4BPP))[i] = 0x1111;
 
         for (i = 0; i < 0x500; i++)
-            ((u16 *)(VRAM + 0x3800))[i] = 0x0001;
+            ((u16 *)BG_SCREEN_ADDR(7))[i] = 0x0001;
 
         ResetTasks();
         ResetSpriteData();
 
         Text_LoadWindowTemplate(&gWindowTemplate_81E6C3C);
         InitMenuWindow(&gMenuTextWindowTemplate);
-        BeginNormalPaletteFade(0xFFFFFFFF, 0, 16, 0, RGB_WHITEALPHA);
+        BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_WHITEALPHA);
 
         ime = REG_IME;
         REG_IME = 0;
@@ -150,13 +150,13 @@ static u8 SetupClearSaveDataScreen(void)
         REG_BG3CNT = BGCNT_PRIORITY(3) | BGCNT_CHARBASE(0) | BGCNT_SCREENBASE(7) | BGCNT_16COLOR | BGCNT_TXT256x256;
         REG_DISPCNT = DISPCNT_MODE_0 | DISPCNT_BG0_ON | DISPCNT_BG3_ON;
         gMain.state = 1;
-        return 0;
+        return FALSE;
     case 1:
         UpdatePaletteFade();
         if (gPaletteFade.active)
-            return 0;
+            return FALSE;
         SetMainCallback2(CB2_ClearSaveDataScreen);
-        return 1;
+        return TRUE;
     }
 }
 
@@ -166,7 +166,7 @@ static void CB2_FadeAndDoReset(void)
     {
     case 0:
     default:
-        BeginNormalPaletteFade(0xFFFFFFFF, 0, 0, 16, RGB_WHITEALPHA);
+        BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_WHITEALPHA);
         gMain.state = 1;
         break;
     case 1:
