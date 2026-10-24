@@ -13,6 +13,7 @@
 #include "sprite.h"
 #include "task.h"
 #include "constants/map_types.h"
+#include "constants/rgb.h"
 #include "constants/songs.h"
 
 struct MapTypeFadePairs
@@ -41,28 +42,28 @@ static void DoExitCaveTransition(void);
 
 static const struct MapTypeFadePairs sTransitionTypes[] =
 {
-    {MAP_TYPE_TOWN,        MAP_TYPE_UNDERGROUND, 1, 0, DoEnterCaveTransition},
-    {MAP_TYPE_CITY,        MAP_TYPE_UNDERGROUND, 1, 0, DoEnterCaveTransition},
-    {MAP_TYPE_ROUTE,       MAP_TYPE_UNDERGROUND, 1, 0, DoEnterCaveTransition},
-    {MAP_TYPE_UNDERWATER,  MAP_TYPE_UNDERGROUND, 1, 0, DoEnterCaveTransition},
-    {MAP_TYPE_OCEAN_ROUTE,           MAP_TYPE_UNDERGROUND, 1, 0, DoEnterCaveTransition},
-    {MAP_TYPE_7,           MAP_TYPE_UNDERGROUND, 1, 0, DoEnterCaveTransition},
-    {MAP_TYPE_INDOOR,      MAP_TYPE_UNDERGROUND, 1, 0, DoEnterCaveTransition},
-    {MAP_TYPE_SECRET_BASE, MAP_TYPE_UNDERGROUND, 1, 0, DoEnterCaveTransition},
-    {MAP_TYPE_UNDERGROUND, MAP_TYPE_TOWN,        0, 1, DoExitCaveTransition},
-    {MAP_TYPE_UNDERGROUND, MAP_TYPE_CITY,        0, 1, DoExitCaveTransition},
-    {MAP_TYPE_UNDERGROUND, MAP_TYPE_ROUTE,       0, 1, DoExitCaveTransition},
-    {MAP_TYPE_UNDERGROUND, MAP_TYPE_UNDERWATER,  0, 1, DoExitCaveTransition},
-    {MAP_TYPE_UNDERGROUND, MAP_TYPE_OCEAN_ROUTE,           0, 1, DoExitCaveTransition},
-    {MAP_TYPE_UNDERGROUND, MAP_TYPE_7,           0, 1, DoExitCaveTransition},
-    {MAP_TYPE_UNDERGROUND, MAP_TYPE_INDOOR,      0, 1, DoExitCaveTransition},
-    {MAP_TYPE_UNDERGROUND, MAP_TYPE_SECRET_BASE, 0, 1, DoExitCaveTransition},
+    {MAP_TYPE_TOWN,        MAP_TYPE_UNDERGROUND, TRUE, FALSE, DoEnterCaveTransition},
+    {MAP_TYPE_CITY,        MAP_TYPE_UNDERGROUND, TRUE, FALSE, DoEnterCaveTransition},
+    {MAP_TYPE_ROUTE,       MAP_TYPE_UNDERGROUND, TRUE, FALSE, DoEnterCaveTransition},
+    {MAP_TYPE_UNDERWATER,  MAP_TYPE_UNDERGROUND, TRUE, FALSE, DoEnterCaveTransition},
+    {MAP_TYPE_OCEAN_ROUTE,           MAP_TYPE_UNDERGROUND, TRUE, FALSE, DoEnterCaveTransition},
+    {MAP_TYPE_7,           MAP_TYPE_UNDERGROUND, TRUE, FALSE, DoEnterCaveTransition},
+    {MAP_TYPE_INDOOR,      MAP_TYPE_UNDERGROUND, TRUE, FALSE, DoEnterCaveTransition},
+    {MAP_TYPE_SECRET_BASE, MAP_TYPE_UNDERGROUND, TRUE, FALSE, DoEnterCaveTransition},
+    {MAP_TYPE_UNDERGROUND, MAP_TYPE_TOWN,        FALSE, TRUE, DoExitCaveTransition},
+    {MAP_TYPE_UNDERGROUND, MAP_TYPE_CITY,        FALSE, TRUE, DoExitCaveTransition},
+    {MAP_TYPE_UNDERGROUND, MAP_TYPE_ROUTE,       FALSE, TRUE, DoExitCaveTransition},
+    {MAP_TYPE_UNDERGROUND, MAP_TYPE_UNDERWATER,  FALSE, TRUE, DoExitCaveTransition},
+    {MAP_TYPE_UNDERGROUND, MAP_TYPE_OCEAN_ROUTE,           FALSE, TRUE, DoExitCaveTransition},
+    {MAP_TYPE_UNDERGROUND, MAP_TYPE_7,           FALSE, TRUE, DoExitCaveTransition},
+    {MAP_TYPE_UNDERGROUND, MAP_TYPE_INDOOR,      FALSE, TRUE, DoExitCaveTransition},
+    {MAP_TYPE_UNDERGROUND, MAP_TYPE_SECRET_BASE, FALSE, TRUE, DoExitCaveTransition},
     {0, 0, 0, 0, NULL},
 };
 
 // TODO: Make these extracted palettes?
-static const u16 sCaveTransitionPalette_White[] = {0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF};
-static const u16 sCaveTransitionPalette_Black[] = {0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000};
+static const u16 sCaveTransitionPalette_White[] = {RGB_WHITE, RGB_WHITE, RGB_WHITE, RGB_WHITE, RGB_WHITE, RGB_WHITE, RGB_WHITE, RGB_WHITE, RGB_WHITE, RGB_WHITE, RGB_WHITE, RGB_WHITE, RGB_WHITE, RGB_WHITE, RGB_WHITE, RGB_WHITE};
+static const u16 sCaveTransitionPalette_Black[] = {RGB_BLACK, RGB_BLACK, RGB_BLACK, RGB_BLACK, RGB_BLACK, RGB_BLACK, RGB_BLACK, RGB_BLACK, RGB_BLACK, RGB_BLACK, RGB_BLACK, RGB_BLACK, RGB_BLACK, RGB_BLACK, RGB_BLACK, RGB_BLACK};
 
 static const u16 gUnknown_083F808C[] = INCBIN_U16("graphics/misc/83F808C.gbapal");
 static const u16 gUnknown_083F809C[] = INCBIN_U16("graphics/misc/83F809C.gbapal");
@@ -73,7 +74,7 @@ static const u8 sCaveTransitionTiles[] = INCBIN_U8("graphics/cave_transition/til
 
 void debug_sub_8122080(void)
 {
-    if (gMapHeader.cave == 1 && !FlagGet(FLAG_SYS_USE_FLASH))
+    if (gMapHeader.cave == TRUE && !FlagGet(FLAG_SYS_USE_FLASH))
         sub_810CBFC();
     else
         UnlockPlayerFieldControls();
@@ -97,8 +98,8 @@ static void sub_810CBFC(void)
 {
     u8 taskId = CreateFieldMoveTask();
     gFieldEffectArguments[0] = gLastFieldPokeMenuOpened;
-    gTasks[taskId].data[8] = (uintptr_t)FldEff_UseFlash >> 16;
-    gTasks[taskId].data[9] = (uintptr_t)FldEff_UseFlash;
+    gTasks[taskId].data[8] = HIHALF((uintptr_t)FldEff_UseFlash);
+    gTasks[taskId].data[9] = LOHALF((uintptr_t)FldEff_UseFlash);
 }
 
 static void FldEff_UseFlash(void)
@@ -140,7 +141,7 @@ void sub_810CC80(void)
     REG_BG0VOFS = 0;
     DmaFill16(3, 0, (void *)VRAM, VRAM_SIZE);
     DmaFill32(3, 0, (void *)OAM, OAM_SIZE);
-    DmaFill16(3, 0, (void *)(PLTT + 2), PLTT_SIZE - 2);
+    DmaFill16(3, 0, (void *)(PLTT + PLTT_SIZEOF(1)), PLTT_SIZE - PLTT_SIZEOF(1));
     ResetPaletteFade();
     ResetTasks();
     ResetSpriteData();
@@ -217,15 +218,28 @@ static void Task_ExitCaveTransition1(u8 taskId)
 static void sub_810CE78(u8 taskId)
 {
     REG_DISPCNT = 0;
-    LZ77UnCompVram(sCaveTransitionTiles, (void *)(VRAM + 0xC000));
-    LZ77UnCompVram(sCaveTransitionTilemap, (void *)(VRAM + 0xF800));
-    LoadPalette(sCaveTransitionPalette_White, 0xE0, 0x20);
-    LoadPalette(gUnknown_083F809C, 0xE0, 0x10);
-    REG_BLDCNT = 15937;
+    LZ77UnCompVram(sCaveTransitionTiles, BG_CHAR_ADDR(3));
+    LZ77UnCompVram(sCaveTransitionTilemap, BG_SCREEN_ADDR(31));
+    LoadPalette(sCaveTransitionPalette_White, BG_PLTT_ID(14), PLTT_SIZE_4BPP);
+    LoadPalette(gUnknown_083F809C, BG_PLTT_ID(14), PLTT_SIZEOF(8));
+    REG_BLDCNT = BLDCNT_TGT1_BG0
+                 | BLDCNT_EFFECT_BLEND
+                 | BLDCNT_TGT2_BG1
+                 | BLDCNT_TGT2_BG2
+                 | BLDCNT_TGT2_BG3
+                 | BLDCNT_TGT2_OBJ
+                 | BLDCNT_TGT2_BD;
     REG_BLDALPHA = 0;
     REG_BLDY = 0;
-    REG_BG0CNT = 7948;
-    REG_DISPCNT = 4416;
+    REG_BG0CNT = BGCNT_PRIORITY(0)
+                 | BGCNT_CHARBASE(3)
+                 | BGCNT_SCREENBASE(31)
+                 | BGCNT_16COLOR
+                 | BGCNT_TXT256x256;
+    REG_DISPCNT = DISPCNT_MODE_0
+                  | DISPCNT_OBJ_1D_MAP
+                  | DISPCNT_BG0_ON
+                  | DISPCNT_OBJ_ON;
     gTasks[taskId].func = sub_810CF18;
     gTasks[taskId].data[0] = 16;
     gTasks[taskId].data[1] = 0;
@@ -234,7 +248,7 @@ static void sub_810CE78(u8 taskId)
 static void sub_810CF18(u8 taskId)
 {
     u16 count = gTasks[taskId].data[1];
-    u16 blend = count + 0x1000;
+    u16 blend = count + BLDALPHA_BLEND(0, 16);
     REG_BLDALPHA = blend;
     if (count <= 0x10)
     {
@@ -251,18 +265,18 @@ static void sub_810CF5C(u8 taskId)
 {
     u16 count;
 
-    REG_BLDALPHA = 4112;
+    REG_BLDALPHA = BLDALPHA_BLEND(16, 16);
 
     count = gTasks[taskId].data[2];
 
     if (count < 8)
     {
         gTasks[taskId].data[2]++;
-        LoadPalette(&gUnknown_083F809C[count], 0xE0, 16 - 2 * count);
+        LoadPalette(&gUnknown_083F809C[count], BG_PLTT_ID(14), PLTT_SIZEOF(8) - PLTT_SIZEOF(count));
     }
     else
     {
-        LoadPalette(sCaveTransitionPalette_White, 0, 0x20);
+        LoadPalette(sCaveTransitionPalette_White, BG_PLTT_ID(0), PLTT_SIZE_4BPP);
         gTasks[taskId].func = Task_ExitCaveTransition5;
         gTasks[taskId].data[2] = 8;
     }
@@ -289,15 +303,22 @@ static void Task_EnterCaveTransition1(u8 taskId)
 static void sub_810D028(u8 taskId)
 {
     REG_DISPCNT = 0;
-    LZ77UnCompVram(sCaveTransitionTiles, (void *)(VRAM + 0xC000));
-    LZ77UnCompVram(sCaveTransitionTilemap, (void *)(VRAM + 0xF800));
+    LZ77UnCompVram(sCaveTransitionTiles, BG_CHAR_ADDR(3));
+    LZ77UnCompVram(sCaveTransitionTilemap, BG_SCREEN_ADDR(31));
     REG_BLDCNT = 0;
     REG_BLDALPHA = 0;
     REG_BLDY = 0;
-    REG_BG0CNT = 7948;
-    REG_DISPCNT = 4416;
-    LoadPalette(sCaveTransitionPalette_White, 0xE0, 0x20);
-    LoadPalette(sCaveTransitionPalette_Black, 0, 0x20);
+    REG_BG0CNT = BGCNT_PRIORITY(0)
+                 | BGCNT_CHARBASE(3)
+                 | BGCNT_SCREENBASE(31)
+                 | BGCNT_16COLOR
+                 | BGCNT_TXT256x256;
+    REG_DISPCNT = DISPCNT_MODE_0
+                  | DISPCNT_OBJ_1D_MAP
+                  | DISPCNT_BG0_ON
+                  | DISPCNT_OBJ_ON;
+    LoadPalette(sCaveTransitionPalette_White, BG_PLTT_ID(14), PLTT_SIZE_4BPP);
+    LoadPalette(sCaveTransitionPalette_Black, BG_PLTT_ID(0), PLTT_SIZE_4BPP);
     gTasks[taskId].func = sub_810D0C4;
     gTasks[taskId].data[0] = 16;
     gTasks[taskId].data[1] = 0;
@@ -311,12 +332,18 @@ static void sub_810D0C4(u8 taskId)
     {
         gTasks[taskId].data[2]++;
         gTasks[taskId].data[2]++;
-        LoadPalette(&gUnknown_083F808C[15 - count], 0xE0, 2 * (count + 1));
+        LoadPalette(&gUnknown_083F808C[15 - count], BG_PLTT_ID(14), PLTT_SIZEOF(count + 1));
     }
     else
     {
-        REG_BLDALPHA = 4112;
-        REG_BLDCNT = 15937;
+        REG_BLDALPHA = BLDALPHA_BLEND(16, 16);
+        REG_BLDCNT = BLDCNT_TGT1_BG0
+                     | BLDCNT_EFFECT_BLEND
+                     | BLDCNT_TGT2_BG1
+                     | BLDCNT_TGT2_BG2
+                     | BLDCNT_TGT2_BG3
+                     | BLDCNT_TGT2_OBJ
+                     | BLDCNT_TGT2_BD;
         gTasks[taskId].func = sub_810D128;
     }
 }
@@ -324,7 +351,7 @@ static void sub_810D0C4(u8 taskId)
 static void sub_810D128(u8 taskId)
 {
     u16 count = 16 - gTasks[taskId].data[1];
-    u16 blend = count + 0x1000;
+    u16 blend = count + BLDALPHA_BLEND(0, 16);
     REG_BLDALPHA = blend;
     if (count)
     {
@@ -332,7 +359,7 @@ static void sub_810D128(u8 taskId)
     }
     else
     {
-        LoadPalette(sCaveTransitionPalette_Black, 0, 0x20);
+        LoadPalette(sCaveTransitionPalette_Black, BG_PLTT_ID(0), PLTT_SIZE_4BPP);
         SetMainCallback2(gMain.savedCallback);
     }
 }
