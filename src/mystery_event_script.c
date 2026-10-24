@@ -16,6 +16,7 @@
 #include "mystery_event_msg.h"
 #include "pokemon_storage_system.h"
 #include "constants/berry.h"
+#include "constants/items.h"
 #include "constants/species.h"
 
 extern ScrCmdFunc gMysteryEventScriptCmdTable[];
@@ -173,7 +174,7 @@ static bool32 IsRecordMixingGiftValid(void)
 
     if (data->unk0 == 0
         || data->quantity == 0
-        || data->itemId == 0
+        || data->itemId == ITEM_NONE
         || checksum == 0
         || checksum != gSaveBlock1.recordMixingGift.checksum)
         return FALSE;
@@ -208,7 +209,7 @@ u16 GetRecordMixingGift(void)
     if (!IsRecordMixingGiftValid())
     {
         ClearRecordMixingGift();
-        return 0;
+        return ITEM_NONE;
     }
     else
     {
@@ -309,7 +310,7 @@ bool8 MEScrCmd_setenigmaberry(struct ScriptContext *ctx)
     ctx->mStatus = MEVENT_STATUS_SUCCESS;
 
     if (IsEnigmaBerryValid() == TRUE)
-        VarSet(VAR_ENIGMA_BERRY_AVAILABLE, 1);
+        VarSet(VAR_ENIGMA_BERRY_AVAILABLE, TRUE);
     else
         ctx->mStatus = MEVENT_STATUS_LOAD_ERROR;
 
