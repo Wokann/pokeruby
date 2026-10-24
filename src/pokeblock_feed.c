@@ -1,5 +1,6 @@
 #include "global.h"
 #include "constants/rgb.h"
+#include "constants/battle.h"
 #include "item_menu.h"
 #include "task.h"
 #include "palette.h"
@@ -24,6 +25,63 @@
 #include "trig.h"
 #include "ewram.h"
 extern const u8 gBattleEnvironmentPalette_BattleTower[];
+
+enum {
+    ANIMDATA_ROT_IDX,
+    ANIMDATA_ROT_SPEED,
+    ANIMDATA_SIN_AMPLITUDE,
+    ANIMDATA_COS_AMPLITUDE,
+    ANIMDATA_TIME,
+    ANIMDATA_ROT_ACCEL,
+    ANIMDATA_TARGET_X,
+    ANIMDATA_TARGET_Y,
+    ANIMDATA_APPR_TIME,
+    ANIMDATA_IS_LAST,
+    NUM_ANIMDATA
+};
+
+enum {
+    AFFINE_NONE,
+    AFFINE_TURN_UP,
+    AFFINE_TURN_UP_AND_DOWN,
+    AFFINE_TURN_DOWN,
+    AFFINE_TURN_DOWN_SLOW,
+    AFFINE_TURN_DOWN_SLIGHT,
+    AFFINE_TURN_UP_HIGH,
+    AFFINE_UNUSED_1,
+    AFFINE_UNUSED_2,
+    AFFINE_UNUSED_3,
+    NUM_MON_AFFINES,
+};
+
+#define MON_X 48
+#define MON_Y 80
+
+#define ANIM_HARDY   0
+#define ANIM_LONELY  (ANIM_HARDY + 3)
+#define ANIM_BRAVE   (ANIM_LONELY + 1)
+#define ANIM_ADAMANT (ANIM_BRAVE + 1)
+#define ANIM_NAUGHTY (ANIM_ADAMANT + 5)
+#define ANIM_BOLD    (ANIM_NAUGHTY + 3)
+#define ANIM_DOCILE  (ANIM_BOLD + 2)
+#define ANIM_RELAXED (ANIM_DOCILE + 1)
+#define ANIM_IMPISH  (ANIM_RELAXED + 2)
+#define ANIM_LAX     (ANIM_IMPISH + 1)
+#define ANIM_TIMID   (ANIM_LAX + 1)
+#define ANIM_HASTY   (ANIM_TIMID + 5)
+#define ANIM_SERIOUS (ANIM_HASTY + 2)
+#define ANIM_JOLLY   (ANIM_SERIOUS + 1)
+#define ANIM_NAIVE   (ANIM_JOLLY + 1)
+#define ANIM_MODEST  (ANIM_NAIVE + 4)
+#define ANIM_MILD    (ANIM_MODEST + 3)
+#define ANIM_QUIET   (ANIM_MILD + 1)
+#define ANIM_BASHFUL (ANIM_QUIET + 2)
+#define ANIM_RASH    (ANIM_BASHFUL + 3)
+#define ANIM_CALM    (ANIM_RASH + 3)
+#define ANIM_GENTLE  (ANIM_CALM + 1)
+#define ANIM_SASSY   (ANIM_GENTLE + 1)
+#define ANIM_CAREFUL (ANIM_SASSY + 1)
+#define ANIM_QUIRKY  (ANIM_CAREFUL + 5)
 
 // this file's functions
 static void HandleInitBackgrounds(void);
@@ -66,141 +124,141 @@ s16 gPokeblockFeedAnimData[24];
 
 // rodata
 
-static const u8 sNatureToMonPokeblockAnim[][2] =
+static const u8 sNatureToMonPokeblockAnim[NUM_NATURES][2] =
 {
-    {  0, 0 }, // HARDY
-    {  3, 0 }, // LONELY
-    {  4, 1 }, // BRAVE
-    {  5, 0 }, // ADAMANT
-    { 10, 0 }, // NAUGHTY
-    { 13, 0 }, // BOLD
-    { 15, 0 }, // DOCILE
-    { 16, 2 }, // RELAXED
-    { 18, 0 }, // IMPISH
-    { 19, 0 }, // LAX
-    { 20, 0 }, // TIMID
-    { 25, 0 }, // HASTY
-    { 27, 3 }, // SERIOUS
-    { 28, 0 }, // JOLLY
-    { 29, 0 }, // NAIVE
-    { 33, 4 }, // MODEST
-    { 36, 0 }, // MILD
-    { 37, 0 }, // QUIET
-    { 39, 0 }, // BASHFUL
-    { 42, 0 }, // RASH
-    { 45, 0 }, // CALM
-    { 46, 5 }, // GENTLE
-    { 47, 6 }, // SASSY
-    { 48, 0 }, // CAREFUL
-    { 53, 0 }, // QUIRKY
+    [NATURE_HARDY]   = { ANIM_HARDY,   AFFINE_NONE },
+    [NATURE_LONELY]  = { ANIM_LONELY,  AFFINE_NONE },
+    [NATURE_BRAVE]   = { ANIM_BRAVE,   AFFINE_TURN_UP },
+    [NATURE_ADAMANT] = { ANIM_ADAMANT, AFFINE_NONE },
+    [NATURE_NAUGHTY] = { ANIM_NAUGHTY, AFFINE_NONE },
+    [NATURE_BOLD]    = { ANIM_BOLD,    AFFINE_NONE },
+    [NATURE_DOCILE]  = { ANIM_DOCILE,  AFFINE_NONE },
+    [NATURE_RELAXED] = { ANIM_RELAXED, AFFINE_TURN_UP_AND_DOWN },
+    [NATURE_IMPISH]  = { ANIM_IMPISH,  AFFINE_NONE },
+    [NATURE_LAX]     = { ANIM_LAX,     AFFINE_NONE },
+    [NATURE_TIMID]   = { ANIM_TIMID,   AFFINE_NONE },
+    [NATURE_HASTY]   = { ANIM_HASTY,   AFFINE_NONE },
+    [NATURE_SERIOUS] = { ANIM_SERIOUS, AFFINE_TURN_DOWN },
+    [NATURE_JOLLY]   = { ANIM_JOLLY,   AFFINE_NONE },
+    [NATURE_NAIVE]   = { ANIM_NAIVE,   AFFINE_NONE },
+    [NATURE_MODEST]  = { ANIM_MODEST,  AFFINE_TURN_DOWN_SLOW },
+    [NATURE_MILD]    = { ANIM_MILD,    AFFINE_NONE },
+    [NATURE_QUIET]   = { ANIM_QUIET,   AFFINE_NONE },
+    [NATURE_BASHFUL] = { ANIM_BASHFUL, AFFINE_NONE },
+    [NATURE_RASH]    = { ANIM_RASH,    AFFINE_NONE },
+    [NATURE_CALM]    = { ANIM_CALM,    AFFINE_NONE },
+    [NATURE_GENTLE]  = { ANIM_GENTLE,  AFFINE_TURN_DOWN_SLIGHT },
+    [NATURE_SASSY]   = { ANIM_SASSY,   AFFINE_TURN_UP_HIGH },
+    [NATURE_CAREFUL] = { ANIM_CAREFUL, AFFINE_NONE },
+    [NATURE_QUIRKY]  = { ANIM_QUIRKY,  AFFINE_NONE },
 };
 
-static const s16 sMonPokeblockAnims[][10] =
+static const s16 sMonPokeblockAnims[][NUM_ANIMDATA] =
 {
-    // HARDY
-    {   0,   4,   0,   8,  24,   0,   0,   0,  12,   0},
-    {   0,   4,   0,  16,  24,   0,   0,   0,  12,   0},
-    {   0,   4,   0,  32,  32,   0,   0,   0,  16,   1},
+    [ANIM_HARDY] =
+    {   0,   4,   0,   8,  24,   0,   0,   0,  12,   FALSE},
+    {   0,   4,   0,  16,  24,   0,   0,   0,  12,   FALSE},
+    {   0,   4,   0,  32,  32,   0,   0,   0,  16,   TRUE},
 
-    // LONELY
-    {   0,   3,   6,   0,  48,   0,   0,   0,  24,   1},
+    [ANIM_LONELY] =
+    {   0,   3,   6,   0,  48,   0,   0,   0,  24,   TRUE},
 
-    // BRAVE
-    {  64,  16, -24,   0,  32,   0,   0,   0,   0,   1},
+    [ANIM_BRAVE] =
+    {  64,  16, -24,   0,  32,   0,   0,   0,   0,   TRUE},
 
-    // ADAMANT
-    {   0,   4,   8,   0,  16,   0,  -8,   0,   0,   0},
-    {   0,   0,   0,   0,  16,   0,   0,   0,   0,   0},
-    {   0,   4,   8,   0,  16,   0,  -8,   0,   0,   0},
-    {   0,   0,   0,   0,  16,   0,   0,   0,   0,   0},
-    {   0,   4, -16,   0,   4,   0,  16,   0,   0,   1},
+    [ANIM_ADAMANT] =
+    {   0,   4,   8,   0,  16,   0,  -8,   0,   0,   FALSE},
+    {   0,   0,   0,   0,  16,   0,   0,   0,   0,   FALSE},
+    {   0,   4,   8,   0,  16,   0,  -8,   0,   0,   FALSE},
+    {   0,   0,   0,   0,  16,   0,   0,   0,   0,   FALSE},
+    {   0,   4, -16,   0,   4,   0,  16,   0,   0,   TRUE},
 
-    // NAUGHTY
-    {   0,   3,   6,   0,  12,   0,   0,   0,   6,   0},
-    {   0,   3,  -6,   0,  12,   0,   0,   0,   6,   0},
-    {   0,  16,  16,   0,  45,   1,   0,   0,   0,   1},
+    [ANIM_NAUGHTY] =
+    {   0,   3,   6,   0,  12,   0,   0,   0,   6,   FALSE},
+    {   0,   3,  -6,   0,  12,   0,   0,   0,   6,   FALSE},
+    {   0,  16,  16,   0,  45,   1,   0,   0,   0,   TRUE},
 
-    // BOLD
-    {   0,  16,   0,  24,  32,   0,   0,   0,  16,   0},
-    {   0,  16,   0,  23,  32,   0,   0,   0,  16,   1},
+    [ANIM_BOLD] =
+    {   0,  16,   0,  24,  32,   0,   0,   0,  16,   FALSE},
+    {   0,  16,   0,  23,  32,   0,   0,   0,  16,   TRUE},
 
-    // DOCILE
-    {   0,   0,   0,   0,  80,   0,   0,   0,   0,   1},
+    [ANIM_DOCILE] =
+    {   0,   0,   0,   0,  80,   0,   0,   0,   0,   TRUE},
 
-    // RELAXED
-    {   0,   2,   8,   0,  32,   0,   0,   0,   0,   0},
-    {   0,   2,  -8,   0,  32,   0,   0,   0,   0,   1},
+    [ANIM_RELAXED] =
+    {   0,   2,   8,   0,  32,   0,   0,   0,   0,   FALSE},
+    {   0,   2,  -8,   0,  32,   0,   0,   0,   0,   TRUE},
 
-    // IMPISH
-    {   0,  32,   2,   1,  48,   1,   0,   0,  24,   1},
+    [ANIM_IMPISH] =
+    {   0,  32,   2,   1,  48,   1,   0,   0,  24,   TRUE},
 
-    // LAX
-    {   0,   2,  16,  16, 128,   0,   0,   0,   0,   1},
+    [ANIM_LAX] =
+    {   0,   2,  16,  16, 128,   0,   0,   0,   0,   TRUE},
 
-    // TIMID
-    {   0,   2,  -8,   0,  48,   0, -24,   0,   0,   0},
-    {   0,   0,   0,   0,   8,   0,   0,   0,   0,   0},
-    {  64,  32,   2,   0,  36,   0,   0,   0,   0,   0},
-    {   0,   0,   0,   0,   8,   0,   0,   0,   0,   0},
-    {   0,   2,   8,   0,  48,   0,  24,   0,   0,   1},
+    [ANIM_TIMID] =
+    {   0,   2,  -8,   0,  48,   0, -24,   0,   0,   FALSE},
+    {   0,   0,   0,   0,   8,   0,   0,   0,   0,   FALSE},
+    {  64,  32,   2,   0,  36,   0,   0,   0,   0,   FALSE},
+    {   0,   0,   0,   0,   8,   0,   0,   0,   0,   FALSE},
+    {   0,   2,   8,   0,  48,   0,  24,   0,   0,   TRUE},
 
-    // HASTY
-    {  64,  24,  16,   0,  32,   0,   0,   0,   0,   0},
-    {   0,  28,   2,   1,  32,   1,   0,   0,  16,   1},
+    [ANIM_HASTY] =
+    {  64,  24,  16,   0,  32,   0,   0,   0,   0,   FALSE},
+    {   0,  28,   2,   1,  32,   1,   0,   0,  16,   TRUE},
 
-    // SERIOUS
-    {   0,   0,   0,   0,  32,   0,   0,   0,   0,   1},
+    [ANIM_SERIOUS] =
+    {   0,   0,   0,   0,  32,   0,   0,   0,   0,   TRUE},
 
-    // JOLLY
-    {  64,  16, -16,   2,  48,   0,   0,   0,  32,   1},
+    [ANIM_JOLLY] =
+    {  64,  16, -16,   2,  48,   0,   0,   0,  32,   TRUE},
 
-    // NAIVE
-    {   0,  12,  -8,   4,  24,   0,   8,   0,  12,   0},
-    {   0,  12,   8,   8,  24,   0, -16,   0,  12,   0},
-    {   0,  12,  -8,  16,  24,   0,  16,   0,  12,   0},
-    {   0,  12,   8,  28,  24,   0,  -8,   0,  12,   1},
+    [ANIM_NAIVE] =
+    {   0,  12,  -8,   4,  24,   0,   8,   0,  12,   FALSE},
+    {   0,  12,   8,   8,  24,   0, -16,   0,  12,   FALSE},
+    {   0,  12,  -8,  16,  24,   0,  16,   0,  12,   FALSE},
+    {   0,  12,   8,  28,  24,   0,  -8,   0,  12,   TRUE},
 
-    // MODEST
-    {   0,   0,   0,   0,   8,   0,   0,   0,   0,   0},
-    {  64,  16,  -4,   0,  32,   0,   0,   0,   0,   0},
-    {   0,   0,   0,   0,   8,   0,   0,   0,   0,   1},
+    [ANIM_MODEST] =
+    {   0,   0,   0,   0,   8,   0,   0,   0,   0,   FALSE},
+    {  64,  16,  -4,   0,  32,   0,   0,   0,   0,   FALSE},
+    {   0,   0,   0,   0,   8,   0,   0,   0,   0,   TRUE},
 
-    // MILD
-    { 128,   4,   0,   8,  64,   0,   0,   0,   0,   1},
+    [ANIM_MILD] =
+    { 128,   4,   0,   8,  64,   0,   0,   0,   0,   TRUE},
 
-    // QUIET
-    {   0,   2,  16,   0,  48,   0,   0,   0,   0,   0},
-    { 128,   2,  16,   0,  48,   0,   0,   0,   0,   1},
+    [ANIM_QUIET] =
+    {   0,   2,  16,   0,  48,   0,   0,   0,   0,   FALSE},
+    { 128,   2,  16,   0,  48,   0,   0,   0,   0,   TRUE},
 
-    // BASHFUL
-    {   0,   2,  -4,   0,  48,   0, -48,   0,   0,   0},
-    {   0,   0,   0,   0,  80,   0,   0,   0,   0,   0},
-    {   0,   2,   8,   0,  24,   0,  48,   0,   0,   1},
+    [ANIM_BASHFUL] =
+    {   0,   2,  -4,   0,  48,   0, -48,   0,   0,   FALSE},
+    {   0,   0,   0,   0,  80,   0,   0,   0,   0,   FALSE},
+    {   0,   2,   8,   0,  24,   0,  48,   0,   0,   TRUE},
 
-    // RASH
-    {  64,   4,  64,  58,  52,   0, -88,   0,   0,   0},
-    {   0,   0,   0,   0,  80,   0,   0,   0,   0,   0},
-    {   0,  24,  80,   0,  32,   0,  88,   0,   0,   1},
+    [ANIM_RASH] =
+    {  64,   4,  64,  58,  52,   0, -88,   0,   0,   FALSE},
+    {   0,   0,   0,   0,  80,   0,   0,   0,   0,   FALSE},
+    {   0,  24,  80,   0,  32,   0,  88,   0,   0,   TRUE},
 
-    // CALM
-    {   0,   2,  16,   4,  64,   0,   0,   0,   0,   1},
+    [ANIM_CALM] =
+    {   0,   2,  16,   4,  64,   0,   0,   0,   0,   TRUE},
 
-    // GENTLE
-    {   0,   0,   0,   0,  32,   0,   0,   0,   0,   1},
+    [ANIM_GENTLE] =
+    {   0,   0,   0,   0,  32,   0,   0,   0,   0,   TRUE},
 
-    // SASSY
-    {   0,   0,   0,   0,  42,   0,   0,   0,   0,   1},
+    [ANIM_SASSY] =
+    {   0,   0,   0,   0,  42,   0,   0,   0,   0,   TRUE},
 
-    // CAREFUL
-    {   0,   4,   0,   8,  24,   0,   0,   0,  12,   0},
-    {   0,   0,   0,   0,  12,   0,   0,   0,   0,   0},
-    {   0,   4,   0,  12,  24,   0,   0,   0,  12,   0},
-    {   0,   0,   0,   0,  12,   0,   0,   0,   0,   0},
-    {   0,   4,   0,   4,  24,   0,   0,   0,  12,   1},
+    [ANIM_CAREFUL] =
+    {   0,   4,   0,   8,  24,   0,   0,   0,  12,   FALSE},
+    {   0,   0,   0,   0,  12,   0,   0,   0,   0,   FALSE},
+    {   0,   4,   0,  12,  24,   0,   0,   0,  12,   FALSE},
+    {   0,   0,   0,   0,  12,   0,   0,   0,   0,   FALSE},
+    {   0,   4,   0,   4,  24,   0,   0,   0,  12,   TRUE},
 
-    // QUIRKY
-    {   0,   4,  16,  12,  64,   0,   0,   0,   0,   0},
-    {   0,  -4,  16,  12,  64,   0,   0,   0,   0,   1},
+    [ANIM_QUIRKY] =
+    {   0,   4,  16,  12,  64,   0,   0,   0,   0,   FALSE},
+    {   0,  -4,  16,  12,  64,   0,   0,   0,   0,   TRUE},
 };
 
 static const union AffineAnimCmd sAffineAnim_Mon_None[] =
@@ -313,45 +371,49 @@ static const union AffineAnimCmd sAffineAnim_Mon_TurnUpHigh_Flipped[] =
 
 static const union AffineAnimCmd *const sAffineAnims_Mon[] =
 {
-    sAffineAnim_Mon_None,
-    sAffineAnim_Mon_TurnUp,
-    sAffineAnim_Mon_TurnUpAndDown,
-    sAffineAnim_Mon_TurnDown,
-    sAffineAnim_Mon_TurnDownSlow,
-    sAffineAnim_Mon_TurnDownSlight,
-    sAffineAnim_Mon_TurnUpHigh,
-    sAffineAnim_Mon_None,
-    sAffineAnim_Mon_None,
-    sAffineAnim_Mon_None,
-    sAffineAnim_Mon_None,
-    sAffineAnim_Mon_TurnUp_Flipped,
-    sAffineAnim_Mon_TurnUpAndDown_Flipped,
-    sAffineAnim_Mon_TurnDown_Flipped,
-    sAffineAnim_Mon_TurnDownSlow_Flipped,
-    sAffineAnim_Mon_TurnDownSlight_Flipped,
-    sAffineAnim_Mon_TurnUpHigh_Flipped,
-    sAffineAnim_Mon_None,
-    sAffineAnim_Mon_None,
-    sAffineAnim_Mon_None,
-    sAffineAnim_Mon_None,
+    // Animations for non-flipped mon sprites
+    [AFFINE_NONE]             = sAffineAnim_Mon_None,
+    [AFFINE_TURN_UP]          = sAffineAnim_Mon_TurnUp,
+    [AFFINE_TURN_UP_AND_DOWN] = sAffineAnim_Mon_TurnUpAndDown,
+    [AFFINE_TURN_DOWN]        = sAffineAnim_Mon_TurnDown,
+    [AFFINE_TURN_DOWN_SLOW]   = sAffineAnim_Mon_TurnDownSlow,
+    [AFFINE_TURN_DOWN_SLIGHT] = sAffineAnim_Mon_TurnDownSlight,
+    [AFFINE_TURN_UP_HIGH]     = sAffineAnim_Mon_TurnUpHigh,
+    [AFFINE_UNUSED_1]         = sAffineAnim_Mon_None,
+    [AFFINE_UNUSED_2]         = sAffineAnim_Mon_None,
+    [AFFINE_UNUSED_3]         = sAffineAnim_Mon_None,
+
+    // Animations for flipped mon sprites
+    [AFFINE_NONE + NUM_MON_AFFINES]             = sAffineAnim_Mon_None,
+    [AFFINE_TURN_UP + NUM_MON_AFFINES]          = sAffineAnim_Mon_TurnUp_Flipped,
+    [AFFINE_TURN_UP_AND_DOWN + NUM_MON_AFFINES] = sAffineAnim_Mon_TurnUpAndDown_Flipped,
+    [AFFINE_TURN_DOWN + NUM_MON_AFFINES]        = sAffineAnim_Mon_TurnDown_Flipped,
+    [AFFINE_TURN_DOWN_SLOW + NUM_MON_AFFINES]   = sAffineAnim_Mon_TurnDownSlow_Flipped,
+    [AFFINE_TURN_DOWN_SLIGHT + NUM_MON_AFFINES] = sAffineAnim_Mon_TurnDownSlight_Flipped,
+    [AFFINE_TURN_UP_HIGH + NUM_MON_AFFINES]     = sAffineAnim_Mon_TurnUpHigh_Flipped,
+    [AFFINE_UNUSED_1 + NUM_MON_AFFINES]         = sAffineAnim_Mon_None,
+    [AFFINE_UNUSED_2 + NUM_MON_AFFINES]         = sAffineAnim_Mon_None,
+    [AFFINE_UNUSED_3 + NUM_MON_AFFINES]         = sAffineAnim_Mon_None,
+
+    sAffineAnim_Mon_None, // ? Extra for some reason
 };
 
 static const u8* const sPokeblocksPals[] =
 {
-    gPokeblockRed_Pal,
-    gPokeblockBlue_Pal,
-    gPokeblockPink_Pal,
-    gPokeblockGreen_Pal,
-    gPokeblockYellow_Pal,
-    gPokeblockPurple_Pal,
-    gPokeblockIndigo_Pal,
-    gPokeblockBrown_Pal,
-    gPokeblockLiteBlue_Pal,
-    gPokeblockOlive_Pal,
-    gPokeblockGray_Pal,
-    gPokeblockBlack_Pal,
-    gPokeblockWhite_Pal,
-    gPokeblockGold_Pal
+    [PBLOCK_CLR_RED - 1]       = gPokeblockRed_Pal,
+    [PBLOCK_CLR_BLUE - 1]      = gPokeblockBlue_Pal,
+    [PBLOCK_CLR_PINK - 1]      = gPokeblockPink_Pal,
+    [PBLOCK_CLR_GREEN - 1]     = gPokeblockGreen_Pal,
+    [PBLOCK_CLR_YELLOW - 1]    = gPokeblockYellow_Pal,
+    [PBLOCK_CLR_PURPLE - 1]    = gPokeblockPurple_Pal,
+    [PBLOCK_CLR_INDIGO - 1]    = gPokeblockIndigo_Pal,
+    [PBLOCK_CLR_BROWN - 1]     = gPokeblockBrown_Pal,
+    [PBLOCK_CLR_LITE_BLUE - 1] = gPokeblockLiteBlue_Pal,
+    [PBLOCK_CLR_OLIVE - 1]     = gPokeblockOlive_Pal,
+    [PBLOCK_CLR_GRAY - 1]      = gPokeblockGray_Pal,
+    [PBLOCK_CLR_BLACK - 1]     = gPokeblockBlack_Pal,
+    [PBLOCK_CLR_WHITE - 1]     = gPokeblockWhite_Pal,
+    [PBLOCK_CLR_GOLD - 1]      = gPokeblockGold_Pal
 };
 
 static const union AffineAnimCmd sAffineAnim_Still[] =
@@ -413,14 +475,14 @@ static const union AffineAnimCmd *const sAffineAnims_PokeblockCase_ThrowFromHori
 static const struct OamData sOamData_Pokeblock =
 {
     .y = 0,
-    .affineMode = 3,
-    .objMode = 0,
-    .mosaic = 0,
-    .bpp = 0,
-    .shape = 0,
+    .affineMode = ST_OAM_AFFINE_DOUBLE,
+    .objMode = ST_OAM_OBJ_NORMAL,
+    .mosaic = FALSE,
+    .bpp = ST_OAM_4BPP,
+    .shape = SPRITE_SHAPE(8x8),
     .x = 0,
     .matrixNum = 0,
-    .size = 0,
+    .size = SPRITE_SIZE(8x8),
     .tileNum = 0,
     .priority = 1,
     .paletteNum = 0,
@@ -452,13 +514,13 @@ static const union AffineAnimCmd *const sAffineAnims_Pokeblock[] =
 
 static const struct CompressedSpriteSheet sSpriteSheet_Pokeblock =
 {
-    gPokeblock_Gfx, 0x20, 14818
+    gPokeblock_Gfx, TILE_SIZE_4BPP, TAG_POKEBLOCK
 };
 
 static const struct SpriteTemplate sSpriteTemplate_Pokeblock =
 {
-    .tileTag = 14818,
-    .paletteTag = 14818,
+    .tileTag = TAG_POKEBLOCK,
+    .paletteTag = TAG_POKEBLOCK,
     .oam = &sOamData_Pokeblock,
     .anims = sAnims_Pokeblock,
     .images = NULL,
@@ -495,7 +557,7 @@ static bool8 LoadPokeblockFeedScene(void)
         break;
     case 1:
         ResetPaletteFade();
-        gPaletteFade.bufferTransferDisabled = 1;
+        gPaletteFade.bufferTransferDisabled = TRUE;
         gMain.state++;
         break;
     case 2:
@@ -540,7 +602,7 @@ static bool8 LoadPokeblockFeedScene(void)
         gMain.state++;
         break;
     case 11:
-        if (Overworld_IsRecvQueueAtMax() != 1)
+        if (Overworld_IsRecvQueueAtMax() != TRUE)
         {
             gMain.state++;
         }
@@ -549,15 +611,15 @@ static bool8 LoadPokeblockFeedScene(void)
         {
             u16 savedIME = REG_IME;
             REG_IME = 0;
-            REG_IE |= 1;
+            REG_IE |= INTR_FLAG_VBLANK;
             REG_IME = savedIME;
-            REG_DISPSTAT |= 8;
+            REG_DISPSTAT |= DISPSTAT_VBLANK_INTR;
             SetVBlankCallback(VBlankCB_PokeblockFeed);
             gMain.state++;
         }
     case 13:
-        BeginNormalPaletteFade(0xFFFFFFFF, 0, 16, 0, RGB(0, 0, 0));
-        gPaletteFade.bufferTransferDisabled = 0;
+        BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
+        gPaletteFade.bufferTransferDisabled = FALSE;
         SetMainCallback2(CB2_PokeblockFeed);
         return TRUE;
     }
@@ -568,20 +630,20 @@ void PreparePokeblockFeedScene(void)
 {
     while (1)
     {
-        if (LoadPokeblockFeedScene() == 1)
+        if (LoadPokeblockFeedScene() == TRUE)
         {
-            LaunchPokeblockFeedTask(1);
+            LaunchPokeblockFeedTask(TRUE);
             break;
         }
-        if (MenuHelpers_IsLinkActive() == 1)
+        if (MenuHelpers_IsLinkActive() == TRUE)
             break;
     }
 }
 
 static void HandleInitBackgrounds(void)
 {
-    REG_BG1CNT = 0x1D02l;
-    REG_DISPCNT = 0x1340;
+    REG_BG1CNT = BGCNT_PRIORITY(2) | BGCNT_CHARBASE(0) | BGCNT_SCREENBASE(29) | BGCNT_16COLOR | BGCNT_TXT256x256;
+    REG_DISPCNT = DISPCNT_MODE_0 | DISPCNT_OBJ_1D_MAP | DISPCNT_BG0_ON | DISPCNT_BG1_ON | DISPCNT_OBJ_ON;
 }
 
 static bool8 LoadMonAndSceneGfx(struct Pokemon* mon)
@@ -593,7 +655,7 @@ static bool8 LoadMonAndSceneGfx(struct Pokemon* mon)
     case 0:
         species = GetMonData(mon, MON_DATA_SPECIES_OR_EGG);
         personality = GetMonData(mon, MON_DATA_PERSONALITY);
-        HandleLoadSpecialPokePic(&gMonFrontPicTable[species], gMonFrontPicCoords[species].size, gMonFrontPicCoords[species].y_offset, (void *)EWRAM, gMonSpriteGfx_Sprite_ptr[1], species, personality);
+        HandleLoadSpecialPokePic(&gMonFrontPicTable[species], gMonFrontPicCoords[species].size, gMonFrontPicCoords[species].y_offset, (void *)EWRAM, gMonSpriteGfx_Sprite_ptr[B_POSITION_OPPONENT_LEFT], species, personality);
         ePokeblockGfxState++;
         break;
     case 1:
@@ -605,7 +667,7 @@ static bool8 LoadMonAndSceneGfx(struct Pokemon* mon)
             trainerId = GetMonData(mon, MON_DATA_OT_ID);
             palette = GetMonSpritePalStructFromOtIdPersonality(species, trainerId, personality);
             LoadCompressedSpritePalette(palette);
-            SetMultiuseSpriteTemplateToPokemon(palette->tag, 1);
+            SetMultiuseSpriteTemplateToPokemon(palette->tag, B_POSITION_OPPONENT_LEFT);
             ePokeblockGfxState++;
         }
         break;
@@ -631,11 +693,11 @@ static bool8 LoadMonAndSceneGfx(struct Pokemon* mon)
         ePokeblockGfxState++;
         break;
     case 7:
-        LZDecompressVram(gPokeblockFeedBg_Tilemap, (void*)(VRAM + 0xE800));
+        LZDecompressVram(gPokeblockFeedBg_Tilemap, BG_SCREEN_ADDR(29));
         ePokeblockGfxState++;
         break;
     case 8:
-        LoadCompressedPalette(gBattleEnvironmentPalette_BattleTower, 0x20, 0x60);
+        LoadCompressedPalette(gBattleEnvironmentPalette_BattleTower, BG_PLTT_ID(2), 3 * PLTT_SIZE_4BPP);
         ePokeblockGfxState = 0;
         return TRUE;
     }
@@ -646,53 +708,61 @@ static void SetPokeblockSpritePal(u8 pokeblockCaseId)
 {
     u8 colorId = GetPokeblockData(&gSaveBlock1.pokeblocks[pokeblockCaseId], PBLOCK_COLOR);
     sPokeblockSpritePal.data = sPokeblocksPals[colorId - 1];
-    sPokeblockSpritePal.tag = 0x39E2;
+    sPokeblockSpritePal.tag = TAG_POKEBLOCK;
 }
+
+#define tState            data[0]
+#define tHorizontalThrow  data[1]
+
+#define STATE_START_THROW  255 // If the length of the Pokémon's animation exceeds 255 the throw may happen twice
+#define STATE_SPAWN_PBLOCK (STATE_START_THROW + 14)
+#define STATE_START_JUMP   (STATE_SPAWN_PBLOCK + 12)
+#define STATE_PRINT_MSG    (STATE_START_JUMP + 16)
 
 static void Task_HandlePokeblockFeed(u8 taskId)
 {
     if (!gPaletteFade.active)
     {
-        switch (gTasks[taskId].data[0])
+        switch (gTasks[taskId].tState)
         {
         case 0:
             gPokeblockFeedMonAnimRunState = 0;
             gPokeblockFeedTimer = 0;
             CalculateMonAnimLength();
             break;
-        case 255:
-            DoPokeblockCaseThrowEffect(ePokeblockFeedCaseSpriteId, gTasks[taskId].data[1]);
+        case STATE_START_THROW:
+            DoPokeblockCaseThrowEffect(ePokeblockFeedCaseSpriteId, gTasks[taskId].tHorizontalThrow);
             break;
-        case 269:
+        case STATE_SPAWN_PBLOCK:
             ePokeblockSpriteId = CreatePokeblockSprite();
             break;
-        case 281:
+        case STATE_START_JUMP:
             StartMonJumpForPokeblock(ePokeblockMonSpriteId);
             break;
-        case 297:
+        case STATE_PRINT_MSG:
             gTasks[taskId].func = Task_PrintAtePokeblockMessage;
             return;
         }
         if (gPokeblockFeedTimer < gPokeblockFeedMonAnimLength)
             UpdateMonAnim();
         else if (gPokeblockFeedTimer == gPokeblockFeedMonAnimLength)
-            gTasks[taskId].data[0] = 254;
+            gTasks[taskId].tState = STATE_START_THROW - 1;
 
         gPokeblockFeedTimer++;
-        gTasks[taskId].data[0]++;
+        gTasks[taskId].tState++;
     }
 }
 
 static void LaunchPokeblockFeedTask(u8 horizontalThrow)
 {
     u8 taskId = CreateTask(Task_HandlePokeblockFeed, 0);
-    gTasks[taskId].data[0] = 0;
-    gTasks[taskId].data[1] = horizontalThrow;
+    gTasks[taskId].tState = 0;
+    gTasks[taskId].tHorizontalThrow = horizontalThrow;
 }
 
 static void Task_WaitForAtePokeblockMessage(u8 taskId)
 {
-    if (Menu_UpdateWindowText() == 1)
+    if (Menu_UpdateWindowText() == TRUE)
         gTasks[taskId].func = Task_FadeOutPokeblockFeed;
 }
 
@@ -720,7 +790,7 @@ static void Task_ExitPokeblockFeed(u8 taskId)
 {
     if (!gPaletteFade.active)
     {
-        m4aMPlayVolumeControl(&gMPlayInfo_BGM, -1, 256);
+        m4aMPlayVolumeControl(&gMPlayInfo_BGM, TRACKS_ALL, 256);
         SetMainCallback2(gMain.savedCallback);
         DestroyTask(taskId);
     }
@@ -728,55 +798,62 @@ static void Task_ExitPokeblockFeed(u8 taskId)
 
 static void Task_FadeOutPokeblockFeed(u8 taskId)
 {
-    BeginNormalPaletteFade(0xFFFFFFFF, 0, 0, 16, RGB(0, 0, 0));
+    BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
     gTasks[taskId].func = Task_ExitPokeblockFeed;
 }
+
+#undef tState
+#undef tHorizontalThrow
+
+#define sSpeed   data[0]
+#define sAccel   data[1]
+#define sSpecies data[2]
 
 static u8 CreateMonSprite(struct Pokemon* mon)
 {
     u16 species = GetMonData(mon, MON_DATA_SPECIES_OR_EGG);
-    u8 spriteId = CreateSprite(&gMultiuseSpriteTemplate, 48, 80, 2);
+    u8 spriteId = CreateSprite(&gMultiuseSpriteTemplate, MON_X, MON_Y, 2);
 
     gPokeblockFeedMonSpecies = species;
     gPokeblockFeedMonSpriteId = spriteId;
     gPokeblockFeedMonNature = GetNature(mon);
-    gSprites[spriteId].data[2] = species;
+    gSprites[spriteId].sSpecies = species;
     gSprites[spriteId].callback = SpriteCallbackDummy;
-    gPokeblockMonNotFlipped = 1;
+    gPokeblockMonNotFlipped = TRUE;
     if (!IsMonSpriteNotFlipped(species))
     {
         gSprites[spriteId].affineAnims = sSpriteAffineAnimTable_MonNoFlip;
-        gSprites[spriteId].oam.affineMode = 3;
+        gSprites[spriteId].oam.affineMode = ST_OAM_AFFINE_DOUBLE;
         CalcCenterToCornerVec(&gSprites[spriteId], gSprites[spriteId].oam.shape, gSprites[spriteId].oam.size, gSprites[spriteId].oam.affineMode);
-        gPokeblockMonNotFlipped = 0;
+        gPokeblockMonNotFlipped = FALSE;
     }
     return spriteId;
 }
 
 static void StartMonJumpForPokeblock(u8 spriteId)
 {
-    gSprites[spriteId].x = 48;
-    gSprites[spriteId].y = 80;
-    gSprites[spriteId].data[0] = -8;
-    gSprites[spriteId].data[1] = 1;
+    gSprites[spriteId].x = MON_X;
+    gSprites[spriteId].y = MON_Y;
+    gSprites[spriteId].sSpeed = -8;
+    gSprites[spriteId].sAccel = 1;
     gSprites[spriteId].callback = SpriteCB_MonJumpForPokeblock;
 }
 
 static void SpriteCB_MonJumpForPokeblock(struct Sprite* sprite)
 {
     sprite->x += 4;
-    sprite->y += sprite->data[0];
-    sprite->data[0] += sprite->data[1];
-    if (sprite->data[0] == 0)
-        PlayCry_Normal(sprite->data[2], 0);
-    if (sprite->data[0] == 9)
+    sprite->y += sprite->sSpeed;
+    sprite->sSpeed += sprite->sAccel;
+    if (sprite->sSpeed == 0)
+        PlayCry_Normal(sprite->sSpecies, 0);
+    if (sprite->sSpeed == 9)
         sprite->callback = SpriteCallbackDummy;
 }
 
 static u8 CreatePokeblockCaseSpriteForFeeding(void)
 {
     u8 spriteId = CreatePokeblockCaseSprite(188, 100, 2);
-    gSprites[spriteId].oam.affineMode = 1;
+    gSprites[spriteId].oam.affineMode = ST_OAM_AFFINE_NORMAL;
     gSprites[spriteId].affineAnims = sAffineAnims_PokeblockCase_Still;
     gSprites[spriteId].callback = SpriteCallbackDummy;
     InitSpriteAffineAnim(&gSprites[spriteId]);
@@ -786,7 +863,7 @@ static u8 CreatePokeblockCaseSpriteForFeeding(void)
 static void DoPokeblockCaseThrowEffect(u8 spriteId, bool8 horizontalThrow)
 {
     FreeOamMatrix(gSprites[spriteId].oam.matrixNum);
-    gSprites[spriteId].oam.affineMode = 3;
+    gSprites[spriteId].oam.affineMode = ST_OAM_AFFINE_DOUBLE;
     if (!horizontalThrow)
         gSprites[spriteId].affineAnims = sAffineAnims_PokeblockCase_ThrowFromVertical;
     else
@@ -797,19 +874,23 @@ static void DoPokeblockCaseThrowEffect(u8 spriteId, bool8 horizontalThrow)
 static u8 CreatePokeblockSprite(void)
 {
     u8 spriteId = CreateSprite(&sSpriteTemplate_Pokeblock, 174, 84, 1);
-    gSprites[spriteId].data[0] = -12;
-    gSprites[spriteId].data[1] = 1;
+    gSprites[spriteId].sSpeed = -12;
+    gSprites[spriteId].sAccel = 1;
     return spriteId;
 }
 
 static void SpriteCB_ThrownPokeblock(struct Sprite* sprite)
 {
     sprite->x -= 4;
-    sprite->y += sprite->data[0];
-    sprite->data[0] += sprite->data[1];
-    if (sprite->data[0] == 10)
+    sprite->y += sprite->sSpeed;
+    sprite->sSpeed += sprite->sAccel;
+    if (sprite->sSpeed == 10)
         DestroySprite(sprite);
 }
+
+#undef sSpeed
+#undef sAccel
+#undef sSpecies
 
 static void CalculateMonAnimLength(void)
 {
@@ -819,8 +900,8 @@ static void CalculateMonAnimLength(void)
     animId = sNatureToMonPokeblockAnim[gPokeblockFeedMonNature][0];
     for (i = 0; i < 8; i++, animId++)
     {
-        gPokeblockFeedMonAnimLength += sMonPokeblockAnims[animId][4];
-        if (sMonPokeblockAnims[animId][9] == 1)
+        gPokeblockFeedMonAnimLength += sMonPokeblockAnims[animId][ANIMDATA_TIME];
+        if (sMonPokeblockAnims[animId][ANIMDATA_IS_LAST] == TRUE)
             break;
     }
 }
@@ -839,28 +920,28 @@ static void UpdateMonAnim(void)
         break;
     case 10:
         InitMonAnimStage();
-        if (sNatureToMonPokeblockAnim[gPokeblockFeedMonNature][1] != 0)
+        if (sNatureToMonPokeblockAnim[gPokeblockFeedMonNature][1] != AFFINE_NONE)
         {
-            gPokeblockFeedMonSpritePtr->oam.affineMode = 3;
+            gPokeblockFeedMonSpritePtr->oam.affineMode = ST_OAM_AFFINE_DOUBLE;
             gPokeblockFeedMonSpritePtr->oam.matrixNum = 0;
             gPokeblockFeedMonSpritePtr->affineAnims = sAffineAnims_Mon;
             InitSpriteAffineAnim(gPokeblockFeedMonSpritePtr);
         }
         gPokeblockFeedMonAnimRunState = 50;
     case 50:
-        if (sNatureToMonPokeblockAnim[gPokeblockFeedMonNature][1] != 0)
+        if (sNatureToMonPokeblockAnim[gPokeblockFeedMonNature][1] != AFFINE_NONE)
         {
-            if (gPokeblockMonNotFlipped == 0)
-                StartSpriteAffineAnim(gPokeblockFeedMonSpritePtr, sNatureToMonPokeblockAnim[gPokeblockFeedMonNature][1] + 10);
+            if (gPokeblockMonNotFlipped == FALSE)
+                StartSpriteAffineAnim(gPokeblockFeedMonSpritePtr, sNatureToMonPokeblockAnim[gPokeblockFeedMonNature][1] + NUM_MON_AFFINES);
             else
                 StartSpriteAffineAnim(gPokeblockFeedMonSpritePtr, sNatureToMonPokeblockAnim[gPokeblockFeedMonNature][1]);
         }
         gPokeblockFeedMonAnimRunState = 60;
         break;
     case 60:
-        if (DoMonAnimStep() == 1)
+        if (DoMonAnimStep() == TRUE)
         {
-            if (gPokeblockFeedAnimData[9] == 0)
+            if (gPokeblockFeedAnimData[ANIMDATA_IS_LAST] == FALSE)
             {
                 gPokeblockFeedMonAnimId++;
                 InitMonAnimStage();
@@ -886,33 +967,33 @@ static void UpdateMonAnim(void)
 static bool8 InitMonAnimStage(void)
 {
     u8 i;
-    for (i = 0; i < 10; i++)
+    for (i = 0; i < NUM_ANIMDATA; i++)
         gPokeblockFeedAnimData[i] = sMonPokeblockAnims[gPokeblockFeedMonAnimId][i];
-    if (gPokeblockFeedAnimData[4] == 0)
+    if (gPokeblockFeedAnimData[ANIMDATA_TIME] == 0)
         return TRUE;
     else
     {
-        gPokeblockFeedAnimData[10] = Sin(gPokeblockFeedAnimData[0], gPokeblockFeedAnimData[2]);
-        gPokeblockFeedAnimData[11] = Cos(gPokeblockFeedAnimData[0], gPokeblockFeedAnimData[3]);
-        gPokeblockFeedAnimData[12] = gPokeblockFeedAnimData[4];
+        gPokeblockFeedAnimData[10] = Sin(gPokeblockFeedAnimData[ANIMDATA_ROT_IDX], gPokeblockFeedAnimData[ANIMDATA_SIN_AMPLITUDE]);
+        gPokeblockFeedAnimData[11] = Cos(gPokeblockFeedAnimData[ANIMDATA_ROT_IDX], gPokeblockFeedAnimData[ANIMDATA_COS_AMPLITUDE]);
+        gPokeblockFeedAnimData[12] = gPokeblockFeedAnimData[ANIMDATA_TIME];
         gPokeblockFeedAnimData[13] = gPokeblockFeedMonSpritePtr->x2;
         gPokeblockFeedAnimData[14] = gPokeblockFeedMonSpritePtr->y2;
         CalculateMonAnimMovement();
-        gPokeblockFeedAnimData[4] = gPokeblockFeedAnimData[12];
+        gPokeblockFeedAnimData[ANIMDATA_TIME] = gPokeblockFeedAnimData[12];
         CalculateMonAnimMovementEnd();
-        gPokeblockFeedAnimData[4] = gPokeblockFeedAnimData[12];
+        gPokeblockFeedAnimData[ANIMDATA_TIME] = gPokeblockFeedAnimData[12];
         return FALSE;
     }
 }
 
 static bool8 DoMonAnimStep(void)
 {
-    u16 time = gPokeblockFeedAnimData[12] - gPokeblockFeedAnimData[4];
+    u16 time = gPokeblockFeedAnimData[12] - gPokeblockFeedAnimData[ANIMDATA_TIME];
 
     gPokeblockFeedMonSpritePtr->x2 = ePokeblockFeedMonAnimX[time];
     gPokeblockFeedMonSpritePtr->y2 = ePokeblockFeedMonAnimY[time];
 
-    if (--gPokeblockFeedAnimData[4] == 0)
+    if (--gPokeblockFeedAnimData[ANIMDATA_TIME] == 0)
         return TRUE;
     else
         return FALSE;
@@ -927,10 +1008,10 @@ static bool8 FreeMonSpriteOamMatrix(void)
 static void CalculateMonAnimMovementEnd(void)
 {
     u16 i;
-    u16 approachTime = gPokeblockFeedAnimData[8];
+    u16 approachTime = gPokeblockFeedAnimData[ANIMDATA_APPR_TIME];
     u16 time = gPokeblockFeedAnimData[12] - approachTime;
-    s16 x = gPokeblockFeedAnimData[13] + gPokeblockFeedAnimData[6];
-    s16 y = gPokeblockFeedAnimData[14] + gPokeblockFeedAnimData[7];
+    s16 x = gPokeblockFeedAnimData[13] + gPokeblockFeedAnimData[ANIMDATA_TARGET_X];
+    s16 y = gPokeblockFeedAnimData[14] + gPokeblockFeedAnimData[ANIMDATA_TARGET_Y];
 
     for (i = 0; i < time - 1; i++)
     {
@@ -959,31 +1040,31 @@ static void CalculateMonAnimMovement(void)
         u16 time;
         u16 acceleration;
 
-        acceleration = abs(gPokeblockFeedAnimData[5]);
-        amplitude = acceleration + gPokeblockFeedAnimData[3];
-        gPokeblockFeedAnimData[3] = amplitude;
+        acceleration = abs(gPokeblockFeedAnimData[ANIMDATA_ROT_ACCEL]);
+        amplitude = acceleration + gPokeblockFeedAnimData[ANIMDATA_COS_AMPLITUDE];
+        gPokeblockFeedAnimData[ANIMDATA_COS_AMPLITUDE] = amplitude;
 
-        if (gPokeblockFeedAnimData[2] < 0)
+        if (gPokeblockFeedAnimData[ANIMDATA_SIN_AMPLITUDE] < 0)
             negative = TRUE;
 
-        time = gPokeblockFeedAnimData[12] - gPokeblockFeedAnimData[4];
+        time = gPokeblockFeedAnimData[12] - gPokeblockFeedAnimData[ANIMDATA_TIME];
 
-        if (gPokeblockFeedAnimData[4] == 0)
+        if (gPokeblockFeedAnimData[ANIMDATA_TIME] == 0)
             break;
 
         if (!negative)
         {
-            ePokeblockFeedMonAnimX[time] = Sin(gPokeblockFeedAnimData[0], gPokeblockFeedAnimData[2] + amplitude / 256) + x;
-            ePokeblockFeedMonAnimY[time] = Cos(gPokeblockFeedAnimData[0], gPokeblockFeedAnimData[3] + amplitude / 256) + y;
+            ePokeblockFeedMonAnimX[time] = Sin(gPokeblockFeedAnimData[ANIMDATA_ROT_IDX], gPokeblockFeedAnimData[ANIMDATA_SIN_AMPLITUDE] + amplitude / 256) + x;
+            ePokeblockFeedMonAnimY[time] = Cos(gPokeblockFeedAnimData[ANIMDATA_ROT_IDX], gPokeblockFeedAnimData[ANIMDATA_COS_AMPLITUDE] + amplitude / 256) + y;
         }
         else
         {
-            ePokeblockFeedMonAnimX[time] = Sin(gPokeblockFeedAnimData[0], gPokeblockFeedAnimData[2] - amplitude / 256) + x;
-            ePokeblockFeedMonAnimY[time] = Cos(gPokeblockFeedAnimData[0], gPokeblockFeedAnimData[3] - amplitude / 256) + y;
+            ePokeblockFeedMonAnimX[time] = Sin(gPokeblockFeedAnimData[ANIMDATA_ROT_IDX], gPokeblockFeedAnimData[ANIMDATA_SIN_AMPLITUDE] - amplitude / 256) + x;
+            ePokeblockFeedMonAnimY[time] = Cos(gPokeblockFeedAnimData[ANIMDATA_ROT_IDX], gPokeblockFeedAnimData[ANIMDATA_COS_AMPLITUDE] - amplitude / 256) + y;
         }
 
-        gPokeblockFeedAnimData[0] += gPokeblockFeedAnimData[1];
-        gPokeblockFeedAnimData[0] &= 0xFF;
-        gPokeblockFeedAnimData[4]--;
+        gPokeblockFeedAnimData[ANIMDATA_ROT_IDX] += gPokeblockFeedAnimData[ANIMDATA_ROT_SPEED];
+        gPokeblockFeedAnimData[ANIMDATA_ROT_IDX] &= 0xFF;
+        gPokeblockFeedAnimData[ANIMDATA_TIME]--;
     }
 }
