@@ -60,11 +60,11 @@ Route104_Text_MrBrineysCottage:: @ 816DEB3
 
 Route104_Text_RouteSignPetalburg:: @ 816DEC8
 	.string "ROUTE 1O4\n"
-	.string "{0x7C} PETALBURG CITY$"
+	.string "{RIGHT_ARROW} PETALBURG CITY$"
 
 Route104_Text_RouteSignRustboro:: @ 816DEE3
 	.string "ROUTE 1O4\n"
-	.string "{0x79} RUSTBORO CITY$"
+	.string "{UP_ARROW} RUSTBORO CITY$"
 
 Route104_Text_PrettyPetalFlowShop:: @ 816DEFD
 	.string "PRETTY PETAL FLOWER SHOP$"

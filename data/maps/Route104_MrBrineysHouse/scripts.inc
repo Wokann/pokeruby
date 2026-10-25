@@ -14,10 +14,10 @@ Route104_MrBrineysHouse_EventScript_HideRustboroRival:: @ 815BCD0
 	return
 
 Route104_MrBrineysHouse_EventScript_SetBrineyPeekoPos:: @ 815BCD4
-	setobjectxyperm 1, 9, 3
-	setobjectmovementtype 1, 50
-	setobjectxyperm 2, 9, 6
-	setobjectmovementtype 2, 51
+	setobjectxyperm LOCALID_BRINEYS_HOUSE_BRINEY, 9, 3
+	setobjectmovementtype LOCALID_BRINEYS_HOUSE_BRINEY, MOVEMENT_TYPE_WALK_SEQUENCE_DOWN_LEFT_UP_RIGHT
+	setobjectxyperm LOCALID_BRINEYS_HOUSE_PEEKO, 9, 6
+	setobjectmovementtype LOCALID_BRINEYS_HOUSE_PEEKO, MOVEMENT_TYPE_WALK_SEQUENCE_LEFT_UP_RIGHT_DOWN
 	return
 
 Route104_MrBrineysHouse_EventScript_Briney:: @ 815BCEB
@@ -41,11 +41,11 @@ Route104_MrBrineysHouse_EventScript_SailingIntro:: @ 815BD0E
 Route104_MrBrineysHouse_EventScript_WhereAreWeBound:: @ 815BD32
 	message Route104_MrBrineysHouse_Text_WhereAreWeBound
 	waitmessage
-	multichoicedefault 21, 8, 14, 1, 0
+	multichoicedefault 21, 8, MULTI_BRINEY_OFF_DEWFORD, 1, FALSE
 	switch VAR_RESULT
 	case 0, Route104_MrBrineysHouse_EventScript_SailToDewford
 	case 1, Route104_MrBrineysHouse_EventScript_DeclineSailing
-	case 127, Route104_MrBrineysHouse_EventScript_DeclineSailing
+	case MULTI_B_PRESSED, Route104_MrBrineysHouse_EventScript_DeclineSailing
 	end
 
 Route104_MrBrineysHouse_EventScript_SailBothDeliveries:: @ 815BD65
@@ -79,7 +79,7 @@ Route104_MrBrineysHouse_EventScript_SailToDewford:: @ 815BDAB
 	clearflag FLAG_HIDE_ROUTE_104_MR_BRINEY
 	setflag FLAG_HIDE_BRINEYS_HOUSE_MR_BRINEY
 	setflag FLAG_HIDE_BRINEYS_HOUSE_PEEKO
-	warp MAP_ROUTE104, 255, 13, 51
+	warp MAP_ROUTE104, WARP_ID_NONE, 13, 51
 	waitstate
 	releaseall
 	end
@@ -88,7 +88,7 @@ Route104_MrBrineysHouse_EventScript_Peeko:: @ 815BDD1
 	lock
 	faceplayer
 	waitse
-	playmoncry SPECIES_WINGULL, 0
+	playmoncry SPECIES_WINGULL, CRY_MODE_NORMAL
 	msgbox Route104_MrBrineysHouse_Text_Peeko, MSGBOX_DEFAULT
 	waitmoncry
 	release
