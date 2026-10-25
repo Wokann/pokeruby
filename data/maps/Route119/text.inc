@@ -87,7 +87,7 @@ Route119_Text_CanYourMonMakeSecretBase:: @ 81716F4
 
 Route119_Text_RouteSignFortree:: @ 8171749
 	.string "ROUTE 119\n"
-	.string "{0x7C} FORTREE CITY$"
+	.string "{RIGHT_ARROW} FORTREE CITY$"
 
 Route119_Text_WeatherInstitute:: @ 8171762
 	.string "WEATHER INSTITUTE$"
