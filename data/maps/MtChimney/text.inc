@@ -37,7 +37,7 @@ MtChimney_Text_MachineMakesNoResponse:: @ 8195920
 	.string "It makes no response whatsoever.$"
 
 MtChimney_Text_RouteSign:: @ 819595C
-	.string "{0x7A} JAGGED PATH\n"
+	.string "{DOWN_ARROW} JAGGED PATH\n"
 	.string "LAVARIDGE TOWN AHEAD$"
 
 MtChimney_Text_ShelbyIntro:: @ 819597F

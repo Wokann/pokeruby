@@ -9,7 +9,7 @@ MtChimney_OnTransition:: @ 815CF87
 	end
 
 MtChimney_OnResume:: @ 815CF92
-	setstepcallback 1
+	setstepcallback STEP_CB_ASH
 	end
 
 MtChimney_EventScript_LavaCookieLady:: @ 815CF95
@@ -20,15 +20,15 @@ MtChimney_EventScript_LavaCookieLady:: @ 815CF95
 	msgbox MtChimney_Text_LavaCookiesJust200, MSGBOX_YESNO
 	compare VAR_RESULT, NO
 	goto_if_eq MtChimney_EventScript_DeclineLavaCookie
-	checkmoney 0xc8, 0
-	compare VAR_RESULT, 0
+	checkmoney 200, FALSE
+	compare VAR_RESULT, FALSE
 	goto_if_eq MtChimney_EventScript_NotEnoughMoney
 	msgbox MtChimney_Text_ThankYouDear, MSGBOX_DEFAULT
 	checkitemspace ITEM_LAVA_COOKIE, 1
-	compare VAR_RESULT, 1
+	compare VAR_RESULT, TRUE
 	call_if_eq MtChimney_EventScript_RemoveMoney
 	giveitem ITEM_LAVA_COOKIE
-	compare VAR_RESULT, 0
+	compare VAR_RESULT, FALSE
 	goto_if_eq MtChimney_EventScript_BagIsFull
 	hidemoneybox 0, 0
 	release
@@ -41,7 +41,7 @@ MtChimney_EventScript_BagIsFull:: @ 815CFF3
 	end
 
 MtChimney_EventScript_RemoveMoney:: @ 815D000
-	removemoney 200, 0
+	removemoney 200, FALSE
 	updatemoneybox 0, 0
 	nop
 	return
@@ -439,7 +439,7 @@ MtChimney_EventScript_RouteSign:: @ 815D1DA
 MtChimney_EventScript_Shelby:: @ 815D1E3
 	trainerbattle_single TRAINER_SHELBY_1, MtChimney_Text_ShelbyIntro, MtChimney_Text_ShelbyDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	compare VAR_RESULT, 1
+	compare VAR_RESULT, TRUE
 	goto_if_eq MtChimney_EventScript_RematchShelby
 	msgbox MtChimney_Text_ShelbyPostBattle, MSGBOX_AUTOCLOSE
 	end
