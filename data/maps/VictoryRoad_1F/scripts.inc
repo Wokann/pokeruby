@@ -14,7 +14,7 @@ VictoryRoad_1F_EventScript_WallyTrigger0:: @ 815DE97
 	lockall
 	addobject 4
 	applymovement 4, VictoryRoad_1F_Movement_WallyApproachPlayer0
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	goto VictoryRoad_1F_EventScript_WallyApproachPlayer
 	end
 
@@ -22,7 +22,7 @@ VictoryRoad_1F_EventScript_WallyTrigger1:: @ 815DEAB
 	lockall
 	addobject 4
 	applymovement 4, VictoryRoad_1F_Movement_WallyApproachPlayer1
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	goto VictoryRoad_1F_EventScript_WallyApproachPlayer
 	end
 
@@ -30,13 +30,13 @@ VictoryRoad_1F_EventScript_WallyTrigger2:: @ 815DEBF
 	lockall
 	addobject 4
 	applymovement 4, VictoryRoad_1F_Movement_WallyApproachPlayer2
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	goto VictoryRoad_1F_EventScript_WallyApproachPlayer
 	end
 
 VictoryRoad_1F_EventScript_WallyApproachPlayer:: @ 815DED3
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterLeft
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	msgbox VictoryRoad_1F_Text_WallyNotGoingToLoseAnymore, MSGBOX_DEFAULT
 	trainerbattle_no_intro TRAINER_WALLY_VR_1, VictoryRoad_1F_Text_WallyEntranceDefeat
 	msgbox VictoryRoad_1F_Text_WallyPostEntranceBattle, MSGBOX_DEFAULT
@@ -93,7 +93,7 @@ VictoryRoad_1F_EventScript_WallyRematchPostBattle:: @ 815DF28
 VictoryRoad_1F_EventScript_Wally:: @ 815DF31
 	trainerbattle_single TRAINER_WALLY_VR_2, VictoryRoad_1F_Text_WallyIntro, VictoryRoad_1F_Text_WallyDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	compare VAR_RESULT, 1
+	compare VAR_RESULT, TRUE
 	goto_if_eq VictoryRoad_1F_EventScript_RematchWally
 	msgbox VictoryRoad_1F_Text_WallyPostBattle, MSGBOX_AUTOCLOSE
 	end
