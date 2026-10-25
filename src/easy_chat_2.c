@@ -1185,7 +1185,7 @@ void sub_80E9368(u8 a)
     case EASY_CHAT_TYPE_TRENDY_PHRASE:
         titleText = gText_WhatsHipAndHappening;
         break;
-    case 5:
+    case EASY_CHAT_TYPE_INTERVIEW:
     case EASY_CHAT_TYPE_FAN_CLUB:
     case 8:
     case EASY_CHAT_TYPE_GABBY_AND_TY:

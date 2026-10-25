@@ -225,7 +225,7 @@ void ShowEasyChatScreen(void)
             words = bard->newSongLyrics;
         }
         break;
-    case 5:
+    case EASY_CHAT_TYPE_INTERVIEW:
         // TODO: Is this the right TV show?
         words = gSaveBlock1.tvShows[gSpecialVar_0x8005].fanclubLetter.words;
         displayedPersonType = gSpecialVar_0x8006;
@@ -634,7 +634,7 @@ void sub_80E69F8(void)
     default:
         sub_80E9368(gEasyChatStruct->type);
         break;
-    case 5:
+    case EASY_CHAT_TYPE_INTERVIEW:
     case EASY_CHAT_TYPE_FAN_CLUB:
     case 8:
     case EASY_CHAT_TYPE_GABBY_AND_TY:
@@ -775,7 +775,7 @@ void sub_80E6C84(void)
          || gEasyChatStruct->type == EASY_CHAT_TYPE_GABBY_AND_TY
          || gEasyChatStruct->type == EASY_CHAT_TYPE_CONTEST_INTERVIEW
          || gEasyChatStruct->type == EASY_CHAT_TYPE_BATTLE_TOWER_INTERVIEW
-         || gEasyChatStruct->type == 5
+         || gEasyChatStruct->type == EASY_CHAT_TYPE_INTERVIEW
          || gEasyChatStruct->type == EASY_CHAT_TYPE_GOOD_SAYING)
             gEasyChatStruct->funcState = 2;
         else
