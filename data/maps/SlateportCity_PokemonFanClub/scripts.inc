@@ -197,9 +197,9 @@ SlateportCity_PokemonFanClub_EventScript_SootheBellWoman:: @ 8155A15
 SlateportCity_PokemonFanClub_EventScript_GiveSootheBell:: @ 8155A3A
 	playse SE_PIN
 	applymovement VAR_LAST_TALKED, Common_Movement_ExclamationMark
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	applymovement VAR_LAST_TALKED, Common_Movement_Delay48
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	msgbox SlateportCity_PokemonFanClub_Text_PokemonAdoresYou, MSGBOX_DEFAULT
 	giveitem ITEM_SOOTHE_BELL
 	compare VAR_RESULT, FALSE

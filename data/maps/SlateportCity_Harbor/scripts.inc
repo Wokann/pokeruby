@@ -43,21 +43,21 @@ SlateportCity_Harbor_EventScript_EvilTeamEscapeTrigger3:: @ 8155FBF
 	lockall
 	setvar VAR_0x8008, 3
 	applymovement LOCALID_PLAYER, SlateportCity_Harbor_Movement_PlayerWalkUp
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	goto SlateportCity_Harbor_EventScript_EvilTeamEscapeScene
 	end
 
 SlateportCity_Harbor_EventScript_EvilTeamEscapeScene:: @ 8155FD5
 	applymovement 7, Common_Movement_WalkInPlaceFasterDown
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterUp
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	msgbox SlateportCity_Harbor_Text_YouAgainHideoutInLilycove, MSGBOX_DEFAULT
 	closemessage
 	applymovement LOCALID_SLATEPORT_HARBOR_GRUNT, SlateportCity_Harbor_Movement_EvilTeamBoardSub
 	applymovement 7, SlateportCity_Harbor_Movement_EvilTeamBoardSub
 	applymovement LOCALID_SLATEPORT_HARBOR_SUBMARINE, SlateportCity_Harbor_Movement_SubmarineExit
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	removeobject LOCALID_SLATEPORT_HARBOR_GRUNT
 	removeobject 7
 	removeobject LOCALID_SLATEPORT_HARBOR_SUBMARINE
@@ -81,23 +81,23 @@ SlateportCity_Harbor_EventScript_EvilTeamEscapeScene:: @ 8155FD5
 
 SlateportCity_Harbor_EventScript_SternApproachPlayer0:: @ 815605C
 	applymovement LOCALID_SLATEPORT_HARBOR_CAPT_STERN, SlateportCity_Harbor_Movement_SternApproachPlayer0
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterDown
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 SlateportCity_Harbor_EventScript_SternApproachPlayer1:: @ 8156071
 	applymovement LOCALID_SLATEPORT_HARBOR_CAPT_STERN, SlateportCity_Harbor_Movement_SternApproachPlayer1
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterRight
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 SlateportCity_Harbor_EventScript_SternApproachPlayer:: @ 8156086
 	applymovement LOCALID_SLATEPORT_HARBOR_CAPT_STERN, SlateportCity_Harbor_Movement_SternApproachPlayer
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterRight
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 SlateportCity_Harbor_Movement_EvilTeamBoardSub:: @ 815609B
@@ -218,7 +218,7 @@ SlateportCity_Harbor_EventScript_BoardFerry:: @ 8156196
 	msgbox SlateportCity_Harbor_Text_PleaseBoardFerry, MSGBOX_DEFAULT
 	closemessage
 	applymovement VAR_LAST_TALKED, Common_Movement_WalkInPlaceFasterUp
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	delay 30
 	hideobjectat VAR_LAST_TALKED, MAP_SLATEPORT_CITY_HARBOR
 	compare VAR_FACING, DIR_NORTH
@@ -238,12 +238,12 @@ SlateportCity_Harbor_EventScript_CancelDestinationSelect:: @ 81561DA
 
 SlateportCity_Harbor_EventScript_BoardFerryEast:: @ 81561E4
 	applymovement LOCALID_PLAYER, SlateportCity_Harbor_Movement_BoardFerryEast
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 SlateportCity_Harbor_EventScript_BoardFerryNorth:: @ 81561EF
 	applymovement LOCALID_PLAYER, SlateportCity_Harbor_Movement_BoardFerryNorth
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 SlateportCity_Harbor_Movement_BoardFerryEast:: @ 81561FA
@@ -274,7 +274,7 @@ SlateportCity_Harbor_EventScript_CaptStern:: @ 8156211
 	msgbox SlateportCity_Harbor_Text_SameThugsTriedToRobAtMuseum, MSGBOX_DEFAULT
 	closemessage
 	applymovement VAR_LAST_TALKED, Common_Movement_FaceOriginalDirection
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	release
 	end
 

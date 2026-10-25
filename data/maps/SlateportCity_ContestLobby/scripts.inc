@@ -21,27 +21,27 @@ SlateportCity_ContestLobby_EventScript_ContestReceptionist:: @ 815541D
 SlateportCity_ContestLobby_EventScript_155448:: @ 8155448
 	lockall
 	applymovement 1, SlateportCity_ContestLobby_Movement_1554CC
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	playse SE_BRIDGE_WALK
 	setmetatile 4, 2, METATILE_Contest_WallShadow, TRUE
 	setmetatile 4, 3, METATILE_Contest_FloorShadow, TRUE
 	special DrawWholeMapView
 	applymovement 1, SlateportCity_ContestLobby_Movement_1554CF
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	playse SE_BRIDGE_WALK
 	setmetatile 4, 2, METATILE_Contest_CounterFlap_Top, TRUE
 	setmetatile 4, 3, METATILE_Contest_CounterFlap_Bottom, TRUE
 	special DrawWholeMapView
 	delay 20
 	applymovement 1, SlateportCity_ContestLobby_Movement_1554DC
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	applymovement LOCALID_PLAYER, SlateportCity_ContestLobby_Movement_1554CA
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	msgbox LilycoveCity_ContestLobby_Text_ComeThroughHere, MSGBOX_DEFAULT
 	closemessage
 	applymovement 1, SlateportCity_ContestLobby_Movement_1554D3
 	applymovement LOCALID_PLAYER, SlateportCity_ContestLobby_Movement_1554C0
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	releaseall
 	return
 
@@ -103,7 +103,7 @@ SlateportCity_ContestLobby_EventScript_LittleGirl:: @ 81554F9
 	lockall
 	goto_if_set FLAG_RECEIVED_POKEBLOCK_CASE, SlateportCity_ContestLobby_EventScript_HavePokeblockCase
 	applymovement 7, Common_Movement_FacePlayer
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	msgbox SlateportCity_ContestLobby_Text_YouCanHavePokeblockCase, MSGBOX_DEFAULT
 	giveitem ITEM_POKEBLOCK_CASE
 	setflag FLAG_RECEIVED_POKEBLOCK_CASE

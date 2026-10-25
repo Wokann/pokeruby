@@ -304,7 +304,7 @@ SlateportCity_EventScript_EvilTeamGrunt1:: @ 814BD3A
 	msgbox SlateportCity_Text_QuitPushing, MSGBOX_DEFAULT
 	closemessage
 	applymovement LOCALID_SLATEPORT_GRUNT_1, Common_Movement_FaceOriginalDirection
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	release
 	end
 
@@ -314,7 +314,7 @@ SlateportCity_EventScript_EvilTeamGrunt2:: @ 814BD51
 	msgbox SlateportCity_Text_EvilTeamHasPolicy, MSGBOX_DEFAULT
 	closemessage
 	applymovement LOCALID_SLATEPORT_GRUNT_2, Common_Movement_FaceOriginalDirection
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	release
 	end
 
@@ -324,7 +324,7 @@ SlateportCity_EventScript_EvilTeamGrunt3:: @ 814BD68
 	msgbox SlateportCity_Text_BossIsBrilliant, MSGBOX_DEFAULT
 	closemessage
 	applymovement LOCALID_SLATEPORT_GRUNT_3, Common_Movement_FaceOriginalDirection
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	release
 	end
 
@@ -334,7 +334,7 @@ SlateportCity_EventScript_EvilTeamGrunt4:: @ 814BD7F
 	msgbox SlateportCity_Text_WhatsNewSchemeIWonder, MSGBOX_DEFAULT
 	closemessage
 	applymovement LOCALID_SLATEPORT_GRUNT_4, Common_Movement_FaceOriginalDirection
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	release
 	end
 
@@ -344,7 +344,7 @@ SlateportCity_EventScript_EvilTeamGrunt5:: @ 814BD96
 	msgbox SlateportCity_Text_ShouldTakeItAll, MSGBOX_DEFAULT
 	closemessage
 	applymovement LOCALID_SLATEPORT_GRUNT_5, Common_Movement_FaceOriginalDirection
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	release
 	end
 
@@ -354,7 +354,7 @@ SlateportCity_EventScript_EvilTeamGrunt6:: @ 814BDAD
 	msgbox SlateportCity_Text_DontButtIn, MSGBOX_DEFAULT
 	closemessage
 	applymovement LOCALID_SLATEPORT_GRUNT_6, Common_Movement_FaceOriginalDirection
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	release
 	end
 
@@ -364,7 +364,7 @@ SlateportCity_EventScript_EvilTeamGrunt7:: @ 814BDC4
 	msgbox SlateportCity_Text_RemindsMeOfLongLineForGames, MSGBOX_DEFAULT
 	closemessage
 	applymovement LOCALID_SLATEPORT_GRUNT_7, Common_Movement_FaceOriginalDirection
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	release
 	end
 
@@ -374,7 +374,7 @@ SlateportCity_EventScript_EvilTeamGrunt8:: @ 814BDDB
 	msgbox SlateportCity_Text_WhyAreWeLiningUp, MSGBOX_DEFAULT
 	closemessage
 	applymovement LOCALID_SLATEPORT_GRUNT_8, Common_Movement_FaceOriginalDirection
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	release
 	end
 
@@ -485,21 +485,21 @@ SlateportCity_EventScript_CaptStern:: @ 814BEBC
 	msgbox SlateportCity_Text_GabbyWonderfulThanksForInterview, MSGBOX_DEFAULT
 	closemessage
 	applymovement LOCALID_SLATEPORT_GABBY, Common_Movement_WalkInPlaceFasterRight
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	delay 10
 	applymovement LOCALID_SLATEPORT_TY, Common_Movement_WalkInPlaceFasterDown
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	delay 25
 	applymovement LOCALID_SLATEPORT_CAPT_STERN, SlateportCity_Movement_SternWatchGabbyAndTyExit
 	applymovement LOCALID_PLAYER, SlateportCity_Movement_PlayerFaceStern
 	applymovement LOCALID_SLATEPORT_GABBY, SlateportCity_Movement_GabbyExit
 	applymovement LOCALID_SLATEPORT_TY, SlateportCity_Movement_TyExit
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	removeobject LOCALID_SLATEPORT_GABBY
 	removeobject LOCALID_SLATEPORT_TY
 	msgbox SlateportCity_Text_SternWhewFirstInterview, MSGBOX_DEFAULT
 	applymovement LOCALID_SLATEPORT_CAPT_STERN, Common_Movement_WalkInPlaceFasterUp
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	msgbox SlateportCity_Text_OhPlayerWeMadeDiscovery, MSGBOX_DEFAULT
 	playbgm MUS_EVIL_TEAM, FALSE
 	msgbox SlateportCity_Text_EvilTeamWillAssumeControlOfSubmarine, MSGBOX_DEFAULT
@@ -508,23 +508,23 @@ SlateportCity_EventScript_CaptStern:: @ 814BEBC
 	applymovement LOCALID_SLATEPORT_OLD_WOMAN, SlateportCity_Movement_OldWomanConcern
 	applymovement LOCALID_SLATEPORT_RICH_BOY, Common_Movement_QuestionMark
 	applymovement LOCALID_SLATEPORT_MAN_1, SlateportCity_Movement_ManConcern
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	applymovement LOCALID_SLATEPORT_CAPT_STERN, Common_Movement_WalkInPlaceFasterDown
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	msgbox SlateportCity_Text_SternWhatWasAllThat, MSGBOX_DEFAULT
 	playse SE_PIN
 	applymovement LOCALID_SLATEPORT_CAPT_STERN, Common_Movement_ExclamationMark
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	applymovement LOCALID_SLATEPORT_CAPT_STERN, Common_Movement_Delay48
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	msgbox SlateportCity_Text_FromHarborTryingToTakeSub, MSGBOX_DEFAULT
 	applymovement LOCALID_SLATEPORT_CAPT_STERN, Common_Movement_FacePlayer
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	msgbox SlateportCity_Text_PleaseComeWithMe, MSGBOX_DEFAULT
 	closemessage
 	applymovement LOCALID_SLATEPORT_CAPT_STERN, SlateportCity_Movement_SternEnterHarbor
 	applymovement LOCALID_PLAYER, SlateportCity_Movement_PlayerEnterHarbor
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	removeobject LOCALID_SLATEPORT_CAPT_STERN
 	clearflag FLAG_HIDE_SLATEPORT_CITY_HARBOR_CAPTAIN_STERN
 	clearflag FLAG_HIDE_SLATEPORT_CITY_HARBOR_SUBMARINE_SHADOW
