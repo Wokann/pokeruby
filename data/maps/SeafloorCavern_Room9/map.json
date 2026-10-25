@@ -51,6 +51,7 @@
       "flag": "FLAG_HIDE_OTHER_LEADER_SEAFLOOR_CAVERN"
     },
     {
+      "local_id": "LOCALID_SEAFLOOR_CAVERN_GRUNT_1",
       "graphics_id": "OBJ_EVENT_GFX_VAR_4",
       "x": 8,
       "y": 41,
@@ -64,6 +65,7 @@
       "flag": "FLAG_HIDE_OTHER_TEAM_GRUNTS_SEAFLOOR_CAVERN"
     },
     {
+      "local_id": "LOCALID_SEAFLOOR_CAVERN_GRUNT_2",
       "graphics_id": "OBJ_EVENT_GFX_VAR_5",
       "x": 8,
       "y": 42,
