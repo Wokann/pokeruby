@@ -15,7 +15,7 @@ Route112_Text_NotEasyToGetBackToLavaridge:: @ 816FE7A
 
 Route112_Text_MtChimneyCableCarSign:: @ 816FEED
 	.string "MT. CHIMNEY CABLE CAR\n"
-	.string "“A short walk {0x79} way!”$"
+	.string "“A short walk {UP_ARROW} way!”$"
 
 Route112_Text_MtChimneySign:: @ 816FF19
 	.string "MT. CHIMNEY\p"
@@ -24,4 +24,4 @@ Route112_Text_MtChimneySign:: @ 816FF19
 
 Route112_Text_RouteSignLavaridge:: @ 816FF64
 	.string "ROUTE 112\n"
-	.string "{0x7B} LAVARIDGE TOWN$"
+	.string "{LEFT_ARROW} LAVARIDGE TOWN$"
