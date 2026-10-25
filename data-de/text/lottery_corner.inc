@@ -21,7 +21,7 @@ UnknownString_81C4C9F: @ 81C4C9F
 
 LilycoveCity_DepartmentStore_1F_Text_PleasePickTicket:: @ 81C4CC6
 	.string "Bitte, ziehe einen LOTTOSCHEIN.\n"
-	.string "...{0xFC}Ë{0x39} ...{0xFC}Ë{0x39} ...{0xFC}Ë{0x39}$"
+	.string "...{PAUSE 57} ...{PAUSE 57} ...{PAUSE 57}$"
 
 LilycoveCity_DepartmentStore_1F_Text_TicketNumberIsXPleaseWait:: @ 81C4CF6
 	.string "Der LOTTOSCHEIN hat die Nummer {STR_VAR_1}.\p"
