@@ -18,7 +18,7 @@ Route106_EventScript_14F34F:: @ 814F34F
 Route106_EventScript_Elliot:: @ 814F366
 	trainerbattle_single TRAINER_ELLIOT_1, Route106_Text_ElliotIntro, Route106_Text_ElliotDefeated
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	compare VAR_RESULT, 1
+	compare VAR_RESULT, TRUE
 	goto_if_eq Route106_EventScript_ElliotRematch
 	msgbox Route106_Text_ElliotPostBattle, MSGBOX_AUTOCLOSE
 	end
