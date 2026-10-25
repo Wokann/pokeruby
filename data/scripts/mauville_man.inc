@@ -26,7 +26,7 @@ MauvilleCity_PokemonCenter_1F_EventScript_Bard:
 	end
 
 MauvilleCity_PokemonCenter_1F_EventScript_PlaySong:
-	setvar VAR_0x8004, 0
+	setvar VAR_0x8004, FALSE
 	@ Give the player ear rape
 	special PlayBardSong
 	delay 60
@@ -52,14 +52,14 @@ MauvilleCity_PokemonCenter_1F_EventScript_AskToWriteLyrics:
 	end
 
 MauvilleCity_PokemonCenter_1F_EventScript_WriteLyrics:
-	setvar VAR_0x8004, 6
+	setvar VAR_0x8004, EASY_CHAT_TYPE_BARD_SONG
 	call Common_ShowEasyChatScreen
 	lock
 	faceplayer
-	compare VAR_RESULT, NO
+	compare VAR_RESULT, FALSE
 	goto_if_eq MauvilleCity_PokemonCenter_1F_EventScript_DeclineWritingLyrics
 	msgbox MauvilleCity_PokemonCenter_1F_Text_LetMeSingItForYou, MSGBOX_DEFAULT
-	setvar VAR_0x8004, 1
+	setvar VAR_0x8004, TRUE
 	@ Give the player ear rape again
 	special PlayBardSong
 	delay 60
@@ -139,7 +139,7 @@ MauvilleCity_PokemonCenter_1F_EventScript_AlreadyTraded:
 MauvilleCity_PokemonCenter_1F_EventScript_PickDecorToReceive:
 	special TraderMenuGetDecoration
 	waitstate
-	compare VAR_0x8004, 0
+	compare VAR_0x8004, DECOR_NONE
 	goto_if_eq MauvilleCity_PokemonCenter_1F_EventScript_CancelPickDecor
 	compare VAR_0x8004, -1
 	goto_if_eq MauvilleCity_PokemonCenter_1F_EventScript_InvalidDecor
@@ -176,12 +176,12 @@ MauvilleCity_PokemonCenter_1F_EventScript_PickDecorToGive:
 	msgbox MauvilleCity_PokemonCenter_1F_Text_PickTheDecorToTrade, MSGBOX_DEFAULT
 	special TraderShowDecorationMenu
 	waitstate
-	compare VAR_0x8006, 0
+	compare VAR_0x8006, DECOR_NONE
 	goto_if_eq MauvilleCity_PokemonCenter_1F_EventScript_CancelGiveDecor
 	compare VAR_0x8006, -1
 	goto_if_eq MauvilleCity_PokemonCenter_1F_EventScript_DecorInUse
 	special IsDecorationCategoryFull
-	compare VAR_RESULT, 1
+	compare VAR_RESULT, TRUE
 	goto_if_eq MauvilleCity_PokemonCenter_1F_EventScript_NoRoomForDecor
 	msgbox MauvilleCity_PokemonCenter_1F_Text_SoWellTradeTheseDecor, MSGBOX_YESNO
 	compare VAR_RESULT, NO
@@ -211,7 +211,7 @@ MauvilleCity_PokemonCenter_1F_EventScript_NoRoomForDecor:
 	.include "data/text/storyteller.inc"
 
 MauvilleCity_PokemonCenter_1F_EventScript_Storyteller:
-	setvar VAR_0x8008, 0
+	setvar VAR_0x8008, FALSE
 	setvar VAR_0x8009, 0
 	setvar VAR_0x800A, 0
 	setvar VAR_0x800B, 0
@@ -230,7 +230,7 @@ choose_story:
 	waitstate
 	compare VAR_RESULT, FALSE
 	goto_if_eq cancel_story_menu
-	setvar VAR_0x8008, 1
+	setvar VAR_0x8008, TRUE
 	special Script_StorytellerDisplayStory
 	waitmessage
 	waitbuttonpress
@@ -239,7 +239,7 @@ choose_story:
 	goto_if_eq no_stat_update
 	goto MauvilleCity_PokemonCenter_1F_EventScript_TellPlayersTale
 cancel_story_menu:
-	compare VAR_0x8008, 0
+	compare VAR_0x8008, FALSE
 	goto_if_eq MauvilleCity_PokemonCenter_1F_EventScript_DeclineStoryteller
 	goto yes_hear_story
 no_stat_update:
@@ -252,7 +252,7 @@ yes_hear_story:
 	compare VAR_RESULT, TRUE
 	goto_if_eq cant_record_story		@ already recorded story
 	specialvar VAR_RESULT, StorytellerGetFreeStorySlot
-	compare VAR_RESULT, 4
+	compare VAR_RESULT, NUM_STORYTELLER_TALES
 	goto_if_eq cant_record_story		@ story list is full
 	goto MauvilleCity_PokemonCenter_1F_EventScript_DoYouHaveAnyTales
 MauvilleCity_PokemonCenter_1F_EventScript_KnowNoTales:
@@ -330,9 +330,9 @@ MauvilleCity_PokemonCenter_1F_EventScript_GiddyTellTale:
 	special ShowFieldMessageStringVar4
 	waitmessage
 	yesnobox 20, 8
-	compare VAR_RESULT, 1
+	compare VAR_RESULT, YES
 	goto_if_eq MauvilleCity_PokemonCenter_1F_EventScript_TryTellNewTale
-	compare VAR_RESULT, 0
+	compare VAR_RESULT, NO
 	goto_if_eq MauvilleCity_PokemonCenter_1F_EventScript_TryTellNewTale
 	end
 
