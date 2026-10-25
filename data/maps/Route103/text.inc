@@ -61,4 +61,4 @@ Route103_Text_ShortcutToOldale:: @ 816D996
 
 Route103_Text_RouteSign:: @ 816D9FB
 	.string "ROUTE 103\n"
-	.string "{0x7A} OLDALE TOWN$"
+	.string "{DOWN_ARROW} OLDALE TOWN$"
