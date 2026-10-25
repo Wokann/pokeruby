@@ -1,3 +1,4 @@
+#include "constants/berry.h"
 #include "constants/flags.h"
 #include "constants/items.h"
 #include "constants/event_bg.h"
