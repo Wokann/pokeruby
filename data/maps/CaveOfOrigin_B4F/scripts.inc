@@ -13,7 +13,7 @@ CaveOfOrigin_B4F_EventScript_15DDC1:: @ 815DDC1
 
 CaveOfOrigin_B4F_MapScript1_15DDC5:: @ 815DDC5
 	.ifdef SAPPHIRE
-	setmaplayoutindex 163
+	setmaplayoutindex LAYOUT_CAVE_OF_ORIGIN_B4F
 	.else
 	setmaplayoutindex 313
 	.endif
@@ -56,7 +56,7 @@ CaveOfOrigin_B4F_EventScript_15DDD7:: @ 815DDD7
 	delay 60
 	setwildbattle SPECIES_GROUDON_OR_KYOGRE, 45, ITEM_NONE
 	waitse
-	playmoncry SPECIES_GROUDON_OR_KYOGRE, 2
+	playmoncry SPECIES_GROUDON_OR_KYOGRE, CRY_MODE_ENCOUNTER
 	delay 40
 	waitmoncry
 	setflag FLAG_SYS_CTRL_OBJ_DELETE
@@ -64,7 +64,7 @@ CaveOfOrigin_B4F_EventScript_15DDD7:: @ 815DDD7
 	waitstate
 	clearflag FLAG_SYS_CTRL_OBJ_DELETE
 	specialvar VAR_RESULT, GetBattleOutcome
-	compare VAR_RESULT, 1
+	compare VAR_RESULT, B_OUTCOME_WON
 	call_if_eq CaveOfOrigin_B4F_EventScript_15DE73
 	setflag FLAG_HIDE_SOOTOPOLIS_CITY_WALLACE
 	setflag FLAG_HIDE_CAVE_OF_ORIGIN_ENTRANCE_WOMAN_1
