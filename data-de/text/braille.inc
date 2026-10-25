@@ -1,92 +1,144 @@
 Underwater_SealedChamber_Braille_GoUpHere:: @ 81C533D
-	.string "ÀÉëÒÂÌÒÉÌë ÒÉéÀ{0x31}Ê{0x3F}Œ$"
+	brailleformat 1, 6, 29, 13, 3, 9
+	.braille "HIER HINAUF"
+	.string "{0x3F}Œ$"
 
 SealedChamber_OuterRoom_Braille_ABC:: @ 81C534F
-	.string "ÊÉßÒÎÌÀÈÂÎ$"
+	brailleformat 7, 6, 21, 13, 11, 9
+	.braille "ABCD$"
 
 SealedChamber_OuterRoom_Braille_GHI:: @ 81C5359
-	.string "ÊÉßÒÎÌÉÓÙß$"
+	brailleformat 7, 6, 21, 13, 11, 9
+	.braille "IJKL$"
 
 SealedChamber_OuterRoom_Braille_MNO:: @ 81C5363
-	.string "ÊÉßÒÎÌ{0x1F}ëàì$"
+	brailleformat 7, 6, 21, 13, 11, 9
+	.braille "QRST$"
 
 SealedChamber_OuterRoom_Braille_TUV:: @ 81C536D
-	.string "ÌÉÛÒÒÌ{0x3B}{0x39}$"
+	brailleformat 9, 6, 19, 13, 13, 9
+	.braille "YZ$"
 
 SealedChamber_OuterRoom_Braille_DEF:: @ 81C5377
-	.string "ÊÉßÒÎÌÌÊÔÒ$"
+	brailleformat 7, 6, 21, 13, 11, 9
+	.braille "EFGH$"
 
 SealedChamber_OuterRoom_Braille_JKL:: @ 81C5381
-	.string "ÊÉßÒÎÌÛéçá$"
+	brailleformat 7, 6, 21, 13, 11, 9
+	.braille "MNOP$"
 
 SealedChamber_OuterRoom_Braille_PQRS:: @ 81C538B
-	.string "ÊÉßÒÎÌ{0x31}=+{0x33}$"
+	brailleformat 7, 6, 21, 13, 11, 9
+	.braille "UVWX$"
 
 SealedChamber_OuterRoom_Braille_Period:: @ 81C5396
-	.string "ÌÉÛÒÒÌ{0x3F}Œ$"
+	brailleformat 9, 6, 19, 13, 13, 9
+	.string "{0x3F}Œ$"
 
 SealedChamber_OuterRoom_Braille_WXYZ:: @ 81C539E
-	.string "ËÉÑÒÏÌèù&$"
+	brailleformat 8, 6, 20, 13, 12, 9
+	.string "èù&$"
 
 SealedChamber_OuterRoom_Braille_Comma:: @ 81C53A9
-	.string "ÌÉÛÒÒÌ{0x3F}Ç$"
+	brailleformat 9, 6, 19, 13, 13, 9
+	.string "{0x3F}Ç$"
 
 SealedChamber_OuterRoom_Braille_DigHere:: @ 81C53B1
-	.string "ÉÇ{0x18}ÔËÊàÂÒÀ{0x31}ÊßÌ\n"
-	.string "ÒÉÌë{0x3F}Œ$"
+	brailleformat 6, 4, 24, 15, 8, 7
+	.braille "SCHAUFLE\n"
+	.braille "HIER"
+	.string "{0x3F}Œ$"
 
 SealedChamber_InnerRoom_Braille_FirstRelicanthLastWailord:: @ 81C53C1
-	.string "È çÛÊÂëÌßÉÂÀéìÒ\n"
-	.string "{0x39}{0x31}Ìëàì{0x3F}Ç\n"
-	.string "+ÀÉßçëÎ\n"
-	.string "{0x39}{0x31}ßÌì{0x39}ì{0x3F}Œ$"
+	brailleformat 5, 0, 25, 19, 7, 3
+	.braille "RELICANTH\n"
+	.braille "ZUERST"
+	.string "{0x3F}Ç"
+	.braille "\n"
+	.braille "WAILORD\n"
+	.braille "ZULETZT"
+	.string "{0x3F}Œ$"
 
 SealedChamber_InnerRoom_Braille_InThisCaveWeHaveLived:: @ 81C53F2
-	.string "ÁÁêÙÇÈÉé ÎÉÌàÌë\n"
-	.string "ÒùÒßÌ ÒÀÈÌé\n"
-	.string "+Éë ÔÌßÌÈì{0x3F}Œ$"
+	brailleformat 2, 2, 28, 17, 4, 5
+	.braille "IN DIESER\n"
+	.braille "H"
+	.string "ù"
+	.braille "HLE HABEN\n"
+	.braille "WIR GELEBT"
+	.string "{0x3F}Œ$"
 
 SealedChamber_InnerRoom_Braille_WeOweAllToThePokemon:: @ 81C5414
-	.string "ÀÁëÙÂÈ+Éë =ÌëÎÀéÙÌé\n"
-	.string "ÀßßÌà ÎÌé\n"
-	.string "áçÙÌÛçé{0x3F}Ç$"
+	brailleformat 1, 2, 29, 17, 3, 5
+	.braille "WIR VERDANKEN\n"
+	.braille "ALLES DEN\n"
+	.braille "POKEMON"
+	.string "{0x3F}Ç$"
 
 SealedChamber_InnerRoom_Braille_ButWeSealedThePokemonAway:: @ 81C5435
-	.string "Á êÛÇÂÎÌééçÂÒ\n"
-	.string "àáÌëëìÌé +Éë\n"
-	.string "ÎÉÌ áçÙÌÛçé\n"
-	.string "+ÌÔ{0x3F}Œ$"
+	brailleformat 2, 0, 28, 19, 4, 3
+	.braille "DENNOCH\n"
+	.braille "SPERRTEN WIR\n"
+	.braille "DIE POKEMON\n"
+	.braille "WEG"
+	.string "{0x3F}Œ$"
 
 SealedChamber_InnerRoom_Braille_WeFearedIt:: @ 81C545C
-	.string "ÇÇèÔÉÊ+Éë ÒÀììÌé\n"
-	.string "ÀéÔàì{0x3F}Œ$"
+	brailleformat 4, 4, 26, 15, 6, 7
+	.braille "WIR HATTEN\n"
+	.braille "ANGST"
+	.string "{0x3F}Œ$"
 
 SealedChamber_InnerRoom_Braille_ThoseWithCourageHope:: @ 81C5470
-	.string "  ëÛÀÂÎÌéÓÌéÉÔÌé{0x3F}Ç\n"
-	.string "ÎÉÌ ÒçÊÊÌé {0x31}éÎ\n"
-	.string "Û{0x31}ìÉÔ àÉéÎ{0x3F}Ç\n"
-	.string "+ÉëÎ àÉÂÒ$"
+	brailleformat 0, 0, 29, 19, 1, 3
+	.braille "DENJENIGEN"
+	.string "{0x3F}Ç"
+	.braille "\n"
+	.braille "DIE HOFFEN UND\n"
+	.braille "MUTIG SIND"
+	.string "{0x3F}Ç"
+	.braille "\n"
+	.braille "WIRD SICH$"
 
 SealedChamber_InnerRoom_Braille_OpenDoorEternalPokemonWaits:: @ 81C549B
-	.string "Á êÛÇÂÌÉéÌ ì&ëÌ {0x39}{0x31}\n"
-	.string "ÌÉéÌÛ Ì+ÉÔÌé\n"
-	.string "áçÙÌÛçé\n"
-	.string "ùÊÊéÌé{0x3F}Œ$"
+	brailleformat 2, 0, 28, 19, 4, 3
+	.braille "EINE T"
+	.string "&"
+	.braille "RE ZU\n"
+	.braille "EINEM EWIGEN\n"
+	.braille "POKEMON\n"
+	.string "ù"
+	.braille "FFNEN"
+	.string "{0x3F}Œ$"
 
 DesertRuins_Braille_UseStrength:: @ 81C54C8
-	.string "  ëÛÀÂ{0x39}+ÌÉÛÀß ëÌÂÒìà\n"
-	.string "{0x31}éÎ {0x39}+ÌÉ\n"
-	.string "ÒÉé{0x31}éìÌë{0x3F}Ç\n"
-	.string "ÎÀéé àìèëÙÌ{0x3F}Œ$"
+	brailleformat 0, 0, 29, 19, 1, 3
+	.braille "ZWEIMAL RECHTS\n"
+	.braille "UND ZWEI\n"
+	.braille "HINUNTER"
+	.string "{0x3F}Ç"
+	.braille "\n"
+	.braille "DANN ST"
+	.string "è"
+	.braille "RKE"
+	.string "{0x3F}Œ$"
 
 IslandCave_Braille_WaitTwoMinutes:: @ 81C54FC
-	.string "Â éÛÈÂ+ÀëìÌ{0x3F}Ç ÈÉà\n"
-	.string "ÎÉÌ {0x39}ÌÉì\n"
-	.string "{0x39}+ÌÉÛÀß\n"
-	.string "Î{0x31}ëÂÒ Éàì{0x3F}Œ$"
+	brailleformat 3, 0, 27, 19, 5, 3
+	.braille "WARTE"
+	.string "{0x3F}Ç"
+	.braille " BIS\n"
+	.braille "DIE ZEIT\n"
+	.braille "ZWEIMAL\n"
+	.braille "DURCH IST"
+	.string "{0x3F}Œ$"
 
 AncientTomb_Braille_AimToTheSkyInTheMiddle:: @ 81C552E
-	.string "  ëÛÀÂéÌ{0x31}Ì {0x39}ÌÉì{0x3F}Ç\n"
-	.string "ÒçÊÊé{0x31}éÔ {0x31}éÎ\n"
-	.string "ßÉÌÈÌ àÉéÎ ÎÉÌ\n"
-	.string "ÒÉÛÛÌßàÛÉììÌ{0x3F}Œ$"
+	brailleformat 0, 0, 29, 19, 1, 3
+	.braille "NEUE ZEIT"
+	.string "{0x3F}Ç"
+	.braille "\n"
+	.braille "HOFFNUNG UND\n"
+	.braille "LIEBE SIND DIE\n"
+	.braille "HIMMELSMITTE"
+	.string "{0x3F}Œ$"
