@@ -33,7 +33,7 @@ MagmaHideout_B2F_EventScript_15D8E1:: @ 815D8E1
 AquaHideout_B2F_EventScript_SubmarineEscape:: @ 815D8FD
 	setvar VAR_0x8008, 1
 	.ifdef SAPPHIRE
-	setvar VAR_0x8009, 4
+	setvar VAR_0x8009, LOCALID_AQUA_HIDEOUT_SUBMARINE
 	.else
 	setvar VAR_0x8009, 3
 	.endif
