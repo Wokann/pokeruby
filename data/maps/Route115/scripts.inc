@@ -16,7 +16,7 @@ Route115_EventScript_MeteorFallsSign:: @ 8150940
 Route115_EventScript_Timothy:: @ 8150949
 	trainerbattle_single TRAINER_TIMOTHY_1, Route115_Text_TimothyIntro, Route115_Text_TimothyDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	compare VAR_RESULT, 1
+	compare VAR_RESULT, TRUE
 	goto_if_eq Route115_EventScript_RematchTimothy
 	msgbox Route115_Text_TimothyPostBattle, MSGBOX_AUTOCLOSE
 	end
@@ -34,7 +34,7 @@ Route115_EventScript_Koichi:: @ 8150987
 Route115_EventScript_Nob:: @ 815099E
 	trainerbattle_single TRAINER_NOB_1, Route115_Text_NobIntro, Route115_Text_NobDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	compare VAR_RESULT, 1
+	compare VAR_RESULT, TRUE
 	goto_if_eq Route115_EventScript_RematchNob
 	msgbox Route115_Text_NobPostBattle, MSGBOX_AUTOCLOSE
 	end
@@ -47,7 +47,7 @@ Route115_EventScript_RematchNob:: @ 81509C5
 Route115_EventScript_Cyndy:: @ 81509DC
 	trainerbattle_single TRAINER_CYNDY_1, Route115_Text_CyndyIntro, Route115_Text_CyndyDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	compare VAR_RESULT, 1
+	compare VAR_RESULT, TRUE
 	goto_if_eq Route115_EventScript_RematchCyndy
 	msgbox Route115_Text_CyndyPostBattle, MSGBOX_AUTOCLOSE
 	end
