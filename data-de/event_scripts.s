@@ -34,6 +34,7 @@
 #include "constants/pokemon_size_record.h"
 #include "constants/berry.h"
 #include "constants/script_menu.h"
+#include "constants/secret_bases.h"
 #include "constants/field_weather.h"
 #include "constants/tv.h"
 	.include "asm/macros.inc"

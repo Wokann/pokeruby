@@ -974,7 +974,7 @@
 	@ Writes the name of the move at index move to the specified buffer.
 	.macro buffermovename stringVarId:req, move:req
 	.byte SCR_OP_BUFFERMOVENAME
-	.byte \stringVarId
+	stringvar \stringVarId
 	.2byte \move
 	.endm
 
