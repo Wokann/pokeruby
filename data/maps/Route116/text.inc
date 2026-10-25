@@ -91,7 +91,7 @@ Route116_Text_NotWhatImLookingFor:: @ 8170A03
 
 Route116_Text_RouteSignRustboro:: @ 8170A46
 	.string "ROUTE 116\n"
-	.string "{0x7B} RUSTBORO CITY$"
+	.string "{LEFT_ARROW} RUSTBORO CITY$"
 
 Route116_Text_RusturfTunnelSign:: @ 8170A60
 	.string "RUSTURF TUNNEL\n"
