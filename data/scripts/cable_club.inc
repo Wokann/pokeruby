@@ -1,57 +1,57 @@
 CableClub_OnWarp:: @ 81A3D03
-	map_script_2 VAR_CABLE_CLUB_STATE, 1, OldaleTown_PokemonCenter_2F_EventScript_1A3D2D
-	map_script_2 VAR_CABLE_CLUB_STATE, 2, OldaleTown_PokemonCenter_2F_EventScript_1A3D2D
-	map_script_2 VAR_CABLE_CLUB_STATE, 5, OldaleTown_PokemonCenter_2F_EventScript_1A3D2D
-	map_script_2 VAR_CABLE_CLUB_STATE, 3, OldaleTown_PokemonCenter_2F_EventScript_1A3D2D
-	map_script_2 VAR_CABLE_CLUB_STATE, 4, OldaleTown_PokemonCenter_2F_EventScript_1A3D2D
+	map_script_2 VAR_CABLE_CLUB_STATE, USING_SINGLE_BATTLE, OldaleTown_PokemonCenter_2F_EventScript_1A3D2D
+	map_script_2 VAR_CABLE_CLUB_STATE, USING_DOUBLE_BATTLE, OldaleTown_PokemonCenter_2F_EventScript_1A3D2D
+	map_script_2 VAR_CABLE_CLUB_STATE, USING_MULTI_BATTLE, OldaleTown_PokemonCenter_2F_EventScript_1A3D2D
+	map_script_2 VAR_CABLE_CLUB_STATE, USING_TRADE_CENTER, OldaleTown_PokemonCenter_2F_EventScript_1A3D2D
+	map_script_2 VAR_CABLE_CLUB_STATE, USING_RECORD_CORNER, OldaleTown_PokemonCenter_2F_EventScript_1A3D2D
 	.2byte 0
 
 OldaleTown_PokemonCenter_2F_EventScript_1A3D2D:: @ 81A3D2D
-	turnobject VAR_0x8007, 4
+	turnobject VAR_0x8007, DIR_EAST
 	end
 
 CableClub_OnLoad:: @ 81A3D32
-	compare VAR_CABLE_CLUB_STATE, 1
+	compare VAR_CABLE_CLUB_STATE, USING_SINGLE_BATTLE
 	goto_if_eq CableClub_EventScript_OnLoadFromColosseum
-	compare VAR_CABLE_CLUB_STATE, 2
+	compare VAR_CABLE_CLUB_STATE, USING_DOUBLE_BATTLE
 	goto_if_eq CableClub_EventScript_OnLoadFromColosseum
-	compare VAR_CABLE_CLUB_STATE, 5
+	compare VAR_CABLE_CLUB_STATE, USING_MULTI_BATTLE
 	goto_if_eq CableClub_EventScript_OnLoadFromColosseum
-	compare VAR_CABLE_CLUB_STATE, 3
+	compare VAR_CABLE_CLUB_STATE, USING_TRADE_CENTER
 	goto_if_eq CableClub_EventScript_OnLoadFromTradeCenter
-	compare VAR_CABLE_CLUB_STATE, 4
+	compare VAR_CABLE_CLUB_STATE, USING_RECORD_CORNER
 	goto_if_eq CableClub_EventScript_OnLoadFromRecordCorner
 	end
 
 CableClub_EventScript_OnLoadFromColosseum:: @ 81A3D6A
-	setmetatile 5, 3, METATILE_PokemonCenter_Floor_Plain_Alt, 0
+	setmetatile 5, 3, METATILE_PokemonCenter_Floor_Plain_Alt, FALSE
 	end
 
 CableClub_EventScript_OnLoadFromTradeCenter:: @ 81A3D74
-	setmetatile 8, 3, METATILE_PokemonCenter_Floor_Plain_Alt, 0
+	setmetatile 8, 3, METATILE_PokemonCenter_Floor_Plain_Alt, FALSE
 	end
 
 CableClub_EventScript_OnLoadFromRecordCorner:: @ 81A3D7E
-	setmetatile 11, 3, METATILE_PokemonCenter_Floor_Plain_Alt, 0
+	setmetatile 11, 3, METATILE_PokemonCenter_Floor_Plain_Alt, FALSE
 	end
 
 CableClub_OnFrame:: @ 81A3D88
-	map_script_2 VAR_CABLE_CLUB_STATE, 1, CableClub_EventScript_ExitLinkRoom
-	map_script_2 VAR_CABLE_CLUB_STATE, 2, CableClub_EventScript_ExitLinkRoom
-	map_script_2 VAR_CABLE_CLUB_STATE, 5, CableClub_EventScript_ExitLinkRoom
-	map_script_2 VAR_CABLE_CLUB_STATE, 3, CableClub_EventScript_ExitTradeCenter
-	map_script_2 VAR_CABLE_CLUB_STATE, 4, CableClub_EventScript_ExitRecordCorner
+	map_script_2 VAR_CABLE_CLUB_STATE, USING_SINGLE_BATTLE, CableClub_EventScript_ExitLinkRoom
+	map_script_2 VAR_CABLE_CLUB_STATE, USING_DOUBLE_BATTLE, CableClub_EventScript_ExitLinkRoom
+	map_script_2 VAR_CABLE_CLUB_STATE, USING_MULTI_BATTLE, CableClub_EventScript_ExitLinkRoom
+	map_script_2 VAR_CABLE_CLUB_STATE, USING_TRADE_CENTER, CableClub_EventScript_ExitTradeCenter
+	map_script_2 VAR_CABLE_CLUB_STATE, USING_RECORD_CORNER, CableClub_EventScript_ExitRecordCorner
 	.2byte 0
 
 CableClub_EventScript_PlayerExitRecordCorner:: @ 81A3DB2
 	special CloseLink
 	setvar VAR_CABLE_CLUB_STATE, 0
 	applymovement LOCALID_PLAYER, Movement_PlayerExitLinkRoom
-	waitmovement 0
-	compare VAR_0x8007, 0
+	waitmovement LOCALID_NONE
+	compare VAR_0x8007, LOCALID_NONE
 	goto_if_eq CableClub_EventScript_ExitRecordCornerRet
 	applymovement VAR_0x8007, Movement_AttendantFaceDown
-	waitmovement 0
+	waitmovement LOCALID_NONE
 
 CableClub_EventScript_ExitRecordCornerRet:: @ 81A3DD9
 	return
@@ -59,25 +59,25 @@ CableClub_EventScript_ExitRecordCornerRet:: @ 81A3DD9
 CableClub_EventScript_CloseLinkAndExitLinkRoom:: @ 81A3DDA
 	special CloseLink
 	setvar VAR_CABLE_CLUB_STATE, 0
-	compare VAR_0x8007, 0
+	compare VAR_0x8007, LOCALID_NONE
 	goto_if_eq CableClub_EventScript_PlayerExitLinkRoom
 	applymovement VAR_0x8007, Movement_AttendantFaceRight
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	applymovement LOCALID_PLAYER, Movement_PlayerExitLinkRoom
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	applymovement VAR_0x8007, Movement_AttendantFaceDown
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 CableClub_EventScript_PlayerExitLinkRoom:: @ 81A3E0C
 	applymovement LOCALID_PLAYER, Movement_PlayerExitLinkRoom
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 CableClub_EventScript_ExitTradeCenter:: @ 81A3E17
 	lockall
 	call CableClub_EventScript_PlayerExitTradeCenter
-	setmetatile 8, 3, METATILE_PokemonCenter_CounterBarrier, 1
+	setmetatile 8, 3, METATILE_PokemonCenter_CounterBarrier, TRUE
 	special DrawWholeMapView
 	erasebox 0, 0, 29, 19
 	releaseall
@@ -86,33 +86,33 @@ CableClub_EventScript_ExitTradeCenter:: @ 81A3E17
 CableClub_EventScript_PlayerExitTradeCenter:: @ 81A3E30
 	special CloseLink
 	setvar VAR_CABLE_CLUB_STATE, 0
-	compare VAR_0x8007, 0
+	compare VAR_0x8007, LOCALID_NONE
 	goto_if_eq CableClub_EventScript_PlayerExitLinkRoom
 	applymovement LOCALID_PLAYER, Movement_PlayerFaceAttendantLeft
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	applymovement VAR_0x8007, Movement_AttendantFaceRight
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	message CableClub_Text_TrainerCardDataOverwritten
 	waitmessage
 	playse SE_PIN
 	message CableClub_Text_HopeToSeeYouAgain
 	waitmessage
 	applymovement LOCALID_PLAYER, Movement_PlayerExitLinkRoom
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	applymovement VAR_0x8007, Movement_AttendantFaceDown
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 CableClub_EventScript_ExitRecordCorner:: @ 81A3E7B
 	call CableClub_EventScript_PlayerExitRecordCorner
-	setmetatile 11, 3, METATILE_PokemonCenter_CounterBarrier, 1
+	setmetatile 11, 3, METATILE_PokemonCenter_CounterBarrier, TRUE
 	special DrawWholeMapView
 	end
 
 CableClub_EventScript_ExitLinkRoom:: @ 81A3E8D
 	lockall
 	call CableClub_EventScript_CloseLinkAndExitLinkRoom
-	setmetatile 5, 3, METATILE_PokemonCenter_CounterBarrier, 1
+	setmetatile 5, 3, METATILE_PokemonCenter_CounterBarrier, TRUE
 	special DrawWholeMapView
 	erasebox 0, 0, 29, 19
 	releaseall
@@ -127,16 +127,16 @@ CableClub_EventScript_Colosseum:: @ 81A3EA6
 	waitmessage
 
 OldaleTown_PokemonCenter_2F_EventScript_1A3EBC:: @ 81A3EBC
-	multichoice 17, 6, 17, 0
+	multichoice 17, 6, MULTI_YESNOINFO, FALSE
 	switch VAR_RESULT
 	case 0, CableClub_EventScript_TryEnterColosseum
 	case 1, CableClub_EventScript_AbortLink
 	case 2, CableClub_EventScript_BattleModeInfo
-	case 127, CableClub_EventScript_AbortLink
+	case MULTI_B_PRESSED, CableClub_EventScript_AbortLink
 
 CableClub_EventScript_TryEnterColosseum:: @ 81A3EF2
 	call Common_EventScript_SaveGame
-	compare VAR_RESULT, 0
+	compare VAR_RESULT, FALSE
 	goto_if_eq CableClub_EventScript_AbortLink
 	call CableClub_EventScript_SelectBattleMode
 	compare VAR_0x8004, 0
@@ -145,17 +145,17 @@ CableClub_EventScript_TryEnterColosseum:: @ 81A3EF2
 	waitmessage
 	special TryBattleLinkup
 	waitstate
-	compare VAR_RESULT, 1
+	compare VAR_RESULT, LINKUP_SUCCESS
 	goto_if_eq CableClub_EventScript_EnterColosseum
-	compare VAR_RESULT, 2
+	compare VAR_RESULT, LINKUP_SOMEONE_NOT_READY
 	goto_if_eq CableClub_EventScript_AbortLinkSomeoneNotReady
-	compare VAR_RESULT, 3
+	compare VAR_RESULT, LINKUP_DIFF_SELECTIONS
 	goto_if_eq CableClub_EventScript_AbortLinkDifferentSelections
-	compare VAR_RESULT, 4
+	compare VAR_RESULT, LINKUP_WRONG_NUM_PLAYERS
 	goto_if_eq CableClub_EventScript_AbortLinkIncorrectNumberOfBattlers
-	compare VAR_RESULT, 5
+	compare VAR_RESULT, LINKUP_FAILED
 	goto_if_eq CableClub_EventScript_AbortLink
-	compare VAR_RESULT, 6
+	compare VAR_RESULT, LINKUP_CONNECTION_ERROR
 	goto_if_eq CableClub_EventScript_AbortLinkConnectionError
 
 CableClub_EventScript_EnterColosseum:: @ 81A3F5E
@@ -165,33 +165,33 @@ CableClub_EventScript_EnterColosseum:: @ 81A3F5E
 	copyvar VAR_CABLE_CLUB_STATE, VAR_0x8004
 	messageautoscroll CableClub_Text_PleaseEnter
 	waitmessage
-	setmetatile 5, 3, METATILE_PokemonCenter_Floor_Plain_Alt, 0
+	setmetatile 5, 3, METATILE_PokemonCenter_Floor_Plain_Alt, FALSE
 	special DrawWholeMapView
 	delay 60
 	applymovement VAR_LAST_TALKED, Movement_AttendantFaceRight
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	closemessage
 	applymovement LOCALID_PLAYER, Movement_PlayerApproachLinkRoomRight
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	opendoor 5, 1
 	waitdooranim
 	applymovement LOCALID_PLAYER, Movement_PlayerEnterLinkRoom
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	hideobjectat LOCALID_PLAYER, MAP_PETALBURG_CITY
 	closedoor 5, 1
 	waitdooranim
 	release
-	compare VAR_0x8004, 5
+	compare VAR_0x8004, USING_MULTI_BATTLE
 	goto_if_eq CableClub_EventScript_WarpTo4PColosseum
 	special SetCableClubWarp
-	warp MAP_BATTLE_COLOSSEUM_2P, 255, 6, 8
+	warp MAP_BATTLE_COLOSSEUM_2P, WARP_ID_NONE, 6, 8
 	special DoCableClubWarp
 	waitstate
 	end
 
 CableClub_EventScript_WarpTo4PColosseum:: @ 81A3FCD
 	special SetCableClubWarp
-	warp MAP_BATTLE_COLOSSEUM_4P, 255, 5, 8
+	warp MAP_BATTLE_COLOSSEUM_4P, WARP_ID_NONE, 5, 8
 	special DoCableClubWarp
 	waitstate
 	end
@@ -207,27 +207,27 @@ CableClub_EventScript_BattleModeInfo:: @ 81A3FDD
 CableClub_EventScript_SelectBattleMode:: @ 81A3FEF
 	message CableClub_Text_PlayWhichBattleMode
 	waitmessage
-	multichoice 0, 0, 18, 0
+	multichoice 0, 0, MULTI_BATTLE_MODE, FALSE
 	switch VAR_RESULT
 	case 0, CableClub_EventScript_SingleBattleMode
 	case 1, CableClub_EventScript_DoubleBattleMode
 	case 2, CableClub_EventScript_MultiBattleMode
 	case 3, OldaleTown_PokemonCenter_2F_EventScript_1A4036
-	case 127, OldaleTown_PokemonCenter_2F_EventScript_1A4036
+	case MULTI_B_PRESSED, OldaleTown_PokemonCenter_2F_EventScript_1A4036
 
 OldaleTown_PokemonCenter_2F_EventScript_1A4036:: @ 81A4036
 	setvar VAR_0x8004, 0
 	return
 
 CableClub_EventScript_MultiBattleMode:: @ 81A403C
-	setvar VAR_0x8004, 5
+	setvar VAR_0x8004, USING_MULTI_BATTLE
 	return
 
 CableClub_EventScript_DoubleBattleMode:: @ 81A4042
 	special HasEnoughMonsForDoubleBattle
 	compare VAR_RESULT, PLAYER_HAS_TWO_USABLE_MONS
 	goto_if_ne CableClub_EventScript_NeedTwoMonsForDoubleBattle
-	setvar VAR_0x8004, 2
+	setvar VAR_0x8004, USING_DOUBLE_BATTLE
 	return
 
 CableClub_EventScript_NeedTwoMonsForDoubleBattle:: @ 81A4056
@@ -237,14 +237,14 @@ CableClub_EventScript_NeedTwoMonsForDoubleBattle:: @ 81A4056
 	goto CableClub_EventScript_SelectBattleMode
 
 CableClub_EventScript_SingleBattleMode:: @ 81A4062
-	setvar VAR_0x8004, 1
+	setvar VAR_0x8004, USING_SINGLE_BATTLE
 	return
 
 CableClub_EventScript_AbortLinkIncorrectNumberOfBattlers:: @ 81A4068
 	switch VAR_0x8004
-	case 1, CableClub_EventScript_AbortLinkWrongNumberForSingleBattle
-	case 2, CableClub_EventScript_AbortLinkWrongNumberForDoubleBattle
-	case 5, CableClub_EventScript_AbortLinkNeedFourPlayers
+	case USING_SINGLE_BATTLE, CableClub_EventScript_AbortLinkWrongNumberForSingleBattle
+	case USING_DOUBLE_BATTLE, CableClub_EventScript_AbortLinkWrongNumberForDoubleBattle
+	case USING_MULTI_BATTLE, CableClub_EventScript_AbortLinkNeedFourPlayers
 	goto CableClub_EventScript_AbortLinkIncorrectNumberOfParticipants
 
 CableClub_EventScript_AbortLinkNeedFourPlayers:: @ 81A4093
@@ -289,45 +289,45 @@ CableClub_EventScript_TradeCenter:: @ 81A40CC
 
 OldaleTown_PokemonCenter_2F_EventScript_1A40FA:: @ 81A40FA
 	call CableClub_EventScript_CheckPartyTradeRequirements
-	compare VAR_RESULT, 0
+	compare VAR_RESULT, FALSE
 	goto_if_eq CableClub_EventScript_AbortLink
 	call Common_EventScript_SaveGame
-	compare VAR_RESULT, 0
+	compare VAR_RESULT, FALSE
 	goto_if_eq CableClub_EventScript_AbortLink
 	message gText_PleaseWaitForLink
 	waitmessage
 	special TryTradeLinkup
 	waitstate
-	compare VAR_RESULT, 1
+	compare VAR_RESULT, LINKUP_SUCCESS
 	goto_if_eq CableClub_EventScript_EnterTradeCenter
-	compare VAR_RESULT, 2
+	compare VAR_RESULT, LINKUP_SOMEONE_NOT_READY
 	goto_if_eq CableClub_EventScript_AbortLinkSomeoneNotReady
-	compare VAR_RESULT, 3
+	compare VAR_RESULT, LINKUP_DIFF_SELECTIONS
 	goto_if_eq CableClub_EventScript_AbortLinkDifferentSelections
-	compare VAR_RESULT, 4
+	compare VAR_RESULT, LINKUP_WRONG_NUM_PLAYERS
 	goto_if_eq CableClub_EventScript_AbortLinkIncorrectNumberOfParticipants
-	compare VAR_RESULT, 5
+	compare VAR_RESULT, LINKUP_FAILED
 	goto_if_eq CableClub_EventScript_AbortLink
-	compare VAR_RESULT, 6
+	compare VAR_RESULT, LINKUP_CONNECTION_ERROR
 	goto_if_eq CableClub_EventScript_AbortLinkConnectionError
 
 CableClub_EventScript_EnterTradeCenter:: @ 81A4166
-	setvar VAR_0x8004, 3
+	setvar VAR_0x8004, USING_TRADE_CENTER
 	copyvar VAR_CABLE_CLUB_STATE, VAR_0x8004
 	messageautoscroll CableClub_Text_PleaseEnter
 	waitmessage
-	setmetatile 8, 3, METATILE_PokemonCenter_Floor_Plain_Alt, 0
+	setmetatile 8, 3, METATILE_PokemonCenter_Floor_Plain_Alt, FALSE
 	special DrawWholeMapView
 	delay 60
 	applymovement VAR_LAST_TALKED, Movement_AttendantFaceRight
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	closemessage
 	applymovement LOCALID_PLAYER, Movement_PlayerApproachLinkRoomRight
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	opendoor 8, 1
 	waitdooranim
 	applymovement LOCALID_PLAYER, Movement_PlayerEnterLinkRoom
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	hideobjectat LOCALID_PLAYER, MAP_PETALBURG_CITY
 	closedoor 8, 1
 	waitdooranim
@@ -339,23 +339,23 @@ CableClub_EventScript_CheckPartyTradeRequirements:: @ 81A41BB
 	compare VAR_RESULT, 2
 	goto_if_lt CableClub_EventScript_NeedTwoMonsToTrade
 	specialvar VAR_RESULT, DoesPartyHaveEnigmaBerry
-	compare VAR_RESULT, 1
+	compare VAR_RESULT, TRUE
 	goto_if_eq CableClub_EventScript_CantTradeEnigmaBerry
-	setvar VAR_RESULT, 1
+	setvar VAR_RESULT, TRUE
 	return
 
 CableClub_EventScript_NeedTwoMonsToTrade:: @ 81A41E1
 	message CableClub_Text_NeedTwoMonsToTrade
 	waitmessage
 	waitbuttonpress
-	setvar VAR_RESULT, 0
+	setvar VAR_RESULT, FALSE
 	return
 
 CableClub_EventScript_CantTradeEnigmaBerry:: @ 81A41EE
 	message CableClub_Text_CantTradeEnigmaBerry
 	waitmessage
 	waitbuttonpress
-	setvar VAR_RESULT, 0
+	setvar VAR_RESULT, FALSE
 	return
 
 CableClub_EventScript_RecordCorner:: @ 81A41FB
@@ -371,7 +371,7 @@ CableClub_EventScript_RecordCorner:: @ 81A41FB
 
 OldaleTown_PokemonCenter_2F_EventScript_1A4229:: @ 81A4229
 	call Common_EventScript_SaveGame
-	compare VAR_RESULT, 0
+	compare VAR_RESULT, FALSE
 	goto_if_eq CableClub_EventScript_AbortLink
 	message gText_PleaseWaitForLink
 	waitmessage
@@ -379,38 +379,38 @@ OldaleTown_PokemonCenter_2F_EventScript_1A4229:: @ 81A4229
 	waitstate
 	special ValidateMixingGameLanguage
 	waitstate
-	compare VAR_RESULT, 1
+	compare VAR_RESULT, LINKUP_SUCCESS
 	goto_if_eq CableClub_EventScript_EnterRecordCorner
-	compare VAR_RESULT, 2
+	compare VAR_RESULT, LINKUP_SOMEONE_NOT_READY
 	goto_if_eq CableClub_EventScript_AbortLinkSomeoneNotReady
-	compare VAR_RESULT, 3
+	compare VAR_RESULT, LINKUP_DIFF_SELECTIONS
 	goto_if_eq CableClub_EventScript_AbortLinkDifferentSelections
-	compare VAR_RESULT, 4
+	compare VAR_RESULT, LINKUP_WRONG_NUM_PLAYERS
 	goto_if_eq CableClub_EventScript_AbortLinkIncorrectNumberOfParticipants
-	compare VAR_RESULT, 5
+	compare VAR_RESULT, LINKUP_FAILED
 	goto_if_eq CableClub_EventScript_AbortLink
-	compare VAR_RESULT, 6
+	compare VAR_RESULT, LINKUP_CONNECTION_ERROR
 	goto_if_eq CableClub_EventScript_AbortLinkConnectionError
-	compare VAR_RESULT, 7
+	compare VAR_RESULT, LINKUP_FOREIGN_GAME
 	goto_if_eq CableClub_EventScript_AbortLinkForeignGame
 
 CableClub_EventScript_EnterRecordCorner:: @ 81A4294
-	setvar VAR_0x8004, 4
+	setvar VAR_0x8004, USING_RECORD_CORNER
 	copyvar VAR_CABLE_CLUB_STATE, VAR_0x8004
 	messageautoscroll CableClub_Text_PleaseEnter
 	waitmessage
-	setmetatile 11, 3, METATILE_PokemonCenter_Floor_Plain_Alt, 0
+	setmetatile 11, 3, METATILE_PokemonCenter_Floor_Plain_Alt, FALSE
 	special DrawWholeMapView
 	delay 60
 	applymovement VAR_LAST_TALKED, Movement_AttendantFaceRight
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	closemessage
 	applymovement LOCALID_PLAYER, Movement_PlayerApproachLinkRoomRight
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	opendoor 11, 1
 	waitdooranim
 	applymovement LOCALID_PLAYER, Movement_PlayerEnterLinkRoom
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	hideobjectat LOCALID_PLAYER, MAP_PETALBURG_CITY
 	closedoor 11, 1
 	waitdooranim
@@ -534,7 +534,7 @@ EventScript_BattleColosseum_4P_PlayerSpot0:: @ 81A4383
 	fadescreen FADE_TO_BLACK
 	special ChooseHalfPartyForBattle
 	waitstate
-	compare VAR_RESULT, 0
+	compare VAR_RESULT, FALSE
 	goto_if_eq EventScript_BattleColosseum_4P_CancelSpotTrigger
 	setvar VAR_0x8005, 0
 	special ColosseumPlayerSpotTriggered
@@ -545,7 +545,7 @@ EventScript_BattleColosseum_4P_PlayerSpot1:: @ 81A439E
 	fadescreen FADE_TO_BLACK
 	special ChooseHalfPartyForBattle
 	waitstate
-	compare VAR_RESULT, 0
+	compare VAR_RESULT, FALSE
 	goto_if_eq EventScript_BattleColosseum_4P_CancelSpotTrigger
 	setvar VAR_0x8005, 1
 	special ColosseumPlayerSpotTriggered
@@ -556,7 +556,7 @@ EventScript_BattleColosseum_4P_PlayerSpot2:: @ 81A43B9
 	fadescreen FADE_TO_BLACK
 	special ChooseHalfPartyForBattle
 	waitstate
-	compare VAR_RESULT, 0
+	compare VAR_RESULT, FALSE
 	goto_if_eq EventScript_BattleColosseum_4P_CancelSpotTrigger
 	setvar VAR_0x8005, 2
 	special ColosseumPlayerSpotTriggered
@@ -567,7 +567,7 @@ EventScript_BattleColosseum_4P_PlayerSpot3:: @ 81A43D4
 	fadescreen FADE_TO_BLACK
 	special ChooseHalfPartyForBattle
 	waitstate
-	compare VAR_RESULT, 0
+	compare VAR_RESULT, FALSE
 	goto_if_eq EventScript_BattleColosseum_4P_CancelSpotTrigger
 	setvar VAR_0x8005, 3
 	special ColosseumPlayerSpotTriggered
@@ -605,7 +605,7 @@ EventScript_RecordCenter_Spot0:: @ 81A4418
 	setvar VAR_0x8005, 0
 	special RecordMixingPlayerSpotTriggered
 	waitstate
-	compare VAR_TEMP_1, 0
+	compare VAR_TEMP_RECORD_MIX_GIFT_ITEM, ITEM_NONE
 	goto_if_ne RecordCorner_EventScript_ReceivedGiftItem
 	end
 
@@ -613,7 +613,7 @@ EventScript_RecordCenter_Spot1:: @ 81A442D
 	setvar VAR_0x8005, 1
 	special RecordMixingPlayerSpotTriggered
 	waitstate
-	compare VAR_TEMP_1, 0
+	compare VAR_TEMP_RECORD_MIX_GIFT_ITEM, ITEM_NONE
 	goto_if_ne RecordCorner_EventScript_ReceivedGiftItem
 	end
 
@@ -621,7 +621,7 @@ EventScript_RecordCenter_Spot2:: @ 81A4442
 	setvar VAR_0x8005, 2
 	special RecordMixingPlayerSpotTriggered
 	waitstate
-	compare VAR_TEMP_1, 0
+	compare VAR_TEMP_RECORD_MIX_GIFT_ITEM, ITEM_NONE
 	goto_if_ne RecordCorner_EventScript_ReceivedGiftItem
 	end
 
@@ -629,12 +629,12 @@ EventScript_RecordCenter_Spot3:: @ 81A4457
 	setvar VAR_0x8005, 3
 	special RecordMixingPlayerSpotTriggered
 	waitstate
-	compare VAR_TEMP_1, 0
+	compare VAR_TEMP_RECORD_MIX_GIFT_ITEM, ITEM_NONE
 	goto_if_ne RecordCorner_EventScript_ReceivedGiftItem
 	end
 
 RecordCorner_EventScript_ReceivedGiftItem:: @ 81A446C
-	bufferitemname 1, VAR_TEMP_1
+	bufferitemname STR_VAR_2, VAR_TEMP_RECORD_MIX_GIFT_ITEM
 	message RecordCorner_Text_PlayerSentOverOneX
 	waitmessage
 	waitbuttonpress
@@ -685,7 +685,7 @@ TradeCenter_EventScript_Attendant:: @ 81A44AD
 	end
 
 RecordCorner_EventScript_Attendant:: @ 81A44BC
-	compare VAR_TEMP_0, 0
+	compare VAR_TEMP_MIXED_RECORDS, FALSE
 	goto_if_ne RecordCorner_EventScript_AlreadyMixed
 	special Script_FacePlayer
 	message RecordCorner_Text_TakeSeatAndWait
