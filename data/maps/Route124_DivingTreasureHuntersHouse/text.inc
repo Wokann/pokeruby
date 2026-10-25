@@ -44,10 +44,10 @@ Route124_DivingTreasureHuntersHouse_Text_ComeBackIfYouChangeMind:: @ 819F686
 
 Route124_DivingTreasureHuntersHouse_Text_ShardTradeBoard:: @ 819F6C5
 	.string "Wanted item              Trade item\n"
-	.string " RED SHARD           {0x7B}{0x7C} FIRE STONE\p"
+	.string " RED SHARD           {LEFT_ARROW}{RIGHT_ARROW} FIRE STONE\p"
 	.string "Wanted item              Trade item\n"
-	.string " YELLOW SHARD     {0x7B}{0x7C} THUNDERSTONE\p"
+	.string " YELLOW SHARD     {LEFT_ARROW}{RIGHT_ARROW} THUNDERSTONE\p"
 	.string "Wanted item              Trade item\n"
-	.string " BLUE SHARD         {0x7B}{0x7C} WATER STONE\p"
+	.string " BLUE SHARD         {LEFT_ARROW}{RIGHT_ARROW} WATER STONE\p"
 	.string "Wanted item              Trade item\n"
-	.string " GREEN SHARD       {0x7B}{0x7C} LEAF STONE$"
+	.string " GREEN SHARD       {LEFT_ARROW}{RIGHT_ARROW} LEAF STONE$"
