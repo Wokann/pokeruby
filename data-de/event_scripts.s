@@ -931,8 +931,8 @@ EventScript_HideMrBriney:: @ 81A0424
 	return
 
 RusturfTunnel_EventScript_SetRusturfTunnelOpen:: @ 81A0442
-	removeobject 1
-	removeobject 10
+	removeobject LOCALID_RUSTURF_TUNNEL_WANDAS_BF
+	removeobject LOCALID_RUSTURF_TUNNEL_WANDA
 	clearflag FLAG_HIDE_VERDANTURF_TOWN_WANDAS_HOUSE_WANDAS_BOYFRIEND
 	clearflag FLAG_HIDE_VERDANTURF_TOWN_WANDAS_HOUSE_WANDA
 	setvar VAR_RUSTURF_TUNNEL_STATE, 6
