@@ -9,7 +9,7 @@ Route107_EventScript_Darrin:: @ 814F3BC
 Route107_EventScript_Tony:: @ 814F3D3
 	trainerbattle_single TRAINER_TONY_1, Route107_Text_TonyIntro, Route107_Text_TonyDefeated
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	compare VAR_RESULT, 1
+	compare VAR_RESULT, TRUE
 	goto_if_eq Route107_EventScript_TonyRematch
 	msgbox Route107_Text_TonyPostBattle, MSGBOX_AUTOCLOSE
 	end
