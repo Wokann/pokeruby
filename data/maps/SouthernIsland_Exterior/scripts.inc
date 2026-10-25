@@ -15,12 +15,12 @@ SouthernIsland_Exterior_EventScript_Sailor:: @ 8160AE0
 	msgbox EventTicket_Text_SailHome, MSGBOX_DEFAULT
 	closemessage
 	applymovement VAR_LAST_TALKED, Common_Movement_WalkInPlaceFasterDown
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	delay 30
-	hideobjectat 1, MAP_SOUTHERN_ISLAND_EXTERIOR
-	setvar VAR_0x8004, 2
+	hideobjectat LOCALID_SOUTHERN_ISLAND_SAILOR, MAP_SOUTHERN_ISLAND_EXTERIOR
+	setvar VAR_0x8004, LOCALID_SOUTHERN_ISLAND_SS_TIDAL
 	call Common_EventScript_FerryDepartIsland
-	warp MAP_LILYCOVE_CITY_HARBOR, 255, 8, 11
+	warp MAP_LILYCOVE_CITY_HARBOR, WARP_ID_NONE, 8, 11
 	waitstate
 	release
 	end
@@ -32,12 +32,12 @@ SouthernIsland_Exterior_EventScript_AsYouLike:: @ 8160B25
 
 Ferry_EventScript_DepartIslandSouth:: @ 8160B2F
 	applymovement LOCALID_PLAYER, Ferry_Movement_DepartIslandBoardSouth
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 Ferry_EventScript_DepartIslandWest:: @ 8160B3A
 	applymovement LOCALID_PLAYER, Ferry_Movement_DepartIslandBoardWest
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 Ferry_Movement_DepartIslandBoardSouth:: @ 8160B45
