@@ -17,7 +17,7 @@ Route114_LanettesHouse_EventScript_Lanette:: @ 815C262
 	.else
 	givedecoration DECOR_SEEDOT_DOLL
 	.endif
-	compare VAR_RESULT, 0
+	compare VAR_RESULT, FALSE
 	goto_if_eq Common_EventScript_ShowNoRoomForDecor
 	setflag FLAG_RECEIVED_DOLL_LANETTE
 	release
