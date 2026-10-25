@@ -6,7 +6,7 @@ Route115_Text_NeverKnowWhenCavePokemonWillAppear:: @ 8170273
 
 Route115_Text_RouteSignRustboro:: @ 81702E7
 	.string "ROUTE 115\n"
-	.string "{0x7A} RUSTBORO CITY$"
+	.string "{DOWN_ARROW} RUSTBORO CITY$"
 
 Route115_Text_MeteorFallsSign:: @ 8170301
 	.string "METEOR FALLS\n"
