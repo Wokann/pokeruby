@@ -975,7 +975,7 @@ Common_EventScript_NameReceivedPartyMon:: @ 81A0678
 	return
 
 Common_EventScript_PlayerHandedOverTheItem:: @ 81A067F
-	bufferitemname 0, VAR_0x8004
+	bufferitemname STR_VAR_1, VAR_0x8004
 	playfanfare MUS_OBTAIN_TMHM
 	message gText_PlayerHandedOverTheItem
 	waitmessage
