@@ -14,11 +14,11 @@ Route117_Text_AirIsTastyHere:: @ 8170CEB
 
 Route117_Text_RouteSignVerdanturf:: @ 8170D02
 	.string "ROUTE 117\n"
-	.string "{0x7B} VERDANTURF TOWN$"
+	.string "{LEFT_ARROW} VERDANTURF TOWN$"
 
 Route117_Text_RouteSignMauville:: @ 8170D1E
 	.string "ROUTE 117\n"
-	.string "{0x7C} MAUVILLE CITY$"
+	.string "{RIGHT_ARROW} MAUVILLE CITY$"
 
 Route117_Text_DayCareSign:: @ 8170D38
 	.string "POKéMON DAY CARE\n"
