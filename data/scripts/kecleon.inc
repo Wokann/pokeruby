@@ -50,7 +50,7 @@ Route119_EventScript_Kecleon2:: @ 81A0587
 
 EventScript_Kecleon:: @ 81A0594
 	checkitem ITEM_DEVON_SCOPE, 1
-	compare VAR_RESULT, 1
+	compare VAR_RESULT, TRUE
 	goto_if_eq EventScript_AskUseDevonScope
 	msgbox Kecleon_Text_SomethingUnseeable, MSGBOX_DEFAULT
 	release
@@ -67,11 +67,11 @@ EventScript_BattleKecleon:: @ 81A05C3
 	msgbox Kecleon_Text_UseDevonScopeMonAttacked, MSGBOX_DEFAULT
 	closemessage
 	applymovement VAR_LAST_TALKED, Common_Movement_FacePlayer
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	applymovement VAR_LAST_TALKED, Movement_KecleonAppears
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	waitse
-	playmoncry SPECIES_KECLEON, 2
+	playmoncry SPECIES_KECLEON, CRY_MODE_ENCOUNTER
 	delay 40
 	waitmoncry
 	setwildbattle SPECIES_KECLEON, 30, ITEM_NONE
