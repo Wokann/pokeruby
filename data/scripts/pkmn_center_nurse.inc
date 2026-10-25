@@ -13,11 +13,11 @@ EventScript_PkmnCenterNurse_HealPkmn:: @ 819FD7C
 	message gText_IllTakeYourPkmn
 	waitmessage
 	applymovement VAR_0x800B, Common_Movement_WalkInPlaceFasterLeft
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	dofieldeffect FLDEFF_POKECENTER_HEAL
 	waitfieldeffect FLDEFF_POKECENTER_HEAL
 	applymovement VAR_0x800B, Common_Movement_WalkInPlaceFasterDown
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	special HealPlayerParty
 	goto_if_unset FLAG_POKERUS_EXPLAINED, EventScript_PkmnCenterNurse_CheckPokerus
 	goto EventScript_PkmnCenterNurse_ReturnPkmn
@@ -27,7 +27,7 @@ EventScript_PkmnCenterNurse_ReturnPkmn:: @ 819FDB0
 	message gText_RestoredPkmnToFullHealth
 	waitmessage
 	applymovement VAR_0x800B, Movement_PkmnCenterNurse_Bow
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	message gText_WeHopeToSeeYouAgain
 	waitmessage
 	return
