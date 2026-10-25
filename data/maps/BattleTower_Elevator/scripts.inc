@@ -9,17 +9,17 @@ BattleTower_Elevator_OnFrame:: @ 81607DA
 
 BattleTower_Elevator_EventScript_1607E4:: @ 81607E4
 	setvar VAR_TEMP_0, 1
-	applymovement 1, BattleTower_Elevator_Movement_AttendantEnter
+	applymovement LOCALID_TOWER_ELEVATOR_ATTENDANT, BattleTower_Elevator_Movement_AttendantEnter
 	applymovement LOCALID_PLAYER, BattleTower_Elevator_Movement_PlayerEnter
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	special ShakeScreenInElevator
 	waitstate
 	delay 64
-	applymovement 1, BattleTower_Elevator_Movement_AttendantExit
+	applymovement LOCALID_TOWER_ELEVATOR_ATTENDANT, BattleTower_Elevator_Movement_AttendantExit
 	applymovement LOCALID_PLAYER, BattleTower_Elevator_Movement_PlayerExit
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	setvar VAR_TEMP_0, 0
-	warp MAP_BATTLE_TOWER_CORRIDOR, 255, 8, 1
+	warp MAP_BATTLE_TOWER_CORRIDOR, WARP_ID_NONE, 8, 1
 	waitstate
 	end
 
@@ -29,7 +29,7 @@ BattleTower_Elevator_OnWarp:: @ 8160821
 
 BattleTower_Elevator_EventScript_TurnPlayerNorth:: @ 816082B
 	setvar VAR_TEMP_1, 1
-	turnobject LOCALID_PLAYER, 2
+	turnobject LOCALID_PLAYER, DIR_NORTH
 	end
 
 BattleTower_Elevator_Movement_AttendantEnter:: @ 8160835

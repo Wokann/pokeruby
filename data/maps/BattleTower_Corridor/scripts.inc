@@ -6,13 +6,13 @@ BattleTower_Corridor_MapScripts:: @ 8160845
 BattleTower_Corridor_OnLoad:: @ 8160850
 	compare VAR_0x8006, 1
 	goto_if_eq BattleTower_Corridor_EventScript_OpenFarDoor
-	setmetatile 12, 0, METATILE_BattleTower_CorridorOpenDoor_Top, 0
-	setmetatile 12, 1, METATILE_BattleTower_CorridorOpenDoor_Bottom, 0
+	setmetatile 12, 0, METATILE_BattleTower_CorridorOpenDoor_Top, FALSE
+	setmetatile 12, 1, METATILE_BattleTower_CorridorOpenDoor_Bottom, FALSE
 	end
 
 BattleTower_Corridor_EventScript_OpenFarDoor:: @ 816086E
-	setmetatile 15, 0, METATILE_BattleTower_CorridorOpenDoor_Top, 0
-	setmetatile 15, 1, METATILE_BattleTower_CorridorOpenDoor_Bottom, 0
+	setmetatile 15, 0, METATILE_BattleTower_CorridorOpenDoor_Top, FALSE
+	setmetatile 15, 1, METATILE_BattleTower_CorridorOpenDoor_Bottom, FALSE
 	end
 
 BattleTower_Corridor_OnFrame:: @ 8160881
@@ -23,19 +23,19 @@ BattleTower_Corridor_EventScript_EnterCorridor:: @ 816088B
 	setvar VAR_TEMP_0, 1
 	compare VAR_0x8006, 1
 	goto_if_eq BattleTower_Corridor_EventScript_WalkToFarDoor
-	applymovement 1, BattleTower_Corridor_Movement_AttendantWalkToDoor
+	applymovement LOCALID_TOWER_CORRIDOR_ATTENDANT, BattleTower_Corridor_Movement_AttendantWalkToDoor
 	applymovement LOCALID_PLAYER, BattleTower_Corridor_Movement_PlayerWalkToDoor
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	goto BattleTower_Corridor_EventScript_WarpToBattleRoom
 
 BattleTower_Corridor_EventScript_WalkToFarDoor:: @ 81608B1
-	applymovement 1, BattleTower_Corridor_Movement_AttendantWalkToFarDoor
+	applymovement LOCALID_TOWER_CORRIDOR_ATTENDANT, BattleTower_Corridor_Movement_AttendantWalkToFarDoor
 	applymovement LOCALID_PLAYER, BattleTower_Corridor_Movement_PlayerWalkToFarDoor
-	waitmovement 0
+	waitmovement LOCALID_NONE
 
 BattleTower_Corridor_EventScript_WarpToBattleRoom:: @ 81608C2
 	setvar VAR_TEMP_0, 0
-	warp MAP_BATTLE_TOWER_BATTLE_ROOM, 255, 4, 8
+	warp MAP_BATTLE_TOWER_BATTLE_ROOM, WARP_ID_NONE, 4, 8
 	waitstate
 	end
 
