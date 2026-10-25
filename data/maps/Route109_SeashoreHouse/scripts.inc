@@ -25,7 +25,7 @@ Route109_SeashoreHouse_EventScript_AlreadyGaveIntroduction:: @ 8160DFE
 Route109_SeashoreHouse_EventScript_DefeatedTrainers:: @ 8160E08
 	msgbox Route109_SeashoreHouse_Text_TakeTheseSodaPopBottles, MSGBOX_DEFAULT
 	giveitem ITEM_SODA_POP, 6
-	compare VAR_RESULT, 0
+	compare VAR_RESULT, FALSE
 	goto_if_eq Route109_SeashoreHouse_EventScript_BagFull
 	setflag FLAG_RECEIVED_6_SODA_POP
 	release
@@ -48,14 +48,14 @@ Route109_SeashoreHouse_EventScript_AlreadyReceivedSodaPop:: @ 8160E36
 	end
 
 Route109_SeashoreHouse_EventScript_BuySodaPop:: @ 8160E5A
-	checkmoney 300, 0
-	compare VAR_RESULT, 0
+	checkmoney 300, FALSE
+	compare VAR_RESULT, FALSE
 	goto_if_eq Route109_SeashoreHouse_EventScript_NotEnoughMoney
 	checkitemspace ITEM_SODA_POP, 1
-	compare VAR_RESULT, 0
+	compare VAR_RESULT, FALSE
 	goto_if_eq Route109_SeashoreHouse_EventScript_NotEnoughSpace
 	msgbox Route109_SeashoreHouse_Text_HereYouGo, MSGBOX_DEFAULT
-	removemoney 300, 0
+	removemoney 300, FALSE
 	updatemoneybox 0, 0
 	nop
 	giveitem ITEM_SODA_POP
