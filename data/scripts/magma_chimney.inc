@@ -5,7 +5,7 @@ MtChimney_EventScript_1B2C95:: @ 81B2C95
 	call_if_set FLAG_EVIL_LEADER_PLEASE_STOP, MtChimney_EventScript_1B2CC2
 	closemessage
 	applymovement 1, Common_Movement_FaceOriginalDirection
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	setflag FLAG_EVIL_LEADER_PLEASE_STOP
 	release
 	end
@@ -34,12 +34,12 @@ MtChimney_EventScript_1B2CCB:: @ 81B2CCB
 	msgbox MtChimney_Text_MeteoriteWillActivateVolcano, MSGBOX_DEFAULT
 	.endif
 	applymovement 2, Common_Movement_FacePlayer
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	playse SE_PIN
 	applymovement 2, Common_Movement_ExclamationMark
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	applymovement 2, Common_Movement_Delay48
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	.ifdef SAPPHIRE
 	msgbox MtChimney_Text_1B2ED9, MSGBOX_DEFAULT
 	.else
@@ -65,21 +65,21 @@ MtChimney_EventScript_1B2CCB:: @ 81B2CCB
 	fadescreen FADE_FROM_BLACK
 	setobjectxyperm 1, 10, 12
 	addobject 1
-	compare VAR_FACING, 4
+	compare VAR_FACING, DIR_EAST
 	call_if_eq MtChimney_EventScript_1B2D7D
-	compare VAR_FACING, 2
+	compare VAR_FACING, DIR_NORTH
 	call_if_eq MtChimney_EventScript_1B2D88
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterLeft
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	.ifdef SAPPHIRE
 	msgbox MtChimney_Text_1B3608, MSGBOX_DEFAULT
 	.else
 	msgbox MtChimney_Text_ArchieThankYou, MSGBOX_DEFAULT
 	.endif
 	closemessage
-	compare VAR_FACING, 4
+	compare VAR_FACING, DIR_EAST
 	call_if_eq MtChimney_EventScript_1B2D93
-	compare VAR_FACING, 2
+	compare VAR_FACING, DIR_NORTH
 	call_if_eq MtChimney_EventScript_1B2D9E
 	removeobject 1
 	setflag FLAG_HIDE_OTHER_TEAM_MT_CHIMNEY
@@ -91,20 +91,20 @@ MtChimney_EventScript_1B2CCB:: @ 81B2CCB
 
 MtChimney_EventScript_1B2D7D:: @ 81B2D7D
 	applymovement 1, MtChimney_Movement_15D025
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 MtChimney_EventScript_1B2D88:: @ 81B2D88
 	applymovement 1, MtChimney_Movement_15D036
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 MtChimney_EventScript_1B2D93:: @ 81B2D93
 	applymovement 1, MtChimney_Movement_15D02D
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 MtChimney_EventScript_1B2D9E:: @ 81B2D9E
 	applymovement 1, MtChimney_Movement_15D03E
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
