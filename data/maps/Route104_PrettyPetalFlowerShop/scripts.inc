@@ -10,7 +10,7 @@ Route104_PrettyPetalFlowerShop_OnTransition:: @ 815BDEA
 	end
 
 Route104_PrettyPetalFlowerShop_EventScript_MoveShopOwner:: @ 815BE03
-	setobjectxyperm 1, 4, 6
+	setobjectxyperm LOCALID_FLOWER_SHOP_OWNER, 4, 6
 	end
 
 Route104_PrettyPetalFlowerShop_EventScript_ShopOwner:: @ 815BE0B
@@ -90,7 +90,7 @@ Route104_PrettyPetalFlowerShop_EventScript_RandomBerryGirl:: @ 815BEDA
 	random 8
 	addvar VAR_RESULT, FIRST_BERRY_INDEX
 	giveitem VAR_RESULT
-	compare VAR_RESULT, 0
+	compare VAR_RESULT, FALSE
 	goto_if_eq Common_EventScript_ShowBagIsFull
 	setflag FLAG_DAILY_FLOWER_SHOP_RECEIVED_BERRY
 	msgbox Route104_PrettyPetalFlowerShop_Text_MachineMixesBerries, MSGBOX_DEFAULT
