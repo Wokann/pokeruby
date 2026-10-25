@@ -30,14 +30,14 @@ PetalburgCity_EventScript_WallyTutorial:: @ 814B747
 	special LoadWallyZigzagoon
 	applymovement LOCALID_PETALBURG_WALLY, PetalburgCity_Movement_WallyTutorialWally
 	applymovement LOCALID_PLAYER, PetalburgCity_Movement_WallyTutorialPlayer
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	msgbox Route102_Text_WatchMeCatchPokemon, MSGBOX_DEFAULT
 	special StartWallyTutorialBattle
 	waitstate
 	msgbox Route102_Text_WallyIDidIt, MSGBOX_DEFAULT
 	applymovement LOCALID_PETALBURG_WALLY, Common_Movement_WalkInPlaceFasterLeft, MAP_PETALBURG_CITY
 	@ Local id and map num were swapped here (0, 0, 2 vs 2, 0, 0). Fixed to waitmovement 2, MAP_PETALBURG_CITY in Emerald
-	waitmovement 0, MAP_MAUVILLE_CITY
+	waitmovement LOCALID_NONE, MAP_MAUVILLE_CITY
 	msgbox Route102_Text_LetsGoBack, MSGBOX_DEFAULT
 	closemessage
 	clearflag FLAG_HIDE_MAP_NAME_POPUP
@@ -57,7 +57,7 @@ PetalburgCity_EventScript_Boy:: @ 814B7AC
 	msgbox PetalburgCity_Text_WaterReflection, MSGBOX_DEFAULT
 	closemessage
 	applymovement LOCALID_PETALBURG_BOY, Common_Movement_FaceOriginalDirection
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	release
 	end
 
@@ -181,13 +181,13 @@ PetalburgCity_EventScript_ShowGymToPlayer3:: @ 814B85A
 
 PetalburgCity_EventScript_ShowGymToPlayer:: @ 814B866
 	applymovement LOCALID_GYM_BOY, Common_Movement_FacePlayer
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	playbgm MUS_FOLLOW_ME, FALSE
 	playse SE_PIN
 	applymovement LOCALID_GYM_BOY, Common_Movement_ExclamationMark
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	applymovement LOCALID_GYM_BOY, Common_Movement_Delay48
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	compare VAR_0x8008, 0
 	call_if_eq PetalburgCity_EventScript_BoyApproachPlayer0
 	compare VAR_0x8008, 1
@@ -209,63 +209,63 @@ PetalburgCity_EventScript_ShowGymToPlayer:: @ 814B866
 	msgbox PetalburgCity_Text_ThisIsPetalburgGym, MSGBOX_DEFAULT
 	applymovement LOCALID_GYM_BOY, Common_Movement_WalkInPlaceFasterRight
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterRight
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	msgbox PetalburgCity_Text_ThisIsGymSign, MSGBOX_DEFAULT
 	closemessage
 	applymovement LOCALID_GYM_BOY, PetalburgCity_Movement_BoyWalkAway
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	fadedefaultbgm
 	releaseall
 	end
 
 PetalburgCity_EventScript_BoyApproachPlayer0:: @ 814B91B
 	applymovement LOCALID_GYM_BOY, PetalburgCity_Movement_BoyApproachPlayer0
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterDown
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 PetalburgCity_EventScript_BoyApproachPlayer1:: @ 814B930
 	applymovement LOCALID_GYM_BOY, PetalburgCity_Movement_BoyApproachPlayer1
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 PetalburgCity_EventScript_BoyApproachPlayer2:: @ 814B93B
 	applymovement LOCALID_GYM_BOY, PetalburgCity_Movement_BoyApproachPlayer2
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterUp
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 PetalburgCity_EventScript_BoyApproachPlayer3:: @ 814B950
 	applymovement LOCALID_GYM_BOY, PetalburgCity_Movement_BoyApproachPlayer3
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterUp
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 PetalburgCity_EventScript_LeadPlayerToGym0:: @ 814B965
 	applymovement LOCALID_GYM_BOY, PetalburgCity_Movement_BoyWalkToGym0
 	applymovement LOCALID_PLAYER, PetalburgCity_Movement_PlayerWalkToGym0
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 PetalburgCity_EventScript_LeadPlayerToGym1:: @ 814B977
 	applymovement LOCALID_GYM_BOY, PetalburgCity_Movement_BoyWalkToGym1
 	applymovement LOCALID_PLAYER, PetalburgCity_Movement_PlayerWalkToGym1
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 PetalburgCity_EventScript_LeadPlayerToGym2:: @ 814B989
 	applymovement LOCALID_GYM_BOY, PetalburgCity_Movement_BoyWalkToGym2
 	applymovement LOCALID_PLAYER, PetalburgCity_Movement_PlayerWalkToGym2
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 PetalburgCity_EventScript_LeadPlayerToGym3:: @ 814B99B
 	applymovement LOCALID_GYM_BOY, PetalburgCity_Movement_BoyWalkToGym3
 	applymovement LOCALID_PLAYER, PetalburgCity_Movement_PlayerWalkToGym3
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 @ 814B9AD

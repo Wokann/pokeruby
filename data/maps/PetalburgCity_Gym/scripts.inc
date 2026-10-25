@@ -75,13 +75,13 @@ PetalburgCity_Gym_EventScript_ReturnFromWallyTutorial:: @ 815456C
 	closemessage
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterDown
 	applymovement LOCALID_PETALBURG_GYM_WALLY, PetalburgCity_Gym_Movement_WallyExitGym
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	playse SE_EXIT
 	removeobject LOCALID_PETALBURG_GYM_WALLY
 	setflag FLAG_HIDE_PETALBURG_CITY_WALLY
 	delay 30
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterUp
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	msgbox PetalburgCity_Gym_Text_DadGoCollectBadges, MSGBOX_DEFAULT
 	setvar VAR_PETALBURG_GYM_STATE, 2
 	releaseall
@@ -212,100 +212,100 @@ PetalburgCity_Gym_EventScript_BeginWallyTutorial:: @ 8154669
 PetalburgCity_Gym_EventScript_WallyArriveSouth:: @ 81547EE
 	applymovement LOCALID_PETALBURG_GYM_NORMAN, Common_Movement_WalkInPlaceFasterDown
 	applymovement LOCALID_PETALBURG_GYM_WALLY, PetalburgCity_Gym_Movement_WallyArrive
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 PetalburgCity_Gym_EventScript_WallyArriveNorth:: @ 8154800
 	applymovement LOCALID_PETALBURG_GYM_WALLY, PetalburgCity_Gym_Movement_WallyArriveNorth
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	applymovement LOCALID_PETALBURG_GYM_NORMAN, Common_Movement_WalkInPlaceFasterRight
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterRight
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 PetalburgCity_Gym_EventScript_WallyArriveWestEast:: @ 815481C
 	applymovement LOCALID_PETALBURG_GYM_NORMAN, Common_Movement_WalkInPlaceFasterDown
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterDown
 	applymovement LOCALID_PETALBURG_GYM_WALLY, PetalburgCity_Gym_Movement_WallyArrive
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 PetalburgCity_Gym_EventScript_ExitGymWithWallySouth:: @ 8154835
 	applymovement LOCALID_PETALBURG_GYM_NORMAN, Common_Movement_WalkInPlaceFasterDown
 	applymovement LOCALID_PETALBURG_GYM_WALLY, PetalburgCity_Gym_Movement_WallyExitSouthWest
 	applymovement LOCALID_PLAYER, PetalburgCity_Gym_Movement_PlayerExitWithWallySouth
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 PetalburgCity_Gym_EventScript_ExitGymWithWallyNorth:: @ 815484E
 	applymovement LOCALID_PETALBURG_GYM_WALLY, PetalburgCity_Gym_Movement_WallyExitNorth
 	applymovement LOCALID_PLAYER, PetalburgCity_Gym_Movement_PlayerExitWithWallyNorth
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 PetalburgCity_Gym_EventScript_ExitGymWithWallyWest:: @ 8154860
 	applymovement LOCALID_PETALBURG_GYM_WALLY, PetalburgCity_Gym_Movement_WallyExitSouthWest
 	applymovement LOCALID_PLAYER, PetalburgCity_Gym_Movement_PlayerExitWithWallyWest
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 PetalburgCity_Gym_EventScript_ExitGymWithWallyEast:: @ 8154872
 	applymovement LOCALID_PETALBURG_GYM_WALLY, PetalburgCity_Gym_Movement_WallyExitEast
 	applymovement LOCALID_PLAYER, PetalburgCity_Gym_Movement_PlayerExitWithWallyEast
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 PetalburgCity_Gym_EventScript_NormanAddressPlayerSouth:: @ 8154884
 	applymovement LOCALID_PETALBURG_GYM_NORMAN, Common_Movement_WalkInPlaceFasterUp
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 PetalburgCity_Gym_EventScript_NormanAddressPlayerNorth:: @ 815488F
 	applymovement LOCALID_PETALBURG_GYM_NORMAN, Common_Movement_WalkInPlaceFasterDown
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterUp
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 PetalburgCity_Gym_EventScript_NormanAddressPlayerWest:: @ 81548A1
 	applymovement LOCALID_PETALBURG_GYM_NORMAN, Common_Movement_WalkInPlaceFasterRight
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterLeft
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 PetalburgCity_Gym_EventScript_NormanAddressPlayerEast:: @ 81548B3
 	applymovement LOCALID_PETALBURG_GYM_NORMAN, Common_Movement_WalkInPlaceFasterLeft
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterRight
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 PetalburgCity_Gym_EventScript_NormanAddressWallySouth:: @ 81548C5
 	applymovement LOCALID_PETALBURG_GYM_NORMAN, Common_Movement_WalkInPlaceFasterDown
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 PetalburgCity_Gym_EventScript_NormanAddressWallyNorth:: @ 81548D0
 	applymovement LOCALID_PETALBURG_GYM_NORMAN, Common_Movement_WalkInPlaceFasterRight
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 PetalburgCity_Gym_EventScript_NormanAddressWallyWest:: @ 81548DB
 	applymovement LOCALID_PETALBURG_GYM_NORMAN, Common_Movement_WalkInPlaceFasterDown
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 PetalburgCity_Gym_EventScript_NormanAddressWallyEast:: @ 81548E6
 	applymovement LOCALID_PETALBURG_GYM_NORMAN, Common_Movement_WalkInPlaceFasterDown
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 PetalburgCity_Gym_EventScript_WallyFacePlayer:: @ 81548F1
 	applymovement LOCALID_PETALBURG_GYM_WALLY, Common_Movement_FacePlayer
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 PetalburgCity_Gym_EventScript_WallyFaceDown:: @ 81548FC
 	applymovement LOCALID_PETALBURG_GYM_WALLY, Common_Movement_WalkInPlaceFasterDown
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 PetalburgCity_Gym_EventScript_NormanNoBadges:: @ 8154907
@@ -333,7 +333,7 @@ PetalburgCity_Gym_EventScript_NormanFaceDoorSouth:: @ 815492F
 
 PetalburgCity_Gym_EventScript_NormanFaceDoorNorth:: @ 8154930
 	applymovement LOCALID_PETALBURG_GYM_NORMAN, Common_Movement_WalkInPlaceFasterDown
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 PetalburgCity_Gym_EventScript_NormanFaceDoorWest:: @ 815493B
@@ -432,42 +432,42 @@ PetalburgCity_Gym_EventScript_GiveFacade2:: @ 8154A2C
 
 PetalburgCity_Gym_EventScript_154ABC:: @ 8154ABC
 	applymovement LOCALID_PETALBURG_GYM_NORMAN, Common_Movement_WalkInPlaceFasterUp
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 PetalburgCity_Gym_EventScript_154AC7:: @ 8154AC7
 	applymovement LOCALID_PETALBURG_GYM_NORMAN, Common_Movement_WalkInPlaceFasterDown
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 PetalburgCity_Gym_EventScript_154AD2:: @ 8154AD2
 	applymovement LOCALID_PETALBURG_GYM_NORMAN, Common_Movement_WalkInPlaceFasterLeft
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 PetalburgCity_Gym_EventScript_154ADD:: @ 8154ADD
 	applymovement LOCALID_PETALBURG_GYM_NORMAN, Common_Movement_WalkInPlaceFasterRight
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 PetalburgCity_Gym_EventScript_154AE8:: @ 8154AE8
 	applymovement LOCALID_PETALBURG_GYM_NORMAN, Common_Movement_WalkInPlaceFasterDown
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 PetalburgCity_Gym_EventScript_154AF3:: @ 8154AF3
 	applymovement LOCALID_PETALBURG_GYM_NORMAN, Common_Movement_WalkInPlaceFasterUp
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 PetalburgCity_Gym_EventScript_154AFE:: @ 8154AFE
 	applymovement LOCALID_PETALBURG_GYM_NORMAN, Common_Movement_WalkInPlaceFasterRight
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 PetalburgCity_Gym_EventScript_154B09:: @ 8154B09
 	applymovement LOCALID_PETALBURG_GYM_NORMAN, Common_Movement_WalkInPlaceFasterLeft
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 PetalburgCity_Gym_Movement_Unused: @ 8154B14
