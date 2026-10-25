@@ -10,7 +10,7 @@ EventScript_FallDownHole:: @ 81C6BC5
 	lockall
 	delay 20
 	applymovement LOCALID_PLAYER, Movement_SetInvisible
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	playse SE_FALL
 	delay 60
 	warphole MAP_UNDEFINED
@@ -21,7 +21,7 @@ EventScript_FallDownHoleMtPyre:: @ 81C6BDE
 	lockall
 	delay 20
 	applymovement LOCALID_PLAYER, Movement_SetInvisible
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	playse SE_FALL
 	delay 60
 	special DoFallWarp
