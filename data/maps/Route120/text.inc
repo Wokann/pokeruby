@@ -61,8 +61,8 @@ Kecleon_Text_UseDevonScopeMonAttacked:: @ 8171BF6
 
 Route120_Text_RouteSignFortree:: @ 8171C5E
 	.string "ROUTE 120\n"
-	.string "{0x7B} FORTREE CITY$"
+	.string "{LEFT_ARROW} FORTREE CITY$"
 
 Route120_Text_RouteSign121:: @ 8171C77
-	.string "{0x7C} ROUTE 121\n"
-	.string "{0x7B} ROUTE 120$"
+	.string "{RIGHT_ARROW} ROUTE 121\n"
+	.string "{LEFT_ARROW} ROUTE 120$"
