@@ -995,7 +995,7 @@
 	@ Copies the string at offset to the specified buffer.
 	.macro bufferstring stringVarId:req, text:req
 	.byte SCR_OP_BUFFERSTRING
-	.byte \stringVarId
+	stringvar \stringVarId
 	.4byte \text
 	.endm
 
