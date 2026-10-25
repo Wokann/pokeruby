@@ -22,13 +22,13 @@ Route121_EventScript_151B25:: @ 8151B25
 	lockall
 	msgbox Route121_Text_OkayMoveOutToMtPyre, MSGBOX_DEFAULT
 	closemessage
-	applymovement 12, Route121_Movement_Grunt1Exit
-	applymovement 13, Route121_Movement_Grunt2Exit
-	applymovement 14, Route121_Movement_Grunt3Exit
+	applymovement LOCALID_ROUTE121_GRUNT_1, Route121_Movement_Grunt1Exit
+	applymovement LOCALID_ROUTE121_GRUNT_2, Route121_Movement_Grunt2Exit
+	applymovement LOCALID_ROUTE121_GRUNT_3, Route121_Movement_Grunt3Exit
 	waitmovement 0
-	removeobject 12
-	removeobject 13
-	removeobject 14
+	removeobject LOCALID_ROUTE121_GRUNT_1
+	removeobject LOCALID_ROUTE121_GRUNT_2
+	removeobject LOCALID_ROUTE121_GRUNT_3
 	setvar VAR_ROUTE121_STATE, 1
 	releaseall
 	end
@@ -74,7 +74,7 @@ Route121_EventScript_Vanessa:: @ 8151B72
 Route121_EventScript_Walter:: @ 8151B89
 	trainerbattle_single TRAINER_WALTER_1, Route121_Text_WalterIntro, Route121_Text_WalterDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	compare VAR_RESULT, 1
+	compare VAR_RESULT, TRUE
 	goto_if_eq Route121_EventScript_RematchWalter
 	msgbox Route121_Text_WalterPostBattle, MSGBOX_AUTOCLOSE
 	end
@@ -102,7 +102,7 @@ Route121_EventScript_Joy:: @ 8151BF9
 Route121_EventScript_Jessica:: @ 8151C14
 	trainerbattle_single TRAINER_JESSICA_1, Route121_Text_JessicaIntro, Route121_Text_JessicaDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	compare VAR_RESULT, 1
+	compare VAR_RESULT, TRUE
 	goto_if_eq Route121_EventScript_RematchJessica
 	msgbox Route121_Text_JessicaPostBattle, MSGBOX_AUTOCLOSE
 	end
