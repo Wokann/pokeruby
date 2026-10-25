@@ -39,7 +39,7 @@ Route112_EventScript_Brice:: @ 8150549
 Route112_EventScript_Trent:: @ 8150560
 	trainerbattle_single TRAINER_TRENT_1, Route112_Text_TrentIntro, Route112_Text_TrentDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	compare VAR_RESULT, 1
+	compare VAR_RESULT, TRUE
 	goto_if_eq Route112_EventScript_RematchTrent
 	msgbox Route112_Text_TrentPostBattle, MSGBOX_AUTOCLOSE
 	end
