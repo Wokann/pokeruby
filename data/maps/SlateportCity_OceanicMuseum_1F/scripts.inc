@@ -19,14 +19,14 @@ SlateportCity_OceanicMuseum_1F_EventScript_EntranceAttendant:: @ 8155ADB
 SlateportCity_OceanicMuseum_1F_EventScript_PayEntranceFeeLeft:: @ 8155AE4
 	lockall
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterLeft
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	goto SlateportCity_OceanicMuseum_1F_EventScript_PayEntranceFee
 	end
 
 SlateportCity_OceanicMuseum_1F_EventScript_PayEntranceFeeRight:: @ 8155AF5
 	lockall
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterRight
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	goto SlateportCity_OceanicMuseum_1F_EventScript_PayEntranceFee
 	end
 
@@ -39,15 +39,15 @@ SlateportCity_OceanicMuseum_1F_EventScript_PayEntranceFee:: @ 8155B06
 	closemessage
 	hidemoneybox 0, 0
 	applymovement LOCALID_PLAYER, SlateportCity_OceanicMuseum_1F_Movement_PushPlayerBackFromCounter
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	releaseall
 	end
 
 SlateportCity_OceanicMuseum_1F_EventScript_CheckMoneyForFee:: @ 8155B2D
-	checkmoney 50, 0
+	checkmoney 50, FALSE
 	compare VAR_RESULT, FALSE
 	goto_if_eq SlateportCity_OceanicMuseum_1F_EventScript_NotEnoughMoney
-	removemoney 50, 0
+	removemoney 50, FALSE
 	updatemoneybox 0, 0
 	nop
 	msgbox SlateportCity_OceanicMuseum_1F_Text_PleaseEnjoyYourself, MSGBOX_DEFAULT
@@ -62,7 +62,7 @@ SlateportCity_OceanicMuseum_1F_EventScript_NotEnoughMoney:: @ 8155B5A
 	closemessage
 	hidemoneybox 0, 0
 	applymovement LOCALID_PLAYER, SlateportCity_OceanicMuseum_1F_Movement_PushPlayerBackFromCounter
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	releaseall
 	end
 
@@ -159,9 +159,9 @@ SlateportCity_OceanicMuseum_1F_EventScript_FamiliarGrunt:: @ 8155C3A
 	delay 8
 	playse SE_PIN
 	applymovement LOCALID_OCEANIC_MUSEUM_FAMILIAR_GRUNT, Common_Movement_ExclamationMark
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	applymovement LOCALID_OCEANIC_MUSEUM_FAMILIAR_GRUNT, Common_Movement_Delay48
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	msgbox SlateportCity_OceanicMuseum_1F_Text_RememberMeTakeThis, MSGBOX_DEFAULT
 	giveitem ITEM_TM_THIEF
 	compare VAR_RESULT, FALSE
@@ -177,7 +177,7 @@ SlateportCity_OceanicMuseum_1F_EventScript_FamiliarGrunt:: @ 8155C3A
 
 SlateportCity_OceanicMuseum_1F_EventScript_FamiliarGruntExitNorth:: @ 8155C98
 	applymovement LOCALID_OCEANIC_MUSEUM_FAMILIAR_GRUNT, SlateportCity_OceanicMuseum_1F_Movement_FamiliarGruntExitNorth
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	setflag FLAG_HIDE_SCARED_GRUNT_OCEANIC_MUSEUM
 	playse SE_EXIT
 	removeobject LOCALID_OCEANIC_MUSEUM_FAMILIAR_GRUNT
@@ -186,7 +186,7 @@ SlateportCity_OceanicMuseum_1F_EventScript_FamiliarGruntExitNorth:: @ 8155C98
 
 SlateportCity_OceanicMuseum_1F_EventScript_FamiliarGruntExitSouth:: @ 8155CAD
 	applymovement LOCALID_OCEANIC_MUSEUM_FAMILIAR_GRUNT, SlateportCity_OceanicMuseum_1F_Movement_FamiliarGruntExit
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	setflag FLAG_HIDE_SCARED_GRUNT_OCEANIC_MUSEUM
 	playse SE_EXIT
 	removeobject LOCALID_OCEANIC_MUSEUM_FAMILIAR_GRUNT
