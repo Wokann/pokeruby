@@ -3,11 +3,11 @@ Route117_EventScript_DaycareMan:: @ 81B222D
 	faceplayer
 	special GetDaycareMonNicknames
 	specialvar VAR_RESULT, GetDaycareState
-	compare VAR_RESULT, 1
+	compare VAR_RESULT, DAYCARE_EGG_WAITING
 	goto_if_eq Route117_EventScript_DaycareEggWaiting
-	compare VAR_RESULT, 2
+	compare VAR_RESULT, DAYCARE_ONE_MON
 	goto_if_eq Route117_EventScript_CheckOnOneMon
-	compare VAR_RESULT, 3
+	compare VAR_RESULT, DAYCARE_TWO_MONS
 	goto_if_eq Route117_EventScript_CheckOnTwoMons
 	msgbox Route117_Text_SeeWifeIfYoudLikeMeToRaiseMon, MSGBOX_DEFAULT
 	release
@@ -28,7 +28,7 @@ Route117_EventScript_DaycareEggWaiting:: @ 81B2262
 
 Route117_EventScript_DaycareAcceptEgg:: @ 81B2298
 	specialvar VAR_RESULT, CalculatePlayerPartyCount
-	compare VAR_RESULT, 6
+	compare VAR_RESULT, PARTY_SIZE
 	goto_if_ne Route117_EventScript_DaycareReceiveEgg
 	msgbox Route117_Text_YouHaveNoRoomForIt, MSGBOX_DEFAULT
 	release
@@ -48,7 +48,7 @@ Route117_EventScript_DaycareReceiveEgg:: @ 81B22B2
 
 Route117_EventScript_CheckMonReceivedMail:: @ 81B22CD
 	specialvar VAR_RESULT, CheckDaycareMonReceivedMail
-	compare VAR_RESULT, 1
+	compare VAR_RESULT, TRUE
 	call_if_eq Route117_EventScript_MonReceivedMail
 	return
 
@@ -82,11 +82,11 @@ Route117_PokemonDayCare_EventScript_DaycareWoman:: @ 81B2327
 	lock
 	faceplayer
 	specialvar VAR_RESULT, GetDaycareState
-	compare VAR_RESULT, 1
+	compare VAR_RESULT, DAYCARE_EGG_WAITING
 	goto_if_eq Route117_PokemonDayCare_EventScript_EggWaiting
-	compare VAR_RESULT, 2
+	compare VAR_RESULT, DAYCARE_ONE_MON
 	goto_if_eq Route117_PokemonDayCare_EventScript_OneMonInDaycare
-	compare VAR_RESULT, 3
+	compare VAR_RESULT, DAYCARE_TWO_MONS
 	goto_if_eq Route117_PokemonDayCare_EventScript_TwoMonsInDaycare
 	msgbox Route117_PokemonDayCare_Text_WouldYouLikeUsToRaiseAMon, MSGBOX_YESNO
 	compare VAR_RESULT, YES
@@ -103,20 +103,20 @@ Route117_PokemonDayCare_EventScript_GiveMonToRaise:: @ 81B236C
 	fadescreen FADE_TO_BLACK
 	special ChooseSendDaycareMon
 	waitstate
-	compare VAR_0x8004, 255
+	compare VAR_0x8004, PARTY_NOTHING_CHOSEN
 	goto_if_eq Route117_PokemonDayCare_EventScript_ComeAgain
 	specialvar VAR_RESULT, CountPartyAliveNonEggMons_IgnoreVar0x8004Slot
 	compare VAR_RESULT, 0
 	goto_if_eq Route117_PokemonDayCare_EventScript_OnlyOneAliveMon
 	specialvar VAR_0x8005, GetSelectedMonNicknameAndSpecies
 	waitse
-	playmoncry VAR_0x8005, 0
+	playmoncry VAR_0x8005, CRY_MODE_NORMAL
 	msgbox Route117_PokemonDayCare_Text_WellRaiseYourMon, MSGBOX_DEFAULT
 	waitmoncry
 	special StoreSelectedPokemonInDaycare
 	incrementgamestat GAME_STAT_USED_DAYCARE
 	specialvar VAR_RESULT, GetDaycareState
-	compare VAR_RESULT, 2
+	compare VAR_RESULT, DAYCARE_ONE_MON
 	goto_if_eq Route117_PokemonDayCare_EventScript_CanRaiseOneMore
 	release
 	end
@@ -173,16 +173,16 @@ Route117_PokemonDayCare_EventScript_OneMonInDaycare:: @ 81B242B
 
 Route117_PokemonDayCare_EventScript_TryRetrieveMon:: @ 81B2469
 	specialvar VAR_RESULT, CalculatePlayerPartyCount
-	compare VAR_RESULT, 6
+	compare VAR_RESULT, PARTY_SIZE
 	goto_if_eq Route117_PokemonDayCare_EventScript_NoRoom
 	specialvar VAR_RESULT, GetDaycareState
 	setvar VAR_0x8004, 0
-	compare VAR_RESULT, 2
+	compare VAR_RESULT, DAYCARE_ONE_MON
 	goto_if_eq Route117_PokemonDayCare_EventScript_CostPrompt
 	special ShowDaycareLevelMenu
 	waitstate
 	copyvar VAR_0x8004, VAR_RESULT
-	compare VAR_RESULT, 2
+	compare VAR_RESULT, DAYCARE_EXITED_LEVEL_MENU
 	goto_if_eq Route117_PokemonDayCare_EventScript_ComeAgain
 	goto Route117_PokemonDayCare_EventScript_CostPrompt
 	end
@@ -197,25 +197,25 @@ Route117_PokemonDayCare_EventScript_CostPrompt:: @ 81B24A8
 
 Route117_PokemonDayCare_EventScript_CheckEnoughMoney:: @ 81B24C4
 	specialvar VAR_RESULT, IsEnoughForCostInVar0x8005
-	compare VAR_RESULT, 1
+	compare VAR_RESULT, TRUE
 	goto_if_eq Route117_PokemonDayCare_EventScript_RetrieveMon
 	msgbox Route117_PokemonDayCare_Text_NotEnoughMoney, MSGBOX_DEFAULT
 	release
 	end
 
 Route117_PokemonDayCare_EventScript_RetrieveMon:: @ 81B24DE
-	applymovement 1, Route117_PokemonDayCare_Movement_RetrieveDaycareMon
-	waitmovement 0
+	applymovement LOCALID_DAYCARE_LADY, Route117_PokemonDayCare_Movement_RetrieveDaycareMon
+	waitmovement LOCALID_NONE
 	specialvar VAR_RESULT, TakePokemonFromDaycare
 	special SubtractMoneyFromVar0x8005
 	playse SE_SHOP
 	msgbox Route117_PokemonDayCare_Text_HeresYourMon, MSGBOX_DEFAULT
 	waitse
-	playmoncry VAR_RESULT, 0
+	playmoncry VAR_RESULT, CRY_MODE_NORMAL
 	msgbox Route117_PokemonDayCare_Text_TookBackMon, MSGBOX_DEFAULT
 	waitmoncry
 	specialvar VAR_RESULT, GetDaycareState
-	compare VAR_RESULT, 2
+	compare VAR_RESULT, DAYCARE_ONE_MON
 	goto_if_eq Route117_PokemonDayCare_EventScript_AskRetrieveOtherMon
 	goto Route117_PokemonDayCare_EventScript_ComeAgain
 	end
@@ -273,7 +273,7 @@ Route117_PokemonDayCare_EventScript_TwoMonsInDaycare:: @ 81B2558
 Route117_PokemonDayCare_EventScript_UnusedRetrieveMon:: @ 81B2591
 	special ShowDaycareLevelMenu
 	waitstate
-	compare VAR_RESULT, 2
+	compare VAR_RESULT, DAYCARE_EXITED_LEVEL_MENU
 	goto_if_eq Route117_PokemonDayCare_EventScript_ComeAgain
 	copyvar VAR_0x8004, VAR_RESULT
 	specialvar VAR_RESULT, TakePokemonFromDaycare

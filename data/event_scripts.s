@@ -5,6 +5,7 @@
 #include "constants/coins.h"
 #include "constants/comparison_operators.h"
 #include "constants/contest.h"
+#include "constants/daycare.h"
 #include "constants/decorations.h"
 #include "constants/easy_chat.h"
 #include "constants/field_effects.h"
