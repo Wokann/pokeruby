@@ -1072,6 +1072,13 @@
 #define EC_WORD_UGLY           (EC_GROUP_TRENDY_SAYING << 9) | 0x20
 #define NUM_TRENDY_SAYINGS                                                 33
 
+// Special Berry Masters Wife phrases
+#define NOT_SPECIAL_PHRASE          0
+#define PHRASE_GREAT_BATTLE         1
+#define PHRASE_CHALLENGE_CONTEST    2
+#define PHRASE_OVERWHELMING_LATIAS  3
+#define PHRASE_COOL_LATIOS          4
+
 #define EC_NUM_ALPHABET_GROUPS 27 // 26 (1 for each letter) + 1 (Others)
 #define EC_MASK_BITS 9
 #define EC_MASK_GROUP ((1 << (16 - EC_MASK_BITS)) - 1)
