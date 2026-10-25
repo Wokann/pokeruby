@@ -905,7 +905,7 @@ Common_EventScript_StopBrineysBoatMusic:: @ 81A02EF
 Common_EventScript_FerryDepart:: @ 81A040E
 	delay 60
 	applymovement VAR_0x8004, Movement_FerryDepart
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 Movement_FerryDepart:: @ 81A041C
@@ -942,11 +942,11 @@ RusturfTunnel_EventScript_SetRusturfTunnelOpen:: @ 81A0442
 EventScript_UnusedBoardFerry:
 	delay 30
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterUp
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	showobjectat LOCALID_PLAYER, 0
 	delay 30
 	applymovement LOCALID_PLAYER, Movement_UnusedBoardFerry
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	delay 30
 	return
 
