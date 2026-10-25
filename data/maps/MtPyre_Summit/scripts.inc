@@ -44,9 +44,9 @@ MtPyre_Summit_EventScript_15D4E1:: @ 815D4E1
 	closemessage
 	fadescreen FADE_TO_BLACK
 	removeobject 2
-	removeobject 4
-	removeobject 5
-	removeobject 6
+	removeobject LOCALID_MT_PYRE_SUMMIT_GRUNT_1
+	removeobject LOCALID_MT_PYRE_SUMMIT_GRUNT_2
+	removeobject LOCALID_MT_PYRE_SUMMIT_GRUNT_3
 	setflag FLAG_HIDE_LEADER_MT_PYRE_SUMMIT
 	setflag FLAG_HIDE_GRUNTS_MT_PYRE_SUMMIT
 	fadescreen FADE_FROM_BLACK
@@ -91,19 +91,19 @@ MtPyre_Summit_EventScript_15D59F:: @ 815D59F
 	return
 
 MtPyre_Summit_EventScript_OldLadyApproachPlayer0:: @ 815D5AA
-	applymovement 3, MtPyre_Summit_Movement_OldLadyApproachPlayer0
+	applymovement LOCALID_MT_PYRE_SUMMIT_OLD_LADY, MtPyre_Summit_Movement_OldLadyApproachPlayer0
 	waitmovement 0
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterRight
 	waitmovement 0
 	return
 
 MtPyre_Summit_EventScript_OldLadyApproachPlayer1:: @ 815D5BF
-	applymovement 3, MtPyre_Summit_Movement_OldLadyApproachPlayer1
+	applymovement LOCALID_MT_PYRE_SUMMIT_OLD_LADY, MtPyre_Summit_Movement_OldLadyApproachPlayer1
 	waitmovement 0
 	return
 
 MtPyre_Summit_EventScript_OldLadyApproachPlayer2:: @ 815D5CA
-	applymovement 3, MtPyre_Summit_Movement_OldLadyApproachPlayer2
+	applymovement LOCALID_MT_PYRE_SUMMIT_OLD_LADY, MtPyre_Summit_Movement_OldLadyApproachPlayer2
 	waitmovement 0
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterLeft
 	waitmovement 0
