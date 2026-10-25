@@ -10,17 +10,17 @@ Route111_EventScript_SecretPowerMan:: @ 81A3858
 
 Route111_EventScript_GiveSecretPower:: @ 81A3877
 	giveitem ITEM_TM_SECRET_POWER
-	compare VAR_RESULT, 0
+	compare VAR_RESULT, FALSE
 	goto_if_eq Route111_EventScript_NoRoomForSecretPower
 	msgbox Route111_Text_ExplainSecretPower, MSGBOX_DEFAULT
 	closemessage
 	setflag FLAG_RECEIVED_SECRET_POWER
 	clearflag FLAG_HIDE_SLATEPORT_CITY_TM_SALESMAN
-	compare VAR_FACING, 3
+	compare VAR_FACING, DIR_WEST
 	call_if_eq Route111_EventScript_SecretPowerManExit
-	compare VAR_FACING, 4
+	compare VAR_FACING, DIR_EAST
 	call_if_eq Route111_EventScript_SecretPowerManExit
-	compare VAR_FACING, 2
+	compare VAR_FACING, DIR_NORTH
 	call_if_eq Route111_EventScript_SecretPowerManExitNorth
 	removeobject VAR_LAST_TALKED
 	release
@@ -28,12 +28,12 @@ Route111_EventScript_GiveSecretPower:: @ 81A3877
 
 Route111_EventScript_SecretPowerManExit:: @ 81A38C3
 	applymovement VAR_LAST_TALKED, Route111_Movement_SecretPowerManExit
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 Route111_EventScript_SecretPowerManExitNorth:: @ 81A38CE
 	applymovement VAR_LAST_TALKED, Route111_Movement_SecretPowerManExitNorth
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 Route111_EventScript_NoRoomForSecretPower:: @ 81A38D9
