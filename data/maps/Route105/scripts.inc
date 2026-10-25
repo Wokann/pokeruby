@@ -7,8 +7,8 @@ Route105_OnLoad:: @ 814F29E
 	end
 
 Route105_CloseRegiEntrance:: @ 814F2A8
-	setmetatile 9, 19, METATILE_General_RockWall_RockBase, 1
-	setmetatile 9, 20, METATILE_General_RockWall_SandBase, 1
+	setmetatile 9, 19, METATILE_General_RockWall_RockBase, TRUE
+	setmetatile 9, 20, METATILE_General_RockWall_SandBase, TRUE
 	return
 
 Route105_EventScript_Foster:: @ 814F2BB
