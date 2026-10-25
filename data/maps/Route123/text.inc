@@ -14,11 +14,11 @@ Route123_Text_CheckTreesWithMyGrassMon:: @ 8171E34
 	.string "POKéMON. I'm like a tree doctor.$"
 
 Route123_Text_RouteSign:: @ 8171E76
-	.string "{0x7C} ROUTE 123\n"
-	.string "{0x7B} ROUTE 118$"
+	.string "{RIGHT_ARROW} ROUTE 123\n"
+	.string "{LEFT_ARROW} ROUTE 118$"
 
 Route123_Text_RouteSignMtPyre:: @ 8171E8E
-	.string "{0x79} MT. PYRE\n"
+	.string "{UP_ARROW} MT. PYRE\n"
 	.string "“Forbidden to the faint of heart.”$"
 
 Route123_Text_BerryMastersHouse:: @ 8171EBC
