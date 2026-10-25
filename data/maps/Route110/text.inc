@@ -170,7 +170,7 @@ Route110_Text_AcroBikesDoNotQualify:: @ 816F2C4
 
 Route110_Text_SlateportCitySign:: @ 816F381
 	.string "ROUTE 110\n"
-	.string "{0x7A} SLATEPORT CITY$"
+	.string "{DOWN_ARROW} SLATEPORT CITY$"
 
 Route110_Text_CyclingRoadSign:: @ 816F39C
 	.string "SEASIDE CYCLING ROAD$"
@@ -181,14 +181,14 @@ Route110_Text_16F3B1:: @ 816F3B1
 
 Route110_Text_Route103Sign:: @ 816F3E9
 	.string "ROUTE 110\n"
-	.string "{0x7B} ROUTE 103$"
+	.string "{LEFT_ARROW} ROUTE 103$"
 
 Route110_Text_SeasideParkingSign:: @ 816F3FF
 	.string "SEASIDE PARKING$"
 
 Route110_Text_MauvilleCitySign:: @ 816F40F
 	.string "ROUTE 110\n"
-	.string "{0x79} MAUVILLE CITY$"
+	.string "{UP_ARROW} MAUVILLE CITY$"
 
 Route110_Text_TrainerTipsPrlzSleep:: @ 816F429
 	.string "TRAINER TIPS\p"
@@ -203,7 +203,7 @@ Route110_Text_TrainerTipsRegisterItems:: @ 816F4AE
 	.string "by pressing SELECT.$"
 
 Route110_Text_TrickHouseSign:: @ 816F4F7
-	.string "“Three steps {0x7C} and two steps {0x79}\n"
+	.string "“Three steps {RIGHT_ARROW} and two steps {UP_ARROW}\n"
 	.string "to reach the wondrous TRICK HOUSE.”$"
 
 Route110_Text_BestRecord:: @ 816F53A
