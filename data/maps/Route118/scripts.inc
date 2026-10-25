@@ -52,7 +52,7 @@ Route118_EventScript_StevenTrigger0:: @ 8150FAE
 	setvar VAR_0x8008, 0
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterUp
 	waitmovement 0
-	applymovement 19, Route118_Movement_StevenApproachLedge0
+	applymovement LOCALID_ROUTE118_STEVEN, Route118_Movement_StevenApproachLedge0
 	waitmovement 0
 	goto Route118_EventScript_StevenTrigger
 	end
@@ -70,14 +70,14 @@ Route118_EventScript_StevenTrigger2:: @ 8150FE4
 	setvar VAR_0x8008, 2
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterUp
 	waitmovement 0
-	applymovement 19, Route118_Movement_StevenApproachLedge2
+	applymovement LOCALID_ROUTE118_STEVEN, Route118_Movement_StevenApproachLedge2
 	waitmovement 0
 	goto Route118_EventScript_StevenTrigger
 	end
 
 Route118_EventScript_StevenTrigger:: @ 8151004
 	playse SE_LEDGE
-	applymovement 19, Route118_Movement_StevenJumpLedge
+	applymovement LOCALID_ROUTE118_STEVEN, Route118_Movement_StevenJumpLedge
 	waitmovement 0
 	delay 30
 	msgbox Route118_Text_StevenQuestions, MSGBOX_DEFAULT
@@ -89,22 +89,22 @@ Route118_EventScript_StevenTrigger:: @ 8151004
 	compare VAR_0x8008, 2
 	call_if_eq Route118_EventScript_StevenExit2
 	setvar VAR_ROUTE118_STATE, 1
-	removeobject 19
+	removeobject LOCALID_ROUTE118_STEVEN
 	releaseall
 	end
 
 Route118_EventScript_StevenExit0:: @ 8151048
-	applymovement 19, Route118_Movement_StevenExit0
+	applymovement LOCALID_ROUTE118_STEVEN, Route118_Movement_StevenExit0
 	waitmovement 0
 	return
 
 Route118_EventScript_StevenExit1:: @ 8151053
-	applymovement 19, Route118_Movement_StevenExit1
+	applymovement LOCALID_ROUTE118_STEVEN, Route118_Movement_StevenExit1
 	waitmovement 0
 	return
 
 Route118_EventScript_StevenExit2:: @ 815105E
-	applymovement 19, Route118_Movement_StevenExit2
+	applymovement LOCALID_ROUTE118_STEVEN, Route118_Movement_StevenExit2
 	waitmovement 0
 	return
 
@@ -161,7 +161,7 @@ Route118_Movement_StevenExit2:: @ 8151086
 Route118_EventScript_Rose:: @ 815108F
 	trainerbattle_single TRAINER_ROSE_1, Route118_Text_RoseIntro, Route118_Text_RoseDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	compare VAR_RESULT, 1
+	compare VAR_RESULT, TRUE
 	goto_if_eq Route118_EventScript_RematchRose
 	msgbox Route118_Text_RosePostBattle, MSGBOX_AUTOCLOSE
 	end
@@ -184,7 +184,7 @@ Route118_EventScript_Wade:: @ 81510E4
 Route118_EventScript_Dalton:: @ 81510FB
 	trainerbattle_single TRAINER_DALTON_1, Route118_Text_DaltonIntro, Route118_Text_DaltonDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	compare VAR_RESULT, 1
+	compare VAR_RESULT, TRUE
 	goto_if_eq Route118_EventScript_RematchDalton
 	msgbox Route118_Text_DaltonPostBattle, MSGBOX_AUTOCLOSE
 	end

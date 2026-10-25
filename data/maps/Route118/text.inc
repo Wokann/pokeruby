@@ -48,8 +48,8 @@ Route118_Text_CanCrossRiversWithSurf:: @ 8170FFE
 
 Route118_Text_RouteSignMauville:: @ 817108B
 	.string "ROUTE 118\n"
-	.string "{0x7B} MAUVILLE CITY$"
+	.string "{LEFT_ARROW} MAUVILLE CITY$"
 
 Route118_Text_RouteSign119:: @ 81710A5
 	.string "ROUTE 118\n"
-	.string "{0x79} ROUTE 119$"
+	.string "{UP_ARROW} ROUTE 119$"
