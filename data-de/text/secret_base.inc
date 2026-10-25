@@ -41,7 +41,7 @@ SecretBase_Text_RegistryInfo: @ 81A3AA2
 	.string "fernt, kann eine andere GEHEIMBASIS\l"
 	.string "diesen Platz einnehmen.\p"
 	.string "Bis zu 10 Orte können eingetragen\n"
-	.string "werden.{0xFC}Ì$"
+	.string "werden.{PAUSE_UNTIL_PRESS}$"
 
 SecretBase_Text_BattleTowerShield: @ 81A3B5B
 	.string "Ein Schild aus {STR_VAR_2}, welches zeigt,\n"
