@@ -8,7 +8,7 @@ ShoalCave_LowTideStairsRoom_OnLoad:: @ 815E39D
 
 ShoalCave_LowTideStairsRoom_EventScript_SetShoalItemMetatiles:: @ 815E3A3
 	goto_if_set FLAG_RECEIVED_SHOAL_SALT_3, ShoalCave_LowTideStairsRoom_EventScript_SetShoalItemMetatilesEnd
-	setmetatile 11, 11, METATILE_Cave_ShoalCave_DirtPile_Large, 1
+	setmetatile 11, 11, METATILE_Cave_ShoalCave_DirtPile_Large, TRUE
 	return
 
 ShoalCave_LowTideStairsRoom_EventScript_SetShoalItemMetatilesEnd:: @ 815E3B6
@@ -18,9 +18,9 @@ ShoalCave_LowTideStairsRoom_EventScript_ShoalSalt3:: @ 815E3B7
 	lockall
 	goto_if_set FLAG_RECEIVED_SHOAL_SALT_3, ShoalCave_LowTideStairsRoom_EventScript_ReceivedShoalSalt
 	giveitem ITEM_SHOAL_SALT
-	compare VAR_RESULT, 0
+	compare VAR_RESULT, FALSE
 	goto_if_eq Common_EventScript_ShowBagIsFull
-	setmetatile 11, 11, METATILE_Cave_ShoalCave_DirtPile_Small, 0
+	setmetatile 11, 11, METATILE_Cave_ShoalCave_DirtPile_Small, FALSE
 	special DrawWholeMapView
 	setflag FLAG_RECEIVED_SHOAL_SALT_3
 	releaseall
