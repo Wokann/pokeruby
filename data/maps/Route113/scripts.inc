@@ -4,7 +4,7 @@ Route113_MapScripts:: @ 81505CC
 	.byte 0
 
 Route113_OnResume:: @ 81505D7
-	setstepcallback 1
+	setstepcallback STEP_CB_ASH
 	end
 
 Route113_OnTransition:: @ 81505DA
@@ -61,7 +61,7 @@ Route113_EventScript_Dillon:: @ 8150652
 Route113_EventScript_Madeline:: @ 8150669
 	trainerbattle_single TRAINER_MADELINE_1, Route113_Text_MadelineIntro, Route113_Text_MadelineDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	compare VAR_RESULT, 1
+	compare VAR_RESULT, TRUE
 	goto_if_eq Route113_EventScript_RematchMadeline
 	msgbox Route113_Text_MadelinePostBattle, MSGBOX_AUTOCLOSE
 	end
@@ -74,7 +74,7 @@ Route113_EventScript_RematchMadeline:: @ 8150690
 Route113_EventScript_Lao:: @ 81506A7
 	trainerbattle_single TRAINER_LAO_1, Route113_Text_LaoIntro, Route113_Text_LaoDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	compare VAR_RESULT, 1
+	compare VAR_RESULT, TRUE
 	goto_if_eq Route113_EventScript_RematchLao
 	msgbox Route113_Text_LaoPostBattle, MSGBOX_AUTOCLOSE
 	end
