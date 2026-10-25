@@ -953,7 +953,7 @@
 	@ Writes the nickname of the Pokemon in slot slot (zero-indexed) of the player's party to the specified buffer. If an empty or invalid slot is specified, ten spaces ("") are written to the buffer.
 	.macro bufferpartymonnick stringVarId:req, slot:req
 	.byte SCR_OP_BUFFERPARTYMONNICK
-	.byte \stringVarId
+	stringvar \stringVarId
 	.2byte \slot
 	.endm
 
