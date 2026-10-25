@@ -1,35 +1,37 @@
+.set NUM_OPPONENTS, VAR_0x8009
+
 FallarborTown_ContestLobby_EventScript_BerryBlender2:: @ 81B7604
 	setvar VAR_0x8008, 4
-	setvar VAR_0x8009, 1
+	setvar NUM_OPPONENTS, 1
 	applymovement VAR_0x8008, BerryBlender_Movement_BlendLeaderWalkInPlace
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	goto FallarborTown_ContestLobby_EventScript_1B7681
 	end
 
 SlateportCity_ContestLobby_EventScript_BerryBlender1:: @ 81B761E
 	setvar VAR_0x8008, 2
-	setvar VAR_0x8009, 2
+	setvar NUM_OPPONENTS, 2
 	applymovement 6, Common_Movement_FaceOriginalDirection
 	applymovement VAR_0x8008, BerryBlender_Movement_BlendLeaderWalkInPlace
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	goto SlateportCity_ContestLobby_EventScript_1B7681
 	end
 
 VerdanturfTown_ContestLobby_EventScript_1B763F:: @ 81B763F
 	setvar VAR_0x8008, 2
-	setvar VAR_0x8009, 1
+	setvar NUM_OPPONENTS, 1
 	applymovement VAR_0x8008, BerryBlender_Movement_BlendLeaderWalkInPlace
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	goto VerdanturfTown_ContestLobby_EventScript_1B7681
 	end
 
 BerryBlender_EventScript_BerryBlender2:: @ 81B7659
 	setvar VAR_0x8008, 3
-	setvar VAR_0x8009, 3
+	setvar NUM_OPPONENTS, 3
 	applymovement 9, Common_Movement_FaceOriginalDirection
 	applymovement 10, Common_Movement_FaceOriginalDirection
 	applymovement VAR_0x8008, BerryBlender_Movement_BlendLeaderWalkInPlace
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	goto LilycoveCity_ContestLobby_EventScript_1B7681
 	end
 
@@ -47,10 +49,10 @@ VerdanturfTown_ContestLobby_EventScript_1B7681:: @ 81B7681
 
 FallarborTown_ContestLobby_EventScript_1B76A1:: @ 81B76A1
 	checkitem ITEM_POKEBLOCK_CASE, 1
-	compare VAR_RESULT, 0
+	compare VAR_RESULT, FALSE
 	goto_if_eq FallarborTown_ContestLobby_EventScript_1B7780
 	specialvar VAR_RESULT, PlayerHasBerries
-	compare VAR_RESULT, 0
+	compare VAR_RESULT, FALSE
 	goto_if_eq FallarborTown_ContestLobby_EventScript_1B770E
 	msgbox BerryBlender_Text_Excellent, MSGBOX_DEFAULT
 	specialvar VAR_RESULT, GetFirstFreePokeblockSlot
@@ -91,7 +93,7 @@ FallarborTown_ContestLobby_EventScript_1B7734:: @ 81B7734
 	end
 
 BerryBlender_EventScript_DoBerryBlending:: @ 81B7742
-	copyvar VAR_0x8004, VAR_0x8009
+	copyvar VAR_0x8004, NUM_OPPONENTS
 	fadescreen FADE_TO_BLACK
 	special DoBerryBlending
 	waitstate
@@ -145,9 +147,9 @@ VerdanturfTown_ContestLobby_EventScript_BerryBlendWithNPC:: @ 81B77B6
 	faceplayer
 	msgbox BerryBlender_Text_LoveMakingPokeblocks, MSGBOX_DEFAULT
 	specialvar VAR_RESULT, PlayerHasBerries
-	compare VAR_RESULT, 1
+	compare VAR_RESULT, TRUE
 	goto_if_eq FallarborTown_ContestLobby_EventScript_1B77DC
-	compare VAR_RESULT, 0
+	compare VAR_RESULT, FALSE
 	goto_if_eq FallarborTown_ContestLobby_EventScript_1B77E6
 	end
 
@@ -198,10 +200,10 @@ BerryBlender_EventScript_BerryBlender1:: @ 81B7835
 BerryBlender_EventScript_BerryBlenderLink:: @ 81B783B
 	lockall
 	specialvar VAR_RESULT, PlayerHasBerries
-	compare VAR_RESULT, 0
+	compare VAR_RESULT, FALSE
 	goto_if_eq BerryBlender_EventScript_LinkBlenderNoBerries
 	checkitem ITEM_POKEBLOCK_CASE, 1
-	compare VAR_RESULT, 0
+	compare VAR_RESULT, FALSE
 	goto_if_eq BerryBlender_EventScript_LinkBlenderNoCase
 	specialvar VAR_RESULT, GetFirstFreePokeblockSlot
 	compare VAR_RESULT, -1
@@ -225,21 +227,21 @@ BerryBlender_EventScript_LinkBlenderNoBerries:: @ 81B7897
 
 BerryBlender_EventScript_TryDoLinkBlender:: @ 81B78A1
 	call Common_EventScript_SaveGame
-	compare VAR_RESULT, 0
+	compare VAR_RESULT, FALSE
 	goto_if_eq BerryBlender_EventScript_CancelLinkBlender
 	message BerryBlender_Text_SearchingForFriends
 	waitmessage
 	special TryBerryBlenderLinkup
 	waitstate
-	compare VAR_RESULT, 1
+	compare VAR_RESULT, LINKUP_SUCCESS
 	goto_if_eq BerryBlender_EventScript_SpawnLinkPartners
-	compare VAR_RESULT, 2
+	compare VAR_RESULT, LINKUP_SOMEONE_NOT_READY
 	goto_if_eq BerryBlender_EventScript_CloseLinkNotReady
-	compare VAR_RESULT, 3
+	compare VAR_RESULT, LINKUP_DIFF_SELECTIONS
 	goto_if_eq BerryBlender_EventScript_CloseLinkDifferentSelections
-	compare VAR_RESULT, 5
+	compare VAR_RESULT, LINKUP_FAILED
 	goto_if_eq BerryBlender_EventScript_CloseLink
-	compare VAR_RESULT, 6
+	compare VAR_RESULT, LINKUP_CONNECTION_ERROR
 	goto_if_eq BerryBlender_EventScript_LinkError
 	end
 
@@ -261,10 +263,10 @@ BerryBlender_EventScript_FourPlayerLink:: @ 81B790F
 BerryBlender_EventScript_DoLinkBerryBlending:: @ 81B791D
 	setvar VAR_0x8004, 0
 	fadescreen FADE_TO_BLACK
-	removeobject 240
-	removeobject 239
-	removeobject 238
-	removeobject 237
+	removeobject LOCALID_BERRY_BLENDER_PLAYER_END
+	removeobject LOCALID_BERRY_BLENDER_PLAYER_END - 1
+	removeobject LOCALID_BERRY_BLENDER_PLAYER_END - 2
+	removeobject LOCALID_BERRY_BLENDER_PLAYER_END - 3
 	special DoBerryBlending
 	waitstate
 	releaseall
