@@ -9,9 +9,9 @@ EventScript_TryDoNormalTrainerBattle:: @ 819F818
 	lock
 	faceplayer
 	applymovement VAR_LAST_TALKED, Movement_RevealTrainer
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	specialvar VAR_RESULT, GetTrainerFlag
-	compare VAR_RESULT, 0
+	compare VAR_RESULT, FALSE
 	goto_if_ne EventScript_NoNormalTrainerBattle
 	special PlayTrainerEncounterMusic
 	special SetTrainerFacingDirection
@@ -25,7 +25,7 @@ EventScript_TryDoDoubleTrainerBattle:: @ 819F840
 	faceplayer
 	call EventScript_RevealTrainer
 	specialvar VAR_RESULT, GetTrainerFlag
-	compare VAR_RESULT, 0
+	compare VAR_RESULT, FALSE
 	goto_if_ne EventScript_NoDoubleTrainerBattle
 	special HasEnoughMonsForDoubleBattle
 	compare VAR_RESULT, PLAYER_HAS_TWO_USABLE_MONS
@@ -46,7 +46,7 @@ EventScript_NoDoubleTrainerBattle:
 
 EventScript_DoNoIntroTrainerBattle:: @ 819F878
 	applymovement VAR_LAST_TALKED, Movement_RevealTrainer
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	special PlayTrainerEncounterMusic
 	dotrainerbattle
 	gotopostbattlescript
@@ -98,7 +98,7 @@ EventScript_NotEnoughMonsForDoubleRematchBattle:
 
 EventScript_RevealTrainer:
 	applymovement VAR_LAST_TALKED, Movement_RevealTrainer
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 Movement_RevealTrainer::
@@ -131,7 +131,7 @@ EventScript_GoToBeatenScript:
 	gotobeatenscript
 
 Std_MsgboxAutoclose::
-	message 0x0
+	message NULL
 	waitmessage
 	waitbuttonpress
 	release
