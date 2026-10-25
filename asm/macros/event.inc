@@ -988,7 +988,7 @@
 	@ Writes the standard string identified by index to the specified buffer. This command has no protections in place at all, so specifying an invalid standard string (e.x. 0x2B) can and usually will cause data corruption.
 	.macro bufferstdstring stringVarId:req, index:req
 	.byte SCR_OP_BUFFERSTDSTRING
-	.byte \stringVarId
+	stringvar \stringVarId
 	.2byte \index
 	.endm
 

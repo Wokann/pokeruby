@@ -5,7 +5,7 @@ Std_ObtainItem: @ 819FDF7
 	return
 
 EventScript_ObtainItemMessage: @ 819FE07
-	bufferitemname 1, VAR_0x8000
+	bufferitemname STR_VAR_2, VAR_0x8000
 	checkitemtype VAR_0x8000
 	call EventScript_BufferPocketNameAndTryFanfare
 	compare VAR_0x8007, TRUE
@@ -24,31 +24,31 @@ EventScript_BufferPocketNameAndTryFanfare:
 	end
 
 EventScript_BufferItemsPocket:
-	bufferstdstring 2, STDSTRING_ITEMS
+	bufferstdstring STR_VAR_3, STDSTRING_ITEMS
 	compare VAR_0x8007, TRUE
 	call_if_eq EventScript_PlayFanfareObtainedItem
 	return
 
 EventScript_BufferKeyItemsPocket:
-	bufferstdstring 2, STDSTRING_KEYITEMS
+	bufferstdstring STR_VAR_3, STDSTRING_KEYITEMS
 	compare VAR_0x8007, TRUE
 	call_if_eq EventScript_PlayFanfareObtainedItem
 	return
 
 EventScript_BufferPokeballsPocket:
-	bufferstdstring 2, STDSTRING_POKEBALLS
+	bufferstdstring STR_VAR_3, STDSTRING_POKEBALLS
 	compare VAR_0x8007, TRUE
 	call_if_eq EventScript_PlayFanfareObtainedItem
 	return
 
 EventScript_BufferTMHMsPocket:
-	bufferstdstring 2, STDSTRING_TMHMS
+	bufferstdstring STR_VAR_3, STDSTRING_TMHMS
 	compare VAR_0x8007, TRUE
 	call_if_eq EventScript_PlayFanfareObtainedTMHM
 	return
 
 EventScript_BufferBerriesPocket:
-	bufferstdstring 2, STDSTRING_BERRIES
+	bufferstdstring STR_VAR_3, STDSTRING_BERRIES
 	compare VAR_0x8007, TRUE
 	call_if_eq EventScript_PlayFanfareObtainedItem
 	return
@@ -80,7 +80,7 @@ Std_ObtainDecoration: @ 819FEDA
 	return
 
 EventScript_ObtainDecorationMessage: @ 819FEE8
-	bufferdecorationname 1, VAR_0x8000
+	bufferdecorationname STR_VAR_2, VAR_0x8000
 	compare VAR_0x8007, TRUE
 	call_if_eq EventScript_ObtainedDecor
 	compare VAR_0x8007, FALSE
@@ -106,7 +106,7 @@ Std_FindItem: @ 819FF21
 	waitse
 	additem VAR_0x8000, VAR_0x8001
 	copyvar VAR_0x8007, VAR_RESULT
-	bufferitemname 1, VAR_0x8000
+	bufferitemname STR_VAR_2, VAR_0x8000
 	checkitemtype VAR_0x8000
 	call EventScript_BufferPocketNameAndTryFanfare
 	compare VAR_0x8007, TRUE
@@ -135,7 +135,7 @@ EventScript_HiddenItemScript:: @ 819FF7B
 	waitse
 	additem VAR_0x8005
 	copyvar VAR_0x8007, VAR_RESULT
-	bufferitemname 1, VAR_0x8005
+	bufferitemname STR_VAR_2, VAR_0x8005
 	checkitemtype VAR_0x8005
 	call EventScript_BufferPocketNameAndTryFanfare
 	compare VAR_0x8007, TRUE
