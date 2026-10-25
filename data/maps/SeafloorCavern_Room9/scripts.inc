@@ -6,9 +6,9 @@ SeafloorCavern_Room9_MapScript1_15DAEC:: @ 815DAEC
 	call Common_EventScript_SetupEvilTeamGfxIds
 	call Common_EventScript_SetupLegendaryGfxIds
 	.ifdef SAPPHIRE
-	setmaplayoutindex 157
+	setmaplayoutindex LAYOUT_SEAFLOOR_CAVERN_ROOM9
 	.else
-	setmaplayoutindex 327
+	setmaplayoutindex LAYOUT_SEAFLOOR_CAVERN_ROOM9_LAVA
 	.endif
 	end
 
@@ -16,8 +16,8 @@ SeafloorCavern_Room9_EventScript_15DAFA:: @ 815DAFA
 	lockall
 	setvar VAR_0x8004, 2
 	setvar VAR_0x8005, 3
-	setvar VAR_0x8006, 4
-	setvar VAR_0x8007, 5
+	setvar VAR_0x8006, LOCALID_SEAFLOOR_CAVERN_GRUNT_1
+	setvar VAR_0x8007, LOCALID_SEAFLOOR_CAVERN_GRUNT_2
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterUp
 	waitmovement 0
 	applymovement LOCALID_PLAYER, SeafloorCavern_Room9_Movement_Delay32
@@ -119,8 +119,8 @@ SeafloorCavern_Room9_EventScript_15DAFA:: @ 815DAFA
 	delay 30
 	setvar VAR_0x8004, 2
 	setvar VAR_0x8005, 3
-	setvar VAR_0x8006, 4
-	setvar VAR_0x8007, 5
+	setvar VAR_0x8006, LOCALID_SEAFLOOR_CAVERN_GRUNT_1
+	setvar VAR_0x8007, LOCALID_SEAFLOOR_CAVERN_GRUNT_2
 	.ifdef SAPPHIRE
 	msgbox SeafloorCavern_Room9_Text_ArchieWhereDidKyogreGo, MSGBOX_DEFAULT
 	.else
@@ -210,7 +210,7 @@ SeafloorCavern_Room9_EventScript_15DAFA:: @ 815DAFA
 	setflag FLAG_HIDE_OTHER_TEAM_GRUNTS_SEAFLOOR_CAVERN
 	setflag FLAG_HIDE_AWAKENED_MON_SEAFLOOR_CAVERN
 	setflag FLAG_HIDE_EVIL_TEAM_GRUNTS_SEAFLOOR_CAVERN
-	warp MAP_ROUTE128, 255, 38, 22
+	warp MAP_ROUTE128, WARP_ID_NONE, 38, 22
 	waitstate
 	releaseall
 	end
