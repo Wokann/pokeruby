@@ -921,6 +921,22 @@
 	.2byte \move
 	.endm
 
+	@ Converts STR_VAR_1, STR_VAR_2, or STR_VAR_3 to its corresponding index into sScriptStringVars (0, 1, or 2).
+	@ If given anything else it will output it directly.
+	@ Note: Because the STR_VAR_# arguments given to this macro are not part of a processed string they are not
+	@       replaced with their charmap values, they are just passed as the literal characters "STR_VAR_#".
+	.macro stringvar id:req
+	.if \id == STR_VAR_1
+		.byte 0
+	.elseif \id == STR_VAR_2
+		.byte 1
+	.elseif \id == STR_VAR_3
+		.byte 2
+	.else
+		.byte \id
+	.endif
+	.endm
+
 	@ Writes the name of the Pokemon at index species to the specified buffer.
 	.macro bufferspeciesname stringVarId:req, species:req
 	.byte SCR_OP_BUFFERSPECIESNAME
@@ -944,14 +960,14 @@
 	@ Writes the name of the item at index item to the specified buffer. If the specified index is larger than the number of items in the game (0x176), the name of item 0 ("????????") is buffered instead.
 	.macro bufferitemname stringVarId:req, item:req
 	.byte SCR_OP_BUFFERITEMNAME
-	.byte \stringVarId
+	stringvar \stringVarId
 	.2byte \item
 	.endm
 
 	@ Writes the name of the decoration at index decoration to the specified buffer. In FireRed, this command is a nop.
 	.macro bufferdecorationname stringVarId:req, decoration:req
 	.byte SCR_OP_BUFFERDECORATIONNAME
-	.byte \stringVarId
+	stringvar \stringVarId
 	.2byte \decoration
 	.endm
 
@@ -965,7 +981,7 @@
 	@ Converts the value of input to a decimal string, and writes that string to the specified buffer.
 	.macro buffernumberstring stringVarId:req, input:req
 	.byte SCR_OP_BUFFERNUMBERSTRING
-	.byte \stringVarId
+	stringvar \stringVarId
 	.2byte \input
 	.endm
 

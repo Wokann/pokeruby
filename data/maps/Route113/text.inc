@@ -12,11 +12,11 @@ Route113_Text_FunWalkingThroughAsh:: @ 816FFEE
 
 Route113_Text_RouteSign111:: @ 8170065
 	.string "ROUTE 113\n"
-	.string "{0x7C} ROUTE 111$"
+	.string "{RIGHT_ARROW} ROUTE 111$"
 
 Route113_Text_RouteSignFallarbor:: @ 817007B
 	.string "ROUTE 113\n"
-	.string "{0x7B} FALLARBOR TOWN$"
+	.string "{LEFT_ARROW} FALLARBOR TOWN$"
 
 Route113_Text_TrainerTipsRegisterKeyItems:: @ 8170096
 	.string "TRAINER TIPS\p"
