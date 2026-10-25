@@ -92,7 +92,7 @@ Route111_Text_WinstrateFamilyDestroyedMe:: @ 816FC3A
 
 Route111_Text_RouteSignMauville:: @ 816FC9C
 	.string "ROUTE 111\n"
-	.string "{0x7A} MAUVILLE CITY$"
+	.string "{DOWN_ARROW} MAUVILLE CITY$"
 
 Route111_Text_WinstrateHouseSign:: @ 816FCB6
 	.string "“Our family's hearts beat as one!”\n"
@@ -100,11 +100,11 @@ Route111_Text_WinstrateHouseSign:: @ 816FCB6
 
 Route111_Text_RouteSign112:: @ 816FCEF
 	.string "ROUTE 111\n"
-	.string "{0x7B} ROUTE 112$"
+	.string "{LEFT_ARROW} ROUTE 112$"
 
 Route111_Text_RouteSign113:: @ 816FD05
 	.string "ROUTE 111\n"
-	.string "{0x7B} ROUTE 113$"
+	.string "{LEFT_ARROW} ROUTE 113$"
 
 Route111_Text_OldLadysRestStopSign:: @ 816FD1B
 	.string "OLD LADY'S REST STOP\n"
