@@ -8,11 +8,11 @@ ShoalCave_LowTideInnerRoom_OnTransition:: @ 815E19D
 	goto ShoalCave_LowTideInnerRoom_EventScript_SetLowTide
 
 ShoalCave_LowTideInnerRoom_EventScript_SetHighTide:: @ 815E1AB
-	setmaplayoutindex 170
+	setmaplayoutindex LAYOUT_SHOAL_CAVE_HIGH_TIDE_INNER_ROOM
 	end
 
 ShoalCave_LowTideInnerRoom_EventScript_SetLowTide:: @ 815E1AF
-	setmaplayoutindex 166
+	setmaplayoutindex LAYOUT_SHOAL_CAVE_LOW_TIDE_INNER_ROOM
 	end
 
 ShoalCave_LowTideInnerRoom_OnLoad:: @ 815E1B3
@@ -22,38 +22,38 @@ ShoalCave_LowTideInnerRoom_OnLoad:: @ 815E1B3
 ShoalCave_LowTideInnerRoom_EventScript_SetShoalItemMetatiles:: @ 815E1B9
 	goto_if_set FLAG_RECEIVED_SHOAL_SALT_1, ShoalCave_LowTideInnerRoom_EventScript_SetShoalItemMetatiles2
 	goto_if_set FLAG_SYS_SHOAL_TIDE, ShoalCave_LowTideInnerRoom_EventScript_SetShoalItemMetatiles2
-	setmetatile 31, 8, METATILE_Cave_ShoalCave_DirtPile_Large, 1
+	setmetatile 31, 8, METATILE_Cave_ShoalCave_DirtPile_Large, TRUE
 	goto ShoalCave_LowTideInnerRoom_EventScript_SetShoalItemMetatiles2
 	end
 
 ShoalCave_LowTideInnerRoom_EventScript_SetShoalItemMetatiles2:: @ 815E1DA
 	goto_if_set FLAG_RECEIVED_SHOAL_SALT_2, ShoalCave_LowTideInnerRoom_EventScript_SetShoalItemMetatiles3
 	goto_if_set FLAG_SYS_SHOAL_TIDE, ShoalCave_LowTideInnerRoom_EventScript_SetShoalItemMetatiles3
-	setmetatile 14, 26, METATILE_Cave_ShoalCave_DirtPile_Large, 1
+	setmetatile 14, 26, METATILE_Cave_ShoalCave_DirtPile_Large, TRUE
 	goto ShoalCave_LowTideInnerRoom_EventScript_SetShoalItemMetatiles3
 	end
 
 ShoalCave_LowTideInnerRoom_EventScript_SetShoalItemMetatiles3:: @ 815E1FB
 	goto_if_set FLAG_RECEIVED_SHOAL_SHELL_1, ShoalCave_LowTideInnerRoom_EventScript_SetShoalItemMetatiles4
-	setmetatile 41, 20, METATILE_Cave_ShoalCave_BlueStone_Large, 1
+	setmetatile 41, 20, METATILE_Cave_ShoalCave_BlueStone_Large, TRUE
 	goto ShoalCave_LowTideInnerRoom_EventScript_SetShoalItemMetatiles4
 	end
 
 ShoalCave_LowTideInnerRoom_EventScript_SetShoalItemMetatiles4:: @ 815E213
 	goto_if_set FLAG_RECEIVED_SHOAL_SHELL_2, ShoalCave_LowTideInnerRoom_EventScript_SetShoalItemMetatiles5
-	setmetatile 41, 10, METATILE_Cave_ShoalCave_BlueStone_Large, 1
+	setmetatile 41, 10, METATILE_Cave_ShoalCave_BlueStone_Large, TRUE
 	goto ShoalCave_LowTideInnerRoom_EventScript_SetShoalItemMetatiles5
 	end
 
 ShoalCave_LowTideInnerRoom_EventScript_SetShoalItemMetatiles5:: @ 815E22B
 	goto_if_set FLAG_RECEIVED_SHOAL_SHELL_3, ShoalCave_LowTideInnerRoom_EventScript_SetShoalItemMetatiles6
-	setmetatile 6, 9, METATILE_Cave_ShoalCave_BlueStone_Large, 1
+	setmetatile 6, 9, METATILE_Cave_ShoalCave_BlueStone_Large, TRUE
 	goto ShoalCave_LowTideInnerRoom_EventScript_SetShoalItemMetatiles6
 	end
 
 ShoalCave_LowTideInnerRoom_EventScript_SetShoalItemMetatiles6:: @ 815E243
 	goto_if_set FLAG_RECEIVED_SHOAL_SHELL_4, ShoalCave_LowTideInnerRoom_EventScript_SetShoalItemMetatilesEnd
-	setmetatile 16, 13, METATILE_Cave_ShoalCave_BlueStone_Large, 1
+	setmetatile 16, 13, METATILE_Cave_ShoalCave_BlueStone_Large, TRUE
 	return
 
 ShoalCave_LowTideInnerRoom_EventScript_SetShoalItemMetatilesEnd:: @ 815E256
@@ -63,9 +63,9 @@ ShoalCave_LowTideInnerRoom_EventScript_ShoalShell1:: @ 815E257
 	lockall
 	goto_if_set FLAG_RECEIVED_SHOAL_SHELL_1, ShoalCave_LowTideInnerRoom_EventScript_ReceivedShoalShell
 	giveitem ITEM_SHOAL_SHELL
-	compare VAR_RESULT, 0
+	compare VAR_RESULT, FALSE
 	goto_if_eq Common_EventScript_ShowBagIsFull
-	setmetatile 41, 20, METATILE_Cave_ShoalCave_BlueStone_Small, 0
+	setmetatile 41, 20, METATILE_Cave_ShoalCave_BlueStone_Small, FALSE
 	special DrawWholeMapView
 	setflag FLAG_RECEIVED_SHOAL_SHELL_1
 	releaseall
@@ -80,9 +80,9 @@ ShoalCave_LowTideInnerRoom_EventScript_ShoalShell2:: @ 815E293
 	lockall
 	goto_if_set FLAG_RECEIVED_SHOAL_SHELL_2, ShoalCave_LowTideInnerRoom_EventScript_ReceivedShoalShell
 	giveitem ITEM_SHOAL_SHELL
-	compare VAR_RESULT, 0
+	compare VAR_RESULT, FALSE
 	goto_if_eq Common_EventScript_ShowBagIsFull
-	setmetatile 41, 10, METATILE_Cave_ShoalCave_BlueStone_Small, 0
+	setmetatile 41, 10, METATILE_Cave_ShoalCave_BlueStone_Small, FALSE
 	special DrawWholeMapView
 	setflag FLAG_RECEIVED_SHOAL_SHELL_2
 	releaseall
@@ -92,9 +92,9 @@ ShoalCave_LowTideInnerRoom_EventScript_ShoalShell3:: @ 815E2C5
 	lockall
 	goto_if_set FLAG_RECEIVED_SHOAL_SHELL_3, ShoalCave_LowTideInnerRoom_EventScript_ReceivedShoalShell
 	giveitem ITEM_SHOAL_SHELL
-	compare VAR_RESULT, 0
+	compare VAR_RESULT, FALSE
 	goto_if_eq Common_EventScript_ShowBagIsFull
-	setmetatile 6, 9, METATILE_Cave_ShoalCave_BlueStone_Small, 0
+	setmetatile 6, 9, METATILE_Cave_ShoalCave_BlueStone_Small, FALSE
 	special DrawWholeMapView
 	setflag FLAG_RECEIVED_SHOAL_SHELL_3
 	releaseall
@@ -104,9 +104,9 @@ ShoalCave_LowTideInnerRoom_EventScript_ShoalShell4:: @ 815E2F7
 	lockall
 	goto_if_set FLAG_RECEIVED_SHOAL_SHELL_4, ShoalCave_LowTideInnerRoom_EventScript_ReceivedShoalShell
 	giveitem ITEM_SHOAL_SHELL
-	compare VAR_RESULT, 0
+	compare VAR_RESULT, FALSE
 	goto_if_eq Common_EventScript_ShowBagIsFull
-	setmetatile 16, 13, METATILE_Cave_ShoalCave_BlueStone_Small, 0
+	setmetatile 16, 13, METATILE_Cave_ShoalCave_BlueStone_Small, FALSE
 	special DrawWholeMapView
 	setflag FLAG_RECEIVED_SHOAL_SHELL_4
 	releaseall
@@ -116,9 +116,9 @@ ShoalCave_LowTideInnerRoom_EventScript_ShoalSalt1:: @ 815E329
 	lockall
 	goto_if_set FLAG_RECEIVED_SHOAL_SALT_1, ShoalCave_LowTideInnerRoom_EventScript_ReceivedShoalSalt
 	giveitem ITEM_SHOAL_SALT
-	compare VAR_RESULT, 0
+	compare VAR_RESULT, FALSE
 	goto_if_eq Common_EventScript_ShowBagIsFull
-	setmetatile 31, 8, METATILE_Cave_ShoalCave_DirtPile_Small, 0
+	setmetatile 31, 8, METATILE_Cave_ShoalCave_DirtPile_Small, FALSE
 	special DrawWholeMapView
 	setflag FLAG_RECEIVED_SHOAL_SALT_1
 	releaseall
@@ -133,9 +133,9 @@ ShoalCave_LowTideInnerRoom_EventScript_ShoalSalt2:: @ 815E365
 	lockall
 	goto_if_set FLAG_RECEIVED_SHOAL_SALT_2, ShoalCave_LowTideInnerRoom_EventScript_ReceivedShoalSalt
 	giveitem ITEM_SHOAL_SALT
-	compare VAR_RESULT, 0
+	compare VAR_RESULT, FALSE
 	goto_if_eq Common_EventScript_ShowBagIsFull
-	setmetatile 14, 26, METATILE_Cave_ShoalCave_DirtPile_Small, 0
+	setmetatile 14, 26, METATILE_Cave_ShoalCave_DirtPile_Small, FALSE
 	special DrawWholeMapView
 	setflag FLAG_RECEIVED_SHOAL_SALT_2
 	releaseall
