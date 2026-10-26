@@ -1,12 +1,15 @@
+.set ITEMID, VAR_0x8000
+.set AMOUNT, VAR_0x8001
+
 Std_ObtainItem: @ 819FDF7
-	additem VAR_0x8000, VAR_0x8001
+	additem ITEMID, AMOUNT
 	copyvar VAR_0x8007, VAR_RESULT
 	call EventScript_ObtainItemMessage
 	return
 
 EventScript_ObtainItemMessage: @ 819FE07
-	bufferitemname STR_VAR_2, VAR_0x8000
-	checkitemtype VAR_0x8000
+	bufferitemname STR_VAR_2, ITEMID
+	checkitemtype ITEMID
 	call EventScript_BufferPocketNameAndTryFanfare
 	compare VAR_0x8007, TRUE
 	call_if_eq EventScript_ObtainedItem
@@ -74,13 +77,13 @@ EventScript_PlayFanfareObtainedTMHM:
 	return
 
 Std_ObtainDecoration: @ 819FEDA
-	adddecoration VAR_0x8000
+	adddecoration ITEMID
 	copyvar VAR_0x8007, VAR_RESULT
 	call EventScript_ObtainDecorationMessage
 	return
 
 EventScript_ObtainDecorationMessage: @ 819FEE8
-	bufferdecorationname STR_VAR_2, VAR_0x8000
+	bufferdecorationname STR_VAR_2, ITEMID
 	compare VAR_0x8007, TRUE
 	call_if_eq EventScript_ObtainedDecor
 	compare VAR_0x8007, FALSE
@@ -104,10 +107,10 @@ Std_FindItem: @ 819FF21
 	lock
 	faceplayer
 	waitse
-	additem VAR_0x8000, VAR_0x8001
+	additem ITEMID, AMOUNT
 	copyvar VAR_0x8007, VAR_RESULT
-	bufferitemname STR_VAR_2, VAR_0x8000
-	checkitemtype VAR_0x8000
+	bufferitemname STR_VAR_2, ITEMID
+	checkitemtype ITEMID
 	call EventScript_BufferPocketNameAndTryFanfare
 	compare VAR_0x8007, TRUE
 	call_if_eq EventScript_PickUpItem
