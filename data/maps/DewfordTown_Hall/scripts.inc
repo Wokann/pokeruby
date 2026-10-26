@@ -54,7 +54,7 @@ DewfordTown_Hall_EventScript_ExpertM:: @ 815330A
 	msgbox DewfordTown_Hall_Text_TVShowAboutTrend, MSGBOX_DEFAULT
 	closemessage
 	applymovement LOCALID_DEWFORD_HALL_EXPERT_M, Common_Movement_WalkInPlaceFasterUp
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	release
 	end
 
@@ -65,7 +65,7 @@ DewfordTown_Hall_EventScript_Twin:: @ 8153326
 	msgbox DewfordTown_Hall_Text_IsTrendMorePopularAcrossSea, MSGBOX_DEFAULT
 	closemessage
 	applymovement LOCALID_DEWFORD_HALL_TWIN, Common_Movement_WalkInPlaceFasterUp
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	release
 	end
 
@@ -190,7 +190,7 @@ DewfordTown_Hall_EventScript_DontMovePlayer1:: @ 81534FC
 
 DewfordTown_Hall_EventScript_DebateReact1:: @ 81534FD
 	applymovement LOCALID_DEWFORD_HALL_PSYCHIC_M, DewfordTown_Hall_Movement_PsychicWalkInPlaceLeft
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	compare VAR_0x8008, 0
 	goto_if_eq DewfordTown_Hall_EventScript_PlayerReactWest
 	compare VAR_0x8008, 1
@@ -201,7 +201,7 @@ DewfordTown_Hall_EventScript_PlayerReactWest:: @ 815351E
 	compare VAR_FACING, DIR_EAST
 	goto_if_eq DewfordTown_Hall_EventScript_DontMovePlayer1
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterRight
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 DewfordTown_Hall_EventScript_DontMovePlayer2:: @ 8153534
@@ -209,7 +209,7 @@ DewfordTown_Hall_EventScript_DontMovePlayer2:: @ 8153534
 
 DewfordTown_Hall_EventScript_DebateReact2:: @ 8153535
 	applymovement LOCALID_DEWFORD_HALL_SCHOOL_KID_M, DewfordTown_Hall_Movement_SchoolKidWalkInPlaceRight
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	compare VAR_0x8008, 0
 	goto_if_eq DewfordTown_Hall_EventScript_PlayerReactNorthSouth
 	compare VAR_0x8008, 1
@@ -225,19 +225,19 @@ DewfordTown_Hall_EventScript_PlayerReactNorthSouth:: @ 8153556
 
 DewfordTown_Hall_EventScript_PlayerWalkInPlaceUp:: @ 815356D
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterUp
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 DewfordTown_Hall_EventScript_PlayerWalkInPlaceDown:: @ 8153578
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterDown
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 DewfordTown_Hall_EventScript_PlayerReactEast:: @ 8153583
 	compare VAR_FACING, DIR_WEST
 	goto_if_eq DewfordTown_Hall_EventScript_DontMovePlayer1
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterLeft
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 DewfordTown_Hall_Movement_PsychicWalkInPlaceLeft:: @ 8153599
