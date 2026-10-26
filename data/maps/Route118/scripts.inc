@@ -51,9 +51,9 @@ Route118_EventScript_StevenTrigger0:: @ 8150FAE
 	lockall
 	setvar VAR_0x8008, 0
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterUp
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	applymovement LOCALID_ROUTE118_STEVEN, Route118_Movement_StevenApproachLedge0
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	goto Route118_EventScript_StevenTrigger
 	end
 
@@ -61,7 +61,7 @@ Route118_EventScript_StevenTrigger1:: @ 8150FCE
 	lockall
 	setvar VAR_0x8008, 1
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterUp
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	goto Route118_EventScript_StevenTrigger
 	end
 
@@ -69,16 +69,16 @@ Route118_EventScript_StevenTrigger2:: @ 8150FE4
 	lockall
 	setvar VAR_0x8008, 2
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterUp
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	applymovement LOCALID_ROUTE118_STEVEN, Route118_Movement_StevenApproachLedge2
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	goto Route118_EventScript_StevenTrigger
 	end
 
 Route118_EventScript_StevenTrigger:: @ 8151004
 	playse SE_LEDGE
 	applymovement LOCALID_ROUTE118_STEVEN, Route118_Movement_StevenJumpLedge
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	delay 30
 	msgbox Route118_Text_StevenQuestions, MSGBOX_DEFAULT
 	closemessage
@@ -95,17 +95,17 @@ Route118_EventScript_StevenTrigger:: @ 8151004
 
 Route118_EventScript_StevenExit0:: @ 8151048
 	applymovement LOCALID_ROUTE118_STEVEN, Route118_Movement_StevenExit0
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 Route118_EventScript_StevenExit1:: @ 8151053
 	applymovement LOCALID_ROUTE118_STEVEN, Route118_Movement_StevenExit1
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 Route118_EventScript_StevenExit2:: @ 815105E
 	applymovement LOCALID_ROUTE118_STEVEN, Route118_Movement_StevenExit2
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 Route118_Movement_StevenApproachLedge0:: @ 8151069
