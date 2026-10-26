@@ -26,7 +26,7 @@ Route110_TrickHousePuzzle5_EventScript_FoundScroll:: @ 81627E7
 Route110_TrickHousePuzzle5_EventScript_Mechadoll1:: @ 81627F2
 	lockall
 	applymovement LOCALID_MECHADOLL_1, Common_Movement_FacePlayer
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	compare VAR_TEMP_1, 1
 	goto_if_eq Route110_TrickHousePuzzle5_EventScript_CorrectGoThrough
 	setvar VAR_TEMP_9, 0
@@ -36,7 +36,7 @@ Route110_TrickHousePuzzle5_EventScript_Mechadoll1:: @ 81627F2
 Route110_TrickHousePuzzle5_EventScript_Mechadoll2:: @ 8162813
 	lockall
 	applymovement LOCALID_MECHADOLL_2, Common_Movement_FacePlayer
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	compare VAR_TEMP_2, 1
 	goto_if_eq Route110_TrickHousePuzzle5_EventScript_CorrectGoThrough
 	setvar VAR_TEMP_9, 0
@@ -46,7 +46,7 @@ Route110_TrickHousePuzzle5_EventScript_Mechadoll2:: @ 8162813
 Route110_TrickHousePuzzle5_EventScript_Mechadoll3:: @ 8162834
 	lockall
 	applymovement LOCALID_MECHADOLL_3, Common_Movement_FacePlayer
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	compare VAR_TEMP_3, 1
 	goto_if_eq Route110_TrickHousePuzzle5_EventScript_CorrectGoThrough
 	setvar VAR_TEMP_9, 0
@@ -56,7 +56,7 @@ Route110_TrickHousePuzzle5_EventScript_Mechadoll3:: @ 8162834
 Route110_TrickHousePuzzle5_EventScript_Mechadoll4:: @ 8162855
 	lockall
 	applymovement LOCALID_MECHADOLL_4, Common_Movement_FacePlayer
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	compare VAR_TEMP_4, 1
 	goto_if_eq Route110_TrickHousePuzzle5_EventScript_CorrectGoThrough
 	setvar VAR_TEMP_9, 0
@@ -66,7 +66,7 @@ Route110_TrickHousePuzzle5_EventScript_Mechadoll4:: @ 8162855
 Route110_TrickHousePuzzle5_EventScript_Mechadoll5:: @ 8162876
 	lockall
 	applymovement LOCALID_MECHADOLL_5, Common_Movement_FacePlayer
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	compare VAR_TEMP_5, 1
 	goto_if_eq Route110_TrickHousePuzzle5_EventScript_CorrectGoThrough
 	setvar VAR_TEMP_9, 0
@@ -162,9 +162,9 @@ Route110_TrickHousePuzzle5_EventScript_Mechadoll1Activate:: @ 816293F
 	setvar VAR_TEMP_8, LOCALID_MECHADOLL_1
 	playse SE_PIN
 	applymovement LOCALID_MECHADOLL_1, Common_Movement_ExclamationMark
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	applymovement LOCALID_MECHADOLL_1, Common_Movement_Delay48
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	compare VAR_TEMP_9, 1
 	call_if_eq Route110_TrickHousePuzzle5_EventScript_MechadollWalkLeft1
 	compare VAR_TEMP_9, 2
@@ -184,9 +184,9 @@ Route110_TrickHousePuzzle5_EventScript_Mechadoll2Activate:: @ 81629B3
 	setvar VAR_TEMP_8, LOCALID_MECHADOLL_2
 	playse SE_PIN
 	applymovement LOCALID_MECHADOLL_2, Common_Movement_ExclamationMark
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	applymovement LOCALID_MECHADOLL_2, Common_Movement_Delay48
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	compare VAR_TEMP_9, 1
 	call_if_eq Route110_TrickHousePuzzle5_EventScript_MechadollWalkRight1
 	compare VAR_TEMP_9, 2
@@ -206,9 +206,9 @@ Route110_TrickHousePuzzle5_EventScript_Mechadoll3Activate:: @ 8162A27
 	setvar VAR_TEMP_8, LOCALID_MECHADOLL_3
 	playse SE_PIN
 	applymovement LOCALID_MECHADOLL_3, Common_Movement_ExclamationMark
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	applymovement LOCALID_MECHADOLL_3, Common_Movement_Delay48
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	compare VAR_TEMP_9, 1
 	call_if_eq Route110_TrickHousePuzzle5_EventScript_MechadollWalkLeft1
 	compare VAR_TEMP_9, 2
@@ -228,9 +228,9 @@ Route110_TrickHousePuzzle5_EventScript_Mechadoll4Activate:: @ 8162A9B
 	setvar VAR_TEMP_8, LOCALID_MECHADOLL_4
 	playse SE_PIN
 	applymovement LOCALID_MECHADOLL_4, Common_Movement_ExclamationMark
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	applymovement LOCALID_MECHADOLL_4, Common_Movement_Delay48
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	compare VAR_TEMP_9, 1
 	call_if_eq Route110_TrickHousePuzzle5_EventScript_MechadollWalkLeft1
 	compare VAR_TEMP_9, 2
@@ -250,9 +250,9 @@ Route110_TrickHousePuzzle5_EventScript_Mechadoll5Activate:: @ 8162B0F
 	setvar VAR_TEMP_8, LOCALID_MECHADOLL_5
 	playse SE_PIN
 	applymovement LOCALID_MECHADOLL_5, Common_Movement_ExclamationMark
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	applymovement LOCALID_MECHADOLL_5, Common_Movement_Delay48
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	compare VAR_TEMP_9, 1
 	call_if_eq Route110_TrickHousePuzzle5_EventScript_MechadollWalkRight1
 	compare VAR_TEMP_9, 2
@@ -397,7 +397,7 @@ Route110_TrickHousePuzzle5_EventScript_IncorrectAnswer:: @ 8162D90
 	applymovement LOCALID_MECHADOLL_4, Route110_TrickHousePuzzle5_Movement_MechadollShake
 	applymovement LOCALID_MECHADOLL_5, Route110_TrickHousePuzzle5_Movement_MechadollShake
 	msgbox Route110_TrickHousePuzzle5_Text_Wahahahaha, MSGBOX_DEFAULT
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	closemessage
 	msgbox Route110_TrickHousePuzzle5_Text_WaitForNextChallenge, MSGBOX_DEFAULT
 	closemessage
@@ -497,152 +497,152 @@ Route110_TrickHousePuzzle5_EventScript_MechadollWalkRight3:: @ 8162F0B
 
 Route110_TrickHousePuzzle5_EventScript_Mechadoll1WalkLeft1:: @ 8162F43
 	applymovement LOCALID_MECHADOLL_1, Route110_TrickHousePuzzle5_Movement_WalkLeft1
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 Route110_TrickHousePuzzle5_EventScript_Mechadoll2WalkLeft1:: @ 8162F4E
 	applymovement LOCALID_MECHADOLL_2, Route110_TrickHousePuzzle5_Movement_WalkLeft1
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 Route110_TrickHousePuzzle5_EventScript_Mechadoll3WalkLeft1:: @ 8162F59
 	applymovement LOCALID_MECHADOLL_3, Route110_TrickHousePuzzle5_Movement_WalkLeft1
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 Route110_TrickHousePuzzle5_EventScript_Mechadoll4WalkLeft1:: @ 8162F64
 	applymovement LOCALID_MECHADOLL_4, Route110_TrickHousePuzzle5_Movement_WalkLeft1
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 Route110_TrickHousePuzzle5_EventScript_Mechadoll5WalkLeft1:: @ 8162F6F
 	applymovement LOCALID_MECHADOLL_5, Route110_TrickHousePuzzle5_Movement_WalkLeft1
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 Route110_TrickHousePuzzle5_EventScript_Mechadoll1WalkLeft2:: @ 8162F7A
 	applymovement LOCALID_MECHADOLL_1, Route110_TrickHousePuzzle5_Movement_WalkLeft2
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 Route110_TrickHousePuzzle5_EventScript_Mechadoll2WalkLeft2:: @ 8162F85
 	applymovement LOCALID_MECHADOLL_2, Route110_TrickHousePuzzle5_Movement_WalkLeft2
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 Route110_TrickHousePuzzle5_EventScript_Mechadoll3WalkLeft2:: @ 8162F90
 	applymovement LOCALID_MECHADOLL_3, Route110_TrickHousePuzzle5_Movement_WalkLeft2
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 Route110_TrickHousePuzzle5_EventScript_Mechadoll4WalkLeft2:: @ 8162F9B
 	applymovement LOCALID_MECHADOLL_4, Route110_TrickHousePuzzle5_Movement_WalkLeft2
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 Route110_TrickHousePuzzle5_EventScript_Mechadoll5WalkLeft2:: @ 8162FA6
 	applymovement LOCALID_MECHADOLL_5, Route110_TrickHousePuzzle5_Movement_WalkLeft2
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 Route110_TrickHousePuzzle5_EventScript_Mechadoll1WalkLeft3:: @ 8162FB1
 	applymovement LOCALID_MECHADOLL_1, Route110_TrickHousePuzzle5_Movement_WalkLeft3
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 Route110_TrickHousePuzzle5_EventScript_Mechadoll2WalkLeft3:: @ 8162FBC
 	applymovement LOCALID_MECHADOLL_2, Route110_TrickHousePuzzle5_Movement_WalkLeft3
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 Route110_TrickHousePuzzle5_EventScript_Mechadoll3WalkLeft3:: @ 8162FC7
 	applymovement LOCALID_MECHADOLL_3, Route110_TrickHousePuzzle5_Movement_WalkLeft3
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 Route110_TrickHousePuzzle5_EventScript_Mechadoll4WalkLeft3:: @ 8162FD2
 	applymovement LOCALID_MECHADOLL_4, Route110_TrickHousePuzzle5_Movement_WalkLeft3
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 Route110_TrickHousePuzzle5_EventScript_Mechadoll5WalkLeft3:: @ 8162FDD
 	applymovement LOCALID_MECHADOLL_5, Route110_TrickHousePuzzle5_Movement_WalkLeft3
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 Route110_TrickHousePuzzle5_EventScript_Mechadoll1WalkRight1:: @ 8162FE8
 	applymovement LOCALID_MECHADOLL_1, Route110_TrickHousePuzzle5_Movement_WalkRight1
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 Route110_TrickHousePuzzle5_EventScript_Mechadoll2WalkRight1:: @ 8162FF3
 	applymovement LOCALID_MECHADOLL_2, Route110_TrickHousePuzzle5_Movement_WalkRight1
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 Route110_TrickHousePuzzle5_EventScript_Mechadoll3WalkRight1:: @ 8162FFE
 	applymovement LOCALID_MECHADOLL_3, Route110_TrickHousePuzzle5_Movement_WalkRight1
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 Route110_TrickHousePuzzle5_EventScript_Mechadoll4WalkRight1:: @ 8163009
 	applymovement LOCALID_MECHADOLL_4, Route110_TrickHousePuzzle5_Movement_WalkRight1
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 Route110_TrickHousePuzzle5_EventScript_Mechadoll5WalkRight1:: @ 8163014
 	applymovement LOCALID_MECHADOLL_5, Route110_TrickHousePuzzle5_Movement_WalkRight1
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 Route110_TrickHousePuzzle5_EventScript_Mechadoll1WalkRight2:: @ 816301F
 	applymovement LOCALID_MECHADOLL_1, Route110_TrickHousePuzzle5_Movement_WalkRight2
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 Route110_TrickHousePuzzle5_EventScript_Mechadoll2WalkRight2:: @ 816302A
 	applymovement LOCALID_MECHADOLL_2, Route110_TrickHousePuzzle5_Movement_WalkRight2
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 Route110_TrickHousePuzzle5_EventScript_Mechadoll3WalkRight2:: @ 8163035
 	applymovement LOCALID_MECHADOLL_3, Route110_TrickHousePuzzle5_Movement_WalkRight2
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 Route110_TrickHousePuzzle5_EventScript_Mechadoll4WalkRight2:: @ 8163040
 	applymovement LOCALID_MECHADOLL_4, Route110_TrickHousePuzzle5_Movement_WalkRight2
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 Route110_TrickHousePuzzle5_EventScript_Mechadoll5WalkRight2:: @ 816304B
 	applymovement LOCALID_MECHADOLL_5, Route110_TrickHousePuzzle5_Movement_WalkRight2
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 Route110_TrickHousePuzzle5_EventScript_Mechadoll1WalkRight3:: @ 8163056
 	applymovement LOCALID_MECHADOLL_1, Route110_TrickHousePuzzle5_Movement_WalkRight3
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 Route110_TrickHousePuzzle5_EventScript_Mechadoll2WalkRight3:: @ 8163061
 	applymovement LOCALID_MECHADOLL_2, Route110_TrickHousePuzzle5_Movement_WalkRight3
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 Route110_TrickHousePuzzle5_EventScript_Mechadoll3WalkRight3:: @ 816306C
 	applymovement LOCALID_MECHADOLL_3, Route110_TrickHousePuzzle5_Movement_WalkRight3
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 Route110_TrickHousePuzzle5_EventScript_Mechadoll4WalkRight3:: @ 8163077
 	applymovement LOCALID_MECHADOLL_4, Route110_TrickHousePuzzle5_Movement_WalkRight3
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 Route110_TrickHousePuzzle5_EventScript_Mechadoll5WalkRight3:: @ 8163082
 	applymovement LOCALID_MECHADOLL_5, Route110_TrickHousePuzzle5_Movement_WalkRight3
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 Route110_TrickHousePuzzle5_Movement_WalkLeft1:: @ 816308D

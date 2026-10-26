@@ -212,10 +212,10 @@ Route110_TrickHouseEntrance_EventScript_BeginChallenge:: @ 81611D7
 	closemessage
 	delay 20
 	applymovement LOCALID_TRICK_MASTER, Route110_TrickHouse_Movement_TrickMasterSpin
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	playse SE_M_EXPLOSION
 	applymovement LOCALID_TRICK_MASTER, Route110_TrickHouse_Movement_TrickMasterJumpAway
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	removeobject LOCALID_TRICK_MASTER
 	setvar VAR_TRICK_HOUSE_ENTRANCE_STATE, 1
 	setvar VAR_TRICK_HOUSE_FOUND_TRICK_MASTER, 0
@@ -238,9 +238,9 @@ Route110_TrickHouseEntrance_EventScript_TrickMaster:: @ 816121A
 Route110_TrickHouseEntrance_EventScript_FoundTrickMaster:: @ 816124D
 	playse SE_PIN
 	applymovement LOCALID_PLAYER, Common_Movement_ExclamationMark
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	applymovement LOCALID_PLAYER, Common_Movement_Delay48
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	compare VAR_TRICK_HOUSE_ROOMS_COMPLETED, 0
 	call_if_eq Route110_TrickHouseEntrance_EventScript_FoundBeneathDesk
 	compare VAR_TRICK_HOUSE_ROOMS_COMPLETED, 1
@@ -326,21 +326,21 @@ Route110_TrickHouseEntrance_EventScript_StillMakingPuzzle:: @ 8161330
 	msgbox Route110_TrickHouseEntrance_Text_NextTimeUseThisTrick, MSGBOX_DEFAULT
 	closemessage
 	applymovement LOCALID_TRICK_MASTER, Common_Movement_FacePlayer
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	playse SE_PIN
 	applymovement LOCALID_TRICK_MASTER, Common_Movement_ExclamationMark
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	applymovement LOCALID_TRICK_MASTER, Common_Movement_Delay48
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	msgbox Route110_TrickHouseEntrance_Text_InMidstOfDevisingNewChallenges, MSGBOX_DEFAULT
 	applymovement LOCALID_TRICK_MASTER, Common_Movement_WalkInPlaceFasterUp
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	releaseall
 	end
 
 Route110_TrickHouseEntrance_EventScript_GiveReward:: @ 816136E
 	applymovement LOCALID_TRICK_MASTER, Common_Movement_FacePlayer
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	msgbox Route110_TrickHouseEntrance_Text_YoureHereToAcceptReward, MSGBOX_DEFAULT
 	compare VAR_TRICK_HOUSE_ROOMS_COMPLETED, 1
 	goto_if_eq Route110_TrickHouseEntrance_EventScript_GivePuzzle1Reward
@@ -432,13 +432,13 @@ Route110_TrickHouseEntrance_EventScript_GotReward:: @ 8161502
 	setvar VAR_TRICK_HOUSE_PRIZE_PICKUP, 0
 	setvar VAR_TRICK_HOUSE_ENTRANCE_STATE, 3
 	applymovement LOCALID_TRICK_MASTER, Common_Movement_WalkInPlaceFasterUp
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	releaseall
 	end
 
 Route110_TrickHouseEntrance_EventScript_MechadollReward:: @ 8161518
 	applymovement LOCALID_TRICK_MASTER, Common_Movement_FacePlayer
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	msgbox Route110_TrickHouseEntrance_Text_MechadollWhichTent, MSGBOX_DEFAULT
 	.ifdef SAPPHIRE
 	givedecoration DECOR_BLUE_TENT
@@ -457,12 +457,12 @@ Route110_TrickHouseEntrance_EventScript_ReceivedTent:: @ 8161551
 	msgbox Route110_TrickHouseEntrance_Text_ThenFarewell, MSGBOX_DEFAULT
 	closemessage
 	applymovement LOCALID_TRICK_MASTER, Route110_TrickHousePuzzle5_Movement_MechadollShake
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	applymovement LOCALID_TRICK_MASTER, Route110_TrickHouse_Movement_TrickMasterSpin
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	playse SE_M_EXPLOSION
 	applymovement LOCALID_TRICK_MASTER, Route110_TrickHouse_Movement_TrickMasterJumpAway
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	removeobject LOCALID_TRICK_MASTER
 	setvar VAR_TRICK_HOUSE_PRIZE_PICKUP, 0
 	setvar VAR_TRICK_HOUSE_ENTRANCE_STATE, 5
@@ -496,9 +496,9 @@ Route110_TrickHouseEntrance_EventScript_EnterPuzzleRoom:: @ 81615DD
 	special DrawWholeMapView
 	delay 20
 	applymovement LOCALID_PLAYER, Common_Movement_WalkUp
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	applymovement LOCALID_PLAYER, Route110_TrickHouseEntrance_Movement_EnterRoom
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	switch VAR_TRICK_HOUSE_ROOMS_COMPLETED
 	case 0, Route110_TrickHouseEntrance_EventScript_EnterPuzzleRoom1
 	case 1, Route110_TrickHouseEntrance_EventScript_EnterPuzzleRoom2

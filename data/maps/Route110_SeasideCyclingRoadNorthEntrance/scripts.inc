@@ -43,7 +43,7 @@ Route110_SeasideCyclingRoadNorthEntrance_EventScript_NoBike:: @ 8163523
 	msgbox Route110_SeasideCyclingRoadNorthEntrance_Text_TooDangerousToWalk, MSGBOX_DEFAULT
 	closemessage
 	applymovement LOCALID_PLAYER, Route110_SeasideCyclingRoadNorthEntrance_Movement_PushPlayerBackFromCounter
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	releaseall
 	end
 

@@ -162,7 +162,7 @@ Route110_TrickHouseEnd_EventScript_CompletedPuzzle8:: @ 8161BAF
 	msgbox Route110_TrickHouseEnd_Text_FountainOfIdeasRunDry, MSGBOX_DEFAULT
 	closemessage
 	applymovement LOCALID_TRICK_MASTER_END, Common_Movement_FacePlayer
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	delay 30
 	msgbox Route110_TrickHouseEnd_Text_DefeatedMeTakeTent, MSGBOX_DEFAULT
 	setvar VAR_TRICK_HOUSE_PRIZE_PICKUP, 0
@@ -181,10 +181,10 @@ Route110_TrickHouseEnd_EventScript_CompletedPuzzle8:: @ 8161BAF
 
 Route110_TrickHouseEnd_EventScript_TrickMasterExit:: @ 8161C2E
 	applymovement LOCALID_TRICK_MASTER_END, Route110_TrickHouse_Movement_TrickMasterSpin
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	playse SE_M_EXPLOSION
 	applymovement LOCALID_TRICK_MASTER_END, Route110_TrickHouse_Movement_TrickMasterJumpAway
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	removeobject LOCALID_TRICK_MASTER_END
 	addvar VAR_TRICK_HOUSE_ROOMS_COMPLETED, 1
 	return
@@ -203,22 +203,22 @@ Route110_TrickHouseEnd_EventScript_NoRoomForTent:: @ 8161C61
 
 Route110_TrickHouseEnd_EventScript_TrickMasterFaceAwaySouth:: @ 8161C74
 	applymovement LOCALID_TRICK_MASTER_END, Common_Movement_WalkInPlaceFasterDown
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 Route110_TrickHouseEnd_EventScript_TrickMasterFaceAwayNorth:: @ 8161C7F
 	applymovement LOCALID_TRICK_MASTER_END, Common_Movement_WalkInPlaceFasterUp
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 Route110_TrickHouseEnd_EventScript_TrickMasterFaceAwayWest:: @ 8161C8A
 	applymovement LOCALID_TRICK_MASTER_END, Common_Movement_WalkInPlaceFasterLeft
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 Route110_TrickHouseEnd_EventScript_TrickMasterFaceAwayEast:: @ 8161C95
 	applymovement LOCALID_TRICK_MASTER_END, Common_Movement_WalkInPlaceFasterRight
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 Route110_TrickHouseEnd_EventScript_TrickMasterExitTrigger:: @ 8161CA0
@@ -226,17 +226,17 @@ Route110_TrickHouseEnd_EventScript_TrickMasterExitTrigger:: @ 8161CA0
 	turnobject LOCALID_TRICK_MASTER_END, DIR_WEST
 	playse SE_PIN
 	applymovement LOCALID_TRICK_MASTER_END, Common_Movement_ExclamationMark
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	delay 20
 	applymovement LOCALID_TRICK_MASTER_END, Route110_TrickHouseEnd_Movement_TrickMasterSurprise
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	playse SE_M_EXPLOSION
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterDown
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	msgbox Route110_TrickHouseEnd_Text_YoureIgnoringMe, MSGBOX_DEFAULT
 	closemessage
 	applymovement LOCALID_PLAYER, Route110_TrickHouseEnd_Movement_KeepPlayerInRoom
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	delay 4
 	turnobject LOCALID_TRICK_MASTER_END, DIR_EAST
 	releaseall
