@@ -21,7 +21,7 @@ MtChimney_CableCarStation_EventScript_ExitCableCar:: @ 815C127
 	lockall
 	applymovement LOCALID_PLAYER, MtChimney_CableCarStation_Movement_ExitCableCar
 	applymovement LOCALID_MT_CHIMNEY_CABLE_CAR_ATTENDANT, MtChimney_CableCarStation_Movement_FollowPlayerOutFromCableCar
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	setvar VAR_CABLE_CAR_STATION_STATE, 0
 	setobjectxyperm LOCALID_MT_CHIMNEY_CABLE_CAR_ATTENDANT, 6, 7
 	setobjectmovementtype LOCALID_MT_CHIMNEY_CABLE_CAR_ATTENDANT, MOVEMENT_TYPE_FACE_DOWN
@@ -43,7 +43,7 @@ MtChimney_CableCarStation_EventScript_RideCableCar:: @ 815C16C
 	closemessage
 	applymovement LOCALID_MT_CHIMNEY_CABLE_CAR_ATTENDANT, MtChimney_CableCarStation_Movement_LeadPlayerToCableCar
 	applymovement LOCALID_PLAYER, MtChimney_CableCarStation_Movement_BoardCableCar
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	setvar VAR_0x8004, TRUE
 	setvar VAR_CABLE_CAR_STATION_STATE, 2
 	incrementgamestat GAME_STAT_RODE_CABLE_CAR
