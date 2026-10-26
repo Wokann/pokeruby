@@ -35,13 +35,13 @@ FallarborTown_PokemonCenter_1F_EventScript_Lanette:: @ 8153B22
 
 FallarborTown_PokemonCenter_1F_EventScript_LanetteExitNorth:: @ 8153B49
 	applymovement LOCALID_FALLARBOR_LANETTE, FallarborTown_PokemonCenter_1F_Movement_LanetteExitNorth
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	goto FallarborTown_PokemonCenter_1F_EventScript_LanetteExited
 	end
 
 FallarborTown_PokemonCenter_1F_EventScript_LanetteExitWest:: @ 8153B59
 	applymovement LOCALID_FALLARBOR_LANETTE, FallarborTown_PokemonCenter_1F_Movement_LanetteExitWest
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	goto FallarborTown_PokemonCenter_1F_EventScript_LanetteExited
 	end
 
