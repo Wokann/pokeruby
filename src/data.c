@@ -4,6 +4,7 @@
 #include "battle.h"
 #include "graphics.h"
 #include "gba/types.h"
+#include "constants/battle_ai.h"
 #include "constants/species.h"
 #include "constants/moves.h"
 #include "constants/items.h"

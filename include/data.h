@@ -9,6 +9,8 @@
 #define TRAINER_PIC_HEIGHT 64
 #define TRAINER_PIC_SIZE (TRAINER_PIC_WIDTH * TRAINER_PIC_HEIGHT / 2)
 
+#define MAX_TRAINER_PIC_FRAMES 4
+
 // Assembly operands are nonnegative pixel dimensions.
 #ifdef __ASSEMBLER__
 #define MON_COORDS_SIZE(width, height) ((((width) + 7) / 8) << 4 | (((height) + 7) / 8))
@@ -52,7 +54,7 @@ struct TrainerMonNoItemCustomMoves
     u16 iv;
     u8 level;
     u16 species;
-    u16 moves[4];
+    u16 moves[MAX_MON_MOVES];
 };
 
 // IV + LEVEL + SPECIES + ITEMS
@@ -71,7 +73,7 @@ struct TrainerMonItemCustomMoves
     u8 level;
     u16 species;
     u16 heldItem;
-    u16 moves[4];
+    u16 moves[MAX_MON_MOVES];
 };
 
 union TrainerMonPtr
@@ -89,7 +91,7 @@ struct Trainer
     /*0x02*/ u8 encounterMusic_gender;
     /*0x03*/ u8 trainerPic;
     /*0x04*/ u8 trainerName[12];
-    /*0x10*/ u16 items[4];
+    /*0x10*/ u16 items[MAX_TRAINER_ITEMS];
     /*0x18*/ bool8 doubleBattle;
     /*0x1C*/ u32 aiFlags;
     /*0x20*/ u8 partySize;

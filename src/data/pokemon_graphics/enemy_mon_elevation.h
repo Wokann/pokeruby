@@ -1,7 +1,7 @@
 // This determines how much higher above the usual position the enemy Pokémon
 // is during battle. Species that float or fly have nonzero values.
 const u8 gEnemyMonElevation[] = {
-    [0] =  0,
+    [SPECIES_NONE] =  0,
     [SPECIES_BULBASAUR] =  0,
     [SPECIES_IVYSAUR] =  0,
     [SPECIES_VENUSAUR] =  0,
