@@ -20,34 +20,34 @@ Route128_EventScript_15213F:: @ 815213F
 	waitstate
 	.endif
 	applymovement 4, Route128_Movement_152271
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	msgbox Route128_Text_171EE0, MSGBOX_DEFAULT
 	applymovement 4, Route128_Movement_152279
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	msgbox Route128_Text_171F35, MSGBOX_DEFAULT
 	closemessage
 	applymovement 5, Route128_Movement_152293
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	applymovement 4, Common_Movement_WalkInPlaceFasterUp
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	msgbox Route128_Text_171F4B, MSGBOX_DEFAULT
 	closemessage
 	applymovement 5, Route128_Movement_1522A1
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterUp
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	msgbox Route128_Text_172008, MSGBOX_DEFAULT
 	closemessage
 	applymovement 4, Route128_Movement_15227E
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterLeft
 	applymovement 5, Route128_Movement_152290
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	msgbox Route128_Text_17210B, MSGBOX_DEFAULT
 	closemessage
 	delay 40
 	applymovement 5, Route128_Movement_152296
 	applymovement 4, Route128_Movement_152283
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	removeobject 5
 	removeobject 4
 	delay 100
@@ -56,25 +56,25 @@ Route128_EventScript_15213F:: @ 815213F
 	waitfieldeffect FLDEFF_NPCFLY_OUT
 	addobject LOCALID_ROUTE128_STEVEN
 	applymovement LOCALID_ROUTE128_STEVEN, Route128_Movement_StevenApproachPlayer
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterRight
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	msgbox Route128_Text_StevenWhatIsHappening, MSGBOX_DEFAULT
 	closemessage
 	applymovement LOCALID_ROUTE128_STEVEN, Route128_Movement_StevenWalkUp
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterUp
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	.ifdef SAPPHIRE
 	msgbox Route128_Text_StevenWholeWorldWillDrown, MSGBOX_DEFAULT
 	.else
 	msgbox Route128_Text_1722A1, MSGBOX_DEFAULT
 	.endif
 	applymovement LOCALID_ROUTE128_STEVEN, Common_Movement_WalkInPlaceFasterDown
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	msgbox Route128_Text_StevenImGoingToSootopolis, MSGBOX_DEFAULT
 	closemessage
 	applymovement LOCALID_ROUTE128_STEVEN, Common_Movement_WalkInPlaceFasterDown
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	delay 50
 	setfieldeffectargument 0, 1
 	dofieldeffect FLDEFF_NPCFLY_OUT
