@@ -29,12 +29,12 @@ MossdeepCity_House2_EventScript_Wingull:: @ 815A87B
 
 MossdeepCity_House2_EventScript_WingullExitNorth:: @ 815A8AE
 	applymovement LOCALID_MOSSDEEP_HOUSE_WINGULL, MossdeepCity_House2_Movement_WingullExitNorth
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 MossdeepCity_House2_EventScript_WingullExitWest:: @ 815A8B9
 	applymovement LOCALID_MOSSDEEP_HOUSE_WINGULL, MossdeepCity_House2_Movement_WingullExitEast
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 MossdeepCity_House2_Movement_WingullExitNorth:: @ 815A8C4

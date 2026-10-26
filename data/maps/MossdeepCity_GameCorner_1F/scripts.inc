@@ -43,12 +43,12 @@ MossdeepCity_GameCorner_1F_OnFrame:: @ 815ACBB
 MossdeepCity_GameCorner_1F_EventScript_OldManCommentOnBattle:: @ 815ACD5
 	lockall
 	applymovement LOCALID_PLAYER, MossdeepCity_GameCorner_1F_Movement_PlayerExitStairs
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	applymovement LOCALID_MYSTERY_EVENTS_OLD_MAN, MossdeepCity_GameCorner_1F_Movement_OldManWalkBehindPlayer
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	copyobjectxytoperm LOCALID_MYSTERY_EVENTS_OLD_MAN
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterUp
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	compare VAR_GAME_CORNER_STATE, 1
 	call_if_eq MossdeepCity_GameCorner_1F_EventScript_BattleWonComment
 	compare VAR_GAME_CORNER_STATE, 2
@@ -138,19 +138,19 @@ MossdeepCity_GameCorner_1F_EventScript_15ADF5:: @ 815ADF5
 MossdeepCity_GameCorner_1F_EventScript_EnterBasementNorth:: @ 815AE04
 	applymovement VAR_LAST_TALKED, MossdeepCity_GameCorner_1F_Movement_OldManMoveAsideLeft
 	applymovement LOCALID_PLAYER, MossdeepCity_GameCorner_1F_Movement_PlayerEnterBasementNorth
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 MossdeepCity_GameCorner_1F_EventScript_EnterBasementEast:: @ 815AE16
 	applymovement VAR_LAST_TALKED, MossdeepCity_GameCorner_1F_Movement_OldManMoveAsideRight
 	applymovement LOCALID_PLAYER, MossdeepCity_GameCorner_1F_Movement_PlayerEnterBasementEast
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 MossdeepCity_GameCorner_1F_EventScript_EnterBasementWest:: @ 815AE28
 	applymovement VAR_LAST_TALKED, MossdeepCity_GameCorner_1F_Movement_OldManMoveAsideLeft
 	applymovement LOCALID_PLAYER, MossdeepCity_GameCorner_1F_Movement_PlayerEnterBasementWest
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 MossdeepCity_GameCorner_1F_Movement_PlayerEnterBasementNorth:: @ 815AE3A
