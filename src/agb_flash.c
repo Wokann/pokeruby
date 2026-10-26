@@ -65,7 +65,7 @@ u16 ReadFlashId(void)
 void FlashTimerIntr(void)
 {
     if (sTimerCount != 0 && --sTimerCount == 0)
-        gFlashTimeoutFlag = 1;
+        gFlashTimeoutFlag = TRUE;
 }
 
 u16 SetFlashTimerIntr(u8 timerNum, void (**intrFunc)(void))
@@ -86,7 +86,7 @@ void StartFlashTimer(u8 phase)
     REG_IME = 0;
     sTimerReg[1] = 0;
     REG_IE |= (INTR_FLAG_TIMER0 << sTimerNum);
-    gFlashTimeoutFlag = 0;
+    gFlashTimeoutFlag = FALSE;
     sTimerCount = *maxTime++;
     *sTimerReg++ = *maxTime++;
     *sTimerReg-- = *maxTime++;
