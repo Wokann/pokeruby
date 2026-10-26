@@ -53,6 +53,6 @@ Route111_WinstrateFamilysHouse_EventScript_AlreadySpokenTo:: @ 815BFB6
 Route111_WinstrateFamilysHouse_EventScript_FaceOriginalDirection:: @ 815BFC4
 	closemessage
 	applymovement VAR_0x8008, Common_Movement_FaceOriginalDirection
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	release
 	end

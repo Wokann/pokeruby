@@ -59,7 +59,7 @@ Route111_EventScript_150023:: @ 8150023
 	removeobject 34
 	delay 30
 	applymovement 35, Route111_Movement_1500AF
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	removeobject 35
 	releaseall
 	end
@@ -81,7 +81,7 @@ Route111_EventScript_150069:: @ 8150069
 	removeobject 35
 	delay 30
 	applymovement 34, Route111_Movement_1500AF
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	removeobject 34
 	releaseall
 	end
@@ -183,22 +183,22 @@ Route111_EventScript_PreventRouteAccess:: @ 8150151
 
 Route111_EventScript_PushUpFromRoute:: @ 8150188
 	applymovement LOCALID_PLAYER, Route111_Movement_PushUpFromRoute
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 Route111_EventScript_PushDownFromRoute:: @ 8150193
 	applymovement LOCALID_PLAYER, Route111_Movement_PushDownFromRoute
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 Route111_EventScript_PushLeftFromRoute:: @ 815019E
 	applymovement LOCALID_PLAYER, Route111_Movement_PushLeftFromRoute
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 Route111_EventScript_PushRightFromRoute:: @ 81501A9
 	applymovement LOCALID_PLAYER, Route111_Movement_PushRightFromRoute
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 Route111_Movement_PushUpFromRoute:: @ 81501B4
@@ -245,66 +245,66 @@ Route111_EventScript_BattleWinstrates:: @ 81501F3
 	msgbox Route111_Text_VictorIntro, MSGBOX_DEFAULT
 	trainerbattle_no_intro TRAINER_VICTOR, Route111_Text_VictorDefeat
 	applymovement LOCALID_ROUTE111_VICTOR, Common_Movement_WalkInPlaceFasterUp
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	call Route111_EventScript_OpenWinstrateDoor
 	msgbox Route111_Text_VictorPostBattle, MSGBOX_DEFAULT
 	closemessage
 	applymovement LOCALID_ROUTE111_VICTOR, Route111_Movement_WinstrateEnterHouse
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	removeobject LOCALID_ROUTE111_VICTOR
 	call Route111_EventScript_CloseWinstrateDoor
 	applymovement LOCALID_PLAYER, Route111_Movement_WaitForNextWinstrate
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	call Route111_EventScript_OpenWinstrateDoor
 	addobject LOCALID_ROUTE111_VICTORIA
 	applymovement LOCALID_ROUTE111_VICTORIA, Route111_Movement_WinstrateExitHouse
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	call Route111_EventScript_CloseWinstrateDoor
 	msgbox Route111_Text_VictoriaIntro, MSGBOX_DEFAULT
 	trainerbattle_no_intro TRAINER_VICTORIA, Route111_Text_VictoriaDefeat
 	applymovement LOCALID_ROUTE111_VICTORIA, Common_Movement_WalkInPlaceFasterUp
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	call Route111_EventScript_OpenWinstrateDoor
 	msgbox Route111_Text_VictoriaPostBattle, MSGBOX_DEFAULT
 	closemessage
 	applymovement LOCALID_ROUTE111_VICTORIA, Route111_Movement_WinstrateEnterHouse
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	removeobject LOCALID_ROUTE111_VICTORIA
 	call Route111_EventScript_CloseWinstrateDoor
 	applymovement LOCALID_PLAYER, Route111_Movement_WaitForNextWinstrate
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	call Route111_EventScript_OpenWinstrateDoor
 	addobject LOCALID_ROUTE111_VIVI
 	applymovement LOCALID_ROUTE111_VIVI, Route111_Movement_WinstrateExitHouse
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	call Route111_EventScript_CloseWinstrateDoor
 	msgbox Route111_Text_ViviIntro, MSGBOX_DEFAULT
 	trainerbattle_no_intro TRAINER_VIVI, Route111_Text_ViviDefeat
 	applymovement LOCALID_ROUTE111_VIVI, Common_Movement_WalkInPlaceFasterUp
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	call Route111_EventScript_OpenWinstrateDoor
 	msgbox Route111_Text_ViviPostBattle, MSGBOX_DEFAULT
 	closemessage
 	applymovement LOCALID_ROUTE111_VIVI, Route111_Movement_WinstrateEnterHouse
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	removeobject LOCALID_ROUTE111_VIVI
 	call Route111_EventScript_CloseWinstrateDoor
 	applymovement LOCALID_PLAYER, Route111_Movement_WaitForNextWinstrate
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	call Route111_EventScript_OpenWinstrateDoor
 	addobject LOCALID_ROUTE111_VICKY
 	applymovement LOCALID_ROUTE111_VICKY, Route111_Movement_WinstrateExitHouse
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	call Route111_EventScript_CloseWinstrateDoor
 	msgbox Route111_Text_VickyIntro, MSGBOX_DEFAULT
 	trainerbattle_no_intro TRAINER_VICKY, Route111_Text_VickyDefeat
 	msgbox Route111_Text_VickyPostBattle, MSGBOX_DEFAULT
 	closemessage
 	applymovement LOCALID_ROUTE111_VICKY, Common_Movement_WalkInPlaceFasterUp
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	call Route111_EventScript_OpenWinstrateDoor
 	applymovement LOCALID_ROUTE111_VICKY, Route111_Movement_WinstrateEnterHouse
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	removeobject LOCALID_ROUTE111_VICKY
 	call Route111_EventScript_CloseWinstrateDoor
 	release
