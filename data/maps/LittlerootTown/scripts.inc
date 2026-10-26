@@ -100,27 +100,27 @@ LittlerootTown_EventScript_GoInsideWithMom:: @ 814D62B
 	delay 15
 	playse SE_LEDGE
 	applymovement LOCALID_PLAYER, LittlerootTown_Movement_PlayerStepOffTruck
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	opendoor VAR_0x8004, VAR_0x8005
 	waitdooranim
 	addobject LOCALID_LITTLEROOT_MOM
 	applymovement LOCALID_LITTLEROOT_MOM, LittlerootTown_Movement_MomExitHouse
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	closedoor VAR_0x8004, VAR_0x8005
 	waitdooranim
 	delay 10
 	applymovement LOCALID_LITTLEROOT_MOM, LittlerootTown_Movement_MomApproachPlayerAtTruck
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	msgbox LittlerootTown_Text_OurNewHomeLetsGoInside, MSGBOX_DEFAULT
 	closemessage
 	applymovement LOCALID_LITTLEROOT_MOM, LittlerootTown_Movement_MomApproachDoor
 	applymovement LOCALID_PLAYER, LittlerootTown_Movement_PlayerApproachDoor
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	opendoor VAR_0x8004, VAR_0x8005
 	waitdooranim
 	applymovement LOCALID_LITTLEROOT_MOM, LittlerootTown_Movement_MomEnterHouse
 	applymovement LOCALID_PLAYER, LittlerootTown_Movement_PlayerEnterHouse
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	setflag FLAG_HIDE_LITTLEROOT_TOWN_MOM_OUTSIDE
 	setvar VAR_LITTLEROOT_INTRO_STATE, 3
 	hideobjectat LOCALID_PLAYER, MAP_PETALBURG_CITY
@@ -198,7 +198,7 @@ LittlerootTown_EventScript_GoSaveBirch:: @ 814D708
 	msgbox LittlerootTown_Text_CanYouGoSeeWhatsHappening, MSGBOX_DEFAULT
 	closemessage
 	applymovement 1, Common_Movement_FaceOriginalDirection
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	setvar VAR_LITTLEROOT_TOWN_STATE, 2
 	release
 	end
@@ -217,10 +217,10 @@ LittlerootTown_EventScript_GoodLuck:: @ 814D72F
 LittlerootTown_EventScript_NeedPokemonTriggerLeft:: @ 814D739
 	lockall
 	applymovement 1, LittlerootTown_Movement_TwinApproachPlayerLeft
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	call LittlerootTown_EventScript_DangerousWithoutPokemon
 	applymovement 1, LittlerootTown_Movement_TwinReturnLeft
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	releaseall
 	end
 
@@ -229,7 +229,7 @@ LittlerootTown_EventScript_DangerousWithoutPokemon:: @ 814D755
 	closemessage
 	applymovement 1, LittlerootTown_Movement_TwinPushPlayerFromRoute
 	applymovement LOCALID_PLAYER, LittlerootTown_Movement_PushPlayerBackFromRoute
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	msgbox LittlerootTown_Text_DangerousIfYouDontHavePokemon, MSGBOX_DEFAULT
 	closemessage
 	return
@@ -275,10 +275,10 @@ LittlerootTown_Movement_PushPlayerBackFromRoute:: @ 814D793
 LittlerootTown_EventScript_NeedPokemonTriggerRight:: @ 814D797
 	lockall
 	applymovement 1, LittlerootTown_Movement_TwinApproachPlayerRight
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	call LittlerootTown_EventScript_DangerousWithoutPokemon
 	applymovement 1, LittlerootTown_Movement_TwinReturnRight
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	releaseall
 	end
 
@@ -309,13 +309,13 @@ LittlerootTown_Movement_TwinReturnRight:: @ 814D7C0
 LittlerootTown_EventScript_GoSaveBirchTrigger:: @ 814D7C7
 	lockall
 	applymovement 1, Common_Movement_WalkInPlaceFasterRight
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterLeft
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	msgbox LittlerootTown_Text_CanYouGoSeeWhatsHappening, MSGBOX_DEFAULT
 	closemessage
 	applymovement 1, Common_Movement_FaceOriginalDirection
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	setvar VAR_LITTLEROOT_TOWN_STATE, 2
 	releaseall
 	end
@@ -441,12 +441,12 @@ LittlerootTown_EventScript_SetHomeDoorCoordsFemale:: @ 814D931
 
 LittlerootTown_EventScript_MomNoticePlayerMale:: @ 814D93C
 	applymovement LOCALID_LITTLEROOT_MOM, Common_Movement_WalkInPlaceFasterRight
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 LittlerootTown_EventScript_MomNoticePlayerFemale:: @ 814D947
 	applymovement LOCALID_LITTLEROOT_MOM, Common_Movement_WalkInPlaceFasterLeft
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 LittlerootTown_EventScript_MomApproachPlayerMale:: @ 814D952
@@ -481,72 +481,72 @@ LittlerootTown_EventScript_MomApproachPlayerFemale:: @ 814D995
 
 LittlerootTown_EventScript_MomApproachPlayer0:: @ 814D9D8
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterDown
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	applymovement LOCALID_LITTLEROOT_MOM, LittlerootTown_Movement_MomApproachPlayer0
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 LittlerootTown_EventScript_MomApproachPlayer1:: @ 814D9ED
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterDown
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	applymovement LOCALID_LITTLEROOT_MOM, LittlerootTown_Movement_MomApproachPlayer1
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 LittlerootTown_EventScript_MomApproachPlayerMale2:: @ 814DA02
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterLeft
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	applymovement LOCALID_LITTLEROOT_MOM, LittlerootTown_Movement_MomApproachPlayerMale2
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 LittlerootTown_EventScript_MomApproachPlayerMale3:: @ 814DA17
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterLeft
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	applymovement LOCALID_LITTLEROOT_MOM, LittlerootTown_Movement_MomApproachPlayerMale3
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 LittlerootTown_EventScript_MomApproachPlayerMale4:: @ 814DA2C
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterLeft
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	applymovement LOCALID_LITTLEROOT_MOM, LittlerootTown_Movement_MomApproachPlayerMale4
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 LittlerootTown_EventScript_MomApproachPlayerMale5:: @ 814DA41
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterLeft
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	applymovement LOCALID_LITTLEROOT_MOM, LittlerootTown_Movement_MomApproachPlayerMale5
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 LittlerootTown_EventScript_MomApproachPlayerFemale2:: @ 814DA56
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterRight
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	applymovement LOCALID_LITTLEROOT_MOM, LittlerootTown_Movement_MomApproachPlayerFemale2
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 LittlerootTown_EventScript_MomApproachPlayerFemale3:: @ 814DA6B
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterRight
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	applymovement LOCALID_LITTLEROOT_MOM, LittlerootTown_Movement_MomApproachPlayerFemale3
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 LittlerootTown_EventScript_MomApproachPlayerFemale4:: @ 814DA80
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterRight
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	applymovement LOCALID_LITTLEROOT_MOM, LittlerootTown_Movement_MomApproachPlayerFemale4
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 LittlerootTown_EventScript_MomApproachPlayerFemale5:: @ 814DA95
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterRight
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	applymovement LOCALID_LITTLEROOT_MOM, LittlerootTown_Movement_MomApproachPlayerFemale5
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 LittlerootTown_EventScript_MomReturnHomeMale:: @ 814DAAA
@@ -581,21 +581,21 @@ LittlerootTown_EventScript_MomReturnHomeFemale:: @ 814DAED
 
 LittlerootTown_EventScript_MomReturnHome0:: @ 814DB30
 	applymovement LOCALID_LITTLEROOT_MOM, LittlerootTown_Movement_MomReturnHome0
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 LittlerootTown_EventScript_MomReturnHome1:: @ 814DB3B
 	applymovement LOCALID_LITTLEROOT_MOM, LittlerootTown_Movement_MomReturnHome1
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 LittlerootTown_EventScript_MomReturnHomeMale2:: @ 814DB46
 	applymovement LOCALID_LITTLEROOT_MOM, LittlerootTown_Movement_MomReturnHomeMale2
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	opendoor VAR_0x8009, VAR_0x800A
 	waitdooranim
 	applymovement LOCALID_LITTLEROOT_MOM, LittlerootTown_Movement_MomExitThroughDoor
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	hideobjectat LOCALID_LITTLEROOT_MOM, MAP_LITTLEROOT_TOWN
 	closedoor VAR_0x8009, VAR_0x800A
 	waitdooranim
@@ -603,11 +603,11 @@ LittlerootTown_EventScript_MomReturnHomeMale2:: @ 814DB46
 
 LittlerootTown_EventScript_MomReturnHomeMale3:: @ 814DB6C
 	applymovement LOCALID_LITTLEROOT_MOM, LittlerootTown_Movement_MomReturnHomeMale3
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	opendoor VAR_0x8009, VAR_0x800A
 	waitdooranim
 	applymovement LOCALID_LITTLEROOT_MOM, LittlerootTown_Movement_MomExitThroughDoor
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	hideobjectat LOCALID_LITTLEROOT_MOM, MAP_LITTLEROOT_TOWN
 	closedoor VAR_0x8009, VAR_0x800A
 	waitdooranim
@@ -615,11 +615,11 @@ LittlerootTown_EventScript_MomReturnHomeMale3:: @ 814DB6C
 
 LittlerootTown_EventScript_MomReturnHomeMale4:: @ 814DB92
 	applymovement LOCALID_LITTLEROOT_MOM, LittlerootTown_Movement_MomReturnHomeMale4
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	opendoor VAR_0x8009, VAR_0x800A
 	waitdooranim
 	applymovement LOCALID_LITTLEROOT_MOM, LittlerootTown_Movement_MomExitThroughDoor
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	hideobjectat LOCALID_LITTLEROOT_MOM, MAP_LITTLEROOT_TOWN
 	closedoor VAR_0x8009, VAR_0x800A
 	waitdooranim
@@ -627,11 +627,11 @@ LittlerootTown_EventScript_MomReturnHomeMale4:: @ 814DB92
 
 LittlerootTown_EventScript_MomReturnHomeMale5:: @ 814DBB8
 	applymovement LOCALID_LITTLEROOT_MOM, LittlerootTown_Movement_MomReturnHomeMale5
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	opendoor VAR_0x8009, VAR_0x800A
 	waitdooranim
 	applymovement LOCALID_LITTLEROOT_MOM, LittlerootTown_Movement_MomExitThroughDoor
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	hideobjectat LOCALID_LITTLEROOT_MOM, MAP_LITTLEROOT_TOWN
 	closedoor VAR_0x8009, VAR_0x800A
 	waitdooranim
@@ -639,11 +639,11 @@ LittlerootTown_EventScript_MomReturnHomeMale5:: @ 814DBB8
 
 LittlerootTown_EventScript_MomReturnHomeFemale2:: @ 814DBDE
 	applymovement LOCALID_LITTLEROOT_MOM, LittlerootTown_Movement_MomReturnHomeFemale2
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	opendoor VAR_0x8009, VAR_0x800A
 	waitdooranim
 	applymovement LOCALID_LITTLEROOT_MOM, LittlerootTown_Movement_MomExitThroughDoor
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	hideobjectat LOCALID_LITTLEROOT_MOM, MAP_LITTLEROOT_TOWN
 	closedoor VAR_0x8009, VAR_0x800A
 	waitdooranim
@@ -651,11 +651,11 @@ LittlerootTown_EventScript_MomReturnHomeFemale2:: @ 814DBDE
 
 LittlerootTown_EventScript_MomReturnHomeFemale3:: @ 814DC04
 	applymovement LOCALID_LITTLEROOT_MOM, LittlerootTown_Movement_MomReturnHomeFemale3
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	opendoor VAR_0x8009, VAR_0x800A
 	waitdooranim
 	applymovement LOCALID_LITTLEROOT_MOM, LittlerootTown_Movement_MomExitThroughDoor
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	hideobjectat LOCALID_LITTLEROOT_MOM, MAP_LITTLEROOT_TOWN
 	closedoor VAR_0x8009, VAR_0x800A
 	waitdooranim
@@ -663,11 +663,11 @@ LittlerootTown_EventScript_MomReturnHomeFemale3:: @ 814DC04
 
 LittlerootTown_EventScript_MomReturnHomeFemale4:: @ 814DC2A
 	applymovement LOCALID_LITTLEROOT_MOM, LittlerootTown_Movement_MomReturnHomeFemale4
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	opendoor VAR_0x8009, VAR_0x800A
 	waitdooranim
 	applymovement LOCALID_LITTLEROOT_MOM, LittlerootTown_Movement_MomExitThroughDoor
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	hideobjectat LOCALID_LITTLEROOT_MOM, MAP_LITTLEROOT_TOWN
 	closedoor VAR_0x8009, VAR_0x800A
 	waitdooranim
@@ -675,11 +675,11 @@ LittlerootTown_EventScript_MomReturnHomeFemale4:: @ 814DC2A
 
 LittlerootTown_EventScript_MomReturnHomeFemale5:: @ 814DC50
 	applymovement LOCALID_LITTLEROOT_MOM, LittlerootTown_Movement_MomReturnHomeFemale5
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	opendoor VAR_0x8009, VAR_0x800A
 	waitdooranim
 	applymovement LOCALID_LITTLEROOT_MOM, LittlerootTown_Movement_MomExitThroughDoor
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	hideobjectat LOCALID_LITTLEROOT_MOM, MAP_LITTLEROOT_TOWN
 	closedoor VAR_0x8009, VAR_0x800A
 	waitdooranim
@@ -845,11 +845,11 @@ LittlerootTown_EventScript_Mom:: @ 814DCE2
 	call_if_eq LittlerootTown_EventScript_SetHomeDoorCoordsFemale
 	call LittlerootTown_EventScript_GiveRunningShoes
 	applymovement LOCALID_LITTLEROOT_MOM, Common_Movement_WalkInPlaceFasterUp
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	opendoor VAR_0x8009, VAR_0x800A
 	waitdooranim
 	applymovement LOCALID_LITTLEROOT_MOM, LittlerootTown_Movement_MomExitThroughDoor
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	hideobjectat LOCALID_LITTLEROOT_MOM, MAP_LITTLEROOT_TOWN
 	closedoor VAR_0x8009, VAR_0x800A
 	waitdooranim
