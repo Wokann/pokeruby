@@ -205,10 +205,10 @@ LilycoveCity_EventScript_WailmerTrainerGrunt:: @ 814CCE5
 	goto_if_set FLAG_MET_WAILMER_TRAINER, LilycoveCity_EventScript_MetWailmerTrainer
 	msgbox LilycoveCity_Text_WailmerLeapOutOfWater, MSGBOX_DEFAULT
 	applymovement VAR_LAST_TALKED, Common_Movement_FacePlayer
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	msgbox LilycoveCity_Text_GetLostMessingUpTraining, MSGBOX_DEFAULT
 	applymovement VAR_LAST_TALKED, Common_Movement_FaceOriginalDirection
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	setflag FLAG_MET_WAILMER_TRAINER
 	releaseall
 	end
@@ -394,7 +394,7 @@ LilycoveCity_EventScript_BrendanBattleTower:: @ 814CF62
 LilycoveCity_EventScript_RivalFlyAway:: @ 814CF6B
 	closemessage
 	applymovement VAR_LAST_TALKED, Common_Movement_WalkInPlaceFasterDown
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	delay 50
 	setfieldeffectargument 0, 1
 	dofieldeffect FLDEFF_NPCFLY_OUT
