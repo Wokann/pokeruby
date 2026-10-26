@@ -207,14 +207,14 @@ Route120_EventScript_StevenBattleKecleon:: @ 815189D
 	compare VAR_FACING, DIR_WEST
 	call_if_eq Route120_EventScript_PlayerApproachKecleonWest
 	applymovement LOCALID_ROUTE120_STEVEN, Common_Movement_WalkInPlaceFasterLeft
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	delay 20
 	msgbox Route120_Text_StevenUsedDevonScope, MSGBOX_DEFAULT
 	closemessage
 	applymovement LOCALID_BRIDGE_KECLEON, Common_Movement_WalkInPlaceFasterRight
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	applymovement LOCALID_BRIDGE_KECLEON, Movement_KecleonAppears
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	waitse
 	playmoncry SPECIES_KECLEON, CRY_MODE_ENCOUNTER
 	delay 40
@@ -230,14 +230,14 @@ Route120_EventScript_StevenBattleKecleon:: @ 815189D
 Route120_EventScript_StevenGiveDeconScope:: @ 8151908
 	applymovement LOCALID_ROUTE120_STEVEN, Common_Movement_WalkInPlaceFasterDown
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterUp
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	msgbox Route120_Text_StevenGiveDevonScope, MSGBOX_DEFAULT
 	giveitem ITEM_DEVON_SCOPE
 	setflag FLAG_RECEIVED_DEVON_SCOPE
 	msgbox Route120_Text_StevenGoodbye, MSGBOX_DEFAULT
 	closemessage
 	applymovement LOCALID_ROUTE120_STEVEN, Common_Movement_WalkInPlaceFasterDown
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	delay 50
 	setfieldeffectargument 0, 1
 	dofieldeffect FLDEFF_NPCFLY_OUT
@@ -254,12 +254,12 @@ Route120_EventScript_StevenGiveDeconScope:: @ 8151908
 
 Route120_EventScript_PlayerApproachKecleonNorth:: @ 815197F
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterLeft
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 Route120_EventScript_PlayerApproachKecleonWest:: @ 815198A
 	applymovement LOCALID_PLAYER, Route120_Movement_ApproachKecleonWest
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 Route120_Movement_ApproachKecleonWest:: @ 8151995
