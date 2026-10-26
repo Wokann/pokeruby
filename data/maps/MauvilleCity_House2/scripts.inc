@@ -15,9 +15,9 @@ MauvilleCity_House2_EventScript_Woman:: @ 81572C0
 MauvilleCity_House2_EventScript_AskToTradeForHarborMail:: @ 81572E5
 	playse SE_PIN
 	applymovement VAR_LAST_TALKED, Common_Movement_ExclamationMark
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	applymovement VAR_LAST_TALKED, Common_Movement_Delay48
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	msgbox MauvilleCity_House2_Text_TradeHarborMailForCoinCase, MSGBOX_YESNO
 	compare VAR_RESULT, YES
 	goto_if_eq MauvilleCity_House2_EventScript_AcceptTrade
