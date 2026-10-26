@@ -9,7 +9,7 @@ Route121_SafariZoneEntrance_OnFrame:: @ 815C329
 Route121_SafariZoneEntrance_EventScript_ExitSafariZone:: @ 815C333
 	lockall
 	applymovement LOCALID_PLAYER, Route121_SafariZoneEntrance_Movement_ExitSafariZone
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	special ExitSafariMode
 	setvar VAR_SAFARI_ZONE_STATE, 0
 	releaseall
@@ -48,7 +48,7 @@ Route121_SafariZoneEntrance_EventScript_FirstTimeInfo:: @ 815C379
 Route121_SafariZoneEntrance_EventScript_EntranceCounterTrigger:: @ 815C383
 	lockall
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterUp
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	showmoneybox 0, 0
 	nop
 	msgbox Route121_SafariZoneEntrance_Text_WouldYouLikeToPlay, MSGBOX_YESNO
@@ -79,7 +79,7 @@ Route121_SafariZoneEntrance_EventScript_TryEnterSafariZone:: @ 815C3B3
 	closemessage
 	hidemoneybox 0, 0
 	applymovement LOCALID_PLAYER, Route121_SafariZoneEntrance_Movement_EnterSafariZone
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	special EnterSafariMode
 	setvar VAR_SAFARI_ZONE_STATE, 2
 	warp MAP_SAFARI_ZONE_SOUTH, WARP_ID_NONE, 32, 33
@@ -114,7 +114,7 @@ Route121_SafariZoneEntrance_EventScript_MovePlayerBackFromCounter:: @ 815C46C
 	closemessage
 	hidemoneybox 0, 0
 	applymovement LOCALID_PLAYER, Route121_SafariZoneEntrance_Movement_BackAwayFromCounter
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	releaseall
 	end
 
