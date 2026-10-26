@@ -1,20 +1,22 @@
 	.include "asm/macros.inc"
 	.include "constants/constants.inc"
 
+#define TAG_SMOKESCREEN 55019
+
 	.section .rodata
 
 	.align 2
 sSmokescreenImpactSpriteSheet:: @ 81FAEA4
-	obj_tiles gSmokescreenImpactTiles, 0x180, 55019
+	obj_tiles gSmokescreenImpactTiles, 0x180, TAG_SMOKESCREEN
 
 	.align 2
 sSmokescreenImpactSpritePalette:: @ 81FAEAC
-	obj_pal gSmokescreenImpactPalette, 55019
+	obj_pal gSmokescreenImpactPalette, TAG_SMOKESCREEN
 
 	.align 2
 sOamData_SmokescreenImpact:: @ 81FAEB4
-	.2byte 0x0000
-	.2byte 0x4000
+	.2byte OAM_AFFINE_NONE | OAM_OBJ_NORMAL | OAM_MOSAIC_OFF | OAM_4BPP | OAM_SQUARE
+	.2byte (OAM_SIZE_16x16 >> 16)
 	.2byte 0x0400
 
 	.align 2
@@ -54,4 +56,4 @@ sAnims_SmokescreenImpact:: @ 81FAEFC
 
 	.align 2
 sSmokescreenImpactSpriteTemplate:: @ 81FAF0C
-	spr_template 55019, 55019, sOamData_SmokescreenImpact, sAnims_SmokescreenImpact, NULL, gDummySpriteAffineAnimTable, SpriteCB_SmokescreenImpact
+	spr_template TAG_SMOKESCREEN, TAG_SMOKESCREEN, sOamData_SmokescreenImpact, sAnims_SmokescreenImpact, NULL, gDummySpriteAffineAnimTable, SpriteCB_SmokescreenImpact
