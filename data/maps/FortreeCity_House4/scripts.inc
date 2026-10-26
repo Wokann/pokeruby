@@ -15,21 +15,21 @@ FortreeCity_House4_EventScript_Boy:: @ 8158188
 	setflag FLAG_WINGULL_SENT_ON_ERRAND
 	clearflag FLAG_HIDE_MOSSDEEP_CITY_HOUSE_2_WINGULL
 	applymovement LOCALID_FORTREE_HOUSE_WINGULL, FortreeCity_House4_Movement_WingullExit
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	removeobject LOCALID_FORTREE_HOUSE_WINGULL
 	releaseall
 	end
 
 FortreeCity_House4_EventScript_WingullOnErrand:: @ 81581C2
 	applymovement VAR_LAST_TALKED, Common_Movement_FacePlayer
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	msgbox FortreeCity_House4_Text_AskedWingullToRunErrand, MSGBOX_DEFAULT
 	releaseall
 	end
 
 FortreeCity_House4_EventScript_WingullReturned:: @ 81581D6
 	applymovement VAR_LAST_TALKED, Common_Movement_FacePlayer
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	msgbox FortreeCity_House4_Text_WelcomeWingullTakeMentalHerb, MSGBOX_DEFAULT
 	giveitem ITEM_MENTAL_HERB
 	compare VAR_RESULT, FALSE
@@ -40,7 +40,7 @@ FortreeCity_House4_EventScript_WingullReturned:: @ 81581D6
 
 FortreeCity_House4_EventScript_ReceivedMentalHerb:: @ 8158204
 	applymovement VAR_LAST_TALKED, Common_Movement_FacePlayer
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	msgbox FortreeCity_House4_Text_FriendsFarAwayThanksToWingull, MSGBOX_DEFAULT
 	releaseall
 	end
