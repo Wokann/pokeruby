@@ -50,21 +50,21 @@ OldaleTown_EventScript_MartEmployee:: @ 814DDBC
 OldaleTown_EventScript_GoToMartSouth:: @ 814DE07
 	applymovement LOCALID_OLDALE_MART_EMPLOYEE, OldaleTown_Movement_EmployeeSouth
 	applymovement LOCALID_PLAYER, OldaleTown_Movement_PlayerSouth
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	goto OldaleTown_EventScript_ExplainPokemonMart
 	end
 
 OldaleTown_EventScript_GoToMartNorth:: @ 814DE1E
 	applymovement LOCALID_OLDALE_MART_EMPLOYEE, OldaleTown_Movement_EmployeeNorth
 	applymovement LOCALID_PLAYER, OldaleTown_Movement_PlayerNorth
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	goto OldaleTown_EventScript_ExplainPokemonMart
 	end
 
 OldaleTown_EventScript_GoToMartEast:: @ 814DE35
 	applymovement LOCALID_PLAYER, OldaleTown_Movement_PlayerEast
 	applymovement LOCALID_OLDALE_MART_EMPLOYEE, OldaleTown_Movement_EmployeeEast
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	goto OldaleTown_EventScript_ExplainPokemonMart
 	end
 
@@ -194,7 +194,7 @@ OldaleTown_EventScript_FootprintsMan:: @ 814DEDF
 	msgbox OldaleTown_Text_DiscoveredFootprints, MSGBOX_DEFAULT
 	closemessage
 	applymovement LOCALID_FOOTPRINTS_MAN, Common_Movement_FaceOriginalDirection
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	release
 	end
 
@@ -202,11 +202,11 @@ OldaleTown_EventScript_BlockedPath:: @ 814DEFF
 	lockall
 	applymovement LOCALID_PLAYER, OldaleTown_Movement_PlayerStepBack
 	applymovement LOCALID_FOOTPRINTS_MAN, OldaleTown_Movement_BackUp
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	msgbox OldaleTown_Text_WaitDontComeInHere, MSGBOX_DEFAULT
 	closemessage
 	applymovement LOCALID_FOOTPRINTS_MAN, OldaleTown_Movement_ReturnToOriginalPosition
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	releaseall
 	end
 
@@ -218,34 +218,34 @@ OldaleTown_EventScript_NotBlockingPath:: @ 814DF26
 OldaleTown_EventScript_Rival:: @ 814DF30
 	lockall
 	applymovement LOCALID_OLDALE_RIVAL, Common_Movement_FacePlayer
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	goto OldaleTown_EventScript_ShowRivalMessage
 	end
 
 OldaleTown_EventScript_RivalTrigger1:: @ 814DF41
 	lockall
 	applymovement LOCALID_OLDALE_RIVAL, OldaleTown_Movement_RivalApproachPlayer1
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterRight
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	goto OldaleTown_EventScript_ShowRivalMessage
 	end
 
 OldaleTown_EventScript_RivalTrigger2:: @ 814DF5C
 	lockall
 	applymovement LOCALID_OLDALE_RIVAL, OldaleTown_Movement_RivalApproachPlayer2
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterRight
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	goto OldaleTown_EventScript_ShowRivalMessage
 	end
 
 OldaleTown_EventScript_RivalTrigger3:: @ 814DF77
 	lockall
 	applymovement LOCALID_OLDALE_RIVAL, OldaleTown_Movement_RivalApproachPlayer3
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterRight
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	goto OldaleTown_EventScript_ShowRivalMessage
 	end
 
@@ -270,7 +270,7 @@ OldaleTown_EventScript_ShowBrendanMessage:: @ 814DFB8
 OldaleTown_EventScript_RivalFinish:: @ 814DFC6
 	closemessage
 	applymovement LOCALID_OLDALE_RIVAL, OldaleTown_Movement_RivalExit
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	removeobject LOCALID_OLDALE_RIVAL
 	setvar VAR_OLDALE_RIVAL_STATE, 2
 	setflag FLAG_HIDE_OLDALE_TOWN_RIVAL
