@@ -76,7 +76,7 @@ LilycoveCity_Harbor_EventScript_BoardFerry:: @ 815998A
 	msgbox LilycoveCity_Harbor_Text_PleaseBoard, MSGBOX_DEFAULT
 	closemessage
 	applymovement VAR_LAST_TALKED, Common_Movement_WalkInPlaceFasterUp
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	delay 30
 	hideobjectat VAR_LAST_TALKED, MAP_LILYCOVE_CITY_HARBOR
 	compare VAR_FACING, DIR_NORTH
@@ -91,12 +91,12 @@ LilycoveCity_Harbor_EventScript_BoardFerry:: @ 815998A
 
 LilycoveCity_Harbor_EventScript_PlayerBoardFerryEast:: @ 81599CE
 	applymovement LOCALID_PLAYER, LilycoveCity_Harbor_Movement_PlayerBoardFerryEast
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 LilycoveCity_Harbor_EventScript_PlayerBoardFerryNorth:: @ 81599D9
 	applymovement LOCALID_PLAYER, LilycoveCity_Harbor_Movement_PlayerBoardFerryNorth
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 LilycoveCity_Harbor_EventScript_ExitSailSelect:: @ 81599E4
@@ -111,18 +111,18 @@ LilycoveCity_Harbor_EventScript_FerryAttendantLocationAndBoarding:: @ 81599EE
 	msgbox EventTicket_Text_ThatPass, MSGBOX_DEFAULT
 	closemessage
 	applymovement VAR_LAST_TALKED, Common_Movement_WalkInPlaceFasterUp
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	delay 30
 	hideobjectat VAR_LAST_TALKED, MAP_LILYCOVE_CITY_HARBOR
 	delay 60
 	addobject LOCALID_LILYCOVE_HARBOR_FERRY_SAILOR
 	delay 30
 	applymovement LOCALID_LILYCOVE_HARBOR_FERRY_SAILOR, Common_Movement_FacePlayer
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	msgbox EventTicket_Text_ShowEonTicket, MSGBOX_DEFAULT
 	closemessage
 	applymovement LOCALID_LILYCOVE_HARBOR_FERRY_SAILOR, Common_Movement_WalkInPlaceFasterUp
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	delay 30
 	removeobject LOCALID_LILYCOVE_HARBOR_FERRY_SAILOR
 	compare VAR_FACING, DIR_NORTH

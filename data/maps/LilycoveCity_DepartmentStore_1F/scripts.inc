@@ -23,7 +23,7 @@ LilycoveCity_DepartmentStore_1F_EventScript_LotteryClerk:: @ 8159D5E
 	special BufferLottoTicketNumber
 	msgbox LilycoveCity_DepartmentStore_1F_Text_TicketNumberIsXPleaseWait, MSGBOX_DEFAULT
 	applymovement LOCALID_LOTTERY_CLERK, Common_Movement_WalkInPlaceFasterRight
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	playse SE_PC_ON
 	special DoLotteryCornerComputerEffect
 	special PickLotteryCornerTicket
@@ -31,7 +31,7 @@ LilycoveCity_DepartmentStore_1F_EventScript_LotteryClerk:: @ 8159D5E
 	special EndLotteryCornerComputerEffect
 	delay 10
 	applymovement LOCALID_LOTTERY_CLERK, Common_Movement_FacePlayer
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	compare VAR_0x8004, 0
 	goto_if_eq LilycoveCity_DepartmentStore_1F_EventScript_NoMatch
 	incrementgamestat GAME_STAT_WON_POKEMON_LOTTERY
@@ -39,7 +39,7 @@ LilycoveCity_DepartmentStore_1F_EventScript_LotteryClerk:: @ 8159D5E
 	call_if_eq LilycoveCity_DepartmentStore_1F_EventScript_TicketMatchPartyMon
 	compare VAR_0x8006, 1
 	call_if_eq LilycoveCity_DepartmentStore_1F_EventScript_TicketMatchPCMon
-	bufferitemname 0, VAR_0x8005
+	bufferitemname STR_VAR_1, VAR_0x8005
 	compare VAR_0x8004, 1
 	call_if_eq LilycoveCity_DepartmentStore_1F_EventScript_TwoDigitMatch
 	compare VAR_0x8004, 2
