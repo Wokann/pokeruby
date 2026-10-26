@@ -46,7 +46,7 @@ ContestHall_EventScript_SaveContestMusic:: @ 815F5F0
 	return
 
 ContestHall_OnResume:: @ 815F5F4
-	compare VAR_TEMP_9, 1
+	compare VAR_TEMP_9, TRUE
 	call_if_eq ContestHall_EventScript_ReShowAudience
 	end
 
