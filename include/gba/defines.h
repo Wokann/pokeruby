@@ -56,6 +56,8 @@
 #define OAM      0x7000000
 #define OAM_SIZE 0x400
 
+#define ROM_START 0x08000000
+
 // Dimensions of a tile in pixels
 #define TILE_WIDTH  8
 #define TILE_HEIGHT 8
