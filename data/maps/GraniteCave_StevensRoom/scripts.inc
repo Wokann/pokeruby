@@ -29,12 +29,12 @@ GraniteCave_StevensRoom_EventScript_Steven:: @ 815CBFA
 
 GraniteCave_StevensRoom_EventScript_15CC6D:: @ 815CC6D
 	applymovement LOCALID_GRANITE_CAVE_STEVEN, GraniteCave_StevensRoom_Movement_StevenExit
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 GraniteCave_StevensRoom_EventScript_StevenExitSouth:: @ 815CC78
 	applymovement LOCALID_GRANITE_CAVE_STEVEN, GraniteCave_StevensRoom_Movement_StevenExitSouth
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 GraniteCave_StevensRoom_EventScript_BagFull:: @ 815CC83
