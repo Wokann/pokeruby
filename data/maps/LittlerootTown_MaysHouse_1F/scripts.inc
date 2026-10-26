@@ -63,7 +63,7 @@ LittlerootTown_MaysHouse_1F_EventScript_GoUpstairsToSetClock:: @ 8152938
 	closemessage
 	applymovement LOCALID_PLAYER, LittlerootTown_MaysHouse_1F_Movement_PushTowardStairs
 	applymovement LOCALID_PLAYERS_HOUSE_1F_MOM, LittlerootTown_MaysHouse_1F_Movement_PushTowardStairs
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	warp MAP_LITTLEROOT_TOWN_MAYS_HOUSE_2F, WARP_ID_NONE, 1, 1
 	waitstate
 	releaseall
@@ -91,12 +91,12 @@ LittlerootTown_MaysHouse_1F_EventScript_YoureNewNeighbor:: @ 8152982
 	lockall
 	playse SE_PIN
 	applymovement LOCALID_RIVALS_HOUSE_1F_MOM, Common_Movement_ExclamationMark
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	applymovement LOCALID_RIVALS_HOUSE_1F_MOM, Common_Movement_Delay48
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterRight
 	applymovement LOCALID_RIVALS_HOUSE_1F_MOM, LittlerootTown_MaysHouse_1F_Movement_RivalMomApproach
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	special GetRivalSonDaughterString
 	msgbox RivalsHouse_1F_Text_OhYoureTheNewNeighbor, MSGBOX_DEFAULT
 	setflag FLAG_MET_RIVAL_MOM
@@ -162,6 +162,6 @@ LittlerootTown_MaysHouse_1F_EventScript_GoSeeRoom:: @ 8152A35
 	setvar VAR_0x8004, LOCALID_PLAYERS_HOUSE_1F_MOM
 	setvar VAR_0x8005, FEMALE
 	applymovement VAR_0x8004, Common_Movement_WalkInPlaceFasterRight
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	goto PlayersHouse_1F_EventScript_MomGoSeeRoom
 	end

@@ -47,11 +47,11 @@ RivalsHouse_2F_EventScript_May:: @ 8152AD4
 	msgbox RivalsHouse_2F_Text_MayGettingReady, MSGBOX_DEFAULT
 	playbgm MUS_ENCOUNTER_MAY, TRUE
 	applymovement VAR_LAST_TALKED, Common_Movement_FacePlayer
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	applymovement VAR_LAST_TALKED, Common_Movement_ExclamationMark
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	applymovement VAR_LAST_TALKED, Common_Movement_Delay48
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	msgbox RivalsHouse_2F_Text_MayWhoAreYou, MSGBOX_DEFAULT
 	closemessage
 	compare VAR_FACING, DIR_EAST
@@ -64,28 +64,28 @@ RivalsHouse_2F_EventScript_May:: @ 8152AD4
 
 LittlerootTown_BrendansHouse_2F_EventScript_152B29:: @ 8152B29
 	applymovement VAR_LAST_TALKED, LittlerootTown_BrendansHouse_2F_Movement_152C11
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 LittlerootTown_BrendansHouse_2F_EventScript_152B34:: @ 8152B34
 	applymovement VAR_LAST_TALKED, LittlerootTown_BrendansHouse_2F_Movement_152C1C
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 LittlerootTown_BrendansHouse_2F_EventScript_152B3F:: @ 8152B3F
 	applymovement VAR_LAST_TALKED, LittlerootTown_BrendansHouse_2F_Movement_152C1C
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 RivalsHouse_2F_EventScript_Brendan:: @ 8152B4A
 	msgbox RivalsHouse_2F_Text_BrendanGettingReady, MSGBOX_DEFAULT
 	playbgm MUS_ENCOUNTER_BRENDAN, TRUE
 	applymovement VAR_LAST_TALKED, Common_Movement_FacePlayer
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	applymovement VAR_LAST_TALKED, Common_Movement_ExclamationMark
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	applymovement VAR_LAST_TALKED, Common_Movement_Delay48
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	msgbox RivalsHouse_2F_Text_BrendanWhoAreYou, MSGBOX_DEFAULT
 	closemessage
 	compare VAR_FACING, DIR_EAST
@@ -98,17 +98,17 @@ RivalsHouse_2F_EventScript_Brendan:: @ 8152B4A
 
 LittlerootTown_BrendansHouse_2F_EventScript_152B9F:: @ 8152B9F
 	applymovement VAR_LAST_TALKED, LittlerootTown_BrendansHouse_2F_Movement_152C30
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 LittlerootTown_BrendansHouse_2F_EventScript_152BAA:: @ 8152BAA
 	applymovement VAR_LAST_TALKED, LittlerootTown_BrendansHouse_2F_Movement_152C25
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 RivalsHouse_2F_EventScript_RivalPostLilycove:: @ 8152BB5
 	applymovement VAR_LAST_TALKED, Common_Movement_FacePlayer
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	checkplayergender
 	compare VAR_RESULT, MALE
 	call_if_eq RivalsHouse_2F_EventScript_MayPostLilycove
