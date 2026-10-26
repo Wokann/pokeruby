@@ -4,7 +4,7 @@ FallarborTown_MoveRelearnersHouse_MapScripts:: @ 8153C90
 FallarborTown_MoveRelearnersHouse_EventScript_MoveRelearner:: @ 8153C91
 	lockall
 	applymovement LOCALID_MOVE_RELEARNER, Common_Movement_FacePlayer
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	goto_if_set FLAG_TEMP_1, FallarborTown_MoveRelearnersHouse_EventScript_AskTeachMove
 	msgbox FallarborTown_MoveRelearnersHouse_Text_ImTheMoveTutor, MSGBOX_DEFAULT
 	setflag FLAG_TEMP_1
