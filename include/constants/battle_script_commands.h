@@ -345,6 +345,16 @@
 #define STAT_CHANGE_MULTIPLE_STATS   (1 << 2)
 #define STAT_CHANGE_CANT_PREVENT     (1 << 3)
 
+// stat flags for Cmd_playstatchangeanimation
+#define BIT_HP                      (1 << 0)
+#define BIT_ATK                     (1 << 1)
+#define BIT_DEF                     (1 << 2)
+#define BIT_SPEED                   (1 << 3)
+#define BIT_SPATK                   (1 << 4)
+#define BIT_SPDEF                   (1 << 5)
+#define BIT_ACC                     (1 << 6)
+#define BIT_EVASION                 (1 << 7)
+
 #define PARTY_SCREEN_OPTIONAL (1 << 7) // Flag for first argument to openpartyscreen
 // Ruby move-end order: item effects precede visibility updates.
 #define MOVEEND_RAGE                            0
