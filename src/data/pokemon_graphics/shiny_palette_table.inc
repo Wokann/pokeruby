@@ -1,4 +1,4 @@
-	.set PAL_ID_SHINY, 500
+	.set PAL_ID_SHINY, SPECIES_SHINY_TAG
 
 	.align 2
 gMonShinyPaletteTable:: @ 81EB374

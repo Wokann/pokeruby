@@ -1,12 +1,24 @@
 #ifndef GUARD_DATA_H
 #define GUARD_DATA_H
 
+#define SPECIES_SHINY_TAG 500
+
 #define MAX_TRAINER_ITEMS 4
 
 #define TRAINER_PIC_WIDTH 64
 #define TRAINER_PIC_HEIGHT 64
 #define TRAINER_PIC_SIZE (TRAINER_PIC_WIDTH * TRAINER_PIC_HEIGHT / 2)
 
+// Assembly operands are nonnegative pixel dimensions.
+#ifdef __ASSEMBLER__
+#define MON_COORDS_SIZE(width, height) ((((width) + 7) / 8) << 4 | (((height) + 7) / 8))
+#else
+#define MON_COORDS_SIZE(width, height) (DIV_ROUND_UP(width, 8) << 4 | DIV_ROUND_UP(height, 8))
+#endif
+#define GET_MON_COORDS_WIDTH(size) ((size >> 4) * 8)
+#define GET_MON_COORDS_HEIGHT(size) ((size & 0xF) * 8)
+
+#ifndef __ASSEMBLER__
 #include "sprite.h"
 #include "battle.h"
 
@@ -25,10 +37,6 @@ struct MonCoords
     u8 size; // u8 width:4, height:4;
     u8 y_offset;
 };
-
-#define MON_COORDS_SIZE(width, height) (DIV_ROUND_UP(width, 8) << 4 | DIV_ROUND_UP(height, 8))
-#define GET_MON_COORDS_WIDTH(size) ((size >> 4) * 8)
-#define GET_MON_COORDS_HEIGHT(size) ((size & 0xF) * 8)
 
 // IV + LEVEL + SPECIES
 struct TrainerMonNoItemDefaultMoves
@@ -129,5 +137,7 @@ extern const struct CompressedSpriteSheet gTrainerFrontPicTable[];
 // src/data/trainer_graphics/front_pic_palette_table.inc
 extern const struct CompressedSpritePalette gTrainerFrontPicPaletteTable[];
 
+
+#endif // !__ASSEMBLER__
 
 #endif // GUARD_DATA_H

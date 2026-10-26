@@ -3,6 +3,13 @@
 #include "constants/items.h"
 #include "constants/moves.h"
 #include "constants/species.h"
+#include "constants/pokemon.h"
+#include "constants/trainers.h"
+#define __ASSEMBLER__ 1
+#include "data.h"
+#undef __ASSEMBLER__
+
+#define BATTLER_OFFSET(i) (gSharedMem + 0x8000 + MON_PIC_SIZE * (i))
 	.include "asm/macros.inc"
 	.include "constants/constants.inc"
 
@@ -10,31 +17,31 @@
 
 	.align 2
 gBattlerPicTable_PlayerLeft:: @ 81E7A10
-	obj_frame_tiles gSharedMem + 0x8000, 0x800
-	obj_frame_tiles gSharedMem + 0x8800, 0x800
-	obj_frame_tiles gSharedMem + 0x9000, 0x800
-	obj_frame_tiles gSharedMem + 0x9800, 0x800
+	obj_frame_tiles BATTLER_OFFSET(0), MON_PIC_SIZE
+	obj_frame_tiles BATTLER_OFFSET(1), MON_PIC_SIZE
+	obj_frame_tiles BATTLER_OFFSET(2), MON_PIC_SIZE
+	obj_frame_tiles BATTLER_OFFSET(3), MON_PIC_SIZE
 
 	.align 2
 gBattlerPicTable_OpponentLeft:: @ 81E7A30
-	obj_frame_tiles gSharedMem + 0xA000, 0x800
-	obj_frame_tiles gSharedMem + 0xA800, 0x800
-	obj_frame_tiles gSharedMem + 0xB000, 0x800
-	obj_frame_tiles gSharedMem + 0xB800, 0x800
+	obj_frame_tiles BATTLER_OFFSET(4), MON_PIC_SIZE
+	obj_frame_tiles BATTLER_OFFSET(5), MON_PIC_SIZE
+	obj_frame_tiles BATTLER_OFFSET(6), MON_PIC_SIZE
+	obj_frame_tiles BATTLER_OFFSET(7), MON_PIC_SIZE
 
 	.align 2
 gBattlerPicTable_PlayerRight:: @ 81E7A50
-	obj_frame_tiles gSharedMem + 0xC000, 0x800
-	obj_frame_tiles gSharedMem + 0xC800, 0x800
-	obj_frame_tiles gSharedMem + 0xD000, 0x800
-	obj_frame_tiles gSharedMem + 0xD800, 0x800
+	obj_frame_tiles BATTLER_OFFSET(8), MON_PIC_SIZE
+	obj_frame_tiles BATTLER_OFFSET(9), MON_PIC_SIZE
+	obj_frame_tiles BATTLER_OFFSET(10), MON_PIC_SIZE
+	obj_frame_tiles BATTLER_OFFSET(11), MON_PIC_SIZE
 
 	.align 2
 gBattlerPicTable_OpponentRight:: @ 81E7A70
-	obj_frame_tiles gSharedMem + 0xE000, 0x800
-	obj_frame_tiles gSharedMem + 0xE800, 0x800
-	obj_frame_tiles gSharedMem + 0xF000, 0x800
-	obj_frame_tiles gSharedMem + 0xF800, 0x800
+	obj_frame_tiles BATTLER_OFFSET(12), MON_PIC_SIZE
+	obj_frame_tiles BATTLER_OFFSET(13), MON_PIC_SIZE
+	obj_frame_tiles BATTLER_OFFSET(14), MON_PIC_SIZE
+	obj_frame_tiles BATTLER_OFFSET(15), MON_PIC_SIZE
 
 	.align 2
 sAnim_GeneralFrame0:: @ 81E7A90
@@ -53,7 +60,7 @@ sAffineAnim_Battler_Normal:: @ 81E7AA0
 
 	.align 2
 sAffineAnim_Battler_Flipped:: @ 81E7AB0
-	obj_rot_scal_anim_frame 0xFF00, 0x100, 0, 0
+	obj_rot_scal_anim_frame -0x100, 0x100, 0, 0
 	obj_rot_scal_anim_end
 
 	.align 2
@@ -64,15 +71,15 @@ sAffineAnim_Battler_Emerge:: @ 81E7AC0
 
 	.align 2
 sAffineAnim_Battler_Return:: @ 81E7AD8
-	obj_rot_scal_anim_frame 0xFFFE, 0xFFFE, 0, 18
-	obj_rot_scal_anim_frame 0xFFF0, 0xFFF0, 0, 15
+	obj_rot_scal_anim_frame -0x2, -0x2, 0, 18
+	obj_rot_scal_anim_frame -0x10, -0x10, 0, 15
 	obj_rot_scal_anim_end
 
 	.align 2
 sAffineAnim_Battler_HorizontalSquishLoop:: @ 81E7AF0
 	obj_rot_scal_anim_frame 0xA0, 0x100, 0, 0
 	obj_rot_scal_anim_frame 0x4, 0x0, 0, 8
-	obj_rot_scal_anim_frame 0xFFFC, 0x0, 0, 8
+	obj_rot_scal_anim_frame -0x4, 0x0, 0, 8
 	obj_rot_scal_anim_jump 1
 
 	.align 2
@@ -82,13 +89,13 @@ sAffineAnim_Battler_Grow:: @ 81E7B10
 
 	.align 2
 sAffineAnim_Battler_Shrink:: @ 81E7B20
-	obj_rot_scal_anim_frame 0xFFFE, 0xFFFE, 0, 20
+	obj_rot_scal_anim_frame -0x2, -0x2, 0, 20
 	obj_rot_scal_anim_end
 
 	.align 2
 sAffineAnim_Battler_BigToSmall:: @ 81E7B30
 	obj_rot_scal_anim_frame 0x100, 0x100, 0, 0
-	obj_rot_scal_anim_frame 0xFFF0, 0xFFF0, 0, 9
+	obj_rot_scal_anim_frame -0x10, -0x10, 0, 9
 	obj_rot_scal_anim_end
 
 	.align 2
@@ -116,7 +123,7 @@ gAffineAnims_BattleSpritePlayerSide:: @ 81E7B70
 
 	.align 2
 sAffineAnim_Battler_SpinShrink:: @ 81E7B94
-	obj_rot_scal_anim_frame 0xFFFC, 0xFFFC, 4, 63
+	obj_rot_scal_anim_frame -0x4, -0x4, 4, 63
 	obj_rot_scal_anim_end
 
 	.align 2

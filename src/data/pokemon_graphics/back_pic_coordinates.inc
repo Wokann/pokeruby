@@ -1,442 +1,442 @@
 	.align 2
 gMonBackPicCoords:: @ 81E9114
-	.byte 136,  0, 0, 0
-	.byte 100, 16, 0, 0
-	.byte 102,  9, 0, 0
-	.byte 135,  7, 0, 0
-	.byte 101, 14, 0, 0
-	.byte 102,  9, 0, 0
-	.byte 135,  4, 0, 0
-	.byte 101, 14, 0, 0
-	.byte 118, 10, 0, 0
-	.byte 135,  7, 0, 0
-	.byte  85, 13, 0, 0
-	.byte 101, 12, 0, 0
-	.byte 119,  6, 0, 0
-	.byte  86, 11, 0, 0
-	.byte  70, 10, 0, 0
-	.byte 134,  9, 0, 0
-	.byte 102,  8, 0, 0
-	.byte 133, 12, 0, 0
-	.byte 120,  2, 0, 0
-	.byte 101, 13, 0, 0
-	.byte 117, 13, 0, 0
-	.byte 101, 12, 0, 0
-	.byte 135,  5, 0, 0
-	.byte 102,  9, 0, 0
-	.byte 119,  4, 0, 0
-	.byte 119,  7, 0, 0
-	.byte 102,  8, 0, 0
-	.byte 101, 13, 0, 0
-	.byte 134,  9, 0, 0
-	.byte  85, 12, 0, 0
-	.byte 134, 10, 0, 0
-	.byte 119,  6, 0, 0
-	.byte  86,  8, 0, 0
-	.byte 134,  9, 0, 0
-	.byte 136,  3, 0, 0
-	.byte 101, 13, 0, 0
-	.byte 118, 10, 0, 0
-	.byte 118,  9, 0, 0
-	.byte 119,  5, 0, 0
-	.byte 101, 13, 0, 0
-	.byte 102,  8, 0, 0
-	.byte 118, 11, 0, 0
-	.byte 135,  6, 0, 0
-	.byte  86, 11, 0, 0
-	.byte 102, 10, 0, 0
-	.byte 135,  7, 0, 0
-	.byte  99, 20, 0, 0
-	.byte 135,  7, 0, 0
-	.byte 119,  6, 0, 0
-	.byte 119,  4, 0, 0
-	.byte  84, 16, 0, 0
-	.byte 102, 11, 0, 0
-	.byte 101, 12, 0, 0
-	.byte 135,  7, 0, 0
-	.byte 103,  7, 0, 0
-	.byte 119,  5, 0, 0
-	.byte 118, 11, 0, 0
-	.byte 119,  7, 0, 0
-	.byte 102,  8, 0, 0
-	.byte 135,  6, 0, 0
-	.byte 116, 16, 0, 0
-	.byte 101, 12, 0, 0
-	.byte 134, 11, 0, 0
-	.byte 102, 11, 0, 0
-	.byte 118,  8, 0, 0
-	.byte 103,  5, 0, 0
-	.byte 101, 12, 0, 0
-	.byte 118,  9, 0, 0
-	.byte 103,  4, 0, 0
-	.byte 102, 10, 0, 0
-	.byte 102,  9, 0, 0
-	.byte 135,  6, 0, 0
-	.byte  86, 10, 0, 0
-	.byte 134, 11, 0, 0
-	.byte 102, 11, 0, 0
-	.byte 117, 12, 0, 0
-	.byte 132, 16, 0, 0
-	.byte 102,  9, 0, 0
-	.byte 135,  5, 0, 0
-	.byte 133, 14, 0, 0
-	.byte 134, 10, 0, 0
-	.byte  67, 20, 0, 0
-	.byte 102, 10, 0, 0
-	.byte 102, 10, 0, 0
-	.byte 102,  8, 0, 0
-	.byte 136,  1, 0, 0
-	.byte 102, 10, 0, 0
-	.byte 119,  5, 0, 0
-	.byte 117, 12, 0, 0
-	.byte 135,  5, 0, 0
-	.byte 118, 11, 0, 0
-	.byte 135,  6, 0, 0
-	.byte 133, 14, 0, 0
-	.byte 118,  8, 0, 0
-	.byte 118,  9, 0, 0
-	.byte 120,  0, 0, 0
-	.byte 101, 13, 0, 0
-	.byte 102,  9, 0, 0
-	.byte 102, 10, 0, 0
-	.byte 119,  4, 0, 0
-	.byte  85, 14, 0, 0
-	.byte 101, 13, 0, 0
-	.byte 101, 13, 0, 0
-	.byte 135,  4, 0, 0
-	.byte 102, 10, 0, 0
-	.byte 102,  8, 0, 0
-	.byte 101, 12, 0, 0
-	.byte 101, 12, 0, 0
-	.byte 101, 14, 0, 0
-	.byte 102,  9, 0, 0
-	.byte 119,  6, 0, 0
-	.byte 133, 12, 0, 0
-	.byte 136,  3, 0, 0
-	.byte 134, 11, 0, 0
-	.byte 133, 14, 0, 0
-	.byte 119,  5, 0, 0
-	.byte 102,  9, 0, 0
-	.byte 102,  8, 0, 0
-	.byte 102,  8, 0, 0
-	.byte 118, 11, 0, 0
-	.byte 101, 13, 0, 0
-	.byte 133, 14, 0, 0
-	.byte 133, 13, 0, 0
-	.byte 119,  7, 0, 0
-	.byte 134, 10, 0, 0
-	.byte 102,  8, 0, 0
-	.byte 102,  8, 0, 0
-	.byte 102,  9, 0, 0
-	.byte 133, 13, 0, 0
-	.byte 118,  9, 0, 0
-	.byte 120,  0, 0, 0
-	.byte 119,  4, 0, 0
-	.byte  84, 17, 0, 0
-	.byte 102, 10, 0, 0
-	.byte 102, 10, 0, 0
-	.byte 135,  6, 0, 0
-	.byte 103,  5, 0, 0
-	.byte 101, 13, 0, 0
-	.byte 102, 10, 0, 0
-	.byte 102,  8, 0, 0
-	.byte 101, 13, 0, 0
-	.byte 119,  5, 0, 0
-	.byte 134,  8, 0, 0
-	.byte 134, 11, 0, 0
-	.byte 101, 12, 0, 0
-	.byte 118, 11, 0, 0
-	.byte 135,  4, 0, 0
-	.byte 102,  9, 0, 0
-	.byte 120,  0, 0, 0
-	.byte 135,  6, 0, 0
-	.byte 120,  1, 0, 0
-	.byte 102,  8, 0, 0
-	.byte  86, 10, 0, 0
-	.byte 102,  8, 0, 0
-	.byte 120,  0, 0, 0
-	.byte 118,  9, 0, 0
-	.byte 135,  4, 0, 0
-	.byte 135,  4, 0, 0
-	.byte 102, 11, 0, 0
-	.byte 103,  7, 0, 0
-	.byte 136,  1, 0, 0
-	.byte 103,  5, 0, 0
-	.byte 102,  8, 0, 0
-	.byte 102,  8, 0, 0
-	.byte 104,  3, 0, 0
-	.byte 118, 11, 0, 0
-	.byte 119,  7, 0, 0
-	.byte 115, 21, 0, 0
-	.byte 134, 11, 0, 0
-	.byte 135,  5, 0, 0
-	.byte 134,  8, 0, 0
-	.byte 134,  8, 0, 0
-	.byte 102, 11, 0, 0
-	.byte 101, 15, 0, 0
-	.byte 102, 11, 0, 0
-	.byte  84, 16, 0, 0
-	.byte 102,  8, 0, 0
-	.byte  84, 17, 0, 0
-	.byte 118,  8, 0, 0
-	.byte 102,  9, 0, 0
-	.byte 102,  9, 0, 0
-	.byte 136,  1, 0, 0
-	.byte 102, 11, 0, 0
-	.byte 117, 12, 0, 0
-	.byte 134,  8, 0, 0
-	.byte 102,  8, 0, 0
-	.byte 102,  9, 0, 0
-	.byte 102, 11, 0, 0
-	.byte 101, 13, 0, 0
-	.byte 135,  4, 0, 0
-	.byte 102,  9, 0, 0
-	.byte  86, 10, 0, 0
-	.byte 102,  8, 0, 0
-	.byte 119,  4, 0, 0
-	.byte 133, 15, 0, 0
-	.byte 118,  8, 0, 0
-	.byte 118, 11, 0, 0
-	.byte 135,  4, 0, 0
-	.byte 102,  9, 0, 0
-	.byte 102,  8, 0, 0
-	.byte 102, 10, 0, 0
-	.byte  54,  8, 0, 0
-	.byte 117, 12, 0, 0
-	.byte 135,  5, 0, 0
-	.byte 101, 15, 0, 0
-	.byte 132, 16, 0, 0
-	.byte 133, 15, 0, 0
-	.byte 135,  5, 0, 0
-	.byte 136,  0, 0, 0
-	.byte 118, 10, 0, 0
-	.byte 135,  5, 0, 0
-	.byte 119,  7, 0, 0
-	.byte 119,  4, 0, 0
-	.byte  86, 11, 0, 0
-	.byte 119,  4, 0, 0
-	.byte 102,  8, 0, 0
-	.byte 102,  8, 0, 0
-	.byte 136,  3, 0, 0
-	.byte 102,  8, 0, 0
-	.byte 118,  9, 0, 0
-	.byte  99, 21, 0, 0
-	.byte 117, 13, 0, 0
-	.byte 101, 12, 0, 0
-	.byte 117, 13, 0, 0
-	.byte 102, 10, 0, 0
-	.byte 103,  6, 0, 0
-	.byte 135,  7, 0, 0
-	.byte 135,  4, 0, 0
-	.byte  85, 12, 0, 0
-	.byte 135,  7, 0, 0
-	.byte 135,  6, 0, 0
-	.byte 101, 14, 0, 0
-	.byte 133, 13, 0, 0
-	.byte 118, 10, 0, 0
-	.byte 120,  3, 0, 0
-	.byte 118, 10, 0, 0
-	.byte 102,  8, 0, 0
-	.byte 135,  5, 0, 0
-	.byte  86,  9, 0, 0
-	.byte 102,  8, 0, 0
-	.byte 102, 11, 0, 0
-	.byte 135,  7, 0, 0
-	.byte 133, 13, 0, 0
-	.byte 134, 10, 0, 0
-	.byte 135,  6, 0, 0
-	.byte 136,  3, 0, 0
-	.byte 102,  8, 0, 0
-	.byte 103,  5, 0, 0
-	.byte 136,  0, 0, 0
-	.byte 136,  1, 0, 0
-	.byte 136,  1, 0, 0
-	.byte 102,  8, 0, 0
-	.byte 136,  2, 0, 0
-	.byte 136,  2, 0, 0
-	.byte 136,  2, 0, 0
-	.byte 136,  2, 0, 0
-	.byte 136,  2, 0, 0
-	.byte 136,  2, 0, 0
-	.byte 136,  2, 0, 0
-	.byte 136,  2, 0, 0
-	.byte 136,  2, 0, 0
-	.byte 136,  2, 0, 0
-	.byte 136,  2, 0, 0
-	.byte 136,  2, 0, 0
-	.byte 136,  2, 0, 0
-	.byte 136,  2, 0, 0
-	.byte 136,  2, 0, 0
-	.byte 136,  2, 0, 0
-	.byte 136,  2, 0, 0
-	.byte 136,  2, 0, 0
-	.byte 136,  2, 0, 0
-	.byte 136,  2, 0, 0
-	.byte 136,  2, 0, 0
-	.byte 136,  2, 0, 0
-	.byte 136,  2, 0, 0
-	.byte 136,  2, 0, 0
-	.byte 136,  2, 0, 0
-	.byte 135,  6, 0, 0
-	.byte 134,  8, 0, 0
-	.byte 136,  1, 0, 0
-	.byte 103,  5, 0, 0
-	.byte 136,  0, 0, 0
-	.byte 136,  0, 0, 0
-	.byte 119,  5, 0, 0
-	.byte 135,  4, 0, 0
-	.byte 135,  5, 0, 0
-	.byte 118,  9, 0, 0
-	.byte 135,  4, 0, 0
-	.byte 118, 11, 0, 0
-	.byte 133, 15, 0, 0
-	.byte 118, 11, 0, 0
-	.byte 131, 21, 0, 0
-	.byte 136,  0, 0, 0
-	.byte 115, 20, 0, 0
-	.byte 131, 20, 0, 0
-	.byte 117, 15, 0, 0
-	.byte 134,  8, 0, 0
-	.byte 134, 10, 0, 0
-	.byte 134,  9, 0, 0
-	.byte 118, 10, 0, 0
-	.byte 134,  8, 0, 0
-	.byte 131, 20, 0, 0
-	.byte 134,  8, 0, 0
-	.byte 119,  6, 0, 0
-	.byte 100, 17, 0, 0
-	.byte 134,  8, 0, 0
-	.byte 133, 13, 0, 0
-	.byte 135,  4, 0, 0
-	.byte 119,  4, 0, 0
-	.byte 133, 14, 0, 0
-	.byte 135,  6, 0, 0
-	.byte 134, 11, 0, 0
-	.byte 136,  0, 0, 0
-	.byte 131, 21, 0, 0
-	.byte 131, 22, 0, 0
-	.byte 134, 10, 0, 0
-	.byte 134,  8, 0, 0
-	.byte 135,  6, 0, 0
-	.byte 134,  8, 0, 0
-	.byte 135,  7, 0, 0
-	.byte 133, 12, 0, 0
-	.byte 134, 10, 0, 0
-	.byte 118,  8, 0, 0
-	.byte 102, 10, 0, 0
-	.byte 134, 10, 0, 0
-	.byte  70, 10, 0, 0
-	.byte 119,  7, 0, 0
-	.byte 135,  5, 0, 0
-	.byte 103,  7, 0, 0
-	.byte 104,  2, 0, 0
-	.byte 135,  7, 0, 0
-	.byte 136,  2, 0, 0
-	.byte 117, 14, 0, 0
-	.byte 116, 17, 0, 0
-	.byte 136,  2, 0, 0
-	.byte 118, 11, 0, 0
-	.byte 135,  7, 0, 0
-	.byte 132, 16, 0, 0
-	.byte 135,  4, 0, 0
-	.byte 134, 11, 0, 0
-	.byte 132, 19, 0, 0
-	.byte 100, 18, 0, 0
-	.byte 134, 10, 0, 0
-	.byte 135,  6, 0, 0
-	.byte 133, 15, 0, 0
-	.byte 135,  7, 0, 0
-	.byte 118, 10, 0, 0
-	.byte 133, 12, 0, 0
-	.byte 135,  5, 0, 0
-	.byte 135,  5, 0, 0
-	.byte 134, 10, 0, 0
-	.byte  86, 11, 0, 0
-	.byte 135,  4, 0, 0
-	.byte 118,  8, 0, 0
-	.byte 118,  8, 0, 0
-	.byte 135,  4, 0, 0
-	.byte 118, 11, 0, 0
-	.byte 104,  3, 0, 0
-	.byte 134,  9, 0, 0
-	.byte 135,  6, 0, 0
-	.byte 119,  7, 0, 0
-	.byte 102, 11, 0, 0
-	.byte 134,  8, 0, 0
-	.byte 134,  8, 0, 0
-	.byte 133, 15, 0, 0
-	.byte 134, 10, 0, 0
-	.byte 134,  8, 0, 0
-	.byte 102, 11, 0, 0
-	.byte 119,  6, 0, 0
-	.byte 135,  7, 0, 0
-	.byte 133, 13, 0, 0
-	.byte 134,  9, 0, 0
-	.byte 136,  3, 0, 0
-	.byte 133, 13, 0, 0
-	.byte 104,  2, 0, 0
-	.byte 119,  5, 0, 0
-	.byte 120,  3, 0, 0
-	.byte 119,  6, 0, 0
-	.byte 101, 12, 0, 0
-	.byte 136,  3, 0, 0
-	.byte 136,  1, 0, 0
-	.byte 134, 10, 0, 0
-	.byte  84, 17, 0, 0
-	.byte 132, 17, 0, 0
-	.byte 135,  7, 0, 0
-	.byte  69, 13, 0, 0
-	.byte 118,  8, 0, 0
-	.byte 103,  6, 0, 0
-	.byte 134,  9, 0, 0
-	.byte 119,  4, 0, 0
-	.byte 131, 23, 0, 0
-	.byte 119,  5, 0, 0
-	.byte  69, 13, 0, 0
-	.byte  87,  6, 0, 0
-	.byte 119,  4, 0, 0
-	.byte 102,  8, 0, 0
-	.byte 133, 13, 0, 0
-	.byte 119,  6, 0, 0
-	.byte 102, 10, 0, 0
-	.byte 132, 16, 0, 0
-	.byte 131, 20, 0, 0
-	.byte 134, 10, 0, 0
-	.byte 133, 14, 0, 0
-	.byte 133, 14, 0, 0
-	.byte 132, 19, 0, 0
-	.byte 135,  7, 0, 0
-	.byte 120,  0, 0, 0
-	.byte 136,  2, 0, 0
-	.byte 136,  3, 0, 0
-	.byte 135,  5, 0, 0
-	.byte 134,  9, 0, 0
-	.byte  71,  7, 0, 0
-	.byte  54, 10, 0, 0
-	.byte  86,  9, 0, 0
-	.byte 103,  6, 0, 0
-	.byte  86,  8, 0, 0
-	.byte  86, 10, 0, 0
-	.byte 102, 10, 0, 0
-	.byte  87,  5, 0, 0
-	.byte 102,  8, 0, 0
-	.byte  55,  7, 0, 0
-	.byte  70,  9, 0, 0
-	.byte  87,  7, 0, 0
-	.byte  70, 10, 0, 0
-	.byte 101, 13, 0, 0
-	.byte 101, 13, 0, 0
-	.byte 102,  8, 0, 0
-	.byte  70, 10, 0, 0
-	.byte  85, 15, 0, 0
-	.byte  69, 12, 0, 0
-	.byte  87,  4, 0, 0
-	.byte  69, 13, 0, 0
-	.byte 101, 13, 0, 0
-	.byte  86, 11, 0, 0
-	.byte  85, 13, 0, 0
-	.byte  85, 15, 0, 0
-	.byte  70, 10, 0, 0
-	.byte  70, 10, 0, 0
-	.byte  55,  6, 0, 0
-	.byte  71,  6, 0, 0
+	.byte MON_COORDS_SIZE(64, 64),  0, 0, 0
+	.byte MON_COORDS_SIZE(48, 32), 16, 0, 0
+	.byte MON_COORDS_SIZE(48, 48),  9, 0, 0
+	.byte MON_COORDS_SIZE(64, 56),  7, 0, 0
+	.byte MON_COORDS_SIZE(48, 40), 14, 0, 0
+	.byte MON_COORDS_SIZE(48, 48),  9, 0, 0
+	.byte MON_COORDS_SIZE(64, 56),  4, 0, 0
+	.byte MON_COORDS_SIZE(48, 40), 14, 0, 0
+	.byte MON_COORDS_SIZE(56, 48), 10, 0, 0
+	.byte MON_COORDS_SIZE(64, 56),  7, 0, 0
+	.byte MON_COORDS_SIZE(40, 40), 13, 0, 0
+	.byte MON_COORDS_SIZE(48, 40), 12, 0, 0
+	.byte MON_COORDS_SIZE(56, 56),  6, 0, 0
+	.byte MON_COORDS_SIZE(40, 48), 11, 0, 0
+	.byte MON_COORDS_SIZE(32, 48), 10, 0, 0
+	.byte MON_COORDS_SIZE(64, 48),  9, 0, 0
+	.byte MON_COORDS_SIZE(48, 48),  8, 0, 0
+	.byte MON_COORDS_SIZE(64, 40), 12, 0, 0
+	.byte MON_COORDS_SIZE(56, 64),  2, 0, 0
+	.byte MON_COORDS_SIZE(48, 40), 13, 0, 0
+	.byte MON_COORDS_SIZE(56, 40), 13, 0, 0
+	.byte MON_COORDS_SIZE(48, 40), 12, 0, 0
+	.byte MON_COORDS_SIZE(64, 56),  5, 0, 0
+	.byte MON_COORDS_SIZE(48, 48),  9, 0, 0
+	.byte MON_COORDS_SIZE(56, 56),  4, 0, 0
+	.byte MON_COORDS_SIZE(56, 56),  7, 0, 0
+	.byte MON_COORDS_SIZE(48, 48),  8, 0, 0
+	.byte MON_COORDS_SIZE(48, 40), 13, 0, 0
+	.byte MON_COORDS_SIZE(64, 48),  9, 0, 0
+	.byte MON_COORDS_SIZE(40, 40), 12, 0, 0
+	.byte MON_COORDS_SIZE(64, 48), 10, 0, 0
+	.byte MON_COORDS_SIZE(56, 56),  6, 0, 0
+	.byte MON_COORDS_SIZE(40, 48),  8, 0, 0
+	.byte MON_COORDS_SIZE(64, 48),  9, 0, 0
+	.byte MON_COORDS_SIZE(64, 64),  3, 0, 0
+	.byte MON_COORDS_SIZE(48, 40), 13, 0, 0
+	.byte MON_COORDS_SIZE(56, 48), 10, 0, 0
+	.byte MON_COORDS_SIZE(56, 48),  9, 0, 0
+	.byte MON_COORDS_SIZE(56, 56),  5, 0, 0
+	.byte MON_COORDS_SIZE(48, 40), 13, 0, 0
+	.byte MON_COORDS_SIZE(48, 48),  8, 0, 0
+	.byte MON_COORDS_SIZE(56, 48), 11, 0, 0
+	.byte MON_COORDS_SIZE(64, 56),  6, 0, 0
+	.byte MON_COORDS_SIZE(40, 48), 11, 0, 0
+	.byte MON_COORDS_SIZE(48, 48), 10, 0, 0
+	.byte MON_COORDS_SIZE(64, 56),  7, 0, 0
+	.byte MON_COORDS_SIZE(48, 24), 20, 0, 0
+	.byte MON_COORDS_SIZE(64, 56),  7, 0, 0
+	.byte MON_COORDS_SIZE(56, 56),  6, 0, 0
+	.byte MON_COORDS_SIZE(56, 56),  4, 0, 0
+	.byte MON_COORDS_SIZE(40, 32), 16, 0, 0
+	.byte MON_COORDS_SIZE(48, 48), 11, 0, 0
+	.byte MON_COORDS_SIZE(48, 40), 12, 0, 0
+	.byte MON_COORDS_SIZE(64, 56),  7, 0, 0
+	.byte MON_COORDS_SIZE(48, 56),  7, 0, 0
+	.byte MON_COORDS_SIZE(56, 56),  5, 0, 0
+	.byte MON_COORDS_SIZE(56, 48), 11, 0, 0
+	.byte MON_COORDS_SIZE(56, 56),  7, 0, 0
+	.byte MON_COORDS_SIZE(48, 48),  8, 0, 0
+	.byte MON_COORDS_SIZE(64, 56),  6, 0, 0
+	.byte MON_COORDS_SIZE(56, 32), 16, 0, 0
+	.byte MON_COORDS_SIZE(48, 40), 12, 0, 0
+	.byte MON_COORDS_SIZE(64, 48), 11, 0, 0
+	.byte MON_COORDS_SIZE(48, 48), 11, 0, 0
+	.byte MON_COORDS_SIZE(56, 48),  8, 0, 0
+	.byte MON_COORDS_SIZE(48, 56),  5, 0, 0
+	.byte MON_COORDS_SIZE(48, 40), 12, 0, 0
+	.byte MON_COORDS_SIZE(56, 48),  9, 0, 0
+	.byte MON_COORDS_SIZE(48, 56),  4, 0, 0
+	.byte MON_COORDS_SIZE(48, 48), 10, 0, 0
+	.byte MON_COORDS_SIZE(48, 48),  9, 0, 0
+	.byte MON_COORDS_SIZE(64, 56),  6, 0, 0
+	.byte MON_COORDS_SIZE(40, 48), 10, 0, 0
+	.byte MON_COORDS_SIZE(64, 48), 11, 0, 0
+	.byte MON_COORDS_SIZE(48, 48), 11, 0, 0
+	.byte MON_COORDS_SIZE(56, 40), 12, 0, 0
+	.byte MON_COORDS_SIZE(64, 32), 16, 0, 0
+	.byte MON_COORDS_SIZE(48, 48),  9, 0, 0
+	.byte MON_COORDS_SIZE(64, 56),  5, 0, 0
+	.byte MON_COORDS_SIZE(64, 40), 14, 0, 0
+	.byte MON_COORDS_SIZE(64, 48), 10, 0, 0
+	.byte MON_COORDS_SIZE(32, 24), 20, 0, 0
+	.byte MON_COORDS_SIZE(48, 48), 10, 0, 0
+	.byte MON_COORDS_SIZE(48, 48), 10, 0, 0
+	.byte MON_COORDS_SIZE(48, 48),  8, 0, 0
+	.byte MON_COORDS_SIZE(64, 64),  1, 0, 0
+	.byte MON_COORDS_SIZE(48, 48), 10, 0, 0
+	.byte MON_COORDS_SIZE(56, 56),  5, 0, 0
+	.byte MON_COORDS_SIZE(56, 40), 12, 0, 0
+	.byte MON_COORDS_SIZE(64, 56),  5, 0, 0
+	.byte MON_COORDS_SIZE(56, 48), 11, 0, 0
+	.byte MON_COORDS_SIZE(64, 56),  6, 0, 0
+	.byte MON_COORDS_SIZE(64, 40), 14, 0, 0
+	.byte MON_COORDS_SIZE(56, 48),  8, 0, 0
+	.byte MON_COORDS_SIZE(56, 48),  9, 0, 0
+	.byte MON_COORDS_SIZE(56, 64),  0, 0, 0
+	.byte MON_COORDS_SIZE(48, 40), 13, 0, 0
+	.byte MON_COORDS_SIZE(48, 48),  9, 0, 0
+	.byte MON_COORDS_SIZE(48, 48), 10, 0, 0
+	.byte MON_COORDS_SIZE(56, 56),  4, 0, 0
+	.byte MON_COORDS_SIZE(40, 40), 14, 0, 0
+	.byte MON_COORDS_SIZE(48, 40), 13, 0, 0
+	.byte MON_COORDS_SIZE(48, 40), 13, 0, 0
+	.byte MON_COORDS_SIZE(64, 56),  4, 0, 0
+	.byte MON_COORDS_SIZE(48, 48), 10, 0, 0
+	.byte MON_COORDS_SIZE(48, 48),  8, 0, 0
+	.byte MON_COORDS_SIZE(48, 40), 12, 0, 0
+	.byte MON_COORDS_SIZE(48, 40), 12, 0, 0
+	.byte MON_COORDS_SIZE(48, 40), 14, 0, 0
+	.byte MON_COORDS_SIZE(48, 48),  9, 0, 0
+	.byte MON_COORDS_SIZE(56, 56),  6, 0, 0
+	.byte MON_COORDS_SIZE(64, 40), 12, 0, 0
+	.byte MON_COORDS_SIZE(64, 64),  3, 0, 0
+	.byte MON_COORDS_SIZE(64, 48), 11, 0, 0
+	.byte MON_COORDS_SIZE(64, 40), 14, 0, 0
+	.byte MON_COORDS_SIZE(56, 56),  5, 0, 0
+	.byte MON_COORDS_SIZE(48, 48),  9, 0, 0
+	.byte MON_COORDS_SIZE(48, 48),  8, 0, 0
+	.byte MON_COORDS_SIZE(48, 48),  8, 0, 0
+	.byte MON_COORDS_SIZE(56, 48), 11, 0, 0
+	.byte MON_COORDS_SIZE(48, 40), 13, 0, 0
+	.byte MON_COORDS_SIZE(64, 40), 14, 0, 0
+	.byte MON_COORDS_SIZE(64, 40), 13, 0, 0
+	.byte MON_COORDS_SIZE(56, 56),  7, 0, 0
+	.byte MON_COORDS_SIZE(64, 48), 10, 0, 0
+	.byte MON_COORDS_SIZE(48, 48),  8, 0, 0
+	.byte MON_COORDS_SIZE(48, 48),  8, 0, 0
+	.byte MON_COORDS_SIZE(48, 48),  9, 0, 0
+	.byte MON_COORDS_SIZE(64, 40), 13, 0, 0
+	.byte MON_COORDS_SIZE(56, 48),  9, 0, 0
+	.byte MON_COORDS_SIZE(56, 64),  0, 0, 0
+	.byte MON_COORDS_SIZE(56, 56),  4, 0, 0
+	.byte MON_COORDS_SIZE(40, 32), 17, 0, 0
+	.byte MON_COORDS_SIZE(48, 48), 10, 0, 0
+	.byte MON_COORDS_SIZE(48, 48), 10, 0, 0
+	.byte MON_COORDS_SIZE(64, 56),  6, 0, 0
+	.byte MON_COORDS_SIZE(48, 56),  5, 0, 0
+	.byte MON_COORDS_SIZE(48, 40), 13, 0, 0
+	.byte MON_COORDS_SIZE(48, 48), 10, 0, 0
+	.byte MON_COORDS_SIZE(48, 48),  8, 0, 0
+	.byte MON_COORDS_SIZE(48, 40), 13, 0, 0
+	.byte MON_COORDS_SIZE(56, 56),  5, 0, 0
+	.byte MON_COORDS_SIZE(64, 48),  8, 0, 0
+	.byte MON_COORDS_SIZE(64, 48), 11, 0, 0
+	.byte MON_COORDS_SIZE(48, 40), 12, 0, 0
+	.byte MON_COORDS_SIZE(56, 48), 11, 0, 0
+	.byte MON_COORDS_SIZE(64, 56),  4, 0, 0
+	.byte MON_COORDS_SIZE(48, 48),  9, 0, 0
+	.byte MON_COORDS_SIZE(56, 64),  0, 0, 0
+	.byte MON_COORDS_SIZE(64, 56),  6, 0, 0
+	.byte MON_COORDS_SIZE(56, 64),  1, 0, 0
+	.byte MON_COORDS_SIZE(48, 48),  8, 0, 0
+	.byte MON_COORDS_SIZE(40, 48), 10, 0, 0
+	.byte MON_COORDS_SIZE(48, 48),  8, 0, 0
+	.byte MON_COORDS_SIZE(56, 64),  0, 0, 0
+	.byte MON_COORDS_SIZE(56, 48),  9, 0, 0
+	.byte MON_COORDS_SIZE(64, 56),  4, 0, 0
+	.byte MON_COORDS_SIZE(64, 56),  4, 0, 0
+	.byte MON_COORDS_SIZE(48, 48), 11, 0, 0
+	.byte MON_COORDS_SIZE(48, 56),  7, 0, 0
+	.byte MON_COORDS_SIZE(64, 64),  1, 0, 0
+	.byte MON_COORDS_SIZE(48, 56),  5, 0, 0
+	.byte MON_COORDS_SIZE(48, 48),  8, 0, 0
+	.byte MON_COORDS_SIZE(48, 48),  8, 0, 0
+	.byte MON_COORDS_SIZE(48, 64),  3, 0, 0
+	.byte MON_COORDS_SIZE(56, 48), 11, 0, 0
+	.byte MON_COORDS_SIZE(56, 56),  7, 0, 0
+	.byte MON_COORDS_SIZE(56, 24), 21, 0, 0
+	.byte MON_COORDS_SIZE(64, 48), 11, 0, 0
+	.byte MON_COORDS_SIZE(64, 56),  5, 0, 0
+	.byte MON_COORDS_SIZE(64, 48),  8, 0, 0
+	.byte MON_COORDS_SIZE(64, 48),  8, 0, 0
+	.byte MON_COORDS_SIZE(48, 48), 11, 0, 0
+	.byte MON_COORDS_SIZE(48, 40), 15, 0, 0
+	.byte MON_COORDS_SIZE(48, 48), 11, 0, 0
+	.byte MON_COORDS_SIZE(40, 32), 16, 0, 0
+	.byte MON_COORDS_SIZE(48, 48),  8, 0, 0
+	.byte MON_COORDS_SIZE(40, 32), 17, 0, 0
+	.byte MON_COORDS_SIZE(56, 48),  8, 0, 0
+	.byte MON_COORDS_SIZE(48, 48),  9, 0, 0
+	.byte MON_COORDS_SIZE(48, 48),  9, 0, 0
+	.byte MON_COORDS_SIZE(64, 64),  1, 0, 0
+	.byte MON_COORDS_SIZE(48, 48), 11, 0, 0
+	.byte MON_COORDS_SIZE(56, 40), 12, 0, 0
+	.byte MON_COORDS_SIZE(64, 48),  8, 0, 0
+	.byte MON_COORDS_SIZE(48, 48),  8, 0, 0
+	.byte MON_COORDS_SIZE(48, 48),  9, 0, 0
+	.byte MON_COORDS_SIZE(48, 48), 11, 0, 0
+	.byte MON_COORDS_SIZE(48, 40), 13, 0, 0
+	.byte MON_COORDS_SIZE(64, 56),  4, 0, 0
+	.byte MON_COORDS_SIZE(48, 48),  9, 0, 0
+	.byte MON_COORDS_SIZE(40, 48), 10, 0, 0
+	.byte MON_COORDS_SIZE(48, 48),  8, 0, 0
+	.byte MON_COORDS_SIZE(56, 56),  4, 0, 0
+	.byte MON_COORDS_SIZE(64, 40), 15, 0, 0
+	.byte MON_COORDS_SIZE(56, 48),  8, 0, 0
+	.byte MON_COORDS_SIZE(56, 48), 11, 0, 0
+	.byte MON_COORDS_SIZE(64, 56),  4, 0, 0
+	.byte MON_COORDS_SIZE(48, 48),  9, 0, 0
+	.byte MON_COORDS_SIZE(48, 48),  8, 0, 0
+	.byte MON_COORDS_SIZE(48, 48), 10, 0, 0
+	.byte MON_COORDS_SIZE(24, 48),  8, 0, 0
+	.byte MON_COORDS_SIZE(56, 40), 12, 0, 0
+	.byte MON_COORDS_SIZE(64, 56),  5, 0, 0
+	.byte MON_COORDS_SIZE(48, 40), 15, 0, 0
+	.byte MON_COORDS_SIZE(64, 32), 16, 0, 0
+	.byte MON_COORDS_SIZE(64, 40), 15, 0, 0
+	.byte MON_COORDS_SIZE(64, 56),  5, 0, 0
+	.byte MON_COORDS_SIZE(64, 64),  0, 0, 0
+	.byte MON_COORDS_SIZE(56, 48), 10, 0, 0
+	.byte MON_COORDS_SIZE(64, 56),  5, 0, 0
+	.byte MON_COORDS_SIZE(56, 56),  7, 0, 0
+	.byte MON_COORDS_SIZE(56, 56),  4, 0, 0
+	.byte MON_COORDS_SIZE(40, 48), 11, 0, 0
+	.byte MON_COORDS_SIZE(56, 56),  4, 0, 0
+	.byte MON_COORDS_SIZE(48, 48),  8, 0, 0
+	.byte MON_COORDS_SIZE(48, 48),  8, 0, 0
+	.byte MON_COORDS_SIZE(64, 64),  3, 0, 0
+	.byte MON_COORDS_SIZE(48, 48),  8, 0, 0
+	.byte MON_COORDS_SIZE(56, 48),  9, 0, 0
+	.byte MON_COORDS_SIZE(48, 24), 21, 0, 0
+	.byte MON_COORDS_SIZE(56, 40), 13, 0, 0
+	.byte MON_COORDS_SIZE(48, 40), 12, 0, 0
+	.byte MON_COORDS_SIZE(56, 40), 13, 0, 0
+	.byte MON_COORDS_SIZE(48, 48), 10, 0, 0
+	.byte MON_COORDS_SIZE(48, 56),  6, 0, 0
+	.byte MON_COORDS_SIZE(64, 56),  7, 0, 0
+	.byte MON_COORDS_SIZE(64, 56),  4, 0, 0
+	.byte MON_COORDS_SIZE(40, 40), 12, 0, 0
+	.byte MON_COORDS_SIZE(64, 56),  7, 0, 0
+	.byte MON_COORDS_SIZE(64, 56),  6, 0, 0
+	.byte MON_COORDS_SIZE(48, 40), 14, 0, 0
+	.byte MON_COORDS_SIZE(64, 40), 13, 0, 0
+	.byte MON_COORDS_SIZE(56, 48), 10, 0, 0
+	.byte MON_COORDS_SIZE(56, 64),  3, 0, 0
+	.byte MON_COORDS_SIZE(56, 48), 10, 0, 0
+	.byte MON_COORDS_SIZE(48, 48),  8, 0, 0
+	.byte MON_COORDS_SIZE(64, 56),  5, 0, 0
+	.byte MON_COORDS_SIZE(40, 48),  9, 0, 0
+	.byte MON_COORDS_SIZE(48, 48),  8, 0, 0
+	.byte MON_COORDS_SIZE(48, 48), 11, 0, 0
+	.byte MON_COORDS_SIZE(64, 56),  7, 0, 0
+	.byte MON_COORDS_SIZE(64, 40), 13, 0, 0
+	.byte MON_COORDS_SIZE(64, 48), 10, 0, 0
+	.byte MON_COORDS_SIZE(64, 56),  6, 0, 0
+	.byte MON_COORDS_SIZE(64, 64),  3, 0, 0
+	.byte MON_COORDS_SIZE(48, 48),  8, 0, 0
+	.byte MON_COORDS_SIZE(48, 56),  5, 0, 0
+	.byte MON_COORDS_SIZE(64, 64),  0, 0, 0
+	.byte MON_COORDS_SIZE(64, 64),  1, 0, 0
+	.byte MON_COORDS_SIZE(64, 64),  1, 0, 0
+	.byte MON_COORDS_SIZE(48, 48),  8, 0, 0
+	.byte MON_COORDS_SIZE(64, 64),  2, 0, 0
+	.byte MON_COORDS_SIZE(64, 64),  2, 0, 0
+	.byte MON_COORDS_SIZE(64, 64),  2, 0, 0
+	.byte MON_COORDS_SIZE(64, 64),  2, 0, 0
+	.byte MON_COORDS_SIZE(64, 64),  2, 0, 0
+	.byte MON_COORDS_SIZE(64, 64),  2, 0, 0
+	.byte MON_COORDS_SIZE(64, 64),  2, 0, 0
+	.byte MON_COORDS_SIZE(64, 64),  2, 0, 0
+	.byte MON_COORDS_SIZE(64, 64),  2, 0, 0
+	.byte MON_COORDS_SIZE(64, 64),  2, 0, 0
+	.byte MON_COORDS_SIZE(64, 64),  2, 0, 0
+	.byte MON_COORDS_SIZE(64, 64),  2, 0, 0
+	.byte MON_COORDS_SIZE(64, 64),  2, 0, 0
+	.byte MON_COORDS_SIZE(64, 64),  2, 0, 0
+	.byte MON_COORDS_SIZE(64, 64),  2, 0, 0
+	.byte MON_COORDS_SIZE(64, 64),  2, 0, 0
+	.byte MON_COORDS_SIZE(64, 64),  2, 0, 0
+	.byte MON_COORDS_SIZE(64, 64),  2, 0, 0
+	.byte MON_COORDS_SIZE(64, 64),  2, 0, 0
+	.byte MON_COORDS_SIZE(64, 64),  2, 0, 0
+	.byte MON_COORDS_SIZE(64, 64),  2, 0, 0
+	.byte MON_COORDS_SIZE(64, 64),  2, 0, 0
+	.byte MON_COORDS_SIZE(64, 64),  2, 0, 0
+	.byte MON_COORDS_SIZE(64, 64),  2, 0, 0
+	.byte MON_COORDS_SIZE(64, 64),  2, 0, 0
+	.byte MON_COORDS_SIZE(64, 56),  6, 0, 0
+	.byte MON_COORDS_SIZE(64, 48),  8, 0, 0
+	.byte MON_COORDS_SIZE(64, 64),  1, 0, 0
+	.byte MON_COORDS_SIZE(48, 56),  5, 0, 0
+	.byte MON_COORDS_SIZE(64, 64),  0, 0, 0
+	.byte MON_COORDS_SIZE(64, 64),  0, 0, 0
+	.byte MON_COORDS_SIZE(56, 56),  5, 0, 0
+	.byte MON_COORDS_SIZE(64, 56),  4, 0, 0
+	.byte MON_COORDS_SIZE(64, 56),  5, 0, 0
+	.byte MON_COORDS_SIZE(56, 48),  9, 0, 0
+	.byte MON_COORDS_SIZE(64, 56),  4, 0, 0
+	.byte MON_COORDS_SIZE(56, 48), 11, 0, 0
+	.byte MON_COORDS_SIZE(64, 40), 15, 0, 0
+	.byte MON_COORDS_SIZE(56, 48), 11, 0, 0
+	.byte MON_COORDS_SIZE(64, 24), 21, 0, 0
+	.byte MON_COORDS_SIZE(64, 64),  0, 0, 0
+	.byte MON_COORDS_SIZE(56, 24), 20, 0, 0
+	.byte MON_COORDS_SIZE(64, 24), 20, 0, 0
+	.byte MON_COORDS_SIZE(56, 40), 15, 0, 0
+	.byte MON_COORDS_SIZE(64, 48),  8, 0, 0
+	.byte MON_COORDS_SIZE(64, 48), 10, 0, 0
+	.byte MON_COORDS_SIZE(64, 48),  9, 0, 0
+	.byte MON_COORDS_SIZE(56, 48), 10, 0, 0
+	.byte MON_COORDS_SIZE(64, 48),  8, 0, 0
+	.byte MON_COORDS_SIZE(64, 24), 20, 0, 0
+	.byte MON_COORDS_SIZE(64, 48),  8, 0, 0
+	.byte MON_COORDS_SIZE(56, 56),  6, 0, 0
+	.byte MON_COORDS_SIZE(48, 32), 17, 0, 0
+	.byte MON_COORDS_SIZE(64, 48),  8, 0, 0
+	.byte MON_COORDS_SIZE(64, 40), 13, 0, 0
+	.byte MON_COORDS_SIZE(64, 56),  4, 0, 0
+	.byte MON_COORDS_SIZE(56, 56),  4, 0, 0
+	.byte MON_COORDS_SIZE(64, 40), 14, 0, 0
+	.byte MON_COORDS_SIZE(64, 56),  6, 0, 0
+	.byte MON_COORDS_SIZE(64, 48), 11, 0, 0
+	.byte MON_COORDS_SIZE(64, 64),  0, 0, 0
+	.byte MON_COORDS_SIZE(64, 24), 21, 0, 0
+	.byte MON_COORDS_SIZE(64, 24), 22, 0, 0
+	.byte MON_COORDS_SIZE(64, 48), 10, 0, 0
+	.byte MON_COORDS_SIZE(64, 48),  8, 0, 0
+	.byte MON_COORDS_SIZE(64, 56),  6, 0, 0
+	.byte MON_COORDS_SIZE(64, 48),  8, 0, 0
+	.byte MON_COORDS_SIZE(64, 56),  7, 0, 0
+	.byte MON_COORDS_SIZE(64, 40), 12, 0, 0
+	.byte MON_COORDS_SIZE(64, 48), 10, 0, 0
+	.byte MON_COORDS_SIZE(56, 48),  8, 0, 0
+	.byte MON_COORDS_SIZE(48, 48), 10, 0, 0
+	.byte MON_COORDS_SIZE(64, 48), 10, 0, 0
+	.byte MON_COORDS_SIZE(32, 48), 10, 0, 0
+	.byte MON_COORDS_SIZE(56, 56),  7, 0, 0
+	.byte MON_COORDS_SIZE(64, 56),  5, 0, 0
+	.byte MON_COORDS_SIZE(48, 56),  7, 0, 0
+	.byte MON_COORDS_SIZE(48, 64),  2, 0, 0
+	.byte MON_COORDS_SIZE(64, 56),  7, 0, 0
+	.byte MON_COORDS_SIZE(64, 64),  2, 0, 0
+	.byte MON_COORDS_SIZE(56, 40), 14, 0, 0
+	.byte MON_COORDS_SIZE(56, 32), 17, 0, 0
+	.byte MON_COORDS_SIZE(64, 64),  2, 0, 0
+	.byte MON_COORDS_SIZE(56, 48), 11, 0, 0
+	.byte MON_COORDS_SIZE(64, 56),  7, 0, 0
+	.byte MON_COORDS_SIZE(64, 32), 16, 0, 0
+	.byte MON_COORDS_SIZE(64, 56),  4, 0, 0
+	.byte MON_COORDS_SIZE(64, 48), 11, 0, 0
+	.byte MON_COORDS_SIZE(64, 32), 19, 0, 0
+	.byte MON_COORDS_SIZE(48, 32), 18, 0, 0
+	.byte MON_COORDS_SIZE(64, 48), 10, 0, 0
+	.byte MON_COORDS_SIZE(64, 56),  6, 0, 0
+	.byte MON_COORDS_SIZE(64, 40), 15, 0, 0
+	.byte MON_COORDS_SIZE(64, 56),  7, 0, 0
+	.byte MON_COORDS_SIZE(56, 48), 10, 0, 0
+	.byte MON_COORDS_SIZE(64, 40), 12, 0, 0
+	.byte MON_COORDS_SIZE(64, 56),  5, 0, 0
+	.byte MON_COORDS_SIZE(64, 56),  5, 0, 0
+	.byte MON_COORDS_SIZE(64, 48), 10, 0, 0
+	.byte MON_COORDS_SIZE(40, 48), 11, 0, 0
+	.byte MON_COORDS_SIZE(64, 56),  4, 0, 0
+	.byte MON_COORDS_SIZE(56, 48),  8, 0, 0
+	.byte MON_COORDS_SIZE(56, 48),  8, 0, 0
+	.byte MON_COORDS_SIZE(64, 56),  4, 0, 0
+	.byte MON_COORDS_SIZE(56, 48), 11, 0, 0
+	.byte MON_COORDS_SIZE(48, 64),  3, 0, 0
+	.byte MON_COORDS_SIZE(64, 48),  9, 0, 0
+	.byte MON_COORDS_SIZE(64, 56),  6, 0, 0
+	.byte MON_COORDS_SIZE(56, 56),  7, 0, 0
+	.byte MON_COORDS_SIZE(48, 48), 11, 0, 0
+	.byte MON_COORDS_SIZE(64, 48),  8, 0, 0
+	.byte MON_COORDS_SIZE(64, 48),  8, 0, 0
+	.byte MON_COORDS_SIZE(64, 40), 15, 0, 0
+	.byte MON_COORDS_SIZE(64, 48), 10, 0, 0
+	.byte MON_COORDS_SIZE(64, 48),  8, 0, 0
+	.byte MON_COORDS_SIZE(48, 48), 11, 0, 0
+	.byte MON_COORDS_SIZE(56, 56),  6, 0, 0
+	.byte MON_COORDS_SIZE(64, 56),  7, 0, 0
+	.byte MON_COORDS_SIZE(64, 40), 13, 0, 0
+	.byte MON_COORDS_SIZE(64, 48),  9, 0, 0
+	.byte MON_COORDS_SIZE(64, 64),  3, 0, 0
+	.byte MON_COORDS_SIZE(64, 40), 13, 0, 0
+	.byte MON_COORDS_SIZE(48, 64),  2, 0, 0
+	.byte MON_COORDS_SIZE(56, 56),  5, 0, 0
+	.byte MON_COORDS_SIZE(56, 64),  3, 0, 0
+	.byte MON_COORDS_SIZE(56, 56),  6, 0, 0
+	.byte MON_COORDS_SIZE(48, 40), 12, 0, 0
+	.byte MON_COORDS_SIZE(64, 64),  3, 0, 0
+	.byte MON_COORDS_SIZE(64, 64),  1, 0, 0
+	.byte MON_COORDS_SIZE(64, 48), 10, 0, 0
+	.byte MON_COORDS_SIZE(40, 32), 17, 0, 0
+	.byte MON_COORDS_SIZE(64, 32), 17, 0, 0
+	.byte MON_COORDS_SIZE(64, 56),  7, 0, 0
+	.byte MON_COORDS_SIZE(32, 40), 13, 0, 0
+	.byte MON_COORDS_SIZE(56, 48),  8, 0, 0
+	.byte MON_COORDS_SIZE(48, 56),  6, 0, 0
+	.byte MON_COORDS_SIZE(64, 48),  9, 0, 0
+	.byte MON_COORDS_SIZE(56, 56),  4, 0, 0
+	.byte MON_COORDS_SIZE(64, 24), 23, 0, 0
+	.byte MON_COORDS_SIZE(56, 56),  5, 0, 0
+	.byte MON_COORDS_SIZE(32, 40), 13, 0, 0
+	.byte MON_COORDS_SIZE(40, 56),  6, 0, 0
+	.byte MON_COORDS_SIZE(56, 56),  4, 0, 0
+	.byte MON_COORDS_SIZE(48, 48),  8, 0, 0
+	.byte MON_COORDS_SIZE(64, 40), 13, 0, 0
+	.byte MON_COORDS_SIZE(56, 56),  6, 0, 0
+	.byte MON_COORDS_SIZE(48, 48), 10, 0, 0
+	.byte MON_COORDS_SIZE(64, 32), 16, 0, 0
+	.byte MON_COORDS_SIZE(64, 24), 20, 0, 0
+	.byte MON_COORDS_SIZE(64, 48), 10, 0, 0
+	.byte MON_COORDS_SIZE(64, 40), 14, 0, 0
+	.byte MON_COORDS_SIZE(64, 40), 14, 0, 0
+	.byte MON_COORDS_SIZE(64, 32), 19, 0, 0
+	.byte MON_COORDS_SIZE(64, 56),  7, 0, 0
+	.byte MON_COORDS_SIZE(56, 64),  0, 0, 0
+	.byte MON_COORDS_SIZE(64, 64),  2, 0, 0
+	.byte MON_COORDS_SIZE(64, 64),  3, 0, 0
+	.byte MON_COORDS_SIZE(64, 56),  5, 0, 0
+	.byte MON_COORDS_SIZE(64, 48),  9, 0, 0
+	.byte MON_COORDS_SIZE(32, 56),  7, 0, 0
+	.byte MON_COORDS_SIZE(24, 48), 10, 0, 0
+	.byte MON_COORDS_SIZE(40, 48),  9, 0, 0
+	.byte MON_COORDS_SIZE(48, 56),  6, 0, 0
+	.byte MON_COORDS_SIZE(40, 48),  8, 0, 0
+	.byte MON_COORDS_SIZE(40, 48), 10, 0, 0
+	.byte MON_COORDS_SIZE(48, 48), 10, 0, 0
+	.byte MON_COORDS_SIZE(40, 56),  5, 0, 0
+	.byte MON_COORDS_SIZE(48, 48),  8, 0, 0
+	.byte MON_COORDS_SIZE(24, 56),  7, 0, 0
+	.byte MON_COORDS_SIZE(32, 48),  9, 0, 0
+	.byte MON_COORDS_SIZE(40, 56),  7, 0, 0
+	.byte MON_COORDS_SIZE(32, 48), 10, 0, 0
+	.byte MON_COORDS_SIZE(48, 40), 13, 0, 0
+	.byte MON_COORDS_SIZE(48, 40), 13, 0, 0
+	.byte MON_COORDS_SIZE(48, 48),  8, 0, 0
+	.byte MON_COORDS_SIZE(32, 48), 10, 0, 0
+	.byte MON_COORDS_SIZE(40, 40), 15, 0, 0
+	.byte MON_COORDS_SIZE(32, 40), 12, 0, 0
+	.byte MON_COORDS_SIZE(40, 56),  4, 0, 0
+	.byte MON_COORDS_SIZE(32, 40), 13, 0, 0
+	.byte MON_COORDS_SIZE(48, 40), 13, 0, 0
+	.byte MON_COORDS_SIZE(40, 48), 11, 0, 0
+	.byte MON_COORDS_SIZE(40, 40), 13, 0, 0
+	.byte MON_COORDS_SIZE(40, 40), 15, 0, 0
+	.byte MON_COORDS_SIZE(32, 48), 10, 0, 0
+	.byte MON_COORDS_SIZE(32, 48), 10, 0, 0
+	.byte MON_COORDS_SIZE(24, 56),  6, 0, 0
+	.byte MON_COORDS_SIZE(32, 56),  6, 0, 0
