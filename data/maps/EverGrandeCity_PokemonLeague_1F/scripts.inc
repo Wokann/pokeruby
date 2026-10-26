@@ -59,7 +59,7 @@ EverGrandeCity_PokemonLeague_1F_EventScript_DoorGuard:: @ 815BAD2
 	closemessage
 	applymovement LOCALID_LEAGUE_GUARD_1, EverGrandeCity_PokemonLeague_1F_Movement_LeftGuardOutOfWay
 	applymovement LOCALID_LEAGUE_GUARD_2, EverGrandeCity_PokemonLeague_1F_Movement_RightGuardOutOfWay
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	delay 10
 	playfanfare MUS_OBTAIN_BADGE
 	message EverGrandeCity_PokemonLeague_1F_Text_GoForth
@@ -74,12 +74,12 @@ EverGrandeCity_PokemonLeague_1F_EventScript_DoorGuard:: @ 815BAD2
 
 EverGrandeCity_PokemonLeague_1F_EventScript_PlayerMoveToFrontFromRight:: @ 815BB34
 	applymovement LOCALID_PLAYER, EverGrandeCity_PokemonLeague_1F_Movement_MoveToFrontFromRight
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 EverGrandeCity_PokemonLeague_1F_EventScript_PlayerMoveToFrontFromLeft:: @ 815BB3F
 	applymovement LOCALID_PLAYER, EverGrandeCity_PokemonLeague_1F_Movement_MoveToFrontFromLeft
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 EverGrandeCity_PokemonLeague_1F_EventScript_NotAllBadges:: @ 815BB4A
@@ -90,11 +90,11 @@ EverGrandeCity_PokemonLeague_1F_EventScript_NotAllBadges:: @ 815BB4A
 
 EverGrandeCity_PokemonLeague_1F_EventScript_GoForth:: @ 815BB57
 	applymovement VAR_LAST_TALKED, Common_Movement_FacePlayer
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	msgbox EverGrandeCity_PokemonLeague_1F_Text_GoForth, MSGBOX_DEFAULT
 	closemessage
 	applymovement VAR_LAST_TALKED, Common_Movement_FaceOriginalDirection
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	releaseall
 	end
 
