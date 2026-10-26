@@ -34,7 +34,7 @@ Route110_EventScript_14F946:: @ 814F946
 	faceplayer
 	msgbox Route110_Text_16E6C0, MSGBOX_DEFAULT
 	applymovement VAR_LAST_TALKED, Common_Movement_FaceOriginalDirection
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	release
 	end
 
@@ -43,7 +43,7 @@ Route110_EventScript_14F95C:: @ 814F95C
 	faceplayer
 	msgbox Route110_Text_KickUpARuckus, MSGBOX_DEFAULT
 	applymovement VAR_LAST_TALKED, Common_Movement_FaceOriginalDirection
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	release
 	end
 
@@ -52,7 +52,7 @@ Route110_EventScript_14F972:: @ 814F972
 	faceplayer
 	msgbox Route110_Text_16E729, MSGBOX_DEFAULT
 	applymovement VAR_LAST_TALKED, Common_Movement_FaceOriginalDirection
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	release
 	end
 
@@ -61,7 +61,7 @@ Route110_EventScript_14F988:: @ 814F988
 	faceplayer
 	msgbox Route110_Text_16E76A, MSGBOX_DEFAULT
 	applymovement VAR_LAST_TALKED, Common_Movement_FaceOriginalDirection
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	release
 	end
 
@@ -255,7 +255,7 @@ Route110_EventScript_Timmy:: @ 814FC10
 Route110_EventScript_CyclingChallengeEnd:: @ 814FC27
 	lockall
 	applymovement LOCALID_CHALLENGE_BIKER, Common_Movement_WalkInPlaceFasterRight
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	call Route110_EventScript_CyclingChallengeResults
 	releaseall
 	end
@@ -331,11 +331,11 @@ Route110_EventScript_RivalScene:: @ 814FD34
 	compare VAR_RESULT, FEMALE
 	call_if_eq Route110_EventScript_PlayBrendanMusic
 	applymovement LOCALID_ROUTE110_RIVAL, Common_Movement_WalkInPlaceFasterDown
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	applymovement LOCALID_ROUTE110_RIVAL, Common_Movement_ExclamationMark
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	applymovement LOCALID_ROUTE110_RIVAL, Common_Movement_Delay48
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	delay 30
 	compare VAR_0x8008, 1
 	call_if_eq Route110_EventScript_RivalApproachPlayer1
@@ -451,32 +451,32 @@ Route110_EventScript_RivalExit:: @ 814FEB2
 
 Route110_EventScript_RivalApproachPlayer1:: @ 814FF14
 	applymovement LOCALID_ROUTE110_RIVAL, Route110_Movement_RivalApproachPlayer1
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 Route110_EventScript_RivalApproachPlayer2:: @ 814FF1F
 	applymovement LOCALID_ROUTE110_RIVAL, Route110_Movement_RivalApproachPlayer2
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 Route110_EventScript_RivalApproachPlayer3:: @ 814FF2A
 	applymovement LOCALID_ROUTE110_RIVAL, Route110_Movement_RivalApproachPlayer3
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 Route110_EventScript_RivalExit1:: @ 814FF35
 	applymovement LOCALID_ROUTE110_RIVAL_ON_BIKE, Route110_Movement_RivalExit1
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 Route110_EventScript_RivalExit2:: @ 814FF40
 	applymovement LOCALID_ROUTE110_RIVAL_ON_BIKE, Route110_Movement_RivalExit2
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 Route110_EventScript_RivalExit3:: @ 814FF4B
 	applymovement LOCALID_ROUTE110_RIVAL_ON_BIKE, Route110_Movement_RivalExit3
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 Route110_EventScript_MoveRival1:: @ 814FF56
