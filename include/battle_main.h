@@ -1,6 +1,7 @@
 #ifndef GUARD_BATTLE_MAIN_H
 #define GUARD_BATTLE_MAIN_H
 
+#ifndef __ASSEMBLER__
 struct TrainerMoney
 {
     u8 trainerClass;
@@ -22,6 +23,7 @@ struct MultiPartnerMenuPokemon
 };
 
 struct Sprite;
+#endif // !__ASSEMBLER__
 
 // defines for the u8 array gTypeEffectiveness
 #define TYPE_EFFECT_ATK_TYPE(i) ((gTypeEffectiveness[i + 0]))
@@ -42,6 +44,7 @@ struct Sprite;
 #define BOUNCE_MON          0x0
 #define BOUNCE_HEALTHBOX    0x1
 
+#ifndef __ASSEMBLER__
 void CB2_InitBattle(void);
 void BattleMainCB2(void);
 void CB2_InitEndLinkBattle(void);
@@ -80,7 +83,7 @@ extern const struct SpriteTemplate gUnusedBattleInitSprite;
 extern const struct OamData gOamData_BattleSpritePlayerSide;
 extern const struct OamData gOamData_BattleSpriteOpponentSide;
 extern const u8 gTypeEffectiveness[336];
-extern const u8 gTypeNames[][7];
+extern const u8 gTypeNames[][TYPE_NAME_LENGTH + 1];
 extern const struct TrainerMoney gTrainerMoneyTable[];
 extern const u8 gAbilityNames[][ABILITY_NAME_LENGTH + 1];
 extern const u8 *const gAbilityDescriptionPointers[];
@@ -92,5 +95,7 @@ extern const u8 gStatusConditionString_BurnJpn[];
 extern const u8 gStatusConditionString_IceJpn[];
 extern const u8 gStatusConditionString_ConfusionJpn[];
 extern const u8 gStatusConditionString_LoveJpn[];
+
+#endif // !__ASSEMBLER__
 
 #endif // GUARD_BATTLE_MAIN_H

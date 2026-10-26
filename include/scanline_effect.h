@@ -14,6 +14,7 @@
 #define SCANLINE_EFFECT_REG_BG3HOFS (REG_ADDR_BG3HOFS - REG_ADDR_BG0HOFS)
 #define SCANLINE_EFFECT_REG_BG3VOFS (REG_ADDR_BG3VOFS - REG_ADDR_BG0HOFS)
 
+#ifndef __ASSEMBLER__
 struct ScanlineEffectParams
 {
     volatile void *dmaDest;
@@ -45,5 +46,7 @@ void ScanlineEffect_Clear(void);
 void ScanlineEffect_SetParams(struct ScanlineEffectParams params);
 void ScanlineEffect_InitHBlankDmaTransfer(void);
 u8 ScanlineEffect_InitWave(u8 startLine, u8 endLine, u8 frequency, u8 amplitude, u8 delayInterval, u8 regOffset, bool8 applyBattleBgOffsets);
+
+#endif // !__ASSEMBLER__
 
 #endif // GUARD_SCANLINE_EFFECT_H

@@ -1,5 +1,10 @@
 @ the second big chunk of data
 
+#define __ASSEMBLER__ 1
+#include "battle_main.h"
+#include "scanline_effect.h"
+#undef __ASSEMBLER__
+
 #include "constants/items.h"
 #include "constants/moves.h"
 #include "constants/species.h"
@@ -13,7 +18,7 @@
 	.align 2
 sIntroScanlineParams16Bit:: @ 81F9674
 	.4byte REG_BG3HOFS
-	.4byte ((DMA_ENABLE | DMA_START_HBLANK | DMA_REPEAT | DMA_DEST_RELOAD) << 16) | 1
+	.4byte SCANLINE_EFFECT_DMACNT_16BIT
 	.4byte 1
 
 	.align 2
@@ -274,14 +279,14 @@ gUnknown_Debug_821F7F3::
 
 	.align 2
 gOamData_BattleSpriteOpponentSide:: @ 81F96E8
-	.2byte 0x0100
-	.2byte 0xC000
+	.2byte OAM_AFFINE_NORMAL_SIZE | OAM_OBJ_NORMAL | OAM_4BPP | OAM_SQUARE
+	.2byte (OAM_SIZE_64x64 >> 16)
 	.2byte 0x0800
 
 	.align 2
 gOamData_BattleSpritePlayerSide:: @ 81F96F0
-	.2byte 0x0100
-	.2byte 0xC000
+	.2byte OAM_AFFINE_NORMAL_SIZE | OAM_OBJ_NORMAL | OAM_4BPP | OAM_SQUARE
+	.2byte (OAM_SIZE_64x64 >> 16)
 	.2byte 0x2800
 
 	.align 2
@@ -295,7 +300,7 @@ sAnims_Unused:: @ 81F9700
 
 	.align 2
 sAffineAnim_Unused:: @ 81F9704
-	obj_rot_scal_anim_frame 0xFFF0, 0x0, 0, 4
+	obj_rot_scal_anim_frame -0x10, 0x0, 0, 4
 	obj_rot_scal_anim_frame 0x0, 0x0, 0, 60
 	obj_rot_scal_anim_jump 1
 
@@ -392,15 +397,16 @@ sGoNearCounterToEscapeFactor:: @ 81FA71F
 	.byte 4, 4, 4, 4
 
 	.align 1
+#define SOUND_MOVES_END 0xFFFF
 sSoundMovesTable:: @ 81FA724
-	.2byte   0x2D
-	.2byte   0x2E
-	.2byte   0x2F
-	.2byte   0x30
-	.2byte   0x67
-	.2byte   0xAD
-	.2byte   0xFD
-	.2byte  0x13F
-	.2byte  0x140
-	.2byte  0x130
-	.2byte 0xFFFF
+	.2byte   MOVE_GROWL
+	.2byte   MOVE_ROAR
+	.2byte   MOVE_SING
+	.2byte   MOVE_SUPERSONIC
+	.2byte   MOVE_SCREECH
+	.2byte   MOVE_SNORE
+	.2byte   MOVE_UPROAR
+	.2byte  MOVE_METAL_SOUND
+	.2byte  MOVE_GRASS_WHISTLE
+	.2byte  MOVE_HYPER_VOICE
+	.2byte SOUND_MOVES_END
