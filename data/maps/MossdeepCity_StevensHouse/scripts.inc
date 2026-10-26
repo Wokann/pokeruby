@@ -29,14 +29,14 @@ MossdeepCity_StevensHouse_OnFrame:: @ 815AA01
 MossdeepCity_StevensHouse_EventScript_StevenGivesDive:: @ 815AA0B
 	lockall
 	applymovement LOCALID_STEVENS_HOUSE_STEVEN, Common_Movement_WalkInPlaceFasterLeft
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	playse SE_PIN
 	applymovement LOCALID_STEVENS_HOUSE_STEVEN, Common_Movement_ExclamationMark
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	applymovement LOCALID_STEVENS_HOUSE_STEVEN, Common_Movement_Delay48
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	applymovement LOCALID_STEVENS_HOUSE_STEVEN, MossdeepCity_StevensHouse_Movement_StevenApproachPlayer
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	msgbox MossdeepCity_StevensHouse_Text_YouveEarnedHMDive, MSGBOX_DEFAULT
 	giveitem ITEM_HM_DIVE
 	setflag FLAG_RECEIVED_HM_DIVE
@@ -45,7 +45,7 @@ MossdeepCity_StevensHouse_EventScript_StevenGivesDive:: @ 815AA0B
 	closemessage
 	delay 20
 	applymovement LOCALID_STEVENS_HOUSE_STEVEN, MossdeepCity_StevensHouse_Movement_StevenReturn
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	setvar VAR_STEVENS_HOUSE_STATE, 1
 	releaseall
 	end

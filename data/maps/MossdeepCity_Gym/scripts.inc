@@ -80,7 +80,7 @@ MossdeepCity_Gym_EventScript_Switch1:: @ 815A5EA
 	goto_if_set FLAG_MOSSDEEP_GYM_SWITCH_1, MossdeepCity_Gym_EventScript_ClearSwitch1
 	setflag FLAG_MOSSDEEP_GYM_SWITCH_1
 	applymovement LOCALID_PLAYER, MossdeepCity_Gym_Movement_WaitAfterSwitchUse
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	setmetatile 5, 5, METATILE_RSMossdeepGym_RedArrow_Right, FALSE
 	setmetatile 2, 7, METATILE_RSMossdeepGym_Switch_Down, TRUE
 	goto MossdeepCity_Gym_EventScript_DrawMapAfterSwitchUsed
@@ -95,7 +95,7 @@ MossdeepCity_Gym_EventScript_DrawMapAfterSwitchUsed:: @ 815A619
 MossdeepCity_Gym_EventScript_ClearSwitch1:: @ 815A621
 	clearflag FLAG_MOSSDEEP_GYM_SWITCH_1
 	applymovement LOCALID_PLAYER, MossdeepCity_Gym_Movement_WaitAfterSwitchUse
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	setmetatile 5, 5, METATILE_RSMossdeepGym_RedArrow_Left, FALSE
 	setmetatile 2, 7, METATILE_RSMossdeepGym_Switch_Up, TRUE
 	goto MossdeepCity_Gym_EventScript_DrawMapAfterSwitchUsed
@@ -106,7 +106,7 @@ MossdeepCity_Gym_EventScript_Switch2:: @ 815A646
 	goto_if_set FLAG_MOSSDEEP_GYM_SWITCH_2, MossdeepCity_Gym_EventScript_ClearSwitch2
 	setflag FLAG_MOSSDEEP_GYM_SWITCH_2
 	applymovement LOCALID_PLAYER, MossdeepCity_Gym_Movement_WaitAfterSwitchUse
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	setmetatile 8, 14, METATILE_RSMossdeepGym_RedArrow_Right, FALSE
 	setmetatile 8, 10, METATILE_RSMossdeepGym_Switch_Down, TRUE
 	goto MossdeepCity_Gym_EventScript_DrawMapAfterSwitchUsed
@@ -115,7 +115,7 @@ MossdeepCity_Gym_EventScript_Switch2:: @ 815A646
 MossdeepCity_Gym_EventScript_ClearSwitch2:: @ 815A675
 	clearflag FLAG_MOSSDEEP_GYM_SWITCH_2
 	applymovement LOCALID_PLAYER, MossdeepCity_Gym_Movement_WaitAfterSwitchUse
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	setmetatile 8, 14, METATILE_RSMossdeepGym_RedArrow_Down, FALSE
 	setmetatile 8, 10, METATILE_RSMossdeepGym_Switch_Up, TRUE
 	goto MossdeepCity_Gym_EventScript_DrawMapAfterSwitchUsed
@@ -126,7 +126,7 @@ MossdeepCity_Gym_EventScript_Switch3:: @ 815A69A
 	goto_if_set FLAG_MOSSDEEP_GYM_SWITCH_3, MossdeepCity_Gym_EventScript_ClearSwitch3
 	setflag FLAG_MOSSDEEP_GYM_SWITCH_3
 	applymovement LOCALID_PLAYER, MossdeepCity_Gym_Movement_WaitAfterSwitchUse
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	setmetatile 15, 17, METATILE_RSMossdeepGym_RedArrow_Left, FALSE
 	setmetatile 17, 15, METATILE_RSMossdeepGym_Switch_Down, TRUE
 	goto MossdeepCity_Gym_EventScript_DrawMapAfterSwitchUsed
@@ -135,7 +135,7 @@ MossdeepCity_Gym_EventScript_Switch3:: @ 815A69A
 MossdeepCity_Gym_EventScript_ClearSwitch3:: @ 815A6C9
 	clearflag FLAG_MOSSDEEP_GYM_SWITCH_3
 	applymovement LOCALID_PLAYER, MossdeepCity_Gym_Movement_WaitAfterSwitchUse
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	setmetatile 15, 17, METATILE_RSMossdeepGym_RedArrow_Right, FALSE
 	setmetatile 17, 15, METATILE_RSMossdeepGym_Switch_Up, TRUE
 	goto MossdeepCity_Gym_EventScript_DrawMapAfterSwitchUsed
@@ -146,7 +146,7 @@ MossdeepCity_Gym_EventScript_Switch4:: @ 815A6EE
 	goto_if_set FLAG_MOSSDEEP_GYM_SWITCH_4, MossdeepCity_Gym_EventScript_ClearSwitch4
 	setflag FLAG_MOSSDEEP_GYM_SWITCH_4
 	applymovement LOCALID_PLAYER, MossdeepCity_Gym_Movement_WaitAfterSwitchUse
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	setmetatile 1, 23, METATILE_RSMossdeepGym_RedArrow_Up, FALSE
 	setmetatile 5, 24, METATILE_RSMossdeepGym_Switch_Down, TRUE
 	goto MossdeepCity_Gym_EventScript_DrawMapAfterSwitchUsed
@@ -155,7 +155,7 @@ MossdeepCity_Gym_EventScript_Switch4:: @ 815A6EE
 MossdeepCity_Gym_EventScript_ClearSwitch4:: @ 815A71D
 	clearflag FLAG_MOSSDEEP_GYM_SWITCH_4
 	applymovement LOCALID_PLAYER, MossdeepCity_Gym_Movement_WaitAfterSwitchUse
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	setmetatile 1, 23, METATILE_RSMossdeepGym_RedArrow_Right, FALSE
 	setmetatile 5, 24, METATILE_RSMossdeepGym_Switch_Up, TRUE
 	goto MossdeepCity_Gym_EventScript_DrawMapAfterSwitchUsed

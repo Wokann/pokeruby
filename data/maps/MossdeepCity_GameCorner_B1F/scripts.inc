@@ -14,7 +14,7 @@ MossdeepCity_GameCorner_B1F_OnFrame:: @ 815AE64
 MossdeepCity_GameCorner_B1F_EventScript_15AE6E:: @ 815AE6E
 	lockall
 	applymovement LOCALID_PLAYER, MossdeepCity_GameCorner_B1F_Movement_PlayerEnterBasement
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	special CopyEReaderTrainerGreeting
 	msgbox gStringVar4, MSGBOX_DEFAULT
 	closemessage
@@ -31,7 +31,7 @@ MossdeepCity_GameCorner_B1F_EventScript_15AE6E:: @ 815AE6E
 	closemessage
 	special HealPlayerParty
 	applymovement LOCALID_PLAYER, MossdeepCity_GameCorner_B1F_Movement_PlayerExitBasement
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	special LoadPlayerParty
 	setvar VAR_TEMP_1, 1
 	warp MAP_MOSSDEEP_CITY_GAME_CORNER_1F, WARP_ID_NONE, 3, 1
