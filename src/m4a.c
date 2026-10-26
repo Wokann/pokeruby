@@ -62,7 +62,7 @@ void MPlayFadeOut(struct MusicPlayerInfo *mplayInfo, u16 speed)
         mplayInfo->ident++;
         mplayInfo->fadeOC = speed;
         mplayInfo->fadeOI = speed;
-        mplayInfo->fadeOV = (64 << FADE_VOL_SHIFT);
+        mplayInfo->fadeOV = (FADE_VOL_MAX << FADE_VOL_SHIFT);
         mplayInfo->ident = ID_NUMBER;
     }
 }
@@ -95,7 +95,7 @@ void m4aSoundInit(void)
         struct MusicPlayerInfo *mplayInfo = &gPokemonCryMusicPlayers[i];
         struct MusicPlayerTrack *track = &gPokemonCryTracks[i * 2];
         MPlayOpen(mplayInfo, track, 2);
-        track->chan = 0;
+        track->chan = NULL;
     }
 }
 
@@ -211,7 +211,7 @@ void m4aMPlayFadeOutTemporarily(struct MusicPlayerInfo *mplayInfo, u16 speed)
         mplayInfo->ident++;
         mplayInfo->fadeOC = speed;
         mplayInfo->fadeOI = speed;
-        mplayInfo->fadeOV = (64 << FADE_VOL_SHIFT) | TEMPORARY_FADE;
+        mplayInfo->fadeOV = (FADE_VOL_MAX << FADE_VOL_SHIFT) | TEMPORARY_FADE;
         mplayInfo->ident = ID_NUMBER;
     }
 }
@@ -265,9 +265,9 @@ void MPlayExtender(struct CgbChannel *cgbChans)
                    | SOUND_2_ON
                    | SOUND_1_ON;
     REG_SOUNDCNT_L = 0; // set master volume to zero
-    REG_NR12 = 0x8;
-    REG_NR22 = 0x8;
-    REG_NR42 = 0x8;
+    REG_NR12 = CGB_NRx2_ENV_DIR_INC;
+    REG_NR22 = CGB_NRx2_ENV_DIR_INC;
+    REG_NR42 = CGB_NRx2_ENV_DIR_INC;
     REG_NR14 = 0x80;
     REG_NR24 = 0x80;
     REG_NR44 = 0x80;
@@ -381,7 +381,7 @@ void SampleFreqSet(u32 freq)
 {
     struct SoundInfo *soundInfo = SOUND_INFO_PTR;
 
-    freq = (freq & 0xF0000) >> 16;
+    freq = (freq & SOUND_MODE_FREQ) >> SOUND_MODE_FREQ_SHIFT;
     soundInfo->freq = freq;
     soundInfo->pcmSamplesPerVBlank = gPcmSamplesPerVBlankTable[freq - 1];
     soundInfo->pcmDmaPeriod = PCM_DMA_BUF_SIZE / soundInfo->pcmSamplesPerVBlank;
@@ -400,10 +400,10 @@ void SampleFreqSet(u32 freq)
 
     m4aSoundVSyncOn();
 
-    while (*(vu8 *)REG_ADDR_VCOUNT == 159)
+    while (*(vu8 *)REG_ADDR_VCOUNT == (DISPLAY_HEIGHT - 1))
         ;
 
-    while (*(vu8 *)REG_ADDR_VCOUNT != 159)
+    while (*(vu8 *)REG_ADDR_VCOUNT != (DISPLAY_HEIGHT - 1))
         ;
 
     REG_TM0CNT_H = TIMER_ENABLE | TIMER_1CLK;
@@ -624,7 +624,7 @@ void MPlayStart(struct MusicPlayerInfo *mplayInfo, struct SongHeader *songHeader
         {
             TrackStop(mplayInfo, track);
             track->flags = MPT_FLG_EXIST | MPT_FLG_START;
-            track->chan = 0;
+            track->chan = NULL;
             track->cmdPtr = songHeader->part[i];
             i++;
             track++;
@@ -684,9 +684,9 @@ void FadeOutBody(struct MusicPlayerInfo *mplayInfo)
 
     if (mplayInfo->fadeOV & FADE_IN)
     {
-        if ((u16)(mplayInfo->fadeOV += (4 << FADE_VOL_SHIFT)) >= (64 << FADE_VOL_SHIFT))
+        if ((u16)(mplayInfo->fadeOV += (4 << FADE_VOL_SHIFT)) >= (FADE_VOL_MAX << FADE_VOL_SHIFT))
         {
-            mplayInfo->fadeOV = (64 << FADE_VOL_SHIFT);
+            mplayInfo->fadeOV = (FADE_VOL_MAX << FADE_VOL_SHIFT);
             mplayInfo->fadeOI = 0;
         }
     }
@@ -839,18 +839,18 @@ void CgbOscOff(u8 chanNum)
     switch (chanNum)
     {
     case 1:
-        REG_NR12 = 8;
+        REG_NR12 = CGB_NRx2_ENV_DIR_INC;
         REG_NR14 = 0x80;
         break;
     case 2:
-        REG_NR22 = 8;
+        REG_NR22 = CGB_NRx2_ENV_DIR_INC;
         REG_NR24 = 0x80;
         break;
     case 3:
         REG_NR30 = 0;
         break;
     default:
-        REG_NR42 = 8;
+        REG_NR42 = CGB_NRx2_ENV_DIR_INC;
         REG_NR44 = 0x80;
     }
 }
@@ -865,7 +865,7 @@ static inline int CgbPan(struct CgbChannel *chan)
         if (rightVolume / 2 >= leftVolume)
         {
             chan->pan = 0x0F;
-            return 1;
+            return TRUE;
         }
     }
     else
@@ -873,11 +873,11 @@ static inline int CgbPan(struct CgbChannel *chan)
         if (leftVolume / 2 >= rightVolume)
         {
             chan->pan = 0xF0;
-            return 1;
+            return TRUE;
         }
     }
 
-    return 0;
+    return FALSE;
 }
 
 void CgbModVol(struct CgbChannel *chan)
@@ -1690,7 +1690,7 @@ void SetPokemonCryPanpot(s8 val)
 
 void SetPokemonCryPitch(s16 val)
 {
-    s16 b = val + 0x80;
+    s16 b = val + (C_V << 1);
     u8 a = gPokemonCrySong.tuneValue2 - gPokemonCrySong.tuneValue;
     gPokemonCrySong.tieKeyValue = (b >> 8) & 0x7F;
     gPokemonCrySong.tuneValue = (b >> 1) & 0x7F;
