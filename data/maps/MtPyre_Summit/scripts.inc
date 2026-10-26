@@ -26,9 +26,9 @@ MtPyre_Summit_EventScript_15D4D5:: @ 815D4D5
 
 MtPyre_Summit_EventScript_15D4E1:: @ 815D4E1
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterUp
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	applymovement 2, Common_Movement_WalkInPlaceFasterDown
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	delay 50
 	compare VAR_0x8008, 0
 	call_if_eq MtPyre_Summit_EventScript_15D593
@@ -79,7 +79,7 @@ MtPyre_Summit_EventScript_15D57A:: @ 815D57A
 
 MtPyre_Summit_EventScript_15D593:: @ 815D593
 	applymovement 2, MtPyre_Summit_Movement_15D5E9
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 MtPyre_Summit_EventScript_15D59E:: @ 815D59E
@@ -87,26 +87,26 @@ MtPyre_Summit_EventScript_15D59E:: @ 815D59E
 
 MtPyre_Summit_EventScript_15D59F:: @ 815D59F
 	applymovement 2, MtPyre_Summit_Movement_15D5EC
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 MtPyre_Summit_EventScript_OldLadyApproachPlayer0:: @ 815D5AA
 	applymovement LOCALID_MT_PYRE_SUMMIT_OLD_LADY, MtPyre_Summit_Movement_OldLadyApproachPlayer0
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterRight
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 MtPyre_Summit_EventScript_OldLadyApproachPlayer1:: @ 815D5BF
 	applymovement LOCALID_MT_PYRE_SUMMIT_OLD_LADY, MtPyre_Summit_Movement_OldLadyApproachPlayer1
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 MtPyre_Summit_EventScript_OldLadyApproachPlayer2:: @ 815D5CA
 	applymovement LOCALID_MT_PYRE_SUMMIT_OLD_LADY, MtPyre_Summit_Movement_OldLadyApproachPlayer2
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterLeft
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 MtPyre_Summit_Movement_OldLadyApproachPlayer0:: @ 815D5DF
@@ -197,10 +197,10 @@ MtPyre_Summit_EventScript_15D669:: @ 815D669
 	call Common_EventScript_PlayerHandedOverTheItem
 	closemessage
 	applymovement VAR_LAST_TALKED, Common_Movement_WalkInPlaceFasterUp
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	delay 40
 	applymovement VAR_LAST_TALKED, Common_Movement_FacePlayer
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	delay 10
 	.ifdef SAPPHIRE
 	msgbox UnknownString_81B5762, MSGBOX_DEFAULT
@@ -261,9 +261,9 @@ MtPyre_Summit_EventScript_15D6E6:: @ 815D6E6
 
 MtPyre_Summit_EventScript_15D6F2:: @ 815D6F2
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterUp
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	applymovement 2, Common_Movement_WalkInPlaceFasterDown
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	delay 50
 	compare VAR_0x8008, 0
 	call_if_eq MtPyre_Summit_EventScript_15D75E
@@ -290,32 +290,32 @@ MtPyre_Summit_EventScript_15D6F2:: @ 815D6F2
 
 MtPyre_Summit_EventScript_15D75E:: @ 815D75E
 	applymovement 2, MtPyre_Summit_Movement_15D7A0
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 MtPyre_Summit_EventScript_15D769:: @ 815D769
 	applymovement 2, MtPyre_Summit_Movement_15D7A3
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 MtPyre_Summit_EventScript_15D774:: @ 815D774
 	applymovement 2, MtPyre_Summit_Movement_15D7A4
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 MtPyre_Summit_EventScript_15D77F:: @ 815D77F
 	applymovement 2, MtPyre_Summit_Movement_15D7A7
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 MtPyre_Summit_EventScript_15D78A:: @ 815D78A
 	applymovement 2, MtPyre_Summit_Movement_15D7B0
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 MtPyre_Summit_EventScript_15D795:: @ 815D795
 	applymovement 2, MtPyre_Summit_Movement_15D7B9
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 MtPyre_Summit_Movement_15D7A0:: @ 815D7A0
