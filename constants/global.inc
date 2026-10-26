@@ -38,8 +38,8 @@
 	.endif
 	.endif
 
-	.equiv AI_TYPE1_TARGET,  0
-	.equiv AI_TYPE1_USER,  1
-	.equiv AI_TYPE2_TARGET,  2
-	.equiv AI_TYPE2_USER,  3
-	.equiv AI_TYPE_MOVE,  4
+	.equiv "AI_TYPE1_TARGET",  0
+	.equiv "AI_TYPE1_USER",  1
+	.equiv "AI_TYPE2_TARGET",  2
+	.equiv "AI_TYPE2_USER",  3
+	.equiv "AI_TYPE_MOVE",  4

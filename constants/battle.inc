@@ -42,10 +42,14 @@
 .equiv TARGET,                       0
 .equiv USER,                         1
 
+.ifndef AI_TARGET
 .equiv AI_TARGET,                    TARGET
 .equiv AI_USER,                      USER
+.endif
 
+.ifndef AI_WEATHER_SUN
 .equiv AI_WEATHER_SUN,               0
 .equiv AI_WEATHER_RAIN,              1
 .equiv AI_WEATHER_SANDSTORM,         2
 .equiv AI_WEATHER_HAIL,              3
+.endif
