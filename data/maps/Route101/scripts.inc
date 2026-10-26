@@ -26,15 +26,15 @@ Route101_EventScript_StartBirchRescue:: @ 814E948
 	applymovement LOCALID_PLAYER, Route101_Movement_EnterScene
 	applymovement LOCALID_ROUTE101_BIRCH, Route101_Movement_BirchRunAway1
 	applymovement 4, Route101_Movement_14EA1F
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	applymovement 4, Route101_Movement_14EA00
 	applymovement LOCALID_ROUTE101_BIRCH, Route101_Movement_BirchRunInCircles
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	applymovement LOCALID_ROUTE101_BIRCH, Common_Movement_WalkInPlaceFasterRight
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	applymovement 4, Route101_Movement_14EA27
 	applymovement LOCALID_ROUTE101_BIRCH, Route101_Movement_14EA58
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	msgbox Route101_Text_PleaseHelp, MSGBOX_DEFAULT
 	closemessage
 	setvar VAR_ROUTE101_STATE, 2
@@ -46,7 +46,7 @@ Route101_EventScript_PreventExitSouth:: @ 814E9B8
 	msgbox Route101_Text_DontLeaveMe, MSGBOX_DEFAULT
 	closemessage
 	applymovement LOCALID_PLAYER, Route101_Movement_PreventExitSouth
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	releaseall
 	end
 
@@ -55,7 +55,7 @@ Route101_EventScript_PreventExitWest:: @ 814E9CE
 	msgbox Route101_Text_DontLeaveMe, MSGBOX_DEFAULT
 	closemessage
 	applymovement LOCALID_PLAYER, Route101_Movement_PreventExitWest
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	releaseall
 	end
 
@@ -64,7 +64,7 @@ Route101_EventScript_PreventExitNorth:: @ 814E9E4
 	msgbox Route101_Text_DontLeaveMe, MSGBOX_DEFAULT
 	closemessage
 	applymovement LOCALID_PLAYER, Route101_Movement_PreventExitNorth
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	releaseall
 	end
 
@@ -223,11 +223,11 @@ Route101_EventScript_BirchsBag:: @ 814EA7F
 	removeobject 4
 	setobjectxy LOCALID_PLAYER, 6, 13
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterLeft
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	special ChooseStarter
 	waitstate
 	applymovement LOCALID_ROUTE101_BIRCH, Route101_Movement_BirchApproachPlayer
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	msgbox Route101_Text_YouSavedMe, MSGBOX_DEFAULT
 	special HealPlayerParty
 	setflag FLAG_HIDE_BIRCH_BATTLE_POOCHYENA
