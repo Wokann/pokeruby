@@ -25,7 +25,7 @@ Route121_EventScript_151B25:: @ 8151B25
 	applymovement LOCALID_ROUTE121_GRUNT_1, Route121_Movement_Grunt1Exit
 	applymovement LOCALID_ROUTE121_GRUNT_2, Route121_Movement_Grunt2Exit
 	applymovement LOCALID_ROUTE121_GRUNT_3, Route121_Movement_Grunt3Exit
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	removeobject LOCALID_ROUTE121_GRUNT_1
 	removeobject LOCALID_ROUTE121_GRUNT_2
 	removeobject LOCALID_ROUTE121_GRUNT_3
