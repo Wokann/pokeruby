@@ -48,7 +48,7 @@ Route119_WeatherInstitute_2F_EventScript_163D45:: @ 8163D45
 	removeobject 3
 	fadescreen FADE_FROM_BLACK
 	applymovement LOCALID_WEATHER_INSTITUTE_2F_SCIENTIST, Route119_WeatherInstitute_2F_Movement_ScientistApproachPlayer
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	copyobjectxytoperm LOCALID_WEATHER_INSTITUTE_2F_SCIENTIST
 	goto Route119_WeatherInstitute_2F_EventScript_ReceiveCastform
 	end
