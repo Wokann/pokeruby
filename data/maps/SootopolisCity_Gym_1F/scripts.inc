@@ -74,7 +74,7 @@ SootopolisCity_Gym_1F_EventScript_FallThroughIce:: @ 815AFE4
 	lockall
 	delay 20
 	applymovement LOCALID_PLAYER, SootopolisCity_Gym_1F_Movement_FallThroughIce
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	playse SE_FALL
 	delay 60
 	warphole MAP_SOOTOPOLIS_CITY_GYM_B1F

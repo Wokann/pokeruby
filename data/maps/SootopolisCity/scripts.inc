@@ -204,14 +204,14 @@ SootopolisCity_EventScript_LeadPlayerCaveOfOrigin:: @ 814D308
 	lockall
 	applymovement LOCALID_SOOTOPOLIS_STEVEN, Common_Movement_WalkInPlaceFasterLeft
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterRight
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	playse SE_PIN
 	applymovement LOCALID_SOOTOPOLIS_STEVEN, Common_Movement_ExclamationMark
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	applymovement LOCALID_SOOTOPOLIS_STEVEN, Common_Movement_Delay48
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	applymovement LOCALID_SOOTOPOLIS_STEVEN, SootopolisCity_EventScript_StevenApproachYouCameToo
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	.ifdef SAPPHIRE
 	msgbox SootopolisCity_Text_YouCameInRainstorm, MSGBOX_DEFAULT
 	.else
@@ -228,9 +228,9 @@ SootopolisCity_EventScript_LeadPlayerCaveOfOrigin:: @ 814D308
 	.endif
 	playse SE_PIN
 	applymovement LOCALID_SOOTOPOLIS_WALLACE, Common_Movement_ExclamationMark
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	applymovement LOCALID_SOOTOPOLIS_WALLACE, Common_Movement_Delay48
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	.ifdef SAPPHIRE
 	msgbox SootopolisCity_Text_ThatIsTheBlueOrb, MSGBOX_DEFAULT
 	.else
@@ -241,13 +241,13 @@ SootopolisCity_EventScript_LeadPlayerCaveOfOrigin:: @ 814D308
 	applymovement LOCALID_SOOTOPOLIS_WALLACE, SootopolisCity_EventScript_WallaceStartLeadPlayerToCave
 	applymovement LOCALID_SOOTOPOLIS_STEVEN, SootopolisCity_EventScript_StevenStartFollowPlayerToCave
 	applymovement LOCALID_PLAYER, SootopolisCity_EventScript_PlayerStartFollowWallaceToCave
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	applymovement LOCALID_SOOTOPOLIS_WALLACE, Common_Movement_WalkInPlaceFasterRight
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterRight
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	delay 30
 	applymovement LOCALID_SOOTOPOLIS_STEVEN, Common_Movement_WalkInPlaceFasterDown
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	.ifdef SAPPHIRE
 	msgbox SootopolisCity_Text_PeopleNeedRainToLive, MSGBOX_DEFAULT
 	.else
@@ -258,16 +258,16 @@ SootopolisCity_EventScript_LeadPlayerCaveOfOrigin:: @ 814D308
 	applymovement LOCALID_SOOTOPOLIS_WALLACE, SootopolisCity_EventScript_WallaceContinueLeadPlayerToCave
 	applymovement LOCALID_PLAYER, SootopolisCity_EventScript_PlayerContinueFollowWallaceToCave
 	applymovement LOCALID_SOOTOPOLIS_STEVEN, SootopolisCity_EventScript_StevenContinueFollowPlayerToCave
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	applymovement LOCALID_SOOTOPOLIS_WALLACE, Common_Movement_WalkInPlaceFasterLeft
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	.ifdef SAPPHIRE
 	msgbox SootopolisCity_Text_CaveOfOriginWithBlueOrb, MSGBOX_DEFAULT
 	.else
 	msgbox SootopolisCity_Text_CaveOfOriginWithRedOrb, MSGBOX_DEFAULT
 	.endif
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterLeft
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	.ifdef SAPPHIRE
 	msgbox SootopolisCity_Text_NeverExpectedHoldingBlueOrb, MSGBOX_DEFAULT
 	.else
@@ -447,7 +447,7 @@ SootopolisCity_EventScript_14D4AD:: @ 814D4AD
 	msgbox SootopolisCity_Text_WeOweItAllToYou, MSGBOX_DEFAULT
 	closemessage
 	applymovement VAR_LAST_TALKED, Common_Movement_WalkInPlaceFasterDown
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	delay 50
 	setfieldeffectargument 0, 1
 	dofieldeffect FLDEFF_NPCFLY_OUT
