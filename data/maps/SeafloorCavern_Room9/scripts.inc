@@ -19,9 +19,9 @@ SeafloorCavern_Room9_EventScript_15DAFA:: @ 815DAFA
 	setvar VAR_0x8006, LOCALID_SEAFLOOR_CAVERN_GRUNT_1
 	setvar VAR_0x8007, LOCALID_SEAFLOOR_CAVERN_GRUNT_2
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterUp
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	applymovement LOCALID_PLAYER, SeafloorCavern_Room9_Movement_Delay32
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	.ifdef SAPPHIRE
 	msgbox SeafloorCavern_Room9_Text_ArchieHoldItRightThere, MSGBOX_DEFAULT
 	.else
@@ -30,23 +30,23 @@ SeafloorCavern_Room9_EventScript_15DAFA:: @ 815DAFA
 	closemessage
 	addobject VAR_0x8004
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterLeft
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	applymovement VAR_0x8004, SeafloorCavern_Room9_Movement_15DD36
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	.ifdef SAPPHIRE
 	msgbox SeafloorCavern_Room9_Text_ArchieSoItWasYou, MSGBOX_DEFAULT
 	.else
 	msgbox SeafloorCavern_Room9_Text_1B486C, MSGBOX_DEFAULT
 	.endif
 	applymovement VAR_0x8004, Common_Movement_WalkInPlaceFasterUp
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	.ifdef SAPPHIRE
 	msgbox SeafloorCavern_Room9_Text_ArchieBeholdKyogre, MSGBOX_DEFAULT
 	.else
 	msgbox SeafloorCavern_Room9_Text_1B4897, MSGBOX_DEFAULT
 	.endif
 	applymovement VAR_0x8004, Common_Movement_FacePlayer
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	.ifdef SAPPHIRE
 	msgbox SeafloorCavern_Room9_Text_ArchieYouMustDisappear, MSGBOX_DEFAULT
 	.else
@@ -94,14 +94,14 @@ SeafloorCavern_Room9_EventScript_15DAFA:: @ 815DAFA
 	special DoOrbEffect
 	applymovement VAR_0x8004, Common_Movement_WalkInPlaceFasterUp
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterUp
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	delay 150
 	removeobject 7
 	addobject 1
 	waitstate
 	delay 60
 	applymovement 1, SeafloorCavern_Room9_Movement_15DD4C
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	special FadeOutOrbEffect
 	waitstate
 	setvar VAR_0x8004, 1
@@ -109,7 +109,7 @@ SeafloorCavern_Room9_EventScript_15DAFA:: @ 815DAFA
 	special ShakeCamera
 	waitstate
 	applymovement 1, SeafloorCavern_Room9_Movement_15DD57
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	removeobject 1
 	delay 4
 	setvar VAR_0x8004, 2
@@ -128,7 +128,7 @@ SeafloorCavern_Room9_EventScript_15DAFA:: @ 815DAFA
 	.endif
 	playse SE_PC_LOGIN
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterLeft
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	.ifdef SAPPHIRE
 	msgbox SeafloorCavern_Room9_Text_ArchieAMessageFromOutside, MSGBOX_DEFAULT
 	.else
@@ -136,7 +136,7 @@ SeafloorCavern_Room9_EventScript_15DAFA:: @ 815DAFA
 	.endif
 	closemessage
 	applymovement VAR_0x8004, SeafloorCavern_Room9_Movement_15DD41
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	.ifdef SAPPHIRE
 	msgbox SeafloorCavern_Room9_Text_ArchieWhatRainingTooHard, MSGBOX_DEFAULT
 	.else
@@ -146,7 +146,7 @@ SeafloorCavern_Room9_EventScript_15DAFA:: @ 815DAFA
 	playse SE_PC_OFF
 	delay 20
 	applymovement VAR_0x8004, Common_Movement_WalkInPlaceFasterDown
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	.ifdef SAPPHIRE
 	msgbox SeafloorCavern_Room9_Text_ArchieWhyDidKyogreDisappear, MSGBOX_DEFAULT
 	.else
@@ -159,9 +159,9 @@ SeafloorCavern_Room9_EventScript_15DAFA:: @ 815DAFA
 	applymovement VAR_0x8007, SeafloorCavern_Room9_Movement_15DD63
 	applymovement VAR_0x8006, SeafloorCavern_Room9_Movement_15DD63
 	applymovement VAR_0x8005, SeafloorCavern_Room9_Movement_15DD5A
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	applymovement VAR_0x8004, Common_Movement_WalkInPlaceFasterLeft
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	.ifdef SAPPHIRE
 	msgbox SeafloorCavern_Room9_Text_MaxieWhatHaveYouWrought, MSGBOX_DEFAULT
 	.else
@@ -169,9 +169,9 @@ SeafloorCavern_Room9_EventScript_15DAFA:: @ 815DAFA
 	.endif
 	playse SE_PIN
 	applymovement VAR_0x8004, Common_Movement_ExclamationMark
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	applymovement VAR_0x8004, Common_Movement_Delay48
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	.ifdef SAPPHIRE
 	msgbox UnknownString_81B4723, MSGBOX_DEFAULT
 	.else
@@ -185,7 +185,7 @@ SeafloorCavern_Room9_EventScript_15DAFA:: @ 815DAFA
 	closemessage
 	applymovement VAR_0x8005, SeafloorCavern_Room9_Movement_15DD60
 	applymovement VAR_0x8004, SeafloorCavern_Room9_Movement_15DD46
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	.ifdef SAPPHIRE
 	msgbox SeafloorCavern_Room9_Text_MaxieComeOnPlayer, MSGBOX_DEFAULT
 	.else
