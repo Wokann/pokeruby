@@ -18,14 +18,14 @@ const struct FlashSetupInfo MX29L010 =
     WaitForFlashWrite_Common,
     mxMaxTime,
     {
-        131072, // ROM size
+        FLASH_ROM_SIZE_1M, // ROM size
         {
             4096, // sector size
               12, // bit shift to multiply by sector size (4096 == 1 << 12)
               32, // number of sectors
                0  // appears to be unused
         },
-        { 3, 1 }, // wait state setup data
+        { WAITCNT_SRAM_8, WAITCNT_SRAM_3 }, // wait state setup data
 #if (GERMAN && SAPPHIRE && (REVISION == 0) && !DEBUG) // OK, why !DEBUG?
         { { 0xBF, 0xD4 } } // ID
 #else
@@ -43,14 +43,14 @@ const struct FlashSetupInfo DefaultFlash =
     WaitForFlashWrite_Common,
     mxMaxTime,
     {
-        131072, // ROM size
+        FLASH_ROM_SIZE_1M, // ROM size
         {
             4096, // sector size
               12, // bit shift to multiply by sector size (4096 == 1 << 12)
               32, // number of sectors
                0  // appears to be unused
         },
-        { 3, 1 }, // wait state setup data
+        { WAITCNT_SRAM_8, WAITCNT_SRAM_3 }, // wait state setup data
         { { 0x00, 0x00 } } // ID of 0
     }
 };
