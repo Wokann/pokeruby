@@ -32,16 +32,16 @@ LavaridgeTown_EventScript_RivalGiveGoGoggles:: @ 814E4ED
 	waitdooranim
 	addobject LOCALID_LAVARIDGE_RIVAL
 	applymovement LOCALID_LAVARIDGE_RIVAL, LavaridgeTown_Movement_RivalExitHerbShop
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	closedoor 12, 15
 	waitdooranim
 	applymovement LOCALID_LAVARIDGE_RIVAL, Common_Movement_WalkInPlaceFasterLeft
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterRight
 	applymovement LOCALID_LAVARIDGE_RIVAL, Common_Movement_ExclamationMark
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	applymovement LOCALID_LAVARIDGE_RIVAL, Common_Movement_Delay48
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	checkplayergender
 	compare VAR_RESULT, MALE
 	call_if_eq LavaridgeTown_EventScript_PlayMayMusic
@@ -155,12 +155,12 @@ LavaridgeTown_EventScript_14E68A:: @ 814E68A
 
 LavaridgeTown_EventScript_RivalApproachPlayerFromHerbShop:: @ 814E68F
 	applymovement LOCALID_LAVARIDGE_RIVAL, LavaridgeTown_Movement_RivalApproachPlayer2
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 LavaridgeTown_EventScript_RivalExit2:: @ 814E69A
 	applymovement LOCALID_LAVARIDGE_RIVAL_ON_BIKE, LavaridgeTown_Movement_RivalExit2
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 LavaridgeTown_EventScript_14E6A5:: @ 814E6A5
@@ -176,12 +176,12 @@ LavaridgeTown_EventScript_14E6A5:: @ 814E6A5
 
 LavaridgeTown_EventScript_14E6D2:: @ 814E6D2
 	applymovement LOCALID_LAVARIDGE_RIVAL_ON_BIKE, LavaridgeTown_Movement_14E6FA
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 LavaridgeTown_EventScript_RivalExit1:: @ 814E6DD
 	applymovement LOCALID_LAVARIDGE_RIVAL_ON_BIKE, LavaridgeTown_Movement_RivalExit1
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 LavaridgeTown_Movement_RivalApproachPlayer2:: @ 814E6E8
