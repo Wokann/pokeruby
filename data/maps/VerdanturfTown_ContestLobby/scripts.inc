@@ -21,27 +21,27 @@ VerdanturfTown_ContestLobby_EventScript_ContestReceptionist:: @ 8153D76
 VerdanturfTown_ContestLobby_EventScript_LeadToContestHall:: @ 8153DA1
 	lockall
 	applymovement 1, VerdanturfTown_ContestLobby_Movement_ReceptionistApproachCounter
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	playse SE_BRIDGE_WALK
 	setmetatile 4, 2, METATILE_Contest_WallShadow, TRUE
 	setmetatile 4, 3, METATILE_Contest_FloorShadow, TRUE
 	special DrawWholeMapView
 	applymovement 1, VerdanturfTown_ContestLobby_Movement_ReceptionistExitCounter
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	playse SE_BRIDGE_WALK
 	setmetatile 4, 2, METATILE_Contest_CounterFlap_Top, TRUE
 	setmetatile 4, 3, METATILE_Contest_CounterFlap_Bottom, TRUE
 	special DrawWholeMapView
 	delay 20
 	applymovement 1, VerdanturfTown_ContestLobby_Movement_ReceptionistFacePlayer
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	applymovement LOCALID_PLAYER, VerdanturfTown_ContestLobby_Movement_PlayerApproachReceptionist
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	msgbox LilycoveCity_ContestLobby_Text_ComeThroughHere, MSGBOX_DEFAULT
 	closemessage
 	applymovement 1, VerdanturfTown_ContestLobby_Movement_ReceptionistWalkToContestHall
 	applymovement LOCALID_PLAYER, VerdanturfTown_ContestLobby_Movement_PlayerWalkToContestHall
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	releaseall
 	return
 
