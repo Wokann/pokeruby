@@ -60,12 +60,12 @@ Route116_EventScript_GiveRepeatBall:: @ 8150A94
 
 Route116_EventScript_DevonEmployeeExit:: @ 8150AEE
 	applymovement VAR_LAST_TALKED, Route116_Movement_DevonEmployeeExit
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 Route116_EventScript_DevonEmployeeExitEast:: @ 8150AF9
 	applymovement VAR_LAST_TALKED, Route116_Movement_DevonEmployeeExitEast
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 Route116_EventScript_TryGiveRepeatBallAgain:: @ 8150B04
@@ -134,7 +134,7 @@ Route116_EventScript_BrineyTrigger:: @ 8150B6E
 	lockall
 	applymovement LOCALID_ROUTE116_BRINEY, Common_Movement_WalkInPlaceFasterRight
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterLeft
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	msgbox Route116_Text_ScoundrelMadeOffWithPeeko, MSGBOX_DEFAULT
 	setvar VAR_ROUTE116_STATE, 2
 	releaseall
@@ -191,12 +191,12 @@ Route116_EventScript_GlassesManExit:: @ 8150C03
 
 Route116_EventScript_GlassesManExitNormal:: @ 8150C37
 	applymovement VAR_LAST_TALKED, Route116_Movement_GlassesManExit
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 Route116_EventScript_GlassesManExitEast:: @ 8150C42
 	applymovement VAR_LAST_TALKED, Route116_Movement_GlassesManExitEast
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 Route116_Movement_GlassesManExit:: @ 8150C4D
