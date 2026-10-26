@@ -38,6 +38,11 @@ enum
 #define MOVE_MOST_POWERFUL      2
 
 // script's table id to bit
+// Ruby/Sapphire list CheckViability before TryToFaint in gBattleAI_ScriptsTable.
+#define AI_SCRIPT_CHECK_BAD_MOVE      (1 << 0)
+#define AI_SCRIPT_CHECK_VIABILITY     (1 << 1)
+#define AI_SCRIPT_TRY_TO_FAINT        (1 << 2)
+#define AI_SCRIPT_SETUP_FIRST_TURN    (1 << 3)
 #define AI_SCRIPT_ROAMING               (1 << 29)
 #define AI_SCRIPT_SAFARI                (1 << 30)
 #define AI_SCRIPT_FIRST_BATTLE          (1 << 31)
