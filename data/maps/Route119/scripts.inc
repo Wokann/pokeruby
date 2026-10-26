@@ -61,7 +61,7 @@ Route119_EventScript_RivalEncounter:: @ 81511DB
 	compare VAR_TEMP_1, 2
 	call_if_eq Route119_EventScript_RivalEnter2
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterDown
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	delay 30
 	compare VAR_TEMP_1, 1
 	call_if_eq Route119_EventScript_SetRivalPos1
@@ -173,22 +173,22 @@ Route119_EventScript_151362:: @ 8151362
 
 Route119_EventScript_RivalEnter1:: @ 81513A6
 	applymovement LOCALID_ROUTE119_RIVAL_ON_BIKE, Route119_Movement_RivalEnter1
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 Route119_EventScript_RivalEnter2:: @ 81513B1
 	applymovement LOCALID_ROUTE119_RIVAL_ON_BIKE, Route119_Movement_RivalEnter2
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 Route119_EventScript_RivalExit1:: @ 81513BC
 	applymovement LOCALID_ROUTE119_RIVAL_ON_BIKE, Route119_Movement_RivalExit1
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 Route119_EventScript_RivalExit2:: @ 81513C7
 	applymovement LOCALID_ROUTE119_RIVAL_ON_BIKE, Route119_Movement_RivalExit2
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 Route119_EventScript_SetRivalPos1:: @ 81513D2
@@ -355,7 +355,7 @@ Route119_EventScript_1515C5:: @ 81515C5
 	msgbox Route119_Text_StayAwayFromWeatherInstitute, MSGBOX_DEFAULT
 	closemessage
 	applymovement VAR_LAST_TALKED, Common_Movement_FaceOriginalDirection
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	release
 	end
 
@@ -365,7 +365,7 @@ Route119_EventScript_1515DC:: @ 81515DC
 	msgbox Route119_Text_DontGoNearWeatherInstitute, MSGBOX_DEFAULT
 	closemessage
 	applymovement VAR_LAST_TALKED, Common_Movement_FaceOriginalDirection
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	release
 	end
 
