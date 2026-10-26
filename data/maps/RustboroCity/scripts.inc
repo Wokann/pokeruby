@@ -101,7 +101,7 @@ RustboroCity_EventScript_LittleBoy:: @ 814C449
 	faceplayer
 	msgbox RustboroCity_Text_PokemonCanChangeLookFromExp, MSGBOX_DEFAULT
 	applymovement LOCALID_RUSTBORO_LITTLE_BOY, Common_Movement_FaceOriginalDirection
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	release
 	end
 
@@ -110,7 +110,7 @@ RustboroCity_EventScript_LittleGirl:: @ 814C45F
 	faceplayer
 	msgbox RustboroCity_Text_PokemonChangeShape, MSGBOX_DEFAULT
 	applymovement LOCALID_RUSTBORO_LITTLE_GIRL, Common_Movement_FaceOriginalDirection
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	release
 	end
 
@@ -167,14 +167,14 @@ RustboroCity_EventScript_StolenGoodsScene:: @ 814C4F4
 	addobject LOCALID_RUSTBORO_GRUNT
 	addobject LOCALID_RUSTBORO_DEVON_EMPLOYEE
 	applymovement LOCALID_RUSTBORO_GRUNT, RustboroCity_Movement_GruntEscape
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	removeobject LOCALID_RUSTBORO_GRUNT
 	applymovement LOCALID_RUSTBORO_DEVON_EMPLOYEE, RustboroCity_Movement_EmployeeChaseGrunt1
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	msgbox RustboroCity_Text_WaitDontTakeMyGoods, MSGBOX_DEFAULT
 	closemessage
 	applymovement LOCALID_RUSTBORO_DEVON_EMPLOYEE, RustboroCity_Movement_EmployeeChaseGrunt2
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	removeobject LOCALID_RUSTBORO_DEVON_EMPLOYEE
 	setobjectxyperm LOCALID_RUSTBORO_DEVON_EMPLOYEE, 30, 10
 	clearflag FLAG_HIDE_RUSTBORO_CITY_DEVON_EMPLOYEE_1
@@ -206,37 +206,37 @@ RustboroCity_EventScript_YouGotItThankYou::
 @ Unused
 RustboroCity_EventScript_EmployeeApproachUp::
 	applymovement LOCALID_RUSTBORO_DEVON_EMPLOYEE, RustboroCity_Movement_EmployeeApproachUp
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 @ 814C57A
 @ Unused
 RustboroCity_EventScript_EmployeeApproachLeft::
 	applymovement LOCALID_RUSTBORO_DEVON_EMPLOYEE, RustboroCity_Movement_EmployeeApproachLeft
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 @ 814C585
 @ Unused
 RustboroCity_EventScript_EmployeeApproachRight::
 	applymovement LOCALID_RUSTBORO_DEVON_EMPLOYEE, RustboroCity_Movement_EmployeeApproachRight
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 @ 814C590
 @ Unused
 RustboroCity_EventScript_EmployeeApproachDown::
 	applymovement LOCALID_RUSTBORO_DEVON_EMPLOYEE, RustboroCity_Movement_EmployeeApproachDown
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 @ 814C59B
 @ Unused
 RustboroCity_EventScript_EmployeeApproachPlayerFar::
 	applymovement LOCALID_RUSTBORO_DEVON_EMPLOYEE, RustboroCity_Movement_EmployeeApproachPlayerFar
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterUp
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 @ 814C5B0
@@ -394,52 +394,52 @@ RustboroCity_EventScript_EmployeeAskToGetGoods:: @ 814C650
 
 RustboroCity_EventScript_EmployeeFacePlayerUp1:: @ 814C691
 	applymovement LOCALID_RUSTBORO_DEVON_EMPLOYEE, Common_Movement_WalkInPlaceFasterUp
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	playse SE_PIN
 	applymovement LOCALID_RUSTBORO_DEVON_EMPLOYEE, Common_Movement_ExclamationMark
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	applymovement LOCALID_RUSTBORO_DEVON_EMPLOYEE, Common_Movement_Delay48
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterDown
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 RustboroCity_EventScript_EmployeeFacePlayerLeft1:: @ 814C6BD
 	applymovement LOCALID_RUSTBORO_DEVON_EMPLOYEE, Common_Movement_WalkInPlaceFasterLeft
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	playse SE_PIN
 	applymovement LOCALID_RUSTBORO_DEVON_EMPLOYEE, Common_Movement_ExclamationMark
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	applymovement LOCALID_RUSTBORO_DEVON_EMPLOYEE, Common_Movement_Delay48
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterRight
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 RustboroCity_EventScript_EmployeeFacePlayerDown1:: @ 814C6E9
 	applymovement LOCALID_RUSTBORO_DEVON_EMPLOYEE, Common_Movement_WalkInPlaceFasterDown
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	playse SE_PIN
 	applymovement LOCALID_RUSTBORO_DEVON_EMPLOYEE, Common_Movement_ExclamationMark
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	applymovement LOCALID_RUSTBORO_DEVON_EMPLOYEE, Common_Movement_Delay48
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterUp
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 RustboroCity_EventScript_EmployeeApproachPlayerDown1:: @ 814C715
 	applymovement LOCALID_RUSTBORO_DEVON_EMPLOYEE, Common_Movement_WalkInPlaceFasterDown
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	playse SE_PIN
 	applymovement LOCALID_RUSTBORO_DEVON_EMPLOYEE, Common_Movement_ExclamationMark
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	applymovement LOCALID_RUSTBORO_DEVON_EMPLOYEE, Common_Movement_Delay48
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	applymovement LOCALID_RUSTBORO_DEVON_EMPLOYEE, RustboroCity_Movement_EmployeeApproachPlayerDown
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterUp
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 RustboroCity_Movement_EmployeeApproachPlayerDown:: @ 814C74B
@@ -502,62 +502,62 @@ RustboroCity_EventScript_BagFull:: @ 814C7F5
 
 RustboroCity_EventScript_EmployeeFacePlayerUp2:: @ 814C7FE
 	applymovement LOCALID_RUSTBORO_DEVON_EMPLOYEE, Common_Movement_WalkInPlaceFasterUp
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	playse SE_PIN
 	applymovement LOCALID_RUSTBORO_DEVON_EMPLOYEE, Common_Movement_ExclamationMark
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	applymovement LOCALID_RUSTBORO_DEVON_EMPLOYEE, Common_Movement_Delay48
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterDown
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 RustboroCity_EventScript_EmployeeFacePlayerLeft2:: @ 814C82A
 	applymovement LOCALID_RUSTBORO_DEVON_EMPLOYEE, Common_Movement_WalkInPlaceFasterRight
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	playse SE_PIN
 	applymovement LOCALID_RUSTBORO_DEVON_EMPLOYEE, Common_Movement_ExclamationMark
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	applymovement LOCALID_RUSTBORO_DEVON_EMPLOYEE, Common_Movement_Delay48
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterLeft
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 RustboroCity_EventScript_EmployeeFacePlayerDown2:: @ 814C856
 	applymovement LOCALID_RUSTBORO_DEVON_EMPLOYEE, Common_Movement_WalkInPlaceFasterDown
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	playse SE_PIN
 	applymovement LOCALID_RUSTBORO_DEVON_EMPLOYEE, Common_Movement_ExclamationMark
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	applymovement LOCALID_RUSTBORO_DEVON_EMPLOYEE, Common_Movement_Delay48
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterUp
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 RustboroCity_EventScript_EmployeeApproachPlayerDown2:: @ 814C882
 	applymovement LOCALID_RUSTBORO_DEVON_EMPLOYEE, Common_Movement_WalkInPlaceFasterDown
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	playse SE_PIN
 	applymovement LOCALID_RUSTBORO_DEVON_EMPLOYEE, Common_Movement_ExclamationMark
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	applymovement LOCALID_RUSTBORO_DEVON_EMPLOYEE, Common_Movement_Delay48
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	applymovement LOCALID_RUSTBORO_DEVON_EMPLOYEE, RustboroCity_Movement_EmployeeApproachPlayerDown
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterUp
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 RustboroCity_EventScript_EmployeeFacePlayerRight:: @ 814C8B8
 	applymovement LOCALID_RUSTBORO_DEVON_EMPLOYEE, Common_Movement_WalkInPlaceFasterLeft
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	playse SE_PIN
 	applymovement LOCALID_RUSTBORO_DEVON_EMPLOYEE, Common_Movement_ExclamationMark
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	applymovement LOCALID_RUSTBORO_DEVON_EMPLOYEE, Common_Movement_Delay48
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 RustboroCity_EventScript_RivalEncounter:: @ 814C8DA

@@ -88,26 +88,26 @@ RustboroCity_PokemonSchool_EventScript_Teacher:: @ 8157ACE
 	goto_if_eq Common_EventScript_ShowBagIsFull
 	closemessage
 	applymovement VAR_LAST_TALKED, Common_Movement_WalkInPlaceFasterDown
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	setflag FLAG_RECEIVED_QUICK_CLAW
 	release
 	end
 
 RustboroCity_PokemonSchool_EventScript_TeacherCheckOnStudentsEast:: @ 8157B1E
 	applymovement VAR_LAST_TALKED, RustboroCity_PokemonSchool_Movement_TeacherCheckOnStudentsEast
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 RustboroCity_PokemonSchool_EventScript_TeacherCheckOnStudentsWest:: @ 8157B29
 	applymovement VAR_LAST_TALKED, RustboroCity_PokemonSchool_Movement_TeacherCheckOnStudentsWest
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	return
 
 RustboroCity_PokemonSchool_EventScript_GaveQuickClaw:: @ 8157B34
 	msgbox RustboroCity_PokemonSchool_Text_ExplainQuickClaw, MSGBOX_DEFAULT
 	closemessage
 	applymovement VAR_LAST_TALKED, Common_Movement_WalkInPlaceFasterDown
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	release
 	end
 
