@@ -20,11 +20,11 @@ Route103_EventScript_RivalMay:: @ 814EBAB
 	msgbox Route103_Text_MayRoute103Pokemon, MSGBOX_DEFAULT
 	playbgm MUS_ENCOUNTER_MAY, TRUE
 	applymovement LOCALID_ROUTE103_RIVAL, Common_Movement_FacePlayer
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	applymovement LOCALID_ROUTE103_RIVAL, Common_Movement_ExclamationMark
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	applymovement LOCALID_ROUTE103_RIVAL, Common_Movement_Delay48
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	msgbox Route103_Text_MayLetsBattle, MSGBOX_DEFAULT
 	switch VAR_STARTER_MON
 	case 0, Route103_EventScript_StartMayBattleTreecko
@@ -36,11 +36,11 @@ Route103_EventScript_RivalBrendan:: @ 814EC04
 	msgbox Route103_Text_BrendanRoute103Pokemon, MSGBOX_DEFAULT
 	playbgm MUS_ENCOUNTER_BRENDAN, TRUE
 	applymovement LOCALID_ROUTE103_RIVAL, Common_Movement_FacePlayer
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	applymovement LOCALID_ROUTE103_RIVAL, Common_Movement_ExclamationMark
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	applymovement LOCALID_ROUTE103_RIVAL, Common_Movement_Delay48
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	msgbox Route103_Text_BrendanLetsBattle, MSGBOX_DEFAULT
 	switch VAR_STARTER_MON
 	case 0, Route103_EventScript_StartBrendanBattleTreecko
@@ -99,19 +99,19 @@ Route103_EventScript_RivalExit:: @ 814ECD9
 
 Route103_EventScript_RivalExitFacingNorth:: @ 814ED0C
 	applymovement LOCALID_ROUTE103_RIVAL, Route103_Movement_RivalExitFacingNorth1
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	playse SE_LEDGE
 	applymovement LOCALID_ROUTE103_RIVAL, Route103_Movement_RivalExitFacingNorth2
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	goto Route103_EventScript_RivalEnd
 	end
 
 Route103_EventScript_14ED29:: @ 814ED29
 	applymovement LOCALID_ROUTE103_RIVAL, Route103_Movement_RivalExit1
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	playse SE_LEDGE
 	applymovement LOCALID_ROUTE103_RIVAL, Route103_Movement_RivalExit2
-	waitmovement 0
+	waitmovement LOCALID_NONE
 	goto Route103_EventScript_RivalEnd
 	end
 
