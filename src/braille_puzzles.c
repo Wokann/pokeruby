@@ -58,7 +58,7 @@ void DoBrailleDigEffect(void)
 bool8 CheckRelicanthWailord(void)
 {
     // First comes Relicanth.
-    if (GetMonData(&gPlayerParty, MON_DATA_SPECIES_OR_EGG, 0) == SPECIES_RELICANTH)
+    if (GetMonData(&gPlayerParty[0], MON_DATA_SPECIES_OR_EGG, 0) == SPECIES_RELICANTH)
     {
         CalculatePlayerPartyCount();
         // Last comes Wailord

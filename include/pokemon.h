@@ -2,6 +2,7 @@
 #define GUARD_POKEMON_H
 
 #include "constants/pokemon.h"
+#include "constants/tms_hms.h"
 #include "sprite.h"
 
 // Property labels for Get(Box)MonData / Set(Box)MonData
@@ -273,8 +274,7 @@ struct SpeciesInfo
     /*0x11*/ u8 eggCycles;
     /*0x12*/ u8 friendship;
     /*0x13*/ u8 growthRate;
-    /*0x14*/ u8 eggGroup1;
-    /*0x15*/ u8 eggGroup2;
+    /*0x14*/ u8 eggGroups[2];
     /*0x16*/ u8 abilities[2];
     /*0x18*/ u8 safariZoneFleeRate;
     /*0x19*/ u8 bodyColor:7;
@@ -340,12 +340,10 @@ extern const u8 gFacilityClassToPicIndex[];
 extern const u8 gFacilityClassToTrainerClass[];
 extern const struct BattleMove gBattleMoves[];
 extern const struct SpeciesInfo gSpeciesInfo[];
-extern const struct SpindaSpot gSpindaSpotGraphics[4];
 extern const u16 gSpeciesToHoennPokedexNum[];
 extern const u16 gSpeciesToNationalPokedexNum[];
 extern const u16 gHoennToNationalOrder[];
 extern const u16 gSpeciesIdToCryId[];
-extern const u32 gTMHMLearnsets[][2];
 extern const u8 gPPUpGetMask[];
 extern const u8 gPPUpClearMask[];
 extern const u8 gPPUpAddValues[];
@@ -353,6 +351,29 @@ extern const u8 gStatStageRatios[MAX_STAT_STAGE + 1][2];
 extern const s8 gNatureStatTable[][NUM_NATURE_STATS];
 extern const u32 gExperienceTables[][MAX_LEVEL + 1];
 extern const u16 *gLevelUpLearnsets[];
+extern const struct SpindaSpot gSpindaSpotGraphics[4];
+/* Expands to:
+ * struct TMHMLearnset
+ * {
+ *     u32 FOCUS_PUNCH:1;
+ *     ...
+ *     u32 CUT:1;
+ *     ...
+ * }; */
+#define TMHM_LEARN(id) u32 id:1;
+struct TMHMLearnset
+{
+    FOREACH_TMHM(TMHM_LEARN)
+};
+#undef TMHM_LEARN
+
+union TMHMLearnsetData
+{
+    struct TMHMLearnset learnset;
+    u32 as_u32s[sizeof(struct TMHMLearnset) / sizeof(u32)];
+};
+
+extern const union TMHMLearnsetData gTMHMLearnsets[NUM_SPECIES];
 extern struct Evolution gEvolutionTable[][EVOS_PER_MON];
 extern struct SpriteTemplate gMultiuseSpriteTemplate;
 extern const struct SpriteTemplate gBattlerSpriteTemplates[];
@@ -398,16 +419,15 @@ void SetMultiuseSpriteTemplateToTrainerBack(u16 trainerPicId, u8 battlerPosition
 void EncryptBoxMon(struct BoxPokemon *boxMon);
 union PokemonSubstruct *GetSubstruct(struct BoxPokemon *boxMon, u32 personality, u8 substructType);
 
-// These are full type signatures for GetMonData() and GetBoxMonData(),
-// but they are not used since some code erroneously omits the third arg.
-// u32 GetMonData(struct Pokemon *mon, s32 field, u8 *data);
-// u32 GetBoxMonData(struct BoxPokemon *boxMon, s32 field, u8 *data);
-// void SetMonData(struct Pokemon *mon, s32 field, const void *dataArg);
-// void SetBoxMonData(struct BoxPokemon *boxMon, s32 field, const void *dataArg);
-u32 GetMonData();
-u32 GetBoxMonData();
-void SetMonData();
-void SetBoxMonData();
+#define GetMonData(...) CAT(GetMonData, NARG_8(__VA_ARGS__))(__VA_ARGS__)
+#define GetBoxMonData(...) CAT(GetBoxMonData, NARG_8(__VA_ARGS__))(__VA_ARGS__)
+u32 GetMonData3(struct Pokemon *mon, s32 field, u8 *data);
+u32 GetMonData2(struct Pokemon *mon, s32 field);
+u32 GetBoxMonData3(struct BoxPokemon *boxMon, s32 field, u8 *data);
+u32 GetBoxMonData2(struct BoxPokemon *boxMon, s32 field);
+
+void SetMonData(struct Pokemon *mon, s32 field, const void *dataArg);
+void SetBoxMonData(struct BoxPokemon *boxMon, s32 field, const void *dataArg);
 
 void CopyMon(void *dest, void *src, size_t size);
 u8 GiveMonToPlayer(struct Pokemon *mon);

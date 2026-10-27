@@ -5259,7 +5259,7 @@ _08131A74:\n\
 	ldr r5, _08131ADC @ =gPlayerParty\n\
 	adds r0, r5\n\
 	movs r1, 0\n\
-	bl GetMonData\n\
+	bl GetMonData3\n\
 	mov r10, r0\n\
 	ldrb r0, [r4]\n\
 	lsls r0, 1\n\
@@ -5268,7 +5268,7 @@ _08131A74:\n\
 	muls r0, r6\n\
 	adds r0, r5\n\
 	movs r1, 0x1\n\
-	bl GetMonData\n\
+	bl GetMonData3\n\
 	mov r9, r0\n\
 	ldrb r2, [r4]\n\
 	lsls r1, r2, 2\n\
@@ -5283,7 +5283,7 @@ _08131A74:\n\
 	muls r0, r6\n\
 	adds r0, r5\n\
 	movs r1, 0xB\n\
-	bl GetMonData\n\
+	bl GetMonData3\n\
 	lsls r0, 16\n\
 	lsrs r5, r0, 16\n\
 	b _08131AE6\n\
@@ -5326,7 +5326,7 @@ _08131B10:\n\
 	ldr r5, _08131B68 @ =gEnemyParty\n\
 	adds r0, r5\n\
 	movs r1, 0\n\
-	bl GetMonData\n\
+	bl GetMonData3\n\
 	mov r10, r0\n\
 	ldrb r0, [r4]\n\
 	lsls r0, 1\n\
@@ -5335,7 +5335,7 @@ _08131B10:\n\
 	muls r0, r6\n\
 	adds r0, r5\n\
 	movs r1, 0x1\n\
-	bl GetMonData\n\
+	bl GetMonData3\n\
 	mov r9, r0\n\
 	ldrb r2, [r4]\n\
 	lsls r1, r2, 2\n\
@@ -5350,7 +5350,7 @@ _08131B10:\n\
 	muls r0, r6\n\
 	adds r0, r5\n\
 	movs r1, 0xB\n\
-	bl GetMonData\n\
+	bl GetMonData3\n\
 	lsls r0, 16\n\
 	lsrs r5, r0, 16\n\
 	b _08131B72\n\
