@@ -366,16 +366,16 @@ const u8 gUnknownText_UnknownFormatting2[] = _("{COLOR GREEN}{SHADOW RED}");
 const u8 gUnknownText_UnknownFormatting3[] = _("{COLOR LIGHT_GRAY}");
 
 const struct CompressedSpriteSheet gUnknown_083CC3AC = {
-    .data = gContestNumbers_UnusedGfx,
+    .data = (const u32 *)gContestNumbers_UnusedGfx,
     .size = 0x200,
     .tag = 20000
 };
 
 const struct CompressedSpritePalette gUnknown_083CC3B4[CONTESTANT_COUNT] = {
-    { .data = gContestNumbers_UnusedPal, .tag = 20000 },
-    { .data = gContestNumbers_UnusedPal, .tag = 20001 },
-    { .data = gContestNumbers_UnusedPal, .tag = 20002 },
-    { .data = gContestNumbers_UnusedPal, .tag = 20003 },
+    { .data = (const u32 *)gContestNumbers_UnusedPal, .tag = 20000 },
+    { .data = (const u32 *)gContestNumbers_UnusedPal, .tag = 20001 },
+    { .data = (const u32 *)gContestNumbers_UnusedPal, .tag = 20002 },
+    { .data = (const u32 *)gContestNumbers_UnusedPal, .tag = 20003 },
 };
 
 const union AnimCmd gSpriteAnim_83CC3D4[] = {
@@ -1107,7 +1107,7 @@ u8 unref_sub_80AE908(void)
 
 u8 CreateContestantSprite(u16 species, u32 otId, u32 personality)
 {
-    const u8 *lzPaletteData;
+    const u32 *lzPaletteData;
     u8 spriteId;
 
     species = SanitizeSpecies(species);

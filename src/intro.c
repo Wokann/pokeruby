@@ -130,7 +130,7 @@ static const u16 gIntro3Misc1Palette[] = INCBIN_U16("graphics/intro/intro3_misc1
 static const u16 gIntro3Misc2Palette[] = INCBIN_U16("graphics/intro/intro3_misc2.gbapal");
 static const u8 gIntro3MiscTiles[] = INCBIN_U8("graphics/intro/intro3_misc.4bpp.lz");
 static const u16 gIntro1EonPalette[] = INCBIN_U16("graphics/intro/scene_1/lati.gbapal");
-static const u8 sIntroLati_Gfx[] = INCBIN_U8("graphics/intro/scene_1/lati.4bpp.lz");
+static const u32 sIntroLati_Gfx[] = INCBIN_U32("graphics/intro/scene_1/lati.4bpp.lz");
 static const struct OamData sOamData_WaterDrop =
 {
     .y = DISPLAY_HEIGHT,
@@ -465,7 +465,7 @@ static const struct SpriteTemplate gSpriteTemplate_840AFF0 =
 };
 static const struct CompressedSpriteSheet sSpriteSheet_WaterDropsAndLogo[] =
 {
-    {gIntroDropsLogo_Gfx, 0x1400, GFXTAG_DROPS_LOGO},
+    {(const u32 *)gIntroDropsLogo_Gfx, 0x1400, GFXTAG_DROPS_LOGO},
     {NULL},
 };
 const struct CompressedSpriteSheet gUnknown_0840B018[] =
@@ -797,7 +797,7 @@ const struct CompressedSpriteSheet gIntro3PokeballGfx_Table[] =
 };
 const struct CompressedSpriteSheet gIntro3MiscGfx_Table[] =
 {
-    {gIntro3MiscTiles, 0xa00, 2003},
+    {(const u32 *)gIntro3MiscTiles, 0xa00, 2003},
     {NULL},
 };
 const struct CompressedSpritePalette gInterfacePokeballPal_Table[] =
@@ -1668,7 +1668,7 @@ void PanFadeAndZoomScreen(u16 screenX, u16 screenY, u16 zoom, u16 alpha)
 
 static u16 sub_813CE88(u16 species, s16 x, s16 y, u16 d, u8 front)
 {
-    const u8 *lzPaletteData;
+    const u32 *lzPaletteData;
     u8 spriteId;
 
     if (front)

@@ -398,7 +398,7 @@ static const union AffineAnimCmd *const sAffineAnims_Mon[] =
     sAffineAnim_Mon_None, // ? Extra for some reason
 };
 
-static const u8* const sPokeblocksPals[] =
+static const u32 *const sPokeblocksPals[] =
 {
     [PBLOCK_CLR_RED - 1]       = gPokeblockRed_Pal,
     [PBLOCK_CLR_BLUE - 1]      = gPokeblockBlue_Pal,

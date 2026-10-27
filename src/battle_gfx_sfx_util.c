@@ -265,7 +265,7 @@ void BattleLoadOpponentMonSpriteGfx(struct Pokemon *mon, u8 battler)
     u32 otId;
     u8 position;
     u16 paletteOffset;
-    const u8 *lzPaletteData;
+    const u32 *lzPaletteData;
 
     monsPersonality = GetMonData(mon, MON_DATA_PERSONALITY);
     if (gBattleSpriteInfo[battler].transformSpecies == SPECIES_NONE)
@@ -293,13 +293,13 @@ void BattleLoadOpponentMonSpriteGfx(struct Pokemon *mon, u8 battler)
         lzPaletteData = GetMonFrontSpritePal(mon);
     else
         lzPaletteData = GetMonSpritePalFromSpeciesAndPersonality(species, otId, monsPersonality);
-    LZDecompressWram((const u32 *)lzPaletteData, gSharedMem);
+    LZDecompressWram(lzPaletteData, gSharedMem);
     LoadPalette(gSharedMem, paletteOffset, PLTT_SIZE_4BPP);
     LoadPalette(gSharedMem, BG_PLTT_ID(8) + BG_PLTT_ID(battler), PLTT_SIZE_4BPP);
     if (species == SPECIES_CASTFORM)
     {
         paletteOffset = OBJ_PLTT_ID(battler);
-        LZDecompressWram((const u32 *)lzPaletteData, ewram16400);
+        LZDecompressWram(lzPaletteData, ewram16400);
         LoadPalette(ewram16400 + gBattleMonForms[battler] * PLTT_SIZE_4BPP, paletteOffset, PLTT_SIZE_4BPP);
     }
     if (gBattleSpriteInfo[battler].transformSpecies != SPECIES_NONE)
@@ -317,7 +317,7 @@ void BattleLoadPlayerMonSpriteGfx(struct Pokemon *mon, u8 battler)
     u32 otId;
     u8 position;
     u16 paletteOffset;
-    const u8 *lzPaletteData;
+    const u32 *lzPaletteData;
 
     monsPersonality = GetMonData(mon, MON_DATA_PERSONALITY);
     if (gBattleSpriteInfo[battler].transformSpecies == SPECIES_NONE)
@@ -345,13 +345,13 @@ void BattleLoadPlayerMonSpriteGfx(struct Pokemon *mon, u8 battler)
         lzPaletteData = GetMonFrontSpritePal(mon);
     else
         lzPaletteData = GetMonSpritePalFromSpeciesAndPersonality(species, otId, monsPersonality);
-    LZDecompressWram((const u32 *)lzPaletteData, gSharedMem);
+    LZDecompressWram(lzPaletteData, gSharedMem);
     LoadPalette(gSharedMem, paletteOffset, PLTT_SIZE_4BPP);
     LoadPalette(gSharedMem, BG_PLTT_ID(8) + BG_PLTT_ID(battler), PLTT_SIZE_4BPP);
     if (species == SPECIES_CASTFORM)
     {
         paletteOffset = OBJ_PLTT_ID(battler);
-        LZDecompressWram((const u32 *)lzPaletteData, ewram16400);
+        LZDecompressWram(lzPaletteData, ewram16400);
         LoadPalette(ewram16400 + gBattleMonForms[battler] * PLTT_SIZE_4BPP, paletteOffset, PLTT_SIZE_4BPP);
     }
     if (gBattleSpriteInfo[battler].transformSpecies != SPECIES_NONE)
@@ -382,7 +382,7 @@ void DecompressTrainerFrontPic(u16 frontPicId, u8 battler)
       eBattleInterfaceGfxBuffer,
       gMonSpriteGfx_Sprite_ptr[position],
       SPECIES_NONE);
-    spriteSheet.data = gMonSpriteGfx_Sprite_ptr[position];
+    spriteSheet.data = (const u32 *)(gMonSpriteGfx_Sprite_ptr[position]);
     spriteSheet.size = gTrainerFrontPicTable[frontPicId].size;
     spriteSheet.tag = gTrainerFrontPicTable[frontPicId].tag;
     LoadCompressedSpriteSheet(&spriteSheet);
@@ -404,7 +404,7 @@ void DecompressTrainerBackPic(u16 backPicId, u8 battler)
     LoadCompressedPalette(gTrainerBackPicPaletteTable[backPicId].data, OBJ_PLTT_ID(battler), PLTT_SIZE_4BPP);
 }
 
-void BattleGfxSfxDummy3(int gender)
+void BattleGfxSfxDummy3(u8 gender)
 {
 }
 
@@ -606,7 +606,7 @@ void HandleSpeciesGfxDataChange(u8 battlerAtk, u8 battlerDef, bool8 castform)
     u32 personalityValue;
     u32 otId;
     u8 position;
-    const u8 *lzPaletteData;
+    const u32 *lzPaletteData;
 
     if (castform)
     {
@@ -675,13 +675,13 @@ void HandleSpeciesGfxDataChange(u8 battlerAtk, u8 battlerDef, bool8 castform)
         DmaCopy32Defvars(3, gMonSpriteGfx_Sprite_ptr[position], (void *)(OBJ_VRAM0 + gSprites[gBattlerSpriteIds[battlerAtk]].oam.tileNum * TILE_SIZE_4BPP), MON_PIC_SIZE);
         paletteOffset = OBJ_PLTT_ID(battlerAtk);
         lzPaletteData = GetMonSpritePalFromSpeciesAndPersonality(targetSpecies, otId, personalityValue);
-        LZDecompressWram((const u32 *)lzPaletteData, gSharedMem);
+        LZDecompressWram(lzPaletteData, gSharedMem);
         LoadPalette(gSharedMem, paletteOffset, PLTT_SIZE_4BPP);
         if (targetSpecies == SPECIES_CASTFORM)
         {
             u16 *paletteSrc = (u16 *)ewram16400; // TODO: avoid casting?
 
-            LZDecompressWram((const u32 *)lzPaletteData, paletteSrc);
+            LZDecompressWram(lzPaletteData, paletteSrc);
             LoadPalette(paletteSrc + PLTT_ID(gBattleMonForms[battlerDef]), paletteOffset, PLTT_SIZE_4BPP);
         }
         BlendPalette(paletteOffset, 16, 6, RGB_WHITE);
@@ -700,8 +700,8 @@ void BattleLoadSubstituteOrMonSpriteGfx(u8 battler, bool8 loadMonSprite)
 {
     u8 position;
     u16 palOffset;
-    const u8 *gSubstituteDollPal_;
-    void *src;
+    const u32 *gSubstituteDollPal_;
+    u8 *src;
     s32 i;
 
     if (loadMonSprite == FALSE)

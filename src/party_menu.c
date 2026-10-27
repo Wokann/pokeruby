@@ -136,7 +136,7 @@ extern const u8 gFontDefaultPalette[];
 extern const u8 gPartyMenuHpBar_Gfx[];
 extern const u8 gPartyMenuOrderText_Gfx[];
 extern const u32 gStatusGfx_Icons[];
-extern const u8 gStatusPal_Icons[];
+extern const u32 gStatusPal_Icons[];
 
 #if ENGLISH
 #define WINDOW_LEFT (3)

@@ -1603,7 +1603,7 @@ static void SpriteCB_CreditsMon(struct Sprite *sprite)
 static u8 CreateCreditsMonSprite(u16 species, u16 x, u16 y, u16 position)
 {
     u32 personality;
-    const u8 *lzPaletteData;
+    const u32 *lzPaletteData;
     u8 monSpriteId;
     u8 bgSpriteId;
 

@@ -78,7 +78,7 @@ static const u8 sLegendaryMonPixelData[] = INCBIN_U8("graphics/title_screen/grou
 static const u8 sLegendaryMonTilemap[] = INCBIN_U8("graphics/title_screen/groudon_map.bin.lz");
 static const u8 sBackdropTilemap[] = INCBIN_U8("graphics/title_screen/lava_map.bin.lz");
 #endif
-static const u8 sTitleScreenLogoShineGfx[] = INCBIN_U8("graphics/title_screen/logo_shine.4bpp.lz");
+static const u32 sTitleScreenLogoShineGfx[] = INCBIN_U32("graphics/title_screen/logo_shine.4bpp.lz");
 const u16 gTitleScreenAlphaBlend[] =
 {
     BLDALPHA_BLEND(16, 0),
@@ -186,7 +186,7 @@ static const struct SpriteTemplate sVersionBannerRightSpriteTemplate =
 };
 static const struct CompressedSpriteSheet gUnknown_08393EFC[] =
 {
-    {gVersionTiles, VERSION_BANNER_BYTES, TAG_VERSION},
+    {(const u32 *)gVersionTiles, VERSION_BANNER_BYTES, TAG_VERSION},
     {NULL},
 };
 static const struct OamData sOamData_CopyrightBanner =

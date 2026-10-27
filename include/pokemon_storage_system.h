@@ -171,7 +171,7 @@ struct PokemonStorageSystemData {
     s8 cursorPrevHorizPos;
     u8 cursorFlipTimer;
     u8 cursorPalNums[4];
-    const u8 *displayMonPalette;
+    const u32 *displayMonPalette;
     u32 displayMonPersonality;
     u16 displayMonSpecies;
     u16 displayMonItemId;
