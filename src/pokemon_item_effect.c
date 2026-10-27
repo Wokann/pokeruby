@@ -33,6 +33,28 @@ bool8 ExecuteTableBasedItemEffect(struct Pokemon *mon, u16 item, u8 partyIndex, 
     return PokemonUseItemEffects(mon, item, partyIndex, moveIndex, FALSE);
 }
 
+#define UPDATE_FRIENDSHIP_FROM_ITEM() \
+{ \
+    friendshipChange = itemEffect[itemEffectParam]; \
+    friendship = GetMonData(mon, MON_DATA_FRIENDSHIP, NULL); \
+    if (friendshipChange > 0 && holdEffect == HOLD_EFFECT_FRIENDSHIP_UP) \
+        friendship += 150 * friendshipChange / 100; \
+    else \
+        friendship += friendshipChange; \
+    if (friendshipChange > 0) \
+    { \
+        if (GetMonData(mon, MON_DATA_POKEBALL, NULL) == ITEM_LUXURY_BALL) \
+            friendship++; \
+        if (GetMonData(mon, MON_DATA_MET_LOCATION, NULL) == GetCurrentRegionMapSectionId()) \
+            friendship++; \
+    } \
+    if (friendship < 0) \
+        friendship = 0; \
+    if (friendship > MAX_FRIENDSHIP) \
+        friendship = MAX_FRIENDSHIP; \
+    SetMonData(mon, MON_DATA_FRIENDSHIP, &friendship); \
+}
+
 bool8 PokemonUseItemEffects(struct Pokemon *mon, u16 item, u8 partyIndex, u8 moveIndex, bool8 usedByAI)
 {
     u32 dataUnsigned;
@@ -210,7 +232,7 @@ bool8 PokemonUseItemEffects(struct Pokemon *mon, u16 item, u8 partyIndex, u8 mov
                 effectFlags &= ~ITEM4_PP_UP;
                 dataUnsigned = (GetMonData(mon, MON_DATA_PP_BONUSES, NULL) & gPPUpGetMask[moveIndex]) >> (moveIndex * 2);
                 temp1 = CalculatePPWithBonus(GetMonData(mon, MON_DATA_MOVE1 + moveIndex, NULL), GetMonData(mon, MON_DATA_PP_BONUSES, NULL), moveIndex);
-                if (dataUnsigned < 3 && temp1 > 4)
+                if (dataUnsigned <= 2 && temp1 > 4)
                 {
                     dataUnsigned = GetMonData(mon, MON_DATA_PP_BONUSES, NULL) + gPPUpAddValues[moveIndex];
                     SetMonData(mon, MON_DATA_PP_BONUSES, &dataUnsigned);
@@ -303,7 +325,7 @@ bool8 PokemonUseItemEffects(struct Pokemon *mon, u16 item, u8 partyIndex, u8 mov
                         }
                         if (GetMonData(mon, MON_DATA_MAX_HP, NULL) != GetMonData(mon, MON_DATA_HP, NULL))
                         {
-                            if (usedByAI == FALSE)
+                            if (!usedByAI)
                             {
                                 dataUnsigned = GetMonData(mon, MON_DATA_HP, NULL) + dataUnsigned;
                                 if (dataUnsigned > GetMonData(mon, MON_DATA_MAX_HP, NULL))
@@ -352,9 +374,7 @@ bool8 PokemonUseItemEffects(struct Pokemon *mon, u16 item, u8 partyIndex, u8 mov
                                         dataUnsigned = CalculatePPWithBonus(move, GetMonData(mon, MON_DATA_PP_BONUSES, NULL), temp2);
                                     }
                                     SetMonData(mon, MON_DATA_PP1 + temp2, &dataUnsigned);
-                                    if (gMain.inBattle
-                                     && battler != MAX_BATTLERS_COUNT && !(gBattleMons[battler].status2 & STATUS2_TRANSFORMED)
-                                     && !(gDisableStructs[battler].mimickedMoves & gBitTable[temp2]))
+                                    if (gMain.inBattle && battler != MAX_BATTLERS_COUNT && MOVE_IS_PERMANENT(battler, temp2))
                                         gBattleMons[battler].pp[temp2] = dataUnsigned;
                                     retVal = FALSE;
                                 }
@@ -377,9 +397,7 @@ bool8 PokemonUseItemEffects(struct Pokemon *mon, u16 item, u8 partyIndex, u8 mov
                                     dataUnsigned = CalculatePPWithBonus(move, GetMonData(mon, MON_DATA_PP_BONUSES, NULL), moveIndex);
                                 }
                                 SetMonData(mon, MON_DATA_PP1 + moveIndex, &dataUnsigned);
-                                if (gMain.inBattle
-                                 && battler != MAX_BATTLERS_COUNT && !(gBattleMons[battler].status2 & STATUS2_TRANSFORMED)
-                                 && !(gDisableStructs[battler].mimickedMoves & gBitTable[moveIndex]))
+                                if (gMain.inBattle && battler != MAX_BATTLERS_COUNT && MOVE_IS_PERMANENT(battler, moveIndex))
                                     gBattleMons[battler].pp[moveIndex] = dataUnsigned;
                                 retVal = FALSE;
                             }
@@ -456,77 +474,20 @@ bool8 PokemonUseItemEffects(struct Pokemon *mon, u16 item, u8 partyIndex, u8 mov
                     case 5: // FRIENDSHIP_LOW
                         if (GetMonData(mon, MON_DATA_FRIENDSHIP, NULL) < 100 && retVal == FALSE &&
                             friendshipChange == 0)
-                        {
-                            friendshipChange = itemEffect[itemEffectParam];
-                            friendship = GetMonData(mon, MON_DATA_FRIENDSHIP, NULL);
-                            if (friendshipChange > 0 && holdEffect == HOLD_EFFECT_FRIENDSHIP_UP)
-                                friendship += 150 * friendshipChange / 100;
-                            else
-                                friendship += friendshipChange;
-                            if (friendshipChange > 0)
-                            {
-                                if (GetMonData(mon, MON_DATA_POKEBALL, NULL) == ITEM_LUXURY_BALL)
-                                    friendship++;
-                                if (GetMonData(mon, MON_DATA_MET_LOCATION, NULL) == GetCurrentRegionMapSectionId())
-                                    friendship++;
-                            }
-                            if (friendship < 0)
-                                friendship = 0;
-                            if (friendship > MAX_FRIENDSHIP)
-                                friendship = MAX_FRIENDSHIP;
-                            SetMonData(mon, MON_DATA_FRIENDSHIP, &friendship);
-                        }
+                            UPDATE_FRIENDSHIP_FROM_ITEM();
                         itemEffectParam++;
                         break;
                     case 6: // FRIENDSHIP_MID
                         if (GetMonData(mon, MON_DATA_FRIENDSHIP, NULL) >= 100 && GetMonData(mon, MON_DATA_FRIENDSHIP, NULL) < 200
                          && retVal == FALSE &&
                             friendshipChange == 0)
-                        {
-                            friendshipChange = itemEffect[itemEffectParam];
-                            friendship = GetMonData(mon, MON_DATA_FRIENDSHIP, NULL);
-                            if (friendshipChange > 0 && holdEffect == HOLD_EFFECT_FRIENDSHIP_UP)
-                                friendship += 150 * friendshipChange / 100;
-                            else
-                                friendship += friendshipChange;
-                            if (friendshipChange > 0)
-                            {
-                                if (GetMonData(mon, MON_DATA_POKEBALL, NULL) == ITEM_LUXURY_BALL)
-                                    friendship++;
-                                if (GetMonData(mon, MON_DATA_MET_LOCATION, NULL) == GetCurrentRegionMapSectionId())
-                                    friendship++;
-                            }
-                            if (friendship < 0)
-                                friendship = 0;
-                            if (friendship > MAX_FRIENDSHIP)
-                                friendship = MAX_FRIENDSHIP;
-                            SetMonData(mon, MON_DATA_FRIENDSHIP, &friendship);
-                        }
+                            UPDATE_FRIENDSHIP_FROM_ITEM();
                         itemEffectParam++;
                         break;
                     case 7: // FRIENDSHIP_HIGH
                         if (GetMonData(mon, MON_DATA_FRIENDSHIP, NULL) >= 200 && retVal == FALSE &&
                             friendshipChange == 0)
-                        {
-                            friendshipChange = itemEffect[itemEffectParam];
-                            friendship = GetMonData(mon, MON_DATA_FRIENDSHIP, NULL);
-                            if (friendshipChange > 0 && holdEffect == HOLD_EFFECT_FRIENDSHIP_UP)
-                                friendship += 150 * friendshipChange / 100;
-                            else
-                                friendship += friendshipChange;
-                            if (friendshipChange > 0)
-                            {
-                                if (GetMonData(mon, MON_DATA_POKEBALL, NULL) == ITEM_LUXURY_BALL)
-                                    friendship++;
-                                if (GetMonData(mon, MON_DATA_MET_LOCATION, NULL) == GetCurrentRegionMapSectionId())
-                                    friendship++;
-                            }
-                            if (friendship < 0)
-                                friendship = 0;
-                            if (friendship > MAX_FRIENDSHIP)
-                                friendship = MAX_FRIENDSHIP;
-                            SetMonData(mon, MON_DATA_FRIENDSHIP, &friendship);
-                        }
+                            UPDATE_FRIENDSHIP_FROM_ITEM();
                         itemEffectParam++;
                         break;
                     }
