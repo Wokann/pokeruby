@@ -1,3 +1,4 @@
+#include "constants/battle_anim.h"
 	.include "asm/macros.inc"
 	.include "constants/constants.inc"
 
@@ -26,4 +27,4 @@ gAnims_FlickeringImpact:: @ 839313C
 
 	.align 2
 gFlickeringImpactSpriteTemplate:: @ 8393148
-	spr_template 10135, 10135, gOamData_AffineOff_ObjNormal_32x32, gAnims_FlickeringImpact, NULL, gDummySpriteAffineAnimTable, AnimTranslateLinearAndFlicker
+	spr_template ANIM_TAG_IMPACT, ANIM_TAG_IMPACT, gOamData_AffineOff_ObjNormal_32x32, gAnims_FlickeringImpact, NULL, gDummySpriteAffineAnimTable, AnimTranslateLinearAndFlicker
