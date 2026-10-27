@@ -100,13 +100,13 @@ extern const u8 gUnknown_Debug_821F7F3[];
 extern u8 sUnusedBattlersArray[];
 //extern u8 gDisableStructs[][0x1C];
 extern u8 gUnknown_02024D1F[];  // I don't actually know what type this is.
-MainCallback gPreBattleCallback1;
-u8 gMultiUsePlayerCursor;
-u8 gNumberOfMovesToChoose;
-u8 gLeveledUpInBattle;
-void (*gBattlerControllerFuncs[MAX_BATTLERS_COUNT])(void);
-u8 gHealthboxSpriteIds[MAX_BATTLERS_COUNT];
-u8 gBattleControllerData[MAX_BATTLERS_COUNT];
+COMMON_DATA MainCallback gPreBattleCallback1 = NULL;
+COMMON_DATA u8 gMultiUsePlayerCursor = 0;
+COMMON_DATA u8 gNumberOfMovesToChoose = 0;
+COMMON_DATA u8 gLeveledUpInBattle = 0;
+COMMON_DATA void (*gBattlerControllerFuncs[MAX_BATTLERS_COUNT])(void) = {0};
+COMMON_DATA u8 gHealthboxSpriteIds[MAX_BATTLERS_COUNT] = {0};
+COMMON_DATA u8 gBattleControllerData[MAX_BATTLERS_COUNT] = {0}; // Used by the battle controllers to store misc sprite/task IDs for each battler
 extern void (* const sTurnActionsFuncsTable[])(void);
 extern void (* const sEndTurnFuncsTable[])(void);
 extern u8* gBattlescriptCurrInstr;
@@ -119,7 +119,7 @@ extern u8 * const gBattlescriptsForSafariActions[];
 extern u8 sPkblToEscapeFactor[][3];
 extern u8 sGoNearCounterToCatchFactor[];
 extern u8 sGoNearCounterToEscapeFactor[];
-struct BattleResults gBattleResults;
+COMMON_DATA struct BattleResults gBattleResults = {0};
 
 static void BattleMainCB1(void);
 static void SpriteCB_BlinkVisible(struct Sprite *sprite);
@@ -128,7 +128,7 @@ static void SpriteCB_Idle(struct Sprite *sprite);
 static void BattleIntroPrepareBackgroundSlide(void);
 static void CheckFocusPunch_ClearVarsBeforeTurnStarts(void);
 void SetActionsAndBanksTurnOrder(void);
-static void TurnValuesCleanUp(u8);
+static void TurnValuesCleanUp(bool8);
 static void RunTurnActionsFunctions(void);
 void HandleEndTurn_FinishBattle();
 static void FreeResetData_ReturnToOvOrDoEvolutions(void);
@@ -156,7 +156,7 @@ u8 gBattleTextBuff3[TEXT_BUFF_ARRAY_COUNT];
 
 s8 gBattleEnvironment;
 
-void (*gBattleMainFunc)(void);
+COMMON_DATA void (*gBattleMainFunc)(void) = NULL;
 
 u32 gUnknown_03004284;
 struct Window gWindowTemplate_Contest_MoveDescription;
@@ -255,35 +255,41 @@ static void CB2_InitBattleInternal(void)
     gBattleCommunication[MULTIUSE_STATE] = 0;
 }
 
+#define BUFFER_PARTY_VS_SCREEN_STATUS(party, flags, i)                      \
+    for ((i) = 0; (i) < PARTY_SIZE; (i)++)                                  \
+    {                                                                       \
+        u16 species = GetMonData(&(party)[(i)], MON_DATA_SPECIES_OR_EGG);   \
+        u16 hp = GetMonData(&(party)[(i)], MON_DATA_HP);                    \
+        u32 status = GetMonData(&(party)[(i)], MON_DATA_STATUS);            \
+                                                                            \
+        if (species == SPECIES_NONE)                                        \
+            continue;                                                       \
+                                                                            \
+        /* Is healthy mon? */                                               \
+        if (species != SPECIES_EGG && hp != 0 && status == 0)               \
+            (flags) |= 1 << (i) * 2;                                        \
+                                                                            \
+        if (species == SPECIES_NONE) /* Redundant */                        \
+            continue;                                                       \
+                                                                            \
+        /* Is Egg or statused? */                                           \
+        if (hp != 0 && (species == SPECIES_EGG || status != 0))             \
+            (flags) |= 2 << (i) * 2;                                        \
+                                                                            \
+        if (species == SPECIES_NONE) /* Redundant */                        \
+            continue;                                                       \
+                                                                            \
+        /* Is fainted? */                                                   \
+        if (species != SPECIES_EGG && hp == 0)                              \
+            (flags) |= 3 << (i) * 2;                                        \
+    }
+
 static void BufferPartyVsScreenHealth_AtStart(void)
 {
     u16 flags = 0;
-    u16 species;
-    u16 hp;
-    u32 status;
     s32 i;
 
-    for (i = 0; i < PARTY_SIZE; i++)
-    {
-        species = GetMonData(&gPlayerParty[i], MON_DATA_SPECIES_OR_EGG);
-        hp = GetMonData(&gPlayerParty[i], MON_DATA_HP);
-        status = GetMonData(&gPlayerParty[i], MON_DATA_STATUS);
-
-        if (species == SPECIES_NONE)
-            continue;
-        if (species != SPECIES_EGG && hp != 0 && status == 0)
-            flags |= 1 << i * 2;
-
-        if (species == SPECIES_NONE)
-            continue;
-        if (hp != 0 && (species == SPECIES_EGG || status != 0))
-            flags |= 2 << i * 2;
-
-        if (species == SPECIES_NONE)
-            continue;
-        if (species != SPECIES_EGG && hp == 0)
-            flags |= 3 << i * 2;
-    }
+    BUFFER_PARTY_VS_SCREEN_STATUS(gPlayerParty, flags, i);
     eMultiTxBuffer.linkBattlerHeader.vsScreenHealthFlagsLo = flags;
     eMultiTxBuffer.linkBattlerHeader.vsScreenHealthFlagsHi = flags >> 8;
 }
@@ -1177,51 +1183,11 @@ void BufferPartyVsScreenHealth_AtEnd(u8 taskId)
     }
 
     flags = 0;
-    for (i = 0; i < PARTY_SIZE; i++)
-    {
-        u16 species = GetMonData(&party1[i], MON_DATA_SPECIES_OR_EGG);
-        u16 hp = GetMonData(&party1[i], MON_DATA_HP);
-        u32 status = GetMonData(&party1[i], MON_DATA_STATUS);
-
-        if (species == 0)
-            continue;
-        if (species != SPECIES_EGG && hp != 0 && status == 0)
-            flags |= 1 << i * 2;
-
-        if (species == 0)
-            continue;
-        if (hp != 0 && (species == SPECIES_EGG || status != 0))
-            flags |= 2 << i * 2;
-
-        if (species == 0)
-            continue;
-        if (species != SPECIES_EGG && hp == 0)
-            flags |= 3 << i * 2;
-    }
+    BUFFER_PARTY_VS_SCREEN_STATUS(party1, flags, i);
     gTasks[taskId].data[3] = flags;
 
     flags = 0;
-    for (i = 0; i < PARTY_SIZE; i++)
-    {
-        u16 species = GetMonData(&party2[i], MON_DATA_SPECIES_OR_EGG);
-        u16 hp = GetMonData(&party2[i], MON_DATA_HP);
-        u32 status = GetMonData(&party2[i], MON_DATA_STATUS);
-
-        if (species == 0)
-            continue;
-        if (species != SPECIES_EGG && hp != 0 && status == 0)
-            flags |= 1 << i * 2;
-
-        if (species == 0)
-            continue;
-        if (hp != 0 && (species == SPECIES_EGG || status != 0))
-            flags |= 2 << i * 2;
-
-        if (species == 0)
-            continue;
-        if (species != SPECIES_EGG && hp == 0)
-            flags |= 3 << i * 2;
-    }
+    BUFFER_PARTY_VS_SCREEN_STATUS(party2, flags, i);
     gTasks[taskId].data[4] = flags;
 }
 
