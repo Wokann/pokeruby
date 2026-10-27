@@ -3,7 +3,7 @@
 #include "constants/battle_move_effects.h"
 #include "constants/moves.h"
 
-const struct BattleMove gBattleMoves[] = {
+const struct BattleMove gBattleMoves[MOVES_COUNT] = {
 
     [MOVE_NONE] = {
         .effect = EFFECT_HIT,
