@@ -33,21 +33,7 @@ extern u16 gTrainerBattleOpponent_A;
 
 extern u8 gBattleEnvironment;
 
-extern u16 gBattleEnvironmentPalette_Groudon[];
-extern u16 gBattleEnvironmentPalette_Kyogre[];
-extern u16 gBattleEnvironmentPalette_BuildingLeader[];
-extern u16 gBattleEnvironmentPalette_StadiumSteven[];
-extern u16 gBattleEnvironmentPalette_BuildingGym[];
-extern u16 gBattleEnvironmentPalette_StadiumMagma[];
-extern u16 gBattleEnvironmentPalette_StadiumAqua[];
-extern u16 gBattleEnvironmentPalette_StadiumSidney[];
-extern u16 gBattleEnvironmentPalette_StadiumPhoebe[];
-extern u16 gBattleEnvironmentPalette_StadiumGlacia[];
-extern u16 gBattleEnvironmentPalette_StadiumDrake[];
-extern u16 gBattleEnvironmentPalette_BattleTower[];
 
-extern const u32 gBattleVSFrame_Tilemap[];
-extern u16 gBattleVSFrame_Pal[];
 
 extern u16 gBattle_BG1_X;
 extern u16 gBattle_BG1_Y;
@@ -115,8 +101,8 @@ static const struct SpriteTemplate sVsLetter_S_SpriteTemplate = {
 };
 
 
-static const struct CompressedSpriteSheet sVsLettersSpriteSheet[] = {
-    {(const u8 *)gVsLettersGfx, 4096, TAG_VS_LETTERS},
+static const struct CompressedSpriteSheet sVsLettersSpriteSheet = {
+    (const u8 *)gVsLettersGfx, 4096, TAG_VS_LETTERS
 };
 
 struct BattleBackground
@@ -659,7 +645,7 @@ void DrawBattleEntryBackground(void)
         REG_WINOUT = WINOUT_WIN01_BG1 | WINOUT_WIN01_BG2 | WINOUT_WIN01_OBJ | WINOUT_WIN01_CLR;
         gBattle_BG1_Y = 0xff5c;
         gBattle_BG2_Y = 0xff5c;
-        LoadCompressedSpriteSheet(sVsLettersSpriteSheet);
+        LoadCompressedSpriteSheet(&sVsLettersSpriteSheet);
     }
     else if (gBattleTypeFlags & (BATTLE_TYPE_EREADER_TRAINER | BATTLE_TYPE_BATTLE_TOWER | BATTLE_TYPE_LINK))
     {
@@ -709,9 +695,9 @@ void DrawBattleEntryBackground(void)
     }
 }
 
-int LoadChosenBattleElement(u8 caseId)
+bool8 LoadChosenBattleElement(u8 caseId)
 {
-    int ret = FALSE;
+    bool8 ret = FALSE;
 
     switch (caseId)
     {

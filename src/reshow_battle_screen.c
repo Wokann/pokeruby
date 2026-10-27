@@ -5,6 +5,7 @@
 #include "battle_controllers.h"
 #include "battle_main.h"
 #include "battle.h"
+#include "battle_bg.h"
 #include "battle_gfx_sfx_util.h"
 #include "battle_anim.h"
 #include "palette.h"
@@ -17,7 +18,6 @@
 
 extern struct Window gWindowTemplate_Contest_MoveDescription;
 
-bool8 LoadChosenBattleElement(u8 caseId);
 
 // this file's functions
 static void CB2_ReshowBattleScreenAfterMenu(void);

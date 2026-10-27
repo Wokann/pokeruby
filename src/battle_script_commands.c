@@ -9193,7 +9193,7 @@ static void atkF1_trysetcaughtmondexflags(void)
 
 extern const u32 gBattleEnvironmentTiles_Building[];
 extern const u32 gBattleEnvironmentTilemap_Building[];
-extern const u32 gBattleEnvironmentPalette_BattleTower[];
+extern const u8 gBattleEnvironmentPalette_BattleTower[];
 
 static void atkF2_displaydexinfo(void)
 {
