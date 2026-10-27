@@ -1,5 +1,4 @@
-	.align 2
-voicegroup_abandoned_ship:: @ 8435D18
+voice_group abandoned_ship
 	voice_keysplit_all voicegroup_route110_drumset
 	voice_keysplit voicegroup_piano_keysplit, keysplit_piano
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0

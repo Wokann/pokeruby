@@ -1,5 +1,4 @@
-	.align 2
-voicegroup_petalburg_drumset:: @ 84323E8
+voice_group petalburg_drumset
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0

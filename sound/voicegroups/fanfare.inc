@@ -1,5 +1,4 @@
-	.align 2
-voicegroup_fanfare:: @ 843129C
+voice_group fanfare
 	voice_keysplit_all voicegroup_rs_drumset
 	voice_keysplit voicegroup_piano_keysplit, keysplit_piano
 	voice_directsound 60, 0, DirectSoundWaveData_trinity_30303_mega_bass, 255, 178, 180, 165

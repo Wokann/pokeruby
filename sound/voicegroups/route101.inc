@@ -1,5 +1,4 @@
-	.align 2
-voicegroup_route101:: @ 8430C9C
+voice_group route101
 	voice_keysplit_all voicegroup_route101_drumset
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0

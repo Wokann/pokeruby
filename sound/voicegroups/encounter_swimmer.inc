@@ -1,5 +1,4 @@
-	.align 2
-voicegroup_encounter_swimmer:: @ 8437488
+voice_group encounter_swimmer
 	voice_keysplit_all voicegroup_rs_drumset
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0

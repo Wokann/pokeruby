@@ -1,5 +1,4 @@
-	.align 2
-voicegroup_encounter_intense:: @ 84401E8
+voice_group encounter_intense
 	voice_keysplit_all voicegroup_rs_drumset
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0

@@ -1,5 +1,4 @@
-	.align 2
-voicegroup_route120:: @ 8431B9C
+voice_group route120
 	voice_keysplit_all voicegroup_rs_drumset
 	voice_keysplit voicegroup_piano_keysplit, keysplit_piano
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0

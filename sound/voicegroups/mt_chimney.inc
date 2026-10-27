@@ -1,5 +1,4 @@
-	.align 2
-voicegroup_mt_chimney:: @ 843C7BC
+voice_group mt_chimney
 	voice_keysplit_all voicegroup_rs_drumset
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
 	voice_square_1 60, 0, 0, 3, 1, 2, 6, 0

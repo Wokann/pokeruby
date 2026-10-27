@@ -1,5 +1,4 @@
-	.align 2
-voicegroup_birch_lab:: @ 84368B8
+voice_group birch_lab
 	voice_keysplit_all voicegroup_rs_drumset
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0

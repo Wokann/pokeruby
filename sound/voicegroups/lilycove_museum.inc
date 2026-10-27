@@ -1,5 +1,4 @@
-	.align 2
-voicegroup_lilycove_museum:: @ 8433534
+voice_group lilycove_museum
 	voice_keysplit voicegroup_piano_keysplit, keysplit_piano
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
