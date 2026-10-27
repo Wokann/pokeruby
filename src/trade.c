@@ -2297,7 +2297,7 @@ static void PrintPartyNicknames(u8 whichParty)
                     "\tadds r0, r4, 0\n"
                     "\tmovs r1, %4 @ MON_DATA_NICKNAME\n"
                     "\tadd r2, sp, 0x4\n"
-                    "\tbl GetMonData\n"
+                    "\tbl GetMonData3\n"
                     "\tmov r0, sp\n"
                     "\tadds r0, 0x22\n"
                     "\tadd r1, sp, 0x4\n"

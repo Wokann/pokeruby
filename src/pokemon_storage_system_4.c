@@ -1391,7 +1391,7 @@ void InitCanReleaseMonVars(void)
     gPokemonStorageSystemPtr->restrictedMoveList[0] = MOVE_SURF;
     gPokemonStorageSystemPtr->restrictedMoveList[1] = MOVE_DIVE;
     gPokemonStorageSystemPtr->restrictedMoveList[2] = MOVES_COUNT;
-    knownMoves = GetMonData(&gPokemonStorageSystemPtr->tempMon, MON_DATA_KNOWN_MOVES, gPokemonStorageSystemPtr->restrictedMoveList);
+    knownMoves = GetMonData(&gPokemonStorageSystemPtr->tempMon, MON_DATA_KNOWN_MOVES, (u8 *)gPokemonStorageSystemPtr->restrictedMoveList);
     gPokemonStorageSystemPtr->unk_267e = knownMoves & 1;
     gPokemonStorageSystemPtr->unk_267f = (knownMoves >> 1) & 1;
     if (gPokemonStorageSystemPtr->unk_267e || gPokemonStorageSystemPtr->unk_267f)
@@ -1418,7 +1418,7 @@ s8 RunCanReleaseMon(void)
             {
                 if (gPokemonStorageSystemPtr->releaseBoxId != TOTAL_BOXES_COUNT || gPokemonStorageSystemPtr->releaseBoxPos != i)
                 {
-                    knownMoves = GetMonData(gPlayerParty + i, MON_DATA_KNOWN_MOVES, gPokemonStorageSystemPtr->restrictedMoveList);
+                    knownMoves = GetMonData(gPlayerParty + i, MON_DATA_KNOWN_MOVES, (u8 *)gPokemonStorageSystemPtr->restrictedMoveList);
                     if (knownMoves & 1)
                         gPokemonStorageSystemPtr->unk_267e = 0;
                     if (knownMoves & 2)
@@ -1440,7 +1440,7 @@ s8 RunCanReleaseMon(void)
         case 1:
             for (i = 0; i < 5; i++)
             {
-                knownMoves = GetBoxMonData(gPokemonStorage.boxes[gPokemonStorageSystemPtr->releaseCheckBoxId] + gPokemonStorageSystemPtr->releaseCheckBoxPos, MON_DATA_KNOWN_MOVES, gPokemonStorageSystemPtr->restrictedMoveList);
+                knownMoves = GetBoxMonData(gPokemonStorage.boxes[gPokemonStorageSystemPtr->releaseCheckBoxId] + gPokemonStorageSystemPtr->releaseCheckBoxPos, MON_DATA_KNOWN_MOVES, (u8 *)gPokemonStorageSystemPtr->restrictedMoveList);
                 if (knownMoves && (gPokemonStorageSystemPtr->releaseBoxId != gPokemonStorageSystemPtr->releaseCheckBoxId || gPokemonStorageSystemPtr->releaseBoxPos != gPokemonStorageSystemPtr->releaseCheckBoxPos))
                 {
                     if (knownMoves & 1)

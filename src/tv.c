@@ -1736,7 +1736,7 @@ u8 NicknameDiffersFromSpeciesName(u8 monIdx)
 {
     u32 species;
 
-    GetMonData(&gPlayerParty[monIdx], MON_DATA_NICKNAME, &gStringVar1);
+    GetMonData(&gPlayerParty[monIdx], MON_DATA_NICKNAME, gStringVar1);
     species = GetMonData(&gPlayerParty[monIdx], MON_DATA_SPECIES, NULL);
     if (StringCompareWithoutExtCtrlCodes(gSpeciesNames[species], gStringVar1) == 0)
         return FALSE;
@@ -1750,10 +1750,10 @@ u8 NicknameDiffersFromSpeciesName(u8 monIdx)
     u32 species;
     u8 *tmp;
 
-    GetMonData(&gPlayerParty[monIdx], MON_DATA_NICKNAME, &gStringVar1);
+    GetMonData(&gPlayerParty[monIdx], MON_DATA_NICKNAME, gStringVar1);
 
     tmp = langData;
-    tmp[0] = GetMonData(&gPlayerParty[monIdx], MON_DATA_LANGUAGE, &langData);
+    tmp[0] = GetMonData(&gPlayerParty[monIdx], MON_DATA_LANGUAGE, langData);
     if (tmp[0] != GAME_LANGUAGE)
         return TRUE;
 
@@ -2011,7 +2011,7 @@ bool8 IsTVShowAlreadyInQueue(void)
 
 bool8 TryPutNameRaterShowOnTheAir(void)
 {
-    GetMonData(&(gPlayerParty[gSpecialVar_0x8004]), MON_DATA_NICKNAME, &gStringVar1);
+    GetMonData(&(gPlayerParty[gSpecialVar_0x8004]), MON_DATA_NICKNAME, gStringVar1);
     if (!StringCompareWithoutExtCtrlCodes(gStringVar3, gStringVar1))
         return FALSE;
     PutNameRaterShowOnTheAir();
@@ -2026,8 +2026,8 @@ void ChangePokemonNickname(void)
     u16 gender;
     u32 pval;
 
-    GetMonData(&(gPlayerParty[gSpecialVar_0x8004]), MON_DATA_NICKNAME, &gStringVar3);
-    GetMonData(&(gPlayerParty[gSpecialVar_0x8004]), MON_DATA_NICKNAME, &gStringVar2);
+    GetMonData(&(gPlayerParty[gSpecialVar_0x8004]), MON_DATA_NICKNAME, gStringVar3);
+    GetMonData(&(gPlayerParty[gSpecialVar_0x8004]), MON_DATA_NICKNAME, gStringVar2);
     spec = GetMonData(&(gPlayerParty[gSpecialVar_0x8004]), MON_DATA_SPECIES, 0);
     gender = GetMonGender(&(gPlayerParty[gSpecialVar_0x8004]));
     pval = GetMonData(&(gPlayerParty[gSpecialVar_0x8004]), MON_DATA_PERSONALITY, 0);
@@ -2042,7 +2042,7 @@ void ChangePokemonNickname_CB(void)
 
 void BufferMonNickname(void)
 {
-    GetMonData(&(gPlayerParty[gSpecialVar_0x8004]), MON_DATA_NICKNAME, &gStringVar1);
+    GetMonData(&(gPlayerParty[gSpecialVar_0x8004]), MON_DATA_NICKNAME, gStringVar1);
     StringGet_Nickname(gStringVar1);
 }
 
