@@ -1,3 +1,4 @@
+#include "constants/battle_anim.h"
 	.include "asm/macros.inc"
 	.include "constants/constants.inc"
 
@@ -17,8 +18,8 @@ gAnims_FlickeringOrb:: @ 8393068
 
 	.align 2
 gFlickeringOrbSpriteTemplate:: @ 839306C
-	spr_template 10004, 10004, gOamData_AffineOff_ObjNormal_16x16, gAnims_FlickeringOrb, NULL, gDummySpriteAffineAnimTable, AnimTranslateLinearAndFlicker
+	spr_template ANIM_TAG_ORB, ANIM_TAG_ORB, gOamData_AffineOff_ObjNormal_16x16, gAnims_FlickeringOrb, NULL, gDummySpriteAffineAnimTable, AnimTranslateLinearAndFlicker
 
 	.align 2
 gFlickeringOrbFlippedSpriteTemplate:: @ 8393084
-	spr_template 10004, 10004, gOamData_AffineOff_ObjNormal_16x16, gAnims_FlickeringOrb, NULL, gDummySpriteAffineAnimTable, AnimTranslateLinearAndFlicker_Flipped
+	spr_template ANIM_TAG_ORB, ANIM_TAG_ORB, gOamData_AffineOff_ObjNormal_16x16, gAnims_FlickeringOrb, NULL, gDummySpriteAffineAnimTable, AnimTranslateLinearAndFlicker_Flipped
