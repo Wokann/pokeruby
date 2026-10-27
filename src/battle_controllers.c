@@ -851,7 +851,7 @@ void BtlController_EmitUnknownYesNoBox(u8 bufferId, u8 b)
     PrepareBufferDataTransfer(bufferId, gBattleBuffersTransferData, 2);
 }
 
-void BtlController_EmitChooseMove(u8 bufferId, bool8 isDoubleBattle, bool8 noPPNumber, u8 *movePPData)
+void BtlController_EmitChooseMove(u8 bufferId, bool8 isDoubleBattle, bool8 noPPNumber, struct ChooseMoveStruct *movePPData)
 {
     u32 i;
 
@@ -859,9 +859,9 @@ void BtlController_EmitChooseMove(u8 bufferId, bool8 isDoubleBattle, bool8 noPPN
     gBattleBuffersTransferData[1] = isDoubleBattle;
     gBattleBuffersTransferData[2] = noPPNumber;
     gBattleBuffersTransferData[3] = 0;
-    for (i = 0; i < sizeof(struct ChooseMoveStruct); i++)
-        gBattleBuffersTransferData[4 + i] = movePPData[i];
-    PrepareBufferDataTransfer(bufferId, gBattleBuffersTransferData, sizeof(struct ChooseMoveStruct) + 4);
+    for (i = 0; i < sizeof(*movePPData); i++)
+        gBattleBuffersTransferData[4 + i] = *((u8 *)(movePPData) + i);
+    PrepareBufferDataTransfer(bufferId, gBattleBuffersTransferData, sizeof(*movePPData) + 4);
 }
 
 void BtlController_EmitChooseItem(u8 bufferId, u8 *battlePartyOrder)

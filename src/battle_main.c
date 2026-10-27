@@ -4245,8 +4245,8 @@ void sub_8012324(void)
                                 struct ChooseMoveStruct moveInfo;
 
                                 moveInfo.species = gBattleMons[gActiveBattler].species;
-                                moveInfo.monType1 = gBattleMons[gActiveBattler].type1;
-                                moveInfo.monType2 = gBattleMons[gActiveBattler].type2;
+                                moveInfo.monTypes[0] = gBattleMons[gActiveBattler].type1;
+                                moveInfo.monTypes[1] = gBattleMons[gActiveBattler].type2;
 
                                 for (i = 0; i < MAX_MON_MOVES; i++)
                                 {
@@ -4258,7 +4258,7 @@ void sub_8012324(void)
                                         i);
                                 }
 
-                                BtlController_EmitChooseMove(B_COMM_TO_CONTROLLER, (gBattleTypeFlags & BATTLE_TYPE_DOUBLE) != 0, FALSE, (u8 *)&moveInfo);
+                                BtlController_EmitChooseMove(B_COMM_TO_CONTROLLER, (gBattleTypeFlags & BATTLE_TYPE_DOUBLE) != 0, FALSE, &moveInfo);
                                 MarkBattlerForControllerExec(gActiveBattler);
                             }
                             break;
