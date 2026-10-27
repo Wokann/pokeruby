@@ -228,7 +228,7 @@ static void Intro_DelayAndEnd(void)
 
 void sub_8037680(void)
 {
-    bool8 healthboxAnimDone = FALSE;
+    bool32 healthboxAnimDone = FALSE;
 
     if (!IsDoubleBattle() || (IsDoubleBattle() && (gBattleTypeFlags & BATTLE_TYPE_MULTI)))
     {
@@ -387,7 +387,7 @@ static void DoHitAnimBlinkSpriteEffect(void)
     }
     else
     {
-        if (((u16)gSprites[spriteId].data[1] % 4) == 0)
+        if ((gSprites[spriteId].data[1] % 4) == 0)
             gSprites[spriteId].invisible ^= 1;
         gSprites[spriteId].data[1]++;
     }
@@ -574,7 +574,9 @@ static u32 CopyLinkOpponentMonData(u8 monId, u8 *dst)
         StringCopy_Nickname(battleMon.nickname, nickname);
         GetMonData(&gEnemyParty[monId], MON_DATA_OT_NAME, battleMon.otName);
 
-        MEMCPY_ALT(&battleMon, dst, sizeof(battleMon), size, src);
+        src = (u8 *)&battleMon;
+        for (size = 0; size < sizeof(battleMon); size++)
+            dst[size] = src[size];
         break;
     case REQUEST_SPECIES_BATTLE:
         data16 = GetMonData(&gEnemyParty[monId], MON_DATA_SPECIES);
@@ -595,7 +597,9 @@ static u32 CopyLinkOpponentMonData(u8 monId, u8 *dst)
             moveData.pp[size] = GetMonData(&gEnemyParty[monId], MON_DATA_PP1 + size);
         }
         moveData.ppBonuses = GetMonData(&gEnemyParty[monId], MON_DATA_PP_BONUSES);
-        MEMCPY_ALT(&moveData, dst, sizeof(moveData), size, src);
+        src = (u8 *)(&moveData);
+        for (size = 0; size < sizeof(moveData); size++)
+            dst[size] = src[size];
         break;
     case REQUEST_MOVE1_BATTLE:
     case REQUEST_MOVE2_BATTLE:
@@ -1075,11 +1079,11 @@ static void SetLinkOpponentMonData(u8 monId)
 
 static void LinkOpponentHandleSetRawMonData(void)
 {
-    u8 *dst;
+    u8 *dst = (u8 *)&gEnemyParty[gBattlerPartyIndexes[gActiveBattler]] + gBattleBufferA[gActiveBattler][1];
     u8 i;
 
-    MEMSET_ALT(&gEnemyParty[gBattlerPartyIndexes[gActiveBattler]] + gBattleBufferA[gActiveBattler][1],
-        gBattleBufferA[gActiveBattler][3 + i], gBattleBufferA[gActiveBattler][2], i, dst);
+    for (i = 0; i < gBattleBufferA[gActiveBattler][2]; i++)
+        dst[i] = gBattleBufferA[gActiveBattler][3 + i];
 
     LinkOpponentBufferExecCompleted();
 }
@@ -1325,7 +1329,7 @@ static void LinkOpponentDoMoveAnimation(void)
         if (!gAnimScriptActive)
         {
             SetBattlerSpriteAffineMode(ST_OAM_AFFINE_NORMAL);
-            if ((gBattleSpriteInfo[gActiveBattler].behindSubstitute) && multihit <= 1)
+            if (gBattleSpriteInfo[gActiveBattler].behindSubstitute && multihit < 2)
             {
                 InitAndLaunchSpecialAnimation(gActiveBattler, gActiveBattler, gActiveBattler, B_ANIM_MON_TO_SUBSTITUTE);
                 gBattleSpriteInfo[gActiveBattler].flag_x8 = FALSE;
@@ -1349,9 +1353,12 @@ static void LinkOpponentDoMoveAnimation(void)
 
 static void LinkOpponentHandlePrintString(void)
 {
+    u16 *stringId;
+
     gBattle_BG0_X = 0;
     gBattle_BG0_Y = 0;
-    BufferStringBattle(*(u16 *)&gBattleBufferA[gActiveBattler][2]);
+    stringId = (u16 *)(&gBattleBufferA[gActiveBattler][2]);
+    BufferStringBattle(*stringId);
     Contest_StartTextPrinter(&gWindowTemplate_Contest_MoveDescription, gDisplayedStringBattle, 144, 2, 15);
     gBattlerControllerFuncs[gActiveBattler] = sub_8037C2C;
 }
@@ -1422,8 +1429,11 @@ static void LinkOpponentHandleStatusIconUpdate(void)
 {
     if (IsBattleSEPlaying(gActiveBattler) == FALSE)
     {
+        u8 battler;
+
         UpdateHealthboxAttribute(gHealthboxSpriteIds[gActiveBattler], &gEnemyParty[gBattlerPartyIndexes[gActiveBattler]], HEALTHBOX_STATUS_ICON);
-        gBattleHealthBoxInfo[gActiveBattler].statusAnimActive = FALSE;
+        battler = gActiveBattler;
+        gBattleHealthBoxInfo[battler].statusAnimActive = FALSE;
         gBattlerControllerFuncs[gActiveBattler] = CompleteOnFinishedStatusAnimation;
     }
 }
@@ -1551,9 +1561,9 @@ void LinkOpponentHandlecmd44(void)
 
 static void LinkOpponentHandleFaintingCry(void)
 {
-    PlayCry_ByMode(
-      GetMonData(&gEnemyParty[gBattlerPartyIndexes[gActiveBattler]], MON_DATA_SPECIES),
-      25, CRY_MODE_FAINT);
+    u16 species = GetMonData(&gEnemyParty[gBattlerPartyIndexes[gActiveBattler]], MON_DATA_SPECIES);
+
+    PlayCry_ByMode(species, 25, CRY_MODE_FAINT);
     LinkOpponentBufferExecCompleted();
 }
 
@@ -1584,9 +1594,8 @@ static void LinkOpponentHandleIntroTrainerBallThrow(void)
 
 static void Task_StartSendOutAnim(u8 taskId)
 {
-    u8 savedActiveBank;
+    u8 savedActiveBank = gActiveBattler;
 
-    savedActiveBank = gActiveBattler;
     gActiveBattler = gTasks[taskId].data[0];
     if (!IsDoubleBattle() || (gBattleTypeFlags & BATTLE_TYPE_MULTI))
     {
@@ -1597,10 +1606,10 @@ static void Task_StartSendOutAnim(u8 taskId)
     {
         gBattleBufferA[gActiveBattler][1] = gBattlerPartyIndexes[gActiveBattler];
         sub_8039430(gActiveBattler, FALSE);
-        gActiveBattler ^= BIT_FLANK;
+        gActiveBattler = BATTLE_PARTNER(gActiveBattler);
         gBattleBufferA[gActiveBattler][1] = gBattlerPartyIndexes[gActiveBattler];
         sub_8039430(gActiveBattler, FALSE);
-        gActiveBattler ^= BIT_FLANK;
+        gActiveBattler = BATTLE_PARTNER(gActiveBattler);
     }
     gBattlerControllerFuncs[gActiveBattler] = sub_8037840;
     gActiveBattler = savedActiveBank;
