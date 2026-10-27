@@ -46,7 +46,7 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "0x0",
+      "script": "NULL",
       "flag": "FLAG_HIDE_BIRCH_BATTLE_POOCHYENA"
     },
     {
@@ -72,7 +72,7 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "0x0",
+      "script": "NULL",
       "flag": "FLAG_HIDE_POOCHYENA_ROUTE101"
     },
     {
