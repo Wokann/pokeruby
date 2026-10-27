@@ -412,13 +412,13 @@ u8 *StringExpandPlaceholders(u8 *dest, const u8 *src)
 
 u8 *StringBraille(u8 *dest, const u8 *src)
 {
-    u8 setBrailleFont[] = {
+    const u8 setBrailleFont[] = {
         EXT_CTRL_CODE_BEGIN,
         EXT_CTRL_CODE_FONT,
         FONT_BRAILLE,
         EOS
     };
-    u8 gotoLine2[] = {
+    const u8 gotoLine2[] = {
         CHAR_NEWLINE,
         EXT_CTRL_CODE_BEGIN,
         EXT_CTRL_CODE_SHIFT_DOWN,
