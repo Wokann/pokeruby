@@ -410,7 +410,7 @@ gText_MoveRelearnerStopTryingToTeachMove:: @ 842CD65
 	.string "{STR_VAR_2} nicht erlernen?$"
 
 gText_MoveRelearnerAndPoof:: @ 842CD77
-	.string "{PAUSE 32}1, {PAUSE 15}2 {PAUSE 15}...{PAUSE 15}...{PAUSE 15}...{PAUSE 15} {PLAY_SE 0x38 0x00} Schwupp!\p$"
+	.string "{PAUSE 32}1, {PAUSE 15}2 {PAUSE 15}...{PAUSE 15}...{PAUSE 15}...{PAUSE 15} {PLAY_SE SE_BALL_BOUNCE_1} Schwupp!\p$"
 
 gText_MoveRelearnerPkmnForgotMoveAndLearnedNew:: @ 843912f
 	.string "{STR_VAR_1} vergaß {STR_VAR_3}.\p"
