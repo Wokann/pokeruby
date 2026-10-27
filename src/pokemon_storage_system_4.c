@@ -20,13 +20,6 @@
 #include "constants/songs.h"
 
 enum {
-    CURSOR_AREA_IN_BOX,
-    CURSOR_AREA_IN_PARTY,
-    CURSOR_AREA_BOX_TITLE,
-    CURSOR_AREA_BUTTONS,
-};
-
-enum {
     CURSOR_ANIM_BOUNCE,
     CURSOR_ANIM_STILL,
     CURSOR_ANIM_OPEN,

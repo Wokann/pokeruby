@@ -1,6 +1,14 @@
 #ifndef GUARD_POKEMON_STORAGE_SYSTEM_H
 #define GUARD_POKEMON_STORAGE_SYSTEM_H
 
+enum {
+    CURSOR_AREA_IN_BOX,
+    CURSOR_AREA_IN_PARTY,
+    CURSOR_AREA_BOX_TITLE,
+    CURSOR_AREA_BUTTONS,
+};
+
+#ifndef __ASSEMBLER__
 #include "pc_screen_effect.h"
 #include "mon_markings.h"
 
@@ -308,5 +316,7 @@ bool8 UnkUtil_DmaAdd(void *dest, u16 dLeft, u16 dTop, u16 width, u16 height);
 void ShowPokemonStorageSystemPC(void);
 
 void debug_sub_80A433C(struct Pokemon *pokemon, void (*func)(void));
+
+#endif // !__ASSEMBLER__
 
 #endif // GUARD_POKEMON_STORAGE_SYSTEM_H
