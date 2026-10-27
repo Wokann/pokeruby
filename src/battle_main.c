@@ -3579,8 +3579,8 @@ void UndoEffectsAfterFainting(void)
 
     eBattleFlagsArr.flags[gActiveBattler] = 0;
 
-    gBattleMons[gActiveBattler].type1 = gSpeciesInfo[gBattleMons[gActiveBattler].species].type1;
-    gBattleMons[gActiveBattler].type2 = gSpeciesInfo[gBattleMons[gActiveBattler].species].type2;
+    gBattleMons[gActiveBattler].types[0] = gSpeciesInfo[gBattleMons[gActiveBattler].species].type1;
+    gBattleMons[gActiveBattler].types[1] = gSpeciesInfo[gBattleMons[gActiveBattler].species].type2;
 }
 
 static void BattleIntroGetMonsData(void)
@@ -3638,8 +3638,8 @@ void sub_8011384(void)
                 u16 *hpOnSwitchout;
 
                 MEMSET_ALT(&gBattleMons[gActiveBattler], gBattleBufferB[gActiveBattler][4 + i], (s32)sizeof(struct BattlePokemon), i, ptr);
-                gBattleMons[gActiveBattler].type1 = gSpeciesInfo[gBattleMons[gActiveBattler].species].type1;
-                gBattleMons[gActiveBattler].type2 = gSpeciesInfo[gBattleMons[gActiveBattler].species].type2;
+                gBattleMons[gActiveBattler].types[0] = gSpeciesInfo[gBattleMons[gActiveBattler].species].type1;
+                gBattleMons[gActiveBattler].types[1] = gSpeciesInfo[gBattleMons[gActiveBattler].species].type2;
                 gBattleMons[gActiveBattler].ability = GetAbilityBySpecies(gBattleMons[gActiveBattler].species, gBattleMons[gActiveBattler].abilityNum);
 
                 hpOnSwitchout = &gBattleStruct->hpOnSwitchout[GetBattlerSide(gActiveBattler)];
@@ -4067,8 +4067,8 @@ u8 IsRunningFromBattleImpossible(void)
         }
         if (side != GetBattlerSide(i)
          && gBattleMons[gActiveBattler].ability != ABILITY_LEVITATE
-         && gBattleMons[gActiveBattler].type1 != TYPE_FLYING
-         && gBattleMons[gActiveBattler].type2 != TYPE_FLYING
+         && gBattleMons[gActiveBattler].types[0] != TYPE_FLYING
+         && gBattleMons[gActiveBattler].types[1] != TYPE_FLYING
          && gBattleMons[i].ability == ABILITY_ARENA_TRAP)
         {
             gBattleStruct->battler = i;
@@ -4078,7 +4078,7 @@ u8 IsRunningFromBattleImpossible(void)
         }
     }
     i = AbilityBattleEffects(ABILITYEFFECT_CHECK_FIELD_EXCEPT_BATTLER, gActiveBattler, ABILITY_MAGNET_PULL, 0, 0);
-    if (i != 0 && (gBattleMons[gActiveBattler].type1 == TYPE_STEEL || gBattleMons[gActiveBattler].type2 == TYPE_STEEL))
+    if (i != 0 && (gBattleMons[gActiveBattler].types[0] == TYPE_STEEL || gBattleMons[gActiveBattler].types[1] == TYPE_STEEL))
     {
         gBattleStruct->battler = i - 1;
         gLastUsedAbility = gBattleMons[i - 1].ability;
@@ -4211,8 +4211,8 @@ void sub_8012324(void)
                                 struct ChooseMoveStruct moveInfo;
 
                                 moveInfo.species = gBattleMons[gActiveBattler].species;
-                                moveInfo.monTypes[0] = gBattleMons[gActiveBattler].type1;
-                                moveInfo.monTypes[1] = gBattleMons[gActiveBattler].type2;
+                                moveInfo.monTypes[0] = gBattleMons[gActiveBattler].types[0];
+                                moveInfo.monTypes[1] = gBattleMons[gActiveBattler].types[1];
 
                                 for (i = 0; i < MAX_MON_MOVES; i++)
                                 {
