@@ -1300,7 +1300,7 @@ void sub_8143680(u16 paletteTag, u8 animID)
 static u32 HallOfFame_LoadPokemonPic(u16 species, s16 posX, s16 posY, u16 pokeID, u32 otId, u32 personality)
 {
     u8 spriteId;
-    const u8* pokePal;
+    const u32 *pokePal;
 
     LoadSpecialPokePic(&gMonFrontPicTable[species], gMonFrontPicCoords[species].size, gMonFrontPicCoords[species].y_offset, (void *)EWRAM, gUnknown_0840B5A0[pokeID], species, personality, TRUE);
 

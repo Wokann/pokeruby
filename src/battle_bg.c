@@ -102,7 +102,7 @@ static const struct SpriteTemplate sVsLetter_S_SpriteTemplate = {
 
 
 static const struct CompressedSpriteSheet sVsLettersSpriteSheet = {
-    (const u8 *)gVsLettersGfx, 4096, TAG_VS_LETTERS
+    gVsLettersGfx, 4096, TAG_VS_LETTERS
 };
 
 struct BattleBackground
