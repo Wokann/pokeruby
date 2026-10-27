@@ -463,7 +463,7 @@ static void OpponentBufferExecCompleted(void)
 static void OpponentHandleGetMonData(void)
 {
     u8 monData[256];
-    int size = 0;
+    u32 size = 0;
     s32 i;
 
     if (gBattleBufferA[gActiveBattler][2] == 0)
@@ -530,7 +530,9 @@ static u32 GetOpponentMonData(u8 monId, u8 *dst)
         GetMonData(&gEnemyParty[monId], MON_DATA_NICKNAME, nickname);
         StringCopy_Nickname(battleMon.nickname, nickname);
         GetMonData(&gEnemyParty[monId], MON_DATA_OT_NAME, battleMon.otName);
-        MEMCPY_ALT(&battleMon, dst, sizeof(battleMon), size, src);
+        src = (u8 *)&battleMon;
+        for (size = 0; size < sizeof(battleMon); size++)
+            dst[size] = src[size];
         break;
     case REQUEST_SPECIES_BATTLE:
         data16 = GetMonData(&gEnemyParty[monId], MON_DATA_SPECIES);
@@ -551,7 +553,9 @@ static u32 GetOpponentMonData(u8 monId, u8 *dst)
             moveData.pp[size] = GetMonData(&gEnemyParty[monId], MON_DATA_PP1 + size);
         }
         moveData.ppBonuses = GetMonData(&gEnemyParty[monId], MON_DATA_PP_BONUSES);
-        MEMCPY_ALT(&moveData, dst, sizeof(moveData), size, src);
+        src = (u8 *)(&moveData);
+        for (size = 0; size < sizeof(moveData); size++)
+            dst[size] = src[size];
         break;
     case REQUEST_MOVE1_BATTLE:
     case REQUEST_MOVE2_BATTLE:
@@ -789,12 +793,13 @@ static u32 GetOpponentMonData(u8 monId, u8 *dst)
 static void OpponentHandleGetRawMonData(void)
 {
     struct BattlePokemon battleMon;
-    u8 i;
-    // TODO: Maybe fix this. Integrating this into MEMSET_ALT is too hard.
     u8 *src = (u8 *)&gEnemyParty[gBattlerPartyIndexes[gActiveBattler]] + gBattleBufferA[gActiveBattler][1];
-    u8 *dst;
+    u8 *dst = (u8 *)&battleMon + gBattleBufferA[gActiveBattler][1];
+    u8 i;
 
-    MEMSET_ALT(&battleMon + gBattleBufferA[gActiveBattler][1], src[i], gBattleBufferA[gActiveBattler][2], i, dst);
+    for (i = 0; i < gBattleBufferA[gActiveBattler][2]; i++)
+        dst[i] = src[i];
+
     BtlController_EmitDataTransfer(B_COMM_TO_ENGINE, gBattleBufferA[gActiveBattler][2], dst);
     OpponentBufferExecCompleted();
 }
@@ -1039,11 +1044,12 @@ static void SetOpponentMonData(u8 monId)
 
 static void OpponentHandleSetRawMonData(void)
 {
-    u8 *dst;
+    u8 *dst = (u8 *)&gEnemyParty[gBattlerPartyIndexes[gActiveBattler]] + gBattleBufferA[gActiveBattler][1];
     u8 i;
 
-    MEMSET_ALT(&gEnemyParty[gBattlerPartyIndexes[gActiveBattler]] + gBattleBufferA[gActiveBattler][1], gBattleBufferA[gActiveBattler][3 + i],
-        gBattleBufferA[gActiveBattler][2], i, dst);
+    for (i = 0; i < gBattleBufferA[gActiveBattler][2]; i++)
+        dst[i] = gBattleBufferA[gActiveBattler][3 + i];
+
     OpponentBufferExecCompleted();
 }
 
@@ -1263,7 +1269,7 @@ static void OpponentHandleMoveAnimation(void)
 {
     if (!IsBattleSEPlaying(gActiveBattler))
     {
-        u32 move = gBattleBufferA[gActiveBattler][1]
+        u16 move = gBattleBufferA[gActiveBattler][1]
                | (gBattleBufferA[gActiveBattler][2] << 8);
 
         gAnimMoveTurn = gBattleBufferA[gActiveBattler][3];
@@ -1345,9 +1351,12 @@ static void OpponentDoMoveAnimation(void)
 
 static void OpponentHandlePrintString(void)
 {
+    u16 *stringId;
+
     gBattle_BG0_X = 0;
     gBattle_BG0_Y = 0;
-    BufferStringBattle(*(u16 *)&gBattleBufferA[gActiveBattler][2]);
+    stringId = (u16 *)(&gBattleBufferA[gActiveBattler][2]);
+    BufferStringBattle(*stringId);
     Contest_StartTextPrinter(&gWindowTemplate_Contest_MoveDescription, gDisplayedStringBattle, 144, 2, 15);
     gBattlerControllerFuncs[gActiveBattler] = sub_80331D0;
 }
@@ -1456,15 +1465,11 @@ void OpponentHandlecmd20(void)
     }
     else
     {
-        while (TRUE)
+        do
         {
             chosenMoveId = Random() & (MAX_MON_MOVES - 1);
             move = moveInfo->moves[chosenMoveId];
-            if (move != MOVE_NONE)
-            {
-                break;
-            }
-        }
+        } while (move == MOVE_NONE);
 
         if (gBattleMoves[move].target & (MOVE_TARGET_USER_OR_SELECTED | MOVE_TARGET_USER))
             BtlController_EmitTwoReturnValues(B_COMM_TO_ENGINE, B_ACTION_EXEC_SCRIPT, chosenMoveId | (gActiveBattler << 8));
@@ -1691,9 +1696,9 @@ void OpponentHandlecmd44(void)
 
 static void OpponentHandleFaintingCry(void)
 {
-    PlayCry_ByMode(
-      GetMonData(&gEnemyParty[gBattlerPartyIndexes[gActiveBattler]], MON_DATA_SPECIES),
-      25, CRY_MODE_FAINT);
+    u16 species = GetMonData(&gEnemyParty[gBattlerPartyIndexes[gActiveBattler]], MON_DATA_SPECIES);
+
+    PlayCry_ByMode(species, 25, CRY_MODE_FAINT);
     OpponentBufferExecCompleted();
 }
 
