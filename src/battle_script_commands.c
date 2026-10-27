@@ -55,14 +55,13 @@ extern u8 gBattleEnvironment;
 extern u16 gTrainerBattleOpponent_A;
 extern u8 gBattlerAttacker;
 extern u8 gBattlerTarget;
-extern const u8* gBattlescriptCurrInstr;
 extern u8 gBattleCommunication[];
 extern s32 gHpDealt;
 extern u16 gExpShareExp;
 extern struct Window gWindowTemplate_Contest_MoveDescription;
 extern u8 gPlayerPartyCount;
 extern u16 gMoveToLearn; //move to learn
-extern u8* gBattleScriptsForMoveEffects[];
+extern const u8 *const gBattleScriptsForMoveEffects[];
 extern u8 gBattlerInMenuId;
 
 
@@ -653,7 +652,7 @@ static const u32 sStatusFlagsForMoveEffects[NUM_MOVE_EFFECTS] =
     [MOVE_EFFECT_THRASH]           = STATUS2_LOCK_CONFUSE,
 };
 
-u8* const sMoveEffectBS_Ptrs[] =
+static const u8 *const sMoveEffectBS_Ptrs[] =
 {
     [0]                            = BattleScript_MoveEffectSleep,
     [MOVE_EFFECT_SLEEP]            = BattleScript_MoveEffectSleep,
@@ -2040,9 +2039,9 @@ static void Cmd_printfromtable(void)
 {
     if (gBattleControllerExecFlags == 0)
     {
-        u16 *ptr = (u16 *)T1_READ_PTR(gBattlescriptCurrInstr + 1);
+        const u16 *ptr = (const u16 *)T1_READ_PTR(gBattlescriptCurrInstr + 1);
         ptr += gBattleCommunication[MULTISTRING_CHOOSER];
-        PrepareStringBattle(*(u16*)ptr, gBattlerAttacker);
+        PrepareStringBattle(*ptr, gBattlerAttacker);
         gBattlescriptCurrInstr += 5;
         gBattleCommunication[MSG_DISPLAY] = TRUE;
     }
@@ -2052,10 +2051,10 @@ static void Cmd_printselectionstringfromtable(void)
 {
     if (gBattleControllerExecFlags == 0)
     {
-        u16 *ptr = (u16 *)T1_READ_PTR(gBattlescriptCurrInstr + 1); // FIXME
+        const u16 *ptr = (const u16 *)T1_READ_PTR(gBattlescriptCurrInstr + 1); // FIXME
         ptr += gBattleCommunication[MULTISTRING_CHOOSER];
         gActiveBattler = gBattlerAttacker;
-        BtlController_EmitPrintSelectionString(B_COMM_TO_CONTROLLER, *(u16*)ptr);
+        BtlController_EmitPrintSelectionString(B_COMM_TO_CONTROLLER, *ptr);
         MarkBattlerForControllerExec(gActiveBattler);
         gBattlescriptCurrInstr += 5;
         gBattleCommunication[MSG_DISPLAY] = TRUE;
@@ -3461,9 +3460,9 @@ static void Cmd_goto(void)
 static void Cmd_jumpifbyte(void)
 {
     u8 caseID = T2_READ_8(gBattlescriptCurrInstr + 1);
-    u8* memByte = T2_READ_PTR(gBattlescriptCurrInstr + 2);
+    const u8 *memByte = T2_READ_PTR(gBattlescriptCurrInstr + 2);
     u8 value = T2_READ_8(gBattlescriptCurrInstr + 6);
-    u8* jumpPtr = T2_READ_PTR(gBattlescriptCurrInstr + 7);
+    const u8 *jumpPtr = T2_READ_PTR(gBattlescriptCurrInstr + 7);
     gBattlescriptCurrInstr += 11;
     switch (caseID)
     {
@@ -3497,9 +3496,9 @@ static void Cmd_jumpifbyte(void)
 static void Cmd_jumpifhalfword(void)
 {
     u8 caseID = T2_READ_8(gBattlescriptCurrInstr + 1);
-    u16* memHword = T2_READ_PTR(gBattlescriptCurrInstr + 2);
+    const u16 *memHword = T2_READ_PTR(gBattlescriptCurrInstr + 2);
     u16 value = T2_READ_16(gBattlescriptCurrInstr + 6);
-    u8* jumpPtr = T2_READ_PTR(gBattlescriptCurrInstr + 8);
+    const u8 *jumpPtr = T2_READ_PTR(gBattlescriptCurrInstr + 8);
     gBattlescriptCurrInstr += 12;
     switch (caseID)
     {
@@ -3534,9 +3533,9 @@ static void Cmd_jumpifhalfword(void)
 static void Cmd_jumpifword(void)
 {
     u8 caseID = T2_READ_8(gBattlescriptCurrInstr + 1);
-    u32* memWord = T2_READ_PTR(gBattlescriptCurrInstr + 2);
+    const u32 *memWord = T2_READ_PTR(gBattlescriptCurrInstr + 2);
     u32 value = T1_READ_32(gBattlescriptCurrInstr + 6);
-    u8* jumpPtr = T2_READ_PTR(gBattlescriptCurrInstr + 10);
+    const u8 *jumpPtr = T2_READ_PTR(gBattlescriptCurrInstr + 10);
     gBattlescriptCurrInstr += 14;
     switch (caseID)
     {
@@ -3570,10 +3569,10 @@ static void Cmd_jumpifword(void)
 static void Cmd_jumpifarrayequal(void)
 {
     //Mem1, Mem2, Size, Jump Loc
-    u8* mem1 = T2_READ_PTR(gBattlescriptCurrInstr + 1);
-    u8* mem2 = T2_READ_PTR(gBattlescriptCurrInstr + 5);
+    const u8 *mem1 = T2_READ_PTR(gBattlescriptCurrInstr + 1);
+    const u8 *mem2 = T2_READ_PTR(gBattlescriptCurrInstr + 5);
     u32 size = T2_READ_8(gBattlescriptCurrInstr + 9);
-    u8* jumpPtr = T2_READ_PTR(gBattlescriptCurrInstr + 10);
+    const u8 *jumpPtr = T2_READ_PTR(gBattlescriptCurrInstr + 10);
 
     u8 i;
     for (i = 0; i < size; i++)
@@ -3594,10 +3593,10 @@ static void Cmd_jumpifarraynotequal(void)
 {
     //Mem1, Mem2, Size, Jump Loc
     u8 equalBytes = 0;
-    u8* mem1 = T2_READ_PTR(gBattlescriptCurrInstr + 1);
-    u8* mem2 = T2_READ_PTR(gBattlescriptCurrInstr + 5);
+    const u8 *mem1 = T2_READ_PTR(gBattlescriptCurrInstr + 1);
+    const u8 *mem2 = T2_READ_PTR(gBattlescriptCurrInstr + 5);
     u32 size = T2_READ_8(gBattlescriptCurrInstr + 9);
-    u8* jumpPtr = T2_READ_PTR(gBattlescriptCurrInstr + 10);
+    const u8 *jumpPtr = T2_READ_PTR(gBattlescriptCurrInstr + 10);
 
     u8 i;
     for (i = 0; i < size; i++)
@@ -3639,7 +3638,7 @@ static void Cmd_subbyte(void)
 static void Cmd_copyarray(void)
 {
     u8* dest = T2_READ_PTR(gBattlescriptCurrInstr + 1);
-    u8* src = T2_READ_PTR(gBattlescriptCurrInstr + 5);
+    const u8 *src = T2_READ_PTR(gBattlescriptCurrInstr + 5);
     s32 size = T2_READ_8(gBattlescriptCurrInstr + 9);
 
     s32 i;
@@ -3654,8 +3653,8 @@ static void Cmd_copyarray(void)
 static void Cmd_copyarraywithindex(void)
 {
     u8* dest = T2_READ_PTR(gBattlescriptCurrInstr + 1);
-    u8* src = T2_READ_PTR(gBattlescriptCurrInstr + 5);
-    u8* index = T2_READ_PTR(gBattlescriptCurrInstr + 9);
+    const u8 *src = T2_READ_PTR(gBattlescriptCurrInstr + 5);
+    const u8 *index = T2_READ_PTR(gBattlescriptCurrInstr + 9);
     s32 size = T2_READ_8(gBattlescriptCurrInstr + 13);
 
     s32 i;
@@ -4030,7 +4029,7 @@ void atk49_moveend(void)
     else
         holdEffectAtk = GetItemHoldEffect(gBattleMons[gBattlerAttacker].item);
 
-    choicedMoveAtk = &((u16*)(gSharedMem + BSTRUCT_OFF(choicedMove)))[gBattlerAttacker];
+    choicedMoveAtk = &gBattleStruct->choicedMove[gBattlerAttacker];
     GET_MOVE_TYPE(gCurrentMove, moveType);
 
     do
@@ -4188,7 +4187,7 @@ void atk49_moveend(void)
                 gLastPrintedMoves[gBattlerAttacker] = gChosenMove;
 
             if (!(gAbsentBattlerFlags & gBitTable[gBattlerAttacker])
-                && !(gSharedMem[BSTRUCT_OFF(absentBattlerFlags)] & gBitTable[gBattlerAttacker])
+                && !(gBattleStruct->absentBattlerFlags & gBitTable[gBattlerAttacker])
                 && gBattleMoves[gChosenMove].effect != EFFECT_BATON_PASS)
             {
                 if (gHitMarker & HITMARKER_OBEYS)
@@ -4225,7 +4224,7 @@ void atk49_moveend(void)
             gBattleStruct->moveendState++;
             break;
         case MOVEEND_MIRROR_MOVE:
-            if (!(gAbsentBattlerFlags & gBitTable[gBattlerAttacker]) && !(gSharedMem[BSTRUCT_OFF(absentBattlerFlags)] & gBitTable[gBattlerAttacker]))
+            if (!(gAbsentBattlerFlags & gBitTable[gBattlerAttacker]) && !(gBattleStruct->absentBattlerFlags & gBitTable[gBattlerAttacker]))
             {
                 if (gBattleMoves[gChosenMove].flags & FLAG_MIRROR_MOVE_AFFECTED && gHitMarker & HITMARKER_OBEYS
                  && gBattlerAttacker != gBattlerTarget && !(gHitMarker & HITMARKER_FAINTED(gBattlerTarget))
@@ -4979,8 +4978,8 @@ static void Cmd_returntoball(void)
 
 static void Cmd_handlelearnnewmove(void)
 {
-    u8* learnedMovePtr = T1_READ_PTR(gBattlescriptCurrInstr + 1);
-    u8* nothingToLearnPtr = T1_READ_PTR(gBattlescriptCurrInstr + 5);
+    const u8 *learnedMovePtr = T1_READ_PTR(gBattlescriptCurrInstr + 1);
+    const u8 *nothingToLearnPtr = T1_READ_PTR(gBattlescriptCurrInstr + 5);
 
     u16 learnMove = MonTryLearningNewMove(&gPlayerParty[gBattleStruct->expGetterMonId], T2_READ_8(gBattlescriptCurrInstr + 9));
     while (learnMove == MON_ALREADY_KNOWS_MOVE)
@@ -5888,7 +5887,7 @@ static void Cmd_setatkhptozero(void)
 
 static void Cmd_jumpifnexttargetvalid(void) //used by intimidate to loop through all targets
 {
-    u8* jumpPtr = T1_READ_PTR(gBattlescriptCurrInstr + 1);
+    const u8 *jumpPtr = T1_READ_PTR(gBattlescriptCurrInstr + 1);
 
     if (gBattleTypeFlags & BATTLE_TYPE_DOUBLE)
     {
@@ -5911,7 +5910,7 @@ static void Cmd_jumpifnexttargetvalid(void) //used by intimidate to loop through
 
 static void Cmd_tryhealhalfhealth(void)
 {
-    u8* failPtr = T1_READ_PTR(gBattlescriptCurrInstr + 1);
+    const u8 *failPtr = T1_READ_PTR(gBattlescriptCurrInstr + 1);
 
     if (T2_READ_8(gBattlescriptCurrInstr + 5) == BS_ATTACKER)
         gBattlerTarget = gBattlerAttacker;
@@ -6052,7 +6051,7 @@ static void Cmd_manipulatedamage(void)
 
 static void Cmd_trysetrest(void)
 {
-    u8* failJump = T1_READ_PTR(gBattlescriptCurrInstr + 1);
+    const u8 *failJump = T1_READ_PTR(gBattlescriptCurrInstr + 1);
     gActiveBattler = gBattlerTarget = gBattlerAttacker;
     gBattleMoveDamage = gBattleMons[gBattlerTarget].maxHP * (-1);
     if (gBattleMons[gBattlerTarget].hp == gBattleMons[gBattlerTarget].maxHP)
@@ -6073,7 +6072,7 @@ static void Cmd_trysetrest(void)
 
 static void Cmd_jumpifnotfirstturn(void)
 {
-    u8* failJump = T1_READ_PTR(gBattlescriptCurrInstr + 1);
+    const u8 *failJump = T1_READ_PTR(gBattlescriptCurrInstr + 1);
 
     if (gDisableStructs[gBattlerAttacker].isFirstTurn)
         gBattlescriptCurrInstr += 5;
@@ -6110,7 +6109,7 @@ bool8 UproarWakeUpCheck(u8 battler)
 
 static void Cmd_jumpifcantmakeasleep(void)
 {
-    u8* jumpPtr = T1_READ_PTR(gBattlescriptCurrInstr + 1);
+    const u8 *jumpPtr = T1_READ_PTR(gBattlescriptCurrInstr + 1);
     if (UproarWakeUpCheck(gBattlerTarget))
         gBattlescriptCurrInstr = jumpPtr;
     else if (gBattleMons[gBattlerTarget].ability == ABILITY_INSOMNIA || gBattleMons[gBattlerTarget].ability == ABILITY_VITAL_SPIRIT)
@@ -6144,7 +6143,7 @@ static void Cmd_stockpile(void)
 
 static void Cmd_stockpiletobasedamage(void)
 {
-    u8* jumpPtr = T1_READ_PTR(gBattlescriptCurrInstr + 1);
+    const u8 *jumpPtr = T1_READ_PTR(gBattlescriptCurrInstr + 1);
     if (gDisableStructs[gBattlerAttacker].stockpileCounter == 0)
     {
         gBattlescriptCurrInstr = jumpPtr;
@@ -6169,7 +6168,7 @@ static void Cmd_stockpiletobasedamage(void)
 
 static void Cmd_stockpiletohpheal(void)
 {
-    u8* jumpPtr = T1_READ_PTR(gBattlescriptCurrInstr + 1);
+    const u8 *jumpPtr = T1_READ_PTR(gBattlescriptCurrInstr + 1);
     if (gDisableStructs[gBattlerAttacker].stockpileCounter == 0)
     {
         gBattlescriptCurrInstr = jumpPtr;
@@ -6378,7 +6377,7 @@ static u8 ChangeStatBuffs(s8 statValue, u8 statId, u8 flags, const u8 *BS_ptr)
 
 static void Cmd_statbuffchange(void)
 {
-    u8* jumpPtr = T1_READ_PTR(gBattlescriptCurrInstr + 2);
+    const u8 *jumpPtr = T1_READ_PTR(gBattlescriptCurrInstr + 2);
     if (ChangeStatBuffs(GET_STAT_BUFF_VALUE2(gBattleStruct->statChanger), GET_STAT_BUFF_ID(gBattleStruct->statChanger), T2_READ_8(gBattlescriptCurrInstr + 1), jumpPtr) == STAT_CHANGE_WORKED)
         gBattlescriptCurrInstr += 6;
 }
@@ -6631,11 +6630,15 @@ static void atk92_setlightscreen(void)
     gBattlescriptCurrInstr++;
 }
 
-#ifdef NOTMATCHING
 static void atk93_tryKO(void)
 {
-   if (gBattleMons[gBattlerTarget].item == ITEM_ENIGMA_BERRY)
-        holdEffect = gEnigmaBerries[gBattlerTarget].holdEffect, param = gEnigmaBerries[gBattlerTarget].holdEffectParam;
+    u8 holdEffect, param;
+
+    if (gBattleMons[gBattlerTarget].item == ITEM_ENIGMA_BERRY)
+    {
+       holdEffect = gEnigmaBerries[gBattlerTarget].holdEffect;
+       param = gEnigmaBerries[gBattlerTarget].holdEffectParam;
+    }
     else
     {
         holdEffect = GetItemHoldEffect(gBattleMons[gBattlerTarget].item);
@@ -6646,7 +6649,7 @@ static void atk93_tryKO(void)
 
     if (holdEffect == HOLD_EFFECT_FOCUS_BAND && (Random() % 100) < param)
     {
-        RecordItemEffectBattle(gBattlerTarget, holdEffect);
+        RecordItemEffectBattle(gBattlerTarget, HOLD_EFFECT_FOCUS_BAND);
         gSpecialStatuses[gBattlerTarget].focusBanded = 1;
     }
 
@@ -6654,392 +6657,61 @@ static void atk93_tryKO(void)
     {
         gMoveResultFlags |= MOVE_RESULT_MISSED;
         gLastUsedAbility = ABILITY_STURDY;
-        gBattlescriptCurrInstr = x;
+        gBattlescriptCurrInstr = BattleScript_SturdyPreventsOHKO;
         RecordAbilityBattle(gBattlerTarget, ABILITY_STURDY);
-        return;
-    }
-
-    if (!(gStatuses3[gBattlerTarget] & STATUS3_ALWAYS_HITS))
-    {
-        u16 to_cmp = gBattleMons[gBattlerAttacker].level - gBattleMons[gBattlerTarget].level + gBattleMoves[gCurrentMove].accuracy;
-        if (Random() % 0x64 + 1 < to_cmp || gBattleMons[gBattlerAttacker].level < gBattleMons[gBattlerTarget].level)
-        {
-            goto MOVE_RESULT_MISSED_LABEL;
-        }
     }
     else
     {
-        if (gDisableStructs[gBattlerTarget].battlerWithSureHit != gBattlerAttacker || gBattleMons[gBattlerAttacker].level < gBattleMons[gBattlerTarget].level)
+        u16 chance;
+        if (!(gStatuses3[gBattlerTarget] & STATUS3_ALWAYS_HITS))
         {
-
+            chance = gBattleMoves[gCurrentMove].accuracy + (gBattleMons[gBattlerAttacker].level - gBattleMons[gBattlerTarget].level);
+            if (Random() % 100 + 1 < chance && gBattleMons[gBattlerAttacker].level >= gBattleMons[gBattlerTarget].level)
+                chance = TRUE;
+            else
+                chance = FALSE;
+        }
+        else if (gDisableStructs[gBattlerTarget].battlerWithSureHit == gBattlerAttacker
+                 && gBattleMons[gBattlerAttacker].level >= gBattleMons[gBattlerTarget].level)
+        {
+            chance = TRUE;
+        }
+        else
+        {
+            // Ruby does not retry for a different sure-hit source.
+            chance = FALSE;
+        }
+        if (chance)
+        {
+            if (gProtectStructs[gBattlerTarget].endured)
+            {
+                gBattleMoveDamage = gBattleMons[gBattlerTarget].hp - 1;
+                gMoveResultFlags |= MOVE_RESULT_FOE_ENDURED;
+            }
+            else if (gSpecialStatuses[gBattlerTarget].focusBanded)
+            {
+                gBattleMoveDamage = gBattleMons[gBattlerTarget].hp - 1;
+                gMoveResultFlags |= MOVE_RESULT_FOE_HUNG_ON;
+                gLastUsedItem = gBattleMons[gBattlerTarget].item;
+            }
+            else
+            {
+                gBattleMoveDamage = gBattleMons[gBattlerTarget].hp;
+                gMoveResultFlags |= MOVE_RESULT_ONE_HIT_KO;
+            }
+            gBattlescriptCurrInstr += 5;
+        }
+        else
+        {
+            gMoveResultFlags |= MOVE_RESULT_MISSED;
+            if (gBattleMons[gBattlerAttacker].level >= gBattleMons[gBattlerTarget].level)
+                gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_KO_MISS;
+            else
+                gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_KO_UNAFFECTED;
+            gBattlescriptCurrInstr = T1_READ_PTR(gBattlescriptCurrInstr + 1);
         }
     }
-
-MOVE_RESULT_MISSED_LABEL:
-    gBattleTypeFlags |= MOVE_RESULT_MISSED;
-    if (gBattleMons[gBattlerAttacker].level < gBattleMons[gBattlerTarget].level)
-        gBattleCommunication[MULTISTRING_CHOOSER] = 1;
-    else
-        gBattleCommunication[MULTISTRING_CHOOSER] = 0;
-    gBattlescriptCurrInstr = T1_READ_PTR(gBattlescriptCurrInstr + 1);
 }
-
-#else
-// Expand shared constants inside the native inline assembly.
-#define ASM_CONSTANT_(value) #value
-#define ASM_CONSTANT(value) ASM_CONSTANT_(value)
-
-__attribute((naked))
-static void atk93_tryKO(void)
-{
-    asm(".syntax unified\n\
-        push {r4-r7,lr}\n\
-    mov r7, r10\n\
-    mov r6, r9\n\
-    mov r5, r8\n\
-    push {r5-r7}\n\
-    ldr r7, _08026BA8 @ =gBattleMons\n\
-    ldr r6, _08026BAC @ =gBattlerTarget\n\
-    ldrb r2, [r6]\n\
-    movs r5, 0x58\n\
-    adds r0, r2, 0\n\
-    muls r0, r5\n\
-    adds r1, r0, r7\n\
-    ldrh r0, [r1, 0x2E]\n\
-    cmp r0, " ASM_CONSTANT(ITEM_ENIGMA_BERRY) "\n\
-    bne _08026BB4\n\
-    ldr r1, _08026BB0 @ =gEnigmaBerries\n\
-    lsls r0, r2, 3\n\
-    subs r0, r2\n\
-    lsls r0, 2\n\
-    adds r0, r1\n\
-    ldrb r4, [r0, 0x7]\n\
-    ldrb r6, [r0, 0x1A]\n\
-    b _08026BCE\n\
-    .align 2, 0\n\
-_08026BA8: .4byte gBattleMons\n\
-_08026BAC: .4byte gBattlerTarget\n\
-_08026BB0: .4byte gEnigmaBerries\n\
-_08026BB4:\n\
-    ldrh r0, [r1, 0x2E]\n\
-    bl GetItemHoldEffect\n\
-    lsls r0, 24\n\
-    lsrs r4, r0, 24\n\
-    ldrb r0, [r6]\n\
-    muls r0, r5\n\
-    adds r0, r7\n\
-    ldrh r0, [r0, 0x2E]\n\
-    bl GetItemHoldEffectParam\n\
-    lsls r0, 24\n\
-    lsrs r6, r0, 24\n\
-_08026BCE:\n\
-    ldr r1, _08026C4C @ =gPotentialItemEffectBattler\n\
-    ldr r5, _08026C50 @ =gBattlerTarget\n\
-    ldrb r0, [r5]\n\
-    strb r0, [r1]\n\
-    cmp r4, " ASM_CONSTANT(HOLD_EFFECT_FOCUS_BAND) "\n\
-    bne _08026C0C\n\
-    bl Random\n\
-    lsls r0, 16\n\
-    lsrs r0, 16\n\
-    movs r1, 0x64\n\
-    bl __umodsi3\n\
-    lsls r0, 16\n\
-    lsrs r0, 16\n\
-    cmp r0, r6\n\
-    bcs _08026C0C\n\
-    ldrb r0, [r5]\n\
-    movs r1, " ASM_CONSTANT(HOLD_EFFECT_FOCUS_BAND) "\n\
-    bl RecordItemEffectBattle\n\
-    ldr r2, _08026C54 @ =gSpecialStatuses\n\
-    ldrb r1, [r5]\n\
-    lsls r0, r1, 2\n\
-    adds r0, r1\n\
-    lsls r0, 2\n\
-    adds r0, r2\n\
-    ldrb r1, [r0]\n\
-    movs r2, 0x80\n\
-    orrs r1, r2\n\
-    strb r1, [r0]\n\
-_08026C0C:\n\
-    ldr r0, _08026C58 @ =gBattleMons\n\
-    mov r8, r0\n\
-    ldr r1, _08026C50 @ =gBattlerTarget\n\
-    ldrb r2, [r1]\n\
-    movs r6, 0x58\n\
-    adds r0, r2, 0\n\
-    muls r0, r6\n\
-    mov r3, r8\n\
-    adds r5, r0, r3\n\
-    adds r0, r5, 0\n\
-    adds r0, 0x20\n\
-    ldrb r3, [r0]\n\
-    mov r10, r8\n\
-    cmp r3, " ASM_CONSTANT(ABILITY_STURDY) "\n\
-    bne _08026C6C\n\
-    ldr r2, _08026C5C @ =gMoveResultFlags\n\
-    ldrb r0, [r2]\n\
-    movs r1, " ASM_CONSTANT(MOVE_RESULT_MISSED) "\n\
-    orrs r0, r1\n\
-    strb r0, [r2]\n\
-    ldr r0, _08026C60 @ =gLastUsedAbility\n\
-    strb r3, [r0]\n\
-    ldr r1, _08026C64 @ =gBattlescriptCurrInstr\n\
-    ldr r0, _08026C68 @ =BattleScript_SturdyPreventsOHKO\n\
-    str r0, [r1]\n\
-    ldr r1, _08026C50 @ =gBattlerTarget\n\
-    ldrb r0, [r1]\n\
-    movs r1, " ASM_CONSTANT(ABILITY_STURDY) "\n\
-    bl RecordAbilityBattle\n\
-    b _08026E40\n\
-    .align 2, 0\n\
-_08026C4C: .4byte gPotentialItemEffectBattler\n\
-_08026C50: .4byte gBattlerTarget\n\
-_08026C54: .4byte gSpecialStatuses\n\
-_08026C58: .4byte gBattleMons\n\
-_08026C5C: .4byte gMoveResultFlags\n\
-_08026C60: .4byte gLastUsedAbility\n\
-_08026C64: .4byte gBattlescriptCurrInstr\n\
-_08026C68: .4byte BattleScript_SturdyPreventsOHKO\n\
-_08026C6C:\n\
-    ldr r1, _08026CE0 @ =gStatuses3\n\
-    lsls r0, r2, 2\n\
-    adds r0, r1\n\
-    ldr r0, [r0]\n\
-    movs r1, " ASM_CONSTANT(STATUS3_ALWAYS_HITS) "\n\
-    ands r0, r1\n\
-    cmp r0, 0\n\
-    bne _08026CF4\n\
-    ldr r1, _08026CE4 @ =gBattleMoves\n\
-    ldr r0, _08026CE8 @ =gCurrentMove\n\
-    ldrh r0, [r0]\n\
-    lsls r2, r0, 1\n\
-    adds r2, r0\n\
-    lsls r2, 2\n\
-    adds r2, r1\n\
-    ldr r7, _08026CEC @ =gBattlerAttacker\n\
-    ldrb r0, [r7]\n\
-    muls r0, r6\n\
-    add r0, r10\n\
-    adds r0, 0x2A\n\
-    ldrb r0, [r0]\n\
-    adds r1, r5, 0\n\
-    adds r1, 0x2A\n\
-    ldrb r1, [r1]\n\
-    subs r0, r1\n\
-    ldrb r2, [r2, 0x3]\n\
-    adds r0, r2\n\
-    lsls r0, 16\n\
-    lsrs r4, r0, 16\n\
-    bl Random\n\
-    lsls r0, 16\n\
-    lsrs r0, 16\n\
-    movs r1, 0x64\n\
-    bl __umodsi3\n\
-    lsls r0, 16\n\
-    lsrs r0, 16\n\
-    adds r0, 0x1\n\
-    cmp r0, r4\n\
-    bge _08026CDC\n\
-    ldrb r0, [r7]\n\
-    adds r1, r0, 0\n\
-    muls r1, r6\n\
-    add r1, r10\n\
-    adds r1, 0x2A\n\
-    ldr r2, _08026CF0 @ =gBattlerTarget\n\
-    ldrb r0, [r2]\n\
-    muls r0, r6\n\
-    add r0, r10\n\
-    adds r0, 0x2A\n\
-    ldrb r1, [r1]\n\
-    movs r4, " ASM_CONSTANT(TRUE) "\n\
-    ldrb r0, [r0]\n\
-    cmp r1, r0\n\
-    bcs _08026D20\n\
-_08026CDC:\n\
-    mov r10, r8\n\
-    b _08026DE0\n\
-    .align 2, 0\n\
-_08026CE0: .4byte gStatuses3\n\
-_08026CE4: .4byte gBattleMoves\n\
-_08026CE8: .4byte gCurrentMove\n\
-_08026CEC: .4byte gBattlerAttacker\n\
-_08026CF0: .4byte gBattlerTarget\n\
-_08026CF4:\n\
-    ldr r0, _08026D4C @ =gDisableStructs\n\
-    lsls r1, r2, 3\n\
-    subs r1, r2\n\
-    lsls r1, 2\n\
-    adds r1, r0\n\
-    ldr r2, _08026D50 @ =gBattlerAttacker\n\
-    ldrb r0, [r1, 0x15]\n\
-    movs r4, " ASM_CONSTANT(FALSE) "\n\
-    ldrb r3, [r2]\n\
-    cmp r0, r3\n\
-    bne _08026D20\n\
-    ldrb r0, [r2]\n\
-    muls r0, r6\n\
-    add r0, r10\n\
-    adds r0, 0x2A\n\
-    adds r1, r5, 0\n\
-    adds r1, 0x2A\n\
-    ldrb r0, [r0]\n\
-    ldrb r1, [r1]\n\
-    cmp r0, r1\n\
-    bcc _08026D20\n\
-    movs r4, " ASM_CONSTANT(TRUE) "\n\
-_08026D20:\n\
-    cmp r4, 0\n\
-    beq _08026DE0\n\
-    ldr r0, _08026D54 @ =gProtectStructs\n\
-    ldr r1, _08026D58 @ =gBattlerTarget\n\
-    ldrb r2, [r1]\n\
-    lsls r1, r2, 4\n\
-    adds r1, r0\n\
-    ldrb r0, [r1]\n\
-    lsls r0, 30\n\
-    cmp r0, 0\n\
-    bge _08026D64\n\
-    ldr r1, _08026D5C @ =gBattleMoveDamage\n\
-    movs r0, 0x58\n\
-    muls r0, r2\n\
-    add r0, r10\n\
-    ldrh r0, [r0, 0x28]\n\
-    subs r0, 0x1\n\
-    str r0, [r1]\n\
-    ldr r2, _08026D60 @ =gMoveResultFlags\n\
-    ldrb r0, [r2]\n\
-    movs r1, " ASM_CONSTANT(MOVE_RESULT_FOE_ENDURED) "\n\
-    b _08026DC6\n\
-    .align 2, 0\n\
-_08026D4C: .4byte gDisableStructs\n\
-_08026D50: .4byte gBattlerAttacker\n\
-_08026D54: .4byte gProtectStructs\n\
-_08026D58: .4byte gBattlerTarget\n\
-_08026D5C: .4byte gBattleMoveDamage\n\
-_08026D60: .4byte gMoveResultFlags\n\
-_08026D64:\n\
-    ldr r0, _08026DA0 @ =gSpecialStatuses\n\
-    lsls r1, r2, 2\n\
-    adds r1, r2\n\
-    lsls r1, 2\n\
-    adds r1, r0\n\
-    ldrb r0, [r1]\n\
-    lsrs r0, 7\n\
-    cmp r0, 0\n\
-    beq _08026DB4\n\
-    ldr r1, _08026DA4 @ =gBattleMoveDamage\n\
-    movs r3, 0x58\n\
-    adds r0, r2, 0\n\
-    muls r0, r3\n\
-    add r0, r10\n\
-    ldrh r0, [r0, 0x28]\n\
-    subs r0, 0x1\n\
-    str r0, [r1]\n\
-    ldr r2, _08026DA8 @ =gMoveResultFlags\n\
-    ldrb r0, [r2]\n\
-    movs r1, " ASM_CONSTANT(MOVE_RESULT_FOE_HUNG_ON) "\n\
-    orrs r0, r1\n\
-    strb r0, [r2]\n\
-    ldr r1, _08026DAC @ =gLastUsedItem\n\
-    ldr r2, _08026DB0 @ =gBattlerTarget\n\
-    ldrb r0, [r2]\n\
-    muls r0, r3\n\
-    add r0, r10\n\
-    ldrh r0, [r0, 0x2E]\n\
-    strh r0, [r1]\n\
-    b _08026DCA\n\
-    .align 2, 0\n\
-_08026DA0: .4byte gSpecialStatuses\n\
-_08026DA4: .4byte gBattleMoveDamage\n\
-_08026DA8: .4byte gMoveResultFlags\n\
-_08026DAC: .4byte gLastUsedItem\n\
-_08026DB0: .4byte gBattlerTarget\n\
-_08026DB4:\n\
-    ldr r1, _08026DD4 @ =gBattleMoveDamage\n\
-    movs r0, 0x58\n\
-    muls r0, r2\n\
-    add r0, r10\n\
-    ldrh r0, [r0, 0x28]\n\
-    str r0, [r1]\n\
-    ldr r2, _08026DD8 @ =gMoveResultFlags\n\
-    ldrb r0, [r2]\n\
-    movs r1, " ASM_CONSTANT(MOVE_RESULT_ONE_HIT_KO) "\n\
-_08026DC6:\n\
-    orrs r0, r1\n\
-    strb r0, [r2]\n\
-_08026DCA:\n\
-    ldr r1, _08026DDC @ =gBattlescriptCurrInstr\n\
-    ldr r0, [r1]\n\
-    adds r0, 0x5\n\
-    str r0, [r1]\n\
-    b _08026E40\n\
-    .align 2, 0\n\
-_08026DD4: .4byte gBattleMoveDamage\n\
-_08026DD8: .4byte gMoveResultFlags\n\
-_08026DDC: .4byte gBattlescriptCurrInstr\n\
-_08026DE0:\n\
-    ldr r2, _08026E10 @ =gMoveResultFlags\n\
-    ldrb r0, [r2]\n\
-    movs r1, " ASM_CONSTANT(MOVE_RESULT_MISSED) "\n\
-    orrs r0, r1\n\
-    strb r0, [r2]\n\
-    ldr r0, _08026E14 @ =gBattlerAttacker\n\
-    ldrb r0, [r0]\n\
-    movs r2, 0x58\n\
-    adds r1, r0, 0\n\
-    muls r1, r2\n\
-    add r1, r10\n\
-    adds r1, 0x2A\n\
-    ldr r3, _08026E18 @ =gBattlerTarget\n\
-    ldrb r0, [r3]\n\
-    muls r0, r2\n\
-    add r0, r10\n\
-    adds r0, 0x2A\n\
-    ldrb r1, [r1]\n\
-    ldrb r0, [r0]\n\
-    cmp r1, r0\n\
-    bcc _08026E20\n\
-    ldr r1, _08026E1C @ =gBattleCommunication\n\
-    movs r0, " ASM_CONSTANT(B_MSG_KO_MISS) "\n\
-    b _08026E24\n\
-    .align 2, 0\n\
-_08026E10: .4byte gMoveResultFlags\n\
-_08026E14: .4byte gBattlerAttacker\n\
-_08026E18: .4byte gBattlerTarget\n\
-_08026E1C: .4byte gBattleCommunication\n\
-_08026E20:\n\
-    ldr r1, _08026E50 @ =gBattleCommunication\n\
-    movs r0, " ASM_CONSTANT(B_MSG_KO_UNAFFECTED) "\n\
-_08026E24:\n\
-    strb r0, [r1, " ASM_CONSTANT(MULTISTRING_CHOOSER) "]\n\
-    ldr r3, _08026E54 @ =gBattlescriptCurrInstr\n\
-    ldr r2, [r3]\n\
-    ldrb r1, [r2, 0x1]\n\
-    ldrb r0, [r2, 0x2]\n\
-    lsls r0, 8\n\
-    orrs r1, r0\n\
-    ldrb r0, [r2, 0x3]\n\
-    lsls r0, 16\n\
-    orrs r1, r0\n\
-    ldrb r0, [r2, 0x4]\n\
-    lsls r0, 24\n\
-    orrs r1, r0\n\
-    str r1, [r3]\n\
-_08026E40:\n\
-    pop {r3-r5}\n\
-    mov r8, r3\n\
-    mov r9, r4\n\
-    mov r10, r5\n\
-    pop {r4-r7}\n\
-    pop {r0}\n\
-    bx r0\n\
-    .align 2, 0\n\
-_08026E50: .4byte gBattleCommunication\n\
-_08026E54: .4byte gBattlescriptCurrInstr\n\
-        .syntax divided");
-}
-#endif // NOTMATCHING
 
 static void Cmd_damagetohalftargethp(void) //super fang
 {
@@ -8502,7 +8174,7 @@ static void atkD2_tryswapitems(void)
         else {
             u16 oldItemAtk, *newItemAtk;
 
-            newItemAtk = (u16 *)(gBattleStruct->changedItems + gBattlerAttacker);
+            newItemAtk = &gBattleStruct->changedItems[gBattlerAttacker];
             oldItemAtk = gBattleMons[gBattlerAttacker].item;
             *newItemAtk = gBattleMons[gBattlerTarget].item;
 
@@ -8718,7 +8390,7 @@ static void Cmd_assistattackselect(void)
     s32 chooseableMovesNo = 0;
     struct Pokemon *party;
     s32 monId, moveIndex;
-    u16 *validMoves = (u16 *)&gBattleStruct->assistPossibleMoves;
+    u16 *validMoves = gBattleStruct->assistPossibleMoves;
 
     if (GET_BATTLER_SIDE(gBattlerAttacker) != B_SIDE_PLAYER)
         party = gEnemyParty;
@@ -8963,7 +8635,7 @@ static void Cmd_tryrecycleitem(void)
 {
     u16* usedHeldItem;
     gActiveBattler = gBattlerAttacker;
-    usedHeldItem = ((u16 *)&gSharedMem[BSTRUCT_OFF(usedHeldItems) + gActiveBattler * 2]);
+    usedHeldItem = &gBattleStruct->usedHeldItems[gActiveBattler];
     if (*usedHeldItem && gBattleMons[gActiveBattler].item == ITEM_NONE)
     {
         gLastUsedItem = *usedHeldItem;

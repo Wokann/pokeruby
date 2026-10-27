@@ -31,7 +31,6 @@
 #include "constants/species.h"
 #include "constants/weather.h"
 
-extern const u8* gBattlescriptCurrInstr;
 extern const u16 sSoundMovesTable[];
 
 #define SOUND_MOVES_END 0xFFFF
