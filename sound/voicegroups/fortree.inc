@@ -1,5 +1,4 @@
-	.align 2
-voicegroup_fortree:: @ 84362B8
+voice_group fortree
 	voice_keysplit_all voicegroup_petalburg_drumset
 	voice_keysplit voicegroup_piano_keysplit, keysplit_piano
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0

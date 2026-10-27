@@ -1,5 +1,4 @@
-	.align 2
-voicegroup_poke_center:: @ 843A824
+voice_group poke_center
 	voice_keysplit voicegroup_piano_keysplit, keysplit_piano
 	voice_programmable_wave_alt 60, 0, ProgrammableWaveData_14, 0, 1, 12, 0
 	voice_square_1_alt 60, 0, 0, 0, 1, 1, 9, 0

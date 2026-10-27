@@ -1,5 +1,4 @@
-	.align 2
-voicegroup_slateport:: @ 84467E8
+voice_group slateport
 	voice_keysplit_all voicegroup_rs_drumset
 	voice_keysplit voicegroup_piano_keysplit, keysplit_piano
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0

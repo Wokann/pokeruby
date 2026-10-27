@@ -1,5 +1,4 @@
-	.align 2
-voicegroup_victory_gym_leader:: @ 84342E4
+voice_group victory_gym_leader
 	voice_keysplit_all voicegroup_rs_drumset
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0

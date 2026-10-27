@@ -1,5 +1,4 @@
-	.align 2
-voicegroup_rustboro:: @ 843A224
+voice_group rustboro
 	voice_keysplit_all voicegroup_rs_drumset
 	voice_square_1_alt 60, 0, 0, 1, 0, 2, 0, 1
 	voice_square_1_alt 60, 0, 0, 3, 1, 2, 6, 0

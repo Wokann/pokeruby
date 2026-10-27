@@ -1,5 +1,4 @@
-	.align 2
-voicegroup_weather_groudon:: @ 844A1F0
+voice_group weather_groudon
 	voice_keysplit_all voicegroup_rs_drumset
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0

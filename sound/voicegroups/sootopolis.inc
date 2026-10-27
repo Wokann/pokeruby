@@ -1,5 +1,4 @@
-	.align 2
-voicegroup_sootopolis:: @ 844A7F0
+voice_group sootopolis
 	voice_keysplit_all voicegroup_rs_drumset
 	voice_keysplit voicegroup_piano_keysplit, keysplit_piano
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0

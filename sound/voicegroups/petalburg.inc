@@ -1,5 +1,4 @@
-	.align 2
-voicegroup_petalburg:: @ 8431F98
+voice_group petalburg
 	voice_keysplit_all voicegroup_petalburg_drumset
 	voice_keysplit voicegroup_piano_keysplit, keysplit_piano
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0

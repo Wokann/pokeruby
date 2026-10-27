@@ -1,5 +1,4 @@
-	.align 2
-voicegroup_oldale:: @ 8433138
+voice_group oldale
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0

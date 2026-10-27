@@ -1,5 +1,4 @@
-	.align 2
-voicegroup_hall_of_fame_room:: @ 844B3F0
+voice_group hall_of_fame_room
 	voice_keysplit_all voicegroup_rs_drumset
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0

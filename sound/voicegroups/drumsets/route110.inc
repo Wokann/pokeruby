@@ -1,5 +1,4 @@
-	.align 2
-voicegroup_route110_drumset:: @ 8435FAC
+voice_group route110_drumset
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0

@@ -1,5 +1,4 @@
-	.align 2
-voicegroup_vs_rival:: @ 8450B8C
+voice_group vs_rival
 	voice_keysplit_all voicegroup_rs_drumset
 	voice_keysplit voicegroup_piano_keysplit, keysplit_piano
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0

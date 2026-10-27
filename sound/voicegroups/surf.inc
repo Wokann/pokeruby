@@ -1,5 +1,4 @@
-	.align 2
-voicegroup_surf:: @ 84326F4
+voice_group surf
 	voice_keysplit_all voicegroup_rs_drumset
 	voice_square_2_alt 60, 0, 2, 0, 3, 3, 1
 	voice_square_1_alt 60, 0, 0, 2, 0, 3, 3, 1

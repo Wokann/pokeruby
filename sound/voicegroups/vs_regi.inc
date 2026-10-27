@@ -1,5 +1,4 @@
-	.align 2
-voicegroup_vs_regi:: @ 845019C
+voice_group vs_regi
 	voice_keysplit_all voicegroup_rs_drumset
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0

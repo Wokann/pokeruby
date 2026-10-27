@@ -1,5 +1,4 @@
-	.align 2
-voicegroup_victory_league:: @ 84358F8
+voice_group victory_league
 	voice_keysplit_all voicegroup_rs_drumset
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0

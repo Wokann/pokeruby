@@ -1,5 +1,4 @@
-	.align 2
-voicegroup_encounter_hiker:: @ 844CBF0
+voice_group encounter_hiker
 	voice_keysplit_all voicegroup_rs_drumset
 	voice_keysplit voicegroup_piano_keysplit, keysplit_piano
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
