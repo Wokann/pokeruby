@@ -93,7 +93,7 @@ extern void HandleInputChooseAction(void);
 #endif
 
 extern const u8 Str_821F7B8[];
-extern const u16 gBattleTextboxPalette[];
+extern const u32 gBattleTextboxPalette[];
 extern const struct MonCoords gCastformFrontSpriteCoords[];
 extern const u8 Str_821F7EA[];
 extern const u8 gUnknown_Debug_821F7F3[];

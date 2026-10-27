@@ -5,6 +5,8 @@ extern const u8 gMessageBox_Gfx[];
 
 extern const u32 gVsLettersGfx[];
 extern const u32 gBattleVSFrame_Gfx[];
+extern const u32 gBattleVSFrame_Tilemap[];
+extern const u32 gBattleVSFrame_Pal[];
 
 
 // data/graphics.s
@@ -2813,7 +2815,7 @@ extern const u16 gTradeMenu_Tilemap[];
 extern const u16 gTradeMenuMonBox_Tilemap[];
 extern const u32 gBattleTextboxTiles[];
 extern const u16 gBattleTextboxTilemap[];
-extern const u16 gBattleTextboxPalette[];
+extern const u32 gBattleTextboxPalette[];
 
 extern const u8 gNamingScreenBackButton_Gfx[];
 extern const u8 gNamingScreenOKButton_Gfx[];
@@ -3564,61 +3566,73 @@ extern const u32 gBattleAnimBgTilemap_ScaryFaceContest[];
 extern const u8 gConfetti_Gfx[];
 extern const u8 gConfetti_Pal[];
 
-extern const u8 gBattleEnvironmentTiles_TallGrass[];
-extern const u8 gBattleEnvironmentTilemap_TallGrass[];
-extern const u8 gBattleEnvironmentAnimTiles_TallGrass[];
-extern const u8 gBattleEnvironmentAnimTilemap_TallGrass[];
-extern const u8 gBattleEnvironmentPalette_TallGrass[];
+extern const u32 gBattleEnvironmentTiles_TallGrass[];
+extern const u32 gBattleEnvironmentTilemap_TallGrass[];
+extern const u32 gBattleEnvironmentAnimTiles_TallGrass[];
+extern const u32 gBattleEnvironmentAnimTilemap_TallGrass[];
+extern const u32 gBattleEnvironmentPalette_TallGrass[];
 
-extern const u8 gBattleEnvironmentTiles_LongGrass[];
-extern const u8 gBattleEnvironmentTilemap_LongGrass[];
-extern const u8 gBattleEnvironmentAnimTiles_LongGrass[];
-extern const u8 gBattleEnvironmentAnimTilemap_LongGrass[];
-extern const u8 gBattleEnvironmentPalette_LongGrass[];
+extern const u32 gBattleEnvironmentTiles_LongGrass[];
+extern const u32 gBattleEnvironmentTilemap_LongGrass[];
+extern const u32 gBattleEnvironmentAnimTiles_LongGrass[];
+extern const u32 gBattleEnvironmentAnimTilemap_LongGrass[];
+extern const u32 gBattleEnvironmentPalette_LongGrass[];
 
-extern const u8 gBattleEnvironmentTiles_Sand[];
-extern const u8 gBattleEnvironmentTilemap_Sand[];
-extern const u8 gBattleEnvironmentAnimTiles_Sand[];
-extern const u8 gBattleEnvironmentAnimTilemap_Sand[];
-extern const u8 gBattleEnvironmentPalette_Sand[];
+extern const u32 gBattleEnvironmentTiles_Sand[];
+extern const u32 gBattleEnvironmentTilemap_Sand[];
+extern const u32 gBattleEnvironmentAnimTiles_Sand[];
+extern const u32 gBattleEnvironmentAnimTilemap_Sand[];
+extern const u32 gBattleEnvironmentPalette_Sand[];
 
-extern const u8 gBattleEnvironmentTiles_Underwater[];
-extern const u8 gBattleEnvironmentTilemap_Underwater[];
+extern const u32 gBattleEnvironmentTiles_Underwater[];
+extern const u32 gBattleEnvironmentTilemap_Underwater[];
 extern const u32 gBattleEnvironmentAnimTiles_Underwater[];
 extern const u32 gBattleEnvironmentAnimTilemap_Underwater[];
-extern const u8 gBattleEnvironmentPalette_Underwater[];
+extern const u32 gBattleEnvironmentPalette_Underwater[];
 
 extern const u32 gBattleEnvironmentTiles_Water[];
 extern const u32 gBattleEnvironmentTilemap_Water[];
-extern const u8 gBattleEnvironmentAnimTiles_Water[];
-extern const u8 gBattleEnvironmentAnimTilemap_Water[];
-extern const u8 gBattleEnvironmentPalette_Water[];
+extern const u32 gBattleEnvironmentAnimTiles_Water[];
+extern const u32 gBattleEnvironmentAnimTilemap_Water[];
+extern const u32 gBattleEnvironmentPalette_Water[];
 
-extern const u8 gBattleEnvironmentTiles_PondWater[];
-extern const u8 gBattleEnvironmentTilemap_PondWater[];
-extern const u8 gBattleEnvironmentAnimTiles_PondWater[];
-extern const u8 gBattleEnvironmentAnimTilemap_PondWater[];
-extern const u8 gBattleEnvironmentPalette_PondWater[];
+extern const u32 gBattleEnvironmentTiles_PondWater[];
+extern const u32 gBattleEnvironmentTilemap_PondWater[];
+extern const u32 gBattleEnvironmentAnimTiles_PondWater[];
+extern const u32 gBattleEnvironmentAnimTilemap_PondWater[];
+extern const u32 gBattleEnvironmentPalette_PondWater[];
 
-extern const u8 gBattleEnvironmentTiles_Rock[];
-extern const u8 gBattleEnvironmentTilemap_Rock[];
-extern const u8 gBattleEnvironmentAnimTiles_Rock[];
-extern const u8 gBattleEnvironmentAnimTilemap_Rock[];
-extern const u8 gBattleEnvironmentPalette_Rock[];
+extern const u32 gBattleEnvironmentTiles_Rock[];
+extern const u32 gBattleEnvironmentTilemap_Rock[];
+extern const u32 gBattleEnvironmentAnimTiles_Rock[];
+extern const u32 gBattleEnvironmentAnimTilemap_Rock[];
+extern const u32 gBattleEnvironmentPalette_Rock[];
 
 extern const u32 gBattleEnvironmentTiles_Cave[];
 extern const u32 gBattleEnvironmentTilemap_Cave[];
 extern const u32 gBattleEnvironmentAnimTiles_Cave[];
 extern const u32 gBattleEnvironmentAnimTilemap_Cave[];
-extern const u8 gBattleEnvironmentPalette_Cave[];
+extern const u32 gBattleEnvironmentPalette_Cave[];
 
 extern const u32 gBattleEnvironmentTiles_Building[];
 extern const u32 gBattleEnvironmentTilemap_Building[];
 extern const u32 gBattleEnvironmentAnimTiles_Building[];
 extern const u32 gBattleEnvironmentAnimTilemap_Building[];
-extern const u8 gBattleEnvironmentPalette_Building[];
+extern const u32 gBattleEnvironmentPalette_Building[];
 
-extern const u8 gBattleEnvironmentPalette_Plain[];
+extern const u32 gBattleEnvironmentPalette_Plain[];
+extern const u8 gBattleEnvironmentPalette_BattleTower[];
+extern const u32 gBattleEnvironmentPalette_BuildingGym[];
+extern const u32 gBattleEnvironmentPalette_BuildingLeader[];
+extern const u32 gBattleEnvironmentPalette_Groudon[];
+extern const u32 gBattleEnvironmentPalette_Kyogre[];
+extern const u32 gBattleEnvironmentPalette_StadiumAqua[];
+extern const u32 gBattleEnvironmentPalette_StadiumDrake[];
+extern const u32 gBattleEnvironmentPalette_StadiumGlacia[];
+extern const u32 gBattleEnvironmentPalette_StadiumMagma[];
+extern const u32 gBattleEnvironmentPalette_StadiumPhoebe[];
+extern const u32 gBattleEnvironmentPalette_StadiumSidney[];
+extern const u8 gBattleEnvironmentPalette_StadiumSteven[];
 
 extern const u32 gBattleEnvironmentTiles_Stadium[];
 extern const u32 gBattleEnvironmentTilemap_Stadium[];
