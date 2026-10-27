@@ -1,3 +1,4 @@
+#include "constants/battle_anim.h"
 	.include "asm/macros.inc"
 	.include "constants/constants.inc"
 
@@ -5,4 +6,4 @@
 
 	.align 2
 gFlickeringFootSpriteTemplate:: @ 839310C
-	spr_template 10051, 10051, gOamData_AffineOff_ObjNormal_32x32, gDummySpriteAnimTable, NULL, gDummySpriteAffineAnimTable, AnimTranslateLinearAndFlicker
+	spr_template ANIM_TAG_MONSTER_FOOT, ANIM_TAG_MONSTER_FOOT, gOamData_AffineOff_ObjNormal_32x32, gDummySpriteAnimTable, NULL, gDummySpriteAffineAnimTable, AnimTranslateLinearAndFlicker
