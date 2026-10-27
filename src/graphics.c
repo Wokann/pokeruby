@@ -272,7 +272,7 @@ const u8 gUnusedTilemap_BasicFrame[] = INCBIN_U8("graphics/unused/basic_frame.bi
 const u8 gBattleInterface_BallStatusBarPal[] = INCBIN_U8("graphics/battle_interface/ball_status_bar.gbapal");
 const u8 gBattleInterface_BallDisplayPal[] = INCBIN_U8("graphics/battle_interface/ball_display.gbapal");
 
-const u8 gHealthboxElementsGfxTable[][32] = INCBIN_U8("graphics/battle_interface/healthbox_elements.4bpp");
+const u8 gHealthboxElementsGfxTable[][TILE_SIZE_4BPP] = INCBIN_U8("graphics/battle_interface/healthbox_elements.4bpp");
 
 const u8 Tiles_D129AC[] = INCBIN_U8("graphics/battle_interface/ball_display.4bpp");
 
@@ -897,7 +897,7 @@ asm(".space 352");
 
 const u8 gNamingScreenMenu_Gfx[] = INCBIN_U8("graphics/naming_screen/menu.4bpp");
 
-const u16 gNamingScreenMenu_Pal[][16] =
+const u16 gNamingScreenMenu_Pal[][PLTT_SIZE_4BPP / sizeof(u16)] =
 {
     INCBIN_U16("graphics/naming_screen/menu.gbapal"),
     INCBIN_U16("graphics/naming_screen/page_swap_lower.gbapal"),
@@ -1004,7 +1004,7 @@ const u8 gBerryBlenderMiscPalette[] = INCBIN_U8("graphics/berry_blender/misc.gba
 const u8 gBerryBlenderArrowPalette[] = INCBIN_U8("graphics/berry_blender/arrow.gbapal");
 
 const u16 gTilesetTiles_General[] = INCBIN_U16("data/tilesets/primary/general/tiles.4bpp.lz");
-const u16 gTilesetPalettes_General[][16] = 
+const u16 gTilesetPalettes_General[][PLTT_SIZE_4BPP / sizeof(u16)] =
 {
     INCBIN_U16("data/tilesets/primary/general/palettes/00.gbapal"),
     INCBIN_U16("data/tilesets/primary/general/palettes/01.gbapal"),
@@ -1044,7 +1044,7 @@ const u8 gSlotMachineInfoBox_Tilemap[] = INCBIN_U8("graphics/slot_machine/info_b
 const u8 gUnknown_08E964B8[] = INCBIN_U8("graphics/contest/contest_words.bin");
 const u16 gMonMarkingsMenu_Pal[] = INCBIN_U16("graphics/interface/mon_markings_menu.gbapal");
 
-const u16 gMonIconPalettes[][16] = 
+const u16 gMonIconPalettes[][PLTT_SIZE_4BPP / sizeof(u16)] =
 {
     INCBIN_U16("graphics/pokemon/icon_palettes/icon_palette_0.gbapal"),
     INCBIN_U16("graphics/pokemon/icon_palettes/icon_palette_1.gbapal"),
@@ -1214,7 +1214,7 @@ const u16 gUnused2_Pal[] = INCBIN_U16("graphics/roulette/unused_2.gbapal");
 const u16 gUnused3_Pal[] = INCBIN_U16("graphics/roulette/unused_3.gbapal");
 const u16 gUnused4_Pal[] = INCBIN_U16("graphics/roulette/unused_4.gbapal");
 
-const u16 gTilesetPalettes_Shop[][16] = 
+const u16 gTilesetPalettes_Shop[][PLTT_SIZE_4BPP / sizeof(u16)] =
 {
     INCBIN_U16("data/tilesets/secondary/shop/palettes/00.gbapal"),
     INCBIN_U16("data/tilesets/secondary/shop/palettes/01.gbapal"),
