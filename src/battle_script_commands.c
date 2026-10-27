@@ -1478,7 +1478,7 @@ u8 AI_TypeCalc(u16 move, u16 targetSpecies, u8 targetAbility)
 {
     s32 i = 0;
     u8 flags = 0;
-    u8 type1 = gSpeciesInfo[targetSpecies].type1, type2 = gSpeciesInfo[targetSpecies].type2, moveType;
+    u8 type1 = gSpeciesInfo[targetSpecies].types[0], type2 = gSpeciesInfo[targetSpecies].types[1], moveType;
 
     if (move == MOVE_STRUGGLE)
         return 0;
@@ -4403,8 +4403,8 @@ static void atk4D_switchindataupdate(void)
         monData[i] = gBattleBufferB[gActiveBattler][4 + i];
     }
 
-    gBattleMons[gActiveBattler].types[0] = gSpeciesInfo[gBattleMons[gActiveBattler].species].type1;
-    gBattleMons[gActiveBattler].types[1] = gSpeciesInfo[gBattleMons[gActiveBattler].species].type2;
+    gBattleMons[gActiveBattler].types[0] = gSpeciesInfo[gBattleMons[gActiveBattler].species].types[0];
+    gBattleMons[gActiveBattler].types[1] = gSpeciesInfo[gBattleMons[gActiveBattler].species].types[1];
     gBattleMons[gActiveBattler].ability = GetAbilityBySpecies(gBattleMons[gActiveBattler].species, gBattleMons[gActiveBattler].abilityNum);
 
     // check knocked off item
@@ -8543,9 +8543,9 @@ static void atkE5_pickup(void)
         u16 heldItem = GetMonData(&gPlayerParty[i], MON_DATA_HELD_ITEM);
         u8 ability;
         if (GetMonData(&gPlayerParty[i], MON_DATA_ABILITY_NUM))
-            ability = gSpeciesInfo[species].ability2;
+            ability = gSpeciesInfo[species].abilities[1];
         else
-            ability = gSpeciesInfo[species].ability1;
+            ability = gSpeciesInfo[species].abilities[0];
 
         if (ability == ABILITY_PICKUP && species != 0 && species != SPECIES_EGG && heldItem == 0 && (Random() % 10) == 0)
         {
