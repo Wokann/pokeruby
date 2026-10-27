@@ -35,8 +35,6 @@ extern const u16 sSoundMovesTable[];
 
 #define SOUND_MOVES_END 0xFFFF
 
-u8 GetBattlerMultiplayerId(u8 id);
-u16 GetLinkTrainerFlankId(u8 linkPlayerId);
 
 u8 GetBattlerForBattleScript(u8 caseId)
 {

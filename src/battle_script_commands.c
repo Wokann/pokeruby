@@ -71,8 +71,6 @@ static void TrySetDestinyBondToHappen(void);
 static void CheckWonderGuardAndLevitate(void);
 static u8 AttacksThisTurn(u8 battler, u16 move); //Note: returns 1 if it's a charging turn, otherwise 2
 void UndoEffectsAfterFainting(void);
-u8 GetBattlerMultiplayerId(u8 id);
-u16 GetLinkTrainerFlankId(u8 linkPlayerId);
 //MonTryLearningNewMove teach poke a move
 
 //extern BattleScripts

@@ -27,7 +27,6 @@ extern struct Window gWindowTemplate_Contest_MoveDescription;
 extern void sub_8037A74(void);
 static void SwitchIn_TryShinyAnim(void);
 static void FreeMonSpriteAfterSwitchOutAnim(void);
-extern s32 GetBattlerMultiplayerId(u16);
 static void CompleteOnBattlerSpriteCallbackDummy(void);
 extern void sub_80375B4(void);
 static void HideHealthboxAfterMonFaint(void);

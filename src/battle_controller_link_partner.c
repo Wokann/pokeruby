@@ -24,7 +24,6 @@
 
 extern struct Window gWindowTemplate_Contest_MoveDescription;
 
-extern s32 GetBattlerMultiplayerId(u16 id);
 
 // this file's functions
 

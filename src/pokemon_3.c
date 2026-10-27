@@ -452,94 +452,70 @@ u16 SpeciesToCryId(u16 species)
 #define LAST_SPOT_COLOR  3
 #define SPOT_COLOR_ADJUSTMENT 4
 
+#define TRY_DRAW_SPOT_PIXEL(pixels, shift) \
+    if (((*(pixels) & (0xF << (shift))) >= (FIRST_SPOT_COLOR << (shift))) \
+     && ((*(pixels) & (0xF << (shift))) <= (LAST_SPOT_COLOR << (shift)))) \
+    { \
+        *(pixels) += (SPOT_COLOR_ADJUSTMENT << (shift)); \
+    }
+
+#define DRAW_SPINDA_SPOTS(personality, dest)                                    \
+{                                                                               \
+    s32 i;                                                                      \
+    for (i = 0; i < (s32)ARRAY_COUNT(gSpindaSpotGraphics); i++)                 \
+    {                                                                           \
+        s32 row;                                                                \
+        u8 x = gSpindaSpotGraphics[i].x + ((personality & 0x0F) - 8);           \
+        u8 y = gSpindaSpotGraphics[i].y + (((personality & 0xF0) >> 4) - 8);    \
+                                                                                \
+        for (row = 0; row < SPINDA_SPOT_HEIGHT; row++)                          \
+        {                                                                       \
+            s32 column;                                                         \
+            s32 spotPixelRow = gSpindaSpotGraphics[i].image[row];               \
+                                                                                \
+            for (column = x; column < x + SPINDA_SPOT_WIDTH; column++)          \
+            {                                                                   \
+                /* Get target pixels on Spinda's sprite */                      \
+                u8 *destPixels = dest + ((column / 8) * TILE_SIZE_4BPP) +       \
+                                        ((column % 8) / 2) +                    \
+                                             ((y / 8) * TILE_SIZE_4BPP * 8) +   \
+                                             ((y % 8) * 4);                     \
+                                                                                \
+                /* Is this pixel in the 16x16 spot image part of the spot? */   \
+                if (spotPixelRow & 1)                                           \
+                {                                                               \
+                    /* destPixels addressess two pixels, alternate which */     \
+                    /* of the two pixels is being considered for drawing */     \
+                    if (column & 1)                                             \
+                    {                                                           \
+                        TRY_DRAW_SPOT_PIXEL(destPixels, 4);                     \
+                    }                                                           \
+                    else                                                        \
+                    {                                                           \
+                        TRY_DRAW_SPOT_PIXEL(destPixels, 0);                     \
+                    }                                                           \
+                }                                                               \
+                                                                                \
+                spotPixelRow >>= 1;                                             \
+            }                                                                   \
+                                                                                \
+            y++;                                                                \
+        }                                                                       \
+                                                                                \
+        personality >>= 8;                                                      \
+    }                                                                           \
+}
+
 static void UNUSED DrawSpindaSpotsUnused(u16 species, u32 personality, u8 *dest)
 {
     if (species == SPECIES_SPINDA && dest != gMonSpriteGfx_Sprite_ptr[B_POSITION_PLAYER_LEFT] && dest != gMonSpriteGfx_Sprite_ptr[B_POSITION_PLAYER_RIGHT])
-    {
-        s32 i;
-        for (i = 0; i < (s32)ARRAY_COUNT(gSpindaSpotGraphics); i++)
-        {
-            s32 row;
-            u8 x = gSpindaSpotGraphics[i].x + ((personality & 0x0F) - 8);
-            u8 y = gSpindaSpotGraphics[i].y + (((personality & 0xF0) >> 4) - 8);
-
-            for (row = 0; row < SPINDA_SPOT_HEIGHT; row++)
-            {
-                s32 column;
-                s32 spotPixelRow = gSpindaSpotGraphics[i].image[row];
-
-                for (column = x; column < x + SPINDA_SPOT_WIDTH; column++)
-                {
-                    u8 *destPixels = dest + ((column / 8) * TILE_SIZE_4BPP) + ((column % 8) / 2) + ((y >> 3) << 8) + ((y & 7) << 2);
-
-                    if (spotPixelRow & 1)
-                    {
-                        if (column & 1)
-                        {
-                            if ((u8)((*destPixels & 0xF0) - (FIRST_SPOT_COLOR << 4)) <= ((LAST_SPOT_COLOR - FIRST_SPOT_COLOR) << 4))
-                                *destPixels += (SPOT_COLOR_ADJUSTMENT << 4);
-                        }
-                        else
-                        {
-                            if ((u8)((*destPixels & 0xF) - FIRST_SPOT_COLOR) <= (LAST_SPOT_COLOR - FIRST_SPOT_COLOR))
-                                *destPixels += SPOT_COLOR_ADJUSTMENT;
-                        }
-                    }
-
-                    spotPixelRow >>= 1;
-                }
-
-                y++;
-            }
-
-            personality >>= 8;
-        }
-    }
+        DRAW_SPINDA_SPOTS(personality, dest);
 }
 
 void DrawSpindaSpots(u16 species, u32 personality, u8 *dest, bool8 isFrontPic)
 {
     if (species == SPECIES_SPINDA && isFrontPic)
-    {
-        s32 i;
-        for (i = 0; i < (s32)ARRAY_COUNT(gSpindaSpotGraphics); i++)
-        {
-            s32 row;
-            u8 x = gSpindaSpotGraphics[i].x + ((personality & 0x0F) - 8);
-            u8 y = gSpindaSpotGraphics[i].y + (((personality & 0xF0) >> 4) - 8);
-
-            for (row = 0; row < SPINDA_SPOT_HEIGHT; row++)
-            {
-                s32 column;
-                s32 spotPixelRow = gSpindaSpotGraphics[i].image[row];
-
-                for (column = x; column < x + SPINDA_SPOT_WIDTH; column++)
-                {
-                    u8 *destPixels = dest + ((column / 8) * TILE_SIZE_4BPP) + ((column % 8) / 2) + ((y >> 3) << 8) + ((y & 7) << 2);
-
-                    if (spotPixelRow & 1)
-                    {
-                        if (column & 1)
-                        {
-                            if ((u8)((*destPixels & 0xF0) - (FIRST_SPOT_COLOR << 4)) <= ((LAST_SPOT_COLOR - FIRST_SPOT_COLOR) << 4))
-                                *destPixels += (SPOT_COLOR_ADJUSTMENT << 4);
-                        }
-                        else
-                        {
-                            if ((u8)((*destPixels & 0xF) - FIRST_SPOT_COLOR) <= (LAST_SPOT_COLOR - FIRST_SPOT_COLOR))
-                                *destPixels += SPOT_COLOR_ADJUSTMENT;
-                        }
-                    }
-
-                    spotPixelRow >>= 1;
-                }
-
-                y++;
-            }
-
-            personality >>= 8;
-        }
-    }
+        DRAW_SPINDA_SPOTS(personality, dest);
 }
 
 void EvolutionRenameMon(struct Pokemon *mon, u16 oldSpecies, u16 newSpecies)
@@ -557,35 +533,35 @@ void EvolutionRenameMon(struct Pokemon *mon, u16 oldSpecies, u16 newSpecies)
 #endif
 }
 
-bool8 GetPlayerFlankId(void)
+u8 GetPlayerFlankId(void)
 {
-    bool8 flankId = FALSE;
+    u8 flankId = 0;
     switch (gLinkPlayers[GetMultiplayerId()].id)
     {
     case 0:
     case 3:
-        flankId = FALSE;
+        flankId = 0;
         break;
     case 1:
     case 2:
-        flankId = TRUE;
+        flankId = 1;
         break;
     }
     return flankId;
 }
 
-bool8 GetLinkTrainerFlankId(u8 linkPlayerId)
+u16 GetLinkTrainerFlankId(u8 linkPlayerId)
 {
-    bool8 flankId = FALSE;
+    u16 flankId = 0;
     switch (gLinkPlayers[linkPlayerId].id)
     {
     case 0:
     case 3:
-        flankId = FALSE;
+        flankId = 0;
         break;
     case 1:
     case 2:
-        flankId = TRUE;
+        flankId = 1;
         break;
     }
     return flankId;
@@ -607,24 +583,28 @@ u8 GetTrainerEncounterMusicId(u16 trainerOpponentId)
 
 u16 ModifyStatByNature(u8 nature, u16 stat, u8 statIndex)
 {
-    if (statIndex < STAT_ATK || statIndex > NUM_NATURE_STATS)
-    {
-        // should just be "return stat", but it wouldn't match without this
-        u16 retVal = stat;
-        retVal++;
-        retVal--;
-        return retVal;
-    }
+    u16 retVal;
+
+    // Don't modify HP, Accuracy, or Evasion by nature
+    if (statIndex <= STAT_HP || statIndex > NUM_NATURE_STATS)
+        return stat;
 
     switch (gNatureStatTable[nature][statIndex - 1])
     {
     case 1:
-        return (u16)(stat * 110) / 100;
+        retVal = stat * 110;
+        retVal /= 100;
+        break;
     case -1:
-        return (u16)(stat * 90) / 100;
+        retVal = stat * 90;
+        retVal /= 100;
+        break;
+    default:
+        retVal = stat;
+        break;
     }
 
-    return stat;
+    return retVal;
 }
 
 // Friendship deltas. Each event has 3 separate values, depending on the mon's
@@ -707,7 +687,7 @@ void MonGainEVs(struct Pokemon *mon, u16 defeatedSpecies)
     u16 totalEVs = 0;
     u16 heldItem;
     u8 holdEffect;
-    int i;
+    int i, multiplier;
 
     for (i = 0; i < NUM_STATS; i++)
     {
@@ -717,15 +697,10 @@ void MonGainEVs(struct Pokemon *mon, u16 defeatedSpecies)
 
     for (i = 0; i < NUM_STATS; i++)
     {
-        u8 hasHadPokerus;
-        int multiplier;
-
         if (totalEVs >= MAX_TOTAL_EVS)
             break;
 
-        hasHadPokerus = CheckPartyHasHadPokerus(mon, 0);
-
-        if (hasHadPokerus)
+        if (CheckPartyHasHadPokerus(mon, 0))
             multiplier = 2;
         else
             multiplier = 1;
@@ -753,7 +728,6 @@ void MonGainEVs(struct Pokemon *mon, u16 defeatedSpecies)
         }
 
         heldItem = GetMonData(mon, MON_DATA_HELD_ITEM, 0);
-
         if (heldItem == ITEM_ENIGMA_BERRY)
         {
             if (gMain.inBattle)
@@ -805,14 +779,10 @@ void RandomlyGivePartyPokerus(struct Pokemon *party)
 
         do
         {
-            do
-            {
-                rnd = Random() % PARTY_SIZE;
-                mon = &party[rnd];
-            }
-            while (!GetMonData(mon, MON_DATA_SPECIES, 0));
+            rnd = Random() % PARTY_SIZE;
+            mon = &party[rnd];
         }
-        while (GetMonData(mon, MON_DATA_IS_EGG, 0));
+        while (!GetMonData(mon, MON_DATA_SPECIES, 0) || GetMonData(mon, MON_DATA_IS_EGG, 0));
 
         if (!(CheckPartyHasHadPokerus(party, gBitTable[rnd])))
         {
@@ -965,15 +935,26 @@ u32 CanMonLearnTMHM(struct Pokemon *mon, u8 tm)
     {
         return 0;
     }
-    else if (tm < 32)
+
+    // Fewer than 64 moves, use GF's method (for matching).
+    if (sizeof(struct TMHMLearnset) <= 8)
     {
-        u32 mask = 1 << tm;
-        return gTMHMLearnsets[species].as_u32s[0] & mask;
+        if (tm < 32)
+        {
+            u32 mask = 1 << tm;
+            return gTMHMLearnsets[species].as_u32s[0] & mask;
+        }
+        else
+        {
+            u32 mask = 1 << (tm - 32);
+            return gTMHMLearnsets[species].as_u32s[1] & mask;
+        }
     }
     else
     {
-        u32 mask = 1 << (tm - 32);
-        return gTMHMLearnsets[species].as_u32s[1] & mask;
+        u32 index = tm / 32;
+        u32 mask = 1 << (tm % 32);
+        return gTMHMLearnsets[species].as_u32s[index] & mask;
     }
 }
 

@@ -175,7 +175,6 @@ static void ChooseMoveUsedParticle(u8* textBuff);
 static void ChooseTypeOfMoveUsedString(u8* dst);
 static void ExpandBattleTextBuffPlaceholders(const u8* src, u8* dst);
 
-s32 GetBattlerMultiplayerId(u16 id);
 void get_trainer_name(u8* dst);
 u8 get_trainer_class_name_index(void);
 #ifdef GERMAN
