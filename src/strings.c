@@ -1,6 +1,7 @@
 #include "global.h"
 #include "event_scripts.h"
 #include "strings.h"
+#include "item_menu.h"
 
 #if ENGLISH
 
@@ -203,13 +204,13 @@ const u8 gText_ThePC[] = _("the PC.");
 
 const u8 *const gBagMenu_ReturnToStrings[7] =
 {
-    gText_TheField,
-    gText_TheBattle,
-    gText_ThePokemonList,
-    gText_TheShop,
-    OtherText_TheField,
-    OtherText_TheField2,
-    gText_ThePC,
+    [ITEMMENULOCATION_FIELD]             = gText_TheField,
+    [ITEMMENULOCATION_BATTLE]            = gText_TheBattle,
+    [ITEMMENULOCATION_PARTY]             = gText_ThePokemonList,
+    [ITEMMENULOCATION_SHOP]              = gText_TheShop,
+    [ITEMMENULOCATION_BERRY_TREE]        = OtherText_TheField,
+    [RETURN_TO_FIELD_5]                  = OtherText_TheField2,
+    [ITEMMENULOCATION_ITEMPC]            = gText_ThePC,
 };
 
 const u8 gOtherText_ReturnTo[] = _("Return to");
@@ -1026,10 +1027,10 @@ const u8 gText_DexHoennTitle[] = _("HOENN DEX");
 const u8 gText_DexNatTitle[] = _("NATIONALER DEX");
 const u8 gText_DexSortNumericalTitle[] = _("NUMERISCH");
 const u8 gText_DexSortAtoZTitle[] = _("VON A BIS Z");
-const u8 gText_DexSortHeaviestTitle[] = _("NACH GEWICHT {0x86}");
-const u8 gText_DexSortLightestTitle[] = _("NACH GEWICHT {0x85}");
-const u8 gText_DexSortTallestTitle[] = _("NACH GRÖSSE {0x86}");
-const u8 gText_DexSortSmallestTitle[] = _("NACH GRÖSSE {0x85}");
+const u8 gText_DexSortHeaviestTitle[] = _("NACH GEWICHT >");
+const u8 gText_DexSortLightestTitle[] = _("NACH GEWICHT <");
+const u8 gText_DexSortTallestTitle[] = _("NACH GRÖSSE >");
+const u8 gText_DexSortSmallestTitle[] = _("NACH GRÖSSE <");
 const u8 gText_DexSearchAlphaABC[] = _("ABC");
 const u8 gText_DexSearchAlphaDEF[] = _("DEF");
 const u8 gText_DexSearchAlphaGHI[] = _("GHI");
@@ -1131,13 +1132,13 @@ const u8 gText_ThePC[] = _("zum PC.");
 
 const u8 *const gBagMenu_ReturnToStrings[7] =
 {
-    gText_TheField,
-    gText_TheBattle,
-    gText_ThePokemonList,
-    gText_TheShop,
-    OtherText_TheField,
-    OtherText_TheField2,
-    gText_ThePC,
+    [ITEMMENULOCATION_FIELD]             = gText_TheField,
+    [ITEMMENULOCATION_BATTLE]            = gText_TheBattle,
+    [ITEMMENULOCATION_PARTY]             = gText_ThePokemonList,
+    [ITEMMENULOCATION_SHOP]              = gText_TheShop,
+    [ITEMMENULOCATION_BERRY_TREE]        = OtherText_TheField,
+    [RETURN_TO_FIELD_5]                  = OtherText_TheField2,
+    [ITEMMENULOCATION_ITEMPC]            = gText_ThePC,
 };
 
 const u8 gOtherText_ReturnTo[] = _("Zurück ");
@@ -1280,7 +1281,7 @@ const u8 gText_PkmnNeedsToReplaceMove[] = _("{STR_VAR_1} versucht,\n{STR_VAR_2} 
 const u8 gText_StopLearningMove2[] = _("{STR_VAR_2} nicht\nerlernen?");
 const u8 gText_MoveNotLearned[] = _("{STR_VAR_1} hat {STR_VAR_2}\nnicht erlernt.{PAUSE_UNTIL_PRESS}");
 const u8 gText_WhichMoveToForget[] = _("Welche Attacke soll vergessen\nwerden?{PAUSE_UNTIL_PRESS}");
-const u8 gText_12PoofForgotMove[] = _("{PAUSE 32}1, {PAUSE 15}2 und{PAUSE 15}... {PAUSE 15}... {PAUSE 15}... {PAUSE 15}{PLAY_SE 0x38 0x00} Schwupp!\p{STR_VAR_1} hat\n{STR_VAR_2} vergessen.\pUnd...{PAUSE_UNTIL_PRESS}");
+const u8 gText_12PoofForgotMove[] = _("{PAUSE 32}1, {PAUSE 15}2 und{PAUSE 15}... {PAUSE 15}... {PAUSE 15}... {PAUSE 15}{PLAY_SE SE_BALL_BOUNCE_1} Schwupp!\p{STR_VAR_1} hat\n{STR_VAR_2} vergessen.\pUnd...{PAUSE_UNTIL_PRESS}");
 const u8 gText_PkmnAlreadyKnows[] = _("{STR_VAR_1} kennt\n{STR_VAR_2}.{PAUSE_UNTIL_PRESS}");
 const u8 gText_PkmnHPRestoredByVar2[] = _("Die KP von {STR_VAR_1} wurden\num {STR_VAR_2} Punkte aufgefüllt.{PAUSE_UNTIL_PRESS}");
 const u8 gText_PkmnCuredOfPoison[] = _("Die Vergiftung von {STR_VAR_1}\nwurde geheilt.{PAUSE_UNTIL_PRESS}");
