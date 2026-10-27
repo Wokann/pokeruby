@@ -1,3 +1,4 @@
+#include "constants/battle_anim.h"
 	.include "asm/macros.inc"
 	.include "constants/constants.inc"
 
@@ -18,4 +19,4 @@ gAnims_SpinningSparkle:: @ 83930F0
 
 	.align 2
 gSpinningSparkleSpriteTemplate:: @ 83930F4
-	spr_template 10071, 10071, gOamData_AffineOff_ObjNormal_32x32, gAnims_SpinningSparkle, NULL, gDummySpriteAffineAnimTable, AnimSpinningSparkle
+	spr_template ANIM_TAG_SPARKLE_4, ANIM_TAG_SPARKLE_4, gOamData_AffineOff_ObjNormal_32x32, gAnims_SpinningSparkle, NULL, gDummySpriteAffineAnimTable, AnimSpinningSparkle
