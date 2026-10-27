@@ -29,8 +29,8 @@ void AnimTask_HeartsBackground(u8 taskId)
     REG_BG1VOFS = 0;
     GetBattleAnimBg1Data(&animBg);
     DmaFill32Defvars(3, 0, animBg.bgTilemap, 0x1000);
-    LZDecompressVram(&gBattleAnimBgTilemap_Attract, animBg.bgTilemap);
-    LZDecompressVram(&gBattleAnimBgImage_Attract, animBg.bgTiles);
+    LZDecompressVram(gBattleAnimBgTilemap_Attract, animBg.bgTilemap);
+    LZDecompressVram(gBattleAnimBgImage_Attract, animBg.bgTiles);
     LoadCompressedPalette(&gBattleAnimBgPalette_Attract, BG_PLTT_ID(animBg.paletteId), PLTT_SIZE_4BPP);
     if (IsContest())
         RelocateBattleBgPal(animBg.paletteId, (u16 *)animBg.bgTilemap, 0, 0);

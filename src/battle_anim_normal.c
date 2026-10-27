@@ -1318,11 +1318,11 @@ void sub_80E2F2C(u8 taskId)
     newSpriteId = CreateInvisibleSpriteCopy(gBattleAnimAttacker, spriteId, species);
     GetBattleAnimBg1Data(&animBgData);
     DmaFill32Defvars(3, 0, animBgData.bgTilemap, 0x1000);
-    LZDecompressVram(&gBattleAnimMaskTilemap_Curse, animBgData.bgTilemap);
+    LZDecompressVram(gBattleAnimMaskTilemap_Curse, animBgData.bgTilemap);
     if (IsContest())
         RelocateBattleBgPal(animBgData.paletteId, (u16 *)animBgData.bgTilemap, 0, 0);
     
-    LZDecompressVram(&gBattleAnimMaskImage_Curse, animBgData.bgTiles);
+    LZDecompressVram(gBattleAnimMaskImage_Curse, animBgData.bgTiles);
     LoadPalette(&sCurseLinesPalette, BG_PLTT_ID(animBgData.paletteId) + 1, PLTT_SIZEOF(1));
 
     gBattle_BG1_X = -gSprites[spriteId].x + 32;
@@ -1480,14 +1480,14 @@ static void sub_80E3338(u8 taskId)
     
     GetBattleAnimBg1Data(&animBgData);
     if (aDecrease == FALSE)
-        LZDecompressVram(&gStatAnim_Increase_Tilemap, animBgData.bgTilemap);
+        LZDecompressVram(gStatAnim_Increase_Tilemap, animBgData.bgTilemap);
     else
-        LZDecompressVram(&gStatAnim_Decrease_Tilemap, animBgData.bgTilemap);
+        LZDecompressVram(gStatAnim_Decrease_Tilemap, animBgData.bgTilemap);
 
     if (IsContest())
         RelocateBattleBgPal(animBgData.paletteId, (u16 *)animBgData.bgTilemap, 0, 0);
 
-    LZDecompressVram(&gStatAnim_Gfx, animBgData.bgTiles);
+    LZDecompressVram(gStatAnim_Gfx, animBgData.bgTiles);
 
     if (aAnimStatId == STAT_ANIM_PAL_ATK)
         LoadCompressedPalette(gStatAnim_Attack_Pal, BG_PLTT_ID(animBgData.paletteId), PLTT_SIZE_4BPP);
@@ -1832,11 +1832,11 @@ void StartMonScrollingBgMask(u8 taskId, int unused, u16 scrollSpeed, u8 battler,
         spriteId2 = CreateInvisibleSpriteCopy(battler2, gBattlerSpriteIds[battler2], species);
 
     GetBattleAnimBg1Data(&animBgData);
-    LZDecompressVram(tilemap, animBgData.bgTilemap);
+    LZDecompressVram((const u32 *)tilemap, animBgData.bgTilemap);
     if (IsContest())
         RelocateBattleBgPal(animBgData.paletteId, (u16 *)animBgData.bgTilemap, 0, 0);
 
-    LZDecompressVram(gfx, animBgData.bgTiles);
+    LZDecompressVram((const u32 *)gfx, animBgData.bgTiles);
     LoadCompressedPalette(palette, BG_PLTT_ID(animBgData.paletteId), PLTT_SIZE_4BPP);
     gBattle_BG1_X = 0;
     gBattle_BG1_Y = 0;

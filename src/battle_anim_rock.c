@@ -419,8 +419,8 @@ void do_boulder_dust(u8 taskId)
 
     GetBattleAnimBg1Data(&animBg);
     DmaFill32Defvars(3, 0, animBg.bgTilemap, 0x1000);
-    LZDecompressVram(&gBattleAnimBgTilemap_Sandstorm, animBg.bgTilemap);
-    LZDecompressVram(&gBattleAnimBgImage_Sandstorm, animBg.bgTiles);
+    LZDecompressVram(gBattleAnimBgTilemap_Sandstorm, animBg.bgTilemap);
+    LZDecompressVram(gBattleAnimBgImage_Sandstorm, animBg.bgTiles);
     LoadCompressedPalette(&gBattleAnimSpritePal_FlyingDirt, BG_PLTT_ID(animBg.paletteId), PLTT_SIZE_4BPP);
 
     if (IsContest())

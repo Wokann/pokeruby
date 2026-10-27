@@ -38,8 +38,8 @@ extern bool8 SellMenu_QuantityRoller(u8, u8);
 #define MAX_ITEMS_SHOWN 8
 #define SHOP_MENU_PALETTE_ID 12
 
-extern const u8 gShopMenu_Gfx[];
-extern const u16 gShopMenu_Tilemap[];
+extern const u32 gShopMenu_Gfx[];
+extern const u32 gShopMenu_Tilemap[];
 extern const u16 gShopMenu_Pal[PLTT_SIZE_4BPP / sizeof(u16)];
 
 enum

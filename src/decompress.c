@@ -6,12 +6,12 @@
 #include "text.h"
 #include "ewram.h"
 
-void LZDecompressWram(const void *src, void *dest)
+void LZDecompressWram(const u32 *src, void *dest)
 {
     LZ77UnCompWram(src, dest);
 }
 
-void LZDecompressVram(const void *src, void *dest)
+void LZDecompressVram(const u32 *src, void *dest)
 {
     LZ77UnCompVram(src, dest);
 }
@@ -69,7 +69,7 @@ void DecompressPicFromTable_2(const struct CompressedSpriteSheet *src, u8 coords
 void HandleLoadSpecialPokePic(const struct CompressedSpriteSheet *src, u32 coords, u32 y_offset,
     void *decompBuf, void *dest, s32 species, u32 personality)
 {
-    u32 isFrontPic;
+    bool8 isFrontPic;
 
     // gMonSpriteGfx_Sprite_ptr appears to be a list of pointers to locations to store poke pics for back and front pic here. the first and third pointers are used for back while the others are used for front.
     if (dest == gMonSpriteGfx_Sprite_ptr[0] || dest == gMonSpriteGfx_Sprite_ptr[2])
@@ -81,10 +81,8 @@ void HandleLoadSpecialPokePic(const struct CompressedSpriteSheet *src, u32 coord
 }
 
 void LoadSpecialPokePic(const struct CompressedSpriteSheet *src, u32 b, u32 c,
-    void *decompBuffer, void *dest, s32 species, u32 personality, u32 isFrontPic)
+    void *decompBuffer, void *dest, s32 species, u32 personality, bool8 isFrontPic)
 {
-    u8 frontOrBack8 = isFrontPic;
-
     if (species == SPECIES_UNOWN)
     {
         u16 i = GET_UNOWN_LETTER(personality);
@@ -95,7 +93,7 @@ void LoadSpecialPokePic(const struct CompressedSpriteSheet *src, u32 b, u32 c,
         else
             i += SPECIES_UNOWN_B - 1;
 
-        if (frontOrBack8 == FALSE)
+        if (isFrontPic == FALSE)
             LZ77UnCompWram(gMonBackPicTable[i].data, dest);
         else
             LZ77UnCompWram(gMonFrontPicTable[i].data, dest);
@@ -105,7 +103,7 @@ void LoadSpecialPokePic(const struct CompressedSpriteSheet *src, u32 b, u32 c,
     else
         LZ77UnCompWram(src->data, dest);
 
-    DrawSpindaSpots(species, personality, dest, frontOrBack8);
+    DrawSpindaSpots(species, personality, dest, isFrontPic);
 }
 
 void Unused_LZDecompressWramIndirect(const void **src, void *dest)

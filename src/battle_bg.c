@@ -46,7 +46,7 @@ extern u16 gBattleEnvironmentPalette_StadiumGlacia[];
 extern u16 gBattleEnvironmentPalette_StadiumDrake[];
 extern u16 gBattleEnvironmentPalette_BattleTower[];
 
-extern u16 gBattleVSFrame_Tilemap[];
+extern const u32 gBattleVSFrame_Tilemap[];
 extern u16 gBattleVSFrame_Pal[];
 
 extern u16 gBattle_BG1_X;
@@ -116,7 +116,7 @@ static const struct SpriteTemplate sVsLetter_S_SpriteTemplate = {
 
 
 static const struct CompressedSpriteSheet sVsLettersSpriteSheet[] = {
-    {gVsLettersGfx, 4096, TAG_VS_LETTERS},
+    {(const u8 *)gVsLettersGfx, 4096, TAG_VS_LETTERS},
 };
 
 struct BattleBackground
@@ -716,7 +716,7 @@ int LoadChosenBattleElement(u8 caseId)
     switch (caseId)
     {
     case 0:
-        LZDecompressVram(&gBattleTextboxTiles, (void *)(BG_CHAR_ADDR(0)));
+        LZDecompressVram(gBattleTextboxTiles, (void *)(BG_CHAR_ADDR(0)));
         break;
     case 1:
         CpuCopy16(gBattleTextboxTilemap, (void *)(BG_SCREEN_ADDR(24)), 2 * BG_SCREEN_SIZE);

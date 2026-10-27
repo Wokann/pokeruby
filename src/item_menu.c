@@ -3917,7 +3917,7 @@ static void LoadBerryGfx(u8 berryId)
         spritePal.data = (u16 *)sBerryPicTable[berryId].lzPalette;
         spritePal.tag = TAG_BERRY_PIC_PAL;
         LoadCompressedSpritePalette((struct CompressedSpritePalette *)&spritePal);
-        LZDecompressWram(sBerryPicTable[berryId].lzPic, ewramBerryPicTemp);
+        LZDecompressWram((const u32 *)sBerryPicTable[berryId].lzPic, ewramBerryPicTemp);
         ArrangeBerryGfx(ewramBerryPicTemp, ewramBerryPic);
     }
 }
