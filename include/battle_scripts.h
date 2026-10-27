@@ -34,6 +34,7 @@ extern u8 BattleScript_MagicCoatBounce[];
 extern u8 BattleScript_SnatchedMove[];
 extern u8 BattleScript_EnduredMsg[];
 extern u8 BattleScript_OneHitKOMsg[];
+extern const u8 BattleScript_SturdyPreventsOHKO[];
 extern u8 BattleScript_SAtkDown2[];
 extern u8 BattleScript_DefrostedViaFireMove[];
 extern u8 BattleScript_PrintPayDayMoneyString[];
