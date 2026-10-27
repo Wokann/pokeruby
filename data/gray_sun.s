@@ -1,3 +1,4 @@
+#include "constants/battle_anim.h"
 	.include "asm/macros.inc"
 	.include "constants/constants.inc"
 
@@ -14,8 +15,8 @@ gAnims_WeatherBallNormal:: @ 83930A4
 
 	.align 2
 gWeatherBallUpSpriteTemplate:: @ 83930A8
-	spr_template 10283, 10283, gOamData_AffineOff_ObjNormal_32x32, gAnims_WeatherBallNormal, NULL, gDummySpriteAffineAnimTable, AnimWeatherBallUp
+	spr_template ANIM_TAG_WEATHER_BALL, ANIM_TAG_WEATHER_BALL, gOamData_AffineOff_ObjNormal_32x32, gAnims_WeatherBallNormal, NULL, gDummySpriteAffineAnimTable, AnimWeatherBallUp
 
 	.align 2
 gWeatherBallNormalDownSpriteTemplate:: @ 83930C0
-	spr_template 10283, 10283, gOamData_AffineOff_ObjNormal_32x32, gAnims_WeatherBallNormal, NULL, gDummySpriteAffineAnimTable, AnimWeatherBallDown
+	spr_template ANIM_TAG_WEATHER_BALL, ANIM_TAG_WEATHER_BALL, gOamData_AffineOff_ObjNormal_32x32, gAnims_WeatherBallNormal, NULL, gDummySpriteAffineAnimTable, AnimWeatherBallDown
