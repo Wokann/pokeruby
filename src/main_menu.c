@@ -117,8 +117,8 @@ static const u16 sBirchSpeechBgPals[][16] =
     INCBIN_U16("graphics/birch_speech/bg1.gbapal"),
 };
 
-static const u8 sBirchSpeechShadowGfx[] = INCBIN_U8("graphics/birch_speech/shadow.4bpp.lz");
-static const u8 sBirchSpeechBgMap[] = INCBIN_U8("graphics/birch_speech/map.bin.lz");
+static const u32 sBirchSpeechShadowGfx[] = INCBIN_U32("graphics/birch_speech/shadow.4bpp.lz");
+static const u32 sBirchSpeechBgMap[] = INCBIN_U32("graphics/birch_speech/map.bin.lz");
 static const u16 sBirchSpeechBgGradientPal[] = INCBIN_U16("graphics/birch_speech/bg2.gbapal");
 static const u16 sMainMenuBgPal[] = INCBIN_U16("graphics/interface/main_menu_bg.gbapal");
 
@@ -1690,12 +1690,12 @@ static s8 NameMenuProcessInput(void)
 static void SetPresetPlayerName(u8 nameId)
 {
     u8 i;
-    u8 *name;
+    const u8 *name;
 
     if (gSaveBlock2.playerGender == MALE)
-        name = (u8 *) sMalePresetNames[nameId].text;
+        name = sMalePresetNames[nameId].text;
     else
-        name = (u8 *) sFemalePresetNames[nameId].text;
+        name = sFemalePresetNames[nameId].text;
 
     for (i = 0; i < PLAYER_NAME_LENGTH; i++)
         gSaveBlock2.playerName[i] = name[i];
