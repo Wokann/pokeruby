@@ -549,7 +549,7 @@ bool AsmFile::ParseEnum()
                 {
                     if (m_pos == m_size)
                         RaiseError("unexpected EOF");
-                    if (m_buffer[m_pos] == ',')
+                    if (m_buffer[m_pos] == ',' || m_buffer[m_pos] == '}')
                         break;
                     if (m_buffer[m_pos] == '\n')
                     {

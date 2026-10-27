@@ -1,4 +1,11 @@
 .if DEBUG
+#define __ASSEMBLER__ 1
+#include "mystery_event_script.h"
+#undef __ASSEMBLER__
+#include "constants/easy_chat.h"
+#include "constants/global.h"
+#include "constants/map_event_ids.h"
+#include "constants/pokemon.h"
 #include "constants/comparison_operators.h"
 #include "constants/decorations.h"
 #include "constants/flags.h"
@@ -34,7 +41,7 @@ gUnknown_Debug_845DAE1::
 	me_checkcompat gUnknown_Debug_845DAE1, unkConstant, unkConstant, 0x4, VERSION_MASK
 	me_crc 0x0, _0845DAFF, _0845DAFFEnd
 _0845DAFF:
-	me_initramscript MAP_PETALBURG_CITY_GYM, 0x1, _845DB56, _845DB56End
+	me_initramscript MAP_PETALBURG_CITY_GYM, LOCALID_PETALBURG_GYM_NORMAN, _845DB56, _845DB56End
 	me_setrecordmixinggift 0x1, 0x5, ITEM_EON_TICKET
 	me_runscript _0845DD0D
 	me_end
@@ -51,24 +58,24 @@ _0845DB16:
 _845DB56:
 	setvaddress _845DB56
 	checkitem ITEM_EON_TICKET, 0x1
-	compare VAR_RESULT, 0x1
-	vgoto_if 0x1, _0845DBB4
+	compare VAR_RESULT, TRUE
+	vgoto_if EQUAL, _0845DBB4
 	checkpcitem ITEM_EON_TICKET, 0x1
-	compare VAR_RESULT, 0x1
-	vgoto_if 0x1, _0845DBB4
+	compare VAR_RESULT, TRUE
+	vgoto_if EQUAL, _0845DBB4
 	checkflag FLAG_ENCOUNTERED_LATIAS_OR_LATIOS
-	vgoto_if 0x1, _0845DBB4
+	vgoto_if EQUAL, _0845DBB4
 	lock
 	faceplayer
 	vmessage _0845DBBE
 	waitmessage
 	waitbuttonpress
 	checkitemspace ITEM_EON_TICKET, 0x1
-	compare VAR_RESULT, 0x0
-	vgoto_if 0x1, _0845DBB5
+	compare VAR_RESULT, FALSE
+	vgoto_if EQUAL, _0845DBB5
 	setorcopyvar VAR_0x8000, ITEM_EON_TICKET
 	setorcopyvar VAR_0x8001, 0x1
-	callstd 0x0
+	callstd STD_OBTAIN_ITEM
 	setflag FLAG_ENABLE_SHIP_SOUTHERN_ISLAND
 	vmessage _0845DC00
 	waitmessage
@@ -121,28 +128,28 @@ _845DB56End:
 _0845DD0D:
 	setvaddress _0845DD0D
 	checkitem ITEM_EON_TICKET, 0x1
-	compare VAR_RESULT, 0x1
-	vgoto_if 0x1, _0845DD53
+	compare VAR_RESULT, TRUE
+	vgoto_if EQUAL, _0845DD53
 	checkpcitem ITEM_EON_TICKET, 0x1
-	compare VAR_RESULT, 0x1
-	vgoto_if 0x1, _0845DD53
+	compare VAR_RESULT, TRUE
+	vgoto_if EQUAL, _0845DD53
 	checkflag FLAG_ENCOUNTERED_LATIAS_OR_LATIOS
-	vgoto_if 0x1, _0845DD53
+	vgoto_if EQUAL, _0845DD53
 	checkitemspace ITEM_EON_TICKET, 0x1
-	compare VAR_RESULT, 0x0
-	vgoto_if 0x1, _0845DD5B
+	compare VAR_RESULT, FALSE
+	vgoto_if EQUAL, _0845DD5B
 	vbuffermessage _0845DB16
-	setmysteryeventstatus 0x2
+	setmysteryeventstatus MEVENT_STATUS_SUCCESS
 	end
 
 _0845DD53:
 	vbuffermessage _0845DD63
-	setmysteryeventstatus 0x3
+	setmysteryeventstatus MEVENT_STATUS_FAILURE
 	end
 
 _0845DD5B:
 	vbuffermessage _0845DD95
-	setmysteryeventstatus 0x3
+	setmysteryeventstatus MEVENT_STATUS_FAILURE
 	end
 
 .ifdef ENGLISH
@@ -178,21 +185,21 @@ gUnknown_Debug_845DDB2End::
 gUnknown_Debug_845E306::
 	me_checkcompat gUnknown_Debug_845E306, unkConstant, unkConstant, 0x4, VERSION_MASK
 	me_runscript _0845E329
-	me_setmsg 0x2, _0845E34F
-	me_setmsg 0x3, _0845E387
+	me_setmsg MEVENT_STATUS_SUCCESS, _0845E34F
+	me_setmsg MEVENT_STATUS_FAILURE, _0845E387
 	me_end
 
 _0845E329:
 	setvaddress _0845E329
 	getpartysize
-	compare VAR_RESULT, 0x6
-	vgoto_if 0x1, _0845E34C
+	compare VAR_RESULT, PARTY_SIZE
+	vgoto_if EQUAL, _0845E34C
 	givemon SPECIES_LUVDISC, 15, ITEM_BERRY_JUICE
-	setmysteryeventstatus 0x2
+	setmysteryeventstatus MEVENT_STATUS_SUCCESS
 	end
 
 _0845E34C:
-	setmysteryeventstatus 0x3
+	setmysteryeventstatus MEVENT_STATUS_FAILURE
 	end
 
 .ifdef ENGLISH
@@ -218,7 +225,7 @@ gUnknown_Debug_845E3E0::
 	me_checkcompat gUnknown_Debug_845E3E0, unkConstant, unkConstant, 0x4, VERSION_MASK
 	me_crc 0x0, _0845E3FE, _0845E3FEEnd
 _0845E3FE:
-	me_giveribbon 0x0, 0x1
+	me_giveribbon MARINE_RIBBON - FIRST_GIFT_RIBBON, 0x1
 	me_end
 _0845E3FEEnd:
 	.size _0845E3FE, _0845E3FEEnd - _0845E3FE
@@ -238,7 +245,7 @@ gUnknown_Debug_845E422::
 	me_checkcompat gUnknown_Debug_845E422, unkConstant, unkConstant, 0x4, VERSION_MASK
 	me_crc 0x0, _0845E440, _0845E440End
 _0845E440:
-	me_addrareword 0x1
+	me_addrareword EC_INDEX(EC_WORD_YES_SIR_EXCL)
 	me_end
 _0845E440End:
 	.size _0845E440, _0845E440End - _0845E440
@@ -279,9 +286,9 @@ gUnknown_Debug_845E619::
 	me_checkcompat gUnknown_Debug_845E619, unkConstant, unkConstant, 0x4, VERSION_MASK
 	me_checksum 0x0, _0845E637, _0845E637End
 _0845E637:
-	me_initramscript MAP_PETALBURG_CITY_GYM, 0x1, _0845E683, _0845E683End
-	me_setmsg 0xff, _0845E64C
-	me_setstatus 0x2
+	me_initramscript MAP_PETALBURG_CITY_GYM, LOCALID_PETALBURG_GYM_NORMAN, _0845E683, _0845E683End
+	me_setmsg MEVENT_STATUS_FF, _0845E64C
+	me_setstatus MEVENT_STATUS_SUCCESS
 	me_end
 
 .ifdef ENGLISH
@@ -297,11 +304,11 @@ _0845E64C:
 _0845E683:
 	setvaddress _0845E683
 	checkitem ITEM_GANLON_BERRY, 0x1
-	compare VAR_RESULT, 0x1
-	vgoto_if 0x1, _0845E6BF
+	compare VAR_RESULT, TRUE
+	vgoto_if EQUAL, _0845E6BF
 	checkpcitem ITEM_GANLON_BERRY, 0x1
-	compare VAR_RESULT, 0x1
-	vgoto_if 0x1, _0845E6BF
+	compare VAR_RESULT, TRUE
+	vgoto_if EQUAL, _0845E6BF
 	lock
 	faceplayer
 	vmessage _0845E6C0
@@ -309,7 +316,7 @@ _0845E683:
 	waitbuttonpress
 	setorcopyvar VAR_0x8000, ITEM_GANLON_BERRY
 	setorcopyvar VAR_0x8001, 0x1
-	callstd 0x0
+	callstd STD_OBTAIN_ITEM
 	release
 	endram
 _0845E6BF:
@@ -342,17 +349,17 @@ _0845E730:
 
 _0845E736:
 	setvaddress _0845E736
-	bufferdecorationname 0x0, DECOR_REGISTEEL_DOLL
+	bufferdecorationname STR_VAR_1, DECOR_REGISTEEL_DOLL
 	adddecoration DECOR_REGISTEEL_DOLL
-	compare VAR_RESULT, 0x0
-	vgoto_if 0x1, _0845E755
+	compare VAR_RESULT, FALSE
+	vgoto_if EQUAL, _0845E755
 	vbuffermessage _0845E75D
-	setmysteryeventstatus 0x2
+	setmysteryeventstatus MEVENT_STATUS_SUCCESS
 	end
 
 _0845E755:
 	vbuffermessage _0845E771
-	setmysteryeventstatus 0x3
+	setmysteryeventstatus MEVENT_STATUS_FAILURE
 	end
 
 .ifdef ENGLISH
