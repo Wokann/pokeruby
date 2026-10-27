@@ -3,6 +3,11 @@
 #include "strings.h"
 #include "text.h"
 
+EWRAM_DATA u8 gStringVar1[0x100] = {0};
+EWRAM_DATA u8 gStringVar2[0x100] = {0};
+EWRAM_DATA u8 gStringVar3[0x100] = {0};
+EWRAM_DATA u8 gStringVar4[0x100] = {0};
+
 u8 sUnknownStringVar[16];
 
 const u8 gEmptyString_81E72B0[] = _("");
