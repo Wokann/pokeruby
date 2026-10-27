@@ -135,7 +135,7 @@ extern const u8 gPartyMenuMisc_Pal[];
 extern const u8 gFontDefaultPalette[];
 extern const u8 gPartyMenuHpBar_Gfx[];
 extern const u8 gPartyMenuOrderText_Gfx[];
-extern const u8 gStatusGfx_Icons[];
+extern const u32 gStatusGfx_Icons[];
 extern const u8 gStatusPal_Icons[];
 
 #if ENGLISH
@@ -1868,10 +1868,10 @@ bool8 LoadPartyMenuGraphics(u8 a)
     bool8 retVal = FALSE;
 
     if (a < 2)
-        LZDecompressVram(gPartyMenuMisc_Gfx, (void *)BG_VRAM);
+        LZDecompressVram((const u32 *)gPartyMenuMisc_Gfx, (void *)BG_VRAM);
 
     if (a == 2 || a == 0)
-        LZDecompressVram(gPartyMenuMisc_Tilemap, (void *)(BG_VRAM + 7 * BG_SCREEN_SIZE));
+        LZDecompressVram((const u32 *)gPartyMenuMisc_Tilemap, (void *)(BG_VRAM + 7 * BG_SCREEN_SIZE));
 
     if (a == 3 || a == 0)
         LoadCompressedPalette(gPartyMenuMisc_Pal, BG_PLTT_ID(0), 11 * PLTT_SIZE_4BPP);
@@ -1883,10 +1883,10 @@ bool8 LoadPartyMenuGraphics(u8 a)
     }
 
     if (a == 5 || a == 0)
-        LZDecompressVram(gPartyMenuHpBar_Gfx, (void *)(BG_VRAM + 0x6000));
+        LZDecompressVram((const u32 *)gPartyMenuHpBar_Gfx, (void *)(BG_VRAM + 0x6000));
 
     if (a == 6 || a == 0)
-        LZDecompressVram(gPartyMenuOrderText_Gfx, (void *)(BG_VRAM + 0x6180));
+        LZDecompressVram((const u32 *)gPartyMenuOrderText_Gfx, (void *)(BG_VRAM + 0x6180));
 
     if (a == 7 || a == 0)
         LZDecompressVram(gStatusGfx_Icons, (void *)(BG_VRAM + 0x7180));

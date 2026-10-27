@@ -419,8 +419,8 @@ void AnimTask_UnusedLevelUpHealthBox(u8 taskId)
 
     GetBattleAnimBg1Data(&animBgData);
     DmaFill32Defvars(3, 0, animBgData.bgTilemap, 0x1000);
-    LZDecompressVram(&UnusedLevelupAnimationTilemap, animBgData.bgTilemap);
-    LZDecompressVram(&UnusedLevelupAnimationGfx, animBgData.bgTiles);
+    LZDecompressVram((const u32 *)&UnusedLevelupAnimationTilemap, animBgData.bgTilemap);
+    LZDecompressVram((const u32 *)&UnusedLevelupAnimationGfx, animBgData.bgTiles);
     LoadCompressedPalette(gCureBubblesPal, BG_PLTT_ID(animBgData.paletteId), PLTT_SIZE_4BPP);
 
     gBattle_BG1_X = -gSprites[spriteId3].x + 32;

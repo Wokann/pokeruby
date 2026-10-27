@@ -4411,7 +4411,7 @@ static void EndDigitalDisplayScene_InsertBet(void)
 
 #undef sWaitForAnim
 
-static const u8 sReelTimeGfx[];
+static const u32 sReelTimeGfx[];
 static const struct SpriteSheet sSlotMachineSpriteSheets[];
 static const struct SpritePalette sSlotMachineSpritePalettes[];
 
@@ -6872,7 +6872,7 @@ static const struct SpritePalette sSlotMachineSpritePalettes[] = {
     {}
 };
 
-static const u8 sReelTimeGfx[] = INCBIN_U8("graphics/slot_machine/reel_time_gfx.4bpp.lz");
+static const u32 sReelTimeGfx[] = INCBIN_U32("graphics/slot_machine/reel_time_gfx.4bpp.lz");
 
 static const u16 sReelTimeWindow_Tilemap[] = INCBIN_U16("graphics/slot_machine/reel_time_window.bin");
 

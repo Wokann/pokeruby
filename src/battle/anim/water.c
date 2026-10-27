@@ -282,16 +282,16 @@ void AnimTask_CreateSurfWave(u8 taskId)
     {
         REG_BG1CNT_BITFIELD.charBaseBlock = 1;
         if (GetBattlerSide(gBattleAnimAttacker) == B_SIDE_OPPONENT)
-            LZDecompressVram(&gBattleAnimBgTilemap_SurfOpponent, animBg.bgTilemap);
+            LZDecompressVram(gBattleAnimBgTilemap_SurfOpponent, animBg.bgTilemap);
         else
-            LZDecompressVram(&gBattleAnimBgTilemap_SurfPlayer, animBg.bgTilemap);
+            LZDecompressVram(gBattleAnimBgTilemap_SurfPlayer, animBg.bgTilemap);
     }
     else
     {
-        LZDecompressVram(&gBattleAnimBgTilemap_SurfContest, animBg.bgTilemap);
+        LZDecompressVram(gBattleAnimBgTilemap_SurfContest, animBg.bgTilemap);
         RelocateBattleBgPal(animBg.paletteId, (u16 *)animBg.bgTilemap, 0, 1);
     }
-    LZDecompressVram(&gBattleAnimBgImage_Surf, animBg.bgTiles);
+    LZDecompressVram(gBattleAnimBgImage_Surf, animBg.bgTiles);
     if (gBattleAnimArgs[0] == ANIM_SURF_PAL_SURF)
         LoadCompressedPalette(&gBattleAnimBgPalette_Surf, BG_PLTT_ID(animBg.paletteId), PLTT_SIZE_4BPP);
     else

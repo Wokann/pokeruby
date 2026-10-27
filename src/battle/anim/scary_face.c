@@ -30,13 +30,13 @@ void AnimTask_ScaryFace(u8 taskId)
     GetBattleAnimBg1Data(&animBg);
     DmaFill32Defvars(3, 0, animBg.bgTilemap, 0x1000);
     if (IsContest())
-        LZDecompressVram(&gBattleAnimBgTilemap_ScaryFaceContest, animBg.bgTilemap);
+        LZDecompressVram(gBattleAnimBgTilemap_ScaryFaceContest, animBg.bgTilemap);
     else if (GetBattlerSide(gBattleAnimTarget) == B_SIDE_OPPONENT)
-        LZDecompressVram(&gBattleAnimBgTilemap_ScaryFacePlayer, animBg.bgTilemap);
+        LZDecompressVram(gBattleAnimBgTilemap_ScaryFacePlayer, animBg.bgTilemap);
     else
-        LZDecompressVram(&gBattleAnimBgTilemap_ScaryFaceOpponent, animBg.bgTilemap);
+        LZDecompressVram(gBattleAnimBgTilemap_ScaryFaceOpponent, animBg.bgTilemap);
 
-    LZDecompressVram(&gBattleAnimBgImage_ScaryFace, animBg.bgTiles);
+    LZDecompressVram(gBattleAnimBgImage_ScaryFace, animBg.bgTiles);
     LoadCompressedPalette(&gBattleAnimBgPalette_ScaryFace, BG_PLTT_ID(animBg.paletteId), PLTT_SIZE_4BPP);
     if (IsContest())
         RelocateBattleBgPal(animBg.paletteId, (u16 *)animBg.bgTilemap, 0, 0);

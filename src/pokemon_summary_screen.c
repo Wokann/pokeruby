@@ -151,17 +151,17 @@ TaskFunc gUnknown_03005CF0;
 #define sSpriteIds (&gSharedMem[0x1A000])
 
 extern const u8 gStatusPal_Icons[];
-extern const u8 gStatusGfx_Icons[];
+extern const u32 gStatusGfx_Icons[];
 extern const u8 gSummaryMoveSelect_Pal[];
 extern const u8 gSummaryMoveSelect_Gfx[];
 extern const u8 gMoveTypes_Gfx[];
 extern const u8 gMoveTypes_Pal[];
 extern const u8 gSummaryScreen_Pal[];
-extern const u8 gSummaryPage_Skills_Tilemap[];
+extern const u32 gSummaryPage_Skills_Tilemap[];
 extern const u8 gSummaryPage_ContestMoves_Tilemap[];
-extern const u8 gSummaryPage_InfoEgg_Tilemap[];
+extern const u32 gSummaryPage_InfoEgg_Tilemap[];
 extern const u16 gSummaryPage_Info_Tilemap[];
-extern const u8 gSummaryScreen_Gfx[];
+extern const u32 gSummaryScreen_Gfx[];
 extern const u8 gFontDefaultPalette[];
 extern const u16 gUnknown_08E94510[];
 extern const u16 gUnknown_08E94550[];
@@ -495,7 +495,7 @@ static const union AnimCmd *const sSpriteAnimTable_StatusCondition[] =
 
 static const struct CompressedSpriteSheet sStatusIconsSpriteSheet =
 {
-    .data = gStatusGfx_Icons,
+    .data = (const u8 *)gStatusGfx_Icons,
     .size = 0x380,
     .tag = TAG_MON_STATUS
 };

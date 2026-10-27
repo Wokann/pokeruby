@@ -95,7 +95,7 @@ u8 unref_sub_81250A4(struct UnknownStruct1 *a, struct UnknownStruct3 *b)
         {
             u16 palette[16];
 
-            LZDecompressWram(b->paletteSrc, palette);
+            LZDecompressWram((const u32 *)b->paletteSrc, palette);
             LoadPalette(palette, PLTT_ID(a->paletteNum), PLTT_SIZE_4BPP);
         }
         a->unk8[a->paletteNum].paletteCount = a->paletteNum;
@@ -111,7 +111,7 @@ u8 unref_sub_8125118(struct UnknownStruct1 *a, struct UnknownStruct3 *b)
     u8 r7 = b->paletteCount;
     u8 i;
 
-    LZDecompressWram(b->paletteSrc, palettes);
+    LZDecompressWram((const u32 *)b->paletteSrc, palettes);
     for (i = a->paletteNum; i < r7; i++)
     {
         if (a->paletteNum + i >= (s32)ARRAY_COUNT(a->unk8))

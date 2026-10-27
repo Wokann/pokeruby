@@ -1414,10 +1414,10 @@ void debug_sub_80108B8(void)
 	REG_BG1CNT = BGCNT_PRIORITY(1) | BGCNT_CHARBASE(0) | BGCNT_16COLOR | BGCNT_SCREENBASE(8) | BGCNT_TXT512x256;
 	REG_BLDCNT = 0;
 	REG_BLDY = 0;
-	LZDecompressVram(gDebugBattleCharmap_Gfx_lz, (void *)VRAM);
-	LZDecompressWram(gDebugBattleCharmap_Tilemap_lz, gSharedMem);
-	LZDecompressVram(gDebugBattleCharmap_Pal_lz, (void *)PLTT);
-	LZDecompressVram(gDebugBattleCharmap_Pal_lz, (void *)(BG_PLTT + PLTT_OFFSET_4BPP(15)));
+	LZDecompressVram((const u32 *)gDebugBattleCharmap_Gfx_lz, (void *)VRAM);
+	LZDecompressWram((const u32 *)gDebugBattleCharmap_Tilemap_lz, gSharedMem);
+	LZDecompressVram((const u32 *)gDebugBattleCharmap_Pal_lz, (void *)PLTT);
+	LZDecompressVram((const u32 *)gDebugBattleCharmap_Pal_lz, (void *)(BG_PLTT + PLTT_OFFSET_4BPP(15)));
 	m4aSoundVSyncOn();
 	SetVBlankCallback(debug_sub_8011D40);
 	SetMainCallback2(debug_sub_8010CAC);

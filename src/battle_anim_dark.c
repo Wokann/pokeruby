@@ -881,8 +881,8 @@ void sub_80E0A4C(u8 taskId)
 
     GetBattleAnimBg1Data(&animBg);
     DmaClear32(3, animBg.bgTilemap, 0x1000);
-    LZDecompressVram(&gMetalShineTilemap, animBg.bgTilemap);
-    LZDecompressVram(&gMetalShineGfx, animBg.bgTiles);
+    LZDecompressVram(gMetalShineTilemap, animBg.bgTilemap);
+    LZDecompressVram(gMetalShineGfx, animBg.bgTiles);
     LoadCompressedPalette(&gMetalShinePalette, BG_PLTT_ID(animBg.paletteId), PLTT_SIZE_4BPP);
 
     gBattle_BG1_X = -gSprites[spriteId].x + 96;

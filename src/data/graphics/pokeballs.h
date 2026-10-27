@@ -23,4 +23,4 @@ const u8 gBallPal_Luxury[] = INCBIN_U8("graphics/balls/luxury.gbapal.lz");
 const u8 gBallGfx_Premier[] = INCBIN_U8("graphics/balls/premier.4bpp.lz");
 const u8 gBallPal_Premier[] = INCBIN_U8("graphics/balls/premier.gbapal.lz");
 
-const u8 gOpenPokeballGfx[] = INCBIN_U8("graphics/balls/open.4bpp.lz");
+const u32 gOpenPokeballGfx[] = INCBIN_U32("graphics/balls/open.4bpp.lz");

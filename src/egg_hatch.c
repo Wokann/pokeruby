@@ -429,7 +429,7 @@ static void CB2_LoadEggHatch(void)
         gMain.state++;
         break;
     case 2:
-        LZDecompressVram(&gBattleTextboxTiles, (void*)(VRAM));
+        LZDecompressVram(gBattleTextboxTiles, (void*)(VRAM));
         CpuSet(&gBattleTextboxTilemap, gSharedMem, 0x800);
         DmaCopy16(3, gSharedMem, BG_SCREEN_ADDR(5), 0x500);
         LoadCompressedPalette(&gBattleTextboxPalette, BG_PLTT_ID(0), PLTT_SIZE_4BPP);

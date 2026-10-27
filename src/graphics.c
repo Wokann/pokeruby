@@ -1,7 +1,7 @@
 #include "global.h"
 
 // Menu window and arrows.
-const u16 gBattleTextboxTiles[] = INCBIN_U16("graphics/battle_interface/textbox.4bpp.lz");
+const u32 gBattleTextboxTiles[] = INCBIN_U32("graphics/battle_interface/textbox.4bpp.lz");
 const u16 gBattleTextboxPalette[] = INCBIN_U16("graphics/battle_interface/textbox.gbapal.lz");
 const u16 gBattleTextboxTilemap[] = INCBIN_U16("graphics/battle_interface/textbox_map.bin");
 
@@ -133,7 +133,7 @@ const u8 gBattleAnimSpriteGfx_Glass2[] = INCBIN_U8("graphics/battle_anims/sprite
 const u8 gBattleAnimSpritePal_PinkHeart2[] = INCBIN_U8("graphics/battle_anims/sprites/pink_heart_2.gbapal.lz");
 const u8 gBattleAnimSpriteGfx_PinkHeart2[] = INCBIN_U8("graphics/battle_anims/sprites/pink_heart_2.4bpp.lz");
 
-const u8 gBattleInterfaceGfx_BattleBar[] = INCBIN_U8("graphics/battle_interface/battle_bar.4bpp.lz");
+const u32 gBattleInterfaceGfx_BattleBar[] = INCBIN_U32("graphics/battle_interface/battle_bar.4bpp.lz");
 
 const u8 gBattleAnimSpriteGfx_SapDrip[] = INCBIN_U8("graphics/battle_anims/sprites/sap_drip.4bpp.lz");
 const u8 gBattleAnimSpritePal_SapDrip[] = INCBIN_U8("graphics/battle_anims/sprites/sap_drip.gbapal.lz");
@@ -332,17 +332,17 @@ const u8 gJPContestGfx2[] = INCBIN_U8("graphics/contest/japanese/composite_2.4bp
 // the tilemap and palette for unused contest assets are used. however, these two files aren't old
 const u8 gContestInterfaceAudiencePalette[] = INCBIN_U8("graphics/contest/interface.gbapal.lz");
 
-const u8 gContestAudienceTilemap[] = INCBIN_U8("graphics/contest/audience.bin.lz");
+const u32 gContestAudienceTilemap[] = INCBIN_U32("graphics/contest/audience.bin.lz");
 
-const u8 gContestInterfaceTilemap[] = INCBIN_U8("graphics/contest/interface.bin.lz");
+const u32 gContestInterfaceTilemap[] = INCBIN_U32("graphics/contest/interface.bin.lz");
 const u8 gJPContestInterfaceTilemap[] = INCBIN_U8("graphics/contest/japanese/interface.bin.lz");
 const u8 gJPContestAudienceTilemap[] = INCBIN_U8("graphics/contest/japanese/audience.bin.lz");
 
-const u8 gContestCurtainTilemap[] = INCBIN_U8("graphics/contest/curtain.bin.lz");
+const u32 gContestCurtainTilemap[] = INCBIN_U32("graphics/contest/curtain.bin.lz");
 
-const u8 gContestInterfaceGfx[] = INCBIN_U8("graphics/contest/interface.4bpp.lz");
+const u32 gContestInterfaceGfx[] = INCBIN_U32("graphics/contest/interface.4bpp.lz");
 
-const u8 gContestAudienceGfx[] = INCBIN_U8("graphics/contest/audience.4bpp.lz");
+const u32 gContestAudienceGfx[] = INCBIN_U32("graphics/contest/audience.4bpp.lz");
 const u8 gContestFaces_Gfx[] = INCBIN_U8("graphics/contest/faces.4bpp.lz");
 
 const u8 gContestJudgeSymbolsGfx[] = INCBIN_U8("graphics/contest/judge_symbols.4bpp.lz");
@@ -351,13 +351,13 @@ const u8 gContestJudgeSymbolsPal[] = INCBIN_U8("graphics/contest/judge_symbols.g
 
 const u8 gContestSliderHeart_Gfx[] = INCBIN_U8("graphics/contest/slider_heart.4bpp");
 
-const u8 gContestResults_Gfx[] = INCBIN_U8("graphics/contest/results_screen/tiles.4bpp.lz");
+const u32 gContestResults_Gfx[] = INCBIN_U32("graphics/contest/results_screen/tiles.4bpp.lz");
 
-const u8 gContestResults_WinnerBanner_Tilemap[] = INCBIN_U8("graphics/contest/results_screen/winner_banner.bin.lz");
+const u32 gContestResults_WinnerBanner_Tilemap[] = INCBIN_U32("graphics/contest/results_screen/winner_banner.bin.lz");
 
-const u8 gContestResults_Interface_Tilemap[] = INCBIN_U8("graphics/contest/results_screen/interface.bin.lz");
+const u32 gContestResults_Interface_Tilemap[] = INCBIN_U32("graphics/contest/results_screen/interface.bin.lz");
 
-const u8 gContestResults_Bg_Tilemap[] = INCBIN_U8("graphics/contest/results_screen/bg.bin.lz");
+const u32 gContestResults_Bg_Tilemap[] = INCBIN_U32("graphics/contest/results_screen/bg.bin.lz");
 
 const u8 gContestResults_Pal[] = INCBIN_U8("graphics/contest/results_screen/tiles.gbapal.lz");
 const u8 gBattleAnimSpriteGfx_Impact[] = INCBIN_U8("graphics/battle_anims/sprites/impact.4bpp.lz");
@@ -441,9 +441,9 @@ const u8 gBattleAnimBgImage_Dark[] = INCBIN_U8("graphics/battle_anims/background
 const u8 gBattleAnimBgPalette_Dark[] = INCBIN_U8("graphics/battle_anims/backgrounds/dark.gbapal.lz");
 const u8 gBattleAnimBgTilemap_Dark[] = INCBIN_U8("graphics/battle_anims/backgrounds/dark.bin.lz");
 
-const u8 gMetalShineGfx[] = INCBIN_U8("graphics/battle_anims/masks/metal_shine.4bpp.lz");
+const u32 gMetalShineGfx[] = INCBIN_U32("graphics/battle_anims/masks/metal_shine.4bpp.lz");
 const u8 gMetalShinePalette[] = INCBIN_U8("graphics/battle_anims/masks/metal_shine.gbapal.lz");
-const u8 gMetalShineTilemap[] = INCBIN_U8("graphics/battle_anims/masks/metal_shine.bin.lz");
+const u32 gMetalShineTilemap[] = INCBIN_U32("graphics/battle_anims/masks/metal_shine.bin.lz");
 
 const u8 gUnusedGfx_Goosuto[] = INCBIN_U8("graphics/battle_anims/unused/goosuto.4bpp.lz");// ghost
 const u8 gUnusedPal_Goosuto[] = INCBIN_U8("graphics/battle_anims/unused/goosuto.gbapal.lz");
@@ -502,8 +502,8 @@ const u8 gBattleAnimSpritePal_FangAttack[] = INCBIN_U8("graphics/battle_anims/sp
 const u8 gBattleAnimSpriteGfx_PurpleHandOutline[] = INCBIN_U8("graphics/battle_anims/sprites/purple_hand_outline.4bpp.lz");
 const u8 gBattleAnimSpritePal_PurpleHandOutline[] = INCBIN_U8("graphics/battle_anims/sprites/purple_hand_outline.gbapal.lz");
 
-const u8 gBattleAnimMaskImage_Curse[] = INCBIN_U8("graphics/battle_anims/masks/curse.4bpp.lz");
-const u8 gBattleAnimMaskTilemap_Curse[] = INCBIN_U8("graphics/battle_anims/masks/curse.bin.lz");
+const u32 gBattleAnimMaskImage_Curse[] = INCBIN_U32("graphics/battle_anims/masks/curse.4bpp.lz");
+const u32 gBattleAnimMaskTilemap_Curse[] = INCBIN_U32("graphics/battle_anims/masks/curse.bin.lz");
 
 const u8 gBattleAnimSpriteGfx_Pencil[] = INCBIN_U8("graphics/battle_anims/sprites/pencil.4bpp.lz");
 const u8 gBattleAnimSpritePal_Pencil[] = INCBIN_U8("graphics/battle_anims/sprites/pencil.gbapal.lz");
@@ -545,9 +545,9 @@ const u8 gBattleAnimSpritePal_PinkHeart[] = INCBIN_U8("graphics/battle_anims/spr
 const u8 gBattleAnimSpritePal_MagentaHeart[] = INCBIN_U8("graphics/battle_anims/sprites/magenta_heart.gbapal.lz");
 const u8 gBattleAnimSpritePal_RedHeart[] = INCBIN_U8("graphics/battle_anims/sprites/red_heart.gbapal.lz");
 
-const u8 gBattleAnimBgImage_Attract[] = INCBIN_U8("graphics/battle_anims/backgrounds/attract.4bpp.lz");
+const u32 gBattleAnimBgImage_Attract[] = INCBIN_U32("graphics/battle_anims/backgrounds/attract.4bpp.lz");
 const u8 gBattleAnimBgPalette_Attract[] = INCBIN_U8("graphics/battle_anims/backgrounds/attract.gbapal.lz");
-const u8 gBattleAnimBgTilemap_Attract[] = INCBIN_U8("graphics/battle_anims/backgrounds/attract.bin.lz");
+const u32 gBattleAnimBgTilemap_Attract[] = INCBIN_U32("graphics/battle_anims/backgrounds/attract.bin.lz");
 
 const u8 gBattleAnimSpriteGfx_RedOrb[] = INCBIN_U8("graphics/battle_anims/sprites/red_orb.4bpp.lz");
 const u8 gBattleAnimSpritePal_RedOrb[] = INCBIN_U8("graphics/battle_anims/sprites/red_orb.gbapal.lz");
@@ -560,7 +560,7 @@ const u8 gBattleAnimSpriteGfx_MovementWaves[] = INCBIN_U8("graphics/battle_anims
 const u8 gBattleAnimSpritePal_MovementWaves[] = INCBIN_U8("graphics/battle_anims/sprites/movement_waves.gbapal.lz");
 
 const u8 gBattleAnimBgPalette_ScaryFace[] = INCBIN_U8("graphics/battle_anims/backgrounds/scary_face.gbapal.lz");
-const u8 gBattleAnimBgImage_ScaryFace[] = INCBIN_U8("graphics/battle_anims/backgrounds/scary_face.4bpp.lz");
+const u32 gBattleAnimBgImage_ScaryFace[] = INCBIN_U32("graphics/battle_anims/backgrounds/scary_face.4bpp.lz");
 
 const u8 gBattleAnimSpritePal_EyeSparkle[] = INCBIN_U8("graphics/battle_anims/sprites/eye_sparkle.gbapal.lz");
 const u8 gBattleAnimSpriteGfx_EyeSparkle[] = INCBIN_U8("graphics/battle_anims/sprites/eye_sparkle.4bpp.lz");
@@ -623,9 +623,9 @@ const u8 gBattleAnimBgPalette_Highspeed[] = INCBIN_U8("graphics/battle_anims/bac
 const u8 gBattleAnimBgPalette_Bug[] = INCBIN_U8("graphics/battle_anims/backgrounds/bug.gbapal.lz");
 const u8 gBattleAnimBgImage_Highspeed[] = INCBIN_U8("graphics/battle_anims/backgrounds/highspeed.4bpp.lz");
 const u8 gBattleAnimBgTilemap_HighspeedPlayer[] = INCBIN_U8("graphics/battle_anims/backgrounds/highspeed_player.bin.lz");
-const u8 gBattleAnimMaskImage_LightBeam[] = INCBIN_U8("graphics/battle_anims/masks/light_beam.4bpp.lz");
+const u32 gBattleAnimMaskImage_LightBeam[] = INCBIN_U32("graphics/battle_anims/masks/light_beam.4bpp.lz");
 const u8 gBattleAnimMaskPalette_LightBeam[] = INCBIN_U8("graphics/battle_anims/masks/light_beam.gbapal.lz");
-const u8 gBattleAnimMaskTilemap_LightBeam[] = INCBIN_U8("graphics/battle_anims/masks/light_beam.bin.lz");
+const u32 gBattleAnimMaskTilemap_LightBeam[] = INCBIN_U32("graphics/battle_anims/masks/light_beam.bin.lz");
 const u8 gBattleAnimBgTilemap_GuillotineOpponent[] = INCBIN_U8("graphics/battle_anims/backgrounds/guillotine_opponent.bin.lz");
 const u8 gBattleAnimBgTilemap_GuillotinePlayer[] = INCBIN_U8("graphics/battle_anims/backgrounds/guillotine_player.bin.lz");
 const u8 gBattleAnimBgTilemap_GuillotineContests[] = INCBIN_U8("graphics/battle_anims/backgrounds/guillotine_contests.bin.lz");
@@ -641,8 +641,8 @@ const u8 gBattleAnimSpritePal_HandsAndFeet[] = INCBIN_U8("graphics/battle_anims/
 const u8 gBattleAnimSpriteGfx_Confetti[] = INCBIN_U8("graphics/battle_anims/sprites/confetti.4bpp.lz");
 const u8 gBattleAnimSpritePal_Confetti[] = INCBIN_U8("graphics/battle_anims/sprites/confetti.gbapal.lz");
 const u8 gSubstituteDollPal[] = INCBIN_U8("graphics/battle_anims/sprites/substitute.gbapal.lz");
-const u8 gSubstituteDollFrontGfx[] = INCBIN_U8("graphics/battle_anims/sprites/substitute.4bpp.lz");
-const u8 gSubstituteDollBackGfx[] = INCBIN_U8("graphics/battle_anims/sprites/substitute_back.bin.lz");
+const u32 gSubstituteDollFrontGfx[] = INCBIN_U32("graphics/battle_anims/sprites/substitute.4bpp.lz");
+const u32 gSubstituteDollBackGfx[] = INCBIN_U32("graphics/battle_anims/sprites/substitute_back.bin.lz");
 const u8 gBattleAnimSpriteGfx_GreenStar[] = INCBIN_U8("graphics/battle_anims/sprites/green_star.4bpp.lz");
 const u8 gBattleAnimSpritePal_GreenStar[] = INCBIN_U8("graphics/battle_anims/sprites/green_star.gbapal.lz");
 const u8 gConfetti_Gfx[] = INCBIN_U8("graphics/misc/confetti.4bpp.lz");
@@ -651,9 +651,9 @@ const u8 gBattleAnimSpriteGfx_PinkCloud[] = INCBIN_U8("graphics/battle_anims/spr
 const u8 gBattleAnimSpritePal_PinkCloud[] = INCBIN_U8("graphics/battle_anims/sprites/pink_cloud.gbapal.lz");
 const u8 gBattleAnimSpriteGfx_SweatDrop[] = INCBIN_U8("graphics/battle_anims/sprites/sweat_drop.4bpp.lz");
 const u8 gBattleAnimSpritePal_SweatDrop[] = INCBIN_U8("graphics/battle_anims/sprites/sweat_drop.gbapal.lz");
-const u8 gStatAnim_Gfx[] = INCBIN_U8("graphics/battle_anims/stat_change/tiles.4bpp.lz");
-const u8 gStatAnim_Increase_Tilemap[] = INCBIN_U8("graphics/battle_anims/stat_change/increase.bin.lz");
-const u8 gStatAnim_Decrease_Tilemap[] = INCBIN_U8("graphics/battle_anims/stat_change/decrease.bin.lz");
+const u32 gStatAnim_Gfx[] = INCBIN_U32("graphics/battle_anims/stat_change/tiles.4bpp.lz");
+const u32 gStatAnim_Increase_Tilemap[] = INCBIN_U32("graphics/battle_anims/stat_change/increase.bin.lz");
+const u32 gStatAnim_Decrease_Tilemap[] = INCBIN_U32("graphics/battle_anims/stat_change/decrease.bin.lz");
 const u8 gStatAnim_Defense_Pal[] = INCBIN_U8("graphics/battle_anims/stat_change/defense.gbapal.lz");
 const u8 gStatAnim_Attack_Pal[] = INCBIN_U8("graphics/battle_anims/stat_change/attack.gbapal.lz");
 const u8 gStatAnim_Accuracy_Pal[] = INCBIN_U8("graphics/battle_anims/stat_change/accuracy.gbapal.lz");
@@ -701,14 +701,14 @@ const u8 gBattleAnimSpritePal_FlatRock[] = INCBIN_U8("graphics/battle_anims/spri
 
 const u8 gMonIcon_QuestionMark[] = INCBIN_U8("graphics/pokemon/question_mark/icon.4bpp");
 const u8 gMonFootprint_QuestionMark[] = INCBIN_U8("graphics/pokemon/question_mark/footprint.1bpp");
-const u8 gBattleVSFrame_Gfx[] = INCBIN_U8("graphics/battle_transitions/vs_frame.4bpp.lz");
-const u8 gBattleVSFrame_Tilemap[] = INCBIN_U8("graphics/battle_transitions/vs_frame.bin.lz");
+const u32 gBattleVSFrame_Gfx[] = INCBIN_U32("graphics/battle_transitions/vs_frame.4bpp.lz");
+const u32 gBattleVSFrame_Tilemap[] = INCBIN_U32("graphics/battle_transitions/vs_frame.bin.lz");
 const u8 gBattleVSFrame_Pal[] = INCBIN_U8("graphics/battle_transitions/vs_frame.gbapal.lz");
-const u8 gVsLettersGfx[] = INCBIN_U8("graphics/battle_transitions/vs.4bpp.lz");
+const u32 gVsLettersGfx[] = INCBIN_U32("graphics/battle_transitions/vs.4bpp.lz");
 #include "data/graphics/battle_environment.h"
 const u8 gBattleAnimSpriteGfx_FlyingDirt[] = INCBIN_U8("graphics/battle_anims/sprites/flying_dirt.4bpp.lz");
-const u8 gBattleAnimBgTilemap_Sandstorm[] = INCBIN_U8("graphics/battle_anims/backgrounds/sandstorm_brew.bin.lz");
-const u8 gBattleAnimBgImage_Sandstorm[] = INCBIN_U8("graphics/battle_anims/backgrounds/sandstorm_brew.4bpp.lz");
+const u32 gBattleAnimBgTilemap_Sandstorm[] = INCBIN_U32("graphics/battle_anims/backgrounds/sandstorm_brew.bin.lz");
+const u32 gBattleAnimBgImage_Sandstorm[] = INCBIN_U32("graphics/battle_anims/backgrounds/sandstorm_brew.4bpp.lz");
 const u8 gBattleAnimSpritePal_FlyingDirt[] = INCBIN_U8("graphics/battle_anims/sprites/flying_dirt.gbapal.lz");
 const u8 gBattleAnimSpriteGfx_MetalSoundWaves[] = INCBIN_U8("graphics/battle_anims/sprites/metal_sound_waves.4bpp.lz");
 const u8 gBattleAnimSpritePal_MetalSoundWaves[] = INCBIN_U8("graphics/battle_anims/sprites/metal_sound_waves.gbapal.lz");
@@ -752,20 +752,20 @@ const u8 gBattleAnimBgTilemap_Ghost[] = INCBIN_U8("graphics/battle_anims/backgro
 const u8 gBattleAnimSpritePal_WhipHit[] = INCBIN_U8("graphics/battle_anims/sprites/whip_hit.gbapal.lz");
 const u8 gBattleAnimBgPalette_SolarBeam[] = INCBIN_U8("graphics/battle_anims/backgrounds/solarbeam.gbapal.lz");
 const u8 gBattleAnimBgTilemap_SolarBeam[] = INCBIN_U8("graphics/battle_anims/backgrounds/solarbeam.bin.lz");
-const u8 gBerryBlenderCenter_Gfx[] = INCBIN_U8("graphics/berry_blender/center.8bpp.lz");
-const u8 gBerryBlenderOuter_Gfx[] = INCBIN_U8("graphics/berry_blender/outer.4bpp.lz");
-const u8 gBerryBlenderOuter_Tilemap[] = INCBIN_U8("graphics/berry_blender/outer_map.bin.lz");
+const u32 gBerryBlenderCenter_Gfx[] = INCBIN_U32("graphics/berry_blender/center.8bpp.lz");
+const u32 gBerryBlenderOuter_Gfx[] = INCBIN_U32("graphics/berry_blender/outer.4bpp.lz");
+const u32 gBerryBlenderOuter_Tilemap[] = INCBIN_U32("graphics/berry_blender/outer_map.bin.lz");
 const u8 gBattleAnimBgPalette_Cosmic[] = INCBIN_U8("graphics/battle_anims/backgrounds/cosmic.gbapal.lz");
 const u8 gBattleAnimBgImage_Cosmic[] = INCBIN_U8("graphics/battle_anims/backgrounds/cosmic.4bpp.lz");
 const u8 gBattleAnimBgTilemap_Cosmic[] = INCBIN_U8("graphics/battle_anims/backgrounds/cosmic.bin.lz");
 const u8 gBattleAnimSpritePal_SlamHit2[] = INCBIN_U8("graphics/battle_anims/sprites/slam_hit_2.gbapal.lz");
 const u8 gBattleAnimSpriteGfx_SlamHit2[] = INCBIN_U8("graphics/battle_anims/sprites/slam_hit_2.4bpp.lz");
-const u8 gBattleAnimFogTilemap[] = INCBIN_U8("graphics/battle_anims/backgrounds/fog.bin.lz");
+const u32 gBattleAnimFogTilemap[] = INCBIN_U32("graphics/battle_anims/backgrounds/fog.bin.lz");
 const u8 gBattleAnimSpritePal_WeatherBall[] = INCBIN_U8("graphics/battle_anims/sprites/weather_ball.gbapal.lz");
 const u8 gBattleAnimSpriteGfx_WeatherBall[] = INCBIN_U8("graphics/battle_anims/sprites/weather_ball.4bpp.lz");
-const u8 gBattleAnimBgTilemap_ScaryFacePlayer[] = INCBIN_U8("graphics/battle_anims/backgrounds/scary_face_player.bin.lz");
-const u8 gBattleAnimBgTilemap_ScaryFaceOpponent[] = INCBIN_U8("graphics/battle_anims/backgrounds/scary_face_opponent.bin.lz");
-const u8 gBattleAnimBgTilemap_ScaryFaceContest[] = INCBIN_U8("graphics/battle_anims/backgrounds/scary_face_contest.bin.lz");
+const u32 gBattleAnimBgTilemap_ScaryFacePlayer[] = INCBIN_U32("graphics/battle_anims/backgrounds/scary_face_player.bin.lz");
+const u32 gBattleAnimBgTilemap_ScaryFaceOpponent[] = INCBIN_U32("graphics/battle_anims/backgrounds/scary_face_opponent.bin.lz");
+const u32 gBattleAnimBgTilemap_ScaryFaceContest[] = INCBIN_U32("graphics/battle_anims/backgrounds/scary_face_contest.bin.lz");
 const u8 gBattleAnimSpriteGfx_Hail[] = INCBIN_U8("graphics/battle_anims/sprites/hail.4bpp.lz");
 const u8 gBattleAnimSpritePal_Hail[] = INCBIN_U8("graphics/battle_anims/sprites/hail.gbapal.lz");
 const u8 gBattleAnimSpriteGfx_GreenSpike[] = INCBIN_U8("graphics/battle_anims/sprites/green_spike.4bpp.lz");
@@ -785,11 +785,11 @@ const u8 gBattleAnimSpriteGfx_Bird[] = INCBIN_U8("graphics/battle_anims/sprites/
 const u8 gBattleAnimSpritePal_Bird[] = INCBIN_U8("graphics/battle_anims/sprites/bird.gbapal.lz");
 const u8 gBattleAnimSpriteGfx_CrossImpact[] = INCBIN_U8("graphics/battle_anims/sprites/cross_impact.4bpp.lz");
 const u8 gBattleAnimSpritePal_CrossImpact[] = INCBIN_U8("graphics/battle_anims/sprites/cross_impact.gbapal.lz");
-const u8 gBattleAnimBgImage_Surf[] = INCBIN_U8("graphics/battle_anims/backgrounds/water.4bpp.lz");
+const u32 gBattleAnimBgImage_Surf[] = INCBIN_U32("graphics/battle_anims/backgrounds/water.4bpp.lz");
 const u8 gBattleAnimBgPalette_Surf[] = INCBIN_U8("graphics/battle_anims/backgrounds/water.gbapal.lz");
-const u8 gBattleAnimBgTilemap_SurfOpponent[] = INCBIN_U8("graphics/battle_anims/backgrounds/water_opponent.bin.lz");
-const u8 gBattleAnimBgTilemap_SurfPlayer[] = INCBIN_U8("graphics/battle_anims/backgrounds/water_player.bin.lz");
-const u8 gBattleAnimBgTilemap_SurfContest[] = INCBIN_U8("graphics/battle_anims/backgrounds/water_contest.bin.lz");
+const u32 gBattleAnimBgTilemap_SurfOpponent[] = INCBIN_U32("graphics/battle_anims/backgrounds/water_opponent.bin.lz");
+const u32 gBattleAnimBgTilemap_SurfPlayer[] = INCBIN_U32("graphics/battle_anims/backgrounds/water_player.bin.lz");
+const u32 gBattleAnimBgTilemap_SurfContest[] = INCBIN_U32("graphics/battle_anims/backgrounds/water_contest.bin.lz");
 const u8 gBattleAnimSpritePal_Slash2[] = INCBIN_U8("graphics/battle_anims/sprites/slash_2.gbapal.lz");
 const u8 gBattleAnimSpriteGfx_WhiteShadow[] = INCBIN_U8("graphics/battle_anims/sprites/white_shadow.4bpp.lz");
 const u8 gBattleAnimSpritePal_WhiteShadow[] = INCBIN_U8("graphics/battle_anims/sprites/white_shadow.gbapal.lz");
@@ -803,31 +803,31 @@ const u8 gMoveTypes_Pal[] = INCBIN_U8("graphics/types/move_types.gbapal.lz");
 const u8 gSummaryMoveSelect_Gfx[] = INCBIN_U8("graphics/summary_screen/move_select.4bpp.lz");// the arrows appear to be unused.
 
 const u8 gSummaryMoveSelect_Pal[] = INCBIN_U8("graphics/summary_screen/move_select.gbapal.lz");
-const u8 gStatusGfx_Icons[] = INCBIN_U8("graphics/interface/status_icons.4bpp.lz");
+const u32 gStatusGfx_Icons[] = INCBIN_U32("graphics/interface/status_icons.4bpp.lz");
 const u8 gStatusPal_Icons[] = INCBIN_U8("graphics/interface/status_icons.gbapal.lz");
-const u8 gSummaryScreen_Gfx[] = INCBIN_U8("graphics/summary_screen/tiles.4bpp.lz");
+const u32 gSummaryScreen_Gfx[] = INCBIN_U32("graphics/summary_screen/tiles.4bpp.lz");
 const u8 gSummaryScreen_Pal[] = INCBIN_U8("graphics/summary_screen/tiles.gbapal.lz");
 const u8 gSummaryPage_Info_Tilemap[] = INCBIN_U8("graphics/summary_screen/page_info.bin");
-const u8 gSummaryPage_Skills_Tilemap[] = INCBIN_U8("graphics/summary_screen/page_skills.bin.lz");
+const u32 gSummaryPage_Skills_Tilemap[] = INCBIN_U32("graphics/summary_screen/page_skills.bin.lz");
 const u8 gSummaryPage_BattleMoves_Tilemap[] = INCBIN_U8("graphics/summary_screen/page_battle_moves.bin");
 const u8 gSummaryPage_ContestMoves_Tilemap[] = INCBIN_U8("graphics/summary_screen/page_contest_moves.bin");
-const u8 gSummaryPage_InfoEgg_Tilemap[] = INCBIN_U8("graphics/summary_screen/page_info_egg.bin.lz");
+const u32 gSummaryPage_InfoEgg_Tilemap[] = INCBIN_U32("graphics/summary_screen/page_info_egg.bin.lz");
 const u8 gBagMaleTiles[] = INCBIN_U8("graphics/bag/bag_male.4bpp.lz");
 const u8 gBagFemaleTiles[] = INCBIN_U8("graphics/bag/bag_female.4bpp.lz");
 const u8 gBagPalette[] = INCBIN_U8("graphics/bag/bag.gbapal.lz");
-const u8 gBagScreen_Gfx[] = INCBIN_U8("graphics/bag/menu.4bpp.lz");
+const u32 gBagScreen_Gfx[] = INCBIN_U32("graphics/bag/menu.4bpp.lz");
 const u8 gBagScreenMale_Pal[] = INCBIN_U8("graphics/bag/menu_male.gbapal.lz");
 const u8 gBagScreenFemale_Pal[] = INCBIN_U8("graphics/bag/menu_female.gbapal.lz");
 const u8 gBagScreen_GfxTileMap[] = INCBIN_U8("graphics/bag/menu.bin");
-const u8 gShopMenu_Gfx[] = INCBIN_U8("graphics/shop/menu.4bpp.lz");
+const u32 gShopMenu_Gfx[] = INCBIN_U32("graphics/shop/menu.4bpp.lz");
 const u8 gShopMenu_Pal[] = INCBIN_U8("graphics/shop/menu.gbapal.lz");
-const u8 gShopMenu_Tilemap[] = INCBIN_U8("graphics/shop/menu.bin.lz");
+const u32 gShopMenu_Tilemap[] = INCBIN_U32("graphics/shop/menu.bin.lz");
 const u8 gShopMenuMoney_Gfx[] = INCBIN_U8("graphics/shop/money.4bpp.lz");
-const u8 gMenuPokeblock_Gfx[] = INCBIN_U8("graphics/pokeblock/menu.4bpp.lz");
+const u32 gMenuPokeblock_Gfx[] = INCBIN_U32("graphics/pokeblock/menu.4bpp.lz");
 const u8 gMenuPokeblock_Pal[] = INCBIN_U8("graphics/pokeblock/menu.gbapal.lz");
 const u8 gMenuPokeblockDevice_Gfx[] = INCBIN_U8("graphics/pokeblock/device.4bpp.lz");
 const u8 gMenuPokeblockDevice_Pal[] = INCBIN_U8("graphics/pokeblock/device.gbapal.lz");
-const u8 gMenuPokeblock_Tilemap[] = INCBIN_U8("graphics/pokeblock/menu.bin.lz");
+const u32 gMenuPokeblock_Tilemap[] = INCBIN_U32("graphics/pokeblock/menu.bin.lz");
 const u8 gPokeblock_Gfx[] = INCBIN_U8("graphics/pokeblock/pokeblock.4bpp.lz");
 const u8 gPokeblockRed_Pal[] = INCBIN_U8("graphics/pokeblock/red.gbapal.lz");
 const u8 gPokeblockBlue_Pal[] = INCBIN_U8("graphics/pokeblock/blue.gbapal.lz");
@@ -843,11 +843,11 @@ const u8 gPokeblockGray_Pal[] = INCBIN_U8("graphics/pokeblock/gray.gbapal.lz");
 const u8 gPokeblockBlack_Pal[] = INCBIN_U8("graphics/pokeblock/black.gbapal.lz");
 const u8 gPokeblockWhite_Pal[] = INCBIN_U8("graphics/pokeblock/white.gbapal.lz");
 const u8 gPokeblockGold_Pal[] = INCBIN_U8("graphics/pokeblock/gold.gbapal.lz");
-const u8 gPokeblockFeedBg_Tilemap[] = INCBIN_U8("graphics/pokeblock/feeding_bg.bin.lz");
-const u8 gBerryCheck_Gfx[] = INCBIN_U8("graphics/bag/check_berry.4bpp.lz");
+const u32 gPokeblockFeedBg_Tilemap[] = INCBIN_U32("graphics/pokeblock/feeding_bg.bin.lz");
+const u32 gBerryCheck_Gfx[] = INCBIN_U32("graphics/bag/check_berry.4bpp.lz");
 const u8 gBerryCheck_Pal[] = INCBIN_U8("graphics/bag/check_berry.gbapal.lz");
-const u8 gBerryTag_Gfx[] = INCBIN_U8("graphics/bag/berry_tag.bin.lz");
-const u8 gBerryTag_Tilemap[] = INCBIN_U8("graphics/bag/berry_tag_title.bin.lz");
+const u32 gBerryTag_Gfx[] = INCBIN_U32("graphics/bag/berry_tag.bin.lz");
+const u32 gBerryTag_Tilemap[] = INCBIN_U32("graphics/bag/berry_tag_title.bin.lz");
 const u8 gBerryCheckCircle_Gfx[] = INCBIN_U8("graphics/bag/check_berry_circle.4bpp.lz");
 
 #include "data/graphics/berries.h"
@@ -983,7 +983,7 @@ const u8 gWallClock_Gfx[] = INCBIN_U8("graphics/wallclock/clock.4bpp.lz");
 const u16 gWallClockMale_Pal[] = INCBIN_U16("graphics/wallclock/male.gbapal"); // boy
 const u16 gWallClockFemale_Pal[] = INCBIN_U16("graphics/wallclock/female.gbapal"); // girl
 
-const u8 gSlotMachineMenu_Gfx[] = INCBIN_U8("graphics/slot_machine/menu.4bpp.lz");
+const u32 gSlotMachineMenu_Gfx[] = INCBIN_U32("graphics/slot_machine/menu.4bpp.lz");
 const u8 gBattleInterfaceStatusIcons_DynPal[] = INCBIN_U8("graphics/battle_interface/status.gbapal");
 const u8 gBerryBlenderBetaArrow_Gfx[] = INCBIN_U8("graphics/berry_blender/arrow_old.4bpp"); // unused
 const u8 gBerryBlenderScoreSymbols_Gfx[] = INCBIN_U8("graphics/berry_blender/score_symbols.4bpp");

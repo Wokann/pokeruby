@@ -343,10 +343,10 @@ static void CB2_LoadCableCar(void)
                 LoadCompressedSpriteSheet(&sSpriteSheets[i]);
             }
             LoadSpritePalettes(sSpritePalettes);
-            LZDecompressWram(sGround_Tilemap, eCableCar2->groundTilemap);
-            LZDecompressWram(sTrees_Tilemap, eCableCar2->treesTilemap);
-            LZDecompressWram(sBgMountains_Tilemap, eCableCar2->bgMountainsTilemap);
-            LZDecompressWram(sPylonPole_Tilemap, eCableCar2->pylonPoleTilemap);
+            LZDecompressWram((const u32 *)sGround_Tilemap, eCableCar2->groundTilemap);
+            LZDecompressWram((const u32 *)sTrees_Tilemap, eCableCar2->treesTilemap);
+            LZDecompressWram((const u32 *)sBgMountains_Tilemap, eCableCar2->bgMountainsTilemap);
+            LZDecompressWram((const u32 *)sPylonPole_Tilemap, eCableCar2->pylonPoleTilemap);
             LoadPalette(gCableCarBg_Pal, BG_PLTT_ID(0), 4 * PLTT_SIZE_4BPP);
             LZ77UnCompVram(gCableCarBg_Gfx, (u16 *)BG_VRAM);
             gMain.state++;

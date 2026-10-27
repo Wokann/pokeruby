@@ -1004,7 +1004,7 @@ void AnimTask_Haze1(u8 taskId)
     GetBattleAnimBg1Data(&animBg);
     DmaFill32Defvars(3, 0, animBg.bgTilemap, 0x1000);
     DmaCopy16Defvars(3, &gWeatherFogHorizontalTiles, animBg.bgTiles, 0x800);
-    LZDecompressVram(&gBattleAnimFogTilemap, animBg.bgTilemap);
+    LZDecompressVram(gBattleAnimFogTilemap, animBg.bgTilemap);
     LoadPalette(&gFogPalette, BG_PLTT_ID(animBg.paletteId), PLTT_SIZE_4BPP);
 
     if (IsContest())
@@ -1113,7 +1113,7 @@ void AnimTask_LoadMistTiles(u8 taskId)
     GetBattleAnimBg1Data(&animBg);
     DmaFill32Defvars(3, 0, animBg.bgTilemap, 0x1000);
     DmaCopy16Defvars(3, &gWeatherFogHorizontalTiles, animBg.bgTiles, 0x800);
-    LZDecompressVram(&gBattleAnimFogTilemap, animBg.bgTilemap);
+    LZDecompressVram(gBattleAnimFogTilemap, animBg.bgTilemap);
     LoadPalette(&gFogPalette, BG_PLTT_ID(animBg.paletteId), PLTT_SIZE_4BPP);
 
     if (IsContest())
