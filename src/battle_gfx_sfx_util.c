@@ -232,7 +232,7 @@ static void Task_ClearBitWhenSpecialAnimDone(u8 taskId)
 
 #undef tBattlerId
 
-bool8 IsMoveWithoutAnimation(int move, int animationTurn)
+bool8 IsMoveWithoutAnimation(u16 move, u8 animationTurn)
 {
     return FALSE;
 }
