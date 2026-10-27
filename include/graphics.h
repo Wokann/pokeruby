@@ -2475,7 +2475,7 @@ extern const u16 gMonShinyPalette_CircledQuestionMark[];
 extern const u8 gMonStillFrontPic_CircledQuestionMark[];
 extern const u8 gMonIcon_QuestionMark[];
 extern const u8 gMonIcon_Egg[];
-extern const u16 gMonIconPalettes[][16];
+extern const u16 gMonIconPalettes[][PLTT_SIZE_4BPP / sizeof(u16)];
 
 // trainer sprites
 extern const u8 gTrainerFrontPic_Hiker[];
@@ -2827,7 +2827,7 @@ extern const u8 gNamingScreenCursorSquished_Gfx[];
 extern const u8 gNamingScreenCursorFilled_Gfx[];
 extern const u8 gNamingScreenInputArrow_Gfx[];
 extern const u8 gNamingScreenUnderscore_Gfx[];
-extern const u16 gNamingScreenMenu_Pal[][16];
+extern const u16 gNamingScreenMenu_Pal[][PLTT_SIZE_4BPP / sizeof(u16)];
 extern const u8 gNamingScreenMenu_Gfx[];
 extern const u16 gNamingScreenKeyboardLower_Tilemap[];
 extern const u16 gNamingScreenKeyboardUpper_Tilemap[];
@@ -3632,7 +3632,7 @@ extern const u8 gBlankGfxCompressed[];
 extern const u8 gBattleInterface_BallStatusBarGfx[];
 extern const u16 gBattleInterface_BallStatusBarPal[];
 extern const u16 gBattleInterface_BallDisplayPal[];
-extern const u8 gHealthboxElementsGfxTable[][32];
+extern const u8 gHealthboxElementsGfxTable[][TILE_SIZE_4BPP];
 extern const u8 Tiles_D129AC[];
 
 extern const u8 gPokedexAreaScreenAreaUnknown_Gfx[];
