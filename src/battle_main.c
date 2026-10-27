@@ -2368,7 +2368,7 @@ void debug_sub_80123D8(u8 a)
             gUnknown_Debug_821F58C[1],
             gUnknown_Debug_821F58C[2]);
         Text_PrintWindow8002F44(&gUnknown_Debug_03004370);
-        StringCopy(gBattleTextBuff1, gAbilityNames[gSpeciesInfo[gUnknown_Debug_2023A76[gUnknown_Debug_03004360][a]].ability1]);
+        StringCopy(gBattleTextBuff1, gAbilityNames[gSpeciesInfo[gUnknown_Debug_2023A76[gUnknown_Debug_03004360][a]].abilities[0]]);
         Text_InitWindow(
             &gUnknown_Debug_03004370,
             gBattleTextBuff1,
@@ -2389,7 +2389,7 @@ void debug_sub_80123D8(u8 a)
             gUnknown_Debug_821F58C[4],
             gUnknown_Debug_821F58C[5]);
         Text_PrintWindow8002F44(&gUnknown_Debug_03004370);
-        StringCopy(gBattleTextBuff1, gAbilityNames[gSpeciesInfo[gUnknown_Debug_2023A76[gUnknown_Debug_03004360][a]].ability2]);
+        StringCopy(gBattleTextBuff1, gAbilityNames[gSpeciesInfo[gUnknown_Debug_2023A76[gUnknown_Debug_03004360][a]].abilities[1]]);
         Text_InitWindow(
             &gUnknown_Debug_03004370,
             gBattleTextBuff1,
@@ -2619,7 +2619,7 @@ void debug_sub_8012AC0(s8 a, u8 taskId)
             gCurrentMove = (NUM_SPECIES - 1);
         if (gCurrentMove == (NUM_SPECIES - 1))
             gCurrentMove = 1;
-    } while (gSpeciesInfo[gCurrentMove].type1 != TYPE_FLYING && gSpeciesInfo[gCurrentMove].type2 != TYPE_FLYING);
+    } while (gSpeciesInfo[gCurrentMove].types[0] != TYPE_FLYING && gSpeciesInfo[gCurrentMove].types[1] != TYPE_FLYING);
     debug_sub_80128B4();
     debug_sub_8012938(taskId);
     debug_sub_80129F8(taskId);
@@ -3578,8 +3578,8 @@ void UndoEffectsAfterFainting(void)
 
     eBattleFlagsArr.flags[gActiveBattler] = 0;
 
-    gBattleMons[gActiveBattler].types[0] = gSpeciesInfo[gBattleMons[gActiveBattler].species].type1;
-    gBattleMons[gActiveBattler].types[1] = gSpeciesInfo[gBattleMons[gActiveBattler].species].type2;
+    gBattleMons[gActiveBattler].types[0] = gSpeciesInfo[gBattleMons[gActiveBattler].species].types[0];
+    gBattleMons[gActiveBattler].types[1] = gSpeciesInfo[gBattleMons[gActiveBattler].species].types[1];
 }
 
 static void BattleIntroGetMonsData(void)
@@ -3637,8 +3637,8 @@ void sub_8011384(void)
                 u16 *hpOnSwitchout;
 
                 MEMSET_ALT(&gBattleMons[gActiveBattler], gBattleBufferB[gActiveBattler][4 + i], (s32)sizeof(struct BattlePokemon), i, ptr);
-                gBattleMons[gActiveBattler].types[0] = gSpeciesInfo[gBattleMons[gActiveBattler].species].type1;
-                gBattleMons[gActiveBattler].types[1] = gSpeciesInfo[gBattleMons[gActiveBattler].species].type2;
+                gBattleMons[gActiveBattler].types[0] = gSpeciesInfo[gBattleMons[gActiveBattler].species].types[0];
+                gBattleMons[gActiveBattler].types[1] = gSpeciesInfo[gBattleMons[gActiveBattler].species].types[1];
                 gBattleMons[gActiveBattler].ability = GetAbilityBySpecies(gBattleMons[gActiveBattler].species, gBattleMons[gActiveBattler].abilityNum);
 
                 hpOnSwitchout = &gBattleStruct->hpOnSwitchout[GetBattlerSide(gActiveBattler)];

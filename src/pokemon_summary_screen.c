@@ -2157,9 +2157,9 @@ static void SummaryScreen_PrintPokemonInfo(struct Pokemon *mon)
         SummaryScreen_PrintColoredIntPixelCoords(GetMonData(mon, MON_DATA_OT_ID) & 0xFFFF, 13, 5, STR_CONV_MODE_LEADING_ZEROS, 193, 32, 1);
 
         species = GetMonData(mon, MON_DATA_SPECIES);
-        SetTypeSpritePosAndPal(gSpeciesInfo[species].type1, 120, 48, 0);
-        if (gSpeciesInfo[species].type1 != gSpeciesInfo[species].type2)
-            SetTypeSpritePosAndPal(gSpeciesInfo[species].type2, 160, 48, 1);
+        SetTypeSpritePosAndPal(gSpeciesInfo[species].types[0], 120, 48, 0);
+        if (gSpeciesInfo[species].types[0] != gSpeciesInfo[species].types[1])
+            SetTypeSpritePosAndPal(gSpeciesInfo[species].types[1], 160, 48, 1);
 
         ability = GetAbilityBySpecies(GetMonData(mon, MON_DATA_SPECIES), GetMonData(mon, MON_DATA_ABILITY_NUM));
         SummaryScreen_PrintColoredText(gAbilityNames[ability], 13, 11, 9);
