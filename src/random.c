@@ -1,7 +1,7 @@
 #include "global.h"
 #include "random.h"
 
-u32 gRngValue;
+COMMON_DATA u32 gRngValue = 0;
 
 u16 Random(void)
 {
