@@ -339,13 +339,13 @@ static bool32 ResetRtcScreen_MoveTimeUpDown(s16 *val, int minVal, int maxVal, u1
 {
     if (keys & DPAD_DOWN)
     {
-        (*val)--;
+        *val -= 1;
         if (*val < minVal)
             *val = maxVal;
     }
     else if (keys & DPAD_UP)
     {
-        (*val)++;
+        *val += 1;
         if (*val > maxVal)
             *val = minVal;
     }
