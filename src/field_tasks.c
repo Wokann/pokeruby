@@ -35,6 +35,7 @@ static void FortreeBridgePerStepCallback(u8);
 static void PacifidlogBridgePerStepCallback(u8);
 static void SootopolisGymIcePerStepCallback(u8);
 static void CrackedFloorPerStepCallback(u8);
+static void Task_MuddySlope(u8);
 
 static const TaskFunc sPerStepCallbacks[] =
 {
@@ -46,6 +47,60 @@ static const TaskFunc sPerStepCallbacks[] =
     [STEP_CB_TRUCK]             = EndTruckSequence,
     [STEP_CB_SECRET_BASE]       = SecretBasePerStepCallback,
     [STEP_CB_CRACKED_FLOOR]     = CrackedFloorPerStepCallback
+};
+
+static const struct PacifidlogMetatileOffsets sHalfSubmergedBridgeMetatileOffsets[] =
+{
+    { 0,  0, METATILE_ID(Pacifidlog, HalfSubmergedLogs_VerticalTop)}, {0, 1, METATILE_ID(Pacifidlog, HalfSubmergedLogs_VerticalBottom)},
+    { 0, -1, METATILE_ID(Pacifidlog, HalfSubmergedLogs_VerticalTop)}, {0, 0, METATILE_ID(Pacifidlog, HalfSubmergedLogs_VerticalBottom)},
+    { 0,  0, METATILE_ID(Pacifidlog, HalfSubmergedLogs_HorizontalLeft)}, {1, 0, METATILE_ID(Pacifidlog, HalfSubmergedLogs_HorizontalRight)},
+    {-1,  0, METATILE_ID(Pacifidlog, HalfSubmergedLogs_HorizontalLeft)}, {0, 0, METATILE_ID(Pacifidlog, HalfSubmergedLogs_HorizontalRight)}
+};
+
+static const struct PacifidlogMetatileOffsets sFullySubmergedBridgeMetatileOffsets[] =
+{
+    { 0,  0, METATILE_ID(Pacifidlog, SubmergedLogs_VerticalTop)}, {0, 1, METATILE_ID(Pacifidlog, SubmergedLogs_VerticalBottom)},
+    { 0, -1, METATILE_ID(Pacifidlog, SubmergedLogs_VerticalTop)}, {0, 0, METATILE_ID(Pacifidlog, SubmergedLogs_VerticalBottom)},
+    { 0,  0, METATILE_ID(Pacifidlog, SubmergedLogs_HorizontalLeft)}, {1, 0, METATILE_ID(Pacifidlog, SubmergedLogs_HorizontalRight)},
+    {-1,  0, METATILE_ID(Pacifidlog, SubmergedLogs_HorizontalLeft)}, {0, 0, METATILE_ID(Pacifidlog, SubmergedLogs_HorizontalRight)}
+};
+
+static const struct PacifidlogMetatileOffsets sFloatingBridgeMetatileOffsets[] =
+{
+    { 0,  0, METATILE_ID(Pacifidlog, FloatingLogs_VerticalTop)}, {0, 1, METATILE_ID(Pacifidlog, FloatingLogs_VerticalBottom)},
+    { 0, -1, METATILE_ID(Pacifidlog, FloatingLogs_VerticalTop)}, {0, 0, METATILE_ID(Pacifidlog, FloatingLogs_VerticalBottom)},
+    { 0,  0, METATILE_ID(Pacifidlog, FloatingLogs_HorizontalLeft)}, {1, 0, METATILE_ID(Pacifidlog, FloatingLogs_HorizontalRight)},
+    {-1,  0, METATILE_ID(Pacifidlog, FloatingLogs_HorizontalLeft)}, {0, 0, METATILE_ID(Pacifidlog, FloatingLogs_HorizontalRight)}
+};
+
+static const u16 sSootopolisGymIceRowVars[] =
+{
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    VAR_TEMP_1,
+    VAR_TEMP_2,
+    VAR_TEMP_3,
+    VAR_TEMP_4,
+    0,
+    0,
+    VAR_TEMP_5,
+    VAR_TEMP_6,
+    VAR_TEMP_7,
+    0,
+    0,
+    VAR_TEMP_8,
+    VAR_TEMP_9,
+    VAR_TEMP_A,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
 };
 
 #define tCallbackId data[0]
@@ -95,8 +150,6 @@ static void Task_RunTimeBasedEvents(u8 taskId)
 
 #undef tState
 
-static void Task_MuddySlope(u8);
-
 void SetUpFieldTasks(void)
 {
     if (!FuncIsActiveTask(Task_RunPerStepCallback))
@@ -116,27 +169,19 @@ void SetUpFieldTasks(void)
 
 void ActivatePerStepCallback(u8 callbackId)
 {
-    s16 *dataPointer;
-    s16 *dataStart;
-    s16 zero;
     u8 taskId = FindTaskIdByFunc(Task_RunPerStepCallback);
     if (taskId != TASK_NONE)
     {
-        dataStart = gTasks[taskId].data;
-        zero = 0;
-        dataPointer = &dataStart[NUM_TASK_DATA - 1];
-        do
-        {
-            *dataPointer-- = zero;
-        } while ((int)dataPointer >= (int)dataStart);
+        s32 i;
+        s16 *data = gTasks[taskId].data;
+
+        for (i = 0; i < NUM_TASK_DATA; i++)
+            data[i] = 0;
+
         if (callbackId >= ARRAY_COUNT(sPerStepCallbacks))
-        {
-            *dataStart = STEP_CB_DUMMY;
-        }
+            tCallbackId = STEP_CB_DUMMY;
         else
-        {
-            *dataStart = callbackId;
-        }
+            tCallbackId = callbackId;
     }
 }
 
@@ -160,30 +205,6 @@ void ResetFieldTasksArgs(void)
 
 #undef tAmbientCryState
 #undef tAmbientCryDelay
-
-static const struct PacifidlogMetatileOffsets sHalfSubmergedBridgeMetatileOffsets[] =
-{
-    { 0,  0, METATILE_ID(Pacifidlog, HalfSubmergedLogs_VerticalTop)}, {0, 1, METATILE_ID(Pacifidlog, HalfSubmergedLogs_VerticalBottom)},
-    { 0, -1, METATILE_ID(Pacifidlog, HalfSubmergedLogs_VerticalTop)}, {0, 0, METATILE_ID(Pacifidlog, HalfSubmergedLogs_VerticalBottom)},
-    { 0,  0, METATILE_ID(Pacifidlog, HalfSubmergedLogs_HorizontalLeft)}, {1, 0, METATILE_ID(Pacifidlog, HalfSubmergedLogs_HorizontalRight)},
-    {-1,  0, METATILE_ID(Pacifidlog, HalfSubmergedLogs_HorizontalLeft)}, {0, 0, METATILE_ID(Pacifidlog, HalfSubmergedLogs_HorizontalRight)}
-};
-
-static const struct PacifidlogMetatileOffsets sFullySubmergedBridgeMetatileOffsets[] =
-{
-    { 0,  0, METATILE_ID(Pacifidlog, SubmergedLogs_VerticalTop)}, {0, 1, METATILE_ID(Pacifidlog, SubmergedLogs_VerticalBottom)},
-    { 0, -1, METATILE_ID(Pacifidlog, SubmergedLogs_VerticalTop)}, {0, 0, METATILE_ID(Pacifidlog, SubmergedLogs_VerticalBottom)},
-    { 0,  0, METATILE_ID(Pacifidlog, SubmergedLogs_HorizontalLeft)}, {1, 0, METATILE_ID(Pacifidlog, SubmergedLogs_HorizontalRight)},
-    {-1,  0, METATILE_ID(Pacifidlog, SubmergedLogs_HorizontalLeft)}, {0, 0, METATILE_ID(Pacifidlog, SubmergedLogs_HorizontalRight)}
-};
-
-static const struct PacifidlogMetatileOffsets sFloatingBridgeMetatileOffsets[] =
-{
-    { 0,  0, METATILE_ID(Pacifidlog, FloatingLogs_VerticalTop)}, {0, 1, METATILE_ID(Pacifidlog, FloatingLogs_VerticalBottom)},
-    { 0, -1, METATILE_ID(Pacifidlog, FloatingLogs_VerticalTop)}, {0, 0, METATILE_ID(Pacifidlog, FloatingLogs_VerticalBottom)},
-    { 0,  0, METATILE_ID(Pacifidlog, FloatingLogs_HorizontalLeft)}, {1, 0, METATILE_ID(Pacifidlog, FloatingLogs_HorizontalRight)},
-    {-1,  0, METATILE_ID(Pacifidlog, FloatingLogs_HorizontalLeft)}, {0, 0, METATILE_ID(Pacifidlog, FloatingLogs_HorizontalRight)}
-};
 
 static void DummyPerStepCallback(u8 taskId) {}
 
@@ -327,54 +348,71 @@ static void PacifidlogBridgePerStepCallback(u8 taskId)
     PlayerGetDestCoords(&x, &y);
     switch (tState)
     {
-        case 0:
-            tPrevX = x;
-            tPrevY = y;
+    case 0:
+        tPrevX = x;
+        tPrevY = y;
+
+        // If player is already standing on a log when the callback
+        // is set then immediately set it to submerged
+        TrySetLogBridgeFullySubmerged(x, y, TRUE);
+        tState = 1;
+        break;
+    case 1:
+        // Skip if player hasn't moved
+        if (x == tPrevX && y == tPrevY)
+            return;
+
+        if (ShouldRaisePacifidlogLogs(x, y, tPrevX, tPrevY))
+        {
+            // Player's previous position is not the other end of a log
+            // they're standing on, try and set it half-submerged (rising to surface).
+            // The floating metatile is queued up by setting it but not drawing it,
+            // but this is pointless as state 2 will handle it in full anyway.
+            TrySetLogBridgeHalfSubmerged(tPrevX, tPrevY, TRUE);
+            TrySetLogBridgeFloating(tPrevX, tPrevY, FALSE);
+            tToRaiseX = tPrevX;
+            tToRaiseY = tPrevY;
+            tState = 2;
+            tDelay = 8;
+        }
+        else
+        {
+            // Player has moved but is still on the same log bridge section.
+            // Keep it submerged.
+            tToRaiseX = -1;
+            tToRaiseY = -1;
+        }
+
+        if (ShouldSinkPacifidlogLogs(x, y, tPrevX, tPrevY))
+        {
+            // Player's current position is not the other end of a log
+            // they were previously standing on, try and set it half-submerged (sinking)
+            TrySetLogBridgeHalfSubmerged(x, y, TRUE);
+            tState = 2;
+            tDelay = 8;
+        }
+
+        tPrevX = x;
+        tPrevY = y;
+
+        // If player's new position is a log play the puddle SE
+        if (MetatileBehavior_IsPacifidlogLog(MapGridGetMetatileBehaviorAt(x, y)))
+            PlaySE(SE_PUDDLE);
+        break;
+    case 2:
+        if (--tDelay == 0)
+        {
+            // If player's current position is a log submerge it fully.
             TrySetLogBridgeFullySubmerged(x, y, TRUE);
+
+            // Player's previous position is not the other end of a log
+            // they're standing on, try to raise their previous position.
+            if (tToRaiseX != -1 && tToRaiseY != -1)
+                TrySetLogBridgeFloating(tToRaiseX, tToRaiseY, TRUE);
+
             tState = 1;
-            break;
-        case 1:
-            if (x != tPrevX || y != tPrevY)
-            {
-                if (ShouldRaisePacifidlogLogs(x, y, tPrevX, tPrevY))
-                {
-                    TrySetLogBridgeHalfSubmerged(tPrevX, tPrevY, TRUE);
-                    TrySetLogBridgeFloating(tPrevX, tPrevY, FALSE);
-                    tToRaiseX = tPrevX;
-                    tToRaiseY = tPrevY;
-                    tState = 2;
-                    tDelay = 8;
-                }
-                else
-                {
-                    tToRaiseX = -1;
-                    tToRaiseY = -1;
-                }
-                if (ShouldSinkPacifidlogLogs(x, y, tPrevX, tPrevY))
-                {
-                    TrySetLogBridgeHalfSubmerged(x, y, TRUE);
-                    tState = 2;
-                    tDelay = 8;
-                }
-                tPrevX = x;
-                tPrevY = y;
-                if (MetatileBehavior_IsPacifidlogLog(MapGridGetMetatileBehaviorAt(x, y)))
-                {
-                    PlaySE(SE_PUDDLE);
-                }
-            }
-            break;
-        case 2:
-            if ((--tDelay) == 0)
-            {
-                TrySetLogBridgeFullySubmerged(x, y, TRUE);
-                if (tToRaiseX != -1 && tToRaiseY != -1)
-                {
-                    TrySetLogBridgeFloating(tToRaiseX, tToRaiseY, TRUE);
-                }
-                tState = 1;
-            }
-            break;
+        }
+        break;
     }
 }
 
@@ -521,36 +559,6 @@ static void FortreeBridgePerStepCallback(u8 taskId)
 #undef tOldBridgeY
 #undef tBounceTime
 
-static const u16 sSootopolisGymIceRowVars[] =
-{
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    VAR_TEMP_1,
-    VAR_TEMP_2,
-    VAR_TEMP_3,
-    VAR_TEMP_4,
-    0,
-    0,
-    VAR_TEMP_5,
-    VAR_TEMP_6,
-    VAR_TEMP_7,
-    0,
-    0,
-    VAR_TEMP_8,
-    VAR_TEMP_9,
-    VAR_TEMP_A,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0
-};
-
 // Boundaries of the ice puzzle in Sootopolis Gym
 #define ICE_PUZZLE_L 3
 #define ICE_PUZZLE_R 13
@@ -579,17 +587,15 @@ static void MarkIcePuzzleCoordVisited(s16 x, s16 y)
 
 static bool32 IsIcePuzzleCoordVisited(s16 x, s16 y)
 {
-    u32 var;
+    u16 var;
     if (!CoordInIcePuzzleRegion(x, y))
-    {
         return FALSE;
-    }
-    var = VarGet(sSootopolisGymIceRowVars[y]) << 16;
-    if (((1 << 16) << (x - ICE_PUZZLE_L)) & var)
-    {
+
+    var = VarGet(sSootopolisGymIceRowVars[y]);
+    if (var &= (1 << (x - ICE_PUZZLE_L)))
         return TRUE;
-    }
-    return FALSE;
+    else
+        return FALSE;
 }
 
 void SetSootopolisGymCrackedIceMetatiles(void)
@@ -624,69 +630,74 @@ static void SootopolisGymIcePerStepCallback(u8 taskId)
     s16 *data = gTasks[taskId].data;
     switch (tState)
     {
-        case 0:
-            PlayerGetDestCoords(&x, &y);
-            tPrevX = x;
-            tPrevY = y;
+    case 0:
+        PlayerGetDestCoords(&x, &y);
+        tPrevX = x;
+        tPrevY = y;
+        tState = 1;
+        break;
+    case 1:
+        PlayerGetDestCoords(&x, &y);
+        // End if player hasn't moved
+        if (x == tPrevX && y == tPrevY)
+            return;
+
+        tPrevX = x;
+        tPrevY = y;
+        tileBehavior = MapGridGetMetatileBehaviorAt(x, y);
+        iceStepCount = GetVarPointer(VAR_ICE_STEP_COUNT);
+        if (MetatileBehavior_IsThinIce(tileBehavior) == TRUE)
+        {
+            // Thin ice, set it to cracked ice
+            (*iceStepCount)++;
+            tDelay = 4;
+            tState = 2;
+            tIceX = x;
+            tIceY = y;
+        }
+        else if (MetatileBehavior_IsCrackedIce(tileBehavior) == TRUE)
+        {
+            // Cracked ice, set it to broken ice
+            *iceStepCount = 0;
+            tDelay = 4;
+            tState = 3;
+            tIceX = x;
+            tIceY = y;
+        }
+        break;
+    case 2:
+        if (tDelay != 0)
+        {
+            tDelay--;
+        }
+        else
+        {
+            // Crack ice
+            x = tIceX;
+            y = tIceY;
+            PlaySE(SE_ICE_CRACK);
+            MapGridSetMetatileIdAt(x, y, METATILE_ID(SootopolisGym, Ice_Cracked));
+            CurrentMapDrawMetatileAt(x, y);
+            MarkIcePuzzleCoordVisited(x - MAP_OFFSET, y - MAP_OFFSET);
             tState = 1;
-            break;
-        case 1:
-            PlayerGetDestCoords(&x, &y);
-            if (x != tPrevX || y != tPrevY)
-            {
-                tPrevX = x;
-                tPrevY = y;
-                tileBehavior = MapGridGetMetatileBehaviorAt(x, y);
-                iceStepCount = GetVarPointer(VAR_ICE_STEP_COUNT);
-                if (MetatileBehavior_IsThinIce(tileBehavior) == TRUE)
-                {
-                    (*iceStepCount)++;
-                    tDelay = 4;
-                    tState = 2;
-                    tIceX = x;
-                    tIceY = y;
-                }
-                else if (MetatileBehavior_IsCrackedIce(tileBehavior) == TRUE)
-                {
-                    *iceStepCount = 0;
-                    tDelay = 4;
-                    tState = 3;
-                    tIceX = x;
-                    tIceY = y;
-                }
-            }
-            break;
-        case 2:
-            if (tDelay != 0)
-            {
-                tDelay--;
-            }
-            else
-            {
-                x = tIceX;
-                y = tIceY;
-                PlaySE(SE_ICE_CRACK);
-                MapGridSetMetatileIdAt(x, y, METATILE_ID(SootopolisGym, Ice_Cracked));
-                CurrentMapDrawMetatileAt(x, y);
-                MarkIcePuzzleCoordVisited(x - MAP_OFFSET, y - MAP_OFFSET);
-                tState = 1;
-            }
-            break;
-        case 3:
-            if (tDelay != 0)
-            {
-                tDelay--;
-            }
-            else
-            {
-                x = tIceX;
-                y = tIceY;
-                PlaySE(SE_ICE_BREAK);
-                MapGridSetMetatileIdAt(x, y, METATILE_ID(SootopolisGym, Ice_Broken));
-                CurrentMapDrawMetatileAt(x, y);
-                tState = 1;
-            }
-            break;
+        }
+        break;
+    case 3:
+        if (tDelay != 0)
+        {
+            tDelay--;
+        }
+        else
+        {
+            // Break ice
+            x = tIceX;
+            y = tIceY;
+            PlaySE(SE_ICE_BREAK);
+            MapGridSetMetatileIdAt(x, y, METATILE_ID(SootopolisGym, Ice_Broken));
+            CurrentMapDrawMetatileAt(x, y);
+            tState = 1;
+        }
+        break;
     }
 }
 
@@ -706,28 +717,27 @@ static void AshGrassPerStepCallback(u8 taskId)
     u16 *ashGatherCount;
     s16 *data = gTasks[taskId].data;
     PlayerGetDestCoords(&x, &y);
-    if (x != tPrevX || y != tPrevY)
+
+    // End if player hasn't moved
+    if (x == tPrevX && y == tPrevY)
+        return;
+
+    tPrevX = x;
+    tPrevY = y;
+    if (MetatileBehavior_IsAshGrass(MapGridGetMetatileBehaviorAt(x, y)))
     {
-        tPrevX = x;
-        tPrevY = y;
-        if (MetatileBehavior_IsAshGrass(MapGridGetMetatileBehaviorAt(x, y)))
+        // Remove ash from grass
+        if (MapGridGetMetatileIdAt(x, y) == METATILE_ID(Fallarbor, AshGrass))
+            StartAshFieldEffect(x, y, METATILE_ID(Fallarbor, NormalGrass), 4);
+        else
+            StartAshFieldEffect(x, y, METATILE_ID(Lavaridge, NormalGrass), 4);
+
+        // Try to gather ash
+        if (CheckBagHasItem(ITEM_SOOT_SACK, 1))
         {
-            if (MapGridGetMetatileIdAt(x, y) == METATILE_ID(Fallarbor, AshGrass))
-            {
-                StartAshFieldEffect(x, y, METATILE_ID(Fallarbor, NormalGrass), 4);
-            }
-            else
-            {
-                StartAshFieldEffect(x, y, METATILE_ID(Lavaridge, NormalGrass), 4);
-            }
-            if (CheckBagHasItem(ITEM_SOOT_SACK, 1))
-            {
-                ashGatherCount = GetVarPointer(VAR_ASH_GATHER_COUNT);
-                if (*ashGatherCount < 9999)
-                {
-                    (*ashGatherCount)++;
-                }
-            }
+            ashGatherCount = GetVarPointer(VAR_ASH_GATHER_COUNT);
+            if (*ashGatherCount < 9999)
+                (*ashGatherCount)++;
         }
     }
 }
@@ -737,7 +747,8 @@ static void AshGrassPerStepCallback(u8 taskId)
 
 static void SetCrackedFloorHoleMetatile(s16 x, s16 y)
 {
-    MapGridSetMetatileIdAt(x, y, MapGridGetMetatileIdAt(x, y) == METATILE_ID(Cave, CrackedFloor) ? METATILE_ID(Cave, CrackedFloor_Hole) : METATILE_ID(Pacifidlog, SkyPillar_CrackedFloor_Hole));
+    u16 metatileId = MapGridGetMetatileIdAt(x, y) == METATILE_ID(Cave, CrackedFloor) ? METATILE_ID(Cave, CrackedFloor_Hole) : METATILE_ID(Pacifidlog, SkyPillar_CrackedFloor_Hole);
+    MapGridSetMetatileIdAt(x, y, metatileId);
     CurrentMapDrawMetatileAt(x, y);
 }
 
@@ -757,40 +768,38 @@ static void CrackedFloorPerStepCallback(u8 taskId)
     s16 *data = gTasks[taskId].data;
     PlayerGetDestCoords(&x, &y);
     behavior = MapGridGetMetatileBehaviorAt(x, y);
+
+    // Update up to 2 previous cracked floor spaces
     if (tFloor1Delay != 0 && (--tFloor1Delay) == 0)
-    {
         SetCrackedFloorHoleMetatile(tFloor1X, tFloor1Y);
-    }
     if (tFloor2Delay != 0 && (--tFloor2Delay) == 0)
-    {
         SetCrackedFloorHoleMetatile(tFloor2X, tFloor2Y);
-    }
+
     if (MetatileBehavior_IsCrackedFloorHole(behavior))
-    {
         VarSet(VAR_ICE_STEP_COUNT, 0); // this var does double duty
-    }
-    if ((x != tPrevX || y != tPrevY))
+
+    // End if player hasn't moved
+    if (x == tPrevX && y == tPrevY)
+        return;
+
+    tPrevX = x;
+    tPrevY = y;
+    if (MetatileBehavior_IsCrackedFloor(behavior))
     {
-        tPrevX = x;
-        tPrevY = y;
-        if (MetatileBehavior_IsCrackedFloor(behavior))
+        if (GetPlayerSpeed() != PLAYER_SPEED_FASTEST)
+            VarSet(VAR_ICE_STEP_COUNT, 0); // this var does double duty
+
+        if (tFloor1Delay == 0)
         {
-            if (GetPlayerSpeed() != PLAYER_SPEED_FASTEST)
-            {
-                VarSet(VAR_ICE_STEP_COUNT, 0); // this var does double duty
-            }
-            if (tFloor1Delay == 0)
-            {
-                tFloor1Delay = 3;
-                tFloor1X = x;
-                tFloor1Y = y;
-            }
-            else if (tFloor2Delay == 0)
-            {
-                tFloor2Delay = 3;
-                tFloor2X = x;
-                tFloor2Y = y;
-            }
+            tFloor1Delay = 3;
+            tFloor1X = x;
+            tFloor1Y = y;
+        }
+        else if (tFloor2Delay == 0)
+        {
+            tFloor2Delay = 3;
+            tFloor2X = x;
+            tFloor2Y = y;
         }
     }
 }
@@ -860,36 +869,37 @@ static void Task_MuddySlope(u8 taskId)
     mapId = (gSaveBlock1.location.mapGroup << 8) | gSaveBlock1.location.mapNum;
     switch (tState)
     {
-        case 0:
-            tMapId = mapId;
-            tPrevX = x;
-            tPrevY = y;
-            tState = 1;
-            tSlopeAnimTime(0) = 0;
-            tSlopeAnimTime(1) = 0;
-            tSlopeAnimTime(2) = 0;
-            tSlopeAnimTime(3) = 0;
+    case 0:
+        tMapId = mapId;
+        tPrevX = x;
+        tPrevY = y;
+        tState = 1;
+        tSlopeAnimTime(0) = 0;
+        tSlopeAnimTime(1) = 0;
+        tSlopeAnimTime(2) = 0;
+        tSlopeAnimTime(3) = 0;
+        break;
+    case 1:
+        // Skip if player hasn't moved
+        if (tPrevX == x && tPrevY == y)
             break;
-        case 1:
-            if (tPrevX != x || tPrevY != y)
+
+        tPrevX = x;
+        tPrevY = y;
+        if (MetatileBehavior_IsMuddySlope(MapGridGetMetatileBehaviorAt(x, y)))
+        {
+            for (i = SLOPE_DATA_START; i <= SLOPE_DATA_END; i += SLOPE_DATA_SIZE)
             {
-                tPrevX = x;
-                tPrevY = y;
-                if (MetatileBehavior_IsMuddySlope(MapGridGetMetatileBehaviorAt(x, y)))
+                if (data[i] == 0)
                 {
-                    for (i = SLOPE_DATA_START; i <= SLOPE_DATA_END; i += SLOPE_DATA_SIZE)
-                    {
-                        if (data[i] == 0)
-                        {
-                            data[i + SLOPE_TIME] = SLOPE_ANIM_TIME;
-                            data[i + SLOPE_X] = x;
-                            data[i + SLOPE_Y] = y;
-                            break;
-                        }
-                    }
+                    data[i + SLOPE_TIME] = SLOPE_ANIM_TIME;
+                    data[i + SLOPE_X] = x;
+                    data[i + SLOPE_Y] = y;
+                    break;
                 }
             }
-            break;
+        }
+        break;
     }
 
     if (gCamera.active && mapId != tMapId)
