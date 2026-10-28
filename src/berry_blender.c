@@ -29,12 +29,14 @@
 #include "constants/songs.h"
 #include "constants/items.h"
 #include "constants/berry.h"
-#define SCORE_BEST      0
-#define SCORE_GOOD      1
-#define SCORE_MISS      2
+enum {
+    SCORE_BEST,
+    SCORE_GOOD,
+    SCORE_MISS,
+    NUM_SCORE_TYPES,
+};
 
 #define BLENDER_MAX_PLAYERS 4
-#define NUM_SCORE_TYPES   3
 
 enum {
     PROXIMITY_MISS,
@@ -94,6 +96,12 @@ struct BlenderBerry
     u8 smoothness;
 };
 
+struct TimeAndRPM
+{
+    u32 time;
+    u16 maxRPM;
+};
+
 struct BerryBlender
 {
     u8 mainState;
@@ -132,17 +140,7 @@ struct BerryBlender
     u16 maxRPM;
     u8 playerArrowSpriteIds[BLENDER_MAX_PLAYERS];
     u8 playerArrowSpriteIds2[BLENDER_MAX_PLAYERS];
-    u8 field_64;
-    u8 field_65;
-    u8 field_66;
-    u8 field_67;
-    u8 field_68;
-    u8 field_69;
-    u8 field_6A;
-    u8 field_6B;
-    u8 field_6C;
-    u8 field_6D;
-    u8 field_6E;
+    u8 unused1[11];
     u8 gameEndState;
     u16 playerContinueResponses[BLENDER_MAX_PLAYERS];
     u16 canceledPlayerCmd;
@@ -175,10 +173,7 @@ struct BerryBlender
     u32 gameFrameTime;
     s32 framesToWait;
     u32 field_134;
-    u8 field_138;
-    u8 field_139;
-    u8 field_13A;
-    u8 field_13B;
+    u8 unused3[4];
     u8 playerToThrowBerry;
     u8 field_13D;
     u16 progressBarValue;
@@ -193,9 +188,7 @@ struct BerryBlender
     struct BgAffineDstData field_168;
     u16 savedMusic;
     struct BlenderBerry blendedBerries[BLENDER_MAX_PLAYERS];
-    u32 field_1BC;
-    u16 field_1C0;
-    u16 field_1C2;
+    struct TimeAndRPM smallBlock;
     u32 linkPlayAgainState;
 };
 
@@ -237,7 +230,7 @@ static EWRAM_DATA u8 gUnknown_020297E8 = 0;
 
 // iwram common
 u16 gUnknown_03004830;
-u8 gInGameOpponentsNo;
+COMMON_DATA u8 gInGameOpponentsNo = 0;
 u16 gUnknown_03004840[10];
 struct BerryBlender* gBerryBlender;
 
@@ -1697,11 +1690,9 @@ static void Task_HandleOpponent2(u8 taskId)
                 }
                 else
                 {
-                    u8 value;
                     if (rand > 65)
                         gRecvCmds[BLENDER_COMM_SCORE][2] = LINKCMD_BLENDER_SCORE_BEST;
-                    value = rand - 41;
-                    if (value < 25)
+                    if (rand > 40 && rand <= 65)
                         gRecvCmds[BLENDER_COMM_SCORE][2] = LINKCMD_BLENDER_SCORE_GOOD;
                     if (rand < 10)
                         CreateOpponentMissTask(2, 5);
@@ -2277,18 +2268,18 @@ static void CB2_EndBlenderGame(void)
             gBerryBlender->gameEndState++;
         else if (IsLinkTaskFinished())
         {
-            gBerryBlender->field_1BC = gBerryBlender->gameFrameTime;
-            gBerryBlender->field_1C0 = gBerryBlender->maxRPM;
-            SendBlock(0, &gBerryBlender->field_1BC, 40);
+            gBerryBlender->smallBlock.time = gBerryBlender->gameFrameTime;
+            gBerryBlender->smallBlock.maxRPM = gBerryBlender->maxRPM;
+            SendBlock(0, &gBerryBlender->smallBlock, sizeof(gBerryBlender->smallBlock) + 32);
             gBerryBlender->gameEndState++;
         }
         break;
     case 4:
         if (GetBlockReceivedStatus())
         {
-            u32* ptr = ((u32*)(&gBlockRecvBuffer[0][0]));
-            gBerryBlender->maxRPM = gBlockRecvBuffer[0][2];
-            gBerryBlender->gameFrameTime = *ptr;
+            struct TimeAndRPM *receivedBlock = (struct TimeAndRPM *)(&gBlockRecvBuffer[0][0]);
+            gBerryBlender->maxRPM = receivedBlock->maxRPM;
+            gBerryBlender->gameFrameTime = receivedBlock->time;
             gBerryBlender->gameEndState++;
             ResetBlockReceivedFlags();
         }
@@ -2949,8 +2940,8 @@ static void UpdateProgressBar(u16 value, u16 limit)
     subSegmentsFilled = amountFilled % 8;
     if (subSegmentsFilled != 0)
     {
-        vram[11 + i] = subSegmentsFilled - (0x10000 - PROGRESS_BAR_EMPTY_TOP);
-        vram[43 + i] = subSegmentsFilled - (0x10000 - PROGRESS_BAR_EMPTY_BOTTOM);
+        vram[11 + i] = subSegmentsFilled + PROGRESS_BAR_EMPTY_TOP;
+        vram[43 + i] = subSegmentsFilled + PROGRESS_BAR_EMPTY_BOTTOM;
         i++;
     }
     for (; i < 8; i++)
@@ -3233,9 +3224,8 @@ static void SortBasedOnPoints(u8* places, u8 playersNum, u32* scores)
         {
             if (scores[places[i]] > scores[places[j]])
             {
-                u8 temp = places[i];
-                places[i] = places[j];
-                places[j] = temp;
+                u8 temp;
+                SWAP(places[i], places[j], temp);
             }
         }
     }
