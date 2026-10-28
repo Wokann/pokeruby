@@ -50,7 +50,7 @@ static const u8 sJapaneseEggNickname[] = _("タマゴ");
 
 u8 *GetMonNickname2(struct Pokemon *mon, u8 *dest)
 {
-    s8 nickname[POKEMON_NAME_LENGTH * 2];
+    u8 nickname[POKEMON_NAME_LENGTH * 2];
 
     GetMonData(mon, MON_DATA_NICKNAME, nickname);
     return StringCopy_Nickname(dest, nickname);
@@ -58,7 +58,7 @@ u8 *GetMonNickname2(struct Pokemon *mon, u8 *dest)
 
 u8 *GetBoxMonNickname(struct BoxPokemon *mon, u8 *dest)
 {
-    s8 nickname[POKEMON_NAME_LENGTH * 2];
+    u8 nickname[POKEMON_NAME_LENGTH * 2];
 
     GetBoxMonData(mon, MON_DATA_NICKNAME, nickname);
     return StringCopy_Nickname(dest, nickname);
@@ -508,7 +508,7 @@ static void BuildEggMoveset(struct Pokemon *egg, struct BoxPokemon *father, stru
 {
     u16 numSharedParentMoves;
     u32 numLevelUpMoves;
-    u32 numEggMoves;
+    u16 numEggMoves;
     u16 i, j;
 
     numSharedParentMoves = 0;
@@ -567,8 +567,10 @@ static void BuildEggMoveset(struct Pokemon *egg, struct BoxPokemon *father, stru
         }
     }
 
-    for (i = 0; i < MAX_MON_MOVES && sHatchedEggFatherMoves[i] != MOVE_NONE; i++)
+    for (i = 0; i < MAX_MON_MOVES; i++)
     {
+        if (sHatchedEggFatherMoves[i] == MOVE_NONE)
+            break;
         for (j = 0; j < MAX_MON_MOVES; j++)
         {
             if (sHatchedEggFatherMoves[i] == sHatchedEggMotherMoves[j] && sHatchedEggFatherMoves[i] != MOVE_NONE)
@@ -576,8 +578,10 @@ static void BuildEggMoveset(struct Pokemon *egg, struct BoxPokemon *father, stru
         }
     }
 
-    for (i = 0; i < MAX_MON_MOVES && sHatchedEggFinalMoves[i] != MOVE_NONE; i++)
+    for (i = 0; i < MAX_MON_MOVES; i++)
     {
+        if (sHatchedEggFinalMoves[i] == MOVE_NONE)
+            break;
         for (j = 0; j < numLevelUpMoves; j++)
         {
             if (sHatchedEggLevelUpMoves[j] != MOVE_NONE && sHatchedEggFinalMoves[i] == sHatchedEggLevelUpMoves[j])
@@ -786,7 +790,7 @@ bool8 ShouldEggHatch(void)
 
 static bool8 IsEggPending(struct DayCare *daycare)
 {
-    return (u32)((-daycare->misc.countersEtc.pendingEggPersonality) | daycare->misc.countersEtc.pendingEggPersonality) >> 31;
+    return (daycare->misc.countersEtc.pendingEggPersonality != 0);
 }
 
 static void _GetDaycareMonNicknames(struct DayCare *daycare)
@@ -942,17 +946,21 @@ bool8 NameHasGenderSymbol(const u8 *name, u8 genderRatio)
 {
     u8 i;
     u8 symbolsCount[GENDER_COUNT];
-
     symbolsCount[MALE] = symbolsCount[FEMALE] = 0;
+
     for (i = 0; name[i] != EOS; i++)
     {
-        if (name[i] == CHAR_MALE) symbolsCount[MALE]++;
-        if (name[i] == CHAR_FEMALE) symbolsCount[FEMALE]++;
+        if (name[i] == CHAR_MALE)
+            symbolsCount[MALE]++;
+        if (name[i] == CHAR_FEMALE)
+            symbolsCount[FEMALE]++;
     }
-    if (genderRatio == MON_MALE && symbolsCount[MALE] && !symbolsCount[FEMALE])
+
+    if (genderRatio == MON_MALE   && symbolsCount[MALE] != 0 && symbolsCount[FEMALE] == 0)
         return TRUE;
-    if (genderRatio == MON_FEMALE && symbolsCount[FEMALE] && !symbolsCount[MALE])
+    if (genderRatio == MON_FEMALE && symbolsCount[FEMALE] != 0 && symbolsCount[MALE] == 0)
         return TRUE;
+
     return FALSE;
 }
 
