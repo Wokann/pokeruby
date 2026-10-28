@@ -20,7 +20,7 @@ EWRAM_DATA struct MapHeader gMapHeader = {0};
 EWRAM_DATA struct Camera gCamera = {0};
 EWRAM_DATA static struct ConnectionFlags sMapConnectionFlags = {0};
 
-struct BackupMapLayout gBackupMapLayout;
+COMMON_DATA struct BackupMapLayout gBackupMapLayout = {0};
 
 static const struct ConnectionFlags sDummyConnectionFlags = {0};
 
@@ -36,16 +36,7 @@ static const struct MapConnection *GetIncomingConnection(u8 direction, s32 x, s3
 static bool8 IsPosInIncomingConnectingMap(u8 direction, s32 x, s32 y, const struct MapConnection *connection);
 static bool8 IsCoordInIncomingConnectingMap(s32 coord, s32 srcMax, s32 destMax, s32 offset);
 
-#define GetBorderBlockAt(x, y)({                                                                   \
-    u16 block;                                                                                     \
-    int i;                                                                                         \
-    UNUSED const u16 *border = gMapHeader.mapLayout->border; /* Read again below */                \
-                                                                                                   \
-    i = (x + 1) & 1;                                                                               \
-    i += ((y + 1) & 1) * 2;                                                                        \
-                                                                                                   \
-    block = gMapHeader.mapLayout->border[i] | MAPGRID_IMPASSABLE;                              \
-})
+#define GetBorderBlockAt(x, y) (gMapHeader.mapLayout->border[((x + 1) & 1) + (((y + 1) & 1) << 1)] | MAPGRID_IMPASSABLE)
 
 #define AreCoordsWithinMapGridBounds(x, y) (x >= 0 && x < gBackupMapLayout.width && y >= 0 && y < gBackupMapLayout.height)
 
@@ -463,16 +454,14 @@ static void LoadSavedMapView(void)
 
 static void MoveMapViewToBackup(u8 direction)
 {
-    u16 *mapView;
     s32 width;
     s32 x0, y0;
     s32 x2, y2;
-    u16 *src, *dest;
-    int srci, desti;
-    s32 i, j;
     s32 x, y;
-    int srcColumn, destColumn;
-    mapView = gSaveBlock1.mapView;
+    s32 i, j;
+
+    u16 *mapView = gSaveBlock1.mapView;
+
     width = gBackupMapLayout.width;
     i = 0;
     j = 0;
@@ -480,10 +469,11 @@ static void MoveMapViewToBackup(u8 direction)
     y0 = gSaveBlock1.pos.y;
     x2 = MAP_OFFSET_W;
     y2 = MAP_OFFSET_H;
+
     switch (direction)
     {
     case CONNECTION_NORTH:
-        y0 += 1;
+        y0++;
         y2 = MAP_OFFSET_H - 1;
         break;
     case CONNECTION_SOUTH:
@@ -491,7 +481,7 @@ static void MoveMapViewToBackup(u8 direction)
         y2 = MAP_OFFSET_H - 1;
         break;
     case CONNECTION_WEST:
-        x0 += 1;
+        x0++;
         x2 = MAP_OFFSET_W - 1;
         break;
     case CONNECTION_EAST:
@@ -499,21 +489,15 @@ static void MoveMapViewToBackup(u8 direction)
         x2 = MAP_OFFSET_W - 1;
         break;
     }
+
     for (y = 0; y < y2; y++)
     {
-        srcColumn = 0;
-        destColumn = 0;
         for (x = 0; x < x2; x++)
         {
-            desti = width * (y + y0);
-            srci = (y + j) * MAP_OFFSET_W + i;
-            src = &mapView[srci + srcColumn];
-            dest = &sBackupMapData[x0 + desti + destColumn];
-            *dest = *src;
-            srcColumn++;
-            destColumn++;
+            sBackupMapData[x + x0 + width * (y + y0)] = mapView[i + x + MAP_OFFSET_W * (j + y)];
         }
     }
+
     ClearSavedMapView();
 }
 
