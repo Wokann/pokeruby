@@ -26,9 +26,9 @@ static s16 sVerticalCameraPan;
 static bool8 sBikeCameraPanFlag;
 static void (*sFieldCameraPanningCallback)(void);
 
-struct CameraObject gFieldCamera;
-u16 gTotalCameraPixelOffsetY;
-u16 gTotalCameraPixelOffsetX;
+COMMON_DATA struct CameraObject gFieldCamera = {0};
+COMMON_DATA u16 gTotalCameraPixelOffsetY = 0;
+COMMON_DATA u16 gTotalCameraPixelOffsetX = 0;
 
 static void RedrawMapSliceNorth(struct FieldCameraOffset*, const struct MapLayout*);
 static void RedrawMapSliceSouth(struct FieldCameraOffset*, const struct MapLayout*);
@@ -411,9 +411,9 @@ void CameraUpdate(void)
     }
 
     gFieldCamera.curMovementOffsetX += movementSpeedX;
-    gFieldCamera.curMovementOffsetX = gFieldCamera.curMovementOffsetX - 16 * (gFieldCamera.curMovementOffsetX / 16);
+    gFieldCamera.curMovementOffsetX %= 16;
     gFieldCamera.curMovementOffsetY += movementSpeedY;
-    gFieldCamera.curMovementOffsetY = gFieldCamera.curMovementOffsetY - 16 * (gFieldCamera.curMovementOffsetY / 16);
+    gFieldCamera.curMovementOffsetY %= 16;
 
     if (deltaX != 0 || deltaY != 0)
     {
