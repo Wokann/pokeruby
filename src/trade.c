@@ -3540,9 +3540,7 @@ static void TradeMons(u8 playerPartyIdx, u8 partnerPartyIdx)
         ClearMail(&gSaveBlock1.mail[playerMail]);
 
     // This is where the actual trade happens!!
-    gTradeAnim->tempMon = *playerMon;
-    *playerMon = *partnerMon;
-    *partnerMon = gTradeAnim->tempMon;
+    SWAP(*playerMon, *partnerMon, gTradeAnim->tempMon);
 
     friendship = STANDARD_FRIENDSHIP;
     if (!GetMonData(playerMon, MON_DATA_IS_EGG))
