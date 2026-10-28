@@ -36,31 +36,31 @@ void PlayTimeCounter_Stop(void)
 
 void PlayTimeCounter_Update(void)
 {
-    if (sPlayTimeCounterState == RUNNING)
-    {
-        gSaveBlock2.playTimeVBlanks++;
+    if (sPlayTimeCounterState != RUNNING)
+        return;
 
-        if (gSaveBlock2.playTimeVBlanks > 59)
-        {
-            gSaveBlock2.playTimeVBlanks = 0;
-            gSaveBlock2.playTimeSeconds++;
+    gSaveBlock2.playTimeVBlanks++;
 
-            if (gSaveBlock2.playTimeSeconds > SECONDS_PER_MINUTE - 1)
-            {
-                gSaveBlock2.playTimeSeconds = 0;
-                gSaveBlock2.playTimeMinutes++;
+    if (gSaveBlock2.playTimeVBlanks < 60)
+        return;
 
-                if (gSaveBlock2.playTimeMinutes > MINUTES_PER_HOUR - 1)
-                {
-                    gSaveBlock2.playTimeMinutes = 0;
-                    gSaveBlock2.playTimeHours++;
+    gSaveBlock2.playTimeVBlanks = 0;
+    gSaveBlock2.playTimeSeconds++;
 
-                    if (gSaveBlock2.playTimeHours > 999)
-                        PlayTimeCounter_SetToMax();
-                }
-            }
-        }
-    }
+    if (gSaveBlock2.playTimeSeconds < SECONDS_PER_MINUTE)
+        return;
+
+    gSaveBlock2.playTimeSeconds = 0;
+    gSaveBlock2.playTimeMinutes++;
+
+    if (gSaveBlock2.playTimeMinutes < MINUTES_PER_HOUR)
+        return;
+
+    gSaveBlock2.playTimeMinutes = 0;
+    gSaveBlock2.playTimeHours++;
+
+    if (gSaveBlock2.playTimeHours > 999)
+        PlayTimeCounter_SetToMax();
 }
 
 void PlayTimeCounter_SetToMax(void)
