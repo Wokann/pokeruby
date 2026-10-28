@@ -258,12 +258,12 @@ static void CreateHatchedMon(struct Pokemon *egg, struct Pokemon *temp)
 
     for (i = 0; i < MAX_MON_MOVES; i++)
     {
-        SetMonData(temp, MON_DATA_MOVE1 + i, (const u8 *) &moves[i]);
+        SetMonData(temp, MON_DATA_MOVE1 + i, &moves[i]);
     }
 
     for (i = 0; i < NUM_STATS; i++)
     {
-        SetMonData(temp, MON_DATA_HP_IV + i, (const u8 *) &ivs[i]);
+        SetMonData(temp, MON_DATA_HP_IV + i, &ivs[i]);
     }
 
     language = GAME_LANGUAGE;
@@ -273,7 +273,7 @@ static void CreateHatchedMon(struct Pokemon *egg, struct Pokemon *temp)
 
     friendship = 120;
     SetMonData(temp, MON_DATA_FRIENDSHIP, &friendship);
-    SetMonData(temp, MON_DATA_POKERUS, (const u8 *) &pokerus);
+    SetMonData(temp, MON_DATA_POKERUS, &pokerus);
 
     *egg = *temp;
 }
@@ -303,10 +303,10 @@ static void AddHatchedMonToParty(u8 id)
     GetMonNickname2(mon, gStringVar1);
 
     ball = ITEM_POKE_BALL;
-    SetMonData(mon, MON_DATA_POKEBALL, (const u8*) &ball);
+    SetMonData(mon, MON_DATA_POKEBALL, &ball);
 
     metLevel = 0;
-    SetMonData(mon, MON_DATA_MET_LEVEL, (const u8*)  &metLevel);
+    SetMonData(mon, MON_DATA_MET_LEVEL, &metLevel);
 
     metLocation = GetCurrentRegionMapSectionId();
     SetMonData(mon, MON_DATA_MET_LOCATION, &metLocation);
@@ -326,8 +326,8 @@ static bool8 _CheckDaycareMonReceivedMail(struct DayCare *daycare, u8 daycareId)
     GetBoxMonNickname(&daycare->mons[daycareId], monNickname);
     if (daycare->misc.mail[daycareId].message.itemId != ITEM_NONE)
     {
-        if (StringCompareWithoutExtCtrlCodes(monNickname, daycare->misc.mail[daycareId].names + PLAYER_NAME_LENGTH + 1)
-         || StringCompareWithoutExtCtrlCodes(gSaveBlock2.playerName, daycare->misc.mail[daycareId].names))
+        if (StringCompareWithoutExtCtrlCodes(monNickname, daycare->misc.mail[daycareId].names + PLAYER_NAME_LENGTH + 1) != 0
+         || StringCompareWithoutExtCtrlCodes(gSaveBlock2.playerName, daycare->misc.mail[daycareId].names) != 0)
         {
             StringCopy(gStringVar1, monNickname);
             StringCopy(gStringVar2, daycare->misc.mail[daycareId].names);
@@ -688,9 +688,9 @@ static void SpriteCB_Egg_Hatch(struct Sprite* sprite)
     s16 i;
     if (sprite->sTimer == 0)
         BeginNormalPaletteFade(PALETTES_ALL, -1, 0, 16, RGB_WHITEALPHA);
-    if (sprite->sTimer < 4u)
+    if ((u32)sprite->sTimer < 4)
     {
-        for (i = 0; i <= 3; i++)
+        for (i = 0; i < 4; i++)
             CreateRandomEggShardSprite();
     }
     sprite->sTimer++;
