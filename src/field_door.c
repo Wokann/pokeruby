@@ -31,8 +31,7 @@ const u8 gDoorAnimTiles_Littleroot[][8 * TILE_SIZE_4BPP] =
     INCBIN_U8("graphics/door_anims/littleroot/2.4bpp"),
 };
 
-// TODO: Make these blank palette includes?
-asm(".space 32");
+static const u16 sDoorNullPalette1[16] = {};
 
 const u8 gDoorAnimTiles_BirchsLab[][8 * TILE_SIZE_4BPP] =
 {
@@ -48,7 +47,7 @@ const u8 gDoorAnimTiles_FallarborLightRoof[][8 * TILE_SIZE_4BPP] =
     INCBIN_U8("graphics/door_anims/fallarbor_light_roof/2.4bpp"),
 };
 
-asm(".space 32");
+static const u16 sDoorNullPalette3[16] = {};
 
 const u8 gDoorAnimTiles_Lilycove[][8 * TILE_SIZE_4BPP] =
 {
@@ -57,7 +56,7 @@ const u8 gDoorAnimTiles_Lilycove[][8 * TILE_SIZE_4BPP] =
     INCBIN_U8("graphics/door_anims/lilycove/2.4bpp"),
 };
 
-asm(".space 32");
+static const u16 sDoorNullPalette4[16] = {};
 
 const u8 gDoorAnimTiles_LilycoveWooden[][8 * TILE_SIZE_4BPP] =
 {
@@ -66,7 +65,7 @@ const u8 gDoorAnimTiles_LilycoveWooden[][8 * TILE_SIZE_4BPP] =
     INCBIN_U8("graphics/door_anims/lilycove_wooden/2.4bpp"),
 };
 
-asm(".space 32");
+static const u16 sDoorNullPalette5[16] = {};
 
 const u8 gDoorAnimTiles_General[][8 * TILE_SIZE_4BPP] =
 {
@@ -117,7 +116,8 @@ const u8 gDoorAnimTiles_Oldale[][8 * TILE_SIZE_4BPP] =
     INCBIN_U8("graphics/door_anims/oldale/2.4bpp"),
 };
 
-asm(".space 32");
+// Ruby retains this blank palette after the Oldale door tiles.
+static const u16 sDoorNullPalette9[16] = {};
 
 const u8 gDoorAnimTiles_Mauville[][8 * TILE_SIZE_4BPP] =
 {
@@ -126,7 +126,7 @@ const u8 gDoorAnimTiles_Mauville[][8 * TILE_SIZE_4BPP] =
     INCBIN_U8("graphics/door_anims/mauville/2.4bpp"),
 };
 
-asm(".space 32");
+static const u16 sDoorNullPalette12[16] = {};
 
 const u8 gDoorAnimTiles_Verdanturf[][8 * TILE_SIZE_4BPP] =
 {
@@ -135,7 +135,7 @@ const u8 gDoorAnimTiles_Verdanturf[][8 * TILE_SIZE_4BPP] =
     INCBIN_U8("graphics/door_anims/verdanturf/2.4bpp"),
 };
 
-asm(".space 32");
+static const u16 sDoorNullPalette13[16] = {};
 
 const u8 gDoorAnimTiles_Slateport[][8 * TILE_SIZE_4BPP] =
 {
@@ -144,7 +144,7 @@ const u8 gDoorAnimTiles_Slateport[][8 * TILE_SIZE_4BPP] =
     INCBIN_U8("graphics/door_anims/slateport/2.4bpp"),
 };
 
-asm(".space 32");
+static const u16 sDoorNullPalette14[16] = {};
 
 const u8 gDoorAnimTiles_Dewford[][8 * TILE_SIZE_4BPP] =
 {
@@ -153,7 +153,7 @@ const u8 gDoorAnimTiles_Dewford[][8 * TILE_SIZE_4BPP] =
     INCBIN_U8("graphics/door_anims/dewford/2.4bpp"),
 };
 
-asm(".space 32");
+static const u16 sDoorNullPalette15[16] = {};
 
 static const u8 sDoorAnimTiles_Contest[][8 * TILE_SIZE_4BPP] =
 {
@@ -162,7 +162,7 @@ static const u8 sDoorAnimTiles_Contest[][8 * TILE_SIZE_4BPP] =
     INCBIN_U8("graphics/door_anims/contest/2.4bpp"),
 };
 
-asm(".space 32");
+static const u16 sDoorNullPalette16[16] = {};
 
 const u8 gDoorAnimTiles_Mossdeep[][8 * TILE_SIZE_4BPP] =
 {
@@ -171,7 +171,7 @@ const u8 gDoorAnimTiles_Mossdeep[][8 * TILE_SIZE_4BPP] =
     INCBIN_U8("graphics/door_anims/mossdeep/2.4bpp"),
 };
 
-asm(".space 32");
+static const u16 sDoorNullPalette17[16] = {};
 
 const u8 gDoorAnimTiles_SootopolisPeakedRoof[][8 * TILE_SIZE_4BPP] =
 {
@@ -180,7 +180,7 @@ const u8 gDoorAnimTiles_SootopolisPeakedRoof[][8 * TILE_SIZE_4BPP] =
     INCBIN_U8("graphics/door_anims/sootopolis_peaked_roof/2.4bpp"),
 };
 
-asm(".space 32");
+static const u16 sDoorNullPalette18[16] = {};
 
 static const u8 sDoorAnimTiles_Sootopolis[][8 * TILE_SIZE_4BPP] =
 {
@@ -189,7 +189,7 @@ static const u8 sDoorAnimTiles_Sootopolis[][8 * TILE_SIZE_4BPP] =
     INCBIN_U8("graphics/door_anims/sootopolis/2.4bpp"),
 };
 
-asm(".space 32");
+static const u16 sDoorNullPalette19[16] = {};
 
 static const u8 sDoorAnimTiles_PokemonLeague[][8 * TILE_SIZE_4BPP] =
 {
@@ -198,7 +198,7 @@ static const u8 sDoorAnimTiles_PokemonLeague[][8 * TILE_SIZE_4BPP] =
     INCBIN_U8("graphics/door_anims/pokemon_league/2.4bpp"),
 };
 
-asm(".space 32");
+static const u16 sDoorNullPalette20[16] = {};
 
 const u8 gDoorAnimTiles_Pacifidlog[][8 * TILE_SIZE_4BPP] =
 {
@@ -207,7 +207,7 @@ const u8 gDoorAnimTiles_Pacifidlog[][8 * TILE_SIZE_4BPP] =
     INCBIN_U8("graphics/door_anims/pacifidlog/2.4bpp"),
 };
 
-asm(".space 32");
+static const u16 sDoorNullPalette21[16] = {};
 
 const u8 gDoorAnimTiles_PetalburgGym[][8 * TILE_SIZE_4BPP] =
 {
@@ -216,7 +216,7 @@ const u8 gDoorAnimTiles_PetalburgGym[][8 * TILE_SIZE_4BPP] =
     INCBIN_U8("graphics/door_anims/petalburg_gym/2.4bpp"),
 };
 
-asm(".space 32");
+static const u16 sDoorNullPalette22[16] = {};
 
 const u8 gDoorAnimTiles_CyclingRoad[][8 * TILE_SIZE_4BPP] =
 {
@@ -225,7 +225,7 @@ const u8 gDoorAnimTiles_CyclingRoad[][8 * TILE_SIZE_4BPP] =
     INCBIN_U8("graphics/door_anims/cycling_road/2.4bpp"),
 };
 
-asm(".space 32");
+static const u16 sDoorNullPalette23[16] = {};
 
 const u8 gDoorAnimTiles_LilycoveDeptStore[][8 * TILE_SIZE_4BPP] =
 {
@@ -234,7 +234,7 @@ const u8 gDoorAnimTiles_LilycoveDeptStore[][8 * TILE_SIZE_4BPP] =
     INCBIN_U8("graphics/door_anims/lilycove_dept_store/2.4bpp"),
 };
 
-asm(".space 32");
+static const u16 sDoorNullPalette24[16] = {};
 
 const u8 gDoorAnimTiles_SafariZone[][8 * TILE_SIZE_4BPP] =
 {
@@ -243,7 +243,7 @@ const u8 gDoorAnimTiles_SafariZone[][8 * TILE_SIZE_4BPP] =
     INCBIN_U8("graphics/door_anims/safari_zone/2.4bpp"),
 };
 
-asm(".space 32");
+static const u16 sDoorNullPalette25[16] = {};
 
 const u8 gDoorAnimTiles_MossdeepSpaceCenter[][8 * TILE_SIZE_4BPP] =
 {
@@ -252,7 +252,7 @@ const u8 gDoorAnimTiles_MossdeepSpaceCenter[][8 * TILE_SIZE_4BPP] =
     INCBIN_U8("graphics/door_anims/mossdeep_space_center/2.4bpp"),
 };
 
-asm(".space 32");
+static const u16 sDoorNullPalette26[16] = {};
 
 static const u8 sDoorAnimTiles_CableClub[][8 * TILE_SIZE_4BPP] =
 {
@@ -261,7 +261,7 @@ static const u8 sDoorAnimTiles_CableClub[][8 * TILE_SIZE_4BPP] =
     INCBIN_U8("graphics/door_anims/cable_club/2.4bpp"),
 };
 
-asm(".space 32");
+static const u16 sDoorNullPalette27[16] = {};
 
 static const u8 sDoorAnimTiles_AbandonedShip[][8 * TILE_SIZE_4BPP] =
 {
@@ -270,7 +270,7 @@ static const u8 sDoorAnimTiles_AbandonedShip[][8 * TILE_SIZE_4BPP] =
     INCBIN_U8("graphics/door_anims/abandoned_ship/2.4bpp"),
 };
 
-asm(".space 32");
+static const u16 sDoorNullPalette28[16] = {};
 
 const u8 gDoorAnimTiles_FallarborDarkRoof[][8 * TILE_SIZE_4BPP] =
 {
@@ -279,7 +279,7 @@ const u8 gDoorAnimTiles_FallarborDarkRoof[][8 * TILE_SIZE_4BPP] =
     INCBIN_U8("graphics/door_anims/fallarbor_dark_roof/2.4bpp"),
 };
 
-asm(".space 32");
+static const u16 sDoorNullPalette29[16] = {};
 
 static const u8 sDoorAnimTiles_AbandonedShipRoom[][8 * TILE_SIZE_4BPP] =
 {
@@ -288,7 +288,7 @@ static const u8 sDoorAnimTiles_AbandonedShipRoom[][8 * TILE_SIZE_4BPP] =
     INCBIN_U8("graphics/door_anims/abandoned_ship_room/2.4bpp"),
 };
 
-asm(".space 32");
+static const u16 sDoorNullPalette30[16] = {};
 
 static const u8 sDoorAnimTiles_LilycoveDeptStoreElevator[][8 * TILE_SIZE_4BPP] =
 {
@@ -297,7 +297,7 @@ static const u8 sDoorAnimTiles_LilycoveDeptStoreElevator[][8 * TILE_SIZE_4BPP] =
     INCBIN_U8("graphics/door_anims/lilycove_dept_store_elevator/2.4bpp"),
 };
 
-asm(".space 32");
+static const u16 sDoorNullPalette31[16] = {};
 
 const u8 DoorAnimTiles_32[][8 * TILE_SIZE_4BPP] =
 {
@@ -306,7 +306,7 @@ const u8 DoorAnimTiles_32[][8 * TILE_SIZE_4BPP] =
     INCBIN_U8("graphics/door_anims/32/2.4bpp"),
 };
 
-asm(".space 32");
+static const u16 sDoorNullPalette32[16] = {};
 
 static const u8 sDoorAnimTiles_BattleTowerElevator[][8 * TILE_SIZE_4BPP] =
 {
@@ -315,7 +315,7 @@ static const u8 sDoorAnimTiles_BattleTowerElevator[][8 * TILE_SIZE_4BPP] =
     INCBIN_U8("graphics/door_anims/battle_tower_elevator/2.4bpp"),
 };
 
-asm(".space 32");
+static const u16 sDoorNullPalette33[16] = {};
 
 static const struct DoorAnimFrame sDoorOpenAnimFrames[] =
 {
