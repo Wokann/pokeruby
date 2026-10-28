@@ -468,9 +468,6 @@ u8 *const gUnknown_0820A904[10] =
 extern const u8 BattleText_HighlightRed[];
 extern const u16 gBattleInterfaceStatusIcons_DynPal[];
 
-#define ABS(n) ((n) >= 0 ? (n) : -(n))
-// Used for computing copy destination addresses
-#define MACRO1(n) ((n) - (n) / 8 * 8) + 64 * ((n) / 8)
 
 static void SpriteCB_HealthBoxOther(struct Sprite *sprite);
 static const u8 *GetHealthboxElementGfxPtr(u8 elementId);
@@ -1013,11 +1010,11 @@ static void PrintSafariMonInfo(u8 healthboxSpriteId, struct Pokemon *mon)
 
     for (j = 1; j < var + 1; j++)
     {
-        spriteTileNum = (gSprites[healthboxSpriteId].oam.tileNum + MACRO1(j)) * TILE_SIZE_4BPP + (void *)OBJ_VRAM0;
+        spriteTileNum = (gSprites[healthboxSpriteId].oam.tileNum + (j % 8) + (j / 8 * 64)) * TILE_SIZE_4BPP + (void *)OBJ_VRAM0;
         CpuCopy32(barFontGfx, spriteTileNum, TILE_SIZE_4BPP);
         barFontGfx += TILE_SIZE_4BPP;
 
-        spriteTileNum = (8 + gSprites[healthboxSpriteId].oam.tileNum + MACRO1(j)) * TILE_SIZE_4BPP + (void *)OBJ_VRAM0;
+        spriteTileNum = (8 + gSprites[healthboxSpriteId].oam.tileNum + (j % 8) + (j / 8 * 64)) * TILE_SIZE_4BPP + (void *)OBJ_VRAM0;
         CpuCopy32(barFontGfx, spriteTileNum, TILE_SIZE_4BPP);
         barFontGfx += TILE_SIZE_4BPP;
     }
@@ -1860,11 +1857,11 @@ static u8 GetStatusIconForBattlerId(u8 statusElementId, u8 battler)
         CpuCopy32(GetHealthboxElementGfxPtr(HEALTHBOX_GFX_43), r6 + i * 64, TILE_SIZE_4BPP);
     for (r7 = 3; r7 < 3 + r8; r7++)
     {
-        addr = OBJ_VRAM0 + (gSprites[healthboxSpriteId].oam.tileNum + MACRO1(r7)) * TILE_SIZE_4BPP;
+        addr = OBJ_VRAM0 + (gSprites[healthboxSpriteId].oam.tileNum + (r7 % 8) + (r7 / 8 * 64)) * TILE_SIZE_4BPP;
         CpuCopy32(r6, addr, TILE_SIZE_4BPP);
         r6 += TILE_SIZE_4BPP;
 
-        addr = OBJ_VRAM0 + (8 + gSprites[healthboxSpriteId].oam.tileNum + MACRO1(r7)) * TILE_SIZE_4BPP;
+        addr = OBJ_VRAM0 + (8 + gSprites[healthboxSpriteId].oam.tileNum + (r7 % 8) + (r7 / 8 * 64)) * TILE_SIZE_4BPP;
         CpuCopy32(r6, addr, TILE_SIZE_4BPP);
         r6 += TILE_SIZE_4BPP;
     }
@@ -1888,7 +1885,7 @@ static u8 GetStatusIconForBattlerId(u8 statusElementId, u8 battler)
     r7 = &eBattleInterfaceGfxBuffer[0x520 + status * 0x180 + 32];
     for (i = 6; i < 6 + r6; i++)
     {
-        CpuCopy32(r7, OBJ_VRAM0 + (gSprites[healthboxSpriteId].oam.tileNum + 0x18 + MACRO1(i)) * TILE_SIZE_4BPP, TILE_SIZE_4BPP);
+        CpuCopy32(r7, OBJ_VRAM0 + (gSprites[healthboxSpriteId].oam.tileNum + 0x18 + (i % 8) + (i / 8 * 64)) * TILE_SIZE_4BPP, TILE_SIZE_4BPP);
         r7 += 64;
     }
 }
@@ -1992,7 +1989,7 @@ s32 MoveBattleBar(u8 battler, u8 healthboxSpriteId, u8 whichBar, u8 unused)
         if (expFraction == 0)
             expFraction = 1;
         receivedValue = eBattleBars[battler].receivedValue;
-        expFraction = ABS(receivedValue / expFraction);
+        expFraction = abs(receivedValue / expFraction);
         currentBarValue = CalcNewBarValue(eBattleBars[battler].maxValue, eBattleBars[battler].oldValue, receivedValue, &eBattleBars[battler].currValue, B_EXPBAR_PIXELS / TILE_WIDTH, expFraction);
     }
     if (whichBar == EXP_BAR || (whichBar == HEALTH_BAR && (!gBattleSpriteInfo[battler].hpNumbersNoBars)))
@@ -2018,13 +2015,12 @@ static void MoveBattleBarGraphically(u8 battler, u8 whichBar)
             &eBattleBars[battler].currValue,
             array,
             B_HEALTHBAR_PIXELS / TILE_WIDTH);
-        barElementId = HEALTHBOX_GFX_HP_BAR_GREEN;
-        if (r0 <= (B_HEALTHBAR_PIXELS * 50 / 100))
-        {
+        if (r0 > (B_HEALTHBAR_PIXELS * 50 / 100))
+            barElementId = HEALTHBOX_GFX_HP_BAR_GREEN;
+        else if (r0 > (B_HEALTHBAR_PIXELS * 20 / 100))
+            barElementId = HEALTHBOX_GFX_HP_BAR_YELLOW;
+        else
             barElementId = HEALTHBOX_GFX_HP_BAR_RED;
-            if (r0 > (B_HEALTHBAR_PIXELS * 20 / 100))
-                barElementId = HEALTHBOX_GFX_HP_BAR_YELLOW;
-        }
         for (i = 0; i < B_HEALTHBAR_PIXELS / TILE_WIDTH; i++)
         {
             u8 healthbarSpriteId = gSprites[eBattleBars[battler].healthboxSpriteId].hMain_HealthBarSpriteId;
@@ -2229,7 +2225,7 @@ static u8 GetScaledExpFraction(s32 oldValue, s32 receivedValue, s32 maxValue, u8
     oldToMax = oldValue * totalPixels / maxValue;
     newToMax = newVal * totalPixels / maxValue;
     result = oldToMax - newToMax;
-    return ABS(result);
+    return abs(result);
 }
 
 u8 GetScaledHPFraction(s16 hp, s16 maxhp, u8 scale)
