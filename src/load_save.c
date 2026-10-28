@@ -7,7 +7,7 @@
 
 extern u8 gPlayerPartyCount;
 
-bool32 gFlashMemoryPresent;
+COMMON_DATA bool32 gFlashMemoryPresent = 0;
 
 struct LoadedSaveData
 {
