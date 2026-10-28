@@ -55,7 +55,7 @@ static u8 (*sSaveDialogCallback)(void);
 static u8 sSaveDialogTimer;    //Number of frames to keep the window on screen after save was completed
 static bool8 sSavingComplete;
 
-bool8 (*gMenuCallback)(void);
+COMMON_DATA bool8 (*gMenuCallback)(void) = NULL;
 
 EWRAM_DATA static u8 sStartMenuCursorPos = 0;
 EWRAM_DATA static u8 sNumStartMenuActions = 0;
@@ -306,8 +306,9 @@ static bool32 PrintStartMenuActions(s16 *pIndex, u32 count)
             *pIndex = index;
             return TRUE;
         }
+        count--;
     }
-    while (--count != 0);
+    while (count != 0);
     *pIndex = index;
     return FALSE;
 }
@@ -658,7 +659,7 @@ static bool8 SaveDialogCheckForTimeoutOrKeypress(void)
         PlaySE(SE_SELECT);
         return TRUE;
     }
-    else if (sSaveDialogTimer == 0)
+    if (sSaveDialogTimer == 0)
         return TRUE;
     return FALSE;
 }
