@@ -46,7 +46,7 @@ void ClearTempFieldEventData(void)
 // probably had different flag splits at one point.
 void ClearDailyFlags(void)
 {
-    memset(gSaveBlock1.flags + (DAILY_FLAGS_START / 8), 0, DAILY_FLAGS_SIZE);
+    memset(&gSaveBlock1.flags[DAILY_FLAGS_START / 8], 0, DAILY_FLAGS_SIZE);
 }
 
 void DisableNationalPokedex(void)
@@ -115,9 +115,10 @@ u16 *GetVarPointer(u16 id)
 {
     if (id < VARS_START)
         return NULL;
-    if (id < SPECIAL_VARS_START)
+    else if (id < SPECIAL_VARS_START)
         return &gSaveBlock1.vars[id - VARS_START];
-    return gSpecialVars[id - SPECIAL_VARS_START];
+    else
+        return gSpecialVars[id - SPECIAL_VARS_START];
 }
 
 u16 VarGet(u16 id)
@@ -146,11 +147,10 @@ u8 *GetFlagPointer(u16 id)
 {
     if (id == 0)
         return NULL;
-
-    if (id < SPECIAL_FLAGS_START)
+    else if (id < SPECIAL_FLAGS_START)
         return &gSaveBlock1.flags[id / 8];
-
-    return &sSpecialFlags[(id - SPECIAL_FLAGS_START) / 8];
+    else
+        return &sSpecialFlags[(id - SPECIAL_FLAGS_START) / 8];
 }
 
 u8 FlagSet(u16 id)
