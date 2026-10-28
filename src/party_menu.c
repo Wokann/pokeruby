@@ -111,7 +111,7 @@ static void sub_806BF24(const u8 *a, u8 monIndex, u8 c, u8 d);
 static void sub_806BB9C(u8 a);
 static void sub_806BBEC(u8 a);
 
-void (*gPokemonItemUseCallback)(u8 taskId, u16 itemId, TaskFunc taskFunc);
+COMMON_DATA void (*gPokemonItemUseCallback)(u8 taskId, u16 itemId, TaskFunc taskFunc) = NULL;
 
 EWRAM_DATA u8 gUnknown_0202E8F4 = 0;
 EWRAM_DATA u8 gSelectedMonPartyId = 0;
@@ -1974,7 +1974,7 @@ static void SpriteCB_BouncePartyMonIcon(struct Sprite *sprite)
 {
     u8 animCmd = UpdateMonIconFrame(sprite);
 
-    if (animCmd)
+    if (animCmd != 0)
     {
         if (animCmd & 1)
             sprite->y2 = -3;
@@ -2029,11 +2029,8 @@ static void SpriteCB_HeldItem(struct Sprite *sprite)
 
 static void CreateHeldItemSpriteForTrade(u8 spriteId, bool8 isMail)
 {
-    u8 subpriority;
-    u8 newSpriteId;
-
-    subpriority = gSprites[spriteId].subpriority;
-    newSpriteId = CreateSprite(&sSpriteTemplate_HeldItem, 0xFA, 0xAA, subpriority - 1);
+    u8 subpriority = gSprites[spriteId].subpriority;
+    u8 newSpriteId = CreateSprite(&sSpriteTemplate_HeldItem, 0xFA, 0xAA, subpriority - 1);
 
     gSprites[newSpriteId].x2 = 4;
     gSprites[newSpriteId].y2 = 10;
@@ -3130,7 +3127,7 @@ bool8 IsMoveHm(u16 move)
 
     for (i = 0; i < NUM_HIDDEN_MACHINES; i++)
     {
-        if (sTMHMMoves[NUM_TECHNICAL_MACHINES + i] == move)
+        if (sTMHMMoves[i + NUM_TECHNICAL_MACHINES] == move)
             return TRUE;
     }
 
