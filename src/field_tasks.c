@@ -246,7 +246,7 @@ static void TrySetLogBridgeFloating(s16 x, s16 y, bool32 redrawMap)
 
 static bool32 ShouldRaisePacifidlogLogs(s16 newX, s16 newY, s16 oldX, s16 oldY)
 {
-    s8 oldBehavior = MapGridGetMetatileBehaviorAt(oldX, oldY);
+    u16 oldBehavior = MapGridGetMetatileBehaviorAt(oldX, oldY);
     if (MetatileBehavior_IsPacifidlogVerticalLogTop(oldBehavior))
     {
         if (newY > oldY)
@@ -280,7 +280,7 @@ static bool32 ShouldRaisePacifidlogLogs(s16 newX, s16 newY, s16 oldX, s16 oldY)
 
 static bool32 ShouldSinkPacifidlogLogs(s16 newX, s16 newY, s16 oldX, s16 oldY)
 {
-    s8 newBehavior = MapGridGetMetatileBehaviorAt(newX, newY);
+    u16 newBehavior = MapGridGetMetatileBehaviorAt(newX, newY);
     if (MetatileBehavior_IsPacifidlogVerticalLogTop(newBehavior))
     {
         if (newY < oldY)
