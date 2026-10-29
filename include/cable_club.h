@@ -4,7 +4,7 @@
 #include "task.h"
 #include "constants/cable_club.h"
 
-void TryBattleLinkup(u8 arg0);
+void TryBattleLinkup(void);
 void TryTradeLinkup(void);
 void TryRecordMixLinkup(void);
 void ValidateMixingGameLanguage(void);

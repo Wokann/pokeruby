@@ -346,7 +346,7 @@ static void Task_LinkupAwaitConfirmation(u8 taskId)
     SaveLinkPlayers(linkPlayerCount);
     ClearLinkPlayerCountWindow();
     ConvertIntToDecimalStringN(gStringVar1, linkPlayerCount, STR_CONV_MODE_LEFT_ALIGN, 1);
-    ShowFieldAutoScrollMessage((u8 *)gText_ConfirmStartLinkWithXPlayers);
+    ShowFieldAutoScrollMessage(gText_ConfirmStartLinkWithXPlayers);
     gTasks[taskId].func = Task_LinkupTryConfirmation;
 #elif GERMAN
     if ((gLinkType == LINKTYPE_MULTI_BATTLE && (u32)linkPlayerCount > 1)
@@ -355,7 +355,7 @@ static void Task_LinkupAwaitConfirmation(u8 taskId)
         SaveLinkPlayers(linkPlayerCount);
         ClearLinkPlayerCountWindow();
         ConvertIntToDecimalStringN(gStringVar1, linkPlayerCount, STR_CONV_MODE_LEFT_ALIGN, 1);
-        ShowFieldAutoScrollMessage((u8 *)gText_ConfirmStartLinkWithXPlayers);
+        ShowFieldAutoScrollMessage(gText_ConfirmStartLinkWithXPlayers);
         gTasks[taskId].func = Task_LinkupTryConfirmation;
     }
 #endif
@@ -554,7 +554,7 @@ static bool8 TryLinkTimeout(u8 taskId)
     return FALSE;
 }
 
-void TryBattleLinkup(u8 arg0)
+void TryBattleLinkup(void)
 {
     u8 minPlayers = 2;
     u8 maxPlayers = 2;
@@ -743,7 +743,7 @@ void CableClubSaveGame(void)
 
 static void Task_StartWiredCableClubBattle(u8 taskId)
 {
-    struct Task* task = &gTasks[taskId];
+    struct Task *task = &gTasks[taskId];
 
     switch (task->tState)
     {
@@ -830,7 +830,7 @@ void ExitLinkRoom(void)
 
 static void Task_EnterCableClubSeat(u8 taskId)
 {
-    struct Task* task = &gTasks[taskId];
+    struct Task *task = &gTasks[taskId];
 
     switch (task->tState)
     {
