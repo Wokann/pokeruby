@@ -160,7 +160,7 @@ u8 GetBattlerSpriteCoord(u8 battler, u8 coordType)
         }
         else
         {
-            if (GetBattlerSide(battler))
+            if (GetBattlerSide(battler) != B_SIDE_PLAYER)
             {
                 spriteInfo = &gBattleSpriteInfo[battler];
                 if (!spriteInfo->transformSpecies)
@@ -1271,18 +1271,17 @@ void SetGrayscaleOrOriginalPalette(u16 paletteNum, bool8 restoreOriginalColor)
     struct PlttData *originalColor;
     struct PlttData *destColor;
     u16 average;
-
-    paletteNum = PLTT_ID(paletteNum);
+    u16 paletteOffset = PLTT_ID(paletteNum);
 
     if (!restoreOriginalColor)
     {
         for (i = 0; i < PLTT_ID(1); i++)
         {
-            originalColor = (struct PlttData *)&gPlttBufferUnfaded[paletteNum + i];
+            originalColor = (struct PlttData *)&gPlttBufferUnfaded[paletteOffset + i];
             average = originalColor->r + originalColor->g + originalColor->b;
             average /= 3;
 
-            destColor = (struct PlttData *)&gPlttBufferFaded[paletteNum + i];
+            destColor = (struct PlttData *)&gPlttBufferFaded[paletteOffset + i];
             destColor->r = average;
             destColor->g = average;
             destColor->b = average;
@@ -1290,7 +1289,7 @@ void SetGrayscaleOrOriginalPalette(u16 paletteNum, bool8 restoreOriginalColor)
     }
     else
     {
-        CpuCopy32(&gPlttBufferUnfaded[paletteNum], &gPlttBufferFaded[paletteNum], PLTT_SIZE_4BPP);
+        CpuCopy32(&gPlttBufferUnfaded[paletteOffset], &gPlttBufferFaded[paletteOffset], PLTT_SIZE_4BPP);
     }
 }
 
@@ -1681,7 +1680,7 @@ void PrepareAffineAnimInTaskData(struct Task *task, u8 spriteId, const union Aff
 
 bool8 RunAffineAnimFromTaskData(struct Task *task)
 {
-    sAnimTaskAffineAnim = LoadPointerFromVars(task->data[13], task->data[14]) + (task->data[7] << 3);
+    sAnimTaskAffineAnim = &((union AffineAnimCmd *)LoadPointerFromVars(task->data[13], task->data[14]))[task->data[7]];
     switch (sAnimTaskAffineAnim->type)
     {
     default:
@@ -1790,7 +1789,7 @@ static u16 GetBattlerYDeltaFromSpriteId(u8 spriteId)
             }
             else
             {
-                if (!GetBattlerSide(i))
+                if (GetBattlerSide(i) == B_SIDE_PLAYER)
                 {
                     spriteInfo = &gBattleSpriteInfo[battler];
                     if (!spriteInfo->transformSpecies)
@@ -1945,11 +1944,9 @@ u8 GetBattlerSpriteBGPriority(u8 battler)
 
 u8 GetBattlerSpriteBGPriorityRank(u8 battler)
 {
-    u8 position;
-
     if (!IsContest())
     {
-        position = GetBattlerPosition(battler);
+        u8 position = GetBattlerPosition(battler);
         if (position == B_POSITION_PLAYER_LEFT || position == B_POSITION_OPPONENT_RIGHT)
             return 2;
         else
@@ -2059,7 +2056,7 @@ s16 GetBattlerSpriteCoordAttr(u8 battler, u8 attr)
     }
     else
     {
-        if (!GetBattlerSide(battler))
+        if (GetBattlerSide(battler) == B_SIDE_PLAYER)
         {
             spriteInfo = &gBattleSpriteInfo[battler];
             if (!spriteInfo->transformSpecies)
@@ -2219,7 +2216,7 @@ void AnimTranslateLinearAndFlicker_Flipped(struct Sprite *sprite)
 
 void AnimTranslateLinearAndFlicker(struct Sprite *sprite)
 {
-    if (GetBattlerSide(gBattleAnimAttacker))
+    if (GetBattlerSide(gBattleAnimAttacker) != B_SIDE_PLAYER)
     {
         sprite->x -= gBattleAnimArgs[0];
         gBattleAnimArgs[3] *= -1;
@@ -2271,7 +2268,7 @@ void AnimTask_AttackerPunchWithTrace(u8 taskId)
     u16 dest;
     struct Task *task = &gTasks[taskId];
     task->tBattlerSpriteId = GetAnimBattlerSpriteId(ANIM_ATTACKER);
-    task->tMoveSpeed = (GetBattlerSide(gBattleAnimAttacker)) ? -8 : 8;
+    task->tMoveSpeed = (GetBattlerSide(gBattleAnimAttacker) != B_SIDE_PLAYER) ? -8 : 8;
     task->tState = 0;
     task->tCounter = 0;
     gSprites[task->tBattlerSpriteId].x2 -= task->tBattlerSpriteId;
@@ -2314,7 +2311,7 @@ static void AnimTask_AttackerPunchWithTrace_Step(u8 taskId)
         }
         break;
     case 2:
-        if (!task->tNumTracesActive)
+        if (task->tNumTracesActive == 0)
         {
             FreeSpritePaletteByTag(ANIM_TAG_BENT_SPOON);
             DestroyAnimVisualTask(taskId);
@@ -2364,7 +2361,7 @@ static void AnimBattlerTrace(struct Sprite *sprite)
 void AnimWeatherBallUp(struct Sprite *sprite) {
     sprite->x = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_X_2);
     sprite->y = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_Y_PIC_OFFSET);
-    if (!GetBattlerSide(gBattleAnimAttacker))
+    if (GetBattlerSide(gBattleAnimAttacker) == B_SIDE_PLAYER)
         sprite->data[0] = 5;
     else
         sprite->data[0] = -10;
@@ -2390,7 +2387,7 @@ void AnimWeatherBallDown(struct Sprite *sprite)
     sprite->data[0] = gBattleAnimArgs[2];
     sprite->data[2] = sprite->x + gBattleAnimArgs[4];
     sprite->data[4] = sprite->y + gBattleAnimArgs[5];
-    if (!GetBattlerSide(gBattleAnimTarget))
+    if (GetBattlerSide(gBattleAnimTarget) == B_SIDE_PLAYER)
     {
         x = (u16)gBattleAnimArgs[4] + 30;
         sprite->x += x;
