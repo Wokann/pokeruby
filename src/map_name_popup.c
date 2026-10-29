@@ -68,8 +68,7 @@ static void Task_MapNamePopUpWindow(u8 taskId)
         }
         break;
     case STATE_WAIT:
-        task->tOnscreenTimer++;
-        if (task->tOnscreenTimer > 120 )
+        if (++task->tOnscreenTimer > 120)
         {
             task->tOnscreenTimer = 0;
             task->tState = STATE_SLIDE_OUT;
@@ -77,7 +76,7 @@ static void Task_MapNamePopUpWindow(u8 taskId)
         break;
     case STATE_SLIDE_OUT:
         task->tYOffset += POPUP_SLIDE_SPEED;
-        if (task->tYOffset > (POPUP_OFFSCREEN_Y - 1))
+        if (task->tYOffset >= POPUP_OFFSCREEN_Y)
         {
             if (task->tIncomingPopUp)
             {
