@@ -293,8 +293,8 @@ static void AnimTask_FrozenIceCube_Step4(u8 taskId)
 
 void AnimTask_StatsChange(u8 taskId)
 {
-    bool16 goesDown;
-    s16 animStatId;
+    bool16 goesDown = FALSE;
+    s16 animStatId = 0;
     bool16 sharply = FALSE;
 
     // Ruby's single-stat bases already include the first stat (STAT_ATK).
@@ -348,7 +348,7 @@ void AnimTask_StatsChange(u8 taskId)
     gBattleAnimArgs[3] = FALSE;
     gBattleAnimArgs[4] = sharply;
     gTasks[taskId].func = InitStatsChangeAnimation;
-    InitStatsChangeAnimation(taskId);
+    gTasks[taskId].func(taskId);
 }
 
 void LaunchStatusAnimation(u8 battler, u8 statusAnimId)
