@@ -186,8 +186,12 @@ static const struct SpriteTemplate sVersionBannerRightSpriteTemplate =
 };
 static const struct CompressedSpriteSheet gUnknown_08393EFC[] =
 {
-    {(const u32 *)gVersionTiles, VERSION_BANNER_BYTES, TAG_VERSION},
-    {NULL},
+    {
+        .data = (const u32 *)gVersionTiles,
+        .size = VERSION_BANNER_BYTES,
+        .tag = TAG_VERSION
+    },
+    {},
 };
 static const struct OamData sOamData_CopyrightBanner =
 {
@@ -287,13 +291,20 @@ static const struct SpriteTemplate sStartCopyrightBannerSpriteTemplate =
 };
 static const struct CompressedSpriteSheet sSpriteSheet_PressStart[] =
 {
-    {gTitleScreenPressStartGfx, 0x520, TAG_PRESS_START_COPYRIGHT},
-    {NULL},
+    {
+        .data = gTitleScreenPressStartGfx,
+        .size = 0x520,
+        .tag = TAG_PRESS_START_COPYRIGHT
+    },
+    {},
 };
 static const struct SpritePalette sSpritePalette_PressStart[] =
 {
-    {gTitleScreenPressStartPal, TAG_PRESS_START_COPYRIGHT},
-    {NULL},
+    {
+        .data = gTitleScreenPressStartPal,
+        .tag = TAG_PRESS_START_COPYRIGHT
+    },
+    {},
 };
 static const struct OamData sPokemonLogoShineOamData =
 {
@@ -332,8 +343,12 @@ static const struct SpriteTemplate sPokemonLogoShineSpriteTemplate =
 };
 static const struct CompressedSpriteSheet sPokemonLogoShineSpriteSheet[] =
 {
-    {sTitleScreenLogoShineGfx, 0x800, TAG_LOGO_SHINE},
-    {NULL},
+    {
+        .data = sTitleScreenLogoShineGfx,
+        .size = 0x800,
+        .tag = TAG_LOGO_SHINE
+    },
+    {},
 };
 
 #ifdef SAPPHIRE
@@ -429,9 +444,8 @@ static void SpriteCB_PressStartCopyrightBanner(struct Sprite *sprite)
 {
     if (sprite->sAnimate == TRUE)
     {
-        sprite->sTimer++;
         //Alternate between hidden and shown every 16th frame
-        if (sprite->sTimer & 16)
+        if (++sprite->sTimer & 16)
             sprite->invisible = FALSE;
         else
             sprite->invisible = TRUE;
@@ -771,8 +785,7 @@ static void Task_TitleScreenPhase3(u8 taskId)
         else
         {
             REG_BG2Y = 0;
-            gTasks[taskId].tCounter++;
-            if (gTasks[taskId].tCounter & 1)
+            if (++gTasks[taskId].tCounter & 1)
             {
                 gTasks[taskId].tBg1Y++;
                 gBattle_BG1_Y = gTasks[taskId].tBg1Y;
