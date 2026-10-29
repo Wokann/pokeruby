@@ -1,5 +1,4 @@
 #include "global.h"
-#include "constants/rgb.h"
 #include "option_menu.h"
 #include "main.h"
 #include "menu.h"
@@ -11,6 +10,8 @@
 #include "task.h"
 #include "text_window.h"
 #include "gba/m4a_internal.h"
+#include "constants/rgb.h"
+
 // Menu items
 enum
 {
@@ -24,35 +25,35 @@ enum
 };
 
 // Task data
-#define tMenuSelection  data[0]
-#define tTextSpeed   data[1]
+#define tMenuSelection data[0]
+#define tTextSpeed data[1]
 #define tBattleSceneOff data[2]
 #define tBattleStyle data[3]
-#define tSound       data[4]
-#define tButtonMode  data[5]
-#define tWindowFrameType   data[6]
-
-static const u16 sOptionMenuText_Pal[] = INCBIN_U16("graphics/interface/option_menu_text.gbapal");
-// note: this is only used in the Japanese release
-static const u8 sEqualSignGfx[] = INCBIN_U8("graphics/interface/option_menu_equals_sign.4bpp");
+#define tSound data[4]
+#define tButtonMode data[5]
+#define tWindowFrameType data[6]
 
 static void Task_OptionMenuFadeIn(u8 taskId);
 static void Task_OptionMenuProcessInput(u8 taskId);
 static void Task_OptionMenuSave(u8 taskId);
 static void Task_OptionMenuFadeOut(u8 taskId);
 static void HighlightOptionMenuItem(u8 selection);
-static u8   TextSpeed_ProcessInput(u8 selection);
+static u8 TextSpeed_ProcessInput(u8 selection);
 static void TextSpeed_DrawChoices(u8 selection);
-static u8   BattleScene_ProcessInput(u8 selection);
+static u8 BattleScene_ProcessInput(u8 selection);
 static void BattleScene_DrawChoices(u8 selection);
-static u8   BattleStyle_ProcessInput(u8 selection);
+static u8 BattleStyle_ProcessInput(u8 selection);
 static void BattleStyle_DrawChoices(u8 selection);
-static u8   Sound_ProcessInput(u8 selection);
+static u8 Sound_ProcessInput(u8 selection);
 static void Sound_DrawChoices(u8 selection);
-static u8   FrameType_ProcessInput(u8 selection);
+static u8 FrameType_ProcessInput(u8 selection);
 static void FrameType_DrawChoices(u8 selection);
-static u8   ButtonMode_ProcessInput(u8 selection);
+static u8 ButtonMode_ProcessInput(u8 selection);
 static void ButtonMode_DrawChoices(u8 selection);
+
+static const u16 sOptionMenuText_Pal[] = INCBIN_U16("graphics/interface/option_menu_text.gbapal");
+// note: this is only used in the Japanese release
+static const u8 sEqualSignGfx[] = INCBIN_U8("graphics/interface/option_menu_equals_sign.4bpp");
 
 static void MainCB2(void)
 {
@@ -149,12 +150,12 @@ void CB2_InitOptionMenu(void)
         u8 taskId = CreateTask(Task_OptionMenuFadeIn, 0);
 
         gTasks[taskId].tMenuSelection = 0;
-        gTasks[taskId].tTextSpeed   = gSaveBlock2.optionsTextSpeed;
+        gTasks[taskId].tTextSpeed = gSaveBlock2.optionsTextSpeed;
         gTasks[taskId].tBattleSceneOff = gSaveBlock2.optionsBattleSceneOff;
         gTasks[taskId].tBattleStyle = gSaveBlock2.optionsBattleStyle;
-        gTasks[taskId].tSound       = gSaveBlock2.optionsSound;
-        gTasks[taskId].tButtonMode  = gSaveBlock2.optionsButtonMode;
-        gTasks[taskId].tWindowFrameType   = gSaveBlock2.optionsWindowFrameType;
+        gTasks[taskId].tSound = gSaveBlock2.optionsSound;
+        gTasks[taskId].tButtonMode = gSaveBlock2.optionsButtonMode;
+        gTasks[taskId].tWindowFrameType = gSaveBlock2.optionsWindowFrameType;
 
         Menu_DrawStdWindowFrame(2, 0, 27, 3);   // title box
         Menu_DrawStdWindowFrame(2, 4, 27, 19);  // options list box
@@ -250,17 +251,19 @@ static void Task_OptionMenuProcessInput(u8 taskId)
             gTasks[taskId].tWindowFrameType = FrameType_ProcessInput(gTasks[taskId].tWindowFrameType);
             FrameType_DrawChoices(gTasks[taskId].tWindowFrameType);
             break;
+        default:
+            return;
         }
     }
 }
 
 static void Task_OptionMenuSave(u8 taskId)
 {
-    gSaveBlock2.optionsTextSpeed       = gTasks[taskId].tTextSpeed;
-    gSaveBlock2.optionsBattleSceneOff  = gTasks[taskId].tBattleSceneOff;
-    gSaveBlock2.optionsBattleStyle     = gTasks[taskId].tBattleStyle;
-    gSaveBlock2.optionsSound           = gTasks[taskId].tSound;
-    gSaveBlock2.optionsButtonMode      = gTasks[taskId].tButtonMode;
+    gSaveBlock2.optionsTextSpeed = gTasks[taskId].tTextSpeed;
+    gSaveBlock2.optionsBattleSceneOff = gTasks[taskId].tBattleSceneOff;
+    gSaveBlock2.optionsBattleStyle = gTasks[taskId].tBattleStyle;
+    gSaveBlock2.optionsSound = gTasks[taskId].tSound;
+    gSaveBlock2.optionsButtonMode = gTasks[taskId].tButtonMode;
     gSaveBlock2.optionsWindowFrameType = gTasks[taskId].tWindowFrameType;
 
     BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
@@ -287,10 +290,10 @@ static void HighlightOptionMenuItem(u8 index)
 
 static void DrawOptionMenuChoice(const u8 *text, u8 x, u8 y, u8 style)
 {
-    u8 dst[15];
+    u8 dst[16];
     u16 i;
 
-    for (i = 0; *text != EOS && i < (int)ARRAY_COUNT(dst); i++)
+    for (i = 0; *text != EOS && i < ARRAY_COUNT(dst) - 1; i++)
         dst[i] = *(text++);
 
     dst[2] = style;
@@ -309,7 +312,7 @@ static u8 TextSpeed_ProcessInput(u8 selection)
     }
     if (JOY_NEW(DPAD_LEFT))
     {
-        if (selection > OPTIONS_TEXT_SPEED_SLOW)
+        if (selection != OPTIONS_TEXT_SPEED_SLOW)
             selection--;
         else
             selection = OPTIONS_TEXT_SPEED_FAST;
@@ -400,7 +403,7 @@ static u8 Sound_ProcessInput(u8 selection)
 
 static void Sound_DrawChoices(u8 selection)
 {
-    u8 styles[3];
+    u8 styles[2];
 
     styles[OPTIONS_SOUND_MONO] = 0xF;
     styles[OPTIONS_SOUND_STEREO] = 0xF;
@@ -414,7 +417,7 @@ static u8 FrameType_ProcessInput(u8 selection)
 {
     if (JOY_NEW(DPAD_RIGHT))
     {
-        if (selection < (WINDOW_FRAMES_COUNT - 1))
+        if (selection < WINDOW_FRAMES_COUNT - 1)
             selection++;
         else
             selection = 0;
@@ -422,7 +425,7 @@ static u8 FrameType_ProcessInput(u8 selection)
     }
     if (JOY_NEW(DPAD_LEFT))
     {
-        if (selection > 0)
+        if (selection != 0)
             selection--;
         else
             selection = WINDOW_FRAMES_COUNT - 1;
@@ -494,7 +497,7 @@ static u8 ButtonMode_ProcessInput(u8 selection)
     }
     if (JOY_NEW(DPAD_LEFT))
     {
-        if (selection > OPTIONS_BUTTON_MODE_NORMAL)
+        if (selection != OPTIONS_BUTTON_MODE_NORMAL)
             selection--;
         else
             selection = OPTIONS_BUTTON_MODE_L_EQUALS_A;
