@@ -50,44 +50,6 @@ struct TrainerCardData
 
 EWRAM_DATA struct TrainerCard gTrainerCards[4] = {0};
 
-static const u16 sHoennTrainerCardFemaleBg_Pal[];
-static const u16 sHoennTrainerCardBadges_Pal[];
-static const u16 sTrainerCardStar_Pal[];
-extern const u16 gUnknown_083B5F6C[];
-extern const u16 gTrainerCardBadgesMap[][4];
-
-static const u8 sHoennTrainerCardBadges_Gfx[] = INCBIN_U8("graphics/trainer_card/badges.4bpp");
-
-static struct TrainerCardData * const sData = (struct TrainerCardData *)gSharedMem;
-
-#if DEBUG
-const struct TrainerCard sTestTrainerCard =
-{
-    .gender = FEMALE,
-    .stars = 4,
-    .hasPokedex = TRUE,
-    .caughtAllHoenn = TRUE,
-    .hasAllPaintings = TRUE,
-    .hofDebutHours = 999,
-    .hofDebutMinutes = 99,
-    .hofDebutSeconds = 99,
-    .caughtMonsCount = 411,
-    .trainerId = 12345,
-    .playTimeHours = 99,
-    .playTimeMinutes = 99,
-    .linkBattleWins = 9999,
-    .linkBattleLosses = 9999,
-    .battleTowerWins = 9999,
-    .battleTowerStraightWins = 9999,
-    .contestsWithFriends = 999,
-    .pokeblocksWithFriends = 0xFFFF,
-    .pokemonTrades = 0xFFFF,
-    .money = 99999,
-    .easyChatProfile = {1, 2, 3, 4},
-    .playerName = DTR("てすと", "TEST"),
-};
-#endif
-
 bool8 TrainerCard_Init(struct Task *);
 bool8 TrainerCard_WaitForFadeInToFinish(struct Task *);
 bool8 TrainerCard_WaitForKeys(struct Task *);
@@ -95,44 +57,14 @@ bool8 TrainerCard_StartFlipAntimation(struct Task *);
 bool8 TrainerCard_WaitForFlipToFinish(struct Task *);
 bool8 TrainerCard_FadeOut(struct Task *);
 bool8 TrainerCard_WaitForFadeOutToFinishAndQuit(struct Task *);
-
-bool8 (*const TrainerCard_StateMachine[])(struct Task *) =
-{
-    TrainerCard_Init,
-    TrainerCard_WaitForFadeInToFinish,
-    TrainerCard_WaitForKeys,
-    TrainerCard_StartFlipAntimation,
-    TrainerCard_WaitForFlipToFinish,
-    TrainerCard_FadeOut,
-    TrainerCard_WaitForFadeOutToFinishAndQuit,
-};
-
 static bool8 Task_BeginCardFlip(struct Task *);
 static bool8 Task_AnimateCardFlipDown(struct Task *);
 static bool8 Task_DrawFlippedCardSide(struct Task *);
 static bool8 Task_AnimateCardFlipUp(struct Task *);
 static bool8 Task_EndCardFlip(struct Task *);
-
-static bool8 (*const sTrainerCardFlipTasks[])(struct Task *) =
-{
-    Task_BeginCardFlip,
-    Task_AnimateCardFlipDown,
-    Task_DrawFlippedCardSide,
-    Task_AnimateCardFlipUp,
-    Task_EndCardFlip,
-};
-
 // FIXME: Other signature than on save_menu_util.h
 void FormatPlayTime(u8 *playtime, u16 hours, u16 minutes, s16 colon);
 u16 GetCaughtMonsCount(void);
-
-enum
-{
-    TD_SHOWING_LINK_CARD,
-    TD_CARD_INDEX,
-    TD_CALLBACK,
-};
-
 static void CB2_InitTrainerCard(void);
 static void CB2_TrainerCard(void);
 static void VblankCb_TrainerCard(void);
@@ -200,6 +132,72 @@ static void PrintPokeblockStringOnCard(void);
 static void TrainerCard_Back_PrintPokemonTrades_Label(void);
 static void PrintTradesStringOnCard(void);
 void unref_sub_8094588(u16 left, u16 top);
+
+static const u16 sHoennTrainerCardFemaleBg_Pal[];
+static const u16 sHoennTrainerCardBadges_Pal[];
+static const u16 sTrainerCardStar_Pal[];
+static const u16 *const sHoennTrainerCardPals[];
+extern const u16 gUnknown_083B5F6C[];
+extern const u16 gTrainerCardBadgesMap[][4];
+
+static const u8 sHoennTrainerCardBadges_Gfx[] = INCBIN_U8("graphics/trainer_card/badges.4bpp");
+
+static struct TrainerCardData * const sData = (struct TrainerCardData *)gSharedMem;
+
+#if DEBUG
+const struct TrainerCard sTestTrainerCard =
+{
+    .gender = FEMALE,
+    .stars = 4,
+    .hasPokedex = TRUE,
+    .caughtAllHoenn = TRUE,
+    .hasAllPaintings = TRUE,
+    .hofDebutHours = 999,
+    .hofDebutMinutes = 99,
+    .hofDebutSeconds = 99,
+    .caughtMonsCount = 411,
+    .trainerId = 12345,
+    .playTimeHours = 99,
+    .playTimeMinutes = 99,
+    .linkBattleWins = 9999,
+    .linkBattleLosses = 9999,
+    .battleTowerWins = 9999,
+    .battleTowerStraightWins = 9999,
+    .contestsWithFriends = 999,
+    .pokeblocksWithFriends = 0xFFFF,
+    .pokemonTrades = 0xFFFF,
+    .money = 99999,
+    .easyChatProfile = {1, 2, 3, 4},
+    .playerName = DTR("てすと", "TEST"),
+};
+#endif
+
+bool8 (*const TrainerCard_StateMachine[])(struct Task *) =
+{
+    TrainerCard_Init,
+    TrainerCard_WaitForFadeInToFinish,
+    TrainerCard_WaitForKeys,
+    TrainerCard_StartFlipAntimation,
+    TrainerCard_WaitForFlipToFinish,
+    TrainerCard_FadeOut,
+    TrainerCard_WaitForFadeOutToFinishAndQuit,
+};
+
+static bool8 (*const sTrainerCardFlipTasks[])(struct Task *) =
+{
+    Task_BeginCardFlip,
+    Task_AnimateCardFlipDown,
+    Task_DrawFlippedCardSide,
+    Task_AnimateCardFlipUp,
+    Task_EndCardFlip,
+};
+
+enum
+{
+    TD_SHOWING_LINK_CARD,
+    TD_CARD_INDEX,
+    TD_CALLBACK,
+};
 
 #if DEBUG
 static u8 gDebug_03000748;
@@ -364,7 +362,6 @@ static void nullsub_60(u8 taskid)
 void TrainerCard_GenerateCardForPlayer(struct TrainerCard *trainerCard)
 {
     u32 playTime;
-    bool32 enteredHallOfFame;
     bool8 hasAllPaintings;
     u8 i;
 
@@ -373,11 +370,8 @@ void TrainerCard_GenerateCardForPlayer(struct TrainerCard *trainerCard)
     trainerCard->playTimeMinutes = gSaveBlock2.playTimeMinutes;
 
     playTime = GetGameStat(GAME_STAT_FIRST_HOF_PLAY_TIME);
-    enteredHallOfFame = GetGameStat(GAME_STAT_ENTERED_HOF);
-    if (!enteredHallOfFame)
-    {
+    if (!GetGameStat(GAME_STAT_ENTERED_HOF))
         playTime = 0;
-    }
     trainerCard->hofDebutHours = playTime >> 16;
     trainerCard->hofDebutMinutes = (playTime >> 8) & 0xFF;
     trainerCard->hofDebutSeconds = playTime & 0xFF;
@@ -414,7 +408,7 @@ void TrainerCard_GenerateCardForPlayer(struct TrainerCard *trainerCard)
     }
 
     hasAllPaintings = FALSE;
-    if (CountPlayerMuseumPaintings() > (CONTEST_CATEGORIES_COUNT - 1))
+    if (CountPlayerMuseumPaintings() >= CONTEST_CATEGORIES_COUNT)
     {
         hasAllPaintings = TRUE;
     }
@@ -444,37 +438,21 @@ static u32 GetCappedGameStat(u8 statId, u32 maxValue)
 {
     u32 statValue = GetGameStat(statId);
 
-    if (statValue > maxValue)
-    {
-        statValue = maxValue;
-    }
-
-    return statValue;
+    return min(maxValue, statValue);
 }
 
 static u8 GetRubyTrainerStars(struct TrainerCard *trainerCard)
 {
     u8 stars = 0;
 
-    if (trainerCard->hofDebutHours != 0 || trainerCard->hofDebutMinutes != 0 || trainerCard->hofDebutSeconds != 0)
-    {
+    if (trainerCard->hofDebutHours || trainerCard->hofDebutMinutes || trainerCard->hofDebutSeconds)
         stars++;
-    }
-
     if (trainerCard->caughtAllHoenn)
-    {
         stars++;
-    }
-
     if (trainerCard->battleTowerStraightWins > 49)
-    {
         stars++;
-    }
-
     if (trainerCard->hasAllPaintings)
-    {
         stars++;
-    }
 
     return stars;
 }
@@ -562,15 +540,15 @@ static void SetDataFromTrainerCard(void)
     if (sData->trainerCard.hasPokedex)
         sData->hasPokedex++;
 
-    if (sData->trainerCard.hofDebutHours != 0
-     || sData->trainerCard.hofDebutMinutes != 0
-     || sData->trainerCard.hofDebutSeconds != 0)
+    if (sData->trainerCard.hofDebutHours
+     || sData->trainerCard.hofDebutMinutes
+     || sData->trainerCard.hofDebutSeconds)
         sData->hasHofResult++;
 
-    if (sData->trainerCard.linkBattleWins != 0 || sData->trainerCard.linkBattleLosses != 0)
+    if (sData->trainerCard.linkBattleWins || sData->trainerCard.linkBattleLosses)
         sData->hasLinkResults++;
 
-    if (sData->trainerCard.battleTowerWins != 0 || sData->trainerCard.battleTowerStraightWins != 0)
+    if (sData->trainerCard.battleTowerWins || sData->trainerCard.battleTowerStraightWins)
         sData->hasBattleTowerWins++;
 
     if (sData->trainerCard.contestsWithFriends != 0)
@@ -579,25 +557,18 @@ static void SetDataFromTrainerCard(void)
     if (sData->trainerCard.pokeblocksWithFriends != 0)
         sData->showMixingRecord++;
 
-    if (sData->trainerCard.pokemonTrades != 0)
+    if (sData->trainerCard.pokemonTrades)
         sData->hasTrades++;
 
     if (!sData->isLink)
     {
         u32 badgeFlag;
-        int i = 0;
+        int i;
 
-        badgeFlag = FLAG_BADGE01_GET;
-        while (1)
+        for (i = 0, badgeFlag = FLAG_BADGE01_GET; badgeFlag < FLAG_BADGE01_GET + NUM_BADGES; badgeFlag++, i++)
         {
             if (FlagGet(badgeFlag))
                 sData->badgeCount[i]++;
-            badgeFlag++;
-            i++;
-            if (badgeFlag > FLAG_BADGE08_GET)
-            {
-                break;
-            }
         }
     }
 
@@ -782,9 +753,7 @@ static void PrintTimeOnCard(u8 taskId)
 
 static void FlipTrainerCard(void)
 {
-    u8 taskId;
-
-    taskId = CreateTask(Task_DoCardFlipTask, 0);
+    u8 taskId = CreateTask(Task_DoCardFlipTask, 0);
     Task_DoCardFlipTask(taskId);
 }
 
@@ -798,7 +767,7 @@ static bool8 IsCardFlipTaskActive(void)
 
 static void Task_DoCardFlipTask(u8 taskId)
 {
-    while (sTrainerCardFlipTasks[gTasks[taskId].tFlipState](&gTasks[taskId]) != 0)
+    while (sTrainerCardFlipTasks[gTasks[taskId].tFlipState](&gTasks[taskId]))
         ;
 }
 
@@ -818,8 +787,8 @@ static bool8 Task_BeginCardFlip(struct Task *task)
 
 static bool8 Task_AnimateCardFlipDown(struct Task *task)
 {
-    s16 i;
     u32 cardHeight, r5, r10, cardTop, r6, var_24, cardBottom, var;
+    s16 i;
 
     sData->allowDMACopy = FALSE;
     task->tCardTop += 3;
@@ -831,15 +800,14 @@ static bool8 Task_AnimateCardFlipDown(struct Task *task)
     cardHeight = cardBottom - cardTop;
     r6 = -cardTop << 16;
     r5 = (DISPLAY_HEIGHT << 16) / cardHeight;
-    r5 += 0xFFFF0000;
-    var_24 = r6 + r5 * cardHeight;
+    r5 -= 1 << 16;
+    var_24 = r6;
+    var_24 += r5 * cardHeight;
     r10 = r5 / cardHeight;
     r5 *= 2;
 
-    for (i = 0; i < cardTop;
-        // WHAT?!
-        gScanlineEffectRegBuffers[0][i] = (u32)-i + -4,
-        i++);
+    for (i = 0; i < cardTop; i++)
+        gScanlineEffectRegBuffers[0][i] = (u32)-i + -4;
     for (; i < (s16)cardBottom; i++)
     {
         var = r6 >> 16;
@@ -873,8 +841,8 @@ static bool8 Task_DrawFlippedCardSide(struct Task *task)
 
 static bool8 Task_AnimateCardFlipUp(struct Task *task)
 {
-    s16 i;
     u32 cardHeight, r5, r10, cardTop, r6, var_24, cardBottom, var;
+    s16 i;
 
     sData->allowDMACopy = FALSE;
     task->tCardTop -= 3;
@@ -886,15 +854,14 @@ static bool8 Task_AnimateCardFlipUp(struct Task *task)
     cardHeight = cardBottom - cardTop;
     r6 = -cardTop << 16;
     r5 = (DISPLAY_HEIGHT << 16) / cardHeight;
-    r5 += 0xFFFF0000;
-    var_24 = r6 + r5 * cardHeight;
+    r5 -= 1 << 16;
+    var_24 = r6;
+    var_24 += r5 * cardHeight;
     r10 = r5 / cardHeight;
     r5 /= 2;
 
-    for (i = 0; i < cardTop;
-        // WHAT?!
-        gScanlineEffectRegBuffers[0][i] = (u32)-i + -4,
-        i++);
+    for (i = 0; i < cardTop; i++)
+        gScanlineEffectRegBuffers[0][i] = (u32)-i + -4;
     for (; i < (s16)cardBottom; i++)
     {
         var = r6 >> 16;
@@ -916,13 +883,10 @@ static bool8 Task_AnimateCardFlipUp(struct Task *task)
 
 static bool8 Task_EndCardFlip(struct Task *task)
 {
-    u8 taskId;
-
     sData->allowDMACopy = FALSE;
     SetHBlankCallback(NULL);
     TrainerCard_ResetOffsetRegisters();
-    taskId = FindTaskIdByFunc(Task_DoCardFlipTask);
-    DestroyTask(taskId);
+    DestroyTask(FindTaskIdByFunc(Task_DoCardFlipTask));
     return FALSE;
 }
 
@@ -982,8 +946,6 @@ static void TrainerCard_CopyGraphics(void)
     DmaCopyLarge16(3, gHoennTrainerCard_Gfx, (void *)VRAM, (164 * TILE_SIZE_4BPP), 0x1000);
     DmaCopy16Defvars(3, sHoennTrainerCardBadges_Gfx, (void *)(VRAM + (164 * TILE_SIZE_4BPP)), sizeof(sHoennTrainerCardBadges_Gfx));
 }
-
-static const u16 *const sHoennTrainerCardPals[];
 
 static void TrainerCard_LoadPalettes(void)
 {
@@ -1199,7 +1161,7 @@ static void PrintProfilePhraseOnCard(void)
 {
     u8 *str;
 
-    if (sData->isLink != FALSE)
+    if (sData->isLink)
     {
         str = gStringVar1;
         str = StringCopy(str, sData->easyChatProfile[0]);
@@ -1244,7 +1206,7 @@ static void PrintHofDebutTimeOnCard(void)
 {
     u8 *str;
 
-    if (sData->hasHofResult != FALSE)
+    if (sData->hasHofResult)
     {
         str = gStringVar1;
         str = ConvertIntToDecimalStringN(str, sData->trainerCard.hofDebutHours, STR_CONV_MODE_RIGHT_ALIGN, 3);
@@ -1266,7 +1228,7 @@ static void PrintLinkBattleResultsOnCard(void)
 {
     u8 buffer[16];
 
-    if (sData->hasLinkResults != FALSE)
+    if (sData->hasLinkResults)
     {
         ConvertIntToDecimalStringSimple(buffer, sData->trainerCard.linkBattleWins);
         MenuPrint_RightAligned(buffer, 22, 7);
@@ -1286,7 +1248,7 @@ static void PrintBattleFacilityStringOnCard(void)
 {
     u8 buffer[16];
 
-    if (sData->hasBattleTowerWins != FALSE)
+    if (sData->hasBattleTowerWins)
     {
         AlignInt2InMenuWindow(buffer, sData->trainerCard.battleTowerWins, 24, 1);
         Menu_PrintTextPixelCoords(buffer, 112, 120, 0);
@@ -1340,7 +1302,7 @@ static void PrintTradesStringOnCard(void)
 {
     u8 buffer[8];
 
-    if (sData->hasTrades != FALSE)
+    if (sData->hasTrades)
     {
         ConvertIntToDecimalStringN(buffer, sData->trainerCard.pokemonTrades, STR_CONV_MODE_RIGHT_ALIGN, 5);
         MenuPrint_RightAligned(buffer, 28, 9);
