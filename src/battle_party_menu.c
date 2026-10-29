@@ -94,52 +94,60 @@ void BufferBattlePartyCurrentOrderBySide(u8 battler, u8 flankId)
 
 static void BufferBattlePartyOrder(u8 partyBattleOrder[PARTY_SIZE / 2], u8 flankId)
 {
+    u8 partyIds[PARTY_SIZE];
     int i;
     u32 pos;
-    u8 partyIds[PARTY_SIZE];
     if (IsLinkDoubleBattle() == TRUE)
     {
         if (flankId)
         {
-            *partyBattleOrder = 0 | (3 << 4);
+            partyBattleOrder[0] = 0 | (3 << 4);
             partyBattleOrder[1] = 5 | (4 << 4);
             partyBattleOrder[2] = 2 | (1 << 4);
         }
         else
         {
-            *partyBattleOrder = 3 | (0 << 4);
+            partyBattleOrder[0] = 3 | (0 << 4);
             partyBattleOrder[1] = 2 | (1 << 4);
             partyBattleOrder[2] = 5 | (4 << 4);
+        }
+        return;
+    }
+    else if (!IsDoubleBattle())
+    {
+        pos = 1;
+        partyIds[0] = gBattlerPartyIndexes[GetBattlerAtPosition(B_POSITION_PLAYER_LEFT)];
+        for (i = 0; i < PARTY_SIZE; i++)
+        {
+            if (i != partyIds[0])
+            {
+                partyIds[pos] = i;
+                pos++;
+            }
         }
     }
     else
     {
-        if (!IsDoubleBattle())
+        pos = 2;
+        partyIds[0] = gBattlerPartyIndexes[GetBattlerAtPosition(B_POSITION_PLAYER_LEFT)];
+        partyIds[1] = gBattlerPartyIndexes[GetBattlerAtPosition(B_POSITION_PLAYER_RIGHT)];
+        for (i = 0; i < PARTY_SIZE; i++)
         {
-            pos = 1;
-            *partyIds = gBattlerPartyIndexes[GetBattlerAtPosition(B_POSITION_PLAYER_LEFT)];
-            for (i = 0; i <= (PARTY_SIZE - 1); i++)
-                if (i != *partyIds)
-                    partyIds[pos++] = i;
+            if (i != partyIds[0] && i != partyIds[1])
+            {
+                partyIds[pos] = i;
+                pos++;
+            }
         }
-        else
-        {
-            pos = 2;
-            *partyIds = gBattlerPartyIndexes[GetBattlerAtPosition(B_POSITION_PLAYER_LEFT)];
-            partyIds[1] = gBattlerPartyIndexes[GetBattlerAtPosition(B_POSITION_PLAYER_RIGHT)];
-            for (i = 0; i <= (PARTY_SIZE - 1); i++)
-                if ((i != *partyIds) && (i != partyIds[1]))
-                    partyIds[pos++] = i;
-        }
-        for (i = 0; i <= (PARTY_SIZE / 2 - 1); i++)
-            partyBattleOrder[i] = (partyIds[i << 1] << 4) | partyIds[(i << 1) + 1];
     }
+    for (i = 0; i < PARTY_SIZE / 2; i++)
+        partyBattleOrder[i] = (partyIds[i * 2] << 4) | partyIds[(i * 2) + 1];
 }
 
 static void BufferBattlePartyOrderBySide(u8 partyBattleOrder[PARTY_SIZE / 2], u8 flankId, u32 battler)
 {
-    int i, j;
     u8 partyIndexes[PARTY_SIZE];
+    int i, j;
     if (!GetBattlerSide(battler))
     {
         i = GetBattlerAtPosition(B_POSITION_PLAYER_LEFT);
@@ -154,57 +162,65 @@ static void BufferBattlePartyOrderBySide(u8 partyBattleOrder[PARTY_SIZE / 2], u8
     {
         if (flankId)
         {
-            *partyBattleOrder = 0 | (3 << 4);
+            partyBattleOrder[0] = 0 | (3 << 4);
             partyBattleOrder[1] = 5 | (4 << 4);
             partyBattleOrder[2] = 2 | (1 << 4);
         }
         else
         {
-            *partyBattleOrder = 3 | (0 << 4);
+            partyBattleOrder[0] = 3 | (0 << 4);
             partyBattleOrder[1] = 2 | (1 << 4);
             partyBattleOrder[2] = 5 | (4 << 4);
+        }
+        return;
+    }
+    else if (!IsDoubleBattle())
+    {
+        int pos = 1;
+        partyIndexes[0] = gBattlerPartyIndexes[i];
+        for (i = 0; i < PARTY_SIZE; i++)
+        {
+            if (i != partyIndexes[0])
+            {
+                partyIndexes[pos] = i;
+                pos++;
+            }
         }
     }
     else
     {
-        if (!IsDoubleBattle())
+        int pos = 2;
+        partyIndexes[0] = gBattlerPartyIndexes[i];
+        partyIndexes[1] = gBattlerPartyIndexes[j];
+        for (i = 0; i < PARTY_SIZE; i++)
         {
-            int pos = 1;
-            *partyIndexes = gBattlerPartyIndexes[i];
-            for (i = 0; i <= (PARTY_SIZE - 1); i++)
-                if (i != *partyIndexes)
-                    partyIndexes[pos++] = i;
+            if (i != partyIndexes[0] && i != partyIndexes[1])
+            {
+                partyIndexes[pos] = i;
+                pos++;
+            }
         }
-        else
-        {
-            int pos = 2;
-            *partyIndexes = gBattlerPartyIndexes[i];
-            partyIndexes[1] = gBattlerPartyIndexes[j];
-            for (i = 0; i <= (PARTY_SIZE - 1); i++)
-                if ((i != *partyIndexes) && (i != partyIndexes[1]))
-                    partyIndexes[pos++] = i;
-        }
-        for (i = 0; i <= (PARTY_SIZE / 2 - 1); i++)
-            partyBattleOrder[i] = (partyIndexes[i << 1] << 4) | partyIndexes[(i << 1) + 1];
     }
+    for (i = 0; i < PARTY_SIZE / 2; i++)
+        partyBattleOrder[i] = (partyIndexes[i * 2] << 4) | partyIndexes[(i * 2) + 1];
 }
 
 void SwitchPartyOrderLinkMulti(u8 battler, u8 slot, u8 slot2)
 {
-    s32 i;
-    s32 j;
     u8 partyIds[PARTY_SIZE];
-    u8 partyIdBuffer;
     u8 tempSlot = 0;
+    s32 i, j;
+    u8 partyIdBuffer;
 
     if (IsLinkDoubleBattle())
     {
         u8 *partyBattleOrder = gBattleStruct->battlerPartyOrders[battler];
 
-        for (i = 0, j = 0; i < (PARTY_SIZE / 2); i++)
+        for (i = j = 0; i < PARTY_SIZE / 2; j++, i++)
         {
-            partyIds[j++] = partyBattleOrder[i] >> 4;
-            partyIds[j++] = partyBattleOrder[i] & 0xF;
+            partyIds[j] = partyBattleOrder[i] >> 4;
+            j++;
+            partyIds[j] = partyBattleOrder[i] & 0xF;
         }
         partyIdBuffer = partyIds[slot2];
         for (i = 0; i < PARTY_SIZE; i++)
@@ -229,8 +245,8 @@ void SwitchPartyOrderLinkMulti(u8 battler, u8 slot, u8 slot2)
 
 u8 GetPartyIdFromBattleSlot(u8 slot)
 {
-    u8 retVal;
     u8 modResult = slot & 1;
+    u8 retVal;
 
     slot /= 2;
     if (modResult)
@@ -254,25 +270,27 @@ static void SetPartyIdAtBattleSlot(u8 slot, u8 setVal)
 void SwitchPartyMonSlots(u8 slot, u8 slot2)
 {
     u8 partyId = GetPartyIdFromBattleSlot(slot);
-    u8 r1 = GetPartyIdFromBattleSlot(slot2);
 
-    SetPartyIdAtBattleSlot(slot, r1);
+    SetPartyIdAtBattleSlot(slot, GetPartyIdFromBattleSlot(slot2));
     SetPartyIdAtBattleSlot(slot2, partyId);
 }
 
 u8 GetPartyIdFromBattlePartyId(u8 battlePartyId)
 {
-    u8 i;
-    u8 j;
+    u8 i, j;
 
-    for (i = 0, j = 0; i < (PARTY_SIZE / 2); i++)
+    for (j = i = 0; i < PARTY_SIZE / 2; j++, i++)
     {
-        if ((gBattlePartyCurrentOrder[i] >> 4) == battlePartyId)
+        if ((gBattlePartyCurrentOrder[i] >> 4) != battlePartyId)
+        {
+            j++;
+            if ((gBattlePartyCurrentOrder[i] & 0xF) == battlePartyId)
+                return j;
+        }
+        else
+        {
             return j;
-        j++;
-        if ((gBattlePartyCurrentOrder[i] & 0xF) == battlePartyId)
-            return j;
-        j++;
+        }
     }
     return 0;
 }
@@ -284,9 +302,7 @@ static void UpdatePartyToBattleOrder(void)
     memcpy(ePartyMenu2.unk0, gPlayerParty, sizeof(gPlayerParty));
     for (i = 0; i < PARTY_SIZE; i++)
     {
-        u8 n = GetPartyIdFromBattlePartyId(i);
-
-        memcpy(&gPlayerParty[n], &ePartyMenu2.unk0[i], sizeof(struct Pokemon));
+        memcpy(&gPlayerParty[GetPartyIdFromBattlePartyId(i)], &ePartyMenu2.unk0[i], sizeof(struct Pokemon));
     }
 }
 
@@ -298,27 +314,24 @@ static void UpdatePartyToFieldOrder(void)
     memcpy(partyBuffer, gPlayerParty, sizeof(gPlayerParty));
     for (i = 0; i < PARTY_SIZE; i++)
     {
-        u8 n = GetPartyIdFromBattleSlot(i);
-
-        memcpy(&gPlayerParty[n], &partyBuffer[i], sizeof(struct Pokemon));
+        memcpy(&gPlayerParty[GetPartyIdFromBattleSlot(i)], &partyBuffer[i], sizeof(struct Pokemon));
     }
 }
 
 static void UNUSED SwitchAliveMonIntoLeadSlot(void)
 {
     u8 i;
+    struct Pokemon *mon;
     u8 partyId;
 
     for (i = 1; i < PARTY_SIZE; i++)
     {
-        u8 n = GetPartyIdFromBattleSlot(i);
-
-        if (GetMonData(&gPlayerParty[n], MON_DATA_SPECIES) != SPECIES_NONE
-         && GetMonData(&gPlayerParty[n], MON_DATA_HP) != 0)
+        mon = &gPlayerParty[GetPartyIdFromBattleSlot(i)];
+        if (GetMonData(mon, MON_DATA_SPECIES) != SPECIES_NONE && GetMonData(mon, MON_DATA_HP) != 0)
         {
             partyId = GetPartyIdFromBattleSlot(0);
             SwitchPartyMonSlots(0, i);
-            SwapPokemon(&gPlayerParty[partyId], &gPlayerParty[n]);
+            SwapPokemon(&gPlayerParty[partyId], mon);
             break;
         }
     }
@@ -700,12 +713,10 @@ static void Task_BattlePartyMenuShift(u8 taskId)
     }
     if (gUnknown_02038473 == PARTY_ACTION_CANT_SWITCH)
     {
-        u8 r0;
         u8 currBattler = gBattlerInMenuId;
 
         PartyMenuEraseMsgBoxAndFrame();
-        r0 = GetPartyIdFromBattlePartyId(gBattlerPartyIndexes[currBattler]);
-        GetMonNickname(&gPlayerParty[r0], gStringVar1);
+        GetMonNickname(&gPlayerParty[GetPartyIdFromBattlePartyId(gBattlerPartyIndexes[currBattler])], gStringVar1);
         StringExpandPlaceholders(gStringVar4, gText_PkmnCantSwitchOut);
         DisplayPartyMenuMessage(gStringVar4, FALSE);
         gTasks[taskId].func = Task_80954C0;
