@@ -8,14 +8,13 @@
 static void CopyValue16Bit(void);
 static void CopyValue32Bit(void);
 
-EWRAM_DATA static bool8 sShouldStopWaveTask = FALSE;
-
-struct ScanlineEffect gScanlineEffect;
-
 // Per-scanline register values.
 // This is double buffered so that it can be safely written to at any time
 // without overwriting the buffer that the DMA is currently reading
-u16 gScanlineEffectRegBuffers[2][0x3C0];
+u16 ALIGNED(4) gScanlineEffectRegBuffers[2][0x3C0];
+
+struct ScanlineEffect gScanlineEffect;
+EWRAM_DATA static bool8 sShouldStopWaveTask = FALSE;
 
 void ScanlineEffect_Stop(void)
 {
