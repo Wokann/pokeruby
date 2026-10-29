@@ -46,19 +46,15 @@ bool8 MonHasMail(struct Pokemon *mon)
 
 u8 GiveMailToMonByItemId(struct Pokemon *mon, u16 itemId)
 {
-    u16 _itemId;
     u8 heldItem[2];
-    u8 id;
-    u8 i;
+    u8 id, i;
     u16 species;
     u32 personality;
 
-    _itemId = itemId;
-    heldItem[0] = _itemId;
-    heldItem[1] = _itemId >> 8;
-    id = 0;
+    heldItem[0] = itemId;
+    heldItem[1] = itemId >> 8;
 
-    while (id < PARTY_SIZE)
+    for (id = 0; id < PARTY_SIZE; id++)
     {
         if (gSaveBlock1.mail[id].itemId == ITEM_NONE)
         {
@@ -76,12 +72,11 @@ u8 GiveMailToMonByItemId(struct Pokemon *mon, u16 itemId)
             species = GetBoxMonData(&mon->box, MON_DATA_SPECIES);
             personality = GetBoxMonData(&mon->box, MON_DATA_PERSONALITY);
             gSaveBlock1.mail[id].species = SpeciesToMailSpecies(species, personality);
-            gSaveBlock1.mail[id].itemId = _itemId;
+            gSaveBlock1.mail[id].itemId = itemId;
             SetMonData(mon, MON_DATA_MAIL, &id);
             SetMonData(mon, MON_DATA_HELD_ITEM, heldItem);
             return id;
         }
-        id++;
     }
 
     return MAIL_NONE;
