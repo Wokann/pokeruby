@@ -47,7 +47,7 @@ struct WeatherCallbacks
 };
 
 EWRAM_DATA struct Weather gWeather = {0};
-EWRAM_DATA static u8 sFieldEffectPaletteColorMapTypes[32] = {0};
+EWRAM_DATA static u8 ALIGNED(2) sFieldEffectPaletteColorMapTypes[32] = {0};
 EWRAM_DATA u16 gUnknown_0202FF58 = 0;
 
 static const u8 *sPaletteColorMapTypes;
@@ -123,7 +123,7 @@ void (*const gWeatherPalStateFuncs[])(void) =
 
 // This table specifies which of the color maps should be
 // applied to each of the background and sprite palettes.
-static const u8 sBasePaletteColorMapTypes[32] =
+static const u8 ALIGNED(2) sBasePaletteColorMapTypes[32] =
 {
     // background palettes
     COLOR_MAP_DARK_CONTRAST,
@@ -200,15 +200,13 @@ static const u8 *const sDebugText_Weather[] =
 
 #endif
 
-const u16 gFogPalette[] = INCBIN_U16("graphics/weather/fog.gbapal");
+const u16 ALIGNED(4) gFogPalette[] = INCBIN_U16("graphics/weather/fog.gbapal");
 
 void StartWeather(void)
 {
-    u8 index;
-
     if (!FuncIsActiveTask(Task_WeatherMain))
     {
-        index = AllocSpritePalette(PALTAG_WEATHER);
+        u8 index = AllocSpritePalette(PALTAG_WEATHER);
         CpuCopy32(gFogPalette, &gPlttBufferUnfaded[OBJ_PLTT_ID(index)], PLTT_SIZE_4BPP);
         BuildColorMaps();
         gWeatherPtr->contrastColorMapSpritePalIndex = index;
@@ -325,12 +323,10 @@ static void BuildColorMaps(void)
     u16 brightnessDelta;
     u16 colorMapIndex;
     u16 baseBrightness;
-    u32 v10;
-    u16 v11;
     s16 diff;
 
     sPaletteColorMapTypes = sBasePaletteColorMapTypes;
-    for (i = 0; i <= 1; i++)
+    for (i = 0; i < 2; i++)
     {
         if (i == 0)
             colorMaps = gWeatherPtr->darkenedContrastColorMaps;
@@ -344,26 +340,21 @@ static void BuildColorMaps(void)
                 brightnessDelta = (colorVal << 8) / 16;
             else
                 brightnessDelta = 0;
-            for (colorMapIndex = 0; colorMapIndex <= 2; colorMapIndex++)
+            for (colorMapIndex = 0; colorMapIndex < 3; colorMapIndex++)
             {
-                curBrightness = (curBrightness - brightnessDelta);
+                curBrightness -= brightnessDelta;
                 colorMaps[colorMapIndex][colorVal] = curBrightness >> 8;
             }
             baseBrightness = curBrightness;
-            v10 = 0x1f00 - curBrightness;
-            if ((0x1f00 - curBrightness) < 0)
-            {
-                v10 += 0xf;
-            }
-            v11 = v10 >> 4;
+            brightnessDelta = (0x1f00 - curBrightness) / (NUM_WEATHER_COLOR_MAPS - 3);
             if (colorVal < 12)
             {
                 for (; colorMapIndex < NUM_WEATHER_COLOR_MAPS; colorMapIndex++)
                 {
-                    curBrightness += v11;
+                    curBrightness += brightnessDelta;
                     diff = curBrightness - baseBrightness;
                     if (diff > 0)
-                        curBrightness -= (diff + ((u16)diff >> 15)) >> 1;
+                        curBrightness -= diff / 2;
                     colorMaps[colorMapIndex][colorVal] = curBrightness >> 8;
                     if (colorMaps[colorMapIndex][colorVal] > 0x1f)
                         colorMaps[colorMapIndex][colorVal] = 0x1f;
@@ -373,7 +364,7 @@ static void BuildColorMaps(void)
             {
                 for (; colorMapIndex < NUM_WEATHER_COLOR_MAPS; colorMapIndex++)
                 {
-                    curBrightness += v11;
+                    curBrightness += brightnessDelta;
                     colorMaps[colorMapIndex][colorVal] = curBrightness >> 8;
                     if (colorMaps[colorMapIndex][colorVal] > 0x1f)
                         colorMaps[colorMapIndex][colorVal] = 0x1f;
@@ -517,7 +508,7 @@ static void ApplyColorMap(u8 startPalIndex, u8 numPalettes, s8 colorMapIndex)
             if (sPaletteColorMapTypes[curPalIndex] == COLOR_MAP_NONE)
             {
                 // No palette change.
-                CpuFastCopy(gPlttBufferUnfaded + palOffset, gPlttBufferFaded + palOffset, PLTT_SIZE_4BPP);
+                CpuFastCopy(&gPlttBufferUnfaded[palOffset], &gPlttBufferFaded[palOffset], PLTT_SIZE_4BPP);
                 palOffset += 16;
             }
             else
@@ -579,7 +570,7 @@ static void ApplyColorMap(u8 startPalIndex, u8 numPalettes, s8 colorMapIndex)
             if (sPaletteColorMapTypes[curPalIndex] == COLOR_MAP_NONE)
             {
                 // No palette change.
-                CpuFastCopy(gPlttBufferUnfaded + palOffset, gPlttBufferFaded + palOffset, PLTT_SIZE_4BPP);
+                CpuFastCopy(&gPlttBufferUnfaded[palOffset], &gPlttBufferFaded[palOffset], PLTT_SIZE_4BPP);
                 palOffset += 16;
             }
             else
@@ -611,7 +602,7 @@ static void ApplyColorMap(u8 startPalIndex, u8 numPalettes, s8 colorMapIndex)
     else
     {
         // No palette blending.
-        CpuFastCopy(gPlttBufferUnfaded + PLTT_ID(startPalIndex), gPlttBufferFaded + PLTT_ID(startPalIndex), numPalettes * PLTT_SIZE_4BPP);
+        CpuFastCopy(&gPlttBufferUnfaded[PLTT_ID(startPalIndex)], &gPlttBufferFaded[PLTT_ID(startPalIndex)], numPalettes * PLTT_SIZE_4BPP);
     }
 }
 
@@ -904,7 +895,7 @@ void UpdateSpritePaletteWithWeather(u8 spritePaletteIndex)
         break;
     case WEATHER_PAL_STATE_SCREEN_FADING_OUT:
         paletteIndex = PLTT_ID(paletteIndex);
-        CpuFastCopy(gPlttBufferFaded + paletteIndex, gPlttBufferUnfaded + paletteIndex, PLTT_SIZE_4BPP);
+        CpuFastCopy(&gPlttBufferFaded[paletteIndex], &gPlttBufferUnfaded[paletteIndex], PLTT_SIZE_4BPP);
         BlendPalette(paletteIndex, 16, gPaletteFade.y, gPaletteFade.blendColor);
         break;
     // WEATHER_PAL_STATE_CHANGING_WEATHER
