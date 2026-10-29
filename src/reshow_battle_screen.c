@@ -61,10 +61,7 @@ static void CB2_ReshowBattleScreenAfterMenu(void)
         gBattle_BG3_Y = 0;
         break;
     case 1:
-        {
-            const u32 zero = 0;
-            CpuFastSet(&zero, (void*) VRAM, CPU_FAST_SET_SRC_FIXED | (VRAM_SIZE / sizeof(u32)));
-        }
+        CpuFastFill(0, (void *)(VRAM), VRAM_SIZE);
         break;
     case 2:
         if (!LoadChosenBattleElement(gReshowHelperState))
@@ -168,16 +165,21 @@ static void CB2_ReshowBattleScreenAfterMenu(void)
 
 static void ClearBattleBgCntBaseBlocks(void)
 {
+    vBgCnt *regBgcnt1, *regBgcnt2;
+
     sub_800D6D4();
-    ((vBgCnt *)&REG_BG1CNT)->charBaseBlock = 0;
-    ((vBgCnt *)&REG_BG2CNT)->charBaseBlock = 0;
+    regBgcnt1 = (vBgCnt *)(&REG_BG1CNT);
+    regBgcnt1->charBaseBlock = 0;
+
+    regBgcnt2 = (vBgCnt *)(&REG_BG2CNT);
+    regBgcnt2->charBaseBlock = 0;
 }
 
 static bool8 LoadBattlerSpriteGfx(u8 battler)
 {
     if (battler < gBattlersCount)
     {
-        if (GetBattlerSide(battler))
+        if (GetBattlerSide(battler) != B_SIDE_PLAYER)
         {
             if (!gBattleSpriteInfo[battler].behindSubstitute)
                 BattleLoadOpponentMonSpriteGfx(&gEnemyParty[gBattlerPartyIndexes[battler]], battler);
@@ -208,7 +210,7 @@ static void CreateBattlerSprite(u8 battler)
             posY = GetSubstituteSpriteDefault_Y(battler);
         else
             posY = GetBattlerSpriteDefault_Y(battler);
-        if (GetBattlerSide(battler))
+        if (GetBattlerSide(battler) != B_SIDE_PLAYER)
         {
             if (GetMonData(&gEnemyParty[gBattlerPartyIndexes[battler]], MON_DATA_HP) == 0)
                 return;
@@ -270,7 +272,7 @@ static void CreateHealthboxSprite(u8 battler)
         gHealthboxSpriteIds[battler] = healthboxSpriteId;
         InitBattlerHealthboxCoords(battler);
         SetHealthboxSpriteVisible(healthboxSpriteId);
-        if (GetBattlerSide(battler))
+        if (GetBattlerSide(battler) != B_SIDE_PLAYER)
             UpdateHealthboxAttribute(gHealthboxSpriteIds[battler], &gEnemyParty[gBattlerPartyIndexes[battler]], HEALTHBOX_ALL);
         else if (gBattleTypeFlags & BATTLE_TYPE_SAFARI)
             UpdateHealthboxAttribute(gHealthboxSpriteIds[battler], &gPlayerParty[gBattlerPartyIndexes[battler]], HEALTHBOX_SAFARI_ALL_TEXT);
@@ -280,7 +282,7 @@ static void CreateHealthboxSprite(u8 battler)
             DummyBattleInterfaceFunc(gHealthboxSpriteIds[battler], TRUE);
         else
             DummyBattleInterfaceFunc(gHealthboxSpriteIds[battler], FALSE);
-        if (GetBattlerSide(battler))
+        if (GetBattlerSide(battler) != B_SIDE_PLAYER)
         {
             if (GetMonData(&gEnemyParty[gBattlerPartyIndexes[battler]], MON_DATA_HP) == 0)
                 SetHealthboxSpriteInvisible(healthboxSpriteId);
