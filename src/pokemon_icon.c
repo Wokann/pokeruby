@@ -18,7 +18,10 @@ struct MonIconSpriteTemplate
     u16 paletteTag;
 };
 
-const u8 * const gMonIconTable[] =
+static u8 CreateMonIconSprite(struct MonIconSpriteTemplate *iconTemplate, s16 x, s16 y, u8 subpriority);
+static void FreeAndDestroyMonIconSprite_(struct Sprite *sprite);
+
+const u8 *const gMonIconTable[] =
 {
     [SPECIES_NONE] = gMonIcon_Bulbasaur,
     [SPECIES_BULBASAUR] = gMonIcon_Bulbasaur,
@@ -921,8 +924,16 @@ const struct SpritePalette gMonIconPaletteTable[] =
 
 static const struct OamData sMonIconOamData =
 {
+    .y = 0,
+    .affineMode = ST_OAM_AFFINE_OFF,
+    .objMode = ST_OAM_OBJ_NORMAL,
+    .bpp = ST_OAM_4BPP,
+    .shape = SPRITE_SHAPE(32x32),
+    .x = 0,
     .size = SPRITE_SIZE(32x32),
+    .tileNum = 0,
     .priority = 1,
+    .paletteNum = 0,
 };
 
 // fastest to slowest
@@ -1013,9 +1024,6 @@ static const u16 sSpriteImageSizes[3][4] =
         [SPRITE_SIZE(32x64)] = 32 * 64 / 2,
     },
 };
-
-static u8 CreateMonIconSprite(struct MonIconSpriteTemplate *iconTemplate, s16 x, s16 y, u8 subpriority);
-static void FreeAndDestroyMonIconSprite_(struct Sprite *sprite);
 
 // duplicate of CreateMonIcon
 u8 unref_sub_809D26C(u16 species, void (*callback)(struct Sprite *), s16 x, s16 y, u8 subpriority)
@@ -1142,7 +1150,7 @@ void FreeAndDestroyMonIconSprite(struct Sprite *sprite)
 void LoadMonIconPalettes(void)
 {
     u8 i;
-    for (i = 0; i < (int)ARRAY_COUNT(gMonIconPaletteTable); i++)
+    for (i = 0; i < ARRAY_COUNT(gMonIconPaletteTable); i++)
         LoadSpritePalette(&gMonIconPaletteTable[i]);
 }
 
@@ -1168,7 +1176,7 @@ void LoadMonIconPalette(u16 species)
 void FreeMonIconPalettes(void)
 {
     u8 i;
-    for (i = 0; i < (int)ARRAY_COUNT(gMonIconPaletteTable); i++)
+    for (i = 0; i < ARRAY_COUNT(gMonIconPaletteTable); i++)
         FreeSpritePaletteByTag(gMonIconPaletteTable[i].tag);
 }
 
@@ -1215,7 +1223,7 @@ u8 UpdateMonIconFrame(struct Sprite *sprite)
                 // because sprite->images is a struct def, it has to be casted to (u8 *) before any
                 // arithmetic can be performed.
                 (u8 *)sprite->images + (sSpriteImageSizes[sprite->oam.shape][sprite->oam.size] * frame),
-                OBJ_VRAM0 + sprite->oam.tileNum * TILE_SIZE_4BPP,
+                (u8 *)(OBJ_VRAM0 + sprite->oam.tileNum * TILE_SIZE_4BPP),
                 sSpriteImageSizes[sprite->oam.shape][sprite->oam.size]);
             sprite->animDelayCounter = sprite->anims[sprite->animNum][sprite->animCmdIndex].frame.duration & 0xFF;
             sprite->animCmdIndex++;
