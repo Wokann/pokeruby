@@ -175,7 +175,7 @@ void ClearBattleAnimationVars(void)
 
     // clear index array.
     for (i = 0; i < ANIM_SPRITE_INDEX_COUNT; i++)
-        gAnimSpriteIndexArray[i] |= 0xFFFF;
+        gAnimSpriteIndexArray[i] = 0xFFFF;
 
     // clear anim args.
     for (i = 0; i < ANIM_ARGS_COUNT; i++)
@@ -220,7 +220,7 @@ void LaunchBattleAnimation(const u8 *const animsTable[], u16 tableId, bool8 isMo
             gAnimBattlerSpecies[i] = gContestResources__moveAnim.species;
     }
 
-    if (isMoveAnim == FALSE)
+    if (!isMoveAnim)
         sAnimMoveIndex = 0;
     else
         sAnimMoveIndex = tableId;
@@ -236,7 +236,7 @@ void LaunchBattleAnimation(const u8 *const animsTable[], u16 tableId, bool8 isMo
     gAnimScriptCallback = RunAnimScriptCommand;
 
     for (i = 0; i < ANIM_SPRITE_INDEX_COUNT; i++)
-        gAnimSpriteIndexArray[i] |= 0xFFFF;
+        gAnimSpriteIndexArray[i] = 0xFFFF;
 
     if (isMoveAnim)
     {
@@ -298,7 +298,7 @@ static void ClearSpriteIndex(u16 index)
     {
         if (gAnimSpriteIndexArray[i] == index)
         {
-            gAnimSpriteIndexArray[i] |= 0xFFFF;
+            gAnimSpriteIndexArray[i] = 0xFFFF;
             return;
         }
     }
@@ -515,7 +515,7 @@ static void Cmd_end(void)
         {
             FreeSpriteTilesByTag(gBattleAnimPicTable[gAnimSpriteIndexArray[i]].tag);
             FreeSpritePaletteByTag(gBattleAnimPicTable[gAnimSpriteIndexArray[i]].tag);
-            gAnimSpriteIndexArray[i] |= 0xFFFF; // set terminator.
+            gAnimSpriteIndexArray[i] = 0xFFFF; // set terminator.
         }
     }
 
@@ -574,8 +574,7 @@ static void Cmd_monbg(void)
     if (IsBattlerSpriteVisible(battler))
     {
         position = GetBattlerPosition(battler);
-        position += 0xFF;
-        if (position <= 1 || IsContest())
+        if (position == B_POSITION_OPPONENT_LEFT || position == B_POSITION_PLAYER_RIGHT || IsContest())
             toBG_2 = FALSE;
         else
             toBG_2 = TRUE;
@@ -606,8 +605,7 @@ static void Cmd_monbg(void)
     if (animBattler >= ANIM_ATK_PARTNER && IsBattlerSpriteVisible(battler))
     {
         position = GetBattlerPosition(battler);
-        position += 0xFF;
-        if (position <= 1 || IsContest())
+        if (position == B_POSITION_OPPONENT_LEFT || position == B_POSITION_PLAYER_RIGHT || IsContest())
             toBG_2 = FALSE;
         else
             toBG_2 = TRUE;
@@ -685,8 +683,8 @@ void MoveBattlerSpriteToBG(u8 battler, bool8 toBG_2)
         REG_BG1HOFS = gBattle_BG1_X;
         REG_BG1VOFS = gBattle_BG1_Y;
 
-        LoadPalette(gPlttBufferUnfaded + OBJ_PLTT_ID(battler), BG_PLTT_ID(animBg.paletteId), PLTT_SIZE_4BPP);
-        DmaCopy32Defvars(3, gPlttBufferUnfaded + OBJ_PLTT_ID(battler), (u16 *)PLTT + BG_PLTT_ID(animBg.paletteId), PLTT_SIZE_4BPP);
+        LoadPalette(&gPlttBufferUnfaded[OBJ_PLTT_ID(battler)], BG_PLTT_ID(animBg.paletteId), PLTT_SIZE_4BPP);
+        DmaCopy32Defvars(3, &gPlttBufferUnfaded[OBJ_PLTT_ID(battler)], (u16 *)PLTT + BG_PLTT_ID(animBg.paletteId), PLTT_SIZE_4BPP);
 
         if (IsContest())
             battlerPosition = 0;
@@ -717,8 +715,8 @@ void MoveBattlerSpriteToBG(u8 battler, bool8 toBG_2)
         REG_BG2HOFS = gBattle_BG2_X;
         REG_BG2VOFS = gBattle_BG2_Y;
 
-        LoadPalette(gPlttBufferUnfaded + OBJ_PLTT_ID(battler), BG_PLTT_ID(9), PLTT_SIZE_4BPP);
-        DmaCopy32Defvars(3, gPlttBufferUnfaded + OBJ_PLTT_ID(battler), (void *)(BG_PLTT + PLTT_OFFSET_4BPP(9)), PLTT_SIZE_4BPP);
+        LoadPalette(&gPlttBufferUnfaded[OBJ_PLTT_ID(battler)], BG_PLTT_ID(9), PLTT_SIZE_4BPP);
+        DmaCopy32Defvars(3, &gPlttBufferUnfaded[OBJ_PLTT_ID(battler)], (void *)(BG_PLTT + PLTT_OFFSET_4BPP(9)), PLTT_SIZE_4BPP);
 
         sub_80E4EF8(0, 0, GetBattlerPosition(battler), 9, 0x6000, 0x1E, REG_BG2CNT_BITFIELD.charBaseBlock);
     }
@@ -739,10 +737,8 @@ static void FlipBattlerBgTiles(void)
         {
             for (j = 0; j < 4; j++)
             {
-                u16 temp = ptr[j + i * 32];
-
-                ptr[j + i * 32] = ptr[7 - j + i * 32];
-                ptr[7 - j + i * 32] = temp;
+                u16 temp;
+                SWAP(ptr[j + i * 32], ptr[7 - j + i * 32], temp);
             }
         }
         for (i = 0; i < 8; i++)
@@ -813,13 +809,13 @@ static void Task_UpdateMonBg(u8 taskId)
     {
         gBattle_BG1_X = x + gTasks[taskId].t2_BgX;
         gBattle_BG1_Y = y + gTasks[taskId].t2_BgY;
-        DmaCopy32Defvars(3, gPlttBufferFaded + OBJ_PLTT_ID(battler), gPlttBufferFaded + BG_PLTT_ID(animBg.paletteId), PLTT_SIZE_4BPP);
+        DmaCopy32Defvars(3, &gPlttBufferFaded[OBJ_PLTT_ID(battler)], &gPlttBufferFaded[BG_PLTT_ID(animBg.paletteId)], PLTT_SIZE_4BPP);
     }
     else
     {
         gBattle_BG2_X = x + gTasks[taskId].t2_BgX;
         gBattle_BG2_Y = y + gTasks[taskId].t2_BgY;
-        DmaCopy32Defvars(3, gPlttBufferFaded + OBJ_PLTT_ID(battler), gPlttBufferFaded + BG_PLTT_ID(9), PLTT_SIZE_4BPP);
+        DmaCopy32Defvars(3, &gPlttBufferFaded[OBJ_PLTT_ID(battler)], &gPlttBufferFaded[BG_PLTT_ID(9)], PLTT_SIZE_4BPP);
     }
 }
 
@@ -872,8 +868,7 @@ static void Task_ClearMonBg(u8 taskId)
     if (gTasks[taskId].data[1] != 1)
     {
         position = GetBattlerPosition(gTasks[taskId].data[2]);
-        position += 0xFF;
-        if (position <= 1 || IsContest())
+        if (position == B_POSITION_OPPONENT_LEFT || position == B_POSITION_PLAYER_RIGHT || IsContest())
             to_BG2 = FALSE;
         else
             to_BG2 = TRUE;
@@ -916,8 +911,7 @@ static void Cmd_monbg_static(void)
     if (IsBattlerSpriteVisible(battler))
     {
         position = GetBattlerPosition(battler);
-        position += 0xFF;
-        if (position <= 1 || IsContest())
+        if (position == B_POSITION_OPPONENT_LEFT || position == B_POSITION_PLAYER_RIGHT || IsContest())
             toBG_2 = FALSE;
         else
             toBG_2 = TRUE;
@@ -929,8 +923,7 @@ static void Cmd_monbg_static(void)
     if (animBattlerId > ANIM_TARGET && IsBattlerSpriteVisible(battler))
     {
         position = GetBattlerPosition(battler);
-        position += 0xFF;
-        if (position <= 1 || IsContest())
+        if (position == B_POSITION_OPPONENT_LEFT || position == B_POSITION_PLAYER_RIGHT || IsContest())
             toBG_2 = FALSE;
         else
             toBG_2 = TRUE;
@@ -984,8 +977,7 @@ static void Task_ClearMonBgStatic(u8 taskId)
     {
         battler = gTasks[taskId].data[2];
         position = GetBattlerPosition(battler);
-        position += 0xFF;
-        if (position <= 1 || IsContest())
+        if (position == B_POSITION_OPPONENT_LEFT || position == B_POSITION_PLAYER_RIGHT || IsContest())
             toBG_2 = FALSE;
         else
             toBG_2 = TRUE;
@@ -1170,7 +1162,7 @@ static void Task_FadeToBg(u8 taskId)
     }
     else if (gTasks[taskId].tState == 2)
     {
-        s16 bgId = (u16)gTasks[taskId].tBackgroundId;
+        s16 bgId = gTasks[taskId].tBackgroundId;
 
         if (bgId == -1)
             LoadDefaultBg();
@@ -1484,8 +1476,8 @@ static void Cmd_panse_adjustnone(void)
 static void Cmd_panse_adjustall(void)
 {
     u16 songId;
-    u8 targetPanArg, incrementPanArg, framesToWait, currentPanArg;
-    s8 currentPan, targetPan, incrementPan;
+    s8 targetPanArg, incrementPanArg, currentPanArg, currentPan, targetPan, incrementPan;
+    u8 framesToWait;
     u8 taskId;
 
     sBattleAnimScriptPtr++;
