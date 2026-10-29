@@ -320,7 +320,6 @@ gBattleMonForms = .; /* 2024E84 */
 . = ALIGN(4); src/battle_party_menu.o(ewram_data);
 . = ALIGN(4); src/pokemon_storage_system.o(ewram_data);
 . = ALIGN(4); src/pokemon_storage_system_3.o(ewram_data);
-. = ALIGN(4); src/pokemon_storage_system_4.o(ewram_data);
 . = ALIGN(4); src/pokemon_summary_screen.o(ewram_data);
 . = ALIGN(4); src/script_movement.o(ewram_data);
 . = ALIGN(4); src/map_name_popup.o(ewram_data);
