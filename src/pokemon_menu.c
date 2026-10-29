@@ -164,21 +164,21 @@ static const struct MenuAction2 sCursorOptions[] =
 
 static const u16 sFieldMoves[FIELD_MOVES_COUNT + 1] =
 {
-    [FIELD_MOVE_CUT] = MOVE_CUT,
-    [FIELD_MOVE_FLASH] = MOVE_FLASH,
-    [FIELD_MOVE_ROCK_SMASH] = MOVE_ROCK_SMASH,
-    [FIELD_MOVE_STRENGTH] = MOVE_STRENGTH,
-    [FIELD_MOVE_SURF] = MOVE_SURF,
-    [FIELD_MOVE_FLY] = MOVE_FLY,
-    [FIELD_MOVE_DIVE] = MOVE_DIVE,
-    [FIELD_MOVE_WATERFALL] = MOVE_WATERFALL,
-    [FIELD_MOVE_TELEPORT] = MOVE_TELEPORT,
-    [FIELD_MOVE_DIG] = MOVE_DIG,
+    [FIELD_MOVE_CUT]          = MOVE_CUT,
+    [FIELD_MOVE_FLASH]        = MOVE_FLASH,
+    [FIELD_MOVE_ROCK_SMASH]   = MOVE_ROCK_SMASH,
+    [FIELD_MOVE_STRENGTH]     = MOVE_STRENGTH,
+    [FIELD_MOVE_SURF]         = MOVE_SURF,
+    [FIELD_MOVE_FLY]          = MOVE_FLY,
+    [FIELD_MOVE_DIVE]         = MOVE_DIVE,
+    [FIELD_MOVE_WATERFALL]    = MOVE_WATERFALL,
+    [FIELD_MOVE_TELEPORT]     = MOVE_TELEPORT,
+    [FIELD_MOVE_DIG]          = MOVE_DIG,
     [FIELD_MOVE_SECRET_POWER] = MOVE_SECRET_POWER,
-    [FIELD_MOVE_MILK_DRINK] = MOVE_MILK_DRINK,
-    [FIELD_MOVE_SOFT_BOILED] = MOVE_SOFT_BOILED,
-    [FIELD_MOVE_SWEET_SCENT] = MOVE_SWEET_SCENT,
-    [FIELD_MOVES_COUNT] = sFieldMovesTerminator,
+    [FIELD_MOVE_MILK_DRINK]   = MOVE_MILK_DRINK,
+    [FIELD_MOVE_SOFT_BOILED]  = MOVE_SOFT_BOILED,
+    [FIELD_MOVE_SWEET_SCENT]  = MOVE_SWEET_SCENT,
+    [FIELD_MOVES_COUNT]       = sFieldMovesTerminator,
 };
 
 static const u8 sPartyMenuAction_GiveTakeItemCancel[] = {MENU_GIVE, MENU_TAKE_ITEM, MENU_CANCEL2, 0};
@@ -189,20 +189,20 @@ static const struct PartyPopupMenu sUnknown_0839F584 = {3, 9, sPartyMenuAction_R
 
 static const struct PokeMenuFieldMoveFunc sFieldMoveCursorCallbacks[FIELD_MOVES_COUNT] =
 {
-    [FIELD_MOVE_CUT] = {SetUpFieldMove_Cut, PARTY_MSG_NOTHING_TO_CUT},
-    [FIELD_MOVE_FLASH] = {SetUpFieldMove_Flash, PARTY_MSG_CANT_USE_HERE},
-    [FIELD_MOVE_ROCK_SMASH] = {SetUpFieldMove_RockSmash, PARTY_MSG_CANT_USE_HERE},
-    [FIELD_MOVE_STRENGTH] = {SetUpFieldMove_Strength, PARTY_MSG_CANT_USE_HERE},
-    [FIELD_MOVE_SURF] = {SetUpFieldMove_Surf, PARTY_MSG_CANT_SURF_HERE},
-    [FIELD_MOVE_FLY] = {SetUpFieldMove_Fly, PARTY_MSG_CANT_USE_HERE},
-    [FIELD_MOVE_DIVE] = {SetUpFieldMove_Dive, PARTY_MSG_CANT_USE_HERE},
-    [FIELD_MOVE_WATERFALL] = {SetUpFieldMove_Waterfall, PARTY_MSG_CANT_USE_HERE},
-    [FIELD_MOVE_TELEPORT] = {SetUpFieldMove_Teleport, PARTY_MSG_CANT_USE_HERE},
-    [FIELD_MOVE_DIG] = {SetUpFieldMove_Dig, PARTY_MSG_CANT_USE_HERE},
+    [FIELD_MOVE_CUT]          = {SetUpFieldMove_Cut,         PARTY_MSG_NOTHING_TO_CUT},
+    [FIELD_MOVE_FLASH]        = {SetUpFieldMove_Flash,       PARTY_MSG_CANT_USE_HERE},
+    [FIELD_MOVE_ROCK_SMASH]   = {SetUpFieldMove_RockSmash,   PARTY_MSG_CANT_USE_HERE},
+    [FIELD_MOVE_STRENGTH]     = {SetUpFieldMove_Strength,    PARTY_MSG_CANT_USE_HERE},
+    [FIELD_MOVE_SURF]         = {SetUpFieldMove_Surf,        PARTY_MSG_CANT_SURF_HERE},
+    [FIELD_MOVE_FLY]          = {SetUpFieldMove_Fly,         PARTY_MSG_CANT_USE_HERE},
+    [FIELD_MOVE_DIVE]         = {SetUpFieldMove_Dive,        PARTY_MSG_CANT_USE_HERE},
+    [FIELD_MOVE_WATERFALL]    = {SetUpFieldMove_Waterfall,   PARTY_MSG_CANT_USE_HERE},
+    [FIELD_MOVE_TELEPORT]     = {SetUpFieldMove_Teleport,    PARTY_MSG_CANT_USE_HERE},
+    [FIELD_MOVE_DIG]          = {SetUpFieldMove_Dig,         PARTY_MSG_CANT_USE_HERE},
     [FIELD_MOVE_SECRET_POWER] = {SetUpFieldMove_SecretPower, PARTY_MSG_CANT_USE_HERE},
-    [FIELD_MOVE_MILK_DRINK] = {SetUpFieldMove_SoftBoiled, PARTY_MSG_NOT_ENOUGH_HP},
-    [FIELD_MOVE_SOFT_BOILED] = {SetUpFieldMove_SoftBoiled, PARTY_MSG_NOT_ENOUGH_HP},
-    [FIELD_MOVE_SWEET_SCENT] = {SetUpFieldMove_SweetScent, PARTY_MSG_CANT_USE_HERE},
+    [FIELD_MOVE_MILK_DRINK]   = {SetUpFieldMove_SoftBoiled,  PARTY_MSG_NOT_ENOUGH_HP},
+    [FIELD_MOVE_SOFT_BOILED]  = {SetUpFieldMove_SoftBoiled,  PARTY_MSG_NOT_ENOUGH_HP},
+    [FIELD_MOVE_SWEET_SCENT]  = {SetUpFieldMove_SweetScent,  PARTY_MSG_CANT_USE_HERE},
 };
 
 void CB2_PartyMenuFromStartMenu(void)
@@ -213,6 +213,8 @@ void CB2_PartyMenuFromStartMenu(void)
 
 static void SetPartyMonFieldSelectionActions(void)
 {
+    u16 i, j;
+
     sPokeMenuOptionsNo = 0;
     // if checking pokemon is an egg, we can't give it an item and it doesn't know any move
     if (GetMonData(&gPlayerParty[gLastFieldPokeMenuOpened], MON_DATA_IS_EGG))
@@ -223,12 +225,11 @@ static void SetPartyMonFieldSelectionActions(void)
     }
     else
     {
-        u16 i, j;
         for (i = 0; i < MAX_MON_MOVES; i++) // 4, max number of possible field moves
         {
             for (j = 0; sFieldMoves[j] != sFieldMovesTerminator; j++)
             {
-                if (GetMonData(&gPlayerParty[gLastFieldPokeMenuOpened], MON_DATA_MOVE1 + i) == sFieldMoves[j])
+                if (GetMonData(&gPlayerParty[gLastFieldPokeMenuOpened], i + MON_DATA_MOVE1) == sFieldMoves[j])
                 {
                     u8 fieldID = j + MENU_FIELD_MOVES;
                     AppendToList(sPokeMenuOptionsOrder, &sPokeMenuOptionsNo, fieldID);
@@ -585,7 +586,7 @@ static void CB2_ReturnToPartyMenuFromWritingMail(void)
             RemoveBagItem(gUnknown_0202E8F8, 1);
         AddBagItem(GetMonData(&gPlayerParty[gLastFieldPokeMenuOpened], MON_DATA_HELD_ITEM), 1);
         TakeMailFromMon(&gPlayerParty[gLastFieldPokeMenuOpened]);
-        SetMonData(&gPlayerParty[gLastFieldPokeMenuOpened], MON_DATA_HELD_ITEM, (void*) &gUnknown_0202E8F8);
+        SetMonData(&gPlayerParty[gLastFieldPokeMenuOpened], MON_DATA_HELD_ITEM, &gUnknown_0202E8F8);
         SetPartyMenuSettings(PARTY_MENU_TYPE_FIELD, 0xFF, HandleDefaultPartyMenu, PARTY_MSG_CHOOSE_MON);
     }
     else
@@ -821,7 +822,7 @@ static void Task_FieldMoveWaitForFade(u8 taskId)
 
 static void Task_CancelAfterAorBPress(u8 taskId)
 {
-    if (JOY_NEW(A_BUTTON) || JOY_NEW(B_BUTTON))
+    if ((JOY_NEW(A_BUTTON)) || (JOY_NEW(B_BUTTON)))
     {
         Menu_EraseWindowRect(1, 17, 28, 18);
         CursorCb_Cancel1(taskId);
@@ -842,8 +843,7 @@ static bool8 SetUpFieldMove_Surf(void)
         gPostMenuFieldCallback = FieldCallback_Surf;
         return TRUE;
     }
-    else
-        return FALSE;
+    return FALSE;
 }
 
 static void sub_808AC8C(void)
@@ -906,14 +906,13 @@ static void FieldCallback_Dive(void)
 static bool8 SetUpFieldMove_Dive(void)
 {
     gFieldEffectArguments[1] = TrySetDiveWarp();
-    if (gFieldEffectArguments[1])
+    if (gFieldEffectArguments[1] != 0)
     {
         gFieldCallback = FieldCallback_PrepareFadeInFromMenu;
         gPostMenuFieldCallback = FieldCallback_Dive;
         return TRUE;
     }
-    else
-        return FALSE;
+    return FALSE;
 }
 
 static void FieldCallback_Waterfall(void)
@@ -927,15 +926,13 @@ static bool8 SetUpFieldMove_Waterfall(void)
     s16 x, y;
 
     GetXYCoordsOneStepInFrontOfPlayer(&x, &y);
-    if (MetatileBehavior_IsWaterfall(MapGridGetMetatileBehaviorAt(x, y)) == TRUE
-     && IsPlayerSurfingNorth() == TRUE)
+    if (MetatileBehavior_IsWaterfall(MapGridGetMetatileBehaviorAt(x, y)) == TRUE && IsPlayerSurfingNorth() == TRUE)
     {
         gFieldCallback = FieldCallback_PrepareFadeInFromMenu;
         gPostMenuFieldCallback = FieldCallback_Waterfall;
         return TRUE;
     }
-    else
-        return FALSE;
+    return FALSE;
 }
 
 #if DEBUG
@@ -1170,7 +1167,7 @@ static void CB2_ReturnToPartyOrBagMenuFromWritingMail(void)
             RemoveBagItem(gUnknown_0202E8F8, 1);
         AddBagItem(GetMonData(&gPlayerParty[gLastFieldPokeMenuOpened], MON_DATA_HELD_ITEM), 1);
         TakeMailFromMon(&gPlayerParty[gLastFieldPokeMenuOpened]);
-        SetMonData(&gPlayerParty[gLastFieldPokeMenuOpened], MON_DATA_HELD_ITEM, (void*) &gUnknown_0202E8F8);
+        SetMonData(&gPlayerParty[gLastFieldPokeMenuOpened], MON_DATA_HELD_ITEM, &gUnknown_0202E8F8);
         CreateTask(sub_808B25C, 5);
         gPaletteFade.bufferTransferDisabled = FALSE;
         callback = CB2_PartyMenuMain;
