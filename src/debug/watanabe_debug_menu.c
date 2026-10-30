@@ -431,7 +431,7 @@ void debug_80C3A50(u8 taskId)
     Menu_PrintText(gUnknown_Debug_083F7FDE, 1, 5);
 
     Menu_DrawStdWindowFrame(24, 0, 29, 9);
-    Menu_PrintText(gUnknown_Debug_083F7FD6, 25, 1);
+    Menu_PrintText(gUnknown_Debug_083F7FDA, 25, 1);
     Menu_PrintText(gUnknown_Debug_083F7FDE, 25, 5);
 
     Menu_DrawStdWindowFrame(0, 10, 11, 19);
