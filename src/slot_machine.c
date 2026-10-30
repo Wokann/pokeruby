@@ -1979,10 +1979,14 @@ static bool8 ReelTask_DecideStop(struct Task *task)
     return TRUE;
 }
 
+static const u16 sReelStopShocks[] = {2, 4, 4, 4, 8};
+
 static bool8 ReelTask_MoveToStop(struct Task *task)
 {
-    u16 reelStopShocks[] = {2, 4, 4, 4, 8};
-    s16 reelPixelPos = sSlotMachine->reelPixelOffsets[task->tReelId] % REEL_SYMBOL_HEIGHT;
+    u16 reelStopShocks[ARRAY_COUNT(sReelStopShocks)];
+    s16 reelPixelPos;
+    memcpy(reelStopShocks, sReelStopShocks, sizeof(sReelStopShocks));
+    reelPixelPos = sSlotMachine->reelPixelOffsets[task->tReelId] % REEL_SYMBOL_HEIGHT;
     if (reelPixelPos != 0)
         reelPixelPos = AdvanceSlotReelToNextSymbol(task->tReelId, sSlotMachine->reelSpeed);
     else if (sSlotMachine->reelExtraTurns[task->tReelId])
@@ -3033,13 +3037,20 @@ static void ReelTime_WaitStartPikachu(struct Task *task)
     }
 }
 
+static const u8 sReelTimePikachuAnimIds[] = {1, 1, 2, 2};
+static const s16 sReelTimeBoltDelays[] = {64, 48, 24, 8};
+static const s16 sPikachuAuraFlashDelays[] = {10, 8, 6, 4};
+
 static void ReelTime_PikachuSpeedUp1(struct Task *task)
 {
     int i;
-    u8 pikachuAnimIds[] = {1, 1, 2, 2};
-    s16 reelTimeBoltDelays[] = {0x40, 0x30, 0x18, 0x08};
-    s16 pikachuAuraFlashDelays[] = {10, 8, 6, 4};
+    u8 pikachuAnimIds[ARRAY_COUNT(sReelTimePikachuAnimIds)];
+    s16 reelTimeBoltDelays[ARRAY_COUNT(sReelTimeBoltDelays)];
+    s16 pikachuAuraFlashDelays[ARRAY_COUNT(sPikachuAuraFlashDelays)];
 
+    memcpy(pikachuAnimIds, sReelTimePikachuAnimIds, sizeof(sReelTimePikachuAnimIds));
+    memcpy(reelTimeBoltDelays, sReelTimeBoltDelays, sizeof(sReelTimeBoltDelays));
+    memcpy(pikachuAuraFlashDelays, sPikachuAuraFlashDelays, sizeof(sPikachuAuraFlashDelays));
     AdvanceReeltimeReel(task->tRtReelSpeed >> 8);
     task->tRtReelSpeed -= 4;
     i = 4 - (task->tRtReelSpeed >> 8);
