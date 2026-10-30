@@ -679,13 +679,7 @@ u8 sub_80BC14C(u8 sbid)
 
 u8 *GetSecretBaseName(u8 *dest, u8 secretBaseIdx)
 {
-    u8 local1;
-    u8 *str;
-
-    local1 = GetNameLength(gSaveBlock1.secretBases[secretBaseIdx].trainerName);
-
-    str = StringCopyN(dest, gSaveBlock1.secretBases[secretBaseIdx].trainerName, local1);
-    str[0] = EOS;
+    *StringCopyN(dest, gSaveBlock1.secretBases[secretBaseIdx].trainerName, GetNameLength(gSaveBlock1.secretBases[secretBaseIdx].trainerName)) = EOS;
 
 #if ENGLISH
     return StringAppend(dest, gText_ApostropheSBase);
@@ -703,10 +697,7 @@ u8 *GetSecretBaseMapName(u8 *dest)
 void CopyCurSecretBaseOwnerName_StrVar1(void)
 {
     u8 *name = gSaveBlock1.secretBases[(u8)VarGet(VAR_CURRENT_SECRET_BASE)].trainerName;
-    u8 *var1 = gStringVar1;
-    u8 var2 = GetNameLength(name);
-    u8 *var3 = StringCopyN(var1, name, var2);
-    *var3 = EOS;
+    *StringCopyN(gStringVar1, name, GetNameLength(name)) = EOS;
 }
 
 static bool8 IsSecretBaseRegistered(u8 secretBaseIdx)
@@ -732,29 +723,29 @@ void SetPlayerSecretBaseParty(void)
 {
     u16 i;
     u16 partyId = 0;
-    struct SecretBase *record = &gSaveBlock1.secretBases[0];
+    struct SecretBaseParty *party = &gSaveBlock1.secretBases[0].party;
     for (i = 0; i < PARTY_SIZE; i++)
     {
         u16 moveIndex;
         for (moveIndex = 0; moveIndex < MAX_MON_MOVES; moveIndex++)
-            record->party.moves[i * MAX_MON_MOVES + moveIndex] = MOVE_NONE;
+            party->moves[i * MAX_MON_MOVES + moveIndex] = MOVE_NONE;
 
-        record->party.species[i] = SPECIES_NONE;
-        record->party.heldItems[i] = ITEM_NONE;
-        record->party.levels[i] = 0;
-        record->party.personality[i] = 0;
-        record->party.EVs[i] = 0;
+        party->species[i] = SPECIES_NONE;
+        party->heldItems[i] = ITEM_NONE;
+        party->levels[i] = 0;
+        party->personality[i] = 0;
+        party->EVs[i] = 0;
 
         if (GetMonData(&gPlayerParty[i], MON_DATA_SPECIES) != SPECIES_NONE && !GetMonData(&gPlayerParty[i], MON_DATA_IS_EGG))
         {
             for (moveIndex = 0; moveIndex < MAX_MON_MOVES; moveIndex++)
-                record->party.moves[partyId * MAX_MON_MOVES + moveIndex] = GetMonData(&gPlayerParty[i], MON_DATA_MOVE1 + moveIndex);
+                party->moves[partyId * MAX_MON_MOVES + moveIndex] = GetMonData(&gPlayerParty[i], MON_DATA_MOVE1 + moveIndex);
 
-            record->party.species[partyId] = GetMonData(&(gPlayerParty[i]), MON_DATA_SPECIES);
-            record->party.heldItems[partyId] = GetMonData(&gPlayerParty[i], MON_DATA_HELD_ITEM);
-            record->party.levels[partyId] = GetMonData(&gPlayerParty[i], MON_DATA_LEVEL);
-            record->party.personality[partyId] = GetMonData(&gPlayerParty[i], MON_DATA_PERSONALITY);
-            record->party.EVs[partyId] = GetAverageEVs(&gPlayerParty[i]);
+            party->species[partyId] = GetMonData(&(gPlayerParty[i]), MON_DATA_SPECIES);
+            party->heldItems[partyId] = GetMonData(&gPlayerParty[i], MON_DATA_HELD_ITEM);
+            party->levels[partyId] = GetMonData(&gPlayerParty[i], MON_DATA_LEVEL);
+            party->personality[partyId] = GetMonData(&gPlayerParty[i], MON_DATA_PERSONALITY);
+            party->EVs[partyId] = GetAverageEVs(&gPlayerParty[i]);
             partyId++;
         }
     }
@@ -1163,7 +1154,7 @@ static void GoToSecretBasePCRegisterMenu(u8 taskId)
 
 static u8 GetSecretBaseOwnerType(u8 secretBaseIdx)
 {
-    return (gSaveBlock1.secretBases[secretBaseIdx].trainerName[PLAYER_NAME_LENGTH] % 5)
+    return (gSaveBlock1.secretBases[secretBaseIdx].trainerId[0] % 5)
         + gSaveBlock1.secretBases[secretBaseIdx].gender * 5;
 }
 
