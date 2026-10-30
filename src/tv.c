@@ -83,7 +83,7 @@ static void TryPutFishingAdviceOnAir(void);
 static void ResolveWorldOfMastersShow(u16 days);
 static void TryPutWorldOfMastersOnAir(void);
 static void TryPutRandomPokeNewsOnAir(void);
-static int GetFirstEmptyPokeNewsSlot(struct PokeNews *pokeNews);
+static s8 GetFirstEmptyPokeNewsSlot(struct PokeNews *pokeNews);
 static void ClearPokeNews(void);
 static void ClearPokeNewsBySlot(u8 i);
 static u8 FindAnyPokeNewsOnTheAir(void);
@@ -143,11 +143,6 @@ static void DoTVShowPokemonAngler(void);
 static void DoTVShowTheWorldOfMasters(void);
 static void TVShowDone(void);
 
-struct UnkTvStruct
-{
-    s8 var0;
-};
-
 struct OutbreakPokemon
 {
     /*0x00*/ u16 species;
@@ -157,7 +152,7 @@ struct OutbreakPokemon
 };
 
 
-struct UnkTvStruct sCurTVShowSlot;
+s8 sCurTVShowSlot;
 
 
 
@@ -400,10 +395,10 @@ void ClearTVShowData(void)
     u8 showidx;
     u8 extradataidx;
     for (showidx=0; showidx<TV_SHOWS_COUNT; showidx++) {
-        gSaveBlock1.tvShows[showidx].common.kind = TVSHOW_OFF_AIR;
-        gSaveBlock1.tvShows[showidx].common.active = FALSE;
-        for (extradataidx=0; extradataidx<34; extradataidx++) {
-            gSaveBlock1.tvShows[showidx].common.pad02[extradataidx] = 0;
+        gSaveBlock1.tvShows[showidx].commonInit.kind = TVSHOW_OFF_AIR;
+        gSaveBlock1.tvShows[showidx].commonInit.active = FALSE;
+        for (extradataidx=0; extradataidx<ARRAY_COUNT(gSaveBlock1.tvShows[showidx].commonInit.data); extradataidx++) {
+            gSaveBlock1.tvShows[showidx].commonInit.data[extradataidx] = 0;
         }
     }
     ClearPokeNews();
@@ -775,8 +770,8 @@ void TryPutPokemonTodayOnAir(void)
         InitWorldOfMastersShowAttempt();
         if (rbernoulli(1, 1) == 0 && StringCompareWithoutExtCtrlCodes(gSpeciesNames[gBattleResults.caughtMonSpecies], gBattleResults.caughtMonNick) != 0)
         {
-            sCurTVShowSlot.var0 = FindFirstEmptyRecordMixTVShowSlot(gSaveBlock1.tvShows);
-            if (sCurTVShowSlot.var0 != -1 && IsRecordMixShowAlreadySpawned(TVSHOW_POKEMON_TODAY_CAUGHT) != TRUE)
+            sCurTVShowSlot = FindFirstEmptyRecordMixTVShowSlot(gSaveBlock1.tvShows);
+            if (sCurTVShowSlot != -1 && IsRecordMixShowAlreadySpawned(TVSHOW_POKEMON_TODAY_CAUGHT) != TRUE)
             {
                 for (i = 0; i < POKEBALL_COUNT - 1; i++)
                     ballsUsed += gBattleResults.catchAttempts[i];
@@ -785,7 +780,7 @@ void TryPutPokemonTodayOnAir(void)
                     struct TVShowPokemonToday *pokemonToday;
 
                     ballsUsed = 0;
-                    pokemonToday = &gSaveBlock1.tvShows[sCurTVShowSlot.var0].pokemonToday;
+                    pokemonToday = &gSaveBlock1.tvShows[sCurTVShowSlot].pokemonToday;
                     pokemonToday->kind = TVSHOW_POKEMON_TODAY_CAUGHT;
                     pokemonToday->active = ballsUsed;
                     if (gBattleResults.usedMasterBall != 0)
@@ -846,10 +841,10 @@ static void TryPutPokemonTodayFailedOnTheAir(void)
             ballsUsed = 0xff;
         if (ballsUsed > 2 && gBattleOutcome == B_OUTCOME_WON)
         {
-            sCurTVShowSlot.var0 = FindFirstEmptyRecordMixTVShowSlot(gSaveBlock1.tvShows);
-            if (sCurTVShowSlot.var0 != -1 && IsRecordMixShowAlreadySpawned(TVSHOW_POKEMON_TODAY_FAILED) != TRUE)
+            sCurTVShowSlot = FindFirstEmptyRecordMixTVShowSlot(gSaveBlock1.tvShows);
+            if (sCurTVShowSlot != -1 && IsRecordMixShowAlreadySpawned(TVSHOW_POKEMON_TODAY_FAILED) != TRUE)
             {
-                struct TVShowPokemonTodayFailed *pokemonTodayFailed = &gSaveBlock1.tvShows[sCurTVShowSlot.var0].pokemonTodayFailed;
+                struct TVShowPokemonTodayFailed *pokemonTodayFailed = &gSaveBlock1.tvShows[sCurTVShowSlot].pokemonTodayFailed;
 
                 zero = 0;
                 pokemonTodayFailed->kind = TVSHOW_POKEMON_TODAY_FAILED;
@@ -896,7 +891,7 @@ static void InterviewAfter_BravoTrainerPokemonProfile(void)
 
     if (bravoTrainerSrc->kind == TVSHOW_BRAVO_TRAINER_POKEMON_PROFILE)
     {
-        struct TVShowBravoTrainerPokemonProfiles *bravoTrainerNew = &gSaveBlock1.tvShows[sCurTVShowSlot.var0].bravoTrainer;
+        struct TVShowBravoTrainerPokemonProfiles *bravoTrainerNew = &gSaveBlock1.tvShows[sCurTVShowSlot].bravoTrainer;
 
         bravoTrainerNew->kind = TVSHOW_BRAVO_TRAINER_POKEMON_PROFILE;
         bravoTrainerNew->active = TRUE;
@@ -920,8 +915,8 @@ void BravoTrainerPokemonProfile_BeforeInterview1(u16 move)
     struct TVShowBravoTrainerPokemonProfiles *bravoTrainer = &gSaveBlock1.tvShows[LAST_TVSHOW_IDX].bravoTrainer;
 
     InterviewBefore_BravoTrainerPkmnProfile();
-    sCurTVShowSlot.var0 = FindFirstEmptyNormalTVShowSlot(gSaveBlock1.tvShows);
-    if (sCurTVShowSlot.var0 != -1)
+    sCurTVShowSlot = FindFirstEmptyNormalTVShowSlot(gSaveBlock1.tvShows);
+    if (sCurTVShowSlot != -1)
     {
         DeleteTVShowInArrayByIdx(gSaveBlock1.tvShows, LAST_TVSHOW_IDX);
         bravoTrainer->move = move;
@@ -933,8 +928,8 @@ void BravoTrainerPokemonProfile_BeforeInterview2(u8 contestStandingPlace)
 {
     struct TVShowBravoTrainerPokemonProfiles *bravoTrainer = &gSaveBlock1.tvShows[LAST_TVSHOW_IDX].bravoTrainer;
 
-    sCurTVShowSlot.var0 = FindFirstEmptyNormalTVShowSlot(gSaveBlock1.tvShows);
-    if (sCurTVShowSlot.var0 != -1)
+    sCurTVShowSlot = FindFirstEmptyNormalTVShowSlot(gSaveBlock1.tvShows);
+    if (sCurTVShowSlot != -1)
     {
         bravoTrainer->contestResult = contestStandingPlace;
         bravoTrainer->contestCategory = gSpecialVar_ContestCategory;
@@ -946,7 +941,7 @@ void BravoTrainerPokemonProfile_BeforeInterview2(u8 contestStandingPlace)
 
 static void InterviewAfter_BravoTrainerBattleTowerProfile(void)
 {
-    struct TVShowBravoTrainerBattleTowerSpotlight *bravoTrainerTower = &gSaveBlock1.tvShows[sCurTVShowSlot.var0].bravoTrainerTower;
+    struct TVShowBravoTrainerBattleTowerSpotlight *bravoTrainerTower = &gSaveBlock1.tvShows[sCurTVShowSlot].bravoTrainerTower;
 
     bravoTrainerTower->kind = TVSHOW_BRAVO_TRAINER_BATTLE_TOWER_PROFILE;
     bravoTrainerTower->active = TRUE;
@@ -973,13 +968,13 @@ void TryPutSmartShopperOnAir(void)
     rval = rbernoulli(1, 3);
     if (rval == 0)
     {
-        sCurTVShowSlot.var0 = FindFirstEmptyRecordMixTVShowSlot(gSaveBlock1.tvShows);
-        if (sCurTVShowSlot.var0 != -1 && IsRecordMixShowAlreadySpawned(TVSHOW_SMART_SHOPPER) != TRUE)
+        sCurTVShowSlot = FindFirstEmptyRecordMixTVShowSlot(gSaveBlock1.tvShows);
+        if (sCurTVShowSlot != -1 && IsRecordMixShowAlreadySpawned(TVSHOW_SMART_SHOPPER) != TRUE)
         {
             SortPurchasesByQuantity();
             if (gMartPurchaseHistory[0].quantity >= 20)
             {
-                struct TVShowSmartShopper *smartShopper = &gSaveBlock1.tvShows[sCurTVShowSlot.var0].smartshopperShow;
+                struct TVShowSmartShopper *smartShopper = &gSaveBlock1.tvShows[sCurTVShowSlot].smartshopperShow;
 
                 smartShopper->kind = TVSHOW_SMART_SHOPPER;
                 smartShopper->active = rval;
@@ -1007,7 +1002,7 @@ void PutNameRaterShowOnTheAir(void)
     GetMonData(&gPlayerParty[gSpecialVar_0x8004], MON_DATA_NICKNAME, gStringVar1);
     if (StringLength(gSaveBlock2.playerName) > 1 && StringLength(gStringVar1) > 1)
     {
-        struct TVShowNameRaterShow *nameRaterShow = &gSaveBlock1.tvShows[sCurTVShowSlot.var0].nameRaterShow;
+        struct TVShowNameRaterShow *nameRaterShow = &gSaveBlock1.tvShows[sCurTVShowSlot].nameRaterShow;
 
         nameRaterShow->kind = TVSHOW_NAME_RATER_SHOW;
         nameRaterShow->active = TRUE;
@@ -1045,7 +1040,7 @@ void StartMassOutbreak(void)
 
 static void InterviewAfter_FanClubLetter(void)
 {
-    struct TVShowFanClubLetter *fanclubLetter = &gSaveBlock1.tvShows[sCurTVShowSlot.var0].fanclubLetter;
+    struct TVShowFanClubLetter *fanclubLetter = &gSaveBlock1.tvShows[sCurTVShowSlot].fanclubLetter;
 
     fanclubLetter->kind = TVSHOW_FAN_CLUB_LETTER;
     fanclubLetter->active = TRUE;
@@ -1057,7 +1052,7 @@ static void InterviewAfter_FanClubLetter(void)
 
 static void InterviewAfter_RecentHappenings(void)
 {
-    struct TVShowRecentHappenings *recentHappenings = &gSaveBlock1.tvShows[sCurTVShowSlot.var0].recentHappenings;
+    struct TVShowRecentHappenings *recentHappenings = &gSaveBlock1.tvShows[sCurTVShowSlot].recentHappenings;
 
     recentHappenings->kind = TVSHOW_RECENT_HAPPENINGS;
     recentHappenings->active = TRUE;
@@ -1070,7 +1065,7 @@ static void InterviewAfter_RecentHappenings(void)
 static void InterviewAfter_PkmnFanClubOpinions(void)
 {
     u8 monIndex;
-    struct TVShowFanclubOpinions *fanclubOpinions = &gSaveBlock1.tvShows[sCurTVShowSlot.var0].fanclubOpinions;
+    struct TVShowFanclubOpinions *fanclubOpinions = &gSaveBlock1.tvShows[sCurTVShowSlot].fanclubOpinions;
 
     fanclubOpinions->kind = TVSHOW_PKMN_FAN_CLUB_OPINIONS;
     fanclubOpinions->active = TRUE;
@@ -1104,12 +1099,12 @@ static void TryStartRandomMassOutbreak(void)
         if (rbernoulli(1, 200))
             return;
 
-        sCurTVShowSlot.var0 = FindFirstEmptyNormalTVShowSlot(gSaveBlock1.tvShows);
-        if (sCurTVShowSlot.var0 != -1)
+        sCurTVShowSlot = FindFirstEmptyNormalTVShowSlot(gSaveBlock1.tvShows);
+        if (sCurTVShowSlot != -1)
         {
             u16 rand = Random();
             u16 outbreakIdx = rand % ARRAY_COUNT(sPokeOutbreakSpeciesList);
-            s32 val2 = sCurTVShowSlot.var0;
+            s32 val2 = sCurTVShowSlot;
             struct TVShowMassOutbreak *massOutbreak = &gSaveBlock1.tvShows[val2].massOutbreak;
 
             massOutbreak->kind = TVSHOW_MASS_OUTBREAK;
@@ -1219,15 +1214,12 @@ void RecordFishingAttemptForTV(bool8 caughtFish)
 
 static void TryPutFishingAdviceOnAir(void)
 {
-    sCurTVShowSlot.var0 = FindFirstEmptyRecordMixTVShowSlot(gSaveBlock1.tvShows);
-    if (sCurTVShowSlot.var0 != -1 && IsRecordMixShowAlreadySpawned(TVSHOW_FISHING_ADVICE) != TRUE)
+    sCurTVShowSlot = FindFirstEmptyRecordMixTVShowSlot(gSaveBlock1.tvShows);
+    if (sCurTVShowSlot != -1 && IsRecordMixShowAlreadySpawned(TVSHOW_FISHING_ADVICE) != TRUE)
     {
-        struct TVShowPokemonAngler *pokemonAngler = &gSaveBlock1.tvShows[sCurTVShowSlot.var0].pokemonAngler;
-        register u8 zero asm("r1") = 0;
-
-        asm(""::"r"(zero));
+        struct TVShowPokemonAngler *pokemonAngler = &gSaveBlock1.tvShows[sCurTVShowSlot].pokemonAngler;
         pokemonAngler->kind = TVSHOW_FISHING_ADVICE;
-        pokemonAngler->active = zero;
+        pokemonAngler->active = FALSE;
         pokemonAngler->nBites = sPokemonAnglerAttemptCounters & 0xFF;
         pokemonAngler->nFails = sPokemonAnglerAttemptCounters >> 8;
         pokemonAngler->species = sPokemonAnglerSpecies;
@@ -1262,10 +1254,10 @@ static void TryPutWorldOfMastersOnAir(void)
 
     if (rbernoulli(1, 1) == 0)
     {
-        sCurTVShowSlot.var0 = FindFirstEmptyRecordMixTVShowSlot(gSaveBlock1.tvShows);
-        if (sCurTVShowSlot.var0 != -1 && IsRecordMixShowAlreadySpawned(TVSHOW_WORLD_OF_MASTERS) != TRUE)
+        sCurTVShowSlot = FindFirstEmptyRecordMixTVShowSlot(gSaveBlock1.tvShows);
+        if (sCurTVShowSlot != -1 && IsRecordMixShowAlreadySpawned(TVSHOW_WORLD_OF_MASTERS) != TRUE)
         {
-            struct TVShowWorldOfMasters *worldOfMastersDst = &gSaveBlock1.tvShows[sCurTVShowSlot.var0].worldOfMasters;
+            struct TVShowWorldOfMasters *worldOfMastersDst = &gSaveBlock1.tvShows[sCurTVShowSlot].worldOfMasters;
 
             worldOfMastersDst->kind = TVSHOW_WORLD_OF_MASTERS;
             worldOfMastersDst->active = FALSE;
@@ -1287,21 +1279,21 @@ static void TryPutRandomPokeNewsOnAir(void)
 
     if (FlagGet(FLAG_SYS_GAME_CLEAR) != 0)
     {
-        sCurTVShowSlot.var0 = GetFirstEmptyPokeNewsSlot(gSaveBlock1.pokeNews);
-        if (sCurTVShowSlot.var0 != -1 && rbernoulli(1, 100) != 1)
+        sCurTVShowSlot = GetFirstEmptyPokeNewsSlot(gSaveBlock1.pokeNews);
+        if (sCurTVShowSlot != -1 && rbernoulli(1, 100) != 1)
         {
             newsKind = (Random() % ((s32)ARRAY_COUNT(sPokeNewsTextGroup_Upcoming) - 1)) + 1;
             if (IsAddingPokeNewsDisallowed(newsKind) != TRUE)
             {
-                gSaveBlock1.pokeNews[sCurTVShowSlot.var0].kind = newsKind;
-                gSaveBlock1.pokeNews[sCurTVShowSlot.var0].dayCountdown = POKENEWS_COUNTDOWN;
-                gSaveBlock1.pokeNews[sCurTVShowSlot.var0].state = POKENEWS_STATE_UPCOMING;
+                gSaveBlock1.pokeNews[sCurTVShowSlot].kind = newsKind;
+                gSaveBlock1.pokeNews[sCurTVShowSlot].dayCountdown = POKENEWS_COUNTDOWN;
+                gSaveBlock1.pokeNews[sCurTVShowSlot].state = POKENEWS_STATE_UPCOMING;
             }
         }
     }
 }
 
-static int GetFirstEmptyPokeNewsSlot(struct PokeNews *pokeNews)
+static s8 GetFirstEmptyPokeNewsSlot(struct PokeNews *pokeNews)
 {
     s8 i;
 
@@ -1665,7 +1657,7 @@ static void InterviewBefore_FanClubLetter(void)
     if (gSpecialVar_Result == FALSE)
     {
         StringCopy(gStringVar1, gSpeciesNames[GetMonData(&gPlayerParty[GetLeadMonIndex()], MON_DATA_SPECIES, 0)]);
-        fanclubLetter = &gSaveBlock1.tvShows[sCurTVShowSlot.var0].fanclubLetter;
+        fanclubLetter = &gSaveBlock1.tvShows[sCurTVShowSlot].fanclubLetter;
         InitializeEasyChatWordArray(fanclubLetter->words, ARRAY_COUNT(fanclubLetter->words));
     }
 }
@@ -1677,7 +1669,7 @@ static void InterviewBefore_RecentHappenings(void)
     TryReplaceOldTVShowOfKind(TVSHOW_RECENT_HAPPENINGS);
     if (gSpecialVar_Result == FALSE)
     {
-        recentHappenings = &gSaveBlock1.tvShows[sCurTVShowSlot.var0].recentHappenings;
+        recentHappenings = &gSaveBlock1.tvShows[sCurTVShowSlot].recentHappenings;
         InitializeEasyChatWordArray(recentHappenings->words, ARRAY_COUNT(recentHappenings->words));
     }
 }
@@ -1692,7 +1684,7 @@ static void InterviewBefore_PkmnFanClubOpinions(void)
         StringCopy(gStringVar1, gSpeciesNames[GetMonData(&gPlayerParty[GetLeadMonIndex()], MON_DATA_SPECIES, 0)]);
         GetMonData(&gPlayerParty[GetLeadMonIndex()], MON_DATA_NICKNAME, gStringVar2);
         StringGet_Nickname(gStringVar2);
-        fanclubOpinions = &gSaveBlock1.tvShows[sCurTVShowSlot.var0].fanclubOpinions;
+        fanclubOpinions = &gSaveBlock1.tvShows[sCurTVShowSlot].fanclubOpinions;
         InitializeEasyChatWordArray(fanclubOpinions->words, 2);
     }
 }
@@ -1714,7 +1706,7 @@ static void InterviewBefore_BravoTrainerPkmnProfile(void)
     TryReplaceOldTVShowOfKind(TVSHOW_BRAVO_TRAINER_POKEMON_PROFILE);
     if (gSpecialVar_Result == FALSE)
     {
-        bravoTrainer = &gSaveBlock1.tvShows[sCurTVShowSlot.var0].bravoTrainer;
+        bravoTrainer = &gSaveBlock1.tvShows[sCurTVShowSlot].bravoTrainer;
         InitializeEasyChatWordArray(bravoTrainer->words, ARRAY_COUNT(bravoTrainer->words));
     }
 }
@@ -1726,7 +1718,7 @@ static void InterviewBefore_BravoTrainerBTProfile(void)
     TryReplaceOldTVShowOfKind(TVSHOW_BRAVO_TRAINER_BATTLE_TOWER_PROFILE);
     if (gSpecialVar_Result == FALSE)
     {
-        bravoTrainerTower = &gSaveBlock1.tvShows[sCurTVShowSlot.var0].bravoTrainerTower;
+        bravoTrainerTower = &gSaveBlock1.tvShows[sCurTVShowSlot].bravoTrainerTower;
         InitializeEasyChatWordArray(bravoTrainerTower->words, ARRAY_COUNT(bravoTrainerTower->words)); // wrong struct ident, fix later
     }
 }
@@ -1774,10 +1766,10 @@ static void DeleteTVShowInArrayByIdx(TVShow shows[], u8 showidx)
 {
     u8 idx;
 
-    shows[showidx].common.kind = TVSHOW_OFF_AIR;
-    shows[showidx].common.active = FALSE;
-    for (idx = 0; idx < 34; idx++)
-        shows[showidx].common.pad02[idx] = 0;
+    shows[showidx].commonInit.kind = TVSHOW_OFF_AIR;
+    shows[showidx].commonInit.active = FALSE;
+    for (idx = 0; idx < ARRAY_COUNT(shows[showidx].commonInit.data); idx++)
+        shows[showidx].commonInit.data[idx] = 0;
 }
 
 void CompactTVShowArray(TVShow shows[])
@@ -1849,9 +1841,9 @@ static u16 GetRandomDifferentSpeciesSeenByPlayer(u16 excludedSpecies)
 
 static void Script_FindFirstEmptyNormalTVShowSlot(void)
 {
-    sCurTVShowSlot.var0 = FindFirstEmptyNormalTVShowSlot(gSaveBlock1.tvShows);
-    gSpecialVar_0x8006 = sCurTVShowSlot.var0;
-    if (sCurTVShowSlot.var0 == -1)
+    sCurTVShowSlot = FindFirstEmptyNormalTVShowSlot(gSaveBlock1.tvShows);
+    gSpecialVar_0x8006 = sCurTVShowSlot;
+    if (sCurTVShowSlot == -1)
         gSpecialVar_Result = TRUE;
     else
         gSpecialVar_Result = FALSE;
@@ -2220,8 +2212,8 @@ static void SetMixedTVShows(TVShow player1[TV_SHOWS_COUNT], TVShow player2[TV_SH
             {
                 for (j=0; j<sTVShowMixingNumPlayers-1; j++)
                 {
-                    sCurTVShowSlot.var0 = FindFirstEmptyRecordMixTVShowSlot(tvShows[(i + j + 1) % sTVShowMixingNumPlayers][0]);
-                    if (sCurTVShowSlot.var0 != -1
+                    sCurTVShowSlot = FindFirstEmptyRecordMixTVShowSlot(tvShows[(i + j + 1) % sTVShowMixingNumPlayers][0]);
+                    if (sCurTVShowSlot != -1
                      && TryMixTVShow(&tvShows[(i + j + 1) % sTVShowMixingNumPlayers][0], &tvShows[i][0], (i + j + 1) % sTVShowMixingNumPlayers) == 1)
                         break;
                 }
@@ -2246,13 +2238,13 @@ static bool8 TryMixTVShow(TVShow * dest[TV_SHOWS_COUNT], TVShow * src[TV_SHOWS_C
     switch (type)
     {
     case TVGROUP_NORMAL:
-        success = TryMixNormalTVShow(&tv1[sCurTVShowSlot.var0], &tv2[sTVShowMixingCurSlot], idx);
+        success = TryMixNormalTVShow(&tv1[sCurTVShowSlot], &tv2[sTVShowMixingCurSlot], idx);
         break;
     case TVGROUP_RECORD_MIX:
-        success = TryMixRecordMixTVShow(&tv1[sCurTVShowSlot.var0], &tv2[sTVShowMixingCurSlot], idx);
+        success = TryMixRecordMixTVShow(&tv1[sCurTVShowSlot], &tv2[sTVShowMixingCurSlot], idx);
         break;
     case TVGROUP_OUTBREAK:
-        success = TryMixOutbreakTVShow(&tv1[sCurTVShowSlot.var0], &tv2[sTVShowMixingCurSlot], idx);
+        success = TryMixOutbreakTVShow(&tv1[sCurTVShowSlot], &tv2[sTVShowMixingCurSlot], idx);
         break;
     }
     if (success == TRUE)
@@ -2308,7 +2300,7 @@ static u8 TryMixOutbreakTVShow(TVShow *dest, TVShow *src, u8 idx)
     src->common.srcTrainerIdHi = linkTrainerId >> 8;
     *dest = *src;
     dest->common.active = TRUE;
-    dest->common.var16[0] = 1;
+    dest->massOutbreak.daysBeforeOutbreak = 1;
     return TRUE;
 }
 
@@ -2498,8 +2490,8 @@ static void SetMixedPokeNews(struct PokeNews player1[POKE_NEWS_COUNT], struct Po
             {
                 for (k = 0; k < sTVShowNewsMixingNumPlayers-1; k++)
                 {
-                    sCurTVShowSlot.var0 = GetFirstEmptyPokeNewsSlot(*pokeNews[(j + k + 1) % sTVShowNewsMixingNumPlayers]);
-                    if (sCurTVShowSlot.var0 != -1)
+                    sCurTVShowSlot = GetFirstEmptyPokeNewsSlot(*pokeNews[(j + k + 1) % sTVShowNewsMixingNumPlayers]);
+                    if (sCurTVShowSlot != -1)
                         InitTryMixPokeNewsShow(pokeNews[(j + k + 1) % sTVShowNewsMixingNumPlayers], pokeNews[j]);
                 }
             }
@@ -2515,7 +2507,7 @@ static void InitTryMixPokeNewsShow(struct PokeNews *dest[POKE_NEWS_COUNT], struc
     ptr1 = dest[0];
     ptr2 = src[0];
     ptr2 += sTVShowMixingCurSlot;
-    TryMixPokeNewsShow(ptr1, ptr2, sCurTVShowSlot.var0);
+    TryMixPokeNewsShow(ptr1, ptr2, sCurTVShowSlot);
 }
 
 static bool8 TryMixPokeNewsShow(struct PokeNews *dest, struct PokeNews *src, s8 slot)

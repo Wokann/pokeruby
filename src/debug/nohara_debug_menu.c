@@ -494,11 +494,10 @@ void debug_sub_808FA88(u8 a0, u8 a1)
 #define TERU_ACCESS(x) show->x
 #define DECLARE_TERU_POINTER TVShow * show = gSaveBlock1.tvShows + a0
 
-    gSaveBlock1.tvShows[a0].common.kind = a1;
-    gSaveBlock1.tvShows[a0].common.active = TRUE;
-    // Keep the original full-record write, including bytes beyond pad02.
-    for (i = 0; i < sizeof(TVShow) - offsetof(struct TVShowCommon, pad02); i++)
-        gSaveBlock1.tvShows[a0].common.pad02[i] = 1;
+    gSaveBlock1.tvShows[a0].commonInit.kind = a1;
+    gSaveBlock1.tvShows[a0].commonInit.active = TRUE;
+    for (i = 0; i < ARRAY_COUNT(gSaveBlock1.tvShows[a0].commonInit.data); i++)
+        gSaveBlock1.tvShows[a0].commonInit.data[i] = 1;
 
     channel = GetTVGroupByShowId(a1);
     switch (channel)
