@@ -73,10 +73,9 @@ struct MailRead
 struct MailGraphics
 {
     const u16 *palette;
-    const u8 *tiles;
-    const u8 *tileMap;
-    u16 var0C;
-    u16 var0E;
+    const u32 *tiles;
+    const u32 *tileMap;
+    u32 unused;
     u16 textColor;
     u16 textShadow;
 };
@@ -92,8 +91,7 @@ static const struct MailGraphics sMailGraphics[] =
         .palette = gMailPalette_Orange,
         .tiles = gMailTiles_Orange,
         .tileMap = gMailTilemap_Orange,
-        .var0C = 0x2C0,
-        .var0E = 0,
+        .unused = 0x2C0,
         .textColor = RGB(10, 10, 10),
         .textShadow = RGB(25, 25, 25),
     },
@@ -101,8 +99,7 @@ static const struct MailGraphics sMailGraphics[] =
         .palette = gMailPalette_Harbor,
         .tiles = gMailTiles_Harbor,
         .tileMap = gMailTilemap_Harbor,
-        .var0C = 0x2E0,
-        .var0E = 0,
+        .unused = 0x2E0,
         .textColor = RGB_WHITE,
         .textShadow = RGB(17, 17, 17),
     },
@@ -110,8 +107,7 @@ static const struct MailGraphics sMailGraphics[] =
         .palette = gMailPalette_Glitter,
         .tiles = gMailTiles_Glitter,
         .tileMap = gMailTilemap_Glitter,
-        .var0C = 0x400,
-        .var0E = 0,
+        .unused = 0x400,
         .textColor = RGB(10, 10, 10),
         .textShadow = RGB(25, 25, 25),
     },
@@ -119,8 +115,7 @@ static const struct MailGraphics sMailGraphics[] =
         .palette = gMailPalette_Mech,
         .tiles = gMailTiles_Mech,
         .tileMap = gMailTilemap_Mech,
-        .var0C = 0x1E0,
-        .var0E = 0,
+        .unused = 0x1E0,
         .textColor = RGB_WHITE,
         .textShadow = RGB(17, 17, 17),
     },
@@ -128,8 +123,7 @@ static const struct MailGraphics sMailGraphics[] =
         .palette = gMailPalette_Wood,
         .tiles = gMailTiles_Wood,
         .tileMap = gMailTilemap_Wood,
-        .var0C = 0x2E0,
-        .var0E = 0,
+        .unused = 0x2E0,
         .textColor = RGB_WHITE,
         .textShadow = RGB(17, 17, 17),
     },
@@ -137,8 +131,7 @@ static const struct MailGraphics sMailGraphics[] =
         .palette = gMailPalette_Wave,
         .tiles = gMailTiles_Wave,
         .tileMap = gMailTilemap_Wave,
-        .var0C = 0x300,
-        .var0E = 0,
+        .unused = 0x300,
         .textColor = RGB(10, 10, 10),
         .textShadow = RGB(25, 25, 25),
     },
@@ -146,8 +139,7 @@ static const struct MailGraphics sMailGraphics[] =
         .palette = gMailPalette_Bead,
         .tiles = gMailTiles_Bead,
         .tileMap = gMailTilemap_Bead,
-        .var0C = 0x140,
-        .var0E = 0,
+        .unused = 0x140,
         .textColor = RGB_WHITE,
         .textShadow = RGB(17, 17, 17),
     },
@@ -155,8 +147,7 @@ static const struct MailGraphics sMailGraphics[] =
         .palette = gMailPalette_Shadow,
         .tiles = gMailTiles_Shadow,
         .tileMap = gMailTilemap_Shadow,
-        .var0C = 0x300,
-        .var0E = 0,
+        .unused = 0x300,
         .textColor = RGB_WHITE,
         .textShadow = RGB(17, 17, 17),
     },
@@ -164,8 +155,7 @@ static const struct MailGraphics sMailGraphics[] =
         .palette = gMailPalette_Tropic,
         .tiles = gMailTiles_Tropic,
         .tileMap = gMailTilemap_Tropic,
-        .var0C = 0x220,
-        .var0E = 0,
+        .unused = 0x220,
         .textColor = RGB(10, 10, 10),
         .textShadow = RGB(25, 25, 25),
     },
@@ -173,8 +163,7 @@ static const struct MailGraphics sMailGraphics[] =
         .palette = gMailPalette_Dream,
         .tiles = gMailTiles_Dream,
         .tileMap = gMailTilemap_Dream,
-        .var0C = 0x340,
-        .var0E = 0,
+        .unused = 0x340,
         .textColor = RGB(10, 10, 10),
         .textShadow = RGB(25, 25, 25),
     },
@@ -182,8 +171,7 @@ static const struct MailGraphics sMailGraphics[] =
         .palette = gMailPalette_Fab,
         .tiles = gMailTiles_Fab,
         .tileMap = gMailTilemap_Fab,
-        .var0C = 0x2A0,
-        .var0E = 0,
+        .unused = 0x2A0,
         .textColor = RGB(10, 10, 10),
         .textShadow = RGB(25, 25, 25),
     },
@@ -191,8 +179,7 @@ static const struct MailGraphics sMailGraphics[] =
         .palette = gMailPalette_Retro,
         .tiles = gMailTiles_Retro,
         .tileMap = gMailTilemap_Retro,
-        .var0C = 0x520,
-        .var0E = 0,
+        .unused = 0x520,
         .textColor = RGB(10, 10, 10),
         .textShadow = RGB(25, 25, 25),
     },
