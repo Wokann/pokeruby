@@ -6,7 +6,7 @@
 #include "field_player_avatar.h"
 #include "constants/metatile_labels.h"
 
-extern u8 gEscalatorAnim_TaskId;
+EWRAM_DATA u8 gEscalatorAnim_TaskId = 0;
 
 #define ESCALATOR_STAGES     3
 #define LAST_ESCALATOR_STAGE (ESCALATOR_STAGES - 1)
@@ -17,6 +17,51 @@ extern u8 gEscalatorAnim_TaskId;
 #define tDrawingEscalator data[3]
 #define tPlayerX          data[4]
 #define tPlayerY          data[5]
+
+static void SetEscalatorMetatile(u8 taskId, const s16 *metatileIds, u16 metatileMasks);
+static void Task_DrawEscalator(u8 taskId);
+
+static const u16 sEscalatorMetatiles_1F_0[ESCALATOR_STAGES] = {
+    METATILE_ID(PokemonCenter, Escalator1F_Tile0_Frame2),
+    METATILE_ID(PokemonCenter, Escalator1F_Tile0_Frame1),
+    METATILE_ID(PokemonCenter, Escalator1F_Tile0_Frame0)
+};
+
+static const u16 sEscalatorMetatiles_1F_1[ESCALATOR_STAGES] = {
+    METATILE_ID(PokemonCenter, Escalator1F_Tile1_Frame2),
+    METATILE_ID(PokemonCenter, Escalator1F_Tile1_Frame1),
+    METATILE_ID(PokemonCenter, Escalator1F_Tile1_Frame0)
+};
+
+static const u16 sEscalatorMetatiles_1F_2[ESCALATOR_STAGES] = {
+    METATILE_ID(PokemonCenter, Escalator1F_Tile2_Frame2),
+    METATILE_ID(PokemonCenter, Escalator1F_Tile2_Frame1),
+    METATILE_ID(PokemonCenter, Escalator1F_Tile2_Frame0)
+};
+
+static const u16 sEscalatorMetatiles_1F_3[ESCALATOR_STAGES] = {
+    METATILE_ID(PokemonCenter, Escalator1F_Tile3_Frame2),
+    METATILE_ID(PokemonCenter, Escalator1F_Tile3_Frame1),
+    METATILE_ID(PokemonCenter, Escalator1F_Tile3_Frame0)
+};
+
+static const u16 sEscalatorMetatiles_2F_0[ESCALATOR_STAGES] = {
+    METATILE_ID(PokemonCenter, Escalator2F_Tile0_Frame0),
+    METATILE_ID(PokemonCenter, Escalator2F_Tile0_Frame1),
+    METATILE_ID(PokemonCenter, Escalator2F_Tile0_Frame2)
+};
+
+static const u16 sEscalatorMetatiles_2F_1[ESCALATOR_STAGES] = {
+    METATILE_ID(PokemonCenter, Escalator2F_Tile1_Frame0),
+    METATILE_ID(PokemonCenter, Escalator2F_Tile1_Frame1),
+    METATILE_ID(PokemonCenter, Escalator2F_Tile1_Frame2)
+};
+
+static const u16 sEscalatorMetatiles_2F_2[ESCALATOR_STAGES] = {
+    METATILE_ID(PokemonCenter, Escalator2F_Tile2_Frame0),
+    METATILE_ID(PokemonCenter, Escalator2F_Tile2_Frame1),
+    METATILE_ID(PokemonCenter, Escalator2F_Tile2_Frame2)
+};
 
 static void SetEscalatorMetatile(u8 taskId, const s16 *metatileIds, u16 metatileMasks)
 {
@@ -64,48 +109,6 @@ static void SetEscalatorMetatile(u8 taskId, const s16 *metatileIds, u16 metatile
     }
 }
 
-static const u16 sEscalatorMetatiles_1F_0[ESCALATOR_STAGES] = {
-    METATILE_ID(PokemonCenter, Escalator1F_Tile0_Frame2),
-    METATILE_ID(PokemonCenter, Escalator1F_Tile0_Frame1),
-    METATILE_ID(PokemonCenter, Escalator1F_Tile0_Frame0)
-};
-
-static const u16 sEscalatorMetatiles_1F_1[ESCALATOR_STAGES] = {
-    METATILE_ID(PokemonCenter, Escalator1F_Tile1_Frame2),
-    METATILE_ID(PokemonCenter, Escalator1F_Tile1_Frame1),
-    METATILE_ID(PokemonCenter, Escalator1F_Tile1_Frame0)
-};
-
-static const u16 sEscalatorMetatiles_1F_2[ESCALATOR_STAGES] = {
-    METATILE_ID(PokemonCenter, Escalator1F_Tile2_Frame2),
-    METATILE_ID(PokemonCenter, Escalator1F_Tile2_Frame1),
-    METATILE_ID(PokemonCenter, Escalator1F_Tile2_Frame0)
-};
-
-static const u16 sEscalatorMetatiles_1F_3[ESCALATOR_STAGES] = {
-    METATILE_ID(PokemonCenter, Escalator1F_Tile3_Frame2),
-    METATILE_ID(PokemonCenter, Escalator1F_Tile3_Frame1),
-    METATILE_ID(PokemonCenter, Escalator1F_Tile3_Frame0)
-};
-
-static const u16 sEscalatorMetatiles_2F_0[ESCALATOR_STAGES] = {
-    METATILE_ID(PokemonCenter, Escalator2F_Tile0_Frame0),
-    METATILE_ID(PokemonCenter, Escalator2F_Tile0_Frame1),
-    METATILE_ID(PokemonCenter, Escalator2F_Tile0_Frame2)
-};
-
-static const u16 sEscalatorMetatiles_2F_1[ESCALATOR_STAGES] = {
-    METATILE_ID(PokemonCenter, Escalator2F_Tile1_Frame0),
-    METATILE_ID(PokemonCenter, Escalator2F_Tile1_Frame1),
-    METATILE_ID(PokemonCenter, Escalator2F_Tile1_Frame2)
-};
-
-static const u16 sEscalatorMetatiles_2F_2[ESCALATOR_STAGES] = {
-    METATILE_ID(PokemonCenter, Escalator2F_Tile2_Frame0),
-    METATILE_ID(PokemonCenter, Escalator2F_Tile2_Frame1),
-    METATILE_ID(PokemonCenter, Escalator2F_Tile2_Frame2)
-};
-
 static void Task_DrawEscalator(u8 taskId)
 {
     s16 *data = gTasks[taskId].data;
@@ -138,7 +141,7 @@ static void Task_DrawEscalator(u8 taskId)
     }
 
     tState = (tState + 1) & 7;
-    if (!tState)
+    if (tState == 0)
     {
         DrawWholeMapView();
         tTransitionStage = (tTransitionStage + 1) % ESCALATOR_STAGES;
