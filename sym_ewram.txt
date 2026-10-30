@@ -326,7 +326,8 @@ gBattleMonForms = .; /* 2024E84 */
 . = ALIGN(4); src/item_menu.o(ewram_data);
 . = ALIGN(4); src/contest.o(ewram_data);
 . = ALIGN(4); src/shop.o(ewram_data);
-. = ALIGN(4); src/fldeff_escalator.o(ewram_data);
+/* Keep the task byte packed immediately after the shop data. */
+src/fldeff_escalator.o(ewram_data);
 . = ALIGN(4); src/debug/watanabe_debug_menu.o(ewram_data);
 . = ALIGN(4); src/money.o(ewram_data);
 . = ALIGN(4); src/record_mixing.o(ewram_data);

@@ -110,8 +110,6 @@ EWRAM_DATA s16 gMartViewportObjects[OBJECT_EVENTS_COUNT][4] = {0};
 EWRAM_DATA struct ItemSlot gMartPurchaseHistory[SMARTSHOPPER_NUM_ITEMS] = {0};
 static EWRAM_DATA u8 sPurchaseHistoryId = 0;
 
-EWRAM_DATA u8 gEscalatorAnim_TaskId = 0; // This really should be in fldeff_escalator, but being in a new file aligns the ewram, which doesnt match the ROM.
-
 // rodata
 static const struct MenuAction2 sShopMenuActions_BuySellQuit[] =
 {
