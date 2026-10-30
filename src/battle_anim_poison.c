@@ -55,18 +55,10 @@ static const union AnimCmd sAnim_SludgeBombHit[] =
     ANIMCMD_END,
 };
 
-const union AnimCmd *const gSpriteAnimTable_83DA274[] =
+static const union AnimCmd *const sAnims_PoisonProjectile[] =
 {
     sAnim_PoisonProjectile,
-};
-
-const union AnimCmd *const gSpriteAnimTable_83DA278[] =
-{
     sAnim_AcidPoisonDroplet,
-};
-
-const union AnimCmd *const gSpriteAnimTable_83DA27C[] =
-{
     sAnim_SludgeBombHit,
 };
 
@@ -99,7 +91,7 @@ const struct SpriteTemplate gSludgeProjectileSpriteTemplate =
     .tileTag = ANIM_TAG_POISON_BUBBLE,
     .paletteTag = ANIM_TAG_POISON_BUBBLE,
     .oam = &gOamData_AffineDouble_ObjNormal_16x16,
-    .anims = gSpriteAnimTable_83DA274,
+    .anims = sAnims_PoisonProjectile,
     .images = NULL,
     .affineAnims = sAffineAnims_PoisonProjectile,
     .callback = AnimSludgeProjectile,
@@ -110,7 +102,7 @@ const struct SpriteTemplate gAcidPoisonBubbleSpriteTemplate =
     .tileTag = ANIM_TAG_POISON_BUBBLE,
     .paletteTag = ANIM_TAG_POISON_BUBBLE,
     .oam = &gOamData_AffineDouble_ObjNormal_16x16,
-    .anims = gSpriteAnimTable_83DA274,
+    .anims = sAnims_PoisonProjectile,
     .images = NULL,
     .affineAnims = sAffineAnims_PoisonProjectile,
     .callback = AnimAcidPoisonBubble,
@@ -121,7 +113,7 @@ const struct SpriteTemplate gSludgeBombHitParticleSpriteTemplate =
     .tileTag = ANIM_TAG_POISON_BUBBLE,
     .paletteTag = ANIM_TAG_POISON_BUBBLE,
     .oam = &gOamData_AffineNormal_ObjNormal_16x16,
-    .anims = gSpriteAnimTable_83DA27C,
+    .anims = &sAnims_PoisonProjectile[2],
     .images = NULL,
     .affineAnims = sAffineAnims_SludgeBombHit,
     .callback = AnimSludgeBombHitParticle,
@@ -144,7 +136,7 @@ const struct SpriteTemplate gAcidPoisonDropletSpriteTemplate =
     .tileTag = ANIM_TAG_POISON_BUBBLE,
     .paletteTag = ANIM_TAG_POISON_BUBBLE,
     .oam = &gOamData_AffineDouble_ObjNormal_16x16,
-    .anims = gSpriteAnimTable_83DA278,
+    .anims = &sAnims_PoisonProjectile[1],
     .images = NULL,
     .affineAnims = gAffineAnims_Droplet,
     .callback = AnimAcidPoisonDroplet,
@@ -167,7 +159,7 @@ const struct SpriteTemplate gPoisonBubbleSpriteTemplate =
     .tileTag = ANIM_TAG_POISON_BUBBLE,
     .paletteTag = ANIM_TAG_POISON_BUBBLE,
     .oam = &gOamData_AffineNormal_ObjNormal_16x16,
-    .anims = gSpriteAnimTable_83DA274,
+    .anims = sAnims_PoisonProjectile,
     .images = NULL,
     .affineAnims = sAffineAnims_Bubble,
     .callback = AnimBubbleEffect,
