@@ -2,6 +2,7 @@
 #include "battle.h"
 #include "contest.h"
 #include "battle_anim.h"
+#include "battle_anim_internal.h"
 #include "util.h"
 #include "decompress.h"
 #include "graphics.h"
@@ -196,8 +197,9 @@ const struct SpriteTemplate gClawSlashSpriteTemplate =
 // used in Smoke Ball escape, Sky Attack, Feint Attack and Camouflage
 void sub_80DFC24(u8 taskId)
 {
+    CMD_ARGS(stepDelay);
     int battler;
-    gTasks[taskId].data[0] = gBattleAnimArgs[0];
+    gTasks[taskId].data[0] = cmd->stepDelay;
     battler = gBattleAnimAttacker;
     gTasks[taskId].data[1] = 16;
     REG_BLDALPHA = BLDALPHA_BLEND(16, 0);
@@ -231,7 +233,8 @@ static void sub_80DFC9C(u8 taskId)
 
 void sub_80DFD24(u8 taskId)
 {
-    gTasks[taskId].data[0] = gBattleAnimArgs[0];
+    CMD_ARGS(stepDelay);
+    gTasks[taskId].data[0] = cmd->stepDelay;
     gTasks[taskId].data[1] = BLDALPHA_BLEND(0, 16);
     gTasks[taskId].func = sub_80DFD58;
     REG_BLDALPHA = BLDALPHA_BLEND(0, 16);
@@ -316,13 +319,14 @@ static void AnimUnusedBagSteal_Step(struct Sprite *sprite)
 
 static void AnimBite(struct Sprite *sprite)
 {
-    sprite->x += gBattleAnimArgs[0];
-    sprite->y += gBattleAnimArgs[1];
-    StartSpriteAffineAnim(sprite, gBattleAnimArgs[2]);
+    CMD_ARGS(x, y, animation, xVelocity, yVelocity, halfDuration);
+    sprite->x += cmd->x;
+    sprite->y += cmd->y;
+    StartSpriteAffineAnim(sprite, cmd->animation);
 
-    sprite->data[0] = gBattleAnimArgs[3];
-    sprite->data[1] = gBattleAnimArgs[4];
-    sprite->data[2] = gBattleAnimArgs[5];
+    sprite->data[0] = cmd->xVelocity;
+    sprite->data[1] = cmd->yVelocity;
+    sprite->data[2] = cmd->halfDuration;
     sprite->callback = AnimBite_Step1;
 }
 
@@ -350,10 +354,11 @@ static void AnimBite_Step2(struct Sprite *sprite)
 
 static void AnimTearDrop(struct Sprite *sprite)
 {
+    CMD_ARGS(relativeTo, type);
     u8 battler;
     s8 xOffset;
 
-    if (gBattleAnimArgs[0] == ANIM_ATTACKER)
+    if (cmd->relativeTo == ANIM_ATTACKER)
         battler = gBattleAnimAttacker;
     else
         battler = gBattleAnimTarget;
@@ -361,7 +366,7 @@ static void AnimTearDrop(struct Sprite *sprite)
     xOffset = 20;
     sprite->oam.tileNum += 4;
 
-    switch (gBattleAnimArgs[1])
+    switch (cmd->type)
     {
     case 0:
         sprite->x = GetBattlerSpriteCoordAttr(battler, BATTLER_COORD_ATTR_RIGHT) - 8;
@@ -820,15 +825,17 @@ void AnimTask_MementoHandleBg(u8 taskId)
 
 static void AnimClawSlash(struct Sprite *sprite)
 {
-    sprite->x += gBattleAnimArgs[0];
-    sprite->y += gBattleAnimArgs[1];
-    StartSpriteAnim(sprite, gBattleAnimArgs[2]);
+    CMD_ARGS(x, y, animation);
+    sprite->x += cmd->x;
+    sprite->y += cmd->y;
+    StartSpriteAnim(sprite, cmd->animation);
     sprite->callback = RunStoredCallbackWhenAnimEnds;
     StoreSpriteCallbackInData6(sprite, DestroyAnimSprite);
 }
 
 void sub_80E0A4C(u8 taskId)
 {
+    CMD_ARGS(permanent, useColor, color);
     u16 species;
     u8 spriteId;
     u8 newSpriteId;
@@ -889,15 +896,15 @@ void sub_80E0A4C(u8 taskId)
     gBattle_BG1_Y = -gSprites[spriteId].y + 32;
     paletteNum = 16 + gSprites[spriteId].oam.paletteNum;
 
-    if (gBattleAnimArgs[1]  == 0)
+    if (cmd->useColor  == 0)
         SetGrayscaleOrOriginalPalette(paletteNum, FALSE);
     else
-        BlendPalette(BG_PLTT_ID(paletteNum), 16, 11, gBattleAnimArgs[2]);
+        BlendPalette(BG_PLTT_ID(paletteNum), 16, 11, cmd->color);
 
     gTasks[taskId].data[0] = newSpriteId;
-    gTasks[taskId].data[1] = gBattleAnimArgs[0];
-    gTasks[taskId].data[2] = gBattleAnimArgs[1];
-    gTasks[taskId].data[3] = gBattleAnimArgs[2];
+    gTasks[taskId].data[1] = cmd->permanent;
+    gTasks[taskId].data[2] = cmd->useColor;
+    gTasks[taskId].data[3] = cmd->color;
     gTasks[taskId].data[6] = priorityChanged;
     gTasks[taskId].func = sub_80E0CD0;
 }
@@ -955,18 +962,19 @@ static void sub_80E0CD0(u8 taskId)
 
 void AnimTask_SetGrayscaleOrOriginalPal(u8 taskId)
 {
+    CMD_ARGS(battler, mode);
     u8 spriteId;
     u8 battler;
     bool8 calcSpriteId = FALSE;
     u8 position = B_POSITION_PLAYER_LEFT;
 
-    switch (gBattleAnimArgs[0])
+    switch (cmd->battler)
     {
     case ANIM_ATTACKER:
     case ANIM_TARGET:
     case ANIM_ATK_PARTNER:
     case ANIM_DEF_PARTNER:
-        spriteId = GetAnimBattlerSpriteId(gBattleAnimArgs[0]);
+        spriteId = GetAnimBattlerSpriteId(cmd->battler);
         break;
     case ANIM_PLAYER_LEFT:
         position = B_POSITION_PLAYER_LEFT;
@@ -999,7 +1007,7 @@ void AnimTask_SetGrayscaleOrOriginalPal(u8 taskId)
     }
 
     if (spriteId != SPRITE_NONE)
-        SetGrayscaleOrOriginalPalette(gSprites[spriteId].oam.paletteNum + 16, gBattleAnimArgs[1]);
+        SetGrayscaleOrOriginalPalette(gSprites[spriteId].oam.paletteNum + 16, cmd->mode);
 
     DestroyAnimVisualTask(taskId);
 }
