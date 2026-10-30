@@ -532,6 +532,9 @@ $(FIELDEFFGFXDIR)/mountain_disguise.4bpp: %.4bpp: %.png
 $(FIELDEFFGFXDIR)/ash_puff.4bpp: %.4bpp: %.png
 	$(GBAGFX) $< $@ -mwidth 2 -mheight 2
 
+$(FIELDEFFGFXDIR)/record_mix_lights.4bpp: %.4bpp: %.png
+	$(GBAGFX) $< $@ -mwidth 4 -mheight 1
+
 $(FIELDEFFGFXDIR)/ripple.4bpp: %.4bpp: %.png
 	$(GBAGFX) $< $@ -mwidth 2 -mheight 2
 
@@ -543,6 +546,15 @@ $(FIELDEFFGFXDIR)/sand_footprints.4bpp: %.4bpp: %.png
 
 $(FIELDEFFGFXDIR)/sand_pile.4bpp: %.4bpp: %.png
 	$(GBAGFX) $< $@ -mwidth 2 -mheight 1
+
+$(FIELDEFFGFXDIR)/secret_power_cave.4bpp: %.4bpp: %.png
+	$(GBAGFX) $< $@ -mwidth 2 -mheight 2
+
+$(FIELDEFFGFXDIR)/secret_power_shrub.4bpp: %.4bpp: %.png
+	$(GBAGFX) $< $@ -mwidth 2 -mheight 2
+
+$(FIELDEFFGFXDIR)/secret_power_tree.4bpp: %.4bpp: %.png
+	$(GBAGFX) $< $@ -mwidth 2 -mheight 2
 
 $(FIELDEFFGFXDIR)/short_grass.4bpp: %.4bpp: %.png
 	$(GBAGFX) $< $@ -mwidth 2 -mheight 2

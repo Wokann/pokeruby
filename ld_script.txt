@@ -164,12 +164,7 @@ SECTIONS {
         src/pokemon_size_record.o(.text);
         src/give_gift_ribbon_to_party.o(.text);
         src/pc_screen_effect.o(.text);
-        src/fldeff_secretpower.o(.text);
-        src/fldeff_secret_base_pc.o(.text);
-        src/fldeff_decoration.o(.text);
-        src/fldeff_poison.o(.text);
-        src/fldeff_berrytree.o(.text);
-        src/fldeff_recordmixing.o(.text);
+        src/fldeff_misc.o(.text);
         src/field_special_scene.o(.text);
         src/rotating_gate.o(.text);
         src/safari_zone.o(.text);
@@ -591,10 +586,7 @@ SECTIONS {
         src/give_gift_ribbon_to_party.o(.rodata);
         src/pc_screen_effect.o(.rodata);
         src/pc_screen_effect.o(.data);
-        src/fldeff_secretpower.o(.rodata);
-        src/fldeff_secret_base_pc.o(.rodata);
-        src/fldeff_decoration.o(.rodata);
-        src/fldeff_recordmixing.o(.rodata);
+        src/fldeff_misc.o(.rodata);
         src/field_special_scene.o(.rodata);
         src/rotating_gate.o(.rodata);
         src/contest_link.o(.rodata);
