@@ -130,8 +130,7 @@ static void ReceiveExchangePacket(u32 multiplayerId)
 
 static void Task_RecordMixing_SoundEffect(u8 taskId)
 {
-    gTasks[taskId].tCounter++;
-    if (gTasks[taskId].tCounter == 50)
+    if (++gTasks[taskId].tCounter == 50)
     {
         PlaySE(SE_M_ATTRACT);
         gTasks[taskId].tCounter = 0;
@@ -187,8 +186,7 @@ void Task_RecordMixing_Main(u8 taskId)
         }
         break;
     case 4:        // wait 60 frames
-        tTimer++;
-        if (tTimer > 60)
+        if (++tTimer > 60)
             tState = 5;
         break;
     case 5:
@@ -233,8 +231,7 @@ static void Task_MixingRecordsRecv(u8 taskId)
         ClearLinkCallback_2();
         break;
     case 100:        // wait 20 frames
-        task->data[12]++;
-        if (task->data[12] > 20)
+        if (++task->data[12] > 20)
         {
             task->data[12] = 0;
             task->tState = 101;
@@ -261,13 +258,10 @@ static void Task_MixingRecordsRecv(u8 taskId)
         }
         break;
     case 201:
-        if (GetSavedPlayerCount() == GetLinkPlayerCount_2())
+        if (GetSavedPlayerCount() == GetLinkPlayerCount_2() && ++task->data[12] > (GetLinkPlayerCount_2() * 30))
         {
-            if (++task->data[12] > GetLinkPlayerCount_2() * 30)
-            {
-                CheckShouldAdvanceLinkState();
-                task->tState = 1;
-            }
+            CheckShouldAdvanceLinkState();
+            task->tState = 1;
         }
         break;
     case 301:
@@ -275,8 +269,7 @@ static void Task_MixingRecordsRecv(u8 taskId)
             task->tState = 1;
         break;
     case 400:        // wait 20 frames
-        task->data[12]++;
-        if (task->data[12] > 20)
+        if (++task->data[12] > 20)
         {
             task->tState = 1;
             task->data[12] = 0;
@@ -305,8 +298,7 @@ static void Task_MixingRecordsRecv(u8 taskId)
         }
         break;
     case 5:        // wait 60 frames
-        task->data[10]++;
-        if (task->data[10] > 60)
+        if (++task->data[10] > 60)
         {
             task->data[10] = 0;
             task->tState = 2;
@@ -521,16 +513,19 @@ enum {
 
 static void SwapDaycareMail(u8 *records, size_t recordSize, u8 idxs[][2], u8 playerSlot1, u8 playerSlot2)
 {
-    struct DaycareMail *r6 = (struct DaycareMail *)(records + recordSize * idxs[playerSlot1][MULTIPLAYER_ID]);
-    struct DaycareMail *src = r6 + idxs[playerSlot1][DAYCARE_SLOT];
-    struct DaycareMail temp = *src;
-    struct DaycareMail *r8 = (struct DaycareMail *)(records + recordSize * idxs[playerSlot2][MULTIPLAYER_ID]);
+    struct DaycareMail temp;
+    struct RecordMixingDaycareMail *mixMail1, *mixMail2;
 
-    r6 += idxs[playerSlot1][DAYCARE_SLOT];
-    *r6 = *(r8 + idxs[playerSlot2][DAYCARE_SLOT]);
+    // 1st player's daycare mail --> temp
+    mixMail1 = (void *)records + recordSize * idxs[playerSlot1][MULTIPLAYER_ID];
+    temp = mixMail1->mail[idxs[playerSlot1][DAYCARE_SLOT]];
 
-    r8 += idxs[playerSlot2][DAYCARE_SLOT];
-    *r8 = temp;
+    // 2nd player's daycare mail --> 1st player's daycare mail
+    mixMail2 = (void *)records + recordSize * idxs[playerSlot2][MULTIPLAYER_ID];
+    mixMail1->mail[idxs[playerSlot1][DAYCARE_SLOT]] = mixMail2->mail[idxs[playerSlot2][DAYCARE_SLOT]];
+
+    // temp --> 2nd player's daycare mail
+    mixMail2->mail[idxs[playerSlot2][DAYCARE_SLOT]] = temp;
 }
 
 static u8 CalculateDaycareMailRandSum(const u8 *src)
@@ -624,19 +619,12 @@ static void ReceiveDaycareMailData(struct RecordMixingDaycareMail *records, size
                 idxs[j][MULTIPLAYER_ID] = i;
                 itemId1 = GetDaycareMailItemId(&mixMail->mail[0]);
                 itemId2 = GetDaycareMailItemId(&mixMail->mail[1]);
-                if (!itemId1 && itemId2)
-                {
-                    register u8 one asm("r0") = 1; // boo, a fakematch
-                    idxs[j][DAYCARE_SLOT] = one;
-                }
-                else if ((itemId1 && itemId2) || (!itemId1 && !itemId2))
-                {
+                if ((!itemId1 && !itemId2) || (itemId1 && itemId2))
                     idxs[j][DAYCARE_SLOT] = Random() % DAYCARE_MON_COUNT;
-                }
                 else if (itemId1 && !itemId2)
-                {
                     idxs[j][DAYCARE_SLOT] = 0;
-                }
+                else if (!itemId1 && itemId2)
+                    idxs[j][DAYCARE_SLOT] = 1;
                 j++;
             }
         }
@@ -737,8 +725,7 @@ static void Task_DoRecordMixing(u8 taskId)
         }
         break;
     case 4:
-        task->data[1]++;
-        if (task->data[1] > 10)
+        if (++task->data[1] > 10)
         {
             SetCloseLinkCallback();
             task->tState++;
