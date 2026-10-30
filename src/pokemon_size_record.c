@@ -1,6 +1,5 @@
 #include "global.h"
 #include "pokemon_size_record.h"
-#include "give_gift_ribbon_to_party.h"
 #include "data.h"
 #include "event_data.h"
 #include "pokedex.h"
@@ -195,37 +194,4 @@ void CompareBarboachSize(void)
     u16 *sizeRecord = GetVarPointer(VAR_BARBOACH_SIZE_RECORD);
 
     gSpecialVar_Result = CompareMonSize(SPECIES_BARBOACH, sizeRecord);
-}
-
-void GiveGiftRibbonToParty(u8 index, u8 ribbonId)
-{
-    s32 i;
-    bool32 gotRibbon = FALSE;
-    u8 data = TRUE;
-    u8 array[] = {
-        MON_DATA_MARINE_RIBBON,
-        MON_DATA_LAND_RIBBON,
-        MON_DATA_SKY_RIBBON,
-        MON_DATA_COUNTRY_RIBBON,
-        MON_DATA_NATIONAL_RIBBON,
-        MON_DATA_EARTH_RIBBON,
-        MON_DATA_WORLD_RIBBON,
-    };
-
-    if (index < GIFT_RIBBONS_COUNT && ribbonId < MAX_GIFT_RIBBON + 1)
-    {
-        gSaveBlock1.giftRibbons[index] = ribbonId;
-        for (i = 0; i < PARTY_SIZE; i++)
-        {
-            struct Pokemon *mon = &gPlayerParty[i];
-
-            if (GetMonData(mon, MON_DATA_SPECIES) != SPECIES_NONE && GetMonData(mon, MON_DATA_SANITY_IS_EGG) == FALSE)
-            {
-                SetMonData(mon, array[index], &data);
-                gotRibbon = TRUE;
-            }
-        }
-        if (gotRibbon)
-            FlagSet(FLAG_SYS_RIBBON_GET);
-    }
 }
