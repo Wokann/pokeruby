@@ -140,6 +140,7 @@ SECTIONS {
         src/mail_data.o(.text);
         src/map_name_popup.o(.text);
         src/item_menu.o(.text);
+        src/item_menu_icons.o(.text);
         src/battle_anim_mon_movement.o(.text);
         src/item.o(.text);
         src/debug/matsuda_debug_menu.o(.text);
@@ -565,6 +566,7 @@ SECTIONS {
         src/fldeff_cut.o(.rodata);
         src/debug/kagaya_debug_menu.o(.rodata);
         src/item_menu.o(.rodata);
+        src/item_menu_icons.o(.rodata);
         src/battle_anim_mon_movement.o(.rodata);
         src/item.o(.rodata);
         src/debug/matsuda_debug_menu.o(.rodata);
