@@ -28,30 +28,19 @@ u8 sCaptionBuffer[76];
 struct ContestWinner *gContestPaintingWinner;
 u16 *gContestPaintingMonPalette;
 
-static const u16 sPictureFramePalettes[][16] =
-{
-    INCBIN_U16("graphics/picture_frame/bg0.gbapal"),
-    INCBIN_U16("graphics/picture_frame/bg1.gbapal"),
-    INCBIN_U16("graphics/picture_frame/bg2.gbapal"),
-    INCBIN_U16("graphics/picture_frame/bg3.gbapal"),
-    INCBIN_U16("graphics/picture_frame/bg4.gbapal"),
-    INCBIN_U16("graphics/picture_frame/bg5.gbapal"),
-    {0},
-    {0},
-};
-const u8 emptySpace[8 * 32] = {0};
-static const u8 sPictureFrameTiles_Cool[] = INCBIN_U8("graphics/picture_frame/cool.4bpp.rl");
-static const u8 sPictureFrameTiles_Beauty[] = INCBIN_U8("graphics/picture_frame/beauty.4bpp.rl");
-static const u8 sPictureFrameTiles_Cute[] = INCBIN_U8("graphics/picture_frame/cute.4bpp.rl");
-static const u8 sPictureFrameTiles_Smart[] = INCBIN_U8("graphics/picture_frame/smart.4bpp.rl");
-static const u8 sPictureFrameTiles_Tough[] = INCBIN_U8("graphics/picture_frame/tough.4bpp.rl");
-static const u8 sPictureFrameTiles_HallLobby[] = INCBIN_U8("graphics/picture_frame/lobby.4bpp.rl");
-static const u8 sPictureFrameTilemap_Cool[] = INCBIN_U8("graphics/picture_frame/cool_map.bin.rl");
-static const u8 sPictureFrameTilemap_Beauty[] = INCBIN_U8("graphics/picture_frame/beauty_map.bin.rl");
-static const u8 sPictureFrameTilemap_Cute[] = INCBIN_U8("graphics/picture_frame/cute_map.bin.rl");
-static const u8 sPictureFrameTilemap_Smart[] = INCBIN_U8("graphics/picture_frame/smart_map.bin.rl");
-static const u8 sPictureFrameTilemap_Tough[] = INCBIN_U8("graphics/picture_frame/tough_map.bin.rl");
-static const u8 sPictureFrameTilemap_HallLobby[] = INCBIN_U8("graphics/picture_frame/lobby_map.bin.rl");
+static const u16 sPictureFramePalettes[] = INCBIN_U16("graphics/picture_frame/bg.gbapal");
+static const u32 sPictureFrameTiles_Cool[] = INCBIN_U32("graphics/picture_frame/cool.4bpp.rl");
+static const u32 sPictureFrameTiles_Beauty[] = INCBIN_U32("graphics/picture_frame/beauty.4bpp.rl");
+static const u32 sPictureFrameTiles_Cute[] = INCBIN_U32("graphics/picture_frame/cute.4bpp.rl");
+static const u32 sPictureFrameTiles_Smart[] = INCBIN_U32("graphics/picture_frame/smart.4bpp.rl");
+static const u32 sPictureFrameTiles_Tough[] = INCBIN_U32("graphics/picture_frame/tough.4bpp.rl");
+static const u32 sPictureFrameTiles_HallLobby[] = INCBIN_U32("graphics/picture_frame/lobby.4bpp.rl");
+static const u32 sPictureFrameTilemap_Cool[] = INCBIN_U32("graphics/picture_frame/cool_map.bin.rl");
+static const u32 sPictureFrameTilemap_Beauty[] = INCBIN_U32("graphics/picture_frame/beauty_map.bin.rl");
+static const u32 sPictureFrameTilemap_Cute[] = INCBIN_U32("graphics/picture_frame/cute_map.bin.rl");
+static const u32 sPictureFrameTilemap_Smart[] = INCBIN_U32("graphics/picture_frame/smart_map.bin.rl");
+static const u32 sPictureFrameTilemap_Tough[] = INCBIN_U32("graphics/picture_frame/tough_map.bin.rl");
+static const u32 sPictureFrameTilemap_HallLobby[] = INCBIN_U32("graphics/picture_frame/lobby_map.bin.rl");
 
 static const u8 *const sContestCategoryNames[] =
 {
@@ -108,7 +97,7 @@ static void PrintContestPaintingCaption(u8 contestType, bool8 isForArtist);
 static void InitContestPaintingBg(void);
 static void InitContestPaintingVars(bool8 reset);
 static void VBlankCB_ContestPainting(void);
-static void _InitContestMonPixels(u8 *spriteGfx, u16 *palette, u16 *destPixels);
+static void _InitContestMonPixels(u8 *spriteGfx, u16 *palette, u16 (*destPixels)[MON_PIC_HEIGHT][MON_PIC_WIDTH]);
 static void CreateContestPaintingPicture(u8 contestWinnerId, bool8 isForArtist);
 
 void SetContestWinnerForPainting(u32 contestWinnerId)
@@ -329,7 +318,7 @@ static void InitContestMonPixels(u16 species, bool8 backPic)
             species,
             (u32)gContestPaintingWinner->personality
         );
-        _InitContestMonPixels((u8*)gMonSpriteGfx_Sprite_ptr[B_POSITION_OPPONENT_LEFT], (u16*)gContestPaintingMonPalette, (u16*)gContestMonPixels);
+        _InitContestMonPixels((u8*)gMonSpriteGfx_Sprite_ptr[B_POSITION_OPPONENT_LEFT], (u16*)gContestPaintingMonPalette, (void *)gContestMonPixels);
     }
     else
     {
@@ -342,22 +331,14 @@ static void InitContestMonPixels(u16 species, bool8 backPic)
             species,
             (u32)gContestPaintingWinner->personality
         );
-        _InitContestMonPixels((u8*)gMonSpriteGfx_Sprite_ptr[B_POSITION_PLAYER_LEFT], (u16*)gContestPaintingMonPalette, (u16*)gContestMonPixels);
+        _InitContestMonPixels((u8*)gMonSpriteGfx_Sprite_ptr[B_POSITION_PLAYER_LEFT], (u16*)gContestPaintingMonPalette, (void *)gContestMonPixels);
     }
 }
 
-static void _InitContestMonPixels(u8 *spriteGfx, u16 *palette, u16 *destPixels)
+static void _InitContestMonPixels(u8 *spriteGfx, u16 *palette, u16 (*destPixels)[MON_PIC_HEIGHT][MON_PIC_WIDTH])
 {
     u16 tileY, tileX, pixelY, pixelX;
 
-    /*
-        Raw arithmetics are required to match this function.
-        At least it's the first known way to match it. The extreme
-        sensitivity of this match and Game Freak proving to not have
-        been a fan of C's advanced array features, preferring to
-        calculate dimensions manually (as seen in other functions),
-        tell that it may have been this way in the original code.
-    */
     for (tileY = 0; tileY < MON_PIC_HEIGHT / TILE_HEIGHT; tileY++)
     {
         for (tileX = 0; tileX < MON_PIC_WIDTH / TILE_WIDTH; tileX++)
@@ -367,27 +348,16 @@ static void _InitContestMonPixels(u8 *spriteGfx, u16 *palette, u16 *destPixels)
                 for (pixelX = 0; pixelX < TILE_WIDTH; pixelX++)
                 {
                     u8 colorIndex = spriteGfx[(((tileY * (MON_PIC_WIDTH / TILE_WIDTH)) + tileX) * TILE_SIZE_4BPP) + (pixelY << 2) + (pixelX >> 1)];
-                    /*
-                        The shifts have to be there to match r0 and r2's order in one instruction:
-                                add     r5, r2, r0
-                        This also makes agbcc's expression order parsing even more super sensitive
-                        and obscene when it comes to parentheses affecting regalloc regardless if
-                        unnecessary, requiring tileX must be placed in the front to match, or else
-                        regalloc breaks again and does this a few instructions above:
-                                add     r0, r3, r7 <- regswap
-                    */
 
                     if (pixelX & 1)
                         colorIndex /= 16;
                     else
                         colorIndex %= 16;
 
-                    // Same order as above needs to be written here, or else this happens:
-                    //         add     r0, r7, r1 <- regswap
                     if (colorIndex == 0)
-                        *(u16 *)(destPixels + (((tileY * TILE_HEIGHT) + pixelY) << 6) + ((tileX * TILE_WIDTH) + pixelX)) = RGB_ALPHA;
+                        (*destPixels)[tileY * TILE_HEIGHT + pixelY][tileX * TILE_WIDTH + pixelX] = RGB_ALPHA;
                     else
-                        *(u16 *)(destPixels + (((tileY * TILE_HEIGHT) + pixelY) << 6) + ((tileX * TILE_WIDTH) + pixelX)) =
+                        (*destPixels)[tileY * TILE_HEIGHT + pixelY][tileX * TILE_WIDTH + pixelX] =
                             palette[colorIndex];
                 }
             }
@@ -399,7 +369,7 @@ static void LoadContestPaintingFrame(u8 contestWinnerId, bool8 isForArtist)
 {
     u8 x, y;
 
-    LoadPalette(sPictureFramePalettes, BG_PLTT_ID(0), sizeof(sPictureFramePalettes));
+    LoadPalette(sPictureFramePalettes, BG_PLTT_ID(0), 8 * PLTT_SIZE_4BPP);
     if (isForArtist == TRUE)
     {
         switch (gContestPaintingWinner->contestCategory / NUM_PAINTING_CAPTIONS)
