@@ -200,6 +200,14 @@ struct TVShowMassOutbreak
 typedef union TVShow
 {
     struct TVShowCommon common;
+
+    // Common init (used for initialization loop)
+    struct {
+        /*0x00*/ u8 kind;
+        /*0x01*/ bool8 active;
+        /*0x02*/ u8 data[34];
+    } commonInit;
+
     struct TVShowFanClubLetter fanclubLetter;
     struct TVShowRecentHappenings recentHappenings;
     struct TVShowFanclubOpinions fanclubOpinions;
