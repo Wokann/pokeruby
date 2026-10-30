@@ -299,14 +299,13 @@ static void ShiftMoveSlot(struct Pokemon *mon, u8 slotTo, u8 slotFrom)
     u8 pp1 = GetMonData(mon, MON_DATA_PP1 + slotTo);
     u8 pp0 = GetMonData(mon, MON_DATA_PP1 + slotFrom);
     u8 ppBonuses = GetMonData(mon, MON_DATA_PP_BONUSES);
-
-    u8 ppBonusMove1 = (ppBonuses & gPPUpGetMask[slotTo]) >> (slotTo * 2);
-    u8 ppBonusMove2 = (ppBonuses & gPPUpGetMask[slotFrom]) >> (slotFrom * 2);
-
-    ppBonuses &= ~gPPUpGetMask[slotTo];
-    ppBonuses &= ~gPPUpGetMask[slotFrom];
+    u8 ppBonusMask1 = gPPUpGetMask[slotTo];
+    u8 ppBonusMove1 = (ppBonuses & ppBonusMask1) >> (slotTo * 2);
+    u8 ppBonusMask2 = gPPUpGetMask[slotFrom];
+    u8 ppBonusMove2 = (ppBonuses & ppBonusMask2) >> (slotFrom * 2);
+    ppBonuses &= ~ppBonusMask1;
+    ppBonuses &= ~ppBonusMask2;
     ppBonuses |= (ppBonusMove1 << (slotFrom * 2)) + (ppBonusMove2 << (slotTo * 2));
-
     SetMonData(mon, MON_DATA_MOVE1 + slotTo, &move0);
     SetMonData(mon, MON_DATA_MOVE1 + slotFrom, &move1);
     SetMonData(mon, MON_DATA_PP1 + slotTo, &pp0);
