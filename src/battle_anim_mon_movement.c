@@ -158,9 +158,9 @@ static void AnimTask_ShakeMon_Step(u8 taskId)
 void AnimTask_ShakeMon2(u8 taskId)
 {
     u8 spriteId;
-    bool8 abort;
+    bool8 abort = FALSE;
     u8 battler;
-    abort = FALSE;
+
     if (gBattleAnimArgs[0] < MAX_BATTLERS_COUNT)
     {
         spriteId = GetAnimBattlerSpriteId(gBattleAnimArgs[0]);
@@ -334,10 +334,8 @@ void AnimTask_ShakeAndSinkMon(u8 taskId)
 
 static void AnimTask_ShakeAndSinkMon_Step(u8 taskId)
 {
-    s16 x;
-    u8 spriteId;
-    spriteId = TASK.data[0];
-    x = TASK.data[1];
+    u8 spriteId = TASK.data[0];
+    s16 x = TASK.data[1];
     if (TASK.data[2] == TASK.data[8]++)
     {
         TASK.data[8] = 0;
@@ -367,11 +365,8 @@ static void AnimTask_ShakeAndSinkMon_Step(u8 taskId)
 void AnimTask_TranslateMonElliptical(u8 taskId)
 {
     u8 i;
-    u8 spriteId;
-    u8 wavePeriod;
-
-    wavePeriod = 1;
-    spriteId = GetAnimBattlerSpriteId(gBattleAnimArgs[0]);
+    u8 wavePeriod = 1;
+    u8 spriteId = GetAnimBattlerSpriteId(gBattleAnimArgs[0]);
     if (gBattleAnimArgs[4] > 5)
         gBattleAnimArgs[4] = 5;
 
@@ -488,7 +483,6 @@ static void ReverseVerticalDipDirection(struct Sprite *sprite)
 // arg 2: duration
 static void SlideMonToOriginalPos(struct Sprite *sprite)
 {
-    int something;
     int monSpriteId;
     if (!gBattleAnimArgs[0])
         monSpriteId = gBattlerSpriteIds[gBattleAnimAttacker];
@@ -500,18 +494,17 @@ static void SlideMonToOriginalPos(struct Sprite *sprite)
     sprite->data[2] = gSprites[monSpriteId].x;
     sprite->data[3] = gSprites[monSpriteId].y + gSprites[monSpriteId].y2;
     sprite->data[4] = gSprites[monSpriteId].y;
-    something = 0;
     InitSpriteDataForLinearTranslation(sprite);
-    sprite->data[3] = something;
-    sprite->data[4] = something;
+    sprite->data[3] = 0;
+    sprite->data[4] = 0;
     sprite->data[5] = gSprites[monSpriteId].x2;
     sprite->data[6] = gSprites[monSpriteId].y2;
     sprite->invisible = TRUE;
 
     if (gBattleAnimArgs[1] == 1)
-        sprite->data[2] = something;
+        sprite->data[2] = 0;
     else if (gBattleAnimArgs[1] == 2)
-        sprite->data[1] = something;
+        sprite->data[1] = 0;
 
     sprite->data[7] = gBattleAnimArgs[1];
     sprite->data[7] |= monSpriteId << 8;
@@ -749,7 +742,7 @@ static void AnimTask_SlideOffScreen_Step(u8 taskId)
 {
     u8 spriteId = TASK.data[0];
     gSprites[spriteId].x2 += TASK.data[1];
-    if (gSprites[spriteId].x2 + gSprites[spriteId].x + 32 > (DISPLAY_WIDTH + 2 * 32u))
+    if (gSprites[spriteId].x2 + gSprites[spriteId].x < -32 || gSprites[spriteId].x2 + gSprites[spriteId].x > DISPLAY_WIDTH + 32)
     {
         DestroyAnimVisualTask(taskId);
         return;
@@ -838,8 +831,7 @@ static void AnimTask_SwayMonStep(u8 taskId)
 // arg 4: sprite object mode
 void AnimTask_ScaleMonAndRestore(u8 taskId)
 {
-    u8 spriteId;
-    spriteId = GetAnimBattlerSpriteId(gBattleAnimArgs[3]);
+    u8 spriteId = GetAnimBattlerSpriteId(gBattleAnimArgs[3]);
     PrepareBattlerSpriteForRotScale(spriteId, gBattleAnimArgs[4]);
     TASK.data[0] = gBattleAnimArgs[0];
     TASK.data[1] = gBattleAnimArgs[1];
@@ -902,11 +894,11 @@ void AnimTask_RotateMonSpriteToSide(u8 taskId)
     {
         if (gBattleAnimArgs[2] == ANIM_ATTACKER)
         {
-            TASK.data[7] = !GetBattlerSide(gBattleAnimAttacker);
+            TASK.data[7] = GetBattlerSide(gBattleAnimAttacker) == B_SIDE_PLAYER;
         }
         else
         {
-            TASK.data[7] = !GetBattlerSide(gBattleAnimTarget);
+            TASK.data[7] = GetBattlerSide(gBattleAnimTarget) == B_SIDE_PLAYER;
         }
     }
     if (TASK.data[7])
@@ -922,8 +914,7 @@ void AnimTask_RotateMonSpriteToSide(u8 taskId)
 
 void AnimTask_RotateMonToSideAndRestore(u8 taskId)
 {
-    u8 spriteId;
-    spriteId = GetAnimBattlerSpriteId(gBattleAnimArgs[2]);
+    u8 spriteId = GetAnimBattlerSpriteId(gBattleAnimArgs[2]);
     PrepareBattlerSpriteForRotScale(spriteId, ST_OAM_OBJ_NORMAL);
     TASK.data[1] = 0;
     TASK.data[2] = gBattleAnimArgs[0];
