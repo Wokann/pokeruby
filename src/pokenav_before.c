@@ -107,7 +107,7 @@ struct UnkPokenavStruct *const gPokenavStructPtr = (struct UnkPokenavStruct *)gS
 // rodata?
 const u8 *const gUnknown_083DFEC8 = gTileBuffer;
 
-const u8 gPokenavBgDotsPal[] = INCBIN_U8("graphics/pokenav/bg_dots.gbapal");
+const u16 gPokenavBgDotsPal[] = INCBIN_U16("graphics/pokenav/bg_dots.gbapal");
 
 const u8 gPokenavBgDotsTiles[] = INCBIN_U8("graphics/pokenav/bg_dots.4bpp");
 const u8 gPokenavBgDotsTilemap[] = INCBIN_U8("graphics/pokenav/bg_dots.bin.lz");
@@ -123,7 +123,7 @@ const u16 gUnknown_083E0164[] = INCBIN_U16("graphics/pokenav/83E0164.bin");//?
 
 const u8 gPokenavOptions_Tilemap[] = INCBIN_U8("graphics/pokenav/options/options.bin");
 const u8 gUsePokeblockNatureWin_Tilemap[] = INCBIN_U8("graphics/pokeblock/use_screen/nature.bin");
-const u8 gConditionGraphData_Pal[] = INCBIN_U8("graphics/pokenav/condition/graph_data.gbapal");
+const u16 gConditionGraphData_Pal[] = INCBIN_U16("graphics/pokenav/condition/graph_data.gbapal");
 const u16 gMonRibbonListFramePal[] = INCBIN_U16("graphics/pokenav/ribbons/list_bg.gbapal");
 
 const u16 gConditionSearchResultFramePal[] = INCBIN_U16("graphics/pokenav/condition/search_results.gbapal");
@@ -150,7 +150,7 @@ const u8 gUnknown_083E03A0[][8] =
 const u16 gUnknown_083E03A8[] = INCBIN_U16("graphics/pokenav/83E03A8.gbapal");
 const u16 gUnknown_083E03C8[] = INCBIN_U16("graphics/pokenav/83E03C8.bin");
 const u8 gRibbonIconsSmall_Gfx[] = INCBIN_U8("graphics/pokenav/ribbons/icons.4bpp.lz");
-const u8 gPokenavDeviceBgPal[] = INCBIN_U8("graphics/pokenav/device_outline.gbapal");
+const u16 gPokenavDeviceBgPal[] = INCBIN_U16("graphics/pokenav/device_outline.gbapal");
 const u8 gPokenavDeviceBgTiles[] = INCBIN_U8("graphics/pokenav/device_outline.4bpp.lz");
 const u8 gPokenavDeviceBgTilemap[] = INCBIN_U8("graphics/pokenav/device_outline_map.bin.lz");
 
