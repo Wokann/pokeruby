@@ -376,7 +376,7 @@ static void CompactPCItems(void)
 
     for (i = 0; i < PC_ITEMS_COUNT - 1; i++)
     {
-        for (j = i + 1; j <= PC_ITEMS_COUNT - 1; j++)
+        for (j = i + 1; j < PC_ITEMS_COUNT; j++)
         {
             if (gSaveBlock1.pcItems[i].itemId == ITEM_NONE)
             {
