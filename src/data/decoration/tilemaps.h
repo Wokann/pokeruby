@@ -31,7 +31,12 @@ static const u8 sDecorTilemap_3x2_X[] = {4, 5, 4, 5, 4, 5, 6, 7, 6, 7, 6, 7, 4, 
 
 #define DECORSIZE(width, height) ((width) * (height) * 4)
 
-static const struct UnkStruct_803EC860 sDecorTilemaps[] = {
+static const struct {
+    const u8 *tiles;
+    const u8 *y;
+    const u8 *x;
+    u8 size;
+} sDecorTilemaps[] = {
     [DECORSHAPE_1x1] = {
         .tiles = sDecorTilemap_1x1_Tiles,
         .y     = sDecorTilemap_1x1_Y,

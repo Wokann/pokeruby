@@ -61,24 +61,6 @@ struct Decoration
     /*0x1c*/ const u16 *tiles;
 };
 
-struct UnkStruct_803EC860
-{
-    const u8 *tiles;
-    const u8 *y;
-    const u8 *x;
-    u8 size;
-};
-
-
-struct UnkStruct_083EC900
-{
-    u8 shape;
-    u8 size;
-    u8 cameraX;
-    u8 cameraY;
-};
-
-
 extern const struct Decoration gDecorations[];
 extern u8 *gCurDecorationItems;
 
