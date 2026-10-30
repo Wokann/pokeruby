@@ -1102,7 +1102,7 @@ static u32 GetEnigmaBerryChecksum(struct EnigmaBerry *enigmaBerry)
 
     dest = (u8*)enigmaBerry;
     checksum = 0;
-    for (i = 0; i < ((u32)&gSaveBlock1.enigmaBerry.checksum - (u32)&gSaveBlock1.enigmaBerry); i++)
+    for (i = 0; i < sizeof(gSaveBlock1.enigmaBerry) - sizeof(gSaveBlock1.enigmaBerry.checksum); i++)
         checksum += dest[i];
 
     // the checksum is calculated: the descriptions are safe to restore now.
@@ -1243,11 +1243,9 @@ bool8 TryToWaterBerryTree(void)
 void ClearBerryTrees(void)
 {
     int i;
-    struct SaveBlock1 *saveBlock1 = &gSaveBlock1;
-    struct BerryTree berryTree = gBlankBerryTree;
 
     for (i = 0; i < BERRY_TREES_COUNT; i++)
-        saveBlock1->berryTrees[i] = berryTree;
+        gSaveBlock1.berryTrees[i] = gBlankBerryTree;
 }
 
 // when the player does not interact with the tree for a period of time, this is called
@@ -1435,7 +1433,7 @@ static u8 CalcBerryYieldInternal(u16 max, u16 min, u8 water)
         randMax = (max - min) * (water);
         rand = randMin + Random() % (randMax - randMin + 1);
 
-        if ((rand % NUM_WATER_STAGES) > (NUM_WATER_STAGES / 2 - 1))
+        if ((rand % NUM_WATER_STAGES) >= NUM_WATER_STAGES / 2)
             extraYield = rand / NUM_WATER_STAGES + 1;
         else
             extraYield = rand / NUM_WATER_STAGES;
