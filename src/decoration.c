@@ -115,13 +115,6 @@ static void Task_StopPuttingAwayDecorations(u8 taskId);
 static void InitializeCameraSprite1(struct Sprite *sprite);
 static void LoadPlayerSpritePalette(void);
 static void FreePlayerSpritePalette(void);
-static const struct UnkStruct_803EC860 sDecorTilemaps[];
-static const struct UnkStruct_083EC900 sDecorationMovementInfo[];
-static const struct SpritePalette sSpritePal_PlaceDecoration;
-static const struct SpritePalette sSpritePal_PuttingAwayCursorBrendan;
-static const struct SpritePalette sSpritePal_PuttingAwayCursorMay;
-static const struct SpriteTemplate sDecorationSelectorSpriteTemplate;
-static const struct SpriteTemplate sPuttingAwayCursorSpriteTemplate;
 static struct PlaceDecorationGraphicsDataBuffer sPlaceDecorationGraphicsDataBuffer;
 static struct OamData sDecorSelectorOam;
 static u8 sDecorationActionsCursorPos;
@@ -137,18 +130,7 @@ static u8 sDecor_CameraSpriteObjectIdx1;
 static u8 sDecor_CameraSpriteObjectIdx2;
 static u8 sDecorationLastDirectionMoved;
 static u8 sCurDecorSelectedInRearrangement;
-static const struct YesNoFuncTable sPlacePutAwayYesNoFunctions[];
 static struct DecorRearrangementDataBuffer sDecorRearrangementDataBuffer[DECOR_MAX_SECRET_BASE];
-static const u8 *const sDecorationCategoryNames[];
-static const u8 *const sSecretBasePCMenuItemDescriptions[];
-static const struct MenuAction2 sDecorationMainMenuActions[];
-static const u8 sDecorationStandElevations[];
-static const u8 sDecorationSlideElevation[];
-static const struct YesNoFuncTable sPlaceDecorationYesNoFunctions;
-static const struct YesNoFuncTable sCancelDecoratingYesNoFunctions;
-static const struct YesNoFuncTable sReturnDecorationYesNoFunctions;
-static const struct YesNoFuncTable sStopPuttingAwayDecorationsYesNoFunctions;
-static const struct YesNoFuncTable sTossDecorationYesNoFunctions;
 
 EWRAM_DATA u8 *gCurDecorationItems = NULL;
 EWRAM_DATA static u8 sDecorationActionsCursorPos = 0;
@@ -623,6 +605,107 @@ void sub_80FEABC(u8 taskId, u8 dummy1)
         }
     }
 }
+
+#include "data/decoration/tilemaps.h"
+
+static const struct {
+    u8 shape;
+    u8 size;
+    u8 cameraX;
+    u8 cameraY;
+} sDecorationMovementInfo[] = {
+    [DECORSHAPE_1x1] = {SPRITE_SHAPE(16x16), SPRITE_SIZE(16x16), 120, 78},
+    [DECORSHAPE_2x1] = {SPRITE_SHAPE(32x16), SPRITE_SIZE(32x16), 128, 78},
+    [DECORSHAPE_3x1] = {SPRITE_SHAPE(64x32), SPRITE_SIZE(64x32), 144, 86},
+    [DECORSHAPE_4x2] = {SPRITE_SHAPE(64x32), SPRITE_SIZE(64x32), 144, 70},
+    [DECORSHAPE_2x2] = {SPRITE_SHAPE(32x32), SPRITE_SIZE(32x32), 128, 70},
+    [DECORSHAPE_1x2] = {SPRITE_SHAPE(16x32), SPRITE_SIZE(16x32), 120, 70},
+    [DECORSHAPE_1x3] = {SPRITE_SHAPE(32x64), SPRITE_SIZE(32x64), 128, 86},
+    [DECORSHAPE_2x4] = {SPRITE_SHAPE(32x64), SPRITE_SIZE(32x64), 128, 54},
+    [DECORSHAPE_3x3] = {SPRITE_SHAPE(64x64), SPRITE_SIZE(64x64), 144, 70},
+    [DECORSHAPE_3x2] = {SPRITE_SHAPE(64x32), SPRITE_SIZE(64x32), 144, 70},
+};
+
+static const union AnimCmd sDecorSelectorAnimCmd0[] = {
+    ANIMCMD_FRAME(.imageValue = 0, .duration = 0),
+    ANIMCMD_END
+};
+
+static const union AnimCmd *const sDecorSelectorAnimCmds[] = {
+    sDecorSelectorAnimCmd0
+};
+
+static const struct SpriteFrameImage sDecorSelectorSpriteFrameImages =
+{
+    .data = sPlaceDecorationGraphicsDataBuffer.image,
+    .size = sizeof(sPlaceDecorationGraphicsDataBuffer.image),
+};
+
+static const struct SpriteTemplate sDecorationSelectorSpriteTemplate = {
+    .tileTag = TAG_NONE,
+    .paletteTag = 3000,
+    .oam = &sDecorSelectorOam,
+    .anims = sDecorSelectorAnimCmds,
+    .images = &sDecorSelectorSpriteFrameImages,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = InitializePuttingAwayCursorSprite
+};
+
+static const struct SpritePalette sSpritePal_PlaceDecoration = {.data = (u16 *)&sPlaceDecorationGraphicsDataBuffer.palette, .tag = 3000};
+
+static const struct YesNoFuncTable sPlaceDecorationYesNoFunctions = {.yesFunc = sub_81000C4, .noFunc = sub_810065C};
+
+static const struct YesNoFuncTable sCancelDecoratingYesNoFunctions = {.yesFunc = sub_810026C, .noFunc = sub_810065C};
+
+static const struct YesNoFuncTable sPlacePutAwayYesNoFunctions[] = {
+    {.yesFunc = AttemptPlaceDecoration, .noFunc = sub_80FFB08},
+    {.yesFunc = AttemptPutAwayDecoration, .noFunc = sub_8100FB4}
+};
+
+static const u8 sDecorationStandElevations[] = {4, 4, 4, 4, 0, 3, 3, 0};
+
+static const u8 sDecorationSlideElevation[] = {4, 4, 4, 4, 0, 4, 3, 0};
+
+static const u16 sBrendanPalette[] = INCBIN_U16("graphics/decorations/brendan.gbapal");
+
+static const u16 sMayPalette[] = INCBIN_U16("graphics/decorations/may.gbapal");
+
+static const struct YesNoFuncTable sReturnDecorationYesNoFunctions = {.yesFunc = PutAwayDecoration, .noFunc = sub_8100EEC};
+
+static const struct YesNoFuncTable sStopPuttingAwayDecorationsYesNoFunctions = {.yesFunc = sub_8101590, .noFunc = sub_8100EEC};
+
+static const u32 sDecorationPuttingAwayCursor[] = INCBIN_U32("graphics/decorations/put_away_cursor.4bpp");
+
+static const struct SpritePalette sSpritePal_PuttingAwayCursorBrendan = {.data = sBrendanPalette, .tag = PLACE_DECORATION_PLAYER_TAG};
+
+static const struct SpritePalette sSpritePal_PuttingAwayCursorMay = {.data = sMayPalette, .tag = PLACE_DECORATION_PLAYER_TAG};
+
+static const struct OamData sPuttingAwayCursorOamData = {
+    .size = SPRITE_SIZE(16x16), .priority = 1
+};
+
+static const union AnimCmd sPuttingAwayCursorAnimCmd0[] = {
+    ANIMCMD_FRAME(.imageValue = 0, .duration = 0),
+    ANIMCMD_END
+};
+
+static const union AnimCmd *const sPuttingAwayCursorAnimCmds[] = {
+    sPuttingAwayCursorAnimCmd0
+};
+
+static const struct SpriteFrameImage sPuttingAwayCursorPicTable = obj_frame_tiles(sDecorationPuttingAwayCursor);
+
+static const struct SpriteTemplate sPuttingAwayCursorSpriteTemplate = {
+    .tileTag = TAG_NONE,
+    .paletteTag = PLACE_DECORATION_PLAYER_TAG,
+    .oam = &sPuttingAwayCursorOamData,
+    .anims = sPuttingAwayCursorAnimCmds,
+    .images = &sPuttingAwayCursorPicTable,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = InitializeCameraSprite1
+};
+
+static const struct YesNoFuncTable sTossDecorationYesNoFunctions = {.yesFunc = sub_8101848, .noFunc = sub_80FED3C};
 
 void sub_80FEC94(u8 taskId)
 {
@@ -1649,92 +1732,6 @@ u16 sub_810089C(u16 tile)
 {
     return ((u16 *)gMapHeader.mapLayout->secondaryTileset->metatiles)[tile] & 0xfff;
 }
-
-#include "data/decoration/tilemaps.h"
-
-static const struct UnkStruct_083EC900 sDecorationMovementInfo[] = {
-    [DECORSHAPE_1x1] = {SPRITE_SHAPE(16x16), SPRITE_SIZE(16x16), 120, 78},
-    [DECORSHAPE_2x1] = {SPRITE_SHAPE(32x16), SPRITE_SIZE(32x16), 128, 78},
-    [DECORSHAPE_3x1] = {SPRITE_SHAPE(64x32), SPRITE_SIZE(64x32), 144, 86},
-    [DECORSHAPE_4x2] = {SPRITE_SHAPE(64x32), SPRITE_SIZE(64x32), 144, 70},
-    [DECORSHAPE_2x2] = {SPRITE_SHAPE(32x32), SPRITE_SIZE(32x32), 128, 70},
-    [DECORSHAPE_1x2] = {SPRITE_SHAPE(16x32), SPRITE_SIZE(16x32), 120, 70},
-    [DECORSHAPE_1x3] = {SPRITE_SHAPE(32x64), SPRITE_SIZE(32x64), 128, 86},
-    [DECORSHAPE_2x4] = {SPRITE_SHAPE(32x64), SPRITE_SIZE(32x64), 128, 54},
-    [DECORSHAPE_3x3] = {SPRITE_SHAPE(64x64), SPRITE_SIZE(64x64), 144, 70},
-    [DECORSHAPE_3x2] = {SPRITE_SHAPE(64x32), SPRITE_SIZE(64x32), 144, 70},
-};
-
-static const union AnimCmd sDecorSelectorAnimCmd0[] = {
-    ANIMCMD_FRAME(.imageValue = 0, .duration = 0),
-    ANIMCMD_END
-};
-
-static const union AnimCmd *const sDecorSelectorAnimCmds[] = {
-    sDecorSelectorAnimCmd0
-};
-
-static const struct SpriteFrameImage sDecorSelectorSpriteFrameImages[] = {
-    {.data = sPlaceDecorationGraphicsDataBuffer.image, .size = sizeof(sPlaceDecorationGraphicsDataBuffer.image)}
-};
-
-static const struct SpriteTemplate sDecorationSelectorSpriteTemplate = {
-    .tileTag = TAG_NONE,
-    .paletteTag = 3000,
-    .oam = &sDecorSelectorOam,
-    .anims = sDecorSelectorAnimCmds,
-    .images = sDecorSelectorSpriteFrameImages,
-    .affineAnims = gDummySpriteAffineAnimTable,
-    .callback = InitializePuttingAwayCursorSprite
-};
-
-static const struct SpritePalette sSpritePal_PlaceDecoration = {.data = (u16 *)&sPlaceDecorationGraphicsDataBuffer.palette, .tag = 3000};
-
-static const struct YesNoFuncTable sPlaceDecorationYesNoFunctions = {.yesFunc = sub_81000C4, .noFunc = sub_810065C};
-static const struct YesNoFuncTable sCancelDecoratingYesNoFunctions = {.yesFunc = sub_810026C, .noFunc = sub_810065C};
-static const struct YesNoFuncTable sPlacePutAwayYesNoFunctions[] = {
-    {.yesFunc = AttemptPlaceDecoration, .noFunc = sub_80FFB08},
-    {.yesFunc = AttemptPutAwayDecoration, .noFunc = sub_8100FB4}
-};
-
-static const u8 sDecorationStandElevations[] = {4, 4, 4, 4, 0, 3, 3, 0};
-static const u8 sDecorationSlideElevation[] = {4, 4, 4, 4, 0, 4, 3, 0};
-
-static const u16 sBrendanPalette[] = INCBIN_U16("graphics/decorations/brendan.gbapal");
-static const u16 sMayPalette[] = INCBIN_U16("graphics/decorations/may.gbapal");
-static const struct YesNoFuncTable sReturnDecorationYesNoFunctions = {.yesFunc = PutAwayDecoration, .noFunc = sub_8100EEC};
-static const struct YesNoFuncTable sStopPuttingAwayDecorationsYesNoFunctions = {.yesFunc = sub_8101590, .noFunc = sub_8100EEC};
-static const u32 sDecorationPuttingAwayCursor[] = INCBIN_U32("graphics/decorations/put_away_cursor.4bpp");
-static const struct SpritePalette sSpritePal_PuttingAwayCursorBrendan = {.data = sBrendanPalette, .tag = PLACE_DECORATION_PLAYER_TAG};
-static const struct SpritePalette sSpritePal_PuttingAwayCursorMay = {.data = sMayPalette, .tag = PLACE_DECORATION_PLAYER_TAG};
-static const struct OamData sPuttingAwayCursorOamData = {
-    .size = SPRITE_SIZE(16x16), .priority = 1
-};
-
-static const union AnimCmd sPuttingAwayCursorAnimCmd0[] = {
-    ANIMCMD_FRAME(.imageValue = 0, .duration = 0),
-    ANIMCMD_END
-};
-
-static const union AnimCmd *const sPuttingAwayCursorAnimCmds[] = {
-    sPuttingAwayCursorAnimCmd0
-};
-
-static const struct SpriteFrameImage sPuttingAwayCursorPicTable[] = {
-    obj_frame_tiles(sDecorationPuttingAwayCursor)
-};
-
-static const struct SpriteTemplate sPuttingAwayCursorSpriteTemplate = {
-    .tileTag = TAG_NONE,
-    .paletteTag = PLACE_DECORATION_PLAYER_TAG,
-    .oam = &sPuttingAwayCursorOamData,
-    .anims = sPuttingAwayCursorAnimCmds,
-    .images = sPuttingAwayCursorPicTable,
-    .affineAnims = gDummySpriteAffineAnimTable,
-    .callback = InitializeCameraSprite1
-};
-
-static const struct YesNoFuncTable sTossDecorationYesNoFunctions = {.yesFunc = sub_8101848, .noFunc = sub_80FED3C};
 
 static void SetDecorSelectionMetatiles(struct PlaceDecorationGraphicsDataBuffer *data)
 {
