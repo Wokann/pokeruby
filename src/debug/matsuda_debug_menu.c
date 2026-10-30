@@ -6,7 +6,7 @@
 #include "battle.h"
 #include "contest.h"
 #include "contest_link.h"
-#include "contest_link_util.h"
+#include "contest_util.h"
 #include "data.h"
 #include "ewram.h"
 #include "link.h"

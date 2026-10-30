@@ -4,7 +4,6 @@
 #include "clock.h"
 #include "coins.h"
 #include "contest.h"
-#include "contest_link_util.h"
 #include "contest_painting.h"
 #include "contest_util.h"
 #include "script_pokemon_util.h"

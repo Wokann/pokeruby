@@ -8,9 +8,11 @@ void BufferContestantMonSpecies(void);
 void ShowContestResults(void);
 void ContestLinkTransfer(u8 category);
 
-void SetBattleTowerPlayerParty(void);
-
 u8 CountPlayerMuseumPaintings(void);
 void ShowContestPainting(void);
+
+void CB2_StartShowContestResults(void);
+void Contest_CopyAndConvertTrainerName_Intl(u8 *, const u8 *);
+void Contest_CopyAndConvertNicknameI_Intl(u8 *, u8);
 
 #endif // GUARD_CONTEST_UTIL_H
