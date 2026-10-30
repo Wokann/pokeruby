@@ -1,13 +1,124 @@
 #include "global.h"
 #include "battle_anim.h"
+#include "trig.h"
 #include "main.h"
 #include "sound.h"
-#include "trig.h"
 #include "constants/battle.h"
 #include "constants/songs.h"
 
+static void AnimLightning(struct Sprite *sprite);
+static void AnimLightning_Step(struct Sprite *);
 
-extern const struct SpriteTemplate gLightningSpriteTemplate;
+// thunder (positions the lightning bolts)
+// Used in Thunder, Thunder Punch, and Tri Attack.
+
+static const union AnimCmd sAnim_Lightning[] =
+{
+    ANIMCMD_FRAME(0, 5),
+    ANIMCMD_FRAME(16, 5),
+    ANIMCMD_FRAME(32, 8),
+    ANIMCMD_FRAME(48, 5),
+    ANIMCMD_FRAME(64, 5),
+    ANIMCMD_END,
+};
+
+static const union AnimCmd *const sAnims_Lightning[] =
+{
+    sAnim_Lightning,
+};
+
+const struct SpriteTemplate gLightningSpriteTemplate =
+{
+    .tileTag = ANIM_TAG_LIGHTNING,
+    .paletteTag = ANIM_TAG_LIGHTNING,
+    .oam = &gOamData_AffineOff_ObjNormal_32x32,
+    .anims = sAnims_Lightning,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimLightning,
+};
+
+static void AnimUnusedSpinningFist(struct Sprite *sprite);
+static void AnimUnusedSpinningFist_Step(struct Sprite *);
+
+static const union AffineAnimCmd sAffineAnim_UnusedSpinningFist[] =
+{
+    AFFINEANIMCMD_FRAME(0x100, 0x100, 0, 0),
+    AFFINEANIMCMD_FRAME(0x0, 0x0, 0, 20),
+    AFFINEANIMCMD_FRAME(0x0, 0x0, -16, 60),
+    AFFINEANIMCMD_END,
+};
+
+static const union AffineAnimCmd *const sAffineAnims_UnusedSpinningFist[] =
+{
+    sAffineAnim_UnusedSpinningFist,
+};
+
+// Unused
+static const struct SpriteTemplate sUnusedSpinningFistSpriteTemplate =
+{
+    .tileTag = ANIM_TAG_HANDS_AND_FEET,
+    .paletteTag = ANIM_TAG_HANDS_AND_FEET,
+    .oam = &gOamData_AffineNormal_ObjNormal_32x32,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = sAffineAnims_UnusedSpinningFist,
+    .callback = AnimUnusedSpinningFist,
+};
+
+static void AnimUnusedCirclingShock(struct Sprite *sprite);
+static void AnimSparkElectricity(struct Sprite *sprite);
+
+static const union AnimCmd sAnim_UnusedCirclingShock[] =
+{
+    ANIMCMD_FRAME(0, 5),
+    ANIMCMD_FRAME(16, 5),
+    ANIMCMD_FRAME(32, 5),
+    ANIMCMD_FRAME(48, 5),
+    ANIMCMD_FRAME(64, 5),
+    ANIMCMD_FRAME(80, 5),
+    ANIMCMD_JUMP(0),
+};
+
+static const union AnimCmd *const sAnims_UnusedCirclingShock[] =
+{
+    sAnim_UnusedCirclingShock,
+};
+
+// Unused
+static const struct SpriteTemplate sUnusedCirclingShockSpriteTemplate =
+{
+    .tileTag = ANIM_TAG_SHOCK,
+    .paletteTag = ANIM_TAG_SHOCK,
+    .oam = &gOamData_AffineOff_ObjNormal_32x32,
+    .anims = sAnims_UnusedCirclingShock,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimUnusedCirclingShock,
+};
+
+const struct SpriteTemplate gSparkElectricitySpriteTemplate =
+{
+    .tileTag = ANIM_TAG_SPARK_2,
+    .paletteTag = ANIM_TAG_SPARK_2,
+    .oam = &gOamData_AffineNormal_ObjNormal_16x16,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimSparkElectricity,
+};
+
+const struct SpriteTemplate gZapCannonBallSpriteTemplate =
+{
+    .tileTag = ANIM_TAG_BLACK_BALL_2,
+    .paletteTag = ANIM_TAG_BLACK_BALL_2,
+    .oam = &gOamData_AffineOff_ObjNormal_16x16,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = TranslateAnimSpriteToTargetMonLocation,
+};
+
 
 static void AnimZapCannonSpark(struct Sprite *sprite);
 static void AnimThunderboltOrb(struct Sprite *sprite);
@@ -350,6 +461,143 @@ const struct SpriteTemplate gShockWaveProgressingBoltSpriteTemplate =
     .affineAnims = gDummySpriteAffineAnimTable,
     .callback = AnimShockWaveProgressingBolt,
 };
+
+static void AnimLightning(struct Sprite *sprite)
+{
+    if (GetBattlerSide(gBattleAnimAttacker) != B_SIDE_PLAYER)
+    {
+        sprite->x -= gBattleAnimArgs[0];
+    }
+    else
+    {
+        sprite->x += gBattleAnimArgs[0];
+    }
+
+    sprite->y += gBattleAnimArgs[1];
+    sprite->callback = AnimLightning_Step;
+}
+
+static void AnimLightning_Step(struct Sprite *sprite)
+{
+    if (sprite->animEnded)
+    {
+        DestroyAnimSprite(sprite);
+    }
+}
+
+static void AnimUnusedSpinningFist(struct Sprite *sprite)
+{
+    if (GetBattlerSide(gBattleAnimAttacker) != B_SIDE_PLAYER)
+    {
+        sprite->x -= gBattleAnimArgs[0];
+    }
+    else
+    {
+        sprite->x += gBattleAnimArgs[0];
+    }
+
+    sprite->callback = AnimUnusedSpinningFist_Step;
+}
+
+static void AnimUnusedSpinningFist_Step(struct Sprite *sprite)
+{
+    if (sprite->affineAnimEnded)
+    {
+        DestroySpriteAndMatrix(sprite);
+    }
+}
+
+static void AnimUnusedCirclingShock(struct Sprite *sprite)
+{
+    sprite->x = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_X_2);
+    sprite->y = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_Y_PIC_OFFSET);
+
+    if (GetBattlerSide(gBattleAnimAttacker) != B_SIDE_PLAYER)
+    {
+        sprite->x -= gBattleAnimArgs[0];
+        sprite->y -= gBattleAnimArgs[1];
+    }
+    else
+    {
+        sprite->x += gBattleAnimArgs[0];
+        sprite->y += gBattleAnimArgs[1];
+    }
+
+    sprite->data[0] = 0;
+    sprite->data[1] = gBattleAnimArgs[2];
+    sprite->data[2] = gBattleAnimArgs[3];
+    sprite->data[3] = gBattleAnimArgs[4];
+
+    StoreSpriteCallbackInData6(sprite, DestroySpriteAndMatrix);
+    sprite->callback = TranslateSpriteInCircle;
+}
+
+static void AnimSparkElectricity(struct Sprite *sprite)
+{
+    u8 battler;
+    u32 matrixNum;
+    s16 sineVal;
+
+    switch (gBattleAnimArgs[4])
+    {
+    case ANIM_ATTACKER:
+        battler = gBattleAnimAttacker;
+        break;
+    case ANIM_TARGET:
+    default:
+        battler = gBattleAnimTarget;
+        break;
+    case ANIM_ATK_PARTNER:
+        if (!IsBattlerSpriteVisible(BATTLE_PARTNER(gBattleAnimAttacker)))
+        {
+            battler = gBattleAnimAttacker;
+        }
+        else
+        {
+            battler = BATTLE_PARTNER(gBattleAnimAttacker);
+        }
+        break;
+    case ANIM_DEF_PARTNER:
+        if (IsBattlerSpriteVisible(BATTLE_PARTNER(gBattleAnimAttacker)))
+        {
+            battler = BATTLE_PARTNER(gBattleAnimTarget);
+        }
+        else
+        {
+            battler = gBattleAnimTarget;
+        }
+        break;
+    }
+
+    if (gBattleAnimArgs[5] == 0)
+    {
+        sprite->x = GetBattlerSpriteCoord(battler, BATTLER_COORD_X);
+        sprite->y = GetBattlerSpriteCoord(battler, BATTLER_COORD_Y);
+    }
+    else
+    {
+        sprite->x = GetBattlerSpriteCoord(battler, BATTLER_COORD_X_2);
+        sprite->y = GetBattlerSpriteCoord(battler, BATTLER_COORD_Y_PIC_OFFSET);
+    }
+
+    sprite->x2 = (gSineTable[gBattleAnimArgs[0]] * gBattleAnimArgs[1]) >> 8;
+    sprite->y2 = (gSineTable[gBattleAnimArgs[0] + 64] * gBattleAnimArgs[1]) >> 8;
+
+    if (gBattleAnimArgs[6] & 1)
+    {
+        sprite->oam.priority = GetBattlerSpriteBGPriority(battler) + 1;
+    }
+
+    matrixNum = sprite->oam.matrixNum;
+    sineVal = gSineTable[gBattleAnimArgs[2]];
+
+    gOamMatrices[matrixNum].a = gOamMatrices[matrixNum].d =  gSineTable[gBattleAnimArgs[2] + 64];
+    gOamMatrices[matrixNum].b =  sineVal;
+    gOamMatrices[matrixNum].c = -sineVal;
+
+    sprite->data[0] = gBattleAnimArgs[3];
+    sprite->callback = DestroyAnimSpriteAfterTimer;
+}
 
 static void AnimZapCannonSpark(struct Sprite *sprite)
 {
