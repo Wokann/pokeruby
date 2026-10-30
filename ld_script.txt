@@ -173,11 +173,7 @@ SECTIONS {
         src/battle_anim_effects_1.o(.text);
         src/battle_anim_effects_2.o(.text);
         src/battle_anim_water.o(.text);
-        src/battle/anim/fire.o(.text);
-        src/battle/anim/sunlight.o(.text);
-        src/battle/anim/fire_2.o(.text);
-        src/battle/anim/wisp_orb.o(.text);
-        src/battle/anim/wisp_fire.o(.text);
+        src/battle_anim_fire.o(.text);
         src/battle/anim/thunder.o(.text);
         src/battle/anim/beta_beat_up.o(.text);
         src/battle/anim/shock.o(.text);
@@ -504,11 +500,7 @@ SECTIONS {
         src/battle_anim_effects_1.o(.rodata);
         src/battle_anim_effects_2.o(.rodata);
         src/battle_anim_water.o(.rodata);
-        src/battle/anim/fire.o(.rodata);
-        src/battle/anim/sunlight.o(.rodata);
-        src/battle/anim/fire_2.o(.rodata);
-        src/battle/anim/wisp_orb.o(.rodata);
-        src/battle/anim/wisp_fire.o(.rodata);
+        src/battle_anim_fire.o(.rodata);
         src/battle/anim/thunder.o(.rodata);
         src/battle/anim/beta_beat_up.o(.rodata);
         src/battle/anim/shock.o(.rodata);
