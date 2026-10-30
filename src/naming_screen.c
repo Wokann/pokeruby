@@ -950,12 +950,8 @@ static void Task_UpdateButtonFlash(u8 taskId)
     if (task->tButtonId == BUTTON_COUNT || task->tAllowFlash == FALSE)
         return;
     MultiplyInvertedPaletteRGBComponents(GetButtonPalOffset(task->tButtonId), task->tColor, task->tColor, task->tColor);
-    if (task->tColorDelay != 0)
-    {
-        task->tColorDelay--;
-        if (task->tColorDelay != 0)
-            return;
-    }
+    if (task->tColorDelay && --task->tColorDelay)
+        return;
     task->tColorDelay = 2;
     task->tColor += task->tColorIncr;
     if (task->tColor == 16)
@@ -2165,40 +2161,192 @@ static const struct OamData sOam_32x16 =
 };
 
 
-static const struct Subsprite sSubsprites_PageSwapFrame[] = {
-    { -20, -16, SPRITE_SHAPE(32x8), SPRITE_SIZE(32x8),   0, 1 },
-    {  12, -16, SPRITE_SHAPE(8x8), SPRITE_SIZE(8x8),   4, 1 },
-    { -20,  -8, SPRITE_SHAPE(32x8), SPRITE_SIZE(32x8),   5, 1 },
-    {  12,  -8, SPRITE_SHAPE(8x8), SPRITE_SIZE(8x8),   9, 1 },
-    { -20,   0, SPRITE_SHAPE(32x8), SPRITE_SIZE(32x8),  10, 1 },
-    {  12,   0, SPRITE_SHAPE(8x8), SPRITE_SIZE(8x8),  14, 1 },
-    { -20,   8, SPRITE_SHAPE(32x8), SPRITE_SIZE(32x8),  15, 1 },
-    {  12,   8, SPRITE_SHAPE(8x8), SPRITE_SIZE(8x8),  19, 1 }
+static const struct Subsprite sSubsprites_PageSwapFrame[] =
+{
+    {
+        .x = -20,
+        .y = -16,
+        .shape = SPRITE_SHAPE(32x8),
+        .size = SPRITE_SIZE(32x8),
+        .tileOffset = 0,
+        .priority = 1
+    },
+    {
+        .x = 12,
+        .y = -16,
+        .shape = SPRITE_SHAPE(8x8),
+        .size = SPRITE_SIZE(8x8),
+        .tileOffset = 4,
+        .priority = 1
+    },
+    {
+        .x = -20,
+        .y = -8,
+        .shape = SPRITE_SHAPE(32x8),
+        .size = SPRITE_SIZE(32x8),
+        .tileOffset = 5,
+        .priority = 1
+    },
+    {
+        .x = 12,
+        .y = -8,
+        .shape = SPRITE_SHAPE(8x8),
+        .size = SPRITE_SIZE(8x8),
+        .tileOffset = 9,
+        .priority = 1
+    },
+    {
+        .x = -20,
+        .y = 0,
+        .shape = SPRITE_SHAPE(32x8),
+        .size = SPRITE_SIZE(32x8),
+        .tileOffset = 10,
+        .priority = 1
+    },
+    {
+        .x = 12,
+        .y = 0,
+        .shape = SPRITE_SHAPE(8x8),
+        .size = SPRITE_SIZE(8x8),
+        .tileOffset = 14,
+        .priority = 1
+    },
+    {
+        .x = -20,
+        .y = 8,
+        .shape = SPRITE_SHAPE(32x8),
+        .size = SPRITE_SIZE(32x8),
+        .tileOffset = 15,
+        .priority = 1
+    },
+    {
+        .x = 12,
+        .y = 8,
+        .shape = SPRITE_SHAPE(8x8),
+        .size = SPRITE_SIZE(8x8),
+        .tileOffset = 19,
+        .priority = 1
+    }
 };
 
-const struct Subsprite gSubspriteTable_83CE4F0[] = {
-    { -12,  -4, SPRITE_SHAPE(8x8), SPRITE_SIZE(8x8),   0, 1 },
-    {   4,  -4, SPRITE_SHAPE(8x8), SPRITE_SIZE(8x8),   1, 1 }
+const struct Subsprite gSubspriteTable_83CE4F0[] =
+{
+    {
+        .x = -12,
+        .y = -4,
+        .shape = SPRITE_SHAPE(8x8),
+        .size = SPRITE_SIZE(8x8),
+        .tileOffset = 0,
+        .priority = 1
+    },
+    {
+        .x = 4,
+        .y = -4,
+        .shape = SPRITE_SHAPE(8x8),
+        .size = SPRITE_SIZE(8x8),
+        .tileOffset = 1,
+        .priority = 1
+    }
 };
 
-static const struct Subsprite sSubsprites_PageSwapText[] = {
-    { -12,  -4, SPRITE_SHAPE(16x8), SPRITE_SIZE(16x8),   0, 1 },
-    {   4,  -4, SPRITE_SHAPE(8x8), SPRITE_SIZE(8x8),   2, 1 }
+static const struct Subsprite sSubsprites_PageSwapText[] =
+{
+    {
+        .x = -12,
+        .y = -4,
+        .shape = SPRITE_SHAPE(16x8),
+        .size = SPRITE_SIZE(16x8),
+        .tileOffset = 0,
+        .priority = 1
+    },
+    {
+        .x = 4,
+        .y = -4,
+        .shape = SPRITE_SHAPE(8x8),
+        .size = SPRITE_SIZE(8x8),
+        .tileOffset = 2,
+        .priority = 1
+    }
 };
 
-static const struct Subsprite sSubsprites_Button[] = {
-    { -20, -12, SPRITE_SHAPE(32x8), SPRITE_SIZE(32x8),   0, 1 },
-    {  12, -12, SPRITE_SHAPE(8x8), SPRITE_SIZE(8x8),   4, 1 },
-    { -20,  -4, SPRITE_SHAPE(32x8), SPRITE_SIZE(32x8),   5, 1 },
-    {  12,  -4, SPRITE_SHAPE(8x8), SPRITE_SIZE(8x8),   9, 1 },
-    { -20,   4, SPRITE_SHAPE(32x8), SPRITE_SIZE(32x8),  10, 1 },
-    {  12,   4, SPRITE_SHAPE(8x8), SPRITE_SIZE(8x8),  14, 1 }
+static const struct Subsprite sSubsprites_Button[] =
+{
+    {
+        .x = -20,
+        .y = -12,
+        .shape = SPRITE_SHAPE(32x8),
+        .size = SPRITE_SIZE(32x8),
+        .tileOffset = 0,
+        .priority = 1
+    },
+    {
+        .x = 12,
+        .y = -12,
+        .shape = SPRITE_SHAPE(8x8),
+        .size = SPRITE_SIZE(8x8),
+        .tileOffset = 4,
+        .priority = 1
+    },
+    {
+        .x = -20,
+        .y = -4,
+        .shape = SPRITE_SHAPE(32x8),
+        .size = SPRITE_SIZE(32x8),
+        .tileOffset = 5,
+        .priority = 1
+    },
+    {
+        .x = 12,
+        .y = -4,
+        .shape = SPRITE_SHAPE(8x8),
+        .size = SPRITE_SIZE(8x8),
+        .tileOffset = 9,
+        .priority = 1
+    },
+    {
+        .x = -20,
+        .y = 4,
+        .shape = SPRITE_SHAPE(32x8),
+        .size = SPRITE_SIZE(32x8),
+        .tileOffset = 10,
+        .priority = 1
+    },
+    {
+        .x = 12,
+        .y = 4,
+        .shape = SPRITE_SHAPE(8x8),
+        .size = SPRITE_SIZE(8x8),
+        .tileOffset = 14,
+        .priority = 1
+    }
 };
 
-static const struct Subsprite sSubsprites_PCIcon[] = {
-    {  -8, -12, SPRITE_SHAPE(16x8), SPRITE_SIZE(16x8),   0, 3 },
-    {  -8,  -4, SPRITE_SHAPE(16x8), SPRITE_SIZE(16x8),   2, 3 },
-    {  -8,   4, SPRITE_SHAPE(16x8), SPRITE_SIZE(16x8),   4, 3 }
+static const struct Subsprite sSubsprites_PCIcon[] =
+{
+    {
+        .x = -8,
+        .y = -12,
+        .shape = SPRITE_SHAPE(16x8),
+        .size = SPRITE_SIZE(16x8),
+        .tileOffset = 0,
+        .priority = 3
+    },
+    {
+        .x = -8,
+        .y = -4,
+        .shape = SPRITE_SHAPE(16x8),
+        .size = SPRITE_SIZE(16x8),
+        .tileOffset = 2,
+        .priority = 3
+    },
+    {
+        .x = -8,
+        .y = 4,
+        .shape = SPRITE_SHAPE(16x8),
+        .size = SPRITE_SIZE(16x8),
+        .tileOffset = 4,
+        .priority = 3
+    }
 };
 
 static const struct SubspriteTable sSubspriteTable_PageSwapFrame[] = {
@@ -2254,40 +2402,103 @@ static const union AnimCmd *const sAnims_PCIcon[] = {
     sAnim_PCIcon
 };
 
-static const struct SpriteTemplate sSpriteTemplate_PageSwapFrame = {
-    GFXTAG_PAGE_SWAP_FRAME, PALTAG_PAGE_SWAP, &sOam_8x8, sAnims_Loop, NULL, gDummySpriteAffineAnimTable, SpriteCB_PageSwap
+static const struct SpriteTemplate sSpriteTemplate_PageSwapFrame =
+{
+    .tileTag = GFXTAG_PAGE_SWAP_FRAME,
+    .paletteTag = PALTAG_PAGE_SWAP,
+    .oam = &sOam_8x8,
+    .anims = sAnims_Loop,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCB_PageSwap
 };
 
-static const struct SpriteTemplate sSpriteTemplate_PageSwapButton = {
-    GFXTAG_PAGE_SWAP_BUTTON, PALTAG_PAGE_SWAP_LOWER, &sOam_32x16, sAnims_Loop, NULL, gDummySpriteAffineAnimTable, SpriteCallbackDummy
+static const struct SpriteTemplate sSpriteTemplate_PageSwapButton =
+{
+    .tileTag = GFXTAG_PAGE_SWAP_BUTTON,
+    .paletteTag = PALTAG_PAGE_SWAP_LOWER,
+    .oam = &sOam_32x16,
+    .anims = sAnims_Loop,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCallbackDummy
 };
 
-static const struct SpriteTemplate sSpriteTemplate_PageSwapText = {
-    GFXTAG_PAGE_SWAP_LOWER, PALTAG_PAGE_SWAP, &sOam_8x8, sAnims_Loop, NULL, gDummySpriteAffineAnimTable, SpriteCallbackDummy
+static const struct SpriteTemplate sSpriteTemplate_PageSwapText =
+{
+    .tileTag = GFXTAG_PAGE_SWAP_LOWER,
+    .paletteTag = PALTAG_PAGE_SWAP,
+    .oam = &sOam_8x8,
+    .anims = sAnims_Loop,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCallbackDummy
 };
 
-static const struct SpriteTemplate sSpriteTemplate_BackButton = {
-    GFXTAG_BACK_BUTTON, PALTAG_BACK_BUTTON, &sOam_8x8, sAnims_Loop, NULL, gDummySpriteAffineAnimTable, SpriteCallbackDummy
+static const struct SpriteTemplate sSpriteTemplate_BackButton =
+{
+    .tileTag = GFXTAG_BACK_BUTTON,
+    .paletteTag = PALTAG_BACK_BUTTON,
+    .oam = &sOam_8x8,
+    .anims = sAnims_Loop,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCallbackDummy
 };
 
-static const struct SpriteTemplate sSpriteTemplate_OkButton = {
-    GFXTAG_OK_BUTTON, PALTAG_OK_BUTTON, &sOam_8x8, sAnims_Loop, NULL, gDummySpriteAffineAnimTable, SpriteCallbackDummy
+static const struct SpriteTemplate sSpriteTemplate_OkButton =
+{
+    .tileTag = GFXTAG_OK_BUTTON,
+    .paletteTag = PALTAG_OK_BUTTON,
+    .oam = &sOam_8x8,
+    .anims = sAnims_Loop,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCallbackDummy
 };
 
-static const struct SpriteTemplate sSpriteTemplate_Cursor = {
-    GFXTAG_CURSOR, PALTAG_CURSOR, &sOam_16x16, sAnims_Cursor, NULL, gDummySpriteAffineAnimTable, SpriteCB_Cursor
+static const struct SpriteTemplate sSpriteTemplate_Cursor =
+{
+    .tileTag = GFXTAG_CURSOR,
+    .paletteTag = PALTAG_CURSOR,
+    .oam = &sOam_16x16,
+    .anims = sAnims_Cursor,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCB_Cursor
 };
 
-static const struct SpriteTemplate sSpriteTemplate_InputArrow = {
-    GFXTAG_INPUT_ARROW, PALTAG_PAGE_SWAP_OTHERS, &sOam_8x8, sAnims_Loop, NULL, gDummySpriteAffineAnimTable, SpriteCB_InputArrow
+static const struct SpriteTemplate sSpriteTemplate_InputArrow =
+{
+    .tileTag = GFXTAG_INPUT_ARROW,
+    .paletteTag = PALTAG_PAGE_SWAP_OTHERS,
+    .oam = &sOam_8x8,
+    .anims = sAnims_Loop,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCB_InputArrow
 };
 
-static const struct SpriteTemplate sSpriteTemplate_Underscore = {
-    GFXTAG_UNDERSCORE, PALTAG_PAGE_SWAP_OTHERS, &sOam_8x8, sAnims_Loop, NULL, gDummySpriteAffineAnimTable, SpriteCB_Underscore
+static const struct SpriteTemplate sSpriteTemplate_Underscore =
+{
+    .tileTag = GFXTAG_UNDERSCORE,
+    .paletteTag = PALTAG_PAGE_SWAP_OTHERS,
+    .oam = &sOam_8x8,
+    .anims = sAnims_Loop,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCB_Underscore
 };
 
-static const struct SpriteTemplate sSpriteTemplate_PCIcon = {
-    TAG_NONE, PALTAG_MENU, &sOam_8x8, sAnims_PCIcon, sImageTable_PCIcon, gDummySpriteAffineAnimTable, SpriteCallbackDummy
+static const struct SpriteTemplate sSpriteTemplate_PCIcon =
+{
+    .tileTag = TAG_NONE,
+    .paletteTag = PALTAG_MENU,
+    .oam = &sOam_8x8,
+    .anims = sAnims_PCIcon,
+    .images = sImageTable_PCIcon,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCallbackDummy
 };
 
 static const struct SpriteSheet sSpriteSheets[] = {
