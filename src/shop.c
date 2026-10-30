@@ -140,7 +140,7 @@ static const u16 gUnusedMartArray[] =
     ITEM_NONE
 };
 
-static const struct YesNoFuncTable sShopPurchaseYesNoFuncs[] =
+static const struct YesNoFuncTable sShopPurchaseYesNoFuncs =
 {
     BuyMenuTryMakePurchase,
     Task_CancelItemPurchase
@@ -761,7 +761,7 @@ static void BuyMenuConfirmPurchase(u8 taskId)
 {
     DisplayYesNoMenu(7, 8, 1);
     sub_80A3FA0(gBGTilemapBuffers[1], 8, 9, 4, 4, ((SHOP_MENU_PALETTE_ID << 12) | 0x3E1));
-    DoYesNoFuncWithChoice(taskId, sShopPurchaseYesNoFuncs);
+    DoYesNoFuncWithChoice(taskId, &sShopPurchaseYesNoFuncs);
 }
 
 static void Task_CancelItemPurchase(u8 taskId)
@@ -1233,7 +1233,7 @@ static void RecordItemPurchase(u8 taskId)
 {
     u16 i;
 
-    for (i = 0; i < (s32)ARRAY_COUNT(gMartPurchaseHistory); i++)
+    for (i = 0; i < ARRAY_COUNT(gMartPurchaseHistory); i++)
     {
         if (gMartPurchaseHistory[i].itemId == sMartInfo.itemList[sMartInfo.scrollOffset + sMartInfo.cursor]
          && gMartPurchaseHistory[i].quantity != 0)
@@ -1246,7 +1246,7 @@ static void RecordItemPurchase(u8 taskId)
         }
     }
 
-    if (sPurchaseHistoryId < (s32)ARRAY_COUNT(gMartPurchaseHistory))
+    if (sPurchaseHistoryId < ARRAY_COUNT(gMartPurchaseHistory))
     {
         gMartPurchaseHistory[sPurchaseHistoryId].itemId = sMartInfo.itemList[sMartInfo.scrollOffset + sMartInfo.cursor];
         gMartPurchaseHistory[sPurchaseHistoryId].quantity = gTasks[taskId].tItemCount;
