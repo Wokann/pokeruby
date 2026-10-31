@@ -2655,7 +2655,7 @@ extern const u8 gShopMenu_Pal[];
 extern const u32 gShopMenu_Tilemap[];
 extern const u32 gShopMenuMoney_Gfx[];
 extern const u32 gMenuPokeblock_Gfx[];
-extern const u8 gMenuPokeblock_Pal[];
+extern const u32 gMenuPokeblock_Pal[];
 extern const u32 gMenuPokeblockDevice_Gfx[];
 extern const u32 gMenuPokeblockDevice_Pal[];
 extern const u32 gMenuPokeblock_Tilemap[];

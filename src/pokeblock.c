@@ -1069,7 +1069,7 @@ void ClearPokeblocks(void)
     }
 }
 
-u8 GetHighestPokeblocksFlavorLevel(struct Pokeblock *pokeblock)
+u8 GetHighestPokeblocksFlavorLevel(const struct Pokeblock *pokeblock)
 {
     u8 contestStat;
     u8 currFlavor;
@@ -1085,7 +1085,7 @@ u8 GetHighestPokeblocksFlavorLevel(struct Pokeblock *pokeblock)
     return maxFlavor;
 }
 
-u8 GetPokeblocksFeel(struct Pokeblock *pokeblock)
+u8 GetPokeblocksFeel(const struct Pokeblock *pokeblock)
 {
     u8 feel = GetPokeblockData(pokeblock, PBLOCK_FEEL);
     if (feel > POKEBLOCK_MAX_FEEL)
@@ -1162,7 +1162,7 @@ s16 PokeblockGetGain(u8 nature, const struct Pokeblock *pokeblock)
     return totalGain;
 }
 
-void PokeblockCopyName(struct Pokeblock *pokeblock, u8 *dest)
+void PokeblockCopyName(const struct Pokeblock *pokeblock, u8 *dest)
 {
     u8 color = GetPokeblockData(pokeblock, PBLOCK_COLOR);
     StringCopy(dest, gPokeblockNames[color]);
