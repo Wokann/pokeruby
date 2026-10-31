@@ -113,7 +113,7 @@ static void DebugCB_GoNext(void);
 
 static const u16 sAreaGlow_Pal[] = INCBIN_U16("graphics/pokedex/area_glow.gbapal");
 
-static const u8 sAreaGlow_Gfx[] = INCBIN_U8("graphics/pokedex/area_glow.4bpp.lz");
+static const u32 sAreaGlow_Gfx[] = INCBIN_U32("graphics/pokedex/area_glow.4bpp.lz");
 
 static const u16 sSpeciesHiddenFromAreaScreen[] = {SPECIES_WYNAUT};
 
@@ -280,7 +280,7 @@ static void FindMapsWithMon(u16 species)
         }
         for (i = 0; gWildMonHeaders[i].mapGroup != MAP_GROUP(MAP_UNDEFINED); i++)
         {
-            if (MapHasSpecies(gWildMonHeaders + i, species))
+            if (MapHasSpecies(&gWildMonHeaders[i], species))
             {
                 switch (gWildMonHeaders[i].mapGroup)
                 {
@@ -1392,7 +1392,7 @@ static void CreateAreaMarkerSprites(void)
         if (spriteId != MAX_SPRITES)
         {
             gSprites[spriteId].invisible = TRUE;
-            sPokedexAreaScreen->areaMarkerSprites[numSprites++] = gSprites + spriteId;
+            sPokedexAreaScreen->areaMarkerSprites[numSprites++] = &gSprites[spriteId];
         }
     }
     sPokedexAreaScreen->numAreaMarkerSprites = numSprites;
@@ -1474,7 +1474,7 @@ static void CreateAreaUnknownSprites(void)
             if (spriteId != MAX_SPRITES)
             {
                 gSprites[spriteId].oam.tileNum += i * 16;
-                sPokedexAreaScreen->areaUnknownSprites[i] = gSprites + spriteId;
+                sPokedexAreaScreen->areaUnknownSprites[i] = &gSprites[spriteId];
             }
             else
                 sPokedexAreaScreen->areaUnknownSprites[i] = NULL;
