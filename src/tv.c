@@ -3,6 +3,7 @@
 #include "international_string_util.h"
 #include "shop.h"
 #include "battle_tower.h"
+#include "constants/battle_frontier.h"
 #include "contest.h"
 #include "contest_painting.h"
 #include "data.h"
@@ -952,7 +953,7 @@ static void InterviewAfter_BravoTrainerBattleTowerProfile(void)
     bravoTrainerTower->numFights = GetCurrentBattleTowerWinStreak(gSaveBlock2.battleTower.lastStreakLevelType);
     bravoTrainerTower->wonTheChallenge = gSaveBlock2.battleTower.battleOutcome;
     if (gSaveBlock2.battleTower.lastStreakLevelType == 0)
-        bravoTrainerTower->btLevel = 50;
+        bravoTrainerTower->btLevel = FRONTIER_MAX_LEVEL_50;
     else
         bravoTrainerTower->btLevel = 100;
     bravoTrainerTower->interviewResponse = gSpecialVar_0x8004;
@@ -1280,7 +1281,7 @@ static void TryPutRandomPokeNewsOnAir(void)
     if (FlagGet(FLAG_SYS_GAME_CLEAR) != 0)
     {
         sCurTVShowSlot = GetFirstEmptyPokeNewsSlot(gSaveBlock1.pokeNews);
-        if (sCurTVShowSlot != -1 && rbernoulli(1, 100) != 1)
+        if (sCurTVShowSlot != -1 && rbernoulli(1, 100) != TRUE)
         {
             newsKind = (Random() % ((s32)ARRAY_COUNT(sPokeNewsTextGroup_Upcoming) - 1)) + 1;
             if (IsAddingPokeNewsDisallowed(newsKind) != TRUE)
@@ -1408,7 +1409,7 @@ static bool8 ShouldApplyPokeNewsEffect(u8 newsKind)
     case POKENEWS_SLATEPORT:
         if (gSaveBlock1.location.mapGroup == MAP_GROUP(MAP_SLATEPORT_CITY)
          && gSaveBlock1.location.mapNum == MAP_NUM(MAP_SLATEPORT_CITY)
-         && gSpecialVar_LastTalked == 0x1a)
+         && gSpecialVar_LastTalked == LOCALID_SLATEPORT_ENERGY_GURU)
             return TRUE;
         else
             return FALSE;
@@ -1656,7 +1657,7 @@ static void InterviewBefore_FanClubLetter(void)
     TryReplaceOldTVShowOfKind(TVSHOW_FAN_CLUB_LETTER);
     if (gSpecialVar_Result == FALSE)
     {
-        StringCopy(gStringVar1, gSpeciesNames[GetMonData(&gPlayerParty[GetLeadMonIndex()], MON_DATA_SPECIES, 0)]);
+        StringCopy(gStringVar1, gSpeciesNames[GetMonData(&gPlayerParty[GetLeadMonIndex()], MON_DATA_SPECIES, NULL)]);
         fanclubLetter = &gSaveBlock1.tvShows[sCurTVShowSlot].fanclubLetter;
         InitializeEasyChatWordArray(fanclubLetter->words, ARRAY_COUNT(fanclubLetter->words));
     }
@@ -1681,7 +1682,7 @@ static void InterviewBefore_PkmnFanClubOpinions(void)
     TryReplaceOldTVShowOfKind(TVSHOW_PKMN_FAN_CLUB_OPINIONS);
     if (gSpecialVar_Result == FALSE)
     {
-        StringCopy(gStringVar1, gSpeciesNames[GetMonData(&gPlayerParty[GetLeadMonIndex()], MON_DATA_SPECIES, 0)]);
+        StringCopy(gStringVar1, gSpeciesNames[GetMonData(&gPlayerParty[GetLeadMonIndex()], MON_DATA_SPECIES, NULL)]);
         GetMonData(&gPlayerParty[GetLeadMonIndex()], MON_DATA_NICKNAME, gStringVar2);
         StringGet_Nickname(gStringVar2);
         fanclubOpinions = &gSaveBlock1.tvShows[sCurTVShowSlot].fanclubOpinions;
@@ -1824,7 +1825,7 @@ static u16 GetRandomDifferentSpeciesSeenByPlayer(u16 excludedSpecies)
 
     initSpecies = (Random() % (NUM_SPECIES - 1)) + 1;
     species = initSpecies;
-    while (GetSetPokedexFlag(SpeciesToNationalPokedexNum(species), FLAG_GET_SEEN) != 1 || species == excludedSpecies)
+    while (GetSetPokedexFlag(SpeciesToNationalPokedexNum(species), FLAG_GET_SEEN) != TRUE || species == excludedSpecies)
     {
         if (species == SPECIES_BULBASAUR)
             species = NUM_SPECIES - 1;
@@ -2040,7 +2041,7 @@ void BufferMonNickname(void)
 
 void IsMonOTIDNotPlayers(void)
 {
-    if (GetPlayerIDAsU32() == GetMonData(&(gPlayerParty[gSpecialVar_0x8004]), MON_DATA_OT_ID, 0))
+    if (GetPlayerIDAsU32() == GetMonData(&(gPlayerParty[gSpecialVar_0x8004]), MON_DATA_OT_ID, NULL))
         gSpecialVar_Result = FALSE;
     else
         gSpecialVar_Result = TRUE;
@@ -2696,7 +2697,7 @@ static void DoTVShowBravoTrainerBattleTower(void)
     case BRAVOTOWER_STATE_INTRO:
         TVShowConvertInternationalString(gStringVar1, bravoTrainerTower->playerName, bravoTrainerTower->playerLanguage);
         StringCopy(gStringVar2, gSpeciesNames[bravoTrainerTower->species]);
-        if (bravoTrainerTower->numFights >= 7)
+        if (bravoTrainerTower->numFights >= FRONTIER_STAGES_PER_CHALLENGE)
             sTVShowState = BRAVOTOWER_STATE_NEW_RECORD;
         else
             sTVShowState = BRAVOTOWER_STATE_LOST;
@@ -2704,7 +2705,7 @@ static void DoTVShowBravoTrainerBattleTower(void)
     case BRAVOTOWER_STATE_NEW_RECORD:
         ConvertIntToDecimalString(0, bravoTrainerTower->btLevel);
         ConvertIntToDecimalString(1, bravoTrainerTower->numFights);
-        if (bravoTrainerTower->wonTheChallenge == 1)
+        if (bravoTrainerTower->wonTheChallenge == TRUE)
             sTVShowState = BRAVOTOWER_STATE_WON;
         else
             sTVShowState = BRAVOTOWER_STATE_LOST_FINAL;
