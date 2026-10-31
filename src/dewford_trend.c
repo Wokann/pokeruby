@@ -160,9 +160,7 @@ static void SortTrends(struct DewfordTrend *trends, u16 numTrends, u8 mode)
             {
                 struct DewfordTrend temp;
 
-                temp = trends[j];
-                trends[j] = trends[i];
-                trends[i] = temp;
+                SWAP(trends[j], trends[i], temp);
             }
         }
     }
@@ -170,7 +168,7 @@ static void SortTrends(struct DewfordTrend *trends, u16 numTrends, u8 mode)
 
 #define SAVED_TRENDS_SIZE (sizeof(struct DewfordTrend) * SAVED_TRENDS_COUNT)
 
-void ReceiveDewfordTrendData(struct DewfordTrend *linkedTrends, u32 size, u8 unused)
+void ReceiveDewfordTrendData(struct DewfordTrend *linkedTrends, size_t size, u8 unused)
 {
     u16 i;
     u16 j;
@@ -220,7 +218,7 @@ void BufferTrendyPhraseString(void)
 
 void IsTrendyPhraseBoring(void)
 {
-    u16 result = FALSE;
+    bool16 result = FALSE;
 
     do
     {
