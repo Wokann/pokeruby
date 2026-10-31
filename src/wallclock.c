@@ -28,7 +28,7 @@ static void Task_ViewClock_FadeOut(u8 taskId);
 static void Task_ViewClock_Exit(u8 taskId);
 static u8 CalcMinHandDelta(u16 speed);
 static u16 CalcNewMinHandAngle(u16 angle, u8 direction, u8 speed);
-static u8 AdvanceClock(u8 taskId, u8 direction);
+static bool32 AdvanceClock(u8 taskId, u8 direction);
 static void UpdateClockPeriod(u8 taskId, u8 direction);
 static void InitClockWithRtc(u8 taskId);
 static void SpriteCB_MinuteHand(struct Sprite *sprite);
@@ -637,7 +637,7 @@ void CB2_StartWallClock(void)
     u8 spriteId;
 
     LoadWallClockGraphics();
-    LZ77UnCompVram(&gWallClockStart_Tilemap, (void *)(BG_SCREEN_ADDR(7)));
+    LZ77UnCompVram(gWallClockStart_Tilemap, (u16 *)BG_SCREEN_ADDR(7));
 
     taskId = CreateTask(Task_SetClock_WaitFadeIn, 0);
     gTasks[taskId].tHours = 10;
@@ -673,12 +673,12 @@ void CB2_StartWallClock(void)
 void CB2_ViewWallClock(void)
 {
     u8 taskId;
-    s16 angle1;
-    s16 angle2;
+    u8 angle1;
+    u8 angle2;
     u8 spriteId;
 
     LoadWallClockGraphics();
-    LZ77UnCompVram(gWallClockView_Tilemap, (void *)(BG_SCREEN_ADDR(7)));
+    LZ77UnCompVram(gWallClockView_Tilemap, (u16 *)BG_SCREEN_ADDR(7));
 
     taskId = CreateTask(Task_ViewClock_WaitFadeIn, 0);
     InitClockWithRtc(taskId);
@@ -813,7 +813,7 @@ static void Task_SetClock_Confirmed(u8 taskId)
 static void Task_SetClock6(u8 taskId)
 {
     if (!gPaletteFade.active)
-        SetMainCallback2((MainCallback)gMain.savedCallback);
+        SetMainCallback2(gMain.savedCallback);
 }
 
 static void Task_ViewClock_WaitFadeIn(u8 taskId)
@@ -839,7 +839,7 @@ static void Task_ViewClock_FadeOut(u8 taskId)
 static void Task_ViewClock_Exit(u8 taskId)
 {
     if (!gPaletteFade.active)
-        SetMainCallback2((MainCallback)gMain.savedCallback);
+        SetMainCallback2(gMain.savedCallback);
 }
 
 static u8 CalcMinHandDelta(u16 speed)
@@ -878,7 +878,7 @@ static u16 CalcNewMinHandAngle(u16 angle, u8 direction, u8 speed)
 }
 
 //Advances clock forward or backward by 1 minute
-static u8 AdvanceClock(u8 taskId, u8 direction)
+static bool32 AdvanceClock(u8 taskId, u8 direction)
 {
     switch (direction)
     {
