@@ -1643,12 +1643,37 @@ void BufferEReaderTrainerName(void)
     GetEreaderTrainerName(gStringVar1);
 }
 
-static const u8 sSlotMachineRandomSeeds[SLOT_MACHINE_COUNT] = {12, 2, 4, 5, 1, 8, 7, 11, 3, 10, 9, 6};
-static const u8 sSlotMachineIds[SLOT_MACHINE_COUNT] = {SLOT_MACHINE_UNLUCKIEST, SLOT_MACHINE_UNLUCKIER, SLOT_MACHINE_UNLUCKIER, SLOT_MACHINE_UNLUCKY, SLOT_MACHINE_UNLUCKY, SLOT_MACHINE_UNLUCKY, SLOT_MACHINE_LUCKY, SLOT_MACHINE_LUCKY, SLOT_MACHINE_LUCKY, SLOT_MACHINE_LUCKIER, SLOT_MACHINE_LUCKIER, SLOT_MACHINE_LUCKIEST};
-static const u8 sSlotMachineServiceDayIds[SLOT_MACHINE_COUNT] = {SLOT_MACHINE_LUCKY, SLOT_MACHINE_LUCKY, SLOT_MACHINE_LUCKY, SLOT_MACHINE_LUCKY, SLOT_MACHINE_LUCKY, SLOT_MACHINE_LUCKY, SLOT_MACHINE_LUCKIER, SLOT_MACHINE_LUCKIER, SLOT_MACHINE_LUCKIER, SLOT_MACHINE_LUCKIER, SLOT_MACHINE_LUCKIEST, SLOT_MACHINE_LUCKIEST};
-
 u16 GetSlotMachineId(void)
 {
+    static const u8 sSlotMachineRandomSeeds[SLOT_MACHINE_COUNT] = {12, 2, 4, 5, 1, 8, 7, 11, 3, 10, 9, 6};
+    static const u8 sSlotMachineIds[SLOT_MACHINE_COUNT] = {
+        SLOT_MACHINE_UNLUCKIEST,
+        SLOT_MACHINE_UNLUCKIER,
+        SLOT_MACHINE_UNLUCKIER,
+        SLOT_MACHINE_UNLUCKY,
+        SLOT_MACHINE_UNLUCKY,
+        SLOT_MACHINE_UNLUCKY,
+        SLOT_MACHINE_LUCKY,
+        SLOT_MACHINE_LUCKY,
+        SLOT_MACHINE_LUCKY,
+        SLOT_MACHINE_LUCKIER,
+        SLOT_MACHINE_LUCKIER,
+        SLOT_MACHINE_LUCKIEST
+    };
+    static const u8 sSlotMachineServiceDayIds[SLOT_MACHINE_COUNT] = {
+        SLOT_MACHINE_LUCKY,
+        SLOT_MACHINE_LUCKY,
+        SLOT_MACHINE_LUCKY,
+        SLOT_MACHINE_LUCKY,
+        SLOT_MACHINE_LUCKY,
+        SLOT_MACHINE_LUCKY,
+        SLOT_MACHINE_LUCKIER,
+        SLOT_MACHINE_LUCKIER,
+        SLOT_MACHINE_LUCKIER,
+        SLOT_MACHINE_LUCKIER,
+        SLOT_MACHINE_LUCKIEST,
+        SLOT_MACHINE_LUCKIEST
+    };
     u32 rnd = gSaveBlock1.dewfordTrends[0].trendiness + gSaveBlock1.dewfordTrends[0].rand + sSlotMachineRandomSeeds[gSpecialVar_0x8004];
     if (IsPokeNewsActive(POKENEWS_GAME_CORNER))
     {
@@ -1713,10 +1738,12 @@ bool8 LeadMonHasEffortRibbon(void)
 void GivLeadMonEffortRibbon(void)
 {
     bool8 ribbonSet;
+    struct Pokemon *leadMon;
     IncrementGameStat(GAME_STAT_RECEIVED_RIBBONS);
     FlagSet(FLAG_SYS_RIBBON_GET);
     ribbonSet = TRUE;
-    SetMonData(&gPlayerParty[GetLeadMonIndex()], MON_DATA_EFFORT_RIBBON, &ribbonSet);
+    leadMon = &gPlayerParty[GetLeadMonIndex()];
+    SetMonData(leadMon, MON_DATA_EFFORT_RIBBON, &ribbonSet);
 }
 
 bool8 Special_AreLeadMonEVsMaxedOut(void)
@@ -2152,7 +2179,7 @@ static void SetInitialFansOfPlayer(void)
     SET_TRAINER_FAN_CLUB_FLAG(FANCLUB_MEMBER3);
 }
 
-void sub_810FE1C(void *linkRecords, u8 whichLinkTrainer, u8 whichNPCTrainer);
+void sub_810FE1C(struct LinkBattleRecord *linkRecords, u8 whichLinkTrainer, u8 whichNPCTrainer);
 
 void BufferStreakTrainerText(void)
 {
@@ -2190,10 +2217,10 @@ void BufferStreakTrainerText(void)
     sub_810FE1C(gSaveBlock1.linkBattleRecords, whichLinkTrainer, whichNPCTrainer);
 }
 
-void sub_810FE1C(void *linkRecords, u8 whichLinkTrainer, u8 whichNPCTrainer)
+void sub_810FE1C(struct LinkBattleRecord *linkRecords, u8 whichLinkTrainer, u8 whichNPCTrainer)
 {
-    u8 *curRecord = (linkRecords + sizeof(struct LinkBattleRecord) * whichLinkTrainer);
-    if (*curRecord == EOS)
+    struct LinkBattleRecord *record = &linkRecords[whichLinkTrainer];
+    if (record->name[0] == EOS)
     {
         switch (whichNPCTrainer)
         {
@@ -2222,7 +2249,7 @@ void sub_810FE1C(void *linkRecords, u8 whichLinkTrainer, u8 whichNPCTrainer)
     }
     else
     {
-        StringCopyN(gStringVar1, curRecord, PLAYER_NAME_LENGTH);
+        StringCopyN(gStringVar1, record->name, PLAYER_NAME_LENGTH);
         gStringVar1[PLAYER_NAME_LENGTH] = EOS;
         if (gStringVar1[0] == EXT_CTRL_CODE_BEGIN && gStringVar1[1] == EXT_CTRL_CODE_JPN)
         {
