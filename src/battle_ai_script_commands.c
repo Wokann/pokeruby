@@ -98,13 +98,13 @@ static void Cmd_nop_2B(void);
 static void Cmd_count_usable_party_mons(void);
 static void Cmd_get_considered_move(void);
 static void Cmd_get_considered_move_effect(void);
-static void BattleAICmd_get_ability(void);
+static void Cmd_get_ability(void);
 static void Cmd_get_highest_type_effectiveness(void);
 static void Cmd_if_type_effectiveness(void);
 static void Cmd_nop_32(void);
 static void Cmd_nop_33(void);
-static void BattleAICmd_if_status_in_party(void);
-static void BattleAICmd_if_status_not_in_party(void);
+static void Cmd_if_status_in_party(void);
+static void Cmd_if_status_not_in_party(void);
 static void Cmd_get_weather(void);
 static void Cmd_if_effect(void);
 static void Cmd_if_not_effect(void);
@@ -114,16 +114,16 @@ static void Cmd_if_stat_level_equal(void);
 static void Cmd_if_stat_level_not_equal(void);
 static void Cmd_if_can_faint(void);
 static void Cmd_if_cant_faint(void);
-static void BattleAICmd_if_has_move(void);
-static void BattleAICmd_if_dont_have_move(void);
-static void BattleAICmd_if_move_effect(void);
-static void BattleAICmd_if_not_move_effect(void);
+static void Cmd_if_has_move(void);
+static void Cmd_if_doesnt_have_move(void);
+static void Cmd_if_has_move_with_effect(void);
+static void Cmd_if_doesnt_have_move_with_effect(void);
 static void Cmd_if_any_move_disabled_or_encored(void);
 static void Cmd_if_curr_move_disabled_or_encored(void);
 static void Cmd_flee(void);
 static void Cmd_if_random_safari_flee(void);
 static void Cmd_watch(void);
-static void BattleAICmd_get_hold_effect(void);
+static void Cmd_get_hold_effect(void);
 static void Cmd_get_gender(void);
 static void Cmd_is_first_turn_for(void);
 static void Cmd_get_stockpile_count(void);
@@ -197,13 +197,13 @@ static const BattleAICmdFunc sBattleAICmdTable[] =
     Cmd_count_usable_party_mons,         // 0x2C
     Cmd_get_considered_move,         // 0x2D
     Cmd_get_considered_move_effect,  // 0x2E
-    BattleAICmd_get_ability,                 // 0x2F
+    Cmd_get_ability,                 // 0x2F
     Cmd_get_highest_type_effectiveness, // 0x30
     Cmd_if_type_effectiveness,             // 0x31
     Cmd_nop_32,                  // 0x32
     Cmd_nop_33,                  // 0x33
-    BattleAICmd_if_status_in_party,          // 0x34
-    BattleAICmd_if_status_not_in_party,      // 0x35
+    Cmd_if_status_in_party,          // 0x34
+    Cmd_if_status_not_in_party,      // 0x35
     Cmd_get_weather,                 // 0x36
     Cmd_if_effect,                   // 0x37
     Cmd_if_not_effect,               // 0x38
@@ -213,16 +213,16 @@ static const BattleAICmdFunc sBattleAICmdTable[] =
     Cmd_if_stat_level_not_equal,     // 0x3C
     Cmd_if_can_faint,                // 0x3D
     Cmd_if_cant_faint,               // 0x3E
-    BattleAICmd_if_has_move,                 // 0x3F
-    BattleAICmd_if_dont_have_move,           // 0x40
-    BattleAICmd_if_move_effect,              // 0x41
-    BattleAICmd_if_not_move_effect,          // 0x42
+    Cmd_if_has_move,                 // 0x3F
+    Cmd_if_doesnt_have_move,           // 0x40
+    Cmd_if_has_move_with_effect,              // 0x41
+    Cmd_if_doesnt_have_move_with_effect,          // 0x42
     Cmd_if_any_move_disabled_or_encored,     // 0x43
     Cmd_if_curr_move_disabled_or_encored,                  // 0x44
     Cmd_flee,                        // 0x45
     Cmd_if_random_safari_flee,               // 0x46
     Cmd_watch,                       // 0x47
-    BattleAICmd_get_hold_effect,             // 0x48
+    Cmd_get_hold_effect,             // 0x48
     Cmd_get_gender,                  // 0x49
     Cmd_is_first_turn_for,               // 0x4A
     Cmd_get_stockpile_count,         // 0x4B
@@ -754,7 +754,7 @@ static void Cmd_if_not_equal(void)
 
 static void Cmd_if_less_than_ptr(void)
 {
-    u8 *value = T1_READ_PTR(gAIScriptPtr + 1);
+    const u8 *value = T1_READ_PTR(gAIScriptPtr + 1);
 
     if (AI_THINKING_STRUCT->funcResult < *value)
         gAIScriptPtr = T1_READ_PTR(gAIScriptPtr + 5);
@@ -764,7 +764,7 @@ static void Cmd_if_less_than_ptr(void)
 
 static void Cmd_if_more_than_ptr(void)
 {
-    u8 *value = T1_READ_PTR(gAIScriptPtr + 1);
+    const u8 *value = T1_READ_PTR(gAIScriptPtr + 1);
 
     if (AI_THINKING_STRUCT->funcResult > *value)
         gAIScriptPtr = T1_READ_PTR(gAIScriptPtr + 5);
@@ -774,7 +774,7 @@ static void Cmd_if_more_than_ptr(void)
 
 static void Cmd_if_equal_ptr(void)
 {
-    u8 *value = T1_READ_PTR(gAIScriptPtr + 1);
+    const u8 *value = T1_READ_PTR(gAIScriptPtr + 1);
 
     if (AI_THINKING_STRUCT->funcResult == *value)
         gAIScriptPtr = T1_READ_PTR(gAIScriptPtr + 5);
@@ -784,7 +784,7 @@ static void Cmd_if_equal_ptr(void)
 
 static void Cmd_if_not_equal_ptr(void)
 {
-    u8 *value = T1_READ_PTR(gAIScriptPtr + 1);
+    const u8 *value = T1_READ_PTR(gAIScriptPtr + 1);
 
     if (AI_THINKING_STRUCT->funcResult != *value)
         gAIScriptPtr = T1_READ_PTR(gAIScriptPtr + 5);
@@ -814,7 +814,7 @@ static void Cmd_if_not_move(void)
 
 static void Cmd_if_in_bytes(void)
 {
-    u8 *ptr = T1_READ_PTR(gAIScriptPtr + 1);
+    const u8 *ptr = T1_READ_PTR(gAIScriptPtr + 1);
 
     while (*ptr != 0xFF)
     {
@@ -830,7 +830,7 @@ static void Cmd_if_in_bytes(void)
 
 static void Cmd_if_not_in_bytes(void)
 {
-    u8 *ptr = T1_READ_PTR(gAIScriptPtr + 1);
+    const u8 *ptr = T1_READ_PTR(gAIScriptPtr + 1);
 
     while (*ptr != 0xFF)
     {
@@ -846,7 +846,7 @@ static void Cmd_if_not_in_bytes(void)
 
 static void Cmd_if_in_hwords(void)
 {
-    u16 *ptr = (u16 *)T1_READ_PTR(gAIScriptPtr + 1);
+    const u16 *ptr = (const u16 *)T1_READ_PTR(gAIScriptPtr + 1);
 
     while (*ptr != 0xFFFF)
     {
@@ -862,7 +862,7 @@ static void Cmd_if_in_hwords(void)
 
 static void Cmd_if_not_in_hwords(void)
 {
-    u16 *ptr = (u16 *)T1_READ_PTR(gAIScriptPtr + 1);
+    const u16 *ptr = (const u16 *)T1_READ_PTR(gAIScriptPtr + 1);
 
     while (*ptr != 0xFFFF)
     {
@@ -1115,7 +1115,7 @@ static void Cmd_get_considered_move_effect(void)
     gAIScriptPtr += 1;
 }
 
-static void BattleAICmd_get_ability(void)
+static void Cmd_get_ability(void)
 {
     u8 battler;
 
@@ -1261,7 +1261,7 @@ static void Cmd_nop_33(void)
 {
 }
 
-static void BattleAICmd_if_status_in_party(void)
+static void Cmd_if_status_in_party(void)
 {
     struct Pokemon *party;
     struct Pokemon *partyPtr;
@@ -1298,7 +1298,7 @@ static void BattleAICmd_if_status_in_party(void)
 }
 
 // bugged, doesnt return properly. also unused
-static void BattleAICmd_if_status_not_in_party(void)
+static void Cmd_if_status_not_in_party(void)
 {
     struct Pokemon *party;
     struct Pokemon *partyPtr;
@@ -1476,7 +1476,7 @@ static void Cmd_if_cant_faint(void)
         gAIScriptPtr += 5;
 }
 
-static void BattleAICmd_if_has_move(void)
+static void Cmd_if_has_move(void)
 {
     int i;
     const u16 *movePtr = (u16 *)(gAIScriptPtr + 2);
@@ -1510,7 +1510,7 @@ static void BattleAICmd_if_has_move(void)
     }
 }
 
-static void BattleAICmd_if_dont_have_move(void)
+static void Cmd_if_doesnt_have_move(void)
 {
     int i;
     const u16 *movePtr = (u16 *)(gAIScriptPtr + 2);
@@ -1544,7 +1544,7 @@ static void BattleAICmd_if_dont_have_move(void)
     }
 }
 
-static void BattleAICmd_if_move_effect(void)
+static void Cmd_if_has_move_with_effect(void)
 {
     int i;
 
@@ -1573,7 +1573,7 @@ static void BattleAICmd_if_move_effect(void)
     }
 }
 
-static void BattleAICmd_if_not_move_effect(void)
+static void Cmd_if_doesnt_have_move_with_effect(void)
 {
     int i;
 
@@ -1680,7 +1680,7 @@ static void Cmd_watch(void)
     AI_THINKING_STRUCT->aiAction |= (AI_ACTION_DONE | AI_ACTION_WATCH | AI_ACTION_DO_NOT_ATTACK); // what matters is AI_ACTION_WATCH being enabled.
 }
 
-static void BattleAICmd_get_hold_effect(void)
+static void Cmd_get_hold_effect(void)
 {
     u8 battler;
     u16 side;
