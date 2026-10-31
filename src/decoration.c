@@ -182,7 +182,7 @@ static const struct MenuAction2 sDecorationMainMenuActions[] = {
     {gText_Decorate, sub_80FF160},
     {gText_PutAway, sub_8100A0C},
     {gText_Toss2, sub_8101700},
-    {gText_Exit, gpu_pal_decompress_alloc_tag_and_upload}
+    {gText_Exit, DecorationMenuAction_Cancel}
 };
 
 static const u8 *const sSecretBasePCMenuItemDescriptions[] = {
@@ -272,7 +272,7 @@ void Task_DecorationPCProcessMenuInput(u8 taskId)
         } else if (JOY_NEW(B_BUTTON))
         {
             PlaySE(SE_SELECT);
-            gpu_pal_decompress_alloc_tag_and_upload(taskId);
+            DecorationMenuAction_Cancel(taskId);
         }
     }
 }
@@ -283,7 +283,7 @@ void sub_80FE394(void)
     Menu_PrintText(sSecretBasePCMenuItemDescriptions[sDecorationActionsCursorPos], 2, 15);
 }
 
-void gpu_pal_decompress_alloc_tag_and_upload(u8 taskId)
+void DecorationMenuAction_Cancel(u8 taskId)
 {
     Menu_DestroyCursor();
     Menu_EraseWindowRect(0, 0, 10, 9);
@@ -1111,7 +1111,7 @@ void sub_80FF6AC(u8 taskId)
             break;
         case 1:
             gPaletteFade.bufferTransferDisabled = TRUE;
-            AddDecorationIconObjectFromObjectEvent(&sPlaceDecorationGraphicsDataBuffer, gCurDecorationItems[gCurDecorationIndex]);
+            ConfigureCameraObjectForPlacingDecoration(&sPlaceDecorationGraphicsDataBuffer, gCurDecorationItems[gCurDecorationIndex]);
             SetUpDecorationShape(taskId);
             SetUpPlacingDecorationPlayerAvatar(taskId, &sPlaceDecorationGraphicsDataBuffer);
             FadeInFromBlack();
@@ -1128,7 +1128,7 @@ void sub_80FF6AC(u8 taskId)
     }
 }
 
-void AddDecorationIconObjectFromObjectEvent(struct PlaceDecorationGraphicsDataBuffer * data, u8 decoIdx)
+void ConfigureCameraObjectForPlacingDecoration(struct PlaceDecorationGraphicsDataBuffer * data, u8 decoIdx)
 {
     sub_80FEF74();
     sub_80FED1C();
