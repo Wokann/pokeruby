@@ -40,14 +40,13 @@ int GameClear(void)
 
     for (i = 0; i < PARTY_SIZE; i++)
     {
-        u8 val;
-        u8 *ptr = &val;
-        if (GetMonData(&gPlayerParty[i], MON_DATA_SANITY_HAS_SPECIES)
-         && !GetMonData(&gPlayerParty[i], MON_DATA_SANITY_IS_EGG)
-         && !GetMonData(&gPlayerParty[i], MON_DATA_CHAMPION_RIBBON))
+        struct Pokemon *mon = &gPlayerParty[i];
+        if (GetMonData(mon, MON_DATA_SANITY_HAS_SPECIES)
+         && !GetMonData(mon, MON_DATA_SANITY_IS_EGG)
+         && !GetMonData(mon, MON_DATA_CHAMPION_RIBBON))
         {
-            *ptr = TRUE;
-            SetMonData(&gPlayerParty[i], MON_DATA_CHAMPION_RIBBON, ptr);
+            u8 val[1] = {TRUE};
+            SetMonData(mon, MON_DATA_CHAMPION_RIBBON, val);
             ribbonGet = TRUE;
         }
     }
@@ -62,7 +61,7 @@ int GameClear(void)
     return 0;
 }
 
-int SetCB2WhiteOut(void)
+bool8 SetCB2WhiteOut(void)
 {
     SetMainCallback2(CB2_WhiteOut);
     return FALSE;
