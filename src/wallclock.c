@@ -909,7 +909,7 @@ static u8 AdvanceClock(u8 taskId, u8 direction)
         }
         break;
     }
-    return 0;
+    return FALSE;
 }
 
 //Updates the clock period (AM/PM) if it needs to change
