@@ -159,7 +159,7 @@ int FldEff_UseRockSmash(void)
     gTasks[taskId].data[8] = HIHALF((u32)FieldMove_RockSmash);
     gTasks[taskId].data[9] = LOHALF((u32)FieldMove_RockSmash);
     IncrementGameStat(GAME_STAT_USED_ROCK_SMASH);
-    return 0;
+    return FALSE;
 }
 
 static void FieldMove_RockSmash(void)
@@ -198,7 +198,7 @@ int FldEff_UseDig(void)
     gTasks[taskId].data[9] = LOHALF((u32)StartDigFieldEffect);
     if (!ShouldDoBrailleDigEffect())
         SetPlayerAvatarTransitionFlags(PLAYER_AVATAR_FLAG_ON_FOOT);
-    return 0;
+    return FALSE;
 }
 
 static void StartDigFieldEffect(void)
