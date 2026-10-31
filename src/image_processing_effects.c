@@ -841,21 +841,21 @@ void ApplyImageProcessingQuantization(struct ImageProcessingContext *context)
 static void SetPresetPalette_PrimaryColors(void)
 {
     gCanvasPalette[0] = RGB_BLACK;
-    gCanvasPalette[1] = RGB2(6, 6, 6);
-    gCanvasPalette[2] = RGB2(29, 29, 29);
-    gCanvasPalette[3] = RGB2(11, 11, 11);
-    gCanvasPalette[4] = RGB2(29, 6, 6);
-    gCanvasPalette[5] = RGB2(6, 29, 6);
-    gCanvasPalette[6] = RGB2(6, 6, 29);
-    gCanvasPalette[7] = RGB2(29, 29, 6);
-    gCanvasPalette[8] = RGB2(29, 6, 29);
-    gCanvasPalette[9] = RGB2(6, 29, 29);
-    gCanvasPalette[10] = RGB2(29, 11, 6);
-    gCanvasPalette[11] = RGB2(11, 29, 6);
-    gCanvasPalette[12] = RGB2(6, 11, 29);
-    gCanvasPalette[13] = RGB2(29, 6, 11);
-    gCanvasPalette[14] = RGB2(6, 29, 11);
-    gCanvasPalette[15] = RGB2(11, 6, 29);
+    gCanvasPalette[1] = RGB(6, 6, 6);
+    gCanvasPalette[2] = RGB(29, 29, 29);
+    gCanvasPalette[3] = RGB(11, 11, 11);
+    gCanvasPalette[4] = RGB(29, 6, 6);
+    gCanvasPalette[5] = RGB(6, 29, 6);
+    gCanvasPalette[6] = RGB(6, 6, 29);
+    gCanvasPalette[7] = RGB(29, 29, 6);
+    gCanvasPalette[8] = RGB(29, 6, 29);
+    gCanvasPalette[9] = RGB(6, 29, 29);
+    gCanvasPalette[10] = RGB(29, 11, 6);
+    gCanvasPalette[11] = RGB(11, 29, 6);
+    gCanvasPalette[12] = RGB(6, 11, 29);
+    gCanvasPalette[13] = RGB(29, 6, 11);
+    gCanvasPalette[14] = RGB(6, 29, 11);
+    gCanvasPalette[15] = RGB(11, 6, 29);
 }
 
 static void SetPresetPalette_BlackAndWhite(void)
