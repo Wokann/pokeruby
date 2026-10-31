@@ -61,14 +61,12 @@ static const struct MapTypeFadePairs sTransitionTypes[] =
     {0, 0, 0, 0, NULL},
 };
 
-// TODO: Make these extracted palettes?
 static const u16 sCaveTransitionPalette_White[] = {RGB_WHITE, RGB_WHITE, RGB_WHITE, RGB_WHITE, RGB_WHITE, RGB_WHITE, RGB_WHITE, RGB_WHITE, RGB_WHITE, RGB_WHITE, RGB_WHITE, RGB_WHITE, RGB_WHITE, RGB_WHITE, RGB_WHITE, RGB_WHITE};
 static const u16 sCaveTransitionPalette_Black[] = {RGB_BLACK, RGB_BLACK, RGB_BLACK, RGB_BLACK, RGB_BLACK, RGB_BLACK, RGB_BLACK, RGB_BLACK, RGB_BLACK, RGB_BLACK, RGB_BLACK, RGB_BLACK, RGB_BLACK, RGB_BLACK, RGB_BLACK, RGB_BLACK};
 
-static const u16 gUnknown_083F808C[] = INCBIN_U16("graphics/misc/83F808C.gbapal");
-static const u16 gUnknown_083F809C[] = INCBIN_U16("graphics/misc/83F809C.gbapal");
-static const u16 sCaveTransitionTilemap[] = INCBIN_U16("graphics/cave_transition/tilemap.bin.lz");
-static const u8 sCaveTransitionTiles[] = INCBIN_U8("graphics/cave_transition/tiles.4bpp.lz");
+static const u16 sCaveTransitionPalette_Enter[] = INCBIN_U16("graphics/cave_transition/enter.gbapal");
+static const u32 sCaveTransitionTilemap[] = INCBIN_U32("graphics/cave_transition/tilemap.bin.lz");
+static const u32 sCaveTransitionTiles[] = INCBIN_U32("graphics/cave_transition/tiles.4bpp.lz");
 
 #if DEBUG
 
@@ -221,7 +219,7 @@ static void sub_810CE78(u8 taskId)
     LZ77UnCompVram(sCaveTransitionTiles, BG_CHAR_ADDR(3));
     LZ77UnCompVram(sCaveTransitionTilemap, BG_SCREEN_ADDR(31));
     LoadPalette(sCaveTransitionPalette_White, BG_PLTT_ID(14), PLTT_SIZE_4BPP);
-    LoadPalette(gUnknown_083F809C, BG_PLTT_ID(14), PLTT_SIZEOF(8));
+    LoadPalette(&sCaveTransitionPalette_Enter[8], BG_PLTT_ID(14), PLTT_SIZEOF(8));
     REG_BLDCNT = BLDCNT_TGT1_BG0
                  | BLDCNT_EFFECT_BLEND
                  | BLDCNT_TGT2_BG1
@@ -272,7 +270,7 @@ static void sub_810CF5C(u8 taskId)
     if (count < 8)
     {
         gTasks[taskId].data[2]++;
-        LoadPalette(&gUnknown_083F809C[count], BG_PLTT_ID(14), PLTT_SIZEOF(8) - PLTT_SIZEOF(count));
+        LoadPalette(&sCaveTransitionPalette_Enter[8 + count], BG_PLTT_ID(14), PLTT_SIZEOF(8) - PLTT_SIZEOF(count));
     }
     else
     {
@@ -332,7 +330,7 @@ static void sub_810D0C4(u8 taskId)
     {
         gTasks[taskId].data[2]++;
         gTasks[taskId].data[2]++;
-        LoadPalette(&gUnknown_083F808C[15 - count], BG_PLTT_ID(14), PLTT_SIZEOF(count + 1));
+        LoadPalette(&sCaveTransitionPalette_Enter[15 - count], BG_PLTT_ID(14), PLTT_SIZEOF(count + 1));
     }
     else
     {
