@@ -116,9 +116,9 @@ static void CB2_SaveFailedScreen(void)
         DmaFill16(3, 0, VRAM, VRAM_SIZE);
         DmaFill32(3, 0, OAM, OAM_SIZE);
         DmaFill16(3, 0, PLTT, PLTT_SIZE);
-        LZ77UnCompVram(&gBirchBagGrass_Gfx, (void *)VRAM);
-        LZ77UnCompVram(&gBirchBagTilemap, BG_SCREEN_ADDR(6));
-        LZ77UnCompVram(&gBirchGrassTilemap, BG_SCREEN_ADDR(7));
+        LZ77UnCompVram(gBirchBagGrass_Gfx, (void *)VRAM);
+        LZ77UnCompVram(gBirchBagTilemap, BG_SCREEN_ADDR(6));
+        LZ77UnCompVram(gBirchGrassTilemap, BG_SCREEN_ADDR(7));
         LZ77UnCompVram(&sSaveFailedClockGfx, (void *)(OBJ_VRAM0 + 0x20));
         ResetSpriteData();
         ResetTasks();
