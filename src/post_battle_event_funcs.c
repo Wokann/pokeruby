@@ -65,5 +65,5 @@ int GameClear(void)
 int SetCB2WhiteOut(void)
 {
     SetMainCallback2(CB2_WhiteOut);
-    return 0;
+    return FALSE;
 }
