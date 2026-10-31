@@ -3656,13 +3656,13 @@ extern const u32 gBattleAnimBgTilemap_SurfContest[];
 
 extern const u8 gUnknown_08E964B8[];
 
-extern const u8 gRouletteMenu_Gfx[];
-extern const u8 gRouletteWheel_Gfx[];
+extern const u32 gRouletteMenu_Gfx[];
+extern const u32 gRouletteWheel_Gfx[];
 extern const u32 gRouletteCenter_Gfx[];
 extern const u32 gRouletteHeaders_Gfx[];
-extern const u8 gRouletteCredit_Gfx[];
-extern const u8 gRouletteNumbers_Gfx[];
-extern const u8 gRouletteMultiplier_Gfx[];
+extern const u32 gRouletteCredit_Gfx[];
+extern const u32 gRouletteNumbers_Gfx[];
+extern const u32 gRouletteMultiplier_Gfx[];
 
 extern const u8 gDecoration10000_Gfx[];
 
