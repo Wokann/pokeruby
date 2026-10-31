@@ -20,16 +20,12 @@
 #include "constants/map_types.h"
 #include "constants/songs.h"
 
-EWRAM_DATA struct MapPosition gPlayerFacingPosition = {0};
-
 static void Task_DoFieldMove_Init(u8 taskId);
 static void Task_DoFieldMove_ShowMonAfterPose(u8 taskId);
 static void Task_DoFieldMove_WaitForMon(u8 taskId);
 static void Task_DoFieldMove_RunFunc(u8 taskId);
 static void sub_810B53C(void);
 static void FieldMove_RockSmash(void);
-static void sub_810B5D8(void);
-static void StartDigFieldEffect(void);
 
 bool8 CheckObjectGraphicsInFrontOfPlayer(u8 graphicsId)
 {
@@ -152,7 +148,7 @@ static void sub_810B53C(void)
     ScriptContext_SetupScript(EventScript_UseRockSmash);
 }
 
-int FldEff_UseRockSmash(void)
+bool8 FldEff_UseRockSmash(void)
 {
     u8 taskId = CreateFieldMoveTask();
 
@@ -167,52 +163,4 @@ static void FieldMove_RockSmash(void)
     PlaySE(SE_M_ROCK_THROW);
     FieldEffectActiveListRemove(FLDEFF_USE_ROCK_SMASH);
     ScriptContext_Enable();
-}
-
-bool8 SetUpFieldMove_Dig(void)
-{
-    if (CanUseDigOrEscapeRopeOnCurMap() == TRUE)
-    {
-        gFieldCallback = FieldCallback_PrepareFadeInFromMenu;
-        gPostMenuFieldCallback = sub_810B5D8;
-        return TRUE;
-    }
-    else
-    {
-        return FALSE;
-    }
-}
-
-static void sub_810B5D8(void)
-{
-    Overworld_ResetStateAfterDigEscRope();
-    FieldEffectStart(FLDEFF_USE_DIG);
-    gFieldEffectArguments[0] = gLastFieldPokeMenuOpened;
-}
-
-int FldEff_UseDig(void)
-{
-    u8 taskId = CreateFieldMoveTask();
-
-    gTasks[taskId].data[8] = HIHALF((u32)StartDigFieldEffect);
-    gTasks[taskId].data[9] = LOHALF((u32)StartDigFieldEffect);
-    if (!ShouldDoBrailleDigEffect())
-        SetPlayerAvatarTransitionFlags(PLAYER_AVATAR_FLAG_ON_FOOT);
-    return FALSE;
-}
-
-static void StartDigFieldEffect(void)
-{
-    u8 taskId;
-
-    FieldEffectActiveListRemove(FLDEFF_USE_DIG);
-    if (ShouldDoBrailleDigEffect())
-    {
-        DoBrailleDigEffect();
-    }
-    else
-    {
-        taskId = CreateTask(Task_UseDigEscapeRopeOnField, 8);
-        gTasks[taskId].data[0] = 0;
-    }
 }

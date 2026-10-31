@@ -25,6 +25,8 @@
 #include "text.h"
 #include "sprite.h"
 
+EWRAM_DATA struct MapPosition gPlayerFacingPosition = {0};
+
 static const u8 sSecretPowerCave_Gfx[] = INCBIN_U8("graphics/field_effects/pics/secret_power_cave.4bpp");
 static const u8 sFiller[32] = {0};
 static const u16 sSecretPowerCave_Pal[] = INCBIN_U16("graphics/field_effects/palettes/secret_power_cave.gbapal");
