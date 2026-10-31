@@ -43,9 +43,9 @@ extern const struct CompressedSpritePalette gPokeblockCase_SpritePal;
 
 void CB2_InitPokeblockMenu(void);
 u8 CreatePokeblockCaseSprite(s16 x, s16 y, u8 subpriority);
-u8 GetHighestPokeblocksFlavorLevel(struct Pokeblock *pokeblock);
+u8 GetHighestPokeblocksFlavorLevel(const struct Pokeblock *pokeblock);
 s16 GetPokeblockData(const struct Pokeblock *pokeblock, u8 field);
-u8 GetPokeblocksFeel(struct Pokeblock *pokeblock);
+u8 GetPokeblocksFeel(const struct Pokeblock *pokeblock);
 void sub_810BA7C(u8 caseId);
 void OpenPokeblockCaseInBattle(void);
 void OpenPokeblockCaseOnFeeder(void);
@@ -54,7 +54,7 @@ s8 GetFirstFreePokeblockSlot(void);
 bool8 TryClearPokeblock(u8 pokeblockIdx);
 s16 PokeblockGetGain(u8 nature, const struct Pokeblock *pokeblock);
 bool8 CopyMonFavoritePokeblockName(u8 nature, u8 *dest);
-void PokeblockCopyName(struct Pokeblock *pokeblock, u8 *dest);
+void PokeblockCopyName(const struct Pokeblock *pokeblock, u8 *dest);
 void PreparePokeblockFeedScene(void);
 bool8 AddPokeblock(const struct Pokeblock *pokeblock);
 
