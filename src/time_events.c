@@ -107,7 +107,7 @@ void WaitWeather(void)
 
 void InitBirchState(void)
 {
-    *(u16 *)GetVarPointer(VAR_BIRCH_STATE) = 0;
+    *GetVarPointer(VAR_BIRCH_STATE) = 0;
 }
 
 void UpdateBirchState(u16 days)
