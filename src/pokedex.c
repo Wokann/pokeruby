@@ -150,7 +150,8 @@ enum
     PAGE_SCREEN,
     AREA_SCREEN,
     CRY_SCREEN,
-    SIZE_SCREEN
+    SIZE_SCREEN,
+    SCREEN_COUNT
 };
 
 struct SearchOptionText
@@ -1271,7 +1272,7 @@ static void ResetPokedexView(struct PokedexView *pokedexView)
     pokedexView->scrollMonIncrement = 0;
     pokedexView->maxScrollTimer = 0;
     pokedexView->scrollSpeed = 0;
-    for (i = 0; i < 4; i++)
+    for (i = 0; i < ARRAY_COUNT(pokedexView->unkArr1); i++)
         pokedexView->unkArr1[i] = 0;
     pokedexView->currentPage = PAGE_MAIN;
     pokedexView->currentPageBackup = PAGE_MAIN;
@@ -1281,9 +1282,9 @@ static void ResetPokedexView(struct PokedexView *pokedexView)
     pokedexView->menuIsOpen = FALSE;
     pokedexView->menuCursorPos = 0;
     pokedexView->menuY = 0;
-    for (i = 0; i < 8; i++)
+    for (i = 0; i < ARRAY_COUNT(pokedexView->unkArr2); i++)
         pokedexView->unkArr2[i] = 0;
-    for (i = 0; i < 8; i++)
+    for (i = 0; i < ARRAY_COUNT(pokedexView->unkArr3); i++)
         pokedexView->unkArr3[i] = 0;
 }
 
@@ -1544,8 +1545,8 @@ static void Task_HandlePokedexStartMenuInput(u8 taskId)
 
 static void Task_OpenInfoScreenAfterMonMovement(u8 taskId)
 {
-    if (gSprites[sPokedexView->selectedMonSpriteId].x == 48
-     && gSprites[sPokedexView->selectedMonSpriteId].y == 56)
+    if (gSprites[sPokedexView->selectedMonSpriteId].x == MON_PAGE_X
+     && gSprites[sPokedexView->selectedMonSpriteId].y == MON_PAGE_Y)
     {
         sPokedexView->currentPageBackup = sPokedexView->currentPage;
         gTasks[taskId].tLoadScreenTaskId = LoadInfoScreen(&sPokedexView->pokedexList[sPokedexView->selectedPokemon], sPokedexView->selectedMonSpriteId);
@@ -1740,8 +1741,8 @@ static void Task_HandleSearchResultsStartMenuInput(u8 taskId)
 
 static void Task_OpenSearchResultsInfoScreenAfterMonMovement(u8 taskId)
 {
-    if (gSprites[sPokedexView->selectedMonSpriteId].x == 48
-     && gSprites[sPokedexView->selectedMonSpriteId].y == 56)
+    if (gSprites[sPokedexView->selectedMonSpriteId].x == MON_PAGE_X
+     && gSprites[sPokedexView->selectedMonSpriteId].y == MON_PAGE_Y)
     {
         sPokedexView->currentPageBackup = sPokedexView->currentPage;
         gTasks[taskId].tLoadScreenTaskId = LoadInfoScreen(&sPokedexView->pokedexList[sPokedexView->selectedPokemon], sPokedexView->selectedMonSpriteId);
@@ -2065,7 +2066,7 @@ static void CreateMonListEntry(u8 position, u16 b, u16 screenBase)
                 else
                 {
                     CreateMonDexNum(entryNum, 0x12, i * 2, screenBase);
-                    CreateCaughtBall(0, 0x11, i * 2, screenBase);
+                    CreateCaughtBall(FALSE, 0x11, i * 2, screenBase);
                     CreateMonName(0, 0x17, i * 2);
                 }
             }
@@ -2091,7 +2092,7 @@ static void CreateMonListEntry(u8 position, u16 b, u16 screenBase)
             else
             {
                 CreateMonDexNum(entryNum, 0x12, sPokedexView->listVOffset * 2, screenBase);
-                CreateCaughtBall(0, 0x11, sPokedexView->listVOffset * 2, screenBase);
+                CreateCaughtBall(FALSE, 0x11, sPokedexView->listVOffset * 2, screenBase);
                 CreateMonName(0, 0x17, sPokedexView->listVOffset * 2);
             }
         }
@@ -2099,8 +2100,8 @@ static void CreateMonListEntry(u8 position, u16 b, u16 screenBase)
     case 2:
         entryNum = b + 5;
         vOffset = sPokedexView->listVOffset + 10;
-        if (vOffset > 15)
-            vOffset -= 16;
+        if (vOffset > LIST_SCROLL_STEP - 1)
+            vOffset -= LIST_SCROLL_STEP;
         if (entryNum < 0 || entryNum >= NATIONAL_DEX_COUNT || sPokedexView->pokedexList[entryNum].dexNum == 0xFFFF)
             ClearMonListEntry(0x11, vOffset * 2, screenBase);
         else
@@ -2115,7 +2116,7 @@ static void CreateMonListEntry(u8 position, u16 b, u16 screenBase)
             else
             {
                 CreateMonDexNum(entryNum, 0x12, vOffset * 2, screenBase);
-                CreateCaughtBall(0, 0x11, vOffset * 2, screenBase);
+                CreateCaughtBall(FALSE, 0x11, vOffset * 2, screenBase);
                 CreateMonName(0, 0x17, vOffset * 2);
             }
         }
@@ -2337,7 +2338,7 @@ static u16 TryDoPokedexScroll(u16 selectedMon, u16 b)
                 sPokedexView->pokeBallRotation += LIST_SCROLL_STEP * (selectedMon - startingPos);
                 ClearMonSprites();
                 CreateMonSpritesAtPos(selectedMon, 0xE);
-                PlaySE(0x6D);
+                PlaySE(SE_DEX_PAGE);
             }
             //_0808E53C
             else if (JOY_NEW(DPAD_RIGHT) && (selectedMon < sPokedexView->pokemonListCount - 1))
@@ -2348,7 +2349,7 @@ static u16 TryDoPokedexScroll(u16 selectedMon, u16 b)
                 sPokedexView->pokeBallRotation += (selectedMon - startingPos) * LIST_SCROLL_STEP;
                 ClearMonSprites();
                 CreateMonSpritesAtPos(selectedMon, 0xE);
-                PlaySE(0x6D);
+                PlaySE(SE_DEX_PAGE);
             }
           _0808E5A2:
             if (scrollDir == 0)
@@ -2365,7 +2366,7 @@ static u16 TryDoPokedexScroll(u16 selectedMon, u16 b)
             CreateScrollingPokemonSprite(2, selectedMon);
             //goto _0808E60E
             CreateMonListEntry(2, selectedMon, b);
-            PlaySE(0x6C);
+            PlaySE(SE_DEX_SCROLL);
             goto _0808E5A2;
         }
     }
@@ -2377,7 +2378,7 @@ static u16 TryDoPokedexScroll(u16 selectedMon, u16 b)
         CreateScrollingPokemonSprite(1, selectedMon);
         //_0808E60E
         CreateMonListEntry(1, selectedMon, b);
-        PlaySE(0x6C);
+        PlaySE(SE_DEX_SCROLL);
         goto _0808E5A2;
     }
     //_0808E628
@@ -2429,12 +2430,12 @@ static bool8 TryDoInfoScreenScroll(void)
         }
 
         if (sPokedexView->selectedPokemon == selectedPokemon)
-            return 0;
+            return FALSE;
         else
         {
             sPokedexView->selectedPokemon = selectedPokemon;
             sPokedexView->pokeBallRotation -= LIST_SCROLL_STEP;
-            return 1;
+            return TRUE;
         }
     }
     else if (JOY_NEW(DPAD_DOWN) && selectedPokemon < sPokedexView->pokemonListCount - 1)
@@ -2452,15 +2453,15 @@ static bool8 TryDoInfoScreenScroll(void)
         }
 
         if (sPokedexView->selectedPokemon == selectedPokemon)
-            return 0;
+            return FALSE;
         else
         {
             sPokedexView->selectedPokemon = selectedPokemon;
             sPokedexView->pokeBallRotation += LIST_SCROLL_STEP;
-            return 1;
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
 static u8 ClearMonSprites(void)
@@ -2475,7 +2476,7 @@ static u8 ClearMonSprites(void)
             sPokedexView->monSpriteIds[i] = 0xFFFF;
         }
     }
-    return 0;
+    return FALSE;
 }
 
 static u16 GetPokemonSpriteToDisplay(u16 species)
@@ -2520,7 +2521,7 @@ static void CreateInterfaceSprites(u8 page)
     spriteId = CreateSprite(&sScrollArrowSpriteTemplate, 184, 4, 0);
     gSprites[spriteId].sIsDownArrow = FALSE;
 
-    spriteId = CreateSprite(&sScrollArrowSpriteTemplate, 184, 156, 0);
+    spriteId = CreateSprite(&sScrollArrowSpriteTemplate, 184, DISPLAY_HEIGHT - 4, 0);
     gSprites[spriteId].sIsDownArrow = TRUE;
     gSprites[spriteId].vFlip = TRUE;
 
@@ -2537,13 +2538,13 @@ static void CreateInterfaceSprites(u8 page)
     spriteId = CreateSprite(&sInterfaceTextSpriteTemplate, 48, 158, 0);
     StartSpriteAnim(&gSprites[spriteId], 1);
 
-    spriteId = CreateSprite(&sRotatingPokeBallSpriteTemplate, 0, 80, 2);
+    spriteId = CreateSprite(&sRotatingPokeBallSpriteTemplate, 0, DISPLAY_HEIGHT / 2, 2);
     gSprites[spriteId].oam.affineMode = ST_OAM_AFFINE_NORMAL;
     gSprites[spriteId].oam.matrixNum = 30;
     gSprites[spriteId].data[0] = 0x1E;
     gSprites[spriteId].data[1] = 0;
 
-    spriteId = CreateSprite(&sRotatingPokeBallSpriteTemplate, 0, 80, 2);
+    spriteId = CreateSprite(&sRotatingPokeBallSpriteTemplate, 0, DISPLAY_HEIGHT / 2, 2);
     gSprites[spriteId].oam.affineMode = ST_OAM_AFFINE_NORMAL;
     gSprites[spriteId].oam.matrixNum = 31;
     gSprites[spriteId].data[0] = 0x1F;
@@ -2622,19 +2623,19 @@ static void SpriteCB_SeenOwnInfo(struct Sprite *sprite)
 static void SpriteCB_MoveMonForInfoScreen(struct Sprite *sprite)
 {
     sprite->oam.priority = 0;
-    sprite->oam.affineMode = 0;
+    sprite->oam.affineMode = ST_OAM_AFFINE_OFF;
     sprite->x2 = 0;
     sprite->y2 = 0;
-    if (sprite->x != 48 || sprite->y != 56)
+    if (sprite->x != MON_PAGE_X || sprite->y != MON_PAGE_Y)
     {
-        if (sprite->x > 48)
+        if (sprite->x > MON_PAGE_X)
             sprite->x--;
-        if (sprite->x < 48)
+        if (sprite->x < MON_PAGE_X)
             sprite->x++;
 
-        if (sprite->y > 56)
+        if (sprite->y > MON_PAGE_Y)
             sprite->y--;
-        if (sprite->y < 56)
+        if (sprite->y < MON_PAGE_Y)
             sprite->y++;
     }
     else
@@ -2717,7 +2718,7 @@ static void SpriteCB_ScrollArrow(struct Sprite *sprite)
         }
         sprite->y2 = gSineTable[r0] / 64;
         sprite->data[2] = sprite->data[2] + 8;
-        if (sPokedexView->menuIsOpen == FALSE && sPokedexView->menuY == 0 && sprite->invisible == 0)
+        if (sPokedexView->menuIsOpen == FALSE && sPokedexView->menuY == 0 && sprite->invisible == FALSE)
             sprite->invisible = FALSE;
         else
             sprite->invisible = TRUE;
@@ -3423,7 +3424,7 @@ static void HighlightScreenSelectBarItem(u8 selectedScreen, u16 b)
     u32 r6;
     register u8 r7;
 
-    for (i = 0; i < 4; i++)
+    for (i = 0; i < SCREEN_COUNT; i++)
     {
         r7 = i * 5 + 1;
         r6 = 0x4000;
@@ -3886,14 +3887,14 @@ static void Task_ExitCaughtMonPage(u8 taskId)
 
 static void SpriteCB_SlideCaughtMonToCenter(struct Sprite *sprite)
 {
-    if (sprite->x < 0x78)
+    if (sprite->x < DISPLAY_WIDTH / 2)
         sprite->x += 2;
-    if (sprite->x > 0x78)
+    if (sprite->x > DISPLAY_WIDTH / 2)
         sprite->x -= 2;
 
-    if (sprite->y < 0x50)
+    if (sprite->y < DISPLAY_HEIGHT / 2)
         sprite->y += 1;
-    if (sprite->y > 0x50)
+    if (sprite->y > DISPLAY_HEIGHT / 2)
         sprite->y -= 1;
 }
 
