@@ -4,7 +4,6 @@
 
 static u8 RouletteFlash_FadePalette(struct RouletteFlashPalette *);
 static u8 RouletteFlash_FlashPalette(struct RouletteFlashPalette *);
-u8 RouletteFlash_Remove(struct RouletteFlashUtil *, u8);
 
 void RouletteFlash_Reset(struct RouletteFlashUtil *flash)
 {
@@ -15,7 +14,7 @@ void RouletteFlash_Reset(struct RouletteFlashUtil *flash)
 
 u8 RouletteFlash_Add(struct RouletteFlashUtil *flash, u8 id, const struct RouletteFlashSettings *settings)
 {
-    if (!(id < ARRAY_COUNT(flash->palettes)) || (flash->palettes[id].available))
+    if (id >= ARRAY_COUNT(flash->palettes) || flash->palettes[id].available)
         return 0xFF;
 
     flash->palettes[id].settings.color = settings->color;
@@ -34,15 +33,17 @@ u8 RouletteFlash_Add(struct RouletteFlashUtil *flash, u8 id, const struct Roulet
         flash->palettes[id].colorDelta = -1;
     else
         flash->palettes[id].colorDelta = 1;
+
     return id;
 }
 
-u8 RouletteFlash_Remove(struct RouletteFlashUtil *flash, u8 id)
+static u8 UNUSED RouletteFlash_Remove(struct RouletteFlashUtil *flash, u8 id)
 {
     if (id >= ARRAY_COUNT(flash->palettes))
         return 0xFF;
     if (!flash->palettes[id].available)
         return 0xFF;
+
     memset(&flash->palettes[id], 0, sizeof(flash->palettes[id]));
     return id;
 }
@@ -109,16 +110,17 @@ static u8 RouletteFlash_FadePalette(struct RouletteFlashPalette *pal)
 static u8 RouletteFlash_FlashPalette(struct RouletteFlashPalette *pal)
 {
     u8 i = 0;
-
     switch (pal->state)
     {
     case 1:
-        for (i = 0; i < pal->settings.numColors; i++)
+        // Flash to color
+        for (; i < pal->settings.numColors; i++)
             gPlttBufferFaded[pal->settings.paletteOffset + i] = pal->settings.color;
         pal->state++;
         break;
     case 2:
-        for (i = 0; i < pal->settings.numColors; i++)
+        // Restore to original color
+        for (; i < pal->settings.numColors; i++)
             gPlttBufferFaded[pal->settings.paletteOffset + i] = gPlttBufferUnfaded[pal->settings.paletteOffset + i];
         pal->state--;
         break;
@@ -194,14 +196,16 @@ void RouletteFlash_Stop(struct RouletteFlashUtil *flash, u16 flags)
             }
         }
     }
+
     if (flags == 0xFFFF)
     {
+        // Stopped all
         flash->enabled = 0;
         flash->flags = 0;
     }
     else
     {
-        flash->flags = flash->flags & ~flags;
+        flash->flags &= ~flags;
     }
 }
 void FillTilemapRect(u16 *dest, u16 value, u8 left, u8 top, u8 width, u8 height)
