@@ -19,7 +19,7 @@
 #include "event_object_movement.h"
 #include "scanline_effect.h"
 #include "event_data.h"
-#include "cable_car_util.h"
+#include "palette_util.h"
 #include "constants/event_objects.h"
 #include "constants/weather.h"
 #include "constants/event_object_movement.h"
