@@ -1079,7 +1079,7 @@ static void InitContestResources(void)
     }
 
     memset(&eContestAppealResults, 0, sizeof(eContestAppealResults));
-    memset(eContestAI, 0, sizeof(struct ContestAIInfo));
+    eContestAI = (struct ContestAIInfo){};
     memset(&eContestExcitement, 0, sizeof(eContestExcitement));
     memset(eContestGfxState, 0, CONTESTANT_COUNT * sizeof(*eContestGfxState));
     if (!(gLinkContestFlags & LINK_CONTEST_FLAG_IS_LINK))
