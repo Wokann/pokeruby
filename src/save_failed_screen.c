@@ -63,7 +63,7 @@ static const u8 sClockFrames[8][3] =
 };
 
 static const u8 sSaveFailedClockPal[] = INCBIN_U8("graphics/misc/clock_small.gbapal");
-static const u8 sSaveFailedClockGfx[] = INCBIN_U8("graphics/misc/clock_small.4bpp.lz");
+static const u32 sSaveFailedClockGfx[] = INCBIN_U32("graphics/misc/clock_small.4bpp.lz");
 
 static void VBlankCB(void);
 static void CB2_SaveFailedScreen(void);
@@ -118,12 +118,12 @@ static void CB2_SaveFailedScreen(void)
         LZ77UnCompVram(gBirchBagGrass_Gfx, (void *)VRAM);
         LZ77UnCompVram(gBirchBagTilemap, BG_SCREEN_ADDR(6));
         LZ77UnCompVram(gBirchGrassTilemap, BG_SCREEN_ADDR(7));
-        LZ77UnCompVram(&sSaveFailedClockGfx, (void *)(OBJ_VRAM0 + 0x20));
+        LZ77UnCompVram(sSaveFailedClockGfx, (void *)(OBJ_VRAM0 + 0x20));
         ResetSpriteData();
         ResetTasks();
         ResetPaletteFade();
-        LoadPalette(&gBirchBagGrass_Pal, BG_PLTT_ID(0), sizeof(gBirchBagGrass_Pal));
-        LoadPalette(&sSaveFailedClockPal, OBJ_PLTT_ID(0), sizeof(sSaveFailedClockPal));
+        LoadPalette(gBirchBagGrass_Pal, BG_PLTT_ID(0), sizeof(gBirchBagGrass_Pal));
+        LoadPalette(sSaveFailedClockPal, OBJ_PLTT_ID(0), sizeof(sSaveFailedClockPal));
         Text_LoadWindowTemplate(&gWindowTemplate_81E6C3C);
         InitMenuWindow(&gMenuTextWindowTemplate);
         Menu_DrawStdWindowFrame(13, CLOCK_WIN_TOP, 16, CLOCK_WIN_TOP + 3); // clock window
@@ -165,7 +165,7 @@ static void CB2_WipeSave(void)
 
     while (gDamagedSaveSectors != 0 && wipeTries < 3) // while there are still attempts left, keep trying to fix the save sectors.
     {
-        if (WipeSectors(gDamagedSaveSectors) != FALSE)
+        if (WipeSectors(gDamagedSaveSectors))
         {
             Menu_DrawStdWindowFrame(1, MSG_WIN_TOP, 28, 19);
             Menu_PrintText(gText_BackupMemoryDamaged, 2, MSG_WIN_TOP + 1);
@@ -257,7 +257,7 @@ static void VBlankCB_UpdateClockGraphics(void)
     gMain.oamBuffer[0].x = 112;
     gMain.oamBuffer[0].y = (CLOCK_WIN_TOP + 1) * 8;
 
-    if (sClockInfo[CLOCK_RUNNING] != FALSE)
+    if (sClockInfo[CLOCK_RUNNING])
     {
         gMain.oamBuffer[0].tileNum = sClockFrames[n][0];
         gMain.oamBuffer[0].matrixNum = (sClockFrames[n][2] << 4) | (sClockFrames[n][1] << 3);
@@ -278,7 +278,7 @@ static bool8 VerifySectorWipe(u16 sector)
     u32 *ptr = (u32 *)&gSharedMem;
     u16 i;
 
-    ReadFlash(sector, 0, ptr, SECTOR_SIZE);
+    ReadFlash(sector, 0, (u8 *)ptr, SECTOR_SIZE);
 
 #if (DEBUG && !(ENGLISH && REVISION == 0))  // Don't verify the sector wipe?
     for (i = 0; i < SECTOR_SIZE / sizeof(u32); i++, ptr++)
@@ -286,7 +286,7 @@ static bool8 VerifySectorWipe(u16 sector)
     return gUnknown_Debug_03004BD0;
 #else
 	for (i = 0; i < SECTOR_SIZE / sizeof(u32); i++, ptr++)
-        if (*ptr != 0)
+        if (*ptr)
             return TRUE;
     return FALSE;
 #endif
