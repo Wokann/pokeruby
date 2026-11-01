@@ -61,7 +61,7 @@ SlateportCity_Pokemart_EnergyGuru:: @ 814BAD0
 SlateportCity_EventScript_EffortRibbonWoman:: @ 814BAE0
 	lock
 	faceplayer
-	bufferleadmonspeciesname 0
+	bufferleadmonspeciesname STR_VAR_1
 	msgbox SlateportCity_Text_OhYourPokemon, MSGBOX_DEFAULT
 	specialvar VAR_RESULT, LeadMonHasEffortRibbon
 	call_if_eq VAR_RESULT, TRUE, SlateportCity_EventScript_MonHasEffortRibbon

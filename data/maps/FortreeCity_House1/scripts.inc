@@ -27,7 +27,7 @@ FortreeCity_House1_EventScript_Trader:: @ 8157E13
 	special CreateInGameTradePokemon
 	special DoInGameTradeScene
 	waitstate
-	bufferspeciesname 0, VAR_0x8009
+	bufferspeciesname STR_VAR_1, VAR_0x8009
 	msgbox FortreeCity_House1_Text_PleaseBeNiceToMon, MSGBOX_DEFAULT
 	setflag FLAG_FORTREE_NPC_TRADE_COMPLETED
 	release
@@ -39,7 +39,7 @@ FortreeCity_House1_EventScript_DeclineTrade:: @ 8157E95
 	end
 
 FortreeCity_House1_EventScript_NotRequestedMon:: @ 8157E9F
-	bufferspeciesname 0, VAR_0x8009
+	bufferspeciesname STR_VAR_1, VAR_0x8009
 	msgbox FortreeCity_House1_Text_ThatMonIsntAMon, MSGBOX_DEFAULT
 	release
 	end

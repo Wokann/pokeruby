@@ -130,7 +130,7 @@ RustboroCity_DevonCorp_2F_EventScript_FossilMonReady:: @ 815764A
 	end
 
 RustboroCity_DevonCorp_2F_EventScript_LileepReady:: @ 8157661
-	bufferspeciesname 1, SPECIES_LILEEP
+	bufferspeciesname STR_VAR_2, SPECIES_LILEEP
 	msgbox RustboroCity_DevonCorp_2F_Text_FossilizedMonBroughtBackToLife, MSGBOX_DEFAULT
 	getpartysize
 	compare VAR_RESULT, PARTY_SIZE
@@ -150,7 +150,7 @@ RustboroCity_DevonCorp_2F_EventScript_LileepReady:: @ 8157661
 	end
 
 RustboroCity_DevonCorp_2F_EventScript_AnorithReady:: @ 81576B4
-	bufferspeciesname 1, SPECIES_ANORITH
+	bufferspeciesname STR_VAR_2, SPECIES_ANORITH
 	msgbox RustboroCity_DevonCorp_2F_Text_FossilizedMonBroughtBackToLife, MSGBOX_DEFAULT
 	getpartysize
 	compare VAR_RESULT, PARTY_SIZE

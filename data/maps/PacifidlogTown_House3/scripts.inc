@@ -27,7 +27,7 @@ PacifidlogTown_House3_EventScript_Trader:: @ 815429E
 	special CreateInGameTradePokemon
 	special DoInGameTradeScene
 	waitstate
-	bufferspeciesname 0, VAR_0x8009
+	bufferspeciesname STR_VAR_1, VAR_0x8009
 	msgbox PacifidlogTown_House3_Text_MonIsSoFluffy, MSGBOX_DEFAULT
 	setflag FLAG_PACIFIDLOG_NPC_TRADE_COMPLETED
 	release
@@ -39,7 +39,7 @@ PacifidlogTown_House3_EventScript_DeclineTrade:: @ 8154320
 	end
 
 PacifidlogTown_House3_EventScript_NotRequestedMon:: @ 815432A
-	bufferspeciesname 0, VAR_0x8009
+	bufferspeciesname STR_VAR_1, VAR_0x8009
 	msgbox PacifidlogTown_House3_Text_ThatsNoMon, MSGBOX_DEFAULT
 	release
 	end
