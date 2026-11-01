@@ -15,6 +15,8 @@ enum
     MAP_NUM = 1, // map number
 };
 
+#define ROAMER (&gSaveBlock1.roamer)
+
 EWRAM_DATA static u8 sLocationHistory[3][2] = {0};
 EWRAM_DATA static u8 sRoamerLocation[2] = {0};
 
@@ -51,7 +53,7 @@ static const u8 sRoamerLocations[][6] =
 
 void ClearRoamerData(void)
 {
-    memset(&gSaveBlock1.roamer, 0, sizeof(gSaveBlock1.roamer));
+    memset(ROAMER, 0, sizeof(*ROAMER));
 }
 
 void ClearRoamerLocationData(void)
@@ -70,21 +72,19 @@ void ClearRoamerLocationData(void)
 
 static void CreateInitialRoamerMon(void)
 {
-    struct Roamer *roamer;
     CreateMon(&gEnemyParty[0], ROAMER_SPECIES, 40, USE_RANDOM_IVS, FALSE, 0, OT_ID_PLAYER_ID, 0);
-    roamer = &gSaveBlock1.roamer;
-    roamer->species = ROAMER_SPECIES;
-    roamer->level = 40;
-    roamer->status = 0;
-    roamer->active = TRUE;
-    roamer->ivs = GetMonData(&gEnemyParty[0], MON_DATA_IVS);
-    roamer->personality = GetMonData(&gEnemyParty[0], MON_DATA_PERSONALITY);
-    roamer->hp = GetMonData(&gEnemyParty[0], MON_DATA_MAX_HP);
-    roamer->cool = GetMonData(&gEnemyParty[0], MON_DATA_COOL);
-    roamer->beauty = GetMonData(&gEnemyParty[0], MON_DATA_BEAUTY);
-    roamer->cute = GetMonData(&gEnemyParty[0], MON_DATA_CUTE);
-    roamer->smart = GetMonData(&gEnemyParty[0], MON_DATA_SMART);
-    roamer->tough = GetMonData(&gEnemyParty[0], MON_DATA_TOUGH);
+    ROAMER->species = ROAMER_SPECIES;
+    ROAMER->level = 40;
+    ROAMER->status = 0;
+    ROAMER->active = TRUE;
+    ROAMER->ivs = GetMonData(&gEnemyParty[0], MON_DATA_IVS);
+    ROAMER->personality = GetMonData(&gEnemyParty[0], MON_DATA_PERSONALITY);
+    ROAMER->hp = GetMonData(&gEnemyParty[0], MON_DATA_MAX_HP);
+    ROAMER->cool = GetMonData(&gEnemyParty[0], MON_DATA_COOL);
+    ROAMER->beauty = GetMonData(&gEnemyParty[0], MON_DATA_BEAUTY);
+    ROAMER->cute = GetMonData(&gEnemyParty[0], MON_DATA_CUTE);
+    ROAMER->smart = GetMonData(&gEnemyParty[0], MON_DATA_SMART);
+    ROAMER->tough = GetMonData(&gEnemyParty[0], MON_DATA_TOUGH);
     sRoamerLocation[MAP_GRP] = ROAMER_MAP_GROUP;
     sRoamerLocation[MAP_NUM] = sRoamerLocations[Random() % NUM_LOCATION_SETS][0];
 }
@@ -111,13 +111,14 @@ void UpdateLocationHistoryForRoamer(void)
 void RoamerMoveToOtherLocationSet(void)
 {
     u8 mapNum = 0;
-    struct Roamer *roamer = &gSaveBlock1.roamer;
 
-    if (!roamer->active)
+    if (!ROAMER->active)
         return;
 
-    sRoamerLocation[MAP_GRP] = mapNum;
+    sRoamerLocation[MAP_GRP] = ROAMER_MAP_GROUP;
 
+    // Choose a location set that starts with a map
+    // different from the roamer's current map
     while (1)
     {
         mapNum = sRoamerLocations[Random() % NUM_LOCATION_SETS][0];
@@ -139,20 +140,23 @@ void RoamerMove(void)
     }
     else
     {
-        struct Roamer *roamer = &gSaveBlock1.roamer;
-
-        if (!roamer->active)
+        if (!ROAMER->active)
             return;
 
         while (locSet < NUM_LOCATION_SETS)
         {
+            // Find the location set that starts with the roamer's current map
             if (sRoamerLocation[MAP_NUM] == sRoamerLocations[locSet][0])
             {
                 u8 mapNum;
                 while (1)
                 {
+                    // Choose a new map (excluding the first) within this set
+                    // Also exclude a map if the roamer was there 2 moves ago
                     mapNum = sRoamerLocations[locSet][(Random() % (NUM_LOCATIONS_PER_SET - 1)) + 1];
-                    if (!(sLocationHistory[2][MAP_GRP] == ROAMER_MAP_GROUP && sLocationHistory[2][MAP_NUM] == mapNum) && mapNum != MAP_NUM(MAP_UNDEFINED))
+                    if (!(sLocationHistory[2][MAP_GRP] == ROAMER_MAP_GROUP
+                       && sLocationHistory[2][MAP_NUM] == mapNum)
+                       && mapNum != MAP_NUM(MAP_UNDEFINED))
                         break;
                 }
                 sRoamerLocation[MAP_NUM] = mapNum;
@@ -165,9 +169,8 @@ void RoamerMove(void)
 
 bool8 IsRoamerAt(u8 mapGroup, u8 mapNum)
 {
-    struct Roamer *roamer = &gSaveBlock1.roamer;
 
-    if (roamer->active && mapGroup == sRoamerLocation[MAP_GRP] && mapNum == sRoamerLocation[MAP_NUM])
+    if (ROAMER->active && mapGroup == sRoamerLocation[MAP_GRP] && mapNum == sRoamerLocation[MAP_NUM])
         return TRUE;
     else
         return FALSE;
@@ -176,15 +179,14 @@ bool8 IsRoamerAt(u8 mapGroup, u8 mapNum)
 void CreateRoamerMonInstance(void)
 {
     struct Pokemon *mon = &gEnemyParty[0];
-    struct Roamer *roamer = &gSaveBlock1.roamer;
-    CreateMonWithIVsPersonality(mon, roamer->species, roamer->level, roamer->ivs, roamer->personality);
-    SetMonData(mon, MON_DATA_STATUS, &roamer->status);
-    SetMonData(mon, MON_DATA_HP, &roamer->hp);
-    SetMonData(mon, MON_DATA_COOL, &roamer->cool);
-    SetMonData(mon, MON_DATA_BEAUTY, &roamer->beauty);
-    SetMonData(mon, MON_DATA_CUTE, &roamer->cute);
-    SetMonData(mon, MON_DATA_SMART, &roamer->smart);
-    SetMonData(mon, MON_DATA_TOUGH, &roamer->tough);
+    CreateMonWithIVsPersonality(mon, ROAMER->species, ROAMER->level, ROAMER->ivs, ROAMER->personality);
+    SetMonData(mon, MON_DATA_STATUS, &ROAMER->status);
+    SetMonData(mon, MON_DATA_HP, &ROAMER->hp);
+    SetMonData(mon, MON_DATA_COOL, &ROAMER->cool);
+    SetMonData(mon, MON_DATA_BEAUTY, &ROAMER->beauty);
+    SetMonData(mon, MON_DATA_CUTE, &ROAMER->cute);
+    SetMonData(mon, MON_DATA_SMART, &ROAMER->smart);
+    SetMonData(mon, MON_DATA_TOUGH, &ROAMER->tough);
 }
 
 bool8 TryStartRoamerEncounter(void)
@@ -202,26 +204,15 @@ bool8 TryStartRoamerEncounter(void)
 
 void UpdateRoamerHPStatus(struct Pokemon *mon)
 {
-    struct Roamer *roamer;
-    u16 hp;
-    u8 status;
-
-    hp = GetMonData(mon, MON_DATA_HP);
-
-    roamer = &gSaveBlock1.roamer;
-    roamer->hp = hp;
-
-    status = GetMonData(mon, MON_DATA_STATUS);
-
-    roamer->status = status;
+    ROAMER->hp = GetMonData(mon, MON_DATA_HP);
+    ROAMER->status = GetMonData(mon, MON_DATA_STATUS);
 
     RoamerMoveToOtherLocationSet();
 }
 
 void SetRoamerInactive(void)
 {
-    struct Roamer *roamer = &gSaveBlock1.roamer;
-    roamer->active = FALSE;
+    ROAMER->active = FALSE;
 }
 
 void GetRoamerLocation(u8 *mapGroup, u8 *mapNum)
