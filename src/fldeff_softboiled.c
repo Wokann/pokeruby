@@ -21,7 +21,6 @@
 
 // extern
 extern u8 gPartyMenuMessage_IsPrinting;
-extern u8 gLastFieldPokeMenuOpened;
 extern u8 gUnknown_0202E8F4;
 
 // Static
