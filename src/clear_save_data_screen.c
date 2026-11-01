@@ -18,7 +18,7 @@ static void Task_ClearSaveDataScreenYesNoChoice(u8);
 static void Task_ClearSaveData(u8);
 static void CB2_ClearSaveDataScreen(void);
 static void VBlankCB_InitClearSaveDataScreen(void);
-static u8 SetupClearSaveDataScreen(void);
+static bool8 SetupClearSaveDataScreen(void);
 static void CB2_FadeAndDoReset(void);
 
 void CB2_InitClearSaveDataScreen(void)
@@ -91,7 +91,7 @@ static void VBlankCB_InitClearSaveDataScreen(void)
     TransferPlttBuffer();
 }
 
-static u8 SetupClearSaveDataScreen(void)
+static bool8 SetupClearSaveDataScreen(void)
 {
     u16 i;
     u16 ime;
@@ -150,14 +150,16 @@ static u8 SetupClearSaveDataScreen(void)
         REG_BG3CNT = BGCNT_PRIORITY(3) | BGCNT_CHARBASE(0) | BGCNT_SCREENBASE(7) | BGCNT_16COLOR | BGCNT_TXT256x256;
         REG_DISPCNT = DISPCNT_MODE_0 | DISPCNT_BG0_ON | DISPCNT_BG3_ON;
         gMain.state = 1;
-        return FALSE;
+        break;
     case 1:
         UpdatePaletteFade();
-        if (gPaletteFade.active)
-            return FALSE;
-        SetMainCallback2(CB2_ClearSaveDataScreen);
-        return TRUE;
+        if (!gPaletteFade.active)
+        {
+            SetMainCallback2(CB2_ClearSaveDataScreen);
+            return TRUE;
+        }
     }
+    return FALSE;
 }
 
 static void CB2_FadeAndDoReset(void)
@@ -171,9 +173,10 @@ static void CB2_FadeAndDoReset(void)
         break;
     case 1:
         UpdatePaletteFade();
-        if (gPaletteFade.active)
-            return;
-        DoSoftReset();
+        if (!gPaletteFade.active)
+        {
+            DoSoftReset();
+        }
         break;
     }
 }
