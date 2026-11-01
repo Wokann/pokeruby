@@ -92,9 +92,9 @@ struct GcmbStruct gMultibootProgramStruct;
 static const u16 sIntroDrops_Pal[] = INCBIN_U16("graphics/intro/scene_1/drops.gbapal");
 static const u16 sIntroLogo_Pal[] = INCBIN_U16("graphics/intro/scene_1/logo.gbapal");
 #if ENGLISH
-static const u8 gIntroDropsLogo_Gfx[] = INCBIN_U8("graphics/intro/scene_1/drops_logo.4bpp.lz");
+static const u32 gIntroDropsLogo_Gfx[] = INCBIN_U32("graphics/intro/scene_1/drops_logo.4bpp.lz");
 #elif GERMAN
-extern const u8 gIntroDropsLogo_Gfx[];
+extern const u32 gIntroDropsLogo_Gfx[];
 #endif
 static const u16 sIntro1Bg_Pal[][16] =
 {
@@ -115,20 +115,20 @@ static const u16 sIntro1Bg_Pal[][16] =
     INCBIN_U16("graphics/intro/scene_1/bg_pal15.gbapal"),
     INCBIN_U16("graphics/intro/scene_1/bg_pal16.gbapal"),
 };
-static const u8 sIntro1Bg0_Tilemap[] = INCBIN_U8("graphics/intro/scene_1/bg0_map.bin.lz");
-static const u8 sIntro1Bg1_Tilemap[] = INCBIN_U8("graphics/intro/scene_1/bg1_map.bin.lz");
-static const u8 sIntro1Bg2_Tilemap[] = INCBIN_U8("graphics/intro/scene_1/bg2_map.bin.lz");
-static const u8 sIntro1Bg3_Tilemap[] = INCBIN_U8("graphics/intro/scene_1/bg3_map.bin.lz");
-static const u8 sIntro1Bg_Gfx[] = INCBIN_U8("graphics/intro/scene_1/bg.4bpp.lz");
+static const u32 sIntro1Bg0_Tilemap[] = INCBIN_U32("graphics/intro/scene_1/bg0_map.bin.lz");
+static const u32 sIntro1Bg1_Tilemap[] = INCBIN_U32("graphics/intro/scene_1/bg1_map.bin.lz");
+static const u32 sIntro1Bg2_Tilemap[] = INCBIN_U32("graphics/intro/scene_1/bg2_map.bin.lz");
+static const u32 sIntro1Bg3_Tilemap[] = INCBIN_U32("graphics/intro/scene_1/bg3_map.bin.lz");
+static const u32 sIntro1Bg_Gfx[] = INCBIN_U32("graphics/intro/scene_1/bg.4bpp.lz");
 static const u16 sIntroPokeball_Pal[] = INCBIN_U16("graphics/intro/scene_3/pokeball.gbapal");
-static const u8 sIntroPokeball_Tilemap[] = INCBIN_U8("graphics/intro/scene_3/pokeball_map.bin.lz");
-static const u8 sIntroPokeball_Gfx[] = INCBIN_U8("graphics/intro/scene_3/pokeball.8bpp.lz");
+static const u32 sIntroPokeball_Tilemap[] = INCBIN_U32("graphics/intro/scene_3/pokeball_map.bin.lz");
+static const u32 sIntroPokeball_Gfx[] = INCBIN_U32("graphics/intro/scene_3/pokeball.8bpp.lz");
 static const u16 sIntroStreaks_Pal[] = INCBIN_U16("graphics/intro/scene_3/streaks.gbapal");
-static const u8 sIntroStreaks_Gfx[] = INCBIN_U8("graphics/intro/scene_3/streaks.4bpp.lz");
-static const u8 sIntroStreaks_Tilemap[] = INCBIN_U8("graphics/intro/scene_3/streaks_map.bin.lz");
+static const u32 sIntroStreaks_Gfx[] = INCBIN_U32("graphics/intro/scene_3/streaks.4bpp.lz");
+static const u32 sIntroStreaks_Tilemap[] = INCBIN_U32("graphics/intro/scene_3/streaks_map.bin.lz");
 static const u16 gIntro3Misc1Palette[] = INCBIN_U16("graphics/intro/intro3_misc1.gbapal");
 static const u16 gIntro3Misc2Palette[] = INCBIN_U16("graphics/intro/intro3_misc2.gbapal");
-static const u8 gIntro3MiscTiles[] = INCBIN_U8("graphics/intro/intro3_misc.4bpp.lz");
+static const u32 gIntro3MiscTiles[] = INCBIN_U32("graphics/intro/intro3_misc.4bpp.lz");
 static const u16 gIntro1EonPalette[] = INCBIN_U16("graphics/intro/scene_1/lati.gbapal");
 static const u32 sIntroLati_Gfx[] = INCBIN_U32("graphics/intro/scene_1/lati.4bpp.lz");
 static const struct OamData sOamData_WaterDrop =
@@ -465,7 +465,7 @@ static const struct SpriteTemplate gSpriteTemplate_840AFF0 =
 };
 static const struct CompressedSpriteSheet sSpriteSheet_WaterDropsAndLogo[] =
 {
-    {(const u32 *)gIntroDropsLogo_Gfx, 0x1400, GFXTAG_DROPS_LOGO},
+    {gIntroDropsLogo_Gfx, 0x1400, GFXTAG_DROPS_LOGO},
     {NULL},
 };
 const struct CompressedSpriteSheet gUnknown_0840B018[] =
@@ -797,7 +797,7 @@ const struct CompressedSpriteSheet gIntro3PokeballGfx_Table[] =
 };
 const struct CompressedSpriteSheet gIntro3MiscGfx_Table[] =
 {
-    {(const u32 *)gIntro3MiscTiles, 0xa00, 2003},
+    {gIntro3MiscTiles, 0xa00, 2003},
     {NULL},
 };
 const struct CompressedSpritePalette gInterfacePokeballPal_Table[] =
@@ -874,7 +874,7 @@ static void MainCB2_Intro(void)
     AnimateSprites();
     BuildOamBuffer();
     UpdatePaletteFade();
-    if (gMain.newKeys && !gPaletteFade.active)
+    if (gMain.newKeys != 0 && !gPaletteFade.active)
         SetMainCallback2(MainCB2_EndIntro);
     else if (gIntroFrameCounter != -1)
         gIntroFrameCounter++;
@@ -1187,7 +1187,6 @@ static void Task_Scene2_CreateSprites(u8 taskId)
 
 static void Task_Scene2_BikeRide(u8 taskId)
 {
-    s16 a;
     u16 offset;
 
     if (gIntroFrameCounter > 1823)
@@ -1208,9 +1207,7 @@ static void Task_Scene2_BikeRide(u8 taskId)
     if (gIntroFrameCounter == TIMER_PLAYER_EXIT)
         gSprites[gTasks[taskId].tPlayerSpriteId].sState = 4;
 
-    //TODO: Clean this up
-    a = (((u16)gTasks[taskId].data[3] << 16) >> 18) & 0x7F;
-    offset = Sin(a, 48);
+    offset = Sin(gTasks[taskId].data[3] >> 2 & 0x7F, 48);
     gIntroCredits_MovingSceneryVOffset = offset;
     if (gTasks[taskId].data[3] < 512)
         gTasks[taskId].data[3]++;
@@ -1348,14 +1345,10 @@ static void task_intro_14(u8 taskId)
 
 static void Task_Scene3_NarrowWindow(u8 taskId)
 {
-    u16 foo = gTasks[taskId].data[0];
-
     if (gTasks[taskId].data[0] != NARROW_HEIGHT)
     {
-        u32 bar; //needed to match for some reason
-
         gTasks[taskId].data[0] += 4;
-        REG_WIN0V = (gTasks[taskId].data[0] * 256) - (bar = foo - 0x9C);
+        REG_WIN0V = (gTasks[taskId].data[0] * 256) - (gTasks[taskId].data[0] - DISPLAY_HEIGHT);
     }
     else
     {
@@ -2858,9 +2851,6 @@ static void InitIntroMudkipAttackAnim(u8 a)
 static void sub_813EDFC(struct Sprite *sprite)
 {
     u16 foo;
-
-    //I'm not sure why a switch statement was used here.
-    //if (sprite->sState != 1) would have been more appropriate.
     switch (sprite->sState)
     {
     case 0:
@@ -2873,19 +2863,19 @@ static void sub_813EDFC(struct Sprite *sprite)
         sprite->sState = 1;
         //fall through
     case 1:
+        sprite->data[7]++;
+        if (sprite->data[7] & 1)
+        {
+            sprite->invisible = TRUE;
+        }
+        else
+        {
+            sprite->invisible = FALSE;
+            if (sprite->data[1] < 64)
+                sprite->data[1]++;
+        }
+        foo = 256 - gSineTable[(u8)sprite->data[1]] / 2;
+        SetOamMatrix(18, foo, 0, 0, foo);
         break;
     }
-    sprite->data[7]++;
-    if (sprite->data[7] & 1)
-    {
-        sprite->invisible = TRUE;
-    }
-    else
-    {
-        sprite->invisible = FALSE;
-        if (sprite->data[1] < 64)
-            sprite->data[1]++;
-    }
-    foo = 256 - gSineTable[(u8)sprite->data[1]] / 2;
-    SetOamMatrix(18, foo, 0, 0, foo);
 }
