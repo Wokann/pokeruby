@@ -162,7 +162,7 @@ static void CB2_ReturnAndChooseMonToGivePokeblock(void)
     sInfo->pokeblock = sPokeblock;
     sInfo->exitCallback = sExitCallback;
     gPokeblockMonId = GetSelectionIdFromPartyId(gPokeblockMonId);
-    sInfo->monInTopHalf = gPokeblockMonId < 4 ? FALSE : TRUE;
+    sInfo->monInTopHalf = (gPokeblockMonId <= PARTY_SIZE / 2) ? FALSE : TRUE;
     gPokenavStructPtr->unkD162 = 2;
     SetUsePokeblockCallback(LoadUsePokeblockMenu);
     SetMainCallback2(CB2_ReturnToUsePokeblockMenu);
@@ -560,8 +560,8 @@ static void ShowPokeblockResults(void)
     switch (sInfo->mainState)
     {
         case 0:
-            sInfo->mon = &gPlayerParty[0];
-            sInfo->mon = &gPlayerParty[gPokenavStructPtr->unk893c[gPokenavStructPtr->unk87DC].monId];
+            sInfo->mon = gPlayerParty;
+            sInfo->mon += gPokenavStructPtr->unk893c[gPokenavStructPtr->unk87DC].monId;
             DestroyConditionSparkleSprites();
             sInfo->mainState++;
             break;
@@ -653,7 +653,11 @@ static void PrintFirstEnhancement(void)
 {
     BasicInitMenuWindow(&gWindowTemplate_81E709C);
     Menu_DrawStdWindowFrame(0, 16, 29, 19);
-    for (sInfo->condition = 0; sInfo->condition < CONDITION_COUNT && sInfo->enhancements[sInfo->condition] == 0; sInfo->condition++);
+    for (sInfo->condition = 0; sInfo->condition < CONDITION_COUNT; sInfo->condition++)
+    {
+        if (sInfo->enhancements[sInfo->condition] != 0)
+            break;
+    }
     if (sInfo->condition < CONDITION_COUNT)
     {
         BufferEnhancedText(sInfo->stringBuffer, sInfo->condition, sInfo->enhancements[sInfo->condition]);
@@ -707,22 +711,20 @@ static void PrintMenuWindowText(const u8 *message)
 
 static void BufferEnhancedText(u8 *dest, u8 condition, s16 enhancement)
 {
-    if (enhancement)
+    switch (enhancement)
     {
-        // This is a joke.
-        if (enhancement > 0)
-            enhancement = 0;
-
-        if (enhancement < 0)
-            // matches, but can also be a variety of values too
-            { u8 unk = -unk; } // see water.c for a similar behavior
-
+    case 1 ... 32767: // if > 0
+        enhancement = 0;
+        // fallthrough
+    case -32768 ... -1: // if < 0
+        if (enhancement)
+            dest[(u16)enhancement] += 0; // something you can't imagine
         StringCopy(dest, sConditionNames[condition]);
         StringAppend(dest, gText_WasEnhanced);
-    }
-    else
-    {
+        break;
+    case 0:
         StringCopy(dest, gText_NothingChanged);
+        break;
     }
 }
 
@@ -740,13 +742,14 @@ static void AddPokeblockToConditions(struct Pokeblock *pokeblock, struct Pokemon
     u16 i;
     s16 stat;
     u8 data;
+
     if (GetMonData(mon, MON_DATA_SHEEN) != MAX_SHEEN)
     {
         CalculatePokeblockEffectiveness(pokeblock, mon);
-        for (i=0; i<CONDITION_COUNT; i++)
+        for (i = 0; i < CONDITION_COUNT; i++)
         {
             data = GetMonData(mon, sConditionToMonData[i]);
-            stat = data + sInfo->pokeblockStatBoosts[i];
+            stat = data +  sInfo->pokeblockStatBoosts[i];
             if (stat < 0)
                 stat = 0;
             if (stat > MAX_CONDITION)
@@ -754,10 +757,11 @@ static void AddPokeblockToConditions(struct Pokeblock *pokeblock, struct Pokemon
             data = stat;
             SetMonData(mon, sConditionToMonData[i], &data);
         }
-        stat = (u8)GetMonData(mon, MON_DATA_SHEEN);
-        stat = stat + pokeblock->feel;
+
+        stat = (u8)(GetMonData(mon, MON_DATA_SHEEN)) + pokeblock->feel;
         if (stat > MAX_SHEEN)
             stat = MAX_SHEEN;
+
         data = stat;
         SetMonData(mon, MON_DATA_SHEEN, &data);
     }
@@ -779,33 +783,32 @@ static void CalculateConditionEnhancements(void)
 
 static void CalculatePokeblockEffectiveness(struct Pokeblock *pokeblock, struct Pokemon *mon)
 {
-    s8 direction;
-    s8 i;
-    s16 amount;
-    s8 boost;
-    s8 flavor;
+    s8 i, direction, flavor;
+
     sInfo->pokeblockStatBoosts[CONDITION_COOL] = pokeblock->spicy;
     sInfo->pokeblockStatBoosts[CONDITION_TOUGH] = pokeblock->sour;
     sInfo->pokeblockStatBoosts[CONDITION_SMART] = pokeblock->bitter;
     sInfo->pokeblockStatBoosts[CONDITION_CUTE] = pokeblock->sweet;
     sInfo->pokeblockStatBoosts[CONDITION_BEAUTY] = pokeblock->dry;
+
     if (gPokeblockGain > 0)
         direction = 1;
     else if (gPokeblockGain < 0)
         direction = -1;
     else
         return;
-    for (i=0; i<CONDITION_COUNT; i++)
+
+    for (i = 0; i < CONDITION_COUNT; i++)
     {
-        amount = sInfo->pokeblockStatBoosts[i];
-        boost = amount / 10;
+        s16 amount = sInfo->pokeblockStatBoosts[i];
+        s8 boost = amount / 10;
+
         if (amount % 10 >= 5) // round to the nearest
             boost++;
+
         flavor = GetMonFlavorRelation(mon, sConditionToFlavor[i]);
         if (flavor == direction)
-        {
             sInfo->pokeblockStatBoosts[i] += boost * flavor;
-        }
     }
 }
 
@@ -835,15 +838,13 @@ static u8 GetPartyIdFromSelectionId(u8 selectionId)
 
 static u8 GetSelectionIdFromPartyId(u8 partyId)
 {
-    u8 numEggs;
-    u8 i;
-    for (i=0, numEggs=0; i<partyId; i++)
+    u8 i, numEggs;
+    for (i = 0, numEggs = 0; i < partyId; i++)
     {
         if (GetMonData(&gPlayerParty[i], MON_DATA_IS_EGG))
-        {
             numEggs++;
-        }
     }
+
     return partyId - numEggs;
 }
 
@@ -855,7 +856,6 @@ u8 GetPartyIdFromSelectionId_(u8 selectionId)
 static void LoadAndCreateUpDownSprites(void)
 {
     u16 i;
-    u8 spriteId;
     LoadSpriteSheet(&sSpriteSheet_UpDown);
     LoadSpritePalette(&sSpritePalette_UpDown);
     sInfo->numEnhancements = 0;
@@ -863,7 +863,7 @@ static void LoadAndCreateUpDownSprites(void)
     {
         if (sInfo->enhancements[i] != 0)
         {
-            spriteId = CreateSprite(&sSpriteTemplate_UpDown, sUpDownCoordsOnGraph[i][0], sUpDownCoordsOnGraph[i][1], 0);
+            u8 spriteId = CreateSprite(&sSpriteTemplate_UpDown, sUpDownCoordsOnGraph[i][0], sUpDownCoordsOnGraph[i][1], 0);
             if (spriteId != MAX_SPRITES)
             {
                 if (sInfo->enhancements[i] != 0)
@@ -880,11 +880,12 @@ static void LoadAndCreateUpDownSprites(void)
 
 static void SpriteCB_UpDown(struct Sprite *sprite)
 {
-    if (sprite->tTimer <= 5)
+    if (sprite->tTimer < 6)
         sprite->y2 -= 2;
-    else if (sprite->tTimer <= 11)
+    else if (sprite->tTimer < 12)
         sprite->y2 += 2;
-    if ((++sprite->tTimer) > 60)
+
+    if (++sprite->tTimer > 60)
     {
         DestroySprite(sprite);
         sInfo->numEnhancements--;
