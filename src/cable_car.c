@@ -132,11 +132,11 @@ const struct MenuAction gUnkDebug4Menu[] =
 
 #endif
 
-static const u8 sGround_Tilemap[] = INCBIN_U8("graphics/cable_car/ground.bin.lz");
+static const u16 sGround_Tilemap[] = INCBIN_U16("graphics/cable_car/ground.bin.lz");
 
-static const u8 sTrees_Tilemap[] = INCBIN_U8("graphics/cable_car/trees.bin.lz");
+static const u16 sTrees_Tilemap[] = INCBIN_U16("graphics/cable_car/trees.bin.lz");
 
-static const u8 sBgMountains_Tilemap[] = INCBIN_U8("graphics/cable_car/bg_mountains.bin.lz");
+static const u16 sBgMountains_Tilemap[] = INCBIN_U16("graphics/cable_car/bg_mountains.bin.lz");
 
 static const u16 sPylonTop_Tilemap[] = {
     0x3000,
@@ -151,7 +151,7 @@ static const u16 sPylonTop_Tilemap[] = {
     0x3009
 };
 
-static const u8 sPylonPole_Tilemap[] = INCBIN_U8("graphics/cable_car/pylon_pole.bin.lz");
+static const u16 sPylonPole_Tilemap[] = INCBIN_U16("graphics/cable_car/pylon_pole.bin.lz");
 
 static const struct CompressedSpriteSheet sSpriteSheets[] = {
     { gCableCar_Gfx,     0x800, TAG_CABLE_CAR },
@@ -182,7 +182,7 @@ static const struct OamData sOam_Cable = {
     .priority = 2
 };
 
-static const struct SpriteTemplate gSpriteTemplate_8401D40[] =
+static const struct SpriteTemplate sSpriteTemplates_CableCar[] =
 {
     {
         .tileTag = TAG_CABLE_CAR,
@@ -202,15 +202,16 @@ static const struct SpriteTemplate gSpriteTemplate_8401D40[] =
         .affineAnims = gDummySpriteAffineAnimTable,
         .callback = SpriteCB_CableCar,
     },
-    {
-        .tileTag = TAG_CABLE,
-        .paletteTag = TAG_CABLE_CAR,
-        .oam = &sOam_Cable,
-        .anims = gDummySpriteAnimTable,
-        .images = NULL,
-        .affineAnims = gDummySpriteAffineAnimTable,
-        .callback = SpriteCB_Cable,
-    }
+};
+static const struct SpriteTemplate sSpriteTemplate_Cable =
+{
+    .tileTag = TAG_CABLE,
+    .paletteTag = TAG_CABLE_CAR,
+    .oam = &sOam_Cable,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCB_Cable,
 };
 
 #if DEBUG
@@ -429,9 +430,7 @@ static void CB2_CableCar(void)
 
 static void CB2_EndCableCar(void)
 {
-    u8 i;
-
-    i = 0;
+    u8 i = 0;
     SetBgRegs(FALSE);
     gSpriteCoordOffsetX = 0;
     SetCurrentAndNextWeatherNoDelay(WEATHER_NONE);
@@ -454,9 +453,7 @@ static void CB2_EndCableCar(void)
 
 static void Task_CableCar(u8 taskId)
 {
-    u8 i;
-
-    i = 0;
+    u8 i = 0;
     sCableCar->timer++;
     switch (sCableCar->state)
     {
@@ -901,11 +898,11 @@ static void CreateCableCarSprites(void)
                 gSprites[spriteId].sXPos = 0xc8;
                 gSprites[spriteId].sYPos = 0x49;
             }
-            spriteId = CreateSprite(&gSpriteTemplate_8401D40[0], 0xb0, 0x2b, 0x67);
+            spriteId = CreateSprite(&sSpriteTemplates_CableCar[0], 0xb0, 0x2b, 0x67);
             gSprites[spriteId].x2 = gSprites[spriteId].y2 = 0x20;
             gSprites[spriteId].sXPos = 0xb0;
             gSprites[spriteId].sYPos = 0x2b;
-            spriteId = CreateSprite(&gSpriteTemplate_8401D40[1], 0xc8, 0x63, 0x65);
+            spriteId = CreateSprite(&sSpriteTemplates_CableCar[1], 0xc8, 0x63, 0x65);
             gSprites[spriteId].x2 = 8;
             gSprites[spriteId].y2 = 4;
             gSprites[spriteId].sXPos = 0xc8;
@@ -925,11 +922,11 @@ static void CreateCableCarSprites(void)
                 gSprites[spriteId].sXPos = 0x80;
                 gSprites[spriteId].sYPos = 0x27;
             }
-            spriteId = CreateSprite(&gSpriteTemplate_8401D40[0], 0x68, 0x09, 0x67);
+            spriteId = CreateSprite(&sSpriteTemplates_CableCar[0], 0x68, 0x09, 0x67);
             gSprites[spriteId].x2 = gSprites[spriteId].y2 = 0x20;
             gSprites[spriteId].sXPos = 0x68;
             gSprites[spriteId].sYPos = 0x09;
-            spriteId = CreateSprite(&gSpriteTemplate_8401D40[1], 0x80, 0x41, 0x65);
+            spriteId = CreateSprite(&sSpriteTemplates_CableCar[1], 0x80, 0x41, 0x65);
             gSprites[spriteId].x2 = 8;
             gSprites[spriteId].y2 = 4;
             gSprites[spriteId].sXPos = 0x80;
@@ -941,7 +938,7 @@ static void CreateCableCarSprites(void)
     }
     for (i = 0; i < 9; i++)
     {
-        spriteId = CreateSprite(&gSpriteTemplate_8401D40[2], 16 * i + 0x60, 8 * i - 8, 0x68);
+        spriteId = CreateSprite(&sSpriteTemplate_Cable, 16 * i + 0x60, 8 * i - 8, 0x68);
         gSprites[spriteId].x2 = 8;
         gSprites[spriteId].y2 = 8;
     }
@@ -1002,7 +999,7 @@ static void BufferNextGroundSegment(void)
     {
         for (j = 0; j < ARRAY_COUNT(sCableCar->groundTileBuffer[0]); j++)
         {
-            sCableCar->groundTileBuffer[i][j] = *(eCableCar2->groundTilemap + (offset++));
+            sCableCar->groundTileBuffer[i][j] = eCableCar2->groundTilemap[offset++];
             sCableCar->groundTileBuffer[i + 3][j] = eCableCar2->groundTilemap[k];
             sCableCar->groundTileBuffer[i + 6][j] = (eCableCar2->groundTilemap + 0x24)[k];
             k++;
