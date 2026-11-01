@@ -175,8 +175,17 @@ const union AnimCmd *const gSpriteAnimTable_8402D78[] =
     gSpriteAnim_8402D70,
 };
 
-static const struct SpriteSheet sMoveRelearnerSpriteSheet = {sUI_Tiles, sizeof(sUI_Tiles), GFXTAG_UI};
-static const struct SpritePalette sMoveRelearnerPalette = {sUI_Pal, PALTAG_UI};
+static const struct SpriteSheet sMoveRelearnerSpriteSheet =
+{
+    .data = sUI_Tiles,
+    .size = sizeof(sUI_Tiles),
+    .tag = GFXTAG_UI
+};
+static const struct SpritePalette sMoveRelearnerPalette =
+{
+    .data = sUI_Pal,
+    .tag = PALTAG_UI
+};
 
 const struct SpriteTemplate gSpriteTemplate_8402D90 =
 {
@@ -419,7 +428,7 @@ static void DoMoveRelearnerMain(void)
     case MENU_STATE_IDLE_BATTLE_MODE:
         if (!ChangeToContestMoveInfoWindow())
             HandleMoveTutorMenuInput();
-        return;
+        break;
     case MENU_STATE_SETUP_CONTEST_MODE:
         DrawContestMoveInfoHeaders(FALSE);
         DrawMoveSelectionWindow();
