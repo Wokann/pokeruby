@@ -1,4 +1,5 @@
 #include "global.h"
+#include "overworld.h"
 #include "constants/rgb.h"
 #include "event_scripts.h"
 #include "field_effect.h"
@@ -19,8 +20,6 @@ static void StartSweetScentFieldEffect(void);
 static void TrySweetScentEncounter(u8 taskId);
 static void FailSweetScentEncounter(u8 taskId);
 
-extern u8 gLastFieldPokeMenuOpened;
-extern void (*gFieldCallback)(void);
 
 bool8 SetUpFieldMove_SweetScent(void)
 {
