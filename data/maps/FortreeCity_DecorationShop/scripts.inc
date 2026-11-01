@@ -29,9 +29,7 @@ FortreeCity_DecorationShop_PokemartDecor_Desks:: @ 8158284
 	.2byte DECOR_BRICK_DESK
 	.2byte DECOR_CAMP_DESK
 	.2byte DECOR_HARD_DESK
-	.2byte DECOR_NONE
-	release
-	end
+	pokemartlistend
 
 FortreeCity_DecorationShop_EventScript_ClerkChairs:: @ 8158298
 	lock
@@ -53,6 +51,4 @@ FortreeCity_DecorationShop_PokemartDecor_Chairs:: @ 81582B0
 	.2byte DECOR_BRICK_CHAIR
 	.2byte DECOR_CAMP_CHAIR
 	.2byte DECOR_HARD_CHAIR
-	.2byte DECOR_NONE
-	release
-	end
+	pokemartlistend

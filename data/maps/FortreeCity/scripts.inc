@@ -56,30 +56,26 @@ FortreeCity_EventScript_Kecleon:: @ 814C9B3
 	lock
 	faceplayer
 	checkitem ITEM_DEVON_SCOPE, 1
-	compare VAR_RESULT, TRUE
-	goto_if_eq FortreeCity_EventScript_AskUseDevonScope
+	goto_if_eq VAR_RESULT, TRUE, FortreeCity_EventScript_AskUseDevonScope
 	msgbox FortreeCity_Text_SomethingUnseeable, MSGBOX_DEFAULT
 	release
 	end
 
 FortreeCity_EventScript_AskUseDevonScope:: @ 814C9CF
 	msgbox FortreeCity_Text_UnseeableUseDevonScope, MSGBOX_YESNO
-	compare VAR_RESULT, YES
-	goto_if_eq FortreeCity_EventScript_UseDevonScope
+	goto_if_eq VAR_RESULT, YES, FortreeCity_EventScript_UseDevonScope
 	release
 	end
 
 FortreeCity_EventScript_UseDevonScope:: @ 814C9E4
 	msgbox FortreeCity_Text_UsedDevonScopePokemonFled, MSGBOX_DEFAULT
 	closemessage
-	applymovement VAR_LAST_TALKED, Movement_KecleonAppears
-	waitmovement LOCALID_NONE
+	applywaitmovement VAR_LAST_TALKED, Movement_KecleonAppears
 	waitse
 	playmoncry SPECIES_KECLEON, CRY_MODE_ENCOUNTER
 	delay 40
 	waitmoncry
-	applymovement VAR_LAST_TALKED, FortreeCity_Movement_KecleonFlee
-	waitmovement LOCALID_NONE
+	applywaitmovement VAR_LAST_TALKED, FortreeCity_Movement_KecleonFlee
 	removeobject VAR_LAST_TALKED
 	setflag FLAG_KECLEON_FLED_FORTREE
 	release
