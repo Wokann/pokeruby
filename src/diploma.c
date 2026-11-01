@@ -25,8 +25,8 @@ static const u16 sDiplomaPalettes[][16] =
     INCBIN_U16("graphics/diploma/hoenn.gbapal"),
 };
 
-static const u8 sDiplomaTilemap[] = INCBIN_U8("graphics/diploma/tilemap.bin.lz");
-static const u8 sDiplomaTiles[] = INCBIN_U8("graphics/diploma/tiles.4bpp.lz");
+static const u32 sDiplomaTilemap[] = INCBIN_U32("graphics/diploma/tilemap.bin.lz");
+static const u32 sDiplomaTiles[] = INCBIN_U32("graphics/diploma/tiles.4bpp.lz");
 
 static void VBlankCB(void)
 {
