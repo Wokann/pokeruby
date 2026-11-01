@@ -378,7 +378,7 @@ static void DoHitAnimBlinkSpriteEffect(void)
     }
     else
     {
-        if (((u16)gSprites[spriteId].data[1] % 4) == 0)
+        if ((gSprites[spriteId].data[1] % 4) == 0)
             gSprites[spriteId].invisible ^= 1;
         gSprites[spriteId].data[1]++;
     }
@@ -1115,9 +1115,8 @@ static void WallyHandleMoveAnimation(void)
     gWeatherMoveAnim = gBattleBufferA[gActiveBattler][12] | (gBattleBufferA[gActiveBattler][13] << 8);
     gAnimDisableStructPtr = (struct DisableStruct *)&gBattleBufferA[gActiveBattler][16];
     gTransformedPersonalities[gActiveBattler] = gAnimDisableStructPtr->transformedMonPersonality;
-    if (IsMoveWithoutAnimation(move, gAnimMoveTurn) != FALSE)
+    if (IsMoveWithoutAnimation(move, gAnimMoveTurn)) // always returns FALSE
     {
-        // Dead code. IsMoveWithoutAnimation always returns 0.
         WallyBufferExecCompleted();
     }
     else
@@ -1125,6 +1124,7 @@ static void WallyHandleMoveAnimation(void)
         gBattleHealthBoxInfo[gActiveBattler].animationState = 0;
         gBattlerControllerFuncs[gActiveBattler] = WallyDoMoveAnimation;
     }
+
 }
 
 static void WallyDoMoveAnimation(void)
@@ -1135,7 +1135,9 @@ static void WallyDoMoveAnimation(void)
     {
     case 0:
         if (gBattleSpriteInfo[gActiveBattler].behindSubstitute)
+        {
             InitAndLaunchSpecialAnimation(gActiveBattler, gActiveBattler, gActiveBattler, B_ANIM_SUBSTITUTE_TO_MON);
+        }
         gBattleHealthBoxInfo[gActiveBattler].animationState = 1;
         break;
     case 1:
@@ -1151,8 +1153,10 @@ static void WallyDoMoveAnimation(void)
         if (!gAnimScriptActive)
         {
             SetBattlerSpriteAffineMode(ST_OAM_AFFINE_NORMAL);
-            if (gBattleSpriteInfo[gActiveBattler].behindSubstitute == TRUE)
+            if (gBattleSpriteInfo[gActiveBattler].behindSubstitute)
+            {
                 InitAndLaunchSpecialAnimation(gActiveBattler, gActiveBattler, gActiveBattler, B_ANIM_MON_TO_SUBSTITUTE);
+            }
             gBattleHealthBoxInfo[gActiveBattler].animationState = 3;
         }
         break;
@@ -1545,7 +1549,7 @@ static void WallyHandleEndLinkBattle(void)
     BeginFastPaletteFade(FAST_FADE_OUT_TO_BLACK);
     WallyBufferExecCompleted();
 
-    if ((gBattleTypeFlags & BATTLE_TYPE_LINK) && !(gBattleTypeFlags & BATTLE_TYPE_IS_MASTER))
+    if (!(gBattleTypeFlags & BATTLE_TYPE_IS_MASTER) && gBattleTypeFlags & BATTLE_TYPE_LINK)
         gBattlerControllerFuncs[gActiveBattler] = WallySetBattleEndCallbacks;
 }
 
