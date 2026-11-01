@@ -171,14 +171,14 @@ static const u8 sWaveformColor[][16] =
 
 static struct PokedexCryMeterNeedle * const sCryMeterNeedle = &ePokedexCryScreen2;
 
-static union AnimCmd sSpriteAnim_CryMeterNeedle[] = {
+static const union AnimCmd sSpriteAnim_CryMeterNeedle[] = {
     ANIMCMD_FRAME(0, 30),
     ANIMCMD_END
 };
 
-static const union AnimCmd *sSpriteAnimTable_CryMeterNeedle[] = { sSpriteAnim_CryMeterNeedle };
+static const union AnimCmd *const sSpriteAnimTable_CryMeterNeedle[] = { sSpriteAnim_CryMeterNeedle };
 
-static struct OamData sOamData_CryMeterNeedle =
+static const struct OamData sOamData_CryMeterNeedle =
 {
     .y = DISPLAY_HEIGHT,
     .affineMode = ST_OAM_AFFINE_NORMAL,
@@ -192,7 +192,7 @@ static struct OamData sOamData_CryMeterNeedle =
     .paletteNum = 0,
 };
 
-static struct SpriteTemplate sCryMeterNeedleSpriteTemplate =
+static const struct SpriteTemplate sCryMeterNeedleSpriteTemplate =
 {
     .tileTag = TAG_NEEDLE,
     .paletteTag = TAG_NEEDLE,
@@ -203,13 +203,13 @@ static struct SpriteTemplate sCryMeterNeedleSpriteTemplate =
     .callback = SpriteCB_CryMeterNeedle
 };
 
-static struct SpriteSheet sCryMeterNeedleSpriteSheets[] =
+static const struct SpriteSheet sCryMeterNeedleSpriteSheets[] =
 {
     {sCryMeterNeedle_Gfx, sizeof(sCryMeterNeedle_Gfx), TAG_NEEDLE},
     {}
 };
 
-static struct SpritePalette sCryMeterNeedleSpritePalettes[] =
+static const struct SpritePalette sCryMeterNeedleSpritePalettes[] =
 {
     {sCryMeterNeedle_Pal, TAG_NEEDLE},
     {}
@@ -282,11 +282,15 @@ void UpdateCryWaveformWindow(u8 bgId)
     AdvancePlayhead(bgId);
     if (sDexCryScreen->cryRepeatDelay)
         sDexCryScreen->cryRepeatDelay--;
-    if (sDexCryScreen->cryOverrideCountdown && !--sDexCryScreen->cryOverrideCountdown)
+    if (sDexCryScreen->cryOverrideCountdown)
     {
-        PlayCryScreenCry(sDexCryScreen->species);
-        DrawWaveformFlatline();
-        return;
+        sDexCryScreen->cryOverrideCountdown--;
+        if (!sDexCryScreen->cryOverrideCountdown)
+        {
+            PlayCryScreenCry(sDexCryScreen->species);
+            DrawWaveformFlatline();
+            return;
+        }
     }
     if (sDexCryScreen->cryState == 0)
     {
@@ -341,24 +345,20 @@ static void PlayCryScreenCry(u16 species)
     sDexCryScreen->cryState = 1;
 }
 
-#define GetSrcBufferForCryWaveformSegment(counter) ({ \
-    const s8 * baseBuffer;                     \
-    if ((counter) < 2)                \
-        baseBuffer = gSoundInfo.pcmBuffer;     \
-    else                              \
-        baseBuffer = gSoundInfo.pcmBuffer + (gSoundInfo.pcmDmaPeriod + 1 - gPcmDmaCounter) * gSoundInfo.pcmSamplesPerVBlank; \
-    baseBuffer + PCM_DMA_BUF_SIZE;             \
-})
-
 static void BufferCryWaveformSegment(void)
 {
-    const s8 * buffer;
     u8 i;
+    const s8 *baseBuffer;
+    const s8 *buffer;
 
-    buffer = GetSrcBufferForCryWaveformSegment(gPcmDmaCounter);
+    if (gPcmDmaCounter < 2)
+        baseBuffer = gSoundInfo.pcmBuffer;
+    else
+        baseBuffer = gSoundInfo.pcmBuffer + (gSoundInfo.pcmDmaPeriod + 1 - gPcmDmaCounter) * gSoundInfo.pcmSamplesPerVBlank;
+
+    buffer = baseBuffer + PCM_DMA_BUF_SIZE;
     for (i = 0; i < ARRAY_COUNT(sDexCryScreen->cryWaveformBuffer); i++)
         sDexCryScreen->cryWaveformBuffer[i] = buffer[i * 2] * 2;
-
 }
 
 static void DrawWaveformFlatline(void)
@@ -461,7 +461,7 @@ static void ShiftWaveformOver(u8 bgId, s16 offset, bool8 rsVertical)
 }
 
 bool8 LoadCryMeter(struct CryScreenWindow *window, UNUSED u8 arg1) {
-    int finished = FALSE;
+    bool8 finished = FALSE;
 
     switch (gDexCryScreenState)
     {
@@ -516,7 +516,7 @@ bool8 LoadCryMeter(struct CryScreenWindow *window, UNUSED u8 arg1) {
 void DestroyCryMeterNeedleSprite(void)
 {
     FreeSpritePaletteByTag(GetSpritePaletteTagByPaletteNum(gSprites[sCryMeterNeedle->spriteId].oam.paletteNum));
-    DestroySprite(gSprites + sCryMeterNeedle->spriteId);
+    DestroySprite(&gSprites[sCryMeterNeedle->spriteId]);
 }
 
 static void SpriteCB_CryMeterNeedle(struct Sprite * sprite)
@@ -558,11 +558,14 @@ static void SpriteCB_CryMeterNeedle(struct Sprite * sprite)
             break;
     }
     if (sCryMeterNeedle->rotation == sCryMeterNeedle->targetRotation)
-        ; // Empty, needle has reached target
+    {
+        // Empty, needle has reached target
+    }
     else if (sCryMeterNeedle->rotation < sCryMeterNeedle->targetRotation)
     {
         // Rotate needle left
-        if ((sCryMeterNeedle->rotation += sCryMeterNeedle->moveIncrement) > sCryMeterNeedle->targetRotation)
+        sCryMeterNeedle->rotation += sCryMeterNeedle->moveIncrement;
+        if (sCryMeterNeedle->rotation > sCryMeterNeedle->targetRotation)
         {
             sCryMeterNeedle->rotation = sCryMeterNeedle->targetRotation;
             sCryMeterNeedle->targetRotation = 0;
@@ -571,7 +574,8 @@ static void SpriteCB_CryMeterNeedle(struct Sprite * sprite)
     else
     {
         // Rotate needle right
-        if ((sCryMeterNeedle->rotation -= sCryMeterNeedle->moveIncrement) < sCryMeterNeedle->targetRotation)
+        sCryMeterNeedle->rotation -= sCryMeterNeedle->moveIncrement;
+        if (sCryMeterNeedle->rotation < sCryMeterNeedle->targetRotation)
         {
             sCryMeterNeedle->rotation = sCryMeterNeedle->targetRotation;
             sCryMeterNeedle->targetRotation = 0;
