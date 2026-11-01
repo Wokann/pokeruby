@@ -3564,6 +3564,8 @@ extern const u32 gBattleAnimBgTilemap_ScaryFaceContest[];
 
 extern const u32 gConfetti_Gfx[];
 extern const u32 gConfetti_Pal[];
+extern const u32 gHallOfFame_Gfx[];
+extern const u16 gHallOfFame_Pal[];
 
 extern const u32 gBattleEnvironmentTiles_TallGrass[];
 extern const u32 gBattleEnvironmentTilemap_TallGrass[];
