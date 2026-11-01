@@ -99,14 +99,11 @@ void SetMysteryEventScriptStatus(u32 status)
     sMysteryEventScriptContext.mStatus = status;
 }
 
-static int CalcByteArraySum(u8 *data, int length)
+static u32 CalcByteArraySum(const u8 *data, u32 length)
 {
-    unsigned int i;
-    int sum = 0;
-
-    for (i = 0; i < length; i++)
+    u32 sum, i;
+    for (sum = 0, i = 0; i < length; i++)
         sum += data[i];
-
     return sum;
 }
 
@@ -153,16 +150,14 @@ bool8 debug_sub_812620C(u8 *a1, const u8 * _a2)
     return FALSE;
 }
 
-static u32 CalcRecordMixingGiftChecksum(void)
+static int CalcRecordMixingGiftChecksum(void)
 {
-    u32 sum = 0;
-    int i;
-    char *data = (char *)&gSaveBlock1.recordMixingGift.data;
+    unsigned int i;
+    int sum = 0;
+    u8 *data = (u8 *)(&gSaveBlock1.recordMixingGift.data);
 
     for (i = 0; i < sizeof(gSaveBlock1.recordMixingGift.data); i++)
-    {
         sum += data[i];
-    }
 
     return sum;
 }
@@ -170,7 +165,7 @@ static u32 CalcRecordMixingGiftChecksum(void)
 static bool32 IsRecordMixingGiftValid(void)
 {
     struct RecordMixingGiftData *data = &gSaveBlock1.recordMixingGift.data;
-    u32 checksum = CalcRecordMixingGiftChecksum();
+    int checksum = CalcRecordMixingGiftChecksum();
 
     if (data->unk0 == 0
         || data->quantity == 0
