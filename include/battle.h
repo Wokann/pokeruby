@@ -439,7 +439,7 @@ struct BattleAnimationInfo
     u8 introAnimActive:1;
     u8 wildMonInvisible:1;
     u8 unkA;
-    u16 ballSubpx;
+    s16 ballSubpx;
 };
 
 #define GET_MOVE_TYPE(move, typeArg)                        \

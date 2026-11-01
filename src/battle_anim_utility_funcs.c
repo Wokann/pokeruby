@@ -792,7 +792,7 @@ void AnimTask_SetAllNonAttackersInvisiblity(u8 taskId)
     DestroyAnimVisualTask(taskId);
 }
 
-void StartMonScrollingBgMask(u8 taskId, int unused, u16 scrollSpeed, u8 battler, bool8 includePartner, u8 numFadeSteps, u8 fadeStepDelay, u8 duration, const u8 *gfx, const u8 *tilemap, const u16 *palette)
+void StartMonScrollingBgMask(u8 taskId, int UNUSED unused, u16 scrollSpeed, u8 battler, bool8 includePartner, u8 numFadeSteps, u8 fadeStepDelay, u8 duration, const u32 *gfx, const u32 *tilemap, const u32 *palette)
 {
     u16 species;
     u8 spriteId, spriteId2;
@@ -837,11 +837,11 @@ void StartMonScrollingBgMask(u8 taskId, int unused, u16 scrollSpeed, u8 battler,
         spriteId2 = CreateInvisibleSpriteCopy(battler2, gBattlerSpriteIds[battler2], species);
 
     GetBattleAnimBg1Data(&animBgData);
-    LZDecompressVram((const u32 *)tilemap, animBgData.bgTilemap);
+    LZDecompressVram(tilemap, animBgData.bgTilemap);
     if (IsContest())
         RelocateBattleBgPal(animBgData.paletteId, (u16 *)animBgData.bgTilemap, 0, 0);
 
-    LZDecompressVram((const u32 *)gfx, animBgData.bgTiles);
+    LZDecompressVram(gfx, animBgData.bgTiles);
     LoadCompressedPalette(palette, BG_PLTT_ID(animBgData.paletteId), PLTT_SIZE_4BPP);
     gBattle_BG1_X = 0;
     gBattle_BG1_Y = 0;

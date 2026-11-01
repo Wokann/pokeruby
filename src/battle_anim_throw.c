@@ -20,12 +20,11 @@
 #include "constants/items.h"
 #include "constants/moves.h"
 #include "constants/songs.h"
-int gMonShrinkDuration;
+u32 gMonShrinkDuration;
 u16 gMonShrinkDelta;
 u16 gMonShrinkDistance;
 
 
-extern const u16 gCureBubblesPal[];
 extern const struct SpriteTemplate gMiniTwinklingStarSpriteTemplate;
 extern const struct SpriteTemplate gWishStarSpriteTemplate;
 
@@ -210,12 +209,9 @@ static void GreatBallOpenParticleAnimation(u8 taskId);
 static void SafariBallOpenParticleAnimation(u8 taskId);
 static void UltraBallOpenParticleAnimation(u8 taskId);
 static void MasterBallOpenParticleAnimation(u8 taskId);
-static void SafariBallOpenParticleAnimation(u8 taskId);
 static void DiveBallOpenParticleAnimation(u8 taskId);
-static void UltraBallOpenParticleAnimation(u8 taskId);
 static void RepeatBallOpenParticleAnimation(u8 taskId);
 static void TimerBallOpenParticleAnimation(u8 taskId);
-static void GreatBallOpenParticleAnimation(u8 taskId);
 static void PremierBallOpenParticleAnimation(u8 taskId);
 
 static const TaskFunc sBallParticleAnimationFuncs[POKEBALL_COUNT] =
@@ -419,8 +415,8 @@ void AnimTask_UnusedLevelUpHealthBox(u8 taskId)
 
     GetBattleAnimBg1Data(&animBgData);
     DmaFill32Defvars(3, 0, animBgData.bgTilemap, 0x1000);
-    LZDecompressVram((const u32 *)&UnusedLevelupAnimationTilemap, animBgData.bgTilemap);
-    LZDecompressVram((const u32 *)&UnusedLevelupAnimationGfx, animBgData.bgTiles);
+    LZDecompressVram(UnusedLevelupAnimationTilemap, animBgData.bgTilemap);
+    LZDecompressVram(UnusedLevelupAnimationGfx, animBgData.bgTiles);
     LoadCompressedPalette(gCureBubblesPal, BG_PLTT_ID(animBgData.paletteId), PLTT_SIZE_4BPP);
 
     gBattle_BG1_X = -gSprites[spriteId3].x + 32;
@@ -819,9 +815,8 @@ static void SpriteCB_Ball_Throw(struct Sprite *sprite)
 
 static void SpriteCB_Ball_Arc(struct Sprite *sprite)
 {
-    int i;
+    s32 i;
     u8 ballId;
-    int ballIndex2; // extra var needed to match
 
     if (TranslateAnimHorizontalArc(sprite))
     {
@@ -838,21 +833,19 @@ static void SpriteCB_Ball_Arc(struct Sprite *sprite)
             sprite->y2 = 0;
 
             for (i = 0; i < 8; i++)
-            {
                 sprite->data[i] = 0;
-            }
 
             sprite->sTimer = 0;
             sprite->callback = SpriteCB_Ball_MonShrink;
-            ballId = ItemIdToBallId(gLastUsedItem);
-            ballIndex2 = ballId;
-            if (ballIndex2 > POKEBALL_COUNT - 1)
-                return;
-            if (ballIndex2 < 0)
-                return;
 
-            AnimateBallOpenParticles(sprite->x, sprite->y - 5, 1, 28, ballId);
-            LaunchBallFadeMonTask(FALSE, gBattleAnimTarget, 14, ballId);
+            ballId = ItemIdToBallId(gLastUsedItem);
+            switch (ballId)
+            {
+            case 0 ... POKEBALL_COUNT - 1:
+                AnimateBallOpenParticles(sprite->x, sprite->y - 5, 1, 28, ballId);
+                LaunchBallFadeMonTask(FALSE, gBattleAnimTarget, 14, ballId);
+                break;
+            }
         }
     }
 }
@@ -933,7 +926,7 @@ static void SpriteCB_Ball_MonShrink_Step(struct Sprite *sprite)
 
 static void SpriteCB_Ball_Bounce(struct Sprite *sprite)
 {
-    int phase;
+    s16 phase;
 
     if (sprite->animEnded)
     {
@@ -956,7 +949,7 @@ static void SpriteCB_Ball_Bounce(struct Sprite *sprite)
 static void SpriteCB_Ball_Bounce_Step(struct Sprite *sprite)
 {
     bool8 lastBounce;
-    int bounceCount;
+    s16 bounceCount;
 
     lastBounce = FALSE;
 
@@ -1069,14 +1062,15 @@ static void SpriteCB_Ball_Wobble_Step(struct Sprite *sprite)
     switch (STATE(sprite->sState))
     {
     case BALL_ROLL_1:
-        if ((s16)gBattleAnimationInfo->ballSubpx > 0xFF)
+        // Rolling effect: every frame in the rotation, the sprite shifts 176/256 of a pixel.
+        if (gBattleAnimationInfo->ballSubpx > 255)
         {
             sprite->x2 += sprite->sDirection;
             gBattleAnimationInfo->ballSubpx &= 0xFF;
         }
         else
         {
-            gBattleAnimationInfo->ballSubpx += 0xB0;
+            gBattleAnimationInfo->ballSubpx += 176;
         }
 
         sprite->sTimer++;
@@ -1085,7 +1079,7 @@ static void SpriteCB_Ball_Wobble_Step(struct Sprite *sprite)
         if (frame > 14)
         {
             gBattleAnimationInfo->ballSubpx = 0;
-            sprite->sState++;
+            sprite->sState++; // BALL_PIVOT_1
             sprite->sTimer = 0;
         }
         break;
@@ -1094,7 +1088,7 @@ static void SpriteCB_Ball_Wobble_Step(struct Sprite *sprite)
         {
             sprite->sTimer = 0;
             sprite->sDirection = -sprite->sDirection;
-            sprite->sState++;
+            sprite->sState++; // BALL_ROLL_2
             sprite->affineAnimPaused = FALSE;
             if (sprite->sDirection < 0)
                 ChangeSpriteAffineAnim(sprite, BALL_ROTATE_LEFT);
@@ -1107,14 +1101,14 @@ static void SpriteCB_Ball_Wobble_Step(struct Sprite *sprite)
         }
         break;
     case BALL_ROLL_2:
-        if ((s16)gBattleAnimationInfo->ballSubpx > 0xFF)
+        if (gBattleAnimationInfo->ballSubpx > 255)
         {
             sprite->x2 += sprite->sDirection;
             gBattleAnimationInfo->ballSubpx &= 0xFF;
         }
         else
         {
-            gBattleAnimationInfo->ballSubpx += 0xB0;
+            gBattleAnimationInfo->ballSubpx += 176;
         }
 
         sprite->sTimer++;
@@ -1123,7 +1117,7 @@ static void SpriteCB_Ball_Wobble_Step(struct Sprite *sprite)
         if (frame > 24)
         {
             gBattleAnimationInfo->ballSubpx = 0;
-            sprite->sState++;
+            sprite->sState++; // BALL_PIVOT_2
             sprite->sTimer = 0;
         }
         break;
@@ -1136,7 +1130,7 @@ static void SpriteCB_Ball_Wobble_Step(struct Sprite *sprite)
 
         sprite->sTimer = 0;
         sprite->sDirection = -sprite->sDirection;
-        sprite->sState++;
+        sprite->sState++; // BALL_ROLL_3
         sprite->affineAnimPaused = FALSE;
         if (sprite->sDirection < 0)
             ChangeSpriteAffineAnim(sprite, BALL_ROTATE_LEFT);
@@ -1144,14 +1138,14 @@ static void SpriteCB_Ball_Wobble_Step(struct Sprite *sprite)
             ChangeSpriteAffineAnim(sprite, BALL_ROTATE_RIGHT);
         // fall through
     case BALL_ROLL_3:
-        if ((s16)gBattleAnimationInfo->ballSubpx > 0xFF)
+        if (gBattleAnimationInfo->ballSubpx > 0xFF)
         {
             sprite->x2 += sprite->sDirection;
             gBattleAnimationInfo->ballSubpx &= 0xFF;
         }
         else
         {
-            gBattleAnimationInfo->ballSubpx += 0xB0;
+            gBattleAnimationInfo->ballSubpx += 176;
         }
 
         sprite->sTimer++;
@@ -1160,7 +1154,7 @@ static void SpriteCB_Ball_Wobble_Step(struct Sprite *sprite)
         if (frame > 8)
         {
             gBattleAnimationInfo->ballSubpx = 0;
-            sprite->sState++;
+            sprite->sState++; // BALL_NEXT_MOVE
             sprite->sTimer = 0;
             sprite->sDirection = -sprite->sDirection;
         }
@@ -1182,7 +1176,7 @@ static void SpriteCB_Ball_Wobble_Step(struct Sprite *sprite)
             }
             else
             {
-                sprite->sState++;
+                sprite->sState++; // BALL_WAIT_NEXT_SHAKE
                 sprite->affineAnimPaused = TRUE;
             }
         }
@@ -1327,40 +1321,36 @@ static void DestroySpriteAfterOneFrame(struct Sprite *sprite)
 #undef sState
 #undef sFrame
 
-// fakematching. I think the return type of ItemIdToBallId()
-// is wrong because of the weird required casting.
 #define sFrame   data[0]
 #define sOffsetY data[1]
 
 static void SpriteCB_Ball_Release_Step(struct Sprite *sprite)
 {
     u8 ballId;
-    int ballIndex2; // extra var needed to match
 
     StartSpriteAnim(sprite, 1);
     StartSpriteAffineAnim(sprite, 0);
     sprite->callback = SpriteCB_Ball_Release_Wait;
 
     ballId = ItemIdToBallId(gLastUsedItem);
-    ballIndex2 = ballId;
-    if (ballIndex2 > POKEBALL_COUNT - 1)
-        goto LABEL;
-    if (ballIndex2 < 0)
-        goto LABEL;
+    switch (ballId)
+    {
+    case 0 ... POKEBALL_COUNT - 1:
+        AnimateBallOpenParticles(sprite->x, sprite->y - 5, 1, 28, ballId);
+        LaunchBallFadeMonTask(TRUE, gBattleAnimTarget, 14, ballId);
+        break;
+    }
 
-    AnimateBallOpenParticles(sprite->x, sprite->y - 5, 1, 28, ballId);
-    LaunchBallFadeMonTask(TRUE, gBattleAnimTarget, 14, ballId);
-
-    LABEL:
+    // Animate Pokémon emerging from Poké Ball
     gSprites[gBattlerSpriteIds[gBattleAnimTarget]].invisible = FALSE;
     StartSpriteAffineAnim(&gSprites[gBattlerSpriteIds[gBattleAnimTarget]], BATTLER_AFFINE_EMERGE);
     AnimateSprite(&gSprites[gBattlerSpriteIds[gBattleAnimTarget]]);
-    gSprites[gBattlerSpriteIds[gBattleAnimTarget]].sOffsetY = 0x1000;
+    gSprites[gBattlerSpriteIds[gBattleAnimTarget]].sOffsetY = 4096;
 }
 
 static void SpriteCB_Ball_Release_Wait(struct Sprite *sprite)
 {
-    int released = FALSE;
+    bool8 released = FALSE;
 
     if (sprite->animEnded)
         sprite->invisible = TRUE;
@@ -1905,9 +1895,8 @@ void AnimTask_SwapMonSpriteToFromSubstitute(u8 taskId)
 {
     u8 spriteId;
     u32 x;
-    u32 done;
-    
-    done = FALSE;
+    u32 done = FALSE;
+
     spriteId = gBattlerSpriteIds[gBattleAnimAttacker];
     switch (gTasks[taskId].data[10])
     {
@@ -1941,8 +1930,7 @@ void AnimTask_SwapMonSpriteToFromSubstitute(u8 taskId)
             if (gSprites[spriteId].x2 <= 0)
             {
                 gSprites[spriteId].x2 = 0;
-                // done = FALSE; // fakematching--can't get the tail merge correct
-                goto DONE;
+                done = TRUE;
             }
         }
         else
@@ -1955,10 +1943,8 @@ void AnimTask_SwapMonSpriteToFromSubstitute(u8 taskId)
         }
 
         if (done)
-        {
-            DONE:
             DestroyAnimVisualTask(taskId);
-        }
+
         break;
     }
 }
@@ -2022,7 +2008,7 @@ void AnimTask_SetTargetToEffectBattler(u8 taskId)
 
 void TryShinyAnimation(u8 battler, struct Pokemon *mon)
 {
-    int isShiny;
+    bool8 isShiny;
     u32 otId, personality;
     u32 shinyValue;
     u8 taskCirc, taskDgnl;
@@ -2078,7 +2064,7 @@ static void Task_ShinyStars(u8 taskId)
         return;
 
     timer = gTasks[taskId].tStarTimer++;
-    if (timer & 3)
+    if (timer % 4)
         return;
 
     battler = gTasks[taskId].tBattler;
@@ -2113,7 +2099,7 @@ static void Task_ShinyStars(u8 taskId)
         if (gTasks[taskId].tStarIdx == 0)
         {
             if (GetBattlerSide(battler) == B_SIDE_PLAYER)
-                pan = 192;
+                pan = -64;
             else
                 pan = 63;
 
@@ -2189,11 +2175,11 @@ static void SpriteCB_ShinyStars_Diagonal(struct Sprite *sprite)
 
 void AnimTask_LoadPokeblockGfx(u8 taskId)
 {
-    u8 paletteIndex;
+    u8 UNUSED paletteIndex;
 
     LoadCompressedSpriteSheet(&gBattleAnimPicTable[ANIM_TAG_POKEBLOCK - ANIM_SPRITES_START]);
     LoadCompressedSpritePalette(&gBattleAnimPaletteTable[ANIM_TAG_POKEBLOCK - ANIM_SPRITES_START]);
-    paletteIndex = IndexOfSpritePaletteTag(ANIM_TAG_POKEBLOCK); // unused
+    paletteIndex = IndexOfSpritePaletteTag(ANIM_TAG_POKEBLOCK);
     DestroyAnimVisualTask(taskId);
 }
 
