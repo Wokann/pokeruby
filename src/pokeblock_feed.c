@@ -24,7 +24,6 @@
 #include "sound.h"
 #include "trig.h"
 #include "ewram.h"
-extern const u8 gBattleEnvironmentPalette_BattleTower[];
 
 enum {
     ANIMDATA_ROT_IDX,
@@ -83,6 +82,16 @@ enum {
 #define ANIM_CAREFUL (ANIM_SASSY + 1)
 #define ANIM_QUIRKY  (ANIM_CAREFUL + 5)
 
+struct PokeblockFeedAnim
+{
+    s16 animData[NUM_ANIMDATA];
+    s16 monInitX;
+    s16 monInitY;
+    s16 maxAnimStageTime;
+    s16 monX;
+    s16 monY;
+};
+
 // this file's functions
 static void HandleInitBackgrounds(void);
 static void CalculateMonAnimLength(void);
@@ -120,7 +129,7 @@ u8 gPokeblockFeedMonAnimRunState;
 u8 gPokeblockFeedMonAnimId;
 struct Sprite gPokeblockFeedSavedMonSprite;
 u16 gPokeblockFeedTimer;
-s16 gPokeblockFeedAnimData[24];
+struct PokeblockFeedAnim gPokeblockFeedAnimData;
 
 // rodata
 
@@ -650,6 +659,7 @@ static bool8 LoadMonAndSceneGfx(struct Pokemon* mon)
 {
     u16 species;
     u32 personality, trainerId;
+    const struct CompressedSpritePalette *palette;
     switch (ePokeblockGfxState)
     {
     case 0:
@@ -659,17 +669,14 @@ static bool8 LoadMonAndSceneGfx(struct Pokemon* mon)
         ePokeblockGfxState++;
         break;
     case 1:
-        {
-            const struct CompressedSpritePalette* palette;
 
-            species = GetMonData(mon, MON_DATA_SPECIES_OR_EGG);
-            personality = GetMonData(mon, MON_DATA_PERSONALITY);
-            trainerId = GetMonData(mon, MON_DATA_OT_ID);
-            palette = GetMonSpritePalStructFromOtIdPersonality(species, trainerId, personality);
-            LoadCompressedSpritePalette(palette);
-            SetMultiuseSpriteTemplateToPokemon(palette->tag, B_POSITION_OPPONENT_LEFT);
-            ePokeblockGfxState++;
-        }
+        species = GetMonData(mon, MON_DATA_SPECIES_OR_EGG);
+        personality = GetMonData(mon, MON_DATA_PERSONALITY);
+        trainerId = GetMonData(mon, MON_DATA_OT_ID);
+        palette = GetMonSpritePalStructFromOtIdPersonality(species, trainerId, personality);
+        LoadCompressedSpritePalette(palette);
+        SetMultiuseSpriteTemplateToPokemon(palette->tag, B_POSITION_OPPONENT_LEFT);
+        ePokeblockGfxState++;
         break;
     case 2:
         LoadCompressedSpriteSheet(&gPokeblockCase_SpriteSheet);
@@ -931,7 +938,7 @@ static void UpdateMonAnim(void)
     case 50:
         if (sNatureToMonPokeblockAnim[gPokeblockFeedMonNature][1] != AFFINE_NONE)
         {
-            if (gPokeblockMonNotFlipped == FALSE)
+            if (!gPokeblockMonNotFlipped)
                 StartSpriteAffineAnim(gPokeblockFeedMonSpritePtr, sNatureToMonPokeblockAnim[gPokeblockFeedMonNature][1] + NUM_MON_AFFINES);
             else
                 StartSpriteAffineAnim(gPokeblockFeedMonSpritePtr, sNatureToMonPokeblockAnim[gPokeblockFeedMonNature][1]);
@@ -941,7 +948,7 @@ static void UpdateMonAnim(void)
     case 60:
         if (DoMonAnimStep() == TRUE)
         {
-            if (gPokeblockFeedAnimData[ANIMDATA_IS_LAST] == FALSE)
+            if (!gPokeblockFeedAnimData.animData[ANIMDATA_IS_LAST])
             {
                 gPokeblockFeedMonAnimId++;
                 InitMonAnimStage();
@@ -968,32 +975,32 @@ static bool8 InitMonAnimStage(void)
 {
     u8 i;
     for (i = 0; i < NUM_ANIMDATA; i++)
-        gPokeblockFeedAnimData[i] = sMonPokeblockAnims[gPokeblockFeedMonAnimId][i];
-    if (gPokeblockFeedAnimData[ANIMDATA_TIME] == 0)
+        gPokeblockFeedAnimData.animData[i] = sMonPokeblockAnims[gPokeblockFeedMonAnimId][i];
+    if (gPokeblockFeedAnimData.animData[ANIMDATA_TIME] == 0)
         return TRUE;
     else
     {
-        gPokeblockFeedAnimData[10] = Sin(gPokeblockFeedAnimData[ANIMDATA_ROT_IDX], gPokeblockFeedAnimData[ANIMDATA_SIN_AMPLITUDE]);
-        gPokeblockFeedAnimData[11] = Cos(gPokeblockFeedAnimData[ANIMDATA_ROT_IDX], gPokeblockFeedAnimData[ANIMDATA_COS_AMPLITUDE]);
-        gPokeblockFeedAnimData[12] = gPokeblockFeedAnimData[ANIMDATA_TIME];
-        gPokeblockFeedAnimData[13] = gPokeblockFeedMonSpritePtr->x2;
-        gPokeblockFeedAnimData[14] = gPokeblockFeedMonSpritePtr->y2;
+        gPokeblockFeedAnimData.monInitX = Sin(gPokeblockFeedAnimData.animData[ANIMDATA_ROT_IDX], gPokeblockFeedAnimData.animData[ANIMDATA_SIN_AMPLITUDE]);
+        gPokeblockFeedAnimData.monInitY = Cos(gPokeblockFeedAnimData.animData[ANIMDATA_ROT_IDX], gPokeblockFeedAnimData.animData[ANIMDATA_COS_AMPLITUDE]);
+        gPokeblockFeedAnimData.maxAnimStageTime = gPokeblockFeedAnimData.animData[ANIMDATA_TIME];
+        gPokeblockFeedAnimData.monX = gPokeblockFeedMonSpritePtr->x2;
+        gPokeblockFeedAnimData.monY = gPokeblockFeedMonSpritePtr->y2;
         CalculateMonAnimMovement();
-        gPokeblockFeedAnimData[ANIMDATA_TIME] = gPokeblockFeedAnimData[12];
+        gPokeblockFeedAnimData.animData[ANIMDATA_TIME] = gPokeblockFeedAnimData.maxAnimStageTime;
         CalculateMonAnimMovementEnd();
-        gPokeblockFeedAnimData[ANIMDATA_TIME] = gPokeblockFeedAnimData[12];
+        gPokeblockFeedAnimData.animData[ANIMDATA_TIME] = gPokeblockFeedAnimData.maxAnimStageTime;
         return FALSE;
     }
 }
 
 static bool8 DoMonAnimStep(void)
 {
-    u16 time = gPokeblockFeedAnimData[12] - gPokeblockFeedAnimData[ANIMDATA_TIME];
+    u16 time = gPokeblockFeedAnimData.maxAnimStageTime - gPokeblockFeedAnimData.animData[ANIMDATA_TIME];
 
     gPokeblockFeedMonSpritePtr->x2 = ePokeblockFeedMonAnimX[time];
     gPokeblockFeedMonSpritePtr->y2 = ePokeblockFeedMonAnimY[time];
 
-    if (--gPokeblockFeedAnimData[ANIMDATA_TIME] == 0)
+    if (--gPokeblockFeedAnimData.animData[ANIMDATA_TIME] == 0)
         return TRUE;
     else
         return FALSE;
@@ -1008,63 +1015,60 @@ static bool8 FreeMonSpriteOamMatrix(void)
 static void CalculateMonAnimMovementEnd(void)
 {
     u16 i;
-    u16 approachTime = gPokeblockFeedAnimData[ANIMDATA_APPR_TIME];
-    u16 time = gPokeblockFeedAnimData[12] - approachTime;
-    s16 x = gPokeblockFeedAnimData[13] + gPokeblockFeedAnimData[ANIMDATA_TARGET_X];
-    s16 y = gPokeblockFeedAnimData[14] + gPokeblockFeedAnimData[ANIMDATA_TARGET_Y];
+    u16 approachTime = gPokeblockFeedAnimData.animData[ANIMDATA_APPR_TIME];
+    u16 time = gPokeblockFeedAnimData.maxAnimStageTime - approachTime;
+    s16 x = gPokeblockFeedAnimData.monX + gPokeblockFeedAnimData.animData[ANIMDATA_TARGET_X];
+    s16 y = gPokeblockFeedAnimData.monY + gPokeblockFeedAnimData.animData[ANIMDATA_TARGET_Y];
 
     for (i = 0; i < time - 1; i++)
     {
-        s16* r3 = &ePokeblockFeedMonAnimX[approachTime + i];
-        s16 xOffset = *r3 - (x);
+        s16 xOffset = ePokeblockFeedMonAnimX[approachTime + i] - x;
+        s16 yOffset = ePokeblockFeedMonAnimY[approachTime + i] - y;
 
-        s16* r5 = &ePokeblockFeedMonAnimY[approachTime + i];
-        s16 yOffset = *r5 - y;
-
-        *r3 -= xOffset * (i + 1) / time;
-        *r5 -= yOffset * (i + 1) / time;
+        ePokeblockFeedMonAnimX[approachTime + i] -= xOffset * (i + 1) / time;
+        ePokeblockFeedMonAnimY[approachTime + i] -= yOffset * (i + 1) / time;
     }
 
-    ePokeblockFeedMonAnimX[(approachTime + time) - 1] = x;
-    ePokeblockFeedMonAnimY[(approachTime + time) - 1] = y;
+    ePokeblockFeedMonAnimX[approachTime + time - 1] = x;
+    ePokeblockFeedMonAnimY[approachTime + time - 1] = y;
 }
 
 static void CalculateMonAnimMovement(void)
 {
     bool8 negative = FALSE;
-    s16 x = gPokeblockFeedAnimData[13] - gPokeblockFeedAnimData[10];
-    s16 y = gPokeblockFeedAnimData[14] - gPokeblockFeedAnimData[11];
+    s16 x = gPokeblockFeedAnimData.monX - gPokeblockFeedAnimData.monInitX;
+    s16 y = gPokeblockFeedAnimData.monY - gPokeblockFeedAnimData.monInitY;
     while (1)
     {
         u16 amplitude;
         u16 time;
         u16 acceleration;
 
-        acceleration = abs(gPokeblockFeedAnimData[ANIMDATA_ROT_ACCEL]);
-        amplitude = acceleration + gPokeblockFeedAnimData[ANIMDATA_COS_AMPLITUDE];
-        gPokeblockFeedAnimData[ANIMDATA_COS_AMPLITUDE] = amplitude;
+        acceleration = abs(gPokeblockFeedAnimData.animData[ANIMDATA_ROT_ACCEL]);
+        amplitude = acceleration + gPokeblockFeedAnimData.animData[ANIMDATA_COS_AMPLITUDE];
+        gPokeblockFeedAnimData.animData[ANIMDATA_COS_AMPLITUDE] = amplitude;
 
-        if (gPokeblockFeedAnimData[ANIMDATA_SIN_AMPLITUDE] < 0)
+        if (gPokeblockFeedAnimData.animData[ANIMDATA_SIN_AMPLITUDE] < 0)
             negative = TRUE;
 
-        time = gPokeblockFeedAnimData[12] - gPokeblockFeedAnimData[ANIMDATA_TIME];
+        time = gPokeblockFeedAnimData.maxAnimStageTime - gPokeblockFeedAnimData.animData[ANIMDATA_TIME];
 
-        if (gPokeblockFeedAnimData[ANIMDATA_TIME] == 0)
+        if (gPokeblockFeedAnimData.animData[ANIMDATA_TIME] == 0)
             break;
 
         if (!negative)
         {
-            ePokeblockFeedMonAnimX[time] = Sin(gPokeblockFeedAnimData[ANIMDATA_ROT_IDX], gPokeblockFeedAnimData[ANIMDATA_SIN_AMPLITUDE] + amplitude / 256) + x;
-            ePokeblockFeedMonAnimY[time] = Cos(gPokeblockFeedAnimData[ANIMDATA_ROT_IDX], gPokeblockFeedAnimData[ANIMDATA_COS_AMPLITUDE] + amplitude / 256) + y;
+            ePokeblockFeedMonAnimX[time] = Sin(gPokeblockFeedAnimData.animData[ANIMDATA_ROT_IDX], gPokeblockFeedAnimData.animData[ANIMDATA_SIN_AMPLITUDE] + amplitude / 256) + x;
+            ePokeblockFeedMonAnimY[time] = Cos(gPokeblockFeedAnimData.animData[ANIMDATA_ROT_IDX], gPokeblockFeedAnimData.animData[ANIMDATA_COS_AMPLITUDE] + amplitude / 256) + y;
         }
         else
         {
-            ePokeblockFeedMonAnimX[time] = Sin(gPokeblockFeedAnimData[ANIMDATA_ROT_IDX], gPokeblockFeedAnimData[ANIMDATA_SIN_AMPLITUDE] - amplitude / 256) + x;
-            ePokeblockFeedMonAnimY[time] = Cos(gPokeblockFeedAnimData[ANIMDATA_ROT_IDX], gPokeblockFeedAnimData[ANIMDATA_COS_AMPLITUDE] - amplitude / 256) + y;
+            ePokeblockFeedMonAnimX[time] = Sin(gPokeblockFeedAnimData.animData[ANIMDATA_ROT_IDX], gPokeblockFeedAnimData.animData[ANIMDATA_SIN_AMPLITUDE] - amplitude / 256) + x;
+            ePokeblockFeedMonAnimY[time] = Cos(gPokeblockFeedAnimData.animData[ANIMDATA_ROT_IDX], gPokeblockFeedAnimData.animData[ANIMDATA_COS_AMPLITUDE] - amplitude / 256) + y;
         }
 
-        gPokeblockFeedAnimData[ANIMDATA_ROT_IDX] += gPokeblockFeedAnimData[ANIMDATA_ROT_SPEED];
-        gPokeblockFeedAnimData[ANIMDATA_ROT_IDX] &= 0xFF;
-        gPokeblockFeedAnimData[ANIMDATA_TIME]--;
+        gPokeblockFeedAnimData.animData[ANIMDATA_ROT_IDX] += gPokeblockFeedAnimData.animData[ANIMDATA_ROT_SPEED];
+        gPokeblockFeedAnimData.animData[ANIMDATA_ROT_IDX] &= 0xFF;
+        gPokeblockFeedAnimData.animData[ANIMDATA_TIME]--;
     }
 }
