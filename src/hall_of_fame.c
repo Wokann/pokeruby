@@ -28,7 +28,6 @@
 #include "ewram.h"
 static EWRAM_DATA u32 sHofFadePalettes = 0;
 
-extern void (*gGameContinueCallback)(void);
 
 extern const u8 gHallOfFame_Gfx[];
 extern const u16 gHallOfFame_Pal[];

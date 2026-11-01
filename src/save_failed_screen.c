@@ -32,7 +32,6 @@ static EWRAM_DATA u16 sSaveFailedType = 0;
 static EWRAM_DATA u16 sClockInfo[9] = {0};
 
 extern u32 gUnknown_Debug_03004BD0;
-extern u32 gGameContinueCallback;
 
 static const struct OamData sClockOamData =
 {
@@ -200,7 +199,7 @@ static void CB2_WipeSave(void)
         Menu_DrawStdWindowFrame(1, MSG_WIN_TOP, 28, 19);
 
         // no callback exists, so the game cannot continue.
-        if (gGameContinueCallback == 0)
+        if (gGameContinueCallback == NULL)
             Menu_PrintText(gText_SaveCompleteGameCannotContinue, 2, MSG_WIN_TOP + 1);
         else // callback exists, so continue
             Menu_PrintText(gText_SaveCompletePressA, 2, MSG_WIN_TOP + 1);
@@ -238,14 +237,14 @@ static void CB2_ReturnToTitleScreen(void)
 {
     if (!UpdatePaletteFade())
     {
-        if (gGameContinueCallback == 0) // no callback exists, so do a soft reset.
+        if (gGameContinueCallback == NULL) // no callback exists, so do a soft reset.
         {
             DoSoftReset();
         }
         else
         {
-            SetMainCallback2((MainCallback)gGameContinueCallback);
-            gGameContinueCallback = 0;
+            SetMainCallback2(gGameContinueCallback);
+            gGameContinueCallback = NULL;
         }
     }
 }

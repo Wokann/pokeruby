@@ -46,7 +46,7 @@ u32 gSaveCounter;
 struct SaveSector *gReadWriteSector; // the pointer is in fast IWRAM but may sometimes point to the slower EWRAM.
 u16 gIncrementalSectorId;
 u16 gSaveFileStatus;
-u32 gGameContinueCallback;
+MainCallback gGameContinueCallback;
 
 static EWRAM_DATA u32 gLastSaveSectorStatus = 0; // used but in an unferenced function, so unused
 
@@ -171,7 +171,7 @@ static u8 WriteSaveSectorOrSlot(u16 sectorId, const struct SaveSectorLocation *l
             HandleWriteSector(i, locations);
 
         // Check for any bad sectors
-        if (gDamagedSaveSectors != 0) // skip the damaged sector.
+        if (gDamagedSaveSectors) // skip the damaged sector.
         {
             status = SAVE_STATUS_ERROR;
             gLastWrittenSector = gLastKnownGoodSector;
@@ -218,7 +218,7 @@ static u8 HandleWriteSectorNBytes(u8 sectorId, u8 *data, u16 size)
     struct SaveSector *sector = gSaveDataBuffer;
 
     for (i = 0; i < sizeof(struct SaveSector); i++)
-        ((char *)sector)[i] = 0;
+        ((u8 *)sector)[i] = 0;
 
     sector->signature = SECTOR_SIGNATURE;
     for (i = 0; i < size; i++)
@@ -230,7 +230,7 @@ static u8 HandleWriteSectorNBytes(u8 sectorId, u8 *data, u16 size)
 
 static u8 TryWriteSector(u8 sector, u8 *data)
 {
-    if (ProgramFlashSectorAndVerify(sector, data) != 0) // is damaged?
+    if (ProgramFlashSectorAndVerify(sector, data)) // is damaged?
     {
         SetDamagedSectorBits(SECTOR_DAMAGED, sector); // set damaged sector bits.
         return SAVE_STATUS_ERROR;
@@ -323,7 +323,7 @@ static u8 HandleReplaceSector(u16 sectorId, const struct SaveSectorLocation *loc
 
     // clear temp save section.
     for (i = 0; i < sizeof(struct SaveSector); i++)
-        ((char *)gReadWriteSector)[i] = 0;
+        ((u8 *)gReadWriteSector)[i] = 0;
 
     gReadWriteSector->id = sectorId;
     gReadWriteSector->signature = SECTOR_SIGNATURE;
@@ -342,7 +342,7 @@ static u8 HandleReplaceSector(u16 sectorId, const struct SaveSectorLocation *loc
 
     for (i = 0; i < SECTOR_SIGNATURE_OFFSET; i++)
     {
-        if (ProgramFlashByte(sector, i, gReadWriteSector->data[i]))
+        if (ProgramFlashByte(sector, i, ((u8 *)gReadWriteSector)[i]))
         {
             status = SAVE_STATUS_ERROR;
             break;
@@ -382,10 +382,9 @@ static u8 HandleReplaceSector(u16 sectorId, const struct SaveSectorLocation *loc
 
 static u8 CopySectorSignatureByte(u16 sectorId, const struct SaveSectorLocation *locations)
 {
-    u16 sector;
+    u16 sector = sectorId + gLastWrittenSector - 1;
 
     // select sector number
-    sector = sectorId + gLastWrittenSector - 1;
     sector %= NUM_SECTORS_PER_SLOT;
     // select save slot
     sector += NUM_SECTORS_PER_SLOT * (gSaveCounter % NUM_SAVE_SLOTS);
@@ -407,9 +406,8 @@ static u8 CopySectorSignatureByte(u16 sectorId, const struct SaveSectorLocation 
 
 static u8 WriteSectorSignatureByte(u16 sectorId, const struct SaveSectorLocation *locations)
 {
-    u16 sector;
+    u16 sector = sectorId + gLastWrittenSector - 1;
 
-    sector = sectorId + gLastWrittenSector - 1;
     sector %= NUM_SECTORS_PER_SLOT;
     sector += NUM_SECTORS_PER_SLOT * (gSaveCounter % NUM_SAVE_SLOTS);
 
@@ -816,7 +814,7 @@ u8 LoadGameSave(u8 saveType)
         status = TryLoadSaveSlot(FULL_SAVE_SLOT, sSaveBlockChunks);
         CopyPartyAndObjectsFromSave();
         gSaveFileStatus = status;
-        gGameContinueCallback = 0;
+        gGameContinueCallback = NULL;
         break;
     case SAVE_HALL_OF_FAME:
         status = TryLoadSaveSector(SECTOR_ID_HOF_1, sHallOfFameChunks[0].data, sHallOfFameChunks[0].size);
