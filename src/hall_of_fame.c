@@ -29,8 +29,6 @@
 static EWRAM_DATA u32 sHofFadePalettes = 0;
 
 
-extern const u8 gHallOfFame_Gfx[];
-extern const u16 gHallOfFame_Pal[];
 
 struct HallofFameMon
 {
@@ -90,19 +88,17 @@ static bool8 CreateHofConfettiSprite(void);
 
 // data and gfx
 
-static const struct CompressedSpriteSheet sSpriteSheet_Confetti =
+static const struct CompressedSpriteSheet sSpriteSheet_Confetti[] =
 {
-      gConfetti_Gfx, 0x220, TAG_CONFETTI
+    {.data = gConfetti_Gfx, .size = 0x220, .tag = TAG_CONFETTI},
+    {},
 };
 
-static const u8 sUnused0[8] = {};
-
-static const struct CompressedSpritePalette sSpritePalette_Confetti =
+static const struct CompressedSpritePalette sSpritePalette_Confetti[] =
 {
-      gConfetti_Pal, TAG_CONFETTI
+    {.data = gConfetti_Pal, .tag = TAG_CONFETTI},
+    {},
 };
-
-static const u8 sUnused1[8] = {};
 
 static const s16 sHallOfFame_MonFullTeamPositions[PARTY_SIZE][4] =
 {
@@ -459,7 +455,7 @@ static bool8 InitHallOfFameScreen(void)
 
 void CB2_DoHallOfFameScreen(void)
 {
-    if (InitHallOfFameScreen() == FALSE)
+    if (!InitHallOfFameScreen())
     {
         u8 taskId = CreateTask(Task_Hof_InitMonData, 0);
         gTasks[taskId].tDontSaveData = FALSE;
@@ -468,7 +464,7 @@ void CB2_DoHallOfFameScreen(void)
 
 void CB2_DoHallOfFameScreenDontSaveData(void)
 {
-    if (InitHallOfFameScreen() == FALSE)
+    if (!InitHallOfFameScreen())
     {
         u8 taskId = CreateTask(Task_Hof_InitMonData, 0);
         gTasks[taskId].tDontSaveData = TRUE;
@@ -525,7 +521,7 @@ static void Task_Hof_InitTeamSaveData(u8 taskId)
     struct HallofFameTeam* fameMons = sHofMonPtr;
     struct HallofFameTeam* lastSavedTeam = (struct HallofFameTeam *)gDecompressionBuffer;
 
-    if (gHasHallOfFameRecords == FALSE)
+    if (!gHasHallOfFameRecords)
     {
         for (i = 0; i < SECTOR_SIZE * NUM_HOF_SECTORS; i++)
             gSharedMem[0x1E000 + i] = 0; // gDecompressionBuffer[i] = 0;
@@ -643,7 +639,7 @@ static void Task_Hof_TryDisplayAnotherMon(u8 taskId)
     else
     {
         sHofFadePalettes |= (0x10000 << gSprites[gTasks[taskId].tMonSpriteId(currPokeID)].oam.paletteNum);
-        if (gTasks[taskId].tDisplayedMonId <= PARTY_SIZE - 2 && currMon[1].species != SPECIES_NONE) // there is another pokemon to display
+        if (gTasks[taskId].tDisplayedMonId < PARTY_SIZE - 1 && currMon[1].species != SPECIES_NONE) // there is another pokemon to display
         {
             gTasks[taskId].tDisplayedMonId++;
             BeginNormalPaletteFade(sHofFadePalettes, 0, 12, 12, RGB(31, 26, 28));
@@ -747,7 +743,7 @@ static void Task_Hof_ExitOnKeyPressed(u8 taskId)
 
 static void Task_Hof_HandlePaletteOnExit(u8 taskId)
 {
-    CpuSet(gPlttBufferFaded, gPlttBufferUnfaded, PLTT_SIZE / sizeof(u16));
+    CpuCopy16(gPlttBufferFaded, gPlttBufferUnfaded, PLTT_SIZE);
     BeginNormalPaletteFade(PALETTES_ALL, 8, 0, 16, RGB_BLACK);
     gTasks[taskId].func = Task_Hof_HandleExit;
 }
@@ -1013,7 +1009,7 @@ static void Task_HofPC_HandleInput(u8 taskId)
 
 static void Task_HofPC_HandlePaletteOnExit(u8 taskId)
 {
-    CpuSet(gPlttBufferFaded, gPlttBufferUnfaded, PLTT_SIZE / sizeof(u16));
+    CpuCopy16(gPlttBufferFaded, gPlttBufferUnfaded, PLTT_SIZE);
     eHOFPCScreenEffect = sPCScreenEffectTemplate;
     sub_80C5E38(&eHOFPCScreenEffect);
     gTasks[taskId].func = Task_HofPC_HandleExit;
@@ -1207,9 +1203,9 @@ static void ClearVramOamPltt_LoadHofPal(void)
     REG_BG3HOFS = 0;
     REG_BG3VOFS = 0;
 
-    DmaFill16Large(3, 0, VRAM, VRAM_SIZE, 0x1000);
-    DmaFill32Defvars(3, 0, OAM, OAM_SIZE);
-    DmaFill16Defvars(3, 0, PLTT, PLTT_SIZE);
+    DmaClearLarge16(3, (void *)VRAM, VRAM_SIZE, 0x1000);
+    DmaClear32(3, (void *)OAM, OAM_SIZE);
+    DmaClear16(3, (void *)PLTT, PLTT_SIZE);
 
     LZ77UnCompVram(gHallOfFame_Gfx, (void*)(VRAM));
 
@@ -1238,8 +1234,8 @@ static void LoadHofGfx(void)
     ResetSpriteData();
     FreeAllSpritePalettes();
     gReservedSpritePaletteCount = 8;
-    LoadCompressedSpriteSheet(&sSpriteSheet_Confetti);
-    LoadCompressedSpritePalette(&sSpritePalette_Confetti);
+    LoadCompressedSpriteSheet(sSpriteSheet_Confetti);
+    LoadCompressedSpritePalette(sSpritePalette_Confetti);
     Text_LoadWindowTemplate(&gWindowTemplate_81E71B4);
     InitMenuWindow(&gWindowTemplate_81E71B4);
 }
