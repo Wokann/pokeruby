@@ -23,8 +23,6 @@
 #include "scanline_effect.h"
 #include "sprite.h"
 
-// define register constants for the inline asm
-asm(".include \"constants/gba_constants.inc\"\n");
 
 #define TAG_BICYCLE 1001
 #define TAG_BRENDAN 1002
@@ -45,25 +43,25 @@ struct IntroCreditsSpriteMetadata
 static const u16 sGrass_Pal[] = INCBIN_U16("graphics/intro/scene_2/grass.gbapal");
 static const u16 sGrassSunset_Pal[] = INCBIN_U16("graphics/intro/scene_2/grass_sunset.gbapal");
 static const u16 sGrassNight_Pal[] = INCBIN_U16("graphics/intro/scene_2/grass_night.gbapal");
-static const u8 sGrass_Gfx[] = INCBIN_U8("graphics/intro/scene_2/grass.4bpp.lz");
-static const u8 sGrass_Tilemap[] = INCBIN_U8("graphics/intro/scene_2/grass_map.bin.lz");
+static const u32 sGrass_Gfx[] = INCBIN_U32("graphics/intro/scene_2/grass.4bpp.lz");
+static const u32 sGrass_Tilemap[] = INCBIN_U32("graphics/intro/scene_2/grass_map.bin.lz");
 static const u16 sCloudsBg_Pal[] = INCBIN_U16("graphics/intro/scene_2/clouds_bg.gbapal");
 static const u16 sCloudsBgSunset_Pal[] = INCBIN_U16("graphics/intro/scene_2/clouds_bg_sunset.gbapal");
-static const u8 sCloudsBg_Gfx[] = INCBIN_U8("graphics/intro/scene_2/clouds_bg.4bpp.lz");
-static const u8 sCloudsBg_Tilemap[] = INCBIN_U8("graphics/intro/scene_2/clouds_bg_map.bin.lz");
+static const u32 sCloudsBg_Gfx[] = INCBIN_U32("graphics/intro/scene_2/clouds_bg.4bpp.lz");
+static const u32 sCloudsBg_Tilemap[] = INCBIN_U32("graphics/intro/scene_2/clouds_bg_map.bin.lz");
 static const u16 sClouds_Pal[] = INCBIN_U16("graphics/intro/scene_2/clouds.gbapal");
 static const u16 sCloudsSunset_Pal[] = INCBIN_U16("graphics/intro/scene_2/clouds_sunset.gbapal");
 static const u32 sClouds_Gfx[] = INCBIN_U32("graphics/intro/scene_2/clouds.4bpp.lz");
 static const u16 sTrees_Pal[] = INCBIN_U16("graphics/intro/scene_2/trees.gbapal");
 static const u16 sTreesSunset_Pal[] = INCBIN_U16("graphics/intro/scene_2/trees_sunset.gbapal");
-static const u8 sTrees_Gfx[] = INCBIN_U8("graphics/intro/scene_2/trees.4bpp.lz");
-static const u8 sTrees_Tilemap[] = INCBIN_U8("graphics/intro/scene_2/trees_map.bin.lz");
+static const u32 sTrees_Gfx[] = INCBIN_U32("graphics/intro/scene_2/trees.4bpp.lz");
+static const u32 sTrees_Tilemap[] = INCBIN_U32("graphics/intro/scene_2/trees_map.bin.lz");
 static const u16 sTreesSmall_Pal[] = INCBIN_U16("graphics/intro/scene_2/trees_small.gbapal");
 static const u32 sTreesSmall_Gfx[] = INCBIN_U32("graphics/intro/scene_2/trees_small.4bpp.lz");
 static const u16 sHouses_Pal[] = INCBIN_U16("graphics/intro/scene_2/houses.gbapal");
-static const u8 sHouses_Gfx[] = INCBIN_U8("graphics/intro/scene_2/houses.4bpp.lz"); // only used in credits, coupled with intro because bicycle sequence
+static const u32 sHouses_Gfx[] = INCBIN_U32("graphics/intro/scene_2/houses.4bpp.lz"); // only used in credits, coupled with intro because bicycle sequence
 static const u16 sHouseSilhouette_Pal[] = INCBIN_U16("graphics/intro/scene_2/house_silhouette.gbapal");
-static const u8 sHouses_Tilemap[] = INCBIN_U8("graphics/intro/scene_2/houses_map.bin.lz");
+static const u32 sHouses_Tilemap[] = INCBIN_U32("graphics/intro/scene_2/houses_map.bin.lz");
 static const u32 sHouseSilhouette_Gfx[] = INCBIN_U32("graphics/intro/scene_2/house_silhouette.4bpp.lz");
 static const u16 sBrendanCredits_Pal[] = INCBIN_U16("graphics/intro/scene_2/brendan_credits.gbapal");
 static const u32 sBrendanCredits_Gfx[] = INCBIN_U32("graphics/intro/scene_2/brendan_credits.4bpp.lz");
@@ -642,23 +640,23 @@ static void CreateTreeSprites(void);
 
 void LoadIntroPart2Graphics(u8 scenery)
 {
-    LZ77UnCompVram(&sGrass_Gfx, (void *)(BG_CHAR_ADDR(1)));
-    LZ77UnCompVram(&sGrass_Tilemap, (void *)(BG_SCREEN_ADDR(15)));
+    LZ77UnCompVram(sGrass_Gfx, (void *)(BG_CHAR_ADDR(1)));
+    LZ77UnCompVram(sGrass_Tilemap, (void *)(BG_SCREEN_ADDR(15)));
     LoadPalette(&sGrass_Pal, BG_PLTT_ID(15), sizeof(sGrass_Pal));
     switch (scenery)
     {
     case 0:
     default:
-        LZ77UnCompVram(&sCloudsBg_Gfx, (void *)(VRAM));
-        LZ77UnCompVram(&sCloudsBg_Tilemap, (void *)(BG_SCREEN_ADDR(6)));
+        LZ77UnCompVram(sCloudsBg_Gfx, (void *)(VRAM));
+        LZ77UnCompVram(sCloudsBg_Tilemap, (void *)(BG_SCREEN_ADDR(6)));
         LoadPalette(&sCloudsBg_Pal, BG_PLTT_ID(0), sizeof(sCloudsBg_Pal));
         LoadCompressedSpriteSheet(sSpriteSheet_Clouds);
         LoadPalette(&sClouds_Pal, OBJ_PLTT_ID(0), sizeof(sClouds_Pal));
         CreateCloudSprites();
         break;
     case 1:
-        LZ77UnCompVram(&sTrees_Gfx, (void *)(VRAM));
-        LZ77UnCompVram(&sTrees_Tilemap, (void *)(BG_SCREEN_ADDR(6)));
+        LZ77UnCompVram(sTrees_Gfx, (void *)(VRAM));
+        LZ77UnCompVram(sTrees_Tilemap, (void *)(BG_SCREEN_ADDR(6)));
         LoadPalette(&sTrees_Pal, BG_PLTT_ID(0), sizeof(sTrees_Pal));
         LoadCompressedSpriteSheet(sSpriteSheet_TreesSmall);
         LoadPalette(&sTreesSmall_Pal, OBJ_PLTT_ID(0), sizeof(sTreesSmall_Pal));
@@ -691,36 +689,36 @@ static void CreateHouseSprites(void);
 
 void LoadCreditsSceneGraphics(u8 scene)
 {
-    LZ77UnCompVram(&sGrass_Gfx, (void *)(BG_CHAR_ADDR(1)));
-    LZ77UnCompVram(&sGrass_Tilemap, (void *)(BG_SCREEN_ADDR(15)));
+    LZ77UnCompVram(sGrass_Gfx, (void *)(BG_CHAR_ADDR(1)));
+    LZ77UnCompVram(sGrass_Tilemap, (void *)(BG_SCREEN_ADDR(15)));
     switch (scene)
     {
     case SCENE_OCEAN_MORNING:
     default:
         LoadPalette(&sGrass_Pal, BG_PLTT_ID(15), sizeof(sGrass_Pal));
-        LZ77UnCompVram(&sCloudsBg_Gfx, (void *)(VRAM));
-        LZ77UnCompVram(&sCloudsBg_Tilemap, (void *)(BG_SCREEN_ADDR(6)));
+        LZ77UnCompVram(sCloudsBg_Gfx, (void *)(VRAM));
+        LZ77UnCompVram(sCloudsBg_Tilemap, (void *)(BG_SCREEN_ADDR(6)));
         LoadPalette(&sCloudsBg_Pal, BG_PLTT_ID(0), sizeof(sCloudsBg_Pal));
         LoadCompressedSpriteSheet(sSpriteSheet_Clouds);
-        LZ77UnCompVram(&sClouds_Gfx, (void *)(OBJ_VRAM0));
+        LZ77UnCompVram(sClouds_Gfx, (void *)(OBJ_VRAM0));
         LoadPalette(&sClouds_Pal, OBJ_PLTT_ID(0), sizeof(sClouds_Pal));
         CreateCloudSprites();
         break;
     case SCENE_OCEAN_SUNSET:
         LoadPalette(&sGrassSunset_Pal, BG_PLTT_ID(15), sizeof(sGrassSunset_Pal));
-        LZ77UnCompVram(&sCloudsBg_Gfx, (void *)(VRAM));
-        LZ77UnCompVram(&sCloudsBg_Tilemap, (void *)(BG_SCREEN_ADDR(6)));
+        LZ77UnCompVram(sCloudsBg_Gfx, (void *)(VRAM));
+        LZ77UnCompVram(sCloudsBg_Tilemap, (void *)(BG_SCREEN_ADDR(6)));
         LoadPalette(&sCloudsBgSunset_Pal, BG_PLTT_ID(0), sizeof(sCloudsBgSunset_Pal));
         LoadCompressedSpriteSheet(sSpriteSheet_Clouds);
-        LZ77UnCompVram(&sClouds_Gfx, (void *)(OBJ_VRAM0));
+        LZ77UnCompVram(sClouds_Gfx, (void *)(OBJ_VRAM0));
         LoadPalette(&sCloudsSunset_Pal, OBJ_PLTT_ID(0), sizeof(sCloudsSunset_Pal));
         CreateCloudSprites();
         break;
     case SCENE_FOREST_RIVAL_ARRIVE:
     case SCENE_FOREST_CATCH_RIVAL:
         LoadPalette(&sGrassSunset_Pal, BG_PLTT_ID(15), sizeof(sGrassSunset_Pal));
-        LZ77UnCompVram(&sTrees_Gfx, (void *)(VRAM));
-        LZ77UnCompVram(&sTrees_Tilemap, (void *)(BG_SCREEN_ADDR(6)));
+        LZ77UnCompVram(sTrees_Gfx, (void *)(VRAM));
+        LZ77UnCompVram(sTrees_Tilemap, (void *)(BG_SCREEN_ADDR(6)));
         LoadPalette(&sTreesSunset_Pal, BG_PLTT_ID(0), sizeof(sTreesSunset_Pal));
         LoadCompressedSpriteSheet(sSpriteSheet_TreesSmall);
         LoadPalette(&sTreesSunset_Pal, OBJ_PLTT_ID(0), sizeof(sTreesSunset_Pal));
@@ -728,8 +726,8 @@ void LoadCreditsSceneGraphics(u8 scene)
         break;
     case SCENE_CITY_NIGHT:
         LoadPalette(&sGrassNight_Pal, BG_PLTT_ID(15), sizeof(sGrassNight_Pal));
-        LZ77UnCompVram(&sHouses_Gfx, (void *)(VRAM));
-        LZ77UnCompVram(&sHouses_Tilemap, (void *)(BG_SCREEN_ADDR(6)));
+        LZ77UnCompVram(sHouses_Gfx, (void *)(VRAM));
+        LZ77UnCompVram(sHouses_Tilemap, (void *)(BG_SCREEN_ADDR(6)));
         LoadPalette(&sHouses_Pal, BG_PLTT_ID(0), sizeof(sHouses_Pal));
         LoadCompressedSpriteSheet(sSpriteSheet_HouseSilhouette);
         LoadPalette(&sHouseSilhouette_Pal, OBJ_PLTT_ID(0), sizeof(sHouseSilhouette_Pal));
@@ -761,7 +759,7 @@ void SetCreditsSceneBgCnt(u8 scene)
 
 u8 CreateBicycleBgAnimationTask(u8 mode, u16 bg1Speed, u16 bg2Speed, u16 bg3Speed)
 {
-    u8 taskId = CreateTask(&Task_BicycleBgAnimation, 0);
+    u8 taskId = CreateTask(Task_BicycleBgAnimation, 0);
 
     gTasks[taskId].tMode = mode;
     gTasks[taskId].tBg1Speed = bg1Speed;
@@ -788,7 +786,7 @@ static void Task_BicycleBgAnimation(u8 taskId)
     if (bg1Speed != 0)
     {
         offset = (gTasks[taskId].tBg1PosHi << 16) + (u16)gTasks[taskId].tBg1PosLo;
-        offset -= 16 * (u16)bg1Speed;
+        offset -= (u16)bg1Speed << 4;
         gTasks[taskId].tBg1PosHi = offset >> 16;
         gTasks[taskId].tBg1PosLo = offset;
         REG_BG1HOFS = gTasks[taskId].tBg1PosHi;
@@ -799,7 +797,7 @@ static void Task_BicycleBgAnimation(u8 taskId)
     if (bg2Speed != 0)
     {
         offset = (gTasks[taskId].tBg2PosHi << 16) + (u16)gTasks[taskId].tBg2PosLo;
-        offset -= 16 * (u16)bg2Speed;
+        offset -= (u16)bg2Speed << 4;
         gTasks[taskId].tBg2PosHi = offset >> 16;
         gTasks[taskId].tBg2PosLo = offset;
         REG_BG2HOFS = gTasks[taskId].tBg2PosHi;
@@ -813,7 +811,7 @@ static void Task_BicycleBgAnimation(u8 taskId)
     if (bg3Speed != 0)
     {
         offset = (gTasks[taskId].tBg3PosHi << 16) + (u16)gTasks[taskId].tBg3PosLo;
-        offset -= 16 * (u16)bg3Speed;
+        offset -= (u16)bg3Speed << 4;
         gTasks[taskId].tBg3PosHi = offset >> 16;
         gTasks[taskId].tBg3PosLo = offset;
         REG_BG3HOFS = gTasks[taskId].tBg3PosHi;
