@@ -1,6 +1,8 @@
 #ifndef GUARD_SAVE_H
 #define GUARD_SAVE_H
 
+#include "main.h"
+
 // Ruby/Sapphire's save data is Flash 128K, which is 32 save sectors.
 #define SECTORS_COUNT 32 // defined in agb_flash but not in a header
 
@@ -47,7 +49,8 @@ struct SaveSectorLocation
 
 struct SaveSector
 {
-    u8 data[0xFF4];
+    u8 data[SECTOR_DATA_SIZE];
+    u8 unused[SECTOR_FOOTER_SIZE - 12]; // Unused portion of the footer
     u16 id;
     u16 checksum;
     u32 signature;
@@ -63,6 +66,7 @@ extern u32 gDamagedSaveSectors;
 extern u32 gSaveCounter;
 extern u16 gIncrementalSectorId;
 extern u16 gSaveFileStatus;
+extern MainCallback gGameContinueCallback;
 
 void ClearSaveData(void);
 void Save_ResetSaveCounters(void);
