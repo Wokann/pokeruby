@@ -415,9 +415,9 @@ void BufferStringBattle(u16 stringID)
     BattleStringExpandPlaceholdersToDisplayedString(stringPtr);
 }
 
-u32 BattleStringExpandPlaceholdersToDisplayedString(const u8* src)
+u32 BattleStringExpandPlaceholdersToDisplayedString(const u8 *src)
 {
-    BattleStringExpandPlaceholders(src, gDisplayedStringBattle);
+    return BattleStringExpandPlaceholders(src, gDisplayedStringBattle);
 }
 
 static const u8* TryGetStatusString(u8* src)
@@ -809,7 +809,7 @@ static void ExpandBattleTextBuffPlaceholders(const u8* src, u8* dst)
 {
     u32 srcID = 1;
     u32 value = 0;
-    u8 nickname[12];
+    u8 nickname[POKEMON_NAME_LENGTH + 1];
     u16 hword;
 
     *dst = EOS;
