@@ -940,14 +940,14 @@
 	@ Writes the name of the Pokemon at index species to the specified buffer.
 	.macro bufferspeciesname stringVarId:req, species:req
 	.byte SCR_OP_BUFFERSPECIESNAME
-	.byte \stringVarId
+	stringvar \stringVarId
 	.2byte \species
 	.endm
 
 	@ Writes the name of the species of the first Pokemon in the player's party to the specified buffer.
 	.macro bufferleadmonspeciesname stringVarId:req
 	.byte SCR_OP_BUFFERLEADMONSPECIESNAME
-	.byte \stringVarId
+	stringvar \stringVarId
 	.endm
 
 	@ Writes the nickname of the Pokemon in slot slot (zero-indexed) of the player's party to the specified buffer. If an empty or invalid slot is specified, ten spaces ("") are written to the buffer.
