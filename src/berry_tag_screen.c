@@ -90,49 +90,49 @@ static bool8 InitBerryTagScreen(void)
         ResetVramOamAndBgCntRegs();
         HandleInitBackgrounds();
         REG_BLDCNT = 0;
-        gMain.state += 1;
+        gMain.state++;
         break;
     case 1:
         ResetPaletteFade();
         gPaletteFade.bufferTransferDisabled = TRUE;
-        gMain.state += 1;
+        gMain.state++;
         break;
     case 2:
         ResetSpriteData();
-        gMain.state += 1;
+        gMain.state++;
         break;
     case 3:
         Text_LoadWindowTemplate(&gWindowTemplate_81E6E18);
-        gMain.state += 1;
+        gMain.state++;
         break;
     case 4:
         MultistepInitMenuWindowBegin(&gWindowTemplate_81E6E18);
-        gMain.state += 1;
+        gMain.state++;
         break;
     case 5:
         if (!MultistepInitMenuWindowContinue())
             break;
         gSharedMem.gfxState = 0;
-        gMain.state += 1;
+        gMain.state++;
         break;
     case 6:
         if (!LoadBerryTagGfx())
             break;
         gSharedMem.gfxState = 0;
-        gMain.state += 1;
+        gMain.state++;
         break;
     case 7:
         PrintAllBerryData();
-        gMain.state += 1;
+        gMain.state++;
         break;
     case 8:
         berry = gSpecialVar_ItemId + OFFSET_7B;
         sBerrySpriteId = CreateBerryTagSprite(berry, 56, 64);
-        gMain.state += 1;
+        gMain.state++;
         break;
     case 9:
         CreateFlavorCircleSprites(gSpecialVar_ItemId + OFFSET_7B);
-        gMain.state += 1;
+        gMain.state++;
         break;
     case 10:
         backup = REG_IME;
@@ -142,12 +142,12 @@ static bool8 InitBerryTagScreen(void)
         REG_DISPSTAT |= DISPSTAT_VBLANK_INTR;
         SetVBlankCallback(VblankCB);
         REG_DISPCNT = DISPCNT_MODE_0 | DISPCNT_OBJ_ON | DISPCNT_BG_ALL_ON | DISPCNT_OBJ_1D_MAP;
-        gMain.state += 1;
+        gMain.state++;
         break;
     case 11:
         if (Overworld_IsRecvQueueAtMax() == TRUE)
             break;
-        gMain.state += 1;
+        gMain.state++;
         break;
     case 12:
         BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
@@ -181,7 +181,7 @@ static void HandleInitBackgrounds(void)
 
 #define BG_TILE 0x42
 
-bool8 LoadBerryTagGfx(void)
+static bool8 LoadBerryTagGfx(void)
 {
     u16 i;
 
@@ -189,15 +189,15 @@ bool8 LoadBerryTagGfx(void)
     {
     case 0:
         LZDecompressVram(gBerryCheck_Gfx, (void *)VRAM);
-        gSharedMem.gfxState += 1;
+        gSharedMem.gfxState++;
         break;
     case 1:
         LZDecompressVram(gBerryTag_Gfx, BG_SCREEN_ADDR(5));
-        gSharedMem.gfxState += 1;
+        gSharedMem.gfxState++;
         break;
     case 2:
         LZDecompressVram(gBerryTag_Tilemap, BG_SCREEN_ADDR(6));
-        gSharedMem.gfxState += 1;
+        gSharedMem.gfxState++;
         break;
     case 3:
         for (i = 0; i < ARRAY_COUNT(gBGTilemapBuffers[2]); i++)
@@ -208,15 +208,15 @@ bool8 LoadBerryTagGfx(void)
                 gBGTilemapBuffers[2][i] = (5 << 12) | BG_TILE;
         }
         DmaCopy16Defvars(3, gBGTilemapBuffers[2], BG_SCREEN_ADDR(7), sizeof(gBGTilemapBuffers[2]));
-        gSharedMem.gfxState += 1;
+        gSharedMem.gfxState++;
         break;
     case 4:
         LoadCompressedPalette(gBerryCheck_Pal, BG_PLTT_ID(0), 6 * PLTT_SIZE_4BPP);
-        gSharedMem.gfxState += 1;
+        gSharedMem.gfxState++;
         break;
     case 5:
         LoadCompressedSpriteSheet(&gBerryCheckCircleSpriteSheet);
-        gSharedMem.gfxState += 1;
+        gSharedMem.gfxState++;
         break;
     case 6:
         LoadCompressedSpritePalette(&gBerryCheckCirclePaletteTable);
@@ -260,17 +260,15 @@ static void Task_HandleInput(u8 taskId)
 
 static void PrintAllBerryData(void)
 {
-    const struct Berry *berryInfo;
+    const struct Berry *berryInfo = GetBerryInfo(gSpecialVar_ItemId + OFFSET_7B + 1);
 #ifdef UNITS_IMPERIAL
     u32 size;
-    s32 sizeMajor;
-    s32 sizeMinor;
+    u32 sizeMajor;
+    u32 sizeMinor;
 #endif
 #if GERMAN
     u8 buffer[16];
 #endif
-
-    berryInfo = GetBerryInfo(gSpecialVar_ItemId + OFFSET_7B + 1);
 
     ConvertIntToDecimalStringN(gStringVar1, gSpecialVar_ItemId - FIRST_BERRY_INDEX + 1, STR_CONV_MODE_LEADING_ZEROS, 2);
     Menu_PrintText(gStringVar1, 12, 4);
@@ -287,8 +285,8 @@ static void PrintAllBerryData(void)
     Menu_PrintText(berryInfo->description2, 4, 16);
 
 #ifdef UNITS_IMPERIAL
-    size = (berryInfo->size * 1000) / 254;
-    if (size % 10 >= 5)
+    size = (1000 * berryInfo->size) / 254;
+    if (size % 10 > 4)
         size += 10;
     sizeMinor = (size % 100) / 10;
     sizeMajor = size / 100;
@@ -320,10 +318,9 @@ static void PrintAllBerryData(void)
 
 static void CreateFlavorCircleSprites(u8 berry)
 {
-    const struct Berry *berryInfo;
+    const struct Berry *berryInfo = GetBerryInfo(berry + 1);
     u16 i;
 
-    berryInfo = GetBerryInfo(berry + 1);
     for (i = 0; i < FLAVOR_COUNT; i++)
         sFlavorCircleIds[i] = (u16)sFlavorCircleIds[i] | 0xFFFF;
 
