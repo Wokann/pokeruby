@@ -899,7 +899,32 @@ const struct SpriteTemplate gFacadeSweatDropSpriteTemplate =
     .callback = AnimFacadeSweatDrop,
 };
 
-const u16 gFacadeBlendColors[] = INCBIN_U16("graphics/battle_anims/sprites/effect.gbapal");
+const u16 gFacadeBlendColors[] = {
+    RGB(28, 25,  1),
+    RGB(28, 21,  5),
+    RGB(27, 18,  8),
+    RGB(27, 14, 11),
+    RGB(26, 10, 15),
+    RGB(26,  7, 18),
+    RGB(25,  3, 21),
+    RGB(25,  0, 25),
+    RGB(25,  0, 23),
+    RGB(25,  0, 20),
+    RGB(25,  0, 16),
+    RGB(25,  0, 13),
+    RGB(26,  0, 10),
+    RGB(26,  0,  6),
+    RGB(26,  0,  3),
+    RGB(27,  0,  0),
+    RGB(27,  1,  0),
+    RGB(27,  5,  0),
+    RGB(27,  9,  0),
+    RGB(27, 12,  0),
+    RGB(28, 16,  0),
+    RGB(28, 19,  0),
+    RGB(28, 23,  0),
+    RGB(29, 27,  0),
+};
 
 const union AnimCmd gRoarNoiseLineAnimCmds1[] =
 {
@@ -1159,7 +1184,7 @@ static void AnimBlackSmoke(struct Sprite *sprite)
     sprite->x += gBattleAnimArgs[0];
     sprite->y += gBattleAnimArgs[1];
 
-    if (gBattleAnimArgs[3] == 0)
+    if (!gBattleAnimArgs[3])
         sprite->data[0] = gBattleAnimArgs[2];
     else
         sprite->data[0] = -gBattleAnimArgs[2];
@@ -1451,16 +1476,13 @@ static void AnimLeer(struct Sprite *sprite)
     StoreSpriteCallbackInData6(sprite, DestroyAnimSprite);
 }
 
-// This is likely fakematching due to some strange type casting behavior.
 static void AnimLetterZ(struct Sprite *sprite)
 {
     int var0;
-    int var1;
     if (sprite->data[0] == 0)
     {
         SetSpriteCoordsToAnimAttackerCoords(sprite);
         SetAnimSpriteInitialXOffset(sprite, gBattleAnimArgs[0]);
-
         if (!IsContest())
         {
             if (GetBattlerSide(gBattleAnimAttacker) == B_SIDE_PLAYER)
@@ -1470,16 +1492,13 @@ static void AnimLetterZ(struct Sprite *sprite)
             }
             else
             {
-                var1 = -gBattleAnimArgs[2];
-                sprite->data[1] = var1;
-                var1 = -gBattleAnimArgs[3];
-                sprite->data[2] = var1;
+                sprite->data[1] = -1 * gBattleAnimArgs[2];
+                sprite->data[2] = -1 * gBattleAnimArgs[3];
             }
         }
         else
         {
-            var1 = -gBattleAnimArgs[2];
-            sprite->data[1] = var1;
+            sprite->data[1] = -1 * gBattleAnimArgs[2];
             sprite->data[2] = gBattleAnimArgs[3];
         }
     }
@@ -1488,8 +1507,8 @@ static void AnimLetterZ(struct Sprite *sprite)
     var0 = (sprite->data[0] * 20) & 0xFF;
     sprite->data[3] += sprite->data[1];
     sprite->data[4] += sprite->data[2];
-    sprite->x2 = (sprite->data[3] + (s32)((u32)sprite->data[3] >> 31)) >> 1;
-    sprite->y2 = Sin(var0 & 0xFF, 5) + ((s32)(sprite->data[4] + ((u32)sprite->data[4] >> 31)) >> 1);
+    sprite->x2 = sprite->data[3] / 2;
+    sprite->y2 = Sin(var0 & 0xFF, 5) + (sprite->data[4] / 2);
 
     if ((u16)(sprite->x + sprite->x2) > DISPLAY_WIDTH)
         DestroyAnimSprite(sprite);
@@ -1682,7 +1701,6 @@ void AnimTask_RemoveSpotlight(u8 taskId)
 
 static void AnimRapidSpin(struct Sprite *sprite)
 {
-    int var0;
     if (gBattleAnimArgs[0] == 0)
     {
         sprite->x = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_X) + gBattleAnimArgs[1];
@@ -1695,11 +1713,8 @@ static void AnimRapidSpin(struct Sprite *sprite)
     }
 
     sprite->y2 = gBattleAnimArgs[2];
-    var0 = 0;
-    if (sprite->y2 > gBattleAnimArgs[3])
-        var0 = 1;
 
-    sprite->data[0] = var0;
+    sprite->data[0] = (sprite->y2 > gBattleAnimArgs[3]);
     sprite->data[1] = 0;
     sprite->data[2] = gBattleAnimArgs[4];
     sprite->data[3] = gBattleAnimArgs[5];
@@ -1927,7 +1942,7 @@ static void TormentAttacker_Step(u8 taskId)
         task->data[0] = 1;
         break;
     case 1:
-        if (RunAffineAnimFromTaskData(task) == 0)
+        if (!RunAffineAnimFromTaskData(task))
         {
             if (task->data[1] == 6)
             {
@@ -1996,8 +2011,7 @@ static void AnimTriAttackTriangle(struct Sprite *sprite)
     if (sprite->data[0] == 0)
         InitSpritePosToAnimAttacker(sprite, FALSE);
 
-    sprite->data[0]++;
-    if (sprite->data[0] < 40)
+    if (++sprite->data[0] < 40)
     {
         u16 var = sprite->data[0];
         if ((var & 1) == 0)
@@ -2032,7 +2046,7 @@ void AnimTask_DefenseCurlDeformMon(u8 taskId)
         gTasks[taskId].data[0]++;
         break;
     case 1:
-        if (RunAffineAnimFromTaskData(&gTasks[taskId]) == 0)
+        if (!RunAffineAnimFromTaskData(&gTasks[taskId]))
             DestroyAnimVisualTask(taskId);
         break;
     }
@@ -2168,28 +2182,28 @@ static void AnimMiniTwinklingStar_Step(struct Sprite *sprite)
 
 void AnimTask_StockpileDeformMon(u8 taskId)
 {
-    if (gTasks[taskId].data[0] == 0)
+    if (!gTasks[taskId].data[0])
     {
         PrepareAffineAnimInTaskData(&gTasks[taskId], GetAnimBattlerSpriteId(ANIM_ATTACKER), gStockpileDeformMonAffineAnimCmds);
         gTasks[taskId].data[0]++;
     }
     else
     {
-        if (RunAffineAnimFromTaskData(&gTasks[taskId]) == 0)
+        if (!RunAffineAnimFromTaskData(&gTasks[taskId]))
             DestroyAnimVisualTask(taskId);
     }
 }
 
 void AnimTask_SpitUpDeformMon(u8 taskId)
 {
-    if (gTasks[taskId].data[0] == 0)
+    if (!gTasks[taskId].data[0])
     {
         PrepareAffineAnimInTaskData(&gTasks[taskId], GetAnimBattlerSpriteId(ANIM_ATTACKER), gSpitUpDeformMonAffineAnimCmds);
         gTasks[taskId].data[0]++;
     }
     else
     {
-        if (RunAffineAnimFromTaskData(&gTasks[taskId]) == 0)
+        if (!RunAffineAnimFromTaskData(&gTasks[taskId]))
             DestroyAnimVisualTask(taskId);
     }
 }
@@ -2215,14 +2229,14 @@ static void AnimSwallowBlueOrb(struct Sprite *sprite)
 
 void AnimTask_SwallowDeformMon(u8 taskId)
 {
-    if (gTasks[taskId].data[0] == 0)
+    if (!gTasks[taskId].data[0])
     {
         PrepareAffineAnimInTaskData(&gTasks[taskId], GetAnimBattlerSpriteId(ANIM_ATTACKER), gSwallowDeformMonAffineAnimCmds);
         gTasks[taskId].data[0]++;
     }
     else
     {
-        if (RunAffineAnimFromTaskData(&gTasks[taskId]) == 0)
+        if (!RunAffineAnimFromTaskData(&gTasks[taskId]))
             DestroyAnimVisualTask(taskId);
     }
 }
@@ -2488,13 +2502,10 @@ static void AnimGreenStar(struct Sprite *sprite)
 
 static void AnimGreenStar_Step1(struct Sprite *sprite)
 {
-    int delta;
-    s8 var1;
-    
-    delta = (u16)sprite->data[2] + (u16)sprite->data[3];
-    var1 = delta >> 8;
-    sprite->y2 -= var1;
-    sprite->data[3] = delta & 0xFF;
+    s16 delta = sprite->data[3] + sprite->data[2];
+    sprite->y2 -= delta >> 8;
+    sprite->data[3] += sprite->data[2];
+    sprite->data[3] &= 0xFF;
     if (sprite->data[4] == 0 && sprite->y2 < -8)
     {
         gSprites[sprite->data[6]].invisible = FALSE;
@@ -2527,16 +2538,17 @@ static void AnimGreenStar_Step2(struct Sprite *sprite)
 
 static void AnimGreenStar_Callback(struct Sprite *sprite)
 {
-    if (sprite->invisible)
-        return;
-
-    sprite->data[3] += sprite->data[2];
-    sprite->y2 -= sprite->data[3] >> 8;
-    sprite->data[3] &= 0xFF;
-    if (sprite->data[1]-- == 0)
+    if (!sprite->invisible)
     {
-        sprite->invisible = TRUE;
-        sprite->callback = SpriteCallbackDummy;
+        s16 delta = sprite->data[3] + sprite->data[2];
+        sprite->y2 -= delta >> 8;
+        sprite->data[3] += sprite->data[2];
+        sprite->data[3] &= 0xFF;
+        if (--sprite->data[1] == -1)
+        {
+            sprite->invisible = TRUE;
+            sprite->callback = SpriteCallbackDummy;
+        }
     }
 }
 
@@ -2689,7 +2701,7 @@ void AnimTask_RockMonBackAndForth(u8 taskId)
     u8 side;
     struct Task *task = &gTasks[taskId];
 
-    if (gBattleAnimArgs[1] == 0)
+    if (!gBattleAnimArgs[1])
     {
         DestroyAnimVisualTask(taskId);
         return;
@@ -2911,7 +2923,7 @@ static void AnimTask_FlailMovement_Step(u8 taskId)
 
 static void AnimPainSplitProjectile(struct Sprite *sprite)
 {
-    if (sprite->data[0] == 0)
+    if (!sprite->data[0])
     {
         if (gBattleAnimArgs[2] == ANIM_ATTACKER)
         {
@@ -3688,9 +3700,9 @@ void AnimTask_SquishAndSweatDroplets(u8 taskId)
     u8 battler;
     struct Task *task = &gTasks[taskId];
 
-    if (gBattleAnimArgs[1] == 0)
+    if (!gBattleAnimArgs[1])
         DestroyAnimVisualTask(taskId);
-    
+
     task->tState = 0;
     task->tTimer = 0;
     task->tActiveSprites = 0;
@@ -3715,7 +3727,8 @@ static void AnimTask_SquishAndSweatDroplets_Step(u8 taskId)
     switch (task->tState)
     {
     case 0:
-        if (++task->tTimer == 6)
+        task->tTimer++;
+        if (task->tTimer == 6)
             CreateSweatDroplets(taskId, TRUE);
 
         if (task->tTimer == 18)
@@ -3725,16 +3738,19 @@ static void AnimTask_SquishAndSweatDroplets_Step(u8 taskId)
         {
             if (--task->tNumSquishes == 0)
             {
+                // Animation is finished
                 task->tState++;
             }
             else
             {
+                // Animation continues, more droplet sprites to create
                 task->tTimer = 0;
                 PrepareAffineAnimInTaskData(task, task->tBattlerSpriteId, gFacadeSquishAffineAnimCmds);
             }
         }
         break;
     case 1:
+        // Wait for sprites to be destroyed before ending task
         if (task->tActiveSprites == 0)
             DestroyAnimVisualTask(taskId);
         break;
@@ -3949,6 +3965,7 @@ static void AnimTask_GlareEyeDots_Step(u8 taskId)
     switch (task->tState)
     {
     case 0:
+        // Wait to create next pair of dots
         if (++task->tTimer > 3)
         {
             task->tTimer = 0;
@@ -3962,12 +3979,13 @@ static void AnimTask_GlareEyeDots_Step(u8 taskId)
                 &x,
                 &y);
 
+            // Create dot pair
             for (i = 0; i < 2; i++)
             {
                 u8 spriteId = CreateSprite(&gGlareEyeDotSpriteTemplate, x, y, 35);
                 if (spriteId != MAX_SPRITES)
                 {
-                    if (task->tIsContest == 0)
+                    if (!task->tIsContest)
                     {
                         if (i == 0)
                             gSprites[spriteId].x2 = gSprites[spriteId].y2 = -task->tDotOffset;
@@ -4002,6 +4020,7 @@ static void AnimTask_GlareEyeDots_Step(u8 taskId)
         }
         break;
     case 1:
+        // Wait for sprites to be destroyed before ending task
         if (task->tActiveSprites == 0)
             DestroyAnimVisualTask(taskId);
         break;
@@ -4983,7 +5002,7 @@ void AnimTask_SnatchOpposingMonMove(u8 taskId)
         {
             personality = gContestResources__moveAnim.personality;
             otId = gContestResources__moveAnim.otId;
-            species = gContestResources__moveAnim.targetSpecies;
+            species = gContestResources__moveAnim.species;
             subpriority = GetBattlerSpriteSubpriority(gBattleAnimAttacker);
             isBackPic = 0;
             x = -32;
@@ -4994,10 +5013,10 @@ void AnimTask_SnatchOpposingMonMove(u8 taskId)
             {
                 personality = GetMonData(&gPlayerParty[gBattlerPartyIndexes[gBattleAnimAttacker]], MON_DATA_PERSONALITY);
                 otId = GetMonData(&gPlayerParty[gBattlerPartyIndexes[gBattleAnimAttacker]], MON_DATA_OT_ID);
-                if (gBattleSpriteInfo[gBattleAnimTarget].transformSpecies == SPECIES_NONE)
+                if (gBattleSpriteInfo[gBattleAnimAttacker].transformSpecies == SPECIES_NONE)
                     species = GetMonData(&gPlayerParty[gBattlerPartyIndexes[gBattleAnimAttacker]], MON_DATA_SPECIES);
                 else
-                    species = gBattleSpriteInfo[gBattleAnimTarget].transformSpecies;
+                    species = gBattleSpriteInfo[gBattleAnimAttacker].transformSpecies;
 
                 subpriority = gSprites[GetAnimBattlerSpriteId(ANIM_TARGET)].subpriority + 1;
                 isBackPic = 0;
@@ -5007,10 +5026,10 @@ void AnimTask_SnatchOpposingMonMove(u8 taskId)
             {
                 personality = GetMonData(&gEnemyParty[gBattlerPartyIndexes[gBattleAnimAttacker]], MON_DATA_PERSONALITY);
                 otId = GetMonData(&gEnemyParty[gBattlerPartyIndexes[gBattleAnimAttacker]], MON_DATA_OT_ID);
-                if (gBattleSpriteInfo[gBattleAnimTarget].transformSpecies == SPECIES_NONE)
+                if (gBattleSpriteInfo[gBattleAnimAttacker].transformSpecies == SPECIES_NONE)
                     species = GetMonData(&gEnemyParty[gBattlerPartyIndexes[gBattleAnimAttacker]], MON_DATA_SPECIES);
                 else
-                    species = gBattleSpriteInfo[gBattleAnimTarget].transformSpecies;
+                    species = gBattleSpriteInfo[gBattleAnimAttacker].transformSpecies;
 
                 subpriority = gSprites[GetAnimBattlerSpriteId(ANIM_TARGET)].subpriority - 1;
                 isBackPic = 1;
@@ -5019,7 +5038,7 @@ void AnimTask_SnatchOpposingMonMove(u8 taskId)
         }
 
         spriteId2 = CreateAdditionalMonSpriteForMoveAnim(species, isBackPic, 0, x, GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_Y), subpriority, personality, otId);
-        if (gBattleSpriteInfo[gBattleAnimTarget].transformSpecies != SPECIES_NONE)
+        if (gBattleSpriteInfo[gBattleAnimAttacker].transformSpecies != SPECIES_NONE)
             BlendPalette((gSprites[spriteId2].oam.paletteNum * 16) | 0x100, 16, 6, RGB_WHITE);
 
         gTasks[taskId].data[15] = spriteId2;
