@@ -1,8 +1,6 @@
 #include "global.h"
 #include "decoration.h"
 #include "decoration_inventory.h"
-#include "sprite.h"
-#include "task.h"
 #include "constants/decorations.h"
 
 #define DECOR_INV(ptr) {.items = ptr, .size = ARRAY_COUNT(ptr)}
@@ -79,14 +77,10 @@ bool8 DecorationAdd(u8 decorationId)
 
 bool8 DecorationCheckSpace(u8 decorationId)
 {
-    u8 category;
     if (decorationId == DECOR_NONE)
         return FALSE;
-
-    category = gDecorations[decorationId].category;
-    if (GetFirstEmptyDecorSlot(category) == -1)
+    if (GetFirstEmptyDecorSlot(gDecorations[decorationId].category) == -1)
         return FALSE;
-
     return TRUE;
 }
 
