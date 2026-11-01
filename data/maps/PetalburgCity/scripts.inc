@@ -268,7 +268,8 @@ PetalburgCity_EventScript_LeadPlayerToGym3:: @ 814B99B
 	waitmovement LOCALID_NONE
 	return
 
-@ 814B9AD
+@ Unused
+PetalburgCity_Movement_Delay48:: @ 814B9AD
 	delay_16
 	delay_16
 	delay_16
