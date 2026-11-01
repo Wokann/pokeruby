@@ -113,7 +113,7 @@ struct ContestAIInfo {
  /*0x14*/ u32 aiFlags;
  /*0x18*/ s16 scriptResult;
  /*0x1A*/ s16 vars[3];
- /*0x20*/ u32 stack[8];
+ /*0x20*/ const u8 *stack[8];
  /*0x40*/ u8 stackSize;
  /*0x41*/ u8 contestantId;
 };
@@ -304,7 +304,7 @@ void SetStartledString(u8 contestant, u8 jam);
 #define eContest                        (*(struct Contest *)(gSharedMem + 0x19204))
 #define eContestantStatus               ((struct ContestantStatus *)(gSharedMem + 0x19260))
 #define eContestAppealResults           (*(struct ContestAppealMoveResults *)(gSharedMem + 0x192D0))
-#define eContestAI                      ((struct ContestAIInfo *)(gSharedMem + 0x192E4))
+#define eContestAI                      (*(struct ContestAIInfo *)(gSharedMem + 0x192E4))
 #define eContestExcitement              (*(struct ContestExcitement *)(gSharedMem + 0x19328))
 #define eContestGfxState                ((struct ContestGraphicsState *)(gSharedMem + 0x19338))
 #define eUnzippedContestAudience_Gfx    (&gSharedMem[0x15800]) // overlaps other contest vars
