@@ -61,7 +61,6 @@ void PickLotteryCornerTicket(void)
     {
         struct Pokemon *mon = &gPlayerParty[i];
 
-        // UB: Too few arguments for function GetMonData
         if (GetMonData(mon, MON_DATA_SPECIES) != SPECIES_NONE)
         {
             // do not calculate ticket values for eggs.
@@ -78,23 +77,20 @@ void PickLotteryCornerTicket(void)
                 }
             }
         }
-        else // pokemon are always arranged from populated spots first to unpopulated, so the moment a NONE species is found, that's the end of the list.
+        else // Pokémon are always arranged from populated spots first to unpopulated, so the moment a NONE species is found, that's the end of the list.
+        {
             break;
+        }
     }
 
-    // player has 14 boxes.
     for (i = 0; i < TOTAL_BOXES_COUNT; i++)
     {
-        // player has 30 slots per box.
         for (j = 0; j < IN_BOX_COUNT; j++)
         {
-            struct BoxPokemon *pkmn = &gPokemonStorage.boxes[i][j];
-
-            // UB: Too few arguments for function GetMonData
-            if (GetBoxMonData(pkmn, MON_DATA_SPECIES) != SPECIES_NONE &&
-            !GetBoxMonData(pkmn, MON_DATA_IS_EGG))
+            if (GetBoxMonData(&gPokemonStorage.boxes[i][j], MON_DATA_SPECIES) != SPECIES_NONE &&
+            !GetBoxMonData(&gPokemonStorage.boxes[i][j], MON_DATA_IS_EGG))
             {
-                u32 otId = GetBoxMonData(pkmn, MON_DATA_OT_ID);
+                u32 otId = GetBoxMonData(&gPokemonStorage.boxes[i][j], MON_DATA_OT_ID);
                 u8 numMatchingDigits = GetMatchingDigits(gSpecialVar_Result, otId);
 
                 if (numMatchingDigits > gSpecialVar_0x8004 && numMatchingDigits > 1)
