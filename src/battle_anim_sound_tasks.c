@@ -1,4 +1,5 @@
 #include "global.h"
+#include "battle.h"
 #include "battle_anim.h"
 #include "contest.h"
 #include "ewram.h"
@@ -6,7 +7,6 @@
 #include "task.h"
 #include "constants/species.h"
 
-extern u16 gBattlerPartyIndexes[];
 
 static void SoundTask_FireBlast_Step1(u8 taskId);
 static void SoundTask_FireBlast_Step2(u8 taskId);
@@ -59,19 +59,15 @@ static void SoundTask_FireBlast_Step1(u8 taskId)
 
 static void SoundTask_FireBlast_Step2(u8 taskId)
 {
-    s8 pan;
-
     if (++TASK.data[10] == 6)
     {
-        TASK.data[10] = 0;
+        s8 pan;
 
+        TASK.data[10] = 0;
         pan = BattleAnimAdjustPanning(SOUND_PAN_TARGET);
         PlaySE12WithPanning(TASK.data[1], pan);
-
         if (++TASK.data[11] == 2)
-        {
             DestroyAnimSoundTask(taskId);
-        }
     }
 }
 
@@ -81,15 +77,15 @@ static void SoundTask_FireBlast_Step2(u8 taskId)
 //         Move_HYPER_BEAM
 void SoundTask_LoopSEAdjustPanning(u8 taskId)
 {
-    s16 songId = gBattleAnimArgs[0];
-    s8 r5 = gBattleAnimArgs[2];
+    u16 songId = gBattleAnimArgs[0];
+    s8 targetPan = gBattleAnimArgs[2];
     s8 panIncrement = gBattleAnimArgs[3];
-    u8 r10 = gBattleAnimArgs[4]; // number of times the sound must be played
+    u8 r10 = gBattleAnimArgs[4];
     u8 r7 = gBattleAnimArgs[5];
     u8 r9 = gBattleAnimArgs[6];
-
     s8 sourcePan = BattleAnimAdjustPanning(gBattleAnimArgs[1]);
-    s8 targetPan = BattleAnimAdjustPanning(r5);
+
+    targetPan = BattleAnimAdjustPanning(targetPan);
     panIncrement = CalculatePanIncrement(sourcePan, targetPan, panIncrement);
 
     TASK.data[0] = songId;
@@ -230,13 +226,12 @@ void SoundTask_PlaySE2WithPanning(u8 taskId)
 //         Move_CONFUSE_RAY, Move_WILL_O_WISP
 void SoundTask_AdjustPanningVar(u8 taskId)
 {
-    u8 r5 = gBattleAnimArgs[1];
+    s8 targetPan = gBattleAnimArgs[1];
     s8 panIncrement = gBattleAnimArgs[2];
-    s16 r9 = gBattleAnimArgs[3];
-    s8 r1 = gBattleAnimArgs[0];
+    u16 r9 = gBattleAnimArgs[3];
+    s8 sourcePan = BattleAnimAdjustPanning(gBattleAnimArgs[0]);
 
-    s8 sourcePan = BattleAnimAdjustPanning(r1);
-    s8 targetPan = BattleAnimAdjustPanning(r5);
+    targetPan = BattleAnimAdjustPanning(targetPan);
     panIncrement = CalculatePanIncrement(sourcePan, targetPan, panIncrement);
 
     TASK.data[1] = sourcePan;
