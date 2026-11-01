@@ -32,9 +32,9 @@ bool8 ShouldDoBrailleDigEffect(void)
     {
         if (gSaveBlock1.pos.x == 10 && gSaveBlock1.pos.y == 3)
             return TRUE;
-        else if (gSaveBlock1.pos.x == 9 && gSaveBlock1.pos.y == 3)
+        if (gSaveBlock1.pos.x == 9 && gSaveBlock1.pos.y == 3)
             return TRUE;
-        else if (gSaveBlock1.pos.x == 11 && gSaveBlock1.pos.y == 3)
+        if (gSaveBlock1.pos.x == 11 && gSaveBlock1.pos.y == 3)
             return TRUE;
     }
 
@@ -254,7 +254,7 @@ static void Task_SealedChamberShakingEffect(u8 taskId)
 
     task->tDelayCounter++;
 
-    if (!(task->tDelayCounter % task->tDelay))
+    if (task->tDelayCounter % task->tDelay == 0)
     {
         task->tDelayCounter = 0;
         task->tShakeCounter++;
