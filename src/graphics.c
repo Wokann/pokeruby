@@ -1161,7 +1161,7 @@ const u8 gTradeMenuMonBox_Tilemap[] = INCBIN_U8("graphics/trade/menu_mon_box.bin
 const u8 gTradeCursor_Gfx[] = INCBIN_U8("graphics/trade/cursor.4bpp");
 
 const u8 gTradeUnused_Tilemap[] = INCBIN_U8("graphics/trade/unused.bin");
-const u8 gCreditsCopyrightEnd_Gfx[] = INCBIN_U8("graphics/credits/the_end_copyright.4bpp.lz");
+const u32 gCreditsCopyrightEnd_Gfx[] = INCBIN_U32("graphics/credits/the_end_copyright.4bpp.lz");
 const u8 gDecoration10000_Gfx[] = INCBIN_U8("graphics/misc/decoration_10000.4bpp");
 
 #ifdef ENGLISH

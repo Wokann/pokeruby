@@ -21,11 +21,6 @@
 #include "task.h"
 #include "trig.h"
 #include "ewram.h"
-asm(".set REG_BASE, 0x4000000");
-asm(".set OFFSET_REG_BLDCNT,      0x50");
-asm(".set OFFSET_REG_BLDALPHA,    0x52");
-asm(".set REG_BLDCNT,      REG_BASE + OFFSET_REG_BLDCNT");
-asm(".set REG_BLDALPHA,    REG_BASE + OFFSET_REG_BLDALPHA");
 
 enum
 {
@@ -201,7 +196,7 @@ struct CreditsEntry
 
 
 
-static EWRAM_DATA s16 sUnkVar = 0;
+static EWRAM_DATA s16 UNUSED sUnkVar = 0;
 static EWRAM_DATA u16 sSavedTaskId = 0; // TASK A
 EWRAM_DATA bool8 gHasHallOfFameRecords = FALSE;
 static EWRAM_DATA bool8 sUsedSpeedUp = FALSE;
@@ -367,7 +362,7 @@ static const union AnimCmd *const sAnims_Rival[] =
 };
 
 static const struct SpriteSheet sSpriteSheet_MonBg[] = {{gDecompressionBuffer, MONBG_OFFSET, TAG_MON_BG}, {0}};
-static const struct SpritePalette sSpritePalette_MonBg[] = {{(u16 *)(gDecompressionBuffer + MONBG_OFFSET), TAG_MON_BG}, {0}};
+static const struct SpritePalette sSpritePalette_MonBg[] = {{(const u16 *)&gDecompressionBuffer[MONBG_OFFSET], TAG_MON_BG}, {0}};
 
 static const struct OamData sOamData_MonBg =
 {
@@ -423,7 +418,6 @@ static const struct SpriteTemplate sSpriteTemplate_CreditsMonBg =
 };
 
 // graphics
-extern u8 gCreditsCopyrightEnd_Gfx[];
 
 static void Task_WaitPaletteFade(u8 taskId);
 static void Task_CreditsMain(u8 taskId);
@@ -448,7 +442,7 @@ static void LoadTheEndScreen(u16 tileOffsetLoad, u16 tileOffsetWrite, u16 palOff
 static void DrawTheEnd(u16 offset, u16 palette);
 static void SpriteCB_Player(struct Sprite *sprite);
 static void SpriteCB_Rival(struct Sprite *sprite);
-static u8 CreateCreditsMonSprite(u16 species, u16 x, u16 y, u16 position);
+static u8 CreateCreditsMonSprite(u16 species, s16 x, s16 y, u16 position);
 static void DeterminePokemonToShow(void);
 
 static void VBlankCB_Credits(void)
@@ -466,7 +460,7 @@ static void CB2_Credits(void)
     UpdatePaletteFade();
 
     if (JOY_HELD(B_BUTTON)
-     && gHasHallOfFameRecords != 0
+     && gHasHallOfFameRecords
      && gTasks[sSavedTaskId].func == Task_CreditsMain)
     {
         VBlankCB_Credits();
@@ -559,9 +553,7 @@ static void Task_CreditsMain(u8 taskId)
 
     if (gTasks[taskId].tEndCredits)
     {
-        s16 bikeTaskId;
-
-        bikeTaskId = gTasks[taskId].tTaskId_BikeScene;
+        s16 bikeTaskId = gTasks[taskId].tTaskId_BikeScene;
         gTasks[bikeTaskId].tState = 30;
 
         gTasks[taskId].tTheEndDelay = 0x100;
@@ -637,6 +629,7 @@ static void Task_LoadShowMons(u8 taskId)
     case 0:
     {
         u16 i;
+        u16 *temp;
 
         ResetSpriteData();
         FreeAllSpritePalettes();
@@ -652,15 +645,16 @@ static void Task_LoadShowMons(u8 taskId)
         for (i = 0; i < MON_PIC_SIZE; i++)
             (gDecompressionBuffer + MON_PIC_SIZE * 2)[i] = 0x33;
 
-        ((u16 *)(gDecompressionBuffer + MONBG_OFFSET))[0] = RGB_BLACK; // black
-        ((u16 *)(gDecompressionBuffer + MONBG_OFFSET))[1] = RGB(31, 31, 20); // light yellow
-        ((u16 *)(gDecompressionBuffer + MONBG_OFFSET))[2] = RGB(31, 20, 20); // light red
-        ((u16 *)(gDecompressionBuffer + MONBG_OFFSET))[3] = RGB(20, 20, 31); // light blue
+        temp = (u16 *)(&gDecompressionBuffer[MONBG_OFFSET]);
+        temp[0] = RGB_BLACK; // black
+        temp[1] = RGB(31, 31, 20); // light yellow
+        temp[2] = RGB(31, 20, 20); // light red
+        temp[3] = RGB(20, 20, 31); // light blue
 
         LoadSpriteSheet(sSpriteSheet_MonBg);
         LoadSpritePalette(sSpritePalette_MonBg);
 
-        gMain.state += 1;
+        gMain.state++;
         break;
     }
     case 1:
@@ -686,7 +680,7 @@ static void Task_CreditsTheEnd1(u8 taskId)
 {
     if (gTasks[taskId].tTheEndDelay)
     {
-        gTasks[taskId].tTheEndDelay -= 1;
+        gTasks[taskId].tTheEndDelay--;
         return;
     }
 
@@ -732,7 +726,7 @@ static void Task_CreditsTheEnd4(u8 taskId)
 {
     if (gTasks[taskId].tDelay)
     {
-        gTasks[taskId].tDelay -= 1;
+        gTasks[taskId].tDelay--;
         return;
     }
 
@@ -780,7 +774,7 @@ static void Task_CreditsTheEnd6(u8 taskId)
         if (gTasks[taskId].tDelay == 6840)
             m4aSongNumStart(MUS_END);
 
-        gTasks[taskId].tDelay -= 1;
+        gTasks[taskId].tDelay--;
     }
 }
 
@@ -839,10 +833,10 @@ static void Task_UpdatePage(u8 taskId)
     case 1:
         if (gTasks[taskId].tDelay != 0)
         {
-            gTasks[taskId].tDelay -= 1;
+            gTasks[taskId].tDelay--;
             return;
         }
-        gTasks[taskId].tState += 1;
+        gTasks[taskId].tState++;
         return;
     case 2:
         REG_DISPCNT &= ~DISPCNT_BG0_ON;
@@ -853,8 +847,8 @@ static void Task_UpdatePage(u8 taskId)
                 for (i = 0; i < ENTRIES_PER_PAGE; i++)
                     MenuPrint_Centered(sCreditsEntryPointerTable[gTasks[taskId].tCurrentPage][i]->text, 0, 9 + i * 2, DISPLAY_WIDTH);
 
-                gTasks[taskId].tCurrentPage += 1;
-                gTasks[taskId].tState += 1;
+                gTasks[taskId].tCurrentPage++;
+                gTasks[taskId].tState++;
 
                 gTasks[gTasks[taskId].tMainTaskId].tPrintedPage = TRUE;
 
@@ -874,22 +868,22 @@ static void Task_UpdatePage(u8 taskId)
         if (!gPaletteFade.active)
         {
             gTasks[taskId].tDelay = UNK_DEFINE_82;
-            gTasks[taskId].tState += 1;
+            gTasks[taskId].tState++;
         }
         return;
     case 4:
         if (gTasks[taskId].tDelay != 0)
         {
-            gTasks[taskId].tDelay -= 1;
+            gTasks[taskId].tDelay--;
             return;
         }
 
         if (CheckChangeScene((u8)gTasks[taskId].tCurrentPage, (u8)gTasks[taskId].tMainTaskId))
         {
-            gTasks[taskId].tState += 1;
+            gTasks[taskId].tState++;
             return;
         }
-        gTasks[taskId].tState += 1;
+        gTasks[taskId].tState++;
         if (gTasks[gTasks[taskId].tMainTaskId].tCurrentMode == MODE_BIKE_SCENE)
             BeginNormalPaletteFade(0x300, 0, 0, 16, COLOR_LIGHT_GREEN);
         else
@@ -1163,7 +1157,7 @@ static void Task_CycleSceneryPalette(u8 taskId)
             }
             else
             {
-                gTasks[taskId].tTimer += 1;
+                gTasks[taskId].tTimer++;
             }
         }
         CycleSceneryPalette(1);
@@ -1283,7 +1277,7 @@ static bool8 LoadBikeScene(u8 scene, u8 taskId)
         gIntroCredits_MovingSceneryVBase = 34;
         gIntroCredits_MovingSceneryVOffset = 0;
         LoadCreditsSceneGraphics(scene);
-        gMain.state += 1;
+        gMain.state++;
         break;
     case 2:
         if (gSaveBlock2.playerGender == MALE)
@@ -1320,7 +1314,7 @@ static bool8 LoadBikeScene(u8 scene, u8 taskId)
             gSprites[spriteId].callback = SpriteCB_Rival;
             gSprites[spriteId].anims = sAnims_Rival;
         };
-        gMain.state += 1;
+        gMain.state++;
         break;
     case 3:
         SetBikeScene(scene, taskId);
@@ -1452,7 +1446,7 @@ static void SpriteCB_Player(struct Sprite *sprite)
     case 1:
         StartSpriteAnimIfDifferent(sprite, 1);
         if (sprite->x > -32)
-            sprite->x -= 1;
+            sprite->x--;
         break;
     case 2:
         StartSpriteAnimIfDifferent(sprite, 2);
@@ -1463,12 +1457,12 @@ static void SpriteCB_Player(struct Sprite *sprite)
     case 4:
         StartSpriteAnimIfDifferent(sprite, 0);
         if (sprite->x > DISPLAY_WIDTH / 2)
-            sprite->x -= 1;
+            sprite->x--;
         break;
     case 5:
         StartSpriteAnimIfDifferent(sprite, 0);
         if (sprite->x > -32)
-            sprite->x -= 1;
+            sprite->x--;
         break;
     }
 }
@@ -1497,15 +1491,15 @@ static void SpriteCB_Rival(struct Sprite *sprite)
         sprite->y2 = -gIntroCredits_MovingSceneryVOffset;
         break;
     case 2:
-        sprite->data[7] += 1;
+        sprite->data[7]++;
         StartSpriteAnimIfDifferent(sprite, 0);
         if ((sprite->data[7] & 3) == 0)
-            sprite->x += 1;
+            sprite->x++;
         break;
     case 3:
         StartSpriteAnimIfDifferent(sprite, 0);
         if (sprite->x > -32)
-            sprite->x -= 1;
+            sprite->x--;
         break;
     }
 }
@@ -1520,7 +1514,7 @@ static void SpriteCB_CreditsMon(struct Sprite *sprite)
         return;
     }
 
-    sprite->data[7] += 1;
+    sprite->data[7]++;
     switch (sprite->sState)
     {
     case 0:
@@ -1540,20 +1534,20 @@ static void SpriteCB_CreditsMon(struct Sprite *sprite)
         }
         else
         {
-            sprite->sState += 1;
+            sprite->sState++;
         }
         switch (sprite->sPosition)
         {
         case POS_LEFT + 1:
             if ((sprite->data[7] & 3) == 0)
-                sprite->y += 1;
+                sprite->y++;
             sprite->x -= 2;
             break;
         case POS_CENTER + 1:
             break;
         case POS_RIGHT + 1:
             if ((sprite->data[7] & 3) == 0)
-                sprite->y += 1;
+                sprite->y++;
             sprite->x += 2;
             break;
         }
@@ -1561,7 +1555,7 @@ static void SpriteCB_CreditsMon(struct Sprite *sprite)
     case 2:
         if (sprite->data[3] != 0)
         {
-            sprite->data[3] -= 1;
+            sprite->data[3]--;
         }
         else
         {
@@ -1569,7 +1563,7 @@ static void SpriteCB_CreditsMon(struct Sprite *sprite)
             REG_BLDALPHA = BLDALPHA_BLEND(16, 0);
             sprite->oam.objMode = ST_OAM_OBJ_BLEND;
             sprite->data[3] = 16;
-            sprite->sState += 1;
+            sprite->sState++;
         }
         break;
     case 3:
@@ -1578,7 +1572,7 @@ static void SpriteCB_CreditsMon(struct Sprite *sprite)
             int data3;
             vu16 *reg;
 
-            sprite->data[3] -= 1;
+            sprite->data[3]--;
 
             reg = &REG_BLDALPHA;
             data3 = 16 - sprite->data[3];
@@ -1600,7 +1594,7 @@ static void SpriteCB_CreditsMon(struct Sprite *sprite)
 
 #define sMonSpriteId data[0]
 
-static u8 CreateCreditsMonSprite(u16 species, u16 x, u16 y, u16 position)
+static u8 CreateCreditsMonSprite(u16 species, s16 x, s16 y, u16 position)
 {
     u32 personality;
     const u32 *lzPaletteData;
@@ -1676,46 +1670,54 @@ static void DeterminePokemonToShow(void)
 {
     struct CreditsData *creditsData = &sCreditsData;
     u16 starter = SpeciesToNationalPokedexNum(GetStarterPokemon(VarGet(VAR_STARTER_MON)));
-    u16 seenTypesCount;
     u16 page;
     u16 dexNum;
     u16 j;
 
-    for (dexNum = 1, seenTypesCount = 0; dexNum < NATIONAL_DEX_COUNT; dexNum++)
+    // Go through the Pokédex, and anything that has gotten caught we put into our massive array.
+    // This basically packs all of the caught Pokémon into the front of the array
+    for (dexNum = 1, j = 0; dexNum < NATIONAL_DEX_COUNT; dexNum++)
     {
         if (GetSetPokedexFlag(dexNum, FLAG_GET_CAUGHT))
         {
-            creditsData->caughtMonIds[seenTypesCount] = dexNum;
-            seenTypesCount++;
+            creditsData->caughtMonIds[j] = dexNum;
+            j++;
         }
     }
 
-    for (dexNum = seenTypesCount; dexNum < NATIONAL_DEX_COUNT; dexNum++)
+    // Fill the rest of the array with zeroes
+    for (dexNum = j; dexNum < NATIONAL_DEX_COUNT; dexNum++)
         creditsData->caughtMonIds[dexNum] = NATIONAL_DEX_NONE;
 
-    creditsData->numCaughtMon = seenTypesCount;
+    // Cap the number of Pokémon we care about to NUM_MON_SLIDES, the max we show in the credits scene (-1 for the starter)
+    creditsData->numCaughtMon = j;
     if (creditsData->numCaughtMon < NUM_MON_SLIDES)
-        creditsData->numMonToShow = seenTypesCount;
+        creditsData->numMonToShow = j;
     else
         creditsData->numMonToShow = NUM_MON_SLIDES;
 
+    // Loop through our list of caught Pokémon and select randomly from it to fill the images to show
     j = 0;
     do
     {
+        // Select a random mon, insert into array
         page = Random() % creditsData->numCaughtMon;
         creditsData->monToShow[j] = creditsData->caughtMonIds[page];
 
+        // Remove the select mon from the array, and condense array entries
         j++;
         creditsData->caughtMonIds[page] = NATIONAL_DEX_NONE;
         creditsData->numCaughtMon--;
         if (page != creditsData->numCaughtMon)
         {
+            // Instead of looping through and moving everything down, just take from the end. Order doesn't matter after all.
             creditsData->caughtMonIds[page] = creditsData->caughtMonIds[creditsData->numCaughtMon];
             creditsData->caughtMonIds[creditsData->numCaughtMon] = NATIONAL_DEX_NONE;
         }
     }
     while (creditsData->numCaughtMon != 0 && j < NUM_MON_SLIDES);
 
+    // If we don't have enough Pokémon in the dex to fill everything, copy the selected mon into the end of the array, so it loops
     if (creditsData->numMonToShow < NUM_MON_SLIDES)
     {
         for (j = creditsData->numMonToShow, page = 0; j < NUM_MON_SLIDES; j++)
@@ -1726,19 +1728,23 @@ static void DeterminePokemonToShow(void)
             if (page == creditsData->numMonToShow)
                 page = 0;
         }
+        // Ensure the last Pokémon is our starter
         creditsData->monToShow[NUM_MON_SLIDES - 1] = starter;
     }
     else
     {
+        // Check to see if our starter has already appeared in this list, break if it has
         for (dexNum = 0; creditsData->monToShow[dexNum] != starter && dexNum < NUM_MON_SLIDES; dexNum++);
 
+        // If it has, swap it with the last Pokémon, to ensure our starter is the last image
         if (dexNum < creditsData->numMonToShow - 1)
         {
-            creditsData->monToShow[dexNum] = creditsData->monToShow[NUM_MON_SLIDES - 1];
+            creditsData->monToShow[dexNum] = creditsData->monToShow[NUM_MON_SLIDES-1];
             creditsData->monToShow[NUM_MON_SLIDES - 1] = starter;
         }
         else
         {
+            // Ensure the last Pokémon is our starter
             creditsData->monToShow[NUM_MON_SLIDES - 1] = starter;
         }
     }
