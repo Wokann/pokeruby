@@ -46,7 +46,7 @@
 
 struct TransitionData
 {
-    vs8 VBlank_DMA;
+    vu8 VBlank_DMA;
     u16 WININ;
     u16 WINOUT;
     u16 WIN0H;
@@ -1245,9 +1245,9 @@ static bool8 ClockwiseWipe_Bottom(struct Task* task)
     return FALSE;
 }
 
-static bool8 ClockwiseWipe_Left(struct Task* task)
+static bool8 ClockwiseWipe_Left(struct Task *task)
 {
-    s16 end, start, r3;
+    s16 end, start, temp;
     vu8 finished = FALSE;
 
     TRANSITION_STRUCT.VBlank_DMA = FALSE;
@@ -1256,12 +1256,13 @@ static bool8 ClockwiseWipe_Left(struct Task* task)
 
     while (1)
     {
-        end = gScanlineEffectRegBuffers[0][TRANSITION_STRUCT.tWipeCurrY] & 0xFF, start = TRANSITION_STRUCT.tWipeCurrX;
+        end = (gScanlineEffectRegBuffers[0][TRANSITION_STRUCT.tWipeCurrY]) & 0xFF;
+        start = TRANSITION_STRUCT.tWipeCurrX;
         if (TRANSITION_STRUCT.tWipeEndY <= DISPLAY_HEIGHT / 2)
             start = DISPLAY_WIDTH / 2, end = TRANSITION_STRUCT.tWipeCurrX;
-        gScanlineEffectRegBuffers[0][TRANSITION_STRUCT.tWipeCurrY] = (end) | (start << 8);
-        r3 = 0;
-        if (finished != 0)
+        temp = end | (start << 8);
+        gScanlineEffectRegBuffers[0][TRANSITION_STRUCT.tWipeCurrY] = temp;
+        if (finished)
             break;
         finished = UpdateBlackWipe(TRANSITION_STRUCT.data, TRUE, TRUE);
     }
@@ -1269,15 +1270,13 @@ static bool8 ClockwiseWipe_Left(struct Task* task)
     TRANSITION_STRUCT.tWipeEndY -= 8;
     if (TRANSITION_STRUCT.tWipeEndY <= 0)
     {
-        TRANSITION_STRUCT.tWipeEndX = r3;
+        TRANSITION_STRUCT.tWipeEndX = 0;
         task->tState++;
     }
     else
     {
         while (TRANSITION_STRUCT.tWipeCurrY > TRANSITION_STRUCT.tWipeEndY)
-        {
-            gScanlineEffectRegBuffers[0][--TRANSITION_STRUCT.tWipeCurrY] = (end) | (start << 8);
-        }
+            gScanlineEffectRegBuffers[0][--TRANSITION_STRUCT.tWipeCurrY] = end | (start << 8);
     }
 
     TRANSITION_STRUCT.VBlank_DMA++;
@@ -1361,7 +1360,7 @@ static bool8 Ripple_Init(struct Task* task)
     return TRUE;
 }
 
-static bool8 Ripple_Main(struct Task* task)
+static bool8 Ripple_Main(struct Task *task)
 {
     u8 i;
     s16 amplitude;
@@ -1371,18 +1370,15 @@ static bool8 Ripple_Main(struct Task* task)
 
     amplitude = task->tAmplitudeVal >> 8;
     sinVal = task->tSinVal;
-    speed = 384;
+    speed = 0x180;
     task->tSinVal += 0x400;
     if (task->tAmplitudeVal <= 0x1FFF)
         task->tAmplitudeVal += 0x180;
 
     for (i = 0; i < DISPLAY_HEIGHT; i++, sinVal += speed)
     {
-        // todo: fix the asm
         s16 sinIndex = sinVal >> 8;
-        asm("");
-        gScanlineEffectRegBuffers[0][i] = TRANSITION_STRUCT.cameraY + Sin(sinIndex, amplitude);
-        asm("");
+        gScanlineEffectRegBuffers[0][i] = TRANSITION_STRUCT.cameraY + Sin(sinIndex & 0xffff, amplitude);
     }
 
     if (++task->tTimer == 81)
@@ -1391,7 +1387,7 @@ static bool8 Ripple_Main(struct Task* task)
         BeginNormalPaletteFade(PALETTES_ALL, -2, 0, 16, RGB_BLACK);
     }
 
-    if (task->tFadeStarted != 0 && !gPaletteFade.active)
+    if (task->tFadeStarted && !gPaletteFade.active)
         DestroyTask(FindTaskIdByFunc(Task_Ripple));
 
     TRANSITION_STRUCT.VBlank_DMA++;
@@ -1605,46 +1601,50 @@ static bool8 Mugshot_SetGfx(struct Task* task)
     return FALSE;
 }
 
-static bool8 Mugshot_ShowBanner(struct Task* task)
+static bool8 Mugshot_ShowBanner(struct Task *task)
 {
     u8 i, sinIndex;
-    u16* toStore;
+    u16 *toStore;
     s16 x;
-    s32 mergedValue;
 
     TRANSITION_STRUCT.VBlank_DMA = FALSE;
 
     toStore = gScanlineEffectRegBuffers[0];
     sinIndex = task->tSinIndex;
-    task->tSinIndex += 0x10;
+    task->tSinIndex += 16;
 
-    for (i = 0; i < DISPLAY_HEIGHT / 2; i++, toStore++, sinIndex += 0x10)
+    // Update top banner
+    for (i = 0; i < DISPLAY_HEIGHT / 2; i++, toStore++, sinIndex += 16)
     {
-        x = task->tTopBannerX + Sin(sinIndex, 0x10);
+        x = task->tTopBannerX + Sin(sinIndex, 16);
         if (x < 0)
             x = 1;
         if (x > DISPLAY_WIDTH)
             x = DISPLAY_WIDTH;
         *toStore = x;
     }
-    for (; i < DISPLAY_HEIGHT; i++, toStore++, sinIndex += 0x10)
+
+    // Update bottom banner
+    for (; i < DISPLAY_HEIGHT; i++, toStore++, sinIndex += 16)
     {
-        x = task->tBottomBannerX - Sin(sinIndex, 0x10);
+        x = task->tBottomBannerX - Sin(sinIndex, 16);
         if (x < 0)
             x = 0;
         if (x > DISPLAY_WIDTH - 1)
             x = DISPLAY_WIDTH - 1;
-        *toStore = (x << 8) | (DISPLAY_WIDTH);
+        *toStore = (x << 8) | DISPLAY_WIDTH;
     }
 
+    // Slide banners across screen
     task->tTopBannerX += 8;
     task->tBottomBannerX -= 8;
+
     if (task->tTopBannerX > DISPLAY_WIDTH)
         task->tTopBannerX = DISPLAY_WIDTH;
     if (task->tBottomBannerX < 0)
         task->tBottomBannerX = 0;
-    mergedValue = *(s32*)(&task->tTopBannerX);
-    if (mergedValue == DISPLAY_WIDTH)
+
+    if (task->tTopBannerX == DISPLAY_WIDTH && task->tBottomBannerX == 0)
         task->tState++;
 
     TRANSITION_STRUCT.BG0HOFS_Lower -= 8;
@@ -2249,17 +2249,17 @@ static bool8 GridSquares_Init(struct Task* task)
     return FALSE;
 }
 
-static bool8 GridSquares_Main(struct Task* task)
+static bool8 GridSquares_Main(struct Task *task)
 {
-    u16* tileset;
+    u16 *tileset;
 
     if (task->tDelay == 0)
     {
         GetBg0TilemapDst(&tileset);
         task->tDelay = 3;
         task->tShrinkStage++;
-        CpuSet(sShrinkingBoxTileset + (task->tShrinkStage * 8), tileset, 0x10);
-        if (task->tShrinkStage > 0xD)
+        CpuSet(&sShrinkingBoxTileset[task->tShrinkStage * 8], tileset, 16);
+        if (task->tShrinkStage > 13)
         {
             task->tState++;
             task->tDelay = 16;
@@ -2507,32 +2507,23 @@ static void VBlankCB_BattleTransition(void)
     TransferPlttBuffer();
 }
 
-static void GetBg0TilemapDst(u16** tileset)
+static void GetBg0TilemapDst(u16 **tileset)
 {
-    u16 charBase, *vram;
-
-    charBase = REG_BG0CNT >> 2;
-    charBase <<= 0xE;
-    vram = (u16*)(VRAM + charBase);
-
-    *tileset = vram;
+    u16 charBase = REG_BG0CNT >> 2;
+    charBase <<= 14;
+    *tileset = (u16 *)(BG_VRAM + charBase);
 }
 
-static void GetBg0TilesDst(u16** tilemap, u16** tileset)
+static void GetBg0TilesDst(u16 **tilemap, u16 **tileset)
 {
-    u16 screenBase, charBase, *vram0, *vram1;
+    u16 screenBase = REG_BG0CNT >> 8;
+    u16 charBase = REG_BG0CNT >> 2;
 
-    screenBase = REG_BG0CNT >> 8;
-    charBase = REG_BG0CNT >> 2;
+    screenBase <<= 11;
+    charBase <<= 14;
 
-    screenBase <<= 0xB;
-    charBase <<= 0xE;
-
-    vram0 = (u16*)(VRAM + screenBase);
-    *tilemap = vram0;
-
-    vram1 = (u16*)(VRAM + charBase);
-    *tileset = vram1;
+    *tilemap = (u16 *)(BG_VRAM + screenBase);
+    *tileset = (u16 *)(BG_VRAM + charBase);
 }
 
 static void FadeScreenBlack(void)
