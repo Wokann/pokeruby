@@ -545,7 +545,6 @@ SECTIONS {
         src/evolution_scene.o(.rodata);
         src/roulette.o(.rodata);
         src/pokedex_cry_screen.o(.rodata);
-        src/pokedex_cry_screen.o(.data);
         src/landmark.o(.rodata);
         src/battle_transition.o(.rodata);
         src/battle_controller_link_partner.o(.rodata);
