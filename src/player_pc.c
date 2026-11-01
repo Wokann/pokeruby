@@ -176,13 +176,13 @@ static const struct MenuAction2 sItemStorage_MenuActions[] =
     [MENU_EXIT]     = { gText_Exit, ItemStorage_Exit }
 };
 
-static const struct YesNoFuncTable ItemTossYesNoFuncs[] = // ItemTossYesNoFuncs
+static const struct YesNoFuncTable ItemTossYesNoFuncs = // ItemTossYesNoFuncs
 {
     ItemStorage_TossItemYes,
     ItemStorage_TossItemNo
 };
 
-static const struct YesNoFuncTable ResumeFromWithdrawYesNoFuncList[] = // ResumeFromWithdrawYesNoFuncList
+static const struct YesNoFuncTable ResumeFromWithdrawYesNoFuncList = // ResumeFromWithdrawYesNoFuncList
 {
     Mailbox_DoMailMoveToBag,
     Mailbox_CancelMoveToBag
@@ -209,34 +209,19 @@ static const u8 gNonSelectedItemQuantityFormatText[] = _("{STR_VAR_1}");
 static const u8 gSelectedItemQuantityFormatText[] = _("{COLOR RED}{STR_VAR_1}");
 static const u8 gUnknown_08406330[] = _("{CLEAR_TO 32}");
 
-extern u8 *gUnknown_02039314;
-extern struct MenuAction gUnknown_08406298[];
-
-extern u8 gUnknown_084062B8[];
-extern u8 gUnknown_084062BC[];
-extern u8 gUnknown_0840632A[];
-extern u8 gUnknown_08406327[];
-extern u8 gUnknown_0840631E[];
-extern u8 gUnknown_08406318[];
-
-extern u8 gUnknown_030007B4;
-extern u8 unk_201FE00[];
-
-extern u8 gUnknown_08152850;
-extern u8 gUnknown_08152C75;
-
-extern u32 gUnknown_08406288[];
-extern const struct MenuAction gUnknown_084062C0[];
-extern const struct YesNoFuncTable gUnknown_084062E0;
-
 void NewGameInitPCItems(void)
 {
-    u8 i;
+    u8 i = 0;
+    ClearItemSlots(gSaveBlock1.pcItems, ARRAY_COUNT(gSaveBlock1.pcItems));
 
-    // because Game Freak don't know how to use a struct or a 2d array
-    for(i = 0, ClearItemSlots(gSaveBlock1.pcItems, ARRAY_COUNT(gSaveBlock1.pcItems)); NEW_GAME_PC_ITEMS(i, PC_ITEM_ID) && NEW_GAME_PC_ITEMS(i, PC_QUANTITY) &&
-        AddPCItem(NEW_GAME_PC_ITEMS(i, PC_ITEM_ID), NEW_GAME_PC_ITEMS(i, PC_QUANTITY)) == TRUE; i++)
-            ;
+    while (TRUE)
+    {
+        if (NEW_GAME_PC_ITEMS(i, PC_ITEM_ID) == ITEM_NONE || NEW_GAME_PC_ITEMS(i, PC_QUANTITY) == 0)
+            break;
+        if (AddPCItem(NEW_GAME_PC_ITEMS(i, PC_ITEM_ID), NEW_GAME_PC_ITEMS(i, PC_QUANTITY)) != TRUE)
+            break;
+        i++;
+    }
 }
 
 void BedroomPC(void)
@@ -283,7 +268,7 @@ static void PlayerPCProcessMenuInput(u8 taskId)
     {
         Menu_DestroyCursor();
         PlaySE(SE_SELECT);
-        sPlayerPCMenuActions[sTopMenuNumOptions[sTopMenuOptionOrder - 1]].func(taskId); // run EXIT.
+        sPlayerPCMenuActions[sTopMenuOptionOrder[sTopMenuNumOptions - 1]].func(taskId); // run EXIT.
     }
 }
 
@@ -442,7 +427,7 @@ static void ItemStorage_Toss(u8 taskId)
     Menu_EraseWindowRect(0, 0, 11, 9);
     tUsedSlots = CountUsedPCItemSlots();
 
-    if (tUsedSlots)
+    if (tUsedSlots != 0)
     {
         Menu_EraseWindowRect(0, 14, 29, 19);
         CURRENT_ITEM_STORAGE_MENU = MENU_TOSS;
@@ -733,7 +718,7 @@ static void ItemStorage_DoItemToss(u8 taskId)
     s16 *data = TASK.data;
     u8 pos = PAGE_INDEX + ITEMS_ABOVE_TOP;
 
-    if(GetItemImportance(gSaveBlock1.pcItems[pos].itemId) == FALSE)
+    if (!GetItemImportance(gSaveBlock1.pcItems[pos].itemId))
     {
         CopyItemName(gSaveBlock1.pcItems[pos].itemId, gStringVar1);
         ConvertIntToDecimalStringN(gStringVar2, tQuantity, STR_CONV_MODE_LEFT_ALIGN, 3);
@@ -819,10 +804,8 @@ static void ItemStorage_FinishItemSwap(u8 taskId, bool8 canceled)
 
     if((u8)tUsedSlots > trueIndex && (u8)SWAP_ITEM_INDEX != trueIndex && canceled == FALSE)
     {
-        struct ItemSlot itemSlot = gSaveBlock1.pcItems[SWAP_ITEM_INDEX]; // backup the itemSlot before swapping the two.
-
-        gSaveBlock1.pcItems[SWAP_ITEM_INDEX] = gSaveBlock1.pcItems[trueIndex];
-        gSaveBlock1.pcItems[trueIndex] = itemSlot;
+        struct ItemSlot itemSlot;
+        SWAP(gSaveBlock1.pcItems[SWAP_ITEM_INDEX], gSaveBlock1.pcItems[trueIndex], itemSlot);
         return;
     }
     else if(trueIndex == tUsedSlots)
@@ -1059,9 +1042,7 @@ static void Mailbox_CompactMailList(void)
         {
             if (gSaveBlock1.mail[i].itemId == ITEM_NONE)
             {
-                mailBuffer = gSaveBlock1.mail[i];
-                gSaveBlock1.mail[i] = gSaveBlock1.mail[j];
-                gSaveBlock1.mail[j] = mailBuffer;
+                SWAP(gSaveBlock1.mail[i], gSaveBlock1.mail[j], mailBuffer);
             }
         }
     }
@@ -1287,7 +1268,7 @@ static void Mailbox_DoMailMoveToBag(u8 taskId)
 
     Menu_EraseWindowRect(0x14, 8, 0x1A, 0xD);
 
-    if(AddBagItem(mail->itemId, 1) == FALSE)
+    if (!AddBagItem(mail->itemId, 1))
     {
         DisplayItemMessageOnField(taskId, gText_BagIsFull, Mailbox_DrawMailMenuAndDoProcessInput, 0);
     }
