@@ -393,14 +393,14 @@ bool8 ChooseSpecialBattleTowerTrainer(void)
         // Check if one of the battle tower trainers from record mixing should be the next trainer.
         for (recordIndex = 0; recordIndex < BATTLE_TOWER_RECORD_COUNT; recordIndex++)
         {
-            struct RSBattleTowerRecord *record = &gSaveBlock2.battleTower.records[recordIndex];
+            u32 *record = (u32 *)(&gSaveBlock2.battleTower.records[recordIndex]);
             u32 recordHasData = 0;
             u32 checksum = 0;
 
             for (j = 0; j < sizeof(struct RSBattleTowerRecord) / sizeof(u32) - 1; j++)
             {
-                recordHasData |= ((u32 *)record)[j];
-                checksum += ((u32 *)record)[j];
+                recordHasData |= record[j];
+                checksum += record[j];
             }
 
             if (gSaveBlock2.battleTower.records[recordIndex].winStreak == winStreak
@@ -505,6 +505,7 @@ void SetBattleTowerTrainerGfxId(u8 trainerId)
 {
     u32 i;
     u8 facilityClass;
+    u8 trainerObjectGfxId;
 
     if (trainerId < BATTLE_TOWER_RECORD_MIXING_TRAINER_BASE_ID)
         facilityClass = gBattleTowerTrainers[trainerId].facilityClass;
@@ -520,7 +521,7 @@ void SetBattleTowerTrainerGfxId(u8 trainerId)
     }
     if (i != ARRAY_COUNT(gTowerMaleFacilityClasses))
     {
-        u8 trainerObjectGfxId = gTowerMaleTrainerGfxIds[i];
+        trainerObjectGfxId = gTowerMaleTrainerGfxIds[i];
         VarSet(VAR_OBJ_GFX_ID_0, trainerObjectGfxId);
         return;
     }
@@ -532,7 +533,7 @@ void SetBattleTowerTrainerGfxId(u8 trainerId)
     }
     if (i != ARRAY_COUNT(gTowerFemaleFacilityClasses))
     {
-        u8 trainerObjectGfxId = gTowerFemaleTrainerGfxIds[i];
+        trainerObjectGfxId = gTowerFemaleTrainerGfxIds[i];
         VarSet(VAR_OBJ_GFX_ID_0, trainerObjectGfxId);
         return;
     }
@@ -566,15 +567,15 @@ void PutNewBattleTowerRecord(struct RSBattleTowerRecord *record)
         {
             for (k = 0; k < PLAYER_NAME_LENGTH; k++)
             {
-#ifdef BUGFIX
-                if (gSaveBlock2.battleTower.records[i].name[k] != newRecord->name[k])
+            // Incorrect index being used
+            #ifdef BUGFIX
+                #define INDEX k
+            #else
+                #define INDEX j
+            #endif
+                if (gSaveBlock2.battleTower.records[i].name[INDEX] != newRecord->name[INDEX])
                     break;
-                if (newRecord->name[k] == EOS)
-#else
-                if (gSaveBlock2.battleTower.records[i].name[j] != newRecord->name[j])
-                    break;
-                if (newRecord->name[j] == EOS)
-#endif
+                if (newRecord->name[INDEX] == EOS)
                 {
                     k = PLAYER_NAME_LENGTH;
                     break;
@@ -1025,7 +1026,6 @@ void PrintBattleTowerTrainerGreeting(void)
 static void HandleSpecialTrainerBattleEnd(void)
 {
     s32 i;
-    u16 itemBefore;
 
     switch (gSpecialVar_0x8004)
     {
@@ -1034,7 +1034,7 @@ static void HandleSpecialTrainerBattleEnd(void)
     case SPECIAL_BATTLE_SECRET_BASE:
         for (i = 0; i < PARTY_SIZE; i++)
         {
-            itemBefore = GetMonData(&gSaveBlock1.playerParty[i], MON_DATA_HELD_ITEM);
+            u16 itemBefore = GetMonData(&gSaveBlock1.playerParty[i], MON_DATA_HELD_ITEM);
             SetMonData(&gPlayerParty[i], MON_DATA_HELD_ITEM, &itemBefore);
         }
         break;
@@ -1059,7 +1059,6 @@ static void Task_StartBattleAfterTransition(u8 taskId)
 void DoSpecialTrainerBattle(void)
 {
     s32 i;
-    u16 itemBefore;
     u8 transition;
 
     switch (gSpecialVar_0x8004)
@@ -1078,7 +1077,7 @@ void DoSpecialTrainerBattle(void)
     case SPECIAL_BATTLE_SECRET_BASE: // secret base battle
         for (i = 0; i < PARTY_SIZE; i++)
         {
-            itemBefore = GetMonData(&gPlayerParty[i], MON_DATA_HELD_ITEM);
+            u16 itemBefore = GetMonData(&gPlayerParty[i], MON_DATA_HELD_ITEM);
             SetMonData(&gSaveBlock1.playerParty[i], MON_DATA_HELD_ITEM, &itemBefore);
         }
 
@@ -1329,22 +1328,22 @@ void ValidateBattleTowerRecordChecksums(void)
 {
     u32 j;
     s32 recordIndex;
-    struct RSBattleTowerRecord *record;
+    u32 *record = (u32 *)(&gSaveBlock2.battleTower.playerRecord);
     u32 checksum;
 
     checksum = 0;
     for (j = 0; j < (sizeof(struct RSBattleTowerRecord) / sizeof(u32)) - 1; j++)
-        checksum += ((u32 *)&gSaveBlock2.battleTower.playerRecord)[j];
+        checksum += record[j];
 
     if (gSaveBlock2.battleTower.playerRecord.checksum != checksum)
         ClearBattleTowerRecord(&gSaveBlock2.battleTower.playerRecord);
 
     for (recordIndex = 0; recordIndex < BATTLE_TOWER_RECORD_COUNT; recordIndex++)
     {
-        record = &gSaveBlock2.battleTower.records[recordIndex];
+        record = (u32 *)(&gSaveBlock2.battleTower.records[recordIndex]);
         checksum = 0;
         for (j = 0; j < (sizeof(struct RSBattleTowerRecord) / sizeof(u32)) - 1; j++)
-            checksum += ((u32 *)record)[j];
+            checksum += record[j];
 
         if (gSaveBlock2.battleTower.records[recordIndex].checksum != checksum)
             ClearBattleTowerRecord(&gSaveBlock2.battleTower.records[recordIndex]);
@@ -1454,11 +1453,9 @@ void AwardBattleTowerRibbons(void)
 // trainer with the player's current data.
 void FillEReaderTrainerWithPlayerData(void)
 {
-    struct BattleTowerEReaderTrainer *ereaderTrainer;
-    s32 i;
-    s32 j;
+    struct BattleTowerEReaderTrainer *ereaderTrainer = &gSaveBlock2.battleTower.ereaderTrainer;
+    s32 i, j;
 
-    ereaderTrainer = &gSaveBlock2.battleTower.ereaderTrainer;
 
     if (gSaveBlock2.playerGender != MALE)
     {
@@ -1485,7 +1482,7 @@ void FillEReaderTrainerWithPlayerData(void)
         j++;
     }
 
-    for (i = 0; i < FRONTIER_PARTY_SIZE; i++)
+    for (i = 0; i < (int)ARRAY_COUNT(ereaderTrainer->party); i++)
         ConvertPokemonToBattleTowerPokemon(&gPlayerParty[i], &ereaderTrainer->party[i]);
 
     SetEReaderTrainerChecksum(ereaderTrainer);
