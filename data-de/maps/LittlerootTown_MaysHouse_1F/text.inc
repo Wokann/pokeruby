@@ -1,5 +1,4 @@
 RivalsHouse_1F_Text_OhYoureTheNewNeighbor:: @ 81730C2
-RivalsHouse_1F_Text_OhYoureTheNewNeighbor:: @ 81730C2
 	.string "Oh, hallo. Wer bist du?\p"
 	.string "... ... ... ... ... ... ... ... ...\n"
 	.string "... ... ... ... ... ... ... ... ...\p"
