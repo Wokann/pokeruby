@@ -20,16 +20,11 @@ Route111_OnTransition:: @ 814FFB9
 
 Route111_EventScript_CheckSetSandstorm:: @ 814FFCD
 	getplayerxy VAR_TEMP_0, VAR_TEMP_1
-	compare VAR_TEMP_1, 34
-	goto_if_lt Route111_EventScript_EndCheckSetSandstorm
-	compare VAR_TEMP_1, 107
-	goto_if_gt Route111_EventScript_EndCheckSetSandstorm
-	compare VAR_TEMP_1, 72
-	goto_if_gt Route111_EventScript_SetSandstorm
-	compare VAR_TEMP_0, 2000
-	goto_if_gt Route111_EventScript_EndCheckSetSandstorm
-	compare VAR_TEMP_0, 8
-	goto_if_lt Route111_EventScript_EndCheckSetSandstorm
+	goto_if_lt VAR_TEMP_1, 34, Route111_EventScript_EndCheckSetSandstorm
+	goto_if_gt VAR_TEMP_1, 107, Route111_EventScript_EndCheckSetSandstorm
+	goto_if_gt VAR_TEMP_1, 72, Route111_EventScript_SetSandstorm
+	goto_if_gt VAR_TEMP_0, 2000, Route111_EventScript_EndCheckSetSandstorm
+	goto_if_lt VAR_TEMP_0, 8, Route111_EventScript_EndCheckSetSandstorm
 
 Route111_EventScript_SetSandstorm:: @ 8150009
 	setweather WEATHER_SANDSTORM
@@ -50,16 +45,14 @@ Route111_EventScript_SetWinstratesNotDefeated:: @ 815000D
 Route111_EventScript_150023:: @ 8150023
 	lockall
 	msgbox Route111_Text_16FA54, MSGBOX_YESNO
-	compare VAR_RESULT, NO
-	goto_if_eq Route111_EventScript_15005F
+	goto_if_eq VAR_RESULT, NO, Route111_EventScript_15005F
 	giveitem ITEM_ROOT_FOSSIL
 	closemessage
 	setflag FLAG_HIDE_ROOT_FOSSIL
 	setflag FLAG_HIDE_CLAW_FOSSIL
 	removeobject 34
 	delay 30
-	applymovement 35, Route111_Movement_1500AF
-	waitmovement LOCALID_NONE
+	applywaitmovement 35, Route111_Movement_1500AF
 	removeobject 35
 	releaseall
 	end
@@ -72,16 +65,14 @@ Route111_EventScript_15005F:: @ 815005F
 Route111_EventScript_150069:: @ 8150069
 	lockall
 	msgbox Route111_Text_16FAED, MSGBOX_YESNO
-	compare VAR_RESULT, NO
-	goto_if_eq Route111_EventScript_1500A5
+	goto_if_eq VAR_RESULT, NO, Route111_EventScript_1500A5
 	giveitem ITEM_CLAW_FOSSIL
 	closemessage
 	setflag FLAG_HIDE_CLAW_FOSSIL
 	setflag FLAG_HIDE_ROOT_FOSSIL
 	removeobject 35
 	delay 30
-	applymovement 34, Route111_Movement_1500AF
-	waitmovement LOCALID_NONE
+	applywaitmovement 34, Route111_Movement_1500AF
 	removeobject 34
 	releaseall
 	end
@@ -122,8 +113,7 @@ Route111_EventScript_Girl:: @ 81500C5
 	goto_if_set FLAG_DAILY_ROUTE_111_RECEIVED_BERRY, Route111_EventScript_ReceivedBerry
 	msgbox Route111_Text_WateredPlantsEveryDayTakeBerry, MSGBOX_DEFAULT
 	giveitem ITEM_RAZZ_BERRY
-	compare VAR_RESULT, FALSE
-	goto_if_eq Common_EventScript_ShowBagIsFull
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
 	setflag FLAG_DAILY_ROUTE_111_RECEIVED_BERRY
 	special GetPlayerBigGuyGirlString
 	msgbox Route111_Text_1C5781, MSGBOX_DEFAULT
@@ -161,8 +151,7 @@ Route111_EventScript_ViciousSandstormTriggerRight:: @ 815012E
 
 Route111_EventScript_ViciousSandstormTrigger:: @ 815013A
 	checkitem ITEM_GO_GOGGLES, 1
-	compare VAR_RESULT, FALSE
-	goto_if_eq Route111_EventScript_PreventRouteAccess
+	goto_if_eq VAR_RESULT, FALSE, Route111_EventScript_PreventRouteAccess
 	setvar VAR_TEMP_3, 1
 	releaseall
 	end
@@ -170,35 +159,27 @@ Route111_EventScript_ViciousSandstormTrigger:: @ 815013A
 Route111_EventScript_PreventRouteAccess:: @ 8150151
 	msgbox gText_SandstormIsVicious, MSGBOX_DEFAULT
 	closemessage
-	compare VAR_0x8004, 0
-	call_if_eq Route111_EventScript_PushUpFromRoute
-	compare VAR_0x8004, 1
-	call_if_eq Route111_EventScript_PushDownFromRoute
-	compare VAR_0x8004, 2
-	call_if_eq Route111_EventScript_PushLeftFromRoute
-	compare VAR_0x8004, 3
-	call_if_eq Route111_EventScript_PushRightFromRoute
+	call_if_eq VAR_0x8004, 0, Route111_EventScript_PushUpFromRoute
+	call_if_eq VAR_0x8004, 1, Route111_EventScript_PushDownFromRoute
+	call_if_eq VAR_0x8004, 2, Route111_EventScript_PushLeftFromRoute
+	call_if_eq VAR_0x8004, 3, Route111_EventScript_PushRightFromRoute
 	releaseall
 	end
 
 Route111_EventScript_PushUpFromRoute:: @ 8150188
-	applymovement LOCALID_PLAYER, Route111_Movement_PushUpFromRoute
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_PLAYER, Route111_Movement_PushUpFromRoute
 	return
 
 Route111_EventScript_PushDownFromRoute:: @ 8150193
-	applymovement LOCALID_PLAYER, Route111_Movement_PushDownFromRoute
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_PLAYER, Route111_Movement_PushDownFromRoute
 	return
 
 Route111_EventScript_PushLeftFromRoute:: @ 815019E
-	applymovement LOCALID_PLAYER, Route111_Movement_PushLeftFromRoute
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_PLAYER, Route111_Movement_PushLeftFromRoute
 	return
 
 Route111_EventScript_PushRightFromRoute:: @ 81501A9
-	applymovement LOCALID_PLAYER, Route111_Movement_PushRightFromRoute
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_PLAYER, Route111_Movement_PushRightFromRoute
 	return
 
 Route111_Movement_PushUpFromRoute:: @ 81501B4
@@ -235,8 +216,7 @@ Route111_EventScript_Victor:: @ 81501D1
 	faceplayer
 	setflag FLAG_LANDMARK_WINSTRATE_FAMILY
 	msgbox Route111_Text_BattleOurFamily, MSGBOX_YESNO
-	compare VAR_RESULT, YES
-	goto_if_eq Route111_EventScript_BattleWinstrates
+	goto_if_eq VAR_RESULT, YES, Route111_EventScript_BattleWinstrates
 	msgbox Route111_Text_IsThatSo, MSGBOX_DEFAULT
 	release
 	end
@@ -244,67 +224,53 @@ Route111_EventScript_Victor:: @ 81501D1
 Route111_EventScript_BattleWinstrates:: @ 81501F3
 	msgbox Route111_Text_VictorIntro, MSGBOX_DEFAULT
 	trainerbattle_no_intro TRAINER_VICTOR, Route111_Text_VictorDefeat
-	applymovement LOCALID_ROUTE111_VICTOR, Common_Movement_WalkInPlaceFasterUp
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_ROUTE111_VICTOR, Common_Movement_WalkInPlaceFasterUp
 	call Route111_EventScript_OpenWinstrateDoor
 	msgbox Route111_Text_VictorPostBattle, MSGBOX_DEFAULT
 	closemessage
-	applymovement LOCALID_ROUTE111_VICTOR, Route111_Movement_WinstrateEnterHouse
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_ROUTE111_VICTOR, Route111_Movement_WinstrateEnterHouse
 	removeobject LOCALID_ROUTE111_VICTOR
 	call Route111_EventScript_CloseWinstrateDoor
-	applymovement LOCALID_PLAYER, Route111_Movement_WaitForNextWinstrate
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_PLAYER, Route111_Movement_WaitForNextWinstrate
 	call Route111_EventScript_OpenWinstrateDoor
 	addobject LOCALID_ROUTE111_VICTORIA
-	applymovement LOCALID_ROUTE111_VICTORIA, Route111_Movement_WinstrateExitHouse
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_ROUTE111_VICTORIA, Route111_Movement_WinstrateExitHouse
 	call Route111_EventScript_CloseWinstrateDoor
 	msgbox Route111_Text_VictoriaIntro, MSGBOX_DEFAULT
 	trainerbattle_no_intro TRAINER_VICTORIA, Route111_Text_VictoriaDefeat
-	applymovement LOCALID_ROUTE111_VICTORIA, Common_Movement_WalkInPlaceFasterUp
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_ROUTE111_VICTORIA, Common_Movement_WalkInPlaceFasterUp
 	call Route111_EventScript_OpenWinstrateDoor
 	msgbox Route111_Text_VictoriaPostBattle, MSGBOX_DEFAULT
 	closemessage
-	applymovement LOCALID_ROUTE111_VICTORIA, Route111_Movement_WinstrateEnterHouse
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_ROUTE111_VICTORIA, Route111_Movement_WinstrateEnterHouse
 	removeobject LOCALID_ROUTE111_VICTORIA
 	call Route111_EventScript_CloseWinstrateDoor
-	applymovement LOCALID_PLAYER, Route111_Movement_WaitForNextWinstrate
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_PLAYER, Route111_Movement_WaitForNextWinstrate
 	call Route111_EventScript_OpenWinstrateDoor
 	addobject LOCALID_ROUTE111_VIVI
-	applymovement LOCALID_ROUTE111_VIVI, Route111_Movement_WinstrateExitHouse
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_ROUTE111_VIVI, Route111_Movement_WinstrateExitHouse
 	call Route111_EventScript_CloseWinstrateDoor
 	msgbox Route111_Text_ViviIntro, MSGBOX_DEFAULT
 	trainerbattle_no_intro TRAINER_VIVI, Route111_Text_ViviDefeat
-	applymovement LOCALID_ROUTE111_VIVI, Common_Movement_WalkInPlaceFasterUp
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_ROUTE111_VIVI, Common_Movement_WalkInPlaceFasterUp
 	call Route111_EventScript_OpenWinstrateDoor
 	msgbox Route111_Text_ViviPostBattle, MSGBOX_DEFAULT
 	closemessage
-	applymovement LOCALID_ROUTE111_VIVI, Route111_Movement_WinstrateEnterHouse
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_ROUTE111_VIVI, Route111_Movement_WinstrateEnterHouse
 	removeobject LOCALID_ROUTE111_VIVI
 	call Route111_EventScript_CloseWinstrateDoor
-	applymovement LOCALID_PLAYER, Route111_Movement_WaitForNextWinstrate
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_PLAYER, Route111_Movement_WaitForNextWinstrate
 	call Route111_EventScript_OpenWinstrateDoor
 	addobject LOCALID_ROUTE111_VICKY
-	applymovement LOCALID_ROUTE111_VICKY, Route111_Movement_WinstrateExitHouse
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_ROUTE111_VICKY, Route111_Movement_WinstrateExitHouse
 	call Route111_EventScript_CloseWinstrateDoor
 	msgbox Route111_Text_VickyIntro, MSGBOX_DEFAULT
 	trainerbattle_no_intro TRAINER_VICKY, Route111_Text_VickyDefeat
 	msgbox Route111_Text_VickyPostBattle, MSGBOX_DEFAULT
 	closemessage
-	applymovement LOCALID_ROUTE111_VICKY, Common_Movement_WalkInPlaceFasterUp
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_ROUTE111_VICKY, Common_Movement_WalkInPlaceFasterUp
 	call Route111_EventScript_OpenWinstrateDoor
-	applymovement LOCALID_ROUTE111_VICKY, Route111_Movement_WinstrateEnterHouse
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_ROUTE111_VICKY, Route111_Movement_WinstrateEnterHouse
 	removeobject LOCALID_ROUTE111_VICKY
 	call Route111_EventScript_CloseWinstrateDoor
 	release
@@ -390,8 +356,7 @@ Route111_EventScript_Becky:: @ 81503EC
 Route111_EventScript_Dusty:: @ 8150403
 	trainerbattle_single TRAINER_DUSTY_1, Route111_Text_DustyIntro, Route111_Text_DustyDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	compare VAR_RESULT, TRUE
-	goto_if_eq Route111_EventScript_RematchDusty
+	goto_if_eq VAR_RESULT, TRUE, Route111_EventScript_RematchDusty
 	msgbox Route111_Text_DustyPostBattle, MSGBOX_AUTOCLOSE
 	end
 
@@ -418,8 +383,7 @@ Route111_EventScript_Daisuke:: @ 815046F
 Route111_EventScript_Wilton:: @ 8150486
 	trainerbattle_single TRAINER_WILTON_1, Route111_Text_WiltonIntro, Route111_Text_WiltonDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	compare VAR_RESULT, TRUE
-	goto_if_eq Route111_EventScript_RematchWilton
+	goto_if_eq VAR_RESULT, TRUE, Route111_EventScript_RematchWilton
 	msgbox Route111_Text_WiltonPostBattle, MSGBOX_AUTOCLOSE
 	end
 
@@ -431,8 +395,7 @@ Route111_EventScript_RematchWilton:: @ 81504AD
 Route111_EventScript_Brooke:: @ 81504C4
 	trainerbattle_single TRAINER_BROOKE_1, Route111_Text_BrookeIntro, Route111_Text_BrookeDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	compare VAR_RESULT, TRUE
-	goto_if_eq Route111_EventScript_RematchBrooke
+	goto_if_eq VAR_RESULT, TRUE, Route111_EventScript_RematchBrooke
 	msgbox Route111_Text_BrookePostBattle, MSGBOX_AUTOCLOSE
 	end
 

@@ -16,8 +16,7 @@ Route111_WinstrateFamilysHouse_EventScript_Victoria:: @ 815BF3A
 	goto_if_set FLAG_RECEIVED_MACHO_BRACE, Route111_WinstrateFamilysHouse_EventScript_ReceivedMachoBrace
 	msgbox Route111_WinstrateFamilysHouse_Text_LikeYouToHaveMachoBrace, MSGBOX_DEFAULT
 	giveitem ITEM_MACHO_BRACE
-	compare VAR_RESULT, FALSE
-	goto_if_eq Common_EventScript_ShowBagIsFull
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
 	setflag FLAG_RECEIVED_MACHO_BRACE
 	goto Route111_WinstrateFamilysHouse_EventScript_FaceOriginalDirection
 	end
@@ -52,7 +51,6 @@ Route111_WinstrateFamilysHouse_EventScript_AlreadySpokenTo:: @ 815BFB6
 
 Route111_WinstrateFamilysHouse_EventScript_FaceOriginalDirection:: @ 815BFC4
 	closemessage
-	applymovement VAR_0x8008, Common_Movement_FaceOriginalDirection
-	waitmovement LOCALID_NONE
+	applywaitmovement VAR_0x8008, Common_Movement_FaceOriginalDirection
 	release
 	end
