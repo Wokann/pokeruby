@@ -612,6 +612,13 @@
 	map \map
 	.endm
 
+	.macro hideplayer
+	.byte SCR_OP_HIDEOBJECTAT
+	.2byte LOCALID_PLAYER
+	.byte 0 @ map group
+	.byte 0 @ map num
+	.endm
+
 	@ If the script was called by an Object, then that Object will turn to face toward the metatile that the player is standing on.
 	.macro faceplayer
 	.byte SCR_OP_FACEPLAYER

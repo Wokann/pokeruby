@@ -11,10 +11,8 @@ LilycoveCity_LilycoveMuseum_1F_EventScript_Curator:: @ 8158425
 	message LilycoveCity_LilycoveMuseum_1F_Text_ImCuratorHaveYouViewedOurPaintings
 	waitmessage
 	multichoice 20, 8, MULTI_VIEWED_PAINTINGS, TRUE
-	compare VAR_RESULT, 0
-	goto_if_eq LilycoveCity_LilycoveMuseum_1F_EventScript_SawPaintings
-	compare VAR_RESULT, 1
-	goto_if_eq LilycoveCity_LilycoveMuseum_1F_EventScript_NotYet
+	goto_if_eq VAR_RESULT, 0, LilycoveCity_LilycoveMuseum_1F_EventScript_SawPaintings
+	goto_if_eq VAR_RESULT, 1, LilycoveCity_LilycoveMuseum_1F_EventScript_NotYet
 	end
 
 LilycoveCity_LilycoveMuseum_1F_EventScript_NotYet:: @ 815844F
@@ -23,10 +21,8 @@ LilycoveCity_LilycoveMuseum_1F_EventScript_NotYet:: @ 815844F
 
 LilycoveCity_LilycoveMuseum_1F_EventScript_SawPaintings:: @ 8158458
 	msgbox LilycoveCity_LilycoveMuseum_1F_Text_HaveYouAnInterestInPaintings, MSGBOX_YESNO
-	compare VAR_RESULT, NO
-	goto_if_eq LilycoveCity_LilycoveMuseum_1F_EventScript_NotInterested
-	compare VAR_RESULT, YES
-	goto_if_eq LilycoveCity_LilycoveMuseum_1F_EventScript_InterestedInPaintings
+	goto_if_eq VAR_RESULT, NO, LilycoveCity_LilycoveMuseum_1F_EventScript_NotInterested
+	goto_if_eq VAR_RESULT, YES, LilycoveCity_LilycoveMuseum_1F_EventScript_InterestedInPaintings
 	end
 
 LilycoveCity_LilycoveMuseum_1F_EventScript_NotInterested:: @ 8158477
@@ -36,8 +32,7 @@ LilycoveCity_LilycoveMuseum_1F_EventScript_NotInterested:: @ 8158477
 
 LilycoveCity_LilycoveMuseum_1F_EventScript_InterestedInPaintings:: @ 8158481
 	msgbox LilycoveCity_LilycoveMuseum_1F_Text_ExcellentCanYouComeWithMe, MSGBOX_SIGN
-	applymovement LOCALID_MUSEUM_1F_CURATOR, LilycoveCity_LilycoveMuseum_1F_Movement_CuratorEnterStairs
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_MUSEUM_1F_CURATOR, LilycoveCity_LilycoveMuseum_1F_Movement_CuratorEnterStairs
 	removeobject LOCALID_MUSEUM_1F_CURATOR
 	switch VAR_FACING
 	case DIR_NORTH, LilycoveCity_LilycoveMuseum_1F_EventScript_FollowCuratorNorth
@@ -47,24 +42,21 @@ LilycoveCity_LilycoveMuseum_1F_EventScript_InterestedInPaintings:: @ 8158481
 
 LilycoveCity_LilycoveMuseum_1F_EventScript_FollowCuratorNorth:: @ 81584BD
 	lockall
-	applymovement LOCALID_PLAYER, LilycoveCity_LilycoveMuseum_1F_Movement_FollowCuratorNorth
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_PLAYER, LilycoveCity_LilycoveMuseum_1F_Movement_FollowCuratorNorth
 	warp MAP_LILYCOVE_CITY_LILYCOVE_MUSEUM_2F, WARP_ID_NONE, 11, 8
 	waitstate
 	end
 
 LilycoveCity_LilycoveMuseum_1F_EventScript_FollowCuratorWest:: @ 81584D2
 	lockall
-	applymovement LOCALID_PLAYER, LilycoveCity_LilycoveMuseum_1F_Movement_FollowCuratorWest
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_PLAYER, LilycoveCity_LilycoveMuseum_1F_Movement_FollowCuratorWest
 	warp MAP_LILYCOVE_CITY_LILYCOVE_MUSEUM_2F, WARP_ID_NONE, 11, 8
 	waitstate
 	end
 
 LilycoveCity_LilycoveMuseum_1F_EventScript_FollowCuratorEast:: @ 81584E7
 	lockall
-	applymovement LOCALID_PLAYER, LilycoveCity_LilycoveMuseum_1F_Movement_FollowCuratorEast
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_PLAYER, LilycoveCity_LilycoveMuseum_1F_Movement_FollowCuratorEast
 	warp MAP_LILYCOVE_CITY_LILYCOVE_MUSEUM_2F, WARP_ID_NONE, 11, 8
 	waitstate
 	end
@@ -151,8 +143,7 @@ LilycoveCity_LilycoveMuseum_1F_EventScript_PsychicM:: @ 8158585
 LilycoveCity_LilycoveMuseum_1F_EventScript_Artist2:: @ 815858E
 	msgbox LilycoveCity_LilycoveMuseum_1F_Text_AimToSeeGreatPaintings, MSGBOX_NPC
 	lockall
-	applymovement LOCALID_MUSEUM_1F_ARTIST_2, Common_Movement_FaceOriginalDirection
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_MUSEUM_1F_ARTIST_2, Common_Movement_FaceOriginalDirection
 	releaseall
 	end
 
