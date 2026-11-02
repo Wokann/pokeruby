@@ -10,31 +10,24 @@ GraniteCave_StevensRoom_EventScript_Steven:: @ 815CBFA
 	setflag FLAG_DELIVERED_STEVEN_LETTER
 	msgbox GraniteCave_StevensRoom_Text_ThankYouTakeThis, MSGBOX_DEFAULT
 	giveitem ITEM_TM_STEEL_WING
-	compare VAR_RESULT, FALSE
-	call_if_eq GraniteCave_StevensRoom_EventScript_BagFull
+	call_if_eq VAR_RESULT, FALSE, GraniteCave_StevensRoom_EventScript_BagFull
 	msgbox GraniteCave_StevensRoom_Text_194C8D, MSGBOX_DEFAULT
 	closemessage
-	compare VAR_FACING, DIR_NORTH
-	call_if_eq GraniteCave_StevensRoom_EventScript_15CC6D
-	compare VAR_FACING, DIR_SOUTH
-	call_if_eq GraniteCave_StevensRoom_EventScript_StevenExitSouth
-	compare VAR_FACING, DIR_WEST
-	call_if_eq GraniteCave_StevensRoom_EventScript_15CC6D
-	compare VAR_FACING, DIR_EAST
-	call_if_eq GraniteCave_StevensRoom_EventScript_15CC6D
+	call_if_eq VAR_FACING, DIR_NORTH, GraniteCave_StevensRoom_EventScript_15CC6D
+	call_if_eq VAR_FACING, DIR_SOUTH, GraniteCave_StevensRoom_EventScript_StevenExitSouth
+	call_if_eq VAR_FACING, DIR_WEST, GraniteCave_StevensRoom_EventScript_15CC6D
+	call_if_eq VAR_FACING, DIR_EAST, GraniteCave_StevensRoom_EventScript_15CC6D
 	playse SE_EXIT
 	removeobject LOCALID_GRANITE_CAVE_STEVEN
 	release
 	end
 
 GraniteCave_StevensRoom_EventScript_15CC6D:: @ 815CC6D
-	applymovement LOCALID_GRANITE_CAVE_STEVEN, GraniteCave_StevensRoom_Movement_StevenExit
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_GRANITE_CAVE_STEVEN, GraniteCave_StevensRoom_Movement_StevenExit
 	return
 
 GraniteCave_StevensRoom_EventScript_StevenExitSouth:: @ 815CC78
-	applymovement LOCALID_GRANITE_CAVE_STEVEN, GraniteCave_StevensRoom_Movement_StevenExitSouth
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_GRANITE_CAVE_STEVEN, GraniteCave_StevensRoom_Movement_StevenExitSouth
 	return
 
 GraniteCave_StevensRoom_EventScript_BagFull:: @ 815CC83
