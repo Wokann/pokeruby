@@ -135,7 +135,7 @@ Route111_EventScript_ReceivedBerry:: @ 8150100
 	release
 	end
 
-@ 815010A
+Route111_EventScript_ViciousSandstormTriggerUp:: @ 815010A
 	lockall
 	setvar VAR_0x8004, 0
 	goto Route111_EventScript_ViciousSandstormTrigger
@@ -153,7 +153,7 @@ Route111_EventScript_ViciousSandstormTriggerLeft:: @ 8150122
 	goto Route111_EventScript_ViciousSandstormTrigger
 	end
 
-@ 815012E
+Route111_EventScript_ViciousSandstormTriggerRight:: @ 815012E
 	lockall
 	setvar VAR_0x8004, 3
 	goto Route111_EventScript_ViciousSandstormTrigger
