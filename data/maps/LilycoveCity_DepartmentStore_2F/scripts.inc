@@ -36,9 +36,7 @@ LilycoveCity_DepartmentStore_2F_Pokemart1:: @ 8159F44
 	.2byte ITEM_ICE_HEAL
 	.2byte ITEM_AWAKENING
 	.2byte ITEM_FLUFFY_TAIL
-	.2byte ITEM_NONE
-	release
-	end
+	pokemartlistend
 
 LilycoveCity_DepartmentStore_2F_EventScript_ClerkRight:: @ 8159F5E
 	lock
@@ -62,6 +60,4 @@ LilycoveCity_DepartmentStore_2F_Pokemart2:: @ 8159F78
 	.2byte ITEM_MAX_REPEL
 	.2byte ITEM_WAVE_MAIL
 	.2byte ITEM_MECH_MAIL
-	.2byte ITEM_NONE
-	release
-	end
+	pokemartlistend

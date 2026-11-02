@@ -6,53 +6,43 @@ LilycoveCity_CoveLilyMotel_1F_EventScript_MotelOwner:: @ 81582C5
 	goto_if_set FLAG_SYS_GAME_CLEAR, LilycoveCity_CoveLilyMotel_1F_EventScript_GameClear
 	goto_if_set FLAG_BADGE07_GET, LilycoveCity_CoveLilyMotel_1F_EventScript_AquaHideoutBusted
 	msgbox LilycoveCity_CoveLilyMotel_1F_Text_GuestsDoubledByMascot, MSGBOX_DEFAULT
-	applymovement LOCALID_MOTEL_OWNER, Common_Movement_FacePlayer
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_MOTEL_OWNER, Common_Movement_FacePlayer
 	msgbox LilycoveCity_CoveLilyMotel_1F_Text_NoGuestsWithEvilTeam, MSGBOX_DEFAULT
 	closemessage
-	applymovement LOCALID_MOTEL_OWNER, Common_Movement_FaceOriginalDirection
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_MOTEL_OWNER, Common_Movement_FaceOriginalDirection
 	releaseall
 	end
 
 LilycoveCity_CoveLilyMotel_1F_EventScript_AquaHideoutBusted:: @ 81582FF
 	msgbox LilycoveCity_CoveLilyMotel_1F_Text_MonFoundLostItem, MSGBOX_DEFAULT
-	applymovement LOCALID_MOTEL_OWNER, Common_Movement_FacePlayer
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_MOTEL_OWNER, Common_Movement_FacePlayer
 	msgbox LilycoveCity_CoveLilyMotel_1F_Text_HeardEvilTeamHideoutBusted, MSGBOX_DEFAULT
 	closemessage
-	applymovement LOCALID_MOTEL_OWNER, Common_Movement_FaceOriginalDirection
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_MOTEL_OWNER, Common_Movement_FaceOriginalDirection
 	releaseall
 	end
 
 LilycoveCity_CoveLilyMotel_1F_EventScript_GameClear:: @ 8158326
 	msgbox LilycoveCity_CoveLilyMotel_1F_Text_HouseSittingMonCaughtBurglar, MSGBOX_DEFAULT
-	applymovement LOCALID_MOTEL_OWNER, Common_Movement_FacePlayer
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_MOTEL_OWNER, Common_Movement_FacePlayer
 	msgbox LilycoveCity_CoveLilyMotel_1F_Text_BetterGetWorkingOnGuestsDinner, MSGBOX_DEFAULT
 	closemessage
-	applymovement LOCALID_MOTEL_OWNER, Common_Movement_FaceOriginalDirection
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_MOTEL_OWNER, Common_Movement_FaceOriginalDirection
 	releaseall
 	end
 
 LilycoveCity_CoveLilyMotel_1F_EventScript_BlockingTV:: @ 815834D
 	lockall
 	playse SE_PIN
-	applymovement LOCALID_MOTEL_OWNER, Common_Movement_ExclamationMark
-	waitmovement LOCALID_NONE
-	applymovement LOCALID_MOTEL_OWNER, Common_Movement_Delay48
-	waitmovement LOCALID_NONE
-	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterDown
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_MOTEL_OWNER, Common_Movement_ExclamationMark
+	applywaitmovement LOCALID_MOTEL_OWNER, Common_Movement_Delay48
+	applywaitmovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterDown
 	msgbox LilycoveCity_CoveLilyMotel_1F_Text_CantSeeTheTV, MSGBOX_DEFAULT
 	closemessage
 	applymovement LOCALID_PLAYER, LilycoveCity_CoveLilyMotel_1F_Movement_PlayerPushFromTV
 	applymovement LOCALID_MOTEL_OWNER, LilycoveCity_CoveLilyMotel_1F_Movement_OwnerPushPlayer
 	waitmovement LOCALID_NONE
-	applymovement LOCALID_MOTEL_OWNER, LilycoveCity_CoveLilyMotel_1F_Movement_OwnerReturn
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_MOTEL_OWNER, LilycoveCity_CoveLilyMotel_1F_Movement_OwnerReturn
 	release
 	end
 

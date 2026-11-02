@@ -10,8 +10,7 @@ LilycoveCity_Harbor_EventScript_FerryAttendant:: @ 81598A2
 	lock
 	faceplayer
 	checkitem ITEM_EON_TICKET, 1
-	compare VAR_RESULT, TRUE
-	goto_if_eq LilycoveCity_Harbor_EventScript_FerryAttendantLocationAndBoarding
+	goto_if_eq VAR_RESULT, TRUE, LilycoveCity_Harbor_EventScript_FerryAttendantLocationAndBoarding
 	goto LilycoveCity_Harbor_EventScript_FerryUnavailable
 	end
 
@@ -24,8 +23,7 @@ LilycoveCity_Harbor_EventScript_FerryUnavailable:: @ 81598BA
 LilycoveCity_Harbor_EventScript_NoFirstTimeEventTickets:: @ 81598CD
 	msgbox LilycoveCity_Harbor_Text_MayISeeYourTicket, MSGBOX_DEFAULT
 	checkitem ITEM_SS_TICKET, 1
-	compare VAR_RESULT, FALSE
-	goto_if_eq LilycoveCity_Harbor_EventScript_NoTicket
+	goto_if_eq VAR_RESULT, FALSE, LilycoveCity_Harbor_EventScript_NoTicket
 	message LilycoveCity_Harbor_Text_FlashTicketWhereTo
 	waitmessage
 	goto LilycoveCity_Harbor_EventScript_FerryRegularLocationSelect
@@ -47,8 +45,7 @@ LilycoveCity_Harbor_EventScript_NoTicket:: @ 8159929
 
 LilycoveCity_Harbor_EventScript_GoToSlateport:: @ 8159933
 	msgbox LilycoveCity_Harbor_Text_SlateportItIs, MSGBOX_YESNO
-	compare VAR_RESULT, NO
-	goto_if_eq LilycoveCity_Harbor_EventScript_FerryDestinationChangeMind
+	goto_if_eq VAR_RESULT, NO, LilycoveCity_Harbor_EventScript_FerryDestinationChangeMind
 	setvar VAR_SS_TIDAL_STATE, SS_TIDAL_BOARD_LILYCOVE
 	call LilycoveCity_Harbor_EventScript_BoardFerry
 	warp MAP_SS_TIDAL_CORRIDOR, WARP_ID_NONE, 1, 10
@@ -58,8 +55,7 @@ LilycoveCity_Harbor_EventScript_GoToSlateport:: @ 8159933
 
 LilycoveCity_Harbor_EventScript_GoToBattleTower:: @ 815995B
 	msgbox LilycoveCity_Harbor_Text_BattleTowerItIs, MSGBOX_YESNO
-	compare VAR_RESULT, NO
-	goto_if_eq LilycoveCity_Harbor_EventScript_FerryDestinationChangeMind
+	goto_if_eq VAR_RESULT, NO, LilycoveCity_Harbor_EventScript_FerryDestinationChangeMind
 	call LilycoveCity_Harbor_EventScript_BoardFerry
 	warp MAP_BATTLE_TOWER_OUTSIDE, WARP_ID_NONE, 19, 23
 	waitstate
@@ -75,28 +71,23 @@ LilycoveCity_Harbor_EventScript_FerryDestinationChangeMind:: @ 815997E
 LilycoveCity_Harbor_EventScript_BoardFerry:: @ 815998A
 	msgbox LilycoveCity_Harbor_Text_PleaseBoard, MSGBOX_DEFAULT
 	closemessage
-	applymovement VAR_LAST_TALKED, Common_Movement_WalkInPlaceFasterUp
-	waitmovement LOCALID_NONE
+	applywaitmovement VAR_LAST_TALKED, Common_Movement_WalkInPlaceFasterUp
 	delay 30
 	hideobjectat VAR_LAST_TALKED, MAP_LILYCOVE_CITY_HARBOR
-	compare VAR_FACING, DIR_NORTH
-	call_if_eq LilycoveCity_Harbor_EventScript_PlayerBoardFerryNorth
-	compare VAR_FACING, DIR_EAST
-	call_if_eq LilycoveCity_Harbor_EventScript_PlayerBoardFerryEast
+	call_if_eq VAR_FACING, DIR_NORTH, LilycoveCity_Harbor_EventScript_PlayerBoardFerryNorth
+	call_if_eq VAR_FACING, DIR_EAST, LilycoveCity_Harbor_EventScript_PlayerBoardFerryEast
 	delay 30
-	hideobjectat LOCALID_PLAYER, MAP_PETALBURG_CITY
+	hideplayer
 	setvar VAR_0x8004, LOCALID_LILYCOVE_HARBOR_SS_TIDAL
 	call Common_EventScript_FerryDepart
 	return
 
 LilycoveCity_Harbor_EventScript_PlayerBoardFerryEast:: @ 81599CE
-	applymovement LOCALID_PLAYER, LilycoveCity_Harbor_Movement_PlayerBoardFerryEast
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_PLAYER, LilycoveCity_Harbor_Movement_PlayerBoardFerryEast
 	return
 
 LilycoveCity_Harbor_EventScript_PlayerBoardFerryNorth:: @ 81599D9
-	applymovement LOCALID_PLAYER, LilycoveCity_Harbor_Movement_PlayerBoardFerryNorth
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_PLAYER, LilycoveCity_Harbor_Movement_PlayerBoardFerryNorth
 	return
 
 LilycoveCity_Harbor_EventScript_ExitSailSelect:: @ 81599E4
@@ -110,27 +101,22 @@ LilycoveCity_Harbor_EventScript_FerryAttendantLocationAndBoarding:: @ 81599EE
 	goto_if_unset FLAG_ENABLE_SHIP_SOUTHERN_ISLAND, LilycoveCity_Harbor_EventScript_FerryUnavailable
 	msgbox EventTicket_Text_ThatPass, MSGBOX_DEFAULT
 	closemessage
-	applymovement VAR_LAST_TALKED, Common_Movement_WalkInPlaceFasterUp
-	waitmovement LOCALID_NONE
+	applywaitmovement VAR_LAST_TALKED, Common_Movement_WalkInPlaceFasterUp
 	delay 30
 	hideobjectat VAR_LAST_TALKED, MAP_LILYCOVE_CITY_HARBOR
 	delay 60
 	addobject LOCALID_LILYCOVE_HARBOR_FERRY_SAILOR
 	delay 30
-	applymovement LOCALID_LILYCOVE_HARBOR_FERRY_SAILOR, Common_Movement_FacePlayer
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_LILYCOVE_HARBOR_FERRY_SAILOR, Common_Movement_FacePlayer
 	msgbox EventTicket_Text_ShowEonTicket, MSGBOX_DEFAULT
 	closemessage
-	applymovement LOCALID_LILYCOVE_HARBOR_FERRY_SAILOR, Common_Movement_WalkInPlaceFasterUp
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_LILYCOVE_HARBOR_FERRY_SAILOR, Common_Movement_WalkInPlaceFasterUp
 	delay 30
 	removeobject LOCALID_LILYCOVE_HARBOR_FERRY_SAILOR
-	compare VAR_FACING, DIR_NORTH
-	call_if_eq LilycoveCity_Harbor_EventScript_PlayerBoardFerryNorth
-	compare VAR_FACING, DIR_EAST
-	call_if_eq LilycoveCity_Harbor_EventScript_PlayerBoardFerryEast
+	call_if_eq VAR_FACING, DIR_NORTH, LilycoveCity_Harbor_EventScript_PlayerBoardFerryNorth
+	call_if_eq VAR_FACING, DIR_EAST, LilycoveCity_Harbor_EventScript_PlayerBoardFerryEast
 	delay 30
-	hideobjectat LOCALID_PLAYER, MAP_PETALBURG_CITY
+	hideplayer
 	special HealPlayerParty
 	setvar VAR_0x8004, LOCALID_LILYCOVE_HARBOR_SS_TIDAL
 	call Common_EventScript_FerryDepart

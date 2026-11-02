@@ -25,9 +25,7 @@ LilycoveCity_DepartmentStore_5F_Pokemart_Dolls:: @ 815A078
 	.2byte DECOR_SKITTY_DOLL
 	.2byte DECOR_SWABLU_DOLL
 	.2byte DECOR_GULPIN_DOLL
-	.2byte ITEM_NONE
-	release
-	end
+	pokemartlistend
 
 LilycoveCity_DepartmentStore_5F_EventScript_ClerkMidLeft:: @ 815A094
 	lock
@@ -50,9 +48,7 @@ LilycoveCity_DepartmentStore_5F_Pokemart_Cushions:: @ 815A0AC
 	.2byte DECOR_GRASS_CUSHION
 	.2byte DECOR_FIRE_CUSHION
 	.2byte DECOR_WATER_CUSHION
-	.2byte ITEM_NONE
-	release
-	end
+	pokemartlistend
 
 LilycoveCity_DepartmentStore_5F_EventScript_ClerkMidRight:: @ 815A0C2
 	lock
@@ -75,9 +71,7 @@ LilycoveCity_DepartmentStore_5F_Pokemart_Posters:: @ 815A0DC
 	.2byte DECOR_LONG_POSTER
 	.2byte DECOR_SEA_POSTER
 	.2byte DECOR_SKY_POSTER
-	.2byte ITEM_NONE
-	release
-	end
+	pokemartlistend
 
 LilycoveCity_DepartmentStore_5F_EventScript_ClerkFarRight:: @ 815A0F2
 	lock
@@ -101,9 +95,7 @@ LilycoveCity_DepartmentStore_5F_Pokemart_Mats:: @ 815A10C
 	.2byte DECOR_GLITTER_MAT
 	.2byte DECOR_JUMP_MAT
 	.2byte DECOR_SPIN_MAT
-	.2byte ITEM_NONE
-	release
-	end
+	pokemartlistend
 
 LilycoveCity_DepartmentStore_5F_EventScript_PokefanF:: @ 815A124
 	msgbox LilycoveCity_DepartmentStore_5F_Text_PlaceFullOfCuteDolls, MSGBOX_NPC
