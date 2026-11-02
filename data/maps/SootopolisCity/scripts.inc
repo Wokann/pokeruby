@@ -40,8 +40,7 @@ SootopolisCity_EventScript_SetWeather:: @ 814D123
 	call Common_EventScript_SetLegendaryWeather
 	setobjectxyperm 1, 29, 19
 	setobjectxyperm 2, 33, 19
-	compare VAR_SOOTOPOLIS_CITY_STATE, 1
-	call_if_eq SootopolisCity_EventScript_SetStevenWallaceInitialPositions
+	call_if_eq VAR_SOOTOPOLIS_CITY_STATE, 1, SootopolisCity_EventScript_SetStevenWallaceInitialPositions
 	return
 
 SootopolisCity_EventScript_SetStevenWallaceInitialPositions:: @ 814D142
@@ -92,37 +91,31 @@ SootopolisCity_EventScript_KiriGiveBerry:: @ 814D19F
 	addvar VAR_RESULT, NUM_KIRI_BERRIES_SKIPPED
 	addvar VAR_RESULT, FIRST_BERRY_INDEX
 	giveitem VAR_RESULT
-	compare VAR_RESULT, FALSE
-	goto_if_eq Common_EventScript_ShowBagIsFull
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
 	setflag FLAG_DAILY_SOOTOPOLIS_RECEIVED_BERRY
 	msgbox SootopolisCity_Text_GiveYouThisBerryToo, MSGBOX_DEFAULT
 	random 2
-	compare VAR_RESULT, 0
-	goto_if_eq SootopolisCity_EventScript_GiveFigyBerry
-	compare VAR_RESULT, 1
-	goto_if_eq SootopolisCity_EventScript_GiveIapapaBerry
+	goto_if_eq VAR_RESULT, 0, SootopolisCity_EventScript_GiveFigyBerry
+	goto_if_eq VAR_RESULT, 1, SootopolisCity_EventScript_GiveIapapaBerry
 	end
 
 SootopolisCity_EventScript_GiveFigyBerry:: @ 814D1FF
 	giveitem ITEM_FIGY_BERRY
-	compare VAR_RESULT, FALSE
-	goto_if_eq Common_EventScript_ShowBagIsFull
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
 	msgbox SootopolisCity_Text_WhatKindOfWishInYourName, MSGBOX_DEFAULT
 	release
 	end
 
 SootopolisCity_EventScript_GiveIapapaBerry:: @ 814D220
 	giveitem ITEM_IAPAPA_BERRY
-	compare VAR_RESULT, FALSE
-	goto_if_eq Common_EventScript_ShowBagIsFull
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
 	msgbox SootopolisCity_Text_WhatKindOfWishInYourName, MSGBOX_DEFAULT
 	release
 	end
 
 SootopolisCity_EventScript_KiriReceivedBerry:: @ 814D241
 	msgbox SootopolisCity_Text_LikeSeasonBornIn, MSGBOX_YESNO
-	compare VAR_RESULT, YES
-	goto_if_eq SootopolisCity_EventScript_KiriLikeSeasonBornIn
+	goto_if_eq VAR_RESULT, YES, SootopolisCity_EventScript_KiriLikeSeasonBornIn
 	msgbox SootopolisCity_Text_OhDoesntMatter, MSGBOX_DEFAULT
 	release
 	end
@@ -206,12 +199,9 @@ SootopolisCity_EventScript_LeadPlayerCaveOfOrigin:: @ 814D308
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterRight
 	waitmovement LOCALID_NONE
 	playse SE_PIN
-	applymovement LOCALID_SOOTOPOLIS_STEVEN, Common_Movement_ExclamationMark
-	waitmovement LOCALID_NONE
-	applymovement LOCALID_SOOTOPOLIS_STEVEN, Common_Movement_Delay48
-	waitmovement LOCALID_NONE
-	applymovement LOCALID_SOOTOPOLIS_STEVEN, SootopolisCity_EventScript_StevenApproachYouCameToo
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_SOOTOPOLIS_STEVEN, Common_Movement_ExclamationMark
+	applywaitmovement LOCALID_SOOTOPOLIS_STEVEN, Common_Movement_Delay48
+	applywaitmovement LOCALID_SOOTOPOLIS_STEVEN, SootopolisCity_EventScript_StevenApproachYouCameToo
 	.ifdef SAPPHIRE
 	msgbox SootopolisCity_Text_YouCameInRainstorm, MSGBOX_DEFAULT
 	.else
@@ -227,10 +217,8 @@ SootopolisCity_EventScript_LeadPlayerCaveOfOrigin:: @ 814D308
 	msgbox SootopolisCity_Text_MyNameIsWallaceSunshine, MSGBOX_DEFAULT
 	.endif
 	playse SE_PIN
-	applymovement LOCALID_SOOTOPOLIS_WALLACE, Common_Movement_ExclamationMark
-	waitmovement LOCALID_NONE
-	applymovement LOCALID_SOOTOPOLIS_WALLACE, Common_Movement_Delay48
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_SOOTOPOLIS_WALLACE, Common_Movement_ExclamationMark
+	applywaitmovement LOCALID_SOOTOPOLIS_WALLACE, Common_Movement_Delay48
 	.ifdef SAPPHIRE
 	msgbox SootopolisCity_Text_ThatIsTheBlueOrb, MSGBOX_DEFAULT
 	.else
@@ -246,8 +234,7 @@ SootopolisCity_EventScript_LeadPlayerCaveOfOrigin:: @ 814D308
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterRight
 	waitmovement LOCALID_NONE
 	delay 30
-	applymovement LOCALID_SOOTOPOLIS_STEVEN, Common_Movement_WalkInPlaceFasterDown
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_SOOTOPOLIS_STEVEN, Common_Movement_WalkInPlaceFasterDown
 	.ifdef SAPPHIRE
 	msgbox SootopolisCity_Text_PeopleNeedRainToLive, MSGBOX_DEFAULT
 	.else
@@ -259,15 +246,13 @@ SootopolisCity_EventScript_LeadPlayerCaveOfOrigin:: @ 814D308
 	applymovement LOCALID_PLAYER, SootopolisCity_EventScript_PlayerContinueFollowWallaceToCave
 	applymovement LOCALID_SOOTOPOLIS_STEVEN, SootopolisCity_EventScript_StevenContinueFollowPlayerToCave
 	waitmovement LOCALID_NONE
-	applymovement LOCALID_SOOTOPOLIS_WALLACE, Common_Movement_WalkInPlaceFasterLeft
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_SOOTOPOLIS_WALLACE, Common_Movement_WalkInPlaceFasterLeft
 	.ifdef SAPPHIRE
 	msgbox SootopolisCity_Text_CaveOfOriginWithBlueOrb, MSGBOX_DEFAULT
 	.else
 	msgbox SootopolisCity_Text_CaveOfOriginWithRedOrb, MSGBOX_DEFAULT
 	.endif
-	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterLeft
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterLeft
 	.ifdef SAPPHIRE
 	msgbox SootopolisCity_Text_NeverExpectedHoldingBlueOrb, MSGBOX_DEFAULT
 	.else
@@ -446,8 +431,7 @@ SootopolisCity_EventScript_YoullBeOkay:: @ 814D498
 SootopolisCity_EventScript_14D4AD:: @ 814D4AD
 	msgbox SootopolisCity_Text_WeOweItAllToYou, MSGBOX_DEFAULT
 	closemessage
-	applymovement VAR_LAST_TALKED, Common_Movement_WalkInPlaceFasterDown
-	waitmovement LOCALID_NONE
+	applywaitmovement VAR_LAST_TALKED, Common_Movement_WalkInPlaceFasterDown
 	delay 50
 	setfieldeffectargument 0, 1
 	dofieldeffect FLDEFF_NPCFLY_OUT
