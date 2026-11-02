@@ -5,8 +5,7 @@ Route109_EventScript_StartDepartForDewford:: @ 814F4D3
 	call EventScript_BackupMrBrineyLocation
 	setobjectsubpriority LOCALID_ROUTE109_BRINEY, MAP_ROUTE109, 0
 	setobjectsubpriority LOCALID_PLAYER, MAP_ROUTE109, 0
-	applymovement LOCALID_ROUTE109_BRINEY, Route109_Movement_BrineyEnterBoat
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_ROUTE109_BRINEY, Route109_Movement_BrineyEnterBoat
 	removeobject LOCALID_ROUTE109_BRINEY
 	switch VAR_FACING
 	case DIR_SOUTH, Route109_EventScript_EnterBoatSouth
@@ -15,20 +14,17 @@ Route109_EventScript_StartDepartForDewford:: @ 814F4D3
 	end
 
 Route109_EventScript_EnterBoatSouth:: @ 814F518
-	applymovement LOCALID_PLAYER, Route109_Movement_PlayerEnterBoatSouth
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_PLAYER, Route109_Movement_PlayerEnterBoatSouth
 	goto Route109_EventScript_DoSailToDewford
 	end
 
 Route109_EventScript_EnterBoatEast:: @ 814F528
-	applymovement LOCALID_PLAYER, Route109_Movement_PlayerEnterBoatEast
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_PLAYER, Route109_Movement_PlayerEnterBoatEast
 	goto Route109_EventScript_DoSailToDewford
 	end
 
 Route109_EventScript_EnterBoatWest:: @ 814F538
-	applymovement LOCALID_PLAYER, Route109_Movement_PlayerEnterBoatWest
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_PLAYER, Route109_Movement_PlayerEnterBoatWest
 	goto Route109_EventScript_DoSailToDewford
 	end
 
@@ -40,15 +36,13 @@ Route109_EventScript_DoSailToDewford:: @ 814F548
 	waitmovement LOCALID_NONE
 	call Common_EventScript_StopBrineysBoatMusic
 	showobjectat LOCALID_PLAYER, MAP_DEWFORD_TOWN
-	applymovement LOCALID_PLAYER, Route109_Movement_PlayerExitBoat
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_PLAYER, Route109_Movement_PlayerExitBoat
 	addobject LOCALID_DEWFORD_BOAT
 	clearflag FLAG_HIDE_MR_BRINEY_BOAT_DEWFORD_TOWN
 	setobjectxyperm LOCALID_DEWFORD_BRINEY, 12, 8
 	addobject LOCALID_DEWFORD_BRINEY
 	setobjectsubpriority LOCALID_DEWFORD_BRINEY, MAP_DEWFORD_TOWN, 0
-	applymovement LOCALID_DEWFORD_BRINEY, Route109_Movement_BrineyExitBoat
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_DEWFORD_BRINEY, Route109_Movement_BrineyExitBoat
 	clearflag FLAG_HIDE_MR_BRINEY_DEWFORD_TOWN
 	setflag FLAG_HIDE_ROUTE_109_MR_BRINEY_BOAT
 	hideobjectat LOCALID_ROUTE109_BOAT, MAP_ROUTE109
@@ -278,8 +272,7 @@ Route109_EventScript_MrBriney:: @ 814F680
 Route109_EventScript_HaveNotDeliveredDevonGood:: @ 814F691
 	message Route109_Text_BrineySailToDewfordQuestion
 	msgbox Route109_Text_BrineySailToDewfordQuestion, MSGBOX_YESNO
-	compare VAR_RESULT, NO
-	goto_if_eq Route109_EventScript_StayHere
+	goto_if_eq VAR_RESULT, NO, Route109_EventScript_StayHere
 	goto Route109_EventScript_SailToDewford
 	end
 
@@ -318,8 +311,7 @@ Route109_EventScript_SandCastleBoy:: @ 814F70E
 	faceplayer
 	msgbox Route109_Text_SandCastleTakingLongTime, MSGBOX_DEFAULT
 	closemessage
-	applymovement VAR_LAST_TALKED, Common_Movement_FaceOriginalDirection
-	waitmovement LOCALID_NONE
+	applywaitmovement VAR_LAST_TALKED, Common_Movement_FaceOriginalDirection
 	release
 	end
 
@@ -330,19 +322,16 @@ Route109_EventScript_SoftSandGirl:: @ 814F725
 	goto_if_set FLAG_RECEIVED_SOFT_SAND, Route109_EventScript_AlreadyReceivedSoftSand
 	msgbox Route109_Text_YouCanHaveThis, MSGBOX_DEFAULT
 	giveitem ITEM_SOFT_SAND
-	compare VAR_RESULT, FALSE
-	goto_if_eq Common_EventScript_ShowBagIsFull
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
 	closemessage
-	applymovement VAR_LAST_TALKED, Common_Movement_FaceOriginalDirection
-	waitmovement LOCALID_NONE
+	applywaitmovement VAR_LAST_TALKED, Common_Movement_FaceOriginalDirection
 	setflag FLAG_RECEIVED_SOFT_SAND
 	release
 	end
 
 Route109_EventScript_AlreadyReceivedSoftSand:: @ 814F762
 	msgbox Route109_Text_WereGoingToMakeBigCastle, MSGBOX_DEFAULT
-	applymovement VAR_LAST_TALKED, Common_Movement_FaceOriginalDirection
-	waitmovement LOCALID_NONE
+	applywaitmovement VAR_LAST_TALKED, Common_Movement_FaceOriginalDirection
 	release
 	end
 
@@ -395,8 +384,7 @@ Route109_EventScript_Edmond:: @ 814F7F2
 Route109_EventScript_Ricky:: @ 814F809
 	trainerbattle_single TRAINER_RICKY_1, Route109_Text_RickyIntro, Route109_Text_RickyDefeated
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	compare VAR_RESULT, TRUE
-	goto_if_eq Route109_EventScript_RickyRematch
+	goto_if_eq VAR_RESULT, TRUE, Route109_EventScript_RickyRematch
 	msgbox Route109_Text_RickyPostBattle, MSGBOX_AUTOCLOSE
 	end
 
@@ -408,8 +396,7 @@ Route109_EventScript_RickyRematch:: @ 814F830
 Route109_EventScript_Lola:: @ 814F847
 	trainerbattle_single TRAINER_LOLA_1, Route109_Text_LolaIntro, Route109_Text_LolaDefeated
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	compare VAR_RESULT, TRUE
-	goto_if_eq Route109_EventScript_LolaRematch
+	goto_if_eq VAR_RESULT, TRUE, Route109_EventScript_LolaRematch
 	msgbox Route109_Text_LolaPostBattle, MSGBOX_AUTOCLOSE
 	end
 
