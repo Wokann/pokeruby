@@ -19,23 +19,17 @@ Route128_EventScript_15213F:: @ 815213F
 	special StartDroughtWeatherBlend
 	waitstate
 	.endif
-	applymovement 4, Route128_Movement_152271
-	waitmovement LOCALID_NONE
+	applywaitmovement 4, Route128_Movement_152271
 	msgbox Route128_Text_171EE0, MSGBOX_DEFAULT
-	applymovement 4, Route128_Movement_152279
-	waitmovement LOCALID_NONE
+	applywaitmovement 4, Route128_Movement_152279
 	msgbox Route128_Text_171F35, MSGBOX_DEFAULT
 	closemessage
-	applymovement 5, Route128_Movement_152293
-	waitmovement LOCALID_NONE
-	applymovement 4, Common_Movement_WalkInPlaceFasterUp
-	waitmovement LOCALID_NONE
+	applywaitmovement 5, Route128_Movement_152293
+	applywaitmovement 4, Common_Movement_WalkInPlaceFasterUp
 	msgbox Route128_Text_171F4B, MSGBOX_DEFAULT
 	closemessage
-	applymovement 5, Route128_Movement_1522A1
-	waitmovement LOCALID_NONE
-	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterUp
-	waitmovement LOCALID_NONE
+	applywaitmovement 5, Route128_Movement_1522A1
+	applywaitmovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterUp
 	msgbox Route128_Text_172008, MSGBOX_DEFAULT
 	closemessage
 	applymovement 4, Route128_Movement_15227E
@@ -55,10 +49,8 @@ Route128_EventScript_15213F:: @ 815213F
 	dofieldeffect FLDEFF_NPCFLY_OUT
 	waitfieldeffect FLDEFF_NPCFLY_OUT
 	addobject LOCALID_ROUTE128_STEVEN
-	applymovement LOCALID_ROUTE128_STEVEN, Route128_Movement_StevenApproachPlayer
-	waitmovement LOCALID_NONE
-	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterRight
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_ROUTE128_STEVEN, Route128_Movement_StevenApproachPlayer
+	applywaitmovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterRight
 	msgbox Route128_Text_StevenWhatIsHappening, MSGBOX_DEFAULT
 	closemessage
 	applymovement LOCALID_ROUTE128_STEVEN, Route128_Movement_StevenWalkUp
@@ -69,12 +61,10 @@ Route128_EventScript_15213F:: @ 815213F
 	.else
 	msgbox Route128_Text_1722A1, MSGBOX_DEFAULT
 	.endif
-	applymovement LOCALID_ROUTE128_STEVEN, Common_Movement_WalkInPlaceFasterDown
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_ROUTE128_STEVEN, Common_Movement_WalkInPlaceFasterDown
 	msgbox Route128_Text_StevenImGoingToSootopolis, MSGBOX_DEFAULT
 	closemessage
-	applymovement LOCALID_ROUTE128_STEVEN, Common_Movement_WalkInPlaceFasterDown
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_ROUTE128_STEVEN, Common_Movement_WalkInPlaceFasterDown
 	delay 50
 	setfieldeffectargument 0, 1
 	dofieldeffect FLDEFF_NPCFLY_OUT
@@ -182,8 +172,7 @@ Route128_Movement_1522A1:: @ 81522A1
 Route128_EventScript_Isaiah:: @ 81522A4
 	trainerbattle_single TRAINER_ISAIAH_1, Route128_Text_IsaiahIntro, Route128_Text_IsaiahDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	compare VAR_RESULT, TRUE
-	goto_if_eq Route128_EventScript_RematchIsaiah
+	goto_if_eq VAR_RESULT, TRUE, Route128_EventScript_RematchIsaiah
 	msgbox Route128_Text_IsaiahPostBattle, MSGBOX_AUTOCLOSE
 	end
 
@@ -195,8 +184,7 @@ Route128_EventScript_RematchIsaiah:: @ 81522CB
 Route128_EventScript_Katelyn:: @ 81522E2
 	trainerbattle_single TRAINER_KATELYN_1, Route128_Text_KatelynIntro, Route128_Text_KatelynDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	compare VAR_RESULT, TRUE
-	goto_if_eq Route128_EventScript_RematchKatelyn
+	goto_if_eq VAR_RESULT, TRUE, Route128_EventScript_RematchKatelyn
 	msgbox Route128_Text_KatelynPostBattle, MSGBOX_AUTOCLOSE
 	end
 
