@@ -5,8 +5,7 @@ Route112_CableCarStation_MapScripts:: @ 815C033
 
 Route112_CableCarStation_OnTransition:: @ 815C03E
 	setescapewarp MAP_ROUTE112, WARP_ID_NONE, 28, 28
-	compare VAR_CABLE_CAR_STATION_STATE, 2
-	call_if_eq Route112_CableCarStation_EventScript_MoveAttendantAside
+	call_if_eq VAR_CABLE_CAR_STATION_STATE, 2, Route112_CableCarStation_EventScript_MoveAttendantAside
 	end
 
 Route112_CableCarStation_EventScript_MoveAttendantAside:: @ 815C052
@@ -33,10 +32,8 @@ Route112_CableCarStation_EventScript_Attendant:: @ 815C08C
 	lock
 	faceplayer
 	msgbox Route112_CableCarStation_Text_CableCarReadyGetOn, MSGBOX_YESNO
-	compare VAR_RESULT, YES
-	goto_if_eq Route112_CableCarStation_EventScript_RideCableCar
-	compare VAR_RESULT, NO
-	goto_if_eq Route112_CableCarStation_EventScript_DeclineRide
+	goto_if_eq VAR_RESULT, YES, Route112_CableCarStation_EventScript_RideCableCar
+	goto_if_eq VAR_RESULT, NO, Route112_CableCarStation_EventScript_DeclineRide
 	end
 
 Route112_CableCarStation_EventScript_RideCableCar:: @ 815C0AD
