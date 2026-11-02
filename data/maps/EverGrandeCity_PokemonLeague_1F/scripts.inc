@@ -40,18 +40,14 @@ EverGrandeCity_PokemonLeague_1F_Pokemart:: @ 815BAC0
 	.2byte ITEM_FULL_HEAL
 	.2byte ITEM_REVIVE
 	.2byte ITEM_MAX_REPEL
-	.2byte ITEM_NONE
-	release
-	end
+	pokemartlistend
 
 EverGrandeCity_PokemonLeague_1F_EventScript_DoorGuard:: @ 815BAD2
 	lockall
 	goto_if_set FLAG_ENTERED_ELITE_FOUR, EverGrandeCity_PokemonLeague_1F_EventScript_GoForth
 	getplayerxy VAR_TEMP_0, VAR_TEMP_1
-	compare VAR_TEMP_0, 11
-	call_if_ge EverGrandeCity_PokemonLeague_1F_EventScript_PlayerMoveToFrontFromRight
-	compare VAR_TEMP_0, 8
-	call_if_le EverGrandeCity_PokemonLeague_1F_EventScript_PlayerMoveToFrontFromLeft
+	call_if_ge VAR_TEMP_0, 11, EverGrandeCity_PokemonLeague_1F_EventScript_PlayerMoveToFrontFromRight
+	call_if_le VAR_TEMP_0, 8, EverGrandeCity_PokemonLeague_1F_EventScript_PlayerMoveToFrontFromLeft
 	message EverGrandeCity_PokemonLeague_1F_Text_MustHaveAllGymBadges
 	waitmessage
 	delay 75
@@ -73,13 +69,11 @@ EverGrandeCity_PokemonLeague_1F_EventScript_DoorGuard:: @ 815BAD2
 	end
 
 EverGrandeCity_PokemonLeague_1F_EventScript_PlayerMoveToFrontFromRight:: @ 815BB34
-	applymovement LOCALID_PLAYER, EverGrandeCity_PokemonLeague_1F_Movement_MoveToFrontFromRight
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_PLAYER, EverGrandeCity_PokemonLeague_1F_Movement_MoveToFrontFromRight
 	return
 
 EverGrandeCity_PokemonLeague_1F_EventScript_PlayerMoveToFrontFromLeft:: @ 815BB3F
-	applymovement LOCALID_PLAYER, EverGrandeCity_PokemonLeague_1F_Movement_MoveToFrontFromLeft
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_PLAYER, EverGrandeCity_PokemonLeague_1F_Movement_MoveToFrontFromLeft
 	return
 
 EverGrandeCity_PokemonLeague_1F_EventScript_NotAllBadges:: @ 815BB4A
@@ -89,12 +83,10 @@ EverGrandeCity_PokemonLeague_1F_EventScript_NotAllBadges:: @ 815BB4A
 	end
 
 EverGrandeCity_PokemonLeague_1F_EventScript_GoForth:: @ 815BB57
-	applymovement VAR_LAST_TALKED, Common_Movement_FacePlayer
-	waitmovement LOCALID_NONE
+	applywaitmovement VAR_LAST_TALKED, Common_Movement_FacePlayer
 	msgbox EverGrandeCity_PokemonLeague_1F_Text_GoForth, MSGBOX_DEFAULT
 	closemessage
-	applymovement VAR_LAST_TALKED, Common_Movement_FaceOriginalDirection
-	waitmovement LOCALID_NONE
+	applywaitmovement VAR_LAST_TALKED, Common_Movement_FaceOriginalDirection
 	releaseall
 	end
 
