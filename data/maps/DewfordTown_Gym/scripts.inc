@@ -10,12 +10,9 @@ DewfordTown_Gym_EventScript_SetFlashLevel:: @ 8153071
 	goto_if_defeated TRAINER_BRAWLY, DewfordTown_Gym_EventScript_SetLightsOn
 	call DewfordTown_Gym_EventScript_CountTrainersDefeated
 	copyvar VAR_0x8001, VAR_0x8000
-	compare VAR_0x8000, 0
-	goto_if_eq DewfordTown_Gym_EventScript_SetFlashLevel4
-	compare VAR_0x8000, 1
-	goto_if_eq DewfordTown_Gym_EventScript_SetFlashLevel3
-	compare VAR_0x8000, 2
-	goto_if_eq DewfordTown_Gym_EventScript_SetFlashLevel2
+	goto_if_eq VAR_0x8000, 0, DewfordTown_Gym_EventScript_SetFlashLevel4
+	goto_if_eq VAR_0x8000, 1, DewfordTown_Gym_EventScript_SetFlashLevel3
+	goto_if_eq VAR_0x8000, 2, DewfordTown_Gym_EventScript_SetFlashLevel2
 	goto DewfordTown_Gym_EventScript_SetFlashLevel1
 
 DewfordTown_Gym_EventScript_SetLightsOn:: @ 81530AA
@@ -41,15 +38,11 @@ DewfordTown_Gym_EventScript_SetFlashLevel4:: @ 81530BA
 DewfordTown_Gym_EventScript_BrightenRoom:: @ 81530BE
 	call DewfordTown_Gym_EventScript_CountTrainersDefeated
 	nop1
-	compare VAR_0x8000, VAR_0x8001
-	goto_if_eq DewfordTown_Gym_EventScript_NoLightChange
+	goto_if_eq VAR_0x8000, VAR_0x8001, DewfordTown_Gym_EventScript_NoLightChange
 	copyvar VAR_0x8001, VAR_0x8000
-	compare VAR_0x8000, 1
-	goto_if_eq DewfordTown_Gym_EventScript_AnimateFlash1Trainer
-	compare VAR_0x8000, 2
-	goto_if_eq DewfordTown_Gym_EventScript_AnimateFlash2Trainers
-	compare VAR_0x8000, 3
-	goto_if_eq DewfordTown_Gym_EventScript_AnimateFlash3Trainers
+	goto_if_eq VAR_0x8000, 1, DewfordTown_Gym_EventScript_AnimateFlash1Trainer
+	goto_if_eq VAR_0x8000, 2, DewfordTown_Gym_EventScript_AnimateFlash2Trainers
+	goto_if_eq VAR_0x8000, 3, DewfordTown_Gym_EventScript_AnimateFlash3Trainers
 
 DewfordTown_Gym_EventScript_NoLightChange:: @ 81530F5
 	return
@@ -110,8 +103,7 @@ DewfordTown_Gym_EventScript_BrawlyDefeated:: @ 8153177
 	setflag FLAG_DEFEATED_DEWFORD_GYM
 	setflag FLAG_BADGE02_GET
 	addvar VAR_PETALBURG_GYM_STATE, 1
-	compare VAR_PETALBURG_GYM_STATE, 6
-	call_if_eq Common_EventScript_ReadyPetalburgGymForBattle
+	call_if_eq VAR_PETALBURG_GYM_STATE, 6, Common_EventScript_ReadyPetalburgGymForBattle
 	setvar VAR_0x8008, 2
 	call Common_EventScript_SetGymTrainers
 	goto DewfordTown_Gym_EventScript_GiveBulkUp2
@@ -119,8 +111,7 @@ DewfordTown_Gym_EventScript_BrawlyDefeated:: @ 8153177
 
 DewfordTown_Gym_EventScript_GiveBulkUp2:: @ 81531B5
 	giveitem ITEM_TM_BULK_UP
-	compare VAR_RESULT, FALSE
-	goto_if_eq Common_EventScript_ShowBagIsFull
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
 	msgbox DewfordTown_Gym_Text_ExplainBulkUp, MSGBOX_DEFAULT
 	setflag FLAG_RECEIVED_TM_BULK_UP
 	release
