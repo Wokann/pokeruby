@@ -20,26 +20,26 @@ FallarborTown_ContestLobby_EventScript_ContestReceptionist:: @ 81539CD
 
 FallarborTown_ContestLobby_EventScript_LeadToContestHall:: @ 81539F8
 	lockall
-	applymovement 1, FallarborTown_ContestLobby_Movement_ReceptionistApproachCounter
+	applymovement LOCALID_CONTEST_LOBBY_RECEPTIONIST, FallarborTown_ContestLobby_Movement_ReceptionistApproachCounter
 	waitmovement LOCALID_NONE
 	playse SE_BRIDGE_WALK
 	setmetatile 4, 2, METATILE_Contest_WallShadow, TRUE
 	setmetatile 4, 3, METATILE_Contest_FloorShadow, TRUE
 	special DrawWholeMapView
-	applymovement 1, FallarborTown_ContestLobby_Movement_ReceptionistExitCounter
+	applymovement LOCALID_CONTEST_LOBBY_RECEPTIONIST, FallarborTown_ContestLobby_Movement_ReceptionistExitCounter
 	waitmovement LOCALID_NONE
 	playse SE_BRIDGE_WALK
 	setmetatile 4, 2, METATILE_Contest_CounterFlap_Top, TRUE
 	setmetatile 4, 3, METATILE_Contest_CounterFlap_Bottom, TRUE
 	special DrawWholeMapView
 	delay 20
-	applymovement 1, FallarborTown_ContestLobby_Movement_ReceptionistFacePlayer
+	applymovement LOCALID_CONTEST_LOBBY_RECEPTIONIST, FallarborTown_ContestLobby_Movement_ReceptionistFacePlayer
 	waitmovement LOCALID_NONE
 	applymovement LOCALID_PLAYER, FallarborTown_ContestLobby_Movement_PlayerApproachReceptionist
 	waitmovement LOCALID_NONE
 	msgbox LilycoveCity_ContestLobby_Text_ComeThroughHere, MSGBOX_DEFAULT
 	closemessage
-	applymovement 1, FallarborTown_ContestLobby_Movement_ReceptionistWalkToContestHall
+	applymovement LOCALID_CONTEST_LOBBY_RECEPTIONIST, FallarborTown_ContestLobby_Movement_ReceptionistWalkToContestHall
 	applymovement LOCALID_PLAYER, FallarborTown_ContestLobby_Movement_PlayerWalkToContestHall
 	waitmovement LOCALID_NONE
 	releaseall
