@@ -23,8 +23,7 @@ Route124_EventScript_Roland:: @ 8151E0F
 Route124_EventScript_Jenny:: @ 8151E26
 	trainerbattle_single TRAINER_JENNY_1, Route124_Text_JennyIntro, Route124_Text_JennyDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	compare VAR_RESULT, TRUE
-	goto_if_eq Route124_EventScript_RematchJenny
+	goto_if_eq VAR_RESULT, TRUE, Route124_EventScript_RematchJenny
 	msgbox Route124_Text_JennyPostBattle, MSGBOX_AUTOCLOSE
 	end
 
@@ -46,8 +45,7 @@ Route124_EventScript_Chad:: @ 8151E7B
 Route124_EventScript_151E92:: @ 8151E92
 	trainerbattle_double TRAINER_RITA_AND_SAM_1, Route124_Text_1C0ABD, Route124_Text_1C0B36, Route124_Text_1C0BC8
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	compare VAR_RESULT, TRUE
-	goto_if_eq Route124_EventScript_151EBD
+	goto_if_eq VAR_RESULT, TRUE, Route124_EventScript_151EBD
 	msgbox Route124_Text_1C0B72, MSGBOX_AUTOCLOSE
 	end
 
@@ -59,8 +57,7 @@ Route124_EventScript_151EBD:: @ 8151EBD
 Route124_EventScript_151ED8:: @ 8151ED8
 	trainerbattle_double TRAINER_RITA_AND_SAM_1, Route124_Text_1C0C0E, Route124_Text_1C0C4F, Route124_Text_1C0CE0
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	compare VAR_RESULT, TRUE
-	goto_if_eq Route124_EventScript_151F03
+	goto_if_eq VAR_RESULT, TRUE, Route124_EventScript_151F03
 	msgbox Route124_Text_1C0C7F, MSGBOX_AUTOCLOSE
 	end
 
