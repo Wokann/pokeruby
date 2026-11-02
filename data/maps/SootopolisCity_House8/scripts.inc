@@ -9,15 +9,11 @@ SootopolisCity_MonSizeRecordHouse_EventScript_ShroomishBrother:: @ 815B401
 	special ChoosePartyMon
 	waitstate
 	copyvar VAR_RESULT, VAR_0x8004
-	compare VAR_RESULT, PARTY_NOTHING_CHOSEN
-	goto_if_eq SootopolisCity_MonSizeRecordHouse_EventScript_CancelShowShroomish
+	goto_if_eq VAR_RESULT, PARTY_NOTHING_CHOSEN, SootopolisCity_MonSizeRecordHouse_EventScript_CancelShowShroomish
 	special CompareShroomishSize
-	compare VAR_RESULT, COMPARE_SIZE_INCORRECT_SPECIES
-	goto_if_eq SootopolisCity_MonSizeRecordHouse_EventScript_NotShroomish
-	compare VAR_RESULT, COMPARE_SIZE_SMALLER
-	goto_if_eq SootopolisCity_MonSizeRecordHouse_EventScript_SmallShroomish
-	compare VAR_RESULT, COMPARE_SIZE_LARGER
-	goto_if_eq SootopolisCity_MonSizeRecordHouse_EventScript_BigShroomish
+	goto_if_eq VAR_RESULT, COMPARE_SIZE_INCORRECT_SPECIES, SootopolisCity_MonSizeRecordHouse_EventScript_NotShroomish
+	goto_if_eq VAR_RESULT, COMPARE_SIZE_SMALLER, SootopolisCity_MonSizeRecordHouse_EventScript_SmallShroomish
+	goto_if_eq VAR_RESULT, COMPARE_SIZE_LARGER, SootopolisCity_MonSizeRecordHouse_EventScript_BigShroomish
 	release
 	end
 
@@ -39,8 +35,7 @@ SootopolisCity_MonSizeRecordHouse_EventScript_SmallShroomish:: @ 815B45C
 SootopolisCity_MonSizeRecordHouse_EventScript_BigShroomish:: @ 815B466
 	msgbox SootopolisCity_MonSizeRecordHouse_Text_GoshMightBeBiggerThanBarboach, MSGBOX_DEFAULT
 	giveitem ITEM_ELIXIR
-	compare VAR_RESULT, FALSE
-	goto_if_eq SootopolisCity_MonSizeRecordHouse_EventScript_NoRoomForElixir1
+	goto_if_eq VAR_RESULT, FALSE, SootopolisCity_MonSizeRecordHouse_EventScript_NoRoomForElixir1
 	closemessage
 	release
 	end
@@ -58,15 +53,11 @@ SootopolisCity_MonSizeRecordHouse_EventScript_BarboachBrother:: @ 815B492
 	special ChoosePartyMon
 	waitstate
 	copyvar VAR_RESULT, VAR_0x8004
-	compare VAR_RESULT, PARTY_NOTHING_CHOSEN
-	goto_if_eq SootopolisCity_MonSizeRecordHouse_EventScript_CancelShowBarboach
+	goto_if_eq VAR_RESULT, PARTY_NOTHING_CHOSEN, SootopolisCity_MonSizeRecordHouse_EventScript_CancelShowBarboach
 	special CompareBarboachSize
-	compare VAR_RESULT, COMPARE_SIZE_INCORRECT_SPECIES
-	goto_if_eq SootopolisCity_MonSizeRecordHouse_EventScript_NotBarboach
-	compare VAR_RESULT, COMPARE_SIZE_SMALLER
-	goto_if_eq SootopolisCity_MonSizeRecordHouse_EventScript_SmallBarboach
-	compare VAR_RESULT, COMPARE_SIZE_LARGER
-	goto_if_eq SootopolisCity_MonSizeRecordHouse_EventScript_BigBarboach
+	goto_if_eq VAR_RESULT, COMPARE_SIZE_INCORRECT_SPECIES, SootopolisCity_MonSizeRecordHouse_EventScript_NotBarboach
+	goto_if_eq VAR_RESULT, COMPARE_SIZE_SMALLER, SootopolisCity_MonSizeRecordHouse_EventScript_SmallBarboach
+	goto_if_eq VAR_RESULT, COMPARE_SIZE_LARGER, SootopolisCity_MonSizeRecordHouse_EventScript_BigBarboach
 	release
 	end
 
@@ -88,8 +79,7 @@ SootopolisCity_MonSizeRecordHouse_EventScript_SmallBarboach:: @ 815B4ED
 SootopolisCity_MonSizeRecordHouse_EventScript_BigBarboach:: @ 815B4F7
 	msgbox SootopolisCity_MonSizeRecordHouse_Text_WowMightBeBiggerThanBarboach, MSGBOX_DEFAULT
 	giveitem ITEM_ELIXIR
-	compare VAR_RESULT, FALSE
-	goto_if_eq SootopolisCity_MonSizeRecordHouse_EventScript_NoRoomForElixir2
+	goto_if_eq VAR_RESULT, FALSE, SootopolisCity_MonSizeRecordHouse_EventScript_NoRoomForElixir2
 	closemessage
 	release
 	end
