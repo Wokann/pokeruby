@@ -6,8 +6,7 @@ MossdeepCity_GameCorner_1F_MapScripts:: @ 815AC52
 
 MossdeepCity_GameCorner_1F_MapScript1_OnLoad:: @ 815AC62
 	special ValidateEReaderTrainer
-	compare VAR_RESULT, TRUE
-	call_if_eq MossdeepCity_GameCorner_1F_EventScript_15AC71
+	call_if_eq VAR_RESULT, TRUE, MossdeepCity_GameCorner_1F_EventScript_15AC71
 	end
 
 MossdeepCity_GameCorner_1F_EventScript_15AC71:: @ 815AC71
@@ -17,10 +16,8 @@ MossdeepCity_GameCorner_1F_EventScript_15AC71:: @ 815AC71
 
 MossdeepCity_GameCorner_1F_MapScript1_OnTransition:: @ 815AC84
 	special ValidateEReaderTrainer
-	compare VAR_RESULT, FALSE
-	call_if_eq MossdeepCity_GameCorner_1F_EventScript_15AC9E
-	compare VAR_GAME_CORNER_STATE, 0
-	call_if_ne MossdeepCity_GameCorner_1F_EventScript_MoveOldManToDoor
+	call_if_eq VAR_RESULT, FALSE, MossdeepCity_GameCorner_1F_EventScript_15AC9E
+	call_if_ne VAR_GAME_CORNER_STATE, 0, MossdeepCity_GameCorner_1F_EventScript_MoveOldManToDoor
 	end
 
 MossdeepCity_GameCorner_1F_EventScript_15AC9E:: @ 815AC9E
@@ -42,19 +39,13 @@ MossdeepCity_GameCorner_1F_OnFrame:: @ 815ACBB
 
 MossdeepCity_GameCorner_1F_EventScript_OldManCommentOnBattle:: @ 815ACD5
 	lockall
-	applymovement LOCALID_PLAYER, MossdeepCity_GameCorner_1F_Movement_PlayerExitStairs
-	waitmovement LOCALID_NONE
-	applymovement LOCALID_MYSTERY_EVENTS_OLD_MAN, MossdeepCity_GameCorner_1F_Movement_OldManWalkBehindPlayer
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_PLAYER, MossdeepCity_GameCorner_1F_Movement_PlayerExitStairs
+	applywaitmovement LOCALID_MYSTERY_EVENTS_OLD_MAN, MossdeepCity_GameCorner_1F_Movement_OldManWalkBehindPlayer
 	copyobjectxytoperm LOCALID_MYSTERY_EVENTS_OLD_MAN
-	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterUp
-	waitmovement LOCALID_NONE
-	compare VAR_GAME_CORNER_STATE, 1
-	call_if_eq MossdeepCity_GameCorner_1F_EventScript_BattleWonComment
-	compare VAR_GAME_CORNER_STATE, 2
-	call_if_eq MossdeepCity_GameCorner_1F_EventScript_BattleLostComment
-	compare VAR_GAME_CORNER_STATE, 3
-	call_if_eq MossdeepCity_GameCorner_1F_EventScript_BattleTiedComment
+	applywaitmovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterUp
+	call_if_eq VAR_GAME_CORNER_STATE, 1, MossdeepCity_GameCorner_1F_EventScript_BattleWonComment
+	call_if_eq VAR_GAME_CORNER_STATE, 2, MossdeepCity_GameCorner_1F_EventScript_BattleLostComment
+	call_if_eq VAR_GAME_CORNER_STATE, 3, MossdeepCity_GameCorner_1F_EventScript_BattleTiedComment
 	special LoadPlayerParty
 	setvar VAR_GAME_CORNER_STATE, 0
 	releaseall
@@ -84,8 +75,7 @@ MossdeepCity_GameCorner_1F_Movement_OldManWalkBehindPlayer:: @ 815AD3F
 MossdeepCity_GameCorner_1F_EventScript_15AD42:: @ 815AD42
 	lock
 	faceplayer
-	compare VAR_TEMP_1, 1
-	goto_if_eq MossdeepCity_GameCorner_1F_EventScript_15AD59
+	goto_if_eq VAR_TEMP_1, 1, MossdeepCity_GameCorner_1F_EventScript_15AD59
 	msgbox RS_MysteryEventsHouse_Text_OldManGreeting, MSGBOX_DEFAULT
 	release
 	end
@@ -94,29 +84,22 @@ MossdeepCity_GameCorner_1F_EventScript_15AD59:: @ 815AD59
 	special SavePlayerParty
 	special BufferEReaderTrainerName
 	msgbox RS_MysteryEventsHouse_Text_ChallengeVisitingTrainer, MSGBOX_YESNO
-	compare VAR_RESULT, NO
-	goto_if_eq MossdeepCity_GameCorner_1F_EventScript_DeclineBattle
+	goto_if_eq VAR_RESULT, NO, MossdeepCity_GameCorner_1F_EventScript_DeclineBattle
 	call MossdeepCity_GameCorner_1F_EventScript_15ADF5
-	compare VAR_RESULT, 0
-	goto_if_eq MossdeepCity_GameCorner_1F_EventScript_DeclineBattle
+	goto_if_eq VAR_RESULT, 0, MossdeepCity_GameCorner_1F_EventScript_DeclineBattle
 	msgbox RS_MysteryEventsHouse_Text_SaveYourProgress, MSGBOX_YESNO
-	compare VAR_RESULT, NO
-	call_if_eq MossdeepCity_GameCorner_1F_EventScript_DeclineBattle
+	call_if_eq VAR_RESULT, NO, MossdeepCity_GameCorner_1F_EventScript_DeclineBattle
 	special LoadPlayerParty
 	call Common_EventScript_SaveGame
-	compare VAR_RESULT, FALSE
-	goto_if_eq MossdeepCity_GameCorner_1F_EventScript_DeclineBattle
+	goto_if_eq VAR_RESULT, FALSE, MossdeepCity_GameCorner_1F_EventScript_DeclineBattle
 	erasebox 0, 0, 15, 10
 	special SavePlayerParty
 	special ReducePlayerPartyToSelectedMons
 	msgbox RS_MysteryEventsHouse_Text_HopeToSeeAGoodMatch, MSGBOX_DEFAULT
 	closemessage
-	compare VAR_FACING, DIR_NORTH
-	call_if_eq MossdeepCity_GameCorner_1F_EventScript_EnterBasementNorth
-	compare VAR_FACING, DIR_EAST
-	call_if_eq MossdeepCity_GameCorner_1F_EventScript_EnterBasementEast
-	compare VAR_FACING, DIR_WEST
-	call_if_eq MossdeepCity_GameCorner_1F_EventScript_EnterBasementWest
+	call_if_eq VAR_FACING, DIR_NORTH, MossdeepCity_GameCorner_1F_EventScript_EnterBasementNorth
+	call_if_eq VAR_FACING, DIR_EAST, MossdeepCity_GameCorner_1F_EventScript_EnterBasementEast
+	call_if_eq VAR_FACING, DIR_WEST, MossdeepCity_GameCorner_1F_EventScript_EnterBasementWest
 	warp MAP_MOSSDEEP_CITY_GAME_CORNER_B1F, WARP_ID_NONE, 3, 1
 	waitstate
 	release

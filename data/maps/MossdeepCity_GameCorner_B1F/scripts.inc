@@ -13,8 +13,7 @@ MossdeepCity_GameCorner_B1F_OnFrame:: @ 815AE64
 
 MossdeepCity_GameCorner_B1F_EventScript_15AE6E:: @ 815AE6E
 	lockall
-	applymovement LOCALID_PLAYER, MossdeepCity_GameCorner_B1F_Movement_PlayerEnterBasement
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_PLAYER, MossdeepCity_GameCorner_B1F_Movement_PlayerEnterBasement
 	special CopyEReaderTrainerGreeting
 	msgbox gStringVar4, MSGBOX_DEFAULT
 	closemessage
@@ -22,16 +21,12 @@ MossdeepCity_GameCorner_B1F_EventScript_15AE6E:: @ 815AE6E
 	setvar VAR_0x8005, 0
 	special DoSpecialTrainerBattle
 	waitstate
-	compare VAR_RESULT, B_OUTCOME_DREW
-	call_if_eq MossdeepCity_GameCorner_B1F_EventScript_BattleTie
-	compare VAR_RESULT, B_OUTCOME_WON
-	call_if_eq MossdeepCity_GameCorner_B1F_EventScript_BattleWon
-	compare VAR_RESULT, B_OUTCOME_LOST
-	call_if_eq MossdeepCity_GameCorner_B1F_EventScript_BattleLost
+	call_if_eq VAR_RESULT, B_OUTCOME_DREW, MossdeepCity_GameCorner_B1F_EventScript_BattleTie
+	call_if_eq VAR_RESULT, B_OUTCOME_WON, MossdeepCity_GameCorner_B1F_EventScript_BattleWon
+	call_if_eq VAR_RESULT, B_OUTCOME_LOST, MossdeepCity_GameCorner_B1F_EventScript_BattleLost
 	closemessage
 	special HealPlayerParty
-	applymovement LOCALID_PLAYER, MossdeepCity_GameCorner_B1F_Movement_PlayerExitBasement
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_PLAYER, MossdeepCity_GameCorner_B1F_Movement_PlayerExitBasement
 	special LoadPlayerParty
 	setvar VAR_TEMP_1, 1
 	warp MAP_MOSSDEEP_CITY_GAME_CORNER_1F, WARP_ID_NONE, 3, 1
