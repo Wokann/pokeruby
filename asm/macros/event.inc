@@ -1092,11 +1092,13 @@
 	.byte \disable
 	.endm
 
-	@ Spawns a secondary box showing how much money the player has.
-	.macro showmoneybox x:req, y:req
+	@ Creates a window showing how much money the player has.
+	@ If 'disable' is set to anything but 0 then this command does nothing.
+	.macro showmoneybox x:req, y:req, disable=0
 	.byte SCR_OP_SHOWMONEYBOX
 	.byte \x
 	.byte \y
+	.byte \disable
 	.endm
 
 	@ Hides the secondary box spawned by showmoney.
@@ -1106,11 +1108,13 @@
 	.byte \y
 	.endm
 
-	@ Updates the secondary box spawned by showmoney. Consumes but does not use arguments.
-	.macro updatemoneybox x:req, y:req
+	@ Updates the window created by showmoneybox using x and y.
+	@ If 'disable' is set to anything but 0 then this command does nothing.
+	.macro updatemoneybox x:req, y:req, disable=0
 	.byte SCR_OP_UPDATEMONEYBOX
 	.byte \x
 	.byte \y
+	.byte \disable
 	.endm
 
 	@ Gets the price reduction for the index given. In FireRed, this command is a nop.

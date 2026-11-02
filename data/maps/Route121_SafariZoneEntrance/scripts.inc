@@ -50,7 +50,6 @@ Route121_SafariZoneEntrance_EventScript_EntranceCounterTrigger:: @ 815C383
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterUp
 	waitmovement LOCALID_NONE
 	showmoneybox 0, 0
-	nop
 	msgbox Route121_SafariZoneEntrance_Text_WouldYouLikeToPlay, MSGBOX_YESNO
 	compare VAR_RESULT, YES
 	goto_if_eq Route121_SafariZoneEntrance_EventScript_TryEnterSafariZone
@@ -69,7 +68,6 @@ Route121_SafariZoneEntrance_EventScript_TryEnterSafariZone:: @ 815C3B3
 	msgbox Route121_SafariZoneEntrance_Text_ThatWillBe500Please, MSGBOX_DEFAULT
 	removemoney 500, FALSE
 	updatemoneybox 0, 0
-	nop
 	msgbox Route121_SafariZoneEntrance_Text_HereAreYourSafariBalls, MSGBOX_DEFAULT
 	playfanfare MUS_OBTAIN_ITEM
 	message Route121_SafariZoneEntrance_Text_Received30SafariBalls

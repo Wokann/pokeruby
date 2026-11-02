@@ -38,7 +38,6 @@ Route109_SeashoreHouse_EventScript_BagFull:: @ 8160E2C
 
 Route109_SeashoreHouse_EventScript_AlreadyReceivedSodaPop:: @ 8160E36
 	showmoneybox 0, 0
-	nop
 	msgbox Route109_SeashoreHouse_Text_WantToBuySodaPop, MSGBOX_YESNO
 	compare VAR_RESULT, YES
 	goto_if_eq Route109_SeashoreHouse_EventScript_BuySodaPop
@@ -57,7 +56,6 @@ Route109_SeashoreHouse_EventScript_BuySodaPop:: @ 8160E5A
 	msgbox Route109_SeashoreHouse_Text_HereYouGo, MSGBOX_DEFAULT
 	removemoney 300, FALSE
 	updatemoneybox 0, 0
-	nop
 	giveitem ITEM_SODA_POP
 	hidemoneybox 0, 0
 	release

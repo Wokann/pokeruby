@@ -21,7 +21,6 @@ MauvilleCity_GameCorner_EventScript_CoinsClerk:: @ 8156A34
 	message MauvilleCity_GameCorner_Text_WereYouLookingForCoins
 	waitmessage
 	showmoneybox 0, 0
-	nop
 	showcoinsbox 0, 5
 	goto MauvilleCity_GameCorner_EventScript_ChooseCoinsDefault50
 
@@ -51,7 +50,6 @@ MauvilleCity_GameCorner_EventScript_Buy50Coins:: @ 8156AAE
 	addcoins 50
 	removemoney COINS_PRICE_50, FALSE
 	updatemoneybox 0, 0
-	nop
 	updatecoinsbox 0, 5
 	playse SE_SHOP
 	msgbox MauvilleCity_GameCorner_Text_ThankYouHereAreYourCoins, MSGBOX_DEFAULT
@@ -68,7 +66,6 @@ MauvilleCity_GameCorner_EventScript_Buy500Coins:: @ 8156AF0
 	addcoins 500
 	removemoney COINS_PRICE_500, FALSE
 	updatemoneybox 0, 0
-	nop
 	updatecoinsbox 0, 5
 	playse SE_SHOP
 	msgbox MauvilleCity_GameCorner_Text_ThankYouHereAreYourCoins, MSGBOX_DEFAULT

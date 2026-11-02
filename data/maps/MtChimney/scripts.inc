@@ -16,7 +16,6 @@ MtChimney_EventScript_LavaCookieLady:: @ 815CF95
 	lock
 	faceplayer
 	showmoneybox 0, 0
-	nop
 	msgbox MtChimney_Text_LavaCookiesJust200, MSGBOX_YESNO
 	compare VAR_RESULT, NO
 	goto_if_eq MtChimney_EventScript_DeclineLavaCookie
@@ -43,7 +42,6 @@ MtChimney_EventScript_BagIsFull:: @ 815CFF3
 MtChimney_EventScript_RemoveMoney:: @ 815D000
 	removemoney 200, FALSE
 	updatemoneybox 0, 0
-	nop
 	return
 
 MtChimney_EventScript_DeclineLavaCookie:: @ 815D00B
