@@ -6,8 +6,7 @@ Route110_TrickHouseEnd_MapScripts:: @ 8161936
 	.byte 0
 
 Route110_TrickHouseEnd_OnResume:: @ 816194B
-	compare VAR_TEMP_1, 1
-	call_if_eq Route110_TrickHouseEnd_EventScript_SetDoorClosedMetatile
+	call_if_eq VAR_TEMP_1, 1, Route110_TrickHouseEnd_EventScript_SetDoorClosedMetatile
 	end
 
 Route110_TrickHouseEnd_OnTransition:: @ 8161957
@@ -61,8 +60,7 @@ Route110_TrickHouseEnd_EventScript_CompletedPuzzle1:: @ 8161A0B
 	msgbox Route110_TrickHouseEnd_Text_YouHaveEarnedThisReward, MSGBOX_DEFAULT
 	setvar VAR_TRICK_HOUSE_PRIZE_PICKUP, 0
 	giveitem ITEM_RARE_CANDY
-	compare VAR_RESULT, FALSE
-	call_if_eq Route110_TrickHouseEnd_EventScript_BagFull
+	call_if_eq VAR_RESULT, FALSE, Route110_TrickHouseEnd_EventScript_BagFull
 	msgbox Route110_TrickHouseEnd_Text_MakeNewTricksToStumpYou, MSGBOX_DEFAULT
 	closemessage
 	call Route110_TrickHouseEnd_EventScript_TrickMasterExit
@@ -74,8 +72,7 @@ Route110_TrickHouseEnd_EventScript_CompletedPuzzle2:: @ 8161A47
 	msgbox Route110_TrickHouseEnd_Text_YouHaveEarnedThisReward, MSGBOX_DEFAULT
 	setvar VAR_TRICK_HOUSE_PRIZE_PICKUP, 0
 	giveitem ITEM_TIMER_BALL
-	compare VAR_RESULT, FALSE
-	call_if_eq Route110_TrickHouseEnd_EventScript_BagFull
+	call_if_eq VAR_RESULT, FALSE, Route110_TrickHouseEnd_EventScript_BagFull
 	msgbox Route110_TrickHouseEnd_Text_MakeNewTricksToStumpYou, MSGBOX_DEFAULT
 	closemessage
 	call Route110_TrickHouseEnd_EventScript_TrickMasterExit
@@ -87,8 +84,7 @@ Route110_TrickHouseEnd_EventScript_CompletedPuzzle3:: @ 8161A83
 	msgbox Route110_TrickHouseEnd_Text_YouHaveEarnedThisReward, MSGBOX_DEFAULT
 	setvar VAR_TRICK_HOUSE_PRIZE_PICKUP, 0
 	giveitem ITEM_HARD_STONE
-	compare VAR_RESULT, FALSE
-	call_if_eq Route110_TrickHouseEnd_EventScript_BagFull
+	call_if_eq VAR_RESULT, FALSE, Route110_TrickHouseEnd_EventScript_BagFull
 	msgbox Route110_TrickHouseEnd_Text_MakeNewTricksToStumpYou, MSGBOX_DEFAULT
 	closemessage
 	call Route110_TrickHouseEnd_EventScript_TrickMasterExit
@@ -100,8 +96,7 @@ Route110_TrickHouseEnd_EventScript_CompletedPuzzle4:: @ 8161ABF
 	msgbox Route110_TrickHouseEnd_Text_YouHaveEarnedThisReward, MSGBOX_DEFAULT
 	setvar VAR_TRICK_HOUSE_PRIZE_PICKUP, 0
 	giveitem ITEM_SMOKE_BALL
-	compare VAR_RESULT, FALSE
-	call_if_eq Route110_TrickHouseEnd_EventScript_BagFull
+	call_if_eq VAR_RESULT, FALSE, Route110_TrickHouseEnd_EventScript_BagFull
 	msgbox Route110_TrickHouseEnd_Text_MakeNewTricksToStumpYou, MSGBOX_DEFAULT
 	closemessage
 	call Route110_TrickHouseEnd_EventScript_TrickMasterExit
@@ -113,8 +108,7 @@ Route110_TrickHouseEnd_EventScript_CompletedPuzzle5:: @ 8161AFB
 	msgbox Route110_TrickHouseEnd_Text_YouHaveEarnedThisReward, MSGBOX_DEFAULT
 	setvar VAR_TRICK_HOUSE_PRIZE_PICKUP, 0
 	giveitem ITEM_TM_TAUNT
-	compare VAR_RESULT, FALSE
-	call_if_eq Route110_TrickHouseEnd_EventScript_BagFull
+	call_if_eq VAR_RESULT, FALSE, Route110_TrickHouseEnd_EventScript_BagFull
 	msgbox Route110_TrickHouseEnd_Text_MakeNewTricksToStumpYou, MSGBOX_DEFAULT
 	closemessage
 	call Route110_TrickHouseEnd_EventScript_TrickMasterExit
@@ -126,8 +120,7 @@ Route110_TrickHouseEnd_EventScript_CompletedPuzzle6:: @ 8161B37
 	msgbox Route110_TrickHouseEnd_Text_YouHaveEarnedThisReward, MSGBOX_DEFAULT
 	setvar VAR_TRICK_HOUSE_PRIZE_PICKUP, 0
 	giveitem ITEM_MAGNET
-	compare VAR_RESULT, FALSE
-	call_if_eq Route110_TrickHouseEnd_EventScript_BagFull
+	call_if_eq VAR_RESULT, FALSE, Route110_TrickHouseEnd_EventScript_BagFull
 	msgbox Route110_TrickHouseEnd_Text_MakeNewTricksToStumpYou, MSGBOX_DEFAULT
 	closemessage
 	call Route110_TrickHouseEnd_EventScript_TrickMasterExit
@@ -139,8 +132,7 @@ Route110_TrickHouseEnd_EventScript_CompletedPuzzle7:: @ 8161B73
 	msgbox Route110_TrickHouseEnd_Text_YouHaveEarnedThisReward, MSGBOX_DEFAULT
 	setvar VAR_TRICK_HOUSE_PRIZE_PICKUP, 0
 	giveitem ITEM_PP_MAX
-	compare VAR_RESULT, FALSE
-	call_if_eq Route110_TrickHouseEnd_EventScript_BagFull
+	call_if_eq VAR_RESULT, FALSE, Route110_TrickHouseEnd_EventScript_BagFull
 	msgbox Route110_TrickHouseEnd_Text_MakeNewTricksToStumpYou, MSGBOX_DEFAULT
 	closemessage
 	call Route110_TrickHouseEnd_EventScript_TrickMasterExit
@@ -150,19 +142,14 @@ Route110_TrickHouseEnd_EventScript_CompletedPuzzle7:: @ 8161B73
 Route110_TrickHouseEnd_EventScript_CompletedPuzzle8:: @ 8161BAF
 	msgbox Route110_TrickHouseEnd_Text_AllNightPolishingFloors, MSGBOX_DEFAULT
 	closemessage
-	compare VAR_FACING, DIR_SOUTH
-	call_if_eq Route110_TrickHouseEnd_EventScript_TrickMasterFaceAwaySouth
-	compare VAR_FACING, DIR_NORTH
-	call_if_eq Route110_TrickHouseEnd_EventScript_TrickMasterFaceAwayNorth
-	compare VAR_FACING, DIR_WEST
-	call_if_eq Route110_TrickHouseEnd_EventScript_TrickMasterFaceAwayWest
-	compare VAR_FACING, DIR_EAST
-	call_if_eq Route110_TrickHouseEnd_EventScript_TrickMasterFaceAwayEast
+	call_if_eq VAR_FACING, DIR_SOUTH, Route110_TrickHouseEnd_EventScript_TrickMasterFaceAwaySouth
+	call_if_eq VAR_FACING, DIR_NORTH, Route110_TrickHouseEnd_EventScript_TrickMasterFaceAwayNorth
+	call_if_eq VAR_FACING, DIR_WEST, Route110_TrickHouseEnd_EventScript_TrickMasterFaceAwayWest
+	call_if_eq VAR_FACING, DIR_EAST, Route110_TrickHouseEnd_EventScript_TrickMasterFaceAwayEast
 	delay 30
 	msgbox Route110_TrickHouseEnd_Text_FountainOfIdeasRunDry, MSGBOX_DEFAULT
 	closemessage
-	applymovement LOCALID_TRICK_MASTER_END, Common_Movement_FacePlayer
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_TRICK_MASTER_END, Common_Movement_FacePlayer
 	delay 30
 	msgbox Route110_TrickHouseEnd_Text_DefeatedMeTakeTent, MSGBOX_DEFAULT
 	setvar VAR_TRICK_HOUSE_PRIZE_PICKUP, 0
@@ -171,8 +158,7 @@ Route110_TrickHouseEnd_EventScript_CompletedPuzzle8:: @ 8161BAF
 	.else
 	givedecoration DECOR_RED_TENT
 	.endc
-	compare VAR_RESULT, FALSE
-	call_if_eq Route110_TrickHouseEnd_EventScript_NoRoomForTent
+	call_if_eq VAR_RESULT, FALSE, Route110_TrickHouseEnd_EventScript_NoRoomForTent
 	msgbox Route110_TrickHouseEnd_Text_LeavingOnJourney, MSGBOX_DEFAULT
 	call Route110_TrickHouseEnd_EventScript_TrickMasterExit
 	special ResetTrickHouseNuggetFlag
@@ -180,11 +166,9 @@ Route110_TrickHouseEnd_EventScript_CompletedPuzzle8:: @ 8161BAF
 	end
 
 Route110_TrickHouseEnd_EventScript_TrickMasterExit:: @ 8161C2E
-	applymovement LOCALID_TRICK_MASTER_END, Route110_TrickHouse_Movement_TrickMasterSpin
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_TRICK_MASTER_END, Route110_TrickHouse_Movement_TrickMasterSpin
 	playse SE_M_EXPLOSION
-	applymovement LOCALID_TRICK_MASTER_END, Route110_TrickHouse_Movement_TrickMasterJumpAway
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_TRICK_MASTER_END, Route110_TrickHouse_Movement_TrickMasterJumpAway
 	removeobject LOCALID_TRICK_MASTER_END
 	addvar VAR_TRICK_HOUSE_ROOMS_COMPLETED, 1
 	return
@@ -202,41 +186,33 @@ Route110_TrickHouseEnd_EventScript_NoRoomForTent:: @ 8161C61
 	return
 
 Route110_TrickHouseEnd_EventScript_TrickMasterFaceAwaySouth:: @ 8161C74
-	applymovement LOCALID_TRICK_MASTER_END, Common_Movement_WalkInPlaceFasterDown
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_TRICK_MASTER_END, Common_Movement_WalkInPlaceFasterDown
 	return
 
 Route110_TrickHouseEnd_EventScript_TrickMasterFaceAwayNorth:: @ 8161C7F
-	applymovement LOCALID_TRICK_MASTER_END, Common_Movement_WalkInPlaceFasterUp
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_TRICK_MASTER_END, Common_Movement_WalkInPlaceFasterUp
 	return
 
 Route110_TrickHouseEnd_EventScript_TrickMasterFaceAwayWest:: @ 8161C8A
-	applymovement LOCALID_TRICK_MASTER_END, Common_Movement_WalkInPlaceFasterLeft
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_TRICK_MASTER_END, Common_Movement_WalkInPlaceFasterLeft
 	return
 
 Route110_TrickHouseEnd_EventScript_TrickMasterFaceAwayEast:: @ 8161C95
-	applymovement LOCALID_TRICK_MASTER_END, Common_Movement_WalkInPlaceFasterRight
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_TRICK_MASTER_END, Common_Movement_WalkInPlaceFasterRight
 	return
 
 Route110_TrickHouseEnd_EventScript_TrickMasterExitTrigger:: @ 8161CA0
 	lockall
 	turnobject LOCALID_TRICK_MASTER_END, DIR_WEST
 	playse SE_PIN
-	applymovement LOCALID_TRICK_MASTER_END, Common_Movement_ExclamationMark
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_TRICK_MASTER_END, Common_Movement_ExclamationMark
 	delay 20
-	applymovement LOCALID_TRICK_MASTER_END, Route110_TrickHouseEnd_Movement_TrickMasterSurprise
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_TRICK_MASTER_END, Route110_TrickHouseEnd_Movement_TrickMasterSurprise
 	playse SE_M_EXPLOSION
-	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterDown
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterDown
 	msgbox Route110_TrickHouseEnd_Text_YoureIgnoringMe, MSGBOX_DEFAULT
 	closemessage
-	applymovement LOCALID_PLAYER, Route110_TrickHouseEnd_Movement_KeepPlayerInRoom
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_PLAYER, Route110_TrickHouseEnd_Movement_KeepPlayerInRoom
 	delay 4
 	turnobject LOCALID_TRICK_MASTER_END, DIR_EAST
 	releaseall

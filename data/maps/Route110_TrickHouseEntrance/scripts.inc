@@ -6,18 +6,12 @@ Route110_TrickHouseEntrance_MapScripts:: @ 8160F2B
 
 Route110_TrickHouseEntrance_OnTransition:: @ 8160F3B
 	setflag FLAG_LANDMARK_TRICK_HOUSE
-	compare VAR_TRICK_HOUSE_ENTER_FROM_CORRIDOR, 1
-	goto_if_eq Route110_TrickHouseEntrance_EventScript_EnterFromCorridor
-	compare VAR_TRICK_HOUSE_PRIZE_PICKUP, 1
-	goto_if_eq Route110_TrickHouseEntrance_EventScript_SetReadyToGiveReward
-	compare VAR_TRICK_HOUSE_FOUND_TRICK_MASTER, 1
-	goto_if_eq Route110_TrickHouseEntrance_EventScript_MoveTrickMasterToDoor
-	compare VAR_TRICK_HOUSE_ENTRANCE_STATE, 5
-	call_if_eq Route110_TrickHouseEntrance_EventScript_CheckReadyForNextPuzzle
-	compare VAR_TRICK_HOUSE_ENTRANCE_STATE, 3
-	call_if_eq Route110_TrickHouseEntrance_EventScript_CheckReadyForNextPuzzle
-	compare VAR_TRICK_HOUSE_ENTRANCE_STATE, 0
-	call_if_eq Route110_TrickHouseEntrance_EventScript_CheckReadyForNextPuzzle
+	goto_if_eq VAR_TRICK_HOUSE_ENTER_FROM_CORRIDOR, 1, Route110_TrickHouseEntrance_EventScript_EnterFromCorridor
+	goto_if_eq VAR_TRICK_HOUSE_PRIZE_PICKUP, 1, Route110_TrickHouseEntrance_EventScript_SetReadyToGiveReward
+	goto_if_eq VAR_TRICK_HOUSE_FOUND_TRICK_MASTER, 1, Route110_TrickHouseEntrance_EventScript_MoveTrickMasterToDoor
+	call_if_eq VAR_TRICK_HOUSE_ENTRANCE_STATE, 5, Route110_TrickHouseEntrance_EventScript_CheckReadyForNextPuzzle
+	call_if_eq VAR_TRICK_HOUSE_ENTRANCE_STATE, 3, Route110_TrickHouseEntrance_EventScript_CheckReadyForNextPuzzle
+	call_if_eq VAR_TRICK_HOUSE_ENTRANCE_STATE, 0, Route110_TrickHouseEntrance_EventScript_CheckReadyForNextPuzzle
 	switch VAR_TRICK_HOUSE_ENTRANCE_STATE
 	case 0, Route110_TrickHouseEntrance_EventScript_ReadyBeingWatchedTrigger
 	case 1, Route110_TrickHouseEntrance_EventScript_SetNotBeingWatched1
@@ -27,8 +21,7 @@ Route110_TrickHouseEntrance_OnTransition:: @ 8160F3B
 
 Route110_TrickHouseEntrance_EventScript_SetReadyToGiveReward:: @ 8160FB2
 	setvar VAR_TRICK_HOUSE_BEING_WATCHED_STATE, 1
-	compare VAR_TRICK_HOUSE_ROOMS_COMPLETED, 8
-	goto_if_eq Route110_TrickHouseEntrance_EventScript_ReadyToGiveTentReward
+	goto_if_eq VAR_TRICK_HOUSE_ROOMS_COMPLETED, 8, Route110_TrickHouseEntrance_EventScript_ReadyToGiveTentReward
 	setvar VAR_TRICK_HOUSE_ENTRANCE_STATE, 2
 	end
 
@@ -44,22 +37,14 @@ Route110_TrickHouseEntrance_EventScript_EnterFromCorridor:: @ 8160FCE
 
 Route110_TrickHouseEntrance_EventScript_CheckReadyForNextPuzzle:: @ 8160FDE
 	setvar VAR_TRICK_HOUSE_ENTRANCE_STATE, 0
-	compare VAR_TRICK_HOUSE_ROOMS_COMPLETED, 1
-	call_if_eq Route110_TrickHouseEntrance_EventScript_CheckReadyForPuzzle2
-	compare VAR_TRICK_HOUSE_ROOMS_COMPLETED, 2
-	call_if_eq Route110_TrickHouseEntrance_EventScript_CheckReadyForPuzzle3
-	compare VAR_TRICK_HOUSE_ROOMS_COMPLETED, 3
-	call_if_eq Route110_TrickHouseEntrance_EventScript_CheckReadyForPuzzle4
-	compare VAR_TRICK_HOUSE_ROOMS_COMPLETED, 4
-	call_if_eq Route110_TrickHouseEntrance_EventScript_CheckReadyForPuzzle5
-	compare VAR_TRICK_HOUSE_ROOMS_COMPLETED, 5
-	call_if_eq Route110_TrickHouseEntrance_EventScript_CheckReadyForPuzzle6
-	compare VAR_TRICK_HOUSE_ROOMS_COMPLETED, 6
-	call_if_eq Route110_TrickHouseEntrance_EventScript_CheckReadyForPuzzle7
-	compare VAR_TRICK_HOUSE_ROOMS_COMPLETED, 7
-	call_if_eq Route110_TrickHouseEntrance_EventScript_CheckReadyForPuzzle8
-	compare VAR_TRICK_HOUSE_ROOMS_COMPLETED, 8
-	call_if_eq Route110_TrickHouseEntrance_EventScript_FinishedPuzzles
+	call_if_eq VAR_TRICK_HOUSE_ROOMS_COMPLETED, 1, Route110_TrickHouseEntrance_EventScript_CheckReadyForPuzzle2
+	call_if_eq VAR_TRICK_HOUSE_ROOMS_COMPLETED, 2, Route110_TrickHouseEntrance_EventScript_CheckReadyForPuzzle3
+	call_if_eq VAR_TRICK_HOUSE_ROOMS_COMPLETED, 3, Route110_TrickHouseEntrance_EventScript_CheckReadyForPuzzle4
+	call_if_eq VAR_TRICK_HOUSE_ROOMS_COMPLETED, 4, Route110_TrickHouseEntrance_EventScript_CheckReadyForPuzzle5
+	call_if_eq VAR_TRICK_HOUSE_ROOMS_COMPLETED, 5, Route110_TrickHouseEntrance_EventScript_CheckReadyForPuzzle6
+	call_if_eq VAR_TRICK_HOUSE_ROOMS_COMPLETED, 6, Route110_TrickHouseEntrance_EventScript_CheckReadyForPuzzle7
+	call_if_eq VAR_TRICK_HOUSE_ROOMS_COMPLETED, 7, Route110_TrickHouseEntrance_EventScript_CheckReadyForPuzzle8
+	call_if_eq VAR_TRICK_HOUSE_ROOMS_COMPLETED, 8, Route110_TrickHouseEntrance_EventScript_FinishedPuzzles
 	return
 
 Route110_TrickHouseEntrance_EventScript_CheckReadyForPuzzle2:: @ 816103C
@@ -206,16 +191,13 @@ Route110_TrickHouseEntrance_OnFrame:: @ 81611CD
 Route110_TrickHouseEntrance_EventScript_BeginChallenge:: @ 81611D7
 	lockall
 	delay 20
-	compare VAR_TRICK_HOUSE_ROOMS_COMPLETED, 0
-	call_if_eq Route110_TrickHouseEntrance_EventScript_MeetTrickMaster
+	call_if_eq VAR_TRICK_HOUSE_ROOMS_COMPLETED, 0, Route110_TrickHouseEntrance_EventScript_MeetTrickMaster
 	msgbox Route110_TrickHouseEntrance_Text_ComeToChallengeTrickHouse, MSGBOX_DEFAULT
 	closemessage
 	delay 20
-	applymovement LOCALID_TRICK_MASTER, Route110_TrickHouse_Movement_TrickMasterSpin
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_TRICK_MASTER, Route110_TrickHouse_Movement_TrickMasterSpin
 	playse SE_M_EXPLOSION
-	applymovement LOCALID_TRICK_MASTER, Route110_TrickHouse_Movement_TrickMasterJumpAway
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_TRICK_MASTER, Route110_TrickHouse_Movement_TrickMasterJumpAway
 	removeobject LOCALID_TRICK_MASTER
 	setvar VAR_TRICK_HOUSE_ENTRANCE_STATE, 1
 	setvar VAR_TRICK_HOUSE_FOUND_TRICK_MASTER, 0
@@ -237,26 +219,16 @@ Route110_TrickHouseEntrance_EventScript_TrickMaster:: @ 816121A
 
 Route110_TrickHouseEntrance_EventScript_FoundTrickMaster:: @ 816124D
 	playse SE_PIN
-	applymovement LOCALID_PLAYER, Common_Movement_ExclamationMark
-	waitmovement LOCALID_NONE
-	applymovement LOCALID_PLAYER, Common_Movement_Delay48
-	waitmovement LOCALID_NONE
-	compare VAR_TRICK_HOUSE_ROOMS_COMPLETED, 0
-	call_if_eq Route110_TrickHouseEntrance_EventScript_FoundBeneathDesk
-	compare VAR_TRICK_HOUSE_ROOMS_COMPLETED, 1
-	call_if_eq Route110_TrickHouseEntrance_EventScript_FoundBehindTree
-	compare VAR_TRICK_HOUSE_ROOMS_COMPLETED, 2
-	call_if_eq Route110_TrickHouseEntrance_EventScript_FoundInDresser
-	compare VAR_TRICK_HOUSE_ROOMS_COMPLETED, 3
-	call_if_eq Route110_TrickHouseEntrance_EventScript_FoundBeyondWindow
-	compare VAR_TRICK_HOUSE_ROOMS_COMPLETED, 4
-	call_if_eq Route110_TrickHouseEntrance_EventScript_FoundInPlanter
-	compare VAR_TRICK_HOUSE_ROOMS_COMPLETED, 5
-	call_if_eq Route110_TrickHouseEntrance_EventScript_FoundInCupboard
-	compare VAR_TRICK_HOUSE_ROOMS_COMPLETED, 6
-	call_if_eq Route110_TrickHouseEntrance_EventScript_FoundBehindWindow
-	compare VAR_TRICK_HOUSE_ROOMS_COMPLETED, 7
-	call_if_eq Route110_TrickHouseEntrance_EventScript_FoundBeneathCushion
+	applywaitmovement LOCALID_PLAYER, Common_Movement_ExclamationMark
+	applywaitmovement LOCALID_PLAYER, Common_Movement_Delay48
+	call_if_eq VAR_TRICK_HOUSE_ROOMS_COMPLETED, 0, Route110_TrickHouseEntrance_EventScript_FoundBeneathDesk
+	call_if_eq VAR_TRICK_HOUSE_ROOMS_COMPLETED, 1, Route110_TrickHouseEntrance_EventScript_FoundBehindTree
+	call_if_eq VAR_TRICK_HOUSE_ROOMS_COMPLETED, 2, Route110_TrickHouseEntrance_EventScript_FoundInDresser
+	call_if_eq VAR_TRICK_HOUSE_ROOMS_COMPLETED, 3, Route110_TrickHouseEntrance_EventScript_FoundBeyondWindow
+	call_if_eq VAR_TRICK_HOUSE_ROOMS_COMPLETED, 4, Route110_TrickHouseEntrance_EventScript_FoundInPlanter
+	call_if_eq VAR_TRICK_HOUSE_ROOMS_COMPLETED, 5, Route110_TrickHouseEntrance_EventScript_FoundInCupboard
+	call_if_eq VAR_TRICK_HOUSE_ROOMS_COMPLETED, 6, Route110_TrickHouseEntrance_EventScript_FoundBehindWindow
+	call_if_eq VAR_TRICK_HOUSE_ROOMS_COMPLETED, 7, Route110_TrickHouseEntrance_EventScript_FoundBeneathCushion
 	closemessage
 	setvar VAR_TRICK_HOUSE_FOUND_TRICK_MASTER, 1
 	warp MAP_ROUTE110_TRICK_HOUSE_ENTRANCE, WARP_ID_NONE, 6, 2
@@ -325,105 +297,79 @@ Route110_TrickHouseEntrance_EventScript_MeetTrickMaster:: @ 8161327
 Route110_TrickHouseEntrance_EventScript_StillMakingPuzzle:: @ 8161330
 	msgbox Route110_TrickHouseEntrance_Text_NextTimeUseThisTrick, MSGBOX_DEFAULT
 	closemessage
-	applymovement LOCALID_TRICK_MASTER, Common_Movement_FacePlayer
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_TRICK_MASTER, Common_Movement_FacePlayer
 	playse SE_PIN
-	applymovement LOCALID_TRICK_MASTER, Common_Movement_ExclamationMark
-	waitmovement LOCALID_NONE
-	applymovement LOCALID_TRICK_MASTER, Common_Movement_Delay48
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_TRICK_MASTER, Common_Movement_ExclamationMark
+	applywaitmovement LOCALID_TRICK_MASTER, Common_Movement_Delay48
 	msgbox Route110_TrickHouseEntrance_Text_InMidstOfDevisingNewChallenges, MSGBOX_DEFAULT
-	applymovement LOCALID_TRICK_MASTER, Common_Movement_WalkInPlaceFasterUp
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_TRICK_MASTER, Common_Movement_WalkInPlaceFasterUp
 	releaseall
 	end
 
 Route110_TrickHouseEntrance_EventScript_GiveReward:: @ 816136E
-	applymovement LOCALID_TRICK_MASTER, Common_Movement_FacePlayer
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_TRICK_MASTER, Common_Movement_FacePlayer
 	msgbox Route110_TrickHouseEntrance_Text_YoureHereToAcceptReward, MSGBOX_DEFAULT
-	compare VAR_TRICK_HOUSE_ROOMS_COMPLETED, 1
-	goto_if_eq Route110_TrickHouseEntrance_EventScript_GivePuzzle1Reward
-	compare VAR_TRICK_HOUSE_ROOMS_COMPLETED, 2
-	goto_if_eq Route110_TrickHouseEntrance_EventScript_GivePuzzle2Reward
-	compare VAR_TRICK_HOUSE_ROOMS_COMPLETED, 3
-	goto_if_eq Route110_TrickHouseEntrance_EventScript_GivePuzzle3Reward
-	compare VAR_TRICK_HOUSE_ROOMS_COMPLETED, 4
-	goto_if_eq Route110_TrickHouseEntrance_EventScript_GivePuzzle4Reward
-	compare VAR_TRICK_HOUSE_ROOMS_COMPLETED, 5
-	goto_if_eq Route110_TrickHouseEntrance_EventScript_GivePuzzle5Reward
-	compare VAR_TRICK_HOUSE_ROOMS_COMPLETED, 6
-	goto_if_eq Route110_TrickHouseEntrance_EventScript_GivePuzzle6Reward
-	compare VAR_TRICK_HOUSE_ROOMS_COMPLETED, 7
-	goto_if_eq Route110_TrickHouseEntrance_EventScript_GivePuzzle7Reward
+	goto_if_eq VAR_TRICK_HOUSE_ROOMS_COMPLETED, 1, Route110_TrickHouseEntrance_EventScript_GivePuzzle1Reward
+	goto_if_eq VAR_TRICK_HOUSE_ROOMS_COMPLETED, 2, Route110_TrickHouseEntrance_EventScript_GivePuzzle2Reward
+	goto_if_eq VAR_TRICK_HOUSE_ROOMS_COMPLETED, 3, Route110_TrickHouseEntrance_EventScript_GivePuzzle3Reward
+	goto_if_eq VAR_TRICK_HOUSE_ROOMS_COMPLETED, 4, Route110_TrickHouseEntrance_EventScript_GivePuzzle4Reward
+	goto_if_eq VAR_TRICK_HOUSE_ROOMS_COMPLETED, 5, Route110_TrickHouseEntrance_EventScript_GivePuzzle5Reward
+	goto_if_eq VAR_TRICK_HOUSE_ROOMS_COMPLETED, 6, Route110_TrickHouseEntrance_EventScript_GivePuzzle6Reward
+	goto_if_eq VAR_TRICK_HOUSE_ROOMS_COMPLETED, 7, Route110_TrickHouseEntrance_EventScript_GivePuzzle7Reward
 	end
 
 Route110_TrickHouseEntrance_EventScript_GivePuzzle1Reward:: @ 81613CE
 	giveitem ITEM_RARE_CANDY
-	compare VAR_RESULT, TRUE
-	goto_if_eq Route110_TrickHouseEntrance_EventScript_GotReward
-	compare VAR_RESULT, FALSE
-	call_if_eq Common_EventScript_BagIsFull
+	goto_if_eq VAR_RESULT, TRUE, Route110_TrickHouseEntrance_EventScript_GotReward
+	call_if_eq VAR_RESULT, FALSE, Common_EventScript_BagIsFull
 	msgbox Route110_TrickHouseEntrance_Text_DidYouNotComeToClaimReward, MSGBOX_DEFAULT
 	releaseall
 	end
 
 Route110_TrickHouseEntrance_EventScript_GivePuzzle2Reward:: @ 81613FA
 	giveitem ITEM_TIMER_BALL
-	compare VAR_RESULT, TRUE
-	goto_if_eq Route110_TrickHouseEntrance_EventScript_GotReward
-	compare VAR_RESULT, FALSE
-	call_if_eq Common_EventScript_BagIsFull
+	goto_if_eq VAR_RESULT, TRUE, Route110_TrickHouseEntrance_EventScript_GotReward
+	call_if_eq VAR_RESULT, FALSE, Common_EventScript_BagIsFull
 	msgbox Route110_TrickHouseEntrance_Text_DidYouNotComeToClaimReward, MSGBOX_DEFAULT
 	releaseall
 	end
 
 Route110_TrickHouseEntrance_EventScript_GivePuzzle3Reward:: @ 8161426
 	giveitem ITEM_HARD_STONE
-	compare VAR_RESULT, TRUE
-	goto_if_eq Route110_TrickHouseEntrance_EventScript_GotReward
-	compare VAR_RESULT, FALSE
-	call_if_eq Common_EventScript_BagIsFull
+	goto_if_eq VAR_RESULT, TRUE, Route110_TrickHouseEntrance_EventScript_GotReward
+	call_if_eq VAR_RESULT, FALSE, Common_EventScript_BagIsFull
 	msgbox Route110_TrickHouseEntrance_Text_DidYouNotComeToClaimReward, MSGBOX_DEFAULT
 	releaseall
 	end
 
 Route110_TrickHouseEntrance_EventScript_GivePuzzle4Reward:: @ 8161452
 	giveitem ITEM_SMOKE_BALL
-	compare VAR_RESULT, TRUE
-	goto_if_eq Route110_TrickHouseEntrance_EventScript_GotReward
-	compare VAR_RESULT, FALSE
-	call_if_eq Common_EventScript_BagIsFull
+	goto_if_eq VAR_RESULT, TRUE, Route110_TrickHouseEntrance_EventScript_GotReward
+	call_if_eq VAR_RESULT, FALSE, Common_EventScript_BagIsFull
 	msgbox Route110_TrickHouseEntrance_Text_DidYouNotComeToClaimReward, MSGBOX_DEFAULT
 	releaseall
 	end
 
 Route110_TrickHouseEntrance_EventScript_GivePuzzle5Reward:: @ 816147E
 	giveitem ITEM_TM_TAUNT
-	compare VAR_RESULT, TRUE
-	goto_if_eq Route110_TrickHouseEntrance_EventScript_GotReward
-	compare VAR_RESULT, FALSE
-	call_if_eq Common_EventScript_BagIsFull
+	goto_if_eq VAR_RESULT, TRUE, Route110_TrickHouseEntrance_EventScript_GotReward
+	call_if_eq VAR_RESULT, FALSE, Common_EventScript_BagIsFull
 	msgbox Route110_TrickHouseEntrance_Text_DidYouNotComeToClaimReward, MSGBOX_DEFAULT
 	releaseall
 	end
 
 Route110_TrickHouseEntrance_EventScript_GivePuzzle6Reward:: @ 81614AA
 	giveitem ITEM_MAGNET
-	compare VAR_RESULT, TRUE
-	goto_if_eq Route110_TrickHouseEntrance_EventScript_GotReward
-	compare VAR_RESULT, FALSE
-	call_if_eq Common_EventScript_BagIsFull
+	goto_if_eq VAR_RESULT, TRUE, Route110_TrickHouseEntrance_EventScript_GotReward
+	call_if_eq VAR_RESULT, FALSE, Common_EventScript_BagIsFull
 	msgbox Route110_TrickHouseEntrance_Text_DidYouNotComeToClaimReward, MSGBOX_DEFAULT
 	releaseall
 	end
 
 Route110_TrickHouseEntrance_EventScript_GivePuzzle7Reward:: @ 81614D6
 	giveitem ITEM_PP_MAX
-	compare VAR_RESULT, TRUE
-	goto_if_eq Route110_TrickHouseEntrance_EventScript_GotReward
-	compare VAR_RESULT, FALSE
-	call_if_eq Common_EventScript_BagIsFull
+	goto_if_eq VAR_RESULT, TRUE, Route110_TrickHouseEntrance_EventScript_GotReward
+	call_if_eq VAR_RESULT, FALSE, Common_EventScript_BagIsFull
 	msgbox Route110_TrickHouseEntrance_Text_DidYouNotComeToClaimReward, MSGBOX_DEFAULT
 	releaseall
 	end
@@ -431,24 +377,20 @@ Route110_TrickHouseEntrance_EventScript_GivePuzzle7Reward:: @ 81614D6
 Route110_TrickHouseEntrance_EventScript_GotReward:: @ 8161502
 	setvar VAR_TRICK_HOUSE_PRIZE_PICKUP, 0
 	setvar VAR_TRICK_HOUSE_ENTRANCE_STATE, 3
-	applymovement LOCALID_TRICK_MASTER, Common_Movement_WalkInPlaceFasterUp
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_TRICK_MASTER, Common_Movement_WalkInPlaceFasterUp
 	releaseall
 	end
 
 Route110_TrickHouseEntrance_EventScript_MechadollReward:: @ 8161518
-	applymovement LOCALID_TRICK_MASTER, Common_Movement_FacePlayer
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_TRICK_MASTER, Common_Movement_FacePlayer
 	msgbox Route110_TrickHouseEntrance_Text_MechadollWhichTent, MSGBOX_DEFAULT
 	.ifdef SAPPHIRE
 	givedecoration DECOR_BLUE_TENT
 	.else
 	givedecoration DECOR_RED_TENT
 	.endif
-	compare VAR_RESULT, TRUE
-	goto_if_eq Route110_TrickHouseEntrance_EventScript_ReceivedTent
-	compare VAR_RESULT, FALSE
-	call_if_eq Common_EventScript_NoRoomForDecor
+	goto_if_eq VAR_RESULT, TRUE, Route110_TrickHouseEntrance_EventScript_ReceivedTent
+	call_if_eq VAR_RESULT, FALSE, Common_EventScript_NoRoomForDecor
 	msgbox Route110_TrickHouseEntrance_Text_PCFullAgain, MSGBOX_DEFAULT
 	releaseall
 	end
@@ -456,13 +398,10 @@ Route110_TrickHouseEntrance_EventScript_MechadollReward:: @ 8161518
 Route110_TrickHouseEntrance_EventScript_ReceivedTent:: @ 8161551
 	msgbox Route110_TrickHouseEntrance_Text_ThenFarewell, MSGBOX_DEFAULT
 	closemessage
-	applymovement LOCALID_TRICK_MASTER, Route110_TrickHousePuzzle5_Movement_MechadollShake
-	waitmovement LOCALID_NONE
-	applymovement LOCALID_TRICK_MASTER, Route110_TrickHouse_Movement_TrickMasterSpin
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_TRICK_MASTER, Route110_TrickHousePuzzle5_Movement_MechadollShake
+	applywaitmovement LOCALID_TRICK_MASTER, Route110_TrickHouse_Movement_TrickMasterSpin
 	playse SE_M_EXPLOSION
-	applymovement LOCALID_TRICK_MASTER, Route110_TrickHouse_Movement_TrickMasterJumpAway
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_TRICK_MASTER, Route110_TrickHouse_Movement_TrickMasterJumpAway
 	removeobject LOCALID_TRICK_MASTER
 	setvar VAR_TRICK_HOUSE_PRIZE_PICKUP, 0
 	setvar VAR_TRICK_HOUSE_ENTRANCE_STATE, 5
@@ -486,8 +425,7 @@ Route110_TrickHouseEntrance_EventScript_ItsAScroll:: @ 81615BD
 Route110_TrickHouseEntrance_EventScript_GoInHolePrompt:: @ 81615C7
 	msgbox Route110_TrickHouseEntrance_Text_GoInHoleBehindScroll, MSGBOX_YESNO
 	closemessage
-	compare VAR_RESULT, YES
-	goto_if_eq Route110_TrickHouseEntrance_EventScript_EnterPuzzleRoom
+	goto_if_eq VAR_RESULT, YES, Route110_TrickHouseEntrance_EventScript_EnterPuzzleRoom
 	releaseall
 	end
 
@@ -495,10 +433,8 @@ Route110_TrickHouseEntrance_EventScript_EnterPuzzleRoom:: @ 81615DD
 	setmetatile 5, 1, METATILE_GenericBuilding_TrickHouse_Stairs_Down, FALSE
 	special DrawWholeMapView
 	delay 20
-	applymovement LOCALID_PLAYER, Common_Movement_WalkUp
-	waitmovement LOCALID_NONE
-	applymovement LOCALID_PLAYER, Route110_TrickHouseEntrance_Movement_EnterRoom
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_PLAYER, Common_Movement_WalkUp
+	applywaitmovement LOCALID_PLAYER, Route110_TrickHouseEntrance_Movement_EnterRoom
 	switch VAR_TRICK_HOUSE_ROOMS_COMPLETED
 	case 0, Route110_TrickHouseEntrance_EventScript_EnterPuzzleRoom1
 	case 1, Route110_TrickHouseEntrance_EventScript_EnterPuzzleRoom2
@@ -568,8 +504,7 @@ Route110_TrickHouseEntrance_EventScript_LeftOnJourneyNote:: @ 81616B8
 	end
 
 Route110_TrickHouseEntrance_EventScript_CheckLevelForMessage:: @ 81616C2
-	compare VAR_TRICK_HOUSE_ROOMS_COMPLETED, 8
-	goto_if_eq Route110_TrickHouseEntrance_EventScript_LeftOnJourneyNote2
+	goto_if_eq VAR_TRICK_HOUSE_ROOMS_COMPLETED, 8, Route110_TrickHouseEntrance_EventScript_LeftOnJourneyNote2
 	msgbox Route110_TrickHouseEntrance_Text_ItsAScroll, MSGBOX_DEFAULT
 	releaseall
 	end
@@ -593,8 +528,7 @@ Route110_TrickHousePuzzle_EventScript_Door:: @ 81616E1
 	end
 
 Route110_TrickHousePuzzle1_EventScript_Door:: @ 8161740
-	compare VAR_TRICK_HOUSE_PUZZLE_1_STATE, 0
-	goto_if_eq Route110_TrickHousePuzzle_EventScript_DoorLocked
+	goto_if_eq VAR_TRICK_HOUSE_PUZZLE_1_STATE, 0, Route110_TrickHousePuzzle_EventScript_DoorLocked
 	msgbox Route110_TrickHousePuzzle1_Text_WroteSecretCodeLockOpened, MSGBOX_DEFAULT
 	playse SE_PIN
 	setvar VAR_TRICK_HOUSE_PUZZLE_1_STATE, 2
@@ -604,8 +538,7 @@ Route110_TrickHousePuzzle1_EventScript_Door:: @ 8161740
 	end
 
 Route110_TrickHousePuzzle2_EventScript_Door:: @ 8161769
-	compare VAR_TRICK_HOUSE_PUZZLE_2_STATE, 0
-	goto_if_eq Route110_TrickHousePuzzle_EventScript_DoorLocked
+	goto_if_eq VAR_TRICK_HOUSE_PUZZLE_2_STATE, 0, Route110_TrickHousePuzzle_EventScript_DoorLocked
 	msgbox Route110_TrickHousePuzzle2_Text_WroteSecretCodeLockOpened, MSGBOX_DEFAULT
 	playse SE_PIN
 	setvar VAR_TRICK_HOUSE_PUZZLE_2_STATE, 2
@@ -615,8 +548,7 @@ Route110_TrickHousePuzzle2_EventScript_Door:: @ 8161769
 	end
 
 Route110_TrickHousePuzzle3_EventScript_Door:: @ 8161792
-	compare VAR_TRICK_HOUSE_PUZZLE_3_STATE, 0
-	goto_if_eq Route110_TrickHousePuzzle_EventScript_DoorLocked
+	goto_if_eq VAR_TRICK_HOUSE_PUZZLE_3_STATE, 0, Route110_TrickHousePuzzle_EventScript_DoorLocked
 	msgbox Route110_TrickHousePuzzle3_Text_WroteSecretCodeLockOpened, MSGBOX_DEFAULT
 	playse SE_PIN
 	setvar VAR_TRICK_HOUSE_PUZZLE_3_STATE, 2
@@ -626,8 +558,7 @@ Route110_TrickHousePuzzle3_EventScript_Door:: @ 8161792
 	end
 
 Route110_TrickHousePuzzle4_EventScript_Door:: @ 81617BB
-	compare VAR_TRICK_HOUSE_PUZZLE_4_STATE, 0
-	goto_if_eq Route110_TrickHousePuzzle_EventScript_DoorLocked
+	goto_if_eq VAR_TRICK_HOUSE_PUZZLE_4_STATE, 0, Route110_TrickHousePuzzle_EventScript_DoorLocked
 	msgbox Route110_TrickHousePuzzle4_Text_WroteSecretCodeLockOpened, MSGBOX_DEFAULT
 	playse SE_PIN
 	setvar VAR_TRICK_HOUSE_PUZZLE_4_STATE, 2
@@ -637,8 +568,7 @@ Route110_TrickHousePuzzle4_EventScript_Door:: @ 81617BB
 	end
 
 Route110_TrickHousePuzzle5_EventScript_Door:: @ 81617E4
-	compare VAR_TRICK_HOUSE_PUZZLE_5_STATE, 0
-	goto_if_eq Route110_TrickHousePuzzle_EventScript_DoorLocked
+	goto_if_eq VAR_TRICK_HOUSE_PUZZLE_5_STATE, 0, Route110_TrickHousePuzzle_EventScript_DoorLocked
 	msgbox Route110_TrickHousePuzzle5_Text_WroteSecretCodeLockOpened, MSGBOX_DEFAULT
 	playse SE_PIN
 	setvar VAR_TRICK_HOUSE_PUZZLE_5_STATE, 2
@@ -648,8 +578,7 @@ Route110_TrickHousePuzzle5_EventScript_Door:: @ 81617E4
 	end
 
 Route110_TrickHousePuzzle6_EventScript_Door:: @ 816180D
-	compare VAR_TRICK_HOUSE_PUZZLE_6_STATE, 0
-	goto_if_eq Route110_TrickHousePuzzle_EventScript_DoorLocked
+	goto_if_eq VAR_TRICK_HOUSE_PUZZLE_6_STATE, 0, Route110_TrickHousePuzzle_EventScript_DoorLocked
 	msgbox Route110_TrickHousePuzzle6_Text_WroteSecretCodeLockOpened, MSGBOX_DEFAULT
 	playse SE_PIN
 	setvar VAR_TRICK_HOUSE_PUZZLE_6_STATE, 2
@@ -659,8 +588,7 @@ Route110_TrickHousePuzzle6_EventScript_Door:: @ 816180D
 	end
 
 Route110_TrickHousePuzzle7_EventScript_Door:: @ 8161836
-	compare VAR_TRICK_HOUSE_PUZZLE_7_STATE, 0
-	goto_if_eq Route110_TrickHousePuzzle_EventScript_DoorLocked
+	goto_if_eq VAR_TRICK_HOUSE_PUZZLE_7_STATE, 0, Route110_TrickHousePuzzle_EventScript_DoorLocked
 	msgbox Route110_TrickHousePuzzle7_Text_WroteSecretCodeLockOpened, MSGBOX_DEFAULT
 	playse SE_PIN
 	setvar VAR_TRICK_HOUSE_PUZZLE_7_STATE, 2
@@ -670,8 +598,7 @@ Route110_TrickHousePuzzle7_EventScript_Door:: @ 8161836
 	end
 
 Route110_TrickHousePuzzle8_EventScript_Door:: @ 816185F
-	compare VAR_TRICK_HOUSE_PUZZLE_8_STATE, 0
-	goto_if_eq Route110_TrickHousePuzzle_EventScript_DoorLocked
+	goto_if_eq VAR_TRICK_HOUSE_PUZZLE_8_STATE, 0, Route110_TrickHousePuzzle_EventScript_DoorLocked
 	msgbox Route110_TrickHousePuzzle8_Text_WroteSecretCodeLockOpened, MSGBOX_DEFAULT
 	playse SE_PIN
 	setvar VAR_TRICK_HOUSE_PUZZLE_8_STATE, 2
@@ -703,12 +630,9 @@ Route110_TrickHouseEntrance_EventScript_TrickMasterHiding:: @ 81618B0
 	lockall
 	msgbox Route110_TrickHouseEntrance_Text_YoureBeingWatched, MSGBOX_DEFAULT
 	releaseall
-	compare VAR_TRICK_HOUSE_ROOMS_COMPLETED, 0
-	call_if_eq Route110_TrickHouseEntrance_EventScript_DoHidingSpotSparkle1
-	compare VAR_TRICK_HOUSE_ROOMS_COMPLETED, 1
-	call_if_eq Route110_TrickHouseEntrance_EventScript_DoHidingSpotSparkle2
-	compare VAR_TRICK_HOUSE_ROOMS_COMPLETED, 2
-	call_if_eq Route110_TrickHouseEntrance_EventScript_DoHidingSpotSparkle3
+	call_if_eq VAR_TRICK_HOUSE_ROOMS_COMPLETED, 0, Route110_TrickHouseEntrance_EventScript_DoHidingSpotSparkle1
+	call_if_eq VAR_TRICK_HOUSE_ROOMS_COMPLETED, 1, Route110_TrickHouseEntrance_EventScript_DoHidingSpotSparkle2
+	call_if_eq VAR_TRICK_HOUSE_ROOMS_COMPLETED, 2, Route110_TrickHouseEntrance_EventScript_DoHidingSpotSparkle3
 	setvar VAR_TRICK_HOUSE_BEING_WATCHED_STATE, 1
 	end
 
@@ -734,10 +658,7 @@ Route110_TrickHouseEntrance_EventScript_DoHidingSpotSparkle3:: @ 816190B
 	return
 
 Route110_TrickHouseEntrance_EventScript_DoHidingSpotSparkle:: @ 8161920
-	setfieldeffectargument 0, VAR_0x8004
-	setfieldeffectargument 1, VAR_0x8005
-	setfieldeffectargument 2, VAR_0x8006
-	dofieldeffect FLDEFF_SPARKLE
+	dofieldeffectsparkle VAR_0x8004, VAR_0x8005, VAR_0x8006
 	waitfieldeffect FLDEFF_SPARKLE
 	delay 10
 	return
