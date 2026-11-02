@@ -8,8 +8,7 @@ LavaridgeTown_OnTransition:: @ 814E4AE
 	call_if_set FLAG_DEFEATED_EVIL_TEAM_MT_CHIMNEY, LavaridgeTown_EventScript_ShowMtChimneyTrainers
 	call Common_EventScript_SetupRivalGfxId
 	call Common_EventScript_SetupRivalOnBikeGfxId
-	compare VAR_LAVARIDGE_RIVAL_STATE, 2
-	call_if_eq LavaridgeTown_EventScript_SetRivalPos
+	call_if_eq VAR_LAVARIDGE_RIVAL_STATE, 2, LavaridgeTown_EventScript_SetRivalPos
 	end
 
 LavaridgeTown_EventScript_SetRivalPos:: @ 814E4D0
@@ -31,29 +30,21 @@ LavaridgeTown_EventScript_RivalGiveGoGoggles:: @ 814E4ED
 	opendoor 12, 15
 	waitdooranim
 	addobject LOCALID_LAVARIDGE_RIVAL
-	applymovement LOCALID_LAVARIDGE_RIVAL, LavaridgeTown_Movement_RivalExitHerbShop
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_LAVARIDGE_RIVAL, LavaridgeTown_Movement_RivalExitHerbShop
 	closedoor 12, 15
 	waitdooranim
-	applymovement LOCALID_LAVARIDGE_RIVAL, Common_Movement_WalkInPlaceFasterLeft
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_LAVARIDGE_RIVAL, Common_Movement_WalkInPlaceFasterLeft
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterRight
 	applymovement LOCALID_LAVARIDGE_RIVAL, Common_Movement_ExclamationMark
 	waitmovement LOCALID_NONE
-	applymovement LOCALID_LAVARIDGE_RIVAL, Common_Movement_Delay48
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_LAVARIDGE_RIVAL, Common_Movement_Delay48
 	checkplayergender
-	compare VAR_RESULT, MALE
-	call_if_eq LavaridgeTown_EventScript_PlayMayMusic
-	compare VAR_RESULT, FEMALE
-	call_if_eq LavaridgeTown_EventScript_PlayBrendanMusic
-	compare VAR_0x8008, 1
-	call_if_eq LavaridgeTown_EventScript_RivalApproachPlayerFromHerbShop
+	call_if_eq VAR_RESULT, MALE, LavaridgeTown_EventScript_PlayMayMusic
+	call_if_eq VAR_RESULT, FEMALE, LavaridgeTown_EventScript_PlayBrendanMusic
+	call_if_eq VAR_0x8008, 1, LavaridgeTown_EventScript_RivalApproachPlayerFromHerbShop
 	checkplayergender
-	compare VAR_RESULT, MALE
-	goto_if_eq LavaridgeTown_EventScript_MayGiveGoGoggles
-	compare VAR_RESULT, FEMALE
-	goto_if_eq LavaridgeTown_EventScript_BrendanGiveGoGoggles
+	goto_if_eq VAR_RESULT, MALE, LavaridgeTown_EventScript_MayGiveGoGoggles
+	goto_if_eq VAR_RESULT, FEMALE, LavaridgeTown_EventScript_BrendanGiveGoGoggles
 	end
 
 LavaridgeTown_EventScript_PlayMayMusic:: @ 814E56B
@@ -69,15 +60,11 @@ LavaridgeTown_EventScript_14E575:: @ 814E575
 	faceplayer
 	setvar VAR_0x8008, 0
 	checkplayergender
-	compare VAR_RESULT, MALE
-	call_if_eq LavaridgeTown_EventScript_PlayMayMusic
-	compare VAR_RESULT, FEMALE
-	call_if_eq LavaridgeTown_EventScript_PlayBrendanMusic
+	call_if_eq VAR_RESULT, MALE, LavaridgeTown_EventScript_PlayMayMusic
+	call_if_eq VAR_RESULT, FEMALE, LavaridgeTown_EventScript_PlayBrendanMusic
 	checkplayergender
-	compare VAR_RESULT, MALE
-	goto_if_eq LavaridgeTown_EventScript_MayGiveGoGoggles
-	compare VAR_RESULT, FEMALE
-	goto_if_eq LavaridgeTown_EventScript_BrendanGiveGoGoggles
+	goto_if_eq VAR_RESULT, MALE, LavaridgeTown_EventScript_MayGiveGoGoggles
+	goto_if_eq VAR_RESULT, FEMALE, LavaridgeTown_EventScript_BrendanGiveGoGoggles
 	end
 
 LavaridgeTown_EventScript_MayGiveGoGoggles:: @ 814E5AB
@@ -98,23 +85,18 @@ LavaridgeTown_EventScript_BrendanGiveGoGoggles:: @ 814E5D0
 
 LavaridgeTown_EventScript_RivalExit:: @ 814E5F5
 	closemessage
-	compare VAR_0x8008, 1
-	call_if_eq LavaridgeTown_EventScript_14E646
-	compare VAR_0x8008, 0
-	call_if_eq LavaridgeTown_EventScript_14E64E
+	call_if_eq VAR_0x8008, 1, LavaridgeTown_EventScript_14E646
+	call_if_eq VAR_0x8008, 0, LavaridgeTown_EventScript_14E64E
 	removeobject LOCALID_LAVARIDGE_RIVAL
 	addobject LOCALID_LAVARIDGE_RIVAL_ON_BIKE
 	delay 30
-	compare VAR_0x8008, 1
-	call_if_eq LavaridgeTown_EventScript_RivalExit2
-	compare VAR_0x8008, 0
-	call_if_eq LavaridgeTown_EventScript_14E6A5
+	call_if_eq VAR_0x8008, 1, LavaridgeTown_EventScript_RivalExit2
+	call_if_eq VAR_0x8008, 0, LavaridgeTown_EventScript_14E6A5
 	removeobject LOCALID_LAVARIDGE_RIVAL_ON_BIKE
 	setvar VAR_LAVARIDGE_RIVAL_STATE, 2
 	savebgm MUS_DUMMY
 	fadedefaultbgm
-	compare VAR_0x8008, 0
-	goto_if_eq LavaridgeTown_EventScript_14E644
+	goto_if_eq VAR_0x8008, 0, LavaridgeTown_EventScript_14E644
 	releaseall
 	end
 
@@ -127,14 +109,10 @@ LavaridgeTown_EventScript_14E646:: @ 814E646
 	return
 
 LavaridgeTown_EventScript_14E64E:: @ 814E64E
-	compare VAR_FACING, DIR_NORTH
-	call_if_eq LavaridgeTown_EventScript_14E67B
-	compare VAR_FACING, DIR_SOUTH
-	call_if_eq LavaridgeTown_EventScript_14E680
-	compare VAR_FACING, DIR_WEST
-	call_if_eq LavaridgeTown_EventScript_14E685
-	compare VAR_FACING, DIR_EAST
-	call_if_eq LavaridgeTown_EventScript_14E68A
+	call_if_eq VAR_FACING, DIR_NORTH, LavaridgeTown_EventScript_14E67B
+	call_if_eq VAR_FACING, DIR_SOUTH, LavaridgeTown_EventScript_14E680
+	call_if_eq VAR_FACING, DIR_WEST, LavaridgeTown_EventScript_14E685
+	call_if_eq VAR_FACING, DIR_EAST, LavaridgeTown_EventScript_14E68A
 	return
 
 LavaridgeTown_EventScript_14E67B:: @ 814E67B
@@ -154,34 +132,26 @@ LavaridgeTown_EventScript_14E68A:: @ 814E68A
 	return
 
 LavaridgeTown_EventScript_RivalApproachPlayerFromHerbShop:: @ 814E68F
-	applymovement LOCALID_LAVARIDGE_RIVAL, LavaridgeTown_Movement_RivalApproachPlayer2
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_LAVARIDGE_RIVAL, LavaridgeTown_Movement_RivalApproachPlayer2
 	return
 
 LavaridgeTown_EventScript_RivalExit2:: @ 814E69A
-	applymovement LOCALID_LAVARIDGE_RIVAL_ON_BIKE, LavaridgeTown_Movement_RivalExit2
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_LAVARIDGE_RIVAL_ON_BIKE, LavaridgeTown_Movement_RivalExit2
 	return
 
 LavaridgeTown_EventScript_14E6A5:: @ 814E6A5
-	compare VAR_FACING, DIR_NORTH
-	call_if_eq LavaridgeTown_EventScript_14E6D2
-	compare VAR_FACING, DIR_SOUTH
-	call_if_eq LavaridgeTown_EventScript_14E6D2
-	compare VAR_FACING, DIR_WEST
-	call_if_eq LavaridgeTown_EventScript_RivalExit1
-	compare VAR_FACING, DIR_EAST
-	call_if_eq LavaridgeTown_EventScript_14E6D2
+	call_if_eq VAR_FACING, DIR_NORTH, LavaridgeTown_EventScript_14E6D2
+	call_if_eq VAR_FACING, DIR_SOUTH, LavaridgeTown_EventScript_14E6D2
+	call_if_eq VAR_FACING, DIR_WEST, LavaridgeTown_EventScript_RivalExit1
+	call_if_eq VAR_FACING, DIR_EAST, LavaridgeTown_EventScript_14E6D2
 	return
 
 LavaridgeTown_EventScript_14E6D2:: @ 814E6D2
-	applymovement LOCALID_LAVARIDGE_RIVAL_ON_BIKE, LavaridgeTown_Movement_14E6FA
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_LAVARIDGE_RIVAL_ON_BIKE, LavaridgeTown_Movement_14E6FA
 	return
 
 LavaridgeTown_EventScript_RivalExit1:: @ 814E6DD
-	applymovement LOCALID_LAVARIDGE_RIVAL_ON_BIKE, LavaridgeTown_Movement_RivalExit1
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_LAVARIDGE_RIVAL_ON_BIKE, LavaridgeTown_Movement_RivalExit1
 	return
 
 LavaridgeTown_Movement_RivalApproachPlayer2:: @ 814E6E8
@@ -236,8 +206,7 @@ LavaridgeTown_Movement_RivalExitHerbShop:: @ 814E70E
 
 LavaridgeTown_EventScript_HotSpringsTrigger:: @ 814E710
 	specialvar VAR_RESULT, GetPlayerFacingDirection
-	compare VAR_RESULT, DIR_SOUTH
-	goto_if_eq LavaridgeTown_EventScript_EnteredHotSprings
+	goto_if_eq VAR_RESULT, DIR_SOUTH, LavaridgeTown_EventScript_EnteredHotSprings
 	end
 
 LavaridgeTown_EventScript_EnteredHotSprings:: @ 814E721
@@ -273,11 +242,9 @@ LavaridgeTown_EventScript_EggWoman:: @ 814E75A
 	faceplayer
 	goto_if_set FLAG_RECEIVED_LAVARIDGE_EGG, LavaridgeTown_EventScript_ReceivedEgg
 	msgbox LavaridgeTown_Text_HaveEggWillYouTakeIt, MSGBOX_YESNO
-	compare VAR_RESULT, NO
-	goto_if_eq LavaridgeTown_EventScript_DeclineEgg
+	goto_if_eq VAR_RESULT, NO, LavaridgeTown_EventScript_DeclineEgg
 	getpartysize
-	compare VAR_RESULT, PARTY_SIZE
-	goto_if_eq LavaridgeTown_EventScript_NoRoomForEgg
+	goto_if_eq VAR_RESULT, PARTY_SIZE, LavaridgeTown_EventScript_NoRoomForEgg
 	msgbox LavaridgeTown_Text_HopeYoullWalkPlentyWithEgg, MSGBOX_DEFAULT
 	setflag FLAG_RECEIVED_LAVARIDGE_EGG
 	playfanfare MUS_OBTAIN_ITEM
