@@ -20,8 +20,7 @@ Route102_EventScript_Boy:: @ 814EAF5
 Route102_EventScript_Calvin:: @ 814EAFE
 	trainerbattle_single TRAINER_CALVIN_1, Route102_Text_CalvinIntro, Route102_Text_CalvinDefeated
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	compare VAR_RESULT, TRUE
-	goto_if_eq Route102_EventScript_CalvinRematch
+	goto_if_eq VAR_RESULT, TRUE, Route102_EventScript_CalvinRematch
 	msgbox Route102_Text_CalvinPostBattle, MSGBOX_AUTOCLOSE
 	end
 
