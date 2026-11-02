@@ -17,18 +17,14 @@ MtChimney_EventScript_LavaCookieLady:: @ 815CF95
 	faceplayer
 	showmoneybox 0, 0
 	msgbox MtChimney_Text_LavaCookiesJust200, MSGBOX_YESNO
-	compare VAR_RESULT, NO
-	goto_if_eq MtChimney_EventScript_DeclineLavaCookie
+	goto_if_eq VAR_RESULT, NO, MtChimney_EventScript_DeclineLavaCookie
 	checkmoney 200, FALSE
-	compare VAR_RESULT, FALSE
-	goto_if_eq MtChimney_EventScript_NotEnoughMoney
+	goto_if_eq VAR_RESULT, FALSE, MtChimney_EventScript_NotEnoughMoney
 	msgbox MtChimney_Text_ThankYouDear, MSGBOX_DEFAULT
 	checkitemspace ITEM_LAVA_COOKIE, 1
-	compare VAR_RESULT, TRUE
-	call_if_eq MtChimney_EventScript_RemoveMoney
+	call_if_eq VAR_RESULT, TRUE, MtChimney_EventScript_RemoveMoney
 	giveitem ITEM_LAVA_COOKIE
-	compare VAR_RESULT, FALSE
-	goto_if_eq MtChimney_EventScript_BagIsFull
+	goto_if_eq VAR_RESULT, FALSE, MtChimney_EventScript_BagIsFull
 	hidemoneybox 0, 0
 	release
 	end
@@ -407,8 +403,7 @@ MtChimney_EventScript_MeteoriteMachine:: @ 815D17D
 	goto_if_unset FLAG_DEFEATED_EVIL_TEAM_MT_CHIMNEY, MtChimney_EventScript_MachineOn
 	goto_if_set FLAG_RECEIVED_METEORITE, MtChimney_EventScript_MachineOff
 	msgbox MtChimney_Text_RemoveTheMeteorite, MSGBOX_YESNO
-	compare VAR_RESULT, NO
-	goto_if_eq MtChimney_EventScript_LeaveMeteoriteAlone
+	goto_if_eq VAR_RESULT, NO, MtChimney_EventScript_LeaveMeteoriteAlone
 	msgbox MtChimney_Text_PlayerRemovedMeteorite, MSGBOX_DEFAULT
 	giveitem ITEM_METEORITE
 	setflag FLAG_RECEIVED_METEORITE
@@ -437,8 +432,7 @@ MtChimney_EventScript_RouteSign:: @ 815D1DA
 MtChimney_EventScript_Shelby:: @ 815D1E3
 	trainerbattle_single TRAINER_SHELBY_1, MtChimney_Text_ShelbyIntro, MtChimney_Text_ShelbyDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	compare VAR_RESULT, TRUE
-	goto_if_eq MtChimney_EventScript_RematchShelby
+	goto_if_eq VAR_RESULT, TRUE, MtChimney_EventScript_RematchShelby
 	msgbox MtChimney_Text_ShelbyPostBattle, MSGBOX_AUTOCLOSE
 	end
 
