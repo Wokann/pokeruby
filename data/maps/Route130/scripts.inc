@@ -4,8 +4,7 @@ Route130_MapScripts:: @ 81523C2
 
 Route130_OnTransition:: @ 81523C8
 	specialvar VAR_RESULT, IsMirageIslandPresent
-	compare VAR_RESULT, TRUE
-	goto_if_eq Route130_EventScript_SetMirageIslandLayout
+	goto_if_eq VAR_RESULT, TRUE, Route130_EventScript_SetMirageIslandLayout
 	setflag FLAG_TEMP_HIDE_MIRAGE_ISLAND_BERRY_TREE
 	setflag FLAG_TEMP_12
 	setflag FLAG_TEMP_13
