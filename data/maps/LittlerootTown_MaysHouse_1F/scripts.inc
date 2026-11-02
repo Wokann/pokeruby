@@ -5,8 +5,7 @@ LittlerootTown_MaysHouse_1F_MapScripts:: @ 8152879
 	.byte 0
 
 LittlerootTown_MaysHouse_1F_OnLoad:: @ 8152889
-	compare VAR_LITTLEROOT_INTRO_STATE, 6
-	call_if_lt LittlerootTown_MaysHouse_1F_EventScript_SetMovingBoxes
+	call_if_lt VAR_LITTLEROOT_INTRO_STATE, 6, LittlerootTown_MaysHouse_1F_EventScript_SetMovingBoxes
 	call_if_set FLAG_RECEIVED_RUNNING_SHOES, LittlerootTown_MaysHouse_1F_EventScript_CheckShowShoesManual
 	end
 
@@ -17,8 +16,7 @@ LittlerootTown_MaysHouse_1F_EventScript_SetMovingBoxes:: @ 815289E
 
 LittlerootTown_MaysHouse_1F_EventScript_CheckShowShoesManual:: @ 81528B1
 	checkplayergender
-	compare VAR_RESULT, FEMALE
-	goto_if_eq LittlerootTown_MaysHouse_1F_EventScript_ShowRunningShoesManual
+	goto_if_eq VAR_RESULT, FEMALE, LittlerootTown_MaysHouse_1F_EventScript_ShowRunningShoesManual
 	return
 
 LittlerootTown_MaysHouse_1F_EventScript_ShowRunningShoesManual:: @ 81528BE
@@ -26,12 +24,9 @@ LittlerootTown_MaysHouse_1F_EventScript_ShowRunningShoesManual:: @ 81528BE
 	return
 
 LittlerootTown_MaysHouse_1F_OnTransition:: @ 81528C8
-	compare VAR_LITTLEROOT_INTRO_STATE, 3
-	call_if_eq LittlerootTown_MaysHouse_1F_EventScript_MoveMomToDoor
-	compare VAR_LITTLEROOT_INTRO_STATE, 5
-	call_if_eq LittlerootTown_MaysHouse_1F_EventScript_MoveMomToStairs
-	compare VAR_LITTLEROOT_INTRO_STATE, 6
-	call_if_eq LittlerootTown_MaysHouse_1F_EventScript_MoveMomToTV
+	call_if_eq VAR_LITTLEROOT_INTRO_STATE, 3, LittlerootTown_MaysHouse_1F_EventScript_MoveMomToDoor
+	call_if_eq VAR_LITTLEROOT_INTRO_STATE, 5, LittlerootTown_MaysHouse_1F_EventScript_MoveMomToStairs
+	call_if_eq VAR_LITTLEROOT_INTRO_STATE, 6, LittlerootTown_MaysHouse_1F_EventScript_MoveMomToTV
 	end
 
 LittlerootTown_MaysHouse_1F_EventScript_MoveMomToStairs:: @ 81528EA
@@ -90,10 +85,8 @@ LittlerootTown_MaysHouse_1F_EventScript_PetalburgGymReport:: @ 8152971
 LittlerootTown_MaysHouse_1F_EventScript_YoureNewNeighbor:: @ 8152982
 	lockall
 	playse SE_PIN
-	applymovement LOCALID_RIVALS_HOUSE_1F_MOM, Common_Movement_ExclamationMark
-	waitmovement LOCALID_NONE
-	applymovement LOCALID_RIVALS_HOUSE_1F_MOM, Common_Movement_Delay48
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_RIVALS_HOUSE_1F_MOM, Common_Movement_ExclamationMark
+	applywaitmovement LOCALID_RIVALS_HOUSE_1F_MOM, Common_Movement_Delay48
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterRight
 	applymovement LOCALID_RIVALS_HOUSE_1F_MOM, LittlerootTown_MaysHouse_1F_Movement_RivalMomApproach
 	waitmovement LOCALID_NONE
@@ -116,10 +109,8 @@ LittlerootTown_MaysHouse_1F_Movement_RivalMomApproach:: @ 81529C0
 @ 81529C7
 	lockall
 	checkplayergender
-	compare VAR_RESULT, MALE
-	call_if_eq LittlerootTown_MaysHouse_1F_EventScript_1529E1
-	compare VAR_RESULT, FEMALE
-	call_if_eq LittlerootTown_MaysHouse_1F_EventScript_1529E2
+	call_if_eq VAR_RESULT, MALE, LittlerootTown_MaysHouse_1F_EventScript_1529E1
+	call_if_eq VAR_RESULT, FEMALE, LittlerootTown_MaysHouse_1F_EventScript_1529E2
 	releaseall
 	end
 
@@ -135,8 +126,7 @@ RivalsHouse_1F_EventScript_RivalMom:: @ 81529EB
 	faceplayer
 	goto_if_set FLAG_DEFEATED_RIVAL_ROUTE103, RivalsHouse_1F_EventScript_GoHomeEverySoOften
 	goto_if_set FLAG_RIVAL_LEFT_FOR_ROUTE103, RivalsHouse_1F_EventScript_RivalIsOutSomewhere
-	compare VAR_LITTLEROOT_RIVAL_STATE, 3
-	goto_if_eq LittlerootTown_BrendansHouse_1F_EventScript_WhereHasHusbandGone
+	goto_if_eq VAR_LITTLEROOT_RIVAL_STATE, 3, LittlerootTown_BrendansHouse_1F_EventScript_WhereHasHusbandGone
 	special GetRivalSonDaughterString
 	msgbox RivalsHouse_1F_Text_RivalIsUpstairsIThink, MSGBOX_DEFAULT
 	release
@@ -161,7 +151,6 @@ LittlerootTown_MaysHouse_1F_EventScript_GoSeeRoom:: @ 8152A35
 	lockall
 	setvar VAR_0x8004, LOCALID_PLAYERS_HOUSE_1F_MOM
 	setvar VAR_0x8005, FEMALE
-	applymovement VAR_0x8004, Common_Movement_WalkInPlaceFasterRight
-	waitmovement LOCALID_NONE
+	applywaitmovement VAR_0x8004, Common_Movement_WalkInPlaceFasterRight
 	goto PlayersHouse_1F_EventScript_MomGoSeeRoom
 	end
