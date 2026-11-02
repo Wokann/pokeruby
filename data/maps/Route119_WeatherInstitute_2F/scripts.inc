@@ -4,10 +4,8 @@ Route119_WeatherInstitute_2F_MapScripts:: @ 8163CC2
 
 Route119_WeatherInstitute_2F_OnTransition:: @ 8163CC8
 	call Common_EventScript_SetupEvilTeamGfxIds
-	compare VAR_WEATHER_INSTITUTE_STATE, 0
-	call_if_eq Route119_WeatherInstitute_2F_EventScript_163CE4
-	compare VAR_WEATHER_INSTITUTE_STATE, 1
-	call_if_eq Route119_WeatherInstitute_2F_EventScript_163CF0
+	call_if_eq VAR_WEATHER_INSTITUTE_STATE, 0, Route119_WeatherInstitute_2F_EventScript_163CE4
+	call_if_eq VAR_WEATHER_INSTITUTE_STATE, 1, Route119_WeatherInstitute_2F_EventScript_163CF0
 	end
 
 Route119_WeatherInstitute_2F_EventScript_163CE4:: @ 8163CE4
@@ -47,8 +45,7 @@ Route119_WeatherInstitute_2F_EventScript_163D45:: @ 8163D45
 	removeobject LOCALID_WEATHER_INSTITUTE_2F_GRUNT_2
 	removeobject 3
 	fadescreen FADE_FROM_BLACK
-	applymovement LOCALID_WEATHER_INSTITUTE_2F_SCIENTIST, Route119_WeatherInstitute_2F_Movement_ScientistApproachPlayer
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_WEATHER_INSTITUTE_2F_SCIENTIST, Route119_WeatherInstitute_2F_Movement_ScientistApproachPlayer
 	copyobjectxytoperm LOCALID_WEATHER_INSTITUTE_2F_SCIENTIST
 	goto Route119_WeatherInstitute_2F_EventScript_ReceiveCastform
 	end
@@ -56,8 +53,7 @@ Route119_WeatherInstitute_2F_EventScript_163D45:: @ 8163D45
 Route119_WeatherInstitute_2F_EventScript_ReceiveCastform:: @ 8163D7A
 	msgbox Route119_WeatherInstitute_2F_Text_ThanksPleaseTakePokemon, MSGBOX_DEFAULT
 	getpartysize
-	compare VAR_RESULT, PARTY_SIZE
-	goto_if_eq Route119_WeatherInstitute_2F_EventScript_163DB4
+	goto_if_eq VAR_RESULT, PARTY_SIZE, Route119_WeatherInstitute_2F_EventScript_163DB4
 	playfanfare MUS_OBTAIN_ITEM
 	message Route119_WeatherInstitute_2F_Text_PlayerReceivedCastform
 	waitfanfare

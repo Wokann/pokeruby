@@ -4,8 +4,7 @@ Route119_WeatherInstitute_1F_MapScripts:: @ 8163C2A
 
 Route119_WeatherInstitute_1F_OnTransition:: @ 8163C30
 	call Common_EventScript_SetupEvilTeamGfxIds
-	compare VAR_WEATHER_INSTITUTE_STATE, 0
-	call_if_eq Route119_WeatherInstitute_1F_EventScript_SetLittleBoyPos
+	call_if_eq VAR_WEATHER_INSTITUTE_STATE, 0, Route119_WeatherInstitute_1F_EventScript_SetLittleBoyPos
 	end
 
 Route119_WeatherInstitute_1F_EventScript_SetLittleBoyPos:: @ 8163C41
@@ -17,8 +16,7 @@ Route119_WeatherInstitute_1F_EventScript_LittleBoy:: @ 8163C4D
 	lock
 	faceplayer
 	special GetPlayerBigGuyGirlString
-	compare VAR_WEATHER_INSTITUTE_STATE, 0
-	goto_if_eq Route119_WeatherInstitute_1F_EventScript_163C67
+	goto_if_eq VAR_WEATHER_INSTITUTE_STATE, 0, Route119_WeatherInstitute_1F_EventScript_163C67
 	msgbox Route119_WeatherInstitute_1F_Text_WowYoureStrong, MSGBOX_DEFAULT
 	release
 	end
