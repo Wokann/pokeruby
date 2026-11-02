@@ -18,7 +18,6 @@ PlayersHouse_1F_Text_ArentYouInterestedInRoom:: @ 8172531
 	.string "Zimmer zu sehen?$"
 
 PlayersHouse_1F_Text_GoSetTheClock:: @ 8172574
-PlayersHouse_1F_Text_GoSetTheClock:: @ 8172574
 	.string "MUTTER: {PLAYER}, Schatz!\p"
 	.string "Stell bitte die Uhr in deinem Zimmer ein.$"
 
@@ -27,18 +26,15 @@ PlayersHouse_1F_Text_OhComeQuickly:: @ 81725A3
 	.string "Schnell! Komm schnell her!$"
 
 PlayersHouse_1F_Text_MaybeDadWillBeOn:: @ 81725C9
-PlayersHouse_1F_Text_MaybeDadWillBeOn:: @ 81725C9
 	.string "MUTTER: Da! Da ist die ARENA von BLÜTEN-\n"
 	.string "BURG CITY! Ich glaube, VATI ist im\l"
 	.string "Fernsehen!$"
 
 PlayersHouse_1F_Text_ItsOverWeMissedHim:: @ 81725FE
-PlayersHouse_1F_Text_ItsOverWeMissedHim:: @ 81725FE
 	.string "MUTTER: Oh... Schon vorbei.\p"
 	.string "Ich glaube, VATI war im Fernsehen und\n"
 	.string "wir haben ihn verpasst. Schade!$"
 
-PlayersHouse_1F_Text_GoIntroduceYourselfNextDoor:: @ 8172644
 PlayersHouse_1F_Text_GoIntroduceYourselfNextDoor:: @ 8172644
 	.string "Ach ja.\n"
 	.string "Einer von VATIS Freunden lebt hier.\p"
