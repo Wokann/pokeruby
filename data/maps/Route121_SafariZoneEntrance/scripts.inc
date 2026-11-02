@@ -8,8 +8,7 @@ Route121_SafariZoneEntrance_OnFrame:: @ 815C329
 
 Route121_SafariZoneEntrance_EventScript_ExitSafariZone:: @ 815C333
 	lockall
-	applymovement LOCALID_PLAYER, Route121_SafariZoneEntrance_Movement_ExitSafariZone
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_PLAYER, Route121_SafariZoneEntrance_Movement_ExitSafariZone
 	special ExitSafariMode
 	setvar VAR_SAFARI_ZONE_STATE, 0
 	releaseall
@@ -34,8 +33,7 @@ Route121_SafariZoneEntrance_EventScript_InfoAttendant:: @ 815C35A
 	lock
 	faceplayer
 	msgbox Route121_SafariZoneEntrance_Text_WelcomeFirstTime, MSGBOX_YESNO
-	compare VAR_RESULT, YES
-	goto_if_eq Route121_SafariZoneEntrance_EventScript_FirstTimeInfo
+	goto_if_eq VAR_RESULT, YES, Route121_SafariZoneEntrance_EventScript_FirstTimeInfo
 	msgbox Route121_SafariZoneEntrance_Text_ComeInAndEnjoy, MSGBOX_DEFAULT
 	release
 	end
@@ -47,24 +45,20 @@ Route121_SafariZoneEntrance_EventScript_FirstTimeInfo:: @ 815C379
 
 Route121_SafariZoneEntrance_EventScript_EntranceCounterTrigger:: @ 815C383
 	lockall
-	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterUp
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterUp
 	showmoneybox 0, 0
 	msgbox Route121_SafariZoneEntrance_Text_WouldYouLikeToPlay, MSGBOX_YESNO
-	compare VAR_RESULT, YES
-	goto_if_eq Route121_SafariZoneEntrance_EventScript_TryEnterSafariZone
+	goto_if_eq VAR_RESULT, YES, Route121_SafariZoneEntrance_EventScript_TryEnterSafariZone
 	msgbox Route121_SafariZoneEntrance_Text_PlayAnotherTime, MSGBOX_DEFAULT
 	goto Route121_SafariZoneEntrance_EventScript_MovePlayerBackFromCounter
 	end
 
 Route121_SafariZoneEntrance_EventScript_TryEnterSafariZone:: @ 815C3B3
 	checkitem ITEM_POKEBLOCK_CASE, 1
-	compare VAR_RESULT, FALSE
-	goto_if_eq Route121_SafariZoneEntrance_EventScript_NoPokeblockCase
+	goto_if_eq VAR_RESULT, FALSE, Route121_SafariZoneEntrance_EventScript_NoPokeblockCase
 	call Route121_SafariZoneEntrance_EventScript_CheckHasRoomForPokemon
 	checkmoney 500, FALSE
-	compare VAR_RESULT, FALSE
-	goto_if_eq Route121_SafariZoneEntrance_EventScript_NotEnoughMoney
+	goto_if_eq VAR_RESULT, FALSE, Route121_SafariZoneEntrance_EventScript_NotEnoughMoney
 	msgbox Route121_SafariZoneEntrance_Text_ThatWillBe500Please, MSGBOX_DEFAULT
 	removemoney 500, FALSE
 	updatemoneybox 0, 0
@@ -76,8 +70,7 @@ Route121_SafariZoneEntrance_EventScript_TryEnterSafariZone:: @ 815C3B3
 	msgbox Route121_SafariZoneEntrance_Text_PleaseEnjoyYourself, MSGBOX_DEFAULT
 	closemessage
 	hidemoneybox 0, 0
-	applymovement LOCALID_PLAYER, Route121_SafariZoneEntrance_Movement_EnterSafariZone
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_PLAYER, Route121_SafariZoneEntrance_Movement_EnterSafariZone
 	special EnterSafariMode
 	setvar VAR_SAFARI_ZONE_STATE, 2
 	warp MAP_SAFARI_ZONE_SOUTH, WARP_ID_NONE, 32, 33
@@ -86,11 +79,9 @@ Route121_SafariZoneEntrance_EventScript_TryEnterSafariZone:: @ 815C3B3
 
 Route121_SafariZoneEntrance_EventScript_CheckHasRoomForPokemon:: @ 815C425
 	getpartysize
-	compare VAR_RESULT, PARTY_SIZE
-	goto_if_ne Route121_SafariZoneEntrance_EventScript_HasRoomForPokemon
+	goto_if_ne VAR_RESULT, PARTY_SIZE, Route121_SafariZoneEntrance_EventScript_HasRoomForPokemon
 	specialvar VAR_RESULT, CheckFreePokemonStorageSpace
-	compare VAR_RESULT, TRUE
-	goto_if_eq Route121_SafariZoneEntrance_EventScript_HasRoomForPokemon
+	goto_if_eq VAR_RESULT, TRUE, Route121_SafariZoneEntrance_EventScript_HasRoomForPokemon
 	msgbox Route121_SafariZoneEntrance_Text_PCIsFull, MSGBOX_DEFAULT
 	goto Route121_SafariZoneEntrance_EventScript_MovePlayerBackFromCounter
 	end
@@ -111,8 +102,7 @@ Route121_SafariZoneEntrance_EventScript_NotEnoughMoney:: @ 815C45E
 Route121_SafariZoneEntrance_EventScript_MovePlayerBackFromCounter:: @ 815C46C
 	closemessage
 	hidemoneybox 0, 0
-	applymovement LOCALID_PLAYER, Route121_SafariZoneEntrance_Movement_BackAwayFromCounter
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_PLAYER, Route121_SafariZoneEntrance_Movement_BackAwayFromCounter
 	releaseall
 	end
 
