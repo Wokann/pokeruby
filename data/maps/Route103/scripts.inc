@@ -10,21 +10,16 @@ Route103_OnTransition:: @ 814EB87
 Route103_EventScript_Rival:: @ 814EB92
 	lockall
 	checkplayergender
-	compare VAR_RESULT, MALE
-	goto_if_eq Route103_EventScript_RivalMay
-	compare VAR_RESULT, FEMALE
-	goto_if_eq Route103_EventScript_RivalBrendan
+	goto_if_eq VAR_RESULT, MALE, Route103_EventScript_RivalMay
+	goto_if_eq VAR_RESULT, FEMALE, Route103_EventScript_RivalBrendan
 	end
 
 Route103_EventScript_RivalMay:: @ 814EBAB
 	msgbox Route103_Text_MayRoute103Pokemon, MSGBOX_DEFAULT
 	playbgm MUS_ENCOUNTER_MAY, TRUE
-	applymovement LOCALID_ROUTE103_RIVAL, Common_Movement_FacePlayer
-	waitmovement LOCALID_NONE
-	applymovement LOCALID_ROUTE103_RIVAL, Common_Movement_ExclamationMark
-	waitmovement LOCALID_NONE
-	applymovement LOCALID_ROUTE103_RIVAL, Common_Movement_Delay48
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_ROUTE103_RIVAL, Common_Movement_FacePlayer
+	applywaitmovement LOCALID_ROUTE103_RIVAL, Common_Movement_ExclamationMark
+	applywaitmovement LOCALID_ROUTE103_RIVAL, Common_Movement_Delay48
 	msgbox Route103_Text_MayLetsBattle, MSGBOX_DEFAULT
 	switch VAR_STARTER_MON
 	case 0, Route103_EventScript_StartMayBattleTreecko
@@ -35,12 +30,9 @@ Route103_EventScript_RivalMay:: @ 814EBAB
 Route103_EventScript_RivalBrendan:: @ 814EC04
 	msgbox Route103_Text_BrendanRoute103Pokemon, MSGBOX_DEFAULT
 	playbgm MUS_ENCOUNTER_BRENDAN, TRUE
-	applymovement LOCALID_ROUTE103_RIVAL, Common_Movement_FacePlayer
-	waitmovement LOCALID_NONE
-	applymovement LOCALID_ROUTE103_RIVAL, Common_Movement_ExclamationMark
-	waitmovement LOCALID_NONE
-	applymovement LOCALID_ROUTE103_RIVAL, Common_Movement_Delay48
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_ROUTE103_RIVAL, Common_Movement_FacePlayer
+	applywaitmovement LOCALID_ROUTE103_RIVAL, Common_Movement_ExclamationMark
+	applywaitmovement LOCALID_ROUTE103_RIVAL, Common_Movement_Delay48
 	msgbox Route103_Text_BrendanLetsBattle, MSGBOX_DEFAULT
 	switch VAR_STARTER_MON
 	case 0, Route103_EventScript_StartBrendanBattleTreecko
@@ -98,20 +90,16 @@ Route103_EventScript_RivalExit:: @ 814ECD9
 	end
 
 Route103_EventScript_RivalExitFacingNorth:: @ 814ED0C
-	applymovement LOCALID_ROUTE103_RIVAL, Route103_Movement_RivalExitFacingNorth1
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_ROUTE103_RIVAL, Route103_Movement_RivalExitFacingNorth1
 	playse SE_LEDGE
-	applymovement LOCALID_ROUTE103_RIVAL, Route103_Movement_RivalExitFacingNorth2
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_ROUTE103_RIVAL, Route103_Movement_RivalExitFacingNorth2
 	goto Route103_EventScript_RivalEnd
 	end
 
 Route103_EventScript_14ED29:: @ 814ED29
-	applymovement LOCALID_ROUTE103_RIVAL, Route103_Movement_RivalExit1
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_ROUTE103_RIVAL, Route103_Movement_RivalExit1
 	playse SE_LEDGE
-	applymovement LOCALID_ROUTE103_RIVAL, Route103_Movement_RivalExit2
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_ROUTE103_RIVAL, Route103_Movement_RivalExit2
 	goto Route103_EventScript_RivalEnd
 	end
 
@@ -174,8 +162,7 @@ Route103_EventScript_Daisy:: @ 814ED94
 Route103_EventScript_Amy:: @ 814EDAB
 	trainerbattle_double TRAINER_AMY_AND_LIV_1, Route103_Text_AmyIntro, Route103_Text_AmyDefeated, Route103_Text_AmyNotEnoughPokemon
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	compare VAR_RESULT, TRUE
-	goto_if_eq Route103_EventScript_AmyRematch
+	goto_if_eq VAR_RESULT, TRUE, Route103_EventScript_AmyRematch
 	msgbox Route103_Text_AmyPostBattle, MSGBOX_AUTOCLOSE
 	end
 
@@ -187,8 +174,7 @@ Route103_EventScript_AmyRematch:: @ 814EDD6
 Route103_EventScript_Liv:: @ 814EDF1
 	trainerbattle_double TRAINER_AMY_AND_LIV_1, Route103_Text_LivIntro, Route103_Text_LivDefeated, Route103_Text_LivNotEnoughPokemon
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	compare VAR_RESULT, TRUE
-	goto_if_eq Route103_EventScript_LivRematch
+	goto_if_eq VAR_RESULT, TRUE, Route103_EventScript_LivRematch
 	msgbox Route103_Text_LivPostBattle, MSGBOX_AUTOCLOSE
 	end
 
@@ -205,8 +191,7 @@ Route103_EventScript_Andrew:: @ 814EE37
 Route103_EventScript_Miguel:: @ 814EE4E
 	trainerbattle_single TRAINER_MIGUEL_1, Route103_Text_MiguelIntro, Route103_Text_MiguelDefeated
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	compare VAR_RESULT, TRUE
-	goto_if_eq Route103_EventScript_MiguelRematch
+	goto_if_eq VAR_RESULT, TRUE, Route103_EventScript_MiguelRematch
 	msgbox Route103_Text_MiguelPostBattle, MSGBOX_AUTOCLOSE
 	end
 
