@@ -8,8 +8,7 @@ JaggedPass_OnResume:: @ 815D271
 	end
 
 JaggedPass_OnTransition:: @ 815D274
-	compare VAR_JAGGED_PASS_ASH_WEATHER, 1
-	call_if_eq JaggedPass_EventScript_SetWeatherAsh
+	call_if_eq VAR_JAGGED_PASS_ASH_WEATHER, 1, JaggedPass_EventScript_SetWeatherAsh
 	end
 
 JaggedPass_EventScript_SetWeatherAsh:: @ 815D280
@@ -25,8 +24,7 @@ JaggedPass_EventScript_Eric:: @ 815D285
 JaggedPass_EventScript_Diana:: @ 815D29C
 	trainerbattle_single TRAINER_DIANA_1, JaggedPass_Text_DianaIntro, JaggedPass_Text_DianaDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	compare VAR_RESULT, TRUE
-	goto_if_eq JaggedPass_EventScript_DianaRematch
+	goto_if_eq VAR_RESULT, TRUE, JaggedPass_EventScript_DianaRematch
 	msgbox JaggedPass_Text_DianaPostBattle, MSGBOX_AUTOCLOSE
 	end
 
@@ -38,8 +36,7 @@ JaggedPass_EventScript_DianaRematch:: @ 815D2C3
 JaggedPass_EventScript_Ethan:: @ 815D2DA
 	trainerbattle_single TRAINER_ETHAN_1, JaggedPass_Text_EthanIntro, JaggedPass_Text_EthanDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	compare VAR_RESULT, TRUE
-	goto_if_eq JaggedPass_EventScript_EthanRematch
+	goto_if_eq VAR_RESULT, TRUE, JaggedPass_EventScript_EthanRematch
 	msgbox JaggedPass_Text_EthanPostBattle, MSGBOX_AUTOCLOSE
 	end
 
