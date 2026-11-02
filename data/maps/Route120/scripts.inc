@@ -9,18 +9,12 @@ Route120_OnResume:: @ 815161E
 	end
 
 Route120_EventScript_RemoveKecleonObject:: @ 8151628
-	compare VAR_0x8004, 0
-	call_if_eq Route120_EventScript_RemoveBridgeKecleon
-	compare VAR_0x8004, 1
-	call_if_eq Route120_EventScript_151672
-	compare VAR_0x8004, 2
-	call_if_eq Route120_EventScript_151676
-	compare VAR_0x8004, 3
-	call_if_eq Route120_EventScript_15167A
-	compare VAR_0x8004, 4
-	call_if_eq Route120_EventScript_15167E
-	compare VAR_0x8004, 5
-	call_if_eq Route120_EventScript_151682
+	call_if_eq VAR_0x8004, 0, Route120_EventScript_RemoveBridgeKecleon
+	call_if_eq VAR_0x8004, 1, Route120_EventScript_151672
+	call_if_eq VAR_0x8004, 2, Route120_EventScript_151676
+	call_if_eq VAR_0x8004, 3, Route120_EventScript_15167A
+	call_if_eq VAR_0x8004, 4, Route120_EventScript_15167E
+	call_if_eq VAR_0x8004, 5, Route120_EventScript_151682
 	return
 
 Route120_EventScript_RemoveBridgeKecleon:: @ 815166B
@@ -77,12 +71,9 @@ Route120_OnTransition:: @ 81516DF
 
 Route120_EventScript_SetWeather:: @ 81516EA
 	getplayerxy VAR_TEMP_0, VAR_TEMP_1
-	compare VAR_TEMP_1, 14
-	goto_if_le Route120_EventScript_SetSunnyWeather
-	compare VAR_TEMP_1, 60
-	goto_if_le Route120_EventScript_TrySetRainyWeather
-	compare VAR_TEMP_1, 61
-	goto_if_ge Route120_EventScript_SetCloudyWeather
+	goto_if_le VAR_TEMP_1, 14, Route120_EventScript_SetSunnyWeather
+	goto_if_le VAR_TEMP_1, 60, Route120_EventScript_TrySetRainyWeather
+	goto_if_ge VAR_TEMP_1, 61, Route120_EventScript_SetCloudyWeather
 	return
 
 Route120_EventScript_SetCloudyWeather:: @ 8151711
@@ -94,10 +85,8 @@ Route120_EventScript_SetSunnyWeather:: @ 8151715
 	return
 
 Route120_EventScript_TrySetRainyWeather:: @ 8151719
-	compare VAR_TEMP_0, 7
-	goto_if_le Route120_EventScript_SetRainyWeather
-	compare VAR_TEMP_0, 19
-	goto_if_le Route120_EventScript_SetSunnyWeather
+	goto_if_le VAR_TEMP_0, 7, Route120_EventScript_SetRainyWeather
+	goto_if_le VAR_TEMP_0, 19, Route120_EventScript_SetSunnyWeather
 	goto Route120_EventScript_SetRainyWeather
 	end
 
@@ -111,10 +100,8 @@ Route120_EventScript_BerryBeauty:: @ 8151739
 	dotimebasedevents
 	goto_if_set FLAG_DAILY_ROUTE_120_RECEIVED_BERRY, Route120_EventScript_ReceivedBerry
 	msgbox Route120_Text_1C58F1, MSGBOX_YESNO
-	compare VAR_RESULT, YES
-	call_if_eq Route120_EventScript_BerryLove
-	compare VAR_RESULT, NO
-	call_if_eq Route120_EventScript_BerryNotLove
+	call_if_eq VAR_RESULT, YES, Route120_EventScript_BerryLove
+	call_if_eq VAR_RESULT, NO, Route120_EventScript_BerryNotLove
 	specialvar VAR_RESULT, GetPlayerTrainerIdOnesDigit
 	switch VAR_RESULT
 	case 0, Route120_EventScript_GiveFigyBerry
@@ -156,8 +143,7 @@ Route120_EventScript_GiveIapapaBerry:: @ 8151808
 
 Route120_EventScript_GiveBerry:: @ 8151813
 	giveitem VAR_0x8004
-	compare VAR_RESULT, FALSE
-	goto_if_eq Common_EventScript_ShowBagIsFull
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
 	setflag FLAG_DAILY_ROUTE_120_RECEIVED_BERRY
 	msgbox Route120_Text_BerryIsRareRaiseItWithCare, MSGBOX_DEFAULT
 	release
@@ -181,8 +167,7 @@ Route120_EventScript_Steven:: @ 8151853
 	faceplayer
 	goto_if_set FLAG_NOT_READY_FOR_BATTLE_ROUTE_120, Route120_EventScript_StevenAskReadyForBattle
 	msgbox Route120_Text_StevenGreeting, MSGBOX_YESNO
-	compare VAR_RESULT, NO
-	goto_if_eq Route120_EventScript_StevenNotReady
+	goto_if_eq VAR_RESULT, NO, Route120_EventScript_StevenNotReady
 	goto Route120_EventScript_StevenBattleKecleon
 	end
 
@@ -194,27 +179,21 @@ Route120_EventScript_StevenNotReady:: @ 8151877
 
 Route120_EventScript_StevenAskReadyForBattle:: @ 8151884
 	msgbox Route120_Text_StevenReadyForBattle, MSGBOX_YESNO
-	compare VAR_RESULT, NO
-	goto_if_eq Route120_EventScript_StevenNotReady
+	goto_if_eq VAR_RESULT, NO, Route120_EventScript_StevenNotReady
 	goto Route120_EventScript_StevenBattleKecleon
 	end
 
 Route120_EventScript_StevenBattleKecleon:: @ 815189D
 	msgbox Route120_Text_StevenShowMeYourPower, MSGBOX_DEFAULT
 	closemessage
-	compare VAR_FACING, DIR_NORTH
-	call_if_eq Route120_EventScript_PlayerApproachKecleonNorth
-	compare VAR_FACING, DIR_WEST
-	call_if_eq Route120_EventScript_PlayerApproachKecleonWest
-	applymovement LOCALID_ROUTE120_STEVEN, Common_Movement_WalkInPlaceFasterLeft
-	waitmovement LOCALID_NONE
+	call_if_eq VAR_FACING, DIR_NORTH, Route120_EventScript_PlayerApproachKecleonNorth
+	call_if_eq VAR_FACING, DIR_WEST, Route120_EventScript_PlayerApproachKecleonWest
+	applywaitmovement LOCALID_ROUTE120_STEVEN, Common_Movement_WalkInPlaceFasterLeft
 	delay 20
 	msgbox Route120_Text_StevenUsedDevonScope, MSGBOX_DEFAULT
 	closemessage
-	applymovement LOCALID_BRIDGE_KECLEON, Common_Movement_WalkInPlaceFasterRight
-	waitmovement LOCALID_NONE
-	applymovement LOCALID_BRIDGE_KECLEON, Movement_KecleonAppears
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_BRIDGE_KECLEON, Common_Movement_WalkInPlaceFasterRight
+	applywaitmovement LOCALID_BRIDGE_KECLEON, Movement_KecleonAppears
 	waitse
 	playmoncry SPECIES_KECLEON, CRY_MODE_ENCOUNTER
 	delay 40
@@ -236,8 +215,7 @@ Route120_EventScript_StevenGiveDeconScope:: @ 8151908
 	setflag FLAG_RECEIVED_DEVON_SCOPE
 	msgbox Route120_Text_StevenGoodbye, MSGBOX_DEFAULT
 	closemessage
-	applymovement LOCALID_ROUTE120_STEVEN, Common_Movement_WalkInPlaceFasterDown
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_ROUTE120_STEVEN, Common_Movement_WalkInPlaceFasterDown
 	delay 50
 	setfieldeffectargument 0, 1
 	dofieldeffect FLDEFF_NPCFLY_OUT
@@ -253,13 +231,11 @@ Route120_EventScript_StevenGiveDeconScope:: @ 8151908
 	end
 
 Route120_EventScript_PlayerApproachKecleonNorth:: @ 815197F
-	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterLeft
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterLeft
 	return
 
 Route120_EventScript_PlayerApproachKecleonWest:: @ 815198A
-	applymovement LOCALID_PLAYER, Route120_Movement_ApproachKecleonWest
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_PLAYER, Route120_Movement_ApproachKecleonWest
 	return
 
 Route120_Movement_ApproachKecleonWest:: @ 8151995
@@ -287,8 +263,7 @@ Route120_EventScript_Colin:: @ 81519B3
 Route120_EventScript_Robert:: @ 81519CA
 	trainerbattle_single TRAINER_ROBERT_1, Route120_Text_RobertIntro, Route120_Text_RobertDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	compare VAR_RESULT, TRUE
-	goto_if_eq Route120_EventScript_RematchRobert
+	goto_if_eq VAR_RESULT, TRUE, Route120_EventScript_RematchRobert
 	msgbox Route120_Text_RobertPostBattle, MSGBOX_AUTOCLOSE
 	end
 
@@ -310,8 +285,7 @@ Route120_EventScript_Jenna:: @ 8151A1F
 Route120_EventScript_151A36:: @ 8151A36
 	trainerbattle_single TRAINER_BRANDON_1, Route120_Text_1BF32B, Route120_Text_1BF36B
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	compare VAR_RESULT, TRUE
-	goto_if_eq Route120_EventScript_151A5D
+	goto_if_eq VAR_RESULT, TRUE, Route120_EventScript_151A5D
 	msgbox Route120_Text_1BF38D, MSGBOX_AUTOCLOSE
 	end
 
