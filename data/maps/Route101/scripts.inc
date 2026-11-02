@@ -30,8 +30,7 @@ Route101_EventScript_StartBirchRescue:: @ 814E948
 	applymovement 4, Route101_Movement_14EA00
 	applymovement LOCALID_ROUTE101_BIRCH, Route101_Movement_BirchRunInCircles
 	waitmovement LOCALID_NONE
-	applymovement LOCALID_ROUTE101_BIRCH, Common_Movement_WalkInPlaceFasterRight
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_ROUTE101_BIRCH, Common_Movement_WalkInPlaceFasterRight
 	applymovement 4, Route101_Movement_14EA27
 	applymovement LOCALID_ROUTE101_BIRCH, Route101_Movement_14EA58
 	waitmovement LOCALID_NONE
@@ -45,8 +44,7 @@ Route101_EventScript_PreventExitSouth:: @ 814E9B8
 	lockall
 	msgbox Route101_Text_DontLeaveMe, MSGBOX_DEFAULT
 	closemessage
-	applymovement LOCALID_PLAYER, Route101_Movement_PreventExitSouth
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_PLAYER, Route101_Movement_PreventExitSouth
 	releaseall
 	end
 
@@ -54,8 +52,7 @@ Route101_EventScript_PreventExitWest:: @ 814E9CE
 	lockall
 	msgbox Route101_Text_DontLeaveMe, MSGBOX_DEFAULT
 	closemessage
-	applymovement LOCALID_PLAYER, Route101_Movement_PreventExitWest
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_PLAYER, Route101_Movement_PreventExitWest
 	releaseall
 	end
 
@@ -63,8 +60,7 @@ Route101_EventScript_PreventExitNorth:: @ 814E9E4
 	lockall
 	msgbox Route101_Text_DontLeaveMe, MSGBOX_DEFAULT
 	closemessage
-	applymovement LOCALID_PLAYER, Route101_Movement_PreventExitNorth
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_PLAYER, Route101_Movement_PreventExitNorth
 	releaseall
 	end
 
@@ -222,12 +218,10 @@ Route101_EventScript_BirchsBag:: @ 814EA7F
 	fadescreen FADE_TO_BLACK
 	removeobject 4
 	setobjectxy LOCALID_PLAYER, 6, 13
-	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterLeft
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterLeft
 	special ChooseStarter
 	waitstate
-	applymovement LOCALID_ROUTE101_BIRCH, Route101_Movement_BirchApproachPlayer
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_ROUTE101_BIRCH, Route101_Movement_BirchApproachPlayer
 	msgbox Route101_Text_YouSavedMe, MSGBOX_DEFAULT
 	special HealPlayerParty
 	setflag FLAG_HIDE_BIRCH_BATTLE_POOCHYENA
