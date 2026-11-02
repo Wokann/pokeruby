@@ -3,10 +3,8 @@ Route110_SeasideCyclingRoadNorthEntrance_MapScripts:: @ 81634C8
 	.byte 0
 
 Route110_SeasideCyclingRoadNorthEntrance_OnTransition:: @ 81634CE
-	compare VAR_CYCLING_CHALLENGE_STATE, 3
-	call_if_eq Route110_SeasideCyclingRoadNorthEntrance_EventScript_RestartChallenge
-	compare VAR_CYCLING_CHALLENGE_STATE, 2
-	call_if_eq Route110_SeasideCyclingRoadNorthEntrance_EventScript_RestartChallenge
+	call_if_eq VAR_CYCLING_CHALLENGE_STATE, 3, Route110_SeasideCyclingRoadNorthEntrance_EventScript_RestartChallenge
+	call_if_eq VAR_CYCLING_CHALLENGE_STATE, 2, Route110_SeasideCyclingRoadNorthEntrance_EventScript_RestartChallenge
 	end
 
 Route110_SeasideCyclingRoadNorthEntrance_EventScript_RestartChallenge:: @ 81634E5
@@ -24,10 +22,8 @@ Route110_SeasideCyclingRoadNorthEntrance_EventScript_BikeCheck:: @ 81634F7
 @ Coord event directly in front of the gatesman heading left to right
 	lockall
 	specialvar VAR_RESULT, GetPlayerAvatarBike @ player state?
-	compare VAR_RESULT, 2
-	call_if_eq Route110_SeasideCyclingRoadNorthEntrance_EventScript_OnMachBike
-	compare VAR_RESULT, 0
-	goto_if_eq Route110_SeasideCyclingRoadNorthEntrance_EventScript_NoBike
+	call_if_eq VAR_RESULT, 2, Route110_SeasideCyclingRoadNorthEntrance_EventScript_OnMachBike
+	goto_if_eq VAR_RESULT, 0, Route110_SeasideCyclingRoadNorthEntrance_EventScript_NoBike
 	setflag FLAG_SYS_CYCLING_ROAD
 	setvar VAR_TEMP_1, 1
 	releaseall
@@ -42,8 +38,7 @@ Route110_SeasideCyclingRoadNorthEntrance_EventScript_NoBike:: @ 8163523
 @ You don't have a bike!
 	msgbox Route110_SeasideCyclingRoadNorthEntrance_Text_TooDangerousToWalk, MSGBOX_DEFAULT
 	closemessage
-	applymovement LOCALID_PLAYER, Route110_SeasideCyclingRoadNorthEntrance_Movement_PushPlayerBackFromCounter
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_PLAYER, Route110_SeasideCyclingRoadNorthEntrance_Movement_PushPlayerBackFromCounter
 	releaseall
 	end
 
