@@ -20,23 +20,19 @@ VerdanturfTown_ContestLobby_EventScript_ContestReceptionist:: @ 8153D76
 
 VerdanturfTown_ContestLobby_EventScript_LeadToContestHall:: @ 8153DA1
 	lockall
-	applymovement LOCALID_CONTEST_LOBBY_RECEPTIONIST, VerdanturfTown_ContestLobby_Movement_ReceptionistApproachCounter
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_CONTEST_LOBBY_RECEPTIONIST, VerdanturfTown_ContestLobby_Movement_ReceptionistApproachCounter
 	playse SE_BRIDGE_WALK
 	setmetatile 4, 2, METATILE_Contest_WallShadow, TRUE
 	setmetatile 4, 3, METATILE_Contest_FloorShadow, TRUE
 	special DrawWholeMapView
-	applymovement LOCALID_CONTEST_LOBBY_RECEPTIONIST, VerdanturfTown_ContestLobby_Movement_ReceptionistExitCounter
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_CONTEST_LOBBY_RECEPTIONIST, VerdanturfTown_ContestLobby_Movement_ReceptionistExitCounter
 	playse SE_BRIDGE_WALK
 	setmetatile 4, 2, METATILE_Contest_CounterFlap_Top, TRUE
 	setmetatile 4, 3, METATILE_Contest_CounterFlap_Bottom, TRUE
 	special DrawWholeMapView
 	delay 20
-	applymovement LOCALID_CONTEST_LOBBY_RECEPTIONIST, VerdanturfTown_ContestLobby_Movement_ReceptionistFacePlayer
-	waitmovement LOCALID_NONE
-	applymovement LOCALID_PLAYER, VerdanturfTown_ContestLobby_Movement_PlayerApproachReceptionist
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_CONTEST_LOBBY_RECEPTIONIST, VerdanturfTown_ContestLobby_Movement_ReceptionistFacePlayer
+	applywaitmovement LOCALID_PLAYER, VerdanturfTown_ContestLobby_Movement_PlayerApproachReceptionist
 	msgbox LilycoveCity_ContestLobby_Text_ComeThroughHere, MSGBOX_DEFAULT
 	closemessage
 	applymovement LOCALID_CONTEST_LOBBY_RECEPTIONIST, VerdanturfTown_ContestLobby_Movement_ReceptionistWalkToContestHall
@@ -104,8 +100,7 @@ VerdanturfTown_ContestLobby_EventScript_AttractGiver:: @ 8153E47
 	goto_if_set FLAG_RECEIVED_TM_ATTRACT, VerdanturfTown_ContestLobby_EventScript_ReceivedAttract
 	msgbox VerdanturfTown_ContestLobby_Text_AttractionRunsDeep, MSGBOX_DEFAULT
 	giveitem ITEM_TM_ATTRACT
-	compare VAR_RESULT, FALSE
-	goto_if_eq Common_EventScript_ShowBagIsFull
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
 	setflag FLAG_RECEIVED_TM_ATTRACT
 	release
 	end
