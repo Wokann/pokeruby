@@ -8,25 +8,20 @@ MeteorFalls_1F_1R_MapScript1_15C496:: @ 815C496
 
 MeteorFalls_1F_1R_EventScript_15C49C:: @ 815C49C
 	lockall
-	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterDown
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterDown
 	delay 30
-	applymovement 5, Common_Movement_WalkInPlaceFasterDown
-	waitmovement LOCALID_NONE
+	applywaitmovement 5, Common_Movement_WalkInPlaceFasterDown
 	msgbox MeteorFalls_1F_1R_Text_WithThisMeteorite, MSGBOX_DEFAULT
 	closemessage
 	applymovement 5, Common_Movement_WalkInPlaceFasterUp
 	applymovement 6, Common_Movement_WalkInPlaceFasterUp
 	waitmovement LOCALID_NONE
 	playse SE_PIN
-	applymovement 5, Common_Movement_ExclamationMark
-	waitmovement LOCALID_NONE
-	applymovement 5, Common_Movement_Delay48
-	waitmovement LOCALID_NONE
+	applywaitmovement 5, Common_Movement_ExclamationMark
+	applywaitmovement 5, Common_Movement_Delay48
 	msgbox MeteorFalls_1F_1R_Text_193268, MSGBOX_DEFAULT
 	closemessage
-	applymovement 5, MeteorFalls_1F_1R_Movement_15C5EE
-	waitmovement LOCALID_NONE
+	applywaitmovement 5, MeteorFalls_1F_1R_Movement_15C5EE
 	msgbox MeteorFalls_1F_1R_Text_1932C5, MSGBOX_DEFAULT
 	closemessage
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterLeft
@@ -51,8 +46,7 @@ MeteorFalls_1F_1R_EventScript_15C49C:: @ 815C49C
 	waitmovement LOCALID_NONE
 	removeobject 5
 	removeobject 6
-	applymovement 7, MeteorFalls_1F_1R_Movement_15C628
-	waitmovement LOCALID_NONE
+	applywaitmovement 7, MeteorFalls_1F_1R_Movement_15C628
 	.ifdef SAPPHIRE
 	msgbox MeteorFalls_1F_1R_Text_1933EC, MSGBOX_DEFAULT
 	.else
@@ -63,11 +57,9 @@ MeteorFalls_1F_1R_EventScript_15C49C:: @ 815C49C
 	applymovement 9, MeteorFalls_1F_1R_Movement_15C64A
 	waitmovement LOCALID_NONE
 	msgbox MeteorFalls_1F_1R_Text_193720, MSGBOX_DEFAULT
-	applymovement 7, Common_Movement_WalkInPlaceFasterDown
-	waitmovement LOCALID_NONE
+	applywaitmovement 7, Common_Movement_WalkInPlaceFasterDown
 	msgbox MeteorFalls_1F_1R_Text_193747, MSGBOX_DEFAULT
-	applymovement 7, Common_Movement_WalkInPlaceFasterLeft
-	waitmovement LOCALID_NONE
+	applywaitmovement 7, Common_Movement_WalkInPlaceFasterLeft
 	msgbox MeteorFalls_1F_1R_Text_1937AA, MSGBOX_DEFAULT
 	closemessage
 	applymovement 7, MeteorFalls_1F_1R_Movement_15C61F
