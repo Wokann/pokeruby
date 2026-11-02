@@ -32,8 +32,7 @@ Route104_EventScript_ExpertF:: @ 814EEC8
 	goto_if_set FLAG_RECEIVED_CHESTO_BERRY_ROUTE_104, Route104_EventScript_ReceivedBerry
 	msgbox Route104_Text_PlantBerriesInSoilTakeThis, MSGBOX_DEFAULT
 	giveitem ITEM_CHESTO_BERRY
-	compare VAR_RESULT, FALSE
-	goto_if_eq Common_EventScript_ShowBagIsFull
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
 	setflag FLAG_RECEIVED_CHESTO_BERRY_ROUTE_104
 	msgbox Route104_Text_TrainersOftenMakeMonHoldBerries, MSGBOX_DEFAULT
 	release
@@ -50,8 +49,7 @@ Route104_EventScript_WhiteHerbFlorist:: @ 814EF09
 	goto_if_set FLAG_RECEIVED_WHITE_HERB, Route104_EventScript_ReceivedWhiteHerb
 	msgbox Route104_Text_DontNeedThisTakeIt, MSGBOX_DEFAULT
 	giveitem ITEM_WHITE_HERB
-	compare VAR_RESULT, FALSE
-	goto_if_eq Common_EventScript_ShowBagIsFull
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
 	setflag FLAG_RECEIVED_WHITE_HERB
 	release
 	end
@@ -103,8 +101,7 @@ Route104_EventScript_Boy2:: @ 814EF93
 	goto_if_set FLAG_RECEIVED_TM_BULLET_SEED, Route104_EventScript_ReceivedBulletSeed
 	msgbox Route104_Text_LikeFillingMouthWithSeedsTakeThis, MSGBOX_DEFAULT
 	giveitem ITEM_TM_BULLET_SEED
-	compare VAR_RESULT, FALSE
-	goto_if_eq Common_EventScript_ShowBagIsFull
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
 	setflag FLAG_RECEIVED_TM_BULLET_SEED
 	release
 	end
@@ -121,28 +118,23 @@ Route104_EventScript_Girl2:: @ 814EFCC
 Route104_EventScript_SailToDewford:: @ 814EFD5
 	setobjectsubpriority LOCALID_ROUTE104_BRINEY, MAP_ROUTE104, 0
 	setobjectsubpriority LOCALID_PLAYER, MAP_ROUTE104, 0
-	applymovement LOCALID_ROUTE104_BRINEY, Route104_Movement_BrineyBoardBoat
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_ROUTE104_BRINEY, Route104_Movement_BrineyBoardBoat
 	removeobject LOCALID_ROUTE104_BRINEY
-	applymovement LOCALID_PLAYER, Route104_Movement_PlayerBoardBoat
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_PLAYER, Route104_Movement_PlayerBoardBoat
 	hideobjectat LOCALID_PLAYER, MAP_ROUTE104
 	call Common_EventScript_PlayBrineysBoatMusic
 	applymovement LOCALID_ROUTE104_BOAT, Route104_Movement_SailToDewford
 	applymovement LOCALID_PLAYER, Route104_Movement_SailToDewford
 	waitmovement LOCALID_NONE
-	applymovement LOCALID_PLAYER, Route104_Movement_PlayerExitBoat
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_PLAYER, Route104_Movement_PlayerExitBoat
 	call Common_EventScript_StopBrineysBoatMusic
 	showobjectat LOCALID_PLAYER, MAP_DEWFORD_TOWN
-	applymovement LOCALID_PLAYER, Route104_Movement_PlayerMoveForBriney
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_PLAYER, Route104_Movement_PlayerMoveForBriney
 	setobjectxyperm LOCALID_DEWFORD_BRINEY, 12, 8
 	addobject LOCALID_DEWFORD_BRINEY
 	setobjectsubpriority LOCALID_DEWFORD_BRINEY, MAP_DEWFORD_TOWN, 0
 	clearflag FLAG_HIDE_MR_BRINEY_DEWFORD_TOWN
-	applymovement LOCALID_DEWFORD_BRINEY, Route104_Movement_BrineyExitBoat
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_DEWFORD_BRINEY, Route104_Movement_BrineyExitBoat
 	addobject LOCALID_DEWFORD_BOAT
 	clearflag FLAG_HIDE_MR_BRINEY_BOAT_DEWFORD_TOWN
 	call Common_EventScript_StopBrineysBoatMusic
@@ -403,8 +395,7 @@ Route104_EventScript_Billy:: @ 814F189
 Route104_EventScript_Haley:: @ 814F1A0
 	trainerbattle_single TRAINER_HALEY_1, Route104_Text_HaleyIntro, Route104_Text_HaleyDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	compare VAR_RESULT, TRUE
-	goto_if_eq Route104_EventScript_RematchHaley
+	goto_if_eq VAR_RESULT, TRUE, Route104_EventScript_RematchHaley
 	msgbox Route104_Text_HaleyPostBattle, MSGBOX_AUTOCLOSE
 	end
 
@@ -416,8 +407,7 @@ Route104_EventScript_RematchHaley:: @ 814F1C7
 Route104_EventScript_Winston:: @ 814F1DE
 	trainerbattle_single TRAINER_WINSTON_1, Route104_Text_WinstonIntro, Route104_Text_WinstonDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	compare VAR_RESULT, TRUE
-	goto_if_eq Route104_EventScript_RematchWinston
+	goto_if_eq VAR_RESULT, TRUE, Route104_EventScript_RematchWinston
 	msgbox Route104_Text_WinstonPostBattle, MSGBOX_AUTOCLOSE
 	end
 
@@ -429,8 +419,7 @@ Route104_EventScript_RematchWinston:: @ 814F205
 Route104_EventScript_Cindy:: @ 814F21C
 	trainerbattle_single TRAINER_CINDY_1, Route104_Text_CindyIntro, Route104_Text_CindyDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	compare VAR_RESULT, TRUE
-	goto_if_eq Route104_EventScript_RematchCindy
+	goto_if_eq VAR_RESULT, TRUE, Route104_EventScript_RematchCindy
 	msgbox Route104_Text_CindyPostBattle, MSGBOX_AUTOCLOSE
 	end
 

@@ -4,8 +4,7 @@ Route104_MrBrineysHouse_MapScripts:: @ 815BCB2
 
 Route104_MrBrineysHouse_OnTransition:: @ 815BCB8
 	setflag FLAG_LANDMARK_MR_BRINEY_HOUSE
-	compare VAR_BRINEY_HOUSE_STATE, 1
-	call_if_eq Route104_MrBrineysHouse_EventScript_SetBrineyPeekoPos
+	call_if_eq VAR_BRINEY_HOUSE_STATE, 1, Route104_MrBrineysHouse_EventScript_SetBrineyPeekoPos
 	call_if_set FLAG_RECEIVED_POKENAV, Route104_MrBrineysHouse_EventScript_HideRustboroRival
 	end
 
@@ -33,8 +32,7 @@ Route104_MrBrineysHouse_EventScript_SailingIntro:: @ 815BD0E
 	setflag FLAG_MR_BRINEY_SAILING_INTRO
 	msgbox Route104_MrBrineysHouse_Text_WaitUpPeeko, MSGBOX_DEFAULT
 	msgbox Route104_MrBrineysHouse_Text_ItsYouLetsSailToDewford, MSGBOX_YESNO
-	compare VAR_RESULT, NO
-	goto_if_eq Route104_MrBrineysHouse_EventScript_DeclineDeliverySailing
+	goto_if_eq VAR_RESULT, NO, Route104_MrBrineysHouse_EventScript_DeclineDeliverySailing
 	goto Route104_MrBrineysHouse_EventScript_SailToDewford
 	end
 
@@ -50,15 +48,13 @@ Route104_MrBrineysHouse_EventScript_WhereAreWeBound:: @ 815BD32
 
 Route104_MrBrineysHouse_EventScript_SailBothDeliveries:: @ 815BD65
 	msgbox Route104_MrBrineysHouse_Text_NeedToMakeDeliveriesSailToDewford, MSGBOX_YESNO
-	compare VAR_RESULT, NO
-	goto_if_eq Route104_MrBrineysHouse_EventScript_DeclineDeliverySailing
+	goto_if_eq VAR_RESULT, NO, Route104_MrBrineysHouse_EventScript_DeclineDeliverySailing
 	goto Route104_MrBrineysHouse_EventScript_SailToDewford
 	end
 
 Route104_MrBrineysHouse_EventScript_SailDeliverPackage:: @ 815BD7E
 	msgbox Route104_MrBrineysHouse_Text_NeedToDeliverPackageSailToDewford, MSGBOX_YESNO
-	compare VAR_RESULT, NO
-	goto_if_eq Route104_MrBrineysHouse_EventScript_DeclineDeliverySailing
+	goto_if_eq VAR_RESULT, NO, Route104_MrBrineysHouse_EventScript_DeclineDeliverySailing
 	goto Route104_MrBrineysHouse_EventScript_SailToDewford
 	end
 
