@@ -8,10 +8,8 @@ Route119_OnResume:: @ 8151172
 	end
 
 Route119_EventScript_TryRemoveKecleon:: @ 815117C
-	compare VAR_0x8004, 6
-	call_if_eq Route119_EventScript_151193
-	compare VAR_0x8004, 7
-	call_if_eq Route119_EventScript_151197
+	call_if_eq VAR_0x8004, 6, Route119_EventScript_151193
+	call_if_eq VAR_0x8004, 7, Route119_EventScript_151197
 	return
 
 Route119_EventScript_151193:: @ 8151193
@@ -26,8 +24,7 @@ Route119_OnTransition:: @ 815119B
 	call Common_EventScript_SetupRivalGfxId
 	call Common_EventScript_SetupRivalOnBikeGfxId
 	call Common_EventScript_SetupEvilTeamGfxIds
-	compare VAR_WEATHER_INSTITUTE_STATE, 1
-	call_if_eq Route119_EventScript_MoveInstituteWorkersDownstairs
+	call_if_eq VAR_WEATHER_INSTITUTE_STATE, 1, Route119_EventScript_MoveInstituteWorkersDownstairs
 	special SetRoute119Weather
 	end
 
@@ -51,30 +48,21 @@ Route119_EventScript_RivalEncounter:: @ 81511DB
 	lockall
 	addobject LOCALID_ROUTE119_RIVAL_ON_BIKE
 	checkplayergender
-	compare VAR_RESULT, MALE
-	call_if_eq Route119_EventScript_PlayMayMusic
-	compare VAR_RESULT, FEMALE
-	call_if_eq Route119_EventScript_PlayBrendanMusic
+	call_if_eq VAR_RESULT, MALE, Route119_EventScript_PlayMayMusic
+	call_if_eq VAR_RESULT, FEMALE, Route119_EventScript_PlayBrendanMusic
 	delay 65
-	compare VAR_TEMP_1, 1
-	call_if_eq Route119_EventScript_RivalEnter1
-	compare VAR_TEMP_1, 2
-	call_if_eq Route119_EventScript_RivalEnter2
-	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterDown
-	waitmovement LOCALID_NONE
+	call_if_eq VAR_TEMP_1, 1, Route119_EventScript_RivalEnter1
+	call_if_eq VAR_TEMP_1, 2, Route119_EventScript_RivalEnter2
+	applywaitmovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterDown
 	delay 30
-	compare VAR_TEMP_1, 1
-	call_if_eq Route119_EventScript_SetRivalPos1
-	compare VAR_TEMP_1, 2
-	call_if_eq Route119_EventScript_SetRivalPos2
+	call_if_eq VAR_TEMP_1, 1, Route119_EventScript_SetRivalPos1
+	call_if_eq VAR_TEMP_1, 2, Route119_EventScript_SetRivalPos2
 	removeobject LOCALID_ROUTE119_RIVAL_ON_BIKE
 	addobject LOCALID_ROUTE119_RIVAL
 	delay 30
 	checkplayergender
-	compare VAR_RESULT, MALE
-	goto_if_eq Route119_EventScript_BattleMay
-	compare VAR_RESULT, FEMALE
-	goto_if_eq Route119_EventScript_BattleBrendan
+	goto_if_eq VAR_RESULT, MALE, Route119_EventScript_BattleMay
+	goto_if_eq VAR_RESULT, FEMALE, Route119_EventScript_BattleBrendan
 	releaseall
 	end
 
@@ -153,17 +141,13 @@ Route119_EventScript_GiveFlyHM:: @ 8151352
 
 Route119_EventScript_151362:: @ 8151362
 	closemessage
-	compare VAR_TEMP_1, 1
-	call_if_eq Route119_EventScript_SetRivalPos1
-	compare VAR_TEMP_1, 2
-	call_if_eq Route119_EventScript_SetRivalPos2
+	call_if_eq VAR_TEMP_1, 1, Route119_EventScript_SetRivalPos1
+	call_if_eq VAR_TEMP_1, 2, Route119_EventScript_SetRivalPos2
 	removeobject LOCALID_ROUTE119_RIVAL
 	addobject LOCALID_ROUTE119_RIVAL_ON_BIKE
 	delay 30
-	compare VAR_TEMP_1, 1
-	call_if_eq Route119_EventScript_RivalExit1
-	compare VAR_TEMP_1, 2
-	call_if_eq Route119_EventScript_RivalExit2
+	call_if_eq VAR_TEMP_1, 1, Route119_EventScript_RivalExit1
+	call_if_eq VAR_TEMP_1, 2, Route119_EventScript_RivalExit2
 	removeobject LOCALID_ROUTE119_RIVAL_ON_BIKE
 	setvar VAR_ROUTE119_STATE, 1
 	savebgm MUS_DUMMY
@@ -172,23 +156,19 @@ Route119_EventScript_151362:: @ 8151362
 	end
 
 Route119_EventScript_RivalEnter1:: @ 81513A6
-	applymovement LOCALID_ROUTE119_RIVAL_ON_BIKE, Route119_Movement_RivalEnter1
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_ROUTE119_RIVAL_ON_BIKE, Route119_Movement_RivalEnter1
 	return
 
 Route119_EventScript_RivalEnter2:: @ 81513B1
-	applymovement LOCALID_ROUTE119_RIVAL_ON_BIKE, Route119_Movement_RivalEnter2
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_ROUTE119_RIVAL_ON_BIKE, Route119_Movement_RivalEnter2
 	return
 
 Route119_EventScript_RivalExit1:: @ 81513BC
-	applymovement LOCALID_ROUTE119_RIVAL_ON_BIKE, Route119_Movement_RivalExit1
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_ROUTE119_RIVAL_ON_BIKE, Route119_Movement_RivalExit1
 	return
 
 Route119_EventScript_RivalExit2:: @ 81513C7
-	applymovement LOCALID_ROUTE119_RIVAL_ON_BIKE, Route119_Movement_RivalExit2
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_ROUTE119_RIVAL_ON_BIKE, Route119_Movement_RivalExit2
 	return
 
 Route119_EventScript_SetRivalPos1:: @ 81513D2
@@ -296,8 +276,7 @@ Route119_EventScript_Kent:: @ 81514A8
 Route119_EventScript_Jackson:: @ 81514BF
 	trainerbattle_single TRAINER_JACKSON_1, Route119_Text_JacksonIntro, Route119_Text_JacksonDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	compare VAR_RESULT, TRUE
-	goto_if_eq Route119_EventScript_RematchJackson
+	goto_if_eq VAR_RESULT, TRUE, Route119_EventScript_RematchJackson
 	msgbox Route119_Text_JacksonPostBattle, MSGBOX_AUTOCLOSE
 	end
 
@@ -309,8 +288,7 @@ Route119_EventScript_RematchJackson:: @ 81514E6
 Route119_EventScript_Catherine:: @ 81514FD
 	trainerbattle_single TRAINER_CATHERINE_1, Route119_Text_CatherineIntro, Route119_Text_CatherineDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	compare VAR_RESULT, TRUE
-	goto_if_eq Route119_EventScript_RematchCatherine
+	goto_if_eq VAR_RESULT, TRUE, Route119_EventScript_RematchCatherine
 	msgbox Route119_Text_CatherinePostBattle, MSGBOX_AUTOCLOSE
 	end
 
@@ -354,8 +332,7 @@ Route119_EventScript_1515C5:: @ 81515C5
 	faceplayer
 	msgbox Route119_Text_StayAwayFromWeatherInstitute, MSGBOX_DEFAULT
 	closemessage
-	applymovement VAR_LAST_TALKED, Common_Movement_FaceOriginalDirection
-	waitmovement LOCALID_NONE
+	applywaitmovement VAR_LAST_TALKED, Common_Movement_FaceOriginalDirection
 	release
 	end
 
@@ -364,8 +341,7 @@ Route119_EventScript_1515DC:: @ 81515DC
 	faceplayer
 	msgbox Route119_Text_DontGoNearWeatherInstitute, MSGBOX_DEFAULT
 	closemessage
-	applymovement VAR_LAST_TALKED, Common_Movement_FaceOriginalDirection
-	waitmovement LOCALID_NONE
+	applywaitmovement VAR_LAST_TALKED, Common_Movement_FaceOriginalDirection
 	release
 	end
 
