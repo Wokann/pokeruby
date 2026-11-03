@@ -8,14 +8,12 @@ BattleTower_BattleRoom_OnFrame:: @ 81608E1
 
 BattleTower_BattleRoom_EventScript_1608EB:: @ 81608EB
 	setvar VAR_TEMP_0, 1
-	applymovement LOCALID_PLAYER, BattleTower_BattleRoom_Movement_PlayerEnter
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_PLAYER, BattleTower_BattleRoom_Movement_PlayerEnter
 
 BattleTower_BattleRoom_EventScript_1608FA:: @ 81608FA
 	special ChooseNextBattleTowerTrainer
 	addobject LOCALID_TOWER_BATTLE_OPPONENT
-	applymovement LOCALID_TOWER_BATTLE_OPPONENT, BattleTower_BattleRoom_Movement_OpponentEnter
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_TOWER_BATTLE_OPPONENT, BattleTower_BattleRoom_Movement_OpponentEnter
 	special PrintBattleTowerTrainerGreeting
 	msgbox gStringVar4, MSGBOX_DEFAULT
 	waitmessage
@@ -43,13 +41,10 @@ BattleTower_BattleRoom_EventScript_160961:: @ 8160961
 	special SetBattleTowerProperty
 	switch VAR_RESULT
 	case FRONTIER_STAGES_PER_CHALLENGE + 1, BattleTower_BattleRoom_EventScript_160A56
-	applymovement LOCALID_TOWER_BATTLE_OPPONENT, BattleTower_BattleRoom_Movement_OpponentExit
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_TOWER_BATTLE_OPPONENT, BattleTower_BattleRoom_Movement_OpponentExit
 	removeobject LOCALID_TOWER_BATTLE_OPPONENT
-	applymovement LOCALID_TOWER_BATTLE_ATTENDANT_1, BattleTower_BattleRoom_Movement_AttendantApproachPlayer
-	waitmovement LOCALID_NONE
-	applymovement LOCALID_PLAYER, BattleTower_BattleRoom_Movement_PlayerFaceAttendant
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_TOWER_BATTLE_ATTENDANT_1, BattleTower_BattleRoom_Movement_AttendantApproachPlayer
+	applywaitmovement LOCALID_PLAYER, BattleTower_BattleRoom_Movement_PlayerFaceAttendant
 	msgbox BattleTower_BattleRoom_Text_RestoreMonsToFullHealth, MSGBOX_DEFAULT
 	special LoadPlayerParty
 	special SavePlayerParty
@@ -81,10 +76,8 @@ BattleTower_BattleRoom_EventScript_160A0E:: @ 8160A0E
 
 BattleTower_BattleRoom_EventScript_ContinueChallenge:: @ 8160A3C
 	closemessage
-	applymovement LOCALID_PLAYER, BattleTower_BattleRoom_Movement_PlayerFaceBattle
-	waitmovement LOCALID_NONE
-	applymovement LOCALID_TOWER_BATTLE_ATTENDANT_1, BattleTower_BattleRoom_Movement_AttendantReturnToPos
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_PLAYER, BattleTower_BattleRoom_Movement_PlayerFaceBattle
+	applywaitmovement LOCALID_TOWER_BATTLE_ATTENDANT_1, BattleTower_BattleRoom_Movement_AttendantReturnToPos
 	goto BattleTower_BattleRoom_EventScript_1608FA
 
 BattleTower_BattleRoom_EventScript_160A56:: @ 8160A56
