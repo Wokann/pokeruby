@@ -4358,7 +4358,7 @@ Move_AERIAL_ACE: @ 81CD499
 
 Move_IRON_DEFENSE: @ 81CD503
 	loopsewithpan SE_SHINY, SOUND_PAN_ATTACKER, 28, 2
-	createvisualtask sub_80E0A4C, 5, 0, 0, 0
+	createvisualtask sub_80E0A4C, 5, FALSE, FALSE, RGB_BLACK
 	createsprite gComplexPaletteBlendSpriteTemplate, ANIM_ATTACKER, 2, F_PAL_BG, 8, 2, RGB_WHITEALPHA, 14, RGB_WHITEALPHA, 0
 	waitforvisualfinish
 	end
@@ -4570,7 +4570,7 @@ Move_SHOCK_WAVE: @ 81CD867
 
 Move_HARDEN: @ 81CD909
 	loopsewithpan SE_M_HARDEN, SOUND_PAN_ATTACKER, 28, 2
-	createvisualtask sub_80E0A4C, 5, 0, 0, 0
+	createvisualtask sub_80E0A4C, 5, FALSE, FALSE, RGB_BLACK
 	waitforvisualfinish
 	end
 
@@ -7203,7 +7203,7 @@ Move_STEEL_WING: @ 81D1807
 	loadspritegfx ANIM_TAG_GUST
 	loadspritegfx ANIM_TAG_IMPACT
 	loopsewithpan SE_M_HARDEN, SOUND_PAN_ATTACKER, 28, 2
-	createvisualtask sub_80E0A4C, 5, 0, 0, 0
+	createvisualtask sub_80E0A4C, 5, FALSE, FALSE, RGB_BLACK
 	waitforvisualfinish
 	monbg ANIM_DEF_PARTNER
 	splitbgprio ANIM_TARGET
@@ -7229,7 +7229,7 @@ Move_STEEL_WING: @ 81D1807
 Move_IRON_TAIL: @ 81D18B6
 	loadspritegfx ANIM_TAG_IMPACT
 	loopsewithpan SE_M_HARDEN, SOUND_PAN_ATTACKER, 28, 2
-	createvisualtask sub_80E0A4C, 5, 1, 0, 0
+	createvisualtask sub_80E0A4C, 5, TRUE, FALSE, RGB_BLACK
 	waitforvisualfinish
 	monbg ANIM_TARGET
 	setalpha 12, 8
@@ -7249,7 +7249,7 @@ Move_POISON_TAIL: @ 81D1914
 	loadspritegfx ANIM_TAG_IMPACT
 	loadspritegfx ANIM_TAG_POISON_BUBBLE
 	loopsewithpan SE_M_HARDEN, SOUND_PAN_ATTACKER, 28, 2
-	createvisualtask sub_80E0A4C, 5, 1, 1, 23768
+	createvisualtask sub_80E0A4C, 5, TRUE, TRUE, RGB(24, 6, 23)
 	waitforvisualfinish
 	monbg ANIM_TARGET
 	setalpha 12, 8
@@ -7269,7 +7269,7 @@ Move_POISON_TAIL: @ 81D1914
 Move_METAL_CLAW: @ 81D197A
 	loadspritegfx ANIM_TAG_CLAW_SLASH
 	loopsewithpan SE_M_HARDEN, SOUND_PAN_ATTACKER, 28, 2
-	createvisualtask sub_80E0A4C, 5, 0, 0, 0
+	createvisualtask sub_80E0A4C, 5, FALSE, FALSE, RGB_BLACK
 	waitforvisualfinish
 	createsprite gHorizontalLungeSpriteTemplate, ANIM_ATTACKER, 2, 6, 4
 	delay 2
