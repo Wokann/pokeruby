@@ -384,7 +384,6 @@ SECTIONS {
         src/rtc.o(.rodata);
         src/main_menu.o(.rodata);
 		src/battle_controllers.o(.rodata);
-        data/mon_attrs.o(.rodata);
         src/data.o(.rodata);
         src/battle_bg.o(.rodata);
         data/btl_attrs.o(.rodata);

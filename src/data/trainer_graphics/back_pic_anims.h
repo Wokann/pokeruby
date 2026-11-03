@@ -1,0 +1,54 @@
+static const union AnimCmd sAnimCmd_RubySapphireBrendan_1[] =
+{
+    ANIMCMD_FRAME(0, 24),
+    ANIMCMD_FRAME(1, 9),
+    ANIMCMD_FRAME(2, 24),
+    ANIMCMD_FRAME(0, 9),
+    ANIMCMD_FRAME(3, 50),
+    ANIMCMD_END,
+};
+
+static const union AnimCmd sAnimCmd_RubySapphireMay_1[] =
+{
+    ANIMCMD_FRAME(0, 24),
+    ANIMCMD_FRAME(1, 9),
+    ANIMCMD_FRAME(2, 24),
+    ANIMCMD_FRAME(0, 9),
+    ANIMCMD_FRAME(3, 50),
+    ANIMCMD_END,
+};
+
+static const union AnimCmd sAnimCmd_Wally_1[] =
+{
+    ANIMCMD_FRAME(0, 24),
+    ANIMCMD_FRAME(1, 9),
+    ANIMCMD_FRAME(2, 24),
+    ANIMCMD_FRAME(0, 9),
+    ANIMCMD_FRAME(3, 50),
+    ANIMCMD_END,
+};
+
+static const union AnimCmd *const sBackAnims_RubySapphireBrendan[] =
+{
+    sAnim_GeneralFrame3,
+    sAnimCmd_RubySapphireBrendan_1,
+};
+
+static const union AnimCmd *const sBackAnims_RubySapphireMay[] =
+{
+    sAnim_GeneralFrame3,
+    sAnimCmd_RubySapphireMay_1,
+};
+
+static const union AnimCmd *const sBackAnims_Wally[] =
+{
+    sAnim_GeneralFrame3,
+    sAnimCmd_Wally_1,
+};
+
+const union AnimCmd *const *const gTrainerBackAnimsPtrTable[] =
+{
+    [TRAINER_BACK_PIC_RUBY_SAPPHIRE_BRENDAN] = sBackAnims_RubySapphireBrendan,
+    [TRAINER_BACK_PIC_RUBY_SAPPHIRE_MAY] = sBackAnims_RubySapphireMay,
+    [TRAINER_BACK_PIC_WALLY] = sBackAnims_Wally,
+};

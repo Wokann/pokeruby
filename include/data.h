@@ -76,6 +76,11 @@ struct TrainerMonItemCustomMoves
     u16 moves[MAX_MON_MOVES];
 };
 
+#define NO_ITEM_DEFAULT_MOVES(party) { .NoItemDefaultMoves = party }, .partySize = ARRAY_COUNT(party), .partyFlags = 0
+#define NO_ITEM_CUSTOM_MOVES(party) { .NoItemCustomMoves = party }, .partySize = ARRAY_COUNT(party), .partyFlags = F_TRAINER_PARTY_CUSTOM_MOVESET
+#define ITEM_DEFAULT_MOVES(party) { .ItemDefaultMoves = party }, .partySize = ARRAY_COUNT(party), .partyFlags = F_TRAINER_PARTY_HELD_ITEM
+#define ITEM_CUSTOM_MOVES(party) { .ItemCustomMoves = party }, .partySize = ARRAY_COUNT(party), .partyFlags = F_TRAINER_PARTY_CUSTOM_MOVESET | F_TRAINER_PARTY_HELD_ITEM
+
 union TrainerMonPtr
 {
     const struct TrainerMonNoItemDefaultMoves *NoItemDefaultMoves;
@@ -116,6 +121,9 @@ extern const struct CompressedSpriteSheet gMonBackPicTable[];
 extern const struct CompressedSpritePalette gMonPaletteTable[];
 extern const struct CompressedSpritePalette gMonShinyPaletteTable[];
 extern const union AnimCmd *const *const gTrainerFrontAnimsPtrTable[];
+extern const struct MonCoords gTrainerFrontPicCoords[];
+extern const struct CompressedSpriteSheet gTrainerFrontPicTable[];
+extern const struct CompressedSpritePalette gTrainerFrontPicPaletteTable[];
 extern const union AnimCmd *const *const gTrainerBackAnimsPtrTable[];
 extern const struct MonCoords gTrainerBackPicCoords[];
 extern const struct CompressedSpriteSheet gTrainerBackPicTable[];
@@ -130,14 +138,6 @@ extern const u8 sText_ShedinjaJpnName[];
 extern u8 *const gMonSpriteGfx_Sprite_ptr[];
 //extern u8 (*const gMonSpriteGfx_Sprite_ptr[])[0x800];
 
-// src/data/trainer_graphics/front_pic_coords.inc
-extern const struct MonCoords gTrainerFrontPicCoords[];
-
-// src/data/trainer_graphics/front_pic_table.inc
-extern const struct CompressedSpriteSheet gTrainerFrontPicTable[];
-
-// src/data/trainer_graphics/front_pic_palette_table.inc
-extern const struct CompressedSpritePalette gTrainerFrontPicPaletteTable[];
 
 
 #endif // !__ASSEMBLER__
