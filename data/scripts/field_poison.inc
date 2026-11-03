@@ -2,8 +2,7 @@ EventScript_FieldPoison:: @ 81A14B8
 	lockall
 	special TryFieldPoisonWhiteOut
 	waitstate
-	compare VAR_RESULT, FLDPSN_WHITEOUT
-	goto_if_eq EventScript_FieldWhiteOut
+	goto_if_eq VAR_RESULT, FLDPSN_WHITEOUT, EventScript_FieldWhiteOut
 	releaseall
 	end
 
