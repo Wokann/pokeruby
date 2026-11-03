@@ -11,8 +11,7 @@ MagmaHideout_B2F_EventScript_15D8BD:: @ 815D8BD
 	lockall
 	setvar VAR_0x8008, 1
 	playse SE_PIN
-	applymovement VAR_0x8008, Common_Movement_ExclamationMark
-	waitmovement LOCALID_NONE
+	applywaitmovement VAR_0x8008, Common_Movement_ExclamationMark
 	.ifdef SAPPHIRE
 	applymovement VAR_0x8008, Common_Movement_FacePlayer
 	.else
@@ -44,8 +43,7 @@ AquaHideout_B2F_EventScript_SubmarineEscape:: @ 815D8FD
 	.endif
 	waitmovement LOCALID_NONE
 	delay 20
-	applymovement VAR_0x8008, Common_Movement_FacePlayer
-	waitmovement LOCALID_NONE
+	applywaitmovement VAR_0x8008, Common_Movement_FacePlayer
 	msgbox AquaHideout_B2F_Text_OurBossGotThroughHisPreparations, MSGBOX_DEFAULT
 	closemessage
 	.ifdef SAPPHIRE
@@ -61,8 +59,7 @@ AquaHideout_B2F_EventScript_SubmarineEscape:: @ 815D8FD
 	waitmovement LOCALID_NONE
 	removeobject VAR_0x8009
 	delay 20
-	applymovement VAR_0x8008, Common_Movement_FacePlayer
-	waitmovement LOCALID_NONE
+	applywaitmovement VAR_0x8008, Common_Movement_FacePlayer
 	msgbox AquaHideout_B2F_Text_1971AE, MSGBOX_DEFAULT
 	setflag FLAG_EVIL_TEAM_ESCAPED_IN_SUBMARINE
 	setflag FLAG_HIDE_GRUNTS_LILYCOVE
