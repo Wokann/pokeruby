@@ -1151,7 +1151,6 @@ Common_EventScript_NopReturn:: @ 81A14DC
 	.include "data/scripts/profile_man.inc"
 
 	.include "data/scripts/day_care.inc"
-	.include "data/text/day_care.inc"
 
 	.include "data/scripts/magma_chimney.inc"
 	.include "data/scripts/magma_summit.inc"
