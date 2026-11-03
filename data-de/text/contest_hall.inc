@@ -107,17 +107,14 @@ LilycoveCity_ContestLobby_Text_EnterWhichContest1:: @ 81A6623
 	.string "teilnehmen?$"
 
 LilycoveCity_ContestLobby_Text_MonNotQualifiedForRank:: @ 81A664A
-LilycoveCity_ContestLobby_Text_MonNotQualifiedForRank:: @ 81A664A
 	.string "Tut mir schrecklich Leid, aber dein\n"
 	.string "POKéMON kann hier noch nicht\l"
 	.string "antreten...$"
 
 LilycoveCity_ContestLobby_Text_EggCannotTakePart:: @ 81A669F
-LilycoveCity_ContestLobby_Text_EggCannotTakePart:: @ 81A669F
 	.string "Tut mit Leid, aber ein EI kann nicht an\n"
 	.string "einem WETTBEWERB teilnehmen.$"
 
-LilycoveCity_ContestLobby_Text_MonInNoConditionForContest:: @ 81A66DC
 LilycoveCity_ContestLobby_Text_MonInNoConditionForContest:: @ 81A66DC
 	.string "Dein POKéMON ist nicht in der Lage, an\n"
 	.string "einem WETTBEWERB teilzunehmen...$"
@@ -130,7 +127,6 @@ LilycoveCity_ContestLobby_Text_AlreadyWonEnterAnyway:: @ 81A6724
 	.string "WETTBEWERB anmelden?$"
 
 LilycoveCity_ContestLobby_Text_ConfirmContestMon:: @ 81A67A3
-LilycoveCity_ContestLobby_Text_ConfirmContestMon:: @ 81A67A3
 	.string "Ist das dein WETTBEWERBS-POKéMON?$"
 
 LilycoveCity_ContestLobby_Text_YourMonIsEntryNum4:: @ 81A67C1
@@ -139,9 +135,6 @@ LilycoveCity_ContestLobby_Text_YourMonIsEntryNum4:: @ 81A67C1
 	.string "Dein POKéMON ist die Nummer 4.\n"
 	.string "Der WETTBEWERB wird in Kürze starten.$"
 
-LilycoveCity_ContestLobby_Text_ComeThroughHere:: @ 81A6832
-LilycoveCity_ContestLobby_Text_ComeThroughHere:: @ 81A6832
-LilycoveCity_ContestLobby_Text_ComeThroughHere:: @ 81A6832
 LilycoveCity_ContestLobby_Text_ComeThroughHere:: @ 81A6832
 	.string "Bitte folge mir, und viel Glück!$"
 
