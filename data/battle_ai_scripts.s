@@ -408,11 +408,11 @@ AI_CBM_LeechSeed: @ 81DA653
 	end
 
 AI_CBM_Disable: @ 81DA66E
-	if_any_move_disabled_or_encored AI_TARGET, 0, Score_Minus8
+	if_any_move_disabled AI_TARGET, Score_Minus8
 	end
 
 AI_CBM_Encore: @ 81DA676
-	if_any_move_disabled_or_encored AI_TARGET, 1, Score_Minus8
+	if_any_move_encored AI_TARGET, Score_Minus8
 	end
 
 AI_CBM_DamageDuringSleep: @ 81DA67E
@@ -529,8 +529,7 @@ AI_CBM_WillOWisp: @ 81DA781
 	end
 
 AI_CBM_HelpingHand: @ 81DA7A6
-	is_double_battle
-	if_equal 0, Score_Minus10
+	if_not_double_battle Score_Minus10
 	end
 
 AI_CBM_TrickAndKnockOff: @ 81DA7AE
@@ -789,7 +788,7 @@ AI_CV_SelfKO: @ 81DAB7A
 
 AI_CV_SelfKO_Encourage1: @ 81DAB94
 	if_hp_less_than AI_USER, 80, AI_CV_SelfKO_Encourage2
-	if_user_goes USER, AI_CV_SelfKO_Encourage2
+	if_target_faster AI_CV_SelfKO_Encourage2
 	if_random_less_than 50, AI_CV_SelfKO_End
 	goto Score_Minus3
 
@@ -823,7 +822,7 @@ AI_CV_DreamEater_End: @ 81DABEB
 	end
 
 AI_CV_MirrorMove: @ 81DABEC
-	if_user_goes USER, AI_CV_MirrorMove2
+	if_target_faster AI_CV_MirrorMove2
 	get_last_used_bank_move AI_TARGET
 	if_not_in_hwords AI_CV_MirrorMove_EncouragedMovesToMirror, AI_CV_MirrorMove2
 	if_random_less_than 128, AI_CV_MirrorMove_End
@@ -951,7 +950,7 @@ AI_CV_DefenseUp_PhysicalTypes: @ 81DAD07
 	.byte -1
 
 AI_CV_SpeedUp: @ 81DAD11
-	if_user_goes USER, AI_CV_SpeedUp2
+	if_target_faster AI_CV_SpeedUp2
 	score -3
 	goto AI_CV_SpeedUp_End
 
@@ -1164,7 +1163,7 @@ AI_CV_SpeedDownFromChance: @ 81DAF1F
 	end
 
 AI_CV_SpeedDown: @ 81DAF35
-	if_user_goes USER, AI_CV_SpeedDown2
+	if_target_faster AI_CV_SpeedDown2
 	score -3
 	goto AI_CV_SpeedDown_End
 
@@ -1374,7 +1373,7 @@ AI_CV_HealWeather_ScoreDown2: @ 81DB1A9
 
 AI_CV_Heal: @ 81DB1AB
 	if_hp_equal AI_USER, 100, AI_CV_Heal3
-	if_user_goes USER, AI_CV_Heal4
+	if_target_faster AI_CV_Heal4
 	score -8
 	goto AI_CV_Heal_End
 
@@ -1453,7 +1452,7 @@ AI_CV_LightScreen_SpecialTypeList: @ 81DB269
 	.byte -1
 
 AI_CV_Rest: @ 81DB272
-	if_user_goes USER, AI_CV_Rest4
+	if_target_faster AI_CV_Rest4
 	if_hp_not_equal AI_USER, 100, AI_CV_Rest2
 	score -8
 	goto AI_CV_Rest_End
@@ -1580,7 +1579,7 @@ AI_CV_Poison_End: @ 81DB3A4
 	end
 
 AI_CV_Paralyze: @ 81DB3A5
-	if_user_goes USER, AI_CV_Paralyze2
+	if_target_faster AI_CV_Paralyze2
 	if_hp_more_than AI_USER, 70, AI_CV_Paralyze_End
 	score -1
 	goto AI_CV_Paralyze_End
@@ -1593,7 +1592,7 @@ AI_CV_Paralyze_End: @ 81DB3C1
 	end
 
 AI_CV_VitalThrow: @ 81DB3C2
-	if_user_goes USER, AI_CV_VitalThrow_End
+	if_target_faster AI_CV_VitalThrow_End
 	if_hp_more_than AI_USER, 60, AI_CV_VitalThrow_End
 	if_hp_less_than AI_USER, 40, AI_CV_VitalThrow2
 	if_random_less_than 180, AI_CV_VitalThrow_End
@@ -1621,7 +1620,7 @@ AI_CV_Substitute3: @ 81DB40A
 	score -1
 
 AI_CV_Substitute4: @ 81DB412
-	if_user_goes USER, AI_CV_Substitute_End
+	if_target_faster AI_CV_Substitute_End
 	get_last_used_bank_move AI_TARGET
 	get_move_effect_from_result
 	if_equal EFFECT_SLEEP, AI_CV_Substitute5
@@ -1654,7 +1653,7 @@ AI_CV_Substitute_End: @ 81DB47A
 AI_CV_Recharge: @ 81DB47B
 	if_type_effectiveness AI_EFFECTIVENESS_x0_25, AI_CV_Recharge_ScoreDown1
 	if_type_effectiveness AI_EFFECTIVENESS_x0_5, AI_CV_Recharge_ScoreDown1
-	if_user_goes USER, AI_CV_Recharge2
+	if_target_faster AI_CV_Recharge2
 	if_hp_more_than AI_USER, 40, AI_CV_Recharge_ScoreDown1
 	goto AI_CV_Recharge_End
 
@@ -1668,7 +1667,7 @@ AI_CV_Recharge_End: @ 81DB4A2
 	end
 
 AI_CV_Disable: @ 81DB4A3
-	if_user_goes USER, AI_CV_Disable_End
+	if_target_faster AI_CV_Disable_End
 	get_last_used_bank_move AI_TARGET
 	get_move_power_from_result
 	if_equal 0, AI_CV_Disable2
@@ -1742,8 +1741,8 @@ AI_CV_Counter_PhysicalTypeList: @ 81DB559
 	.byte -1
 
 AI_CV_Encore: @ 81DB563
-	if_any_move_disabled_or_encored AI_TARGET, 0, AI_CV_Encore2
-	if_user_goes USER, AI_CV_Encore_ScoreDown2
+	if_any_move_disabled AI_TARGET, AI_CV_Encore2
+	if_target_faster AI_CV_Encore_ScoreDown2
 	get_last_used_bank_move AI_TARGET
 	get_move_effect_from_result
 	if_not_in_bytes AI_CV_Encore_EncouragedMovesToEncore, AI_CV_Encore_ScoreDown2
@@ -1826,7 +1825,7 @@ AI_CV_Encore_EncouragedMovesToEncore: @ 81DB58C
 
 AI_CV_PainSplit: @ 81DB5CB
 	if_hp_less_than AI_TARGET, 80, AI_CV_PainSplit_ScoreDown1
-	if_user_goes USER, AI_CV_PainSplit2
+	if_target_faster AI_CV_PainSplit2
 	if_hp_more_than AI_USER, 40, AI_CV_PainSplit_ScoreDown1
 	score +1
 	goto AI_CV_PainSplit_End
@@ -1859,7 +1858,7 @@ AI_CV_SleepTalk: @ 81DB603
 
 AI_CV_DestinyBond: @ 81DB606
 	score -1
-	if_user_goes USER, AI_CV_DestinyBond_End
+	if_target_faster AI_CV_DestinyBond_End
 	if_hp_more_than AI_USER, 70, AI_CV_DestinyBond_End
 	if_random_less_than 128, AI_CV_DestinyBond2
 	score +1
@@ -1878,7 +1877,7 @@ AI_CV_DestinyBond_End: @ 81DB63B
 	end
 
 AI_CV_Flail: @ 81DB63C
-	if_user_goes USER, AI_CV_Flail2
+	if_target_faster AI_CV_Flail2
 	if_hp_more_than AI_USER, 33, AI_CV_Flail_ScoreDown1
 	if_hp_more_than AI_USER, 20, AI_CV_Flail_End
 	if_hp_less_than AI_USER, 8, AI_CV_Flail_ScoreUp1
@@ -2048,7 +2047,7 @@ AI_CV_BatonPass: @ 81DB817
 	goto AI_CV_BatonPass5
 
 AI_CV_BatonPass2: @ 81DB844
-	if_user_goes USER, AI_CV_BatonPass3
+	if_target_faster AI_CV_BatonPass3
 	if_hp_more_than AI_USER, 60, AI_CV_BatonPass_End
 	goto AI_CV_BatonPass4
 
@@ -2069,7 +2068,7 @@ AI_CV_BatonPass5: @ 81DB86A
 	goto AI_CV_BatonPass_ScoreDown2
 
 AI_CV_BatonPass7: @ 81DB897
-	if_user_goes USER, AI_CV_BatonPass8
+	if_target_faster AI_CV_BatonPass8
 	if_hp_more_than AI_USER, 60, AI_CV_BatonPass_ScoreDown2
 	goto AI_CV_BatonPass_End
 
@@ -2103,7 +2102,7 @@ AI_CV_Pursuit_End: @ 81DB8E8
 	end
 
 AI_CV_RainDance: @ 81DB8E9
-	if_user_goes TARGET, AI_CV_RainDance2
+	if_user_faster AI_CV_RainDance2
 	get_ability AI_USER
 	if_equal ABILITY_SWIFT_SWIM, AI_CV_RainDance3
 
@@ -2285,7 +2284,7 @@ AI_CV_SemiInvulnerable_CheckIceType: @ 81DBAEA
 	if_equal TYPE_ICE, AI_CV_SemiInvulnerable_TryEncourage
 
 AI_CV_SemiInvulnerable5: @ 81DBAFA
-	if_user_goes USER, AI_CV_SemiInvulnerable_End
+	if_target_faster AI_CV_SemiInvulnerable_End
 	get_last_used_bank_move AI_TARGET
 	get_move_effect_from_result
 	if_not_equal EFFECT_LOCK_ON, AI_CV_SemiInvulnerable_TryEncourage
@@ -2455,7 +2454,7 @@ AI_CV_Superpower: @ 81DBC48
 	if_type_effectiveness AI_EFFECTIVENESS_x0_25, AI_CV_Superpower_ScoreDown1
 	if_type_effectiveness AI_EFFECTIVENESS_x0_5, AI_CV_Superpower_ScoreDown1
 	if_stat_level_less_than AI_USER, STAT_ATK, DEFAULT_STAT_STAGE, AI_CV_Superpower_ScoreDown1
-	if_user_goes USER, AI_CV_Superpower2
+	if_target_faster AI_CV_Superpower2
 	if_hp_more_than AI_USER, 40, AI_CV_Superpower_ScoreDown1
 	goto AI_CV_Superpower_End
 
@@ -2545,7 +2544,7 @@ AI_CV_KnockOff_End: @ 81DBD21
 
 AI_CV_Endeavor: @ 81DBD22
 	if_hp_less_than AI_TARGET, 70, AI_CV_Endeavor_ScoreDown1
-	if_user_goes USER, AI_CV_Endeavor2
+	if_target_faster AI_CV_Endeavor2
 	if_hp_more_than AI_USER, 40, AI_CV_Endeavor_ScoreDown1
 	score +1
 	goto AI_CV_Endeavor_End
@@ -2564,7 +2563,7 @@ AI_CV_Endeavor_End: @ 81DBD4D
 AI_CV_Eruption: @ 81DBD4E
 	if_type_effectiveness AI_EFFECTIVENESS_x0_25, AI_CV_Eruption_ScoreDown1
 	if_type_effectiveness AI_EFFECTIVENESS_x0_5, AI_CV_Eruption_ScoreDown1
-	if_user_goes USER, AI_CV_Eruption2
+	if_target_faster AI_CV_Eruption2
 	if_hp_more_than AI_TARGET, 50, AI_CV_Eruption_End
 	goto AI_CV_Eruption_ScoreDown1
 
@@ -2600,7 +2599,7 @@ AI_CV_Snatch: @ 81DBD96
 	is_first_turn_for AI_USER
 	if_equal 1, AI_CV_Snatch3
 	if_random_less_than 30, AI_CV_Snatch_End
-	if_user_goes USER, AI_CV_Snatch2
+	if_target_faster AI_CV_Snatch2
 	if_hp_not_equal AI_USER, 100, AI_CV_Snatch5
 	if_hp_less_than AI_TARGET, 70, AI_CV_Snatch5
 	if_random_less_than 60, AI_CV_Snatch_End
@@ -2650,7 +2649,7 @@ AI_CV_MudSport_End: @ 81DBE25
 AI_CV_Overheat: @ 81DBE26
 	if_type_effectiveness AI_EFFECTIVENESS_x0_25, AI_CV_Overheat_ScoreDown1
 	if_type_effectiveness AI_EFFECTIVENESS_x0_5, AI_CV_Overheat_ScoreDown1
-	if_user_goes USER, AI_CV_Overheat2
+	if_target_faster AI_CV_Overheat2
 	if_hp_more_than AI_USER, 60, AI_CV_Overheat_End
 	goto AI_CV_Overheat_ScoreDown1
 
@@ -2682,7 +2681,7 @@ AI_CV_WaterSport_End: @ 81DBE73
 	end
 
 AI_CV_DragonDance: @ 81DBE74
-	if_user_goes USER, AI_CV_DragonDance2
+	if_target_faster AI_CV_DragonDance2
 	if_hp_more_than AI_USER, 50, AI_CV_DragonDance_End
 	if_random_less_than 70, AI_CV_DragonDance_End
 	score -1
