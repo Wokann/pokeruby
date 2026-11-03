@@ -1,6 +1,6 @@
 @ Add a positive/negative value to the score of the move being evaluated.
 
-	.macro score score
+	.macro score score:req
 	.byte 0x00
 	.byte \score
 	.endm
@@ -11,28 +11,36 @@
 	.byte 0x01
 	.endm
 
-	.macro if_appeal_num_less_than num, destination
+	.macro if_appeal_num_less_than num:req, destination:req
 	.byte 0x02
 	.byte \num
 	.4byte \destination
 	.endm
 
-	.macro if_appeal_num_more_than num, destination
+	.macro if_appeal_num_more_than num:req, destination:req
 	.byte 0x03
 	.byte \num
 	.4byte \destination
 	.endm
 
-	.macro if_appeal_num_eq num, destination
+	.macro if_appeal_num_eq num:req, destination:req
 	.byte 0x04
 	.byte \num
 	.4byte \destination
 	.endm
 
-	.macro if_appeal_num_not_eq num, destination
+	.macro if_appeal_num_not_eq num:req, destination:req
 	.byte 0x05
 	.byte \num
 	.4byte \destination
+	.endm
+
+	.macro if_last_appeal destination:req
+	if_appeal_num_eq CONTEST_LAST_APPEAL, \destination
+	.endm
+
+	.macro if_not_last_appeal destination:req
+	if_appeal_num_not_eq CONTEST_LAST_APPEAL, \destination
 	.endm
 
 @ audience excitement
@@ -41,25 +49,25 @@
 	.byte 0x06
 	.endm
 
-	.macro if_excitement_less_than num, destination
+	.macro if_excitement_less_than num:req, destination:req
 	.byte 0x07
 	.byte \num
 	.4byte \destination
 	.endm
 
-	.macro if_excitement_more_than num, destination
+	.macro if_excitement_more_than num:req, destination:req
 	.byte 0x08
 	.byte \num
 	.4byte \destination
 	.endm
 
-	.macro if_excitement_eq num, destination
+	.macro if_excitement_eq num:req, destination:req
 	.byte 0x09
 	.byte \num
 	.4byte \destination
 	.endm
 
-	.macro if_excitement_not_eq num, destination
+	.macro if_excitement_not_eq num:req, destination:req
 	.byte 0x0A
 	.byte \num
 	.4byte \destination
@@ -71,25 +79,25 @@
 	.byte 0x0B
 	.endm
 
-	.macro if_user_order_less_than num destination
+	.macro if_user_order_less_than num:req, destination:req
 	.byte 0x0C
 	.byte \num
 	.4byte \destination
 	.endm
 
-	.macro if_user_order_more_than num destination
+	.macro if_user_order_more_than num:req, destination:req
 	.byte 0x0D
 	.byte \num
 	.4byte \destination
 	.endm
 
-	.macro if_user_order_eq num destination
+	.macro if_user_order_eq num:req, destination:req
 	.byte 0x0E
 	.byte \num
 	.4byte \destination
 	.endm
 
-	.macro if_user_order_not_eq num destination
+	.macro if_user_order_not_eq num:req, destination:req
 	.byte 0x0F
 	.byte \num
 	.4byte \destination
@@ -101,25 +109,25 @@
 	.byte 0x10
 	.endm
 
-	.macro if_user_condition_less_than num, destination
+	.macro if_user_condition_less_than num:req, destination:req
 	.byte 0x11
 	.byte \num
 	.4byte \destination
 	.endm
 
-	.macro if_user_condition_more_than num, destination
+	.macro if_user_condition_more_than num:req, destination:req
 	.byte 0x12
 	.byte \num
 	.4byte \destination
 	.endm
 
-	.macro if_user_condition_eq num, destination
+	.macro if_user_condition_eq num:req, destination:req
 	.byte 0x13
 	.byte \num
 	.4byte \destination
 	.endm
 
-	.macro if_user_condition_not_eq num, destination
+	.macro if_user_condition_not_eq num:req, destination:req
 	.byte 0x14
 	.byte \num
 	.4byte \destination
@@ -142,13 +150,13 @@
 	.byte 0x1F
 	.endm
 
-	.macro if_contest_type_eq type, destination
+	.macro if_contest_type_eq type:req, destination:req
 	.byte 0x20
 	.byte \type
 	.4byte \destination
 	.endm
 
-	.macro if_contest_type_not_eq type, destination
+	.macro if_contest_type_not_eq type:req, destination:req
 	.byte 0x21
 	.byte \type
 	.4byte \destination
@@ -160,25 +168,25 @@
 	.byte 0x22
 	.endm
 
-	.macro if_move_excitement_less_than num, destination
+	.macro if_move_excitement_less_than num:req, destination:req
 	.byte 0x23
 	.byte \num
 	.4byte \destination
 	.endm
 
-	.macro if_move_excitement_more_than num, destination
+	.macro if_move_excitement_more_than num:req, destination:req
 	.byte 0x24
 	.byte \num
 	.4byte \destination
 	.endm
 
-	.macro if_move_excitement_eq num, destination
+	.macro if_move_excitement_eq num:req, destination:req
 	.byte 0x25
 	.byte \num
 	.4byte \destination
 	.endm
 
-	.macro if_move_excitement_not_eq num, destination
+	.macro if_move_excitement_not_eq num:req, destination:req
 	.byte 0x26
 	.byte \num
 	.4byte \destination
@@ -190,13 +198,13 @@
 	.byte 0x27
 	.endm
 
-	.macro if_effect_eq effect, destination
+	.macro if_effect_eq effect:req, destination:req
 	.byte 0x28
 	.byte \effect
 	.4byte \destination
 	.endm
 
-	.macro if_effect_not_eq effect, destination
+	.macro if_effect_not_eq effect:req, destination:req
 	.byte 0x29
 	.byte \effect
 	.4byte \destination
@@ -208,13 +216,13 @@
 	.byte 0x2A
 	.endm
 
-	.macro if_effect_type_eq type, destination
+	.macro if_effect_type_eq type:req, destination:req
 	.byte 0x2B
 	.byte \type
 	.4byte \destination
 	.endm
 
-	.macro if_effect_type_not_eq type, destination
+	.macro if_effect_type_not_eq type:req, destination:req
 	.byte 0x2C
 	.byte \type
 	.4byte \destination
@@ -226,7 +234,7 @@
 	.byte 0x2D
 	.endm
 
-	.macro if_most_appealing_move destination
+	.macro if_most_appealing_move destination:req
 	.byte 0x2E
 	.4byte \destination
 	.endm
@@ -250,25 +258,25 @@
 	.byte 0x3B
 	.endm
 
-	.macro if_move_used_count_less_than num, destination
+	.macro if_move_used_count_less_than num:req, destination:req
 	.byte 0x3C
 	.byte \num
 	.4byte \destination
 	.endm
 
-	.macro if_move_used_count_more_than num, destination
+	.macro if_move_used_count_more_than num:req, destination:req
 	.byte 0x3D
 	.byte \num
 	.4byte \destination
 	.endm
 
-	.macro if_move_used_count_eq num, destination
+	.macro if_move_used_count_eq num:req, destination:req
 	.byte 0x3E
 	.byte \num
 	.4byte \destination
 	.endm
 
-	.macro if_move_used_count_not_eq num, destination
+	.macro if_move_used_count_not_eq num:req, destination:req
 	.byte 0x3F
 	.byte \num
 	.4byte \destination
@@ -280,12 +288,12 @@
 	.byte 0x40
 	.endm
 
-	.macro if_combo_starter destination
+	.macro if_combo_starter destination:req
 	.byte 0x41
 	.4byte \destination
 	.endm
 
-	.macro if_not_combo_starter destination
+	.macro if_not_combo_starter destination:req
 	.byte 0x42
 	.4byte \destination
 	.endm
@@ -296,12 +304,12 @@
 	.byte 0x43
 	.endm
 
-	.macro if_combo_finisher destination
+	.macro if_combo_finisher destination:req
 	.byte 0x44
 	.4byte \destination
 	.endm
 
-	.macro if_not_combo_finisher destination
+	.macro if_not_combo_finisher destination:req
 	.byte 0x45
 	.4byte \destination
 	.endm
@@ -312,45 +320,45 @@
 	.byte 0x46
 	.endm
 
-	.macro if_would_finish_combo destination
+	.macro if_would_finish_combo destination:req
 	.byte 0x47
 	.4byte \destination
 	.endm
 
-	.macro if_would_not_finish_combo destination
+	.macro if_would_not_finish_combo destination:req
 	.byte 0x48
 	.4byte \destination
 	.endm
 
 @ condition of mon (indexed by order)
 
-	.macro get_condition mon
+	.macro get_condition mon:req
 	.byte 0x49
 	.byte \mon
 	.endm
 
-	.macro if_condition_less_than mon, num, destination
+	.macro if_condition_less_than mon:req, num:req, destination:req
 	.byte 0x4A
 	.byte \mon
 	.byte \num
 	.4byte \destination
 	.endm
 
-	.macro if_condition_more_than mon, num, destination
+	.macro if_condition_more_than mon:req, num:req, destination:req
 	.byte 0x4B
 	.byte \mon
 	.byte \num
 	.4byte \destination
 	.endm
 
-	.macro if_condition_eq mon, num, destination
+	.macro if_condition_eq mon:req, num:req, destination:req
 	.byte 0x4C
 	.byte \mon
 	.byte \num
 	.4byte \destination
 	.endm
 
-	.macro if_condition_not_eq mon, num, destination
+	.macro if_condition_not_eq mon:req, num:req, destination:req
 	.byte 0x4D
 	.byte \mon
 	.byte \num
@@ -361,19 +369,19 @@
 @ Even though this value is always 1 or 0 (i.e. TRUE/FALSE),
 @ there are less-than and greater-than comparison operations for some reason.
 
-	.macro get_used_combo_starter mon
+	.macro get_used_combo_starter mon:req
 	.byte 0x4E
 	.byte \mon
 	.endm
 
-	.macro if_used_combo_starter_less_than mon, num, destination
+	.macro if_used_combo_starter_less_than mon:req, num:req, destination:req
 	.byte 0x4F
 	.byte \mon
 	.byte \num
 	.4byte \destination
 	.endm
 
-	.macro if_used_combo_starter_more_than mon, num, destination
+	.macro if_used_combo_starter_more_than mon:req, num:req, destination:req
 	.byte 0x50
 	.byte \mon
 	.byte \num
@@ -381,14 +389,14 @@
 	.endm
 
 
-	.macro if_used_combo_starter_eq mon, num, destination
+	.macro if_used_combo_starter_eq mon:req, num:req, destination:req
 	.byte 0x51
 	.byte \mon
 	.byte \num
 	.4byte \destination
 	.endm
 
-	.macro if_used_combo_starter_not_eq mon, num, destination
+	.macro if_used_combo_starter_not_eq mon:req, num:req, destination:req
 	.byte 0x52
 	.byte \mon
 	.byte \num
@@ -405,18 +413,18 @@
 
 @ whether the mon can make an appeal
 
-	.macro check_can_participate mon
+	.macro check_can_participate mon:req
 	.byte 0x53
 	.byte \mon
 	.endm
 
-	.macro if_can_participate mon, destination
+	.macro if_can_participate mon:req, destination:req
 	.byte 0x54
 	.byte \mon
 	.4byte \destination
 	.endm
 
-	.macro if_cannot_participate mon, destination
+	.macro if_cannot_participate mon:req, destination:req
 	.byte 0x55
 	.byte \mon
 	.4byte \destination
@@ -425,7 +433,7 @@
 @ 56
 @ 57
 
-	.macro if_not_completed_combo mon destination
+	.macro if_not_completed_combo mon:req, destination:req
 	.byte 0x58
 	.byte \mon
 	.4byte \destination
@@ -468,7 +476,7 @@
 @ 7B
 @ 7C
 
-	.macro if_random_less_than num destination
+	.macro if_random_less_than num:req, destination:req
 	.byte 0x7D
 	.byte \num
 	.4byte \destination
@@ -476,12 +484,12 @@
 
 @ 7E
 
-	.macro goto destination
+	.macro goto destination:req
 	.byte 0x7F
 	.4byte \destination
 	.endm
 
-	.macro call destination
+	.macro call destination:req
 	.byte 0x80
 	.4byte \destination
 	.endm
@@ -494,12 +502,12 @@
 	.byte 0x82
 	.endm
 
-	.macro if_user_has_exciting_move destination
+	.macro if_user_has_exciting_move destination:req
 	.byte 0x83
 	.4byte \destination
 	.endm
 
-	.macro if_user_doesnt_have_exciting_move destination
+	.macro if_user_doesnt_have_exciting_move destination:req
 	.byte 0x84
 	.4byte \destination
 	.endm
@@ -507,7 +515,7 @@
 @ 85
 @ 86
 
-	.macro if_user_doesnt_have_move move destination
+	.macro if_user_doesnt_have_move move:req, destination:req
 	.byte 0x87
 	.2byte \move
 	.4byte \destination

@@ -71,7 +71,7 @@ AI_AvoidStartle:
 	if_appeal_num_eq 1, AI_AvoidStartle_2ndAppeal
 	if_appeal_num_eq 2, AI_AvoidStartle_3rdAppeal
 	if_appeal_num_eq 3, AI_AvoidStartle_4thAppeal
-	if_appeal_num_eq CONTEST_LAST_APPEAL, AI_AvoidStartle_LastAppeal
+	if_last_appeal AI_AvoidStartle_LastAppeal
 	end
 AI_AvoidStartle_1stAppeal:
 	if_user_order_not_eq MON_1, AI_AvoidStartle_EncourageIfAvoidMove
@@ -171,7 +171,7 @@ AI_CheckExcitement_Negative_1AwayFromMax_Not1stUp:
 	end
 AI_CheckExcitement_Negative_2AwayFromMax:
 	if_user_order_not_eq MON_1, AI_CheckExcitement_Negative_2AwayFromMax_Not1stUp
-	if_appeal_num_eq CONTEST_LAST_APPEAL, AI_CheckExcitement_Negative_2AwayFromMax_LastAppeal
+	if_last_appeal AI_CheckExcitement_Negative_2AwayFromMax_LastAppeal
 AI_contest7D_2_081DC2AB:
 	if_random_less_than 51, AI_CheckExcitement_End
 	score +10
@@ -227,22 +227,22 @@ AI_CheckCombo_WouldFinish:
 	score +25
 	end
 AI_CheckCombo_Starter1stUp:
-	if_appeal_num_eq CONTEST_LAST_APPEAL, AI_CheckCombo_StarterOnLastAppeal
+	if_last_appeal AI_CheckCombo_StarterOnLastAppeal
 	if_random_less_than 150, AI_CheckCombo_End
 	score +10
 	end
 AI_CheckCombo_Starter2ndUp:
-	if_appeal_num_eq CONTEST_LAST_APPEAL, AI_CheckCombo_StarterOnLastAppeal
+	if_last_appeal AI_CheckCombo_StarterOnLastAppeal
 	if_random_less_than 125, AI_CheckCombo_End
 	score +10
 	end
 AI_CheckCombo_Starter3rdUp:
-	if_appeal_num_eq CONTEST_LAST_APPEAL, AI_CheckCombo_StarterOnLastAppeal
+	if_last_appeal AI_CheckCombo_StarterOnLastAppeal
 	if_random_less_than 50, AI_CheckCombo_End
 	score +10
 	end
 AI_CheckCombo_StarterLast:
-	if_appeal_num_eq CONTEST_LAST_APPEAL, AI_CheckCombo_StarterOnLastAppeal
+	if_last_appeal AI_CheckCombo_StarterOnLastAppeal
 	score +10
 	end
 AI_CheckCombo_StarterOnLastAppeal:
@@ -308,7 +308,7 @@ AI_CGM_RepetitionNotBoring:
 	score +15
 	end
 AI_CGM_Unused:
-	if_appeal_num_eq CONTEST_LAST_APPEAL, AI_CGM_Unused_LastAppeal
+	if_last_appeal AI_CGM_Unused_LastAppeal
 	if_random_less_than 220, AI_CGM_Unused_Discourage
 	score +10
 	end
@@ -330,7 +330,7 @@ AI_CGM_ImproveCondition_AtMax:
 	score -10
 	end
 AI_CGM_ImproveCondition_CheckAppealNum:
-	if_appeal_num_eq CONTEST_LAST_APPEAL, AI_CGM_ImproveCondition_LastAppeal
+	if_last_appeal AI_CGM_ImproveCondition_LastAppeal
 	if_appeal_num_eq 0, AI_CGM_ImproveCondition_FirstAppeal
 	if_move_used_count_eq 1, AI_CGM_End
 	if_random_less_than 125, AI_CGM_End
@@ -348,7 +348,7 @@ AI_CGM_DontExciteAudience:
 	if_move_used_count_eq 1, AI_CGM_End
 	if_user_order_eq MON_1, AI_CGM_DontExciteAudience_EarlyTurn
 	if_user_order_eq MON_2, AI_CGM_DontExciteAudience_EarlyTurn
-	if_appeal_num_not_eq CONTEST_LAST_APPEAL, AI_CGM_End
+	if_not_last_appeal AI_CGM_End
 	if_user_has_exciting_move AI_CGM_End
 	if_excitement_less_than 1, AI_CGM_End
 	score +10
@@ -572,7 +572,7 @@ AI_CGM_MakeFollowingMonsNervous_CheckMon2:
 	end
 
 AI_CGM_JamsOthersButMissOneTurn:
-	if_appeal_num_eq CONTEST_LAST_APPEAL, AI_CGM_JamsOthersButMissOneTurn_LastAppeal
+	if_last_appeal AI_CGM_JamsOthersButMissOneTurn_LastAppeal
 	goto AI_CGM_JamsOthersButMissOneTurn_TurnOrder
 	end
 AI_CGM_JamsOthersButMissOneTurn_LastAppeal:
@@ -773,7 +773,7 @@ AI_CBM_NoMoreMoves:
 	if_appeal_num_eq 1, AI_CBM_NoMoreMoves_2ndAppeal
 	if_appeal_num_eq 2, AI_CBM_NoMoreMoves_3rdAppeal
 	if_appeal_num_eq 3, AI_CBM_NoMoreMoves_4thAppeal
-	if_appeal_num_eq CONTEST_LAST_APPEAL, AI_CBM_NoMoreMoves_LastAppeal
+	if_last_appeal AI_CBM_NoMoreMoves_LastAppeal
 	end
 AI_CBM_NoMoreMoves_1stAppeal:
 	if_random_less_than 20, AI_CBM_End
