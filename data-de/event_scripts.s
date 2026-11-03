@@ -1137,6 +1137,7 @@ Common_EventScript_NopReturn:: @ 81A14DC
 	.include "data/scripts/contest_hall.inc"
 	.include "data/scripts/tv.inc"
 	.include "data/text/tv.inc"
+	.include "data/text/pokemon_news.inc"
 
 	.include "data/scripts/interview.inc"
 
