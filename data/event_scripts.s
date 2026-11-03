@@ -1167,7 +1167,6 @@ Common_EventScript_NopReturn:: @ 81A14DC
 	.include "data/scripts/repel.inc"
 
 	.include "data/scripts/safari_zone.inc"
-	.include "data/text/safari_zone.inc"
 
 	.include "data/scripts/roulette.inc"
 	.include "data/text/barboach.inc"
