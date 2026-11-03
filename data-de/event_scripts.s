@@ -70,6 +70,8 @@ gSpecialVars::
 	.4byte gSpecialVar_ContestRank
 	.4byte gSpecialVar_ContestCategory
 
+	.purgem def_special
+	.set ALLOCATE_SPECIAL_TABLE, 1
 	.include "data/specials.inc"
 
 	.align 2
@@ -870,7 +872,6 @@ EventScript_RegionMap:: @ 81A02D6
 	msgbox Common_Text_LookCloserAtMap, MSGBOX_DEFAULT
 	fadescreen FADE_TO_BLACK
 	special FieldShowRegionMap
-	waitstate
 	releaseall
 	end
 
@@ -950,7 +951,6 @@ Common_EventScript_FerryDepartIsland:: @ 81A047C
 Common_EventScript_NameReceivedPartyMon:: @ 81A0678
 	fadescreen FADE_TO_BLACK
 	special ChangePokemonNickname
-	waitstate
 	return
 
 Common_EventScript_PlayerHandedOverTheItem:: @ 81A067F
