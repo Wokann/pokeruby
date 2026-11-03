@@ -1187,8 +1187,7 @@ Common_EventScript_NopReturn:: @ 81A14DC
 
 	.include "data/text/aqua_chimney.inc"
 	.include "data/text/magma_chimney.inc"
-	.include "data/text/aqua_awakening.inc"
-	.include "data/text/magma_awakening.inc"
+	.include "data/maps/SeafloorCavern_Room9/text.inc"
 	.include "data/text/aqua_settled.inc"
 	.include "data/text/magma_settled.inc"
 	.include "data/maps/MtPyre_Summit/text.inc"
