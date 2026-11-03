@@ -4,12 +4,9 @@ PlayersHouse_2F_EventScript_BlockStairsUntilClockIsSet:: @ 81B6950
 
 PlayersHouse_1F_EventScript_EnterHouseMovingIn:: @ 81B6956
 	msgbox PlayersHouse_1F_Text_IsntItNiceInHere, MSGBOX_DEFAULT
-	applymovement VAR_0x8004, Common_Movement_FacePlayer
-	waitmovement LOCALID_NONE
-	compare VAR_0x8005, MALE
-	call_if_eq PlayersHouse_1F_EventScript_MomFacePlayerMovingInMale
-	compare VAR_0x8005, FEMALE
-	call_if_eq PlayersHouse_1F_EventScript_MomFacePlayerMovingInFemale
+	applywaitmovement VAR_0x8004, Common_Movement_FacePlayer
+	call_if_eq VAR_0x8005, MALE, PlayersHouse_1F_EventScript_MomFacePlayerMovingInMale
+	call_if_eq VAR_0x8005, FEMALE, PlayersHouse_1F_EventScript_MomFacePlayerMovingInFemale
 	msgbox PlayersHouse_1F_Text_MoversPokemonGoSetClock, MSGBOX_DEFAULT
 	closemessage
 	setvar VAR_LITTLEROOT_INTRO_STATE, 4
@@ -20,13 +17,11 @@ PlayersHouse_1F_EventScript_EnterHouseMovingIn:: @ 81B6956
 	end
 
 PlayersHouse_1F_EventScript_MomFacePlayerMovingInMale:: @ 81B699F
-	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterRight
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterRight
 	return
 
 PlayersHouse_1F_EventScript_MomFacePlayerMovingInFemale:: @ 81B69AA
-	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterLeft
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterLeft
 	return
 
 PlayersHouse_1F_Movement_PlayerWalkIn:: @ 81B69B5
@@ -64,10 +59,8 @@ PlayersHouse_2F_EventScript_WallClock:: @ 81B69EB
 	setflag FLAG_HIDE_MACHOKE_MOVER_1
 	setflag FLAG_HIDE_MACHOKE_MOVER_2
 	checkplayergender
-	compare VAR_RESULT, MALE
-	call_if_eq PlayersHouse_2F_EventScript_MomComesUpstairsMale
-	compare VAR_RESULT, FEMALE
-	call_if_eq PlayersHouse_2F_EventScript_MomComesUpstairsFemale
+	call_if_eq VAR_RESULT, MALE, PlayersHouse_2F_EventScript_MomComesUpstairsMale
+	call_if_eq VAR_RESULT, FEMALE, PlayersHouse_2F_EventScript_MomComesUpstairsFemale
 	playse SE_EXIT
 	removeobject VAR_0x8008
 	releaseall
@@ -76,27 +69,21 @@ PlayersHouse_2F_EventScript_WallClock:: @ 81B69EB
 PlayersHouse_2F_EventScript_MomComesUpstairsMale:: @ 81B6A31
 	setvar VAR_0x8008, LOCALID_PLAYERS_HOUSE_2F_MOM
 	addobject VAR_0x8008
-	applymovement VAR_0x8008, PlayersHouse_2F_Movement_MomEntersMale
-	waitmovement LOCALID_NONE
-	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterRight
-	waitmovement LOCALID_NONE
+	applywaitmovement VAR_0x8008, PlayersHouse_2F_Movement_MomEntersMale
+	applywaitmovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterRight
 	msgbox PlayersHouse_2F_Text_HowDoYouLikeYourRoom, MSGBOX_DEFAULT
 	closemessage
-	applymovement VAR_0x8008, PlayersHouse_2F_Movement_MomExitsMale
-	waitmovement LOCALID_NONE
+	applywaitmovement VAR_0x8008, PlayersHouse_2F_Movement_MomExitsMale
 	return
 
 PlayersHouse_2F_EventScript_MomComesUpstairsFemale:: @ 81B6A61
 	setvar VAR_0x8008, LOCALID_PLAYERS_HOUSE_2F_MOM
 	addobject VAR_0x8008
-	applymovement VAR_0x8008, PlayersHouse_2F_Movement_MomEntersFemale
-	waitmovement LOCALID_NONE
-	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterLeft
-	waitmovement LOCALID_NONE
+	applywaitmovement VAR_0x8008, PlayersHouse_2F_Movement_MomEntersFemale
+	applywaitmovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterLeft
 	msgbox PlayersHouse_2F_Text_HowDoYouLikeYourRoom, MSGBOX_DEFAULT
 	closemessage
-	applymovement VAR_0x8008, PlayersHouse_2F_Movement_MomExitsFemale
-	waitmovement LOCALID_NONE
+	applywaitmovement VAR_0x8008, PlayersHouse_2F_Movement_MomExitsFemale
 	return
 
 PlayersHouse_2F_EventScript_CheckWallClock:: @ 81B6A91
@@ -149,68 +136,53 @@ PlayersHouse_1F_EventScript_SetWatchedBroadcast:: @ 81B6AB8
 	end
 
 PlayersHouse_1F_EventScript_PetalburgGymReportMale:: @ 81B6ABF
-	applymovement VAR_0x8005, Common_Movement_WalkInPlaceFasterRight
-	waitmovement LOCALID_NONE
+	applywaitmovement VAR_0x8005, Common_Movement_WalkInPlaceFasterRight
 	call PlayersHouse_1F_EventScript_MomNoticeGymBroadcast
-	applymovement LOCALID_PLAYER, PlayersHouse_1F_Movement_PlayerApproachTVForGymMale
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_PLAYER, PlayersHouse_1F_Movement_PlayerApproachTVForGymMale
 	playbgm MUS_ENCOUNTER_INTERVIEWER, FALSE
 	msgbox PlayersHouse_1F_Text_MaybeDadWillBeOn, MSGBOX_DEFAULT
 	closemessage
-	applymovement VAR_0x8005, PlayersHouse_1F_Movement_MomMakeRoomToSeeTVMale
-	waitmovement LOCALID_NONE
-	applymovement LOCALID_PLAYER, PlayersHouse_1F_Movement_PlayerMoveToTVMale
-	waitmovement LOCALID_NONE
+	applywaitmovement VAR_0x8005, PlayersHouse_1F_Movement_MomMakeRoomToSeeTVMale
+	applywaitmovement LOCALID_PLAYER, PlayersHouse_1F_Movement_PlayerMoveToTVMale
 	call PlayersHouse_1F_EventScript_WatchGymBroadcast
-	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterLeft
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterLeft
 	msgbox PlayersHouse_1F_Text_ItsOverWeMissedHim, MSGBOX_DEFAULT
 	msgbox PlayersHouse_1F_Text_GoIntroduceYourselfNextDoor, MSGBOX_DEFAULT
 	closemessage
 	setvar VAR_TEMP_1, TRUE
-	applymovement VAR_0x8005, PlayersHouse_1F_Movement_MomReturnToSeatMale
-	waitmovement LOCALID_NONE
+	applywaitmovement VAR_0x8005, PlayersHouse_1F_Movement_MomReturnToSeatMale
 	goto PlayersHouse_1F_EventScript_SetWatchedBroadcast
 	end
 
 PlayersHouse_1F_EventScript_PetalburgGymReportFemale:: @ 81B6B2E
-	applymovement VAR_0x8005, Common_Movement_WalkInPlaceFasterLeft
-	waitmovement LOCALID_NONE
+	applywaitmovement VAR_0x8005, Common_Movement_WalkInPlaceFasterLeft
 	call PlayersHouse_1F_EventScript_MomNoticeGymBroadcast
-	applymovement LOCALID_PLAYER, PlayersHouse_1F_Movement_PlayerApproachTVForGymFemale
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_PLAYER, PlayersHouse_1F_Movement_PlayerApproachTVForGymFemale
 	playbgm MUS_ENCOUNTER_INTERVIEWER, FALSE
 	msgbox PlayersHouse_1F_Text_MaybeDadWillBeOn, MSGBOX_DEFAULT
 	closemessage
-	applymovement VAR_0x8005, PlayersHouse_1F_Movement_MomMakeRoomToSeeTVFemale
-	waitmovement LOCALID_NONE
-	applymovement LOCALID_PLAYER, PlayersHouse_1F_Movement_PlayerMoveToTVFemale
-	waitmovement LOCALID_NONE
+	applywaitmovement VAR_0x8005, PlayersHouse_1F_Movement_MomMakeRoomToSeeTVFemale
+	applywaitmovement LOCALID_PLAYER, PlayersHouse_1F_Movement_PlayerMoveToTVFemale
 	call PlayersHouse_1F_EventScript_WatchGymBroadcast
-	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterRight
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterRight
 	msgbox PlayersHouse_1F_Text_ItsOverWeMissedHim, MSGBOX_DEFAULT
 	msgbox PlayersHouse_1F_Text_GoIntroduceYourselfNextDoor, MSGBOX_DEFAULT
 	closemessage
 	setvar VAR_TEMP_1, TRUE
-	applymovement VAR_0x8005, PlayersHouse_1F_Movement_MomReturnToSeatFemale
-	waitmovement LOCALID_NONE
+	applywaitmovement VAR_0x8005, PlayersHouse_1F_Movement_MomReturnToSeatFemale
 	goto PlayersHouse_1F_EventScript_SetWatchedBroadcast
 	end
 
 PlayersHouse_1F_EventScript_MomNoticeGymBroadcast:: @ 81B6B9D
 	playse SE_PIN
-	applymovement VAR_0x8005, Common_Movement_ExclamationMark
-	waitmovement LOCALID_NONE
-	applymovement VAR_0x8005, Common_Movement_Delay48
-	waitmovement LOCALID_NONE
+	applywaitmovement VAR_0x8005, Common_Movement_ExclamationMark
+	applywaitmovement VAR_0x8005, Common_Movement_Delay48
 	msgbox PlayersHouse_1F_Text_OhComeQuickly, MSGBOX_DEFAULT
 	closemessage
 	return
 
 PlayersHouse_1F_EventScript_WatchGymBroadcast:: @ 81B6BBE
-	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterUp
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterUp
 	msgbox PlayersHouse_1F_Text_ReportFromPetalburgGym, MSGBOX_DEFAULT
 	fadedefaultbgm
 	special TurnOffTVScreen
@@ -243,16 +215,12 @@ PlayersHouse_1F_Movement_MomReturnToSeatFemale:: @ 81B6BE5
 PlayersHouse_1F_EventScript_Mom:: @ 81B6BE9
 	lock
 	faceplayer
-	compare VAR_LITTLEROOT_HOUSES_STATE_MAY, 4
-	goto_if_eq LittlerootTown_BrendansHouse_1F_EventScript_1B6C33
-	compare VAR_LITTLEROOT_HOUSES_STATE_BRENDAN, 4
-	goto_if_eq LittlerootTown_BrendansHouse_1F_EventScript_1B6C33
+	goto_if_eq VAR_LITTLEROOT_HOUSES_STATE_MAY, 4, LittlerootTown_BrendansHouse_1F_EventScript_1B6C33
+	goto_if_eq VAR_LITTLEROOT_HOUSES_STATE_BRENDAN, 4, LittlerootTown_BrendansHouse_1F_EventScript_1B6C33
 	goto_if_set FLAG_BADGE05_GET, PlayersHouse_1F_EventScript_TryGiveAmuletCoin
 	goto_if_set FLAG_RESCUED_BIRCH, PlayersHouse_1F_EventScript_MomHealsParty
-	compare VAR_TEMP_1, TRUE
-	goto_if_eq PlayersHouse_1F_EventScript_SeeYouHoney
-	compare VAR_LITTLEROOT_INTRO_STATE, 7
-	goto_if_ge PlayersHouse_1F_EventScript_DidYouMeetProfBirch
+	goto_if_eq VAR_TEMP_1, TRUE, PlayersHouse_1F_EventScript_SeeYouHoney
+	goto_if_ge VAR_LITTLEROOT_INTRO_STATE, 7, PlayersHouse_1F_EventScript_DidYouMeetProfBirch
 	msgbox PlayersHouse_1F_Text_IsntItNiceInHere, MSGBOX_DEFAULT
 	release
 	end
@@ -266,8 +234,7 @@ PlayersHouse_1F_EventScript_TryGiveAmuletCoin:: @ 81B6C3D
 	goto_if_set FLAG_RECEIVED_AMULET_COIN, PlayersHouse_1F_EventScript_MomHealsParty
 	msgbox PlayersHouse_1F_Text_GotDadsBadgeHeresSomethingFromMom, MSGBOX_DEFAULT
 	giveitem ITEM_AMULET_COIN
-	compare VAR_RESULT, FALSE
-	goto_if_eq Common_EventScript_ShowBagIsFull
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
 	msgbox PlayersHouse_1F_Text_DontPushYourselfTooHard, MSGBOX_DEFAULT
 	setflag FLAG_RECEIVED_AMULET_COIN
 	release
@@ -349,40 +316,27 @@ PlayersHouse_1F_Movement_MovePlayerAwayFromDoor:: @ 81B6CDC
 PlayersHouse_1F_EventScript_GetSSTicketAndSeeLatiTV:: @ 81B6CDE
 	lockall
 	checkplayergender
-	compare VAR_RESULT, MALE
-	call_if_eq PlayersHouse_1F_EventScript_SetUpObjectEventVarsMale
-	compare VAR_RESULT, FEMALE
-	call_if_eq PlayersHouse_1F_EventScript_SetUpObjectEventVarsFemale
-	compare VAR_0x8008, MALE
-	call_if_eq PlayersHouse_1F_EventScript_PlayerEnterRoomMale
-	compare VAR_0x8008, FEMALE
-	call_if_eq PlayersHouse_1F_EventScript_PlayerEnterRoomFemale
-	applymovement VAR_0x8009, Common_Movement_FacePlayer
-	waitmovement LOCALID_NONE
+	call_if_eq VAR_RESULT, MALE, PlayersHouse_1F_EventScript_SetUpObjectEventVarsMale
+	call_if_eq VAR_RESULT, FEMALE, PlayersHouse_1F_EventScript_SetUpObjectEventVarsFemale
+	call_if_eq VAR_0x8008, MALE, PlayersHouse_1F_EventScript_PlayerEnterRoomMale
+	call_if_eq VAR_0x8008, FEMALE, PlayersHouse_1F_EventScript_PlayerEnterRoomFemale
+	applywaitmovement VAR_0x8009, Common_Movement_FacePlayer
 	playse SE_PIN
-	applymovement VAR_0x8009, Common_Movement_ExclamationMark
-	waitmovement LOCALID_NONE
-	applymovement VAR_0x8009, Common_Movement_Delay48
-	waitmovement LOCALID_NONE
+	applywaitmovement VAR_0x8009, Common_Movement_ExclamationMark
+	applywaitmovement VAR_0x8009, Common_Movement_Delay48
 	delay 20
-	compare VAR_0x8008, MALE
-	call_if_eq PlayersHouse_1F_EventScript_DadApproachPlayerMale
-	compare VAR_0x8008, FEMALE
-	call_if_eq PlayersHouse_1F_EventScript_DadApproachPlayerFemale
+	call_if_eq VAR_0x8008, MALE, PlayersHouse_1F_EventScript_DadApproachPlayerMale
+	call_if_eq VAR_0x8008, FEMALE, PlayersHouse_1F_EventScript_DadApproachPlayerFemale
 	msgbox PlayersHouse_1F_Text_TicketFromBrineyCameForYou, MSGBOX_DEFAULT
 	giveitem ITEM_SS_TICKET
 	msgbox PlayersHouse_1F_Text_PortsInSlateportLilycove, MSGBOX_DEFAULT
 	closemessage
-	compare VAR_0x8008, MALE
-	call_if_eq LittlerootTown_BrendansHouse_1F_EventScript_1B6DE3
-	compare VAR_0x8008, FEMALE
-	call_if_eq LittlerootTown_BrendansHouse_1F_EventScript_1B6DEE
+	call_if_eq VAR_0x8008, MALE, LittlerootTown_BrendansHouse_1F_EventScript_1B6DE3
+	call_if_eq VAR_0x8008, FEMALE, LittlerootTown_BrendansHouse_1F_EventScript_1B6DEE
 	msgbox PlayersHouse_1F_Text_BetterGetBackToGym, MSGBOX_DEFAULT
 	closemessage
-	compare VAR_0x8008, MALE
-	call_if_eq PlayersHouse_1F_EventScript_DadExitsMale
-	compare VAR_0x8008, FEMALE
-	call_if_eq PlayersHouse_1F_EventScript_DadExitsFemale
+	call_if_eq VAR_0x8008, MALE, PlayersHouse_1F_EventScript_DadExitsMale
+	call_if_eq VAR_0x8008, FEMALE, PlayersHouse_1F_EventScript_DadExitsFemale
 	playse SE_DOOR
 	removeobject VAR_0x8009
 	setflag FLAG_RECEIVED_SS_TICKET
@@ -404,23 +358,19 @@ PlayersHouse_1F_EventScript_SetUpObjectEventVarsFemale:: @ 81B6DBD
 	return
 
 PlayersHouse_1F_EventScript_DadApproachPlayerMale:: @ 81B6DCD
-	applymovement VAR_0x8009, PlayersHouse_1F_Movement_DadApproachPlayerMale
-	waitmovement LOCALID_NONE
+	applywaitmovement VAR_0x8009, PlayersHouse_1F_Movement_DadApproachPlayerMale
 	return
 
 PlayersHouse_1F_EventScript_DadApproachPlayerFemale:: @ 81B6DD8
-	applymovement VAR_0x8009, PlayersHouse_1F_Movement_DadApproachPlayerFemale
-	waitmovement LOCALID_NONE
+	applywaitmovement VAR_0x8009, PlayersHouse_1F_Movement_DadApproachPlayerFemale
 	return
 
 LittlerootTown_BrendansHouse_1F_EventScript_1B6DE3:: @ 81B6DE3
-	applymovement VAR_0x8009, LittlerootTown_BrendansHouse_1F_Movement_1B6E39
-	waitmovement LOCALID_NONE
+	applywaitmovement VAR_0x8009, LittlerootTown_BrendansHouse_1F_Movement_1B6E39
 	return
 
 LittlerootTown_BrendansHouse_1F_EventScript_1B6DEE:: @ 81B6DEE
-	applymovement VAR_0x8009, LittlerootTown_BrendansHouse_1F_Movement_1B6E3B
-	waitmovement LOCALID_NONE
+	applywaitmovement VAR_0x8009, LittlerootTown_BrendansHouse_1F_Movement_1B6E3B
 	return
 
 PlayersHouse_1F_EventScript_DadExitsMale:: @ 81B6DF9
@@ -436,13 +386,11 @@ PlayersHouse_1F_EventScript_DadExitsFemale:: @ 81B6E0B
 	return
 
 PlayersHouse_1F_EventScript_PlayerEnterRoomMale:: @ 81B6E1D
-	applymovement LOCALID_PLAYER, PlayersHouse_1F_Movement_PlayerEnterRoomMale
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_PLAYER, PlayersHouse_1F_Movement_PlayerEnterRoomMale
 	return
 
 PlayersHouse_1F_EventScript_PlayerEnterRoomFemale:: @ 81B6E28
-	applymovement LOCALID_PLAYER, PlayersHouse_1F_Movement_PlayerEnterRoomFemale
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_PLAYER, PlayersHouse_1F_Movement_PlayerEnterRoomFemale
 	return
 
 PlayersHouse_1F_Movement_DadApproachPlayerMale:: @ 81B6E33
