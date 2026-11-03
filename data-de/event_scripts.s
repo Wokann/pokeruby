@@ -1149,7 +1149,6 @@ Common_EventScript_NopReturn:: @ 81A14DC
 	.include "data/scripts/item_ball_scripts.inc"
 
 	.include "data/scripts/profile_man.inc"
-	.include "data/text/mystery_event_club.inc"
 
 	.include "data/scripts/day_care.inc"
 	.include "data/text/day_care.inc"
