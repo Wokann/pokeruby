@@ -383,13 +383,4 @@ SYMBOL(gMPlayMemAccArea, 16)
 SYMBOL(gMPlayInfo_SE3, 64)
 
 // agb_flash.c
-SYMBOL(gFlashTimeoutFlag, 4)
-SYMBOL(PollFlashStatus, 4)
-SYMBOL(WaitForFlashWrite, 4)
-SYMBOL(ProgramFlashSector, 4)
-SYMBOL(gFlash, 4)
-SYMBOL(ProgramFlashByte, 4)
-SYMBOL(gFlashNumRemainingBytes, 4)
-SYMBOL(EraseFlashChip, 4)
-SYMBOL(EraseFlashSector, 4)
-SYMBOL(gFlashMaxTime, 4)
+src/agb_flash.o(common_data);
