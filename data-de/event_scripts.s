@@ -679,8 +679,6 @@ gStdScripts_End::
 	.include "data/maps/BattleTower_Outside/text.inc"
 	.include "data/maps/BattleTower_Lobby/text.inc"
 	.include "data/maps/BattleTower_BattleRoom/text.inc"
-	.include "data/maps/SouthernIsland_Exterior/text.inc"
-	.include "data/maps/SouthernIsland_Interior/text.inc"
 	.include "data/maps/Route104_Prototype/text.inc"
 	.include "data/maps/Route104_PrototypePrettyPetalFlowerShop/text.inc"
 	.include "data/maps/Route109_SeashoreHouse/text.inc"

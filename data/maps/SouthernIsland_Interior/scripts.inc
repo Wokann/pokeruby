@@ -22,10 +22,8 @@ SouthernIsland_Interior_OnTransition:: @ 8160B6C
 
 SouthernIsland_Interior_EventScript_SetUpPlayerGfx:: @ 8160B77
 	checkplayergender
-	compare VAR_RESULT, MALE
-	goto_if_eq SouthernIsland_Interior_EventScript_SetBrendanGfx
-	compare VAR_RESULT, FEMALE
-	goto_if_eq SouthernIsland_Interior_EventScript_SetMayGfx
+	goto_if_eq VAR_RESULT, MALE, SouthernIsland_Interior_EventScript_SetBrendanGfx
+	goto_if_eq VAR_RESULT, FEMALE, SouthernIsland_Interior_EventScript_SetMayGfx
 	end
 
 SouthernIsland_Interior_EventScript_SetBrendanGfx:: @ 8160B8F
@@ -47,8 +45,7 @@ SouthernIsland_Interior_EventScript_Lati:: @ 8160BA7
 	goto_if_unset FLAG_ENABLE_SHIP_SOUTHERN_ISLAND, SouthernIsland_Interior_EventScript_Sign
 	setflag FLAG_ENCOUNTERED_LATIAS_OR_LATIOS
 	special SpawnCameraObject
-	applymovement LOCALID_CAMERA, SouthernIsland_Interior_Movement_CameraPanUp
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_CAMERA, SouthernIsland_Interior_Movement_CameraPanUp
 	delay 50
 	waitse
 	playmoncry SPECIES_LATIAS_OR_LATIOS, CRY_MODE_NORMAL
