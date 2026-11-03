@@ -23,8 +23,7 @@ CaveOfOrigin_B4F_MapScript1_15DDC5:: @ 815DDC5
 
 CaveOfOrigin_B4F_EventScript_15DDD7:: @ 815DDD7
 	lockall
-	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterUp
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterUp
 	.ifdef SAPPHIRE
 	msgbox UnknownString_81B4F03, MSGBOX_DEFAULT
 	.else
@@ -36,10 +35,7 @@ CaveOfOrigin_B4F_EventScript_15DDD7:: @ 815DDD7
 	special WaitWeather
 	waitstate
 	playse SE_M_DETECT
-	setfieldeffectargument 0, 9
-	setfieldeffectargument 1, 13
-	setfieldeffectargument 2, 0
-	dofieldeffect FLDEFF_SPARKLE
+	dofieldeffectsparkle 9, 13, 0
 	waitfieldeffect FLDEFF_SPARKLE
 	.ifdef SAPPHIRE
 	setvar VAR_RESULT, 3
@@ -51,8 +47,7 @@ CaveOfOrigin_B4F_EventScript_15DDD7:: @ 815DDD7
 	waitstate
 	special FadeOutOrbEffect
 	waitstate
-	applymovement 1, CaveOfOrigin_B4F_Movement_15DE7D
-	waitmovement LOCALID_NONE
+	applywaitmovement 1, CaveOfOrigin_B4F_Movement_15DE7D
 	delay 60
 	setwildbattle SPECIES_GROUDON_OR_KYOGRE, 45, ITEM_NONE
 	waitse
@@ -64,8 +59,7 @@ CaveOfOrigin_B4F_EventScript_15DDD7:: @ 815DDD7
 	waitstate
 	clearflag FLAG_SYS_CTRL_OBJ_DELETE
 	specialvar VAR_RESULT, GetBattleOutcome
-	compare VAR_RESULT, B_OUTCOME_WON
-	call_if_eq CaveOfOrigin_B4F_EventScript_15DE73
+	call_if_eq VAR_RESULT, B_OUTCOME_WON, CaveOfOrigin_B4F_EventScript_15DE73
 	setflag FLAG_HIDE_SOOTOPOLIS_CITY_WALLACE
 	setflag FLAG_HIDE_CAVE_OF_ORIGIN_ENTRANCE_WOMAN_1
 	setflag FLAG_HIDE_CAVE_OF_ORIGIN_ENTRANCE_WOMAN_2
