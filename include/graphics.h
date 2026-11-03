@@ -3778,4 +3778,13 @@ extern const u16 gSmokescreenImpactPalette[];
 extern const u8 gContestFaces_Gfx[];
 extern const u8 gEnemyMonShadow_Gfx[];
 
+extern const u8 gTrainerFrontPic_MagmaAdminF[];
+extern const u8 gTrainerFrontPic_MagmaAdminM[];
+extern const u8 gTrainerFrontPic_UnusedAqua[];
+extern const u8 gTrainerFrontPic_Wallace[];
+extern const u8 gTrainerPalette_MagmaAdminF[];
+extern const u8 gTrainerPalette_MagmaAdminM[];
+extern const u8 gTrainerPalette_UnusedAqua[];
+extern const u8 gTrainerPalette_Wallace[];
+
 #endif  // GUARD_GRAPHICS_H
