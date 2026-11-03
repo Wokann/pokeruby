@@ -50,45 +50,34 @@ Route119_EventScript_Kecleon2:: @ 81A0587
 
 EventScript_Kecleon:: @ 81A0594
 	checkitem ITEM_DEVON_SCOPE, 1
-	compare VAR_RESULT, TRUE
-	goto_if_eq EventScript_AskUseDevonScope
+	goto_if_eq VAR_RESULT, TRUE, EventScript_AskUseDevonScope
 	msgbox Kecleon_Text_SomethingUnseeable, MSGBOX_DEFAULT
 	release
 	end
 
 EventScript_AskUseDevonScope:: @ 81A05AE
 	msgbox Kecleon_Text_WantToUseDevonScope, MSGBOX_YESNO
-	compare VAR_RESULT, YES
-	goto_if_eq EventScript_BattleKecleon
+	goto_if_eq VAR_RESULT, YES, EventScript_BattleKecleon
 	release
 	end
 
 EventScript_BattleKecleon:: @ 81A05C3
 	msgbox Kecleon_Text_UseDevonScopeMonAttacked, MSGBOX_DEFAULT
 	closemessage
-	applymovement VAR_LAST_TALKED, Common_Movement_FacePlayer
-	waitmovement LOCALID_NONE
-	applymovement VAR_LAST_TALKED, Movement_KecleonAppears
-	waitmovement LOCALID_NONE
+	applywaitmovement VAR_LAST_TALKED, Common_Movement_FacePlayer
+	applywaitmovement VAR_LAST_TALKED, Movement_KecleonAppears
 	waitse
 	playmoncry SPECIES_KECLEON, CRY_MODE_ENCOUNTER
 	delay 40
 	waitmoncry
 	setwildbattle SPECIES_KECLEON, 30, ITEM_NONE
-	compare VAR_0x8004, 1
-	call_if_eq Route120_EventScript_HideKecleon1
-	compare VAR_0x8004, 2
-	call_if_eq Route120_EventScript_HideKecleon2
-	compare VAR_0x8004, 3
-	call_if_eq Route120_EventScript_HideKecleon3
-	compare VAR_0x8004, 4
-	call_if_eq Route120_EventScript_HideKecleon4
-	compare VAR_0x8004, 5
-	call_if_eq Route120_EventScript_HideKecleon5
-	compare VAR_0x8004, 6
-	call_if_eq Route119_EventScript_HideKecleon1
-	compare VAR_0x8004, 7
-	call_if_eq Route119_EventScript_HideKecleon2
+	call_if_eq VAR_0x8004, 1, Route120_EventScript_HideKecleon1
+	call_if_eq VAR_0x8004, 2, Route120_EventScript_HideKecleon2
+	call_if_eq VAR_0x8004, 3, Route120_EventScript_HideKecleon3
+	call_if_eq VAR_0x8004, 4, Route120_EventScript_HideKecleon4
+	call_if_eq VAR_0x8004, 5, Route120_EventScript_HideKecleon5
+	call_if_eq VAR_0x8004, 6, Route119_EventScript_HideKecleon1
+	call_if_eq VAR_0x8004, 7, Route119_EventScript_HideKecleon2
 	setflag FLAG_SYS_CTRL_OBJ_DELETE
 	dowildbattle
 	clearflag FLAG_SYS_CTRL_OBJ_DELETE
