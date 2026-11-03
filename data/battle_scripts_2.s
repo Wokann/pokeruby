@@ -28,6 +28,7 @@ gBattlescriptsForBallThrow:: @ 81D9E48
 	.4byte BattleScript_BallThrow                        @ ITEM_LUXURY_BALL
 	.4byte BattleScript_BallThrow                        @ ITEM_PREMIER_BALL
 
+	.align 2
 gBattlescriptsForUsingItem:: @ 81D9E7C
 	.4byte BattleScript_PlayerUsesItem
 	.4byte BattleScript_OpponentUsesHealItem             @ AI_ITEM_FULL_RESTORE
@@ -36,9 +37,11 @@ gBattlescriptsForUsingItem:: @ 81D9E7C
 	.4byte BattleScript_OpponentUsesXItem                @ AI_ITEM_X_STAT
 	.4byte BattleScript_OpponentUsesGuardSpec            @ AI_ITEM_GUARD_SPEC
 
+	.align 2
 gBattlescriptsForRunningByItem:: @ 81D9E94
 	.4byte BattleScript_RunByUsingItem
 
+	.align 2
 gBattlescriptsForSafariActions:: @ 81D9E98
 	.4byte BattleScript_ActionWatchesCarefully
 	.4byte BattleScript_ActionGetNear
