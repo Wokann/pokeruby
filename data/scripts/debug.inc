@@ -7,8 +7,7 @@ DebugScript_081C1CFE:: @ 81C1CFE
 
 DebugScript_081C1D07:: @ 81C1D07
 	checkitem ITEM_COIN_CASE, 1
-	compare VAR_RESULT, TRUE
-	goto_if_eq DebugScript_081C1D1D
+	goto_if_eq VAR_RESULT, TRUE, DebugScript_081C1D1D
 	additem ITEM_COIN_CASE, 1
 	end
 
@@ -34,8 +33,7 @@ DebugScript_081C1D34:: @ 81C1D34
 
 DebugScript_081C1D35:: @ 81C1D35
 	getpartysize
-	compare VAR_RESULT, PARTY_SIZE
-	goto_if_eq DebugScript_081C1D45
+	goto_if_eq VAR_RESULT, PARTY_SIZE, DebugScript_081C1D45
 	giveegg SPECIES_KYOGRE
 	end
 
@@ -464,16 +462,11 @@ DebugScript_081C23F6:: @ 81C23F6
 
 DebugScript_081C23FD:: @ 81C23FD
 	getpartysize
-	compare VAR_RESULT, 1
-	goto_if_eq DebugScript_081C2436
-	compare VAR_RESULT, 2
-	goto_if_eq DebugScript_081C2445
-	compare VAR_RESULT, 3
-	goto_if_eq DebugScript_081C2454
-	compare VAR_RESULT, 4
-	goto_if_eq DebugScript_081C2463
-	compare VAR_RESULT, 5
-	goto_if_eq DebugScript_081C2472
+	goto_if_eq VAR_RESULT, 1, DebugScript_081C2436
+	goto_if_eq VAR_RESULT, 2, DebugScript_081C2445
+	goto_if_eq VAR_RESULT, 3, DebugScript_081C2454
+	goto_if_eq VAR_RESULT, 4, DebugScript_081C2463
+	goto_if_eq VAR_RESULT, 5, DebugScript_081C2472
 	end
 
 DebugScript_081C2436:: @ 81C2436
@@ -490,16 +483,11 @@ DebugScript_081C2472:
 
 DebugScript_081C2482:: @ 81C2482
 	getpartysize
-	compare VAR_RESULT, 1
-	goto_if_eq DebugScript_081C24BB
-	compare VAR_RESULT, 2
-	goto_if_eq DebugScript_081C24CA
-	compare VAR_RESULT, 3
-	goto_if_eq DebugScript_081C24D9
-	compare VAR_RESULT, 4
-	goto_if_eq DebugScript_081C24E8
-	compare VAR_RESULT, 5
-	goto_if_eq DebugScript_081C24F7
+	goto_if_eq VAR_RESULT, 1, DebugScript_081C24BB
+	goto_if_eq VAR_RESULT, 2, DebugScript_081C24CA
+	goto_if_eq VAR_RESULT, 3, DebugScript_081C24D9
+	goto_if_eq VAR_RESULT, 4, DebugScript_081C24E8
+	goto_if_eq VAR_RESULT, 5, DebugScript_081C24F7
 	end
 
 DebugScript_081C24BB:: @ 81C24BB
@@ -516,8 +504,7 @@ DebugScript_081C24F7:
 
 DebugScript_081C2507:: @ 81C2507
 	getpartysize
-	compare VAR_RESULT, PARTY_SIZE
-	goto_if_eq DebugScript_081C2517
+	goto_if_eq VAR_RESULT, PARTY_SIZE, DebugScript_081C2517
 	giveegg SPECIES_BARBOACH
 	end
 
@@ -526,8 +513,7 @@ DebugScript_081C2517:: @ 81C2517
 
 DebugScript_081C2518:: @ 81C2518
 	getpartysize
-	compare VAR_RESULT, PARTY_SIZE
-	goto_if_eq DebugScript_081C2528
+	goto_if_eq VAR_RESULT, PARTY_SIZE, DebugScript_081C2528
 	giveegg SPECIES_SHROOMISH
 	end
 
