@@ -682,7 +682,7 @@ gStdScripts_End::
 	.include "data/maps/AbandonedShip_CaptainsOffice/text.inc"
 	.include "data/maps/AbandonedShip_HiddenFloorCorridors/text.inc"
 	.include "data/maps/AbandonedShip_HiddenFloorRooms/text.inc"
-	.include "data/maps/SecretBase_RedCave1/text.inc"
+	.include "data/text/shared_secret_base.inc"
 	.include "data/maps/InsideOfTruck/text.inc"
 	.include "data/maps/SSTidalCorridor/text.inc"
 	.include "data/maps/SSTidalLowerDeck/text.inc"
