@@ -1,9 +1,7 @@
 Common_EventScript_SetupRivalGfxId:: @ 81A014E
 	checkplayergender
-	compare VAR_RESULT, MALE
-	goto_if_eq EventScript_SetupRivalGfxIdFemale
-	compare VAR_RESULT, FEMALE
-	goto_if_eq EventScript_SetupRivalGfxIdMale
+	goto_if_eq VAR_RESULT, MALE, EventScript_SetupRivalGfxIdFemale
+	goto_if_eq VAR_RESULT, FEMALE, EventScript_SetupRivalGfxIdMale
 	end
 
 EventScript_SetupRivalGfxIdFemale:: @ 81A0166
@@ -16,10 +14,8 @@ EventScript_SetupRivalGfxIdMale:: @ 81A016C
 
 Common_EventScript_SetupRivalOnBikeGfxId:: @ 81A0172
 	checkplayergender
-	compare VAR_RESULT, MALE
-	goto_if_eq EventScript_SetupRivalOnBikeGfxIdFemale
-	compare VAR_RESULT, FEMALE
-	goto_if_eq EventScript_SetupRivalOnBikeGfxIdMale
+	goto_if_eq VAR_RESULT, MALE, EventScript_SetupRivalOnBikeGfxIdFemale
+	goto_if_eq VAR_RESULT, FEMALE, EventScript_SetupRivalOnBikeGfxIdMale
 	end
 
 EventScript_SetupRivalOnBikeGfxIdFemale:: @ 81A018A
