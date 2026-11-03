@@ -33,7 +33,6 @@ CaveOfOrigin_B4F_EventScript_15DDD7:: @ 815DDD7
 	setweather WEATHER_NONE
 	doweather
 	special WaitWeather
-	waitstate
 	playse SE_M_DETECT
 	dofieldeffectsparkle 9, 13, 0
 	waitfieldeffect FLDEFF_SPARKLE
@@ -46,7 +45,6 @@ CaveOfOrigin_B4F_EventScript_15DDD7:: @ 815DDD7
 	special DoOrbEffect
 	waitstate
 	special FadeOutOrbEffect
-	waitstate
 	applywaitmovement 1, CaveOfOrigin_B4F_Movement_15DE7D
 	delay 60
 	setwildbattle SPECIES_GROUDON_OR_KYOGRE, 45, ITEM_NONE

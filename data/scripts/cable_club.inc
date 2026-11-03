@@ -124,7 +124,6 @@ CableClub_EventScript_TryEnterColosseum:: @ 81A3EF2
 	message gText_PleaseWaitForLink
 	waitmessage
 	special TryBattleLinkup
-	waitstate
 	goto_if_eq VAR_RESULT, LINKUP_SUCCESS, CableClub_EventScript_EnterColosseum
 	goto_if_eq VAR_RESULT, LINKUP_SOMEONE_NOT_READY, CableClub_EventScript_AbortLinkSomeoneNotReady
 	goto_if_eq VAR_RESULT, LINKUP_DIFF_SELECTIONS, CableClub_EventScript_AbortLinkDifferentSelections
@@ -156,14 +155,12 @@ CableClub_EventScript_EnterColosseum:: @ 81A3F5E
 	special SetCableClubWarp
 	warp MAP_BATTLE_COLOSSEUM_2P, WARP_ID_NONE, 6, 8
 	special DoCableClubWarp
-	waitstate
 	end
 
 CableClub_EventScript_WarpTo4PColosseum:: @ 81A3FCD
 	special SetCableClubWarp
 	warp MAP_BATTLE_COLOSSEUM_4P, WARP_ID_NONE, 5, 8
 	special DoCableClubWarp
-	waitstate
 	end
 
 CableClub_EventScript_BattleModeInfo:: @ 81A3FDD
@@ -262,7 +259,6 @@ OldaleTown_PokemonCenter_2F_EventScript_1A40FA:: @ 81A40FA
 	message gText_PleaseWaitForLink
 	waitmessage
 	special TryTradeLinkup
-	waitstate
 	goto_if_eq VAR_RESULT, LINKUP_SUCCESS, CableClub_EventScript_EnterTradeCenter
 	goto_if_eq VAR_RESULT, LINKUP_SOMEONE_NOT_READY, CableClub_EventScript_AbortLinkSomeoneNotReady
 	goto_if_eq VAR_RESULT, LINKUP_DIFF_SELECTIONS, CableClub_EventScript_AbortLinkDifferentSelections
@@ -327,9 +323,7 @@ OldaleTown_PokemonCenter_2F_EventScript_1A4229:: @ 81A4229
 	message gText_PleaseWaitForLink
 	waitmessage
 	special TryRecordMixLinkup
-	waitstate
 	special ValidateMixingGameLanguage
-	waitstate
 	goto_if_eq VAR_RESULT, LINKUP_SUCCESS, CableClub_EventScript_EnterRecordCorner
 	goto_if_eq VAR_RESULT, LINKUP_SOMEONE_NOT_READY, CableClub_EventScript_AbortLinkSomeoneNotReady
 	goto_if_eq VAR_RESULT, LINKUP_DIFF_SELECTIONS, CableClub_EventScript_AbortLinkDifferentSelections
@@ -401,7 +395,6 @@ CableClub_EventScript_AbortLink:: @ 81A4319
 CableClub_EventScript_CableClubWarp:: @ 81A4325
 	special SetCableClubWarp
 	special DoCableClubWarp
-	waitstate
 	end
 
 CableClub_EventScript_AbortLinkIncorrectNumberOfParticipants:: @ 81A432D
@@ -462,53 +455,43 @@ EventScript_CableBoxResults:: @ 81A4363
 EventScript_BattleColosseum_2P_PlayerSpot0:: @ 81A436F
 	setvar VAR_0x8005, 0
 	special ColosseumPlayerSpotTriggered
-	waitstate
 	end
 
 EventScript_BattleColosseum_2P_PlayerSpot1:: @ 81A4379
 	setvar VAR_0x8005, 1
 	special ColosseumPlayerSpotTriggered
-	waitstate
 	end
 
 EventScript_BattleColosseum_4P_PlayerSpot0:: @ 81A4383
 	fadescreen FADE_TO_BLACK
 	special ChooseHalfPartyForBattle
-	waitstate
 	goto_if_eq VAR_RESULT, FALSE, EventScript_BattleColosseum_4P_CancelSpotTrigger
 	setvar VAR_0x8005, 0
 	special ColosseumPlayerSpotTriggered
-	waitstate
 	end
 
 EventScript_BattleColosseum_4P_PlayerSpot1:: @ 81A439E
 	fadescreen FADE_TO_BLACK
 	special ChooseHalfPartyForBattle
-	waitstate
 	goto_if_eq VAR_RESULT, FALSE, EventScript_BattleColosseum_4P_CancelSpotTrigger
 	setvar VAR_0x8005, 1
 	special ColosseumPlayerSpotTriggered
-	waitstate
 	end
 
 EventScript_BattleColosseum_4P_PlayerSpot2:: @ 81A43B9
 	fadescreen FADE_TO_BLACK
 	special ChooseHalfPartyForBattle
-	waitstate
 	goto_if_eq VAR_RESULT, FALSE, EventScript_BattleColosseum_4P_CancelSpotTrigger
 	setvar VAR_0x8005, 2
 	special ColosseumPlayerSpotTriggered
-	waitstate
 	end
 
 EventScript_BattleColosseum_4P_PlayerSpot3:: @ 81A43D4
 	fadescreen FADE_TO_BLACK
 	special ChooseHalfPartyForBattle
-	waitstate
 	goto_if_eq VAR_RESULT, FALSE, EventScript_BattleColosseum_4P_CancelSpotTrigger
 	setvar VAR_0x8005, 3
 	special ColosseumPlayerSpotTriggered
-	waitstate
 	end
 
 EventScript_BattleColosseum_4P_CancelSpotTrigger:: @ 81A43EF
@@ -517,52 +500,44 @@ EventScript_BattleColosseum_4P_CancelSpotTrigger:: @ 81A43EF
 EventScript_TradeCenter_Chair0:: @ 81A43F0
 	setvar VAR_0x8005, 0
 	special PlayerEnteredTradeSeat
-	waitstate
 	end
 
 EventScript_TradeCenter_Chair1:: @ 81A43FA
 	setvar VAR_0x8005, 1
 	special PlayerEnteredTradeSeat
-	waitstate
 	end
 
 EventScript_TradeCenter_Chair2:: @ 81A4404
 	setvar VAR_0x8005, 2
 	special PlayerEnteredTradeSeat
-	waitstate
 	end
 
 EventScript_TradeCenter_Chair3:: @ 81A440E
 	setvar VAR_0x8005, 3
 	special PlayerEnteredTradeSeat
-	waitstate
 	end
 
 EventScript_RecordCenter_Spot0:: @ 81A4418
 	setvar VAR_0x8005, 0
 	special RecordMixingPlayerSpotTriggered
-	waitstate
 	goto_if_ne VAR_TEMP_RECORD_MIX_GIFT_ITEM, ITEM_NONE, RecordCorner_EventScript_ReceivedGiftItem
 	end
 
 EventScript_RecordCenter_Spot1:: @ 81A442D
 	setvar VAR_0x8005, 1
 	special RecordMixingPlayerSpotTriggered
-	waitstate
 	goto_if_ne VAR_TEMP_RECORD_MIX_GIFT_ITEM, ITEM_NONE, RecordCorner_EventScript_ReceivedGiftItem
 	end
 
 EventScript_RecordCenter_Spot2:: @ 81A4442
 	setvar VAR_0x8005, 2
 	special RecordMixingPlayerSpotTriggered
-	waitstate
 	goto_if_ne VAR_TEMP_RECORD_MIX_GIFT_ITEM, ITEM_NONE, RecordCorner_EventScript_ReceivedGiftItem
 	end
 
 EventScript_RecordCenter_Spot3:: @ 81A4457
 	setvar VAR_0x8005, 3
 	special RecordMixingPlayerSpotTriggered
-	waitstate
 	goto_if_ne VAR_TEMP_RECORD_MIX_GIFT_ITEM, ITEM_NONE, RecordCorner_EventScript_ReceivedGiftItem
 	end
 
@@ -580,7 +555,6 @@ CableClub_EventScript_ReadTrainerCard:: @ 81A4479
 	waitbuttonpress
 	fadescreen FADE_TO_BLACK
 	special Script_ShowLinkTrainerCard
-	waitstate
 	end
 
 CableClub_EventScript_ReadTrainerCardColored:: @ 81A4487
@@ -589,7 +563,6 @@ CableClub_EventScript_ReadTrainerCardColored:: @ 81A4487
 	waitbuttonpress
 	fadescreen FADE_TO_BLACK
 	special Script_ShowLinkTrainerCard
-	waitstate
 	end
 
 CableClub_EventScript_TooBusyToNotice:: @ 81A4495
@@ -651,5 +624,4 @@ EventScript_TerminateLink:: @ 81A44FE
 EventScript_DoLinkRoomExit:: @ 81A4508
 	special CleanupLinkRoomState
 	special ReturnFromLinkRoom
-	waitstate
 	end

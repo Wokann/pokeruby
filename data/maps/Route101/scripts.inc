@@ -220,7 +220,6 @@ Route101_EventScript_BirchsBag:: @ 814EA7F
 	setobjectxy LOCALID_PLAYER, 6, 13
 	applywaitmovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterLeft
 	special ChooseStarter
-	waitstate
 	applywaitmovement LOCALID_ROUTE101_BIRCH, Route101_Movement_BirchApproachPlayer
 	msgbox Route101_Text_YouSavedMe, MSGBOX_DEFAULT
 	special HealPlayerParty

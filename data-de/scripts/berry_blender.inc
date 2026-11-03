@@ -215,7 +215,6 @@ BerryBlender_EventScript_DoBerryBlending:: @ 81B7742
 	copyvar VAR_0x8004, NUM_OPPONENTS
 	fadescreen FADE_TO_BLACK
 	special DoBerryBlending
-	waitstate
 	releaseall
 	end
 
@@ -342,7 +341,6 @@ BerryBlender_EventScript_TryDoLinkBlender:: @ 81B78A1
 	message BerryBlender_Text_SearchingForFriends
 	waitmessage
 	special TryBerryBlenderLinkup
-	waitstate
 	goto_if_eq VAR_RESULT, LINKUP_SUCCESS, BerryBlender_EventScript_SpawnLinkPartners
 	goto_if_eq VAR_RESULT, LINKUP_SOMEONE_NOT_READY, BerryBlender_EventScript_CloseLinkNotReady
 	goto_if_eq VAR_RESULT, LINKUP_DIFF_SELECTIONS, BerryBlender_EventScript_CloseLinkDifferentSelections
@@ -373,7 +371,6 @@ BerryBlender_EventScript_DoLinkBerryBlending:: @ 81B791D
 	removeobject LOCALID_BERRY_BLENDER_PLAYER_END - 2
 	removeobject LOCALID_BERRY_BLENDER_PLAYER_END - 3
 	special DoBerryBlending
-	waitstate
 	releaseall
 	end
 

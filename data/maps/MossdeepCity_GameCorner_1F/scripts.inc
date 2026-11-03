@@ -115,7 +115,6 @@ MossdeepCity_GameCorner_1F_EventScript_15ADF5:: @ 815ADF5
 	msgbox RS_MysteryEventsHouse_Text_KeepItToA3On3, MSGBOX_DEFAULT
 	fadescreen FADE_TO_BLACK
 	special ChooseHalfPartyForBattle
-	waitstate
 	return
 
 MossdeepCity_GameCorner_1F_EventScript_EnterBasementNorth:: @ 815AE04

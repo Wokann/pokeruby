@@ -7,7 +7,6 @@ SootopolisCity_MonSizeRecordHouse_EventScript_ShroomishBrother:: @ 815B401
 	faceplayer
 	msgbox SootopolisCity_MonSizeRecordHouse_Text_PleaseShowMeBigShroomish, MSGBOX_DEFAULT
 	special ChoosePartyMon
-	waitstate
 	copyvar VAR_RESULT, VAR_0x8004
 	goto_if_eq VAR_RESULT, PARTY_NOTHING_CHOSEN, SootopolisCity_MonSizeRecordHouse_EventScript_CancelShowShroomish
 	special CompareShroomishSize
@@ -51,7 +50,6 @@ SootopolisCity_MonSizeRecordHouse_EventScript_BarboachBrother:: @ 815B492
 	faceplayer
 	msgbox SootopolisCity_MonSizeRecordHouse_Text_PleaseShowMeBigBarboach, MSGBOX_DEFAULT
 	special ChoosePartyMon
-	waitstate
 	copyvar VAR_RESULT, VAR_0x8004
 	goto_if_eq VAR_RESULT, PARTY_NOTHING_CHOSEN, SootopolisCity_MonSizeRecordHouse_EventScript_CancelShowBarboach
 	special CompareBarboachSize

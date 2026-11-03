@@ -59,14 +59,12 @@ SeafloorCavern_Room9_EventScript_15DAFA:: @ 815DAFA
 	setweather WEATHER_NONE
 	doweather
 	special Script_FadeOutMapMusic
-	waitstate
 	.ifdef SAPPHIRE
 	msgbox SeafloorCavern_Room9_Text_RedOrbShinesByItself, MSGBOX_DEFAULT
 	.else
 	msgbox SeafloorCavern_Room9_Text_1B4A5A, MSGBOX_DEFAULT
 	.endif
 	special WaitWeather
-	waitstate
 	.ifdef SAPPHIRE
 	setvar VAR_RESULT, 1
 	.else
@@ -93,7 +91,6 @@ SeafloorCavern_Room9_EventScript_15DAFA:: @ 815DAFA
 	delay 60
 	applywaitmovement 1, SeafloorCavern_Room9_Movement_15DD4C
 	special FadeOutOrbEffect
-	waitstate
 	setvar VAR_0x8004, 1
 	setvar VAR_0x8005, 1
 	special ShakeCamera

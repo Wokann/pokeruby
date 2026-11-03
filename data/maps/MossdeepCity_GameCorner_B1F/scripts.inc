@@ -20,7 +20,6 @@ MossdeepCity_GameCorner_B1F_EventScript_15AE6E:: @ 815AE6E
 	setvar VAR_0x8004, SPECIAL_BATTLE_EREADER
 	setvar VAR_0x8005, 0
 	special DoSpecialTrainerBattle
-	waitstate
 	call_if_eq VAR_RESULT, B_OUTCOME_DREW, MossdeepCity_GameCorner_B1F_EventScript_BattleTie
 	call_if_eq VAR_RESULT, B_OUTCOME_WON, MossdeepCity_GameCorner_B1F_EventScript_BattleWon
 	call_if_eq VAR_RESULT, B_OUTCOME_LOST, MossdeepCity_GameCorner_B1F_EventScript_BattleLost

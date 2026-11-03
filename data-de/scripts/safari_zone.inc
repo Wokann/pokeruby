@@ -51,7 +51,6 @@ EventScript_PokeBlockFeeder:: @ 81C346A
 SafariZone_EventScript_ChoosePokeblock:
 	fadescreen FADE_TO_BLACK
 	special OpenPokeblockCaseOnFeeder
-	waitstate
 	goto_if_ne VAR_RESULT, 0xFFFF, SafariZone_EventScript_PokeblockPlaced
 	end
 

@@ -81,7 +81,6 @@ IslandCave_EventScript_Regice:: @ 815EF9D
 	setflag FLAG_HIDE_REGICE
 	setflag FLAG_SYS_CTRL_OBJ_DELETE
 	special StartRegiBattle
-	waitstate
 	clearflag FLAG_SYS_CTRL_OBJ_DELETE
 	release
 	end
