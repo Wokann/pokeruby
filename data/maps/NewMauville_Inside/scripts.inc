@@ -5,10 +5,8 @@ NewMauville_Inside_MapScripts:: @ 815E55F
 	.byte 0
 
 NewMauville_Inside_OnResume:: @ 815E56F
-	compare VAR_TEMP_1, 1
-	call_if_eq NewMauville_Inside_EventScript_SetBarrierStateBlueButton
-	compare VAR_TEMP_2, 1
-	call_if_eq NewMauville_Inside_EventScript_SetBarrierStateGreenButton
+	call_if_eq VAR_TEMP_1, 1, NewMauville_Inside_EventScript_SetBarrierStateBlueButton
+	call_if_eq VAR_TEMP_2, 1, NewMauville_Inside_EventScript_SetBarrierStateGreenButton
 	call_if_set FLAG_SYS_CTRL_OBJ_DELETE, NewMauville_Inside_EventScript_TryRemoveVoltorb
 	end
 
@@ -22,8 +20,7 @@ NewMauville_Inside_OnTransition:: @ 815E593
 	end
 
 NewMauville_Inside_OnLoad:: @ 815E59E
-	compare VAR_NEW_MAUVILLE_STATE, 2
-	call_if_eq NewMauville_Inside_EventScript_SetGeneratorOffMetatiles
+	call_if_eq VAR_NEW_MAUVILLE_STATE, 2, NewMauville_Inside_EventScript_SetGeneratorOffMetatiles
 	end
 
 NewMauville_Inside_EventScript_BlueButton:: @ 815E5AA
@@ -149,8 +146,7 @@ NewMauville_Inside_EventScript_SetGeneratorOffMetatiles:: @ 815E88B
 
 NewMauville_Inside_EventScript_Generator:: @ 815E8E0
 	lockall
-	compare VAR_NEW_MAUVILLE_STATE, 2
-	goto_if_eq NewMauville_Inside_EventScript_GeneratorOff
+	goto_if_eq VAR_NEW_MAUVILLE_STATE, 2, NewMauville_Inside_EventScript_GeneratorOff
 	msgbox NewMauville_Inside_Text_GeneratorRadiatingHeat, MSGBOX_DEFAULT
 	releaseall
 	end
