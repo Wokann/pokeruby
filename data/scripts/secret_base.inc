@@ -33,33 +33,24 @@ UnknownString_81A1AC6: @ 81A1AC6
 SecretBase_EventScript_CheckEntrance:: @ 81A2C51
 	special GetSecretBaseTypeInFrontOfPlayer
 	special CheckPlayerHasSecretBase
-	compare VAR_RESULT, TRUE
-	goto_if_eq SecretBase_EventScript_AlreadyHasSecretBase
+	goto_if_eq VAR_RESULT, TRUE, SecretBase_EventScript_AlreadyHasSecretBase
 	checkpartymove MOVE_SECRET_POWER
 	setfieldeffectargument 0, VAR_RESULT
 	buffermovename STR_VAR_2, MOVE_SECRET_POWER
-	compare VAR_0x8007, SECRET_BASE_RED_CAVE
-	goto_if_eq SecretBase_EventScript_Cave
-	compare VAR_0x8007, SECRET_BASE_BROWN_CAVE
-	goto_if_eq SecretBase_EventScript_Cave
-	compare VAR_0x8007, SECRET_BASE_BLUE_CAVE
-	goto_if_eq SecretBase_EventScript_Cave
-	compare VAR_0x8007, SECRET_BASE_YELLOW_CAVE
-	goto_if_eq SecretBase_EventScript_Cave
-	compare VAR_0x8007, SECRET_BASE_TREE
-	goto_if_eq SecretBase_EventScript_Tree
-	compare VAR_0x8007, SECRET_BASE_SHRUB
-	goto_if_eq SecretBase_EventScript_Shrub
+	goto_if_eq VAR_0x8007, SECRET_BASE_RED_CAVE, SecretBase_EventScript_Cave
+	goto_if_eq VAR_0x8007, SECRET_BASE_BROWN_CAVE, SecretBase_EventScript_Cave
+	goto_if_eq VAR_0x8007, SECRET_BASE_BLUE_CAVE, SecretBase_EventScript_Cave
+	goto_if_eq VAR_0x8007, SECRET_BASE_YELLOW_CAVE, SecretBase_EventScript_Cave
+	goto_if_eq VAR_0x8007, SECRET_BASE_TREE, SecretBase_EventScript_Tree
+	goto_if_eq VAR_0x8007, SECRET_BASE_SHRUB, SecretBase_EventScript_Shrub
 	end
 
 SecretBase_EventScript_Cave:
 	lockall
-	compare VAR_RESULT, PARTY_SIZE
-	goto_if_eq SecretBase_EventScript_CaveNoSecretPower
+	goto_if_eq VAR_RESULT, PARTY_SIZE, SecretBase_EventScript_CaveNoSecretPower
 	bufferpartymonnick STR_VAR_1, VAR_RESULT
 	msgbox SecretBase_Text_IndentUseSecretPower, MSGBOX_YESNO
-	compare VAR_RESULT, NO
-	goto_if_eq SecretBase_EventScript_CancelOnEntrance
+	goto_if_eq VAR_RESULT, NO, SecretBase_EventScript_CancelOnEntrance
 	msgbox Text_MonUsedFieldMove, MSGBOX_DEFAULT
 	closemessage
 	dofieldeffect FLDEFF_USE_SECRET_POWER_CAVE
@@ -85,12 +76,10 @@ SecretBase_EventScript_CaveEnter:
 
 SecretBase_EventScript_Tree:
 	lockall
-	compare VAR_RESULT, PARTY_SIZE
-	goto_if_eq SecretBase_EventScript_TreeNoSecretPower
+	goto_if_eq VAR_RESULT, PARTY_SIZE, SecretBase_EventScript_TreeNoSecretPower
 	bufferpartymonnick STR_VAR_1, VAR_RESULT
 	msgbox SecretBase_Text_TreeUseSecretPower, MSGBOX_YESNO
-	compare VAR_RESULT, NO
-	goto_if_eq SecretBase_EventScript_CancelOnEntrance
+	goto_if_eq VAR_RESULT, NO, SecretBase_EventScript_CancelOnEntrance
 	msgbox Text_MonUsedFieldMove, MSGBOX_DEFAULT
 	closemessage
 	dofieldeffect FLDEFF_USE_SECRET_POWER_TREE
@@ -116,12 +105,10 @@ SecretBase_EventScript_TreeEnter:
 
 SecretBase_EventScript_Shrub:
 	lockall
-	compare VAR_RESULT, PARTY_SIZE
-	goto_if_eq SecretBase_EventScript_ShrubNoSecretPower
+	goto_if_eq VAR_RESULT, PARTY_SIZE, SecretBase_EventScript_ShrubNoSecretPower
 	bufferpartymonnick STR_VAR_1, VAR_RESULT
 	msgbox SecretBase_Text_ClumpUseSecretPower, MSGBOX_YESNO
-	compare VAR_RESULT, NO
-	goto_if_eq SecretBase_EventScript_CancelOnEntrance
+	goto_if_eq VAR_RESULT, NO, SecretBase_EventScript_CancelOnEntrance
 	msgbox Text_MonUsedFieldMove, MSGBOX_DEFAULT
 	closemessage
 	dofieldeffect FLDEFF_USE_SECRET_POWER_SHRUB
@@ -160,12 +147,10 @@ SecretBase_EventScript_InitSecretBase:
 	end
 
 SecretBase_EventScript_FirstEntrance:: @ 81A2DDE
-	applymovement LOCALID_PLAYER, SecretBase_Movement_EnterBase
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_PLAYER, SecretBase_Movement_EnterBase
 	setvar VAR_INIT_SECRET_BASE, 1
 	msgbox SecretBase_Text_WantToMakeYourSecretBaseHere, MSGBOX_YESNO
-	compare VAR_RESULT, YES
-	goto_if_eq SecretBase_EventScript_SetAsBase
+	goto_if_eq VAR_RESULT, YES, SecretBase_EventScript_SetAsBase
 	closemessage
 	playse SE_EXIT
 	special ClearAndLeaveSecretBase
@@ -188,8 +173,7 @@ SecretBase_EventScript_Enter:: @ 81A2E14
 	setvar VAR_INIT_SECRET_BASE, 1
 	playse SE_EXIT
 	special IsCurSecretBaseOwnedByAnotherPlayer
-	compare VAR_RESULT, FALSE
-	goto_if_eq SecretBase_EventScript_EnterPlayersBase
+	goto_if_eq VAR_RESULT, FALSE, SecretBase_EventScript_EnterPlayersBase
 	clearflag FLAG_HIDE_SECRET_BASE_TRAINER
 	special EnterSecretBase
 	setvar VAR_SECRET_BASE_INITIALIZED, 0
@@ -205,58 +189,42 @@ SecretBase_EventScript_EnterPlayersBase:
 
 SecretBase_EventScript_AlreadyHasSecretBase:
 	checkpartymove MOVE_SECRET_POWER
-	compare VAR_RESULT, PARTY_SIZE
-	goto_if_eq SecretBase_EventScript_NoSecretPower
+	goto_if_eq VAR_RESULT, PARTY_SIZE, SecretBase_EventScript_NoSecretPower
 	setfieldeffectargument 0, VAR_RESULT
 	setorcopyvar VAR_0x8004, VAR_RESULT
 	lockall
 	special GetSecretBaseNearbyMapName
 	msgbox SecretBase_Text_WouldYouLikeToMoveBases, MSGBOX_YESNO
-	compare VAR_RESULT, NO
-	goto_if_eq SecretBase_EventScript_CancelOnEntrance
+	goto_if_eq VAR_RESULT, NO, SecretBase_EventScript_CancelOnEntrance
 	msgbox SecretBase_Text_AllDecorationsWillBeReturned, MSGBOX_YESNO
-	compare VAR_RESULT, NO
-	goto_if_eq SecretBase_EventScript_CancelOnEntrance
+	goto_if_eq VAR_RESULT, NO, SecretBase_EventScript_CancelOnEntrance
 	fadescreen FADE_TO_BLACK
 	special MoveOutOfSecretBaseFromOutside
 	closemessage
 	fadescreen FADE_FROM_BLACK
 	msgbox SecretBase_Text_MovingCompletedUseSecretPower, MSGBOX_YESNO
-	compare VAR_RESULT, NO
-	goto_if_eq SecretBase_EventScript_CancelOnEntrance
+	goto_if_eq VAR_RESULT, NO, SecretBase_EventScript_CancelOnEntrance
 	bufferpartymonnick STR_VAR_1, VAR_0x8004
 	buffermovename STR_VAR_2, MOVE_SECRET_POWER
 	msgbox Text_MonUsedFieldMove, MSGBOX_DEFAULT
 	closemessage
 	closemessage
-	compare VAR_0x8007, SECRET_BASE_RED_CAVE
-	goto_if_eq SecretBase_EventScript_CaveUseSecretPower
-	compare VAR_0x8007, SECRET_BASE_BROWN_CAVE
-	goto_if_eq SecretBase_EventScript_CaveUseSecretPower
-	compare VAR_0x8007, SECRET_BASE_BLUE_CAVE
-	goto_if_eq SecretBase_EventScript_CaveUseSecretPower
-	compare VAR_0x8007, SECRET_BASE_YELLOW_CAVE
-	goto_if_eq SecretBase_EventScript_CaveUseSecretPower
-	compare VAR_0x8007, SECRET_BASE_TREE
-	goto_if_eq SecretBase_EventScript_TreeUseSecretPower
-	compare VAR_0x8007, SECRET_BASE_SHRUB
-	goto_if_eq SecretBase_EventScript_ShrubUseSecretPower
+	goto_if_eq VAR_0x8007, SECRET_BASE_RED_CAVE, SecretBase_EventScript_CaveUseSecretPower
+	goto_if_eq VAR_0x8007, SECRET_BASE_BROWN_CAVE, SecretBase_EventScript_CaveUseSecretPower
+	goto_if_eq VAR_0x8007, SECRET_BASE_BLUE_CAVE, SecretBase_EventScript_CaveUseSecretPower
+	goto_if_eq VAR_0x8007, SECRET_BASE_YELLOW_CAVE, SecretBase_EventScript_CaveUseSecretPower
+	goto_if_eq VAR_0x8007, SECRET_BASE_TREE, SecretBase_EventScript_TreeUseSecretPower
+	goto_if_eq VAR_0x8007, SECRET_BASE_SHRUB, SecretBase_EventScript_ShrubUseSecretPower
 	releaseall
 	end
 
 SecretBase_EventScript_NoSecretPower::
-	compare VAR_0x8007, SECRET_BASE_RED_CAVE
-	goto_if_eq SecretBase_EventScript_CaveNoSecretPower
-	compare VAR_0x8007, SECRET_BASE_BROWN_CAVE
-	goto_if_eq SecretBase_EventScript_CaveNoSecretPower
-	compare VAR_0x8007, SECRET_BASE_BLUE_CAVE
-	goto_if_eq SecretBase_EventScript_CaveNoSecretPower
-	compare VAR_0x8007, SECRET_BASE_YELLOW_CAVE
-	goto_if_eq SecretBase_EventScript_CaveNoSecretPower
-	compare VAR_0x8007, SECRET_BASE_TREE
-	goto_if_eq SecretBase_EventScript_TreeNoSecretPower
-	compare VAR_0x8007, SECRET_BASE_SHRUB
-	goto_if_eq SecretBase_EventScript_ShrubNoSecretPower
+	goto_if_eq VAR_0x8007, SECRET_BASE_RED_CAVE, SecretBase_EventScript_CaveNoSecretPower
+	goto_if_eq VAR_0x8007, SECRET_BASE_BROWN_CAVE, SecretBase_EventScript_CaveNoSecretPower
+	goto_if_eq VAR_0x8007, SECRET_BASE_BLUE_CAVE, SecretBase_EventScript_CaveNoSecretPower
+	goto_if_eq VAR_0x8007, SECRET_BASE_YELLOW_CAVE, SecretBase_EventScript_CaveNoSecretPower
+	goto_if_eq VAR_0x8007, SECRET_BASE_TREE, SecretBase_EventScript_TreeNoSecretPower
+	goto_if_eq VAR_0x8007, SECRET_BASE_SHRUB, SecretBase_EventScript_ShrubNoSecretPower
 	end
 
 SecretBase_EventScript_CancelOnEntrance::
@@ -304,11 +272,9 @@ SecretBase_EventScript_PutAwayDecoration:: @ 81A2F8A
 
 SecretBase_EventScript_PutAwayDecorationLoop:
 	special PutAwayDecorationIteration
-	compare VAR_RESULT, TRUE
-	goto_if_eq SecretBase_EventScript_PutAwayDecorationEnd
+	goto_if_eq VAR_RESULT, TRUE, SecretBase_EventScript_PutAwayDecorationEnd
 	addvar VAR_0x8004, 1
-	compare VAR_0x8005, 0
-	goto_if_eq SecretBase_EventScript_PutAwayDecorationLoop
+	goto_if_eq VAR_0x8005, 0, SecretBase_EventScript_PutAwayDecorationLoop
 	removeobject VAR_0x8006
 	setflag VAR_0x8005
 	goto SecretBase_EventScript_PutAwayDecorationLoop
@@ -319,42 +285,29 @@ SecretBase_EventScript_PutAwayDecorationEnd:
 
 SecretBase_EventScript_RecordMixTrainer:: @ 81A2FC0
 	special GetSecretBaseOwnerAndState
-	compare VAR_0x8004, 0
-	goto_if_eq SecretBase_EventScript_Trainer0
-	compare VAR_0x8004, 1
-	goto_if_eq SecretBase_EventScript_Trainer1
-	compare VAR_0x8004, 2
-	goto_if_eq SecretBase_EventScript_Trainer2
-	compare VAR_0x8004, 3
-	goto_if_eq SecretBase_EventScript_Trainer3
-	compare VAR_0x8004, 4
-	goto_if_eq SecretBase_EventScript_Trainer4
-	compare VAR_0x8004, 5
-	goto_if_eq SecretBase_EventScript_Trainer5
-	compare VAR_0x8004, 6
-	goto_if_eq SecretBase_EventScript_Trainer6
-	compare VAR_0x8004, 7
-	goto_if_eq SecretBase_EventScript_Trainer7
-	compare VAR_0x8004, 8
-	goto_if_eq SecretBase_EventScript_Trainer8
-	compare VAR_0x8004, 9
-	goto_if_eq SecretBase_EventScript_Trainer9
+	goto_if_eq VAR_0x8004, 0, SecretBase_EventScript_Trainer0
+	goto_if_eq VAR_0x8004, 1, SecretBase_EventScript_Trainer1
+	goto_if_eq VAR_0x8004, 2, SecretBase_EventScript_Trainer2
+	goto_if_eq VAR_0x8004, 3, SecretBase_EventScript_Trainer3
+	goto_if_eq VAR_0x8004, 4, SecretBase_EventScript_Trainer4
+	goto_if_eq VAR_0x8004, 5, SecretBase_EventScript_Trainer5
+	goto_if_eq VAR_0x8004, 6, SecretBase_EventScript_Trainer6
+	goto_if_eq VAR_0x8004, 7, SecretBase_EventScript_Trainer7
+	goto_if_eq VAR_0x8004, 8, SecretBase_EventScript_Trainer8
+	goto_if_eq VAR_0x8004, 9, SecretBase_EventScript_Trainer9
 	end
 
 SecretBase_EventScript_Trainer0:: @ 81A3032
 	goto_if_unset FLAG_SYS_GAME_CLEAR, SecretBase_EventScript_Trainer0PreChampion
-	compare VAR_RESULT, TRUE
-	goto_if_eq SecretBase_EventScript_Trainer0PostBattle
+	goto_if_eq VAR_RESULT, TRUE, SecretBase_EventScript_Trainer0PostBattle
 	lock
 	faceplayer
 	msgbox SecretBase_Text_Trainer0Intro, MSGBOX_YESNO
-	compare VAR_RESULT, NO
-	goto_if_eq SecretBase_EventScript_Trainer0DeclineBattle
+	goto_if_eq VAR_RESULT, NO, SecretBase_EventScript_Trainer0DeclineBattle
 	setvar VAR_RESULT, TRUE
 	special SetBattledOwnerFromResult
 	call Common_EventScript_SaveGame
-	compare VAR_RESULT, FALSE
-	goto_if_eq SecretBase_EventScript_Trainer0DeclineBattle
+	goto_if_eq VAR_RESULT, FALSE, SecretBase_EventScript_Trainer0DeclineBattle
 	erasebox 0, 0, 15, 10
 	msgbox SecretBase_Text_Trainer0AcceptBattle, MSGBOX_DEFAULT
 	goto SecretBase_EventScript_BattleTrainer
@@ -377,18 +330,15 @@ SecretBase_EventScript_Trainer0PostBattle:: @ 81A30A5
 
 SecretBase_EventScript_Trainer1:: @ 81A30AE
 	goto_if_unset FLAG_SYS_GAME_CLEAR, SecretBase_EventScript_Trainer1PreChampion
-	compare VAR_RESULT, TRUE
-	goto_if_eq SecretBase_EventScript_Trainer1PostBattle
+	goto_if_eq VAR_RESULT, TRUE, SecretBase_EventScript_Trainer1PostBattle
 	lock
 	faceplayer
 	msgbox SecretBase_Text_Trainer1Intro, MSGBOX_YESNO
-	compare VAR_RESULT, NO
-	goto_if_eq SecretBase_EventScript_Trainer1DeclineBattle
+	goto_if_eq VAR_RESULT, NO, SecretBase_EventScript_Trainer1DeclineBattle
 	setvar VAR_RESULT, TRUE
 	special SetBattledOwnerFromResult
 	call Common_EventScript_SaveGame
-	compare VAR_RESULT, FALSE
-	goto_if_eq SecretBase_EventScript_Trainer1DeclineBattle
+	goto_if_eq VAR_RESULT, FALSE, SecretBase_EventScript_Trainer1DeclineBattle
 	erasebox 0, 0, 15, 10
 	msgbox SecretBase_Text_Trainer1AcceptBattle, MSGBOX_DEFAULT
 	goto SecretBase_EventScript_BattleTrainer
@@ -411,18 +361,15 @@ SecretBase_EventScript_Trainer1PostBattle:: @ 81A3121
 
 SecretBase_EventScript_Trainer2:: @ 81A312A
 	goto_if_unset FLAG_SYS_GAME_CLEAR, SecretBase_EventScript_Trainer2PreChampion
-	compare VAR_RESULT, TRUE
-	goto_if_eq SecretBase_EventScript_Trainer2PostBattle
+	goto_if_eq VAR_RESULT, TRUE, SecretBase_EventScript_Trainer2PostBattle
 	lock
 	faceplayer
 	msgbox SecretBase_Text_Trainer2Intro, MSGBOX_YESNO
-	compare VAR_RESULT, NO
-	goto_if_eq SecretBase_EventScript_Trainer2DeclineBattle
+	goto_if_eq VAR_RESULT, NO, SecretBase_EventScript_Trainer2DeclineBattle
 	setvar VAR_RESULT, TRUE
 	special SetBattledOwnerFromResult
 	call Common_EventScript_SaveGame
-	compare VAR_RESULT, FALSE
-	goto_if_eq SecretBase_EventScript_Trainer2DeclineBattle
+	goto_if_eq VAR_RESULT, FALSE, SecretBase_EventScript_Trainer2DeclineBattle
 	erasebox 0, 0, 15, 10
 	msgbox SecretBase_Text_Trainer2AcceptBattle, MSGBOX_DEFAULT
 	goto SecretBase_EventScript_BattleTrainer
@@ -445,18 +392,15 @@ SecretBase_EventScript_Trainer2PostBattle:: @ 81A319D
 
 SecretBase_EventScript_Trainer3:: @ 81A31A6
 	goto_if_unset FLAG_SYS_GAME_CLEAR, SecretBase_EventScript_Trainer3PreChampion
-	compare VAR_RESULT, TRUE
-	goto_if_eq SecretBase_EventScript_Trainer3PostBattle
+	goto_if_eq VAR_RESULT, TRUE, SecretBase_EventScript_Trainer3PostBattle
 	lock
 	faceplayer
 	msgbox SecretBase_Text_Trainer3Intro, MSGBOX_YESNO
-	compare VAR_RESULT, NO
-	goto_if_eq SecretBase_EventScript_Trainer3DeclineBattle
+	goto_if_eq VAR_RESULT, NO, SecretBase_EventScript_Trainer3DeclineBattle
 	setvar VAR_RESULT, TRUE
 	special SetBattledOwnerFromResult
 	call Common_EventScript_SaveGame
-	compare VAR_RESULT, FALSE
-	goto_if_eq SecretBase_EventScript_Trainer3DeclineBattle
+	goto_if_eq VAR_RESULT, FALSE, SecretBase_EventScript_Trainer3DeclineBattle
 	erasebox 0, 0, 15, 10
 	msgbox SecretBase_Text_Trainer3AcceptBattle, MSGBOX_DEFAULT
 	goto SecretBase_EventScript_BattleTrainer
@@ -479,18 +423,15 @@ SecretBase_EventScript_Trainer3PostBattle:: @ 81A3219
 
 SecretBase_EventScript_Trainer4:: @ 81A3222
 	goto_if_unset FLAG_SYS_GAME_CLEAR, SecretBase_EventScript_Trainer4PreChampion
-	compare VAR_RESULT, TRUE
-	goto_if_eq SecretBase_EventScript_Trainer4PostBattle
+	goto_if_eq VAR_RESULT, TRUE, SecretBase_EventScript_Trainer4PostBattle
 	lock
 	faceplayer
 	msgbox SecretBase_Text_Trainer4Intro, MSGBOX_YESNO
-	compare VAR_RESULT, NO
-	goto_if_eq SecretBase_EventScript_Trainer4DeclineBattle
+	goto_if_eq VAR_RESULT, NO, SecretBase_EventScript_Trainer4DeclineBattle
 	setvar VAR_RESULT, TRUE
 	special SetBattledOwnerFromResult
 	call Common_EventScript_SaveGame
-	compare VAR_RESULT, FALSE
-	goto_if_eq SecretBase_EventScript_Trainer4DeclineBattle
+	goto_if_eq VAR_RESULT, FALSE, SecretBase_EventScript_Trainer4DeclineBattle
 	erasebox 0, 0, 15, 10
 	msgbox SecretBase_Text_Trainer4AcceptBattle, MSGBOX_DEFAULT
 	goto SecretBase_EventScript_BattleTrainer
@@ -513,18 +454,15 @@ SecretBase_EventScript_Trainer4PostBattle:: @ 81A3295
 
 SecretBase_EventScript_Trainer5:: @ 81A329E
 	goto_if_unset FLAG_SYS_GAME_CLEAR, SecretBase_EventScript_Trainer5PreChampion
-	compare VAR_RESULT, TRUE
-	goto_if_eq SecretBase_EventScript_Trainer5PostBattle
+	goto_if_eq VAR_RESULT, TRUE, SecretBase_EventScript_Trainer5PostBattle
 	lock
 	faceplayer
 	msgbox SecretBase_Text_Trainer5Intro, MSGBOX_YESNO
-	compare VAR_RESULT, NO
-	goto_if_eq SecretBase_EventScript_Trainer5DeclineBattle
+	goto_if_eq VAR_RESULT, NO, SecretBase_EventScript_Trainer5DeclineBattle
 	setvar VAR_RESULT, TRUE
 	special SetBattledOwnerFromResult
 	call Common_EventScript_SaveGame
-	compare VAR_RESULT, FALSE
-	goto_if_eq SecretBase_EventScript_Trainer5DeclineBattle
+	goto_if_eq VAR_RESULT, FALSE, SecretBase_EventScript_Trainer5DeclineBattle
 	erasebox 0, 0, 15, 10
 	msgbox SecretBase_Text_Trainer5AcceptBattle, MSGBOX_DEFAULT
 	goto SecretBase_EventScript_BattleTrainer
@@ -547,18 +485,15 @@ SecretBase_EventScript_Trainer5PostBattle:: @ 81A3311
 
 SecretBase_EventScript_Trainer6:: @ 81A331A
 	goto_if_unset FLAG_SYS_GAME_CLEAR, SecretBase_EventScript_Trainer6PreChampion
-	compare VAR_RESULT, TRUE
-	goto_if_eq SecretBase_EventScript_Trainer6PostBattle
+	goto_if_eq VAR_RESULT, TRUE, SecretBase_EventScript_Trainer6PostBattle
 	lock
 	faceplayer
 	msgbox SecretBase_Text_Trainer6Intro, MSGBOX_YESNO
-	compare VAR_RESULT, NO
-	goto_if_eq SecretBase_EventScript_Trainer6DeclineBattle
+	goto_if_eq VAR_RESULT, NO, SecretBase_EventScript_Trainer6DeclineBattle
 	setvar VAR_RESULT, TRUE
 	special SetBattledOwnerFromResult
 	call Common_EventScript_SaveGame
-	compare VAR_RESULT, FALSE
-	goto_if_eq SecretBase_EventScript_Trainer6DeclineBattle
+	goto_if_eq VAR_RESULT, FALSE, SecretBase_EventScript_Trainer6DeclineBattle
 	erasebox 0, 0, 15, 10
 	msgbox SecretBase_Text_Trainer6AcceptBattle, MSGBOX_DEFAULT
 	goto SecretBase_EventScript_BattleTrainer
@@ -581,18 +516,15 @@ SecretBase_EventScript_Trainer6PostBattle:: @ 81A338D
 
 SecretBase_EventScript_Trainer7:: @ 81A3396
 	goto_if_unset FLAG_SYS_GAME_CLEAR, SecretBase_EventScript_Trainer7PreChampion
-	compare VAR_RESULT, TRUE
-	goto_if_eq SecretBase_EventScript_Trainer7PostBattle
+	goto_if_eq VAR_RESULT, TRUE, SecretBase_EventScript_Trainer7PostBattle
 	lock
 	faceplayer
 	msgbox SecretBase_Text_Trainer7Intro, MSGBOX_YESNO
-	compare VAR_RESULT, NO
-	goto_if_eq SecretBase_EventScript_Trainer7DeclineBattle
+	goto_if_eq VAR_RESULT, NO, SecretBase_EventScript_Trainer7DeclineBattle
 	setvar VAR_RESULT, TRUE
 	special SetBattledOwnerFromResult
 	call Common_EventScript_SaveGame
-	compare VAR_RESULT, FALSE
-	goto_if_eq SecretBase_EventScript_Trainer7DeclineBattle
+	goto_if_eq VAR_RESULT, FALSE, SecretBase_EventScript_Trainer7DeclineBattle
 	erasebox 0, 0, 15, 10
 	msgbox SecretBase_Text_Trainer7AcceptBattle, MSGBOX_DEFAULT
 	goto SecretBase_EventScript_BattleTrainer
@@ -615,18 +547,15 @@ SecretBase_EventScript_Trainer7PostBattle:: @ 81A3409
 
 SecretBase_EventScript_Trainer8:: @ 81A3412
 	goto_if_unset FLAG_SYS_GAME_CLEAR, SecretBase_EventScript_Trainer8PreChampion
-	compare VAR_RESULT, TRUE
-	goto_if_eq SecretBase_EventScript_Trainer8PostBattle
+	goto_if_eq VAR_RESULT, TRUE, SecretBase_EventScript_Trainer8PostBattle
 	lock
 	faceplayer
 	msgbox SecretBase_Text_Trainer8Intro, MSGBOX_YESNO
-	compare VAR_RESULT, NO
-	goto_if_eq SecretBase_EventScript_Trainer8DeclineBattle
+	goto_if_eq VAR_RESULT, NO, SecretBase_EventScript_Trainer8DeclineBattle
 	setvar VAR_RESULT, TRUE
 	special SetBattledOwnerFromResult
 	call Common_EventScript_SaveGame
-	compare VAR_RESULT, FALSE
-	goto_if_eq SecretBase_EventScript_Trainer8DeclineBattle
+	goto_if_eq VAR_RESULT, FALSE, SecretBase_EventScript_Trainer8DeclineBattle
 	erasebox 0, 0, 15, 10
 	msgbox SecretBase_Text_Trainer8AcceptBattle, MSGBOX_DEFAULT
 	goto SecretBase_EventScript_BattleTrainer
@@ -649,18 +578,15 @@ SecretBase_EventScript_Trainer8PostBattle:: @ 81A3485
 
 SecretBase_EventScript_Trainer9:: @ 81A348E
 	goto_if_unset FLAG_SYS_GAME_CLEAR, SecretBase_EventScript_Trainer9PreChampion
-	compare VAR_RESULT, TRUE
-	goto_if_eq SecretBase_EventScript_Trainer9PostBattle
+	goto_if_eq VAR_RESULT, TRUE, SecretBase_EventScript_Trainer9PostBattle
 	lock
 	faceplayer
 	msgbox SecretBase_Text_Trainer9Intro, MSGBOX_YESNO
-	compare VAR_RESULT, NO
-	goto_if_eq SecretBase_EventScript_Trainer9DeclineBattle
+	goto_if_eq VAR_RESULT, NO, SecretBase_EventScript_Trainer9DeclineBattle
 	setvar VAR_RESULT, TRUE
 	special SetBattledOwnerFromResult
 	call Common_EventScript_SaveGame
-	compare VAR_RESULT, FALSE
-	goto_if_eq SecretBase_EventScript_Trainer9DeclineBattle
+	goto_if_eq VAR_RESULT, FALSE, SecretBase_EventScript_Trainer9DeclineBattle
 	erasebox 0, 0, 15, 10
 	msgbox SecretBase_Text_Trainer9AcceptBattle, MSGBOX_DEFAULT
 	goto SecretBase_EventScript_BattleTrainer
@@ -690,3 +616,70 @@ SecretBase_EventScript_BattleTrainer:: @ 81A350A
 	special HealPlayerParty
 	release
 	end
+
+	.include "data/scripts/secret_power_tm.inc"
+
+SecretBase_Text_AllDecorationsWillBeReturned: @ 81A38FB
+	.string "All decorations and furniture in your\n"
+	.string "SECRET BASE will be returned to your PC.\p"
+	.string "Is that okay?$"
+
+SecretBase_Text_WantToRegisterSecretBase: @ 81A3958
+	.string "Do you want to register\n"
+	.string "{STR_VAR_1}'s SECRET BASE?$"
+
+SecretBase_Text_AlreadyRegisteredDelete: @ 81A3982
+	.string "This data is already registered.\n"
+	.string "Would you like to delete it?$"
+
+SecretBase_Text_TooManyBasesDeleteSome: @ 81A39C0
+	.string "Up to 10 locations can be registered.\p"
+	.string "Delete a location if you want to\n"
+	.string "register another location.$"
+
+SecretBase_Text_RegistrationCompleted: @ 81A3A22
+	.string "Registration completed.$"
+
+SecretBase_Text_DataUnregistered: @ 81A3A3A
+	.string "Data has been unregistered.$"
+
+UnknownString_81A3A56: @ 81A3A56
+	.string "There are no decorations...$"
+
+SecretBase_Text_BootUpPC: @ 81A3A72
+	.string "{PLAYER} booted up the PC.$"
+
+SecretBase_Text_WhatWouldYouLikeToDo: @ 81A3A87
+	.string "What would you like to do?$"
+
+SecretBase_Text_RegistryInfo: @ 81A3AA2
+	.string "The registered SECRET BASE will remain\n"
+	.string "unless the owner moves away.\p"
+	.string "If it is removed from the registry,\n"
+	.string "another SECRET BASE may take its place.\p"
+	.string "Up to ten locations can be registered.{PAUSE_UNTIL_PRESS}$"
+
+SecretBase_Text_BattleTowerShield: @ 81A3B5B
+	.string "A shield of {STR_VAR_2} that marks winning\n"
+	.string "{STR_VAR_1} times in a row at the BATTLE TOWER.$"
+
+SecretBase_Text_ToyTV: @ 81A3BA4
+	.string "A realistic toy TV. It could be easily\n"
+	.string "mistaken for the real thing.$"
+
+SecretBase_Text_SeedotTV: @ 81A3BE8
+	.string "A toy TV shaped like a SEEDOT.\n"
+	.string "It looks ready to roll away on its own...$"
+
+SecretBase_Text_SkittyTV: @ 81A3C31
+	.string "A toy TV shaped like a SKITTY.\n"
+	.string "It looks ready to stroll away...$"
+
+SecretBase_Text_WouldYouLikeToMoveBases: @ 81A3C71
+	.string "You may only make one SECRET BASE.\p"
+	.string "Would you like to move from the SECRET\n"
+	.string "BASE near {STR_VAR_1}?$"
+
+SecretBase_Text_MovingCompletedUseSecretPower: @ 81A3CC9
+	.string "Moving completed.\p"
+	.string "Would you like to use the SECRET POWER?$"
