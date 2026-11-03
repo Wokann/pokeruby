@@ -4,8 +4,7 @@ AbandonedShip_Rooms2_1F_MapScripts:: @ 815EA67
 AbandonedShip_Rooms2_1F_EventScript_Hal:: @ 815EA68
 	trainerbattle_double TRAINER_LOIS_AND_HAL_1, AbandonedShip_Rooms2_1F_Text_HalIntro, AbandonedShip_Rooms2_1F_Text_HalDefeat, AbandonedShip_Rooms2_1F_Text_HalNeedTwoPokemon
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	compare VAR_RESULT, TRUE
-	goto_if_eq AbandonedShip_Rooms2_1F_EventScript_HalRematch
+	goto_if_eq VAR_RESULT, TRUE, AbandonedShip_Rooms2_1F_EventScript_HalRematch
 	msgbox AbandonedShip_Rooms2_1F_Text_HalPostBattle, MSGBOX_AUTOCLOSE
 	end
 
@@ -17,8 +16,7 @@ AbandonedShip_Rooms2_1F_EventScript_HalRematch:: @ 815EA93
 AbandonedShip_Rooms2_1F_EventScript_Lois:: @ 815EAAE
 	trainerbattle_double TRAINER_LOIS_AND_HAL_1, AbandonedShip_Rooms2_1F_Text_LoisIntro, AbandonedShip_Rooms2_1F_Text_LoisDefeat, AbandonedShip_Rooms2_1F_Text_LoisNeedTwoPokemon
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	compare VAR_RESULT, TRUE
-	goto_if_eq AbandonedShip_Rooms2_1F_EventScript_LoisRematch
+	goto_if_eq VAR_RESULT, TRUE, AbandonedShip_Rooms2_1F_EventScript_LoisRematch
 	msgbox AbandonedShip_Rooms2_1F_Text_LoisPostBattle, MSGBOX_AUTOCLOSE
 	end
 
