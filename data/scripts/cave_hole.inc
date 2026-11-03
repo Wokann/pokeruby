@@ -9,8 +9,7 @@ CaveHole_FixCrackedGround:: @ 81C6BBF
 EventScript_FallDownHole:: @ 81C6BC5
 	lockall
 	delay 20
-	applymovement LOCALID_PLAYER, Movement_SetInvisible
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_PLAYER, Movement_SetInvisible
 	playse SE_FALL
 	delay 60
 	warphole MAP_UNDEFINED
@@ -20,8 +19,7 @@ EventScript_FallDownHole:: @ 81C6BC5
 EventScript_FallDownHoleMtPyre:: @ 81C6BDE
 	lockall
 	delay 20
-	applymovement LOCALID_PLAYER, Movement_SetInvisible
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_PLAYER, Movement_SetInvisible
 	playse SE_FALL
 	delay 60
 	special DoFallWarp
