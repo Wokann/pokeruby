@@ -41,10 +41,8 @@ SSTidalRooms_EventScript_ArrivedInLilycove:: @ 815FCF9
 	return
 
 SSTidalCorridor_EventScript_ReachedStepCount:: @ 815FD0D
-	compare VAR_SS_TIDAL_STATE, SS_TIDAL_DEPART_SLATEPORT
-	goto_if_eq SSTidalCorridor_EventScript_HalfwayToLilycove
-	compare VAR_SS_TIDAL_STATE, SS_TIDAL_HALFWAY_SLATEPORT
-	goto_if_eq SSTidalCorridor_EventScript_ArrivedInSlateport
+	goto_if_eq VAR_SS_TIDAL_STATE, SS_TIDAL_DEPART_SLATEPORT, SSTidalCorridor_EventScript_HalfwayToLilycove
+	goto_if_eq VAR_SS_TIDAL_STATE, SS_TIDAL_HALFWAY_SLATEPORT, SSTidalCorridor_EventScript_ArrivedInSlateport
 	end
 
 SSTidalCorridor_EventScript_HalfwayToLilycove:: @ 815FD24
@@ -113,10 +111,8 @@ SSTidalCorridor_EventScript_Cabin4Sign:: @ 815FDCD
 SSTidalCorridor_EventScript_ExitSailor:: @ 815FDD6
 	lock
 	faceplayer
-	compare VAR_SS_TIDAL_STATE, SS_TIDAL_LAND_LILYCOVE
-	goto_if_eq SSTidalCorridor_EventScript_ExitLilycove
-	compare VAR_SS_TIDAL_STATE, SS_TIDAL_LAND_SLATEPORT
-	goto_if_eq SSTidalCorridor_EventScript_ExitSlateport
+	goto_if_eq VAR_SS_TIDAL_STATE, SS_TIDAL_LAND_LILYCOVE, SSTidalCorridor_EventScript_ExitLilycove
+	goto_if_eq VAR_SS_TIDAL_STATE, SS_TIDAL_LAND_SLATEPORT, SSTidalCorridor_EventScript_ExitSlateport
 	msgbox SSTidalCorridor_Text_CanRestInCabin2, MSGBOX_DEFAULT
 	release
 	end
@@ -145,10 +141,8 @@ SSTidalCorridor_EventScript_HideSnatchGiver:: @ 815FE36
 
 SSTidalCorridor_EventScript_Porthole:: @ 815FE3A
 	lockall
-	compare VAR_SS_TIDAL_STATE, SS_TIDAL_DEPART_SLATEPORT
-	goto_if_eq SSTidalCorridor_EventScript_LookThroughPorthole
-	compare VAR_SS_TIDAL_STATE, SS_TIDAL_HALFWAY_SLATEPORT
-	goto_if_eq SSTidalCorridor_EventScript_LookThroughPorthole
+	goto_if_eq VAR_SS_TIDAL_STATE, SS_TIDAL_DEPART_SLATEPORT, SSTidalCorridor_EventScript_LookThroughPorthole
+	goto_if_eq VAR_SS_TIDAL_STATE, SS_TIDAL_HALFWAY_SLATEPORT, SSTidalCorridor_EventScript_LookThroughPorthole
 	msgbox SSTidalCorridor_Text_HorizonSpreadsBeyondPorthole, MSGBOX_DEFAULT
 	releaseall
 	end
