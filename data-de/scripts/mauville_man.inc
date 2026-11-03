@@ -1,3 +1,253 @@
+#include "constants/mauville_old_man.h"
+
+MauvilleCity_PokemonCenter_1F_EventScript_MauvilleOldMan:: @ 81AE744
+	special Script_GetCurrentMauvilleMan
+	switch VAR_RESULT
+	case MAUVILLE_MAN_BARD,        MauvilleCity_PokemonCenter_1F_EventScript_Bard
+	case MAUVILLE_MAN_HIPSTER,     MauvilleCity_PokemonCenter_1F_EventScript_Hipster
+	case MAUVILLE_MAN_TRADER,      MauvilleCity_PokemonCenter_1F_EventScript_Trader
+	case MAUVILLE_MAN_STORYTELLER, MauvilleCity_PokemonCenter_1F_EventScript_Storyteller
+	case MAUVILLE_MAN_GIDDY,       MauvilleCity_PokemonCenter_1F_EventScript_Giddy
+	end
+
+
+@-------------------------------------------------------------------------------
+@ Bard
+@-------------------------------------------------------------------------------
+
+MauvilleCity_PokemonCenter_1F_EventScript_Bard:
+	lock
+	faceplayer
+	msgbox MauvilleCity_PokemonCenter_1F_Text_WouldYouLikeToHearMySong, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, YES, MauvilleCity_PokemonCenter_1F_EventScript_PlaySong
+	goto_if_eq VAR_RESULT, NO, MauvilleCity_PokemonCenter_1F_EventScript_DeclineSong
+	end
+
+MauvilleCity_PokemonCenter_1F_EventScript_PlaySong:
+	setvar VAR_0x8004, FALSE
+	@ Give the player ear rape
+	special PlayBardSong
+	delay 60
+	special HasBardSongBeenChanged
+	@ Prompt new lyrics only if song hasn't been changed
+	goto_if_eq VAR_RESULT, FALSE, MauvilleCity_PokemonCenter_1F_EventScript_AskToWriteLyrics
+	msgbox MauvilleCity_PokemonCenter_1F_Text_WishICouldPlaySongForOthers, MSGBOX_DEFAULT
+	release
+	end
+
+MauvilleCity_PokemonCenter_1F_EventScript_DeclineSong:
+	msgbox MauvilleCity_PokemonCenter_1F_Text_BardFeelingTheBlues1, MSGBOX_DEFAULT
+	release
+	end
+
+MauvilleCity_PokemonCenter_1F_EventScript_AskToWriteLyrics:
+	msgbox MauvilleCity_PokemonCenter_1F_Text_WouldYouLikeToWriteSomeLyrics, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, YES, MauvilleCity_PokemonCenter_1F_EventScript_WriteLyrics
+	goto_if_eq VAR_RESULT, NO, MauvilleCity_PokemonCenter_1F_EventScript_DeclineWritingLyrics
+	end
+
+MauvilleCity_PokemonCenter_1F_EventScript_WriteLyrics:
+	setvar VAR_0x8004, EASY_CHAT_TYPE_BARD_SONG
+	call Common_ShowEasyChatScreen
+	lock
+	faceplayer
+	goto_if_eq VAR_RESULT, FALSE, MauvilleCity_PokemonCenter_1F_EventScript_DeclineWritingLyrics
+	msgbox MauvilleCity_PokemonCenter_1F_Text_LetMeSingItForYou, MSGBOX_DEFAULT
+	setvar VAR_0x8004, TRUE
+	@ Give the player ear rape again
+	special PlayBardSong
+	delay 60
+	msgbox MauvilleCity_PokemonCenter_1F_Text_ThatHowYouWantedSongToGo, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, MauvilleCity_PokemonCenter_1F_EventScript_WriteLyrics		@ Keep looping until player responds YES
+	special SaveBardSongLyrics
+	msgbox MauvilleCity_PokemonCenter_1F_Text_IllSingThisSongForAWhile, MSGBOX_DEFAULT
+	release
+	end
+
+MauvilleCity_PokemonCenter_1F_EventScript_DeclineWritingLyrics:
+	msgbox MauvilleCity_PokemonCenter_1F_Text_BardFeelingTheBlues2, MSGBOX_DEFAULT
+	release
+	end
+
+
+@-------------------------------------------------------------------------------
+@ Hipster
+@-------------------------------------------------------------------------------
+
+MauvilleCity_PokemonCenter_1F_EventScript_Hipster:
+	lock
+	faceplayer
+	setflag FLAG_UNLOCKED_TRENDY_SAYINGS
+	msgbox MauvilleCity_PokemonCenter_1F_Text_TeachWhatsHipAndHappening, MSGBOX_DEFAULT
+	special HasHipsterTaughtWord
+	goto_if_eq VAR_RESULT, FALSE, MauvilleCity_PokemonCenter_1F_EventScript_TryTeachWord
+	msgbox MauvilleCity_PokemonCenter_1F_Text_IAlreadyTaughtYou, MSGBOX_DEFAULT
+	release
+	end
+
+MauvilleCity_PokemonCenter_1F_EventScript_TryTeachWord:
+	special HipsterTryTeachWord
+	goto_if_eq VAR_RESULT, TRUE, MauvilleCity_PokemonCenter_1F_EventScript_TeachWord		@ TRUE if player learned a new word
+	msgbox MauvilleCity_PokemonCenter_1F_Text_IveGotNothingNewToTeach, MSGBOX_DEFAULT
+	release
+	end
+
+MauvilleCity_PokemonCenter_1F_EventScript_TeachWord:
+	msgbox MauvilleCity_PokemonCenter_1F_Text_HaveYouHeardOfWord, MSGBOX_DEFAULT
+	special SetHipsterTaughtWord
+	release
+	end
+
+
+@-------------------------------------------------------------------------------
+@ Trader
+@-------------------------------------------------------------------------------
+
+MauvilleCity_PokemonCenter_1F_Text_WantToTradeDecor:: @ 81AE88F
+	.string "Hallo! Ich bin der HÄNDLER. Möchtest\n"
+	.string "du Dekorationen mit mir tauschen?$"
+
+gTextTrader_FeelUnwanted1:: @ 81AE8C6
+	.string "Oh...\n"
+	.string "Ich fühle mich überflüssig...$"
+
+MauvilleCity_PokemonCenter_1F_Text_WeveAlreadyTraded:: @ 81AE8DF
+	.string "Aber wir beide haben doch bereits\n"
+	.string "Dekorationen ausgetauscht.$"
+
+MauvilleCity_PokemonCenter_1F_Text_PickADecorItem:: @ 81AE910
+	.string "Wenn du etwas Dekoratives siehst, das\n"
+	.string "du haben möchtest, lass es mich wissen.$"
+
+MauvilleCity_PokemonCenter_1F_Text_YouDontWantAnything:: @ 81AE950
+	.string "Du möchtest nichts haben?\n"
+	.string "Ich fühle mich so überflüssig...$"
+
+MauvilleCity_PokemonCenter_1F_Text_OnceBelongedToPlayerDoYouWantIt:: @ 81AE97C
+	.string "Das dekorative Item gehörte einst\n"
+	.string "{STR_VAR_1}.\p"
+	.string "Möchtest du es haben?$"
+
+MauvilleCity_PokemonCenter_1F_Text_YouDontHaveAnyDecor:: @ 81AE9B6
+	.string "Äh... Warte eine Sekunde. Du hast über-\n"
+	.string "haupt kein dekoratives Item!$"
+
+MauvilleCity_PokemonCenter_1F_Text_PickTheDecorToTrade:: @ 81AE9F8
+	.string "Okay, wähle die Dekoration aus, die du\n"
+	.string "mit mir tauschen willst.$"
+
+MauvilleCity_PokemonCenter_1F_Text_YouDontWantToTrade:: @ 81AEA2B
+	.string "Du willst nicht mit mir tauschen?\n"
+	.string "Ich fühle mich überflüssig...$"
+
+MauvilleCity_PokemonCenter_1F_Text_YouveNoRoomForThis:: @ 81AEA57
+	.string "Du hast keinen Platz mehr für eine/n\n"
+	.string "{STR_VAR_2}.$"
+
+MauvilleCity_PokemonCenter_1F_Text_SoWellTradeTheseDecor:: @ 81AEA9B
+	.string "Okay, dann lass uns tauschen:\n"
+	.string "{STR_VAR_3} gegen\l"
+	.string "{STR_VAR_2}!$"
+
+MauvilleCity_PokemonCenter_1F_Text_ThatDecorIsInUse:: @ 81AEAC3
+	.string "Dieses Dekorationsstück ist im Ge-\n"
+	.string "brauch. Das kannst du nicht tauschen.$"
+
+MauvilleCity_PokemonCenter_1F_Text_SendDecorToYourPC:: @ 81AEAFB
+	.string "Dann lass uns tauschen! Ich werde meine\n"
+	.string "Dekorationen auf deinen PC senden.$"
+
+MauvilleCity_PokemonCenter_1F_Text_CantTradeThatOne:: @ 81AEB31
+	.string "Huups! Tut mir Leid!\n"
+	.string "Das ist ein ganz seltenes Stück!\l"
+	.string "Das kann ich nicht tauschen!\p"
+	.string "Kann ich dich für etwas anderes\n"
+	.string "begeistern?$"
+
+MauvilleCity_PokemonCenter_1F_EventScript_Trader:
+	lock
+	faceplayer
+	msgbox MauvilleCity_PokemonCenter_1F_Text_WantToTradeDecor, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, MauvilleCity_PokemonCenter_1F_EventScript_DeclineTrade
+	special GetTraderTradedFlag
+	goto_if_eq VAR_RESULT, TRUE, MauvilleCity_PokemonCenter_1F_EventScript_AlreadyTraded
+	message MauvilleCity_PokemonCenter_1F_Text_PickADecorItem
+	waitmessage
+	goto MauvilleCity_PokemonCenter_1F_EventScript_PickDecorToReceive
+	end
+
+MauvilleCity_PokemonCenter_1F_EventScript_DeclineTrade:
+	msgbox gTextTrader_FeelUnwanted1, MSGBOX_NPC
+	end
+
+MauvilleCity_PokemonCenter_1F_EventScript_AlreadyTraded:
+	msgbox MauvilleCity_PokemonCenter_1F_Text_WeveAlreadyTraded, MSGBOX_NPC
+	end
+
+MauvilleCity_PokemonCenter_1F_EventScript_PickDecorToReceive:
+	special TraderMenuGetDecoration
+	waitstate
+	goto_if_eq VAR_0x8004, DECOR_NONE, MauvilleCity_PokemonCenter_1F_EventScript_CancelPickDecor
+	goto_if_eq VAR_0x8004, -1, MauvilleCity_PokemonCenter_1F_EventScript_InvalidDecor
+	msgbox MauvilleCity_PokemonCenter_1F_Text_OnceBelongedToPlayerDoYouWantIt, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, MauvilleCity_PokemonCenter_1F_EventScript_PickDifferentDecor
+	special DoesPlayerHaveNoDecorations
+	goto_if_eq VAR_RESULT, TRUE, MauvilleCity_PokemonCenter_1F_EventScript_DontHaveAnyDecor
+	goto MauvilleCity_PokemonCenter_1F_EventScript_PickDecorToGive
+	end
+
+MauvilleCity_PokemonCenter_1F_EventScript_CancelPickDecor:
+	msgbox MauvilleCity_PokemonCenter_1F_Text_YouDontWantAnything, MSGBOX_NPC
+	end
+
+MauvilleCity_PokemonCenter_1F_EventScript_InvalidDecor:
+	message MauvilleCity_PokemonCenter_1F_Text_CantTradeThatOne
+	waitmessage
+	goto MauvilleCity_PokemonCenter_1F_EventScript_PickDecorToReceive
+	end
+
+MauvilleCity_PokemonCenter_1F_EventScript_PickDifferentDecor:
+	message MauvilleCity_PokemonCenter_1F_Text_PickADecorItem
+	waitmessage
+	goto MauvilleCity_PokemonCenter_1F_EventScript_PickDecorToReceive
+	end
+
+MauvilleCity_PokemonCenter_1F_EventScript_DontHaveAnyDecor:
+	msgbox MauvilleCity_PokemonCenter_1F_Text_YouDontHaveAnyDecor, MSGBOX_NPC
+	end
+
+MauvilleCity_PokemonCenter_1F_EventScript_PickDecorToGive:
+	msgbox MauvilleCity_PokemonCenter_1F_Text_PickTheDecorToTrade, MSGBOX_DEFAULT
+	special TraderShowDecorationMenu
+	waitstate
+	goto_if_eq VAR_0x8006, DECOR_NONE, MauvilleCity_PokemonCenter_1F_EventScript_CancelGiveDecor
+	goto_if_eq VAR_0x8006, -1, MauvilleCity_PokemonCenter_1F_EventScript_DecorInUse
+	special IsDecorationCategoryFull
+	goto_if_eq VAR_RESULT, TRUE, MauvilleCity_PokemonCenter_1F_EventScript_NoRoomForDecor
+	msgbox MauvilleCity_PokemonCenter_1F_Text_SoWellTradeTheseDecor, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, MauvilleCity_PokemonCenter_1F_EventScript_PickDecorToGive
+	special TraderDoDecorationTrade
+	msgbox MauvilleCity_PokemonCenter_1F_Text_SendDecorToYourPC, MSGBOX_NPC
+	end
+
+MauvilleCity_PokemonCenter_1F_EventScript_CancelGiveDecor:
+	msgbox MauvilleCity_PokemonCenter_1F_Text_YouDontWantToTrade, MSGBOX_NPC
+	end
+
+MauvilleCity_PokemonCenter_1F_EventScript_DecorInUse:
+	msgbox MauvilleCity_PokemonCenter_1F_Text_ThatDecorIsInUse, MSGBOX_DEFAULT
+	goto MauvilleCity_PokemonCenter_1F_EventScript_PickDecorToGive
+	end
+
+MauvilleCity_PokemonCenter_1F_EventScript_NoRoomForDecor:
+	msgbox MauvilleCity_PokemonCenter_1F_Text_YouveNoRoomForThis, MSGBOX_NPC
+	end
+
+
+@-------------------------------------------------------------------------------
+@ Storyteller
+@-------------------------------------------------------------------------------
+
 MauvilleCity_PokemonCenter_1F_Text_WillYouHearMyTale:: @ 81AECC6
 	.string "Ich bin der GESCHICHTENERZÄHLER.\n"
 	.string "Ich erzähle dir die Geschichten von\l"
@@ -560,3 +810,195 @@ MauvilleCity_PokemonCenter_1F_Text_HotSpringsStory:: @ 81B0797
 	.string "in den Heißen Quellen gebadet!\p"
 	.string "{STR_VAR_3} wird eine babyweiche Haut\n"
 	.string "haben.$"
+
+MauvilleCity_PokemonCenter_1F_EventScript_Storyteller:
+	setvar VAR_0x8008, FALSE
+	setvar VAR_0x8009, 0
+	setvar VAR_0x800A, 0
+	setvar VAR_0x800B, 0
+	lock
+	faceplayer
+	msgbox MauvilleCity_PokemonCenter_1F_Text_WillYouHearMyTale, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, MauvilleCity_PokemonCenter_1F_EventScript_DeclineStoryteller
+	specialvar VAR_RESULT, StorytellerGetFreeStorySlot
+	goto_if_eq VAR_RESULT, 0, MauvilleCity_PokemonCenter_1F_EventScript_KnowNoTales		@ If slot is 0, then the list is empty
+choose_story:
+	message MauvilleCity_PokemonCenter_1F_Text_WhichTaleToTell
+	waitmessage
+	special StorytellerStoryListMenu
+	waitstate
+	goto_if_eq VAR_RESULT, FALSE, cancel_story_menu
+	setvar VAR_0x8008, TRUE
+	special Script_StorytellerDisplayStory
+	waitmessage
+	waitbuttonpress
+	specialvar VAR_RESULT, StorytellerUpdateStat
+	goto_if_eq VAR_RESULT, FALSE, no_stat_update
+	goto MauvilleCity_PokemonCenter_1F_EventScript_TellPlayersTale
+cancel_story_menu:
+	goto_if_eq VAR_0x8008, FALSE, MauvilleCity_PokemonCenter_1F_EventScript_DeclineStoryteller
+	goto yes_hear_story
+no_stat_update:
+	msgbox MauvilleCity_PokemonCenter_1F_Text_CouldThereBeOtherLegends, MSGBOX_DEFAULT
+	msgbox MauvilleCity_PokemonCenter_1F_Text_HearAnotherLegendaryTale, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, YES, choose_story
+yes_hear_story:
+	specialvar VAR_RESULT, HasStorytellerAlreadyRecorded
+	goto_if_eq VAR_RESULT, TRUE, cant_record_story		@ already recorded story
+	specialvar VAR_RESULT, StorytellerGetFreeStorySlot
+	goto_if_eq VAR_RESULT, NUM_STORYTELLER_TALES, cant_record_story		@ story list is full
+	goto MauvilleCity_PokemonCenter_1F_EventScript_DoYouHaveAnyTales
+MauvilleCity_PokemonCenter_1F_EventScript_KnowNoTales:
+	msgbox MauvilleCity_PokemonCenter_1F_Text_IKnowNoTales, MSGBOX_DEFAULT
+MauvilleCity_PokemonCenter_1F_EventScript_DoYouHaveAnyTales:
+	msgbox MauvilleCity_PokemonCenter_1F_Text_HaveYouAnyLegendaryTales, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, MauvilleCity_PokemonCenter_1F_EventScript_DeclineStoryteller
+	specialvar VAR_RESULT, Script_StorytellerInitializeRandomStat
+	goto_if_eq VAR_RESULT, TRUE, MauvilleCity_PokemonCenter_1F_EventScript_TellPlayersTale
+	msgbox MauvilleCity_PokemonCenter_1F_Text_NotWorthyOfLegend, MSGBOX_DEFAULT
+	closemessage
+	release
+	end
+
+MauvilleCity_PokemonCenter_1F_EventScript_TellPlayersTale:
+	msgbox MauvilleCity_PokemonCenter_1F_Text_YouDidStatXTimes, MSGBOX_DEFAULT
+	closemessage
+	release
+	end
+
+MauvilleCity_PokemonCenter_1F_EventScript_DeclineStoryteller:
+	msgbox gTextStoryteller_OhIFeelStifled, MSGBOX_DEFAULT
+	closemessage
+	release
+	end
+
+cant_record_story:
+	msgbox MauvilleCity_PokemonCenter_1F_Text_IWishMorePeopleWereInterested, MSGBOX_DEFAULT
+	closemessage
+	release
+	end
+
+
+@-------------------------------------------------------------------------------
+@ Giddy
+@-------------------------------------------------------------------------------
+
+MauvilleCity_PokemonCenter_1F_Text_HearMyStory:: @ 81B092A
+	.string "Ich bin MÄRCHEN-MAN! Ich habe eine sehr\n"
+	.string "geistreiche Geschichte für dich!\p"
+	.string "Soll ich sie dir erzählen?$"
+
+gTextGiddy_YouveDeflatedMe:: @ 81B097C
+	.string "Oh...\n"
+	.string "Du hast mir die Luft rausgelassen...$"
+
+MauvilleCity_PokemonCenter_1F_Text_AlsoIWasThinking:: @ 81B0998
+	.string "Und ich war in Gedanken vertieft...$"
+
+MauvilleCity_PokemonCenter_1F_Text_WeShouldChatAgain:: @ 81B09B0
+	.string "Das wäre alles, glaube ich...\p"
+	.string "Wir sollten bald wieder ein Schwätzchen\n"
+	.string "halten! Tschüss!$"
+
+MauvilleCity_PokemonCenter_1F_EventScript_Giddy:
+	lock
+	faceplayer
+	msgbox MauvilleCity_PokemonCenter_1F_Text_HearMyStory, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, YES, MauvilleCity_PokemonCenter_1F_EventScript_TryTellTale
+	goto_if_eq VAR_RESULT, NO, MauvilleCity_PokemonCenter_1F_EventScript_DeclineGiddy
+	end
+
+MauvilleCity_PokemonCenter_1F_EventScript_TryTellTale:
+	special GiddyShouldTellAnotherTale
+	goto_if_eq VAR_RESULT, TRUE, MauvilleCity_PokemonCenter_1F_EventScript_GiddyTellTale
+	goto_if_eq VAR_RESULT, FALSE, MauvilleCity_PokemonCenter_1F_EventScript_ToldEnoughTales
+	end
+
+MauvilleCity_PokemonCenter_1F_EventScript_TryTellNewTale:
+	special GiddyShouldTellAnotherTale
+	goto_if_eq VAR_RESULT, TRUE, MauvilleCity_PokemonCenter_1F_EventScript_GiddyStartNewTale
+	goto_if_eq VAR_RESULT, FALSE, MauvilleCity_PokemonCenter_1F_EventScript_ToldEnoughTales
+	end
+
+MauvilleCity_PokemonCenter_1F_EventScript_GiddyStartNewTale:
+	msgbox MauvilleCity_PokemonCenter_1F_Text_AlsoIWasThinking, MSGBOX_DEFAULT
+	goto MauvilleCity_PokemonCenter_1F_EventScript_GiddyTellTale
+	end
+
+MauvilleCity_PokemonCenter_1F_EventScript_GiddyTellTale:
+	special GenerateGiddyLine
+	special ShowFieldMessageStringVar4
+	waitmessage
+	yesnobox 20, 8
+	goto_if_eq VAR_RESULT, YES, MauvilleCity_PokemonCenter_1F_EventScript_TryTellNewTale
+	goto_if_eq VAR_RESULT, NO, MauvilleCity_PokemonCenter_1F_EventScript_TryTellNewTale
+	end
+
+MauvilleCity_PokemonCenter_1F_EventScript_DeclineGiddy:
+	msgbox gTextGiddy_YouveDeflatedMe, MSGBOX_DEFAULT
+	release
+	end
+
+MauvilleCity_PokemonCenter_1F_EventScript_ToldEnoughTales:
+	msgbox MauvilleCity_PokemonCenter_1F_Text_WeShouldChatAgain, MSGBOX_DEFAULT
+	release
+	end
+
+gTextBard_BardTesting: @ 81B0A83
+	.string "BARDEN Test.$"
+
+MauvilleCity_PokemonCenter_1F_Text_WouldYouLikeToHearMySong:: @ 81B0A91
+	.string "Hallo, ich bin der BARDE.\n"
+	.string "Möchtest du meinem Lied lauschen?$"
+
+MauvilleCity_PokemonCenter_1F_Text_BardFeelingTheBlues1:: @ 81B0AC3
+	.string "Oh...\n"
+	.string "Du überlässt mich meinem Blues?$"
+
+MauvilleCity_PokemonCenter_1F_Text_WishICouldPlaySongForOthers:: @ 81B0AED
+	.string "Hach, was für ein bewegendes Lied...\n"
+	.string "Ich wünschte, ich könnte es für\l"
+	.string "andere spielen...$"
+
+MauvilleCity_PokemonCenter_1F_Text_WouldYouLikeToWriteSomeLyrics:: @ 81B0B2C
+	.string "So?\n"
+	.string "Wie fandest du mein Lied?\p"
+	.string "Ich bin noch nicht ganz zufrieden mit\n"
+	.string "dem Text.\p"
+	.string "Hast du nicht Lust, den Text für mich\n"
+	.string "neu zu schreiben?$"
+
+MauvilleCity_PokemonCenter_1F_Text_BardFeelingTheBlues2:: @ 81B0BA6
+	.string "Oh... Und wieder werde ich meinem\n"
+	.string "Blues überlassen.$"
+
+MauvilleCity_PokemonCenter_1F_Text_LetMeSingItForYou:: @ 81B0BD0
+	.string "Vielen herzlichen Dank!\n"
+	.string "Ich möchte für dich singen.$"
+
+MauvilleCity_PokemonCenter_1F_Text_ThatHowYouWantedSongToGo:: @ 81B0BFA
+	.string "Hast du dir dein Lied so vorgestellt?$"
+
+MauvilleCity_PokemonCenter_1F_Text_IllSingThisSongForAWhile:: @ 81B0C23
+	.string "Okay! Das ist es! Dieses Lied werde\n"
+	.string "ich nun für eine Weile singen.$"
+
+MauvilleCity_PokemonCenter_1F_Text_TeachWhatsHipAndHappening:: @ 81B0C5B
+	.string "Hey, yo! Man nennt mich TRENDWIG. Ich\n"
+	.string "zeige dir, was hip ist und abgeht.$"
+
+MauvilleCity_PokemonCenter_1F_Text_IAlreadyTaughtYou:: @ 81B0CA7
+	.string "Aber, hey, ich habe dir doch schon ge-\n"
+	.string "zeigt, was hip ist und abgeht.\p"
+	.string "Ich will das auch anderen mitteilen.$"
+
+MauvilleCity_PokemonCenter_1F_Text_IveGotNothingNewToTeach:: @ 81B0D11
+	.string "Aber, hey, ich habe dir doch schon ge-\n"
+	.string "zeigt, was hip ist und abgeht.\p"
+	.string "Ich habe nichts mehr in petto.$"
+
+MauvilleCity_PokemonCenter_1F_Text_HaveYouHeardOfWord:: @ 81B0D75
+	.string "Hast du schon von\n"
+	.string "“{STR_VAR_1}” gehört?\p"
+	.string "Was das heißt? Ähäm...\n"
+	.string "Frag mal deinen Papi oder deine Mami, ja?$"
