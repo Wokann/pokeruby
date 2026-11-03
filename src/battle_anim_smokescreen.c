@@ -1,6 +1,9 @@
 #include "global.h"
 #include "battle_anim.h"
+#include "battle_gfx_sfx_util.h"
+#include "data.h"
 #include "decompress.h"
+#include "ewram.h"
 #include "graphics.h"
 #include "sprite.h"
 #include "util.h"
@@ -11,6 +14,9 @@ static void SpriteCB_SmokescreenImpactMain(struct Sprite *);
 static void SpriteCB_SmokescreenImpact(struct Sprite *);
 
 #define TAG_SMOKESCREEN 55019
+
+#define PALTAG_SHADOW 55039
+#define GFXTAG_SHADOW 55129
 
 static const struct CompressedSpriteSheet sSmokescreenImpactSpriteSheet =
 {
@@ -90,6 +96,49 @@ static const struct SpriteTemplate sSmokescreenImpactSpriteTemplate =
     .callback = SpriteCB_SmokescreenImpact
 };
 
+
+const struct CompressedSpriteSheet gSpriteSheet_EnemyShadow =
+{
+    .data = (const void *)gEnemyMonShadow_Gfx, .size = 0x80, .tag = GFXTAG_SHADOW
+};
+
+static const struct OamData sOamData_EnemyShadow =
+{
+    .y = 0,
+    .affineMode = ST_OAM_AFFINE_OFF,
+    .objMode = ST_OAM_OBJ_NORMAL,
+    .mosaic = FALSE,
+    .bpp = ST_OAM_4BPP,
+    .shape = SPRITE_SHAPE(32x8),
+    .x = 0,
+    .matrixNum = 0,
+    .size = SPRITE_SIZE(32x8),
+    .tileNum = 0,
+    .priority = 3,
+    .paletteNum = 0,
+    .affineParam = 0
+};
+
+const struct SpriteTemplate gSpriteTemplate_EnemyShadow =
+{
+    .tileTag = GFXTAG_SHADOW,
+    .paletteTag = PALTAG_SHADOW,
+    .oam = &sOamData_EnemyShadow,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCB_SetInvisible
+};
+
+#define BATTLER_OFFSET(i) (gSharedMem + 0x8000 + MON_PIC_SIZE * (i))
+
+u8 *const gMonSpriteGfx_Sprite_ptr[] =
+{
+    BATTLER_OFFSET(0 * MAX_MON_PIC_FRAMES),
+    BATTLER_OFFSET(1 * MAX_MON_PIC_FRAMES),
+    BATTLER_OFFSET(2 * MAX_MON_PIC_FRAMES),
+    BATTLER_OFFSET(3 * MAX_MON_PIC_FRAMES),
+};
 
 #define sActiveSprites data[0]
 #define sPersist       data[1]
