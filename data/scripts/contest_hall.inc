@@ -2,16 +2,13 @@ LilycoveCity_ContestLobby_EventScript_SpeakToContestReceptionist:: @ 81A4E92
 	lock
 	faceplayer
 	checkitem ITEM_CONTEST_PASS, 1
-	compare VAR_RESULT, FALSE
-	call_if_eq FallarborTown_ContestLobby_EventScript_1A4EDD
-	compare VAR_CONTEST_PRIZE_PICKUP, 0
-	goto_if_ne LilycoveCity_ContestLobby_EventScript_PickUpPrize
+	call_if_eq VAR_RESULT, FALSE, FallarborTown_ContestLobby_EventScript_1A4EDD
+	goto_if_ne VAR_CONTEST_PRIZE_PICKUP, 0, LilycoveCity_ContestLobby_EventScript_PickUpPrize
 	goto_if_set FLAG_TEMP_1, LilycoveCity_ContestLobby_EventScript_AskEnterContest
 	bufferstdstring STR_VAR_1, VAR_0x800B
 	msgbox FallarborTown_ContestLobby_Text_1A5DFC, MSGBOX_DEFAULT
 	checkitem ITEM_CONTEST_PASS, 1
-	compare VAR_RESULT, FALSE
-	goto_if_eq FallarborTown_ContestLobby_EventScript_1A4EE1
+	goto_if_eq VAR_RESULT, FALSE, FallarborTown_ContestLobby_EventScript_1A4EE1
 	setflag FLAG_TEMP_1
 	goto LilycoveCity_ContestLobby_EventScript_AskEnterContest
 	end
@@ -21,16 +18,14 @@ FallarborTown_ContestLobby_EventScript_1A4EDD:: @ 81A4EDD
 	return
 
 FallarborTown_ContestLobby_EventScript_1A4EE1:: @ 81A4EE1
-	compare VAR_CONTEST_RANK, CONTEST_RANK_NORMAL
-	goto_if_eq FallarborTown_ContestLobby_EventScript_1A4EF6
+	goto_if_eq VAR_CONTEST_RANK, CONTEST_RANK_NORMAL, FallarborTown_ContestLobby_EventScript_1A4EF6
 	msgbox FallarborTown_ContestLobby_Text_1A6340, MSGBOX_DEFAULT
 	releaseall
 	end
 
 FallarborTown_ContestLobby_EventScript_1A4EF6:: @ 81A4EF6
 	msgbox FallarborTown_ContestLobby_Text_1A64F4, MSGBOX_YESNO
-	compare VAR_RESULT, YES
-	goto_if_eq FallarborTown_ContestLobby_EventScript_1A4F13
+	goto_if_eq VAR_RESULT, YES, FallarborTown_ContestLobby_EventScript_1A4F13
 	msgbox FallarborTown_ContestLobby_Text_1A65EA, MSGBOX_DEFAULT
 	releaseall
 	end
@@ -58,8 +53,7 @@ LilycoveCity_ContestLobby_EventScript_PickUpPrize:: @ 81A4F4E
 
 LilycoveCity_ContestLobby_EventScript_GiveLuxuryBallAtCounter:: @ 81A4F67
 	giveitem ITEM_LUXURY_BALL
-	compare VAR_RESULT, FALSE
-	goto_if_eq LilycoveCity_ContestLobby_EventScript_NoRoomForLuxuryBallAtCounter
+	goto_if_eq VAR_RESULT, FALSE, LilycoveCity_ContestLobby_EventScript_NoRoomForLuxuryBallAtCounter
 	setvar VAR_CONTEST_PRIZE_PICKUP, 0
 	closemessage
 	release
@@ -115,19 +109,13 @@ LilycoveCity_ContestLobby_EventScript_CancelEnterContest:: @ 81A503E
 LilycoveCity_ContestLobby_EventScript_ChooseContestMon:: @ 81A5048
 	msgbox LilycoveCity_ContestLobby_Text_EnterWhichPokemon1, MSGBOX_DEFAULT
 	choosecontestmon
-	compare VAR_0x8004, PARTY_NOTHING_CHOSEN
-	goto_if_eq LilycoveCity_ContestLobby_EventScript_ChooseContestType
+	goto_if_eq VAR_0x8004, PARTY_NOTHING_CHOSEN, LilycoveCity_ContestLobby_EventScript_ChooseContestType
 	special TryEnterContestMon
-	compare VAR_RESULT, CANT_ENTER_CONTEST
-	goto_if_eq LilycoveCity_ContestLobby_EventScript_CantEnterLowRank
-	compare VAR_RESULT, CAN_ENTER_CONTEST_EQUAL_RANK
-	goto_if_eq LilycoveCity_ContestLobby_EventScript_ConfirmEntry
-	compare VAR_RESULT, CAN_ENTER_CONTEST_HIGH_RANK
-	goto_if_eq LilycoveCity_ContestLobby_EventScript_ConfirmEntryAlreadyWon
-	compare VAR_RESULT, CANT_ENTER_CONTEST_EGG
-	goto_if_eq LilycoveCity_ContestLobby_EventScript_CantEnterEgg
-	compare VAR_RESULT, CANT_ENTER_CONTEST_FAINTED
-	goto_if_eq LilycoveCity_ContestLobby_EventScript_CantEnterFainted
+	goto_if_eq VAR_RESULT, CANT_ENTER_CONTEST, LilycoveCity_ContestLobby_EventScript_CantEnterLowRank
+	goto_if_eq VAR_RESULT, CAN_ENTER_CONTEST_EQUAL_RANK, LilycoveCity_ContestLobby_EventScript_ConfirmEntry
+	goto_if_eq VAR_RESULT, CAN_ENTER_CONTEST_HIGH_RANK, LilycoveCity_ContestLobby_EventScript_ConfirmEntryAlreadyWon
+	goto_if_eq VAR_RESULT, CANT_ENTER_CONTEST_EGG, LilycoveCity_ContestLobby_EventScript_CantEnterEgg
+	goto_if_eq VAR_RESULT, CANT_ENTER_CONTEST_FAINTED, LilycoveCity_ContestLobby_EventScript_CantEnterFainted
 	end
 
 LilycoveCity_ContestLobby_EventScript_ChooseContestType:: @ 81A5097
@@ -183,10 +171,8 @@ LilycoveCity_ContestLobby_EventScript_EnterMon:: @ 81A513D
 ContestHall_EventScript_DoContest:: @ 81A514D
 	setvar VAR_0x8006, 0
 	lockall
-	applymovement LOCALID_CONTESTANT_4, ContestHall_Movement_Player4FaceUp
-	waitmovement LOCALID_NONE
-	applymovement LOCALID_CONTEST_MC, ContestHall_Movement_MCWalkDown
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_CONTESTANT_4, ContestHall_Movement_Player4FaceUp
+	applywaitmovement LOCALID_CONTEST_MC, ContestHall_Movement_MCWalkDown
 	releaseall
 	call ContestHall_EventScript_GetContestRankStringId
 	call ContestHall_EventScript_GetContestCategory
@@ -259,14 +245,12 @@ ContestHall_EventScript_ContestGettingStarted:: @ 81A5245
 	bufferstdstring STR_VAR_3, VAR_0x8009
 	call ContestHall_EventScript_GettingStarted
 	lockall
-	applymovement LOCALID_CONTEST_MC, ContestHall_Movement_MCBackUp
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_CONTEST_MC, ContestHall_Movement_MCBackUp
 	releaseall
 	return
 
 ContestHall_EventScript_GettingStarted:: @ 81A525F
-	compare VAR_CONTEST_TYPE, CONTEST_TYPE_LINK
-	goto_if_eq ContestHall_EventScript_GettingStartedLink
+	goto_if_eq VAR_CONTEST_TYPE, CONTEST_TYPE_LINK, ContestHall_EventScript_GettingStartedLink
 	msgbox ContestHall_Text_GettingStartedParticipantsAsFollows, MSGBOX_SIGN
 	return
 
@@ -282,51 +266,42 @@ ContestHall_EventScript_ShowContestMons:: @ 81A527A
 	call ContestHall_EventScript_AudienceReactToContestant
 	call ContestHall_EventScript_ContestantReturn
 	addvar VAR_0x8006, 1
-	compare VAR_0x8006, CONTESTANT_COUNT
-	goto_if_ne ContestHall_EventScript_ShowContestMons
+	goto_if_ne VAR_0x8006, CONTESTANT_COUNT, ContestHall_EventScript_ShowContestMons
 	call ContestHall_EventScript_AudienceVote
 	setvar VAR_TEMP_1, 6
 	return
 
 ContestHall_EventScript_ContestantWalkToCenter:: @ 81A52AE
-	compare VAR_0x8006, 0
-	goto_if_eq ContestHall_EventScript_Player1WalkToCenter
-	compare VAR_0x8006, 1
-	goto_if_eq ContestHall_EventScript_Player2WalkToCenter
-	compare VAR_0x8006, 2
-	goto_if_eq ContestHall_EventScript_Player3WalkToCenter
-	compare VAR_0x8006, 3
-	goto_if_eq ContestHall_EventScript_Player4WalkToCenter
+	goto_if_eq VAR_0x8006, 0, ContestHall_EventScript_Player1WalkToCenter
+	goto_if_eq VAR_0x8006, 1, ContestHall_EventScript_Player2WalkToCenter
+	goto_if_eq VAR_0x8006, 2, ContestHall_EventScript_Player3WalkToCenter
+	goto_if_eq VAR_0x8006, 3, ContestHall_EventScript_Player4WalkToCenter
 	return
 
 ContestHall_EventScript_Player1WalkToCenter:: @ 81A52DB
 	lockall
-	applymovement LOCALID_CONTESTANT_1, ContestHall_Movement_Player1WalkToCenter
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_CONTESTANT_1, ContestHall_Movement_Player1WalkToCenter
 	releaseall
 	setvar VAR_0x800B, LOCALID_CONTESTANT_1
 	return
 
 ContestHall_EventScript_Player2WalkToCenter:: @ 81A52ED
 	lockall
-	applymovement LOCALID_CONTESTANT_2, ContestHall_Movement_Player2WalkToCenter
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_CONTESTANT_2, ContestHall_Movement_Player2WalkToCenter
 	releaseall
 	setvar VAR_0x800B, LOCALID_CONTESTANT_2
 	return
 
 ContestHall_EventScript_Player3WalkToCenter:: @ 81A52FF
 	lockall
-	applymovement LOCALID_CONTESTANT_3, ContestHall_Movement_Player3WalkToCenter
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_CONTESTANT_3, ContestHall_Movement_Player3WalkToCenter
 	releaseall
 	setvar VAR_0x800B, LOCALID_CONTESTANT_3
 	return
 
 ContestHall_EventScript_Player4WalkToCenter:: @ 81A5311
 	lockall
-	applymovement LOCALID_CONTESTANT_4, ContestHall_Movement_Player4WalkToCenter
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_CONTESTANT_4, ContestHall_Movement_Player4WalkToCenter
 	releaseall
 	setvar VAR_0x800B, LOCALID_CONTESTANT_4
 	return
@@ -336,14 +311,12 @@ ContestHall_EventScript_ShowContestMonPic:: @ 81A5323
 	addvar VAR_0x8006, 1
 	buffernumberstring STR_VAR_2, VAR_0x8006
 	lockall
-	applymovement VAR_0x800B, ContestHall_Movement_ContestantDelay32
-	waitmovement LOCALID_NONE
+	applywaitmovement VAR_0x800B, ContestHall_Movement_ContestantDelay32
 	releaseall
 	addobject LOCALID_CONTEST_POKEBALL
 	playse SE_LEDGE
 	lockall
-	applymovement VAR_0x800B, ContestHall_Movement_ContestantDelay32
-	waitmovement LOCALID_NONE
+	applywaitmovement VAR_0x800B, ContestHall_Movement_ContestantDelay32
 	releaseall
 	addvar VAR_0x8006, -1
 	playse SE_BALL_OPEN
@@ -352,8 +325,7 @@ ContestHall_EventScript_ShowContestMonPic:: @ 81A5323
 	return
 
 ContestHall_EventScript_EntryXTrainersMon:: @ 81A535E
-	compare VAR_CONTEST_TYPE, CONTEST_TYPE_LINK
-	goto_if_eq ContestHall_EventScript_EntryXTrainersMonLink
+	goto_if_eq VAR_CONTEST_TYPE, CONTEST_TYPE_LINK, ContestHall_EventScript_EntryXTrainersMonLink
 	message ContestHall_Text_EntryXTrainersMon
 	waitmessage
 	return
@@ -369,10 +341,8 @@ ContestHall_EventScript_AudienceVote:: @ 81A5377
 	playse SE_M_ENCORE2
 	waitmessage
 	call ContestHall_EventScript_AudienceLookAround
-	applymovement LOCALID_CONTEST_MC, ContestHall_Movement_MCFaceJudge2
-	waitmovement LOCALID_NONE
-	applymovement LOCALID_CONTEST_JUDGE, ContestHall_Movement_JudgeFaceMC
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_CONTEST_MC, ContestHall_Movement_MCFaceJudge2
+	applywaitmovement LOCALID_CONTEST_JUDGE, ContestHall_Movement_JudgeFaceMC
 	delay 20
 	applymovement LOCALID_CONTEST_MC, ContestHall_Movement_FaceContestants
 	applymovement LOCALID_CONTEST_JUDGE, ContestHall_Movement_FaceContestants
@@ -380,8 +350,7 @@ ContestHall_EventScript_AudienceVote:: @ 81A5377
 	return
 
 ContestHall_EventScript_AudienceWillVote:: @ 81A53B3
-	compare VAR_CONTEST_TYPE, CONTEST_TYPE_LINK
-	goto_if_eq ContestHall_EventScript_AudienceWillVoteLink
+	goto_if_eq VAR_CONTEST_TYPE, CONTEST_TYPE_LINK, ContestHall_EventScript_AudienceWillVoteLink
 	msgbox ContestHall_Text_SeenContestantsAudienceWillVote, MSGBOX_DEFAULT
 	return
 
@@ -391,8 +360,7 @@ ContestHall_EventScript_AudienceWillVoteLink:: @ 81A53C7
 	return
 
 ContestHall_EventScript_VotingUnderWay:: @ 81A53CE
-	compare VAR_CONTEST_TYPE, CONTEST_TYPE_LINK
-	goto_if_eq ContestHall_EventScript_VotingUnderWayLink
+	goto_if_eq VAR_CONTEST_TYPE, CONTEST_TYPE_LINK, ContestHall_EventScript_VotingUnderWayLink
 	message ContestHall_Text_VotingUnderWay
 	return
 
@@ -401,23 +369,20 @@ ContestHall_EventScript_VotingUnderWayLink:: @ 81A53DF
 	return
 
 ContestHall_EventScript_AudienceReactToContestant:: @ 81A53E5
-	applymovement LOCALID_CONTEST_MC, ContestHall_Movement_AudienceMemberLookLeft
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_CONTEST_MC, ContestHall_Movement_AudienceMemberLookLeft
 	playse SE_M_ENCORE2
 	call ContestHall_EventScript_VObjectAudienceLookAround
 	applymovement LOCALID_CONTEST_AUDIENCE_5, ContestHall_Movement_AudienceMemberLookRight
 	applymovement LOCALID_CONTEST_AUDIENCE_2, ContestHall_Movement_AudienceMemberLookDown
 	applymovement LOCALID_CONTEST_AUDIENCE_3, ContestHall_Movement_AudienceMemberLookRight
 	waitmovement LOCALID_NONE
-	applymovement LOCALID_CONTEST_MC, ContestHall_Movement_AudienceMemberLookRight
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_CONTEST_MC, ContestHall_Movement_AudienceMemberLookRight
 	applymovement LOCALID_CONTEST_AUDIENCE_6, ContestHall_Movement_AudienceMemberLookLeft
 	applymovement LOCALID_CONTEST_AUDIENCE_7, ContestHall_Movement_AudienceMemberLookDown
 	applymovement LOCALID_CONTEST_AUDIENCE_1, ContestHall_Movement_AudienceMemberLookUp
 	applymovement LOCALID_CONTEST_AUDIENCE_4, ContestHall_Movement_AudienceMemberLookLeft
 	waitmovement LOCALID_NONE
-	applymovement LOCALID_CONTEST_MC, ContestHall_Movement_MCLookAtJudge
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_CONTEST_MC, ContestHall_Movement_MCLookAtJudge
 	applymovement LOCALID_CONTEST_MC, ContestHall_Movement_MCWalkInPlaceDown
 	applymovement LOCALID_CONTEST_JUDGE, ContestHall_Movement_JudgeLookAtMC
 	waitmovement LOCALID_NONE
@@ -426,16 +391,11 @@ ContestHall_EventScript_AudienceReactToContestant:: @ 81A53E5
 
 ContestHall_EventScript_AudienceHeartEmotes:: @ 81A5455
 	special GetContestMonCondition
-	compare VAR_CONTEST_TYPE, CONTEST_TYPE_NPC_NORMAL
-	call_if_eq ContestHall_EventScript_GetNumberOfHeartsNormal
-	compare VAR_CONTEST_TYPE, CONTEST_TYPE_NPC_SUPER
-	call_if_eq ContestHall_EventScript_GetNumberOfHeartsSuper
-	compare VAR_CONTEST_TYPE, CONTEST_TYPE_NPC_HYPER
-	call_if_eq ContestHall_EventScript_GetNumberOfHeartsHyper
-	compare VAR_CONTEST_TYPE, CONTEST_TYPE_NPC_MASTER
-	call_if_eq ContestHall_EventScript_GetNumberOfHeartsMaster
-	compare VAR_CONTEST_TYPE, CONTEST_TYPE_LINK
-	call_if_eq ContestHall_EventScript_GetNumberOfHeartsLink
+	call_if_eq VAR_CONTEST_TYPE, CONTEST_TYPE_NPC_NORMAL, ContestHall_EventScript_GetNumberOfHeartsNormal
+	call_if_eq VAR_CONTEST_TYPE, CONTEST_TYPE_NPC_SUPER, ContestHall_EventScript_GetNumberOfHeartsSuper
+	call_if_eq VAR_CONTEST_TYPE, CONTEST_TYPE_NPC_HYPER, ContestHall_EventScript_GetNumberOfHeartsHyper
+	call_if_eq VAR_CONTEST_TYPE, CONTEST_TYPE_NPC_MASTER, ContestHall_EventScript_GetNumberOfHeartsMaster
+	call_if_eq VAR_CONTEST_TYPE, CONTEST_TYPE_LINK, ContestHall_EventScript_GetNumberOfHeartsLink
 	setvar VAR_TEMP_1, 9
 	setvar VAR_TEMP_2, 9
 	setvar VAR_TEMP_3, 9
@@ -444,8 +404,7 @@ ContestHall_EventScript_AudienceHeartEmotes:: @ 81A5455
 	setvar VAR_TEMP_6, 9
 	setvar VAR_TEMP_7, 9
 	setvar VAR_TEMP_8, 9
-	compare VAR_TEMP_0, 0
-	call_if_gt ContestHall_EventScript_DisplayHearts
+	call_if_gt VAR_TEMP_0, 0, ContestHall_EventScript_DisplayHearts
 	setvar VAR_TEMP_1, 0
 	setvar VAR_TEMP_2, 0
 	setvar VAR_TEMP_3, 0
@@ -459,124 +418,75 @@ ContestHall_EventScript_AudienceHeartEmotes:: @ 81A5455
 ContestHall_EventScript_DisplayHearts:: @ 81A54EB
 	setvar VAR_RESULT, 8
 	special GenerateContestRand
-	compare VAR_RESULT, 0
-	call_if_eq ContestHall_EventScript_TryDisplayHeartAudienceMember1
-	compare VAR_RESULT, 1
-	call_if_eq ContestHall_EventScript_TryDisplayHeartAudienceMember2
-	compare VAR_RESULT, 2
-	call_if_eq ContestHall_EventScript_TryDisplayHeartAudienceMember3
-	compare VAR_RESULT, 3
-	call_if_eq ContestHall_EventScript_TryDisplayHeartAudienceMember4
-	compare VAR_RESULT, 4
-	call_if_eq ContestHall_EventScript_TryDisplayHeartAudienceMember5
-	compare VAR_RESULT, 5
-	call_if_eq ContestHall_EventScript_TryDisplayHeartAudienceMember6
-	compare VAR_RESULT, 6
-	call_if_eq ContestHall_EventScript_TryDisplayHeartAudienceMember7
-	compare VAR_RESULT, 7
-	call_if_eq ContestHall_EventScript_TryDisplayHeartAudienceMember8
-	compare VAR_TEMP_0, 0
-	goto_if_gt ContestHall_EventScript_DisplayHearts
+	call_if_eq VAR_RESULT, 0, ContestHall_EventScript_TryDisplayHeartAudienceMember1
+	call_if_eq VAR_RESULT, 1, ContestHall_EventScript_TryDisplayHeartAudienceMember2
+	call_if_eq VAR_RESULT, 2, ContestHall_EventScript_TryDisplayHeartAudienceMember3
+	call_if_eq VAR_RESULT, 3, ContestHall_EventScript_TryDisplayHeartAudienceMember4
+	call_if_eq VAR_RESULT, 4, ContestHall_EventScript_TryDisplayHeartAudienceMember5
+	call_if_eq VAR_RESULT, 5, ContestHall_EventScript_TryDisplayHeartAudienceMember6
+	call_if_eq VAR_RESULT, 6, ContestHall_EventScript_TryDisplayHeartAudienceMember7
+	call_if_eq VAR_RESULT, 7, ContestHall_EventScript_TryDisplayHeartAudienceMember8
+	goto_if_gt VAR_TEMP_0, 0, ContestHall_EventScript_DisplayHearts
 	waitmovement LOCALID_NONE
 	return
 
 ContestHall_EventScript_GetNumberOfHeartsNormal:: @ 81A555A
-	compare VAR_0x8004, 80
-	goto_if_gt ContestHall_EventScript_Set8Hearts
-	compare VAR_0x8004, 70
-	goto_if_gt ContestHall_EventScript_Set7Hearts
-	compare VAR_0x8004, 60
-	goto_if_gt ContestHall_EventScript_Set6Hearts
-	compare VAR_0x8004, 50
-	goto_if_gt ContestHall_EventScript_Set5Hearts
-	compare VAR_0x8004, 40
-	goto_if_gt ContestHall_EventScript_Set4Hearts
-	compare VAR_0x8004, 30
-	goto_if_gt ContestHall_EventScript_Set3Hearts
-	compare VAR_0x8004, 20
-	goto_if_gt ContestHall_EventScript_Set2Hearts
-	compare VAR_0x8004, 10
-	goto_if_gt ContestHall_EventScript_Set1Heart
+	goto_if_gt VAR_0x8004, 80, ContestHall_EventScript_Set8Hearts
+	goto_if_gt VAR_0x8004, 70, ContestHall_EventScript_Set7Hearts
+	goto_if_gt VAR_0x8004, 60, ContestHall_EventScript_Set6Hearts
+	goto_if_gt VAR_0x8004, 50, ContestHall_EventScript_Set5Hearts
+	goto_if_gt VAR_0x8004, 40, ContestHall_EventScript_Set4Hearts
+	goto_if_gt VAR_0x8004, 30, ContestHall_EventScript_Set3Hearts
+	goto_if_gt VAR_0x8004, 20, ContestHall_EventScript_Set2Hearts
+	goto_if_gt VAR_0x8004, 10, ContestHall_EventScript_Set1Heart
 	setvar VAR_TEMP_0, 0
 	return
 
 ContestHall_EventScript_GetNumberOfHeartsSuper:: @ 81A55B8
-	compare VAR_0x8004, 230
-	goto_if_gt ContestHall_EventScript_Set8Hearts
-	compare VAR_0x8004, 210
-	goto_if_gt ContestHall_EventScript_Set7Hearts
-	compare VAR_0x8004, 190
-	goto_if_gt ContestHall_EventScript_Set6Hearts
-	compare VAR_0x8004, 170
-	goto_if_gt ContestHall_EventScript_Set5Hearts
-	compare VAR_0x8004, 150
-	goto_if_gt ContestHall_EventScript_Set4Hearts
-	compare VAR_0x8004, 130
-	goto_if_gt ContestHall_EventScript_Set3Hearts
-	compare VAR_0x8004, 110
-	goto_if_gt ContestHall_EventScript_Set2Hearts
-	compare VAR_0x8004, 90
-	goto_if_gt ContestHall_EventScript_Set1Heart
+	goto_if_gt VAR_0x8004, 230, ContestHall_EventScript_Set8Hearts
+	goto_if_gt VAR_0x8004, 210, ContestHall_EventScript_Set7Hearts
+	goto_if_gt VAR_0x8004, 190, ContestHall_EventScript_Set6Hearts
+	goto_if_gt VAR_0x8004, 170, ContestHall_EventScript_Set5Hearts
+	goto_if_gt VAR_0x8004, 150, ContestHall_EventScript_Set4Hearts
+	goto_if_gt VAR_0x8004, 130, ContestHall_EventScript_Set3Hearts
+	goto_if_gt VAR_0x8004, 110, ContestHall_EventScript_Set2Hearts
+	goto_if_gt VAR_0x8004, 90, ContestHall_EventScript_Set1Heart
 	setvar VAR_TEMP_0, 0
 	return
 
 ContestHall_EventScript_GetNumberOfHeartsHyper:: @ 81A5616
-	compare VAR_0x8004, 380
-	goto_if_gt ContestHall_EventScript_Set8Hearts
-	compare VAR_0x8004, 350
-	goto_if_gt ContestHall_EventScript_Set7Hearts
-	compare VAR_0x8004, 320
-	goto_if_gt ContestHall_EventScript_Set6Hearts
-	compare VAR_0x8004, 290
-	goto_if_gt ContestHall_EventScript_Set5Hearts
-	compare VAR_0x8004, 260
-	goto_if_gt ContestHall_EventScript_Set4Hearts
-	compare VAR_0x8004, 230
-	goto_if_gt ContestHall_EventScript_Set3Hearts
-	compare VAR_0x8004, 200
-	goto_if_gt ContestHall_EventScript_Set2Hearts
-	compare VAR_0x8004, 170
-	goto_if_gt ContestHall_EventScript_Set1Heart
+	goto_if_gt VAR_0x8004, 380, ContestHall_EventScript_Set8Hearts
+	goto_if_gt VAR_0x8004, 350, ContestHall_EventScript_Set7Hearts
+	goto_if_gt VAR_0x8004, 320, ContestHall_EventScript_Set6Hearts
+	goto_if_gt VAR_0x8004, 290, ContestHall_EventScript_Set5Hearts
+	goto_if_gt VAR_0x8004, 260, ContestHall_EventScript_Set4Hearts
+	goto_if_gt VAR_0x8004, 230, ContestHall_EventScript_Set3Hearts
+	goto_if_gt VAR_0x8004, 200, ContestHall_EventScript_Set2Hearts
+	goto_if_gt VAR_0x8004, 170, ContestHall_EventScript_Set1Heart
 	setvar VAR_TEMP_0, 0
 	return
 
 ContestHall_EventScript_GetNumberOfHeartsMaster:: @ 81A5674
-	compare VAR_0x8004, 600
-	goto_if_gt ContestHall_EventScript_Set8Hearts
-	compare VAR_0x8004, 560
-	goto_if_gt ContestHall_EventScript_Set7Hearts
-	compare VAR_0x8004, 520
-	goto_if_gt ContestHall_EventScript_Set6Hearts
-	compare VAR_0x8004, 480
-	goto_if_gt ContestHall_EventScript_Set5Hearts
-	compare VAR_0x8004, 440
-	goto_if_gt ContestHall_EventScript_Set4Hearts
-	compare VAR_0x8004, 400
-	goto_if_gt ContestHall_EventScript_Set3Hearts
-	compare VAR_0x8004, 360
-	goto_if_gt ContestHall_EventScript_Set2Hearts
-	compare VAR_0x8004, 320
-	goto_if_gt ContestHall_EventScript_Set1Heart
+	goto_if_gt VAR_0x8004, 600, ContestHall_EventScript_Set8Hearts
+	goto_if_gt VAR_0x8004, 560, ContestHall_EventScript_Set7Hearts
+	goto_if_gt VAR_0x8004, 520, ContestHall_EventScript_Set6Hearts
+	goto_if_gt VAR_0x8004, 480, ContestHall_EventScript_Set5Hearts
+	goto_if_gt VAR_0x8004, 440, ContestHall_EventScript_Set4Hearts
+	goto_if_gt VAR_0x8004, 400, ContestHall_EventScript_Set3Hearts
+	goto_if_gt VAR_0x8004, 360, ContestHall_EventScript_Set2Hearts
+	goto_if_gt VAR_0x8004, 320, ContestHall_EventScript_Set1Heart
 	setvar VAR_TEMP_0, 0
 	return
 
 ContestHall_EventScript_GetNumberOfHeartsLink:: @ 81A56D2
-	compare VAR_0x8004, 600
-	goto_if_gt ContestHall_EventScript_Set8Hearts
-	compare VAR_0x8004, 550
-	goto_if_gt ContestHall_EventScript_Set7Hearts
-	compare VAR_0x8004, 500
-	goto_if_gt ContestHall_EventScript_Set6Hearts
-	compare VAR_0x8004, 450
-	goto_if_gt ContestHall_EventScript_Set5Hearts
-	compare VAR_0x8004, 400
-	goto_if_gt ContestHall_EventScript_Set4Hearts
-	compare VAR_0x8004, 300
-	goto_if_gt ContestHall_EventScript_Set3Hearts
-	compare VAR_0x8004, 200
-	goto_if_gt ContestHall_EventScript_Set2Hearts
-	compare VAR_0x8004, 100
-	goto_if_gt ContestHall_EventScript_Set1Heart
+	goto_if_gt VAR_0x8004, 600, ContestHall_EventScript_Set8Hearts
+	goto_if_gt VAR_0x8004, 550, ContestHall_EventScript_Set7Hearts
+	goto_if_gt VAR_0x8004, 500, ContestHall_EventScript_Set6Hearts
+	goto_if_gt VAR_0x8004, 450, ContestHall_EventScript_Set5Hearts
+	goto_if_gt VAR_0x8004, 400, ContestHall_EventScript_Set4Hearts
+	goto_if_gt VAR_0x8004, 300, ContestHall_EventScript_Set3Hearts
+	goto_if_gt VAR_0x8004, 200, ContestHall_EventScript_Set2Hearts
+	goto_if_gt VAR_0x8004, 100, ContestHall_EventScript_Set1Heart
 	setvar VAR_TEMP_0, 0
 	return
 
@@ -613,8 +523,7 @@ ContestHall_EventScript_Set8Hearts:: @ 81A575A
 	return
 
 ContestHall_EventScript_TryDisplayHeartAudienceMember1:: @ 81A5760
-	compare VAR_TEMP_1, 1
-	goto_if_eq ContestHall_EventScript_AudienceMember1AlreadyEmoted
+	goto_if_eq VAR_TEMP_1, 1, ContestHall_EventScript_AudienceMember1AlreadyEmoted
 	applymovement LOCALID_CONTEST_AUDIENCE_1, ContestHall_Movement_Heart
 	playse SE_PIN
 	delay 14
@@ -626,8 +535,7 @@ ContestHall_EventScript_AudienceMember1AlreadyEmoted:: @ 81A5783
 	return
 
 ContestHall_EventScript_TryDisplayHeartAudienceMember2:: @ 81A5784
-	compare VAR_TEMP_2, 1
-	goto_if_eq ContestHall_EventScript_AudienceMember2AlreadyEmoted
+	goto_if_eq VAR_TEMP_2, 1, ContestHall_EventScript_AudienceMember2AlreadyEmoted
 	applymovement LOCALID_CONTEST_AUDIENCE_2, ContestHall_Movement_Heart
 	playse SE_PIN
 	delay 14
@@ -639,8 +547,7 @@ ContestHall_EventScript_AudienceMember2AlreadyEmoted:: @ 81A57A7
 	return
 
 ContestHall_EventScript_TryDisplayHeartAudienceMember3:: @ 81A57A8
-	compare VAR_TEMP_3, 1
-	goto_if_eq ContestHall_EventScript_AudienceMember3AlreadyEmoted
+	goto_if_eq VAR_TEMP_3, 1, ContestHall_EventScript_AudienceMember3AlreadyEmoted
 	applymovement LOCALID_CONTEST_AUDIENCE_3, ContestHall_Movement_Heart
 	playse SE_PIN
 	delay 14
@@ -652,8 +559,7 @@ ContestHall_EventScript_AudienceMember3AlreadyEmoted:: @ 81A57CB
 	return
 
 ContestHall_EventScript_TryDisplayHeartAudienceMember4:: @ 81A57CC
-	compare VAR_TEMP_4, 1
-	goto_if_eq ContestHall_EventScript_Audience4MemberAlreadyEmoted
+	goto_if_eq VAR_TEMP_4, 1, ContestHall_EventScript_Audience4MemberAlreadyEmoted
 	applymovement LOCALID_CONTEST_AUDIENCE_4, ContestHall_Movement_Heart
 	playse SE_PIN
 	delay 14
@@ -665,8 +571,7 @@ ContestHall_EventScript_Audience4MemberAlreadyEmoted:: @ 81A57EF
 	return
 
 ContestHall_EventScript_TryDisplayHeartAudienceMember5:: @ 81A57F0
-	compare VAR_TEMP_5, 1
-	goto_if_eq ContestHall_EventScript_AudienceMember5AlreadyEmoted
+	goto_if_eq VAR_TEMP_5, 1, ContestHall_EventScript_AudienceMember5AlreadyEmoted
 	applymovement LOCALID_CONTEST_AUDIENCE_5, ContestHall_Movement_Heart
 	playse SE_PIN
 	delay 14
@@ -678,8 +583,7 @@ ContestHall_EventScript_AudienceMember5AlreadyEmoted:: @ 81A5813
 	return
 
 ContestHall_EventScript_TryDisplayHeartAudienceMember6:: @ 81A5814
-	compare VAR_TEMP_6, 1
-	goto_if_eq ContestHall_EventScript_AudienceMember6AlreadyEmoted
+	goto_if_eq VAR_TEMP_6, 1, ContestHall_EventScript_AudienceMember6AlreadyEmoted
 	applymovement LOCALID_CONTEST_AUDIENCE_6, ContestHall_Movement_Heart
 	playse SE_PIN
 	delay 14
@@ -691,8 +595,7 @@ ContestHall_EventScript_AudienceMember6AlreadyEmoted:: @ 81A5837
 	return
 
 ContestHall_EventScript_TryDisplayHeartAudienceMember7:: @ 81A5838
-	compare VAR_TEMP_7, 1
-	goto_if_eq ContestHall_EventScript_AudienceMember7AlreadyEmoted
+	goto_if_eq VAR_TEMP_7, 1, ContestHall_EventScript_AudienceMember7AlreadyEmoted
 	applymovement LOCALID_CONTEST_AUDIENCE_7, ContestHall_Movement_Heart
 	playse SE_PIN
 	delay 14
@@ -704,8 +607,7 @@ ContestHall_EventScript_AudienceMember7AlreadyEmoted:: @ 81A585B
 	return
 
 ContestHall_EventScript_TryDisplayHeartAudienceMember8:: @ 81A585C
-	compare VAR_TEMP_8, 1
-	goto_if_eq ContestHall_EventScript_AudienceMember8AlreadyEmoted
+	goto_if_eq VAR_TEMP_8, 1, ContestHall_EventScript_AudienceMember8AlreadyEmoted
 	applymovement LOCALID_CONTEST_ARTIST, ContestHall_Movement_Heart
 	playse SE_PIN
 	delay 14
@@ -730,36 +632,31 @@ ContestHall_EventScript_ContestantReturn:: @ 81A5880
 
 ContestHall_EventScript_Player1WalkBack:: @ 81A58BA
 	lockall
-	applymovement VAR_0x800B, ContestHall_Movement_Player1WalkBack
-	waitmovement LOCALID_NONE
+	applywaitmovement VAR_0x800B, ContestHall_Movement_Player1WalkBack
 	releaseall
 	return
 
 ContestHall_EventScript_Player2WalkBack:: @ 81A58C7
 	lockall
-	applymovement VAR_0x800B, ContestHall_Movement_Player2WalkBack
-	waitmovement LOCALID_NONE
+	applywaitmovement VAR_0x800B, ContestHall_Movement_Player2WalkBack
 	releaseall
 	return
 
 ContestHall_EventScript_Player3WalkBack:: @ 81A58D4
 	lockall
-	applymovement VAR_0x800B, ContestHall_Movement_Player3WalkBack
-	waitmovement LOCALID_NONE
+	applywaitmovement VAR_0x800B, ContestHall_Movement_Player3WalkBack
 	releaseall
 	return
 
 ContestHall_EventScript_Player4WalkBack:: @ 81A58E1
 	lockall
-	applymovement VAR_0x800B, ContestHall_Movement_Player4WalkBack
-	waitmovement LOCALID_NONE
+	applywaitmovement VAR_0x800B, ContestHall_Movement_Player4WalkBack
 	releaseall
 	return
 
 ContestHall_EventScript_DoContestAppeals:: @ 81A58EE
 	lockall
-	applymovement LOCALID_CONTEST_MC, ContestHall_Movement_FaceContestants2
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_CONTEST_MC, ContestHall_Movement_FaceContestants2
 	call ContestHall_EventScript_LetsAppeal
 	waitmessage
 	applymovement LOCALID_CONTEST_MC, ContestHall_Movement_WalkStageLeft
@@ -777,8 +674,7 @@ ContestHall_EventScript_DoContestAppeals:: @ 81A58EE
 	return
 
 ContestHall_EventScript_LetsAppeal:: @ 81A5930
-	compare VAR_CONTEST_TYPE, CONTEST_TYPE_LINK
-	goto_if_eq ContestHall_EventScript_LetsAppealLink
+	goto_if_eq VAR_CONTEST_TYPE, CONTEST_TYPE_LINK, ContestHall_EventScript_LetsAppealLink
 	msgbox ContestHall_Text_VotingCompleteLetsAppeal, MSGBOX_SIGN
 	return
 
@@ -789,12 +685,10 @@ ContestHall_EventScript_LetsAppealLink:: @ 81A5944
 ContestHall_EventScript_ContestResults:: @ 81A594A
 	call ContestHall_EventScript_ThatsItForJudging
 	call ContestHall_EventScript_ThankYouForAppeals
-	applymovement LOCALID_CONTEST_MC, ContestHall_Movement_MCFaceJudge
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_CONTEST_MC, ContestHall_Movement_MCFaceJudge
 	call ContestHall_EventScript_JudgeLooksReady
 	call ContestHall_EventScript_WeWillDeclareWinner
-	applymovement LOCALID_CONTEST_MC, ContestHall_Movement_FaceContestants
-	waitmovement LOCALID_NONE
+	applywaitmovement LOCALID_CONTEST_MC, ContestHall_Movement_FaceContestants
 	closemessage
 	releaseall
 	setvar VAR_TEMP_9, TRUE
@@ -804,8 +698,7 @@ ContestHall_EventScript_ContestResults:: @ 81A594A
 	return
 
 ContestHall_EventScript_ThatsItForJudging:: @ 81A5984
-	compare VAR_CONTEST_TYPE, CONTEST_TYPE_LINK
-	goto_if_eq ContestHall_EventScript_ThatsItForJudgingLink
+	goto_if_eq VAR_CONTEST_TYPE, CONTEST_TYPE_LINK, ContestHall_EventScript_ThatsItForJudgingLink
 	msgbox ContestHall_Text_ThatsItForJudging, MSGBOX_DEFAULT
 	return
 
@@ -816,8 +709,7 @@ ContestHall_EventScript_ThatsItForJudgingLink:: @ 81A5998
 	return
 
 ContestHall_EventScript_ThankYouForAppeals:: @ 81A59A2
-	compare VAR_CONTEST_TYPE, CONTEST_TYPE_LINK
-	goto_if_eq ContestHall_EventScript_ThankYouForAppealsLink
+	goto_if_eq VAR_CONTEST_TYPE, CONTEST_TYPE_LINK, ContestHall_EventScript_ThankYouForAppealsLink
 	msgbox ContestHall_Text_ThankYouForAppeals, MSGBOX_DEFAULT
 	return
 
@@ -828,8 +720,7 @@ ContestHall_EventScript_ThankYouForAppealsLink:: @ 81A59B6
 	return
 
 ContestHall_EventScript_JudgeLooksReady:: @ 81A59C0
-	compare VAR_CONTEST_TYPE, CONTEST_TYPE_LINK
-	goto_if_eq ContestHall_EventScript_JudgeLooksReadyLink
+	goto_if_eq VAR_CONTEST_TYPE, CONTEST_TYPE_LINK, ContestHall_EventScript_JudgeLooksReadyLink
 	msgbox ContestHall_Text_JudgeLooksReady, MSGBOX_DEFAULT
 	return
 
@@ -840,8 +731,7 @@ ContestHall_EventScript_JudgeLooksReadyLink:: @ 81A59D4
 	return
 
 ContestHall_EventScript_WeWillDeclareWinner:: @ 81A59DE
-	compare VAR_CONTEST_TYPE, CONTEST_TYPE_LINK
-	goto_if_eq ContestHall_EventScript_WeWillDeclareWinnerLink
+	goto_if_eq VAR_CONTEST_TYPE, CONTEST_TYPE_LINK, ContestHall_EventScript_WeWillDeclareWinnerLink
 	msgbox ContestHall_Text_WeWillNowDeclareWinner, MSGBOX_DEFAULT
 	return
 
@@ -883,15 +773,13 @@ ContestHall_EventScript_CongratulateWinner:: @ 81A5A49
 	buffernumberstring STR_VAR_2, VAR_0x8005
 	addvar VAR_0x8005, -1
 	call ContestHall_EventScript_CongratsWinner
-	applymovement VAR_TEMP_3, ContestHall_Movement_WinningPlayerWalkUp
-	waitmovement LOCALID_NONE
+	applywaitmovement VAR_TEMP_3, ContestHall_Movement_WinningPlayerWalkUp
 	playse SE_M_ENCORE2
 	setvar VAR_TEMP_1, 0
 	return
 
 ContestHall_EventScript_CongratsWinner:: @ 81A5A75
-	compare VAR_CONTEST_TYPE, CONTEST_TYPE_LINK
-	goto_if_eq ContestHall_EventScript_CongratsWinnerLink
+	goto_if_eq VAR_CONTEST_TYPE, CONTEST_TYPE_LINK, ContestHall_EventScript_CongratsWinnerLink
 	msgbox ContestHall_Text_CongratsTrainerXandMon, MSGBOX_DEFAULT
 	return
 
@@ -903,8 +791,7 @@ ContestHall_EventScript_CongratsWinnerLink:: @ 81A5A89
 ContestHall_EventScript_AudienceLookAround:: @ 81A5A90
 	addvar VAR_TEMP_1, 1
 	lockall
-	compare VAR_CONTEST_TYPE, CONTEST_TYPE_NPC_NORMAL
-	call_if_gt ContestHall_EventScript_VObjectAudienceLookAround
+	call_if_gt VAR_CONTEST_TYPE, CONTEST_TYPE_NPC_NORMAL, ContestHall_EventScript_VObjectAudienceLookAround
 	applymovement LOCALID_CONTEST_AUDIENCE_5, ContestHall_Movement_AudienceMemberLookRight
 	applymovement LOCALID_CONTEST_AUDIENCE_2, ContestHall_Movement_AudienceMemberLookDown
 	applymovement LOCALID_CONTEST_AUDIENCE_3, ContestHall_Movement_AudienceMemberLookRight
@@ -913,8 +800,7 @@ ContestHall_EventScript_AudienceLookAround:: @ 81A5A90
 	applymovement LOCALID_CONTEST_AUDIENCE_7, ContestHall_Movement_AudienceMemberLookDown
 	applymovement LOCALID_CONTEST_AUDIENCE_1, ContestHall_Movement_AudienceMemberLookUp
 	applymovement LOCALID_CONTEST_AUDIENCE_4, ContestHall_Movement_AudienceMemberLookLeft
-	compare VAR_TEMP_1, 4
-	goto_if_ne ContestHall_EventScript_AudienceLookAround
+	goto_if_ne VAR_TEMP_1, 4, ContestHall_EventScript_AudienceLookAround
 	delay 30
 	return
 
@@ -988,8 +874,7 @@ ContestHall_EventScript_VObjectAudienceLookAround:: @ 81A5AE4
 	return
 
 ContestHall_EventScript_GiveWinnerPrize:: @ 81A5BAB
-	compare VAR_CONTEST_TYPE, CONTEST_TYPE_LINK
-	goto_if_eq ContestHall_EventScript_EndLinkContest
+	goto_if_eq VAR_CONTEST_TYPE, CONTEST_TYPE_LINK, ContestHall_EventScript_EndLinkContest
 	call ContestHall_EventScript_CheckShouldSkipPrize
 	goto_if_set FLAG_TEMP_2, ContestHall_EventScript_SkipPrize
 	msgbox ContestHall_Text_AcceptYourPrize, MSGBOX_SIGN
@@ -1001,8 +886,7 @@ ContestHall_EventScript_GiveWinnerPrize:: @ 81A5BAB
 	call ContestHall_EventScript_AudienceLookAround
 	delay 30
 	special ShouldReadyContestArtist
-	compare VAR_0x8004, TRUE
-	goto_if_eq ContestHall_EventScript_SetReadyForContestArtist
+	goto_if_eq VAR_0x8004, TRUE, ContestHall_EventScript_SetReadyForContestArtist
 	return
 
 ContestHall_EventScript_SkipPrize:: @ 81A5BF6
@@ -1010,25 +894,21 @@ ContestHall_EventScript_SkipPrize:: @ 81A5BF6
 	msgbox ContestHall_Text_CongratsPleaseCompeteAgain, MSGBOX_SIGN
 	delay 90
 	special ShouldReadyContestArtist
-	compare VAR_0x8004, TRUE
-	goto_if_eq ContestHall_EventScript_SetReadyForContestArtist
+	goto_if_eq VAR_0x8004, TRUE, ContestHall_EventScript_SetReadyForContestArtist
 	return
 
 ContestHall_EventScript_CheckShouldSkipPrize:: @ 81A5C12
 	specialvar VAR_RESULT, HasMonWonThisContestBefore
-	compare VAR_RESULT, TRUE
-	goto_if_eq ContestHall_EventScript_CheckPlayerWon
+	goto_if_eq VAR_RESULT, TRUE, ContestHall_EventScript_CheckPlayerWon
 	return
 
 ContestHall_EventScript_CheckPlayerWon:: @ 81A5C23
 	special GetContestWinnerId
-	compare VAR_0x8005, 3
-	goto_if_eq ContestHall_EventScript_CheckRankIsMaster
+	goto_if_eq VAR_0x8005, 3, ContestHall_EventScript_CheckRankIsMaster
 	return
 
 ContestHall_EventScript_CheckRankIsMaster:: @ 81A5C32
-	compare VAR_CONTEST_RANK, CONTEST_RANK_MASTER
-	goto_if_eq ContestHall_EventScript_DontSkipPrize
+	goto_if_eq VAR_CONTEST_RANK, CONTEST_RANK_MASTER, ContestHall_EventScript_DontSkipPrize
 	setflag FLAG_TEMP_2
 	return
 
@@ -1047,8 +927,7 @@ ContestHall_EventScript_EndLinkContest:: @ 81A5C4C
 	delay 60
 	call LinkContestRoom1_EventScript_1A5C6A
 	special ShouldReadyContestArtist
-	compare VAR_0x8004, TRUE
-	goto_if_eq ContestHall_EventScript_SetReadyForLinkContestArtist
+	goto_if_eq VAR_0x8004, TRUE, ContestHall_EventScript_SetReadyForLinkContestArtist
 	closemessage
 	return
 
@@ -1059,8 +938,7 @@ ContestHall_EventScript_SetReadyForLinkContestArtist:: @ 81A5C64
 LinkContestRoom1_EventScript_1A5C6A:: @ 81A5C6A
 	special GetContestPlayerId
 	special GetContestWinnerId
-	compare VAR_0x8004, VAR_0x8005
-	goto_if_eq LinkContestRoom1_EventScript_1A5C7C
+	goto_if_eq VAR_0x8004, VAR_0x8005, LinkContestRoom1_EventScript_1A5C7C
 	return
 
 LinkContestRoom1_EventScript_1A5C7C:: @ 81A5C7C
@@ -1077,48 +955,40 @@ ContestHall_EventScript_WinnerApproachForPrize:: @ 81A5C7F
 
 ContestHall_EventScript_Player1ApproachForPrize:: @ 81A5CB1
 	lockall
-	applymovement VAR_TEMP_3, ContestHall_Movement_Player1ApproachForPrize
-	waitmovement LOCALID_NONE
+	applywaitmovement VAR_TEMP_3, ContestHall_Movement_Player1ApproachForPrize
 	releaseall
 	return
 
 ContestHall_EventScript_Player2ApproachForPrize:: @ 81A5CBE
 	lockall
-	applymovement VAR_TEMP_3, ContestHall_Movement_Player2ApproachForPrize
-	waitmovement LOCALID_NONE
+	applywaitmovement VAR_TEMP_3, ContestHall_Movement_Player2ApproachForPrize
 	releaseall
 	return
 
 ContestHall_EventScript_Player3ApproachForPrize:: @ 81A5CCB
 	lockall
-	applymovement VAR_TEMP_3, ContestHall_Movement_Player3ApproachForPrize
-	waitmovement LOCALID_NONE
+	applywaitmovement VAR_TEMP_3, ContestHall_Movement_Player3ApproachForPrize
 	releaseall
 	return
 
 ContestHall_EventScript_Player4ApproachForPrize:: @ 81A5CD8
 	lockall
-	applymovement VAR_TEMP_3, ContestHall_Movement_Player4ApproachForPrize
-	waitmovement LOCALID_NONE
+	applywaitmovement VAR_TEMP_3, ContestHall_Movement_Player4ApproachForPrize
 	releaseall
 	return
 
 ContestHall_EventScript_GivePrizeIfWinner:: @ 81A5CE5
 	special GetContestWinnerId
-	compare VAR_0x8005, 3
-	goto_if_eq ContestHall_EventScript_GiveContestPrizes
+	goto_if_eq VAR_0x8005, 3, ContestHall_EventScript_GiveContestPrizes
 	msgbox ContestHall_Text_CongratsPleaseCompeteAgain, MSGBOX_SIGN
 	return
 
 ContestHall_EventScript_GiveContestPrizes:: @ 81A5CFC
-	compare VAR_CONTEST_TYPE, CONTEST_TYPE_NPC_SUPER
-	call_if_eq ContestHall_EventScript_SetSketchFlag
+	call_if_eq VAR_CONTEST_TYPE, CONTEST_TYPE_NPC_SUPER, ContestHall_EventScript_SetSketchFlag
 	incrementgamestat GAME_STAT_WON_CONTEST
 	specialvar VAR_RESULT, HasMonWonThisContestBefore
-	compare VAR_RESULT, FALSE
-	goto_if_eq ContestHall_EventScript_ReceiveContestRibbon
-	compare VAR_CONTEST_RANK, CONTEST_RANK_MASTER
-	goto_if_eq ContestHall_EventScript_GiveLuxuryBall
+	goto_if_eq VAR_RESULT, FALSE, ContestHall_EventScript_ReceiveContestRibbon
+	goto_if_eq VAR_CONTEST_RANK, CONTEST_RANK_MASTER, ContestHall_EventScript_GiveLuxuryBall
 	msgbox ContestHall_Text_CongratsPleaseCompeteAgain, MSGBOX_SIGN
 	return
 
@@ -1129,8 +999,7 @@ ContestHall_EventScript_NoRoomForLuxuryBall:: @ 81A5D2D
 
 ContestHall_EventScript_GiveLuxuryBall:: @ 81A5D3B
 	giveitem ITEM_LUXURY_BALL
-	compare VAR_RESULT, FALSE
-	goto_if_eq ContestHall_EventScript_NoRoomForLuxuryBall
+	goto_if_eq VAR_RESULT, FALSE, ContestHall_EventScript_NoRoomForLuxuryBall
 	msgbox ContestHall_Text_CongratsPleaseCompeteAgain, MSGBOX_SIGN
 	return
 
@@ -1330,3 +1199,235 @@ ContestHall_Movement_Player1ApproachForPrize:: @ 81A5DF6
 ContestHall_Movement_Player2ApproachForPrize:: @ 81A5DFA
 	walk_up
 	step_end
+
+FallarborTown_ContestLobby_Text_1A5DFC:: @ 81A5DFC
+	.string "Hello, there!\p"
+	.string "We're accepting registrations for\n"
+	.string "{STR_VAR_1} Rank POKéMON CONTESTS.$"
+
+LilycoveCity_ContestLobby_Text_EnterContest1:: @ 81A5E46
+	.string "Would you like to enter your POKéMON\n"
+	.string "in our CONTESTS?$"
+
+LilycoveCity_ContestLobby_Text_WhichTopic1:: @ 81A5E7C
+	.string "Which topic would you like?$"
+
+LilycoveCity_ContestLobby_Text_ExplainContests:: @ 81A5E98
+	.string "A POKéMON CONTEST involves four\n"
+	.string "TRAINERS entering one POKéMON each\l"
+	.string "in competitive judging.\p"
+	.string "A CONTEST has two stages of judging,\n"
+	.string "primary and secondary.\p"
+	.string "Primary judging is a popularity poll\n"
+	.string "involving the audience.\p"
+	.string "Secondary judging features appeals\n"
+	.string "by the POKéMON using their moves.\p"
+	.string "Plan appeals carefully to earn the\n"
+	.string "most attention of the JUDGE and\l"
+	.string "excite the audience.\l"
+	.string "Do your best to stand out.\p"
+	.string "The primary and secondary scores are\n"
+	.string "added at the end.\p"
+	.string "The POKéMON garnering the highest\n"
+	.string "score is declared the winner.$"
+
+LilycoveCity_ContestLobby_Text_ExplainContestTypes:: @ 81A609B
+	.string "There are five kinds of CONTESTS.\p"
+	.string "COOL, BEAUTY, CUTE, SMART, and\n"
+	.string "TOUGH are the five categories.\p"
+	.string "Choose the CONTEST that is right for\n"
+	.string "the POKéMON you plan to enter.$"
+
+LilycoveCity_ContestLobby_Text_ExplainContestRanks:: @ 81A613F
+	.string "There are four ranks of POKéMON\n"
+	.string "CONTESTS.\p"
+	.string "NORMAL, SUPER, HYPER and MASTER\n"
+	.string "are the four ranks.\p"
+	.string "In the NORMAL Rank, any POKéMON may\n"
+	.string "enter.\p"
+	.string "Any POKéMON that won a NORMAL Rank\n"
+	.string "CONTEST may move up the SUPER Rank in\l"
+	.string "the same category.\p"
+	.string "In the same way, a SUPER Rank winner\n"
+	.string "can move up to the HYPER Rank, and a\l"
+	.string "HYPER Rank winner can advance to the\l"
+	.string "MASTER Rank in the same category.\p"
+	.string "A POKéMON that won in the MASTER Rank\n"
+	.string "may compete in the MASTER Rank as\l"
+	.string "often as its TRAINER wants.$"
+
+LilycoveCity_ContestLobby_Text_EnterWhichPokemon1:: @ 81A6319
+	.string "Which POKéMON would you like to enter?$"
+
+FallarborTown_ContestLobby_Text_1A6340:: @ 81A6340
+	.string "Anyone with a CONTEST PASS may enter.\p"
+	.string "You may obtain a CONTEST PASS at the\n"
+	.string "NORMAL RANK CONTEST HALL in\l"
+	.string "VERDANTURF TOWN free of charge.\p"
+	.string "Please obtain a CONTEST PASS and\n"
+	.string "come again.$"
+
+LilycoveCity_ContestLobby_Text_RegistrationsFromFourNeedContestPass:: @ 81A63F4
+	.string "I accept registrations only from four\n"
+	.string "linked players for a POKéMON CONTEST.\p"
+	.string "Anyone with a CONTEST PASS may enter.\p"
+	.string "You may obtain a CONTEST PASS at the\n"
+	.string "NORMAL RANK CONTEST HALL in\l"
+	.string "VERDANTURF TOWN free of charge.\p"
+	.string "Please obtain a CONTEST PASS and\n"
+	.string "come again.$"
+
+FallarborTown_ContestLobby_Text_1A64F4:: @ 81A64F4
+	.string "Anyone with a CONTEST PASS may enter.\p"
+	.string "If you don't have one, I can issue one\n"
+	.string "for you right now.\p"
+	.string "Would you like me to issue you a\n"
+	.string "CONTEST PASS?$"
+
+FallarborTown_ContestLobby_Text_1A6583:: @ 81A6583
+	.string "Here you go!$"
+
+FallarborTown_ContestLobby_Text_1A6590:: @ 81A6590
+	.string "Oh?\p"
+	.string "We've already issued you a CONTEST\n"
+	.string "PASS, {PLAYER}.\p"
+	.string "Please come back with your CONTEST\n"
+	.string "PASS.$"
+
+FallarborTown_ContestLobby_Text_1A65EA:: @ 81A65EA
+	.string "Please visit whenever you would like\n"
+	.string "to enter a CONTEST.$"
+
+LilycoveCity_ContestLobby_Text_EnterWhichContest1:: @ 81A6623
+	.string "Which CONTEST would you like to enter?$"
+
+LilycoveCity_ContestLobby_Text_MonNotQualifiedForRank:: @ 81A664A
+	.string "I'm terribly sorry, but your POKéMON\n"
+	.string "is not qualified to compete at this\l"
+	.string "Rank yet...$"
+
+LilycoveCity_ContestLobby_Text_EggCannotTakePart:: @ 81A669F
+	.string "I'm sorry, but an EGG cannot take part\n"
+	.string "in a POKéMON CONTEST.$"
+
+LilycoveCity_ContestLobby_Text_MonInNoConditionForContest:: @ 81A66DC
+	.string "Your POKéMON appears to be in no\n"
+	.string "condition to take part in a CONTEST...$"
+
+LilycoveCity_ContestLobby_Text_AlreadyWonEnterAnyway:: @ 81A6724
+	.string "Oh, but that RIBBON...\p"
+	.string "Your POKéMON has won this CONTEST\n"
+	.string "before, hasn't it?\p"
+	.string "Would you like to enter it in this\n"
+	.string "CONTEST anyway?$"
+
+LilycoveCity_ContestLobby_Text_ConfirmContestMon:: @ 81A67A3
+	.string "Is that your CONTEST POKéMON?$"
+
+LilycoveCity_ContestLobby_Text_YourMonIsEntryNum4:: @ 81A67C1
+	.string "Okay, your POKéMON will be entered\n"
+	.string "in this CONTEST.\p"
+	.string "Your POKéMON is Entry No. 4.\n"
+	.string "The CONTEST will begin shortly.$"
+
+LilycoveCity_ContestLobby_Text_ComeThroughHere:: @ 81A6832
+	.string "Please come in through here.\n"
+	.string "Good luck!$"
+
+LilycoveCity_ContestLobby_Text_PokemonWonWeHavePrize:: @ 81A685A
+	.string "Congratulations! Your POKéMON is the\n"
+	.string "CONTEST winner!\p"
+	.string "We have your prize right here.\n"
+	.string "Please, right this way!$"
+
+LilycoveCity_ContestLobby_Text_ComeBackForPrizeLater:: @ 81A68C6
+	.string "Please come back for your prize\n"
+	.string "later on.$"
+
+ContestHall_Text_GettingStartedParticipantsAsFollows:: @ 81A68F0
+	.string "MC: Hello! We're just getting started\n"
+	.string "with a {STR_VAR_3} Rank POKéMON\l"
+	.string "{STR_VAR_2} CONTEST!\p"
+	.string "The participating TRAINERS and their\n"
+	.string "POKéMON are as follows:$"
+
+ContestHall_Text_GettingStartedParticipantsAsFollowsLink:: @ 81A6976
+	.string "MC: Hello! We're just getting started\n"
+	.string "with a 4-player linked POKéMON\l"
+	.string "{STR_VAR_2} CONTEST!\p"
+	.string "The participating TRAINERS and their\n"
+	.string "POKéMON are as follows:$"
+
+ContestHall_Text_EntryXTrainersMon:: @ 81A6A04
+	.string "MC: Entry No. {STR_VAR_2}!\n"
+	.string "{STR_VAR_1}'s {STR_VAR_3}!$"
+
+ContestHall_Text_SeenContestantsAudienceWillVote:: @ 81A6A1F
+	.string "MC: We've just seen the four POKéMON\n"
+	.string "contestants.\p"
+	.string "Now it's time for primary judging!\p"
+	.string "The audience will vote on their\n"
+	.string "favorite POKéMON contestants.\p"
+	.string "Without any further ado, let the\n"
+	.string "voting begin!$"
+
+ContestHall_Text_VotingUnderWay:: @ 81A6AE1
+	.string "Voting under way...$"
+
+ContestHall_Text_VotingCompleteLetsAppeal:: @ 81A6AF5
+	.string "Voting is now complete!\p"
+	.string "While the votes are being tallied,\n"
+	.string "let's move on to secondary judging!\p"
+	.string "The second stage of judging is the\n"
+	.string "much anticipated appeal time!\p"
+	.string "May the contestants amaze us with\n"
+	.string "superb appeals of dazzling moves!\p"
+	.string "Let's see a little enthusiasm!\n"
+	.string "Let's appeal!$"
+
+ContestHall_Text_ThatsItForJudging:: @ 81A6C06
+	.string "MC: That's it for judging!$"
+
+ContestHall_Text_ThankYouForAppeals:: @ 81A6C21
+	.string "Thank you all for a most wonderful\n"
+	.string "display of quality appeals!\p"
+	.string "This concludes all judging!\n"
+	.string "Thank you for your fine efforts!$"
+
+ContestHall_Text_JudgeLooksReady:: @ 81A6C9D
+	.string "Now, all that remains is the pulse-\n"
+	.string "pounding proclamation of the winner.\p"
+	.string "The JUDGE looks ready to make the\n"
+	.string "announcement!$"
+
+ContestHall_Text_WeWillNowDeclareWinner:: @ 81A6D16
+	.string "JUDGE: I will now declare the winner!$"
+
+ContestHall_Text_CongratsTrainerXandMon:: @ 81A6D3C
+	.string "MC: Entry No. {STR_VAR_2}!\p"
+	.string "{STR_VAR_3} and {STR_VAR_1},\n"
+	.string "congratulations!$"
+
+ContestHall_Text_ConferRibbonAsPrize:: @ 81A6D6A
+	.string "We confer on you this RIBBON as your\n"
+	.string "prize!$"
+
+ContestHall_Text_ReceivedRibbon:: @ 81A6D96
+	.string "{PLAYER} received a RIBBON.$"
+
+ContestHall_Text_PutRibbonOnMon:: @ 81A6DAC
+	.string "{PLAYER} put the RIBBON on\n"
+	.string "{STR_VAR_1}.$"
+
+ContestHall_Text_AcceptYourPrize:: @ 81A6DC5
+	.string "MC: Here you are!\n"
+	.string "Please accept your prize!$"
+
+ContestHall_Text_CongratsPleaseCompeteAgain:: @ 81A6DF1
+	.string "MC: Congratulations!\n"
+	.string "Please do compete again!$"
+
+ContestHall_Text_PickUpPrizeAtCounterLater:: @ 81A6E1F
+	.string "Please pick up your prize at the\n"
+	.string "reception counter later.\l"
+	.string "Please do compete again!$"
