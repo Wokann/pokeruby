@@ -1185,8 +1185,7 @@ Common_EventScript_NopReturn:: @ 81A14DC
 	.include "data/text/magma_awakening.inc"
 	.include "data/text/aqua_settled.inc"
 	.include "data/text/magma_settled.inc"
-	.include "data/text/aqua_summit.inc"
-	.include "data/text/magma_summit.inc"
+	.include "data/maps/MtPyre_Summit/text.inc"
 
 	.include "data/scripts/flash.inc"
 
