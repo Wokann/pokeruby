@@ -196,20 +196,16 @@ GabbyAndTy_EventScript_TyBattle6:: @ 81AE582
 GabbyAndTy_EventScript_FirstInterview:: @ 81AE5A2
 	special GabbyAndTyBeforeInterview
 	special GetGabbyAndTyLocalIds
-	compare VAR_FACING, DIR_NORTH
-	call_if_eq GabbyAndTy_EventScript_FacePlayerNorth
-	compare VAR_FACING, DIR_SOUTH
-	call_if_eq GabbyAndTy_EventScript_FacePlayerSouth
-	compare VAR_FACING, DIR_EAST
-	call_if_eq GabbyAndTy_EventScript_FacePlayerEast
+	call_if_eq VAR_FACING, DIR_NORTH, GabbyAndTy_EventScript_FacePlayerNorth
+	call_if_eq VAR_FACING, DIR_SOUTH, GabbyAndTy_EventScript_FacePlayerSouth
+	call_if_eq VAR_FACING, DIR_EAST, GabbyAndTy_EventScript_FacePlayerEast
 	goto_if_set FLAG_TEMP_SKIP_GABBY_INTERVIEW, GabbyAndTy_EventScript_KeepingAnEyeOutForYou
 	msgbox GabbyAndTy_Text_WhoAreYouInterview, MSGBOX_YESNO
 	goto GabbyAndTy_EventScript_Interview
 	end
 
 GabbyAndTy_EventScript_FacePlayerNorth:: @ 81AE5E0
-	applymovement VAR_0x8004, GabbyAndTy_Movement_WalkInPlaceDown
-	waitmovement LOCALID_NONE
+	applywaitmovement VAR_0x8004, GabbyAndTy_Movement_WalkInPlaceDown
 	return
 
 GabbyAndTy_EventScript_FacePlayerSouth:: @ 81AE5EB
@@ -227,16 +223,12 @@ GabbyAndTy_EventScript_FacePlayerEast:: @ 81AE5FD
 GabbyAndTy_EventScript_RequestInterview:: @ 81AE60F
 	special GabbyAndTyBeforeInterview
 	special GetGabbyAndTyLocalIds
-	compare VAR_FACING, DIR_NORTH
-	call_if_eq GabbyAndTy_EventScript_FacePlayerNorth
-	compare VAR_FACING, DIR_SOUTH
-	call_if_eq GabbyAndTy_EventScript_FacePlayerSouth
-	compare VAR_FACING, DIR_EAST
-	call_if_eq GabbyAndTy_EventScript_FacePlayerEast
+	call_if_eq VAR_FACING, DIR_NORTH, GabbyAndTy_EventScript_FacePlayerNorth
+	call_if_eq VAR_FACING, DIR_SOUTH, GabbyAndTy_EventScript_FacePlayerSouth
+	call_if_eq VAR_FACING, DIR_EAST, GabbyAndTy_EventScript_FacePlayerEast
 	goto_if_set FLAG_TEMP_SKIP_GABBY_INTERVIEW, GabbyAndTy_EventScript_KeepingAnEyeOutForYou
 	specialvar VAR_RESULT, GabbyAndTyGetLastQuote
-	compare VAR_RESULT, FALSE
-	goto_if_eq GabbyAndTy_EventScript_DidntInterviewLastTime
+	goto_if_eq VAR_RESULT, FALSE, GabbyAndTy_EventScript_DidntInterviewLastTime
 	msgbox GabbyAndTy_Text_QuoteFromLastInterview, MSGBOX_DEFAULT
 	specialvar VAR_RESULT, GabbyAndTyGetLastBattleTrivia
 	switch VAR_RESULT
@@ -290,15 +282,13 @@ GabbyAndTy_EventScript_RequestInterviewLostAMon:: @ 81AE6E5
 	end
 
 GabbyAndTy_EventScript_Interview:: @ 81AE6F3
-	compare VAR_RESULT, NO
-	goto_if_eq GabbyAndTy_EventScript_DontGiveUpKeepingEyeOut
+	goto_if_eq VAR_RESULT, NO, GabbyAndTy_EventScript_DontGiveUpKeepingEyeOut
 	msgbox GabbyAndTy_Text_DescribeYourFeelings, MSGBOX_DEFAULT
 	setvar VAR_0x8004, EASY_CHAT_TYPE_GABBY_AND_TY
 	call Common_ShowEasyChatScreen
 	lock
 	faceplayer
-	compare VAR_RESULT, FALSE
-	goto_if_eq GabbyAndTy_EventScript_DontGiveUpKeepingEyeOut
+	goto_if_eq VAR_RESULT, FALSE, GabbyAndTy_EventScript_DontGiveUpKeepingEyeOut
 	msgbox GabbyAndTy_Text_PerfectWellBeSeeingYou, MSGBOX_DEFAULT
 	special GabbyAndTyAfterInterview
 	setflag FLAG_TEMP_SKIP_GABBY_INTERVIEW
