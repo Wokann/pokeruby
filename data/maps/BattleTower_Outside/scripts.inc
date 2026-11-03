@@ -13,8 +13,7 @@ BattleTower_Outside_EventScript_FerryAttendant:: @ 8160168
 	faceplayer
 	msgbox BattleTower_Outside_Text_MayISeeYourTicket, MSGBOX_DEFAULT
 	checkitem ITEM_SS_TICKET, 1
-	compare VAR_RESULT, FALSE
-	goto_if_eq BattleTower_Outside_EventScript_NoSSTicket
+	goto_if_eq VAR_RESULT, FALSE, BattleTower_Outside_EventScript_NoSSTicket
 	message BattleTower_Outside_Text_WhereWouldYouLikeToGo
 	waitmessage
 	goto BattleTower_Outside_EventScript_ChooseFerryDestination
@@ -36,8 +35,7 @@ BattleTower_Outside_EventScript_NoSSTicket:: @ 81601C6
 
 BattleTower_Outside_EventScript_FerryToSlateport:: @ 81601D0
 	msgbox BattleTower_Outside_Text_SlateportItIs, MSGBOX_YESNO
-	compare VAR_RESULT, NO
-	goto_if_eq BattleTower_Outside_EventScript_ChooseNewFerryDestination
+	goto_if_eq VAR_RESULT, NO, BattleTower_Outside_EventScript_ChooseNewFerryDestination
 	msgbox BattleTower_Outside_Text_PleaseBoardFerry, MSGBOX_DEFAULT
 	call BattleTower_Outside_EventScript_BoardFerry
 	warp MAP_SLATEPORT_CITY_HARBOR, WARP_ID_NONE, 8, 11
@@ -47,8 +45,7 @@ BattleTower_Outside_EventScript_FerryToSlateport:: @ 81601D0
 
 BattleTower_Outside_EventScript_FerryToLilycove:: @ 81601FB
 	msgbox BattleTower_Outside_Text_LilycoveItIs, MSGBOX_YESNO
-	compare VAR_RESULT, NO
-	goto_if_eq BattleTower_Outside_EventScript_ChooseNewFerryDestination
+	goto_if_eq VAR_RESULT, NO, BattleTower_Outside_EventScript_ChooseNewFerryDestination
 	msgbox BattleTower_Outside_Text_PleaseBoardFerry, MSGBOX_DEFAULT
 	call BattleTower_Outside_EventScript_BoardFerry
 	warp MAP_LILYCOVE_CITY_HARBOR, WARP_ID_NONE, 8, 11
@@ -64,8 +61,7 @@ BattleTower_Outside_EventScript_ChooseNewFerryDestination:: @ 8160226
 
 BattleTower_Outside_EventScript_BoardFerry:: @ 8160232
 	closemessage
-	applymovement VAR_LAST_TALKED, Common_Movement_WalkInPlaceFasterDown
-	waitmovement LOCALID_NONE
+	applywaitmovement VAR_LAST_TALKED, Common_Movement_WalkInPlaceFasterDown
 	delay 30
 	hideobjectat 5, MAP_BATTLE_TOWER_OUTSIDE
 	setvar VAR_0x8004, 4

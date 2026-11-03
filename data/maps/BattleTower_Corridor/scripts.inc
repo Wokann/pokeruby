@@ -4,8 +4,7 @@ BattleTower_Corridor_MapScripts:: @ 8160845
 	.byte 0
 
 BattleTower_Corridor_OnLoad:: @ 8160850
-	compare VAR_0x8006, 1
-	goto_if_eq BattleTower_Corridor_EventScript_OpenFarDoor
+	goto_if_eq VAR_0x8006, 1, BattleTower_Corridor_EventScript_OpenFarDoor
 	setmetatile 12, 0, METATILE_BattleTower_CorridorOpenDoor_Top, FALSE
 	setmetatile 12, 1, METATILE_BattleTower_CorridorOpenDoor_Bottom, FALSE
 	end
@@ -21,8 +20,7 @@ BattleTower_Corridor_OnFrame:: @ 8160881
 
 BattleTower_Corridor_EventScript_EnterCorridor:: @ 816088B
 	setvar VAR_TEMP_0, 1
-	compare VAR_0x8006, 1
-	goto_if_eq BattleTower_Corridor_EventScript_WalkToFarDoor
+	goto_if_eq VAR_0x8006, 1, BattleTower_Corridor_EventScript_WalkToFarDoor
 	applymovement LOCALID_TOWER_CORRIDOR_ATTENDANT, BattleTower_Corridor_Movement_AttendantWalkToDoor
 	applymovement LOCALID_PLAYER, BattleTower_Corridor_Movement_PlayerWalkToDoor
 	waitmovement LOCALID_NONE

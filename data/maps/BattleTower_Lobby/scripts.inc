@@ -78,8 +78,7 @@ BattleTower_Lobby_EventScript_160342:: @ 8160342
 	compare VAR_RESULT, 6
 	goto_if_eq BattleTower_Lobby_EventScript_16037D
 	special AwardBattleTowerRibbons
-	compare VAR_RESULT, FALSE
-	goto_if_eq BattleTower_Lobby_EventScript_16037D
+	goto_if_eq VAR_RESULT, FALSE, BattleTower_Lobby_EventScript_16037D
 	message BattleTower_Lobby_Text_HereAreSomeRibbons
 	waitmessage
 	playfanfare MUS_OBTAIN_ITEM
@@ -116,8 +115,7 @@ BattleTower_Lobby_EventScript_1603AD:: @ 81603AD
 	waitfanfare
 	setvar VAR_0x8004, 9
 	special BattleTowerUtil
-	compare VAR_RESULT, 49
-	goto_if_ne BattleTower_Lobby_EventScript_1603F8
+	goto_if_ne VAR_RESULT, 49, BattleTower_Lobby_EventScript_1603F8
 	msgbox BattleTower_Lobby_Text_AboutToFace50thTrainer, MSGBOX_DEFAULT
 
 BattleTower_Lobby_EventScript_1603F8:: @ 81603F8
@@ -207,8 +205,7 @@ BattleTower_Lobby_EventScript_1604FA:: @ 81604FA
 	case 2, BattleTower_Lobby_EventScript_160652
 	case MULTI_B_PRESSED, BattleTower_Lobby_EventScript_160652
 	special CheckPartyBattleTowerBanlist
-	compare VAR_0x8004, TRUE
-	goto_if_eq BattleTower_Lobby_EventScript_16060D
+	goto_if_eq VAR_0x8004, TRUE, BattleTower_Lobby_EventScript_16060D
 	setvar VAR_0x8004, 1
 	copyvar VAR_0x8005, VAR_RESULT
 	copyvar VAR_0x8006, VAR_RESULT
@@ -217,8 +214,7 @@ BattleTower_Lobby_EventScript_1604FA:: @ 81604FA
 	fadescreen FADE_TO_BLACK
 	special ChooseBattleTowerPlayerParty
 	waitstate
-	compare VAR_RESULT, FALSE
-	goto_if_eq BattleTower_Lobby_EventScript_LoadPartyCancelChallenge
+	goto_if_eq VAR_RESULT, FALSE, BattleTower_Lobby_EventScript_LoadPartyCancelChallenge
 	msgbox BattleTower_Lobby_Text_OkayToSaveBeforeEntering, MSGBOX_YESNO
 	switch VAR_RESULT
 	case NO, BattleTower_Lobby_EventScript_LoadPartyCancelChallenge
@@ -243,8 +239,7 @@ BattleTower_Lobby_EventScript_160587:: @ 8160587
 	call Common_EventScript_SaveGame
 	setvar VAR_TEMP_0, 5
 	erasebox 0, 0, 15, 10
-	compare VAR_RESULT, FALSE
-	goto_if_eq BattleTower_Lobby_EventScript_160642
+	goto_if_eq VAR_RESULT, FALSE, BattleTower_Lobby_EventScript_160642
 	incrementgamestat GAME_STAT_ENTERED_BATTLE_TOWER
 	special SavePlayerParty
 	special SetBattleTowerParty
@@ -345,10 +340,8 @@ BattleTower_Lobby_EventScript_1606CC:: @ 81606CC
 	call Common_ShowEasyChatScreen
 	lock
 	faceplayer
-	compare VAR_RESULT, FALSE
-	goto_if_eq BattleTower_Lobby_EventScript_CanceledEasyChat
-	compare VAR_RESULT, TRUE
-	goto_if_eq BattleTower_Lobby_EventScript_SubmittedFeelings
+	goto_if_eq VAR_RESULT, FALSE, BattleTower_Lobby_EventScript_CanceledEasyChat
+	goto_if_eq VAR_RESULT, TRUE, BattleTower_Lobby_EventScript_SubmittedFeelings
 	end
 
 BattleTower_Lobby_EventScript_FeelingsWontTell:: @ 81606F7
