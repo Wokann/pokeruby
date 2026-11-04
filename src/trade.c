@@ -2186,7 +2186,7 @@ static void UNUSED BufferMovesString(u8 *str, u8 whichParty, u8 partyIdx)
     u16 moves[MAX_MON_MOVES];
     if (gTradeMenu->isEgg[whichParty][partyIdx] == FALSE)
     {
-        for (i = 0; i < 4; i ++)
+        for (i = 0; i < MAX_MON_MOVES; i ++)
         {
             if (whichParty == TRADE_PLAYER)
                 moves[i] = GetMonData(&gPlayerParty[partyIdx], MON_DATA_MOVE1 + i, NULL);
@@ -2194,9 +2194,9 @@ static void UNUSED BufferMovesString(u8 *str, u8 whichParty, u8 partyIdx)
                 moves[i] = GetMonData(&gEnemyParty[partyIdx], MON_DATA_MOVE1 + i, NULL);
         }
         StringCopy(str, sText_EmptyString);
-        for (i = 0; i < 4; i ++)
+        for (i = 0; i < MAX_MON_MOVES; i ++)
         {
-            if (moves[i] != 0)
+            if (moves[i] != MOVE_NONE)
             {
                 StringAppend(str, gMoveNames[moves[i]]);
             }
@@ -4352,7 +4352,7 @@ static void CreateInGameTradePokemonInternal(u8 whichPlayerMon, u8 whichInGameTr
     SetMonData(pokemon, MON_DATA_SHEEN, &inGameTrade->sheen);
     SetMonData(pokemon, MON_DATA_MET_LOCATION, &metLocation);
 
-    mailNum = FALSE;
+    mailNum = 0;
     if (inGameTrade->heldItem != ITEM_NONE)
     {
         if (ItemIsMail(inGameTrade->heldItem))
