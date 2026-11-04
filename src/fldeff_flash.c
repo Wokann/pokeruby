@@ -122,7 +122,7 @@ static void VBC_ChangeMapVBlank(void)
     TransferPlttBuffer();
 }
 
-void sub_810CC80(void)
+void CB2_DoChangeMap(void)
 {
     u16 ime;
 
