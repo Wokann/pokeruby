@@ -24,7 +24,7 @@
 #include "data/text/easy_chat/group_orders.h"
 #include "data/text/easy_chat/group_name_table.h"
 
-extern void sub_8095C8C();
+extern void WriteRectCpu();
 extern void sub_809D104(void *, u16, u16, const void *, u16, u16, u16, u16);
 
 void sub_80E8268(void);
@@ -1297,7 +1297,7 @@ void sub_80E9620(u16 a, u16 b)
             }
             if (gEasyChatStruct->currentPhrase[r10] == EC_EMPTY_WORD)
             {
-                sub_8095C8C(BG_SCREEN_ADDR(14), r6, r7, gUnknown_083DBE1C, 0, 0, 9, 2, 9);
+                WriteRectCpu(BG_SCREEN_ADDR(14), r6, r7, gUnknown_083DBE1C, 0, 0, 9, 2, 9);
                 r6 += 11;
             }
             else

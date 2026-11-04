@@ -395,7 +395,7 @@ bool8 sub_80F5364(void);
 
 void sub_80F0900(void);
 void sub_80EFD3C(void);
-void sub_8095C8C();
+void WriteRectCpu();
 void sub_80EFDA0(void);
 void sub_80EFD74(void);
 bool8 sub_80EFC64(void);

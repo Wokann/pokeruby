@@ -663,7 +663,7 @@ void sub_80EF9F8(void)
         {
             Menu_BlankWindowRect(14, top, 15, 15);
             Menu_BlankWindowRect(26, top, 28, 15);
-            sub_8095C8C(BG_SCREEN_ADDR(31), 16, 6, gPokenavStructPtr->unkCDCC[mapSectionId][pos], 0, 0, 10, 10, 10);
+            WriteRectCpu(BG_SCREEN_ADDR(31), 16, 6, gPokenavStructPtr->unkCDCC[mapSectionId][pos], 0, 0, 10, 10, 10);
             top += 11;
         }
         break;
@@ -783,7 +783,7 @@ void sub_80EFD74(void)
 
 void sub_80EFDA0(void)
 {
-    sub_8095C8C(BG_SCREEN_ADDR(31), 14, 16, gUnknown_08E9AC2C, 0, 0, 15, 1, 15);
+    WriteRectCpu(BG_SCREEN_ADDR(31), 14, 16, gUnknown_08E9AC2C, 0, 0, 15, 1, 15);
     gPokenavStructPtr->unk769E = 0;
 }
 
@@ -796,13 +796,13 @@ void sub_80EFDE4(u8 param0)
 
     if (gPokenavStructPtr->unk769E != 0)
     {
-        sub_8095C8C(BG_SCREEN_ADDR(31), 14, 16, gUnknown_08E9ABB4, gPokenavStructPtr->unk769C, 0, var1, 1, 60);
+        WriteRectCpu(BG_SCREEN_ADDR(31), 14, 16, gUnknown_08E9ABB4, gPokenavStructPtr->unk769C, 0, var1, 1, 60);
 
         if (var1 < 15)
         {
             u16 var2 = var1 + 14;
 
-            sub_8095C8C(BG_SCREEN_ADDR(31), var2, 16, gUnknown_08E9ABB4, 0, 0, (u16)(15 - var1), 1, 60);
+            WriteRectCpu(BG_SCREEN_ADDR(31), var2, 16, gUnknown_08E9ABB4, 0, 0, (u16)(15 - var1), 1, 60);
         }
     }
 }
@@ -896,7 +896,7 @@ bool8 sub_80EFF68(void)
         break;
     case 9:
         if (gPokenavStructPtr->inSearchMode == 1)
-            sub_8095C8C(BG_SCREEN_ADDR(30), 0, 5, gPokenavOptions_Tilemap, 0, 0, 9, 4, 9);
+            WriteRectCpu(BG_SCREEN_ADDR(30), 0, 5, gPokenavOptions_Tilemap, 0, 0, 9, 4, 9);
         break;
     case 10:
         LZ77UnCompVram(gGraphData_Tilemap, BG_SCREEN_ADDR(23));
@@ -1038,12 +1038,12 @@ bool8 sub_80F02A0(void)
     case 8:
         if (gPokenavStructPtr->unk87CA != 2)
         {
-            sub_8095C8C(BG_SCREEN_ADDR(29), 0, 5, gUnknown_08E9FD1C, 0, 0, 9, 4, 9);
+            WriteRectCpu(BG_SCREEN_ADDR(29), 0, 5, gUnknown_08E9FD1C, 0, 0, 9, 4, 9);
         }
         else
         {
-            sub_8095C8C(BG_SCREEN_ADDR(29), 0, 4, gUnknown_08E9FE54, 0, 0, 12, 10, 12);
-            sub_8095C8C(BG_SCREEN_ADDR(29), 0, 8, gUnknown_08E9FD64, 0, 0, 12, 10, 12);
+            WriteRectCpu(BG_SCREEN_ADDR(29), 0, 4, gUnknown_08E9FE54, 0, 0, 12, 10, 12);
+            WriteRectCpu(BG_SCREEN_ADDR(29), 0, 8, gUnknown_08E9FD64, 0, 0, 12, 10, 12);
         }
         break;
     case 9:
@@ -1268,9 +1268,9 @@ void sub_80F0A74(u16 arg0, u16 arg1)
     BasicInitMenuWindow(&gWindowTemplate_81E70D4);
     Menu_PrintTextPixelCoords(gPokenavStructPtr->unk8788, 97, arg1 * 8, 0);
     if (arg0 < gPokenavStructPtr->unkD158 && gPokenavStructPtr->trainersEye[arg0].rematchNo != 0)
-        sub_8095C8C(BG_SCREEN_ADDR(30), 29, arg1, gUnknown_083E039C, 0, 0, 1, 2, 1);
+        WriteRectCpu(BG_SCREEN_ADDR(30), 29, arg1, gUnknown_083E039C, 0, 0, 1, 2, 1);
     else
-        sub_8095C8C(BG_SCREEN_ADDR(30), 29, arg1, gUnknown_083E03A0, 0, 0, 1, 2, 1);
+        WriteRectCpu(BG_SCREEN_ADDR(30), 29, arg1, gUnknown_083E03A0, 0, 0, 1, 2, 1);
 }
 
 void sub_80F0B24(void)
@@ -1751,7 +1751,7 @@ bool8 sub_80F1778(void)
         LoadPalette(gPokenavCondition_Pal, BG_PLTT_ID(2), PLTT_SIZE_4BPP);
         break;
     case 5:
-        sub_8095C8C(BG_SCREEN_ADDR(30), 0, 13, gUsePokeblockNatureWin_Tilemap, 0, 0, 12, 4, 12);
+        WriteRectCpu(BG_SCREEN_ADDR(30), 0, 13, gUsePokeblockNatureWin_Tilemap, 0, 0, 12, 4, 12);
         break;
     case 6:
         LZ77UnCompVram(gGraphData_Tilemap, BG_SCREEN_ADDR(23));
