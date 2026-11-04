@@ -1119,12 +1119,12 @@ const u16 gTitleScreenPressStartPal[] = INCGFX_U16("graphics/title_screen/press_
 
 #ifdef SAPPHIRE
 const u32 gTitleScreenPokemonLogoGfx[] = INCGFX_U32("graphics/title_screen/pokemon_logo_sapphire.png", ".8bpp.lz");
-const u8 gVersionTiles[] = INCGFX_U8("graphics/title_screen/sapphireversion.png", ".8bpp.lz");
+const u8 gTitleScreenVersionGfx[] = INCGFX_U8("graphics/title_screen/sapphire_version.png", ".8bpp.lz");
 const u16 gTitleScreenBgPalettes[] = INCGFX_U16("graphics/title_screen/logo_sapphire.pal", ".gbapal");
 // for some reason, the sapphire palette is different even though the visible colors for the logo and version are not
 #else
 const u32 gTitleScreenPokemonLogoGfx[] = INCGFX_U32("graphics/title_screen/pokemon_logo_ruby.png", ".8bpp.lz");
-const u8 gVersionTiles[] = INCGFX_U8("graphics/title_screen/rubyversion.png", ".8bpp.lz");
+const u8 gTitleScreenVersionGfx[] = INCGFX_U8("graphics/title_screen/ruby_version.png", ".8bpp.lz");
 const u16 gTitleScreenBgPalettes[] = INCGFX_U16("graphics/title_screen/logo_ruby.pal", ".gbapal");
 #endif // SAPPHIRE
 

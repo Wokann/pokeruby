@@ -2924,7 +2924,7 @@ extern const u32 gPokenavRibbonsSummaryBg_Tilemap[];
 extern const u32 gTitleScreenPressStartGfx[];
 extern const u16 gTitleScreenPressStartPal[];
 extern const u32 gTitleScreenPokemonLogoGfx[];
-extern const u8 gVersionTiles[];
+extern const u8 gTitleScreenVersionGfx[];
 extern const u16 gTitleScreenBgPalettes[];
 extern const u32 gTitleScreenPokemonLogoTilemap[];
 
