@@ -118,7 +118,7 @@ EWRAM_DATA static struct UnknownStruct5 gUnknown_02038550 = {0};
 EWRAM_DATA static struct UnknownStruct6 gUnknown_02038554 = {0};  // There are 3 bytes of padding after this, so I assume it's a struct
 EWRAM_DATA static u8 gUnknown_02038558 = 0;
 EWRAM_DATA static s8 sCurrentBagPocket = ITEMS_POCKET;
-EWRAM_DATA static u8 gUnknown_0203855A = 0;
+EWRAM_DATA static u8 sPocketSwitchTimer = 0;
 EWRAM_DATA static s8 gUnknown_0203855B = 0;
 EWRAM_DATA static s8 gUnknown_0203855C = 0;
 EWRAM_DATA u16 gSpecialVar_ItemId = ITEM_NONE;
@@ -126,7 +126,7 @@ EWRAM_DATA u8 gCurSelectedItemSlotIndex = 0;
 EWRAM_DATA u8 gPokemonItemUseType = ITEM_USE_SINGLE_MON;
 EWRAM_DATA static u8 gUnknown_02038562 = 0;
 EWRAM_DATA static u8 gUnknown_02038563 = 0;
-EWRAM_DATA static u8 gUnknown_02038564 = 0;
+EWRAM_DATA static u8 sContextMenuNumItems = 0;
 EWRAM_DATA static u8 sPokeballSpriteId ALIGNED(4) = 0;  // HACK: why is there a space before this variable?
 
 // bss
@@ -290,7 +290,7 @@ static void InitSellHowManyInput(u8);
 static void Task_ChooseHowManyToSell(u8);
 static void BuyMenuPrintItemQuantityAndPrice(u8);
 static void BuyMenuDisplayMessage(u16, u16);
-static void sub_80A683C(void);
+static void DisplayCurrentMoneyWindow(void);
 static void sub_80A6870(u16, u8);
 static void sub_80A699C(void);
 static void Task_WallyTutorialBagMenu(u8);
@@ -421,7 +421,7 @@ static bool8 SetupBagMenu(void)
         gMain.state++;
         break;
     case 11:
-        gUnknown_0203855A = 16;
+        sPocketSwitchTimer = 16;
         sub_80A39B8(gBGTilemapBuffers[2], sCurrentBagPocket + 1);
         DrawPocketIndicatorDots(gBGTilemapBuffers[2], sCurrentBagPocket);
         UpdatePocketItemLists();
@@ -657,9 +657,9 @@ static void sub_80A3770(void)
     {
         sPopupMenuActionList = sItemPopupMenuChoicesTable[sCurrentBagPocket];
         if (sCurrentBagPocket != BERRIES_POCKET)
-            gUnknown_02038564 = 4;
+            sContextMenuNumItems = 4;
         else
-            gUnknown_02038564 = 6;
+            sContextMenuNumItems = 6;
     }
 }
 
@@ -674,15 +674,15 @@ static void ReturnToItemList(u8 taskId)
 
 static void Task_SwitchBagPocket(u8 taskId)
 {
-    u8 r5 = gUnknown_0203855A;
+    u8 r5 = sPocketSwitchTimer;
 
     if (r5 < 16)
     {
-        gUnknown_0203855A++;
-        sub_80A396C(gBGTilemapBuffers[2], r5, gUnknown_0203855A, 0x4F);
-        sub_80A39E4(gBGTilemapBuffers[2], sCurrentBagPocket + 1, gUnknown_0203855A / 2, gTasks[taskId].tPocketSwitchDir);
+        sPocketSwitchTimer++;
+        sub_80A396C(gBGTilemapBuffers[2], r5, sPocketSwitchTimer, 0x4F);
+        sub_80A39E4(gBGTilemapBuffers[2], sCurrentBagPocket + 1, sPocketSwitchTimer / 2, gTasks[taskId].tPocketSwitchDir);
         gUnknown_02038558 = 1;
-        sub_80A48E8(taskId, r5 / 2, gUnknown_0203855A / 2 - 1);
+        sub_80A48E8(taskId, r5 / 2, sPocketSwitchTimer / 2 - 1);
         gUnknown_02038558 = 0;
         return;
     }
@@ -706,7 +706,7 @@ static void Task_SwitchBagPocket(u8 taskId)
     }
     if (gUnknown_02038562 == 3)
     {
-        gUnknown_0203855A = 16;
+        sPocketSwitchTimer = 16;
         gUnknown_0203855B = sCurrentBagPocket + 1;
         ReturnToItemList(FindTaskIdByFunc(sub_80A4F68));
         DestroyTask(taskId);
@@ -795,7 +795,7 @@ static void ChangePocket(u16 *tileMapBuffer, s8 delta)
     sub_80A7590();
     gCurrentBagPocketItemSlots = gBagPockets[sCurrentBagPocket].itemSlots;
     sub_80A3D24(sCurrentBagPocket);
-    gUnknown_0203855A = 0;
+    sPocketSwitchTimer = 0;
     sub_80A3954(tileMapBuffer);
     sub_80A396C(tileMapBuffer, 0, 16, 3);
     sub_80A39B8(tileMapBuffer, 0);
@@ -1442,7 +1442,7 @@ static void sub_80A4BF0(u16 *a)
 {
     u8 i;
 
-    if (gUnknown_02038564 == 4)
+    if (sContextMenuNumItems == 4)
     {
         Menu_DrawStdWindowFrame(0, 7, 13, 12);
         sub_80A4008(a, 1, 8, 12, 4);
@@ -1452,7 +1452,7 @@ static void sub_80A4BF0(u16 *a)
         }
         else
         {
-            for (i = 0; i < gUnknown_02038564; i++)
+            for (i = 0; i < sContextMenuNumItems; i++)
             {
                 const u8 *text;
 
@@ -1464,18 +1464,18 @@ static void sub_80A4BF0(u16 *a)
             }
         }
         if (sReturnLocation == RETURN_TO_FIELD_5)
-            InitMenu(0, 1, 8, gUnknown_02038564, sPopupMenuSelection, 1);
+            InitMenu(0, 1, 8, sContextMenuNumItems, sPopupMenuSelection, 1);
         else
-            InitMenu(0, 1, 8, gUnknown_02038564, 0, 1);
+            InitMenu(0, 1, 8, sContextMenuNumItems, 0, 1);
         sub_8072DCC(0x2F);
     }
     else
     {
         Menu_DrawStdWindowFrame(0, 5, 13, 12);
         sub_80A4008(a, 1, 6, 12, 6);
-        for (i = 0; i < gUnknown_02038564; i++)
+        for (i = 0; i < sContextMenuNumItems; i++)
             Menu_PrintText(sItemMenuActions[sPopupMenuActionList[i]].text, 1 + (i / 3) * 6, 6 + (i % 3) * 2);
-        InitMenu(0, 1, 6, gUnknown_02038564, 0, 1);
+        InitMenu(0, 1, 6, sContextMenuNumItems, 0, 1);
         sub_8072DCC(0x2F);
     }
     sub_80A7528(2);
@@ -1871,7 +1871,7 @@ static void sub_80A5600(u8 taskId)
         }
         if (JOY_REPEAT(DPAD_ANY) == DPAD_DOWN)
         {
-            if (sPopupMenuSelection != gUnknown_02038564 - 1 && sPopupMenuSelection != 2 && sPopupMenuActionList[sPopupMenuSelection + 1] != ACTION_DUMMY)
+            if (sPopupMenuSelection != sContextMenuNumItems - 1 && sPopupMenuSelection != 2 && sPopupMenuActionList[sPopupMenuSelection + 1] != ACTION_DUMMY)
             {
                 PlaySE(SE_SELECT);
                 sPopupMenuSelection = MoveMenuCursor3(1);
@@ -1939,24 +1939,24 @@ static void sub_80A57C4(void)
     sPopupMenuActionList = gUnknown_083C16AE[sCurrentBagPocket];
     if (sCurrentBagPocket == KEYITEMS_POCKET)
     {
-        gUnknown_02038564 = 1;
+        sContextMenuNumItems = 1;
         r5 = 9;
     }
     else if (IsHoldingItemAllowed(gSpecialVar_ItemId) == FALSE)
     {
         sPopupMenuActionList = gUnknown_083C16AE[KEYITEMS_POCKET];
-        gUnknown_02038564 = 1;
+        sContextMenuNumItems = 1;
         r5 = 9;
     }
     else
     {
-        gUnknown_02038564 = 2;
+        sContextMenuNumItems = 2;
         r5 = 7;
     }
-    sub_80A4008(gBGTilemapBuffers[1], 7, r5 + 1, 6, gUnknown_02038564 * 2);
-    Menu_DrawStdWindowFrame(6, r5, 13, gUnknown_02038564 * 2 + 1 + r5);
+    sub_80A4008(gBGTilemapBuffers[1], 7, r5 + 1, 6, sContextMenuNumItems * 2);
+    Menu_DrawStdWindowFrame(6, r5, 13, sContextMenuNumItems * 2 + 1 + r5);
     sub_80A7834(0, r5);
-    InitMenu(0, 7, r5 + 1, gUnknown_02038564, 0, 6);
+    InitMenu(0, 7, r5 + 1, sContextMenuNumItems, 0, 6);
 }
 
 static void sub_80A5888(u8 taskId)
@@ -1973,7 +1973,7 @@ static void sub_80A5888(u8 taskId)
         }
         else if (JOY_REPEAT(DPAD_DOWN))
         {
-            if (sPopupMenuSelection != gUnknown_02038564 - 1)
+            if (sPopupMenuSelection != sContextMenuNumItems - 1)
             {
                 PlaySE(SE_SELECT);
                 sPopupMenuSelection = Menu_MoveCursor(1);
@@ -2441,7 +2441,7 @@ static void InitSellHowManyInput(u8 taskId)
     else
         sub_80A418C(1, STR_CONV_MODE_RIGHT_ALIGN, 1, 11, BAG_ITEM_CAPACITY_DIGITS);
     BuyMenuDisplayMessage(gSpecialVar_ItemId, 1);
-    sub_80A683C();
+    DisplayCurrentMoneyWindow();
 }
 
 static void WaitAfterItemSell(u8 taskId)
@@ -2536,7 +2536,7 @@ static void BuyMenuDisplayMessage(u16 itemId, u16 quantity)
     ConvertIntToDecimalStringN(gStringVar1, GetItemPrice(itemId) / 2 * quantity, STR_CONV_MODE_LEFT_ALIGN, 6);
 }
 
-static void sub_80A683C(void)
+static void DisplayCurrentMoneyWindow(void)
 {
     DrawMoneyBox(gSaveBlock1.money, 0, 0);
     sub_80A4008(gBGTilemapBuffers[1], 1, 1, 12, 2);
@@ -2600,7 +2600,7 @@ void ChooseBerryForMachine(void)
 static void sub_80A699C(void)
 {
     sPopupMenuActionList = gUnknown_083C16B8;
-    gUnknown_02038564 = 4;
+    sContextMenuNumItems = 4;
 }
 
 static void OnBagClose_Field5(u8 taskId)
@@ -2774,11 +2774,11 @@ void CB2_BagMenuFromBattle(void)
 
 static void sub_80A6DF0(u16 *a)
 {
-    u8 r6 = (gUnknown_02038564 - 1) * 2;
+    u8 r6 = (sContextMenuNumItems - 1) * 2;
 
     Menu_DrawStdWindowFrame(7, 9 - r6, 13, 12);
     sub_80A4008(a, 8, 10 - r6, 5, r6 + 2);
-    if (gUnknown_02038564 == 1)
+    if (sContextMenuNumItems == 1)
     {
         Menu_PrintText(sItemMenuActions[sPopupMenuActionList[0]].text, 8, 10);
     }
@@ -2787,7 +2787,7 @@ static void sub_80A6DF0(u16 *a)
         Menu_PrintText(sItemMenuActions[sPopupMenuActionList[0]].text, 8, 8);
         Menu_PrintText(sItemMenuActions[sPopupMenuActionList[1]].text, 8, 10);
     }
-    InitMenu(0, 8, 10 - r6, gUnknown_02038564, 0, 5);
+    InitMenu(0, 8, 10 - r6, sContextMenuNumItems, 0, 5);
     sub_80A7528(2);
 }
 
@@ -2803,7 +2803,7 @@ static void sub_80A6EB8(u8 taskId)
     }
     else if (JOY_REPEAT(DPAD_ANY) == DPAD_DOWN)
     {
-        if (sPopupMenuSelection + 1 < gUnknown_02038564)
+        if (sPopupMenuSelection + 1 < sContextMenuNumItems)
         {
             PlaySE(SE_SELECT);
             sPopupMenuSelection = Menu_MoveCursor(1);
@@ -2833,12 +2833,12 @@ static void sub_80A6FDC(void)
     if (GetItemBattleUsage(gSpecialVar_ItemId) != ITEM_B_USE_NONE)
     {
         sPopupMenuActionList = sContextMenuItems_BattleUse;
-        gUnknown_02038564 = 2;
+        sContextMenuNumItems = 2;
     }
     else
     {
         sPopupMenuActionList = sContextMenuItems_Cancel;
-        gUnknown_02038564 = 1;
+        sContextMenuNumItems = 1;
     }
 }
 
@@ -2944,7 +2944,7 @@ static void Task_WallyTutorialBagMenu(u8 taskId)
         StopVerticalScrollIndicators(SCROLL_ARROW_RIGHT);
         gSpecialVar_ItemId = ITEM_POKE_BALL;
         sPopupMenuActionList = sContextMenuItems_BattleUse;
-        gUnknown_02038564 = 2;
+        sContextMenuNumItems = 2;
         gTasks[taskId].data[10] = gBagPocketScrollStates[sCurrentBagPocket].scrollPosition + gBagPocketScrollStates[sCurrentBagPocket].cursorPosition + 1;
         sub_80A48E8(taskId, gBagPocketScrollStates[sCurrentBagPocket].cursorPosition, gBagPocketScrollStates[sCurrentBagPocket].cursorPosition);
         sub_80A73FC();
@@ -3253,7 +3253,7 @@ static void sub_80A7768(void)
                 var = r4->unk1 - 1;
                 Menu_PrintText(text, (var >> 1) * 6 + 1, (var & 1) * 2 + 8);
             }
-            if (r4->unk1 == gUnknown_02038564)
+            if (r4->unk1 == sContextMenuNumItems)
             {
                 r4->unk0 = 0;
                 sub_80A7970();
