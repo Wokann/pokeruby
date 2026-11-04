@@ -35,77 +35,77 @@ enum
 {
     HAS_NO_SAVED_GAME,  //NEW GAME, OPTION
     HAS_SAVED_GAME,     //CONTINUE, NEW GAME, OPTION
-    HAS_MYSTERY_EVENT,  //CONTINUE, NEW GAME, MYSTERY EVENTS, OPTION
+    HAS_MYSTERY_EVENTS,  //CONTINUE, NEW GAME, MYSTERY EVENTS, OPTION
 };
 
 static void CB2_MainMenu(void);
 static void VBlankCB_MainMenu(void);
 static void CB2_ReinitMainMenu(void);
 static u32 InitMainMenu(bool8 returningFromOptionsMenu);
-static void Task_MainMenuCheckSave(u8 taskId);
-static void Task_MainMenuWaitForSaveErrorAck(u8 taskId);
-static void Task_MainMenuCheckRtc(u8 taskId);
-static void Task_MainMenuWaitForRtcErrorAck(u8 taskId);
-static void Task_MainMenuDraw(u8 taskId);
-static void Task_MainMenuHighlight(u8 taskId);
-static bool8 MainMenuProcessKeyInput(u8 taskId);
-static void Task_MainMenuProcessKeyInput(u8 taskId);
-static void Task_MainMenuPressedA(u8 taskId);
-static void Task_MainMenuPressedB(u8 taskId);
-static void HighlightCurrentMenuItem(u8 menuType, u8 selectedMenuItem);
+static void Task_MainMenuCheckSaveFile(u8 taskId);
+static void Task_WaitForSaveFileErrorWindow(u8 taskId);
+static void Task_MainMenuCheckBattery(u8 taskId);
+static void Task_WaitForBatteryDryErrorWindow(u8 taskId);
+static void Task_DisplayMainMenu(u8 taskId);
+static void Task_HighlightSelectedMainMenuItem(u8 taskId);
+static bool8 HandleMainMenuInput(u8 taskId);
+static void Task_HandleMainMenuInput(u8 taskId);
+static void Task_HandleMainMenuAPressed(u8 taskId);
+static void Task_HandleMainMenuBPressed(u8 taskId);
+static void HighlightSelectedMainMenuItem(u8 menuType, u8 selectedMenuItem);
 static void PrintMainMenuItem(const u8 *text, u8 left, u8 top);
-static void PrintSaveFileInfo(void);
-static void PrintPlayerName(void);
-static void PrintPlayTime(void);
-static void PrintPokedexCount(void);
-static void PrintBadgeCount(void);
-static void Task_NewGameSpeech1(u8 taskId);
-static void Task_NewGameSpeech2(u8 taskId);
-static void Task_NewGameSpeech3(u8 taskId);
-static void Task_NewGameSpeech4(u8 taskId);
+static void MainMenu_FormatSavegameText(void);
+static void MainMenu_FormatSavegamePlayer(void);
+static void MainMenu_FormatSavegameTime(void);
+static void MainMenu_FormatSavegamePokedex(void);
+static void MainMenu_FormatSavegameBadges(void);
+static void Task_NewGameBirchSpeech_Init(u8 taskId);
+static void Task_NewGameBirchSpeech_WaitToShowBirch(u8 taskId);
+static void Task_NewGameBirchSpeech_WaitForSpriteFadeInWelcome(u8 taskId);
+static void Task_NewGameBirchSpeech_ThisIsAPokemon(u8 taskId);
 static void Task_NewGameSpeech5(u8 taskId);
-static void Task_NewGameSpeech6(u8 taskId);
-static void Task_NewGameSpeech7(u8 taskId);
-static void Task_NewGameSpeech8(u8 taskId);
-static void Task_NewGameSpeech9(u8 taskId);
-static void Task_NewGameSpeech10(u8 taskId);
-static void Task_NewGameSpeech11(u8 taskId);
-static void Task_NewGameSpeech12(u8 taskId);
+static void Task_NewGameBirchSpeech_InitPokeBall(u8 taskId);
+static void Task_NewGameBirchSpeech_WaitForAzurill(u8 taskId);
+static void Task_NewGameBirchSpeech_MainSpeech(u8 taskId);
+static void Task_NewGameBirchSpeech_AndYouAre(u8 taskId);
+static void Task_NewGameBirchSpeech_StartBirchAzurillPlatformFade(u8 taskId);
+static void Task_NewGameBirchSpeech_SlidePlatformAway(u8 taskId);
+static void Task_NewGameBirchSpeech_StartPlayerFadeIn(u8 taskId);
 static void Task_NewGameBirchSpeech_WaitForPlayerFadeIn(u8 taskId);
-static void Task_NewGameSpeech14(u8 taskId);
-static void Task_NewGameSpeech15(u8 taskId);
-static void Task_NewGameSpeech16(u8 taskId);
-static void Task_NewGameSpeech17(u8 taskId);
+static void Task_NewGameBirchSpeech_BoyOrGirl(u8 taskId);
+static void Task_NewGameBirchSpeech_WaitToShowGenderMenu(u8 taskId);
+static void Task_NewGameBirchSpeech_ChooseGender(u8 taskId);
+static void Task_NewGameBirchSpeech_SlideOutOldGenderSprite(u8 taskId);
 static void Task_NewGameBirchSpeech_SlideInNewGenderSprite(u8 taskId);
-static void Task_NewGameSpeech19(u8 taskId);
-static void Task_NewGameSpeech20(u8 taskId);
+static void Task_NewGameBirchSpeech_WhatsYourName(u8 taskId);
+static void Task_NewGameBirchSpeech_WaitForWhatsYourNameToPrint(u8 taskId);
 static void Task_NewGameSpeech21(u8 taskId);
-static void Task_NewGameSpeech22(u8 taskId);
-static void Task_NewGameSpeech23(u8 taskId);
-static void Task_NewGameSpeech24(u8 taskId);
-static void Task_NewGameSpeech25(u8 taskId);
-static void Task_NewGameSpeech26(u8 taskId);
-static void Task_NewGameSpeech27(u8 taskId);
-static void Task_NewGameSpeech28(u8 taskId);
-static void Task_NewGameSpeech29(u8 taskId);
-static void Task_NewGameSpeech30(u8 taskId);
+static void Task_NewGameBirchSpeech_StartNamingScreen(u8 taskId);
+static void Task_NewGameBirchSpeech_SoItsPlayerName(u8 taskId);
+static void Task_NewGameBirchSpeech_CreateNameYesNo(u8 taskId);
+static void Task_NewGameBirchSpeech_ProcessNameYesNoMenu(u8 taskId);
+static void Task_NewGameBirchSpeech_SlidePlatformAway2(u8 taskId);
+static void Task_NewGameBirchSpeech_ReshowBirchAzurill(u8 taskId);
+static void Task_NewGameBirchSpeech_WaitForSpriteFadeInAndTextPrinter(u8 taskId);
+static void Task_NewGameBirchSpeech_AreYouReady(u8 taskId);
+static void Task_NewGameBirchSpeech_ShrinkPlayer(u8 taskId);
 static void Task_NewGameBirchSpeech_WaitForPlayerShrink(u8 taskId);
-static void Task_NewGameSpeech32(u8 taskId);
-static void Task_NewGameSpeech33(u8 taskId);
-static void CB_ContinueNewGameSpeechPart2(void);
+static void Task_NewGameBirchSpeech_FadePlayerToWhite(u8 taskId);
+static void Task_NewGameBirchSpeech_Cleanup(u8 taskId);
+static void CB2_NewGameBirchSpeech_ReturnFromNamingScreen(void);
 static void SpriteCB_Null(struct Sprite *sprite);
 static void SpriteCB_MovePlayerDownWhileShrinking(struct Sprite *sprite);
-static u8 CreateAzurillSprite(u8 x, u8 y);
+static u8 NewGameBirchSpeech_CreateAzurillSprite(u8 x, u8 y);
 static void AddBirchSpeechObjects(u8 taskId);
-static void Task_SpriteFadeOut(u8 taskId);
-static void StartSpriteFadeOut(u8 taskId, u8 delay);
-static void Task_SpriteFadeIn(u8 taskId);
-static void StartSpriteFadeIn(u8 taskId, u8 delay);
-static void HandleFloorShadowFadeOut(u8 taskId);
-static void StartBackgroundFadeOut(u8 taskId, u8 delay);
-static void HandleFloorShadowFadeIn(u8 taskId);
-static void StartBackgroundFadeIn(u8 taskId, u8 delay);
-static void CreateGenderMenu(u8 left, u8 top);
+static void Task_NewGameBirchSpeech_FadeOutTarget1InTarget2(u8 taskId);
+static void NewGameBirchSpeech_StartFadeOutTarget1InTarget2(u8 taskId, u8 delay);
+static void Task_NewGameBirchSpeech_FadeInTarget1OutTarget2(u8 taskId);
+static void NewGameBirchSpeech_StartFadeInTarget1OutTarget2(u8 taskId, u8 delay);
+static void Task_NewGameBirchSpeech_FadePlatformIn(u8 taskId);
+static void NewGameBirchSpeech_StartFadePlatformIn(u8 taskId, u8 delay);
+static void Task_NewGameBirchSpeech_FadePlatformOut(u8 taskId);
+static void NewGameBirchSpeech_StartFadePlatformOut(u8 taskId, u8 delay);
+static void NewGameBirchSpeech_ShowGenderMenu(u8 left, u8 top);
 static s8 NewGameBirchSpeech_ProcessGenderMenuInput(void);
 static void CreateNameMenu(u8 left, u8 top);
 static s8 NameMenuProcessInput(void);
@@ -261,13 +261,13 @@ u32 InitMainMenu(bool8 returningFromOptionsMenu)
                 | DISPCNT_OBJ_ON
                 | DISPCNT_WIN0_ON;
 
-    taskId = CreateTask(Task_MainMenuCheckSave, 0);
+    taskId = CreateTask(Task_MainMenuCheckSaveFile, 0);
     gTasks[taskId].tCurrItem = 0;
 
     return 0;
 }
 
-void Task_MainMenuCheckSave(u8 taskId)
+void Task_MainMenuCheckSaveFile(u8 taskId)
 {
     if (gPaletteFade.active)
         return;
@@ -284,10 +284,10 @@ void Task_MainMenuCheckSave(u8 taskId)
     {
     case SAVE_STATUS_OK:
         if (IsMysteryEventEnabled() == TRUE)
-            gTasks[taskId].tMenuType = HAS_MYSTERY_EVENT;
+            gTasks[taskId].tMenuType = HAS_MYSTERY_EVENTS;
         else
             gTasks[taskId].tMenuType = HAS_SAVED_GAME;
-        gTasks[taskId].func = Task_MainMenuCheckRtc;
+        gTasks[taskId].func = Task_MainMenuCheckBattery;
         break;
     case SAVE_STATUS_CORRUPT:
         Menu_DrawStdWindowFrame(2, 14, 27, 19);
@@ -295,7 +295,7 @@ void Task_MainMenuCheckSave(u8 taskId)
         REG_WIN0H = WIN_RANGE(17, 223);
         REG_WIN0V = WIN_RANGE(113, DISPLAY_HEIGHT - 1);
         gTasks[taskId].tMenuType = HAS_NO_SAVED_GAME;
-        gTasks[taskId].func = Task_MainMenuWaitForSaveErrorAck;
+        gTasks[taskId].func = Task_WaitForSaveFileErrorWindow;
         break;
     case SAVE_STATUS_ERROR:
         Menu_DrawStdWindowFrame(2, 14, 27, 19);
@@ -303,17 +303,17 @@ void Task_MainMenuCheckSave(u8 taskId)
         REG_WIN0H = WIN_RANGE(17, 223);
         REG_WIN0V = WIN_RANGE(113, DISPLAY_HEIGHT - 1);
         gTasks[taskId].tMenuType = HAS_SAVED_GAME;
-        gTasks[taskId].func = Task_MainMenuWaitForSaveErrorAck;
+        gTasks[taskId].func = Task_WaitForSaveFileErrorWindow;
 
         if (IsMysteryEventEnabled() == TRUE)
-            gTasks[taskId].tMenuType = HAS_MYSTERY_EVENT;
+            gTasks[taskId].tMenuType = HAS_MYSTERY_EVENTS;
         else
             gTasks[taskId].tMenuType = HAS_SAVED_GAME;
         break;
     case SAVE_STATUS_EMPTY:
     default:
         gTasks[taskId].tMenuType = HAS_NO_SAVED_GAME;
-        gTasks[taskId].func = Task_MainMenuCheckRtc;
+        gTasks[taskId].func = Task_MainMenuCheckBattery;
         break;
     case SAVE_STATUS_NO_FLASH:
         Menu_DrawStdWindowFrame(2, 14, 27, 19);
@@ -321,24 +321,24 @@ void Task_MainMenuCheckSave(u8 taskId)
         REG_WIN0H = WIN_RANGE(17, 223);
         REG_WIN0V = WIN_RANGE(113, DISPLAY_HEIGHT - 1);
         gTasks[taskId].tMenuType = HAS_NO_SAVED_GAME;
-        gTasks[taskId].func = Task_MainMenuWaitForSaveErrorAck;
+        gTasks[taskId].func = Task_WaitForSaveFileErrorWindow;
         return;
     }
 }
 
-void Task_MainMenuWaitForSaveErrorAck(u8 taskId)
+void Task_WaitForSaveFileErrorWindow(u8 taskId)
 {
     if (Menu_UpdateWindowText())
     {
         if (JOY_NEW(A_BUTTON))
         {
             Menu_EraseWindowRect(2, 14, 27, 19);
-            gTasks[taskId].func = Task_MainMenuCheckRtc;
+            gTasks[taskId].func = Task_MainMenuCheckBattery;
         }
     }
 }
 
-void Task_MainMenuCheckRtc(u8 taskId)
+void Task_MainMenuCheckBattery(u8 taskId)
 {
     if (!gPaletteFade.active)
     {
@@ -352,7 +352,7 @@ void Task_MainMenuCheckRtc(u8 taskId)
 
         if (!(RtcGetErrorStatus() & RTC_ERR_FLAG_MASK))
         {
-            gTasks[taskId].func = Task_MainMenuDraw;
+            gTasks[taskId].func = Task_DisplayMainMenu;
         }
         else
         {
@@ -360,24 +360,24 @@ void Task_MainMenuCheckRtc(u8 taskId)
             MenuPrintMessage(gText_BatteryRunDry, 3, 15);
             REG_WIN0H = WIN_RANGE(17, 223);
             REG_WIN0V = WIN_RANGE(113, DISPLAY_HEIGHT - 1);
-            gTasks[taskId].func = Task_MainMenuWaitForRtcErrorAck;
+            gTasks[taskId].func = Task_WaitForBatteryDryErrorWindow;
         }
     }
 }
 
-void Task_MainMenuWaitForRtcErrorAck(u8 taskId)
+void Task_WaitForBatteryDryErrorWindow(u8 taskId)
 {
     if (Menu_UpdateWindowText())
     {
         if (JOY_NEW(A_BUTTON))
         {
             Menu_EraseWindowRect(2, 14, 27, 19);
-            gTasks[taskId].func = Task_MainMenuDraw;
+            gTasks[taskId].func = Task_DisplayMainMenu;
         }
     }
 }
 
-void Task_MainMenuDraw(u8 taskId)
+void Task_DisplayMainMenu(u8 taskId)
 {
     u16 palette;
 
@@ -421,9 +421,9 @@ void Task_MainMenuDraw(u8 taskId)
             PrintMainMenuItem(gText_MainMenuNewGame, MENU_LEFT, MENU_TOP_WIN3);
             Menu_DrawStdWindowFrame(MENU_LEFT - 1, MENU_TOP_WIN4 - 1, MENU_LEFT + MENU_WIDTH, MENU_TOP_WIN4 + MENU_HEIGHT_WIN4);
             PrintMainMenuItem(gText_MainMenuOption, MENU_LEFT, MENU_TOP_WIN4);
-            PrintSaveFileInfo();
+            MainMenu_FormatSavegameText();
             break;
-        case HAS_MYSTERY_EVENT:
+        case HAS_MYSTERY_EVENTS:
             Menu_DrawStdWindowFrame(MENU_LEFT - 1, MENU_TOP_WIN2 - 1, MENU_LEFT + MENU_WIDTH, MENU_TOP_WIN2 + MENU_HEIGHT_WIN2);
             PrintMainMenuItem(gText_MainMenuContinue, MENU_LEFT, MENU_TOP_WIN2);
             Menu_DrawStdWindowFrame(MENU_LEFT - 1, MENU_TOP_WIN3 - 1, MENU_LEFT + MENU_WIDTH, MENU_TOP_WIN3 + MENU_HEIGHT_WIN3);
@@ -432,27 +432,27 @@ void Task_MainMenuDraw(u8 taskId)
             PrintMainMenuItem(gText_MainMenuMysteryEvents, MENU_LEFT, MENU_TOP_WIN4);
             Menu_DrawStdWindowFrame(MENU_LEFT - 1, MENU_TOP_WIN5 - 1, MENU_LEFT + MENU_WIDTH, MENU_TOP_WIN5 + MENU_HEIGHT_WIN5);
             PrintMainMenuItem(gText_MainMenuOption, MENU_LEFT, MENU_TOP_WIN5);
-            PrintSaveFileInfo();
+            MainMenu_FormatSavegameText();
             break;
         }
 
-        gTasks[taskId].func = Task_MainMenuHighlight;
+        gTasks[taskId].func = Task_HighlightSelectedMainMenuItem;
     }
 }
 
-void Task_MainMenuHighlight(u8 taskId)
+void Task_HighlightSelectedMainMenuItem(u8 taskId)
 {
-    HighlightCurrentMenuItem(gTasks[taskId].tMenuType, gTasks[taskId].tCurrItem);
-    gTasks[taskId].func = Task_MainMenuProcessKeyInput;
+    HighlightSelectedMainMenuItem(gTasks[taskId].tMenuType, gTasks[taskId].tCurrItem);
+    gTasks[taskId].func = Task_HandleMainMenuInput;
 }
 
-bool8 MainMenuProcessKeyInput(u8 taskId)
+bool8 HandleMainMenuInput(u8 taskId)
 {
     if (JOY_NEW(A_BUTTON))
     {
         PlaySE(SE_SELECT);
         BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
-        gTasks[taskId].func = Task_MainMenuPressedA;
+        gTasks[taskId].func = Task_HandleMainMenuAPressed;
     }
     else if (JOY_NEW(B_BUTTON))
     {
@@ -460,7 +460,7 @@ bool8 MainMenuProcessKeyInput(u8 taskId)
         BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_WHITEALPHA);
         REG_WIN0H = WIN_RANGE(0, DISPLAY_WIDTH);
         REG_WIN0V = WIN_RANGE(0, DISPLAY_HEIGHT);
-        gTasks[taskId].func = Task_MainMenuPressedB;
+        gTasks[taskId].func = Task_HandleMainMenuBPressed;
     }
     else
     {
@@ -475,7 +475,7 @@ bool8 MainMenuProcessKeyInput(u8 taskId)
         case HAS_SAVED_GAME:
             menuItemCount = 3;
             break;
-        case HAS_MYSTERY_EVENT:
+        case HAS_MYSTERY_EVENTS:
             menuItemCount = 4;
             break;
         }
@@ -501,14 +501,14 @@ bool8 MainMenuProcessKeyInput(u8 taskId)
     return FALSE;
 }
 
-void Task_MainMenuProcessKeyInput(u8 taskId)
+void Task_HandleMainMenuInput(u8 taskId)
 {
-    bool8 currentMenuItemChanged = MainMenuProcessKeyInput(taskId);
+    bool8 currentMenuItemChanged = HandleMainMenuInput(taskId);
     if (currentMenuItemChanged)
-        gTasks[taskId].func = Task_MainMenuHighlight;
+        gTasks[taskId].func = Task_HighlightSelectedMainMenuItem;
 }
 
-void Task_MainMenuPressedA(u8 taskId)
+void Task_HandleMainMenuAPressed(u8 taskId)
 {
     enum
     {
@@ -551,7 +551,7 @@ void Task_MainMenuPressedA(u8 taskId)
             break;
         }
         break;
-    case HAS_MYSTERY_EVENT:
+    case HAS_MYSTERY_EVENTS:
         switch (gTasks[taskId].tCurrItem)
         {
         case 0:
@@ -577,7 +577,7 @@ void Task_MainMenuPressedA(u8 taskId)
     default:
         gPlttBufferUnfaded[0] = RGB_BLACK;
         gPlttBufferFaded[0] = RGB_BLACK;
-        gTasks[taskId].func = Task_NewGameSpeech1;
+        gTasks[taskId].func = Task_NewGameBirchSpeech_Init;
         break;
     case ACTION_CONTINUE:
         gPlttBufferUnfaded[0] = RGB_BLACK;
@@ -597,7 +597,7 @@ void Task_MainMenuPressedA(u8 taskId)
     }
 }
 
-void Task_MainMenuPressedB(u8 taskId)
+void Task_HandleMainMenuBPressed(u8 taskId)
 {
     if (!gPaletteFade.active)
     {
@@ -609,7 +609,7 @@ void Task_MainMenuPressedB(u8 taskId)
 #undef tMenuType
 #undef tCurrItem
 
-void HighlightCurrentMenuItem(u8 menuType, u8 selectedMenuItem)
+void HighlightSelectedMainMenuItem(u8 menuType, u8 selectedMenuItem)
 {
     REG_WIN0H = MENU_WIN_HCOORDS;
 
@@ -643,7 +643,7 @@ void HighlightCurrentMenuItem(u8 menuType, u8 selectedMenuItem)
             break;
         }
         break;
-    case HAS_MYSTERY_EVENT:
+    case HAS_MYSTERY_EVENTS:
         switch (selectedMenuItem)
         {
         case 0:
@@ -681,21 +681,21 @@ void PrintMainMenuItem(const u8 *text, u8 left, u8 top)
     Menu_PrintText(buffer, left, top);
 }
 
-void PrintSaveFileInfo(void)
+void MainMenu_FormatSavegameText(void)
 {
-    PrintPlayerName();
-    PrintPokedexCount();
-    PrintPlayTime();
-    PrintBadgeCount();
+    MainMenu_FormatSavegamePlayer();
+    MainMenu_FormatSavegamePokedex();
+    MainMenu_FormatSavegameTime();
+    MainMenu_FormatSavegameBadges();
 }
 
-void PrintPlayerName(void)
+void MainMenu_FormatSavegamePlayer(void)
 {
     Menu_PrintText(gText_ContinueMenuPlayer, 2, 3);
     Menu_PrintText(gSaveBlock2.playerName, 9, 3);
 }
 
-void PrintPlayTime(void)
+void MainMenu_FormatSavegameTime(void)
 {
     u8 playTime[16];
     u8 alignedPlayTime[32];
@@ -713,7 +713,7 @@ void PrintPlayTime(void)
 #endif
 }
 
-void PrintPokedexCount(void)
+void MainMenu_FormatSavegamePokedex(void)
 {
     u8 buffer[16];
 
@@ -722,7 +722,7 @@ void PrintPokedexCount(void)
     Menu_PrintText(buffer, 9, 5);
 }
 
-void PrintBadgeCount(void)
+void MainMenu_FormatSavegameBadges(void)
 {
     u8 buffer[16];
 
@@ -745,7 +745,7 @@ void PrintBadgeCount(void)
 #define tBrendanSpriteId     data[10]
 #define tMaySpriteId         data[11]
 
-static void Task_NewGameSpeech1(u8 taskId)
+static void Task_NewGameBirchSpeech_Init(u8 taskId)
 {
     Text_LoadWindowTemplate(&gWindowTemplate_81E6C3C);
     InitMenuWindow((struct WindowTemplate *)&gMenuTextWindowTemplate);
@@ -768,7 +768,7 @@ static void Task_NewGameSpeech1(u8 taskId)
     REG_BG1CNT = BGCNT_PRIORITY(3) | BGCNT_CHARBASE(0) | BGCNT_SCREENBASE(7) | BGCNT_16COLOR | BGCNT_TXT256x256;
     REG_DISPCNT = DISPCNT_MODE_0 | DISPCNT_BG0_ON | DISPCNT_BG1_ON | DISPCNT_OBJ_ON | DISPCNT_OBJ_1D_MAP;
     gTasks[taskId].tBG1HOFS = 0;
-    gTasks[taskId].func = Task_NewGameSpeech2;
+    gTasks[taskId].func = Task_NewGameBirchSpeech_WaitToShowBirch;
     gTasks[taskId].tPlayerSpriteId = SPRITE_NONE;
     gTasks[taskId].data[3] = 0xFF;
     gTasks[taskId].tTimer = 216;  //Wait 3.6 seconds (216 frames) before starting speech
@@ -776,7 +776,7 @@ static void Task_NewGameSpeech1(u8 taskId)
     PlayBGM(MUS_ROUTE122);
 }
 
-static void Task_NewGameSpeech2(u8 taskId)
+static void Task_NewGameBirchSpeech_WaitToShowBirch(u8 taskId)
 {
     if (gTasks[taskId].tTimer != 0)
     {
@@ -791,14 +791,14 @@ static void Task_NewGameSpeech2(u8 taskId)
         gSprites[spriteId].y = 60;
         gSprites[spriteId].invisible = FALSE;
         gSprites[spriteId].oam.objMode = ST_OAM_OBJ_BLEND;
-        StartSpriteFadeIn(taskId, 10);
-        StartBackgroundFadeIn(taskId, 20);
+        NewGameBirchSpeech_StartFadeInTarget1OutTarget2(taskId, 10);
+        NewGameBirchSpeech_StartFadePlatformOut(taskId, 20);
         gTasks[taskId].tTimer = 80;
-        gTasks[taskId].func = Task_NewGameSpeech3;
+        gTasks[taskId].func = Task_NewGameBirchSpeech_WaitForSpriteFadeInWelcome;
     }
 }
 
-static void Task_NewGameSpeech3(u8 taskId)
+static void Task_NewGameBirchSpeech_WaitForSpriteFadeInWelcome(u8 taskId)
 {
     if (gTasks[taskId].tIsDoneFadingSprites)
     {
@@ -813,12 +813,12 @@ static void Task_NewGameSpeech3(u8 taskId)
             //"Hi! Sorry to keep you waiting...
             //...But everyone calls me the POKEMON PROFESSOR."
             MenuPrintMessage(gText_Birch_Welcome, 3, 14);
-            gTasks[taskId].func = Task_NewGameSpeech4;
+            gTasks[taskId].func = Task_NewGameBirchSpeech_ThisIsAPokemon;
         }
     }
 }
 
-static void Task_NewGameSpeech4(u8 taskId)
+static void Task_NewGameBirchSpeech_ThisIsAPokemon(u8 taskId)
 {
     if (!gPaletteFade.active && BirchSpeechUpdateWindowText())
     {
@@ -831,10 +831,10 @@ static void Task_NewGameSpeech4(u8 taskId)
 static void Task_NewGameSpeech5(u8 taskId)
 {
     if (BirchSpeechUpdateWindowText())
-        gTasks[taskId].func = Task_NewGameSpeech6;
+        gTasks[taskId].func = Task_NewGameBirchSpeech_InitPokeBall;
 }
 
-static void Task_NewGameSpeech6(u8 taskId)
+static void Task_NewGameBirchSpeech_InitPokeBall(u8 taskId)
 {
     u8 spriteId = gTasks[taskId].tAzurillSpriteId;
 
@@ -843,11 +843,11 @@ static void Task_NewGameSpeech6(u8 taskId)
     gSprites[spriteId].invisible = FALSE;
     gSprites[spriteId].data[0] = 0;
     CreatePokeballSpriteToReleaseMon(spriteId, gSprites[spriteId].oam.paletteNum, 0x70, 0x3A, 0, 0, 0x20, PALETTES_BG);
-    gTasks[taskId].func = Task_NewGameSpeech7;
+    gTasks[taskId].func = Task_NewGameBirchSpeech_WaitForAzurill;
     gTasks[taskId].tTimer = 0;
 }
 
-static void Task_NewGameSpeech7(u8 taskId)
+static void Task_NewGameBirchSpeech_WaitForAzurill(u8 taskId)
 {
     if (IsCryFinished())
     {
@@ -855,7 +855,7 @@ static void Task_NewGameSpeech7(u8 taskId)
         if (gTasks[taskId].tTimer > 95)
         {
             Menu_SetText(gSystemText_NewPara);
-            gTasks[taskId].func = Task_NewGameSpeech8;
+            gTasks[taskId].func = Task_NewGameBirchSpeech_MainSpeech;
         }
     }
 
@@ -868,43 +868,43 @@ static void Task_NewGameSpeech7(u8 taskId)
     }
 }
 
-static void Task_NewGameSpeech8(u8 taskId)
+static void Task_NewGameBirchSpeech_MainSpeech(u8 taskId)
 {
     if (BirchSpeechUpdateWindowText())
     {
         //"This world is widely inhabited by POKEMON...
         //...That's what I do."
         MenuPrintMessage(gText_Birch_MainSpeech, 3, 14);
-        gTasks[taskId].func = Task_NewGameSpeech9;
+        gTasks[taskId].func = Task_NewGameBirchSpeech_AndYouAre;
     }
 }
 
-static void Task_NewGameSpeech9(u8 taskId)
+static void Task_NewGameBirchSpeech_AndYouAre(u8 taskId)
 {
     if (BirchSpeechUpdateWindowText())
     {
         Menu_DrawStdWindowFrame(2, 13, 27, 18);
         //"And you are?"
         MenuPrintMessage(gText_Birch_AndYouAre, 3, 14);
-        gTasks[taskId].func = Task_NewGameSpeech10;
+        gTasks[taskId].func = Task_NewGameBirchSpeech_StartBirchAzurillPlatformFade;
     }
 }
 
-static void Task_NewGameSpeech10(u8 taskId)
+static void Task_NewGameBirchSpeech_StartBirchAzurillPlatformFade(u8 taskId)
 {
     if (BirchSpeechUpdateWindowText())
     {
         gSprites[gTasks[taskId].tBirchSpriteId].oam.objMode = ST_OAM_OBJ_BLEND;
         gSprites[gTasks[taskId].tAzurillSpriteId].oam.objMode = ST_OAM_OBJ_BLEND;
-        StartSpriteFadeOut(taskId, 2);
-        StartBackgroundFadeOut(taskId, 1);
+        NewGameBirchSpeech_StartFadeOutTarget1InTarget2(taskId, 2);
+        NewGameBirchSpeech_StartFadePlatformIn(taskId, 1);
         gTasks[taskId].tTimer = 64;
-        gTasks[taskId].func = Task_NewGameSpeech11;
+        gTasks[taskId].func = Task_NewGameBirchSpeech_SlidePlatformAway;
     }
 }
 
 //Slide platform away to the right
-static void Task_NewGameSpeech11(u8 taskId)
+static void Task_NewGameBirchSpeech_SlidePlatformAway(u8 taskId)
 {
     if (gTasks[taskId].tBG1HOFS != -60)
     {
@@ -914,11 +914,11 @@ static void Task_NewGameSpeech11(u8 taskId)
     else
     {
         gTasks[taskId].tBG1HOFS = -60;
-        gTasks[taskId].func = Task_NewGameSpeech12;
+        gTasks[taskId].func = Task_NewGameBirchSpeech_StartPlayerFadeIn;
     }
 }
 
-static void Task_NewGameSpeech12(u8 taskId)
+static void Task_NewGameBirchSpeech_StartPlayerFadeIn(u8 taskId)
 {
     if (gTasks[taskId].tIsDoneFadingSprites)
     {
@@ -941,8 +941,8 @@ static void Task_NewGameSpeech12(u8 taskId)
             gSprites[spriteId].oam.objMode = ST_OAM_OBJ_BLEND;
             gTasks[taskId].tPlayerSpriteId = spriteId;
             gTasks[taskId].tPlayerGender = MALE;
-            StartSpriteFadeIn(taskId, 2);
-            StartBackgroundFadeIn(taskId, 1);
+            NewGameBirchSpeech_StartFadeInTarget1OutTarget2(taskId, 2);
+            NewGameBirchSpeech_StartFadePlatformOut(taskId, 1);
             gTasks[taskId].func = Task_NewGameBirchSpeech_WaitForPlayerFadeIn;
         }
     }
@@ -953,29 +953,29 @@ static void Task_NewGameBirchSpeech_WaitForPlayerFadeIn(u8 taskId)
     if (gTasks[taskId].tIsDoneFadingSprites)
     {
         gSprites[gTasks[taskId].tPlayerSpriteId].oam.objMode = ST_OAM_OBJ_NORMAL;
-        gTasks[taskId].func = Task_NewGameSpeech14;
+        gTasks[taskId].func = Task_NewGameBirchSpeech_BoyOrGirl;
     }
 }
 
-static void Task_NewGameSpeech14(u8 taskId)
+static void Task_NewGameBirchSpeech_BoyOrGirl(u8 taskId)
 {
     Menu_DrawStdWindowFrame(2, 13, 27, 18);
     //"Are you a boy? Or are you a girl?"
     MenuPrintMessage(gText_Birch_BoyOrGirl, 3, 14);
-    gTasks[taskId].func = Task_NewGameSpeech15;
+    gTasks[taskId].func = Task_NewGameBirchSpeech_WaitToShowGenderMenu;
 }
 
-static void Task_NewGameSpeech15(u8 taskId)
+static void Task_NewGameBirchSpeech_WaitToShowGenderMenu(u8 taskId)
 {
     if (BirchSpeechUpdateWindowText())
     {
-        CreateGenderMenu(2, 4);
-        gTasks[taskId].func = Task_NewGameSpeech16;
+        NewGameBirchSpeech_ShowGenderMenu(2, 4);
+        gTasks[taskId].func = Task_NewGameBirchSpeech_ChooseGender;
     }
 }
 
 //Process gender menu
-static void Task_NewGameSpeech16(u8 taskId)
+static void Task_NewGameBirchSpeech_ChooseGender(u8 taskId)
 {
     u8 cursorPos;
 
@@ -986,14 +986,14 @@ static void Task_NewGameSpeech16(u8 taskId)
         PlaySE(SE_SELECT);
         gSaveBlock2.playerGender = MALE;
         Menu_EraseWindowRect(2, 4, 8, 9);
-        gTasks[taskId].func = Task_NewGameSpeech19;
+        gTasks[taskId].func = Task_NewGameBirchSpeech_WhatsYourName;
         break;
     case FEMALE:
         Menu_DestroyCursor();
         PlaySE(SE_SELECT);
         gSaveBlock2.playerGender = FEMALE;
         Menu_EraseWindowRect(2, 4, 8, 9);
-        gTasks[taskId].func = Task_NewGameSpeech19;
+        gTasks[taskId].func = Task_NewGameBirchSpeech_WhatsYourName;
         break;
     }
 
@@ -1004,13 +1004,13 @@ static void Task_NewGameSpeech16(u8 taskId)
         //Menu selection changed. Slide Brendan or May out and slide the other in
         gTasks[taskId].tPlayerGender = cursorPos;
         gSprites[gTasks[taskId].tPlayerSpriteId].oam.objMode = ST_OAM_OBJ_BLEND;
-        StartSpriteFadeOut(taskId, 0);
-        gTasks[taskId].func = Task_NewGameSpeech17;
+        NewGameBirchSpeech_StartFadeOutTarget1InTarget2(taskId, 0);
+        gTasks[taskId].func = Task_NewGameBirchSpeech_SlideOutOldGenderSprite;
     }
 }
 
 //Slide old trainer sprite off right of screen
-static void Task_NewGameSpeech17(u8 taskId)
+static void Task_NewGameBirchSpeech_SlideOutOldGenderSprite(u8 taskId)
 {
     u8 spriteId = gTasks[taskId].tPlayerSpriteId;
 
@@ -1032,7 +1032,7 @@ static void Task_NewGameSpeech17(u8 taskId)
         gSprites[spriteId].invisible = FALSE;
         gTasks[taskId].tPlayerSpriteId = spriteId;
         gSprites[spriteId].oam.objMode = ST_OAM_OBJ_BLEND;
-        StartSpriteFadeIn(taskId, 0);
+        NewGameBirchSpeech_StartFadeInTarget1OutTarget2(taskId, 0);
         gTasks[taskId].func = Task_NewGameBirchSpeech_SlideInNewGenderSprite;
     }
 }
@@ -1052,20 +1052,20 @@ static void Task_NewGameBirchSpeech_SlideInNewGenderSprite(u8 taskId)
         if (gTasks[taskId].tIsDoneFadingSprites)
         {
             gSprites[spriteId].oam.objMode = ST_OAM_OBJ_NORMAL;
-            gTasks[taskId].func = Task_NewGameSpeech16; //Go back to gender menu
+            gTasks[taskId].func = Task_NewGameBirchSpeech_ChooseGender; //Go back to gender menu
         }
     }
 }
 
-static void Task_NewGameSpeech19(u8 taskId)
+static void Task_NewGameBirchSpeech_WhatsYourName(u8 taskId)
 {
     Menu_DrawStdWindowFrame(2, 13, 27, 18);
     //"All right. What's your name?"
     MenuPrintMessage(gText_Birch_WhatsYourName, 3, 14);
-    gTasks[taskId].func = Task_NewGameSpeech20;
+    gTasks[taskId].func = Task_NewGameBirchSpeech_WaitForWhatsYourNameToPrint;
 }
 
-static void Task_NewGameSpeech20(u8 taskId)
+static void Task_NewGameBirchSpeech_WaitForWhatsYourNameToPrint(u8 taskId)
 {
     if (BirchSpeechUpdateWindowText())
     {
@@ -1089,52 +1089,52 @@ static void Task_NewGameSpeech21(u8 taskId)
         PlaySE(SE_SELECT);
         Menu_EraseWindowRect(2, 1, 22, 12);
         SetPresetPlayerName(selection);
-        gTasks[taskId].func = Task_NewGameSpeech23;
+        gTasks[taskId].func = Task_NewGameBirchSpeech_SoItsPlayerName;
         break;
     case 0:     //NEW NAME
         PlaySE(SE_SELECT);
         BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
-        gTasks[taskId].func = Task_NewGameSpeech22;
+        gTasks[taskId].func = Task_NewGameBirchSpeech_StartNamingScreen;
         break;
     case MENU_B_PRESSED:    //B button
         Menu_DestroyCursor();
         PlaySE(SE_SELECT);
         Menu_EraseWindowRect(2, 1, 22, 12);
-        gTasks[taskId].func = Task_NewGameSpeech14;     //Go back to gender menu
+        gTasks[taskId].func = Task_NewGameBirchSpeech_BoyOrGirl;     //Go back to gender menu
         break;
     }
 }
 
 //Open naming screen
-static void Task_NewGameSpeech22(u8 taskId)
+static void Task_NewGameBirchSpeech_StartNamingScreen(u8 taskId)
 {
     if (!gPaletteFade.active)
     {
         SetPresetPlayerName(1);
-        DoNamingScreen(NAMING_SCREEN_PLAYER, gSaveBlock2.playerName, gSaveBlock2.playerGender, 0, 0, CB_ContinueNewGameSpeechPart2);
+        DoNamingScreen(NAMING_SCREEN_PLAYER, gSaveBlock2.playerName, gSaveBlock2.playerGender, 0, 0, CB2_NewGameBirchSpeech_ReturnFromNamingScreen);
     }
 }
 
-static void Task_NewGameSpeech23(u8 taskId)
+static void Task_NewGameBirchSpeech_SoItsPlayerName(u8 taskId)
 {
     Menu_DrawStdWindowFrame(2, 13, 27, 18);
     //"So it's (PLAYER)?"
     StringExpandPlaceholders(gStringVar4, gText_Birch_SoItsPlayer);
     MenuPrintMessage(gStringVar4, 3, 14);
-    gTasks[taskId].func = Task_NewGameSpeech24;
+    gTasks[taskId].func = Task_NewGameBirchSpeech_CreateNameYesNo;
 }
 
-static void Task_NewGameSpeech24(u8 taskId)
+static void Task_NewGameBirchSpeech_CreateNameYesNo(u8 taskId)
 {
     if (BirchSpeechUpdateWindowText())
     {
         DisplayYesNoMenu(2, 1, 1);
-        gTasks[taskId].func = Task_NewGameSpeech25;
+        gTasks[taskId].func = Task_NewGameBirchSpeech_ProcessNameYesNoMenu;
     }
 }
 
 //Handle yes/no menu selection
-static void Task_NewGameSpeech25(u8 taskId)
+static void Task_NewGameBirchSpeech_ProcessNameYesNoMenu(u8 taskId)
 {
     switch (Menu_ProcessInputNoWrap_())
     {
@@ -1142,20 +1142,20 @@ static void Task_NewGameSpeech25(u8 taskId)
         PlaySE(SE_SELECT);
         Menu_EraseWindowRect(2, 1, 8, 7);
         gSprites[gTasks[taskId].tPlayerSpriteId].oam.objMode = ST_OAM_OBJ_BLEND;
-        StartSpriteFadeOut(taskId, 2);
-        StartBackgroundFadeOut(taskId, 1);
-        gTasks[taskId].func = Task_NewGameSpeech26;     //Continue
+        NewGameBirchSpeech_StartFadeOutTarget1InTarget2(taskId, 2);
+        NewGameBirchSpeech_StartFadePlatformIn(taskId, 1);
+        gTasks[taskId].func = Task_NewGameBirchSpeech_SlidePlatformAway2;     //Continue
         break;
     case MENU_B_PRESSED:    //B button
     case 1:     //NO
         PlaySE(SE_SELECT);
         Menu_EraseWindowRect(2, 1, 8, 7);
-        gTasks[taskId].func = Task_NewGameSpeech14;     //Go back to gender menu
+        gTasks[taskId].func = Task_NewGameBirchSpeech_BoyOrGirl;     //Go back to gender menu
         break;
     }
 }
 
-static void Task_NewGameSpeech26(u8 taskId)
+static void Task_NewGameBirchSpeech_SlidePlatformAway2(u8 taskId)
 {
     if (gTasks[taskId].tBG1HOFS)
     {
@@ -1164,11 +1164,11 @@ static void Task_NewGameSpeech26(u8 taskId)
     }
     else
     {
-        gTasks[taskId].func = Task_NewGameSpeech27;
+        gTasks[taskId].func = Task_NewGameBirchSpeech_ReshowBirchAzurill;
     }
 }
 
-static void Task_NewGameSpeech27(u8 taskId)
+static void Task_NewGameBirchSpeech_ReshowBirchAzurill(u8 taskId)
 {
     if (gTasks[taskId].tIsDoneFadingSprites)
     {
@@ -1192,18 +1192,18 @@ static void Task_NewGameSpeech27(u8 taskId)
         gSprites[spriteId].invisible = FALSE;
         gSprites[spriteId].oam.objMode = ST_OAM_OBJ_BLEND;
 
-        StartSpriteFadeIn(taskId, 2);
-        StartBackgroundFadeIn(taskId, 1);
+        NewGameBirchSpeech_StartFadeInTarget1OutTarget2(taskId, 2);
+        NewGameBirchSpeech_StartFadePlatformOut(taskId, 1);
         Menu_DrawStdWindowFrame(2, 13, 27, 18);
         StringExpandPlaceholders(gStringVar4, gText_Birch_YourePlayer);
         //"Ah, okay! You're (PLAYER) who's moving...
         //...I get it now!"
         MenuPrintMessage(gStringVar4, 3, 14);
-        gTasks[taskId].func = Task_NewGameSpeech28;
+        gTasks[taskId].func = Task_NewGameBirchSpeech_WaitForSpriteFadeInAndTextPrinter;
     }
 }
 
-static void Task_NewGameSpeech28(u8 taskId)
+static void Task_NewGameBirchSpeech_WaitForSpriteFadeInAndTextPrinter(u8 taskId)
 {
     if (gTasks[taskId].tIsDoneFadingSprites)
     {
@@ -1223,15 +1223,15 @@ static void Task_NewGameSpeech28(u8 taskId)
             spriteId = gTasks[taskId].tAzurillSpriteId;
             gSprites[spriteId].oam.objMode = ST_OAM_OBJ_BLEND;
 
-            StartSpriteFadeOut(taskId, 2);
-            StartBackgroundFadeOut(taskId, 1);
+            NewGameBirchSpeech_StartFadeOutTarget1InTarget2(taskId, 2);
+            NewGameBirchSpeech_StartFadePlatformIn(taskId, 1);
             gTasks[taskId].tTimer = 64;
-            gTasks[taskId].func = Task_NewGameSpeech29;
+            gTasks[taskId].func = Task_NewGameBirchSpeech_AreYouReady;
         }
     }
 }
 
-static void Task_NewGameSpeech29(u8 taskId)
+static void Task_NewGameBirchSpeech_AreYouReady(u8 taskId)
 {
     if (gTasks[taskId].tIsDoneFadingSprites)
     {
@@ -1262,16 +1262,16 @@ static void Task_NewGameSpeech29(u8 taskId)
             gSprites[spriteId].oam.objMode = ST_OAM_OBJ_BLEND;
             gTasks[taskId].tPlayerSpriteId = spriteId;
 
-            StartSpriteFadeIn(taskId, 2);
-            StartBackgroundFadeIn(taskId, 1);
+            NewGameBirchSpeech_StartFadeInTarget1OutTarget2(taskId, 2);
+            NewGameBirchSpeech_StartFadePlatformOut(taskId, 1);
             Menu_DrawStdWindowFrame(2, 13, 27, 18);
             MenuPrintMessage(gText_Birch_AreYouReady, 3, 14);
-            gTasks[taskId].func = Task_NewGameSpeech30;
+            gTasks[taskId].func = Task_NewGameBirchSpeech_ShrinkPlayer;
         }
     }
 }
 
-static void Task_NewGameSpeech30(u8 taskId)
+static void Task_NewGameBirchSpeech_ShrinkPlayer(u8 taskId)
 {
     if (gTasks[taskId].tIsDoneFadingSprites)
     {
@@ -1302,10 +1302,10 @@ static void Task_NewGameBirchSpeech_WaitForPlayerShrink(u8 taskId)
     u8 spriteId = gTasks[taskId].tPlayerSpriteId;
 
     if (gSprites[spriteId].affineAnimEnded)
-        gTasks[taskId].func = Task_NewGameSpeech32;
+        gTasks[taskId].func = Task_NewGameBirchSpeech_FadePlayerToWhite;
 }
 
-static void Task_NewGameSpeech32(u8 taskId)
+static void Task_NewGameBirchSpeech_FadePlayerToWhite(u8 taskId)
 {
     if (!gPaletteFade.active)
     {
@@ -1313,11 +1313,11 @@ static void Task_NewGameSpeech32(u8 taskId)
         gSprites[spriteId].callback = SpriteCB_Null;
         REG_DISPCNT = DISPCNT_MODE_0 | DISPCNT_OBJ_1D_MAP | DISPCNT_OBJ_ON;
         BeginNormalPaletteFade(PALETTES_OBJECTS, 0, 0, 16, RGB_WHITEALPHA);
-        gTasks[taskId].func = Task_NewGameSpeech33;
+        gTasks[taskId].func = Task_NewGameBirchSpeech_Cleanup;
     }
 }
 
-static void Task_NewGameSpeech33(u8 taskId)
+static void Task_NewGameBirchSpeech_Cleanup(u8 taskId)
 {
     if (!gPaletteFade.active)
     {
@@ -1329,7 +1329,7 @@ static void Task_NewGameSpeech33(u8 taskId)
 
 // Re-initializes graphics state after running the naming screen
 // and continues the new game speech
-void CB_ContinueNewGameSpeechPart2(void)
+void CB2_NewGameBirchSpeech_ReturnFromNamingScreen(void)
 {
     u8 taskId;
     u8 spriteId;
@@ -1361,7 +1361,7 @@ void CB_ContinueNewGameSpeechPart2(void)
 
     ResetTasks();
 
-    taskId = CreateTask(Task_NewGameSpeech23, 0);
+    taskId = CreateTask(Task_NewGameBirchSpeech_SoItsPlayerName, 0);
 
     gTasks[taskId].tBG1HOFS = -60;
 
@@ -1425,7 +1425,7 @@ void SpriteCB_MovePlayerDownWhileShrinking(struct Sprite *sprite)
     sprite->data[0] = y;
 }
 
-u8 CreateAzurillSprite(u8 x, u8 y)
+u8 NewGameBirchSpeech_CreateAzurillSprite(u8 x, u8 y)
 {
     DecompressPicFromTable_2(
         &gMonFrontPicTable[SPECIES_AZURILL],
@@ -1449,7 +1449,7 @@ void AddBirchSpeechObjects(u8 taskId)
     gSprites[spriteId].invisible = TRUE;
     gTasks[taskId].tBirchSpriteId = spriteId;
 
-    spriteId = CreateAzurillSprite(0x68, 0x48);
+    spriteId = NewGameBirchSpeech_CreateAzurillSprite(0x68, 0x48);
     gSprites[spriteId].callback = SpriteCB_Null;
     gSprites[spriteId].oam.priority = 0;
     gSprites[spriteId].invisible = TRUE;
@@ -1489,7 +1489,7 @@ void AddBirchSpeechObjects(u8 taskId)
 #define tDelay       data[3]
 #define tDelayTimer  data[4]
 
-static void Task_SpriteFadeOut(u8 taskId)
+static void Task_NewGameBirchSpeech_FadeOutTarget1InTarget2(u8 taskId)
 {
     if (gTasks[taskId].tAlphaCoeff1 == 0)
     {
@@ -1513,7 +1513,7 @@ static void Task_SpriteFadeOut(u8 taskId)
 }
 
 //Launches a helper task to fade out sprites
-static void StartSpriteFadeOut(u8 taskId, u8 delay)
+static void NewGameBirchSpeech_StartFadeOutTarget1InTarget2(u8 taskId, u8 delay)
 {
     u8 newTaskId;
 
@@ -1521,7 +1521,7 @@ static void StartSpriteFadeOut(u8 taskId, u8 delay)
     REG_BLDALPHA = BLDALPHA_BLEND(16, 0);
     REG_BLDY = 0;
     gTasks[taskId].tIsDoneFadingSprites = FALSE;
-    newTaskId = CreateTask(Task_SpriteFadeOut, 0);
+    newTaskId = CreateTask(Task_NewGameBirchSpeech_FadeOutTarget1InTarget2, 0);
 
     gTasks[newTaskId].tMainTask = taskId;
     gTasks[newTaskId].tAlphaCoeff1 = 16;
@@ -1530,7 +1530,7 @@ static void StartSpriteFadeOut(u8 taskId, u8 delay)
     gTasks[newTaskId].tDelayTimer = delay;
 }
 
-static void Task_SpriteFadeIn(u8 taskId)
+static void Task_NewGameBirchSpeech_FadeInTarget1OutTarget2(u8 taskId)
 {
     if (gTasks[taskId].tAlphaCoeff1 == 16)
     {
@@ -1551,7 +1551,7 @@ static void Task_SpriteFadeIn(u8 taskId)
 }
 
 //Launches a helper task to fade in sprites
-static void StartSpriteFadeIn(u8 taskId, u8 delay)
+static void NewGameBirchSpeech_StartFadeInTarget1OutTarget2(u8 taskId, u8 delay)
 {
     u8 newTaskId;
 
@@ -1559,7 +1559,7 @@ static void StartSpriteFadeIn(u8 taskId, u8 delay)
     REG_BLDALPHA = BLDALPHA_BLEND(0, 16);
     REG_BLDY = 0;
     gTasks[taskId].tIsDoneFadingSprites = FALSE;
-    newTaskId = CreateTask(Task_SpriteFadeIn, 0);
+    newTaskId = CreateTask(Task_NewGameBirchSpeech_FadeInTarget1OutTarget2, 0);
 
     gTasks[newTaskId].tMainTask = taskId;
     gTasks[newTaskId].tAlphaCoeff1 = 0;
@@ -1583,7 +1583,7 @@ static void StartSpriteFadeIn(u8 taskId, u8 delay)
 #define tDelay       data[3]
 #define tDelayTimer  data[4]
 
-static void HandleFloorShadowFadeOut(u8 taskId)
+static void Task_NewGameBirchSpeech_FadePlatformIn(u8 taskId)
 {
     if (gTasks[taskId].tDelayBefore)
         gTasks[taskId].tDelayBefore--;
@@ -1606,9 +1606,9 @@ static void HandleFloorShadowFadeOut(u8 taskId)
 }
 
 //Launches a helper task to fade out the background
-static void StartBackgroundFadeOut(u8 taskId, u8 delay)
+static void NewGameBirchSpeech_StartFadePlatformIn(u8 taskId, u8 delay)
 {
-    u8 newTaskId = CreateTask(HandleFloorShadowFadeOut, 0);
+    u8 newTaskId = CreateTask(Task_NewGameBirchSpeech_FadePlatformIn, 0);
     gTasks[newTaskId].tMainTask = taskId;
     gTasks[newTaskId].tPalIndex = 0;
     gTasks[newTaskId].tDelayBefore = 8;
@@ -1616,7 +1616,7 @@ static void StartBackgroundFadeOut(u8 taskId, u8 delay)
     gTasks[newTaskId].tDelayTimer = delay;
 }
 
-static void HandleFloorShadowFadeIn(u8 taskId)
+static void Task_NewGameBirchSpeech_FadePlatformOut(u8 taskId)
 {
     if (gTasks[taskId].tDelayBefore)
         gTasks[taskId].tDelayBefore--;
@@ -1639,9 +1639,9 @@ static void HandleFloorShadowFadeIn(u8 taskId)
 }
 
 //Launches a helper task to fade in the background
-static void StartBackgroundFadeIn(u8 taskId, u8 delay)
+static void NewGameBirchSpeech_StartFadePlatformOut(u8 taskId, u8 delay)
 {
-    u8 newTaskId = CreateTask(HandleFloorShadowFadeIn, 0);
+    u8 newTaskId = CreateTask(Task_NewGameBirchSpeech_FadePlatformOut, 0);
     gTasks[newTaskId].tMainTask = taskId;
     gTasks[newTaskId].tPalIndex = 8;
     gTasks[newTaskId].tDelayBefore = 8;
@@ -1655,7 +1655,7 @@ static void StartBackgroundFadeIn(u8 taskId, u8 delay)
 #undef tDelay
 #undef tDelayTimer
 
-static void CreateGenderMenu(u8 left, u8 top)
+static void NewGameBirchSpeech_ShowGenderMenu(u8 left, u8 top)
 {
     u8 menuLeft, menuTop;
     Menu_DrawStdWindowFrame(left, top, left + 6, top + 5);
