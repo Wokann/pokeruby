@@ -23,11 +23,11 @@
 #include "text.h"
 #include "ewram.h"
 EWRAM_DATA u8 gBattlePartyCurrentOrder[PARTY_SIZE / 2] = {};
-EWRAM_DATA u8 gUnknown_02038473 = PARTY_ACTION_CHOOSE_MON;
+EWRAM_DATA u8 gBattlePartyMenuAction = PARTY_ACTION_CHOOSE_MON;
 
 extern u8 gUnknown_0202E8F4;
 extern u8 gPartyMenuMessage_IsPrinting;
-extern void (*gPokemonItemUseCallback)();  //don't know types yet
+extern void (*gPokemonItemUseCallback)(u8 taskId, u16 itemId, TaskFunc taskFunc);
 
 static void BufferBattlePartyOrder(u8[PARTY_SIZE / 2], u8);
 static void BufferBattlePartyOrderBySide(u8[PARTY_SIZE / 2], u8, u32);
@@ -36,7 +36,7 @@ static void Task_ClosePartyMenu(u8);
 static void Task_ClosePartyMenuAndSetCB2(u8);
 static void Task_80952E4(u8);
 static void Task_8095330(u8);
-static void Task_809538C(void);
+static void CB2_InitBattlePartyMenuFromSummaryScreen(void);
 static void Task_HandlePopupMenuInput(u8);
 static void Task_BattlePartyMenuSummary(u8 taskId);
 static void Task_BattlePartyMenuShift(u8 taskId);
@@ -340,7 +340,7 @@ static void UNUSED SwitchAliveMonIntoLeadSlot(void)
 void OpenPartyMenuInBattle(u8 partyAction)
 {
     gPaletteFade.bufferTransferDisabled = TRUE;
-    gUnknown_02038473 = partyAction;
+    gBattlePartyMenuAction = partyAction;
     ReshowBattleScreenDummy();
     UpdatePartyToBattleOrder();
     OpenPartyMenu(PARTY_MENU_TYPE_IN_BATTLE, 0xFF);
@@ -434,7 +434,7 @@ bool8 SetUpBattlePartyMenu(void)
             ePartyMenu2.pmMonIndex++;
         break;
     case 10:
-        if (gUnknown_02038473 == PARTY_ACTION_USE_ITEM)
+        if (gBattlePartyMenuAction == PARTY_ACTION_USE_ITEM)
         {
             if (GetItemEffectType(gSpecialVar_ItemId) == ITEM_EFFECT_SACRED_ASH)
                 ePartyMenu2.promptTextId = PARTY_MSG_NONE;
@@ -450,7 +450,7 @@ static void sub_8095050(u8 a, u8 b)
 {
     if (!GetMonData(&gPlayerParty[b], MON_DATA_IS_EGG))
     {
-        if (gUnknown_02038473 == PARTY_ACTION_SEND_OUT)
+        if (gBattlePartyMenuAction == PARTY_ACTION_SEND_OUT)
         {
             gTasks[ePartyMenu2.menuHandlerTaskId].data[4] = ACTIONS_SEND_OUT;
             gTasks[ePartyMenu2.menuHandlerTaskId].data[5] = ACTIONS_SEND_OUT;
@@ -474,7 +474,7 @@ void HandleBattlePartyMenu(u8 taskId)
 {
     if (!gPaletteFade.active)
     {
-        if (gUnknown_02038473 == PARTY_ACTION_USE_ITEM && GetItemEffectType(gSpecialVar_ItemId) == ITEM_EFFECT_SACRED_ASH)
+        if (gBattlePartyMenuAction == PARTY_ACTION_USE_ITEM && GetItemEffectType(gSpecialVar_ItemId) == ITEM_EFFECT_SACRED_ASH)
         {
             gPokemonItemUseCallback(taskId, gSpecialVar_ItemId, Task_80952E4);
             return;
@@ -483,7 +483,7 @@ void HandleBattlePartyMenu(u8 taskId)
         switch (HandleDefaultPartyMenuInput(taskId))
         {
         case A_BUTTON:
-            if (gUnknown_02038473 == PARTY_ACTION_USE_ITEM)
+            if (gBattlePartyMenuAction == PARTY_ACTION_USE_ITEM)
             {
                 if (GetMonData(&gPlayerParty[GetCursorSelectionMonId(taskId)], MON_DATA_IS_EGG))
                     PlaySE(SE_FAILURE);
@@ -502,12 +502,12 @@ void HandleBattlePartyMenu(u8 taskId)
             }
             break;
         case B_BUTTON:
-            if (gUnknown_02038473 == PARTY_ACTION_SEND_OUT)
+            if (gBattlePartyMenuAction == PARTY_ACTION_SEND_OUT)
                 PlaySE(SE_FAILURE);
             else
             {
                 PlaySE(SE_SELECT);
-                if (gUnknown_02038473 == PARTY_ACTION_USE_ITEM)
+                if (gBattlePartyMenuAction == PARTY_ACTION_USE_ITEM)
                 {
                     gUnknown_0202E8F4 = 0;
                     gTasks[taskId].func = Task_80952E4;
@@ -560,14 +560,14 @@ static void Task_8095330(u8 taskId)
     }
 }
 
-static void Task_809535C(void)
+static void CB2_ReturnToBattlePartyMenuFromSummaryScreen(void)
 {
     gPaletteFade.bufferTransferDisabled = TRUE;
     SetPartyMenuSettings(PARTY_MENU_TYPE_IN_BATTLE, 0xFF, HandleBattlePartyMenu, PARTY_MSG_DO_WHAT_WITH_MON);
-    SetMainCallback2(Task_809538C);
+    SetMainCallback2(CB2_InitBattlePartyMenuFromSummaryScreen);
 }
 
-static void Task_809538C(void)
+static void CB2_InitBattlePartyMenuFromSummaryScreen(void)
 {
     do
     {
@@ -628,7 +628,7 @@ static void Task_80954C0(u8 taskId)
         Task_BattlePartyMenuCancel(taskId);
 }
 
-static void Task_ShowSummaryScreen(u8 taskId)
+static void Task_ShowPokemonSummaryScreen(u8 taskId)
 {
     u8 partySelection = GetCursorSelectionMonId(taskId);
 
@@ -636,14 +636,14 @@ static void Task_ShowSummaryScreen(u8 taskId)
     {
         DestroyTask(taskId);
         ePartyMenu2.unk262 = 1;
-        ShowPokemonSummaryScreen(gPlayerParty, partySelection, gPlayerPartyCount - 1, Task_809535C, SUMMARY_MODE_LOCK_MOVES);
+        ShowPokemonSummaryScreen(gPlayerParty, partySelection, gPlayerPartyCount - 1, CB2_ReturnToBattlePartyMenuFromSummaryScreen, SUMMARY_MODE_LOCK_MOVES);
     }
 }
 
 static void Task_BattlePartyMenuSummary(u8 taskId)
 {
     GetCursorSelectionMonId(taskId);  //an unused variable was probably set with this.
-    gTasks[taskId].func = Task_ShowSummaryScreen;
+    gTasks[taskId].func = Task_ShowPokemonSummaryScreen;
     BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
 }
 
@@ -703,7 +703,7 @@ static void Task_BattlePartyMenuShift(u8 taskId)
         gTasks[taskId].func = Task_80954C0;
         return;
     }
-    if (gUnknown_02038473 == PARTY_ACTION_ABILITY_PREVENTS)
+    if (gBattlePartyMenuAction == PARTY_ACTION_ABILITY_PREVENTS)
     {
         PartyMenuEraseMsgBoxAndFrame();
         SetMonPreventsSwitchingString();
@@ -711,7 +711,7 @@ static void Task_BattlePartyMenuShift(u8 taskId)
         gTasks[taskId].func = Task_80954C0;
         return;
     }
-    if (gUnknown_02038473 == PARTY_ACTION_CANT_SWITCH)
+    if (gBattlePartyMenuAction == PARTY_ACTION_CANT_SWITCH)
     {
         u8 currBattler = gBattlerInMenuId;
 
