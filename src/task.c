@@ -62,7 +62,7 @@ static void InsertTask(u8 newTaskId)
 
     if (taskId == NUM_TASKS)
     {
-        // The task system inserts from the top downwards starting from the end (0xFF) to 0. If FindFirstActiveTask returned the value equivalent to ACTIVE_SENTINEL, it means it is the only task because it searched the entire queue.
+        // The new task is the only task.
         gTasks[newTaskId].prev = HEAD_SENTINEL;
         gTasks[newTaskId].next = TAIL_SENTINEL;
         return;
@@ -77,11 +77,11 @@ static void InsertTask(u8 newTaskId)
             gTasks[newTaskId].prev = gTasks[taskId].prev;
             gTasks[newTaskId].next = taskId;
             if (gTasks[taskId].prev != HEAD_SENTINEL)
-                gTasks[gTasks[taskId].prev].next = newTaskId; // as long as we are not at the end, insert the newTask appropriately.
+                gTasks[gTasks[taskId].prev].next = newTaskId;
             gTasks[taskId].prev = newTaskId;
             return;
         }
-        if (gTasks[taskId].next == TAIL_SENTINEL) // we did not find a space for the task, so overwrite the last task as it is the lowest priority.
+        if (gTasks[taskId].next == TAIL_SENTINEL)
         {
             // We've reached the end.
             gTasks[newTaskId].prev = taskId;
@@ -89,7 +89,7 @@ static void InsertTask(u8 newTaskId)
             gTasks[taskId].next = newTaskId;
             return;
         }
-        taskId = gTasks[taskId].next; // neither the priority was lower, nor the end. check the next task.
+        taskId = gTasks[taskId].next;
     }
 }
 
