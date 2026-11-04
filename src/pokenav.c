@@ -62,7 +62,7 @@ extern const u8 gPokenavConditionSearch2_Gfx[];
 extern const u16 gConditionGraphData_Pal[];
 extern const u8 gGraphData_Tilemap[];
 extern const u8 *const gPokenavCityMaps[][2];
-extern const u8 gRegionMapCityZoomTiles_Pal[];
+extern const u16 gRegionMapCityZoomTiles_Pal[];
 extern const u8 gRegionMapCityZoomTiles_Gfx[];
 extern const u16 gUnknown_083E003C[];
 extern const u8 *const gUnknown_083E31B0[];
@@ -904,9 +904,9 @@ bool8 sub_80EFF68(void)
     case 11:
         LoadPalette(gConditionGraphData_Pal, BG_PLTT_ID(3), PLTT_SIZE_4BPP);
         LoadPalette(gUnknownPalette_81E6692, BG_PLTT_ID(11), PLTT_SIZE_4BPP);
-        LoadPalette(&gPokenavCondition_Pal[2], BG_PLTT_ID(11) + 1, PLTT_SIZEOF(1));
-        LoadPalette(&gPokenavCondition_Pal[16], BG_PLTT_ID(11) + 5, PLTT_SIZEOF(1));
-        LoadPalette(&gPokenavCondition_Pal[30], BG_PLTT_ID(11) + 15, PLTT_SIZEOF(1));
+        LoadPalette(&gPokenavCondition_Pal[1], BG_PLTT_ID(11) + 1, PLTT_SIZEOF(1));
+        LoadPalette(&gPokenavCondition_Pal[8], BG_PLTT_ID(11) + 5, PLTT_SIZEOF(1));
+        LoadPalette(&gPokenavCondition_Pal[15], BG_PLTT_ID(11) + 15, PLTT_SIZEOF(1));
         ConditionGraph_InitWindow();
         break;
     case 12:
@@ -1759,9 +1759,9 @@ bool8 sub_80F1778(void)
     case 7:
         LoadPalette(gConditionGraphData_Pal, BG_PLTT_ID(3), PLTT_SIZE_4BPP);
         LoadPalette(gUnknownPalette_81E6692, BG_PLTT_ID(11), PLTT_SIZE_4BPP);
-        LoadPalette(&gPokenavCondition_Pal[2], BG_PLTT_ID(11) + 1, PLTT_SIZEOF(1));
-        LoadPalette(&gPokenavCondition_Pal[16], BG_PLTT_ID(11) + 5, PLTT_SIZEOF(1));
-        LoadPalette(&gPokenavCondition_Pal[30], BG_PLTT_ID(11) + 15, PLTT_SIZEOF(1));
+        LoadPalette(&gPokenavCondition_Pal[1], BG_PLTT_ID(11) + 1, PLTT_SIZEOF(1));
+        LoadPalette(&gPokenavCondition_Pal[8], BG_PLTT_ID(11) + 5, PLTT_SIZEOF(1));
+        LoadPalette(&gPokenavCondition_Pal[15], BG_PLTT_ID(11) + 15, PLTT_SIZEOF(1));
         ConditionGraph_InitWindow();
         break;
     case 8:

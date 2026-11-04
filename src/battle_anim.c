@@ -1186,7 +1186,7 @@ static void LoadMoveBg(u16 bgId)
 {
     if (IsContest())
     {
-        void *tilemap = gBattleAnimBackgroundTable[bgId].tilemap;
+        const u32 *tilemap = gBattleAnimBackgroundTable[bgId].tilemap;
 
         LZDecompressWram(tilemap, IsContest() ? eBattleAnimPalBackup_Contest : eBattleAnimPalBackup_Battle);
         RelocateBattleBgPal(GetBattleBgPaletteNum(), IsContest() ? eBattleAnimPalBackup_Contest : eBattleAnimPalBackup_Battle, 0x100, FALSE);
