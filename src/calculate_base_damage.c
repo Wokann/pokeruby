@@ -75,13 +75,13 @@ static const u8 sHoldEffectToType[][2] =
     (var) /= (gStatStageRatios)[(mon)->statStages[(statIndex)]][1];                 \
 }
 
-#define BADGE_BOOST(badge, stat, bank) ({ \
+#define BADGE_BOOST(badge, stat, battler) ({ \
 if (!(gBattleTypeFlags & (BATTLE_TYPE_LINK | BATTLE_TYPE_BATTLE_TOWER | BATTLE_TYPE_EREADER_TRAINER))) \
 { \
     if ((gBattleTypeFlags & BATTLE_TYPE_TRAINER) \
     && gTrainerBattleOpponent_A != TRAINER_SECRET_BASE \
     && FlagGet(FLAG_BADGE0##badge##_GET) \
-    && GetBattlerSide(bank) == B_SIDE_PLAYER) \
+    && GetBattlerSide(battler) == B_SIDE_PLAYER) \
         (stat) = (110 * (stat)) / 100; \
 } \
 })
