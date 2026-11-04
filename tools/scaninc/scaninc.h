@@ -23,6 +23,8 @@
 
 #include <cstdio>
 #include <cstdlib>
+#include <string>
+#include <tuple>
 
 #ifdef _MSC_VER
 
@@ -55,5 +57,18 @@ do {                                        \
 #endif // _MSC_VER
 
 #define SCANINC_MAX_PATH 255
+
+struct Incgfx
+{
+    std::string source;
+    std::string extensions;
+    std::string arguments;
+
+    bool operator<(const struct Incgfx &rhs) const
+    {
+        return std::tie(source, extensions, arguments)
+            < std::tie(rhs.source, rhs.extensions, rhs.arguments);
+    }
+};
 
 #endif // SCANINC_H

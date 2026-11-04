@@ -25,6 +25,7 @@
 #include <memory>
 #include <cstring>
 #include <cerrno>
+#include <cctype>
 #include "preproc.h"
 #include "c_file.h"
 #include "char_util.h"
@@ -32,7 +33,7 @@
 #include "string_parser.h"
 #include "io.h"
 
-CFile::CFile(const char * filenameCStr, bool isStdin)
+CFile::CFile(const char * filenameCStr, bool isStdin, const char * graphicsRootCStr)
 {
     if (isStdin)
         m_filename = std::string{"<stdin>/"}.append(filenameCStr);
@@ -44,6 +45,7 @@ CFile::CFile(const char * filenameCStr, bool isStdin)
     m_pos = 0;
     m_lineNum = 1;
     m_isStdin = isStdin;
+    m_graphicsRoot = graphicsRootCStr;
 }
 
 CFile::CFile(CFile&& other) : m_filename(std::move(other.m_filename))
@@ -53,6 +55,7 @@ CFile::CFile(CFile&& other) : m_filename(std::move(other.m_filename))
     m_size = other.m_size;
     m_lineNum = other.m_lineNum;
     m_isStdin = other.m_isStdin;
+    m_graphicsRoot = std::move(other.m_graphicsRoot);
 
     other.m_buffer = NULL;
 }
@@ -94,6 +97,7 @@ void CFile::Preproc()
         {
             TryConvertString();
             TryConvertIncbin();
+            TryConvertIncgfx();
 
             if (m_pos >= m_size)
                 break;
@@ -235,6 +239,37 @@ bool CFile::CheckIdentifier(const std::string& ident)
             return false;
 
     return (i == ident.length());
+}
+
+std::string CFile::ReadString()
+{
+    if (m_buffer[m_pos] != '"')
+        RaiseError("expected '\"'");
+    m_pos++;
+
+    long startPos = m_pos;
+
+    while (m_buffer[m_pos] != '"')
+    {
+        if (m_buffer[m_pos] == 0)
+        {
+            if (m_pos >= m_size)
+                RaiseError("unexpected EOF in string");
+            else
+                RaiseError("unexpected null character in string");
+        }
+
+        if (m_buffer[m_pos] == '\r' || m_buffer[m_pos] == '\n')
+            RaiseError("unexpected end of line character in string");
+
+        if (m_buffer[m_pos] == '\\')
+            RaiseError("unexpected escape in string");
+
+        m_pos++;
+    }
+    m_pos++;
+
+    return std::string(&m_buffer[startPos], m_pos - 1 - startPos);
 }
 
 std::unique_ptr<unsigned char[]> CFile::ReadWholeFile(const std::string& path, int& size)
@@ -383,6 +418,108 @@ void CFile::TryConvertIncbin()
         RaiseError("expected ')'");
 
     m_pos++;
+
+    std::printf("}");
+}
+
+void CFile::TryConvertIncgfx()
+{
+    if (!CheckIdentifier("INCGFX_"))
+        return;
+
+    std::string idents[3] = { "INCGFX_U8", "INCGFX_U16", "INCGFX_U32" };
+    int incgfxType = -1;
+
+    for (int i = 0; i < 3; i++)
+    {
+        if (CheckIdentifier(idents[i]))
+        {
+            incgfxType = i;
+            break;
+        }
+    }
+
+    if (incgfxType == -1)
+        return;
+
+    int size = 1 << incgfxType;
+
+    long oldPos = m_pos;
+    long oldLineNum = m_lineNum;
+
+    m_pos += idents[incgfxType].length();
+
+    SkipWhitespace();
+    if (m_buffer[m_pos] != '(')
+    {
+        m_pos = oldPos;
+        m_lineNum = oldLineNum;
+        return;
+    }
+    m_pos++;
+
+    SkipWhitespace();
+    auto source = ReadString();
+
+    SkipWhitespace();
+    if (m_buffer[m_pos] != ',')
+        RaiseError("expected ','");
+    m_pos++;
+
+    SkipWhitespace();
+    auto extensions = ReadString();
+
+    SkipWhitespace();
+    std::string arguments;
+    if (m_buffer[m_pos] == ',')
+    {
+        m_pos++;
+        SkipWhitespace();
+        arguments = ReadString();
+
+        SkipWhitespace();
+        if (m_buffer[m_pos] != ')')
+            RaiseError("expected ')'");
+        m_pos++;
+    }
+    else if (m_buffer[m_pos] == ')')
+    {
+        m_pos++;
+    }
+    else
+    {
+        RaiseError("exected ')' or ','");
+    }
+
+    // WARNING: This must stay in-sync with 'tools/scaninc/source_file.cpp'.
+    std::string arguments_as_path;
+    for (auto c : arguments)
+    {
+        if (std::isalnum(c))
+            arguments_as_path += c;
+        else
+            arguments_as_path += '_';
+    }
+
+    // WARNING: This must stay in-sync with 'tools/scaninc/scaninc.cpp'.
+    auto converted = m_graphicsRoot + source + arguments_as_path + extensions;
+
+    int fileSize;
+    std::unique_ptr<unsigned char[]> buffer = ReadWholeFile(converted, fileSize);
+
+    if ((fileSize % size) != 0)
+        RaiseError("Size %d doesn't evenly divide file size %d.\n", size, fileSize);
+
+    std::printf("{");
+
+    int count = fileSize / size;
+    int offset = 0;
+    for (int i = 0; i < count; i++)
+    {
+        int data = ExtractData(buffer, offset, size);
+        offset += size;
+        std::printf("%uu,", data);
+    }
 
     std::printf("}");
 }
