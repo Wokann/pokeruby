@@ -64,7 +64,7 @@ static void AddCameraPixelOffset(struct FieldCameraOffset *cameraOffset, u32 xOf
     cameraOffset->yPixelOffset += yOffset;
 }
 
-void move_tilemap_camera_to_upper_left_corner(void)
+void ResetFieldCamera(void)
 {
     ResetCameraOffset(&sFieldCameraOffset);
     CpuFill16(0, gBGTilemapBuffers[2], BG_SCREEN_SIZE);
@@ -72,7 +72,7 @@ void move_tilemap_camera_to_upper_left_corner(void)
     CpuFill16(0x3014, gBGTilemapBuffers[3], BG_SCREEN_SIZE);
 }
 
-void sub_8057A58(void)
+void FieldUpdateBgTilemapScroll(void)
 {
     *gBGHOffsetRegs[1] = sFieldCameraOffset.xPixelOffset + sHorizontalCameraPan;
     *gBGVOffsetRegs[1] = sFieldCameraOffset.yPixelOffset + sVerticalCameraPan + 8;

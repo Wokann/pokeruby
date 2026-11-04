@@ -174,7 +174,7 @@ void FieldCB_ReturnToFieldCableLink(void)
     CreateTask(Task_ReturnToFieldCableLink, 10);
 }
 
-void sub_8080A5C(u8 taskId)
+void Task_ReturnToFieldCableClub(u8 taskId)
 {
     struct Task *task = &gTasks[taskId];
 
@@ -201,12 +201,12 @@ void sub_8080A5C(u8 taskId)
     }
 }
 
-void sub_8080AC4(void)
+void FieldCB_ReturnToFieldCableClub(void)
 {
     LockPlayerFieldControls();
     Overworld_PlaySpecialMapMusic();
     FillPalBufferBlack();
-    CreateTask(sub_8080A5C, 10);
+    CreateTask(Task_ReturnToFieldCableClub, 10);
 }
 
 static void SetUpWarpExitTask(void)

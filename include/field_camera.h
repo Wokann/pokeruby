@@ -15,8 +15,8 @@ extern struct CameraObject gFieldCamera;
 extern u16 gTotalCameraPixelOffsetX;
 extern u16 gTotalCameraPixelOffsetY;
 
-void move_tilemap_camera_to_upper_left_corner(void);
-void sub_8057A58(void);
+void ResetFieldCamera(void);
+void FieldUpdateBgTilemapScroll(void);
 void GetCameraOffsetWithPan(u16 *x, u16 *y);
 void DrawWholeMapView(void);
 void CurrentMapDrawMetatileAt(int x, int y);

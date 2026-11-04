@@ -9,7 +9,7 @@ void FadeInFromBlack(void);
 void FieldCB_ContinueScriptHandleMusic(void);
 void FieldCB_ContinueScript(void);
 void FieldCB_ReturnToFieldCableLink(void);
-void sub_8080AC4(void);
+void FieldCB_ReturnToFieldCableClub(void);
 void FieldCB_DefaultWarpExit(void);
 void FieldCB_WarpExitFadeFromBlack(void);
 void ReturnToFieldOpenStartMenu(void);
