@@ -119,9 +119,9 @@ struct NamingScreenData
 
 enum
 {
-    PAGE_UPPER,
-    PAGE_LOWER,
-    PAGE_OTHERS,
+    KBPAGE_LETTERS_UPPER,
+    KBPAGE_LETTERS_LOWER,
+    KBPAGE_SYMBOLS,
     KBPAGE_COUNT,
 };
 
@@ -178,7 +178,7 @@ static void NamingScreen_SetUpWindow(void);
 static void NamingScreen_ResetObjects(void);
 static void sub_80B5DFC(void);
 static void CreateSprites(void);
-static void sub_80B5E3C(void);
+static void CreateHelperTasks(void);
 static void NamingScreen_InitDisplayMode(void);
 static void Task_DoNothing(u8);
 static void sub_80B7558(void);
@@ -186,7 +186,7 @@ static void sub_80B753C(void);
 static void sub_80B7680(void);
 static void sub_80B75C4(void);
 static void sub_80B7794(void);
-static void sub_80B78A8(void);
+static void DrawTextEntryBox(void);
 static void DrawTextEntry(void);
 static void CreateCursorSprite(void);
 static void CreatePageSwapButtonSprites(void);
@@ -236,10 +236,10 @@ static void sub_80B7474(u8, u8);
 static void sub_80B72A4(u8, u8);
 static bool8 sub_80B720C(u8);
 static void sub_80B7568(void);
-static void sub_80B75B0(void);
+static void LoadPalettes(void);
 static void sub_80B7698(u16 *, const u16 *);
 static void sub_80B76E0();
-static void nullsub_20(u8, u8);
+static void NamingScreen_Dummy(u8, u8);
 static void PrintKeyboardKeys(u8);
 
 void DoNamingScreen(u8 templateNum, u8 *destBuffer, u16 speciesOrPlayerGender, u16 monGender, u32 monPersonality, MainCallback returnCallback)
@@ -283,7 +283,7 @@ static void CB2_LoadNamingScreen(void)
         break;
     case 7:
         CreateSprites();
-        sub_80B5E3C();
+        CreateHelperTasks();
         NamingScreen_InitDisplayMode();
         SetMainCallback2(CB2_NamingScreen);
         break;
@@ -441,7 +441,7 @@ static void sub_80B5DFC(void)
     sub_80B7680();
     sub_80B75C4();
     sub_80B7794();
-    sub_80B78A8();
+    DrawTextEntryBox();
     DrawTextEntry();
 }
 
@@ -454,7 +454,7 @@ static void CreateSprites(void)
     CreateInputTargetIcon();
 }
 
-static void sub_80B5E3C(void)
+static void CreateHelperTasks(void)
 {
     CreateInputHandlerTask();
     CreateButtonFlashTask();
@@ -565,10 +565,10 @@ static bool8 MainState_WaitPageSwap(struct Task *task)
         SetInputState(INPUT_STATE_ENABLED);
         GetCursorPos(&cursorX, &cursorY);
 #if ENGLISH
-        if (sNamingScreen->currentPage == PAGE_OTHERS && (cursorX == 6 || cursorX == 7))
+        if (sNamingScreen->currentPage == KBPAGE_SYMBOLS && (cursorX == 6 || cursorX == 7))
             cursorX = 5;
 #elif GERMAN
-        if (sNamingScreen->currentPage == PAGE_OTHERS && (cursorX == 7 || cursorX == 8))
+        if (sNamingScreen->currentPage == KBPAGE_SYMBOLS && (cursorX == 7 || cursorX == 8))
             cursorX = 6;
 #endif
         SetCursorPos(cursorX, cursorY);
@@ -849,9 +849,9 @@ static void HandleDpadMovement(struct Task *task)
     {
         //The "others" page only has 5 columns
 #if ENGLISH
-        if (sNamingScreen->currentPage == PAGE_OTHERS && (cursorX == 6 || cursorX == 7))
+        if (sNamingScreen->currentPage == KBPAGE_SYMBOLS && (cursorX == 6 || cursorX == 7))
 #elif GERMAN
-        if (sNamingScreen->currentPage == PAGE_OTHERS && (cursorX == 6 || cursorX == 7 || cursorX == 8))
+        if (sNamingScreen->currentPage == KBPAGE_SYMBOLS && (cursorX == 6 || cursorX == 7 || cursorX == 8))
 #endif
         {
             if (sDpadDeltaX[dpadDir] > 0)
@@ -1123,13 +1123,13 @@ static void CreateCursorSprite(void)
 
 static const u8 sKeyboardSymbolPositions[][COLUMN_COUNT] = {
 #if ENGLISH
-    [PAGE_UPPER] = {1,  3,  5,  8, 10, 12, 14, 17, 19},  //Upper page
-    [PAGE_LOWER] = {1,  3,  5,  8, 10, 12, 14, 17, 19},  //Lower page
-    [PAGE_OTHERS] = {1,  4,  7, 10, 13, 16, 16, 16, 19},  //Others page
+    [KBPAGE_LETTERS_UPPER] = {1,  3,  5,  8, 10, 12, 14, 17, 19},  //Upper page
+    [KBPAGE_LETTERS_LOWER] = {1,  3,  5,  8, 10, 12, 14, 17, 19},  //Lower page
+    [KBPAGE_SYMBOLS] = {1,  4,  7, 10, 13, 16, 16, 16, 19},  //Others page
 #elif GERMAN
-    [PAGE_UPPER] = {2, 3, 4, 5,  9,  10, 11, 12, 16, 19},  //Upper page
-    [PAGE_LOWER] = {2, 3, 4, 5,  9,  10, 11, 12, 16, 19},  //Lower page
-    [PAGE_OTHERS] = {1, 4, 7, 10, 13, 16, 16, 16, 16, 19},  //Others page
+    [KBPAGE_LETTERS_UPPER] = {2, 3, 4, 5,  9,  10, 11, 12, 16, 19},  //Upper page
+    [KBPAGE_LETTERS_LOWER] = {2, 3, 4, 5,  9,  10, 11, 12, 16, 19},  //Lower page
+    [KBPAGE_SYMBOLS] = {1, 4, 7, 10, 13, 16, 16, 16, 16, 19},  //Others page
 #endif
 };
 
@@ -1338,14 +1338,14 @@ static bool8 PageSwapSprite_SlideOn(struct Sprite *sprite)
 }
 
 static const u16 sPageSwapPalTags[] = {
-    [PAGE_UPPER]  = PALTAG_PAGE_SWAP_LOWER,
-    [PAGE_LOWER]  = PALTAG_PAGE_SWAP_OTHERS,
-    [PAGE_OTHERS] = PALTAG_PAGE_SWAP_UPPER
+    [KBPAGE_LETTERS_UPPER]  = PALTAG_PAGE_SWAP_LOWER,
+    [KBPAGE_LETTERS_LOWER]  = PALTAG_PAGE_SWAP_OTHERS,
+    [KBPAGE_SYMBOLS] = PALTAG_PAGE_SWAP_UPPER
 };
 static const u16 sPageSwapGfxTags[] = {
-    [PAGE_UPPER]  = GFXTAG_PAGE_SWAP_LOWER,
-    [PAGE_LOWER]  = GFXTAG_PAGE_SWAP_OTHERS,
-    [PAGE_OTHERS] = GFXTAG_PAGE_SWAP_UPPER
+    [KBPAGE_LETTERS_UPPER]  = GFXTAG_PAGE_SWAP_LOWER,
+    [KBPAGE_LETTERS_LOWER]  = GFXTAG_PAGE_SWAP_OTHERS,
+    [KBPAGE_SYMBOLS] = GFXTAG_PAGE_SWAP_UPPER
 };
 
 static void SetPageSwapButtonGfx(u8 page, struct Sprite *text, struct Sprite *button)
@@ -1775,7 +1775,7 @@ static void sub_80B753C(void)
 static void sub_80B7558(void)
 {
     sub_80B7568();
-    sub_80B75B0();
+    LoadPalettes();
 }
 
 static void sub_80B7568(void)
@@ -1784,7 +1784,7 @@ static void sub_80B7568(void)
     DmaCopy16Defvars(3, gNamingScreenMenu_Gfx, (void *)(VRAM + 2 * BG_CHAR_SIZE + gMenuMessageBoxContentTileOffset * TILE_SIZE_4BPP), 64 * TILE_SIZE_4BPP);
 }
 
-static void sub_80B75B0(void)
+static void LoadPalettes(void)
 {
     LoadPalette(gNamingScreenMenu_Pal, BG_PLTT_ID(0), 4 * PLTT_SIZE_4BPP);
 }
@@ -1795,9 +1795,9 @@ static void sub_80B7670(u16 *);
 
 static void (*const gUnknown_083CE2F0[][2])(u16 *) =
 {
-    [PAGE_UPPER]  = {sub_80B7660, sub_80B7650},
-    [PAGE_LOWER]  = {sub_80B7650, sub_80B7670},
-    [PAGE_OTHERS] = {sub_80B7670, sub_80B7660},
+    [KBPAGE_LETTERS_UPPER]  = {sub_80B7660, sub_80B7650},
+    [KBPAGE_LETTERS_LOWER]  = {sub_80B7650, sub_80B7670},
+    [KBPAGE_SYMBOLS] = {sub_80B7670, sub_80B7660},
 };
 
 static void sub_80B75C4(void)
@@ -1874,15 +1874,15 @@ static void sub_80B76E0(u16 *vramBuffer, const u16 *src)
 
 static void sub_80B772C(void)
 {
-    nullsub_20(sNamingScreen->currentPage, sNamingScreen->bgToReveal);
+    NamingScreen_Dummy(sNamingScreen->currentPage, sNamingScreen->bgToReveal);
 }
 
 static void sub_80B7740(void)
 {
-    nullsub_20((sNamingScreen->currentPage + 1) % KBPAGE_COUNT, sNamingScreen->bgToHide);
+    NamingScreen_Dummy((sNamingScreen->currentPage + 1) % KBPAGE_COUNT, sNamingScreen->bgToHide);
 }
 
-static void nullsub_20(u8 a, u8 b)
+static void NamingScreen_Dummy(u8 page, u8 bg)
 {
 }
 
@@ -1892,22 +1892,22 @@ static void sub_80B7850(void);
 
 static void (*const gUnknown_083CE310[][2])(void) =
 {
-    [PAGE_UPPER]  = {sub_80B7844, sub_80B7838},
-    [PAGE_LOWER]  = {sub_80B7838, sub_80B7850},
-    [PAGE_OTHERS] = {sub_80B7850, sub_80B7844},
+    [KBPAGE_LETTERS_UPPER]  = {sub_80B7844, sub_80B7838},
+    [KBPAGE_LETTERS_LOWER]  = {sub_80B7838, sub_80B7850},
+    [KBPAGE_SYMBOLS] = {sub_80B7850, sub_80B7844},
 };
 
 static const struct WindowTemplate *const gUnknown_083CE328[][2][2] =
 {
-    [PAGE_UPPER]  = {
+    [KBPAGE_LETTERS_UPPER]  = {
         {&gWindowTemplate_81E6EDC, &gWindowTemplate_81E6EF8},
         {&gWindowTemplate_81E6EA4, &gWindowTemplate_81E6EC0},
     },
-    [PAGE_LOWER]  = {
+    [KBPAGE_LETTERS_LOWER]  = {
         {&gWindowTemplate_81E6EA4, &gWindowTemplate_81E6EC0},
         {&gWindowTemplate_81E6F14, &gWindowTemplate_81E6F30},
     },
-    [PAGE_OTHERS] = {
+    [KBPAGE_SYMBOLS] = {
         {&gWindowTemplate_81E6F14, &gWindowTemplate_81E6F30},
         {&gWindowTemplate_81E6EDC, &gWindowTemplate_81E6EF8},
     },
@@ -1981,7 +1981,7 @@ static void PrintKeyboardKeys(u8 page)  //print letters on page
         Menu_PrintText(sKeyboardCharacters[page][i], 3, r5);
 }
 
-static void sub_80B78A8(void)
+static void DrawTextEntryBox(void)
 {
     BasicInitMenuWindow(&gWindowTemplate_81E6F4C);
     gUnknown_083CE358[sNamingScreen->templateNum]();
@@ -2040,7 +2040,7 @@ static const struct NamingScreenTemplate sPlayerNamingScreenTemplate =
     .maxChars = PLAYER_NAME_LENGTH,
     .iconFunction = 1,
     .addGenderIcon = FALSE,
-    .initialPage = PAGE_UPPER,
+    .initialPage = KBPAGE_LETTERS_UPPER,
     .title = gText_YourName,
 };
 
@@ -2050,7 +2050,7 @@ static const struct NamingScreenTemplate sPCBoxNamingTemplate =
     .maxChars = BOX_NAME_LENGTH,
     .iconFunction = 2,
     .addGenderIcon = FALSE,
-    .initialPage = PAGE_UPPER,
+    .initialPage = KBPAGE_LETTERS_UPPER,
     .title = gText_BoxName,
 };
 
@@ -2060,7 +2060,7 @@ static const struct NamingScreenTemplate sMonNamingScreenTemplate =
     .maxChars = POKEMON_NAME_LENGTH,
     .iconFunction = 3,
     .addGenderIcon = TRUE,
-    .initialPage = PAGE_UPPER,
+    .initialPage = KBPAGE_LETTERS_UPPER,
     .title = gText_PkmnsNickname,
 };
 
@@ -2075,33 +2075,33 @@ static const struct NamingScreenTemplate *const sNamingScreenTemplates[] =
 static const u8 sKeyboardCharacters[KBPAGE_COUNT][KBROW_COUNT][20] =
 {
 #if ENGLISH
-    [PAGE_UPPER] = {
+    [KBPAGE_LETTERS_UPPER] = {
         _(" A B C  D E F    . "),
         _(" G H I  J K L    , "),
         _(" M N O  P Q R S    "),
         _(" T U V  W X Y Z    "),
     },
-    [PAGE_LOWER] = {
+    [KBPAGE_LETTERS_LOWER] = {
         _(" a b c  d e f    . "),
         _(" g h i  j k l    , "),
         _(" m n o  p q r s    "),
         _(" t u v  w x y z    "),
     },
 #elif GERMAN
-    [PAGE_UPPER] = {
+    [KBPAGE_LETTERS_UPPER] = {
         _("  ABCD   EFGH   .  "),
         _("  IJKL   MNOP   ,  "),
         _("  QRST   UVWX      "),
         _("  YZ     ÄÖÜ       "),
     },
-    [PAGE_LOWER] = {
+    [KBPAGE_LETTERS_LOWER] = {
         _("  abcd   efgh   .  "),
         _("  ijkl   mnop   ,  "),
         _("  qrst   uvwx      "),
         _("  yz     äöü       "),
     },
 #endif
-    [PAGE_OTHERS] = {
+    [KBPAGE_SYMBOLS] = {
         _(" 0  1  2  3  4     "),
         _(" 5  6  7  8  9     "),
         _(" !  ?  ♂  ♀  /  -  "),
