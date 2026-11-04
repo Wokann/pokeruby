@@ -226,7 +226,7 @@ static void CB2_InitBattleInternal(void)
     Text_InitWindowWithTemplate(&gWindowTemplate_Contest_MoveDescription, &gWindowTemplate_81E6C58);
     Text_InitWindowWithTemplate(&gUnknown_030041D0, &gWindowTemplate_81E71D0);
     Text_InitWindowWithTemplate(&gUnknown_03004250, &gWindowTemplate_81E71EC);
-    sub_800D6D4();
+    InitBattleBgsVideo();
     LoadBattleTextboxAndBackground();
     ResetSpriteData();
     ResetTasks();
@@ -1231,7 +1231,7 @@ void CB2_InitEndLinkBattle(void)
     Text_InitWindowWithTemplate(&gWindowTemplate_Contest_MoveDescription, &gWindowTemplate_81E6C58);
     Text_InitWindowWithTemplate(&gUnknown_030041D0, &gWindowTemplate_81E71D0);
     Text_InitWindowWithTemplate(&gUnknown_03004250, &gWindowTemplate_81E71EC);
-    sub_800D6D4();
+    InitBattleBgsVideo();
     LoadCompressedPalette(gBattleTextboxPalette, BG_PLTT_ID(0), 2 * PLTT_SIZE_4BPP);
     ApplyPlayerChosenFrameToBattleMenu();
     ResetSpriteData();
@@ -2529,7 +2529,7 @@ void debug_sub_8012688(void)
 	gBattle_BG3_X = 0;
 	gBattle_BG3_Y = 0;
 	gBattleEnvironment = BATTLE_ENVIRONMENT_PLAIN;
-	sub_800D6D4();
+	InitBattleBgsVideo();
 	LoadBattleTextboxAndBackground();
 	ResetSpriteData();
 	ResetTasks();

@@ -167,7 +167,7 @@ static void ClearBattleBgCntBaseBlocks(void)
 {
     vBgCnt *regBgcnt1, *regBgcnt2;
 
-    sub_800D6D4();
+    InitBattleBgsVideo();
     regBgcnt1 = (vBgCnt *)(&REG_BG1CNT);
     regBgcnt1->charBaseBlock = 0;
 
