@@ -71,7 +71,7 @@ struct MartInfo
     /* 0x0 */ void (* callback) (void);
     /* 0x4 */ const u16 *itemList;
     /* 0x8 */ u8 itemCount; // how many unique items are there for sale?
-    /* 0x9 */ u8 cursor; // this shows the on-screen true index of the cursor and not the current item selected.
+    /* 0x9 */ u8 selectedRow; // this shows the on-screen true index of the cursor and not the current item selected.
     /* 0xA */ u8 numChoices; // how many options does the mart have? can be either 2 or 1 (BUY/SELL vs BUY)
     /* 0xB */ u8 scrollOffset; // when your cursor is far down, there are choices that have scrolled up past the top. this is the count of that.
     /* 0xC */ u8 martType; // 0-2. 0 is normal mart while 1-2 seem to be decor shops or non-stackable purchases in general.
@@ -148,7 +148,7 @@ static u8 CreateShopMenu(u8 martType)
 {
     LockPlayerFieldControls();
     sMartInfo.martType = martType;
-    sMartInfo.cursor = 0;
+    sMartInfo.selectedRow = 0;
 
     if (martType == MART_TYPE_NORMAL)
     {
@@ -192,27 +192,27 @@ static void Task_ShopMenu(u8 taskId)
 
     if (JOY_REPEAT(DPAD_UP))
     {
-        if (sMartInfo.cursor) // can move cursor up?
+        if (sMartInfo.selectedRow) // can move cursor up?
         {
             PlaySE(SE_SELECT);
-            sMartInfo.cursor = Menu_MoveCursor(-1);
+            sMartInfo.selectedRow = Menu_MoveCursor(-1);
         }
     }
     else if (JOY_REPEAT(DPAD_DOWN))
     {
-        if (sMartInfo.cursor != sMartInfo.numChoices) // can move cursor down?
+        if (sMartInfo.selectedRow != sMartInfo.numChoices) // can move cursor down?
         {
             PlaySE(SE_SELECT);
-            sMartInfo.cursor = Menu_MoveCursor(1);
+            sMartInfo.selectedRow = Menu_MoveCursor(1);
         }
     }
     else if (JOY_NEW(A_BUTTON))
     {
         PlaySE(SE_SELECT);
         if (sMartInfo.martType == MART_TYPE_NORMAL)
-            sShopMenuActions_BuySellQuit[gMartBuySellOptionList[sMartInfo.cursor]].func(taskIdConst);
+            sShopMenuActions_BuySellQuit[gMartBuySellOptionList[sMartInfo.selectedRow]].func(taskIdConst);
         else
-            sShopMenuActions_BuySellQuit[gMartBuyNoSellOptionList[sMartInfo.cursor]].func(taskIdConst);
+            sShopMenuActions_BuySellQuit[gMartBuyNoSellOptionList[sMartInfo.selectedRow]].func(taskIdConst);
     }
     else if (JOY_NEW(B_BUTTON))
     {
@@ -339,7 +339,7 @@ static void CB2_InitBuyMenu(void)
     Text_LoadWindowTemplate(&gWindowTemplate_81E6DFC);
     InitMenuWindow(&gWindowTemplate_81E6DFC);
     BuyMenuDrawMapGraphics();
-    sMartInfo.cursor = 0;
+    sMartInfo.selectedRow = 0;
     sMartInfo.scrollOffset = 0;
     Menu_EraseWindowRect(0, 0, 0x20, 0x20);
     DrawMoneyBox(gSaveBlock1.money, 0, 0);
@@ -551,7 +551,7 @@ static void Shop_InitMenus(int firstItemId, int lastItemId)
 {
     BuyMenuCopyMenuBgToBg1TilemapBuffer();
     Shop_DisplayPriceInList(firstItemId, lastItemId, FALSE);
-    InitMenu(0, 0xE, 0x2, MAX_ITEMS_SHOWN, sMartInfo.cursor, 0xF);
+    InitMenu(0, 0xE, 0x2, MAX_ITEMS_SHOWN, sMartInfo.selectedRow, 0xF);
 }
 
 // after printing the item quantity and price, restore the textbox tiles before the Yes/No prompt.
@@ -573,7 +573,7 @@ static void Shop_PrintItemDesc(void)
 
 static void BuyMenuPrintItemQuantityAndPrice(u8 taskId)
 {
-    u16 itemListIndex = sMartInfo.scrollOffset + sMartInfo.cursor;
+    u16 itemListIndex = sMartInfo.scrollOffset + sMartInfo.selectedRow;
     u16 itemId = sMartInfo.itemList[itemListIndex];
     u32 price = (GetItemPrice(itemId) >> IsPokeNewsActive(POKENEWS_SLATEPORT));
 
@@ -664,16 +664,16 @@ static void Shop_DisplayPriceInList(int firstItemId, int lastItemId, bool32 hasC
 
 static void Shop_PrintItemDescText(void)
 {
-    if (sMartInfo.scrollOffset + sMartInfo.cursor != sMartInfo.itemCount)
+    if (sMartInfo.scrollOffset + sMartInfo.selectedRow != sMartInfo.itemCount)
     {
         if (sMartInfo.martType == MART_TYPE_NORMAL)
         {
-            sub_8072AB0(GetItemDescription(sMartInfo.itemList[sMartInfo.scrollOffset + sMartInfo.cursor]),
+            sub_8072AB0(GetItemDescription(sMartInfo.itemList[sMartInfo.scrollOffset + sMartInfo.selectedRow]),
                 0x4, 0x68, 0x68, 0x30, 0);
         }
         else
         {
-            sub_8072AB0(gDecorations[sMartInfo.itemList[sMartInfo.scrollOffset + sMartInfo.cursor]].description,
+            sub_8072AB0(gDecorations[sMartInfo.itemList[sMartInfo.scrollOffset + sMartInfo.selectedRow]].description,
                 0x4, 0x68, 0x68, 0x30, 0);
         }
     }
@@ -687,10 +687,10 @@ static void Task_ReturnToItemListAfterItemPurchase(u8 taskId)
 {
     if (JOY_NEW(A_BUTTON) || JOY_NEW(B_BUTTON))
     {
-        Shop_DisplayPriceInList(sMartInfo.cursor, sMartInfo.cursor, FALSE);
+        Shop_DisplayPriceInList(sMartInfo.selectedRow, sMartInfo.selectedRow, FALSE);
         PlaySE(SE_SELECT);
 
-        if (sMartInfo.itemList[sMartInfo.scrollOffset + sMartInfo.cursor] == ITEM_POKE_BALL && gTasks[taskId].tItemCount >= 10 && AddBagItem(ITEM_PREMIER_BALL, 1) == TRUE)
+        if (sMartInfo.itemList[sMartInfo.scrollOffset + sMartInfo.selectedRow] == ITEM_POKE_BALL && gTasks[taskId].tItemCount >= 10 && AddBagItem(ITEM_PREMIER_BALL, 1) == TRUE)
             DisplayItemMessageOnField(taskId, gText_ThrowInPremierBall, BuyMenuReturnToItemList, ((SHOP_MENU_PALETTE_ID << 12) | 0x3E1));
         else
             BuyMenuReturnToItemList(taskId);
@@ -708,7 +708,7 @@ static void BuyMenuSubtractMoney(u8 taskId)
 
 static void Shop_DoPricePrintAndReturnToBuyMenu(u8 taskId)
 {
-    Shop_DisplayPriceInList(sMartInfo.cursor, sMartInfo.cursor, FALSE);
+    Shop_DisplayPriceInList(sMartInfo.selectedRow, sMartInfo.selectedRow, FALSE);
     BuyMenuReturnToItemList(taskId);
 }
 
@@ -723,7 +723,7 @@ static void BuyMenuTryMakePurchase(u8 taskId)
     {
         if (sMartInfo.martType == MART_TYPE_NORMAL)
         {
-            if (AddBagItem(sMartInfo.itemList[sMartInfo.scrollOffset + sMartInfo.cursor], gTasks[taskId].tItemCount))
+            if (AddBagItem(sMartInfo.itemList[sMartInfo.scrollOffset + sMartInfo.selectedRow], gTasks[taskId].tItemCount))
             {
                 DisplayItemMessageOnField(taskId, gText_HereYouGoThankYou, BuyMenuSubtractMoney, ((SHOP_MENU_PALETTE_ID << 12) | 0x3E1));
                 RecordItemPurchase(taskId);
@@ -735,7 +735,7 @@ static void BuyMenuTryMakePurchase(u8 taskId)
         }
         else // a normal mart is only type 0, so types 1 and 2 are decoration marts.
         {
-            if (DecorationAdd(sMartInfo.itemList[sMartInfo.scrollOffset + sMartInfo.cursor]))
+            if (DecorationAdd(sMartInfo.itemList[sMartInfo.scrollOffset + sMartInfo.selectedRow]))
             {
                 if (sMartInfo.martType == MART_TYPE_DECOR)
                     DisplayItemMessageOnField(taskId, gText_ThankYouIllSendItHome, BuyMenuSubtractMoney, ((SHOP_MENU_PALETTE_ID << 12) | 0x3E1));
@@ -764,7 +764,7 @@ static void BuyMenuConfirmPurchase(u8 taskId)
 
 static void Task_CancelItemPurchase(u8 taskId)
 {
-    Shop_DisplayPriceInList(sMartInfo.cursor, sMartInfo.cursor, FALSE);
+    Shop_DisplayPriceInList(sMartInfo.selectedRow, sMartInfo.selectedRow, FALSE);
     Menu_EraseWindowRect(0x7, 0x8, 0xD, 0xD);
     sub_80A3FA0(gBGTilemapBuffers[1], 0x8, 0x9, 0x4, 0x4, 0);
     BuyMenuReturnToItemList(taskId);
@@ -777,12 +777,12 @@ static void Task_BuyHowManyDialogueHandleInput(u8 taskId)
 
     if (JOY_NEW(A_BUTTON))
     {
-        gMartTotalCost = (GetItemPrice(sMartInfo.itemList[sMartInfo.scrollOffset + sMartInfo.cursor]) >> IsPokeNewsActive(POKENEWS_SLATEPORT)) * gTasks[taskId].tItemCount; // set total cost of your purchase.
+        gMartTotalCost = (GetItemPrice(sMartInfo.itemList[sMartInfo.scrollOffset + sMartInfo.selectedRow]) >> IsPokeNewsActive(POKENEWS_SLATEPORT)) * gTasks[taskId].tItemCount; // set total cost of your purchase.
         Menu_EraseWindowRect(0, 0xA, 0xD, 0xD);
         sub_80A3FA0(gBGTilemapBuffers[1], 0x1, 0xB, 0xC, 0x2, 0);
         BuyMenuDrawTextboxBG_Restore();
         BuyMenuDrawMapBg();
-        CopyItemName(sMartInfo.itemList[sMartInfo.scrollOffset + sMartInfo.cursor], gStringVar1);
+        CopyItemName(sMartInfo.itemList[sMartInfo.scrollOffset + sMartInfo.selectedRow], gStringVar1);
         ConvertIntToDecimalStringN(gStringVar2, gTasks[taskId].tItemCount, STR_CONV_MODE_LEFT_ALIGN, BAG_ITEM_CAPACITY_DIGITS);
         ConvertIntToDecimalStringN(gStringVar3, gMartTotalCost, STR_CONV_MODE_LEFT_ALIGN, 0x8);
         StringExpandPlaceholders(gStringVar4, gText_Var1AndYouWantedVar2);
@@ -790,7 +790,7 @@ static void Task_BuyHowManyDialogueHandleInput(u8 taskId)
     }
     else if (JOY_NEW(B_BUTTON))
     {
-        Shop_DisplayPriceInList(sMartInfo.cursor, sMartInfo.cursor, FALSE);
+        Shop_DisplayPriceInList(sMartInfo.selectedRow, sMartInfo.selectedRow, FALSE);
         BuyMenuReturnToItemList(taskId);
     }
 }
@@ -804,7 +804,7 @@ static void Task_BuyHowManyDialogueInit(u8 taskId)
     Menu_DrawStdWindowFrame(0, 0xA, 0xD, 0xD);
     BuyMenuPrintItemQuantityAndPrice(taskId);
 
-    maxQuantity = gSaveBlock1.money / (GetItemPrice(sMartInfo.itemList[sMartInfo.scrollOffset + sMartInfo.cursor]) >> IsPokeNewsActive(POKENEWS_SLATEPORT));
+    maxQuantity = gSaveBlock1.money / (GetItemPrice(sMartInfo.itemList[sMartInfo.scrollOffset + sMartInfo.selectedRow]) >> IsPokeNewsActive(POKENEWS_SLATEPORT));
     if (maxQuantity > MAX_BAG_ITEM_CAPACITY)
         sMartInfo.maxQuantity = MAX_BAG_ITEM_CAPACITY;
     else
@@ -1094,7 +1094,7 @@ static void Task_BuyMenu(u8 taskId)
     {
         if (JOY_REPEAT(DPAD_ANY) == DPAD_UP) // only up can be pressed
         {
-            if (sMartInfo.cursor == 0)
+            if (sMartInfo.selectedRow == 0)
             {
                 if (sMartInfo.scrollOffset == 0) // if there are no choices above, dont bother
                     return;
@@ -1109,15 +1109,15 @@ static void Task_BuyMenu(u8 taskId)
             else // if the cursor is not 0, scrollOffset cannot be updated yet since the cursor is at the top of the menu, so update cursor.
             {
                 PlaySE(SE_SELECT);
-                sMartInfo.cursor = Menu_MoveCursor(-1); // move cursor up
+                sMartInfo.selectedRow = Menu_MoveCursor(-1); // move cursor up
                 Shop_PrintItemDescText();
             }
         }
         else if (JOY_REPEAT(DPAD_ANY) == DPAD_DOWN) // only down can be pressed
         {
-            if (sMartInfo.cursor == MAX_ITEMS_SHOWN - 1) // are you at the bottom of the menu?
+            if (sMartInfo.selectedRow == MAX_ITEMS_SHOWN - 1) // are you at the bottom of the menu?
             {
-                if (sMartInfo.scrollOffset + sMartInfo.cursor == sMartInfo.itemCount) // are you at cancel?
+                if (sMartInfo.scrollOffset + sMartInfo.selectedRow == sMartInfo.itemCount) // are you at cancel?
                     return;
 
                 PlaySE(SE_SELECT);
@@ -1127,10 +1127,10 @@ static void Task_BuyMenu(u8 taskId)
                 Shop_PrintItemDescText();
                 Shop_TryDrawVerticalScrollIndicators();
             }
-            else if (sMartInfo.cursor != sMartInfo.itemCount)
+            else if (sMartInfo.selectedRow != sMartInfo.itemCount)
             {
                 PlaySE(SE_SELECT);
-                sMartInfo.cursor = Menu_MoveCursor(1);
+                sMartInfo.selectedRow = Menu_MoveCursor(1);
                 Shop_PrintItemDescText();
             }
         }
@@ -1138,32 +1138,32 @@ static void Task_BuyMenu(u8 taskId)
         {
             PlaySE(SE_SELECT);
 
-            if (sMartInfo.scrollOffset + sMartInfo.cursor != sMartInfo.itemCount) // did you not hit CANCEL?
+            if (sMartInfo.scrollOffset + sMartInfo.selectedRow != sMartInfo.itemCount) // did you not hit CANCEL?
             {
                 PauseVerticalScrollIndicator(SCROLL_ARROW_UP);
                 PauseVerticalScrollIndicator(SCROLL_ARROW_DOWN);
                 SetVerticalScrollIndicators(SCROLL_ARROW_DOWN, INVISIBLE);
-                Shop_DisplayPriceInList(sMartInfo.cursor, sMartInfo.cursor, TRUE);
+                Shop_DisplayPriceInList(sMartInfo.selectedRow, sMartInfo.selectedRow, TRUE);
                 Menu_DestroyCursor();
                 Menu_EraseWindowRect(0, 0xC, 0xD, 0x13);
 
                 if (sMartInfo.martType == MART_TYPE_NORMAL)
                 {
-                    gMartTotalCost = (GetItemPrice(sMartInfo.itemList[sMartInfo.scrollOffset + sMartInfo.cursor]) >> IsPokeNewsActive(POKENEWS_SLATEPORT)); // set 1x price
+                    gMartTotalCost = (GetItemPrice(sMartInfo.itemList[sMartInfo.scrollOffset + sMartInfo.selectedRow]) >> IsPokeNewsActive(POKENEWS_SLATEPORT)); // set 1x price
                     if (!IsEnoughMoney(gSaveBlock1.money, gMartTotalCost))
                     {
                         DisplayItemMessageOnField(taskId, gText_YouDontHaveMoney, Shop_DoPricePrintAndReturnToBuyMenu, ((SHOP_MENU_PALETTE_ID << 12) | 0x3E1)); // tail merge
                     }
                     else // _080B42BA
                     {
-                        CopyItemName(sMartInfo.itemList[sMartInfo.scrollOffset + sMartInfo.cursor], gStringVar1);
+                        CopyItemName(sMartInfo.itemList[sMartInfo.scrollOffset + sMartInfo.selectedRow], gStringVar1);
                         StringExpandPlaceholders(gStringVar4, gText_Var1CertainlyHowMany);
                         DisplayItemMessageOnField(taskId, gStringVar4, Task_BuyHowManyDialogueInit, ((SHOP_MENU_PALETTE_ID << 12) | 0x3E1));
                     }
                 }
                 else // _080B428C
                 {
-                    gMartTotalCost = gDecorations[sMartInfo.itemList[sMartInfo.scrollOffset + sMartInfo.cursor]].price;
+                    gMartTotalCost = gDecorations[sMartInfo.itemList[sMartInfo.scrollOffset + sMartInfo.selectedRow]].price;
 
                     if (!IsEnoughMoney(gSaveBlock1.money, gMartTotalCost))
                     {
@@ -1171,7 +1171,7 @@ static void Task_BuyMenu(u8 taskId)
                     }
                     else
                     {    
-                        StringCopy(gStringVar1, gDecorations[sMartInfo.itemList[sMartInfo.scrollOffset + sMartInfo.cursor]].name);
+                        StringCopy(gStringVar1, gDecorations[sMartInfo.itemList[sMartInfo.scrollOffset + sMartInfo.selectedRow]].name);
                         ConvertIntToDecimalStringN(gStringVar2, gMartTotalCost, STR_CONV_MODE_LEFT_ALIGN, 0x8);
 
                         if (sMartInfo.martType == MART_TYPE_DECOR)
@@ -1233,7 +1233,7 @@ static void RecordItemPurchase(u8 taskId)
 
     for (i = 0; i < ARRAY_COUNT(gMartPurchaseHistory); i++)
     {
-        if (gMartPurchaseHistory[i].itemId == sMartInfo.itemList[sMartInfo.scrollOffset + sMartInfo.cursor]
+        if (gMartPurchaseHistory[i].itemId == sMartInfo.itemList[sMartInfo.scrollOffset + sMartInfo.selectedRow]
          && gMartPurchaseHistory[i].quantity != 0)
         {
             if (gMartPurchaseHistory[i].quantity + gTasks[taskId].tItemCount > 255)
@@ -1246,7 +1246,7 @@ static void RecordItemPurchase(u8 taskId)
 
     if (sPurchaseHistoryId < ARRAY_COUNT(gMartPurchaseHistory))
     {
-        gMartPurchaseHistory[sPurchaseHistoryId].itemId = sMartInfo.itemList[sMartInfo.scrollOffset + sMartInfo.cursor];
+        gMartPurchaseHistory[sPurchaseHistoryId].itemId = sMartInfo.itemList[sMartInfo.scrollOffset + sMartInfo.selectedRow];
         gMartPurchaseHistory[sPurchaseHistoryId].quantity = gTasks[taskId].tItemCount;
         sPurchaseHistoryId++;
     }
