@@ -185,7 +185,7 @@ struct BerryBlender
     u8 perfectOpponents;
     u16 scores[BLENDER_MAX_PLAYERS][NUM_SCORE_TYPES];
     u8 playerPlaces[BLENDER_MAX_PLAYERS];
-    struct BgAffineDstData field_168;
+    struct BgAffineDstData bgAffineDst;
     u16 savedMusic;
     struct BlenderBerry blendedBerries[BLENDER_MAX_PLAYERS];
     struct TimeAndRPM smallBlock;
@@ -1255,7 +1255,7 @@ static void CB2_StartBlenderLink(void)
         if (IsLinkTaskFinished())
         {
             gBerryBlender->mainState++;
-            DrawBlenderCenter(&gBerryBlender->field_168);
+            DrawBlenderCenter(&gBerryBlender->bgAffineDst);
         }
         break;
     case 14:
@@ -1272,7 +1272,7 @@ static void CB2_StartBlenderLink(void)
             SetPlayerIdMaps();
             PrintPlayerNames();
         }
-        DrawBlenderCenter(&gBerryBlender->field_168);
+        DrawBlenderCenter(&gBerryBlender->bgAffineDst);
         break;
     case 15:
         if (UpdateBlenderLandScreenShake())
@@ -1280,7 +1280,7 @@ static void CB2_StartBlenderLink(void)
             gBerryBlender->framesToWait = 0;
             gBerryBlender->mainState++;
         }
-        DrawBlenderCenter(&gBerryBlender->field_168);
+        DrawBlenderCenter(&gBerryBlender->bgAffineDst);
         break;
     case 16:
         CreateSprite(&sSpriteTemplate_CountdownNumbers, 120, -16, 3);
@@ -1515,7 +1515,7 @@ static void CB2_StartBlenderLocal(void)
         gBerryBlender->mainState++;
         SetPlayerIdMaps();
         PlaySE(SE_FALL);
-        DrawBlenderCenter(&gBerryBlender->field_168);
+        DrawBlenderCenter(&gBerryBlender->bgAffineDst);
         break;
     case 14:
         REG_DISPCNT |= DISPCNT_BG2_ON;
@@ -1531,14 +1531,14 @@ static void CB2_StartBlenderLocal(void)
             PlaySE(SE_TRUCK_DOOR);;
             PrintPlayerNames();
         }
-        DrawBlenderCenter(&gBerryBlender->field_168);
+        DrawBlenderCenter(&gBerryBlender->bgAffineDst);
         break;
     case 15:
         if (UpdateBlenderLandScreenShake())
         {
             gBerryBlender->mainState++;
         }
-        DrawBlenderCenter(&gBerryBlender->field_168);
+        DrawBlenderCenter(&gBerryBlender->bgAffineDst);
         break;
     case 16:
         CreateSprite(&sSpriteTemplate_CountdownNumbers, 120, -16, 3);
@@ -2714,17 +2714,17 @@ static void UpdateBlenderCenter(void)
 {
     gBerryBlender->field_58 = gBerryBlender->arrowPos;
     gBerryBlender->arrowPos += gBerryBlender->speed;
-    DrawBlenderCenter(&gBerryBlender->field_168);
+    DrawBlenderCenter(&gBerryBlender->bgAffineDst);
 }
 
 static void sub_80514A4(void)
 {
-    REG_BG2PA = gBerryBlender->field_168.pa;
-    REG_BG2PB = gBerryBlender->field_168.pb;
-    REG_BG2PC = gBerryBlender->field_168.pc;
-    REG_BG2PD = gBerryBlender->field_168.pd;
-    REG_BG2X = gBerryBlender->field_168.dx;
-    REG_BG2Y = gBerryBlender->field_168.dy;
+    REG_BG2PA = gBerryBlender->bgAffineDst.pa;
+    REG_BG2PB = gBerryBlender->bgAffineDst.pb;
+    REG_BG2PC = gBerryBlender->bgAffineDst.pc;
+    REG_BG2PD = gBerryBlender->bgAffineDst.pd;
+    REG_BG2X = gBerryBlender->bgAffineDst.dx;
+    REG_BG2Y = gBerryBlender->bgAffineDst.dy;
 }
 
 static void SetBgPos(void)
