@@ -439,12 +439,7 @@ SECTIONS {
         src/battle_anim.o(.rodata);
         src/battle_anim_mons.o(.rodata);
         data/map_events.o(.rodata);
-        src/battle_anim_unused_orb.o(.rodata);
-        data/gray_sun.o(.rodata);
-        data/sparkle.o(.rodata);
-        data/unused_paw.o(.rodata);
-        data/unused_hit.o(.rodata);
-        data/unused_orb2.o(.rodata);
+        src/battle_anim_status_effects_data.o(.rodata);
         src/task.o(.rodata);
         src/reshow_battle_screen.o(.rodata);
         src/battle_anim_status_effects.o(.rodata);
