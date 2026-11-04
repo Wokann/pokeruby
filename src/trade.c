@@ -12,7 +12,7 @@
 #include "constants/moves.h"
 #include "constants/easy_chat.h"
 #include "link.h"
-#include "strings2.h"
+
 #include "graphics.h"
 #include "palette.h"
 #include "task.h"

@@ -20,7 +20,7 @@
 #include "sound.h"
 #include "sprite.h"
 #include "string_util.h"
-#include "strings2.h"
+
 #include "strings.h"
 #include "task.h"
 #include "util.h"

@@ -8,7 +8,7 @@
 #include "overworld.h"
 #include "sprite.h"
 #include "string_util.h"
-#include "strings2.h"
+#include "strings.h"
 #include "task.h"
 #include "text.h"
 #include "scanline_effect.h"

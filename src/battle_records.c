@@ -7,7 +7,7 @@
 #include "menu.h"
 #include "overworld.h"
 #include "string_util.h"
-#include "strings2.h"
+
 #include "strings.h"
 #include "trainer_card.h"
 

@@ -22,7 +22,7 @@
 #include "sound.h"
 #include "string_util.h"
 #include "strings.h"
-#include "strings2.h"
+
 #include "task.h"
 #include "text_window.h"
 #include "trig.h"
