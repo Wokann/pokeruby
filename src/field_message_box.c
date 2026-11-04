@@ -10,10 +10,10 @@ static EWRAM_DATA struct Window gFieldMessageBoxWindow = {0};
 
 static u8 sFieldMessageBoxMode;
 
-static void Task_FieldMessageBox(u8 taskId);
+static void Task_DrawFieldMessage(u8 taskId);
 static void CreateTask_DrawFieldMessage(void);
 static void DestroyTask_DrawFieldMessage(void);
-static void PrintFieldMessage(const u8 *message);
+static void ExpandStringAndStartDrawFieldMessage(const u8 *message);
 static void PrintFieldMessageFromStringVar4(void);
 
 void InitFieldMessageBox(void)
@@ -25,7 +25,7 @@ void InitFieldMessageBox(void)
 
 #define tState data[0]
 
-static void Task_FieldMessageBox(u8 taskId)
+static void Task_DrawFieldMessage(u8 taskId)
 {
     struct Task *task = &gTasks[taskId];
     switch (task->tState)
@@ -59,12 +59,12 @@ static void Task_FieldMessageBox(u8 taskId)
 
 static void CreateTask_DrawFieldMessage(void)
 {
-    CreateTask(Task_FieldMessageBox, 80);
+    CreateTask(Task_DrawFieldMessage, 80);
 }
 
 static void DestroyTask_DrawFieldMessage(void)
 {
-    u8 taskId = FindTaskIdByFunc(Task_FieldMessageBox);
+    u8 taskId = FindTaskIdByFunc(Task_DrawFieldMessage);
     if (taskId != TASK_NONE)
         DestroyTask(taskId);
 }
@@ -77,7 +77,7 @@ bool8 ShowFieldMessage(const u8 *message)
     }
     else
     {
-        PrintFieldMessage(message);
+        ExpandStringAndStartDrawFieldMessage(message);
         sFieldMessageBoxMode = FIELD_MESSAGE_BOX_NORMAL;
         return TRUE;
     }
@@ -92,7 +92,7 @@ bool8 ShowFieldAutoScrollMessage(const u8 *message)
     else
     {
         sFieldMessageBoxMode = FIELD_MESSAGE_BOX_AUTO_SCROLL;
-        PrintFieldMessage(message);
+        ExpandStringAndStartDrawFieldMessage(message);
         return TRUE;
     }
 }
@@ -100,7 +100,7 @@ bool8 ShowFieldAutoScrollMessage(const u8 *message)
 bool8 ForceShowFieldAutoScrollMessage(const u8 *message)
 {
     sFieldMessageBoxMode = FIELD_MESSAGE_BOX_AUTO_SCROLL;
-    PrintFieldMessage(message);
+    ExpandStringAndStartDrawFieldMessage(message);
     return TRUE;
 }
 
@@ -118,7 +118,7 @@ bool8 ShowFieldMessageFromBuffer(const u8 *message)
     }
 }
 
-static void PrintFieldMessage(const u8 *message)
+static void ExpandStringAndStartDrawFieldMessage(const u8 *message)
 {
     StringExpandPlaceholders(gStringVar4, message);
     Contest_StartTextPrinter(&gFieldMessageBoxWindow, gStringVar4, gMenuTextTileOffset, 2, 15);
@@ -151,7 +151,7 @@ bool8 IsFieldMessageBoxHidden(void)
         return FALSE;
 }
 
-void unref_sub_8064CA0(void)
+void ReplaceFieldMessageWithDialogueFrame(void)
 {
     DestroyTask_DrawFieldMessage();
     TextWindow_DrawDialogueFrame(&gFieldMessageBoxWindow);
