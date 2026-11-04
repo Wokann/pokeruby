@@ -6,7 +6,7 @@
 #include "field_player_avatar.h"
 #include "constants/metatile_labels.h"
 
-EWRAM_DATA u8 gEscalatorAnim_TaskId = 0;
+static EWRAM_DATA u8 sEscalatorAnim_TaskId = 0;
 
 #define ESCALATOR_STAGES     3
 #define LAST_ESCALATOR_STAGE (ESCALATOR_STAGES - 1)
@@ -164,18 +164,18 @@ u8 CreateEscalatorTask(bool16 goingUp)
 
 void StartEscalator(bool8 goingUp)
 {
-    gEscalatorAnim_TaskId = CreateEscalatorTask(goingUp);
+    sEscalatorAnim_TaskId = CreateEscalatorTask(goingUp);
 }
 
 void StopEscalator(void)
 {
-    DestroyTask(gEscalatorAnim_TaskId);
+    DestroyTask(sEscalatorAnim_TaskId);
 }
 
 bool8 IsEscalatorMoving(void)
 {
-    if (gTasks[gEscalatorAnim_TaskId].tDrawingEscalator == FALSE
-     && gTasks[gEscalatorAnim_TaskId].tTransitionStage == LAST_ESCALATOR_STAGE)
+    if (gTasks[sEscalatorAnim_TaskId].tDrawingEscalator == FALSE
+     && gTasks[sEscalatorAnim_TaskId].tTransitionStage == LAST_ESCALATOR_STAGE)
         return FALSE;
     else
         return TRUE;
