@@ -15,7 +15,7 @@ struct TradeEwramSubstruct2 {
     /*0x00b2*/ u8 linkTimeoutZero1;
     /*0x00b3*/ u8 linkTimeoutZero2;
     /*0x00b4*/ u16 linkTimeoutTimer;
-    /*0x00b6*/ u16 unk_00b6;
+    /*0x00b6*/ u16 neverRead_B6;
     // Sprite indices
     /*0x00b8*/ u8 monSpriteIds[2];
     /*0x00ba*/ u8 connectionSpriteId1;
@@ -31,8 +31,8 @@ struct TradeEwramSubstruct2 {
     /*0x0103*/ u8 bouncingPokeballSpriteId;
     /*0x0104*/ u16 texX;
     /*0x0106*/ u16 texY;
-    /*0x0108*/ u16 unk_0108;
-    /*0x010a*/ u16 unk_010a;
+    /*0x0108*/ u16 neverRead_108;
+    /*0x010a*/ u16 neverRead_10A;
     /*0x010c*/ u16 scrX;
     /*0x010e*/ s16 scrY;
     /*0x0110*/ s16 bg1vofs;
