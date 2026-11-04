@@ -393,30 +393,46 @@
 	.endm
 
 	@ Sends the player to Warp warp on Map bank.map. If the specified warp is 0xFF, then the player will instead be sent to (X, Y) on the map.
-	.macro warp map:req, warp:req, X:req, Y:req
-	.byte SCR_OP_WARP
+	.macro formatwarp map:req, a, b, c
 	map \map
-	.byte \warp
-	.2byte \X
-	.2byte \Y
+	.ifb \a @ No arguments provided, use dummy warpId and coords.
+		.byte WARP_ID_NONE
+		.2byte -1 @ x
+		.2byte -1 @ y
+	.else
+	.ifb \b @ Only one argument provided, treat it as a warpId and use dummy coords.
+		.byte \a   @ warpId
+		.2byte -1  @ x
+		.2byte -1  @ y
+	.else
+	.ifb \c @ Only two arguments provided, treat them as a coord pair and use dummy warpId.
+		.byte WARP_ID_NONE
+		.2byte \a  @ x
+		.2byte \b  @ y
+	.else @ All three arguments provided. Output them and let the warp sort out which to use.
+		.byte \a  @ warpId
+		.2byte \b @ x
+		.2byte \c @ y
+	.endif
+	.endif
+	.endif
+	.endm
+
+	.macro warp map:req, a, b, c
+	.byte SCR_OP_WARP
+	formatwarp \map, \a, \b, \c
 	.endm
 
 	@ Clone of warp that does not play a sound effect.
-	.macro warpsilent map:req, warp:req, X:req, Y:req
+	.macro warpsilent map:req, a, b, c
 	.byte SCR_OP_WARPSILENT
-	map \map
-	.byte \warp
-	.2byte \X
-	.2byte \Y
+	formatwarp \map, \a, \b, \c
 	.endm
 
 	@ Clone of warp that plays a door opening animation before stepping upwards into it.
-	.macro warpdoor map:req, warp:req, X:req, Y:req
+	.macro warpdoor map:req, a, b, c
 	.byte SCR_OP_WARPDOOR
-	map \map
-	.byte \warp
-	.2byte \X
-	.2byte \Y
+	formatwarp \map, \a, \b, \c
 	.endm
 
 	@ Warps the player to another map using a hole animation.
@@ -426,48 +442,33 @@
 	.endm
 
 	@ Clone of warp that uses a teleport effect. It is apparently only used in R/S/E.
-	.macro warpteleport map:req, warp:req, X:req, Y:req
+	.macro warpteleport map:req, a, b, c
 	.byte SCR_OP_WARPTELEPORT
-	map \map
-	.byte \warp
-	.2byte \X
-	.2byte \Y
+	formatwarp \map, \a, \b, \c
 	.endm
 
 	@ Sets the warp destination to be used later.
-	.macro setwarp map:req, warp:req, X:req, Y:req
+	.macro setwarp map:req, a, b, c
 	.byte SCR_OP_SETWARP
-	map \map
-	.byte \warp
-	.2byte \X
-	.2byte \Y
+	formatwarp \map, \a, \b, \c
 	.endm
 
 	@ Sets the warp destination that a warp to Warp 127 on Map 127.127 will connect to. Useful when a map has warps that need to go to script-controlled locations (i.e. elevators).
-	.macro setdynamicwarp map:req, warp:req, X:req, Y:req
+	.macro setdynamicwarp map:req, a, b, c
 	.byte SCR_OP_SETDYNAMICWARP
-	map \map
-	.byte \warp
-	.2byte \X
-	.2byte \Y
+	formatwarp \map, \a, \b, \c
 	.endm
 
 	@ Sets the destination that diving or emerging from a dive will take the player to.
-	.macro setdivewarp map:req, warp:req, X:req, Y:req
+	.macro setdivewarp map:req, a, b, c
 	.byte SCR_OP_SETDIVEWARP
-	map \map
-	.byte \warp
-	.2byte \X
-	.2byte \Y
+	formatwarp \map, \a, \b, \c
 	.endm
 
 	@ Sets the destination that falling into a hole will take the player to.
-	.macro setholewarp map:req, warp:req, X:req, Y:req
+	.macro setholewarp map:req, a=0, b=0, c
 	.byte SCR_OP_SETHOLEWARP
-	map \map
-	.byte \warp
-	.2byte \X
-	.2byte \Y
+	formatwarp \map, \a, \b, \c
 	.endm
 
 	@ Retrieves the player's zero-indexed X- and Y-coordinates in the map, and stores them in the specified variables.
@@ -1262,7 +1263,7 @@
 	map \map
 	.endm
 
-	.macro createvobject graphicsId:req, id:req, x:req, y:req, elevation, direction
+	.macro createvobject graphicsId:req, id:req, x:req, y:req, elevation=3, direction=DIR_SOUTH
 	.byte SCR_OP_CREATEVOBJECT
 	.byte \graphicsId
 	.byte \id
@@ -1388,7 +1389,7 @@
 
 	.macro vbufferstring stringVarIndex:req, text:req
 	.byte SCR_OP_VBUFFERSTRING
-	.byte \stringVarIndex
+	stringvar \stringVarIndex
 	.4byte \text
 	.endm
 
@@ -1420,12 +1421,9 @@
 	.endm
 
 	@ Sets the destination that using an Escape Rope or Dig will take the player to.
-	.macro setescapewarp map:req, warp:req, x:req, y:req
+	.macro setescapewarp map:req, a, b, c
 	.byte SCR_OP_SETESCAPEWARP
-	map \map
-	.byte \warp
-	.2byte \x
-	.2byte \y
+	formatwarp \map, \a, \b, \c
 	.endm
 
 	@ Blocks script execution until cry finishes.
