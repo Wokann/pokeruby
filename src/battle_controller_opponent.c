@@ -29,21 +29,21 @@
 #include "constants/moves.h"
 extern struct Window gWindowTemplate_Contest_MoveDescription;
 
-extern void sub_8033018(void);
+extern void TryShinyAnimAfterMonAnim(void);
 static void SwitchIn_TryShinyAnim(void);
 static void FreeMonSpriteAfterSwitchOutAnim(void);
 extern u8 get_trainer_class_pic_index(void);
 static void CompleteOnBattlerSpriteCallbackDummy(void);
 static void CompleteOnBankSpriteCallbackDummy2(void);
-extern void sub_8032BBC(void);
+extern void FreeTrainerSpriteAfterSlide(void);
 static void HideHealthboxAfterMonFaint(void);
-extern void sub_80331D0(void);
+extern void CompleteOnInactiveTextPrinter(void);
 static void CompleteOnHealthbarDone(void);
 static void CompleteOnFinishedStatusAnimation(void);
 static void DoHitAnimBlinkSpriteEffect(void);
 static void OpponentDummy(void);
 extern void sub_8031B74();
-extern void sub_8032E2C(void);
+extern void Intro_TryShinyAnimShowHealthbox(void);
 static void CompleteOnFinishedBattleAnimation(void);
 
 // this file's functions
@@ -52,22 +52,22 @@ static void OpponentBufferExecCompleted(void);
 static void OpponentBufferRunCommand(void);
 static u32 GetOpponentMonData(u8 monId, u8 *dst);
 static void SetOpponentMonData(u8 monId);
-void sub_803495C(u8 battler, bool8 dontClearSubstituteBit);
+void StartSendOutAnim(u8 battler, bool8 dontClearSubstituteBit);
 static void DoSwitchOutAnimation(void);
 static void OpponentDoMoveAnimation(void);
-void sub_8035C10(struct Sprite *);
-void sub_8035C44(u8);
+void SpriteCB_FreeOpponentSprite(struct Sprite *);
+void Task_StartSendOutAnim(u8);
 static void EndDrawPartyStatusSummary(void);
-void sub_80332D0(void);
+void SwitchIn_HandleSoundAndEnd(void);
 
 static void OpponentHandleGetMonData(void);
 static void OpponentHandleGetRawMonData(void);
 static void OpponentHandleSetMonData(void);
 static void OpponentHandleSetRawMonData(void);
 static void OpponentHandleLoadMonSprite(void);
-void OpponentHandleSendOutPoke(void);
+void OpponentHandleSwitchInAnim(void);
 static void OpponentHandleReturnMonToBall(void);
-void OpponentHandleTrainerThrow(void);
+void OpponentHandleDrawTrainerPic(void);
 static void OpponentHandleTrainerSlide(void);
 static void OpponentHandleTrainerSlideBack(void);
 static void OpponentHandleFaintAnimation(void);
@@ -80,9 +80,9 @@ static void OpponentHandlePrintString(void);
 static void OpponentHandlePrintSelectionString(void);
 static void OpponentHandleChooseAction(void);
 static void OpponentHandleYesNoBox(void);
-void OpponentHandlecmd20(void);
+void OpponentHandleChooseMove(void);
 static void OpponentHandleChooseItem(void);
-void OpponentHandlecmd22(void);
+void OpponentHandleChoosePokemon(void);
 static void OpponentHandleCmd23(void);
 static void OpponentHandleHealthBarUpdate(void);
 static void OpponentHandleExpUpdate(void);
@@ -104,7 +104,7 @@ static void OpponentHandleToggleUnkFlag(void);
 static void OpponentHandleHitAnimation(void);
 static void OpponentHandleCantSwitch(void);
 static void OpponentHandlePlaySE(void);
-void OpponentHandlecmd44(void);
+void OpponentHandlePlayFanfare(void);
 static void OpponentHandleFaintingCry(void);
 static void OpponentHandleIntroSlide(void);
 static void OpponentHandleIntroTrainerBallThrow(void);
@@ -127,9 +127,9 @@ static const BattleBufferCmd sOpponentBufferCommands[CONTROLLER_CMDS_COUNT] =
     [CONTROLLER_SETMONDATA]               = OpponentHandleSetMonData,
     [CONTROLLER_SETRAWMONDATA]            = OpponentHandleSetRawMonData,
     [CONTROLLER_LOADMONSPRITE]            = OpponentHandleLoadMonSprite,
-    [CONTROLLER_SWITCHINANIM]             = OpponentHandleSendOutPoke,
+    [CONTROLLER_SWITCHINANIM]             = OpponentHandleSwitchInAnim,
     [CONTROLLER_RETURNMONTOBALL]          = OpponentHandleReturnMonToBall,
-    [CONTROLLER_DRAWTRAINERPIC]           = OpponentHandleTrainerThrow,
+    [CONTROLLER_DRAWTRAINERPIC]           = OpponentHandleDrawTrainerPic,
     [CONTROLLER_TRAINERSLIDE]             = OpponentHandleTrainerSlide,
     [CONTROLLER_TRAINERSLIDEBACK]         = OpponentHandleTrainerSlideBack,
     [CONTROLLER_FAINTANIMATION]           = OpponentHandleFaintAnimation,
@@ -142,9 +142,9 @@ static const BattleBufferCmd sOpponentBufferCommands[CONTROLLER_CMDS_COUNT] =
     [CONTROLLER_PRINTSTRINGPLAYERONLY]    = OpponentHandlePrintSelectionString,
     [CONTROLLER_CHOOSEACTION]             = OpponentHandleChooseAction,
     [CONTROLLER_YESNOBOX]                 = OpponentHandleYesNoBox,
-    [CONTROLLER_CHOOSEMOVE]               = OpponentHandlecmd20,
+    [CONTROLLER_CHOOSEMOVE]               = OpponentHandleChooseMove,
     [CONTROLLER_OPENBAG]                  = OpponentHandleChooseItem,
-    [CONTROLLER_CHOOSEPOKEMON]            = OpponentHandlecmd22,
+    [CONTROLLER_CHOOSEPOKEMON]            = OpponentHandleChoosePokemon,
     [CONTROLLER_23]                       = OpponentHandleCmd23,
     [CONTROLLER_HEALTHBARUPDATE]          = OpponentHandleHealthBarUpdate,
     [CONTROLLER_EXPUPDATE]                = OpponentHandleExpUpdate,
@@ -166,7 +166,7 @@ static const BattleBufferCmd sOpponentBufferCommands[CONTROLLER_CMDS_COUNT] =
     [CONTROLLER_HITANIMATION]             = OpponentHandleHitAnimation,
     [CONTROLLER_CANTSWITCH]               = OpponentHandleCantSwitch,
     [CONTROLLER_PLAYSE]                   = OpponentHandlePlaySE,
-    [CONTROLLER_PLAYFANFAREORBGM]         = OpponentHandlecmd44,
+    [CONTROLLER_PLAYFANFAREORBGM]         = OpponentHandlePlayFanfare,
     [CONTROLLER_FAINTINGCRY]              = OpponentHandleFaintingCry,
     [CONTROLLER_INTROSLIDE]               = OpponentHandleIntroSlide,
     [CONTROLLER_INTROTRAINERBALLTHROW]    = OpponentHandleIntroTrainerBallThrow,
@@ -218,7 +218,7 @@ static void CompleteOnBankSpriteCallbackDummy2(void)
         OpponentBufferExecCompleted();
 }
 
-void sub_8032BBC(void)
+void FreeTrainerSpriteAfterSlide(void)
 {
     if (gSprites[gBattlerSpriteIds[gActiveBattler]].callback == SpriteCallbackDummy)
     {
@@ -239,7 +239,7 @@ static void Intro_DelayAndEnd(void)
     }
 }
 
-void sub_8032C88(void)
+void Intro_WaitForShinyAnimAndHealthbox(void)
 {
     bool8 healthboxAnimDone = FALSE;
 
@@ -274,7 +274,7 @@ void sub_8032C88(void)
     }
 }
 
-void sub_8032E2C(void)
+void Intro_TryShinyAnimShowHealthbox(void)
 {
     if (!gBattleHealthBoxInfo[gActiveBattler].ballAnimActive && !gBattleHealthBoxInfo[gActiveBattler].triedShinyMonAnim)
         TryShinyAnimation(gActiveBattler, &gEnemyParty[gBattlerPartyIndexes[gActiveBattler]]);
@@ -307,11 +307,11 @@ void sub_8032E2C(void)
           GetMonData(&gEnemyParty[gBattlerPartyIndexes[gActiveBattler]], MON_DATA_SPECIES));
 
         gBattleAnimationInfo->introAnimActive = FALSE;
-        gBattlerControllerFuncs[gActiveBattler] = sub_8032C88;
+        gBattlerControllerFuncs[gActiveBattler] = Intro_WaitForShinyAnimAndHealthbox;
     }
 }
 
-void sub_8033018(void)
+void TryShinyAnimAfterMonAnim(void)
 {
     if (gSprites[gBattlerSpriteIds[gActiveBattler]].animEnded == TRUE
      && gSprites[gBattlerSpriteIds[gActiveBattler]].x2 == 0)
@@ -365,7 +365,7 @@ static void FreeMonSpriteAfterSwitchOutAnim(void)
     }
 }
 
-void sub_80331D0(void)
+void CompleteOnInactiveTextPrinter(void)
 {
     if (gWindowTemplate_Contest_MoveDescription.state == 0)
         OpponentBufferExecCompleted();
@@ -396,11 +396,11 @@ static void SwitchIn_ShowSubstitute(void)
     {
         if (gBattleSpriteInfo[gActiveBattler].behindSubstitute)
             InitAndLaunchSpecialAnimation(gActiveBattler, gActiveBattler, gActiveBattler, B_ANIM_MON_TO_SUBSTITUTE);
-        gBattlerControllerFuncs[gActiveBattler] = sub_80332D0;
+        gBattlerControllerFuncs[gActiveBattler] = SwitchIn_HandleSoundAndEnd;
     }
 }
 
-void sub_80332D0(void)
+void SwitchIn_HandleSoundAndEnd(void)
 {
     if (!gBattleHealthBoxInfo[gActiveBattler].specialAnimActive)
     {
@@ -409,7 +409,7 @@ void sub_80332D0(void)
     }
 }
 
-void sub_8033308(void)
+void SwitchIn_ShowHealthbox(void)
 {
     if (gBattleHealthBoxInfo[gActiveBattler].finishedShinyMonAnim)
     {
@@ -438,7 +438,7 @@ static void SwitchIn_TryShinyAnim(void)
     {
         DestroySprite(&gSprites[gBattleControllerData[gActiveBattler]]);
         SetBattlerShadowSpriteCallback(gActiveBattler, GetMonData(&gEnemyParty[gBattlerPartyIndexes[gActiveBattler]], MON_DATA_SPECIES));
-        gBattlerControllerFuncs[gActiveBattler] = sub_8033308;
+        gBattlerControllerFuncs[gActiveBattler] = SwitchIn_ShowHealthbox;
     }
 }
 
@@ -1070,18 +1070,18 @@ static void OpponentHandleLoadMonSprite(void)
     gSprites[gBattlerSpriteIds[gActiveBattler]].oam.paletteNum = gActiveBattler;
     StartSpriteAnim(&gSprites[gBattlerSpriteIds[gActiveBattler]], gBattleMonForms[gActiveBattler]);
     SetBattlerShadowSpriteCallback(gActiveBattler, GetMonData(&gEnemyParty[gBattlerPartyIndexes[gActiveBattler]], MON_DATA_SPECIES));
-    gBattlerControllerFuncs[gActiveBattler] = sub_8033018;
+    gBattlerControllerFuncs[gActiveBattler] = TryShinyAnimAfterMonAnim;
 }
 
-void OpponentHandleSendOutPoke(void)
+void OpponentHandleSwitchInAnim(void)
 {
     gBattlerPartyIndexes[gActiveBattler] = gBattleBufferA[gActiveBattler][1];
 
-    sub_803495C(gActiveBattler, gBattleBufferA[gActiveBattler][2]);
+    StartSendOutAnim(gActiveBattler, gBattleBufferA[gActiveBattler][2]);
     gBattlerControllerFuncs[gActiveBattler] = SwitchIn_TryShinyAnim;
 }
 
-void sub_803495C(u8 battler, bool8 dontClearSubstituteBit)
+void StartSendOutAnim(u8 battler, bool8 dontClearSubstituteBit)
 {
     u16 species;
 
@@ -1145,7 +1145,7 @@ static void DoSwitchOutAnimation(void)
 
 #define sSpeedX data[0]
 
-void OpponentHandleTrainerThrow(void)
+void OpponentHandleDrawTrainerPic(void)
 {
     u32 trainerPicId;
 
@@ -1225,7 +1225,7 @@ static void OpponentHandleTrainerSlideBack(void)
     gSprites[gBattlerSpriteIds[gActiveBattler]].data[4] = gSprites[gBattlerSpriteIds[gActiveBattler]].y;
     gSprites[gBattlerSpriteIds[gActiveBattler]].callback = StartAnimLinearTranslation;
     StoreSpriteCallbackInData6(&gSprites[gBattlerSpriteIds[gActiveBattler]], SpriteCallbackDummy);
-    gBattlerControllerFuncs[gActiveBattler] = sub_8032BBC;
+    gBattlerControllerFuncs[gActiveBattler] = FreeTrainerSpriteAfterSlide;
 }
 
 static void OpponentHandleFaintAnimation(void)
@@ -1358,7 +1358,7 @@ static void OpponentHandlePrintString(void)
     stringId = (u16 *)(&gBattleBufferA[gActiveBattler][2]);
     BufferStringBattle(*stringId);
     Contest_StartTextPrinter(&gWindowTemplate_Contest_MoveDescription, gDisplayedStringBattle, 144, 2, 15);
-    gBattlerControllerFuncs[gActiveBattler] = sub_80331D0;
+    gBattlerControllerFuncs[gActiveBattler] = CompleteOnInactiveTextPrinter;
 }
 
 static void OpponentHandlePrintSelectionString(void)
@@ -1377,7 +1377,7 @@ static void OpponentHandleYesNoBox(void)
     OpponentBufferExecCompleted();
 }
 
-void OpponentHandlecmd20(void)
+void OpponentHandleChooseMove(void)
 {
     u8 chosenMoveId;
     u16 move;
@@ -1490,7 +1490,7 @@ static void OpponentHandleChooseItem(void)
     OpponentBufferExecCompleted();
 }
 
-void OpponentHandlecmd22(void)
+void OpponentHandleChoosePokemon(void)
 {
     s32 chosenMonId;
 
@@ -1688,7 +1688,7 @@ static void OpponentHandlePlaySE(void)
     OpponentBufferExecCompleted();
 }
 
-void OpponentHandlecmd44(void)
+void OpponentHandlePlayFanfare(void)
 {
     PlayFanfare(gBattleBufferA[gActiveBattler][1] | (gBattleBufferA[gActiveBattler][2] << 8));
     OpponentBufferExecCompleted();
@@ -1718,8 +1718,8 @@ static void OpponentHandleIntroTrainerBallThrow(void)
     gSprites[gBattlerSpriteIds[gActiveBattler]].data[2] = 280;
     gSprites[gBattlerSpriteIds[gActiveBattler]].data[4] = gSprites[gBattlerSpriteIds[gActiveBattler]].y;
     gSprites[gBattlerSpriteIds[gActiveBattler]].callback = StartAnimLinearTranslation;
-    StoreSpriteCallbackInData6(&gSprites[gBattlerSpriteIds[gActiveBattler]], sub_8035C10);
-    taskId = CreateTask(sub_8035C44, 5);
+    StoreSpriteCallbackInData6(&gSprites[gBattlerSpriteIds[gActiveBattler]], SpriteCB_FreeOpponentSprite);
+    taskId = CreateTask(Task_StartSendOutAnim, 5);
     gTasks[taskId].data[0] = gActiveBattler;
     if (gBattleHealthBoxInfo[gActiveBattler].partyStatusSummaryShown)
         gTasks[gBattlerStatusSummaryTaskId[gActiveBattler]].func = Task_HidePartyStatusSummary;
@@ -1727,7 +1727,7 @@ static void OpponentHandleIntroTrainerBallThrow(void)
     gBattlerControllerFuncs[gActiveBattler] = OpponentDummy;
 }
 
-void sub_8035C10(struct Sprite *sprite)
+void SpriteCB_FreeOpponentSprite(struct Sprite *sprite)
 {
     sub_8031B74(sprite->oam.affineParam);
     sprite->oam.tileNum = sprite->data[5];
@@ -1735,7 +1735,7 @@ void sub_8035C10(struct Sprite *sprite)
     DestroySprite(sprite);
 }
 
-void sub_8035C44(u8 taskId)
+void Task_StartSendOutAnim(u8 taskId)
 {
     u8 savedActiveBank;
 
@@ -1744,18 +1744,18 @@ void sub_8035C44(u8 taskId)
     if (!IsDoubleBattle() || (gBattleTypeFlags & BATTLE_TYPE_MULTI))
     {
         gBattleBufferA[gActiveBattler][1] = gBattlerPartyIndexes[gActiveBattler];
-        sub_803495C(gActiveBattler, FALSE);
+        StartSendOutAnim(gActiveBattler, FALSE);
     }
     else
     {
         gBattleBufferA[gActiveBattler][1] = gBattlerPartyIndexes[gActiveBattler];
-        sub_803495C(gActiveBattler, FALSE);
+        StartSendOutAnim(gActiveBattler, FALSE);
         gActiveBattler ^= BIT_FLANK;
         gBattleBufferA[gActiveBattler][1] = gBattlerPartyIndexes[gActiveBattler];
-        sub_803495C(gActiveBattler, FALSE);
+        StartSendOutAnim(gActiveBattler, FALSE);
         gActiveBattler ^= BIT_FLANK;
     }
-    gBattlerControllerFuncs[gActiveBattler] = sub_8032E2C;
+    gBattlerControllerFuncs[gActiveBattler] = Intro_TryShinyAnimShowHealthbox;
     gActiveBattler = savedActiveBank;
     DestroyTask(taskId);
 }
