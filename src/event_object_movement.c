@@ -7551,7 +7551,7 @@ static u8 ObjectEventGetNearbyReflectionType(struct ObjectEvent *objEvent)
 #define RETURN_REFLECTION_TYPE_AT(x, y)              \
     b = MapGridGetMetatileBehaviorAt(x, y);          \
     result = GetReflectionTypeByMetatileBehavior(b); \
-    if (result != 0)                                 \
+    if (result != REFL_TYPE_NONE)                    \
         return result;
 
     for (i = 0, one = 1; i < height; i++)
@@ -8303,7 +8303,7 @@ static u8 DoJumpSpriteMovement(struct Sprite *sprite)
     };
     u8 result = 0;
 
-    if (sprite->sDistance)
+    if (sprite->sDistance != JUMP_DISTANCE_IN_PLACE)
         Step1(sprite, sprite->sDirection);
 
     sprite->y2 = GetJumpY(sprite->sTimer >> distanceToShift[sprite->sDistance], sprite->sJumpType);
@@ -8336,7 +8336,7 @@ static u8 DoJumpSpecialSpriteMovement(struct Sprite *sprite)
     };
     u8 result = 0;
 
-    if (sprite->sDistance && !(sprite->sTimer & 1))
+    if (sprite->sDistance != JUMP_DISTANCE_IN_PLACE && !(sprite->sTimer & 1))
         Step1(sprite, sprite->sDirection);
 
     sprite->y2 = GetJumpY(sprite->sTimer >> distanceToShift[sprite->sDistance], sprite->sJumpType);
