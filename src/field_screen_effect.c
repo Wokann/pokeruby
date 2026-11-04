@@ -241,7 +241,7 @@ void FieldCB_WarpExitFadeFromBlack(void)
     LockPlayerFieldControls();
 }
 
-void sub_8080B78(void)
+void FieldCB_TeleportTileWarpExit(void)
 {
     Overworld_PlaySpecialMapMusic();
     WarpFadeInScreen();
@@ -470,7 +470,7 @@ void DoTeleportTileWarp(void)
     WarpFadeOutScreen();
     PlaySE(SE_WARP_IN);
     CreateTask(Task_WarpAndLoadMap, 10);
-    gFieldCallback = sub_8080B78;
+    gFieldCallback = FieldCB_TeleportTileWarpExit;
 }
 
 void DoPortholeWarp(void)
