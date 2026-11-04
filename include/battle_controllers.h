@@ -235,7 +235,7 @@ void HandleLinkBattleSetup(void);
 void SetUpBattleVarsAndBirchPoochyena(void);
 void sub_800B950(void);
 void PrepareBufferDataTransferLink(u8 bufferId, u16 size, u8 *data);
-void sub_800C35C(void);
+void TryReceiveLinkBattleData(void);
 void BtlController_EmitGetMonData(u8 bufferId, u8 requestId, u8 monToCheck);
 void BtlController_EmitSetMonData(u8 bufferId, u8 requestId, u8 monToCheck, u8 bytes, void *data);
 void BtlController_EmitLoadMonSprite(u8 bufferId);
