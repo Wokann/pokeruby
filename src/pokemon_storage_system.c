@@ -92,11 +92,11 @@ static const union AffineAnimCmd *const sAffineAnims_ChooseBoxMenu[] = {
     sAffineAnim_ChooseBoxMenu
 };
 
-static const u16 sChooseBoxMenu_Pal[] = INCBIN_U16("graphics/pokemon_storage/box_selection_popup.gbapal");
+static const u16 sChooseBoxMenu_Pal[] = INCGFX_U16("graphics/pokemon_storage/box_selection_popup.pal", ".gbapal");
 
-static const u8 sChooseBoxMenuCenter_Gfx[] = INCBIN_U8("graphics/pokemon_storage/box_selection_popup_center.4bpp");
+static const u8 sChooseBoxMenuCenter_Gfx[] = INCGFX_U8("graphics/pokemon_storage/box_selection_popup_center.png", ".4bpp");
 
-static const u8 sChooseBoxMenuSides_Gfx[] = INCBIN_U8("graphics/pokemon_storage/box_selection_popup_sides.4bpp");
+static const u8 sChooseBoxMenuSides_Gfx[] = INCGFX_U8("graphics/pokemon_storage/box_selection_popup_sides.png", ".4bpp");
 
 u8 CountMonsInBox(u8 boxId)
 {
@@ -980,11 +980,11 @@ static void AddWallpapersMenu(u8 wallpaperSet);
 
 // .rodata
 
-static const u16 sScrollingBg_Pal[] = INCBIN_U16("graphics/pokemon_storage/scrolling_bg.gbapal");
+static const u16 sScrollingBg_Pal[] = INCGFX_U16("graphics/pokemon_storage/scrolling_bg.png", ".gbapal");
 
-static const u16 sScrollingBg_Gfx[] = INCBIN_U16("graphics/pokemon_storage/scrolling_bg.4bpp");
+static const u16 sScrollingBg_Gfx[] = INCGFX_U16("graphics/pokemon_storage/scrolling_bg.png", ".4bpp");
 
-static const u8 sScrollingBg_Tilemap[] = INCBIN_U8("graphics/pokemon_storage/scrolling_bg_map.bin.lz");
+static const u8 sScrollingBg_Tilemap[] = INCGFX_U8("graphics/pokemon_storage/scrolling_bg_map.bin", ".lz");
 
 const u16 sUnknownTilemap[] = {
     0x1281,
@@ -1025,9 +1025,9 @@ const u16 sUnknownTilemap[] = {
     0x12A8
 };
 
-static const u16 sWaveform_Pal[] = INCBIN_U16("graphics/pokemon_storage/waveform.gbapal");
+static const u16 sWaveform_Pal[] = INCGFX_U16("graphics/pokemon_storage/waveform.png", ".gbapal");
 
-static const u8 sWaveform_Gfx[] = INCBIN_U8("graphics/pokemon_storage/waveform.4bpp");
+static const u8 sWaveform_Gfx[] = INCGFX_U8("graphics/pokemon_storage/waveform.png", ".4bpp");
 
 const u16 gUnknown_083B6D74[] = INCBIN_U16("graphics/pokemon_storage/83B6D74.gbapal");
 
