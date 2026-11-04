@@ -105,7 +105,7 @@ void SetUpBattleVarsAndBirchPoochyena(void)
 #endif
 }
 
-void sub_800B950(void)
+void InitBattleControllers(void)
 {
     s32 i;
 
@@ -844,7 +844,7 @@ void BtlController_EmitChooseAction(u8 bufferId, u8 action, u16 itemId)
     PrepareBufferDataTransfer(bufferId, gBattleBuffersTransferData, 4);
 }
 
-void BtlController_EmitUnknownYesNoBox(u8 bufferId, u8 b)
+void BtlController_EmitYesNoBox(u8 bufferId, u8 b)
 {
     gBattleBuffersTransferData[0] = CONTROLLER_YESNOBOX;
     gBattleBuffersTransferData[1] = b;
@@ -1199,7 +1199,7 @@ void BtlController_EmitResetActionMoveSelection(u8 bufferId, u8 caseId)
     PrepareBufferDataTransfer(bufferId, gBattleBuffersTransferData, 2);
 }
 
-void BtlController_EmitCmd55(u8 bufferId, u8 battleOutcome)
+void BtlController_EmitEndLinkBattle(u8 bufferId, u8 battleOutcome)
 {
     gBattleBuffersTransferData[0] = CONTROLLER_ENDLINKBATTLE;
     gBattleBuffersTransferData[1] = battleOutcome;

@@ -514,7 +514,7 @@ static void CB2_HandleStartBattle(void)
         }
         break;
     case 8:
-        sub_800B950();
+        InitBattleControllers();
         gBattleCommunication[MULTIUSE_STATE]++;
         gBattleCommunication[SPRITES_INIT_STATE1] = 0;
         gBattleCommunication[SPRITES_INIT_STATE2] = 0;
@@ -898,7 +898,7 @@ static void CB2_HandleStartMultiBattle(void)
         }
         break;
     case 6:
-        sub_800B950();
+        InitBattleControllers();
         gBattleCommunication[MULTIUSE_STATE]++;
         gBattleCommunication[SPRITES_INIT_STATE1] = 0;
         gBattleCommunication[SPRITES_INIT_STATE2] = 0;
