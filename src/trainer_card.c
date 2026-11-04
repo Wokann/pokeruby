@@ -74,7 +74,7 @@ void TrainerCard_FillTrainerCardStruct(void);
 static void nullsub_60(u8);
 static u32 GetCappedGameStat(u8 statId, u32 maxValue);
 static u8 GetRubyTrainerStars(struct TrainerCard *);
-static void sub_8093534(void);
+static void ResetGpuRegs(void);
 static void sub_8093550(void);
 static void sub_8093598(void);
 static void sub_80935EC(void);
@@ -91,7 +91,7 @@ static void TrainerCard_CreateStateMachine(void);
 static void Task_TrainerCard(u8 taskId);
 static void TrainerCard_CreatePrintPlayTimeTask(void);
 static void TrainerCard_DestoryPlayTimeTask(void);
-static void PrintTimeOnCard(u8 taskId);
+static void Task_PrintTimeOnCard(u8 taskId);
 static void FlipTrainerCard(void);
 static bool8 IsCardFlipTaskActive(void);
 static void Task_DoCardFlipTask(u8 taskId);
@@ -255,7 +255,7 @@ static void CB2_InitTrainerCard(void)
     switch (gMain.state)
     {
     case 0:
-        sub_8093534();
+        ResetGpuRegs();
         InitTrainerCardData();
         gMain.state++;
         break;
@@ -457,7 +457,7 @@ static u8 GetRubyTrainerStars(struct TrainerCard *trainerCard)
     return stars;
 }
 
-static void sub_8093534(void)
+static void ResetGpuRegs(void)
 {
     SetVBlankCallback(NULL);
     SetHBlankCallback(NULL);
@@ -722,31 +722,37 @@ bool8 TrainerCard_WaitForFadeOutToFinishAndQuit(struct Task *task)
 
 static void TrainerCard_CreatePrintPlayTimeTask(void)
 {
-    CreateTask(PrintTimeOnCard, 0);
+    CreateTask(Task_PrintTimeOnCard, 0);
     BasicInitMenuWindow(&gWindowTemplate_TrainerCard_Back_Values);
 }
 
 static void TrainerCard_DestoryPlayTimeTask(void)
 {
-    u8 taskId = FindTaskIdByFunc(PrintTimeOnCard);
+    u8 taskId = FindTaskIdByFunc(Task_PrintTimeOnCard);
 
     if (taskId != TASK_NONE)
         DestroyTask(taskId);
 }
 
-static void PrintTimeOnCard(u8 taskId)
+#define tTimeColonVisible        data[0]
+#define tLastTimeColonBlinkState data[1]
+
+static void Task_PrintTimeOnCard(u8 taskId)
 {
     u8 buffer[32];
     struct Task *task = &gTasks[taskId];
 
-    if (sData->showColon != task->data[TD_CARD_INDEX])
+    if (sData->showColon != task->tLastTimeColonBlinkState)
     {
-        task->data[TD_CARD_INDEX] = sData->showColon;
-        task->data[TD_SHOWING_LINK_CARD] ^= TRUE;
+        task->tLastTimeColonBlinkState = sData->showColon;
+        task->tTimeColonVisible ^= TRUE;
     }
-    TrainerCard_Front_GetPlayTimeString(buffer, task->data[TD_SHOWING_LINK_CARD]);
+    TrainerCard_Front_GetPlayTimeString(buffer, task->tTimeColonVisible);
     Menu_PrintText(buffer, 10, 12);
 }
+
+#undef tTimeColonVisible
+#undef tLastTimeColonBlinkState
 
 #define tFlipState data[0]
 #define tCardTop data[1]
