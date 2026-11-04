@@ -44,6 +44,6 @@ void sub_808B0C0(u8 taskId);
 void sub_808B508(u8 taskId);
 void CB2_ReturnToPartyMenuWhileLearningMove(void);
 void debug_sub_80986AC(void);
-void sub_808A3F8(void);
+void CB2_GiveHoldItem(void);
 
 #endif // GUARD_POKEMON_MENU_H

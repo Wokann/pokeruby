@@ -116,7 +116,7 @@ COMMON_DATA void (*gPokemonItemUseCallback)(u8 taskId, u16 itemId, TaskFunc task
 EWRAM_DATA u8 gUnknown_0202E8F4 = 0;
 EWRAM_DATA u8 gSelectedMonPartyId = 0;
 EWRAM_DATA u8 gPartyMenuMessage_IsPrinting = FALSE;
-EWRAM_DATA u16 gUnknown_0202E8F8 = 0;
+EWRAM_DATA u16 gPartyMenuItemId = 0;
 EWRAM_DATA u8 gPartyMenuType = PARTY_LAYOUT_SINGLE;
 
 #include "data/party_menu.h"
@@ -2604,7 +2604,7 @@ void PartyMenuTryGiveMonHeldItem(u8 taskId, u16 newItem, TaskFunc c)
     sub_806E8D0(taskId, newItem, c);
     currentItem = GetMonData(gPartyMenu.pokemon, MON_DATA_HELD_ITEM);
     gUnknown_0202E8F4 = 0;
-    gUnknown_0202E8F8 = 0;
+    gPartyMenuItemId = 0;
     if (currentItem != ITEM_NONE)
     {
         if (ItemIsMail(currentItem) == TRUE)
@@ -2620,7 +2620,7 @@ void PartyMenuTryGiveMonHeldItem(u8 taskId, u16 newItem, TaskFunc c)
             DisplayPartyMenuMessage(gStringVar4, TRUE);
             CreateTask(Task_SwitchItemsYesNo, 5);
             if (ItemIsMail(newItem) == TRUE)
-                gUnknown_0202E8F8 = currentItem;
+                gPartyMenuItemId = currentItem;
         }
     }
     else

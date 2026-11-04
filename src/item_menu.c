@@ -2337,8 +2337,8 @@ void sub_80A61D0(void)
 
 static void OnBagClose_PkmnList(u8 taskId)
 {
-    gTasks[taskId].data[8] = (u32)sub_808A3F8 >> 16;
-    gTasks[taskId].data[9] = (u32)sub_808A3F8;
+    gTasks[taskId].data[8] = (u32)CB2_GiveHoldItem >> 16;
+    gTasks[taskId].data[9] = (u32)CB2_GiveHoldItem;
     sub_80A5AE4(taskId);
 }
 
@@ -2362,8 +2362,8 @@ static void Task_ItemContext_GiveToParty(u8 taskId)
     }
     else if (r6 != POCKET_KEY_ITEMS && GetItemImportance(gSpecialVar_ItemId) == 0)
     {
-        gTasks[taskId].data[8] = (u32)sub_808A3F8 >> 16;
-        gTasks[taskId].data[9] = (u32)sub_808A3F8;
+        gTasks[taskId].data[8] = (u32)CB2_GiveHoldItem >> 16;
+        gTasks[taskId].data[9] = (u32)CB2_GiveHoldItem;
         Task_FadeAndCloseBagMenu(taskId);
     }
     else
