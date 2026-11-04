@@ -140,7 +140,7 @@ static const u16 *const sHoennTrainerCardPals[];
 extern const u16 gUnknown_083B5F6C[];
 extern const u16 gTrainerCardBadgesMap[][4];
 
-static const u8 sHoennTrainerCardBadges_Gfx[] = INCBIN_U8("graphics/trainer_card/badges.4bpp");
+static const u8 sHoennTrainerCardBadges_Gfx[] = INCGFX_U8("graphics/trainer_card/badges.png", ".4bpp");
 
 static struct TrainerCardData * const sData = (struct TrainerCardData *)gSharedMem;
 
@@ -981,9 +981,9 @@ static const u16 *const sHoennTrainerCardPals[] =
     gHoennTrainerCardGold_Pal,
 };
 
-static const u16 sHoennTrainerCardFemaleBg_Pal[] = INCBIN_U16("graphics/trainer_card/female_bg.gbapal");
-static const u16 sHoennTrainerCardBadges_Pal[] = INCBIN_U16("graphics/trainer_card/badges.gbapal");
-static const u16 sTrainerCardStar_Pal[] = INCBIN_U16("graphics/trainer_card/star.gbapal");
+static const u16 sHoennTrainerCardFemaleBg_Pal[] = INCGFX_U16("graphics/trainer_card/female_bg.pal", ".gbapal");
+static const u16 sHoennTrainerCardBadges_Pal[] = INCGFX_U16("graphics/trainer_card/badges.png", ".gbapal");
+static const u16 sTrainerCardStar_Pal[] = INCGFX_U16("graphics/trainer_card/star.pal", ".gbapal");
 const u16 gUnknown_083B5F6C[] = INCBIN_U16("graphics/trainer_card/83B5F6C.gbapal");
 const u16 gTrainerCardBadgesMap[][4] = INCBIN_U16("graphics/trainer_card/83B5F8C_map.bin");
 
