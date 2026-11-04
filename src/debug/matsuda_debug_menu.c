@@ -27,7 +27,7 @@ static void Task_StartShowContestResults(u8 taskId);
 static void Task_StartCommunication(u8);
 static void Task_StartCommunicateRngRS(u8);
 static void Task_StartCommunicateLeaderIdsRS(u8);
-static void sub_80A9D58(u8);
+static void Task_LinkContest_SetUpContestRS(u8);
 static void sub_80A9DBC(u8);
 static void sub_80A9DD8(u8);
 static void sub_80A9E04(u8 taskId);
@@ -151,7 +151,7 @@ static void Task_StartCommunicateRngRS(u8 taskId)
 
 static void Task_StartCommunicateLeaderIdsRS(u8 taskId)
 {
-    SetTaskFuncWithFollowupFunc(taskId, Task_LinkContest_CommunicateLeaderIdsRS, sub_80A9D58);
+    SetTaskFuncWithFollowupFunc(taskId, Task_LinkContest_CommunicateLeaderIdsRS, Task_LinkContest_SetUpContestRS);
 }
 
 static void Task_LinkContest_WaitDisconnect(u8 taskId)
@@ -170,7 +170,7 @@ static void Task_LinkContest_Disconnect(u8 taskId)
     gTasks[taskId].func = Task_LinkContest_WaitDisconnect;
 }
 
-static void sub_80A9D58(u8 taskId)
+static void Task_LinkContest_SetUpContestRS(u8 taskId)
 {
    int i;
    u8 leaderIds[CONTESTANT_COUNT];
