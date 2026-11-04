@@ -118,7 +118,7 @@ static void ClearWindowTextLines_TextMode0_TextMode1(struct Window *, u8);
 static void ClearWindowTextLines_TextMode2(struct Window *, u8);
 static void TryEraseDownArrow(struct Window *);
 static u16 GetBlankTileNum(struct Window *);
-static u8 WaitWithDownArrow(struct Window *);
+static u8 TextPrinterWaitWithDownArrow(struct Window *);
 static void DrawInitialDownArrow(struct Window *);
 static void UpdateDownArrowAnimation(struct Window *);
 static u16 GetCursorTileNum(struct Window *, u32, u32);
@@ -2370,9 +2370,9 @@ u8 sub_8003490(struct Window *win, u8 c, u16 tileDataStartOffset, u8 left, u8 to
     return retVal;
 }
 
-void RenderTextHandleBold(u8 *tileData, const u8 *str)
+void RenderTextHandleBold(u8 *pixels, const u8 *str)
 {
-    Text_InitWindow8004E3C(&gWindowTemplate_81E6C74, tileData, str);
+    Text_InitWindow8004E3C(&gWindowTemplate_81E6C74, pixels, str);
 }
 
 u8 sub_80034EC(u8 *str)
@@ -2450,7 +2450,7 @@ static u8 UpdateWindowText(struct Window *win)
         break;
     case WIN_STATE_WAIT_CLEAR:
         // Erase the text once a button is pressed
-        if (WaitWithDownArrow(win))
+        if (TextPrinterWaitWithDownArrow(win))
         {
             Text_ClearWindow(win);
             win->state = WIN_STATE_NORMAL;
@@ -2459,7 +2459,7 @@ static u8 UpdateWindowText(struct Window *win)
         return FALSE;
     case WIN_STATE_WAIT_SCROLL:
         // Scroll the text once a button is pressed
-        if (WaitWithDownArrow(win))
+        if (TextPrinterWaitWithDownArrow(win))
         {
             ScrollWindowTextLines(win);
             win->state = WIN_STATE_NORMAL;
@@ -3229,7 +3229,7 @@ static void DrawDownArrow(struct Window *win)
     }
 }
 
-static u8 WaitWithDownArrow(struct Window *win)
+static u8 TextPrinterWaitWithDownArrow(struct Window *win)
 {
     u8 retVal = TRUE;
 
