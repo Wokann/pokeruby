@@ -228,9 +228,9 @@ static void CreateMonDexNum(u16 entryNum, u8 left, u8 top, u16 screenBase);
 static void CreateCaughtBall(bool16 owned, u8 x, u8 y, u16 screenBase);
 static u8 CreateMonName(u16 num, u8 left, u8 top);
 static void ClearMonListEntry(u8 x, u8 y, u16 screenBase);
-static void CreateMonSpritesAtPos(u16 selectedMon, u16 b);
+static void CreateMonSpritesAtPos(u16 selectedMon, u16 screenBase);
 static bool8 UpdateDexListScroll(u8 direction, u8 monMoveIncrement, u8 scrollTimerMax);
-static u16 TryDoPokedexScroll(u16 selectedMon, u16 b);
+static u16 TryDoPokedexScroll(u16 selectedMon, u16 screenBase);
 static void UpdateSelectedMonSpriteId(void);
 static bool8 TryDoInfoScreenScroll(void);
 static u8 ClearMonSprites(void);
@@ -258,8 +258,8 @@ static void Task_HandleSizeScreenInput(u8 taskId);
 static void Task_SwitchScreensFromSizeScreen(u8 taskId);
 static void LoadScreenSelectBarMain(u16 screenBase);
 static void LoadScreenSelectBarSubmenu(u16 screenBase);
-static void HighlightScreenSelectBarItem(u8 selectedScreen, u16 b);
-static void HighlightSubmenuScreenSelectBarItem(u8 a, u16 b);
+static void HighlightScreenSelectBarItem(u8 selectedScreen, u16 screenBase);
+static void HighlightSubmenuScreenSelectBarItem(u8 selectedScreen, u16 screenBase);
 static void Task_DisplayCaughtMonDexPage(u8);
 static void Task_HandleCaughtMonPageInput(u8);
 static void Task_ExitCaughtMonPage(u8);
@@ -269,7 +269,7 @@ static void ResetOtherVideoRegisters(u16);
 static void PrintEntryScreenDexNum(u16 order, u8, u8);
 static u8 PrintEntryScreenSpeciesName(u16 num, u8, u8);
 static u8 PrintCryScreenSpeciesName(u16 num, u8, u8, u8);
-static void UnusedPrintMonName(const u8 *name, u8, u8);
+static void PrintMonCategoryText(const u8 *categoryName, u8, u8);
 static void PrintMonHeight(u16 height, u8 left, u8 top);
 static void PrintMonWeight(u16 weight, u8 left, u8 top);
 static void RS_DrawFootprint(u16 offset, u16 tileNum);
@@ -448,52 +448,52 @@ static const union AnimCmd sSpriteAnim_OwnText[] =
     ANIMCMD_FRAME(192, 30),
     ANIMCMD_END,
 };
-static const union AnimCmd gSpriteAnim_83A047C[] =
+static const union AnimCmd sSpriteAnim_SeenOwnDigit0[] =
 {
     ANIMCMD_FRAME(224, 30),
     ANIMCMD_END,
 };
-static const union AnimCmd gSpriteAnim_83A0484[] =
+static const union AnimCmd sSpriteAnim_SeenOwnDigit1[] =
 {
     ANIMCMD_FRAME(226, 30),
     ANIMCMD_END,
 };
-static const union AnimCmd gSpriteAnim_83A048C[] =
+static const union AnimCmd sSpriteAnim_SeenOwnDigit2[] =
 {
     ANIMCMD_FRAME(228, 30),
     ANIMCMD_END,
 };
-static const union AnimCmd gSpriteAnim_83A0494[] =
+static const union AnimCmd sSpriteAnim_SeenOwnDigit3[] =
 {
     ANIMCMD_FRAME(230, 30),
     ANIMCMD_END,
 };
-static const union AnimCmd gSpriteAnim_83A049C[] =
+static const union AnimCmd sSpriteAnim_SeenOwnDigit4[] =
 {
     ANIMCMD_FRAME(232, 30),
     ANIMCMD_END,
 };
-static const union AnimCmd gSpriteAnim_83A04A4[] =
+static const union AnimCmd sSpriteAnim_SeenOwnDigit5[] =
 {
     ANIMCMD_FRAME(234, 30),
     ANIMCMD_END,
 };
-static const union AnimCmd gSpriteAnim_83A04AC[] =
+static const union AnimCmd sSpriteAnim_SeenOwnDigit6[] =
 {
     ANIMCMD_FRAME(236, 30),
     ANIMCMD_END,
 };
-static const union AnimCmd gSpriteAnim_83A04B4[] =
+static const union AnimCmd sSpriteAnim_SeenOwnDigit7[] =
 {
     ANIMCMD_FRAME(238, 30),
     ANIMCMD_END,
 };
-static const union AnimCmd gSpriteAnim_83A04BC[] =
+static const union AnimCmd sSpriteAnim_SeenOwnDigit8[] =
 {
     ANIMCMD_FRAME(240, 30),
     ANIMCMD_END,
 };
-static const union AnimCmd gSpriteAnim_83A04C4[] =
+static const union AnimCmd sSpriteAnim_SeenOwnDigit9[] =
 {
     ANIMCMD_FRAME(242, 30),
     ANIMCMD_END,
@@ -527,18 +527,18 @@ static const union AnimCmd *const sSpriteAnimTable_SeenOwnText[] =
     sSpriteAnim_SeenText,
     sSpriteAnim_OwnText
 };
-static const union AnimCmd *const gSpriteAnimTable_83A04F8[] =
+static const union AnimCmd *const sSpriteAnimTable_SeenOwnNumber[] =
 {
-    gSpriteAnim_83A047C,
-    gSpriteAnim_83A0484,
-    gSpriteAnim_83A048C,
-    gSpriteAnim_83A0494,
-    gSpriteAnim_83A049C,
-    gSpriteAnim_83A04A4,
-    gSpriteAnim_83A04AC,
-    gSpriteAnim_83A04B4,
-    gSpriteAnim_83A04BC,
-    gSpriteAnim_83A04C4,
+    sSpriteAnim_SeenOwnDigit0,
+    sSpriteAnim_SeenOwnDigit1,
+    sSpriteAnim_SeenOwnDigit2,
+    sSpriteAnim_SeenOwnDigit3,
+    sSpriteAnim_SeenOwnDigit4,
+    sSpriteAnim_SeenOwnDigit5,
+    sSpriteAnim_SeenOwnDigit6,
+    sSpriteAnim_SeenOwnDigit7,
+    sSpriteAnim_SeenOwnDigit8,
+    sSpriteAnim_SeenOwnDigit9,
 };
 static const union AnimCmd *const sSpriteAnimTable_DexListStartMenuCursor[] =
 {
@@ -594,12 +594,12 @@ static const struct SpriteTemplate sSeenOwnTextSpriteTemplate =
     .affineAnims = gDummySpriteAffineAnimTable,
     .callback = SpriteCB_SeenOwnInfo,
 };
-static const struct SpriteTemplate gSpriteTemplate_83A059C =
+static const struct SpriteTemplate sDexSeenOwnNumberSpriteTemplate =
 {
     .tileTag = TAG_DEX_INTERFACE,
     .paletteTag = TAG_DEX_INTERFACE,
     .oam = &sOamData_Dex8x16,
-    .anims = gSpriteAnimTable_83A04F8,
+    .anims = sSpriteAnimTable_SeenOwnNumber,
     .images = NULL,
     .affineAnims = gDummySpriteAffineAnimTable,
     .callback = SpriteCB_SeenOwnInfo,
@@ -2197,7 +2197,7 @@ static void ClearMonListEntry(u8 x, u8 y, u16 screenBase)
     }
 }
 
-static void CreateMonSpritesAtPos(u16 selectedMon, u16 b)
+static void CreateMonSpritesAtPos(u16 selectedMon, u16 screenBase)
 {
     u8 i;
     u16 dexNum;
@@ -2206,7 +2206,7 @@ static void CreateMonSpritesAtPos(u16 selectedMon, u16 b)
     for (i = 0; i < MAX_MONS_ON_SCREEN; i++)
         sPokedexView->monSpriteIds[i] = 0xFFFF;
     sPokedexView->selectedMonSpriteId = 0xFFFF;
-    CreateMonListEntry(0, selectedMon, b);
+    CreateMonListEntry(0, selectedMon, screenBase);
     REG_BG2VOFS = sPokedexView->initialVOffset;
 
     dexNum = GetPokemonSpriteToDisplay(selectedMon - 1);
@@ -2315,7 +2315,7 @@ static void CreateScrollingPokemonSprite(u8 direction, u16 selectedMon)
 }
 
 // Ugly, ugly, ugly. I couldn't get it to match otherwise.
-static u16 TryDoPokedexScroll(u16 selectedMon, u16 b)
+static u16 TryDoPokedexScroll(u16 selectedMon, u16 screenBase)
 {
     u8 scrollTimer;
     u8 scrollMonIncrement;
@@ -2365,7 +2365,7 @@ static u16 TryDoPokedexScroll(u16 selectedMon, u16 b)
             selectedMon = GetNextPosition(0, selectedMon, 0, sPokedexView->pokemonListCount - 1);
             CreateScrollingPokemonSprite(2, selectedMon);
             //goto _0808E60E
-            CreateMonListEntry(2, selectedMon, b);
+            CreateMonListEntry(2, selectedMon, screenBase);
             PlaySE(SE_DEX_SCROLL);
             goto _0808E5A2;
         }
@@ -2377,7 +2377,7 @@ static u16 TryDoPokedexScroll(u16 selectedMon, u16 b)
         selectedMon = GetNextPosition(1, selectedMon, 0, sPokedexView->pokemonListCount - 1);
         CreateScrollingPokemonSprite(1, selectedMon);
         //_0808E60E
-        CreateMonListEntry(1, selectedMon, b);
+        CreateMonListEntry(1, selectedMon, screenBase);
         PlaySE(SE_DEX_SCROLL);
         goto _0808E5A2;
     }
@@ -2560,7 +2560,7 @@ static void CreateInterfaceSprites(u8 page)
         StartSpriteAnim(&gSprites[spriteId], 1);
         drawNextDigit = FALSE;
 
-        spriteId = CreateSprite(&gSpriteTemplate_83A059C, 28, 48, 1);
+        spriteId = CreateSprite(&sDexSeenOwnNumberSpriteTemplate, 28, 48, 1);
         digitNum = sPokedexView->seenCount / 100;
         StartSpriteAnim(&gSprites[spriteId], digitNum);
         if (digitNum != 0)
@@ -2568,19 +2568,19 @@ static void CreateInterfaceSprites(u8 page)
         else
             gSprites[spriteId].invisible = TRUE;
 
-        spriteId = CreateSprite(&gSpriteTemplate_83A059C, 34, 48, 1);
+        spriteId = CreateSprite(&sDexSeenOwnNumberSpriteTemplate, 34, 48, 1);
         digitNum = (sPokedexView->seenCount % 100) / 10;
         if (digitNum != 0 || drawNextDigit != FALSE)
             StartSpriteAnim(&gSprites[spriteId], digitNum);
         else
             gSprites[spriteId].invisible = TRUE;
 
-        spriteId = CreateSprite(&gSpriteTemplate_83A059C, 40, 48, 1);
+        spriteId = CreateSprite(&sDexSeenOwnNumberSpriteTemplate, 40, 48, 1);
         digitNum = (sPokedexView->seenCount % 100) % 10;
         StartSpriteAnim(&gSprites[spriteId], digitNum);
         drawNextDigit = FALSE;
 
-        spriteId = CreateSprite(&gSpriteTemplate_83A059C, 28, 80, 1);
+        spriteId = CreateSprite(&sDexSeenOwnNumberSpriteTemplate, 28, 80, 1);
         digitNum = sPokedexView->ownCount / 100;
         StartSpriteAnim(&gSprites[spriteId], digitNum);
         if (digitNum != 0)
@@ -2588,14 +2588,14 @@ static void CreateInterfaceSprites(u8 page)
         else
             gSprites[spriteId].invisible = TRUE;
 
-        spriteId = CreateSprite(&gSpriteTemplate_83A059C, 34, 80, 1);
+        spriteId = CreateSprite(&sDexSeenOwnNumberSpriteTemplate, 34, 80, 1);
         digitNum = (sPokedexView->ownCount % 100) / 10;
         if (digitNum != 0 || drawNextDigit != FALSE)
             StartSpriteAnim(&gSprites[spriteId], digitNum);
         else
             gSprites[spriteId].invisible = TRUE;
 
-        spriteId = CreateSprite(&gSpriteTemplate_83A059C, 40, 80, 1);
+        spriteId = CreateSprite(&sDexSeenOwnNumberSpriteTemplate, 40, 80, 1);
         digitNum = (sPokedexView->ownCount % 100) % 10;
         StartSpriteAnim(&gSprites[spriteId], digitNum);
 
@@ -2875,7 +2875,7 @@ static void Task_LoadInfoScreen(u8 taskId)
         Menu_PrintText(gText_UnkWeight, 16, 9);
         if (sPokedexListItem->owned)
         {
-            UnusedPrintMonName(gPokedexEntries[sPokedexListItem->dexNum].categoryName, CATEGORY_LEFT, 5);
+            PrintMonCategoryText(gPokedexEntries[sPokedexListItem->dexNum].categoryName, CATEGORY_LEFT, 5);
             PrintMonHeight(gPokedexEntries[sPokedexListItem->dexNum].height, 16, 7);
             PrintMonWeight(gPokedexEntries[sPokedexListItem->dexNum].weight, 16, 9);
             Menu_PrintText(gPokedexEntries[sPokedexListItem->dexNum].descriptionPage1, 2, 13);
@@ -3417,7 +3417,7 @@ static void LoadScreenSelectBarSubmenu(u16 screenBase)
 }
 
 #ifdef NONMATCHING
-static void HighlightScreenSelectBarItem(u8 selectedScreen, u16 b)
+static void HighlightScreenSelectBarItem(u8 selectedScreen, u16 screenBase)
 {
     u8 i;   //r1
     u8 j;   //r3
@@ -3434,7 +3434,7 @@ static void HighlightScreenSelectBarItem(u8 selectedScreen, u16 b)
 
         for (j = 0; j < 5; j++)
         {
-            u32 r0 = b * 0x800 + (r7 + j) * 2;
+            u32 r0 = screenBase * 0x800 + (r7 + j) * 2;
             u8 *ptr;
 
             ptr = (void *)VRAM;
@@ -3446,7 +3446,7 @@ static void HighlightScreenSelectBarItem(u8 selectedScreen, u16 b)
     r6 = 0x4000;
     for (j = 0; j < 5; j++)
     {
-        u32 r0 = b * 0x800 + j * 2;
+        u32 r0 = screenBase * 0x800 + j * 2;
         u8 *ptr;
 
         ptr = (void *)VRAM + 0x32;
@@ -3457,7 +3457,7 @@ static void HighlightScreenSelectBarItem(u8 selectedScreen, u16 b)
 }
 #else
 NAKED
-static void HighlightScreenSelectBarItem(u8 selectedScreen, u16 b)
+static void HighlightScreenSelectBarItem(u8 selectedScreen, u16 screenBase)
 {
     asm(".syntax unified\n\
     push {r4-r7,lr}\n\
@@ -3563,7 +3563,7 @@ _08090640: .4byte 0x06000072\n\
 
 //Nope, can't get this one to match, either.
 #ifdef NONMATCHING
-static void HighlightSubmenuScreenSelectBarItem(u8 a, u16 b)
+static void HighlightSubmenuScreenSelectBarItem(u8 selectedScreen, u16 screenBase)
 {
     u8 i;
     u8 j;
@@ -3573,9 +3573,9 @@ static void HighlightSubmenuScreenSelectBarItem(u8 a, u16 b)
         u8 r8 = i * 5 + 1;
         u32 r5;
 
-        if (i == a || i == 0)
+        if (i == selectedScreen || i == 0)
             r5 = 0x2000;
-        else if (a != 0)
+        else if (selectedScreen != 0)
             r5 = 0x4000;
 
         for (j = 0; j < 5; j++)
@@ -3583,9 +3583,9 @@ static void HighlightSubmenuScreenSelectBarItem(u8 a, u16 b)
             u16 (*vramData)[0x400];
 
             vramData = (u16 (*)[])VRAM;
-            vramData[b][r8 + j] = (vramData[b][r8 + j] & 0xFFF) | r5;
+            vramData[screenBase][r8 + j] = (vramData[screenBase][r8 + j] & 0xFFF) | r5;
             vramData = (u16 (*)[])(VRAM + 0x40);
-            vramData[b][r8 + j] = (vramData[b][r8 + j] & 0xFFF) | r5;
+            vramData[screenBase][r8 + j] = (vramData[screenBase][r8 + j] & 0xFFF) | r5;
         }
     }
 
@@ -3594,14 +3594,14 @@ static void HighlightSubmenuScreenSelectBarItem(u8 a, u16 b)
         u16 (*vramData)[0x400];
 
         vramData = (u16 (*)[])(VRAM + 0x32);
-        vramData[b][j] = (vramData[b][j] & 0xFFF) | 0x4000;
+        vramData[screenBase][j] = (vramData[screenBase][j] & 0xFFF) | 0x4000;
         vramData = (u16 (*)[])(VRAM + 0x72);
-        vramData[b][j] = (vramData[b][j] & 0xFFF) | 0x4000;
+        vramData[screenBase][j] = (vramData[screenBase][j] & 0xFFF) | 0x4000;
     }
 }
 #else
 NAKED
-static void HighlightSubmenuScreenSelectBarItem(u8 a, u16 b)
+static void HighlightSubmenuScreenSelectBarItem(u8 selectedScreen, u16 screenBase)
 {
     asm(".syntax unified\n\
     push {r4-r7,lr}\n\
@@ -3781,7 +3781,7 @@ static void Task_DisplayCaughtMonDexPage(u8 taskId)
         Menu_PrintText(gText_5MarksPokemon, CATEGORY_LEFT, 5);
         Menu_PrintText(gText_UnkHeight, 16, 7);
         Menu_PrintText(gText_UnkWeight, 16, 9);
-        UnusedPrintMonName(gPokedexEntries[dexNum].categoryName, CATEGORY_LEFT, 5);
+        PrintMonCategoryText(gPokedexEntries[dexNum].categoryName, CATEGORY_LEFT, 5);
         PrintMonHeight(gPokedexEntries[dexNum].height, 16, 7);
         PrintMonWeight(gPokedexEntries[dexNum].weight, 16, 9);
         Menu_PrintText(gPokedexEntries[dexNum].descriptionPage1, 2, 13);
@@ -4183,7 +4183,7 @@ static u8 PrintCryScreenSpeciesName(u16 num, u8 left, u8 top, u8 d)
     return i;
 }
 
-static void UnusedPrintMonName(const u8 *name, u8 left, u8 top)
+static void PrintMonCategoryText(const u8 *categoryName, u8 left, u8 top)
 {
     u8 str[32];
     u8 i;
@@ -4191,8 +4191,8 @@ static void UnusedPrintMonName(const u8 *name, u8 left, u8 top)
     u8 j;
 #endif
 
-    for (i = 0; name[i] != EOS && i < 11; i++)
-        str[i] = name[i];
+    for (i = 0; categoryName[i] != EOS && i < 11; i++)
+        str[i] = categoryName[i];
 #if ENGLISH
     for (j = 0; gText_5MarksPokemon[j] == CHAR_QUESTION_MARK || gText_5MarksPokemon[j] == CHAR_SPACE; j++)
         ;
