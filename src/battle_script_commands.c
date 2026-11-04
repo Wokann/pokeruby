@@ -70,7 +70,6 @@ static bool8 IsTwoTurnsMove(u16 move);
 static void TrySetDestinyBondToHappen(void);
 static void CheckWonderGuardAndLevitate(void);
 static u8 AttacksThisTurn(u8 battler, u16 move); //Note: returns 1 if it's a charging turn, otherwise 2
-void UndoEffectsAfterFainting(void);
 //MonTryLearningNewMove teach poke a move
 
 //extern BattleScripts
@@ -2925,7 +2924,7 @@ static void atk1B_cleareffectsonfaint(void)
         gBattleMons[gActiveBattler].status1 = STATUS1_NONE;
         BtlController_EmitSetMonData(B_COMM_TO_CONTROLLER, REQUEST_STATUS_BATTLE, 0, sizeof(gBattleMons[gActiveBattler].status1), &gBattleMons[gActiveBattler].status1);
         MarkBattlerForControllerExec(gActiveBattler);
-        UndoEffectsAfterFainting();
+        FaintClearSetData();
         gBattlescriptCurrInstr += 2;
     }
 }

@@ -126,7 +126,7 @@ static void SpriteCB_BattleSpriteSlideLeft(struct Sprite *sprite);
 static void SpriteCB_Idle(struct Sprite *sprite);
 static void BattleIntroPrepareBackgroundSlide(void);
 static void CheckFocusPunch_ClearVarsBeforeTurnStarts(void);
-void SetActionsAndBanksTurnOrder(void);
+void SetActionsAndBattlersTurnOrder(void);
 static void TurnValuesCleanUp(bool8);
 static void RunTurnActionsFunctions(void);
 void HandleEndTurn_FinishBattle();
@@ -167,7 +167,7 @@ void CB2_InitBattle(void)
     if (gBattleTypeFlags & BATTLE_TYPE_MULTI)
     {
         HandleLinkBattleSetup();
-        SetMainCallback2(sub_800F104);
+        SetMainCallback2(CB2_PreInitMultiBattle);
         gBattleCommunication[MULTIUSE_STATE] = 0;
     }
     else
@@ -560,18 +560,18 @@ void PrepareOwnMultiPartnerBuffer(void)
     memcpy(eMultiTxBuffer.multiBattleMons, gMultiPartnerParty, MULTI_PARTY_SIZE * sizeof(struct MultiPartnerMenuPokemon));
 }
 
-void sub_800F104(void)
+void CB2_PreInitMultiBattle(void)
 {
-    u8 playerId;
+    u8 playerMultiplayerId;
     MainCallback *pSavedCallback;
-    u16 *pSavedBattleTypeFlags;
+    u16 *savedBattleTypeFlags;
     s32 i;
 
-    playerId = GetMultiplayerId();
-    gBattleStruct->multiplayerId = playerId;
+    playerMultiplayerId = GetMultiplayerId();
+    gBattleStruct->multiplayerId = playerMultiplayerId;
     // Seriously, Game Freak?
     pSavedCallback = &gBattleStruct->savedCallback;
-    pSavedBattleTypeFlags = &gBattleStruct->savedBattleTypeFlags;
+    savedBattleTypeFlags = &gBattleStruct->savedBattleTypeFlags;
     RunTasks();
     AnimateSprites();
     BuildOamBuffer();
@@ -607,17 +607,17 @@ void sub_800F104(void)
             ResetBlockReceivedFlags();
             for (i = 0; i < MAX_LINK_PLAYERS; i++)
             {
-                if (i != playerId)
+                if (i != playerMultiplayerId)
                 {
-                    if ((!(gLinkPlayers[i].id & 1) && !(gLinkPlayers[playerId].id & 1))
-                     || ((gLinkPlayers[i].id & 1) && (gLinkPlayers[playerId].id & 1)))
+                    if ((!(gLinkPlayers[i].id & 1) && !(gLinkPlayers[playerMultiplayerId].id & 1))
+                     || ((gLinkPlayers[i].id & 1) && (gLinkPlayers[playerMultiplayerId].id & 1)))
                         memcpy(gMultiPartnerParty, gBlockRecvBuffer[i], MULTI_PARTY_SIZE * sizeof(struct MultiPartnerMenuPokemon));
                 }
             }
             gBattleCommunication[MULTIUSE_STATE]++;
             *pSavedCallback = gMain.savedCallback;
-            *pSavedBattleTypeFlags = gBattleTypeFlags;
-            gMain.savedCallback = sub_800F104;
+            *savedBattleTypeFlags = gBattleTypeFlags;
+            gMain.savedCallback = CB2_PreInitMultiBattle;
             OpenPartyMenu(PARTY_MENU_TYPE_MULTI_SHOWCASE, 0);
         }
         break;
@@ -631,7 +631,7 @@ void sub_800F104(void)
     case 3:
         if (gReceivedRemoteLinkPlayers == 0)
         {
-            gBattleTypeFlags = *pSavedBattleTypeFlags;
+            gBattleTypeFlags = *savedBattleTypeFlags;
             gMain.savedCallback = *pSavedCallback;
             SetMainCallback2(CB2_InitBattleInternal);
         }
@@ -951,9 +951,12 @@ void BattleMainCB2(void)
     RunTasks();
 }
 
+#define sState data[0]
+#define sDelay data[4]
+
 void SpriteCB_UnusedBattleInit(struct Sprite *sprite)
 {
-    sprite->data[0] = 0;
+    sprite->sState = 0;
     sprite->callback = SpriteCB_UnusedBattleInit_Main;
 }
 
@@ -961,24 +964,24 @@ void SpriteCB_UnusedBattleInit_Main(struct Sprite *sprite)
 {
     u16 *arr = (u16 *)gSharedMem;
 
-    switch (sprite->data[0])
+    switch (sprite->sState)
     {
     case 0:
-        sprite->data[0]++;
+        sprite->sState++;
         sprite->data[1] = 0;
         sprite->data[2] = 0x281;
         sprite->data[3] = 0;
-        sprite->data[4] = 1;
+        sprite->sDelay = 1;
         // fall through
     case 1:
-        sprite->data[4]--;
-        if (sprite->data[4] == 0)
+        sprite->sDelay--;
+        if (sprite->sDelay == 0)
         {
             s32 i;
             s32 r2;
             s32 r0;
 
-            sprite->data[4] = 2;
+            sprite->sDelay = 2;
             r2 = sprite->data[1] + sprite->data[3] * 32;
             r0 = sprite->data[2] - sprite->data[3] * 32;
             for (i = 0; i < 29; i += 2)
@@ -989,7 +992,7 @@ void SpriteCB_UnusedBattleInit_Main(struct Sprite *sprite)
             sprite->data[3]++;
             if (sprite->data[3] == 21)
             {
-                sprite->data[0]++;
+                sprite->sState++;
                 sprite->data[1] = 32;
             }
         }
@@ -1001,6 +1004,9 @@ void SpriteCB_UnusedBattleInit_Main(struct Sprite *sprite)
         break;
     }
 }
+
+#undef sState
+#undef sDelay
 
 static u8 CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum)
 {
@@ -1246,20 +1252,20 @@ void CB2_InitEndLinkBattle(void)
     gTasks[taskId].data[2] = 0x5A;
     gTasks[taskId].data[5] = 1;
     BufferPartyVsScreenHealth_AtEnd(taskId);
-    SetMainCallback2(sub_80101B8);
+    SetMainCallback2(CB2_EndLinkBattle);
     gBattleCommunication[MULTIUSE_STATE] = 0;
 }
 
-void sub_80101B8(void)
+void CB2_EndLinkBattle(void)
 {
-    c2_081284E0();
+    EndLinkBattleInSteps();
     AnimateSprites();
     BuildOamBuffer();
     UpdatePaletteFade();
     RunTasks();
 }
 
-void c2_081284E0(void)
+void EndLinkBattleInSteps(void)
 {
     switch (gBattleCommunication[MULTIUSE_STATE])
     {
@@ -2975,6 +2981,9 @@ void debug_sub_80132C8(u8 a, void *b, u32 c)
 }
 #endif
 
+#define sBattler   data[0]
+#define sSpeciesId data[2]
+
 void SpriteCB_WildMon(struct Sprite *sprite)
 {
     sprite->callback = SpriteCB_MoveWildMonToRight;
@@ -2990,7 +2999,7 @@ void SpriteCB_MoveWildMonToRight(struct Sprite *sprite)
         if (sprite->x2 == 0)
         {
             sprite->callback = SpriteCB_WildMonShowHealthbox;
-            PlayCry_Normal(sprite->data[2], 25);
+            PlayCry_Normal(sprite->sSpeciesId, 25);
         }
     }
 }
@@ -2999,8 +3008,8 @@ void SpriteCB_WildMonShowHealthbox(struct Sprite *sprite)
 {
     if (sprite->animEnded)
     {
-        StartHealthboxSlideIn(sprite->data[0]);
-        SetHealthboxSpriteVisible(gHealthboxSpriteIds[sprite->data[0]]);
+        StartHealthboxSlideIn(sprite->sBattler);
+        SetHealthboxSpriteVisible(gHealthboxSpriteIds[sprite->sBattler]);
         sprite->callback = SpriteCallbackDummy_2;
         StartSpriteAnimIfDifferent(sprite, 0);
         BeginNormalPaletteFade(0x00020000, 0, 10, 0, RGB(15, 15, 15));
@@ -3011,22 +3020,25 @@ void SpriteCallbackDummy_2(struct Sprite *sprite)
 {
 }
 
+#define sNumFlickers data[3]
+#define sDelay       data[4]
+
 void SpriteCB_InitFlicker(struct Sprite *sprite)
 {
-    sprite->data[3] = 6;
-    sprite->data[4] = 1;
+    sprite->sNumFlickers = 6;
+    sprite->sDelay = 1;
     sprite->callback = SpriteCB_Flicker;
 }
 
 void SpriteCB_Flicker(struct Sprite *sprite)
 {
-    sprite->data[4]--;
-    if (sprite->data[4] == 0)
+    sprite->sDelay--;
+    if (sprite->sDelay == 0)
     {
-        sprite->data[4] = 8;
+        sprite->sDelay = 8;
         sprite->invisible ^= 1;
-        sprite->data[3]--;
-        if (sprite->data[3] == 0)
+        sprite->sNumFlickers--;
+        if (sprite->sNumFlickers == 0)
         {
             sprite->invisible = FALSE;
             sprite->callback = SpriteCallbackDummy_2;
@@ -3035,16 +3047,19 @@ void SpriteCB_Flicker(struct Sprite *sprite)
     }
 }
 
+#undef sNumFlickers
+#undef sDelay
+
 void SpriteCB_FaintOpponentMon(struct Sprite *sprite)
 {
-    u8 battler = sprite->data[0];
+    u8 battler = sprite->sBattler;
     u16 species;
     u8 yOffset;
 
     if (gBattleSpriteInfo[battler].transformSpecies != 0)
         species = gBattleSpriteInfo[battler].transformSpecies;
     else
-        species = sprite->data[2];
+        species = sprite->sSpeciesId;
 
     GetMonData(&gEnemyParty[gBattlerPartyIndexes[battler]], MON_DATA_PERSONALITY);  // Unused return value
 
@@ -3098,13 +3113,16 @@ void SpriteCB_AnimFaintOpponent(struct Sprite *sprite)
         else
         {
             // this should use a MEMSET_ALT, but *(dst++) wont match with it.
-            dst = (u8 *)gMonSpriteGfx_Sprite_ptr[GetBattlerPosition(sprite->data[0])] + (gBattleMonForms[sprite->data[0]] * MON_PIC_SIZE) + (sprite->data[3] * (MON_PIC_WIDTH / TILE_WIDTH * TILE_SIZE_4BPP));
+            dst = (u8 *)gMonSpriteGfx_Sprite_ptr[GetBattlerPosition(sprite->sBattler)] + (gBattleMonForms[sprite->sBattler] * MON_PIC_SIZE) + (sprite->data[3] * (MON_PIC_WIDTH / TILE_WIDTH * TILE_SIZE_4BPP));
             for (i = 0; i < MON_PIC_WIDTH / TILE_WIDTH * TILE_SIZE_4BPP; i++)
                 *(dst++) = 0;
-            StartSpriteAnim(sprite, gBattleMonForms[sprite->data[0]]);
+            StartSpriteAnim(sprite, gBattleMonForms[sprite->sBattler]);
         }
     }
 }
+
+#undef sBattler
+#undef sSpeciesId
 
 void SpriteCB_ShowAsMoveTarget(struct Sprite *sprite)
 {
@@ -3157,14 +3175,26 @@ static void SpriteCB_Idle(struct Sprite *sprite)
 {
 }
 
+#define sSpeedX data[1]
+#define sSpeedY data[2]
+
 void SpriteCB_FaintSlideAnim(struct Sprite *sprite)
 {
     if ((gIntroSlideFlags & 1) == 0)
     {
-        sprite->x2 += sprite->data[1];
-        sprite->y2 += sprite->data[2];
+        sprite->x2 += sprite->sSpeedX;
+        sprite->y2 += sprite->sSpeedY;
     }
 }
+
+#undef sSpeedX
+#undef sSpeedY
+
+#define sSinIndex        data[0]
+#define sDelta           data[1]
+#define sAmplitude       data[2]
+#define sBouncerSpriteId data[3]
+#define sWhich           data[4]
 
 void DoBounceEffect(u8 battler, u8 which, s8 delta, s8 amplitude)
 {
@@ -3188,19 +3218,19 @@ void DoBounceEffect(u8 battler, u8 which, s8 delta, s8 amplitude)
         bouncerSpriteId = gHealthboxSpriteIds[battler];
         gBattleHealthBoxInfo[battler].healthboxBounceSpriteId = invisibleSpriteId;
         gBattleHealthBoxInfo[battler].healthboxIsBouncing = TRUE;
-        gSprites[invisibleSpriteId].data[0] = 0x80;
+        gSprites[invisibleSpriteId].sSinIndex = 0x80;
     }
     else
     {
         bouncerSpriteId = gBattlerSpriteIds[battler];
         gBattleHealthBoxInfo[battler].battlerBounceSpriteId = invisibleSpriteId;
         gBattleHealthBoxInfo[battler].battlerIsBouncing = TRUE;
-        gSprites[invisibleSpriteId].data[0] = 0xC0;
+        gSprites[invisibleSpriteId].sSinIndex = 0xC0;
     }
-    gSprites[invisibleSpriteId].data[1] = delta;
-    gSprites[invisibleSpriteId].data[2] = amplitude;
-    gSprites[invisibleSpriteId].data[3] = bouncerSpriteId;
-    gSprites[invisibleSpriteId].data[4] = which;
+    gSprites[invisibleSpriteId].sDelta = delta;
+    gSprites[invisibleSpriteId].sAmplitude = amplitude;
+    gSprites[invisibleSpriteId].sBouncerSpriteId = bouncerSpriteId;
+    gSprites[invisibleSpriteId].sWhich = which;
     gSprites[bouncerSpriteId].x2 = 0;
     gSprites[bouncerSpriteId].y2 = 0;
 }
@@ -3213,7 +3243,7 @@ void EndBounceEffect(u8 battler, u8 which)
     {
         if (!gBattleHealthBoxInfo[battler].healthboxIsBouncing)
             return;
-        bouncerSpriteId = gSprites[gBattleHealthBoxInfo[battler].healthboxBounceSpriteId].data[3];
+        bouncerSpriteId = gSprites[gBattleHealthBoxInfo[battler].healthboxBounceSpriteId].sBouncerSpriteId;
         DestroySprite(&gSprites[gBattleHealthBoxInfo[battler].healthboxBounceSpriteId]);
         gBattleHealthBoxInfo[battler].healthboxIsBouncing = FALSE;
     }
@@ -3221,7 +3251,7 @@ void EndBounceEffect(u8 battler, u8 which)
     {
         if (!gBattleHealthBoxInfo[battler].battlerIsBouncing)
             return;
-        bouncerSpriteId = gSprites[gBattleHealthBoxInfo[battler].battlerBounceSpriteId].data[3];
+        bouncerSpriteId = gSprites[gBattleHealthBoxInfo[battler].battlerBounceSpriteId].sBouncerSpriteId;
         DestroySprite(&gSprites[gBattleHealthBoxInfo[battler].battlerBounceSpriteId]);
         gBattleHealthBoxInfo[battler].battlerIsBouncing = FALSE;
     }
@@ -3231,17 +3261,23 @@ void EndBounceEffect(u8 battler, u8 which)
 
 void SpriteCB_BounceEffect(struct Sprite *sprite)
 {
-    u8 bouncerSpriteId = sprite->data[3];
+    u8 bouncerSpriteId = sprite->sBouncerSpriteId;
     s32 index;
 
-    if (sprite->data[4] == BOUNCE_HEALTHBOX)
-        index = sprite->data[0];
+    if (sprite->sWhich == BOUNCE_HEALTHBOX)
+        index = sprite->sSinIndex;
     else
-        index = sprite->data[0];
+        index = sprite->sSinIndex;
 
-    gSprites[bouncerSpriteId].y2 = Sin(index, sprite->data[2]) + sprite->data[2];
-    sprite->data[0] = (sprite->data[0] + sprite->data[1]) & 0xFF;
+    gSprites[bouncerSpriteId].y2 = Sin(index, sprite->sAmplitude) + sprite->sAmplitude;
+    sprite->sSinIndex = (sprite->sSinIndex + sprite->sDelta) & 0xFF;
 }
+
+#undef sSinIndex
+#undef sDelta
+#undef sAmplitude
+#undef sBouncerSpriteId
+#undef sWhich
 
 void BeginBattleIntroDummy(void)
 {
@@ -3517,7 +3553,7 @@ void SwitchInClearSetData(void)
     gCurrentMove = MOVE_NONE;
 }
 
-void UndoEffectsAfterFainting(void)
+void FaintClearSetData(void)
 {
     s32 i;
     u8 *ptr;
@@ -3612,13 +3648,13 @@ static void BattleIntroPrepareBackgroundSlide(void)
         gActiveBattler = GetBattlerAtPosition(B_POSITION_PLAYER_LEFT);
         BtlController_EmitIntroSlide(B_COMM_TO_CONTROLLER, gBattleEnvironment);
         MarkBattlerForControllerExec(gActiveBattler);
-        gBattleMainFunc = sub_8011384;
+        gBattleMainFunc = BattleIntroDrawTrainersOrMonsSprites;
         gBattleCommunication[MULTIUSE_STATE] = 0;
         gBattleCommunication[1] = 0;
     }
 }
 
-void sub_8011384(void)
+void BattleIntroDrawTrainersOrMonsSprites(void)
 {
     u8 *ptr;
     s32 i;
@@ -3769,7 +3805,7 @@ void BattleIntroPrintTrainerWantsToBattle(void)
     {
         gActiveBattler = GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT);
         PrepareStringBattle(STRINGID_INTROMSG, gActiveBattler);
-        gBattleMainFunc = sub_8011800;
+        gBattleMainFunc = BattleIntroPrintOpponentSendsOut;
     }
 }
 
@@ -3782,16 +3818,16 @@ void BattleIntroPrintWildMonAttacked(void)
     }
 }
 
-void sub_8011800(void)
+void BattleIntroPrintOpponentSendsOut(void)
 {
     if (gBattleControllerExecFlags == 0)
     {
         PrepareStringBattle(STRINGID_INTROSENDOUT, GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT));
-        gBattleMainFunc = sub_8011834;
+        gBattleMainFunc = BattleIntroOpponentSendsOutMonAnimation;
     }
 }
 
-void sub_8011834(void)
+void BattleIntroOpponentSendsOutMonAnimation(void)
 {
     if (gBattleControllerExecFlags == 0)
     {
@@ -3809,11 +3845,11 @@ void sub_8011834(void)
                 MarkBattlerForControllerExec(gActiveBattler);
             }
         }
-        gBattleMainFunc = bc_801362C;
+        gBattleMainFunc = BattleIntroRecordMonsToDex;
     }
 }
 
-void bc_801362C(void)
+void BattleIntroRecordMonsToDex(void)
 {
     if (gBattleControllerExecFlags == 0)
     {
@@ -3839,11 +3875,11 @@ static void BattleIntroPrintPlayerSendsOut(void)
     {
         if (!(gBattleTypeFlags & BATTLE_TYPE_SAFARI))
             PrepareStringBattle(STRINGID_INTROSENDOUT, GetBattlerAtPosition(B_POSITION_PLAYER_LEFT));
-        gBattleMainFunc = sub_80119B4;
+        gBattleMainFunc = BattleIntroPlayerSendsOutMonAnimation;
     }
 }
 
-void sub_80119B4(void)
+void BattleIntroPlayerSendsOutMonAnimation(void)
 {
     if (gBattleControllerExecFlags == 0)
     {
@@ -3864,7 +3900,7 @@ void sub_80119B4(void)
         gBattleStruct->switchInAbilitiesCounter = 0;
         gBattleStruct->switchInItemsCounter = 0;
         gBattleStruct->overworldWeatherDone = 0;
-        gBattleMainFunc = BattleBeginFirstTurn;
+        gBattleMainFunc = TryDoEventsBeforeFirstTurn;
     }
 }
 
@@ -3883,11 +3919,11 @@ void BattleIntroSwitchInPlayerMons(void)
         gBattleStruct->switchInAbilitiesCounter = 0;
         gBattleStruct->switchInItemsCounter = 0;
         gBattleStruct->overworldWeatherDone = 0;
-        gBattleMainFunc = BattleBeginFirstTurn;
+        gBattleMainFunc = TryDoEventsBeforeFirstTurn;
     }
 }
 
-void BattleBeginFirstTurn(void)
+void TryDoEventsBeforeFirstTurn(void)
 {
     s32 i;
     s32 j;
@@ -3945,7 +3981,7 @@ void BattleBeginFirstTurn(void)
         TurnValuesCleanUp(FALSE);
         SpecialStatusesClear();
         gBattleStruct->absentBattlerFlags = gAbsentBattlerFlags;
-        gBattleMainFunc = sub_8012324;
+        gBattleMainFunc = HandleTurnActionSelectionState;
         ResetSentPokesToOpponentValue();
         for (i = 0; i < BATTLE_COMMUNICATION_ENTRIES_COUNT; i++)
             gBattleCommunication[i] = 0;
@@ -4032,7 +4068,7 @@ void BattleTurnPassed(void)
     for (i = 0; i < MAX_BATTLERS_COUNT; i++)
         gSharedMem[BSTRUCT_OFF(monToSwitchIntoId) + i] = PARTY_SIZE;
     gBattleStruct->absentBattlerFlags = gAbsentBattlerFlags;
-    gBattleMainFunc = sub_8012324;
+    gBattleMainFunc = HandleTurnActionSelectionState;
     gRandomTurnNumber = Random();
 }
 
@@ -4139,7 +4175,7 @@ enum
 };
 
 
-void sub_8012324(void)
+void HandleTurnActionSelectionState(void)
 {
     u8 position;
     s32 i;
@@ -4472,7 +4508,7 @@ void sub_8012324(void)
     // Check if everyone chose actions.
     if (gBattleCommunication[ACTIONS_CONFIRMED_COUNT] == gBattlersCount)
     {
-        gBattleMainFunc = SetActionsAndBanksTurnOrder;
+        gBattleMainFunc = SetActionsAndBattlersTurnOrder;
     }
 }
 
@@ -4494,12 +4530,12 @@ void SwapTurnOrder(u8 id1, u8 id2)
 // 0 = first mon moves first
 // 1 = second mon moves first
 // 2 = second mon moves first because it won a 50/50 roll
-u8 GetWhoStrikesFirst(u8 battler1, u8 battler2, bool8 ignoreMovePriorities)
+u8 GetWhoStrikesFirst(u8 battler1, u8 battler2, bool8 ignoreChosenMoves)
 {
     int speedMultiplierBattler1, speedMultiplierBattler2;
-    u32 bank1AdjustedSpeed, bank2AdjustedSpeed;
-    u8 heldItemEffect;
-    u8 heldItemEffectParam;
+    u32 speedBattler1, speedBattler2;
+    u8 holdEffect;
+    u8 holdEffectParam;
     u16 moveBattler1;
     u16 moveBattler2;
     u8 strikesFirst = 0;
@@ -4526,64 +4562,64 @@ u8 GetWhoStrikesFirst(u8 battler1, u8 battler2, bool8 ignoreMovePriorities)
     }
 
     // Calculate adjusted speed for first mon.
-    bank1AdjustedSpeed = (gBattleMons[battler1].speed * speedMultiplierBattler1)
+    speedBattler1 = (gBattleMons[battler1].speed * speedMultiplierBattler1)
         * gStatStageRatios[gBattleMons[battler1].statStages[STAT_SPEED]][0] / gStatStageRatios[gBattleMons[battler1].statStages[STAT_SPEED]][1];
 
     if (gBattleMons[battler1].item == ITEM_ENIGMA_BERRY)
     {
-        heldItemEffect = gEnigmaBerries[battler1].holdEffect;
-        heldItemEffectParam = gEnigmaBerries[battler1].holdEffectParam;
+        holdEffect = gEnigmaBerries[battler1].holdEffect;
+        holdEffectParam = gEnigmaBerries[battler1].holdEffectParam;
     }
     else
     {
-        heldItemEffect = GetItemHoldEffect(gBattleMons[battler1].item);
-        heldItemEffectParam = GetItemHoldEffectParam(gBattleMons[battler1].item);
+        holdEffect = GetItemHoldEffect(gBattleMons[battler1].item);
+        holdEffectParam = GetItemHoldEffectParam(gBattleMons[battler1].item);
     }
 
     // Only give badge speed boost to the player's mon.
     if (!(gBattleTypeFlags & BATTLE_TYPE_LINK) && FlagGet(FLAG_BADGE03_GET) && GetBattlerSide(battler1) == B_SIDE_PLAYER)
-        bank1AdjustedSpeed = (bank1AdjustedSpeed * 110) / 100;
+        speedBattler1 = (speedBattler1 * 110) / 100;
 
-    if (heldItemEffect == HOLD_EFFECT_MACHO_BRACE)
-        bank1AdjustedSpeed /= 2;
+    if (holdEffect == HOLD_EFFECT_MACHO_BRACE)
+        speedBattler1 /= 2;
 
     if (gBattleMons[battler1].status1 & STATUS1_PARALYSIS)
-        bank1AdjustedSpeed /= 4;
+        speedBattler1 /= 4;
 
-    if (heldItemEffect == HOLD_EFFECT_QUICK_CLAW && gRandomTurnNumber < (heldItemEffectParam * 0xFFFF) / 100)
-        bank1AdjustedSpeed = UINT_MAX;
+    if (holdEffect == HOLD_EFFECT_QUICK_CLAW && gRandomTurnNumber < (holdEffectParam * 0xFFFF) / 100)
+        speedBattler1 = UINT_MAX;
 
     // Calculate adjusted speed for second mon.
-    bank2AdjustedSpeed = gBattleMons[battler2].speed * speedMultiplierBattler2
+    speedBattler2 = gBattleMons[battler2].speed * speedMultiplierBattler2
         * gStatStageRatios[gBattleMons[battler2].statStages[STAT_SPEED]][0] / gStatStageRatios[gBattleMons[battler2].statStages[STAT_SPEED]][1];
 
     if (gBattleMons[battler2].item == ITEM_ENIGMA_BERRY)
     {
-        heldItemEffect = gEnigmaBerries[battler2].holdEffect;
-        heldItemEffectParam = gEnigmaBerries[battler2].holdEffectParam;
+        holdEffect = gEnigmaBerries[battler2].holdEffect;
+        holdEffectParam = gEnigmaBerries[battler2].holdEffectParam;
     }
     else
     {
-        heldItemEffect = GetItemHoldEffect(gBattleMons[battler2].item);
-        heldItemEffectParam = GetItemHoldEffectParam(gBattleMons[battler2].item);
+        holdEffect = GetItemHoldEffect(gBattleMons[battler2].item);
+        holdEffectParam = GetItemHoldEffectParam(gBattleMons[battler2].item);
     }
 
     // Only give badge speed boost to the player's mon.
     if (!(gBattleTypeFlags & BATTLE_TYPE_LINK) && FlagGet(FLAG_BADGE03_GET) && GetBattlerSide(battler2) == B_SIDE_PLAYER)
     {
-        bank2AdjustedSpeed = (bank2AdjustedSpeed * 110) / 100;
+        speedBattler2 = (speedBattler2 * 110) / 100;
     }
 
-    if (heldItemEffect == HOLD_EFFECT_MACHO_BRACE)
-        bank2AdjustedSpeed /= 2;
+    if (holdEffect == HOLD_EFFECT_MACHO_BRACE)
+        speedBattler2 /= 2;
 
     if (gBattleMons[battler2].status1 & STATUS1_PARALYSIS)
-        bank2AdjustedSpeed /= 4;
+        speedBattler2 /= 4;
 
-    if (heldItemEffect == HOLD_EFFECT_QUICK_CLAW && gRandomTurnNumber < (heldItemEffectParam * 0xFFFF) / 100)
-        bank2AdjustedSpeed = UINT_MAX;
+    if (holdEffect == HOLD_EFFECT_QUICK_CLAW && gRandomTurnNumber < (holdEffectParam * 0xFFFF) / 100)
+        speedBattler2 = UINT_MAX;
 
-    if (ignoreMovePriorities)
+    if (ignoreChosenMoves)
     {
         moveBattler1 = MOVE_NONE;
         moveBattler2 = MOVE_NONE;
@@ -4615,9 +4651,9 @@ u8 GetWhoStrikesFirst(u8 battler1, u8 battler2, bool8 ignoreMovePriorities)
     {
         if (gBattleMoves[moveBattler1].priority == gBattleMoves[moveBattler2].priority)
         {
-            if (bank1AdjustedSpeed == bank2AdjustedSpeed && (Random() & 1))
+            if (speedBattler1 == speedBattler2 && (Random() & 1))
                 strikesFirst = 2;
-            else if (bank1AdjustedSpeed < bank2AdjustedSpeed)
+            else if (speedBattler1 < speedBattler2)
                 strikesFirst = 1;
         }
         else if (gBattleMoves[moveBattler1].priority < gBattleMoves[moveBattler2].priority)
@@ -4625,16 +4661,16 @@ u8 GetWhoStrikesFirst(u8 battler1, u8 battler2, bool8 ignoreMovePriorities)
     }
     else
     {
-        if (bank1AdjustedSpeed == bank2AdjustedSpeed && (Random() & 1))
+        if (speedBattler1 == speedBattler2 && (Random() & 1))
             strikesFirst = 2;
-        else if (bank1AdjustedSpeed < bank2AdjustedSpeed)
+        else if (speedBattler1 < speedBattler2)
             strikesFirst = 1;
     }
 
     return strikesFirst;
 }
 
-void SetActionsAndBanksTurnOrder(void)
+void SetActionsAndBattlersTurnOrder(void)
 {
     s32 turnOrderId = 0;
     s32 i, j;

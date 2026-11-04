@@ -607,18 +607,18 @@ extern void (*gBattleMainFunc)(void);
 extern u8 gLeveledUpInBattle;
 
 // src/battle_2.o
-void sub_800F104(void);
-void sub_80101B8(void);
-void c2_081284E0(void);
-void sub_8011384(void);
-void sub_8011800(void);
-void sub_8011834(void);
-void bc_801362C(void);
-void sub_80119B4(void);
-void BattleBeginFirstTurn(void);
+void CB2_PreInitMultiBattle(void);
+void CB2_EndLinkBattle(void);
+void EndLinkBattleInSteps(void);
+void BattleIntroDrawTrainersOrMonsSprites(void);
+void BattleIntroPrintOpponentSendsOut(void);
+void BattleIntroOpponentSendsOutMonAnimation(void);
+void BattleIntroRecordMonsToDex(void);
+void BattleIntroPlayerSendsOutMonAnimation(void);
+void TryDoEventsBeforeFirstTurn(void);
 
 // asm/battle_2.o
-void sub_8012324(void);
+void HandleTurnActionSelectionState(void);
 
 void debug_sub_8010800(void);
 
