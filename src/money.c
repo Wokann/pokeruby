@@ -61,7 +61,7 @@ static const struct CompressedSpriteSheet sSpriteSheet_MoneyLabel =
 };
 static const struct CompressedSpritePalette sSpritePalette_MoneyLabel =
 {
-    .data = (const u32 *)gShopMenu_Pal,
+    .data = gShopMenu_Pal,
     .tag = MONEY_LABEL_TAG,
 };
 

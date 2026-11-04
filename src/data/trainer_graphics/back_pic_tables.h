@@ -14,12 +14,12 @@ const struct CompressedSpriteSheet gTrainerBackPicTable[] = {
     [TRAINER_BACK_PIC_WALLY] = {(const u32 *)gTrainerBackPic_Wally, TRAINER_PIC_SIZE * MAX_TRAINER_PIC_FRAMES, TRAINER_BACK_PIC_WALLY}
 };
 
-extern const u8 gTrainerPalette_RubySapphireBrendan[];
-extern const u8 gTrainerPalette_RubySapphireMay[];
-extern const u8 gTrainerPalette_Wally[];
+extern const u32 gTrainerPalette_RubySapphireBrendan[];
+extern const u32 gTrainerPalette_RubySapphireMay[];
+extern const u32 gTrainerPalette_Wally[];
 
 const struct CompressedSpritePalette gTrainerBackPicPaletteTable[] = {
-    [TRAINER_BACK_PIC_RUBY_SAPPHIRE_BRENDAN] = {(const u32 *)gTrainerPalette_RubySapphireBrendan, TRAINER_BACK_PIC_RUBY_SAPPHIRE_BRENDAN},
-    [TRAINER_BACK_PIC_RUBY_SAPPHIRE_MAY] = {(const u32 *)gTrainerPalette_RubySapphireMay, TRAINER_BACK_PIC_RUBY_SAPPHIRE_MAY},
-    [TRAINER_BACK_PIC_WALLY] = {(const u32 *)gTrainerPalette_Wally, TRAINER_BACK_PIC_WALLY}
+    [TRAINER_BACK_PIC_RUBY_SAPPHIRE_BRENDAN] = {gTrainerPalette_RubySapphireBrendan, TRAINER_BACK_PIC_RUBY_SAPPHIRE_BRENDAN},
+    [TRAINER_BACK_PIC_RUBY_SAPPHIRE_MAY] = {gTrainerPalette_RubySapphireMay, TRAINER_BACK_PIC_RUBY_SAPPHIRE_MAY},
+    [TRAINER_BACK_PIC_WALLY] = {gTrainerPalette_Wally, TRAINER_BACK_PIC_WALLY}
 };

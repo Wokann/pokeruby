@@ -34,13 +34,13 @@
 #include "field_camera.h"
 #include "ewram.h"
 extern bool8 SellMenu_QuantityRoller(u8, u8);
-
+#include "graphics.h"
 #define MAX_ITEMS_SHOWN 8
 #define SHOP_MENU_PALETTE_ID 12
 
-extern const u32 gShopMenu_Gfx[];
-extern const u32 gShopMenu_Tilemap[];
-extern const u16 gShopMenu_Pal[PLTT_SIZE_4BPP / sizeof(u16)];
+
+
+
 
 enum
 {
@@ -331,7 +331,7 @@ static void CB2_InitBuyMenu(void)
     Dma3FillLarge32_(0, (void*)OAM, OAM_SIZE);
     LZDecompressVram(gShopMenu_Gfx, (void*)(VRAM + TILE_OFFSET_4BPP(0x3E0)));
     LZDecompressWram(gShopMenu_Tilemap, ewram18000);
-    LoadCompressedPalette(gShopMenu_Pal, BG_PLTT_ID(SHOP_MENU_PALETTE_ID), sizeof(gShopMenu_Pal));
+    LoadCompressedPalette(gShopMenu_Pal, BG_PLTT_ID(SHOP_MENU_PALETTE_ID), PLTT_SIZE_4BPP);
     FreeAllSpritePalettes();
     ResetPaletteFade();
     ResetSpriteData();

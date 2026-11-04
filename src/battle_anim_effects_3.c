@@ -17,9 +17,9 @@
 #include "constants/songs.h"
 #include "constants/species.h"
 extern const struct SpriteTemplate gThoughtBubbleSpriteTemplate;
-extern const u32 gBattleAnimMaskTilemap_LightBeam[];
-extern const u32 gBattleAnimMaskImage_LightBeam[];
-extern const u16 gBattleAnimMaskPalette_LightBeam[];
+
+
+
 
 static void AnimBlackSmoke_Step(struct Sprite *sprite);
 static void AnimWhiteHalo_Step1(struct Sprite *sprite);
