@@ -203,7 +203,7 @@ void sub_80FE1DC(void)
 {
     sub_80FE2B4();
     Menu_DrawStdWindowFrame(0, 0, 10, 9);
-    Menu_PrintItems(1, 1, ARRAY_COUNT(sDecorationMainMenuActions), (const struct MenuAction *)sDecorationMainMenuActions);
+    PrintMenuActionTextsAtPos(1, 1, ARRAY_COUNT(sDecorationMainMenuActions), (const struct MenuAction *)sDecorationMainMenuActions);
     InitMenu(0, 1, 1, ARRAY_COUNT(sDecorationMainMenuActions), sDecorationActionsCursorPos, 9);
 }
 

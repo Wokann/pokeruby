@@ -263,7 +263,7 @@ u8 debug_sub_8138CC4(void)
     gSpecialVar_0x8004 = 0;
     Menu_EraseScreen();
     Menu_DrawStdWindowFrame(19, 0, 29, 12);
-    Menu_PrintItems(20, 1, ARRAY_COUNT(gUnkDebug4Menu), gUnkDebug4Menu);
+    PrintMenuActionTextsAtPos(20, 1, ARRAY_COUNT(gUnkDebug4Menu), gUnkDebug4Menu);
     InitMenu(0, 20, 1, ARRAY_COUNT(gUnkDebug4Menu), 0, 8);
     gMenuCallback = debug_sub_8138C54;
     return 0;

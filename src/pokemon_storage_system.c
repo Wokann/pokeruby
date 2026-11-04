@@ -375,7 +375,7 @@ static void FieldTask_ReturnToPcMenu(void)
 static void CreateMainMenu(u8 whichMenu)
 {
     Menu_DrawStdWindowFrame(0, 0, 13, 9);
-    Menu_PrintItems(1, 1, OPTIONS_COUNT, (const struct MenuAction *)sMainMenuTexts);
+    PrintMenuActionTextsAtPos(1, 1, OPTIONS_COUNT, (const struct MenuAction *)sMainMenuTexts);
     InitMenu(0, 1, 1, OPTIONS_COUNT, whichMenu, 12);
 }
 

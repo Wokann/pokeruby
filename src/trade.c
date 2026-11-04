@@ -1259,7 +1259,7 @@ static void CB_ProcessMenuInput(void)
         if (gTradeMenu->cursorPosition < PARTY_SIZE)
         {
             TextWindow_DrawStdFrame(&gTradeMenu->window, 18, 14, 28, 19);
-            Menu_PrintItems(19, 15, ARRAY_COUNT(sSelectTradeMonActions), (const struct MenuAction *)sSelectTradeMonActions);
+            PrintMenuActionTextsAtPos(19, 15, ARRAY_COUNT(sSelectTradeMonActions), (const struct MenuAction *)sSelectTradeMonActions);
             InitMenu(0, 19, 15, ARRAY_COUNT(sSelectTradeMonActions), 0, 9);
             gTradeMenu->callbackId = CB_SELECTED_MON;
         }

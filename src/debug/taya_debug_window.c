@@ -305,7 +305,7 @@ bool8 debug_sub_809089C(void)
 bool8 TayaDebugMenu_SimpleText(void)
 {
     Menu_DrawStdWindowFrame(0, 0, 12, 19);
-    Menu_PrintItems(1, 1, ARRAY_COUNT(gUnknown_Debug_083C4EC0), gUnknown_Debug_083C4EC0);
+    PrintMenuActionTextsAtPos(1, 1, ARRAY_COUNT(gUnknown_Debug_083C4EC0), gUnknown_Debug_083C4EC0);
     InitMenu(0, 1, 1, ARRAY_COUNT(gUnknown_Debug_083C4EC0), 0, 11);
     gMenuCallback = debug_sub_809089C;
     return FALSE;
@@ -364,7 +364,7 @@ bool8 debug_sub_8090984(void)
 bool8 TayaDebugMenu_OldMan(void)
 {
     Menu_DrawStdWindowFrame(0, 0, 10, 17);
-    Menu_PrintItems(1, 1, ARRAY_COUNT(gUnknown_Debug_083C4F54), gUnknown_Debug_083C4F54);
+    PrintMenuActionTextsAtPos(1, 1, ARRAY_COUNT(gUnknown_Debug_083C4F54), gUnknown_Debug_083C4F54);
     InitMenu(0, 1, 1, ARRAY_COUNT(gUnknown_Debug_083C4F54), GetCurrentMauvilleOldMan(), 9);
     gMenuCallback = debug_sub_8090984;
     return FALSE;
@@ -677,7 +677,7 @@ bool8 TayaDebugMenu_8091190(void)
             {
                 Menu_EraseScreen();
                 Menu_DrawStdWindowFrame(0, 0, 11, 19);
-                Menu_PrintItems(1, 1, gUnknown_Debug_83C5068[sTayaTopMenuPage].nitems, gUnknown_Debug_83C5068[sTayaTopMenuPage].menuActions);
+                PrintMenuActionTextsAtPos(1, 1, gUnknown_Debug_83C5068[sTayaTopMenuPage].nitems, gUnknown_Debug_83C5068[sTayaTopMenuPage].menuActions);
                 InitMenu(0, 1, 1, gUnknown_Debug_83C5068[sTayaTopMenuPage].nitems, 0, 10);
             }
             return FALSE;
@@ -692,7 +692,7 @@ bool8 InitTayaDebugWindow(void)
     sTayaTopMenuPage = 0;
     Menu_EraseScreen();
     Menu_DrawStdWindowFrame(0, 0, 11, 19);
-    Menu_PrintItems(1, 1, ARRAY_COUNT(gUnknown_Debug_083C5010), gUnknown_Debug_83C5068[0].menuActions);
+    PrintMenuActionTextsAtPos(1, 1, ARRAY_COUNT(gUnknown_Debug_083C5010), gUnknown_Debug_83C5068[0].menuActions);
     InitMenu(0, 1, 1, ARRAY_COUNT(gUnknown_Debug_083C5010), 0, 10);
     gMenuCallback = TayaDebugMenu_8091190;
     return FALSE;

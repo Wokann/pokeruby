@@ -241,7 +241,7 @@ void PlayerPC(void)
 static void InitPlayerPCMenu(u8 taskId)
 {
     Menu_DrawStdWindowFrame(0, 0, 10, sTopMenuNumOptions * 2 + 1);
-    Menu_PrintItemsReordered(1, 1, sTopMenuNumOptions, sPlayerPCMenuActions, sTopMenuOptionOrder);
+    PrintMenuActionTexts(1, 1, sTopMenuNumOptions, sPlayerPCMenuActions, sTopMenuOptionOrder);
     InitMenu(0, 1, 1, sTopMenuNumOptions, 0, 9);
     TASK.FUNC = PlayerPCProcessMenuInput;
 }
@@ -330,7 +330,7 @@ static void InitItemStorageMenu(u8 var)
 {
     Menu_EraseWindowRect(0, 0, 10, 9);
     Menu_DrawStdWindowFrame(0, 0, 11, 9);
-    Menu_PrintItems(1, 1, ARRAY_COUNT(sItemStorage_MenuActions), (struct MenuAction *)sItemStorage_MenuActions);
+    PrintMenuActionTextsAtPos(1, 1, ARRAY_COUNT(sItemStorage_MenuActions), (struct MenuAction *)sItemStorage_MenuActions);
     InitMenu(0, 1, 1, ARRAY_COUNT(sItemStorage_MenuActions), var, 10);
     ItemStorageMenuPrint(sItemStorage_OptionDescriptions[var]);
 }
@@ -1184,7 +1184,7 @@ static void Mailbox_TurnOff(u8 taskId)
 static void Mailbox_PrintMailOptions(u8 taskId) // Mailbox_PrintMailOptions
 {
     Menu_DrawStdWindowFrame(0, 0, 0xC, 0x9);
-    Menu_PrintItems(1, 1, ARRAY_COUNT(gMailboxMailOptions), (struct MenuAction *)gMailboxMailOptions);
+    PrintMenuActionTextsAtPos(1, 1, ARRAY_COUNT(gMailboxMailOptions), (struct MenuAction *)gMailboxMailOptions);
     InitMenu(0, 1, 1, ARRAY_COUNT(gMailboxMailOptions), 0, 0xB);
     TASK.FUNC = Mailbox_MailOptionsProcessInput;
 }

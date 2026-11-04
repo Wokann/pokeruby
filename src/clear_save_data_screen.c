@@ -47,7 +47,7 @@ static void Task_DoClearSaveDataScreenYesNo(u8 taskId)
     Menu_PrintText(gText_ClearAllSaveData, 3, 15);
 
     Menu_DrawStdWindowFrame(2, 1, 8, 6);
-    Menu_PrintItems(3, 2, 2, gMenuYesNoItems);
+    PrintMenuActionTextsAtPos(3, 2, 2, gMenuYesNoItems);
     InitMenu(0, 3, 2, 2, 1, 5);
 
     gTasks[taskId].func = Task_ClearSaveDataScreenYesNoChoice;

@@ -32,7 +32,7 @@ int InitSogabeDebugMenu(void)
 {
     Menu_EraseScreen();
     Menu_DrawStdWindowFrame(0, 0, 16, 18);
-    Menu_PrintItems(2, 1, ARRAY_COUNT(gUnknown_0842C29C), gUnknown_0842C29C);
+    PrintMenuActionTextsAtPos(2, 1, ARRAY_COUNT(gUnknown_0842C29C), gUnknown_0842C29C);
     InitMenu(0, 1, 1, ARRAY_COUNT(gUnknown_0842C29C), 0, 15);
     gMenuCallback = sub_814A464;
     return FALSE;

@@ -860,7 +860,7 @@ static void ShowPokeblockActionsWindow(u8 taskId)
     StopVerticalScrollIndicators(SCROLL_ARROW_DOWN);
     BasicInitMenuWindow(&gWindowTemplate_81E6E50);
     Menu_DrawStdWindowFrame(7, v0 + 4, 13, 11);
-    Menu_PrintItemsReordered(8, v0 + 5, sNumPokeblockActions, sPokeblockMenuActions, sPokeblockActionIds);
+    PrintMenuActionTexts(8, v0 + 5, sNumPokeblockActions, sPokeblockMenuActions, sPokeblockActionIds);
     InitMenu(0, 8, v0 + 5, sNumPokeblockActions, 0, 5);
     gSpecialVar_ItemId = gUnknown_02039248.selectedRow + gUnknown_02039248.scrollOffset;
     gTasks[taskId].func = Task_HandlePokeblockActionsInput;
