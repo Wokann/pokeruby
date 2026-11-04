@@ -184,10 +184,10 @@ static const struct SpriteTemplate sVersionBannerRightSpriteTemplate =
     .affineAnims = gDummySpriteAffineAnimTable,
     .callback = SpriteCB_VersionBannerRight,
 };
-static const struct CompressedSpriteSheet gUnknown_08393EFC[] =
+static const struct CompressedSpriteSheet sSpriteSheet_Version[] =
 {
     {
-        .data = (const u32 *)gVersionTiles,
+        .data = (const u32 *)gTitleScreenVersionGfx,
         .size = VERSION_BANNER_BYTES,
         .tag = TAG_VERSION
     },
@@ -593,7 +593,7 @@ void CB2_InitTitleScreen(void)
         ResetSpriteData();
         FreeAllSpritePalettes();
         gReservedSpritePaletteCount = 14;
-        LoadCompressedSpriteSheet(&gUnknown_08393EFC[0]);
+        LoadCompressedSpriteSheet(&sSpriteSheet_Version[0]);
         LoadCompressedSpriteSheet(&sSpriteSheet_PressStart[0]);
         LoadCompressedSpriteSheet(&sPokemonLogoShineSpriteSheet[0]);
         LoadPalette(gTitleScreenBgPalettes, OBJ_PLTT_ID(0), 14 * PLTT_SIZE_4BPP);
