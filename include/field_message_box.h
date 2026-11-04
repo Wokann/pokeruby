@@ -17,6 +17,6 @@ bool8 ShowFieldMessageFromBuffer(const u8 *message);
 void HideFieldMessageBox(void);
 u8 GetFieldMessageBoxMode(void);
 bool8 IsFieldMessageBoxHidden(void);
-void unref_sub_8064CA0(void);
+void ReplaceFieldMessageWithDialogueFrame(void);
 
 #endif // GUARD_FIELD_MESSAGE_BOX_H
