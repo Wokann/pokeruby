@@ -25,7 +25,7 @@
 #include "script.h"
 #include "constants/species.h"
 #include "sprite.h"
-#include "strings2.h"
+
 #include "strings.h"
 #include "string_util.h"
 #include "task.h"

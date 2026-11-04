@@ -21,7 +21,7 @@
 #include "constants/species.h"
 #include "string_util.h"
 #include "strings.h"
-#include "strings2.h"
+
 #include "text.h"
 #include "trade.h"
 

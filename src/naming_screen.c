@@ -18,7 +18,7 @@
 #include "sprite.h"
 #include "string_util.h"
 #include "strings.h"
-#include "strings2.h"
+
 #include "task.h"
 #include "text.h"
 #include "trig.h"
