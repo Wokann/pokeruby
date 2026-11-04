@@ -2946,13 +2946,13 @@ void CB2_LinkTrade(void)
             CpuCopy16(gBattleTextboxTilemap, gSharedMem, 0x1000);
             DmaCopy16Defvars(3, gSharedMem, BG_SCREEN_ADDR(5), 0x500);
             LoadCompressedPalette(gBattleTextboxPalette, BG_PLTT_ID(0), PLTT_SIZE_4BPP);
-            gTradeAnim->unk_00b6 = 0; // nonmatching code writes to this address with r4, as opposed to r2 in matching code. r4 is also loaded with zero way before
+            gTradeAnim->neverRead_B6 = 0; // nonmatching code writes to this address with r4, as opposed to r2 in matching code. r4 is also loaded with zero way before
             gTradeAnim->state = STATE_START;
             gTradeAnim->isLinkTrade = TRUE;
             gTradeAnim->texX = 0x40;
             gTradeAnim->texY = 0x40;
-            gTradeAnim->unk_0108 = 0;
-            gTradeAnim->unk_010a = 0;
+            gTradeAnim->neverRead_108 = 0;
+            gTradeAnim->neverRead_10A = 0;
             gTradeAnim->scrX = DISPLAY_WIDTH / 2;
             gTradeAnim->scrY = DISPLAY_HEIGHT / 2;
             gTradeAnim->sXY = Q_8_8(1);
@@ -3450,12 +3450,12 @@ void CB2_InitInGameTrade(void)
             Menu_EraseScreen();
             gLinkType = LINKTYPE_TRADE_DISCONNECTED;
             gTradeAnim->isLinkTrade = FALSE;
-            gTradeAnim->unk_00b6 = 0;
+            gTradeAnim->neverRead_B6 = 0;
             gTradeAnim->state = STATE_START;
             gTradeAnim->texX = 0x40;
             gTradeAnim->texY = 0x40;
-            gTradeAnim->unk_0108 = 0;
-            gTradeAnim->unk_010a = 0;
+            gTradeAnim->neverRead_108 = 0;
+            gTradeAnim->neverRead_10A = 0;
             gTradeAnim->scrX = DISPLAY_WIDTH / 2;
             gTradeAnim->scrY = DISPLAY_HEIGHT / 2;
             gTradeAnim->sXY = Q_8_8(1);
