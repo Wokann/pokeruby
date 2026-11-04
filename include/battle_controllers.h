@@ -233,7 +233,7 @@ extern struct UnusedControllerStruct gUnusedControllerStruct;
 // emitters
 void HandleLinkBattleSetup(void);
 void SetUpBattleVarsAndBirchPoochyena(void);
-void sub_800B950(void);
+void InitBattleControllers(void);
 void PrepareBufferDataTransferLink(u8 bufferId, u16 size, u8 *data);
 void TryReceiveLinkBattleData(void);
 void BtlController_EmitGetMonData(u8 bufferId, u8 requestId, u8 monToCheck);
@@ -276,7 +276,7 @@ void BtlController_EmitSpriteInvisibility(u8 bufferId, bool8 isInvisible);
 void BtlController_EmitBattleAnimation(u8 bufferId, u8 animationId, u16 argument);
 void BtlController_EmitLinkStandbyMsg(u8 bufferId, u8 mode);
 void BtlController_EmitResetActionMoveSelection(u8 bufferId, u8 caseId);
-void BtlController_EmitCmd55(u8 bufferId, u8 battleOutcome);
+void BtlController_EmitEndLinkBattle(u8 bufferId, u8 battleOutcome);
 
 // player controller
 void SetControllerToPlayer(void);
