@@ -1012,7 +1012,7 @@ void debug_sub_810D174(u8 a)
         menuActions[i].func = NULL;
     }
     Menu_DrawStdWindowFrame(0, 0, 16, 19);
-    Menu_PrintItems(2, 1, ARRAY_COUNT(menuActions), menuActions);
+    PrintMenuActionTextsAtPos(2, 1, ARRAY_COUNT(menuActions), menuActions);
     InitMenu(0, 1, 1, ARRAY_COUNT(menuActions), 0, 15);
     switch (a)
     {
@@ -1074,7 +1074,7 @@ const struct MenuAction _84116BC[] =
 void debug_sub_810D340(void)
 {
     Menu_DrawStdWindowFrame(0, 0, 9, 9);
-    Menu_PrintItems(2, 1, ARRAY_COUNT(_84116BC), _84116BC);
+    PrintMenuActionTextsAtPos(2, 1, ARRAY_COUNT(_84116BC), _84116BC);
     InitMenu(0, 1, 1, ARRAY_COUNT(_84116BC), 0, 8);
     gMenuCallback = debug_sub_810D2F4;
 }

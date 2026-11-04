@@ -401,7 +401,7 @@ void debug_sub_8076AC8(u8 a)
         ;
     Menu_EraseWindowRect(16, 0, DISPLAY_TILE_WIDTH - 1, DISPLAY_TILE_HEIGHT - 1);
     Menu_DrawStdWindowFrame(16, 0, DISPLAY_TILE_WIDTH - 1, r4 * 2 + 1);
-    Menu_PrintItemsReordered(17, 1, r4, (struct MenuAction2 *)gDebug_TestMenuItems, gUnknown_030006C4);
+    PrintMenuActionTexts(17, 1, r4, (struct MenuAction2 *)gDebug_TestMenuItems, gUnknown_030006C4);
     InitMenu(0, 17, 1, r4, 0, 12);
 }
 
@@ -676,7 +676,7 @@ void DebugMenu_8076EF4(void)
     u8 i;
 
     Menu_DrawStdWindowFrame(0, 0, 11, 17);
-    Menu_PrintItems(2, 1, ARRAY_COUNT(gTestMenu_FieldStartNames), gTestMenu_FieldStartNames);
+    PrintMenuActionTextsAtPos(2, 1, ARRAY_COUNT(gTestMenu_FieldStartNames), gTestMenu_FieldStartNames);
     for (i = 0; i < ARRAY_COUNT(gTestMenu_FieldStartNames); i++)
     {
         sub_8071F60((gTestMenu_FieldStartNames[i].flags & 1) == MALE ? CHAR_MALE : CHAR_FEMALE, 10, 2 * i + 1);
@@ -812,7 +812,7 @@ u8 DebugMenu_807709C(void)
 void DebugMenu_807719C(void)
 {
     Menu_DrawStdWindowFrame(0, 0, 14, 17);
-    Menu_PrintItemsReordered(1, 1, 8, gDebug0x839B9BC, gUnknown_030006C4);
+    PrintMenuActionTexts(1, 1, 8, gDebug0x839B9BC, gUnknown_030006C4);
     gUnknown_030006C0 = InitMenu(0, 1, 1, 8, gUnknown_030006C0, 13);
 }
 
@@ -1530,7 +1530,7 @@ void DebugMenu_8077D24(const struct MenuAction *menuAction, u8 width, u8 itemCou
 {
     Menu_EraseScreen();
     Menu_DrawStdWindowFrame(0, 0, width, 2 * itemCount + 1);
-    Menu_PrintItems(1, 1, itemCount, menuAction);
+    PrintMenuActionTextsAtPos(1, 1, itemCount, menuAction);
     InitMenu(0, 1, 1, itemCount, 0, width - 1);
 }
 

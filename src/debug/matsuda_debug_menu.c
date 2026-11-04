@@ -69,7 +69,7 @@ u8 InitMatsudaDebugMenu(void)
 {
     Menu_EraseScreen();
     Menu_DrawStdWindowFrame(0, 0, 17, 18);
-    Menu_PrintItems(1, 1, ARRAY_COUNT(gMatsudaDebugMenuActions), gMatsudaDebugMenuActions);
+    PrintMenuActionTextsAtPos(1, 1, ARRAY_COUNT(gMatsudaDebugMenuActions), gMatsudaDebugMenuActions);
     InitMenu(0, 1, 1, ARRAY_COUNT(gMatsudaDebugMenuActions), 0, 16);
     gMenuCallback = sub_80A9B78;
     return FALSE;

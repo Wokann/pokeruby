@@ -3194,7 +3194,7 @@ void AddMenu(void)
     gPokemonStorageSystemPtr->unk_11bc = 14 - gPokemonStorageSystemPtr->menuItemsCount * 2;
     gPokemonStorageSystemPtr->unk_11ba = 28 - gPokemonStorageSystemPtr->menuWidth;
     Menu_DrawStdWindowFrame(gPokemonStorageSystemPtr->unk_11ba, gPokemonStorageSystemPtr->unk_11bc, 29, 15);
-    Menu_PrintItems(
+    PrintMenuActionTextsAtPos(
         gPokemonStorageSystemPtr->unk_11ba + 1,
         gPokemonStorageSystemPtr->unk_11bc + 1,
         gPokemonStorageSystemPtr->menuItemsCount,

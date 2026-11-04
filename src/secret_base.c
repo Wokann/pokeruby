@@ -1031,7 +1031,7 @@ static void ShowRegistryMenuActions(u8 taskId)
     PauseVerticalScrollIndicator(SCROLL_ARROW_UP);
     PauseVerticalScrollIndicator(SCROLL_ARROW_DOWN);
     Menu_DrawStdWindowFrame(1, 0, 12, 5);
-    Menu_PrintItems(2, 1, ARRAY_COUNT(sRegistryMenuActions), (const struct MenuAction *)sRegistryMenuActions);
+    PrintMenuActionTextsAtPos(2, 1, ARRAY_COUNT(sRegistryMenuActions), (const struct MenuAction *)sRegistryMenuActions);
     InitMenu(0, 2, 1, ARRAY_COUNT(sRegistryMenuActions), 0, 10);
     gTasks[taskId].func = HandleRegistryMenuActionsInput;
 }

@@ -1661,7 +1661,7 @@ static void NewGameBirchSpeech_ShowGenderMenu(u8 left, u8 top)
     Menu_DrawStdWindowFrame(left, top, left + 6, top + 5);
     menuLeft = left + 1;
     menuTop = top + 1;
-    Menu_PrintItems(menuLeft, menuTop, ARRAY_COUNT(sMenuActions_Gender), sMenuActions_Gender);
+    PrintMenuActionTextsAtPos(menuLeft, menuTop, ARRAY_COUNT(sMenuActions_Gender), sMenuActions_Gender);
     InitMenu(0, menuLeft, menuTop, ARRAY_COUNT(sMenuActions_Gender), 0, 5);
 }
 
@@ -1675,9 +1675,9 @@ static void CreateNameMenu(u8 left, u8 top)
     Menu_DrawStdWindowFrame(left, top, left + 10, top + 11);
 
     if (gSaveBlock2.playerGender == MALE)
-        Menu_PrintItems(left + 1, top + 1, ARRAY_COUNT(sMalePresetNames), sMalePresetNames);
+        PrintMenuActionTextsAtPos(left + 1, top + 1, ARRAY_COUNT(sMalePresetNames), sMalePresetNames);
     else
-        Menu_PrintItems(left + 1, top + 1, ARRAY_COUNT(sFemalePresetNames), sFemalePresetNames);
+        PrintMenuActionTextsAtPos(left + 1, top + 1, ARRAY_COUNT(sFemalePresetNames), sFemalePresetNames);
 
     InitMenu(0, left + 1, top + 1, ARRAY_COUNT(sMalePresetNames), 0, 9);
 }

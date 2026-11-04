@@ -78,7 +78,7 @@ static void DrawNakamuraDebugMenu(void)
 {
     Menu_EraseScreen();
     Menu_DrawStdWindowFrame(14, 0, 29, 19);
-    Menu_PrintItems(16, 1, ARRAY_COUNT(sNakamuraTopMenuActions), sNakamuraTopMenuActions);
+    PrintMenuActionTextsAtPos(16, 1, ARRAY_COUNT(sNakamuraTopMenuActions), sNakamuraTopMenuActions);
     InitMenu(0, 15, 1, ARRAY_COUNT(sNakamuraTopMenuActions), 0, 14);
 }
 

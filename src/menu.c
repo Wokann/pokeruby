@@ -29,9 +29,9 @@ struct Menu
 static void MultistepInitMenuWindowInternal(const struct WindowTemplate *, u16);
 static void InitMenuWindowInternal(const struct WindowTemplate *, u16);
 static bool8 IsGridCursorMovementClamped(void);
-static u8 sub_8072484(u8 left, u8 top, u8 numChoices, u8 initialCursorPos, u8 columns, u8 a6, u32 a7);
+static u8 InitMenuGrid(u8 left, u8 top, u8 numChoices, u8 initialCursorPos, u8 columns, u8 a6, u32 a7);
 static u8 sub_80724F4(u8 left, u8 top, u8 itemCount, const struct MenuAction menuActions[], u8 columns);
-static void sub_8072620(u8 left, u8 top, u8 itemCount, const struct MenuAction menuActions[], u8 columns);
+static void PrintMenuActionGridText(u8 left, u8 top, u8 itemCount, const struct MenuAction menuActions[], u8 columns);
 static void sub_8072D18(u8, u8);
 static void RedrawMenuCursor(u8, u8);
 
@@ -417,7 +417,7 @@ static bool8 IsGridCursorMovementClamped(void)
     return FALSE;
 }
 
-static u8 sub_8072484(u8 left, u8 top, u8 numChoices, u8 initialCursorPos, u8 columns, u8 a6, u32 a7)
+static u8 InitMenuGrid(u8 left, u8 top, u8 numChoices, u8 initialCursorPos, u8 columns, u8 a6, u32 a7)
 {
     u8 v7;
 
@@ -489,7 +489,7 @@ static u8 sub_80724F4(u8 left, u8 top, u8 itemCount, const struct MenuAction men
     return maxWidth;
 }
 
-static void sub_8072620(u8 left, u8 top, u8 itemCount, const struct MenuAction menuActions[], u8 columns)
+static void PrintMenuActionGridText(u8 left, u8 top, u8 itemCount, const struct MenuAction menuActions[], u8 columns)
 {
     u8 i;
     u8 maxWidth;
@@ -527,11 +527,11 @@ void sub_807274C(u8 left, u8 top, u8 itemCount, u8 initialCursorPos, const struc
 {
     u8 maxWidth = sub_80724F4(left, top, itemCount, menuActions, columns);
 
-    sub_8072484(left + 1, top + 1, itemCount, initialCursorPos, columns, maxWidth, a7);
-    sub_8072620(left + 1, top + 1, itemCount, menuActions, columns);
+    InitMenuGrid(left + 1, top + 1, itemCount, initialCursorPos, columns, maxWidth, a7);
+    PrintMenuActionGridText(left + 1, top + 1, itemCount, menuActions, columns);
 }
 
-s8 Menu_ProcessInputGridLayout(void)
+s8 Menu_ProcessGridInput(void)
 {
     if (JOY_NEW(A_BUTTON))
     {
@@ -583,7 +583,7 @@ u8 Menu_GetColumnXCoord(u8 column)
     return sMenu.columnXCoords[column];
 }
 
-void Menu_PrintItems(u8 left, u8 top, u8 itemCount, const void * menuActions)
+void PrintMenuActionTextsAtPos(u8 left, u8 top, u8 itemCount, const void * menuActions)
 {
     u8 i;
 
@@ -591,7 +591,7 @@ void Menu_PrintItems(u8 left, u8 top, u8 itemCount, const void * menuActions)
         Menu_PrintText(((const struct MenuAction *)menuActions)[i].text, left, top + 2 * i);
 }
 
-void Menu_PrintItemsReordered(u8 left, u8 top, u8 itemCount, const void * menuActions, const u8 *actionIds)
+void PrintMenuActionTexts(u8 left, u8 top, u8 itemCount, const void * menuActions, const u8 *actionIds)
 {
     u8 i;
 
@@ -601,7 +601,7 @@ void Menu_PrintItemsReordered(u8 left, u8 top, u8 itemCount, const void * menuAc
 
 void InitYesNoMenu(u8 left, u8 top, u8 a3)
 {
-    Menu_PrintItems(left + 1, top + 1, ARRAY_COUNT(gMenuYesNoItems), gMenuYesNoItems);
+    PrintMenuActionTextsAtPos(left + 1, top + 1, ARRAY_COUNT(gMenuYesNoItems), gMenuYesNoItems);
     InitMenu(0, left + 1, top + 1, ARRAY_COUNT(gMenuYesNoItems), 0, a3);
 }
 

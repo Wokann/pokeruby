@@ -154,13 +154,13 @@ static u8 CreateShopMenu(u8 martType)
     {
         sMartInfo.numChoices = (s32)ARRAY_COUNT(gMartBuySellOptionList) - 1;
         Menu_DrawStdWindowFrame(0, 0, 10, 7);
-        Menu_PrintItemsReordered(1, 1, ARRAY_COUNT(gMartBuySellOptionList), sShopMenuActions_BuySellQuit, gMartBuySellOptionList);
+        PrintMenuActionTexts(1, 1, ARRAY_COUNT(gMartBuySellOptionList), sShopMenuActions_BuySellQuit, gMartBuySellOptionList);
     }
     else
     {
         sMartInfo.numChoices = (s32)ARRAY_COUNT(gMartBuyNoSellOptionList) - 1;
         Menu_DrawStdWindowFrame(0, 0, 10, 5);
-        Menu_PrintItemsReordered(1, 1, ARRAY_COUNT(gMartBuyNoSellOptionList), sShopMenuActions_BuySellQuit, gMartBuyNoSellOptionList);
+        PrintMenuActionTexts(1, 1, ARRAY_COUNT(gMartBuyNoSellOptionList), sShopMenuActions_BuySellQuit, gMartBuyNoSellOptionList);
     }
     InitMenu(0, 1, 1, sMartInfo.numChoices + 1, 0, 9); // add 1 for cancel
 
