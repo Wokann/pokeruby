@@ -427,7 +427,7 @@ struct BattleHealthboxInfo
  /*0x06*/ u8 matrixNum;
  /*0x07*/ u8 shadowSpriteId;
  /*0x08*/ u8 soundTimer;
- /*0x09*/ u8 unk9;
+ /*0x09*/ u8 introEndDelay;
  /*0x0A*/ u8 fillerA[2];
 };
 
