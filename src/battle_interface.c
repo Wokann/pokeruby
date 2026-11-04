@@ -402,7 +402,7 @@ u8 *const gUnknown_0820A85C[2] =
     OBJ_VRAM0 + TILE_SIZE_4BPP * 50,
 };
 
-static const u8 sEmptyWhiteText_GrayHighlight[] = _("{COLOR DARK_GRAY}{HIGHLIGHT RED}              /");
+static const u8 sDarkGrayText_RedHighlight[] = _("{COLOR DARK_GRAY}{HIGHLIGHT RED}              /");
 
 u8 *const gUnknown_0820A87C[6] =
 {
@@ -420,8 +420,8 @@ u8 *const gUnknown_0820A894[2] =
     OBJ_VRAM0 + TILE_SIZE_4BPP * 7,
 };
 
-const u8 gUnknown_0820A89C[] = __("{COLOR DARK_GRAY}{HIGHLIGHT TRANSPARENT}              ");
-const u8 gUnknown_0820A8B0[] = _("{HIGHLIGHT RED}");
+const u8 gEmptyDarkGrayText_TransparentHighlight[] = __("{COLOR DARK_GRAY}{HIGHLIGHT TRANSPARENT}              ");
+const u8 gText_HealthboxNickname[] = _("{HIGHLIGHT RED}");
 
 u8 *const gUnknown_0820A8B4[10] =
 {
@@ -891,7 +891,7 @@ void UpdateHpTextInHealthbox(u8 healthboxSpriteId, s16 value, u8 maxOrCurrent)
     u8 r8;
 
     // TODO: make this a local variable
-    memcpy(text, sEmptyWhiteText_GrayHighlight, sizeof(text));
+    memcpy(text, sDarkGrayText_RedHighlight, sizeof(text));
     battler = gSprites[healthboxSpriteId].hMain_Battler;
 
     if (IsDoubleBattle() == TRUE || GetBattlerSide(battler) == B_SIDE_OPPONENT)
@@ -947,7 +947,7 @@ static void UpdateHpTextInHealthboxInDoubles(u8 healthboxSpriteId, s16 value, u8
     int i;
 
     // TODO: make this a local variable
-    memcpy(text, gUnknown_0820A89C, sizeof(text));
+    memcpy(text, gEmptyDarkGrayText_TransparentHighlight, sizeof(text));
     r4 = gSprites[healthboxSpriteId].hMain_Battler;
     if ((gBattleSpriteInfo[r4].hpNumbersNoBars) == FALSE)
         return;
@@ -987,7 +987,7 @@ static void PrintSafariMonInfo(u8 healthboxSpriteId, struct Pokemon *mon)
     u8 i, var, nature, healthBarSpriteId;
 
     // TODO: make this a local variable
-    memcpy(text, sEmptyWhiteText_GrayHighlight, sizeof(text));
+    memcpy(text, sDarkGrayText_RedHighlight, sizeof(text));
     barFontGfx = &eBattleInterfaceGfxBuffer[0x520 + GetBattlerPosition(gSprites[healthboxSpriteId].hMain_Battler) * 0x180];
     var = 5;
     nature = GetNature(mon);
@@ -1563,7 +1563,7 @@ static void SpriteCB_StatusSummaryBalls_OnSwitchout(struct Sprite *sprite)
     s32 _7;
     u8 *const *r1;
 
-    StringCopy(gDisplayedStringBattle, gUnknown_0820A8B0);
+    StringCopy(gDisplayedStringBattle, gText_HealthboxNickname);
     GetMonData(mon, MON_DATA_NICKNAME, nickname);
     StringGet_Nickname(nickname);
     ptr = StringCopy(gDisplayedStringBattle + 3, nickname);
@@ -2184,17 +2184,17 @@ static u8 CalcBarFilledPixels(s32 maxValue, s32 oldValue, s32 receivedValue, s32
 // These two functions seem as if they were made for testing the health bar.
 s16 sub_80460C8(struct BattleInterfaceStruct1 *barInfo, int *currValue, u16 *dest, int unused)
 {
-    u16 r7;
+    u16 ret;
     s16 r1;
 
-    r7 = CalcNewBarValue(barInfo->maxValue, barInfo->oldValue, barInfo->receivedValue, currValue, B_HEALTHBAR_PIXELS / TILE_WIDTH, 1);
+    ret = CalcNewBarValue(barInfo->maxValue, barInfo->oldValue, barInfo->receivedValue, currValue, B_HEALTHBAR_PIXELS / TILE_WIDTH, 1);
     sub_8046128(barInfo, currValue, dest);
     if (barInfo->maxValue < B_HEALTHBAR_PIXELS)
         r1 = Q_24_8_TO_INT(*currValue);
     else
         r1 = *currValue;
     DummiedOutFunction(barInfo->maxValue, r1, unused);
-    return r7;
+    return ret;
 }
 
 static void sub_8046128(struct BattleInterfaceStruct1 *barInfo, int *currValue, u16 *dest)
