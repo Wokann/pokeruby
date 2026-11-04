@@ -356,7 +356,7 @@ static void sub_8089EBC(void)
             ChangePartyMenuSelection(ePartyMenu2.menuHandlerTaskId, 0);
             gLastFieldPokeMenuOpened = gLastViewedMonIndex;
             sub_8089E84();
-            SetMainCallback2(CB2_PartyMenuMain);
+            SetMainCallback2(CB2_UpdatePartyMenu);
             break;
         }
     } while (MenuHelpers_IsLinkActive() != TRUE);
@@ -395,7 +395,7 @@ void DoPokemonMenu_Switch(u8 taskId)
 static void CursorCb_Switch(u8 taskId)
 {
     Menu_DestroyCursor();
-    ePartyMenu.unkC = sub_806CD5C;
+    ePartyMenu.unkC = SwitchSelectedMons;
     ePartyMenu.array[53553] = 1;
     DoPokemonMenu_Switch(taskId);
 }
@@ -505,7 +505,7 @@ static void sub_808A358(void)
         {
             sub_806C994(ePartyMenu2.menuHandlerTaskId, gLastFieldPokeMenuOpened);
             ChangePartyMenuSelection(ePartyMenu2.menuHandlerTaskId, 0);
-            SetMainCallback2(CB2_PartyMenuMain);
+            SetMainCallback2(CB2_UpdatePartyMenu);
             break;
         }
         if (MenuHelpers_IsLinkActive() == TRUE)
@@ -523,7 +523,7 @@ static void sub_808A3A4(void)
             ChangePartyMenuSelection(ePartyMenu2.menuHandlerTaskId, 0);
             ePartyMenu2.unk262 = 3;
             sub_8089E84();
-            SetMainCallback2(CB2_PartyMenuMain);
+            SetMainCallback2(CB2_UpdatePartyMenu);
             break;
         }
         if (MenuHelpers_IsLinkActive() == TRUE)
@@ -569,7 +569,7 @@ static void sub_808A4D4(void)
         {
             sub_806C994(ePartyMenu2.menuHandlerTaskId, gLastFieldPokeMenuOpened);
             ChangePartyMenuSelection(ePartyMenu2.menuHandlerTaskId, 0);
-            SetMainCallback2(CB2_PartyMenuMain);
+            SetMainCallback2(CB2_UpdatePartyMenu);
             break;
         }
         if (MenuHelpers_IsLinkActive() == TRUE)
@@ -629,7 +629,7 @@ static void CursorCb_TakeItem(u8 taskId)
     Menu_DestroyCursor();
     Menu_EraseWindowRect(19, 0, 29, 19);
     PartyMenuEraseMsgBoxAndFrame();
-    PartyMenuTryGiveMonHeldItem_806ECE8(taskId, sub_808A678);
+    PartyMenuTryTakeMonHeldItem(taskId, sub_808A678);
 }
 
 static void CursorCb_TakeMail(u8 taskId)
@@ -877,7 +877,7 @@ static void sub_808AD0C(void)
         {
             sub_806C994(ePartyMenu2.menuHandlerTaskId, gLastFieldPokeMenuOpened);
             ChangePartyMenuSelection(ePartyMenu2.menuHandlerTaskId, 0);
-            SetMainCallback2(CB2_PartyMenuMain);
+            SetMainCallback2(CB2_UpdatePartyMenu);
             break;
         }
         if (MenuHelpers_IsLinkActive() == TRUE)
@@ -1010,7 +1010,7 @@ static void sub_808AF80(void)
                 gLastFieldPokeMenuOpened = 0;
             sub_806C994(ePartyMenu2.menuHandlerTaskId, gLastFieldPokeMenuOpened);
             ChangePartyMenuSelection(ePartyMenu2.menuHandlerTaskId, 0);
-            SetMainCallback2(CB2_PartyMenuMain);
+            SetMainCallback2(CB2_UpdatePartyMenu);
             break;
         }
         if (MenuHelpers_IsLinkActive() == TRUE)
@@ -1148,7 +1148,7 @@ static void sub_808B3A0(void)
         {
             sub_806C994(ePartyMenu2.menuHandlerTaskId, gLastFieldPokeMenuOpened);
             ChangePartyMenuSelection(ePartyMenu2.menuHandlerTaskId, 0);
-            SetMainCallback2(CB2_PartyMenuMain);
+            SetMainCallback2(CB2_UpdatePartyMenu);
             break;
         }
         if (MenuHelpers_IsLinkActive() == TRUE)
@@ -1170,7 +1170,7 @@ static void CB2_ReturnToPartyOrBagMenuFromWritingMail(void)
         SetMonData(&gPlayerParty[gLastFieldPokeMenuOpened], MON_DATA_HELD_ITEM, &gUnknown_0202E8F8);
         CreateTask(sub_808B25C, 5);
         gPaletteFade.bufferTransferDisabled = FALSE;
-        callback = CB2_PartyMenuMain;
+        callback = CB2_UpdatePartyMenu;
     }
     else
     {
@@ -1208,7 +1208,7 @@ static void sub_808B518(void)
         {
             sub_806C994(ePartyMenu2.menuHandlerTaskId, gLastViewedMonIndex);
             ChangePartyMenuSelection(ePartyMenu2.menuHandlerTaskId, 0);
-            SetMainCallback2(CB2_PartyMenuMain);
+            SetMainCallback2(CB2_UpdatePartyMenu);
             break;
         }
         if (MenuHelpers_IsLinkActive() == TRUE)
@@ -1220,9 +1220,9 @@ void CB2_ReturnToPartyMenuWhileLearningMove(void)
 {
     gPaletteFade.bufferTransferDisabled = TRUE;
     if (GetMoveSlotToReplace() != MAX_MON_MOVES)
-        SetPartyMenuSettings(PARTY_MENU_TYPE_FIELD, 0, TaughtMove, PARTY_MSG_NONE);
+        SetPartyMenuSettings(PARTY_MENU_TYPE_FIELD, 0, Task_DisplayPartyMenuForgotMoveMessage, PARTY_MSG_NONE);
     else
-        SetPartyMenuSettings(PARTY_MENU_TYPE_FIELD, 0, StopTryingToTeachMove_806F588, PARTY_MSG_NONE);
+        SetPartyMenuSettings(PARTY_MENU_TYPE_FIELD, 0, Task_ReturnToPartyMenuAndStopLearningMove, PARTY_MSG_NONE);
     SetMainCallback2(sub_808B518);
 }
 

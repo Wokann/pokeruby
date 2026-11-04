@@ -727,7 +727,7 @@ static void SetPokemonItemUseAndFadeOut(u8 taskId)
 
 void ItemUseOutOfBattle_Medicine(u8 taskId)
 {
-    gPokemonItemUseCallback = UseMedicine;
+    gPokemonItemUseCallback = ItemUseCB_Medicine;
     SetPokemonItemUseAndFadeOut(taskId);
 }
 
@@ -745,26 +745,26 @@ void ItemUseOutOfBattle_SacredAsh(u8 taskId)
             break;
         }
     }
-    gPokemonItemUseCallback = DoSacredAshItemEffect;
+    gPokemonItemUseCallback = ItemUseCB_SacredAsh;
     gPokemonItemUseType = ITEM_USE_ALL_MONS;
     ItemMenu_ConfirmNormalFade(taskId);
 }
 
 void ItemUseOutOfBattle_PPRecovery(u8 taskId)
 {
-    gPokemonItemUseCallback = DoPPRecoveryItemEffect;
+    gPokemonItemUseCallback = ItemUseCB_PPRecovery;
     SetPokemonItemUseAndFadeOut(taskId);
 }
 
 void ItemUseOutOfBattle_PPUp(u8 taskId)
 {
-    gPokemonItemUseCallback = DoPPUpItemEffect;
+    gPokemonItemUseCallback = ItemUseCB_PPUp;
     SetPokemonItemUseAndFadeOut(taskId);
 }
 
 void ItemUseOutOfBattle_RareCandy(u8 taskId)
 {
-    gPokemonItemUseCallback = DoRareCandyItemEffect;
+    gPokemonItemUseCallback = ItemUseCB_RareCandy;
     SetPokemonItemUseAndFadeOut(taskId);
 }
 
@@ -803,7 +803,7 @@ static void UseTMHMYesNo(u8 taskId)
 
 static void UseTMHM(u8 taskId)
 {
-    gPokemonItemUseCallback = TeachMonTMMove;
+    gPokemonItemUseCallback = ItemUseCB_TMHM;
     SetPokemonItemUseAndFadeOut(taskId);
 }
 
@@ -904,7 +904,7 @@ void ItemUseOutOfBattle_EscapeRope(u8 taskId)
 
 void ItemUseOutOfBattle_EvolutionStone(u8 taskId)
 {
-    gPokemonItemUseCallback = DoEvolutionStoneItemEffect;
+    gPokemonItemUseCallback = ItemUseCB_EvolutionStone;
     SetPokemonItemUseAndFadeOut(taskId);
 }
 
@@ -973,19 +973,19 @@ static void ItemUseInBattle_ShowPartyMenu(u8 taskId)
 
 void ItemUseInBattle_Medicine(u8 taskId)
 {
-    gPokemonItemUseCallback = UseMedicine;
+    gPokemonItemUseCallback = ItemUseCB_Medicine;
     ItemUseInBattle_ShowPartyMenu(taskId);
 }
 
 void ItemUseInBattle_SacredAsh(u8 taskId)
 {
-    gPokemonItemUseCallback = DoSacredAshItemEffect;
+    gPokemonItemUseCallback = ItemUseCB_SacredAsh;
     ItemUseInBattle_ShowPartyMenu(taskId);
 }
 
 void ItemUseInBattle_PPRecovery(u8 taskId)
 {
-    gPokemonItemUseCallback = DoPPRecoveryItemEffect;
+    gPokemonItemUseCallback = ItemUseCB_PPRecovery;
     ItemUseInBattle_ShowPartyMenu(taskId);
 }
 

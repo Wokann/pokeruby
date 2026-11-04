@@ -200,8 +200,8 @@ static const u8 gUnusedData_08376A97[] = {
 };
 
 static const TaskFunc gUnknown_08376B54[] = {
-    ItemUseMoveMenu_HandleMoveSelection,
-    ItemUseMoveMenu_HandleCancel,
+    SetSelectedMoveForPPItem,
+    ReturnToUseOnWhichMon,
 };
 
 #define PartyMonOAMSettings(x, y, palette, shape, size, priority, tileOffset) \

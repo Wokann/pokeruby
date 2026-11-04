@@ -331,7 +331,7 @@ static void UNUSED SwitchAliveMonIntoLeadSlot(void)
         {
             partyId = GetPartyIdFromBattleSlot(0);
             SwitchPartyMonSlots(0, i);
-            SwapPokemon(&gPlayerParty[partyId], mon);
+            SwapPartyPokemon(&gPlayerParty[partyId], mon);
             break;
         }
     }
@@ -579,7 +579,7 @@ static void Task_809538C(void)
             sub_8095050(ePartyMenu2.menuHandlerTaskId, gLastViewedMonIndex);
             SetTaskFuncWithFollowupFunc(
                 ePartyMenu2.menuHandlerTaskId, Task_HandlePopupMenuInput, HandleBattlePartyMenu);
-            SetMainCallback2(CB2_PartyMenuMain);
+            SetMainCallback2(CB2_UpdatePartyMenu);
             return;
         }
     } while (MenuHelpers_IsLinkActive() != TRUE);
@@ -726,7 +726,7 @@ static void Task_BattlePartyMenuShift(u8 taskId)
     gUnknown_0202E8F4 = 1;
     newSlot = GetPartyIdFromBattlePartyId(gBattlerPartyIndexes[gBattlerInMenuId]);
     SwitchPartyMonSlots(newSlot, partySelection);
-    SwapPokemon(&gPlayerParty[newSlot], &gPlayerParty[partySelection]);
+    SwapPartyPokemon(&gPlayerParty[newSlot], &gPlayerParty[partySelection]);
     gTasks[taskId].func = Task_ClosePartyMenu;
 }
 
