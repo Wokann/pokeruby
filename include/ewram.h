@@ -30,7 +30,7 @@ extern u8 gSharedMem[];
 #define TRANSITION_STRUCT               (*(struct TransitionData *)   (gSharedMem + 0xC000))
 #define eTransitionMugshotDecompBuff    (&gSharedMem[0xC03C])
 
-#define ewram16400                      (gSharedMem + 0x16400)
+#define eCastformPalette                (gSharedMem + 0x16400)
 
 // gBattleResources
 #define BATTLE_HISTORY                    ((struct BattleHistory *) (gSharedMem + 0x16A00))
