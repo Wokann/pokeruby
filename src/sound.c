@@ -367,12 +367,12 @@ void PlayCryInternal(u16 species, s8 pan, s8 volume, u8 priority, u8 mode)
         chorus = 20;
         volume = 80;
         break;
-    case 3:
+    case CRY_MODE_HOWL:
         length = 50;
         release = 200;
         pitch = 14800;
         break;
-    case 4:
+    case CRY_MODE_HYPER_VOICE:
         length = 20;
         release = 220;
         pitch = 15800;

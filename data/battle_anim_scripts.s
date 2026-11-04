@@ -3,6 +3,7 @@
 #include "constants/moves.h"
 #include "constants/rgb.h"
 #include "constants/songs.h"
+#include "constants/sound.h"
 	.include "asm/macros.inc"
 	.include "asm/macros/battle_anim_script.inc"
 	.include "constants/constants.inc"
@@ -4374,7 +4375,7 @@ Move_HOWL: @ 81CD53C
 	createvisualtask AnimTask_DeepInhale, 2, ANIM_ATTACKER
 	delay 12
 	call RoarEffect
-	createvisualtask sub_812B18C, 2, 0, 3
+	createvisualtask sub_812B18C, 2, 0, CRY_MODE_HOWL
 	waitforvisualfinish
 	delay 30
 	end

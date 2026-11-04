@@ -193,7 +193,7 @@ void sub_812B2B8(u8 taskId)
         species = gAnimBattlerSpecies[gBattleAnimAttacker];
 
     if (species != SPECIES_NONE)
-        PlayCry_ByMode(species, pan, 4);
+        PlayCry_ByMode(species, pan, CRY_MODE_HYPER_VOICE);
 
     DestroyAnimVisualTask(taskId);
 }
