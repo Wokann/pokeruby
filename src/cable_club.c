@@ -51,7 +51,7 @@ static void Task_StartWiredCableClubBattle(u8 taskId);
 static void CB2_ReturnFromCableClubBattle(void);
 static void Task_EnterCableClubSeat(u8 taskId);
 static void Task_StartWiredTrade(u8 taskId);
-static void sub_8083B44(u8 taskId);
+static void Task_StartWiredTradeFromCableClubSeat(u8 taskId);
 static void CreateTask_StartWiredTrade(void);
 static void Task_WaitExitToScript(u8 taskId);
 #if DEBUG
@@ -911,7 +911,7 @@ static void Task_StartWiredTrade(u8 taskId)
     }
 }
 
-static void sub_8083B44(u8 taskId)
+static void Task_StartWiredTradeFromCableClubSeat(u8 taskId)
 {
     CreateTask_StartWiredTrade();
     DestroyTask(taskId);
@@ -919,7 +919,7 @@ static void sub_8083B44(u8 taskId)
 
 void PlayerEnteredTradeSeat(void)
 {
-    CreateTask_EnterCableClubSeat(sub_8083B44);
+    CreateTask_EnterCableClubSeat(Task_StartWiredTradeFromCableClubSeat);
 }
 
 static void CreateTask_StartWiredTrade(void)
@@ -939,7 +939,7 @@ void ColosseumPlayerSpotTriggered(void)
     CreateTask_EnterCableClubSeat(Task_StartWiredCableClubBattle);
 }
 
-void unref_sub_8083BB0(void)
+void CreateTask_EnterCableClubSeatForRecordMixing(void)
 {
     u8 taskId = CreateTask(Task_EnterCableClubSeat, 80);
     SetTaskFuncWithFollowupFunc(taskId, Task_EnterCableClubSeat, Task_RecordMixing_Main);
