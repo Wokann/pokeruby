@@ -2647,7 +2647,7 @@ void debug_sub_8012B70(u8 taskId, u8 b)
 {
     if (b != 0)
     {
-        sub_802BBD4(24, 28, 29, 33, 1);
+        HandleBattleWindow(24, 28, 29, 33, 1);
         debug_sub_80128B4();
         debug_sub_8012938(taskId);
         debug_sub_80129F8(taskId);
@@ -2655,7 +2655,7 @@ void debug_sub_8012B70(u8 taskId, u8 b)
     }
     else
     {
-        sub_802BBD4(24, 28, 29, 33, 0);
+        HandleBattleWindow(24, 28, 29, 33, 0);
         gTasks[taskId].data[0] = 2;
         Text_InitWindow(&gWindowTemplate_Contest_MoveDescription, Str_821F7DA, 656, 26, 29);
         Text_PrintWindow8002F44(&gWindowTemplate_Contest_MoveDescription);
@@ -2672,7 +2672,7 @@ void debug_sub_8012C08(u8 taskId, u8 b)
     debug_sub_8010A7C(0, 7);
     Text_InitWindow(&gWindowTemplate_Contest_MoveDescription, gBattleTextBuff1, 162, 2, 37);
     Text_PrintWindow8002F44(&gWindowTemplate_Contest_MoveDescription);
-    sub_802BBD4(24, 28, 29, 33, 0);
+    HandleBattleWindow(24, 28, 29, 33, 0);
     if (b != 0)
     {
         gTasks[taskId].data[0] = 4;
