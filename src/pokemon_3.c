@@ -610,7 +610,7 @@ u16 ModifyStatByNature(u8 nature, u16 stat, u8 statIndex)
 // Friendship deltas. Each event has 3 separate values, depending on the mon's
 // current friendship value. In general, a mon's friendship grows faster if
 // its current friendship is lower. The 3 tiers are 0-99, 100-199, and 200-255.
-static const s8 sFriendshipEventDeltas[][3] =
+static const s8 sFriendshipEventModifiers[][3] =
 {
     [FRIENDSHIP_EVENT_GROW_LEVEL]      = { 5,  3,  2},
     [FRIENDSHIP_EVENT_VITAMIN]         = { 5,  3,  2},
@@ -657,7 +657,7 @@ void AdjustFriendship(struct Pokemon *mon, u8 event)
             || gTrainers[gTrainerBattleOpponent_A].trainerClass == TRAINER_CLASS_LEADER
             || gTrainers[gTrainerBattleOpponent_A].trainerClass == TRAINER_CLASS_CHAMPION))))
         {
-            s8 delta = sFriendshipEventDeltas[event][friendshipLevel];
+            s8 delta = sFriendshipEventModifiers[event][friendshipLevel];
             if (delta > 0 && holdEffect == HOLD_EFFECT_FRIENDSHIP_UP)
                 delta = (150 * delta) / 100;
 
