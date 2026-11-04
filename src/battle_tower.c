@@ -1071,7 +1071,7 @@ void DoSpecialTrainerBattle(void)
 
         CreateTask(Task_StartBattleAfterTransition, 1);
         PlayMapChosenOrBattleBGM(0);
-        transition = BattleSetup_GetBattleTowerBattleTransition();
+        transition = GetSpecialBattleTransition();
         BattleTransition_StartOnField(transition);
         break;
     case SPECIAL_BATTLE_SECRET_BASE: // secret base battle
@@ -1083,7 +1083,7 @@ void DoSpecialTrainerBattle(void)
 
         CreateTask(Task_StartBattleAfterTransition, 1);
         PlayMapChosenOrBattleBGM(0);
-        transition = BattleSetup_GetBattleTowerBattleTransition();
+        transition = GetSpecialBattleTransition();
         BattleTransition_StartOnField(transition);
         break;
     case SPECIAL_BATTLE_EREADER: // e-reader trainer battle
@@ -1097,7 +1097,7 @@ void DoSpecialTrainerBattle(void)
 
         CreateTask(Task_StartBattleAfterTransition, 1);
         PlayMapChosenOrBattleBGM(0);
-        transition = BattleSetup_GetBattleTowerBattleTransition();
+        transition = GetSpecialBattleTransition();
         BattleTransition_StartOnField(transition);
         break;
     }
