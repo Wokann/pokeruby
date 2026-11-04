@@ -105,7 +105,7 @@ static void PlayerBufferRunCommand(void);
 static void HandleInputChooseTarget(void);
 static void HandleInputChooseMove(void);
 void sub_802E12C(s32, const u8 *);
-static void MoveSelectionDisplayPpNumber(void);
+static void MoveSelectionDisplayPPNumber(void);
 static void MoveSelectionDisplayMoveType(void);
 static void MoveSelectionDisplayMoveNames(void);
 static void HandleMoveSwitching(void);
@@ -565,7 +565,7 @@ static void HandleInputChooseMove(void)
             gMoveSelectionCursor[gActiveBattler] ^= 1;
             PlaySE(SE_SELECT);
             MoveSelectionCreateCursorAt(gMoveSelectionCursor[gActiveBattler], 0);
-            MoveSelectionDisplayPpNumber();
+            MoveSelectionDisplayPPNumber();
             MoveSelectionDisplayMoveType();
         }
     }
@@ -578,7 +578,7 @@ static void HandleInputChooseMove(void)
             gMoveSelectionCursor[gActiveBattler] ^= 1;
             PlaySE(SE_SELECT);
             MoveSelectionCreateCursorAt(gMoveSelectionCursor[gActiveBattler], 0);
-            MoveSelectionDisplayPpNumber();
+            MoveSelectionDisplayPPNumber();
             MoveSelectionDisplayMoveType();
         }
     }
@@ -590,7 +590,7 @@ static void HandleInputChooseMove(void)
             gMoveSelectionCursor[gActiveBattler] ^= 2;
             PlaySE(SE_SELECT);
             MoveSelectionCreateCursorAt(gMoveSelectionCursor[gActiveBattler], 0);
-            MoveSelectionDisplayPpNumber();
+            MoveSelectionDisplayPPNumber();
             MoveSelectionDisplayMoveType();
         }
     }
@@ -603,7 +603,7 @@ static void HandleInputChooseMove(void)
             gMoveSelectionCursor[gActiveBattler] ^= 2;
             PlaySE(SE_SELECT);
             MoveSelectionCreateCursorAt(gMoveSelectionCursor[gActiveBattler], 0);
-            MoveSelectionDisplayPpNumber();
+            MoveSelectionDisplayPPNumber();
             MoveSelectionDisplayMoveType();
         }
     }
@@ -766,7 +766,7 @@ static void HandleMoveSwitching(void)
         Text_FillWindowRect(&gWindowTemplate_Contest_MoveDescription, 0x1016, 0x17, 0x37, 0x1C, 0x3A);
         Text_InitWindow(&gWindowTemplate_Contest_MoveDescription, gText_MoveInterfacePPType, 0x290, 0x17, 0x37);
         Text_PrintWindow8002F44(&gWindowTemplate_Contest_MoveDescription);
-        MoveSelectionDisplayPpNumber();
+        MoveSelectionDisplayPPNumber();
         MoveSelectionDisplayMoveType();
     }
     if (JOY_NEW(B_BUTTON | SELECT_BUTTON))
@@ -779,7 +779,7 @@ static void HandleMoveSwitching(void)
         Text_FillWindowRect(&gWindowTemplate_Contest_MoveDescription, 0x1016, 0x17, 0x37, 0x1C, 0x3A);
         Text_InitWindow(&gWindowTemplate_Contest_MoveDescription, gText_MoveInterfacePPType, 0x290, 0x17, 0x37);
         Text_PrintWindow8002F44(&gWindowTemplate_Contest_MoveDescription);
-        MoveSelectionDisplayPpNumber();
+        MoveSelectionDisplayPPNumber();
         MoveSelectionDisplayMoveType();
     }
     if (JOY_NEW(DPAD_LEFT))
@@ -1071,9 +1071,9 @@ static void FreeTrainerSpriteAfterSlide(void)
 
 static void Intro_DelayAndEnd(void)
 {
-    if (--gBattleHealthBoxInfo[gActiveBattler].unk9 == (u8)-1)
+    if (--gBattleHealthBoxInfo[gActiveBattler].introEndDelay == (u8)-1)
     {
-        gBattleHealthBoxInfo[gActiveBattler].unk9 = 0;
+        gBattleHealthBoxInfo[gActiveBattler].introEndDelay = 0;
         PlayerBufferExecCompleted();
     }
 }
@@ -1118,7 +1118,7 @@ static void Intro_WaitForShinyAnimAndHealthbox(void)
         if (IsDoubleBattle())
             HandleLowHpMusicChange(&gPlayerParty[gBattlerPartyIndexes[BATTLE_PARTNER(gActiveBattler)]], BATTLE_PARTNER(gActiveBattler));
 
-        gBattleHealthBoxInfo[gActiveBattler].unk9 = 3;
+        gBattleHealthBoxInfo[gActiveBattler].introEndDelay = 3;
         gBattlerControllerFuncs[gActiveBattler] = Intro_DelayAndEnd;
     }
 }
@@ -1533,7 +1533,7 @@ static void MoveSelectionDisplayMoveNames(void)
     }
 }
 
-static void MoveSelectionDisplayPpNumber(void)
+static void MoveSelectionDisplayPPNumber(void)
 {
     u8 *txtPtr;
     struct ChooseMoveStruct *moveInfo;
@@ -2591,7 +2591,7 @@ void InitMoveSelectionsVarsAndStrings(void)
         Text_InitWindow(&gWindowTemplate_Contest_MoveDescription, gText_MoveInterfacePPType, 656, 23, 55);
         Text_PrintWindow8002F44(&gWindowTemplate_Contest_MoveDescription);
     }
-    MoveSelectionDisplayPpNumber();
+    MoveSelectionDisplayPPNumber();
     MoveSelectionDisplayMoveType();
 }
 
@@ -2874,7 +2874,7 @@ static void PlayerHandleIntroTrainerBallThrow(void)
     if (gBattleHealthBoxInfo[gActiveBattler].partyStatusSummaryShown)
         gTasks[gBattlerStatusSummaryTaskId[gActiveBattler]].func = Task_HidePartyStatusSummary;
 
-    gBattleHealthBoxInfo[4].unk9 |= 1;
+    gBattleAnimationInfo->introAnimActive = TRUE;
     gBattlerControllerFuncs[gActiveBattler] = BattleControllerDummy;
 }
 

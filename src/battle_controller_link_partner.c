@@ -199,9 +199,9 @@ static void FreeTrainerSpriteAfterSlide(void)
 
 static void Intro_DelayAndEnd(void)
 {
-    if ((--gBattleHealthBoxInfo[gActiveBattler].unk9) == (u8)-1)
+    if ((--gBattleHealthBoxInfo[gActiveBattler].introEndDelay) == (u8)-1)
     {
-        gBattleHealthBoxInfo[gActiveBattler].unk9 = 0;
+        gBattleHealthBoxInfo[gActiveBattler].introEndDelay = 0;
         LinkPartnerBufferExecCompleted();
     }
 }
@@ -229,7 +229,7 @@ static void Intro_WaitForHealthbox(void)
 
     if (finished)
     {
-        gBattleHealthBoxInfo[gActiveBattler].unk9 = 3;
+        gBattleHealthBoxInfo[gActiveBattler].introEndDelay = 3;
         gBattlerControllerFuncs[gActiveBattler] = Intro_DelayAndEnd;
     }
 }
@@ -238,9 +238,9 @@ static void sub_811DCA0(void)
 {
     if (!gBattleHealthBoxInfo[gActiveBattler].ballAnimActive
      && !gBattleHealthBoxInfo[BATTLE_PARTNER(gActiveBattler)].ballAnimActive
-     && ++gBattleHealthBoxInfo[gActiveBattler].unk9 != 1)
+     && ++gBattleHealthBoxInfo[gActiveBattler].introEndDelay != 1)
     {
-        gBattleHealthBoxInfo[gActiveBattler].unk9 = 0;
+        gBattleHealthBoxInfo[gActiveBattler].introEndDelay = 0;
         if (IsDoubleBattle() && !(gBattleTypeFlags & BATTLE_TYPE_MULTI))
         {
             DestroySprite(&gSprites[gBattleControllerData[BATTLE_PARTNER(gActiveBattler)]]);
@@ -252,7 +252,7 @@ static void sub_811DCA0(void)
         UpdateHealthboxAttribute(gHealthboxSpriteIds[gActiveBattler], &gPlayerParty[gBattlerPartyIndexes[gActiveBattler]], HEALTHBOX_ALL);
         StartHealthboxSlideIn(gActiveBattler);
         SetHealthboxSpriteVisible(gHealthboxSpriteIds[gActiveBattler]);
-        gBattleHealthBoxInfo[4].unk9 = (s8)gBattleHealthBoxInfo[4].unk9 & ~1;
+        gBattleAnimationInfo->introAnimActive = FALSE;
         gBattlerControllerFuncs[gActiveBattler] = Intro_WaitForHealthbox;
     }
 }
