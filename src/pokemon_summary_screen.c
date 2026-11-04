@@ -3295,12 +3295,12 @@ static void PositionAppealJamSlidingWindow(s8 speed, u8 b)
     gTasks[taskId].data[3] = b;
 }
 
-static void TilemapFiveMovesDisplay(u8 a)
+static void TilemapFiveMovesDisplay(u8 remove)
 {
     u8 i;
     u16 *vramAddr = (u16 *)(VRAM + 0x6AD4);
 
-    if (a == 0)
+    if (remove == 0)
     {
         const u16 *src;
         const u16 *nextRow;
@@ -3333,7 +3333,7 @@ static void TilemapFiveMovesDisplay(u8 a)
 
     vramAddr = (u16 *)(VRAM + 0x5AD4);
 
-    if (a == 0)
+    if (remove == 0)
     {
         const u16 *src;
         const u16 *nextRow;
