@@ -4,7 +4,7 @@
 #define TAG_VS_LETTERS 10000
 
 void UnusedBattleInit(void);
-void sub_800D6D4(void);
+void InitBattleBgsVideo(void);
 void ApplyPlayerChosenFrameToBattleMenu(void);
 void DrawMainBattleBackground(void);
 void LoadBattleTextboxAndBackground(void);

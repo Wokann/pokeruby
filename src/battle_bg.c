@@ -224,7 +224,7 @@ static void CB2_UnusedBattleInit(void)
     BuildOamBuffer();
 }
 
-void sub_800D6D4(void)
+void InitBattleBgsVideo(void)
 {
     u16 ime = REG_IME;
     REG_IME = 0;
@@ -370,7 +370,7 @@ void LoadBattleTextboxAndBackground(void)
     #endif
 }
 
-static void sub_800DAF8(u8 taskId, u8 multiplayerId, u8 *dest)
+static void DrawLinkBattleParticipantPokeballs(u8 taskId, u8 multiplayerId, u8 *dest)
 {
     int i;
     u16 pokeballStatuses = 0;
@@ -448,7 +448,7 @@ static void sub_800DAF8(u8 taskId, u8 multiplayerId, u8 *dest)
 #define PRINT_MESSAGE_LEFT(text, tileDataStartOffset)       PRINT_MESSAGE(text, tileDataStartOffset, LEFT_MESSAGE_X)
 #define PRINT_MESSAGE_RIGHT(text, tileDataStartOffset)      PRINT_MESSAGE(text, tileDataStartOffset, RIGHT_MESSAGE_X)
 
-static void PrintLinkBattleWinLossTie(void)
+static void DrawLinkBattleVsScreenOutcomeText(void)
 {
 
     if (gBattleOutcome == B_OUTCOME_DREW)
@@ -551,7 +551,7 @@ void InitLinkBattleVsScreen(u8 taskId)
                     gLinkResultWindows[windowId].top,
                     1);
                 Text_PrintWindow8002F44(gLinkResultWindows[windowId].window);
-                sub_800DAF8(taskId, windowId, gLinkResultWindows[windowId].dest);
+                DrawLinkBattleParticipantPokeballs(taskId, windowId, gLinkResultWindows[windowId].dest);
             }
         } else {
             u8 windowId = 4;
@@ -571,7 +571,7 @@ void InitLinkBattleVsScreen(u8 taskId)
                 gLinkResultWindows[windowId].top,
                 1);
             Text_PrintWindow8002F44(gLinkResultWindows[windowId].window);
-            sub_800DAF8(taskId, playerId, gLinkResultWindows[windowId].dest);
+            DrawLinkBattleParticipantPokeballs(taskId, playerId, gLinkResultWindows[windowId].dest);
 
             Text_InitWindow8002E4C(
                 gLinkResultWindows[windowId + 1].window,
@@ -581,7 +581,7 @@ void InitLinkBattleVsScreen(u8 taskId)
                 gLinkResultWindows[windowId + 1].top,
                 1);
             Text_PrintWindow8002F44(gLinkResultWindows[windowId + 1].window);
-            sub_800DAF8(taskId, opponentId, gLinkResultWindows[windowId + 1].dest);
+            DrawLinkBattleParticipantPokeballs(taskId, opponentId, gLinkResultWindows[windowId + 1].dest);
         }
         gTasks[taskId].data[0]++;
         break;
@@ -613,7 +613,7 @@ void InitLinkBattleVsScreen(u8 taskId)
             gTasks[taskId].data[1] += 2;
         } else {
             if (gTasks[taskId].data[5]) {
-                PrintLinkBattleWinLossTie();
+                DrawLinkBattleVsScreenOutcomeText();
             }
             PlaySE(SE_M_HARDEN);
             DestroyTask(taskId);
