@@ -113,6 +113,7 @@ ELF := $(ROM:%.gba=%.elf)
 SYM := $(ROM:%.gba=%.sym)
 
 BUILD_DIR := build/$(BUILD_NAME)
+GFX_BUILDDIR := $(BUILD_DIR)/assets
 DATA_ASM_SUBDIR = data
 MID_SUBDIR := sound/songs/midi
 MID_BUILDDIR := $(BUILD_DIR)/$(MID_SUBDIR)
@@ -180,8 +181,9 @@ endif
 
 # Disable dependency scanning when NODEP is used for quick building
 ifeq ($(NODEP),)
-  $(BUILD_DIR)/src/%.o:  C_FILE = $(*D)/$(*F).c
-  $(BUILD_DIR)/src/%.o:  C_DEP = $(shell $(SCANINC) -I include $(C_FILE:$(BUILD_DIR)/=))
+  C_DEPFILES := $(C_OBJECTS:.o=.d)
+  -include $(C_DEPFILES)
+  $(BUILD_DIR)/src/%.o:  C_DEP = $(@:.o=.d)
   $(BUILD_DIR)/asm/%.o:  ASM_DEP = $(shell $(SCANINC) asm/$(*F).s)
   $(BUILD_DIR)/data/%.o: ASM_DEP = $(shell $(SCANINC) data/$(*F).s)
 endif
@@ -247,9 +249,12 @@ $(BUILD_DIR)/sym_%.ld: sym_%.txt
 $(C_OBJECTS): $(BUILD_DIR)/%.o: %.c $$(C_DEP)
 	@echo "$(CC1) <flags> -o $@ $<"
 	@$(CPP) $(CPPFLAGS) $< -o $(BUILD_DIR)/$*.i
-	@$(PREPROC) $(BUILD_DIR)/$*.i charmap.txt | $(CC1) $(CC1FLAGS) -o $(BUILD_DIR)/$*.s
+	@$(PREPROC) -g $(GFX_BUILDDIR)/ $(BUILD_DIR)/$*.i charmap.txt | $(CC1) $(CC1FLAGS) -o $(BUILD_DIR)/$*.s
 	@printf ".text\n\t.align\t2, 0\n" >> $(BUILD_DIR)/$*.s
 	@$(AS) $(ASFLAGS) -W -o $@ $(BUILD_DIR)/$*.s
+
+$(BUILD_DIR)/%.d: %.c
+	@$(SCANINC) -M $@ -g $(GFX_BUILDDIR)/ -I include $<
 
 # Only .s files in data need preproc
 $(BUILD_DIR)/data/%.o: data/%.s $$(ASM_DEP)

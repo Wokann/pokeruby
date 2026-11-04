@@ -18,6 +18,9 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 // THE SOFTWARE.
 
+#include <algorithm>
+#include <cctype>
+#include <map>
 #include <cstdio>
 #include <cstdlib>
 #include <list>
@@ -41,18 +44,20 @@ bool CanOpenFile(std::string path)
     return true;
 }
 
-const char *const USAGE = "Usage: scaninc [-I INCLUDE_PATH] [-M DEPENDENCY_OUT_PATH] FILE_PATH\n";
+const char *const USAGE = "Usage: scaninc [-I INCLUDE_PATH] [-M DEPENDENCY_OUT_PATH] [-g PATH] FILE_PATH\n";
 
 int main(int argc, char **argv)
 {
     std::queue<std::string> filesToProcess;
     std::set<std::string> dependencies;
     std::set<std::string> dependencies_includes;
+    std::map<std::string, std::pair<std::string, std::string>> dependencies_gfx_rules;
 
     std::vector<std::string> includeDirs;
 
     bool makeformat = false;
     std::string make_outfile;
+    std::string gfx_root;
 
     argc--;
     argv++;
@@ -82,6 +87,12 @@ int main(int argc, char **argv)
             argv++;
             make_outfile = std::string(argv[0]);
         }
+        else if (arg.substr(0, 2) == "-g")
+        {
+            argc--;
+            argv++;
+            gfx_root = std::string(argv[0]);
+        }
         else
         {
             FATAL_ERROR(USAGE);
@@ -93,6 +104,9 @@ int main(int argc, char **argv)
     if (argc != 1) {
         FATAL_ERROR(USAGE);
     }
+
+    if (gfx_root.empty()) gfx_root = "./";
+    if (gfx_root[gfx_root.length() - 1] != '/') gfx_root.push_back('/');
 
     std::string initialPath(argv[0]);
 
@@ -108,6 +122,34 @@ int main(int argc, char **argv)
         for (auto incbin : file.GetIncbins())
         {
             dependencies.insert(incbin);
+        }
+        for (auto incgfx : file.GetIncgfxs())
+        {
+            // WARNING: This must stay in-sync with 'tools/preproc/c_file.cpp'.
+            std::string arguments_as_path;
+            for (auto c : incgfx.arguments)
+            {
+                if (std::isalnum(c))
+                    arguments_as_path += c;
+                else
+                    arguments_as_path += '_';
+            }
+
+            // WARNING: This must stay in-sync with 'tools/preproc/c_file.cpp'.
+            auto target = gfx_root + incgfx.source + arguments_as_path + incgfx.extensions;
+            size_t target_slash_pos = target.find_last_of('/');
+            auto mk_target_basedir = target_slash_pos == std::string::npos
+                ? ""
+                : "\t@mkdir -p '" + target.substr(0, target_slash_pos) + "'\n";
+            auto rule = mk_target_basedir + "\t$(GBAGFX) $< $@ " + incgfx.arguments + "\n";
+
+            dependencies.insert(target);
+
+            // If "foo.4bpp.lz" we want a rule for "foo.4bpp", the ".lz"
+            // doesn't require any arguments.
+            size_t dot_pos = incgfx.extensions.find_first_of('.', 1);
+            auto firstTarget = gfx_root + incgfx.source + arguments_as_path + incgfx.extensions.substr(0, dot_pos);
+            dependencies_gfx_rules[firstTarget] = std::make_pair(incgfx.source, rule);
         }
         for (auto include : file.GetIncludes())
         {
@@ -170,6 +212,41 @@ int main(int argc, char **argv)
         {
             output << path << " ";
         }
+        output << '\n';
+
+        // Dummy rules
+        // If a dependency is deleted, make will try to make it, instead of rescanning the dependencies before trying to do that.
+        for (const std::string &path : dependencies)
+        {
+            output << path << ":\n";
+        }
+
+        // Graphics rules
+        // GNU make will issue a warning if there is more than one
+        // recipe for a target. This would occur whenever a target is
+        // 'INCGFX'ed multiple times, which is something that happens a
+        // few times in vanilla. As a workaround, we define a variable
+        // with the target's name sanitized and only emit the recipe if
+        // the target is not yet defined. This is safe, because
+        // targets with the same name necessarily have the same recipe.
+        for (auto gfx_rule : dependencies_gfx_rules)
+        {
+            std::string gfx_var_name = gfx_rule.first;
+            gfx_var_name.erase(
+                std::remove_if(
+                    gfx_var_name.begin(),
+                    gfx_var_name.end(),
+                    [] (char c) { return c == '#' || c == ':' || c == '='; } // invalid chars in GNU Make variables
+                ), gfx_var_name.end()
+            );
+
+            output
+                << "ifndef " << gfx_var_name << "\n"
+                << gfx_var_name << " := defined\n"
+                << gfx_rule.first << ": " << gfx_rule.second.first << "\n" << gfx_rule.second.second
+                << "endif\n";
+        }
+
         output.flush();
         output.close();
     }

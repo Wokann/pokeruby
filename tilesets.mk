@@ -87,3 +87,11 @@ $(TILESETDIR)/secondary/secret_base/yellow_cave/unused_tiles.4bpp: $(TILESETDIR)
 
 $(TILESETDIR)/secondary/secret_base/red_cave/unused_tiles.4bpp: $(TILESETDIR)/secondary/secret_base/red_cave/tiles.png
 	$(GBAGFX) $< $@ -num_tiles 82
+
+# Preserve the native compression overflow for cached INCGFX outputs.
+$(GFX_BUILDDIR)/$(TILESETDIR)/secondary/pokemon_school/tiles.png%.lz: GFX_OPTS := -overflow 10
+$(GFX_BUILDDIR)/$(TILESETDIR)/secondary/pokemon_fan_club/tiles.png%.lz: GFX_OPTS := -overflow 12
+$(GFX_BUILDDIR)/$(TILESETDIR)/secondary/pretty_petal_flower_shop/tiles.png%.lz: GFX_OPTS := -overflow 8
+$(GFX_BUILDDIR)/$(TILESETDIR)/secondary/pokemon_day_care/tiles.png%.lz: GFX_OPTS := -overflow 14
+$(GFX_BUILDDIR)/$(TILESETDIR)/secondary/inside_of_truck/tiles.png%.lz: GFX_OPTS := -overflow 10
+$(GFX_BUILDDIR)/$(TILESETDIR)/secondary/battle_tower/tiles.png%.lz: GFX_OPTS := -overflow 16
