@@ -295,13 +295,13 @@ static u8 GetSearchModeSelection(u8 taskId, u8 option);
 static void SetDefaultSearchModeAndOrder(u8 taskId);
 static void CreateSearchParameterScrollArrows(u8 taskId);
 
-const u16 gPokedexSearchResults_Pal[] = INCBIN_U16("graphics/pokedex/search_results_bg.gbapal");
-const u16 gPokedexBgNational_Pal[] = INCBIN_U16("graphics/pokedex/bg_national.gbapal");
+const u16 gPokedexSearchResults_Pal[] = INCGFX_U16("graphics/pokedex/search_results_bg.pal", ".gbapal");
+const u16 gPokedexBgNational_Pal[] = INCGFX_U16("graphics/pokedex/bg_national.pal", ".gbapal");
 const u8 gEmptySpacce_839F7FC[0xA4] = {0};
-const u8 gPokedexCryScreen_Tilemap[] = INCBIN_U8("graphics/pokedex/cry_screen.bin.lz");
-const u8 gPokedexSizeScreen_Tilemap[] = INCBIN_U8("graphics/pokedex/size_screen.bin.lz");
+const u8 gPokedexCryScreen_Tilemap[] = INCGFX_U8("graphics/pokedex/cry_screen.bin", ".lz");
+const u8 gPokedexSizeScreen_Tilemap[] = INCGFX_U8("graphics/pokedex/size_screen.bin", ".lz");
 #if ENGLISH
-static const u8 sCaughtBall_Gfx[] = INCBIN_U8("graphics/pokedex/caught_ball.4bpp.lz");
+static const u8 sCaughtBall_Gfx[] = INCGFX_U8("graphics/pokedex/caught_ball.png", ".4bpp.lz");
 #elif GERMAN
 extern const u8 sCaughtBall_Gfx[];
 #endif
