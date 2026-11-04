@@ -299,8 +299,8 @@ void BattleLoadOpponentMonSpriteGfx(struct Pokemon *mon, u8 battler)
     if (species == SPECIES_CASTFORM)
     {
         paletteOffset = OBJ_PLTT_ID(battler);
-        LZDecompressWram(lzPaletteData, ewram16400);
-        LoadPalette(ewram16400 + gBattleMonForms[battler] * PLTT_SIZE_4BPP, paletteOffset, PLTT_SIZE_4BPP);
+        LZDecompressWram(lzPaletteData, eCastformPalette);
+        LoadPalette(eCastformPalette + gBattleMonForms[battler] * PLTT_SIZE_4BPP, paletteOffset, PLTT_SIZE_4BPP);
     }
     if (gBattleSpriteInfo[battler].transformSpecies != SPECIES_NONE)
     {
@@ -351,8 +351,8 @@ void BattleLoadPlayerMonSpriteGfx(struct Pokemon *mon, u8 battler)
     if (species == SPECIES_CASTFORM)
     {
         paletteOffset = OBJ_PLTT_ID(battler);
-        LZDecompressWram(lzPaletteData, ewram16400);
-        LoadPalette(ewram16400 + gBattleMonForms[battler] * PLTT_SIZE_4BPP, paletteOffset, PLTT_SIZE_4BPP);
+        LZDecompressWram(lzPaletteData, eCastformPalette);
+        LoadPalette(eCastformPalette + gBattleMonForms[battler] * PLTT_SIZE_4BPP, paletteOffset, PLTT_SIZE_4BPP);
     }
     if (gBattleSpriteInfo[battler].transformSpecies != SPECIES_NONE)
     {
@@ -612,7 +612,7 @@ void HandleSpeciesGfxDataChange(u8 battlerAtk, u8 battlerDef, bool8 castform)
     {
         StartSpriteAnim(&gSprites[gBattlerSpriteIds[battlerAtk]], gBattleAnimationInfo->animArg);
         paletteOffset = OBJ_PLTT_ID(battlerAtk);
-        LoadPalette(ewram16400 + gBattleAnimationInfo->animArg * PLTT_SIZE_4BPP, paletteOffset, PLTT_SIZE_4BPP);
+        LoadPalette(eCastformPalette + gBattleAnimationInfo->animArg * PLTT_SIZE_4BPP, paletteOffset, PLTT_SIZE_4BPP);
         gBattleMonForms[battlerAtk] = gBattleAnimationInfo->animArg;
         if (gBattleSpriteInfo[battlerAtk].transformSpecies != SPECIES_NONE)
         {
@@ -679,7 +679,7 @@ void HandleSpeciesGfxDataChange(u8 battlerAtk, u8 battlerDef, bool8 castform)
         LoadPalette(gSharedMem, paletteOffset, PLTT_SIZE_4BPP);
         if (targetSpecies == SPECIES_CASTFORM)
         {
-            u16 *paletteSrc = (u16 *)ewram16400; // TODO: avoid casting?
+            u16 *paletteSrc = (u16 *)eCastformPalette; // TODO: avoid casting?
 
             LZDecompressWram(lzPaletteData, paletteSrc);
             LoadPalette(paletteSrc + PLTT_ID(gBattleMonForms[battlerDef]), paletteOffset, PLTT_SIZE_4BPP);
