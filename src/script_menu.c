@@ -20,7 +20,7 @@ static void Task_HandleYesNoInput(u8 taskId);
 static void Task_HandleMultichoiceGridInput(u8 taskId);
 static u16 GetStringWidthInTilesForScriptMenu(const u8 *str);
 static void DrawMultichoiceMenu(u8 left, u8 top, u8 count, const struct MenuAction *actions, bool8 ignoreBPress, u8 cursorPos);
-static void StartScriptMenuTask(u8 left, u8 top, u8 right, u8 bottom, u8 ignoreBPress, u8 count);
+static void InitMultichoiceCheckWrap(u8 left, u8 top, u8 right, u8 bottom, u8 ignoreBPress, u8 count);
 static void sub_80B53B4(u8 left, u8 top, u8 count, const struct MenuAction *list, u8 ignoreBPress);
 static void CreatePCMultichoice(void);
 static bool8 IsPicboxClosed(void);
@@ -88,7 +88,7 @@ static void DrawMultichoiceMenu(u8 left, u8 top, u8 count, const struct MenuActi
     Menu_DrawStdWindowFrame(left, top, right, bottom);
     PrintMenuActionTextsAtPos(left + 1, top + 1, count, actions);
     InitMenu(0, left + 1, top + 1, count, cursorPos, right - left - 1);
-    StartScriptMenuTask(left, top, right, bottom, ignoreBPress, count);
+    InitMultichoiceCheckWrap(left, top, right, bottom, ignoreBPress, count);
 }
 
 #define tLeft         data[0]
@@ -98,7 +98,7 @@ static void DrawMultichoiceMenu(u8 left, u8 top, u8 count, const struct MenuActi
 #define tIgnoreBPress data[4]
 #define tDoWrap       data[5]
 
-static void StartScriptMenuTask(u8 left, u8 top, u8 right, u8 bottom, u8 ignoreBPress, u8 count)
+static void InitMultichoiceCheckWrap(u8 left, u8 top, u8 right, u8 bottom, u8 ignoreBPress, u8 count)
 {
     u8 taskId = CreateTask(Task_HandleMultichoiceInput, 80);
 
@@ -181,7 +181,7 @@ static void sub_80B53B4(u8 left, u8 top, u8 count, const struct MenuAction *list
 
     PrintMenuActionTextsAtPos(left, top, count, list);
     InitMenu(0, left, top, count, 0, right - left - 1);
-    StartScriptMenuTask(left, top, right, bottom, ignoreBPress, count);
+    InitMultichoiceCheckWrap(left, top, right, bottom, ignoreBPress, count);
 }
 
 bool8 ScriptMenu_YesNo(u8 left, u8 top)
@@ -382,7 +382,7 @@ static void CreatePCMultichoice(void)
 
     Menu_PrintText(gText_PlayersPC, 1, 3);
     InitMenu(0, 1, 1, numChoices, 0, width + 1);
-    StartScriptMenuTask(0, 0, width + 2, 2 * numChoices + 1, FALSE, numChoices);
+    InitMultichoiceCheckWrap(0, 0, width + 2, 2 * numChoices + 1, FALSE, numChoices);
 }
 
 void ScriptMenu_DisplayPCStartupPrompt(void)
