@@ -35,7 +35,7 @@ struct RGBColor
 
 struct WeatherPaletteData
 {
-    u16 gammaShiftColors[8][0x1000]; // 0x1000 is the number of bytes that make up all palettes.
+    u16 droughtWeatherColors[8][0x1000]; // Each map contains 4096 colors indexed by DROUGHT_COLOR_INDEX.
 };
 
 struct WeatherCallbacks
@@ -52,22 +52,24 @@ EWRAM_DATA u16 gUnknown_0202FF58 = 0;
 
 static const u8 *sPaletteColorMapTypes;
 
-const u8 DroughtPaletteData_0[] = INCBIN_U8("graphics/weather/drought0.bin.lz");
-const u8 DroughtPaletteData_1[] = INCBIN_U8("graphics/weather/drought1.bin.lz");
-const u8 DroughtPaletteData_2[] = INCBIN_U8("graphics/weather/drought2.bin.lz");
-const u8 DroughtPaletteData_3[] = INCBIN_U8("graphics/weather/drought3.bin.lz");
-const u8 DroughtPaletteData_4[] = INCBIN_U8("graphics/weather/drought4.bin.lz");
-const u8 DroughtPaletteData_5[] = INCBIN_U8("graphics/weather/drought5.bin.lz");
+// Ruby stores the drought color maps as compressed deltas.
+// LoadDroughtWeatherPalette rebuilds them in shared RAM.
+const u8 gDroughtWeatherColorDeltas_0[] = INCBIN_U8("graphics/weather/drought/color_deltas_0.bin.lz");
+const u8 gDroughtWeatherColorDeltas_1[] = INCBIN_U8("graphics/weather/drought/color_deltas_1.bin.lz");
+const u8 gDroughtWeatherColorDeltas_2[] = INCBIN_U8("graphics/weather/drought/color_deltas_2.bin.lz");
+const u8 gDroughtWeatherColorDeltas_3[] = INCBIN_U8("graphics/weather/drought/color_deltas_3.bin.lz");
+const u8 gDroughtWeatherColorDeltas_4[] = INCBIN_U8("graphics/weather/drought/color_deltas_4.bin.lz");
+const u8 gDroughtWeatherColorDeltas_5[] = INCBIN_U8("graphics/weather/drought/color_deltas_5.bin.lz");
 
-static const u8 *const sCompressedDroughtPalettes[] =
+static const u8 *const sCompressedDroughtWeatherColorDeltas[] =
 {
-    DroughtPaletteData_0,
-    DroughtPaletteData_1,
-    DroughtPaletteData_2,
-    DroughtPaletteData_3,
-    DroughtPaletteData_4,
-    DroughtPaletteData_5,
-    (u8*)eDroughtPaletteData.gammaShiftColors,
+    gDroughtWeatherColorDeltas_0,
+    gDroughtWeatherColorDeltas_1,
+    gDroughtWeatherColorDeltas_2,
+    gDroughtWeatherColorDeltas_3,
+    gDroughtWeatherColorDeltas_4,
+    gDroughtWeatherColorDeltas_5,
+    (u8*)eDroughtPaletteData.droughtWeatherColors,
 };
 
 // This is a pointer to gWeather. All code in this file accesses gWeather directly,
@@ -581,7 +583,7 @@ static void ApplyColorMap(u8 startPalIndex, u8 numPalettes, s8 colorMapIndex)
                     {
                         // Skip gamma shift for this specific color. (Why?)
                         if (gPlttBufferUnfaded[palOffset] != RGB(31, 12, 11))
-                            gPlttBufferFaded[palOffset] = eDroughtPaletteData.gammaShiftColors[colorMapIndex][DROUGHT_COLOR_INDEX(gPlttBufferUnfaded[palOffset])];
+                            gPlttBufferFaded[palOffset] = eDroughtPaletteData.droughtWeatherColors[colorMapIndex][DROUGHT_COLOR_INDEX(gPlttBufferUnfaded[palOffset])];
 
                         palOffset++;
                     }
@@ -590,7 +592,7 @@ static void ApplyColorMap(u8 startPalIndex, u8 numPalettes, s8 colorMapIndex)
                 {
                     for (i = 0; i < 16; i++)
                     {
-                        gPlttBufferFaded[palOffset] = eDroughtPaletteData.gammaShiftColors[colorMapIndex][DROUGHT_COLOR_INDEX(gPlttBufferUnfaded[palOffset])];
+                        gPlttBufferFaded[palOffset] = eDroughtPaletteData.droughtWeatherColors[colorMapIndex][DROUGHT_COLOR_INDEX(gPlttBufferUnfaded[palOffset])];
                         palOffset++;
                     }
                 }
@@ -697,7 +699,7 @@ static void ApplyDroughtColorMapWithBlend(s8 colorMapIndex, u8 blendCoeff, u16 b
                 b1 = color1.b;
 
                 offset = ((b1 & 0x1E) << 7) | ((g1 & 0x1E) << 3) | ((r1 & 0x1E) >> 1);
-                color2 = *(struct RGBColor *)&eDroughtPaletteData.gammaShiftColors[colorMapIndex][offset];
+                color2 = *(struct RGBColor *)&eDroughtPaletteData.droughtWeatherColors[colorMapIndex][offset];
                 r2 = color2.r;
                 g2 = color2.g;
                 b2 = color2.b;
@@ -941,17 +943,17 @@ static void LoadDroughtWeatherPalette(u8 *palsIndex, u8 *palsOffset)
     if (gammaIndex < 7)
     {
         gammaIndex--;
-        LZ77UnCompWram(sCompressedDroughtPalettes[gammaIndex], eDroughtPaletteData.gammaShiftColors[gammaIndex]);
+        LZ77UnCompWram(sCompressedDroughtWeatherColorDeltas[gammaIndex], eDroughtPaletteData.droughtWeatherColors[gammaIndex]);
         if (gammaIndex == 0)
         {
-            eDroughtPaletteData.gammaShiftColors[gammaIndex][0] = RGB(1, 1, 1);
+            eDroughtPaletteData.droughtWeatherColors[gammaIndex][0] = RGB(1, 1, 1);
             for (i = 1; i < 0x1000; i++)
-                eDroughtPaletteData.gammaShiftColors[gammaIndex][i] += eDroughtPaletteData.gammaShiftColors[gammaIndex][i - 1];
+                eDroughtPaletteData.droughtWeatherColors[gammaIndex][i] += eDroughtPaletteData.droughtWeatherColors[gammaIndex][i - 1];
         }
         else
         {
             for (i = 0; i < 0x1000; i++)
-                eDroughtPaletteData.gammaShiftColors[gammaIndex][i] += eDroughtPaletteData.gammaShiftColors[gammaIndex - 1][i];
+                eDroughtPaletteData.droughtWeatherColors[gammaIndex][i] += eDroughtPaletteData.droughtWeatherColors[gammaIndex - 1][i];
         }
         if (++(*palsIndex) == 7)
         {
