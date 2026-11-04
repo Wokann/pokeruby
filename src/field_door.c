@@ -299,11 +299,11 @@ static const u8 sDoorAnimTiles_LilycoveDeptStoreElevator[][8 * TILE_SIZE_4BPP] =
 
 static const u16 sDoorNullPalette31[16] = {};
 
-const u8 DoorAnimTiles_32[][8 * TILE_SIZE_4BPP] =
+const u8 gDoorAnimTiles_BattleTower[][8 * TILE_SIZE_4BPP] =
 {
-    INCBIN_U8("graphics/door_anims/32/0.4bpp"),
-    INCBIN_U8("graphics/door_anims/32/1.4bpp"),
-    INCBIN_U8("graphics/door_anims/32/2.4bpp"),
+    INCBIN_U8("graphics/door_anims/battle_tower/0.4bpp"),
+    INCBIN_U8("graphics/door_anims/battle_tower/1.4bpp"),
+    INCBIN_U8("graphics/door_anims/battle_tower/2.4bpp"),
 };
 
 static const u16 sDoorNullPalette32[16] = {};
@@ -367,7 +367,7 @@ static const u8 sDoorAnimPalettes_AbandonedShip[] = {7, 7, 7, 7, 7, 7, 7, 7};
 static const u8 sDoorAnimPalettes_FallarborDarkRoof[] = {11, 11, 7, 7, 7, 7, 7, 7};
 static const u8 sDoorAnimPalettes_AbandonedShipRoom[] = {7, 7, 7, 7, 7, 7, 7, 7};
 static const u8 sDoorAnimPalettes_LilycoveDeptStoreElevator[] = {6, 6, 7, 7, 7, 7, 7, 7};
-const u8 DoorAnimPalettes_830F9A4[] = {9, 9, 9, 9, 9, 9, 9, 9};
+const u8 gDoorAnimPalettes_BattleTower[] = {9, 9, 9, 9, 9, 9, 9, 9};
 static const u8 sDoorAnimPalettes_BattleTowerElevator[] = {7, 7, 7, 7, 7, 7, 7, 7};
 
 static const struct DoorGraphics sDoorAnimGraphicsTable[] =
@@ -404,7 +404,7 @@ static const struct DoorGraphics sDoorAnimGraphicsTable[] =
     {METATILE_Fallarbor_Door_DarkRoof,               DOOR_SOUND_NORMAL,  gDoorAnimTiles_FallarborDarkRoof, sDoorAnimPalettes_FallarborDarkRoof}, // door 29
     {METATILE_InsideShip_IntactDoor_Bottom_Interior, DOOR_SOUND_NORMAL,  sDoorAnimTiles_AbandonedShipRoom, sDoorAnimPalettes_AbandonedShipRoom}, // door 30
     {METATILE_Shop_Door_Elevator,                    DOOR_SOUND_SLIDING, sDoorAnimTiles_LilycoveDeptStoreElevator, sDoorAnimPalettes_LilycoveDeptStoreElevator}, // door 31
-    {METATILE_Dewford_Door_BattleTower,              DOOR_SOUND_SLIDING, DoorAnimTiles_32, DoorAnimPalettes_830F9A4}, // door 32
+    {METATILE_Dewford_Door_BattleTower,              DOOR_SOUND_SLIDING, gDoorAnimTiles_BattleTower, gDoorAnimPalettes_BattleTower}, // door 32
     {METATILE_BattleTower_Door_Elevator,             DOOR_SOUND_SLIDING, sDoorAnimTiles_BattleTowerElevator, sDoorAnimPalettes_BattleTowerElevator}, // door 33
     {0, 0, NULL, NULL},
 };
