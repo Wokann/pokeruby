@@ -65,7 +65,7 @@ static void Task_TryUseSoftboiledOnPartyMon(u8 taskId) {
 
     if (userPartyId > PARTY_SIZE - 1 || recipientPartyId > PARTY_SIZE - 1)
     {
-        sub_806CD44(taskId);
+        CancelTwoMonAction(taskId);
         return;
     }
 
@@ -118,7 +118,7 @@ static void CantUseSoftboiledOnMon(u8 taskId) {
 
 static void Task_FinishSoftboiled(u8 taskId)
 {
-    sub_806CCE4();
+    RestoreTwoMonActionPalettes();
     ePartyMenu2.unk261 = 2;
     DestroySprite(&gSprites[ePartyMenu.slotId]);
     Menu_EraseWindowRect(WINDOW_LEFT, 14, WINDOW_RIGHT, 19);

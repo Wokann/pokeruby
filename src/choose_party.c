@@ -405,7 +405,7 @@ static void sub_8122530(void)
             GetMonNickname(&gPlayerParty[gLastViewedMonIndex], gStringVar1);
             gLastFieldPokeMenuOpened = gLastViewedMonIndex;
             sub_81221F8(ePartyMenu2.menuHandlerTaskId);
-            SetMainCallback2(CB2_PartyMenuMain);
+            SetMainCallback2(CB2_UpdatePartyMenu);
             break;
         }
         if (MenuHelpers_IsLinkActive() == TRUE)
@@ -886,7 +886,7 @@ static void sub_8122F90(void)
             GetMonNickname(&gPlayerParty[gLastViewedMonIndex], gStringVar1);
             gLastFieldPokeMenuOpened = gLastViewedMonIndex;
             sub_8122D94(ePartyMenu2.menuHandlerTaskId);
-            SetMainCallback2(CB2_PartyMenuMain);
+            SetMainCallback2(CB2_UpdatePartyMenu);
             break;
         }
         if (MenuHelpers_IsLinkActive() == TRUE)
