@@ -183,7 +183,7 @@ u8 *StringCopyAndFillWithSpaces(u8 *dst, const u8 *src, u16 n)
     return str;
 }
 
-void sub_8095C8C(u16 *dest, u16 dest_left, u16 dest_top, const u16 *src, u16 src_left, u16 src_top, u16 dest_width, u16 dest_height, u16 src_width)
+void WriteRectCpu(u16 *dest, u16 dest_left, u16 dest_top, const u16 *src, u16 src_left, u16 src_top, u16 dest_width, u16 dest_height, u16 src_width)
 {
     u16 i;
 
@@ -924,31 +924,31 @@ static EWRAM_DATA u8 sWhichToReshow = SCREEN_CHANGE_SUMMARY_SCREEN;
 
 // Static ROM declarations
 
-void sub_8096884(void);
+void CB2_InitPokeStorage(void);
 static void VBlankCB_PokeStorage(void);
 static void CB2_PokeStorage(void);
 void SetPSSCallback(void (*newFunc)(void));
-void sub_8096BF0(void);
-void sub_8096C68(void);
-void sub_8096C84(void);
-void sub_8096FC8(void);
-void sub_8097004(void);
-void sub_8097078(void);
-void sub_80972A8(void);
-void sub_80972FC(void);
-void c3_0808DC50(void);
-void sub_8097390(void);
-void sub_809746C(void);
-void sub_8097594(void);
-void sub_8097788(void);
-void sub_80977E4(void);
-void sub_8097858(void);
-void sub_809789C(void);
-void sub_8097974(void);
-void sub_8097A64(void);
-void sub_8097B44(void);
-void sub_8097BA0(void);
-void sub_8097CC0(void);
+void PokeStorageCB_Show(void);
+void PokeStorageCB_Reshow(void);
+void PokeStorageCB_Main(void);
+void PokeStorageCB_ShowPartyPokemon(void);
+void PokeStorageCB_HidePartyPokemon(void);
+void PokeStorageCB_OnSelectedMon(void);
+void PokeStorageCB_MoveMon(void);
+void PokeStorageCB_PlaceMon(void);
+void PokeStorageCB_ShiftMon(void);
+void PokeStorageCB_WithdrawMon(void);
+void PokeStorageCB_DepositMenu(void);
+void PokeStorageCB_ReleaseMon(void);
+void PokeStorageCB_ShowMonSummary(void);
+void PokeStorageCB_ShowMarkMenu(void);
+void PokeStorageCB_HandleMovingMonFromParty(void);
+void PokeStorageCB_HandleBoxOptions(void);
+void PokeStorageCB_HandleWallpapers(void);
+void PokeStorageCB_JumpBox(void);
+void PokeStorageCB_NameBox(void);
+void PokeStorageCB_OnCloseBoxPressed(void);
+void PokeStorageCB_OnBPressed(void);
 static void SetScrollingBackground(void);
 static void ScrollBackground(void);
 static void InitPalettesAndSprites(void);
@@ -1047,7 +1047,7 @@ void EnterPokeStorage(u8 boxOption)
 {
     sCurrentBoxOption = boxOption;
     gPokemonStorageSystemPtr->boxOption = boxOption;
-    SetMainCallback2(sub_8096884);
+    SetMainCallback2(CB2_InitPokeStorage);
 }
 
 static void ResetAllBgCoords(void)
@@ -1088,7 +1088,7 @@ void sub_8096874(void)
 
 extern u8 unk_2038790;
 
-void sub_8096884(void)
+void CB2_InitPokeStorage(void)
 {
     switch (gMain.state)
     {
@@ -1142,7 +1142,7 @@ void sub_8096884(void)
         break;
     case 9:
         sub_8096874();
-        SetPSSCallback(sub_8096BF0);
+        SetPSSCallback(PokeStorageCB_Show);
         SetMainCallback2(CB2_PokeStorage);
         SetVBlankCallback(VBlankCB_PokeStorage);
         gMain.state++;
@@ -1210,7 +1210,7 @@ static void CB2_ReturnToPokeStorage(void)
         break;
     case 10:
         sub_8096874();
-        SetPSSCallback(sub_8096C68);
+        SetPSSCallback(PokeStorageCB_Reshow);
         SetMainCallback2(CB2_PokeStorage);
         gMain.state++;
         break;
@@ -1223,7 +1223,7 @@ void debug_sub_80A4300(void)
 {
     sCurrentBoxOption = OPTION_WITHDRAW;
     gPokemonStorageSystemPtr->boxOption = OPTION_WITHDRAW;
-    sub_8096884();
+    CB2_InitPokeStorage();
     if (gMain.callback2 == CB2_PokeStorage)
         unk_2038790 = 1;
 }
@@ -1278,7 +1278,7 @@ static void CB2_PokeStorage(void)
     BuildOamBuffer();
 }
 
-void sub_8096B5C(void)
+void CB2_ChangePokeStorageScreen(void)
 {
     switch (gPokemonStorageSystemPtr->screenChangeType)
     {
@@ -1297,7 +1297,7 @@ void SetPSSCallback(void (*newFunc)(void))
     gPokemonStorageSystemPtr->state = 0;
 }
 
-void sub_8096BF0(void)
+void PokeStorageCB_Show(void)
 {
     switch (gPokemonStorageSystemPtr->state)
     {
@@ -1317,15 +1317,15 @@ void sub_8096BF0(void)
         break;
     case 2:
         if (sub_80C5DCC())
-            SetPSSCallback(sub_8096C84);
+            SetPSSCallback(PokeStorageCB_Main);
         break;
     }
 }
 
-void sub_8096C68(void)
+void PokeStorageCB_Reshow(void)
 {
     if (!UpdatePaletteFade())
-        SetPSSCallback(sub_8096C84);
+        SetPSSCallback(PokeStorageCB_Main);
 }
 
 enum {
@@ -1338,7 +1338,7 @@ enum {
     MSTATE_WAIT_ERROR_MSG,
 };
 
-void sub_8096C84(void)
+void PokeStorageCB_Main(void)
 {
     switch (gPokemonStorageSystemPtr->state)
     {
@@ -1358,7 +1358,7 @@ void sub_8096C84(void)
             else
             {
                 ClearSavedCursorPos();
-                SetPSSCallback(sub_8096FC8);
+                SetPSSCallback(PokeStorageCB_ShowPartyPokemon);
             }
             break;
         case INPUT_HIDE_PARTY:
@@ -1367,7 +1367,7 @@ void sub_8096C84(void)
                 if (IsMonBeingMoved() && ItemIsMail(gPokemonStorageSystemPtr->displayMonItemId))
                     gPokemonStorageSystemPtr->state = MSTATE_ERROR_HAS_MAIL;
                 else
-                    SetPSSCallback(sub_8097004);
+                    SetPSSCallback(PokeStorageCB_HidePartyPokemon);
             }
             break;
         case INPUT_CLOSE_BOX:
@@ -1375,22 +1375,22 @@ void sub_8096C84(void)
             if (unk_2038790 != 0)
                 break;
 #endif
-            SetPSSCallback(sub_8097BA0);
+            SetPSSCallback(PokeStorageCB_OnCloseBoxPressed);
             break;
         case INPUT_PRESSED_B:
 #if DEBUG
             if (unk_2038790 != 0)
                 break;
 #endif
-            SetPSSCallback(sub_8097CC0);
+            SetPSSCallback(PokeStorageCB_OnBPressed);
             break;
         case INPUT_BOX_OPTIONS:
             PlaySE(SE_SELECT);
-            SetPSSCallback(sub_809789C);
+            SetPSSCallback(PokeStorageCB_HandleBoxOptions);
             break;
         case INPUT_IN_MENU:
             PlaySE(SE_SELECT);
-            SetPSSCallback(sub_8097078);
+            SetPSSCallback(PokeStorageCB_OnSelectedMon);
             break;
         case INPUT_SCROLL_RIGHT:
             PlaySE(SE_SELECT);
@@ -1418,7 +1418,7 @@ void sub_8096C84(void)
                 else
                 {
                     PlaySE(SE_SELECT);
-                    SetPSSCallback(sub_809746C);
+                    SetPSSCallback(PokeStorageCB_DepositMenu);
                 }
             }
             else
@@ -1434,7 +1434,7 @@ void sub_8096C84(void)
             else
             {
                 PlaySE(SE_SELECT);
-                SetPSSCallback(sub_80972A8);
+                SetPSSCallback(PokeStorageCB_MoveMon);
             }
             break;
         case INPUT_SHIFT_MON:
@@ -1445,16 +1445,16 @@ void sub_8096C84(void)
             else
             {
                 PlaySE(SE_SELECT);
-                SetPSSCallback(c3_0808DC50);
+                SetPSSCallback(PokeStorageCB_ShiftMon);
             }
             break;
         case INPUT_WITHDRAW:
             PlaySE(SE_SELECT);
-            SetPSSCallback(sub_8097390);
+            SetPSSCallback(PokeStorageCB_WithdrawMon);
             break;
         case INPUT_PLACE_MON:
             PlaySE(SE_SELECT);
-            SetPSSCallback(sub_80972FC);
+            SetPSSCallback(PokeStorageCB_PlaceMon);
             break;
         }
         break;
@@ -1503,13 +1503,13 @@ void sub_8096C84(void)
         if (JOY_NEW(A_BUTTON | B_BUTTON | DPAD_ANY))
         {
             ClearBottomWindow();
-            SetPSSCallback(sub_8096C84);
+            SetPSSCallback(PokeStorageCB_Main);
         }
         break;
     }
 }
 
-void sub_8096FC8(void)
+void PokeStorageCB_ShowPartyPokemon(void)
 {
     switch (gPokemonStorageSystemPtr->state)
     {
@@ -1519,12 +1519,12 @@ void sub_8096FC8(void)
             break;
         case 1:
             if (!DoShowPartyMenu())
-                SetPSSCallback(sub_8096C84);
+                SetPSSCallback(PokeStorageCB_Main);
             break;
     }
 }
 
-void sub_8097004(void)
+void PokeStorageCB_HidePartyPokemon(void)
 {
     switch (gPokemonStorageSystemPtr->state)
     {
@@ -1545,13 +1545,13 @@ void sub_8097004(void)
             {
                 if (gPokemonStorageSystemPtr->setMosaic)
                     StartDisplayMonMosaicEffect();
-                SetPSSCallback(sub_8096C84);
+                SetPSSCallback(PokeStorageCB_Main);
             }
             break;
     }
 }
 
-void sub_8097078(void)
+void PokeStorageCB_OnSelectedMon(void)
 {
     switch (gPokemonStorageSystemPtr->state)
     {
@@ -1566,7 +1566,7 @@ void sub_8097078(void)
         case MENU_B_PRESSED:
         case MENU_CANCEL:
             ClearBottomWindow();
-            SetPSSCallback(sub_8096C84);
+            SetPSSCallback(PokeStorageCB_Main);
             break;
         case MENU_MOVE:
             if (IsRemovingLastPartyMon())
@@ -1577,13 +1577,13 @@ void sub_8097078(void)
             {
                 PlaySE(SE_SELECT);
                 ClearBottomWindow();
-                SetPSSCallback(sub_80972A8);
+                SetPSSCallback(PokeStorageCB_MoveMon);
             }
             break;
         case MENU_PLACE:
             PlaySE(SE_SELECT);
             ClearBottomWindow();
-            SetPSSCallback(sub_80972FC);
+            SetPSSCallback(PokeStorageCB_PlaceMon);
             break;
         case MENU_SHIFT:
             if (!CanShiftMon())
@@ -1594,13 +1594,13 @@ void sub_8097078(void)
             {
                 PlaySE(SE_SELECT);
                 ClearBottomWindow();
-                SetPSSCallback(c3_0808DC50);
+                SetPSSCallback(PokeStorageCB_ShiftMon);
             }
             break;
         case MENU_WITHDRAW:
             PlaySE(SE_SELECT);
             ClearBottomWindow();
-            SetPSSCallback(sub_8097390);
+            SetPSSCallback(PokeStorageCB_WithdrawMon);
             break;
         case MENU_STORE:
             if (IsRemovingLastPartyMon())
@@ -1615,7 +1615,7 @@ void sub_8097078(void)
             {
                 PlaySE(SE_SELECT);
                 ClearBottomWindow();
-                SetPSSCallback(sub_809746C);
+                SetPSSCallback(PokeStorageCB_DepositMenu);
             }
             break;
         case MENU_RELEASE:
@@ -1634,16 +1634,16 @@ void sub_8097078(void)
             else
             {
                 PlaySE(SE_SELECT);
-                SetPSSCallback(sub_8097594);
+                SetPSSCallback(PokeStorageCB_ReleaseMon);
             }
             break;
         case MENU_SUMMARY:
             PlaySE(SE_SELECT);
-            SetPSSCallback(sub_8097788);
+            SetPSSCallback(PokeStorageCB_ShowMonSummary);
             break;
         case MENU_MARK:
             PlaySE(SE_SELECT);
-            SetPSSCallback(sub_80977E4);
+            SetPSSCallback(PokeStorageCB_ShowMarkMenu);
             break;
 #if DEBUG
         case 32:
@@ -1673,13 +1673,13 @@ void sub_8097078(void)
         if (JOY_NEW(A_BUTTON | B_BUTTON | DPAD_ANY))
         {
             ClearBottomWindow();
-            SetPSSCallback(sub_8096C84);
+            SetPSSCallback(PokeStorageCB_Main);
         }
         break;
     }
 }
 
-void sub_80972A8(void)
+void PokeStorageCB_MoveMon(void)
 {
     switch (gPokemonStorageSystemPtr->state)
     {
@@ -1691,15 +1691,15 @@ void sub_80972A8(void)
         if (!DoMonPlaceChange())
         {
             if (sInPartyMenu)
-                SetPSSCallback(sub_8097858);
+                SetPSSCallback(PokeStorageCB_HandleMovingMonFromParty);
             else
-                SetPSSCallback(sub_8096C84);
+                SetPSSCallback(PokeStorageCB_Main);
         }
         break;
     }
 }
 
-void sub_80972FC(void)
+void PokeStorageCB_PlaceMon(void)
 {
     switch (gPokemonStorageSystemPtr->state)
     {
@@ -1711,15 +1711,15 @@ void sub_80972FC(void)
         if (!DoMonPlaceChange())
         {
             if (sInPartyMenu)
-                SetPSSCallback(sub_8097858);
+                SetPSSCallback(PokeStorageCB_HandleMovingMonFromParty);
             else
-                SetPSSCallback(sub_8096C84);
+                SetPSSCallback(PokeStorageCB_Main);
         }
         break;
     }
 }
 
-void c3_0808DC50(void)
+void PokeStorageCB_ShiftMon(void)
 {
     switch (gPokemonStorageSystemPtr->state)
     {
@@ -1731,13 +1731,13 @@ void c3_0808DC50(void)
         if (!DoMonPlaceChange())
         {
             StartDisplayMonMosaicEffect();
-            SetPSSCallback(sub_8096C84);
+            SetPSSCallback(PokeStorageCB_Main);
         }
         break;
     }
 }
 
-void sub_8097390(void)
+void PokeStorageCB_WithdrawMon(void)
 {
     switch (gPokemonStorageSystemPtr->state)
     {
@@ -1758,7 +1758,7 @@ void sub_8097390(void)
         if (JOY_NEW(A_BUTTON | B_BUTTON | DPAD_ANY))
         {
             ClearBottomWindow();
-            SetPSSCallback(sub_8096C84);
+            SetPSSCallback(PokeStorageCB_Main);
         }
         break;
     case 2:
@@ -1783,12 +1783,12 @@ void sub_8097390(void)
         }
         break;
     case 5:
-        SetPSSCallback(sub_8097004);
+        SetPSSCallback(PokeStorageCB_HidePartyPokemon);
         break;
     }
 }
 
-void sub_809746C(void)
+void PokeStorageCB_DepositMenu(void)
 {
     u8 boxId;
 
@@ -1808,7 +1808,7 @@ void sub_809746C(void)
             ClearBottomWindow();
             DestroyChooseBoxMenuSprites();
             FreeChooseBoxMenu();
-            SetPSSCallback(sub_8096C84);
+            SetPSSCallback(PokeStorageCB_Main);
         }
         else
         {
@@ -1838,7 +1838,7 @@ void sub_809746C(void)
             ResetSelectionAfterDeposit();
             StartDisplayMonMosaicEffect();
             UpdatePartySlotColors();
-            SetPSSCallback(sub_8096C84);
+            SetPSSCallback(PokeStorageCB_Main);
         }
         break;
     case 4:
@@ -1851,7 +1851,7 @@ void sub_809746C(void)
     }
 }
 
-void sub_8097594(void)
+void PokeStorageCB_ReleaseMon(void)
 {
     switch (gPokemonStorageSystemPtr->state)
     {
@@ -1866,7 +1866,7 @@ void sub_8097594(void)
             case MENU_B_PRESSED:
             case  1:
                 ClearBottomWindow();
-                SetPSSCallback(sub_8096C84);
+                SetPSSCallback(PokeStorageCB_Main);
                 break;
             case  0:
                 ClearBottomWindow();
@@ -1935,7 +1935,7 @@ void sub_8097594(void)
         }
         break;
     case 7:
-        SetPSSCallback(sub_8096C84);
+        SetPSSCallback(PokeStorageCB_Main);
         break;
     case 8:
         PrintMessage(MSG_WAS_RELEASED);
@@ -1975,13 +1975,13 @@ void sub_8097594(void)
         if (JOY_NEW(A_BUTTON | B_BUTTON))
         {
             ClearBottomWindow();
-            SetPSSCallback(sub_8096C84);
+            SetPSSCallback(PokeStorageCB_Main);
         }
         break;
     }
 }
 
-void sub_8097788(void)
+void PokeStorageCB_ShowMonSummary(void)
 {
     switch (gPokemonStorageSystemPtr->state)
     {
@@ -1995,13 +1995,13 @@ void sub_8097788(void)
         {
             sWhichToReshow = SCREEN_CHANGE_SUMMARY_SCREEN;
             gPokemonStorageSystemPtr->screenChangeType = SCREEN_CHANGE_SUMMARY_SCREEN;
-            SetMainCallback2(sub_8096B5C);
+            SetMainCallback2(CB2_ChangePokeStorageScreen);
         }
         break;
     }
 }
 
-void sub_80977E4(void)
+void PokeStorageCB_ShowMarkMenu(void)
 {
     switch (gPokemonStorageSystemPtr->state)
     {
@@ -2018,13 +2018,13 @@ void sub_80977E4(void)
             ClearBottomWindow();
             sub_809BDD8(gPokemonStorageSystemPtr->markMenu.markings);
             RefreshDisplayMonData();
-            SetPSSCallback(sub_8096C84);
+            SetPSSCallback(PokeStorageCB_Main);
         }
         break;
     }
 }
 
-void sub_8097858(void)
+void PokeStorageCB_HandleMovingMonFromParty(void)
 {
     switch (gPokemonStorageSystemPtr->state)
     {
@@ -2037,13 +2037,13 @@ void sub_8097858(void)
         if (GetNumPartySpritesCompacting() == 0)
         {
             UpdatePartySlotColors();
-            SetPSSCallback(sub_8096C84);
+            SetPSSCallback(PokeStorageCB_Main);
         }
         break;
     }
 }
 
-void sub_809789C(void)
+void PokeStorageCB_HandleBoxOptions(void)
 {
     switch (gPokemonStorageSystemPtr->state)
     {
@@ -2059,28 +2059,28 @@ void sub_809789C(void)
         case MENU_CANCEL:
             AnimateBoxScrollArrows(TRUE);
             ClearBottomWindow();
-            SetPSSCallback(sub_8096C84);
+            SetPSSCallback(PokeStorageCB_Main);
             break;
         case MENU_NAME:
             PlaySE(SE_SELECT);
-            SetPSSCallback(sub_8097B44);
+            SetPSSCallback(PokeStorageCB_NameBox);
             break;
         case MENU_WALLPAPER:
             PlaySE(SE_SELECT);
             ClearBottomWindow();
-            SetPSSCallback(sub_8097974);
+            SetPSSCallback(PokeStorageCB_HandleWallpapers);
             break;
         case MENU_JUMP:
             PlaySE(SE_SELECT);
             ClearBottomWindow();
-            SetPSSCallback(sub_8097A64);
+            SetPSSCallback(PokeStorageCB_JumpBox);
             break;
         }
         break;
     }
 }
 
-void sub_8097974(void)
+void PokeStorageCB_HandleWallpapers(void)
 {
     switch (gPokemonStorageSystemPtr->state)
     {
@@ -2096,7 +2096,7 @@ void sub_8097974(void)
         case MENU_B_PRESSED:
             AnimateBoxScrollArrows(TRUE);
             ClearBottomWindow();
-            SetPSSCallback(sub_8096C84);
+            SetPSSCallback(PokeStorageCB_Main);
             break;
         case MENU_SCENERY_1 ... MENU_ETCETERA:
             PlaySE(SE_SELECT);
@@ -2130,13 +2130,13 @@ void sub_8097974(void)
         if (!DoWallpaperGfxChange())
         {
             AnimateBoxScrollArrows(TRUE);
-            SetPSSCallback(sub_8096C84);
+            SetPSSCallback(PokeStorageCB_Main);
         }
         break;
     }
 }
 
-void sub_8097A64(void)
+void PokeStorageCB_JumpBox(void)
 {
     switch (gPokemonStorageSystemPtr->state)
     {
@@ -2159,7 +2159,7 @@ void sub_8097A64(void)
             if (gPokemonStorageSystemPtr->newCurrBoxId == BOXID_CANCELED || gPokemonStorageSystemPtr->newCurrBoxId == gPokemonStorage.currentBox)
             {
                 AnimateBoxScrollArrows(TRUE);
-                SetPSSCallback(sub_8096C84);
+                SetPSSCallback(PokeStorageCB_Main);
             }
             else
             {
@@ -2176,13 +2176,13 @@ void sub_8097A64(void)
         if (!ScrollToBox())
         {
             gPokemonStorage.currentBox = gPokemonStorageSystemPtr->newCurrBoxId;
-            SetPSSCallback(sub_8096C84);
+            SetPSSCallback(PokeStorageCB_Main);
         }
         break;
     }
 }
 
-void sub_8097B44(void)
+void PokeStorageCB_NameBox(void)
 {
     switch (gPokemonStorageSystemPtr->state)
     {
@@ -2196,13 +2196,13 @@ void sub_8097B44(void)
         {
             sWhichToReshow = SCREEN_CHANGE_NAME_BOX;
             gPokemonStorageSystemPtr->screenChangeType = SCREEN_CHANGE_NAME_BOX;
-            SetMainCallback2(sub_8096B5C);
+            SetMainCallback2(CB2_ChangePokeStorageScreen);
         }
         break;
     }
 }
 
-void sub_8097BA0(void)
+void PokeStorageCB_OnCloseBoxPressed(void)
 {
     switch (gPokemonStorageSystemPtr->state)
     {
@@ -2225,7 +2225,7 @@ void sub_8097BA0(void)
         if (JOY_NEW(A_BUTTON | B_BUTTON | DPAD_ANY))
         {
             ClearBottomWindow();
-            SetPSSCallback(sub_8096C84);
+            SetPSSCallback(PokeStorageCB_Main);
         }
         break;
     case 2:
@@ -2234,7 +2234,7 @@ void sub_8097BA0(void)
         case 1:
         case MENU_B_PRESSED:
             ClearBottomWindow();
-            SetPSSCallback(sub_8096C84);
+            SetPSSCallback(PokeStorageCB_Main);
             break;
         case 0:
             PlaySE(SE_PC_OFF);
@@ -2261,7 +2261,7 @@ void sub_8097BA0(void)
     }
 }
 
-void sub_8097CC0(void)
+void PokeStorageCB_OnBPressed(void)
 {
     switch (gPokemonStorageSystemPtr->state)
     {
@@ -2284,7 +2284,7 @@ void sub_8097CC0(void)
         if (JOY_NEW(A_BUTTON | B_BUTTON | DPAD_ANY))
         {
             ClearBottomWindow();
-            SetPSSCallback(sub_8096C84);
+            SetPSSCallback(PokeStorageCB_Main);
         }
         break;
     case 2:
@@ -2292,7 +2292,7 @@ void sub_8097CC0(void)
         {
         case 0:
             ClearBottomWindow();
-            SetPSSCallback(sub_8096C84);
+            SetPSSCallback(PokeStorageCB_Main);
             break;
         case MENU_B_PRESSED:
         case 1:
