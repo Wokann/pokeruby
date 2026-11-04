@@ -78,7 +78,7 @@ static const u8 sLegendaryMonPixelData[] = INCBIN_U8("graphics/title_screen/grou
 static const u8 sLegendaryMonTilemap[] = INCBIN_U8("graphics/title_screen/groudon_map.bin.lz");
 static const u8 sBackdropTilemap[] = INCBIN_U8("graphics/title_screen/lava_map.bin.lz");
 #endif
-static const u32 sTitleScreenLogoShineGfx[] = INCBIN_U32("graphics/title_screen/logo_shine.4bpp.lz");
+static const u32 sTitleScreenLogoShineGfx[] = INCGFX_U32("graphics/title_screen/logo_shine.png", ".4bpp.lz");
 const u16 gTitleScreenAlphaBlend[] =
 {
     BLDALPHA_BLEND(16, 0),
