@@ -38,7 +38,7 @@ u8 de_sub_81364AC(void);
 u8 get_trainer_class_name_index(void);
 u8 de_sub_81364F8(void);
 
-const u8 *de_sub_8041024(s32 arg0, u32 arg1)
+const u8 *de_sub_8041024(s32 arg0, u32 trainerId)
 {
     u8 nameIndex, trainerClass, gender;
     const struct Trainer *trainer;
@@ -69,16 +69,16 @@ const u8 *de_sub_8041024(s32 arg0, u32 arg1)
             return de_sub_8040FF4(FEMALE);
         return gTrainerClassNames[nameIndex];
     default:
-        trainer = &gTrainers[arg1];
+        trainer = &gTrainers[trainerId];
         trainerClass = trainer->trainerClass;
-        local2 = GetTrainerEncounterMusicId(arg1);
+        local2 = GetTrainerEncounterMusicId(trainerId);
         if (trainerClass == FACILITY_CLASS_LEADER_F)
             return de_sub_8040FE0(local2);
         if (trainerClass == FACILITY_CLASS_BIRD_KEEPER && local2 == FEMALE)
             return de_sub_8040FF4(FEMALE);
         if (trainerClass == FACILITY_CLASS_ELITE_FOUR_F)
         {
-            if (gTrainers[arg1].doubleBattle == TRUE)
+            if (gTrainers[trainerId].doubleBattle == TRUE)
                 return de_sub_804100C(FEMALE);
             else
                 return de_sub_804100C(MALE);
