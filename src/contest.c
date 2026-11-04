@@ -2834,10 +2834,10 @@ void CreateContestMonFromParty(u8 partyIndex)
     StripExtCtrlCodes(name);
     if (gLinkContestFlags & LINK_CONTEST_FLAG_IS_LINK)
     {
-        u8 temp = name[5];
+        u8 chr = name[5];
 
         name[5] = EOS;
-        name[PLAYER_NAME_LENGTH] = temp;
+        name[PLAYER_NAME_LENGTH] = chr;
     }
     memcpy(gContestMons[gContestPlayerMonIndex].trainerName, name, PLAYER_NAME_LENGTH + 1);
     if (gSaveBlock2.playerGender == MALE)
@@ -2859,10 +2859,10 @@ void CreateContestMonFromParty(u8 partyIndex)
         }
         else
         {
-            u8 temp = name[5];
+            u8 chr = name[5];
 
             name[5] = EOS;
-            name[POKEMON_NAME_LENGTH] = temp;
+            name[POKEMON_NAME_LENGTH] = chr;
         }
     }
     memcpy(gContestMons[gContestPlayerMonIndex].nickname, name, POKEMON_NAME_LENGTH + 1);
