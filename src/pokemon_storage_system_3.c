@@ -828,7 +828,7 @@ static void CycleBoxTitleSprites(void);
 static void SpriteCB_IncomingBoxTitle(struct Sprite *sprite);
 static void SpriteCB_OutgoingBoxTitle(struct Sprite *sprite);
 static void CycleBoxTitleColor(void);
-s16 sub_809A6D0(u8 width);
+s16 GetBoxTitleBaseX(u8 width);
 static void CreateBoxScrollArrows(void);
 static void StartBoxScrollArrowsSlide(s8 direction);
 static void StopBoxScrollArrowsSlide(void);
@@ -854,7 +854,7 @@ static void CreateCursorSprites(void);
 static void ToggleCursorAutoAction(void);
 static s8 GetMenuItemTextId(u8 menuIdx);
 static void AddBoxOptionsMenu(void);
-void sub_809D0BC(struct UnkUtilData*);
+void UnkUtil_CpuRun(struct UnkUtilData*);
 static void UnkUtil_DmaRun(struct UnkUtilData*);
 
 // .rodata
@@ -937,7 +937,7 @@ const u8 gHandCursorShadow_Gfx[] = INCGFX_U8("graphics/pokemon_storage/hand_curs
 
 // .text
 
-void sub_8099BF8(u8 boxId)
+void InitBox(u8 boxId)
 {
     gPokemonStorageSystemPtr->wallpaperOffset = FALSE;
     gPokemonStorageSystemPtr->bg2_X = 0;
@@ -1204,7 +1204,7 @@ static void ClearLowestWallpaperTiles(u16 *buffer)
     }
 }
 
-void sub_809A1BC(const u8 *dst, const u8 *string)
+void DrawTextWindowAndBufferTiles(const u8 *dst, const u8 *string)
 {
     u8 *r5 = gUnknown_083B6DB8;
     DmaClear16(3, r5, 16 * TILE_SIZE_4BPP);
@@ -1241,9 +1241,9 @@ static void InitBoxTitle(u8 boxId)
     tagIndex = IndexOfSpritePaletteTag((PALTAG_BOX_TITLE + 1));
     gPokemonStorageSystemPtr->boxTitleAltPalOffset = OBJ_PLTT_ID(tagIndex) + 14;
     gPokemonStorageSystemPtr->wallpaperPalBits |= 0x10000 << tagIndex;
-    sub_809A1BC(gPokemonStorageSystemPtr->boxTitleTiles, gPokemonStorage.boxNames[boxId]);
+    DrawTextWindowAndBufferTiles(gPokemonStorageSystemPtr->boxTitleTiles, gPokemonStorage.boxNames[boxId]);
     LoadSpriteSheet(&spriteSheet);
-    x = sub_809A6D0(GetStringWidthInMenuWindow(gPokemonStorage.boxNames[boxId]));
+    x = GetBoxTitleBaseX(GetStringWidthInMenuWindow(gPokemonStorage.boxNames[boxId]));
     for (i = 0; i < (int)ARRAY_COUNT(gPokemonStorageSystemPtr->curBoxTitleSprites); i++)
     {
         u8 spriteId = CreateSprite(&sSpriteTemplate_BoxTitle, x + i * 32, 0x1c, 23);
@@ -1281,10 +1281,10 @@ static void CreateIncomingBoxTitle(u8 boxId, s8 direction)
         template.tileTag = GFXTAG_BOX_TITLE_ALT;
         template.paletteTag = (PALTAG_BOX_TITLE + 1);
     }
-    sub_809A1BC(gPokemonStorageSystemPtr->boxTitleTiles, gPokemonStorage.boxNames[boxId]);
+    DrawTextWindowAndBufferTiles(gPokemonStorageSystemPtr->boxTitleTiles, gPokemonStorage.boxNames[boxId]);
     LoadSpriteSheet(&spriteSheet);
     LoadPalette(sBoxTitleColors[gPokemonStorage.boxWallpapers[boxId]], palOffset, sizeof(sBoxTitleColors[0]));
-    x = sub_809A6D0(GetStringWidthInMenuWindow(gPokemonStorage.boxNames[boxId]));
+    x = GetBoxTitleBaseX(GetStringWidthInMenuWindow(gPokemonStorage.boxNames[boxId]));
     adjustedX = x + direction * 192;
     for (i = 0; i < (int)ARRAY_COUNT(gPokemonStorageSystemPtr->nextBoxTitleSprites); i++)
     {
@@ -1348,7 +1348,7 @@ static void CycleBoxTitleColor(void)
         CpuCopy16(sBoxTitleColors[wallpaperId], &gPlttBufferUnfaded[gPokemonStorageSystemPtr->boxTitleAltPalOffset], PLTT_SIZEOF(2));
 }
 
-s16 sub_809A6D0(u8 width)
+s16 GetBoxTitleBaseX(u8 width)
 {
     return (DISPLAY_WIDTH - 64) - width / 2;
 }
@@ -2073,15 +2073,15 @@ void InitCanReleaseMonVars(void)
         }
         gPokemonStorageSystemPtr->releaseBoxPos = sCursorPosition;
     }
-    gPokemonStorageSystemPtr->unk_267e = 0;
-    gPokemonStorageSystemPtr->unk_267f = 0;
+    gPokemonStorageSystemPtr->restrictedReleaseSurf = 0;
+    gPokemonStorageSystemPtr->restrictedReleaseDive = 0;
     gPokemonStorageSystemPtr->restrictedMoveList[0] = MOVE_SURF;
     gPokemonStorageSystemPtr->restrictedMoveList[1] = MOVE_DIVE;
     gPokemonStorageSystemPtr->restrictedMoveList[2] = MOVES_COUNT;
     knownMoves = GetMonData(&gPokemonStorageSystemPtr->tempMon, MON_DATA_KNOWN_MOVES, (u8 *)gPokemonStorageSystemPtr->restrictedMoveList);
-    gPokemonStorageSystemPtr->unk_267e = knownMoves & 1;
-    gPokemonStorageSystemPtr->unk_267f = (knownMoves >> 1) & 1;
-    if (gPokemonStorageSystemPtr->unk_267e || gPokemonStorageSystemPtr->unk_267f)
+    gPokemonStorageSystemPtr->restrictedReleaseSurf = knownMoves & 1;
+    gPokemonStorageSystemPtr->restrictedReleaseDive = (knownMoves >> 1) & 1;
+    if (gPokemonStorageSystemPtr->restrictedReleaseSurf || gPokemonStorageSystemPtr->restrictedReleaseDive)
         gPokemonStorageSystemPtr->releaseStatusResolved = FALSE;
     else
     {
@@ -2107,12 +2107,12 @@ s8 RunCanReleaseMon(void)
                 {
                     knownMoves = GetMonData(&gPlayerParty[i], MON_DATA_KNOWN_MOVES, (u8 *)gPokemonStorageSystemPtr->restrictedMoveList);
                     if (knownMoves & 1)
-                        gPokemonStorageSystemPtr->unk_267e = 0;
+                        gPokemonStorageSystemPtr->restrictedReleaseSurf = 0;
                     if (knownMoves & 2)
-                        gPokemonStorageSystemPtr->unk_267f = 0;
+                        gPokemonStorageSystemPtr->restrictedReleaseDive = 0;
                 }
             }
-            if (gPokemonStorageSystemPtr->unk_267e == 0 && gPokemonStorageSystemPtr->unk_267f == 0)
+            if (gPokemonStorageSystemPtr->restrictedReleaseSurf == 0 && gPokemonStorageSystemPtr->restrictedReleaseDive == 0)
             {
                 gPokemonStorageSystemPtr->releaseStatusResolved = TRUE;
                 gPokemonStorageSystemPtr->canReleaseMon = TRUE;
@@ -2131,9 +2131,9 @@ s8 RunCanReleaseMon(void)
                 if (knownMoves && (gPokemonStorageSystemPtr->releaseBoxId != gPokemonStorageSystemPtr->releaseCheckBoxId || gPokemonStorageSystemPtr->releaseBoxPos != gPokemonStorageSystemPtr->releaseCheckBoxPos))
                 {
                     if (knownMoves & 1)
-                        gPokemonStorageSystemPtr->unk_267e = 0;
+                        gPokemonStorageSystemPtr->restrictedReleaseSurf = 0;
                     if (knownMoves & 2)
-                        gPokemonStorageSystemPtr->unk_267f = 0;
+                        gPokemonStorageSystemPtr->restrictedReleaseDive = 0;
                 }
                 if (++gPokemonStorageSystemPtr->releaseCheckBoxPos >= IN_BOX_COUNT)
                 {
@@ -2146,7 +2146,7 @@ s8 RunCanReleaseMon(void)
                     }
                 }
             }
-            if (gPokemonStorageSystemPtr->unk_267e == 0 && gPokemonStorageSystemPtr->unk_267f == 0)
+            if (gPokemonStorageSystemPtr->restrictedReleaseSurf == 0 && gPokemonStorageSystemPtr->restrictedReleaseDive == 0)
             {
                 gPokemonStorageSystemPtr->releaseStatusResolved = TRUE;
                 gPokemonStorageSystemPtr->canReleaseMon = TRUE;
@@ -2229,7 +2229,7 @@ s16 CompactPartySlots(void)
     return retVal;
 }
 
-void sub_809BDD8(u8 markings)
+void SetPokeStorageMonMarkings(u8 markings)
 {
     gPokemonStorageSystemPtr->displayMonMarkings = markings;
     if (sIsMonBeingMoved)
@@ -2871,7 +2871,7 @@ u8 HandleInput(void)
 
 static void AddBoxOptionsMenu(void)
 {
-    sub_809CDCC();
+    InitPokeStorageMenu();
     SetMenuText(MENU_JUMP);
     SetMenuText(MENU_WALLPAPER);
     SetMenuText(MENU_NAME);
@@ -2884,7 +2884,7 @@ u8 debug_sub_80AA40C(void)
     if (!GetSpeciesAtCursorPosition())
         return FALSE;
 
-    sub_809CDCC();
+    InitPokeStorageMenu();
     SetMenuText(32);
     SetMenuText(MENU_SUMMARY);
     return TRUE;
@@ -2900,7 +2900,7 @@ static bool8 SetMenuTexts_Mon(void)
         return debug_sub_80AA40C();
 #endif
 
-    sub_809CDCC();
+    InitPokeStorageMenu();
     species = GetSpeciesAtCursorPosition();
 
     switch (gPokemonStorageSystemPtr->boxOption)
@@ -3109,7 +3109,7 @@ static void ToggleCursorAutoAction(void)
     gPokemonStorageSystemPtr->cursorSprite->oam.paletteNum = gPokemonStorageSystemPtr->cursorPalNums[sAutoActionOn];
 }
 
-void sub_809CDCC(void)
+void InitPokeStorageMenu(void)
 {
     gPokemonStorageSystemPtr->menuItemsCount = 0;
     gPokemonStorageSystemPtr->menuWidth = 0;
@@ -3281,7 +3281,7 @@ void UnkUtil_Run(void)
     }
 }
 
-bool8 sub_809D034(u8 *dest, u16 dLeft, u16 dTop, const u8 *src, u16 sLeft, u16 sTop, u16 width, u16 height)
+bool8 UnkUtil_CpuAdd(u8 *dest, u16 dLeft, u16 dTop, const u8 *src, u16 sLeft, u16 sTop, u16 width, u16 height)
 {
     struct UnkUtilData *data;
 
@@ -3293,11 +3293,11 @@ bool8 sub_809D034(u8 *dest, u16 dLeft, u16 dTop, const u8 *src, u16 sLeft, u16 s
     data->dest = dest + (dTop * (32 * (int)sizeof(u16))) + (dLeft * (int)sizeof(u16));
     data->src = src + (sTop * (32 * (int)sizeof(u16))) + (sLeft * (int)sizeof(u16));
     data->height = height;
-    data->func = sub_809D0BC;
+    data->func = UnkUtil_CpuRun;
     return TRUE;
 }
 
-void sub_809D0BC(struct UnkUtilData *data)
+void UnkUtil_CpuRun(struct UnkUtilData *data)
 {
     u32 i;
     const u8 *src = data->src;

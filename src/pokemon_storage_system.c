@@ -1133,7 +1133,7 @@ void CB2_InitPokeStorage(void)
         gMain.state++;
         break;
     case 8:
-        sub_8099BF8(gPokemonStorage.currentBox);
+        InitBox(gPokemonStorage.currentBox);
         gPokemonStorageSystemPtr->markMenu.baseTileTag = GFXTAG_MARKING_MENU;
         gPokemonStorageSystemPtr->markMenu.basePaletteTag = PALTAG_MARKING_MENU;
         InitMonMarkingsMenu(&gPokemonStorageSystemPtr->markMenu);
@@ -1196,7 +1196,7 @@ static void CB2_ReturnToPokeStorage(void)
         gMain.state++;
         break;
     case 8:
-        sub_8099BF8(gPokemonStorage.currentBox);
+        InitBox(gPokemonStorage.currentBox);
         gPokemonStorageSystemPtr->markMenu.baseTileTag = GFXTAG_MARKING_MENU;
         gPokemonStorageSystemPtr->markMenu.basePaletteTag = PALTAG_MARKING_MENU;
         InitMonMarkingsMenu(&gPokemonStorageSystemPtr->markMenu);
@@ -2016,7 +2016,7 @@ void PokeStorageCB_ShowMarkMenu(void)
         {
             FreeMonMarkingsMenu();
             ClearBottomWindow();
-            sub_809BDD8(gPokemonStorageSystemPtr->markMenu.markings);
+            SetPokeStorageMonMarkings(gPokemonStorageSystemPtr->markMenu.markings);
             RefreshDisplayMonData();
             SetPSSCallback(PokeStorageCB_Main);
         }
@@ -2345,7 +2345,7 @@ static void InitPalettesAndSprites(void)
 {
     LZ77UnCompVram(gPSSMenuHeader_Gfx, BG_SCREEN_ADDR(10));
     LZ77UnCompWram(gPSSMenuHeader_Tilemap, gUnknown_02039760);
-    sub_809D034(BG_SCREEN_ADDR(15), 0, 0, gUnknown_02039760, 0, 0, 10, 20);
+    UnkUtil_CpuAdd(BG_SCREEN_ADDR(15), 0, 0, gUnknown_02039760, 0, 0, 10, 20);
     LoadPalette(gPSSMenu1_Pal, BG_PLTT_ID(1), PLTT_SIZE_4BPP);
     LoadPalette(gPSSMenu2_Pal, BG_PLTT_ID(0), PLTT_SIZE_4BPP);
     LoadPalette(gUnknown_083B6D74, BG_PLTT_ID(11), PLTT_SIZE_4BPP);
@@ -2528,13 +2528,13 @@ static void UpdateWaveformAnimation(void)
 
     if (gPokemonStorageSystemPtr->displayMonSpecies)
     {
-        sub_809D034(BG_SCREEN_ADDR(15), 1, 0, gUnknown_02039760, 1, 0, 8, 2);
+        UnkUtil_CpuAdd(BG_SCREEN_ADDR(15), 1, 0, gUnknown_02039760, 1, 0, 8, 2);
         for (i = 0; i < (int)ARRAY_COUNT(gPokemonStorageSystemPtr->waveformSprites); i++)
             StartSpriteAnimIfDifferent(gPokemonStorageSystemPtr->waveformSprites[i], i * 2 + 1);
     }
     else
     {
-        sub_809D034(BG_SCREEN_ADDR(15), 1, 0, gUnknown_02039760, 10, 0, 8, 2);
+        UnkUtil_CpuAdd(BG_SCREEN_ADDR(15), 1, 0, gUnknown_02039760, 10, 0, 8, 2);
         for (i = 0; i < (int)ARRAY_COUNT(gPokemonStorageSystemPtr->waveformSprites); i++)
             StartSpriteAnim(gPokemonStorageSystemPtr->waveformSprites[i], i * 2);
     }
@@ -2553,11 +2553,11 @@ static void InitSupplementalTilemaps(void)
     {
         UpdateCloseBoxButtonTilemap(TRUE);
         CreatePartyMonsSprites(TRUE);
-        sub_809D034(BG_SCREEN_ADDR(15), 10, 0, gPokemonStorageSystemPtr->unk_00a8, 0, 0, 12, 22);
+        UnkUtil_CpuAdd(BG_SCREEN_ADDR(15), 10, 0, gPokemonStorageSystemPtr->unk_00a8, 0, 0, 12, 22);
     }
     else
     {
-        sub_809D034(BG_SCREEN_ADDR(15), 10, 0, gPokemonStorageSystemPtr->unk_00a8, 0, 20, 12, 2);
+        UnkUtil_CpuAdd(BG_SCREEN_ADDR(15), 10, 0, gPokemonStorageSystemPtr->unk_00a8, 0, 20, 12, 2);
         UpdateCloseBoxButtonTilemap(TRUE);
     }
     gPokemonStorageSystemPtr->closeBoxFlashing = FALSE;
@@ -2577,7 +2577,7 @@ static bool8 ShowPartyMenu(void)
         return FALSE;
     gPokemonStorageSystemPtr->unk_08a8--;
     gPokemonStorageSystemPtr->partyMenuY++;
-    sub_809D034(BG_SCREEN_ADDR(15), 10, 0, gPokemonStorageSystemPtr->unk_00a8, 0, gPokemonStorageSystemPtr->unk_08a8, 12, gPokemonStorageSystemPtr->partyMenuY);
+    UnkUtil_CpuAdd(BG_SCREEN_ADDR(15), 10, 0, gPokemonStorageSystemPtr->unk_00a8, 0, gPokemonStorageSystemPtr->unk_08a8, 12, gPokemonStorageSystemPtr->partyMenuY);
     MovePartySprites(TILE_HEIGHT);
     if (++gPokemonStorageSystemPtr->partyMenuMoveTimer == 20)
     {
@@ -2600,7 +2600,7 @@ static bool8 HidePartyMenu(void)
         return FALSE;
     gPokemonStorageSystemPtr->unk_08a8++;
     gPokemonStorageSystemPtr->partyMenuY--;
-    sub_809D034(BG_SCREEN_ADDR(15), 10, 0, gPokemonStorageSystemPtr->unk_00a8, 0, gPokemonStorageSystemPtr->unk_08a8, 12, gPokemonStorageSystemPtr->partyMenuY);
+    UnkUtil_CpuAdd(BG_SCREEN_ADDR(15), 10, 0, gPokemonStorageSystemPtr->unk_00a8, 0, gPokemonStorageSystemPtr->unk_08a8, 12, gPokemonStorageSystemPtr->partyMenuY);
     UnkUtil_DmaAdd(BG_SCREEN_ADDR(15), 10, gPokemonStorageSystemPtr->partyMenuY, 12, 1);
     MovePartySprites(-TILE_HEIGHT);
     if (++gPokemonStorageSystemPtr->partyMenuMoveTimer == 20)
@@ -2608,7 +2608,7 @@ static bool8 HidePartyMenu(void)
         sInPartyMenu = FALSE;
         DestroyAllPartyMonIcons();
         CompactPartySlots();
-        sub_809D034(BG_SCREEN_ADDR(15), 21, 0, gPokemonStorageSystemPtr->unk_00a8, 12, 0, 1, 2);
+        UnkUtil_CpuAdd(BG_SCREEN_ADDR(15), 21, 0, gPokemonStorageSystemPtr->unk_00a8, 12, 0, 1, 2);
         return FALSE;
     }
     return TRUE;
@@ -2617,9 +2617,9 @@ static bool8 HidePartyMenu(void)
 static void UpdateCloseBoxButtonTilemap(bool8 normal)
 {
     if (normal)
-        sub_809D034(BG_SCREEN_ADDR(15), 21, 0, gPokemonStorageSystemPtr->unk_00a8, 12, 0, 9, 2);
+        UnkUtil_CpuAdd(BG_SCREEN_ADDR(15), 21, 0, gPokemonStorageSystemPtr->unk_00a8, 12, 0, 9, 2);
     else
-        sub_809D034(BG_SCREEN_ADDR(15), 21, 0, gPokemonStorageSystemPtr->unk_00a8, 12, 2, 9, 2);
+        UnkUtil_CpuAdd(BG_SCREEN_ADDR(15), 21, 0, gPokemonStorageSystemPtr->unk_00a8, 12, 2, 9, 2);
 }
 
 static void StartFlashingCloseBoxButton(void)
@@ -2666,7 +2666,7 @@ static void SetPartySlotTilemaps(void)
 static void UpdatePartySlotColors(void)
 {
     SetPartySlotTilemaps();
-    sub_809D034(BG_SCREEN_ADDR(15), 10, 0, gPokemonStorageSystemPtr->unk_00a8, 0, 0, 12, 22);
+    UnkUtil_CpuAdd(BG_SCREEN_ADDR(15), 10, 0, gPokemonStorageSystemPtr->unk_00a8, 0, 0, 12, 22);
 }
 
 static void SetUpDoShowPartyMenu(void)
@@ -2864,7 +2864,7 @@ static void ClearBottomWindow(void)
 
 static void AddWallpaperSetsMenu(void)
 {
-    sub_809CDCC();
+    InitPokeStorageMenu();
     SetMenuText(MENU_SCENERY_1);
     SetMenuText(MENU_SCENERY_2);
     SetMenuText(MENU_SCENERY_3);
@@ -2874,7 +2874,7 @@ static void AddWallpaperSetsMenu(void)
 
 static void AddWallpapersMenu(u8 wallpaperSet)
 {
-    sub_809CDCC();
+    InitPokeStorageMenu();
     switch (wallpaperSet)
     {
     case (MENU_SCENERY_1 - MENU_WALLPAPER_SETS_START):
