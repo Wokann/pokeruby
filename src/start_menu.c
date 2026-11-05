@@ -479,7 +479,7 @@ static bool8 StartMenuPokeNavCallback(void)
     if (!gPaletteFade.active)
     {
         PlayRainStoppingSoundEffect();
-        SetMainCallback2(sub_80EBA5C);
+        SetMainCallback2(CB2_InitPokeNav);
         return TRUE;
     }
     return FALSE;

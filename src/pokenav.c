@@ -3484,7 +3484,7 @@ bool8 sub_80F4024(void)
         spritePalette = gUnknown_083E4818;
         LoadSpritePalette(&spritePalette);
         paletteIndex = IndexOfSpritePaletteTag(0x10);
-        gPokenavStructPtr->unk308 = -3 & ~(1 << (paletteIndex + 0x10));
+        gPokenavStructPtr->palettes = -3 & ~(1 << (paletteIndex + 0x10));
         break;
     case 3:
         spriteId = CreateSprite(&gSpinningPokenavSpriteTemplate, 218, 14, 0);
