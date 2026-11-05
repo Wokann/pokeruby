@@ -253,7 +253,7 @@ static void LoadUsePokeblockMenu(void)
             break;
         case 6:
             gPokenavStructPtr->inSearchMode = 0;
-            gPokenavStructPtr->unk87E0 = NULL;
+            gPokenavStructPtr->loadNewSelection = NULL;
             gPokenavStructPtr->unk030C = 0x20;
             sInfo->mainState++;
             break;
@@ -282,12 +282,12 @@ static void LoadUsePokeblockMenu(void)
             gPokenavStructPtr->unk8828 = CalculatePlayerPartyCount();
             gPokenavStructPtr->needsDraw = 0;
             gPokenavStructPtr->unk8768 = NULL;
-            sub_80F4BD0();
+            InitPartyConditionListParameters();
             gPokenavStructPtr->unkD160 = 0;
             sInfo->mainState++;
             break;
         case 12:
-            if (!sub_80F1778())
+            if (!LoadUsePokeblockMenuGfx())
             {
                 REG_BG2VOFS = 6;
                 REG_BG3VOFS = 6;
@@ -328,7 +328,7 @@ static void LoadUsePokeblockMenu(void)
             }
             break;
         case 19:
-            sub_80F556C(gPokenavStructPtr->savedPositions[0]);
+            ConditionGraph_Update(gPokenavStructPtr->savedPositions[0]);
             sInfo->mainState++;
             break;
         case 20:
@@ -399,14 +399,14 @@ static void UsePokeblockMenu(void)
             if (JOY_HELD(DPAD_UP))
             {
                 PlaySE(SE_SELECT);
-                sub_80F5060(TRUE);
+                UpdateSelection(TRUE);
                 DestroyConditionSparkleSprites();
                 sInfo->mainState = STATE_UPDATE_SELECTION;
             }
             else if (JOY_HELD(DPAD_DOWN))
             {
                 PlaySE(SE_SELECT);
-                sub_80F5060(FALSE);
+                UpdateSelection(FALSE);
                 DestroyConditionSparkleSprites();
                 sInfo->mainState = STATE_UPDATE_SELECTION;
             }
@@ -418,7 +418,7 @@ static void UsePokeblockMenu(void)
             else if (JOY_NEW(A_BUTTON))
             {
                 PlaySE(SE_SELECT);
-                if (gPokenavStructPtr->unk87DC == gPokenavStructPtr->unk87DA - 1)
+                if (gPokenavStructPtr->currIndex == gPokenavStructPtr->unk87DA - 1)
                 {
                     sInfo->mainState = STATE_CLOSE;
                 }
@@ -486,7 +486,7 @@ static void FeedPokeblockToMon(void)
     switch (sInfo->mainState)
     {
         case 0:
-            gPokeblockMonId = GetPartyIdFromSelectionId(gPokenavStructPtr->unk87DC);
+            gPokeblockMonId = GetPartyIdFromSelectionId(gPokenavStructPtr->currIndex);
             sExitCallback = sInfo->exitCallback;
             sPokeblock = sInfo->pokeblock;
             BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
@@ -507,9 +507,9 @@ static void ShowUsePokeblockMenuForResults(void)
     switch (sInfo->mainState)
     {
         case 0:
-            if (gPokenavStructPtr->unk87DC != gPokeblockMonId)
+            if (gPokenavStructPtr->currIndex != gPokeblockMonId)
             {
-                sub_80F5060(sInfo->monInTopHalf);
+                UpdateSelection(sInfo->monInTopHalf);
                 sInfo->mainState++;
             }
             else
@@ -561,7 +561,7 @@ static void ShowPokeblockResults(void)
     {
         case 0:
             sInfo->mon = gPlayerParty;
-            sInfo->mon += gPokenavStructPtr->unk893c[gPokenavStructPtr->unk87DC].monId;
+            sInfo->mon += gPokenavStructPtr->monData[gPokenavStructPtr->currIndex].monId;
             DestroyConditionSparkleSprites();
             sInfo->mainState++;
             break;
@@ -579,7 +579,7 @@ static void ShowPokeblockResults(void)
         case 3:
             if (!sub_80F555C())
             {
-                CalculateNumAdditionalSparkles(GetPartyIdFromSelectionId(gPokenavStructPtr->unk87DC));
+                CalculateNumAdditionalSparkles(GetPartyIdFromSelectionId(gPokenavStructPtr->currIndex));
                 CreateConditionSparkleSprites();
                 sInfo->timer = 0;
                 sInfo->mainState++;
@@ -628,7 +628,7 @@ static void CloseUsePokeblockMenu(void)
 
 static void AskUsePokeblock(void)
 {
-    GetMonData(&gPlayerParty[GetPartyIdFromSelectionId(gPokenavStructPtr->unk87DC)], MON_DATA_NICKNAME, sInfo->stringBuffer);
+    GetMonData(&gPlayerParty[GetPartyIdFromSelectionId(gPokenavStructPtr->currIndex)], MON_DATA_NICKNAME, sInfo->stringBuffer);
     StringGet_Nickname(sInfo->stringBuffer);
     StringAppend(sInfo->stringBuffer, gText_GetsAPokeBlockQuestion);
     BasicInitMenuWindow(&gWindowTemplate_81E709C);
@@ -771,7 +771,7 @@ static void CalculateConditionEnhancements(void)
 {
     u16 i;
     struct Pokemon *mon = gPlayerParty;
-    mon += gPokenavStructPtr->unk893c[gPokenavStructPtr->unk87DC].monId;
+    mon += gPokenavStructPtr->monData[gPokenavStructPtr->currIndex].monId;
     GetMonConditions(mon, sInfo->conditionsBeforeBlock);
     AddPokeblockToConditions(sInfo->pokeblock, mon);
     GetMonConditions(mon, sInfo->conditionsAfterBlock);
@@ -815,7 +815,7 @@ static void CalculatePokeblockEffectiveness(struct Pokeblock *pokeblock, struct 
 static bool8 IsSheenMaxed(void)
 {
     struct Pokemon *pokemon = gPlayerParty;
-    pokemon += gPokenavStructPtr->unk893c[gPokenavStructPtr->unk87DC].monId;
+    pokemon += gPokenavStructPtr->monData[gPokenavStructPtr->currIndex].monId;
     if (GetMonData(pokemon, MON_DATA_SHEEN) == MAX_SHEEN)
         return TRUE;
     return FALSE;

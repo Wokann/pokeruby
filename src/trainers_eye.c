@@ -83,7 +83,7 @@ void sub_80F6DB8(void)
     sub_80F6E04(0);
     gPokenavStructPtr->unkD15A = -72;
     sub_80F2F7C(0);
-    gPokenavStructPtr->unk87DC = gPokenavStructPtr->unk876E;
+    gPokenavStructPtr->currIndex = gPokenavStructPtr->unk876E;
 }
 
 void sub_80F6E04(u8 a0)
@@ -205,37 +205,37 @@ void sub_80F708C(s8 a0)
         gPokenavStructPtr->unk876E = 0;
     }
     gPokenavStructPtr->unkBC94 = a0;
-    gPokenavStructPtr->unk87DC = gPokenavStructPtr->unk876E;
-    gPokenavStructPtr->unk87DE = 0;
+    gPokenavStructPtr->currIndex = gPokenavStructPtr->unk876E;
+    gPokenavStructPtr->helperState = 0;
 }
 
 bool8 sub_80F70FC(void)
 {
-    switch (gPokenavStructPtr->unk87DE)
+    switch (gPokenavStructPtr->helperState)
     {
     case 0:
         if (!sub_80F6ED4())
-            gPokenavStructPtr->unk87DE++;
+            gPokenavStructPtr->helperState++;
         break;
     case 1:
         sub_80F6E04(0);
-        gPokenavStructPtr->unk87DE++;
+        gPokenavStructPtr->helperState++;
         break;
     case 2:
         sub_80F2F7C(0);
-        gPokenavStructPtr->unk87DE++;
+        gPokenavStructPtr->helperState++;
         break;
     case 3:
         sub_80F700C(gPokenavStructPtr->unk8788, gPokenavStructPtr->unk876E);
         sub_80F43D4(gPokenavStructPtr->unk8788);
         sub_80F105C();
         sub_80F0FFC(gPokenavStructPtr->unk876E);
-        gPokenavStructPtr->unk87DE++;
+        gPokenavStructPtr->helperState++;
         break;
     case 4:
         LoadTrainerEyesDescriptionLines();
         gPokenavStructPtr->unkBC95 = 0;
-        gPokenavStructPtr->unk87DE++;
+        gPokenavStructPtr->helperState++;
         // fallthrough
     case 5:
         if (gPokenavStructPtr->unkBC95 < 2){
@@ -243,11 +243,11 @@ bool8 sub_80F70FC(void)
             gPokenavStructPtr->unkBC95++;
             break;
         }
-        gPokenavStructPtr->unk87DE++;
+        gPokenavStructPtr->helperState++;
         // fallthrough
     case 6:
         if (!sub_80F6E9C() && !sub_80F0D5C())
-            gPokenavStructPtr->unk87DE++;
+            gPokenavStructPtr->helperState++;
         break;
     default:
         return FALSE;

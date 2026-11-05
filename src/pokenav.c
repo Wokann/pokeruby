@@ -142,8 +142,8 @@ extern const struct SpriteTemplate gSpriteTemplate_83E4878;
 
 // Static ROM declarations
 
-u8 sub_80F5FB4(void);
-u8 sub_80F6010(void);
+u8 PokenavList_PageUp(void);
+u8 PokenavList_PageDown(void);
 
 // .rodata
 
@@ -243,13 +243,13 @@ bool8 sub_80EEF78(void)
     return retVal;
 }
 
-void sub_80EEFBC(u8 a)
+void PrintHelpBarText(u8 textId)
 {
     u8 var1;
 
     sub_809D104(BG_SCREEN_ADDR(27), 0, 22, gUnknown_08E9A100, 0, 0, 17, 2);
 
-    switch (a)
+    switch (textId)
     {
     case 0:
         sub_809D104(BG_SCREEN_ADDR(27), 0, 22, gUnknown_08E9A100, 17, 0, 10, 2);
@@ -297,18 +297,18 @@ void sub_80EEFBC(u8 a)
     }
 }
 
-void sub_80EF248(u8 a)
+void sub_80EF248(u8 menuType)
 {
     gPokenavStructPtr->unkD160 = 0;
 
     if (!gPokenavStructPtr->unk6DAC)
     {
-        while (sub_80EF284(a))
+        while (sub_80EF284(menuType))
             ;
     }
 }
 
-bool8 sub_80EF284(u8 a)
+bool8 sub_80EF284(u8 menuType)
 {
     switch (gPokenavStructPtr->unkD160)
     {
@@ -344,7 +344,7 @@ bool8 sub_80EF284(u8 a)
         LZ77UnCompVram(gPokenavDeviceBgTiles, BG_CHAR_ADDR(2) + TILE_OFFSET_4BPP(1));
         break;
     case 10:
-        sub_80EF54C(a);
+        sub_80EF54C(menuType);
         LoadPalette(gPokenavBgDotsPal, BG_PLTT_ID(15), PLTT_SIZE_4BPP);
         LoadPalette(gPokenavDeviceBgPal, BG_PLTT_ID(4), PLTT_SIZE_4BPP);
         CreateMovingBgDotsTask();
@@ -365,21 +365,21 @@ bool8 sub_80EF284(u8 a)
     return TRUE;
 }
 
-void sub_80EF428(u8 a, u8 b)
+void PrintCurrentOptionDescription(u8 menuType, u8 cursorPos)
 {
     u8 *tileBuffer;
     const u8 *pcText = NULL;
 
-    switch (a)
+    switch (menuType)
     {
     case 0:
-        pcText = gUnknown_083E31B0[b];
+        pcText = gUnknown_083E31B0[cursorPos];
         break;
     case 1:
-        pcText = gUnknown_083E31CC[b];
+        pcText = gUnknown_083E31CC[cursorPos];
         break;
     case 2:
-        pcText = gUnknown_083E31D8[b];
+        pcText = gUnknown_083E31D8[cursorPos];
         break;
     }
 
@@ -388,16 +388,16 @@ void sub_80EF428(u8 a, u8 b)
     Menu_PrintText(&tileBuffer[0x800], 3, 17);
 }
 
-void sub_80EF490(u8 a)
+void sub_80EF490(u8 menuType)
 {
     u16 var1, var2;
 
-    if (a == 2)
-        a = 1;
+    if (menuType == 2)
+        menuType = 1;
 
-    gPokenavStructPtr->unkCE4E = a * 30;
+    gPokenavStructPtr->unkCE4E = menuType * 30;
     var1 = gPokenavStructPtr->unkCE4C;
-    var2 = a * 30;
+    var2 = menuType * 30;
     if (var1 < var2)
         gPokenavStructPtr->unkCE50 = 2;
     else if (var1 > var2)
@@ -425,12 +425,12 @@ bool8 sub_80EF4F8(void)
 
 }
 
-void sub_80EF54C(u8 a)
+void sub_80EF54C(u8 menuType)
 {
-    if (a == 2)
-        a = 1;
+    if (menuType == 2)
+        menuType = 1;
 
-    gPokenavStructPtr->unkCE4C = a * 30;
+    gPokenavStructPtr->unkCE4C = menuType * 30;
     LoadPalette(&gPokenavStructPtr->palettesCE52[gPokenavStructPtr->unkCE4C], BG_PLTT_ID(3) + 1, PLTT_SIZEOF(2));
 }
 
@@ -588,7 +588,7 @@ bool8 sub_80EF874(void)
         break;
     case 10:
         Menu_DrawStdWindowFrame(13, 3, 29, 17);
-        sub_80EF9F8();
+        UpdateMapSecInfoWindow();
         break;
     case 11:
         if (!gPokenavStructPtr->regionMap.zoomed)
@@ -616,7 +616,7 @@ bool8 sub_80EF874(void)
 
 asm(".include \"constants/gba_constants.inc\"\n");
 
-void sub_80EF9F8(void)
+void UpdateMapSecInfoWindow(void)
 {
     bool8 someBool = FALSE;
     u16 top = 4;
@@ -686,9 +686,9 @@ void sub_80EF9F8(void)
 void sub_80EFBB0(void)
 {
     if (!gPokenavStructPtr->regionMap.zoomed)
-        sub_80EEFBC(8);
+        PrintHelpBarText(8);
     else
-        sub_80EEFBC(7);
+        PrintHelpBarText(7);
 }
 
 bool8 sub_80EFBDC(bool8 a)
@@ -910,7 +910,7 @@ bool8 sub_80EFF68(void)
         ConditionGraph_InitWindow();
         break;
     case 12:
-        sub_80F01E0(gPokenavStructPtr->loadId);
+        UpdateConditionGraphMenuWindows(gPokenavStructPtr->loadId);
         break;
     case 13:
         REG_BG3CNT = BGCNT_PRIORITY(3) | BGCNT_CHARBASE(0) | BGCNT_16COLOR | BGCNT_SCREENBASE(30) | BGCNT_TXT256x256;
@@ -944,14 +944,14 @@ void ConditionGraph_InitWindow(void)
     REG_WINOUT = (WINOUT_WIN01_BG_ALL | WINOUT_WIN01_OBJ) & ~WINOUT_WIN01_BG2;
 }
 
-void sub_80F01E0(u16 bufferIndex)
+void UpdateConditionGraphMenuWindows(u16 bufferIndex)
 {
     Menu_PrintText(gPokenavStructPtr->nameText[bufferIndex], 13, 1);
 
     if (gPokenavStructPtr->inSearchMode == 1)
     {
         Menu_PrintText(gPokenavStructPtr->locationText[bufferIndex], 13, 3);
-        sub_80F443C(gPokenavStructPtr->unk8788, gPokenavStructPtr->unk893c[gPokenavStructPtr->unk87DC].unk2_5);
+        sub_80F443C(gPokenavStructPtr->unk8788, gPokenavStructPtr->monData[gPokenavStructPtr->currIndex].unk2_5);
         Menu_PrintText(gPokenavStructPtr->unk8788, 1, 6);
     }
 }
@@ -1053,7 +1053,7 @@ bool8 sub_80F02A0(void)
     DmaClear16(3, BG_SCREEN_ADDR(31), BG_SCREEN_SIZE);
         break;
     case 11:
-        sub_80F0900();
+        InitListItems();
         break;
     case 12:
         if (sub_80F0944())
@@ -1092,23 +1092,23 @@ bool8 sub_80F02A0(void)
     return TRUE;
 }
 
-void sub_80F063C(s16 arg0)
+void MoveListWindow(s16 delta)
 {
     s16 var0;
     s16 var1;
     s16 var2;
 
-    gPokenavStructPtr->unk877C = arg0 * 16;
-    gPokenavStructPtr->unk877A = (arg0 == 1 || arg0 == -1) ? 4 : 8;
-    if (arg0 < 0)
+    gPokenavStructPtr->unk877C = delta * 16;
+    gPokenavStructPtr->unk877A = (delta == 1 || delta == -1) ? 4 : 8;
+    if (delta < 0)
     {
         gPokenavStructPtr->unk877A *= -1;
-        var0 = arg0 * 2 + gPokenavStructPtr->unk8778;
-        var1 = arg0 + gPokenavStructPtr->windowTopIndex;
+        var0 = delta * 2 + gPokenavStructPtr->unk8778;
+        var1 = delta + gPokenavStructPtr->windowTopIndex;
         if (var1 < 0)
             var1 += gPokenavStructPtr->unk8774 + 1;
 
-        arg0 *= -1;
+        delta *= -1;
     }
     else
     {
@@ -1120,7 +1120,7 @@ void sub_80F063C(s16 arg0)
         var1 = 0;
 
     var2 = var0 & 0x1F;
-    sub_80F0954(var1, var2, arg0);
+    PrintListItems(var1, var2, delta);
 }
 
 bool8 sub_80F0718(void)
@@ -1149,7 +1149,7 @@ void ShowMapNamePopUpWindow(void)
     switch (gPokenavStructPtr->unk87CA)
     {
     case 0:
-        sub_80F443C(gPokenavStructPtr->unk8788, gPokenavStructPtr->unk893c[gPokenavStructPtr->unk876E].unk2_5);
+        sub_80F443C(gPokenavStructPtr->unk8788, gPokenavStructPtr->monData[gPokenavStructPtr->unk876E].unk2_5);
         break;
     case 1:
         sub_80F445C(gPokenavStructPtr->unk8788, gPokenavStructPtr->unk876E + 1);
@@ -1211,13 +1211,13 @@ void sub_80F08E4(void)
     Menu_EraseWindowRect(0, 9, 11, 16);
 }
 
-void sub_80F0900(void)
+void InitListItems(void)
 {
     s16 var0 = (gPokenavStructPtr->unk8772 - gPokenavStructPtr->windowTopIndex) + 1;
     if (var0 < 8)
         Menu_EraseWindowRect(12, 1, 31, 15);
 
-    sub_80F0954(gPokenavStructPtr->windowTopIndex, 0, var0);
+    PrintListItems(gPokenavStructPtr->windowTopIndex, 0, var0);
 }
 
 bool8 sub_80F0944(void)
@@ -1225,11 +1225,11 @@ bool8 sub_80F0944(void)
     return sub_80F098C();
 }
 
-void sub_80F0954(u16 arg0, u16 arg1, u16 arg2)
+void PrintListItems(u16 topIndex, u16 printStart, u16 numItems)
 {
-    gPokenavStructPtr->unk877E = arg0;
-    gPokenavStructPtr->unk8780 = arg1;
-    gPokenavStructPtr->unk8784 = arg2;
+    gPokenavStructPtr->printIndex = topIndex;
+    gPokenavStructPtr->unk8780 = printStart;
+    gPokenavStructPtr->unk8784 = numItems;
     gPokenavStructPtr->unk8786 = 0;
 }
 
@@ -1241,11 +1241,11 @@ bool8 sub_80F098C(void)
     r8 = 0;
     while (1)
     {
-        gUnknown_083E3270[gPokenavStructPtr->unk87CA](gPokenavStructPtr->unk877E, gPokenavStructPtr->unk8780);
+        gUnknown_083E3270[gPokenavStructPtr->unk87CA](gPokenavStructPtr->printIndex, gPokenavStructPtr->unk8780);
         if (--gPokenavStructPtr->unk8784 == 0)
             return FALSE;
-        if (++gPokenavStructPtr->unk877E > gPokenavStructPtr->unk8774)
-            gPokenavStructPtr->unk877E = r8;
+        if (++gPokenavStructPtr->printIndex > gPokenavStructPtr->unk8774)
+            gPokenavStructPtr->printIndex = r8;
         gPokenavStructPtr->unk8780 += 2;
         gPokenavStructPtr->unk8780 &= 0x1F;
         break;
@@ -1253,12 +1253,12 @@ bool8 sub_80F098C(void)
     return TRUE;
 }
 
-void sub_80F0A24(u16 arg0, u16 arg1)
+void sub_80F0A24(u16 listId, u16 row)
 {
     u8 var0 = gPokenavStructPtr->unk87C8 == 0 ? 2 : 1;
-    sub_80F4428(gPokenavStructPtr->unk8788, arg0, var0);
+    sub_80F4428(gPokenavStructPtr->unk8788, listId, var0);
     BasicInitMenuWindow(&gWindowTemplate_81E70D4);
-    Menu_PrintText(gPokenavStructPtr->unk8788, 13, arg1);
+    Menu_PrintText(gPokenavStructPtr->unk8788, 13, row);
 }
 
 void sub_80F0A74(u16 arg0, u16 arg1)
@@ -1617,7 +1617,7 @@ void sub_80F1480(void)
 // their descriptions, since the hardcoded access is inside of the LinkBattleRecords
 // save data, rather than the giftRibbons array, which is almost certainly what the
 // intended access is.
-void sub_80F1494(void)
+void PrintRibbonNameAndDescription(void)
 {
     u8 *arr;
     u8 *tileBuffer1 = &gUnknown_083DFEC8[0x800];
@@ -1659,7 +1659,7 @@ void sub_80F1494(void)
     Menu_PrintText(tileBuffer2, 12, 15);
 }
 
-void sub_80F15A8(void)
+void PrintCurrentMonRibbonCount(void)
 {
     u8 *buffer;
     Menu_EraseWindowRect(12, 13, 27, 16);
@@ -1668,7 +1668,7 @@ void sub_80F15A8(void)
     buffer++;
     buffer = ConvertIntToDecimalStringN(
         buffer,
-        gPokenavStructPtr->unk893c[gPokenavStructPtr->unk87DC].unk0,
+        gPokenavStructPtr->monData[gPokenavStructPtr->currIndex].unk0,
         STR_CONV_MODE_LEFT_ALIGN,
         2);
     buffer[0] = EOS;
@@ -1728,7 +1728,7 @@ bool8 MoveConditionMonOffscreen(void)
     return gPokenavStructPtr->monTransitionX != -0x50;
 }
 
-bool8 sub_80F1778(void)
+bool8 LoadUsePokeblockMenuGfx(void)
 {
     switch (gPokenavStructPtr->unkD160)
     {
@@ -1765,7 +1765,7 @@ bool8 sub_80F1778(void)
         ConditionGraph_InitWindow();
         break;
     case 8:
-        sub_80F01E0(gPokenavStructPtr->loadId);
+        UpdateConditionGraphMenuWindows(gPokenavStructPtr->loadId);
         break;
     case 9:
         REG_BG3CNT = BGCNT_PRIORITY(3) | BGCNT_CHARBASE(0) | BGCNT_16COLOR | BGCNT_SCREENBASE(30) | BGCNT_TXT256x256;
@@ -1784,9 +1784,9 @@ bool8 sub_80F1778(void)
 void sub_80F1934(void)
 {
     u8 *buffer = gPokenavStructPtr->unk8788;
-    if (gPokenavStructPtr->unk893c[gPokenavStructPtr->unk87DC].unk3_14)
+    if (gPokenavStructPtr->monData[gPokenavStructPtr->currIndex].unk3_14)
     {
-        u8 nature = GetNature(&gPlayerParty[GetPartyIdFromSelectionId_(gPokenavStructPtr->unk87DC)]);
+        u8 nature = GetNature(&gPlayerParty[GetPartyIdFromSelectionId_(gPokenavStructPtr->currIndex)]);
         buffer = StringCopy(buffer, gText_NatureSlash);
         AlignStringInMenuWindow(buffer, gNatureNamePointers[nature], 87, 0);
     }
@@ -1812,7 +1812,7 @@ void sub_80F19DC(u8 *text)
     }
 }
 
-void sub_80F19FC(void)
+void PrintLandmarkNames(void)
 {
     // FIXME r4/r5 swapped
     register u8 *ptr asm("r5") = gUnknown_020388B0;
@@ -1887,10 +1887,10 @@ void sub_80F1B8C(u8 menuType)
 {
     gPokenavStructPtr->unk306 = 0;
     if (gPokenavStructPtr->unk6DAC == 0)
-        while (sub_80F1BC8(menuType));
+        while (CreateMenuOptionSprites(menuType));
 }
 
-bool8 sub_80F1BC8(u8 menuType)
+bool8 CreateMenuOptionSprites(u8 menuType)
 {
     u16 animNum;
     u16 topOffset;
@@ -1907,7 +1907,7 @@ bool8 sub_80F1BC8(u8 menuType)
     }
     case 1:
     {
-        sub_80F2514(menuType);
+        LoadPokenavOptionPalettes(menuType);
         break;
     }
     case 2:
@@ -1982,7 +1982,7 @@ bool8 sub_80F1BC8(u8 menuType)
     return TRUE;
 }
 
-void sub_80F1DF0(void)
+void StartOptionAnimations_Enter(void)
 {
     u16 i, j;
     for (i = 0; i < gPokenavStructPtr->unk30E; i++)
@@ -1990,7 +1990,7 @@ void sub_80F1DF0(void)
         for (j = 0; j < ARRAY_COUNT(gPokenavStructPtr->iconSprites[0]); j++)
         {
             if (gPokenavStructPtr->iconSprites[i][j])
-                gPokenavStructPtr->iconSprites[i][j]->callback = sub_80F2218;
+                gPokenavStructPtr->iconSprites[i][j]->callback = SpriteCB_OptionSlide;
         }
     }
 
@@ -2001,7 +2001,7 @@ bool8 sub_80F1E50(void)
 {
     if (sub_80F22F8())
     {
-        sub_80F2108();
+        InitMenuOptionGlow();
         return FALSE;
     }
     else
@@ -2010,12 +2010,12 @@ bool8 sub_80F1E50(void)
     }
 }
 
-bool8 sub_80F1E6C(void)
+bool8 AreMenuOptionSpritesMoving(void)
 {
     return !sub_80F22F8();
 }
 
-void sub_80F1E84(void)
+void StartOptionAnimations_Exit(void)
 {
     u16 i, j;
 
@@ -2062,7 +2062,7 @@ bool8 sub_80F1F10(void)
     case 1:
         if (sub_80F23C8())
         {
-            sub_80F21F8();
+            ResetBldCnt();
             FreeSpriteTilesByTag(0x0);
             FreeSpritePaletteByTag(0x0);
             FreeSpritePaletteByTag(0x1);
@@ -2110,7 +2110,7 @@ void sub_80F20F4(void)
     REG_DISPCNT &= ~DISPCNT_WIN0_ON;
 }
 
-void sub_80F2108(void)
+void InitMenuOptionGlow(void)
 {
     if (!gPokenavStructPtr->unk311)
     {
@@ -2149,13 +2149,13 @@ void sub_80F2170(void)
     }
 }
 
-void sub_80F21F8()
+void ResetBldCnt()
 {
     gPokenavStructPtr->unk311 = 0;
     REG_BLDCNT = BLDCNT_EFFECT_NONE;
 }
 
-void sub_80F2218(struct Sprite *sprite)
+void SpriteCB_OptionSlide(struct Sprite *sprite)
 {
     sprite->x -= 8;
     if (sprite->x <= sprite->data[2])
@@ -2289,7 +2289,7 @@ void sub_80F2458(u8 menuType)
     LoadSpriteSheet(&gPokenavStructPtr->unk380);
 }
 
-void sub_80F2514(u8 menuType)
+void LoadPokenavOptionPalettes(u8 menuType)
 {
     struct SpritePalette spritePalette;
 
@@ -2405,7 +2405,7 @@ bool8 sub_80F26BC(void)
     return TRUE;
 }
 
-void sub_80F27DC(u8 menuGfxId)
+void LoadLeftHeaderGfxForIndex(u8 menuGfxId)
 {
     struct SpriteSheet spriteSheet;
 
@@ -2478,7 +2478,7 @@ void sub_80F27DC(u8 menuGfxId)
     LoadSpriteSheet(&spriteSheet);
 }
 
-void sub_80F29B8(u8 menuGfxId)
+void ShowLeftHeaderGfx(u8 menuGfxId)
 {
     u16 i;
     s16 deltaX, endX, initialX;
@@ -2566,7 +2566,7 @@ void sub_80F29B8(u8 menuGfxId)
 }
 
 #define sEndX sprite->data[1]
-void sub_80F2BBC(struct Sprite *sprite)
+void SpriteCB_MoveLeftHeader(struct Sprite *sprite)
 {
     s16 x = sprite->x;
     sprite->x += sprite->data[0];
@@ -2619,11 +2619,11 @@ bool8 sub_80F2CBC(u8 menuGfxId)
     switch (gPokenavStructPtr->unk306)
     {
     case 0:
-        sub_80F27DC(menuGfxId);
+        LoadLeftHeaderGfxForIndex(menuGfxId);
         gPokenavStructPtr->unk306++;
         return TRUE;
     case 1:
-        sub_80F29B8(menuGfxId);
+        ShowLeftHeaderGfx(menuGfxId);
         gPokenavStructPtr->unk306++;
         return FALSE;
     default:
@@ -2631,7 +2631,7 @@ bool8 sub_80F2CBC(u8 menuGfxId)
     }
 }
 
-void sub_80F2D04(u8 menuGfxId)
+void HideMainOrSubMenuLeftHeader(u8 menuGfxId)
 {
     u16 i;
 
@@ -2757,7 +2757,7 @@ void sub_80F2FEC(struct Sprite *sprite)
     sprite->y = 104;
 }
 
-void sub_80F3008(u8 arg0)
+void CreateListArrowSprites(u8 arg0)
 {
     u16 i;
     u8 spriteId;
@@ -2806,7 +2806,7 @@ void sub_80F3008(u8 arg0)
     }
 }
 
-void sub_80F3130(void)
+void DestroyListArrows(void)
 {
     u16 i;
 
@@ -2876,15 +2876,15 @@ void sub_80F3264(void)
     }
 }
 
-void sub_80F3294(u8 arg0)
+void ToggleListArrows(u8 invisible)
 {
-    gPokenavStructPtr->rightArrow->invisible = arg0;
+    gPokenavStructPtr->rightArrow->invisible = invisible;
     if (gPokenavStructPtr->unk87C9)
     {
-        if (arg0 == 1)
+        if (invisible == 1)
         {
-            gPokenavStructPtr->unk87D0[0]->invisible = arg0;
-            gPokenavStructPtr->unk87D0[1]->invisible = arg0;
+            gPokenavStructPtr->unk87D0[0]->invisible = invisible;
+            gPokenavStructPtr->unk87D0[1]->invisible = invisible;
         }
         else
         {
@@ -2896,7 +2896,7 @@ void sub_80F3294(u8 arg0)
 
 void SpriteCB_PartyPokeball(struct Sprite *sprite)
 {
-    if (sprite->data[0] == gPokenavStructPtr->unk87DC)
+    if (sprite->data[0] == gPokenavStructPtr->currIndex)
         StartSpriteAnim(sprite, CONDITION_ICON_SELECTED);
     else
         StartSpriteAnim(sprite, CONDITION_ICON_UNSELECTED);
@@ -2904,7 +2904,7 @@ void SpriteCB_PartyPokeball(struct Sprite *sprite)
 
 void HighlightCurrentPartyIndexPokeball(struct Sprite *sprite)
 {
-    if (gPokenavStructPtr->unk87DC == gPokenavStructPtr->unk87DA - 1)
+    if (gPokenavStructPtr->currIndex == gPokenavStructPtr->unk87DA - 1)
         sprite->oam.paletteNum = IndexOfSpritePaletteTag(0x4);
     else
         sprite->oam.paletteNum = IndexOfSpritePaletteTag(0x5);
@@ -3018,7 +3018,7 @@ void sub_80F3668(void)
 
 void sub_80F3698(void)
 {
-    struct UnkUsePokeblockSub *var0 = &gPokenavStructPtr->unk893c[gPokenavStructPtr->unk87DC];
+    struct UnkUsePokeblockSub *var0 = &gPokenavStructPtr->monData[gPokenavStructPtr->currIndex];
     gPokenavStructPtr->monMarks[gPokenavStructPtr->loadId] = gPokenavStructPtr->marksMenu.markings;
     SetMonMarkings(var0->boxId, var0->monId, gPokenavStructPtr->marksMenu.markings);
     FreeMonMarkingsMenu();
@@ -3174,7 +3174,7 @@ bool8 sub_80F39A4(void)
     return TRUE;
 }
 
-struct Sprite *sub_80F3A3C(u16 arg0, u16 arg1)
+struct Sprite *CreateBigRibbonSprite(u16 arg0, u16 arg1)
 {
     struct SpriteTemplate spriteTemplate;
     u16 var0;
@@ -3197,9 +3197,9 @@ struct Sprite *sub_80F3A3C(u16 arg0, u16 arg1)
         return NULL;
 }
 
-void sub_80F3B00(void)
+void UpdateAndZoomInSelectedRibbon(void)
 {
-    gPokenavStructPtr->bigRibbonSprite = sub_80F3A3C(gPokenavStructPtr->unkBC90, gPokenavStructPtr->unkBC91);
+    gPokenavStructPtr->bigRibbonSprite = CreateBigRibbonSprite(gPokenavStructPtr->unkBC90, gPokenavStructPtr->unkBC91);
     if (gPokenavStructPtr->bigRibbonSprite)
     {
         StartSpriteAffineAnim(gPokenavStructPtr->bigRibbonSprite, RIBBONANIM_ZOOM_IN);
@@ -3211,7 +3211,7 @@ void sub_80F3B00(void)
     }
 }
 
-bool8 sub_80F3B58(void)
+bool8 IsRibbonAnimating(void)
 {
     if (gPokenavStructPtr->unkBC92)
     {
@@ -3224,7 +3224,7 @@ bool8 sub_80F3B58(void)
     }
 }
 
-void sub_80F3B94(void)
+void ZoomOutSelectedRibbon(void)
 {
     if (gPokenavStructPtr->bigRibbonSprite)
     {
@@ -3303,7 +3303,7 @@ void CreateConditionSparkleSprites(void)
     u8 spriteId;
     u16 i;
     u8 count;
-    struct UnkUsePokeblockSub *var0 = &gPokenavStructPtr->unk893c[gPokenavStructPtr->unk87DC];
+    struct UnkUsePokeblockSub *var0 = &gPokenavStructPtr->monData[gPokenavStructPtr->currIndex];
 
     if (!var0->unk3_14)
         return;
@@ -3456,10 +3456,10 @@ void sub_80F3FF0(void)
 {
     gPokenavStructPtr->unk306 = 0;
     if (!gPokenavStructPtr->unk6DAC)
-        while (sub_80F4024());
+        while (InitPokenavMainMenuResources());
 }
 
-bool8 sub_80F4024(void)
+bool8 InitPokenavMainMenuResources(void)
 {
     u8 paletteIndex;
     u8 spriteId;
@@ -3508,7 +3508,7 @@ bool8 sub_80F4024(void)
     return TRUE;
 }
 
-void sub_80F4138(struct Sprite *sprite)
+void SpriteCB_SpinningPokenav(struct Sprite *sprite)
 {
     sprite->y2 = -gPokenavStructPtr->unk030C;
     if (sprite->y2 <= -32)
@@ -3629,7 +3629,7 @@ void sub_80F43D4(u8 *arg0)
 
 u8 *sub_80F4428(u8 *str, u16 listId, u8 arg2)
 {
-    return sub_80F6514(str, listId, arg2);
+    return CopyConditionMonNameGender(str, listId, arg2);
 }
 
 u8 *sub_80F443C(u8 *dst, u16 num)
@@ -3680,14 +3680,14 @@ void SetMonMarkings(u16 box, u16 monIndex, u8 markings)
         SetBoxMonData(&gPokemonStorage.boxes[box][monIndex], MON_DATA_MARKINGS, &markings);
 }
 
-void sub_80F45A0(s16 listId, u8 loadId)
+void CopyMonNameGenderLocation(s16 listId, u8 loadId)
 {
     u8 boxId;
-    u8 var0 = gPokenavStructPtr->unk893c[listId].unk3_14;
+    u8 var0 = gPokenavStructPtr->monData[listId].unk3_14;
     if (var0)
     {
         sub_80F4428(gPokenavStructPtr->nameText[loadId], listId, 0);
-        boxId = gPokenavStructPtr->unk893c[listId].boxId;
+        boxId = gPokenavStructPtr->monData[listId].boxId;
         if (boxId == TOTAL_BOXES_COUNT)
             AlignStringInMenuWindow(gPokenavStructPtr->locationText[loadId], gText_InParty, 64, 0);
         else
@@ -3703,16 +3703,16 @@ void sub_80F45A0(s16 listId, u8 loadId)
     }
 }
 
-void sub_80F468C(s16 listId, u8 loadId)
+void GetMonConditionGraphData(s16 listId, u8 loadId)
 {
     u16 i;
     u16 boxId;
     u16 monId;
 
-    if (gPokenavStructPtr->unk893c[listId].unk3_14)
+    if (gPokenavStructPtr->monData[listId].unk3_14)
     {
-        boxId = gPokenavStructPtr->unk893c[listId].boxId;
-        monId = gPokenavStructPtr->unk893c[listId].monId;
+        boxId = gPokenavStructPtr->monData[listId].boxId;
+        monId = gPokenavStructPtr->monData[listId].monId;
         gPokenavStructPtr->conditions[loadId][CONDITION_COOL] = GetBoxOrPartyMonData(boxId, monId, MON_DATA_COOL, NULL);
         gPokenavStructPtr->conditions[loadId][CONDITION_TOUGH] = GetBoxOrPartyMonData(boxId, monId, MON_DATA_TOUGH, NULL);
         gPokenavStructPtr->conditions[loadId][CONDITION_SMART] = GetBoxOrPartyMonData(boxId, monId, MON_DATA_SMART, NULL);
@@ -3735,7 +3735,7 @@ void sub_80F468C(s16 listId, u8 loadId)
     }
 }
 
-void sub_80F4824(s16 listId, u8 loadId)
+void ConditionGraphDrawMonPic(s16 listId, u8 loadId)
 {
     u16 species;
     u32 otId;
@@ -3743,10 +3743,10 @@ void sub_80F4824(s16 listId, u8 loadId)
     u16 boxId;
     u16 monId;
 
-    if (gPokenavStructPtr->unk893c[listId].unk3_14)
+    if (gPokenavStructPtr->monData[listId].unk3_14)
     {
-        boxId = gPokenavStructPtr->unk893c[listId].boxId;
-        monId = gPokenavStructPtr->unk893c[listId].monId;
+        boxId = gPokenavStructPtr->monData[listId].boxId;
+        monId = gPokenavStructPtr->monData[listId].monId;
         species = GetBoxOrPartyMonData(boxId, monId, MON_DATA_SPECIES_OR_EGG, NULL);
         otId = GetBoxOrPartyMonData(boxId, monId, MON_DATA_OT_ID, NULL);
         personality = GetBoxOrPartyMonData(boxId, monId, MON_DATA_PERSONALITY, NULL);
@@ -3765,16 +3765,16 @@ void sub_80F4824(s16 listId, u8 loadId)
     }
 }
 
-void sub_80F4900(s16 listId, u8 loadId)
+void LoadMonInfo(s16 listId, u8 loadId)
 {
-    sub_80F45A0(listId, loadId);
-    sub_80F468C(listId, loadId);
-    sub_80F4824(listId, loadId);
+    CopyMonNameGenderLocation(listId, loadId);
+    GetMonConditionGraphData(listId, loadId);
+    ConditionGraphDrawMonPic(listId, loadId);
 }
 
 void sub_80F492C(void)
 {
-    gPokenavStructPtr->unk8FE4 = 0;
+    gPokenavStructPtr->listCount = 0;
 }
 
 void InsertMonListItem(struct UnkUsePokeblockSub *item)
@@ -3782,11 +3782,11 @@ void InsertMonListItem(struct UnkUsePokeblockSub *item)
     u16 left, right, insertionIdx;
 
     left = 0;
-    right = gPokenavStructPtr->unk8FE4;
+    right = gPokenavStructPtr->listCount;
     insertionIdx = left + (right - left)/ 2;
     while (right != insertionIdx)
     {
-        if (item->unk0 > gPokenavStructPtr->unk893c[insertionIdx].unk0)
+        if (item->unk0 > gPokenavStructPtr->monData[insertionIdx].unk0)
             right = insertionIdx;
         else
             left = insertionIdx + 1;
@@ -3794,42 +3794,42 @@ void InsertMonListItem(struct UnkUsePokeblockSub *item)
         insertionIdx = left + (right - left) / 2;
     }
 
-    for ( right = gPokenavStructPtr->unk8FE4; right > insertionIdx; right--)
+    for ( right = gPokenavStructPtr->listCount; right > insertionIdx; right--)
     {
-        gPokenavStructPtr->unk893c[right] = gPokenavStructPtr->unk893c[right - 1];
+        gPokenavStructPtr->monData[right] = gPokenavStructPtr->monData[right - 1];
     }
 
-    gPokenavStructPtr->unk893c[insertionIdx] = *item;
-    gPokenavStructPtr->unk8FE4++;
+    gPokenavStructPtr->monData[insertionIdx] = *item;
+    gPokenavStructPtr->listCount++;
 }
 
 void sub_80F49F4(void)
 {
     u16 i;
 
-    gPokenavStructPtr->unk893c[0].unk2_5 = 1;
-    for (i = 1; i < gPokenavStructPtr->unk8FE4; i++)
+    gPokenavStructPtr->monData[0].unk2_5 = 1;
+    for (i = 1; i < gPokenavStructPtr->listCount; i++)
     {
-        if (gPokenavStructPtr->unk893c[i].unk0 == gPokenavStructPtr->unk893c[i - 1].unk0)
-            gPokenavStructPtr->unk893c[i].unk2_5 = gPokenavStructPtr->unk893c[i - 1].unk2_5;
+        if (gPokenavStructPtr->monData[i].unk0 == gPokenavStructPtr->monData[i - 1].unk0)
+            gPokenavStructPtr->monData[i].unk2_5 = gPokenavStructPtr->monData[i - 1].unk2_5;
         else
-            gPokenavStructPtr->unk893c[i].unk2_5 = i + 1;
+            gPokenavStructPtr->monData[i].unk2_5 = i + 1;
     }
 
     gPokenavStructPtr->selectedIndexOffset = 0;
     gPokenavStructPtr->windowTopIndex = 0;
     gPokenavStructPtr->unk876E = 0;
-    gPokenavStructPtr->unk8772 = gPokenavStructPtr->unk8FE4 < 9 ? (gPokenavStructPtr->unk8FE4 - 1) : 7;
-    gPokenavStructPtr->unk8774 = gPokenavStructPtr->unk8FE4 - 1;
+    gPokenavStructPtr->unk8772 = gPokenavStructPtr->listCount < 9 ? (gPokenavStructPtr->listCount - 1) : 7;
+    gPokenavStructPtr->unk8774 = gPokenavStructPtr->listCount - 1;
     gPokenavStructPtr->unk87C9 = gPokenavStructPtr->unk8774 > 7;
 }
 
-void sub_80F4B20(void)
+void LoadInitialMonInfo(void)
 {
-    s16 var0;
-    s16 var1;
+    s16 nextSelection;
+    s16 prevSelection;
 
-    sub_80F4900(gPokenavStructPtr->unk87DC, 0);
+    LoadMonInfo(gPokenavStructPtr->currIndex, 0);
     sub_80F2E18(0);
     if (gPokenavStructPtr->unk87DA == 1)
     {
@@ -3843,49 +3843,49 @@ void sub_80F4B20(void)
         gPokenavStructPtr->nextLoadIdDown = 1;
         gPokenavStructPtr->nextLoadIdUp = 2;
 
-        var0 = gPokenavStructPtr->unk87DC + 1;
-        if (var0 >= gPokenavStructPtr->unk87DA)
-            var0 = 0;
+        nextSelection = gPokenavStructPtr->currIndex + 1;
+        if (nextSelection >= gPokenavStructPtr->unk87DA)
+            nextSelection = 0;
 
-        var1 = gPokenavStructPtr->unk87DC - 1;
-        if (var1 < 0)
-            var1 = gPokenavStructPtr->unk87DA - 1;
+        prevSelection = gPokenavStructPtr->currIndex - 1;
+        if (prevSelection < 0)
+            prevSelection = gPokenavStructPtr->unk87DA - 1;
 
-        sub_80F4900(var0, 1);
-        sub_80F4900(var1, 2);
+        LoadMonInfo(nextSelection, 1);
+        LoadMonInfo(prevSelection, 2);
     }
 }
 
-void sub_80F4BD0(void)
+void InitPartyConditionListParameters(void)
 {
-    u16 i, j;
+    u16 i, numMons;
 
-    for (i = 0, j = 0; i < gPokenavStructPtr->unk8828; i++)
+    for (i = 0, numMons = 0; i < gPokenavStructPtr->unk8828; i++)
     {
         if (!GetMonData(&gPlayerParty[i], MON_DATA_IS_EGG))
         {
-            gPokenavStructPtr->unk893c[j].boxId = TOTAL_BOXES_COUNT;
-            gPokenavStructPtr->unk893c[j].monId = i;
-            gPokenavStructPtr->unk893c[j].unk2_5 = j + 1;
-            gPokenavStructPtr->unk893c[j].unk3_14 = 1;
-            j++;
+            gPokenavStructPtr->monData[numMons].boxId = TOTAL_BOXES_COUNT;
+            gPokenavStructPtr->monData[numMons].monId = i;
+            gPokenavStructPtr->monData[numMons].unk2_5 = numMons + 1;
+            gPokenavStructPtr->monData[numMons].unk3_14 = 1;
+            numMons++;
         }
     }
 
-    gPokenavStructPtr->unk893c[j].boxId = 0;
-    gPokenavStructPtr->unk893c[j].monId = 0;
-    gPokenavStructPtr->unk893c[j].unk2_5 = 0;
-    gPokenavStructPtr->unk893c[j].unk3_14 = 0;
-    gPokenavStructPtr->unk87DC = 0;
-    gPokenavStructPtr->unk87DA = j + 1;
-    sub_80F4B20();
+    gPokenavStructPtr->monData[numMons].boxId = 0;
+    gPokenavStructPtr->monData[numMons].monId = 0;
+    gPokenavStructPtr->monData[numMons].unk2_5 = 0;
+    gPokenavStructPtr->monData[numMons].unk3_14 = 0;
+    gPokenavStructPtr->currIndex = 0;
+    gPokenavStructPtr->unk87DA = numMons + 1;
+    LoadInitialMonInfo();
     gPokenavStructPtr->unk87CB = 1;
 }
 
-void sub_80F4CF0(void)
+void InitSearchResultsConditionList(void)
 {
-    gPokenavStructPtr->unk87DC = gPokenavStructPtr->unk876E;
-    sub_80F4B20();
+    gPokenavStructPtr->currIndex = gPokenavStructPtr->unk876E;
+    LoadInitialMonInfo();
 
     if (gPokenavStructPtr->unk8774 == 0)
         gPokenavStructPtr->unk87CB = 0;
@@ -3895,7 +3895,7 @@ void sub_80F4CF0(void)
 
 void sub_80F4D44(void)
 {
-    gPokenavStructPtr->unk8FE6 = 0;
+    gPokenavStructPtr->boxId = 0;
     gPokenavStructPtr->monId = 0;
     sub_80F492C();
 
@@ -3910,20 +3910,20 @@ bool8 sub_80F4D88(void)
     int nextValue;
     struct UnkUsePokeblockSub item;
 
-    switch (gPokenavStructPtr->unk8FE6)
+    switch (gPokenavStructPtr->boxId)
     {
     default:
         item.unk3_14 = 1;
         for (i = 0; i < 15; i++)
         {
 
-            if (GetBoxMonData(&gPokemonStorage.boxes[gPokenavStructPtr->unk8FE6][gPokenavStructPtr->monId], MON_DATA_SPECIES)
-                && !GetBoxMonData(&gPokemonStorage.boxes[gPokenavStructPtr->unk8FE6][gPokenavStructPtr->monId], MON_DATA_IS_EGG))
+            if (GetBoxMonData(&gPokemonStorage.boxes[gPokenavStructPtr->boxId][gPokenavStructPtr->monId], MON_DATA_SPECIES)
+                && !GetBoxMonData(&gPokemonStorage.boxes[gPokenavStructPtr->boxId][gPokenavStructPtr->monId], MON_DATA_IS_EGG))
             {
-                item.boxId = gPokenavStructPtr->unk8FE6;
+                item.boxId = gPokenavStructPtr->boxId;
                 item.monId = gPokenavStructPtr->monId;
                 item.unk0 = GetBoxMonData(
-                    &gPokemonStorage.boxes[gPokenavStructPtr->unk8FE6][gPokenavStructPtr->monId],
+                    &gPokemonStorage.boxes[gPokenavStructPtr->boxId][gPokenavStructPtr->monId],
                     gPokenavStructPtr->conditionDataId);
                 InsertMonListItem(&item);
             }
@@ -3933,8 +3933,8 @@ bool8 sub_80F4D88(void)
             if (gPokenavStructPtr->monId == IN_BOX_COUNT)
             {
                 gPokenavStructPtr->monId = 0;
-                nextValue = gPokenavStructPtr->unk8FE6 + 1;
-                gPokenavStructPtr->unk8FE6 = nextValue;
+                nextValue = gPokenavStructPtr->boxId + 1;
+                gPokenavStructPtr->boxId = nextValue;
                 if ((nextValue & mask) == TOTAL_BOXES_COUNT)
                     break;
             }
@@ -3954,8 +3954,8 @@ bool8 sub_80F4D88(void)
         }
 
         sub_80F49F4();
-        gPokenavStructPtr->unk87DA = gPokenavStructPtr->unk8FE4;
-        gPokenavStructPtr->unk8FE6++;
+        gPokenavStructPtr->unk87DA = gPokenavStructPtr->listCount;
+        gPokenavStructPtr->boxId++;
         break;
     case 15:
         return FALSE;
@@ -3979,7 +3979,7 @@ bool8 ConditionMenu_UpdateMonEnter(void)
 
 void DoConditionGraphExitTransition(void)
 {
-    if (gPokenavStructPtr->inSearchMode || gPokenavStructPtr->unk87DC != gPokenavStructPtr->unk8828)
+    if (gPokenavStructPtr->inSearchMode || gPokenavStructPtr->currIndex != gPokenavStructPtr->unk8828)
         ConditionGraph_SetNewPositions(gPokenavStructPtr->savedPositions[gPokenavStructPtr->loadId], gPokenavStructPtr->savedPositions[CONDITION_GRAPH_LOAD_MAX - 1]);
 }
 
@@ -3990,11 +3990,11 @@ bool8 ConditionMenu_UpdateMonExit(void)
     return graphUpdating || monUpdating;
 }
 
-void sub_80F5060(bool8 moveUp)
+void UpdateSelection(bool8 moveUp)
 {
     u16 newLoadId;
-    bool8 wasNotLastMon;
-    bool8 isNotLastMon;
+    bool8 startedOnMon;
+    bool8 endedOnMon;
 
     if (moveUp)
         newLoadId = gPokenavStructPtr->nextLoadIdUp;
@@ -4002,7 +4002,7 @@ void sub_80F5060(bool8 moveUp)
         newLoadId = gPokenavStructPtr->nextLoadIdDown;
 
     ConditionGraph_SetNewPositions(gPokenavStructPtr->savedPositions[gPokenavStructPtr->loadId], gPokenavStructPtr->savedPositions[newLoadId]);
-    wasNotLastMon = gPokenavStructPtr->unk893c[gPokenavStructPtr->unk87DC].unk3_14;
+    startedOnMon = gPokenavStructPtr->monData[gPokenavStructPtr->currIndex].unk3_14;
     if (moveUp)
     {
         gPokenavStructPtr->nextLoadIdUp = gPokenavStructPtr->nextLoadIdDown;
@@ -4010,11 +4010,11 @@ void sub_80F5060(bool8 moveUp)
         gPokenavStructPtr->loadId = newLoadId;
         gPokenavStructPtr->toLoadId = gPokenavStructPtr->nextLoadIdUp;
 
-        gPokenavStructPtr->unk87DC = gPokenavStructPtr->unk87DC
-                                     ? gPokenavStructPtr->unk87DC - 1
+        gPokenavStructPtr->currIndex = gPokenavStructPtr->currIndex
+                                     ? gPokenavStructPtr->currIndex - 1
                                      : gPokenavStructPtr->unk87DA - 1;
-        gPokenavStructPtr->toLoadListIndex = gPokenavStructPtr->unk87DC
-                                     ? gPokenavStructPtr->unk87DC - 1
+        gPokenavStructPtr->toLoadListIndex = gPokenavStructPtr->currIndex
+                                     ? gPokenavStructPtr->currIndex - 1
                                      : gPokenavStructPtr->unk87DA - 1;
     }
     else
@@ -4024,44 +4024,44 @@ void sub_80F5060(bool8 moveUp)
         gPokenavStructPtr->loadId = newLoadId;
         gPokenavStructPtr->toLoadId = gPokenavStructPtr->nextLoadIdDown;
 
-        gPokenavStructPtr->unk87DC = (gPokenavStructPtr->unk87DC < gPokenavStructPtr->unk87DA - 1)
-                                     ? gPokenavStructPtr->unk87DC + 1
+        gPokenavStructPtr->currIndex = (gPokenavStructPtr->currIndex < gPokenavStructPtr->unk87DA - 1)
+                                     ? gPokenavStructPtr->currIndex + 1
                                      : 0;
-        gPokenavStructPtr->toLoadListIndex = (gPokenavStructPtr->unk87DC < gPokenavStructPtr->unk87DA - 1)
-                                     ? gPokenavStructPtr->unk87DC + 1
+        gPokenavStructPtr->toLoadListIndex = (gPokenavStructPtr->currIndex < gPokenavStructPtr->unk87DA - 1)
+                                     ? gPokenavStructPtr->currIndex + 1
                                      : 0;
     }
 
-    isNotLastMon = gPokenavStructPtr->unk893c[gPokenavStructPtr->unk87DC].unk3_14;
-    if (!wasNotLastMon)
-        gPokenavStructPtr->unk87E0 = sub_80F5264;
-    else if (!isNotLastMon)
-        gPokenavStructPtr->unk87E0 = sub_80F52F8;
+    endedOnMon = gPokenavStructPtr->monData[gPokenavStructPtr->currIndex].unk3_14;
+    if (!startedOnMon)
+        gPokenavStructPtr->loadNewSelection = LoadNewSelection_CancelToMon;
+    else if (!endedOnMon)
+        gPokenavStructPtr->loadNewSelection = LoadNewSelection_MonToCancel;
     else
-        gPokenavStructPtr->unk87E0 = sub_80F5364;
+        gPokenavStructPtr->loadNewSelection = LoadNewSelection_MonToMon;
 
-    gPokenavStructPtr->unk87DE = 0;
+    gPokenavStructPtr->helperState = 0;
 }
 
 bool8 gpu_sync_bg_show(void)
 {
-    return gPokenavStructPtr->unk87E0();
+    return gPokenavStructPtr->loadNewSelection();
 }
 
-bool8 sub_80F5264(void)
+bool8 LoadNewSelection_CancelToMon(void)
 {
-    switch (gPokenavStructPtr->unk87DE)
+    switch (gPokenavStructPtr->helperState)
     {
     case 0:
         sub_80F2E18(gPokenavStructPtr->loadId);
-        sub_80F01E0(gPokenavStructPtr->loadId);
-        gPokenavStructPtr->unk87DE++;
+        UpdateConditionGraphMenuWindows(gPokenavStructPtr->loadId);
+        gPokenavStructPtr->helperState++;
         // fall through
     case 1:
         if (!ConditionMenu_UpdateMonEnter())
         {
-            sub_80F4900(gPokenavStructPtr->toLoadListIndex, gPokenavStructPtr->toLoadId);
-            gPokenavStructPtr->unk87DE++;
+            LoadMonInfo(gPokenavStructPtr->toLoadListIndex, gPokenavStructPtr->toLoadId);
+            gPokenavStructPtr->helperState++;
         }
         break;
     case 2:
@@ -4071,16 +4071,16 @@ bool8 sub_80F5264(void)
     return TRUE;
 }
 
-bool8 sub_80F52F8(void)
+bool8 LoadNewSelection_MonToCancel(void)
 {
-    switch (gPokenavStructPtr->unk87DE)
+    switch (gPokenavStructPtr->helperState)
     {
     case 0:
         if (!ConditionMenu_UpdateMonExit())
         {
-            sub_80F01E0(gPokenavStructPtr->loadId);
-            sub_80F4900(gPokenavStructPtr->toLoadListIndex, gPokenavStructPtr->toLoadId);
-            gPokenavStructPtr->unk87DE++;
+            UpdateConditionGraphMenuWindows(gPokenavStructPtr->loadId);
+            LoadMonInfo(gPokenavStructPtr->toLoadListIndex, gPokenavStructPtr->toLoadId);
+            gPokenavStructPtr->helperState++;
         }
         break;
     case 1:
@@ -4090,25 +4090,25 @@ bool8 sub_80F52F8(void)
     return TRUE;
 }
 
-bool8 sub_80F5364(void)
+bool8 LoadNewSelection_MonToMon(void)
 {
-    switch (gPokenavStructPtr->unk87DE)
+    switch (gPokenavStructPtr->helperState)
     {
     case 0:
         ConditionGraph_TryUpdate();
         if (!MoveConditionMonOffscreen())
         {
             sub_80F2E18(gPokenavStructPtr->loadId);
-            sub_80F01E0(gPokenavStructPtr->loadId);
-            gPokenavStructPtr->unk87DE++;
+            UpdateConditionGraphMenuWindows(gPokenavStructPtr->loadId);
+            gPokenavStructPtr->helperState++;
         }
         break;
     case 1:
         if (!ConditionMenu_UpdateMonEnter())
-            gPokenavStructPtr->unk87DE++;
+            gPokenavStructPtr->helperState++;
         break;
     case 2:
-        sub_80F4900(gPokenavStructPtr->toLoadListIndex, gPokenavStructPtr->toLoadId);
+        LoadMonInfo(gPokenavStructPtr->toLoadListIndex, gPokenavStructPtr->toLoadId);
         return FALSE;
     }
 
@@ -4150,7 +4150,7 @@ bool8 ConditionGraph_TryUpdate(void)
 {
     if (gPokenavStructPtr->updateCounter < CONDITION_GRAPH_UPDATE_STEPS)
     {
-        sub_80F556C(gPokenavStructPtr->newPositions[gPokenavStructPtr->updateCounter++]);
+        ConditionGraph_Update(gPokenavStructPtr->newPositions[gPokenavStructPtr->updateCounter++]);
         return gPokenavStructPtr->updateCounter != CONDITION_GRAPH_UPDATE_STEPS;
     }
     else
@@ -4169,12 +4169,12 @@ bool8 sub_80F555C(void)
     return ConditionGraph_TryUpdate();
 }
 
-void sub_80F556C(struct UCoords16 *arg0)
+void ConditionGraph_Update(struct UCoords16 *positions)
 {
     u16 i;
 
     for (i = 0; i < CONDITION_COUNT; i++)
-        gPokenavStructPtr->curPositions[i] = arg0[i];
+        gPokenavStructPtr->curPositions[i] = positions[i];
 
     gPokenavStructPtr->needsDraw = 1;
 }
@@ -4487,11 +4487,11 @@ u8 sub_80F5DD4(void)
     }
     else if (JOY_REPEAT(DPAD_LEFT))
     {
-        return sub_80F5FB4();
+        return PokenavList_PageUp();
     }
     else if (JOY_REPEAT(DPAD_RIGHT))
     {
-        return sub_80F6010();
+        return PokenavList_PageDown();
     }
     else
     {
@@ -4507,7 +4507,7 @@ u8 PokenavList_MoveCursorUp(void)
     }
     if (gPokenavStructPtr->unk87C9 != 0 && gPokenavStructPtr->selectedIndexOffset == 0)
     {
-        sub_80F063C(-1);
+        MoveListWindow(-1);
         sub_80F6074(-1);
         return 2;
     }
@@ -4532,7 +4532,7 @@ u8 PokenavList_MoveCursorDown(void)
     }
     if (gPokenavStructPtr->unk87C9 != 0 && gPokenavStructPtr->selectedIndexOffset == 7)
     {
-        sub_80F063C(1);
+        MoveListWindow(1);
         sub_80F6074(1);
         return 2;
     }
@@ -4549,46 +4549,46 @@ u8 PokenavList_MoveCursorDown(void)
     return 1;
 }
 
-u8 sub_80F5FB4(void)
+u8 PokenavList_PageUp(void)
 {
-    s16 r4;
+    s16 scroll;
     if (gPokenavStructPtr->windowTopIndex == 0 || gPokenavStructPtr->unk87C9 == 0)
     {
         return 0;
     }
     if (gPokenavStructPtr->windowTopIndex < 8)
     {
-        r4 = -gPokenavStructPtr->windowTopIndex;
+        scroll = -gPokenavStructPtr->windowTopIndex;
     }
     else
     {
-        r4 = -8;
+        scroll = -8;
     }
-    sub_80F063C(r4);
-    sub_80F6074(r4);
+    MoveListWindow(scroll);
+    sub_80F6074(scroll);
     return 2;
 }
 
-u8 sub_80F6010(void)
+u8 PokenavList_PageDown(void)
 {
-    s16 r4;
+    s16 scroll;
     if (gPokenavStructPtr->unk8772 == gPokenavStructPtr->unk8774 || gPokenavStructPtr->unk87C9 == 0)
     {
         return 0;
     }
-    r4 = gPokenavStructPtr->unk8774 - gPokenavStructPtr->unk8772;
-    if (r4 > 8)
+    scroll = gPokenavStructPtr->unk8774 - gPokenavStructPtr->unk8772;
+    if (scroll > 8)
     {
-        r4 = 8;
+        scroll = 8;
     }
-    sub_80F063C(r4);
-    sub_80F6074(r4);
+    MoveListWindow(scroll);
+    sub_80F6074(scroll);
     return 2;
 }
 
-void sub_80F6074(s16 a0)
+void sub_80F6074(s16 delta)
 {
-    gPokenavStructPtr->windowTopIndex += a0;
+    gPokenavStructPtr->windowTopIndex += delta;
     if (gPokenavStructPtr->windowTopIndex > gPokenavStructPtr->unk8774)
     {
         gPokenavStructPtr->windowTopIndex -= gPokenavStructPtr->unk8774 + 1;
@@ -4597,7 +4597,7 @@ void sub_80F6074(s16 a0)
     {
         gPokenavStructPtr->windowTopIndex += gPokenavStructPtr->unk8774 + 1;
     }
-    gPokenavStructPtr->unk8772 += a0;
+    gPokenavStructPtr->unk8772 += delta;
     if (gPokenavStructPtr->unk8772 > gPokenavStructPtr->unk8774)
     {
         gPokenavStructPtr->unk8772 -= gPokenavStructPtr->unk8774 + 1;
@@ -4606,7 +4606,7 @@ void sub_80F6074(s16 a0)
     {
         gPokenavStructPtr->unk8772 += gPokenavStructPtr->unk8774 + 1;
     }
-    gPokenavStructPtr->unk876E += a0;
+    gPokenavStructPtr->unk876E += delta;
     if (gPokenavStructPtr->unk876E > gPokenavStructPtr->unk8774)
     {
         gPokenavStructPtr->unk876E -= gPokenavStructPtr->unk8774 + 1;
@@ -4621,11 +4621,11 @@ void sub_80F6134(void)
 {
     if (gPokenavStructPtr->unk87C9 != 0)
     {
-        if (gPokenavStructPtr->unk87DC < gPokenavStructPtr->unk8774 - 7)
+        if (gPokenavStructPtr->currIndex < gPokenavStructPtr->unk8774 - 7)
         {
             gPokenavStructPtr->selectedIndexOffset = 0;
-            gPokenavStructPtr->windowTopIndex = gPokenavStructPtr->unk87DC;
-            gPokenavStructPtr->unk876E = gPokenavStructPtr->unk87DC;
+            gPokenavStructPtr->windowTopIndex = gPokenavStructPtr->currIndex;
+            gPokenavStructPtr->unk876E = gPokenavStructPtr->currIndex;
             gPokenavStructPtr->unk8772 = gPokenavStructPtr->windowTopIndex + 7;
             if (gPokenavStructPtr->unk8772 > gPokenavStructPtr->unk8774)
             {
@@ -4636,22 +4636,22 @@ void sub_80F6134(void)
         {
             gPokenavStructPtr->windowTopIndex = gPokenavStructPtr->unk8774 - 7;
             gPokenavStructPtr->unk8772 = gPokenavStructPtr->unk8774;
-            gPokenavStructPtr->unk876E = gPokenavStructPtr->unk87DC;
+            gPokenavStructPtr->unk876E = gPokenavStructPtr->currIndex;
             gPokenavStructPtr->selectedIndexOffset = 7 - (gPokenavStructPtr->unk8774 -  gPokenavStructPtr->unk876E);
         }
     }
     else
     {
-        gPokenavStructPtr->selectedIndexOffset = gPokenavStructPtr->unk87DC;
-        gPokenavStructPtr->unk876E = gPokenavStructPtr->unk87DC;
+        gPokenavStructPtr->selectedIndexOffset = gPokenavStructPtr->currIndex;
+        gPokenavStructPtr->unk876E = gPokenavStructPtr->currIndex;
     }
 }
 
 void sub_80F6208(void)
 {
-    gPokenavStructPtr->unk8FE6 = 0;
+    gPokenavStructPtr->boxId = 0;
     gPokenavStructPtr->monId = 0;
-    gPokenavStructPtr->unk8FE8 = 0xFF;
+    gPokenavStructPtr->hasAnyRibbons = 0xFF;
     if (gPokenavStructPtr->unk6DAC == 0)
     {
         while (sub_80F6250())
@@ -4663,28 +4663,28 @@ bool8 sub_80F6250(void)
 {
     u16 i;
 
-    if (gPokenavStructPtr->unk8FE8 != -1)
+    if (gPokenavStructPtr->hasAnyRibbons != -1)
         return FALSE;
 
-    switch (gPokenavStructPtr->unk8FE6)
+    switch (gPokenavStructPtr->boxId)
     {
     default:
         for (i = 0; i < 10; i++)
         {
-            if (GetBoxMonData(&gPokemonStorage.boxes[gPokenavStructPtr->unk8FE6 + 0][gPokenavStructPtr->monId], MON_DATA_RIBBON_COUNT) != 0)
+            if (GetBoxMonData(&gPokemonStorage.boxes[gPokenavStructPtr->boxId + 0][gPokenavStructPtr->monId], MON_DATA_RIBBON_COUNT) != 0)
             {
-                gPokenavStructPtr->unk8FE8 = 1;
+                gPokenavStructPtr->hasAnyRibbons = 1;
                 return FALSE;
             }
-            if (GetBoxMonData(&gPokemonStorage.boxes[gPokenavStructPtr->unk8FE6 + 7][gPokenavStructPtr->monId], MON_DATA_RIBBON_COUNT) != 0)
+            if (GetBoxMonData(&gPokemonStorage.boxes[gPokenavStructPtr->boxId + 7][gPokenavStructPtr->monId], MON_DATA_RIBBON_COUNT) != 0)
             {
-                gPokenavStructPtr->unk8FE8 = 1;
+                gPokenavStructPtr->hasAnyRibbons = 1;
                 return FALSE;
             }
             if (++gPokenavStructPtr->monId >= IN_BOX_COUNT)
             {
                 gPokenavStructPtr->monId = 0;
-                if (++gPokenavStructPtr->unk8FE6 >= 7)
+                if (++gPokenavStructPtr->boxId >= 7)
                 {
                     break;
                 }
@@ -4694,16 +4694,16 @@ bool8 sub_80F6250(void)
     case 8:
         return FALSE;
     case 7:
-        gPokenavStructPtr->unk8FE8 = 0;
+        gPokenavStructPtr->hasAnyRibbons = 0;
         for (i = 0; i < PARTY_SIZE; i++)
         {
             if (GetMonData(&gPlayerParty[i], MON_DATA_RIBBON_COUNT) != 0)
             {
-                gPokenavStructPtr->unk8FE8 = 1;
+                gPokenavStructPtr->hasAnyRibbons = 1;
                 break;
             }
         }
-        gPokenavStructPtr->unk8FE6++;
+        gPokenavStructPtr->boxId++;
         return FALSE;
     }
     return TRUE;
@@ -4711,7 +4711,7 @@ bool8 sub_80F6250(void)
 
 void sub_80F638C(void)
 {
-    gPokenavStructPtr->unk8FE6 = 0;
+    gPokenavStructPtr->boxId = 0;
     gPokenavStructPtr->monId = 0;
     sub_80F492C();
     if (gPokenavStructPtr->unk6DAC == 0)
@@ -4724,27 +4724,27 @@ void sub_80F638C(void)
 bool8 sub_80F63D0(void)
 {
     struct UnkUsePokeblockSub item;
-    u8 ribbons;
+    u8 ribbonCount;
     u16 i;
 
-    switch (gPokenavStructPtr->unk8FE6)
+    switch (gPokenavStructPtr->boxId)
     {
     default:
         item.unk3_14 = 1;
         for (i = 0; i < 15; i++)
         {
-            ribbons = GetBoxMonData(&gPokemonStorage.boxes[gPokenavStructPtr->unk8FE6][gPokenavStructPtr->monId + 0], MON_DATA_RIBBON_COUNT);
-            if (ribbons != 0)
+            ribbonCount = GetBoxMonData(&gPokemonStorage.boxes[gPokenavStructPtr->boxId][gPokenavStructPtr->monId + 0], MON_DATA_RIBBON_COUNT);
+            if (ribbonCount != 0)
             {
-                item.boxId = gPokenavStructPtr->unk8FE6;
+                item.boxId = gPokenavStructPtr->boxId;
                 item.monId = gPokenavStructPtr->monId;
-                item.unk0 = ribbons;
+                item.unk0 = ribbonCount;
                 InsertMonListItem(&item);
             }
             if (++gPokenavStructPtr->monId == IN_BOX_COUNT)
             {
                 gPokenavStructPtr->monId = 0;
-                if (++gPokenavStructPtr->unk8FE6 == TOTAL_BOXES_COUNT)
+                if (++gPokenavStructPtr->boxId == TOTAL_BOXES_COUNT)
                     break;
             }
         }
@@ -4756,26 +4756,26 @@ bool8 sub_80F63D0(void)
         item.boxId = TOTAL_BOXES_COUNT;
         for (i = 0; i < PARTY_SIZE; i++)
         {
-            ribbons = GetMonData(&gPlayerParty[i], MON_DATA_RIBBON_COUNT);
-            if (ribbons != 0)
+            ribbonCount = GetMonData(&gPlayerParty[i], MON_DATA_RIBBON_COUNT);
+            if (ribbonCount != 0)
             {
                 item.monId = i;
-                item.unk0 = ribbons;
+                item.unk0 = ribbonCount;
                 InsertMonListItem(&item);
             }
         }
         sub_80F49F4();
-        gPokenavStructPtr->unk8FE6++;
+        gPokenavStructPtr->boxId++;
         return FALSE;
     }
     return TRUE;
 }
 
-u8 * sub_80F6514(u8 * str, u16 listId, u8 sp4)
+u8 * CopyConditionMonNameGender(u8 * str, u16 listId, u8 sp4)
 {
     u8 * dest = str;
-    u8 boxId = gPokenavStructPtr->unk893c[listId].boxId;
-    u8 monId = gPokenavStructPtr->unk893c[listId].monId;
+    u8 boxId = gPokenavStructPtr->monData[listId].boxId;
+    u8 monId = gPokenavStructPtr->monData[listId].monId;
     u16 species;
     u16 level;
     u8 gender;
@@ -4852,7 +4852,7 @@ u8 * sub_80F6514(u8 * str, u16 listId, u8 sp4)
         dest = ConvertIntToDecimalStringSimple(dest, level);
         if (sp4 == 1)
         {
-            dest = AlignInt1InMenuWindow(dest, gPokenavStructPtr->unk893c[listId].unk0, 0x80, 0x01);
+            dest = AlignInt1InMenuWindow(dest, gPokenavStructPtr->monData[listId].unk0, 0x80, 0x01);
         }
         else
         {
@@ -4872,20 +4872,20 @@ u8 * sub_80F6514(u8 * str, u16 listId, u8 sp4)
 
 extern const u16 gUnknown_083E499C[];
 
-void sub_80F66E0(void)
+void GetMonRibbons(void)
 {
     u8 ribbonId;
     u32 ribbonFlags;
     u16 i, j;
-    u8 r2;
+    u8 numRibbons;
     u8 r0;
 
-    sub_80F6514(gPokenavStructPtr->nameText[0], gPokenavStructPtr->unk876E, 0);
-    sub_80F4824(gPokenavStructPtr->unk876E, 0);
-    gPokenavStructPtr->unk87DC = gPokenavStructPtr->unk876E;
+    CopyConditionMonNameGender(gPokenavStructPtr->nameText[0], gPokenavStructPtr->unk876E, 0);
+    ConditionGraphDrawMonPic(gPokenavStructPtr->unk876E, 0);
+    gPokenavStructPtr->currIndex = gPokenavStructPtr->unk876E;
     gPokenavStructPtr->unkBC8E = 0;
     ribbonId = 0;
-    ribbonFlags = GetBoxOrPartyMonData(gPokenavStructPtr->unk893c[gPokenavStructPtr->unk876E].boxId, gPokenavStructPtr->unk893c[gPokenavStructPtr->unk876E].monId, MON_DATA_RIBBONS, NULL);
+    ribbonFlags = GetBoxOrPartyMonData(gPokenavStructPtr->monData[gPokenavStructPtr->unk876E].boxId, gPokenavStructPtr->monData[gPokenavStructPtr->unk876E].monId, MON_DATA_RIBBONS, NULL);
     gPokenavStructPtr->numGiftRibbons = 0;
     for (i = 0; i < 17; i++)
     {
@@ -4896,19 +4896,19 @@ void sub_80F66E0(void)
         case MON_DATA_CUTE_RIBBON:
         case MON_DATA_SMART_RIBBON:
         case MON_DATA_TOUGH_RIBBON:
-            r2 = ribbonFlags & ((1 << CONTEST_RIBBON_BITS) - 1);
+            numRibbons = ribbonFlags & ((1 << CONTEST_RIBBON_BITS) - 1);
             ribbonFlags >>= CONTEST_RIBBON_BITS;
             r0 = 4;
             break;
         default:
-            r2 = ribbonFlags & 1;
+            numRibbons = ribbonFlags & 1;
             ribbonFlags >>= 1;
             r0 = 1;
             break;
         };
-        for (j = 0; j < r2; j++)
+        for (j = 0; j < numRibbons; j++)
             gPokenavStructPtr->unkBC4C[gPokenavStructPtr->unkBC8E++] = ribbonId + j;
-        if (r2 && ribbonId > EFFORT_RIBBON)
+        if (numRibbons && ribbonId > EFFORT_RIBBON)
             gPokenavStructPtr->numGiftRibbons++;
         ribbonId += r0;
     }
@@ -4922,18 +4922,18 @@ void sub_80F66E0(void)
         gPokenavStructPtr->unkBC90 = 0;
         gPokenavStructPtr->unkBC91 = GIFT_RIBBON_ROW;
     }
-    r2 = gPokenavStructPtr->unkBC8E - gPokenavStructPtr->numGiftRibbons;
+    numRibbons = gPokenavStructPtr->unkBC8E - gPokenavStructPtr->numGiftRibbons;
     for (i = 0; i < GIFT_RIBBON_ROW; i++)
     {
-        if (r2 > RIBBONS_PER_ROW - 1)
+        if (numRibbons > RIBBONS_PER_ROW - 1)
         {
             gPokenavStructPtr->unkBC96[i] = RIBBONS_PER_ROW;
-            r2 -= RIBBONS_PER_ROW;
+            numRibbons -= RIBBONS_PER_ROW;
         }
         else
         {
-            gPokenavStructPtr->unkBC96[i] = r2;
-            r2 = 0;
+            gPokenavStructPtr->unkBC96[i] = numRibbons;
+            numRibbons = 0;
         }
     }
     gPokenavStructPtr->unkBC96[i] = gPokenavStructPtr->numGiftRibbons;
@@ -5021,52 +5021,52 @@ void sub_80F6A4C(s8 a0)
         gPokenavStructPtr->unk876E = 0;
     }
     gPokenavStructPtr->unkBC94 = a0;
-    gPokenavStructPtr->unk87DC = gPokenavStructPtr->unk876E;
+    gPokenavStructPtr->currIndex = gPokenavStructPtr->unk876E;
     REG_WININ = WININ_WIN0_BG0 | WININ_WIN0_BG1 | WININ_WIN0_BG2 | WININ_WIN0_OBJ | WININ_WIN0_CLR | WININ_WIN1_ALL;
     REG_WINOUT = WINOUT_WIN01_ALL | WINOUT_WINOBJ_ALL;
     REG_WIN0H = WIN_RANGE(88, DISPLAY_WIDTH);
     REG_WIN0V = WIN_RANGE(32, 96);
-    gPokenavStructPtr->unk87DE = 0;
+    gPokenavStructPtr->helperState = 0;
 }
 
 bool8 sub_80F6AF0(void)
 {
-    switch (gPokenavStructPtr->unk87DE)
+    switch (gPokenavStructPtr->helperState)
     {
     case 0:
         if (!MoveConditionMonOffscreen())
         {
-            gPokenavStructPtr->unk87DE++;
+            gPokenavStructPtr->helperState++;
         }
         break;
     case 1:
         REG_DISPCNT |= DISPCNT_WIN0_ON;
         sub_80F1480();
-        sub_80F66E0();
-        gPokenavStructPtr->unk87DE++;
+        GetMonRibbons();
+        gPokenavStructPtr->helperState++;
         break;
     case 2:
         DrawMonRibbonIcons();
-        gPokenavStructPtr->unk87DE++;
+        gPokenavStructPtr->helperState++;
         break;
     case 3:
         sub_80F13FC();
-        gPokenavStructPtr->unk87DE++;
+        gPokenavStructPtr->helperState++;
         break;
     case 4:
-        sub_80F4824(gPokenavStructPtr->unk876E, 0);
-        gPokenavStructPtr->unk87DE++;
+        ConditionGraphDrawMonPic(gPokenavStructPtr->unk876E, 0);
+        gPokenavStructPtr->helperState++;
         break;
     case 5:
         sub_80F2E18(0);
-        gPokenavStructPtr->unk87DE++;
+        gPokenavStructPtr->helperState++;
         break;
     case 6:
         if (!MoveConditionMonOnscreen())
         {
             sub_80F1438();
             REG_DISPCNT &= ~DISPCNT_WIN0_ON;
-            gPokenavStructPtr->unk87DE++;
+            gPokenavStructPtr->helperState++;
             return FALSE;
         }
         break;
