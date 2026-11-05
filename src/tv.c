@@ -2015,16 +2015,16 @@ void ChangePokemonNickname_CB(void);
 
 void ChangePokemonNickname(void)
 {
-    u16 spec;
-    u16 gender;
-    u32 pval;
+    u16 monSpecies;
+    u16 monGender;
+    u32 monPersonality;
 
     GetMonData(&(gPlayerParty[gSpecialVar_0x8004]), MON_DATA_NICKNAME, gStringVar3);
     GetMonData(&(gPlayerParty[gSpecialVar_0x8004]), MON_DATA_NICKNAME, gStringVar2);
-    spec = GetMonData(&(gPlayerParty[gSpecialVar_0x8004]), MON_DATA_SPECIES, 0);
-    gender = GetMonGender(&(gPlayerParty[gSpecialVar_0x8004]));
-    pval = GetMonData(&(gPlayerParty[gSpecialVar_0x8004]), MON_DATA_PERSONALITY, 0);
-    DoNamingScreen(NAMING_SCREEN_NICKNAME, gStringVar2, spec, gender, pval, ChangePokemonNickname_CB);
+    monSpecies = GetMonData(&(gPlayerParty[gSpecialVar_0x8004]), MON_DATA_SPECIES, 0);
+    monGender = GetMonGender(&(gPlayerParty[gSpecialVar_0x8004]));
+    monPersonality = GetMonData(&(gPlayerParty[gSpecialVar_0x8004]), MON_DATA_PERSONALITY, 0);
+    DoNamingScreen(NAMING_SCREEN_NICKNAME, gStringVar2, monSpecies, monGender, monPersonality, ChangePokemonNickname_CB);
 }
 
 void ChangePokemonNickname_CB(void)
@@ -2144,7 +2144,7 @@ void HideBattleTowerReporter(void)
     RemoveObjectEventByLocalIdAndMap(LOCALID_TOWER_LOBBY_REPORTER, gSaveBlock1.location.mapNum, gSaveBlock1.location.mapGroup);
 }
 
-static void SetMixedTVShows(TVShow arg0[TV_SHOWS_COUNT], TVShow arg1[TV_SHOWS_COUNT], TVShow arg2[TV_SHOWS_COUNT], TVShow arg3[TV_SHOWS_COUNT]);
+static void SetMixedTVShows(TVShow player1[TV_SHOWS_COUNT], TVShow player2[TV_SHOWS_COUNT], TVShow player3[TV_SHOWS_COUNT], TVShow player4[TV_SHOWS_COUNT]);
 
 static void DeleteExcessMixedShows(void);
 static void DeactivateShowsWithUnseenSpecies(void);
@@ -2181,10 +2181,10 @@ void ReceiveTvShowsData(u8 * src, u32 size, u8 playersLinkId)
 }
 
 static s8 FindInactiveShowInArray(TVShow tvShows[]);
-static bool8 TryMixTVShow(TVShow * tv1[TV_SHOWS_COUNT], TVShow * tv2[TV_SHOWS_COUNT], u8 idx);
-static u8 TryMixNormalTVShow(TVShow *tv1, TVShow *tv2, u8 idx);
-static u8 TryMixRecordMixTVShow(TVShow *tv1, TVShow *tv2, u8 idx);
-static u8 TryMixOutbreakTVShow(TVShow *tv1, TVShow *tv2, u8 idx);
+static bool8 TryMixTVShow(TVShow * dest[TV_SHOWS_COUNT], TVShow * src[TV_SHOWS_COUNT], u8 idx);
+static u8 TryMixNormalTVShow(TVShow *dest, TVShow *src, u8 idx);
+static u8 TryMixRecordMixTVShow(TVShow *dest, TVShow *src, u8 idx);
+static u8 TryMixOutbreakTVShow(TVShow *dest, TVShow *src, u8 idx);
 
 static void SetMixedTVShows(TVShow player1[TV_SHOWS_COUNT], TVShow player2[TV_SHOWS_COUNT], TVShow player3[TV_SHOWS_COUNT], TVShow player4[TV_SHOWS_COUNT])
 {
