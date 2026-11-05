@@ -157,7 +157,7 @@ SecretBase_EventScript_SandOrnament:: @ 815F523
 	end
 
 SecretBase_EventScript_ShieldOrToyTV:: @ 815F528
-	special GetShieldToyTVDecorationInfo
+	special InteractWithShieldOrTVDecoration
 	goto_if_eq VAR_RESULT, 0, SecretBase_EventScript_BattleTowerShield
 	goto_if_eq VAR_RESULT, 1, SecretBase_EventScript_ToyTV
 	goto_if_eq VAR_RESULT, 2, SecretBase_EventScript_SeedotTV
