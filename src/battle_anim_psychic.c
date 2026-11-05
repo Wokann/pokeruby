@@ -9,22 +9,22 @@
 #include "constants/songs.h"
 
 
-static void sub_80DB74C(struct Sprite *sprite);
+static void AnimDefensiveWall(struct Sprite *sprite);
 static void AnimWallSparkle(struct Sprite *sprite);
 static void AnimBentSpoon(struct Sprite *sprite);
 static void AnimQuestionMark(struct Sprite *sprite);
 static void AnimRedX(struct Sprite *sprite);
 static void AnimSkillSwapOrb(struct Sprite *sprite);
-static void sub_80DC700(struct Sprite *sprite);
-static void sub_80DB88C(struct Sprite *sprite);
+static void AnimPsychoBoost(struct Sprite *sprite);
+static void AnimDefensiveWall_Step2(struct Sprite *sprite);
 static void AnimDefensiveWall_Step3(struct Sprite *sprite);
-static void sub_80DB92C(struct Sprite *sprite);
+static void AnimDefensiveWall_Step4(struct Sprite *sprite);
 static void AnimDefensiveWall_Step5(struct Sprite *sprite);
 static void AnimQuestionMark_Step1(struct Sprite *sprite);
 static void AnimQuestionMark_Step2(struct Sprite *sprite);
 static void AnimTask_MeditateStretchAttacker_Step(u8 taskId);
 static void AnimTask_Teleport_Step(u8 taskId);
-static void sub_80DBE98(u8 taskId);
+static void AnimTask_ImprisonOrbs_Step(u8 taskId);
 static void AnimTask_SkillSwap_Step(u8 taskId);
 static void AnimTask_ExtrasensoryDistortion_Step(u8 taskId);
 static void AnimTask_TransparentCloneGrowAndShrink_Step(u8 taskId);
@@ -60,7 +60,7 @@ const struct SpriteTemplate gLightScreenWallSpriteTemplate =
     .anims = gDummySpriteAnimTable,
     .images = NULL,
     .affineAnims = gDummySpriteAffineAnimTable,
-    .callback = sub_80DB74C,
+    .callback = AnimDefensiveWall,
 };
 
 const struct SpriteTemplate gReflectWallSpriteTemplate =
@@ -71,7 +71,7 @@ const struct SpriteTemplate gReflectWallSpriteTemplate =
     .anims = gDummySpriteAnimTable,
     .images = NULL,
     .affineAnims = gDummySpriteAffineAnimTable,
-    .callback = sub_80DB74C,
+    .callback = AnimDefensiveWall,
 };
 
 const struct SpriteTemplate gMirrorCoatWallSpriteTemplate =
@@ -82,7 +82,7 @@ const struct SpriteTemplate gMirrorCoatWallSpriteTemplate =
     .anims = gDummySpriteAnimTable,
     .images = NULL,
     .affineAnims = gDummySpriteAffineAnimTable,
-    .callback = sub_80DB74C,
+    .callback = AnimDefensiveWall,
 };
 
 const struct SpriteTemplate gBarrierWallSpriteTemplate =
@@ -93,7 +93,7 @@ const struct SpriteTemplate gBarrierWallSpriteTemplate =
     .anims = gDummySpriteAnimTable,
     .images = NULL,
     .affineAnims = gDummySpriteAffineAnimTable,
-    .callback = sub_80DB74C,
+    .callback = AnimDefensiveWall,
 };
 
 const struct SpriteTemplate gMagicCoatWallSpriteTemplate =
@@ -104,7 +104,7 @@ const struct SpriteTemplate gMagicCoatWallSpriteTemplate =
     .anims = gDummySpriteAnimTable,
     .images = NULL,
     .affineAnims = gDummySpriteAffineAnimTable,
-    .callback = sub_80DB74C,
+    .callback = AnimDefensiveWall,
 };
 
 static const union AnimCmd sAnim_ReflectSparkle[] =
@@ -416,10 +416,10 @@ const struct SpriteTemplate gPsychoBoostOrbSpriteTemplate =
     .anims = gDummySpriteAnimTable,
     .images = NULL,
     .affineAnims = sAffineAnims_PsychoBoostOrb,
-    .callback = sub_80DC700,
+    .callback = AnimPsychoBoost,
 };
 
-static void sub_80DB74C(struct Sprite *sprite)
+static void AnimDefensiveWall(struct Sprite *sprite)
 {
     if (GetBattlerSide(gBattleAnimAttacker) == B_SIDE_PLAYER || IsContest())
     {
@@ -469,11 +469,11 @@ static void sub_80DB74C(struct Sprite *sprite)
         sprite->y += 9;
 
     sprite->data[0] = OBJ_PLTT_ID(IndexOfSpritePaletteTag(gBattleAnimArgs[2]));
-    sprite->callback = sub_80DB88C;
+    sprite->callback = AnimDefensiveWall_Step2;
     sprite->callback(sprite);
 }
 
-static void sub_80DB88C(struct Sprite *sprite)
+static void AnimDefensiveWall_Step2(struct Sprite *sprite)
 {
     REG_BLDALPHA = BLDALPHA_BLEND(sprite->data[3], 16 - sprite->data[3]);
 
@@ -501,11 +501,11 @@ static void AnimDefensiveWall_Step3(struct Sprite *sprite)
         gPlttBufferFaded[startOffset + 1] = color;
 
         if (++sprite->data[2] == 16)
-            sprite->callback = sub_80DB92C;
+            sprite->callback = AnimDefensiveWall_Step4;
     }
 }
 
-static void sub_80DB92C(struct Sprite *sprite)
+static void AnimDefensiveWall_Step4(struct Sprite *sprite)
 {
     REG_BLDALPHA = BLDALPHA_BLEND(sprite->data[3], 16 - sprite->data[3]);
 
@@ -723,7 +723,7 @@ static void AnimTask_Teleport_Step(u8 taskId)
     }
 }
 
-void sub_80DBE00(u8 taskId)
+void AnimTask_ImprisonOrbs(u8 taskId)
 {
     u16 var0, var1;
 
@@ -741,10 +741,10 @@ void sub_80DBE00(u8 taskId)
     REG_BLDCNT = BLDCNT_TGT2_ALL | BLDCNT_EFFECT_BLEND;
     REG_BLDALPHA = BLDALPHA_BLEND(16, 0);
 
-    task->func = sub_80DBE98;
+    task->func = AnimTask_ImprisonOrbs_Step;
 }
 
-static void sub_80DBE98(u8 taskId)
+static void AnimTask_ImprisonOrbs_Step(u8 taskId)
 {
     u16 i;
     u8 spriteId;
@@ -1103,7 +1103,7 @@ static void AnimTask_TransparentCloneGrowAndShrink_Step(u8 taskId)
     }
 }
 
-static void sub_80DC700(struct Sprite *sprite)
+static void AnimPsychoBoost(struct Sprite *sprite)
 {
     switch (sprite->data[0])
     {
