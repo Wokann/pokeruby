@@ -136,7 +136,7 @@ static const struct SpriteTemplate sSmallExplosionSpriteTemplate =
 
 static void AnimTask_Withdraw_Step(u8 taskId);
 
-void sub_80CF610(struct Sprite *sprite);
+static void AnimKinesisZapEnergy(struct Sprite *sprite);
 
 // alert (red thunder from the sides of a Pokemon, simulating more alert behavior.)
 // Used in Kinesis.
@@ -167,7 +167,7 @@ const struct SpriteTemplate gKinesisZapEnergySpriteTemplate =
     .anims = gKinesisZapEnergyAnimTable,
     .images = NULL,
     .affineAnims = gDummySpriteAffineAnimTable,
-    .callback = sub_80CF610,
+    .callback = AnimKinesisZapEnergy,
 };
 
 static void AnimSwordsDanceBlade(struct Sprite *sprite);
@@ -378,7 +378,7 @@ const struct SpriteTemplate gFallingCoinSpriteTemplate =
 };
 
 static void AnimBulletSeed(struct Sprite *sprite);
-static void sub_80D0030(struct Sprite *sprite);
+static void AnimBulletSeed_Step1(struct Sprite *sprite);
 static void AnimBulletSeed_Step2(struct Sprite *sprite);
 
 // bullet (shoot seeds as ammunition.)
@@ -1569,7 +1569,7 @@ static void AnimTask_Withdraw_Step(u8 taskId)
     }
 }
 
-void sub_80CF610(struct Sprite *sprite)
+static void AnimKinesisZapEnergy(struct Sprite *sprite)
 {
     SetSpriteCoordsToAnimAttackerCoords(sprite);
     SetAnimSpriteInitialXOffset(sprite, gBattleAnimArgs[0]);
@@ -1954,10 +1954,10 @@ static void AnimBulletSeed(struct Sprite *sprite)
     sprite->data[4] = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_Y_PIC_OFFSET);
     sprite->callback = StartAnimLinearTranslation;
     sprite->affineAnimPaused = TRUE;
-    StoreSpriteCallbackInData6(sprite, sub_80D0030);
+    StoreSpriteCallbackInData6(sprite, AnimBulletSeed_Step1);
 }
 
-static void sub_80D0030(struct Sprite *sprite)
+static void AnimBulletSeed_Step1(struct Sprite *sprite)
 {
     int i;
     u16 rand;
@@ -3142,7 +3142,7 @@ static void AnimSpeedDust(struct Sprite *sprite)
     }
 }
 
-void sub_80D1ADC(u8 taskId)
+void AnimTask_LoadMusicNotesPals(u8 taskId)
 {
     int i;
     u8 paletteNums[8];
@@ -3167,7 +3167,7 @@ void sub_80D1ADC(u8 taskId)
     DestroyAnimVisualTask(taskId);
 }
 
-void sub_80D1B80(u8 taskId)
+void AnimTask_FreeMusicNotesPals(u8 taskId)
 {
     int i;
     for (i = 0; i < NUM_MUSIC_NOTE_PAL_TAGS; i++)
