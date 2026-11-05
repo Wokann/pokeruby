@@ -320,7 +320,7 @@ gSpecials::
 	def_special CheckFreePokemonStorageSpace
 	def_special DoSealedChamberShakingEffect_Long, waitstate=1
 	def_special DisplayCurrentElevatorFloor
-	def_special GetShieldToyTVDecorationInfo
+	def_special InteractWithShieldOrTVDecoration
 	def_special IsPokerusInParty
 	def_special SetSootopolisGymCrackedIceMetatiles
 	def_special ShakeCamera
