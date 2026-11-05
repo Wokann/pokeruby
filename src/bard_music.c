@@ -197,7 +197,7 @@ s32 GetWordPhonemes(struct BardSong *song, const struct BardSoundTemplate *sound
 
     for (i = 0; i < MAX_BARD_SOUNDS_PER_WORD; i++)
     {
-        song->sounds[i].sound = soundTemplates[i].songId;
+        song->sounds[i].songId = soundTemplates[i].songId;
         if (soundTemplates[i].songId != PHONEME_ID_NONE)
         {
             s32 length = soundTemplates[i].lengthAdjustment + sPhonemeLengths[soundTemplates[i].songId];

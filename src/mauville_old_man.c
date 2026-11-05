@@ -499,7 +499,7 @@ static void BardSing(struct Task *task, struct BardSong *song)
             // Clear phonemes
             for (i = 0; i < MAX_BARD_SOUNDS_PER_WORD; i++)
             {
-                song->sounds[i].sound = 0xFFFF;
+                song->sounds[i].songId = 0xFFFF;
                 song->sounds[i].length = 0;
                 song->sounds[i].pitch = 0;
                 song->sounds[i].volume = 0;
@@ -530,15 +530,15 @@ static void BardSing(struct Task *task, struct BardSong *song)
             case 0:
                 if (song->timer == 0)  // Timer has expired. Move to next phoneme
                 {
-                    if (song->soundIndex == MAX_BARD_SOUNDS_PER_WORD || phoneme->sound == PHONEME_ID_NONE)
+                    if (song->soundIndex == MAX_BARD_SOUNDS_PER_WORD || phoneme->songId == PHONEME_ID_NONE)
                     {
                         song->state = 0xFE;
                         break;
                     }
                     song->timer = phoneme->length;
-                    if (phoneme->sound < NUM_PHONEME_SONGS)
+                    if (phoneme->songId < NUM_PHONEME_SONGS)
                     {
-                        u16 phonemeTripletId = phoneme->sound / 3;
+                        u16 phonemeTripletId = phoneme->songId / 3;
 
                         m4aSongNumStart((FIRST_PHONEME_SONG + 1) + phonemeTripletId * 3);
                     }
@@ -561,7 +561,7 @@ static void BardSing(struct Task *task, struct BardSong *song)
             case 1:
                 song->soundIndex++;
                 song->state = 0;
-                if (phoneme->sound < NUM_PHONEME_SONGS)
+                if (phoneme->songId < NUM_PHONEME_SONGS)
                 {
                     song->volume = BARD_SONG_BASE_VOLUME + phoneme->volume * 16;
                     m4aMPlayVolumeControl(&gMPlayInfo_SE2, TRACKS_ALL, song->volume);
@@ -901,7 +901,7 @@ static void ScrambleStatList(u8 *arr, s32 count)
 }
 
 // What purpose does this struct even serve? Only the length field is used.
-static const struct {u32 length; struct MauvilleManStoryteller *unused1; u32 unused2;} sStorytellerStuff =
+static const struct {u32 numStories; struct MauvilleManStoryteller *unused1; u32 unused2;} sStorytellerStuff =
 {
     ARRAY_COUNT(sStorytellerStories),
     &gSaveBlock1.oldMan.storyteller,  // unused
@@ -910,7 +910,7 @@ static const struct {u32 length; struct MauvilleManStoryteller *unused1; u32 unu
 
 static bool8 StorytellerInitializeRandomStat(void)
 {
-    u8 storyIds[sStorytellerStuff.length];
+    u8 storyIds[sStorytellerStuff.numStories];
     s32 i;
     s32 j;
 
