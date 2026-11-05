@@ -32,14 +32,14 @@
 struct UnknownPokenav0
 {
     /* 0x0000 */ u8 var0[0x0300];
-    /* 0x0300 */ void (*var300)(void);
+    /* 0x0300 */ void (*currentMenuCb1)(void);
     /* 0x0304 */ u16 var304;
     /* 0x0306 */ u16 var306;
-    /* 0x0308 */ u32 var308;
+    /* 0x0308 */ u32 palettes;
     /* 0x030C */ u8 fill030C[0x6a9f];
     /* 0x6dab */ u8 var6dab;
     /* 0x6dac */ u8 var6dac;
-    /* 0x6dad */ u8 var6dad;
+    /* 0x6dad */ u8 cursorPos;
     /* 0x6dae */ u8 var6dae;
     /* 0x6daf */ u8 fill6daf[0x3];
     /* 0x6db2 */ u8 var6db2[5];
@@ -59,7 +59,7 @@ struct UnknownPokenav0
     /* 0x6e91 */ u8 fill6e91[0x4];
     /* 0x6e95 */ u8 var6e95;
     /* 0x6e96 */ u8 var6e96[0x814];
-    /* 0x76AA */ u8 var76aa;
+    /* 0x76AA */ u8 inSearchMode;
     /* 0x76AB */ u8 fill76AB[0x10BD];
     /* 0x8768 */ u32 var8768;
     /* 0x876C */ u8 fill876C[0x2];
@@ -69,7 +69,7 @@ struct UnknownPokenav0
     /* 0x8776 */ u8 fill8776[0x55];
     /* 0x87CB */ u8 var87CB;
     /* 0x87CC */ u8 fill87CC[0xC];
-    /* 0x87D8 */ u8 var87D8;
+    /* 0x87D8 */ u8 conditionDataId;
     /* 0x87D9 */ u8 fill87D9[0x1];
     /* 0x87DA */ s16 var87DA;
     /* 0x87DC */ s16 var87DC;
@@ -80,7 +80,7 @@ struct UnknownPokenav0
     /* 0x8FE9 */ u8 fill8FE9[0x16];
     /* 0x8FFF */ u8 var8fff[5];
     /* 0x9004 */ u8 fill9004[0x340];
-    /* 0x9344 */ u8 var9344;
+    /* 0x9344 */ u8 needsDraw;
     /* 0x9345 */ u8 fill9345[0x3b8b];
     /* 0xced0 */ u32 varCED0;
     /* 0xced4 */ u8 fillCED4[0x284];
@@ -91,7 +91,7 @@ struct UnknownPokenav0
 
 struct UnknownPokenav0_1 {
     u8 fill6dad[0x6dad];
-    s8 var6dad;
+    s8 cursorPos;
     s8 var6dae;
 };
 
@@ -1126,7 +1126,7 @@ const u16 gUnknown_083E499C[] =
     MON_DATA_WORLD_RIBBON,
 };
 
-void sub_80EBA5C()
+void CB2_InitPokeNav()
 {
     switch (gMain.state)
     {
@@ -1182,14 +1182,14 @@ void sub_80EBA5C()
             return;
         break;
     case 13:
-        sub_80EBC10();
-        sub_80EBDBC(&sub_80EBDD8);
+        InitPokenavResources();
+        sub_80EBDBC(&OpenPokenavMenuInitial);
         break;
     case 14:
         gPokenavStructPtr->unk6DAB = 1;
         PlaySE(SE_POKENAV_ON);
-        SetMainCallback2(&sub_80EBD90);
-        SetVBlankCallback(&sub_80EBD18);
+        SetMainCallback2(&CB2_Pokenav);
+        SetVBlankCallback(&VBlankCB_Pokenav);
         sub_80F1A74();
         break;
     }
@@ -1200,10 +1200,10 @@ void sub_80EBA5C()
 void sub_80EBBE8()
 {
     while (!gPokenavStructPtr->unk6DAB)
-        sub_80EBA5C();
+        CB2_InitPokeNav();
 }
 
-void sub_80EBC10()
+void InitPokenavResources()
 {
     u16 i;
 
@@ -1239,7 +1239,7 @@ void sub_80EBCA8()
     gPokenavStructPtr->unk6DB2[4] = 5;
 }
 
-void sub_80EBD18()
+void VBlankCB_Pokenav()
 {
     LoadOam();
     ProcessSpriteCopyRequests();
@@ -1247,7 +1247,7 @@ void sub_80EBD18()
     sub_80F1FF0();
 }
 
-void sub_80EBD30()
+void VBlankCB_RegionMap()
 {
     LoadOam();
     ProcessSpriteCopyRequests();
@@ -1256,7 +1256,7 @@ void sub_80EBD30()
     sub_80EFE7C();
 }
 
-void sub_80EBD4C()
+void VBlankCB_PokenavConditionGraph()
 {
     LoadOam();
     ProcessSpriteCopyRequests();
@@ -1279,9 +1279,9 @@ void sub_80EBD80()
     ProcessSpriteCopyRequests();
 }
 
-void sub_80EBD90()
+void CB2_Pokenav()
 {
-    gPokenavStructPtr->unk300();
+    gPokenavStructPtr->currentMenuCb1();
     AnimateSprites();
     BuildOamBuffer();
     RunTasks();
@@ -1291,11 +1291,11 @@ void sub_80EBD90()
 
 void sub_80EBDBC(void (*func)(void))
 {
-    gPokenavStructPtr->unk300 = func;
+    gPokenavStructPtr->currentMenuCb1 = func;
     gPokenavStructPtr->unk304 = 0;
 }
 
-void sub_80EBDD8()
+void OpenPokenavMenuInitial()
 {
     switch (gPokenavStructPtr->unk304)
     {
@@ -1346,7 +1346,7 @@ void sub_80EBDD8()
 			gPokenavStructPtr->unk304++;
         break;
     case 10:
-        SetVBlankCallback(&sub_80EBD18);
+        SetVBlankCallback(&VBlankCB_Pokenav);
         gPokenavStructPtr->unk304++;
         break;
     case 11:
@@ -1377,7 +1377,7 @@ void sub_80EBDD8()
         if (!sub_80F1E50())
         {
             sub_80EF428(0, 0);
-            sub_80EBDBC(&sub_80EC268);
+            sub_80EBDBC(&HandleMainMenuInput);
 #if DEBUG
 			if (gLinkOpen == TRUE)
 				debug_sub_8008218((void *)(VRAM + 0x7DE0), 0, (void *)(VRAM + 0xF800), 4);
@@ -1387,7 +1387,7 @@ void sub_80EBDD8()
     }
 }
 
-void sub_80EC00C()
+void OpenPokenavMenuNotInitial()
 {
     switch (gPokenavStructPtr->unk304)
     {
@@ -1423,8 +1423,8 @@ void sub_80EC00C()
 			gPokenavStructPtr->unk304++;
         break;
     case 6:
-        BeginNormalPaletteFade(gPokenavStructPtr->unk308, -1, 16, 0, RGB_BLACK);
-        SetVBlankCallback(&sub_80EBD18);
+        BeginNormalPaletteFade(gPokenavStructPtr->palettes, -1, 16, 0, RGB_BLACK);
+        SetVBlankCallback(&VBlankCB_Pokenav);
         gPokenavStructPtr->unk304++;
         break;
     case 7:
@@ -1455,7 +1455,7 @@ void sub_80EC00C()
         if (!sub_80F1E50())
         {
             sub_80EF428(0, gPokenavStructPtr->cursorPos);
-			sub_80EBDBC(&sub_80EC268);
+			sub_80EBDBC(&HandleMainMenuInput);
 #if DEBUG
 			if (gLinkOpen == TRUE)
 				debug_sub_8008218((void *)(VRAM + 0x7DE0), 0, (void *)(VRAM + 0xF800), 4);
@@ -1465,7 +1465,7 @@ void sub_80EC00C()
     }
 }
 
-void sub_80EC210()
+void ReturnToMainMenu()
 {
     switch (gPokenavStructPtr->unk304)
     {
@@ -1476,12 +1476,12 @@ void sub_80EC210()
         break;
     case 1:
         if (!sub_80EEA0C())
-			sub_80EBDBC(&sub_80EC268);
+			sub_80EBDBC(&HandleMainMenuInput);
 		break;
     }
 }
 
-void sub_80EC268()
+void HandleMainMenuInput()
 {
     u8 var1;
 
@@ -1503,7 +1503,7 @@ void sub_80EC268()
                 {
                 case 0:
                     PlaySE(SE_SELECT);
-                    sub_80EBDBC(&sub_80EC4A0);
+                    sub_80EBDBC(&OpenPokenavRegionMap);
                     break;
                 case 1:
                     PlaySE(SE_SELECT);
@@ -1528,7 +1528,7 @@ void sub_80EC268()
         break;
     case 1:
         sub_80F208C();
-        sub_80EBDBC(&sub_80EE96C);
+        sub_80EBDBC(&ShutdownPokenav);
         break;
     case 2:
         sub_80F6208();
@@ -1544,7 +1544,7 @@ void sub_80EC268()
 			if (gPokenavStructPtr->unk8FE8 != 0)
 			{
 				PlaySE(SE_SELECT);
-				sub_80EBDBC(&sub_80EDB88);
+				sub_80EBDBC(&OpenRibbonsMonList);
 			}
 			else
 			{
@@ -1585,9 +1585,9 @@ void sub_80EC268()
     }
 }
 
-void sub_80EC4A0()
+void OpenPokenavRegionMap()
 {
-    u32 var1;
+    u32 textId;
 
     switch (gPokenavStructPtr->unk304)
     {
@@ -1600,17 +1600,17 @@ void sub_80EC4A0()
         if (!sub_80F1F10())
         {
             if (gSaveBlock2.regionMapZoom)
-                var1 = 0x7;
+                textId = 0x7;
             else
-				var1 = 0x8;
-            sub_80EEFBC(var1);
+				textId = 0x8;
+            sub_80EEFBC(textId);
             gPokenavStructPtr->unk304++;
         }
         break;
     case 2:
         if (!sub_80EEF34())
         {
-            BeginNormalPaletteFade(gPokenavStructPtr->unk308, -1, 0, 16, RGB_BLACK);
+            BeginNormalPaletteFade(gPokenavStructPtr->palettes, -1, 0, 16, RGB_BLACK);
             gPokenavStructPtr->unk304++;
         }
         break;
@@ -1648,7 +1648,7 @@ void sub_80EC4A0()
         break;
     case 0xA:
         sub_80F2DD8();
-        SetVBlankCallback(&sub_80EBD30);
+        SetVBlankCallback(&VBlankCB_RegionMap);
         gPokenavStructPtr->unk304++;
         break;
     case 0xB:
@@ -1656,7 +1656,7 @@ void sub_80EC4A0()
 			gPokenavStructPtr->unk304++;
         break;
     case 0xC:
-        BeginNormalPaletteFade(gPokenavStructPtr->unk308, -1, 16, 0, RGB_BLACK);
+        BeginNormalPaletteFade(gPokenavStructPtr->palettes, -1, 16, 0, RGB_BLACK);
         gPokenavStructPtr->unk304++;
         break;
     case 0xD:
@@ -1669,12 +1669,12 @@ void sub_80EC4A0()
         break;
     case 0xE:
         if (!gPaletteFade.active)
-			sub_80EBDBC(&sub_80EC67C);
+			sub_80EBDBC(&HandleRegionMapInput);
 		break;
     }
 }
 
-void sub_80EC67C()
+void HandleRegionMapInput()
 {
     switch (gPokenavStructPtr->unk304)
     {
@@ -1731,7 +1731,7 @@ void sub_80EC67C()
 		}
         break;
     case 4:
-        BeginNormalPaletteFade(gPokenavStructPtr->unk308, -1, 0, 16, RGB_BLACK);
+        BeginNormalPaletteFade(gPokenavStructPtr->palettes, -1, 0, 16, RGB_BLACK);
         gPokenavStructPtr->unk304++;
         break;
     case 5:
@@ -1740,7 +1740,7 @@ void sub_80EC67C()
 			sub_80F2DF4();
 			sub_80F2D04(0x4);
 			gSaveBlock2.regionMapZoom = (gPokenavStructPtr->regionMap.zoomed == 1) ? 1 : 0;
-			sub_80EBDBC(&sub_80EC00C);
+			sub_80EBDBC(&OpenPokenavMenuNotInitial);
 		}
 		break;
     }
@@ -1761,17 +1761,17 @@ void sub_80EC81C()
         break;
     case 1:
         if (!sub_80EEA0C())
-			sub_80EBDBC(&sub_80EC86C);
+			sub_80EBDBC(&HandleConditionMenuInput);
 		break;
     }
 }
 
-void sub_80EC86C()
+void HandleConditionMenuInput()
 {
     switch (gPokenavStructPtr->unk304)
     {
     case 0:
-        if (sub_80EEC90())
+        if (UpdateMenuCursorPos())
         {
             PlaySE(SE_SELECT);
             sub_80EF428(1, gPokenavStructPtr->cursorPos);
@@ -1784,13 +1784,13 @@ void sub_80EC86C()
             switch (gPokenavStructPtr->unk6DF0)
             {
             case 0:
-                sub_80EBDBC(&sub_80ED620);
+                sub_80EBDBC(&PokenavCallback_Init_ConditionGraph_Party);
                 break;
             case 1:
                 sub_80EBDBC(&sub_80EC960);
                 break;
             case 2:
-                sub_80EBDBC(&sub_80EC210);
+                sub_80EBDBC(&ReturnToMainMenu);
                 break;
             }
         }
@@ -1804,7 +1804,7 @@ void sub_80EC86C()
         break;
     case 1:
         if (!sub_80F1E6C())
-			sub_80EBDBC(&sub_80EC210);
+			sub_80EBDBC(&ReturnToMainMenu);
 		break;
     }
 }
@@ -1819,12 +1819,12 @@ void sub_80EC960()
         break;
     case 1:
         if (!sub_80EEA0C())
-			sub_80EBDBC(&sub_80ECC08);
+			sub_80EBDBC(&HandleConditionSearchMenuInput);
 		break;
     }
 }
 
-void sub_80EC9A8()
+void ReturnToConditionMenu()
 {
     switch (gPokenavStructPtr->unk304)
     {
@@ -1836,7 +1836,7 @@ void sub_80EC9A8()
     case 1:
         if (!sub_80EEA0C())
         {
-			sub_80EBDBC(&sub_80EC86C);
+			sub_80EBDBC(&HandleConditionMenuInput);
 			sub_80EF428(1, gPokenavStructPtr->cursorPos);
 		}
 		break;
@@ -1877,8 +1877,8 @@ void sub_80ECA10()
         gPokenavStructPtr->unk304++;
         break;
     case 6:
-        BeginNormalPaletteFade(gPokenavStructPtr->unk308, -1, 16, 0, RGB_BLACK);
-        SetVBlankCallback(&sub_80EBD18);
+        BeginNormalPaletteFade(gPokenavStructPtr->palettes, -1, 16, 0, RGB_BLACK);
+        SetVBlankCallback(&VBlankCB_Pokenav);
         gPokenavStructPtr->unk304++;
         break;
     case 7:
@@ -1909,7 +1909,7 @@ void sub_80ECA10()
         if (!sub_80F1E50())
         {
 			sub_80EF428(1, gPokenavStructPtr->cursorPos);
-			sub_80EBDBC(&sub_80EC86C);
+			sub_80EBDBC(&HandleConditionMenuInput);
 #if DEBUG
 			if (gLinkOpen == TRUE)
 				debug_sub_8008218((void *)(VRAM + 0x7DE0), 0, (void *)(VRAM + 0xF800), 4);
@@ -1919,12 +1919,12 @@ void sub_80ECA10()
     }
 }
 
-void sub_80ECC08()
+void HandleConditionSearchMenuInput()
 {
     switch (gPokenavStructPtr->unk304)
     {
     case 0:
-        if (sub_80EEC90())
+        if (UpdateMenuCursorPos())
         {
             PlaySE(SE_SELECT);
             sub_80EF428(2, gPokenavStructPtr->cursorPos);
@@ -1951,13 +1951,13 @@ void sub_80ECC08()
                 gPokenavStructPtr->conditionDataId = MON_DATA_TOUGH;
                 break;
             case 5:
-                sub_80EBDBC(&sub_80EC9A8);
+                sub_80EBDBC(&ReturnToConditionMenu);
                 return;
             }
 
             gPokenavStructPtr->unk6DFC = gPokenavStructPtr->cursorPos;
             gPokenavStructPtr->inSearchMode = 1;
-            sub_80EBDBC(&sub_80ED01C);
+            sub_80EBDBC(&OpenConditionSearchResults);
         }
         else if (JOY_NEW(B_BUTTON))
         {
@@ -1968,7 +1968,7 @@ void sub_80ECC08()
         break;
     case 1:
         if (!sub_80F1E6C())
-			sub_80EBDBC(&sub_80EC9A8);
+			sub_80EBDBC(&ReturnToConditionMenu);
         break;
     }
 }
@@ -1978,7 +1978,7 @@ void sub_80ECD80()
     switch (gPokenavStructPtr->unk304)
     {
     case 0:
-        BeginNormalPaletteFade(gPokenavStructPtr->unk308, -1, 0, 16, RGB_BLACK);
+        BeginNormalPaletteFade(gPokenavStructPtr->palettes, -1, 0, 16, RGB_BLACK);
         gPokenavStructPtr->unk304++;
         break;
     case 1:
@@ -2032,8 +2032,8 @@ void sub_80ECD80()
 			gPokenavStructPtr->unk304++;
         break;
     case 12:
-        BeginNormalPaletteFade(gPokenavStructPtr->unk308, -1, 16, 0, RGB_BLACK);
-        SetVBlankCallback(&sub_80EBD18);
+        BeginNormalPaletteFade(gPokenavStructPtr->palettes, -1, 16, 0, RGB_BLACK);
+        SetVBlankCallback(&VBlankCB_Pokenav);
         gPokenavStructPtr->unk304++;
         break;
     case 13:
@@ -2074,7 +2074,7 @@ void sub_80ECD80()
         if (!sub_80F1E50())
 		{
 			sub_80EF428(2, gPokenavStructPtr->cursorPos);
-			sub_80EBDBC(&sub_80ECC08);
+			sub_80EBDBC(&HandleConditionSearchMenuInput);
 #if DEBUG
 			if (gLinkOpen == TRUE)
 				debug_sub_8008218((void *)(VRAM + 0x7DE0), 0, (void *)(VRAM + 0xF800), 4);
@@ -2084,7 +2084,7 @@ void sub_80ECD80()
     }
 }
 
-void sub_80ED01C()
+void OpenConditionSearchResults()
 {
     switch (gPokenavStructPtr->unk304)
     {
@@ -2104,7 +2104,7 @@ void sub_80ED01C()
     case 2:
         if (!sub_80EEF34())
         {
-			BeginNormalPaletteFade(gPokenavStructPtr->unk308, -1, 0, 16, RGB_BLACK);
+			BeginNormalPaletteFade(gPokenavStructPtr->palettes, -1, 0, 16, RGB_BLACK);
 			gPokenavStructPtr->unk304++;
 		}
         break;
@@ -2156,8 +2156,8 @@ void sub_80ED01C()
 			gPokenavStructPtr->unk304++;
         break;
     case 13:
-        BeginNormalPaletteFade(gPokenavStructPtr->unk308, -1, 16, 0, RGB_BLACK);
-        SetVBlankCallback(&sub_80EBD18);
+        BeginNormalPaletteFade(gPokenavStructPtr->palettes, -1, 16, 0, RGB_BLACK);
+        SetVBlankCallback(&VBlankCB_Pokenav);
         gPokenavStructPtr->unk304++;
         break;
     case 14:
@@ -2189,7 +2189,7 @@ void sub_80ED01C()
     case 19:
         if (!sub_80F2CBC(gPokenavStructPtr->unk6DFC + 7))
 		{
-			sub_80EBDBC(&sub_80ED31C);
+			sub_80EBDBC(&HandleConditionSearchInput);
 #if DEBUG
 			if (gLinkOpen == TRUE)
 				debug_sub_8008218((void *)(VRAM + 0x7DE0), 0, (void *)(VRAM + 0xF800), 4);
@@ -2199,7 +2199,7 @@ void sub_80ED01C()
     }
 }
 
-void sub_80ED31C()
+void HandleConditionSearchInput()
 {
     switch (gPokenavStructPtr->unk304)
     {
@@ -2218,7 +2218,7 @@ void sub_80ED31C()
             if (JOY_NEW(A_BUTTON))
             {
                 PlaySE(SE_SELECT);
-                sub_80EBDBC(&sub_80ED4D8);
+                sub_80EBDBC(&PokenavCallback_Init_ConditionGraph_Search);
 				return;
             }
             else if (JOY_NEW(B_BUTTON))
@@ -2249,7 +2249,7 @@ void sub_80ED31C()
 #endif
 }
 
-void sub_80ED3D0()
+void OpenConditionSearchListFromGraph()
 {
     switch (gPokenavStructPtr->unk304)
     {
@@ -2280,8 +2280,8 @@ void sub_80ED3D0()
         break;
     case 6:
         sub_80F3008(0);
-        BeginNormalPaletteFade(gPokenavStructPtr->unk308, -1, 16, 0, RGB_BLACK);
-        SetVBlankCallback(&sub_80EBD18);
+        BeginNormalPaletteFade(gPokenavStructPtr->palettes, -1, 16, 0, RGB_BLACK);
+        SetVBlankCallback(&VBlankCB_Pokenav);
         gPokenavStructPtr->unk304++;
         break;
     case 7:
@@ -2294,17 +2294,17 @@ void sub_80ED3D0()
         break;
     case 8:
         if (!gPaletteFade.active)
-			sub_80EBDBC(&sub_80ED31C);
+			sub_80EBDBC(&HandleConditionSearchInput);
 		break;
     }
 }
 
-void sub_80ED4D8()
+void PokenavCallback_Init_ConditionGraph_Search()
 {
     switch (gPokenavStructPtr->unk304)
     {
     case 0:
-        BeginNormalPaletteFade(gPokenavStructPtr->unk308, -1, 0, 16, RGB_BLACK);
+        BeginNormalPaletteFade(gPokenavStructPtr->palettes, -1, 0, 16, RGB_BLACK);
         gPokenavStructPtr->unk304++;
         break;
     case 1:
@@ -2335,8 +2335,8 @@ void sub_80ED4D8()
     case 6:
         sub_80F35B4();
         sub_80EEFBC(0x2);
-        BeginNormalPaletteFade(gPokenavStructPtr->unk308, -1, 16, 0, RGB_BLACK);
-        SetVBlankCallback(sub_80EBD4C);
+        BeginNormalPaletteFade(gPokenavStructPtr->palettes, -1, 16, 0, RGB_BLACK);
+        SetVBlankCallback(VBlankCB_PokenavConditionGraph);
         gPokenavStructPtr->unk304++;
         break;
     case 7:
@@ -2354,7 +2354,7 @@ void sub_80ED4D8()
     }
 }
 
-void sub_80ED620()
+void PokenavCallback_Init_ConditionGraph_Party()
 {
     switch (gPokenavStructPtr->unk304)
     {
@@ -2373,7 +2373,7 @@ void sub_80ED620()
     case 2:
         if (!sub_80EEF34())
         {
-            BeginNormalPaletteFade(gPokenavStructPtr->unk308, -1, 0x0, 16, RGB_BLACK);
+            BeginNormalPaletteFade(gPokenavStructPtr->palettes, -1, 0x0, 16, RGB_BLACK);
             gPokenavStructPtr->unk304++;
         }
         break;
@@ -2414,8 +2414,8 @@ void sub_80ED620()
         break;
     case 10:
         sub_80F33A8();
-        BeginNormalPaletteFade(gPokenavStructPtr->unk308, -1, 16, 0, RGB_BLACK);
-        SetVBlankCallback(&sub_80EBD4C);
+        BeginNormalPaletteFade(gPokenavStructPtr->palettes, -1, 16, 0, RGB_BLACK);
+        SetVBlankCallback(&VBlankCB_PokenavConditionGraph);
         gPokenavStructPtr->unk304++;
         break;
     case 11:
@@ -2571,7 +2571,7 @@ void sub_80ED858(void)
         {
             ToggleGraphData(0);
             sub_80F2F48();
-            BeginNormalPaletteFade(gPokenavStructPtr->unk308, -1, 0, 16, RGB_BLACK);
+            BeginNormalPaletteFade(gPokenavStructPtr->palettes, -1, 0, 16, RGB_BLACK);
             gPokenavStructPtr->unk304 = 11;
         }
         break;
@@ -2592,7 +2592,7 @@ void sub_80ED858(void)
             else
             {
                 sub_80F3614();
-                sub_80EBDBC(sub_80ED3D0);
+                sub_80EBDBC(OpenConditionSearchListFromGraph);
             }
         }
         break;
@@ -2604,7 +2604,7 @@ void sub_80ED858(void)
 #endif
 }
 
-void sub_80EDB88()
+void OpenRibbonsMonList()
 {
     switch (gPokenavStructPtr->unk304)
     {
@@ -2623,7 +2623,7 @@ void sub_80EDB88()
     case 2:
         if (!sub_80EEF34())
         {
-            BeginNormalPaletteFade(gPokenavStructPtr->unk308, -1, 0, 16, RGB_BLACK);
+            BeginNormalPaletteFade(gPokenavStructPtr->palettes, -1, 0, 16, RGB_BLACK);
             gPokenavStructPtr->unk304++;
         }
         break;
@@ -2680,8 +2680,8 @@ void sub_80EDB88()
 			gPokenavStructPtr->unk304++;
         break;
     case 15:
-        BeginNormalPaletteFade(gPokenavStructPtr->unk308, -1, 16, 0, RGB_BLACK);
-        SetVBlankCallback(&sub_80EBD18);
+        BeginNormalPaletteFade(gPokenavStructPtr->palettes, -1, 16, 0, RGB_BLACK);
+        SetVBlankCallback(&VBlankCB_Pokenav);
         gPokenavStructPtr->unk304++;
         break;
     case 16:
@@ -2694,12 +2694,12 @@ void sub_80EDB88()
         break;
     case 17:
         if (!gPaletteFade.active)
-			sub_80EBDBC(&sub_80EDDBC);
+			sub_80EBDBC(&HandleRibbonsMonListInput);
         break;
     }
 }
 
-void sub_80EDDBC()
+void HandleRibbonsMonListInput()
 {
     switch (gPokenavStructPtr->unk304)
     {
@@ -2718,13 +2718,13 @@ void sub_80EDDBC()
             if (JOY_NEW(A_BUTTON))
             {
                 PlaySE(SE_SELECT);
-                sub_80EBDBC(&sub_80EDEE4);
+                sub_80EBDBC(&OpenRibbonsSummaryMenu);
 				return;
             }
             else if (JOY_NEW(B_BUTTON))
             {
                 PlaySE(SE_SELECT);
-                sub_80EBDBC(&sub_80EDE70);
+                sub_80EBDBC(&RibbonsMonMenu_ReturnToMainMenu);
 				return;
             }
             break;
@@ -2749,12 +2749,12 @@ void sub_80EDDBC()
 #endif
 }
 
-void sub_80EDE70()
+void RibbonsMonMenu_ReturnToMainMenu()
 {
     switch (gPokenavStructPtr->unk304)
     {
     case 0:
-        BeginNormalPaletteFade(gPokenavStructPtr->unk308, -1, 0, 16, RGB_BLACK);
+        BeginNormalPaletteFade(gPokenavStructPtr->palettes, -1, 0, 16, RGB_BLACK);
         gPokenavStructPtr->unk304++;
         break;
     case 1:
@@ -2766,18 +2766,18 @@ void sub_80EDE70()
 		}
         break;
     case 2:
-        sub_80EBDBC(&sub_80EC00C);
+        sub_80EBDBC(&OpenPokenavMenuNotInitial);
         break;
     }
 
 }
 
-void sub_80EDEE4()
+void OpenRibbonsSummaryMenu()
 {
     switch (gPokenavStructPtr->unk304)
     {
     case 0:
-        BeginNormalPaletteFade(gPokenavStructPtr->unk308, -1, 0, 16, RGB_BLACK);
+        BeginNormalPaletteFade(gPokenavStructPtr->palettes, -1, 0, 16, RGB_BLACK);
         gPokenavStructPtr->unk304++;
         break;
     case 1:
@@ -2811,8 +2811,8 @@ void sub_80EDEE4()
 			gPokenavStructPtr->unk304++;
         break;
     case 7:
-        BeginNormalPaletteFade(gPokenavStructPtr->unk308, -1, 16, 0, RGB_BLACK);
-        SetVBlankCallback(&sub_80EBD18);
+        BeginNormalPaletteFade(gPokenavStructPtr->palettes, -1, 16, 0, RGB_BLACK);
+        SetVBlankCallback(&VBlankCB_Pokenav);
         gPokenavStructPtr->unk304++;
         break;
     case 8:
@@ -2829,12 +2829,12 @@ void sub_80EDEE4()
         break;
     case 10:
         if (!MoveConditionMonOnscreen())
-			sub_80EBDBC(&sub_80EE06C);
+			sub_80EBDBC(&RibbonsSummaryHandleInput);
         break;
     }
 }
 
-void sub_80EE06C()
+void RibbonsSummaryHandleInput()
 {
     switch (gPokenavStructPtr->unk304)
     {
@@ -2864,7 +2864,7 @@ void sub_80EE06C()
         else if (JOY_NEW(B_BUTTON))
         {
             PlaySE(SE_SELECT);
-            sub_80EBDBC(&sub_80EE294);
+            sub_80EBDBC(&OpenRibbonsMonListFromRibbonsSummary);
         }
         break;
     case 2:
@@ -2924,12 +2924,12 @@ void sub_80EE06C()
 #endif
 }
 
-void sub_80EE294()
+void OpenRibbonsMonListFromRibbonsSummary()
 {
     switch (gPokenavStructPtr->unk304)
     {
     case 0:
-        BeginNormalPaletteFade(gPokenavStructPtr->unk308, -1, 0, 16, RGB_BLACK);
+        BeginNormalPaletteFade(gPokenavStructPtr->palettes, -1, 0, 16, RGB_BLACK);
         gPokenavStructPtr->unk304++;
         break;
     case 1:
@@ -2953,7 +2953,7 @@ void sub_80EE294()
     case 4:
         sub_80EEFBC(0x4);
         sub_80F3008(0x1);
-        SetVBlankCallback(&sub_80EBD18);
+        SetVBlankCallback(&VBlankCB_Pokenav);
         gPokenavStructPtr->unk304++;
         break;
     case 5:
@@ -2961,7 +2961,7 @@ void sub_80EE294()
 			gPokenavStructPtr->unk304++;
         break;
     case 6:
-        BeginNormalPaletteFade(gPokenavStructPtr->unk308, -1, 16, 0, RGB_BLACK);
+        BeginNormalPaletteFade(gPokenavStructPtr->palettes, -1, 16, 0, RGB_BLACK);
         gPokenavStructPtr->unk304++;
         break;
     case 7:
@@ -2974,7 +2974,7 @@ void sub_80EE294()
         break;
     case 8:
         if (!gPaletteFade.active)
-			sub_80EBDBC(&sub_80EDDBC);
+			sub_80EBDBC(&HandleRibbonsMonListInput);
         break;
     }
 }
@@ -2998,7 +2998,7 @@ void sub_80EE3D8()
     case 2:
         if (!sub_80EEF34())
         {
-            BeginNormalPaletteFade(gPokenavStructPtr->unk308, -1, 0, 16, RGB_BLACK);
+            BeginNormalPaletteFade(gPokenavStructPtr->palettes, -1, 0, 16, RGB_BLACK);
             gPokenavStructPtr->unk304++;
         }
         break;
@@ -3040,7 +3040,7 @@ void sub_80EE3D8()
         break;
     case 11:
         sub_80F6F10();
-        BeginNormalPaletteFade(gPokenavStructPtr->unk308, -1, 16, 0, RGB_BLACK);
+        BeginNormalPaletteFade(gPokenavStructPtr->palettes, -1, 16, 0, RGB_BLACK);
         SetVBlankCallback(&sub_80EBD68);
         gPokenavStructPtr->unk304++;
         break;
@@ -3221,7 +3221,7 @@ void sub_80EE8F4()
     switch (gPokenavStructPtr->unk304)
     {
     case 0:
-        BeginNormalPaletteFade(gPokenavStructPtr->unk308, -1, 0, 16, RGB_BLACK);
+        BeginNormalPaletteFade(gPokenavStructPtr->palettes, -1, 0, 16, RGB_BLACK);
         gPokenavStructPtr->unk304++;
         break;
     case 1:
@@ -3234,12 +3234,12 @@ void sub_80EE8F4()
 		}
         break;
     case 2:
-        sub_80EBDBC(&sub_80EC00C);
+        sub_80EBDBC(&OpenPokenavMenuNotInitial);
         break;
     }
 }
 
-void sub_80EE96C()
+void ShutdownPokenav()
 {
     if (!gPokenavStructPtr->unk304)
     {
@@ -3257,13 +3257,13 @@ void sub_80EE96C()
     }
 }
 
-void sub_80EE9C0(u8 param1, u8 param2, u8 param3)
+void sub_80EE9C0(u8 menuType, u8 cursorPos, u8 menuGfxId)
 {
     sub_80F1E84();
-    gPokenavStructPtr->unk6E14 = param1;
-    gPokenavStructPtr->unk6E15 = param2;
+    gPokenavStructPtr->unk6E14 = menuType;
+    gPokenavStructPtr->unk6E15 = cursorPos;
     gPokenavStructPtr->unk6E16 = 0;
-    gPokenavStructPtr->unk6E17 = param3;
+    gPokenavStructPtr->unk6E17 = menuGfxId;
 }
 
 bool8 sub_80EF4F8(void);
@@ -3341,7 +3341,7 @@ bool8 sub_80EEA0C(void)
     return TRUE;
 }
 
-// var6dad and var6dae must be s8 in this func
+// cursorPos and var6dae must be s8 in this func
 bool8 sub_80EEC10()
 {
     if (JOY_NEW(DPAD_UP))
@@ -3369,7 +3369,7 @@ bool8 sub_80EEC10()
     return FALSE;
 }
 
-bool8 sub_80EEC90()
+bool8 UpdateMenuCursorPos()
 {
     if (JOY_NEW(DPAD_UP))
     {
@@ -3424,13 +3424,13 @@ void sub_80EED2C(u8 param1)
 
 void sub_80EED9C(void)
 {
-    gUnknown_03000744 = gPokenavStructPtr->unk300;
-    gPokenavStructPtr->unk300 = &sub_80EEDC4;
-    gPokenavStructPtr->unk300();
+    gUnknown_03000744 = gPokenavStructPtr->currentMenuCb1;
+    gPokenavStructPtr->currentMenuCb1 = &sub_80EEDC4;
+    gPokenavStructPtr->currentMenuCb1();
 }
 
 void sub_80EEDC4(void)
 {
     if (Overworld_IsRecvQueueAtMax() != 0x1)
-        gPokenavStructPtr->unk300 = gUnknown_03000744;
+        gPokenavStructPtr->currentMenuCb1 = gUnknown_03000744;
 }
