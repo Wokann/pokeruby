@@ -18,7 +18,7 @@ struct BardSoundTemplate
 
 struct BardSound
 {
-    /*0x00*/ u16 sound;
+    /*0x00*/ u16 songId;
     /*0x02*/ u16 length;
     /*0x04*/ s16 pitch;
     /*0x06*/ u16 volume;
