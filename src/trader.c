@@ -122,7 +122,7 @@ void CreateAvailableDecorationsMenu(u8 taskId)
     gTasks[taskId].data[1] = numDecorations;
 }
 
-void sub_8109B34(u8 taskId, u8 decorationId)
+void Task_BufferDecorSelectionAndCloseWindow(u8 taskId, u8 decorationId)
 {
     if (decorationId > DECOR_REGISTEEL_DOLL)
     {
@@ -159,18 +159,18 @@ void Task_HandleGetDecorationMenuInput(u8 taskId)
         gSpecialVar_0x8005 = Menu_GetCursorPos();
         if (gTasks[taskId].data[1] == gSpecialVar_0x8005)
         {
-            sub_8109B34(taskId, DECOR_NONE);
+            Task_BufferDecorSelectionAndCloseWindow(taskId, DECOR_NONE);
         }
         else
         {
             StringCopy(gStringVar1, trader->playerNames[gSpecialVar_0x8005]);
-            sub_8109B34(taskId, trader->decorations[gSpecialVar_0x8005]);
+            Task_BufferDecorSelectionAndCloseWindow(taskId, trader->decorations[gSpecialVar_0x8005]);
         }
     }
     else if (JOY_NEW(B_BUTTON))
     {
         PlaySE(SE_SELECT);
-        sub_8109B34(taskId, DECOR_NONE);
+        Task_BufferDecorSelectionAndCloseWindow(taskId, DECOR_NONE);
     }
 }
 
@@ -211,7 +211,7 @@ void TraderShowDecorationMenu(void)
     CreateTask(ShowDecorationCategoriesWindow, 0);
 }
 
-void sub_8109D04(u8 taskId)
+void DecorationItemsMenuAction_Trade(u8 taskId)
 {
     Menu_DestroyCursor();
     Menu_EraseWindowRect(0, 0, DISPLAY_TILE_WIDTH - 1, DISPLAY_TILE_HEIGHT - 1);
@@ -233,7 +233,7 @@ void sub_8109D04(u8 taskId)
     ScriptContext_Enable();
 }
 
-void sub_8109DAC(u8 taskId)
+void ExitTraderMenu(u8 taskId)
 {
     Menu_DestroyCursor();
     Menu_EraseWindowRect(0, 0, DISPLAY_TILE_WIDTH - 1, DISPLAY_TILE_HEIGHT - 1);

@@ -197,7 +197,7 @@ const struct YesNoFuncTable gSecretBasePC_SelectedDecorationActions[] = {
     {DecorationItemsMenuAction_AttemptPlace, DecorationItemsMenuAction_Cancel},
     {DecorationItemsMenuAction_AttemptToss, DecorationItemsMenuAction_Cancel},
     {DecorationItemsMenuAction_AttemptToss, DecorationItemsMenuAction_Cancel},
-    {sub_8109D04, DecorationItemsMenuAction_Cancel}
+    {DecorationItemsMenuAction_Trade, DecorationItemsMenuAction_Cancel}
 };
 
 void AddDecorationActionsWindow(void)
@@ -413,7 +413,7 @@ void ExitDecorationCategoriesMenu(u8 taskId)
         ReturnToActionsMenuFromCategories(taskId);
     } else
     {
-        sub_8109DAC(taskId);
+        ExitTraderMenu(taskId);
     }
 }
 
