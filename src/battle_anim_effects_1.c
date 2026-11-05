@@ -761,9 +761,9 @@ const struct SpriteTemplate gPresentHealParticleSpriteTemplate =
     .callback = AnimPresentHealParticle,
 };
 
-extern void InitItemBagData(struct Sprite *sprite, s16 c);
+static void InitItemBagData(struct Sprite *sprite, s16 c);
 extern bool8 moveAlongLinearPath(struct Sprite *sprite);
-extern void AnimItemSteal_Step2(struct Sprite *sprite);
+static void AnimItemSteal_Step2(struct Sprite *sprite);
 extern const union AnimCmd *const gFallingBagAnimTable[];
 extern const union AffineAnimCmd *const gFallingBagAffineAnimTable[];
 
@@ -3152,7 +3152,7 @@ static void AnimIngrainOrb(struct Sprite *sprite)
         DestroyAnimSprite(sprite);
 }
 
-void InitItemBagData(struct Sprite *sprite, s16 c)
+static void InitItemBagData(struct Sprite *sprite, s16 c)
 {
     s32 a = (sprite->x * 256) | sprite->y;
     s32 b = (sprite->data[6] * 256) | sprite->data[7];
@@ -3197,7 +3197,7 @@ bool8 moveAlongLinearPath(struct Sprite *sprite)
     return FALSE;
 }
 
-void AnimItemSteal_Step2(struct Sprite *sprite)
+static void AnimItemSteal_Step2(struct Sprite *sprite)
 {
     if (sprite->data[0] == 10)
     {
