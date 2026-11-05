@@ -96,8 +96,8 @@ struct ContestResultsInternal {
     u8 winnerMonSlidingState;
     u8 confettiCount;
     u8 winnerMonSpriteId;
-    u8 destroyConfetti;
-    u8 pointsFlashing;
+    bool8 destroyConfetti;
+    bool8 pointsFlashing;
     s16 barLength[CONTESTANT_COUNT];
     u8 numBarsUpdating;
 };
@@ -107,7 +107,7 @@ struct ContestMonResults {
     s32 relativeRound2Points;
     u32 barLengthPreliminary;
     u32 barLengthRound2;
-    u8 lostPoints;
+    bool8 lostPoints;
     u8 numStars;
     u8 numHearts;
 };
@@ -148,8 +148,8 @@ static void SpriteCB_TextBoxSlideOut(struct Sprite *sprite);
 static void ShowLinkResultsTextBox(const u8 *text);
 static void HideLinkResultsTextBox(void);
 static void LoadContestResultsTitleBarTilemaps(void);
-static u8 GetNumPreliminaryPoints(u8 monIndex, u8 capPoints);
-static s8 GetNumRound2Points(u8 monIndex, u8 capPoints);
+static u8 GetNumPreliminaryPoints(u8 monIndex, bool8 capPoints);
+static s8 GetNumRound2Points(u8 monIndex, bool8 capPoints);
 static void Task_DrawFinalStandingNumber(u8 taskId);
 void Task_HighlightWinnersBox(u8 taskId);
 static void Task_StartHighlightWinnersBox(u8 taskId);
@@ -160,7 +160,7 @@ static void SpriteCB_Confetti(struct Sprite *sprite);
 static void BounceMonIconInBox(u8 monIndex, u8 numFrames);
 static void Task_BounceMonIconInBox(u8 taskId);
 static void CalculateContestantsResultData(void);
-static void UpdateContestResultBars(u8 isRound2, u8 numUpdates);
+static void UpdateContestResultBars(bool8 isRound2, u8 numUpdates);
 void Task_UpdateContestResultBar(u8 taskId /*r12*/);
 static void Task_StartCommunication(u8 taskId);
 static void Task_StartCommunicateRngRS(u8 taskId);
@@ -1890,7 +1890,7 @@ static void LoadContestResultsTitleBarTilemaps(void)
 #endif
 
 // fakematching?
-static u8 GetNumPreliminaryPoints(u8 monIndex, u8 capPoints)
+static u8 GetNumPreliminaryPoints(u8 monIndex, bool8 capPoints)
 {
     u32 condition;
     u32 numStars;
@@ -1910,7 +1910,7 @@ static u8 GetNumPreliminaryPoints(u8 monIndex, u8 capPoints)
     return numStars;
 }
 
-static s8 GetNumRound2Points(u8 monIndex, u8 capPoints)
+static s8 GetNumRound2Points(u8 monIndex, bool8 capPoints)
 {
     u32 r4;
     u32 numHearts;
@@ -2298,7 +2298,7 @@ static void CalculateContestantsResultData(void)
 #define tDecreasing data[2]
 
 #ifdef NONMATCHING
-static void UpdateContestResultBars(u8 isRound2, u8 numUpdates)
+static void UpdateContestResultBars(bool8 isRound2, u8 numUpdates)
 {
     int i;
     u8 taskId;
@@ -2381,7 +2381,7 @@ static void UpdateContestResultBars(u8 isRound2, u8 numUpdates)
 #else
 // Assorted register differences
 NAKED
-static void UpdateContestResultBars(u8 isRound2, u8 numUpdates)
+static void UpdateContestResultBars(bool8 isRound2, u8 numUpdates)
 {
     asm_unified("\tpush {r4-r7,lr}\n"
                 "\tmov r7, r10\n"
