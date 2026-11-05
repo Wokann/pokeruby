@@ -347,14 +347,14 @@ void BattleAI_SetupAIData(void)
 #endif
 }
 
-u8 BattleAI_GetAIActionToUse(void)
+u8 BattleAI_ChooseMoveOrAction(void)
 {
     u8 currentMoveArray[MAX_MON_MOVES];
     u8 consideredMoveArray[MAX_MON_MOVES];
     u8 numOfBestMoves;
     s32 i;
 
-    sub_810745C();
+    RecordLastUsedMoveByTarget();
     while (AI_THINKING_STRUCT->aiFlags != 0)
     {
         if (AI_THINKING_STRUCT->aiFlags & 1)
@@ -438,7 +438,7 @@ static void BattleAI_DoAIProcessing(void)
     }
 }
 
-void sub_810745C(void)
+void RecordLastUsedMoveByTarget(void)
 {
     s32 i;
 
@@ -452,7 +452,7 @@ void sub_810745C(void)
     }
 }
 
-void unref_sub_81074A0(u8 battler)
+void ClearBattlerMoveHistory(u8 battler)
 {
     s32 i;
 
