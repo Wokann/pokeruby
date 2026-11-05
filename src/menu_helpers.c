@@ -18,7 +18,7 @@
 
 #define SCROLL_INDICATOR_PAL_TAG 6
 
-static void sub_80F9834(struct Sprite *sprite);
+static void SpriteCallback_ScrollIndicatorArrow(struct Sprite *sprite);
 
 static EWRAM_DATA u8 gVerticalScrollIndicatorIds[4] = {0};
 static EWRAM_DATA struct YesNoFuncTable sYesNo = {0};
@@ -102,7 +102,7 @@ static const struct SpriteTemplate gSpriteTemplate_83E59D0 =
     .anims = gSpriteAnimTable_83E5998,
     .images = gSpriteImageTable_83E59A0,
     .affineAnims = gDummySpriteAffineAnimTable,
-    .callback = sub_80F9834,
+    .callback = SpriteCallback_ScrollIndicatorArrow,
 };
 
 static const struct SpriteTemplate gSpriteTemplate_83E59E8 =
@@ -113,7 +113,7 @@ static const struct SpriteTemplate gSpriteTemplate_83E59E8 =
     .anims = gSpriteAnimTable_83E5998,
     .images = gSpriteImageTable_83E59B0,
     .affineAnims = gDummySpriteAffineAnimTable,
-    .callback = sub_80F9834,
+    .callback = SpriteCallback_ScrollIndicatorArrow,
 };
 
 static const struct SpriteTemplate gSpriteTemplate_83E5A00 =
@@ -485,7 +485,7 @@ void BuyMenuFreeMemory(void)
     FreeSpritePaletteByTag(SCROLL_INDICATOR_PAL_TAG);
 }
 
-static void sub_80F9834(struct Sprite *sprite)
+static void SpriteCallback_ScrollIndicatorArrow(struct Sprite *sprite)
 {
     if (sprite->data[1] == 0)
     {
@@ -527,7 +527,7 @@ void StartVerticalScrollIndicators(u8 id)
 {
     if (gVerticalScrollIndicatorIds[id] != SPRITE_NONE && id < ARRAY_COUNT(gVerticalScrollIndicatorIds))
     {
-        gSprites[gVerticalScrollIndicatorIds[id]].callback = sub_80F9834;
+        gSprites[gVerticalScrollIndicatorIds[id]].callback = SpriteCallback_ScrollIndicatorArrow;
     }
 }
 
