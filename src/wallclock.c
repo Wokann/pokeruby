@@ -14,14 +14,14 @@
 #include "trig.h"
 #include "wallclock.h"
 #include "constants/songs.h"
-static void WallClockMainCallback(void);
+static void CB2_WallClock(void);
 static void WallClockInit(void);
 static void Task_SetClock_WaitFadeIn(u8 taskId);
 static void Task_SetClock_HandleInput(u8 taskId);
-static void Task_SetClock3(u8 taskId);
-static void Task_SetClock4(u8 taskId);
+static void Task_SetClock_AskConfirm(u8 taskId);
+static void Task_SetClock_HandleConfirmInput(u8 taskId);
 static void Task_SetClock_Confirmed(u8 taskId);
-static void Task_SetClock6(u8 taskId);
+static void Task_SetClock_Exit(u8 taskId);
 static void Task_ViewClock_WaitFadeIn(u8 taskId);
 static void Task_ViewClock_HandleInput(u8 taskId);
 static void Task_ViewClock_FadeOut(u8 taskId);
@@ -609,7 +609,7 @@ static void WallClockInit(void)
     REG_IME = ime;
     REG_DISPSTAT |= DISPSTAT_VBLANK_INTR;
     SetVBlankCallback(VBlankCB_WallClock);
-    SetMainCallback2(WallClockMainCallback);
+    SetMainCallback2(CB2_WallClock);
     REG_BLDCNT = 0;
     REG_BLDALPHA = 0;
     REG_BLDY = 0;
@@ -714,7 +714,7 @@ void CB2_ViewWallClock(void)
     WallClockInit();
 }
 
-static void WallClockMainCallback(void)
+static void CB2_WallClock(void)
 {
     RunTasks();
     AnimateSprites();
@@ -744,7 +744,7 @@ static void Task_SetClock_HandleInput(u8 taskId)
         gTasks[taskId].tHourHandAngle = (gTasks[taskId].tHours % (HOURS_PER_DAY / 2)) * 30 + (gTasks[taskId].tMinutes / 10) * 5;
         if (JOY_NEW(A_BUTTON))
         {
-            gTasks[taskId].func = Task_SetClock3;
+            gTasks[taskId].func = Task_SetClock_AskConfirm;
             return;
         }
         else
@@ -773,18 +773,18 @@ static void Task_SetClock_HandleInput(u8 taskId)
 }
 
 //Ask player "Is this the correct time?"
-static void Task_SetClock3(u8 taskId)
+static void Task_SetClock_AskConfirm(u8 taskId)
 {
     Menu_DrawStdWindowFrame(2, 16, 27, 19);
     Menu_PrintText(gText_IsThisTheCorrectTime, 3, 17);
     Menu_DrawStdWindowFrame(23, 8, 29, 13);
     PrintMenuActionTextsAtPos(24, 9, 2, gMenuYesNoItems);
     InitMenu(0, 24, 9, 2, 1, 5);
-    gTasks[taskId].func = Task_SetClock4;
+    gTasks[taskId].func = Task_SetClock_HandleConfirmInput;
 }
 
 //Get menu selection
-static void Task_SetClock4(u8 taskId)
+static void Task_SetClock_HandleConfirmInput(u8 taskId)
 {
     switch (Menu_ProcessInputNoWrap_())
     {
@@ -807,10 +807,10 @@ static void Task_SetClock_Confirmed(u8 taskId)
 {
     RtcInitLocalTimeOffset(gTasks[taskId].tHours, gTasks[taskId].tMinutes);
     BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
-    gTasks[taskId].func = Task_SetClock6;
+    gTasks[taskId].func = Task_SetClock_Exit;
 }
 
-static void Task_SetClock6(u8 taskId)
+static void Task_SetClock_Exit(u8 taskId)
 {
     if (!gPaletteFade.active)
         SetMainCallback2(gMain.savedCallback);
