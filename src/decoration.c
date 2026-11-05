@@ -36,6 +36,7 @@
 #define NUM_DECORATION_FLAGS (FLAG_DECORATION_14 - FLAG_DECORATION_1 + 1)
 #define DECOR_MENU_PLACE 0
 #define DECOR_MENU_TOSS 1
+#define DECOR_MENU_TRADE 3
 #define DECOR_ITEMS_MENU_PLACE 0
 #define DECOR_ITEMS_MENU_PUT_AWAY 1
 
@@ -179,9 +180,9 @@ static const u8 *const sDecorationCategoryNames[] = {
 };
 
 static const struct MenuAction2 sDecorationMainMenuActions[] = {
-    {gText_Decorate, sub_80FF160},
-    {gText_PutAway, sub_8100A0C},
-    {gText_Toss2, sub_8101700},
+    {gText_Decorate, DecorationMenuAction_Decorate},
+    {gText_PutAway, DecorationMenuAction_PutAway},
+    {gText_Toss2, DecorationMenuAction_Toss},
     {gText_Exit, DecorationMenuAction_Cancel}
 };
 
@@ -192,14 +193,14 @@ static const u8 *const sSecretBasePCMenuItemDescriptions[] = {
     gText_GoBackPrevMenu
 };
 
-const struct YesNoFuncTable gUnknown_083EC634[] = {
-    {sub_80FF5BC, sub_80FF058},
-    {sub_81017A0, sub_80FF058},
-    {sub_81017A0, sub_80FF058},
-    {sub_8109D04, sub_80FF058}
+const struct YesNoFuncTable gSecretBasePC_SelectedDecorationActions[] = {
+    {DecorationItemsMenuAction_AttemptPlace, DecorationItemsMenuAction_Cancel},
+    {DecorationItemsMenuAction_AttemptToss, DecorationItemsMenuAction_Cancel},
+    {DecorationItemsMenuAction_AttemptToss, DecorationItemsMenuAction_Cancel},
+    {sub_8109D04, DecorationItemsMenuAction_Cancel}
 };
 
-void sub_80FE1DC(void)
+void AddDecorationActionsWindow(void)
 {
     sub_80FE2B4();
     Menu_DrawStdWindowFrame(0, 0, 10, 9);
@@ -211,14 +212,14 @@ static void InitDecorationActionsWindow(void)
 {
     sDecorationActionsCursorPos = 0;
     LockPlayerFieldControls();
-    sub_80FE1DC();
-    sub_80FE394();
+    AddDecorationActionsWindow();
+    PrintCurMainMenuDescription();
 }
 
 void DecorationPC(u8 taskId)
 {
     InitDecorationActionsWindow();
-    gTasks[taskId].func = Task_DecorationPCProcessMenuInput;
+    gTasks[taskId].func = HandleDecorationActionsMenuInput;
 }
 
 void DoSecretBaseDecorationMenu(u8 taskId)
@@ -249,7 +250,7 @@ void sub_80FE2B4(void)
     LoadPalette(&palettes[0], 0xd8, 2);
 }
 
-void Task_DecorationPCProcessMenuInput(u8 taskId)
+void HandleDecorationActionsMenuInput(u8 taskId)
 {
     if (!gPaletteFade.active)
     {
@@ -257,13 +258,13 @@ void Task_DecorationPCProcessMenuInput(u8 taskId)
         {
             PlaySE(SE_SELECT);
             sDecorationActionsCursorPos = Menu_MoveCursor(-1);
-            sub_80FE394();
+            PrintCurMainMenuDescription();
         }
         if (JOY_NEW(DPAD_DOWN))
         {
             PlaySE(SE_SELECT);
             sDecorationActionsCursorPos = Menu_MoveCursor(1);
-            sub_80FE394();
+            PrintCurMainMenuDescription();
         }
         if (JOY_NEW(A_BUTTON))
         {
@@ -277,7 +278,7 @@ void Task_DecorationPCProcessMenuInput(u8 taskId)
     }
 }
 
-void sub_80FE394(void)
+void PrintCurMainMenuDescription(void)
 {
     Menu_BlankWindowRect(2, 15, 27, 18);
     Menu_PrintText(sSecretBasePCMenuItemDescriptions[sDecorationActionsCursorPos], 2, 15);
@@ -299,19 +300,19 @@ void DecorationMenuAction_Cancel(u8 taskId)
     }
 }
 
-void sub_80FE418(u8 taskId)
+void ReturnToDecorationCategoriesAfterInvalidSelection(u8 taskId)
 {
-    sub_80FE5AC(taskId);
+    InitDecorationCategoriesWindow(taskId);
 }
 
-void sub_80FE428(u8 taskId)
+void ReturnToDecorationActionsAfterInvalidSelection(u8 taskId)
 {
     InitMenu(0, 1, 1, 4, sDecorationActionsCursorPos, 9);
-    sub_80FE394();
-    gTasks[taskId].func = Task_DecorationPCProcessMenuInput;
+    PrintCurMainMenuDescription();
+    gTasks[taskId].func = HandleDecorationActionsMenuInput;
 }
 
-void sub_80FE470(u8 category, u8 left, u8 top, u8 palIdx) // PrintDecorationCategorySelectionMenuString
+void PrintDecorationCategoryMenuItem(u8 category, u8 left, u8 top, u8 palIdx) // PrintDecorationCategorySelectionMenuString
 {
     u8 *strptr;
     u8 v0;
@@ -333,7 +334,7 @@ void sub_80FE470(u8 category, u8 left, u8 top, u8 palIdx) // PrintDecorationCate
     Menu_PrintText(gStringVar4, left, top);
 }
 
-void sub_80FE528(u8 taskId) // PrintDecorationCategorySelectionMenuStrings
+void PrintDecorationCategoryMenuItems(u8 taskId) // PrintDecorationCategorySelectionMenuStrings
 {
     u8 category;
     Menu_DrawStdWindowFrame(0, 0, 14, 19);
@@ -341,25 +342,25 @@ void sub_80FE528(u8 taskId) // PrintDecorationCategorySelectionMenuStrings
     {
         if (sDecorationContext.isPlayerRoom == TRUE && gTasks[taskId].tDecorationMenuCommand == DECOR_MENU_PLACE && category != DECORCAT_DOLL && category != DECORCAT_CUSHION)
         {
-            sub_80FE470(category, 1, 2 * category + 1, 13); // Selectable
+            PrintDecorationCategoryMenuItem(category, 1, 2 * category + 1, 13); // Selectable
         } else
         {
-            sub_80FE470(category, 1, 2 * category + 1, 255); // Unselectable
+            PrintDecorationCategoryMenuItem(category, 1, 2 * category + 1, 255); // Unselectable
         }
     }
     Menu_PrintText(gText_Exit, 1, 17);
 }
 
-void sub_80FE5AC(u8 taskId)
+void InitDecorationCategoriesWindow(u8 taskId)
 {
     Menu_DestroyCursor();
     Menu_EraseWindowRect(0, 0, 29, 19);
-    sub_80FE528(taskId);
+    PrintDecorationCategoryMenuItems(taskId);
     InitMenu(0, 1, 1, DECORCAT_COUNT + 1, sCurDecorationCategory, 13);
-    gTasks[taskId].func = sub_80FE604;
+    gTasks[taskId].func = HandleDecorationCategoriesMenuInput;
 }
 
-void sub_80FE604(u8 taskId)
+void HandleDecorationCategoriesMenuInput(u8 taskId)
 {
     if (!gPaletteFade.active)
     {
@@ -382,7 +383,7 @@ void sub_80FE604(u8 taskId)
                 {
                     CondenseDecorationsInCategory(sCurDecorationCategory);
                     gCurDecorationItems = gDecorationInventories[sCurDecorationCategory].items;
-                    sub_80FEF50(taskId);
+                    IdentifyOwnedDecorationsCurrentlyInUse(taskId);
                     ClearVerticalScrollIndicatorPalettes();
                     sub_80F9480(gUnknown_020388F7, 8);
                     LoadScrollIndicatorPalette();
@@ -391,52 +392,52 @@ void sub_80FE604(u8 taskId)
                 {
                     Menu_DestroyCursor();
                     Menu_EraseWindowRect(0, 0, 14, 19);
-                    DisplayItemMessageOnField(taskId, gText_NoDecorations, sub_80FE418, 0);
+                    DisplayItemMessageOnField(taskId, gText_NoDecorations, ReturnToDecorationCategoriesAfterInvalidSelection, 0);
                 }
             } else
             {
-                sub_80FE728(taskId);
+                ExitDecorationCategoriesMenu(taskId);
             }
         } else if (JOY_NEW(B_BUTTON))
         {
             PlaySE(SE_SELECT);
-            sub_80FE728(taskId);
+            ExitDecorationCategoriesMenu(taskId);
         }
     }
 }
 
-void sub_80FE728(u8 taskId)
+void ExitDecorationCategoriesMenu(u8 taskId)
 {
-    if (gTasks[taskId].tDecorationMenuCommand != 3)
+    if (gTasks[taskId].tDecorationMenuCommand != DECOR_MENU_TRADE)
     {
-        sub_80FE758(taskId);
+        ReturnToActionsMenuFromCategories(taskId);
     } else
     {
         sub_8109DAC(taskId);
     }
 }
 
-void sub_80FE758(u8 taskId)
+void ReturnToActionsMenuFromCategories(u8 taskId)
 {
     Menu_DestroyCursor();
     Menu_EraseWindowRect(0, 0, 14, 19);
     if (gTasks[taskId].tDecorationMenuCommand != 2)
     {
-        sub_80FE1DC();
+        AddDecorationActionsWindow();
         Menu_DisplayDialogueFrame();
-        sub_80FE394();
-        gTasks[taskId].func = Task_DecorationPCProcessMenuInput;
+        PrintCurMainMenuDescription();
+        gTasks[taskId].func = HandleDecorationActionsMenuInput;
     } else
     {
         Shop_RunExitSellMenuTask(taskId);
     }
 }
 
-void sub_80FE7A8(u8 taskId)
+void ShowDecorationCategoriesWindow(u8 taskId)
 {
-    gTasks[taskId].tDecorationMenuCommand = 3;
+    gTasks[taskId].tDecorationMenuCommand = DECOR_MENU_TRADE;
     sCurDecorationCategory = DECORCAT_DESK;
-    sub_80FE5AC(taskId);
+    InitDecorationCategoriesWindow(taskId);
 }
 
 void CopyDecorationCategoryName(u8 *dest, u8 category)
@@ -444,13 +445,13 @@ void CopyDecorationCategoryName(u8 *dest, u8 category)
     StringCopy(dest, sDecorationCategoryNames[category]);
 }
 
-void sub_80FE7EC(u8 taskId)
+void InitDecorationItemsWindow(u8 taskId)
 {
     Menu_DestroyCursor();
     Menu_EraseWindowRect(0, 0, 29, 19);
 
-    sub_80FEC94(taskId);
-    sub_80FECB8(sCurDecorationCategory);
+    AddDecorationItemsWindow(taskId);
+    ShowDecorationCategorySummaryWindow(sCurDecorationCategory);
 
 #if ENGLISH
     Menu_DrawStdWindowFrame(15, 12, 29, 19);
@@ -461,14 +462,14 @@ void sub_80FE7EC(u8 taskId)
     }
 #endif
 
-    sub_80FECE0(sDecorationsCursorPos + sDecorationsScrollOffset);
+    PrintDecorationItemDescription(sDecorationsCursorPos + sDecorationsScrollOffset);
     InitMenu(0, 1, 2, gUnknown_020388F3 + 1, sDecorationsCursorPos, 13);
 }
 
 static void ShowDecorationItemsWindow(u8 taskId)
 {
-    sub_80FE7EC(taskId);
-    gTasks[taskId].func = sub_80FE948;
+    InitDecorationItemsWindow(taskId);
+    gTasks[taskId].func = HandleDecorationItemsMenuInput;
 }
 
 void sub_80FE894(u8 taskId /*r8*/, s8 cursorVector /*r5*/, s8 bgVector /*r7*/)
@@ -485,7 +486,7 @@ void sub_80FE894(u8 taskId /*r8*/, s8 cursorVector /*r5*/, s8 bgVector /*r7*/)
     {
         v1 = sDecorationsScrollOffset;
         sDecorationsScrollOffset = v1 + bgVector;
-        sub_80FEABC(taskId, 1);
+        PrintDecorationItemMenuItems(taskId, 1);
     }
     if (sDecorationsCursorPos + sDecorationsScrollOffset != sNumOwnedDecorationsInCurCategory)
     {
@@ -493,14 +494,14 @@ void sub_80FE894(u8 taskId /*r8*/, s8 cursorVector /*r5*/, s8 bgVector /*r7*/)
         {
             Menu_DrawStdWindowFrame(15, 12, 29, 19);
         }
-        sub_80FECE0(sDecorationsCursorPos + sDecorationsScrollOffset);
+        PrintDecorationItemDescription(sDecorationsCursorPos + sDecorationsScrollOffset);
     } else
     {
         Menu_EraseWindowRect(15, 12, 29, 19);
     }
 }
 
-void sub_80FE948(u8 taskId)
+void HandleDecorationItemsMenuInput(u8 taskId)
 {
     if (!gPaletteFade.active)
     {
@@ -531,23 +532,23 @@ void sub_80FE948(u8 taskId)
             gCurDecorationIndex = sDecorationsCursorPos + sDecorationsScrollOffset;
             if (gCurDecorationIndex == sNumOwnedDecorationsInCurCategory)
             {
-                gUnknown_083EC634[gTasks[taskId].tDecorationMenuCommand].noFunc(taskId);
+                gSecretBasePC_SelectedDecorationActions[gTasks[taskId].tDecorationMenuCommand].noFunc(taskId);
             } else
             {
-                gUnknown_083EC634[gTasks[taskId].tDecorationMenuCommand].yesFunc(taskId);
+                gSecretBasePC_SelectedDecorationActions[gTasks[taskId].tDecorationMenuCommand].yesFunc(taskId);
             }
         } else if (JOY_NEW(B_BUTTON))
         {
             Menu_DestroyCursor();
             PlaySE(SE_SELECT);
-            gUnknown_083EC634[gTasks[taskId].tDecorationMenuCommand].noFunc(taskId);
+            gSecretBasePC_SelectedDecorationActions[gTasks[taskId].tDecorationMenuCommand].noFunc(taskId);
         }
     }
 }
 
 const u8 gUnknown_083EC65A[] = _("{PALETTE 13}{STR_VAR_1}");
 
-void sub_80FEABC(u8 taskId, u8 dummy1)
+void PrintDecorationItemMenuItems(u8 taskId, u8 dummy1)
 {
     u16 i;
     u16 j;
@@ -653,13 +654,13 @@ static const struct SpriteTemplate sDecorationSelectorSpriteTemplate = {
 
 static const struct SpritePalette sSpritePal_PlaceDecoration = {.data = (u16 *)&sPlaceDecorationGraphicsDataBuffer.palette, .tag = 3000};
 
-static const struct YesNoFuncTable sPlaceDecorationYesNoFunctions = {.yesFunc = sub_81000C4, .noFunc = sub_810065C};
+static const struct YesNoFuncTable sPlaceDecorationYesNoFunctions = {.yesFunc = PlaceDecoration, .noFunc = ContinueDecorating};
 
-static const struct YesNoFuncTable sCancelDecoratingYesNoFunctions = {.yesFunc = sub_810026C, .noFunc = sub_810065C};
+static const struct YesNoFuncTable sCancelDecoratingYesNoFunctions = {.yesFunc = CancelDecorating, .noFunc = ContinueDecorating};
 
 static const struct YesNoFuncTable sPlacePutAwayYesNoFunctions[] = {
-    {.yesFunc = AttemptPlaceDecoration, .noFunc = sub_80FFB08},
-    {.yesFunc = AttemptPutAwayDecoration, .noFunc = sub_8100FB4}
+    {.yesFunc = AttemptPlaceDecoration, .noFunc = AttemptCancelPlaceDecoration},
+    {.yesFunc = AttemptPutAwayDecoration, .noFunc = AttemptCancelPutAwayDecoration}
 };
 
 static const u8 sDecorationStandElevations[] = {4, 4, 4, 4, 0, 3, 3, 0};
@@ -670,9 +671,9 @@ static const u16 sBrendanPalette[] = INCBIN_U16("graphics/decorations/brendan.gb
 
 static const u16 sMayPalette[] = INCBIN_U16("graphics/decorations/may.gbapal");
 
-static const struct YesNoFuncTable sReturnDecorationYesNoFunctions = {.yesFunc = PutAwayDecoration, .noFunc = sub_8100EEC};
+static const struct YesNoFuncTable sReturnDecorationYesNoFunctions = {.yesFunc = PutAwayDecoration, .noFunc = ContinuePuttingAwayDecorations};
 
-static const struct YesNoFuncTable sStopPuttingAwayDecorationsYesNoFunctions = {.yesFunc = sub_8101590, .noFunc = sub_8100EEC};
+static const struct YesNoFuncTable sStopPuttingAwayDecorationsYesNoFunctions = {.yesFunc = StopPuttingAwayDecorations, .noFunc = ContinuePuttingAwayDecorations};
 
 static const u32 sDecorationPuttingAwayCursor[] = INCBIN_U32("graphics/decorations/put_away_cursor.4bpp");
 
@@ -705,27 +706,27 @@ static const struct SpriteTemplate sPuttingAwayCursorSpriteTemplate = {
     .callback = InitializeCameraSprite1
 };
 
-static const struct YesNoFuncTable sTossDecorationYesNoFunctions = {.yesFunc = sub_8101848, .noFunc = sub_80FED3C};
+static const struct YesNoFuncTable sTossDecorationYesNoFunctions = {.yesFunc = TossDecoration, .noFunc = DontTossDecoration};
 
-void sub_80FEC94(u8 taskId)
+void AddDecorationItemsWindow(u8 taskId)
 {
     Menu_DrawStdWindowFrame(0, 0, 14, 19);
-    sub_80FEABC(taskId, 0);
+    PrintDecorationItemMenuItems(taskId, 0);
 }
 
-void sub_80FECB8(u8 category)
+void ShowDecorationCategorySummaryWindow(u8 category)
 {
     Menu_DrawStdWindowFrame(15, 0, 29, 3);
-    sub_80FE470(category, 16, 1, 0xff);
+    PrintDecorationCategoryMenuItem(category, 16, 1, 0xff);
 }
 
 #if ENGLISH
-void sub_80FECE0(u8 itemIndex)
+void PrintDecorationItemDescription(u8 itemIndex)
 {
     sub_8072AB0(gDecorations[gCurDecorationItems[itemIndex]].description, 0x80, 0x68, 0x68, 0x30, 0x1);
 }
 #elif GERMAN
-int sub_80FECE0(u8 itemIndex)
+int PrintDecorationItemDescription(u8 itemIndex)
 {
     if (itemIndex == sNumOwnedDecorationsInCurCategory)
         return FALSE;
@@ -735,13 +736,13 @@ int sub_80FECE0(u8 itemIndex)
 }
 #endif
 
-void sub_80FED1C(void)
+void RemoveDecorationItemsOtherWindows(void)
 {
     Menu_EraseWindowRect(15, 0, 29, 3);
     Menu_EraseWindowRect(15, 12, 29, 19);
 }
 
-void sub_80FED3C(u8 taskId)
+void DontTossDecoration(u8 taskId)
 {
     LoadScrollIndicatorPalette();
     gTasks[taskId].func = ShowDecorationItemsWindow;
@@ -816,7 +817,7 @@ static void IdentifyOwnedDecorationsCurrentlyInUseInternal(u8 taskId)
     }
 }
 
-void sub_80FEF28(void)
+void InitDecorationItemsMenuLimits(void)
 {
     if (sNumOwnedDecorationsInCurCategory <= 7)
     {
@@ -827,10 +828,10 @@ void sub_80FEF28(void)
     }
 }
 
-void sub_80FEF50(u8 taskId)
+void IdentifyOwnedDecorationsCurrentlyInUse(u8 taskId)
 {
     IdentifyOwnedDecorationsCurrentlyInUseInternal(taskId);
-    sub_80FEF28();
+    InitDecorationItemsMenuLimits();
     sDecorationsCursorPos = 0;
     sDecorationsScrollOffset = 0;
 }
@@ -859,7 +860,7 @@ bool8 IsSelectedDecorInThePC(void)
     return TRUE;
 }
 
-void sub_80FEFF4(u8 taskId)
+void ReturnToDecorationItemsAfterInvalidSelection(u8 taskId)
 {
     if (JOY_NEW(A_BUTTON) || JOY_NEW(B_BUTTON))
     {
@@ -868,20 +869,20 @@ void sub_80FEFF4(u8 taskId)
     }
 }
 
-void sub_80FF034(u8 taskId)
+void ReinitDecorationCategoriesWindow(u8 taskId)
 {
     Menu_DestroyCursor();
     Menu_EraseWindowRect(0, 0, 14, 19);
-    sub_80FE5AC(taskId);
+    InitDecorationCategoriesWindow(taskId);
 }
 
-void sub_80FF058(u8 taskId)
+void DecorationItemsMenuAction_Cancel(u8 taskId)
 {
     sub_80F9520(gUnknown_020388F7, 8);
     DestroyVerticalScrollIndicator(SCROLL_ARROW_UP);
     DestroyVerticalScrollIndicator(SCROLL_ARROW_DOWN);
     BuyMenuFreeMemory();
-    gTasks[taskId].func = sub_80FF034;
+    gTasks[taskId].func = ReinitDecorationCategoriesWindow;
 }
 
 void sub_80FF098(u8 taskId)
@@ -893,7 +894,7 @@ void sub_80FF098(u8 taskId)
     }
     CondenseDecorationsInCategory(sCurDecorationCategory);
     IdentifyOwnedDecorationsCurrentlyInUseInternal(taskId);
-    sub_80FEF28();
+    InitDecorationItemsMenuLimits();
 }
 
 static void SetInitialPositions(u8 taskId)
@@ -909,16 +910,16 @@ static void WarpToInitialPosition(u8 taskId)
     SetWarpDestination(gSaveBlock1.location.mapGroup, gSaveBlock1.location.mapNum, WARP_ID_NONE, gTasks[taskId].tInitialX, gTasks[taskId].tInitialY);
     WarpIntoMap();
 }
-void sub_80FF160(u8 taskId)
+void DecorationMenuAction_Decorate(u8 taskId)
 {
     if (!GetNumOwnedDecorations())
     {
-        DisplayItemMessageOnField(taskId, gText_NoDecorations, sub_80FE428, 0);
+        DisplayItemMessageOnField(taskId, gText_NoDecorations, ReturnToDecorationActionsAfterInvalidSelection, 0);
     } else
     {
         gTasks[taskId].tDecorationMenuCommand = DECOR_MENU_PLACE;
         sCurDecorationCategory = DECORCAT_DESK;
-        sub_80FE5AC(taskId);
+        InitDecorationCategoriesWindow(taskId);
     }
 }
 
@@ -1058,24 +1059,24 @@ static bool8 HasDecorationSpace/*IsThereRoomForMoreDecorations*/(void)
     return FALSE;
 }
 
-void sub_80FF5BC(u8 taskId)
+void DecorationItemsMenuAction_AttemptPlace(u8 taskId)
 {
     if (sDecorationContext.isPlayerRoom == TRUE && sCurDecorationCategory != DECORCAT_DOLL && sCurDecorationCategory != DECORCAT_CUSHION)
     {
         sub_80FEF74();
-        sub_80FED1C();
-        DisplayItemMessageOnField(taskId, gText_CantPlaceInRoom, sub_80FEFF4, 0);
+        RemoveDecorationItemsOtherWindows();
+        DisplayItemMessageOnField(taskId, gText_CantPlaceInRoom, ReturnToDecorationItemsAfterInvalidSelection, 0);
     } else if (IsSelectedDecorInThePC() == TRUE)
     {
         if (HasDecorationSpace() == TRUE)
         {
             FadeScreen(FADE_TO_BLACK, 0);
             gTasks[taskId].tState = 0;
-            gTasks[taskId].func = sub_80FF6AC;
+            gTasks[taskId].func = Task_PlaceDecoration;
         } else
         {
             sub_80FEF74();
-            sub_80FED1C();
+            RemoveDecorationItemsOtherWindows();
             ConvertIntToDecimalStringN(gStringVar1, sDecorationContext.size, STR_CONV_MODE_RIGHT_ALIGN, 2);
             if (!sDecorationContext.isPlayerRoom)
             {
@@ -1084,17 +1085,17 @@ void sub_80FF5BC(u8 taskId)
             {
                 StringExpandPlaceholders(gStringVar4, gText_NoMoreDecorations2);
             }
-            DisplayItemMessageOnField(taskId, gStringVar4, sub_80FEFF4, 0);
+            DisplayItemMessageOnField(taskId, gStringVar4, ReturnToDecorationItemsAfterInvalidSelection, 0);
         }
     } else
     {
         sub_80FEF74();
-        sub_80FED1C();
-        DisplayItemMessageOnField(taskId, gText_InUseAlready, sub_80FEFF4, 0);
+        RemoveDecorationItemsOtherWindows();
+        DisplayItemMessageOnField(taskId, gText_InUseAlready, ReturnToDecorationItemsAfterInvalidSelection, 0);
     }
 }
 
-void sub_80FF6AC(u8 taskId)
+void Task_PlaceDecoration(u8 taskId)
 {
     switch (gTasks[taskId].tState)
     {
@@ -1122,7 +1123,7 @@ void sub_80FF6AC(u8 taskId)
             if (IsWeatherNotFadingIn() == TRUE)
             {
                 gTasks[taskId].tDecorationItemsMenuCommand = DECOR_ITEMS_MENU_PLACE;
-                sub_810065C(taskId);
+                ContinueDecorating(taskId);
             }
             break;
     }
@@ -1131,15 +1132,15 @@ void sub_80FF6AC(u8 taskId)
 void ConfigureCameraObjectForPlacingDecoration(struct PlaceDecorationGraphicsDataBuffer * data, u8 decoIdx)
 {
     sub_80FEF74();
-    sub_80FED1C();
-    sub_81006D0(data);
+    RemoveDecorationItemsOtherWindows();
+    ClearPlaceDecorationGraphicsDataBuffer(data);
     data->decoration = &gDecorations[decoIdx];
     if (gDecorations[decoIdx].permission != DECORPERM_SPRITE)
     {
         SetDecorSelectionMetatiles(data);
-        sub_8100930(data->decoration->shape);
+        SetDecorSelectionBoxOamAttributes(data->decoration->shape);
         SetDecorSelectionBoxTiles(data);
-        sub_810070C(data->palette, ((u16 *)gMapHeader.mapLayout->secondaryTileset->metatiles + NUM_TILES_PER_METATILE * data->decoration->tiles[0])[7] >> 12);
+        CopyPalette(data->palette, ((u16 *)gMapHeader.mapLayout->secondaryTileset->metatiles + NUM_TILES_PER_METATILE * data->decoration->tiles[0])[7] >> 12);
         LoadSpritePalette(&sSpritePal_PlaceDecoration);
         sDecor_CameraSpriteObjectIdx1 = gSprites[gFieldCamera.spriteId].data[0];
         gFieldCamera.spriteId = CreateSprite(&sDecorationSelectorSpriteTemplate, sDecorationMovementInfo[data->decoration->shape].cameraX,  sDecorationMovementInfo[data->decoration->shape].cameraY, 0);
@@ -1225,16 +1226,16 @@ static void AttemptPlaceDecoration(u8 taskId)
     gSprites[sDecor_CameraSpriteObjectIdx1].data[7] = 1;
     gSprites[sDecor_CameraSpriteObjectIdx2].data[7] = 1;
     ResetCursorMovement();
-    sub_8100038(taskId);
+    AttemptPlaceDecoration_(taskId);
 }
 
-void sub_80FFB08(u8 taskId)
+void AttemptCancelPlaceDecoration(u8 taskId)
 {
     gTasks[taskId].tButton = 0;
     gSprites[sDecor_CameraSpriteObjectIdx1].data[7] = 1;
     gSprites[sDecor_CameraSpriteObjectIdx2].data[7] = 1;
     ResetCursorMovement();
-    DisplayItemMessageOnField(taskId, gText_CancelDecorating, sub_8100248, 0);
+    DisplayItemMessageOnField(taskId, gText_CancelDecorating, CancelDecoratingPrompt, 0);
 }
 
 static bool8 IsSecretBaseTrainerSpot(u8 metatileBehavior, u16 layerType)
@@ -1403,11 +1404,11 @@ static bool8 CanPlaceDecoration(u8 taskId, const struct Decoration *decoration)
     return TRUE;
 }
 
-void sub_8100038(u8 taskId)
+void AttemptPlaceDecoration_(u8 taskId)
 {
     if (CanPlaceDecoration(taskId, &gDecorations[gCurDecorationItems[gCurDecorationIndex]]) == TRUE)
     {
-        DisplayItemMessageOnField(taskId, gText_PlaceItHere, sub_81000A0, 0);
+        DisplayItemMessageOnField(taskId, gText_PlaceItHere, PlaceDecorationPrompt, 0);
     } else
     {
         PlaySE(SE_FAILURE);
@@ -1415,13 +1416,13 @@ void sub_8100038(u8 taskId)
     }
 }
 
-void sub_81000A0(u8 taskId)
+void PlaceDecorationPrompt(u8 taskId)
 {
     DisplayYesNoMenu(20, 8, 1);
     DoYesNoFuncWithChoice(taskId, &sPlaceDecorationYesNoFunctions);
 }
 
-void sub_81000C4(u8 taskId)
+void PlaceDecoration(u8 taskId)
 {
     Menu_EraseWindowRect(0, 0, 29, 19);
     PlaceDecoration_(taskId);
@@ -1473,13 +1474,13 @@ static void PlaceDecoration_(u8 taskId)
     }
 }
 
-void sub_8100248(u8 taskId)
+void CancelDecoratingPrompt(u8 taskId)
 {
     DisplayYesNoMenu(20, 8, 1);
     DoYesNoFuncWithChoice(taskId, &sCancelDecoratingYesNoFunctions);
 }
 
-void sub_810026C(u8 taskId)
+void CancelDecorating(u8 taskId)
 {
     Menu_EraseWindowRect(0, 0, 29, 19);
     CancelDecorating_(taskId);
@@ -1507,27 +1508,27 @@ void c1_overworld_prev_quest(u8 taskId)
         case 1:
             FreePlayerSpritePalette();
             FreeSpritePaletteByTag(0xbb8);
-            gFieldCallback = &sub_8100364;
+            gFieldCallback = &FieldCB_InitDecorationItemsWindow;
             SetMainCallback2(CB2_ReturnToField);
             DestroyTask(taskId);
             break;
     }
 }
 
-void sub_8100334(u8 taskId)
+void Task_InitDecorationItemsWindow(u8 taskId)
 {
     if (IsWeatherNotFadingIn() == TRUE)
     {
-        gTasks[taskId].func = sub_80FE948;
+        gTasks[taskId].func = HandleDecorationItemsMenuInput;
     }
 }
 
-void sub_8100364(void)
+void FieldCB_InitDecorationItemsWindow(void)
 {
     LockPlayerFieldControls();
     LoadScrollIndicatorPalette();
     FadeInFromBlack();
-    sub_80FE7EC(CreateTask(sub_8100334, 8));
+    InitDecorationItemsWindow(CreateTask(Task_InitDecorationItemsWindow, 8));
 }
 
 static bool8 ApplyCursorMovement_IsInvalid(u8 taskId)
@@ -1634,7 +1635,7 @@ static void Task_SelectLocation(u8 taskId)
     }
 }
 
-void sub_810065C(u8 taskId)
+void ContinueDecorating(u8 taskId)
 {
     Menu_EraseWindowRect(0, 0, 29, 19);
     gSprites[sDecor_CameraSpriteObjectIdx1].data[7] = 0;
@@ -1646,11 +1647,11 @@ static void CantPlaceDecorationPrompt(u8 taskId)
 {
     if (JOY_NEW(A_BUTTON) || JOY_NEW(B_BUTTON))
     {
-        sub_810065C(taskId);
+        ContinueDecorating(taskId);
     }
 }
 
-void sub_81006D0(struct PlaceDecorationGraphicsDataBuffer *data)
+void ClearPlaceDecorationGraphicsDataBuffer(struct PlaceDecorationGraphicsDataBuffer *data)
 {
     u16 i;
     for (i=0; i<sizeof(data->image); i++)
@@ -1663,7 +1664,7 @@ void sub_81006D0(struct PlaceDecorationGraphicsDataBuffer *data)
     }
 }
 
-void sub_810070C(u16 *dest, u16 pal)
+void CopyPalette(u16 *dest, u16 pal)
 {
     u16 i;
     for (i=0; i<PLTT_SIZE_4BPP / sizeof(u16); i++)
@@ -1672,7 +1673,7 @@ void sub_810070C(u16 *dest, u16 pal)
     }
 }
 
-void sub_8100740(u8 *dest, u16 tile)
+void CopyTile(u8 *dest, u16 tile)
 {
     u8 buffer[TILE_SIZE_4BPP];
     u16 mode;
@@ -1725,10 +1726,10 @@ static void SetDecorSelectionBoxTiles(struct PlaceDecorationGraphicsDataBuffer *
 {
     u16 i;
     for (i=0; i<ARRAY_COUNT(data->tiles); i++)
-        sub_8100740(&data->image[i * TILE_SIZE_4BPP], data->tiles[i]);
+        CopyTile(&data->image[i * TILE_SIZE_4BPP], data->tiles[i]);
 }
 
-u16 sub_810089C(u16 tile)
+u16 GetMetatile(u16 tile)
 {
     return ((u16 *)gMapHeader.mapLayout->secondaryTileset->metatiles)[tile] & 0xfff;
 }
@@ -1740,11 +1741,11 @@ static void SetDecorSelectionMetatiles(struct PlaceDecorationGraphicsDataBuffer 
     shape = data->decoration->shape;
     for (i=0; i<sDecorTilemaps[shape].size; i++)
     {
-        data->tiles[sDecorTilemaps[shape].tiles[i]] = sub_810089C(data->decoration->tiles[sDecorTilemaps[shape].y[i]] * NUM_TILES_PER_METATILE + sDecorTilemaps[shape].x[i]);
+        data->tiles[sDecorTilemaps[shape].tiles[i]] = GetMetatile(data->decoration->tiles[sDecorTilemaps[shape].y[i]] * NUM_TILES_PER_METATILE + sDecorTilemaps[shape].x[i]);
     }
 }
 
-void sub_8100930(u8 decorShape)
+void SetDecorSelectionBoxOamAttributes(u8 decorShape)
 {
     sDecorSelectorOam.y = 0;
     sDecorSelectorOam.affineMode = ST_OAM_AFFINE_OFF;
@@ -1789,16 +1790,16 @@ static void InitializePuttingAwayCursorSprite2(struct Sprite *sprite)
     }
 }
 
-void sub_8100A0C(u8 taskId)
+void DecorationMenuAction_PutAway(u8 taskId)
 {
-    if (sub_8100D38(taskId) == TRUE)
+    if (HasDecorationsInUse(taskId) == TRUE)
     {
         FadeScreen(FADE_TO_BLACK, 0);
         gTasks[taskId].tState = 0;
-        gTasks[taskId].func = sub_8100E70;
+        gTasks[taskId].func = Task_ContinuePuttingAwayDecorations;
     } else
     {
-        DisplayItemMessageOnField(taskId, gText_NoDecorationsInUse, sub_80FE428, 0);
+        DisplayItemMessageOnField(taskId, gText_NoDecorationsInUse, ReturnToDecorationActionsAfterInvalidSelection, 0);
     }
 }
 
@@ -1844,7 +1845,7 @@ void GetObjectEventLocalIdByFlag(void)
     }
 }
 
-void sub_8100B6C(void)
+void ClearRearrangementNonSprites(void)
 {
     u8 i;
     u8 y;
@@ -1875,12 +1876,12 @@ void sub_8100B6C(void)
     }
 }
 
-void sub_8100C88(u8 taskId)
+void Task_PutAwayDecoration(u8 taskId)
 {
     switch (gTasks[taskId].tState)
     {
         case 0:
-            sub_8100B6C();
+            ClearRearrangementNonSprites();
             gTasks[taskId].tState = 1;
             break;
         case 1:
@@ -1908,7 +1909,7 @@ void sub_8100C88(u8 taskId)
     }
 }
 
-bool8 sub_8100D38(u8 taskId)
+bool8 HasDecorationsInUse(u8 taskId)
 {
     u16 i;
     for (i=0; i<sDecorationContext.size; i++)
@@ -1942,7 +1943,7 @@ void SetUpPuttingAwayDecorationPlayerAvatar(void)
     gSprites[sDecor_CameraSpriteObjectIdx1].oam.priority = 1;
 }
 
-void sub_8100E70(u8 taskId)
+void Task_ContinuePuttingAwayDecorations(u8 taskId)
 {
     s16 *data;
     data = gTasks[taskId].data;
@@ -1967,13 +1968,13 @@ void sub_8100E70(u8 taskId)
             if (IsWeatherNotFadingIn() == TRUE)
             {
                 tDecorationItemsMenuCommand = DECOR_ITEMS_MENU_PUT_AWAY;
-                sub_8100EEC(taskId);
+                ContinuePuttingAwayDecorations(taskId);
             }
             break;
     }
 }
 
-void sub_8100EEC(u8 taskId)
+void ContinuePuttingAwayDecorations(u8 taskId)
 {
     Menu_EraseWindowRect(0, 0, 29, 19);
     gSprites[sDecor_CameraSpriteObjectIdx1].data[7] = 0;
@@ -1989,26 +1990,26 @@ static void AttemptPutAwayDecoration(u8 taskId)
 {
     gTasks[taskId].tButton = 0;
     ResetCursorMovement();
-    sub_8101024(taskId);
+    AttemptPutAwayDecoration_(taskId);
 }
 
-void sub_8100FB4(u8 taskId)
+void AttemptCancelPutAwayDecoration(u8 taskId)
 {
     gTasks[taskId].tButton = 0;
     ResetCursorMovement();
     gSprites[sDecor_CameraSpriteObjectIdx1].invisible = FALSE;
     gSprites[sDecor_CameraSpriteObjectIdx1].callback = SpriteCallbackDummy;
-    DisplayItemMessageOnField(taskId, gText_StopPuttingAwayDecorations, sub_810156C, 0);
+    DisplayItemMessageOnField(taskId, gText_StopPuttingAwayDecorations, StopPuttingAwayDecorationsPrompt, 0);
 }
 
-void sub_8101024(u8 taskId)
+void AttemptPutAwayDecoration_(u8 taskId)
 {
     u8 metatileBehavior;
     s16 *data;
     AttemptMarkDecorUnderCursorForRemoval(taskId);
     if (sCurDecorSelectedInRearrangement != 0)
     {
-        DisplayItemMessageOnField(taskId, gText_ReturnDecorationToPC, sub_8101518, 0);
+        DisplayItemMessageOnField(taskId, gText_ReturnDecorationToPC, ReturnDecorationPrompt, 0);
     } else
     {
         data = gTasks[taskId].data;
@@ -2018,7 +2019,7 @@ void sub_8101024(u8 taskId)
         {
             gSprites[sDecor_CameraSpriteObjectIdx1].invisible = FALSE;
             gSprites[sDecor_CameraSpriteObjectIdx1].callback = SpriteCallbackDummy;
-            DisplayItemMessageOnField(taskId, gText_StopPuttingAwayDecorations, sub_810156C, 0);
+            DisplayItemMessageOnField(taskId, gText_StopPuttingAwayDecorations, StopPuttingAwayDecorationsPrompt, 0);
         } else
         {
             DisplayItemMessageOnField(taskId, gText_NoDecorationHere, ContinuePuttingAwayDecorationsPrompt, 0);
@@ -2030,7 +2031,7 @@ static void ContinuePuttingAwayDecorationsPrompt(u8 taskId)
 {
     if (JOY_NEW(A_BUTTON) || JOY_NEW(B_BUTTON))
     {
-        sub_8100EEC(taskId);
+        ContinuePuttingAwayDecorations(taskId);
     }
 }
 
@@ -2087,7 +2088,7 @@ static void SetCameraSpritePosition(u8 x, u8 y)
     gSprites[sDecor_CameraSpriteObjectIdx2].y = 0x48 + y * 16;
 }
 
-bool8 sub_8101200(u8 taskId, u8 idx, struct DecorRearrangementDataBuffer *data)
+bool8 DecorationIsUnderCursor(u8 taskId, u8 idx, struct DecorRearrangementDataBuffer *data)
 {
     u8 x;
     u8 y;
@@ -2136,7 +2137,7 @@ static bool8 AttemptMarkSpriteDecorUnderCursorForRemoval(u8 taskId)
             if (gDecorations[sDecorationContext.items[i]].permission == DECORPERM_SPRITE)
             {
                 SetDecorRearrangementShape(sDecorationContext.items[i], sDecorRearrangementDataBuffer);
-                if (sub_8101200(taskId, i, sDecorRearrangementDataBuffer) == TRUE)
+                if (DecorationIsUnderCursor(taskId, i, sDecorRearrangementDataBuffer) == TRUE)
                 {
                     sDecorRearrangementDataBuffer->idx = i;
                     SetDecorRearrangementFlagIdIfFlagUnset();
@@ -2186,7 +2187,7 @@ static void AttemptMarkDecorUnderCursorForRemoval(u8 taskId)
             if (var1 != DECOR_NONE)
             {
                 SetDecorRearrangementShape(var1, sDecorRearrangementDataBuffer);
-                if (sub_8101200(taskId, i, sDecorRearrangementDataBuffer) == TRUE)
+                if (DecorationIsUnderCursor(taskId, i, sDecorRearrangementDataBuffer) == TRUE)
                 {
                     sDecorRearrangementDataBuffer[0].idx = i;
                     sCurDecorSelectedInRearrangement++;
@@ -2206,7 +2207,7 @@ static void AttemptMarkDecorUnderCursorForRemoval(u8 taskId)
     }
 }
 
-void sub_8101518(u8 taskId)
+void ReturnDecorationPrompt(u8 taskId)
 {
     DisplayYesNoMenu(20, 8, 1);
     DoYesNoFuncWithChoice(taskId, &sReturnDecorationYesNoFunctions);
@@ -2216,16 +2217,16 @@ static void PutAwayDecoration(u8 taskId)
 {
     FadeScreen(FADE_TO_BLACK, 0);
     gTasks[taskId].tState = 0;
-    gTasks[taskId].func = sub_8100C88;
+    gTasks[taskId].func = Task_PutAwayDecoration;
 }
 
-void sub_810156C(u8 taskId)
+void StopPuttingAwayDecorationsPrompt(u8 taskId)
 {
     DisplayYesNoMenu(20, 8, 1);
     DoYesNoFuncWithChoice(taskId, &sStopPuttingAwayDecorationsYesNoFunctions);
 }
 
-void sub_8101590(u8 taskId)
+void StopPuttingAwayDecorations(u8 taskId)
 {
     Menu_EraseWindowRect(0, 0, 29, 19);
     StopPuttingAwayDecorations_(taskId);
@@ -2251,27 +2252,27 @@ static void Task_StopPuttingAwayDecorations(u8 taskId)
             break;
         case 1:
             FreePlayerSpritePalette();
-            gFieldCallback = sub_8101678;
+            gFieldCallback = FieldCB_StopPuttingAwayDecorations;
             SetMainCallback2(CB2_ReturnToField);
             DestroyTask(taskId);
             break;
     }
 }
 
-void sub_8101648(u8 taskId)
+void Task_ReinitializeDecorationMenuHandler(u8 taskId)
 {
     if (IsWeatherNotFadingIn() == TRUE)
     {
-        gTasks[taskId].func = Task_DecorationPCProcessMenuInput;
+        gTasks[taskId].func = HandleDecorationActionsMenuInput;
     }
 }
 
-void sub_8101678(void)
+void FieldCB_StopPuttingAwayDecorations(void)
 {
     FadeInFromBlack();
     Menu_DisplayDialogueFrame();
     InitDecorationActionsWindow();
-    CreateTask(sub_8101648, 8);
+    CreateTask(Task_ReinitializeDecorationMenuHandler, 8);
 }
 
 static void InitializeCameraSprite1(struct Sprite *sprite)
@@ -2302,16 +2303,16 @@ static void FreePlayerSpritePalette(void)
     FreeSpritePaletteByTag(PLACE_DECORATION_PLAYER_TAG);
 }
 
-void sub_8101700(u8 taskId)
+void DecorationMenuAction_Toss(u8 taskId)
 {
     if (!GetNumOwnedDecorations())
     {
-        DisplayItemMessageOnField(taskId, gText_NoDecorations, sub_80FE428, 0);
+        DisplayItemMessageOnField(taskId, gText_NoDecorations, ReturnToDecorationActionsAfterInvalidSelection, 0);
     } else
     {
         gTasks[taskId].tDecorationMenuCommand = DECOR_MENU_TOSS;
         sCurDecorationCategory = DECORCAT_DESK;
-        sub_80FE5AC(taskId);
+        InitDecorationCategoriesWindow(taskId);
     }
 }
 
@@ -2319,41 +2320,41 @@ void sub_8101750(u8 taskId)
 {
     if (!GetNumOwnedDecorations())
     {
-        DisplayItemMessageOnField(taskId, gText_NoDecorations, sub_80FE428, 0);
+        DisplayItemMessageOnField(taskId, gText_NoDecorations, ReturnToDecorationActionsAfterInvalidSelection, 0);
     } else
     {
         gTasks[taskId].tDecorationMenuCommand = 2;
         sCurDecorationCategory = DECORCAT_DESK;
-        sub_80FE5AC(taskId);
+        InitDecorationCategoriesWindow(taskId);
     }
 }
 
-void sub_81017A0(u8 taskId)
+void DecorationItemsMenuAction_AttemptToss(u8 taskId)
 {
     sub_80FEF74();
-    sub_80FED1C();
+    RemoveDecorationItemsOtherWindows();
     if (IsSelectedDecorInThePC() == TRUE)
     {
         StringCopy(gStringVar1, gDecorations[gCurDecorationItems[gCurDecorationIndex]].name);
         StringExpandPlaceholders(gStringVar4, gText_DecorationWillBeDiscarded);
-        DisplayItemMessageOnField(taskId, gStringVar4, sub_8101824, 0);
+        DisplayItemMessageOnField(taskId, gStringVar4, TossDecorationPrompt, 0);
     } else
     {
-        DisplayItemMessageOnField(taskId, gText_CantThrowAwayInUse, sub_80FEFF4, 0);
+        DisplayItemMessageOnField(taskId, gText_CantThrowAwayInUse, ReturnToDecorationItemsAfterInvalidSelection, 0);
     }
 }
 
-void sub_8101824(u8 taskId)
+void TossDecorationPrompt(u8 taskId)
 {
     DisplayYesNoMenu(20, 8, 1);
     DoYesNoFuncWithChoice(taskId, &sTossDecorationYesNoFunctions);
 }
 
-void sub_8101848(u8 taskId)
+void TossDecoration(u8 taskId)
 {
     Menu_EraseWindowRect(20, 8, 26, 14);
     sub_8109A30(gCurDecorationItems[gCurDecorationIndex]);
     gCurDecorationItems[gCurDecorationIndex] = DECOR_NONE;
     sub_80FF098(taskId);
-    DisplayItemMessageOnField(taskId, gText_DecorationThrownAway, sub_80FEFF4, 0);
+    DisplayItemMessageOnField(taskId, gText_DecorationThrownAway, ReturnToDecorationItemsAfterInvalidSelection, 0);
 }

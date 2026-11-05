@@ -208,7 +208,7 @@ void IsDecorationCategoryFull(void)
 
 void TraderShowDecorationMenu(void)
 {
-    CreateTask(sub_80FE7A8, 0);
+    CreateTask(ShowDecorationCategoriesWindow, 0);
 }
 
 void sub_8109D04(u8 taskId)
