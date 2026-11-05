@@ -10,7 +10,7 @@
 #include "task.h"
 #include "constants/field_effects.h"
 
-static void sub_810B5D8(void);
+static void FieldCallback_Dig(void);
 static void StartDigFieldEffect(void);
 
 bool8 SetUpFieldMove_Dig(void)
@@ -18,7 +18,7 @@ bool8 SetUpFieldMove_Dig(void)
     if (CanUseDigOrEscapeRopeOnCurMap() == TRUE)
     {
         gFieldCallback = FieldCallback_PrepareFadeInFromMenu;
-        gPostMenuFieldCallback = sub_810B5D8;
+        gPostMenuFieldCallback = FieldCallback_Dig;
         return TRUE;
     }
     else
@@ -27,7 +27,7 @@ bool8 SetUpFieldMove_Dig(void)
     }
 }
 
-static void sub_810B5D8(void)
+static void FieldCallback_Dig(void)
 {
     Overworld_ResetStateAfterDigEscRope();
     FieldEffectStart(FLDEFF_USE_DIG);
