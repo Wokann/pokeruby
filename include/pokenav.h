@@ -203,7 +203,7 @@ struct UnkPokenavStruct {
     /*0xD110*/ const u8 *trainerEyeDescriptionLines[4];
     /*0xD120*/ u8 fillerD114[0x18];
     /*0xD138*/ u8 unkD138[0x20];
-    /*0xD158*/ u16 unkD158;
+    /*0xD158*/ u16 numRegistered;
     /*0xD15A*/ s16 unkD15A;
     /*0xD15C*/ u16 unkD15C;
     /*0xD15E*/ u8 unkD15E;

@@ -84,7 +84,7 @@ struct UnknownPokenav0
     /* 0x9345 */ u8 fill9345[0x3b8b];
     /* 0xced0 */ u32 varCED0;
     /* 0xced4 */ u8 fillCED4[0x284];
-    /* 0xD158 */ u16 varD158;
+    /* 0xD158 */ u16 numRegistered;
     /* 0xD15A */ u8 fillD15A[0x8];
     /* 0xD162 */ u8 varD162;
 };
@@ -1556,7 +1556,7 @@ void HandleMainMenuInput()
 		break;
     case 6:
         sub_80F6C20();
-        if (gPokenavStructPtr->unkD158 != 0)
+        if (gPokenavStructPtr->numRegistered != 0)
         {
             PlaySE(SE_SELECT);
             sub_80EBDBC(&sub_80EE3D8);
