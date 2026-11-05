@@ -8,14 +8,14 @@ static void AnimMegahornHorn(struct Sprite *sprite);
 static void AnimLeechLifeNeedle(struct Sprite *sprite);
 static void AnimTranslateWebThread(struct Sprite *sprite);
 static void AnimStringWrap(struct Sprite *sprite);
-static void sub_80DCB38(struct Sprite *sprite);
+static void AnimSpiderWeb(struct Sprite *sprite);
 static void AnimTranslateStinger(struct Sprite *sprite);
 static void AnimMissileArc(struct Sprite *sprite);
 static void AnimTailGlowOrb(struct Sprite *sprite);
 static void AnimTranslateWebThread_Step(struct Sprite *sprite);
 static void AnimStringWrap_Step(struct Sprite *sprite);
-static void sub_80DCB5C(struct Sprite *sprite);
-static void sub_80DCBB4(struct Sprite *sprite);
+static void AnimSpiderWeb_Step(struct Sprite *sprite);
+static void AnimSpiderWeb_End(struct Sprite *sprite);
 static void AnimMissileArc_Step(struct Sprite *sprite);
 
 static const union AffineAnimCmd sAffineAnim_MegahornHorn_0[] =
@@ -132,7 +132,7 @@ const struct SpriteTemplate gSpiderWebSpriteTemplate =
     .anims = gDummySpriteAnimTable,
     .images = NULL,
     .affineAnims = sAffineAnims_SpiderWeb,
-    .callback = sub_80DCB38,
+    .callback = AnimSpiderWeb,
 };
 
 const struct SpriteTemplate gLinearStingerSpriteTemplate =
@@ -323,16 +323,16 @@ static void AnimStringWrap_Step(struct Sprite *sprite)
 }
 
 // used in Move_SPIDER_WEB
-static void sub_80DCB38(struct Sprite *sprite)
+static void AnimSpiderWeb(struct Sprite *sprite)
 {
     REG_BLDCNT = BLDCNT_TGT2_ALL | BLDCNT_EFFECT_BLEND;
     REG_BLDALPHA = BLDALPHA_BLEND(16, 0);
 
     sprite->data[0] = 16;
-    sprite->callback = sub_80DCB5C;
+    sprite->callback = AnimSpiderWeb_Step;
 }
 
-static void sub_80DCB5C(struct Sprite *sprite)
+static void AnimSpiderWeb_Step(struct Sprite *sprite)
 {
     if (sprite->data[2] < 20)
     {
@@ -346,12 +346,12 @@ static void sub_80DCB5C(struct Sprite *sprite)
         if (sprite->data[0] == 0)
         {
             sprite->invisible = TRUE;
-            sprite->callback = sub_80DCBB4;
+            sprite->callback = AnimSpiderWeb_End;
         }
     }
 }
 
-static void sub_80DCBB4(struct Sprite *sprite)
+static void AnimSpiderWeb_End(struct Sprite *sprite)
 {
     REG_BLDCNT = 0;
     REG_BLDALPHA = 0;
