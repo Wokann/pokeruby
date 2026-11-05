@@ -57,8 +57,8 @@ struct Shared1000
     u8 fillerC6[2];
     u16 unkC8[(0x148-0xC8)/16][8];
     struct UnknownEasyChatStruct1 unk148[(0x1A8-0x148)/12];
-    s8 unk1A8;
-    s8 unk1A9;
+    s8 keyboardRow;
+    s8 keyboardColumn;
     s8 unk1AA[0xB5-0xAA];
     s8 keyboardScrollOffset;
     s8 keyboardLastRow;
@@ -82,7 +82,7 @@ struct Shared1000
     u16 numUnlockedAlphabetWords[(0x78-0x42)/2];  //0x446C
     u16 unk4178[(0x41A4-0x4178)/2]; // unknown length
     const u8 *ecWordStrings[0x16][0x100];  //0x44CE in german
-    s8 unk99A4;
+    s8 wordSelectRow;
     s8 wordSelectColumn;
     s8 unk99A6[130];
     s8 unk9A28;
@@ -118,7 +118,7 @@ struct Shared1000
 extern struct Shared1000 *const gEasyChatStruct;
 
 void ShowEasyChatScreen(void);
-void sub_80E62A0(u8 type, u16 *words, void (*exitCallback)(void), u8 displayedPersonType);
+void DoEasyChatScreen(u8 type, u16 *words, void (*exitCallback)(void), u8 displayedPersonType);
 u16 GetRandomEasyChatWordFromGroup(u16 groupId);
 void InitializeEasyChatWordArray(u16 *words, u16 length);
 void InitEasyChatPhrases(void);

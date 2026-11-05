@@ -410,7 +410,7 @@ void sub_80E8534(void)
         gUnknown_020388AC = RECTCURSOR_ANIM_ON_BUTTON;
     else if (gEasyChatStruct->inAlphabetMode == 0)
         gUnknown_020388AC = RECTCURSOR_ANIM_ON_GROUP;
-    else if (gEasyChatStruct->unk1A8 == 0 && gEasyChatStruct->unk1A9 == NUM_ALPHABET_COLUMNS - 1)
+    else if (gEasyChatStruct->keyboardRow == 0 && gEasyChatStruct->keyboardColumn == NUM_ALPHABET_COLUMNS - 1)
         gUnknown_020388AC = RECTCURSOR_ANIM_ON_OTHERS;
     else
         gUnknown_020388AC = RECTCURSOR_ANIM_ON_LETTER;
@@ -459,8 +459,8 @@ void sub_80E85F8(struct Sprite *sprite)
         switch (sprite->data[2])
         {
         case RECTCURSOR_ANIM_ON_GROUP:
-            sprite->x = gEasyChatStruct->unk1A9 * 88 + 32;
-            sprite->y = (gEasyChatStruct->unk1A8 - gEasyChatStruct->keyboardScrollOffset) * 16 + 96;
+            sprite->x = gEasyChatStruct->keyboardColumn * 88 + 32;
+            sprite->y = (gEasyChatStruct->keyboardRow - gEasyChatStruct->keyboardScrollOffset) * 16 + 96;
             break;
         case RECTCURSOR_ANIM_ON_BUTTON:
 #if ENGLISH
@@ -468,15 +468,15 @@ void sub_80E85F8(struct Sprite *sprite)
 #else
             sprite->x = 214;
 #endif
-            sprite->y = gEasyChatStruct->unk1A8 * 16 + 96;
+            sprite->y = gEasyChatStruct->keyboardRow * 16 + 96;
             break;
         case RECTCURSOR_ANIM_ON_OTHERS:
             sprite->x = 151;
             sprite->y = 96;
             break;
         case RECTCURSOR_ANIM_ON_LETTER:
-            sprite->x = gUnknown_083DBCC4[gEasyChatStruct->unk1A8][gEasyChatStruct->unk1A9] * 8 + 31;
-            sprite->y = (gEasyChatStruct->unk1A8 - gEasyChatStruct->keyboardScrollOffset) * 16 + 96;
+            sprite->x = gUnknown_083DBCC4[gEasyChatStruct->keyboardRow][gEasyChatStruct->keyboardColumn] * 8 + 31;
+            sprite->y = (gEasyChatStruct->keyboardRow - gEasyChatStruct->keyboardScrollOffset) * 16 + 96;
             break;
         }
     }
@@ -548,7 +548,7 @@ void sub_80E8860(struct Sprite *sprite)
         if (gEasyChatStruct->unk1B9 != 0)
         {
             sprite->x = gEasyChatStruct->wordSelectColumn * 88 + 44;
-            sprite->y = (gEasyChatStruct->unk99A4 - gEasyChatStruct->wordSelectScrollOffset) * 16 + 96;
+            sprite->y = (gEasyChatStruct->wordSelectRow - gEasyChatStruct->wordSelectScrollOffset) * 16 + 96;
             sprite->x2 = -6;
             sprite->data[0] = 0;
         }
