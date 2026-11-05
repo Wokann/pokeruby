@@ -72,11 +72,11 @@ struct UnknownPokenav0
     /* 0x87D8 */ u8 conditionDataId;
     /* 0x87D9 */ u8 fill87D9[0x1];
     /* 0x87DA */ s16 var87DA;
-    /* 0x87DC */ s16 var87DC;
+    /* 0x87DC */ s16 currIndex;
     /* 0x87DE */ u8 fill87DE[0x4a];
     /* 0x8828 */ u8 playerPartyCount;
     /* 0x8829 */ u8 fill8829[0x07bf];
-    /* 0x8FE8 */ s8 var8fe8;
+    /* 0x8FE8 */ s8 hasAnyRibbons;
     /* 0x8FE9 */ u8 fill8FE9[0x16];
     /* 0x8FFF */ u8 var8fff[5];
     /* 0x9004 */ u8 fill9004[0x340];
@@ -547,7 +547,7 @@ const union AnimCmd *const gSpriteAnimTable_83E44D4[] =
     gSpriteAnim_83E44CC,
 };
 
-void sub_80F2BBC(struct Sprite *);
+void SpriteCB_MoveLeftHeader(struct Sprite *);
 
 const struct SpriteTemplate gSpriteTemplate_83E44E0 = 
 {
@@ -557,7 +557,7 @@ const struct SpriteTemplate gSpriteTemplate_83E44E0 =
     .anims = gSpriteAnimTable_83E44D4,
     .images = NULL,
     .affineAnims = gDummySpriteAffineAnimTable,
-    .callback = sub_80F2BBC,
+    .callback = SpriteCB_MoveLeftHeader,
 };
 
 const struct SpriteTemplate gSpriteTemplate_83E44F8 = 
@@ -568,7 +568,7 @@ const struct SpriteTemplate gSpriteTemplate_83E44F8 =
     .anims = gSpriteAnimTable_83E44D4,
     .images = NULL,
     .affineAnims = gDummySpriteAffineAnimTable,
-    .callback = sub_80F2BBC,
+    .callback = SpriteCB_MoveLeftHeader,
 };
 
 static const struct OamData sOamData_SubmenuLeftHeader =
@@ -614,7 +614,7 @@ const struct SpriteTemplate gSpriteTemplate_83E4530 =
     .anims = gSpriteAnimTable_83E4528,
     .images = NULL,
     .affineAnims = gDummySpriteAffineAnimTable,
-    .callback = sub_80F2BBC,
+    .callback = SpriteCB_MoveLeftHeader,
 };
 
 const struct SpriteTemplate gSpriteTemplate_83E4548 = 
@@ -625,7 +625,7 @@ const struct SpriteTemplate gSpriteTemplate_83E4548 =
     .anims = gSpriteAnimTable_83E4528,
     .images = NULL,
     .affineAnims = gDummySpriteAffineAnimTable,
-    .callback = sub_80F2BBC,
+    .callback = SpriteCB_MoveLeftHeader,
 };
 
 static const struct OamData sOam_ConditionMonPic =
@@ -1034,7 +1034,7 @@ static const struct OamData sSpinningPokenavSpriteOam =
     .affineParam = 0,
 };
 
-void sub_80F4138(struct Sprite *);
+void SpriteCB_SpinningPokenav(struct Sprite *);
 
 const struct SpriteTemplate gSpinningPokenavSpriteTemplate =
 {
@@ -1044,7 +1044,7 @@ const struct SpriteTemplate gSpinningPokenavSpriteTemplate =
     .anims = sSpinningPokenavAnimTable,
     .images = NULL,
     .affineAnims = gDummySpriteAffineAnimTable,
-    .callback = sub_80F4138,
+    .callback = SpriteCB_SpinningPokenav,
 };
 
 const struct SpritePalette gUnknown_083E4868 = {Palette_3E42D8, 18};
@@ -1286,7 +1286,7 @@ void CB2_Pokenav()
     BuildOamBuffer();
     RunTasks();
     UpdatePaletteFade();
-    sub_80F19FC();
+    PrintLandmarkNames();
 }
 
 void sub_80EBDBC(void (*func)(void))
@@ -1311,7 +1311,7 @@ void OpenPokenavMenuInitial()
         gPokenavStructPtr->unk304++;
         // fall through
     case 2:
-        if (!sub_80F4024())
+        if (!InitPokenavMainMenuResources())
 			gPokenavStructPtr->unk304++;
         break;
     case 3:
@@ -1342,7 +1342,7 @@ void OpenPokenavMenuInitial()
         gPokenavStructPtr->unk304++;
 		// fall through
     case 9:
-        if (!sub_80F1BC8(0))
+        if (!CreateMenuOptionSprites(0))
 			gPokenavStructPtr->unk304++;
         break;
     case 10:
@@ -1370,13 +1370,13 @@ void OpenPokenavMenuInitial()
 			gPokenavStructPtr->unk304++;
         break;
     case 16:
-        sub_80F1DF0();
+        StartOptionAnimations_Enter();
         gPokenavStructPtr->unk304++;
         break;
     case 17:
         if (!sub_80F1E50())
         {
-            sub_80EF428(0, 0);
+            PrintCurrentOptionDescription(0, 0);
             sub_80EBDBC(&HandleMainMenuInput);
 #if DEBUG
 			if (gLinkOpen == TRUE)
@@ -1415,7 +1415,7 @@ void OpenPokenavMenuNotInitial()
         gPokenavStructPtr->unk304++;
         // fall through
     case 4:
-        if (!sub_80F1BC8(0))
+        if (!CreateMenuOptionSprites(0))
 			gPokenavStructPtr->unk304++;
         break;
     case 5:
@@ -1448,13 +1448,13 @@ void OpenPokenavMenuNotInitial()
 			gPokenavStructPtr->unk304++;
         break;
     case 12:
-        sub_80F1DF0();
+        StartOptionAnimations_Enter();
         gPokenavStructPtr->unk304++;
         break;
     case 13:
         if (!sub_80F1E50())
         {
-            sub_80EF428(0, gPokenavStructPtr->cursorPos);
+            PrintCurrentOptionDescription(0, gPokenavStructPtr->cursorPos);
 			sub_80EBDBC(&HandleMainMenuInput);
 #if DEBUG
 			if (gLinkOpen == TRUE)
@@ -1470,7 +1470,7 @@ void ReturnToMainMenu()
     switch (gPokenavStructPtr->unk304)
     {
     case 0:
-        sub_80F2D04(1);
+        HideMainOrSubMenuLeftHeader(1);
         sub_80EE9C0(0, gPokenavStructPtr->unk6DDC, 0);
         gPokenavStructPtr->unk304++;
         break;
@@ -1491,7 +1491,7 @@ void HandleMainMenuInput()
         if (sub_80EEC10() != 0)
         {
             PlaySE(SE_SELECT);
-            sub_80EF428(0, gPokenavStructPtr->cursorPos);
+            PrintCurrentOptionDescription(0, gPokenavStructPtr->cursorPos);
             sub_80EED9C();
         }
         else
@@ -1541,7 +1541,7 @@ void HandleMainMenuInput()
     case 4:
         if (!Overworld_IsRecvQueueAtMax())
         {
-			if (gPokenavStructPtr->unk8FE8 != 0)
+			if (gPokenavStructPtr->hasAnyRibbons != 0)
 			{
 				PlaySE(SE_SELECT);
 				sub_80EBDBC(&OpenRibbonsMonList);
@@ -1549,7 +1549,7 @@ void HandleMainMenuInput()
 			else
 			{
 				PlaySE(SE_FAILURE);
-				sub_80EF428(0, 5);
+				PrintCurrentOptionDescription(0, 5);
 				gPokenavStructPtr->unk304 = 0xFF;
 			}
 		}
@@ -1564,7 +1564,7 @@ void HandleMainMenuInput()
         else
         {
             PlaySE(SE_FAILURE);
-            sub_80EF428(0, 6);
+            PrintCurrentOptionDescription(0, 6);
             gPokenavStructPtr->unk304 = 0xFF;
         }
         break;
@@ -1572,13 +1572,13 @@ void HandleMainMenuInput()
         if ((var1 = sub_80EEC10()) != 0)
         {
             PlaySE(SE_SELECT);
-            sub_80EF428(0, gPokenavStructPtr->cursorPos);
+            PrintCurrentOptionDescription(0, gPokenavStructPtr->cursorPos);
             gPokenavStructPtr->unk304 = 0;
             sub_80EED9C();
         }
         else if (JOY_NEW(A_BUTTON | B_BUTTON))
 		{
-			sub_80EF428(0, gPokenavStructPtr->cursorPos);
+			PrintCurrentOptionDescription(0, gPokenavStructPtr->cursorPos);
 			gPokenavStructPtr->unk304 = var1;
 		}
         break;
@@ -1592,8 +1592,8 @@ void OpenPokenavRegionMap()
     switch (gPokenavStructPtr->unk304)
     {
     case 0:
-        sub_80F1E84();
-        sub_80F2D04(0);
+        StartOptionAnimations_Exit();
+        HideMainOrSubMenuLeftHeader(0);
         gPokenavStructPtr->unk304++;
         break;
     case 1:
@@ -1603,7 +1603,7 @@ void OpenPokenavRegionMap()
                 textId = 0x7;
             else
 				textId = 0x8;
-            sub_80EEFBC(textId);
+            PrintHelpBarText(textId);
             gPokenavStructPtr->unk304++;
         }
         break;
@@ -1685,7 +1685,7 @@ void HandleRegionMapInput()
             sub_80EED9C();
             break;
         case MAP_INPUT_MOVE_END:
-            sub_80EF9F8();
+            UpdateMapSecInfoWindow();
             break;
         case MAP_INPUT_A_BUTTON:
             PlaySE(SE_SELECT);
@@ -1738,7 +1738,7 @@ void HandleRegionMapInput()
         if (!gPaletteFade.active)
         {
 			sub_80F2DF4();
-			sub_80F2D04(0x4);
+			HideMainOrSubMenuLeftHeader(0x4);
 			gSaveBlock2.regionMapZoom = (gPokenavStructPtr->regionMap.zoomed == 1) ? 1 : 0;
 			sub_80EBDBC(&OpenPokenavMenuNotInitial);
 		}
@@ -1755,7 +1755,7 @@ void sub_80EC81C()
     switch (gPokenavStructPtr->unk304)
     {
     case 0:
-        sub_80F2D04(0);
+        HideMainOrSubMenuLeftHeader(0);
         sub_80EE9C0(1, 0, 1);
         gPokenavStructPtr->unk304++;
         break;
@@ -1774,7 +1774,7 @@ void HandleConditionMenuInput()
         if (UpdateMenuCursorPos())
         {
             PlaySE(SE_SELECT);
-            sub_80EF428(1, gPokenavStructPtr->cursorPos);
+            PrintCurrentOptionDescription(1, gPokenavStructPtr->cursorPos);
             sub_80EED9C();
         }
         else if (JOY_NEW(A_BUTTON))
@@ -1803,7 +1803,7 @@ void HandleConditionMenuInput()
         }
         break;
     case 1:
-        if (!sub_80F1E6C())
+        if (!AreMenuOptionSpritesMoving())
 			sub_80EBDBC(&ReturnToMainMenu);
 		break;
     }
@@ -1829,7 +1829,7 @@ void ReturnToConditionMenu()
     switch (gPokenavStructPtr->unk304)
     {
     case 0:
-        sub_80F2D04(5);
+        HideMainOrSubMenuLeftHeader(5);
         sub_80EE9C0(1, gPokenavStructPtr->unk6DF0, 0xC);
         gPokenavStructPtr->unk304++;
         break;
@@ -1837,7 +1837,7 @@ void ReturnToConditionMenu()
         if (!sub_80EEA0C())
         {
 			sub_80EBDBC(&HandleConditionMenuInput);
-			sub_80EF428(1, gPokenavStructPtr->cursorPos);
+			PrintCurrentOptionDescription(1, gPokenavStructPtr->cursorPos);
 		}
 		break;
     }
@@ -1869,7 +1869,7 @@ void sub_80ECA10()
         sub_80F1B8C(1);
         gPokenavStructPtr->unk304++;
     case 4:
-        if (!sub_80F1BC8(1))
+        if (!CreateMenuOptionSprites(1))
 			gPokenavStructPtr->unk304++;
         break;
     case 5:
@@ -1902,13 +1902,13 @@ void sub_80ECA10()
 			gPokenavStructPtr->unk304++;
         break;
     case 12:
-        sub_80F1DF0();
+        StartOptionAnimations_Enter();
         gPokenavStructPtr->unk304++;
         break;
     case 13:
         if (!sub_80F1E50())
         {
-			sub_80EF428(1, gPokenavStructPtr->cursorPos);
+			PrintCurrentOptionDescription(1, gPokenavStructPtr->cursorPos);
 			sub_80EBDBC(&HandleConditionMenuInput);
 #if DEBUG
 			if (gLinkOpen == TRUE)
@@ -1927,7 +1927,7 @@ void HandleConditionSearchMenuInput()
         if (UpdateMenuCursorPos())
         {
             PlaySE(SE_SELECT);
-            sub_80EF428(2, gPokenavStructPtr->cursorPos);
+            PrintCurrentOptionDescription(2, gPokenavStructPtr->cursorPos);
             sub_80EED9C();
         }
         else if (JOY_NEW(A_BUTTON))
@@ -1967,7 +1967,7 @@ void HandleConditionSearchMenuInput()
         }
         break;
     case 1:
-        if (!sub_80F1E6C())
+        if (!AreMenuOptionSpritesMoving())
 			sub_80EBDBC(&ReturnToConditionMenu);
         break;
     }
@@ -1994,7 +1994,7 @@ void sub_80ECD80()
         break;
     case 3:
         sub_80EED1C();
-        sub_80F3130();
+        DestroyListArrows();
         gPokenavStructPtr->unk304++;
         break;
     case 4:
@@ -2024,7 +2024,7 @@ void sub_80ECD80()
         gPokenavStructPtr->unk304++;
         // fall through
     case 10:
-        if (!sub_80F1BC8(2))
+        if (!CreateMenuOptionSprites(2))
 			gPokenavStructPtr->unk304++;
         break;
     case 11:
@@ -2066,14 +2066,14 @@ void sub_80ECD80()
     case 19:
         if (!sub_80F2CBC(0x5))
         {
-			sub_80F1DF0();
+			StartOptionAnimations_Enter();
 			gPokenavStructPtr->unk304++;
 		}
         break;
     case 20:
         if (!sub_80F1E50())
 		{
-			sub_80EF428(2, gPokenavStructPtr->cursorPos);
+			PrintCurrentOptionDescription(2, gPokenavStructPtr->cursorPos);
 			sub_80EBDBC(&HandleConditionSearchMenuInput);
 #if DEBUG
 			if (gLinkOpen == TRUE)
@@ -2089,15 +2089,15 @@ void OpenConditionSearchResults()
     switch (gPokenavStructPtr->unk304)
     {
     case 0:
-        sub_80F1E84();
-        sub_80F2D04(0x1);
-        sub_80F2D04(0x5);
+        StartOptionAnimations_Exit();
+        HideMainOrSubMenuLeftHeader(0x1);
+        HideMainOrSubMenuLeftHeader(0x5);
         gPokenavStructPtr->unk304++;
         break;
     case 1:
         if (!sub_80F1F10())
         {
-			sub_80EEFBC(0);
+			PrintHelpBarText(0);
 			gPokenavStructPtr->unk304++;
 		}
         break;
@@ -2148,7 +2148,7 @@ void OpenConditionSearchResults()
 			gPokenavStructPtr->unk304++;
         break;
     case 11:
-        sub_80F3008(0);
+        CreateListArrowSprites(0);
         gPokenavStructPtr->unk304++;
         break;
     case 12:
@@ -2263,7 +2263,7 @@ void OpenConditionSearchListFromGraph()
         gPokenavStructPtr->unk304++;
         break;
     case 2:
-        sub_80EEFBC(0);
+        PrintHelpBarText(0);
         gPokenavStructPtr->unk304++;
         break;
     case 3:
@@ -2279,7 +2279,7 @@ void OpenConditionSearchListFromGraph()
 			gPokenavStructPtr->unk304++;
         break;
     case 6:
-        sub_80F3008(0);
+        CreateListArrowSprites(0);
         BeginNormalPaletteFade(gPokenavStructPtr->palettes, -1, 16, 0, RGB_BLACK);
         SetVBlankCallback(&VBlankCB_Pokenav);
         gPokenavStructPtr->unk304++;
@@ -2312,7 +2312,7 @@ void PokenavCallback_Init_ConditionGraph_Search()
         {
 			SetVBlankCallback(NULL);
 			sub_80EED0C();
-			sub_80F3130();
+			DestroyListArrows();
 			gPokenavStructPtr->unk304++;
 		}
         break;
@@ -2321,7 +2321,7 @@ void PokenavCallback_Init_ConditionGraph_Search()
 			gPokenavStructPtr->unk304++;
         break;
     case 3:
-        sub_80F4CF0();
+        InitSearchResultsConditionList();
         gPokenavStructPtr->unk304++;
         break;
     case 4:
@@ -2334,7 +2334,7 @@ void PokenavCallback_Init_ConditionGraph_Search()
         break;
     case 6:
         sub_80F35B4();
-        sub_80EEFBC(0x2);
+        PrintHelpBarText(0x2);
         BeginNormalPaletteFade(gPokenavStructPtr->palettes, -1, 16, 0, RGB_BLACK);
         SetVBlankCallback(VBlankCB_PokenavConditionGraph);
         gPokenavStructPtr->unk304++;
@@ -2359,14 +2359,14 @@ void PokenavCallback_Init_ConditionGraph_Party()
     switch (gPokenavStructPtr->unk304)
     {
     case 0:
-        sub_80F1E84();
-        sub_80F2D04(0x1);
+        StartOptionAnimations_Exit();
+        HideMainOrSubMenuLeftHeader(0x1);
         gPokenavStructPtr->unk304++;
         break;
     case 1:
         if (!sub_80F1F10())
         {
-			sub_80EEFBC(0x1);
+			PrintHelpBarText(0x1);
 			gPokenavStructPtr->unk304++;
 		}
         break;
@@ -2393,7 +2393,7 @@ void PokenavCallback_Init_ConditionGraph_Party()
         break;
     case 5:
         gPokenavStructPtr->unkD162 = 0x2;
-        sub_80F4BD0();
+        InitPartyConditionListParameters();
         gPokenavStructPtr->unk304++;
         break;
     case 6:
@@ -2489,11 +2489,11 @@ void sub_80ED858(void)
         {
             if (gPokenavStructPtr->unk87CB && (
                 gPokenavStructPtr->inSearchMode == 0
-                || gPokenavStructPtr->unk87DC != 0
+                || gPokenavStructPtr->currIndex != 0
             ))
             {
                 PlaySE(SE_SELECT);
-                sub_80F5060(1);
+                UpdateSelection(1);
                 DestroyConditionSparkleSprites();
                 gPokenavStructPtr->unk304 = 5;
                 break;
@@ -2503,11 +2503,11 @@ void sub_80ED858(void)
         {
             if (gPokenavStructPtr->unk87CB && (
                 gPokenavStructPtr->inSearchMode == 0
-                || gPokenavStructPtr->unk87DC < gPokenavStructPtr->unk8774
+                || gPokenavStructPtr->currIndex < gPokenavStructPtr->unk8774
             ))
             {
                 PlaySE(SE_SELECT);
-                sub_80F5060(0);
+                UpdateSelection(0);
                 DestroyConditionSparkleSprites();
                 gPokenavStructPtr->unk304 = 5;
                 break;
@@ -2525,7 +2525,7 @@ void sub_80ED858(void)
         {
             if (gPokenavStructPtr->inSearchMode == 0)
             {
-                if (gPokenavStructPtr->unk87DC == gPokenavStructPtr->unk87DA - 1)
+                if (gPokenavStructPtr->currIndex == gPokenavStructPtr->unk87DA - 1)
                 {
                     PlaySE(SE_SELECT);
                     gPokenavStructPtr->unk304 = 9;
@@ -2554,14 +2554,14 @@ void sub_80ED858(void)
             gPokenavStructPtr->unk304 = 4;
         break;
     case 7:
-        sub_80EEFBC(3);
+        PrintHelpBarText(3);
         sub_80F3668();
         gPokenavStructPtr->unk304 = 8;
         break;
     case 8:
         if (!HandleMonMarkingsMenuInput())
         {
-            sub_80EEFBC(2);
+            PrintHelpBarText(2);
             sub_80F3698();
             gPokenavStructPtr->unk304 = 4;
         }
@@ -2609,14 +2609,14 @@ void OpenRibbonsMonList()
     switch (gPokenavStructPtr->unk304)
     {
     case 0:
-        sub_80F1E84();
-        sub_80F2D04(0);
+        StartOptionAnimations_Exit();
+        HideMainOrSubMenuLeftHeader(0);
         gPokenavStructPtr->unk304++;
         break;
     case 1:
         if (!sub_80F1F10())
         {
-			sub_80EEFBC(0x4);
+			PrintHelpBarText(0x4);
 			gPokenavStructPtr->unk304++;
 		}
         break;
@@ -2672,7 +2672,7 @@ void OpenRibbonsMonList()
 			gPokenavStructPtr->unk304++;
         break;
     case 13:
-        sub_80F3008(0x1);
+        CreateListArrowSprites(0x1);
         gPokenavStructPtr->unk304++;
         break;
     case 14:
@@ -2760,7 +2760,7 @@ void RibbonsMonMenu_ReturnToMainMenu()
     case 1:
         if (!gPaletteFade.active)
         {
-			sub_80F3130();
+			DestroyListArrows();
 			sub_80F2D6C(0x2);
 			gPokenavStructPtr->unk304++;
 		}
@@ -2785,12 +2785,12 @@ void OpenRibbonsSummaryMenu()
         {
 			SetVBlankCallback(NULL);
 			sub_80EED0C();
-			sub_80F3130();
+			DestroyListArrows();
 			gPokenavStructPtr->unk304++;
 		}
         break;
     case 2:
-        sub_80F66E0();
+        GetMonRibbons();
         sub_80EEE08();
         gPokenavStructPtr->unk304++;
         break;
@@ -2799,7 +2799,7 @@ void OpenRibbonsSummaryMenu()
 			gPokenavStructPtr->unk304++;
         break;
     case 4:
-        sub_80EEFBC(0x5);
+        PrintHelpBarText(0x5);
         sub_80F38B8();
         gPokenavStructPtr->unk304++;
     case 5:
@@ -2839,17 +2839,17 @@ void RibbonsSummaryHandleInput()
     switch (gPokenavStructPtr->unk304)
     {
     case 0:
-        sub_80F15A8();
+        PrintCurrentMonRibbonCount();
         gPokenavStructPtr->unk304++;
         break;
     case 1:
-        if (JOY_REPEAT(DPAD_UP) && (gPokenavStructPtr->unk87DC))
+        if (JOY_REPEAT(DPAD_UP) && (gPokenavStructPtr->currIndex))
         {
 			PlaySE(SE_SELECT);
 			sub_80F6A4C(-1);
 			gPokenavStructPtr->unk304++;
         }
-		else if (JOY_REPEAT(DPAD_DOWN) && gPokenavStructPtr->unk87DC < gPokenavStructPtr->unk8774)
+		else if (JOY_REPEAT(DPAD_DOWN) && gPokenavStructPtr->currIndex < gPokenavStructPtr->unk8774)
 		{
             PlaySE(SE_SELECT);
             sub_80F6A4C(1);
@@ -2858,7 +2858,7 @@ void RibbonsSummaryHandleInput()
         else if (JOY_NEW(A_BUTTON))
         {
             PlaySE(SE_SELECT);
-            sub_80EEFBC(0xB);
+            PrintHelpBarText(0xB);
             gPokenavStructPtr->unk304 = 0x4;
         }
         else if (JOY_NEW(B_BUTTON))
@@ -2876,13 +2876,13 @@ void RibbonsSummaryHandleInput()
 			gPokenavStructPtr->unk304 = 0;
         break;
     case 4:
-        sub_80F3B00();
+        UpdateAndZoomInSelectedRibbon();
         gPokenavStructPtr->unk304++;
         break;
     case 5:
-        if (!sub_80F3B58())
+        if (!IsRibbonAnimating())
 		{
-			sub_80F1494();
+			PrintRibbonNameAndDescription();
 			gPokenavStructPtr->unk304++;
 			sub_80EED9C();
 		}
@@ -2892,7 +2892,7 @@ void RibbonsSummaryHandleInput()
         {
         case 1:
             PlaySE(SE_SELECT);
-            sub_80F3B94();
+            ZoomOutSelectedRibbon();
             gPokenavStructPtr->unk304 = 0x7;
             return;
         default:
@@ -2900,7 +2900,7 @@ void RibbonsSummaryHandleInput()
             if (JOY_NEW(B_BUTTON))
             {
                 PlaySE(SE_SELECT);
-                sub_80F3B94();
+                ZoomOutSelectedRibbon();
                 gPokenavStructPtr->unk304 = 0x8;
             }
             break;
@@ -2913,7 +2913,7 @@ void RibbonsSummaryHandleInput()
     case 8:
         if (!sub_80F3BD4())
 		{
-			sub_80EEFBC(0x5);
+			PrintHelpBarText(0x5);
 			gPokenavStructPtr->unk304 = 0;
 		}
         break;
@@ -2951,8 +2951,8 @@ void OpenRibbonsMonListFromRibbonsSummary()
 			gPokenavStructPtr->unk304++;
         break;
     case 4:
-        sub_80EEFBC(0x4);
-        sub_80F3008(0x1);
+        PrintHelpBarText(0x4);
+        CreateListArrowSprites(0x1);
         SetVBlankCallback(&VBlankCB_Pokenav);
         gPokenavStructPtr->unk304++;
         break;
@@ -2984,14 +2984,14 @@ void sub_80EE3D8()
     switch (gPokenavStructPtr->unk304)
     {
     case 0:
-        sub_80F1E84();
-        sub_80F2D04(0);
+        StartOptionAnimations_Exit();
+        HideMainOrSubMenuLeftHeader(0);
         gPokenavStructPtr->unk304++;
         break;
     case 1:
         if (!sub_80F1F10())
         {
-			sub_80EEFBC(0x9);
+			PrintHelpBarText(0x9);
 			gPokenavStructPtr->unk304++;
 		}
         break;
@@ -3031,7 +3031,7 @@ void sub_80EE3D8()
 			gPokenavStructPtr->unk304++;
         break;
     case 9:
-        sub_80F3008(0x2);
+        CreateListArrowSprites(0x2);
         gPokenavStructPtr->unk304++;
         break;
     case 10:
@@ -3114,8 +3114,8 @@ void sub_80EE658()
     switch (gPokenavStructPtr->unk304)
     {
     case 0:
-        sub_80F3294(0x1);
-        sub_80EEFBC(0xA);
+        ToggleListArrows(0x1);
+        PrintHelpBarText(0xA);
         sub_80F0B24();
         gPokenavStructPtr->unk304++;
         break;
@@ -3151,13 +3151,13 @@ void sub_80EE658()
 			gPokenavStructPtr->unk304++;
         break;
     case 8:
-        if (JOY_HELD(DPAD_UP) && gPokenavStructPtr->unk87DC)
+        if (JOY_HELD(DPAD_UP) && gPokenavStructPtr->currIndex)
         {
 			PlaySE(SE_SELECT);
 			sub_80F708C(-1);
 			gPokenavStructPtr->unk304 = 0x10;
         }
-        else if (JOY_HELD(DPAD_DOWN) && gPokenavStructPtr->unk87DC < gPokenavStructPtr->unk8774)
+        else if (JOY_HELD(DPAD_DOWN) && gPokenavStructPtr->currIndex < gPokenavStructPtr->unk8774)
         {
 			PlaySE(SE_SELECT);
 			sub_80F708C(1);
@@ -3200,8 +3200,8 @@ void sub_80EE658()
 			gPokenavStructPtr->unk304++;
         break;
     case 15:
-        sub_80EEFBC(0x9);
-        sub_80F3294(0);
+        PrintHelpBarText(0x9);
+        ToggleListArrows(0);
         sub_80EBDBC(&sub_80EE58C);
         sub_80EED9C();
         break;
@@ -3227,7 +3227,7 @@ void sub_80EE8F4()
     case 1:
         if (!gPaletteFade.active)
         {
-			sub_80F3130();
+			DestroyListArrows();
 			sub_80F2D6C(0x2);
 			sub_80F6FFC();
 			gPokenavStructPtr->unk304++;
@@ -3259,7 +3259,7 @@ void ShutdownPokenav()
 
 void sub_80EE9C0(u8 menuType, u8 cursorPos, u8 menuGfxId)
 {
-    sub_80F1E84();
+    StartOptionAnimations_Exit();
     gPokenavStructPtr->unk6E14 = menuType;
     gPokenavStructPtr->unk6E15 = cursorPos;
     gPokenavStructPtr->unk6E16 = 0;
@@ -3308,7 +3308,7 @@ bool8 sub_80EEA0C(void)
         gPokenavStructPtr->unk6E16++;
         // fallthrough
     case 4:
-        if (!sub_80F1BC8(gPokenavStructPtr->unk6E14))
+        if (!CreateMenuOptionSprites(gPokenavStructPtr->unk6E14))
             gPokenavStructPtr->unk6E16++;
         break;
     case 5:
@@ -3316,14 +3316,14 @@ bool8 sub_80EEA0C(void)
             gPokenavStructPtr->unk6E16++;
         break;
     case 6:
-        sub_80F1DF0();
+        StartOptionAnimations_Enter();
         sub_80EF490(gPokenavStructPtr->unk6E14);
         gPokenavStructPtr->unk6E16++;
         break;
     case 7:
         if (!sub_80F1E50())
         {
-            sub_80EF428(gPokenavStructPtr->unk6E14, gPokenavStructPtr->cursorPos);
+            PrintCurrentOptionDescription(gPokenavStructPtr->unk6E14, gPokenavStructPtr->cursorPos);
             gPokenavStructPtr->unk6E16++;
         }
         break;
