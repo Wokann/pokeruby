@@ -297,7 +297,7 @@ const struct SpriteTemplate gHydroCannonBeamSpriteTemplate =
 
 static void AnimWaterGunDroplet(struct Sprite *sprite);
 static void AnimSmallBubblePair(struct Sprite *sprite);
-static void sub_80D3B60(u8 taskId);
+static void AnimTask_CreateSurfWave_Step(u8 taskId);
 static void AnimTask_SurfWaveScanlineEffect(u8 taskId);
 static void AnimSmallDriftingBubbles(struct Sprite *sprite);
 static void AnimSmallDriftingBubbles_Step(struct Sprite *);
@@ -969,10 +969,10 @@ void AnimTask_CreateSurfWave(u8 taskId)
         gTasks[taskId2].data[5] = 0;
     }
     gTasks[taskId].data[6] = 1;
-    gTasks[taskId].func = sub_80D3B60;
+    gTasks[taskId].func = AnimTask_CreateSurfWave_Step;
 }
 
-static void sub_80D3B60(u8 taskId)
+static void AnimTask_CreateSurfWave_Step(u8 taskId)
 {
 
     vu8 cpuDelay; // yet again
