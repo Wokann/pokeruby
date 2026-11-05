@@ -814,7 +814,7 @@ void sub_80E0918(u8 taskId)
 
 void AnimTask_MementoHandleBg(u8 taskId)
 {
-    u8 toBG2 = GetBattlerSpriteBGPriorityRank(gBattleAnimAttacker) ^ 1 ? 1 : 0;
+    u8 toBG2 = GetBattlerSpriteBGPriorityRank(gBattleAnimAttacker) ^ 1 ? TRUE : FALSE;
     ResetBattleAnimBg(toBG2);
 
     if (IsBattlerSpriteVisible(BATTLE_PARTNER(gBattleAnimAttacker)))
@@ -841,7 +841,7 @@ void sub_80E0A4C(u8 taskId)
     u8 newSpriteId;
     u16 paletteNum;
     struct BattleAnimBgData animBg;
-    int priorityChanged = 0;
+    int priorityChanged = FALSE;
 
     gBattle_WIN0H = priorityChanged;
     gBattle_WIN0V = priorityChanged;
@@ -866,7 +866,7 @@ void sub_80E0A4C(u8 taskId)
             {
                 gSprites[gBattlerSpriteIds[BATTLE_PARTNER(gBattleAnimAttacker)]].oam.priority--;
                 REG_BG1CNT_BITFIELD.priority = 1;
-                priorityChanged = 1;
+                priorityChanged = TRUE;
             }
         }
     }
