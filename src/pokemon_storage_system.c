@@ -14,6 +14,7 @@
 #include "event_data.h"
 #include "script.h"
 #include "pokemon_storage_system.h"
+#include "fldeff_misc.h"
 #include "constants/rgb.h"
 #include "decompress.h"
 #include "constants/species.h"
@@ -1309,9 +1310,9 @@ void PokeStorageCB_Show(void)
         PlaySE(SE_PC_LOGIN);
         gPokemonStorageSystemPtr->unk_000c.tileTag = 14;
         gPokemonStorageSystemPtr->unk_000c.paletteTag = 0xdad0;
-        gPokemonStorageSystemPtr->unk_000c.unk04 = 0;
-        gPokemonStorageSystemPtr->unk_000c.unk06 = 0;
-        sub_80C5CD4(&gPokemonStorageSystemPtr->unk_000c);
+        gPokemonStorageSystemPtr->unk_000c.horzIncrement = 0;
+        gPokemonStorageSystemPtr->unk_000c.vertIncrement = 0;
+        ComputerScreenOpenEffect(&gPokemonStorageSystemPtr->unk_000c);
         BlendPalettes(PALETTES_ALL, 0, RGB_BLACK);
         gPokemonStorageSystemPtr->state++;
         break;
@@ -2246,9 +2247,9 @@ void PokeStorageCB_OnCloseBoxPressed(void)
     case 3:
         gPokemonStorageSystemPtr->unk_000c.tileTag = 0x000e;
         gPokemonStorageSystemPtr->unk_000c.paletteTag = 0xdad0;
-        gPokemonStorageSystemPtr->unk_000c.unk04 = 20;
-        gPokemonStorageSystemPtr->unk_000c.unk06 = 0;
-        sub_80C5E38(&gPokemonStorageSystemPtr->unk_000c);
+        gPokemonStorageSystemPtr->unk_000c.horzIncrement = 20;
+        gPokemonStorageSystemPtr->unk_000c.vertIncrement = 0;
+        ComputerScreenCloseEffect(&gPokemonStorageSystemPtr->unk_000c);
         gPokemonStorageSystemPtr->state++;
         break;
     case 4:
@@ -2305,9 +2306,9 @@ void PokeStorageCB_OnBPressed(void)
     case 3:
         gPokemonStorageSystemPtr->unk_000c.tileTag = 0x000e;
         gPokemonStorageSystemPtr->unk_000c.paletteTag = 0xdad0;
-        gPokemonStorageSystemPtr->unk_000c.unk04 = 20;
-        gPokemonStorageSystemPtr->unk_000c.unk06 = 0;
-        sub_80C5E38(&gPokemonStorageSystemPtr->unk_000c);
+        gPokemonStorageSystemPtr->unk_000c.horzIncrement = 20;
+        gPokemonStorageSystemPtr->unk_000c.vertIncrement = 0;
+        ComputerScreenCloseEffect(&gPokemonStorageSystemPtr->unk_000c);
         gPokemonStorageSystemPtr->state++;
         break;
     case 4:

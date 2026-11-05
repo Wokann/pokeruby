@@ -1,6 +1,13 @@
 #ifndef GUARD_FLDEFF_MISC_H
 #define GUARD_FLDEFF_MISC_H
 
+struct PCScreenEffectStruct;
+
+void ComputerScreenOpenEffect(struct PCScreenEffectStruct *unkStruct);
+bool8 sub_80C5DCC(void);
+void ComputerScreenCloseEffect(struct PCScreenEffectStruct *unkStruct);
+bool8 sub_80C5F98(void);
+
 bool8 SetUpFieldMove_SecretPower(void);
 bool8 FldEff_UseSecretPowerCave(void);
 bool8 FldEff_SecretPowerCave(void);
