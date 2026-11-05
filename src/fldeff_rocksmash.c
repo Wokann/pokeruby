@@ -24,7 +24,7 @@ static void Task_DoFieldMove_Init(u8 taskId);
 static void Task_DoFieldMove_ShowMonAfterPose(u8 taskId);
 static void Task_DoFieldMove_WaitForMon(u8 taskId);
 static void Task_DoFieldMove_RunFunc(u8 taskId);
-static void sub_810B53C(void);
+static void FieldCallback_RockSmash(void);
 static void FieldMove_RockSmash(void);
 
 bool8 CheckObjectGraphicsInFrontOfPlayer(u8 graphicsId)
@@ -119,7 +119,7 @@ void debug_sub_8120968(void)
     if (CheckObjectGraphicsInFrontOfPlayer(OBJ_EVENT_GFX_BREAKABLE_ROCK) == TRUE)
     {
         gLastFieldPokeMenuOpened = 0;
-        sub_810B53C();
+        FieldCallback_RockSmash();
     }
     else
     {
@@ -133,7 +133,7 @@ bool8 SetUpFieldMove_RockSmash(void)
     if (CheckObjectGraphicsInFrontOfPlayer(OBJ_EVENT_GFX_BREAKABLE_ROCK) == TRUE)
     {
         gFieldCallback = FieldCallback_PrepareFadeInFromMenu;
-        gPostMenuFieldCallback = sub_810B53C;
+        gPostMenuFieldCallback = FieldCallback_RockSmash;
         return TRUE;
     }
     else
@@ -142,7 +142,7 @@ bool8 SetUpFieldMove_RockSmash(void)
     }
 }
 
-static void sub_810B53C(void)
+static void FieldCallback_RockSmash(void)
 {
     gFieldEffectArguments[0] = gLastFieldPokeMenuOpened;
     ScriptContext_SetupScript(EventScript_UseRockSmash);
