@@ -30,7 +30,7 @@ static void AnimDiveBall(struct Sprite *sprite);
 static void AnimDiveBall_Step1(struct Sprite *sprite);
 static void AnimDiveBall_Step2(struct Sprite *sprite);
 static void AnimDiveWaterSplash(struct Sprite *sprite);
-static void sub_80DB458(struct Sprite *sprite);
+static void AnimSprayWaterDroplet(struct Sprite *sprite);
 static void AnimSprayWaterDroplet_Step(struct Sprite *sprite);
 static void AnimUnusedFlashingLight(struct Sprite *sprite);
 static void AnimUnusedFlashingLight_Step(struct Sprite *sprite);
@@ -338,7 +338,7 @@ const struct SpriteTemplate gSprayWaterDropletSpriteTemplate =
     .anims = gDummySpriteAnimTable,
     .images = NULL,
     .affineAnims = gDummySpriteAffineAnimTable,
-    .callback = sub_80DB458,
+    .callback = AnimSprayWaterDroplet,
 };
 
 // Unused
@@ -1181,7 +1181,7 @@ static void AnimDiveWaterSplash(struct Sprite *sprite)
     }
 }
 
-static void sub_80DB458(struct Sprite *sprite)
+static void AnimSprayWaterDroplet(struct Sprite *sprite)
 {
     int v1, v2;
 
