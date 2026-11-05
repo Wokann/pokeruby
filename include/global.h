@@ -200,7 +200,7 @@ struct SecretBase
     /*0x1A09*/ u8 battledOwnerToday:1;
     /*0x1A09*/ u8 registryStatus:2;
     /*0x1A0A*/ u8 trainerName[PLAYER_NAME_LENGTH];
-    /*0x1A11*/ u8 trainerId[4]; // byte 0 is used for determining trainer class
+    /*0x1A11*/ u8 trainerId[TRAINER_ID_LENGTH]; // byte 0 is used for determining trainer class
     /*0x1A16*/ u16 numSecretBasesReceived;
     /*0x1A18*/ u8 numTimesEntered;
     /*0x1A19*/ u8 unused;
