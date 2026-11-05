@@ -171,14 +171,7 @@ static void Task_LinkContest_CalculateTurnOrderRS(u8 taskId);
 static void Task_LinkContest_Disconnect(u8 taskId);
 static void Task_LinkContest_WaitDisconnect(u8 taskId);
 
-const u16 gUnknown_083D1624[] = INCBIN_U16("graphics/unknown/unknown_3D1624/0.4bpp");
-const u16 gUnknown_083D1644[] = INCBIN_U16("graphics/unknown/unknown_3D1624/1.4bpp");
-const u16 gUnknown_083D1664[] = INCBIN_U16("graphics/unknown/unknown_3D1624/2.4bpp");
-const u16 gUnknown_083D1684[] = INCBIN_U16("graphics/unknown/unknown_3D1624/3.4bpp");
-const u16 gUnknown_083D16A4[] = INCBIN_U16("graphics/unknown/unknown_3D1624/4.4bpp");
-const u16 gUnknown_083D16C4[] = INCBIN_U16("graphics/unknown/unknown_3D1624/5.4bpp");
-const u16 gUnknown_083D16E4[] = INCBIN_U16("graphics/unknown/unknown_3D1624/6.4bpp");
-const u16 gUnknown_083D1704[] = INCBIN_U16("graphics/unknown/unknown_3D1624/7.4bpp");
+static const u16 sResultsTextWindow_Gfx[] = INCGFX_U16("graphics/contest/results_screen/text_window.png", ".4bpp");
 static const u16 sMiscBlank_Pal[] = INCBIN_U16("graphics/interface/blank.gbapal");
 
 static const struct OamData sOamData_ResultsTextWindow =
@@ -995,10 +988,10 @@ static void DrawResultsTextWindow(const u8 *text, u8 spriteId)
 
     RenderTextHandleBold(eContestLink80C2020Struct2018068, gDisplayedStringBattle);
 
-    CpuCopy32(&gUnknown_083D1624[0x0], (void *)(VRAM + 0x10000) + 32 * sp00[0], 32);
-    CpuCopy32(&gUnknown_083D1624[0x40], (void *)(VRAM + 0x10000) + 32 * sp00[0] + 0x100, 32);
-    CpuCopy32(&gUnknown_083D1624[0x40], (void *)(VRAM + 0x10000) + 32 * sp00[0] + 0x200, 32);
-    CpuCopy32(&gUnknown_083D1624[0x20], (void *)(VRAM + 0x10000) + 32 * sp00[0] + 0x300, 32);
+    CpuCopy32(&sResultsTextWindow_Gfx[0x0], (void *)(VRAM + 0x10000) + 32 * sp00[0], 32);
+    CpuCopy32(&sResultsTextWindow_Gfx[0x40], (void *)(VRAM + 0x10000) + 32 * sp00[0] + 0x100, 32);
+    CpuCopy32(&sResultsTextWindow_Gfx[0x40], (void *)(VRAM + 0x10000) + 32 * sp00[0] + 0x200, 32);
+    CpuCopy32(&sResultsTextWindow_Gfx[0x20], (void *)(VRAM + 0x10000) + 32 * sp00[0] + 0x300, 32);
 
     tileWidth = width / 8;
     j = 0;
@@ -1024,8 +1017,8 @@ static void DrawResultsTextWindow(const u8 *text, u8 spriteId)
             if (j == tileWidth)
                 break;
 
-            CpuCopy32(gUnknown_083D16E4, dst, 32);
-            CpuCopy32(gUnknown_083D16E4 + 0x10, dst + 0x300, 32);
+            CpuCopy32((sResultsTextWindow_Gfx + 0x60), dst, 32);
+            CpuCopy32((sResultsTextWindow_Gfx + 0x60) + 0x10, dst + 0x300, 32);
             CpuCopy32(j * 0x40 + d2, dst + 0x100, 32);
             CpuCopy32(j * 0x40 + d1, dst + 0x200, 32);
 
@@ -1037,10 +1030,10 @@ static void DrawResultsTextWindow(const u8 *text, u8 spriteId)
         }
     }
 
-    CpuCopy32(gUnknown_083D1644, dst, 32);
-    CpuCopy32(gUnknown_083D1644 + 0x40, dst + 0x100, 32);
-    CpuCopy32(gUnknown_083D1644 + 0x40, dst + 0x200, 32);
-    CpuCopy32(gUnknown_083D1644 + 0x20, dst + 0x300, 32);
+    CpuCopy32((sResultsTextWindow_Gfx + 0x10), dst, 32);
+    CpuCopy32((sResultsTextWindow_Gfx + 0x10) + 0x40, dst + 0x100, 32);
+    CpuCopy32((sResultsTextWindow_Gfx + 0x10) + 0x40, dst + 0x200, 32);
+    CpuCopy32((sResultsTextWindow_Gfx + 0x10) + 0x20, dst + 0x300, 32);
 }
 #else
 asm(".include \"constants/gba_constants.inc\"");
@@ -1171,7 +1164,7 @@ static void DrawResultsTextWindow(const u8 * text, u8 spriteId)
                 "\tlsls r4, 5\n"
                 "\tldr r1, _080C32C8 @ =0x06010000\n"
                 "\tadds r7, r4, r1\n"
-                "\tldr r0, _080C32E0 @ =gUnknown_083D1624\n"
+                "\tldr r0, _080C32E0 @ =sResultsTextWindow_Gfx\n"
                 "\tmov r9, r0\n"
                 "\tldr r1, _080C32E4 @ =REG_BG0CNT\n"
                 "\tmov r8, r1\n"
@@ -1231,7 +1224,7 @@ static void DrawResultsTextWindow(const u8 * text, u8 spriteId)
                 "_080C32D4: .4byte gDisplayedStringBattle\n"
                 "_080C32D8: .4byte gUnknown_083D17E2\n"
                 "_080C32DC: .4byte gSharedMem + 0x18068\n"
-                "_080C32E0: .4byte gUnknown_083D1624\n"
+                "_080C32E0: .4byte sResultsTextWindow_Gfx\n"
                 "_080C32E4: .4byte REG_BG0CNT\n"
                 "_080C32E8: .4byte 0x06010100\n"
                 "_080C32EC: .4byte 0x06010200\n"
@@ -1262,14 +1255,14 @@ static void DrawResultsTextWindow(const u8 * text, u8 spriteId)
                 "\tadds r7, r0, r1\n"
                 "\tcmp r4, r5\n"
                 "\tbeq _080C3382\n"
-                "\tldr r0, _080C33D0 @ =gUnknown_083D16E4\n"
+                "\tldr r0, _080C33D0 @ =sResultsTextWindow_Gfx + 192\n"
                 "\tadds r1, r7, 0\n"
                 "\tmov r2, r8\n"
                 "\tbl CpuSet\n"
                 "\tmovs r0, 0xC0\n"
                 "\tlsls r0, 2\n"
                 "\tadds r1, r7, r0\n"
-                "\tldr r0, _080C33D0 @ =gUnknown_083D16E4\n"
+                "\tldr r0, _080C33D0 @ =sResultsTextWindow_Gfx + 192\n"
                 "\tadds r0, 0x20\n"
                 "\tmov r2, r8\n"
                 "\tbl CpuSet\n"
@@ -1304,7 +1297,7 @@ static void DrawResultsTextWindow(const u8 * text, u8 spriteId)
                 "\tcmp r4, r5\n"
                 "\tble _080C32B2\n"
                 "_080C3382:\n"
-                "\tldr r4, _080C33D4 @ =gUnknown_083D1644\n"
+                "\tldr r4, _080C33D4 @ =sResultsTextWindow_Gfx + 32\n"
                 "\tldr r5, _080C33D8 @ =REG_BG0CNT\n"
                 "\tadds r0, r4, 0\n"
                 "\tadds r1, r7, 0\n"
@@ -1340,8 +1333,8 @@ static void DrawResultsTextWindow(const u8 * text, u8 spriteId)
                 "\tpop {r0}\n"
                 "\tbx r0\n"
                 "\t.align 2, 0\n"
-                "_080C33D0: .4byte gUnknown_083D16E4\n"
-                "_080C33D4: .4byte gUnknown_083D1644\n"
+                "_080C33D0: .4byte sResultsTextWindow_Gfx + 192\n"
+                "_080C33D4: .4byte sResultsTextWindow_Gfx + 32\n"
                 "_080C33D8: .4byte REG_BG0CNT");
 }
 #endif //NONMATCHING
