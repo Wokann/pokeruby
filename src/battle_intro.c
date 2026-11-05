@@ -15,7 +15,7 @@
 static void BattleIntroTask_ScrollScenery(u8);
 static void BattleIntroTask_FadeScenery(u8);
 static void BattleIntroTask_ScrollAndFadeScenery(u8);
-static void BattleIntroTask_80E4C34(u8);
+static void BattleIntroSlideLink(u8);
 
 static const TaskFunc sBattleIntroSlideFuncs[] =
 {
@@ -42,7 +42,7 @@ void HandleIntroSlide(u8 environment)
 
     if (gBattleTypeFlags & BATTLE_TYPE_LINK)
     {
-        taskId = CreateTask(BattleIntroTask_80E4C34, 0);
+        taskId = CreateTask(BattleIntroSlideLink, 0);
     }
     else if ((gBattleTypeFlags & BATTLE_TYPE_KYOGRE_GROUDON) && gGameVersion != VERSION_RUBY)
     {
@@ -63,7 +63,7 @@ void HandleIntroSlide(u8 environment)
     gTasks[taskId].data[6] = 0;
 }
 
-static void EndBattleIntroTask(u8 taskId)
+static void BattleIntroSlideEnd(u8 taskId)
 {
     DestroyTask(taskId);
     gBattle_BG1_X = 0;
@@ -161,7 +161,7 @@ static void BattleIntroTask_ScrollScenery(u8 taskId)
         }
         break;
     case 4:
-        EndBattleIntroTask(taskId);
+        BattleIntroSlideEnd(taskId);
         break;
     }
 }
@@ -271,7 +271,7 @@ static void BattleIntroTask_FadeScenery(u8 taskId)
         }
         break;
     case 4:
-        EndBattleIntroTask(taskId);
+        BattleIntroSlideEnd(taskId);
         break;
     }
 
@@ -361,7 +361,7 @@ static void BattleIntroTask_ScrollAndFadeScenery(u8 taskId)
         }
         break;
     case 4:
-        EndBattleIntroTask(taskId);
+        BattleIntroSlideEnd(taskId);
         break;
     }
 
@@ -370,7 +370,7 @@ static void BattleIntroTask_ScrollAndFadeScenery(u8 taskId)
 }
 
 // Seems to only be used for link battles.
-static void BattleIntroTask_80E4C34(u8 taskId)
+static void BattleIntroSlideLink(u8 taskId)
 {
     s32 i;
 
@@ -444,18 +444,18 @@ static void BattleIntroTask_80E4C34(u8 taskId)
         }
         break;
     case 4:
-        EndBattleIntroTask(taskId);
+        BattleIntroSlideEnd(taskId);
         break;
     }
 }
 
 void unref_sub_80E4EC8(u8 a, u8 b, u8 c, u8 d)
 {
-    sub_80E4EF8(a, b, c, d, 0x4000, 30, 1);
+    DrawBattlerOnBg(a, b, c, d, 0x4000, 30, 1);
 }
 
 // draws some 8x8 tilemap
-void sub_80E4EF8(u8 left, u8 top, u8 battlerPosition, u8 paletteId, u16 e, u8 bgMap, u8 g)
+void DrawBattlerOnBg(u8 left, u8 top, u8 battlerPosition, u8 paletteId, u16 e, u8 bgMap, u8 g)
 {
     u32 tileNum;
     s32 x;
@@ -474,7 +474,7 @@ void sub_80E4EF8(u8 left, u8 top, u8 battlerPosition, u8 paletteId, u16 e, u8 bg
     }
 }
 
-void unref_sub_80E4FDC(u8 left, u8 top, u8 battlerPosition, u8 form, u8 paletteId, u16 f, u8 bgMap, u8 h)
+void DrawBattlerOnBgDMA(u8 left, u8 top, u8 battlerPosition, u8 form, u8 paletteId, u16 f, u8 bgMap, u8 h)
 {
     u32 tileNum;
     s32 x;

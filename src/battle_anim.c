@@ -690,7 +690,7 @@ void MoveBattlerSpriteToBG(u8 battler, bool8 toBG_2)
             battlerPosition = 0;
         else
             battlerPosition = GetBattlerPosition(battler);
-        sub_80E4EF8(0, 0, battlerPosition, animBg.paletteId, (u32)animBg.bgTiles, (((s32)animBg.bgTilemap - VRAM) / BG_SCREEN_SIZE), REG_BG1CNT_BITFIELD.charBaseBlock);
+        DrawBattlerOnBg(0, 0, battlerPosition, animBg.paletteId, (u32)animBg.bgTiles, (((s32)animBg.bgTilemap - VRAM) / BG_SCREEN_SIZE), REG_BG1CNT_BITFIELD.charBaseBlock);
         if (IsContest())
             FlipBattlerBgTiles();
     }
@@ -718,7 +718,7 @@ void MoveBattlerSpriteToBG(u8 battler, bool8 toBG_2)
         LoadPalette(&gPlttBufferUnfaded[OBJ_PLTT_ID(battler)], BG_PLTT_ID(9), PLTT_SIZE_4BPP);
         DmaCopy32Defvars(3, &gPlttBufferUnfaded[OBJ_PLTT_ID(battler)], (void *)(BG_PLTT + PLTT_OFFSET_4BPP(9)), PLTT_SIZE_4BPP);
 
-        sub_80E4EF8(0, 0, GetBattlerPosition(battler), 9, 0x6000, 0x1E, REG_BG2CNT_BITFIELD.charBaseBlock);
+        DrawBattlerOnBg(0, 0, GetBattlerPosition(battler), 9, 0x6000, 0x1E, REG_BG2CNT_BITFIELD.charBaseBlock);
     }
 }
 
