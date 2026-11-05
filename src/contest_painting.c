@@ -278,7 +278,7 @@ static void InitContestPaintingVars(bool8 reset)
     }
 }
 
-static void ContestPaintingMosaic(void)
+static void UpdateContestPaintingMosaicEffect(void)
 {
     if (sVarsInitialized == FALSE)
     {
@@ -294,7 +294,7 @@ static void ContestPaintingMosaic(void)
 
 static void VBlankCB_ContestPainting(void)
 {
-    ContestPaintingMosaic();
+    UpdateContestPaintingMosaicEffect();
     LoadOam();
     ProcessSpriteCopyRequests();
     TransferPlttBuffer();
