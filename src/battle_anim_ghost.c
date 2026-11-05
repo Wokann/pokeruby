@@ -10,36 +10,36 @@
 #include "constants/battle.h"
 #include "constants/songs.h"
 
-static void sub_80DDB6C(struct Sprite *);
+static void AnimConfuseRayBallBounce(struct Sprite *);
 static void AnimConfuseRayBallBounce_Step1(struct Sprite *);
 static void AnimConfuseRayBallBounce_Step2(struct Sprite *);
-static void sub_80DDCC8(struct Sprite *);
+static void UpdateConfuseRayBallBlend(struct Sprite *);
 static void AnimConfuseRayBallSpiral(struct Sprite *);
 static void AnimConfuseRayBallSpiral_Step(struct Sprite *);
-static void sub_80DDE7C(u8 taskId);
-static void sub_80DDED0(u8 taskId);
+static void AnimTask_NightShadeClone_Step1(u8 taskId);
+static void AnimTask_NightShadeClone_Step2(u8 taskId);
 static void AnimShadowBall(struct Sprite *);
 static void AnimShadowBall_Step(struct Sprite *);
 static void AnimLick(struct Sprite *);
 static void AnimLick_Step(struct Sprite *);
-static void sub_80DE2DC(u8 taskId);
-static void sub_80DE3D4(u8 taskId);
+static void AnimTask_NightmareClone_Step(u8 taskId);
+static void AnimTask_SpiteTargetShadow_Step1(u8 taskId);
 static void AnimDestinyBondWhiteShadow(struct Sprite *);
 static void AnimCurseNail(struct Sprite *);
-static void sub_80DF0B8(struct Sprite *);
+static void AnimGhostStatusSprite(struct Sprite *);
 static void AnimGrudgeFlame(struct Sprite *);
 static void AnimMonMoveCircular(struct Sprite *);
-static void sub_80DE61C(u8 taskId);
-static void sub_80DE6B0(u8 taskId);
+static void AnimTask_SpiteTargetShadow_Step2(u8 taskId);
+static void AnimTask_SpiteTargetShadow_Step3(u8 taskId);
 static void AnimDestinyBondWhiteShadow_Step(struct Sprite *);
-static void sub_80DEB38(u8 taskId);
+static void AnimTask_DestinyBondWhiteShadow_Step(u8 taskId);
 static void AnimTask_CurseStretchingBlackBg_Step1(u8 taskId);
-static void sub_80DEEE8(u8 taskId);
+static void AnimTask_CurseStretchingBlackBg_Step2(u8 taskId);
 static void AnimCurseNail_Step1(struct Sprite *);
-static void sub_80DF018(struct Sprite *);
-static void sub_80DF090(struct Sprite *);
-static void sub_80DF18C(struct Sprite *);
-static void sub_80DF24C(u8 taskId);
+static void AnimCurseNail_Step2(struct Sprite *);
+static void AnimCurseNail_End(struct Sprite *);
+static void AnimGhostStatusSprite_Step(struct Sprite *);
+static void AnimTask_GrudgeFlames_Step(u8 taskId);
 static void AnimMonMoveCircular_Step(struct Sprite *);
 
 static const union AffineAnimCmd sAffineAnim_ConfuseRayBallBounce[] =
@@ -62,7 +62,7 @@ const struct SpriteTemplate gConfuseRayBallBounceSpriteTemplate =
     .anims = gDummySpriteAnimTable,
     .images = NULL,
     .affineAnims = sAffineAnims_ConfuseRayBallBounce,
-    .callback = sub_80DDB6C,
+    .callback = AnimConfuseRayBallBounce,
 };
 
 const struct SpriteTemplate gConfuseRayBallSpiralSpriteTemplate =
@@ -166,7 +166,7 @@ const struct SpriteTemplate gCurseGhostSpriteTemplate =
     .anims = gDummySpriteAnimTable,
     .images = NULL,
     .affineAnims = gDummySpriteAffineAnimTable,
-    .callback = sub_80DF0B8,
+    .callback = AnimGhostStatusSprite,
 };
 
 const struct SpriteTemplate gNightmareDevilSpriteTemplate =
@@ -177,7 +177,7 @@ const struct SpriteTemplate gNightmareDevilSpriteTemplate =
     .anims = gDummySpriteAnimTable,
     .images = NULL,
     .affineAnims = gDummySpriteAffineAnimTable,
-    .callback = sub_80DF0B8,
+    .callback = AnimGhostStatusSprite,
 };
 
 static const union AnimCmd sAnim_GrudgeFlame[] =
@@ -217,7 +217,7 @@ static const struct SpriteTemplate sMonMoveCircularSpriteTemplate =
     .callback = AnimMonMoveCircular,
 };
 
-static void sub_80DDB6C(struct Sprite *sprite)
+static void AnimConfuseRayBallBounce(struct Sprite *sprite)
 {
     InitSpritePosToAnimAttacker(sprite, TRUE);
     sprite->data[0] = gBattleAnimArgs[2];
@@ -236,7 +236,7 @@ static void AnimConfuseRayBallBounce_Step1(struct Sprite *sprite)
 {
     s16 r0;
     s16 r2;
-    sub_80DDCC8(sprite);
+    UpdateConfuseRayBallBlend(sprite);
     if (AnimTranslateLinear(sprite))
     {
         sprite->callback = AnimConfuseRayBallBounce_Step2;
@@ -280,10 +280,10 @@ static void AnimConfuseRayBallBounce_Step2(struct Sprite *sprite)
         sprite->callback = DestroyAnimSpriteAndDisableBlend;
     }
     else
-        sub_80DDCC8(sprite);
+        UpdateConfuseRayBallBlend(sprite);
 }
 
-static void sub_80DDCC8(struct Sprite *sprite)
+static void UpdateConfuseRayBallBlend(struct Sprite *sprite)
 {
     
     s16 r0; 
@@ -338,7 +338,7 @@ static void AnimConfuseRayBallSpiral_Step(struct Sprite *sprite)
         DestroyAnimSprite(sprite);
 }
 
-void sub_80DDDF0(u8 taskId)
+void AnimTask_NightShadeClone(u8 taskId)
 {
     u8 spriteId;
     REG_BLDCNT = BLDCNT_EFFECT_BLEND | BLDCNT_TGT2_ALL;
@@ -351,10 +351,10 @@ void sub_80DDDF0(u8 taskId)
     gTasks[taskId].data[1] = *gBattleAnimArgs;
     gTasks[taskId].data[2] = 0;
     gTasks[taskId].data[3] = 16;
-    gTasks[taskId].func = sub_80DDE7C;
+    gTasks[taskId].func = AnimTask_NightShadeClone_Step1;
 }
 
-static void sub_80DDE7C(u8 taskId)
+static void AnimTask_NightShadeClone_Step1(u8 taskId)
 {
     gTasks[taskId].data[10] += 1;
     if (gTasks[taskId].data[10] == 3)
@@ -366,11 +366,11 @@ static void sub_80DDE7C(u8 taskId)
         if (gTasks[taskId].data[2] != 9)
             return;
 
-        gTasks[taskId].func = sub_80DDED0;
+        gTasks[taskId].func = AnimTask_NightShadeClone_Step2;
     }
 }
 
-static void sub_80DDED0(u8 taskId)
+static void AnimTask_NightShadeClone_Step2(u8 taskId)
 {
     u8 spriteId;
     if (gTasks[taskId].data[1] > 0)
@@ -515,7 +515,7 @@ static void AnimLick_Step(struct Sprite *sprite)
     }
 }
 
-void sub_80DE1B0(u8 taskId)
+void AnimTask_NightmareClone(u8 taskId)
 {
     struct Task *task;
     
@@ -547,10 +547,10 @@ void sub_80DE1B0(u8 taskId)
     gSprites[task->data[0]].data[4] = 0;
     StoreSpriteCallbackInData6(&gSprites[task->data[0]], SpriteCallbackDummy);
     gSprites[task->data[0]].callback = TranslateSpriteLinearFixedPoint;
-    task->func = sub_80DE2DC;
+    task->func = AnimTask_NightmareClone_Step;
 }
 
-static void sub_80DE2DC(u8 taskId)
+static void AnimTask_NightmareClone_Step(u8 taskId)
 {
     struct Task *task;
 
@@ -592,11 +592,11 @@ void AnimTask_SpiteTargetShadow(u8 taskId)
 
     task = &gTasks[taskId];
     task->data[15] = 0;
-    task->func = sub_80DE3D4;
+    task->func = AnimTask_SpiteTargetShadow_Step1;
     task->func(taskId);
 }
 
-static void sub_80DE3D4(u8 taskId)
+static void AnimTask_SpiteTargetShadow_Step1(u8 taskId)
 {
     s16 startLine;
     struct Task *task = &gTasks[taskId];
@@ -670,7 +670,7 @@ static void sub_80DE3D4(u8 taskId)
         else
             REG_DISPCNT |= DISPCNT_BG2_ON;
 
-        task->func = sub_80DE61C;
+        task->func = AnimTask_SpiteTargetShadow_Step2;
         task->data[15]++;
         break;
     default:
@@ -679,7 +679,7 @@ static void sub_80DE3D4(u8 taskId)
     }
 }
 
-static void sub_80DE61C(u8 taskId)
+static void AnimTask_SpiteTargetShadow_Step2(u8 taskId)
 {
     struct Task *task = &gTasks[taskId];
     task->data[1]++;
@@ -694,12 +694,12 @@ static void sub_80DE61C(u8 taskId)
     if (task->data[1] == 128)
     {
         task->data[15] = 0;
-        task->func = sub_80DE6B0;
+        task->func = AnimTask_SpiteTargetShadow_Step3;
         task->func(taskId);
     }
 }
 
-static void sub_80DE6B0(u8 taskId)
+static void AnimTask_SpiteTargetShadow_Step3(u8 taskId)
 {
     struct Task *task = &gTasks[taskId];
     u8 rank = GetBattlerSpriteBGPriorityRank(gBattleAnimTarget);
@@ -785,7 +785,7 @@ static void AnimDestinyBondWhiteShadow_Step(struct Sprite *sprite)
     }
 }
 
-void sub_80DE918(u8 taskId)
+void AnimTask_DestinyBondWhiteShadow(u8 taskId)
 {
     struct Task *task;
     s16 battler;
@@ -854,10 +854,10 @@ void sub_80DE918(u8 taskId)
         }
     }
 
-    task->func = sub_80DEB38;
+    task->func = AnimTask_DestinyBondWhiteShadow_Step;
 }
 
-static void sub_80DEB38(u8 taskId)
+static void AnimTask_DestinyBondWhiteShadow_Step(u8 taskId)
 {
     u16 i;
     struct Task *task = &gTasks[taskId];
@@ -934,7 +934,7 @@ static void sub_80DEB38(u8 taskId)
     }
 }
 
-void sub_80DECB0(u8 taskId)
+void AnimTask_CurseStretchingBlackBg(u8 taskId)
 {
     s16 startX, startY;
     s16 leftDistance, topDistance, bottomDistance, rightDistance;
@@ -1002,14 +1002,14 @@ static void AnimTask_CurseStretchingBlackBg_Step1(u8 taskId)
         bottom = 112;
         selectedPalettes = GetBattlePalettesMask(TRUE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE);
         BeginNormalPaletteFade(selectedPalettes, 0, 16, 16, RGB_BLACK);
-        gTasks[taskId].func = sub_80DEEE8;
+        gTasks[taskId].func = AnimTask_CurseStretchingBlackBg_Step2;
     }
 
     gBattle_WIN0H = WIN_RANGE(left, right);
     gBattle_WIN0V = WIN_RANGE(top, bottom);
 }
 
-static void sub_80DEEE8(u8 taskId)
+static void AnimTask_CurseStretchingBlackBg_Step2(u8 taskId)
 {
     if (!gPaletteFade.active)
     {
@@ -1070,7 +1070,7 @@ static void AnimCurseNail_Step1(struct Sprite *sprite)
             {
                 sprite->data[0] = 30;
                 sprite->callback = WaitAnimForDuration;
-                StoreSpriteCallbackInData6(sprite, sub_80DF018);
+                StoreSpriteCallbackInData6(sprite, AnimCurseNail_Step2);
             }
             else
             {
@@ -1080,7 +1080,7 @@ static void AnimCurseNail_Step1(struct Sprite *sprite)
     }
 }
 
-static void sub_80DF018(struct Sprite *sprite)
+static void AnimCurseNail_Step2(struct Sprite *sprite)
 {
     if (sprite->data[0] == 0)
     {
@@ -1102,12 +1102,12 @@ static void sub_80DF018(struct Sprite *sprite)
         if (sprite->data[2] == 16)
         {
             sprite->invisible = TRUE;
-            sprite->callback = sub_80DF090;
+            sprite->callback = AnimCurseNail_End;
         }
     }
 }
 
-static void sub_80DF090(struct Sprite *sprite)
+static void AnimCurseNail_End(struct Sprite *sprite)
 {
     REG_BLDCNT = 0;
     REG_BLDALPHA = 0;
@@ -1116,7 +1116,7 @@ static void sub_80DF090(struct Sprite *sprite)
     DestroyAnimSprite(sprite);
 }
 
-static void sub_80DF0B8(struct Sprite *sprite)
+static void AnimGhostStatusSprite(struct Sprite *sprite)
 {
     u16 coeffB;
     u16 coeffA;
@@ -1153,19 +1153,19 @@ static void sub_80DF0B8(struct Sprite *sprite)
         if (coeffB == 16 && coeffA == 0)
         {
             sprite->invisible = TRUE;
-            sprite->callback = sub_80DF18C;
+            sprite->callback = AnimGhostStatusSprite_Step;
         }
     }
 }
 
-static void sub_80DF18C(struct Sprite *sprite)
+static void AnimGhostStatusSprite_Step(struct Sprite *sprite)
 {
     REG_BLDCNT = 0;
     REG_BLDALPHA = 0;
     DestroyAnimSprite(sprite);
 }
 
-void sub_80DF1A4(u8 taskId)
+void AnimTask_GrudgeFlames(u8 taskId)
 {
     struct Task *task = &gTasks[taskId];
 
@@ -1182,10 +1182,10 @@ void sub_80DF1A4(u8 taskId)
     REG_BLDCNT = BLDCNT_EFFECT_BLEND | BLDCNT_TGT2_ALL;
     REG_BLDALPHA = BLDALPHA_BLEND(0, 16);
     task->data[8] = 0;
-    task->func = sub_80DF24C;
+    task->func = AnimTask_GrudgeFlames_Step;
 }
 
-static void sub_80DF24C(u8 taskId)
+static void AnimTask_GrudgeFlames_Step(u8 taskId)
 {
     u16 i;
     u8 spriteId;
