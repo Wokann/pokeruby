@@ -8,8 +8,8 @@ struct UnknownStruct2018000
 };
 
 void OpenPartyMenuFromScriptContext(u8 taskId);
-void sub_80F9C00(void);
-void sub_80F9E1C(void);
+void DisplayPartyPokemonDataForContest(void);
+void DisplayPartyPokemonDataForRelearner(void);
 void HandleSelectPartyMenu(u8 taskId);
 bool8 SetupContestPartyMenu(void);
 void HandleMoveTutorPartyMenu(u8 taskId);

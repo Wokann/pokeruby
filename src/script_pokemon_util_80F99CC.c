@@ -106,7 +106,7 @@ bool8 SetupContestPartyMenu(void)
         ePartyMenu2.pmSetupState++;
         break;
     case 6:
-        sub_80F9C00();
+        DisplayPartyPokemonDataForContest();
         ePartyMenu2.pmSetupState++;
         break;
     case 7: // the only case that can return true.
@@ -125,7 +125,7 @@ bool8 SetupContestPartyMenu(void)
     return FALSE;
 }
 
-void sub_80F9C00(void)
+void DisplayPartyPokemonDataForContest(void)
 {
     u8 slot;
 
@@ -213,7 +213,7 @@ bool8 SetupMoveTutorPartyMenu(void)
         ePartyMenu2.pmSetupState++;
         break;
     case 6:
-        sub_80F9E1C();
+        DisplayPartyPokemonDataForRelearner();
         ePartyMenu2.pmSetupState++;
         break;
     case 7: // the only case that can return true.
@@ -232,7 +232,7 @@ bool8 SetupMoveTutorPartyMenu(void)
     return FALSE;
 }
 
-void sub_80F9E1C(void)
+void DisplayPartyPokemonDataForRelearner(void)
 {
     u8 slot;
 
