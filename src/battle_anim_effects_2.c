@@ -918,6 +918,8 @@ const struct SpriteTemplate gBellSpriteTemplate =
     .callback = AnimSpriteOnMonPos,
 };
 
+#define NUM_MUSIC_NOTE_PAL_TAGS  5
+
 static const u16 sMusicNotePaletteTagsTable[] =
 {
     ANIM_TAG_MUSIC_NOTES_2,
@@ -3148,7 +3150,7 @@ void sub_80D1ADC(u8 taskId)
     void *dest;
     void *what;
     paletteNums[0] = IndexOfSpritePaletteTag(ANIM_TAG_MUSIC_NOTES_2);
-    for (i = 1; i <= 4; i++)
+    for (i = 1; i < NUM_MUSIC_NOTE_PAL_TAGS; i++)
     {
         paletteNums[i] = AllocSpritePalette(ANIM_SPRITES_START - i);
     }
@@ -3156,7 +3158,7 @@ void sub_80D1ADC(u8 taskId)
     src = &gBattleAnimSpritePal_MusicNotes2;
     dest = (IsContest()) ? gSharedMem + 0x18000 - 0x3800: gSharedMem + 0x18000;
     LZDecompressWram(src, dest);
-    for (i = 0; i <= 4; i++)
+    for (i = 0; i < NUM_MUSIC_NOTE_PAL_TAGS; i++)
     {
         what = ((IsContest()) ? gSharedMem + 0x14800 : gSharedMem + 0x18000) + (i << 5);
         LoadPalette(what, (u16)(OBJ_PLTT_ID(paletteNums[i])), PLTT_SIZE_4BPP);
@@ -3168,7 +3170,7 @@ void sub_80D1ADC(u8 taskId)
 void sub_80D1B80(u8 taskId)
 {
     int i;
-    for (i = 0; i < 5; i++)
+    for (i = 0; i < NUM_MUSIC_NOTE_PAL_TAGS; i++)
     {
         FreeSpritePaletteByTag(sMusicNotePaletteTagsTable[i]);
     }
