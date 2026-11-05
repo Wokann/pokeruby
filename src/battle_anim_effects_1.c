@@ -562,7 +562,12 @@ const struct SpriteTemplate gMimicOrbSpriteTemplate =
 };
 
 BSS_DATA u32 filler_03000724;
-BSS_DATA u16 gFrenzyPlantRootData[4];
+BSS_DATA struct {
+    s16 startX;
+    s16 startY;
+    s16 targetX;
+    s16 targetY;
+} gFrenzyPlantRootData;
 BSS_DATA u16 gUnusedOverheatData[6];
 BSS_DATA u32 filler_0300073c;
 
@@ -3112,10 +3117,10 @@ static void AnimFrenzyPlantRoot(struct Sprite *sprite)
     StartSpriteAnim(sprite, cmd->animation);
     sprite->data[2] = cmd->duration;
     sprite->callback = AnimRootFlickerOut;
-    gFrenzyPlantRootData[0] = sprite->x;
-    gFrenzyPlantRootData[1] = sprite->y;
-    gFrenzyPlantRootData[2] = targetX;
-    gFrenzyPlantRootData[3] = targetY;
+    gFrenzyPlantRootData.startX = sprite->x;
+    gFrenzyPlantRootData.startY = sprite->y;
+    gFrenzyPlantRootData.targetX = targetX;
+    gFrenzyPlantRootData.targetY = targetY;
 }
 
 static void AnimRootFlickerOut(struct Sprite *sprite)
