@@ -1267,7 +1267,7 @@ void sub_80F0A74(u16 arg0, u16 arg1)
     arg1 &= 0x1F;
     BasicInitMenuWindow(&gWindowTemplate_81E70D4);
     Menu_PrintTextPixelCoords(gPokenavStructPtr->unk8788, 97, arg1 * 8, 0);
-    if (arg0 < gPokenavStructPtr->unkD158 && gPokenavStructPtr->trainersEye[arg0].rematchNo != 0)
+    if (arg0 < gPokenavStructPtr->numRegistered && gPokenavStructPtr->trainersEye[arg0].rematchNo != 0)
         WriteRectCpu(BG_SCREEN_ADDR(30), 29, arg1, gUnknown_083E039C, 0, 0, 1, 2, 1);
     else
         WriteRectCpu(BG_SCREEN_ADDR(30), 29, arg1, gUnknown_083E03A0, 0, 0, 1, 2, 1);
