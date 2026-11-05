@@ -445,7 +445,7 @@ static void Task_WriteMailToGiveMonAfterFade(u8 taskId)
     {
         u8 mail = GetMonData(&gPlayerParty[GetCursorSelectionMonId(taskId)], MON_DATA_MAIL);
         DestroyTask(taskId);
-        sub_80E62A0(EASY_CHAT_TYPE_MAIL, gSaveBlock1.mail[mail].words, CB2_ReturnToPartyMenuFromWritingMail, EASY_CHAT_PERSON_DISPLAY_NONE);
+        DoEasyChatScreen(EASY_CHAT_TYPE_MAIL, gSaveBlock1.mail[mail].words, CB2_ReturnToPartyMenuFromWritingMail, EASY_CHAT_PERSON_DISPLAY_NONE);
     }
 }
 
@@ -484,7 +484,7 @@ static void Task_WriteMailToGiveMon(u8 taskId)
 {
     u8 mail = GetMonData(&gPlayerParty[GetCursorSelectionMonId(taskId)], MON_DATA_MAIL);
     DestroyTask(taskId);
-    sub_80E62A0(EASY_CHAT_TYPE_MAIL, gSaveBlock1.mail[mail].words, CB2_ReturnToPartyMenuFromWritingMail, EASY_CHAT_PERSON_DISPLAY_NONE);
+    DoEasyChatScreen(EASY_CHAT_TYPE_MAIL, gSaveBlock1.mail[mail].words, CB2_ReturnToPartyMenuFromWritingMail, EASY_CHAT_PERSON_DISPLAY_NONE);
 }
 
 static void sub_808A330(u8 taskId)
@@ -1136,7 +1136,7 @@ static void Task_WriteMailToGiveMonFromBag(u8 taskId)
         gLastFieldPokeMenuOpened = GetCursorSelectionMonId(taskId);
         mail = GetMonData(&gPlayerParty[gLastFieldPokeMenuOpened], MON_DATA_MAIL);
         DestroyTask(taskId);
-        sub_80E62A0(EASY_CHAT_TYPE_MAIL, gSaveBlock1.mail[mail].words, CB2_ReturnToPartyOrBagMenuFromWritingMail, EASY_CHAT_PERSON_DISPLAY_NONE);
+        DoEasyChatScreen(EASY_CHAT_TYPE_MAIL, gSaveBlock1.mail[mail].words, CB2_ReturnToPartyOrBagMenuFromWritingMail, EASY_CHAT_PERSON_DISPLAY_NONE);
     }
 }
 

@@ -106,49 +106,49 @@ const u8 gUnknown_083DB7C0[][2] =
     {15, 13},
 };
 
-void sub_80E62F8(void);
-void sub_80E6424(void);
-void sub_80E6554(void);
+void InitEasyChatScreen(void);
+void InitEasyChatScreenStruct(void);
+void SetUnlockedEasyChatGroups(void);
 void sub_80E6630(void);
 void sub_80E6690(void);
-void sub_80E682C(void (*)(void));
+void StartEasyChatFunction(void (*)(void));
 void sub_80E69F8(void);
-void sub_80E6A6C(void);
-void sub_80E6A88(void);
+void VBlankCB_EasyChatScreen(void);
+void CB2_EasyChatScreen(void);
 void sub_80E6AA8(void);
 void sub_80E6AC4(void);
-void sub_80E6AE4(void);
-void sub_80E6BC0(void);
-void sub_80E6C84(void);
-void sub_80E6D7C(void);
-void sub_80E6F68(void);
-void sub_80E6FC8(void);
-void sub_80E7114(void);
-void sub_80E718C(void);
-void sub_80E7218(void);
-void sub_80E7294(void);
-void sub_80E7324(void);
-void sub_80E73D0(void);
+void HandleEasyChatInput_Phrase(void);
+void DoDeleteAllButton(void);
+void StartConfirmExitPrompt(void);
+void TryConfirmWords(void);
+void OpenKeyboard(void);
+void HandleEasyChatInput_Keyboard(void);
+void CloseKeyboard(void);
+void SwitchKeyboardMode(void);
+void OpenWordSelect(void);
+void HandleEasyChatInput_WordSelect(void);
+void CloseWordSelect(void);
+void ReturnToKeyboard(void);
 void sub_80E7458(void);
-void sub_80E752C(void);
+void ExitEasyChatScreen(void);
 void sub_80E7574(void);
 bool8 sub_80E75D8(void);
-bool8 sub_80E77C8(void);
-void sub_80E7A98(void);
-void sub_80E7AD4(void);
-bool8 sub_80E7B40(void);
-void sub_80E7D30(void);
-void sub_80E7D6C(void);
+bool8 MoveKeyboardCursor(void);
+void ReduceToValidKeyboardColumn(void);
+void SelectKeyboardGroup(void);
+bool8 MoveWordSelectCursor(void);
+void ReduceToValidWordSelectColumn(void);
+void ResetCurrentPhrase(void);
 static void SaveCurrentPhrase(void);
-bool8 sub_80E7DD0(void);
-void sub_80E7E50(void);
+bool8 SelectNewWord(void);
+void ResetCurrentPhraseToSaved(void);
 void sub_80E7F00(u16, u16);
-u8 sub_80E7FA8(void);
+u8 DidPhraseChange(void);
 static bool8 IsCurrentPhraseEmpty(void);
 u8 sub_80E8094(void);
-u8 sub_80E810C(void);
-void sub_80E81C0(void);
-void sub_80E81FC(void);
+u8 DidPlayerInputABerryMasterWifePhrase(void);
+void BufferCurrentPhraseToStringVar2(void);
+void ClosePrompt(void);
 void sub_80E8218(void);
 
 void sub_80E8398();
@@ -266,10 +266,10 @@ void ShowEasyChatScreen(void)
     default:
         return;
     }
-    sub_80E62A0(gSpecialVar_0x8004, words, CB2_ReturnToFieldContinueScript, displayedPersonType);
+    DoEasyChatScreen(gSpecialVar_0x8004, words, CB2_ReturnToFieldContinueScript, displayedPersonType);
 }
 
-void sub_80E62A0(u8 type, u16 *words, void (*exitCallback)(void), u8 displayedPersonType)
+void DoEasyChatScreen(u8 type, u16 *words, void (*exitCallback)(void), u8 displayedPersonType)
 {
     gEasyChatStruct->exitCallback = exitCallback;
     gEasyChatStruct->savedPhrase = words;
@@ -281,10 +281,10 @@ void sub_80E62A0(u8 type, u16 *words, void (*exitCallback)(void), u8 displayedPe
         gEasyChatStruct->unk9C7C = gSaveBlock1.dewfordTrends[0].words[0];
         gEasyChatStruct->unk9C7E = gSaveBlock1.dewfordTrends[0].words[1];
     }
-    SetMainCallback2(sub_80E62F8);
+    SetMainCallback2(InitEasyChatScreen);
 }
 
-void sub_80E62F8(void)
+void InitEasyChatScreen(void)
 {
     switch (gMain.state)
     {
@@ -310,7 +310,7 @@ void sub_80E62F8(void)
         Menu_EraseScreen();
         break;
     case 3:
-        sub_80E6424();
+        InitEasyChatScreenStruct();
         break;
     case 4:
         sub_80E8DD8();
@@ -321,22 +321,22 @@ void sub_80E62F8(void)
         break;
     case 6:
         sub_80E69F8();
-        sub_80E682C(sub_80E6AA8);
-        SetVBlankCallback(sub_80E6A6C);
+        StartEasyChatFunction(sub_80E6AA8);
+        SetVBlankCallback(VBlankCB_EasyChatScreen);
         break;
     case 7:
         BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
         break;
     case 8:
         REG_DISPCNT = DISPCNT_MODE_0 | DISPCNT_OBJ_1D_MAP | DISPCNT_BG0_ON | DISPCNT_BG1_ON | DISPCNT_BG2_ON | DISPCNT_BG3_ON | DISPCNT_OBJ_ON;
-        SetMainCallback2(sub_80E6A88);
+        SetMainCallback2(CB2_EasyChatScreen);
         FlagSet(FLAG_SYS_CHAT_USED);
         break;
     }
     gMain.state++;
 }
 
-void sub_80E6424(void)
+void InitEasyChatScreenStruct(void)
 {
     gEasyChatStruct->frameId = gUnknown_083DB6A4[gEasyChatStruct->type];
     switch (gEasyChatStruct->frameId)
@@ -390,17 +390,17 @@ void sub_80E6424(void)
     gEasyChatStruct->inAlphabetMode = 0;
     gEasyChatStruct->unk1BA = 0;
     gEasyChatStruct->unk1BE = 2;
-    sub_80E6554();
+    SetUnlockedEasyChatGroups();
     sub_80EAECC();
     LoadEasyChatStrings();
-    sub_80E7E50();
+    ResetCurrentPhraseToSaved();
     sub_80E6630();
     sub_80E6690();
 }
 
-void sub_80E6554(void)
+void SetUnlockedEasyChatGroups(void)
 {
-    u16 r4 = 0;
+    u16 i = 0;
     u16 r7;
     u16 r5;
 
@@ -408,17 +408,17 @@ void sub_80E6554(void)
     {
         for (r5 = 0; r5 < 2; r5++)
         {
-            gEasyChatStruct->unlockedGroupIds[r7][r5] = r4++;
-            if (r4 == EC_GROUP_EVENTS)
+            gEasyChatStruct->unlockedGroupIds[r7][r5] = i++;
+            if (i == EC_GROUP_EVENTS)
                 break;
         }
-        if (r4 == EC_GROUP_EVENTS)
+        if (i == EC_GROUP_EVENTS)
             break;
     }
     gEasyChatStruct->numUnlockedGroups = EC_GROUP_ADJECTIVES + 1;
-    while (r4 < EC_NUM_GROUPS)
+    while (i < EC_NUM_GROUPS)
     {
-        if (IsEasyChatGroupUnlocked(r4) != 0)
+        if (IsEasyChatGroupUnlocked(i) != 0)
         {
             r5++;
             if (r5 > 1)
@@ -426,15 +426,15 @@ void sub_80E6554(void)
                 r7++;
                 r5 = 0;
             }
-            gEasyChatStruct->unlockedGroupIds[r7][r5] = r4;
-            gEasyChatStruct->unk78[r4 - EC_GROUP_EVENTS] = 1;  // hmm...
+            gEasyChatStruct->unlockedGroupIds[r7][r5] = i;
+            gEasyChatStruct->unk78[i - EC_GROUP_EVENTS] = 1;  // hmm...
             gEasyChatStruct->numUnlockedGroups++;
         }
         else
         {
-            gEasyChatStruct->unk78[r4 - EC_GROUP_EVENTS] = 0;
+            gEasyChatStruct->unk78[i - EC_GROUP_EVENTS] = 0;
         }
-        r4++;
+        i++;
     }
     gEasyChatStruct->keyboardLastRow = (gEasyChatStruct->numUnlockedGroups + 1) / 2;
 }
@@ -550,7 +550,7 @@ void InitEasyChatPhrases(void)
         gSaveBlock1.unlockedTrendySayings[i] = 0;
 }
 
-void sub_80E682C(void (*func)(void))
+void StartEasyChatFunction(void (*func)(void))
 {
     gEasyChatStruct->unk20 = func;
     gEasyChatStruct->funcState = 0;
@@ -575,8 +575,8 @@ void sub_80E683C(void)
         gEasyChatStruct->unk1AA[2] = 7;
         gEasyChatStruct->unk1AA[3] = 7;
     }
-    gEasyChatStruct->unk1A8 = 0;
-    gEasyChatStruct->unk1A9 = 0;
+    gEasyChatStruct->keyboardRow = 0;
+    gEasyChatStruct->keyboardColumn = 0;
     gEasyChatStruct->keyboardScrollOffset = 0;
     gEasyChatStruct->unk1B7 = 0;
     sub_80E9A4C();
@@ -613,7 +613,7 @@ void sub_80E68E8(void)
         if (gEasyChatStruct->unk99A6[i] == 0)
             gEasyChatStruct->unk99A6[i] = 2;
     }
-    gEasyChatStruct->unk99A4 = 0;
+    gEasyChatStruct->wordSelectRow = 0;
     gEasyChatStruct->wordSelectColumn = 0;
     gEasyChatStruct->wordSelectScrollOffset = 0;
     sub_80E9A4C();
@@ -646,7 +646,7 @@ void sub_80E69F8(void)
     }
 }
 
-void sub_80E6A6C(void)
+void VBlankCB_EasyChatScreen(void)
 {
     LoadOam();
     ProcessSpriteCopyRequests();
@@ -655,7 +655,7 @@ void sub_80E6A6C(void)
     ScanlineEffect_InitHBlankDmaTransfer();
 }
 
-void sub_80E6A88(void)
+void CB2_EasyChatScreen(void)
 {
     gEasyChatStruct->unk20();
     AnimateSprites();
@@ -666,7 +666,7 @@ void sub_80E6A88(void)
 void sub_80E6AA8(void)
 {
     if (!UpdatePaletteFade())
-        sub_80E682C(sub_80E6AC4);
+        StartEasyChatFunction(sub_80E6AC4);
 }
 
 void sub_80E6AC4(void)
@@ -674,10 +674,10 @@ void sub_80E6AC4(void)
     sub_80E88F0();
     sub_80E8398(0);
     sub_80E91D4(0);
-    sub_80E682C(sub_80E6AE4);
+    StartEasyChatFunction(HandleEasyChatInput_Phrase);
 }
 
-void sub_80E6AE4(void)
+void HandleEasyChatInput_Phrase(void)
 {
     gEasyChatStruct->unk87 = sub_80E75D8();
     if (gEasyChatStruct->unk87)
@@ -690,13 +690,13 @@ void sub_80E6AE4(void)
             switch (gEasyChatStruct->mainCursorColumn)
             {
             case 0:
-                sub_80E682C(sub_80E6BC0);
+                StartEasyChatFunction(DoDeleteAllButton);
                 return;
             case 1:
-                sub_80E682C(sub_80E6C84);
+                StartEasyChatFunction(StartConfirmExitPrompt);
                 return;
             case 2:
-                sub_80E682C(sub_80E6D7C);
+                StartEasyChatFunction(TryConfirmWords);
                 return;
             }
         }
@@ -704,17 +704,17 @@ void sub_80E6AE4(void)
         {
             gEasyChatStruct->unk27 = gEasyChatStruct->mainCursorRow * gEasyChatStruct->numColumns + gEasyChatStruct->mainCursorColumn;
             sub_80E7574();
-            sub_80E682C(sub_80E6F68);
+            StartEasyChatFunction(OpenKeyboard);
             return;
         }
     }
     if (JOY_NEW(B_BUTTON))
     {
-        sub_80E682C(sub_80E6C84);
+        StartEasyChatFunction(StartConfirmExitPrompt);
     }
 }
 
-void sub_80E6BC0(void)
+void DoDeleteAllButton(void)
 {
     switch (gEasyChatStruct->funcState)
     {
@@ -737,7 +737,7 @@ void sub_80E6BC0(void)
         switch (Menu_ProcessInputNoWrap_())
         {
         case 0:
-            sub_80E7D6C();
+            ResetCurrentPhrase();
             sub_80E98C4();
             sub_80E95A4();
             gEasyChatStruct->funcState++;
@@ -749,17 +749,17 @@ void sub_80E6BC0(void)
         }
         break;
     case 2:
-        sub_80E81FC();
-        sub_80E682C(sub_80E6AC4);
+        ClosePrompt();
+        StartEasyChatFunction(sub_80E6AC4);
         break;
     case 100:
         if (JOY_NEW(A_BUTTON | B_BUTTON))
-            sub_80E682C(sub_80E6AC4);
+            StartEasyChatFunction(sub_80E6AC4);
         break;
     }
 }
 
-void sub_80E6C84(void)
+void StartConfirmExitPrompt(void)
 {
     switch (gEasyChatStruct->funcState)
     {
@@ -801,7 +801,7 @@ void sub_80E6C84(void)
         {
         case 0:
             gSpecialVar_Result = 0;
-            sub_80E682C(sub_80E752C);
+            StartEasyChatFunction(ExitEasyChatScreen);
             break;
         case -1:
         case 1:
@@ -811,13 +811,13 @@ void sub_80E6C84(void)
         break;
     case 0xFF:
         Menu_DestroyCursor();
-        sub_80E81FC();
-        sub_80E682C(sub_80E6AC4);
+        ClosePrompt();
+        StartEasyChatFunction(sub_80E6AC4);
         break;
     }
 }
 
-void sub_80E6D7C(void)
+void TryConfirmWords(void)
 {
     switch (gEasyChatStruct->funcState)
     {
@@ -831,7 +831,7 @@ void sub_80E6D7C(void)
         }
         if (gEasyChatStruct->type == EASY_CHAT_TYPE_TRENDY_PHRASE)
         {
-            if (sub_80E7FA8() == 0)
+            if (DidPhraseChange() == 0)
             {
                 sub_80E91D4(8);
                 gEasyChatStruct->funcState = 10;
@@ -844,9 +844,9 @@ void sub_80E6D7C(void)
                 break;
             }
         }
-        if (gEasyChatStruct->type == EASY_CHAT_TYPE_MAIL && sub_80E7FA8() == 0)
+        if (gEasyChatStruct->type == EASY_CHAT_TYPE_MAIL && DidPhraseChange() == 0)
         {
-            sub_80E682C(sub_80E6C84);
+            StartEasyChatFunction(StartConfirmExitPrompt);
         }
         else
         {
@@ -861,42 +861,42 @@ void sub_80E6D7C(void)
         switch (Menu_ProcessInputNoWrap_())
         {
         case 0:
-            gSpecialVar_Result = (sub_80E7FA8() != 0);
+            gSpecialVar_Result = (DidPhraseChange() != 0);
             SaveCurrentPhrase();
             if (gEasyChatStruct->type == EASY_CHAT_TYPE_PROFILE)
                 gSpecialVar_0x8004 = sub_80E8094();
             if (gEasyChatStruct->type == EASY_CHAT_TYPE_TRENDY_PHRASE)  // dewford trend?
             {
-                sub_80E81C0();
+                BufferCurrentPhraseToStringVar2();
                 gSpecialVar_0x8004 = TrySetTrendyPhrase(&gEasyChatStruct->unk9C7C);
             }
             if (gEasyChatStruct->type == EASY_CHAT_TYPE_GOOD_SAYING)
             {
                 if (gEasyChatStruct->currentPhrase[0] == EC_EMPTY_WORD || gEasyChatStruct->currentPhrase[1] == EC_EMPTY_WORD)
                     gSpecialVar_Result = 0;
-                gSpecialVar_0x8004 = sub_80E810C();
+                gSpecialVar_0x8004 = DidPlayerInputABerryMasterWifePhrase();
             }
-            sub_80E682C(sub_80E752C);
+            StartEasyChatFunction(ExitEasyChatScreen);
             break;
         case -1:
         case 1:
             Menu_DestroyCursor();
-            sub_80E81FC();
-            if (gEasyChatStruct->type == EASY_CHAT_TYPE_BARD_SONG && sub_80E7FA8() != 0)
+            ClosePrompt();
+            if (gEasyChatStruct->type == EASY_CHAT_TYPE_BARD_SONG && DidPhraseChange() != 0)
             {
                 gEasyChatStruct->funcState = 100;
             }
             else
             {
                 sub_80E95A4();
-                sub_80E682C(sub_80E6AC4);
+                StartEasyChatFunction(sub_80E6AC4);
             }
             break;
         }
         break;
     case 10:
         if (JOY_NEW(A_BUTTON | B_BUTTON))
-            sub_80E682C(sub_80E6AC4);
+            StartEasyChatFunction(sub_80E6AC4);
         break;
     case 100:
         sub_80E91D4(7);
@@ -907,14 +907,14 @@ void sub_80E6D7C(void)
             gEasyChatStruct->funcState++;
         break;
     case 102:
-        sub_80E7E50();
+        ResetCurrentPhraseToSaved();
         sub_80E95A4();
-        sub_80E682C(sub_80E6AC4);
+        StartEasyChatFunction(sub_80E6AC4);
         break;
     }
 }
 
-void sub_80E6F68(void)
+void OpenKeyboard(void)
 {
     switch (gEasyChatStruct->funcState)
     {
@@ -932,20 +932,20 @@ void sub_80E6F68(void)
             sub_80E8D8C(1);
             sub_80E8420();
             sub_80E8958(0);
-            sub_80E682C(sub_80E6FC8);
+            StartEasyChatFunction(HandleEasyChatInput_Keyboard);
         }
         break;
     }
 }
 
-void sub_80E6FC8(void)
+void HandleEasyChatInput_Keyboard(void)
 {
-    gEasyChatStruct->unk96 = sub_80E77C8();
+    gEasyChatStruct->unk96 = MoveKeyboardCursor();
     if (gEasyChatStruct->unk1C0 != 0)
     {
         PlaySE(SE_SELECT);
-        gEasyChatStruct->unk1C4 = sub_80E6FC8;
-        sub_80E682C(sub_80E7458);
+        gEasyChatStruct->unk1C4 = HandleEasyChatInput_Keyboard;
+        StartEasyChatFunction(sub_80E7458);
     }
     else
     {
@@ -956,10 +956,10 @@ void sub_80E6FC8(void)
             if (gEasyChatStruct->unk1B7 != 0)
             {
                 PlaySE(SE_SELECT);
-                switch (gEasyChatStruct->unk1A8)
+                switch (gEasyChatStruct->keyboardRow)
                 {
                 case 1:
-                    sub_80E682C(sub_80E718C);
+                    StartEasyChatFunction(SwitchKeyboardMode);
                     break;
                 case 2:
                     if (gEasyChatStruct->type != EASY_CHAT_TYPE_BARD_SONG)
@@ -970,33 +970,33 @@ void sub_80E6FC8(void)
                     }
                     break;
                 case 3:
-                    sub_80E682C(sub_80E7114);
+                    StartEasyChatFunction(CloseKeyboard);
                     break;
                 }
             }
             else
             {
                 if (gEasyChatStruct->inAlphabetMode == 0
-                 || gEasyChatStruct->numUnlockedAlphabetWords[gEasyChatStruct->unk40[gEasyChatStruct->unk1A8][gEasyChatStruct->unk1A9]] != 0)
+                 || gEasyChatStruct->numUnlockedAlphabetWords[gEasyChatStruct->unk40[gEasyChatStruct->keyboardRow][gEasyChatStruct->keyboardColumn]] != 0)
                 {
                     PlaySE(SE_SELECT);
-                    sub_80E7AD4();
-                    sub_80E682C(sub_80E7218);
+                    SelectKeyboardGroup();
+                    StartEasyChatFunction(OpenWordSelect);
                 }
             }
         }
         else if (JOY_NEW(B_BUTTON))
         {
-            sub_80E682C(sub_80E7114);
+            StartEasyChatFunction(CloseKeyboard);
         }
         else if (JOY_NEW(SELECT_BUTTON))
         {
-            sub_80E682C(sub_80E718C);
+            StartEasyChatFunction(SwitchKeyboardMode);
         }
     }
 }
 
-void sub_80E7114(void)
+void CloseKeyboard(void)
 {
     switch (gEasyChatStruct->funcState)
     {
@@ -1016,12 +1016,12 @@ void sub_80E7114(void)
             gEasyChatStruct->funcState++;
         break;
     case 4:
-        sub_80E682C(sub_80E6AC4);
+        StartEasyChatFunction(sub_80E6AC4);
         break;
     }
 }
 
-void sub_80E718C(void)
+void SwitchKeyboardMode(void)
 {
     switch (gEasyChatStruct->funcState)
     {
@@ -1050,13 +1050,13 @@ void sub_80E718C(void)
         {
             sub_80E8420();
             sub_80E8958(0);
-            sub_80E682C(sub_80E6FC8);
+            StartEasyChatFunction(HandleEasyChatInput_Keyboard);
         }
         break;
     }
 }
 
-void sub_80E7218(void)
+void OpenWordSelect(void)
 {
     switch (gEasyChatStruct->funcState)
     {
@@ -1082,21 +1082,21 @@ void sub_80E7218(void)
     case 10:
         sub_80E87CC(1);
         sub_80E8958(1);
-        sub_80E682C(sub_80E7294);
+        StartEasyChatFunction(HandleEasyChatInput_WordSelect);
         break;
     case 11:
         break;
     }
 }
 
-void sub_80E7294(void)
+void HandleEasyChatInput_WordSelect(void)
 {
-    gEasyChatStruct->unk1B9 = sub_80E7B40();
+    gEasyChatStruct->unk1B9 = MoveWordSelectCursor();
     if (gEasyChatStruct->unk1C0 != 0)
     {
         PlaySE(SE_SELECT);
-        gEasyChatStruct->unk1C4 = sub_80E7294;
-        sub_80E682C(sub_80E7458);
+        gEasyChatStruct->unk1C4 = HandleEasyChatInput_WordSelect;
+        StartEasyChatFunction(sub_80E7458);
     }
     else
     {
@@ -1105,23 +1105,23 @@ void sub_80E7294(void)
         if (JOY_NEW(A_BUTTON))
         {
             PlaySE(SE_SELECT);
-            sub_80E682C(sub_80E7324);
+            StartEasyChatFunction(CloseWordSelect);
         }
         else if (JOY_NEW(B_BUTTON))
         {
-            sub_80E682C(sub_80E73D0);
+            StartEasyChatFunction(ReturnToKeyboard);
         }
     }
 }
 
-void sub_80E7324(void)
+void CloseWordSelect(void)
 {
     switch (gEasyChatStruct->funcState)
     {
     case 0:
-        if (!sub_80E7DD0())
+        if (!SelectNewWord())
         {
-            sub_80E682C(sub_80E7294);
+            StartEasyChatFunction(HandleEasyChatInput_WordSelect);
         }
         else
         {
@@ -1142,15 +1142,15 @@ void sub_80E7324(void)
             gEasyChatStruct->funcState++;
         break;
     case 4:
-        if (gEasyChatStruct->type == EASY_CHAT_TYPE_BARD_SONG && sub_80E7FA8() != 0)
-            sub_80E682C(sub_80E6D7C);
+        if (gEasyChatStruct->type == EASY_CHAT_TYPE_BARD_SONG && DidPhraseChange() != 0)
+            StartEasyChatFunction(TryConfirmWords);
         else
-            sub_80E682C(sub_80E6AC4);
+            StartEasyChatFunction(sub_80E6AC4);
         break;
     }
 }
 
-void sub_80E73D0(void)
+void ReturnToKeyboard(void)
 {
     switch (gEasyChatStruct->funcState)
     {
@@ -1179,7 +1179,7 @@ void sub_80E73D0(void)
         break;
     case 4:
         sub_80E9974();
-        sub_80E682C(sub_80E6FC8);
+        StartEasyChatFunction(HandleEasyChatInput_Keyboard);
         break;
     }
 }
@@ -1189,7 +1189,7 @@ void sub_80E7458(void)
     switch (gEasyChatStruct->funcState)
     {
     case 0:
-        if (gEasyChatStruct->unk1C4 == sub_80E6FC8)
+        if (gEasyChatStruct->unk1C4 == HandleEasyChatInput_Keyboard)
             sub_80E9D7C();
         else
             sub_80E9D00();
@@ -1199,27 +1199,27 @@ void sub_80E7458(void)
     case 1:
         if (sub_80E9E54())
         {
-            if (gEasyChatStruct->unk1C4 == sub_80E6FC8)
+            if (gEasyChatStruct->unk1C4 == HandleEasyChatInput_Keyboard)
             {
                 sub_80E9D7C();
                 gEasyChatStruct->keyboardScrollOffset += gEasyChatStruct->unk1C0;
-                sub_80E7A98();
+                ReduceToValidKeyboardColumn();
                 gEasyChatStruct->unk96 = TRUE;
             }
             else
             {
                 gEasyChatStruct->wordSelectScrollOffset += gEasyChatStruct->unk1C0;
-                sub_80E7D30();
+                ReduceToValidWordSelectColumn();
                 gEasyChatStruct->unk1B9 = 1;
             }
             gEasyChatStruct->unk1BE = 2;
-            sub_80E682C(gEasyChatStruct->unk1C4);
+            StartEasyChatFunction(gEasyChatStruct->unk1C4);
         }
         break;
     }
 }
 
-void sub_80E752C(void)
+void ExitEasyChatScreen(void)
 {
     switch (gEasyChatStruct->funcState)
     {
@@ -1336,7 +1336,7 @@ bool8 sub_80E75D8(void)
     return FALSE;
 }
 
-bool8 sub_80E77C8(void)
+bool8 MoveKeyboardCursor(void)
 {
     bool8 pressedLeftRight = FALSE;
     bool8 pressedUpDown;
@@ -1345,16 +1345,16 @@ bool8 sub_80E77C8(void)
     {
         if (JOY_REPEAT(DPAD_UP))
         {
-            gEasyChatStruct->unk1A8--;
-            if (gEasyChatStruct->unk1A8 < 1)
-                gEasyChatStruct->unk1A8 = 3;
+            gEasyChatStruct->keyboardRow--;
+            if (gEasyChatStruct->keyboardRow < 1)
+                gEasyChatStruct->keyboardRow = 3;
             return TRUE;
         }
         else if (JOY_REPEAT(DPAD_DOWN))
         {
-            gEasyChatStruct->unk1A8++;
-            if (gEasyChatStruct->unk1A8 > 3)
-                gEasyChatStruct->unk1A8 = 1;
+            gEasyChatStruct->keyboardRow++;
+            if (gEasyChatStruct->keyboardRow > 3)
+                gEasyChatStruct->keyboardRow = 1;
             return TRUE;
         }
     }
@@ -1366,22 +1366,22 @@ bool8 sub_80E77C8(void)
 
             if (JOY_REPEAT(DPAD_UP))
             {
-                gEasyChatStruct->unk1A8--;
-                if (gEasyChatStruct->unk1A8 < 0)
-                    gEasyChatStruct->unk1A8 = 3;
+                gEasyChatStruct->keyboardRow--;
+                if (gEasyChatStruct->keyboardRow < 0)
+                    gEasyChatStruct->keyboardRow = 3;
                 pressedUpDown = TRUE;
             }
             else if (JOY_REPEAT(DPAD_DOWN))
             {
-                gEasyChatStruct->unk1A8++;
-                if (gEasyChatStruct->unk1A8 > 3)
-                    gEasyChatStruct->unk1A8 = 0;
+                gEasyChatStruct->keyboardRow++;
+                if (gEasyChatStruct->keyboardRow > 3)
+                    gEasyChatStruct->keyboardRow = 0;
                 pressedUpDown = TRUE;
             }
 
             if (pressedUpDown)
             {
-                sub_80E7A98();
+                ReduceToValidKeyboardColumn();
                 return TRUE;
             }
         }
@@ -1392,19 +1392,19 @@ bool8 sub_80E77C8(void)
 
             if (JOY_REPEAT(DPAD_UP))
             {
-                if (gEasyChatStruct->unk1A8 == 0)
+                if (gEasyChatStruct->keyboardRow == 0)
                     return FALSE;
-                gEasyChatStruct->unk1A8--;
-                if (gEasyChatStruct->unk1A8 < gEasyChatStruct->keyboardScrollOffset)
+                gEasyChatStruct->keyboardRow--;
+                if (gEasyChatStruct->keyboardRow < gEasyChatStruct->keyboardScrollOffset)
                     gEasyChatStruct->unk1C0 = -1;
                 pressedUpDown = TRUE;
             }
             else if (JOY_REPEAT(DPAD_DOWN))
             {
-                if (gEasyChatStruct->unk1A8 >= gEasyChatStruct->keyboardLastRow - 1)
+                if (gEasyChatStruct->keyboardRow >= gEasyChatStruct->keyboardLastRow - 1)
                     return FALSE;
-                gEasyChatStruct->unk1A8++;
-                if (gEasyChatStruct->unk1A8 > gEasyChatStruct->keyboardScrollOffset + 3)
+                gEasyChatStruct->keyboardRow++;
+                if (gEasyChatStruct->keyboardRow > gEasyChatStruct->keyboardScrollOffset + 3)
                     gEasyChatStruct->unk1C0 = 1;
                 pressedUpDown = TRUE;
             }
@@ -1413,7 +1413,7 @@ bool8 sub_80E77C8(void)
             {
                 if (gEasyChatStruct->unk1C0 == 0)
                 {
-                    sub_80E7A98();
+                    ReduceToValidKeyboardColumn();
                     return TRUE;
                 }
                 return FALSE;
@@ -1423,19 +1423,19 @@ bool8 sub_80E77C8(void)
 
     if (JOY_REPEAT(DPAD_LEFT))
     {
-        if (gEasyChatStruct->unk1A9 != 0)
-            gEasyChatStruct->unk1A9--;
+        if (gEasyChatStruct->keyboardColumn != 0)
+            gEasyChatStruct->keyboardColumn--;
         else
-            gEasyChatStruct->unk1A9 = gEasyChatStruct->unk1AA[gEasyChatStruct->unk1A8];
+            gEasyChatStruct->keyboardColumn = gEasyChatStruct->unk1AA[gEasyChatStruct->keyboardRow];
         pressedLeftRight = TRUE;
     }
     else if (JOY_REPEAT(DPAD_RIGHT))
     {
         if (gEasyChatStruct->unk1B7 != 0
-         || gEasyChatStruct->unk1A9 == gEasyChatStruct->unk1AA[gEasyChatStruct->unk1A8])
-            gEasyChatStruct->unk1A9 = 0;
+         || gEasyChatStruct->keyboardColumn == gEasyChatStruct->unk1AA[gEasyChatStruct->keyboardRow])
+            gEasyChatStruct->keyboardColumn = 0;
         else
-            gEasyChatStruct->unk1A9++;
+            gEasyChatStruct->keyboardColumn++;
         pressedLeftRight = TRUE;
     }
 
@@ -1443,21 +1443,21 @@ bool8 sub_80E77C8(void)
     {
         s8 r9 = gEasyChatStruct->unk1B7;
 
-        gEasyChatStruct->unk1B7 = (gEasyChatStruct->unk1A9 == gEasyChatStruct->unk1AA[gEasyChatStruct->unk1A8]);
+        gEasyChatStruct->unk1B7 = (gEasyChatStruct->keyboardColumn == gEasyChatStruct->unk1AA[gEasyChatStruct->keyboardRow]);
         if (gEasyChatStruct->unk1B7 != 0)
         {
-            gEasyChatStruct->unk1A8 -= gEasyChatStruct->keyboardScrollOffset;
-            if (gEasyChatStruct->unk1A8 == 0)
+            gEasyChatStruct->keyboardRow -= gEasyChatStruct->keyboardScrollOffset;
+            if (gEasyChatStruct->keyboardRow == 0)
             {
-                gEasyChatStruct->unk1A8 = 1;
-                gEasyChatStruct->unk1A9 = gEasyChatStruct->unk1AA[gEasyChatStruct->unk1A8];
+                gEasyChatStruct->keyboardRow = 1;
+                gEasyChatStruct->keyboardColumn = gEasyChatStruct->unk1AA[gEasyChatStruct->keyboardRow];
             }
         }
         else if (r9 != 0)
         {
-            gEasyChatStruct->unk1A8 += gEasyChatStruct->keyboardScrollOffset;
-            if (gEasyChatStruct->unk1A9 != 0)
-                gEasyChatStruct->unk1A9 = gEasyChatStruct->unk1AA[gEasyChatStruct->unk1A8] - 1;
+            gEasyChatStruct->keyboardRow += gEasyChatStruct->keyboardScrollOffset;
+            if (gEasyChatStruct->keyboardColumn != 0)
+                gEasyChatStruct->keyboardColumn = gEasyChatStruct->unk1AA[gEasyChatStruct->keyboardRow] - 1;
         }
         return TRUE;
     }
@@ -1465,31 +1465,31 @@ bool8 sub_80E77C8(void)
     return FALSE;
 }
 
-void sub_80E7A98(void)
+void ReduceToValidKeyboardColumn(void)
 {
-    if (gEasyChatStruct->unk1A9 >= gEasyChatStruct->unk1AA[gEasyChatStruct->unk1A8])
-        gEasyChatStruct->unk1A9 = gEasyChatStruct->unk1AA[gEasyChatStruct->unk1A8] - 1;
+    if (gEasyChatStruct->keyboardColumn >= gEasyChatStruct->unk1AA[gEasyChatStruct->keyboardRow])
+        gEasyChatStruct->keyboardColumn = gEasyChatStruct->unk1AA[gEasyChatStruct->keyboardRow] - 1;
 }
 
-void sub_80E7AD4(void)
+void SelectKeyboardGroup(void)
 {
     if (gEasyChatStruct->inAlphabetMode == 0)
-        gEasyChatStruct->unk1B8 = gEasyChatStruct->unlockedGroupIds[gEasyChatStruct->unk1A8][gEasyChatStruct->unk1A9];
+        gEasyChatStruct->unk1B8 = gEasyChatStruct->unlockedGroupIds[gEasyChatStruct->keyboardRow][gEasyChatStruct->keyboardColumn];
     else
-        gEasyChatStruct->unk1B8 = gEasyChatStruct->unk40[gEasyChatStruct->unk1A8][gEasyChatStruct->unk1A9];
+        gEasyChatStruct->unk1B8 = gEasyChatStruct->unk40[gEasyChatStruct->keyboardRow][gEasyChatStruct->keyboardColumn];
 }
 
-bool8 sub_80E7B40(void)
+bool8 MoveWordSelectCursor(void)
 {
     bool8 pressedUpDown = FALSE;
 
     gEasyChatStruct->unk1C0 = 0;
     if (JOY_REPEAT(DPAD_UP))
     {
-        if (gEasyChatStruct->unk99A4 == 0)
+        if (gEasyChatStruct->wordSelectRow == 0)
             return FALSE;
-        gEasyChatStruct->unk99A4--;
-        if (gEasyChatStruct->unk99A4 < gEasyChatStruct->wordSelectScrollOffset)
+        gEasyChatStruct->wordSelectRow--;
+        if (gEasyChatStruct->wordSelectRow < gEasyChatStruct->wordSelectScrollOffset)
         {
             gEasyChatStruct->unk1C0 = -1;
             return FALSE;
@@ -1498,10 +1498,10 @@ bool8 sub_80E7B40(void)
     }
     else if (JOY_REPEAT(DPAD_DOWN))
     {
-        if (gEasyChatStruct->unk99A4 >= gEasyChatStruct->unk9A28 - 1)
+        if (gEasyChatStruct->wordSelectRow >= gEasyChatStruct->unk9A28 - 1)
             return FALSE;
-        gEasyChatStruct->unk99A4++;
-        if (gEasyChatStruct->unk99A4 >= gEasyChatStruct->wordSelectScrollOffset + 4)
+        gEasyChatStruct->wordSelectRow++;
+        if (gEasyChatStruct->wordSelectRow >= gEasyChatStruct->wordSelectScrollOffset + 4)
         {
             gEasyChatStruct->unk1C0 = 1;
             return FALSE;
@@ -1511,7 +1511,7 @@ bool8 sub_80E7B40(void)
 
     if (pressedUpDown)
     {
-        sub_80E7D30();
+        ReduceToValidWordSelectColumn();
         return TRUE;
     }
 
@@ -1519,13 +1519,13 @@ bool8 sub_80E7B40(void)
     {
         gEasyChatStruct->wordSelectColumn--;
         if (gEasyChatStruct->wordSelectColumn < 0)
-            gEasyChatStruct->wordSelectColumn = gEasyChatStruct->unk99A6[gEasyChatStruct->unk99A4] - 1;
+            gEasyChatStruct->wordSelectColumn = gEasyChatStruct->unk99A6[gEasyChatStruct->wordSelectRow] - 1;
         return TRUE;
     }
     else if (JOY_REPEAT(DPAD_RIGHT))
     {
         gEasyChatStruct->wordSelectColumn++;
-        if (gEasyChatStruct->wordSelectColumn >= gEasyChatStruct->unk99A6[gEasyChatStruct->unk99A4])
+        if (gEasyChatStruct->wordSelectColumn >= gEasyChatStruct->unk99A6[gEasyChatStruct->wordSelectRow])
             gEasyChatStruct->wordSelectColumn = 0;
         return TRUE;
     }
@@ -1538,7 +1538,7 @@ bool8 sub_80E7B40(void)
             if (gEasyChatStruct->unk1C0 < -4)
                 gEasyChatStruct->unk1C0 = -4;
         }
-        gEasyChatStruct->unk99A4 += gEasyChatStruct->unk1C0;
+        gEasyChatStruct->wordSelectRow += gEasyChatStruct->unk1C0;
         gEasyChatStruct->unk1BE = 4;
     }
     else if (JOY_NEW(SELECT_BUTTON))
@@ -1549,20 +1549,20 @@ bool8 sub_80E7B40(void)
             if (gEasyChatStruct->unk1C0 > 4)
                 gEasyChatStruct->unk1C0 = 4;
         }
-        gEasyChatStruct->unk99A4 += gEasyChatStruct->unk1C0;
+        gEasyChatStruct->wordSelectRow += gEasyChatStruct->unk1C0;
         gEasyChatStruct->unk1BE = 4;
     }
 
     return FALSE;
 }
 
-void sub_80E7D30(void)
+void ReduceToValidWordSelectColumn(void)
 {
-    if (gEasyChatStruct->wordSelectColumn >= gEasyChatStruct->unk99A6[gEasyChatStruct->unk99A4])
-        gEasyChatStruct->wordSelectColumn = gEasyChatStruct->unk99A6[gEasyChatStruct->unk99A4] - 1;
+    if (gEasyChatStruct->wordSelectColumn >= gEasyChatStruct->unk99A6[gEasyChatStruct->wordSelectRow])
+        gEasyChatStruct->wordSelectColumn = gEasyChatStruct->unk99A6[gEasyChatStruct->wordSelectRow] - 1;
 }
 
-void sub_80E7D6C(void)
+void ResetCurrentPhrase(void)
 {
     u16 i;
 
@@ -1578,9 +1578,9 @@ static void SaveCurrentPhrase(void)
         gEasyChatStruct->savedPhrase[i] = gEasyChatStruct->currentPhrase[i];
 }
 
-bool8 sub_80E7DD0(void)
+bool8 SelectNewWord(void)
 {
-    u16 easyChatWord = gEasyChatStruct->selectedGroupWords[gEasyChatStruct->unk99A4][gEasyChatStruct->wordSelectColumn];
+    u16 easyChatWord = gEasyChatStruct->selectedGroupWords[gEasyChatStruct->wordSelectRow][gEasyChatStruct->wordSelectColumn];
 
     if (gEasyChatStruct->unk7D != 0
      && gEasyChatStruct->unk7E[gEasyChatStruct->mainCursorRow] > 1
@@ -1592,7 +1592,7 @@ bool8 sub_80E7DD0(void)
     return TRUE;
 }
 
-void sub_80E7E50(void)
+void ResetCurrentPhraseToSaved(void)
 {
     u16 r5 = 0;
     u16 i;
@@ -1632,7 +1632,7 @@ void sub_80E7F00(u16 index, u16 easyChatWord)
     gEasyChatStruct->currentPhrase[index] = easyChatWord;
 }
 
-u8 sub_80E7FA8(void)
+u8 DidPhraseChange(void)
 {
     u16 r8 = 0;
     u16 i;
@@ -1692,7 +1692,7 @@ bool8 sub_80E8094(void)
     return TRUE;
 }
 
-u8 sub_80E810C(void)
+u8 DidPlayerInputABerryMasterWifePhrase(void)
 {
     u16 i;
 
@@ -1722,7 +1722,7 @@ u8 sub_80E810C(void)
     return 0;
 }
 
-void sub_80E81C0(void)
+void BufferCurrentPhraseToStringVar2(void)
 {
     u8 *ptr;
 
@@ -1731,7 +1731,7 @@ void sub_80E81C0(void)
     sub_80EB218(ptr, gEasyChatStruct->unk9C7E, 0);
 }
 
-void sub_80E81FC(void)
+void ClosePrompt(void)
 {
     PlaySE(SE_SELECT);
     sub_80E95A4();
