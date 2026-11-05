@@ -377,7 +377,7 @@ static void InitGiddyTaleList(void)
     totalWords = 0;
     for (i = 0; i < ARRAY_COUNT(wordGroupsAndCount); i++)
     {
-        wordGroupsAndCount[i][1] = sub_80EAE88(wordGroupsAndCount[i][0]);
+        wordGroupsAndCount[i][1] = EasyChat_GetNumWordsInGroup(wordGroupsAndCount[i][0]);
         totalWords += wordGroupsAndCount[i][1];
     }
 
@@ -401,7 +401,7 @@ static void InitGiddyTaleList(void)
             }
             if (var == ARRAY_COUNT(wordGroupsAndCount))
                 var = 0;
-            giddy->randomWords[i] = sub_80EB784(wordGroupsAndCount[var][0]);
+            giddy->randomWords[i] = GetRandomEasyChatWordFromUnlockedGroup(wordGroupsAndCount[var][0]);
         }
     }
 }
