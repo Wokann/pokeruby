@@ -241,12 +241,12 @@ static const struct SpriteTemplate sSpriteTemplate_StarterCircle =
     .callback = SpriteCB_StarterPokemon,
 };
 
-static void MainCallback2(void);
-static void Task_StarterChoose1(u8 taskId);
-static void Task_StarterChoose2(u8 taskId);
+static void CB2_StarterChoose(void);
+static void Task_StarterChoose(u8 taskId);
+static void Task_HandleStarterChooseInput(u8 taskId);
 static void Task_WaitForStarterSprite(u8 taskId);
-static void Task_StarterChoose4(u8 taskId);
-static void Task_StarterChoose5(u8 taskId);
+static void Task_AskConfirmStarter(u8 taskId);
+static void Task_HandleConfirmStarterInput(u8 taskId);
 static void Task_DeclineStarter(u8 taskId);
 
 static void CreateStarterPokemonLabel(u8, u8 selection);
@@ -327,7 +327,7 @@ void CB2_ChooseStarter(void)
     REG_DISPSTAT |= DISPSTAT_VBLANK_INTR;
 
     SetVBlankCallback(VblankCB_StarterChoose);
-    SetMainCallback2(MainCallback2);
+    SetMainCallback2(CB2_StarterChoose);
 
     REG_WININ = WININ_WIN0_BG_ALL | WININ_WIN0_OBJ | WININ_WIN0_CLR;
     REG_WINOUT = WINOUT_WIN01_BG_ALL | WINOUT_WIN01_OBJ;
@@ -341,7 +341,7 @@ void CB2_ChooseStarter(void)
     REG_BG0CNT = BGCNT_PRIORITY(0) | BGCNT_CHARBASE(2) | BGCNT_SCREENBASE(31) | BGCNT_16COLOR | BGCNT_TXT256x256;
     REG_DISPCNT = DISPCNT_MODE_0 | DISPCNT_OBJ_1D_MAP | DISPCNT_BG0_ON | DISPCNT_BG2_ON | DISPCNT_BG3_ON | DISPCNT_OBJ_ON | DISPCNT_WIN0_ON;
 
-    taskId = CreateTask(Task_StarterChoose1, 0);
+    taskId = CreateTask(Task_StarterChoose, 0);
     gTasks[taskId].tStarterSelection = 1;
 
     //Create hand sprite
@@ -366,7 +366,7 @@ void CB2_ChooseStarter(void)
     gSprites[spriteId].sBallId = 2;
 }
 
-static void MainCallback2(void)
+static void CB2_StarterChoose(void)
 {
     RunTasks();
     AnimateSprites();
@@ -374,15 +374,15 @@ static void MainCallback2(void)
     UpdatePaletteFade();
 }
 
-static void Task_StarterChoose1(u8 taskId)
+static void Task_StarterChoose(u8 taskId)
 {
     CreateStarterPokemonLabel(0xFF, gTasks[taskId].tStarterSelection);
     Menu_DrawStdWindowFrame(2, 14, 27, 19);
     Menu_PrintText(gText_BirchInTrouble, 3, 15);
-    gTasks[taskId].func = Task_StarterChoose2;
+    gTasks[taskId].func = Task_HandleStarterChooseInput;
 }
 
-static void Task_StarterChoose2(u8 taskId)
+static void Task_HandleStarterChooseInput(u8 taskId)
 {
     u8 selection = gTasks[taskId].tStarterSelection;
 
@@ -439,21 +439,21 @@ static void Task_WaitForStarterSprite(u8 taskId)
       gSprites[gTasks[taskId].tCircleSpriteId].x == STARTER_PKMN_POS_X &&
       gSprites[gTasks[taskId].tCircleSpriteId].y == STARTER_PKMN_POS_Y)
     {
-        gTasks[taskId].func = Task_StarterChoose4;
+        gTasks[taskId].func = Task_AskConfirmStarter;
     }
 }
 
-static void Task_StarterChoose4(u8 taskId)
+static void Task_AskConfirmStarter(u8 taskId)
 {
     PlayCry_Normal(GetStarterPokemon(gTasks[taskId].tStarterSelection), 0);
     Menu_DrawStdWindowFrame(2, 14, 27, 19);
     //"Do you choose this POKEMON?"
     Menu_PrintText(gText_ConfirmStarterChoice, 3, 15);
     DisplayYesNoMenu(21, 7, 1);
-    gTasks[taskId].func = Task_StarterChoose5;
+    gTasks[taskId].func = Task_HandleConfirmStarterInput;
 }
 
-static void Task_StarterChoose5(u8 taskId)
+static void Task_HandleConfirmStarterInput(u8 taskId)
 {
     u8 spriteId;
 
@@ -484,7 +484,7 @@ static void Task_StarterChoose5(u8 taskId)
 
 static void Task_DeclineStarter(u8 taskId)
 {
-    gTasks[taskId].func = Task_StarterChoose1;
+    gTasks[taskId].func = Task_StarterChoose;
 }
 
 void AddTextColorCtrlCode(u8 *string, u8 bgColor, u8 textColor, u8 shadowColor)
