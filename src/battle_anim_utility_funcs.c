@@ -22,14 +22,14 @@ static void AnimTask_BlendSpriteColor_Step2(u8);
 static void AnimTask_HardwarePaletteFade_Step(u8);
 static void AnimTask_TraceMonBlended_Step(u8);
 static void AnimMonTrace(struct Sprite *);
-static void sub_80E3194(u8);
-static void sub_80E3338(u8);
-static void sub_80E3704(u8);
+static void AnimTask_DrawFallingWhiteLinesOnAttacker_Step(u8);
+static void StatsChangeAnimation_Step1(u8);
+static void StatsChangeAnimation_Step3(u8);
 static void AnimTask_Flash_Step(u8);
 static void SetPalettesToColor(u32, u16);
 static void AnimTask_UpdateSlidingBg(u8);
-static void sub_80E3E64(u8);
-static void sub_80E4368(u8);
+static void UpdateMonScrollingBgMask(u8);
+static void AnimTask_WaitAndRestoreVisibility(u8);
 
 static const u16 sCurseLinesPalette = RGB_WHITE;
 
@@ -269,7 +269,7 @@ static void AnimMonTrace(struct Sprite *sprite)
     }
 }
 
-void sub_80E2F2C(u8 taskId)
+void AnimTask_DrawFallingWhiteLinesOnAttacker(u8 taskId)
 {
     u16 species;
     int spriteId, newSpriteId;
@@ -334,10 +334,10 @@ void sub_80E2F2C(u8 taskId)
     gBattle_BG1_Y = -gSprites[spriteId].y + 32;
     gTasks[taskId].data[0] = newSpriteId;
     gTasks[taskId].data[6] = var0;
-    gTasks[taskId].func = sub_80E3194;
+    gTasks[taskId].func = AnimTask_DrawFallingWhiteLinesOnAttacker_Step;
 }
 
-static void sub_80E3194(u8 taskId)
+static void AnimTask_DrawFallingWhiteLinesOnAttacker_Step(u8 taskId)
 {
     struct BattleAnimBgData animBgData;
     struct Sprite *sprite;
@@ -388,7 +388,7 @@ void InitStatsChangeAnimation(u8 taskId)
     for (i = 0; i < 8; i++)
         gTasks[taskId].data[i] = gBattleAnimArgs[i];
 
-    gTasks[taskId].func = sub_80E3338;
+    gTasks[taskId].func = StatsChangeAnimation_Step1;
 }
 
 #define tAnimSpriteId1    data[0]
@@ -410,7 +410,7 @@ void InitStatsChangeAnimation(u8 taskId)
 #define aMultipleBattlers  taskData[3]
 #define aSharply           taskData[4]
 
-static void sub_80E3338(u8 taskId)
+static void StatsChangeAnimation_Step1(u8 taskId)
 {
     int i;
     u8 battler1, battler2;
@@ -540,7 +540,7 @@ static void sub_80E3338(u8 taskId)
     gTasks[taskId].tAnimSpriteId2 = spriteId2;
     gTasks[taskId].tHidBattler2 = hidBattler2;
     gTasks[taskId].tBattler2SpriteId = gBattlerSpriteIds[battler2];
-    gTasks[taskId].func = sub_80E3704;
+    gTasks[taskId].func = StatsChangeAnimation_Step3;
 
     if (aDecrease == FALSE)
         PlaySE12WithPanning(SE_M_STAT_INCREASE, BattleAnimAdjustPanning2(SOUND_PAN_ATTACKER));
@@ -554,7 +554,7 @@ static void sub_80E3338(u8 taskId)
 #undef aMultipleBattlers
 #undef aSharply
 
-static void sub_80E3704(u8 taskId)
+static void StatsChangeAnimation_Step3(u8 taskId)
 {
     gBattle_BG1_Y += gTasks[taskId].tVelocity;
 
@@ -852,10 +852,10 @@ void StartMonScrollingBgMask(u8 taskId, int UNUSED unused, u16 scrollSpeed, u8 b
     gTasks[taskId].data[0] = spriteId;
     gTasks[taskId].data[2] = includePartner;
     gTasks[taskId].data[3] = spriteId2;
-    gTasks[taskId].func = sub_80E3E64;
+    gTasks[taskId].func = UpdateMonScrollingBgMask;
 }
 
-static void sub_80E3E64(u8 taskId)
+static void UpdateMonScrollingBgMask(u8 taskId)
 {
     gTasks[taskId].data[13] += gTasks[taskId].data[1] < 0 ? -gTasks[taskId].data[1] : gTasks[taskId].data[1];
     if (gTasks[taskId].data[1] < 0)
@@ -920,7 +920,7 @@ void AnimTask_GetBattleEnvironment(u8 taskId)
     DestroyAnimVisualTask(taskId);
 }
 
-void sub_80E4028(u8 taskId)
+void AnimTask_CopyPalUnfadedToBackup(u8 taskId)
 {
     u32 selectedPalettes;
     u8 *dest;
@@ -953,7 +953,7 @@ void sub_80E4028(u8 taskId)
 }
 
 
-void sub_80E40D0(u8 taskId)
+void AnimTask_CopyPalUnfadedFromBackup(u8 taskId)
 {
     u32 selectedPalettes;
     u8 *src;
@@ -1054,7 +1054,7 @@ void AnimTask_SetAnimAttackerAndTargetForEffectAtk(u8 taskId)
     DestroyAnimVisualTask(taskId);
 }
 
-void sub_80E4300(u8 taskId)
+void AnimTask_SetAttackerInvisibleWaitForSignal(u8 taskId)
 {
     if (IsContest())
     {
@@ -1064,12 +1064,12 @@ void sub_80E4300(u8 taskId)
     {
         gTasks[taskId].data[0] = gBattleSpriteInfo[gBattleAnimAttacker].invisible;
         gBattleSpriteInfo[gBattleAnimAttacker].invisible = TRUE;
-        gTasks[taskId].func = sub_80E4368;
+        gTasks[taskId].func = AnimTask_WaitAndRestoreVisibility;
         gAnimVisualTaskCount--;
     }
 }
 
-static void sub_80E4368(u8 taskId)
+static void AnimTask_WaitAndRestoreVisibility(u8 taskId)
 {
     if (gBattleAnimArgs[7] == 0x1000)
     {

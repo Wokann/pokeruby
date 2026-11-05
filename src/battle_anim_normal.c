@@ -20,10 +20,10 @@ static void AnimConfusionDuck(struct Sprite *);
 static void AnimSimplePaletteBlend(struct Sprite *);
 static void AnimComplexPaletteBlend(struct Sprite *);
 static void AnimCirclingSparkle(struct Sprite *);
-static void sub_80E24B8(struct Sprite *);
+static void AnimShakeMonOrBattlePlatforms(struct Sprite *);
 static void AnimHitSplatBasic(struct Sprite *);
 static void AnimHitSplatHandleInvert(struct Sprite *);
-static void sub_80E2870(struct Sprite *);
+static void AnimHitSplatRandom(struct Sprite *);
 static void AnimHitSplatOnMonEdge(struct Sprite *);
 static void AnimCrossImpact(struct Sprite *);
 static void AnimFlashingHitSplat(struct Sprite *);
@@ -39,7 +39,7 @@ static void AnimTask_BlendColorCycleByTagLoop(u8);
 static void AnimTask_FlashAnimTagWithColor_Step1(u8);
 static void AnimTask_FlashAnimTagWithColor_Step2(u8);
 static void AnimShakeMonOrBattlePlatforms_UpdateCoordOffsetEnabled(void);
-static void sub_80E255C(struct Sprite *);
+static void AnimShakeMonOrBattlePlatforms_Step(struct Sprite *);
 static void AnimTask_ShakeBattlePlatforms_Step(u8);
 static void AnimFlashingHitSplat_Step(struct Sprite *);
 
@@ -134,7 +134,7 @@ const struct SpriteTemplate gShakeMonOrPlatformSpriteTemplate =
     .anims = gDummySpriteAnimTable,
     .images = NULL,
     .affineAnims = gDummySpriteAffineAnimTable,
-    .callback = sub_80E24B8,
+    .callback = AnimShakeMonOrBattlePlatforms,
 };
 
 static const union AffineAnimCmd sAffineAnim_HitSplat_0[] =
@@ -213,7 +213,7 @@ const struct SpriteTemplate gRandomPosHitSplatSpriteTemplate =
     .anims = gDummySpriteAnimTable,
     .images = NULL,
     .affineAnims = sAffineAnims_HitSplat,
-    .callback = sub_80E2870,
+    .callback = AnimHitSplatRandom,
 };
 
 const struct SpriteTemplate gMonEdgeHitSplatSpriteTemplate =
@@ -769,7 +769,7 @@ void AnimTask_TintPalettes(u8 taskId)
 #define sShakePtrLo    data[6]
 #define sShakePtrHi    data[7]
 
-static void sub_80E24B8(struct Sprite *sprite)
+static void AnimShakeMonOrBattlePlatforms(struct Sprite *sprite)
 {
     CMD_ARGS(velocity, shakeTimer, shakeDuration, type, battlerSelector);
     u16 var0;
@@ -806,10 +806,10 @@ static void sub_80E24B8(struct Sprite *sprite)
     if (var0 < 2)
         AnimShakeMonOrBattlePlatforms_UpdateCoordOffsetEnabled();
 
-    sprite->callback = sub_80E255C;
+    sprite->callback = AnimShakeMonOrBattlePlatforms_Step;
 }
 
-static void sub_80E255C(struct Sprite *sprite)
+static void AnimShakeMonOrBattlePlatforms_Step(struct Sprite *sprite)
 {
     u8 i;
     u16 var0;
@@ -969,7 +969,7 @@ static void AnimHitSplatHandleInvert(struct Sprite *sprite)
     AnimHitSplatBasic(sprite);
 }
 
-static void sub_80E2870(struct Sprite *sprite)
+static void AnimHitSplatRandom(struct Sprite *sprite)
 {
     CMD_ARGS(relativeTo, animation);
     if (cmd->animation == -1)
