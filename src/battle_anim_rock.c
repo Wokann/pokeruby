@@ -20,7 +20,7 @@ static void AnimRockBlastRock(struct Sprite *sprite);
 static void AnimRockScatter(struct Sprite *sprite);
 static void AnimFallingRock_Step(struct Sprite *sprite);
 static void AnimParticleInVortex_Step(struct Sprite *sprite);
-static void sub_80DD190(u8 taskId);
+static void AnimTask_LoadSandstormBackground_Step(u8 taskId);
 static void AnimTask_Rollout_Step(u8 taskId);
 static void CreateRolloutDirtSprite(struct Task *task);
 static u8 GetRolloutCounter(void);
@@ -391,7 +391,7 @@ static void AnimParticleInVortex_Step(struct Sprite *sprite)
 #define tFullAlphaTimer data[11] // not a typo; this data field is used for multiple purposes
 #define tState          data[12]
 
-void do_boulder_dust(u8 taskId)
+void AnimTask_LoadSandstormBackground(u8 taskId)
 {
     struct BattleAnimBgData animBg;
     int var0 = 0;
@@ -422,10 +422,10 @@ void do_boulder_dust(u8 taskId)
         var0 = 1;
 
     gTasks[taskId].data[0] = var0;
-    gTasks[taskId].func = sub_80DD190;
+    gTasks[taskId].func = AnimTask_LoadSandstormBackground_Step;
 }
 
-static void sub_80DD190(u8 taskId)
+static void AnimTask_LoadSandstormBackground_Step(u8 taskId)
 {    
     struct BattleAnimBgData animBg;
 
