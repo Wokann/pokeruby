@@ -569,10 +569,10 @@ bool8 sub_80EF874(void)
         Menu_EraseScreen();
         break;
     case 5:
-        sub_80FA904(&gPokenavStructPtr->regionMap, gSaveBlock2.regionMapZoom ? TRUE : FALSE);
+        InitRegionMapData(&gPokenavStructPtr->regionMap, gSaveBlock2.regionMapZoom ? TRUE : FALSE);
         break;
     case 6:
-        if (sub_80FA940())
+        if (LoadRegionMapGfx())
             return TRUE;
         break;
     case 7:
@@ -1469,7 +1469,7 @@ bool8 sub_80F0FEC(void)
 
 void sub_80F0FFC(u8 arg0)
 {
-    GetMapSectionName(gPokenavStructPtr->unk8788, gPokenavStructPtr->trainersEye[arg0].regionMapSectionId, 0);
+    GetMapName(gPokenavStructPtr->unk8788, gPokenavStructPtr->trainersEye[arg0].regionMapSectionId, 0);
     BasicInitMenuWindow(&gWindowTemplate_81E710C);
     sub_80F19DC(gPokenavStructPtr->unk8788);
     AlignStringInMenuWindow(gPokenavStructPtr->unkD138, gPokenavStructPtr->unk8788, 88, 2);

@@ -2785,7 +2785,7 @@ static void DoTVShowTodaysSmartShopper(void)
     {
     case SMARTSHOPPER_STATE_INTRO:
         TVShowConvertInternationalString(gStringVar1, smartShopper->playerName, smartShopper->language);
-        GetMapSectionName(gStringVar2, smartShopper->shopLocation, 0);
+        GetMapName(gStringVar2, smartShopper->shopLocation, 0);
         if (smartShopper->itemAmounts[0] >= 0xff)
             sTVShowState = SMARTSHOPPER_STATE_CLERK_MAX;
         else
@@ -3043,7 +3043,7 @@ static void DoTVShowPokemonTodayFailedCapture(void)
         break;
     case 1:
         TVShowConvertInternationalString(gStringVar1, pokemonTodayFailed->playerName, pokemonTodayFailed->language);
-        GetMapSectionName(gStringVar2, pokemonTodayFailed->location, 0);
+        GetMapName(gStringVar2, pokemonTodayFailed->location, 0);
         StringCopy(gStringVar3, gSpeciesNames[pokemonTodayFailed->species2]);
         if (pokemonTodayFailed->outcome == B_OUTCOME_WON)
             sTVShowState = 3;
@@ -3198,7 +3198,7 @@ static void DoTVShowPokemonNewsMassOutbreak(void)
 {
     struct TVShowMassOutbreak *massOutbreak = &gSaveBlock1.tvShows[gSpecialVar_0x8004].massOutbreak;
 
-    GetMapSectionName(gStringVar1, massOutbreak->locationMapNum, 0);
+    GetMapName(gStringVar1, massOutbreak->locationMapNum, 0);
     StringCopy(gStringVar2, gSpeciesNames[massOutbreak->species]);
     TVShowDone();
     StartMassOutbreak();
@@ -3214,7 +3214,7 @@ void DoTVShowInSearchOfTrainers(void)
     switch (state)
     {
     case 0:
-        GetMapSectionName(gStringVar1, gSaveBlock1.gabbyAndTyData.mapnum, 0);
+        GetMapName(gStringVar1, gSaveBlock1.gabbyAndTyData.mapnum, 0);
         if (gSaveBlock1.gabbyAndTyData.battleNum > 1)
             sTVShowState = 1;
         else
@@ -3311,7 +3311,7 @@ static void DoTVShowTheWorldOfMasters(void)
     case 2:
         TVShowConvertInternationalString(gStringVar1, worldOfMasters->playerName,
                                          worldOfMasters->language);
-        GetMapSectionName(gStringVar2, worldOfMasters->location, 0);
+        GetMapName(gStringVar2, worldOfMasters->location, 0);
         StringCopy(gStringVar3, gSpeciesNames[worldOfMasters->caughtPoke]);
         TVShowDone();
         break;

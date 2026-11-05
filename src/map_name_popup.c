@@ -115,7 +115,7 @@ static void ShowMapNamePopUpWindow(void)
     u8 mapDisplayHeader[20];
 
     Menu_LoadStdFrameGraphicsOverrideStyle(0);
-    GetMapSectionName(mapDisplayHeader, gMapHeader.regionMapSectionId, 0);
+    GetMapName(mapDisplayHeader, gMapHeader.regionMapSectionId, 0);
     Menu_DrawStdWindowFrame(0, 0, 13, 3);
     MenuPrint_Centered(mapDisplayHeader, 1, 1, 0x60);
 }

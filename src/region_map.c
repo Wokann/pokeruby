@@ -62,7 +62,7 @@ static const u32 sRegionMapBg_TilemapLZ[] = INCBIN_U32("graphics/pokenav/region_
 #include "data/region_map/region_map_entries_de.h"
 #endif
 
-static const mapsec_u16_t sUnderwaterMaps[][2] =
+static const mapsec_u16_t sRegionMap_SpecialPlaceLocations[][2] =
 {
     {MAPSEC_UNDERWATER_124,       MAPSEC_ROUTE_124},
     {MAPSEC_UNDERWATER_126,       MAPSEC_ROUTE_126},
@@ -86,10 +86,10 @@ static u8 MoveRegionMapCursor_Zoomed(void);
 static void CalcZoomScrollParams(s16 scrollX, s16 scrollY, s16 c, s16 d, u16 e, u16 f, u8 rotation);
 static void RegionMap_SetBG2XAndBG2Y(s16 x, s16 y);
 static mapsec_u16_t GetMapSecIdAt(u16 x, u16 y);
-static void InitializeCursorPosition(void);
+static void InitMapBasedOnPlayerLocation(void);
 static void RegionMap_InitializeStateBasedOnSSTidalLocation(void);
-static u16 sub_80FB758(mapsec_u16_t mapSecId);
-static mapsec_u16_t GetOverworldMapFromUnderwaterMap_(mapsec_u16_t mapSecId);
+static u16 GetMapsecType(mapsec_u16_t mapSecId);
+static mapsec_u16_t CorrectSpecialMapSecId_Internal(mapsec_u16_t mapSecId);
 static void GetPositionOfCursorWithinMapSec(void);
 static bool8 RegionMap_IsMapSecIdInNextRow(u16);
 void FreeRegionMapCursorSprite(void);
@@ -99,25 +99,25 @@ static void SpriteCB_PlayerIconMapFull(struct Sprite *sprite);
 static void SpriteCB_PlayerIcon(struct Sprite *sprite);
 static void SpriteCB_PlayerIconMapZoomed(struct Sprite *sprite);
 static void VBlankCB_FlyMap(void);
-void CB2_FlyRegionMap(void);
+void CB2_FlyMap(void);
 void SetFlyMapCallback(void (*callback)(void));
-static void PrintFlyTargetName(void);
+static void DrawFlyDestTextWindow(void);
 static void LoadFlyDestIcons(void);
 static void CreateFlyDestIcons(void);
 static void TryCreateRedOutlineFlyDestIcons(void);
 static void SpriteCB_FlyDestIcon(struct Sprite *sprite);
 static void CB_FadeInFlyMap(void);
 static void CB_HandleFlyMapInput(void);
-void sub_80FC69C(void);
+void CB_ExitFlyMap(void);
 
 void InitRegionMap(struct RegionMap *regionMap, bool8 zoomed)
 {
-    sub_80FA904(regionMap, zoomed);
-    while (sub_80FA940())
+    InitRegionMapData(regionMap, zoomed);
+    while (LoadRegionMapGfx())
         ;
 }
 
-void sub_80FA904(struct RegionMap *regionMap, bool8 zoomed)
+void InitRegionMapData(struct RegionMap *regionMap, bool8 zoomed)
 {
     sRegionMap = regionMap;
     sRegionMap->initStep = 0;
@@ -125,7 +125,7 @@ void sub_80FA904(struct RegionMap *regionMap, bool8 zoomed)
     sRegionMap->inputCallback = (zoomed == FALSE) ? ProcessRegionMapInput_Full : ProcessRegionMapInput_Zoomed;
 }
 
-bool8 sub_80FA940(void)
+bool8 LoadRegionMapGfx(void)
 {
     switch (sRegionMap->initStep)
     {
@@ -145,12 +145,12 @@ bool8 sub_80FA940(void)
         LZ77UnCompWram(sRegionMapCursorLargeGfxLZ, sRegionMap->cursorLargeImage);
         break;
     case 5:
-        InitializeCursorPosition();
+        InitMapBasedOnPlayerLocation();
         sRegionMap->playerIconSpritePosX = sRegionMap->cursorPosX;
         sRegionMap->playerIconSpritePosY = sRegionMap->cursorPosY;
-        sRegionMap->mapSecType = sub_80FB758(sRegionMap->mapSecId);
-        sRegionMap->mapSecId = GetOverworldMapFromUnderwaterMap_(sRegionMap->mapSecId);
-        GetMapSectionName(sRegionMap->mapSecName, sRegionMap->mapSecId, MAP_NAME_LENGTH);
+        sRegionMap->mapSecType = GetMapsecType(sRegionMap->mapSecId);
+        sRegionMap->mapSecId = CorrectSpecialMapSecId_Internal(sRegionMap->mapSecId);
+        GetMapName(sRegionMap->mapSecName, sRegionMap->mapSecId, MAP_NAME_LENGTH);
         break;
     case 6:
         if (sRegionMap->zoomed == FALSE)
@@ -263,11 +263,11 @@ static u8 MoveRegionMapCursor_Full(void)
         sRegionMap->cursorPosY--;
 
     mapSecId = GetMapSecIdAt(sRegionMap->cursorPosX, sRegionMap->cursorPosY);
-    sRegionMap->mapSecType = sub_80FB758(mapSecId);
+    sRegionMap->mapSecType = GetMapsecType(mapSecId);
     if (mapSecId != sRegionMap->mapSecId)
     {
         sRegionMap->mapSecId = mapSecId;
-        GetMapSectionName(sRegionMap->mapSecName, sRegionMap->mapSecId, MAP_NAME_LENGTH);
+        GetMapName(sRegionMap->mapSecName, sRegionMap->mapSecId, MAP_NAME_LENGTH);
     }
     GetPositionOfCursorWithinMapSec();
     sRegionMap->inputCallback = ProcessRegionMapInput_Full;
@@ -332,11 +332,11 @@ static u8 MoveRegionMapCursor_Zoomed(void)
             sRegionMap->zoomedCursorPosX = x;
             sRegionMap->zoomedCursorPosY = y;
             mapSecId = GetMapSecIdAt(x, y);
-            sRegionMap->mapSecType = sub_80FB758(mapSecId);
+            sRegionMap->mapSecType = GetMapsecType(mapSecId);
             if (mapSecId != sRegionMap->mapSecId)
             {
                 sRegionMap->mapSecId = mapSecId;
-                GetMapSectionName(sRegionMap->mapSecName, sRegionMap->mapSecId, MAP_NAME_LENGTH);
+                GetMapName(sRegionMap->mapSecName, sRegionMap->mapSecId, MAP_NAME_LENGTH);
             }
             GetPositionOfCursorWithinMapSec();
         }
@@ -509,7 +509,7 @@ static mapsec_u16_t GetMapSecIdAt(u16 x, u16 y)
     return sRegionMap_MapSectionLayout[y][x];
 }
 
-static void InitializeCursorPosition(void)
+static void InitMapBasedOnPlayerLocation(void)
 {
     const struct MapHeader *mapHeader;
     u16 mapWidth;
@@ -689,7 +689,7 @@ static void RegionMap_InitializeStateBasedOnSSTidalLocation(void)
     sRegionMap->cursorPosY = gRegionMapEntries[sRegionMap->mapSecId].y + y + MAPCURSOR_Y_MIN;
 }
 
-static u16 sub_80FB758(mapsec_u16_t mapSecId)
+static u16 GetMapsecType(mapsec_u16_t mapSecId)
 {
     switch (mapSecId)
     {
@@ -742,21 +742,21 @@ mapsec_u16_t GetRegionMapSecIdAt(u16 x, u16 y)
     return GetMapSecIdAt(x, y);
 }
 
-static mapsec_u16_t GetOverworldMapFromUnderwaterMap_(mapsec_u16_t mapSecId)
+static mapsec_u16_t CorrectSpecialMapSecId_Internal(mapsec_u16_t mapSecId)
 {
     u16 i;
 
-    for (i = 0; sUnderwaterMaps[i][0] != MAPSEC_NONE; i++)
+    for (i = 0; sRegionMap_SpecialPlaceLocations[i][0] != MAPSEC_NONE; i++)
     {
-        if (sUnderwaterMaps[i][0] == mapSecId)
-            return sUnderwaterMaps[i][1];
+        if (sRegionMap_SpecialPlaceLocations[i][0] == mapSecId)
+            return sRegionMap_SpecialPlaceLocations[i][1];
     }
     return mapSecId;
 }
 
-mapsec_u16_t GetOverworldMapFromUnderwaterMap(mapsec_u16_t mapSecId)
+mapsec_u16_t CorrectSpecialMapSecId(mapsec_u16_t mapSecId)
 {
-    return GetOverworldMapFromUnderwaterMap_(mapSecId);
+    return CorrectSpecialMapSecId_Internal(mapSecId);
 }
 
 static void GetPositionOfCursorWithinMapSec(void)
@@ -1127,7 +1127,7 @@ void TrySetPlayerIconBlink(void)
 #undef sVisible
 #undef sTimer
 
-const u8 *GetMapSectionName(u8 *dest, mapsec_u16_t regionMapId, u16 padLength)
+const u8 *GetMapName(u8 *dest, mapsec_u16_t regionMapId, u16 padLength)
 {
     if (regionMapId == MAPSEC_SECRET_BASE)
         return GetSecretBaseMapName(dest);
@@ -1147,7 +1147,7 @@ const u8 *GetMapNameGeneric(u8 *dest, mapsec_u16_t mapSecId)
     case MAPSEC_SECRET_BASE:
         return StringCopy(dest, gText_SecretBase);
     default:
-        return GetMapSectionName(dest, mapSecId, 0);
+        return GetMapName(dest, mapSecId, 0);
     }
 }
 
@@ -1372,7 +1372,7 @@ void CB2_OpenFlyMap(void)
         CreateRegionMapPlayerIcon(TAG_PLAYER_ICON, TAG_PLAYER_ICON);
         gRegionMapState->mapSecId = gRegionMapState->regionMap.mapSecId;
         StringFill(gRegionMapState->blankMapName, CHAR_SPACE, 12);
-        PrintFlyTargetName();
+        DrawFlyDestTextWindow();
         break;
     case 4:
         LZ77UnCompVram(sRegionMapFrameGfxLZ, BG_CHAR_ADDR(3));
@@ -1396,7 +1396,7 @@ void CB2_OpenFlyMap(void)
         REG_BG1CNT = BGCNT_PRIORITY(1) | BGCNT_CHARBASE(3) | BGCNT_16COLOR | BGCNT_SCREENBASE(30) | BGCNT_TXT256x256;
         REG_DISPCNT = DISPCNT_MODE_1 | DISPCNT_OBJ_1D_MAP | DISPCNT_BG0_ON | DISPCNT_BG1_ON | DISPCNT_BG2_ON | DISPCNT_OBJ_ON;
         SetFlyMapCallback(CB_FadeInFlyMap);
-        SetMainCallback2(CB2_FlyRegionMap);
+        SetMainCallback2(CB2_FlyMap);
         break;
     default:
         return;
@@ -1411,7 +1411,7 @@ static void VBlankCB_FlyMap(void)
     TransferPlttBuffer();
 }
 
-void CB2_FlyRegionMap(void)
+void CB2_FlyMap(void)
 {
     gRegionMapState->callback();
     AnimateSprites();
@@ -1424,7 +1424,7 @@ void SetFlyMapCallback(void (*callback)(void))
     gRegionMapState->state = 0;
 }
 
-static void PrintFlyTargetName(void)
+static void DrawFlyDestTextWindow(void)
 {
     if (gRegionMapState->regionMap.mapSecType == MAPSECTYPE_CITY_CANFLY || gRegionMapState->regionMap.mapSecType == 4)
     {
@@ -1600,26 +1600,26 @@ static void CB_HandleFlyMapInput(void)
         case MAP_INPUT_MOVE_CONT:
             break;
         case MAP_INPUT_MOVE_END:
-            PrintFlyTargetName();
+            DrawFlyDestTextWindow();
             break;
         case MAP_INPUT_A_BUTTON:
             if (gRegionMapState->regionMap.mapSecType == MAPSECTYPE_CITY_CANFLY || gRegionMapState->regionMap.mapSecType == 4)
             {
                 m4aSongNumStart(SE_SELECT);
                 gRegionMapState->choseFlyLocation = TRUE;
-                SetFlyMapCallback(sub_80FC69C);
+                SetFlyMapCallback(CB_ExitFlyMap);
             }
             break;
         case MAP_INPUT_B_BUTTON:
             m4aSongNumStart(SE_SELECT);
             gRegionMapState->choseFlyLocation = FALSE;
-            SetFlyMapCallback(sub_80FC69C);
+            SetFlyMapCallback(CB_ExitFlyMap);
             break;
         }
     }
 }
 
-void sub_80FC69C(void)
+void CB_ExitFlyMap(void)
 {
     switch (gRegionMapState->state)
     {
@@ -1722,7 +1722,7 @@ void debug_sub_8110D84(void)
             {
                 m4aSongNumStart(SE_SELECT);
                 gRegionMapState->choseFlyLocation = TRUE;
-                SetFlyMapCallback(sub_80FC69C);
+                SetFlyMapCallback(CB_ExitFlyMap);
             }
             break;
         case MAP_INPUT_B_BUTTON:
@@ -1781,7 +1781,7 @@ void debug_sub_8110F28(void)
 {
     CB2_OpenFlyMap();
     
-    if (gMain.callback2 == CB2_FlyRegionMap)
+    if (gMain.callback2 == CB2_FlyMap)
     {
         TrySetPlayerIconBlink();
         SetFlyMapCallback(debug_sub_8110D84);
