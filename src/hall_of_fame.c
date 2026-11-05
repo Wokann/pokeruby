@@ -25,6 +25,7 @@
 #include "constants/game_stat.h"
 #include "credits.h"
 #include "pc_screen_effect.h"
+#include "fldeff_misc.h"
 #include "ewram.h"
 static EWRAM_DATA u32 sHofFadePalettes = 0;
 
@@ -799,7 +800,7 @@ void CB2_DoHallOfFamePC(void)
 
         eHOFPCScreenEffect = sPCScreenEffectTemplate;
 
-        sub_80C5CD4(&eHOFPCScreenEffect);
+        ComputerScreenOpenEffect(&eHOFPCScreenEffect);
         gMain.state++;
         break;
     case 4:
@@ -1011,7 +1012,7 @@ static void Task_HofPC_HandlePaletteOnExit(u8 taskId)
 {
     CpuCopy16(gPlttBufferFaded, gPlttBufferUnfaded, PLTT_SIZE);
     eHOFPCScreenEffect = sPCScreenEffectTemplate;
-    sub_80C5E38(&eHOFPCScreenEffect);
+    ComputerScreenCloseEffect(&eHOFPCScreenEffect);
     gTasks[taskId].func = Task_HofPC_HandleExit;
 }
 

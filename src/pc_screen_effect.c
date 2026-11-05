@@ -4,6 +4,7 @@
 #include "palette.h"
 #include "sprite.h"
 #include "pc_screen_effect.h"
+#include "fldeff_misc.h"
 static void sub_80C603C(void);
 static void sub_80C6078(void);
 static void sub_80C60CC(struct Sprite *);
@@ -30,7 +31,7 @@ u8 gUnknownGfx_083D190C[] = INCBIN_U8("graphics/unknown/unknown_3D190C.4bpp");
 
 EWRAM_DATA struct PCScreenEffectStruct *gUnknown_020387EC = NULL;
 
-void sub_80C5CD4(struct PCScreenEffectStruct *unkStruct)
+void ComputerScreenOpenEffect(struct PCScreenEffectStruct *unkStruct)
 {
     u16 i;
 
@@ -57,14 +58,14 @@ void sub_80C5CD4(struct PCScreenEffectStruct *unkStruct)
 
     unkStruct->unk0C = 1;
     unkStruct->unk0A = 0;
-    unkStruct->unk08 = 0;
+    unkStruct->state = 0;
     unkStruct->selectedPalettes  = ~(0x10000 << IndexOfSpritePaletteTag(unkStruct->paletteTag)) & PALETTES_OBJECTS;
 
-    if (unkStruct->unk04 == 0)
-        unkStruct->unk04 = 16;
+    if (unkStruct->horzIncrement == 0)
+        unkStruct->horzIncrement = 16;
 
-    if (unkStruct->unk06 == 0)
-        unkStruct->unk06 = 20;
+    if (unkStruct->vertIncrement == 0)
+        unkStruct->vertIncrement = 20;
 
     gUnknown_020387EC = unkStruct;
 
@@ -73,7 +74,7 @@ void sub_80C5CD4(struct PCScreenEffectStruct *unkStruct)
         u8 spriteId = CreateSprite(&sprTemplate, 32 * i + 8, DISPLAY_HEIGHT / 2, 0);
         if (spriteId == MAX_SPRITES)
             break;
-        gSprites[spriteId].data[0] = (i < 4) ? -unkStruct->unk04 : unkStruct->unk04;
+        gSprites[spriteId].data[0] = (i < 4) ? -unkStruct->horzIncrement : unkStruct->horzIncrement;
     }
 
     REG_BLDCNT = BLDCNT_TGT1_ALL | BLDCNT_EFFECT_LIGHTEN;
@@ -82,17 +83,17 @@ void sub_80C5CD4(struct PCScreenEffectStruct *unkStruct)
 
 bool8 sub_80C5DCC(void)
 {
-    if (gUnknown_020387EC->unk08 == 0)
+    if (gUnknown_020387EC->state == 0)
     {
         BlendPalettes(gUnknown_020387EC->selectedPalettes, 16, RGB_WHITEALPHA);
         HBlankIntrOn(sub_80C603C);
-        gUnknown_020387EC->unk08++;
+        gUnknown_020387EC->state++;
     }
 
     if (gUnknown_020387EC->unk0A < 8)
         return FALSE;
 
-    gUnknown_020387EC->unk0C += gUnknown_020387EC->unk06;
+    gUnknown_020387EC->unk0C += gUnknown_020387EC->vertIncrement;
 
     if (gUnknown_020387EC->unk0C >= DISPLAY_HEIGHT / 2)
     {
@@ -108,7 +109,7 @@ bool8 sub_80C5DCC(void)
     }
 }
 
-void sub_80C5E38(struct PCScreenEffectStruct * a0)
+void ComputerScreenCloseEffect(struct PCScreenEffectStruct * a0)
 {
     u16 i;
     u8 spriteId;
@@ -135,13 +136,13 @@ void sub_80C5E38(struct PCScreenEffectStruct * a0)
     LoadSpritePalette(&spritePalette);
 
     a0->unk0C = DISPLAY_HEIGHT / 2;
-    a0->unk08 = 0;
+    a0->state = 0;
     a0->unk0A = 0;
     a0->selectedPalettes = PALETTES_OBJECTS & ~(0x10000 << IndexOfSpritePaletteTag(a0->paletteTag));
-    if (a0->unk04 == 0)
-        a0->unk04 = 16;
-    if (a0->unk06 == 0)
-        a0->unk06 = 20;
+    if (a0->horzIncrement == 0)
+        a0->horzIncrement = 16;
+    if (a0->vertIncrement == 0)
+        a0->vertIncrement = 20;
     gUnknown_020387EC = a0;
 
     for (i = 0; i < 8; i++)
@@ -151,7 +152,7 @@ void sub_80C5E38(struct PCScreenEffectStruct * a0)
             spriteId = CreateSprite(&spriteTemplate, i * 32 - 0x70, DISPLAY_HEIGHT / 2, 0);
             if (spriteId == MAX_SPRITES)
                 break;
-            gSprites[spriteId].data[0] = a0->unk04;
+            gSprites[spriteId].data[0] = a0->horzIncrement;
             gSprites[spriteId].data[1] = 1;
         }
         else
@@ -160,7 +161,7 @@ void sub_80C5E38(struct PCScreenEffectStruct * a0)
             spriteId = CreateSprite(&spriteTemplate, ((i << 21) + (0x80 << 16)) >> 16, DISPLAY_HEIGHT / 2, 0);
             if (spriteId == MAX_SPRITES)
                 break;
-            gSprites[spriteId].data[0] = -a0->unk04;
+            gSprites[spriteId].data[0] = -a0->horzIncrement;
             gSprites[spriteId].data[1] = -1;
         }
         gSprites[spriteId].data[2] = i * 32 + 8;
@@ -174,23 +175,23 @@ void sub_80C5E38(struct PCScreenEffectStruct * a0)
 
 bool8 sub_80C5F98(void)
 {
-    switch (gUnknown_020387EC->unk08)
+    switch (gUnknown_020387EC->state)
     {
         case 0:
-            gUnknown_020387EC->unk0C -= gUnknown_020387EC->unk06;
+            gUnknown_020387EC->unk0C -= gUnknown_020387EC->vertIncrement;
             if (gUnknown_020387EC->unk0C < 2)
             {
                 BlendPalettes(gUnknown_020387EC->selectedPalettes, 16, RGB_WHITEALPHA);
                 SetHBlankCallback(sub_80C603C);
                 gUnknown_020387EC->unk0C = 1;
-                gUnknown_020387EC->unk08++;
+                gUnknown_020387EC->state++;
             }
             break;
         case 1:
             if (gUnknown_020387EC->unk0A == 8)
             {
                 BlendPalettes(PALETTES_ALL, 16, RGB_BLACK);
-                gUnknown_020387EC->unk08++;
+                gUnknown_020387EC->state++;
             }
             break;
         case 2:
@@ -199,7 +200,7 @@ bool8 sub_80C5F98(void)
             FreeSpriteTilesByTag(gUnknown_020387EC->tileTag);
             FreeSpritePaletteByTag(gUnknown_020387EC->paletteTag);
             HBlankIntrOff();
-            gUnknown_020387EC->unk08++;
+            gUnknown_020387EC->state++;
             return TRUE;
         default:
             return TRUE;
