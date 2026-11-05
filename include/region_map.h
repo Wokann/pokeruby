@@ -93,18 +93,18 @@ struct RegionMapState
 extern struct RegionMapState *const gRegionMapState;
 
 void InitRegionMap(struct RegionMap *regionMap, bool8 zoomed);
-void sub_80FA904(struct RegionMap *regionMap, bool8 zoomed);
-bool8 sub_80FA940(void);
+void InitRegionMapData(struct RegionMap *regionMap, bool8 zoomed);
+bool8 LoadRegionMapGfx(void);
 void FreeRegionMapIconResources(void);
 u8 DoRegionMapInputCallback(void);
 void SetRegionMapDataForZoom(void);
 bool8 UpdateRegionMapZoom(void);
 void UpdateRegionMapVideoRegs(void);
 void PokedexAreaScreen_UpdateRegionMapVariablesAndVideoRegs(s16 x, s16 y);
-mapsec_u16_t GetOverworldMapFromUnderwaterMap(mapsec_u16_t mapSecId);
+mapsec_u16_t CorrectSpecialMapSecId(mapsec_u16_t mapSecId);
 void CreateRegionMapCursor(u16 tileTag, u16 paletteTag);
 void CreateRegionMapPlayerIcon(u16 tileTag, u16 paletteTag);
-const u8 *GetMapSectionName(u8 *dest, mapsec_u16_t regionMapId, u16 padLength);
+const u8 *GetMapName(u8 *dest, mapsec_u16_t regionMapId, u16 padLength);
 const u8 *GetMapNameGeneric(u8 *dest, mapsec_u16_t mapSecId);
 const u8 *CopyLocationName(u8 *dest, mapsec_u16_t mapSecId);
 void CB2_OpenFlyMap(void);
