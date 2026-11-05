@@ -13,7 +13,7 @@ static void AnimUnusedHumanoidFoot(struct Sprite *sprite);
 static void AnimSlideHandOrFootToTarget(struct Sprite *sprite);
 static void AnimJumpKick(struct Sprite *sprite);
 static void AnimBasicFistOrFoot(struct Sprite *sprite);
-static void sub_80D90F4(struct Sprite *sprite);
+static void AnimFistOrFootRandomPos(struct Sprite *sprite);
 static void AnimCrossChopHand(struct Sprite *sprite);
 static void AnimSlidingKick(struct Sprite *sprite);
 static void AnimSpinningKickOrPunch(struct Sprite *sprite);
@@ -35,7 +35,7 @@ static void AnimStompFoot_Step(struct Sprite *sprite);
 static void AnimStompFoot_End(struct Sprite *sprite);
 static void AnimBrickBreakWall_Step(struct Sprite *sprite);
 static void AnimBrickBreakWallShard_Step(struct Sprite *sprite);
-static void sub_80D986C(struct Sprite *sprite);
+static void AnimSuperpowerOrb_Step(struct Sprite *sprite);
 static void AnimSuperpowerRock_Step1(struct Sprite *sprite);
 static void AnimSuperpowerRock_Step2(struct Sprite *sprite);
 
@@ -131,7 +131,7 @@ const struct SpriteTemplate gFistFootRandomPosSpriteTemplate =
     .anims = sAnims_HandsAndFeet,
     .images = NULL,
     .affineAnims = gDummySpriteAffineAnimTable,
-    .callback = sub_80D90F4,
+    .callback = AnimFistOrFootRandomPos,
 };
 
 const struct SpriteTemplate gCrossChopHandSpriteTemplate =
@@ -462,7 +462,7 @@ static void AnimBasicFistOrFoot(struct Sprite *sprite)
     StoreSpriteCallbackInData6(sprite, DestroyAnimSprite);
 }
 
-static void sub_80D90F4(struct Sprite *sprite)
+static void AnimFistOrFootRandomPos(struct Sprite *sprite)
 {
     u8 battler;
     s16 xMod, yMod;
@@ -806,10 +806,10 @@ static void AnimSuperpowerOrb(struct Sprite *sprite)
     sprite->data[0] = 0;
     sprite->data[1] = 12;
     sprite->data[2] = 8;
-    sprite->callback = sub_80D986C;
+    sprite->callback = AnimSuperpowerOrb_Step;
 }
 
-static void sub_80D986C(struct Sprite *sprite)
+static void AnimSuperpowerOrb_Step(struct Sprite *sprite)
 {
     if (++sprite->data[0] == 180)
     {
