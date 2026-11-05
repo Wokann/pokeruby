@@ -21,16 +21,16 @@ static void AnimBite(struct Sprite *);
 static void AnimTearDrop(struct Sprite *);
 static void AnimClawSlash(struct Sprite *);
 static void AnimUnusedBagSteal_Step(struct Sprite *);
-static void sub_80DFC9C(u8 taskId);
-static void sub_80DFD58(u8 taskId);
+static void AnimTask_AttackerFadeToInvisible_Step(u8 taskId);
+static void AnimTask_AttackerFadeFromInvisible_Step(u8 taskId);
 static void AnimBite_Step1(struct Sprite *);
 static void AnimBite_Step2(struct Sprite *);
 static void AnimTearDrop_Step(struct Sprite *);
-static void sub_80E02A4(u8 taskId);
-static void sub_80E0620(u8 taskId);
+static void AnimTask_MoveAttackerMementoShadow_Step(u8 taskId);
+static void AnimTask_MoveTargetMementoShadow_Step(u8 taskId);
 static void SetAllBattlersSpritePriority(u8);
 static void DoMementoShadowEffect(struct Task *);
-static void sub_80E0CD0(u8 taskId);
+static void AnimTask_MetallicShine_Step(u8 taskId);
 
 // Unused
 static const struct SpriteTemplate sUnusedBagStealSpriteTemplate =
@@ -195,7 +195,7 @@ const struct SpriteTemplate gClawSlashSpriteTemplate =
 };
 
 // used in Smoke Ball escape, Sky Attack, Feint Attack and Camouflage
-void sub_80DFC24(u8 taskId)
+void AnimTask_AttackerFadeToInvisible(u8 taskId)
 {
     CMD_ARGS(stepDelay);
     int battler;
@@ -207,10 +207,10 @@ void sub_80DFC24(u8 taskId)
         REG_BLDCNT = BLDCNT_TGT2_ALL | BLDCNT_EFFECT_BLEND | BLDCNT_TGT1_BG1;
     else
         REG_BLDCNT = BLDCNT_TGT2_ALL | BLDCNT_EFFECT_BLEND | BLDCNT_TGT1_BG2;
-    gTasks[taskId].func = sub_80DFC9C;
+    gTasks[taskId].func = AnimTask_AttackerFadeToInvisible_Step;
 }
 
-static void sub_80DFC9C(u8 taskId)
+static void AnimTask_AttackerFadeToInvisible_Step(u8 taskId)
 {
     u8 blendA = gTasks[taskId].data[1] >> 8;
     u8 blendB = gTasks[taskId].data[1];
@@ -231,16 +231,16 @@ static void sub_80DFC9C(u8 taskId)
         gTasks[taskId].data[2]++;
 }
 
-void sub_80DFD24(u8 taskId)
+void AnimTask_AttackerFadeFromInvisible(u8 taskId)
 {
     CMD_ARGS(stepDelay);
     gTasks[taskId].data[0] = cmd->stepDelay;
     gTasks[taskId].data[1] = BLDALPHA_BLEND(0, 16);
-    gTasks[taskId].func = sub_80DFD58;
+    gTasks[taskId].func = AnimTask_AttackerFadeFromInvisible_Step;
     REG_BLDALPHA = BLDALPHA_BLEND(0, 16);
 }
 
-void sub_80DFD58(u8 taskId)
+void AnimTask_AttackerFadeFromInvisible_Step(u8 taskId)
 {
     u8 blendA = gTasks[taskId].data[1] >> 8;
     u8 blendB = gTasks[taskId].data[1];
@@ -264,7 +264,7 @@ void sub_80DFD58(u8 taskId)
 
 // unlike the above is only used in Feint Attack
 
-void sub_80DFDC0(u8 taskId)
+void AnimTask_InitAttackerFadeFromInvisible(u8 taskId)
 {
     REG_BLDALPHA = BLDALPHA_BLEND(0, 16);
     if (GetBattlerSpriteBGPriorityRank(gBattleAnimAttacker) == 1)
@@ -405,7 +405,7 @@ static void AnimTearDrop_Step(struct Sprite *sprite)
         DestroySpriteAndMatrix(sprite);
 }
 
-void sub_80E00EC(u8 taskId)
+void AnimTask_MoveAttackerMementoShadow(u8 taskId)
 {
     struct ScanlineEffectParams scanlineParams;
     struct BattleAnimBgData animBg;
@@ -480,10 +480,10 @@ void sub_80E00EC(u8 taskId)
     gBattle_WIN0H = WIN_RANGE(task->data[14], task->data[15]);
     gBattle_WIN0V = DISPLAY_HEIGHT;
 
-    task->func = sub_80E02A4;
+    task->func = AnimTask_MoveAttackerMementoShadow_Step;
 }
 
-static void sub_80E02A4(u8 taskId)
+static void AnimTask_MoveAttackerMementoShadow_Step(u8 taskId)
 {
     struct Task *task = &gTasks[taskId];
 
@@ -541,7 +541,7 @@ static void sub_80E02A4(u8 taskId)
     }
 }
 
-void sub_80E03BC(u8 taskId)
+void AnimTask_MoveTargetMementoShadow(u8 taskId)
 {
     struct BattleAnimBgData animBg;
     struct ScanlineEffectParams scanlineParams;
@@ -651,12 +651,12 @@ void sub_80E03BC(u8 taskId)
         task->data[1] = 0;
         task->data[2] = 0;
         REG_BLDALPHA = BLDALPHA_BLEND(12, 8);
-        task->func = sub_80E0620;
+        task->func = AnimTask_MoveTargetMementoShadow_Step;
         break;
     }
 }
 
-static void sub_80E0620(u8 taskId)
+static void AnimTask_MoveTargetMementoShadow_Step(u8 taskId)
 {
     struct Task *task = &gTasks[taskId];
 
@@ -797,7 +797,7 @@ static void SetAllBattlersSpritePriority(u8 priority)
     }
 }
 
-void sub_80E0918(u8 taskId)
+void AnimTask_InitMementoShadow(u8 taskId)
 {
     u8 toBG2 = GetBattlerSpriteBGPriorityRank(gBattleAnimAttacker) ^ 1 ? 1 : 0;
     MoveBattlerSpriteToBG(gBattleAnimAttacker, toBG2);
@@ -833,7 +833,7 @@ static void AnimClawSlash(struct Sprite *sprite)
     StoreSpriteCallbackInData6(sprite, DestroyAnimSprite);
 }
 
-void sub_80E0A4C(u8 taskId)
+void AnimTask_MetallicShine(u8 taskId)
 {
     CMD_ARGS(permanent, useColor, color);
     u16 species;
@@ -906,10 +906,10 @@ void sub_80E0A4C(u8 taskId)
     gTasks[taskId].data[2] = cmd->useColor;
     gTasks[taskId].data[3] = cmd->color;
     gTasks[taskId].data[6] = priorityChanged;
-    gTasks[taskId].func = sub_80E0CD0;
+    gTasks[taskId].func = AnimTask_MetallicShine_Step;
 }
 
-static void sub_80E0CD0(u8 taskId)
+static void AnimTask_MetallicShine_Step(u8 taskId)
 {
     struct BattleAnimBgData animBg;
     u16 paletteNum;

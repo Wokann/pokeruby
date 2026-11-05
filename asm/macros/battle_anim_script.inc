@@ -531,9 +531,9 @@
 
 	.macro metallic_shine priority=5, permanent:req, color
 	.ifb \color
-	createvisualtask sub_80E0A4C, \priority, \permanent, FALSE, RGB_BLACK
+	createvisualtask AnimTask_MetallicShine, \priority, \permanent, FALSE, RGB_BLACK
 	.else
-	createvisualtask sub_80E0A4C, \priority, \permanent, TRUE, \color
+	createvisualtask AnimTask_MetallicShine, \priority, \permanent, TRUE, \color
 	.endif
 	.endm
 
@@ -546,11 +546,11 @@
 	.endm
 
 	.macro attacker_fade_to_invisible priority=2, step_delay:req
-	createvisualtask sub_80DFC24, \priority, \step_delay
+	createvisualtask AnimTask_AttackerFadeToInvisible, \priority, \step_delay
 	.endm
 
 	.macro attacker_fade_from_invisible priority=2, step_delay:req
-	createvisualtask sub_80DFD24, \priority, \step_delay
+	createvisualtask AnimTask_AttackerFadeFromInvisible, \priority, \step_delay
 	.endm
 
 	.macro shrink_target_copy priority=5, unk0:req, unk1:req

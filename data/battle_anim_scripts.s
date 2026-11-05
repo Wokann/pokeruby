@@ -3502,9 +3502,9 @@ Move_TORMENT: @ 81CC0AE
 Move_MEMENTO: @ 81CC0F2
 	setalpha 0, 16
 	delay 1
-	createvisualtask sub_80E0918, 2
+	createvisualtask AnimTask_InitMementoShadow, 2
 	delay 1
-	createvisualtask sub_80E00EC, 5
+	createvisualtask AnimTask_MoveAttackerMementoShadow, 5
 	playsewithpan SE_M_PSYBEAM, SOUND_PAN_ATTACKER
 	delay 48
 	playsewithpan SE_M_PSYBEAM2, SOUND_PAN_ATTACKER
@@ -3514,7 +3514,7 @@ Move_MEMENTO: @ 81CC0F2
 	setalpha 0, 16
 	delay 1
 	monbg_static ANIM_TARGET
-	createvisualtask sub_80E03BC, 5
+	createvisualtask AnimTask_MoveTargetMementoShadow, 5
 	playsewithpan SE_M_PSYBEAM, SOUND_PAN_TARGET
 	waitforvisualfinish
 	clearmonbg_static ANIM_TARGET
@@ -5181,7 +5181,7 @@ Move_FAINT_ATTACK: @ 81CE6ED
 	delay 1
 	setarg ARG_RET_ID, 4096
 	delay 32
-	createvisualtask sub_80DFDC0, 2
+	createvisualtask AnimTask_InitAttackerFadeFromInvisible, 2
 	monbg ANIM_ATTACKER
 	attacker_fade_from_invisible step_delay=1
 	waitforvisualfinish
