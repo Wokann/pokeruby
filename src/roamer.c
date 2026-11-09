@@ -224,16 +224,16 @@ void GetRoamerLocation(u8 *mapGroup, u8 *mapNum)
 #if DEBUG
 void Debug_CreateRoamer(void)
 {
-    if (gSaveBlock1.location.mapGroup == 0)
+    if (gSaveBlock1.location.mapGroup == ROAMER_MAP_GROUP)
     {
         CreateInitialRoamerMon();
-        sRoamerLocation[0] = 0;
-        sRoamerLocation[1] = gSaveBlock1.location.mapNum;
+        sRoamerLocation[MAP_GRP] = ROAMER_MAP_GROUP;
+        sRoamerLocation[MAP_NUM] = gSaveBlock1.location.mapNum;
     }
 }
 
 void Debug_GetRoamerLocation(u8* str)
 {
-    GetMapName(str, sRoamerLocation[1], 0);
+    GetMapName(str, sRoamerLocation[MAP_NUM], 0);
 }
 #endif
