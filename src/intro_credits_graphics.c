@@ -27,6 +27,8 @@
 #define TAG_BICYCLE 1001
 #define TAG_BRENDAN 1002
 #define TAG_MAY     1003
+#define TAG_LATIOS  1004
+#define TAG_LATIAS  1005
 #define TAG_MOVING_SCENERY 2000
 
 struct IntroCreditsSpriteMetadata
@@ -542,8 +544,8 @@ const union AnimCmd *const gSpriteAnimTable_8416D74[] = {
 
 const struct SpriteTemplate gSpriteTemplate_8416D7C =
 {
-    .tileTag = 1004,
-    .paletteTag = 1004,
+    .tileTag = TAG_LATIOS,
+    .paletteTag = TAG_LATIOS,
     .oam = &gOamData_8416D5C,
     .anims = gSpriteAnimTable_8416D74,
     .images = NULL,
@@ -553,8 +555,8 @@ const struct SpriteTemplate gSpriteTemplate_8416D7C =
 
 const struct SpriteTemplate gSpriteTemplate_8416D94 =
 {
-    .tileTag = 1005,
-    .paletteTag = 1005,
+    .tileTag = TAG_LATIAS,
+    .paletteTag = TAG_LATIAS,
     .oam = &gOamData_8416D5C,
     .anims = gSpriteAnimTable_8416D74,
     .images = NULL,
@@ -591,12 +593,12 @@ const struct CompressedSpriteSheet gSpriteSheet_IntroBicycle[] =
 };
 const struct CompressedSpriteSheet gIntro2LatiosSpriteSheet[] =
 {
-    { .data = sLatios_Gfx, .size = 0x1000, .tag = 1004 },
+    { .data = sLatios_Gfx, .size = 0x1000, .tag = TAG_LATIOS },
     {},
 };
 const struct CompressedSpriteSheet gIntro2LatiasSpriteSheet[] =
 {
-    { .data = sLatias_Gfx, .size = 0x1000, .tag = 1005 },
+    { .data = sLatias_Gfx, .size = 0x1000, .tag = TAG_LATIAS },
     {},
 };
 
@@ -604,8 +606,8 @@ const struct SpritePalette gSpritePalettes_Credits[] =
 {
     { .data = sBrendanCredits_Pal, .tag = TAG_BRENDAN },
     { .data = sMayCredits_Pal, .tag = TAG_MAY },
-    { .data = sLatios_Pal, .tag = 1004 },
-    { .data = sLatias_Pal, .tag = 1005 },
+    { .data = sLatios_Pal, .tag = TAG_LATIOS },
+    { .data = sLatias_Pal, .tag = TAG_LATIAS },
     {},
 };
 
