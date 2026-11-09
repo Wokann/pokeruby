@@ -130,7 +130,7 @@ static const u32 sIntroStreaks_Tilemap[] = INCBIN_U32("graphics/intro/scene_3/st
 static const u16 gIntro3Misc1Palette[] = INCBIN_U16("graphics/intro/intro3_misc1.gbapal");
 static const u16 gIntro3Misc2Palette[] = INCBIN_U16("graphics/intro/intro3_misc2.gbapal");
 static const u32 gIntro3MiscTiles[] = INCBIN_U32("graphics/intro/intro3_misc.4bpp.lz");
-static const u16 gIntro1EonPalette[] = INCBIN_U16("graphics/intro/scene_1/lati.gbapal");
+static const u16 sIntroLatiSilhouette_Pal[] = INCBIN_U16("graphics/intro/scene_1/lati.gbapal");
 static const u32 sIntroLati_Gfx[] = INCBIN_U32("graphics/intro/scene_1/lati.4bpp.lz");
 static const struct OamData sOamData_WaterDrop =
 {
@@ -428,7 +428,7 @@ static const struct SpriteTemplate sSpriteTemplate_GameFreakLogo =
     .affineAnims = gDummySpriteAffineAnimTable,
     .callback = sub_813D908,
 };
-static const struct OamData gOamData_840AFDC =
+static const struct OamData sOamData_LatiSilhouette =
 {
     .y = DISPLAY_HEIGHT,
     .affineMode = ST_OAM_AFFINE_OFF,
@@ -444,32 +444,32 @@ static const struct OamData gOamData_840AFDC =
     .paletteNum = 0,
     .affineParam = 0,
 };
-static const union AnimCmd gSpriteAnim_840AFE4[] =
+static const union AnimCmd sAnim_LatiSilhouette[] =
 {
     ANIMCMD_FRAME(0, 10),
     ANIMCMD_JUMP(0),
 };
-static const union AnimCmd *const gSpriteAnimTable_840AFEC[] =
+static const union AnimCmd *const sAnims_LatiSilhouette[] =
 {
-    gSpriteAnim_840AFE4,
+    sAnim_LatiSilhouette,
 };
-static void sub_813DA64(struct Sprite *sprite);
-static const struct SpriteTemplate gSpriteTemplate_840AFF0 =
+static void SpriteCB_LatiSilhouette(struct Sprite *sprite);
+static const struct SpriteTemplate sSpriteTemplate_LatiSilhouette =
 {
     .tileTag = TAG_LATI_SILHOUETTE,
     .paletteTag = TAG_LATI_SILHOUETTE,
-    .oam = &gOamData_840AFDC,
-    .anims = gSpriteAnimTable_840AFEC,
+    .oam = &sOamData_LatiSilhouette,
+    .anims = sAnims_LatiSilhouette,
     .images = NULL,
     .affineAnims = gDummySpriteAffineAnimTable,
-    .callback = sub_813DA64,
+    .callback = SpriteCB_LatiSilhouette,
 };
 static const struct CompressedSpriteSheet sSpriteSheet_WaterDropsAndLogo[] =
 {
     {gIntroDropsLogo_Gfx, 0x1400, GFXTAG_DROPS_LOGO},
     {NULL},
 };
-const struct CompressedSpriteSheet gUnknown_0840B018[] =
+const struct CompressedSpriteSheet gSpriteSheet_LatiSilhouette[] =
 {
     {sIntroLati_Gfx, 0x400, TAG_LATI_SILHOUETTE},
     {NULL},
@@ -478,7 +478,7 @@ static const struct SpritePalette sSpritePalettes_Intro1[] =
 {
     {sIntroDrops_Pal, PALTAG_DROPS},
     {sIntroLogo_Pal, PALTAG_LOGO},
-    {gIntro1EonPalette, TAG_LATI_SILHOUETTE},
+    {sIntroLatiSilhouette_Pal, TAG_LATI_SILHOUETTE},
     {NULL},
 };
 static const union AnimCmd gUnknown_0840B048[] =
@@ -850,7 +850,7 @@ static void SpriteCB_WaterDrop_DangleFromLeaf(struct Sprite *sprite);
 static void SpriteCB_WaterDrop_Fall(struct Sprite *sprite);
 static u8 CreateWaterDrop(s16 x, s16 y, u16 c, u16 d, u16 e, u8 fallImmediately);
 static void SpriteCB_PlayerOnBicycle(struct Sprite *sprite);
-static void sub_813D880(struct Sprite *);
+static void SpriteCB_Lati(struct Sprite *);
 static u8 CreateGameFreakLogoSprites(s16 x, s16 y, u8 c);
 static void sub_813DB9C(struct Sprite *);
 static void sub_813DE70(struct Sprite *);
@@ -1015,7 +1015,7 @@ static void Task_Scene1_Load(u8 taskId)
     REG_BG1CNT = BGCNT_PRIORITY(1) | BGCNT_CHARBASE(0) | BGCNT_SCREENBASE(18) | BGCNT_16COLOR | BGCNT_TXT256x512;
     REG_BG0CNT = BGCNT_PRIORITY(0) | BGCNT_CHARBASE(0) | BGCNT_SCREENBASE(16) | BGCNT_16COLOR | BGCNT_TXT256x512;
     LoadCompressedSpriteSheet(&sSpriteSheet_WaterDropsAndLogo[0]);
-    LoadCompressedSpriteSheet(&gUnknown_0840B018[0]);
+    LoadCompressedSpriteSheet(&gSpriteSheet_LatiSilhouette[0]);
     LoadSpritePalettes(sSpritePalettes_Intro1);
     CpuCopy16(gPlttBufferUnfaded + OBJ_PLTT_ID(0), gPlttBufferUnfaded + OBJ_PLTT_ID(15) + 0, PLTT_SIZEOF(16 - 0));
     CpuCopy16(gPlttBufferUnfaded + OBJ_PLTT_ID(0), gPlttBufferUnfaded + OBJ_PLTT_ID(14) + 1, PLTT_SIZEOF(16 - 1));
@@ -1099,7 +1099,7 @@ static void Task_Scene1_PanUp(u8 taskId)
         //show Lati@s sprite
         if (gIntroFrameCounter == 880)
         {
-            u8 spriteId = CreateSprite(&gSpriteTemplate_840AFF0, 200, DISPLAY_HEIGHT, 10);
+            u8 spriteId = CreateSprite(&sSpriteTemplate_LatiSilhouette, 200, DISPLAY_HEIGHT, 10);
 
             gSprites[spriteId].invisible = TRUE;
         }
@@ -1172,7 +1172,7 @@ static void Task_Scene2_CreateSprites(u8 taskId)
 #else
     spriteId = intro_create_latios_sprite(-0x40, 0x3C);
 #endif
-    gSprites[spriteId].callback = sub_813D880;
+    gSprites[spriteId].callback = SpriteCB_Lati;
     gTasks[taskId].data[2] = spriteId;
     BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_WHITEALPHA);
     SetVBlankCallback(VBlankCB_Intro);
@@ -2007,7 +2007,7 @@ static void SpriteCB_PlayerOnBicycle(struct Sprite *sprite)
 
 #define sSinIdx data[1]
 
-static void sub_813D880(struct Sprite *sprite)
+static void SpriteCB_Lati(struct Sprite *sprite)
 {
     switch (sprite->sState)
     {
@@ -2080,7 +2080,7 @@ static u8 CreateGameFreakLogoSprites(s16 x, s16 y, u8 c)
 #define sPos data[3]
 #define sTimer data[7]
 
-static void sub_813DA64(struct Sprite *sprite)
+static void SpriteCB_LatiSilhouette(struct Sprite *sprite)
 {
     sprite->sTimer++;
 
