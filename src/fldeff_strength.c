@@ -17,7 +17,7 @@
 
 static void FieldCallback_Strength(void);
 static void sub_811AA38(void);
-static void sub_811AA9C(void);
+static void StartStrengthFieldEffect(void);
 
 #if DEBUG
 void debug_sub_8130318(void)
@@ -77,13 +77,13 @@ bool8 FldEff_UseStrength(void)
 {
     u8 taskId = CreateFieldMoveTask();
 
-    gTasks[taskId].data[8] = (u32)sub_811AA9C >> 16;
-    gTasks[taskId].data[9] = (u32)sub_811AA9C;
+    gTasks[taskId].data[8] = (u32)StartStrengthFieldEffect >> 16;
+    gTasks[taskId].data[9] = (u32)StartStrengthFieldEffect;
     GetMonNickname(&gPlayerParty[gFieldEffectArguments[0]], gStringVar1);
     return FALSE;
 }
 
-static void sub_811AA9C(void)
+static void StartStrengthFieldEffect(void)
 {
     if (ShouldDoBrailleStrengthEffect())
     {
