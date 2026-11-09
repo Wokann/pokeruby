@@ -74,7 +74,7 @@ static void WallyHandleToggleUnkFlag(void);
 static void WallyHandleHitAnimation(void);
 static void WallyHandleCantSwitch(void);
 static void WallyHandlePlaySE(void);
-static void WallyHandlePlayFanfareOrBGM(void);
+static void WallyHandlePlayFanfare(void);
 static void WallyHandleFaintingCry(void);
 static void WallyHandleIntroSlide(void);
 static void WallyHandleIntroTrainerBallThrow(void);
@@ -144,7 +144,7 @@ static const BattleBufferCmd sWallyBufferCommands[CONTROLLER_CMDS_COUNT] =
     [CONTROLLER_HITANIMATION]             = WallyHandleHitAnimation,
     [CONTROLLER_CANTSWITCH]               = WallyHandleCantSwitch,
     [CONTROLLER_PLAYSE]                   = WallyHandlePlaySE,
-    [CONTROLLER_PLAYFANFAREORBGM]         = WallyHandlePlayFanfareOrBGM,
+    [CONTROLLER_PLAYFANFARE]              = WallyHandlePlayFanfare,
     [CONTROLLER_FAINTINGCRY]              = WallyHandleFaintingCry,
     [CONTROLLER_INTROSLIDE]               = WallyHandleIntroSlide,
     [CONTROLLER_INTROTRAINERBALLTHROW]    = WallyHandleIntroTrainerBallThrow,
@@ -1394,7 +1394,7 @@ static void WallyHandlePlaySE(void)
     WallyBufferExecCompleted();
 }
 
-static void WallyHandlePlayFanfareOrBGM(void)
+static void WallyHandlePlayFanfare(void)
 {
     PlayFanfare(gBattleBufferA[gActiveBattler][1] | (gBattleBufferA[gActiveBattler][2] << 8));
     WallyBufferExecCompleted();

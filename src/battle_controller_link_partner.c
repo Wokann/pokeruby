@@ -82,7 +82,7 @@ static void LinkPartnerHandleToggleUnkFlag(void);
 static void LinkPartnerHandleHitAnimation(void);
 static void LinkPartnerHandleCantSwitch(void);
 static void LinkPartnerHandlePlaySE(void);
-static void LinkPartnerHandlecmd44(void);
+static void LinkPartnerHandlePlayFanfare(void);
 static void LinkPartnerHandleFaintingCry(void);
 static void LinkPartnerHandleIntroSlide(void);
 static void LinkPartnerHandleIntroTrainerBallThrow(void);
@@ -144,7 +144,7 @@ static const BattleBufferCmd sLinkPartnerBufferCommands[CONTROLLER_CMDS_COUNT] =
     [CONTROLLER_HITANIMATION]             = LinkPartnerHandleHitAnimation,
     [CONTROLLER_CANTSWITCH]               = LinkPartnerHandleCantSwitch,
     [CONTROLLER_PLAYSE]                   = LinkPartnerHandlePlaySE,
-    [CONTROLLER_PLAYFANFAREORBGM]         = LinkPartnerHandlecmd44,
+    [CONTROLLER_PLAYFANFARE]              = LinkPartnerHandlePlayFanfare,
     [CONTROLLER_FAINTINGCRY]              = LinkPartnerHandleFaintingCry,
     [CONTROLLER_INTROSLIDE]               = LinkPartnerHandleIntroSlide,
     [CONTROLLER_INTROTRAINERBALLTHROW]    = LinkPartnerHandleIntroTrainerBallThrow,
@@ -1488,7 +1488,7 @@ static void LinkPartnerHandlePlaySE(void)
     LinkPartnerBufferExecCompleted();
 }
 
-static void LinkPartnerHandlecmd44(void)
+static void LinkPartnerHandlePlayFanfare(void)
 {
     PlayFanfare(gBattleBufferA[gActiveBattler][1] | (gBattleBufferA[gActiveBattler][2] << 8));
     LinkPartnerBufferExecCompleted();
