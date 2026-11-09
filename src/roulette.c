@@ -270,6 +270,20 @@ struct Roulette /* ewram + 0x19000 */
     struct RouletteFlashUtil flashUtil;
 }; // size: 0x17C
 
+struct Shroomish
+{
+    u16 startAngle;
+    u16 dropAngle;
+    u16 fallSlowdown;
+};
+
+struct Taillow
+{
+    u16 baseDropDelay;
+    u16 rightStartAngle;
+    u16 leftStartAngle;
+};
+
 struct RouletteTable
 {
     u8 minBet;
@@ -278,14 +292,8 @@ struct RouletteTable
     u8 wheelSpeed;
     u8 wheelDelay;
     u8 v[3];
-    u16 var08;
-    u16 var0A;
-    u16 var0C;
-    u16 v13[1];
-    u16 var10;
-    u16 var12;
-    u16 var14;
-    u8 v1[2];
+    struct Shroomish shroomish;
+    struct Taillow taillow;
     u16 ballSpeed;
     u16 baseTravelDist;
     float var1C;
@@ -784,12 +792,16 @@ static const struct RouletteTable sRouletteTables[] = {
         .randDistanceLow = DEGREES_PER_SLOT,
         .wheelSpeed = 1,
         .wheelDelay = 1,
-        .var08 = 45,
-        .var0A = 30,
-        .var0C = 1,
-        .var10 = 75,
-        .var12 = 27,
-        .var14 = 24,
+        .shroomish = {
+            .startAngle = 45,
+            .dropAngle = 30,
+            .fallSlowdown = 1,
+        },
+        .taillow = {
+            .baseDropDelay = 75,
+            .rightStartAngle = 27,
+            .leftStartAngle = 24,
+        },
         .ballSpeed = 10,
         .baseTravelDist = 360,
         .var1C = -0.5f
@@ -799,12 +811,16 @@ static const struct RouletteTable sRouletteTables[] = {
         .randDistanceLow = DEGREES_PER_SLOT / 2,
         .wheelSpeed = 1,
         .wheelDelay = 0,
-        .var08 = 75,
-        .var0A = 60,
-        .var0C = 2,
-        .var10 = 0,
-        .var12 = 54,
-        .var14 = 48,
+        .shroomish = {
+            .startAngle = 75,
+            .dropAngle = 60,
+            .fallSlowdown = 2,
+        },
+        .taillow = {
+            .baseDropDelay = 0,
+            .rightStartAngle = 54,
+            .leftStartAngle = 48,
+        },
         .ballSpeed = 10,
         .baseTravelDist = 270,
         .var1C = -1.0f
@@ -4166,7 +4182,7 @@ static void SpriteCB_UnstickBall_Shroomish(struct Sprite *sprite)
             slotOffset = ((float)sprite->data[7]);
             p = sRouletteTables;
             ballFallDist = (slotOffset * ((float)(s32)p[sRoulette->tableId].randDistanceHigh) + (float)((s32)p[sRoulette->tableId].randDistanceLow - 1));
-            ballFallSpeed = (slotOffset / ((float)(s32)p[sRoulette->tableId].var0C));
+            ballFallSpeed = (slotOffset / ((float)(s32)p[sRoulette->tableId].shroomish.fallSlowdown));
         }
         else
         {
@@ -4179,7 +4195,7 @@ static void SpriteCB_UnstickBall_Shroomish(struct Sprite *sprite)
             slotOffset = ((float)sprite->data[7]);
             p = sRouletteTables;
             ballFallDist = (slotOffset * ((float)(s32)p[sRoulette->tableId].randDistanceHigh) + (float)((s32)p[sRoulette->tableId].randDistanceLow - 1));
-            ballFallSpeed = -(slotOffset / ((float)(s32)p[sRoulette->tableId].var0C));
+            ballFallSpeed = -(slotOffset / ((float)(s32)p[sRoulette->tableId].shroomish.fallSlowdown));
         }
         else
         {
@@ -4521,7 +4537,7 @@ static void CreateTaillowSprite(struct Sprite *ball)
     sRoulette->spriteIds[SPR_CLEAR_MON_SHADOW_1] = CreateSprite(&sSpriteTemplate_TaillowShadow, coords[ball->sStuckOnWheelLeft][0], coords[ball->sStuckOnWheelLeft][1], 51);
     gSprites[sRoulette->spriteIds[SPR_CLEAR_MON_SHADOW_1]].affineAnimPaused = TRUE;
     gSprites[sRoulette->spriteIds[SPR_CLEAR_MON_SHADOW_1]].animPaused       = TRUE;
-    ball->data[7] = (t * (p = sRouletteTables)[sRoulette->tableId].randDistanceHigh) + (p[sRoulette->tableId].var10 + 45);
+    ball->data[7] = (t * (p = sRouletteTables)[sRoulette->tableId].randDistanceHigh) + (p[sRoulette->tableId].taillow.baseDropDelay + 45);
     for (; i < 2; i++)
     {
         gSprites[sRoulette->spriteIds[SPR_CLEAR_MON + i]].sMonSpriteId = sRoulette->spriteIds[SPR_CLEAR_MON];
@@ -4704,12 +4720,12 @@ static void SpriteCB_Shroomish(struct Sprite *sprite)
         // Once it is, reveal the shadow for Shroomish falling in
         if (!sRoulette->ball->sStuckOnWheelLeft)
         {
-            if (sRoulette->ball->sBallAngle != sRouletteTables[sRoulette->tableId].var08)
+            if (sRoulette->ball->sBallAngle != sRouletteTables[sRoulette->tableId].shroomish.startAngle)
                 return;
         }
         else
         {
-            if (sRoulette->ball->sBallAngle != sRouletteTables[sRoulette->tableId].var08 + 180)
+            if (sRoulette->ball->sBallAngle != sRouletteTables[sRoulette->tableId].shroomish.startAngle + 180)
                 return;
         }
 
@@ -4730,12 +4746,12 @@ static void SpriteCB_Shroomish(struct Sprite *sprite)
         // On both tables this angle is 15 degrees off the "start" angle
         if (!sRoulette->ball->sStuckOnWheelLeft)
         {
-            if (sRoulette->ball->sBallAngle != sRouletteTables[sRoulette->tableId].var0A)
+            if (sRoulette->ball->sBallAngle != sRouletteTables[sRoulette->tableId].shroomish.dropAngle)
                 return;
         }
         else
         {
-            if (sRoulette->ball->sBallAngle != sRouletteTables[sRoulette->tableId].var0A + 180)
+            if (sRoulette->ball->sBallAngle != sRouletteTables[sRoulette->tableId].shroomish.dropAngle + 180)
                 return;
         }
 
@@ -4863,7 +4879,7 @@ static void SpriteCB_Taillow(struct Sprite *sprite)
 {
     if (sRoulette->ball->sStuckOnWheelLeft == FALSE)
     {
-        if (sRoulette->ball->sBallAngle == sRouletteTables[sRoulette->tableId].var12 + 90)
+        if (sRoulette->ball->sBallAngle == sRouletteTables[sRoulette->tableId].taillow.rightStartAngle + 90)
         {
             gSprites[sprite->sMonShadowSpriteId].data[1] = 52;
             gSprites[sprite->sMonSpriteId].data[1] = 52;
@@ -4875,7 +4891,7 @@ static void SpriteCB_Taillow(struct Sprite *sprite)
     }
     else
     {
-        if (sRoulette->ball->sBallAngle == sRouletteTables[sRoulette->tableId].var14 + 270)
+        if (sRoulette->ball->sBallAngle == sRouletteTables[sRoulette->tableId].taillow.leftStartAngle + 270)
         {
             gSprites[sprite->sMonShadowSpriteId].data[1] = 46;
             gSprites[sprite->sMonSpriteId].data[1] = 46;
