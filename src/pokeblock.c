@@ -29,7 +29,7 @@
 #include "pokeblock.h"
 #include "pokemon.h"
 #include "ewram.h"
-struct UnkPokeblockStruct
+struct PokeblockMenuStruct
 {
     u8 selectedRow;
     u8 scrollOffset;
@@ -37,8 +37,8 @@ struct UnkPokeblockStruct
     u8 unk3;
 };
 
-static EWRAM_DATA u8 gUnknown_02039244 = 0;
-static EWRAM_DATA struct UnkPokeblockStruct gUnknown_02039248 = {0};
+static EWRAM_DATA u8 sPokeblockCaseId = 0;
+static EWRAM_DATA struct PokeblockMenuStruct sPokeblockMenu = {0};
 static EWRAM_DATA u8 sNumPokeblockActions = 0;
 
 // function declarations
@@ -51,14 +51,14 @@ static void PokeblockAction_UseInBattle(u8 taskId);
 static void PokeblockAction_UseOnPokeblockFeeder(u8 taskId);
 
 // sTossYesNoFuncTable
-static void sub_810C610(u8 taskId);
+static void TossedPokeblockMessage(u8 taskId);
 static void CloseTossPokeblockWindow(u8 taskId);
 
 // InitPokeblockMenu
 static bool8 LoadPokeblockMenuGfx(void);
 static void CompactPokeblockSlots(void);
 static void sub_810BD08(void);
-static void sub_810BB0C(void);
+static void DrawPokeblockMenuTitleText(void);
 static void sub_810BB30(void);
 static void sub_810BC84(u8);
 
@@ -66,7 +66,7 @@ static void sub_810BC84(u8);
 static void Task_HandlePokeblockMenuInput(u8 taskId);
 
 // sub_810BC84
-static void sub_810BDAC(bool8);
+static void DrawPokeblockInfo(bool8);
 
 // sub_810BF38
 static void SpriteCB_ShakePokeblockCase(struct Sprite *sprite);
@@ -78,7 +78,7 @@ static void ShowPokeblockActionsWindow(u8 taskId);
 
 // Task_HandlePokeblocksSwapInput
 static void sub_810C1C8(u8 taskId, u8 flag);
-static void sub_810C23C(u8 taskId);
+static void SwapPokeblockMenuItems(u8 taskId);
 
 // ShowPokeblockActionsWindow
 static void Task_HandlePokeblockActionsInput(u8 taskId);
@@ -180,7 +180,7 @@ static const u8 sActionsOnField[] = {PKBL_USE_ON_FIELD, PKBL_TOSS, PKBL_CANCEL};
 static const u8 sActionsInBattle[] = {PKBL_USE_IN_BATTLE, PKBL_CANCEL};
 static const u8 sActionsOnPokeblockFeeder[] = {PKBL_USE_ON_FEEDER, PKBL_CANCEL};
 
-static const struct YesNoFuncTable sTossYesNoFuncTable = {sub_810C610, CloseTossPokeblockWindow};
+static const struct YesNoFuncTable sTossYesNoFuncTable = {TossedPokeblockMessage, CloseTossPokeblockWindow};
 
 static const u8 sContestStatsMonData[] = {MON_DATA_COOL, MON_DATA_BEAUTY, MON_DATA_CUTE, MON_DATA_SMART, MON_DATA_TOUGH};
 
@@ -315,7 +315,7 @@ static bool8 InitPokeblockMenu(void)
             gMain.state++;
             break;
         case  4:
-            if (gUnknown_02039244 != 2)
+            if (sPokeblockCaseId != 2)
             {
                 ResetTasks();
             }
@@ -373,9 +373,9 @@ static bool8 InitPokeblockMenu(void)
             gMain.state++;
             break;
         case 15:
-            sub_810BB0C();
+            DrawPokeblockMenuTitleText();
             sub_810BB30();
-            sub_810BC84(gUnknown_02039248.scrollOffset);
+            sub_810BC84(sPokeblockMenu.scrollOffset);
             gMain.state++;
             break;
         case 16:
@@ -449,8 +449,8 @@ u8 CreatePokeblockCaseSprite(s16 x, s16 y, u8 subpriority)
 
 void sub_810BA7C(u8 caseId)
 {
-    gUnknown_02039244 = caseId;
-    switch (gUnknown_02039244)
+    sPokeblockCaseId = caseId;
+    switch (sPokeblockCaseId)
     {
         default:
             sPokeblockActionIds = sActionsOnField;
@@ -489,7 +489,7 @@ void debug_sub_8120F98(void)
 }
 #endif
 
-static void sub_810BB0C(void)
+static void DrawPokeblockMenuTitleText(void)
 {
     BasicInitMenuWindow(&gWindowTemplate_81E6E34);
     MenuPrint_Centered(GetItemName(ITEM_POKEBLOCK_CASE), 2, 1, 0x48);
@@ -505,20 +505,20 @@ static void sub_810BB30(void)
     Menu_PrintText(gText_Sour,    8, 15);
 }
 
-static void sub_810BB88(u8 a0)
+static void UpdatePokeblockList(u8 scrollOffset)
 {
     u8 i;
     u8 y;
     u8 *buf;
     BasicInitMenuWindow(&gWindowTemplate_81E6E34);
-    for (i = a0; i <= a0 + (MAX_MENU_ITEMS - 1); i++)
+    for (i = scrollOffset; i <= scrollOffset + (MAX_MENU_ITEMS - 1); i++)
     {
-        y = (i - a0) << 1;
-        if (i == gUnknown_02039248.unk2)
+        y = (i - scrollOffset) << 1;
+        if (i == sPokeblockMenu.unk2)
         {
             buf = AlignStringInMenuWindow(gStringVar1, gText_StowCase, 0x78, 0);
             Menu_PrintText(gStringVar1, 15, y + 1);
-            if (i != a0 + (MAX_MENU_ITEMS - 1))
+            if (i != scrollOffset + (MAX_MENU_ITEMS - 1))
             {
                 Menu_EraseWindowRect(15, y + 3, 29, 18);
             }
@@ -534,10 +534,10 @@ static void sub_810BB88(u8 a0)
     }
 }
 
-static void sub_810BC84(u8 a0)
+static void sub_810BC84(u8 scrollOffset)
 {
-    sub_810BB88(a0);
-    sub_810BDAC(FALSE);
+    UpdatePokeblockList(scrollOffset);
+    DrawPokeblockInfo(FALSE);
 }
 
 static void CompactPokeblockSlots(void)
@@ -561,23 +561,23 @@ static void CompactPokeblockSlots(void)
 static void sub_810BD08(void)
 {
     u8 i;
-    gUnknown_02039248.unk2 = 0;
+    sPokeblockMenu.unk2 = 0;
     for (i=0; i<POKEBLOCKS_COUNT; i++)
     {
         if (gSaveBlock1.pokeblocks[i].color != PBLOCK_CLR_NONE)
-            gUnknown_02039248.unk2++;
+            sPokeblockMenu.unk2++;
     }
-    if (gUnknown_02039248.unk2 < MAX_MENU_ITEMS - 1)
+    if (sPokeblockMenu.unk2 < MAX_MENU_ITEMS - 1)
     {
-        gUnknown_02039248.unk3 = gUnknown_02039248.unk2;
+        sPokeblockMenu.unk3 = sPokeblockMenu.unk2;
     }
     else
     {
-        gUnknown_02039248.unk3 = MAX_MENU_ITEMS - 1;
+        sPokeblockMenu.unk3 = MAX_MENU_ITEMS - 1;
     }
-    if (gUnknown_02039248.scrollOffset + (MAX_MENU_ITEMS - 1) > gUnknown_02039248.unk2 && gUnknown_02039248.scrollOffset != 0)
+    if (sPokeblockMenu.scrollOffset + (MAX_MENU_ITEMS - 1) > sPokeblockMenu.unk2 && sPokeblockMenu.scrollOffset != 0)
     {
-        gUnknown_02039248.scrollOffset--;
+        sPokeblockMenu.scrollOffset--;
     }
 }
 
@@ -587,16 +587,16 @@ static void DrawPokeblockMenuHighlight(u16 tileNum, u16 a1)
     int y;
     for (i=0; i<14; i++)
     {
-        gBGTilemapBuffers[2][(2 * gUnknown_02039248.selectedRow + 1) * 32 + (y = i + 15)] = tileNum;
-        gBGTilemapBuffers[2][(2 * gUnknown_02039248.selectedRow + 2) * 32 + y] = tileNum;
+        gBGTilemapBuffers[2][(2 * sPokeblockMenu.selectedRow + 1) * 32 + (y = i + 15)] = tileNum;
+        gBGTilemapBuffers[2][(2 * sPokeblockMenu.selectedRow + 2) * 32 + y] = tileNum;
     }
 }
 
-static void sub_810BDAC(bool8 flag)
+static void DrawPokeblockInfo(bool8 isSwapping)
 {
     u8 i;
     u16 v0;
-    if (!flag)
+    if (!isSwapping)
     {
         DrawPokeblockMenuHighlight(TILE_HIGHLIGHT_BLUE, 0x1014);
     }
@@ -604,7 +604,7 @@ static void sub_810BDAC(bool8 flag)
     {
         DrawPokeblockMenuHighlight(TILE_HIGHLIGHT_RED, 0x2014);
     }
-    if (gUnknown_02039248.scrollOffset)
+    if (sPokeblockMenu.scrollOffset)
     {
         SetVerticalScrollIndicators(SCROLL_ARROW_UP, VISIBLE);
     }
@@ -612,7 +612,7 @@ static void sub_810BDAC(bool8 flag)
     {
         SetVerticalScrollIndicators(SCROLL_ARROW_UP, INVISIBLE);
     }
-    if (gUnknown_02039248.unk2 > gUnknown_02039248.unk3 && gUnknown_02039248.scrollOffset + gUnknown_02039248.unk3 != gUnknown_02039248.unk2)
+    if (sPokeblockMenu.unk2 > sPokeblockMenu.unk3 && sPokeblockMenu.scrollOffset + sPokeblockMenu.unk3 != sPokeblockMenu.unk2)
     {
         SetVerticalScrollIndicators(SCROLL_ARROW_DOWN, VISIBLE);
     }
@@ -623,9 +623,9 @@ static void sub_810BDAC(bool8 flag)
     for (i=0; i<FLAVOR_COUNT; i++)
     {
         v0 = ((i % 3) << 6) + 0x1a1 + (i / 3) * 6;
-        if (gUnknown_02039248.selectedRow + gUnknown_02039248.scrollOffset != gUnknown_02039248.unk2)
+        if (sPokeblockMenu.selectedRow + sPokeblockMenu.scrollOffset != sPokeblockMenu.unk2)
         {
-            if (GetPokeblockData(&gSaveBlock1.pokeblocks[gUnknown_02039248.selectedRow + gUnknown_02039248.scrollOffset], PBLOCK_SPICY + i) > 0)
+            if (GetPokeblockData(&gSaveBlock1.pokeblocks[sPokeblockMenu.selectedRow + sPokeblockMenu.scrollOffset], PBLOCK_SPICY + i) > 0)
             {
                 gBGTilemapBuffers[2][v0] = (i << 12) + 23;
                 gBGTilemapBuffers[2][v0 + 32] = (i << 12) + 24;
@@ -643,9 +643,9 @@ static void sub_810BDAC(bool8 flag)
         }
     }
     BasicInitMenuWindow(&gWindowTemplate_81E6E34);
-    if (gUnknown_02039248.selectedRow + gUnknown_02039248.scrollOffset != gUnknown_02039248.unk2)
+    if (sPokeblockMenu.selectedRow + sPokeblockMenu.scrollOffset != sPokeblockMenu.unk2)
     {
-        AlignInt1InMenuWindow(gStringVar1, GetPokeblocksFeel(&gSaveBlock1.pokeblocks[gUnknown_02039248.selectedRow + gUnknown_02039248.scrollOffset]), 16, 1);
+        AlignInt1InMenuWindow(gStringVar1, GetPokeblocksFeel(&gSaveBlock1.pokeblocks[sPokeblockMenu.selectedRow + sPokeblockMenu.scrollOffset]), 16, 1);
         Menu_PrintText(gStringVar1, 11, 17);
     }
     else
@@ -654,11 +654,11 @@ static void sub_810BDAC(bool8 flag)
     }
 }
 
-static void sub_810BF38(bool8 flag)
+static void MovePokeblockMenuCursor(bool8 isSwapping)
 {
     PlaySE(SE_SELECT);
     gSprites[ePokeblockCaseSpriteId].callback = SpriteCB_ShakePokeblockCase;
-    sub_810BDAC(flag);
+    DrawPokeblockInfo(isSwapping);
 }
 
 static void Task_HandlePokeblockMenuInput(u8 taskId)
@@ -667,48 +667,48 @@ static void Task_HandlePokeblockMenuInput(u8 taskId)
     {
         if (JOY_REPEAT(DPAD_UP))
         {
-            if (gUnknown_02039248.selectedRow != 0)
+            if (sPokeblockMenu.selectedRow != 0)
             {
                 DrawPokeblockMenuHighlight(TILE_HIGHLIGHT_NONE, 20);
-                gUnknown_02039248.selectedRow--;
-                sub_810BF38(FALSE);
+                sPokeblockMenu.selectedRow--;
+                MovePokeblockMenuCursor(FALSE);
             }
-            else if (gUnknown_02039248.scrollOffset != 0)
+            else if (sPokeblockMenu.scrollOffset != 0)
             {
-                gUnknown_02039248.scrollOffset--;
-                sub_810BB88(gUnknown_02039248.scrollOffset);
-                sub_810BF38(FALSE);
+                sPokeblockMenu.scrollOffset--;
+                UpdatePokeblockList(sPokeblockMenu.scrollOffset);
+                MovePokeblockMenuCursor(FALSE);
             }
         }
         else if (JOY_REPEAT(DPAD_DOWN))
         {
-            if (gUnknown_02039248.selectedRow != gUnknown_02039248.unk3)
+            if (sPokeblockMenu.selectedRow != sPokeblockMenu.unk3)
             {
                 DrawPokeblockMenuHighlight(TILE_HIGHLIGHT_NONE, 20);
-                gUnknown_02039248.selectedRow++;
-                sub_810BF38(FALSE);
+                sPokeblockMenu.selectedRow++;
+                MovePokeblockMenuCursor(FALSE);
             }
-            else if (gUnknown_02039248.scrollOffset + gUnknown_02039248.selectedRow != gUnknown_02039248.unk2)
+            else if (sPokeblockMenu.scrollOffset + sPokeblockMenu.selectedRow != sPokeblockMenu.unk2)
             {
-                gUnknown_02039248.scrollOffset++;
-                sub_810BB88(gUnknown_02039248.scrollOffset);
-                sub_810BF38(FALSE);
+                sPokeblockMenu.scrollOffset++;
+                UpdatePokeblockList(sPokeblockMenu.scrollOffset);
+                MovePokeblockMenuCursor(FALSE);
             }
         }
         else if (JOY_NEW(SELECT_BUTTON))
         {
-            if (gUnknown_02039248.scrollOffset + gUnknown_02039248.selectedRow != gUnknown_02039248.unk2)
+            if (sPokeblockMenu.scrollOffset + sPokeblockMenu.selectedRow != sPokeblockMenu.unk2)
             {
                 PlaySE(SE_SELECT);
-                sub_810BDAC(TRUE);
-                gTasks[taskId].data[0] = gUnknown_02039248.scrollOffset + gUnknown_02039248.selectedRow;
+                DrawPokeblockInfo(TRUE);
+                gTasks[taskId].data[0] = sPokeblockMenu.scrollOffset + sPokeblockMenu.selectedRow;
                 gTasks[taskId].func = Task_HandlePokeblocksSwapInput;
             }
         }
         else if (JOY_NEW(A_BUTTON))
         {
             PlaySE(SE_SELECT);
-            if (gUnknown_02039248.scrollOffset + gUnknown_02039248.selectedRow == gUnknown_02039248.unk2)
+            if (sPokeblockMenu.scrollOffset + sPokeblockMenu.selectedRow == sPokeblockMenu.unk2)
             {
                 gSpecialVar_Result = 0xffff;
                 FadePaletteAndSetTaskToClosePokeblockCase(taskId);
@@ -731,37 +731,37 @@ static void Task_HandlePokeblocksSwapInput(u8 taskId)
 {
     if (JOY_REPEAT(DPAD_UP))
     {
-        if (gUnknown_02039248.selectedRow != 0)
+        if (sPokeblockMenu.selectedRow != 0)
         {
             DrawPokeblockMenuHighlight(TILE_HIGHLIGHT_NONE, 20);
-            gUnknown_02039248.selectedRow--;
-            sub_810BF38(TRUE);
+            sPokeblockMenu.selectedRow--;
+            MovePokeblockMenuCursor(TRUE);
             sub_810C1C8(taskId, TRUE);
         }
-        else if (gUnknown_02039248.scrollOffset != 0)
+        else if (sPokeblockMenu.scrollOffset != 0)
         {
             sub_810C1C8(taskId, FALSE);
-            gUnknown_02039248.scrollOffset--;
-            sub_810BB88(gUnknown_02039248.scrollOffset);
-            sub_810BF38(TRUE);
+            sPokeblockMenu.scrollOffset--;
+            UpdatePokeblockList(sPokeblockMenu.scrollOffset);
+            MovePokeblockMenuCursor(TRUE);
             sub_810C1C8(taskId, TRUE);
         }
     }
     else if (JOY_REPEAT(DPAD_DOWN))
     {
-        if (gUnknown_02039248.selectedRow != gUnknown_02039248.unk3)
+        if (sPokeblockMenu.selectedRow != sPokeblockMenu.unk3)
         {
             DrawPokeblockMenuHighlight(TILE_HIGHLIGHT_NONE, 20);
-            gUnknown_02039248.selectedRow++;
-            sub_810BF38(TRUE);
+            sPokeblockMenu.selectedRow++;
+            MovePokeblockMenuCursor(TRUE);
             sub_810C1C8(taskId, TRUE);
         }
-        else if (gUnknown_02039248.scrollOffset + gUnknown_02039248.selectedRow != gUnknown_02039248.unk2)
+        else if (sPokeblockMenu.scrollOffset + sPokeblockMenu.selectedRow != sPokeblockMenu.unk2)
         {
             sub_810C1C8(taskId, FALSE);
-            gUnknown_02039248.scrollOffset++;
-            sub_810BB88(gUnknown_02039248.scrollOffset);
-            sub_810BF38(TRUE);
+            sPokeblockMenu.scrollOffset++;
+            UpdatePokeblockList(sPokeblockMenu.scrollOffset);
+            MovePokeblockMenuCursor(TRUE);
             sub_810C1C8(taskId, TRUE);
         }
     }
@@ -769,14 +769,14 @@ static void Task_HandlePokeblocksSwapInput(u8 taskId)
     {
         PlaySE(SE_SELECT);
         sub_810C1C8(taskId, FALSE);
-        sub_810C23C(taskId);
+        SwapPokeblockMenuItems(taskId);
         gTasks[taskId].func = Task_HandlePokeblockMenuInput;
     }
     else if (JOY_NEW(B_BUTTON))
     {
         PlaySE(SE_SELECT);
         sub_810C1C8(taskId, FALSE);
-        sub_810BDAC(FALSE);
+        DrawPokeblockInfo(FALSE);
         gTasks[taskId].func = Task_HandlePokeblockMenuInput;
     }
 }
@@ -791,8 +791,8 @@ static void sub_810C1C8(u8 taskId, u8 flag)
     {
         v0 = TILE_HIGHLIGHT_NONE;
     }
-    y = gTasks[taskId].data[0] - gUnknown_02039248.scrollOffset;
-    if ((u16)y <= MAX_MENU_ITEMS - 1 && y != gUnknown_02039248.selectedRow)
+    y = gTasks[taskId].data[0] - sPokeblockMenu.scrollOffset;
+    if ((u16)y <= MAX_MENU_ITEMS - 1 && y != sPokeblockMenu.selectedRow)
     {
         for (i=0; i<14; i++)
         {
@@ -802,21 +802,21 @@ static void sub_810C1C8(u8 taskId, u8 flag)
     }
 }
 
-static void sub_810C23C(u8 taskId)
+static void SwapPokeblockMenuItems(u8 taskId)
 {
     struct Pokeblock buf;
-    u8 selidx = gUnknown_02039248.scrollOffset + gUnknown_02039248.selectedRow;
-    if (selidx == gUnknown_02039248.unk2)
+    u8 selidx = sPokeblockMenu.scrollOffset + sPokeblockMenu.selectedRow;
+    if (selidx == sPokeblockMenu.unk2)
     {
-        sub_810BDAC(FALSE);
+        DrawPokeblockInfo(FALSE);
     }
     else
     {
         buf = gSaveBlock1.pokeblocks[selidx];
         gSaveBlock1.pokeblocks[selidx] = gSaveBlock1.pokeblocks[gTasks[taskId].data[0]];
         gSaveBlock1.pokeblocks[gTasks[taskId].data[0]] = buf;
-        sub_810BB88(gUnknown_02039248.scrollOffset);
-        sub_810BDAC(FALSE);
+        UpdatePokeblockList(sPokeblockMenu.scrollOffset);
+        DrawPokeblockInfo(FALSE);
     }
 }
 
@@ -831,12 +831,12 @@ static void Task_FreeDataAndExitPokeblockCase(u8 taskId)
 {
     if (!gPaletteFade.active)
     {
-        if (gUnknown_02039244 == 3)
+        if (sPokeblockCaseId == 3)
         {
             gFieldCallback = FieldCB_ContinueScriptHandleMusic;
         }
         sub_810C2B0();
-        SetMainCallback2(gUnknown_083F7EA8[gUnknown_02039244]);
+        SetMainCallback2(gUnknown_083F7EA8[sPokeblockCaseId]);
         DestroyTask(taskId);
     }
 }
@@ -844,7 +844,7 @@ static void Task_FreeDataAndExitPokeblockCase(u8 taskId)
 static void FadePaletteAndSetTaskToClosePokeblockCase(u8 taskId)
 {
     BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
-    if (gUnknown_02039244 > 1)
+    if (sPokeblockCaseId > 1)
     {
         gSpecialVar_ItemId = ITEM_NONE;
     }
@@ -854,7 +854,7 @@ static void FadePaletteAndSetTaskToClosePokeblockCase(u8 taskId)
 static void ShowPokeblockActionsWindow(u8 taskId)
 {
     int v0 = 0;
-    if (gUnknown_02039244 > 1)
+    if (sPokeblockCaseId > 1)
         v0 = 2;
     StopVerticalScrollIndicators(SCROLL_ARROW_UP);
     StopVerticalScrollIndicators(SCROLL_ARROW_DOWN);
@@ -862,7 +862,7 @@ static void ShowPokeblockActionsWindow(u8 taskId)
     Menu_DrawStdWindowFrame(7, v0 + 4, 13, 11);
     PrintMenuActionTexts(8, v0 + 5, sNumPokeblockActions, sPokeblockMenuActions, sPokeblockActionIds);
     InitMenu(0, 8, v0 + 5, sNumPokeblockActions, 0, 5);
-    gSpecialVar_ItemId = gUnknown_02039248.selectedRow + gUnknown_02039248.scrollOffset;
+    gSpecialVar_ItemId = sPokeblockMenu.selectedRow + sPokeblockMenu.scrollOffset;
     gTasks[taskId].func = Task_HandlePokeblockActionsInput;
 }
 
@@ -896,7 +896,7 @@ static void Task_HandlePokeblockActionsInput(u8 taskId)
     }
 }
 
-static void sub_810C4C4(u8 taskId)
+static void UsePokeblockOnField(u8 taskId)
 {
     if (!gPaletteFade.active)
     {
@@ -909,7 +909,7 @@ static void sub_810C4C4(u8 taskId)
 static void PokeblockAction_UseOnField(u8 taskId)
 {
     BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
-    gTasks[taskId].func = sub_810C4C4;
+    gTasks[taskId].func = UsePokeblockOnField;
 }
 
 static void sub_810C540(u8 taskId)
@@ -917,7 +917,7 @@ static void sub_810C540(u8 taskId)
     BasicInitMenuWindow(&gWindowTemplate_81E6E50);
     Menu_DestroyCursor();
     Menu_EraseWindowRect(7, 4, 13, 11);
-    StringCopy(gStringVar1, gPokeblockNames[gSaveBlock1.pokeblocks[gUnknown_02039248.selectedRow + gUnknown_02039248.scrollOffset].color]);
+    StringCopy(gStringVar1, gPokeblockNames[gSaveBlock1.pokeblocks[sPokeblockMenu.selectedRow + sPokeblockMenu.scrollOffset].color]);
     StringExpandPlaceholders(gStringVar4, gText_ThrowAwayVar1);
     DisplayItemMessageOnField(taskId, gStringVar4, CreateTossPokeblockYesNoMenu, 0);
 }
@@ -934,10 +934,10 @@ static void CreateTossPokeblockYesNoMenu(u8 taskId)
     DoYesNoFuncWithChoice(taskId, &sTossYesNoFuncTable);
 }
 
-static void sub_810C610(u8 taskId)
+static void TossedPokeblockMessage(u8 taskId)
 {
     Menu_EraseWindowRect(7, 6, 13, 11);
-    TryClearPokeblock((gUnknown_02039248.selectedRow + gUnknown_02039248.scrollOffset));
+    TryClearPokeblock((sPokeblockMenu.selectedRow + sPokeblockMenu.scrollOffset));
     StringExpandPlaceholders(gStringVar4, gText_Var1ThrownAway);
     DisplayItemMessageOnField(taskId, gStringVar4, sub_810C704, 0);
     CompactPokeblockSlots();
@@ -948,7 +948,7 @@ static void CloseTossPokeblockWindow(u8 taskId)
 {
     StartVerticalScrollIndicators(SCROLL_ARROW_UP);
     StartVerticalScrollIndicators(SCROLL_ARROW_DOWN);
-    if (gUnknown_02039248.unk2 > gUnknown_02039248.unk3 && gUnknown_02039248.scrollOffset + gUnknown_02039248.unk3 != gUnknown_02039248.unk2)
+    if (sPokeblockMenu.unk2 > sPokeblockMenu.unk3 && sPokeblockMenu.scrollOffset + sPokeblockMenu.unk3 != sPokeblockMenu.unk2)
     {
         SetVerticalScrollIndicators(SCROLL_ARROW_DOWN, VISIBLE);
     }
@@ -969,7 +969,7 @@ static void sub_810C6DC(u8 taskId)
 static void sub_810C704(u8 taskId)
 {
     BasicInitMenuWindow(&gWindowTemplate_81E6E34);
-    sub_810BC84(gUnknown_02039248.scrollOffset);
+    sub_810BC84(sPokeblockMenu.scrollOffset);
     SetVerticalScrollIndicators(SCROLL_ARROW_DOWN, INVISIBLE);
     gTasks[taskId].func = sub_810C6DC;
 }
