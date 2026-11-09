@@ -31,24 +31,24 @@ EWRAM_DATA u8 gSelectedOrderFromParty[3] = {0};
 extern void PartyMenuPrintHP();
 
 static void ClearSelectedPartyOrder(void);
-static bool8 IsMonAllowedInBattleTower(struct Pokemon *mon);
+static bool8 GetBattleEntryEligibility(struct Pokemon *mon);
 static void sub_812238C(u8 taskId);
-static void sub_8122450(u8 taskId);
-static void sub_81224A8(u8 taskId);
+static void Task_ExitPartyMenu(u8 taskId);
+static void Task_ValidateChosenHalfParty(u8 taskId);
 static void sub_8122728(u8 taskId);
 static void BattleTowerEntryMenuCallback_Exit(u8 taskId);
 static void sub_81228E8(u8);
 static void sub_8122950(u8);
 static void sub_81229B8(void);
-static void sub_8122AB8(u8 taskId);
+static void Task_MultiPartnerPartySlideIn(u8 taskId);
 static void sub_8122B10(u8 taskId);
-static void sub_8122C18(u8 taskId);
+static void Task_WaitAfterMultiPartnerPartySlideIn(u8 taskId);
 static void Task_DaycareStorageMenu8122EAC(u8 taskId);
 void sub_8123138(u8 taskId);
 static void sub_8123170(u8 taskId);
-static void sub_81231AC(void);
+static void CB2_FadeFromPartyMenu(void);
 
-void sub_8121E10(void)
+void InitChooseHalfPartyForBattle(void)
 {
     ClearSelectedPartyOrder();
     ePartyMenu2.unk263 = 0;
@@ -131,7 +131,7 @@ bool8 SetupBattleTowerPartyMenu(void)
             }
             if (j == ARRAY_COUNT(gSelectedOrderFromParty))
             {
-                if (IsMonAllowedInBattleTower(&gPlayerParty[i]) == TRUE)
+                if (GetBattleEntryEligibility(&gPlayerParty[i]) == TRUE)
                     DrawMonDescriptorStatus(i, 0x70);
                 else
                     DrawMonDescriptorStatus(i, 0x7E);
@@ -155,7 +155,7 @@ bool8 SetupBattleTowerPartyMenu(void)
     return FALSE;
 }
 
-static bool8 IsMonAllowedInBattleTower(struct Pokemon *mon)
+static bool8 GetBattleEntryEligibility(struct Pokemon *mon)
 {
     u16 species;
     s32 i = 0;
@@ -186,7 +186,7 @@ static bool8 IsMonAllowedInBattleTower(struct Pokemon *mon)
     return TRUE;
 }
 
-static u8 sub_81220C8(void)
+static u8 CheckBattleEntriesAndGetMessage(void)
 {
     u8 i;
 
@@ -217,15 +217,15 @@ static u8 sub_81220C8(void)
 //------------------------------------------------------------------------------
 
 static void BattleTowerEntryMenuCallback_Summary(u8 taskId);
-static void BattleTowerEntryMenuCallback_Enter(u8 taskId);
-static void BattleTowerEntryMenuCallback_NoEntry(u8 taskId);
+static void CursorCb_Enter(u8 taskId);
+static void CursorCb_NoEntry(u8 taskId);
 static void BattleTowerEntryMenuCallback_Exit(u8 taskId);
 
 static const struct MenuAction2 sBattleTowerEntryMenuItems[] =
 {
     {gText_Summary5, BattleTowerEntryMenuCallback_Summary},
-    {gText_Enter, BattleTowerEntryMenuCallback_Enter},
-    {gText_NoEntry, BattleTowerEntryMenuCallback_NoEntry},
+    {gText_Enter, CursorCb_Enter},
+    {gText_NoEntry, CursorCb_NoEntry},
     {gText_Exit, BattleTowerEntryMenuCallback_Exit},
 };
 
@@ -256,7 +256,7 @@ static bool8 HasPartySlotAlreadyBeenSelected(u8 slot)
 static void sub_81221F8(u8 taskId)
 {
     PrintPartyMenuPromptText(PARTY_MSG_DO_WHAT_WITH_MON, 1);
-    if (IsMonAllowedInBattleTower(&gPlayerParty[gLastFieldPokeMenuOpened]) == TRUE)
+    if (GetBattleEntryEligibility(&gPlayerParty[gLastFieldPokeMenuOpened]) == TRUE)
     {
         if (HasPartySlotAlreadyBeenSelected(gLastFieldPokeMenuOpened + 1) == TRUE)
         {
@@ -293,7 +293,7 @@ void HandleBattleTowerPartyMenu(u8 taskId)
             }
             else
             {
-                gTasks[taskId].func = sub_81224A8;
+                gTasks[taskId].func = Task_ValidateChosenHalfParty;
             }
             sub_808B5B4(taskId);
             break;
@@ -301,7 +301,7 @@ void HandleBattleTowerPartyMenu(u8 taskId)
             PlaySE(SE_SELECT);
             ClearSelectedPartyOrder();
             BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
-            gTasks[taskId].func = sub_8122450;
+            gTasks[taskId].func = Task_ExitPartyMenu;
             break;
         }
     }
@@ -352,7 +352,7 @@ static void sub_812238C(u8 taskId)
 }
 
 // Return from menu?
-static void sub_8122450(u8 taskId)
+static void Task_ExitPartyMenu(u8 taskId)
 {
     if (!gPaletteFade.active)
     {
@@ -362,33 +362,33 @@ static void sub_8122450(u8 taskId)
 }
 
 // Wait for A or B press
-static void sub_8122480(u8 taskId)
+static void Task_ContinueChoosingHalfParty(u8 taskId)
 {
     if (JOY_NEW(A_BUTTON) || JOY_NEW(B_BUTTON))
         BattleTowerEntryMenuCallback_Exit(taskId);
 }
 
-static void sub_81224A8(u8 taskId)
+static void Task_ValidateChosenHalfParty(u8 taskId)
 {
-    u8 msgId = sub_81220C8();
+    u8 msgId = CheckBattleEntriesAndGetMessage();
 
     if (msgId != 0xFF)
     {
         PrintPartyMenuPromptText(msgId, 0);
-        gTasks[taskId].func = sub_8122480;
+        gTasks[taskId].func = Task_ContinueChoosingHalfParty;
     }
     else
     {
         if (gSelectedOrderFromParty[0] != 0)
         {
             BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
-            gTasks[taskId].func = sub_8122450;
+            gTasks[taskId].func = Task_ExitPartyMenu;
         }
         else
         {
             PlaySE(SE_FAILURE);
             PrintPartyMenuPromptText(PARTY_MSG_NO_MON_FOR_BATTLE, 0);
-            gTasks[taskId].func = sub_8122480;
+            gTasks[taskId].func = Task_ContinueChoosingHalfParty;
         }
     }
 }
@@ -440,7 +440,7 @@ static void BattleTowerEntryMenuCallback_Summary(u8 taskId)
     gTasks[taskId].func = sub_81225D4;
 }
 
-static void BattleTowerEntryMenuCallback_Enter(u8 taskId)
+static void CursorCb_Enter(u8 taskId)
 {
     u8 i;
 
@@ -477,7 +477,7 @@ static void sub_8122728(u8 taskId)
     }
 }
 
-static void BattleTowerEntryMenuCallback_NoEntry(u8 taskId)
+static void CursorCb_NoEntry(u8 taskId)
 {
     u8 i;
 
@@ -634,7 +634,7 @@ static void sub_81229B8(void)
     }
 }
 
-void HandleLinkMultiBattlePartyMenu(u8 taskId)
+void Task_InitMultiPartnerPartySlideIn(u8 taskId)
 {
     if (!gPaletteFade.active)
     {
@@ -642,12 +642,12 @@ void HandleLinkMultiBattlePartyMenu(u8 taskId)
         sub_806D4AC(taskId, gMultiPartnerParty[0].species, 0);
         sub_806D4AC(taskId, gMultiPartnerParty[1].species, 1);
         sub_806D4AC(taskId, gMultiPartnerParty[2].species, 2);
-        gTasks[taskId].func = sub_8122AB8;
+        gTasks[taskId].func = Task_MultiPartnerPartySlideIn;
         ePartyMenu2.unk261 = 1;
     }
 }
 
-static void sub_8122AB8(u8 taskId)
+static void Task_MultiPartnerPartySlideIn(u8 taskId)
 {
     sub_806D3B4(taskId, gMultiPartnerParty[1].species, gMultiPartnerParty[2].species);
     if (gTasks[taskId].data[0] == 0)
@@ -686,17 +686,17 @@ static void sub_8122B10(u8 taskId)
             PartyMenuDoDrawHPBar(i + MULTI_PARTY_SIZE, PARTY_LAYOUT_MULTI_SHOWCASE, gMultiPartnerParty[i].hp, gMultiPartnerParty[i].maxhp);
         }
     }
-    gTasks[taskId].func = sub_8122C18;
+    gTasks[taskId].func = Task_WaitAfterMultiPartnerPartySlideIn;
     gTasks[taskId].data[0] = 0;
 }
 
-static void sub_8122C18(u8 taskId)
+static void Task_WaitAfterMultiPartnerPartySlideIn(u8 taskId)
 {
     gTasks[taskId].data[0]++;
     if (gTasks[taskId].data[0] == 256)
     {
         BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
-        gTasks[taskId].func = sub_8122450;
+        gTasks[taskId].func = Task_ExitPartyMenu;
     }
 }
 
@@ -769,13 +769,13 @@ bool8 unref_sub_8122C60(void)
 // Daycare Pokemon Storage Menu
 //------------------------------------------------------------------------------
 
-static void DaycareStorageMenuCallback_Store(u8 taskId);
+static void CursorCb_Store(u8 taskId);
 static void DaycareStorageMenuCallback_Summary(u8 taskId);
 static void DaycareStorageMenuCallback_Exit(u8 taskId);
 
 static const struct MenuAction2 sDaycareStorageMenuItems[] =
 {
-    {gText_Store, DaycareStorageMenuCallback_Store},
+    {gText_Store, CursorCb_Store},
     {gText_Summary5, DaycareStorageMenuCallback_Summary},
     {gText_Exit, DaycareStorageMenuCallback_Exit},
 };
@@ -869,7 +869,7 @@ static void Task_DaycareStorageMenu8122EAC(u8 taskId)
     }
 }
 
-static void DaycareStorageMenuCallback_Store(u8 taskId)
+static void CursorCb_Store(u8 taskId)
 {
     gSpecialVar_0x8004 = gLastFieldPokeMenuOpened;
     sub_8123138(taskId);
@@ -938,7 +938,7 @@ static void sub_8123170(u8 taskId)
 {
     if (!gPaletteFade.active)
     {
-        gFieldCallback = sub_81231AC;
+        gFieldCallback = CB2_FadeFromPartyMenu;
         SetMainCallback2(CB2_ReturnToField);
         DestroyTask(taskId);
     }
@@ -948,7 +948,7 @@ static void sub_8123170(u8 taskId)
 
 static void Task_PartyMenuWaitForFade(u8 taskId);
 
-void sub_81231AC(void)
+void CB2_FadeFromPartyMenu(void)
 {
     FadeInFromBlack();
     CreateTask(Task_PartyMenuWaitForFade, 10);

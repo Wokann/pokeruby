@@ -162,7 +162,7 @@ void ScriptSetMonMoveSlot(u8 monIndex, u16 move, u8 slot)
 void ChooseHalfPartyForBattle(void)
 {
     gMain.savedCallback = CB2_ReturnFromChooseHalfParty;
-    sub_8121E10();
+    InitChooseHalfPartyForBattle();
 }
 
 static void CB2_ReturnFromChooseHalfParty(void)
