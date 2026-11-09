@@ -4375,7 +4375,7 @@ Move_HOWL: @ 81CD53C
 	createvisualtask AnimTask_DeepInhale, 2, ANIM_ATTACKER
 	delay 12
 	call RoarEffect
-	createvisualtask sub_812B18C, 2, 0, CRY_MODE_HOWL
+	createvisualtask sub_812B18C, 2, ANIM_ATTACKER, CRY_MODE_HOWL
 	waitforvisualfinish
 	delay 30
 	end
@@ -4973,7 +4973,7 @@ Move_ROAR: @ 81CE31E
 	monbg ANIM_ATTACKER
 	splitbgprio ANIM_ATTACKER
 	setalpha 8, 8
-	createvisualtask sub_812B18C, 2, 0, 2
+	createvisualtask sub_812B18C, 2, ANIM_ATTACKER, CRY_MODE_ENCOUNTER
 	createvisualtask AnimTask_ScaleMonAndRestore, 5, -5, -5, 10, ANIM_ATTACKER, 1
 	call RoarEffect
 	delay 20
@@ -4996,7 +4996,7 @@ RoarEffect:
 
 Move_GROWL: @ 81CE3AF
 	loadspritegfx ANIM_TAG_NOISE_LINE
-	createvisualtask sub_812B18C, 2, 0, 255
+	createvisualtask sub_812B18C, 2, ANIM_ATTACKER, 255
 	call RoarEffect
 	delay 10
 	createvisualtask AnimTask_ShakeMon2, 2, ANIM_TARGET, 1, 0, 9, 1
