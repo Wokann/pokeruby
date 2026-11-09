@@ -8,7 +8,7 @@
 
 void UpdateCoinsWindow(s32 coins, u8 x, u8 y)
 {
-    PrintCoins(coins, MAX_COIN_DIGITS, x + 2, y + 1);
+    PrintCoinsString(coins, MAX_COIN_DIGITS, x + 2, y + 1);
 }
 
 void ShowCoinsWindow(u32 coinAmount, u8 x, u8 y)
@@ -22,14 +22,14 @@ void HideCoinsWindow(u8 x, u8 y)
     Menu_EraseWindowRect(x, y, x + 9, y + 3);
 }
 
-void PrintCoins(s32 coins, u8 b, u8 x, u8 y)
+void PrintCoinsString(s32 coinAmount, u8 b, u8 x, u8 y)
 {
     u8 string[16];
     u8 *ptr;
     u8 r1;
     u8 foo;
 
-    ConvertIntToDecimalStringSimple(string, coins);
+    ConvertIntToDecimalStringSimple(string, coinAmount);
     r1 = (b * 6 + 0x21 - 8 * (b + 2));
     x = x - r1 / 8;
     foo = r1 % 8;
