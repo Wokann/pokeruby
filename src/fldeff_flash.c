@@ -25,18 +25,18 @@ struct MapTypeFadePairs
     void (*func)(void);
 };
 
-static void sub_810CBFC(void);
+static void FieldCallback_Flash(void);
 static void FldEff_UseFlash(void);
 static bool8 TryDoMapTransition(void);
 static void Task_ExitCaveTransition1(u8 taskId);
-static void sub_810CE78(u8 taskId);
-static void sub_810CF18(u8 taskId);
-static void sub_810CF5C(u8 taskId);
+static void Task_ExitCaveTransition2(u8 taskId);
+static void Task_ExitCaveTransition3(u8 taskId);
+static void Task_ExitCaveTransition4(u8 taskId);
 static void Task_ExitCaveTransition5(u8 taskId);
 static void Task_EnterCaveTransition1(u8 taskId);
-static void sub_810D028(u8 taskId);
-static void sub_810D0C4(u8 taskId);
-static void sub_810D128(u8 taskId);
+static void Task_EnterCaveTransition2(u8 taskId);
+static void Task_EnterCaveTransition3(u8 taskId);
+static void Task_EnterCaveTransition4(u8 taskId);
 static void DoEnterCaveTransition(void);
 static void DoExitCaveTransition(void);
 
@@ -73,7 +73,7 @@ static const u32 sCaveTransitionTiles[] = INCBIN_U32("graphics/cave_transition/t
 void debug_sub_8122080(void)
 {
     if (gMapHeader.cave == TRUE && !FlagGet(FLAG_SYS_USE_FLASH))
-        sub_810CBFC();
+        FieldCallback_Flash();
     else
         UnlockPlayerFieldControls();
 }
@@ -85,14 +85,14 @@ bool8 SetUpFieldMove_Flash(void)
     if (gMapHeader.cave == TRUE && !FlagGet(FLAG_SYS_USE_FLASH))
     {
         gFieldCallback = FieldCallback_PrepareFadeInFromMenu;
-        gPostMenuFieldCallback = sub_810CBFC;
+        gPostMenuFieldCallback = FieldCallback_Flash;
         return TRUE;
     }
 
     return FALSE;
 }
 
-static void sub_810CBFC(void)
+static void FieldCallback_Flash(void)
 {
     u8 taskId = CreateFieldMoveTask();
     gFieldEffectArguments[0] = gLastFieldPokeMenuOpened;
@@ -210,10 +210,10 @@ static void DoExitCaveTransition(void)
 
 static void Task_ExitCaveTransition1(u8 taskId)
 {
-    gTasks[taskId].func = sub_810CE78;
+    gTasks[taskId].func = Task_ExitCaveTransition2;
 }
 
-static void sub_810CE78(u8 taskId)
+static void Task_ExitCaveTransition2(u8 taskId)
 {
     REG_DISPCNT = 0;
     LZ77UnCompVram(sCaveTransitionTiles, BG_CHAR_ADDR(3));
@@ -238,12 +238,12 @@ static void sub_810CE78(u8 taskId)
                   | DISPCNT_OBJ_1D_MAP
                   | DISPCNT_BG0_ON
                   | DISPCNT_OBJ_ON;
-    gTasks[taskId].func = sub_810CF18;
+    gTasks[taskId].func = Task_ExitCaveTransition3;
     gTasks[taskId].data[0] = 16;
     gTasks[taskId].data[1] = 0;
 }
 
-static void sub_810CF18(u8 taskId)
+static void Task_ExitCaveTransition3(u8 taskId)
 {
     u16 count = gTasks[taskId].data[1];
     u16 blend = count + BLDALPHA_BLEND(0, 16);
@@ -255,11 +255,11 @@ static void sub_810CF18(u8 taskId)
     else
     {
         gTasks[taskId].data[2] = 0;
-        gTasks[taskId].func = sub_810CF5C;
+        gTasks[taskId].func = Task_ExitCaveTransition4;
     }
 }
 
-static void sub_810CF5C(u8 taskId)
+static void Task_ExitCaveTransition4(u8 taskId)
 {
     u16 count;
 
@@ -295,10 +295,10 @@ static void DoEnterCaveTransition(void)
 
 static void Task_EnterCaveTransition1(u8 taskId)
 {
-    gTasks[taskId].func = sub_810D028;
+    gTasks[taskId].func = Task_EnterCaveTransition2;
 }
 
-static void sub_810D028(u8 taskId)
+static void Task_EnterCaveTransition2(u8 taskId)
 {
     REG_DISPCNT = 0;
     LZ77UnCompVram(sCaveTransitionTiles, BG_CHAR_ADDR(3));
@@ -317,13 +317,13 @@ static void sub_810D028(u8 taskId)
                   | DISPCNT_OBJ_ON;
     LoadPalette(sCaveTransitionPalette_White, BG_PLTT_ID(14), PLTT_SIZE_4BPP);
     LoadPalette(sCaveTransitionPalette_Black, BG_PLTT_ID(0), PLTT_SIZE_4BPP);
-    gTasks[taskId].func = sub_810D0C4;
+    gTasks[taskId].func = Task_EnterCaveTransition3;
     gTasks[taskId].data[0] = 16;
     gTasks[taskId].data[1] = 0;
     gTasks[taskId].data[2] = 0;
 }
 
-static void sub_810D0C4(u8 taskId)
+static void Task_EnterCaveTransition3(u8 taskId)
 {
     u16 count = gTasks[taskId].data[2];
     if (count < 16)
@@ -342,11 +342,11 @@ static void sub_810D0C4(u8 taskId)
                      | BLDCNT_TGT2_BG3
                      | BLDCNT_TGT2_OBJ
                      | BLDCNT_TGT2_BD;
-        gTasks[taskId].func = sub_810D128;
+        gTasks[taskId].func = Task_EnterCaveTransition4;
     }
 }
 
-static void sub_810D128(u8 taskId)
+static void Task_EnterCaveTransition4(u8 taskId)
 {
     u16 count = 16 - gTasks[taskId].data[1];
     u16 blend = count + BLDALPHA_BLEND(0, 16);
