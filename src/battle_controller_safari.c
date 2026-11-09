@@ -73,7 +73,7 @@ static void SafariHandleToggleUnkFlag(void);
 static void SafariHandleHitAnimation(void);
 static void SafariHandleCantSwitch(void);
 static void SafariHandlePlaySE(void);
-static void SafariHandlecmd44(void);
+static void SafariHandlePlayFanfare(void);
 static void SafariHandleFaintingCry(void);
 static void SafariHandleIntroSlide(void);
 static void SafariHandleIntroTrainerBallThrow(void);
@@ -135,7 +135,7 @@ static const BattleBufferCmd sSafariBufferCommands[CONTROLLER_CMDS_COUNT] =
     [CONTROLLER_HITANIMATION]             = SafariHandleHitAnimation,
     [CONTROLLER_CANTSWITCH]               = SafariHandleCantSwitch,
     [CONTROLLER_PLAYSE]                   = SafariHandlePlaySE,
-    [CONTROLLER_PLAYFANFAREORBGM]         = SafariHandlecmd44,
+    [CONTROLLER_PLAYFANFARE]              = SafariHandlePlayFanfare,
     [CONTROLLER_FAINTINGCRY]              = SafariHandleFaintingCry,
     [CONTROLLER_INTROSLIDE]               = SafariHandleIntroSlide,
     [CONTROLLER_INTROTRAINERBALLTHROW]    = SafariHandleIntroTrainerBallThrow,
@@ -612,7 +612,7 @@ static void SafariHandlePlaySE(void)
     SafariBufferExecCompleted();
 }
 
-static void SafariHandlecmd44(void)
+static void SafariHandlePlayFanfare(void)
 {
     PlayFanfare(gBattleBufferA[gActiveBattler][1] | (gBattleBufferA[gActiveBattler][2] << 8));
     SafariBufferExecCompleted();

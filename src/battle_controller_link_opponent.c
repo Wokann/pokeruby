@@ -161,7 +161,7 @@ static const BattleBufferCmd sLinkOpponentBufferCommands[CONTROLLER_CMDS_COUNT] 
     [CONTROLLER_HITANIMATION]             = LinkOpponentHandleHitAnimation,
     [CONTROLLER_CANTSWITCH]               = LinkOpponentHandleCantSwitch,
     [CONTROLLER_PLAYSE]                   = LinkOpponentHandlePlaySE,
-    [CONTROLLER_PLAYFANFAREORBGM]         = LinkOpponentHandlePlayFanfare,
+    [CONTROLLER_PLAYFANFARE]              = LinkOpponentHandlePlayFanfare,
     [CONTROLLER_FAINTINGCRY]              = LinkOpponentHandleFaintingCry,
     [CONTROLLER_INTROSLIDE]               = LinkOpponentHandleIntroSlide,
     [CONTROLLER_INTROTRAINERBALLTHROW]    = LinkOpponentHandleIntroTrainerBallThrow,

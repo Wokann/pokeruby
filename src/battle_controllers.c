@@ -1102,9 +1102,9 @@ void BtlController_EmitPlaySE(u8 bufferId, u16 songId)
     PrepareBufferDataTransfer(bufferId, gBattleBuffersTransferData, 4);
 }
 
-void BtlController_EmitPlayFanfareOrBGM(u8 bufferId, u16 songId)
+void BtlController_EmitPlayFanfare(u8 bufferId, u16 songId)
 {
-    gBattleBuffersTransferData[0] = CONTROLLER_PLAYFANFAREORBGM;
+    gBattleBuffersTransferData[0] = CONTROLLER_PLAYFANFARE;
     gBattleBuffersTransferData[1] = songId;
     gBattleBuffersTransferData[2] = (songId & 0xFF00) >> 8;
     gBattleBuffersTransferData[3] = 0;
