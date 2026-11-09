@@ -246,8 +246,8 @@ gSpecials::
 	def_special GetLeadMonFriendshipScore
 	def_special sub_8134548
 	def_special ChooseNextBattleTowerTrainer
-	def_special CheckPartyBattleTowerBanlist
-	def_special PrintBattleTowerTrainerGreeting
+	def_special CheckBattleTowerPartyIneligibility
+	def_special GetBattleTowerOpponentIntroSpeech
 	def_special CopyEReaderTrainerGreeting
 	def_special DoSpecialTrainerBattle, waitstate=1
 	def_special SetBattleTowerProperty

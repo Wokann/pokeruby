@@ -175,8 +175,6 @@ static void ChooseMoveUsedParticle(u8* textBuff);
 static void ChooseTypeOfMoveUsedString(u8* dst);
 static void ExpandBattleTextBuffPlaceholders(const u8* src, u8* dst);
 
-void get_trainer_name(u8* dst);
-u8 get_trainer_class_name_index(void);
 #ifdef GERMAN
 extern u8 *de_sub_804110C();
 #endif
@@ -674,7 +672,7 @@ u32 BattleStringExpandPlaceholders(const u8* src, u8* dst)
                 if (gTrainerBattleOpponent_A == TRAINER_SECRET_BASE)
                     toCpy = gTrainerClassNames[GetSecretBaseTrainerClass()];
                 else if (gBattleTypeFlags & BATTLE_TYPE_BATTLE_TOWER)
-                    toCpy = gTrainerClassNames[get_trainer_class_name_index()];
+                    toCpy = gTrainerClassNames[GetBattleTowerOpponentClass()];
                 else if (gBattleTypeFlags & BATTLE_TYPE_EREADER_TRAINER)
                     toCpy = gTrainerClassNames[GetEreaderTrainerClassId()];
                 else
@@ -700,7 +698,7 @@ u32 BattleStringExpandPlaceholders(const u8* src, u8* dst)
                 }
                 else if (gBattleTypeFlags & BATTLE_TYPE_BATTLE_TOWER)
                 {
-                    get_trainer_name(text);
+                    GetBattleTowerTrainerName(text);
                     toCpy = text;
                 }
                 else if (gBattleTypeFlags & BATTLE_TYPE_EREADER_TRAINER)

@@ -204,7 +204,7 @@ BattleTower_Lobby_EventScript_1604FA:: @ 81604FA
 	switch VAR_RESULT
 	case 2, BattleTower_Lobby_EventScript_160652
 	case MULTI_B_PRESSED, BattleTower_Lobby_EventScript_160652
-	special CheckPartyBattleTowerBanlist
+	special CheckBattleTowerPartyIneligibility
 	goto_if_eq VAR_0x8004, TRUE, BattleTower_Lobby_EventScript_16060D
 	setvar VAR_0x8004, 1
 	copyvar VAR_0x8005, VAR_RESULT
