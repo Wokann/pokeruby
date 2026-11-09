@@ -35,7 +35,7 @@ enum {
 };
 // Static type declarations
 
-struct CableCarEwramStruct1
+struct CableCar
 {
     u8 bgTaskId;
     u8 state;
@@ -78,7 +78,7 @@ struct CableCarEwramStruct2
 
 // Static RAM declarations
 
-static EWRAM_DATA struct CableCarEwramStruct1 *sCableCar = NULL;
+static EWRAM_DATA struct CableCar *sCableCar = NULL;
 static EWRAM_DATA u8 sGroundX_Up = 0;
 static EWRAM_DATA u8 sGroundY_Up = 0;
 static EWRAM_DATA u8 sGroundSegmentY_Up = 0;
