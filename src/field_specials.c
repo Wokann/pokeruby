@@ -52,8 +52,8 @@ EWRAM_DATA u8 gBikeCollisions = 0;
 static EWRAM_DATA u32 sBikeCyclingTimer = 0;
 static EWRAM_DATA u8 sSlidingDoorNextFrameCounter = 0;
 static EWRAM_DATA u8 sSlidingDoorFrame = 0;
-EWRAM_DATA u8 gUnknown_0203925A = 0;
-EWRAM_DATA u8 gUnknown_0203925B = 0;
+EWRAM_DATA u8 gScrollableMultichoice_NumItems = 0;
+EWRAM_DATA u8 gScrollableMultichoice_ItemIndex = 0;
 EWRAM_DATA u8 gUnknown_0203925C = 0;
 
 static void RecordCyclingRoadResults(u32 numFrames, u8 numBikeCollisions);
@@ -309,7 +309,7 @@ u8 GetLinkPartnerNames(void)
     return nLinkPlayers;
 }
 
-void SpawnBerryBlenderLinkPlayerSprites(void)
+void SpawnLinkPartnerObjectEvent(void)
 {
     u8 j = 0;
     s16 x = 0;
@@ -976,21 +976,21 @@ void EndLotteryCornerComputerEffect(void)
 #undef tIsScreenOn
 
 static void sub_810E874(void);
-void DisplayCurrentElevatorFloor(void);
+void ShowDeptStoreElevatorFloorSelect(void);
 void sub_810E984(u8);
 bool8 sub_810EAC8(u8, u8);
 void sub_810EB90(u8, u8);
-void ShakeScreenInElevator(void);
-void sub_810EC34(u8);
+void MoveElevator(void);
+void Task_MoveElevator(u8);
 void sub_810EC9C(u8);
 void sub_810ECB0(void);
 void sub_810ECD4(void);
-void sub_810ECFC(void);
-void sub_810ED40(u8);
+void MoveElevatorWindowLights(void);
+void Task_MoveElevatorWindowLights(u8);
 void sub_810ED60(struct Task *);
-void sub_810EEDC(void);
+void ScrollableMultichoice_RemoveScrollArrows(void);
 
-const u8 *const gUnknown_083F8380[] = {
+const u8 *const gDeptStoreFloorNames[] = {
     [DEPT_STORE_FLOORNUM_1F] = gText_1F,
     [DEPT_STORE_FLOORNUM_2F] = gText_2F,
     [DEPT_STORE_FLOORNUM_3F] = gText_3F,
@@ -1009,7 +1009,7 @@ const u8 *const gUnknown_083F8380[] = {
     [DEPT_STORE_FLOORNUM_ROOFTOP] = gText_Rooftop
 };
 
-void SetDepartmentStoreFloorVar(void)
+void SetDeptStoreFloor(void)
 {
     u8 deptStoreFloor;
     switch (gSaveBlock1.dynamicWarp.mapNum)
@@ -1046,7 +1046,7 @@ void ScriptAddElevatorMenuItem(u8 a0, u8 a1, u8 a2, u8 a3)
     {
         for (i = 0; i < (int)ARRAY_COUNT(gUnknown_03000760); i++)
         {
-            gUnknown_03000760[i].var0 = (int)ARRAY_COUNT(gUnknown_083F8380);
+            gUnknown_03000760[i].var0 = (int)ARRAY_COUNT(gDeptStoreFloorNames);
         }
     }
     gUnknown_03000760[gSpecialVar_0x8004].var0 = a0;
@@ -1059,12 +1059,12 @@ void ScriptAddElevatorMenuItem(u8 a0, u8 a1, u8 a2, u8 a3)
 void ScriptShowElevatorMenu(void)
 {
     u8 i = 0;
-    gUnknown_0203925A = 0;
-    gUnknown_0203925B = 0;
-    ScriptAddElevatorMenuItem((int)ARRAY_COUNT(gUnknown_083F8380), 0, 0, 0);
-    while (gUnknown_03000760[i].var0 != (int)ARRAY_COUNT(gUnknown_083F8380))
+    gScrollableMultichoice_NumItems = 0;
+    gScrollableMultichoice_ItemIndex = 0;
+    ScriptAddElevatorMenuItem((int)ARRAY_COUNT(gDeptStoreFloorNames), 0, 0, 0);
+    while (gUnknown_03000760[i].var0 != (int)ARRAY_COUNT(gDeptStoreFloorNames))
     {
-        gUnknown_0203925A++;
+        gScrollableMultichoice_NumItems++;
         i++;
     }
     sub_810E874();
@@ -1074,7 +1074,7 @@ static void sub_810E874(void)
 {
     u8 i;
     LockPlayerFieldControls();
-    if (gUnknown_0203925A > 5)
+    if (gScrollableMultichoice_NumItems > 5)
     {
         Menu_DrawStdWindowFrame(0, 0, 8, 11);
         InitMenu(0, 1, 1, 5, 0, 7);
@@ -1085,45 +1085,45 @@ static void sub_810E874(void)
     }
     else
     {
-        Menu_DrawStdWindowFrame(0, 0, 8, 2 * gUnknown_0203925A + 1);
-        InitMenu(0, 1, 1, gUnknown_0203925A, 0, 7);
+        Menu_DrawStdWindowFrame(0, 0, 8, 2 * gScrollableMultichoice_NumItems + 1);
+        InitMenu(0, 1, 1, gScrollableMultichoice_NumItems, 0, 7);
     }
-    for (i = 0; i < 5 && gUnknown_03000760[i].var0 != (int)ARRAY_COUNT(gUnknown_083F8380); i ++)
+    for (i = 0; i < 5 && gUnknown_03000760[i].var0 != (int)ARRAY_COUNT(gDeptStoreFloorNames); i ++)
     {
-        Menu_PrintText(gUnknown_083F8380[gUnknown_03000760[i].var0], 1, 2 * i + 1);
+        Menu_PrintText(gDeptStoreFloorNames[gUnknown_03000760[i].var0], 1, 2 * i + 1);
     }
-    DisplayCurrentElevatorFloor();
+    ShowDeptStoreElevatorFloorSelect();
     CreateTask(sub_810E984, 8);
 }
 
-void DisplayCurrentElevatorFloor(void)
+void ShowDeptStoreElevatorFloorSelect(void)
 {
     Menu_DrawStdWindowFrame(20, 0, 29, 5);
     MenuPrint_Centered(gText_ElevatorNowOn, 21, 1, 64);
-    MenuPrint_Centered(gUnknown_083F8380[gSpecialVar_0x8005], 21, 3, 64);
+    MenuPrint_Centered(gDeptStoreFloorNames[gSpecialVar_0x8005], 21, 3, 64);
 }
 
 void sub_810E984(u8 taskId)
 {
     u8 curMenuPos;
-    if (gMain.newKeys == DPAD_UP && gUnknown_0203925B != 0)
+    if (gMain.newKeys == DPAD_UP && gScrollableMultichoice_ItemIndex != 0)
     {
-        gUnknown_0203925B--;
+        gScrollableMultichoice_ItemIndex--;
         curMenuPos = Menu_GetCursorPos();
         Menu_MoveCursorNoWrapAround(-1);
         sub_810EAC8(curMenuPos, DPAD_UP);
     }
-    if (gMain.newKeys == DPAD_DOWN && gUnknown_0203925B != gUnknown_0203925A - 1)
+    if (gMain.newKeys == DPAD_DOWN && gScrollableMultichoice_ItemIndex != gScrollableMultichoice_NumItems - 1)
     {
-        gUnknown_0203925B++;
+        gScrollableMultichoice_ItemIndex++;
         curMenuPos = Menu_GetCursorPos();
         Menu_MoveCursorNoWrapAround(+1);
         sub_810EAC8(curMenuPos, DPAD_DOWN);
     }
     if (JOY_NEW(A_BUTTON))
     {
-        SetDynamicWarpWithCoords(0, gUnknown_03000760[gUnknown_0203925B].var1, gUnknown_03000760[gUnknown_0203925B].var2, -1, 2, 1);
-        if (gSpecialVar_0x8005 == gUnknown_0203925B)
+        SetDynamicWarpWithCoords(0, gUnknown_03000760[gScrollableMultichoice_ItemIndex].var1, gUnknown_03000760[gScrollableMultichoice_ItemIndex].var2, -1, 2, 1);
+        if (gSpecialVar_0x8005 == gScrollableMultichoice_ItemIndex)
         {
             gSpecialVar_Result = 0;
             PlaySE(SE_SELECT);
@@ -1133,10 +1133,10 @@ void sub_810E984(u8 taskId)
         else
         {
             gSpecialVar_Result = 1;
-            gSpecialVar_0x8005 = gUnknown_0203925B;
-            ShakeScreenInElevator();
+            gSpecialVar_0x8005 = gScrollableMultichoice_ItemIndex;
+            MoveElevator();
             ObjectEventTurnByLocalIdAndMap(gSpecialVar_LastTalked, gSaveBlock1.location.mapNum, gSaveBlock1.location.mapGroup, DIR_SOUTH);
-            sub_810EEDC();
+            ScrollableMultichoice_RemoveScrollArrows();
             Menu_EraseScreen();
             DestroyTask(taskId);
         }
@@ -1145,7 +1145,7 @@ void sub_810E984(u8 taskId)
     {
         gSpecialVar_Result = 0;
         PlaySE(SE_SELECT);
-        sub_810EEDC();
+        ScrollableMultichoice_RemoveScrollArrows();
         Menu_EraseWindowRect(0, 0, 29, 12);
         sub_810EC9C(taskId);
     }
@@ -1159,7 +1159,7 @@ bool8 sub_810EAC8(u8 prevMenuPos, u8 dpadInput)
     u8 i;
     bool8 flag = FALSE;
     u8 newPos = 0;
-    if (gUnknown_0203925A < 5)
+    if (gScrollableMultichoice_NumItems < 5)
     {
         return FALSE;
     }
@@ -1167,7 +1167,7 @@ bool8 sub_810EAC8(u8 prevMenuPos, u8 dpadInput)
     {
         if (prevMenuPos == 0)
         {
-            newPos = gUnknown_0203925B;
+            newPos = gScrollableMultichoice_ItemIndex;
             flag = TRUE;
         }
     }
@@ -1175,7 +1175,7 @@ bool8 sub_810EAC8(u8 prevMenuPos, u8 dpadInput)
     {
         if (prevMenuPos == 4)
         {
-            newPos = gUnknown_0203925B - 4;
+            newPos = gScrollableMultichoice_ItemIndex - 4;
             flag = TRUE;
         }
     }
@@ -1183,9 +1183,9 @@ bool8 sub_810EAC8(u8 prevMenuPos, u8 dpadInput)
     {
         sub_810EB90(newPos, 5);
         Menu_BlankWindowRect(2, 1, 7, 10);
-        for (i=0; i<5 && gUnknown_03000760[newPos].var0 != (int)ARRAY_COUNT(gUnknown_083F8380); newPos++, i++)
+        for (i=0; i<5 && gUnknown_03000760[newPos].var0 != (int)ARRAY_COUNT(gDeptStoreFloorNames); newPos++, i++)
         {
-            Menu_PrintText(gUnknown_083F8380[gUnknown_03000760[newPos].var0], 1, i * 2 + 1);
+            Menu_PrintText(gDeptStoreFloorNames[gUnknown_03000760[newPos].var0], 1, i * 2 + 1);
 #ifndef NONMATCHING
             asm(""::"r"(newPos));
             asm(""::"r"(newPos));
@@ -1207,11 +1207,11 @@ void sub_810EB90(u8 newPos, u8 maxItems)
     {
         sub_810ECB0();
     }
-    if (newPos + maxItems < gUnknown_0203925A)
+    if (newPos + maxItems < gScrollableMultichoice_NumItems)
     {
         sub_810ECD4();
     }
-    else if (newPos + maxItems == gUnknown_0203925A)
+    else if (newPos + maxItems == gScrollableMultichoice_NumItems)
     {
         gUnknown_0203925C ^= 0x01;
         DestroyVerticalScrollIndicator(SCROLL_ARROW_DOWN);
@@ -1223,9 +1223,9 @@ void sub_810EB90(u8 newPos, u8 maxItems)
 #define tMoveCounter data[2]
 #define tVerticalPan data[4]
 
-void ShakeScreenInElevator(void)
+void MoveElevator(void)
 {
-    u8 taskId = CreateTask(sub_810EC34, 9);
+    u8 taskId = CreateTask(Task_MoveElevator, 9);
     gTasks[taskId].data[0] = 1;
     gTasks[taskId].tTimer = 0;
     gTasks[taskId].tMoveCounter = 0;
@@ -1233,11 +1233,11 @@ void ShakeScreenInElevator(void)
     gTasks[taskId].tVerticalPan = 1;
     gTasks[taskId].data[5] = 3;
     SetCameraPanningCallback(NULL);
-    sub_810ECFC();
+    MoveElevatorWindowLights();
     PlaySE(SE_ELEVATOR);
 }
 
-void sub_810EC34(u8 taskId)
+void Task_MoveElevator(u8 taskId)
 {
     struct Task *task = &gTasks[taskId];
     task->tTimer ++;
@@ -1291,11 +1291,11 @@ void sub_810ECD4(void)
 #define tMoveCounter data[2]
 #define tTimer data[3]
 
-void sub_810ECFC(void)
+void MoveElevatorWindowLights(void)
 {
-    if (FuncIsActiveTask(sub_810ED40) != TRUE)
+    if (FuncIsActiveTask(Task_MoveElevatorWindowLights) != TRUE)
     {
-        u8 taskId = CreateTask(sub_810ED40, 8);
+        u8 taskId = CreateTask(Task_MoveElevatorWindowLights, 8);
         gTasks[taskId].data[0] = 0;
         gTasks[taskId].data[1] = taskId;
         gTasks[taskId].tMoveCounter = 0;
@@ -1304,7 +1304,7 @@ void sub_810ECFC(void)
     }
 }
 
-void sub_810ED40(u8 taskId)
+void Task_MoveElevatorWindowLights(u8 taskId)
 {
     sub_810ED60(&gTasks[taskId]);
 }
@@ -1358,7 +1358,7 @@ void sub_810ED60(struct Task *task)
 #undef tMoveCounter
 #undef tTimer
 
-void sub_810EEDC(void)
+void ScrollableMultichoice_RemoveScrollArrows(void)
 {
     if ((gUnknown_0203925C & 1) != 0)
     {
@@ -1453,7 +1453,7 @@ void IsGrassTypeInParty(void)
     gSpecialVar_Result = FALSE;
 }
 
-const u8 *const gUnknown_083F83C0[] = {
+const u8 *const gGlassWorkshopMenuOptions[] = {
     gText_BlueFlute,
     gText_YellowFlute,
     gText_RedFlute,
@@ -1481,26 +1481,26 @@ void ShowGlassWorkshopMenu(void)
     sub_810F2B4();
     for (i=0; i<5; i++)
     {
-        Menu_PrintText(gUnknown_083F83C0[i], 1, 2 * i + 1);
+        Menu_PrintText(gGlassWorkshopMenuOptions[i], 1, 2 * i + 1);
     }
-    gUnknown_0203925B = 0;
-    gUnknown_0203925A = ARRAY_COUNT(gUnknown_083F83C0);
+    gScrollableMultichoice_ItemIndex = 0;
+    gScrollableMultichoice_NumItems = ARRAY_COUNT(gGlassWorkshopMenuOptions);
     CreateTask(sub_810F118, 8);
 }
 
 void sub_810F118(u8 taskId)
 {
     u8 prevCursorPos;
-    if (gMain.newKeys == DPAD_UP && gUnknown_0203925B != 0)
+    if (gMain.newKeys == DPAD_UP && gScrollableMultichoice_ItemIndex != 0)
     {
-        gUnknown_0203925B--;
+        gScrollableMultichoice_ItemIndex--;
         prevCursorPos = Menu_GetCursorPos();
         Menu_MoveCursorNoWrapAround(-1);
         sub_810F1F4(prevCursorPos, DPAD_UP);
     }
-    if (gMain.newKeys == DPAD_DOWN && gUnknown_0203925B != gUnknown_0203925A - 1)
+    if (gMain.newKeys == DPAD_DOWN && gScrollableMultichoice_ItemIndex != gScrollableMultichoice_NumItems - 1)
     {
-        gUnknown_0203925B++;
+        gScrollableMultichoice_ItemIndex++;
         prevCursorPos = Menu_GetCursorPos();
         Menu_MoveCursorNoWrapAround(1);
         sub_810F1F4(prevCursorPos, DPAD_DOWN);
@@ -1508,9 +1508,9 @@ void sub_810F118(u8 taskId)
     if (JOY_NEW(A_BUTTON))
     {
         Menu_DestroyCursor();
-        gSpecialVar_Result = gUnknown_0203925B;
+        gSpecialVar_Result = gScrollableMultichoice_ItemIndex;
         PlaySE(SE_SELECT);
-        sub_810EEDC();
+        ScrollableMultichoice_RemoveScrollArrows();
         Menu_EraseWindowRect(0, 0, 29, 12);
         sub_810EC9C(taskId);
     }
@@ -1519,7 +1519,7 @@ void sub_810F118(u8 taskId)
         Menu_DestroyCursor();
         gSpecialVar_Result = MULTI_B_PRESSED;
         PlaySE(SE_SELECT);
-        sub_810EEDC();
+        ScrollableMultichoice_RemoveScrollArrows();
         Menu_EraseWindowRect(0, 0, 29, 12);
         sub_810EC9C(taskId);
     }
@@ -1533,7 +1533,7 @@ bool8 sub_810F1F4(u8 prevCursorPos, u8 dpadInput)
     u8 i;
     u8 flag = FALSE;
     u8 newPos = 0;
-    if (gUnknown_0203925A < 5)
+    if (gScrollableMultichoice_NumItems < 5)
     {
         return FALSE;
     }
@@ -1541,7 +1541,7 @@ bool8 sub_810F1F4(u8 prevCursorPos, u8 dpadInput)
     {
         if (prevCursorPos == 0)
         {
-            newPos = gUnknown_0203925B;
+            newPos = gScrollableMultichoice_ItemIndex;
             flag = TRUE;
         }
     }
@@ -1549,7 +1549,7 @@ bool8 sub_810F1F4(u8 prevCursorPos, u8 dpadInput)
     {
         if (prevCursorPos == 4)
         {
-            newPos = gUnknown_0203925B - 4;
+            newPos = gScrollableMultichoice_ItemIndex - 4;
             flag = TRUE;
         }
     }
@@ -1559,7 +1559,7 @@ bool8 sub_810F1F4(u8 prevCursorPos, u8 dpadInput)
         Menu_BlankWindowRect(2, 1, 9, 10);
         for (i=0; i<5; newPos++, i++)
         {
-            Menu_PrintText(gUnknown_083F83C0[newPos], 1, 2 * i + 1);
+            Menu_PrintText(gGlassWorkshopMenuOptions[newPos], 1, 2 * i + 1);
 #ifndef NONMATCHING
             asm(""::"r"(newPos));
             asm(""::"r"(newPos));
@@ -1599,11 +1599,11 @@ void GlassWorkshopUpdateScrollIndicators(u8 newPos, u8 maxItems)
     {
         sub_810F290();
     }
-    if (newPos + maxItems < gUnknown_0203925A)
+    if (newPos + maxItems < gScrollableMultichoice_NumItems)
     {
         sub_810F2B4();
     }
-    else if (newPos + maxItems == gUnknown_0203925A)
+    else if (newPos + maxItems == gScrollableMultichoice_NumItems)
     {
         gUnknown_0203925C ^= 0x01;
         DestroyVerticalScrollIndicator(SCROLL_ARROW_DOWN);
@@ -1735,7 +1735,7 @@ bool8 LeadMonHasEffortRibbon(void)
     return GetMonData(&gPlayerParty[GetLeadMonIndex()], MON_DATA_EFFORT_RIBBON, NULL);
 }
 
-void GivLeadMonEffortRibbon(void)
+void GiveLeadMonEffortRibbon(void)
 {
     bool8 ribbonSet;
     struct Pokemon *leadMon;
@@ -1832,7 +1832,7 @@ bool8 IsPokerusInParty(void)
     return TRUE;
 }
 
-static void sub_810F7A8(u8 taskId);
+static void Task_ShakeCamera(u8 taskId);
 static void StopCameraShake(u8 taskId);
 
 // Ruby stores its fixed delay in slot 5; slot 3 is a separate pause field.
@@ -1843,7 +1843,7 @@ static void StopCameraShake(u8 taskId);
 
 void ShakeCamera(void)
 {
-    u8 taskId = CreateTask(sub_810F7A8, 9);
+    u8 taskId = CreateTask(Task_ShakeCamera, 9);
     gTasks[taskId].tHorizontalPan = gSpecialVar_0x8005;
     gTasks[taskId].tDelayCounter = 0;
     gTasks[taskId].data[2] = 0;
@@ -1854,7 +1854,7 @@ void ShakeCamera(void)
     PlaySE(SE_M_STRENGTH);
 }
 
-static void sub_810F7A8(u8 taskId)
+static void Task_ShakeCamera(u8 taskId)
 {
     struct Task *task = &gTasks[taskId];
     task->tDelayCounter++;
@@ -2014,8 +2014,8 @@ static const u8 sCounterIncrements[] =
     [FANCOUNTER_FINISHED_CONTEST] = 2,
     [FANCOUNTER_USED_BATTLE_TOWER] = 1,
 };
-const u8 gUnknown_083F8408[] = {FANCLUB_MEMBER1, FANCLUB_MEMBER2, FANCLUB_MEMBER3, FANCLUB_MEMBER4, FANCLUB_MEMBER5, FANCLUB_MEMBER6, FANCLUB_MEMBER7, FANCLUB_MEMBER8};
-const u8 gUnknown_083F8410[] = {FANCLUB_MEMBER1, FANCLUB_MEMBER6, FANCLUB_MEMBER7, FANCLUB_MEMBER4, FANCLUB_MEMBER3, FANCLUB_MEMBER5, FANCLUB_MEMBER8, FANCLUB_MEMBER2};
+const u8 gFanClubMemberIds_Gain[] = {FANCLUB_MEMBER1, FANCLUB_MEMBER2, FANCLUB_MEMBER3, FANCLUB_MEMBER4, FANCLUB_MEMBER5, FANCLUB_MEMBER6, FANCLUB_MEMBER7, FANCLUB_MEMBER8};
+const u8 gFanClubMemberIds_Lose[] = {FANCLUB_MEMBER1, FANCLUB_MEMBER6, FANCLUB_MEMBER7, FANCLUB_MEMBER4, FANCLUB_MEMBER3, FANCLUB_MEMBER5, FANCLUB_MEMBER8, FANCLUB_MEMBER2};
 
 static bool8 DidPlayerGetFirstFans(void);
 void TryLoseFansFromPlayTime(void);
@@ -2084,17 +2084,17 @@ int PlayerGainRandomTrainerFan(void)
     int idx = 0;
     for (i=0; i<NUM_TRAINER_FAN_CLUB_MEMBERS; i++)
     {
-        if (!GET_TRAINER_FAN_CLUB_FLAG(gUnknown_083F8408[i]))
+        if (!GET_TRAINER_FAN_CLUB_FLAG(gFanClubMemberIds_Gain[i]))
         {
             idx = i;
             if (Random() & 1)
             {
-                SET_TRAINER_FAN_CLUB_FLAG(gUnknown_083F8408[i]);
+                SET_TRAINER_FAN_CLUB_FLAG(gFanClubMemberIds_Gain[i]);
                 return idx;
             }
         }
     }
-    SET_TRAINER_FAN_CLUB_FLAG(gUnknown_083F8408[idx]);
+    SET_TRAINER_FAN_CLUB_FLAG(gFanClubMemberIds_Gain[idx]);
     return idx;
 }
 
@@ -2108,19 +2108,19 @@ int PlayerLoseRandomTrainerFan(void)
     }
     for (i=0; i<NUM_TRAINER_FAN_CLUB_MEMBERS; i++)
     {
-        if (GET_TRAINER_FAN_CLUB_FLAG(gUnknown_083F8410[i]))
+        if (GET_TRAINER_FAN_CLUB_FLAG(gFanClubMemberIds_Lose[i]))
         {
             idx = i;
             if (Random() & 1)
             {
-                FLIP_TRAINER_FAN_CLUB_FLAG(gUnknown_083F8410[i]);
+                FLIP_TRAINER_FAN_CLUB_FLAG(gFanClubMemberIds_Lose[i]);
                 return idx;
             }
         }
     }
-    if (GET_TRAINER_FAN_CLUB_FLAG(gUnknown_083F8410[idx]))
+    if (GET_TRAINER_FAN_CLUB_FLAG(gFanClubMemberIds_Lose[idx]))
     {
-        FLIP_TRAINER_FAN_CLUB_FLAG(gUnknown_083F8410[idx]);
+        FLIP_TRAINER_FAN_CLUB_FLAG(gFanClubMemberIds_Lose[idx]);
     }
     return idx;
 }
@@ -2179,9 +2179,9 @@ static void SetInitialFansOfPlayer(void)
     SET_TRAINER_FAN_CLUB_FLAG(FANCLUB_MEMBER3);
 }
 
-void sub_810FE1C(struct LinkBattleRecord *linkRecords, u8 whichLinkTrainer, u8 whichNPCTrainer);
+void BufferFanClubTrainerName_(struct LinkBattleRecord *linkRecords, u8 whichLinkTrainer, u8 whichNPCTrainer);
 
-void BufferStreakTrainerText(void)
+void BufferFanClubTrainerName(void)
 {
     u8 whichLinkTrainer = 0;
     u8 whichNPCTrainer = 0;
@@ -2214,10 +2214,10 @@ void BufferStreakTrainerText(void)
         case FANCLUB_MEMBER8:
             break;
     }
-    sub_810FE1C(gSaveBlock1.linkBattleRecords, whichLinkTrainer, whichNPCTrainer);
+    BufferFanClubTrainerName_(gSaveBlock1.linkBattleRecords, whichLinkTrainer, whichNPCTrainer);
 }
 
-void sub_810FE1C(struct LinkBattleRecord *linkRecords, u8 whichLinkTrainer, u8 whichNPCTrainer)
+void BufferFanClubTrainerName_(struct LinkBattleRecord *linkRecords, u8 whichLinkTrainer, u8 whichNPCTrainer)
 {
     struct LinkBattleRecord *record = &linkRecords[whichLinkTrainer];
     if (record->name[0] == EOS)

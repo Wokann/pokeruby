@@ -51,7 +51,7 @@ gSpecials::
 	def_special CableClubSaveGame
 	def_special TryBerryBlenderLinkup, waitstate=1
 	def_special GetLinkPartnerNames
-	def_special SpawnBerryBlenderLinkPlayerSprites
+	def_special SpawnLinkPartnerObjectEvent
 	def_special SavePlayerParty
 	def_special LoadPlayerParty
 	def_special ChooseHalfPartyForBattle, waitstate=1
@@ -178,7 +178,7 @@ gSpecials::
 	def_special PlayRoulette, waitstate=1
 	def_special IsFanClubMemberFanOfPlayer
 	def_special GetNumFansOfPlayerInTrainerFanClub
-	def_special BufferStreakTrainerText
+	def_special BufferFanClubTrainerName
 	def_special TryLoseFansFromPlayTimeAfterLinkBattle
 	def_special TryLoseFansFromPlayTime
 	def_special SetPlayerGotFirstFans
@@ -229,7 +229,7 @@ gSpecials::
 	def_special ShowPokedexRatingMessage
 	def_special DoPCTurnOnEffect
 	def_special DoPCTurnOffEffect
-	def_special SetDepartmentStoreFloorVar
+	def_special SetDeptStoreFloor
 	def_special DoLotteryCornerComputerEffect
 	def_special EndLotteryCornerComputerEffect
 	def_special ChooseMonForMoveRelearner, waitstate=1
@@ -286,7 +286,7 @@ gSpecials::
 	def_special LookThroughPorthole, waitstate=1
 	def_special DoSoftReset
 	def_special GameClear, waitstate=1
-	def_special ShakeScreenInElevator
+	def_special MoveElevator
 	def_special ShowGlassWorkshopMenu
 	def_special SpawnCameraObject
 	def_special RemoveCameraObject
@@ -306,7 +306,7 @@ gSpecials::
 	def_special FoundAbandonedShipRoom4Key
 	def_special FoundAbandonedShipRoom6Key
 	def_special LeadMonHasEffortRibbon
-	def_special GivLeadMonEffortRibbon
+	def_special GiveLeadMonEffortRibbon
 	def_special Special_AreLeadMonEVsMaxedOut
 	def_special Script_FacePlayer
 	def_special Script_ClearHeldMovement
@@ -319,7 +319,7 @@ gSpecials::
 	def_special CopyCurSecretBaseOwnerName_StrVar1
 	def_special CheckFreePokemonStorageSpace
 	def_special DoSealedChamberShakingEffect_Long, waitstate=1
-	def_special DisplayCurrentElevatorFloor
+	def_special ShowDeptStoreElevatorFloorSelect
 	def_special InteractWithShieldOrTVDecoration
 	def_special IsPokerusInParty
 	def_special SetSootopolisGymCrackedIceMetatiles

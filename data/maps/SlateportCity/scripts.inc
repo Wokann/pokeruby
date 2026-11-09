@@ -73,7 +73,7 @@ SlateportCity_EventScript_EffortRibbonWoman:: @ 814BAE0
 	waitfanfare
 	waitmessage
 	msgbox SlateportCity_Text_PutEffortRibbonOnMon, MSGBOX_DEFAULT
-	special GivLeadMonEffortRibbon
+	special GiveLeadMonEffortRibbon
 	release
 	end
 

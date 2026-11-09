@@ -962,7 +962,7 @@ bool8 debug_sub_80901E4(void)
 bool8 debug_sub_80901F8(void)
 {
     u8 r0 = PlayerGainRandomTrainerFan();
-    Menu_PrintText(gUnknown_Debug_083C4CA8[gUnknown_083F8408[r0] - FANCLUB_MEMBER1], 14, 7);
+    Menu_PrintText(gUnknown_Debug_083C4CA8[gFanClubMemberIds_Gain[r0] - FANCLUB_MEMBER1], 14, 7);
     gMenuCallback = debug_sub_8090278;
     return FALSE;
 }
@@ -970,7 +970,7 @@ bool8 debug_sub_80901F8(void)
 bool8 debug_sub_8090238(void)
 {
     u8 r0 = PlayerLoseRandomTrainerFan();
-    Menu_PrintText(gUnknown_Debug_083C4CA8[gUnknown_083F8410[r0] - FANCLUB_MEMBER1], 14, 7);
+    Menu_PrintText(gUnknown_Debug_083C4CA8[gFanClubMemberIds_Lose[r0] - FANCLUB_MEMBER1], 14, 7);
     gMenuCallback = debug_sub_8090278;
     return FALSE;
 }
