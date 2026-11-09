@@ -24,6 +24,8 @@
 #include "constants/weather.h"
 #include "constants/event_object_movement.h"
 
+#define GOING_DOWN gSpecialVar_0x8004
+
 #define STATE_END 0xFF
 
 enum {
@@ -291,14 +293,14 @@ void CableCar(void)
 
 void debug_sub_8138D74(void)
 {
-    gSpecialVar_0x8004 = FALSE;
+    GOING_DOWN = FALSE;
     CloseMenu();
     CableCar();
 }
 
 void debug_sub_8138D8C(void)
 {
-    gSpecialVar_0x8004 = TRUE;
+    GOING_DOWN = TRUE;
     CloseMenu();
     CableCar();
 }
@@ -382,7 +384,7 @@ static void CB2_LoadCableCar(void)
             gMain.state++;
             break;
         case 6:
-            InitGroundTilemapData(gSpecialVar_0x8004);
+            InitGroundTilemapData(GOING_DOWN);
             CableCarUtil_CopyWrapped(sCableCar->unk_00fc, eCableCar2->groundTilemap + 0x48, 0, 14, 12, 3);
             CableCarUtil_CopyWrapped(sCableCar->unk_00fc, eCableCar2->groundTilemap + 0x6C, 12, 17, 12, 3);
             CableCarUtil_CopyWrapped(sCableCar->unk_00fc, eCableCar2->groundTilemap + 0x90, 24, 20, 12, 3);
@@ -407,7 +409,7 @@ static void CB2_LoadCableCar(void)
             SetVBlankCallback(VBlankCB_CableCar);
             SetMainCallback2(CB2_CableCar);
             CreateTask(Task_CableCar, 0);
-            if (gSpecialVar_0x8004 == FALSE)
+            if (GOING_DOWN == FALSE)
             {
                 sCableCar->bgTaskId = CreateTask(Task_AnimateBgGoingUp, 1);
             }
@@ -630,7 +632,7 @@ static void SpriteCB_CableCar(struct Sprite *sprite)
 {
     if (sCableCar->state != STATE_END)
     {
-        if (gSpecialVar_0x8004 == FALSE)
+        if (GOING_DOWN == FALSE)
         {
             sprite->x = sprite->sXPos - (u8)(0.14f * S16TOPOSFLOAT(sCableCar->timer));
             sprite->y = sprite->sYPos - (u8)(0.067f * S16TOPOSFLOAT(sCableCar->timer));
@@ -655,7 +657,7 @@ static void SpriteCB_Player(struct Sprite *sprite)
 {
     if (sCableCar->state != STATE_END)
     {
-        if (gSpecialVar_0x8004 == FALSE)
+        if (GOING_DOWN == FALSE)
         {
             sprite->x = sprite->sXPos - (u8)(0.14f * S16TOPOSFLOAT(sCableCar->timer));
             sprite->y = sprite->sYPos - (u8)(0.067f * S16TOPOSFLOAT(sCableCar->timer));
@@ -813,7 +815,7 @@ static void SetBgRegs(bool8 active)
             REG_WIN1H = 0;
             REG_WIN0V = 0;
             REG_WIN1V = 0;
-            if (gSpecialVar_0x8004 == FALSE)
+            if (GOING_DOWN == FALSE)
             {
                 sCableCar->bg3HorizontalOffset = 0xb0;
                 sCableCar->bg3VerticalOffset = 0x10;
@@ -885,7 +887,7 @@ static void CreateCableCarSprites(void)
         SpriteCB_HikerGoingDown
     };
 
-    switch (gSpecialVar_0x8004)
+    switch (GOING_DOWN)
     {
         case FALSE:
         default:
@@ -944,13 +946,13 @@ static void CreateCableCarSprites(void)
     }
     if ((rval % 64) == 0)
     {
-        spriteId = CreateObjectGraphicsSprite(hikerGraphicsIds[rval % (ARRAY_COUNT(hikerGraphicsIds) - 1)], hikerCallbacks[gSpecialVar_0x8004], hikerCoords[gSpecialVar_0x8004][0], hikerCoords[gSpecialVar_0x8004][1], 0x6a);
+        spriteId = CreateObjectGraphicsSprite(hikerGraphicsIds[rval % (ARRAY_COUNT(hikerGraphicsIds) - 1)], hikerCallbacks[GOING_DOWN], hikerCoords[GOING_DOWN][0], hikerCoords[GOING_DOWN][1], 0x6a);
         if (spriteId != MAX_SPRITES)
         {
             gSprites[spriteId].oam.priority = 2;
             gSprites[spriteId].x2 = -gSprites[spriteId].centerToCornerVecX;
             gSprites[spriteId].y2 = -gSprites[spriteId].centerToCornerVecY;
-            if (gSpecialVar_0x8004 == FALSE)
+            if (GOING_DOWN == FALSE)
             {
                 if (rval % 2)
                 {
