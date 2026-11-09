@@ -64,7 +64,7 @@ static void Task_Hof_WaitAndPrintPlayerInfo(u8 taskId);
 static void Task_Hof_ExitOnKeyPressed(u8 taskId);
 static void Task_Hof_HandlePaletteOnExit(u8 taskId);
 static void Task_Hof_HandleExit(u8 taskId);
-static void sub_8142A28(u8 taskId);
+static void Task_HofPC_LoadSaveData(u8 taskId);
 static void Task_HofPC_PrintDataIsCorrupted(u8 taskId);
 static void Task_HofPC_DrawSpritesPrintText(u8 taskId);
 static void Task_HofPC_PrintMonInfo(u8 taskId);
@@ -73,7 +73,7 @@ static void Task_HofPC_HandlePaletteOnExit(u8 taskId);
 static void Task_HofPC_HandleExit(u8 taskId);
 static void Task_HofPC_ExitOnButtonPress(u8 taskId);
 
-static void sub_81435DC(struct Sprite* sprite);
+static void SpriteCB_GetOnScreen(struct Sprite* sprite);
 static void SpriteCB_HofConfetti(struct Sprite* sprite);
 static void SpriteCB_HallOfFame_Dummy(struct Sprite* sprite);
 
@@ -607,7 +607,7 @@ static void Task_Hof_DisplayMon(u8 taskId)
     gSprites[spriteId].tDestinationX = destX;
     gSprites[spriteId].tDestinationY = destY;
     gSprites[spriteId].data[0] = 0;
-    gSprites[spriteId].callback = sub_81435DC;
+    gSprites[spriteId].callback = SpriteCB_GetOnScreen;
     gTasks[taskId].tMonSpriteId(currMonId) = spriteId;
     Menu_EraseWindowRect(0, 14, 29, 19);
     gTasks[taskId].func = Task_Hof_PrintMonInfoAfterAnimating;
@@ -814,7 +814,7 @@ void CB2_DoHallOfFamePC(void)
         REG_BLDCNT = BLDCNT_TGT1_BG1 | BLDCNT_EFFECT_BLEND | BLDCNT_TGT2_ALL;
         REG_BLDALPHA = BLDALPHA_BLEND(16, 7);
         REG_BLDY = 0;
-        CreateTask(sub_8142A28, 0);
+        CreateTask(Task_HofPC_LoadSaveData, 0);
         SetMainCallback2(CB2_HallOfFame);
         break;
     }
@@ -826,7 +826,7 @@ void CB2_DoHallOfFamePC(void)
 #define tMonNo              data[4]
 #define tMonSpriteId(i)     data[i + 5]
 
-static void sub_8142A28(u8 taskId)
+static void Task_HofPC_LoadSaveData(u8 taskId)
 {
     if (LoadGameSave(SAVE_HALL_OF_FAME) != SAVE_STATUS_OK)
         gTasks[taskId].func = Task_HofPC_PrintDataIsCorrupted;
@@ -1248,7 +1248,7 @@ static void InitHofBgs(void)
     REG_DISPCNT = DISPCNT_OBJ_1D_MAP | DISPCNT_BG0_ON | DISPCNT_BG1_ON | DISPCNT_BG3_ON | DISPCNT_OBJ_ON;
 }
 
-static void sub_81435DC(struct Sprite* sprite)
+static void SpriteCB_GetOnScreen(struct Sprite* sprite)
 {
     if (sprite->x != sprite->tDestinationX || sprite->y != sprite->tDestinationY)
     {
