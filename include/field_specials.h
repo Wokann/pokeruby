@@ -11,12 +11,12 @@ struct ElevatorMenu {
     u8 var3;
 };
 
-extern u8 gUnknown_0203925A;
-extern u8 gUnknown_0203925B;
+extern u8 gScrollableMultichoice_NumItems;
+extern u8 gScrollableMultichoice_ItemIndex;
 extern u8 gUnknown_0203925C;
 
-extern const u8 gUnknown_083F8408[];
-extern const u8 gUnknown_083F8410[];
+extern const u8 gFanClubMemberIds_Gain[];
+extern const u8 gFanClubMemberIds_Lose[];
 
 void ResetCyclingRoadChallengeData(void);
 bool32 CountSSTidalStep(u16 delta);

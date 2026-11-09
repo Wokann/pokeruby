@@ -6,7 +6,7 @@ LilycoveCity_DepartmentStoreElevator_EventScript_Attendant:: @ 815A39C
 	faceplayer
 	call_if_unset FLAG_TEMP_2, LilycoveCity_DepartmentStoreElevator_EventScript_SetFloor
 	copyvar VAR_0x8005, VAR_DEPT_STORE_FLOOR
-	special DisplayCurrentElevatorFloor
+	special ShowDeptStoreElevatorFloorSelect
 	message gText_WhichFloorWouldYouLike
 	waitmessage
 	multichoice 0, 0, MULTI_FLOORS, FALSE
@@ -67,11 +67,11 @@ LilycoveCity_DepartmentStoreElevator_EventScript_ExitFloorSelect:: @ 815A4B1
 LilycoveCity_DepartmentStoreElevator_EventScript_MoveElevator:: @ 815A4B8
 	erasebox 0, 0, 29, 19
 	applywaitmovement VAR_LAST_TALKED, Common_Movement_WalkInPlaceFasterDown
-	special ShakeScreenInElevator
+	special MoveElevator
 	waitstate
 	setflag FLAG_TEMP_2
 	return
 
 LilycoveCity_DepartmentStoreElevator_EventScript_SetFloor:: @ 815A4CF
-	special SetDepartmentStoreFloorVar
+	special SetDeptStoreFloor
 	return

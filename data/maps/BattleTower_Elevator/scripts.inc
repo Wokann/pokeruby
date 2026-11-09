@@ -12,7 +12,7 @@ BattleTower_Elevator_EventScript_1607E4:: @ 81607E4
 	applymovement LOCALID_TOWER_ELEVATOR_ATTENDANT, BattleTower_Elevator_Movement_AttendantEnter
 	applymovement LOCALID_PLAYER, BattleTower_Elevator_Movement_PlayerEnter
 	waitmovement LOCALID_NONE
-	special ShakeScreenInElevator
+	special MoveElevator
 	waitstate
 	delay 64
 	applymovement LOCALID_TOWER_ELEVATOR_ATTENDANT, BattleTower_Elevator_Movement_AttendantExit
