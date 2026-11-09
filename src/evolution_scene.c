@@ -529,6 +529,14 @@ enum {
     EVOSTATE_SPARKLE_SPRAY,
     EVOSTATE_EVO_SOUND,
     EVOSTATE_RESTORE_SCREEN,
+    EVOSTATE_SET_MON_EVOLVED,
+    EVOSTATE_TRY_LEARN_MOVE,
+    EVOSTATE_END,
+    EVOSTATE_CANCEL,
+    EVOSTATE_CANCEL_MSG = 18,
+    EVOSTATE_LEARNED_MOVE,
+    EVOSTATE_TRY_LEARN_ANOTHER_MOVE,
+    EVOSTATE_REPLACE_MOVE,
 };
 
 enum {
@@ -539,6 +547,11 @@ enum {
     MVSTATE_HANDLE_YES_NO,
     MVSTATE_SHOW_MOVE_SELECT,
     MVSTATE_HANDLE_MOVE_SELECT,
+    MVSTATE_FORGET_MSG_2,
+    MVSTATE_LEARNED_MOVE,
+    MVSTATE_ASK_CANCEL,
+    MVSTATE_CANCEL,
+    MVSTATE_RETRY_AFTER_HM,
 };
 
 // Task data from CycleEvolutionMonSprite
@@ -552,7 +565,7 @@ static void Task_EvolutionScene(u8 taskId)
     // check if B Button was held, so the evolution gets stopped
     if (gMain.heldKeys == B_BUTTON && gTasks[taskId].tState == EVOSTATE_WAIT_CYCLE_MON_SPRITE && gTasks[taskId].tBits & TASK_BIT_CAN_STOP)
     {
-        gTasks[taskId].tState = 16;
+        gTasks[taskId].tState = EVOSTATE_CANCEL;
         if (gTasks[sEvoGraphicsTaskId].isActive)
             gTasks[sEvoGraphicsTaskId].tEvoStopped = TRUE;
     }
@@ -651,7 +664,7 @@ static void Task_EvolutionScene(u8 taskId)
             gTasks[taskId].tState++;
         }
         break;
-    case 13: // congratulations string and rename prompt
+    case EVOSTATE_SET_MON_EVOLVED: // congratulations string and rename prompt
         if (IsCryFinished() && !gPaletteFade.active)
         {
             StringExpandPlaceholders(gStringVar4, gText_CongratsPkmnEvolved);
@@ -666,7 +679,7 @@ static void Task_EvolutionScene(u8 taskId)
             IncrementGameStat(GAME_STAT_EVOLVED_POKEMON);
         }
         break;
-    case 14: // check if it wants to learn a new move
+    case EVOSTATE_TRY_LEARN_MOVE: // check if it wants to learn a new move
         if (gWindowTemplate_Contest_MoveDescription.state == 0)
         {
             var = MonTryLearningNewMove(mon, gTasks[taskId].tLearnsFirstMove);
@@ -681,11 +694,11 @@ static void Task_EvolutionScene(u8 taskId)
                 GetMonData(mon, MON_DATA_NICKNAME, nickname);
                 StringCopy_Nickname(gBattleTextBuff1, nickname);
                 if (var == MON_HAS_MAX_MOVES) // no place to learn it
-                    gTasks[taskId].tState = 21;
+                    gTasks[taskId].tState = EVOSTATE_REPLACE_MOVE;
                 else if (var == MON_ALREADY_KNOWS_MOVE) // it already knows that move
                     break;
                 else
-                    gTasks[taskId].tState = 19; // has less than 4 moves, so it's been learned
+                    gTasks[taskId].tState = EVOSTATE_LEARNED_MOVE; // has less than 4 moves, so it's been learned
             }
             else // no move to learn
             {
@@ -694,7 +707,7 @@ static void Task_EvolutionScene(u8 taskId)
             }
         }
         break;
-    case 15: // task has finished, return
+    case EVOSTATE_END: // task has finished, return
         if (!gPaletteFade.active)
         {
             if (!(gTasks[taskId].tBits & TASK_BIT_LEARN_MOVE))
@@ -705,7 +718,7 @@ static void Task_EvolutionScene(u8 taskId)
             SetMainCallback2(gCB2_AfterEvolution);
         }
         break;
-    case 16: // evolution has been canceled, stop music and re-fade palette
+    case EVOSTATE_CANCEL: // evolution has been canceled, stop music and re-fade palette
         if (!gTasks[sEvoGraphicsTaskId].isActive)
         {
             m4aMPlayAllStop();
@@ -720,16 +733,16 @@ static void Task_EvolutionScene(u8 taskId)
             gTasks[taskId].tState++;
         }
         break;
-    case 18: // after the cry, print the string 'WHOA IT DID NOT EVOLVE!!!'
+    case EVOSTATE_CANCEL_MSG: // after the cry, print the string 'WHOA IT DID NOT EVOLVE!!!'
         if (IsCryFinished())
         {
             StringExpandPlaceholders(gStringVar4, gText_PkmnStoppedEvolving);
             Contest_StartTextPrinter(&gWindowTemplate_Contest_MoveDescription, gStringVar4, 144, 2, 15);
             gTasks[taskId].tEvoWasStopped = TRUE;
-            gTasks[taskId].tState = 14;
+            gTasks[taskId].tState = EVOSTATE_TRY_LEARN_MOVE;
         }
         break;
-    case 19: // pokemon learned a new move, print string and play a fanfare
+    case EVOSTATE_LEARNED_MOVE: // pokemon learned a new move, print string and play a fanfare
         if (gWindowTemplate_Contest_MoveDescription.state == 0 && !IsSEPlaying())
         {
             BufferMoveToLearnIntoBattleTextBuff2();
@@ -740,11 +753,11 @@ static void Task_EvolutionScene(u8 taskId)
             gTasks[taskId].tState++;
         }
         break;
-    case 20: // wait a bit and check if can learn another move
+    case EVOSTATE_TRY_LEARN_ANOTHER_MOVE: // wait a bit and check if can learn another move
         if (gWindowTemplate_Contest_MoveDescription.state == 0 && !IsSEPlaying() && --gTasks[taskId].tLearnsFirstMove == 0)
-            gTasks[taskId].tState = 14;
+            gTasks[taskId].tState = EVOSTATE_TRY_LEARN_MOVE;
         break;
-    case 21: // try to learn a new move
+    case EVOSTATE_REPLACE_MOVE: // try to learn a new move
         switch (gTasks[taskId].tLearnMoveState)
         {
         case MVSTATE_INTRO_MSG_1:
@@ -772,7 +785,7 @@ static void Task_EvolutionScene(u8 taskId)
                 BattleStringExpandPlaceholdersToDisplayedString(gBattleStringsTable[STRINGID_TRYTOLEARNMOVE3 - BATTLESTRINGS_TABLE_START]);
                 Contest_StartTextPrinter(&gWindowTemplate_Contest_MoveDescription, gDisplayedStringBattle, 144, 2, 15);
                 gTasks[taskId].tLearnMoveYesState = MVSTATE_SHOW_MOVE_SELECT;
-                gTasks[taskId].tLearnMoveNoState = 9;
+                gTasks[taskId].tLearnMoveNoState = MVSTATE_ASK_CANCEL;
                 gTasks[taskId].tLearnMoveState++;
             }
         case MVSTATE_PRINT_YES_NO:
@@ -837,7 +850,7 @@ static void Task_EvolutionScene(u8 taskId)
             {
                 var = GetMoveSlotToReplace(); // moveID
                 if (var == MAX_MON_MOVES)
-                    gTasks[taskId].tLearnMoveState = 9;
+                    gTasks[taskId].tLearnMoveState = MVSTATE_ASK_CANCEL;
                 else
                 {
                     u16 move = GetMonData(mon, var + MON_DATA_MOVE1);
@@ -849,7 +862,7 @@ static void Task_EvolutionScene(u8 taskId)
                             144,
                             2,
                             15);
-                        gTasks[taskId].tLearnMoveState = 11;
+                        gTasks[taskId].tLearnMoveState = MVSTATE_RETRY_AFTER_HM;
                     }
                     else
                     {
@@ -867,7 +880,7 @@ static void Task_EvolutionScene(u8 taskId)
                 }
             }
             break;
-        case 7:
+        case MVSTATE_FORGET_MSG_2:
             if (gWindowTemplate_Contest_MoveDescription.state == 0 && !IsSEPlaying())
             {
                 BattleStringExpandPlaceholdersToDisplayedString(gBattleStringsTable[STRINGID_PKMNFORGOTMOVE - BATTLESTRINGS_TABLE_START]);
@@ -875,27 +888,27 @@ static void Task_EvolutionScene(u8 taskId)
                 gTasks[taskId].tLearnMoveState++;
             }
             break;
-        case 8:
+        case MVSTATE_LEARNED_MOVE:
             if (gWindowTemplate_Contest_MoveDescription.state == 0 && !IsSEPlaying())
             {
                 BattleStringExpandPlaceholdersToDisplayedString(gBattleStringsTable[STRINGID_ANDELLIPSIS - BATTLESTRINGS_TABLE_START]);
                 Contest_StartTextPrinter(&gWindowTemplate_Contest_MoveDescription, gDisplayedStringBattle, 144, 2, 15);
-                gTasks[taskId].tState = 19;
+                gTasks[taskId].tState = EVOSTATE_LEARNED_MOVE;
             }
             break;
-        case 9:
+        case MVSTATE_ASK_CANCEL:
             BattleStringExpandPlaceholdersToDisplayedString(gBattleStringsTable[STRINGID_STOPLEARNINGMOVE - BATTLESTRINGS_TABLE_START]);
             Contest_StartTextPrinter(&gWindowTemplate_Contest_MoveDescription, gDisplayedStringBattle, 144, 2, 15);
-            gTasks[taskId].tLearnMoveYesState = 10;
+            gTasks[taskId].tLearnMoveYesState = MVSTATE_CANCEL;
             gTasks[taskId].tLearnMoveNoState = MVSTATE_INTRO_MSG_1;
             gTasks[taskId].tLearnMoveState = MVSTATE_PRINT_YES_NO;
             break;
-        case 10:
+        case MVSTATE_CANCEL:
             BattleStringExpandPlaceholdersToDisplayedString(gBattleStringsTable[STRINGID_DIDNOTLEARNMOVE - BATTLESTRINGS_TABLE_START]);
             Contest_StartTextPrinter(&gWindowTemplate_Contest_MoveDescription, gDisplayedStringBattle, 144, 2, 15);
-            gTasks[taskId].tState = 14;
+            gTasks[taskId].tState = EVOSTATE_TRY_LEARN_MOVE;
             break;
-        case 11:
+        case MVSTATE_RETRY_AFTER_HM:
             if (gWindowTemplate_Contest_MoveDescription.state == 0 && !IsSEPlaying())
                 gTasks[taskId].tLearnMoveState = MVSTATE_SHOW_MOVE_SELECT;
             break;
@@ -919,6 +932,9 @@ enum {
     T_EVOSTATE_SET_MON_EVOLVED = 12,
     T_EVOSTATE_TRY_LEARN_MOVE,
     T_EVOSTATE_END,
+    T_EVOSTATE_LEARNED_MOVE,
+    T_EVOSTATE_TRY_LEARN_ANOTHER_MOVE,
+    T_EVOSTATE_REPLACE_MOVE,
 };
 
 enum {
@@ -1066,11 +1082,11 @@ static void Task_TradeEvolutionScene(u8 taskId)
                 GetMonData(mon, MON_DATA_NICKNAME, nickname);
                 StringCopy_Nickname(gBattleTextBuff1, nickname);
                 if (var == MON_HAS_MAX_MOVES)
-                    gTasks[taskId].tState = 17;
+                    gTasks[taskId].tState = T_EVOSTATE_REPLACE_MOVE;
                 else if (var == MON_ALREADY_KNOWS_MOVE)
                     break;
                 else
-                    gTasks[taskId].tState = 15;
+                    gTasks[taskId].tState = T_EVOSTATE_LEARNED_MOVE;
             }
             else
             {
@@ -1091,7 +1107,7 @@ static void Task_TradeEvolutionScene(u8 taskId)
             SetMainCallback2(gCB2_AfterEvolution);
         }
         break;
-    case 15:
+    case T_EVOSTATE_LEARNED_MOVE:
         if (gTradeAnim->window.state == 0 && !IsSEPlaying())
         {
             BufferMoveToLearnIntoBattleTextBuff2();
@@ -1106,11 +1122,11 @@ static void Task_TradeEvolutionScene(u8 taskId)
             gTasks[taskId].tState++;
         }
         break;
-    case 16:
+    case T_EVOSTATE_TRY_LEARN_ANOTHER_MOVE:
         if (gTradeAnim->window.state == 0 && IsFanfareTaskInactive() == TRUE && --gTasks[taskId].tLearnsFirstMove == 0)
             gTasks[taskId].tState = T_EVOSTATE_TRY_LEARN_MOVE;
         break;
-    case 17:
+    case T_EVOSTATE_REPLACE_MOVE:
         switch (gTasks[taskId].tLearnMoveState)
         {
         case T_MVSTATE_INTRO_MSG_1:
@@ -1280,7 +1296,7 @@ static void Task_TradeEvolutionScene(u8 taskId)
                     gTradeAnim->textWindowBaseTileNum,
                     2,
                     15);
-                gTasks[taskId].tState = 15;
+                gTasks[taskId].tState = T_EVOSTATE_LEARNED_MOVE;
             }
             break;
         case T_MVSTATE_ASK_CANCEL:
