@@ -145,7 +145,7 @@ static void UpdateLinkBattleGameStats(s32 battleOutcome)
         IncrementGameStat(stat);
 }
 
-static void UpdateLinkBattleRecords_(struct LinkBattleRecord *records, const u8 *name, u16 trainerId, s32 battleOutcome, u8 language)
+static void UpdateLinkBattleRecords(struct LinkBattleRecord *records, const u8 *name, u16 trainerId, s32 battleOutcome, u8 language)
 {
     s32 index;
     UpdateLinkBattleGameStats(battleOutcome);
@@ -212,10 +212,10 @@ static void UpdateTrainerCardWinsLosses(s32 battler)
     }
 }
 
-void UpdateLinkBattleRecords(s32 battler)
+void UpdatePlayerLinkBattleRecords(s32 battler)
 {
     UpdateTrainerCardWinsLosses(battler);
-    UpdateLinkBattleRecords_(
+    UpdateLinkBattleRecords(
         gSaveBlock1.linkBattleRecords,
         gTrainerCards[battler].playerName,
         gTrainerCards[battler].trainerId,
@@ -233,7 +233,7 @@ void debug_sub_81257E0(void)
     {
         u32 id = gUnknown_Debug_8424620[i].totalPoints - 1;
 
-        UpdateLinkBattleRecords_(
+        UpdateLinkBattleRecords(
             gSaveBlock1.linkBattleRecords,
             gUnknown_Debug_4245CC[id].var1,
             gUnknown_Debug_4245CC[id].var0,
@@ -305,11 +305,11 @@ void ShowLinkBattleRecords(void)
     }
 }
 
-static bool32 sub_8110494(u8 level)
+static bool32 IsWinStreakActive(u8 lvlMode)
 {
     struct BattleTowerData *battleTower = &gSaveBlock2.battleTower;
 
-    switch (battleTower->var_4AE[level])
+    switch (battleTower->var_4AE[lvlMode])
     {
     case 0:
         return FALSE;
@@ -330,7 +330,7 @@ static bool32 sub_8110494(u8 level)
     }
 }
 
-static void PrintWinStreak(const u8 *str, u16 streak, u8 left, u8 top)
+static void TowerPrintStreak(const u8 *str, u16 streak, u8 left, u8 top)
 {
     Menu_PrintText(str, left, top);
     if (streak > MAX_STREAK)
@@ -339,29 +339,29 @@ static void PrintWinStreak(const u8 *str, u16 streak, u8 left, u8 top)
     Menu_PrintText(gText_WinStreak, left + 7, top);
 }
 
-static void PrintRecordWinStreak(u8 level, u8 left, u8 top)
+static void TowerPrintRecordStreak(u8 lvlMode, u8 left, u8 top)
 {
     struct BattleTowerData *battleTower = &gSaveBlock2.battleTower;
-    u16 winStreak = battleTower->recordWinStreaks[level];
-    PrintWinStreak(gText_Record, winStreak, left, top);
+    u16 winStreak = battleTower->recordWinStreaks[lvlMode];
+    TowerPrintStreak(gText_Record, winStreak, left, top);
 }
 
-static u16 GetLastWinStreak(u8 level)
+static u16 TowerGetWinStreak(u8 lvlMode)
 {
-    u16 winStreak = gSaveBlock2.battleTower.currentWinStreaks[level];
+    u16 winStreak = gSaveBlock2.battleTower.currentWinStreaks[lvlMode];
     if (winStreak > MAX_STREAK)
         winStreak = MAX_STREAK;
 
     return winStreak;
 }
 
-static void PrintLastWinStreak(u8 level, u8 left, u8 top)
+static void TowerPrintPrevOrCurrentStreak(u8 lvlMode, u8 left, u8 top)
 {
-    u16 winStreak = GetLastWinStreak(level);
-    if (sub_8110494(level) == TRUE)
-        PrintWinStreak(gText_Current, winStreak, left, top);
+    u16 winStreak = TowerGetWinStreak(lvlMode);
+    if (IsWinStreakActive(lvlMode) == TRUE)
+        TowerPrintStreak(gText_Current, winStreak, left, top);
     else
-        PrintWinStreak(gText_Prev, winStreak, left, top);
+        TowerPrintStreak(gText_Prev, winStreak, left, top);
 }
 
 void ShowBattleTowerRecords(void)
@@ -375,8 +375,8 @@ void ShowBattleTowerRecords(void)
     {
         sub_8071F60(CHAR_HYPHEN, i, 10);
     }
-    PrintLastWinStreak(0, 10, 6);
-    PrintRecordWinStreak(0, 10, 8);
-    PrintLastWinStreak(1, 10, 12);
-    PrintRecordWinStreak(1, 10, 14);
+    TowerPrintPrevOrCurrentStreak(0, 10, 6);
+    TowerPrintRecordStreak(0, 10, 8);
+    TowerPrintPrevOrCurrentStreak(1, 10, 12);
+    TowerPrintRecordStreak(1, 10, 14);
 }
