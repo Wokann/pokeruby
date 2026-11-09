@@ -389,7 +389,7 @@ static void ItemStorage_HandleReturnToProcessInput(u8 taskId)
         TASK.FUNC = ItemStorageMenuProcessInput;
 }
 
-void ItemStorage_ReturnToMenuAfterDeposit(void)
+void ItemStorage_ReshowAfterBagMenu(void)
 {
     Menu_DisplayDialogueFrame();
     InitItemStorageMenu(MENU_DEPOSIT);
