@@ -26,6 +26,21 @@
 #define SS_TIDAL_MAX_STEPS 205
 
 // Dept Store Floor Numbers
+#define DEPT_STORE_FLOORNUM_1F        0
+#define DEPT_STORE_FLOORNUM_2F        1
+#define DEPT_STORE_FLOORNUM_3F        2
+#define DEPT_STORE_FLOORNUM_4F        3
+#define DEPT_STORE_FLOORNUM_5F        4
+#define DEPT_STORE_FLOORNUM_6F        5
+#define DEPT_STORE_FLOORNUM_7F       6
+#define DEPT_STORE_FLOORNUM_8F       7
+#define DEPT_STORE_FLOORNUM_9F       8
+#define DEPT_STORE_FLOORNUM_10F      9
+#define DEPT_STORE_FLOORNUM_11F      10
+#define DEPT_STORE_FLOORNUM_B1F       11
+#define DEPT_STORE_FLOORNUM_B2F       12
+#define DEPT_STORE_FLOORNUM_B3F       13
+#define DEPT_STORE_FLOORNUM_B4F       14
 #define DEPT_STORE_FLOORNUM_ROOFTOP  15
 
 // Lilycove Pokemon Trainer Fan Club
