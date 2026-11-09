@@ -1332,14 +1332,14 @@ static bool8 CanMoveSelectionInDir(s16 *selectionId, u8 dir)
     case 1:
         temp1 = GET_COL(*selectionId);
         temp = temp1 + ROW_PURPLE;
-        if (temp1 == 0)
+        if (temp1 == SELECTION_NONE)
             temp1 = 5;
         break;
     case 2:
     case 3:
         temp1 = GET_ROW(*selectionId);
         temp = temp1 + COL_MAKUHITA;
-        if (temp1 == 0)
+        if (temp1 == SELECTION_NONE)
             temp1 = 1;
         break;
     }
