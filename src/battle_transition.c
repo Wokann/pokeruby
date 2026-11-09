@@ -90,7 +90,7 @@ static void Task_Sidney(u8 taskId);
 static void Task_Phoebe(u8 taskId);
 static void Task_Glacia(u8 taskId);
 static void Task_Drake(u8 taskId);
-static void Phase2Task_Transition_Steven(u8 taskId);
+static void Task_Champion(u8 taskId);
 static bool8 Transition_StartIntro(struct Task* task);
 static bool8 Transition_WaitForIntro(struct Task* task);
 static bool8 Transition_StartMain(struct Task* task);
@@ -106,7 +106,7 @@ static void VBlankCB_Ripple(void);
 static void HBlankCB_Ripple(void);
 static void VBlankCB_Wave(void);
 static void VBlankCB_Slice(void);
-static void HBlankCB_Phase2_Transition_Slice(void);
+static void HBlankCB_Slice(void);
 static void VBlankCB_WhiteBarsFade(void);
 static void VBlankCB_WhiteBarsFade_Blend(void);
 static void HBlankCB_WhiteBarsFade(void);
@@ -126,7 +126,7 @@ static bool8 BigPokeball_SetGfx(struct Task* task);
 static bool8 PatternWeave_Blend1(struct Task* task);
 static bool8 PatternWeave_Blend2(struct Task* task);
 static bool8 PatternWeave_FinishAppear(struct Task* task);
-static bool8 Phase2_Transition_BigPokeball_Func6(struct Task* task);
+static bool8 PatternWeave_CircularMask(struct Task* task);
 static bool8 PokeballsTrail_Init(struct Task* task);
 static bool8 PokeballsTrail_Main(struct Task* task);
 static bool8 PokeballsTrail_End(struct Task* task);
@@ -169,7 +169,7 @@ static bool8 Mugshot_InitFadeWhiteToBlack(struct Task* task);
 static bool8 Mugshot_FadeToBlack(struct Task* task);
 static bool8 Mugshot_End(struct Task* task);
 static void DoMugshotTransition(u8 taskId);
-static void Mugshots_CreateOpponentPlayerSprites(struct Task* task);
+static void Mugshots_CreateTrainerPics(struct Task* task);
 static void SetTrainerPicSlideDirection(s16 spriteId, s16 dirId);
 static void IncrementTrainerPicState(s16 spriteId);
 static s16 IsTrainerPicSlideDone(s16 spriteId);
@@ -231,7 +231,7 @@ static const TaskFunc sTasks_Main[B_TRANSITION_COUNT] =
     [B_TRANSITION_PHOEBE] = Task_Phoebe,
     [B_TRANSITION_GLACIA] = Task_Glacia,
     [B_TRANSITION_DRAKE] = Task_Drake,
-    [B_TRANSITION_CHAMPION] = Phase2Task_Transition_Steven,
+    [B_TRANSITION_CHAMPION] = Task_Champion,
 };
 
 static const TransitionStateFunc sTaskHandlers[] =
@@ -268,7 +268,7 @@ static const TransitionStateFunc sBigPokeball_Funcs[] =
     PatternWeave_Blend1,
     PatternWeave_Blend2,
     PatternWeave_FinishAppear,
-    Phase2_Transition_BigPokeball_Func6
+    PatternWeave_CircularMask
 };
 
 static const TransitionStateFunc sPokeballsTrail_Funcs[] =
@@ -967,7 +967,7 @@ static bool8 PatternWeave_FinishAppear(struct Task* task)
     return FALSE;
 }
 
-static bool8 Phase2_Transition_BigPokeball_Func6(struct Task* task)
+static bool8 PatternWeave_CircularMask(struct Task* task)
 {
     TRANSITION_STRUCT.VBlank_DMA = FALSE;
     if (task->tRadiusDelta < 1024)
@@ -1537,7 +1537,7 @@ static void Task_Drake(u8 taskId)
     DoMugshotTransition(taskId);
 }
 
-static void Phase2Task_Transition_Steven(u8 taskId)
+static void Task_Champion(u8 taskId)
 {
     gTasks[taskId].tMugshotId = MUGSHOT_STEVEN;
     DoMugshotTransition(taskId);
@@ -1554,7 +1554,7 @@ static bool8 Mugshot_Init(struct Task* task)
 
     InitTransitionData();
     ScanlineEffect_Clear();
-    Mugshots_CreateOpponentPlayerSprites(task);
+    Mugshots_CreateTrainerPics(task);
 
     task->tSinIndex = 0;
     task->tTopBannerX = 1;
@@ -1820,7 +1820,7 @@ static void HBlankCB_Mugshots(void)
         REG_BG0HOFS = TRANSITION_STRUCT.BG0HOFS_Upper;
 }
 
-static void Mugshots_CreateOpponentPlayerSprites(struct Task* task)
+static void Mugshots_CreateTrainerPics(struct Task* task)
 {
     struct Sprite *opponentSprite, *playerSprite;
 
@@ -1975,7 +1975,7 @@ static bool8 Slice_Init(struct Task* task)
     REG_DISPSTAT |= DISPSTAT_HBLANK_INTR;
 
     SetVBlankCallback(VBlankCB_Slice);
-    SetHBlankCallback(HBlankCB_Phase2_Transition_Slice);
+    SetHBlankCallback(HBlankCB_Slice);
 
     task->tState++;
     return TRUE;
@@ -2038,7 +2038,7 @@ static void VBlankCB_Slice(void)
     DmaSet(0, &gScanlineEffectRegBuffers[1][DISPLAY_HEIGHT], &REG_WIN0H, B_TRANS_DMA_FLAGS);
 }
 
-static void HBlankCB_Phase2_Transition_Slice(void)
+static void HBlankCB_Slice(void)
 {
     u16 var = gScanlineEffectRegBuffers[1][REG_VCOUNT];
     REG_BG1HOFS = var;
