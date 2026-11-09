@@ -1439,7 +1439,7 @@ u8 AnimateBallOpenParticles(u8 x, u8 y, u8 priority, u8 subpriority, u8 ballId)
     gTasks[taskId].data[15] = ballId;
     PlaySE(SE_BALL_OPEN);
     if (gMain.inBattle)
-        gBattleAnimationInfo->unkA++;
+        gBattleAnimationInfo->numBallParticleAnims++;
 
     return taskId;
 }
@@ -1787,7 +1787,7 @@ static void DestroyBallOpenAnimationParticle(struct Sprite *sprite)
     }
     else if (sprite->data[7] == 1)
     {
-        if (--gBattleAnimationInfo->unkA == 0)
+        if (--gBattleAnimationInfo->numBallParticleAnims == 0)
         {
             for (j = 0; j < POKEBALL_COUNT; j++)
             {
@@ -2060,7 +2060,7 @@ static void Task_ShinyStars(u8 taskId)
         return;
     }
     
-    if (gBattleAnimationInfo->unkA)
+    if (gBattleAnimationInfo->numBallParticleAnims)
         return;
 
     timer = gTasks[taskId].tStarTimer++;

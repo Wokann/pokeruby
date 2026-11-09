@@ -438,7 +438,7 @@ struct BattleAnimationInfo
     u8 ballThrowCaseId;
     u8 introAnimActive:1;
     u8 wildMonInvisible:1;
-    u8 unkA;
+    u8 numBallParticleAnims;
     s16 ballSubpx;
 };
 
