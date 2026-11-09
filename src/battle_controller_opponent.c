@@ -32,7 +32,6 @@ extern struct Window gWindowTemplate_Contest_MoveDescription;
 extern void TryShinyAnimAfterMonAnim(void);
 static void SwitchIn_TryShinyAnim(void);
 static void FreeMonSpriteAfterSwitchOutAnim(void);
-extern u8 get_trainer_class_pic_index(void);
 static void CompleteOnBattlerSpriteCallbackDummy(void);
 static void CompleteOnBankSpriteCallbackDummy2(void);
 extern void FreeTrainerSpriteAfterSlide(void);
@@ -1160,7 +1159,7 @@ void OpponentHandleDrawTrainerPic(void)
         if (gTrainerBattleOpponent_A == TRAINER_SECRET_BASE)
             trainerPicId = GetSecretBaseTrainerPicIndex();
         else if (gBattleTypeFlags & BATTLE_TYPE_BATTLE_TOWER)
-            trainerPicId = get_trainer_class_pic_index();
+            trainerPicId = GetBattleTowerTrainerFrontSpriteId();
         else if (gBattleTypeFlags & BATTLE_TYPE_EREADER_TRAINER)
             trainerPicId = GetEreaderTrainerFrontSpriteId();
         else
@@ -1191,7 +1190,7 @@ static void OpponentHandleTrainerSlide(void)
     if (gTrainerBattleOpponent_A == TRAINER_SECRET_BASE)
         trainerPicId = GetSecretBaseTrainerPicIndex();
     else if (gBattleTypeFlags & BATTLE_TYPE_BATTLE_TOWER)
-        trainerPicId = get_trainer_class_pic_index();
+        trainerPicId = GetBattleTowerTrainerFrontSpriteId();
     else if (gBattleTypeFlags & BATTLE_TYPE_EREADER_TRAINER)
         trainerPicId = GetEreaderTrainerFrontSpriteId();
     else

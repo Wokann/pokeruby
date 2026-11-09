@@ -271,7 +271,7 @@ static void CopyEReaderTrainerFarewellMessage(void);
 extern void SetBattleTowerTrainerGfxId(u8 trainerId);
 static void SaveCurrentWinStreak(void);
 static void SetTowerInterviewData(void);
-static void CheckMonBattleTowerBanlist(u16 species, u16 heldItem, u16 hp, u8 battleTowerLevelType, u8 monLevel, u16 *validPartySpecies, u16 *validPartyHeldItems, u8 *numValid);
+static void AppendIfValid(u16 species, u16 heldItem, u16 hp, u8 battleTowerLevelType, u8 monLevel, u16 *validPartySpecies, u16 *validPartyHeldItems, u8 *numValid);
 static void ClearBattleTowerRecord(struct RSBattleTowerRecord *record);
 
 void sub_8134548(void)
@@ -354,7 +354,7 @@ bool8 ShouldBattleEReaderTrainer(u8 levelType, u16 winStreak)
         if (gSaveBlock2.battleTower.ereaderTrainer.party[i].level != trainerTeamLevel)
             return FALSE;
 
-        CheckMonBattleTowerBanlist(
+        AppendIfValid(
             gSaveBlock2.battleTower.ereaderTrainer.party[i].species,
             gSaveBlock2.battleTower.ereaderTrainer.party[i].heldItem,
             1,
@@ -639,7 +639,7 @@ void PutNewBattleTowerRecord(struct RSBattleTowerRecord *record)
     gSaveBlock2.battleTower.records[slotIds[i]] = *newRecord;
 }
 
-u8 get_trainer_class_pic_index(void)
+u8 GetBattleTowerTrainerFrontSpriteId(void)
 {
     if (gSaveBlock2.battleTower.battleTowerTrainerId == BATTLE_TOWER_EREADER_TRAINER_ID)
         return gFacilityClassToPicIndex[gSaveBlock2.battleTower.ereaderTrainer.facilityClass];
@@ -649,7 +649,7 @@ u8 get_trainer_class_pic_index(void)
         return gFacilityClassToPicIndex[gSaveBlock2.battleTower.records[gSaveBlock2.battleTower.battleTowerTrainerId - BATTLE_TOWER_RECORD_MIXING_TRAINER_BASE_ID].facilityClass];
 }
 
-u8 get_trainer_class_name_index(void)
+u8 GetBattleTowerOpponentClass(void)
 {
     if (gSaveBlock2.battleTower.battleTowerTrainerId == BATTLE_TOWER_EREADER_TRAINER_ID)
         return gFacilityClassToTrainerClass[gSaveBlock2.battleTower.ereaderTrainer.facilityClass];
@@ -659,7 +659,7 @@ u8 get_trainer_class_name_index(void)
         return gFacilityClassToTrainerClass[gBattleTowerTrainers[gSaveBlock2.battleTower.battleTowerTrainerId].facilityClass];
 }
 
-void get_trainer_name(u8* dest)
+void GetBattleTowerTrainerName(u8* dest)
 {
     s32 i;
 
@@ -868,7 +868,7 @@ u32 CountBattleTowerBanlistCaught(void)
     return numCaught;
 }
 
-u8 AppendBattleTowerBannedSpeciesName(u16 species, u8 curIndexToAppend, s32 numBannedMonsCaught)
+u8 AppendCaughtBannedMonSpeciesName(u16 species, u8 curIndexToAppend, s32 numBannedMonsCaught)
 {
     if (GetSetPokedexFlag(SpeciesToNationalPokedexNum(species), FLAG_GET_CAUGHT))
     {
@@ -911,7 +911,7 @@ u8 AppendBattleTowerBannedSpeciesName(u16 species, u8 curIndexToAppend, s32 numB
     return curIndexToAppend;
 }
 
-void CheckMonBattleTowerBanlist(u16 species, u16 heldItem, u16 hp, u8 battleTowerLevelType, u8 monLevel, u16 *validPartySpecies, u16 *validPartyHeldItems, u8 *numValid)
+void AppendIfValid(u16 species, u16 heldItem, u16 hp, u8 battleTowerLevelType, u8 monLevel, u16 *validPartySpecies, u16 *validPartyHeldItems, u8 *numValid)
 {
     s32 i;
     u32 counter = 0;
@@ -952,7 +952,7 @@ void CheckMonBattleTowerBanlist(u16 species, u16 heldItem, u16 hp, u8 battleTowe
     *numValid = *numValid + 1;
 }
 
-void CheckPartyBattleTowerBanlist(void)
+void CheckBattleTowerPartyIneligibility(void)
 {
     s32 i;
     u16 species;
@@ -973,7 +973,7 @@ void CheckPartyBattleTowerBanlist(void)
         level = GetMonData(&gPlayerParty[i], MON_DATA_LEVEL);
         hp = GetMonData(&gPlayerParty[i], MON_DATA_HP);
 
-        CheckMonBattleTowerBanlist(species, heldItem, hp, gSpecialVar_Result, level, validPartySpecies, validPartyHeldItems, &counter);
+        AppendIfValid(species, heldItem, hp, gSpecialVar_Result, level, validPartySpecies, validPartyHeldItems, &counter);
     }
 
     if (counter < FRONTIER_PARTY_SIZE)
@@ -985,7 +985,7 @@ void CheckPartyBattleTowerBanlist(void)
         caughtBannedMons = CountBattleTowerBanlistCaught();
 
         for (i = 0; gBattleTowerBannedSpecies[i] != 0xFFFF; i++)
-            counter = AppendBattleTowerBannedSpeciesName(gBattleTowerBannedSpecies[i], counter, caughtBannedMons);
+            counter = AppendCaughtBannedMonSpeciesName(gBattleTowerBannedSpecies[i], counter, caughtBannedMons);
 
         if (counter == 0)
         {
@@ -1008,19 +1008,19 @@ void CheckPartyBattleTowerBanlist(void)
     }
 }
 
-void PrintBattleTowerTrainerMessage(u16 *easyChat)
+void BattleTowerSpeechToString(u16 *words)
 {
-    sub_80EB544(gStringVar4, easyChat, 2, 3);
+    sub_80EB544(gStringVar4, words, 2, 3);
 }
 
-void PrintBattleTowerTrainerGreeting(void)
+void GetBattleTowerOpponentIntroSpeech(void)
 {
     if (gSaveBlock2.battleTower.battleTowerTrainerId == BATTLE_TOWER_EREADER_TRAINER_ID)
-        PrintBattleTowerTrainerMessage(gSaveBlock2.battleTower.ereaderTrainer.greeting);
+        BattleTowerSpeechToString(gSaveBlock2.battleTower.ereaderTrainer.greeting);
     else if (gSaveBlock2.battleTower.battleTowerTrainerId < BATTLE_TOWER_RECORD_MIXING_TRAINER_BASE_ID)
-        PrintBattleTowerTrainerMessage((u16 *)gBattleTowerTrainers[gSaveBlock2.battleTower.battleTowerTrainerId].speechBefore);
+        BattleTowerSpeechToString((u16 *)gBattleTowerTrainers[gSaveBlock2.battleTower.battleTowerTrainerId].speechBefore);
     else
-        PrintBattleTowerTrainerMessage(gSaveBlock2.battleTower.records[gSaveBlock2.battleTower.battleTowerTrainerId - BATTLE_TOWER_RECORD_MIXING_TRAINER_BASE_ID].greeting);
+        BattleTowerSpeechToString(gSaveBlock2.battleTower.records[gSaveBlock2.battleTower.battleTowerTrainerId - BATTLE_TOWER_RECORD_MIXING_TRAINER_BASE_ID].greeting);
 }
 
 static void HandleSpecialTrainerBattleEnd(void)
@@ -1371,7 +1371,7 @@ void SetTowerInterviewData(void)
 {
     s32 i;
 
-    get_trainer_name(gSaveBlock2.battleTower.defeatedByTrainerName);
+    GetBattleTowerTrainerName(gSaveBlock2.battleTower.defeatedByTrainerName);
     gSaveBlock2.battleTower.defeatedBySpecies = gBattleMons[1].species;
     gSaveBlock2.battleTower.firstMonSpecies = gBattleMons[0].species;
 
@@ -1558,7 +1558,7 @@ void ClearEReaderTrainer(struct BattleTowerEReaderTrainer *ereaderTrainer)
 
 void CopyEReaderTrainerGreeting(void)
 {
-    PrintBattleTowerTrainerMessage(gSaveBlock2.battleTower.ereaderTrainer.greeting);
+    BattleTowerSpeechToString(gSaveBlock2.battleTower.ereaderTrainer.greeting);
 }
 
 void CopyEReaderTrainerFarewellMessage(void)
@@ -1566,9 +1566,9 @@ void CopyEReaderTrainerFarewellMessage(void)
     if (gBattleOutcome == B_OUTCOME_DREW)
         gStringVar4[0] = EOS;
     else if (gBattleOutcome == B_OUTCOME_WON)
-        PrintBattleTowerTrainerMessage(gSaveBlock2.battleTower.ereaderTrainer.farewellPlayerWon);
+        BattleTowerSpeechToString(gSaveBlock2.battleTower.ereaderTrainer.farewellPlayerWon);
     else
-        PrintBattleTowerTrainerMessage(gSaveBlock2.battleTower.ereaderTrainer.farewellPlayerLost);
+        BattleTowerSpeechToString(gSaveBlock2.battleTower.ereaderTrainer.farewellPlayerLost);
 }
 
 void TryHideBattleTowerReporter(void)
@@ -1583,7 +1583,7 @@ void TryHideBattleTowerReporter(void)
 }
 
 #if GERMAN
-u8 de_sub_81364AC(void)
+u8 GetBattleTowerTrainerFacilityClass(void)
 {
     if (gSaveBlock2.battleTower.battleTowerTrainerId == BATTLE_TOWER_EREADER_TRAINER_ID)
         return gSaveBlock2.battleTower.ereaderTrainer.facilityClass;
@@ -1593,7 +1593,7 @@ u8 de_sub_81364AC(void)
         return gBattleTowerTrainers[gSaveBlock2.battleTower.battleTowerTrainerId].facilityClass;
 }
 
-u8 de_sub_81364F8(void)
+u8 GetEreaderTrainerFacilityClass(void)
 {
     return gSaveBlock2.battleTower.ereaderTrainer.facilityClass;
 }

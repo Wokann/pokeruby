@@ -14,7 +14,7 @@ BattleTower_BattleRoom_EventScript_1608FA:: @ 81608FA
 	special ChooseNextBattleTowerTrainer
 	addobject LOCALID_TOWER_BATTLE_OPPONENT
 	applywaitmovement LOCALID_TOWER_BATTLE_OPPONENT, BattleTower_BattleRoom_Movement_OpponentEnter
-	special PrintBattleTowerTrainerGreeting
+	special GetBattleTowerOpponentIntroSpeech
 	msgbox gStringVar4, MSGBOX_DEFAULT
 	waitmessage
 	closemessage

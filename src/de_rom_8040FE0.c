@@ -34,9 +34,6 @@ const u8 *de_sub_804100C(u8 gender)
 
 #ifdef NONMATCHING
 
-u8 de_sub_81364AC(void);
-u8 get_trainer_class_name_index(void);
-u8 de_sub_81364F8(void);
 
 const u8 *de_sub_8041024(s32 arg0, u32 trainerId)
 {
@@ -53,15 +50,15 @@ const u8 *de_sub_8041024(s32 arg0, u32 trainerId)
             return de_sub_8040FE0(gender);
         return gTrainerClassNames[nameIndex];
     case BATTLE_TYPE_BATTLE_TOWER:
-        trainerClass = de_sub_81364AC();
-        nameIndex = get_trainer_class_name_index();
+        trainerClass = GetBattleTowerTrainerFacilityClass();
+        nameIndex = GetBattleTowerOpponentClass();
         if (trainerClass == FACILITY_CLASS_SCHOOL_KID_F)
             return de_sub_8040FE0(FEMALE);
         if (trainerClass == FACILITY_CLASS_MAY_1 || trainerClass == FACILITY_CLASS_MAY_2 || trainerClass == FACILITY_CLASS_MAY_3)
             return de_sub_8040FF4(FEMALE);
         return gTrainerClassNames[nameIndex];
     case BATTLE_TYPE_EREADER_TRAINER:
-        trainerClass = de_sub_81364F8();
+        trainerClass = GetEreaderTrainerFacilityClass();
         nameIndex = GetEreaderTrainerClassId();
         if (trainerClass == FACILITY_CLASS_SCHOOL_KID_F)
             return de_sub_8040FE0(FEMALE);
@@ -131,10 +128,10 @@ void de_sub_8041024(void) {
         "    .align 2, 0\n"
         "_08041060: .4byte gSharedMem + %a9 @ eSecretBaseRecord\n"
         "_08041064:\n"
-        "    bl de_sub_81364AC\n"
+        "    bl GetBattleTowerTrainerFacilityClass\n"
         "    lsls r0, 24\n"
         "    lsrs r4, r0, 24\n"
-        "    bl get_trainer_class_name_index\n"
+        "    bl GetBattleTowerOpponentClass\n"
         "_08041070:\n"
         "    lsls r0, 24\n"
         "    lsrs r5, r0, 24\n"
@@ -148,7 +145,7 @@ void de_sub_8041024(void) {
         "    bls _080410CC\n"
         "    b _080410F8\n"
         "_08041086:\n"
-        "    bl de_sub_81364F8\n"
+        "    bl GetEreaderTrainerFacilityClass\n"
         "    lsls r0, 24\n"
         "    lsrs r4, r0, 24\n"
         "    bl GetEreaderTrainerClassId\n"

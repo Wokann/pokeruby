@@ -104,6 +104,10 @@ extern const u8 gTowerFemaleTrainerGfxIds[20];
 
 void DoSpecialTrainerBattle(void);
 void SetEReaderTrainerGfxId(void);
+u8 GetBattleTowerTrainerFrontSpriteId(void);
+u8 GetBattleTowerOpponentClass(void);
+void GetBattleTowerTrainerName(u8 *dest);
+void BattleTowerSpeechToString(u16 *words);
 void CopyEReaderTrainerGreeting(void);
 void TryHideBattleTowerReporter(void);
 u16 GetCurrentBattleTowerWinStreak(u8 battleTowerLevelType);
@@ -115,5 +119,10 @@ u8 GetEreaderTrainerClassId(void);
 void ValidateEReaderTrainer(void);
 void ClearEReaderTrainer(struct BattleTowerEReaderTrainer *ereaderTrainer);
 void SetEReaderTrainerChecksum(struct BattleTowerEReaderTrainer *ereaderTrainer);
+
+#if GERMAN
+u8 GetBattleTowerTrainerFacilityClass(void);
+u8 GetEreaderTrainerFacilityClass(void);
+#endif
 
 #endif // GUARD_BATTLE_TOWER_H
