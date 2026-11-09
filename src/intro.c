@@ -73,6 +73,7 @@ enum {
 #define GFXTAG_DROPS_LOGO 2000
 #define PALTAG_DROPS      2000
 #define PALTAG_LOGO       2001
+#define TAG_LATI_SILHOUETTE 2002
 #define NUM_GF_LETTERS 9 // Letters in "Game Freak"
 #define NARROW_HEIGHT 32
 
@@ -455,8 +456,8 @@ static const union AnimCmd *const gSpriteAnimTable_840AFEC[] =
 static void sub_813DA64(struct Sprite *sprite);
 static const struct SpriteTemplate gSpriteTemplate_840AFF0 =
 {
-    .tileTag = 2002,
-    .paletteTag = 2002,
+    .tileTag = TAG_LATI_SILHOUETTE,
+    .paletteTag = TAG_LATI_SILHOUETTE,
     .oam = &gOamData_840AFDC,
     .anims = gSpriteAnimTable_840AFEC,
     .images = NULL,
@@ -470,14 +471,14 @@ static const struct CompressedSpriteSheet sSpriteSheet_WaterDropsAndLogo[] =
 };
 const struct CompressedSpriteSheet gUnknown_0840B018[] =
 {
-    {sIntroLati_Gfx, 0x400, 2002},
+    {sIntroLati_Gfx, 0x400, TAG_LATI_SILHOUETTE},
     {NULL},
 };
 static const struct SpritePalette sSpritePalettes_Intro1[] =
 {
     {sIntroDrops_Pal, PALTAG_DROPS},
     {sIntroLogo_Pal, PALTAG_LOGO},
-    {gIntro1EonPalette, 2002},
+    {gIntro1EonPalette, TAG_LATI_SILHOUETTE},
     {NULL},
 };
 static const union AnimCmd gUnknown_0840B048[] =
@@ -1343,12 +1344,14 @@ static void task_intro_14(u8 taskId)
     gTasks[taskId].func = Task_Scene3_NarrowWindow;
 }
 
+#define tWinPos data[0]
+
 static void Task_Scene3_NarrowWindow(u8 taskId)
 {
-    if (gTasks[taskId].data[0] != NARROW_HEIGHT)
+    if (gTasks[taskId].tWinPos != NARROW_HEIGHT)
     {
-        gTasks[taskId].data[0] += 4;
-        REG_WIN0V = (gTasks[taskId].data[0] * 256) - (gTasks[taskId].data[0] - DISPLAY_HEIGHT);
+        gTasks[taskId].tWinPos += 4;
+        REG_WIN0V = (gTasks[taskId].tWinPos * 256) - (gTasks[taskId].tWinPos - DISPLAY_HEIGHT);
     }
     else
     {
@@ -1356,6 +1359,8 @@ static void Task_Scene3_NarrowWindow(u8 taskId)
         gTasks[taskId].func = Task_Scene3_EndNarrowWindow;
     }
 }
+
+#undef tWinPos
 
 static void Task_Scene3_EndNarrowWindow(u8 taskId)
 {
@@ -2000,6 +2005,8 @@ static void SpriteCB_PlayerOnBicycle(struct Sprite *sprite)
     }
 }
 
+#define sSinIdx data[1]
+
 static void sub_813D880(struct Sprite *sprite)
 {
     switch (sprite->sState)
@@ -2023,9 +2030,11 @@ static void sub_813D880(struct Sprite *sprite)
             sprite->x2 -= 2;
         break;
     }
-    sprite->y2 = Sin((u8)sprite->data[1], 8) - gIntroCredits_MovingSceneryVOffset;
-    sprite->data[1] += 4;
+    sprite->y2 = Sin((u8)sprite->sSinIdx, 8) - gIntroCredits_MovingSceneryVOffset;
+    sprite->sSinIdx += 4;
 }
+
+#undef sSinIdx
 
 static void sub_813D908(struct Sprite *sprite)
 {
