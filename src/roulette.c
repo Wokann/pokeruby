@@ -329,22 +329,22 @@ void *gUnknown_Debug_03005FB8;
 #endif
 
 static void CB2_Roulette(void);
-void sub_8115124(void);
-void sub_8115238(void);
-void sub_8115384(void);
-void sub_8115634(u8 taskId);
-void sub_81156BC(u8 taskId);
-void sub_8115734(u8 taskId);
-void sub_811577C(u8 taskId);
+static void VBlankCB_Roulette(void);
+static void InitRouletteTableData(void);
+static void CB2_LoadRoulette(void);
+static void Task_SpinWheel(u8 taskId);
+static void Task_StartPlaying(u8 taskId);
+static void Task_AskKeepPlaying(u8 taskId);
+static void Task_ContinuePlaying(u8 taskId);
 static void Task_StopPlaying(u8 taskId);
 static void UpdateGridSelectionRect(u8 selectionId);
-void sub_8115928(u8 taskId, u8 r1);
+static void UpdateGridSelection(u8 taskId, u8 r1);
 static void Task_StartHandleBetGridInput(u8 taskId);
 static void Task_SelectFirstEmptySquare(u8 taskId);
 static bool8 CanMoveSelectionInDir(s16 *selectionId, u8 dir);
-void sub_8115B58(u8 taskId);
+static void ProcessBetGridInput(u8 taskId);
 static void Task_PlaceBet(u8 taskId);
-void sub_8115E14(u8 taskId);
+static void Task_HandleBetGridInput(u8 taskId);
 static void Task_SlideGridOffscreen(u8 taskId);
 static u8 GetRandomForBallTravelDistance(u16 ballNum, u16 rand);
 static void Task_InitBallRoll(u8 taskId);
@@ -353,14 +353,14 @@ static void Task_RecordBallHit(u8 taskId);
 static void Task_SlideGridOnscreen(u8 taskId);
 static void Task_FlashBallOnWinningSquare(u8 taskId);
 static void Task_TryIncrementWins(u8 taskId);
-void sub_8116638(u8 taskId);
+static void Task_PrintSpinResult(u8 taskId);
 static void Task_GivePayout(u8 taskId);
-void sub_811677C(u8 taskId);
+static void Task_PrintPayout(u8 taskId);
 static void Task_EndTurn(u8 taskId);
-void sub_8116880(u8 taskId);
-void dp01t_12_3_battle_menu(u8 taskId);
-void sub_8116AB0(u8 taskId);
-void sub_8116B40(u8 taskId);
+static void Task_TryPrintEndTurnMsg(u8 taskId);
+static void Task_ClearBoard(u8 taskId);
+static void ExitRoulette(u8 taskId);
+static void Task_ExitRoulette(u8 taskId);
 static void Task_WaitForNextTask(u8 taskId);
 static void StartTaskAfterDelayOrInput(u8 taskId, TaskFunc task, u16 delay, u16 key);
 static void ResetBallDataForNewSpin(u8 taskId);
@@ -371,13 +371,13 @@ static void FlashSelectionOnWheel(u8 selectionId);
 static void DrawGridBackground(u8 selectionId);
 static u8 GetMultiplier(u8 selectionId);
 static void UpdateWheelPosition(void);
-void sub_81174F8(u8 taskId);
+static void Task_ShowMinBetYesNo(u8 taskId);
 static void Task_FadeToRouletteGame(u8 taskId);
-void sub_811755C(u8 taskId);
-void sub_81175C0(u8 taskId);
-void sub_81175DC(u8 taskId);
-void sub_8117630(u8 taskId);
-void Task_Roulette_0(u8 taskId);
+static void Task_AcceptMinBet(u8 taskId);
+static void Task_DeclineMinBet(u8 taskId);
+static void Task_NotEnoughForMinBet(u8 taskId);
+static void Task_PrintMinBet(u8 taskId);
+static void Task_PrintRouletteEntryMsg(u8 taskId);
 
 void sub_8117838(bool8 free);
 static void CreateGridSprites(void);
@@ -996,12 +996,12 @@ static const struct RouletteFlashSettings sFlashData_PokeIcons[NUM_BOARD_COLORS]
 };
 
 static const struct YesNoFuncTable sYesNoTable_AcceptMinBet = {
-    sub_811755C,
-    sub_81175C0
+    Task_AcceptMinBet,
+    Task_DeclineMinBet
 };
 
 static const struct YesNoFuncTable sYesNoTable_KeepPlaying = {
-    sub_811577C,
+    Task_ContinuePlaying,
     Task_StopPlaying
 };
 
@@ -1026,7 +1026,7 @@ static void CB2_Roulette(void)
 	   RouletteFlash_Run(&sRoulette->flashUtil);
 }
 
-void sub_8115124(void)
+static void VBlankCB_Roulette(void)
 {
     LoadOam();
     ProcessSpriteCopyRequests();
@@ -1059,7 +1059,7 @@ void sub_8115124(void)
     }
 }
 
-void sub_8115238(void)
+static void InitRouletteTableData(void)
 {
     u8 i;
     u32 temp;
@@ -1105,7 +1105,7 @@ void sub_8115238(void)
 #define tWinningSquare   data[12]
 #define tCoins           data[13]
 
-void sub_8115384(void)
+static void CB2_LoadRoulette(void)
 {
     u32 temp_IME;
     u8 taskId;
@@ -1142,7 +1142,7 @@ void sub_8115384(void)
         gMain.state++;
         break;
     case 3:
-        sub_8115238();
+        InitRouletteTableData();
         ClearBGTilemapBuffers();
         LZ77UnCompWram(sGrid_Tilemap, (void *)(ewram18800));
         LZ77UnCompVram(sWheel_Tilemap, (void *)BG_SCREEN_ADDR(6));
@@ -1181,18 +1181,18 @@ void sub_8115384(void)
         REG_IE       |= INTR_FLAG_VBLANK;
         REG_IME       = temp_IME;
         REG_DISPSTAT |= DISPSTAT_VBLANK_INTR;
-        SetVBlankCallback(sub_8115124);
+        SetVBlankCallback(VBlankCB_Roulette);
         BeginHardwarePaletteFade(255, 0, 16, 0 , 1);
-        taskId = sRoulette->playTaskId = CreateTask(sub_81156BC, 0);
+        taskId = sRoulette->playTaskId = CreateTask(Task_StartPlaying, 0);
         gTasks[taskId].tBallNum = BALLS_PER_ROUND;
         gTasks[taskId].tCoins = gSaveBlock1.coins;
-        sRoulette->spinTaskId = CreateTask(sub_8115634, 1);
+        sRoulette->spinTaskId = CreateTask(Task_SpinWheel, 1);
         SetMainCallback2(CB2_Roulette);
         break;
     }
 }
 
-void sub_8115634(u8 taskId)
+static void Task_SpinWheel(u8 taskId)
 {
     s16 sin;
     s16 cos;
@@ -1223,7 +1223,7 @@ void sub_8115634(u8 taskId)
 #endif
 }
 
-void sub_81156BC(u8 taskId)
+static void Task_StartPlaying(u8 taskId)
 {
     if (UpdatePaletteFade() == 0)
     {
@@ -1239,7 +1239,7 @@ void sub_81156BC(u8 taskId)
     }
 }
 
-void sub_8115734(u8 taskId)
+static void Task_AskKeepPlaying(u8 taskId)
 {
     DisplayYesNoMenu(20, 8, 1);
     sub_814AAF8(RGB(30, 12, 11));
@@ -1248,7 +1248,7 @@ void sub_8115734(u8 taskId)
     DoYesNoFuncWithChoice(taskId, &sYesNoTable_KeepPlaying);
 }
 
-void sub_811577C(u8 taskId)
+static void Task_ContinuePlaying(u8 taskId)
 {
     Menu_EraseWindowRect(20, 8, 26, 13);
     gTasks[taskId].func = Task_SelectFirstEmptySquare;
@@ -1257,7 +1257,7 @@ void sub_811577C(u8 taskId)
 static void Task_StopPlaying(u8 taskId)
 {
     DestroyTask(sRoulette->spinTaskId);
-    sub_8116AB0(taskId);
+    ExitRoulette(taskId);
 }
 
 static void UpdateGridSelectionRect(u8 selectionId)
@@ -1292,7 +1292,7 @@ static void UpdateGridSelectionRect(u8 selectionId)
     }
 }
 
-void sub_8115928(u8 taskId, u8 r1)
+static void UpdateGridSelection(u8 taskId, u8 r1)
 {
     if (!r1)
         SetMultiplierSprite(gTasks[taskId].tSelectionId);
@@ -1307,7 +1307,7 @@ static void Task_StartHandleBetGridInput(u8 taskId)
     UpdateGridSelectionRect(gTasks[taskId].tSelectionId);
     sRoulette->wheelDelay = 2;
     sRoulette->wheelDelayTimer = 0;
-    gTasks[taskId].func = sub_8115E14;
+    gTasks[taskId].func = Task_HandleBetGridInput;
 }
 
 static void Task_SelectFirstEmptySquare(u8 taskId)
@@ -1369,7 +1369,7 @@ static bool8 CanMoveSelectionInDir(s16 *selectionId, u8 dir)
     return FALSE;
 }
 
-void sub_8115B58(u8 taskId)
+static void ProcessBetGridInput(u8 taskId)
 {
     u8 headerOffset = 0;
     bool8 dirPressed = FALSE;
@@ -1401,7 +1401,7 @@ void sub_8115B58(u8 taskId)
     {
         u8 i;
         DrawGridBackground(gTasks[taskId].tSelectionId);
-        sub_8115928(taskId, FALSE);
+        UpdateGridSelection(taskId, FALSE);
         gTasks[taskId].data[1] = headerOffset;
         PlaySE(SE_SELECT);
         RouletteFlash_Stop((&sRoulette->flashUtil), 0xffff);
@@ -1425,7 +1425,7 @@ void sub_8115B58(u8 taskId)
     }
 }
 
-void sub_8115D58(u8 taskId)
+static void Task_StartSpin(u8 taskId)
 {
     sRoulette->selectionRectDrawState = SELECT_STATE_ERASE;
     if (sRoulette->minBet == 1)
@@ -1445,12 +1445,12 @@ static void Task_PlaceBet(u8 taskId)
     if ((gTasks[taskId].tCoins -= sRoulette->minBet) < 0)
         gTasks[taskId].tCoins = 0;
     SetCreditDigits(gTasks[taskId].tCoins);
-    gTasks[taskId].func = sub_8115D58;
+    gTasks[taskId].func = Task_StartSpin;
 }
 
-void sub_8115E14(u8 taskId)
+static void Task_HandleBetGridInput(u8 taskId)
 {
-    sub_8115B58(taskId);
+    ProcessBetGridInput(taskId);
     switch (gTasks[taskId].data[1])
     {
     case 0:
@@ -1736,7 +1736,7 @@ static void Task_FlashBallOnWinningSquare(u8 taskId)
     }
     else
     {
-        StartTaskAfterDelayOrInput(taskId, sub_8116638, 30, 0);
+        StartTaskAfterDelayOrInput(taskId, Task_PrintSpinResult, 30, 0);
     }
 }
 
@@ -1751,7 +1751,7 @@ static void Task_TryIncrementWins(u8 taskId)
             u32 wins = GetGameStat(GAME_STAT_CONSECUTIVE_ROULETTE_WINS);
             if (wins < ++gTasks[taskId].tConsecutiveWins)
                 SetGameStat(GAME_STAT_CONSECUTIVE_ROULETTE_WINS, gTasks[taskId].tConsecutiveWins);
-            StartTaskAfterDelayOrInput(taskId, sub_811677C, NO_DELAY, A_BUTTON | B_BUTTON);
+            StartTaskAfterDelayOrInput(taskId, Task_PrintPayout, NO_DELAY, A_BUTTON | B_BUTTON);
         }
         break;
     case FALSE:
@@ -1764,7 +1764,7 @@ static void Task_TryIncrementWins(u8 taskId)
     }
 }
 
-void sub_8116638(u8 taskId)
+static void Task_PrintSpinResult(u8 taskId)
 {
     switch (gTasks[taskId].tWonBet)
     {
@@ -1825,7 +1825,7 @@ static void Task_GivePayout(u8 taskId)
         StartTaskAfterDelayOrInput(taskId, Task_EndTurn, NO_DELAY, A_BUTTON | B_BUTTON);
 }
 
-void sub_811677C(u8 taskId)
+static void Task_PrintPayout(u8 taskId)
 {
     ConvertIntToDecimalStringN(gStringVar1, (sRoulette->minBet * gTasks[taskId].tMultiplier), STR_CONV_MODE_LEFT_ALIGN, 2);
     StringExpandPlaceholders(gStringVar4, Roulette_Text_YouveWonXCoins);
@@ -1845,10 +1845,10 @@ static void Task_EndTurn(u8 taskId)
     sRoulette->flashUtil.palettes[FLASH_ICON_2].available = FALSE;
     sRoulette->flashUtil.palettes[FLASH_ICON].available = FALSE;
     gSprites[sRoulette->spriteIds[SPR_WHEEL_ICONS + sGridSelections[gTasks[taskId].tWinningSquare].spriteIdOffset]].invisible = TRUE;
-    gTasks[taskId].func = sub_8116880;
+    gTasks[taskId].func = Task_TryPrintEndTurnMsg;
 }
 
-void sub_8116880(u8 taskId)
+static void Task_TryPrintEndTurnMsg(u8 taskId)
 {
     u8 i = 0;
     gTasks[taskId].tSelectionId = i;
@@ -1867,17 +1867,17 @@ void sub_8116880(u8 taskId)
         {
             Menu_DrawStdWindowFrame(0, 14, 29, 19);
             Menu_PrintText(Roulette_Text_BoardWillBeCleared, 1, 15);
-            StartTaskAfterDelayOrInput(taskId, &dp01t_12_3_battle_menu, NO_DELAY, A_BUTTON | B_BUTTON);
+            StartTaskAfterDelayOrInput(taskId, &Task_ClearBoard, NO_DELAY, A_BUTTON | B_BUTTON);
         }
         else if (gTasks[taskId].tCoins == MAX_COINS)
         {
             Menu_DrawStdWindowFrame(0, 14, 29, 19);
             Menu_PrintText(Roulette_Text_CoinCaseIsFull, 1, 15);
-            StartTaskAfterDelayOrInput(taskId, sub_8115734, NO_DELAY, A_BUTTON | B_BUTTON);
+            StartTaskAfterDelayOrInput(taskId, Task_AskKeepPlaying, NO_DELAY, A_BUTTON | B_BUTTON);
         }
         else
         {
-            gTasks[taskId].func = sub_8115734;
+            gTasks[taskId].func = Task_AskKeepPlaying;
         }
     }
     else
@@ -1888,7 +1888,7 @@ void sub_8116880(u8 taskId)
     }
 }
 
-void dp01t_12_3_battle_menu(u8 taskId)
+static void Task_ClearBoard(u8 taskId)
 {
     u8 i = 0;
     gTasks[taskId].tBallNum = 0;
@@ -1903,15 +1903,15 @@ void dp01t_12_3_battle_menu(u8 taskId)
     {
         Menu_DrawStdWindowFrame(0, 14, 29, 19);
         Menu_PrintText(Roulette_Text_CoinCaseIsFull, 1, 15);
-        StartTaskAfterDelayOrInput(taskId, sub_8115734, NO_DELAY, A_BUTTON | B_BUTTON);
+        StartTaskAfterDelayOrInput(taskId, Task_AskKeepPlaying, NO_DELAY, A_BUTTON | B_BUTTON);
     }
     else
     {
-        gTasks[taskId].func = sub_8115734;
+        gTasks[taskId].func = Task_AskKeepPlaying;
     }
 }
 
-void sub_8116AB0(u8 taskId)
+static void ExitRoulette(u8 taskId)
 {
     RouletteFlash_Stop((&sRoulette->flashUtil), 0xffff);
     RouletteFlash_Reset((&sRoulette->flashUtil));
@@ -1921,10 +1921,10 @@ void sub_8116AB0(u8 taskId)
     else
         gSpecialVar_0x8004 = FALSE;
     BeginHardwarePaletteFade(255, 0, 0, 16, 0);
-    gTasks[taskId].func = sub_8116B40;
+    gTasks[taskId].func = Task_ExitRoulette;
 }
 
-void sub_8116B40(u8 taskId) // end roulette ?
+static void Task_ExitRoulette(u8 taskId) // end roulette ?
 {
     if (UpdatePaletteFade() == 0)
     {
@@ -2250,7 +2250,7 @@ s16 MathUtil_Inv16(s16 y)
     return x / y;
 }
 
-void sub_81174F8(u8 taskId)
+static void Task_ShowMinBetYesNo(u8 taskId)
 {
     DisplayYesNoMenu(20, 8, 1);
     sub_814AAF8(RGB(30, 12, 11));
@@ -2262,12 +2262,12 @@ static void Task_FadeToRouletteGame(u8 taskId)
     if (!gPaletteFade.active)
     {
         SetVBlankCallback(NULL);
-        SetMainCallback2(sub_8115384);
+        SetMainCallback2(CB2_LoadRoulette);
         DestroyTask(taskId);
     }
 }
 
-void sub_811755C(u8 taskId)
+static void Task_AcceptMinBet(u8 taskId)
 {
     Menu_EraseWindowRect(20, 8, 26, 13);
     Menu_EraseScreen();
@@ -2277,7 +2277,7 @@ void sub_811755C(u8 taskId)
     gTasks[taskId].func = Task_FadeToRouletteGame;
 }
 
-void sub_81175C0(u8 taskId)
+static void Task_DeclineMinBet(u8 taskId)
 {
 #if DEBUG
     unk_203955C[0] = 0;
@@ -2287,7 +2287,7 @@ void sub_81175C0(u8 taskId)
     DestroyTask(taskId);
 }
 
-void sub_81175DC(u8 taskId)
+static void Task_NotEnoughForMinBet(u8 taskId)
 {
     gTasks[taskId].data[0]++;
     if (!JOY_NEW(A_BUTTON | B_BUTTON) && gTasks[taskId].data[0] < 61)
@@ -2298,17 +2298,17 @@ void sub_81175DC(u8 taskId)
     DestroyTask(taskId);
 }
 
-void sub_8117630(u8 taskId)
+static void Task_PrintMinBet(u8 taskId)
 {
     u32 minBet = sTableMinBets[GET_MIN_BET_ID(gSpecialVar_0x8004)];
     ConvertIntToDecimalStringN(gStringVar1, minBet, STR_CONV_MODE_LEADING_ZEROS, 1);
     StringExpandPlaceholders(gStringVar4, Roulette_Text_PlayMinimumWagerIsX);
     Menu_DrawStdWindowFrame(0, 14, 29, 19);
     Menu_PrintText(gStringVar4, 1, 15);
-    gTasks[taskId].func = sub_81174F8;
+    gTasks[taskId].func = Task_ShowMinBetYesNo;
 }
 
-void Task_Roulette_0(u8 taskId)
+static void Task_PrintRouletteEntryMsg(u8 taskId)
 {
     s32 minBet;
     ConvertIntToDecimalStringN(gStringVar1, gTasks[taskId].tCoins, STR_CONV_MODE_RIGHT_ALIGN, 4);
@@ -2323,14 +2323,14 @@ void Task_Roulette_0(u8 taskId)
         {
             Menu_DrawStdWindowFrame(0, 14, 29, 19);
             Menu_PrintText(Roulette_Text_SpecialRateTable, 1, 15);
-            StartTaskAfterDelayOrInput(taskId , sub_8117630, NO_DELAY, A_BUTTON | B_BUTTON);
+            StartTaskAfterDelayOrInput(taskId , Task_PrintMinBet, NO_DELAY, A_BUTTON | B_BUTTON);
         }
         else
         {
             StringExpandPlaceholders(gStringVar4, Roulette_Text_PlayMinimumWagerIsX);
             Menu_DrawStdWindowFrame(0, 14, 29, 19);
             Menu_PrintText(gStringVar4, 1, 15);
-            gTasks[taskId].func = sub_81174F8;
+            gTasks[taskId].func = Task_ShowMinBetYesNo;
         }
     }
     else
@@ -2338,7 +2338,7 @@ void Task_Roulette_0(u8 taskId)
         StringExpandPlaceholders(gStringVar4, Roulette_Text_NotEnoughCoins);
         Menu_DrawStdWindowFrame(0, 14, 29, 19);
         Menu_PrintText(gStringVar4, 1, 15);
-        gTasks[taskId].func = sub_81175DC;
+        gTasks[taskId].func = Task_NotEnoughForMinBet;
         gTasks[taskId].tCoins = 0;
         gTasks[taskId].data[0] = 0;
     }
@@ -2417,7 +2417,7 @@ void debug_sub_812CDE4(u8 taskId)
     else if (JOY_NEW(START_BUTTON))
     {
         gSaveBlock1.coins = gTasks[taskId].data[13];
-        gTasks[taskId].func = Task_Roulette_0;
+        gTasks[taskId].func = Task_PrintRouletteEntryMsg;
         ConvertIntToDecimalStringN(gStringVar1, gTasks[taskId].data[13], 1, 4);
 #if (ENGLISH && REVISION == 0)
         StringExpandPlaceholders(gStringVar4, coinText);
@@ -2431,7 +2431,7 @@ void debug_sub_812CDE4(u8 taskId)
     else if (JOY_NEW(SELECT_BUTTON))
     {
         gSaveBlock1.coins = gTasks[taskId].data[13];
-        gTasks[taskId].func = Task_Roulette_0;
+        gTasks[taskId].func = Task_PrintRouletteEntryMsg;
         ConvertIntToDecimalStringN(gStringVar1, gTasks[taskId].data[13], 1, 4);
 #if (ENGLISH && REVISION == 0)
         StringExpandPlaceholders(gStringVar4, coinText);
@@ -2477,7 +2477,7 @@ void PlayRoulette(void)
 	    return;
     }
 #endif
-    taskId = CreateTask(Task_Roulette_0, 0);
+    taskId = CreateTask(Task_PrintRouletteEntryMsg, 0);
     gTasks[taskId].tCoins = gSaveBlock1.coins;
 }
 
@@ -2546,7 +2546,7 @@ static void SpriteCB_Taillow_PickUpBall(struct Sprite *sprite);
 static void SpriteCB_Taillow_FlyIn(struct Sprite *sprite);
 static void SpriteCB_TaillowShadow_FlyIn(struct Sprite *sprite);
 static void SpriteCB_Taillow(struct Sprite *sprite);
-void sub_8118F8C(struct Sprite *sprite);
+static void SpriteCB_RollBall_Slow(struct Sprite *sprite);
 
 #if DEBUG
 extern u8 unk_2039560;
@@ -4410,7 +4410,7 @@ static void SpriteCB_RollBall_TryLand(struct Sprite *sprite)
 
 #undef sStillStuck
 
-void sub_8118F8C(struct Sprite *sprite)
+static void SpriteCB_RollBall_Slow(struct Sprite *sprite)
 {
     UpdateBallPos(sprite);
     if (!(sRoulette->ballAngleSpeed > 0.5f))
@@ -4457,7 +4457,7 @@ static void SpriteCB_RollBall_Medium(struct Sprite *sprite)
         sprite->animBeginning = TRUE;
         sprite->animEnded     = FALSE;
         sprite->sState = 3;
-        sprite->callback      = sub_8118F8C;
+        sprite->callback      = SpriteCB_RollBall_Slow;
     }
 }
 
