@@ -5,10 +5,10 @@ AncientTomb_MapScripts:: @ 815EFBE
 	.byte 0
 
 AncientTomb_OnResume:: @ 815EFCE
-	call_if_set FLAG_SYS_CTRL_OBJ_DELETE, AncientTomb_EventScript_TryRemoveRegisteel
+	call_if_set FLAG_SYS_CTRL_OBJ_DELETE, AncientTomb_EventScript_RemoveRegisteel
 	end
 
-AncientTomb_EventScript_TryRemoveRegisteel:: @ 815EFD8
+AncientTomb_EventScript_RemoveRegisteel:: @ 815EFD8
 	removeobject VAR_LAST_TALKED
 	return
 
