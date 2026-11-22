@@ -44,12 +44,12 @@ SlateportCity_OceanicMuseum_2F_EventScript_CaptStern:: @ 8155CE6
 	msgbox SlateportCity_OceanicMuseum_2F_Text_MeddlingKid, MSGBOX_DEFAULT
 	closemessage
 	delay 35
-	addobject 2
-	applymovement 2, SlateportCity_OceanicMuseum_2F_Movement_EvilLeaderEnter
+	addobject LOCALID_OCEANIC_MUSEUM_2F_EVIL_LEADER
+	applymovement LOCALID_OCEANIC_MUSEUM_2F_EVIL_LEADER, SlateportCity_OceanicMuseum_2F_Movement_EvilLeaderEnter
 	applymovement LOCALID_OCEANIC_MUSEUM_2F_GRUNT_2, SlateportCity_OceanicMuseum_2F_Movement_GruntMoveForEvilLeader
 	waitmovement LOCALID_NONE
 	msgbox SlateportCity_OceanicMuseum_2F_Text_CameToSeeWhatsTakingSoLong, MSGBOX_DEFAULT
-	applywaitmovement 2, SlateportCity_OceanicMuseum_2F_Movement_EvilLeaderApproachPlayer
+	applywaitmovement LOCALID_OCEANIC_MUSEUM_2F_EVIL_LEADER, SlateportCity_OceanicMuseum_2F_Movement_EvilLeaderApproachPlayer
 	.ifdef SAPPHIRE
 	msgbox SlateportCity_OceanicMuseum_2F_Text_ArchieWarning, MSGBOX_DEFAULT
 	.else
@@ -57,7 +57,7 @@ SlateportCity_OceanicMuseum_2F_EventScript_CaptStern:: @ 8155CE6
 	.endif
 	closemessage
 	fadescreen FADE_TO_BLACK
-	removeobject 2
+	removeobject LOCALID_OCEANIC_MUSEUM_2F_EVIL_LEADER
 	removeobject LOCALID_OCEANIC_MUSEUM_2F_GRUNT_1
 	removeobject LOCALID_OCEANIC_MUSEUM_2F_GRUNT_2
 	fadescreen FADE_FROM_BLACK
@@ -69,7 +69,7 @@ SlateportCity_OceanicMuseum_2F_EventScript_CaptStern:: @ 8155CE6
 	call Common_EventScript_PlayerHandedOverTheItem
 	msgbox SlateportCity_OceanicMuseum_2F_Text_SternIveGotToGo, MSGBOX_DEFAULT
 	closemessage
-	applywaitmovement LOCALID_OCEANIC_MUSEUM_2F_CAPT_STERN, SlateportCity_OceanicMuseum_2F_EventScript_SternLeave
+	applywaitmovement LOCALID_OCEANIC_MUSEUM_2F_CAPT_STERN, SlateportCity_OceanicMuseum_2F_Movement_SternLeave
 	playse SE_EXIT
 	removeobject LOCALID_OCEANIC_MUSEUM_2F_CAPT_STERN
 	setflag FLAG_HIDE_EVIL_TEAM_ROUTE110
@@ -109,7 +109,7 @@ SlateportCity_OceanicMuseum_2F_Movement_PlayerApproachGruntWest:: @ 8155E92
 	walk_in_place_faster_left
 	step_end
 
-SlateportCity_OceanicMuseum_2F_EventScript_SternLeave:: @ 8155E98
+SlateportCity_OceanicMuseum_2F_Movement_SternLeave:: @ 8155E98
 	walk_up
 	walk_left
 	walk_left
