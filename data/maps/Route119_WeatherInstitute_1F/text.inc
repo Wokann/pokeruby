@@ -43,7 +43,7 @@ Route119_WeatherInstitute_1F_Text_ProfStudyingRain:: @ 819ED6B
 	.string "And thus, the PROFESSOR is studying\n"
 	.string "if the rain can be put to good use.$"
 
-Route119_WeatherInstitute_1F_Text_19EE25:: @ 819EE25
+Route119_WeatherInstitute_1F_Text_WhatWasEvilTeamUpTo:: @ 819EE25
 	.string "Hello!\n"
 	.string "We've been saved by your actions!\p"
 	.string "What I don't understand is what on\n"

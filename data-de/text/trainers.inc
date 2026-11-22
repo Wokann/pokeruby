@@ -2168,18 +2168,18 @@ Route119_Text_HideoPostBattle:: @ 81BEE66
 	.string "Dahinter steckt keine tiefere\n"
 	.string "Bedeutung.$"
 
-Route119_Text_1BEED0:: @ 81BEED0
+Route119_Text_EugeneIntro:: @ 81BEED0
 	.string "Du hast mich angesprochen...\n"
 	.string "Also willst du mit mir kämpfen!\p"
 	.string "Sicher! Ich will das POKéMON einsetzen,\n"
 	.string "das ich gefangen habe, als ich SURFER\l"
 	.string "einsetzte.$"
 
-Route119_Text_1BEF37:: @ 81BEF37
+Route119_Text_EugeneDefeat:: @ 81BEF37
 	.string "Ich habe keine Ahnung, was verlangt\n"
 	.string "wird, um zu gewinnen.$"
 
-Route119_Text_1BEF67:: @ 81BEF67
+Route119_Text_EugenePostBattle:: @ 81BEF67
 	.string "Nutze ein POKéMON als SURFER...\p"
 	.string "Dann angle von seinem Rücken aus...\p"
 	.string "Ein äußerst angenehmer Zeitvertreib!$"

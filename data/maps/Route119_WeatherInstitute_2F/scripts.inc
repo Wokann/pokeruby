@@ -4,16 +4,16 @@ Route119_WeatherInstitute_2F_MapScripts:: @ 8163CC2
 
 Route119_WeatherInstitute_2F_OnTransition:: @ 8163CC8
 	call Common_EventScript_SetupEvilTeamGfxIds
-	call_if_eq VAR_WEATHER_INSTITUTE_STATE, 0, Route119_WeatherInstitute_2F_EventScript_163CE4
-	call_if_eq VAR_WEATHER_INSTITUTE_STATE, 1, Route119_WeatherInstitute_2F_EventScript_163CF0
+	call_if_eq VAR_WEATHER_INSTITUTE_STATE, 0, Route119_WeatherInstitute_2F_EventScript_SetScientistPosEvilTeamHere
+	call_if_eq VAR_WEATHER_INSTITUTE_STATE, 1, Route119_WeatherInstitute_2F_EventScript_SetScientistPosEvilTeamGone
 	end
 
-Route119_WeatherInstitute_2F_EventScript_163CE4:: @ 8163CE4
+Route119_WeatherInstitute_2F_EventScript_SetScientistPosEvilTeamHere:: @ 8163CE4
 	setobjectxyperm LOCALID_WEATHER_INSTITUTE_2F_SCIENTIST, 1, 6
 	setobjectmovementtype LOCALID_WEATHER_INSTITUTE_2F_SCIENTIST, MOVEMENT_TYPE_FACE_RIGHT
 	return
 
-Route119_WeatherInstitute_2F_EventScript_163CF0:: @ 8163CF0
+Route119_WeatherInstitute_2F_EventScript_SetScientistPosEvilTeamGone:: @ 8163CF0
 	setobjectxyperm LOCALID_WEATHER_INSTITUTE_2F_SCIENTIST, 4, 6
 	setobjectmovementtype LOCALID_WEATHER_INSTITUTE_2F_SCIENTIST, MOVEMENT_TYPE_FACE_RIGHT
 	return
@@ -28,13 +28,13 @@ Route119_WeatherInstitute_2F_EventScript_Grunt3:: @ 8163D13
 	msgbox Route119_WeatherInstitute_2F_Text_Grunt3PostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route119_WeatherInstitute_2F_EventScript_163D2A:: @ 8163D2A
-	trainerbattle_single TRAINER_WEATHER_INSTITUTE_GRUNT_5, Route119_WeatherInstitute_2F_Text_19F042, Route119_WeatherInstitute_2F_Text_19F0F4, Route119_WeatherInstitute_2F_EventScript_163D45
-	msgbox Route119_WeatherInstitute_2F_Text_19F11B, MSGBOX_AUTOCLOSE
+Route119_WeatherInstitute_2F_EventScript_Admin:: @ 8163D2A
+	trainerbattle_single TRAINER_WEATHER_INSTITUTE_ADMIN, Route119_WeatherInstitute_2F_Text_AdminIntro, Route119_WeatherInstitute_2F_Text_AdminDefeat, Route119_WeatherInstitute_2F_EventScript_AdminDefeated
+	msgbox Route119_WeatherInstitute_2F_Text_AdminPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route119_WeatherInstitute_2F_EventScript_163D45:: @ 8163D45
-	msgbox Route119_WeatherInstitute_2F_Text_19F11B, MSGBOX_DEFAULT
+Route119_WeatherInstitute_2F_EventScript_AdminDefeated:: @ 8163D45
+	msgbox Route119_WeatherInstitute_2F_Text_AdminPostBattle, MSGBOX_DEFAULT
 	closemessage
 	setvar VAR_WEATHER_INSTITUTE_STATE, 1
 	clearflag FLAG_HIDE_WEATHER_INSTITUTE_2F_WORKERS

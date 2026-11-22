@@ -2118,17 +2118,17 @@ Route119_Text_HideoPostBattle:: @ 81BEE66
 	.string "There is no deep, hidden meaning\n"
 	.string "to that.$"
 
-Route119_Text_1BEED0:: @ 81BEED0
+Route119_Text_EugeneIntro:: @ 81BEED0
 	.string "You spoke to me...\n"
 	.string "So you want to challenge me!\p"
 	.string "Sure! I'll try out the POKéMON I caught\n"
 	.string "while SURFING!$"
 
-Route119_Text_1BEF37:: @ 81BEF37
+Route119_Text_EugeneDefeat:: @ 81BEF37
 	.string "I don't have a clue about what it\n"
 	.string "takes to win.$"
 
-Route119_Text_1BEF67:: @ 81BEF67
+Route119_Text_EugenePostBattle:: @ 81BEF67
 	.string "Go for a SURF on my POKéMON...\p"
 	.string "Then fish off its back...\p"
 	.string "It's an indescribably luxuriant moment!$"
