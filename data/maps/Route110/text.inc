@@ -1,4 +1,4 @@
-Route110_Text_16E6C0:: @ 816E6C0
+Route110_Text_WeCantTalkAboutEvilTeamActivities:: @ 816E6C0
 	.string "TEAM {EVIL_TEAM}'s activities must be kept\n"
 	.string "secret for now.$"
 
@@ -6,11 +6,11 @@ Route110_Text_KickUpARuckus:: @ 816E6F2
 	.string "I want to get going to SLATEPORT and\n"
 	.string "kick up a ruckus!$"
 
-Route110_Text_16E729:: @ 816E729
+Route110_Text_MyFirstJobInEvilTeam:: @ 816E729
 	.string "This is my first job after joining\n"
 	.string "TEAM {EVIL_TEAM}. I've got the shakes!$"
 
-Route110_Text_16E76A:: @ 816E76A
+Route110_Text_EvilTeamActionsBringSmiles:: @ 816E76A
 	.string "TEAM {EVIL_TEAM}'s actions will put a smile\n"
 	.string "on everyone's face!$"
 
@@ -175,7 +175,7 @@ Route110_Text_SlateportCitySign:: @ 816F381
 Route110_Text_CyclingRoadSign:: @ 816F39C
 	.string "SEASIDE CYCLING ROAD$"
 
-Route110_Text_16F3B1:: @ 816F3B1
+Route110_Text_EvilTeamRules:: @ 816F3B1
 	.string "“TEAM {EVIL_TEAM} RULEZ!”\p"
 	.string "Somebody scribbled that on the sign...$"
 

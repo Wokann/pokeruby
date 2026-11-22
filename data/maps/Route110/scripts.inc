@@ -28,15 +28,15 @@ Route110_EventScript_BeginCylcingRoadChallenge:: @ 814F93D
 	setvar VAR_CYCLING_CHALLENGE_STATE, 2
 	return
 
-Route110_EventScript_14F946:: @ 814F946
+Route110_EventScript_EvilTeamGrunt1:: @ 814F946
 	lock
 	faceplayer
-	msgbox Route110_Text_16E6C0, MSGBOX_DEFAULT
+	msgbox Route110_Text_WeCantTalkAboutEvilTeamActivities, MSGBOX_DEFAULT
 	applywaitmovement VAR_LAST_TALKED, Common_Movement_FaceOriginalDirection
 	release
 	end
 
-Route110_EventScript_14F95C:: @ 814F95C
+Route110_EventScript_EvilTeamGrunt2:: @ 814F95C
 	lock
 	faceplayer
 	msgbox Route110_Text_KickUpARuckus, MSGBOX_DEFAULT
@@ -44,18 +44,18 @@ Route110_EventScript_14F95C:: @ 814F95C
 	release
 	end
 
-Route110_EventScript_14F972:: @ 814F972
+Route110_EventScript_EvilTeamGrunt3:: @ 814F972
 	lock
 	faceplayer
-	msgbox Route110_Text_16E729, MSGBOX_DEFAULT
+	msgbox Route110_Text_MyFirstJobInEvilTeam, MSGBOX_DEFAULT
 	applywaitmovement VAR_LAST_TALKED, Common_Movement_FaceOriginalDirection
 	release
 	end
 
-Route110_EventScript_14F988:: @ 814F988
+Route110_EventScript_EvilTeamGrunt4:: @ 814F988
 	lock
 	faceplayer
-	msgbox Route110_Text_16E76A, MSGBOX_DEFAULT
+	msgbox Route110_Text_EvilTeamActionsBringSmiles, MSGBOX_DEFAULT
 	applywaitmovement VAR_LAST_TALKED, Common_Movement_FaceOriginalDirection
 	release
 	end
@@ -97,7 +97,7 @@ Route110_EventScript_CyclingRoadSign:: @ 814F9E6
 	end
 
 Route110_EventScript_VandalizedSign:: @ 814F9EF
-	msgbox Route110_Text_16F3B1, MSGBOX_SIGN
+	msgbox Route110_Text_EvilTeamRules, MSGBOX_SIGN
 	end
 
 Route110_EventScript_Route103Sign:: @ 814F9F8

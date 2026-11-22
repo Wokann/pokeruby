@@ -383,7 +383,7 @@ Route110_TrickHouseEntrance_EventScript_GotReward:: @ 8161502
 
 Route110_TrickHouseEntrance_EventScript_MechadollReward:: @ 8161518
 	applywaitmovement LOCALID_TRICK_MASTER, Common_Movement_FacePlayer
-	msgbox Route110_TrickHouseEntrance_Text_MechadollWhichTent, MSGBOX_DEFAULT
+	msgbox Route110_TrickHouseEntrance_Text_MechadollTakeRewardToFollow, MSGBOX_DEFAULT
 	.ifdef SAPPHIRE
 	givedecoration DECOR_BLUE_TENT
 	.else
