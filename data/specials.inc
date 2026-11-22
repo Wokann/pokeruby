@@ -29,7 +29,7 @@ gSpecials::
 	def_special ToggleCurSecretBaseRegistry
 	def_special ShowSecretBaseDecorationMenu
 	def_special ShowSecretBaseRegistryMenu
-	def_special sub_80BCE1C
+	def_special PrepSecretBaseBattle
 	def_special GetSecretBaseOwnerAndState
 	def_special InitSecretBaseDecorationSprites
 	def_special SetDecoration

@@ -609,7 +609,7 @@ SecretBase_EventScript_Trainer9PostBattle:: @ 81A3501
 	end
 
 SecretBase_EventScript_BattleTrainer:: @ 81A350A
-	special sub_80BCE1C
+	special PrepSecretBaseBattle
 	setvar VAR_0x8004, SPECIAL_BATTLE_SECRET_BASE
 	setvar VAR_0x8005, 0
 	special DoSpecialTrainerBattle
