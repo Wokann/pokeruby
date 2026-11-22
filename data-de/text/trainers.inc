@@ -1562,15 +1562,15 @@ Route115_Text_CyndyPostRematch:: @ 81BCDEF
 	.string "Freude an dem Kampf. Wahrscheinlich\l"
 	.string "weil ich die POKéMON liebe.$"
 
-UnknownString_81BCE47: @ 81BCE47
+Route115_Text_HectorSapphireIntro: @ 81BCE47
 	.string "Ich habe ein seltenes POKéMON.\n"
 	.string "Möchtest du das mal sehen?$"
 
-UnknownString_81BCE7D: @ 81BCE7D
+Route115_Text_HectorSapphireDefeat: @ 81BCE7D
 	.string "Du...\n"
 	.string "Du willst mein POKéMON haben, oder?$"
 
-UnknownString_81BCEA4: @ 81BCEA4
+Route115_Text_HectorSapphirePostBattle: @ 81BCEA4
 	.string "Ich habe ein seltenes POKéMON. Das\n"
 	.string "reicht mir, um zufrieden zu sein.$"
 
