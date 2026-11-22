@@ -79,7 +79,7 @@ static const u32 sLatias_Gfx[] = INCBIN_U32("graphics/intro/scene_2/latias.4bpp.
 static void SpriteCB_MovingScenery(struct Sprite *sprite);
 static void SpriteCB_Player(struct Sprite *sprite);
 static void SpriteCB_Bicycle(struct Sprite *sprite);
-void nullsub_83(struct Sprite *sprite);
+void SpriteCB_LatiLeftHalf(struct Sprite *sprite);
 static void Task_BicycleBgAnimation(u8 taskId);
 
 static const struct SpriteTemplate sSpriteTemplate_MovingScenery =
@@ -519,7 +519,7 @@ static const struct SpriteTemplate sSpriteTemplate_MayBicycle =
     .callback = SpriteCB_Bicycle
 };
 
-const struct OamData gOamData_8416D5C =
+const struct OamData gOamData_Lati =
 {
     .y = DISPLAY_HEIGHT,
     .shape = SPRITE_SHAPE(64x64),
@@ -527,41 +527,41 @@ const struct OamData gOamData_8416D5C =
     .priority = 1
 };
 
-const union AnimCmd gSpriteAnim_8416D64[] = {
+const union AnimCmd gAnim_LatiLeft[] = {
     ANIMCMD_FRAME(  0, 16),
     ANIMCMD_END
 };
 
-const union AnimCmd gSpriteAnim_8416D6C[] = {
+const union AnimCmd gAnim_LatiRight[] = {
     ANIMCMD_FRAME( 64, 16),
     ANIMCMD_END
 };
 
-const union AnimCmd *const gSpriteAnimTable_8416D74[] = {
-    gSpriteAnim_8416D64,
-    gSpriteAnim_8416D6C
+const union AnimCmd *const gAnims_Lati[] = {
+    gAnim_LatiLeft,
+    gAnim_LatiRight
 };
 
-const struct SpriteTemplate gSpriteTemplate_8416D7C =
+const struct SpriteTemplate gSpriteTemplate_IntroLatios =
 {
     .tileTag = TAG_LATIOS,
     .paletteTag = TAG_LATIOS,
-    .oam = &gOamData_8416D5C,
-    .anims = gSpriteAnimTable_8416D74,
+    .oam = &gOamData_Lati,
+    .anims = gAnims_Lati,
     .images = NULL,
     .affineAnims = gDummySpriteAffineAnimTable,
-    .callback = nullsub_83
+    .callback = SpriteCB_LatiLeftHalf
 };
 
-const struct SpriteTemplate gSpriteTemplate_8416D94 =
+const struct SpriteTemplate gSpriteTemplate_IntroLatias =
 {
     .tileTag = TAG_LATIAS,
     .paletteTag = TAG_LATIAS,
-    .oam = &gOamData_8416D5C,
-    .anims = gSpriteAnimTable_8416D74,
+    .oam = &gOamData_Lati,
+    .anims = gAnims_Lati,
     .images = NULL,
     .affineAnims = gDummySpriteAffineAnimTable,
-    .callback = nullsub_83
+    .callback = SpriteCB_LatiLeftHalf
 };
 
 const struct CompressedSpriteSheet gSpriteSheet_CreditsBrendan[] =
@@ -591,12 +591,12 @@ const struct CompressedSpriteSheet gSpriteSheet_IntroBicycle[] =
     },
     {}
 };
-const struct CompressedSpriteSheet gIntro2LatiosSpriteSheet[] =
+const struct CompressedSpriteSheet gSpriteSheet_IntroLatios[] =
 {
     { .data = sLatios_Gfx, .size = 0x1000, .tag = TAG_LATIOS },
     {},
 };
-const struct CompressedSpriteSheet gIntro2LatiasSpriteSheet[] =
+const struct CompressedSpriteSheet gSpriteSheet_IntroLatias[] =
 {
     { .data = sLatias_Gfx, .size = 0x1000, .tag = TAG_LATIAS },
     {},
@@ -978,13 +978,13 @@ u8 CreateIntroMaySprite(s16 x, s16 y)
 
 #undef sPlayerSpriteId
 
-void nullsub_83(struct Sprite *sprite)
+void SpriteCB_LatiLeftHalf(struct Sprite *sprite)
 {
 }
 
 #define sLeftSpriteId data[0]
 
-void sub_81493C4(struct Sprite* sprite)
+void SpriteCB_LatiRightHalf(struct Sprite* sprite)
 {
     sprite->invisible = gSprites[sprite->sLeftSpriteId].invisible;
     sprite->y = gSprites[sprite->sLeftSpriteId].y;
@@ -992,23 +992,23 @@ void sub_81493C4(struct Sprite* sprite)
     sprite->y2 = gSprites[sprite->sLeftSpriteId].y2;
 }
 
-u8 intro_create_latios_sprite(s16 x, s16 y)
+u8 CreateIntroLatiosSprite(s16 x, s16 y)
 {
-    u8 leftSpriteId = CreateSprite(&gSpriteTemplate_8416D7C, x - 32, y, 2);
-    u8 rightSpriteId = CreateSprite(&gSpriteTemplate_8416D7C, x + 32, y, 2);
+    u8 leftSpriteId = CreateSprite(&gSpriteTemplate_IntroLatios, x - 32, y, 2);
+    u8 rightSpriteId = CreateSprite(&gSpriteTemplate_IntroLatios, x + 32, y, 2);
     gSprites[rightSpriteId].sLeftSpriteId = leftSpriteId;
     StartSpriteAnim(&gSprites[rightSpriteId], 1);
-    gSprites[rightSpriteId].callback = &sub_81493C4;
+    gSprites[rightSpriteId].callback = &SpriteCB_LatiRightHalf;
     return leftSpriteId;
 }
 
-u8 intro_create_latias_sprite(s16 x, s16 y)
+u8 CreateIntroLatiasSprite(s16 x, s16 y)
 {
-    u8 leftSpriteId = CreateSprite(&gSpriteTemplate_8416D94, x - 32, y, 2);
-    u8 rightSpriteId = CreateSprite(&gSpriteTemplate_8416D94, x + 32, y, 2);
+    u8 leftSpriteId = CreateSprite(&gSpriteTemplate_IntroLatias, x - 32, y, 2);
+    u8 rightSpriteId = CreateSprite(&gSpriteTemplate_IntroLatias, x + 32, y, 2);
     gSprites[rightSpriteId].sLeftSpriteId = leftSpriteId;
     StartSpriteAnim(&gSprites[rightSpriteId], 1);
-    gSprites[rightSpriteId].callback = &sub_81493C4;
+    gSprites[rightSpriteId].callback = &SpriteCB_LatiRightHalf;
     return leftSpriteId;
 }
 
