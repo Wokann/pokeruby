@@ -67,7 +67,7 @@ MossdeepCity_StevensHouse_EventScript_BeldumPokeball:: @ 815AA7C
 	msgbox MossdeepCity_StevensHouse_Text_TakeBallContainingBeldum, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, MossdeepCity_StevensHouse_EventScript_LeaveBeldum
 	getpartysize
-	goto_if_eq VAR_RESULT, PARTY_SIZE, MossdeepCity_StevensHouse_EventScript_GiveBeldum
+	goto_if_eq VAR_RESULT, PARTY_SIZE, MossdeepCity_StevensHouse_EventScript_NoRoomForBeldum
 	copyvar VAR_0x8004, VAR_RESULT
 	removeobject LOCALID_STEVENS_HOUSE_BALL
 	playfanfare MUS_OBTAIN_ITEM
@@ -83,7 +83,7 @@ MossdeepCity_StevensHouse_EventScript_BeldumPokeball:: @ 815AA7C
 	releaseall
 	end
 
-MossdeepCity_StevensHouse_EventScript_GiveBeldum:: @ 815AADC
+MossdeepCity_StevensHouse_EventScript_NoRoomForBeldum:: @ 815AADC
 	msgbox MossdeepCity_StevensHouse_Text_NoSpaceForAnotherMon, MSGBOX_DEFAULT
 	releaseall
 	end
