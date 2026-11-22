@@ -151,7 +151,7 @@
       "movement_range_y": 1,
       "trainer_type": "TRAINER_TYPE_NORMAL",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "Route124_EventScript_151E92",
+      "script": "Route124_EventScript_Rita",
       "flag": "0"
     },
     {
@@ -164,7 +164,7 @@
       "movement_range_y": 1,
       "trainer_type": "TRAINER_TYPE_NORMAL",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "Route124_EventScript_151ED8",
+      "script": "Route124_EventScript_Sam",
       "flag": "0"
     }
   ],

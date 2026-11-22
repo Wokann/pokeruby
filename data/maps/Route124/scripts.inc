@@ -42,26 +42,26 @@ Route124_EventScript_Chad:: @ 8151E7B
 	msgbox Route124_Text_ChadPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route124_EventScript_151E92:: @ 8151E92
-	trainerbattle_double TRAINER_RITA_AND_SAM_1, Route124_Text_1C0ABD, Route124_Text_1C0B36, Route124_Text_1C0BC8
+Route124_EventScript_Rita:: @ 8151E92
+	trainerbattle_double TRAINER_RITA_AND_SAM_1, Route124_Text_RitaIntro, Route124_Text_RitaDefeat, Route124_Text_RitaNotEnoughMons
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route124_EventScript_151EBD
-	msgbox Route124_Text_1C0B72, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Route124_EventScript_RematchRita
+	msgbox Route124_Text_RitaPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route124_EventScript_151EBD:: @ 8151EBD
-	trainerbattle_rematch_double TRAINER_RITA_AND_SAM_1, Route124_Text_1C0D1F, Route124_Text_1C0DB5, Route124_Text_1C0E5C
-	msgbox Route124_Text_1C0E06, MSGBOX_AUTOCLOSE
+Route124_EventScript_RematchRita:: @ 8151EBD
+	trainerbattle_rematch_double TRAINER_RITA_AND_SAM_1, Route124_Text_RitaRematchIntro, Route124_Text_RitaRematchDefeat, Route124_Text_RitaRematchNotEnoughMons
+	msgbox Route124_Text_RitaPostRematch, MSGBOX_AUTOCLOSE
 	end
 
-Route124_EventScript_151ED8:: @ 8151ED8
-	trainerbattle_double TRAINER_RITA_AND_SAM_1, Route124_Text_1C0C0E, Route124_Text_1C0C4F, Route124_Text_1C0CE0
+Route124_EventScript_Sam:: @ 8151ED8
+	trainerbattle_double TRAINER_RITA_AND_SAM_1, Route124_Text_SamIntro, Route124_Text_SamDefeat, Route124_Text_SamNotEnoughMons
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route124_EventScript_151F03
-	msgbox Route124_Text_1C0C7F, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Route124_EventScript_RematchSam
+	msgbox Route124_Text_SamPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route124_EventScript_151F03:: @ 8151F03
-	trainerbattle_rematch_double TRAINER_RITA_AND_SAM_1, Route124_Text_1C0EA2, Route124_Text_1C0EE5, Route124_Text_1C0F90
-	msgbox Route124_Text_1C0F19, MSGBOX_AUTOCLOSE
+Route124_EventScript_RematchSam:: @ 8151F03
+	trainerbattle_rematch_double TRAINER_RITA_AND_SAM_1, Route124_Text_SamRematchIntro, Route124_Text_SamRematchDefeat, Route124_Text_SamRematchNotEnoughMons
+	msgbox Route124_Text_SamPostRematch, MSGBOX_AUTOCLOSE
 	end
