@@ -21,9 +21,9 @@ Route105_EventScript_Luis:: @ 814F2D2
 	msgbox Route105_Text_LuisPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route105_EventScript_14F2E9:: @ 814F2E9
-	trainerbattle_single TRAINER_AUSTIN, Route105_Text_1B8CEE, Route105_Text_1B8D23
-	msgbox Route105_Text_1B8D45, MSGBOX_AUTOCLOSE
+Route105_EventScript_Austin:: @ 814F2E9
+	trainerbattle_single TRAINER_AUSTIN, Route105_Text_AustinIntro, Route105_Text_AustinDefeated
+	msgbox Route105_Text_AustinPostBattle, MSGBOX_AUTOCLOSE
 	end
 
 Route105_EventScript_Beverly:: @ 814F300
@@ -31,7 +31,7 @@ Route105_EventScript_Beverly:: @ 814F300
 	msgbox Route105_Text_PostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route105_EventScript_14F317:: @ 814F317
-	trainerbattle_single TRAINER_DAWN, Route105_Text_1B8E66, Route105_Text_1B8EA0
-	msgbox Route105_Text_1B8EBD, MSGBOX_AUTOCLOSE
+Route105_EventScript_Dawn:: @ 814F317
+	trainerbattle_single TRAINER_DAWN, Route105_Text_DawnIntro, Route105_Text_DawnDefeated
+	msgbox Route105_Text_DawnPostBattle, MSGBOX_AUTOCLOSE
 	end
