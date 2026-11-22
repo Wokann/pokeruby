@@ -20,7 +20,7 @@ BattleTower_Outside_EventScript_FerryAttendant:: @ 8160168
 	end
 
 BattleTower_Outside_EventScript_ChooseFerryDestination:: @ 816018E
-	multichoicedefault 21, 6, 53, 2, FALSE
+	multichoicedefault 21, 6, MULTI_SSTIDAL_BATTLE_TOWER, 2, FALSE
 	switch VAR_RESULT
 	case 0, BattleTower_Outside_EventScript_FerryToSlateport
 	case 1, BattleTower_Outside_EventScript_FerryToLilycove
@@ -63,8 +63,8 @@ BattleTower_Outside_EventScript_BoardFerry:: @ 8160232
 	closemessage
 	applywaitmovement VAR_LAST_TALKED, Common_Movement_WalkInPlaceFasterDown
 	delay 30
-	hideobjectat 5, MAP_BATTLE_TOWER_OUTSIDE
-	setvar VAR_0x8004, 4
+	hideobjectat LOCALID_TOWER_FERRY_ATTENDANT, MAP_BATTLE_TOWER_OUTSIDE
+	setvar VAR_0x8004, LOCALID_TOWER_SS_TIDAL
 	call Common_EventScript_FerryDepartIsland
 	return
 

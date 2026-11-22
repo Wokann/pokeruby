@@ -48,11 +48,11 @@ BattleTower_Lobby_EventScript_PlayerFaceNorth:: @ 81602F8
 	end
 
 BattleTower_Lobby_OnFrame:: @ 8160302
-	map_script_2 VAR_TEMP_0, 0, BattleTower_Lobby_EventScript_16032C
-	map_script_2 VAR_TEMP_0, 1, BattleTower_Lobby_EventScript_160330
-	map_script_2 VAR_TEMP_0, 2, BattleTower_Lobby_EventScript_160342
-	map_script_2 VAR_TEMP_0, 3, BattleTower_Lobby_EventScript_160419
-	map_script_2 VAR_TEMP_0, 4, BattleTower_Lobby_EventScript_16044B
+	map_script_2 VAR_TEMP_CHALLENGE_STATUS, 0, BattleTower_Lobby_EventScript_16032C
+	map_script_2 VAR_TEMP_CHALLENGE_STATUS, 1, BattleTower_Lobby_EventScript_160330
+	map_script_2 VAR_TEMP_CHALLENGE_STATUS, 2, BattleTower_Lobby_EventScript_160342
+	map_script_2 VAR_TEMP_CHALLENGE_STATUS, 3, BattleTower_Lobby_EventScript_160419
+	map_script_2 VAR_TEMP_CHALLENGE_STATUS, 4, BattleTower_Lobby_EventScript_16044B
 	.2byte 0
 
 BattleTower_Lobby_EventScript_16032C:: @ 816032C
@@ -64,7 +64,7 @@ BattleTower_Lobby_EventScript_160330:: @ 8160330
 	faceplayer
 	msgbox BattleTower_Lobby_Text_DidntSaveBeforeQuitting, MSGBOX_DEFAULT
 	closemessage
-	setvar VAR_TEMP_0, 5
+	setvar VAR_TEMP_CHALLENGE_STATUS, 5
 	release
 	end
 
@@ -121,7 +121,7 @@ BattleTower_Lobby_EventScript_1603AD:: @ 81603AD
 BattleTower_Lobby_EventScript_1603F8:: @ 81603F8
 	msgbox BattleTower_Lobby_Text_199FA9, MSGBOX_DEFAULT
 	closemessage
-	setvar VAR_TEMP_0, 5
+	setvar VAR_TEMP_CHALLENGE_STATUS, 5
 	release
 	end
 
@@ -129,7 +129,7 @@ BattleTower_Lobby_EventScript_160408:: @ 8160408
 	msgbox BattleTower_Lobby_Text_BagFullMakeRoom, MSGBOX_DEFAULT
 	waitmessage
 	closemessage
-	setvar VAR_TEMP_0, 5
+	setvar VAR_TEMP_CHALLENGE_STATUS, 5
 	release
 	end
 
@@ -148,7 +148,7 @@ BattleTower_Lobby_EventScript_160419:: @ 8160419
 	waitse
 	msgbox BattleTower_Lobby_Text_199FA9, MSGBOX_DEFAULT
 	closemessage
-	setvar VAR_TEMP_0, 5
+	setvar VAR_TEMP_CHALLENGE_STATUS, 5
 	release
 	end
 
@@ -167,14 +167,14 @@ BattleTower_Lobby_EventScript_16044B:: @ 816044B
 	setvar VAR_0x8004, 8
 	setvar VAR_0x8005, 0
 	special SetBattleTowerProperty
-	setvar VAR_TEMP_0, 5
+	setvar VAR_TEMP_CHALLENGE_STATUS, 5
 	special SavePlayerParty
 	special SetBattleTowerParty
 	msgbox BattleTower_Lobby_Text_DirectYouToBattleRoom, MSGBOX_DEFAULT
 	closemessage
 	call BattleTower_Lobby_EventScript_160664
 	warp MAP_BATTLE_TOWER_ELEVATOR, WARP_ID_NONE, 1, 6
-	setvar VAR_TEMP_0, 0
+	setvar VAR_TEMP_CHALLENGE_STATUS, 0
 	waitstate
 
 BattleTower_Lobby_EventScript_16049E:: @ 816049E
@@ -224,7 +224,7 @@ BattleTower_Lobby_EventScript_1604FA:: @ 81604FA
 BattleTower_Lobby_EventScript_160587:: @ 8160587
 	setvar VAR_0x8004, 5
 	special SetBattleTowerProperty
-	setvar VAR_TEMP_0, 0
+	setvar VAR_TEMP_CHALLENGE_STATUS, 0
 	setvar VAR_0x8004, 11
 	special SetBattleTowerProperty
 	setvar VAR_0x8004, 0
@@ -237,7 +237,7 @@ BattleTower_Lobby_EventScript_160587:: @ 8160587
 	closemessage
 	delay 2
 	call Common_EventScript_SaveGame
-	setvar VAR_TEMP_0, 5
+	setvar VAR_TEMP_CHALLENGE_STATUS, 5
 	erasebox 0, 0, 15, 10
 	goto_if_eq VAR_RESULT, FALSE, BattleTower_Lobby_EventScript_160642
 	incrementgamestat GAME_STAT_ENTERED_BATTLE_TOWER
@@ -248,7 +248,7 @@ BattleTower_Lobby_EventScript_160587:: @ 8160587
 	closemessage
 	call BattleTower_Lobby_EventScript_160664
 	warp MAP_BATTLE_TOWER_ELEVATOR, WARP_ID_NONE, 1, 6
-	setvar VAR_TEMP_0, 0
+	setvar VAR_TEMP_CHALLENGE_STATUS, 0
 	waitstate
 
 BattleTower_Lobby_EventScript_160600:: @ 8160600
