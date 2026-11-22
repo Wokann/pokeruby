@@ -1,4 +1,4 @@
-BattleTower_Outside_Text_199C6F:: @ 8199C6F
+BattleTower_Outside_Text_BattleTowerSign:: @ 8199C6F
 	.string "DUELLTURM\n"
 	.string "“Besiege alle und werde der beste\l"
 	.string "TRAINER!”$"

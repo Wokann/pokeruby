@@ -7,6 +7,12 @@
 #define FRONTIER_MAX_LEVEL_50 50
 #define FRONTIER_STAGES_PER_CHALLENGE 7
 
+// Script-visible results in VAR_TEMP_CHALLENGE_STATUS.
+#define CHALLENGE_STATUS_SAVING   1
+#define CHALLENGE_STATUS_PAUSED   4
+#define CHALLENGE_STATUS_WON      2
+#define CHALLENGE_STATUS_LOST     3
+
 enum
 {
     F_EV_SPREAD_HP         = 1 << 0,

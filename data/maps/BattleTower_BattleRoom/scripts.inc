@@ -3,14 +3,14 @@ BattleTower_BattleRoom_MapScripts:: @ 81608DB
 	.byte 0
 
 BattleTower_BattleRoom_OnFrame:: @ 81608E1
-	map_script_2 VAR_TEMP_0, 0, BattleTower_BattleRoom_EventScript_1608EB
+	map_script_2 VAR_TEMP_0, 0, BattleTower_BattleRoom_EventScript_EnterRoom
 	.2byte 0
 
-BattleTower_BattleRoom_EventScript_1608EB:: @ 81608EB
+BattleTower_BattleRoom_EventScript_EnterRoom:: @ 81608EB
 	setvar VAR_TEMP_0, 1
 	applywaitmovement LOCALID_PLAYER, BattleTower_BattleRoom_Movement_PlayerEnter
 
-BattleTower_BattleRoom_EventScript_1608FA:: @ 81608FA
+BattleTower_BattleRoom_EventScript_OpponentEnter:: @ 81608FA
 	special ChooseNextBattleTowerTrainer
 	addobject LOCALID_TOWER_BATTLE_OPPONENT
 	applywaitmovement LOCALID_TOWER_BATTLE_OPPONENT, BattleTower_BattleRoom_Movement_OpponentEnter
@@ -23,7 +23,7 @@ BattleTower_BattleRoom_EventScript_1608FA:: @ 81608FA
 	setvar VAR_0x8005, 0
 	special DoSpecialTrainerBattle
 	switch VAR_RESULT
-	case B_OUTCOME_WON, BattleTower_BattleRoom_EventScript_160961
+	case B_OUTCOME_WON, BattleTower_BattleRoom_EventScript_DefeatedOpponent
 	special LoadPlayerParty
 	setvar VAR_0x8004, 0
 	setvar VAR_0x8005, 5
@@ -35,11 +35,11 @@ BattleTower_BattleRoom_EventScript_1608FA:: @ 81608FA
 	warp MAP_BATTLE_TOWER_LOBBY, WARP_ID_NONE, 6, 6
 	waitstate
 
-BattleTower_BattleRoom_EventScript_160961:: @ 8160961
+BattleTower_BattleRoom_EventScript_DefeatedOpponent:: @ 8160961
 	setvar VAR_0x8004, 6
 	special SetBattleTowerProperty
 	switch VAR_RESULT
-	case FRONTIER_STAGES_PER_CHALLENGE + 1, BattleTower_BattleRoom_EventScript_160A56
+	case FRONTIER_STAGES_PER_CHALLENGE + 1, BattleTower_BattleRoom_EventScript_WarpToLobbyWon
 	applywaitmovement LOCALID_TOWER_BATTLE_OPPONENT, BattleTower_BattleRoom_Movement_OpponentExit
 	removeobject LOCALID_TOWER_BATTLE_OPPONENT
 	applywaitmovement LOCALID_TOWER_BATTLE_ATTENDANT_1, BattleTower_BattleRoom_Movement_AttendantApproachPlayer
@@ -52,34 +52,34 @@ BattleTower_BattleRoom_EventScript_160961:: @ 8160961
 	waitfanfare
 	special HealPlayerParty
 
-BattleTower_BattleRoom_EventScript_1609B2:: @ 81609B2
+BattleTower_BattleRoom_EventScript_AskReadyForOpponent:: @ 81609B2
 	msgbox BattleTower_BattleRoom_Text_ReadyForOpponent, MSGBOX_YESNO
 	switch VAR_RESULT
-	case NO, BattleTower_BattleRoom_EventScript_1609E0
+	case NO, BattleTower_BattleRoom_EventScript_AskPauseChallenge
 	case YES, BattleTower_BattleRoom_EventScript_ContinueChallenge
-	case MULTI_B_PRESSED, BattleTower_BattleRoom_EventScript_1609E0
+	case MULTI_B_PRESSED, BattleTower_BattleRoom_EventScript_AskPauseChallenge
 
-BattleTower_BattleRoom_EventScript_1609E0:: @ 81609E0
+BattleTower_BattleRoom_EventScript_AskPauseChallenge:: @ 81609E0
 	msgbox BattleTower_BattleRoom_Text_SaveAndQuitGame, MSGBOX_YESNO
 	switch VAR_RESULT
-	case NO, BattleTower_BattleRoom_EventScript_160A0E
-	case YES, BattleTower_BattleRoom_EventScript_160A94
-	case MULTI_B_PRESSED, BattleTower_BattleRoom_EventScript_160A0E
+	case NO, BattleTower_BattleRoom_EventScript_AskRetireChallenge
+	case YES, BattleTower_BattleRoom_EventScript_PauseChallenge
+	case MULTI_B_PRESSED, BattleTower_BattleRoom_EventScript_AskRetireChallenge
 
-BattleTower_BattleRoom_EventScript_160A0E:: @ 8160A0E
+BattleTower_BattleRoom_EventScript_AskRetireChallenge:: @ 8160A0E
 	msgbox BattleTower_BattleRoom_Text_CancelYourChallenge, MSGBOX_YESNO
 	switch VAR_RESULT
-	case NO, BattleTower_BattleRoom_EventScript_1609B2
+	case NO, BattleTower_BattleRoom_EventScript_AskReadyForOpponent
 	case YES, BattleTower_BattleRoom_EventScript_160AB1
-	case MULTI_B_PRESSED, BattleTower_BattleRoom_EventScript_1609B2
+	case MULTI_B_PRESSED, BattleTower_BattleRoom_EventScript_AskReadyForOpponent
 
 BattleTower_BattleRoom_EventScript_ContinueChallenge:: @ 8160A3C
 	closemessage
 	applywaitmovement LOCALID_PLAYER, BattleTower_BattleRoom_Movement_PlayerFaceBattle
 	applywaitmovement LOCALID_TOWER_BATTLE_ATTENDANT_1, BattleTower_BattleRoom_Movement_AttendantReturnToPos
-	goto BattleTower_BattleRoom_EventScript_1608FA
+	goto BattleTower_BattleRoom_EventScript_OpponentEnter
 
-BattleTower_BattleRoom_EventScript_160A56:: @ 8160A56
+BattleTower_BattleRoom_EventScript_WarpToLobbyWon:: @ 8160A56
 	special LoadPlayerParty
 	setvar VAR_0x8004, 0
 	setvar VAR_0x8005, 4
@@ -96,7 +96,7 @@ BattleTower_BattleRoom_EventScript_160A56:: @ 8160A56
 	warp MAP_BATTLE_TOWER_LOBBY, WARP_ID_NONE, 6, 6
 	waitstate
 
-BattleTower_BattleRoom_EventScript_160A94:: @ 8160A94
+BattleTower_BattleRoom_EventScript_PauseChallenge:: @ 8160A94
 	setvar VAR_0x8004, 2
 	special SaveBattleTowerProgress
 	message gText_SavingDontTurnOff

@@ -4,10 +4,10 @@ BattleTower_Elevator_MapScripts:: @ 81607CF
 	.byte 0
 
 BattleTower_Elevator_OnFrame:: @ 81607DA
-	map_script_2 VAR_TEMP_0, 0, BattleTower_Elevator_EventScript_1607E4
+	map_script_2 VAR_TEMP_0, 0, BattleTower_Elevator_EventScript_EnterElevator
 	.2byte 0
 
-BattleTower_Elevator_EventScript_1607E4:: @ 81607E4
+BattleTower_Elevator_EventScript_EnterElevator:: @ 81607E4
 	setvar VAR_TEMP_0, 1
 	applymovement LOCALID_TOWER_ELEVATOR_ATTENDANT, BattleTower_Elevator_Movement_AttendantEnter
 	applymovement LOCALID_PLAYER, BattleTower_Elevator_Movement_PlayerEnter
