@@ -426,15 +426,15 @@ Route106_Text_DouglasDefeated:: @ 81B917F
 Route106_Text_DouglasPostBattle:: @ 81B918A
 	.string "I wouldn't lose in a swim race...$"
 
-Route106_Text_1B91AC:: @ 81B91AC
+Route106_Text_NicoleIntro:: @ 81B91AC
 	.string "The sea is my backyard. I'm not going\n"
 	.string "to take it easy because you're a kid!$"
 
-Route106_Text_1B91F8:: @ 81B91F8
+Route106_Text_NicoleDefeated:: @ 81B91F8
 	.string "Did you take it easy on me by any\n"
 	.string "chance?$"
 
-Route106_Text_1B9222:: @ 81B9222
+Route106_Text_NicolePostBattle:: @ 81B9222
 	.string "Drifting along with the waves...\n"
 	.string "I love it! Why don't you give it a try?$"
 

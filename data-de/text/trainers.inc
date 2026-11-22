@@ -435,14 +435,14 @@ Route106_Text_DouglasDefeated:: @ 81B917F
 Route106_Text_DouglasPostBattle:: @ 81B918A
 	.string "Beim Wettschwimmen wäre ich der Sieger!$"
 
-Route106_Text_1B91AC:: @ 81B91AC
+Route106_Text_NicoleIntro:: @ 81B91AC
 	.string "Das Meer ist mein Garten. Ich werde es\n"
 	.string "dir nicht leicht machen, Kind!$"
 
-Route106_Text_1B91F8:: @ 81B91F8
+Route106_Text_NicoleDefeated:: @ 81B91F8
 	.string "Konntest du es mir nicht leicht machen?$"
 
-Route106_Text_1B9222:: @ 81B9222
+Route106_Text_NicolePostBattle:: @ 81B9222
 	.string "Sich auf den Wellen treiben lassen...\n"
 	.string "Ich liebe das! Versuch es doch auch mal!$"
 

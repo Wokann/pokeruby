@@ -10,9 +10,9 @@ Route106_EventScript_Douglas:: @ 814F338
 	msgbox Route106_Text_DouglasPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route106_EventScript_14F34F:: @ 814F34F
-	trainerbattle_single TRAINER_NICOLE, Route106_Text_1B91AC, Route106_Text_1B91F8
-	msgbox Route106_Text_1B9222, MSGBOX_AUTOCLOSE
+Route106_EventScript_Nicole:: @ 814F34F
+	trainerbattle_single TRAINER_NICOLE, Route106_Text_NicoleIntro, Route106_Text_NicoleDefeated
+	msgbox Route106_Text_NicolePostBattle, MSGBOX_AUTOCLOSE
 	end
 
 Route106_EventScript_Elliot:: @ 814F366
