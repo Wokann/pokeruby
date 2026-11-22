@@ -7,10 +7,10 @@ NewMauville_Inside_MapScripts:: @ 815E55F
 NewMauville_Inside_OnResume:: @ 815E56F
 	call_if_eq VAR_TEMP_1, 1, NewMauville_Inside_EventScript_SetBarrierStateBlueButton
 	call_if_eq VAR_TEMP_2, 1, NewMauville_Inside_EventScript_SetBarrierStateGreenButton
-	call_if_set FLAG_SYS_CTRL_OBJ_DELETE, NewMauville_Inside_EventScript_TryRemoveVoltorb
+	call_if_set FLAG_SYS_CTRL_OBJ_DELETE, NewMauville_Inside_EventScript_RemoveVoltorb
 	end
 
-NewMauville_Inside_EventScript_TryRemoveVoltorb:: @ 815E58F
+NewMauville_Inside_EventScript_RemoveVoltorb:: @ 815E58F
 	removeobject VAR_LAST_TALKED
 	return
 
