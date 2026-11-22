@@ -284,14 +284,14 @@ LilycoveCity_ContestLobby_EventScript_LinkContestReceptionist:: @ 8158B85
 	lockall
 	checkitem ITEM_CONTEST_PASS, 1
 	goto_if_eq VAR_RESULT, FALSE, LilycoveCity_ContestLobby_EventScript_RegistrationsFromFourNeedContestPass
-	goto_if_set FLAG_TEMP_2, LilycoveCity_ContestLobby_EventScript_158BAE
+	goto_if_set FLAG_TEMP_2, LilycoveCity_ContestLobby_EventScript_AskEnterLinkContestAgain
 	message ContestHall_Text_OnlyRegister4Players
 	waitmessage
 	setflag FLAG_TEMP_2
 	goto LilycoveCity_ContestLobby_EventScript_AskEnterLinkContest
 	end
 
-LilycoveCity_ContestLobby_EventScript_158BAE:: @ 8158BAE
+LilycoveCity_ContestLobby_EventScript_AskEnterLinkContestAgain:: @ 8158BAE
 	message LilycoveCity_ContestLobby_Text_EnterContest3
 	waitmessage
 	goto LilycoveCity_ContestLobby_EventScript_AskEnterLinkContest
@@ -302,7 +302,7 @@ LilycoveCity_ContestLobby_EventScript_RegistrationsFromFourNeedContestPass:: @ 8
 	releaseall
 	end
 
-LilycoveCity_ContestLobby_EventScript_158BC4:: @ 8158BC4
+LilycoveCity_ContestLobby_EventScript_SaveForLinkContest:: @ 8158BC4
 	msgbox LilycoveCity_ContestLobby_Text_ProgressWillBeSaved, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, LilycoveCity_ContestLobby_EventScript_CancelEnterLinkContest
 	call Common_EventScript_SaveGame
@@ -370,7 +370,7 @@ LilycoveCity_ContestLobby_EventScript_EnterMonForLinkContest:: @ 8158CC0
 	end
 
 LilycoveCity_ContestLobby_EventScript_ChooseLinkContestType:: @ 8158CEA
-	call_if_unset FLAG_TEMP_3, LilycoveCity_ContestLobby_EventScript_158BC4
+	call_if_unset FLAG_TEMP_3, LilycoveCity_ContestLobby_EventScript_SaveForLinkContest
 	message LilycoveCity_ContestLobby_Text_EnterWhichContest3
 	waitmessage
 	multichoice 0, 0, MULTI_CONTEST_TYPE, FALSE
@@ -439,10 +439,10 @@ LilycoveCity_ContestLobby_EventScript_StartLinkContest:: @ 8158DD1
 	messageautoscroll LilycoveCity_ContestLobby_Text_YourMonIsEntryNumX
 	waitmessage
 	addvar VAR_0x8004, -1
-	goto LilycoveCity_ContestLobby_EventScript_158DEE
+	goto LilycoveCity_ContestLobby_EventScript_EnterLinkContestHall
 	end
 
-LilycoveCity_ContestLobby_EventScript_158DEE:: @ 8158DEE
+LilycoveCity_ContestLobby_EventScript_EnterLinkContestHall:: @ 8158DEE
 	call LilycoveCity_ContestLobby_EventScript_LeadToLinkContestHall
 	setvar VAR_CONTEST_HALL_STATE, 1
 	special SetLinkContestPlayerGfx

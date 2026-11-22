@@ -4,7 +4,7 @@ LilycoveCity_CoveLilyMotel_1F_MapScripts:: @ 81582C4
 LilycoveCity_CoveLilyMotel_1F_EventScript_MotelOwner:: @ 81582C5
 	lockall
 	goto_if_set FLAG_SYS_GAME_CLEAR, LilycoveCity_CoveLilyMotel_1F_EventScript_GameClear
-	goto_if_set FLAG_BADGE07_GET, LilycoveCity_CoveLilyMotel_1F_EventScript_AquaHideoutBusted
+	goto_if_set FLAG_BADGE07_GET, LilycoveCity_CoveLilyMotel_1F_EventScript_EvilTeamHideoutBusted
 	msgbox LilycoveCity_CoveLilyMotel_1F_Text_GuestsDoubledByMascot, MSGBOX_DEFAULT
 	applywaitmovement LOCALID_MOTEL_OWNER, Common_Movement_FacePlayer
 	msgbox LilycoveCity_CoveLilyMotel_1F_Text_NoGuestsWithEvilTeam, MSGBOX_DEFAULT
@@ -13,7 +13,7 @@ LilycoveCity_CoveLilyMotel_1F_EventScript_MotelOwner:: @ 81582C5
 	releaseall
 	end
 
-LilycoveCity_CoveLilyMotel_1F_EventScript_AquaHideoutBusted:: @ 81582FF
+LilycoveCity_CoveLilyMotel_1F_EventScript_EvilTeamHideoutBusted:: @ 81582FF
 	msgbox LilycoveCity_CoveLilyMotel_1F_Text_MonFoundLostItem, MSGBOX_DEFAULT
 	applywaitmovement LOCALID_MOTEL_OWNER, Common_Movement_FacePlayer
 	msgbox LilycoveCity_CoveLilyMotel_1F_Text_HeardEvilTeamHideoutBusted, MSGBOX_DEFAULT
