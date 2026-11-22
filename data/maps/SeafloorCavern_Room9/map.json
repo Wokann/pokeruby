@@ -126,7 +126,7 @@
       "elevation": 3,
       "var": "VAR_SEAFLOOR_CAVERN_STATE",
       "var_value": "0",
-      "script": "SeafloorCavern_Room9_EventScript_15DAFA"
+      "script": "SeafloorCavern_Room9_EventScript_AwakenLegendary"
     }
   ],
   "bg_events": []

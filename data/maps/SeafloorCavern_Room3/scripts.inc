@@ -6,7 +6,7 @@ SeafloorCavern_Room3_MapScript1_15DAA2:: @ 815DAA2
 	call Common_EventScript_SetupEvilTeamGfxIds
 	end
 
-SeafloorCavern_Room3_EventScript_15DAA8:: @ 815DAA8
-	trainerbattle_single TRAINER_SEAFLOOR_CAVERN_GRUNT_3, SeafloorCavern_Room3_Text_1975DC, SeafloorCavern_Room3_Text_1976F3
-	msgbox SeafloorCavern_Room3_Text_197704, MSGBOX_AUTOCLOSE
+SeafloorCavern_Room3_EventScript_Admin:: @ 815DAA8
+	trainerbattle_single TRAINER_SEAFLOOR_CAVERN_ADMIN, SeafloorCavern_Room3_Text_AdminIntro, SeafloorCavern_Room3_Text_AdminDefeat
+	msgbox SeafloorCavern_Room3_Text_AdminPostBattle, MSGBOX_AUTOCLOSE
 	end
