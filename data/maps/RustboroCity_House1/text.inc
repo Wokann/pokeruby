@@ -6,7 +6,7 @@ RustboroCity_House1_Text_IllTradeIfYouWant:: @ 8184EBA
 	.string "If it's okay with you, want to trade\n"
 	.string "your {STR_VAR_1} for my {STR_VAR_2}?$"
 
-RustboroCity_House1_Text_PleaseBeGoodToMyPokemon:: @ 8184F6B
+RustboroCity_House1_Text_ThisIsSoExciting:: @ 8184F6B
 	.string "Eheheheh, ooh, this is so exciting!$"
 
 RustboroCity_House1_Text_ThatIsNoMon:: @ 8184F8F
