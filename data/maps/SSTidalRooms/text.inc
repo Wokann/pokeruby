@@ -16,13 +16,13 @@ SSTidalRooms_Text_ColtonPostBattle:: @ 8199630
 	.string "of POKéMON I'll get to see in the next\l"
 	.string "CONTEST. The anticipation of it thrills!$"
 
-SSTidalRooms_Text_1996A6:: @ 81996A6
+SSTidalRooms_Text_TuckerIntro:: @ 81996A6
 	.string "Are your friends strong?$"
 
-SSTidalRooms_Text_1996BF:: @ 81996BF
+SSTidalRooms_Text_TuckerDefeat:: @ 81996BF
 	.string "Your friends are, indeed, strong.$"
 
-SSTidalRooms_Text_1996E1:: @ 81996E1
+SSTidalRooms_Text_TuckerPostBattle:: @ 81996E1
 	.string "Friends need not be human.\n"
 	.string "For me, POKéMON are treasured friends!$"
 
@@ -83,16 +83,16 @@ SSTidalRooms_Text_GarretPostBattle:: @ 8199A10
 	.string "a yacht for me.\l"
 	.string "A yacht for me and POKéMON!$"
 
-SSTidalRooms_Text_199A62:: @ 8199A62
+SSTidalRooms_Text_AnetteIntro:: @ 8199A62
 	.string "Oh, you're such an adorable TRAINER.\n"
 	.string "Would you like to have tea?\l"
 	.string "Or would you rather battle?$"
 
-SSTidalRooms_Text_199ABF:: @ 8199ABF
+SSTidalRooms_Text_AnetteDefeat:: @ 8199ABF
 	.string "I see.\n"
 	.string "You're the active sort.$"
 
-SSTidalRooms_Text_199ADE:: @ 8199ADE
+SSTidalRooms_Text_AnettePostBattle:: @ 8199ADE
 	.string "A world cruise on a luxury liner has its\n"
 	.string "charms, I must say...\p"
 	.string "But, I will admit there is an appealing\n"
