@@ -26,7 +26,7 @@ MtPyre_Summit_EventScript_15D4D5:: @ 815D4D5
 
 MtPyre_Summit_EventScript_15D4E1:: @ 815D4E1
 	applywaitmovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterUp
-	applywaitmovement 2, Common_Movement_WalkInPlaceFasterDown
+	applywaitmovement LOCALID_MT_PYRE_SUMMIT_LEADER, Common_Movement_WalkInPlaceFasterDown
 	delay 50
 	call_if_eq VAR_0x8008, 0, MtPyre_Summit_EventScript_15D593
 	call_if_eq VAR_0x8008, 1, MtPyre_Summit_EventScript_15D59E
@@ -38,7 +38,7 @@ MtPyre_Summit_EventScript_15D4E1:: @ 815D4E1
 	.endif
 	closemessage
 	fadescreen FADE_TO_BLACK
-	removeobject 2
+	removeobject LOCALID_MT_PYRE_SUMMIT_LEADER
 	removeobject LOCALID_MT_PYRE_SUMMIT_GRUNT_1
 	removeobject LOCALID_MT_PYRE_SUMMIT_GRUNT_2
 	removeobject LOCALID_MT_PYRE_SUMMIT_GRUNT_3
@@ -70,14 +70,14 @@ MtPyre_Summit_EventScript_15D57A:: @ 815D57A
 	return
 
 MtPyre_Summit_EventScript_15D593:: @ 815D593
-	applywaitmovement 2, MtPyre_Summit_Movement_15D5E9
+	applywaitmovement LOCALID_MT_PYRE_SUMMIT_LEADER, MtPyre_Summit_Movement_15D5E9
 	return
 
 MtPyre_Summit_EventScript_15D59E:: @ 815D59E
 	return
 
 MtPyre_Summit_EventScript_15D59F:: @ 815D59F
-	applywaitmovement 2, MtPyre_Summit_Movement_15D5EC
+	applywaitmovement LOCALID_MT_PYRE_SUMMIT_LEADER, MtPyre_Summit_Movement_15D5EC
 	return
 
 MtPyre_Summit_EventScript_OldLadyApproachPlayer0:: @ 815D5AA
@@ -238,7 +238,7 @@ MtPyre_Summit_EventScript_15D6E6:: @ 815D6E6
 
 MtPyre_Summit_EventScript_15D6F2:: @ 815D6F2
 	applywaitmovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterUp
-	applywaitmovement 2, Common_Movement_WalkInPlaceFasterDown
+	applywaitmovement LOCALID_MT_PYRE_SUMMIT_LEADER, Common_Movement_WalkInPlaceFasterDown
 	delay 50
 	call_if_eq VAR_0x8008, 0, MtPyre_Summit_EventScript_15D75E
 	call_if_eq VAR_0x8008, 1, MtPyre_Summit_EventScript_15D769
@@ -252,33 +252,33 @@ MtPyre_Summit_EventScript_15D6F2:: @ 815D6F2
 	call_if_eq VAR_0x8008, 0, MtPyre_Summit_EventScript_15D77F
 	call_if_eq VAR_0x8008, 1, MtPyre_Summit_EventScript_15D78A
 	call_if_eq VAR_0x8008, 2, MtPyre_Summit_EventScript_15D795
-	removeobject 2
+	removeobject LOCALID_MT_PYRE_SUMMIT_LEADER
 	setvar VAR_MT_PYRE_STATE, 3
 	releaseall
 	end
 
 MtPyre_Summit_EventScript_15D75E:: @ 815D75E
-	applywaitmovement 2, MtPyre_Summit_Movement_15D7A0
+	applywaitmovement LOCALID_MT_PYRE_SUMMIT_LEADER, MtPyre_Summit_Movement_15D7A0
 	return
 
 MtPyre_Summit_EventScript_15D769:: @ 815D769
-	applywaitmovement 2, MtPyre_Summit_Movement_15D7A3
+	applywaitmovement LOCALID_MT_PYRE_SUMMIT_LEADER, MtPyre_Summit_Movement_15D7A3
 	return
 
 MtPyre_Summit_EventScript_15D774:: @ 815D774
-	applywaitmovement 2, MtPyre_Summit_Movement_15D7A4
+	applywaitmovement LOCALID_MT_PYRE_SUMMIT_LEADER, MtPyre_Summit_Movement_15D7A4
 	return
 
 MtPyre_Summit_EventScript_15D77F:: @ 815D77F
-	applywaitmovement 2, MtPyre_Summit_Movement_15D7A7
+	applywaitmovement LOCALID_MT_PYRE_SUMMIT_LEADER, MtPyre_Summit_Movement_15D7A7
 	return
 
 MtPyre_Summit_EventScript_15D78A:: @ 815D78A
-	applywaitmovement 2, MtPyre_Summit_Movement_15D7B0
+	applywaitmovement LOCALID_MT_PYRE_SUMMIT_LEADER, MtPyre_Summit_Movement_15D7B0
 	return
 
 MtPyre_Summit_EventScript_15D795:: @ 815D795
-	applywaitmovement 2, MtPyre_Summit_Movement_15D7B9
+	applywaitmovement LOCALID_MT_PYRE_SUMMIT_LEADER, MtPyre_Summit_Movement_15D7B9
 	return
 
 MtPyre_Summit_Movement_15D7A0:: @ 815D7A0
