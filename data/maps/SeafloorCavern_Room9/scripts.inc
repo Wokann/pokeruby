@@ -14,8 +14,8 @@ SeafloorCavern_Room9_MapScript1_15DAEC:: @ 815DAEC
 
 SeafloorCavern_Room9_EventScript_15DAFA:: @ 815DAFA
 	lockall
-	setvar VAR_0x8004, 2
-	setvar VAR_0x8005, 3
+	setvar VAR_0x8004, LOCALID_SEAFLOOR_CAVERN_EVIL_LEADER
+	setvar VAR_0x8005, LOCALID_SEAFLOOR_CAVERN_OTHER_LEADER
 	setvar VAR_0x8006, LOCALID_SEAFLOOR_CAVERN_GRUNT_1
 	setvar VAR_0x8007, LOCALID_SEAFLOOR_CAVERN_GRUNT_2
 	applywaitmovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterUp
@@ -85,26 +85,26 @@ SeafloorCavern_Room9_EventScript_15DAFA:: @ 815DAFA
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterUp
 	waitmovement LOCALID_NONE
 	delay 150
-	removeobject 7
-	addobject 1
+	removeobject LOCALID_SEAFLOOR_CAVERN_LEGENDARY_SLEEPING
+	addobject LOCALID_SEAFLOOR_CAVERN_LEGENDARY
 	waitstate
 	delay 60
-	applywaitmovement 1, SeafloorCavern_Room9_Movement_15DD4C
+	applywaitmovement LOCALID_SEAFLOOR_CAVERN_LEGENDARY, SeafloorCavern_Room9_Movement_15DD4C
 	special FadeOutOrbEffect
 	setvar VAR_0x8004, 1
 	setvar VAR_0x8005, 1
 	special ShakeCamera
 	waitstate
-	applywaitmovement 1, SeafloorCavern_Room9_Movement_15DD57
-	removeobject 1
+	applywaitmovement LOCALID_SEAFLOOR_CAVERN_LEGENDARY, SeafloorCavern_Room9_Movement_15DD57
+	removeobject LOCALID_SEAFLOOR_CAVERN_LEGENDARY
 	delay 4
 	setvar VAR_0x8004, 2
 	setvar VAR_0x8005, 2
 	special ShakeCamera
 	waitstate
 	delay 30
-	setvar VAR_0x8004, 2
-	setvar VAR_0x8005, 3
+	setvar VAR_0x8004, LOCALID_SEAFLOOR_CAVERN_EVIL_LEADER
+	setvar VAR_0x8005, LOCALID_SEAFLOOR_CAVERN_OTHER_LEADER
 	setvar VAR_0x8006, LOCALID_SEAFLOOR_CAVERN_GRUNT_1
 	setvar VAR_0x8007, LOCALID_SEAFLOOR_CAVERN_GRUNT_2
 	.ifdef SAPPHIRE
