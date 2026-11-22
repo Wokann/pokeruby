@@ -2472,16 +2472,16 @@ Route123_Text_WendyPostBattle:: @ 81BFFC1
 	.string "Um gegen mich bestehen zu können...\n"
 	.string "Deine Stärke ist einfach unglaublich!$"
 
-Route123_Text_1BFFF0:: @ 81BFFF0
+Route123_Text_ClydeIntro:: @ 81BFFF0
 	.string "Du hast da aber eine große Sammlung an\n"
 	.string "ORDEN der verschiedenen ARENEN!\p"
 	.string "Zeig mir, dass du diese ORDEN auch\n"
 	.string "zu Recht trägst!$"
 
-Route123_Text_1C0057:: @ 81C0057
+Route123_Text_ClydeDefeat:: @ 81C0057
 	.string "Oh, du bist ihrer würdig, wirklich!$"
 
-Route123_Text_1C0075:: @ 81C0075
+Route123_Text_ClydePostBattle:: @ 81C0075
 	.string "Du wurdest deinen ORDEN in diesem\n"
 	.string "Kampf mehr als gerecht.$"
 
