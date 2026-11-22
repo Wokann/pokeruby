@@ -9,38 +9,38 @@ Route128_OnTransition:: @ 8152126
 	end
 
 Route128_OnFrame:: @ 8152135
-	map_script_2 VAR_ROUTE128_STATE, 1, Route128_EventScript_15213F
+	map_script_2 VAR_ROUTE128_STATE, 1, Route128_EventScript_LegendaryAwakenedScene
 	.2byte 0
 
-Route128_EventScript_15213F:: @ 815213F
+Route128_EventScript_LegendaryAwakenedScene:: @ 815213F
 	lockall
 	delay 20
 	.ifndef SAPPHIRE
 	special StartDroughtWeatherBlend
 	waitstate
 	.endif
-	applywaitmovement LOCALID_ROUTE128_EVIL_LEADER, Route128_Movement_152271
-	msgbox Route128_Text_171EE0, MSGBOX_DEFAULT
-	applywaitmovement LOCALID_ROUTE128_EVIL_LEADER, Route128_Movement_152279
-	msgbox Route128_Text_171F35, MSGBOX_DEFAULT
+	applywaitmovement LOCALID_ROUTE128_EVIL_LEADER, Route128_Movement_EvilLeaderLookAround
+	msgbox Route128_Text_EvilLeaderWhatHappened, MSGBOX_DEFAULT
+	applywaitmovement LOCALID_ROUTE128_EVIL_LEADER, Route128_Movement_EvilLeaderBackUp
+	msgbox Route128_Text_EvilLeaderIOnlyWanted, MSGBOX_DEFAULT
 	closemessage
-	applywaitmovement LOCALID_ROUTE128_GOOD_LEADER, Route128_Movement_152293
+	applywaitmovement LOCALID_ROUTE128_GOOD_LEADER, Route128_Movement_GoodLeaderApproachEvilLeader
 	applywaitmovement LOCALID_ROUTE128_EVIL_LEADER, Common_Movement_WalkInPlaceFasterUp
-	msgbox Route128_Text_171F4B, MSGBOX_DEFAULT
+	msgbox Route128_Text_GoodLeaderDoYouUnderstandNow, MSGBOX_DEFAULT
 	closemessage
-	applywaitmovement LOCALID_ROUTE128_GOOD_LEADER, Route128_Movement_1522A1
+	applywaitmovement LOCALID_ROUTE128_GOOD_LEADER, Route128_Movement_GoodLeaderApproachPlayer
 	applywaitmovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterUp
-	msgbox Route128_Text_172008, MSGBOX_DEFAULT
+	msgbox Route128_Text_GoodLeaderLeaveThingsToUs, MSGBOX_DEFAULT
 	closemessage
-	applymovement LOCALID_ROUTE128_EVIL_LEADER, Route128_Movement_15227E
+	applymovement LOCALID_ROUTE128_EVIL_LEADER, Route128_Movement_EvilLeaderRunLeft
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterLeft
-	applymovement LOCALID_ROUTE128_GOOD_LEADER, Route128_Movement_152290
+	applymovement LOCALID_ROUTE128_GOOD_LEADER, Route128_Movement_GoodLeaderWalkLeft
 	waitmovement LOCALID_NONE
-	msgbox Route128_Text_17210B, MSGBOX_DEFAULT
+	msgbox Route128_Text_GoodLeaderThisDefiesBelief, MSGBOX_DEFAULT
 	closemessage
 	delay 40
-	applymovement LOCALID_ROUTE128_GOOD_LEADER, Route128_Movement_152296
-	applymovement LOCALID_ROUTE128_EVIL_LEADER, Route128_Movement_152283
+	applymovement LOCALID_ROUTE128_GOOD_LEADER, Route128_Movement_GoodLeaderExit
+	applymovement LOCALID_ROUTE128_EVIL_LEADER, Route128_Movement_EvilLeaderExit
 	waitmovement LOCALID_NONE
 	removeobject LOCALID_ROUTE128_GOOD_LEADER
 	removeobject LOCALID_ROUTE128_EVIL_LEADER
@@ -59,7 +59,7 @@ Route128_EventScript_15213F:: @ 815213F
 	.ifdef SAPPHIRE
 	msgbox Route128_Text_StevenWholeWorldWillDrown, MSGBOX_DEFAULT
 	.else
-	msgbox Route128_Text_1722A1, MSGBOX_DEFAULT
+	msgbox Route128_Text_StevenWholeWorldWillBeParched, MSGBOX_DEFAULT
 	.endif
 	applywaitmovement LOCALID_ROUTE128_STEVEN, Common_Movement_WalkInPlaceFasterDown
 	msgbox Route128_Text_StevenImGoingToSootopolis, MSGBOX_DEFAULT
@@ -102,7 +102,7 @@ Route128_Movement_StevenApproachPlayer:: @ 815226F
 	walk_fast_left
 	step_end
 
-Route128_Movement_152271:: @ 8152271
+Route128_Movement_EvilLeaderLookAround:: @ 8152271
 	walk_fast_down
 	walk_in_place_faster_left
 	delay_16
@@ -112,21 +112,21 @@ Route128_Movement_152271:: @ 8152271
 	walk_in_place_faster_down
 	step_end
 
-Route128_Movement_152279:: @ 8152279
+Route128_Movement_EvilLeaderBackUp:: @ 8152279
 	lock_facing_direction
 	walk_slow_up
 	delay_16
 	unlock_facing_direction
 	step_end
 
-Route128_Movement_15227E:: @ 815227E
+Route128_Movement_EvilLeaderRunLeft:: @ 815227E
 	walk_fast_left
 	walk_fast_left
 	walk_fast_left
 	walk_in_place_faster_right
 	step_end
 
-Route128_Movement_152283:: @ 8152283
+Route128_Movement_EvilLeaderExit:: @ 8152283
 	delay_16
 	delay_16
 	walk_fast_up
@@ -141,17 +141,17 @@ Route128_Movement_152283:: @ 8152283
 	walk_fast_up
 	step_end
 
-Route128_Movement_152290:: @ 8152290
+Route128_Movement_GoodLeaderWalkLeft:: @ 8152290
 	walk_left
 	walk_left
 	step_end
 
-Route128_Movement_152293:: @ 8152293
+Route128_Movement_GoodLeaderApproachEvilLeader:: @ 8152293
 	walk_left
 	walk_in_place_faster_down
 	step_end
 
-Route128_Movement_152296:: @ 8152296
+Route128_Movement_GoodLeaderExit:: @ 8152296
 	walk_fast_left
 	walk_fast_left
 	walk_fast_left
@@ -164,7 +164,7 @@ Route128_Movement_152296:: @ 8152296
 	walk_fast_up
 	step_end
 
-Route128_Movement_1522A1:: @ 81522A1
+Route128_Movement_GoodLeaderApproachPlayer:: @ 81522A1
 	walk_right
 	walk_in_place_faster_down
 	step_end
