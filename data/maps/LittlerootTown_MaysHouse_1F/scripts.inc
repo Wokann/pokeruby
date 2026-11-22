@@ -126,7 +126,7 @@ RivalsHouse_1F_EventScript_RivalMom:: @ 81529EB
 	faceplayer
 	goto_if_set FLAG_DEFEATED_RIVAL_ROUTE103, RivalsHouse_1F_EventScript_GoHomeEverySoOften
 	goto_if_set FLAG_RIVAL_LEFT_FOR_ROUTE103, RivalsHouse_1F_EventScript_RivalIsOutSomewhere
-	goto_if_eq VAR_LITTLEROOT_RIVAL_STATE, 3, LittlerootTown_BrendansHouse_1F_EventScript_WhereHasHusbandGone
+	goto_if_eq VAR_LITTLEROOT_RIVAL_STATE, 3, RivalsHouse_1F_EventScript_WhereHasHusbandGone
 	special GetRivalSonDaughterString
 	msgbox RivalsHouse_1F_Text_RivalIsUpstairsIThink, MSGBOX_DEFAULT
 	release
@@ -142,7 +142,7 @@ RivalsHouse_1F_EventScript_GoHomeEverySoOften:: @ 8152A21
 	release
 	end
 
-LittlerootTown_BrendansHouse_1F_EventScript_WhereHasHusbandGone:: @ 8152A2B
+RivalsHouse_1F_EventScript_WhereHasHusbandGone:: @ 8152A2B
 	msgbox RivalsHouse_1F_Text_WhereHasHusbandGone, MSGBOX_DEFAULT
 	release
 	end

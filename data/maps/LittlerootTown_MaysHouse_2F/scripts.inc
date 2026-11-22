@@ -47,21 +47,21 @@ RivalsHouse_2F_EventScript_May:: @ 8152AD4
 	applywaitmovement VAR_LAST_TALKED, Common_Movement_Delay48
 	msgbox RivalsHouse_2F_Text_MayWhoAreYou, MSGBOX_DEFAULT
 	closemessage
-	call_if_eq VAR_FACING, DIR_EAST, LittlerootTown_BrendansHouse_2F_EventScript_152B29
-	call_if_eq VAR_FACING, DIR_NORTH, LittlerootTown_BrendansHouse_2F_EventScript_152B34
-	call_if_eq VAR_FACING, DIR_WEST, LittlerootTown_BrendansHouse_2F_EventScript_152B3F
+	call_if_eq VAR_FACING, DIR_EAST, RivalsHouse_2F_EventScript_MayGoDownstairsEast
+	call_if_eq VAR_FACING, DIR_NORTH, RivalsHouse_2F_EventScript_MayGoDownstairsNorth
+	call_if_eq VAR_FACING, DIR_WEST, RivalsHouse_2F_EventScript_MayGoDownstairsWest
 	return
 
-LittlerootTown_BrendansHouse_2F_EventScript_152B29:: @ 8152B29
-	applywaitmovement VAR_LAST_TALKED, LittlerootTown_BrendansHouse_2F_Movement_152C11
+RivalsHouse_2F_EventScript_MayGoDownstairsEast:: @ 8152B29
+	applywaitmovement VAR_LAST_TALKED, RivalsHouse_2F_Movement_MayGoDownstairsEast
 	return
 
-LittlerootTown_BrendansHouse_2F_EventScript_152B34:: @ 8152B34
-	applywaitmovement VAR_LAST_TALKED, LittlerootTown_BrendansHouse_2F_Movement_152C1C
+RivalsHouse_2F_EventScript_MayGoDownstairsNorth:: @ 8152B34
+	applywaitmovement VAR_LAST_TALKED, RivalsHouse_2F_Movement_MayGoDownstairsNorthOrWest
 	return
 
-LittlerootTown_BrendansHouse_2F_EventScript_152B3F:: @ 8152B3F
-	applywaitmovement VAR_LAST_TALKED, LittlerootTown_BrendansHouse_2F_Movement_152C1C
+RivalsHouse_2F_EventScript_MayGoDownstairsWest:: @ 8152B3F
+	applywaitmovement VAR_LAST_TALKED, RivalsHouse_2F_Movement_MayGoDownstairsNorthOrWest
 	return
 
 RivalsHouse_2F_EventScript_Brendan:: @ 8152B4A
@@ -72,17 +72,17 @@ RivalsHouse_2F_EventScript_Brendan:: @ 8152B4A
 	applywaitmovement VAR_LAST_TALKED, Common_Movement_Delay48
 	msgbox RivalsHouse_2F_Text_BrendanWhoAreYou, MSGBOX_DEFAULT
 	closemessage
-	call_if_eq VAR_FACING, DIR_EAST, LittlerootTown_BrendansHouse_2F_EventScript_152B9F
-	call_if_eq VAR_FACING, DIR_NORTH, LittlerootTown_BrendansHouse_2F_EventScript_152B9F
-	call_if_eq VAR_FACING, DIR_WEST, LittlerootTown_BrendansHouse_2F_EventScript_152BAA
+	call_if_eq VAR_FACING, DIR_EAST, RivalsHouse_2F_EventScript_BrendanGoDownstairsEastOrNorth
+	call_if_eq VAR_FACING, DIR_NORTH, RivalsHouse_2F_EventScript_BrendanGoDownstairsEastOrNorth
+	call_if_eq VAR_FACING, DIR_WEST, RivalsHouse_2F_EventScript_BrendanGoDownstairsWest
 	return
 
-LittlerootTown_BrendansHouse_2F_EventScript_152B9F:: @ 8152B9F
-	applywaitmovement VAR_LAST_TALKED, LittlerootTown_BrendansHouse_2F_Movement_152C30
+RivalsHouse_2F_EventScript_BrendanGoDownstairsEastOrNorth:: @ 8152B9F
+	applywaitmovement VAR_LAST_TALKED, RivalsHouse_2F_Movement_BrendanGoDownstairsEastOrNorth
 	return
 
-LittlerootTown_BrendansHouse_2F_EventScript_152BAA:: @ 8152BAA
-	applywaitmovement VAR_LAST_TALKED, LittlerootTown_BrendansHouse_2F_Movement_152C25
+RivalsHouse_2F_EventScript_BrendanGoDownstairsWest:: @ 8152BAA
+	applywaitmovement VAR_LAST_TALKED, RivalsHouse_2F_Movement_BrendanGoDownstairsWest
 	return
 
 RivalsHouse_2F_EventScript_RivalPostLilycove:: @ 8152BB5
@@ -112,7 +112,7 @@ RivalsHouse_2F_EventScript_BrendanWhereShouldIGoNext:: @ 8152C08
 	msgbox RivalsHouse_2F_Text_BrendanWhereShouldIGoNext, MSGBOX_DEFAULT
 	return
 
-LittlerootTown_BrendansHouse_2F_Movement_152C11:: @ 8152C11
+RivalsHouse_2F_Movement_MayGoDownstairsEast:: @ 8152C11
 	walk_down
 	walk_left
 	walk_left
@@ -125,7 +125,7 @@ LittlerootTown_BrendansHouse_2F_Movement_152C11:: @ 8152C11
 	delay_8
 	step_end
 
-LittlerootTown_BrendansHouse_2F_Movement_152C1C:: @ 8152C1C
+RivalsHouse_2F_Movement_MayGoDownstairsNorthOrWest:: @ 8152C1C
 	walk_left
 	walk_left
 	walk_left
@@ -136,7 +136,7 @@ LittlerootTown_BrendansHouse_2F_Movement_152C1C:: @ 8152C1C
 	delay_8
 	step_end
 
-LittlerootTown_BrendansHouse_2F_Movement_152C25:: @ 8152C25
+RivalsHouse_2F_Movement_BrendanGoDownstairsWest:: @ 8152C25
 	walk_down
 	walk_right
 	walk_right
@@ -149,7 +149,7 @@ LittlerootTown_BrendansHouse_2F_Movement_152C25:: @ 8152C25
 	delay_8
 	step_end
 
-LittlerootTown_BrendansHouse_2F_Movement_152C30:: @ 8152C30
+RivalsHouse_2F_Movement_BrendanGoDownstairsEastOrNorth:: @ 8152C30
 	walk_right
 	walk_right
 	walk_right
