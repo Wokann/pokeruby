@@ -18,7 +18,7 @@ Route121_EventScript_SafariZoneSign:: @ 8151B1C
 	msgbox Route121_Text_SafariZoneSign, MSGBOX_SIGN
 	end
 
-Route121_EventScript_151B25:: @ 8151B25
+Route121_EventScript_GruntsMoveOut:: @ 8151B25
 	lockall
 	msgbox Route121_Text_OkayMoveOutToMtPyre, MSGBOX_DEFAULT
 	closemessage

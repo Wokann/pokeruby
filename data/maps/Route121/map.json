@@ -334,7 +334,7 @@
       "elevation": 3,
       "var": "VAR_ROUTE121_STATE",
       "var_value": "0",
-      "script": "Route121_EventScript_151B25"
+      "script": "Route121_EventScript_GruntsMoveOut"
     },
     {
       "type": "trigger",
@@ -343,7 +343,7 @@
       "elevation": 3,
       "var": "VAR_ROUTE121_STATE",
       "var_value": "0",
-      "script": "Route121_EventScript_151B25"
+      "script": "Route121_EventScript_GruntsMoveOut"
     },
     {
       "type": "trigger",
@@ -352,7 +352,7 @@
       "elevation": 3,
       "var": "VAR_ROUTE121_STATE",
       "var_value": "0",
-      "script": "Route121_EventScript_151B25"
+      "script": "Route121_EventScript_GruntsMoveOut"
     },
     {
       "type": "trigger",
@@ -361,7 +361,7 @@
       "elevation": 3,
       "var": "VAR_ROUTE121_STATE",
       "var_value": "0",
-      "script": "Route121_EventScript_151B25"
+      "script": "Route121_EventScript_GruntsMoveOut"
     }
   ],
   "bg_events": [
