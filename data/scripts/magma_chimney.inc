@@ -4,7 +4,7 @@ MtChimney_EventScript_1B2C95:: @ 81B2C95
 	call_if_unset FLAG_EVIL_LEADER_PLEASE_STOP, MtChimney_EventScript_1B2CB9
 	call_if_set FLAG_EVIL_LEADER_PLEASE_STOP, MtChimney_EventScript_1B2CC2
 	closemessage
-	applywaitmovement 1, Common_Movement_FaceOriginalDirection
+	applywaitmovement LOCALID_MT_CHIMNEY_GOOD_LEADER, Common_Movement_FaceOriginalDirection
 	setflag FLAG_EVIL_LEADER_PLEASE_STOP
 	release
 	end
@@ -32,10 +32,10 @@ MtChimney_EventScript_1B2CCB:: @ 81B2CCB
 	.else
 	msgbox MtChimney_Text_MeteoriteWillActivateVolcano, MSGBOX_DEFAULT
 	.endif
-	applywaitmovement 2, Common_Movement_FacePlayer
+	applywaitmovement LOCALID_MT_CHIMNEY_EVIL_LEADER, Common_Movement_FacePlayer
 	playse SE_PIN
-	applywaitmovement 2, Common_Movement_ExclamationMark
-	applywaitmovement 2, Common_Movement_Delay48
+	applywaitmovement LOCALID_MT_CHIMNEY_EVIL_LEADER, Common_Movement_ExclamationMark
+	applywaitmovement LOCALID_MT_CHIMNEY_EVIL_LEADER, Common_Movement_Delay48
 	.ifdef SAPPHIRE
 	msgbox MtChimney_Text_1B2ED9, MSGBOX_DEFAULT
 	.else
@@ -54,13 +54,13 @@ MtChimney_EventScript_1B2CCB:: @ 81B2CCB
 	closemessage
 	delay 30
 	fadescreen FADE_TO_BLACK
-	removeobject 2
-	removeobject 3
-	removeobject 22
+	removeobject LOCALID_MT_CHIMNEY_EVIL_LEADER
+	removeobject LOCALID_MT_CHIMNEY_EVIL_ADMIN
+	removeobject LOCALID_MT_CHIMNEY_EVIL_GRUNT_2
 	setflag FLAG_HIDE_EVIL_TEAM_MT_CHIMNEY
 	fadescreen FADE_FROM_BLACK
-	setobjectxyperm 1, 10, 12
-	addobject 1
+	setobjectxyperm LOCALID_MT_CHIMNEY_GOOD_LEADER, 10, 12
+	addobject LOCALID_MT_CHIMNEY_GOOD_LEADER
 	call_if_eq VAR_FACING, DIR_EAST, MtChimney_EventScript_1B2D7D
 	call_if_eq VAR_FACING, DIR_NORTH, MtChimney_EventScript_1B2D88
 	applywaitmovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterLeft
@@ -72,7 +72,7 @@ MtChimney_EventScript_1B2CCB:: @ 81B2CCB
 	closemessage
 	call_if_eq VAR_FACING, DIR_EAST, MtChimney_EventScript_1B2D93
 	call_if_eq VAR_FACING, DIR_NORTH, MtChimney_EventScript_1B2D9E
-	removeobject 1
+	removeobject LOCALID_MT_CHIMNEY_GOOD_LEADER
 	setflag FLAG_HIDE_OTHER_TEAM_MT_CHIMNEY
 	setflag FLAG_DEFEATED_EVIL_TEAM_MT_CHIMNEY
 	clearflag FLAG_HIDE_FALLARBOR_HOUSE_PROF_COZMO
@@ -81,17 +81,17 @@ MtChimney_EventScript_1B2CCB:: @ 81B2CCB
 	end
 
 MtChimney_EventScript_1B2D7D:: @ 81B2D7D
-	applywaitmovement 1, MtChimney_Movement_15D025
+	applywaitmovement LOCALID_MT_CHIMNEY_GOOD_LEADER, MtChimney_Movement_15D025
 	return
 
 MtChimney_EventScript_1B2D88:: @ 81B2D88
-	applywaitmovement 1, MtChimney_Movement_15D036
+	applywaitmovement LOCALID_MT_CHIMNEY_GOOD_LEADER, MtChimney_Movement_15D036
 	return
 
 MtChimney_EventScript_1B2D93:: @ 81B2D93
-	applywaitmovement 1, MtChimney_Movement_15D02D
+	applywaitmovement LOCALID_MT_CHIMNEY_GOOD_LEADER, MtChimney_Movement_15D02D
 	return
 
 MtChimney_EventScript_1B2D9E:: @ 81B2D9E
-	applywaitmovement 1, MtChimney_Movement_15D03E
+	applywaitmovement LOCALID_MT_CHIMNEY_GOOD_LEADER, MtChimney_Movement_15D03E
 	return
