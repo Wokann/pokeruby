@@ -6,9 +6,9 @@ Route125_OnTransition:: @ 8151F24
 	call_if_set FLAG_SYS_WEATHER_CTRL, Common_EventScript_SetLegendaryWeather
 	end
 
-Route125_EventScript_151F2E:: @ 8151F2E
-	trainerbattle_single TRAINER_CODY, Route125_Text_1C0FCF, Route125_Text_1C1002
-	msgbox Route125_Text_1C1013, MSGBOX_AUTOCLOSE
+Route125_EventScript_Cody:: @ 8151F2E
+	trainerbattle_single TRAINER_CODY, Route125_Text_CodyIntro, Route125_Text_CodyDefeat
+	msgbox Route125_Text_CodyPostBattle, MSGBOX_AUTOCLOSE
 	end
 
 Route125_EventScript_Stan:: @ 8151F45

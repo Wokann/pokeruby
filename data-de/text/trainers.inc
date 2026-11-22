@@ -2753,14 +2753,14 @@ Route124_Text_SamRematchNotEnoughMons:: @ 81C0F90
 	.string "TOM: Willst du gegen uns antreten?\n"
 	.string "Dann bring mehr POKéMON mit.$"
 
-Route125_Text_1C0FCF:: @ 81C0FCF
+Route125_Text_CodyIntro:: @ 81C0FCF
 	.string "Ich habe dich kommen hören und\n"
 	.string "hier auf dich gewartet.$"
 
-Route125_Text_1C1002:: @ 81C1002
+Route125_Text_CodyDefeat:: @ 81C1002
 	.string "Ich bitte um Frieden!$"
 
-Route125_Text_1C1013:: @ 81C1013
+Route125_Text_CodyPostBattle:: @ 81C1013
 	.string "Der Schall bewegt sich im Wasser\n"
 	.string "schneller als in der Luft.$"
 
