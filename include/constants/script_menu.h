@@ -50,6 +50,7 @@
 #define MULTI_HOWS_FISHING                 50
 #define MULTI_RIGHTLEFT                    54
 #define MULTI_GAME_CORNER_TMS              55
+#define MULTI_SSTIDAL_LILYCOVE              56
 #define MULTI_FLOORS                       57
 #define MULTI_SHARDS_R                     58
 #define MULTI_SHARDS_Y                     59

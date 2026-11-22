@@ -101,7 +101,7 @@ LilycoveCity_DepartmentStore_5F_EventScript_PokefanF:: @ 815A124
 	msgbox LilycoveCity_DepartmentStore_5F_Text_PlaceFullOfCuteDolls, MSGBOX_NPC
 	end
 
-LilycoveCity_DepartmentStore_5F_EventScript_WomanNormal:: @ 815A12D
+LilycoveCity_DepartmentStore_5F_EventScript_Woman:: @ 815A12D
 	msgbox LilycoveCity_DepartmentStore_5F_Text_SellManyCuteMatsHere, MSGBOX_NPC
 	end
 

@@ -10,17 +10,17 @@ LilycoveCity_Harbor_EventScript_FerryAttendant:: @ 81598A2
 	lock
 	faceplayer
 	checkitem ITEM_EON_TICKET, 1
-	goto_if_eq VAR_RESULT, TRUE, LilycoveCity_Harbor_EventScript_FerryAttendantLocationAndBoarding
+	goto_if_eq VAR_RESULT, TRUE, LilycoveCity_Harbor_EventScript_EonTicket
 	goto LilycoveCity_Harbor_EventScript_FerryUnavailable
 	end
 
 LilycoveCity_Harbor_EventScript_FerryUnavailable:: @ 81598BA
-	goto_if_set FLAG_SYS_GAME_CLEAR, LilycoveCity_Harbor_EventScript_NoFirstTimeEventTickets
+	goto_if_set FLAG_SYS_GAME_CLEAR, LilycoveCity_Harbor_EventScript_CheckSSTicket
 	msgbox LilycoveCity_Harbor_Text_FerryUnavailable, MSGBOX_DEFAULT
 	release
 	end
 
-LilycoveCity_Harbor_EventScript_NoFirstTimeEventTickets:: @ 81598CD
+LilycoveCity_Harbor_EventScript_CheckSSTicket:: @ 81598CD
 	msgbox LilycoveCity_Harbor_Text_MayISeeYourTicket, MSGBOX_DEFAULT
 	checkitem ITEM_SS_TICKET, 1
 	goto_if_eq VAR_RESULT, FALSE, LilycoveCity_Harbor_EventScript_NoTicket
@@ -30,7 +30,7 @@ LilycoveCity_Harbor_EventScript_NoFirstTimeEventTickets:: @ 81598CD
 	end
 
 LilycoveCity_Harbor_EventScript_FerryRegularLocationSelect:: @ 81598F1
-	multichoicedefault 18, 6, 56, 2, FALSE
+	multichoicedefault 18, 6, MULTI_SSTIDAL_LILYCOVE, 2, FALSE
 	switch VAR_RESULT
 	case 0, LilycoveCity_Harbor_EventScript_GoToSlateport
 	case 1, LilycoveCity_Harbor_EventScript_GoToBattleTower
@@ -95,7 +95,7 @@ LilycoveCity_Harbor_EventScript_ExitSailSelect:: @ 81599E4
 	release
 	end
 
-LilycoveCity_Harbor_EventScript_FerryAttendantLocationAndBoarding:: @ 81599EE
+LilycoveCity_Harbor_EventScript_EonTicket:: @ 81599EE
 	goto_if_unset FLAG_SYS_GAME_CLEAR, LilycoveCity_Harbor_EventScript_FerryUnavailable
 	goto_if_set FLAG_ENCOUNTERED_LATIAS_OR_LATIOS, LilycoveCity_Harbor_EventScript_FerryUnavailable
 	goto_if_unset FLAG_ENABLE_SHIP_SOUTHERN_ISLAND, LilycoveCity_Harbor_EventScript_FerryUnavailable
