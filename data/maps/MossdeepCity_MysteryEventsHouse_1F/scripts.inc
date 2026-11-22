@@ -1,0 +1,168 @@
+MossdeepCity_MysteryEventsHouse_1F_MapScripts:: @ 815AC52
+	map_script MAP_SCRIPT_ON_LOAD, MossdeepCity_MysteryEventsHouse_1F_OnLoad
+	map_script MAP_SCRIPT_ON_TRANSITION, MossdeepCity_MysteryEventsHouse_1F_OnTransition
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, MossdeepCity_MysteryEventsHouse_1F_OnFrame
+	.byte 0
+
+MossdeepCity_MysteryEventsHouse_1F_OnLoad:: @ 815AC62
+	special ValidateEReaderTrainer
+	call_if_eq VAR_RESULT, TRUE, MossdeepCity_MysteryEventsHouse_1F_EventScript_CloseBasementDoor
+	end
+
+MossdeepCity_MysteryEventsHouse_1F_EventScript_CloseBasementDoor:: @ 815AC71
+	setmetatile 3, 0, METATILE_GenericBuilding_Doorway_ClosedTop, TRUE
+	setmetatile 3, 1, METATILE_GenericBuilding_Doorway_ClosedBottom, TRUE
+	return
+
+MossdeepCity_MysteryEventsHouse_1F_OnTransition:: @ 815AC84
+	special ValidateEReaderTrainer
+	call_if_eq VAR_RESULT, FALSE, MossdeepCity_MysteryEventsHouse_1F_EventScript_SetUpOldManForTrainerVisit
+	call_if_ne VAR_MOSSDEEP_MYSTERY_EVENTS_STATE, 0, MossdeepCity_MysteryEventsHouse_1F_EventScript_MoveOldManToDoor
+	end
+
+MossdeepCity_MysteryEventsHouse_1F_EventScript_SetUpOldManForTrainerVisit:: @ 815AC9E
+	setvar VAR_TEMP_1, 1
+	setobjectxyperm LOCALID_MYSTERY_EVENTS_OLD_MAN, 3, 2
+	setobjectmovementtype LOCALID_MYSTERY_EVENTS_OLD_MAN, MOVEMENT_TYPE_FACE_DOWN
+	return
+
+MossdeepCity_MysteryEventsHouse_1F_EventScript_MoveOldManToDoor:: @ 815ACAF
+	setobjectxyperm LOCALID_MYSTERY_EVENTS_OLD_MAN, 2, 2
+	setobjectmovementtype LOCALID_MYSTERY_EVENTS_OLD_MAN, MOVEMENT_TYPE_FACE_RIGHT
+	return
+
+MossdeepCity_MysteryEventsHouse_1F_OnFrame:: @ 815ACBB
+	map_script_2 VAR_MOSSDEEP_MYSTERY_EVENTS_STATE, 1, MossdeepCity_MysteryEventsHouse_1F_EventScript_OldManCommentOnBattle
+	map_script_2 VAR_MOSSDEEP_MYSTERY_EVENTS_STATE, 2, MossdeepCity_MysteryEventsHouse_1F_EventScript_OldManCommentOnBattle
+	map_script_2 VAR_MOSSDEEP_MYSTERY_EVENTS_STATE, 3, MossdeepCity_MysteryEventsHouse_1F_EventScript_OldManCommentOnBattle
+	.2byte 0
+
+MossdeepCity_MysteryEventsHouse_1F_EventScript_OldManCommentOnBattle:: @ 815ACD5
+	lockall
+	applywaitmovement LOCALID_PLAYER, MossdeepCity_MysteryEventsHouse_1F_Movement_PlayerExitStairs
+	applywaitmovement LOCALID_MYSTERY_EVENTS_OLD_MAN, MossdeepCity_MysteryEventsHouse_1F_Movement_OldManWalkBehindPlayer
+	copyobjectxytoperm LOCALID_MYSTERY_EVENTS_OLD_MAN
+	applywaitmovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterUp
+	call_if_eq VAR_MOSSDEEP_MYSTERY_EVENTS_STATE, 1, MossdeepCity_MysteryEventsHouse_1F_EventScript_BattleWonComment
+	call_if_eq VAR_MOSSDEEP_MYSTERY_EVENTS_STATE, 2, MossdeepCity_MysteryEventsHouse_1F_EventScript_BattleLostComment
+	call_if_eq VAR_MOSSDEEP_MYSTERY_EVENTS_STATE, 3, MossdeepCity_MysteryEventsHouse_1F_EventScript_BattleTiedComment
+	special LoadPlayerParty
+	setvar VAR_MOSSDEEP_MYSTERY_EVENTS_STATE, 0
+	releaseall
+	end
+
+MossdeepCity_MysteryEventsHouse_1F_EventScript_BattleWonComment:: @ 815AD22
+	msgbox MossdeepCity_MysteryEventsHouse_1F_Text_ThatWasSuperlative, MSGBOX_DEFAULT
+	return
+
+MossdeepCity_MysteryEventsHouse_1F_EventScript_BattleLostComment:: @ 815AD2B
+	msgbox MossdeepCity_MysteryEventsHouse_1F_Text_TooBadForYou, MSGBOX_DEFAULT
+	return
+
+MossdeepCity_MysteryEventsHouse_1F_EventScript_BattleTiedComment:: @ 815AD34
+	msgbox MossdeepCity_MysteryEventsHouse_1F_Text_BrilliantStandoff, MSGBOX_DEFAULT
+	return
+
+MossdeepCity_MysteryEventsHouse_1F_Movement_PlayerExitStairs:: @ 815AD3D
+	walk_down
+	step_end
+
+MossdeepCity_MysteryEventsHouse_1F_Movement_OldManWalkBehindPlayer:: @ 815AD3F
+	walk_right
+	walk_in_place_faster_down
+	step_end
+
+MossdeepCity_MysteryEventsHouse_1F_EventScript_OldMan:: @ 815AD42
+	lock
+	faceplayer
+	goto_if_eq VAR_TEMP_1, 1, MossdeepCity_MysteryEventsHouse_1F_EventScript_TrainerVisiting
+	msgbox MossdeepCity_MysteryEventsHouse_1F_Text_OnlyAmusementWatchingBattles, MSGBOX_DEFAULT
+	release
+	end
+
+MossdeepCity_MysteryEventsHouse_1F_EventScript_TrainerVisiting:: @ 815AD59
+	special SavePlayerParty
+	special BufferEReaderTrainerName
+	msgbox MossdeepCity_MysteryEventsHouse_1F_Text_ChallengeVisitingTrainer, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, MossdeepCity_MysteryEventsHouse_1F_EventScript_DeclineBattle
+	call MossdeepCity_MysteryEventsHouse_1F_EventScript_ChooseParty
+	goto_if_eq VAR_RESULT, 0, MossdeepCity_MysteryEventsHouse_1F_EventScript_DeclineBattle
+	msgbox MossdeepCity_MysteryEventsHouse_1F_Text_SaveProgressBeforeBattle, MSGBOX_YESNO
+	call_if_eq VAR_RESULT, NO, MossdeepCity_MysteryEventsHouse_1F_EventScript_DeclineBattle
+	special LoadPlayerParty
+	call Common_EventScript_SaveGame
+	goto_if_eq VAR_RESULT, FALSE, MossdeepCity_MysteryEventsHouse_1F_EventScript_DeclineBattle
+	erasebox 0, 0, 15, 10
+	special SavePlayerParty
+	special ReducePlayerPartyToSelectedMons
+	msgbox MossdeepCity_MysteryEventsHouse_1F_Text_HopeToSeeGoodMatch, MSGBOX_DEFAULT
+	closemessage
+	call_if_eq VAR_FACING, DIR_NORTH, MossdeepCity_MysteryEventsHouse_1F_EventScript_EnterBasementNorth
+	call_if_eq VAR_FACING, DIR_EAST, MossdeepCity_MysteryEventsHouse_1F_EventScript_EnterBasementEast
+	call_if_eq VAR_FACING, DIR_WEST, MossdeepCity_MysteryEventsHouse_1F_EventScript_EnterBasementWest
+	warp MAP_MOSSDEEP_CITY_MYSTERY_EVENTS_HOUSE_B1F, WARP_ID_NONE, 3, 1
+	waitstate
+	release
+	end
+
+MossdeepCity_MysteryEventsHouse_1F_EventScript_DeclineBattle:: @ 815ADE8
+	special LoadPlayerParty
+	msgbox MossdeepCity_MysteryEventsHouse_1F_Text_YouWontBattle, MSGBOX_DEFAULT
+	release
+	end
+
+MossdeepCity_MysteryEventsHouse_1F_EventScript_ChooseParty:: @ 815ADF5
+	msgbox MossdeepCity_MysteryEventsHouse_1F_Text_KeepItTo3On3, MSGBOX_DEFAULT
+	fadescreen FADE_TO_BLACK
+	special ChooseHalfPartyForBattle
+	return
+
+MossdeepCity_MysteryEventsHouse_1F_EventScript_EnterBasementNorth:: @ 815AE04
+	applymovement VAR_LAST_TALKED, MossdeepCity_MysteryEventsHouse_1F_Movement_OldManMoveAsideLeft
+	applymovement LOCALID_PLAYER, MossdeepCity_MysteryEventsHouse_1F_Movement_PlayerEnterBasementNorth
+	waitmovement LOCALID_NONE
+	return
+
+MossdeepCity_MysteryEventsHouse_1F_EventScript_EnterBasementEast:: @ 815AE16
+	applymovement VAR_LAST_TALKED, MossdeepCity_MysteryEventsHouse_1F_Movement_OldManMoveAsideRight
+	applymovement LOCALID_PLAYER, MossdeepCity_MysteryEventsHouse_1F_Movement_PlayerEnterBasementEast
+	waitmovement LOCALID_NONE
+	return
+
+MossdeepCity_MysteryEventsHouse_1F_EventScript_EnterBasementWest:: @ 815AE28
+	applymovement VAR_LAST_TALKED, MossdeepCity_MysteryEventsHouse_1F_Movement_OldManMoveAsideLeft
+	applymovement LOCALID_PLAYER, MossdeepCity_MysteryEventsHouse_1F_Movement_PlayerEnterBasementWest
+	waitmovement LOCALID_NONE
+	return
+
+MossdeepCity_MysteryEventsHouse_1F_Movement_PlayerEnterBasementNorth:: @ 815AE3A
+	delay_16
+	walk_up
+	walk_up
+	step_end
+
+MossdeepCity_MysteryEventsHouse_1F_Movement_PlayerEnterBasementEast:: @ 815AE3E
+	delay_16
+	walk_right
+	walk_up
+	step_end
+
+MossdeepCity_MysteryEventsHouse_1F_Movement_PlayerEnterBasementWest:: @ 815AE42
+	delay_16
+	walk_left
+	walk_up
+	step_end
+
+MossdeepCity_MysteryEventsHouse_1F_Movement_OldManMoveAsideLeft:: @ 815AE46
+	walk_left
+	walk_in_place_faster_right
+	step_end
+
+MossdeepCity_MysteryEventsHouse_1F_Movement_OldManMoveAsideRight:: @ 815AE49
+	walk_right
+	walk_in_place_faster_left
+	step_end
+
+MossdeepCity_MysteryEventsHouse_1F_EventScript_Door:: @ 815AE4C
+	msgbox MossdeepCity_MysteryEventsHouse_1F_Text_DoorAppearsToBeLocked, MSGBOX_SIGN
+	end
