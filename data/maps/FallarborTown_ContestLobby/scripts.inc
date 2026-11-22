@@ -88,11 +88,11 @@ FallarborTown_ContestLobby_EventScript_Boy:: @ 8153A8E
 	end
 
 FallarborTown_ContestLobby_EventScript_SketchArtist:: @ 8153A97
-	goto_if_set FLAG_CONTEST_SKETCH_CREATED, FallarborTown_ContestLobby_EventScript_153AA9
+	goto_if_set FLAG_CONTEST_SKETCH_CREATED, FallarborTown_ContestLobby_EventScript_YourSketchIsUp
 	msgbox FallarborTown_ContestLobby_Text_ICreateSketches, MSGBOX_NPC
 	end
 
-FallarborTown_ContestLobby_EventScript_153AA9:: @ 8153AA9
+FallarborTown_ContestLobby_EventScript_YourSketchIsUp:: @ 8153AA9
 	msgbox FallarborTown_ContestLobby_Text_YourSketchIsUp, MSGBOX_NPC
 	end
 
