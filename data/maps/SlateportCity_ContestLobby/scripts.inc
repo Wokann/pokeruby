@@ -20,22 +20,22 @@ SlateportCity_ContestLobby_EventScript_ContestReceptionist:: @ 815541D
 
 SlateportCity_ContestLobby_EventScript_155448:: @ 8155448
 	lockall
-	applywaitmovement 1, SlateportCity_ContestLobby_Movement_1554CC
+	applywaitmovement LOCALID_CONTEST_LOBBY_RECEPTIONIST, SlateportCity_ContestLobby_Movement_1554CC
 	playse SE_BRIDGE_WALK
 	setmetatile 4, 2, METATILE_Contest_WallShadow, TRUE
 	setmetatile 4, 3, METATILE_Contest_FloorShadow, TRUE
 	special DrawWholeMapView
-	applywaitmovement 1, SlateportCity_ContestLobby_Movement_ReceptionistExitCounter
+	applywaitmovement LOCALID_CONTEST_LOBBY_RECEPTIONIST, SlateportCity_ContestLobby_Movement_ReceptionistExitCounter
 	playse SE_BRIDGE_WALK
 	setmetatile 4, 2, METATILE_Contest_CounterFlap_Top, TRUE
 	setmetatile 4, 3, METATILE_Contest_CounterFlap_Bottom, TRUE
 	special DrawWholeMapView
 	delay 20
-	applywaitmovement 1, SlateportCity_ContestLobby_Movement_ReceptionistFacePlayer
+	applywaitmovement LOCALID_CONTEST_LOBBY_RECEPTIONIST, SlateportCity_ContestLobby_Movement_ReceptionistFacePlayer
 	applywaitmovement LOCALID_PLAYER, SlateportCity_ContestLobby_Movement_1554CA
 	msgbox LilycoveCity_ContestLobby_Text_ComeThroughHere, MSGBOX_DEFAULT
 	closemessage
-	applymovement 1, SlateportCity_ContestLobby_Movement_ReceptionistWalkToContestHall
+	applymovement LOCALID_CONTEST_LOBBY_RECEPTIONIST, SlateportCity_ContestLobby_Movement_ReceptionistWalkToContestHall
 	applymovement LOCALID_PLAYER, SlateportCity_ContestLobby_Movement_PlayerWalkToContestHall
 	waitmovement LOCALID_NONE
 	releaseall
@@ -112,7 +112,7 @@ SlateportCity_ContestLobby_EventScript_HavePokeblockCase:: @ 8155526
 SlateportCity_ContestLobby_EventScript_15552F:: @ 815552F
 	lockall
 	fadescreen FADE_TO_BLACK
-	showcontestpainting 3
+	showcontestpainting CONTEST_WINNER_HYPER_1
 	releaseall
 	end
 
