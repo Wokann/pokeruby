@@ -35,12 +35,12 @@ Route111_Text_WhatColorBerriesToLookForToday:: @ 81C57D2
 	.string "I wonder what color BERRIES I'll look\n"
 	.string "for today?$"
 
-Route114_Text_1C5803:: @ 81C5803
+Route114_Text_GatheringBerriesToWinContestShareBerry:: @ 81C5803
 	.string "I'm gathering BERRIES so I can win a\n"
 	.string "POKéMON CONTEST.\p"
 	.string "If you'd like, I'll share one with you.$"
 
-Route114_Text_1C5861:: @ 81C5861
+Route114_Text_GoodLuckToYouToo:: @ 81C5861
 	.string "Good luck to you, too!$"
 
 Route114_Text_FunToThinkAboutBerries:: @ 81C5878
