@@ -3,10 +3,10 @@ SkyPillar_Top_MapScripts:: @ 815F302
 	.byte 0
 
 SkyPillar_Top_OnResume:: @ 815F308
-	call_if_set FLAG_SYS_CTRL_OBJ_DELETE, SkyPillar_Top_EventScript_TryRemoveRayquaza
+	call_if_set FLAG_SYS_CTRL_OBJ_DELETE, SkyPillar_Top_EventScript_RemoveRayquaza
 	end
 
-SkyPillar_Top_EventScript_TryRemoveRayquaza:: @ 815F312
+SkyPillar_Top_EventScript_RemoveRayquaza:: @ 815F312
 	removeobject VAR_LAST_TALKED
 	return
 
