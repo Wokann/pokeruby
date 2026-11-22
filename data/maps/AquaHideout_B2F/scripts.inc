@@ -9,7 +9,11 @@ AquaHideout_B2F_OnTransition:: @ 815D8B7
 AquaHideout_B2F_EventScript_15D8BD:: @ 815D8BD
 MagmaHideout_B2F_EventScript_15D8BD:: @ 815D8BD
 	lockall
-	setvar VAR_0x8008, 1
+	.ifdef SAPPHIRE
+	setvar VAR_0x8008, LOCALID_AQUA_HIDEOUT_MATT
+	.else
+	setvar VAR_0x8008, LOCALID_MAGMA_HIDEOUT_TABITHA
+	.endif
 	playse SE_PIN
 	applywaitmovement VAR_0x8008, Common_Movement_ExclamationMark
 	.ifdef SAPPHIRE
@@ -30,11 +34,15 @@ MagmaHideout_B2F_EventScript_15D8E1:: @ 815D8E1
 	end
 
 AquaHideout_B2F_EventScript_SubmarineEscape:: @ 815D8FD
-	setvar VAR_0x8008, 1
+	.ifdef SAPPHIRE
+	setvar VAR_0x8008, LOCALID_AQUA_HIDEOUT_MATT
+	.else
+	setvar VAR_0x8008, LOCALID_MAGMA_HIDEOUT_TABITHA
+	.endif
 	.ifdef SAPPHIRE
 	setvar VAR_0x8009, LOCALID_AQUA_HIDEOUT_SUBMARINE
 	.else
-	setvar VAR_0x8009, 3
+	setvar VAR_0x8009, LOCALID_MAGMA_HIDEOUT_SUBMARINE
 	.endif
 	.ifdef SAPPHIRE
 	applymovement VAR_0x8008, Common_Movement_WalkInPlaceFasterLeft
