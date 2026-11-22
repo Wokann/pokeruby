@@ -98,7 +98,7 @@ Route110_TrickHouseEntrance_Text_DidYouNotComeToClaimReward:: @ 819C0FC
 	.string "Hah?\n"
 	.string "Did you not come to claim your reward?$"
 
-Route110_TrickHouseEntrance_Text_MechadollWhichTent:: @ 819C128
+Route110_TrickHouseEntrance_Text_MechadollTakeRewardToFollow:: @ 819C128
 	.string "MECHADOLL 5 I AM!\n"
 	.string "IF REWARD IS NOT TAKEN BY YOU,\l"
 	.string "THEN TRICK MASTER YOU CANNOT FOLLOW.$"

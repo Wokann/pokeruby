@@ -311,7 +311,7 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "Route110_EventScript_14F946",
+      "script": "Route110_EventScript_EvilTeamGrunt1",
       "flag": "FLAG_HIDE_EVIL_TEAM_ROUTE110"
     },
     {
@@ -324,7 +324,7 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "Route110_EventScript_14F95C",
+      "script": "Route110_EventScript_EvilTeamGrunt2",
       "flag": "FLAG_HIDE_EVIL_TEAM_ROUTE110"
     },
     {
@@ -337,7 +337,7 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "Route110_EventScript_14F972",
+      "script": "Route110_EventScript_EvilTeamGrunt3",
       "flag": "FLAG_HIDE_EVIL_TEAM_ROUTE110"
     },
     {
@@ -350,7 +350,7 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "Route110_EventScript_14F988",
+      "script": "Route110_EventScript_EvilTeamGrunt4",
       "flag": "FLAG_HIDE_EVIL_TEAM_ROUTE110"
     },
     {

@@ -100,7 +100,7 @@ Route110_TrickHouseEntrance_Text_DidYouNotComeToClaimReward:: @ 819C0FC
 	.string "Was? Du kommst nicht, um deine\n"
 	.string "Belohnung abzuholen?$"
 
-Route110_TrickHouseEntrance_Text_MechadollWhichTent:: @ 819C128
+Route110_TrickHouseEntrance_Text_MechadollTakeRewardToFollow:: @ 819C128
 	.string "ROBOPUPPE 5 BIN ICH!\n"
 	.string "HOLST DU DIE BELOHNUNG NICHT AB,\l"
 	.string "DANN KANNST DU RÄTSELMEISTER NICHT\l"

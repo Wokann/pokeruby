@@ -1,4 +1,4 @@
-Route110_Text_16E6C0:: @ 816E6C0
+Route110_Text_WeCantTalkAboutEvilTeamActivities:: @ 816E6C0
 	.string "TEAM {EVIL_TEAM}S Aktivitäten müssen im\n"
 	.string "Moment geheim bleiben!$"
 
@@ -7,12 +7,12 @@ Route110_Text_KickUpARuckus:: @ 816E6F2
 	.string "GRAPHITPORT CITY gehen und ein\l"
 	.string "bisschen Krawall machen.$"
 
-Route110_Text_16E729:: @ 816E729
+Route110_Text_MyFirstJobInEvilTeam:: @ 816E729
 	.string "Das ist mein erster Job, seit ich dem\n"
 	.string "TEAM {EVIL_TEAM} beigetreten bin. Ich bin\l"
 	.string "ganz tatterig.$"
 
-Route110_Text_16E76A:: @ 816E76A
+Route110_Text_EvilTeamActionsBringSmiles:: @ 816E76A
 	.string "TEAM {EVIL_TEAM}S Aktionen zaubern ein\n"
 	.string "Lächeln auf jedes Gesicht!$"
 
@@ -187,7 +187,7 @@ Route110_Text_SlateportCitySign:: @ 816F381
 Route110_Text_CyclingRoadSign:: @ 816F39C
 	.string "KÜSTENRADWEG$"
 
-Route110_Text_16F3B1:: @ 816F3B1
+Route110_Text_EvilTeamRules:: @ 816F3B1
 	.string "“TEAM {EVIL_TEAM} HÄRRSCHD!”\p"
 	.string "Das hat jemand auf das Schild\n"
 	.string "gekritzelt...$"
