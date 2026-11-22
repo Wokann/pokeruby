@@ -5,7 +5,7 @@ FortreeCity_House1_EventScript_Trader:: @ 8157E13
 	lock
 	faceplayer
 	goto_if_set FLAG_FORTREE_NPC_TRADE_COMPLETED, FortreeCity_House1_EventScript_TradeCompleted
-	setvar VAR_0x8008, 1
+	setvar VAR_0x8008, INGAME_TRADE_SKITTY
 	copyvar VAR_0x8004, VAR_0x8008
 	specialvar VAR_RESULT, GetInGameTradeSpeciesInfo
 	copyvar VAR_0x8009, VAR_RESULT
