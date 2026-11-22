@@ -47,7 +47,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "NULL",
-      "flag": "FLAG_HIDE_BIRCH_BATTLE_POOCHYENA"
+      "flag": "FLAG_HIDE_ROUTE_101_BIRCH_POOCHYENA_BATTLE"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_BIRCHS_BAG",
@@ -63,6 +63,7 @@
       "flag": "FLAG_HIDE_ROUTE_101_BIRCH_STARTERS_BAG"
     },
     {
+      "local_id": "LOCALID_ROUTE101_POOCHYENA",
       "graphics_id": "OBJ_EVENT_GFX_POOCHYENA",
       "x": 10,
       "y": 13,
@@ -73,7 +74,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "NULL",
-      "flag": "FLAG_HIDE_POOCHYENA_ROUTE101"
+      "flag": "FLAG_HIDE_ROUTE_101_POOCHYENA"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_PROF_BIRCH",
