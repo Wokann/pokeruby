@@ -19,31 +19,31 @@ Route128_EventScript_15213F:: @ 815213F
 	special StartDroughtWeatherBlend
 	waitstate
 	.endif
-	applywaitmovement 4, Route128_Movement_152271
+	applywaitmovement LOCALID_ROUTE128_EVIL_LEADER, Route128_Movement_152271
 	msgbox Route128_Text_171EE0, MSGBOX_DEFAULT
-	applywaitmovement 4, Route128_Movement_152279
+	applywaitmovement LOCALID_ROUTE128_EVIL_LEADER, Route128_Movement_152279
 	msgbox Route128_Text_171F35, MSGBOX_DEFAULT
 	closemessage
-	applywaitmovement 5, Route128_Movement_152293
-	applywaitmovement 4, Common_Movement_WalkInPlaceFasterUp
+	applywaitmovement LOCALID_ROUTE128_GOOD_LEADER, Route128_Movement_152293
+	applywaitmovement LOCALID_ROUTE128_EVIL_LEADER, Common_Movement_WalkInPlaceFasterUp
 	msgbox Route128_Text_171F4B, MSGBOX_DEFAULT
 	closemessage
-	applywaitmovement 5, Route128_Movement_1522A1
+	applywaitmovement LOCALID_ROUTE128_GOOD_LEADER, Route128_Movement_1522A1
 	applywaitmovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterUp
 	msgbox Route128_Text_172008, MSGBOX_DEFAULT
 	closemessage
-	applymovement 4, Route128_Movement_15227E
+	applymovement LOCALID_ROUTE128_EVIL_LEADER, Route128_Movement_15227E
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterLeft
-	applymovement 5, Route128_Movement_152290
+	applymovement LOCALID_ROUTE128_GOOD_LEADER, Route128_Movement_152290
 	waitmovement LOCALID_NONE
 	msgbox Route128_Text_17210B, MSGBOX_DEFAULT
 	closemessage
 	delay 40
-	applymovement 5, Route128_Movement_152296
-	applymovement 4, Route128_Movement_152283
+	applymovement LOCALID_ROUTE128_GOOD_LEADER, Route128_Movement_152296
+	applymovement LOCALID_ROUTE128_EVIL_LEADER, Route128_Movement_152283
 	waitmovement LOCALID_NONE
-	removeobject 5
-	removeobject 4
+	removeobject LOCALID_ROUTE128_GOOD_LEADER
+	removeobject LOCALID_ROUTE128_EVIL_LEADER
 	delay 100
 	setfieldeffectargument 0, 1
 	dofieldeffect FLDEFF_NPCFLY_OUT
