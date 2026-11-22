@@ -1164,15 +1164,15 @@ Route112_Text_CarolPostBattle:: @ 81BB958
 	.string "at singing or POKéMON.\p"
 	.string "If you have the most fun, you win!$"
 
-Route113_Text_1BB9BA:: @ 81BB9BA
+Route113_Text_NealIntro:: @ 81BB9BA
 	.string "Can you guess why it's so cool\n"
 	.string "around here?$"
 
-Route113_Text_1BB9E6:: @ 81BB9E6
+Route113_Text_NealDefeat:: @ 81BB9E6
 	.string "Peeuuw!\n"
 	.string "That stinks!$"
 
-Route113_Text_1BB9FB:: @ 81BB9FB
+Route113_Text_NealPostBattle:: @ 81BB9FB
 	.string "The volcanic ash blocks the sun, so it\n"
 	.string "doesn't get very warm.\p"
 	.string "That's good for me - I can't stand heat!$"

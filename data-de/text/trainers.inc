@@ -1183,15 +1183,15 @@ Route112_Text_CarolPostBattle:: @ 81BB958
 	.string "Wenn du Spaß hast, hast du schon\n"
 	.string "gewonnen!$"
 
-Route113_Text_1BB9BA:: @ 81BB9BA
+Route113_Text_NealIntro:: @ 81BB9BA
 	.string "Rate mal, warum es hier draußen so\n"
 	.string "kühl ist.$"
 
-Route113_Text_1BB9E6:: @ 81BB9E6
+Route113_Text_NealDefeat:: @ 81BB9E6
 	.string "Puuuh äääh!\n"
 	.string "Das stinkt!$"
 
-Route113_Text_1BB9FB:: @ 81BB9FB
+Route113_Text_NealPostBattle:: @ 81BB9FB
 	.string "Die Vulkanasche lässt die Sonnen-\n"
 	.string "strahlen nicht durch. Es bleibt kalt.\p"
 	.string "Ich finde das angenehm, ich mag\n"
