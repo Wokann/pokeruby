@@ -7,12 +7,12 @@ Route112_OnTransition:: @ 8150508
 	setvar VAR_JAGGED_PASS_ASH_WEATHER, 0
 	end
 
-Route112_EventScript_150513:: @ 8150513
-	msgbox Route112_Text_16FDF0, MSGBOX_NPC
+Route112_EventScript_EvilTeamGrunt1:: @ 8150513
+	msgbox Route112_Text_WhereAreTheOthersWhoWentToFallarbor, MSGBOX_NPC
 	end
 
-Route112_EventScript_15051C:: @ 815051C
-	msgbox Route112_Text_16FE3E, MSGBOX_NPC
+Route112_EventScript_EvilTeamGrunt2:: @ 815051C
+	msgbox Route112_Text_WantToRideCableCarToTop, MSGBOX_NPC
 	end
 
 Route112_EventScript_MtChimneyCableCarSign:: @ 8150525

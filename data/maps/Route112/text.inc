@@ -1,9 +1,9 @@
-Route112_Text_16FDF0:: @ 816FDF0
+Route112_Text_WhereAreTheOthersWhoWentToFallarbor:: @ 816FDF0
 	.string "Grumble...\p"
 	.string "What happened to the others who went\n"
 	.string "to FALLARBOR? They're late...$"
 
-Route112_Text_16FE3E:: @ 816FE3E
+Route112_Text_WantToRideCableCarToTop:: @ 816FE3E
 	.string "Grumble...\p"
 	.string "I'd like to ride the CABLE CAR to the\n"
 	.string "top, too..$"

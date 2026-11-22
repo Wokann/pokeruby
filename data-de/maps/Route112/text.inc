@@ -1,9 +1,9 @@
-Route112_Text_16FDF0:: @ 816FDF0
+Route112_Text_WhereAreTheOthersWhoWentToFallarbor:: @ 816FDF0
 	.string "Grummel...\p"
 	.string "Wo bleiben nur die anderen, die in LAUB-\n"
 	.string "WECHSELFELD waren? Sie sind spät dran.$"
 
-Route112_Text_16FE3E:: @ 816FE3E
+Route112_Text_WantToRideCableCarToTop:: @ 816FE3E
 	.string "Grummel...\p"
 	.string "Ich möchte auch mit der SEILBAHN nach\n"
 	.string "oben auf den Gipfel fahren...$"
