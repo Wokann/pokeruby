@@ -15,7 +15,7 @@ PetalburgCity_Gym_EventScript_OpenUnlockedDoors:: @ 81544A3
 	call PetalburgCity_Gym_EventScript_OpenGymEntranceDoors
 	call_if_defeated TRAINER_RANDALL, PetalburgCity_Gym_EventScript_OpenSpeedRoomDoors
 	call_if_defeated TRAINER_MARY, PetalburgCity_Gym_EventScript_OpenAccuracyRoomDoors
-	call_if_defeated TRAINER_PARKER, PetalburgCity_Gym_EventScript_OpenConfusionRoomDoors
+	call_if_defeated TRAINER_PARKER, PetalburgCity_Gym_EventScript_OpenZeroReductionRoomDoors
 	call_if_defeated TRAINER_LORI, PetalburgCity_Gym_EventScript_OpenDefenseRoomDoors
 	call_if_defeated TRAINER_GEORGE, PetalburgCity_Gym_EventScript_OpenRecoveryRoomDoors
 	call_if_defeated TRAINER_JODY, PetalburgCity_Gym_EventScript_OpenStrengthRoomDoors
@@ -27,7 +27,7 @@ PetalburgCity_Gym_EventScript_UnlockAllDoors:: @ 81544ED
 	call PetalburgCity_Gym_EventScript_OpenGymEntranceDoors
 	call PetalburgCity_Gym_EventScript_OpenSpeedRoomDoors
 	call PetalburgCity_Gym_EventScript_OpenAccuracyRoomDoors
-	call PetalburgCity_Gym_EventScript_OpenConfusionRoomDoors
+	call PetalburgCity_Gym_EventScript_OpenZeroReductionRoomDoors
 	call PetalburgCity_Gym_EventScript_OpenDefenseRoomDoors
 	call PetalburgCity_Gym_EventScript_OpenRecoveryRoomDoors
 	call PetalburgCity_Gym_EventScript_OpenStrengthRoomDoors
@@ -674,14 +674,14 @@ PetalburgCity_Gym_EventScript_RandallPostBadge:: @ 8154E29
 	end
 
 PetalburgCity_Gym_EventScript_Parker:: @ 8154E32
-	trainerbattle_single TRAINER_PARKER, PetalburgCity_Gym_Text_ParkerIntro, PetalburgCity_Gym_Text_ParkerDefeat, PetalburgCity_Gym_EventScript_SlideOpenConfusionRoomDoors
+	trainerbattle_single TRAINER_PARKER, PetalburgCity_Gym_Text_ParkerIntro, PetalburgCity_Gym_Text_ParkerDefeat, PetalburgCity_Gym_EventScript_SlideOpenZeroReductionRoomDoors
 	goto_if_set FLAG_DEFEATED_PETALBURG_GYM, PetalburgCity_Gym_EventScript_ParkerPostBadge
 	msgbox PetalburgCity_Gym_Text_ParkerPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-PetalburgCity_Gym_EventScript_SlideOpenConfusionRoomDoors:: @ 8154E56
+PetalburgCity_Gym_EventScript_SlideOpenZeroReductionRoomDoors:: @ 8154E56
 	setvar VAR_0x8005, 0
-	call PetalburgCity_Gym_EventScript_OpenConfusionRoomDoors
+	call PetalburgCity_Gym_EventScript_OpenZeroReductionRoomDoors
 	special DrawWholeMapView
 	release
 	end
@@ -796,11 +796,11 @@ PetalburgCity_Gym_EventScript_OpenAccuracyRoomDoors:: @ 8154FDC
 	call PetalburgCity_Gym_EventScript_SetAccuracyRoomDoorMetatiles
 	return
 
-PetalburgCity_Gym_EventScript_OpenConfusionRoomDoors:: @ 8154FFD
+PetalburgCity_Gym_EventScript_OpenZeroReductionRoomDoors:: @ 8154FFD
 	setvar VAR_0x8004, 4
 	call_if_eq VAR_0x8005, 0, PetalburgCity_Gym_EventScript_SlideOpenRoomDoors
 	call_if_eq VAR_0x8005, 1, PetalburgCity_Gym_EventScript_UnlockRoomDoors
-	call PetalburgCity_Gym_EventScript_SetConfusionRoomDoorMetatiles
+	call PetalburgCity_Gym_EventScript_SetZeroReductionRoomDoorMetatiles
 	return
 
 PetalburgCity_Gym_EventScript_OpenDefenseRoomDoors:: @ 815501E
@@ -852,7 +852,7 @@ PetalburgCity_Gym_EventScript_SetAccuracyRoomDoorMetatiles:: @ 81550EC
 	setmetatile 2, 72, METATILE_PetalburgGym_RoomEntrance_Right, FALSE
 	return
 
-PetalburgCity_Gym_EventScript_SetConfusionRoomDoorMetatiles:: @ 8155111
+PetalburgCity_Gym_EventScript_SetZeroReductionRoomDoorMetatiles:: @ 8155111
 	setmetatile 1, 20, METATILE_PetalburgGym_RoomEntrance_Left, FALSE
 	setmetatile 2, 20, METATILE_PetalburgGym_RoomEntrance_Right, FALSE
 	return
