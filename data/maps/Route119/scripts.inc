@@ -101,7 +101,7 @@ Route119_EventScript_DefeatedMay:: @ 81512BD
 	msgbox Route119_Text_MayPresentForYou, MSGBOX_DEFAULT
 	call Route119_EventScript_GiveFlyHM
 	msgbox Route119_Text_MayExplainFly, MSGBOX_DEFAULT
-	goto Route119_EventScript_151362
+	goto Route119_EventScript_RivalExit
 	end
 
 Route119_EventScript_BattleBrendan:: @ 81512D8
@@ -131,7 +131,7 @@ Route119_EventScript_DefeatedBrendan:: @ 8151337
 	msgbox Route119_Text_BrendanIllGiveYouThis, MSGBOX_DEFAULT
 	call Route119_EventScript_GiveFlyHM
 	msgbox Route119_Text_BrendanExplainFly, MSGBOX_DEFAULT
-	goto Route119_EventScript_151362
+	goto Route119_EventScript_RivalExit
 	end
 
 Route119_EventScript_GiveFlyHM:: @ 8151352
@@ -139,7 +139,7 @@ Route119_EventScript_GiveFlyHM:: @ 8151352
 	setflag FLAG_RECEIVED_HM_FLY
 	return
 
-Route119_EventScript_151362:: @ 8151362
+Route119_EventScript_RivalExit:: @ 8151362
 	closemessage
 	call_if_eq VAR_TEMP_1, 1, Route119_EventScript_SetRivalPos1
 	call_if_eq VAR_TEMP_1, 2, Route119_EventScript_SetRivalPos2
@@ -322,12 +322,12 @@ Route119_EventScript_Hideo:: @ 8151597
 	msgbox Route119_Text_HideoPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route119_EventScript_1515AE:: @ 81515AE
-	trainerbattle_single TRAINER_EUGENE, Route119_Text_1BEED0, Route119_Text_1BEF37
-	msgbox Route119_Text_1BEF67, MSGBOX_AUTOCLOSE
+Route119_EventScript_Eugene:: @ 81515AE
+	trainerbattle_single TRAINER_EUGENE, Route119_Text_EugeneIntro, Route119_Text_EugeneDefeat
+	msgbox Route119_Text_EugenePostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route119_EventScript_1515C5:: @ 81515C5
+Route119_EventScript_BridgeGrunt1:: @ 81515C5
 	lock
 	faceplayer
 	msgbox Route119_Text_StayAwayFromWeatherInstitute, MSGBOX_DEFAULT
@@ -336,7 +336,7 @@ Route119_EventScript_1515C5:: @ 81515C5
 	release
 	end
 
-Route119_EventScript_1515DC:: @ 81515DC
+Route119_EventScript_BridgeGrunt2:: @ 81515DC
 	lock
 	faceplayer
 	msgbox Route119_Text_DontGoNearWeatherInstitute, MSGBOX_DEFAULT

@@ -44,7 +44,7 @@ Route119_WeatherInstitute_1F_Text_ProfStudyingRain:: @ 819ED6B
 	.string "Und daher erforscht der PROFESSOR,\n"
 	.string "wie man den Regen positiv nutzen kann.$"
 
-Route119_WeatherInstitute_1F_Text_19EE25:: @ 819EE25
+Route119_WeatherInstitute_1F_Text_WhatWasEvilTeamUpTo:: @ 819EE25
 	.string "Hallo! Dein beherztes Eingreifen hat\n"
 	.string "uns gerettet!\p"
 	.string "Ich verstehe nur nicht, was die {EVIL_TEAM}S\n"

@@ -16,12 +16,12 @@ Route119_WeatherInstitute_1F_EventScript_LittleBoy:: @ 8163C4D
 	lock
 	faceplayer
 	special GetPlayerBigGuyGirlString
-	goto_if_eq VAR_WEATHER_INSTITUTE_STATE, 0, Route119_WeatherInstitute_1F_EventScript_163C67
+	goto_if_eq VAR_WEATHER_INSTITUTE_STATE, 0, Route119_WeatherInstitute_1F_EventScript_LittleBoyEvilTeamHere
 	msgbox Route119_WeatherInstitute_1F_Text_WowYoureStrong, MSGBOX_DEFAULT
 	release
 	end
 
-Route119_WeatherInstitute_1F_EventScript_163C67:: @ 8163C67
+Route119_WeatherInstitute_1F_EventScript_LittleBoyEvilTeamHere:: @ 8163C67
 	msgbox Route119_WeatherInstitute_1F_Text_EveryoneWentUpstairs, MSGBOX_DEFAULT
 	release
 	end
@@ -31,7 +31,7 @@ Route119_WeatherInstitute_1F_EventScript_InstituteWorker1:: @ 8163C71
 	end
 
 Route119_WeatherInstitute_1F_EventScript_InstituteWorker2:: @ 8163C7A
-	msgbox Route119_WeatherInstitute_1F_Text_19EE25, MSGBOX_NPC
+	msgbox Route119_WeatherInstitute_1F_Text_WhatWasEvilTeamUpTo, MSGBOX_NPC
 	end
 
 Route119_WeatherInstitute_1F_EventScript_Bed:: @ 8163C83
