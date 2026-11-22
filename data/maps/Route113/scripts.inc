@@ -46,9 +46,9 @@ Route113_EventScript_TrainerTipsRegisterKeyItems:: @ 8150632
 	msgbox Route113_Text_TrainerTipsRegisterKeyItems, MSGBOX_SIGN
 	end
 
-Route113_EventScript_15063B:: @ 815063B
-	trainerbattle_single TRAINER_NEAL, Route113_Text_1BB9BA, Route113_Text_1BB9E6
-	msgbox Route113_Text_1BB9FB, MSGBOX_AUTOCLOSE
+Route113_EventScript_Neal:: @ 815063B
+	trainerbattle_single TRAINER_NEAL, Route113_Text_NealIntro, Route113_Text_NealDefeat
+	msgbox Route113_Text_NealPostBattle, MSGBOX_AUTOCLOSE
 	end
 
 Route113_EventScript_Dillon:: @ 8150652
