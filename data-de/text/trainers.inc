@@ -349,14 +349,14 @@ Route105_Text_LuisPostBattle:: @ 81B8CA9
 	.string "Wenn du zu ertrinken drohst, musst du\n"
 	.string "mit einem Arm in Richtung Strand winken.$"
 
-Route105_Text_1B8CEE:: @ 81B8CEE
+Route105_Text_AustinIntro:: @ 81B8CEE
 	.string "Im tiefen, blauen Meer schwimmen...\n"
 	.string "Das ist das Größte überhaupt!$"
 
-Route105_Text_1B8D23:: @ 81B8D23
+Route105_Text_AustinDefeated:: @ 81B8D23
 	.string "Ich bin abgesoffen...$"
 
-Route105_Text_1B8D45:: @ 81B8D45
+Route105_Text_AustinPostBattle:: @ 81B8D45
 	.string "Warum ist das Meer blau?\p"
 	.string "Im MUSEUM in GRAPHITPORT CITY habe ich\n"
 	.string "etwas dazu gelernt, habe es aber\l"
@@ -375,16 +375,16 @@ Route105_Text_PostBattle:: @ 81B8DED
 	.string "Dann würde ich nur... Huups! Ich verrate\n"
 	.string "dir doch nicht mein Gewicht!$"
 
-Route105_Text_1B8E66:: @ 81B8E66
+Route105_Text_DawnIntro:: @ 81B8E66
 	.string "Der blaue, blaue Himmel...\n"
 	.string "Das unendliche Meer...\l"
 	.string "Es ist so friedlich...$"
 
-Route105_Text_1B8EA0:: @ 81B8EA0
+Route105_Text_DawnDefeated:: @ 81B8EA0
 	.string "Ich habe verloren, weil ich hier nur\n"
 	.string "herumhänge...$"
 
-Route105_Text_1B8EBD:: @ 81B8EBD
+Route105_Text_DawnPostBattle:: @ 81B8EBD
 	.string "So war der Kampf mit mir wenigstens\n"
 	.string "entspannend. Kicher...$"
 
