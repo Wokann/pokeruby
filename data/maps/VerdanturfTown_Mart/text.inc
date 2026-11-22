@@ -4,7 +4,7 @@ VerdanturfTown_Mart_Text_XSpecialIsCrucial:: @ 81781C9
 	.string "It jacks up the power of some moves\n"
 	.string "even though it's only for one battle.$"
 
-VerdanturfTown_Mart_Text_NoStrategyGuidesForContest:: @ 8178240
+VerdanturfTown_Mart_Text_NoItemsToWinContests:: @ 8178240
 	.string "They don't sell any items that will let\n"
 	.string "you win CONTESTS...\p"
 	.string "It means you have to raise POKéMON\n"

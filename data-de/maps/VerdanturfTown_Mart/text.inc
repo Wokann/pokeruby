@@ -4,7 +4,7 @@ VerdanturfTown_Mart_Text_XSpecialIsCrucial:: @ 81781C9
 	.string "Es erhöht die Stärke mancher Attacken.\n"
 	.string "Aber leider nur für einen Kampf.$"
 
-VerdanturfTown_Mart_Text_NoStrategyGuidesForContest:: @ 8178240
+VerdanturfTown_Mart_Text_NoItemsToWinContests:: @ 8178240
 	.string "Sie verkaufen keine Items, mit denen\n"
 	.string "man einen WETTBEWERB gewinnen kann...\p"
 	.string "Und das bedeutet, dass du deine\n"

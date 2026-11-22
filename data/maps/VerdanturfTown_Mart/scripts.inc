@@ -31,7 +31,7 @@ VerdanturfTown_Mart_EventScript_Boy:: @ 8153EEE
 	end
 
 VerdanturfTown_Mart_EventScript_ExpertF:: @ 8153EF7
-	msgbox VerdanturfTown_Mart_Text_NoStrategyGuidesForContest, MSGBOX_NPC
+	msgbox VerdanturfTown_Mart_Text_NoItemsToWinContests, MSGBOX_NPC
 	end
 
 VerdanturfTown_Mart_EventScript_Lass:: @ 8153F00
