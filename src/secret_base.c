@@ -1189,7 +1189,7 @@ void unref_sub_80BCD7C(u8 secretBaseIndex)
     }
 }
 
-void sub_80BCE1C(void)
+void PrepSecretBaseBattle(void)
 {
     u16 curBaseIndex = VarGet(VAR_CURRENT_SECRET_BASE);
 
