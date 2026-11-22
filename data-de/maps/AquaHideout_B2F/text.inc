@@ -1,4 +1,4 @@
-AquaHideout_B2F_Text_197093:: @ 8197093
+AquaHideout_B2F_Text_AdminIntro:: @ 8197093
 	.string "Hehehehe... Du hast es tatsächlich\n"
 	.string "bis hierher geschafft?\p"
 	.string "Da haben wir dich wohl etwas\n"
@@ -9,7 +9,7 @@ AquaHideout_B2F_Text_197093:: @ 8197093
 	.string "Ich schinde keine Zeit heraus. Ich\n"
 	.string "werde dich pulverisieren!$"
 
-AquaHideout_B2F_Text_197145:: @ 8197145
+AquaHideout_B2F_Text_AdminDefeat:: @ 8197145
 	.string "Hehehe...\n"
 	.string "Dann habe ich eben auch verloren. Pöh.$"
 
@@ -18,7 +18,7 @@ AquaHideout_B2F_Text_OurBossGotThroughHisPreparations:: @ 8197162
 	.string "Während ich mit dir gespielt habe, hat\n"
 	.string "sich unser BOSS vorbereitet!$"
 
-AquaHideout_B2F_Text_1971AE:: @ 81971AE
+AquaHideout_B2F_Text_AdminPostBattle:: @ 81971AE
 	.string "Hehehe!\p"
 	.string "Unser BOSS ist schon unterwegs zu\n"
 	.string "einer Unterwasserhöhle!\p"

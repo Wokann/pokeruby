@@ -7,7 +7,7 @@ AquaHideout_1F_MapScript1_15D7C8:: @ 815D7C8
 	end
 
 AquaHideout_1F_EventScript_HideoutEntranceGrunt1:: @ 815D7CE
-MagmaHideout_1F_EventScript_15D7CE:: @ 815D7CE
+MagmaHideout_1F_EventScript_HideoutEntranceGrunt1:: @ 815D7CE
 	lock
 	faceplayer
 	goto_if_set FLAG_MT_PYRE_ORB_STOLEN, AquaHideout_1F_EventScript_SlateportHint1
@@ -21,7 +21,7 @@ AquaHideout_1F_EventScript_SlateportHint1:: @ 815D7E3
 	end
 
 AquaHideout_1F_EventScript_HideoutEntranceGrunt2:: @ 815D7ED
-MagmaHideout_1F_EventScript_15D7ED:: @ 815D7ED
+MagmaHideout_1F_EventScript_HideoutEntranceGrunt2:: @ 815D7ED
 	lock
 	faceplayer
 	goto_if_set FLAG_MT_PYRE_ORB_STOLEN, AquaHideout_1F_EventScript_SlateportHint2
@@ -35,7 +35,7 @@ AquaHideout_1F_EventScript_SlateportHint2:: @ 815D802
 	end
 
 AquaHideout_1F_EventScript_Grunt1:: @ 815D80C
-MagmaHideout_1F_EventScript_15D80C:: @ 815D80C
+MagmaHideout_1F_EventScript_Grunt1:: @ 815D80C
 	trainerbattle_single TRAINER_HIDEOUT_1F_GRUNT, AquaHideout_1F_Text_Grunt1Intro, AquaHideout_1F_Text_Grunt1Defeat, AquaHideout_1F_EventScript_Grunt1Defeated
 	msgbox AquaHideout_1F_Text_Grunt1PostBattle, MSGBOX_AUTOCLOSE
 	end
