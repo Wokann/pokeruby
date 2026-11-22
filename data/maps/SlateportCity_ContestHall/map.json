@@ -38,6 +38,7 @@
       "flag": "0"
     },
     {
+      "local_id": "LOCALID_SLATEPORT_CONTEST_MC",
       "graphics_id": "OBJ_EVENT_GFX_WOMAN_3",
       "x": 9,
       "y": 8,
@@ -47,10 +48,11 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "SlateportCity_ContestHall_EventScript_15559F",
+      "script": "SlateportCity_ContestHall_EventScript_ContestMC",
       "flag": "0"
     },
     {
+      "local_id": "LOCALID_SLATEPORT_CONTEST_JUDGE",
       "graphics_id": "OBJ_EVENT_GFX_CONTEST_JUDGE",
       "x": 12,
       "y": 8,
@@ -60,10 +62,11 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "SlateportCity_ContestHall_EventScript_1555B4",
+      "script": "SlateportCity_ContestHall_EventScript_ContestJudge",
       "flag": "0"
     },
     {
+      "local_id": "LOCALID_SLATEPORT_CONTESTANT_1",
       "graphics_id": "OBJ_EVENT_GFX_GIRL_1",
       "x": 7,
       "y": 11,
@@ -73,10 +76,11 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "SlateportCity_ContestHall_EventScript_1555C9",
+      "script": "SlateportCity_ContestHall_EventScript_Contestant1",
       "flag": "0"
     },
     {
+      "local_id": "LOCALID_SLATEPORT_CONTESTANT_2",
       "graphics_id": "OBJ_EVENT_GFX_BOY_2",
       "x": 9,
       "y": 11,
@@ -86,10 +90,11 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "SlateportCity_ContestHall_EventScript_1555DE",
+      "script": "SlateportCity_ContestHall_EventScript_Contestant2",
       "flag": "0"
     },
     {
+      "local_id": "LOCALID_SLATEPORT_CONTESTANT_3",
       "graphics_id": "OBJ_EVENT_GFX_BOY_1",
       "x": 11,
       "y": 11,
@@ -99,10 +104,11 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "SlateportCity_ContestHall_EventScript_1555F3",
+      "script": "SlateportCity_ContestHall_EventScript_Contestant3",
       "flag": "0"
     },
     {
+      "local_id": "LOCALID_SLATEPORT_CONTESTANT_4",
       "graphics_id": "OBJ_EVENT_GFX_FAT_MAN",
       "x": 13,
       "y": 11,
@@ -112,10 +118,11 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "SlateportCity_ContestHall_EventScript_155608",
+      "script": "SlateportCity_ContestHall_EventScript_Contestant4",
       "flag": "0"
     },
     {
+      "local_id": "LOCALID_SLATEPORT_CONTEST_AUDIENCE_1",
       "graphics_id": "OBJ_EVENT_GFX_MANIAC",
       "x": 8,
       "y": 6,
@@ -125,10 +132,11 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "SlateportCity_ContestHall_EventScript_15561D",
+      "script": "SlateportCity_ContestHall_EventScript_ContestAudience1",
       "flag": "0"
     },
     {
+      "local_id": "LOCALID_SLATEPORT_CONTEST_AUDIENCE_2",
       "graphics_id": "OBJ_EVENT_GFX_HIKER",
       "x": 12,
       "y": 6,
@@ -138,10 +146,11 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "SlateportCity_ContestHall_EventScript_155632",
+      "script": "SlateportCity_ContestHall_EventScript_ContestAudience2",
       "flag": "0"
     },
     {
+      "local_id": "LOCALID_SLATEPORT_CONTEST_AUDIENCE_3",
       "graphics_id": "OBJ_EVENT_GFX_BOY_3",
       "x": 5,
       "y": 10,
@@ -151,10 +160,11 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "SlateportCity_ContestHall_EventScript_15565C",
+      "script": "SlateportCity_ContestHall_EventScript_ContestAudience3",
       "flag": "0"
     },
     {
+      "local_id": "LOCALID_SLATEPORT_CONTEST_AUDIENCE_4",
       "graphics_id": "OBJ_EVENT_GFX_BOY_1",
       "x": 15,
       "y": 10,
@@ -164,7 +174,7 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "SlateportCity_ContestHall_EventScript_155647",
+      "script": "SlateportCity_ContestHall_EventScript_ContestAudience4",
       "flag": "0"
     },
     {
@@ -177,7 +187,7 @@
       "movement_range_y": 4,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "SlateportCity_ContestHall_EventScript_15555E",
+      "script": "SlateportCity_ContestHall_EventScript_TormentGiver",
       "flag": "0"
     }
   ],
@@ -205,7 +215,7 @@
       "y": 14,
       "elevation": 3,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "SlateportCity_ContestHall_EventScript_155671"
+      "script": "SlateportCity_ContestHall_EventScript_HyperRankStageSign"
     },
     {
       "type": "sign",
@@ -213,7 +223,7 @@
       "y": 14,
       "elevation": 3,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "SlateportCity_ContestHall_EventScript_155671"
+      "script": "SlateportCity_ContestHall_EventScript_HyperRankStageSign"
     }
   ]
 }

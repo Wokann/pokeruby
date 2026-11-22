@@ -10,7 +10,7 @@ SlateportCity_ContestLobby_EventScript_ContestReceptionist:: @ 815541D
 	setvar VAR_0x800B, 7
 	setvar VAR_CONTEST_RANK, CONTEST_RANK_HYPER
 	call LilycoveCity_ContestLobby_EventScript_SpeakToContestReceptionist
-	call SlateportCity_ContestLobby_EventScript_155448
+	call SlateportCity_ContestLobby_EventScript_LeadToContestHall
 	special SetContestTrainerGfxIds
 	call LilycoveCity_ContestLobby_EventScript_SetPlayerGfx
 	setvar VAR_CONTEST_TYPE, CONTEST_TYPE_NPC_HYPER
@@ -18,9 +18,9 @@ SlateportCity_ContestLobby_EventScript_ContestReceptionist:: @ 815541D
 	waitstate
 	end
 
-SlateportCity_ContestLobby_EventScript_155448:: @ 8155448
+SlateportCity_ContestLobby_EventScript_LeadToContestHall:: @ 8155448
 	lockall
-	applywaitmovement LOCALID_CONTEST_LOBBY_RECEPTIONIST, SlateportCity_ContestLobby_Movement_1554CC
+	applywaitmovement LOCALID_CONTEST_LOBBY_RECEPTIONIST, SlateportCity_ContestLobby_Movement_ReceptionistApproachCounter
 	playse SE_BRIDGE_WALK
 	setmetatile 4, 2, METATILE_Contest_WallShadow, TRUE
 	setmetatile 4, 3, METATILE_Contest_FloorShadow, TRUE
@@ -32,7 +32,7 @@ SlateportCity_ContestLobby_EventScript_155448:: @ 8155448
 	special DrawWholeMapView
 	delay 20
 	applywaitmovement LOCALID_CONTEST_LOBBY_RECEPTIONIST, SlateportCity_ContestLobby_Movement_ReceptionistFacePlayer
-	applywaitmovement LOCALID_PLAYER, SlateportCity_ContestLobby_Movement_1554CA
+	applywaitmovement LOCALID_PLAYER, SlateportCity_ContestLobby_Movement_PlayerApproachReceptionist
 	msgbox LilycoveCity_ContestLobby_Text_ComeThroughHere, MSGBOX_DEFAULT
 	closemessage
 	applymovement LOCALID_CONTEST_LOBBY_RECEPTIONIST, SlateportCity_ContestLobby_Movement_ReceptionistWalkToContestHall
@@ -53,11 +53,11 @@ SlateportCity_ContestLobby_Movement_PlayerWalkToContestHall:: @ 81554C0
 	set_invisible
 	step_end
 
-SlateportCity_ContestLobby_Movement_1554CA:: @ 81554CA
+SlateportCity_ContestLobby_Movement_PlayerApproachReceptionist:: @ 81554CA
 	walk_in_place_faster_left
 	step_end
 
-SlateportCity_ContestLobby_Movement_1554CC:: @ 81554CC
+SlateportCity_ContestLobby_Movement_ReceptionistApproachCounter:: @ 81554CC
 	walk_left
 	walk_in_place_faster_down
 	step_end
@@ -109,7 +109,7 @@ SlateportCity_ContestLobby_EventScript_HavePokeblockCase:: @ 8155526
 	msgbox SlateportCity_ContestLobby_Text_MakePokeblocksDifferentBerries, MSGBOX_NPC
 	end
 
-SlateportCity_ContestLobby_EventScript_15552F:: @ 815552F
+SlateportCity_ContestLobby_EventScript_ContestWinner:: @ 815552F
 	lockall
 	fadescreen FADE_TO_BLACK
 	showcontestpainting CONTEST_WINNER_HYPER_1
