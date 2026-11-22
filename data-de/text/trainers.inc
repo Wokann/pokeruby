@@ -2219,15 +2219,15 @@ Route120_Text_RobertPostRematch:: @ 81BF154
 	.string "Meine POKéMON werden immer stärker.\n"
 	.string "Ich muss auch immer stärker werden.$"
 
-Route120_Text_1BF193:: @ 81BF193
+Route120_Text_CarlosIntro:: @ 81BF193
 	.string "Ich prüfe deine POKéMON und schaue, ob\n"
 	.string "sie fit für das Leben im Freien sind.$"
 
-Route120_Text_1BF1D4:: @ 81BF1D4
+Route120_Text_CarlosDefeat:: @ 81BF1D4
 	.string "Mit solch starken POKéMON brauchst du\n"
 	.string "in der Natur keine Angst zu haben.$"
 
-Route120_Text_1BF215:: @ 81BF215
+Route120_Text_CarlosPostBattle:: @ 81BF215
 	.string "Mit POKéMON dorthin zu reisen, wohin\n"
 	.string "man auch immer will... Das ist das\l"
 	.string "Schöne an einem Leben als TRAINER.$"
@@ -2244,30 +2244,30 @@ Route120_Text_JennaPostBattle:: @ 81BF2EA
 	.string "Fitnesstraining gehört zu meinem\n"
 	.string "Leben. Ich laufe mit meinen POKéMON.$"
 
-Route120_Text_1BF32B:: @ 81BF32B
+Route120_Text_BrandonIntro:: @ 81BF32B
 	.string "... ... ... ... ... ...\n"
 	.string "... ... ... ... ... ...\l"
 	.string "Kampf gefällig?$"
 
-Route120_Text_1BF36B:: @ 81BF36B
+Route120_Text_BrandonDefeat:: @ 81BF36B
 	.string "... ... ... ... ... ...\n"
 	.string "Ich habe verloren...$"
 
-Route120_Text_1BF38D:: @ 81BF38D
+Route120_Text_BrandonPostBattle:: @ 81BF38D
 	.string "... ... ... ... ... ...\n"
 	.string "... ... ... ... ... ...\l"
 	.string "Muss mich mehr anstrengen...$"
 
-Route120_Text_1BF3D0:: @ 81BF3D0
+Route120_Text_BrandonRematchIntro:: @ 81BF3D0
 	.string "... ... ... ... ... ...\n"
 	.string "... ... ... ... ... ...\l"
 	.string "Noch ein Kampf gefällig?$"
 
-Route120_Text_1BF416:: @ 81BF416
+Route120_Text_BrandonRematchDefeat:: @ 81BF416
 	.string "... ... ... ... ... ...\n"
 	.string "Ich habe wieder verloren...$"
 
-Route120_Text_1BF43E:: @ 81BF43E
+Route120_Text_BrandonPostRematch:: @ 81BF43E
 	.string "... ... ... ... ... ...\n"
 	.string "... ... ... ... ... ...\l"
 	.string "Ich werde mich mehr anstrengen...\l"
@@ -2339,16 +2339,16 @@ Route120_Text_KeigoPostBattle:: @ 81BF891
 	.string "Vielleicht sollte ich unter einem Ninja-\n"
 	.string "Meister lernen...$"
 
-Route120_Text_1BF8C5:: @ 81BF8C5
+Route120_Text_TsunaoIntro:: @ 81BF8C5
 	.string "Wir Ninja verbergen uns unter unseren\n"
 	.string "Tarnmänteln. Ich wette, du wusstest\l"
 	.string "nicht, wo ich versteckt war!$"
 
-Route120_Text_1BF920:: @ 81BF920
+Route120_Text_TsunaoDefeat:: @ 81BF920
 	.string "Ich habe verloren! Ich wünschte, mein\n"
 	.string "Tarnmantel würde meine Schande tarnen.$"
 
-Route120_Text_1BF946:: @ 81BF946
+Route120_Text_TsunaoPostBattle:: @ 81BF946
 	.string "Unsere Tarnmäntel sind alle handge-\n"
 	.string "arbeitet.$"
 

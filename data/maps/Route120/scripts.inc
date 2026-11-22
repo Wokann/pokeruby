@@ -99,7 +99,7 @@ Route120_EventScript_BerryBeauty:: @ 8151739
 	faceplayer
 	dotimebasedevents
 	goto_if_set FLAG_DAILY_ROUTE_120_RECEIVED_BERRY, Route120_EventScript_ReceivedBerry
-	msgbox Route120_Text_1C58F1, MSGBOX_YESNO
+	msgbox Route120_Text_PokeblocksExpressionOfLoveIsntIt, MSGBOX_YESNO
 	call_if_eq VAR_RESULT, YES, Route120_EventScript_BerryLove
 	call_if_eq VAR_RESULT, NO, Route120_EventScript_BerryNotLove
 	specialvar VAR_RESULT, GetPlayerTrainerIdOnesDigit
@@ -272,9 +272,9 @@ Route120_EventScript_RematchRobert:: @ 81519F1
 	msgbox Route120_Text_RobertPostRematch, MSGBOX_AUTOCLOSE
 	end
 
-Route120_EventScript_151A08:: @ 8151A08
-	trainerbattle_single TRAINER_CARLOS, Route120_Text_1BF193, Route120_Text_1BF1D4
-	msgbox Route120_Text_1BF215, MSGBOX_AUTOCLOSE
+Route120_EventScript_Carlos:: @ 8151A08
+	trainerbattle_single TRAINER_CARLOS, Route120_Text_CarlosIntro, Route120_Text_CarlosDefeat
+	msgbox Route120_Text_CarlosPostBattle, MSGBOX_AUTOCLOSE
 	end
 
 Route120_EventScript_Jenna:: @ 8151A1F
@@ -282,16 +282,16 @@ Route120_EventScript_Jenna:: @ 8151A1F
 	msgbox Route120_Text_JennaPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route120_EventScript_151A36:: @ 8151A36
-	trainerbattle_single TRAINER_BRANDON_1, Route120_Text_1BF32B, Route120_Text_1BF36B
+Route120_EventScript_Brandon:: @ 8151A36
+	trainerbattle_single TRAINER_BRANDON_1, Route120_Text_BrandonIntro, Route120_Text_BrandonDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route120_EventScript_151A5D
-	msgbox Route120_Text_1BF38D, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Route120_EventScript_RematchBrandon
+	msgbox Route120_Text_BrandonPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route120_EventScript_151A5D:: @ 8151A5D
-	trainerbattle_rematch TRAINER_BRANDON_1, Route120_Text_1BF3D0, Route120_Text_1BF416
-	msgbox Route120_Text_1BF43E, MSGBOX_AUTOCLOSE
+Route120_EventScript_RematchBrandon:: @ 8151A5D
+	trainerbattle_rematch TRAINER_BRANDON_1, Route120_Text_BrandonRematchIntro, Route120_Text_BrandonRematchDefeat
+	msgbox Route120_Text_BrandonPostRematch, MSGBOX_AUTOCLOSE
 	end
 
 Route120_EventScript_Jennifer:: @ 8151A74
@@ -319,7 +319,7 @@ Route120_EventScript_Keigo:: @ 8151AD0
 	msgbox Route120_Text_KeigoPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route120_EventScript_151AE7:: @ 8151AE7
-	trainerbattle_single TRAINER_TSUNAO, Route120_Text_1BF8C5, Route120_Text_1BF920
-	msgbox Route120_Text_1BF946, MSGBOX_AUTOCLOSE
+Route120_EventScript_Tsunao:: @ 8151AE7
+	trainerbattle_single TRAINER_TSUNAO, Route120_Text_TsunaoIntro, Route120_Text_TsunaoDefeat
+	msgbox Route120_Text_TsunaoPostBattle, MSGBOX_AUTOCLOSE
 	end
