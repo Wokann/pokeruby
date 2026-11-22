@@ -24,7 +24,7 @@ PetalburgWoods_Text_YouHaveToHelpMe:: @ 8194E9A
 	.string "Du bist ein POKéMON-TRAINER, oder?\n"
 	.string "Du musst mir bitte helfen!$"
 
-PetalburgWoods_Text_194EE8:: @ 8194EE8
+PetalburgWoods_Text_NoOneCrossesEvilTeam:: @ 8194EE8
 	.string "Huch. Was machst du da eigentlich???\n"
 	.string "Was?!? Du schützt ihn???\p"
 	.string "Niemand, der sich TEAM {EVIL_TEAM} in den Weg\n"
@@ -52,7 +52,7 @@ PetalburgWoods_Text_ThatWasAwfullyClose:: @ 819507E
 	.string "Ich weiß! Ich gebe dir diesen\n"
 	.string "SUPERBALL als Dankeschön!$"
 
-PetalburgWoods_Text_19510A:: @ 819510A
+PetalburgWoods_Text_EvilTeamAfterSomethingInRustboro:: @ 819510A
 	.string "Hat dieser Schuft von TEAM {EVIL_TEAM} nicht\n"
 	.string "gesagt, dass sie irgendetwas in\l"
 	.string "METAROST CITY erledigen wollen?$"
