@@ -677,15 +677,15 @@ Route109_Text_LolaRematchPostBattle:: @ 81B9E1D
 	.string "If I have an inner tube, me and my\n"
 	.string "POKéMON's cuteness goes way up!$"
 
-Route109_Text_1B9E60:: @ 81B9E60
+Route109_Text_CarmenIntro:: @ 81B9E60
 	.string "I can't swim without my inner tube,\n"
 	.string "but I won't lose at POKéMON!$"
 
-Route109_Text_1B9EA1:: @ 81B9EA1
+Route109_Text_CarmenDefeated:: @ 81B9EA1
 	.string "Did I lose because I have an inner\n"
 	.string "tube?$"
 
-Route109_Text_1B9ECA:: @ 81B9ECA
+Route109_Text_CarmenPostBattle:: @ 81B9ECA
 	.string "My inner tube is a fashion item.\n"
 	.string "I can't be seen without it.$"
 

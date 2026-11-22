@@ -690,15 +690,15 @@ Route109_Text_LolaRematchPostBattle:: @ 81B9E1D
 	.string "sehen meine POKéMON und ich noch\l"
 	.string "niedlicher aus!$"
 
-Route109_Text_1B9E60:: @ 81B9E60
+Route109_Text_CarmenIntro:: @ 81B9E60
 	.string "Ohne Schwimmreifen kann ich nicht\n"
 	.string "schwimmen, aber im Kampf siege ich.$"
 
-Route109_Text_1B9EA1:: @ 81B9EA1
+Route109_Text_CarmenDefeated:: @ 81B9EA1
 	.string "Habe ich verloren, weil ich einen\n"
 	.string "Schwimmreifen trage?$"
 
-Route109_Text_1B9ECA:: @ 81B9ECA
+Route109_Text_CarmenPostBattle:: @ 81B9ECA
 	.string "Mein Schwimmreifen ist voll in Mode. Ohne\n"
 	.string "ihn kann ich mich nicht sehen lassen!$"
 
