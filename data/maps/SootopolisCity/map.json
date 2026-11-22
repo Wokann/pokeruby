@@ -114,7 +114,7 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "SootopolisCity_EventScript_Boy1Normal",
+      "script": "SootopolisCity_EventScript_Boy1",
       "flag": "FLAG_HIDE_SOOTOPOLIS_CITY_RESIDENTS"
     },
     {
@@ -240,7 +240,7 @@
       "x": 48,
       "y": 25,
       "elevation": 0,
-      "dest_map": "MAP_SOOTOPOLIS_CITY_HOUSE8",
+      "dest_map": "MAP_SOOTOPOLIS_CITY_BARBOACH_AND_SHROOMISH_HOUSE",
       "dest_warp_id": "0"
     }
   ],

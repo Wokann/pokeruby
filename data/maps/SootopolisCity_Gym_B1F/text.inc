@@ -91,13 +91,13 @@ SootopolisCity_Gym_B1F_Text_TiffanyPostBattle:: @ 818EFCA
 	.string "you are as a TRAINER has nothing to do\l"
 	.string "with how young or old you are.$"
 
-SootopolisCity_Gym_1F_Text_MarissaIntro:: @ 818F037
+SootopolisCity_Gym_B1F_Text_MarissaIntro:: @ 818F037
 	.string "When I'm with my POKéMON, the time\n"
 	.string "flies by before you can say, “Oops!”$"
 
-SootopolisCity_Gym_1F_Text_MarissaDefeat:: @ 818F07F
+SootopolisCity_Gym_B1F_Text_MarissaDefeat:: @ 818F07F
 	.string "Oops!$"
 
-SootopolisCity_Gym_1F_Text_MarissaPostBattle:: @ 818F085
+SootopolisCity_Gym_B1F_Text_MarissaPostBattle:: @ 818F085
 	.string "I wish I can forget about lost causes\n"
 	.string "before I can manage an “Oops!”$"

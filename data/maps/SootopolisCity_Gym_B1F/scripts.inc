@@ -37,6 +37,6 @@ SootopolisCity_Gym_B1F_EventScript_Tiffany:: @ 815B162
 	end
 
 SootopolisCity_Gym_B1F_EventScript_Marissa:: @ 815B179
-	trainerbattle_single TRAINER_MARISSA, SootopolisCity_Gym_1F_Text_MarissaIntro, SootopolisCity_Gym_1F_Text_MarissaDefeat
-	msgbox SootopolisCity_Gym_1F_Text_MarissaPostBattle, MSGBOX_AUTOCLOSE
+	trainerbattle_single TRAINER_MARISSA, SootopolisCity_Gym_B1F_Text_MarissaIntro, SootopolisCity_Gym_B1F_Text_MarissaDefeat
+	msgbox SootopolisCity_Gym_B1F_Text_MarissaPostBattle, MSGBOX_AUTOCLOSE
 	end

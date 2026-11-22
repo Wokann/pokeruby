@@ -141,12 +141,12 @@ SootopolisCity_EventScript_Woman2PostGym:: @ 814D27D
 SootopolisCity_EventScript_Man:: @ 814D287
 	lock
 	faceplayer
-	goto_if_set FLAG_LEGENDARY_BATTLE_COMPLETED, SootopolisCity_EventScript_Man1PostLegendary
+	goto_if_set FLAG_LEGENDARY_BATTLE_COMPLETED, SootopolisCity_EventScript_ManPostLegendary
 	msgbox SootopolisCity_Text_NoOrdinaryTourist, MSGBOX_DEFAULT
 	release
 	end
 
-SootopolisCity_EventScript_Man1PostLegendary:: @ 814D29C
+SootopolisCity_EventScript_ManPostLegendary:: @ 814D29C
 	msgbox SootopolisCity_Text_NoOrdinaryTourist2, MSGBOX_DEFAULT
 	release
 	end
@@ -167,17 +167,17 @@ SootopolisCity_EventScript_Woman1PostLegendary:: @ 814D2BB
 SootopolisCity_EventScript_NinjaBoy:: @ 814D2C5
 	lock
 	faceplayer
-	goto_if_set FLAG_LEGENDARY_BATTLE_COMPLETED, SootopolisCity_EventScript_Boy1PostLegendary
+	goto_if_set FLAG_LEGENDARY_BATTLE_COMPLETED, SootopolisCity_EventScript_NinjaBoyPostLegendary
 	msgbox SootopolisCity_Text_WonderWhatWorldIsLike, MSGBOX_DEFAULT
 	release
 	end
 
-SootopolisCity_EventScript_Boy1PostLegendary:: @ 814D2DA
+SootopolisCity_EventScript_NinjaBoyPostLegendary:: @ 814D2DA
 	msgbox SootopolisCity_Text_WhereIsMyHouse, MSGBOX_DEFAULT
 	release
 	end
 
-SootopolisCity_EventScript_Boy1Normal:: @ 814D2E4
+SootopolisCity_EventScript_Boy1:: @ 814D2E4
 	msgbox SootopolisCity_Text_PhysicallyFitLivingHere, MSGBOX_NPC
 	end
 
@@ -201,15 +201,15 @@ SootopolisCity_EventScript_LeadPlayerCaveOfOrigin:: @ 814D308
 	playse SE_PIN
 	applywaitmovement LOCALID_SOOTOPOLIS_STEVEN, Common_Movement_ExclamationMark
 	applywaitmovement LOCALID_SOOTOPOLIS_STEVEN, Common_Movement_Delay48
-	applywaitmovement LOCALID_SOOTOPOLIS_STEVEN, SootopolisCity_EventScript_StevenApproachYouCameToo
+	applywaitmovement LOCALID_SOOTOPOLIS_STEVEN, SootopolisCity_Movement_StevenApproachPlayer
 	.ifdef SAPPHIRE
 	msgbox SootopolisCity_Text_YouCameInRainstorm, MSGBOX_DEFAULT
 	.else
 	msgbox SootopolisCity_Text_YouCameInScorchingSun, MSGBOX_DEFAULT
 	.endif
 	closemessage
-	applymovement LOCALID_SOOTOPOLIS_STEVEN, SootopolisCity_EventScript_StevenLeadPlayerToWallace
-	applymovement LOCALID_PLAYER, SootopolisCity_EventScript_PlayerFollowStevenToWallace
+	applymovement LOCALID_SOOTOPOLIS_STEVEN, SootopolisCity_Movement_StevenLeadPlayerToWallace
+	applymovement LOCALID_PLAYER, SootopolisCity_Movement_PlayerFollowStevenToWallace
 	waitmovement LOCALID_SOOTOPOLIS_STEVEN
 	.ifdef SAPPHIRE
 	msgbox SootopolisCity_Text_MyNameIsWallaceDownpour, MSGBOX_DEFAULT
@@ -226,9 +226,9 @@ SootopolisCity_EventScript_LeadPlayerCaveOfOrigin:: @ 814D308
 	.endif
 	closemessage
 	delay 30
-	applymovement LOCALID_SOOTOPOLIS_WALLACE, SootopolisCity_EventScript_WallaceStartLeadPlayerToCave
-	applymovement LOCALID_SOOTOPOLIS_STEVEN, SootopolisCity_EventScript_StevenStartFollowPlayerToCave
-	applymovement LOCALID_PLAYER, SootopolisCity_EventScript_PlayerStartFollowWallaceToCave
+	applymovement LOCALID_SOOTOPOLIS_WALLACE, SootopolisCity_Movement_WallaceStartLeadPlayerToCave
+	applymovement LOCALID_SOOTOPOLIS_STEVEN, SootopolisCity_Movement_StevenStartFollowPlayerToCave
+	applymovement LOCALID_PLAYER, SootopolisCity_Movement_PlayerStartFollowWallaceToCave
 	waitmovement LOCALID_NONE
 	applymovement LOCALID_SOOTOPOLIS_WALLACE, Common_Movement_WalkInPlaceFasterRight
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterRight
@@ -242,9 +242,9 @@ SootopolisCity_EventScript_LeadPlayerCaveOfOrigin:: @ 814D308
 	.endif
 	closemessage
 	delay 30
-	applymovement LOCALID_SOOTOPOLIS_WALLACE, SootopolisCity_EventScript_WallaceContinueLeadPlayerToCave
-	applymovement LOCALID_PLAYER, SootopolisCity_EventScript_PlayerContinueFollowWallaceToCave
-	applymovement LOCALID_SOOTOPOLIS_STEVEN, SootopolisCity_EventScript_StevenContinueFollowPlayerToCave
+	applymovement LOCALID_SOOTOPOLIS_WALLACE, SootopolisCity_Movement_WallaceContinueLeadPlayerToCave
+	applymovement LOCALID_PLAYER, SootopolisCity_Movement_PlayerContinueFollowWallaceToCave
+	applymovement LOCALID_SOOTOPOLIS_STEVEN, SootopolisCity_Movement_StevenContinueFollowPlayerToCave
 	waitmovement LOCALID_NONE
 	applywaitmovement LOCALID_SOOTOPOLIS_WALLACE, Common_Movement_WalkInPlaceFasterLeft
 	.ifdef SAPPHIRE
@@ -266,13 +266,13 @@ SootopolisCity_EventScript_LeadPlayerCaveOfOrigin:: @ 814D308
 	releaseall
 	end
 
-SootopolisCity_EventScript_StevenApproachYouCameToo:: @ 814D413
+SootopolisCity_Movement_StevenApproachPlayer:: @ 814D413
 	walk_left
 	walk_left
 	walk_left
 	step_end
 
-SootopolisCity_EventScript_StevenLeadPlayerToWallace:: @ 814D417
+SootopolisCity_Movement_StevenLeadPlayerToWallace:: @ 814D417
 	walk_right
 	walk_right
 	walk_right
@@ -280,7 +280,7 @@ SootopolisCity_EventScript_StevenLeadPlayerToWallace:: @ 814D417
 	walk_in_place_faster_down
 	step_end
 
-SootopolisCity_EventScript_StevenStartFollowPlayerToCave:: @ 814D41D
+SootopolisCity_Movement_StevenStartFollowPlayerToCave:: @ 814D41D
 	walk_down
 	walk_right
 	walk_down
@@ -298,7 +298,7 @@ SootopolisCity_EventScript_StevenStartFollowPlayerToCave:: @ 814D41D
 	walk_left
 	step_end
 
-SootopolisCity_EventScript_StevenContinueFollowPlayerToCave:: @ 814D42D
+SootopolisCity_Movement_StevenContinueFollowPlayerToCave:: @ 814D42D
 	walk_left
 	walk_left
 	walk_left
@@ -319,14 +319,14 @@ SootopolisCity_EventScript_StevenContinueFollowPlayerToCave:: @ 814D42D
 	walk_right
 	step_end
 
-SootopolisCity_EventScript_PlayerFollowStevenToWallace:: @ 814D440
+SootopolisCity_Movement_PlayerFollowStevenToWallace:: @ 814D440
 	walk_right
 	walk_right
 	walk_right
 	walk_right
 	step_end
 
-SootopolisCity_EventScript_PlayerStartFollowWallaceToCave:: @ 814D445
+SootopolisCity_Movement_PlayerStartFollowWallaceToCave:: @ 814D445
 	walk_right
 	walk_down
 	walk_down
@@ -346,7 +346,7 @@ SootopolisCity_EventScript_PlayerStartFollowWallaceToCave:: @ 814D445
 	walk_left
 	step_end
 
-SootopolisCity_EventScript_PlayerContinueFollowWallaceToCave:: @ 814D457
+SootopolisCity_Movement_PlayerContinueFollowWallaceToCave:: @ 814D457
 	delay_16
 	delay_16
 	walk_left
@@ -367,7 +367,7 @@ SootopolisCity_EventScript_PlayerContinueFollowWallaceToCave:: @ 814D457
 	walk_right
 	step_end
 
-SootopolisCity_EventScript_WallaceStartLeadPlayerToCave:: @ 814D46A
+SootopolisCity_Movement_WallaceStartLeadPlayerToCave:: @ 814D46A
 	walk_down
 	walk_down
 	walk_down
@@ -387,7 +387,7 @@ SootopolisCity_EventScript_WallaceStartLeadPlayerToCave:: @ 814D46A
 	walk_left
 	step_end
 
-SootopolisCity_EventScript_WallaceContinueLeadPlayerToCave:: @ 814D47C
+SootopolisCity_Movement_WallaceContinueLeadPlayerToCave:: @ 814D47C
 	delay_16
 	delay_16
 	walk_left
