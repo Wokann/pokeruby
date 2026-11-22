@@ -43,6 +43,6 @@ struct BardSong
 // Exported ROM declarations
 
 const struct BardSoundTemplate *GetWordSoundTemplates(u16 group, u16 word);
-s32 GetWordPhonemes(struct BardSong *song, const struct BardSoundTemplate *soundTemplates, u16 pitchTableIndex);
+s32 CalcWordSounds(struct BardSong *song, const struct BardSoundTemplate *soundTemplates, u16 pitchTableIndex);
 
 #endif  // GUARD_BARD_MUSIC_H

@@ -517,7 +517,7 @@ static void BardSing(struct Task *task, struct BardSong *song)
             const struct BardSoundTemplate *sounds = GetWordSoundTemplates(EC_GROUP(easyChatWord), EC_INDEX(easyChatWord));
 
             song->length = 0;
-            GetWordPhonemes(song, sounds, WORD_TO_PITCH_TABLE_INDEX(easyChatWord));
+            CalcWordSounds(song, sounds, WORD_TO_PITCH_TABLE_INDEX(easyChatWord));
         }
         break;
     case BARD_STATE_HANDLE_WORD:

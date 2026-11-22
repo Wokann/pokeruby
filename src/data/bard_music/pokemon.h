@@ -2,7 +2,7 @@
 #define GUARD_DATA_BARD_MUSIC_POKEMON_H
 
 #if ENGLISH
-const struct BardSoundTemplate gBardSounds_Pokemon[][MAX_BARD_SOUNDS_PER_WORD] = {
+static const struct BardSoundTemplate sBardSoundTemplates_Pokemon[][MAX_BARD_SOUNDS_PER_WORD] = {
     { // ARMALDO
         { .songId = PHONEME_ID(PH_THOUGHT_BLEND) },
         { .songId = PHONEME_ID(PH_THOUGHT_BLEND) },
@@ -1622,7 +1622,7 @@ const struct BardSoundTemplate gBardSounds_Pokemon[][MAX_BARD_SOUNDS_PER_WORD] =
 };
 
 #elif GERMAN
-const struct BardSoundTemplate gBardSounds_Pokemon[][MAX_BARD_SOUNDS_PER_WORD] = {
+static const struct BardSoundTemplate sBardSoundTemplates_Pokemon[][MAX_BARD_SOUNDS_PER_WORD] = {
     { // ARMALDO
         { .songId = PHONEME_ID(PH_TRAP_SOLO) },
         { .songId = PHONEME_ID(PH_TRAP_SOLO) },
