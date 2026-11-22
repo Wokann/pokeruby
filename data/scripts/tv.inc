@@ -36,9 +36,9 @@ EventScript_PlayersHouseMovie:
 
 EventScript_PlayersHouseLatiNewsFlash:
 	.ifdef SAPPHIRE
-	msgbox UnknownString_8172D30, MSGBOX_DEFAULT
+	msgbox PlayersHouse_1F_Text_LatiEmergencyNewsFlashRed, MSGBOX_DEFAULT
 	.else
-	msgbox UnknownString_8172C50, MSGBOX_DEFAULT
+	msgbox PlayersHouse_1F_Text_LatiEmergencyNewsFlashBlue, MSGBOX_DEFAULT
 	.endif
 	special InitRoamer
 	clearflag FLAG_SYS_TV_LATIAS_LATIOS

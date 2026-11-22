@@ -6,7 +6,7 @@ LittlerootTown_MapScripts:: @ 814D509
 LittlerootTown_OnTransition:: @ 814D514
 	setflag FLAG_VISITED_LITTLEROOT_TOWN
 	call_if_eq VAR_LITTLEROOT_INTRO_STATE, 2, LittlerootTown_EventScript_MoveMomToMaysDoor
-	call_if_unset FLAG_RESCUED_BIRCH, LittlerootTown_EventScript_SetTwinPos
+	call_if_unset FLAG_RESCUED_BIRCH, LittlerootTown_EventScript_SetLittleBoyPos
 	call_if_eq VAR_LITTLEROOT_TOWN_STATE, 3, LittlerootTown_EventScript_SetMomStandingInFrontOfDoorPos
 	call_if_eq VAR_LITTLEROOT_HOUSES_STATE_MAY, 4, LittlerootTown_EventScript_SetExitedHouseAfterLatiSSTicketEvent
 	call_if_eq VAR_LITTLEROOT_HOUSES_STATE_BRENDAN, 4, LittlerootTown_EventScript_SetExitedHouseAfterLatiSSTicketEvent
@@ -32,15 +32,15 @@ LittlerootTown_EventScript_MoveMomToMaysDoor:: @ 814D57B
 	setobjectxyperm LOCALID_LITTLEROOT_MOM, 14, 8
 	return
 
-LittlerootTown_EventScript_SetTwinPos:: @ 814D583
-	goto_if_eq VAR_LITTLEROOT_TOWN_STATE, 0, LittlerootTown_EventScript_SetTwinGuardingRoutePos
-	setobjectxyperm 1, 10, 1
-	setobjectmovementtype 1, MOVEMENT_TYPE_FACE_UP
+LittlerootTown_EventScript_SetLittleBoyPos:: @ 814D583
+	goto_if_eq VAR_LITTLEROOT_TOWN_STATE, 0, LittlerootTown_EventScript_SetLittleBoyGuardingRoutePos
+	setobjectxyperm LOCALID_LITTLEROOT_LITTLE_BOY, 10, 1
+	setobjectmovementtype LOCALID_LITTLEROOT_LITTLE_BOY, MOVEMENT_TYPE_FACE_UP
 	return
 
-LittlerootTown_EventScript_SetTwinGuardingRoutePos:: @ 814D59A
-	setobjectxyperm 1, 7, 2
-	setobjectmovementtype 1, MOVEMENT_TYPE_FACE_DOWN
+LittlerootTown_EventScript_SetLittleBoyGuardingRoutePos:: @ 814D59A
+	setobjectxyperm LOCALID_LITTLEROOT_LITTLE_BOY, 7, 2
+	setobjectmovementtype LOCALID_LITTLEROOT_LITTLE_BOY, MOVEMENT_TYPE_FACE_DOWN
 	return
 
 LittlerootTown_EventScript_SetMomStandingInFrontOfDoorPos:: @ 814D5A6
@@ -62,7 +62,7 @@ LittlerootTown_EventScript_SetMomInFrontOfDoorFemale:: @ 814D5CD
 LittlerootTown_OnFrame:: @ 814D5D5
 	map_script_2 VAR_LITTLEROOT_INTRO_STATE, 1, LittlerootTown_EventScript_StepOffTruckMale
 	map_script_2 VAR_LITTLEROOT_INTRO_STATE, 2, LittlerootTown_EventScript_StepOffTruckFemale
-	map_script_2 VAR_LITTLEROOT_INTRO_STATE, 7, LittlerootTown_EventScript_BeginDexUpgradeScene
+	map_script_2 VAR_LITTLEROOT_INTRO_STATE, 7, LittlerootTown_EventScript_AdvanceIntroState
 	.2byte 0
 
 LittlerootTown_EventScript_StepOffTruckMale:: @ 814D5EF
@@ -157,7 +157,7 @@ LittlerootTown_Movement_PlayerStepOffTruck:: @ 814D6C0
 	delay_16
 	step_end
 
-LittlerootTown_EventScript_BeginDexUpgradeScene:: @ 814D6C5
+LittlerootTown_EventScript_AdvanceIntroState:: @ 814D6C5
 	lockall
 	setvar VAR_LITTLEROOT_INTRO_STATE, 8
 	releaseall
@@ -171,7 +171,7 @@ LittlerootTown_EventScript_Boy:: @ 814D6D6
 	msgbox LittlerootTown_Text_BirchSpendsDaysInLab, MSGBOX_NPC
 	end
 
-LittlerootTown_EventScript_Twin:: @ 814D6DF
+LittlerootTown_EventScript_LittleBoy:: @ 814D6DF
 	lock
 	faceplayer
 	goto_if_set FLAG_ADVENTURE_STARTED, LittlerootTown_EventScript_GoodLuck
@@ -184,7 +184,7 @@ LittlerootTown_EventScript_Twin:: @ 814D6DF
 LittlerootTown_EventScript_GoSaveBirch:: @ 814D708
 	msgbox LittlerootTown_Text_CanYouGoSeeWhatsHappening, MSGBOX_DEFAULT
 	closemessage
-	applywaitmovement 1, Common_Movement_FaceOriginalDirection
+	applywaitmovement LOCALID_LITTLEROOT_LITTLE_BOY, Common_Movement_FaceOriginalDirection
 	setvar VAR_LITTLEROOT_TOWN_STATE, 2
 	release
 	end
@@ -202,23 +202,23 @@ LittlerootTown_EventScript_GoodLuck:: @ 814D72F
 
 LittlerootTown_EventScript_NeedPokemonTriggerLeft:: @ 814D739
 	lockall
-	applywaitmovement 1, LittlerootTown_Movement_TwinApproachPlayerLeft
+	applywaitmovement LOCALID_LITTLEROOT_LITTLE_BOY, LittlerootTown_Movement_LittleBoyApproachPlayerLeft
 	call LittlerootTown_EventScript_DangerousWithoutPokemon
-	applywaitmovement 1, LittlerootTown_Movement_TwinReturnLeft
+	applywaitmovement LOCALID_LITTLEROOT_LITTLE_BOY, LittlerootTown_Movement_LittleBoyReturnLeft
 	releaseall
 	end
 
 LittlerootTown_EventScript_DangerousWithoutPokemon:: @ 814D755
 	msgbox LittlerootTown_Text_IfYouGoInGrassPokemonWillJumpOut, MSGBOX_DEFAULT
 	closemessage
-	applymovement 1, LittlerootTown_Movement_TwinPushPlayerFromRoute
+	applymovement LOCALID_LITTLEROOT_LITTLE_BOY, LittlerootTown_Movement_LittleBoyPushPlayerFromRoute
 	applymovement LOCALID_PLAYER, LittlerootTown_Movement_PushPlayerBackFromRoute
 	waitmovement LOCALID_NONE
 	msgbox LittlerootTown_Text_DangerousIfYouDontHavePokemon, MSGBOX_DEFAULT
 	closemessage
 	return
 
-LittlerootTown_Movement_TwinApproachPlayerLeft:: @ 814D779
+LittlerootTown_Movement_LittleBoyApproachPlayerLeft:: @ 814D779
 	face_right
 	delay_8
 	disable_jump_landing_ground_effect
@@ -234,11 +234,11 @@ LittlerootTown_Movement_TwinApproachPlayerLeft:: @ 814D779
 	face_down
 	step_end
 
-LittlerootTown_Movement_TwinPushPlayerFromRoute:: @ 814D787
+LittlerootTown_Movement_LittleBoyPushPlayerFromRoute:: @ 814D787
 	walk_down
 	step_end
 
-LittlerootTown_Movement_TwinReturnLeft:: @ 814D789
+LittlerootTown_Movement_LittleBoyReturnLeft:: @ 814D789
 	walk_right
 	walk_down
 	walk_down
@@ -258,13 +258,13 @@ LittlerootTown_Movement_PushPlayerBackFromRoute:: @ 814D793
 
 LittlerootTown_EventScript_NeedPokemonTriggerRight:: @ 814D797
 	lockall
-	applywaitmovement 1, LittlerootTown_Movement_TwinApproachPlayerRight
+	applywaitmovement LOCALID_LITTLEROOT_LITTLE_BOY, LittlerootTown_Movement_LittleBoyApproachPlayerRight
 	call LittlerootTown_EventScript_DangerousWithoutPokemon
-	applywaitmovement 1, LittlerootTown_Movement_TwinReturnRight
+	applywaitmovement LOCALID_LITTLEROOT_LITTLE_BOY, LittlerootTown_Movement_LittleBoyReturnRight
 	releaseall
 	end
 
-LittlerootTown_Movement_TwinApproachPlayerRight:: @ 814D7B3
+LittlerootTown_Movement_LittleBoyApproachPlayerRight:: @ 814D7B3
 	face_right
 	delay_8
 	disable_jump_landing_ground_effect
@@ -279,7 +279,7 @@ LittlerootTown_Movement_TwinApproachPlayerRight:: @ 814D7B3
 	face_down
 	step_end
 
-LittlerootTown_Movement_TwinReturnRight:: @ 814D7C0
+LittlerootTown_Movement_LittleBoyReturnRight:: @ 814D7C0
 	walk_left
 	walk_down
 	walk_left
@@ -290,11 +290,11 @@ LittlerootTown_Movement_TwinReturnRight:: @ 814D7C0
 
 LittlerootTown_EventScript_GoSaveBirchTrigger:: @ 814D7C7
 	lockall
-	applywaitmovement 1, Common_Movement_WalkInPlaceFasterRight
+	applywaitmovement LOCALID_LITTLEROOT_LITTLE_BOY, Common_Movement_WalkInPlaceFasterRight
 	applywaitmovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterLeft
 	msgbox LittlerootTown_Text_CanYouGoSeeWhatsHappening, MSGBOX_DEFAULT
 	closemessage
-	applywaitmovement 1, Common_Movement_FaceOriginalDirection
+	applywaitmovement LOCALID_LITTLEROOT_LITTLE_BOY, Common_Movement_FaceOriginalDirection
 	setvar VAR_LITTLEROOT_TOWN_STATE, 2
 	releaseall
 	end
