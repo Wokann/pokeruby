@@ -683,21 +683,21 @@ LilycoveCity_ContestLobby_EventScript_NinjaBoy:: @ 815905D
 LilycoveCity_ContestLobby_EventScript_ContestWinner1:: @ 8159066
 	lockall
 	fadescreen FADE_TO_BLACK
-	showcontestpainting 6
+	showcontestpainting CONTEST_WINNER_MASTER_1
 	releaseall
 	end
 
 LilycoveCity_ContestLobby_EventScript_ContestWinner2:: @ 815906D
 	lockall
 	fadescreen FADE_TO_BLACK
-	showcontestpainting 7
+	showcontestpainting CONTEST_WINNER_MASTER_2
 	releaseall
 	end
 
 LilycoveCity_ContestLobby_EventScript_ContestWinner3:: @ 8159074
 	lockall
 	fadescreen FADE_TO_BLACK
-	showcontestpainting 8
+	showcontestpainting CONTEST_WINNER_MASTER_3
 	releaseall
 	end
 
