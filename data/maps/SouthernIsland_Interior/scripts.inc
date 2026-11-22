@@ -4,10 +4,10 @@ SouthernIsland_Interior_MapScripts:: @ 8160B53
 	.byte 0
 
 SouthernIsland_Interior_OnResume:: @ 8160B5E
-	call_if_set FLAG_SYS_CTRL_OBJ_DELETE, SouthernIsland_Interior_EventScript_160B68
+	call_if_set FLAG_SYS_CTRL_OBJ_DELETE, SouthernIsland_Interior_EventScript_RemoveLati
 	end
 
-SouthernIsland_Interior_EventScript_160B68:: @ 8160B68
+SouthernIsland_Interior_EventScript_RemoveLati:: @ 8160B68
 	removeobject LOCALID_SOUTHERN_ISLAND_LATI
 	return
 
