@@ -12,22 +12,22 @@ VictoryRoad_1F_EventScript_HideWally:: @ 815DE93
 
 VictoryRoad_1F_EventScript_WallyTrigger0:: @ 815DE97
 	lockall
-	addobject 4
-	applywaitmovement 4, VictoryRoad_1F_Movement_WallyApproachPlayer0
+	addobject LOCALID_VICTORY_ROAD_BATTLE_WALLY
+	applywaitmovement LOCALID_VICTORY_ROAD_BATTLE_WALLY, VictoryRoad_1F_Movement_WallyApproachPlayer0
 	goto VictoryRoad_1F_EventScript_WallyApproachPlayer
 	end
 
 VictoryRoad_1F_EventScript_WallyTrigger1:: @ 815DEAB
 	lockall
-	addobject 4
-	applywaitmovement 4, VictoryRoad_1F_Movement_WallyApproachPlayer1
+	addobject LOCALID_VICTORY_ROAD_BATTLE_WALLY
+	applywaitmovement LOCALID_VICTORY_ROAD_BATTLE_WALLY, VictoryRoad_1F_Movement_WallyApproachPlayer1
 	goto VictoryRoad_1F_EventScript_WallyApproachPlayer
 	end
 
 VictoryRoad_1F_EventScript_WallyTrigger2:: @ 815DEBF
 	lockall
-	addobject 4
-	applywaitmovement 4, VictoryRoad_1F_Movement_WallyApproachPlayer2
+	addobject LOCALID_VICTORY_ROAD_BATTLE_WALLY
+	applywaitmovement LOCALID_VICTORY_ROAD_BATTLE_WALLY, VictoryRoad_1F_Movement_WallyApproachPlayer2
 	goto VictoryRoad_1F_EventScript_WallyApproachPlayer
 	end
 
@@ -37,7 +37,7 @@ VictoryRoad_1F_EventScript_WallyApproachPlayer:: @ 815DED3
 	trainerbattle_no_intro TRAINER_WALLY_VR_1, VictoryRoad_1F_Text_WallyEntranceDefeat
 	msgbox VictoryRoad_1F_Text_WallyPostEntranceBattle, MSGBOX_DEFAULT
 	clearflag FLAG_HIDE_WALLY_BATTLE_VICTORY_ROAD
-	copyobjectxytoperm 4
+	copyobjectxytoperm LOCALID_VICTORY_ROAD_BATTLE_WALLY
 	setflag FLAG_DEFEATED_WALLY_VICTORY_ROAD
 	setvar VAR_VICTORY_ROAD_1F_STATE, 1
 	releaseall

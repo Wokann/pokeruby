@@ -51,6 +51,7 @@
       "flag": "0"
     },
     {
+      "local_id": "LOCALID_VICTORY_ROAD_BATTLE_WALLY",
       "graphics_id": "OBJ_EVENT_GFX_WALLY",
       "x": 31,
       "y": 12,
