@@ -48,7 +48,7 @@ Route114_Text_FunToThinkAboutBerries:: @ 81C5878
 	.string "Welche Farben sollen die {POKEBLOCK} haben?\p"
 	.string "Darüber nachzudenken, macht irre Spaß.$"
 
-Route120_Text_1C58F1:: @ 81C58F1
+Route120_Text_PokeblocksExpressionOfLoveIsntIt:: @ 81C58F1
 	.string "Gib dieser Box einen Stoß und ein\n"
 	.string "{POKEBLOCK} kommt heraus...\p"
 	.string "Und dieser {POKEBLOCK} wird von einem\n"

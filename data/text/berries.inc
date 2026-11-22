@@ -49,7 +49,7 @@ Route114_Text_FunToThinkAboutBerries:: @ 81C5878
 	.string "Fretting over stuff like that is fun\n"
 	.string "in its own way.$"
 
-Route120_Text_1C58F1:: @ 81C58F1
+Route120_Text_PokeblocksExpressionOfLoveIsntIt:: @ 81C58F1
 	.string "Give the case a shake, and out pops\n"
 	.string "a {POKEBLOCK}...\p"
 	.string "And that {POKEBLOCK} is caught and eaten\n"

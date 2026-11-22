@@ -2168,15 +2168,15 @@ Route120_Text_RobertPostRematch:: @ 81BF154
 	.string "My POKéMON are growing stronger.\n"
 	.string "I have to grow stronger, too.$"
 
-Route120_Text_1BF193:: @ 81BF193
+Route120_Text_CarlosIntro:: @ 81BF193
 	.string "I'll check your POKéMON and see if\n"
 	.string "they're fit for the outdoors.$"
 
-Route120_Text_1BF1D4:: @ 81BF1D4
+Route120_Text_CarlosDefeat:: @ 81BF1D4
 	.string "With POKéMON that strong, you're in\n"
 	.string "no danger of needing rescue!$"
 
-Route120_Text_1BF215:: @ 81BF215
+Route120_Text_CarlosPostBattle:: @ 81BF215
 	.string "To travel wherever your heart desires\n"
 	.string "with POKéMON...\l"
 	.string "That's the joy of being a TRAINER.$"
@@ -2193,30 +2193,30 @@ Route120_Text_JennaPostBattle:: @ 81BF2EA
 	.string "Fitness training is in my routine.\n"
 	.string "I always run with my POKéMON.$"
 
-Route120_Text_1BF32B:: @ 81BF32B
+Route120_Text_BrandonIntro:: @ 81BF32B
 	.string "... ... ... ... ... ...\n"
 	.string "... ... ... ... ... ...\l"
 	.string "Want to battle?$"
 
-Route120_Text_1BF36B:: @ 81BF36B
+Route120_Text_BrandonDefeat:: @ 81BF36B
 	.string "... ... ... ... ... ...\n"
 	.string "I lost...$"
 
-Route120_Text_1BF38D:: @ 81BF38D
+Route120_Text_BrandonPostBattle:: @ 81BF38D
 	.string "... ... ... ... ... ...\n"
 	.string "... ... ... ... ... ...\l"
 	.string "I'll try harder...$"
 
-Route120_Text_1BF3D0:: @ 81BF3D0
+Route120_Text_BrandonRematchIntro:: @ 81BF3D0
 	.string "... ... ... ... ... ...\n"
 	.string "... ... ... ... ... ...\l"
 	.string "Want to battle again?$"
 
-Route120_Text_1BF416:: @ 81BF416
+Route120_Text_BrandonRematchDefeat:: @ 81BF416
 	.string "... ... ... ... ... ...\n"
 	.string "I lost again...$"
 
-Route120_Text_1BF43E:: @ 81BF43E
+Route120_Text_BrandonPostRematch:: @ 81BF43E
 	.string "... ... ... ... ... ...\n"
 	.string "... ... ... ... ... ...\l"
 	.string "I'll try harder...\l"
@@ -2286,16 +2286,16 @@ Route120_Text_KeigoPostBattle:: @ 81BF891
 	.string "Perhaps I ought to apprentice under\n"
 	.string "a ninja sensei.$"
 
-Route120_Text_1BF8C5:: @ 81BF8C5
+Route120_Text_TsunaoIntro:: @ 81BF8C5
 	.string "We ninja conceal ourselves under our\n"
 	.string "camouflage cloaks.\l"
 	.string "I bet you didn't know where I was!$"
 
-Route120_Text_1BF920:: @ 81BF920
+Route120_Text_TsunaoDefeat:: @ 81BF920
 	.string "I lost!\n"
 	.string "I should camouflage my shame!$"
 
-Route120_Text_1BF946:: @ 81BF946
+Route120_Text_TsunaoPostBattle:: @ 81BF946
 	.string "Our camouflage cloaks are all\n"
 	.string "handmade.$"
 
