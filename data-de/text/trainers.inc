@@ -2905,25 +2905,25 @@ Route126_Text_BrendaPostBattle:: @ 81C1773
 	.string "Ich liebe es, einfach so mit meinen \n"
 	.string "POKéMON im Meer abzuhängen!$"
 
-Route127_Text_1C17A8:: @ 81C17A8
+Route127_Text_CalebIntro:: @ 81C17A8
 	.string "Ich sehe es dir an. Du willst mich\n"
 	.string "herausfordern!$"
 
-Route127_Text_1C17DD:: @ 81C17DD
+Route127_Text_CalebDefeat:: @ 81C17DD
 	.string "Auauauauahahaha!$"
 
-Route127_Text_1C17EC:: @ 81C17EC
+Route127_Text_CalebPostBattle:: @ 81C17EC
 	.string "Ein gut gespieltes Match lässt immer ein\n"
 	.string "frisches und heiteres Gefühl zurück.$"
 
-Route127_Text_1C1828:: @ 81C1828
+Route127_Text_ConnorIntro:: @ 81C1828
 	.string "Hast du auch einen Rivalen, gegen den\n"
 	.string "du es hasst zu verlieren?$"
 
-Route127_Text_1C1860:: @ 81C1860
+Route127_Text_ConnorDefeat:: @ 81C1860
 	.string "Aaargh! Ich hasse es, zu verlieren!$"
 
-Route127_Text_1C1877:: @ 81C1877
+Route127_Text_ConnorPostBattle:: @ 81C1877
 	.string "Wenn du einen Rivalen hast, willst du\n"
 	.string "dann nicht auch immer besser werden?$"
 
@@ -2977,14 +2977,14 @@ Route127_Text_KojiPostBattle:: @ 81C1B39
 	.string "FAUSTAUHAVEN, soll mit einem Typen\l"
 	.string "namens BRUNO in KANTO trainiert haben.$"
 
-Route127_Text_1C1B92:: @ 81C1B92
+Route127_Text_ByronIntro:: @ 81C1B92
 	.string "VOGEL-POKéMON haben exzellente Augen.\n"
 	.string "Sie erspähen Beute aus großer Höhe.$"
 
-Route127_Text_1C1BD9:: @ 81C1BD9
+Route127_Text_ByronDefeat:: @ 81C1BD9
 	.string "Huuh... Ich gebe auf.$"
 
-Route127_Text_1C1BEC:: @ 81C1BEC
+Route127_Text_ByronPostBattle:: @ 81C1BEC
 	.string "Hier gibt es viele Plätze, an denen man\n"
 	.string "sehr gut tauchen kann.\p"
 	.string "Aus der Luft sind sie leicht zu\n"

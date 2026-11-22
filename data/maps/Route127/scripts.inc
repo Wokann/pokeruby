@@ -6,14 +6,14 @@ Route127_OnTransition:: @ 8152070
 	call_if_set FLAG_SYS_WEATHER_CTRL, Common_EventScript_SetLegendaryWeather
 	end
 
-Route127_EventScript_15207A:: @ 815207A
-	trainerbattle_single TRAINER_CALEB, Route127_Text_1C17A8, Route127_Text_1C17DD
-	msgbox Route127_Text_1C17EC, MSGBOX_AUTOCLOSE
+Route127_EventScript_Caleb:: @ 815207A
+	trainerbattle_single TRAINER_CALEB, Route127_Text_CalebIntro, Route127_Text_CalebDefeat
+	msgbox Route127_Text_CalebPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route127_EventScript_152091:: @ 8152091
-	trainerbattle_single TRAINER_CONNOR, Route127_Text_1C1828, Route127_Text_1C1860
-	msgbox Route127_Text_1C1877, MSGBOX_AUTOCLOSE
+Route127_EventScript_Connor:: @ 8152091
+	trainerbattle_single TRAINER_CONNOR, Route127_Text_ConnorIntro, Route127_Text_ConnorDefeat
+	msgbox Route127_Text_ConnorPostBattle, MSGBOX_AUTOCLOSE
 	end
 
 Route127_EventScript_Jonah:: @ 81520A8
@@ -36,7 +36,7 @@ Route127_EventScript_Koji:: @ 81520ED
 	msgbox Route127_Text_KojiPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route127_EventScript_152104:: @ 8152104
-	trainerbattle_single TRAINER_BYRON, Route127_Text_1C1B92, Route127_Text_1C1BD9
-	msgbox Route127_Text_1C1BEC, MSGBOX_AUTOCLOSE
+Route127_EventScript_Byron:: @ 8152104
+	trainerbattle_single TRAINER_BYRON, Route127_Text_ByronIntro, Route127_Text_ByronDefeat
+	msgbox Route127_Text_ByronPostBattle, MSGBOX_AUTOCLOSE
 	end
