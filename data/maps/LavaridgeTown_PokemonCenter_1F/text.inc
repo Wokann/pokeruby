@@ -4,7 +4,7 @@ LavaridgeTown_PokemonCenter_1F_Text_TrainersPokemonSpendTimeTogether:: @ 8176E92
 	.string "The longer the better.\n"
 	.string "That's what I think.$"
 
-LavaridgeTown_PokemonCenter_1F_Text_HotSpringCanInvigorate:: @ 8176F08
+LavaridgeTown_PokemonCenter_1F_Text_RedPokeblockMakesMonCooler:: @ 8176F08
 	.string "I gave a RED {POKEBLOCK} to my POKéMON.\n"
 	.string "It looks a lot cooler all of a sudden.\p"
 	.string "Hmm...\n"
