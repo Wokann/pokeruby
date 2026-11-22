@@ -4,4 +4,9 @@
 #define TRADE_PLAYER  0
 #define TRADE_PARTNER 1
 
+// In-game Trade IDs
+#define INGAME_TRADE_MAKUHITA 0
+#define INGAME_TRADE_SKITTY   1
+#define INGAME_TRADE_CORSOLA  2
+
 #endif // GUARD_CONSTANTS_TRADE_H

@@ -38,6 +38,7 @@
 #include "constants/script_menu.h"
 #include "constants/secret_bases.h"
 #include "constants/field_weather.h"
+#include "constants/trade.h"
 #include "constants/tv.h"
 	.include "asm/macros.inc"
 	.include "asm/macros/event.inc"

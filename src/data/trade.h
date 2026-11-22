@@ -686,6 +686,7 @@ static const union AffineAnimCmd *const sAffineAnims_CrossingMonPics[] = {
 
 static const struct InGameTrade sIngameTrades[] = {
 #if ENGLISH
+    [INGAME_TRADE_MAKUHITA] =
     {
         .nickname = _("MAKIT"),
         .species = SPECIES_MAKUHITA,
@@ -700,7 +701,9 @@ static const struct InGameTrade sIngameTrades[] = {
         .otGender = MALE,
         .sheen = 10,
         .requestedSpecies = SPECIES_SLAKOTH,
-    }, {
+    },
+    [INGAME_TRADE_SKITTY] =
+    {
         .nickname = _("SKITIT"),
         .species = SPECIES_SKITTY,
         .ivs = {5, 4, 4, 5, 4, 4},
@@ -714,7 +717,9 @@ static const struct InGameTrade sIngameTrades[] = {
         .otGender = FEMALE,
         .sheen = 10,
         .requestedSpecies = SPECIES_PIKACHU,
-    }, {
+    },
+    [INGAME_TRADE_CORSOLA] =
+    {
         .nickname = _("COROSO"),
         .species = SPECIES_CORSOLA,
         .ivs = {4, 4, 5, 4, 4, 5},
@@ -730,6 +735,7 @@ static const struct InGameTrade sIngameTrades[] = {
         .requestedSpecies = SPECIES_BELLOSSOM,
     }
 #elif GERMAN
+    [INGAME_TRADE_MAKUHITA] =
     {
         .nickname = _("MAKIT"),
         .species = SPECIES_MAKUHITA,
@@ -744,7 +750,9 @@ static const struct InGameTrade sIngameTrades[] = {
         .otGender = MALE,
         .sheen = 10,
         .requestedSpecies = SPECIES_SLAKOTH,
-    }, {
+    },
+    [INGAME_TRADE_SKITTY] =
+    {
         .nickname = _("CONEC"),
         .species = SPECIES_SKITTY,
         .ivs = {5, 4, 4, 5, 4, 4},
@@ -758,7 +766,9 @@ static const struct InGameTrade sIngameTrades[] = {
         .otGender = FEMALE,
         .sheen = 10,
         .requestedSpecies = SPECIES_PIKACHU,
-    }, {
+    },
+    [INGAME_TRADE_CORSOLA] =
+    {
         .nickname = _("CORASO"),
         .species = SPECIES_CORSOLA,
         .ivs = {4, 4, 5, 4, 4, 5},

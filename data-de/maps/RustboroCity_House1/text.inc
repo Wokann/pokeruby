@@ -7,7 +7,7 @@ RustboroCity_House1_Text_IllTradeIfYouWant:: @ 8184EBA
 	.string "Hast du Lust, dein {STR_VAR_1} gegen\n"
 	.string "mein {STR_VAR_2} zu tauschen?$"
 
-RustboroCity_House1_Text_PleaseBeGoodToMyPokemon:: @ 8184F6B
+RustboroCity_House1_Text_ThisIsSoExciting:: @ 8184F6B
 	.string "Hihihihihi, oooh, ist das aufregend!$"
 
 RustboroCity_House1_Text_ThatIsNoMon:: @ 8184F8F
