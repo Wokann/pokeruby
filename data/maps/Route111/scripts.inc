@@ -50,10 +50,10 @@ Route111_EventScript_150023:: @ 8150023
 	closemessage
 	setflag FLAG_HIDE_ROOT_FOSSIL
 	setflag FLAG_HIDE_CLAW_FOSSIL
-	removeobject 34
+	removeobject LOCALID_ROUTE111_ROOT_FOSSIL
 	delay 30
-	applywaitmovement 35, Route111_Movement_1500AF
-	removeobject 35
+	applywaitmovement LOCALID_ROUTE111_CLAW_FOSSIL, Route111_Movement_1500AF
+	removeobject LOCALID_ROUTE111_CLAW_FOSSIL
 	releaseall
 	end
 
@@ -70,10 +70,10 @@ Route111_EventScript_150069:: @ 8150069
 	closemessage
 	setflag FLAG_HIDE_CLAW_FOSSIL
 	setflag FLAG_HIDE_ROOT_FOSSIL
-	removeobject 35
+	removeobject LOCALID_ROUTE111_CLAW_FOSSIL
 	delay 30
-	applywaitmovement 34, Route111_Movement_1500AF
-	removeobject 34
+	applywaitmovement LOCALID_ROUTE111_ROOT_FOSSIL, Route111_Movement_1500AF
+	removeobject LOCALID_ROUTE111_ROOT_FOSSIL
 	releaseall
 	end
 

@@ -467,6 +467,7 @@
       "flag": "FLAG_HIDE_ROUTE_111_SECRET_POWER_MAN"
     },
     {
+      "local_id": "LOCALID_ROUTE111_ROOT_FOSSIL",
       "graphics_id": "OBJ_EVENT_GFX_FOSSIL",
       "x": 32,
       "y": 38,
@@ -480,6 +481,7 @@
       "flag": "FLAG_HIDE_ROOT_FOSSIL"
     },
     {
+      "local_id": "LOCALID_ROUTE111_CLAW_FOSSIL",
       "graphics_id": "OBJ_EVENT_GFX_FOSSIL",
       "x": 33,
       "y": 38,
