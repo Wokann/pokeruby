@@ -83,10 +83,10 @@ Route103_EventScript_AfterBrendanBattle:: @ 814ECCB
 Route103_EventScript_RivalExit:: @ 814ECD9
 	closemessage
 	switch VAR_FACING
-	case DIR_SOUTH, Route103_EventScript_14ED29
+	case DIR_SOUTH, Route103_EventScript_RivalExitFacingSouthOrEastOrWest
 	case DIR_NORTH, Route103_EventScript_RivalExitFacingNorth
-	case DIR_WEST, Route103_EventScript_14ED29
-	case DIR_EAST, Route103_EventScript_14ED29
+	case DIR_WEST, Route103_EventScript_RivalExitFacingSouthOrEastOrWest
+	case DIR_EAST, Route103_EventScript_RivalExitFacingSouthOrEastOrWest
 	end
 
 Route103_EventScript_RivalExitFacingNorth:: @ 814ED0C
@@ -96,7 +96,7 @@ Route103_EventScript_RivalExitFacingNorth:: @ 814ED0C
 	goto Route103_EventScript_RivalEnd
 	end
 
-Route103_EventScript_14ED29:: @ 814ED29
+Route103_EventScript_RivalExitFacingSouthOrEastOrWest:: @ 814ED29
 	applywaitmovement LOCALID_ROUTE103_RIVAL, Route103_Movement_RivalExit1
 	playse SE_LEDGE
 	applywaitmovement LOCALID_ROUTE103_RIVAL, Route103_Movement_RivalExit2
