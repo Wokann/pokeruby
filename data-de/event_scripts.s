@@ -1105,7 +1105,7 @@ gText_DoorOpenedFarAway:: @ 81A138B
 gText_BigHoleInTheWall:: @ 81A13BE
 	.string "In der Wand ist ein großes Loch.$"
 
-OldaleTown_PokemonCenter_2F_Text_1A13DF:: @ 81A13DF
+gText_SorryColosseumAdjustments:: @ 81A13DF
 	.string "Tut mir schrecklich Leid. Das KOLOSSEUM\n"
 	.string "wird gerade renoviert.$"
 

@@ -410,7 +410,7 @@ OldaleTown_PokemonCenter_2F_EventScript_1A4339:: @ 81A4339
 	end
 
 OldaleTown_PokemonCenter_2F_EventScript_1A4342:: @ 81A4342
-	msgbox OldaleTown_PokemonCenter_2F_Text_1A13DF, MSGBOX_NPC
+	msgbox gText_SorryColosseumAdjustments, MSGBOX_NPC
 	end
 
 OldaleTown_PokemonCenter_2F_EventScript_1A434B:: @ 81A434B
