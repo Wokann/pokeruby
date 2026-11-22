@@ -3,7 +3,7 @@ SootopolisCity_Mart_Text_PPUpIsGreat:: @ 818F890
 	.string "Es steigert die ANGRIFFSPUNKTE, die AP\n"
 	.string "einer POKéMON-Attacke.$"
 
-SootopolisCity_Mart_Text_TooScaryOutside:: @ 818F8D7
+SootopolisCity_Mart_Text_WhatIsHappening:: @ 818F8D7
 	.string "Was... Was ist passiert?$"
 
 SootopolisCity_Mart_Text_FullRestoreItemOfDreams:: @ 818F8F2

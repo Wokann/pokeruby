@@ -29,7 +29,7 @@ SootopolisCity_Mart_EventScript_FatMan:: @ 815B24A
 	faceplayer
 	goto_if_set FLAG_LEGENDARY_BATTLE_COMPLETED, SootopolisCity_Mart_EventScript_FatManNoLegendary
 	goto_if_unset FLAG_LEGEND_ESCAPED_SEAFLOOR_CAVERN, SootopolisCity_Mart_EventScript_FatManNoLegendary
-	msgbox SootopolisCity_Mart_Text_TooScaryOutside, MSGBOX_DEFAULT
+	msgbox SootopolisCity_Mart_Text_WhatIsHappening, MSGBOX_DEFAULT
 	release
 	end
 

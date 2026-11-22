@@ -91,15 +91,15 @@ SootopolisCity_Gym_B1F_Text_TiffanyPostBattle:: @ 818EFCA
 	.string "TRAINERS hat nichts mit seinem Alter\l"
 	.string "zu tun!$"
 
-SootopolisCity_Gym_1F_Text_MarissaIntro:: @ 818F037
+SootopolisCity_Gym_B1F_Text_MarissaIntro:: @ 818F037
 	.string "Wenn ich mit meinen POKéMON zusammen\n"
 	.string "bin, vergeht die Zeit so schnell, dass\l"
 	.string "ich noch nicht mal “Uuups” sagen kann.$"
 
-SootopolisCity_Gym_1F_Text_MarissaDefeat:: @ 818F07F
+SootopolisCity_Gym_B1F_Text_MarissaDefeat:: @ 818F07F
 	.string "Uuups!$"
 
-SootopolisCity_Gym_1F_Text_MarissaPostBattle:: @ 818F085
+SootopolisCity_Gym_B1F_Text_MarissaPostBattle:: @ 818F085
 	.string "Ich wollte, ich könnte meine Niederlagen\n"
 	.string "vergessen, bevor ich “Uuups”\l"
 	.string "ausgesprochen habe.$"

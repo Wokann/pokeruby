@@ -3,7 +3,7 @@ SootopolisCity_Mart_Text_PPUpIsGreat:: @ 818F890
 	.string "It raises the POWER POINTS, the PP,\n"
 	.string "of a POKéMON move.$"
 
-SootopolisCity_Mart_Text_TooScaryOutside:: @ 818F8D7
+SootopolisCity_Mart_Text_WhatIsHappening:: @ 818F8D7
 	.string "What... What is happening?$"
 
 SootopolisCity_Mart_Text_FullRestoreItemOfDreams:: @ 818F8F2
