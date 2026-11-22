@@ -5,10 +5,10 @@ IslandCave_MapScripts:: @ 815EEB6
 	.byte 0
 
 IslandCave_OnResume:: @ 815EEC6
-	call_if_set FLAG_SYS_CTRL_OBJ_DELETE, IslandCave_EventScript_TryRemoveRegice
+	call_if_set FLAG_SYS_CTRL_OBJ_DELETE, IslandCave_EventScript_RemoveRegice
 	end
 
-IslandCave_EventScript_TryRemoveRegice:: @ 815EED0
+IslandCave_EventScript_RemoveRegice:: @ 815EED0
 	removeobject VAR_LAST_TALKED
 	return
 
