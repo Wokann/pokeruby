@@ -10,10 +10,10 @@ RusturfTunnel_OnFrame:: @ 815C750
 
 RusturfTunnel_OnTransition:: @ 815C762
 	call Common_EventScript_SetupEvilTeamGfxIds
-	call_if_eq VAR_RUSTURF_TUNNEL_STATE, 2, RusturfTunnel_EventScript_15C773
+	call_if_eq VAR_RUSTURF_TUNNEL_STATE, 2, RusturfTunnel_EventScript_SetGruntAndPeekoPos
 	end
 
-RusturfTunnel_EventScript_15C773:: @ 815C773
+RusturfTunnel_EventScript_SetGruntAndPeekoPos:: @ 815C773
 	setobjectxyperm LOCALID_RUSTURF_TUNNEL_PEEKO, 13, 4
 	setobjectxyperm LOCALID_RUSTURF_TUNNEL_GRUNT, 13, 5
 	return
@@ -64,8 +64,8 @@ RusturfTunnel_EventScript_ClearTunnelScene:: @ 815C7D1
 	msgbox RusturfTunnel_Text_WandaReunion, MSGBOX_DEFAULT
 	closemessage
 	call_if_eq VAR_TEMP_1, 1, RusturfTunnel_EventScript_WandaAndBoyfriendExit1
-	call_if_eq VAR_TEMP_1, 2, RusturfTunnel_EventScript_15C909
-	call_if_eq VAR_TEMP_1, 3, RusturfTunnel_EventScript_15C91B
+	call_if_eq VAR_TEMP_1, 2, RusturfTunnel_EventScript_WandaAndBoyfriendExit2
+	call_if_eq VAR_TEMP_1, 3, RusturfTunnel_EventScript_WandaAndBoyfriendExit3
 	call RusturfTunnel_EventScript_SetRusturfTunnelOpen
 	releaseall
 	end
@@ -113,13 +113,13 @@ RusturfTunnel_EventScript_WandaAndBoyfriendExit1:: @ 815C8F7
 	waitmovement LOCALID_NONE
 	return
 
-RusturfTunnel_EventScript_15C909:: @ 815C909
+RusturfTunnel_EventScript_WandaAndBoyfriendExit2:: @ 815C909
 	applymovement LOCALID_RUSTURF_TUNNEL_WANDA, RusturfTunnel_Movement_WandaExit
 	applymovement LOCALID_RUSTURF_TUNNEL_WANDAS_BF, RusturfTunnel_Movement_WandasBoyfriendExit
 	waitmovement LOCALID_NONE
 	return
 
-RusturfTunnel_EventScript_15C91B:: @ 815C91B
+RusturfTunnel_EventScript_WandaAndBoyfriendExit3:: @ 815C91B
 	applymovement LOCALID_RUSTURF_TUNNEL_WANDA, RusturfTunnel_Movement_WandaExit
 	applymovement LOCALID_RUSTURF_TUNNEL_WANDAS_BF, RusturfTunnel_Movement_WandasBoyfriendExit
 	waitmovement LOCALID_NONE
@@ -253,7 +253,7 @@ RusturfTunnel_EventScript_TunnelBlockagePos3:: @ 815C9A5
 	setvar VAR_TEMP_1, 3
 	end
 
-RusturfTunnel_EventScript_15C9AB:: @ 815C9AB
+RusturfTunnel_EventScript_GruntBackUp:: @ 815C9AB
 	lockall
 	msgbox RusturfTunnel_Text_ComeAndGetSome, MSGBOX_DEFAULT
 	closemessage
