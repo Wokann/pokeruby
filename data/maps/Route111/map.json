@@ -171,7 +171,7 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NORMAL",
       "trainer_sight_or_berry_tree_id": "4",
-      "script": "Route111_EventScript_1503D5",
+      "script": "Route111_EventScript_Cliff",
       "flag": "0"
     },
     {
@@ -477,7 +477,7 @@
       "movement_range_y": 1,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "Route111_EventScript_150023",
+      "script": "Route111_EventScript_RootFossil",
       "flag": "FLAG_HIDE_ROOT_FOSSIL"
     },
     {
@@ -491,7 +491,7 @@
       "movement_range_y": 1,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "Route111_EventScript_150069",
+      "script": "Route111_EventScript_ClawFossil",
       "flag": "FLAG_HIDE_CLAW_FOSSIL"
     },
     {

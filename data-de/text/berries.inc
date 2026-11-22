@@ -26,7 +26,7 @@ Route111_Text_WateredPlantsEveryDayTakeBerry:: @ 81C56F0
 	.string "Hier, bitte!\n"
 	.string "Die schenke ich dir!$"
 
-Route111_Text_1C5781:: @ 81C5781
+Route111_Text_GoingToTryToMakeRedPokeblocks:: @ 81C5781
 	.string "Ich werde mich anstrengen und einige\n"
 	.string "rote {POKEBLOCK} herstellen!\p"
 	.string "Ich hoffe, du strengst dich auch an.$"

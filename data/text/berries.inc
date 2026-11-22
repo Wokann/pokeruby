@@ -26,7 +26,7 @@ Route111_Text_WateredPlantsEveryDayTakeBerry:: @ 81C56F0
 	.string "Here you go!\n"
 	.string "You can have this!$"
 
-Route111_Text_1C5781:: @ 81C5781
+Route111_Text_GoingToTryToMakeRedPokeblocks:: @ 81C5781
 	.string "I'm going to try really hard and make\n"
 	.string "some RED {POKEBLOCK}S!\p"
 	.string "I hope you try hard, too!$"

@@ -42,10 +42,10 @@ Route111_EventScript_SetWinstratesNotDefeated:: @ 815000D
 	cleartrainerflag TRAINER_VIVI
 	end
 
-Route111_EventScript_150023:: @ 8150023
+Route111_EventScript_RootFossil:: @ 8150023
 	lockall
-	msgbox Route111_Text_16FA54, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, NO, Route111_EventScript_15005F
+	msgbox Route111_Text_TakeRootFossil, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Route111_EventScript_LeaveRootFossil
 	giveitem ITEM_ROOT_FOSSIL
 	closemessage
 	setflag FLAG_HIDE_ROOT_FOSSIL
@@ -57,15 +57,15 @@ Route111_EventScript_150023:: @ 8150023
 	releaseall
 	end
 
-Route111_EventScript_15005F:: @ 815005F
-	msgbox Route111_Text_16FACE, MSGBOX_DEFAULT
+Route111_EventScript_LeaveRootFossil:: @ 815005F
+	msgbox Route111_Text_LeftRootFossilAlone, MSGBOX_DEFAULT
 	releaseall
 	end
 
-Route111_EventScript_150069:: @ 8150069
+Route111_EventScript_ClawFossil:: @ 8150069
 	lockall
-	msgbox Route111_Text_16FAED, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, NO, Route111_EventScript_1500A5
+	msgbox Route111_Text_TakeClawFossil, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Route111_EventScript_LeaveClawFossil
 	giveitem ITEM_CLAW_FOSSIL
 	closemessage
 	setflag FLAG_HIDE_CLAW_FOSSIL
@@ -77,8 +77,8 @@ Route111_EventScript_150069:: @ 8150069
 	releaseall
 	end
 
-Route111_EventScript_1500A5:: @ 81500A5
-	msgbox Route111_Text_16FB67, MSGBOX_DEFAULT
+Route111_EventScript_LeaveClawFossil:: @ 81500A5
+	msgbox Route111_Text_LeaveClawFossilAlone, MSGBOX_DEFAULT
 	releaseall
 	end
 
@@ -116,7 +116,7 @@ Route111_EventScript_Girl:: @ 81500C5
 	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
 	setflag FLAG_DAILY_ROUTE_111_RECEIVED_BERRY
 	special GetPlayerBigGuyGirlString
-	msgbox Route111_Text_1C5781, MSGBOX_DEFAULT
+	msgbox Route111_Text_GoingToTryToMakeRedPokeblocks, MSGBOX_DEFAULT
 	release
 	end
 
@@ -343,9 +343,9 @@ Route111_EventScript_Heidi:: @ 81503BE
 	msgbox Route111_Text_HeidiPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route111_EventScript_1503D5:: @ 81503D5
-	trainerbattle_single TRAINER_CLIFF, Route111_Text_1BAD4B, Route111_Text_1BADA3
-	msgbox Route111_Text_1BADC2, MSGBOX_AUTOCLOSE
+Route111_EventScript_Cliff:: @ 81503D5
+	trainerbattle_single TRAINER_CLIFF, Route111_Text_CliffIntro, Route111_Text_CliffDefeat
+	msgbox Route111_Text_CliffPostBattle, MSGBOX_AUTOCLOSE
 	end
 
 Route111_EventScript_Becky:: @ 81503EC
