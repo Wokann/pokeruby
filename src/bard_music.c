@@ -143,7 +143,7 @@ static const int sPhonemeLengths[NUM_PHONEME_SONGS + 1] = {
 #include "data/bard_music/pokemon_2.h"
 
 static const struct BardSoundTemplate (*const sBardSoundTemplatesTable[EC_NUM_GROUPS])[MAX_BARD_SOUNDS_PER_WORD] = {
-    [EC_GROUP_POKEMON] = gBardSounds_Pokemon,
+    [EC_GROUP_POKEMON] = sBardSoundTemplates_Pokemon,
     [EC_GROUP_TRAINER] = sBardSoundTemplates_Trainer,
     [EC_GROUP_STATUS] = sBardSoundTemplates_Status,
     [EC_GROUP_BATTLE] = sBardSoundTemplates_Battle,
@@ -161,10 +161,10 @@ static const struct BardSoundTemplate (*const sBardSoundTemplatesTable[EC_NUM_GR
     [EC_GROUP_MISC] = sBardSoundTemplates_Misc,
     [EC_GROUP_ADJECTIVES] = sBardSoundTemplates_Adjectives,
     [EC_GROUP_EVENTS] = sBardSoundTemplates_Events,
-    [EC_GROUP_MOVE_1] = gBardSounds_Moves1,
-    [EC_GROUP_MOVE_2] = gBardSounds_Moves2,
+    [EC_GROUP_MOVE_1] = sBardSoundTemplates_Moves1,
+    [EC_GROUP_MOVE_2] = sBardSoundTemplates_Moves2,
     [EC_GROUP_TRENDY_SAYING] = sBardSoundTemplates_TrendySaying,
-    [EC_GROUP_POKEMON_NATIONAL] = gBardSounds_Pokemon2,
+    [EC_GROUP_POKEMON_NATIONAL] = sBardSoundTemplates_PokemonNational,
 };
 
 static s16 GetWordPitch(int tableIndex, int pitchIndex)
@@ -189,11 +189,11 @@ const struct BardSoundTemplate *GetWordSoundTemplates(u16 group, u16 word)
 }
 #endif
 
-s32 GetWordPhonemes(struct BardSong *song, const struct BardSoundTemplate *soundTemplates, u16 pitchTableIndex)
+s32 CalcWordSounds(struct BardSong *song, const struct BardSoundTemplate *soundTemplates, u16 pitchTableIndex)
 {
     s32 i;
     s32 j;
-    s32 thirty;
+    s32 basePitchTableIndex;
 
     for (i = 0; i < MAX_BARD_SOUNDS_PER_WORD; i++)
     {
@@ -208,8 +208,8 @@ s32 GetWordPhonemes(struct BardSong *song, const struct BardSoundTemplate *sound
         }
     }
 
-    for (j = 0, thirty = BASE_PITCH_TABLE_INDEX; j < i; j++)
-        song->sounds[j].pitch = GetWordPitch(thirty + pitchTableIndex, j);
+    for (j = 0, basePitchTableIndex = BASE_PITCH_TABLE_INDEX; j < i; j++)
+        song->sounds[j].pitch = GetWordPitch(basePitchTableIndex + pitchTableIndex, j);
 
     song->lyricsIndex++;
     song->soundIndex = 0;

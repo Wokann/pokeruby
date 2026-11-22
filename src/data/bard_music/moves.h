@@ -2,7 +2,7 @@
 #define GUARD_DATA_BARD_MUSIC_MOVES_H
 
 #if ENGLISH
-const struct BardSoundTemplate gBardSounds_Moves1[][MAX_BARD_SOUNDS_PER_WORD] = {
+static const struct BardSoundTemplate sBardSoundTemplates_Moves1[][MAX_BARD_SOUNDS_PER_WORD] = {
     { // THUNDERBOLT
         { .songId = PHONEME_ID(PH_STRUT_BLEND) },
         { .songId = PHONEME_ID(PH_NURSE_BLEND) },
@@ -1229,7 +1229,7 @@ const struct BardSoundTemplate gBardSounds_Moves1[][MAX_BARD_SOUNDS_PER_WORD] = 
     },
 };
 
-const struct BardSoundTemplate gBardSounds_Moves2[][MAX_BARD_SOUNDS_PER_WORD] = {
+static const struct BardSoundTemplate sBardSoundTemplates_Moves2[][MAX_BARD_SOUNDS_PER_WORD] = {
     { // TACKLE
         { .songId = PHONEME_ID(PH_TRAP_BLEND) },
         { .songId = PHONEME_ID(PH_FOOT_BLEND) },
@@ -2784,7 +2784,7 @@ const struct BardSoundTemplate gBardSounds_Moves2[][MAX_BARD_SOUNDS_PER_WORD] = 
     },
 };
 #elif GERMAN
-const struct BardSoundTemplate gBardSounds_Moves1[][MAX_BARD_SOUNDS_PER_WORD] = {
+static const struct BardSoundTemplate sBardSoundTemplates_Moves1[][MAX_BARD_SOUNDS_PER_WORD] = {
     { // THUNDERBOLT
         { .songId = PHONEME_ID(PH_GOAT_SOLO) },
         { .songId = PHONEME_ID(PH_DRESS_SOLO) },
@@ -4011,7 +4011,7 @@ const struct BardSoundTemplate gBardSounds_Moves1[][MAX_BARD_SOUNDS_PER_WORD] = 
     },
 };
 
-const struct BardSoundTemplate gBardSounds_Moves2[][MAX_BARD_SOUNDS_PER_WORD] = {
+static const struct BardSoundTemplate sBardSoundTemplates_Moves2[][MAX_BARD_SOUNDS_PER_WORD] = {
     { // TACKLE
         { .songId = PHONEME_ID(PH_TRAP_SOLO) },
         { .songId = PHONEME_ID(PH_DRESS_SOLO) },
