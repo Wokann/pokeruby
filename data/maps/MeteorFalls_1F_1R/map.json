@@ -192,7 +192,7 @@
       "elevation": 4,
       "var": "VAR_METEOR_FALLS_STATE",
       "var_value": "0",
-      "script": "MeteorFalls_1F_1R_EventScript_15C49C"
+      "script": "MeteorFalls_1F_1R_EventScript_EvilTeamStealsMeteoriteScene"
     }
   ],
   "bg_events": [
