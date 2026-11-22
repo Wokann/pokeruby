@@ -52,7 +52,7 @@ MtChimney_EventScript_NotEnoughMoney:: @ 815D018
 	release
 	end
 
-MtChimney_Movement_15D025:: @ 815D025
+MtChimney_Movement_GoodLeaderApproachPlayerEast:: @ 815D025
 	walk_up
 	walk_up
 	walk_up
@@ -62,7 +62,7 @@ MtChimney_Movement_15D025:: @ 815D025
 	walk_right
 	step_end
 
-MtChimney_Movement_15D02D:: @ 815D02D
+MtChimney_Movement_GoodLeaderExitEast:: @ 815D02D
 	walk_left
 	walk_down
 	walk_down
@@ -73,7 +73,7 @@ MtChimney_Movement_15D02D:: @ 815D02D
 	walk_down
 	step_end
 
-MtChimney_Movement_15D036:: @ 815D036
+MtChimney_Movement_GoodLeaderApproachPlayerNorth:: @ 815D036
 	walk_up
 	walk_up
 	walk_up
@@ -83,7 +83,7 @@ MtChimney_Movement_15D036:: @ 815D036
 	walk_right
 	step_end
 
-MtChimney_Movement_15D03E:: @ 815D03E
+MtChimney_Movement_GoodLeaderExitNorth:: @ 815D03E
 	walk_left
 	walk_left
 	walk_down
@@ -298,53 +298,53 @@ MtChimney_Movement_Unused15: @ 815D0F1
 	delay_16
 	step_end
 
-MtChimney_EventScript_15D0F5:: @ 815D0F5
+MtChimney_EventScript_BusyGoodGrunt1:: @ 815D0F5
 	.ifdef SAPPHIRE
-	msgbox MtChimney_Text_1B36F1, MSGBOX_SIGN
+	msgbox MtChimney_Text_AquaOutnumbersUs, MSGBOX_SIGN
 	.else
 	msgbox MtChimney_Text_MagmaOutnumbersUs, MSGBOX_SIGN
 	.endif
 	end
 
-MtChimney_EventScript_15D0FE:: @ 815D0FE
+MtChimney_EventScript_BusyGoodGrunt2:: @ 815D0FE
 	.ifdef SAPPHIRE
-	msgbox MtChimney_Text_1B372E, MSGBOX_SIGN
+	msgbox MtChimney_Text_LessHabitatForPokemonAndPeople, MSGBOX_SIGN
 	.else
 	msgbox MtChimney_Text_LessHabitatForWaterPokemon, MSGBOX_SIGN
 	.endif
 	end
 
-MtChimney_EventScript_15D107:: @ 815D107
+MtChimney_EventScript_BusyGoodGrunt3:: @ 815D107
 	.ifdef SAPPHIRE
-	msgbox MtChimney_Text_1B3778, MSGBOX_SIGN
+	msgbox MtChimney_Text_AquaExpandingSeaIsInsane, MSGBOX_SIGN
 	.else
-	msgbox MtChimney_Text_1B416E, MSGBOX_SIGN
+	msgbox MtChimney_Text_MagmaExpandingLandIsInsane, MSGBOX_SIGN
 	.endif
 	end
 
-MtChimney_EventScript_15D110:: @ 815D110
+MtChimney_EventScript_EvilTeamAdmin:: @ 815D110
 	.ifdef SAPPHIRE
-	trainerbattle_single TRAINER_MT_CHIMNEY_GRUNT_1, MtChimney_Text_1B3168, MtChimney_Text_1B31EA
-	msgbox MtChimney_Text_1B3239, MSGBOX_AUTOCLOSE
+	trainerbattle_single TRAINER_MT_CHIMNEY_ADMIN, MtChimney_Text_MattIntro, MtChimney_Text_MattDefeat
+	msgbox MtChimney_Text_MattPostBattle, MSGBOX_AUTOCLOSE
 	.else
-	trainerbattle_single TRAINER_MT_CHIMNEY_GRUNT_1, MtChimney_Text_TabithaIntro, MtChimney_Text_TabithaDefeat
+	trainerbattle_single TRAINER_MT_CHIMNEY_ADMIN, MtChimney_Text_TabithaIntro, MtChimney_Text_TabithaDefeat
 	msgbox MtChimney_Text_TabithaPostBattle, MSGBOX_AUTOCLOSE
 	.endif
 	end
 
 MtChimney_EventScript_Grunt2:: @ 815D127
 	.ifdef SAPPHIRE
-	trainerbattle_single TRAINER_MT_CHIMNEY_GRUNT_2, MtChimney_Text_1B32C8, MtChimney_Text_1B336E
-	msgbox MtChimney_Text_1B338D, MSGBOX_AUTOCLOSE
+	trainerbattle_single TRAINER_MT_CHIMNEY_GRUNT_2, MtChimney_Text_AquaGrunt2Intro, MtChimney_Text_AquaGrunt2Defeat
+	msgbox MtChimney_Text_AquaGrunt2PostBattle, MSGBOX_AUTOCLOSE
 	.else
 	trainerbattle_single TRAINER_MT_CHIMNEY_GRUNT_2, MtChimney_Text_Grunt2Intro, MtChimney_Text_Grunt2Defeat
 	msgbox MtChimney_Text_Grunt2PostBattle, MSGBOX_AUTOCLOSE
 	.endif
 	end
 
-MtChimney_EventScript_15D13E:: @ 815D13E
+MtChimney_EventScript_BusyEvilGrunt1:: @ 815D13E
 	.ifdef SAPPHIRE
-	msgbox MtChimney_Text_1B33EA, MSGBOX_SIGN
+	msgbox MtChimney_Text_TeamMagmaAlwaysMessingWithPlans, MSGBOX_SIGN
 	.else
 	msgbox MtChimney_Text_TeamAquaAlwaysMessingWithPlans, MSGBOX_SIGN
 	.endif
@@ -352,47 +352,47 @@ MtChimney_EventScript_15D13E:: @ 815D13E
 
 @ 815D147
 	.ifdef SAPPHIRE
-	msgbox MtChimney_Text_1B3427, MSGBOX_SIGN
+	msgbox MtChimney_Text_MeteoritesPackAmazingPowerSapphire, MSGBOX_SIGN
 	.else
 	msgbox MtChimney_Text_MeteoritesPackAmazingPower, MSGBOX_SIGN
 	.endif
 	end
 
-MtChimney_EventScript_15D150:: @ 815D150
+MtChimney_EventScript_BusyEvilGrunt3:: @ 815D150
 	.ifdef SAPPHIRE
-	msgbox MtChimney_Text_1B3446, MSGBOX_SIGN
+	msgbox MtChimney_Text_StompTeamMagmaExpandSea, MSGBOX_SIGN
 	.else
-	msgbox MtChimney_Text_1B3DF5, MSGBOX_SIGN
+	msgbox MtChimney_Text_StompTeamAquaExpandLand, MSGBOX_SIGN
 	.endif
 	end
 
-MtChimney_EventScript_15D159:: @ 815D159
+MtChimney_EventScript_BusyEvilGrunt4:: @ 815D159
 	.ifdef SAPPHIRE
-	msgbox MtChimney_Text_1B3470, MSGBOX_SIGN
+	msgbox MtChimney_Text_StayOutOfWayExpandingSea, MSGBOX_SIGN
 	.else
-	msgbox MtChimney_Text_1B3E1F, MSGBOX_SIGN
+	msgbox MtChimney_Text_StayOutOfWayExpandingLand, MSGBOX_SIGN
 	.endif
 	end
 
-MtChimney_EventScript_15D162:: @ 815D162
+MtChimney_EventScript_BusyEvilGrunt5:: @ 815D162
 	.ifdef SAPPHIRE
-	msgbox MtChimney_Text_1B34C6, MSGBOX_SIGN
+	msgbox MtChimney_Text_HoseThemDown, MSGBOX_SIGN
 	.else
 	msgbox MtChimney_Text_DouseThemInFire, MSGBOX_SIGN
 	.endif
 	end
 
-MtChimney_EventScript_15D16B:: @ 815D16B
+MtChimney_EventScript_EvilTeamPoochyena:: @ 815D16B
 	.ifdef SAPPHIRE
-	msgbox MtChimney_Text_1B3503, MSGBOX_SIGN
+	msgbox MtChimney_Text_BushaaSapphire, MSGBOX_SIGN
 	.else
 	msgbox MtChimney_Text_Bufoh, MSGBOX_SIGN
 	.endif
 	end
 
-MtChimney_EventScript_15D174:: @ 815D174
+MtChimney_EventScript_GoodTeamPoochyena:: @ 815D174
 	.ifdef SAPPHIRE
-	msgbox MtChimney_Text_1B37B4, MSGBOX_SIGN
+	msgbox MtChimney_Text_BufohSapphire, MSGBOX_SIGN
 	.else
 	msgbox MtChimney_Text_Bushaa, MSGBOX_SIGN
 	.endif

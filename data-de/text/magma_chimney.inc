@@ -87,11 +87,11 @@ MtChimney_Text_TeamAquaAlwaysMessingWithPlans:: @ 81B3D9A
 MtChimney_Text_MeteoritesPackAmazingPower: @ 81B3DD6
 	.string "METEORITEN stecken voller Energie.$"
 
-MtChimney_Text_1B3DF5:: @ 81B3DF5
+MtChimney_Text_StompTeamAquaExpandLand:: @ 81B3DF5
 	.string "Los! Stampfen wir TEAM AQUA in den\n"
 	.string "Boden! Und vergrößern die Landmassen!$"
 
-MtChimney_Text_1B3E1F:: @ 81B3E1F
+MtChimney_Text_StayOutOfWayExpandingLand:: @ 81B3E1F
 	.string "Geh uns aus dem Weg, okay?\p"
 	.string "Wir wollen die Landmassen zum Wohle\n"
 	.string "aller vergrößern!$"
@@ -142,7 +142,7 @@ MtChimney_Text_LessHabitatForWaterPokemon:: @ 81B4128
 	.string "gibt es weniger Lebensraum für\l"
 	.string "WASSER-POKéMON!$"
 
-MtChimney_Text_1B416E:: @ 81B416E
+MtChimney_Text_MagmaExpandingLandIsInsane:: @ 81B416E
 	.string "TEAM MAGMA will die Landmassen ver-\n"
 	.string "größern... Wie krank sind die eigentlich?$"
 
