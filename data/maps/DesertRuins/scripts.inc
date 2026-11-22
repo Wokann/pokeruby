@@ -5,10 +5,10 @@ DesertRuins_MapScripts:: @ 815CAF3
 	.byte 0
 
 DesertRuins_OnResume:: @ 815CB03
-	call_if_set FLAG_SYS_CTRL_OBJ_DELETE, DesertRuins_EventScript_15CB0D
+	call_if_set FLAG_SYS_CTRL_OBJ_DELETE, DesertRuins_EventScript_RemoveRegirock
 	end
 
-DesertRuins_EventScript_15CB0D:: @ 815CB0D
+DesertRuins_EventScript_RemoveRegirock:: @ 815CB0D
 	removeobject VAR_LAST_TALKED
 	return
 
