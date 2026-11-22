@@ -7,36 +7,36 @@ VictoryRoad_1F_OnTransition:: @ 815DE89
 	end
 
 VictoryRoad_1F_EventScript_HideWally:: @ 815DE93
-	setflag FLAG_HIDE_WALLY_BATTLE_VICTORY_ROAD
+	setflag FLAG_HIDE_VICTORY_ROAD_BATTLE_WALLY
 	return
 
-VictoryRoad_1F_EventScript_WallyTrigger0:: @ 815DE97
+VictoryRoad_1F_EventScript_WallyBattleTrigger0:: @ 815DE97
 	lockall
 	addobject LOCALID_VICTORY_ROAD_BATTLE_WALLY
 	applywaitmovement LOCALID_VICTORY_ROAD_BATTLE_WALLY, VictoryRoad_1F_Movement_WallyApproachPlayer0
-	goto VictoryRoad_1F_EventScript_WallyApproachPlayer
+	goto VictoryRoad_1F_EventScript_WallyBattle
 	end
 
-VictoryRoad_1F_EventScript_WallyTrigger1:: @ 815DEAB
+VictoryRoad_1F_EventScript_WallyBattleTrigger1:: @ 815DEAB
 	lockall
 	addobject LOCALID_VICTORY_ROAD_BATTLE_WALLY
 	applywaitmovement LOCALID_VICTORY_ROAD_BATTLE_WALLY, VictoryRoad_1F_Movement_WallyApproachPlayer1
-	goto VictoryRoad_1F_EventScript_WallyApproachPlayer
+	goto VictoryRoad_1F_EventScript_WallyBattle
 	end
 
-VictoryRoad_1F_EventScript_WallyTrigger2:: @ 815DEBF
+VictoryRoad_1F_EventScript_WallyBattleTrigger2:: @ 815DEBF
 	lockall
 	addobject LOCALID_VICTORY_ROAD_BATTLE_WALLY
 	applywaitmovement LOCALID_VICTORY_ROAD_BATTLE_WALLY, VictoryRoad_1F_Movement_WallyApproachPlayer2
-	goto VictoryRoad_1F_EventScript_WallyApproachPlayer
+	goto VictoryRoad_1F_EventScript_WallyBattle
 	end
 
-VictoryRoad_1F_EventScript_WallyApproachPlayer:: @ 815DED3
+VictoryRoad_1F_EventScript_WallyBattle:: @ 815DED3
 	applywaitmovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterLeft
 	msgbox VictoryRoad_1F_Text_WallyNotGoingToLoseAnymore, MSGBOX_DEFAULT
-	trainerbattle_no_intro TRAINER_WALLY_VR_1, VictoryRoad_1F_Text_WallyEntranceDefeat
-	msgbox VictoryRoad_1F_Text_WallyPostEntranceBattle, MSGBOX_DEFAULT
-	clearflag FLAG_HIDE_WALLY_BATTLE_VICTORY_ROAD
+	trainerbattle_no_intro TRAINER_WALLY_VR_1, VictoryRoad_1F_Text_WallyBattleDefeat
+	msgbox VictoryRoad_1F_Text_WallyPostInitialBattle, MSGBOX_DEFAULT
+	clearflag FLAG_HIDE_VICTORY_ROAD_BATTLE_WALLY
 	copyobjectxytoperm LOCALID_VICTORY_ROAD_BATTLE_WALLY
 	setflag FLAG_DEFEATED_WALLY_VICTORY_ROAD
 	setvar VAR_VICTORY_ROAD_1F_STATE, 1
@@ -82,11 +82,11 @@ VictoryRoad_1F_Movement_WallyApproachPlayer2:: @ 815DF1E
 	walk_right
 	step_end
 
-VictoryRoad_1F_EventScript_WallyRematchPostBattle:: @ 815DF28
-	msgbox VictoryRoad_1F_Text_WallyPostEntranceBattle, MSGBOX_NPC
+VictoryRoad_1F_EventScript_BattleWally:: @ 815DF28
+	msgbox VictoryRoad_1F_Text_WallyPostInitialBattle, MSGBOX_NPC
 	end
 
-VictoryRoad_1F_EventScript_Wally:: @ 815DF31
+VictoryRoad_1F_EventScript_ExitWally:: @ 815DF31
 	trainerbattle_single TRAINER_WALLY_VR_2, VictoryRoad_1F_Text_WallyIntro, VictoryRoad_1F_Text_WallyDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
 	goto_if_eq VAR_RESULT, TRUE, VictoryRoad_1F_EventScript_RematchWally

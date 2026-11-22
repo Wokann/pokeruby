@@ -10,11 +10,11 @@ VictoryRoad_1F_Text_WallyNotGoingToLoseAnymore:: @ 819782B
 	.string "gave me courage and strength!\p"
 	.string "Okay... Here I come!$"
 
-VictoryRoad_1F_Text_WallyEntranceDefeat:: @ 8197943
+VictoryRoad_1F_Text_WallyBattleDefeat:: @ 8197943
 	.string "Wow!\n"
 	.string "{PLAYER}, you are strong, after all!$"
 
-VictoryRoad_1F_Text_WallyPostEntranceBattle:: @ 8197967
+VictoryRoad_1F_Text_WallyPostInitialBattle:: @ 8197967
 	.string "WALLY: I couldn't beat you today,\n"
 	.string "{PLAYER}, but one of these days, I'll\l"
 	.string "catch up to you!$"
