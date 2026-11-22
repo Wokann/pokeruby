@@ -12,6 +12,7 @@
   "connections": null,
   "object_events": [
     {
+      "local_id": "LOCALID_MT_CHIMNEY_GOOD_LEADER",
       "graphics_id": "OBJ_EVENT_GFX_VAR_7",
       "x": 24,
       "y": 19,
@@ -25,6 +26,7 @@
       "flag": "FLAG_HIDE_OTHER_TEAM_MT_CHIMNEY"
     },
     {
+      "local_id": "LOCALID_MT_CHIMNEY_EVIL_LEADER",
       "graphics_id": "OBJ_EVENT_GFX_VAR_6",
       "x": 13,
       "y": 6,
@@ -38,6 +40,7 @@
       "flag": "FLAG_HIDE_EVIL_TEAM_MT_CHIMNEY"
     },
     {
+      "local_id": "LOCALID_MT_CHIMNEY_EVIL_ADMIN",
       "graphics_id": "OBJ_EVENT_GFX_VAR_1",
       "x": 12,
       "y": 11,
@@ -285,6 +288,7 @@
       "flag": "FLAG_HIDE_EVIL_TEAM_MT_CHIMNEY"
     },
     {
+      "local_id": "LOCALID_MT_CHIMNEY_EVIL_GRUNT_2",
       "graphics_id": "OBJ_EVENT_GFX_VAR_1",
       "x": 9,
       "y": 15,
