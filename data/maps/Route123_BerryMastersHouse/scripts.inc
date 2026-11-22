@@ -59,7 +59,7 @@ Route123_BerryMastersHouse_EventScript_GavePhrase:: @ 8163AAD
 	goto_if_eq VAR_0x8004, PHRASE_CHALLENGE_CONTEST, Route123_BerryMastersHouse_EventScript_GivePamtreBerry
 	goto_if_eq VAR_0x8004, PHRASE_OVERWHELMING_LATIAS, Route123_BerryMastersHouse_EventScript_GiveWatmelBerry
 	goto_if_eq VAR_0x8004, PHRASE_COOL_LATIOS, Route123_BerryMastersHouse_EventScript_GiveDurinBerry
-	goto_if_eq VAR_0x8004, 5, Route123_BerryMastersHouse_EventScript_GiveBelueBerry
+	goto_if_eq VAR_0x8004, PHRASE_SUPER_HUSTLE, Route123_BerryMastersHouse_EventScript_GiveBelueBerry
 	end
 
 Route123_BerryMastersHouse_EventScript_GiveNormalBerry:: @ 8163AF0
