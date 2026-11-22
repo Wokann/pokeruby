@@ -2418,16 +2418,16 @@ Route123_Text_WendyPostBattle:: @ 81BFFC1
 	.string "To best even me...\n"
 	.string "Your strength is marvelous!$"
 
-Route123_Text_1BFFF0:: @ 81BFFF0
+Route123_Text_ClydeIntro:: @ 81BFFF0
 	.string "You seem to have a big collection\n"
 	.string "of GYM BADGES.\p"
 	.string "Let me see if you're actually worthy of\n"
 	.string "those BADGES!$"
 
-Route123_Text_1C0057:: @ 81C0057
+Route123_Text_ClydeDefeat:: @ 81C0057
 	.string "Oh, you're worthy, all right!$"
 
-Route123_Text_1C0075:: @ 81C0075
+Route123_Text_ClydePostBattle:: @ 81C0075
 	.string "You did your BADGES proud in that\n"
 	.string "match!$"
 

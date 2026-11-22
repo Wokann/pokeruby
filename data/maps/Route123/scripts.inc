@@ -47,9 +47,9 @@ Route123_EventScript_Wendy:: @ 8151CD1
 	msgbox Route123_Text_WendyPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route123_EventScript_151CE8:: @ 8151CE8
-	trainerbattle_single TRAINER_CLYDE, Route123_Text_1BFFF0, Route123_Text_1C0057
-	msgbox Route123_Text_1C0075, MSGBOX_AUTOCLOSE
+Route123_EventScript_Clyde:: @ 8151CE8
+	trainerbattle_single TRAINER_CLYDE, Route123_Text_ClydeIntro, Route123_Text_ClydeDefeat
+	msgbox Route123_Text_ClydePostBattle, MSGBOX_AUTOCLOSE
 	end
 
 Route123_EventScript_Violet:: @ 8151CFF
