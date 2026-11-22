@@ -59,22 +59,22 @@ Route111_Text_VickyPostBattle:: @ 816FA22
 	.string "Wenn du es nicht allzu eilig hast,\n"
 	.string "besuche uns doch mal wieder!$"
 
-Route111_Text_16FA54:: @ 816FA54
+Route111_Text_TakeRootFossil:: @ 816FA54
 	.string "Du hast das WURZELFOSSIL gefunden.\p"
 	.string "Wenn du dieses FOSSIL nimmst,\n"
 	.string "versinkt das andere im Sand...\p"
 	.string "Willst du das WURZELFOSSIL nehmen?$"
 
-Route111_Text_16FACE:: @ 816FACE
+Route111_Text_LeftRootFossilAlone:: @ 816FACE
 	.string "{PLAYER} lässt das WURZELFOSSIL liegen.$"
 
-Route111_Text_16FAED:: @ 816FAED
+Route111_Text_TakeClawFossil:: @ 816FAED
 	.string "Du hast das KLAUENFOSSIL gefunden.\p"
 	.string "Wenn du dieses FOSSIL nimmst,\n"
 	.string "versinkt das andere im Sand...\p"
 	.string "Willst du das KLAUENFOSSIL nehmen?$"
 
-Route111_Text_16FB67:: @ 816FB67
+Route111_Text_LeaveClawFossilAlone:: @ 816FB67
 	.string "{PLAYER} lässt das KLAUENFOSSIL liegen.$"
 
 Route111_Text_ToughToKeepWinningUpTheRanks:: @ 816FB86

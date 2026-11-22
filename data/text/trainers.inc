@@ -949,15 +949,15 @@ Route111_Text_HeidiPostBattle:: @ 81BACD8
 	.string "It can faint if you don't keep an eye\n"
 	.string "on it!$"
 
-Route111_Text_1BAD4B:: @ 81BAD4B
+Route111_Text_CliffIntro:: @ 81BAD4B
 	.string "Wearing these GO-GOGGLES makes me\n"
 	.string "feel like a superhero.\l"
 	.string "Right now, nobody can beat me!$"
 
-Route111_Text_1BADA3:: @ 81BADA3
+Route111_Text_CliffDefeat:: @ 81BADA3
 	.string "I can't win on spirit alone...$"
 
-Route111_Text_1BADC2:: @ 81BADC2
+Route111_Text_CliffPostBattle:: @ 81BADC2
 	.string "I'm going to be a real hero one day.\n"
 	.string "I'm going to work harder to make me\l"
 	.string "and my POKéMON stronger.$"

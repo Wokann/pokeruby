@@ -967,16 +967,16 @@ Route111_Text_HeidiPostBattle:: @ 81BACD8
 	.string "Sie können vom Sandsturm verletzt\n"
 	.string "werden und KP verlieren.$"
 
-Route111_Text_1BAD4B:: @ 81BAD4B
+Route111_Text_CliffIntro:: @ 81BAD4B
 	.string "Mit diesem WÜSTENGLAS fühle ich mich\n"
 	.string "wie ein Superheld. Im Moment kann\l"
 	.string "mich einfach niemand besiegen!$"
 
-Route111_Text_1BADA3:: @ 81BADA3
+Route111_Text_CliffDefeat:: @ 81BADA3
 	.string "Ich kann doch nicht nur im Geiste\n"
 	.string "gewinnen...$"
 
-Route111_Text_1BADC2:: @ 81BADC2
+Route111_Text_CliffPostBattle:: @ 81BADC2
 	.string "Eines Tages werde ich ein echter Held\n"
 	.string "sein. Ich arbeite daran, mich und meine\l"
 	.string "POKéMON richtig stark zu machen.$"
