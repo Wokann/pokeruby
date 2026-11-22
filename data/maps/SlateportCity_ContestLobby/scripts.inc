@@ -1,8 +1,8 @@
 SlateportCity_ContestLobby_MapScripts:: @ 8155411
-	map_script MAP_SCRIPT_ON_TRANSITION, SlateportCity_ContestLobby_MapScript1_OnTransition
+	map_script MAP_SCRIPT_ON_TRANSITION, SlateportCity_ContestLobby_OnTransition
 	.byte 0
 
-SlateportCity_ContestLobby_MapScript1_OnTransition:: @ 8155417
+SlateportCity_ContestLobby_OnTransition:: @ 8155417
 	call LilycoveCity_ContestLobby_EventScript_TryShowContestReporter
 	end
 
@@ -25,23 +25,23 @@ SlateportCity_ContestLobby_EventScript_155448:: @ 8155448
 	setmetatile 4, 2, METATILE_Contest_WallShadow, TRUE
 	setmetatile 4, 3, METATILE_Contest_FloorShadow, TRUE
 	special DrawWholeMapView
-	applywaitmovement 1, SlateportCity_ContestLobby_Movement_1554CF
+	applywaitmovement 1, SlateportCity_ContestLobby_Movement_ReceptionistExitCounter
 	playse SE_BRIDGE_WALK
 	setmetatile 4, 2, METATILE_Contest_CounterFlap_Top, TRUE
 	setmetatile 4, 3, METATILE_Contest_CounterFlap_Bottom, TRUE
 	special DrawWholeMapView
 	delay 20
-	applywaitmovement 1, SlateportCity_ContestLobby_Movement_1554DC
+	applywaitmovement 1, SlateportCity_ContestLobby_Movement_ReceptionistFacePlayer
 	applywaitmovement LOCALID_PLAYER, SlateportCity_ContestLobby_Movement_1554CA
 	msgbox LilycoveCity_ContestLobby_Text_ComeThroughHere, MSGBOX_DEFAULT
 	closemessage
-	applymovement 1, SlateportCity_ContestLobby_Movement_1554D3
-	applymovement LOCALID_PLAYER, SlateportCity_ContestLobby_Movement_1554C0
+	applymovement 1, SlateportCity_ContestLobby_Movement_ReceptionistWalkToContestHall
+	applymovement LOCALID_PLAYER, SlateportCity_ContestLobby_Movement_PlayerWalkToContestHall
 	waitmovement LOCALID_NONE
 	releaseall
 	return
 
-SlateportCity_ContestLobby_Movement_1554C0:: @ 81554C0
+SlateportCity_ContestLobby_Movement_PlayerWalkToContestHall:: @ 81554C0
 	walk_left
 	walk_left
 	walk_left
@@ -62,13 +62,13 @@ SlateportCity_ContestLobby_Movement_1554CC:: @ 81554CC
 	walk_in_place_faster_down
 	step_end
 
-SlateportCity_ContestLobby_Movement_1554CF:: @ 81554CF
+SlateportCity_ContestLobby_Movement_ReceptionistExitCounter:: @ 81554CF
 	walk_down
 	walk_down
 	walk_in_place_faster_up
 	step_end
 
-SlateportCity_ContestLobby_Movement_1554D3:: @ 81554D3
+SlateportCity_ContestLobby_Movement_ReceptionistWalkToContestHall:: @ 81554D3
 	walk_left
 	walk_left
 	walk_left
@@ -79,7 +79,7 @@ SlateportCity_ContestLobby_Movement_1554D3:: @ 81554D3
 	set_invisible
 	step_end
 
-SlateportCity_ContestLobby_Movement_1554DC:: @ 81554DC
+SlateportCity_ContestLobby_Movement_ReceptionistFacePlayer:: @ 81554DC
 	walk_in_place_faster_right
 	step_end
 
