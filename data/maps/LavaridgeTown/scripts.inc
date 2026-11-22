@@ -55,7 +55,7 @@ LavaridgeTown_EventScript_PlayBrendanMusic:: @ 814E570
 	playbgm MUS_ENCOUNTER_BRENDAN, TRUE
 	return
 
-LavaridgeTown_EventScript_14E575:: @ 814E575
+LavaridgeTown_EventScript_RivalGiveGoGogglesOnInteraction:: @ 814E575
 	lock
 	faceplayer
 	setvar VAR_0x8008, 0
@@ -85,49 +85,49 @@ LavaridgeTown_EventScript_BrendanGiveGoGoggles:: @ 814E5D0
 
 LavaridgeTown_EventScript_RivalExit:: @ 814E5F5
 	closemessage
-	call_if_eq VAR_0x8008, 1, LavaridgeTown_EventScript_14E646
-	call_if_eq VAR_0x8008, 0, LavaridgeTown_EventScript_14E64E
+	call_if_eq VAR_0x8008, 1, LavaridgeTown_EventScript_SetRivalBikePosAfterHerbShop
+	call_if_eq VAR_0x8008, 0, LavaridgeTown_EventScript_SetRivalBikeFacingPlayer
 	removeobject LOCALID_LAVARIDGE_RIVAL
 	addobject LOCALID_LAVARIDGE_RIVAL_ON_BIKE
 	delay 30
 	call_if_eq VAR_0x8008, 1, LavaridgeTown_EventScript_RivalExit2
-	call_if_eq VAR_0x8008, 0, LavaridgeTown_EventScript_14E6A5
+	call_if_eq VAR_0x8008, 0, LavaridgeTown_EventScript_RivalExitAfterInteraction
 	removeobject LOCALID_LAVARIDGE_RIVAL_ON_BIKE
 	setvar VAR_LAVARIDGE_RIVAL_STATE, 2
 	savebgm MUS_DUMMY
 	fadedefaultbgm
-	goto_if_eq VAR_0x8008, 0, LavaridgeTown_EventScript_14E644
+	goto_if_eq VAR_0x8008, 0, LavaridgeTown_EventScript_FinishRivalInteraction
 	releaseall
 	end
 
-LavaridgeTown_EventScript_14E644:: @ 814E644
+LavaridgeTown_EventScript_FinishRivalInteraction:: @ 814E644
 	release
 	end
 
-LavaridgeTown_EventScript_14E646:: @ 814E646
+LavaridgeTown_EventScript_SetRivalBikePosAfterHerbShop:: @ 814E646
 	setobjectxyperm LOCALID_LAVARIDGE_RIVAL_ON_BIKE, 6, 16
 	return
 
-LavaridgeTown_EventScript_14E64E:: @ 814E64E
-	call_if_eq VAR_FACING, DIR_NORTH, LavaridgeTown_EventScript_14E67B
-	call_if_eq VAR_FACING, DIR_SOUTH, LavaridgeTown_EventScript_14E680
-	call_if_eq VAR_FACING, DIR_WEST, LavaridgeTown_EventScript_14E685
-	call_if_eq VAR_FACING, DIR_EAST, LavaridgeTown_EventScript_14E68A
+LavaridgeTown_EventScript_SetRivalBikeFacingPlayer:: @ 814E64E
+	call_if_eq VAR_FACING, DIR_NORTH, LavaridgeTown_EventScript_SetRivalBikeFacingSouth
+	call_if_eq VAR_FACING, DIR_SOUTH, LavaridgeTown_EventScript_SetRivalBikeFacingNorth
+	call_if_eq VAR_FACING, DIR_WEST, LavaridgeTown_EventScript_SetRivalBikeFacingEast
+	call_if_eq VAR_FACING, DIR_EAST, LavaridgeTown_EventScript_SetRivalBikeFacingWest
 	return
 
-LavaridgeTown_EventScript_14E67B:: @ 814E67B
+LavaridgeTown_EventScript_SetRivalBikeFacingSouth:: @ 814E67B
 	setobjectmovementtype LOCALID_LAVARIDGE_RIVAL_ON_BIKE, MOVEMENT_TYPE_FACE_DOWN
 	return
 
-LavaridgeTown_EventScript_14E680:: @ 814E680
+LavaridgeTown_EventScript_SetRivalBikeFacingNorth:: @ 814E680
 	setobjectmovementtype LOCALID_LAVARIDGE_RIVAL_ON_BIKE, MOVEMENT_TYPE_FACE_UP
 	return
 
-LavaridgeTown_EventScript_14E685:: @ 814E685
+LavaridgeTown_EventScript_SetRivalBikeFacingEast:: @ 814E685
 	setobjectmovementtype LOCALID_LAVARIDGE_RIVAL_ON_BIKE, MOVEMENT_TYPE_FACE_RIGHT
 	return
 
-LavaridgeTown_EventScript_14E68A:: @ 814E68A
+LavaridgeTown_EventScript_SetRivalBikeFacingWest:: @ 814E68A
 	setobjectmovementtype LOCALID_LAVARIDGE_RIVAL_ON_BIKE, MOVEMENT_TYPE_FACE_LEFT
 	return
 
@@ -139,15 +139,15 @@ LavaridgeTown_EventScript_RivalExit2:: @ 814E69A
 	applywaitmovement LOCALID_LAVARIDGE_RIVAL_ON_BIKE, LavaridgeTown_Movement_RivalExit2
 	return
 
-LavaridgeTown_EventScript_14E6A5:: @ 814E6A5
-	call_if_eq VAR_FACING, DIR_NORTH, LavaridgeTown_EventScript_14E6D2
-	call_if_eq VAR_FACING, DIR_SOUTH, LavaridgeTown_EventScript_14E6D2
+LavaridgeTown_EventScript_RivalExitAfterInteraction:: @ 814E6A5
+	call_if_eq VAR_FACING, DIR_NORTH, LavaridgeTown_EventScript_RivalExitEast
+	call_if_eq VAR_FACING, DIR_SOUTH, LavaridgeTown_EventScript_RivalExitEast
 	call_if_eq VAR_FACING, DIR_WEST, LavaridgeTown_EventScript_RivalExit1
-	call_if_eq VAR_FACING, DIR_EAST, LavaridgeTown_EventScript_14E6D2
+	call_if_eq VAR_FACING, DIR_EAST, LavaridgeTown_EventScript_RivalExitEast
 	return
 
-LavaridgeTown_EventScript_14E6D2:: @ 814E6D2
-	applywaitmovement LOCALID_LAVARIDGE_RIVAL_ON_BIKE, LavaridgeTown_Movement_14E6FA
+LavaridgeTown_EventScript_RivalExitEast:: @ 814E6D2
+	applywaitmovement LOCALID_LAVARIDGE_RIVAL_ON_BIKE, LavaridgeTown_Movement_RivalExitEast
 	return
 
 LavaridgeTown_EventScript_RivalExit1:: @ 814E6DD
@@ -176,7 +176,7 @@ LavaridgeTown_Movement_RivalExit2:: @ 814E6EF
 	walk_fast_up
 	step_end
 
-LavaridgeTown_Movement_14E6FA:: @ 814E6FA
+LavaridgeTown_Movement_RivalExitEast:: @ 814E6FA
 	walk_fast_right
 	walk_fast_right
 	walk_fast_right

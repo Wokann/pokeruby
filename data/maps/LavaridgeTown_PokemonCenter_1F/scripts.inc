@@ -16,7 +16,7 @@ LavaridgeTown_PokemonCenter_1F_EventScript_Nurse:: @ 815391B
 	end
 
 LavaridgeTown_PokemonCenter_1F_EventScript_Youngster:: @ 8153929
-	msgbox LavaridgeTown_PokemonCenter_1F_Text_HotSpringCanInvigorate, MSGBOX_NPC
+	msgbox LavaridgeTown_PokemonCenter_1F_Text_RedPokeblockMakesMonCooler, MSGBOX_NPC
 	end
 
 LavaridgeTown_PokemonCenter_1F_EventScript_Woman:: @ 8153932
