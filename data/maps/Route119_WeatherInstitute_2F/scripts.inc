@@ -43,7 +43,7 @@ Route119_WeatherInstitute_2F_EventScript_163D45:: @ 8163D45
 	setflag FLAG_HIDE_EVIL_TEAM_WEATHER_INSTITUTE
 	removeobject LOCALID_WEATHER_INSTITUTE_2F_GRUNT_1
 	removeobject LOCALID_WEATHER_INSTITUTE_2F_GRUNT_2
-	removeobject 3
+	removeobject LOCALID_WEATHER_INSTITUTE_2F_ADMIN
 	fadescreen FADE_FROM_BLACK
 	applywaitmovement LOCALID_WEATHER_INSTITUTE_2F_SCIENTIST, Route119_WeatherInstitute_2F_Movement_ScientistApproachPlayer
 	copyobjectxytoperm LOCALID_WEATHER_INSTITUTE_2F_SCIENTIST
