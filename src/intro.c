@@ -1155,9 +1155,9 @@ static void Task_Scene2_CreateSprites(u8 taskId)
         LoadCompressedSpriteSheet(gSpriteSheet_CreditsMay);
     LoadCompressedSpriteSheet(gSpriteSheet_IntroBicycle);
 #ifdef SAPPHIRE
-    LoadCompressedSpriteSheet(gIntro2LatiasSpriteSheet);
+    LoadCompressedSpriteSheet(gSpriteSheet_IntroLatias);
 #else
-    LoadCompressedSpriteSheet(gIntro2LatiosSpriteSheet);
+    LoadCompressedSpriteSheet(gSpriteSheet_IntroLatios);
 #endif
     LoadSpritePalettes(gSpritePalettes_Credits);
     if (sIntroCharacterGender == MALE)
@@ -1168,9 +1168,9 @@ static void Task_Scene2_CreateSprites(u8 taskId)
     gSprites[spriteId].anims = sAnims_PlayerBicycle;
     gTasks[taskId].tPlayerSpriteId = spriteId;
 #ifdef SAPPHIRE
-    spriteId = intro_create_latias_sprite(-0x40, 0x3C);
+    spriteId = CreateIntroLatiasSprite(-0x40, 0x3C);
 #else
-    spriteId = intro_create_latios_sprite(-0x40, 0x3C);
+    spriteId = CreateIntroLatiosSprite(-0x40, 0x3C);
 #endif
     gSprites[spriteId].callback = SpriteCB_Lati;
     gTasks[taskId].data[2] = spriteId;
