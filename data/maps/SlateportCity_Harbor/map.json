@@ -90,7 +90,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "NULL",
-      "flag": "FLAG_HIDE_GRUNT_1_SLATEPORT_HARBOR"
+      "flag": "FLAG_HIDE_SLATEPORT_CITY_HARBOR_GRUNT"
     },
     {
       "local_id": "LOCALID_SLATEPORT_HARBOR_EVIL_LEADER",
@@ -104,7 +104,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "NULL",
-      "flag": "FLAG_HIDE_GRUNT_2_SLATEPORT_HARBOR"
+      "flag": "FLAG_HIDE_SLATEPORT_CITY_HARBOR_EVIL_LEADER"
     },
     {
       "local_id": "LOCALID_SLATEPORT_HARBOR_SUBMARINE",
