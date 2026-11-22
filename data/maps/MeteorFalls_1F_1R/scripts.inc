@@ -10,65 +10,65 @@ MeteorFalls_1F_1R_EventScript_15C49C:: @ 815C49C
 	lockall
 	applywaitmovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterDown
 	delay 30
-	applywaitmovement 5, Common_Movement_WalkInPlaceFasterDown
+	applywaitmovement LOCALID_METEOR_FALLS_EVIL_GRUNT_1, Common_Movement_WalkInPlaceFasterDown
 	msgbox MeteorFalls_1F_1R_Text_WithThisMeteorite, MSGBOX_DEFAULT
 	closemessage
-	applymovement 5, Common_Movement_WalkInPlaceFasterUp
-	applymovement 6, Common_Movement_WalkInPlaceFasterUp
+	applymovement LOCALID_METEOR_FALLS_EVIL_GRUNT_1, Common_Movement_WalkInPlaceFasterUp
+	applymovement LOCALID_METEOR_FALLS_EVIL_GRUNT_2, Common_Movement_WalkInPlaceFasterUp
 	waitmovement LOCALID_NONE
 	playse SE_PIN
-	applywaitmovement 5, Common_Movement_ExclamationMark
-	applywaitmovement 5, Common_Movement_Delay48
+	applywaitmovement LOCALID_METEOR_FALLS_EVIL_GRUNT_1, Common_Movement_ExclamationMark
+	applywaitmovement LOCALID_METEOR_FALLS_EVIL_GRUNT_1, Common_Movement_Delay48
 	msgbox MeteorFalls_1F_1R_Text_193268, MSGBOX_DEFAULT
 	closemessage
-	applywaitmovement 5, MeteorFalls_1F_1R_Movement_15C5EE
+	applywaitmovement LOCALID_METEOR_FALLS_EVIL_GRUNT_1, MeteorFalls_1F_1R_Movement_15C5EE
 	msgbox MeteorFalls_1F_1R_Text_1932C5, MSGBOX_DEFAULT
 	closemessage
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterLeft
-	applymovement 5, Common_Movement_WalkInPlaceFasterLeft
-	applymovement 6, Common_Movement_WalkInPlaceFasterLeft
+	applymovement LOCALID_METEOR_FALLS_EVIL_GRUNT_1, Common_Movement_WalkInPlaceFasterLeft
+	applymovement LOCALID_METEOR_FALLS_EVIL_GRUNT_2, Common_Movement_WalkInPlaceFasterLeft
 	waitmovement LOCALID_NONE
-	addobject 7
-	addobject 8
-	addobject 9
-	applymovement 7, MeteorFalls_1F_1R_Movement_15C608
-	applymovement 8, MeteorFalls_1F_1R_Movement_15C60F
-	applymovement 9, MeteorFalls_1F_1R_Movement_15C617
+	addobject LOCALID_METEOR_FALLS_GOOD_LEADER
+	addobject LOCALID_METEOR_FALLS_GOOD_GRUNT_1
+	addobject LOCALID_METEOR_FALLS_GOOD_GRUNT_2
+	applymovement LOCALID_METEOR_FALLS_GOOD_LEADER, MeteorFalls_1F_1R_Movement_15C608
+	applymovement LOCALID_METEOR_FALLS_GOOD_GRUNT_1, MeteorFalls_1F_1R_Movement_15C60F
+	applymovement LOCALID_METEOR_FALLS_GOOD_GRUNT_2, MeteorFalls_1F_1R_Movement_15C617
 	waitmovement LOCALID_NONE
-	applymovement 5, Common_Movement_WalkInPlaceFasterLeft
-	applymovement 6, Common_Movement_WalkInPlaceFasterLeft
+	applymovement LOCALID_METEOR_FALLS_EVIL_GRUNT_1, Common_Movement_WalkInPlaceFasterLeft
+	applymovement LOCALID_METEOR_FALLS_EVIL_GRUNT_2, Common_Movement_WalkInPlaceFasterLeft
 	waitmovement LOCALID_NONE
 	msgbox MeteorFalls_1F_1R_Text_193320, MSGBOX_DEFAULT
 	closemessage
 	applymovement LOCALID_PLAYER, MeteorFalls_1F_1R_Movement_PushPlayerOutOfWay
-	applymovement 5, MeteorFalls_1F_1R_Movement_15C5F1
-	applymovement 6, MeteorFalls_1F_1R_Movement_15C5FC
+	applymovement LOCALID_METEOR_FALLS_EVIL_GRUNT_1, MeteorFalls_1F_1R_Movement_15C5F1
+	applymovement LOCALID_METEOR_FALLS_EVIL_GRUNT_2, MeteorFalls_1F_1R_Movement_15C5FC
 	waitmovement LOCALID_NONE
-	removeobject 5
-	removeobject 6
-	applywaitmovement 7, MeteorFalls_1F_1R_Movement_15C628
+	removeobject LOCALID_METEOR_FALLS_EVIL_GRUNT_1
+	removeobject LOCALID_METEOR_FALLS_EVIL_GRUNT_2
+	applywaitmovement LOCALID_METEOR_FALLS_GOOD_LEADER, MeteorFalls_1F_1R_Movement_15C628
 	.ifdef SAPPHIRE
 	msgbox MeteorFalls_1F_1R_Text_1933EC, MSGBOX_DEFAULT
 	.else
 	msgbox MeteorFalls_1F_1R_Text_193584, MSGBOX_DEFAULT
 	.endif
 	closemessage
-	applymovement 8, MeteorFalls_1F_1R_Movement_15C639
-	applymovement 9, MeteorFalls_1F_1R_Movement_15C64A
+	applymovement LOCALID_METEOR_FALLS_GOOD_GRUNT_1, MeteorFalls_1F_1R_Movement_15C639
+	applymovement LOCALID_METEOR_FALLS_GOOD_GRUNT_2, MeteorFalls_1F_1R_Movement_15C64A
 	waitmovement LOCALID_NONE
 	msgbox MeteorFalls_1F_1R_Text_193720, MSGBOX_DEFAULT
-	applywaitmovement 7, Common_Movement_WalkInPlaceFasterDown
+	applywaitmovement LOCALID_METEOR_FALLS_GOOD_LEADER, Common_Movement_WalkInPlaceFasterDown
 	msgbox MeteorFalls_1F_1R_Text_193747, MSGBOX_DEFAULT
-	applywaitmovement 7, Common_Movement_WalkInPlaceFasterLeft
+	applywaitmovement LOCALID_METEOR_FALLS_GOOD_LEADER, Common_Movement_WalkInPlaceFasterLeft
 	msgbox MeteorFalls_1F_1R_Text_1937AA, MSGBOX_DEFAULT
 	closemessage
-	applymovement 7, MeteorFalls_1F_1R_Movement_15C61F
-	applymovement 8, MeteorFalls_1F_1R_Movement_15C62E
-	applymovement 9, MeteorFalls_1F_1R_Movement_15C63E
+	applymovement LOCALID_METEOR_FALLS_GOOD_LEADER, MeteorFalls_1F_1R_Movement_15C61F
+	applymovement LOCALID_METEOR_FALLS_GOOD_GRUNT_1, MeteorFalls_1F_1R_Movement_15C62E
+	applymovement LOCALID_METEOR_FALLS_GOOD_GRUNT_2, MeteorFalls_1F_1R_Movement_15C63E
 	waitmovement LOCALID_NONE
-	removeobject 7
-	removeobject 8
-	removeobject 9
+	removeobject LOCALID_METEOR_FALLS_GOOD_LEADER
+	removeobject LOCALID_METEOR_FALLS_GOOD_GRUNT_1
+	removeobject LOCALID_METEOR_FALLS_GOOD_GRUNT_2
 	setflag FLAG_HIDE_GRUNTS_BLOCKING_CABLE_CAR
 	setvar VAR_METEOR_FALLS_STATE, 1
 	releaseall
