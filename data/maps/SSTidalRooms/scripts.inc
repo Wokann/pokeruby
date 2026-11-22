@@ -32,9 +32,9 @@ SSTidalRooms_EventScript_Colton:: @ 815FF5D
 	msgbox SSTidalRooms_Text_ColtonPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-SSTidalRooms_EventScript_15FF74:: @ 815FF74
-	trainerbattle_single TRAINER_TUCKER, SSTidalRooms_Text_1996A6, SSTidalRooms_Text_1996BF
-	msgbox SSTidalRooms_Text_1996E1, MSGBOX_AUTOCLOSE
+SSTidalRooms_EventScript_Tucker:: @ 815FF74
+	trainerbattle_single TRAINER_TUCKER, SSTidalRooms_Text_TuckerIntro, SSTidalRooms_Text_TuckerDefeat
+	msgbox SSTidalRooms_Text_TuckerPostBattle, MSGBOX_AUTOCLOSE
 	end
 
 SSTidalRooms_EventScript_Thomas:: @ 815FF8B
@@ -57,7 +57,7 @@ SSTidalRooms_EventScript_Garret:: @ 815FFD8
 	msgbox SSTidalRooms_Text_GarretPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-SSTidalRooms_EventScript_15FFEF:: @ 815FFEF
-	trainerbattle_single TRAINER_ANETTE, SSTidalRooms_Text_199A62, SSTidalRooms_Text_199ABF
-	msgbox SSTidalRooms_Text_199ADE, MSGBOX_AUTOCLOSE
+SSTidalRooms_EventScript_Anette:: @ 815FFEF
+	trainerbattle_single TRAINER_ANETTE, SSTidalRooms_Text_AnetteIntro, SSTidalRooms_Text_AnetteDefeat
+	msgbox SSTidalRooms_Text_AnettePostBattle, MSGBOX_AUTOCLOSE
 	end

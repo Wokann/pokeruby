@@ -17,13 +17,13 @@ SSTidalRooms_Text_ColtonPostBattle:: @ 8199630
 	.string "mir vorstelle, welche POKéMON ich im\l"
 	.string "nächsten WETTBEWERB sehen werde!$"
 
-SSTidalRooms_Text_1996A6:: @ 81996A6
+SSTidalRooms_Text_TuckerIntro:: @ 81996A6
 	.string "Sind deine Freunde stark?$"
 
-SSTidalRooms_Text_1996BF:: @ 81996BF
+SSTidalRooms_Text_TuckerDefeat:: @ 81996BF
 	.string "Deine Freunde sind in der Tat stark.$"
 
-SSTidalRooms_Text_1996E1:: @ 81996E1
+SSTidalRooms_Text_TuckerPostBattle:: @ 81996E1
 	.string "Freunde müssen nicht unbedingt\n"
 	.string "menschlich sein. Für mich sind\l"
 	.string "POKéMON die besten Freunde.$"
@@ -85,16 +85,16 @@ SSTidalRooms_Text_GarretPostBattle:: @ 8199A10
 	.string "fragen, ob er mir eine Yacht schenkt.\l"
 	.string "Eine Yacht für mich und meine POKéMON!$"
 
-SSTidalRooms_Text_199A62:: @ 8199A62
+SSTidalRooms_Text_AnetteIntro:: @ 8199A62
 	.string "Oh, du bist so ein wunderbarer TRAINER.\n"
 	.string "Möchtest du eine Tasse Tee?\l"
 	.string "Oder möchtest du lieber kämpfen?$"
 
-SSTidalRooms_Text_199ABF:: @ 8199ABF
+SSTidalRooms_Text_AnetteDefeat:: @ 8199ABF
 	.string "Ich verstehe.\n"
 	.string "Du bist eher der aktive Typ.$"
 
-SSTidalRooms_Text_199ADE:: @ 8199ADE
+SSTidalRooms_Text_AnettePostBattle:: @ 8199ADE
 	.string "Eine Weltreise auf einem Luxusliner hat\n"
 	.string "etwas für sich, das muss ich sagen...\p"
 	.string "Aber auch eine Fahrt auf der Fähre\n"
