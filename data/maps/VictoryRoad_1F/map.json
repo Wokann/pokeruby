@@ -61,8 +61,8 @@
       "movement_range_y": 1,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "VictoryRoad_1F_EventScript_WallyRematchPostBattle",
-      "flag": "FLAG_HIDE_WALLY_BATTLE_VICTORY_ROAD"
+      "script": "VictoryRoad_1F_EventScript_BattleWally",
+      "flag": "FLAG_HIDE_VICTORY_ROAD_BATTLE_WALLY"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
@@ -100,8 +100,8 @@
       "movement_range_y": 1,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "VictoryRoad_1F_EventScript_Wally",
-      "flag": "FLAG_HIDE_WALLY_DEFEATED_VICTORY_ROAD"
+      "script": "VictoryRoad_1F_EventScript_ExitWally",
+      "flag": "FLAG_HIDE_VICTORY_ROAD_EXIT_WALLY"
     }
   ],
   "warp_events": [
@@ -149,7 +149,7 @@
       "elevation": 3,
       "var": "VAR_VICTORY_ROAD_1F_STATE",
       "var_value": "0",
-      "script": "VictoryRoad_1F_EventScript_WallyTrigger0"
+      "script": "VictoryRoad_1F_EventScript_WallyBattleTrigger0"
     },
     {
       "type": "trigger",
@@ -158,7 +158,7 @@
       "elevation": 3,
       "var": "VAR_VICTORY_ROAD_1F_STATE",
       "var_value": "0",
-      "script": "VictoryRoad_1F_EventScript_WallyTrigger1"
+      "script": "VictoryRoad_1F_EventScript_WallyBattleTrigger1"
     },
     {
       "type": "trigger",
@@ -167,7 +167,7 @@
       "elevation": 3,
       "var": "VAR_VICTORY_ROAD_1F_STATE",
       "var_value": "0",
-      "script": "VictoryRoad_1F_EventScript_WallyTrigger2"
+      "script": "VictoryRoad_1F_EventScript_WallyBattleTrigger2"
     }
   ],
   "bg_events": [
