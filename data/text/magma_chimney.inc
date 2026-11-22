@@ -81,11 +81,11 @@ MtChimney_Text_TeamAquaAlwaysMessingWithPlans:: @ 81B3D9A
 MtChimney_Text_MeteoritesPackAmazingPower: @ 81B3DD6
 	.string "METEORITES pack amazing power!$"
 
-MtChimney_Text_1B3DF5:: @ 81B3DF5
+MtChimney_Text_StompTeamAquaExpandLand:: @ 81B3DF5
 	.string "Go! Stomp TEAM AQUA!\n"
 	.string "And expand the land!$"
 
-MtChimney_Text_1B3E1F:: @ 81B3E1F
+MtChimney_Text_StayOutOfWayExpandingLand:: @ 81B3E1F
 	.string "Stay out of our way, okay?\p"
 	.string "We're trying to enlarge the landmass\n"
 	.string "for the good of everybody!$"
@@ -135,7 +135,7 @@ MtChimney_Text_LessHabitatForWaterPokemon:: @ 81B4128
 	.string "If they expand the land, there'll be\n"
 	.string "less habitats for WATER POKéMON!$"
 
-MtChimney_Text_1B416E:: @ 81B416E
+MtChimney_Text_MagmaExpandingLandIsInsane:: @ 81B416E
 	.string "TEAM MAGMA wants to expand the\n"
 	.string "landmass... How's that for insane?$"
 
