@@ -1,13 +1,13 @@
-BattleTower_Lobby_Text_199F2C:: @ 8199F2C
+BattleTower_Lobby_Text_WelcomSingleBattle:: @ 8199F2C
 	.string "Willkommen im DUELLTURM!\p"
 	.string "Bitte registriere dich bei mir, um einen\n"
 	.string "KAMPFRAUM betreten zu können.$"
 
-BattleTower_Lobby_Text_199F79:: @ 8199F79
+BattleTower_Lobby_Text_TakeSinglesChallenge:: @ 8199F79
 	.string "Möchtest du jemanden in einem\n"
 	.string "KAMPFRAUM herausfordern?$"
 
-BattleTower_Lobby_Text_199FA9:: @ 8199FA9
+BattleTower_Lobby_Text_LookForwardToAnotherChallenge:: @ 8199FA9
 	.string "Wir freuen uns auf deine nächste\n"
 	.string "Herausforderung.$"
 
@@ -15,7 +15,7 @@ BattleTower_Lobby_Text_OkayToSaveBeforeEntering:: @ 8199FDA
 	.string "Bevor du einen KAMPFRAUM betrittst,\n"
 	.string "musst du dein Spiel speichern. Okay?$"
 
-BattleTower_Lobby_Text_19A024:: @ 819A024
+BattleTower_Lobby_Text_WhichLevelMode:: @ 819A024
 	.string "Es gibt hier zwei KAMPFRÄUME, Level 50\n"
 	.string "und Level 100.\l"
 	.string "In welchem möchtest du antreten?$"
@@ -27,7 +27,7 @@ BattleTower_Lobby_Text_PleaseSelectMons:: @ 819A07B
 BattleTower_Lobby_Text_DirectYouToBattleRoom:: @ 819A0A8
 	.string "Ich bringe dich nun zum KAMPFRAUM.$"
 
-BattleTower_Lobby_Text_19A0D1:: @ 819A0D1
+BattleTower_Lobby_Text_ExplainSinglesChallenge:: @ 819A0D1
 	.string "Der DUELLTURM ist ein Gebäude, das\n"
 	.string "für POKéMON-Kämpfe gebaut wurde.\p"
 	.string "Im TURM gibt es viele KAMPFRÄUME.\p"
@@ -53,7 +53,7 @@ BattleTower_Lobby_Text_NotEnoughValidMonsLv50Singles:: @ 819A249
 	.string "EIER{STR_VAR_1} nicht zugelassen.\p"
 	.string "Bitte komm wieder, wenn du bereit bist.$"
 
-BattleTower_Lobby_Text_19A32D:: @ 819A32D
+BattleTower_Lobby_Text_NotEnoughValidMonsLv100Singles:: @ 819A32D
 	.string "Entschuldigung!\p"
 	.string "Aber deine POKéMON sind nicht\n"
 	.string "teilnahmeberechtigt.\p"
@@ -124,13 +124,13 @@ BattleTower_Lobby_Text_PutRibbonOnMons:: @ 819A719
 	.string "{PLAYER} steckt den herausfordernden\n"
 	.string "POKéMON die BÄNDER an.$"
 
-BattleTower_Lobby_Text_19A747:: @ 819A747
+BattleTower_Lobby_Text_DescribeFeelingsAboutBattleTower:: @ 819A747
 	.string "Hallo, hallo!\n"
 	.string "Du willst hier kämpfen, richtig?\p"
 	.string "Verrätst du mir, was du jetzt, während\n"
 	.string "der Kampfvorbereitungen, denkst?$"
 
-BattleTower_Lobby_Text_19A7C3:: @ 819A7C3
+BattleTower_Lobby_Text_FeelWhatWhenYouBegin:: @ 819A7C3
 	.string "Ja? Du verrätst es mir?\n"
 	.string "Toll! Also, wie lautet deine Antwort?$"
 
@@ -147,7 +147,7 @@ BattleTower_Lobby_Text_ThatsHowYouFeel:: @ 819A871
 	.string "aber eine originelle Beschreibung.\p"
 	.string "Danke!$"
 
-BattleTower_Lobby_Text_19A8AE:: @ 819A8AE
+BattleTower_Lobby_Text_WinsInRowRecorded:: @ 819A8AE
 	.string "Die Anzahl der in Folge gewonnenen\n"
 	.string "Kämpfe wird hier aufgezeichnet.\p"
 	.string "Die Erfolge werden dann neben dem\n"

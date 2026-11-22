@@ -1,13 +1,13 @@
-BattleTower_Lobby_Text_199F2C:: @ 8199F2C
+BattleTower_Lobby_Text_WelcomSingleBattle:: @ 8199F2C
 	.string "Welcome to the BATTLE TOWER!\p"
 	.string "Please register with me to enter\n"
 	.string "a BATTLE ROOM.$"
 
-BattleTower_Lobby_Text_199F79:: @ 8199F79
+BattleTower_Lobby_Text_TakeSinglesChallenge:: @ 8199F79
 	.string "Would you like to make a BATTLE ROOM\n"
 	.string "challenge?$"
 
-BattleTower_Lobby_Text_199FA9:: @ 8199FA9
+BattleTower_Lobby_Text_LookForwardToAnotherChallenge:: @ 8199FA9
 	.string "We'll be looking forward to your\n"
 	.string "next challenge.$"
 
@@ -15,7 +15,7 @@ BattleTower_Lobby_Text_OkayToSaveBeforeEntering:: @ 8199FDA
 	.string "Before entering a BATTLE ROOM, your\n"
 	.string "progress must be saved. Is that okay?$"
 
-BattleTower_Lobby_Text_19A024:: @ 819A024
+BattleTower_Lobby_Text_WhichLevelMode:: @ 819A024
 	.string "There are two BATTLE ROOMS,\n"
 	.string "Level 50 and Level 100.\l"
 	.string "Which would you like to challenge?$"
@@ -27,7 +27,7 @@ BattleTower_Lobby_Text_PleaseSelectMons:: @ 819A07B
 BattleTower_Lobby_Text_DirectYouToBattleRoom:: @ 819A0A8
 	.string "I'll direct you to your BATTLE ROOM now.$"
 
-BattleTower_Lobby_Text_19A0D1:: @ 819A0D1
+BattleTower_Lobby_Text_ExplainSinglesChallenge:: @ 819A0D1
 	.string "The BATTLE TOWER is a facility made\n"
 	.string "especially for POKéMON battles.\p"
 	.string "Within the TOWER are many BATTLE ROOMS.\p"
@@ -50,7 +50,7 @@ BattleTower_Lobby_Text_NotEnoughValidMonsLv50Singles:: @ 819A249
 	.string "EGGS{STR_VAR_1} ineligible.\p"
 	.string "Please come see me when you are ready.$"
 
-BattleTower_Lobby_Text_19A32D:: @ 819A32D
+BattleTower_Lobby_Text_NotEnoughValidMonsLv100Singles:: @ 819A32D
 	.string "Excuse me!\p"
 	.string "You don't have three eligible POKéMON.\p"
 	.string "You must have three different POKéMON\n"
@@ -119,13 +119,13 @@ BattleTower_Lobby_Text_PutRibbonOnMons:: @ 819A719
 	.string "{PLAYER} put the RIBBONS on the\n"
 	.string "challenger POKéMON.$"
 
-BattleTower_Lobby_Text_19A747:: @ 819A747
+BattleTower_Lobby_Text_DescribeFeelingsAboutBattleTower:: @ 819A747
 	.string "Hello, hello!\n"
 	.string "You're going to battle here, right?\p"
 	.string "Can you tell me what's going through\n"
 	.string "your mind as you prepare for battle?$"
 
-BattleTower_Lobby_Text_19A7C3:: @ 819A7C3
+BattleTower_Lobby_Text_FeelWhatWhenYouBegin:: @ 819A7C3
 	.string "Oh, wow, you'll tell me?\n"
 	.string "Great! Then, what's your answer?$"
 
@@ -142,7 +142,7 @@ BattleTower_Lobby_Text_ThatsHowYouFeel:: @ 819A871
 	.string "That's quite original.\p"
 	.string "Thanks!$"
 
-BattleTower_Lobby_Text_19A8AE:: @ 819A8AE
+BattleTower_Lobby_Text_WinsInRowRecorded:: @ 819A8AE
 	.string "The number of matches you win in a row\n"
 	.string "is recorded.\p"
 	.string "The record is posted beside the\n"

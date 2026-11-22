@@ -291,19 +291,19 @@ void sub_8134548(void)
             break;
         case 1:
             ResetBattleTowerStreak(levelType);
-            VarSet(VAR_TEMP_CHALLENGE_STATUS, 1);
+            VarSet(VAR_TEMP_CHALLENGE_STATUS, CHALLENGE_STATUS_SAVING);
             var1++;
             break;
         case 4:
-            VarSet(VAR_TEMP_CHALLENGE_STATUS, 2);
+            VarSet(VAR_TEMP_CHALLENGE_STATUS, CHALLENGE_STATUS_WON);
             var1++;
             break;
         case 5:
-            VarSet(VAR_TEMP_CHALLENGE_STATUS, 3);
+            VarSet(VAR_TEMP_CHALLENGE_STATUS, CHALLENGE_STATUS_LOST);
             var1++;
             break;
         case 2:
-            VarSet(VAR_TEMP_CHALLENGE_STATUS, 4);
+            VarSet(VAR_TEMP_CHALLENGE_STATUS, CHALLENGE_STATUS_PAUSED);
             var1++;
             break;
         case 3:

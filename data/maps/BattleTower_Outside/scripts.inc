@@ -73,8 +73,8 @@ BattleTower_Outside_EventScript_CancelFerrySelect:: @ 8160250
 	release
 	end
 
-BattleTower_Outside_EventScript_16025A:: @ 816025A
-	msgbox BattleTower_Outside_Text_199C6F, MSGBOX_SIGN
+BattleTower_Outside_EventScript_BattleTowerSign:: @ 816025A
+	msgbox BattleTower_Outside_Text_BattleTowerSign, MSGBOX_SIGN
 	end
 
 BattleTower_Outside_EventScript_160263:: @ 8160263
