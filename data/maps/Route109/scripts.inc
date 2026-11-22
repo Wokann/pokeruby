@@ -405,9 +405,9 @@ Route109_EventScript_LolaRematch:: @ 814F86E
 	msgbox Route109_Text_LolaRematchPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route109_EventScript_14F885:: @ 814F885
-	trainerbattle_single TRAINER_CARMEN, Route109_Text_1B9E60, Route109_Text_1B9EA1
-	msgbox Route109_Text_1B9ECA, MSGBOX_AUTOCLOSE
+Route109_EventScript_Carmen:: @ 814F885
+	trainerbattle_single TRAINER_CARMEN, Route109_Text_CarmenIntro, Route109_Text_CarmenDefeated
+	msgbox Route109_Text_CarmenPostBattle, MSGBOX_AUTOCLOSE
 	end
 
 Route109_EventScript_Gwen:: @ 814F89C
