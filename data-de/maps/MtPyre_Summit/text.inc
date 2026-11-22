@@ -48,7 +48,7 @@ MtPyre_Summit_Text_ArchieWeGotTheOrbLetsGo: @ 81B52B0
 	.string "Los, Mannschaft!\n"
 	.string "GRAPHITPORT CITY heißt unser Ziel.$"
 
-UnknownString_81B53AB: @ 81B53AB
+MtPyre_Summit_Text_RedOrbTakenTakeBlueOrb: @ 81B53AB
 	.string "Oh, neeeeiiinnn...\n"
 	.string "Das darf nicht wahr sein!\p"
 	.string "Wie konnten sie nur an die ROTE\n"
@@ -63,13 +63,13 @@ UnknownString_81B53AB: @ 81B53AB
 	.string "Bitte folge diesem Schurken und bring\n"
 	.string "die KUGEL zurück!$"
 
-UnknownString_81B54BE: @ 81B54BE
+MtPyre_Summit_Text_BlueOrbAndStolenRedOrb: @ 81B54BE
 	.string "Die BLAUE KUGEL, die dir anvertraut\n"
 	.string "wurde, und die gestohlene ROTE KUGEL...\p"
 	.string "Sie dürfen niemals getrennt werden...\n"
 	.string "Sonst passiert etwas Schreckliches!$"
 
-UnknownString_81B5540: @ 81B5540
+MtPyre_Summit_Text_KyogreAwakened: @ 81B5540
 	.string "So...\n"
 	.string "KYOGRE wurde erweckt...\p"
 	.string "Von der wundersamen KUGEL sagt man,\n"
@@ -105,7 +105,7 @@ UnknownString_81B5762: @ 81B5762
 	.string "Die beiden KUGELN müssen hier bleiben.\p"
 	.string "So soll es sein, zum Wohle aller in HOENN.$"
 
-UnknownString_81B57BE: @ 81B57BE
+MtPyre_Summit_Text_KyogreTaughtUs: @ 81B57BE
 	.string "Der Geist des Meeres...\p"
 	.string "Das, so heißt es, ist KYOGRE in\n"
 	.string "POKéMON-Gestalt...\p"
@@ -163,45 +163,45 @@ UnknownString_81B5BFC: @ 81B5BFC
 	.string "Ich glaube nicht, dass wir uns wieder\n"
 	.string "sehen werden... Leb wohl...$"
 
-MtPyre_Summit_Text_1B5CFD:: @ 81B5CFD
+MtPyre_Summit_Text_MagmaGrunt1Intro:: @ 81B5CFD
 	.string "Ich werde dir zeigen, wie unheimlich\n"
 	.string "gruselig TEAM MAGMA sein kann!$"
 
-MtPyre_Summit_Text_1B5D30:: @ 81B5D30
+MtPyre_Summit_Text_MagmaGrunt1Defeat:: @ 81B5D30
 	.string "Und du glaubst wirklich, du bist der\n"
 	.string "Stärke TEAM MAGMAS gewachsen?!?$"
 
-MtPyre_Summit_Text_1B5D6D:: @ 81B5D6D
+MtPyre_Summit_Text_MagmaGrunt1PostBattle:: @ 81B5D6D
 	.string "Ja, du bist ganz schön stark...\n"
 	.string "Aber wir sind viele...$"
 
-MtPyre_Summit_Text_1B5DA2:: @ 81B5DA2
+MtPyre_Summit_Text_MagmaGrunt2Intro:: @ 81B5DA2
 	.string "Was ist los mit dir? Was kann ein kleines\n"
 	.string "Kind schon gegen uns ausrichten?$"
 
-MtPyre_Summit_Text_1B5DDB:: @ 81B5DDB
+MtPyre_Summit_Text_MagmaGrunt2Defeat:: @ 81B5DDB
 	.string "Bumms...\n"
 	.string "Zu stark... Viel zu stark...$"
 
-MtPyre_Summit_Text_1B5DF1:: @ 81B5DF1
+MtPyre_Summit_Text_MagmaGrunt2PostBattle:: @ 81B5DF1
 	.string "Du weißt doch gar nichts! Misch dich\n"
 	.string "besser nicht in unsere Sachen ein!$"
 
-MtPyre_Summit_Text_1B5E27:: @ 81B5E27
+MtPyre_Summit_Text_MagmaGrunt3Intro:: @ 81B5E27
 	.string "Hey, ich kenne dich vom SCHLOTBERG!\n"
 	.string "Der Tag der Abrechnung ist gekommen!$"
 
-MtPyre_Summit_Text_1B5E60:: @ 81B5E60
+MtPyre_Summit_Text_MagmaGrunt3Defeat:: @ 81B5E60
 	.string "Aaaaargh!\n"
 	.string "Schon wieder von einem Kind besiegt...$"
 
-MtPyre_Summit_Text_1B5E84:: @ 81B5E84
+MtPyre_Summit_Text_MagmaGrunt3PostBattle:: @ 81B5E84
 	.string "Ach, das spielt keine Rolle.\n"
 	.string "Wir haben Zeit herausgeschlagen!\p"
 	.string "Der BOSS müsste mittlerweile haben, was\n"
 	.string "er besorgen wollte!$"
 
-MtPyre_Summit_Text_1B5EEC:: @ 81B5EEC
+MtPyre_Summit_Text_MaxieWeGotTheOrbLetsGo:: @ 81B5EEC
 	.string "MARC: Nicht du schon wieder!\p"
 	.string "Du bist uns ja sehr schnell auf die Spur\n"
 	.string "gekommen, aber es ist schon zu spät.\p"
@@ -213,7 +213,7 @@ MtPyre_Summit_Text_1B5EEC:: @ 81B5EEC
 	.string "Los, Mannschaft!\n"
 	.string "GRAPHITPORT CITY heißt unser Ziel.$"
 
-MtPyre_Summit_Text_1B5FE6:: @ 81B5FE6
+MtPyre_Summit_Text_BlueOrbTakenTakeRedOrb:: @ 81B5FE6
 	.string "Oh, neeeeiiinnn...\n"
 	.string "Das darf nicht wahr sein!\p"
 	.string "Wie konnten sie nur an die\n"
@@ -227,14 +227,14 @@ MtPyre_Summit_Text_1B5FE6:: @ 81B5FE6
 	.string "Bitte folge diesem Schurken und bring\n"
 	.string "die KUGEL zurück!$"
 
-MtPyre_Summit_Text_1B60F9:: @ 81B60F9
+MtPyre_Summit_Text_RedOrbAndStolenBlueOrb:: @ 81B60F9
 	.string "Die ROTE KUGEL, die dir anvertraut\n"
 	.string "wurde, und die gestohlene\l"
 	.string "BLAUE KUGEL...\p"
 	.string "Sie dürfen niemals getrennt werden...\n"
 	.string "Sonst passiert etwas Schreckliches!$"
 
-MtPyre_Summit_Text_1B617B:: @ 81B617B
+MtPyre_Summit_Text_GroudonAwakened:: @ 81B617B
 	.string "So...\n"
 	.string "GROUDON wurde erweckt...\p"
 	.string "Von der wundersamen KUGEL sagt\n"
@@ -271,7 +271,7 @@ MtPyre_Summit_Text_1B639C:: @ 81B639C
 	.string "Die beiden KUGELN müssen hier bleiben.\p"
 	.string "So soll es sein, zum Wohle aller in HOENN.$"
 
-MtPyre_Summit_Text_1B63F8:: @ 81B63F8
+MtPyre_Summit_Text_GroudonTaughtUs:: @ 81B63F8
 	.string "Der Geist des Landes...\p"
 	.string "Das, so heißt es, ist GROUDON in\n"
 	.string "POKéMON-Gestalt...\p"
@@ -279,7 +279,7 @@ MtPyre_Summit_Text_1B63F8:: @ 81B63F8
 	.string "auch dieses Land lebendig...\p"
 	.string "GROUDON hat uns das gelehrt.$"
 
-MtPyre_Summit_Text_1B64B3:: @ 81B64B3
+MtPyre_Summit_Text_WillYouHearOutMyTaleRuby:: @ 81B64B3
 	.string "Am PYROBERG legen wir die Geister der\n"
 	.string "POKéMON, die von uns gegangen sind, zur\l"
 	.string "Ruhe...\p"
@@ -292,7 +292,7 @@ MtPyre_Summit_Text_1B64B3:: @ 81B64B3
 	.string "Eine lange, sehr alte Geschichte der\l"
 	.string "HOENN-Region?$"
 
-MtPyre_Summit_Text_1B65D6:: @ 81B65D6
+MtPyre_Summit_Text_GroudonKyogreTaleRuby:: @ 81B65D6
 	.string "Es geschah vor langer, langer Zeit...\p"
 	.string "Die Welt erbebte unter der Auseinander-\n"
 	.string "setzung der POKéMON des Landes mit den\l"
@@ -313,7 +313,7 @@ MtPyre_Summit_Text_1B65D6:: @ 81B65D6
 	.string "in den Tiefen des Meeres und der Erde,\l"
 	.string "und eines Tages verschwanden sie.$"
 
-MtPyre_Summit_Text_1B6823:: @ 81B6823
+MtPyre_Summit_Text_WellThatTooIsFineRuby:: @ 81B6823
 	.string "Ich verstehe...\n"
 	.string "Nun, das ist auch in Ordnung...$"
 

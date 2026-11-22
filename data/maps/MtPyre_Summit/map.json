@@ -126,7 +126,7 @@
       "elevation": 3,
       "var": "VAR_MT_PYRE_STATE",
       "var_value": "0",
-      "script": "MtPyre_Summit_EventScript_15D4BD"
+      "script": "MtPyre_Summit_EventScript_EvilTeamTrigger0"
     },
     {
       "type": "trigger",
@@ -135,7 +135,7 @@
       "elevation": 3,
       "var": "VAR_MT_PYRE_STATE",
       "var_value": "0",
-      "script": "MtPyre_Summit_EventScript_15D4C9"
+      "script": "MtPyre_Summit_EventScript_EvilTeamTrigger1"
     },
     {
       "type": "trigger",
@@ -144,7 +144,7 @@
       "elevation": 3,
       "var": "VAR_MT_PYRE_STATE",
       "var_value": "0",
-      "script": "MtPyre_Summit_EventScript_15D4D5"
+      "script": "MtPyre_Summit_EventScript_EvilTeamTrigger2"
     },
     {
       "type": "trigger",
