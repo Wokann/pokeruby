@@ -287,23 +287,23 @@ void sub_8134548(void)
         default:
             ResetBattleTowerStreak(levelType);
             if (!var1)
-                VarSet(VAR_TEMP_0, 5);
+                VarSet(VAR_TEMP_CHALLENGE_STATUS, 5);
             break;
         case 1:
             ResetBattleTowerStreak(levelType);
-            VarSet(VAR_TEMP_0, 1);
+            VarSet(VAR_TEMP_CHALLENGE_STATUS, 1);
             var1++;
             break;
         case 4:
-            VarSet(VAR_TEMP_0, 2);
+            VarSet(VAR_TEMP_CHALLENGE_STATUS, 2);
             var1++;
             break;
         case 5:
-            VarSet(VAR_TEMP_0, 3);
+            VarSet(VAR_TEMP_CHALLENGE_STATUS, 3);
             var1++;
             break;
         case 2:
-            VarSet(VAR_TEMP_0, 4);
+            VarSet(VAR_TEMP_CHALLENGE_STATUS, 4);
             var1++;
             break;
         case 3:
@@ -314,7 +314,7 @@ void sub_8134548(void)
 
     if ((gSaveBlock2.battleTower.var_4AE[0] == 3 || gSaveBlock2.battleTower.var_4AE[0] == 6)
      && (gSaveBlock2.battleTower.var_4AE[1] == 3 || gSaveBlock2.battleTower.var_4AE[1] == 6))
-        VarSet(VAR_TEMP_0, 5);
+        VarSet(VAR_TEMP_CHALLENGE_STATUS, 5);
 
     ValidateBattleTowerRecordChecksums();
 }
