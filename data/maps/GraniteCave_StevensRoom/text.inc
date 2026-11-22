@@ -20,7 +20,7 @@ GraniteCave_StevensRoom_Text_ThankYouTakeThis:: @ 8194BDD
 	.string "It contains my favorite move,\n"
 	.string "STEEL WING.$"
 
-GraniteCave_StevensRoom_Text_194C8D:: @ 8194C8D
+GraniteCave_StevensRoom_Text_CouldBecomeChampion:: @ 8194C8D
 	.string "STEVEN: Your POKéMON appear quite\n"
 	.string "capable.\p"
 	.string "If you keep training, you could even\n"

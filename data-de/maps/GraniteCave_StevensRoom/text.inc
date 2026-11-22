@@ -20,7 +20,7 @@ GraniteCave_StevensRoom_Text_ThankYouTakeThis:: @ 8194BDD
 	.string "Sie enthält meine Lieblingsattacke,\n"
 	.string "STAHLFLÜGEL.$"
 
-GraniteCave_StevensRoom_Text_194C8D:: @ 8194C8D
+GraniteCave_StevensRoom_Text_CouldBecomeChampion:: @ 8194C8D
 	.string "TROY: Deine POKéMON sehen recht\n"
 	.string "talentiert aus.\p"
 	.string "Wenn du fleißig trainierst, wirst du\n"
