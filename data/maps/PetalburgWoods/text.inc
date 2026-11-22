@@ -22,7 +22,7 @@ PetalburgWoods_Text_YouHaveToHelpMe:: @ 8194E9A
 	.string "You're a POKéMON TRAINER, aren't you?\n"
 	.string "You've got to help me, please!$"
 
-PetalburgWoods_Text_194EE8:: @ 8194EE8
+PetalburgWoods_Text_NoOneCrossesEvilTeam:: @ 8194EE8
 	.string "Hunh? What do you think you're doing?\n"
 	.string "What, you're going to protect him?\p"
 	.string "No one who crosses TEAM {EVIL_TEAM}\n"
@@ -50,7 +50,7 @@ PetalburgWoods_Text_ThatWasAwfullyClose:: @ 819507E
 	.string "I know, I'll give you a GREAT BALL as\n"
 	.string "my thanks!$"
 
-PetalburgWoods_Text_19510A:: @ 819510A
+PetalburgWoods_Text_EvilTeamAfterSomethingInRustboro:: @ 819510A
 	.string "Didn't that TEAM {EVIL_TEAM} thug say\n"
 	.string "they were after something in\l"
 	.string "RUSTBORO, too?$"
