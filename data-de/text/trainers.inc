@@ -2675,44 +2675,44 @@ Route124_Text_ChadPostBattle:: @ 81C0A52
 	.string "Das gibt mir das Verlangen, mich tief\n"
 	.string "fallen zu lassen...$"
 
-Route124_Text_1C0ABD:: @ 81C0ABD
+Route124_Text_RitaIntro:: @ 81C0ABD
 	.string "UTA: Seufz...\p"
 	.string "Ich bin hier im Meer, aber wer ist bei\n"
 	.string "mir? Mein kleiner Bruder!\p"
 	.string "Lass uns kämpfen, dann brauche ich\n"
 	.string "nicht darüber nachzudenken.$"
 
-Route124_Text_1C0B36:: @ 81C0B36
+Route124_Text_RitaDefeat:: @ 81C0B36
 	.string "UTA: TOM! Es ist deine Schuld, dass wir\n"
 	.string "verloren haben! Das wirst du mir büßen!$"
 
-Route124_Text_1C0B72:: @ 81C0B72
+Route124_Text_RitaPostBattle:: @ 81C0B72
 	.string "UTA: Seufz...\p"
 	.string "Wenn anstelle meines kleinen\n"
 	.string "Bruders ein hübscher Freund hier wäre...$"
 
-Route124_Text_1C0BC8:: @ 81C0BC8
+Route124_Text_RitaNotEnoughMons:: @ 81C0BC8
 	.string "UTA: Du willst gegen uns antreten?\n"
 	.string "Dann brauchst du aber mehr POKéMON.$"
 
-Route124_Text_1C0C0E:: @ 81C0C0E
+Route124_Text_SamIntro:: @ 81C0C0E
 	.string "TOM: Meine Schwester ist stark!\p"
 	.string "Heul bloß nicht, wenn du verlierst!$"
 
-Route124_Text_1C0C4F:: @ 81C0C4F
+Route124_Text_SamDefeat:: @ 81C0C4F
 	.string "TOM: Oh oh...\n"
 	.string "Meine Schwester wird mich fressen...$"
 
-Route124_Text_1C0C7F:: @ 81C0C7F
+Route124_Text_SamPostBattle:: @ 81C0C7F
 	.string "TOM: Meine Schwester wird richtig\n"
 	.string "unheimlich, wenn sie wütend ist.\p"
 	.string "Daher hat sie auch noch keinen Freund.$"
 
-Route124_Text_1C0CE0:: @ 81C0CE0
+Route124_Text_SamNotEnoughMons:: @ 81C0CE0
 	.string "TOM: Willst du gegen uns antreten?\n"
 	.string "Dann bring mehr POKéMON mit.$"
 
-Route124_Text_1C0D1F:: @ 81C0D1F
+Route124_Text_RitaRematchIntro:: @ 81C0D1F
 	.string "UTA: Megaseufz... Ich bin hier mitten\n"
 	.string "im Meer.\p"
 	.string "Und mit wem? Meinem kleinen Bruder!\n"
@@ -2720,36 +2720,36 @@ Route124_Text_1C0D1F:: @ 81C0D1F
 	.string "Lass uns kämpfen, dann muss ich nicht\n"
 	.string "länger über die Situation nachdenken.$"
 
-Route124_Text_1C0DB5:: @ 81C0DB5
+Route124_Text_RitaRematchDefeat:: @ 81C0DB5
 	.string "UTA: TOM!!! Du hast schon wieder für\n"
 	.string "eine Niederlage gesorgt!\p"
 	.string "Ich werde dir gleich eine Lektion\n"
 	.string "erteilen!$"
 
-Route124_Text_1C0E06:: @ 81C0E06
+Route124_Text_RitaPostRematch:: @ 81C0E06
 	.string "UTA: Seeeuuufz...\p"
 	.string "Wenn ich einen netten Freund hätte,\n"
 	.string "würden wir alle in Kombination schlagen.$"
 
-Route124_Text_1C0E5C:: @ 81C0E5C
+Route124_Text_RitaRematchNotEnoughMons:: @ 81C0E5C
 	.string "UTA: Du willst gegen uns antreten?\n"
 	.string "Dann bring mehr POKéMON mit.$"
 
-Route124_Text_1C0EA2:: @ 81C0EA2
+Route124_Text_SamRematchIntro:: @ 81C0EA2
 	.string "TOM: Wenn wir verlieren, stecke ich tief\n"
 	.string "in der Klemme. Dann flippe ich aus!$"
 
-Route124_Text_1C0EE5:: @ 81C0EE5
+Route124_Text_SamRematchDefeat:: @ 81C0EE5
 	.string "TOM: Oh oh...\n"
 	.string "Meine Schwester wird mich umbringen...$"
 
-Route124_Text_1C0F19:: @ 81C0F19
+Route124_Text_SamPostRematch:: @ 81C0F19
 	.string "TOM: Meine Schwester ist bizarr und\n"
 	.string "Furcht erregend, wenn sie wütend ist.\p"
 	.string "Sie wird mich später hart mit den\n"
 	.string "POKéMON trainieren lassen...$"
 
-Route124_Text_1C0F90:: @ 81C0F90
+Route124_Text_SamRematchNotEnoughMons:: @ 81C0F90
 	.string "TOM: Willst du gegen uns antreten?\n"
 	.string "Dann bring mehr POKéMON mit.$"
 
