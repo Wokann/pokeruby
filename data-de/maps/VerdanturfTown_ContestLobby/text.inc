@@ -1,4 +1,4 @@
-VerdanturfTown_ContestLobby_Text_177D6C:: @ 8177D6C
+VerdanturfTown_ContestLobby_Text_NervousAboutContestStage:: @ 8177D6C
 	.string "Ich bin hineingegangen und habe mich\n"
 	.string "ein bisschen in der WETTBEWERBSHALLE\l"
 	.string "umgeschaut.\p"
@@ -14,11 +14,11 @@ VerdanturfTown_ContestLobby_Text_AttractionRunsDeep:: @ 8177DEC
 	.string "Wenn du an einem WETTBEWERB teil-\n"
 	.string "nimmst, probiere mal diese Attacke aus.$"
 
-VerdanturfTown_ContestLobby_Text_177E98:: @ 8177E98
+VerdanturfTown_ContestLobby_Text_PokemonAttractMe:: @ 8177E98
 	.string "Meine Gefühle für POKéMON...\n"
 	.string "Oh, POKéMON ziehen mich so an...$"
 
-VerdanturfTown_ContestLobby_Text_177ECD:: @ 8177ECD
+VerdanturfTown_ContestLobby_Text_ChooseMonToMatchContestTheme:: @ 8177ECD
 	.string "An welchem WETTBEWERB planst du teil-\n"
 	.string "zunehmen?\p"
 	.string "Wenn du an einem COOLNESS-WETTBE-\n"

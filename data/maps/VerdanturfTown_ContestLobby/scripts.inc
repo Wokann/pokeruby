@@ -90,8 +90,8 @@ VerdanturfTown_ContestLobby_EventScript_ContestWinner1:: @ 8153E37
 	releaseall
 	end
 
-VerdanturfTown_ContestLobby_EventScript_153E3E:: @ 8153E3E
-	msgbox VerdanturfTown_ContestLobby_Text_177D6C, MSGBOX_NPC
+VerdanturfTown_ContestLobby_EventScript_NervousAboutContestStage:: @ 8153E3E
+	msgbox VerdanturfTown_ContestLobby_Text_NervousAboutContestStage, MSGBOX_NPC
 	end
 
 VerdanturfTown_ContestLobby_EventScript_AttractGiver:: @ 8153E47
@@ -106,12 +106,12 @@ VerdanturfTown_ContestLobby_EventScript_AttractGiver:: @ 8153E47
 	end
 
 VerdanturfTown_ContestLobby_EventScript_ReceivedAttract:: @ 8153E76
-	msgbox VerdanturfTown_ContestLobby_Text_177E98, MSGBOX_DEFAULT
+	msgbox VerdanturfTown_ContestLobby_Text_PokemonAttractMe, MSGBOX_DEFAULT
 	release
 	end
 
-VerdanturfTown_ContestLobby_EventScript_153E80:: @ 8153E80
-	msgbox VerdanturfTown_ContestLobby_Text_177ECD, MSGBOX_NPC
+VerdanturfTown_ContestLobby_EventScript_ChooseMonToMatchContestTheme:: @ 8153E80
+	msgbox VerdanturfTown_ContestLobby_Text_ChooseMonToMatchContestTheme, MSGBOX_NPC
 	end
 
 VerdanturfTown_ContestLobby_EventScript_BerryBlenderSpeedRecords:: @ 8153E89
