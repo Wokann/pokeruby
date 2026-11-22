@@ -2691,14 +2691,14 @@ Route124_Text_SamRematchNotEnoughMons:: @ 81C0F90
 	.string "SAM: Did you want to battle us?\n"
 	.string "Bring some more POKéMON, then.$"
 
-Route125_Text_1C0FCF:: @ 81C0FCF
+Route125_Text_CodyIntro:: @ 81C0FCF
 	.string "I heard you approaching, so I hung\n"
 	.string "around for you!$"
 
-Route125_Text_1C1002:: @ 81C1002
+Route125_Text_CodyDefeat:: @ 81C1002
 	.string "I beg for peace!$"
 
-Route125_Text_1C1013:: @ 81C1013
+Route125_Text_CodyPostBattle:: @ 81C1013
 	.string "Sound travels faster in water than\n"
 	.string "it does through air.$"
 
