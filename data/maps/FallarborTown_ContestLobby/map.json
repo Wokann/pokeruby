@@ -62,7 +62,7 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "FallarborTown_ContestLobby_EventScript_BerryBlenderMan",
+      "script": "FallarborTown_ContestLobby_EventScript_Blender1ExpertM",
       "flag": "0"
     },
     {
@@ -123,7 +123,7 @@
       "y": 3,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "FallarborTown_ContestLobby_EventScript_BerryBlender1"
+      "script": "FallarborTown_ContestLobby_EventScript_BerryBlenderLink"
     },
     {
       "type": "sign",
@@ -131,7 +131,7 @@
       "y": 5,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "FallarborTown_ContestLobby_EventScript_BerryBlender2"
+      "script": "BerryBlender_EventScript_BerryBlender1"
     },
     {
       "type": "sign",
