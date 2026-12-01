@@ -35,7 +35,7 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "LittlerootTown_MaysHouse_1F_EventScript_1B6CA6",
+      "script": "LittlerootTown_MaysHouse_1F_EventScript_Machoke1",
       "flag": "FLAG_HIDE_MACHOKE_MOVER_1"
     },
     {
@@ -48,7 +48,7 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "LittlerootTown_MaysHouse_1F_EventScript_1B6CB9",
+      "script": "LittlerootTown_MaysHouse_1F_EventScript_Machoke2",
       "flag": "FLAG_HIDE_MACHOKE_MOVER_2"
     },
     {
