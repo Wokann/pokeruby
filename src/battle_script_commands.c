@@ -5005,7 +5005,7 @@ static void Cmd_handlelearnnewmove(void)
     }
 }
 
-void sub_8023A80(void)
+void ShowBattleYesNoMenu(void)
 {
     HandleBattleWindow(0x18, 8, 0x1D, 0xD, FALSE);
     Text_InitWindow(&gWindowTemplate_Contest_MoveDescription, gText_BattleYesNoChoice, 0x100, 0x19, 0x9);
@@ -5013,7 +5013,7 @@ void sub_8023A80(void)
     MenuCursor_Create814A5C0(0, 0xFFFF, 0xC, 0x2D9F, 0x20);
 }
 
-void sub_8023AD8(void)
+void HideBattleYesNoMenu(void)
 {
     HandleBattleWindow(0x18, 8, 0x1D, 0xD, TRUE);
     DestroyMenuCursor();
@@ -5025,10 +5025,10 @@ static void Cmd_yesnoboxlearnmove(void)
     switch (gBattleStruct->learnMoveState)
     {
     case 0:
-        sub_8023A80();
+        ShowBattleYesNoMenu();
         gBattleStruct->learnMoveState++;
         gBattleCommunication[CURSOR_POSITION] = 0;
-        sub_802BC6C();
+        UpdateBattleYesNoCursor();
         break;
     case 1:
         if (JOY_NEW(DPAD_UP) && gBattleCommunication[CURSOR_POSITION] != 0)
@@ -5036,21 +5036,21 @@ static void Cmd_yesnoboxlearnmove(void)
             PlaySE(SE_SELECT);
             nullsub_6();
             gBattleCommunication[CURSOR_POSITION] = 0;
-            sub_802BC6C();
+            UpdateBattleYesNoCursor();
         }
         if (JOY_NEW(DPAD_DOWN) && gBattleCommunication[CURSOR_POSITION] == 0)
         {
             PlaySE(SE_SELECT);
             nullsub_6();
             gBattleCommunication[CURSOR_POSITION] = 1;
-            sub_802BC6C();
+            UpdateBattleYesNoCursor();
         }
         if (JOY_NEW(A_BUTTON))
         {
             PlaySE(SE_SELECT);
             if (gBattleCommunication[CURSOR_POSITION] == 0)
             {
-                sub_8023AD8();
+                HideBattleYesNoMenu();
                 BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
                 gBattleStruct->learnMoveState++;
                 return;
@@ -5110,7 +5110,7 @@ static void Cmd_yesnoboxlearnmove(void)
         }
         break;
     case 4:
-        sub_8023AD8();
+        HideBattleYesNoMenu();
         gBattlescriptCurrInstr += 5;
         break;
     case 5:
@@ -5127,10 +5127,10 @@ static void Cmd_yesnoboxstoplearningmove(void)
     switch (gBattleStruct->learnMoveState)
     {
     case 0:
-        sub_8023A80();
+        ShowBattleYesNoMenu();
         gBattleStruct->learnMoveState++;
         gBattleCommunication[CURSOR_POSITION] = 0;
-        sub_802BC6C();
+        UpdateBattleYesNoCursor();
         break;
     case 1:
         if (JOY_NEW(DPAD_UP) && gBattleCommunication[CURSOR_POSITION] != 0)
@@ -5138,14 +5138,14 @@ static void Cmd_yesnoboxstoplearningmove(void)
             PlaySE(SE_SELECT);
             nullsub_6();
             gBattleCommunication[CURSOR_POSITION] = 0;
-            sub_802BC6C();
+            UpdateBattleYesNoCursor();
         }
         if (JOY_NEW(DPAD_DOWN) && gBattleCommunication[CURSOR_POSITION] == 0)
         {
             PlaySE(SE_SELECT);
             nullsub_6();
             gBattleCommunication[CURSOR_POSITION] = 1;
-            sub_802BC6C();
+            UpdateBattleYesNoCursor();
         }
         if (JOY_NEW(A_BUTTON))
         {
@@ -5154,13 +5154,13 @@ static void Cmd_yesnoboxstoplearningmove(void)
                 gBattlescriptCurrInstr = T1_READ_PTR(gBattlescriptCurrInstr + 1);
             else
                 gBattlescriptCurrInstr += 5;
-            sub_8023AD8();
+            HideBattleYesNoMenu();
         }
         else if (JOY_NEW(B_BUTTON))
         {
             PlaySE(SE_SELECT);
             gBattlescriptCurrInstr = T1_READ_PTR(gBattlescriptCurrInstr + 1);
-            sub_8023AD8();
+            HideBattleYesNoMenu();
         }
     }
 }
@@ -5385,10 +5385,10 @@ static void Cmd_yesnobox(void)
     switch (gBattleCommunication[MULTIUSE_STATE])
     {
     case 0:
-        sub_8023A80();
+        ShowBattleYesNoMenu();
         gBattleCommunication[MULTIUSE_STATE]++;
         gBattleCommunication[CURSOR_POSITION] = 0;
-        sub_802BC6C();
+        UpdateBattleYesNoCursor();
         break;
     case 1:
         if (JOY_NEW(DPAD_UP) && gBattleCommunication[CURSOR_POSITION] != 0)
@@ -5396,26 +5396,26 @@ static void Cmd_yesnobox(void)
             PlaySE(SE_SELECT);
             nullsub_6();
             gBattleCommunication[CURSOR_POSITION] = 0;
-            sub_802BC6C();
+            UpdateBattleYesNoCursor();
         }
         if (JOY_NEW(DPAD_DOWN) && gBattleCommunication[CURSOR_POSITION] == 0)
         {
             PlaySE(SE_SELECT);
             nullsub_6();
             gBattleCommunication[CURSOR_POSITION] = 1;
-            sub_802BC6C();
+            UpdateBattleYesNoCursor();
         }
         if (JOY_NEW(B_BUTTON))
         {
             gBattleCommunication[CURSOR_POSITION] = 1;
             PlaySE(SE_SELECT);
-            sub_8023AD8();
+            HideBattleYesNoMenu();
             gBattlescriptCurrInstr++;
         }
         else if (JOY_NEW(A_BUTTON))
         {
             PlaySE(SE_SELECT);
-            sub_8023AD8();
+            HideBattleYesNoMenu();
             gBattlescriptCurrInstr++;
         }
         break;
@@ -5496,77 +5496,77 @@ extern const u8 *const gStatNamesTable2[];
 
 static void Cmd_drawlvlupbox(void)
 {
-    s16 r1 = 0;
-    s16 r7 = 0;
+    s16 statValue = 0;
+    s16 statDelta = 0;
     int i;
-    u8 * r5;
-    bool32 sign;
+    u8 * textEnd;
+    bool32 isNegative;
     switch (gBattleStruct->drawlvlupboxState)
     {
     case 0:
         HandleBattleWindow(0xB, 0, 0x1D, 0x7, FALSE);
-        r5 = StringCopy(gStringVar4, gText_BattleSwitchWhich2);
+        textEnd = StringCopy(gStringVar4, gText_BattleSwitchWhich2);
         for (i = 0; i < NUM_STATS; i++)
         {
-            sign = FALSE;
-            r5 = StringAppend(r5, gStatNamesTable2[i]);
-            r1 = GetMonData(&gPlayerParty[gBattleStruct->expGetterMonId], sRubyLevelUpStatBoxStats[i]);
+            isNegative = FALSE;
+            textEnd = StringAppend(textEnd, gStatNamesTable2[i]);
+            statValue = GetMonData(&gPlayerParty[gBattleStruct->expGetterMonId], sRubyLevelUpStatBoxStats[i]);
             switch (i)
             {
             case 0:
-                r7 = r1 - gBattleResources_statsBeforeLvlUp->hp;
+                statDelta = statValue - gBattleResources_statsBeforeLvlUp->hp;
                 break;
             case 1:
-                r7 = r1 - gBattleResources_statsBeforeLvlUp->spAtk;
+                statDelta = statValue - gBattleResources_statsBeforeLvlUp->spAtk;
                 break;
             case 2:
-                r7 = r1 - gBattleResources_statsBeforeLvlUp->atk;
+                statDelta = statValue - gBattleResources_statsBeforeLvlUp->atk;
                 break;
             case 3:
-                r7 = r1 - gBattleResources_statsBeforeLvlUp->spDef;
+                statDelta = statValue - gBattleResources_statsBeforeLvlUp->spDef;
                 break;
             case 4:
-                r7 = r1 - gBattleResources_statsBeforeLvlUp->def;
+                statDelta = statValue - gBattleResources_statsBeforeLvlUp->def;
                 break;
             case 5:
-                r7 = r1 - gBattleResources_statsBeforeLvlUp->spd;
+                statDelta = statValue - gBattleResources_statsBeforeLvlUp->spd;
                 break;
             }
-            if (r7 < 0)
+            if (statDelta < 0)
             {
-                r7 = -r7;
-                sign++;
+                statDelta = -statDelta;
+                isNegative++;
             }
-            r5[0] = EXT_CTRL_CODE_BEGIN;
-            r5[1] = EXT_CTRL_CODE_CLEAR_TO;
-            r5[2] = ((i & 1) * 9 + 5) * 8 + 6;
-            r5 += 3;
-            if (sign)
-                r5 = StringCopy(r5, gText_Dash);
+            textEnd[0] = EXT_CTRL_CODE_BEGIN;
+            textEnd[1] = EXT_CTRL_CODE_CLEAR_TO;
+            textEnd[2] = ((i & 1) * 9 + 5) * 8 + 6;
+            textEnd += 3;
+            if (isNegative)
+                textEnd = StringCopy(textEnd, gText_Dash);
             else
-                r5 = StringCopy(r5, gText_Plus);
-            r5[0] = EXT_CTRL_CODE_BEGIN;
-            r5[1] = EXT_CTRL_CODE_MIN_LETTER_SPACING;
-            r5[2] = 6;
-            r5 += 3;
-            r5 = ConvertIntToDecimalStringN(r5, r7, STR_CONV_MODE_RIGHT_ALIGN, 2);
-            r5[0] = EXT_CTRL_CODE_BEGIN;
-            r5[1] = EXT_CTRL_CODE_MIN_LETTER_SPACING;
-            r5[2] = 0;
-            r5 += 3;
+                textEnd = StringCopy(textEnd, gText_Plus);
+            textEnd[0] = EXT_CTRL_CODE_BEGIN;
+            textEnd[1] = EXT_CTRL_CODE_MIN_LETTER_SPACING;
+            textEnd[2] = 6;
+            textEnd += 3;
+            textEnd = ConvertIntToDecimalStringN(textEnd, statDelta, STR_CONV_MODE_RIGHT_ALIGN, 2);
+            textEnd[0] = EXT_CTRL_CODE_BEGIN;
+            textEnd[1] = EXT_CTRL_CODE_MIN_LETTER_SPACING;
+            textEnd[2] = 0;
+            textEnd += 3;
             if (i & 1)
             {
-                r5[0] = CHAR_NEWLINE;
-                r5[1] = EOS;
-                r5 += 1;
+                textEnd[0] = CHAR_NEWLINE;
+                textEnd[1] = EOS;
+                textEnd += 1;
             }
             else
             {
-                r5[0] = EXT_CTRL_CODE_BEGIN;
-                r5[1] = EXT_CTRL_CODE_CLEAR;
-                r5[2] = 8;
-                r5 += 3;
-                *r5 = EOS;
+                textEnd[0] = EXT_CTRL_CODE_BEGIN;
+                textEnd[1] = EXT_CTRL_CODE_CLEAR;
+                textEnd[2] = 8;
+                textEnd += 3;
+                *textEnd = EOS;
             }
         }
         Text_InitWindow(&gWindowTemplate_Contest_MoveDescription, gStringVar4, 0x100, 12, 1);
@@ -5577,38 +5577,38 @@ static void Cmd_drawlvlupbox(void)
         if (gMain.newKeys != 0)
         {
             PlaySE(SE_SELECT);
-            r5 = StringCopy(gStringVar4, gText_BattleSwitchWhich2);
+            textEnd = StringCopy(gStringVar4, gText_BattleSwitchWhich2);
             for (i = 0; i < NUM_STATS; i++)
             {
-                sign = FALSE;
-                r5 = StringAppend(r5, gStatNamesTable2[i]);
-                r1 = GetMonData(&gPlayerParty[gBattleStruct->expGetterMonId], sRubyLevelUpStatBoxStats[i]);
-                r5[0] = EXT_CTRL_CODE_BEGIN;
-                r5[1] = EXT_CTRL_CODE_CLEAR_TO;
-                r5[2] = ((i & 1) * 9 + 5) * 8 + 6;
-                r5 += 3;
-                r5[0] = EXT_CTRL_CODE_BEGIN;
-                r5[1] = EXT_CTRL_CODE_MIN_LETTER_SPACING;
-                r5[2] = 6;
-                r5 += 3;
-                r5 = ConvertIntToDecimalStringN(r5, r1, STR_CONV_MODE_RIGHT_ALIGN, 3);
-                r5[0] = EXT_CTRL_CODE_BEGIN;
-                r5[1] = EXT_CTRL_CODE_MIN_LETTER_SPACING;
-                r5[2] = 0;
-                r5 += 3;
+                isNegative = FALSE;
+                textEnd = StringAppend(textEnd, gStatNamesTable2[i]);
+                statValue = GetMonData(&gPlayerParty[gBattleStruct->expGetterMonId], sRubyLevelUpStatBoxStats[i]);
+                textEnd[0] = EXT_CTRL_CODE_BEGIN;
+                textEnd[1] = EXT_CTRL_CODE_CLEAR_TO;
+                textEnd[2] = ((i & 1) * 9 + 5) * 8 + 6;
+                textEnd += 3;
+                textEnd[0] = EXT_CTRL_CODE_BEGIN;
+                textEnd[1] = EXT_CTRL_CODE_MIN_LETTER_SPACING;
+                textEnd[2] = 6;
+                textEnd += 3;
+                textEnd = ConvertIntToDecimalStringN(textEnd, statValue, STR_CONV_MODE_RIGHT_ALIGN, 3);
+                textEnd[0] = EXT_CTRL_CODE_BEGIN;
+                textEnd[1] = EXT_CTRL_CODE_MIN_LETTER_SPACING;
+                textEnd[2] = 0;
+                textEnd += 3;
                 if (i & 1)
                 {
-                    r5[0] = CHAR_NEWLINE;
-                    r5[1] = EOS;
-                    r5 += 1;
+                    textEnd[0] = CHAR_NEWLINE;
+                    textEnd[1] = EOS;
+                    textEnd += 1;
                 }
                 else
                 {
-                    r5[0] = EXT_CTRL_CODE_BEGIN;
-                    r5[1] = EXT_CTRL_CODE_CLEAR;
-                    r5[2] = 8;
-                    r5 += 3;
-                    *r5 = EOS;
+                    textEnd[0] = EXT_CTRL_CODE_BEGIN;
+                    textEnd[1] = EXT_CTRL_CODE_CLEAR;
+                    textEnd[2] = 8;
+                    textEnd += 3;
+                    *textEnd = EOS;
                 }
             }
             Text_InitWindow(&gWindowTemplate_Contest_MoveDescription, gStringVar4, 0x100, 12, 1);
@@ -5926,8 +5926,8 @@ static void Cmd_tryhealhalfhealth(void)
 static void Cmd_trymirrormove(void)
 {
     u16 move = gSharedMem[BSTRUCT_OFF(lastTakenMove) + 2 * gBattlerAttacker + 0] | (gSharedMem[BSTRUCT_OFF(lastTakenMove) + 2 * gBattlerAttacker + 1] << 8);
-    u16 r6 = gSharedMem[BSTRUCT_OFF(lastTakenMoveFrom) + 4 * gBattlerAttacker + 0] | (gSharedMem[BSTRUCT_OFF(lastTakenMoveFrom) + 4 * gBattlerAttacker + 1] << 8);
-    u16 r5 = gSharedMem[BSTRUCT_OFF(lastTakenMoveFrom) + 4 * gBattlerAttacker + 2] | (gSharedMem[BSTRUCT_OFF(lastTakenMoveFrom) + 4 * gBattlerAttacker + 3] << 8);
+    u16 moveFromBattler0Or1 = gSharedMem[BSTRUCT_OFF(lastTakenMoveFrom) + 4 * gBattlerAttacker + 0] | (gSharedMem[BSTRUCT_OFF(lastTakenMoveFrom) + 4 * gBattlerAttacker + 1] << 8);
+    u16 moveFromBattler2Or3 = gSharedMem[BSTRUCT_OFF(lastTakenMoveFrom) + 4 * gBattlerAttacker + 2] | (gSharedMem[BSTRUCT_OFF(lastTakenMoveFrom) + 4 * gBattlerAttacker + 3] << 8);
 
     if (move != MOVE_NONE && move != MOVE_UNAVAILABLE)
     {
@@ -5936,27 +5936,27 @@ static void Cmd_trymirrormove(void)
         gBattlerTarget = GetMoveTarget(gCurrentMove, NO_TARGET_OVERRIDE);
         gBattlescriptCurrInstr = gBattleScriptsForMoveEffects[gBattleMoves[gCurrentMove].effect];
     }
-    else if (r6 != MOVE_NONE && r5 != MOVE_NONE && r6 != MOVE_UNAVAILABLE && r5 != MOVE_UNAVAILABLE)
+    else if (moveFromBattler0Or1 != MOVE_NONE && moveFromBattler2Or3 != MOVE_NONE && moveFromBattler0Or1 != MOVE_UNAVAILABLE && moveFromBattler2Or3 != MOVE_UNAVAILABLE)
     {
         gHitMarker &= ~(HITMARKER_ATTACKSTRING_PRINTED);
         if (Random() & 1)
-            gCurrentMove = r6;
+            gCurrentMove = moveFromBattler0Or1;
         else
-            gCurrentMove = r5;
+            gCurrentMove = moveFromBattler2Or3;
         gBattlerTarget = GetMoveTarget(gCurrentMove, NO_TARGET_OVERRIDE);
         gBattlescriptCurrInstr = gBattleScriptsForMoveEffects[gBattleMoves[gCurrentMove].effect];
     }
-    else if (r6 != MOVE_NONE && r6 != MOVE_UNAVAILABLE)
+    else if (moveFromBattler0Or1 != MOVE_NONE && moveFromBattler0Or1 != MOVE_UNAVAILABLE)
     {
         gHitMarker &= ~(HITMARKER_ATTACKSTRING_PRINTED);
-        gCurrentMove = r6;
+        gCurrentMove = moveFromBattler0Or1;
         gBattlerTarget = GetMoveTarget(gCurrentMove, NO_TARGET_OVERRIDE);
         gBattlescriptCurrInstr = gBattleScriptsForMoveEffects[gBattleMoves[gCurrentMove].effect];
     }
-    else if (r5 != MOVE_NONE && r5 != MOVE_UNAVAILABLE)
+    else if (moveFromBattler2Or3 != MOVE_NONE && moveFromBattler2Or3 != MOVE_UNAVAILABLE)
     {
         gHitMarker &= ~(HITMARKER_ATTACKSTRING_PRINTED);
-        gCurrentMove = r5;
+        gCurrentMove = moveFromBattler2Or3;
         gBattlerTarget = GetMoveTarget(gCurrentMove, NO_TARGET_OVERRIDE);
         gBattlescriptCurrInstr = gBattleScriptsForMoveEffects[gBattleMoves[gCurrentMove].effect];
     }
@@ -6456,7 +6456,7 @@ static void Cmd_forcerandomswitch(void)
         u8 i;
         struct Pokemon* party;
         u8 validMons;
-        u8 val;
+        u8 halfPartySlot;
         if (!GetBattlerSide(gBattlerTarget))
             party = gPlayerParty;
         else
@@ -6465,10 +6465,10 @@ static void Cmd_forcerandomswitch(void)
         if (gBattleTypeFlags & BATTLE_TYPE_MULTI)
         {
             validMons = 0;
-            val = 0;
+            halfPartySlot = 0;
             if (GetLinkTrainerFlankId(GetBattlerMultiplayerId(gBattlerTarget)) == 1)
-                val = MULTI_PARTY_SIZE;
-            for (i = val; i < val + MULTI_PARTY_SIZE; i++)
+                halfPartySlot = MULTI_PARTY_SIZE;
+            for (i = halfPartySlot; i < halfPartySlot + MULTI_PARTY_SIZE; i++)
             {
                 if (GetMonData(&party[i], MON_DATA_SPECIES) != SPECIES_NONE
                  && !GetMonData(&party[i], MON_DATA_IS_EGG)
@@ -6500,11 +6500,11 @@ static void Cmd_forcerandomswitch(void)
             {
                 do
                 {
-                    val = Random() % MULTI_PARTY_SIZE;
+                    halfPartySlot = Random() % MULTI_PARTY_SIZE;
                     if (GetLinkTrainerFlankId(GetBattlerMultiplayerId(gBattlerTarget)) == 1)
-                        i = val + MULTI_PARTY_SIZE;
+                        i = halfPartySlot + MULTI_PARTY_SIZE;
                     else
-                        i = val;
+                        i = halfPartySlot;
                 } while (i == gBattlerPartyIndexes[gBattlerTarget] || i == gBattlerPartyIndexes[gBattlerTarget ^ BIT_FLANK] || !MON_CAN_BATTLE(&party[i]));
             }
             else
@@ -6993,32 +6993,32 @@ static void Cmd_mimicattackcopy(void)
 void Cmd_metronome(void)
 {
 #if DEBUG
-    u16 * r3 = (u16 *)&gSharedMem[BSTRUCT_OFF(lastTakenMove) + 8 + (2 * gBattlerAttacker)];
+    u16 * debugNextMove = (u16 *)&gSharedMem[BSTRUCT_OFF(lastTakenMove) + 8 + (2 * gBattlerAttacker)];
     if (
         gBattleMons[gBattlerAttacker].moves[1] == MOVE_NONE
      && gBattleMons[gBattlerAttacker].moves[2] != MOVE_NONE
      && gBattleMons[gBattlerAttacker].moves[3] != MOVE_NONE
     )
     {
-        if (*r3 == MOVE_NONE)
-            *r3 = gBattleMons[gBattlerAttacker].moves[2];
-        gCurrentMove = *r3;
+        if (*debugNextMove == MOVE_NONE)
+            *debugNextMove = gBattleMons[gBattlerAttacker].moves[2];
+        gCurrentMove = *debugNextMove;
         if (gBattleMons[gBattlerAttacker].moves[2] < gBattleMons[gBattlerAttacker].moves[3])
         {
-            if (*r3 == gBattleMons[gBattlerAttacker].moves[3])
-                *r3 = gBattleMons[gBattlerAttacker].moves[2];
+            if (*debugNextMove == gBattleMons[gBattlerAttacker].moves[3])
+                *debugNextMove = gBattleMons[gBattlerAttacker].moves[2];
             else
-                (*r3)++;
+                (*debugNextMove)++;
         }
         else
         {
             asm("":::"r4"); // Force correct register use
-            if (*r3 == MOVES_COUNT - 1)
-                *r3 = 1;
-            else if (*r3 == gBattleMons[gBattlerAttacker].moves[3])
-                *r3 = gBattleMons[gBattlerAttacker].moves[2];
+            if (*debugNextMove == MOVES_COUNT - 1)
+                *debugNextMove = 1;
+            else if (*debugNextMove == gBattleMons[gBattlerAttacker].moves[3])
+                *debugNextMove = gBattleMons[gBattlerAttacker].moves[2];
             else
-                (*r3)++;
+                (*debugNextMove)++;
         }
         gHitMarker &= ~(HITMARKER_ATTACKSTRING_PRINTED);
         asm("":::"r5"); // Force correct register use
@@ -8318,7 +8318,7 @@ static void Cmd_tryswapabilities(void)
 
 static void Cmd_tryimprison(void)
 {
-    u8 r8 = 0;
+    u8 playerSide = 0;
     if ((gStatuses3[gBattlerAttacker] & STATUS3_IMPRISONED_OTHERS))
     {
         gBattlescriptCurrInstr = T1_READ_PTR(gBattlescriptCurrInstr + 1);
@@ -8329,7 +8329,7 @@ static void Cmd_tryimprison(void)
         PressurePPLoseOnUsingImprison(gBattlerAttacker);
         for (battler = 0; battler < gBattlersCount; battler++)
         {
-            if (r8 != GetBattlerSide(battler))
+            if (playerSide != GetBattlerSide(battler))
             {
                 s32 attackerMoveId;
                 for (attackerMoveId = 0; attackerMoveId < MAX_MON_MOVES; attackerMoveId++)
@@ -8898,7 +8898,7 @@ static void Cmd_displaydexinfo(void)
     }
 }
 
-void HandleBattleWindow(u8 xStart, u8 yStart, u8 xEnd, u8 yEnd, u8 sp0)
+void HandleBattleWindow(u8 xStart, u8 yStart, u8 xEnd, u8 yEnd, u8 clear)
 {
     int destY;
     int destX;
@@ -8936,14 +8936,14 @@ void HandleBattleWindow(u8 xStart, u8 yStart, u8 xEnd, u8 yEnd, u8 sp0)
                 else
                     tile = 0x1026;
             }
-            if (sp0)
+            if (clear)
                 tile = 0;
             *dest = tile;
         }
     }
 }
 
-void sub_802BC6C(void)
+void UpdateBattleYesNoCursor(void)
 {
     MenuCursor_SetPos814A880(0xC8, ((gBattleCommunication[CURSOR_POSITION] << 28) + 1207959552) >> 24); //what could that be?
 }
@@ -8958,10 +8958,10 @@ static void Cmd_trygivecaughtmonnick(void)
     switch (gBattleCommunication[MULTIUSE_STATE])
     {
     case 0:
-        sub_8023A80();
+        ShowBattleYesNoMenu();
         gBattleCommunication[MULTIUSE_STATE]++;
         gBattleCommunication[CURSOR_POSITION] = 0;
-        sub_802BC6C();
+        UpdateBattleYesNoCursor();
         break;
     case 1:
         if (JOY_NEW(DPAD_UP) && gBattleCommunication[CURSOR_POSITION] != 0)
@@ -8969,14 +8969,14 @@ static void Cmd_trygivecaughtmonnick(void)
             PlaySE(SE_SELECT);
             nullsub_6();
             gBattleCommunication[CURSOR_POSITION] = 0;
-            sub_802BC6C();
+            UpdateBattleYesNoCursor();
         }
         if (JOY_NEW(DPAD_DOWN) && gBattleCommunication[CURSOR_POSITION] == 0)
         {
             PlaySE(SE_SELECT);
             nullsub_6();
             gBattleCommunication[CURSOR_POSITION] = 1;
-            sub_802BC6C();
+            UpdateBattleYesNoCursor();
         }
         if (JOY_NEW(A_BUTTON))
         {

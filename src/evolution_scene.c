@@ -62,8 +62,8 @@ struct EvoInfo
     u8 unkA0C4; // 0x201E8C4
 };
 
-void sub_8023A80(void);
-void sub_8023AD8(void);
+void ShowBattleYesNoMenu(void);
+void HideBattleYesNoMenu(void);
 
 extern struct Window gWindowTemplate_Contest_MoveDescription;
 extern u8 gBattleEnvironment;
@@ -791,10 +791,10 @@ static void Task_EvolutionScene(u8 taskId)
         case MVSTATE_PRINT_YES_NO:
             if (gWindowTemplate_Contest_MoveDescription.state == 0 && !IsSEPlaying())
             {
-                sub_8023A80();
+                ShowBattleYesNoMenu();
                 gTasks[taskId].tLearnMoveState++;
                 sEvoCursorPos = 0;
-                sub_802BC6C();
+                UpdateBattleYesNoCursor();
             }
             break;
         case MVSTATE_HANDLE_YES_NO:
@@ -803,18 +803,18 @@ static void Task_EvolutionScene(u8 taskId)
                 PlaySE(SE_SELECT);
                 nullsub_6();
                 sEvoCursorPos = 0;
-                sub_802BC6C();
+                UpdateBattleYesNoCursor();
             }
             if (JOY_NEW(DPAD_DOWN) && sEvoCursorPos == 0)
             {
                 PlaySE(SE_SELECT);
                 nullsub_6();
                 sEvoCursorPos = 1;
-                sub_802BC6C();
+                UpdateBattleYesNoCursor();
             }
             if (JOY_NEW(A_BUTTON))
             {
-                sub_8023AD8();
+                HideBattleYesNoMenu();
                 BattleStringExpandPlaceholdersToDisplayedString(gBattleStringsTable[STRINGID_EMPTYSTRING3 - BATTLESTRINGS_TABLE_START]);
                 Contest_StartTextPrinter(&gWindowTemplate_Contest_MoveDescription, gDisplayedStringBattle, 144, 2, 15);
                 PlaySE(SE_SELECT);
@@ -829,7 +829,7 @@ static void Task_EvolutionScene(u8 taskId)
             }
             if (JOY_NEW(B_BUTTON))
             {
-                sub_8023AD8();
+                HideBattleYesNoMenu();
                 BattleStringExpandPlaceholdersToDisplayedString(gBattleStringsTable[STRINGID_EMPTYSTRING3 - BATTLESTRINGS_TABLE_START]);
                 Contest_StartTextPrinter(&gWindowTemplate_Contest_MoveDescription, gDisplayedStringBattle, 144, 2, 15);
                 PlaySE(SE_SELECT);
