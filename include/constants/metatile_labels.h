@@ -207,12 +207,12 @@
 #define METATILE_Lavaridge_NormalGrass  0x206
 
 // gTileset_Lilycove
-#define METATILE_Lilycove_AquaHideout_Entrance_BottomLeft   0x2B0
-#define METATILE_Lilycove_AquaHideout_Entrance_BottomMid    0x2B1
-#define METATILE_Lilycove_AquaHideout_Entrance_BottomRight  0x2B2
-#define METATILE_Lilycove_AquaHideout_Entrance_TopLeft      0x2A8
-#define METATILE_Lilycove_AquaHideout_Entrance_TopMid       0x2A9
-#define METATILE_Lilycove_AquaHideout_Entrance_TopRight     0x2AA
+#define METATILE_Lilycove_Hideout_Entrance_BottomLeft   0x2B0
+#define METATILE_Lilycove_Hideout_Entrance_BottomMid    0x2B1
+#define METATILE_Lilycove_Hideout_Entrance_BottomRight  0x2B2
+#define METATILE_Lilycove_Hideout_Entrance_TopLeft      0x2A8
+#define METATILE_Lilycove_Hideout_Entrance_TopMid       0x2A9
+#define METATILE_Lilycove_Hideout_Entrance_TopRight     0x2AA
 #define METATILE_Lilycove_Door                              0x246
 #define METATILE_Lilycove_Door_DeptStore                    0x30C
 #define METATILE_Lilycove_Door_SafariZone                   0x32D
