@@ -58,7 +58,7 @@ void LoadCompressedSpritePaletteOverrideBuffer(const struct CompressedSpritePale
     LoadSpritePalette(&dest);
 }
 
-void DecompressPicFromTable_2(const struct CompressedSpriteSheet *src, u8 coords, u8 y_offset, void *d, void *dest, s32 species)
+void DecompressPicFromTable_2(const struct CompressedSpriteSheet *src, u8 picDimensions, u8 yOffset, void *unusedBuffer, void *dest, s32 species)
 {
     if (species > SPECIES_EGG)
         LZ77UnCompWram(gMonFrontPicTable[0].data, dest);
@@ -66,8 +66,8 @@ void DecompressPicFromTable_2(const struct CompressedSpriteSheet *src, u8 coords
         LZ77UnCompWram(src->data, dest);
 }
 
-void HandleLoadSpecialPokePic(const struct CompressedSpriteSheet *src, u32 coords, u32 y_offset,
-    void *decompBuf, void *dest, s32 species, u32 personality)
+void HandleLoadSpecialPokePic(const struct CompressedSpriteSheet *src, u32 picDimensions, u32 yOffset,
+    void *unusedBuffer, void *dest, s32 species, u32 personality)
 {
     bool8 isFrontPic;
 
@@ -77,26 +77,26 @@ void HandleLoadSpecialPokePic(const struct CompressedSpriteSheet *src, u32 coord
     else
         isFrontPic = TRUE; // frontPic
 
-    LoadSpecialPokePic(src, coords, y_offset, decompBuf, dest, species, personality, isFrontPic);
+    LoadSpecialPokePic(src, picDimensions, yOffset, unusedBuffer, dest, species, personality, isFrontPic);
 }
 
-void LoadSpecialPokePic(const struct CompressedSpriteSheet *src, u32 b, u32 c,
-    void *decompBuffer, void *dest, s32 species, u32 personality, bool8 isFrontPic)
+void LoadSpecialPokePic(const struct CompressedSpriteSheet *src, u32 picDimensions, u32 yOffset,
+    void *unusedBuffer, void *dest, s32 species, u32 personality, bool8 isFrontPic)
 {
     if (species == SPECIES_UNOWN)
     {
-        u16 i = GET_UNOWN_LETTER(personality);
+        u16 unownPicIndex = GET_UNOWN_LETTER(personality);
 
         // The other Unowns are separate from Unown A.
-        if (i == 0)
-            i = SPECIES_UNOWN;
+        if (unownPicIndex == 0)
+            unownPicIndex = SPECIES_UNOWN;
         else
-            i += SPECIES_UNOWN_B - 1;
+            unownPicIndex += SPECIES_UNOWN_B - 1;
 
         if (isFrontPic == FALSE)
-            LZ77UnCompWram(gMonBackPicTable[i].data, dest);
+            LZ77UnCompWram(gMonBackPicTable[unownPicIndex].data, dest);
         else
-            LZ77UnCompWram(gMonFrontPicTable[i].data, dest);
+            LZ77UnCompWram(gMonFrontPicTable[unownPicIndex].data, dest);
     }
     else if (species > SPECIES_EGG) // is species unknown? draw the ? icon
         LZ77UnCompWram(gMonFrontPicTable[0].data, dest);
