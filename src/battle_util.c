@@ -3059,36 +3059,36 @@ static const struct CombinedMove sCombinedMoves[2] =
     {0xFFFF, 0xFFFF, 0xFFFF}
 };
 
-void unref_sub_801B40C(void)
+void TrySetUpCombinedMoves(void)
 {
     int i = 0;
     if (gBattleTypeFlags & BATTLE_TYPE_DOUBLE)
     {
         do
         {
-            u8 bank = 0;
+            u8 battler = 0;
             do
             {
                 u8 absent = gAbsentBattlerFlags;
-                if (gBitTable[bank] & absent || absent & gBitTable[bank + 2])
-                    bank++;
+                if (gBitTable[battler] & absent || absent & gBitTable[battler + 2])
+                    battler++;
                 else
                 {
-                    if (sCombinedMoves[i].move1 == gChosenMoveByBattler[bank] && sCombinedMoves[i].move2 == gChosenMoveByBattler[bank + 2])
+                    if (sCombinedMoves[i].move1 == gChosenMoveByBattler[battler] && sCombinedMoves[i].move2 == gChosenMoveByBattler[battler + 2])
                     {
-                        gSideTimers[GetBattlerPosition(bank) & BIT_SIDE].field3 = (bank) | ((bank + 2) << 4);
-                        gSideTimers[GetBattlerPosition(bank) & BIT_SIDE].field4 = sCombinedMoves[i].newMove;
-                        gSideStatuses[GetBattlerPosition(bank) & BIT_SIDE] |= SIDE_STATUS_X4;
+                        gSideTimers[GetBattlerPosition(battler) & BIT_SIDE].combinedMoveBattlers = (battler) | ((battler + 2) << 4);
+                        gSideTimers[GetBattlerPosition(battler) & BIT_SIDE].combinedMove = sCombinedMoves[i].newMove;
+                        gSideStatuses[GetBattlerPosition(battler) & BIT_SIDE] |= SIDE_STATUS_COMBINED_MOVE;
                     }
-                    if (sCombinedMoves[i].move1 == gChosenMoveByBattler[bank + 2] && sCombinedMoves[i].move2 == gChosenMoveByBattler[bank])
+                    if (sCombinedMoves[i].move1 == gChosenMoveByBattler[battler + 2] && sCombinedMoves[i].move2 == gChosenMoveByBattler[battler])
                     {
-                        gSideTimers[GetBattlerPosition(bank) & BIT_SIDE].field3 = (bank + 2) | ((bank) << 4);
-                        gSideTimers[GetBattlerPosition(bank) & BIT_SIDE].field4 = sCombinedMoves[i].newMove;
-                        gSideStatuses[GetBattlerPosition(bank) & BIT_SIDE] |= SIDE_STATUS_X4;
+                        gSideTimers[GetBattlerPosition(battler) & BIT_SIDE].combinedMoveBattlers = (battler + 2) | ((battler) << 4);
+                        gSideTimers[GetBattlerPosition(battler) & BIT_SIDE].combinedMove = sCombinedMoves[i].newMove;
+                        gSideStatuses[GetBattlerPosition(battler) & BIT_SIDE] |= SIDE_STATUS_COMBINED_MOVE;
                     }
-                    bank++;
+                    battler++;
                 }
-            } while (bank < 2);
+            } while (battler < 2);
             i++;
         } while (sCombinedMoves[i].move1 != 0xFFFF);
     }
