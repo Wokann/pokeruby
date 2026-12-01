@@ -148,8 +148,8 @@ struct SideTimer
     u8 reflectTimer;        //0x0
     u8 lightscreenTimer;    //0x1
     u8 mistTimer;           //0x2
-    u8 field3;              //0x3
-    u16 field4;             //0x4
+    u8 combinedMoveBattlers; //0x3
+    u16 combinedMove;       //0x4
     u8 spikesAmount;        //0x6
     u8 safeguardTimer;      //0x7
     u8 followmeTimer;       //0x8
