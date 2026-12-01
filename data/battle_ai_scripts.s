@@ -1980,12 +1980,12 @@ AI_CV_Protect: @ 81DB70A
 	get_last_used_bank_move AI_TARGET
 	get_move_effect_from_result
 	if_not_equal EFFECT_LOCK_ON, AI_CV_Protect_ScoreUp2
-	goto AI_CV_Protect2
+	goto AI_CV_Protect4
 
 AI_CV_Protect_ScoreUp2: @ 81DB7A6
 	score +2
 
-AI_CV_Protect2: @ 81DB7A8
+AI_CV_Protect4: @ 81DB7A8
 	get_protect_count AI_USER
 	if_equal 0, AI_CV_Protect_End
 	score -1
@@ -2822,9 +2822,9 @@ AI_Risky_EffectsToEncourage: @ 81DBF2A
 
 AI_PreferBatonPass: @ 81DBF3E
 	count_usable_party_mons AI_USER
-	if_equal 0, AI_PreferBatonPass_End
+	if_equal 0, AI_PreferBatonPassEnd
 	get_how_powerful_move_is
-	if_not_equal MOVE_POWER_OTHER, AI_PreferBatonPass_End
+	if_not_equal MOVE_POWER_OTHER, AI_PreferBatonPassEnd
 	if_has_move_with_effect AI_USER, EFFECT_BATON_PASS, AI_PreferBatonPass_GoForBatonPass
 	if_random_less_than 80, AI_Risky_End
 
@@ -2832,7 +2832,7 @@ AI_PreferBatonPass_GoForBatonPass: @ 81DBF5A
 	if_random_less_than 20, AI_Risky_End
 	score +3
 
-AI_PreferBatonPass_End: @ 81DBF62
+AI_PreferBatonPassEnd: @ 81DBF62
 	end
 
 AI_Nothing: @ 81DBF63
