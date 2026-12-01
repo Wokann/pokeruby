@@ -820,30 +820,30 @@ MauvilleCity_PokemonCenter_1F_EventScript_Storyteller:
 	goto_if_eq VAR_RESULT, NO, MauvilleCity_PokemonCenter_1F_EventScript_DeclineStoryteller
 	specialvar VAR_RESULT, StorytellerGetFreeStorySlot
 	goto_if_eq VAR_RESULT, 0, MauvilleCity_PokemonCenter_1F_EventScript_KnowNoTales		@ If slot is 0, then the list is empty
-choose_story:
+MauvilleCity_PokemonCenter_1F_EventScript_ChooseStory:
 	message MauvilleCity_PokemonCenter_1F_Text_WhichTaleToTell
 	waitmessage
 	special StorytellerStoryListMenu
-	goto_if_eq VAR_RESULT, FALSE, cancel_story_menu
+	goto_if_eq VAR_RESULT, FALSE, MauvilleCity_PokemonCenter_1F_EventScript_CancelStorySelection
 	setvar VAR_0x8008, TRUE
 	special Script_StorytellerDisplayStory
 	waitmessage
 	waitbuttonpress
 	specialvar VAR_RESULT, StorytellerUpdateStat
-	goto_if_eq VAR_RESULT, FALSE, no_stat_update
+	goto_if_eq VAR_RESULT, FALSE, MauvilleCity_PokemonCenter_1F_EventScript_AreThereOtherTales
 	goto MauvilleCity_PokemonCenter_1F_EventScript_TellPlayersTale
-cancel_story_menu:
+MauvilleCity_PokemonCenter_1F_EventScript_CancelStorySelection:
 	goto_if_eq VAR_0x8008, FALSE, MauvilleCity_PokemonCenter_1F_EventScript_DeclineStoryteller
-	goto yes_hear_story
-no_stat_update:
+	goto MauvilleCity_PokemonCenter_1F_EventScript_CheckCanRecordStory
+MauvilleCity_PokemonCenter_1F_EventScript_AreThereOtherTales:
 	msgbox MauvilleCity_PokemonCenter_1F_Text_CouldThereBeOtherLegends, MSGBOX_DEFAULT
 	msgbox MauvilleCity_PokemonCenter_1F_Text_HearAnotherLegendaryTale, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, YES, choose_story
-yes_hear_story:
+	goto_if_eq VAR_RESULT, YES, MauvilleCity_PokemonCenter_1F_EventScript_ChooseStory
+MauvilleCity_PokemonCenter_1F_EventScript_CheckCanRecordStory:
 	specialvar VAR_RESULT, HasStorytellerAlreadyRecorded
-	goto_if_eq VAR_RESULT, TRUE, cant_record_story		@ already recorded story
+	goto_if_eq VAR_RESULT, TRUE, MauvilleCity_PokemonCenter_1F_EventScript_CantRecordStory		@ already recorded story
 	specialvar VAR_RESULT, StorytellerGetFreeStorySlot
-	goto_if_eq VAR_RESULT, NUM_STORYTELLER_TALES, cant_record_story		@ story list is full
+	goto_if_eq VAR_RESULT, NUM_STORYTELLER_TALES, MauvilleCity_PokemonCenter_1F_EventScript_CantRecordStory		@ story list is full
 	goto MauvilleCity_PokemonCenter_1F_EventScript_DoYouHaveAnyTales
 MauvilleCity_PokemonCenter_1F_EventScript_KnowNoTales:
 	msgbox MauvilleCity_PokemonCenter_1F_Text_IKnowNoTales, MSGBOX_DEFAULT
@@ -869,7 +869,7 @@ MauvilleCity_PokemonCenter_1F_EventScript_DeclineStoryteller:
 	release
 	end
 
-cant_record_story:
+MauvilleCity_PokemonCenter_1F_EventScript_CantRecordStory:
 	msgbox MauvilleCity_PokemonCenter_1F_Text_IWishMorePeopleWereInterested, MSGBOX_DEFAULT
 	closemessage
 	release
