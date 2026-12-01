@@ -63,7 +63,7 @@ static void Task_NewGameBirchSpeech_Init(u8 taskId);
 static void Task_NewGameBirchSpeech_WaitToShowBirch(u8 taskId);
 static void Task_NewGameBirchSpeech_WaitForSpriteFadeInWelcome(u8 taskId);
 static void Task_NewGameBirchSpeech_ThisIsAPokemon(u8 taskId);
-static void Task_NewGameSpeech5(u8 taskId);
+static void Task_NewGameBirchSpeech_WaitForPokemonText(u8 taskId);
 static void Task_NewGameBirchSpeech_InitPokeBall(u8 taskId);
 static void Task_NewGameBirchSpeech_WaitForAzurill(u8 taskId);
 static void Task_NewGameBirchSpeech_MainSpeech(u8 taskId);
@@ -79,7 +79,7 @@ static void Task_NewGameBirchSpeech_SlideOutOldGenderSprite(u8 taskId);
 static void Task_NewGameBirchSpeech_SlideInNewGenderSprite(u8 taskId);
 static void Task_NewGameBirchSpeech_WhatsYourName(u8 taskId);
 static void Task_NewGameBirchSpeech_WaitForWhatsYourNameToPrint(u8 taskId);
-static void Task_NewGameSpeech21(u8 taskId);
+static void Task_NewGameBirchSpeech_ProcessNameMenu(u8 taskId);
 static void Task_NewGameBirchSpeech_StartNamingScreen(u8 taskId);
 static void Task_NewGameBirchSpeech_SoItsPlayerName(u8 taskId);
 static void Task_NewGameBirchSpeech_CreateNameYesNo(u8 taskId);
@@ -822,13 +822,13 @@ static void Task_NewGameBirchSpeech_ThisIsAPokemon(u8 taskId)
 {
     if (!gPaletteFade.active && BirchSpeechUpdateWindowText())
     {
-        gTasks[taskId].func = Task_NewGameSpeech5;
+        gTasks[taskId].func = Task_NewGameBirchSpeech_WaitForPokemonText;
         //"This is what we call a POKEMON."
         MenuPrintMessage(gText_ThisIsAPokemon, 3, 14);
     }
 }
 
-static void Task_NewGameSpeech5(u8 taskId)
+static void Task_NewGameBirchSpeech_WaitForPokemonText(u8 taskId)
 {
     if (BirchSpeechUpdateWindowText())
         gTasks[taskId].func = Task_NewGameBirchSpeech_InitPokeBall;
@@ -1070,12 +1070,12 @@ static void Task_NewGameBirchSpeech_WaitForWhatsYourNameToPrint(u8 taskId)
     if (BirchSpeechUpdateWindowText())
     {
         CreateNameMenu(2, 1);
-        gTasks[taskId].func = Task_NewGameSpeech21;
+        gTasks[taskId].func = Task_NewGameBirchSpeech_ProcessNameMenu;
     }
 }
 
 //Handle name menu selection
-static void Task_NewGameSpeech21(u8 taskId)
+static void Task_NewGameBirchSpeech_ProcessNameMenu(u8 taskId)
 {
     s8 selection = NameMenuProcessInput();
 
