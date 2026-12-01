@@ -7,7 +7,7 @@ SlateportCity_ContestLobby_OnTransition:: @ 8155417
 	end
 
 SlateportCity_ContestLobby_EventScript_ContestReceptionist:: @ 815541D
-	setvar VAR_0x800B, 7
+	setvar VAR_0x800B, STDSTRING_HYPER
 	setvar VAR_CONTEST_RANK, CONTEST_RANK_HYPER
 	call LilycoveCity_ContestLobby_EventScript_SpeakToContestReceptionist
 	call SlateportCity_ContestLobby_EventScript_LeadToContestHall
