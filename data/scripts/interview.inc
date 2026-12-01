@@ -170,13 +170,13 @@ VerdanturfTown_ContestLobby_EventScript_1AE0B6:: @ 81AE0B6
 	special InterviewBefore
 	goto_if_eq VAR_RESULT, TRUE, FallarborTown_ContestLobby_EventScript_1AE17E
 	copyvar VAR_0x8009, VAR_0x8006
-	msgbox FallarborTown_ContestLobby_Text_1A6F7C, MSGBOX_YESNO
+	msgbox ContestLobby_Text_InterviewRequest, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, YES, FallarborTown_ContestLobby_EventScript_1AE0F8
 	goto_if_eq VAR_RESULT, NO, FallarborTown_ContestLobby_EventScript_1AE12D
 	end
 
 FallarborTown_ContestLobby_EventScript_1AE0F8:: @ 81AE0F8
-	msgbox FallarborTown_ContestLobby_Text_1A704E, MSGBOX_DEFAULT
+	msgbox ContestLobby_Text_DescribeContest, MSGBOX_DEFAULT
 	setvar VAR_0x8004, EASY_CHAT_TYPE_CONTEST_INTERVIEW
 	copyvar VAR_0x8005, VAR_0x8009
 	setvar VAR_0x8006, 0
@@ -188,14 +188,14 @@ FallarborTown_ContestLobby_EventScript_1AE0F8:: @ 81AE0F8
 	end
 
 FallarborTown_ContestLobby_EventScript_1AE12D:: @ 81AE12D
-	msgbox FallarborTown_ContestLobby_Text_1A7256, MSGBOX_DEFAULT
+	msgbox ContestLobby_Text_PleaseDoShareStoryWithMe, MSGBOX_DEFAULT
 	release
 	end
 
 FallarborTown_ContestLobby_EventScript_1AE137:: @ 81AE137
 	setvar VAR_0x8004, 24
 	special SetContestCategoryStringVarForInterview
-	msgbox FallarborTown_ContestLobby_Text_1A70A5, MSGBOX_DEFAULT
+	msgbox ContestLobby_Text_WhatImageWhenYouHearX, MSGBOX_DEFAULT
 	setvar VAR_0x8004, EASY_CHAT_TYPE_CONTEST_INTERVIEW
 	copyvar VAR_0x8005, VAR_0x8009
 	setvar VAR_0x8006, 1
@@ -203,14 +203,14 @@ FallarborTown_ContestLobby_EventScript_1AE137:: @ 81AE137
 	lock
 	faceplayer
 	goto_if_eq VAR_RESULT, FALSE, FallarborTown_ContestLobby_EventScript_1AE12D
-	msgbox FallarborTown_ContestLobby_Text_1A7153, MSGBOX_DEFAULT
+	msgbox ContestLobby_Text_ThatsAllForInterview, MSGBOX_DEFAULT
 	setflag FLAG_TEMP_2
 	setvar VAR_0x8005, TVSHOW_BRAVO_TRAINER_POKEMON_PROFILE
 	goto Interview_EventScript_EndInterview
 	end
 
 FallarborTown_ContestLobby_EventScript_1AE17E:: @ 81AE17E
-	msgbox FallarborTown_ContestLobby_Text_1A72A8, MSGBOX_DEFAULT
+	msgbox ContestLobby_Text_LookingForwardToNextContest, MSGBOX_DEFAULT
 	release
 	end
 
