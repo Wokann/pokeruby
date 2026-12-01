@@ -90,14 +90,14 @@ ProfileMan_EventScript_DeclineNewProfile:: @ 81B1C6D
 	end
 
 PetalburgCity_PokemonCenter_1F_EventScript_1B1C77:: @ 81B1C77
-	goto_if_unset FLAG_BADGE05_GET, PetalburgCity_PokemonCenter_1F_EventScript_1B1C96
-	goto_if_set FLAG_SYS_MYSTERY_EVENT_ENABLE, PetalburgCity_PokemonCenter_1F_EventScript_1B1C96
+	goto_if_unset FLAG_BADGE05_GET, ProfileMan_EventScript_Ret
+	goto_if_set FLAG_SYS_MYSTERY_EVENT_ENABLE, ProfileMan_EventScript_Ret
 	setflag FLAG_SYS_MYSTERY_EVENT_ENABLE
 	msgbox ProfileMan_Text_YouKnowSecretSaying, MSGBOX_SIGN
 	release
 	end
 
-PetalburgCity_PokemonCenter_1F_EventScript_1B1C96:: @ 81B1C96
+ProfileMan_EventScript_Ret:: @ 81B1C96
 	return
 
 ProfileMan_Text_CollectTrainerProfiles:: @ 81B1C97
