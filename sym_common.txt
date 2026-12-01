@@ -48,8 +48,8 @@ SYMBOL(gLinkErrorOccurred, 4)
 SYMBOL(gLinkDebugFlags, 4)
 . += 0x4;
 #ifdef GERMAN
-SYMBOL(deUnkValue1, 4)
-SYMBOL(deUnkValue2, 4)
+SYMBOL(gGermanDeferredBlockRequestType, 4)
+SYMBOL(gGermanBlockRequestState, 4)
 #endif
 SYMBOL(gRemoteLinkPlayersNotReceived, 4)
 SYMBOL(gLinkPlayers, 112)

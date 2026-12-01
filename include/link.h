@@ -229,8 +229,8 @@ extern u32 gLinkStatus;
 extern u16 gSendCmd[CMD_LENGTH];
 extern u8 gShouldAdvanceLinkState;
 #if GERMAN
-extern u8 deUnkValue1;
-extern u8 deUnkValue2;
+extern u8 gGermanDeferredBlockRequestType;
+extern u8 gGermanBlockRequestState;
 #endif
 extern struct LinkPlayer gLinkPlayers[];
 extern u16 gLinkPartnersHeldKeys[];
@@ -291,8 +291,8 @@ void LinkVSync(void);
 void Timer3Intr(void);
 void SerialCB(void);
 void LinkTestScreen(void);
-void debug_sub_8008218(u16 *buffer, u32 arg1, u16 *arg2, u32 arg3);
-void debug_sub_8008264(u32 value, int left, int top, int r3, int sp0);
+void InitDebugHexPrinter(u16 *digitsGfxDest, u32 charBaseOffset, u16 *tilemap, u32 displayId);
+void PrintDebugHex(u32 value, int left, int top, int digitCount, int displayId);
 u32 GetBerryBlenderKeySendAttempts(void);
 void LinkTest_PrintHex(u32 num, u8 x, u8 y, u8 maxDigits);
 void LoadLinkTestBgGfx(u8 paletteNum, u8 bgNum, u8 screenBaseBlock, u8 charBaseBlock);
