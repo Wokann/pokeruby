@@ -1282,7 +1282,7 @@ static void SaveBattleTowerRecord(void)
     playerRecord->facilityClass = trainerClass;
 
     CopyTrainerId(playerRecord->trainerId, gSaveBlock2.playerTrainerId);
-    StringCopy8(playerRecord->name, gSaveBlock2.playerName);
+    StringCopy_TrainerRecordName(playerRecord->name, gSaveBlock2.playerName);
 
     playerRecord->winStreak = GetCurrentBattleTowerWinStreak(battleTowerLevelType);
 
@@ -1469,7 +1469,7 @@ void FillEReaderTrainerWithPlayerData(void)
     }
 
     CopyTrainerId(ereaderTrainer->trainerId, gSaveBlock2.playerTrainerId);
-    StringCopy8(ereaderTrainer->name, gSaveBlock2.playerName);
+    StringCopy_TrainerRecordName(ereaderTrainer->name, gSaveBlock2.playerName);
 
     ereaderTrainer->winStreak = 1;
 

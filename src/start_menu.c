@@ -205,7 +205,7 @@ void debug_sub_8075DB4(struct BattleTowerEReaderTrainer *ereaderTrainer, const u
 
     ereaderTrainer->facilityClass = trainerId % 77;
     SetTrainerId(trainerId, ereaderTrainer->trainerId);
-    StringCopy8(ereaderTrainer->name, b);
+    StringCopy_TrainerRecordName(ereaderTrainer->name, b);
     j = 7;
     for (i = 0; i < (s32)ARRAY_COUNT(ereaderTrainer->greeting); i++)
     {

@@ -10,7 +10,7 @@ EWRAM_DATA u8 gStringVar4[0x100] = {0};
 
 u8 sUnknownStringVar[16];
 
-const u8 gEmptyString_81E72B0[] = _("");
+const u8 gText_EmptyString[] = _("");
 const u8 gRightPointingTriangleString[] = _("▶");
 
 static const u8 sDigits[] = __("0123456789ABCDEF");
@@ -59,7 +59,7 @@ u8 *StringGet_Nickname(u8 *str)
     return &str[i];
 }
 
-u8 *StringCopy8(u8 *dest, const u8 *src)
+u8 *StringCopy_TrainerRecordName(u8 *dest, const u8 *src)
 {
     s32 i;
 

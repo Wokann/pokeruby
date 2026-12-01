@@ -13,11 +13,11 @@ extern u8 gStringVar2[0x100];
 extern u8 gStringVar3[0x100];
 extern u8 gStringVar4[0x100];
 
-extern const u8 gEmptyString_81E72B0[];
+extern const u8 gText_EmptyString[];
 
 u8 *StringCopy_Nickname(u8 *dest, const u8 *src);
 u8 *StringGet_Nickname(u8 *str);
-u8 *StringCopy8(u8 *dest, const u8 *src);
+u8 *StringCopy_TrainerRecordName(u8 *dest, const u8 *src);
 u8 *StringCopy(u8 *dest, const u8 *src);
 u8 *StringAppend(u8 *dest, const u8 *src);
 u8 *StringCopyN(u8 *dest, const u8 *src, u8 n);
