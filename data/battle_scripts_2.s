@@ -193,7 +193,7 @@ BattleScript_ActionWallyThrow: @ 81DA00A
 	waitmessage B_WAIT_TIME_LONG
 	returnatktoball
 	waitstate
-	trainerslidein BS_TARGET
+	trainerslidein B_SIDE_PLAYER
 	waitstate
 	printstring STRINGID_YOUTHROWABALLNOWRIGHT
 	waitmessage B_WAIT_TIME_LONG
