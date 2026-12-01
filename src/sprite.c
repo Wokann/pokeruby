@@ -224,8 +224,7 @@ const struct SpriteTemplate gDummySpriteTemplate =
     .callback = SpriteCallbackDummy
 };
 
-// TODO: Find out what these are used for.
-static const u16 sOamBitmasks[9] =
+static const u16 sPartyMenuMonTextOamMasks[9] =
 {
     0xFF00, 0x00FF, 0x001F,
     0xFE00, 0x01FF, 0x03E0,
@@ -887,7 +886,7 @@ static void ResetAllSprites(void)
     }
 
     ResetSprite(&gSprites[i]);
-    sub_814A590();
+    ResetOutlineCursorState();
 }
 
 void FreeSpriteTiles(struct Sprite *sprite)
@@ -919,19 +918,25 @@ void DestroySpriteAndFreeResources(struct Sprite *sprite)
 }
 
 // Loads the mon name, level, and hp sprites into OAM.
-void DrawPartyMenuMonText(u32 a1, u32 a2, const u16 *a3, u16 a4, u32 baseTileNumber)
+void DrawPartyMenuMonText(u32 xOffset, u32 yOffset, const u16 *oamSettings, u16 packedOamAttributes, u32 baseTileNumber)
 {
-    const u16 *d = a3;
+    const u16 *settings = oamSettings;
     struct OamData *oam = &gMain.oamBuffer[gMain.objCount];
-    while (!(gMain.objCount & 0x80) && (s16)(d[0] + 1) != 0)
+    while (!(gMain.objCount & 0x80) && (s16)(settings[0] + 1) != 0)
     {
-        u16 *x = (u16 *)oam;
-        x[0] = (d[0] & sOamBitmasks[0]) | ((d[0] + a2) & sOamBitmasks[1]) | ((a4 & sOamBitmasks[2]) << 8);
-        x[1] = (d[1] & sOamBitmasks[3]) | ((d[1] + a1) & sOamBitmasks[4]) | ((a4 & sOamBitmasks[5]) << 4);
-        x[2] = (d[2] & sOamBitmasks[6]) | ((d[2] + baseTileNumber) & sOamBitmasks[7]) | (a4 & sOamBitmasks[8]);
+        u16 *oamAttrs = (u16 *)oam;
+        oamAttrs[0] = (settings[0] & sPartyMenuMonTextOamMasks[0])
+            | ((settings[0] + yOffset) & sPartyMenuMonTextOamMasks[1])
+            | ((packedOamAttributes & sPartyMenuMonTextOamMasks[2]) << 8);
+        oamAttrs[1] = (settings[1] & sPartyMenuMonTextOamMasks[3])
+            | ((settings[1] + xOffset) & sPartyMenuMonTextOamMasks[4])
+            | ((packedOamAttributes & sPartyMenuMonTextOamMasks[5]) << 4);
+        oamAttrs[2] = (settings[2] & sPartyMenuMonTextOamMasks[6])
+            | ((settings[2] + baseTileNumber) & sPartyMenuMonTextOamMasks[7])
+            | (packedOamAttributes & sPartyMenuMonTextOamMasks[8]);
         oam++;
         gMain.objCount++;
-        d += 3;
+        settings += 3;
     }
 }
 

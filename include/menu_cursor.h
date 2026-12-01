@@ -3,7 +3,7 @@
 
 #include "sprite.h"
 
-void sub_814A590(void);
+void ResetOutlineCursorState(void);
 u8 MenuCursor_Create814A5C0(u8 subpriority, u16 paletteTag, u8 a3, u16 a4, u8 rowWidth);
 u8 sub_814A758(u8 subpriority, u8 palNum, u8 a3, u8 rowWidth);
 u8 unref_sub_814A7AC(u8 subpriority, u16 a2, u8 rowWidth);
