@@ -23,37 +23,37 @@ sIntroScanlineParams16Bit:: @ 81F9674
 
 	.align 2
 gUnknown_081F9680:: @ 81F9680
-	.4byte gUnknown_030041D0
+	.4byte gBattleWindowBg1
 	.2byte 0x20
 	.byte 0x13
 	.byte 0x10
 	.4byte BG_VRAM + 0xE104
 
-	.4byte gUnknown_03004250
+	.4byte gBattleWindowBg2
 	.2byte 0x40
 	.byte 0x13
 	.byte 0x10
 	.4byte BG_VRAM + 0xF104
 
-	.4byte gUnknown_030041D0
+	.4byte gBattleWindowBg1
 	.2byte 0x60
 	.byte 0x13
 	.byte 0x30
 	.4byte BG_VRAM + 0xE204
 
-	.4byte gUnknown_03004250
+	.4byte gBattleWindowBg2
 	.2byte 0x80
 	.byte 0x13
 	.byte 0x30
 	.4byte BG_VRAM + 0xF204
 
-	.4byte gUnknown_030041D0
+	.4byte gBattleWindowBg1
 	.2byte 0x20
 	.byte 0x13
 	.byte 0x18
 	.4byte BG_VRAM + 0xE1C4
 
-	.4byte gUnknown_03004250
+	.4byte gBattleWindowBg2
 	.2byte 0x40
 	.byte 0x13
 	.byte 0x18

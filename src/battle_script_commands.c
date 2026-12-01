@@ -45,7 +45,7 @@
 #include "ewram.h"
 #include "util.h"
 //extern needed variables
-extern u8 gUnknown_02023A14_50;
+extern u8 gDebugBattleFlags;
 extern s32 gBattleMoveDamage;
 extern u16 gBattleTypeFlags;
 extern u8 gBattlersCount;
@@ -2751,7 +2751,7 @@ static void Cmd_seteffectwithchance(void)
     else
         percentChance = gBattleMoves[gCurrentMove].secondaryEffectChance;
 
-    if (DEBUG && (gUnknown_02023A14_50 & 4)
+    if (DEBUG && (gDebugBattleFlags & 4)
         && !(gBattleCommunication[MOVE_EFFECT_BYTE] & MOVE_EFFECT_CERTAIN)
         && !(gMoveResultFlags & MOVE_RESULT_NO_EFFECT))
     {

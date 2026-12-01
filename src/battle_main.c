@@ -159,8 +159,8 @@ COMMON_DATA void (*gBattleMainFunc)(void) = NULL;
 
 u32 gUnknown_03004284;
 struct Window gWindowTemplate_Contest_MoveDescription;
-struct Window gUnknown_030041D0;
-struct Window gUnknown_03004250;
+struct Window gBattleWindowBg1;
+struct Window gBattleWindowBg2;
 
 void CB2_InitBattle(void)
 {
@@ -217,15 +217,15 @@ static void CB2_InitBattleInternal(void)
     gBattle_BG3_Y = 0;
 
 #if DEBUG
-    if (!(gUnknown_02023A14_50 & 8))
+    if (!(gDebugBattleFlags & 8))
         gBattleEnvironment = BattleSetup_GetEnvironmentId();
 #else
     gBattleEnvironment = BattleSetup_GetEnvironmentId();
 #endif
 
     Text_InitWindowWithTemplate(&gWindowTemplate_Contest_MoveDescription, &gBattleAndEvolutionWindowTemplate);
-    Text_InitWindowWithTemplate(&gUnknown_030041D0, &gBattleWindowTemplateBg1);
-    Text_InitWindowWithTemplate(&gUnknown_03004250, &gBattleWindowTemplateBg2);
+    Text_InitWindowWithTemplate(&gBattleWindowBg1, &gBattleWindowTemplateBg1);
+    Text_InitWindowWithTemplate(&gBattleWindowBg2, &gBattleWindowTemplateBg2);
     InitBattleBgsVideo();
     LoadBattleTextboxAndBackground();
     ResetSpriteData();
@@ -241,7 +241,7 @@ static void CB2_InitBattleInternal(void)
         SetMainCallback2(CB2_HandleStartBattle);
     if (!(gBattleTypeFlags & BATTLE_TYPE_LINK)
 #if DEBUG
-     && !(gUnknown_02023A14_50 & 8)
+     && !(gDebugBattleFlags & 8)
 #endif
        )
     {
@@ -393,7 +393,7 @@ static void CB2_HandleStartBattle(void)
                 BufferPartyVsScreenHealth_AtStart();
                 SetPlayerBerryDataInBattleStruct();
 #if DEBUG
-                if (gUnknown_02023A14_50 & 8)
+                if (gDebugBattleFlags & 8)
                 {
                     for (id = 0; id < 2; id++)  // Why < 2 here?
                     {
@@ -582,7 +582,7 @@ void CB2_PreInitMultiBattle(void)
         if (gReceivedRemoteLinkPlayers != 0)
         {
 #if DEBUG
-            if (gUnknown_02023A14_50 & 8)
+            if (gDebugBattleFlags & 8)
             {
                 for (i = 0; i < MAX_LINK_PLAYERS; i++)
                 {
@@ -655,7 +655,7 @@ static void CB2_HandleStartMultiBattle(void)
         if (gReceivedRemoteLinkPlayers != 0)
         {
 #if DEBUG
-            if (gUnknown_02023A14_50 & 8)
+            if (gDebugBattleFlags & 8)
             {
                 for (id = 0; id < MAX_LINK_PLAYERS; id++)
                 {
@@ -978,16 +978,16 @@ void SpriteCB_UnusedBattleInit_Main(struct Sprite *sprite)
         if (sprite->sDelay == 0)
         {
             s32 i;
-            s32 r2;
-            s32 r0;
+            s32 topRowOffset;
+            s32 bottomRowOffset;
 
             sprite->sDelay = 2;
-            r2 = sprite->data[1] + sprite->data[3] * 32;
-            r0 = sprite->data[2] - sprite->data[3] * 32;
+            topRowOffset = sprite->data[1] + sprite->data[3] * 32;
+            bottomRowOffset = sprite->data[2] - sprite->data[3] * 32;
             for (i = 0; i < 29; i += 2)
             {
-                arr[r2 + i] = 0x3D;
-                arr[r0 + i] = 0x3D;
+                arr[topRowOffset + i] = 0x3D;
+                arr[bottomRowOffset + i] = 0x3D;
             }
             sprite->data[3]++;
             if (sprite->data[3] == 21)
@@ -1235,8 +1235,8 @@ void CB2_InitEndLinkBattle(void)
     gBattle_BG3_Y = 0;
 
     Text_InitWindowWithTemplate(&gWindowTemplate_Contest_MoveDescription, &gBattleAndEvolutionWindowTemplate);
-    Text_InitWindowWithTemplate(&gUnknown_030041D0, &gBattleWindowTemplateBg1);
-    Text_InitWindowWithTemplate(&gUnknown_03004250, &gBattleWindowTemplateBg2);
+    Text_InitWindowWithTemplate(&gBattleWindowBg1, &gBattleWindowTemplateBg1);
+    Text_InitWindowWithTemplate(&gBattleWindowBg2, &gBattleWindowTemplateBg2);
     InitBattleBgsVideo();
     LoadCompressedPalette(gBattleTextboxPalette, BG_PLTT_ID(0), 2 * PLTT_SIZE_4BPP);
     ApplyPlayerChosenFrameToBattleMenu();
@@ -1290,40 +1290,40 @@ void EndLinkBattleInSteps(void)
 
 #if DEBUG
 
-extern u8 gUnknown_Debug_2023B62[];
+extern u8 gDebugFlyingMonSpriteOffsets[];
 extern const u8 Str_821F7BD[];
 extern const u8 Str_821F7DA[];
 
-void debug_sub_8010818(void);
-void debug_sub_80108B8(void);
-void debug_sub_8010CAC(void);
-void debug_sub_8011498(void);
-void debug_sub_801174C(void);
-void debug_sub_8011D40(void);
-void debug_sub_8011E5C(void);
-void debug_sub_8011E74(void);
-void debug_sub_8011EA0(u8);
-void debug_sub_8012294(void);
-void debug_sub_80123D8(u8);
-void debug_sub_8012540(void);
+void ResetDebugBattlePartyData(void);
+void CB2_InitDebugBattlePartyEditor(void);
+void CB2_DebugBattlePartyEditor(void);
+void CB2_DebugBattleMoveEditor(void);
+void StartDebugBattleFromPartyEditor(void);
+void VBlankCB_DebugBattlePartyEditor(void);
+void DrawAllDebugBattlePartyFields(void);
+void DrawAllDebugBattleMoves(void);
+void DrawDebugBattlePartyField(u8);
+void DrawDebugBattleMove(void);
+void DrawDebugBattleAbilities(u8);
+void DrawDebugBattleModeValue(void);
 void debug_ShowCurrentAnimAudioOptions(void);
-void debug_sub_80125A0(void);
-void debug_sub_80125E4(void);
-void debug_sub_8012628(void);
-void debug_sub_8012658(void);
-void debug_sub_8012688(void);
-void debug_sub_8012878(void);
-void debug_sub_8012D10(u8);
-u32 debug_sub_8013294(u8, void *, u32);
-void debug_sub_80132C8(u8, void *, u32);
+void ShowDebugBattlePartyCursor(void);
+void HideDebugBattlePartyCursor(void);
+void ShowDebugBattleMoveCursor(void);
+void HideDebugBattleMoveCursor(void);
+void InitDebugFlyingMonSpriteOffsetEditor(void);
+void CB2_DebugFlyingMonSpriteOffsetEditor(void);
+void Task_DebugFlyingMonSpriteOffsetEditor(u8);
+u32 WriteDebugDataToFlash(u8, void *, u32);
+void ReadDebugDataFromFlash(u8, void *, u32);
 
-extern s16 gUnknown_Debug_2023A76[][35];
-extern s16 gUnknown_Debug_2023B02[][PARTY_SIZE][MAX_MON_MOVES];
-u8 gUnknown_Debug_03004360;
-struct Window gUnknown_Debug_03004370;
-u8 gUnknown_Debug_030043A0;
-u8 gUnknown_Debug_030043A4;
-u8 gUnknown_Debug_030043A8;
+extern s16 gDebugBattlePartyData[][35];
+extern s16 gDebugBattlePartyMoves[][PARTY_SIZE][MAX_MON_MOVES];
+u8 gDebugBattlePartyEditorSide;
+struct Window gDebugBattlePartyEditorWindow;
+u8 gDebugBattlePartyEditorColumn;
+u8 gDebugBattlePartyEditorRow;
+u8 gDebugBattlePartyEditorMoveSlot;
 extern u8 gBattleBuffersTransferData[];
 
 extern const u16 gUnknown_Debug_821F424[][5];
@@ -1334,36 +1334,36 @@ extern const u8 gDebugBattleCharmap_Gfx_lz[];
 extern const u8 gDebugBattleCharmap_Tilemap_lz[];
 extern const u8 gDebugBattleCharmap_Pal_lz[];
 
-void debug_sub_8010800(void)
+void CB2_StartDebugBattlePartyEditor(void)
 {
-    debug_sub_8010818();
-    debug_sub_80108B8();
+    ResetDebugBattlePartyData();
+    CB2_InitDebugBattlePartyEditor();
     *(u32 *)(gBattleBuffersTransferData + 0x100) = 0;
 }
 
-void debug_sub_8010818(void)
+void ResetDebugBattlePartyData(void)
 {
 	s32 i;
 
-	gUnknown_Debug_2023A76[0][0] = SPECIES_TREECKO;
-	gUnknown_Debug_2023A76[1][0] = SPECIES_TREECKO;
+	gDebugBattlePartyData[0][0] = SPECIES_TREECKO;
+	gDebugBattlePartyData[1][0] = SPECIES_TREECKO;
 	for (i = 1; i < 31; i++)
 	{
-		gUnknown_Debug_2023A76[0][i] = gUnknown_Debug_821F424[i][4];
-		gUnknown_Debug_2023A76[1][i] = gUnknown_Debug_821F424[i][4];
+		gDebugBattlePartyData[0][i] = gUnknown_Debug_821F424[i][4];
+		gDebugBattlePartyData[1][i] = gUnknown_Debug_821F424[i][4];
 	}
 
 	for (i = 0; i < PARTY_SIZE; i++)
 	{
-		for (gUnknown_Debug_030043A8 = 0; gUnknown_Debug_030043A8 < MAX_MON_MOVES; gUnknown_Debug_030043A8++)
+		for (gDebugBattlePartyEditorMoveSlot = 0; gDebugBattlePartyEditorMoveSlot < MAX_MON_MOVES; gDebugBattlePartyEditorMoveSlot++)
 		{
-			gUnknown_Debug_2023B02[0][i][gUnknown_Debug_030043A8] = gUnknown_Debug_821F56C[gUnknown_Debug_030043A8][0];
-			gUnknown_Debug_2023B02[1][i][gUnknown_Debug_030043A8] = gUnknown_Debug_821F56C[gUnknown_Debug_030043A8][0];
+			gDebugBattlePartyMoves[0][i][gDebugBattlePartyEditorMoveSlot] = gUnknown_Debug_821F56C[gDebugBattlePartyEditorMoveSlot][0];
+			gDebugBattlePartyMoves[1][i][gDebugBattlePartyEditorMoveSlot] = gUnknown_Debug_821F56C[gDebugBattlePartyEditorMoveSlot][0];
 		}
 	}
 }
 
-void debug_sub_80108B8(void)
+void CB2_InitDebugBattlePartyEditor(void)
 {
 	s32 i;
 
@@ -1390,28 +1390,28 @@ void debug_sub_80108B8(void)
 	LZDecompressVram((const u32 *)gDebugBattleCharmap_Pal_lz, (void *)PLTT);
 	LZDecompressVram((const u32 *)gDebugBattleCharmap_Pal_lz, (void *)(BG_PLTT + PLTT_OFFSET_4BPP(15)));
 	m4aSoundVSyncOn();
-	SetVBlankCallback(debug_sub_8011D40);
-	SetMainCallback2(debug_sub_8010CAC);
+	SetVBlankCallback(VBlankCB_DebugBattlePartyEditor);
+	SetMainCallback2(CB2_DebugBattlePartyEditor);
 	ResetTasks();
 	ResetSpriteData();
 	ScanlineEffect_Stop();
 	Text_LoadWindowTemplate(&gDefaultMenuWindowTemplate);
-	Text_InitWindowWithTemplate(&gUnknown_Debug_03004370, &gDefaultMenuWindowTemplate);
-	gUnknown_Debug_03004360 = 0;
-	gUnknown_Debug_030043A0 = 0;
-	gUnknown_Debug_030043A4 = 0;
+	Text_InitWindowWithTemplate(&gDebugBattlePartyEditorWindow, &gDefaultMenuWindowTemplate);
+	gDebugBattlePartyEditorSide = 0;
+	gDebugBattlePartyEditorColumn = 0;
+	gDebugBattlePartyEditorRow = 0;
 	for (i = 0; i < 31; i++)
-		debug_sub_8011EA0(i);
-	for (gUnknown_Debug_030043A8 = 0; gUnknown_Debug_030043A8 < MAX_MON_MOVES; gUnknown_Debug_030043A8++)
-		debug_sub_8012294();
-	debug_sub_80123D8(gUnknown_Debug_030043A4 * 5);
-	debug_sub_8012540();
+		DrawDebugBattlePartyField(i);
+	for (gDebugBattlePartyEditorMoveSlot = 0; gDebugBattlePartyEditorMoveSlot < MAX_MON_MOVES; gDebugBattlePartyEditorMoveSlot++)
+		DrawDebugBattleMove();
+	DrawDebugBattleAbilities(gDebugBattlePartyEditorRow * 5);
+	DrawDebugBattleModeValue();
 	debug_ShowCurrentAnimAudioOptions();
-	gUnknown_Debug_030043A8 = 0;
-	debug_sub_80125A0();
-	if (gUnknown_Debug_2023A76[0][0x22] == 8)
+	gDebugBattlePartyEditorMoveSlot = 0;
+	ShowDebugBattlePartyCursor();
+	if (gDebugBattlePartyData[0][0x22] == 8)
 	{
-		debug_sub_801174C();
+		StartDebugBattleFromPartyEditor();
 	}
 	else
 	{
@@ -1420,78 +1420,78 @@ void debug_sub_80108B8(void)
 	}
 }
 
-void debug_sub_8010A7C(u8 a, u8 b)
+void FillDebugBattleTextBuffer(u8 value, u8 count)
 {
     s32 i;
 
-    for (i = 0; i < b; i++)
-        gBattleTextBuff1[i] = a;
+    for (i = 0; i < count; i++)
+        gBattleTextBuff1[i] = value;
     gBattleTextBuff1[i] = B_BUFF_EOS;
 }
 
-void debug_sub_8010AAC(u8 a)
+void SetDebugBattleMonGender(u8 toggle)
 {
-	switch (gSpeciesInfo[gUnknown_Debug_2023A76[gUnknown_Debug_03004360][gUnknown_Debug_030043A4 * 5]].genderRatio)
+	switch (gSpeciesInfo[gDebugBattlePartyData[gDebugBattlePartyEditorSide][gDebugBattlePartyEditorRow * 5]].genderRatio)
 	{
 	case MON_MALE:
-		gUnknown_Debug_2023A76[gUnknown_Debug_03004360][gUnknown_Debug_030043A4 * 5 + 4] = 2;
+		gDebugBattlePartyData[gDebugBattlePartyEditorSide][gDebugBattlePartyEditorRow * 5 + 4] = 2;
 		break;
 	case MON_FEMALE:
-		gUnknown_Debug_2023A76[gUnknown_Debug_03004360][gUnknown_Debug_030043A4 * 5 + 4] = 3;
+		gDebugBattlePartyData[gDebugBattlePartyEditorSide][gDebugBattlePartyEditorRow * 5 + 4] = 3;
 		break;
 	case MON_GENDERLESS:
-		gUnknown_Debug_2023A76[gUnknown_Debug_03004360][gUnknown_Debug_030043A4 * 5 + 4] = 4;
+		gDebugBattlePartyData[gDebugBattlePartyEditorSide][gDebugBattlePartyEditorRow * 5 + 4] = 4;
 		break;
 	default:
-		gUnknown_Debug_2023A76[gUnknown_Debug_03004360][gUnknown_Debug_030043A4 * 5 + 4] &= 1;
-		if (a != 0)
-			gUnknown_Debug_2023A76[gUnknown_Debug_03004360][gUnknown_Debug_030043A4 * 5 + 4] ^= 1;
+		gDebugBattlePartyData[gDebugBattlePartyEditorSide][gDebugBattlePartyEditorRow * 5 + 4] &= 1;
+		if (toggle != 0)
+			gDebugBattlePartyData[gDebugBattlePartyEditorSide][gDebugBattlePartyEditorRow * 5 + 4] ^= 1;
 		else
-			gUnknown_Debug_2023A76[gUnknown_Debug_03004360][gUnknown_Debug_030043A4 * 5 + 4] = 0;
+			gDebugBattlePartyData[gDebugBattlePartyEditorSide][gDebugBattlePartyEditorRow * 5 + 4] = 0;
 		break;
 	}
 }
 
-// gUnknown_Debug_2023A76 2D array
-void debug_sub_8010B80(u8 a)
+// gDebugBattlePartyData 2D array
+void AdjustDebugBattleModeDigits(u8 adjustment)
 {
-	s8 r12 = 0;
-	s8 r7 = gUnknown_Debug_2023A76[gUnknown_Debug_03004360][gUnknown_Debug_030043A0 + gUnknown_Debug_030043A4 * 5];
+	s8 tens = 0;
+	s8 ones = gDebugBattlePartyData[gDebugBattlePartyEditorSide][gDebugBattlePartyEditorColumn + gDebugBattlePartyEditorRow * 5];
 
-	while (r7 >= 10)
+	while (ones >= 10)
 	{
-		r7 -= 10;
-		r12++;
+		ones -= 10;
+		tens++;
 	}
 
-	if (a & 2)
+	if (adjustment & 2)
 	{
-		if (a & 1)
-			r12++;
+		if (adjustment & 1)
+			tens++;
 		else
-			r12--;
-		if (r12 < 0)
-			r12 = 9;
-		if (r12 > 9)
-			r12 = 0;
+			tens--;
+		if (tens < 0)
+			tens = 9;
+		if (tens > 9)
+			tens = 0;
 	}
 	else
 	{
-		if (a & 1)
-			r7++;
+		if (adjustment & 1)
+			ones++;
 		else
-			r7--;
-		if (r7 < 1)
-			r7 = 9;
-		if (r7 > 9)
-			r7 = 1;
+			ones--;
+		if (ones < 1)
+			ones = 9;
+		if (ones > 9)
+			ones = 1;
 	}
-	gUnknown_Debug_2023A76[gUnknown_Debug_03004360 ^ 1][gUnknown_Debug_030043A0 + gUnknown_Debug_030043A4 * 5]
-	= gUnknown_Debug_2023A76[gUnknown_Debug_03004360][gUnknown_Debug_030043A0 + gUnknown_Debug_030043A4 * 5]
-	= r12 * 10 + r7;
+	gDebugBattlePartyData[gDebugBattlePartyEditorSide ^ 1][gDebugBattlePartyEditorColumn + gDebugBattlePartyEditorRow * 5]
+	= gDebugBattlePartyData[gDebugBattlePartyEditorSide][gDebugBattlePartyEditorColumn + gDebugBattlePartyEditorRow * 5]
+	= tens * 10 + ones;
 }
 
-void debug_sub_8010CAC(void)
+void CB2_DebugBattlePartyEditor(void)
 {
     s32 r5;
 
@@ -1499,38 +1499,38 @@ void debug_sub_8010CAC(void)
         DoSoftReset();
     if (gMain.newKeysRaw == SELECT_BUTTON)
     {
-        if (gUnknown_Debug_030043A4 < 6)
+        if (gDebugBattlePartyEditorRow < 6)
         {
-            gUnknown_Debug_030043A8 = 0;
-            debug_sub_8012628();
-            SetMainCallback2(debug_sub_8011498);
+            gDebugBattlePartyEditorMoveSlot = 0;
+            ShowDebugBattleMoveCursor();
+            SetMainCallback2(CB2_DebugBattleMoveEditor);
         }
-        if (gUnknown_Debug_030043A0 == 0 && gUnknown_Debug_030043A4 == 6)
+        if (gDebugBattlePartyEditorColumn == 0 && gDebugBattlePartyEditorRow == 6)
         {
-            gMain.savedCallback = debug_sub_80108B8;
+            gMain.savedCallback = CB2_InitDebugBattlePartyEditor;
             CreateMon(
               &gPlayerParty[0],
-              gUnknown_Debug_2023A76[0][0 * 5 + 0],
-              gUnknown_Debug_2023A76[0][0 * 5 + 1],
+              gDebugBattlePartyData[0][0 * 5 + 0],
+              gDebugBattlePartyData[0][0 * 5 + 1],
               USE_RANDOM_IVS,
               FALSE, 0, OT_ID_PLAYER_ID, 0);
             for (r5 = 0; r5 < MAX_MON_MOVES; r5++)
             {
-                SetMonData(&gPlayerParty[0], MON_DATA_MOVE1 + r5, &gUnknown_Debug_2023B02[0][0][r5]);
-                SetMonData(&gPlayerParty[0], MON_DATA_PP1 + r5, &gBattleMoves[gUnknown_Debug_2023B02[0][0][r5]].pp);
+                SetMonData(&gPlayerParty[0], MON_DATA_MOVE1 + r5, &gDebugBattlePartyMoves[0][0][r5]);
+                SetMonData(&gPlayerParty[0], MON_DATA_PP1 + r5, &gBattleMoves[gDebugBattlePartyMoves[0][0][r5]].pp);
             }
-            switch (gUnknown_Debug_2023A76[0][6 * 5 + 0])
+            switch (gDebugBattlePartyData[0][6 * 5 + 0])
             {
             case 1:
-                gCB2_AfterEvolution = debug_sub_80108B8;
-                EvolutionScene(&gPlayerParty[0], gUnknown_Debug_2023A76[0][1 * 5 + 0], 1, 0);
+                gCB2_AfterEvolution = CB2_InitDebugBattlePartyEditor;
+                EvolutionScene(&gPlayerParty[0], gDebugBattlePartyData[0][1 * 5 + 0], 1, 0);
                 break;
             case 2:
-                debug_sub_8012688();
+                InitDebugFlyingMonSpriteOffsetEditor();
                 break;
             }
         }
-        if (gUnknown_Debug_030043A0 == 1 && gUnknown_Debug_030043A4 == 6)
+        if (gDebugBattlePartyEditorColumn == 1 && gDebugBattlePartyEditorRow == 6)
         {
             // This is really weird
             r5 = (gSaveBlock2.optionsBattleSceneOff | (gSaveBlock2.optionsSound << 1));
@@ -1544,246 +1544,246 @@ void debug_sub_8010CAC(void)
         }
     }
     if (gMain.newKeysRaw == START_BUTTON)
-        debug_sub_801174C();
+        StartDebugBattleFromPartyEditor();
     if (gMain.newKeysRaw == DPAD_UP)
     {
-        debug_sub_80125E4();
-        if (gUnknown_Debug_030043A4 != 0)
-            gUnknown_Debug_030043A4--;
+        HideDebugBattlePartyCursor();
+        if (gDebugBattlePartyEditorRow != 0)
+            gDebugBattlePartyEditorRow--;
         else
-            gUnknown_Debug_030043A4 = 6;
-        debug_sub_8011E74();
-        debug_sub_80123D8(gUnknown_Debug_030043A4 * 5);
-        debug_sub_80125A0();
+            gDebugBattlePartyEditorRow = 6;
+        DrawAllDebugBattleMoves();
+        DrawDebugBattleAbilities(gDebugBattlePartyEditorRow * 5);
+        ShowDebugBattlePartyCursor();
     }
     if (gMain.newKeysRaw == DPAD_DOWN)
     {
-        debug_sub_80125E4();
-        if (gUnknown_Debug_030043A4 == 6)
-            gUnknown_Debug_030043A4 = 0;
+        HideDebugBattlePartyCursor();
+        if (gDebugBattlePartyEditorRow == 6)
+            gDebugBattlePartyEditorRow = 0;
         else
-            gUnknown_Debug_030043A4++;
-        debug_sub_8011E74();
-        debug_sub_80123D8(gUnknown_Debug_030043A4 * 5);
-        debug_sub_80125A0();
+            gDebugBattlePartyEditorRow++;
+        DrawAllDebugBattleMoves();
+        DrawDebugBattleAbilities(gDebugBattlePartyEditorRow * 5);
+        ShowDebugBattlePartyCursor();
     }
     if (gMain.newKeysRaw == DPAD_LEFT)
     {
-        debug_sub_80125E4();
-        if (gUnknown_Debug_030043A0 != 0)
+        HideDebugBattlePartyCursor();
+        if (gDebugBattlePartyEditorColumn != 0)
         {
-            gUnknown_Debug_030043A0--;
+            gDebugBattlePartyEditorColumn--;
         }
         else
         {
-            if (gUnknown_Debug_03004360 != 0)
+            if (gDebugBattlePartyEditorSide != 0)
             {
-                gUnknown_Debug_03004360 = 0;
-                gUnknown_Debug_030043A0 = 4;
+                gDebugBattlePartyEditorSide = 0;
+                gDebugBattlePartyEditorColumn = 4;
                 gBattle_BG1_X = 0;
-                debug_sub_8011E5C();
-                debug_sub_8011E74();
-                debug_sub_80123D8(gUnknown_Debug_030043A4 * 5);
+                DrawAllDebugBattlePartyFields();
+                DrawAllDebugBattleMoves();
+                DrawDebugBattleAbilities(gDebugBattlePartyEditorRow * 5);
             }
         }
-        debug_sub_80125A0();
+        ShowDebugBattlePartyCursor();
     }
     if (gMain.newKeysRaw == DPAD_RIGHT)
     {
-        debug_sub_80125E4();
-        if (gUnknown_Debug_030043A0 != 4)
+        HideDebugBattlePartyCursor();
+        if (gDebugBattlePartyEditorColumn != 4)
         {
-            gUnknown_Debug_030043A0++;
+            gDebugBattlePartyEditorColumn++;
         }
         else
         {
-            if (gUnknown_Debug_03004360 == 0)
+            if (gDebugBattlePartyEditorSide == 0)
             {
-                gUnknown_Debug_03004360 = 1;
-                gUnknown_Debug_030043A0 = 0;
+                gDebugBattlePartyEditorSide = 1;
+                gDebugBattlePartyEditorColumn = 0;
                 gBattle_BG1_X = 0x100;
-                debug_sub_8011E5C();
-                debug_sub_8011E74();
-                debug_sub_80123D8(gUnknown_Debug_030043A4 * 5);
+                DrawAllDebugBattlePartyFields();
+                DrawAllDebugBattleMoves();
+                DrawDebugBattleAbilities(gDebugBattlePartyEditorRow * 5);
             }
         }
-        debug_sub_80125A0();
+        ShowDebugBattlePartyCursor();
     }
     if (JOY_REPEAT(B_BUTTON))
     {
-        switch (gUnknown_Debug_030043A0 + gUnknown_Debug_030043A4 * 5)
+        switch (gDebugBattlePartyEditorColumn + gDebugBattlePartyEditorRow * 5)
         {
         case 31:
-            debug_sub_8010818();
-            debug_sub_8011E5C();
-            debug_sub_8011E74();
-            debug_sub_8012540();
+            ResetDebugBattlePartyData();
+            DrawAllDebugBattlePartyFields();
+            DrawAllDebugBattleMoves();
+            DrawDebugBattleModeValue();
             debug_ShowCurrentAnimAudioOptions();
-            debug_sub_80123D8(gUnknown_Debug_030043A4 * 5);
+            DrawDebugBattleAbilities(gDebugBattlePartyEditorRow * 5);
             break;
         case 32:
-            debug_sub_80132C8(31, gUnknown_Debug_2023A76, 0xEC);
-            debug_sub_8011E5C();
-            debug_sub_8011E74();
-            debug_sub_8012540();
+            ReadDebugDataFromFlash(31, gDebugBattlePartyData, 0xEC);
+            DrawAllDebugBattlePartyFields();
+            DrawAllDebugBattleMoves();
+            DrawDebugBattleModeValue();
             debug_ShowCurrentAnimAudioOptions();
-            debug_sub_80123D8(gUnknown_Debug_030043A4 * 5);
+            DrawDebugBattleAbilities(gDebugBattlePartyEditorRow * 5);
             break;
         case 33:
-            debug_sub_8013294(31, gUnknown_Debug_2023A76, 0xEC);
+            WriteDebugDataToFlash(31, gDebugBattlePartyData, 0xEC);
             break;
         case 34:
-            if (gUnknown_Debug_2023A76[0][6 * 5 + 4] != 0)
+            if (gDebugBattlePartyData[0][6 * 5 + 4] != 0)
             {
-                gUnknown_Debug_2023A76[0][6 * 5 + 4]--;
-                gUnknown_Debug_2023A76[1][6 * 5 + 4]--;
+                gDebugBattlePartyData[0][6 * 5 + 4]--;
+                gDebugBattlePartyData[1][6 * 5 + 4]--;
             }
             else
             {
-                gUnknown_Debug_2023A76[0][6 * 5 + 4] = 8;
-                gUnknown_Debug_2023A76[1][6 * 5 + 4] = 8;
+                gDebugBattlePartyData[0][6 * 5 + 4] = 8;
+                gDebugBattlePartyData[1][6 * 5 + 4] = 8;
             }
-            debug_sub_8012540();
+            DrawDebugBattleModeValue();
             break;
         case 30:
-            debug_sub_8010B80(0);
-            debug_sub_8011EA0(gUnknown_Debug_030043A0 + gUnknown_Debug_030043A4 * 5);
+            AdjustDebugBattleModeDigits(0);
+            DrawDebugBattlePartyField(gDebugBattlePartyEditorColumn + gDebugBattlePartyEditorRow * 5);
             break;
         default:
-            if (gUnknown_Debug_030043A0 == 4 && gUnknown_Debug_030043A4 < 6)
+            if (gDebugBattlePartyEditorColumn == 4 && gDebugBattlePartyEditorRow < 6)
             {
-                debug_sub_8010AAC(1);
+                SetDebugBattleMonGender(1);
             }
             else
             {
-                gUnknown_Debug_2023A76[gUnknown_Debug_03004360][gUnknown_Debug_030043A0 + gUnknown_Debug_030043A4 * 5]--;
-                if (gUnknown_Debug_2023A76[gUnknown_Debug_03004360][gUnknown_Debug_030043A0 + gUnknown_Debug_030043A4 * 5] < gUnknown_Debug_821F424[gUnknown_Debug_030043A4 * 5 + gUnknown_Debug_030043A0][4])
-                    gUnknown_Debug_2023A76[gUnknown_Debug_03004360][gUnknown_Debug_030043A0 + gUnknown_Debug_030043A4 * 5] = gUnknown_Debug_821F424[gUnknown_Debug_030043A4 * 5 + gUnknown_Debug_030043A0][3];
+                gDebugBattlePartyData[gDebugBattlePartyEditorSide][gDebugBattlePartyEditorColumn + gDebugBattlePartyEditorRow * 5]--;
+                if (gDebugBattlePartyData[gDebugBattlePartyEditorSide][gDebugBattlePartyEditorColumn + gDebugBattlePartyEditorRow * 5] < gUnknown_Debug_821F424[gDebugBattlePartyEditorRow * 5 + gDebugBattlePartyEditorColumn][4])
+                    gDebugBattlePartyData[gDebugBattlePartyEditorSide][gDebugBattlePartyEditorColumn + gDebugBattlePartyEditorRow * 5] = gUnknown_Debug_821F424[gDebugBattlePartyEditorRow * 5 + gDebugBattlePartyEditorColumn][3];
             }
-            if (gUnknown_Debug_030043A0 == 0)
+            if (gDebugBattlePartyEditorColumn == 0)
             {
-                debug_sub_8010AAC(0);
-                debug_sub_8011EA0(gUnknown_Debug_030043A4 * 5 + 4);
+                SetDebugBattleMonGender(0);
+                DrawDebugBattlePartyField(gDebugBattlePartyEditorRow * 5 + 4);
             }
-            debug_sub_8011EA0(gUnknown_Debug_030043A4 * 5 + gUnknown_Debug_030043A0);
-            debug_sub_80123D8(gUnknown_Debug_030043A4 * 5);
+            DrawDebugBattlePartyField(gDebugBattlePartyEditorRow * 5 + gDebugBattlePartyEditorColumn);
+            DrawDebugBattleAbilities(gDebugBattlePartyEditorRow * 5);
             break;
         }
     }
     if (JOY_REPEAT(A_BUTTON))
     {
-        switch (gUnknown_Debug_030043A0 + gUnknown_Debug_030043A4 * 5)
+        switch (gDebugBattlePartyEditorColumn + gDebugBattlePartyEditorRow * 5)
         {
         case 31:
-            debug_sub_8010818();
-            debug_sub_8011E5C();
-            debug_sub_8011E74();
-            debug_sub_8012540();
+            ResetDebugBattlePartyData();
+            DrawAllDebugBattlePartyFields();
+            DrawAllDebugBattleMoves();
+            DrawDebugBattleModeValue();
             debug_ShowCurrentAnimAudioOptions();
-            debug_sub_80123D8(gUnknown_Debug_030043A4 * 5);
+            DrawDebugBattleAbilities(gDebugBattlePartyEditorRow * 5);
             break;
         case 32:
-            debug_sub_80132C8(31, gUnknown_Debug_2023A76, 0xEC);
-            debug_sub_8011E5C();
-            debug_sub_8011E74();
-            debug_sub_8012540();
+            ReadDebugDataFromFlash(31, gDebugBattlePartyData, 0xEC);
+            DrawAllDebugBattlePartyFields();
+            DrawAllDebugBattleMoves();
+            DrawDebugBattleModeValue();
             debug_ShowCurrentAnimAudioOptions();
-            debug_sub_80123D8(gUnknown_Debug_030043A4 * 5);
+            DrawDebugBattleAbilities(gDebugBattlePartyEditorRow * 5);
             break;
         case 33:
-            debug_sub_8013294(31, gUnknown_Debug_2023A76, 0xEC);
+            WriteDebugDataToFlash(31, gDebugBattlePartyData, 0xEC);
             break;
         case 34:
-            if (gUnknown_Debug_2023A76[0][6 * 5 + 4] < 8)
+            if (gDebugBattlePartyData[0][6 * 5 + 4] < 8)
             {
-                gUnknown_Debug_2023A76[0][6 * 5 + 4]++;
-                gUnknown_Debug_2023A76[1][6 * 5 + 4]++;
+                gDebugBattlePartyData[0][6 * 5 + 4]++;
+                gDebugBattlePartyData[1][6 * 5 + 4]++;
             }
             else
             {
-                gUnknown_Debug_2023A76[0][6 * 5 + 4] = 0;
-                gUnknown_Debug_2023A76[1][6 * 5 + 4] = 0;
+                gDebugBattlePartyData[0][6 * 5 + 4] = 0;
+                gDebugBattlePartyData[1][6 * 5 + 4] = 0;
             }
-            debug_sub_8012540();
+            DrawDebugBattleModeValue();
             break;
         case 30:
-            debug_sub_8010B80(1);
-            debug_sub_8011EA0(gUnknown_Debug_030043A0 + gUnknown_Debug_030043A4 * 5);
+            AdjustDebugBattleModeDigits(1);
+            DrawDebugBattlePartyField(gDebugBattlePartyEditorColumn + gDebugBattlePartyEditorRow * 5);
             break;
         default:
-            if (gUnknown_Debug_030043A0 == 4 && gUnknown_Debug_030043A4 < 6)
+            if (gDebugBattlePartyEditorColumn == 4 && gDebugBattlePartyEditorRow < 6)
             {
-                debug_sub_8010AAC(1);
+                SetDebugBattleMonGender(1);
             }
             else
             {
-                gUnknown_Debug_2023A76[gUnknown_Debug_03004360][gUnknown_Debug_030043A0 + gUnknown_Debug_030043A4 * 5]++;
-                if (gUnknown_Debug_2023A76[gUnknown_Debug_03004360][gUnknown_Debug_030043A4 * 5 + gUnknown_Debug_030043A0] > gUnknown_Debug_821F424[gUnknown_Debug_030043A4 * 5 + gUnknown_Debug_030043A0][3])
-                    gUnknown_Debug_2023A76[gUnknown_Debug_03004360][gUnknown_Debug_030043A4 * 5 + gUnknown_Debug_030043A0] = gUnknown_Debug_821F424[gUnknown_Debug_030043A4 * 5 + gUnknown_Debug_030043A0][4];
+                gDebugBattlePartyData[gDebugBattlePartyEditorSide][gDebugBattlePartyEditorColumn + gDebugBattlePartyEditorRow * 5]++;
+                if (gDebugBattlePartyData[gDebugBattlePartyEditorSide][gDebugBattlePartyEditorRow * 5 + gDebugBattlePartyEditorColumn] > gUnknown_Debug_821F424[gDebugBattlePartyEditorRow * 5 + gDebugBattlePartyEditorColumn][3])
+                    gDebugBattlePartyData[gDebugBattlePartyEditorSide][gDebugBattlePartyEditorRow * 5 + gDebugBattlePartyEditorColumn] = gUnknown_Debug_821F424[gDebugBattlePartyEditorRow * 5 + gDebugBattlePartyEditorColumn][4];
             }
-            if (gUnknown_Debug_030043A0 == 0)
+            if (gDebugBattlePartyEditorColumn == 0)
             {
-                debug_sub_8010AAC(0);
-                debug_sub_8011EA0(gUnknown_Debug_030043A4 * 5 + 4);
+                SetDebugBattleMonGender(0);
+                DrawDebugBattlePartyField(gDebugBattlePartyEditorRow * 5 + 4);
             }
-            debug_sub_8011EA0(gUnknown_Debug_030043A0 + gUnknown_Debug_030043A4 * 5);
-            debug_sub_80123D8(gUnknown_Debug_030043A4 * 5);
+            DrawDebugBattlePartyField(gDebugBattlePartyEditorColumn + gDebugBattlePartyEditorRow * 5);
+            DrawDebugBattleAbilities(gDebugBattlePartyEditorRow * 5);
             break;
         }
     }
     if (JOY_REPEAT(L_BUTTON))
     {
-        if (gUnknown_Debug_030043A0 == 4 && gUnknown_Debug_030043A4 < 6)
+        if (gDebugBattlePartyEditorColumn == 4 && gDebugBattlePartyEditorRow < 6)
         {
-            debug_sub_8010AAC(1);
+            SetDebugBattleMonGender(1);
         }
         else
         {
-            if (gUnknown_Debug_030043A4 * 5 + gUnknown_Debug_030043A0 == 30)
+            if (gDebugBattlePartyEditorRow * 5 + gDebugBattlePartyEditorColumn == 30)
             {
-                debug_sub_8010B80(2);
+                AdjustDebugBattleModeDigits(2);
             }
             else
             {
-                gUnknown_Debug_2023A76[gUnknown_Debug_03004360][gUnknown_Debug_030043A4 * 5 + gUnknown_Debug_030043A0] -= 10;
-                while (gUnknown_Debug_2023A76[gUnknown_Debug_03004360][gUnknown_Debug_030043A4 * 5 + gUnknown_Debug_030043A0] < gUnknown_Debug_821F424[gUnknown_Debug_030043A4 * 5 + gUnknown_Debug_030043A0][4])
-                    gUnknown_Debug_2023A76[gUnknown_Debug_03004360][gUnknown_Debug_030043A4 * 5 + gUnknown_Debug_030043A0] += gUnknown_Debug_821F424[gUnknown_Debug_030043A4 * 5 + gUnknown_Debug_030043A0][3];
+                gDebugBattlePartyData[gDebugBattlePartyEditorSide][gDebugBattlePartyEditorRow * 5 + gDebugBattlePartyEditorColumn] -= 10;
+                while (gDebugBattlePartyData[gDebugBattlePartyEditorSide][gDebugBattlePartyEditorRow * 5 + gDebugBattlePartyEditorColumn] < gUnknown_Debug_821F424[gDebugBattlePartyEditorRow * 5 + gDebugBattlePartyEditorColumn][4])
+                    gDebugBattlePartyData[gDebugBattlePartyEditorSide][gDebugBattlePartyEditorRow * 5 + gDebugBattlePartyEditorColumn] += gUnknown_Debug_821F424[gDebugBattlePartyEditorRow * 5 + gDebugBattlePartyEditorColumn][3];
             }
         }
-        if (gUnknown_Debug_030043A0 == 0)
+        if (gDebugBattlePartyEditorColumn == 0)
         {
-            debug_sub_8010AAC(0);
-            debug_sub_8011EA0(gUnknown_Debug_030043A4 * 5 + 4);
+            SetDebugBattleMonGender(0);
+            DrawDebugBattlePartyField(gDebugBattlePartyEditorRow * 5 + 4);
         }
-        debug_sub_8011EA0(gUnknown_Debug_030043A4 * 5 + gUnknown_Debug_030043A0);
-        debug_sub_80123D8(gUnknown_Debug_030043A4 * 5);
+        DrawDebugBattlePartyField(gDebugBattlePartyEditorRow * 5 + gDebugBattlePartyEditorColumn);
+        DrawDebugBattleAbilities(gDebugBattlePartyEditorRow * 5);
     }
     if (JOY_REPEAT(R_BUTTON))
     {
-        if (gUnknown_Debug_030043A0 == 4 && gUnknown_Debug_030043A4 < 6)
+        if (gDebugBattlePartyEditorColumn == 4 && gDebugBattlePartyEditorRow < 6)
         {
-            debug_sub_8010AAC(1);
+            SetDebugBattleMonGender(1);
         }
         else
         {
-            if (gUnknown_Debug_030043A4 * 5 + gUnknown_Debug_030043A0 == 30)
+            if (gDebugBattlePartyEditorRow * 5 + gDebugBattlePartyEditorColumn == 30)
             {
-                debug_sub_8010B80(3);
+                AdjustDebugBattleModeDigits(3);
             }
             else
             {
-                gUnknown_Debug_2023A76[gUnknown_Debug_03004360][gUnknown_Debug_030043A4 * 5 + gUnknown_Debug_030043A0] += 10;
-                while (gUnknown_Debug_2023A76[gUnknown_Debug_03004360][gUnknown_Debug_030043A4 * 5 + gUnknown_Debug_030043A0] > gUnknown_Debug_821F424[gUnknown_Debug_030043A4 * 5 + gUnknown_Debug_030043A0][3])
-                    gUnknown_Debug_2023A76[gUnknown_Debug_03004360][gUnknown_Debug_030043A4 * 5 + gUnknown_Debug_030043A0] -= gUnknown_Debug_821F424[gUnknown_Debug_030043A4 * 5 + gUnknown_Debug_030043A0][3];
+                gDebugBattlePartyData[gDebugBattlePartyEditorSide][gDebugBattlePartyEditorRow * 5 + gDebugBattlePartyEditorColumn] += 10;
+                while (gDebugBattlePartyData[gDebugBattlePartyEditorSide][gDebugBattlePartyEditorRow * 5 + gDebugBattlePartyEditorColumn] > gUnknown_Debug_821F424[gDebugBattlePartyEditorRow * 5 + gDebugBattlePartyEditorColumn][3])
+                    gDebugBattlePartyData[gDebugBattlePartyEditorSide][gDebugBattlePartyEditorRow * 5 + gDebugBattlePartyEditorColumn] -= gUnknown_Debug_821F424[gDebugBattlePartyEditorRow * 5 + gDebugBattlePartyEditorColumn][3];
             }
         }
-        if (gUnknown_Debug_030043A0 == 0)
+        if (gDebugBattlePartyEditorColumn == 0)
         {
-            debug_sub_8010AAC(0);
-            debug_sub_8011EA0(gUnknown_Debug_030043A4 * 5 + 4);
+            SetDebugBattleMonGender(0);
+            DrawDebugBattlePartyField(gDebugBattlePartyEditorRow * 5 + 4);
         }
-        debug_sub_8011EA0(gUnknown_Debug_030043A4 * 5 + gUnknown_Debug_030043A0);
-        debug_sub_80123D8(gUnknown_Debug_030043A4 * 5);
+        DrawDebugBattlePartyField(gDebugBattlePartyEditorRow * 5 + gDebugBattlePartyEditorColumn);
+        DrawDebugBattleAbilities(gDebugBattlePartyEditorRow * 5);
     }
     AnimateSprites();
     BuildOamBuffer();
@@ -1791,58 +1791,58 @@ void debug_sub_8010CAC(void)
 
 extern u16 gUnknown_Debug_821F564[][5];
 
-void debug_sub_8011498(void)
+void CB2_DebugBattleMoveEditor(void)
 {
-	u8 r9 = gUnknown_Debug_030043A0 + gUnknown_Debug_030043A4 * 5;
+	u8 fieldIndex = gDebugBattlePartyEditorColumn + gDebugBattlePartyEditorRow * 5;
 
 	if (gMain.heldKeysRaw == (L_BUTTON | SELECT_BUTTON))
 		DoSoftReset();
 	if (gMain.newKeysRaw == SELECT_BUTTON)
 	{
-		debug_sub_8012658();
-		SetMainCallback2(debug_sub_8010CAC);
+		HideDebugBattleMoveCursor();
+		SetMainCallback2(CB2_DebugBattlePartyEditor);
 	}
 	if (gMain.newKeysRaw == START_BUTTON)
-		debug_sub_801174C();
+		StartDebugBattleFromPartyEditor();
 	if (gMain.newKeysRaw == DPAD_UP || gMain.newKeysRaw == DPAD_DOWN)
 	{
-		debug_sub_8012658();
-		gUnknown_Debug_030043A8 ^= 2;
-		debug_sub_8012628();
+		HideDebugBattleMoveCursor();
+		gDebugBattlePartyEditorMoveSlot ^= 2;
+		ShowDebugBattleMoveCursor();
 	}
 	if (gMain.newKeysRaw == DPAD_LEFT || gMain.newKeysRaw == DPAD_RIGHT)
 	{
-		debug_sub_8012658();
-		gUnknown_Debug_030043A8 ^= 1;
-		debug_sub_8012628();
+		HideDebugBattleMoveCursor();
+		gDebugBattlePartyEditorMoveSlot ^= 1;
+		ShowDebugBattleMoveCursor();
 	}
 	if (JOY_REPEAT(B_BUTTON))
 	{
-		gUnknown_Debug_2023B02[gUnknown_Debug_03004360][r9 / 5][gUnknown_Debug_030043A8]--;
-		if (gUnknown_Debug_2023B02[gUnknown_Debug_03004360][r9 / 5][gUnknown_Debug_030043A8] < gUnknown_Debug_821F564[gUnknown_Debug_030043A8][4])
-			gUnknown_Debug_2023B02[gUnknown_Debug_03004360][r9 / 5][gUnknown_Debug_030043A8] = gUnknown_Debug_821F564[gUnknown_Debug_030043A8][3];
-		debug_sub_8012294();
+		gDebugBattlePartyMoves[gDebugBattlePartyEditorSide][fieldIndex / 5][gDebugBattlePartyEditorMoveSlot]--;
+		if (gDebugBattlePartyMoves[gDebugBattlePartyEditorSide][fieldIndex / 5][gDebugBattlePartyEditorMoveSlot] < gUnknown_Debug_821F564[gDebugBattlePartyEditorMoveSlot][4])
+			gDebugBattlePartyMoves[gDebugBattlePartyEditorSide][fieldIndex / 5][gDebugBattlePartyEditorMoveSlot] = gUnknown_Debug_821F564[gDebugBattlePartyEditorMoveSlot][3];
+		DrawDebugBattleMove();
 	}
 	if (JOY_REPEAT(A_BUTTON))
 	{
-		gUnknown_Debug_2023B02[gUnknown_Debug_03004360][r9 / 5][gUnknown_Debug_030043A8]++;
-		if (gUnknown_Debug_2023B02[gUnknown_Debug_03004360][r9 / 5][gUnknown_Debug_030043A8] > gUnknown_Debug_821F564[gUnknown_Debug_030043A8][3])
-			gUnknown_Debug_2023B02[gUnknown_Debug_03004360][r9 / 5][gUnknown_Debug_030043A8] = gUnknown_Debug_821F564[gUnknown_Debug_030043A8][4];
-		debug_sub_8012294();
+		gDebugBattlePartyMoves[gDebugBattlePartyEditorSide][fieldIndex / 5][gDebugBattlePartyEditorMoveSlot]++;
+		if (gDebugBattlePartyMoves[gDebugBattlePartyEditorSide][fieldIndex / 5][gDebugBattlePartyEditorMoveSlot] > gUnknown_Debug_821F564[gDebugBattlePartyEditorMoveSlot][3])
+			gDebugBattlePartyMoves[gDebugBattlePartyEditorSide][fieldIndex / 5][gDebugBattlePartyEditorMoveSlot] = gUnknown_Debug_821F564[gDebugBattlePartyEditorMoveSlot][4];
+		DrawDebugBattleMove();
 	}
 	if (JOY_REPEAT(L_BUTTON))
 	{
-		gUnknown_Debug_2023B02[gUnknown_Debug_03004360][r9 / 5][gUnknown_Debug_030043A8] -= 10;
-		while (gUnknown_Debug_2023B02[gUnknown_Debug_03004360][r9 / 5][gUnknown_Debug_030043A8] < gUnknown_Debug_821F564[gUnknown_Debug_030043A8][4])
-			gUnknown_Debug_2023B02[gUnknown_Debug_03004360][r9 / 5][gUnknown_Debug_030043A8] += gUnknown_Debug_821F564[gUnknown_Debug_030043A8][3];
-		debug_sub_8012294();
+		gDebugBattlePartyMoves[gDebugBattlePartyEditorSide][fieldIndex / 5][gDebugBattlePartyEditorMoveSlot] -= 10;
+		while (gDebugBattlePartyMoves[gDebugBattlePartyEditorSide][fieldIndex / 5][gDebugBattlePartyEditorMoveSlot] < gUnknown_Debug_821F564[gDebugBattlePartyEditorMoveSlot][4])
+			gDebugBattlePartyMoves[gDebugBattlePartyEditorSide][fieldIndex / 5][gDebugBattlePartyEditorMoveSlot] += gUnknown_Debug_821F564[gDebugBattlePartyEditorMoveSlot][3];
+		DrawDebugBattleMove();
 	}
 	if (JOY_REPEAT(R_BUTTON))
 	{
-		gUnknown_Debug_2023B02[gUnknown_Debug_03004360][r9 / 5][gUnknown_Debug_030043A8] += 10;
-		while (gUnknown_Debug_2023B02[gUnknown_Debug_03004360][r9 / 5][gUnknown_Debug_030043A8] > gUnknown_Debug_821F564[gUnknown_Debug_030043A8][3])
-			gUnknown_Debug_2023B02[gUnknown_Debug_03004360][r9 / 5][gUnknown_Debug_030043A8] -= gUnknown_Debug_821F564[gUnknown_Debug_030043A8][3];
-		debug_sub_8012294();
+		gDebugBattlePartyMoves[gDebugBattlePartyEditorSide][fieldIndex / 5][gDebugBattlePartyEditorMoveSlot] += 10;
+		while (gDebugBattlePartyMoves[gDebugBattlePartyEditorSide][fieldIndex / 5][gDebugBattlePartyEditorMoveSlot] > gUnknown_Debug_821F564[gDebugBattlePartyEditorMoveSlot][3])
+			gDebugBattlePartyMoves[gDebugBattlePartyEditorSide][fieldIndex / 5][gDebugBattlePartyEditorMoveSlot] -= gUnknown_Debug_821F564[gDebugBattlePartyEditorMoveSlot][3];
+		DrawDebugBattleMove();
 	}
 	AnimateSprites();
 	BuildOamBuffer();
@@ -1857,13 +1857,13 @@ extern u8 gUnknown_020297ED;
 
 extern void CB2_InitDebugBattleTransition(void);
 
-void debug_sub_801174C(void)
+void StartDebugBattleFromPartyEditor(void)
 {
-	u8 r9 = 0;
+	u8 unownLetter = 0;
 	u8 r6;
 	s32 i;
 	s32 spC;
-	u16 sp10;
+	u16 ballItemIndex;
 
 	gUnknown_020297ED = 1;
 	r6 = Random() % 4;
@@ -1871,7 +1871,7 @@ void debug_sub_801174C(void)
 	gSaveBlock2.playerGender = r6 >> 1;
 	ZeroPlayerPartyMons();
 	ZeroEnemyPartyMons();
-	i = gUnknown_Debug_2023A76[0][30];
+	i = gDebugBattlePartyData[0][30];
 	spC = 0;
 	if (i >= 10)
 	{
@@ -1883,19 +1883,19 @@ void debug_sub_801174C(void)
 		}
 	}
 	gBattleTypeFlags = gUnknown_Debug_821F598[i - 1];
-	gUnknown_02023A14_50 = 8;
+	gDebugBattleFlags = 8;
 	gBattleEnvironment = spC;
 	if (gBattleTypeFlags & BATTLE_TYPE_SAFARI)
 		EnterSafariMode();
-	if (gUnknown_Debug_2023A76[0][30] >= 2 && gUnknown_Debug_2023A76[0][30] <= 4)
+	if (gDebugBattlePartyData[0][30] >= 2 && gDebugBattlePartyData[0][30] <= 4)
 		gTrainerBattleOpponent_A = (Random() & 7) + 1;
 
 	gPlayerPartyCount = 0;
 	for (i = 0; i < 30; i += 5)
 	{
-		if (gUnknown_Debug_2023A76[0][i] != 0)
+		if (gDebugBattlePartyData[0][i] != 0)
 		{
-			switch (gUnknown_Debug_2023A76[0][i + 4])
+			switch (gDebugBattlePartyData[0][i + 4])
 			{
 			case 0:
 			case 2:
@@ -1909,35 +1909,35 @@ void debug_sub_801174C(void)
 				r6 = MON_GENDERLESS;
 				break;
 			}
-			if (gUnknown_Debug_2023A76[0][i] == SPECIES_UNOWN && i + 5 < 30)
-				r9 = gUnknown_Debug_2023A76[0][i + 7];
+			if (gDebugBattlePartyData[0][i] == SPECIES_UNOWN && i + 5 < 30)
+				unownLetter = gDebugBattlePartyData[0][i + 7];
 			else
-				r9 = 0;
+				unownLetter = 0;
 			CreateMonWithGenderNatureLetter(
 				&gEnemyParty[i / 5],
-				gUnknown_Debug_2023A76[0][i],
-				gUnknown_Debug_2023A76[0][i + 1],
+				gDebugBattlePartyData[0][i],
+				gDebugBattlePartyData[0][i + 1],
 				0,
 				r6,
 				0,
-				r9);
+				unownLetter);
 		}
-		SetMonData(&gEnemyParty[i / 5], MON_DATA_HELD_ITEM, &gUnknown_Debug_2023A76[0][i + 2]);
-		sp10 = gUnknown_Debug_2023A76[0][i + 2] - 1;
-		if (sp10 <= 11)
-			SetMonData(&gEnemyParty[i / 5], MON_DATA_POKEBALL, &gUnknown_Debug_2023A76[0][i + 2]);
-		if (gUnknown_Debug_2023A76[0][i + 3] != 0 && gUnknown_Debug_2023A76[0][i + 3] != 3)
+		SetMonData(&gEnemyParty[i / 5], MON_DATA_HELD_ITEM, &gDebugBattlePartyData[0][i + 2]);
+		ballItemIndex = gDebugBattlePartyData[0][i + 2] - 1;
+		if (ballItemIndex <= 11)
+			SetMonData(&gEnemyParty[i / 5], MON_DATA_POKEBALL, &gDebugBattlePartyData[0][i + 2]);
+		if (gDebugBattlePartyData[0][i + 3] != 0 && gDebugBattlePartyData[0][i + 3] != 3)
 		{
-			if (gUnknown_Debug_2023A76[0][i + 3] <= 2)
-				spC = gUnknown_Debug_2023A76[0][i + 3] - 1;
+			if (gDebugBattlePartyData[0][i + 3] <= 2)
+				spC = gDebugBattlePartyData[0][i + 3] - 1;
 			else
-				spC = gUnknown_Debug_2023A76[0][i + 3] - 4;
+				spC = gDebugBattlePartyData[0][i + 3] - 4;
 			SetMonData(&gEnemyParty[i / 5], MON_DATA_ABILITY_NUM, &spC);
 		}
 
-		if (gUnknown_Debug_2023A76[1][i] != 0)
+		if (gDebugBattlePartyData[1][i] != 0)
 		{
-			switch (gUnknown_Debug_2023A76[1][i + 4])
+			switch (gDebugBattlePartyData[1][i + 4])
 			{
 			case 0:
 			case 2:
@@ -1951,36 +1951,36 @@ void debug_sub_801174C(void)
 				r6 = MON_GENDERLESS;
 				break;
 			}
-			if (gUnknown_Debug_2023A76[1][i] == SPECIES_UNOWN && i + 5 < 30)
-				r9 = gUnknown_Debug_2023A76[1][i + 7];
+			if (gDebugBattlePartyData[1][i] == SPECIES_UNOWN && i + 5 < 30)
+				unownLetter = gDebugBattlePartyData[1][i + 7];
 			else
-				r9 = 0;
+				unownLetter = 0;
 			CreateMonWithGenderNatureLetter(
 				&gPlayerParty[i / 5],
-				gUnknown_Debug_2023A76[1][i],
-				gUnknown_Debug_2023A76[1][i + 1],
+				gDebugBattlePartyData[1][i],
+				gDebugBattlePartyData[1][i + 1],
 				0,
 				r6,
 				0,
-				r9);
+				unownLetter);
 			gPlayerPartyCount++;
 		}
-		SetMonData(&gPlayerParty[i / 5], MON_DATA_HELD_ITEM, &gUnknown_Debug_2023A76[1][i + 2]);
-		sp10 = gUnknown_Debug_2023A76[0][i + 2] - 1;
-		if (sp10 <= 11)
-			SetMonData(&gPlayerParty[i / 5], MON_DATA_POKEBALL, &gUnknown_Debug_2023A76[1][i + 2]);
-		if (gUnknown_Debug_2023A76[1][i + 3] != 0 && gUnknown_Debug_2023A76[1][i + 3] != 3)
+		SetMonData(&gPlayerParty[i / 5], MON_DATA_HELD_ITEM, &gDebugBattlePartyData[1][i + 2]);
+		ballItemIndex = gDebugBattlePartyData[0][i + 2] - 1;
+		if (ballItemIndex <= 11)
+			SetMonData(&gPlayerParty[i / 5], MON_DATA_POKEBALL, &gDebugBattlePartyData[1][i + 2]);
+		if (gDebugBattlePartyData[1][i + 3] != 0 && gDebugBattlePartyData[1][i + 3] != 3)
 		{
-			if (gUnknown_Debug_2023A76[1][i + 3] <= 2)
-				spC = gUnknown_Debug_2023A76[1][i + 3] - 1;
+			if (gDebugBattlePartyData[1][i + 3] <= 2)
+				spC = gDebugBattlePartyData[1][i + 3] - 1;
 			else
-				spC = gUnknown_Debug_2023A76[1][i + 3] - 4;
+				spC = gDebugBattlePartyData[1][i + 3] - 4;
 			SetMonData(&gPlayerParty[i / 5], MON_DATA_ABILITY_NUM, &spC);
 		}
-		if (gUnknown_Debug_2023A76[1][i + 3] > 2)
+		if (gDebugBattlePartyData[1][i + 3] > 2)
 		{
 			SetMonData(&gPlayerParty[i / 5], MON_DATA_OT_NAME, Str_821F649);
-			gUnknown_02023A14_50 |= 0x40;
+			gDebugBattleFlags |= 0x40;
 		}
 	}
 
@@ -1988,48 +1988,48 @@ void debug_sub_801174C(void)
     {
         for (i = 0; i < MAX_MON_MOVES; i++)
         {
-            SetMonData(&gEnemyParty[spC], MON_DATA_MOVE1 + i, &gUnknown_Debug_2023B02[0][spC][i]);
-            SetMonData(&gEnemyParty[spC], MON_DATA_PP1 + i, &gBattleMoves[gUnknown_Debug_2023B02[0][spC][i]].pp);
-            SetMonData(&gPlayerParty[spC], MON_DATA_MOVE1 + i, &gUnknown_Debug_2023B02[1][spC][i]);
-            SetMonData(&gPlayerParty[spC], MON_DATA_PP1 + i, &gBattleMoves[gUnknown_Debug_2023B02[1][spC][i]].pp);
+            SetMonData(&gEnemyParty[spC], MON_DATA_MOVE1 + i, &gDebugBattlePartyMoves[0][spC][i]);
+            SetMonData(&gEnemyParty[spC], MON_DATA_PP1 + i, &gBattleMoves[gDebugBattlePartyMoves[0][spC][i]].pp);
+            SetMonData(&gPlayerParty[spC], MON_DATA_MOVE1 + i, &gDebugBattlePartyMoves[1][spC][i]);
+            SetMonData(&gPlayerParty[spC], MON_DATA_PP1 + i, &gBattleMoves[gDebugBattlePartyMoves[1][spC][i]].pp);
         }
     }
 
-    if (gUnknown_Debug_2023A76[0][0x22] == 8)
+    if (gDebugBattlePartyData[0][0x22] == 8)
     {
-        gUnknown_02023A14_50 |= 0x80;
+        gDebugBattleFlags |= 0x80;
         PlayBattleBGM();
     }
-    else if (gUnknown_Debug_2023A76[0][0x22] == 7)
+    else if (gDebugBattlePartyData[0][0x22] == 7)
     {
-        gUnknown_02023A14_50 |= 0x20;
+        gDebugBattleFlags |= 0x20;
         PlayBattleBGM();
     }
-    else if (gUnknown_Debug_2023A76[0][0x22] == 6)
+    else if (gDebugBattlePartyData[0][0x22] == 6)
     {
-        gUnknown_02023A14_50 |= 0x10;
-        if (gUnknown_Debug_2023A76[0][2] > 5)
-            gBattleStruct->unk160A3 = gUnknown_Debug_2023A76[0][2] - 2;
+        gDebugBattleFlags |= 0x10;
+        if (gDebugBattlePartyData[0][2] > 5)
+            gBattleStruct->unk160A3 = gDebugBattlePartyData[0][2] - 2;
         else
-            gBattleStruct->unk160A3 = gUnknown_Debug_2023A76[0][2];
+            gBattleStruct->unk160A3 = gDebugBattlePartyData[0][2];
         PlayBattleBGM();
     }
-    else if (gUnknown_Debug_2023A76[0][0x22] == 5)
+    else if (gDebugBattlePartyData[0][0x22] == 5)
     {
-        gUnknown_02023A14_50 |= 0x21;
+        gDebugBattleFlags |= 0x21;
         PlayBattleBGM();
     }
     else
     {
-        if (!(gUnknown_Debug_2023A76[0][0x22] & 1))
+        if (!(gDebugBattlePartyData[0][0x22] & 1))
             PlayBattleBGM();
-        if (gUnknown_Debug_2023A76[0][0x22] & 2)
-            gUnknown_02023A14_50 |= 4;
-        if (gUnknown_Debug_2023A76[0][0x22] & 4)
-            gUnknown_02023A14_50 |= 6;
+        if (gDebugBattlePartyData[0][0x22] & 2)
+            gDebugBattleFlags |= 4;
+        if (gDebugBattlePartyData[0][0x22] & 4)
+            gDebugBattleFlags |= 6;
     }
 
-    gMain.savedCallback = debug_sub_80108B8;
+    gMain.savedCallback = CB2_InitDebugBattlePartyEditor;
     SetMainCallback2(CB2_InitDebugBattleTransition);
 
     ClearBag();
@@ -2067,7 +2067,7 @@ void debug_sub_801174C(void)
         AddPokeblock(&gUnknown_Debug_821F5AC[i]);
 }
 
-void debug_sub_8011D40(void)
+void VBlankCB_DebugBattlePartyEditor(void)
 {
     DmaCopy16(3, gSharedMem, (void *)(BG_SCREEN_ADDR(8)), 2 * BG_SCREEN_SIZE);
     REG_BG0HOFS = gBattle_BG0_X;
@@ -2082,11 +2082,11 @@ void debug_sub_8011D40(void)
     ProcessSpriteCopyRequests();
 }
 
-void debug_nullsub_45()
+void HBlankCB_DebugFlyingMonSpriteOffsetEditorDummy()
 {
 }
 
-void debug_sub_8011DD4(void)
+void VBlankCB_DebugFlyingMonSpriteOffsetEditor(void)
 {
     REG_BG0CNT = BGCNT_PRIORITY(3) | BGCNT_CHARBASE(0) | BGCNT_16COLOR | BGCNT_SCREENBASE(24) | BGCNT_TXT256x512;
 
@@ -2108,33 +2108,33 @@ void debug_sub_8011DD4(void)
     ScanlineEffect_InitHBlankDmaTransfer();
 }
 
-void debug_sub_8011E5C(void)
+void DrawAllDebugBattlePartyFields(void)
 {
     s32 i;
 
     for (i = 0; i < 31; i++)
-        debug_sub_8011EA0(i);
+        DrawDebugBattlePartyField(i);
 }
 
-extern u8 gUnknown_Debug_030043A8;
+extern u8 gDebugBattlePartyEditorMoveSlot;
 
-void debug_sub_8011E74(void)
+void DrawAllDebugBattleMoves(void)
 {
-    u8 r5 = gUnknown_Debug_030043A8;
+    u8 savedMoveSlot = gDebugBattlePartyEditorMoveSlot;
 
-    for (gUnknown_Debug_030043A8 = 0; gUnknown_Debug_030043A8 < MAX_MON_MOVES; gUnknown_Debug_030043A8++)
-        debug_sub_8012294();
+    for (gDebugBattlePartyEditorMoveSlot = 0; gDebugBattlePartyEditorMoveSlot < MAX_MON_MOVES; gDebugBattlePartyEditorMoveSlot++)
+        DrawDebugBattleMove();
 
-    gUnknown_Debug_030043A8 = r5;
+    gDebugBattlePartyEditorMoveSlot = savedMoveSlot;
 }
 
 extern const u8 Str_821F624[];
 
-void debug_sub_8011EA0(u8 a)
+void DrawDebugBattlePartyField(u8 fieldIndex)
 {
     u32 length;
 
-    switch (a)
+    switch (fieldIndex)
     {
     case 0:
     case 5:
@@ -2144,37 +2144,37 @@ void debug_sub_8011EA0(u8 a)
     case 25:
 // TODO: check other revisions
 #if (ENGLISH && REVISION == 0)
-        debug_sub_8010A7C(0, 8);
+        FillDebugBattleTextBuffer(0, 8);
 #else
-        debug_sub_8010A7C(0, 20);
+        FillDebugBattleTextBuffer(0, 20);
 #endif
         Text_InitWindow(
-            &gUnknown_Debug_03004370,
+            &gDebugBattlePartyEditorWindow,
             gBattleTextBuff1,
-            gUnknown_Debug_821F424[a][0],
-            gUnknown_Debug_821F424[a][1],
-            gUnknown_Debug_821F424[a][2]);
-        Text_PrintWindowToEnd(&gUnknown_Debug_03004370);
-        ConvertIntToDecimalStringN(gBattleTextBuff1, gUnknown_Debug_2023A76[gUnknown_Debug_03004360][a], STR_CONV_MODE_LEADING_ZEROS, 3);
+            gUnknown_Debug_821F424[fieldIndex][0],
+            gUnknown_Debug_821F424[fieldIndex][1],
+            gUnknown_Debug_821F424[fieldIndex][2]);
+        Text_PrintWindowToEnd(&gDebugBattlePartyEditorWindow);
+        ConvertIntToDecimalStringN(gBattleTextBuff1, gDebugBattlePartyData[gDebugBattlePartyEditorSide][fieldIndex], STR_CONV_MODE_LEADING_ZEROS, 3);
 // TODO: check other revisions
 #if !(ENGLISH && REVISION == 0)
         Text_InitWindow(
-            &gUnknown_Debug_03004370,
+            &gDebugBattlePartyEditorWindow,
             gBattleTextBuff1,
             422,
-            gUnknown_Debug_03004360 * 32 + 25,
+            gDebugBattlePartyEditorSide * 32 + 25,
             0);
-        Text_PrintWindowToEnd(&gUnknown_Debug_03004370);
+        Text_PrintWindowToEnd(&gDebugBattlePartyEditorWindow);
         gBattleTextBuff1[0] = B_BUFF_EOS;
 #endif
-        StringAppend(gBattleTextBuff1, gSpeciesNames[gUnknown_Debug_2023A76[gUnknown_Debug_03004360][a]]);
+        StringAppend(gBattleTextBuff1, gSpeciesNames[gDebugBattlePartyData[gDebugBattlePartyEditorSide][fieldIndex]]);
         Text_InitWindow(
-            &gUnknown_Debug_03004370,
+            &gDebugBattlePartyEditorWindow,
             gBattleTextBuff1,
-            gUnknown_Debug_821F424[a][0],
-            gUnknown_Debug_821F424[a][1],
-            gUnknown_Debug_821F424[a][2]);
-        Text_PrintWindowToEnd(&gUnknown_Debug_03004370);
+            gUnknown_Debug_821F424[fieldIndex][0],
+            gUnknown_Debug_821F424[fieldIndex][1],
+            gUnknown_Debug_821F424[fieldIndex][2]);
+        Text_PrintWindowToEnd(&gDebugBattlePartyEditorWindow);
         break;
     case 1:
     case 6:
@@ -2183,14 +2183,14 @@ void debug_sub_8011EA0(u8 a)
     case 21:
     case 26:
     case 30:
-        ConvertIntToDecimalStringN(gBattleTextBuff1, gUnknown_Debug_2023A76[gUnknown_Debug_03004360][a], STR_CONV_MODE_LEADING_ZEROS, 3);
+        ConvertIntToDecimalStringN(gBattleTextBuff1, gDebugBattlePartyData[gDebugBattlePartyEditorSide][fieldIndex], STR_CONV_MODE_LEADING_ZEROS, 3);
         Text_InitWindow(
-            &gUnknown_Debug_03004370,
+            &gDebugBattlePartyEditorWindow,
             gBattleTextBuff1,
-            gUnknown_Debug_821F424[a][0],
-            gUnknown_Debug_821F424[a][1],
-            gUnknown_Debug_821F424[a][2]);
-        Text_PrintWindowToEnd(&gUnknown_Debug_03004370);
+            gUnknown_Debug_821F424[fieldIndex][0],
+            gUnknown_Debug_821F424[fieldIndex][1],
+            gUnknown_Debug_821F424[fieldIndex][2]);
+        Text_PrintWindowToEnd(&gDebugBattlePartyEditorWindow);
         break;
     case 2:
     case 7:
@@ -2200,40 +2200,40 @@ void debug_sub_8011EA0(u8 a)
     case 27:
 // TODO: check other revisions
 #if (ENGLISH && REVISION == 0)
-        debug_sub_8010A7C(0, 11);
+        FillDebugBattleTextBuffer(0, 11);
 #else
-        debug_sub_8010A7C(0, 24);
+        FillDebugBattleTextBuffer(0, 24);
 #endif
         Text_InitWindow(
-            &gUnknown_Debug_03004370,
+            &gDebugBattlePartyEditorWindow,
             gBattleTextBuff1,
-            gUnknown_Debug_821F424[a][0],
-            gUnknown_Debug_821F424[a][1],
-            gUnknown_Debug_821F424[a][2]);
-        Text_PrintWindowToEnd(&gUnknown_Debug_03004370);
-        ConvertIntToDecimalStringN(gBattleTextBuff1, gUnknown_Debug_2023A76[gUnknown_Debug_03004360][a], STR_CONV_MODE_LEADING_ZEROS, 3);
+            gUnknown_Debug_821F424[fieldIndex][0],
+            gUnknown_Debug_821F424[fieldIndex][1],
+            gUnknown_Debug_821F424[fieldIndex][2]);
+        Text_PrintWindowToEnd(&gDebugBattlePartyEditorWindow);
+        ConvertIntToDecimalStringN(gBattleTextBuff1, gDebugBattlePartyData[gDebugBattlePartyEditorSide][fieldIndex], STR_CONV_MODE_LEADING_ZEROS, 3);
 // TODO: check other revisions
 #if !(ENGLISH && REVISION == 0)
         Text_InitWindow(
-            &gUnknown_Debug_03004370,
+            &gDebugBattlePartyEditorWindow,
             gBattleTextBuff1,
             422,
-            gUnknown_Debug_03004360 * 32 + 25,
+            gDebugBattlePartyEditorSide * 32 + 25,
             0);
-        Text_PrintWindowToEnd(&gUnknown_Debug_03004370);
+        Text_PrintWindowToEnd(&gDebugBattlePartyEditorWindow);
         gBattleTextBuff1[0] = B_BUFF_EOS;
 #endif
-        if (gUnknown_Debug_2023A76[gUnknown_Debug_03004360][a] != 0)
-            StringAppend(gBattleTextBuff1, GetItemName(gUnknown_Debug_2023A76[gUnknown_Debug_03004360][a]));
+        if (gDebugBattlePartyData[gDebugBattlePartyEditorSide][fieldIndex] != 0)
+            StringAppend(gBattleTextBuff1, GetItemName(gDebugBattlePartyData[gDebugBattlePartyEditorSide][fieldIndex]));
         else
             StringAppend(gBattleTextBuff1, Str_821F624);
         Text_InitWindow(
-            &gUnknown_Debug_03004370,
+            &gDebugBattlePartyEditorWindow,
             gBattleTextBuff1,
-            gUnknown_Debug_821F424[a][0],
-            gUnknown_Debug_821F424[a][1],
-            gUnknown_Debug_821F424[a][2]);
-        Text_PrintWindowToEnd(&gUnknown_Debug_03004370);
+            gUnknown_Debug_821F424[fieldIndex][0],
+            gUnknown_Debug_821F424[fieldIndex][1],
+            gUnknown_Debug_821F424[fieldIndex][2]);
+        Text_PrintWindowToEnd(&gDebugBattlePartyEditorWindow);
         break;
     case 4:
     case 9:
@@ -2243,19 +2243,19 @@ void debug_sub_8011EA0(u8 a)
     case 29:
 // TODO: check other revisions
 #if (ENGLISH && REVISION == 0)
-        debug_sub_8010A7C(0, 2);
+        FillDebugBattleTextBuffer(0, 2);
 #else
-        debug_sub_8010A7C(0, 4);
+        FillDebugBattleTextBuffer(0, 4);
 #endif
         Text_InitWindow(
-            &gUnknown_Debug_03004370,
+            &gDebugBattlePartyEditorWindow,
             gBattleTextBuff1,
-            gUnknown_Debug_821F424[a][0],
-            gUnknown_Debug_821F424[a][1],
-            gUnknown_Debug_821F424[a][2]);
-        Text_PrintWindowToEnd(&gUnknown_Debug_03004370);
+            gUnknown_Debug_821F424[fieldIndex][0],
+            gUnknown_Debug_821F424[fieldIndex][1],
+            gUnknown_Debug_821F424[fieldIndex][2]);
+        Text_PrintWindowToEnd(&gDebugBattlePartyEditorWindow);
         length = 0;
-        switch (gUnknown_Debug_2023A76[gUnknown_Debug_03004360][a])
+        switch (gDebugBattlePartyData[gDebugBattlePartyEditorSide][fieldIndex])
         {
         case 0:
             gBattleTextBuff1[0] = CHAR_MALE;
@@ -2282,12 +2282,12 @@ void debug_sub_8011EA0(u8 a)
         }
         gBattleTextBuff1[length] = B_BUFF_EOS;
         Text_InitWindow(
-            &gUnknown_Debug_03004370,
+            &gDebugBattlePartyEditorWindow,
             gBattleTextBuff1,
-            gUnknown_Debug_821F424[a][0],
-            gUnknown_Debug_821F424[a][1],
-            gUnknown_Debug_821F424[a][2]);
-        Text_PrintWindowToEnd(&gUnknown_Debug_03004370);
+            gUnknown_Debug_821F424[fieldIndex][0],
+            gUnknown_Debug_821F424[fieldIndex][1],
+            gUnknown_Debug_821F424[fieldIndex][2]);
+        Text_PrintWindowToEnd(&gDebugBattlePartyEditorWindow);
         break;
     case 3:
     case 8:
@@ -2296,14 +2296,14 @@ void debug_sub_8011EA0(u8 a)
     case 23:
     case 28:
     default:
-        ConvertIntToDecimalStringN(gBattleTextBuff1, gUnknown_Debug_2023A76[gUnknown_Debug_03004360][a], STR_CONV_MODE_LEADING_ZEROS, 1);
+        ConvertIntToDecimalStringN(gBattleTextBuff1, gDebugBattlePartyData[gDebugBattlePartyEditorSide][fieldIndex], STR_CONV_MODE_LEADING_ZEROS, 1);
         Text_InitWindow(
-            &gUnknown_Debug_03004370,
+            &gDebugBattlePartyEditorWindow,
             gBattleTextBuff1,
-            gUnknown_Debug_821F424[a][0],
-            gUnknown_Debug_821F424[a][1],
-            gUnknown_Debug_821F424[a][2]);
-        Text_PrintWindowToEnd(&gUnknown_Debug_03004370);
+            gUnknown_Debug_821F424[fieldIndex][0],
+            gUnknown_Debug_821F424[fieldIndex][1],
+            gUnknown_Debug_821F424[fieldIndex][2]);
+        Text_PrintWindowToEnd(&gDebugBattlePartyEditorWindow);
         break;
     case 31:
     case 32:
@@ -2313,127 +2313,127 @@ void debug_sub_8011EA0(u8 a)
     }
 }
 
-void debug_sub_8012294(void)
+void DrawDebugBattleMove(void)
 {
-    u8 r5 = gUnknown_Debug_030043A0 + gUnknown_Debug_030043A4 * 5;
+    u8 fieldIndex = gDebugBattlePartyEditorColumn + gDebugBattlePartyEditorRow * 5;
     
-    if (r5 < 30)
+    if (fieldIndex < 30)
     {
 // TODO: check other revisions
 #if (ENGLISH && REVISION == 0)
-        debug_sub_8010A7C(0, 10);
+        FillDebugBattleTextBuffer(0, 10);
 #else
-        debug_sub_8010A7C(0, 24);
+        FillDebugBattleTextBuffer(0, 24);
 #endif
         Text_InitWindow(
-            &gUnknown_Debug_03004370,
+            &gDebugBattlePartyEditorWindow,
             gBattleTextBuff1,
-            gUnknown_Debug_821F564[gUnknown_Debug_030043A8][0],
-            gUnknown_Debug_821F564[gUnknown_Debug_030043A8][1],
-            gUnknown_Debug_821F564[gUnknown_Debug_030043A8][2]);
-        Text_PrintWindowToEnd(&gUnknown_Debug_03004370);
-        ConvertIntToDecimalStringN(gBattleTextBuff1, gUnknown_Debug_2023B02[gUnknown_Debug_03004360][r5 / 5][gUnknown_Debug_030043A8], STR_CONV_MODE_LEADING_ZEROS, 3);
+            gUnknown_Debug_821F564[gDebugBattlePartyEditorMoveSlot][0],
+            gUnknown_Debug_821F564[gDebugBattlePartyEditorMoveSlot][1],
+            gUnknown_Debug_821F564[gDebugBattlePartyEditorMoveSlot][2]);
+        Text_PrintWindowToEnd(&gDebugBattlePartyEditorWindow);
+        ConvertIntToDecimalStringN(gBattleTextBuff1, gDebugBattlePartyMoves[gDebugBattlePartyEditorSide][fieldIndex / 5][gDebugBattlePartyEditorMoveSlot], STR_CONV_MODE_LEADING_ZEROS, 3);
 // TODO: check other revisions
 #if !(ENGLISH && REVISION == 0)
         Text_InitWindow(
-            &gUnknown_Debug_03004370,
+            &gDebugBattlePartyEditorWindow,
             gBattleTextBuff1,
             422,
-            gUnknown_Debug_03004360 * 32 + 25,
+            gDebugBattlePartyEditorSide * 32 + 25,
             0);
-        Text_PrintWindowToEnd(&gUnknown_Debug_03004370);
+        Text_PrintWindowToEnd(&gDebugBattlePartyEditorWindow);
         gBattleTextBuff1[0] = B_BUFF_EOS;
 #endif
-        StringAppend(gBattleTextBuff1, gMoveNames[gUnknown_Debug_2023B02[gUnknown_Debug_03004360][r5 / 5][gUnknown_Debug_030043A8]]);
+        StringAppend(gBattleTextBuff1, gMoveNames[gDebugBattlePartyMoves[gDebugBattlePartyEditorSide][fieldIndex / 5][gDebugBattlePartyEditorMoveSlot]]);
         Text_InitWindow(
-            &gUnknown_Debug_03004370,
+            &gDebugBattlePartyEditorWindow,
             gBattleTextBuff1,
-            gUnknown_Debug_821F564[gUnknown_Debug_030043A8][0],
-            gUnknown_Debug_821F564[gUnknown_Debug_030043A8][1],
-            gUnknown_Debug_821F564[gUnknown_Debug_030043A8][2]);
-        Text_PrintWindowToEnd(&gUnknown_Debug_03004370);
+            gUnknown_Debug_821F564[gDebugBattlePartyEditorMoveSlot][0],
+            gUnknown_Debug_821F564[gDebugBattlePartyEditorMoveSlot][1],
+            gUnknown_Debug_821F564[gDebugBattlePartyEditorMoveSlot][2]);
+        Text_PrintWindowToEnd(&gDebugBattlePartyEditorWindow);
     }
 }
 
 extern const u16 gUnknown_Debug_821F58C[];
 
-void debug_sub_80123D8(u8 a)
+void DrawDebugBattleAbilities(u8 monRecordOffset)
 {
-    if (a < 30)
+    if (monRecordOffset < 30)
     {
 // TODO: check other revisions
 #if (ENGLISH && REVISION == 0)
-        debug_sub_8010A7C(0, 7);
+        FillDebugBattleTextBuffer(0, 7);
 #else
-        debug_sub_8010A7C(0, 18);
+        FillDebugBattleTextBuffer(0, 18);
 #endif
         Text_InitWindow(
-            &gUnknown_Debug_03004370,
+            &gDebugBattlePartyEditorWindow,
             gBattleTextBuff1,
             gUnknown_Debug_821F58C[0],
             gUnknown_Debug_821F58C[1],
             gUnknown_Debug_821F58C[2]);
-        Text_PrintWindowToEnd(&gUnknown_Debug_03004370);
-        StringCopy(gBattleTextBuff1, gAbilityNames[gSpeciesInfo[gUnknown_Debug_2023A76[gUnknown_Debug_03004360][a]].abilities[0]]);
+        Text_PrintWindowToEnd(&gDebugBattlePartyEditorWindow);
+        StringCopy(gBattleTextBuff1, gAbilityNames[gSpeciesInfo[gDebugBattlePartyData[gDebugBattlePartyEditorSide][monRecordOffset]].abilities[0]]);
         Text_InitWindow(
-            &gUnknown_Debug_03004370,
+            &gDebugBattlePartyEditorWindow,
             gBattleTextBuff1,
             gUnknown_Debug_821F58C[0],
             gUnknown_Debug_821F58C[1],
             gUnknown_Debug_821F58C[2]);
-        Text_PrintWindowToEnd(&gUnknown_Debug_03004370);
+        Text_PrintWindowToEnd(&gDebugBattlePartyEditorWindow);
 // TODO: check other revisions
 #if (ENGLISH && REVISION == 0)
-        debug_sub_8010A7C(0, 7);
+        FillDebugBattleTextBuffer(0, 7);
 #else
-        debug_sub_8010A7C(0, 18);
+        FillDebugBattleTextBuffer(0, 18);
 #endif
         Text_InitWindow(
-            &gUnknown_Debug_03004370,
+            &gDebugBattlePartyEditorWindow,
             gBattleTextBuff1,
             gUnknown_Debug_821F58C[3],
             gUnknown_Debug_821F58C[4],
             gUnknown_Debug_821F58C[5]);
-        Text_PrintWindowToEnd(&gUnknown_Debug_03004370);
-        StringCopy(gBattleTextBuff1, gAbilityNames[gSpeciesInfo[gUnknown_Debug_2023A76[gUnknown_Debug_03004360][a]].abilities[1]]);
+        Text_PrintWindowToEnd(&gDebugBattlePartyEditorWindow);
+        StringCopy(gBattleTextBuff1, gAbilityNames[gSpeciesInfo[gDebugBattlePartyData[gDebugBattlePartyEditorSide][monRecordOffset]].abilities[1]]);
         Text_InitWindow(
-            &gUnknown_Debug_03004370,
+            &gDebugBattlePartyEditorWindow,
             gBattleTextBuff1,
             gUnknown_Debug_821F58C[3],
             gUnknown_Debug_821F58C[4],
             gUnknown_Debug_821F58C[5]);
-        Text_PrintWindowToEnd(&gUnknown_Debug_03004370);
+        Text_PrintWindowToEnd(&gDebugBattlePartyEditorWindow);
     }
     else
     {
         StringCopy(gBattleTextBuff1, gAbilityNames[0]);
         Text_InitWindow(
-            &gUnknown_Debug_03004370,
+            &gDebugBattlePartyEditorWindow,
             gBattleTextBuff1,
             gUnknown_Debug_821F58C[0],
             gUnknown_Debug_821F58C[1],
             gUnknown_Debug_821F58C[2]);
-        Text_PrintWindowToEnd(&gUnknown_Debug_03004370);
+        Text_PrintWindowToEnd(&gDebugBattlePartyEditorWindow);
         Text_InitWindow(
-            &gUnknown_Debug_03004370,
+            &gDebugBattlePartyEditorWindow,
             gBattleTextBuff1,
             gUnknown_Debug_821F58C[3],
             gUnknown_Debug_821F58C[4],
             gUnknown_Debug_821F58C[5]);
-        Text_PrintWindowToEnd(&gUnknown_Debug_03004370);
+        Text_PrintWindowToEnd(&gDebugBattlePartyEditorWindow);
     }
 }
 
-void debug_sub_8012540(void)
+void DrawDebugBattleModeValue(void)
 {
-    ConvertIntToDecimalStringN(gBattleTextBuff1, gUnknown_Debug_2023A76[0][0x22], STR_CONV_MODE_LEFT_ALIGN, 1);
+    ConvertIntToDecimalStringN(gBattleTextBuff1, gDebugBattlePartyData[0][0x22], STR_CONV_MODE_LEFT_ALIGN, 1);
     Text_InitWindow(
-        &gUnknown_Debug_03004370,
+        &gDebugBattlePartyEditorWindow,
         gBattleTextBuff1,
         gUnknown_Debug_821F424[31][0],
         gUnknown_Debug_821F424[31][1],
         gUnknown_Debug_821F424[31][2]);
-    Text_PrintWindowToEnd(&gUnknown_Debug_03004370);
+    Text_PrintWindowToEnd(&gDebugBattlePartyEditorWindow);
 }
 
 // TODO: check other revisions
@@ -2450,70 +2450,70 @@ void debug_ShowCurrentAnimAudioOptions(void)
 #if (ENGLISH && REVISION == 0)
     if (gSaveBlock2.optionsBattleSceneOff)
         Text_InitWindow(
-            &gUnknown_Debug_03004370,
+            &gDebugBattlePartyEditorWindow,
             Str_821F652,
             418,
-            gUnknown_Debug_03004360 * 32 + 21,
+            gDebugBattlePartyEditorSide * 32 + 21,
             0);
     else
         Text_InitWindow(
-            &gUnknown_Debug_03004370,
+            &gDebugBattlePartyEditorWindow,
             Str_821F64D,
             418,
-            gUnknown_Debug_03004360 * 32 + 21,
+            gDebugBattlePartyEditorSide * 32 + 21,
             0);
-    Text_PrintWindowToEnd(&gUnknown_Debug_03004370);
+    Text_PrintWindowToEnd(&gDebugBattlePartyEditorWindow);
 
     if (gSaveBlock2.optionsSound)
         Text_InitWindow(
-            &gUnknown_Debug_03004370,
+            &gDebugBattlePartyEditorWindow,
             Str_821F65A,
             422,
-            gUnknown_Debug_03004360 * 32 + 24,
+            gDebugBattlePartyEditorSide * 32 + 24,
             0);
     else
         Text_InitWindow(
-            &gUnknown_Debug_03004370,
+            &gDebugBattlePartyEditorWindow,
             Str_821F655,
             422,
-            gUnknown_Debug_03004360 * 32 + 24,
+            gDebugBattlePartyEditorSide * 32 + 24,
             0);
-    Text_PrintWindowToEnd(&gUnknown_Debug_03004370);
+    Text_PrintWindowToEnd(&gDebugBattlePartyEditorWindow);
 #endif
 }
 
 extern const u32 gUnknown_Debug_821F680[][0x23];
 
 // Shows a cursor
-void debug_sub_80125A0(void)
+void ShowDebugBattlePartyCursor(void)
 {
-    gSharedMem[gUnknown_Debug_821F680[gUnknown_Debug_03004360][gUnknown_Debug_030043A0 + gUnknown_Debug_030043A4 * 5]] = 0x6D;
+    gSharedMem[gUnknown_Debug_821F680[gDebugBattlePartyEditorSide][gDebugBattlePartyEditorColumn + gDebugBattlePartyEditorRow * 5]] = 0x6D;
 }
 
 // Hides a cursor
-void debug_sub_80125E4(void)
+void HideDebugBattlePartyCursor(void)
 {
-    gSharedMem[gUnknown_Debug_821F680[gUnknown_Debug_03004360][gUnknown_Debug_030043A0 + gUnknown_Debug_030043A4 * 5]] = 0x81;
+    gSharedMem[gUnknown_Debug_821F680[gDebugBattlePartyEditorSide][gDebugBattlePartyEditorColumn + gDebugBattlePartyEditorRow * 5]] = 0x81;
 }
 
-void debug_sub_8012628(void)
+void ShowDebugBattleMoveCursor(void)
 {
-	gSharedMem[gUnknown_Debug_821F798[gUnknown_Debug_03004360][gUnknown_Debug_030043A8]] = 0x6D;
+	gSharedMem[gUnknown_Debug_821F798[gDebugBattlePartyEditorSide][gDebugBattlePartyEditorMoveSlot]] = 0x6D;
 }
 
-void debug_sub_8012658(void)
+void HideDebugBattleMoveCursor(void)
 {
-	gSharedMem[gUnknown_Debug_821F798[gUnknown_Debug_03004360][gUnknown_Debug_030043A8]] = 0x81;
+	gSharedMem[gUnknown_Debug_821F798[gDebugBattlePartyEditorSide][gDebugBattlePartyEditorMoveSlot]] = 0x81;
 }
 
-void debug_sub_8012688(void)
+void InitDebugFlyingMonSpriteOffsetEditor(void)
 {
 	s32 i;
 	u8 spriteId;
 	u8 taskId;
 
 	for (i = 0; i < (NUM_SPECIES - 1); i++)
-		gUnknown_Debug_2023B62[i] = 0;
+		gDebugFlyingMonSpriteOffsets[i] = 0;
 	SetHBlankCallback(NULL);
 	SetVBlankCallback(NULL);
 	DmaFill32(3, 0, (void *)VRAM, VRAM_SIZE);
@@ -2556,16 +2556,16 @@ void debug_sub_8012688(void)
 	gSprites[spriteId].callback = SpriteCallbackDummy_2;
 	gSprites[spriteId].oam.paletteNum = 1;
 	REG_DISPCNT = DISPCNT_MODE_0 | DISPCNT_OBJ_1D_MAP | DISPCNT_BG_ALL_ON | DISPCNT_OBJ_ON;
-	SetHBlankCallback(debug_nullsub_45);
-	SetVBlankCallback(debug_sub_8011DD4);
+	SetHBlankCallback(HBlankCB_DebugFlyingMonSpriteOffsetEditorDummy);
+	SetVBlankCallback(VBlankCB_DebugFlyingMonSpriteOffsetEditor);
 	m4aMPlayAllStop();
-	taskId = CreateTask(debug_sub_8012D10, 0);
+	taskId = CreateTask(Task_DebugFlyingMonSpriteOffsetEditor, 0);
 	gTasks[taskId].data[0] = 0;
 	gTasks[taskId].data[1] = spriteId;
-	SetMainCallback2(debug_sub_8012878);
+	SetMainCallback2(CB2_DebugFlyingMonSpriteOffsetEditor);
 }
 
-void debug_sub_8012878(void)
+void CB2_DebugFlyingMonSpriteOffsetEditor(void)
 {
 	AnimateSprites();
 	BuildOamBuffer();
@@ -2573,12 +2573,12 @@ void debug_sub_8012878(void)
 	UpdatePaletteFade();
 	RunTasks();
 	if (gMain.heldKeys == (SELECT_BUTTON | R_BUTTON))
-		SetMainCallback2(debug_sub_80108B8);
+		SetMainCallback2(CB2_InitDebugBattlePartyEditor);
 }
 
-void debug_sub_80128B4(void)
+void DrawDebugFlyingMonSpecies(void)
 {
-    debug_sub_8010A7C(0, 9);
+    FillDebugBattleTextBuffer(0, 9);
     Text_InitWindow(&gWindowTemplate_Contest_MoveDescription, gBattleTextBuff1, 144, 2, 35);
     Text_PrintWindowToEnd(&gWindowTemplate_Contest_MoveDescription);
     ConvertIntToDecimalStringN(gBattleTextBuff1, gCurrentMove, STR_CONV_MODE_LEADING_ZEROS, 3);
@@ -2589,19 +2589,19 @@ void debug_sub_80128B4(void)
     Text_PrintWindowToEnd(&gWindowTemplate_Contest_MoveDescription);
 }
 
-void debug_sub_8012938(u8 taskId)
+void DrawDebugFlyingMonSpriteOffset(u8 taskId)
 {
-    debug_sub_8010A7C(0, 7);
+    FillDebugBattleTextBuffer(0, 7);
     Text_InitWindow(&gWindowTemplate_Contest_MoveDescription, gBattleTextBuff1, 162, 2, 37);
     Text_PrintWindowToEnd(&gWindowTemplate_Contest_MoveDescription);
     StringCopy(gBattleTextBuff1, Str_821F7B8);
-    ConvertIntToDecimalStringN(gBattleTextBuff1 + 4, gUnknown_Debug_2023B62[gCurrentMove - 1], STR_CONV_MODE_LEADING_ZEROS, 3);
+    ConvertIntToDecimalStringN(gBattleTextBuff1 + 4, gDebugFlyingMonSpriteOffsets[gCurrentMove - 1], STR_CONV_MODE_LEADING_ZEROS, 3);
     Text_InitWindow(&gWindowTemplate_Contest_MoveDescription, gBattleTextBuff1, 162, 2, 37);
     Text_PrintWindowToEnd(&gWindowTemplate_Contest_MoveDescription);
-    gSprites[gTasks[taskId].data[1]].y2 = -gUnknown_Debug_2023B62[gCurrentMove - 1];
+    gSprites[gTasks[taskId].data[1]].y2 = -gDebugFlyingMonSpriteOffsets[gCurrentMove - 1];
 }
 
-void debug_sub_80129F8(u8 taskId)
+void ReloadDebugFlyingMonSprite(u8 taskId)
 {
     DecompressPicFromTable_2(
       &gMonFrontPicTable[gCurrentMove],
@@ -2612,45 +2612,45 @@ void debug_sub_80129F8(u8 taskId)
       gCurrentMove);
     LoadCompressedPalette(gMonPaletteTable[gCurrentMove].data, OBJ_PLTT_ID(1), PLTT_SIZE_4BPP);
     gSprites[gTasks[taskId].data[1]].y = gMonFrontPicCoords[gCurrentMove].y_offset + 40;
-    gSprites[gTasks[taskId].data[1]].y2 = -gUnknown_Debug_2023B62[gCurrentMove - 1];
+    gSprites[gTasks[taskId].data[1]].y2 = -gDebugFlyingMonSpriteOffsets[gCurrentMove - 1];
     StartSpriteAnim(&gSprites[gTasks[taskId].data[1]], 0);
 }
 
-void debug_sub_8012AC0(s8 a, u8 taskId)
+void ChangeDebugFlyingMonSpecies(s8 direction, u8 taskId)
 {
     do
     {
-        gCurrentMove += a;
+        gCurrentMove += direction;
         if (gCurrentMove == 0)
             gCurrentMove = (NUM_SPECIES - 1);
         if (gCurrentMove == (NUM_SPECIES - 1))
             gCurrentMove = 1;
     } while (gSpeciesInfo[gCurrentMove].types[0] != TYPE_FLYING && gSpeciesInfo[gCurrentMove].types[1] != TYPE_FLYING);
-    debug_sub_80128B4();
-    debug_sub_8012938(taskId);
-    debug_sub_80129F8(taskId);
+    DrawDebugFlyingMonSpecies();
+    DrawDebugFlyingMonSpriteOffset(taskId);
+    ReloadDebugFlyingMonSprite(taskId);
 }
 
-void debug_sub_8012B2C(u8 a)
+void ShowDebugFlyingMonYesNoCursor(u8 choice)
 {
-    *(u16 *)(BG_SCREEN_ADDR(24) + 0x772 + (a * 4 + 0) * 0x20) = 1;
-    *(u16 *)(BG_SCREEN_ADDR(24) + 0x772 + (a * 4 + 2) * 0x20) = 2;
+    *(u16 *)(BG_SCREEN_ADDR(24) + 0x772 + (choice * 4 + 0) * 0x20) = 1;
+    *(u16 *)(BG_SCREEN_ADDR(24) + 0x772 + (choice * 4 + 2) * 0x20) = 2;
 }
 
-void debug_sub_8012B4C(u8 a)
+void HideDebugFlyingMonYesNoCursor(u8 choice)
 {
-    *(u16 *)(BG_SCREEN_ADDR(24) + 0x772 + (a * 4 + 0) * 0x20) = 0x1016;
-    *(u16 *)(BG_SCREEN_ADDR(24) + 0x772 + (a * 4 + 2) * 0x20) = 0x1016;
+    *(u16 *)(BG_SCREEN_ADDR(24) + 0x772 + (choice * 4 + 0) * 0x20) = 0x1016;
+    *(u16 *)(BG_SCREEN_ADDR(24) + 0x772 + (choice * 4 + 2) * 0x20) = 0x1016;
 }
 
-void debug_sub_8012B70(u8 taskId, u8 b)
+void SetDebugFlyingMonEditorMenuState(u8 taskId, u8 returnToHeightEditor)
 {
-    if (b != 0)
+    if (returnToHeightEditor != 0)
     {
         HandleBattleWindow(24, 28, 29, 33, 1);
-        debug_sub_80128B4();
-        debug_sub_8012938(taskId);
-        debug_sub_80129F8(taskId);
+        DrawDebugFlyingMonSpecies();
+        DrawDebugFlyingMonSpriteOffset(taskId);
+        ReloadDebugFlyingMonSprite(taskId);
         gTasks[taskId].data[0] = 1;
     }
     else
@@ -2660,20 +2660,20 @@ void debug_sub_8012B70(u8 taskId, u8 b)
         Text_InitWindow(&gWindowTemplate_Contest_MoveDescription, Str_821F7DA, 656, 26, 29);
         Text_PrintWindowToEnd(&gWindowTemplate_Contest_MoveDescription);
         gTasks[taskId].data[3] = 0;
-        debug_sub_8012B2C(0);
+        ShowDebugFlyingMonYesNoCursor(0);
     }
 }
 
-void debug_sub_8012C08(u8 taskId, u8 b)
+void ShowDebugFlyingMonFlashConfirmation(u8 taskId, u8 save)
 {
-    debug_sub_8010A7C(0, 9);
+    FillDebugBattleTextBuffer(0, 9);
     Text_InitWindow(&gWindowTemplate_Contest_MoveDescription, gBattleTextBuff1, 144, 2, 35);
     Text_PrintWindowToEnd(&gWindowTemplate_Contest_MoveDescription);
-    debug_sub_8010A7C(0, 7);
+    FillDebugBattleTextBuffer(0, 7);
     Text_InitWindow(&gWindowTemplate_Contest_MoveDescription, gBattleTextBuff1, 162, 2, 37);
     Text_PrintWindowToEnd(&gWindowTemplate_Contest_MoveDescription);
     HandleBattleWindow(24, 28, 29, 33, 0);
-    if (b != 0)
+    if (save != 0)
     {
         gTasks[taskId].data[0] = 4;
         Text_InitWindow(&gWindowTemplate_Contest_MoveDescription, gUnknown_Debug_821F7F3, 144, 2, 35);
@@ -2687,16 +2687,16 @@ void debug_sub_8012C08(u8 taskId, u8 b)
     Text_InitWindow(&gWindowTemplate_Contest_MoveDescription, gText_BattleYesNoChoice, 656, 26, 29);
     Text_PrintWindowToEnd(&gWindowTemplate_Contest_MoveDescription);
     gTasks[taskId].data[3] = 1;
-    debug_sub_8012B2C(1);
+    ShowDebugFlyingMonYesNoCursor(1);
 }
 
-void debug_sub_8012D10(u8 taskId)
+void Task_DebugFlyingMonSpriteOffsetEditor(u8 taskId)
 {
     switch (gTasks[taskId].data[0])
     {
     case 0:
-        debug_sub_80128B4();
-        debug_sub_8012938(taskId);
+        DrawDebugFlyingMonSpecies();
+        DrawDebugFlyingMonSpriteOffset(taskId);
         Text_InitWindow(&gWindowTemplate_Contest_MoveDescription, Str_821F7BD, 400, 19, 35);
         Text_PrintWindowToEnd(&gWindowTemplate_Contest_MoveDescription);
         gTasks[taskId].data[0]++;
@@ -2737,26 +2737,26 @@ void debug_sub_8012D10(u8 taskId)
             switch (gTasks[taskId].data[2])
             {
             case 0:
-                if (gUnknown_Debug_2023B62[gCurrentMove - 1] < MON_PIC_HEIGHT)
+                if (gDebugFlyingMonSpriteOffsets[gCurrentMove - 1] < MON_PIC_HEIGHT)
                 {
-                    gUnknown_Debug_2023B62[gCurrentMove - 1] += 1;
-                    debug_sub_8012938(taskId);
+                    gDebugFlyingMonSpriteOffsets[gCurrentMove - 1] += 1;
+                    DrawDebugFlyingMonSpriteOffset(taskId);
                 }
                 break;
             case 1:
-                debug_sub_8012AC0(1, taskId);
+                ChangeDebugFlyingMonSpecies(1, taskId);
                 break;
             case 2:
                 if (gCurrentMove < (NUM_SPECIES - 1))
                     gCurrentMove++;
                 else
                     gCurrentMove = 1;
-                debug_sub_80128B4();
-                debug_sub_8012938(taskId);
-                debug_sub_80129F8(taskId);
+                DrawDebugFlyingMonSpecies();
+                DrawDebugFlyingMonSpriteOffset(taskId);
+                ReloadDebugFlyingMonSprite(taskId);
                 break;
             case 3:
-                debug_sub_8012B70(taskId, 0);
+                SetDebugFlyingMonEditorMenuState(taskId, 0);
                 break;
             }
         }
@@ -2766,26 +2766,26 @@ void debug_sub_8012D10(u8 taskId)
             switch (gTasks[taskId].data[2])
             {
             case 0:
-                if (gUnknown_Debug_2023B62[gCurrentMove - 1] > 0)
+                if (gDebugFlyingMonSpriteOffsets[gCurrentMove - 1] > 0)
                 {
-                    gUnknown_Debug_2023B62[gCurrentMove - 1] -= 1;
-                    debug_sub_8012938(taskId);
+                    gDebugFlyingMonSpriteOffsets[gCurrentMove - 1] -= 1;
+                    DrawDebugFlyingMonSpriteOffset(taskId);
                 }
                 break;
             case 1:
-                debug_sub_8012AC0(-1, taskId);
+                ChangeDebugFlyingMonSpecies(-1, taskId);
                 break;
             case 2:
                 if (gCurrentMove > 1)
                     gCurrentMove--;
                 else
                     gCurrentMove = (NUM_SPECIES - 1);
-                debug_sub_80128B4();
-                debug_sub_8012938(taskId);
-                debug_sub_80129F8(taskId);
+                DrawDebugFlyingMonSpecies();
+                DrawDebugFlyingMonSpriteOffset(taskId);
+                ReloadDebugFlyingMonSprite(taskId);
                 break;
             case 3:
-                debug_sub_8012B70(taskId, 0);
+                SetDebugFlyingMonEditorMenuState(taskId, 0);
                 break;
             }
         }
@@ -2795,28 +2795,28 @@ void debug_sub_8012D10(u8 taskId)
             switch (gTasks[taskId].data[2])
             {
             case 0:
-                if (gUnknown_Debug_2023B62[gCurrentMove - 1] < MON_PIC_HEIGHT)
+                if (gDebugFlyingMonSpriteOffsets[gCurrentMove - 1] < MON_PIC_HEIGHT)
                 {
-                    gUnknown_Debug_2023B62[gCurrentMove - 1] += 8;
-                    if (gUnknown_Debug_2023B62[gCurrentMove - 1] > MON_PIC_HEIGHT)
-                        gUnknown_Debug_2023B62[gCurrentMove - 1] = MON_PIC_HEIGHT;
-                    debug_sub_8012938(taskId);
+                    gDebugFlyingMonSpriteOffsets[gCurrentMove - 1] += 8;
+                    if (gDebugFlyingMonSpriteOffsets[gCurrentMove - 1] > MON_PIC_HEIGHT)
+                        gDebugFlyingMonSpriteOffsets[gCurrentMove - 1] = MON_PIC_HEIGHT;
+                    DrawDebugFlyingMonSpriteOffset(taskId);
                 }
                 break;
             case 1:
-                debug_sub_8012AC0(1, taskId);
+                ChangeDebugFlyingMonSpecies(1, taskId);
                 break;
             case 2:
                 if (gCurrentMove + 10 < NUM_SPECIES)
                     gCurrentMove += 10;
                 else
                     gCurrentMove -= 400;
-                debug_sub_80128B4();
-                debug_sub_8012938(taskId);
-                debug_sub_80129F8(taskId);
+                DrawDebugFlyingMonSpecies();
+                DrawDebugFlyingMonSpriteOffset(taskId);
+                ReloadDebugFlyingMonSprite(taskId);
                 break;
             case 3:
-                debug_sub_8012B70(taskId, 0);
+                SetDebugFlyingMonEditorMenuState(taskId, 0);
                 break;
             }
         }
@@ -2826,29 +2826,29 @@ void debug_sub_8012D10(u8 taskId)
             switch (gTasks[taskId].data[2])
             {
             case 0:
-                if (gUnknown_Debug_2023B62[gCurrentMove - 1] > 0)
+                if (gDebugFlyingMonSpriteOffsets[gCurrentMove - 1] > 0)
                 {
-                    if (gUnknown_Debug_2023B62[gCurrentMove - 1] > 8)
-                        gUnknown_Debug_2023B62[gCurrentMove - 1] -= 8;
+                    if (gDebugFlyingMonSpriteOffsets[gCurrentMove - 1] > 8)
+                        gDebugFlyingMonSpriteOffsets[gCurrentMove - 1] -= 8;
                     else
-                        gUnknown_Debug_2023B62[gCurrentMove - 1] = 0;
-                    debug_sub_8012938(taskId);
+                        gDebugFlyingMonSpriteOffsets[gCurrentMove - 1] = 0;
+                    DrawDebugFlyingMonSpriteOffset(taskId);
                 }
                 break;
             case 1:
-                debug_sub_8012AC0(-1, taskId);
+                ChangeDebugFlyingMonSpecies(-1, taskId);
                 break;
             case 2:
                 if (gCurrentMove - 10 > 1)
                     gCurrentMove -= 10;
                 else
                     gCurrentMove += 400;
-                debug_sub_80128B4();
-                debug_sub_8012938(taskId);
-                debug_sub_80129F8(taskId);
+                DrawDebugFlyingMonSpecies();
+                DrawDebugFlyingMonSpriteOffset(taskId);
+                ReloadDebugFlyingMonSprite(taskId);
                 break;
             case 3:
-                debug_sub_8012B70(taskId, 0);
+                SetDebugFlyingMonEditorMenuState(taskId, 0);
                 break;
             }
         }
@@ -2857,89 +2857,89 @@ void debug_sub_8012D10(u8 taskId)
         if (JOY_NEW(DPAD_UP))
         {
             PlaySE(SE_SELECT);
-            debug_sub_8012B4C(gTasks[taskId].data[3]);
+            HideDebugFlyingMonYesNoCursor(gTasks[taskId].data[3]);
             gTasks[taskId].data[3] = 0;
-            debug_sub_8012B2C(0);
+            ShowDebugFlyingMonYesNoCursor(0);
         }
         else if (JOY_NEW(DPAD_DOWN))
         {
             PlaySE(SE_SELECT);
-            debug_sub_8012B4C(gTasks[taskId].data[3]);
+            HideDebugFlyingMonYesNoCursor(gTasks[taskId].data[3]);
             gTasks[taskId].data[3] = 1;
-            debug_sub_8012B2C(1);
+            ShowDebugFlyingMonYesNoCursor(1);
         }
         else if (JOY_NEW(A_BUTTON))
         {
             PlaySE(SE_SELECT);
-            debug_sub_8012C08(taskId, gTasks[taskId].data[3]);
+            ShowDebugFlyingMonFlashConfirmation(taskId, gTasks[taskId].data[3]);
         }
         else if (JOY_NEW(B_BUTTON))
         {
             PlaySE(SE_SELECT);
             asm("");
-            debug_sub_8012B70(taskId, 1);
+            SetDebugFlyingMonEditorMenuState(taskId, 1);
         }
         return;
     case 3:
         if (JOY_NEW(DPAD_UP))
         {
             PlaySE(SE_SELECT);
-            debug_sub_8012B4C(gTasks[taskId].data[3]);
+            HideDebugFlyingMonYesNoCursor(gTasks[taskId].data[3]);
             gTasks[taskId].data[3] = 0;
-            debug_sub_8012B2C(0);
+            ShowDebugFlyingMonYesNoCursor(0);
         }
         else if (JOY_NEW(DPAD_DOWN))
         {
             PlaySE(SE_SELECT);
-            debug_sub_8012B4C(gTasks[taskId].data[3]);
+            HideDebugFlyingMonYesNoCursor(gTasks[taskId].data[3]);
             gTasks[taskId].data[3] = 1;
-            debug_sub_8012B2C(1);
+            ShowDebugFlyingMonYesNoCursor(1);
         }
         else if (JOY_NEW(A_BUTTON))
         {
             PlaySE(SE_SELECT);
             if (gTasks[taskId].data[3] == 0)
-                debug_sub_80132C8(31, gUnknown_Debug_2023B62, (NUM_SPECIES - 1));
-            debug_sub_8012B70(taskId, 1);
+                ReadDebugDataFromFlash(31, gDebugFlyingMonSpriteOffsets, (NUM_SPECIES - 1));
+            SetDebugFlyingMonEditorMenuState(taskId, 1);
         }
         else if (JOY_NEW(B_BUTTON))
         {
             PlaySE(SE_SELECT);
-            debug_sub_8012B70(taskId, 1);
+            SetDebugFlyingMonEditorMenuState(taskId, 1);
         }
         break;
     case 4:
         if (JOY_NEW(DPAD_UP))
         {
             PlaySE(SE_SELECT);
-            debug_sub_8012B4C(gTasks[taskId].data[3]);
+            HideDebugFlyingMonYesNoCursor(gTasks[taskId].data[3]);
             gTasks[taskId].data[3] = 0;
-            debug_sub_8012B2C(0);
+            ShowDebugFlyingMonYesNoCursor(0);
         }
         else if (JOY_NEW(DPAD_DOWN))
         {
             PlaySE(SE_SELECT);
-            debug_sub_8012B4C(gTasks[taskId].data[3]);
+            HideDebugFlyingMonYesNoCursor(gTasks[taskId].data[3]);
             gTasks[taskId].data[3] = 1;
-            debug_sub_8012B2C(1);
+            ShowDebugFlyingMonYesNoCursor(1);
         }
         else if (JOY_NEW(A_BUTTON))
         {
             PlaySE(SE_SELECT);
             if (gTasks[taskId].data[3] == 0)
-                debug_sub_8013294(31, gUnknown_Debug_2023B62, (NUM_SPECIES - 1));
-            debug_sub_8012B70(taskId, 1);
+                WriteDebugDataToFlash(31, gDebugFlyingMonSpriteOffsets, (NUM_SPECIES - 1));
+            SetDebugFlyingMonEditorMenuState(taskId, 1);
         }
         else if (JOY_NEW(B_BUTTON))
         {
             PlaySE(SE_SELECT);
-            debug_sub_8012B70(taskId, 1);
+            SetDebugFlyingMonEditorMenuState(taskId, 1);
         }
         break;
     }
 }
 
-u8 debug_sub_8013240(void)
+u8 IsDebugFlashUnavailable(void)
 {
     if (IdentifyFlash() == 0)
         return 0;
@@ -2947,7 +2947,7 @@ u8 debug_sub_8013240(void)
         return 1;
 }
 
-u32 debug_sub_8013258(u16 sectorNum, u8 *data, u32 size)
+u32 ProgramDebugFlashSectors(u16 sectorNum, u8 *data, u32 size)
 {
     while (1)
     {
@@ -2962,22 +2962,22 @@ u32 debug_sub_8013258(u16 sectorNum, u8 *data, u32 size)
     return 1;
 }
 
-u32 debug_sub_8013294(u8 sectorNum, void *data, u32 size)
+u32 WriteDebugDataToFlash(u8 sectorNum, void *data, u32 size)
 {
     u32 result;
 
-    if (debug_sub_8013240() != 0)
+    if (IsDebugFlashUnavailable() != 0)
         return 0;
     m4aSoundVSyncOff();
-    result = debug_sub_8013258(sectorNum, data, size);
+    result = ProgramDebugFlashSectors(sectorNum, data, size);
     m4aSoundVSyncOn();
     return result;
 }
 
-void debug_sub_80132C8(u8 a, void *b, u32 c)
+void ReadDebugDataFromFlash(u8 sectorNum, void *data, u32 size)
 {
-    if (debug_sub_8013240() == 0)
-        ReadFlash(a, 0, b, c);
+    if (IsDebugFlashUnavailable() == 0)
+        ReadFlash(sectorNum, 0, data, size);
 }
 #endif
 
@@ -3291,43 +3291,43 @@ void BeginBattleIntro(void)
 }
 
 #if DEBUG
-void debug_sub_80138CC(void)
+void DebugAutoAdvancePlayerBattleAction(void)
 {
     if (GetBattlerSide(gActiveBattler) == B_SIDE_PLAYER)
     {
-        switch (gBattleStruct->unk160FD)
+        switch (gBattleStruct->debugAutoActionState)
         {
         case 0:
             if (gBattlerControllerFuncs[gActiveBattler] == HandleInputChooseAction)
-                gBattleStruct->unk160FD++;
+                gBattleStruct->debugAutoActionState++;
             break;
         case 1:
             gMain.heldKeys = A_BUTTON;
             gMain.newKeys = A_BUTTON;
-            gBattleStruct->unk160FD++;
-            gBattleStruct->unk160FE = 0x80;
+            gBattleStruct->debugAutoActionState++;
+            gBattleStruct->debugAutoActionDelay = 0x80;
             break;
         case 2:
-            gBattleStruct->unk160FE--;
-            if (gBattleStruct->unk160FE == 0)
+            gBattleStruct->debugAutoActionDelay--;
+            if (gBattleStruct->debugAutoActionDelay == 0)
             {
                 gMain.heldKeys = A_BUTTON;
                 gMain.newKeys = A_BUTTON;
-                gBattleStruct->unk160FD++;
-                gBattleStruct->unk160FE = 0x80;
+                gBattleStruct->debugAutoActionState++;
+                gBattleStruct->debugAutoActionDelay = 0x80;
             }
             break;
         case 3:
-            gBattleStruct->unk160FE--;
-            if (gBattleStruct->unk160FE == 0)
+            gBattleStruct->debugAutoActionDelay--;
+            if (gBattleStruct->debugAutoActionDelay == 0)
             {
                 gMain.heldKeys = A_BUTTON;
                 gMain.newKeys = A_BUTTON;
-                gBattleStruct->unk160FD++;
+                gBattleStruct->debugAutoActionState++;
             }
             break;
         case 4:
-            gBattleStruct->unk160FD = 0;
+            gBattleStruct->debugAutoActionState = 0;
             break;
         }
     }
@@ -3337,10 +3337,10 @@ void debug_sub_80138CC(void)
 static void BattleMainCB1(void)
 {
 #if DEBUG
-    if (gUnknown_02023A14_50 & 0x80)
+    if (gDebugBattleFlags & 0x80)
     {
         for (gActiveBattler = 0; gActiveBattler < gBattlersCount; gActiveBattler++)
-            debug_sub_80138CC();
+            DebugAutoAdvancePlayerBattleAction();
         gBattleMainFunc();
         for (gActiveBattler = 0; gActiveBattler < gBattlersCount; gActiveBattler++)
             gBattlerControllerFuncs[gActiveBattler]();
@@ -4767,14 +4767,14 @@ void SetActionsAndBattlersTurnOrder(void)
     gBattleStruct->focusPunchBattlerId = 0;
 }
 
-static void TurnValuesCleanUp(bool8 var0)
+static void TurnValuesCleanUp(bool8 partialCleanup)
 {
     s32 i;
     u8 *dataPtr;
 
     for (gActiveBattler = 0; gActiveBattler < gBattlersCount; gActiveBattler++)
     {
-        if (var0)
+        if (partialCleanup)
         {
             gProtectStructs[gActiveBattler].protected = 0;
             gProtectStructs[gActiveBattler].endured = 0;

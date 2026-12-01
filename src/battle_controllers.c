@@ -62,7 +62,7 @@ void HandleLinkBattleSetup(void)
 }
 
 #if DEBUG
-extern u8 gUnknown_02023A14_50;
+extern u8 gDebugBattleFlags;
 #endif
 
 void SetUpBattleVarsAndBirchPoochyena(void)
@@ -95,7 +95,7 @@ void SetUpBattleVarsAndBirchPoochyena(void)
     gUnusedFirstBattleVar2 = 0;
 
 #if DEBUG
-    if (gUnknown_02023A14_50 & 0x80)
+    if (gDebugBattleFlags & 0x80)
     {
         gSharedMem[0x160fd] = 0;
         gSharedMem[0x160fe] = 0;
