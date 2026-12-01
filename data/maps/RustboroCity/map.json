@@ -201,6 +201,7 @@
       "flag": "0"
     },
     {
+      "local_id": "LOCALID_RUSTBORO_RIVAL",
       "graphics_id": "OBJ_EVENT_GFX_VAR_0",
       "x": 16,
       "y": 50,
