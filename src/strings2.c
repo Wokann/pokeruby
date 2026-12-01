@@ -247,7 +247,7 @@ const u8 sText_TheLevelIs[] = _("The level is ");
 const u8 sText_TheFeelIs[] = _(", and the feel is ");
 const u8 sText_Dot2[] = _(".");
 const u8 gText_Day[] = _("DAY$:");
-const u8 gOtherText_OK[] = _("OK");
+const u8 gText_Confirm2[] = _("OK");
 const u8 gText_IsThisTheCorrectTime[] = _("Is this the correct time?");
 
 #elif GERMAN
@@ -496,7 +496,7 @@ const u8 sText_TheLevelIs[] = _("Der Level ist ");
 const u8 sText_TheFeelIs[] = _(" und die Würze ist ");
 const u8 sText_Dot2[] = _(".");
 const u8 gText_Day[] = _("TAG$:");
-const u8 gOtherText_OK[] = _("O.K.");
+const u8 gText_Confirm2[] = _("O.K.");
 const u8 gText_IsThisTheCorrectTime[] = _("Ist die Uhrzeit korrekt?");
 
 #endif
