@@ -772,7 +772,7 @@ void sub_80966F4(const u8 *sourceString, u16 x, u16 y)
     u16 *vdest = (u16 *)(OBJ_VRAM0 + (GetSpriteTileStartByTag(sChooseBoxMenu->tileTag) * TILE_SIZE_4BPP) + y * TILE_OFFSET_4BPP(8) + x * TILE_SIZE_4BPP);
     u8 *tileBuff = gUnknown_083B6DB8;
     DmaFill16(3, 0x1111, tileBuff, TILE_OFFSET_4BPP(8 * 4));
-    Text_InitWindow8004E3C(&gWindowTemplate_81E6D38, tileBuff, sourceString);
+    Text_RenderToTileBuffer(&gPokemonStorageBoxTextWindowTemplate, tileBuff, sourceString);
     DmaCopy16(3, tileBuff, vdest, TILE_OFFSET_4BPP(8 * 4));
 }
 
@@ -1103,11 +1103,11 @@ void CB2_InitPokeStorage(void)
         gMain.state++;
         break;
     case 1:
-        Text_LoadWindowTemplate(&gWindowTemplate_81E6D00);
+        Text_LoadWindowTemplate(&gPokemonStorageWindowTemplate);
         gMain.state++;
         break;
     case 2:
-        InitMenuWindow(&gWindowTemplate_81E6D00);
+        InitMenuWindow(&gPokemonStorageWindowTemplate);
         Menu_EraseScreen();
         gMain.state++;
         break;
@@ -1167,11 +1167,11 @@ static void CB2_ReturnToPokeStorage(void)
         gMain.state++;
         break;
     case 1:
-        Text_LoadWindowTemplate(&gWindowTemplate_81E6D00);
+        Text_LoadWindowTemplate(&gPokemonStorageWindowTemplate);
         gMain.state++;
         break;
     case 2:
-        InitMenuWindow(&gWindowTemplate_81E6D00);
+        InitMenuWindow(&gPokemonStorageWindowTemplate);
         Menu_EraseScreen();
         gMain.state++;
         break;

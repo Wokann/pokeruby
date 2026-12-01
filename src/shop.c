@@ -336,8 +336,8 @@ static void CB2_InitBuyMenu(void)
     ResetPaletteFade();
     ResetSpriteData();
     ResetTasks();
-    Text_LoadWindowTemplate(&gWindowTemplate_81E6DFC);
-    InitMenuWindow(&gWindowTemplate_81E6DFC);
+    Text_LoadWindowTemplate(&gMenuWindowTemplate);
+    InitMenuWindow(&gMenuWindowTemplate);
     BuyMenuDrawMapGraphics();
     sMartInfo.selectedRow = 0;
     sMartInfo.scrollOffset = 0;

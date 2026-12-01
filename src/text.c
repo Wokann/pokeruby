@@ -27,9 +27,9 @@ enum
 
 enum
 {
-    TEXT_MODE_UNKNOWN0,
+    TEXT_MODE_SEQUENTIAL_TILE_PAIRS,
     TEXT_MODE_MONOSPACE,
-    TEXT_MODE_UNKNOWN2,  // variable width?
+    TEXT_MODE_WINDOW_TILE_GRID,  // variable width?
 };
 
 enum
@@ -83,7 +83,7 @@ static u16 LoadFixedWidthFont_Font1Latin(struct Window *, u16);
 static u16 LoadFixedWidthFont_Font4Latin(struct Window *, u16);
 static u16 LoadFixedWidthFont_Braille(struct Window *, u16);
 static void MultistepLoadFont_LoadGlyph(struct Window *, u16, u8);
-static u8 sub_8002FA0(struct Window *, const u8 *);
+static u8 PrintPlaceholderText(struct Window *, const u8 *);
 static u8 PrintNextChar(struct Window *);
 static u8 HandleExtCtrlCode(struct Window *);
 static u8 UpdateWindowText(struct Window *);
@@ -219,7 +219,7 @@ vu16 *const gBGVOffsetRegs[] =
     &REG_BG3VOFS,
 };
 
-const u16 gUnknown_081E29D8[] = { DISPCNT_BG0_ON, DISPCNT_BG1_ON, DISPCNT_BG2_ON, DISPCNT_BG3_ON };
+const u16 gBgLayerDisplayFlags[] = { DISPCNT_BG0_ON, DISPCNT_BG1_ON, DISPCNT_BG2_ON, DISPCNT_BG3_ON };
 const u16 gOverworldBackgroundLayerFlags[] = { BLDCNT_TGT2_BG0, BLDCNT_TGT2_BG1, BLDCNT_TGT2_BG2, BLDCNT_TGT2_BG3 };
 const u16 gOrbEffectBackgroundLayerFlags[] = { BLDCNT_TGT1_BG0, BLDCNT_TGT1_BG1, BLDCNT_TGT1_BG2, BLDCNT_TGT1_BG3 };
 
@@ -494,7 +494,7 @@ static const ShiftGlyphTileShadowedFunc sShiftGlyphTileShadowedFuncs[] =
     ShiftGlyphTile_ShadowedFont_Width8,
 };
 
-const struct WindowTemplate gWindowTemplate_81E6C3C =
+const struct WindowTemplate gDefaultMenuWindowTemplate =
 {
     0, // BG number
     2, // BG character base block
@@ -515,7 +515,7 @@ const struct WindowTemplate gWindowTemplate_81E6C3C =
     BG_SCREEN_ADDR(31), // tilemap
 };
 
-const struct WindowTemplate gWindowTemplate_81E6C58 =
+const struct WindowTemplate gBattleAndEvolutionWindowTemplate =
 {
     0, // BG number
     0, // BG character base block
@@ -536,7 +536,7 @@ const struct WindowTemplate gWindowTemplate_81E6C58 =
     BG_SCREEN_ADDR(24), // tilemap
 };
 
-const struct WindowTemplate gWindowTemplate_81E6C74 =
+const struct WindowTemplate gBoldTextWindowTemplate =
 {
     0, // BG number
     0, // BG character base block
@@ -557,7 +557,7 @@ const struct WindowTemplate gWindowTemplate_81E6C74 =
     NULL, // tilemap
 };
 
-const struct WindowTemplate gWindowTemplate_81E6C90 =
+const struct WindowTemplate gPartyMenuWindowTemplate =
 {
     0, // BG number
     1, // BG character base block
@@ -578,7 +578,7 @@ const struct WindowTemplate gWindowTemplate_81E6C90 =
     BG_SCREEN_ADDR(30), // tilemap
 };
 
-const struct WindowTemplate gWindowTemplate_81E6CAC =
+const struct WindowTemplate gPartyMenuMonDataWindowTemplate =
 {
     0, // BG number
     0, // BG character base block
@@ -599,7 +599,7 @@ const struct WindowTemplate gWindowTemplate_81E6CAC =
     NULL, // tilemap
 };
 
-const struct WindowTemplate gWindowTemplate_81E6CC8 =
+const struct WindowTemplate gPartyMenuActionWindowTemplate =
 {
     2, // BG number
     2, // BG character base block
@@ -641,7 +641,7 @@ const struct WindowTemplate gMenuTextWindowTemplate =
     BG_SCREEN_ADDR(31), // tilemap
 };
 
-const struct WindowTemplate gWindowTemplate_81E6D00 =
+const struct WindowTemplate gPokemonStorageWindowTemplate =
 {
     0, // BG number
     0, // BG character base block
@@ -683,7 +683,7 @@ const struct WindowTemplate gWindowTemplate_81E6D1C =
     BG_SCREEN_ADDR(31), // tilemap
 };
 
-const struct WindowTemplate gWindowTemplate_81E6D38 =
+const struct WindowTemplate gPokemonStorageBoxTextWindowTemplate =
 {
     0, // BG number
     0, // BG character base block
@@ -704,7 +704,7 @@ const struct WindowTemplate gWindowTemplate_81E6D38 =
     NULL, // tilemap
 };
 
-const struct WindowTemplate gWindowTemplate_81E6D54 =
+const struct WindowTemplate gEasyChatInputSelectWindowTemplate =
 {
     3, // BG number
     3, // BG character base block
@@ -725,7 +725,7 @@ const struct WindowTemplate gWindowTemplate_81E6D54 =
     BG_SCREEN_ADDR(15), // tilemap
 };
 
-const struct WindowTemplate gWindowTemplate_81E6D70 =
+const struct WindowTemplate gEasyChatWordSelectLongWordWindowTemplate =
 {
     3, // BG number
     3, // BG character base block
@@ -746,7 +746,7 @@ const struct WindowTemplate gWindowTemplate_81E6D70 =
     BG_SCREEN_ADDR(15), // tilemap
 };
 
-const struct WindowTemplate gWindowTemplate_81E6D8C =
+const struct WindowTemplate gEasyChatTitleAndPhraseWindowTemplate =
 {
     1, // BG number
     0, // BG character base block
@@ -767,7 +767,7 @@ const struct WindowTemplate gWindowTemplate_81E6D8C =
     BG_SCREEN_ADDR(14), // tilemap
 };
 
-const struct WindowTemplate gWindowTemplate_81E6DA8 =
+const struct WindowTemplate gEasyChatMessageWindowTemplate =
 {
     0, // BG number
     0, // BG character base block
@@ -830,7 +830,7 @@ const struct WindowTemplate gWindowTemplate_TrainerCard_Back_Labels =
     BG_SCREEN_ADDR(30), // tilemap
 };
 
-const struct WindowTemplate gWindowTemplate_81E6DFC =
+const struct WindowTemplate gMenuWindowTemplate =
 {
     0, // BG number
     2, // BG character base block
@@ -851,7 +851,7 @@ const struct WindowTemplate gWindowTemplate_81E6DFC =
     BG_SCREEN_ADDR(31), // tilemap
 };
 
-const struct WindowTemplate gWindowTemplate_81E6E18 =
+const struct WindowTemplate gBerryTagWindowTemplate =
 {
     0, // BG number
     2, // BG character base block
@@ -872,7 +872,7 @@ const struct WindowTemplate gWindowTemplate_81E6E18 =
     BG_SCREEN_ADDR(31), // tilemap
 };
 
-const struct WindowTemplate gWindowTemplate_81E6E34 =
+const struct WindowTemplate gPokeblockCaseWindowTemplate =
 {
     1, // BG number
     0, // BG character base block
@@ -893,7 +893,7 @@ const struct WindowTemplate gWindowTemplate_81E6E34 =
     BG_SCREEN_ADDR(31), // tilemap
 };
 
-const struct WindowTemplate gWindowTemplate_81E6E50 =
+const struct WindowTemplate gPokeblockWindowTemplate =
 {
     0, // BG number
     2, // BG character base block
@@ -914,7 +914,7 @@ const struct WindowTemplate gWindowTemplate_81E6E50 =
     BG_SCREEN_ADDR(28), // tilemap
 };
 
-const struct WindowTemplate gWindowTemplate_81E6E6C =
+const struct WindowTemplate gSummaryScreenWindowTemplate =
 {
     0, // BG number
     2, // BG character base block
@@ -935,7 +935,7 @@ const struct WindowTemplate gWindowTemplate_81E6E6C =
     BG_SCREEN_ADDR(30), // tilemap
 };
 
-const struct WindowTemplate gWindowTemplate_81E6E88 =
+const struct WindowTemplate gNamingScreenWindowTemplate =
 {
     0, // BG number
     0, // BG character base block
@@ -956,7 +956,7 @@ const struct WindowTemplate gWindowTemplate_81E6E88 =
     BG_SCREEN_ADDR(31), // tilemap
 };
 
-const struct WindowTemplate gWindowTemplate_81E6EA4 =
+const struct WindowTemplate gNamingScreenKeyboardLowerWindowTemplateBg1 =
 {
     1, // BG number
     0, // BG character base block
@@ -977,7 +977,7 @@ const struct WindowTemplate gWindowTemplate_81E6EA4 =
     BG_SCREEN_ADDR(28), // tilemap
 };
 
-const struct WindowTemplate gWindowTemplate_81E6EC0 =
+const struct WindowTemplate gNamingScreenKeyboardLowerWindowTemplateBg2 =
 {
     2, // BG number
     2, // BG character base block
@@ -998,7 +998,7 @@ const struct WindowTemplate gWindowTemplate_81E6EC0 =
     BG_SCREEN_ADDR(29), // tilemap
 };
 
-const struct WindowTemplate gWindowTemplate_81E6EDC =
+const struct WindowTemplate gNamingScreenKeyboardUpperWindowTemplateBg1 =
 {
     1, // BG number
     0, // BG character base block
@@ -1019,7 +1019,7 @@ const struct WindowTemplate gWindowTemplate_81E6EDC =
     BG_SCREEN_ADDR(28), // tilemap
 };
 
-const struct WindowTemplate gWindowTemplate_81E6EF8 =
+const struct WindowTemplate gNamingScreenKeyboardUpperWindowTemplateBg2 =
 {
     2, // BG number
     2, // BG character base block
@@ -1040,7 +1040,7 @@ const struct WindowTemplate gWindowTemplate_81E6EF8 =
     BG_SCREEN_ADDR(29), // tilemap
 };
 
-const struct WindowTemplate gWindowTemplate_81E6F14 =
+const struct WindowTemplate gNamingScreenKeyboardSymbolsWindowTemplateBg1 =
 {
     1, // BG number
     0, // BG character base block
@@ -1061,7 +1061,7 @@ const struct WindowTemplate gWindowTemplate_81E6F14 =
     BG_SCREEN_ADDR(28), // tilemap
 };
 
-const struct WindowTemplate gWindowTemplate_81E6F30 =
+const struct WindowTemplate gNamingScreenKeyboardSymbolsWindowTemplateBg2 =
 {
     2, // BG number
     2, // BG character base block
@@ -1082,7 +1082,7 @@ const struct WindowTemplate gWindowTemplate_81E6F30 =
     BG_SCREEN_ADDR(29), // tilemap
 };
 
-const struct WindowTemplate gWindowTemplate_81E6F4C =
+const struct WindowTemplate gNamingScreenTextEntryWindowTemplate =
 {
     3, // BG number
     0, // BG character base block
@@ -1103,7 +1103,7 @@ const struct WindowTemplate gWindowTemplate_81E6F4C =
     BG_SCREEN_ADDR(30), // tilemap
 };
 
-const struct WindowTemplate gWindowTemplate_81E6F68 =
+const struct WindowTemplate gBerryBlenderWindowTemplate =
 {
     0, // BG number
     2, // BG character base block
@@ -1124,7 +1124,7 @@ const struct WindowTemplate gWindowTemplate_81E6F68 =
     BG_SCREEN_ADDR(13), // tilemap
 };
 
-const struct WindowTemplate gWindowTemplate_81E6F84 =
+const struct WindowTemplate gTradeAndHatchMessageWindowTemplate =
 {
     0, // BG number
     2, // BG character base block
@@ -1145,7 +1145,7 @@ const struct WindowTemplate gWindowTemplate_81E6F84 =
     BG_SCREEN_ADDR(31), // tilemap
 };
 
-const struct WindowTemplate gWindowTemplate_81E6FA0 =
+const struct WindowTemplate gContestResultsWindowTemplate =
 {
     1, // BG number
     0, // BG character base block
@@ -1187,7 +1187,7 @@ const struct WindowTemplate gWindowTemplate_81E6FBC =
     BG_SCREEN_ADDR(30), // tilemap
 };
 
-const struct WindowTemplate gWindowTemplate_81E6FD8 =
+const struct WindowTemplate gContestMainWindowTemplate =
 {
     0, // BG number
     0, // BG character base block
@@ -1208,7 +1208,7 @@ const struct WindowTemplate gWindowTemplate_81E6FD8 =
     BG_SCREEN_ADDR(24), // tilemap
 };
 
-const struct WindowTemplate gWindowTemplate_81E6FF4 =
+const struct WindowTemplate gContestMenuWindowTemplate =
 {
     0, // BG number
     0, // BG character base block
@@ -1250,7 +1250,7 @@ const struct WindowTemplate gWindowTemplate_81E7010 =
     BG_SCREEN_ADDR(30), // tilemap
 };
 
-const struct WindowTemplate gWindowTemplate_81E702C =
+const struct WindowTemplate gPokedexCryAndSizeWindowTemplate =
 {
     3, // BG number
     2, // BG character base block
@@ -1271,7 +1271,7 @@ const struct WindowTemplate gWindowTemplate_81E702C =
     BG_SCREEN_ADDR(15), // tilemap
 };
 
-const struct WindowTemplate gWindowTemplate_81E7048 =
+const struct WindowTemplate gPokedexListWindowTemplate =
 {
     2, // BG number
     2, // BG character base block
@@ -1292,7 +1292,7 @@ const struct WindowTemplate gWindowTemplate_81E7048 =
     BG_SCREEN_ADDR(14), // tilemap
 };
 
-const struct WindowTemplate gWindowTemplate_81E7064 =
+const struct WindowTemplate gPokedexInfoAndSearchWindowTemplate =
 {
     2, // BG number
     2, // BG character base block
@@ -1313,7 +1313,7 @@ const struct WindowTemplate gWindowTemplate_81E7064 =
     BG_SCREEN_ADDR(14), // tilemap
 };
 
-const struct WindowTemplate gWindowTemplate_81E7080 =
+const struct WindowTemplate gPokenavConditionWindowTemplate =
 {
     3, // BG number
     0, // BG character base block
@@ -1334,7 +1334,7 @@ const struct WindowTemplate gWindowTemplate_81E7080 =
     BG_SCREEN_ADDR(30), // tilemap
 };
 
-const struct WindowTemplate gWindowTemplate_81E709C =
+const struct WindowTemplate gMenuWindowTemplateBg0 =
 {
     0, // BG number
     0, // BG character base block
@@ -1355,7 +1355,7 @@ const struct WindowTemplate gWindowTemplate_81E709C =
     BG_SCREEN_ADDR(31), // tilemap
 };
 
-const struct WindowTemplate gWindowTemplate_81E70B8 =
+const struct WindowTemplate gPokenavRibbonsSummaryWindowTemplate =
 {
     2, // BG number
     0, // BG character base block
@@ -1376,7 +1376,7 @@ const struct WindowTemplate gWindowTemplate_81E70B8 =
     BG_SCREEN_ADDR(30), // tilemap
 };
 
-const struct WindowTemplate gWindowTemplate_81E70D4 =
+const struct WindowTemplate gPokenavListWindowTemplate =
 {
     3, // BG number
     0, // BG character base block
@@ -1397,7 +1397,7 @@ const struct WindowTemplate gWindowTemplate_81E70D4 =
     BG_SCREEN_ADDR(30), // tilemap
 };
 
-const struct WindowTemplate gWindowTemplate_81E70F0 =
+const struct WindowTemplate gPokenavTrainerEyesNameWindowTemplate =
 {
     0, // BG number
     0, // BG character base block
@@ -1418,7 +1418,7 @@ const struct WindowTemplate gWindowTemplate_81E70F0 =
     NULL, // tilemap
 };
 
-const struct WindowTemplate gWindowTemplate_81E710C =
+const struct WindowTemplate gPokenavInfoWindowTemplate =
 {
     0, // BG number
     0, // BG character base block
@@ -1439,7 +1439,7 @@ const struct WindowTemplate gWindowTemplate_81E710C =
     BG_SCREEN_ADDR(31), // tilemap
 };
 
-const struct WindowTemplate gWindowTemplate_81E7128 =
+const struct WindowTemplate gSlotMachineMainWindowTemplate =
 {
     0, // BG number
     2, // BG character base block
@@ -1460,7 +1460,7 @@ const struct WindowTemplate gWindowTemplate_81E7128 =
     BG_SCREEN_ADDR(31), // tilemap
 };
 
-const struct WindowTemplate gWindowTemplate_81E7144 =
+const struct WindowTemplate gSlotMachineInfoBoxWindowTemplate =
 {
     0, // BG number
     2, // BG character base block
@@ -1502,7 +1502,7 @@ const struct WindowTemplate gWindowTemplate_ContestPainting =
     BG_SCREEN_ADDR(10), // tilemap
 };
 
-const struct WindowTemplate gWindowTemplate_81E717C =
+const struct WindowTemplate gInGameTradeWindowTemplate =
 {
     0, // BG number
     3, // BG character base block
@@ -1523,7 +1523,7 @@ const struct WindowTemplate gWindowTemplate_81E717C =
     BG_SCREEN_ADDR(31), // tilemap
 };
 
-const struct WindowTemplate gWindowTemplate_81E7198 =
+const struct WindowTemplate gHallOfFameAndLinkErrorWindowTemplate =
 {
     0, // BG number
     2, // BG character base block
@@ -1544,7 +1544,7 @@ const struct WindowTemplate gWindowTemplate_81E7198 =
     BG_SCREEN_ADDR(15), // tilemap
 };
 
-const struct WindowTemplate gWindowTemplate_81E71B4 =
+const struct WindowTemplate gHallOfFameAndOptionsWindowTemplate =
 {
     0, // BG number
     2, // BG character base block
@@ -1565,7 +1565,7 @@ const struct WindowTemplate gWindowTemplate_81E71B4 =
     BG_SCREEN_ADDR(15), // tilemap
 };
 
-const struct WindowTemplate gWindowTemplate_81E71D0 =
+const struct WindowTemplate gBattleWindowTemplateBg1 =
 {
     1, // BG number
     1, // BG character base block
@@ -1586,7 +1586,7 @@ const struct WindowTemplate gWindowTemplate_81E71D0 =
     BG_SCREEN_ADDR(28), // tilemap
 };
 
-const struct WindowTemplate gWindowTemplate_81E71EC =
+const struct WindowTemplate gBattleWindowTemplateBg2 =
 {
     2, // BG number
     1, // BG character base block
@@ -1607,7 +1607,7 @@ const struct WindowTemplate gWindowTemplate_81E71EC =
     BG_SCREEN_ADDR(30), // tilemap
 };
 
-const struct WindowTemplate gWindowTemplate_81E7208 =
+const struct WindowTemplate gCreditsWindowTemplate =
 {
     0, // BG number
     2, // BG character base block
@@ -1628,7 +1628,7 @@ const struct WindowTemplate gWindowTemplate_81E7208 =
     BG_SCREEN_ADDR(28), // tilemap
 };
 
-const struct WindowTemplate gWindowTemplate_81E7224 =
+const struct WindowTemplate gPokenavAndRegionMapWindowTemplate =
 {
     0, // BG number
     0, // BG character base block
@@ -1670,7 +1670,7 @@ const struct WindowTemplate gMoveTutorMenuFramesWindowTemplate =
     BG_SCREEN_ADDR(30), // tilemap
 };
 
-const struct WindowTemplate gWindowTemplate_81E725C =
+const struct WindowTemplate gTradeMenuTextWindowTemplate =
 {
     0, // BG number
     0, // BG character base block
@@ -1691,7 +1691,7 @@ const struct WindowTemplate gWindowTemplate_81E725C =
     NULL, // tilemap
 };
 
-const struct WindowTemplate gWindowTemplate_81E7278 =
+const struct WindowTemplate gContestResultsTextWindowTemplate =
 {
     0, // BG number
     0, // BG character base block
@@ -1712,7 +1712,7 @@ const struct WindowTemplate gWindowTemplate_81E7278 =
     NULL, // tilemap
 };
 
-const struct WindowTemplate gWindowTemplate_81E7294 =
+const struct WindowTemplate gTradeNicknameWindowTemplate =
 {
     0, // BG number
     0, // BG character base block
@@ -1770,7 +1770,7 @@ u16 InitWindowTileData(struct Window *win, u16 startOffset)
 
     switch (win->template->textMode)
     {
-    case TEXT_MODE_UNKNOWN2:
+    case TEXT_MODE_WINDOW_TILE_GRID:
         retVal = InitVariableWidthFontTileData(win, startOffset);
         break;
     case TEXT_MODE_MONOSPACE:
@@ -1869,7 +1869,7 @@ u32 MultistepInitWindowTileData(struct Window *win, u16 startOffset)
 
     switch (win->template->textMode)
     {
-    case TEXT_MODE_UNKNOWN2:
+    case TEXT_MODE_WINDOW_TILE_GRID:
         retVal = InitVariableWidthFontTileData(win, startOffset);
         break;
     case TEXT_MODE_MONOSPACE:
@@ -1967,11 +1967,11 @@ void Text_InitWindow(struct Window *win, const u8 *text, u16 tileDataStartOffset
     win->fontId = winTemplate->fontId;
     win->language = GAME_LANGUAGE;
     win->paletteNum = winTemplate->paletteNum;
-    win->win_field_B = 0;
-    win->win_field_C = 0;
+    win->clipRightAfterGlyph = 0;
+    win->scrollLineToggle = 0;
     win->delayCounter = 0;
     win->spacing = winTemplate->spacing;
-    win->win_field_F = 0;
+    win->clipLeftAtLineStart = 0;
     win->tilemapLeft = winTemplate->tilemapLeft;
     win->tilemapTop = winTemplate->tilemapTop;
     win->width = winTemplate->width;
@@ -1994,7 +1994,7 @@ void Text_InitWindow(struct Window *win, const u8 *text, u16 tileDataStartOffset
     SetWindowForegroundColor(win, winTemplate->fgColor);
 }
 
-void Text_InitWindow8002E4C(struct Window *win, const u8 *text, u16 tileDataStartOffset, u8 left, u16 top, u32 a6)
+void Text_InitWindowAtPixelPosition(struct Window *win, const u8 *text, u16 tileDataStartOffset, u8 left, u16 top, u32 a6)
 {
     u8 val;
 
@@ -2004,8 +2004,8 @@ void Text_InitWindow8002E4C(struct Window *win, const u8 *text, u16 tileDataStar
     val = 0;
     if (a6)
         val = 255;
-    win->win_field_F = val;
-    if (win->win_field_F)
+    win->clipLeftAtLineStart = val;
+    if (win->clipLeftAtLineStart)
         ClipLeft(win);
 }
 
@@ -2015,8 +2015,8 @@ void Text_SetWindowText(struct Window *win, const u8 *text)
     win->text = text;
     win->textIndex = 0;
     win->downArrowCounter = 0;
-    win->win_field_B = -1;
-    win->win_field_C = 0;
+    win->clipRightAfterGlyph = -1;
+    win->scrollLineToggle = 0;
     win->delayCounter = 0;
 }
 
@@ -2027,8 +2027,8 @@ void Contest_StartTextPrinter(struct Window *win, const u8 *text, u16 tileDataSt
     sWaitType = WAIT_TYPE_NORMAL;
     sLineLength = 26;
     Text_InitWindow(win, text, tileDataStartOffset, left, top);
-    win->win_field_B = -1;
-    if (win->textMode == TEXT_MODE_UNKNOWN0)
+    win->clipRightAfterGlyph = -1;
+    if (win->textMode == TEXT_MODE_SEQUENTIAL_TILE_PAIRS)
     {
         u16 val = GetCursorTileNum(win, 0, 0);
         u8 *buffer = win->tileData + TILE_SIZE_4BPP * val;
@@ -2038,7 +2038,7 @@ void Contest_StartTextPrinter(struct Window *win, const u8 *text, u16 tileDataSt
     }
 }
 
-u8 Text_PrintWindow8002F44(struct Window *win)
+u8 Text_PrintWindowToEnd(struct Window *win)
 {
     while (win->state != WIN_STATE_END)
     {
@@ -2046,13 +2046,13 @@ u8 Text_PrintWindow8002F44(struct Window *win)
         {
             AddToCursorY(win, 16);
             win->cursorX = 0;
-            if (win->win_field_F)
+            if (win->clipLeftAtLineStart)
                 ClipLeft(win);
             win->state = WIN_STATE_NORMAL;
         }
         else if (win->state == WIN_STATE_PLACEHOLDER)
         {
-            sub_8002FA0(win, GetExpandedPlaceholder(win->text[win->textIndex++]));
+            PrintPlaceholderText(win, GetExpandedPlaceholder(win->text[win->textIndex++]));
         }
 
         PrintNextChar(win);
@@ -2060,7 +2060,7 @@ u8 Text_PrintWindow8002F44(struct Window *win)
     return 1;
 }
 
-static u8 sub_8002FA0(struct Window *win, const u8 *text)
+static u8 PrintPlaceholderText(struct Window *win, const u8 *text)
 {
     u8 retVal;
     u8 savedLanguage = win->language;
@@ -2070,7 +2070,7 @@ static u8 sub_8002FA0(struct Window *win, const u8 *text)
     win->text = text;
     win->textIndex = 0;
     win->state = WIN_STATE_NORMAL;
-    retVal = Text_PrintWindow8002F44(win);
+    retVal = Text_PrintWindowToEnd(win);
     win->text = savedText;
     win->textIndex = savedTextIndex;
     win->state = WIN_STATE_NORMAL;
@@ -2270,7 +2270,7 @@ static void DrawSpace(struct Window *win)
     }
 }
 
-static void sub_8003344(struct Window *win, u8 newX)
+static void DrawSpacesToCursorX(struct Window *win, u8 newX)
 {
     u8 savedSpacing = win->spacing;
 
@@ -2294,7 +2294,7 @@ static void sub_8003344(struct Window *win, u8 newX)
 
 static u8 ExtCtrlCode_Skip(struct Window *win)
 {
-    sub_8003344(win, win->cursorX + win->text[win->textIndex++]);
+    DrawSpacesToCursorX(win, win->cursorX + win->text[win->textIndex++]);
     return 1;
 }
 
@@ -2307,7 +2307,7 @@ static u8 ExtCtrlCode_SetCursorX(struct Window *win)
 
 static u8 ExtCtrlCode_SkipTo(struct Window *win)
 {
-    sub_8003344(win, win->text[win->textIndex++]);
+    DrawSpacesToCursorX(win, win->text[win->textIndex++]);
     return 1;
 }
 
@@ -2339,7 +2339,7 @@ u8 Text_PrintWindowSimple(struct Window *win)
         {
             AddToCursorY(win, 16);
             win->cursorX = 0;
-            if (win->win_field_F)
+            if (win->clipLeftAtLineStart)
                 ClipLeft(win);
             win->state = WIN_STATE_NORMAL;
         }
@@ -2355,10 +2355,10 @@ u8 Text_PrintWindowSimple(struct Window *win)
 u8 Text_InitWindowAndPrintText(struct Window *win, const u8 *text, u16 tileDataStartOffset, u8 left, u8 top)
 {
     Text_InitWindow(win, text, tileDataStartOffset, left, top);
-    return Text_PrintWindow8002F44(win);
+    return Text_PrintWindowToEnd(win);
 }
 
-u8 sub_8003490(struct Window *win, u8 c, u16 tileDataStartOffset, u8 left, u8 top)
+u8 Text_InitWindowAndPrintChar(struct Window *win, u8 c, u16 tileDataStartOffset, u8 left, u8 top)
 {
     u8 retVal;
     u8 text[2];
@@ -2372,24 +2372,24 @@ u8 sub_8003490(struct Window *win, u8 c, u16 tileDataStartOffset, u8 left, u8 to
 
 void RenderTextHandleBold(u8 *pixels, const u8 *str)
 {
-    Text_InitWindow8004E3C(&gWindowTemplate_81E6C74, pixels, str);
+    Text_RenderToTileBuffer(&gBoldTextWindowTemplate, pixels, str);
 }
 
-u8 sub_80034EC(u8 *str)
+u8 GetBoldTextWidth(u8 *str)
 {
-    return Text_GetStringWidthFromWindowTemplate((struct WindowTemplate *)&gWindowTemplate_81E6C74, str);
+    return Text_GetStringWidthFromWindowTemplate((struct WindowTemplate *)&gBoldTextWindowTemplate, str);
 }
 
-u8 *sub_8003504(u8 *dest, s32 value, u8 alignAmount, u8 alignType)
+u8 *AlignBoldTextInteger(u8 *dest, s32 value, u8 alignAmount, u8 alignType)
 {
-    sTempWindow.template = (struct WindowTemplate *)&gWindowTemplate_81E6C74;
+    sTempWindow.template = (struct WindowTemplate *)&gBoldTextWindowTemplate;
     Text_InitWindow(&sTempWindow, NULL, 0, 0, 0);
-    return AlignInt2(&sTempWindow, dest, value, alignAmount, alignType);
+    return AlignIntWithClear(&sTempWindow, dest, value, alignAmount, alignType);
 }
 
-u8 *sub_8003558(u8 *dest, const u8 *src, u8 alignAmount, u8 alignType)
+u8 *AlignBoldTextString(u8 *dest, const u8 *src, u8 alignAmount, u8 alignType)
 {
-    sTempWindow.template = (struct WindowTemplate *)&gWindowTemplate_81E6C74;
+    sTempWindow.template = (struct WindowTemplate *)&gBoldTextWindowTemplate;
     Text_InitWindow(&sTempWindow, src, 0, 0, 0);
     return AlignString(&sTempWindow, dest, src, alignAmount, alignType);
 }
@@ -2519,9 +2519,9 @@ static u8 UpdateWindowText(struct Window *win)
 }
 
 #if defined(ENGLISH)
-#define SUB_800374C_LINE_LENGTH 26
+#define BATTLE_TEXT_LINE_LENGTH 26
 #elif defined(GERMAN)
-#define SUB_800374C_LINE_LENGTH 27
+#define BATTLE_TEXT_LINE_LENGTH 27
 #endif
 
 u8 Text_UpdateWindowInBattle(struct Window *win)
@@ -2529,7 +2529,7 @@ u8 Text_UpdateWindowInBattle(struct Window *win)
     u8 retVal;
 
     sWaitType = WAIT_TYPE_BATTLE;
-    sLineLength = SUB_800374C_LINE_LENGTH;
+    sLineLength = BATTLE_TEXT_LINE_LENGTH;
     retVal = UpdateWindowText(win);
     sLineLength = 26;
     sWaitType = WAIT_TYPE_NORMAL;
@@ -2572,7 +2572,7 @@ u32 Text_UpdateWindowOverrideLineLength(struct Window *win, u8 lineLength)
 static void PrintGlyph_TextMode0(struct Window *win, u32 glyphId)
 {
     AddToCursorX(win, DrawGlyph_TextMode0(win, glyphId));
-    if (win->win_field_B)
+    if (win->clipRightAfterGlyph)
         ClipRight(win);
 }
 
@@ -2627,7 +2627,7 @@ static void PrintGlyph_TextMode2(struct Window *win, u32 glyphId)
     u8 width = GetGlyphWidth(win, glyphId);
     DrawGlyph_TextMode2(win, glyphId);
     AddToCursorX(win, width);
-    if (win->win_field_B)
+    if (win->clipRightAfterGlyph)
         ClipRight(win);
 }
 
@@ -2797,14 +2797,14 @@ static void ApplyColors_ShadowedFont(const void *src, void *dest, u8 fgColor, u8
 
 static void SetCursorX(struct Window *win, u8 x)
 {
-    if (win->textMode == TEXT_MODE_UNKNOWN0 && ((win->left + win->cursorX) & (TILE_WIDTH - 1)))
+    if (win->textMode == TEXT_MODE_SEQUENTIAL_TILE_PAIRS && ((win->left + win->cursorX) & (TILE_WIDTH - 1)))
         win->tileDataOffset += 2;
     win->cursorX = x;
 }
 
 static void AddToCursorX(struct Window *win, u8 deltaX)
 {
-    if (win->textMode == TEXT_MODE_UNKNOWN0)
+    if (win->textMode == TEXT_MODE_SEQUENTIAL_TILE_PAIRS)
     {
         u8 x = win->cursorX;
         win->cursorX += deltaX;
@@ -2819,7 +2819,7 @@ static void AddToCursorX(struct Window *win, u8 deltaX)
 
 static void AddToCursorY(struct Window *win, u8 deltaY)
 {
-    if (win->textMode == TEXT_MODE_UNKNOWN0 && ((win->left + win->cursorX) & (TILE_WIDTH - 1)))
+    if (win->textMode == TEXT_MODE_SEQUENTIAL_TILE_PAIRS && ((win->left + win->cursorX) & (TILE_WIDTH - 1)))
         win->tileDataOffset += 2;
     win->cursorY += deltaY;
 }
@@ -2828,8 +2828,8 @@ static void EraseAtCursor(struct Window *win)
 {
     switch (win->textMode)
     {
-    case TEXT_MODE_UNKNOWN0:
-    case TEXT_MODE_UNKNOWN2:
+    case TEXT_MODE_SEQUENTIAL_TILE_PAIRS:
+    case TEXT_MODE_WINDOW_TILE_GRID:
         DrawGlyphTiles(win, CHAR_SPACE, TILE_WIDTH);
         break;
     case TEXT_MODE_MONOSPACE:
@@ -2982,13 +2982,13 @@ static void ScrollWindowTextLines(struct Window *win)
 {
     switch (win->textMode)
     {
-    case TEXT_MODE_UNKNOWN0:
+    case TEXT_MODE_SEQUENTIAL_TILE_PAIRS:
         ScrollWindowTextLines_TextMode0(win);
         break;
     case TEXT_MODE_MONOSPACE:
         ScrollWindowTextLines_TextModeMonospace(win);
         break;
-    case TEXT_MODE_UNKNOWN2:
+    case TEXT_MODE_WINDOW_TILE_GRID:
         ScrollWindowTextLines_TextMode2(win);
         break;
     }
@@ -3005,11 +3005,11 @@ static void ScrollWindowTextLines_TextMode0(struct Window *win)
     }
     else
     {
-        if (win->win_field_C & 2)
+        if (win->scrollLineToggle & 2)
             win->tileDataOffset = 2 * sLineLength + 2;
         else
             win->tileDataOffset = 2;
-        win->win_field_C ^= 2;
+        win->scrollLineToggle ^= 2;
         win->cursorX = 0;
         DoScroll_TextMode0(win, sLineLength);
     }
@@ -3043,7 +3043,7 @@ static void ScrollWindowTextLines_TextModeMonospace(struct Window *win)
     }
     else
     {
-        win->win_field_C ^= 2;
+        win->scrollLineToggle ^= 2;
         win->cursorX = 0;
         DoScroll_TextModeMonospace(win, sLineLength);
     }
@@ -3074,7 +3074,7 @@ static void ScrollWindowTextLines_TextMode2(struct Window *win)
     }
     else
     {
-        win->win_field_C ^= 2;
+        win->scrollLineToggle ^= 2;
         win->cursorX = 0;
         DoScroll_TextMode2(win, sLineLength);
     }
@@ -3119,14 +3119,14 @@ void Text_ClearWindow(struct Window *win)
 {
     switch (win->textMode)
     {
-    case TEXT_MODE_UNKNOWN0:
+    case TEXT_MODE_SEQUENTIAL_TILE_PAIRS:
         ClearWindowTextLines_TextMode0_TextMode1(win, sLineLength);
         win->tileDataOffset = 2;
         break;
     case TEXT_MODE_MONOSPACE:
         ClearWindowTextLines_TextMode0_TextMode1(win, sLineLength);
         break;
-    case TEXT_MODE_UNKNOWN2:
+    case TEXT_MODE_WINDOW_TILE_GRID:
         ClearWindowTextLines_TextMode2(win, sLineLength);
         break;
     }
@@ -3140,7 +3140,7 @@ static void ClearWindowTextLines_TextMode0_TextMode1(struct Window *win, u8 line
 
     win->cursorX = 0;
     win->cursorY = 0;
-    win->win_field_C = 0;
+    win->scrollLineToggle = 0;
 
     buffer = GetCursorTilemapPointer(win);
     fill = GetBlankTileNum(win) | (win->paletteNum << 12);
@@ -3159,7 +3159,7 @@ static void ClearWindowTextLines_TextMode2(struct Window *win, u8 lineLength)
 
     win->cursorX = 0;
     win->cursorY = 0;
-    win->win_field_C = 0;
+    win->scrollLineToggle = 0;
 
     buffer = win->tileData + TILE_SIZE_4BPP * GetCursorTileNum(win, 0, 0);
     CpuFastFill(sGlyphBuffer.background, buffer, TILE_SIZE_4BPP * lineLength);
@@ -3191,8 +3191,8 @@ static void DrawDownArrow(struct Window *win)
             WriteGlyphTilemap(win, tileNum, tileNum + 1);
             break;
         }
-        case TEXT_MODE_UNKNOWN0:
-        case TEXT_MODE_UNKNOWN2:
+        case TEXT_MODE_SEQUENTIAL_TILE_PAIRS:
+        case TEXT_MODE_WINDOW_TILE_GRID:
         {
             struct GlyphTileInfo glyphTileInfo;
             glyphTileInfo.textMode = win->textMode;
@@ -3376,9 +3376,9 @@ static u16 GetBlankTileNum(struct Window *win)
 
     switch (win->textMode)
     {
-    case TEXT_MODE_UNKNOWN0:
+    case TEXT_MODE_SEQUENTIAL_TILE_PAIRS:
         break;
-    case TEXT_MODE_UNKNOWN2:
+    case TEXT_MODE_WINDOW_TILE_GRID:
         retVal++;
         break;
     case TEXT_MODE_MONOSPACE:
@@ -3457,7 +3457,7 @@ u8 GetExtCtrlCodeLength(u8 code)
     return length;
 }
 
-u8 *AlignInt1(struct Window *win, u8 *dest, s32 value, u8 alignAmount, u8 alignType)
+u8 *AlignIntWithClearTo(struct Window *win, u8 *dest, s32 value, u8 alignAmount, u8 alignType)
 {
     u8 temp[16];
     u8 width;
@@ -3508,7 +3508,7 @@ u8 *AlignInt1(struct Window *win, u8 *dest, s32 value, u8 alignAmount, u8 alignT
     return dest;
 }
 
-u8 *AlignInt2(struct Window *win, u8 *dest, s32 value, u8 alignAmount, u8 alignType)
+u8 *AlignIntWithClear(struct Window *win, u8 *dest, s32 value, u8 alignAmount, u8 alignType)
 {
     u8 temp[16];
     u8 width;
@@ -3674,10 +3674,10 @@ u8 GetStringWidth(struct Window *win, const u8 *str)
     return width;
 }
 
-u8 Text_InitWindow8004D04(struct Window *win, const u8 *text, u16 tileDataStartOffset, u8 left, u16 top, u32 a6)
+u8 Text_InitWindowAtPixelPositionAndPrint(struct Window *win, const u8 *text, u16 tileDataStartOffset, u8 left, u16 top, u32 a6)
 {
-    Text_InitWindow8002E4C(win, text, tileDataStartOffset, left, top, a6);
-    return Text_PrintWindow8002F44(win);
+    Text_InitWindowAtPixelPosition(win, text, tileDataStartOffset, left, top, a6);
+    return Text_PrintWindowToEnd(win);
 }
 
 u8 Text_InitWindow_RightAligned(struct Window *win, const u8 *text, u16 tileDataStartOffset, u8 right, u8 top)
@@ -3689,7 +3689,7 @@ u8 Text_InitWindow_RightAligned(struct Window *win, const u8 *text, u16 tileData
     if (width)
         width = TILE_WIDTH - width;
     Window_MoveCursor(win, width, 0);
-    return Text_PrintWindow8002F44(win);
+    return Text_PrintWindowToEnd(win);
 }
 
 u8 Text_InitWindow_Centered(struct Window *win, const u8 *text, u16 tileDataStartOffset, u8 left, u8 top, u16 width)
@@ -3700,7 +3700,7 @@ u8 Text_InitWindow_Centered(struct Window *win, const u8 *text, u16 tileDataStar
     EraseAtCursor(win);
     width &= (TILE_WIDTH - 1);
     Window_MoveCursor(win, width, 0);
-    return Text_PrintWindow8002F44(win);
+    return Text_PrintWindowToEnd(win);
 }
 
 u8 Text_GetWindowPaletteNum(struct Window *win)
@@ -3715,12 +3715,12 @@ void Text_GetTextColors(struct Window *win, u8 *fgColor, u8 *bgColor, u8 *shadow
     *shadowColor = win->shadowColor;
 }
 
-void Text_InitWindow8004E3C(const struct WindowTemplate *winTemplate, u8 *tileData, const u8 *text)
+void Text_RenderToTileBuffer(const struct WindowTemplate *winTemplate, u8 *tileData, const u8 *text)
 {
     sTempWindow.template = winTemplate;
     Text_InitWindow(&sTempWindow, text, 0, 0, 0);
     sTempWindow.tileData = tileData;
-    Text_PrintWindow8002F44(&sTempWindow);
+    Text_PrintWindowToEnd(&sTempWindow);
 }
 
 u8 Text_GetStringWidthFromWindowTemplate(const struct WindowTemplate *winTemplate, const u8 *s)
@@ -3819,7 +3819,7 @@ s32 StringCompareWithoutExtCtrlCodes(const u8 *str1, const u8 *str2)
     return retVal;
 }
 
-u8 sub_8004FD0(struct Window *win, u8 *dest, const u8 *src, u16 tileDataStartOffset, u8 left, u16 top, u8 width, u32 a8)
+u8 Text_PrintWithLineClearing(struct Window *win, u8 *dest, const u8 *src, u16 tileDataStartOffset, u8 left, u16 top, u8 width, u32 a8)
 {
     u8 newlineCount = 0;
     u8 extCtrlCodeLength;
@@ -3869,8 +3869,8 @@ u8 sub_8004FD0(struct Window *win, u8 *dest, const u8 *src, u16 tileDataStartOff
     if (endsWithoutNewline)
         newlineCount++;
 
-    Text_InitWindow8002E4C(win, start, tileDataStartOffset, left, top, a8);
-    Text_PrintWindow8002F44(win);
+    Text_InitWindowAtPixelPosition(win, start, tileDataStartOffset, left, top, a8);
+    Text_PrintWindowToEnd(win);
 
     return newlineCount;
 }
@@ -3895,7 +3895,7 @@ static s32 DrawGlyphTile_UnshadowedFont(struct GlyphTileInfo *glyphTileInfo)
     if (glyphTileInfo->startPixel + glyphTileInfo->width > TILE_WIDTH)
     {
         u32 mask2 = masks[1];
-        if (glyphTileInfo->textMode == TEXT_MODE_UNKNOWN2)
+        if (glyphTileInfo->textMode == TEXT_MODE_WINDOW_TILE_GRID)
         {
             glyphBuffer->pixelRows[8] = buffer[8] & mask2;
             glyphBuffer->pixelRows[9] = buffer[9] & mask2;
@@ -3935,7 +3935,7 @@ static s32 DrawGlyphTile_UnshadowedFont(struct GlyphTileInfo *glyphTileInfo)
 
     if (glyphTileInfo->startPixel + glyphTileInfo->width > TILE_WIDTH)
     {
-        if (glyphTileInfo->textMode != TEXT_MODE_UNKNOWN2)
+        if (glyphTileInfo->textMode != TEXT_MODE_WINDOW_TILE_GRID)
             buffer += 8;
         buffer[8] = glyphBuffer->pixelRows[8];
         buffer[9] = glyphBuffer->pixelRows[9];
@@ -4107,7 +4107,7 @@ static s32 DrawGlyphTile_ShadowedFont(struct GlyphTileInfo *glyphTileInfo)
     if (glyphTileInfo->startPixel + glyphTileInfo->width > TILE_WIDTH)
     {
         u32 mask2 = masks[1];
-        if (glyphTileInfo->textMode == TEXT_MODE_UNKNOWN2)
+        if (glyphTileInfo->textMode == TEXT_MODE_WINDOW_TILE_GRID)
         {
             glyphBuffer->pixelRows[8] = buffer[8] & mask2;
             glyphBuffer->pixelRows[9] = buffer[9] & mask2;
@@ -4144,7 +4144,7 @@ static s32 DrawGlyphTile_ShadowedFont(struct GlyphTileInfo *glyphTileInfo)
 
     if (glyphTileInfo->startPixel + glyphTileInfo->width > TILE_WIDTH)
     {
-        if (glyphTileInfo->textMode != TEXT_MODE_UNKNOWN2)
+        if (glyphTileInfo->textMode != TEXT_MODE_WINDOW_TILE_GRID)
             buffer += 8;
         buffer[8] = glyphBuffer->pixelRows[8];
         buffer[9] = glyphBuffer->pixelRows[9];
@@ -4382,7 +4382,7 @@ static u16 GetCursorTileNum(struct Window *win, u32 xOffset, u32 yOffset)
 {
     u16 index;
 
-    if (win->textMode == TEXT_MODE_UNKNOWN2)
+    if (win->textMode == TEXT_MODE_WINDOW_TILE_GRID)
         index = win->tileDataStartOffset
               + win->tileDataOffset
               + (((win->top + win->cursorY) >> 3) + yOffset) * win->width

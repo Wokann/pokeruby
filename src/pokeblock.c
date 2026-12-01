@@ -322,15 +322,15 @@ static bool8 InitPokeblockMenu(void)
             gMain.state++;
             break;
         case  5:
-            Text_LoadWindowTemplate(&gWindowTemplate_81E6E34);
+            Text_LoadWindowTemplate(&gPokeblockCaseWindowTemplate);
             gMain.state++;
             break;
         case  6:
-            Text_LoadWindowTemplate(&gWindowTemplate_81E6E50);
+            Text_LoadWindowTemplate(&gPokeblockWindowTemplate);
             gMain.state++;
             break;
         case  7:
-            MultistepInitMenuWindowBegin(&gWindowTemplate_81E6E34);
+            MultistepInitMenuWindowBegin(&gPokeblockCaseWindowTemplate);
             gMain.state++;
             break;
         case  8:
@@ -340,7 +340,7 @@ static bool8 InitPokeblockMenu(void)
             }
             break;
         case  9:
-            MultistepInitMenuWindowBegin(&gWindowTemplate_81E6E50);
+            MultistepInitMenuWindowBegin(&gPokeblockWindowTemplate);
             gMain.state++;
             break;
         case 10:
@@ -491,13 +491,13 @@ void debug_sub_8120F98(void)
 
 static void DrawPokeblockMenuTitleText(void)
 {
-    BasicInitMenuWindow(&gWindowTemplate_81E6E34);
+    BasicInitMenuWindow(&gPokeblockCaseWindowTemplate);
     MenuPrint_Centered(GetItemName(ITEM_POKEBLOCK_CASE), 2, 1, 0x48);
 }
 
 static void sub_810BB30(void)
 {
-    BasicInitMenuWindow(&gWindowTemplate_81E6E34);
+    BasicInitMenuWindow(&gPokeblockCaseWindowTemplate);
     Menu_PrintText(gText_Spicy,   2, 13);
     Menu_PrintText(gText_Dry,     2, 15);
     Menu_PrintText(gText_Sweet,   2, 17);
@@ -510,7 +510,7 @@ static void UpdatePokeblockList(u8 scrollOffset)
     u8 i;
     u8 y;
     u8 *buf;
-    BasicInitMenuWindow(&gWindowTemplate_81E6E34);
+    BasicInitMenuWindow(&gPokeblockCaseWindowTemplate);
     for (i = scrollOffset; i <= scrollOffset + (MAX_MENU_ITEMS - 1); i++)
     {
         y = (i - scrollOffset) << 1;
@@ -642,7 +642,7 @@ static void DrawPokeblockInfo(bool8 isSwapping)
             gBGTilemapBuffers[2][v0 + 32] = 15;
         }
     }
-    BasicInitMenuWindow(&gWindowTemplate_81E6E34);
+    BasicInitMenuWindow(&gPokeblockCaseWindowTemplate);
     if (sPokeblockMenu.selectedRow + sPokeblockMenu.scrollOffset != sPokeblockMenu.unk2)
     {
         AlignInt1InMenuWindow(gStringVar1, GetPokeblocksFeel(&gSaveBlock1.pokeblocks[sPokeblockMenu.selectedRow + sPokeblockMenu.scrollOffset]), 16, 1);
@@ -858,7 +858,7 @@ static void ShowPokeblockActionsWindow(u8 taskId)
         v0 = 2;
     StopVerticalScrollIndicators(SCROLL_ARROW_UP);
     StopVerticalScrollIndicators(SCROLL_ARROW_DOWN);
-    BasicInitMenuWindow(&gWindowTemplate_81E6E50);
+    BasicInitMenuWindow(&gPokeblockWindowTemplate);
     Menu_DrawStdWindowFrame(7, v0 + 4, 13, 11);
     PrintMenuActionTexts(8, v0 + 5, sNumPokeblockActions, sPokeblockMenuActions, sPokeblockActionIds);
     InitMenu(0, 8, v0 + 5, sNumPokeblockActions, 0, 5);
@@ -914,7 +914,7 @@ static void PokeblockAction_UseOnField(u8 taskId)
 
 static void sub_810C540(u8 taskId)
 {
-    BasicInitMenuWindow(&gWindowTemplate_81E6E50);
+    BasicInitMenuWindow(&gPokeblockWindowTemplate);
     Menu_DestroyCursor();
     Menu_EraseWindowRect(7, 4, 13, 11);
     StringCopy(gStringVar1, gPokeblockNames[gSaveBlock1.pokeblocks[sPokeblockMenu.selectedRow + sPokeblockMenu.scrollOffset].color]);
@@ -952,7 +952,7 @@ static void CloseTossPokeblockWindow(u8 taskId)
     {
         SetVerticalScrollIndicators(SCROLL_ARROW_DOWN, VISIBLE);
     }
-    BasicInitMenuWindow(&gWindowTemplate_81E6E50);
+    BasicInitMenuWindow(&gPokeblockWindowTemplate);
     Menu_EraseWindowRect(7, 6, 13, 11);
     Menu_EraseWindowRect(0, 14, 29, 19);
     gTasks[taskId].func = Task_HandlePokeblockMenuInput;
@@ -968,7 +968,7 @@ static void sub_810C6DC(u8 taskId)
 
 static void sub_810C704(u8 taskId)
 {
-    BasicInitMenuWindow(&gWindowTemplate_81E6E34);
+    BasicInitMenuWindow(&gPokeblockCaseWindowTemplate);
     sub_810BC84(sPokeblockMenu.scrollOffset);
     SetVerticalScrollIndicators(SCROLL_ARROW_DOWN, INVISIBLE);
     gTasks[taskId].func = sub_810C6DC;

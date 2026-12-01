@@ -464,7 +464,7 @@ static void SafariHandleChooseAction(void)
     gBattlerControllerFuncs[gActiveBattler] = HandleInputChooseAction;
 
     Text_InitWindow(&gWindowTemplate_Contest_MoveDescription, gText_SafariZoneMenu, 400, 18, 35);
-    Text_PrintWindow8002F44(&gWindowTemplate_Contest_MoveDescription);
+    Text_PrintWindowToEnd(&gWindowTemplate_Contest_MoveDescription);
     MenuCursor_Create814A5C0(0, 0xFFFF, 12, 11679, 0);
 
     for (i = 0; i < 4; i++)
@@ -474,7 +474,7 @@ static void SafariHandleChooseAction(void)
     BattleStringExpandPlaceholdersToDisplayedString(gText_WhatWillPkmnDo2);
 
     Text_InitWindow(&gWindowTemplate_Contest_MoveDescription, gDisplayedStringBattle, SUB_812BB10_TILE_DATA_OFFSET, 2, 35);
-    Text_PrintWindow8002F44(&gWindowTemplate_Contest_MoveDescription);
+    Text_PrintWindowToEnd(&gWindowTemplate_Contest_MoveDescription);
 }
 
 static void SafariHandleYesNoBox(void)

@@ -503,8 +503,8 @@ void CB2_StartCreditsSequence(void)
     bikeTaskId = gTasks[taskId].tTaskId_BikeScene;
     gTasks[bikeTaskId].tState = 40;
 
-    Text_LoadWindowTemplate(&gWindowTemplate_81E7208);
-    InitMenuWindow(&gWindowTemplate_81E7208);
+    Text_LoadWindowTemplate(&gCreditsWindowTemplate);
+    InitMenuWindow(&gCreditsWindowTemplate);
     LoadPalette(&sCredits_Pal, BG_PLTT_ID(8), sizeof(sCredits_Pal));
 
     CpuCopy16(&gUnknown_0840B7FC, (void *)(VRAM + 0xBEE0), sizeof(gUnknown_0840B7FC));

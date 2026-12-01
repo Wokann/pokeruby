@@ -772,8 +772,8 @@ static void InitSlotMachine(void)
 
 static void SlotMachineSetup_3_0(void)
 {
-    Text_LoadWindowTemplate(&gWindowTemplate_81E7128);
-    InitMenuWindow(&gWindowTemplate_81E7128);
+    Text_LoadWindowTemplate(&gSlotMachineMainWindowTemplate);
+    InitMenuWindow(&gSlotMachineMainWindowTemplate);
 }
 
 static void SlotMachineSetup_InitPalsSpritesTasks(void)
@@ -3362,7 +3362,7 @@ static void InfoBox_DrawWindow(struct Task *task)
 {
     DestroyDigitalDisplayScene();
     LoadInfoBoxTilemap();
-    BasicInitMenuWindow(&gWindowTemplate_81E7144);
+    BasicInitMenuWindow(&gSlotMachineInfoBoxWindowTemplate);
     Menu_PrintTextPixelCoords(gText_ReelTimeHelp, 10, 32, 1);
     BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
     task->tState++;
@@ -3380,7 +3380,7 @@ static void InfoBox_WaitInput(struct Task *task)
 static void sub_8104BFC(struct Task *task)
 {
     Menu_EraseScreen();
-    BasicInitMenuWindow(&gWindowTemplate_81E7128);
+    BasicInitMenuWindow(&gSlotMachineMainWindowTemplate);
     LoadMenuAndReelOverlayTilemaps();
     CreateDigitalDisplayScene(task->data[1]);
     LoadPikaPowerMeter(sSlotMachine->pikaPowerBolts);

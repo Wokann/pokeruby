@@ -135,7 +135,7 @@ static bool8 SetupClearSaveDataScreen(void)
         ResetTasks();
         ResetSpriteData();
 
-        Text_LoadWindowTemplate(&gWindowTemplate_81E6C3C);
+        Text_LoadWindowTemplate(&gDefaultMenuWindowTemplate);
         InitMenuWindow(&gMenuTextWindowTemplate);
         BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_WHITEALPHA);
 

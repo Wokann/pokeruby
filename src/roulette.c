@@ -1136,7 +1136,7 @@ static void CB2_LoadRoulette(void)
         gMain.state++;
         break;
     case 2:
-        Text_LoadWindowTemplate(&gWindowTemplate_81E6C3C);
+        Text_LoadWindowTemplate(&gDefaultMenuWindowTemplate);
         InitMenuWindow(&gMenuTextWindowTemplate);
         LoadPalette(sWheel_Pal, BG_PLTT_ID(0), 14 * PLTT_SIZE_4BPP);
         gMain.state++;

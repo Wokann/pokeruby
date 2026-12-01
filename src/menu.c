@@ -186,7 +186,7 @@ void sub_8071F40(const u8 *str)
 
 void sub_8071F60(u8 a1, u8 a2, u8 a3)
 {
-    sub_8003490(gMenuWindowPtr, a1, gMenuTextTileOffset, a2, a3);
+    Text_InitWindowAndPrintChar(gMenuWindowPtr, a1, gMenuTextTileOffset, a2, a3);
 }
 
 u16 unref_sub_8071F98(u8 x, u8 y)
@@ -619,22 +619,22 @@ s8 Menu_ProcessInputNoWrap_(void)
 
 u8 Menu_PrintTextPixelCoords(const u8 *text, u8 left, u16 top, u8 a4)
 {
-    return Text_InitWindow8004D04(gMenuWindowPtr, text, gMenuTextTileOffset, left, top, a4);
+    return Text_InitWindowAtPixelPositionAndPrint(gMenuWindowPtr, text, gMenuTextTileOffset, left, top, a4);
 }
 
 u8 sub_8072A18(const u8 *text, u8 left, u16 top, u8 width, u32 a5)
 {
-    return sub_8004FD0(gMenuWindowPtr, NULL, text, gMenuTextTileOffset, left, top, width, a5);
+    return Text_PrintWithLineClearing(gMenuWindowPtr, NULL, text, gMenuTextTileOffset, left, top, width, a5);
 }
 
 u8 unref_sub_8072A5C(u8 *dest, u8 *src, u8 left, u16 top, u8 width, u32 a6)
 {
-    return sub_8004FD0(gMenuWindowPtr, dest, src, gMenuTextTileOffset, left, top, width, a6);
+    return Text_PrintWithLineClearing(gMenuWindowPtr, dest, src, gMenuTextTileOffset, left, top, width, a6);
 }
 
 int sub_8072AB0(const u8 *str, u8 left, u16 top, u8 width, u8 height, u32 a6)
 {
-    u8 newlineCount = sub_8004FD0(gMenuWindowPtr, NULL, str, gMenuTextTileOffset, left, top, width, a6);
+    u8 newlineCount = Text_PrintWithLineClearing(gMenuWindowPtr, NULL, str, gMenuTextTileOffset, left, top, width, a6);
 
 #if ENGLISH
     left /= TILE_WIDTH;
@@ -680,12 +680,12 @@ void MenuPrint_Centered(const u8 *text, u8 left, u8 top, u16 width)
 
 u8 *AlignInt1InMenuWindow(u8 *dest, s32 value, u8 alignAmount, u8 alignType)
 {
-    return AlignInt1(gMenuWindowPtr, dest, value, alignAmount, alignType);
+    return AlignIntWithClearTo(gMenuWindowPtr, dest, value, alignAmount, alignType);
 }
 
 u8 *AlignInt2InMenuWindow(u8 *dest, s32 value, u8 alignAmount, u8 alignType)
 {
-    return AlignInt2(gMenuWindowPtr, dest, value, alignAmount, alignType);
+    return AlignIntWithClear(gMenuWindowPtr, dest, value, alignAmount, alignType);
 }
 
 u8 *AlignStringInMenuWindow(u8 *dest, const u8 *src, u8 alignAmount, u8 alignType)

@@ -205,7 +205,7 @@ static void CB2_InitBattleInternal(void)
         gScanlineEffectRegBuffers[1][i] = WIN_RANGE(255, 16);
     }
     ScanlineEffect_SetParams(sIntroScanlineParams16Bit);
-    Text_LoadWindowTemplate(&gWindowTemplate_81E6C58);
+    Text_LoadWindowTemplate(&gBattleAndEvolutionWindowTemplate);
     ResetPaletteFade();
     gBattle_BG0_X = 0;
     gBattle_BG0_Y = 0;
@@ -223,9 +223,9 @@ static void CB2_InitBattleInternal(void)
     gBattleEnvironment = BattleSetup_GetEnvironmentId();
 #endif
 
-    Text_InitWindowWithTemplate(&gWindowTemplate_Contest_MoveDescription, &gWindowTemplate_81E6C58);
-    Text_InitWindowWithTemplate(&gUnknown_030041D0, &gWindowTemplate_81E71D0);
-    Text_InitWindowWithTemplate(&gUnknown_03004250, &gWindowTemplate_81E71EC);
+    Text_InitWindowWithTemplate(&gWindowTemplate_Contest_MoveDescription, &gBattleAndEvolutionWindowTemplate);
+    Text_InitWindowWithTemplate(&gUnknown_030041D0, &gBattleWindowTemplateBg1);
+    Text_InitWindowWithTemplate(&gUnknown_03004250, &gBattleWindowTemplateBg2);
     InitBattleBgsVideo();
     LoadBattleTextboxAndBackground();
     ResetSpriteData();
@@ -1223,7 +1223,7 @@ void CB2_InitEndLinkBattle(void)
         gScanlineEffectRegBuffers[0][i] = WIN_RANGE(255, 16);
         gScanlineEffectRegBuffers[1][i] = WIN_RANGE(255, 16);
     }
-    Text_LoadWindowTemplate(&gWindowTemplate_81E6C58);
+    Text_LoadWindowTemplate(&gBattleAndEvolutionWindowTemplate);
     ResetPaletteFade();
     gBattle_BG0_X = 0;
     gBattle_BG0_Y = 0;
@@ -1234,9 +1234,9 @@ void CB2_InitEndLinkBattle(void)
     gBattle_BG3_X = 0;
     gBattle_BG3_Y = 0;
 
-    Text_InitWindowWithTemplate(&gWindowTemplate_Contest_MoveDescription, &gWindowTemplate_81E6C58);
-    Text_InitWindowWithTemplate(&gUnknown_030041D0, &gWindowTemplate_81E71D0);
-    Text_InitWindowWithTemplate(&gUnknown_03004250, &gWindowTemplate_81E71EC);
+    Text_InitWindowWithTemplate(&gWindowTemplate_Contest_MoveDescription, &gBattleAndEvolutionWindowTemplate);
+    Text_InitWindowWithTemplate(&gUnknown_030041D0, &gBattleWindowTemplateBg1);
+    Text_InitWindowWithTemplate(&gUnknown_03004250, &gBattleWindowTemplateBg2);
     InitBattleBgsVideo();
     LoadCompressedPalette(gBattleTextboxPalette, BG_PLTT_ID(0), 2 * PLTT_SIZE_4BPP);
     ApplyPlayerChosenFrameToBattleMenu();
@@ -1395,8 +1395,8 @@ void debug_sub_80108B8(void)
 	ResetTasks();
 	ResetSpriteData();
 	ScanlineEffect_Stop();
-	Text_LoadWindowTemplate(&gWindowTemplate_81E6C3C);
-	Text_InitWindowWithTemplate(&gUnknown_Debug_03004370, &gWindowTemplate_81E6C3C);
+	Text_LoadWindowTemplate(&gDefaultMenuWindowTemplate);
+	Text_InitWindowWithTemplate(&gUnknown_Debug_03004370, &gDefaultMenuWindowTemplate);
 	gUnknown_Debug_03004360 = 0;
 	gUnknown_Debug_030043A0 = 0;
 	gUnknown_Debug_030043A4 = 0;
@@ -2154,7 +2154,7 @@ void debug_sub_8011EA0(u8 a)
             gUnknown_Debug_821F424[a][0],
             gUnknown_Debug_821F424[a][1],
             gUnknown_Debug_821F424[a][2]);
-        Text_PrintWindow8002F44(&gUnknown_Debug_03004370);
+        Text_PrintWindowToEnd(&gUnknown_Debug_03004370);
         ConvertIntToDecimalStringN(gBattleTextBuff1, gUnknown_Debug_2023A76[gUnknown_Debug_03004360][a], STR_CONV_MODE_LEADING_ZEROS, 3);
 // TODO: check other revisions
 #if !(ENGLISH && REVISION == 0)
@@ -2164,7 +2164,7 @@ void debug_sub_8011EA0(u8 a)
             422,
             gUnknown_Debug_03004360 * 32 + 25,
             0);
-        Text_PrintWindow8002F44(&gUnknown_Debug_03004370);
+        Text_PrintWindowToEnd(&gUnknown_Debug_03004370);
         gBattleTextBuff1[0] = B_BUFF_EOS;
 #endif
         StringAppend(gBattleTextBuff1, gSpeciesNames[gUnknown_Debug_2023A76[gUnknown_Debug_03004360][a]]);
@@ -2174,7 +2174,7 @@ void debug_sub_8011EA0(u8 a)
             gUnknown_Debug_821F424[a][0],
             gUnknown_Debug_821F424[a][1],
             gUnknown_Debug_821F424[a][2]);
-        Text_PrintWindow8002F44(&gUnknown_Debug_03004370);
+        Text_PrintWindowToEnd(&gUnknown_Debug_03004370);
         break;
     case 1:
     case 6:
@@ -2190,7 +2190,7 @@ void debug_sub_8011EA0(u8 a)
             gUnknown_Debug_821F424[a][0],
             gUnknown_Debug_821F424[a][1],
             gUnknown_Debug_821F424[a][2]);
-        Text_PrintWindow8002F44(&gUnknown_Debug_03004370);
+        Text_PrintWindowToEnd(&gUnknown_Debug_03004370);
         break;
     case 2:
     case 7:
@@ -2210,7 +2210,7 @@ void debug_sub_8011EA0(u8 a)
             gUnknown_Debug_821F424[a][0],
             gUnknown_Debug_821F424[a][1],
             gUnknown_Debug_821F424[a][2]);
-        Text_PrintWindow8002F44(&gUnknown_Debug_03004370);
+        Text_PrintWindowToEnd(&gUnknown_Debug_03004370);
         ConvertIntToDecimalStringN(gBattleTextBuff1, gUnknown_Debug_2023A76[gUnknown_Debug_03004360][a], STR_CONV_MODE_LEADING_ZEROS, 3);
 // TODO: check other revisions
 #if !(ENGLISH && REVISION == 0)
@@ -2220,7 +2220,7 @@ void debug_sub_8011EA0(u8 a)
             422,
             gUnknown_Debug_03004360 * 32 + 25,
             0);
-        Text_PrintWindow8002F44(&gUnknown_Debug_03004370);
+        Text_PrintWindowToEnd(&gUnknown_Debug_03004370);
         gBattleTextBuff1[0] = B_BUFF_EOS;
 #endif
         if (gUnknown_Debug_2023A76[gUnknown_Debug_03004360][a] != 0)
@@ -2233,7 +2233,7 @@ void debug_sub_8011EA0(u8 a)
             gUnknown_Debug_821F424[a][0],
             gUnknown_Debug_821F424[a][1],
             gUnknown_Debug_821F424[a][2]);
-        Text_PrintWindow8002F44(&gUnknown_Debug_03004370);
+        Text_PrintWindowToEnd(&gUnknown_Debug_03004370);
         break;
     case 4:
     case 9:
@@ -2253,7 +2253,7 @@ void debug_sub_8011EA0(u8 a)
             gUnknown_Debug_821F424[a][0],
             gUnknown_Debug_821F424[a][1],
             gUnknown_Debug_821F424[a][2]);
-        Text_PrintWindow8002F44(&gUnknown_Debug_03004370);
+        Text_PrintWindowToEnd(&gUnknown_Debug_03004370);
         length = 0;
         switch (gUnknown_Debug_2023A76[gUnknown_Debug_03004360][a])
         {
@@ -2287,7 +2287,7 @@ void debug_sub_8011EA0(u8 a)
             gUnknown_Debug_821F424[a][0],
             gUnknown_Debug_821F424[a][1],
             gUnknown_Debug_821F424[a][2]);
-        Text_PrintWindow8002F44(&gUnknown_Debug_03004370);
+        Text_PrintWindowToEnd(&gUnknown_Debug_03004370);
         break;
     case 3:
     case 8:
@@ -2303,7 +2303,7 @@ void debug_sub_8011EA0(u8 a)
             gUnknown_Debug_821F424[a][0],
             gUnknown_Debug_821F424[a][1],
             gUnknown_Debug_821F424[a][2]);
-        Text_PrintWindow8002F44(&gUnknown_Debug_03004370);
+        Text_PrintWindowToEnd(&gUnknown_Debug_03004370);
         break;
     case 31:
     case 32:
@@ -2331,7 +2331,7 @@ void debug_sub_8012294(void)
             gUnknown_Debug_821F564[gUnknown_Debug_030043A8][0],
             gUnknown_Debug_821F564[gUnknown_Debug_030043A8][1],
             gUnknown_Debug_821F564[gUnknown_Debug_030043A8][2]);
-        Text_PrintWindow8002F44(&gUnknown_Debug_03004370);
+        Text_PrintWindowToEnd(&gUnknown_Debug_03004370);
         ConvertIntToDecimalStringN(gBattleTextBuff1, gUnknown_Debug_2023B02[gUnknown_Debug_03004360][r5 / 5][gUnknown_Debug_030043A8], STR_CONV_MODE_LEADING_ZEROS, 3);
 // TODO: check other revisions
 #if !(ENGLISH && REVISION == 0)
@@ -2341,7 +2341,7 @@ void debug_sub_8012294(void)
             422,
             gUnknown_Debug_03004360 * 32 + 25,
             0);
-        Text_PrintWindow8002F44(&gUnknown_Debug_03004370);
+        Text_PrintWindowToEnd(&gUnknown_Debug_03004370);
         gBattleTextBuff1[0] = B_BUFF_EOS;
 #endif
         StringAppend(gBattleTextBuff1, gMoveNames[gUnknown_Debug_2023B02[gUnknown_Debug_03004360][r5 / 5][gUnknown_Debug_030043A8]]);
@@ -2351,7 +2351,7 @@ void debug_sub_8012294(void)
             gUnknown_Debug_821F564[gUnknown_Debug_030043A8][0],
             gUnknown_Debug_821F564[gUnknown_Debug_030043A8][1],
             gUnknown_Debug_821F564[gUnknown_Debug_030043A8][2]);
-        Text_PrintWindow8002F44(&gUnknown_Debug_03004370);
+        Text_PrintWindowToEnd(&gUnknown_Debug_03004370);
     }
 }
 
@@ -2373,7 +2373,7 @@ void debug_sub_80123D8(u8 a)
             gUnknown_Debug_821F58C[0],
             gUnknown_Debug_821F58C[1],
             gUnknown_Debug_821F58C[2]);
-        Text_PrintWindow8002F44(&gUnknown_Debug_03004370);
+        Text_PrintWindowToEnd(&gUnknown_Debug_03004370);
         StringCopy(gBattleTextBuff1, gAbilityNames[gSpeciesInfo[gUnknown_Debug_2023A76[gUnknown_Debug_03004360][a]].abilities[0]]);
         Text_InitWindow(
             &gUnknown_Debug_03004370,
@@ -2381,7 +2381,7 @@ void debug_sub_80123D8(u8 a)
             gUnknown_Debug_821F58C[0],
             gUnknown_Debug_821F58C[1],
             gUnknown_Debug_821F58C[2]);
-        Text_PrintWindow8002F44(&gUnknown_Debug_03004370);
+        Text_PrintWindowToEnd(&gUnknown_Debug_03004370);
 // TODO: check other revisions
 #if (ENGLISH && REVISION == 0)
         debug_sub_8010A7C(0, 7);
@@ -2394,7 +2394,7 @@ void debug_sub_80123D8(u8 a)
             gUnknown_Debug_821F58C[3],
             gUnknown_Debug_821F58C[4],
             gUnknown_Debug_821F58C[5]);
-        Text_PrintWindow8002F44(&gUnknown_Debug_03004370);
+        Text_PrintWindowToEnd(&gUnknown_Debug_03004370);
         StringCopy(gBattleTextBuff1, gAbilityNames[gSpeciesInfo[gUnknown_Debug_2023A76[gUnknown_Debug_03004360][a]].abilities[1]]);
         Text_InitWindow(
             &gUnknown_Debug_03004370,
@@ -2402,7 +2402,7 @@ void debug_sub_80123D8(u8 a)
             gUnknown_Debug_821F58C[3],
             gUnknown_Debug_821F58C[4],
             gUnknown_Debug_821F58C[5]);
-        Text_PrintWindow8002F44(&gUnknown_Debug_03004370);
+        Text_PrintWindowToEnd(&gUnknown_Debug_03004370);
     }
     else
     {
@@ -2413,14 +2413,14 @@ void debug_sub_80123D8(u8 a)
             gUnknown_Debug_821F58C[0],
             gUnknown_Debug_821F58C[1],
             gUnknown_Debug_821F58C[2]);
-        Text_PrintWindow8002F44(&gUnknown_Debug_03004370);
+        Text_PrintWindowToEnd(&gUnknown_Debug_03004370);
         Text_InitWindow(
             &gUnknown_Debug_03004370,
             gBattleTextBuff1,
             gUnknown_Debug_821F58C[3],
             gUnknown_Debug_821F58C[4],
             gUnknown_Debug_821F58C[5]);
-        Text_PrintWindow8002F44(&gUnknown_Debug_03004370);
+        Text_PrintWindowToEnd(&gUnknown_Debug_03004370);
     }
 }
 
@@ -2433,7 +2433,7 @@ void debug_sub_8012540(void)
         gUnknown_Debug_821F424[31][0],
         gUnknown_Debug_821F424[31][1],
         gUnknown_Debug_821F424[31][2]);
-    Text_PrintWindow8002F44(&gUnknown_Debug_03004370);
+    Text_PrintWindowToEnd(&gUnknown_Debug_03004370);
 }
 
 // TODO: check other revisions
@@ -2462,7 +2462,7 @@ void debug_ShowCurrentAnimAudioOptions(void)
             418,
             gUnknown_Debug_03004360 * 32 + 21,
             0);
-    Text_PrintWindow8002F44(&gUnknown_Debug_03004370);
+    Text_PrintWindowToEnd(&gUnknown_Debug_03004370);
 
     if (gSaveBlock2.optionsSound)
         Text_InitWindow(
@@ -2478,7 +2478,7 @@ void debug_ShowCurrentAnimAudioOptions(void)
             422,
             gUnknown_Debug_03004360 * 32 + 24,
             0);
-    Text_PrintWindow8002F44(&gUnknown_Debug_03004370);
+    Text_PrintWindowToEnd(&gUnknown_Debug_03004370);
 #endif
 }
 
@@ -2524,7 +2524,7 @@ void debug_sub_8012688(void)
 	REG_WIN1V = 0;
 	REG_WININ = 0;
 	REG_WINOUT = 0;
-	Text_LoadWindowTemplate(&gWindowTemplate_81E6C58);
+	Text_LoadWindowTemplate(&gBattleAndEvolutionWindowTemplate);
 	ResetPaletteFade();
 	gBattle_BG0_X = 0;
 	gBattle_BG0_Y = DISPLAY_HEIGHT;
@@ -2542,7 +2542,7 @@ void debug_sub_8012688(void)
 	FreeAllSpritePalettes();
 	gReservedSpritePaletteCount = MAX_BATTLERS_COUNT;
 	gCurrentMove = 1;
-	Text_InitWindowWithTemplate(&gWindowTemplate_Contest_MoveDescription, &gWindowTemplate_81E6C58);
+	Text_InitWindowWithTemplate(&gWindowTemplate_Contest_MoveDescription, &gBattleAndEvolutionWindowTemplate);
 	DecompressPicFromTable_2(
 	  &gMonFrontPicTable[gCurrentMove],
 	  gMonFrontPicCoords[gCurrentMove].size,
@@ -2580,24 +2580,24 @@ void debug_sub_80128B4(void)
 {
     debug_sub_8010A7C(0, 9);
     Text_InitWindow(&gWindowTemplate_Contest_MoveDescription, gBattleTextBuff1, 144, 2, 35);
-    Text_PrintWindow8002F44(&gWindowTemplate_Contest_MoveDescription);
+    Text_PrintWindowToEnd(&gWindowTemplate_Contest_MoveDescription);
     ConvertIntToDecimalStringN(gBattleTextBuff1, gCurrentMove, STR_CONV_MODE_LEADING_ZEROS, 3);
     gBattleTextBuff1[3] = CHAR_SPACE;
     gBattleTextBuff1[4] = B_BUFF_EOS;
     StringAppend(gBattleTextBuff1, gSpeciesNames[gCurrentMove]);
     Text_InitWindow(&gWindowTemplate_Contest_MoveDescription, gBattleTextBuff1, 144, 2, 35);
-    Text_PrintWindow8002F44(&gWindowTemplate_Contest_MoveDescription);
+    Text_PrintWindowToEnd(&gWindowTemplate_Contest_MoveDescription);
 }
 
 void debug_sub_8012938(u8 taskId)
 {
     debug_sub_8010A7C(0, 7);
     Text_InitWindow(&gWindowTemplate_Contest_MoveDescription, gBattleTextBuff1, 162, 2, 37);
-    Text_PrintWindow8002F44(&gWindowTemplate_Contest_MoveDescription);
+    Text_PrintWindowToEnd(&gWindowTemplate_Contest_MoveDescription);
     StringCopy(gBattleTextBuff1, Str_821F7B8);
     ConvertIntToDecimalStringN(gBattleTextBuff1 + 4, gUnknown_Debug_2023B62[gCurrentMove - 1], STR_CONV_MODE_LEADING_ZEROS, 3);
     Text_InitWindow(&gWindowTemplate_Contest_MoveDescription, gBattleTextBuff1, 162, 2, 37);
-    Text_PrintWindow8002F44(&gWindowTemplate_Contest_MoveDescription);
+    Text_PrintWindowToEnd(&gWindowTemplate_Contest_MoveDescription);
     gSprites[gTasks[taskId].data[1]].y2 = -gUnknown_Debug_2023B62[gCurrentMove - 1];
 }
 
@@ -2658,7 +2658,7 @@ void debug_sub_8012B70(u8 taskId, u8 b)
         HandleBattleWindow(24, 28, 29, 33, 0);
         gTasks[taskId].data[0] = 2;
         Text_InitWindow(&gWindowTemplate_Contest_MoveDescription, Str_821F7DA, 656, 26, 29);
-        Text_PrintWindow8002F44(&gWindowTemplate_Contest_MoveDescription);
+        Text_PrintWindowToEnd(&gWindowTemplate_Contest_MoveDescription);
         gTasks[taskId].data[3] = 0;
         debug_sub_8012B2C(0);
     }
@@ -2668,10 +2668,10 @@ void debug_sub_8012C08(u8 taskId, u8 b)
 {
     debug_sub_8010A7C(0, 9);
     Text_InitWindow(&gWindowTemplate_Contest_MoveDescription, gBattleTextBuff1, 144, 2, 35);
-    Text_PrintWindow8002F44(&gWindowTemplate_Contest_MoveDescription);
+    Text_PrintWindowToEnd(&gWindowTemplate_Contest_MoveDescription);
     debug_sub_8010A7C(0, 7);
     Text_InitWindow(&gWindowTemplate_Contest_MoveDescription, gBattleTextBuff1, 162, 2, 37);
-    Text_PrintWindow8002F44(&gWindowTemplate_Contest_MoveDescription);
+    Text_PrintWindowToEnd(&gWindowTemplate_Contest_MoveDescription);
     HandleBattleWindow(24, 28, 29, 33, 0);
     if (b != 0)
     {
@@ -2683,9 +2683,9 @@ void debug_sub_8012C08(u8 taskId, u8 b)
         gTasks[taskId].data[0] = 3;
         Text_InitWindow(&gWindowTemplate_Contest_MoveDescription, Str_821F7EA, 144, 2, 35);
     }
-    Text_PrintWindow8002F44(&gWindowTemplate_Contest_MoveDescription);
+    Text_PrintWindowToEnd(&gWindowTemplate_Contest_MoveDescription);
     Text_InitWindow(&gWindowTemplate_Contest_MoveDescription, gText_BattleYesNoChoice, 656, 26, 29);
-    Text_PrintWindow8002F44(&gWindowTemplate_Contest_MoveDescription);
+    Text_PrintWindowToEnd(&gWindowTemplate_Contest_MoveDescription);
     gTasks[taskId].data[3] = 1;
     debug_sub_8012B2C(1);
 }
@@ -2698,7 +2698,7 @@ void debug_sub_8012D10(u8 taskId)
         debug_sub_80128B4();
         debug_sub_8012938(taskId);
         Text_InitWindow(&gWindowTemplate_Contest_MoveDescription, Str_821F7BD, 400, 19, 35);
-        Text_PrintWindow8002F44(&gWindowTemplate_Contest_MoveDescription);
+        Text_PrintWindowToEnd(&gWindowTemplate_Contest_MoveDescription);
         gTasks[taskId].data[0]++;
         ActionSelectionCreateCursorAt(gTasks[taskId].data[2], 0);
         break;

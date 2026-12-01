@@ -442,7 +442,7 @@ static void DrawLinkBattleParticipantPokeballs(u8 taskId, u8 multiplayerId, u8 *
 #define PRINT_MESSAGE(text, tileDataStartOffset, x)                             \
 {                                                                               \
     Text_InitWindow(&gWindowTemplate_Contest_MoveDescription, text, tileDataStartOffset, x, MESSAGE_Y);    \
-    Text_PrintWindow8002F44(&gWindowTemplate_Contest_MoveDescription);                                            \
+    Text_PrintWindowToEnd(&gWindowTemplate_Contest_MoveDescription);                                            \
 }
 
 #define PRINT_MESSAGE_LEFT(text, tileDataStartOffset)       PRINT_MESSAGE(text, tileDataStartOffset, LEFT_MESSAGE_X)
@@ -543,14 +543,14 @@ void InitLinkBattleVsScreen(u8 taskId)
         if (gBattleTypeFlags & BATTLE_TYPE_MULTI) {
             for (i = 0; i < MAX_LINK_PLAYERS; i++) {
                 u8 windowId = (gLinkPlayers[i].id & (MAX_LINK_PLAYERS - 1));
-                Text_InitWindow8002E4C(
+                Text_InitWindowAtPixelPosition(
                     gLinkResultWindows[windowId].window,
                     gLinkPlayers[i].name,
                     gLinkResultWindows[windowId].offset,
                     gLinkResultWindows[windowId].left,
                     gLinkResultWindows[windowId].top,
                     1);
-                Text_PrintWindow8002F44(gLinkResultWindows[windowId].window);
+                Text_PrintWindowToEnd(gLinkResultWindows[windowId].window);
                 DrawLinkBattleParticipantPokeballs(taskId, windowId, gLinkResultWindows[windowId].dest);
             }
         } else {
@@ -563,24 +563,24 @@ void InitLinkBattleVsScreen(u8 taskId)
                 playerId = gBattleStruct->multiplayerId ^ BIT_SIDE;
             }
 
-            Text_InitWindow8002E4C(
+            Text_InitWindowAtPixelPosition(
                 gLinkResultWindows[windowId].window,
                 gLinkPlayers[playerId].name,
                 gLinkResultWindows[windowId].offset,
                 gLinkResultWindows[windowId].left,
                 gLinkResultWindows[windowId].top,
                 1);
-            Text_PrintWindow8002F44(gLinkResultWindows[windowId].window);
+            Text_PrintWindowToEnd(gLinkResultWindows[windowId].window);
             DrawLinkBattleParticipantPokeballs(taskId, playerId, gLinkResultWindows[windowId].dest);
 
-            Text_InitWindow8002E4C(
+            Text_InitWindowAtPixelPosition(
                 gLinkResultWindows[windowId + 1].window,
                 gLinkPlayers[opponentId].name,
                 gLinkResultWindows[windowId + 1].offset,
                 gLinkResultWindows[windowId + 1].left,
                 gLinkResultWindows[windowId + 1].top,
                 1);
-            Text_PrintWindow8002F44(gLinkResultWindows[windowId + 1].window);
+            Text_PrintWindowToEnd(gLinkResultWindows[windowId + 1].window);
             DrawLinkBattleParticipantPokeballs(taskId, opponentId, gLinkResultWindows[windowId + 1].dest);
         }
         gTasks[taskId].data[0]++;

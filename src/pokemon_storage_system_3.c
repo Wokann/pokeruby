@@ -1208,7 +1208,7 @@ void DrawTextWindowAndBufferTiles(const u8 *dst, const u8 *string)
 {
     u8 *r5 = gUnknown_083B6DB8;
     DmaClear16(3, r5, 16 * TILE_SIZE_4BPP);
-    Text_InitWindow8004E3C(&gWindowTemplate_81E6D38, r5, string);
+    Text_RenderToTileBuffer(&gPokemonStorageBoxTextWindowTemplate, r5, string);
     DmaCopy16(3, r5 + 0x000, dst + 0x000, 4 * TILE_SIZE_4BPP);
     DmaCopy16(3, r5 + 8 * TILE_SIZE_4BPP, dst + 4 * TILE_SIZE_4BPP, 4 * TILE_SIZE_4BPP);
     DmaCopy16(3, r5 + 4 * TILE_SIZE_4BPP, dst + 8 * TILE_SIZE_4BPP, 4 * TILE_SIZE_4BPP);
