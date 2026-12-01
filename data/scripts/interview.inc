@@ -162,20 +162,20 @@ SlateportCity_PokemonFanClub_EventScript_AlreadyInterviewed:: @ 81AE0AC
 FallarborTown_ContestLobby_EventScript_Reporter:: @ 81AE0B6
 LilycoveCity_ContestLobby_EventScript_Reporter:: @ 81AE0B6
 SlateportCity_ContestLobby_EventScript_Reporter:: @ 81AE0B6
-VerdanturfTown_ContestLobby_EventScript_1AE0B6:: @ 81AE0B6
+VerdanturfTown_ContestLobby_EventScript_Reporter:: @ 81AE0B6
 	lock
 	faceplayer
-	goto_if_set FLAG_TEMP_2, FallarborTown_ContestLobby_EventScript_1AE17E
+	goto_if_set FLAG_TEMP_2, ContestLobby_EventScript_AlreadyInterviewed
 	setvar VAR_0x8005, TVSHOW_BRAVO_TRAINER_POKEMON_PROFILE
 	special InterviewBefore
-	goto_if_eq VAR_RESULT, TRUE, FallarborTown_ContestLobby_EventScript_1AE17E
+	goto_if_eq VAR_RESULT, TRUE, ContestLobby_EventScript_AlreadyInterviewed
 	copyvar VAR_0x8009, VAR_0x8006
 	msgbox ContestLobby_Text_InterviewRequest, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, YES, FallarborTown_ContestLobby_EventScript_1AE0F8
-	goto_if_eq VAR_RESULT, NO, FallarborTown_ContestLobby_EventScript_1AE12D
+	goto_if_eq VAR_RESULT, YES, ContestLobby_EventScript_AcceptInterview
+	goto_if_eq VAR_RESULT, NO, ContestLobby_EventScript_DeclineInterview
 	end
 
-FallarborTown_ContestLobby_EventScript_1AE0F8:: @ 81AE0F8
+ContestLobby_EventScript_AcceptInterview:: @ 81AE0F8
 	msgbox ContestLobby_Text_DescribeContest, MSGBOX_DEFAULT
 	setvar VAR_0x8004, EASY_CHAT_TYPE_CONTEST_INTERVIEW
 	copyvar VAR_0x8005, VAR_0x8009
@@ -183,16 +183,16 @@ FallarborTown_ContestLobby_EventScript_1AE0F8:: @ 81AE0F8
 	call Common_ShowEasyChatScreen
 	lock
 	faceplayer
-	goto_if_eq VAR_RESULT, TRUE, FallarborTown_ContestLobby_EventScript_1AE137
-	goto_if_eq VAR_RESULT, FALSE, FallarborTown_ContestLobby_EventScript_1AE12D
+	goto_if_eq VAR_RESULT, TRUE, ContestLobby_EventScript_SubmitResponse
+	goto_if_eq VAR_RESULT, FALSE, ContestLobby_EventScript_DeclineInterview
 	end
 
-FallarborTown_ContestLobby_EventScript_1AE12D:: @ 81AE12D
+ContestLobby_EventScript_DeclineInterview:: @ 81AE12D
 	msgbox ContestLobby_Text_PleaseDoShareStoryWithMe, MSGBOX_DEFAULT
 	release
 	end
 
-FallarborTown_ContestLobby_EventScript_1AE137:: @ 81AE137
+ContestLobby_EventScript_SubmitResponse:: @ 81AE137
 	setvar VAR_0x8004, 24
 	special SetContestCategoryStringVarForInterview
 	msgbox ContestLobby_Text_WhatImageWhenYouHearX, MSGBOX_DEFAULT
@@ -202,14 +202,14 @@ FallarborTown_ContestLobby_EventScript_1AE137:: @ 81AE137
 	call Common_ShowEasyChatScreen
 	lock
 	faceplayer
-	goto_if_eq VAR_RESULT, FALSE, FallarborTown_ContestLobby_EventScript_1AE12D
+	goto_if_eq VAR_RESULT, FALSE, ContestLobby_EventScript_DeclineInterview
 	msgbox ContestLobby_Text_ThatsAllForInterview, MSGBOX_DEFAULT
 	setflag FLAG_TEMP_2
 	setvar VAR_0x8005, TVSHOW_BRAVO_TRAINER_POKEMON_PROFILE
 	goto Interview_EventScript_EndInterview
 	end
 
-FallarborTown_ContestLobby_EventScript_1AE17E:: @ 81AE17E
+ContestLobby_EventScript_AlreadyInterviewed:: @ 81AE17E
 	msgbox ContestLobby_Text_LookingForwardToNextContest, MSGBOX_DEFAULT
 	release
 	end
@@ -221,26 +221,26 @@ LilycoveCity_ContestLobby_EventScript_TryShowContestReporter:: @ 81AE188
 	goto_if_eq VAR_RESULT, TRUE, LilycoveCity_ContestLobby_EventScript_DontShowContestReporter
 	switch VAR_CONTEST_TYPE
 	case 0, LilycoveCity_ContestLobby_EventScript_DontShowContestReporter
-	case CONTEST_TYPE_NPC_SUPER, FallarborTown_ContestLobby_EventScript_ShowFallarborContestReporter
-	case CONTEST_TYPE_NPC_NORMAL, FallarborTown_ContestLobby_EventScript_ShowVerdanturfContestReporter
-	case CONTEST_TYPE_NPC_HYPER, FallarborTown_ContestLobby_EventScript_ShowSlateportContestReporter
-	case CONTEST_TYPE_NPC_MASTER, FallarborTown_ContestLobby_EventScript_ShowLilycoveContestReporter
+	case CONTEST_TYPE_NPC_SUPER, ContestLobby_EventScript_ShowFallarborContestReporter
+	case CONTEST_TYPE_NPC_NORMAL, ContestLobby_EventScript_ShowVerdanturfContestReporter
+	case CONTEST_TYPE_NPC_HYPER, ContestLobby_EventScript_ShowSlateportContestReporter
+	case CONTEST_TYPE_NPC_MASTER, ContestLobby_EventScript_ShowLilycoveContestReporter
 	case CONTEST_TYPE_LINK, LilycoveCity_ContestLobby_EventScript_DontShowContestReporter
 	end
 
-FallarborTown_ContestLobby_EventScript_ShowFallarborContestReporter:: @ 81AE1EE
+ContestLobby_EventScript_ShowFallarborContestReporter:: @ 81AE1EE
 	clearflag FLAG_HIDE_CONTEST_REPORTER_FALLARBOR
 	return
 
-FallarborTown_ContestLobby_EventScript_ShowVerdanturfContestReporter:: @ 81AE1F2
+ContestLobby_EventScript_ShowVerdanturfContestReporter:: @ 81AE1F2
 	clearflag FLAG_HIDE_CONTEST_REPORTER_VERDANTURF
 	return
 
-FallarborTown_ContestLobby_EventScript_ShowSlateportContestReporter:: @ 81AE1F6
+ContestLobby_EventScript_ShowSlateportContestReporter:: @ 81AE1F6
 	clearflag FLAG_HIDE_SLATEPORT_CITY_CONTEST_REPORTER
 	return
 
-FallarborTown_ContestLobby_EventScript_ShowLilycoveContestReporter:: @ 81AE1FA
+ContestLobby_EventScript_ShowLilycoveContestReporter:: @ 81AE1FA
 	clearflag FLAG_HIDE_LILYCOVE_CONTEST_HALL_REPORTER
 	return
 
