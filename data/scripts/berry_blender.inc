@@ -126,33 +126,33 @@ BerryBlender_Text_DontHaveAnyBerriesNoneToSpare:: @ 81B7578
 	.string "Sorry about that.$"
 
 FallarborTown_ContestLobby_EventScript_BerryBlender2:: @ 81B7604
-	setvar VAR_0x8008, 4
+	setvar VAR_0x8008, LOCALID_FALLARBOR_CONTEST_LOBBY_BLENDER_1_LEADER
 	setvar NUM_OPPONENTS, 1
 	applywaitmovement VAR_0x8008, BerryBlender_Movement_BlendLeaderWalkInPlace
 	goto FallarborTown_ContestLobby_EventScript_1B7681
 	end
 
 SlateportCity_ContestLobby_EventScript_BerryBlender1:: @ 81B761E
-	setvar VAR_0x8008, 2
+	setvar VAR_0x8008, LOCALID_CONTEST_LOBBY_BLENDER_2_LEADER
 	setvar NUM_OPPONENTS, 2
-	applymovement 6, Common_Movement_FaceOriginalDirection
+	applymovement LOCALID_CONTEST_LOBBY_BLENDER_2_PARTICIPANT, Common_Movement_FaceOriginalDirection
 	applymovement VAR_0x8008, BerryBlender_Movement_BlendLeaderWalkInPlace
 	waitmovement LOCALID_NONE
 	goto SlateportCity_ContestLobby_EventScript_1B7681
 	end
 
 VerdanturfTown_ContestLobby_EventScript_1B763F:: @ 81B763F
-	setvar VAR_0x8008, 2
+	setvar VAR_0x8008, LOCALID_VERDANTURF_CONTEST_LOBBY_BLENDER_1_LEADER
 	setvar NUM_OPPONENTS, 1
 	applywaitmovement VAR_0x8008, BerryBlender_Movement_BlendLeaderWalkInPlace
 	goto VerdanturfTown_ContestLobby_EventScript_1B7681
 	end
 
 BerryBlender_EventScript_BerryBlender2:: @ 81B7659
-	setvar VAR_0x8008, 3
+	setvar VAR_0x8008, LOCALID_CONTEST_LOBBY_BLENDER_3_LEADER
 	setvar NUM_OPPONENTS, 3
-	applymovement 9, Common_Movement_FaceOriginalDirection
-	applymovement 10, Common_Movement_FaceOriginalDirection
+	applymovement LOCALID_CONTEST_LOBBY_BLENDER_3_PARTICIPANT_1, Common_Movement_FaceOriginalDirection
+	applymovement LOCALID_CONTEST_LOBBY_BLENDER_3_PARTICIPANT_2, Common_Movement_FaceOriginalDirection
 	applymovement VAR_0x8008, BerryBlender_Movement_BlendLeaderWalkInPlace
 	waitmovement LOCALID_NONE
 	goto LilycoveCity_ContestLobby_EventScript_1B7681
@@ -237,22 +237,22 @@ FallarborTown_ContestLobby_EventScript_1B7780:: @ 81B7780
 	end
 
 FallarborTown_ContestLobby_EventScript_BerryBlenderMan:: @ 81B778A
-	setvar VAR_0x8008, 4
+	setvar VAR_0x8008, LOCALID_FALLARBOR_CONTEST_LOBBY_BLENDER_1_LEADER
 	goto VerdanturfTown_ContestLobby_EventScript_BerryBlendWithNPC
 	end
 
 SlateportCity_ContestLobby_EventScript_MasterM:: @ 81B7795
-	setvar VAR_0x8008, 2
+	setvar VAR_0x8008, LOCALID_CONTEST_LOBBY_BLENDER_2_LEADER
 	goto VerdanturfTown_ContestLobby_EventScript_BerryBlendWithNPC
 	end
 
 VerdanturfTown_ContestLobby_EventScript_1B77A0:: @ 81B77A0
-	setvar VAR_0x8008, 2
+	setvar VAR_0x8008, LOCALID_VERDANTURF_CONTEST_LOBBY_BLENDER_1_LEADER
 	goto VerdanturfTown_ContestLobby_EventScript_BerryBlendWithNPC
 	end
 
 BerryBlender_EventScript_Blender2OldMan:: @ 81B77AB
-	setvar VAR_0x8008, 3
+	setvar VAR_0x8008, LOCALID_CONTEST_LOBBY_BLENDER_3_LEADER
 	goto VerdanturfTown_ContestLobby_EventScript_BerryBlendWithNPC
 	end
 
