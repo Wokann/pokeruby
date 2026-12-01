@@ -621,7 +621,7 @@ static void HandleInputChooseMove(void)
             MoveSelectionCreateCursorAt(gMultiUsePlayerCursor, 27);
             Text_FillWindowRect(&gWindowTemplate_Contest_MoveDescription, 0x1016, 0x17, 0x37, 0x1C, 0x3A);
             Text_InitWindow(&gWindowTemplate_Contest_MoveDescription, gText_BattleSwitchWhich, 0x290, 0x17, 0x37);
-            Text_PrintWindow8002F44(&gWindowTemplate_Contest_MoveDescription);
+            Text_PrintWindowToEnd(&gWindowTemplate_Contest_MoveDescription);
             gBattlerControllerFuncs[gActiveBattler] = HandleMoveSwitching;
         }
     }
@@ -765,7 +765,7 @@ static void HandleMoveSwitching(void)
         MoveSelectionCreateCursorAt(gMoveSelectionCursor[gActiveBattler], 0);
         Text_FillWindowRect(&gWindowTemplate_Contest_MoveDescription, 0x1016, 0x17, 0x37, 0x1C, 0x3A);
         Text_InitWindow(&gWindowTemplate_Contest_MoveDescription, gText_MoveInterfacePPType, 0x290, 0x17, 0x37);
-        Text_PrintWindow8002F44(&gWindowTemplate_Contest_MoveDescription);
+        Text_PrintWindowToEnd(&gWindowTemplate_Contest_MoveDescription);
         MoveSelectionDisplayPPNumber();
         MoveSelectionDisplayMoveType();
     }
@@ -778,7 +778,7 @@ static void HandleMoveSwitching(void)
         gBattlerControllerFuncs[gActiveBattler] = HandleInputChooseMove;
         Text_FillWindowRect(&gWindowTemplate_Contest_MoveDescription, 0x1016, 0x17, 0x37, 0x1C, 0x3A);
         Text_InitWindow(&gWindowTemplate_Contest_MoveDescription, gText_MoveInterfacePPType, 0x290, 0x17, 0x37);
-        Text_PrintWindow8002F44(&gWindowTemplate_Contest_MoveDescription);
+        Text_PrintWindowToEnd(&gWindowTemplate_Contest_MoveDescription);
         MoveSelectionDisplayPPNumber();
         MoveSelectionDisplayMoveType();
     }
@@ -1001,7 +1001,7 @@ void debug_sub_8030C24(void)
                 0x100 + i * 16,
                 (i & 1) ? 10 : 2,
                 (i < 2) ? 0x37 : 0x39);
-            Text_PrintWindow8002F44(&gWindowTemplate_Contest_MoveDescription);
+            Text_PrintWindowToEnd(&gWindowTemplate_Contest_MoveDescription);
         }
         gBattlerControllerFuncs[gActiveBattler] = HandleInputChooseMove;
     }
@@ -1514,7 +1514,7 @@ void sub_802E12C(s32 a, const u8 *b)
       0x300 + a * 20,
       (a & 1) ? 11 : 1,
       (a < 2) ? 0x37 : 0x39);
-    Text_PrintWindow8002F44(&gWindowTemplate_Contest_MoveDescription);
+    Text_PrintWindowToEnd(&gWindowTemplate_Contest_MoveDescription);
 }
 
 static void MoveSelectionDisplayMoveNames(void)
@@ -1557,7 +1557,7 @@ static void MoveSelectionDisplayPPNumber(void)
     *(txtPtr)++ = CHAR_SLASH;
     ConvertIntToDecimalStringN(txtPtr, moveInfo->maxPP[gMoveSelectionCursor[gActiveBattler]], STR_CONV_MODE_RIGHT_ALIGN, 2);
     Text_InitWindow(&gWindowTemplate_Contest_MoveDescription, gDisplayedStringBattle, 0x2A2, 0x19, 0x37);
-    Text_PrintWindow8002F44(&gWindowTemplate_Contest_MoveDescription);
+    Text_PrintWindowToEnd(&gWindowTemplate_Contest_MoveDescription);
 }
 
 static void MoveSelectionDisplayMoveType(void)
@@ -1577,7 +1577,7 @@ static void MoveSelectionDisplayMoveType(void)
         Text_FillWindowRect(&gWindowTemplate_Contest_MoveDescription, 0x1016, 0x17, 0x39, 0x1C, 0x3A);
         Text_InitWindow(&gWindowTemplate_Contest_MoveDescription, gDisplayedStringBattle, 0x2C0, 0x17, 0x39);
     }
-    Text_PrintWindow8002F44(&gWindowTemplate_Contest_MoveDescription);
+    Text_PrintWindowToEnd(&gWindowTemplate_Contest_MoveDescription);
 }
 
 const u8 gUnknown_081FAE89[][2] =
@@ -2555,7 +2555,7 @@ void PlayerHandleChooseAction(void)
     gBattlerControllerFuncs[gActiveBattler] = HandleInputChooseAction;
 
     Text_InitWindow(&gWindowTemplate_Contest_MoveDescription, gText_BattleMenu, 400, 18, 35);
-    Text_PrintWindow8002F44(&gWindowTemplate_Contest_MoveDescription);
+    Text_PrintWindowToEnd(&gWindowTemplate_Contest_MoveDescription);
     MenuCursor_Create814A5C0(0, 0xFFFF, 12, 11679, 0);
 
     for (i = 0; i < 4; i++)
@@ -2565,7 +2565,7 @@ void PlayerHandleChooseAction(void)
 
     BattleStringExpandPlaceholdersToDisplayedString(gText_WhatWillPkmnDo);
     Text_InitWindow(&gWindowTemplate_Contest_MoveDescription, gDisplayedStringBattle, SUB_803037C_TILE_DATA_OFFSET, 2, 35);
-    Text_PrintWindow8002F44(&gWindowTemplate_Contest_MoveDescription);
+    Text_PrintWindowToEnd(&gWindowTemplate_Contest_MoveDescription);
 }
 
 void PlayerHandleYesNoBox()
@@ -2589,7 +2589,7 @@ void InitMoveSelectionsVarsAndStrings(void)
     if (gBattleBufferA[gActiveBattler][2] != TRUE)
     {
         Text_InitWindow(&gWindowTemplate_Contest_MoveDescription, gText_MoveInterfacePPType, 656, 23, 55);
-        Text_PrintWindow8002F44(&gWindowTemplate_Contest_MoveDescription);
+        Text_PrintWindowToEnd(&gWindowTemplate_Contest_MoveDescription);
     }
     MoveSelectionDisplayPPNumber();
     MoveSelectionDisplayMoveType();

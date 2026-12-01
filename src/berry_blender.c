@@ -219,7 +219,7 @@ extern void de_sub_8073110();
 
 extern u8 gUnknown_020297ED;
 
-extern const struct WindowTemplate gWindowTemplate_81E6F68;
+extern const struct WindowTemplate gBerryBlenderWindowTemplate;
 
 
 // ewram
@@ -941,8 +941,8 @@ static void CB2_LoadBerryBlender(void)
         ResetSpriteData();
         FreeAllSpritePalettes();
         SetVBlankCallback(NULL);
-        Text_LoadWindowTemplate(&gWindowTemplate_81E6F68);
-        InitMenuWindow(&gWindowTemplate_81E6F68);
+        Text_LoadWindowTemplate(&gBerryBlenderWindowTemplate);
+        InitMenuWindow(&gBerryBlenderWindowTemplate);
         gBerryBlender->mainState++;
         gBerryBlender->maxProgressBarValue = 0;
         gBerryBlender->progressBarValue = 0;
@@ -1137,8 +1137,8 @@ static void CB2_StartBlenderLink(void)
         FreeAllSpritePalettes();
         ResetTasks();
         SetVBlankCallback(VBlankCB_BerryBlender);
-        Text_LoadWindowTemplate(&gWindowTemplate_81E6F68);
-        InitMenuWindow(&gWindowTemplate_81E6F68);
+        Text_LoadWindowTemplate(&gBerryBlenderWindowTemplate);
+        InitMenuWindow(&gBerryBlenderWindowTemplate);
         gLinkType = LINKTYPE_BERRY_BLENDER;
         gBerryBlender->mainState++;
         gBerryBlender->field_4E = 0;
@@ -1340,8 +1340,8 @@ static void InitBlenderBgs(void)
 
     SetVBlankCallback(VBlankCB_BerryBlender);
 
-    Text_LoadWindowTemplate(&gWindowTemplate_81E6F68);
-    InitMenuWindow(&gWindowTemplate_81E6F68);
+    Text_LoadWindowTemplate(&gBerryBlenderWindowTemplate);
+    InitMenuWindow(&gBerryBlenderWindowTemplate);
 
     gLinkType = LINKTYPE_BERRY_BLENDER;
 
@@ -1858,7 +1858,7 @@ static void UpdateOpponentScores(void)
                 CreateScoreSymbolSprite(LINKCMD_BLENDER_SCORE_MISS, arrowId);
                 UpdateSpeedFromHit(LINKCMD_BLENDER_SCORE_MISS);
                 // looks like a bug
-                if (gBerryBlender->field_4.win_field_F > MAX_PROGRESS_BAR)
+                if (gBerryBlender->field_4.clipLeftAtLineStart > MAX_PROGRESS_BAR)
                     gBerryBlender->progressBarValue = MAX_PROGRESS_BAR;
                 if (gBerryBlender->scores[i][SCORE_MISS] < 999)
                     gBerryBlender->scores[i][SCORE_MISS]++;

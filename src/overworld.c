@@ -1648,7 +1648,7 @@ static bool32 LoadMapInStepsLink(u8 *state)
     case 4:
         InitCurrentFlashLevelScanlineEffect();
         InitOverworldGraphicsRegisters();
-        Text_LoadWindowTemplate(&gWindowTemplate_81E6C3C);
+        Text_LoadWindowTemplate(&gDefaultMenuWindowTemplate);
         InitMenuWindow(&gMenuTextWindowTemplate);
         (*state)++;
         break;
@@ -1714,7 +1714,7 @@ bool32 LoadMapInStepsLocal(u8 *state, bool32 a2)
     case 4:
         InitCurrentFlashLevelScanlineEffect();
         InitOverworldGraphicsRegisters();
-        Text_LoadWindowTemplate(&gWindowTemplate_81E6C3C);
+        Text_LoadWindowTemplate(&gDefaultMenuWindowTemplate);
         InitMenuWindow(&gMenuTextWindowTemplate);
         (*state)++;
         break;
@@ -1804,7 +1804,7 @@ bool32 ReturnToFieldLink(u8 *state)
     case 3:
         InitCurrentFlashLevelScanlineEffect();
         InitOverworldGraphicsRegisters();
-        Text_LoadWindowTemplate(&gWindowTemplate_81E6C3C);
+        Text_LoadWindowTemplate(&gDefaultMenuWindowTemplate);
         InitMenuWindow(&gMenuTextWindowTemplate);
         (*state)++;
         break;
@@ -1870,7 +1870,7 @@ void InitViewGraphics(void)
 {
     InitCurrentFlashLevelScanlineEffect();
     InitOverworldGraphicsRegisters();
-    Text_LoadWindowTemplate(&gWindowTemplate_81E6C3C);
+    Text_LoadWindowTemplate(&gDefaultMenuWindowTemplate);
     InitMenuWindow(&gMenuTextWindowTemplate);
     InitMapView();
 }
@@ -1898,7 +1898,7 @@ static void InitOverworldGraphicsRegisters(void)
     *gBGHOffsetRegs[3] = 0;
     *gBGVOffsetRegs[3] = 0;
     *gBGControlRegs[3] = BGCNT_PRIORITY(3) | BGCNT_MOSAIC | BGCNT_SCREENBASE(30);
-    REG_DISPCNT = gUnknown_081E29D8[1] | DISPCNT_OBJ_ON | DISPCNT_WIN0_ON | DISPCNT_WIN1_ON | DISPCNT_OBJ_1D_MAP | DISPCNT_HBLANK_INTERVAL | gUnknown_081E29D8[2] | gUnknown_081E29D8[0] | gUnknown_081E29D8[3];
+    REG_DISPCNT = gBgLayerDisplayFlags[1] | DISPCNT_OBJ_ON | DISPCNT_WIN0_ON | DISPCNT_WIN1_ON | DISPCNT_OBJ_1D_MAP | DISPCNT_HBLANK_INTERVAL | gBgLayerDisplayFlags[2] | gBgLayerDisplayFlags[0] | gBgLayerDisplayFlags[3];
 }
 
 void ResumeMap(bool32 a1)

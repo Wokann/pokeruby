@@ -722,11 +722,11 @@ static bool8 LoadGraphics(void)
         gMain.state++;
         break;
     case 5:
-        Text_LoadWindowTemplate(&gWindowTemplate_81E6E6C);
+        Text_LoadWindowTemplate(&gSummaryScreenWindowTemplate);
         gMain.state++;
         break;
     case 6:
-        MultistepInitMenuWindowBegin(&gWindowTemplate_81E6E6C);
+        MultistepInitMenuWindowBegin(&gSummaryScreenWindowTemplate);
         gMain.state++;
         break;
     case 7:

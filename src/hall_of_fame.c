@@ -571,8 +571,8 @@ static void Task_Hof_WaitToDisplayMon(u8 taskId)
 
 static void Task_Hof_SetMonDisplayTask(u8 taskId)
 {
-    Text_LoadWindowTemplate(&gWindowTemplate_81E7198);
-    InitMenuWindow(&gWindowTemplate_81E7198);
+    Text_LoadWindowTemplate(&gHallOfFameAndLinkErrorWindowTemplate);
+    InitMenuWindow(&gHallOfFameAndLinkErrorWindowTemplate);
     gTasks[taskId].func = Task_Hof_DisplayMon;
 }
 
@@ -706,8 +706,8 @@ static void Task_Hof_WaitToDisplayPlayer(u8 taskId)
 static void Task_Hof_DisplayPlayer(u8 taskId)
 {
     REG_DISPCNT = DISPCNT_OBJ_1D_MAP | DISPCNT_BG0_ON | DISPCNT_BG3_ON | DISPCNT_OBJ_ON;
-    Text_LoadWindowTemplate(&gWindowTemplate_81E71B4);
-    InitMenuWindow(&gWindowTemplate_81E71B4);
+    Text_LoadWindowTemplate(&gHallOfFameAndOptionsWindowTemplate);
+    InitMenuWindow(&gHallOfFameAndOptionsWindowTemplate);
 
     gTasks[taskId].tPlayerSpriteID = HallOfFame_LoadTrainerPic(gSaveBlock2.playerGender, 120, 72, PARTY_SIZE);
     gTasks[taskId].tFrameCount = 120;
@@ -852,8 +852,8 @@ static void Task_HofPC_LoadSaveData(u8 taskId)
             *(vram1 + i) = i + 3;
             *(vram2 + i) = i + 20;
         }
-        Text_LoadWindowTemplate(&gWindowTemplate_81E7198);
-        InitMenuWindow(&gWindowTemplate_81E7198);
+        Text_LoadWindowTemplate(&gHallOfFameAndLinkErrorWindowTemplate);
+        InitMenuWindow(&gHallOfFameAndLinkErrorWindowTemplate);
         gTasks[taskId].func = Task_HofPC_DrawSpritesPrintText;
     }
 }
@@ -1237,8 +1237,8 @@ static void LoadHofGfx(void)
     gReservedSpritePaletteCount = 8;
     LoadCompressedSpriteSheet(sSpriteSheet_Confetti);
     LoadCompressedSpritePalette(sSpritePalette_Confetti);
-    Text_LoadWindowTemplate(&gWindowTemplate_81E71B4);
-    InitMenuWindow(&gWindowTemplate_81E71B4);
+    Text_LoadWindowTemplate(&gHallOfFameAndOptionsWindowTemplate);
+    InitMenuWindow(&gHallOfFameAndOptionsWindowTemplate);
 }
 
 static void InitHofBgs(void)

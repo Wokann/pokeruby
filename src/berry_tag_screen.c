@@ -102,11 +102,11 @@ static bool8 InitBerryTagScreen(void)
         gMain.state++;
         break;
     case 3:
-        Text_LoadWindowTemplate(&gWindowTemplate_81E6E18);
+        Text_LoadWindowTemplate(&gBerryTagWindowTemplate);
         gMain.state++;
         break;
     case 4:
-        MultistepInitMenuWindowBegin(&gWindowTemplate_81E6E18);
+        MultistepInitMenuWindowBegin(&gBerryTagWindowTemplate);
         gMain.state++;
         break;
     case 5:

@@ -316,10 +316,10 @@ bool8 sub_80EF284(u8 menuType)
         sub_80EEDE8();
         break;
     case 1:
-        Text_LoadWindowTemplate(&gWindowTemplate_81E7224);
+        Text_LoadWindowTemplate(&gPokenavAndRegionMapWindowTemplate);
         break;
     case 2:
-        MultistepInitMenuWindowBegin(&gWindowTemplate_81E7224);
+        MultistepInitMenuWindowBegin(&gPokenavAndRegionMapWindowTemplate);
         break;
     case 3:
         if (!MultistepInitMenuWindowContinue())
@@ -556,10 +556,10 @@ bool8 sub_80EF874(void)
         sub_80EEDE8();
         break;
     case 1:
-        Text_LoadWindowTemplate(&gWindowTemplate_81E7224);
+        Text_LoadWindowTemplate(&gPokenavAndRegionMapWindowTemplate);
         break;
     case 2:
-        MultistepInitMenuWindowBegin(&gWindowTemplate_81E7224);
+        MultistepInitMenuWindowBegin(&gPokenavAndRegionMapWindowTemplate);
         break;
     case 3:
         if (!MultistepInitMenuWindowContinue())
@@ -868,10 +868,10 @@ bool8 sub_80EFF68(void)
         gPokenavStructPtr->unkD162 = 11;
         break;
     case 1:
-        Text_LoadWindowTemplate(&gWindowTemplate_81E7080);
+        Text_LoadWindowTemplate(&gPokenavConditionWindowTemplate);
         break;
     case 2:
-        MultistepInitMenuWindowBegin(&gWindowTemplate_81E7080);
+        MultistepInitMenuWindowBegin(&gPokenavConditionWindowTemplate);
         break;
     case 3:
         if (!MultistepInitMenuWindowContinue())
@@ -981,10 +981,10 @@ bool8 sub_80F02A0(void)
         gPokenavStructPtr->unkD162 = 11;
         break;
     case 1:
-        Text_LoadWindowTemplate(&gWindowTemplate_81E70D4);
+        Text_LoadWindowTemplate(&gPokenavListWindowTemplate);
         break;
     case 2:
-        MultistepInitMenuWindowBegin(&gWindowTemplate_81E70D4);
+        MultistepInitMenuWindowBegin(&gPokenavListWindowTemplate);
         break;
     case 3:
         if (!MultistepInitMenuWindowContinue())
@@ -1158,7 +1158,7 @@ void ShowMapNamePopUpWindow(void)
         return;
     }
 
-    BasicInitMenuWindow(&gWindowTemplate_81E710C);
+    BasicInitMenuWindow(&gPokenavInfoWindowTemplate);
     Menu_PrintText(gPokenavStructPtr->unk8788, 1, 6);
 }
 
@@ -1166,7 +1166,7 @@ void sub_80F081C(u8 arg0)
 {
     u32 numTrainerBattles;
 
-    BasicInitMenuWindow(&gWindowTemplate_81E710C);
+    BasicInitMenuWindow(&gPokenavInfoWindowTemplate);
     switch (arg0)
     {
     case 0:
@@ -1207,7 +1207,7 @@ void sub_80F081C(u8 arg0)
 
 void sub_80F08E4(void)
 {
-    BasicInitMenuWindow(&gWindowTemplate_81E710C);
+    BasicInitMenuWindow(&gPokenavInfoWindowTemplate);
     Menu_EraseWindowRect(0, 9, 11, 16);
 }
 
@@ -1257,7 +1257,7 @@ void sub_80F0A24(u16 listId, u16 row)
 {
     u8 var0 = gPokenavStructPtr->unk87C8 == 0 ? 2 : 1;
     sub_80F4428(gPokenavStructPtr->unk8788, listId, var0);
-    BasicInitMenuWindow(&gWindowTemplate_81E70D4);
+    BasicInitMenuWindow(&gPokenavListWindowTemplate);
     Menu_PrintText(gPokenavStructPtr->unk8788, 13, row);
 }
 
@@ -1265,7 +1265,7 @@ void sub_80F0A74(u16 arg0, u16 arg1)
 {
     sub_80F700C(gPokenavStructPtr->unk8788, arg0);
     arg1 &= 0x1F;
-    BasicInitMenuWindow(&gWindowTemplate_81E70D4);
+    BasicInitMenuWindow(&gPokenavListWindowTemplate);
     Menu_PrintTextPixelCoords(gPokenavStructPtr->unk8788, 97, arg1 * 8, 0);
     if (arg0 < gPokenavStructPtr->numRegistered && gPokenavStructPtr->trainersEye[arg0].rematchNo != 0)
         WriteRectCpu(BG_SCREEN_ADDR(30), 29, arg1, gUnknown_083E039C, 0, 0, 1, 2, 1);
@@ -1295,7 +1295,7 @@ bool8 sub_80F0B44(void)
             top = (gPokenavStructPtr->unk8778 + (gPokenavStructPtr->unkD15C * 2)) & 0x1F;
             if (gPokenavStructPtr->unkD15C != gPokenavStructPtr->selectedIndexOffset)
             {
-                BasicInitMenuWindow(&gWindowTemplate_81E70D4);
+                BasicInitMenuWindow(&gPokenavListWindowTemplate);
                 Menu_EraseWindowRect(12, top, 31, top + 1);
             }
 
@@ -1308,7 +1308,7 @@ bool8 sub_80F0B44(void)
         else
         {
             u16 i;
-            BasicInitMenuWindow(&gWindowTemplate_81E70D4);
+            BasicInitMenuWindow(&gPokenavListWindowTemplate);
             top = (gPokenavStructPtr->unk8778 + 16) & 0x1F;
             for (i = 0; i < 8; i++)
             {
@@ -1340,7 +1340,7 @@ bool8 sub_80F0C48(void)
     if (++gPokenavStructPtr->unk306 > 1)
     {
         gPokenavStructPtr->unk306 = 0;
-        BasicInitMenuWindow(&gWindowTemplate_81E70D4);
+        BasicInitMenuWindow(&gPokenavListWindowTemplate);
         sub_80F0A74(gPokenavStructPtr->windowTopIndex + gPokenavStructPtr->unkD15C,
                     gPokenavStructPtr->unk8778 + gPokenavStructPtr->unkD15C * 2);
 
@@ -1384,7 +1384,7 @@ bool8 sub_80F0D5C(void)
     if (++gPokenavStructPtr->unk306 < 2)
         return TRUE;
     gPokenavStructPtr->unk306 = 0;
-    BasicInitMenuWindow(&gWindowTemplate_81E70D4);
+    BasicInitMenuWindow(&gPokenavListWindowTemplate);
     r5 = (gPokenavStructPtr->unk8778 + 2 + gPokenavStructPtr->unkD15C * 2) & 0x1F;
 #ifndef NONMATCHING
     asm("":::"r2"); // fakematch
@@ -1440,7 +1440,7 @@ bool8 sub_80F0EF4(void)
     {
         gPokenavStructPtr->unk306 = 0;
         top = (gPokenavStructPtr->unk8778 + 2 + gPokenavStructPtr->unkD15C * 2) & 0x1F;
-        BasicInitMenuWindow(&gWindowTemplate_81E70D4);
+        BasicInitMenuWindow(&gPokenavListWindowTemplate);
         Menu_EraseWindowRect(12, top, 31, top + 1);
         gPokenavStructPtr->unkD15C++;
     }
@@ -1470,7 +1470,7 @@ bool8 sub_80F0FEC(void)
 void sub_80F0FFC(u8 arg0)
 {
     GetMapName(gPokenavStructPtr->unk8788, gPokenavStructPtr->trainersEye[arg0].regionMapSectionId, 0);
-    BasicInitMenuWindow(&gWindowTemplate_81E710C);
+    BasicInitMenuWindow(&gPokenavInfoWindowTemplate);
     sub_80F19DC(gPokenavStructPtr->unk8788);
     AlignStringInMenuWindow(gPokenavStructPtr->unkD138, gPokenavStructPtr->unk8788, 88, 2);
     Menu_PrintText(gPokenavStructPtr->unkD138, 0, 5);
@@ -1490,10 +1490,10 @@ bool8 sub_80F1080(void)
         gPokenavStructPtr->unkD162 = 11;
         break;
     case 1:
-        Text_LoadWindowTemplate(&gWindowTemplate_81E70B8);
+        Text_LoadWindowTemplate(&gPokenavRibbonsSummaryWindowTemplate);
         break;
     case 2:
-        MultistepInitMenuWindowBegin(&gWindowTemplate_81E70B8);
+        MultistepInitMenuWindowBegin(&gPokenavRibbonsSummaryWindowTemplate);
         break;
     case 3:
         if (!MultistepInitMenuWindowContinue())
@@ -3538,7 +3538,7 @@ void sub_80F4194(u8 *arg0, u8 *text)
     tileBuffer = gUnknown_083DFEC8;
     DmaFill16(3, 0x1111, tileBuffer, 0x280);
     DmaFill16Defvars(3, 0x1111, 0x400 + tileBuffer, 0x280);
-    Text_InitWindow8004E3C(&gWindowTemplate_81E70F0, tileBuffer, text);
+    Text_RenderToTileBuffer(&gPokenavTrainerEyesNameWindowTemplate, tileBuffer, text);
 
     DmaClear16(3, tileBuffer + 0x220, 0x60);
     DmaClear16(3, tileBuffer + 0x620, 0x60);

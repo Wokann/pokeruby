@@ -422,8 +422,8 @@ static void NamingScreen_Init(void)
 
 static void NamingScreen_SetUpWindow(void)
 {
-    Text_LoadWindowTemplate(&gWindowTemplate_81E6E88);
-    InitMenuWindow(&gWindowTemplate_81E6E88);
+    Text_LoadWindowTemplate(&gNamingScreenWindowTemplate);
+    InitMenuWindow(&gNamingScreenWindowTemplate);
 }
 
 static void NamingScreen_ResetObjects(void)
@@ -1761,7 +1761,7 @@ static void DisplaySentToPCMessage(void)
 {
     StringCopy(gStringVar1, sNamingScreen->destBuffer);
     StringExpandPlaceholders(gStringVar4, gOtherText_SentToPC);
-    BasicInitMenuWindow(&gWindowTemplate_81E6E88);
+    BasicInitMenuWindow(&gNamingScreenWindowTemplate);
     Menu_DisplayDialogueFrame();
     MenuPrintMessageDefaultCoords(gStringVar4);
 }
@@ -1900,16 +1900,16 @@ static void (*const gUnknown_083CE310[][2])(void) =
 static const struct WindowTemplate *const gUnknown_083CE328[][2][2] =
 {
     [KBPAGE_LETTERS_UPPER]  = {
-        {&gWindowTemplate_81E6EDC, &gWindowTemplate_81E6EF8},
-        {&gWindowTemplate_81E6EA4, &gWindowTemplate_81E6EC0},
+        {&gNamingScreenKeyboardUpperWindowTemplateBg1, &gNamingScreenKeyboardUpperWindowTemplateBg2},
+        {&gNamingScreenKeyboardLowerWindowTemplateBg1, &gNamingScreenKeyboardLowerWindowTemplateBg2},
     },
     [KBPAGE_LETTERS_LOWER]  = {
-        {&gWindowTemplate_81E6EA4, &gWindowTemplate_81E6EC0},
-        {&gWindowTemplate_81E6F14, &gWindowTemplate_81E6F30},
+        {&gNamingScreenKeyboardLowerWindowTemplateBg1, &gNamingScreenKeyboardLowerWindowTemplateBg2},
+        {&gNamingScreenKeyboardSymbolsWindowTemplateBg1, &gNamingScreenKeyboardSymbolsWindowTemplateBg2},
     },
     [KBPAGE_SYMBOLS] = {
-        {&gWindowTemplate_81E6F14, &gWindowTemplate_81E6F30},
-        {&gWindowTemplate_81E6EDC, &gWindowTemplate_81E6EF8},
+        {&gNamingScreenKeyboardSymbolsWindowTemplateBg1, &gNamingScreenKeyboardSymbolsWindowTemplateBg2},
+        {&gNamingScreenKeyboardUpperWindowTemplateBg1, &gNamingScreenKeyboardUpperWindowTemplateBg2},
     },
 };
 
@@ -1983,7 +1983,7 @@ static void PrintKeyboardKeys(u8 page)  //print letters on page
 
 static void DrawTextEntryBox(void)
 {
-    BasicInitMenuWindow(&gWindowTemplate_81E6F4C);
+    BasicInitMenuWindow(&gNamingScreenTextEntryWindowTemplate);
     gUnknown_083CE358[sNamingScreen->templateNum]();
     sDrawGenderIconFuncs[sNamingScreen->template->addGenderIcon]();
     Menu_PrintText(sNamingScreen->template->title, 9, 2);
@@ -2026,7 +2026,7 @@ static void DrawTextEntry(void)
     string[5] = 1;
     string += 6;
     StringCopy(string, sNamingScreen->textBuffer);
-    BasicInitMenuWindow(&gWindowTemplate_81E6F4C);
+    BasicInitMenuWindow(&gNamingScreenTextEntryWindowTemplate);
     Menu_PrintText(gStringVar1, sNamingScreen->nameLeftOffset, 4);
 }
 

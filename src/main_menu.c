@@ -231,7 +231,7 @@ u32 InitMainMenu(bool8 returningFromOptionsMenu)
     ResetTasks();
     ResetSpriteData();
     FreeAllSpritePalettes();
-    Text_LoadWindowTemplate(&gWindowTemplate_81E6C3C);
+    Text_LoadWindowTemplate(&gDefaultMenuWindowTemplate);
     InitMenuWindow((struct WindowTemplate *)&gMenuTextWindowTemplate);
 
     if (returningFromOptionsMenu)
@@ -747,7 +747,7 @@ void MainMenu_FormatSavegameBadges(void)
 
 static void Task_NewGameBirchSpeech_Init(u8 taskId)
 {
-    Text_LoadWindowTemplate(&gWindowTemplate_81E6C3C);
+    Text_LoadWindowTemplate(&gDefaultMenuWindowTemplate);
     InitMenuWindow((struct WindowTemplate *)&gMenuTextWindowTemplate);
     REG_WIN0H = 0;
     REG_WIN0V = 0;
@@ -1370,7 +1370,7 @@ void CB2_NewGameBirchSpeech_ReturnFromNamingScreen(void)
     FreeAllSpritePalettes();
     AddBirchSpeechObjects(taskId);
 
-    Text_LoadWindowTemplate(&gWindowTemplate_81E6C3C);
+    Text_LoadWindowTemplate(&gDefaultMenuWindowTemplate);
     InitMenuWindow((struct WindowTemplate *)&gMenuTextWindowTemplate);
 
     if (gSaveBlock2.playerGender != MALE)

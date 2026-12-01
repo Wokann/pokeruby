@@ -213,7 +213,7 @@ void debug_80C35DC(void)
     FreeAllSpritePalettes();
     LoadSpriteSheet(stru_83F8828);
     LoadSpritePalette(stru_83F8838);
-    Text_LoadWindowTemplate(&gWindowTemplate_81E6C3C);
+    Text_LoadWindowTemplate(&gDefaultMenuWindowTemplate);
     InitMenuWindow(&gMenuTextWindowTemplate);
 }
 

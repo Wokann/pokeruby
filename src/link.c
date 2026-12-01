@@ -1284,8 +1284,8 @@ void CB2_LinkError(void)
     FillPalette(RGB_BLACK, 0, sizeof(u16));
     ResetTasks();
     SetVBlankCallback(VBlankCB_LinkError);
-    Text_LoadWindowTemplate(&gWindowTemplate_81E7198);
-    InitMenuWindow((struct WindowTemplate *)&gWindowTemplate_81E7198);
+    Text_LoadWindowTemplate(&gHallOfFameAndLinkErrorWindowTemplate);
+    InitMenuWindow((struct WindowTemplate *)&gHallOfFameAndLinkErrorWindowTemplate);
     Menu_EraseScreen();
     REG_BLDALPHA = 0;
     REG_BG0VOFS = 0;

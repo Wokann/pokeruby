@@ -5009,7 +5009,7 @@ void sub_8023A80(void)
 {
     HandleBattleWindow(0x18, 8, 0x1D, 0xD, FALSE);
     Text_InitWindow(&gWindowTemplate_Contest_MoveDescription, gText_BattleYesNoChoice, 0x100, 0x19, 0x9);
-    Text_PrintWindow8002F44(&gWindowTemplate_Contest_MoveDescription);
+    Text_PrintWindowToEnd(&gWindowTemplate_Contest_MoveDescription);
     MenuCursor_Create814A5C0(0, 0xFFFF, 0xC, 0x2D9F, 0x20);
 }
 
@@ -5570,7 +5570,7 @@ static void Cmd_drawlvlupbox(void)
             }
         }
         Text_InitWindow(&gWindowTemplate_Contest_MoveDescription, gStringVar4, 0x100, 12, 1);
-        Text_PrintWindow8002F44(&gWindowTemplate_Contest_MoveDescription);
+        Text_PrintWindowToEnd(&gWindowTemplate_Contest_MoveDescription);
         gBattleStruct->drawlvlupboxState++;
         break;
     case 1:
@@ -5612,7 +5612,7 @@ static void Cmd_drawlvlupbox(void)
                 }
             }
             Text_InitWindow(&gWindowTemplate_Contest_MoveDescription, gStringVar4, 0x100, 12, 1);
-            Text_PrintWindow8002F44(&gWindowTemplate_Contest_MoveDescription);
+            Text_PrintWindowToEnd(&gWindowTemplate_Contest_MoveDescription);
             gBattleStruct->drawlvlupboxState++;
         }
         break;

@@ -1097,7 +1097,7 @@ void PrintEasyChatText(const u8 *str, u8 x, u8 y, u8 d)
 
 void PrintEasyChatStdMessage(u8 msgId)
 {
-    BasicInitMenuWindow(&gWindowTemplate_81E6DA8);
+    BasicInitMenuWindow(&gEasyChatMessageWindowTemplate);
 
     if (msgId == 10)
     {
@@ -1201,7 +1201,7 @@ void PrintTitle(u8 type)
         break;
     }
 
-    BasicInitMenuWindow(&gWindowTemplate_81E6D8C);
+    BasicInitMenuWindow(&gEasyChatTitleAndPhraseWindowTemplate);
     gEasyChatStruct->unk9F8E[0] = EXT_CTRL_CODE_BEGIN;
     gEasyChatStruct->unk9F8E[1] = EXT_CTRL_CODE_PALETTE;
     gEasyChatStruct->unk9F8E[2] = 1;
@@ -1222,7 +1222,7 @@ void PrintTitle(u8 type)
         Menu_PrintText(gEasyChatStruct->unk9F8E, 0, 0);
         Menu_PrintText(gEasyChatStruct->unk9F8E, 28, 0);
     }
-    BasicInitMenuWindow(&gWindowTemplate_81E6DA8);
+    BasicInitMenuWindow(&gEasyChatMessageWindowTemplate);
 }
 
 void sub_80E948C(void)
@@ -1252,7 +1252,7 @@ void sub_80E948C(void)
 
 void PrintCurrentPhrase(void)
 {
-    BasicInitMenuWindow(&gWindowTemplate_81E6D8C);
+    BasicInitMenuWindow(&gEasyChatTitleAndPhraseWindowTemplate);
     switch (gEasyChatStruct->frameId)
     {
     case 4:
@@ -1274,7 +1274,7 @@ void PrintCurrentPhrase(void)
         sub_80E9620(3, 6);
         break;
     }
-    BasicInitMenuWindow(&gWindowTemplate_81E6DA8);
+    BasicInitMenuWindow(&gEasyChatMessageWindowTemplate);
 }
 
 void sub_80E9620(u16 a, u16 b)
@@ -1314,7 +1314,7 @@ void sub_80E9620(u16 a, u16 b)
 
 void sub_80E9744(void)
 {
-    BasicInitMenuWindow(&gWindowTemplate_81E6D8C);
+    BasicInitMenuWindow(&gEasyChatTitleAndPhraseWindowTemplate);
     switch (gEasyChatStruct->frameId)
     {
     case 4:
@@ -1336,7 +1336,7 @@ void sub_80E9744(void)
         sub_80E97C0(3, 6);
         break;
     }
-    BasicInitMenuWindow(&gWindowTemplate_81E6DA8);
+    BasicInitMenuWindow(&gEasyChatMessageWindowTemplate);
 }
 
 void sub_80E97C0(u16 a, u16 b)
@@ -1381,7 +1381,7 @@ void sub_80E98C4(void)
     u8 r1;
     u8 r3;
 
-    BasicInitMenuWindow(&gWindowTemplate_81E6D8C);
+    BasicInitMenuWindow(&gEasyChatTitleAndPhraseWindowTemplate);
     switch (gEasyChatStruct->frameId)
     {
     case 4:
@@ -1412,7 +1412,7 @@ void sub_80E98C4(void)
         return;
     }
     Menu_BlankWindowRect(2, r1, 27, r3 * 2 + r1 - 1);
-    BasicInitMenuWindow(&gWindowTemplate_81E6DA8);
+    BasicInitMenuWindow(&gEasyChatMessageWindowTemplate);
 }
 
 void PrintKeyboardGroupNames(u8 *a, u8 b)
@@ -1453,7 +1453,7 @@ static const u8 *const sEasyChatKeyboardAlphabet[] =
 
 void PrintKeyboardText(void)
 {
-    BasicInitMenuWindow(&gWindowTemplate_81E6D54);
+    BasicInitMenuWindow(&gEasyChatInputSelectWindowTemplate);
     if (gEasyChatStruct->inAlphabetMode == 0)
     {
         u16 i;
@@ -1512,7 +1512,7 @@ void ClearWordSelectWindow(void)
 {
     u16 i;
 
-    BasicInitMenuWindow(&gWindowTemplate_81E6D54);
+    BasicInitMenuWindow(&gEasyChatInputSelectWindowTemplate);
     for (i = 0; i < 16; i++)
         EraseWordSelectRows(i);
 }
@@ -1535,16 +1535,16 @@ void PrintWordSelectText(u16 scrollOffset)
         for (i = 0; i < gEasyChatStruct->unk99A6[scrollOffset]; i++)
         {
             if (GetEasyChatWordStringLength(gEasyChatStruct->selectedGroupWords[scrollOffset][i]) == 7)
-                BasicInitMenuWindow(&gWindowTemplate_81E6D70);
+                BasicInitMenuWindow(&gEasyChatWordSelectLongWordWindowTemplate);
             else
-                BasicInitMenuWindow(&gWindowTemplate_81E6D54);
+                BasicInitMenuWindow(&gEasyChatInputSelectWindowTemplate);
             CopyEasyChatWordPadded(r8, gEasyChatStruct->selectedGroupWords[scrollOffset][i], 9);
             sub_80E9A60(gEasyChatStruct->unk9E14, i * 11 + 4, scrollOffset * 2);
         }
     }
     else
     {
-        BasicInitMenuWindow(&gWindowTemplate_81E6D54);
+        BasicInitMenuWindow(&gEasyChatInputSelectWindowTemplate);
         for (i = 0; i < gEasyChatStruct->unk99A6[scrollOffset]; i++)
         {
             CopyEasyChatWordPadded(r8, gEasyChatStruct->selectedGroupWords[scrollOffset][i], 9);
@@ -1595,7 +1595,7 @@ void sub_80E9D7C(void)
     u16 r4;
     u16 i;
 
-    BasicInitMenuWindow(&gWindowTemplate_81E6D54);
+    BasicInitMenuWindow(&gEasyChatInputSelectWindowTemplate);
     if (gEasyChatStruct->unk1C0 < 0)
     {
         r6 = -gEasyChatStruct->unk1C0;

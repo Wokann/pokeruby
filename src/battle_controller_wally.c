@@ -1206,7 +1206,7 @@ static void WallyHandleChooseAction(void)
     Text_FillWindowRectDefPalette(&gWindowTemplate_Contest_MoveDescription, 10, 2, 35, 16, 36);
     gBattlerControllerFuncs[gActiveBattler] = WallyHandleActions;
     Text_InitWindow(&gWindowTemplate_Contest_MoveDescription, gText_BattleMenu, 400, 18, 35);
-    Text_PrintWindow8002F44(&gWindowTemplate_Contest_MoveDescription);
+    Text_PrintWindowToEnd(&gWindowTemplate_Contest_MoveDescription);
     MenuCursor_Create814A5C0(0, 0xFFFF, 12, 0x2D9F, 0);
     for (i = 0; i < 4; i++)
         nullsub_8(i);
@@ -1217,7 +1217,7 @@ static void WallyHandleChooseAction(void)
 #else
     Text_InitWindow(&gWindowTemplate_Contest_MoveDescription, gDisplayedStringBattle, 444, 2, 35);
 #endif
-    Text_PrintWindow8002F44(&gWindowTemplate_Contest_MoveDescription);
+    Text_PrintWindowToEnd(&gWindowTemplate_Contest_MoveDescription);
 }
 
 static void WallyHandleYesNoBox(void)

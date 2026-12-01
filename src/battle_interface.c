@@ -910,7 +910,7 @@ void UpdateHpTextInHealthbox(u8 healthboxSpriteId, s16 value, u8 maxOrCurrent)
             else
                 r4 = gUnknown_0820A848;
             r8 = 3;
-            ptr = sub_8003504(ptr, value, 19, 1);
+            ptr = AlignBoldTextInteger(ptr, value, 19, 1);
             *(ptr++) = CHAR_SLASH;
             *(ptr++) = EOS;
         }
@@ -921,7 +921,7 @@ void UpdateHpTextInHealthbox(u8 healthboxSpriteId, s16 value, u8 maxOrCurrent)
             else
                 r4 = gUnknown_0820A85C;
             r8 = 2;
-            ptr = sub_8003504(ptr, value, 15, 1);
+            ptr = AlignBoldTextInteger(ptr, value, 15, 1);
         }
         RenderTextHandleBold(eBattleInterfaceGfxBuffer, text);
         //asm(""::"r"(a));
@@ -956,7 +956,7 @@ static void UpdateHpTextInHealthboxInDoubles(u8 healthboxSpriteId, s16 value, u8
     {
         r7 = gUnknown_0820A87C;
         r10 = 6;
-        ptr = sub_8003504(ptr, value, 0x2B, 1);
+        ptr = AlignBoldTextInteger(ptr, value, 0x2B, 1);
         *(ptr++) = CHAR_SLASH;
         *(ptr++) = EOS;
     }
@@ -964,7 +964,7 @@ static void UpdateHpTextInHealthboxInDoubles(u8 healthboxSpriteId, s16 value, u8
     {
         r7 = gUnknown_0820A894;
         r10 = 2;
-        sub_8003504(ptr, value, 0xF, 1);
+        AlignBoldTextInteger(ptr, value, 0xF, 1);
         if (GetBattlerSide(r4) == B_SIDE_PLAYER)
         {
             CpuCopy32(GetHealthboxElementGfxPtr(HEALTHBOX_GFX_FRAME_END), OBJ_VRAM0 + (gSprites[healthboxSpriteId].oam.tileNum + 0x34) * TILE_SIZE_4BPP, TILE_SIZE_4BPP);
@@ -1876,7 +1876,7 @@ static u8 GetStatusIconForBattlerId(u8 statusElementId, u8 battler)
     s32 i;
 
     r7 = StringCopy(gDisplayedStringBattle, gText_SafariBallLeft);
-    r7 = sub_8003504(r7, gNumSafariBalls, 10, 1);
+    r7 = AlignBoldTextInteger(r7, gNumSafariBalls, 10, 1);
     StringAppend(r7, BattleText_HighlightRed);
     status = GetBattlerPosition(gSprites[healthboxSpriteId].hMain_Battler);
     r7 = &eBattleInterfaceGfxBuffer[0x520 + status * 0x180];

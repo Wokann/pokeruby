@@ -368,10 +368,10 @@ void CB2_StartCreateTradeMenu(void)
 static void sub_8047CE8(void)
 {
     u8 mpId;
-    sub_804AFB8(&gWindowTemplate_81E725C, sMenuTextTileBuffers[GFXTAG_PLAYER_NAME_L], gSaveBlock2.playerName, 0xC);
+    sub_804AFB8(&gTradeMenuTextWindowTemplate, sMenuTextTileBuffers[GFXTAG_PLAYER_NAME_L], gSaveBlock2.playerName, 0xC);
     mpId = GetMultiplayerId();
-    sub_804AFB8(&gWindowTemplate_81E725C, sMenuTextTileBuffers[GFXTAG_PARTNER_NAME_L], gLinkPlayers[mpId ^ 1].name, 0xC);
-    sub_804AFB8(&gWindowTemplate_81E725C, sMenuTextTileBuffers[GFXTAG_CANCEL_L], sActionTexts[TEXT_CANCEL], 0x8);
+    sub_804AFB8(&gTradeMenuTextWindowTemplate, sMenuTextTileBuffers[GFXTAG_PARTNER_NAME_L], gLinkPlayers[mpId ^ 1].name, 0xC);
+    sub_804AFB8(&gTradeMenuTextWindowTemplate, sMenuTextTileBuffers[GFXTAG_CANCEL_L], sActionTexts[TEXT_CANCEL], 0x8);
     DrawBottomRowText(sActionTexts[TEXT_CHOOSE_MON], sMenuTextTileBuffers[GFXTAG_CHOOSE_PKMN_L], 0x14);
     nullsub_5(3, 0);
 }
@@ -440,8 +440,8 @@ static void CB2_CreateTradeMenu(void)
             sub_804A964(&gTradeMenu->unk_00c8, BG_SCREEN_ADDR(5));
             SetVBlankCallback(VBlankCB_TradeMenu);
             InitMenuWindow(&gMenuTextWindowTemplate);
-            Text_LoadWindowTemplate(&gWindowTemplate_81E6F84);
-            Text_InitWindowWithTemplate(&gTradeMenu->window, &gWindowTemplate_81E6F84);
+            Text_LoadWindowTemplate(&gTradeAndHatchMessageWindowTemplate);
+            Text_InitWindowWithTemplate(&gTradeMenu->window, &gTradeAndHatchMessageWindowTemplate);
             gTradeMenu->unk_007a = TextWindow_SetBaseTileNum(20);
             TextWindow_LoadStdFrameGraphics(&gTradeMenu->window);
             Menu_EraseScreen();
@@ -620,8 +620,8 @@ static void CB2_ReturnToTradeMenu(void)
             sub_804A964(&gTradeMenu->unk_00c8, BG_SCREEN_ADDR(5));
             SetVBlankCallback(VBlankCB_TradeMenu);
             InitMenuWindow(&gMenuTextWindowTemplate);
-            Text_LoadWindowTemplate(&gWindowTemplate_81E6F84);
-            Text_InitWindowWithTemplate(&gTradeMenu->window, &gWindowTemplate_81E6F84);
+            Text_LoadWindowTemplate(&gTradeAndHatchMessageWindowTemplate);
+            Text_InitWindowWithTemplate(&gTradeMenu->window, &gTradeAndHatchMessageWindowTemplate);
             gTradeMenu->unk_007a = TextWindow_SetBaseTileNum(20);
             TextWindow_LoadStdFrameGraphics(&gTradeMenu->window);
             Menu_EraseScreen();
@@ -2177,7 +2177,7 @@ u8 GetMonNicknameWidth(u8 *str, u8 whichParty, u8 partyIdx)
         GetMonGender(&gEnemyParty[partyIdx]);
         GetMonData(&gEnemyParty[partyIdx], MON_DATA_LEVEL);
     }
-    return Text_GetStringWidthFromWindowTemplate(&gWindowTemplate_81E7294, str);
+    return Text_GetStringWidthFromWindowTemplate(&gTradeNicknameWindowTemplate, str);
 }
 
 static void UNUSED BufferMovesString(u8 *str, u8 whichParty, u8 partyIdx)
@@ -2231,7 +2231,7 @@ static void PrintPartyNicknames(u8 whichParty)
         GetMonData(pokemon, MON_DATA_NICKNAME, nickname);
         StringCopy_Nickname(str + 6, nickname);
         GetMonGender(pokemon);
-        str[5] = (50 - Text_GetStringWidthFromWindowTemplate(&gWindowTemplate_81E7294, str + 6)) / 2;
+        str[5] = (50 - Text_GetStringWidthFromWindowTemplate(&gTradeNicknameWindowTemplate, str + 6)) / 2;
         Text_InitWindowAndPrintText(&gTradeMenu->window, str, gTradeMenu->unk_007a + 22 * PARTY_SIZE * whichParty + 22 * i, sTradeMonSpriteCoords[i + PARTY_SIZE * whichParty][0], sTradeMonSpriteCoords[i + PARTY_SIZE * whichParty][1]);
     }
 }
@@ -2306,7 +2306,7 @@ static void PrintPartyNicknames(u8 whichParty)
                     "\tbl GetMonGender\n"
                     "\tmov r1, sp\n"
                     "\tadds r1, 0x22\n"
-                    "\tldr r0, _0804A518 @ =gWindowTemplate_81E7294\n"
+                    "\tldr r0, _0804A518 @ =gTradeNicknameWindowTemplate\n"
                     "\tbl Text_GetStringWidthFromWindowTemplate\n"
                     "\tlsls r0, 24\n"
                     "\tlsrs r0, 24\n"
@@ -2363,7 +2363,7 @@ static void PrintPartyNicknames(u8 whichParty)
                     "\tbx r0\n"
                     "\t.align 2, 0\n"
                     "_0804A514: .4byte gEnemyParty\n"
-                    "_0804A518: .4byte gWindowTemplate_81E7294"
+                    "_0804A518: .4byte gTradeNicknameWindowTemplate"
                     "\n.syntax divided\n"
                     :
                     : "i"(EXT_CTRL_CODE_BEGIN),
@@ -2637,7 +2637,7 @@ static bool8 LoadUISpriteGfx(void)
 
 static void DrawBottomRowText(const u8 *str, u8 *dest, u8 a2)
 {
-    sub_804AFB8(&gWindowTemplate_81E725C, dest, str, a2);
+    sub_804AFB8(&gTradeMenuTextWindowTemplate, dest, str, a2);
 }
 
 // replacing [who] with [0]/[1] depending on case compiles better code
@@ -2747,7 +2747,7 @@ static void sub_804AFB8(const struct WindowTemplate *windowConfig, u8 *dest, con
     tileBuffer = gTileBuffer;
     CpuFill16(0, tileBuffer, size * 4 * TILE_SIZE_4BPP);
     CpuFill16(0, tileBuffer + windowConfig->width * TILE_SIZE_4BPP, size * 4 * TILE_SIZE_4BPP);
-    Text_InitWindow8004E3C(windowConfig, tileBuffer, src);
+    Text_RenderToTileBuffer(windowConfig, tileBuffer, src);
     for (i = 0; i < size; i ++)
     {
         CpuCopy16(&tileBuffer[TILE_SIZE_4BPP * (i * 4)], &dest[TILE_SIZE_4BPP * (i * 8)], 4 * TILE_SIZE_4BPP);
@@ -2933,8 +2933,8 @@ void CB2_LinkTrade(void)
             FreeAllSpritePalettes();
             SetVBlankCallback(VBlankCB_TradeAnim);
             ClearLinkTimeoutTimer();
-            Text_LoadWindowTemplate(&gWindowTemplate_81E6F84);
-            Text_InitWindowWithTemplate(&gTradeAnim->window, &gWindowTemplate_81E6F84);
+            Text_LoadWindowTemplate(&gTradeAndHatchMessageWindowTemplate);
+            Text_InitWindowWithTemplate(&gTradeAnim->window, &gTradeAndHatchMessageWindowTemplate);
             gTradeAnim->textWindowBaseTileNum = TextWindow_SetBaseTileNum(2);
             //
             // start of nonmatching here?
@@ -3090,7 +3090,7 @@ NAKED void CB2_LinkTrade(void)
                     "\tldr r0, _0804B578 @ =VBlankCB_TradeAnim\n"
                     "\tbl SetVBlankCallback\n"
                     "\tbl ClearLinkTimeoutTimer\n"
-                    "\tldr r4, _0804B57C @ =gWindowTemplate_81E6F84\n"
+                    "\tldr r4, _0804B57C @ =gTradeAndHatchMessageWindowTemplate\n"
                     "\tadds r0, r4, 0\n"
                     "\tbl Text_LoadWindowTemplate\n"
                     "\tldr r0, [r6]\n"
@@ -3187,7 +3187,7 @@ NAKED void CB2_LinkTrade(void)
                     "_0804B570: .4byte gTradeAnim\n"
                     "_0804B574: .4byte gSharedMem + 0x1F000\n"
                     "_0804B578: .4byte VBlankCB_TradeAnim\n"
-                    "_0804B57C: .4byte gWindowTemplate_81E6F84\n"
+                    "_0804B57C: .4byte gTradeAndHatchMessageWindowTemplate\n"
                     "_0804B580: .4byte gLinkType\n"
                     "_0804B584: .4byte %a0 @ LINKTYPE_TRADE_DISCONNECTED\n"
                     "_0804B588: .4byte gMain\n"
@@ -3443,8 +3443,8 @@ void CB2_InitInGameTrade(void)
             FreeAllSpritePalettes();
             SetVBlankCallback(VBlankCB_TradeAnim);
             ClearLinkTimeoutTimer();
-            Text_LoadWindowTemplate(&gWindowTemplate_81E717C);
-            Text_InitWindowWithTemplate(&gTradeAnim->window, &gWindowTemplate_81E717C);
+            Text_LoadWindowTemplate(&gInGameTradeWindowTemplate);
+            Text_InitWindowWithTemplate(&gTradeAnim->window, &gInGameTradeWindowTemplate);
             gTradeAnim->textWindowBaseTileNum = TextWindow_SetBaseTileNum(2);
             TextWindow_LoadStdFrameGraphics(&gTradeAnim->window);
             Menu_EraseScreen();

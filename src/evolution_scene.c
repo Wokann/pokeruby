@@ -182,7 +182,7 @@ void EvolutionScene(struct Pokemon* mon, u16 postEvoSpecies, bool8 canStopEvo, u
     REG_WININ = 0;
     REG_WINOUT = 0;
 
-    Text_LoadWindowTemplate(&gWindowTemplate_81E6C58);
+    Text_LoadWindowTemplate(&gBattleAndEvolutionWindowTemplate);
     ResetPaletteFade();
 
     gBattle_BG0_X = 0;
@@ -194,7 +194,7 @@ void EvolutionScene(struct Pokemon* mon, u16 postEvoSpecies, bool8 canStopEvo, u
     gBattle_BG3_X = 256;
     gBattle_BG3_Y = 0;
 
-    Text_InitWindowWithTemplate(&gWindowTemplate_Contest_MoveDescription, &gWindowTemplate_81E6C58);
+    Text_InitWindowWithTemplate(&gWindowTemplate_Contest_MoveDescription, &gBattleAndEvolutionWindowTemplate);
     gBattleEnvironment = BATTLE_ENVIRONMENT_PLAIN;
 
     InitBattleBgsVideo();
@@ -291,7 +291,7 @@ static void CB2_EvolutionSceneLoadGraphics(void)
     REG_WIN1V = 0;
     REG_WININ = 0;
     REG_WINOUT = 0;
-    Text_LoadWindowTemplate(&gWindowTemplate_81E6C58);
+    Text_LoadWindowTemplate(&gBattleAndEvolutionWindowTemplate);
     ResetPaletteFade();
     gBattle_BG0_X = 0;
     gBattle_BG0_Y = 0;
@@ -302,7 +302,7 @@ static void CB2_EvolutionSceneLoadGraphics(void)
     gBattle_BG3_X = 256;
     gBattle_BG3_Y = 0;
 
-    Text_InitWindowWithTemplate(&gWindowTemplate_Contest_MoveDescription, &gWindowTemplate_81E6C58);
+    Text_InitWindowWithTemplate(&gWindowTemplate_Contest_MoveDescription, &gBattleAndEvolutionWindowTemplate);
     gBattleEnvironment = BATTLE_ENVIRONMENT_PLAIN;
 
     InitBattleBgsVideo();
@@ -358,8 +358,8 @@ static void CB2_TradeEvolutionSceneLoadGraphics(void)
         gMain.state++;
         break;
     case 1:
-        Text_LoadWindowTemplate(&gWindowTemplate_81E6F84);
-        Text_InitWindowWithTemplate(&gTradeAnim->window, &gWindowTemplate_81E6F84);
+        Text_LoadWindowTemplate(&gTradeAndHatchMessageWindowTemplate);
+        Text_InitWindowWithTemplate(&gTradeAnim->window, &gTradeAndHatchMessageWindowTemplate);
         gMain.state++;
         break;
     case 2:
@@ -1175,7 +1175,7 @@ static void Task_TradeEvolutionScene(u8 taskId)
                 TextWindow_DrawStdFrame(&gTradeAnim->window, 24, 8, 29, 13);
                 sEvoCursorPos = 0;
                 Text_InitWindow(&gTradeAnim->window, gText_YesNo, gTradeAnim->textWindowBaseTileNum + 128, 25, 9);
-                Text_PrintWindow8002F44(&gTradeAnim->window);
+                Text_PrintWindowToEnd(&gTradeAnim->window);
                 MenuCursor_Create814A5C0(0, TAG_NONE, 0xC, RGB(31, 12, 11), 0x20);
                 sub_81150D8();
                 gTasks[taskId].tLearnMoveState++;

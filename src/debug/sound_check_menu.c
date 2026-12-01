@@ -123,7 +123,7 @@ void CB2_StartSoundCheckMenu(void)
     ResetPaletteFade();
     ResetTasks();
     ResetSpriteData();
-    Text_LoadWindowTemplate(&gWindowTemplate_81E6C3C);
+    Text_LoadWindowTemplate(&gDefaultMenuWindowTemplate);
     InitMenuWindow(&gMenuTextWindowTemplate);
     BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
     REG_WIN0H = WIN_RANGE(0, 0);
@@ -1208,7 +1208,7 @@ void Task_InitCryTest(u8 taskId)
     struct CryScreenWindow cryStruct, cryStruct2;
     u8 zero;
 
-    Text_LoadWindowTemplate(&gWindowTemplate_81E6C3C);
+    Text_LoadWindowTemplate(&gDefaultMenuWindowTemplate);
     InitMenuWindow(&gMenuTextWindowTemplate);
     gSoundTestCryNum = 1;
     ResetSpriteData();

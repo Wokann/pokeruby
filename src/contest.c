@@ -1045,16 +1045,16 @@ void LoadContestBgAfterMoveAnim(void)
 
 static void InitContestWindows(void)
 {
-    Text_LoadWindowTemplate(&gWindowTemplate_81E6FD8);
-    Text_InitWindowWithTemplate(&gWindowTemplate_Contest_MoveDescription, &gWindowTemplate_81E6FD8);
-    Text_InitWindowWithTemplate(&gMenuWindow, &gWindowTemplate_81E6FF4);
+    Text_LoadWindowTemplate(&gContestMainWindowTemplate);
+    Text_InitWindowWithTemplate(&gWindowTemplate_Contest_MoveDescription, &gContestMainWindowTemplate);
+    Text_InitWindowWithTemplate(&gMenuWindow, &gContestMenuWindowTemplate);
 }
 
 static void LoadContestPalettes(void)
 {
     u8 i;
 
-    LoadFontDefaultPalette(&gWindowTemplate_81E6FD8);
+    LoadFontDefaultPalette(&gContestMainWindowTemplate);
     FillPalette(RGB_BLACK, BG_PLTT_OFFSET, PLTT_SIZEOF(1));
     for (i = CONTESTANT_TEXT_COLOR_START; i < CONTESTANT_TEXT_COLOR_START + CONTESTANT_COUNT; i++)
         LoadPalette(gPlttBufferUnfaded + BG_PLTT_ID(15) + 1, BG_PLTT_ID(15) + i, PLTT_SIZEOF(1));
@@ -1405,14 +1405,14 @@ static void Task_ShowMoveSelectScreen(u8 taskId)
         }
         moveNameBuffer = StringCopy(moveNameBuffer, gMoveNames[move]);
 
-        Text_InitWindow8002E4C(
+        Text_InitWindowAtPixelPosition(
           &gWindowTemplate_Contest_MoveDescription,
           moveName,
           776 + i * 20,
           gUnknown_083CA340[i][0] * TILE_WIDTH + 4,
           gUnknown_083CA340[i][1] * TILE_HEIGHT,
           1);
-        Text_PrintWindow8002F44(&gWindowTemplate_Contest_MoveDescription);
+        Text_PrintWindowToEnd(&gWindowTemplate_Contest_MoveDescription);
     }
 
     MenuCursor_Create814A5C0(0, TAG_NONE, 12, RGB(31, 12, 11), 72);
@@ -3045,7 +3045,7 @@ static void PrintContestantTrainerNameWithColor(u8 contestant, u8 color)
     if ((gLinkContestFlags & LINK_CONTEST_FLAG_IS_LINK) && gLinkPlayers[contestant].language == LANGUAGE_JAPANESE)
     {
         StringCopy(str, gLinkPlayers[contestant].name);
-        Text_InitWindow8004D04(
+        Text_InitWindowAtPixelPositionAndPrint(
             &gWindowTemplate_Contest_MoveDescription,
             gDisplayedStringBattle,
             592 + gContestantTurnOrder[contestant] * 22,
@@ -3082,7 +3082,7 @@ static void PrintContestantMonNameWithColor(u8 contestant, u8 color)
     str = Contest_CopyStringWithColor(str, gContestMons[contestant].nickname, color);
     *str = EOS;
 
-    Text_InitWindow8004D04(
+    Text_InitWindowAtPixelPositionAndPrint(
         &gWindowTemplate_Contest_MoveDescription,
         gDisplayedStringBattle,
         512 + gContestantTurnOrder[contestant] * 20,

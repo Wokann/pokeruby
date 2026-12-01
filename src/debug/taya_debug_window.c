@@ -862,8 +862,8 @@ void debug_sub_80915BC(void)
                 eTayaMonData.data[i][j] = 0;
         }
     }
-    Text_LoadWindowTemplate(&gWindowTemplate_81E7224);
-    InitMenuWindow(&gWindowTemplate_81E7224);
+    Text_LoadWindowTemplate(&gPokenavAndRegionMapWindowTemplate);
+    InitMenuWindow(&gPokenavAndRegionMapWindowTemplate);
     Menu_EraseScreen();
     Menu_DrawStdWindowFrame(0, 0, 29, 3);
     Menu_PrintText(gUnknown_Debug_083C517C, 1, 1);

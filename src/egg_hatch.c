@@ -422,8 +422,8 @@ static void CB2_LoadEggHatch(void)
         gSpecialVar_0x8005 = GetCurrentMapMusic();
         break;
     case 1:
-        Text_LoadWindowTemplate(&gWindowTemplate_81E6F84);
-        Text_InitWindowWithTemplate(&gEggHatchData->window, &gWindowTemplate_81E6F84);
+        Text_LoadWindowTemplate(&gTradeAndHatchMessageWindowTemplate);
+        Text_InitWindowWithTemplate(&gEggHatchData->window, &gTradeAndHatchMessageWindowTemplate);
         gEggHatchData->tileDataStartOffset = TextWindow_SetBaseTileNum(20);
         TextWindow_LoadStdFrameGraphics(&gEggHatchData->window);
         gMain.state++;

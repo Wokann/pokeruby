@@ -390,11 +390,11 @@ static bool8 SetupBagMenu(void)
         gMain.state++;
         break;
     case 7:
-        Text_LoadWindowTemplate(&gWindowTemplate_81E6DFC);
+        Text_LoadWindowTemplate(&gMenuWindowTemplate);
         gMain.state++;
         break;
     case 8:
-        MultistepInitMenuWindowBegin(&gWindowTemplate_81E6DFC);
+        MultistepInitMenuWindowBegin(&gMenuWindowTemplate);
         gMain.state++;
         break;
     case 9:
