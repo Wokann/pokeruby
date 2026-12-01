@@ -381,8 +381,8 @@ struct BattleStruct /* 0x2000000 */
     /*0x160FA*/ u8 levelUpHP;
     /*0x160FB*/ u8 unk160FB;
     /*0x160FC*/ u8 turnSideTracker;
-    /*0x160FD*/ u8 unk160FD;
-    /*0x160FE*/ u8 unk160FE;
+    /*0x160FD*/ u8 debugAutoActionState;
+    /*0x160FE*/ u8 debugAutoActionDelay;
     /*0x160FF*/ u8 unk160FF;
 	/*0x16100*/ u16 lastTakenMoveFrom[2 * 4];
     /*0x16110*/ u8 wishPerishSongState;
@@ -556,7 +556,7 @@ extern u8 gBattleMonForms[MAX_BATTLERS_COUNT];
 extern u8 gActionSelectionCursor[MAX_BATTLERS_COUNT];
 extern u8 gBattlerInMenuId;
 extern u8 gHealthboxSpriteIds[MAX_BATTLERS_COUNT];
-extern u8 gUnknown_02023A14_50;
+extern u8 gDebugBattleFlags;
 extern u8 gChosenMovePos;
 extern u16 gCalledMove;
 extern s32 gBattleMoveDamage;
@@ -620,7 +620,7 @@ void TryDoEventsBeforeFirstTurn(void);
 // asm/battle_2.o
 void HandleTurnActionSelectionState(void);
 
-void debug_sub_8010800(void);
+void CB2_StartDebugBattlePartyEditor(void);
 
 // asm/battle_5.o
 void nullsub_8(u8);

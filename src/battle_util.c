@@ -1912,7 +1912,7 @@ u8 AbilityBattleEffects(u8 caseID, u8 battler, u8 ability, u8 special, u16 moveA
                 }
                 break;
             case ABILITY_EFFECT_SPORE:
-		if (DEBUG && (gUnknown_02023A14_50 & 4))
+		if (DEBUG && (gDebugBattleFlags & 4))
 		{
 		    if (!(gMoveResultFlags & MOVE_RESULT_NO_EFFECT)
 		    && gBattleMons[gBattlerAttacker].hp != 0
@@ -1957,7 +1957,7 @@ u8 AbilityBattleEffects(u8 caseID, u8 battler, u8 ability, u8 special, u16 moveA
 		}
                 break;
             case ABILITY_POISON_POINT:
-		if (DEBUG && (gUnknown_02023A14_50 & 4))
+		if (DEBUG && (gDebugBattleFlags & 4))
 		{
 		    if (!(gMoveResultFlags & MOVE_RESULT_NO_EFFECT)
 		     && gBattleMons[gBattlerAttacker].hp != 0
@@ -1990,7 +1990,7 @@ u8 AbilityBattleEffects(u8 caseID, u8 battler, u8 ability, u8 special, u16 moveA
 		}
                 break;
             case ABILITY_STATIC:
-		if (DEBUG && (gUnknown_02023A14_50 & 4))
+		if (DEBUG && (gDebugBattleFlags & 4))
 		{
 		    if (!(gMoveResultFlags & MOVE_RESULT_NO_EFFECT)
 		     && gBattleMons[gBattlerAttacker].hp != 0
@@ -2023,7 +2023,7 @@ u8 AbilityBattleEffects(u8 caseID, u8 battler, u8 ability, u8 special, u16 moveA
 		}
                 break;
             case ABILITY_FLAME_BODY:
-		if (DEBUG && (gUnknown_02023A14_50 & 4))
+		if (DEBUG && (gDebugBattleFlags & 4))
 		{
 		    if (!(gMoveResultFlags & MOVE_RESULT_NO_EFFECT)
 		     && gBattleMons[gBattlerAttacker].hp != 0
@@ -2056,7 +2056,7 @@ u8 AbilityBattleEffects(u8 caseID, u8 battler, u8 ability, u8 special, u16 moveA
 		}
                 break;
             case ABILITY_CUTE_CHARM:
-		if (DEBUG && (gUnknown_02023A14_50 & 4))
+		if (DEBUG && (gDebugBattleFlags & 4))
 		{
 		    if (!(gMoveResultFlags & MOVE_RESULT_NO_EFFECT)
 		     && gBattleMons[gBattlerAttacker].hp != 0
@@ -3188,7 +3188,7 @@ u8 IsMonDisobedient(void)
      || !IsOtherTrainer(gBattleMons[gBattlerAttacker].otId, gBattleMons[gBattlerAttacker].otName))
 	return DISOBEDIENCE_OBEDIENT;
 
-    if (DEBUG && (gUnknown_02023A14_50 & 0x40))
+    if (DEBUG && (gDebugBattleFlags & 0x40))
     {
 	obedienceLevel = 10;
     }

@@ -1303,14 +1303,14 @@ void debug_80C4900(u8 taskId)
         LoadPlayerParty();
         gSaveBlock2.playerGender = gUnknown_Debug_2038A0C[13];
         gBattleTypeFlags = 0;
-        gUnknown_02023A14_50 = 0;
+        gDebugBattleFlags = 0;
         gTasks[taskId].func = debug_80C373C;
     }
     else if (JOY_NEW(START_BUTTON) || JOY_NEW(A_BUTTON))
     {
         PlaySE(SE_SELECT);
         gBattleTypeFlags = gUnknown_Debug_083F8068[gUnknown_Debug_2038A0C[3]].data.type1[0];
-        gUnknown_02023A14_50 = 8;
+        gDebugBattleFlags = 8;
         gUnknown_Debug_2038A0C[12] = gUnknown_Debug_083F8068[gUnknown_Debug_2038A0C[3]].data.type1[1];
         if (gUnknown_Debug_2038A0C[3] == 1 || gUnknown_Debug_2038A0C[3] == 2)
         {

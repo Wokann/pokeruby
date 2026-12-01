@@ -478,7 +478,7 @@ void AI_TrySwitchOrUseItem(void)
         else
         {
             #if DEBUG
-            if (!(gUnknown_02023A14_50 & 0x20) && ShouldUseItem())
+            if (!(gDebugBattleFlags & 0x20) && ShouldUseItem())
                 return;
             #else
             if (ShouldUseItem())
