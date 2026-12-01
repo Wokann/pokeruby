@@ -1313,8 +1313,12 @@
 	.endm
 
 	@ In FireRed, this command is a nop.
-	.macro addelevmenuitem
+	.macro addelevmenuitem a:req, b:req, c:req, d:req
 	.byte SCR_OP_ADDELEVMENUITEM
+	.byte \a
+	.2byte \b
+	.2byte \c
+	.2byte \d
 	.endm
 
 	@ In FireRed and Emerald, this command is a nop.
