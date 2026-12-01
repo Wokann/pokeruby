@@ -1259,6 +1259,6 @@ extern const u8 sText_TheFeelIs[];
 extern const u8 sText_Dot2[];
 
 // reset_rtc_screen
-extern const u8 gOtherText_OK[];
+extern const u8 gText_Confirm2[];
 
 #endif

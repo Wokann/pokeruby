@@ -331,7 +331,7 @@ static void ResetRtcScreen_PrintTime(u8 x, u8 y, u16 days, u8 hours, u8 minutes,
 static void ResetRtcScreen_ShowChooseTimeWindow(u16 days, u8 hours, u8 minutes, u8 seconds)
 {
     Menu_DrawStdWindowFrame(3, 8, 25, 11);
-    Menu_PrintText(gOtherText_OK, 20, 9);
+    Menu_PrintText(gText_Confirm2, 20, 9);
     ResetRtcScreen_PrintTime(4, 9, days, hours, minutes, seconds);
 }
 
