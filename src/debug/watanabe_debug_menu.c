@@ -1588,7 +1588,7 @@ void debug_80C51E4(u8 taskId)
 {
     PlayBattleBGM();
     gMain.savedCallback = debug_80C41A8;
-    SetMainCallback2(UnusedBattleInit);
+    SetMainCallback2(CB2_InitDebugBattleTransition);
 }
 
 void debug_80C5208(void)
