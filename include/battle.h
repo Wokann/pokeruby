@@ -266,7 +266,7 @@ union MultiBuffers
 // Used internally
 struct LinkBattleCommunicationHeader
 {
-    u8 state;
+    u8 bufferId;
     u8 activeBattler;
     u8 battlerAttacker;
     u8 battlerTarget;
