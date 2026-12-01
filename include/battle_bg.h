@@ -3,7 +3,7 @@
 
 #define TAG_VS_LETTERS 10000
 
-void UnusedBattleInit(void);
+void CB2_InitDebugBattleTransition(void);
 void InitBattleBgsVideo(void);
 void ApplyPlayerChosenFrameToBattleMenu(void);
 void DrawMainBattleBackground(void);

@@ -43,10 +43,10 @@ extern u16 gBattle_BG2_Y;
 
 struct LinkResultWindow {
     struct Window *window;
-    u16 offset;
+    u16 nameTileDataOffset;
     u8 left;
     u8 top;
-    u8 *dest;
+    u8 *pokeballTilemapDest;
 };
 
 #define gLinkResultWindows gUnknown_081F9680
@@ -207,18 +207,18 @@ static const struct BattleBackground sBattleEnvironmentTable[] =
     },
 };
 
-static void CB2_UnusedBattleInit(void);
+static void CB2_RunDebugBattleTransition(void);
 
-void UnusedBattleInit(void)
+void CB2_InitDebugBattleTransition(void)
 {
     u8 spriteId;
     ResetSpriteData();
     spriteId = CreateSprite(&gUnusedBattleInitSprite, 0, 0, 0);
     gSprites[spriteId].invisible = TRUE;
-    SetMainCallback2(CB2_UnusedBattleInit);
+    SetMainCallback2(CB2_RunDebugBattleTransition);
 }
 
-static void CB2_UnusedBattleInit(void)
+static void CB2_RunDebugBattleTransition(void)
 {
     AnimateSprites();
     BuildOamBuffer();
@@ -546,12 +546,12 @@ void InitLinkBattleVsScreen(u8 taskId)
                 Text_InitWindowAtPixelPosition(
                     gLinkResultWindows[windowId].window,
                     gLinkPlayers[i].name,
-                    gLinkResultWindows[windowId].offset,
+                    gLinkResultWindows[windowId].nameTileDataOffset,
                     gLinkResultWindows[windowId].left,
                     gLinkResultWindows[windowId].top,
                     1);
                 Text_PrintWindowToEnd(gLinkResultWindows[windowId].window);
-                DrawLinkBattleParticipantPokeballs(taskId, windowId, gLinkResultWindows[windowId].dest);
+                DrawLinkBattleParticipantPokeballs(taskId, windowId, gLinkResultWindows[windowId].pokeballTilemapDest);
             }
         } else {
             u8 windowId = 4;
@@ -566,22 +566,22 @@ void InitLinkBattleVsScreen(u8 taskId)
             Text_InitWindowAtPixelPosition(
                 gLinkResultWindows[windowId].window,
                 gLinkPlayers[playerId].name,
-                gLinkResultWindows[windowId].offset,
+                gLinkResultWindows[windowId].nameTileDataOffset,
                 gLinkResultWindows[windowId].left,
                 gLinkResultWindows[windowId].top,
                 1);
             Text_PrintWindowToEnd(gLinkResultWindows[windowId].window);
-            DrawLinkBattleParticipantPokeballs(taskId, playerId, gLinkResultWindows[windowId].dest);
+            DrawLinkBattleParticipantPokeballs(taskId, playerId, gLinkResultWindows[windowId].pokeballTilemapDest);
 
             Text_InitWindowAtPixelPosition(
                 gLinkResultWindows[windowId + 1].window,
                 gLinkPlayers[opponentId].name,
-                gLinkResultWindows[windowId + 1].offset,
+                gLinkResultWindows[windowId + 1].nameTileDataOffset,
                 gLinkResultWindows[windowId + 1].left,
                 gLinkResultWindows[windowId + 1].top,
                 1);
             Text_PrintWindowToEnd(gLinkResultWindows[windowId + 1].window);
-            DrawLinkBattleParticipantPokeballs(taskId, opponentId, gLinkResultWindows[windowId + 1].dest);
+            DrawLinkBattleParticipantPokeballs(taskId, opponentId, gLinkResultWindows[windowId + 1].pokeballTilemapDest);
         }
         gTasks[taskId].data[0]++;
         break;

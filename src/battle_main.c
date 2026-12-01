@@ -1855,7 +1855,7 @@ extern const struct Pokeblock gUnknown_Debug_821F5AC[];
 
 extern u8 gUnknown_020297ED;
 
-extern void UnusedBattleInit(void);
+extern void CB2_InitDebugBattleTransition(void);
 
 void debug_sub_801174C(void)
 {
@@ -2030,7 +2030,7 @@ void debug_sub_801174C(void)
     }
 
     gMain.savedCallback = debug_sub_80108B8;
-    SetMainCallback2(UnusedBattleInit);
+    SetMainCallback2(CB2_InitDebugBattleTransition);
 
     ClearBag();
 
