@@ -15,13 +15,13 @@ LilycoveCity_OnTransition:: @ 814CA20
 LilycoveCity_OnLoad:: @ 814CA3F
 	.ifndef SAPPHIRE
 	setmetatile 69, 4, METATILE_General_RockWall_WaterBase, TRUE
-	setmetatile 70, 4, METATILE_Lilycove_AquaHideout_Entrance_TopLeft, TRUE
-	setmetatile 71, 4, METATILE_Lilycove_AquaHideout_Entrance_TopMid, TRUE
-	setmetatile 72, 4, METATILE_Lilycove_AquaHideout_Entrance_TopRight, TRUE
+	setmetatile 70, 4, METATILE_Lilycove_Hideout_Entrance_TopLeft, TRUE
+	setmetatile 71, 4, METATILE_Lilycove_Hideout_Entrance_TopMid, TRUE
+	setmetatile 72, 4, METATILE_Lilycove_Hideout_Entrance_TopRight, TRUE
 	setmetatile 69, 5, METATILE_General_RockWall_SandBase, TRUE
-	setmetatile 70, 5, METATILE_Lilycove_AquaHideout_Entrance_BottomLeft, TRUE
-	setmetatile 71, 5, METATILE_Lilycove_AquaHideout_Entrance_BottomMid, FALSE
-	setmetatile 72, 5, METATILE_Lilycove_AquaHideout_Entrance_BottomRight, TRUE
+	setmetatile 70, 5, METATILE_Lilycove_Hideout_Entrance_BottomLeft, TRUE
+	setmetatile 71, 5, METATILE_Lilycove_Hideout_Entrance_BottomMid, FALSE
+	setmetatile 72, 5, METATILE_Lilycove_Hideout_Entrance_BottomRight, TRUE
 	setmetatile 69, 6, METATILE_General_Shore_BottomMid, FALSE
 	setmetatile 70, 6, METATILE_General_Shore_BottomRight, FALSE
 	setmetatile 71, 6, METATILE_General_CalmWater, FALSE
