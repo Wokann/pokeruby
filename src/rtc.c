@@ -270,12 +270,12 @@ static void UNUSED FormatHexDate(u8 *dest, s32 year, s32 month, s32 day)
 
 #if DEBUG
 
-void debug_sub_800987C(u8 *dest)
+void FormatHexRtcDate(u8 *dest)
 {
     FormatHexDate(dest, sRtc.year, sRtc.month, sRtc.day);
 }
 
-void debug_sub_8009894(u8 *dest)
+void FormatRtcDayCount(u8 *dest)
 {
     u16 dayCount;
 
@@ -283,7 +283,7 @@ void debug_sub_8009894(u8 *dest)
     ConvertIntToDecimalStringN(dest, dayCount, STR_CONV_MODE_RIGHT_ALIGN, 4);
 }
 
-void debug_sub_80098B8(u8 *dest)
+void FormatHexRtcStatus(u8 *dest)
 {
     ConvertIntToHexStringN(dest, sRtc.status, STR_CONV_MODE_LEADING_ZEROS, 2);
 }
@@ -371,7 +371,7 @@ u32 RtcGetMinuteCount(void)
 }
 
 #if DEBUG
-void debug_sub_8009A60()
+void RtcRefreshRawInfo()
 {
     RtcGetRawInfo(&sRtc);
 }
