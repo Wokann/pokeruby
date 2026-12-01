@@ -6,7 +6,7 @@ LilycoveCity_ContestLobby_EventScript_SpeakToContestReceptionist:: @ 81A4E92
 	goto_if_ne VAR_CONTEST_PRIZE_PICKUP, 0, LilycoveCity_ContestLobby_EventScript_PickUpPrize
 	goto_if_set FLAG_TEMP_1, LilycoveCity_ContestLobby_EventScript_AskEnterContest
 	bufferstdstring STR_VAR_1, VAR_0x800B
-	msgbox FallarborTown_ContestLobby_Text_1A5DFC, MSGBOX_DEFAULT
+	msgbox ContestLobby_Text_ContestReception, MSGBOX_DEFAULT
 	checkitem ITEM_CONTEST_PASS, 1
 	goto_if_eq VAR_RESULT, FALSE, FallarborTown_ContestLobby_EventScript_1A4EE1
 	setflag FLAG_TEMP_1
@@ -1200,7 +1200,7 @@ ContestHall_Movement_Player2ApproachForPrize:: @ 81A5DFA
 	walk_up
 	step_end
 
-FallarborTown_ContestLobby_Text_1A5DFC:: @ 81A5DFC
+ContestLobby_Text_ContestReception:: @ 81A5DFC
 	.string "Hallo! Wir nehmen Anmeldungen für die\n"
 	.string "{STR_VAR_1}-KLASSE POKéMON\l"
 	.string "WETTBEWERBE entgegen.$"
