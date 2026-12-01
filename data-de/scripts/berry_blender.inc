@@ -129,84 +129,84 @@ BerryBlender_Text_DontHaveAnyBerriesNoneToSpare:: @ 81B7578
 	.string "Aber leider habe ich heute keine übrig.\n"
 	.string "Das tut mir echt Leid.$"
 
-FallarborTown_ContestLobby_EventScript_BerryBlender2:: @ 81B7604
+BerryBlender_EventScript_BerryBlender1:: @ 81B7604
 	setvar VAR_0x8008, LOCALID_FALLARBOR_CONTEST_LOBBY_BLENDER_1_LEADER
 	setvar NUM_OPPONENTS, 1
 	applywaitmovement VAR_0x8008, BerryBlender_Movement_BlendLeaderWalkInPlace
-	goto FallarborTown_ContestLobby_EventScript_1B7681
+	goto BerryBlender_EventScript_AskToBlendWithNPCs
 	end
 
-SlateportCity_ContestLobby_EventScript_BerryBlender1:: @ 81B761E
+BerryBlender_EventScript_BerryBlender2:: @ 81B761E
 	setvar VAR_0x8008, LOCALID_CONTEST_LOBBY_BLENDER_2_LEADER
 	setvar NUM_OPPONENTS, 2
 	applymovement LOCALID_CONTEST_LOBBY_BLENDER_2_PARTICIPANT, Common_Movement_FaceOriginalDirection
 	applymovement VAR_0x8008, BerryBlender_Movement_BlendLeaderWalkInPlace
 	waitmovement LOCALID_NONE
-	goto SlateportCity_ContestLobby_EventScript_1B7681
+	goto SlateportCity_ContestLobby_EventScript_AskToBlendWithNPCs
 	end
 
-VerdanturfTown_ContestLobby_EventScript_1B763F:: @ 81B763F
+VerdanturfTown_ContestLobby_EventScript_BerryBlender1:: @ 81B763F
 	setvar VAR_0x8008, LOCALID_VERDANTURF_CONTEST_LOBBY_BLENDER_1_LEADER
 	setvar NUM_OPPONENTS, 1
 	applywaitmovement VAR_0x8008, BerryBlender_Movement_BlendLeaderWalkInPlace
-	goto VerdanturfTown_ContestLobby_EventScript_1B7681
+	goto VerdanturfTown_ContestLobby_EventScript_AskToBlendWithNPCs
 	end
 
-BerryBlender_EventScript_BerryBlender2:: @ 81B7659
+BerryBlender_EventScript_BerryBlender3:: @ 81B7659
 	setvar VAR_0x8008, LOCALID_CONTEST_LOBBY_BLENDER_3_LEADER
 	setvar NUM_OPPONENTS, 3
 	applymovement LOCALID_CONTEST_LOBBY_BLENDER_3_PARTICIPANT_1, Common_Movement_FaceOriginalDirection
 	applymovement LOCALID_CONTEST_LOBBY_BLENDER_3_PARTICIPANT_2, Common_Movement_FaceOriginalDirection
 	applymovement VAR_0x8008, BerryBlender_Movement_BlendLeaderWalkInPlace
 	waitmovement LOCALID_NONE
-	goto LilycoveCity_ContestLobby_EventScript_1B7681
+	goto LilycoveCity_ContestLobby_EventScript_AskToBlendWithNPCs
 	end
 
-FallarborTown_ContestLobby_EventScript_1B7681:: @ 81B7681
-LilycoveCity_ContestLobby_EventScript_1B7681:: @ 81B7681
-SlateportCity_ContestLobby_EventScript_1B7681:: @ 81B7681
-VerdanturfTown_ContestLobby_EventScript_1B7681:: @ 81B7681
+BerryBlender_EventScript_AskToBlendWithNPCs:: @ 81B7681
+LilycoveCity_ContestLobby_EventScript_AskToBlendWithNPCs:: @ 81B7681
+SlateportCity_ContestLobby_EventScript_AskToBlendWithNPCs:: @ 81B7681
+VerdanturfTown_ContestLobby_EventScript_AskToBlendWithNPCs:: @ 81B7681
 	lockall
 	msgbox BerryBlender_Text_WantToMakePokeblocks, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, YES, FallarborTown_ContestLobby_EventScript_1B76A1
-	goto_if_eq VAR_RESULT, NO, FallarborTown_ContestLobby_EventScript_1B76E5
+	goto_if_eq VAR_RESULT, YES, BerryBlender_EventScript_TryUseBerryBlender
+	goto_if_eq VAR_RESULT, NO, BerryBlender_EventScript_DeclineBlender
 	end
 
-FallarborTown_ContestLobby_EventScript_1B76A1:: @ 81B76A1
+BerryBlender_EventScript_TryUseBerryBlender:: @ 81B76A1
 	checkitem ITEM_POKEBLOCK_CASE, 1
-	goto_if_eq VAR_RESULT, FALSE, FallarborTown_ContestLobby_EventScript_1B7780
+	goto_if_eq VAR_RESULT, FALSE, BerryBlender_EventScript_BlenderNoCase
 	specialvar VAR_RESULT, PlayerHasBerries
-	goto_if_eq VAR_RESULT, FALSE, FallarborTown_ContestLobby_EventScript_1B770E
+	goto_if_eq VAR_RESULT, FALSE, BerryBlender_EventScript_BlenderNoBerries
 	msgbox BerryBlender_Text_Excellent, MSGBOX_DEFAULT
 	specialvar VAR_RESULT, GetFirstFreePokeblockSlot
-	goto_if_ne VAR_RESULT, -1, FallarborTown_ContestLobby_EventScript_1B76EF
-	goto_if_eq VAR_RESULT, -1, FallarborTown_ContestLobby_EventScript_1B7776
+	goto_if_ne VAR_RESULT, -1, BerryBlender_EventScript_UseBerryBlender
+	goto_if_eq VAR_RESULT, -1, BerryBlender_EventScript_BlenderCaseFull
 	end
 
-FallarborTown_ContestLobby_EventScript_1B76E5:: @ 81B76E5
+BerryBlender_EventScript_DeclineBlender:: @ 81B76E5
 	msgbox BerryBlender_Text_MadeOldTimerSad, MSGBOX_DEFAULT
 	releaseall
 	end
 
-FallarborTown_ContestLobby_EventScript_1B76EF:: @ 81B76EF
+BerryBlender_EventScript_UseBerryBlender:: @ 81B76EF
 	msgbox BerryBlender_Text_KnowHowToMakePokeblocks, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, YES, FallarborTown_ContestLobby_EventScript_1B7734
-	goto_if_eq VAR_RESULT, NO, FallarborTown_ContestLobby_EventScript_1B7726
+	goto_if_eq VAR_RESULT, YES, BerryBlender_EventScript_StartBlender
+	goto_if_eq VAR_RESULT, NO, BerryBlender_EventScript_ExplainBlending
 	end
 
-FallarborTown_ContestLobby_EventScript_1B770E:: @ 81B770E
+BerryBlender_EventScript_BlenderNoBerries:: @ 81B770E
 	msgbox BerryBlender_Text_DontHaveAnyBerries, MSGBOX_DEFAULT
 	dotimebasedevents
-	goto_if_set FLAG_DAILY_CONTEST_LOBBY_RECEIVED_BERRY, FallarborTown_ContestLobby_EventScript_1B774F
-	goto FallarborTown_ContestLobby_EventScript_1B7759
+	goto_if_set FLAG_DAILY_CONTEST_LOBBY_RECEIVED_BERRY, BerryBlender_EventScript_BlenderNoSpareBerries
+	goto BerryBlender_EventScript_BlenderGiveSpareBerry
 	end
 
-FallarborTown_ContestLobby_EventScript_1B7726:: @ 81B7726
+BerryBlender_EventScript_ExplainBlending:: @ 81B7726
 	msgbox BerryBlender_Text_ExplainBerryBlending, MSGBOX_DEFAULT
-	goto FallarborTown_ContestLobby_EventScript_1B7734
+	goto BerryBlender_EventScript_StartBlender
 	end
 
-FallarborTown_ContestLobby_EventScript_1B7734:: @ 81B7734
+BerryBlender_EventScript_StartBlender:: @ 81B7734
 	msgbox BerryBlender_Text_LetsBerryBlender, MSGBOX_DEFAULT
 	goto BerryBlender_EventScript_DoBerryBlending
 	end
@@ -218,74 +218,74 @@ BerryBlender_EventScript_DoBerryBlending:: @ 81B7742
 	releaseall
 	end
 
-FallarborTown_ContestLobby_EventScript_1B774F:: @ 81B774F
+BerryBlender_EventScript_BlenderNoSpareBerries:: @ 81B774F
 	msgbox BerryBlender_Text_DontHaveAnyBerriesToSpare, MSGBOX_DEFAULT
 	releaseall
 	end
 
-FallarborTown_ContestLobby_EventScript_1B7759:: @ 81B7759
+BerryBlender_EventScript_BlenderGiveSpareBerry:: @ 81B7759
 	msgbox BerryBlender_Text_CanHaveOneOfMyBerries, MSGBOX_DEFAULT
 	giveitem ITEM_PECHA_BERRY
 	setflag FLAG_DAILY_CONTEST_LOBBY_RECEIVED_BERRY
-	goto FallarborTown_ContestLobby_EventScript_1B76EF
+	goto BerryBlender_EventScript_UseBerryBlender
 	end
 
-FallarborTown_ContestLobby_EventScript_1B7776:: @ 81B7776
+BerryBlender_EventScript_BlenderCaseFull:: @ 81B7776
 	msgbox BerryBlender_Text_PokeblockCaseIsFull, MSGBOX_DEFAULT
 	releaseall
 	end
 
-FallarborTown_ContestLobby_EventScript_1B7780:: @ 81B7780
+BerryBlender_EventScript_BlenderNoCase:: @ 81B7780
 	msgbox BerryBlender_Text_DontHavePokeblockCase, MSGBOX_DEFAULT
 	releaseall
 	end
 
-FallarborTown_ContestLobby_EventScript_BerryBlenderMan:: @ 81B778A
+FallarborTown_ContestLobby_EventScript_Blender1ExpertM:: @ 81B778A
 	setvar VAR_0x8008, LOCALID_FALLARBOR_CONTEST_LOBBY_BLENDER_1_LEADER
-	goto VerdanturfTown_ContestLobby_EventScript_BerryBlendWithNPC
+	goto BerryBlender_EventScript_ExpertMCheckGiveBerry
 	end
 
-SlateportCity_ContestLobby_EventScript_MasterM:: @ 81B7795
+SlateportCity_ContestLobby_EventScript_Blender2ExpertM:: @ 81B7795
 	setvar VAR_0x8008, LOCALID_CONTEST_LOBBY_BLENDER_2_LEADER
-	goto VerdanturfTown_ContestLobby_EventScript_BerryBlendWithNPC
+	goto BerryBlender_EventScript_ExpertMCheckGiveBerry
 	end
 
-VerdanturfTown_ContestLobby_EventScript_1B77A0:: @ 81B77A0
+VerdanturfTown_ContestLobby_EventScript_Blender1ExpertM:: @ 81B77A0
 	setvar VAR_0x8008, LOCALID_VERDANTURF_CONTEST_LOBBY_BLENDER_1_LEADER
-	goto VerdanturfTown_ContestLobby_EventScript_BerryBlendWithNPC
+	goto BerryBlender_EventScript_ExpertMCheckGiveBerry
 	end
 
-BerryBlender_EventScript_Blender2OldMan:: @ 81B77AB
+BerryBlender_EventScript_Blender3ExpertM:: @ 81B77AB
 	setvar VAR_0x8008, LOCALID_CONTEST_LOBBY_BLENDER_3_LEADER
-	goto VerdanturfTown_ContestLobby_EventScript_BerryBlendWithNPC
+	goto BerryBlender_EventScript_ExpertMCheckGiveBerry
 	end
 
-VerdanturfTown_ContestLobby_EventScript_BerryBlendWithNPC:: @ 81B77B6
+BerryBlender_EventScript_ExpertMCheckGiveBerry:: @ 81B77B6
 	lock
 	faceplayer
 	msgbox BerryBlender_Text_LoveMakingPokeblocks, MSGBOX_DEFAULT
 	specialvar VAR_RESULT, PlayerHasBerries
-	goto_if_eq VAR_RESULT, TRUE, FallarborTown_ContestLobby_EventScript_1B77DC
-	goto_if_eq VAR_RESULT, FALSE, FallarborTown_ContestLobby_EventScript_1B77E6
+	goto_if_eq VAR_RESULT, TRUE, BerryBlender_EventScript_ExpertMPlayerHasBerries
+	goto_if_eq VAR_RESULT, FALSE, BerryBlender_EventScript_ExpertMNoBerries
 	end
 
-FallarborTown_ContestLobby_EventScript_1B77DC:: @ 81B77DC
+BerryBlender_EventScript_ExpertMPlayerHasBerries:: @ 81B77DC
 	msgbox BerryBlender_Text_MakePokeblocksUsingBerryBlender, MSGBOX_DEFAULT
 	release
 	end
 
-FallarborTown_ContestLobby_EventScript_1B77E6:: @ 81B77E6
+BerryBlender_EventScript_ExpertMNoBerries:: @ 81B77E6
 	dotimebasedevents
-	goto_if_set FLAG_DAILY_CONTEST_LOBBY_RECEIVED_BERRY, FallarborTown_ContestLobby_EventScript_1B77F6
-	goto FallarborTown_ContestLobby_EventScript_1B7800
+	goto_if_set FLAG_DAILY_CONTEST_LOBBY_RECEIVED_BERRY, BerryBlender_EventScript_ExpertMNoSpareBerries
+	goto BerryBlender_EventScript_ExpertMGiveBerry
 	end
 
-FallarborTown_ContestLobby_EventScript_1B77F6:: @ 81B77F6
+BerryBlender_EventScript_ExpertMNoSpareBerries:: @ 81B77F6
 	msgbox BerryBlender_Text_DontHaveAnyBerriesNoneToSpare, MSGBOX_DEFAULT
 	release
 	end
 
-FallarborTown_ContestLobby_EventScript_1B7800:: @ 81B7800
+BerryBlender_EventScript_ExpertMGiveBerry:: @ 81B7800
 	msgbox BerryBlender_Text_DontHaveAnyBerriesHaveOne, MSGBOX_DEFAULT
 	giveitem ITEM_PECHA_BERRY
 	setflag FLAG_DAILY_CONTEST_LOBBY_RECEIVED_BERRY
@@ -297,19 +297,19 @@ BerryBlender_Movement_BlendLeaderWalkInPlace:: @ 81B7821
 	walk_in_place_faster_right
 	step_end
 
-FallarborTown_ContestLobby_EventScript_BerryBlender1:: @ 81B7823
+FallarborTown_ContestLobby_EventScript_BerryBlenderLink:: @ 81B7823
 	goto BerryBlender_EventScript_BerryBlenderLink
 	end
 
-SlateportCity_ContestLobby_EventScript_BerryBlender0:: @ 81B7829
+SlateportCity_ContestLobby_EventScript_BerryBlenderLink:: @ 81B7829
 	goto BerryBlender_EventScript_BerryBlenderLink
 	end
 
-VerdanturfTown_ContestLobby_EventScript_1B782F:: @ 81B782F
+VerdanturfTown_ContestLobby_EventScript_BerryBlenderLink:: @ 81B782F
 	goto BerryBlender_EventScript_BerryBlenderLink
 	end
 
-BerryBlender_EventScript_BerryBlender1:: @ 81B7835
+LilycoveCity_ContestLobby_EventScript_BerryBlenderLink:: @ 81B7835
 	goto BerryBlender_EventScript_BerryBlenderLink
 	end
 
