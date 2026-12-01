@@ -213,8 +213,8 @@ PlayersHouse_1F_Movement_MomReturnToSeatFemale:: @ 81B6BE5
 PlayersHouse_1F_EventScript_Mom:: @ 81B6BE9
 	lock
 	faceplayer
-	goto_if_eq VAR_LITTLEROOT_HOUSES_STATE_MAY, 4, LittlerootTown_BrendansHouse_1F_EventScript_1B6C33
-	goto_if_eq VAR_LITTLEROOT_HOUSES_STATE_BRENDAN, 4, LittlerootTown_BrendansHouse_1F_EventScript_1B6C33
+	goto_if_eq VAR_LITTLEROOT_HOUSES_STATE_MAY, 4, PlayersHouse_1F_EventScript_DadShouldStayLonger
+	goto_if_eq VAR_LITTLEROOT_HOUSES_STATE_BRENDAN, 4, PlayersHouse_1F_EventScript_DadShouldStayLonger
 	goto_if_set FLAG_BADGE05_GET, PlayersHouse_1F_EventScript_TryGiveAmuletCoin
 	goto_if_set FLAG_RESCUED_BIRCH, PlayersHouse_1F_EventScript_MomHealsParty
 	goto_if_eq VAR_TEMP_1, TRUE, PlayersHouse_1F_EventScript_SeeYouHoney
@@ -223,7 +223,7 @@ PlayersHouse_1F_EventScript_Mom:: @ 81B6BE9
 	release
 	end
 
-LittlerootTown_BrendansHouse_1F_EventScript_1B6C33:: @ 81B6C33
+PlayersHouse_1F_EventScript_DadShouldStayLonger:: @ 81B6C33
 	msgbox PlayersHouse_1F_Text_DadShouldStayLonger, MSGBOX_DEFAULT
 	release
 	end
@@ -261,8 +261,8 @@ PlayersHouse_1F_EventScript_DidYouMeetProfBirch:: @ 81B6C9C
 	release
 	end
 
-LittlerootTown_BrendansHouse_1F_EventScript_1B6CA6:: @ 81B6CA6
-LittlerootTown_MaysHouse_1F_EventScript_1B6CA6:: @ 81B6CA6
+PlayersHouse_1F_EventScript_Machoke1:: @ 81B6CA6
+LittlerootTown_MaysHouse_1F_EventScript_Machoke1:: @ 81B6CA6
 	lock
 	faceplayer
 	waitse
@@ -272,8 +272,8 @@ LittlerootTown_MaysHouse_1F_EventScript_1B6CA6:: @ 81B6CA6
 	release
 	end
 
-LittlerootTown_BrendansHouse_1F_EventScript_1B6CB9:: @ 81B6CB9
-LittlerootTown_MaysHouse_1F_EventScript_1B6CB9:: @ 81B6CB9
+PlayersHouse_1F_EventScript_Machoke2:: @ 81B6CB9
+LittlerootTown_MaysHouse_1F_EventScript_Machoke2:: @ 81B6CB9
 	lock
 	faceplayer
 	waitse
@@ -311,7 +311,7 @@ PlayersHouse_1F_Movement_MovePlayerAwayFromDoor:: @ 81B6CDC
 	walk_up
 	step_end
 
-PlayersHouse_1F_EventScript_GetSSTicketAndSeeLatiTV:: @ 81B6CDE
+PlayersHouse_1F_EventScript_GetSSTicket:: @ 81B6CDE
 	lockall
 	checkplayergender
 	call_if_eq VAR_RESULT, MALE, PlayersHouse_1F_EventScript_SetUpObjectEventVarsMale
@@ -329,8 +329,8 @@ PlayersHouse_1F_EventScript_GetSSTicketAndSeeLatiTV:: @ 81B6CDE
 	giveitem ITEM_SS_TICKET
 	msgbox PlayersHouse_1F_Text_PortsInSlateportLilycove, MSGBOX_DEFAULT
 	closemessage
-	call_if_eq VAR_0x8008, MALE, LittlerootTown_BrendansHouse_1F_EventScript_1B6DE3
-	call_if_eq VAR_0x8008, FEMALE, LittlerootTown_BrendansHouse_1F_EventScript_1B6DEE
+	call_if_eq VAR_0x8008, MALE, PlayersHouse_1F_EventScript_DadStepBackMale
+	call_if_eq VAR_0x8008, FEMALE, PlayersHouse_1F_EventScript_DadStepBackFemale
 	msgbox PlayersHouse_1F_Text_BetterGetBackToGym, MSGBOX_DEFAULT
 	closemessage
 	call_if_eq VAR_0x8008, MALE, PlayersHouse_1F_EventScript_DadExitsMale
@@ -363,22 +363,22 @@ PlayersHouse_1F_EventScript_DadApproachPlayerFemale:: @ 81B6DD8
 	applywaitmovement VAR_0x8009, PlayersHouse_1F_Movement_DadApproachPlayerFemale
 	return
 
-LittlerootTown_BrendansHouse_1F_EventScript_1B6DE3:: @ 81B6DE3
-	applywaitmovement VAR_0x8009, LittlerootTown_BrendansHouse_1F_Movement_1B6E39
+PlayersHouse_1F_EventScript_DadStepBackMale:: @ 81B6DE3
+	applywaitmovement VAR_0x8009, PlayersHouse_1F_Movement_DadStepBackMale
 	return
 
-LittlerootTown_BrendansHouse_1F_EventScript_1B6DEE:: @ 81B6DEE
-	applywaitmovement VAR_0x8009, LittlerootTown_BrendansHouse_1F_Movement_1B6E3B
+PlayersHouse_1F_EventScript_DadStepBackFemale:: @ 81B6DEE
+	applywaitmovement VAR_0x8009, PlayersHouse_1F_Movement_DadStepBackFemale
 	return
 
 PlayersHouse_1F_EventScript_DadExitsMale:: @ 81B6DF9
-	applymovement LOCALID_PLAYER, LittlerootTown_BrendansHouse_1F_Movement_1B6E4F
+	applymovement LOCALID_PLAYER, PlayersHouse_1F_Movement_PlayerWatchDadExit
 	applymovement VAR_0x8009, PlayersHouse_1F_Movement_DadExitsMale
 	waitmovement LOCALID_NONE
 	return
 
 PlayersHouse_1F_EventScript_DadExitsFemale:: @ 81B6E0B
-	applymovement LOCALID_PLAYER, LittlerootTown_BrendansHouse_1F_Movement_1B6E4F
+	applymovement LOCALID_PLAYER, PlayersHouse_1F_Movement_PlayerWatchDadExit
 	applymovement VAR_0x8009, PlayersHouse_1F_Movement_DadExitsFemale
 	waitmovement LOCALID_NONE
 	return
@@ -401,11 +401,11 @@ PlayersHouse_1F_Movement_DadApproachPlayerFemale:: @ 81B6E36
 	walk_left
 	step_end
 
-LittlerootTown_BrendansHouse_1F_Movement_1B6E39:: @ 81B6E39
+PlayersHouse_1F_Movement_DadStepBackMale:: @ 81B6E39
 	walk_left
 	step_end
 
-LittlerootTown_BrendansHouse_1F_Movement_1B6E3B:: @ 81B6E3B
+PlayersHouse_1F_Movement_DadStepBackFemale:: @ 81B6E3B
 	walk_right
 	step_end
 
@@ -433,7 +433,7 @@ PlayersHouse_1F_Movement_PlayerEnterRoomMale:: @ 81B6E49
 	walk_in_place_faster_left
 	step_end
 
-LittlerootTown_BrendansHouse_1F_Movement_1B6E4F:: @ 81B6E4F
+PlayersHouse_1F_Movement_PlayerWatchDadExit:: @ 81B6E4F
 	delay_16
 	delay_16
 	delay_16
