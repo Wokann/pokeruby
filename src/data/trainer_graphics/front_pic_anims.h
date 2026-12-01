@@ -26,7 +26,7 @@ static const union AnimCmd *const sAnims_RubySapphireMay[] =
     sAnim_GeneralFrame0,
 };
 
-const union AnimCmd *const gSpriteAnimTable_81EC154[] =
+static const union AnimCmd *const sAnims_Lass[] =
 {
     sAnim_GeneralFrame0,
     gSpriteAnim_81EC134,
@@ -52,13 +52,13 @@ static const union AnimCmd *const sAnims_Fisherman[] =
     sAnim_GeneralFrame0,
 };
 
-const union AnimCmd *const gSpriteAnimTable_81EC16C[] =
+static const union AnimCmd *const sAnims_Lady[] =
 {
     sAnim_GeneralFrame0,
     gSpriteAnim_81EC13C,
 };
 
-const union AnimCmd *const gSpriteAnimTable_81EC174[] =
+static const union AnimCmd *const sAnims_CyclingTriathleteM[] =
 {
     sAnim_GeneralFrame0,
     gSpriteAnim_81EC144,
@@ -438,13 +438,13 @@ const union AnimCmd *const *const gTrainerFrontAnimsPtrTable[] =
 {
     [TRAINER_PIC_RS_BRENDAN] = sAnims_RubySapphireBrendan,
     [TRAINER_PIC_RS_MAY] = sAnims_RubySapphireMay,
-    [TRAINER_PIC_LASS] = gSpriteAnimTable_81EC154,
+    [TRAINER_PIC_LASS] = sAnims_Lass,
     [TRAINER_PIC_YOUNGSTER] = sAnims_Youngster,
     [TRAINER_PIC_HIKER] = sAnims_Hiker,
     [TRAINER_PIC_BEAUTY] = sAnims_Beauty,
     [TRAINER_PIC_FISHERMAN] = sAnims_Fisherman,
-    [TRAINER_PIC_LADY] = gSpriteAnimTable_81EC16C,
-    [TRAINER_PIC_CYCLING_TRIATHLETE_M] = gSpriteAnimTable_81EC174,
+    [TRAINER_PIC_LADY] = sAnims_Lady,
+    [TRAINER_PIC_CYCLING_TRIATHLETE_M] = sAnims_CyclingTriathleteM,
     [TRAINER_PIC_AQUA_GRUNT_M] = sAnims_AquaGruntM,
     [TRAINER_PIC_TWINS] = sAnims_Twins,
     [TRAINER_PIC_SWIMMER_F] = sAnims_SwimmerF,
