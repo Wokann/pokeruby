@@ -17,7 +17,7 @@ EWRAM_DATA static u8 gUnknown_0203A3D4 = 0;
 #include "data/menu_cursor_de.h"
 #endif // ENGLISH/GERMAN
 
-void sub_814A590(void)
+void ResetOutlineCursorState(void)
 {
     gUnknown_0203A3D0 = MAX_SPRITES;
     gUnknown_0203A3D1 = MAX_SPRITES;
