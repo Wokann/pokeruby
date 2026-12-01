@@ -154,8 +154,8 @@ COMMON_DATA u8 gLastRecvQueueCount = 0;
 COMMON_DATA u16 gLinkSavedIme = 0;
 
 #ifdef GERMAN
-u8 deUnkValue1;
-u8 deUnkValue2;
+u8 gGermanDeferredBlockRequestType;
+u8 gGermanBlockRequestState;
 #endif
 
 EWRAM_DATA bool8 sLinkTestDebugValuesEnabled = FALSE;
@@ -567,19 +567,19 @@ static void ProcessRecvCmds(u8 unusedParam)
 #if defined(ENGLISH)
             SendBlock(0, sBlockRequests[gRecvCmds[1][i]].address, sBlockRequests[gRecvCmds[1][i]].size);
 #elif defined(GERMAN)
-            if (deUnkValue2 == 1)
+            if (gGermanBlockRequestState == 1)
             {
-                deUnkValue2 = 2;
-                deUnkValue1 = gRecvCmds[1][i];
+                gGermanBlockRequestState = 2;
+                gGermanDeferredBlockRequestType = gRecvCmds[1][i];
             }
-            else if (deUnkValue2 == 2 || deUnkValue2 == 3)
+            else if (gGermanBlockRequestState == 2 || gGermanBlockRequestState == 3)
             {
                 SendBlock(0, sBlockRequests[gRecvCmds[1][i]].address, sBlockRequests[gRecvCmds[1][i]].size);
 
-                if (deUnkValue2 == 2)
-                    deUnkValue2 = 1;
+                if (gGermanBlockRequestState == 2)
+                    gGermanBlockRequestState = 1;
                 else
-                    deUnkValue2 = 0;
+                    gGermanBlockRequestState = 0;
             }
             else
             {
@@ -977,45 +977,45 @@ void LinkTest_PrintHex(u32 num, u8 x, u8 y, u8 maxDigits)
 
 #if DEBUG
 
-EWRAM_DATA uintptr_t debugCharacterBase = 0;
-EWRAM_DATA uintptr_t unk_20238C8 = 0;
-EWRAM_DATA u16 *debugTileMap = NULL;
-EWRAM_DATA u32 unk_20238D0 = 0;
+EWRAM_DATA uintptr_t gDebugHexDigitsGfxDest = 0;
+EWRAM_DATA uintptr_t gDebugHexCharBaseOffset = 0;
+EWRAM_DATA u16 *gDebugHexTilemap = NULL;
+EWRAM_DATA u32 gDebugHexDisplayId = 0;
 
-void debug_sub_8008218(u16 *buffer, u32 arg1, u16 *arg2, u32 arg3)
+void InitDebugHexPrinter(u16 *digitsGfxDest, u32 charBaseOffset, u16 *tilemap, u32 displayId)
 {
-    CpuSet(sLinkTestDigitsGfx, buffer, CPU_SET_16BIT | (sizeof sLinkTestDigitsGfx / sizeof(u16)));
-    debugCharacterBase = (uintptr_t)buffer;
-    unk_20238C8 = (uintptr_t)arg1;
-    debugTileMap = arg2;
-    unk_20238D0 = arg3;
+    CpuSet(sLinkTestDigitsGfx, digitsGfxDest, CPU_SET_16BIT | (sizeof sLinkTestDigitsGfx / sizeof(u16)));
+    gDebugHexDigitsGfxDest = (uintptr_t)digitsGfxDest;
+    gDebugHexCharBaseOffset = (uintptr_t)charBaseOffset;
+    gDebugHexTilemap = tilemap;
+    gDebugHexDisplayId = displayId;
 }
 
-void debug_sub_8008264(u32 value, int left, int top, int d, int e)
+void PrintDebugHex(u32 value, int left, int top, int digitCount, int displayId)
 {
     s32 i;
-    u32 buffer[8];
+    u32 digits[8];
 
-    if (unk_20238D0 == e)
+    if (gDebugHexDisplayId == displayId)
     {
-        u32 *ptr;
+        u32 *digit;
         u16 *tilemapDest;
 
-        if (d > (s32)ARRAY_COUNT(buffer))
-            d = ARRAY_COUNT(buffer);
-        ptr = buffer;
-        for (i = 0; i < d; i++)
+        if (digitCount > (s32)ARRAY_COUNT(digits))
+            digitCount = ARRAY_COUNT(digits);
+        digit = digits;
+        for (i = 0; i < digitCount; i++)
         {
-            *ptr++ = value & 0xF;
+            *digit++ = value & 0xF;
             value >>= 4;
         }
 
-        tilemapDest = (u16 *)debugTileMap + top * 0x20 + left;
-        ptr = buffer + d - 1;
-        for (i = 0; i < d; i++)
+        tilemapDest = (u16 *)gDebugHexTilemap + top * 0x20 + left;
+        digit = digits + digitCount - 1;
+        for (i = 0; i < digitCount; i++)
         {
-            *tilemapDest = (debugCharacterBase - unk_20238C8) / TILE_SIZE_4BPP + *ptr + 1;
-            ptr--;
+            *tilemapDest = (gDebugHexDigitsGfxDest - gDebugHexCharBaseOffset) / TILE_SIZE_4BPP + *digit + 1;
+            digit--;
             tilemapDest++;
         }
     }

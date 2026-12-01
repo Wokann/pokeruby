@@ -1380,7 +1380,7 @@ void OpenPokenavMenuInitial()
             sub_80EBDBC(&HandleMainMenuInput);
 #if DEBUG
 			if (gLinkOpen == TRUE)
-				debug_sub_8008218((void *)(VRAM + 0x7DE0), 0, (void *)(VRAM + 0xF800), 4);
+				InitDebugHexPrinter((void *)(VRAM + 0x7DE0), 0, (void *)(VRAM + 0xF800), 4);
 #endif
         }
         break;
@@ -1458,7 +1458,7 @@ void OpenPokenavMenuNotInitial()
 			sub_80EBDBC(&HandleMainMenuInput);
 #if DEBUG
 			if (gLinkOpen == TRUE)
-				debug_sub_8008218((void *)(VRAM + 0x7DE0), 0, (void *)(VRAM + 0xF800), 4);
+				InitDebugHexPrinter((void *)(VRAM + 0x7DE0), 0, (void *)(VRAM + 0xF800), 4);
 #endif
 		}
 		break;
@@ -1663,7 +1663,7 @@ void OpenPokenavRegionMap()
         sub_80EED2C(0x1);
 #if DEBUG
 		if (gLinkOpen == TRUE)
-			debug_sub_8008218((void *)(VRAM + 0x75E0), 0, (void *)(VRAM + 0xF800), 4);
+			InitDebugHexPrinter((void *)(VRAM + 0x75E0), 0, (void *)(VRAM + 0xF800), 4);
 #endif
         gPokenavStructPtr->unk304++;
         break;
@@ -1746,7 +1746,7 @@ void HandleRegionMapInput()
     }
 #if DEBUG
 	if (gLinkOpen == TRUE)
-		debug_sub_8008264(gLink.recvQueue.count, 1, 1, 2, 4);
+		PrintDebugHex(gLink.recvQueue.count, 1, 1, 2, 4);
 #endif
 }
 
@@ -1912,7 +1912,7 @@ void sub_80ECA10()
 			sub_80EBDBC(&HandleConditionMenuInput);
 #if DEBUG
 			if (gLinkOpen == TRUE)
-				debug_sub_8008218((void *)(VRAM + 0x7DE0), 0, (void *)(VRAM + 0xF800), 4);
+				InitDebugHexPrinter((void *)(VRAM + 0x7DE0), 0, (void *)(VRAM + 0xF800), 4);
 #endif
 		}
 		break;
@@ -2077,7 +2077,7 @@ void sub_80ECD80()
 			sub_80EBDBC(&HandleConditionSearchMenuInput);
 #if DEBUG
 			if (gLinkOpen == TRUE)
-				debug_sub_8008218((void *)(VRAM + 0x7DE0), 0, (void *)(VRAM + 0xF800), 4);
+				InitDebugHexPrinter((void *)(VRAM + 0x7DE0), 0, (void *)(VRAM + 0xF800), 4);
 #endif
 		}
 		break;
@@ -2192,7 +2192,7 @@ void OpenConditionSearchResults()
 			sub_80EBDBC(&HandleConditionSearchInput);
 #if DEBUG
 			if (gLinkOpen == TRUE)
-				debug_sub_8008218((void *)(VRAM + 0x7DE0), 0, (void *)(VRAM + 0xF800), 4);
+				InitDebugHexPrinter((void *)(VRAM + 0x7DE0), 0, (void *)(VRAM + 0xF800), 4);
 #endif
 		}
         break;
@@ -2245,7 +2245,7 @@ void HandleConditionSearchInput()
     }
 #if DEBUG
 	if (gLinkOpen == TRUE)
-		debug_sub_8008264(gLink.recvQueue.count, 1, 8, 2, 4);
+		PrintDebugHex(gLink.recvQueue.count, 1, 8, 2, 4);
 #endif
 }
 
@@ -2289,7 +2289,7 @@ void OpenConditionSearchListFromGraph()
         gPokenavStructPtr->unk304++;
 #if DEBUG
 		if (gLinkOpen == TRUE)
-			debug_sub_8008218((void *)(VRAM + 0x7DE0), 0, (void *)(VRAM + 0xF800), 4);
+			InitDebugHexPrinter((void *)(VRAM + 0x7DE0), 0, (void *)(VRAM + 0xF800), 4);
 #endif
         break;
     case 8:
@@ -2344,7 +2344,7 @@ void PokenavCallback_Init_ConditionGraph_Search()
         gPokenavStructPtr->unk304++;
 #if DEBUG
 		if (gLinkOpen == TRUE)
-			debug_sub_8008218((void *)(VRAM + 0x7DE0), 0, (void *)(VRAM + 0xF000), 4);
+			InitDebugHexPrinter((void *)(VRAM + 0x7DE0), 0, (void *)(VRAM + 0xF000), 4);
 #endif
         break;
     case 8:
@@ -2443,7 +2443,7 @@ void PokenavCallback_Init_ConditionGraph_Party()
 			sub_80EBDBC(&sub_80ED858);
 #if DEBUG
 			if (gLinkOpen == TRUE)
-				debug_sub_8008218((void *)(VRAM + 0x7DE0), 0, (void *)(VRAM + 0xF000), 4);
+				InitDebugHexPrinter((void *)(VRAM + 0x7DE0), 0, (void *)(VRAM + 0xF000), 4);
 #endif
 		}
         break;
@@ -2600,7 +2600,7 @@ void sub_80ED858(void)
 
 #if DEBUG
     if (gLinkOpen == TRUE)
-        debug_sub_8008264(gLink.recvQueue.count, 9, 6, 2, 4);
+        PrintDebugHex(gLink.recvQueue.count, 9, 6, 2, 4);
 #endif
 }
 
@@ -2689,7 +2689,7 @@ void OpenRibbonsMonList()
         gPokenavStructPtr->unk304++;
 #if DEBUG
 		if (gLinkOpen == TRUE)
-			debug_sub_8008218((void *)(VRAM + 0x7DE0), 0, (void *)(VRAM + 0xF800), 4);
+			InitDebugHexPrinter((void *)(VRAM + 0x7DE0), 0, (void *)(VRAM + 0xF800), 4);
 #endif
         break;
     case 17:
@@ -2745,7 +2745,7 @@ void HandleRibbonsMonListInput()
     }
 #if DEBUG
 	if (gLinkOpen == TRUE)
-		debug_sub_8008264(gLink.recvQueue.count, 1, 8, 2, 4);
+		PrintDebugHex(gLink.recvQueue.count, 1, 8, 2, 4);
 #endif
 }
 
@@ -2820,7 +2820,7 @@ void OpenRibbonsSummaryMenu()
         gPokenavStructPtr->unk304++;
 #if DEBUG
 		if (gLinkOpen == TRUE)
-			debug_sub_8008218((void *)(VRAM + 0x7DE0), 0, (void *)(VRAM + 0xF000), 4);
+			InitDebugHexPrinter((void *)(VRAM + 0x7DE0), 0, (void *)(VRAM + 0xF000), 4);
 #endif
         break;
     case 9:
@@ -2920,7 +2920,7 @@ void RibbonsSummaryHandleInput()
     }
 #if DEBUG
 	if (gLinkOpen == TRUE)
-		debug_sub_8008264(gLink.recvQueue.count, 1, 4, 2, 4);
+		PrintDebugHex(gLink.recvQueue.count, 1, 4, 2, 4);
 #endif
 }
 
@@ -2969,7 +2969,7 @@ void OpenRibbonsMonListFromRibbonsSummary()
         gPokenavStructPtr->unk304++;
 #if DEBUG
 		if (gLinkOpen == TRUE)
-			debug_sub_8008218((void *)(VRAM + 0x7DE0), 0, (void *)(VRAM + 0xF800), 4);
+			InitDebugHexPrinter((void *)(VRAM + 0x7DE0), 0, (void *)(VRAM + 0xF800), 4);
 #endif
         break;
     case 8:
@@ -3049,7 +3049,7 @@ void sub_80EE3D8()
         gPokenavStructPtr->unk304++;
 #if DEBUG
 		if (gLinkOpen == TRUE)
-			debug_sub_8008218((void *)(VRAM + 0x7DE0), 0, (void *)(VRAM + 0xF800), 4);
+			InitDebugHexPrinter((void *)(VRAM + 0x7DE0), 0, (void *)(VRAM + 0xF800), 4);
 #endif
         break;
     case 13:
@@ -3105,7 +3105,7 @@ void sub_80EE58C()
     }
 #if DEBUG
 	if (gLinkOpen == TRUE)
-		debug_sub_8008264(gLink.recvQueue.count, 1, 3, 2, 4);
+		PrintDebugHex(gLink.recvQueue.count, 1, 3, 2, 4);
 #endif
 }
 
@@ -3364,7 +3364,7 @@ bool8 sub_80EEC10()
     }
 #if DEBUG
 	if (gLinkOpen == TRUE)
-		debug_sub_8008264(gLink.recvQueue.count, 6, 10, 2, 4);
+		PrintDebugHex(gLink.recvQueue.count, 6, 10, 2, 4);
 #endif
     return FALSE;
 }
@@ -3385,7 +3385,7 @@ bool8 UpdateMenuCursorPos()
     }
 #if DEBUG
 	if (gLinkOpen == TRUE)
-		debug_sub_8008264(gLink.recvQueue.count, 6, 10, 2, 4);
+		PrintDebugHex(gLink.recvQueue.count, 6, 10, 2, 4);
 #endif
     return FALSE;
 }

@@ -645,31 +645,31 @@ void Task_LinkContest_CommunicateTurnOrder(u8 taskId)
 
 static void de_sub_80C9274(bool32 arg0)
 {
-    if (deUnkValue2 == 1)
+    if (gGermanBlockRequestState == 1)
     {
         if (arg0)
-            deUnkValue2 = 3;
+            gGermanBlockRequestState = 3;
         else
-            deUnkValue2 = 2;
+            gGermanBlockRequestState = 2;
     }
 }
 
 static void de_sub_80C9294(bool32 arg0)
 {
-    if (deUnkValue2 == 1)
+    if (gGermanBlockRequestState == 1)
     {
         if (arg0)
-            deUnkValue2 = 3;
+            gGermanBlockRequestState = 3;
         else
-            deUnkValue2 = 2;
+            gGermanBlockRequestState = 2;
     }
-    else if (deUnkValue2 == 2)
+    else if (gGermanBlockRequestState == 2)
     {
-        SendBlock(0, sBlockRequests[deUnkValue1].address, sBlockRequests[deUnkValue1].size);
+        SendBlock(0, sBlockRequests[gGermanDeferredBlockRequestType].address, sBlockRequests[gGermanDeferredBlockRequestType].size);
         if (arg0)
-            deUnkValue2 = 0;
+            gGermanBlockRequestState = 0;
         else
-            deUnkValue2 = 1;
+            gGermanBlockRequestState = 1;
     }
 }
 
