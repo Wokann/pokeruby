@@ -23,7 +23,7 @@ static void UNUSED BtlController_EmitGetRawMonData(u8 bufferId, u8 monId, u8 byt
 static void UNUSED BtlController_EmitPaletteFade(u8 bufferId);
 static void UNUSED BtlController_EmitSuccessBallThrowAnim(u8 bufferId);
 static void UNUSED BtlController_EmitCmd23(u8 bufferId);
-static void UNUSED BtlController_EmitStatusXor(u8 bufferId, u8 b);
+static void UNUSED BtlController_EmitStatusXor(u8 bufferId, u8 statusMask);
 static void UNUSED BtlController_EmitClearUnkVar(u8 bufferId);
 static void UNUSED BtlController_EmitSetUnkVar(u8 bufferId, u8 b);
 static void UNUSED BtlController_EmitClearUnkFlag(u8 bufferId);
@@ -432,7 +432,7 @@ void PrepareBufferDataTransferLink(u8 bufferId, u16 size, u8 *data)
         gTasks[sLinkSendTaskId].tCurrentBlock_End = 0;
     }
 
-    BCOMM(linkSend, state, gTasks[sLinkSendTaskId].tCurrentBlock_End, 0) = bufferId;
+    BCOMM(linkSend, bufferId, gTasks[sLinkSendTaskId].tCurrentBlock_End, 0) = bufferId;
     BCOMM(linkSend, activeBattler, gTasks[sLinkSendTaskId].tCurrentBlock_End, 0) = gActiveBattler;
     BCOMM(linkSend, battlerAttacker, gTasks[sLinkSendTaskId].tCurrentBlock_End, 0) = gBattlerAttacker;
     BCOMM(linkSend, battlerTarget, gTasks[sLinkSendTaskId].tCurrentBlock_End, 0) = gBattlerTarget;
@@ -570,7 +570,7 @@ static void Task_HandleCopyReceivedLinkBuffersData(u8 taskId)
         battlerId = BCOMM(linkRecv, activeBattler, gTasks[taskId].tCurrentBlock_Start, 0);
         blockSize = BCOMM(linkRecv, size, gTasks[taskId].tCurrentBlock_Start, 0)
                  | (BCOMM(linkRecv, size, gTasks[taskId].tCurrentBlock_Start, 1) << 8);
-        switch (BCOMM(linkRecv, state, gTasks[taskId].tCurrentBlock_Start, 0))
+        switch (BCOMM(linkRecv, bufferId, gTasks[taskId].tCurrentBlock_Start, 0))
         {
         case B_COMM_TO_CONTROLLER:
             if (IS_BATTLE_CONTROLLER_ACTIVE_ON_LOCAL(battlerId))
@@ -844,10 +844,10 @@ void BtlController_EmitChooseAction(u8 bufferId, u8 action, u16 itemId)
     PrepareBufferDataTransfer(bufferId, gBattleBuffersTransferData, 4);
 }
 
-void BtlController_EmitYesNoBox(u8 bufferId, u8 b)
+void BtlController_EmitYesNoBox(u8 bufferId, u8 unusedPayload)
 {
     gBattleBuffersTransferData[0] = CONTROLLER_YESNOBOX;
-    gBattleBuffersTransferData[1] = b;
+    gBattleBuffersTransferData[1] = unusedPayload;
     PrepareBufferDataTransfer(bufferId, gBattleBuffersTransferData, 2);
 }
 
@@ -943,10 +943,10 @@ void BtlController_EmitStatusAnimation(u8 bufferId, bool8 status2, u32 status)
     PrepareBufferDataTransfer(bufferId, gBattleBuffersTransferData, 6);
 }
 
-static void UNUSED BtlController_EmitStatusXor(u8 bufferId, u8 b)
+static void UNUSED BtlController_EmitStatusXor(u8 bufferId, u8 statusMask)
 {
     gBattleBuffersTransferData[0] = CONTROLLER_STATUSXOR;
-    gBattleBuffersTransferData[1] = b;
+    gBattleBuffersTransferData[1] = statusMask;
     PrepareBufferDataTransfer(bufferId, gBattleBuffersTransferData, 2);
 }
 
