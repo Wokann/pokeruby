@@ -402,16 +402,27 @@ ContestHall_EventScript_SetExitWarpLinkContest:: @ 815FBD1
 	waitstate
 	end
 
+VerdanturfTown_ContestLobby_EventScript_SetPlayerGfx:: @ 815FBDB
+FallarborTown_ContestLobby_EventScript_SetPlayerGfx:: @ 815FBDB
+SlateportCity_ContestLobby_EventScript_SetPlayerGfx:: @ 815FBDB
 LilycoveCity_ContestLobby_EventScript_SetPlayerGfx:: @ 815FBDB
 	checkplayergender
-	goto_if_eq VAR_RESULT, MALE, LilycoveCity_ContestLobby_EventScript_SetPlayerGfxBrendan
-	goto_if_eq VAR_RESULT, FEMALE, LilycoveCity_ContestLobby_EventScript_SetPlayerGfxMay
+	goto_if_eq VAR_RESULT, MALE, ContestLobby_EventScript_SetPlayerGfxBrendan
+	goto_if_eq VAR_RESULT, FEMALE, ContestLobby_EventScript_SetPlayerGfxMay
 	return
 
+VerdanturfTown_ContestLobby_EventScript_SetPlayerGfxBrendan:: @ 815FBF3
+FallarborTown_ContestLobby_EventScript_SetPlayerGfxBrendan:: @ 815FBF3
+SlateportCity_ContestLobby_EventScript_SetPlayerGfxBrendan:: @ 815FBF3
 LilycoveCity_ContestLobby_EventScript_SetPlayerGfxBrendan:: @ 815FBF3
+ContestLobby_EventScript_SetPlayerGfxBrendan:: @ 815FBF3
 	setvar VAR_OBJ_GFX_ID_3, OBJ_EVENT_GFX_RIVAL_BRENDAN_NORMAL
 	return
 
+VerdanturfTown_ContestLobby_EventScript_SetPlayerGfxMay:: @ 815FBF9
+FallarborTown_ContestLobby_EventScript_SetPlayerGfxMay:: @ 815FBF9
+SlateportCity_ContestLobby_EventScript_SetPlayerGfxMay:: @ 815FBF9
 LilycoveCity_ContestLobby_EventScript_SetPlayerGfxMay:: @ 815FBF9
+ContestLobby_EventScript_SetPlayerGfxMay:: @ 815FBF9
 	setvar VAR_OBJ_GFX_ID_3, OBJ_EVENT_GFX_RIVAL_MAY_NORMAL
 	return

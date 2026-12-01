@@ -1,16 +1,19 @@
+VerdanturfTown_ContestLobby_EventScript_SpeakToContestReceptionist:: @ 81A4E92
+FallarborTown_ContestLobby_EventScript_SpeakToContestReceptionist:: @ 81A4E92
+SlateportCity_ContestLobby_EventScript_SpeakToContestReceptionist:: @ 81A4E92
 LilycoveCity_ContestLobby_EventScript_SpeakToContestReceptionist:: @ 81A4E92
 	lock
 	faceplayer
 	checkitem ITEM_CONTEST_PASS, 1
 	call_if_eq VAR_RESULT, FALSE, FallarborTown_ContestLobby_EventScript_1A4EDD
-	goto_if_ne VAR_CONTEST_PRIZE_PICKUP, 0, LilycoveCity_ContestLobby_EventScript_PickUpPrize
-	goto_if_set FLAG_TEMP_1, LilycoveCity_ContestLobby_EventScript_AskEnterContest
+	goto_if_ne VAR_CONTEST_PRIZE_PICKUP, 0, ContestLobby_EventScript_PickUpPrize
+	goto_if_set FLAG_TEMP_1, ContestLobby_EventScript_AskEnterContest
 	bufferstdstring STR_VAR_1, VAR_0x800B
-	msgbox FallarborTown_ContestLobby_Text_1A5DFC, MSGBOX_DEFAULT
+	msgbox ContestLobby_Text_ContestReception, MSGBOX_DEFAULT
 	checkitem ITEM_CONTEST_PASS, 1
 	goto_if_eq VAR_RESULT, FALSE, FallarborTown_ContestLobby_EventScript_1A4EE1
 	setflag FLAG_TEMP_1
-	goto LilycoveCity_ContestLobby_EventScript_AskEnterContest
+	goto ContestLobby_EventScript_AskEnterContest
 	end
 
 FallarborTown_ContestLobby_EventScript_1A4EDD:: @ 81A4EDD
@@ -36,8 +39,8 @@ FallarborTown_ContestLobby_EventScript_1A4F13:: @ 81A4F13
 	giveitem ITEM_CONTEST_PASS
 	setflag FLAG_RECEIVED_CONTEST_PASS
 	setflag FLAG_TEMP_1
-	msgbox LilycoveCity_ContestLobby_Text_ExplainContests, MSGBOX_DEFAULT
-	goto LilycoveCity_ContestLobby_EventScript_AskEnterContest
+	msgbox ContestLobby_Text_ExplainContests, MSGBOX_DEFAULT
+	goto ContestLobby_EventScript_AskEnterContest
 	end
 
 FallarborTown_ContestLobby_EventScript_1A4F44:: @ 81A4F44
@@ -45,124 +48,191 @@ FallarborTown_ContestLobby_EventScript_1A4F44:: @ 81A4F44
 	releaseall
 	end
 
+VerdanturfTown_ContestLobby_EventScript_PickUpPrize:: @ 81A4F4E
+FallarborTown_ContestLobby_EventScript_PickUpPrize:: @ 81A4F4E
+SlateportCity_ContestLobby_EventScript_PickUpPrize:: @ 81A4F4E
 LilycoveCity_ContestLobby_EventScript_PickUpPrize:: @ 81A4F4E
-	msgbox LilycoveCity_ContestLobby_Text_PokemonWonWeHavePrize, MSGBOX_DEFAULT
+ContestLobby_EventScript_PickUpPrize:: @ 81A4F4E
+	msgbox ContestLobby_Text_PokemonWonWeHavePrize, MSGBOX_DEFAULT
 	switch VAR_CONTEST_PRIZE_PICKUP
-	case 4, LilycoveCity_ContestLobby_EventScript_GiveLuxuryBallAtCounter
+	case 4, ContestLobby_EventScript_GiveLuxuryBallAtCounter
 	end
 
+VerdanturfTown_ContestLobby_EventScript_GiveLuxuryBallAtCounter:: @ 81A4F67
+FallarborTown_ContestLobby_EventScript_GiveLuxuryBallAtCounter:: @ 81A4F67
+SlateportCity_ContestLobby_EventScript_GiveLuxuryBallAtCounter:: @ 81A4F67
 LilycoveCity_ContestLobby_EventScript_GiveLuxuryBallAtCounter:: @ 81A4F67
+ContestLobby_EventScript_GiveLuxuryBallAtCounter:: @ 81A4F67
 	giveitem ITEM_LUXURY_BALL
-	goto_if_eq VAR_RESULT, FALSE, LilycoveCity_ContestLobby_EventScript_NoRoomForLuxuryBallAtCounter
+	goto_if_eq VAR_RESULT, FALSE, ContestLobby_EventScript_NoRoomForLuxuryBallAtCounter
 	setvar VAR_CONTEST_PRIZE_PICKUP, 0
 	closemessage
 	release
 	end
 
+VerdanturfTown_ContestLobby_EventScript_NoRoomForLuxuryBallAtCounter:: @ 81A4F86
+FallarborTown_ContestLobby_EventScript_NoRoomForLuxuryBallAtCounter:: @ 81A4F86
+SlateportCity_ContestLobby_EventScript_NoRoomForLuxuryBallAtCounter:: @ 81A4F86
 LilycoveCity_ContestLobby_EventScript_NoRoomForLuxuryBallAtCounter:: @ 81A4F86
-	msgbox LilycoveCity_ContestLobby_Text_ComeBackForPrizeLater, MSGBOX_NPC
+ContestLobby_EventScript_NoRoomForLuxuryBallAtCounter:: @ 81A4F86
+	msgbox ContestLobby_Text_ComeBackForPrizeLater, MSGBOX_NPC
 	end
 
+VerdanturfTown_ContestLobby_EventScript_AskEnterContest:: @ 81A4F8F
+FallarborTown_ContestLobby_EventScript_AskEnterContest:: @ 81A4F8F
+SlateportCity_ContestLobby_EventScript_AskEnterContest:: @ 81A4F8F
 LilycoveCity_ContestLobby_EventScript_AskEnterContest:: @ 81A4F8F
-	message LilycoveCity_ContestLobby_Text_EnterContest1
+ContestLobby_EventScript_AskEnterContest:: @ 81A4F8F
+	message ContestLobby_Text_EnterContest1
 	waitmessage
 	multichoice 0, 0, MULTI_ENTERINFO, FALSE
 	switch VAR_RESULT
-	case 0, LilycoveCity_ContestLobby_EventScript_ChooseContestType
-	case 1, LilycoveCity_ContestLobby_EventScript_ContestInfo
-	case 2, LilycoveCity_ContestLobby_EventScript_CancelEnterContest
-	case MULTI_B_PRESSED, LilycoveCity_ContestLobby_EventScript_CancelEnterContest
+	case 0, ContestLobby_EventScript_ChooseContestType
+	case 1, ContestLobby_EventScript_ContestInfo
+	case 2, ContestLobby_EventScript_CancelEnterContest
+	case MULTI_B_PRESSED, ContestLobby_EventScript_CancelEnterContest
 	end
 
+VerdanturfTown_ContestLobby_EventScript_ContestInfo:: @ 81A4FCC
+FallarborTown_ContestLobby_EventScript_ContestInfo:: @ 81A4FCC
+SlateportCity_ContestLobby_EventScript_ContestInfo:: @ 81A4FCC
 LilycoveCity_ContestLobby_EventScript_ContestInfo:: @ 81A4FCC
-	message LilycoveCity_ContestLobby_Text_WhichTopic1
+ContestLobby_EventScript_ContestInfo:: @ 81A4FCC
+	message ContestLobby_Text_WhichTopic1
 	waitmessage
 	multichoice 0, 0, MULTI_CONTEST_INFO, FALSE
 	switch VAR_RESULT
-	case 0, LilycoveCity_ContestLobby_EventScript_ExplainContests
-	case 1, LilycoveCity_ContestLobby_EventScript_ExplainContestTypes
-	case 2, LilycoveCity_ContestLobby_EventScript_ExplainContestRanks
-	case 3, LilycoveCity_ContestLobby_EventScript_AskEnterContest
-	case MULTI_B_PRESSED, LilycoveCity_ContestLobby_EventScript_AskEnterContest
+	case 0, ContestLobby_EventScript_ExplainContests
+	case 1, ContestLobby_EventScript_ExplainContestTypes
+	case 2, ContestLobby_EventScript_ExplainContestRanks
+	case 3, ContestLobby_EventScript_AskEnterContest
+	case MULTI_B_PRESSED, ContestLobby_EventScript_AskEnterContest
 	end
 
+VerdanturfTown_ContestLobby_EventScript_ExplainContests:: @ 81A5014
+FallarborTown_ContestLobby_EventScript_ExplainContests:: @ 81A5014
+SlateportCity_ContestLobby_EventScript_ExplainContests:: @ 81A5014
 LilycoveCity_ContestLobby_EventScript_ExplainContests:: @ 81A5014
-	msgbox LilycoveCity_ContestLobby_Text_ExplainContests, MSGBOX_DEFAULT
-	goto LilycoveCity_ContestLobby_EventScript_ContestInfo
+ContestLobby_EventScript_ExplainContests:: @ 81A5014
+	msgbox ContestLobby_Text_ExplainContests, MSGBOX_DEFAULT
+	goto ContestLobby_EventScript_ContestInfo
 	end
 
+VerdanturfTown_ContestLobby_EventScript_ExplainContestTypes:: @ 81A5022
+FallarborTown_ContestLobby_EventScript_ExplainContestTypes:: @ 81A5022
+SlateportCity_ContestLobby_EventScript_ExplainContestTypes:: @ 81A5022
 LilycoveCity_ContestLobby_EventScript_ExplainContestTypes:: @ 81A5022
-	msgbox LilycoveCity_ContestLobby_Text_ExplainContestTypes, MSGBOX_DEFAULT
-	goto LilycoveCity_ContestLobby_EventScript_ContestInfo
+ContestLobby_EventScript_ExplainContestTypes:: @ 81A5022
+	msgbox ContestLobby_Text_ExplainContestTypes, MSGBOX_DEFAULT
+	goto ContestLobby_EventScript_ContestInfo
 	end
 
+VerdanturfTown_ContestLobby_EventScript_ExplainContestRanks:: @ 81A5030
+FallarborTown_ContestLobby_EventScript_ExplainContestRanks:: @ 81A5030
+SlateportCity_ContestLobby_EventScript_ExplainContestRanks:: @ 81A5030
 LilycoveCity_ContestLobby_EventScript_ExplainContestRanks:: @ 81A5030
-	msgbox LilycoveCity_ContestLobby_Text_ExplainContestRanks, MSGBOX_DEFAULT
-	goto LilycoveCity_ContestLobby_EventScript_ContestInfo
+ContestLobby_EventScript_ExplainContestRanks:: @ 81A5030
+	msgbox ContestLobby_Text_ExplainContestRanks, MSGBOX_DEFAULT
+	goto ContestLobby_EventScript_ContestInfo
 	end
 
+VerdanturfTown_ContestLobby_EventScript_CancelEnterContest:: @ 81A503E
+FallarborTown_ContestLobby_EventScript_CancelEnterContest:: @ 81A503E
+SlateportCity_ContestLobby_EventScript_CancelEnterContest:: @ 81A503E
 LilycoveCity_ContestLobby_EventScript_CancelEnterContest:: @ 81A503E
-	msgbox LilycoveCity_ContestLobby_Text_ParticipateAnotherTime, MSGBOX_DEFAULT
+ContestLobby_EventScript_CancelEnterContest:: @ 81A503E
+	msgbox ContestLobby_Text_ParticipateAnotherTime, MSGBOX_DEFAULT
 	release
 	end
 
+VerdanturfTown_ContestLobby_EventScript_ChooseContestMon:: @ 81A5048
+FallarborTown_ContestLobby_EventScript_ChooseContestMon:: @ 81A5048
+SlateportCity_ContestLobby_EventScript_ChooseContestMon:: @ 81A5048
 LilycoveCity_ContestLobby_EventScript_ChooseContestMon:: @ 81A5048
-	msgbox LilycoveCity_ContestLobby_Text_EnterWhichPokemon1, MSGBOX_DEFAULT
+ContestLobby_EventScript_ChooseContestMon:: @ 81A5048
+	msgbox ContestLobby_Text_EnterWhichPokemon1, MSGBOX_DEFAULT
 	choosecontestmon
-	goto_if_eq VAR_0x8004, PARTY_NOTHING_CHOSEN, LilycoveCity_ContestLobby_EventScript_ChooseContestType
+	goto_if_eq VAR_0x8004, PARTY_NOTHING_CHOSEN, ContestLobby_EventScript_ChooseContestType
 	special TryEnterContestMon
-	goto_if_eq VAR_RESULT, CANT_ENTER_CONTEST, LilycoveCity_ContestLobby_EventScript_CantEnterLowRank
-	goto_if_eq VAR_RESULT, CAN_ENTER_CONTEST_EQUAL_RANK, LilycoveCity_ContestLobby_EventScript_ConfirmEntry
-	goto_if_eq VAR_RESULT, CAN_ENTER_CONTEST_HIGH_RANK, LilycoveCity_ContestLobby_EventScript_ConfirmEntryAlreadyWon
-	goto_if_eq VAR_RESULT, CANT_ENTER_CONTEST_EGG, LilycoveCity_ContestLobby_EventScript_CantEnterEgg
-	goto_if_eq VAR_RESULT, CANT_ENTER_CONTEST_FAINTED, LilycoveCity_ContestLobby_EventScript_CantEnterFainted
+	goto_if_eq VAR_RESULT, CANT_ENTER_CONTEST, ContestLobby_EventScript_CantEnterLowRank
+	goto_if_eq VAR_RESULT, CAN_ENTER_CONTEST_EQUAL_RANK, ContestLobby_EventScript_ConfirmEntry
+	goto_if_eq VAR_RESULT, CAN_ENTER_CONTEST_HIGH_RANK, ContestLobby_EventScript_ConfirmEntryAlreadyWon
+	goto_if_eq VAR_RESULT, CANT_ENTER_CONTEST_EGG, ContestLobby_EventScript_CantEnterEgg
+	goto_if_eq VAR_RESULT, CANT_ENTER_CONTEST_FAINTED, ContestLobby_EventScript_CantEnterFainted
 	end
 
+VerdanturfTown_ContestLobby_EventScript_ChooseContestType:: @ 81A5097
+FallarborTown_ContestLobby_EventScript_ChooseContestType:: @ 81A5097
+SlateportCity_ContestLobby_EventScript_ChooseContestType:: @ 81A5097
 LilycoveCity_ContestLobby_EventScript_ChooseContestType:: @ 81A5097
-	message LilycoveCity_ContestLobby_Text_EnterWhichContest1
+ContestLobby_EventScript_ChooseContestType:: @ 81A5097
+	message ContestLobby_Text_EnterWhichContest1
 	waitmessage
 	multichoice 0, 0, MULTI_CONTEST_TYPE, FALSE
 	switch VAR_RESULT
-	case 5, LilycoveCity_ContestLobby_EventScript_CancelEnterContest
-	case MULTI_B_PRESSED, LilycoveCity_ContestLobby_EventScript_CancelEnterContest
+	case 5, ContestLobby_EventScript_CancelEnterContest
+	case MULTI_B_PRESSED, ContestLobby_EventScript_CancelEnterContest
 	copyvar VAR_CONTEST_CATEGORY, VAR_RESULT
-	goto LilycoveCity_ContestLobby_EventScript_ChooseContestMon
+	goto ContestLobby_EventScript_ChooseContestMon
 	end
 
+FallarborTown_ContestLobby_EventScript_CantEnterLowRank:: @ 81A50C8
+SlateportCity_ContestLobby_EventScript_CantEnterLowRank:: @ 81A50C8
 LilycoveCity_ContestLobby_EventScript_CantEnterLowRank:: @ 81A50C8
-	msgbox LilycoveCity_ContestLobby_Text_MonNotQualifiedForRank, MSGBOX_DEFAULT
-	goto LilycoveCity_ContestLobby_EventScript_ChooseContestMon
+ContestLobby_EventScript_CantEnterLowRank:: @ 81A50C8
+	msgbox ContestLobby_Text_MonNotQualifiedForRank, MSGBOX_DEFAULT
+	goto ContestLobby_EventScript_ChooseContestMon
 	release
 	end
 
+VerdanturfTown_ContestLobby_EventScript_ConfirmEntry:: @ 81A50D7
+FallarborTown_ContestLobby_EventScript_ConfirmEntry:: @ 81A50D7
+SlateportCity_ContestLobby_EventScript_ConfirmEntry:: @ 81A50D7
 LilycoveCity_ContestLobby_EventScript_ConfirmEntry:: @ 81A50D7
-	msgbox LilycoveCity_ContestLobby_Text_ConfirmContestMon, MSGBOX_YESNO
+ContestLobby_EventScript_ConfirmEntry:: @ 81A50D7
+	msgbox ContestLobby_Text_ConfirmContestMon, MSGBOX_YESNO
 	switch VAR_RESULT
-	case NO, LilycoveCity_ContestLobby_EventScript_ChooseContestMon
-	case YES, LilycoveCity_ContestLobby_EventScript_EnterMon
+	case NO, ContestLobby_EventScript_ChooseContestMon
+	case YES, ContestLobby_EventScript_EnterMon
 	end
 
+VerdanturfTown_ContestLobby_EventScript_ConfirmEntryAlreadyWon:: @ 81A50FB
+FallarborTown_ContestLobby_EventScript_ConfirmEntryAlreadyWon:: @ 81A50FB
+SlateportCity_ContestLobby_EventScript_ConfirmEntryAlreadyWon:: @ 81A50FB
 LilycoveCity_ContestLobby_EventScript_ConfirmEntryAlreadyWon:: @ 81A50FB
-	msgbox LilycoveCity_ContestLobby_Text_AlreadyWonEnterAnyway, MSGBOX_YESNO
+ContestLobby_EventScript_ConfirmEntryAlreadyWon:: @ 81A50FB
+	msgbox ContestLobby_Text_AlreadyWonEnterAnyway, MSGBOX_YESNO
 	switch VAR_RESULT
-	case NO, LilycoveCity_ContestLobby_EventScript_ChooseContestMon
-	case YES, LilycoveCity_ContestLobby_EventScript_EnterMon
+	case NO, ContestLobby_EventScript_ChooseContestMon
+	case YES, ContestLobby_EventScript_EnterMon
 	end
 
+VerdanturfTown_ContestLobby_EventScript_CantEnterEgg:: @ 81A511F
+FallarborTown_ContestLobby_EventScript_CantEnterEgg:: @ 81A511F
+SlateportCity_ContestLobby_EventScript_CantEnterEgg:: @ 81A511F
 LilycoveCity_ContestLobby_EventScript_CantEnterEgg:: @ 81A511F
-	msgbox LilycoveCity_ContestLobby_Text_EggCannotTakePart, MSGBOX_DEFAULT
-	goto LilycoveCity_ContestLobby_EventScript_ChooseContestMon
+ContestLobby_EventScript_CantEnterEgg:: @ 81A511F
+	msgbox ContestLobby_Text_EggCannotTakePart, MSGBOX_DEFAULT
+	goto ContestLobby_EventScript_ChooseContestMon
 	release
 	end
 
+VerdanturfTown_ContestLobby_EventScript_CantEnterFainted:: @ 81A512E
+FallarborTown_ContestLobby_EventScript_CantEnterFainted:: @ 81A512E
+SlateportCity_ContestLobby_EventScript_CantEnterFainted:: @ 81A512E
 LilycoveCity_ContestLobby_EventScript_CantEnterFainted:: @ 81A512E
-	msgbox LilycoveCity_ContestLobby_Text_MonInNoConditionForContest, MSGBOX_DEFAULT
-	goto LilycoveCity_ContestLobby_EventScript_ChooseContestMon
+ContestLobby_EventScript_CantEnterFainted:: @ 81A512E
+	msgbox ContestLobby_Text_MonInNoConditionForContest, MSGBOX_DEFAULT
+	goto ContestLobby_EventScript_ChooseContestMon
 	release
 	end
 
+VerdanturfTown_ContestLobby_EventScript_EnterMon:: @ 81A513D
+FallarborTown_ContestLobby_EventScript_EnterMon:: @ 81A513D
+SlateportCity_ContestLobby_EventScript_EnterMon:: @ 81A513D
 LilycoveCity_ContestLobby_EventScript_EnterMon:: @ 81A513D
-	msgbox LilycoveCity_ContestLobby_Text_YourMonIsEntryNum4, MSGBOX_DEFAULT
+ContestLobby_EventScript_EnterMon:: @ 81A513D
+	msgbox ContestLobby_Text_YourMonIsEntryNum4, MSGBOX_DEFAULT
 	closemessage
 	releaseall
 	setvar VAR_CONTEST_HALL_STATE, 1
@@ -1200,19 +1270,35 @@ ContestHall_Movement_Player2ApproachForPrize:: @ 81A5DFA
 	walk_up
 	step_end
 
-FallarborTown_ContestLobby_Text_1A5DFC:: @ 81A5DFC
+VerdanturfTown_ContestLobby_Text_ContestReception:: @ 81A5DFC
+FallarborTown_ContestLobby_Text_ContestReception:: @ 81A5DFC
+SlateportCity_ContestLobby_Text_ContestReception:: @ 81A5DFC
+LilycoveCity_ContestLobby_Text_ContestReception:: @ 81A5DFC
+ContestLobby_Text_ContestReception:: @ 81A5DFC
 	.string "Hello, there!\p"
 	.string "We're accepting registrations for\n"
 	.string "{STR_VAR_1} Rank POKéMON CONTESTS.$"
 
+VerdanturfTown_ContestLobby_Text_EnterContest1:: @ 81A5E46
+FallarborTown_ContestLobby_Text_EnterContest1:: @ 81A5E46
+SlateportCity_ContestLobby_Text_EnterContest1:: @ 81A5E46
 LilycoveCity_ContestLobby_Text_EnterContest1:: @ 81A5E46
+ContestLobby_Text_EnterContest1:: @ 81A5E46
 	.string "Would you like to enter your POKéMON\n"
 	.string "in our CONTESTS?$"
 
+VerdanturfTown_ContestLobby_Text_WhichTopic1:: @ 81A5E7C
+FallarborTown_ContestLobby_Text_WhichTopic1:: @ 81A5E7C
+SlateportCity_ContestLobby_Text_WhichTopic1:: @ 81A5E7C
 LilycoveCity_ContestLobby_Text_WhichTopic1:: @ 81A5E7C
+ContestLobby_Text_WhichTopic1:: @ 81A5E7C
 	.string "Which topic would you like?$"
 
+VerdanturfTown_ContestLobby_Text_ExplainContests:: @ 81A5E98
+FallarborTown_ContestLobby_Text_ExplainContests:: @ 81A5E98
+SlateportCity_ContestLobby_Text_ExplainContests:: @ 81A5E98
 LilycoveCity_ContestLobby_Text_ExplainContests:: @ 81A5E98
+ContestLobby_Text_ExplainContests:: @ 81A5E98
 	.string "A POKéMON CONTEST involves four\n"
 	.string "TRAINERS entering one POKéMON each\l"
 	.string "in competitive judging.\p"
@@ -1231,14 +1317,22 @@ LilycoveCity_ContestLobby_Text_ExplainContests:: @ 81A5E98
 	.string "The POKéMON garnering the highest\n"
 	.string "score is declared the winner.$"
 
+VerdanturfTown_ContestLobby_Text_ExplainContestTypes:: @ 81A609B
+FallarborTown_ContestLobby_Text_ExplainContestTypes:: @ 81A609B
+SlateportCity_ContestLobby_Text_ExplainContestTypes:: @ 81A609B
 LilycoveCity_ContestLobby_Text_ExplainContestTypes:: @ 81A609B
+ContestLobby_Text_ExplainContestTypes:: @ 81A609B
 	.string "There are five kinds of CONTESTS.\p"
 	.string "COOL, BEAUTY, CUTE, SMART, and\n"
 	.string "TOUGH are the five categories.\p"
 	.string "Choose the CONTEST that is right for\n"
 	.string "the POKéMON you plan to enter.$"
 
+VerdanturfTown_ContestLobby_Text_ExplainContestRanks:: @ 81A613F
+FallarborTown_ContestLobby_Text_ExplainContestRanks:: @ 81A613F
+SlateportCity_ContestLobby_Text_ExplainContestRanks:: @ 81A613F
 LilycoveCity_ContestLobby_Text_ExplainContestRanks:: @ 81A613F
+ContestLobby_Text_ExplainContestRanks:: @ 81A613F
 	.string "There are four ranks of POKéMON\n"
 	.string "CONTESTS.\p"
 	.string "NORMAL, SUPER, HYPER and MASTER\n"
@@ -1256,7 +1350,11 @@ LilycoveCity_ContestLobby_Text_ExplainContestRanks:: @ 81A613F
 	.string "may compete in the MASTER Rank as\l"
 	.string "often as its TRAINER wants.$"
 
+VerdanturfTown_ContestLobby_Text_EnterWhichPokemon1:: @ 81A6319
+FallarborTown_ContestLobby_Text_EnterWhichPokemon1:: @ 81A6319
+SlateportCity_ContestLobby_Text_EnterWhichPokemon1:: @ 81A6319
 LilycoveCity_ContestLobby_Text_EnterWhichPokemon1:: @ 81A6319
+ContestLobby_Text_EnterWhichPokemon1:: @ 81A6319
 	.string "Which POKéMON would you like to enter?$"
 
 FallarborTown_ContestLobby_Text_1A6340:: @ 81A6340
@@ -1298,49 +1396,87 @@ FallarborTown_ContestLobby_Text_1A65EA:: @ 81A65EA
 	.string "Please visit whenever you would like\n"
 	.string "to enter a CONTEST.$"
 
+VerdanturfTown_ContestLobby_Text_EnterWhichContest1:: @ 81A6623
+FallarborTown_ContestLobby_Text_EnterWhichContest1:: @ 81A6623
+SlateportCity_ContestLobby_Text_EnterWhichContest1:: @ 81A6623
 LilycoveCity_ContestLobby_Text_EnterWhichContest1:: @ 81A6623
+ContestLobby_Text_EnterWhichContest1:: @ 81A6623
 	.string "Which CONTEST would you like to enter?$"
 
+FallarborTown_ContestLobby_Text_MonNotQualifiedForRank:: @ 81A664A
+SlateportCity_ContestLobby_Text_MonNotQualifiedForRank:: @ 81A664A
 LilycoveCity_ContestLobby_Text_MonNotQualifiedForRank:: @ 81A664A
+ContestLobby_Text_MonNotQualifiedForRank:: @ 81A664A
 	.string "I'm terribly sorry, but your POKéMON\n"
 	.string "is not qualified to compete at this\l"
 	.string "Rank yet...$"
 
+VerdanturfTown_ContestLobby_Text_EggCannotTakePart:: @ 81A669F
+FallarborTown_ContestLobby_Text_EggCannotTakePart:: @ 81A669F
+SlateportCity_ContestLobby_Text_EggCannotTakePart:: @ 81A669F
 LilycoveCity_ContestLobby_Text_EggCannotTakePart:: @ 81A669F
+ContestLobby_Text_EggCannotTakePart:: @ 81A669F
 	.string "I'm sorry, but an EGG cannot take part\n"
 	.string "in a POKéMON CONTEST.$"
 
+VerdanturfTown_ContestLobby_Text_MonInNoConditionForContest:: @ 81A66DC
+FallarborTown_ContestLobby_Text_MonInNoConditionForContest:: @ 81A66DC
+SlateportCity_ContestLobby_Text_MonInNoConditionForContest:: @ 81A66DC
 LilycoveCity_ContestLobby_Text_MonInNoConditionForContest:: @ 81A66DC
+ContestLobby_Text_MonInNoConditionForContest:: @ 81A66DC
 	.string "Your POKéMON appears to be in no\n"
 	.string "condition to take part in a CONTEST...$"
 
+VerdanturfTown_ContestLobby_Text_AlreadyWonEnterAnyway:: @ 81A6724
+FallarborTown_ContestLobby_Text_AlreadyWonEnterAnyway:: @ 81A6724
+SlateportCity_ContestLobby_Text_AlreadyWonEnterAnyway:: @ 81A6724
 LilycoveCity_ContestLobby_Text_AlreadyWonEnterAnyway:: @ 81A6724
+ContestLobby_Text_AlreadyWonEnterAnyway:: @ 81A6724
 	.string "Oh, but that RIBBON...\p"
 	.string "Your POKéMON has won this CONTEST\n"
 	.string "before, hasn't it?\p"
 	.string "Would you like to enter it in this\n"
 	.string "CONTEST anyway?$"
 
+VerdanturfTown_ContestLobby_Text_ConfirmContestMon:: @ 81A67A3
+FallarborTown_ContestLobby_Text_ConfirmContestMon:: @ 81A67A3
+SlateportCity_ContestLobby_Text_ConfirmContestMon:: @ 81A67A3
 LilycoveCity_ContestLobby_Text_ConfirmContestMon:: @ 81A67A3
+ContestLobby_Text_ConfirmContestMon:: @ 81A67A3
 	.string "Is that your CONTEST POKéMON?$"
 
+VerdanturfTown_ContestLobby_Text_YourMonIsEntryNum4:: @ 81A67C1
+FallarborTown_ContestLobby_Text_YourMonIsEntryNum4:: @ 81A67C1
+SlateportCity_ContestLobby_Text_YourMonIsEntryNum4:: @ 81A67C1
 LilycoveCity_ContestLobby_Text_YourMonIsEntryNum4:: @ 81A67C1
+ContestLobby_Text_YourMonIsEntryNum4:: @ 81A67C1
 	.string "Okay, your POKéMON will be entered\n"
 	.string "in this CONTEST.\p"
 	.string "Your POKéMON is Entry No. 4.\n"
 	.string "The CONTEST will begin shortly.$"
 
+VerdanturfTown_ContestLobby_Text_ComeThroughHere:: @ 81A6832
+FallarborTown_ContestLobby_Text_ComeThroughHere:: @ 81A6832
+SlateportCity_ContestLobby_Text_ComeThroughHere:: @ 81A6832
 LilycoveCity_ContestLobby_Text_ComeThroughHere:: @ 81A6832
 	.string "Please come in through here.\n"
 	.string "Good luck!$"
 
+VerdanturfTown_ContestLobby_Text_PokemonWonWeHavePrize:: @ 81A685A
+FallarborTown_ContestLobby_Text_PokemonWonWeHavePrize:: @ 81A685A
+SlateportCity_ContestLobby_Text_PokemonWonWeHavePrize:: @ 81A685A
 LilycoveCity_ContestLobby_Text_PokemonWonWeHavePrize:: @ 81A685A
+ContestLobby_Text_PokemonWonWeHavePrize:: @ 81A685A
 	.string "Congratulations! Your POKéMON is the\n"
 	.string "CONTEST winner!\p"
 	.string "We have your prize right here.\n"
 	.string "Please, right this way!$"
 
+VerdanturfTown_ContestLobby_Text_ComeBackForPrizeLater:: @ 81A68C6
+FallarborTown_ContestLobby_Text_ComeBackForPrizeLater:: @ 81A68C6
+SlateportCity_ContestLobby_Text_ComeBackForPrizeLater:: @ 81A68C6
 LilycoveCity_ContestLobby_Text_ComeBackForPrizeLater:: @ 81A68C6
+ContestLobby_Text_ComeBackForPrizeLater:: @ 81A68C6
 	.string "Please come back for your prize\n"
 	.string "later on.$"
 

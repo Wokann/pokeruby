@@ -9,10 +9,10 @@ VerdanturfTown_ContestLobby_OnTransition:: @ 8153D70
 VerdanturfTown_ContestLobby_EventScript_ContestReceptionist:: @ 8153D76
 	setvar VAR_0x800B, STDSTRING_NORMAL
 	setvar VAR_CONTEST_RANK, CONTEST_RANK_NORMAL
-	call LilycoveCity_ContestLobby_EventScript_SpeakToContestReceptionist
+	call VerdanturfTown_ContestLobby_EventScript_SpeakToContestReceptionist
 	call VerdanturfTown_ContestLobby_EventScript_LeadToContestHall
 	special SetContestTrainerGfxIds
-	call LilycoveCity_ContestLobby_EventScript_SetPlayerGfx
+	call VerdanturfTown_ContestLobby_EventScript_SetPlayerGfx
 	setvar VAR_CONTEST_TYPE, CONTEST_TYPE_NPC_NORMAL
 	warp MAP_LINK_CONTEST_ROOM1, WARP_ID_NONE, 7, 5
 	waitstate
@@ -33,7 +33,7 @@ VerdanturfTown_ContestLobby_EventScript_LeadToContestHall:: @ 8153DA1
 	delay 20
 	applywaitmovement LOCALID_CONTEST_LOBBY_RECEPTIONIST, VerdanturfTown_ContestLobby_Movement_ReceptionistFacePlayer
 	applywaitmovement LOCALID_PLAYER, VerdanturfTown_ContestLobby_Movement_PlayerApproachReceptionist
-	msgbox LilycoveCity_ContestLobby_Text_ComeThroughHere, MSGBOX_DEFAULT
+	msgbox VerdanturfTown_ContestLobby_Text_ComeThroughHere, MSGBOX_DEFAULT
 	closemessage
 	applymovement LOCALID_CONTEST_LOBBY_RECEPTIONIST, VerdanturfTown_ContestLobby_Movement_ReceptionistWalkToContestHall
 	applymovement LOCALID_PLAYER, VerdanturfTown_ContestLobby_Movement_PlayerWalkToContestHall

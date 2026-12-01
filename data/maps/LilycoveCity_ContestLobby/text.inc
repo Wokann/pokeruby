@@ -9,7 +9,11 @@ LilycoveCity_ContestLobby_Text_ProgressWillBeSaved:: @ 8188521
 	.string "Before entering a CONTEST, your\n"
 	.string "progress will be saved.$"
 
+VerdanturfTown_ContestLobby_Text_ParticipateAnotherTime:: @ 8188559
+FallarborTown_ContestLobby_Text_ParticipateAnotherTime:: @ 8188559
+SlateportCity_ContestLobby_Text_ParticipateAnotherTime:: @ 8188559
 LilycoveCity_ContestLobby_Text_ParticipateAnotherTime:: @ 8188559
+ContestLobby_Text_ParticipateAnotherTime:: @ 8188559
 	.string "We hope you will participate another\n"
 	.string "time.$"
 
