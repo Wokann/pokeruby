@@ -1,18 +1,18 @@
-OldaleTown_PokemonCenter_2F_Text_1A4510:: @ 81A4510
+CableClub_Text_WelcomeColosseum:: @ 81A4510
 	.string "Willkommen im POKéMON KABEL-CLUB-\n"
 	.string "KOLOSSEUM.\p"
 	.string "Hier kannst du mit deinen Freunden\n"
 	.string "kämpfen.\p"
 	.string "Möchtest du jetzt kämpfen?$"
 
-OldaleTown_PokemonCenter_2F_Text_1A457E:: @ 81A457E
+CableClub_Text_WelcomeTradeCenter:: @ 81A457E
 	.string "Willkommen im POKéMON KABEL-CLUB-\n"
 	.string "HANDELSCENTER.\p"
 	.string "Hier kannst du mit deinen Freunden\n"
 	.string "POKéMON tauschen.\p"
 	.string "Möchtest du jetzt POKéMON tauschen?$"
 
-OldaleTown_PokemonCenter_2F_Text_1A45FE:: @ 81A45FE
+CableClub_Text_WelcomeRecordCorner:: @ 81A45FE
 	.string "Willkommen beim POKéMON KABEL-CLUB-\n"
 	.string "STATISTIKTAUSCH.\p"
 	.string "Hier kannst du mit deinen Freunden\n"
@@ -36,7 +36,7 @@ CableClub_Text_ExplainBattleModes:: @ 81A4696
 	.string "Jeder TRAINER schickt pro Runde ein\n"
 	.string "POKéMON in den Kampf.$"
 
-OldaleTown_PokemonCenter_2F_Text_1A4826:: @ 81A4826
+CableClub_Text_WouldYouLikeToBattle:: @ 81A4826
 	.string "Möchtest du kämpfen?$"
 
 CableClub_Text_PlayWhichBattleMode:: @ 81A4840

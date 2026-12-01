@@ -1,12 +1,12 @@
 CableClub_OnWarp:: @ 81A3D03
-	map_script_2 VAR_CABLE_CLUB_STATE, USING_SINGLE_BATTLE, OldaleTown_PokemonCenter_2F_EventScript_1A3D2D
-	map_script_2 VAR_CABLE_CLUB_STATE, USING_DOUBLE_BATTLE, OldaleTown_PokemonCenter_2F_EventScript_1A3D2D
-	map_script_2 VAR_CABLE_CLUB_STATE, USING_MULTI_BATTLE, OldaleTown_PokemonCenter_2F_EventScript_1A3D2D
-	map_script_2 VAR_CABLE_CLUB_STATE, USING_TRADE_CENTER, OldaleTown_PokemonCenter_2F_EventScript_1A3D2D
-	map_script_2 VAR_CABLE_CLUB_STATE, USING_RECORD_CORNER, OldaleTown_PokemonCenter_2F_EventScript_1A3D2D
+	map_script_2 VAR_CABLE_CLUB_STATE, USING_SINGLE_BATTLE, CableClub_EventScript_TurnAttendant
+	map_script_2 VAR_CABLE_CLUB_STATE, USING_DOUBLE_BATTLE, CableClub_EventScript_TurnAttendant
+	map_script_2 VAR_CABLE_CLUB_STATE, USING_MULTI_BATTLE, CableClub_EventScript_TurnAttendant
+	map_script_2 VAR_CABLE_CLUB_STATE, USING_TRADE_CENTER, CableClub_EventScript_TurnAttendant
+	map_script_2 VAR_CABLE_CLUB_STATE, USING_RECORD_CORNER, CableClub_EventScript_TurnAttendant
 	.2byte 0
 
-OldaleTown_PokemonCenter_2F_EventScript_1A3D2D:: @ 81A3D2D
+CableClub_EventScript_TurnAttendant:: @ 81A3D2D
 	turnobject VAR_0x8007, DIR_EAST
 	end
 
@@ -101,14 +101,14 @@ CableClub_EventScript_ExitLinkRoom:: @ 81A3E8D
 	end
 
 CableClub_EventScript_Colosseum:: @ 81A3EA6
-	goto_if_unset FLAG_SYS_POKEDEX_GET, OldaleTown_PokemonCenter_2F_EventScript_1A4342
+	goto_if_unset FLAG_SYS_POKEDEX_GET, CableClub_EventScript_ColosseumAdjustments
 	copyvar VAR_0x8007, VAR_LAST_TALKED
 	lock
 	faceplayer
-	message OldaleTown_PokemonCenter_2F_Text_1A4510
+	message CableClub_Text_WelcomeColosseum
 	waitmessage
 
-OldaleTown_PokemonCenter_2F_EventScript_1A3EBC:: @ 81A3EBC
+CableClub_EventScript_ColosseumSelect:: @ 81A3EBC
 	multichoice 17, 6, MULTI_YESNOINFO, FALSE
 	switch VAR_RESULT
 	case 0, CableClub_EventScript_TryEnterColosseum
@@ -167,9 +167,9 @@ CableClub_EventScript_BattleModeInfo:: @ 81A3FDD
 	message CableClub_Text_ExplainBattleModes
 	waitmessage
 	waitbuttonpress
-	message OldaleTown_PokemonCenter_2F_Text_1A4826
+	message CableClub_Text_WouldYouLikeToBattle
 	waitmessage
-	goto OldaleTown_PokemonCenter_2F_EventScript_1A3EBC
+	goto CableClub_EventScript_ColosseumSelect
 
 CableClub_EventScript_SelectBattleMode:: @ 81A3FEF
 	message CableClub_Text_PlayWhichBattleMode
@@ -179,10 +179,10 @@ CableClub_EventScript_SelectBattleMode:: @ 81A3FEF
 	case 0, CableClub_EventScript_SingleBattleMode
 	case 1, CableClub_EventScript_DoubleBattleMode
 	case 2, CableClub_EventScript_MultiBattleMode
-	case 3, OldaleTown_PokemonCenter_2F_EventScript_1A4036
-	case MULTI_B_PRESSED, OldaleTown_PokemonCenter_2F_EventScript_1A4036
+	case 3, CableClub_EventScript_CancelBattleMode
+	case MULTI_B_PRESSED, CableClub_EventScript_CancelBattleMode
 
-OldaleTown_PokemonCenter_2F_EventScript_1A4036:: @ 81A4036
+CableClub_EventScript_CancelBattleMode:: @ 81A4036
 	setvar VAR_0x8004, 0
 	return
 
@@ -243,15 +243,15 @@ CableClub_EventScript_ConfirmNumberAndRestart:: @ 81A40C0
 	end
 
 CableClub_EventScript_TradeCenter:: @ 81A40CC
-	goto_if_unset FLAG_SYS_POKEDEX_GET, OldaleTown_PokemonCenter_2F_EventScript_1A4339
+	goto_if_unset FLAG_SYS_POKEDEX_GET, CableClub_EventScript_TradeCenterInspections
 	copyvar VAR_0x8007, VAR_LAST_TALKED
 	lock
 	faceplayer
-	msgbox OldaleTown_PokemonCenter_2F_Text_1A457E, MSGBOX_YESNO
+	msgbox CableClub_Text_WelcomeTradeCenter, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, CableClub_EventScript_AbortLink
-	goto_if_eq VAR_RESULT, YES, OldaleTown_PokemonCenter_2F_EventScript_1A40FA
+	goto_if_eq VAR_RESULT, YES, CableClub_EventScript_TryEnterTradeCenter
 
-OldaleTown_PokemonCenter_2F_EventScript_1A40FA:: @ 81A40FA
+CableClub_EventScript_TryEnterTradeCenter:: @ 81A40FA
 	call CableClub_EventScript_CheckPartyTradeRequirements
 	goto_if_eq VAR_RESULT, FALSE, CableClub_EventScript_AbortLink
 	call Common_EventScript_SaveGame
@@ -309,15 +309,15 @@ CableClub_EventScript_CantTradeEnigmaBerry:: @ 81A41EE
 	return
 
 CableClub_EventScript_RecordCorner:: @ 81A41FB
-	goto_if_unset FLAG_VISITED_MAUVILLE_CITY, OldaleTown_PokemonCenter_2F_EventScript_1A434B
+	goto_if_unset FLAG_VISITED_MAUVILLE_CITY, CableClub_EventScript_RecordCornerPreparation
 	copyvar VAR_0x8007, VAR_LAST_TALKED
 	lock
 	faceplayer
-	msgbox OldaleTown_PokemonCenter_2F_Text_1A45FE, MSGBOX_YESNO
+	msgbox CableClub_Text_WelcomeRecordCorner, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, CableClub_EventScript_AbortLink
-	goto_if_eq VAR_RESULT, YES, OldaleTown_PokemonCenter_2F_EventScript_1A4229
+	goto_if_eq VAR_RESULT, YES, CableClub_EventScript_TryEnterRecordCorner
 
-OldaleTown_PokemonCenter_2F_EventScript_1A4229:: @ 81A4229
+CableClub_EventScript_TryEnterRecordCorner:: @ 81A4229
 	call Common_EventScript_SaveGame
 	goto_if_eq VAR_RESULT, FALSE, CableClub_EventScript_AbortLink
 	message gText_PleaseWaitForLink
@@ -405,15 +405,15 @@ CableClub_EventScript_AbortLinkIncorrectNumberOfParticipants:: @ 81A432D
 	release
 	end
 
-OldaleTown_PokemonCenter_2F_EventScript_1A4339:: @ 81A4339
+CableClub_EventScript_TradeCenterInspections:: @ 81A4339
 	msgbox gText_SorryTradeCenterInspections, MSGBOX_NPC
 	end
 
-OldaleTown_PokemonCenter_2F_EventScript_1A4342:: @ 81A4342
+CableClub_EventScript_ColosseumAdjustments:: @ 81A4342
 	msgbox gText_SorryColosseumAdjustments, MSGBOX_NPC
 	end
 
-OldaleTown_PokemonCenter_2F_EventScript_1A434B:: @ 81A434B
+CableClub_EventScript_RecordCornerPreparation:: @ 81A434B
 	msgbox gText_SorryRecordCornerPreparation, MSGBOX_NPC
 	end
 
