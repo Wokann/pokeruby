@@ -1522,27 +1522,27 @@ static inline s32 de_sub_80C39A8(s32 a0)
     s32 result = 0;
     if (gLinkContestFlags & LINK_CONTEST_FLAG_IS_LINK)
     {
-        sub_809D104((void *)(VRAM + 0xE000), a0, 1, gUnknown_08E964B8, 9, 2, 8, 2);
+        CopyTilemapRectFixedWidth((void *)(VRAM + 0xE000), a0, 1, gUnknown_08E964B8, 9, 2, 8, 2);
         result = 8;
     }
     else if (gSpecialVar_ContestRank == CONTEST_RANK_NORMAL)
     {
-        sub_809D104((void *)(VRAM + 0xE000), a0, 1, gUnknown_08E964B8, 0, 0, 9, 2);
+        CopyTilemapRectFixedWidth((void *)(VRAM + 0xE000), a0, 1, gUnknown_08E964B8, 0, 0, 9, 2);
         result = 9;
     }
     else if (gSpecialVar_ContestRank == CONTEST_RANK_SUPER)
     {
-        sub_809D104((void *)(VRAM + 0xE000), a0, 1, gUnknown_08E964B8, 9, 0, 8, 2);
+        CopyTilemapRectFixedWidth((void *)(VRAM + 0xE000), a0, 1, gUnknown_08E964B8, 9, 0, 8, 2);
         result = 8;
     }
     else if (gSpecialVar_ContestRank == CONTEST_RANK_HYPER)
     {
-        sub_809D104((void *)(VRAM + 0xE000), a0, 1, gUnknown_08E964B8, 17, 0, 8, 2);
+        CopyTilemapRectFixedWidth((void *)(VRAM + 0xE000), a0, 1, gUnknown_08E964B8, 17, 0, 8, 2);
         result = 8;
     }
     else
     {
-        sub_809D104((void *)(VRAM + 0xE000), a0, 1, gUnknown_08E964B8, 0, 2, 9, 2);
+        CopyTilemapRectFixedWidth((void *)(VRAM + 0xE000), a0, 1, gUnknown_08E964B8, 0, 2, 9, 2);
         result = 9;
     }
     return result;
@@ -1554,31 +1554,31 @@ static inline s32 de_sub_80C3A84(s32 a0, s32 * a1)
     if (gSpecialVar_ContestCategory == CONTEST_CATEGORY_COOL)
     {
         *a1 = 0;
-        sub_809D104((void *)(VRAM + 0xE000), a0, 1, gUnknown_08E964B8, 17, 2, 10, 2);
+        CopyTilemapRectFixedWidth((void *)(VRAM + 0xE000), a0, 1, gUnknown_08E964B8, 17, 2, 10, 2);
         result = 10;
     }
     else if (gSpecialVar_ContestCategory == CONTEST_CATEGORY_BEAUTY)
     {
         *a1 = 1;
-        sub_809D104((void *)(VRAM + 0xE000), a0, 1, gUnknown_08E964B8, 0, 4, 11, 2);
+        CopyTilemapRectFixedWidth((void *)(VRAM + 0xE000), a0, 1, gUnknown_08E964B8, 0, 4, 11, 2);
         result = 11;
     }
     else if (gSpecialVar_ContestCategory == CONTEST_CATEGORY_CUTE)
     {
         *a1 = 2;
-        sub_809D104((void *)(VRAM + 0xE000), a0, 1, gUnknown_08E964B8, 11, 4, 10, 2);
+        CopyTilemapRectFixedWidth((void *)(VRAM + 0xE000), a0, 1, gUnknown_08E964B8, 11, 4, 10, 2);
         result = 10;
     }
     else if (gSpecialVar_ContestCategory == CONTEST_CATEGORY_SMART)
     {
         *a1 = 3;
-        sub_809D104((void *)(VRAM + 0xE000), a0, 1, gUnknown_08E964B8, 21, 4, 10, 2);
+        CopyTilemapRectFixedWidth((void *)(VRAM + 0xE000), a0, 1, gUnknown_08E964B8, 21, 4, 10, 2);
         result = 10;
     }
     else
     {
         *a1 = 4;
-        sub_809D104((void *)(VRAM + 0xE000), a0, 1, gUnknown_08E964B8, 0, 6, 10, 2);
+        CopyTilemapRectFixedWidth((void *)(VRAM + 0xE000), a0, 1, gUnknown_08E964B8, 0, 6, 10, 2);
         result = 10;
     }
     return result;
@@ -1670,7 +1670,7 @@ static void LoadContestResultsTitleBarTilemaps(void)
                 "_080C3870:\n"
                 "\tmovs r1, 0x5\n"
                 "\tmovs r2, 0x1\n"
-                "\tbl sub_809D104\n"
+                "\tbl CopyTilemapRectFixedWidth\n"
                 "\tb _080C389E\n"
                 "\t.align 2, 0\n"
                 "_080C387C: .4byte 0x0600e000\n"
@@ -1687,7 +1687,7 @@ static void LoadContestResultsTitleBarTilemaps(void)
                 "\tstr r2, [sp, 0xC]\n"
                 "\tmovs r1, 0x5\n"
                 "\tmovs r2, 0x1\n"
-                "\tbl sub_809D104\n"
+                "\tbl CopyTilemapRectFixedWidth\n"
                 "_080C389E:\n"
                 "\tadds r4, 0xD\n"
                 "\tldr r0, _080C38C8 @ =gSpecialVar_ContestCategory\n"
@@ -1759,7 +1759,7 @@ static void LoadContestResultsTitleBarTilemaps(void)
                 "_080C392A:\n"
                 "\tadds r1, r4, 0\n"
                 "\tadds r2, r5, 0\n"
-                "\tbl sub_809D104\n"
+                "\tbl CopyTilemapRectFixedWidth\n"
                 "\tb _080C395A\n"
                 "\t.align 2, 0\n"
                 "_080C3934: .4byte 0x0600e000\n"
@@ -1778,7 +1778,7 @@ static void LoadContestResultsTitleBarTilemaps(void)
                 "\tstr r1, [sp, 0xC]\n"
                 "\tadds r1, r4, 0\n"
                 "\tadds r2, r5, 0\n"
-                "\tbl sub_809D104\n"
+                "\tbl CopyTilemapRectFixedWidth\n"
                 "_080C395A:\n"
                 "\tldr r5, _080C398C @ =0x00000fff\n"
                 "\tlsls r4, r6, 12\n"
@@ -1814,27 +1814,27 @@ s16 de_sub_80C39A8(s32 a0)
     s16 result;
     if (gLinkContestFlags & LINK_CONTEST_FLAG_IS_LINK)
     {
-        sub_809D104((void *)(VRAM + 0xE000), a0, 0, gUnknown_08E964B8, 11, 3, 8, 3);
+        CopyTilemapRectFixedWidth((void *)(VRAM + 0xE000), a0, 0, gUnknown_08E964B8, 11, 3, 8, 3);
         result = 8;
     }
     else if (gSpecialVar_ContestRank == CONTEST_RANK_NORMAL)
     {
-        sub_809D104((void *)(VRAM + 0xE000), a0, 0, gUnknown_08E964B8, 0, 0, 11, 3);
+        CopyTilemapRectFixedWidth((void *)(VRAM + 0xE000), a0, 0, gUnknown_08E964B8, 0, 0, 11, 3);
         result = 11;
     }
     else if (gSpecialVar_ContestRank == CONTEST_RANK_SUPER)
     {
-        sub_809D104((void *)(VRAM + 0xE000), a0, 0, gUnknown_08E964B8, 11, 0, 10, 3);
+        CopyTilemapRectFixedWidth((void *)(VRAM + 0xE000), a0, 0, gUnknown_08E964B8, 11, 0, 10, 3);
         result = 10;
     }
     else if (gSpecialVar_ContestRank == CONTEST_RANK_HYPER)
     {
-        sub_809D104((void *)(VRAM + 0xE000), a0, 0, gUnknown_08E964B8, 21, 0, 10, 3);
+        CopyTilemapRectFixedWidth((void *)(VRAM + 0xE000), a0, 0, gUnknown_08E964B8, 21, 0, 10, 3);
         result = 10;
     }
     else
     {
-        sub_809D104((void *)(VRAM + 0xE000), a0, 0, gUnknown_08E964B8, 0, 3, 11, 3);
+        CopyTilemapRectFixedWidth((void *)(VRAM + 0xE000), a0, 0, gUnknown_08E964B8, 0, 3, 11, 3);
         result = 11;
     }
     return result;
@@ -1846,31 +1846,31 @@ s16 de_sub_80C3A84(s32 a0, s32 * a1)
     if (gSpecialVar_ContestCategory == CONTEST_CATEGORY_COOL)
     {
         *a1 = 0;
-        sub_809D104((void *)(VRAM + 0xE000), a0, 0, gUnknown_08E964B8, 19, 3, 7, 3);
+        CopyTilemapRectFixedWidth((void *)(VRAM + 0xE000), a0, 0, gUnknown_08E964B8, 19, 3, 7, 3);
         result = 7;
     }
     else if (gSpecialVar_ContestCategory == CONTEST_CATEGORY_BEAUTY)
     {
         *a1 = 1;
-        sub_809D104((void *)(VRAM + 0xE000), a0, 0, gUnknown_08E964B8, 0, 6, 7, 3);
+        CopyTilemapRectFixedWidth((void *)(VRAM + 0xE000), a0, 0, gUnknown_08E964B8, 0, 6, 7, 3);
         result = 7;
     }
     else if (gSpecialVar_ContestCategory == CONTEST_CATEGORY_CUTE)
     {
         *a1 = 2;
-        sub_809D104((void *)(VRAM + 0xE000), a0, 0, gUnknown_08E964B8, 7, 6, 4, 3);
+        CopyTilemapRectFixedWidth((void *)(VRAM + 0xE000), a0, 0, gUnknown_08E964B8, 7, 6, 4, 3);
         result = 4;
     }
     else if (gSpecialVar_ContestCategory == CONTEST_CATEGORY_SMART)
     {
         *a1 = 3;
-        sub_809D104((void *)(VRAM + 0xE000), a0, 0, gUnknown_08E964B8, 11, 6, 6, 3);
+        CopyTilemapRectFixedWidth((void *)(VRAM + 0xE000), a0, 0, gUnknown_08E964B8, 11, 6, 6, 3);
         result = 6;
     }
     else
     {
         *a1 = 4;
-        sub_809D104((void *)(VRAM + 0xE000), a0, 0, gUnknown_08E964B8, 17, 6, 5, 3);
+        CopyTilemapRectFixedWidth((void *)(VRAM + 0xE000), a0, 0, gUnknown_08E964B8, 17, 6, 5, 3);
         result = 5;
     }
     return result;

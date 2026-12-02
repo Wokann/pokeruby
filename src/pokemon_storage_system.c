@@ -1087,7 +1087,7 @@ void EnablePokeStorageDisplay(void)
     REG_DISPCNT = DISPCNT_MODE_0 | DISPCNT_OBJ_1D_MAP | DISPCNT_BG_ALL_ON | DISPCNT_OBJ_ON;
 }
 
-extern u8 unk_2038790;
+extern u8 gDebugStorageMonSelectionActive;
 
 void CB2_InitPokeStorage(void)
 {
@@ -1098,7 +1098,7 @@ void CB2_InitPokeStorage(void)
         REG_DISPCNT = 0;
         ResetForPokeStorage();
 #if DEBUG
-        unk_2038790 = 0;
+        gDebugStorageMonSelectionActive = 0;
 #endif
         gMain.state++;
         break;
@@ -1226,18 +1226,18 @@ void Debug_InitPokeStorage(void)
     gPokemonStorageSystemPtr->boxOption = OPTION_WITHDRAW;
     CB2_InitPokeStorage();
     if (gMain.callback2 == CB2_PokeStorage)
-        unk_2038790 = 1;
+        gDebugStorageMonSelectionActive = 1;
 }
 
-extern void (*unk_2038794)(void);
-extern struct Pokemon * unk_2038798;
+extern void (*gDebugStorageMonSelectionCallback)(void);
+extern struct Pokemon * gDebugStorageMonSelectionDest;
 
-extern void sub_809CB94(struct Pokemon *);
+extern void CopyStorageMonBoxDataAtCursor(struct Pokemon *);
 
 void Debug_OpenPokeStorageForMon(struct Pokemon * mon, void (*returnCallback)(void))
 {
-    unk_2038794 = returnCallback;
-    unk_2038798 = mon;
+    gDebugStorageMonSelectionCallback = returnCallback;
+    gDebugStorageMonSelectionDest = mon;
     SetMainCallback2(Debug_InitPokeStorage);
 }
 
@@ -1246,13 +1246,13 @@ void Debug_ReturnFromPokeStorage(void)
     switch (gPokemonStorageSystemPtr->state)
     {
     case 0:
-        sub_809CB94(unk_2038798);
+        CopyStorageMonBoxDataAtCursor(gDebugStorageMonSelectionDest);
         BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
         gPokemonStorageSystemPtr->state++;
         break;
     case 1:
         if (!UpdatePaletteFade())
-            unk_2038794();
+            gDebugStorageMonSelectionCallback();
         break;
     }
 }
@@ -1373,14 +1373,14 @@ void PokeStorageCB_Main(void)
             break;
         case INPUT_CLOSE_BOX:
 #if DEBUG
-            if (unk_2038790 != 0)
+            if (gDebugStorageMonSelectionActive != 0)
                 break;
 #endif
             SetPSSCallback(PokeStorageCB_OnCloseBoxPressed);
             break;
         case INPUT_PRESSED_B:
 #if DEBUG
-            if (unk_2038790 != 0)
+            if (gDebugStorageMonSelectionActive != 0)
                 break;
 #endif
             SetPSSCallback(PokeStorageCB_OnBPressed);
@@ -1647,7 +1647,7 @@ void PokeStorageCB_OnSelectedMon(void)
             SetPSSCallback(PokeStorageCB_ShowMarkMenu);
             break;
 #if DEBUG
-        case 32:
+        case MENU_DEBUG_SET:
             PlaySE(SE_SELECT);
             ClearBottomWindow();
             SetPSSCallback(Debug_ReturnFromPokeStorage);
@@ -2660,7 +2660,7 @@ static void SetPartySlotTilemaps(void)
         if (hasMon)
             hasMon = TRUE;
         tilemapSourceX = hasMon ? 12 : 16;
-        sub_809D104(gPokemonStorageSystemPtr->partyMenuTilemapBuffer, 7, (i - 1) * 3 + 1, gPokemonStorageSystemPtr->partyMenuTilemapBuffer, tilemapSourceX, 4, 4, 3);
+        CopyTilemapRectFixedWidth(gPokemonStorageSystemPtr->partyMenuTilemapBuffer, 7, (i - 1) * 3 + 1, gPokemonStorageSystemPtr->partyMenuTilemapBuffer, tilemapSourceX, 4, 4, 3);
     }
 }
 

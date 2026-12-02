@@ -18,6 +18,10 @@ enum {
 #define IN_BOX_COUNT            (IN_BOX_ROWS * IN_BOX_COLUMNS)
 #define BOX_NAME_LENGTH         8
 
+#if DEBUG
+#define MENU_DEBUG_SET 32
+#endif
+
 enum {
     OPTION_WITHDRAW,
     OPTION_DEPOSIT,
@@ -152,8 +156,8 @@ struct PokemonStorageSystemData {
     u8 filler_11b0[8];
     u8 menuItemsCount;
     u8 menuWidth;
-    u16 unk_11ba;
-    u16 unk_11bc;
+    u16 menuLeft;
+    u16 menuTop;
     u8 filler_11be;
     struct Sprite *cursorSprite;
     struct Sprite *cursorShadowSprite;
@@ -268,7 +272,7 @@ void DestroyReleaseMonIcon(void);
 void ReshowReleaseMon(void);
 bool8 ResetReleaseMonSpritePtr(void);
 struct Sprite *CreateChooseBoxArrows(u16 x, u16 y, u8 animId, u8 priority, u8 subpriority);
-void InitBox(u8 a0);
+void InitBox(u8 boxId);
 void SetUpScrollToBox(u8 boxId);
 bool8 ScrollToBox(void);
 void SetWallpaperForCurrentBox(u8 wallpaperId);
@@ -311,7 +315,7 @@ s16 HandleMenuInput(void);
 void UnkUtil_Init(struct UnkUtil *util, struct UnkUtilData *data, u8 max);
 void UnkUtil_Run(void);
 bool8 UnkUtil_CpuAdd(u8 *dest, u16 dLeft, u16 dTop, const u8 *src, u16 sLeft, u16 sTop, u16 width, u16 height);
-void sub_809D104(u8 *dest, u16 dLeft, u16 dTop, const u8 *src, u16 sLeft, u16 sTop, u16 width, u16 height);
+void CopyTilemapRectFixedWidth(u8 *dest, u16 dLeft, u16 dTop, const u8 *src, u16 sLeft, u16 sTop, u16 width, u16 height);
 bool8 UnkUtil_DmaAdd(void *dest, u16 dLeft, u16 dTop, u16 width, u16 height);
 void ShowPokemonStorageSystemPC(void);
 
