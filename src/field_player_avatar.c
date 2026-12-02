@@ -121,8 +121,8 @@ static bool8 Fishing_PutRodAway(struct Task *task);
 static bool8 Fishing_EndNoMon(struct Task *task);
 static void AlignFishingAnimationFrames(void);
 
-u8 debug_sub_805F2B0(u8);
-u8 debug_sub_805F2DC(u8);
+u8 Debug_TryMovePlayerFaster(u8);
+u8 Debug_MovePlayerFaster(u8);
 
 static bool8 (*const sForcedMovementTestFuncs[])(u8) =
 {
@@ -523,7 +523,7 @@ static bool8 ForcedMovement_MuddySlope(void)
 static void MovePlayerNotOnBike(u8 direction, u16 heldKeys)
 {
 #if DEBUG
-    if (gUnknown_020297ED != 0 && debug_sub_805F2B0(direction) != 0)
+    if (gUnknown_020297ED != 0 && Debug_TryMovePlayerFaster(direction) != 0)
         return;
 #endif
     sPlayerNotOnBikeFuncs[CheckMovementInputNotOnBike(direction)](direction, heldKeys);
@@ -1848,22 +1848,22 @@ static void AlignFishingAnimationFrames(void)
 
 #if DEBUG
 
-u8 debug_sub_805F2B0(u8 a)
+u8 Debug_TryMovePlayerFaster(u8 direction)
 {
     if (JOY_HELD(R_BUTTON))
-        return debug_sub_805F2DC(a);
+        return Debug_MovePlayerFaster(direction);
     else
         return FALSE;
 }
 
-u8 debug_sub_805F2DC(u8 a)
+u8 Debug_MovePlayerFaster(u8 direction)
 {
-    if (a == DIR_NONE)
+    if (direction == DIR_NONE)
         PlayerFaceDirection(gObjectEvents[gPlayerAvatar.objectEventId].movementDirection);
-    else if (gObjectEvents[gPlayerAvatar.objectEventId].trackedByCamera && !CanCameraMoveInDirection(a))
-        PlayerOnBikeCollide(a);
+    else if (gObjectEvents[gPlayerAvatar.objectEventId].trackedByCamera && !CanCameraMoveInDirection(direction))
+        PlayerOnBikeCollide(direction);
     else
-        PlayerWalkFaster(a);
+        PlayerWalkFaster(direction);
     return TRUE;
 }
 
