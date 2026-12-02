@@ -76,20 +76,20 @@ static const union AnimCmd *const sAnims_MenuText[] = {
 static const u16 sMenuText_Pal[] = INCBIN_U16("graphics/trade/text.gbapal");
 const u16 UnrefTradeScreenTextPalette[] = INCBIN_U16("graphics/trade/text2.gbapal");
 
-const struct SpriteSheet gUnknown_0820C07C[] = {
-    {ewram_2010000.tileBuffers[ GFXTAG_PLAYER_NAME_L], 256, GFXTAG_MENU_TEXT + GFXTAG_PLAYER_NAME_L},
-    {ewram_2010000.tileBuffers[ GFXTAG_PLAYER_NAME_M], 256, GFXTAG_MENU_TEXT + GFXTAG_PLAYER_NAME_M},
-    {ewram_2010000.tileBuffers[ GFXTAG_PLAYER_NAME_R], 256, GFXTAG_MENU_TEXT + GFXTAG_PLAYER_NAME_R},
-    {ewram_2010000.tileBuffers[ GFXTAG_PARTNER_NAME_L], 256, GFXTAG_MENU_TEXT + GFXTAG_PARTNER_NAME_L},
-    {ewram_2010000.tileBuffers[ GFXTAG_PARTNER_NAME_M], 256, GFXTAG_MENU_TEXT + GFXTAG_PARTNER_NAME_M},
-    {ewram_2010000.tileBuffers[ GFXTAG_PARTNER_NAME_R], 256, GFXTAG_MENU_TEXT + GFXTAG_PARTNER_NAME_R},
-    {ewram_2010000.tileBuffers[ GFXTAG_CANCEL_L], 256, GFXTAG_MENU_TEXT + GFXTAG_CANCEL_L},
-    {ewram_2010000.tileBuffers[ GFXTAG_CANCEL_R], 256, GFXTAG_MENU_TEXT + GFXTAG_CANCEL_R},
-    {ewram_2010000.tileBuffers[ GFXTAG_CHOOSE_PKMN_L], 256, GFXTAG_MENU_TEXT + GFXTAG_CHOOSE_PKMN_L},
-    {ewram_2010000.tileBuffers[ GFXTAG_CHOOSE_PKMN_M], 256, GFXTAG_MENU_TEXT + GFXTAG_CHOOSE_PKMN_M},
-    {ewram_2010000.tileBuffers[GFXTAG_CHOOSE_PKMN_R], 256, GFXTAG_MENU_TEXT + GFXTAG_CHOOSE_PKMN_R},
-    {ewram_2010000.tileBuffers[GFXTAG_CHOOSE_PKMN_EMPTY_1], 256, GFXTAG_MENU_TEXT + GFXTAG_CHOOSE_PKMN_EMPTY_1},
-    {ewram_2010000.tileBuffers[GFXTAG_CHOOSE_PKMN_EMPTY_2], 256, GFXTAG_MENU_TEXT + GFXTAG_CHOOSE_PKMN_EMPTY_2},
+const struct SpriteSheet gTradeMenuTextSpriteSheets[] = {
+    {eTradeSharedMem.tileBuffers[ GFXTAG_PLAYER_NAME_L], 256, GFXTAG_MENU_TEXT + GFXTAG_PLAYER_NAME_L},
+    {eTradeSharedMem.tileBuffers[ GFXTAG_PLAYER_NAME_M], 256, GFXTAG_MENU_TEXT + GFXTAG_PLAYER_NAME_M},
+    {eTradeSharedMem.tileBuffers[ GFXTAG_PLAYER_NAME_R], 256, GFXTAG_MENU_TEXT + GFXTAG_PLAYER_NAME_R},
+    {eTradeSharedMem.tileBuffers[ GFXTAG_PARTNER_NAME_L], 256, GFXTAG_MENU_TEXT + GFXTAG_PARTNER_NAME_L},
+    {eTradeSharedMem.tileBuffers[ GFXTAG_PARTNER_NAME_M], 256, GFXTAG_MENU_TEXT + GFXTAG_PARTNER_NAME_M},
+    {eTradeSharedMem.tileBuffers[ GFXTAG_PARTNER_NAME_R], 256, GFXTAG_MENU_TEXT + GFXTAG_PARTNER_NAME_R},
+    {eTradeSharedMem.tileBuffers[ GFXTAG_CANCEL_L], 256, GFXTAG_MENU_TEXT + GFXTAG_CANCEL_L},
+    {eTradeSharedMem.tileBuffers[ GFXTAG_CANCEL_R], 256, GFXTAG_MENU_TEXT + GFXTAG_CANCEL_R},
+    {eTradeSharedMem.tileBuffers[ GFXTAG_CHOOSE_PKMN_L], 256, GFXTAG_MENU_TEXT + GFXTAG_CHOOSE_PKMN_L},
+    {eTradeSharedMem.tileBuffers[ GFXTAG_CHOOSE_PKMN_M], 256, GFXTAG_MENU_TEXT + GFXTAG_CHOOSE_PKMN_M},
+    {eTradeSharedMem.tileBuffers[GFXTAG_CHOOSE_PKMN_R], 256, GFXTAG_MENU_TEXT + GFXTAG_CHOOSE_PKMN_R},
+    {eTradeSharedMem.tileBuffers[GFXTAG_CHOOSE_PKMN_EMPTY_1], 256, GFXTAG_MENU_TEXT + GFXTAG_CHOOSE_PKMN_EMPTY_1},
+    {eTradeSharedMem.tileBuffers[GFXTAG_CHOOSE_PKMN_EMPTY_2], 256, GFXTAG_MENU_TEXT + GFXTAG_CHOOSE_PKMN_EMPTY_2},
 };
 
 static const struct SpritePalette sSpritePalette_MenuText = {
@@ -305,7 +305,7 @@ static const u8 sTradeMonBoxCoords[PARTY_SIZE * 2][2] = {
     {23, 13}
 };
 
-const u8 gTradeUnknownSpriteCoords[][2][2] = {
+const u8 gTradeMenuNameSpriteCoords[][2][2] = {
     {
         { 59, 10},
         {179, 10},
@@ -339,12 +339,12 @@ static const struct MenuAction2 sSelectTradeMonActions[] = {
     {sText_Trade2, Task_DrawSelectionTrade}
 };
 
-const u8 gUnknown_0820C330[][2] = {
+const u8 gTradePartyWindowColumnBounds[][2] = {
     { 0, 14},
     {15, 29}
 };
 
-const u8 gUnknown_0820C334[][2] = {
+const u8 gTradeSelectedMonTextCoords[][2] = {
     { 3,  5},
     { 3,  7},
     {18,  5},
@@ -389,7 +389,7 @@ const u16 gTradeGba2_Pal[][16] = {
 };
 
 const u32 gTradeGba_Gfx[] = INCBIN_U32("graphics/trade/gba.4bpp");
-const u32 gUnknown_0820CA98_2[] = INCBIN_U32("graphics/trade/shadow.4bpp");
+const u32 gTradeGbaShadow_Gfx[] = INCBIN_U32("graphics/trade/shadow.4bpp");
 static const u32 sPokeballSymbol_Gfx[] = INCBIN_U32("graphics/trade/pokeball_symbol.8bpp");
 const u16 gTradePlatform_Tilemap[] = INCBIN_U16("graphics/trade/platform.bin");
 static const u16 sGbaMapCable[] = INCBIN_U16("graphics/trade/gba_map_cable.bin");
