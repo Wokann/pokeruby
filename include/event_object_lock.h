@@ -6,7 +6,7 @@ void FreezeObjects_WaitForPlayer(void);
 bool8 IsFreezeSelectedObjectAndPlayerFinished(void);
 void FreezeObjects_WaitForPlayerAndSelected(void);
 void ScriptUnfreezeObjectEvents(void);
-void unref_sub_8064E5C(void);
+void UnlockPlayerAndSelectedObjectEvent(void);
 void Script_FacePlayer(void);
 void Script_ClearHeldMovement(void);
 
