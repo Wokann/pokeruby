@@ -11,10 +11,10 @@ void ZeroBattleTowerData(void);
 void Sav2_ClearSetDefault(void);
 void ResetMenuAndMonGlobals(void);
 void NewGameInitData(void);
-void debug_sub_8057508(bool32 arg0);
+void Debug_NewGameInit(bool32 setKroteNickname);
 
 #if DEBUG
-void debug_sub_8052E04();
+void Debug_SetNextWarpDestination();
 #endif
 
 #endif // GUARD_NEW_GAME_H
