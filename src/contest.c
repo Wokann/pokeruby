@@ -57,12 +57,12 @@ enum {
 
 #define CONTESTANT_TEXT_COLOR_START 10
 
-void sub_80ABC3C(u8);
+void Task_WaitForAppealNumberText(u8);
 void Task_EndWaitForLink(u8 taskId);
 void Task_WaitPrintRoundResultText(u8 taskId);
-void InsertStringDigit(u8 *, s32);
+void ReplaceContestDigitPlaceholder(u8 *, s32);
 bool8 IsPlayerLinkLeader(void);
-void __copy_tilemap(void *);
+void CopyContestTilemapToOffscreenRows(void *);
 u8 CreateJudgeSprite(void);
 u8 CreateJudgeSpeechBubbleSprite(void);
 u8 CreateContestantSprite(u16 species, u32 otId, u32 personality);
@@ -75,11 +75,11 @@ void DrawStatusSymbols(void);
 void ContestClearGeneralTextWindow(void);
 u16 GetChosenMove(u8 contestant);
 void GetAllChosenMoves(void);
-void sub_80AF2A0(u8);
+void ClearUnusedContestantMoveText(u8);
 void RankContestants(void);
 void SetAttentionLevels(void);
 void ContestPrintLinkStandby(void);
-void Task_unused_80AF94C(u8 taskId);
+void Task_UpdateUnusedAppealHearts(u8 taskId);
 void FillContestantWindowBgs(void);
 u8 UpdateAppealHearts(s16 startAppeal, s16 appealDelta, u8 contestant);
 void CreateSliderHeartSprites(void);
@@ -89,10 +89,10 @@ void SetBottomSliderHeartsInvisibility(bool8 invisible);
 void CreateNextTurnSprites(void);
 void CreateApplauseMeterSprite(void);
 void nullsub_18(s8);
-void sub_80B0238(struct Sprite *);
-void sub_80B0280(struct Sprite *);
-void sub_80B02A8(struct Sprite *);
-void sub_80B02F4(struct Sprite *);
+void SpriteCB_StartUnusedContestantRankingSpriteAnim(struct Sprite *);
+void SpriteCB_WaitHideUnusedContestantRankingSprite(struct Sprite *);
+void SpriteCB_ShowUnusedContestantRankingSprite(struct Sprite *);
+void SpriteCB_FinishUnusedContestantRankingSpriteAnim(struct Sprite *);
 void CreateJudgeAttentionEyeTask(void);
 void StopFlashJudgeAttentionEye(u8 contestant);
 void CreateUnusedBlendTask(void);
@@ -247,7 +247,7 @@ extern u8 gUnknown_020297ED;
 extern struct Window gWindowTemplate_Contest_MoveDescription;
 u32 gContestRngValue;
 
-extern const u8 gUnknown_083CA340[][4];
+extern const u8 gContestMoveSelectTextRects[][4];
 extern const u8 gText_AppealNumWhichMoveWillBePlayed[];
 extern const u8 gText_AppealNumButItCantParticipate[];
 extern const u8 gText_MonAppealedWithMove[];
@@ -268,8 +268,8 @@ extern const u8 gText_CrowdContinuesToWatchMon[];
 extern const u8 gText_MonsMoveIsIgnored[];
 extern const u8 *const gContestCategoryStrings[];
 extern const u8 *const sInvalidContestMoveNames[];
-extern const u8 gUnknownText_UnknownFormatting2[];
-extern const u8 gUnknownText_UnknownFormatting3[];
+extern const u8 gText_ContestComboMoveColor[];
+extern const u8 gText_ContestRepeatedMoveColor[];
 
 EWRAM_DATA u8 gContestArtistDebugActive = 0;
 EWRAM_DATA struct ContestPokemon gContestMons[CONTESTANT_COUNT] = {0};
@@ -299,6 +299,11 @@ enum {
 #define TAG_APPLAUSE_METER             0xABE2
 
 // Ruby keeps 20000-20003 for its unused number sprites.
+#define TAG_UNUSED_RANKING_NUMBERS_GFX  20000
+#define TAG_UNUSED_RANKING_NUMBERS_PAL0 20000
+#define TAG_UNUSED_RANKING_NUMBERS_PAL1 20001
+#define TAG_UNUSED_RANKING_NUMBERS_PAL2 20002
+#define TAG_UNUSED_RANKING_NUMBERS_PAL3 20003
 #define TAG_SLIDER_HEART               0x4E24
 #define TAG_JUDGE                      0x4E25
 #define TAG_NEXT_TURN_PAL              0x4E26
@@ -377,14 +382,14 @@ extern void (*const gContestEffectFuncs[])(void);
 
 #include "data/contest_opponents.h"
 
-const u8 gUnknown_083CA308[CONTESTANT_COUNT][2] = {
+const u8 gContestantMonNameTextCoords[CONTESTANT_COUNT][2] = {
     {19,  0},
     {19,  5},
     {19, 10},
     {19, 15},
 };
 
-const u8 gUnknown_083CA310[CONTESTANT_COUNT][2] = {
+const u8 gContestantTrainerNameTextCoords[CONTESTANT_COUNT][2] = {
     {25,  0},
     {25,  5},
     {25, 10},
@@ -406,7 +411,7 @@ const u8 gUnknown_083CA318[][2] = {
     { 220, 144 },
 };
 
-const u8 gUnknown_083CA330[CONTESTANT_COUNT][2] = {
+const u8 gUnusedContestantRankingSpriteCoords[CONTESTANT_COUNT][2] = {
     { 224,  24 },
     { 224,  64 },
     { 224, 104 },
@@ -416,7 +421,7 @@ const u8 gUnknown_083CA330[CONTESTANT_COUNT][2] = {
 static const u8 sSliderHeartYPositions[CONTESTANT_COUNT] = { 36, 76, 116, 156 };
 static const u8 sNextTurnSpriteYPositions[CONTESTANT_COUNT] = { 36, 76, 116, 156 };
 
-const u8 gUnknown_083CA340[MAX_MON_MOVES][4] = {
+const u8 gContestMoveSelectTextRects[MAX_MON_MOVES][4] = {
     { 0, 31, 9, 39 },
     { 0, 33, 9, 39 },
     { 0, 35, 9, 39 },
@@ -620,73 +625,73 @@ static const struct SpriteTemplate sSpriteTemplate_JudgeSpeechBubble = {
 
 UNUSED
 const u8 ALIGNED(2) _unk_83CC3BE[] = __("ピラ");
-const u8 gUnknownText_UnknownFormatting2[] = _("{COLOR GREEN}{SHADOW RED}");
-const u8 gUnknownText_UnknownFormatting3[] = _("{COLOR LIGHT_GRAY}");
+const u8 gText_ContestComboMoveColor[] = _("{COLOR GREEN}{SHADOW RED}");
+const u8 gText_ContestRepeatedMoveColor[] = _("{COLOR LIGHT_GRAY}");
 
-const struct CompressedSpriteSheet gUnknown_083CC3AC = {
+const struct CompressedSpriteSheet gSpriteSheet_UnusedContestantRanking = {
     .data = (const u32 *)gContestNumbers_UnusedGfx,
     .size = 0x200,
-    .tag = 20000
+    .tag = TAG_UNUSED_RANKING_NUMBERS_GFX
 };
 
-const struct CompressedSpritePalette gUnknown_083CC3B4[CONTESTANT_COUNT] = {
-    { .data = (const u32 *)gContestNumbers_UnusedPal, .tag = 20000 },
-    { .data = (const u32 *)gContestNumbers_UnusedPal, .tag = 20001 },
-    { .data = (const u32 *)gContestNumbers_UnusedPal, .tag = 20002 },
-    { .data = (const u32 *)gContestNumbers_UnusedPal, .tag = 20003 },
+const struct CompressedSpritePalette gSpritePalettes_UnusedContestantRanking[CONTESTANT_COUNT] = {
+    { .data = (const u32 *)gContestNumbers_UnusedPal, .tag = TAG_UNUSED_RANKING_NUMBERS_PAL0 },
+    { .data = (const u32 *)gContestNumbers_UnusedPal, .tag = TAG_UNUSED_RANKING_NUMBERS_PAL1 },
+    { .data = (const u32 *)gContestNumbers_UnusedPal, .tag = TAG_UNUSED_RANKING_NUMBERS_PAL2 },
+    { .data = (const u32 *)gContestNumbers_UnusedPal, .tag = TAG_UNUSED_RANKING_NUMBERS_PAL3 },
 };
 
-const union AnimCmd gSpriteAnim_83CC3D4[] = {
+const union AnimCmd gAnim_UnusedContestantRanking_0[] = {
     ANIMCMD_FRAME( 0, 1),
     ANIMCMD_END
 };
 
-const union AnimCmd gSpriteAnim_83CC3DC[] = {
+const union AnimCmd gAnim_UnusedContestantRanking_1[] = {
     ANIMCMD_FRAME( 4, 1),
     ANIMCMD_END
 };
 
-const union AnimCmd gSpriteAnim_83CC3E4[] = {
+const union AnimCmd gAnim_UnusedContestantRanking_2[] = {
     ANIMCMD_FRAME( 8, 1),
     ANIMCMD_END
 };
 
-const union AnimCmd gSpriteAnim_83CC3EC[] = {
+const union AnimCmd gAnim_UnusedContestantRanking_3[] = {
     ANIMCMD_FRAME(12, 1),
     ANIMCMD_END
 };
 
-const union AnimCmd *const gSpriteAnimTable_83CC3F4[CONTESTANT_COUNT] = {
-    gSpriteAnim_83CC3D4,
-    gSpriteAnim_83CC3DC,
-    gSpriteAnim_83CC3E4,
-    gSpriteAnim_83CC3EC,
+const union AnimCmd *const gAnims_UnusedContestantRanking[CONTESTANT_COUNT] = {
+    gAnim_UnusedContestantRanking_0,
+    gAnim_UnusedContestantRanking_1,
+    gAnim_UnusedContestantRanking_2,
+    gAnim_UnusedContestantRanking_3,
 };
 
-const union AffineAnimCmd gSpriteAffineAnim_83CC404[] = {
+const union AffineAnimCmd gAffineAnim_UnusedContestantRanking_Normal[] = {
     AFFINEANIMCMD_FRAME(0, 0, 0, 1),
     AFFINEANIMCMD_END
 };
 
-const union AffineAnimCmd gSpriteAffineAnim_83CC414[] = {
+const union AffineAnimCmd gAffineAnim_UnusedContestantRanking_Shrink[] = {
     AFFINEANIMCMD_FRAME(-15, -15, 0, 15),
     AFFINEANIMCMD_END
 };
 
-const union AffineAnimCmd gSpriteAffineAnim_83CC424[] = {
+const union AffineAnimCmd gAffineAnim_UnusedContestantRanking_Grow[] = {
     AFFINEANIMCMD_FRAME(31, 31, 0, 0),
     AFFINEANIMCMD_FRAME(15, 15, 0, 15),
     AFFINEANIMCMD_END
 };
 
-const union AffineAnimCmd *const gSpriteAffineAnimTable_83CC43C[] = {
-    gSpriteAffineAnim_83CC404,
-    gSpriteAffineAnim_83CC414,
-    gSpriteAffineAnim_83CC424,
+const union AffineAnimCmd *const gAffineAnims_UnusedContestantRanking[] = {
+    gAffineAnim_UnusedContestantRanking_Normal,
+    gAffineAnim_UnusedContestantRanking_Shrink,
+    gAffineAnim_UnusedContestantRanking_Grow,
     NULL,
 };
 
-const struct OamData gOamData_83CC44C = {
+const struct OamData gOam_UnusedContestantRanking = {
     .y = 0,
     .affineMode = ST_OAM_AFFINE_OFF,
     .objMode = ST_OAM_OBJ_NORMAL,
@@ -701,44 +706,50 @@ const struct OamData gOamData_83CC44C = {
     .paletteNum = 0
 };
 
-const struct SpriteTemplate gSpriteTemplate_83CC454[CONTESTANT_COUNT] = {
+const struct SpriteTemplate gSpriteTemplates_UnusedContestantRanking[CONTESTANT_COUNT] = {
     {
-        .tileTag = 20000,
-        .paletteTag = 20000,
-        .oam = &gOamData_83CC44C,
-        .anims = gSpriteAnimTable_83CC3F4,
+        .tileTag = TAG_UNUSED_RANKING_NUMBERS_GFX,
+        .paletteTag = TAG_UNUSED_RANKING_NUMBERS_PAL0,
+        .oam = &gOam_UnusedContestantRanking,
+        .anims = gAnims_UnusedContestantRanking,
         .images = NULL,
-        .affineAnims = gSpriteAffineAnimTable_83CC43C,
+        .affineAnims = gAffineAnims_UnusedContestantRanking,
         .callback = SpriteCallbackDummy,
     },
     {
-        .tileTag = 20000,
-        .paletteTag = 20001,
-        .oam = &gOamData_83CC44C,
-        .anims = gSpriteAnimTable_83CC3F4,
+        .tileTag = TAG_UNUSED_RANKING_NUMBERS_GFX,
+        .paletteTag = TAG_UNUSED_RANKING_NUMBERS_PAL1,
+        .oam = &gOam_UnusedContestantRanking,
+        .anims = gAnims_UnusedContestantRanking,
         .images = NULL,
-        .affineAnims = gSpriteAffineAnimTable_83CC43C,
+        .affineAnims = gAffineAnims_UnusedContestantRanking,
         .callback = SpriteCallbackDummy,
     },
     {
-        .tileTag = 20000,
-        .paletteTag = 20002,
-        .oam = &gOamData_83CC44C,
-        .anims = gSpriteAnimTable_83CC3F4,
+        .tileTag = TAG_UNUSED_RANKING_NUMBERS_GFX,
+        .paletteTag = TAG_UNUSED_RANKING_NUMBERS_PAL2,
+        .oam = &gOam_UnusedContestantRanking,
+        .anims = gAnims_UnusedContestantRanking,
         .images = NULL,
-        .affineAnims = gSpriteAffineAnimTable_83CC43C,
+        .affineAnims = gAffineAnims_UnusedContestantRanking,
         .callback = SpriteCallbackDummy,
     },
     {
-        .tileTag = 20000,
-        .paletteTag = 20003,
-        .oam = &gOamData_83CC44C,
-        .anims = gSpriteAnimTable_83CC3F4,
+        .tileTag = TAG_UNUSED_RANKING_NUMBERS_GFX,
+        .paletteTag = TAG_UNUSED_RANKING_NUMBERS_PAL3,
+        .oam = &gOam_UnusedContestantRanking,
+        .anims = gAnims_UnusedContestantRanking,
         .images = NULL,
-        .affineAnims = gSpriteAffineAnimTable_83CC43C,
+        .affineAnims = gAffineAnims_UnusedContestantRanking,
         .callback = SpriteCallbackDummy,
     },
 };
+#undef TAG_UNUSED_RANKING_NUMBERS_GFX
+#undef TAG_UNUSED_RANKING_NUMBERS_PAL0
+#undef TAG_UNUSED_RANKING_NUMBERS_PAL1
+#undef TAG_UNUSED_RANKING_NUMBERS_PAL2
+#undef TAG_UNUSED_RANKING_NUMBERS_PAL3
+
 
 static const struct CompressedSpriteSheet sSpriteSheets_ContestantsTurnBlinkEffect[CONTESTANT_COUNT] = {
     { .data = gBlankGfxCompressed, .size = 0x1000, .tag = TAG_BLINK_EFFECT_CONTESTANT0 },
@@ -826,10 +837,10 @@ static const struct SpriteTemplate sSpriteTemplates_ContestantsTurnBlinkEffect[C
     },
 };
 
-const u8 gUnknown_083CC59C[] = _("{HIGHLIGHT TRANSPARENT}{COLOR}");
+const u8 gText_ContestantTextColorPrefix[] = _("{HIGHLIGHT TRANSPARENT}{COLOR}");
 static const u8 sText_Slash[] = _("/");
 
-const u16 gUnknown_083CC5A4[] = {
+const u16 gContestUnusedBoxBlendColors[] = {
     RGB(19, 3, 0),
     RGB(6, 15, 6),
     RGB(19, 18, 0),
@@ -1337,14 +1348,14 @@ static void Task_DisplayAppealNumberText(u8 taskId)
         StringCopy(gDisplayedStringBattle, gText_AppealNumWhichMoveWillBePlayed);
     else
         StringCopy(gDisplayedStringBattle, gText_AppealNumButItCantParticipate);
-    InsertStringDigit(gDisplayedStringBattle, eContest.appealNumber + 1);
+    ReplaceContestDigitPlaceholder(gDisplayedStringBattle, eContest.appealNumber + 1);
     ContestClearGeneralTextWindow();
     StringExpandPlaceholders(gStringVar4, gDisplayedStringBattle);
     Contest_StartTextPrinter(&gMenuWindow, gStringVar4, 776, 1, 15);
-    gTasks[taskId].func = sub_80ABC3C;
+    gTasks[taskId].func = Task_WaitForAppealNumberText;
 }
 
-void sub_80ABC3C(u8 taskId)
+void Task_WaitForAppealNumberText(u8 taskId)
 {
     if (Contest_RunTextPrinter(&gMenuWindow) == TRUE)
         gTasks[taskId].func = Task_TryShowMoveSelectScreen;
@@ -1378,10 +1389,10 @@ static void Task_ShowMoveSelectScreen(u8 taskId)
     Text_FillWindowRectDefPalette(
       &gWindowTemplate_Contest_MoveDescription,
       0,
-      gUnknown_083CA340[0][0],
-      gUnknown_083CA340[0][1],
-      gUnknown_083CA340[0][2],
-      gUnknown_083CA340[0][3]);
+      gContestMoveSelectTextRects[0][0],
+      gContestMoveSelectTextRects[0][1],
+      gContestMoveSelectTextRects[0][2],
+      gContestMoveSelectTextRects[0][3]);
 
     for (i = 0; i < MAX_MON_MOVES; i++)
     {
@@ -1394,14 +1405,14 @@ static void Task_ShowMoveSelectScreen(u8 taskId)
          && AreMovesContestCombo(eContestantStatus[gContestPlayerMonIndex].prevMove, move) != 0
          && eContestantStatus[gContestPlayerMonIndex].hasJudgesAttention)
         {
-            moveNameBuffer = StringCopy(moveName, gUnknownText_UnknownFormatting2);
+            moveNameBuffer = StringCopy(moveName, gText_ContestComboMoveColor);
         }
         else if (move != MOVE_NONE
          && eContestantStatus[gContestPlayerMonIndex].prevMove == move
          && gContestMoves[move].effect != CONTEST_EFFECT_REPETITION_NOT_BORING)
         {
             // Gray the text because it is a repeated move
-            moveNameBuffer = StringCopy(moveName, gUnknownText_UnknownFormatting3);
+            moveNameBuffer = StringCopy(moveName, gText_ContestRepeatedMoveColor);
         }
         moveNameBuffer = StringCopy(moveNameBuffer, gMoveNames[move]);
 
@@ -1409,8 +1420,8 @@ static void Task_ShowMoveSelectScreen(u8 taskId)
           &gWindowTemplate_Contest_MoveDescription,
           moveName,
           776 + i * 20,
-          gUnknown_083CA340[i][0] * TILE_WIDTH + 4,
-          gUnknown_083CA340[i][1] * TILE_HEIGHT,
+          gContestMoveSelectTextRects[i][0] * TILE_WIDTH + 4,
+          gContestMoveSelectTextRects[i][1] * TILE_HEIGHT,
           1);
         Text_PrintWindowToEnd(&gWindowTemplate_Contest_MoveDescription);
     }
@@ -1421,7 +1432,7 @@ static void Task_ShowMoveSelectScreen(u8 taskId)
     gTasks[taskId].func = Task_HandleMoveSelectInput;
 }
 
-void debug_sub_80B9EBC(u8);
+void Task_DebugSelectContestMove(u8);
 
 // Handle move selection input
 static void Task_HandleMoveSelectInput(u8 taskId)
@@ -1452,15 +1463,15 @@ static void Task_HandleMoveSelectInput(u8 taskId)
             Text_FillWindowRectDefPalette(
               &gWindowTemplate_Contest_MoveDescription,
               0,
-              gUnknown_083CA340[0][0],
-              gUnknown_083CA340[0][1],
-              gUnknown_083CA340[0][2],
-              gUnknown_083CA340[0][3]);
+              gContestMoveSelectTextRects[0][0],
+              gContestMoveSelectTextRects[0][1],
+              gContestMoveSelectTextRects[0][2],
+              gContestMoveSelectTextRects[0][3]);
             if (!Contest_IsMonsTurnDisabled(gContestPlayerMonIndex))
                 StringCopy(gDisplayedStringBattle, gText_AppealNumWhichMoveWillBePlayed);
             else
                 StringCopy(gDisplayedStringBattle, gText_AppealNumButItCantParticipate);
-            InsertStringDigit(gDisplayedStringBattle, eContest.appealNumber + 1);
+            ReplaceContestDigitPlaceholder(gDisplayedStringBattle, eContest.appealNumber + 1);
             ContestClearGeneralTextWindow();
             StringExpandPlaceholders(gStringVar4, gDisplayedStringBattle);
             Text_InitWindowAndPrintText(&gMenuWindow, gStringVar4, 776, 1, 15);
@@ -1496,12 +1507,18 @@ static void Task_HandleMoveSelectInput(u8 taskId)
                 PlaySE(SE_SELECT);
             break;
 #if DEBUG
+#define tDebugMoveState       data[0]
+#define tDebugMoveId          data[1]
+#define tDebugMoveSpriteId    data[2]
+#define tDebugMoveDelay       data[3]
+#define tDebugMoveRepeatDelay data[10]
+
 	case START_BUTTON:
 	    if (gUnknown_020297ED == 1 && !(gLinkContestFlags & LINK_CONTEST_FLAG_IS_LINK))
 	    {
-		gTasks[taskId].data[0] = 0;
-		gTasks[taskId].data[1] = gContestMons[gContestPlayerMonIndex].moves[0];
-		gTasks[taskId].func = debug_sub_80B9EBC;
+		gTasks[taskId].tDebugMoveState = 0;
+		gTasks[taskId].tDebugMoveId = gContestMons[gContestPlayerMonIndex].moves[0];
+		gTasks[taskId].func = Task_DebugSelectContestMove;
 	    }
 	    break;
 #endif
@@ -1511,82 +1528,82 @@ static void Task_HandleMoveSelectInput(u8 taskId)
 
 #if DEBUG
 
-void debug_sub_80BA054(u8);
+void Task_DebugPreviewContestMove(u8);
 
-void debug_sub_80B9EBC(u8 taskId)
+void Task_DebugSelectContestMove(u8 taskId)
 {
     u8 text[100];
 
-    switch (gTasks[taskId].data[0])
+    switch (gTasks[taskId].tDebugMoveState)
     {
     case 0:
 	Text_FillWindowRectDefPalette(
 	  &gWindowTemplate_Contest_MoveDescription,
 	  0,
-	  gUnknown_083CA340[0][0],
-	  gUnknown_083CA340[0][1],
-	  gUnknown_083CA340[0][2],
-	  gUnknown_083CA340[0][3]);
+	  gContestMoveSelectTextRects[0][0],
+	  gContestMoveSelectTextRects[0][1],
+	  gContestMoveSelectTextRects[0][2],
+	  gContestMoveSelectTextRects[0][3]);
 	Text_InitWindowAndPrintText(
 	  &gWindowTemplate_Contest_MoveDescription,
-	  gMoveNames[gTasks[taskId].data[1]],
+	  gMoveNames[gTasks[taskId].tDebugMoveId],
 	  776,
-	  gUnknown_083CA340[0][0],
-	  gUnknown_083CA340[0][1]);
-	ConvertIntToDecimalStringN(text, gTasks[taskId].data[1], STR_CONV_MODE_LEADING_ZEROS, 3);
+	  gContestMoveSelectTextRects[0][0],
+	  gContestMoveSelectTextRects[0][1]);
+	ConvertIntToDecimalStringN(text, gTasks[taskId].tDebugMoveId, STR_CONV_MODE_LEADING_ZEROS, 3);
 	Text_InitWindowAndPrintText(
 	  &gWindowTemplate_Contest_MoveDescription,
 	  text,
 	  796,
-	  gUnknown_083CA340[1][0],
-	  gUnknown_083CA340[1][1]);
+	  gContestMoveSelectTextRects[1][0],
+	  gContestMoveSelectTextRects[1][1]);
         Contest_ClearMoveDescriptionBox();
-	PrintContestMoveDescription(gTasks[taskId].data[1]);
-	gTasks[taskId].data[0]++;
+	PrintContestMoveDescription(gTasks[taskId].tDebugMoveId);
+	gTasks[taskId].tDebugMoveState++;
 	break;
     case 1:
 	switch (gMain.newAndRepeatedKeys)
 	{
 	case DPAD_LEFT:
-	    gTasks[taskId].data[1] -= 1;
-	    if (gTasks[taskId].data[1] < 1)
-		gTasks[taskId].data[1] = MOVES_COUNT - 1;
-	    gTasks[taskId].data[0]--;
+	    gTasks[taskId].tDebugMoveId -= 1;
+	    if (gTasks[taskId].tDebugMoveId < 1)
+		gTasks[taskId].tDebugMoveId = MOVES_COUNT - 1;
+	    gTasks[taskId].tDebugMoveState--;
 	    break;
 	case L_BUTTON:
-	    gTasks[taskId].data[1] -= 10;
-	    if (gTasks[taskId].data[1] < 1)
-		gTasks[taskId].data[1] = MOVES_COUNT - 1;
-	    gTasks[taskId].data[0]--;
+	    gTasks[taskId].tDebugMoveId -= 10;
+	    if (gTasks[taskId].tDebugMoveId < 1)
+		gTasks[taskId].tDebugMoveId = MOVES_COUNT - 1;
+	    gTasks[taskId].tDebugMoveState--;
 	    break;
 	case DPAD_RIGHT:
-	    gTasks[taskId].data[1] += 1;
-	    if (gTasks[taskId].data[1] > MOVES_COUNT - 1)
-		gTasks[taskId].data[1] = 1;
-	    gTasks[taskId].data[0]--;
+	    gTasks[taskId].tDebugMoveId += 1;
+	    if (gTasks[taskId].tDebugMoveId > MOVES_COUNT - 1)
+		gTasks[taskId].tDebugMoveId = 1;
+	    gTasks[taskId].tDebugMoveState--;
 	    break;
 	case R_BUTTON:
-	    gTasks[taskId].data[1] += 10;
-	    if (gTasks[taskId].data[1] > MOVES_COUNT - 1)
-		gTasks[taskId].data[1] = 1;
-	    gTasks[taskId].data[0]--;
+	    gTasks[taskId].tDebugMoveId += 10;
+	    if (gTasks[taskId].tDebugMoveId > MOVES_COUNT - 1)
+		gTasks[taskId].tDebugMoveId = 1;
+	    gTasks[taskId].tDebugMoveState--;
 	    break;
 	case SELECT_BUTTON:
 	case START_BUTTON:
 	    gBattle_BG0_Y = 0;
 	    gBattle_BG2_Y = 0;
 	    SlideApplauseMeterOut();
-	    gTasks[taskId].data[0] = 0;
-	    gTasks[taskId].func = debug_sub_80BA054;
+	    gTasks[taskId].tDebugMoveState = 0;
+	    gTasks[taskId].func = Task_DebugPreviewContestMove;
 	    break;
 	case B_BUTTON:
 	    gBattle_BG0_Y = DISPLAY_HEIGHT;
 	    gBattle_BG2_Y = DISPLAY_HEIGHT;
-	    gContestMons[gContestPlayerMonIndex].moves[0] = gTasks[taskId].data[1];
-	    gTasks[taskId].data[0] = 0;
-	    gTasks[taskId].data[1] = 0;
-	    gTasks[taskId].data[2] = 0;
-	    gTasks[taskId].data[3] = 0;
+	    gContestMons[gContestPlayerMonIndex].moves[0] = gTasks[taskId].tDebugMoveId;
+	    gTasks[taskId].tDebugMoveState = 0;
+	    gTasks[taskId].tDebugMoveId = 0;
+	    gTasks[taskId].tDebugMoveSpriteId = 0;
+	    gTasks[taskId].tDebugMoveDelay = 0;
 	    gTasks[taskId].func = Task_ShowMoveSelectScreen;
 	    break;
 	}
@@ -1594,41 +1611,41 @@ void debug_sub_80B9EBC(u8 taskId)
     }
 }
 
-void debug_sub_80BA054(u8 taskId)
+void Task_DebugPreviewContestMove(u8 taskId)
 {
-    s32 i;
-    u8 r6;
+    s32 battler;
+    u8 spriteId;
 
-    switch (gTasks[taskId].data[0])
+    switch (gTasks[taskId].tDebugMoveState)
     {
     case 0:
-	for (i = 0; i < MAX_BATTLERS_COUNT; i++)
-	    gBattleMonForms[i] = 0;
+	for (battler = 0; battler < MAX_BATTLERS_COUNT; battler++)
+	    gBattleMonForms[battler] = 0;
 	memset(&gContestResources__moveAnim, 0, sizeof(gContestResources__moveAnim));
 	SetMoveAnimAttackerData(gContestPlayerMonIndex);
-	r6 = CreateContestantSprite(
+	spriteId = CreateContestantSprite(
 	  gContestMons[gContestPlayerMonIndex].species, 
 	  gContestMons[gContestPlayerMonIndex].otId, 
 	  gContestMons[gContestPlayerMonIndex].personality);
-	gSprites[r6].x2 = 120;
-	gSprites[r6].callback = SpriteCB_MonSlideIn;
-	gTasks[taskId].data[2] = r6;
-	gBattlerSpriteIds[gBattlerAttacker] = r6;
-	gTasks[taskId].data[3] = 0;
-	gTasks[taskId].data[0]++;
+	gSprites[spriteId].x2 = 120;
+	gSprites[spriteId].callback = SpriteCB_MonSlideIn;
+	gTasks[taskId].tDebugMoveSpriteId = spriteId;
+	gBattlerSpriteIds[gBattlerAttacker] = spriteId;
+	gTasks[taskId].tDebugMoveDelay = 0;
+	gTasks[taskId].tDebugMoveState++;
 	eContest.moveAnimTurnCount = 0;
 	break;
     case 1:
-	r6 = gTasks[taskId].data[2];
-	if (gSprites[r6].callback == SpriteCallbackDummy)
+	spriteId = gTasks[taskId].tDebugMoveSpriteId;
+	if (gSprites[spriteId].callback == SpriteCallbackDummy)
 	{
-	    eContestantStatus[gContestPlayerMonIndex].currMove = gTasks[taskId].data[1];
+	    eContestantStatus[gContestPlayerMonIndex].currMove = gTasks[taskId].tDebugMoveId;
 	    SetMoveSpecificAnimData(gContestPlayerMonIndex);
 	    SetMoveAnimAttackerData(gContestPlayerMonIndex);
-	    SetMoveTargetPosition(gTasks[taskId].data[1]);
-	    DoMoveAnim(gTasks[taskId].data[1]);
-	    gTasks[taskId].data[3] = 0;
-	    gTasks[taskId].data[0]++;
+	    SetMoveTargetPosition(gTasks[taskId].tDebugMoveId);
+	    DoMoveAnim(gTasks[taskId].tDebugMoveId);
+	    gTasks[taskId].tDebugMoveDelay = 0;
+	    gTasks[taskId].tDebugMoveState++;
 	}
 	break;
     case 2:
@@ -1638,47 +1655,53 @@ void debug_sub_80BA054(u8 taskId)
 	    ClearMoveAnimData(gContestPlayerMonIndex);
 	    if (eContest.moveAnimTurnCount != 0)
 	    {
-		gTasks[taskId].data[10] = 0;
-		gTasks[taskId].data[0] = 20;
+		gTasks[taskId].tDebugMoveRepeatDelay = 0;
+		gTasks[taskId].tDebugMoveState = 20;
 	    }
 	    else
 	    {
-		gTasks[taskId].data[0]++;
+		gTasks[taskId].tDebugMoveState++;
 	    }
 	}
 	break;
     case 3:
-	gTasks[taskId].data[3]++;
-	if (gTasks[taskId].data[3] == 21)
+	gTasks[taskId].tDebugMoveDelay++;
+	if (gTasks[taskId].tDebugMoveDelay == 21)
 	{
-	    r6 = gTasks[taskId].data[2];
-	    gSprites[r6].callback = SpriteCB_MonSlideOut;
+	    spriteId = gTasks[taskId].tDebugMoveSpriteId;
+	    gSprites[spriteId].callback = SpriteCB_MonSlideOut;
 	    SlideApplauseMeterIn();
-	    gTasks[taskId].data[3] = 0;
-	    gTasks[taskId].data[0]++;
+	    gTasks[taskId].tDebugMoveDelay = 0;
+	    gTasks[taskId].tDebugMoveState++;
 	}
 	break;
     case 4:
-	r6 = gTasks[taskId].data[2];
-	if (gSprites[r6].invisible)
+	spriteId = gTasks[taskId].tDebugMoveSpriteId;
+	if (gSprites[spriteId].invisible)
 	{
-	    FreeSpriteOamMatrix(&gSprites[r6]);
-	    DestroySprite(&gSprites[r6]);
-	    gTasks[taskId].data[0] = 0;
-	    gTasks[taskId].func = debug_sub_80B9EBC;
+	    FreeSpriteOamMatrix(&gSprites[spriteId]);
+	    DestroySprite(&gSprites[spriteId]);
+	    gTasks[taskId].tDebugMoveState = 0;
+	    gTasks[taskId].func = Task_DebugSelectContestMove;
 	    gBattle_BG0_Y = DISPLAY_HEIGHT;
 	    gBattle_BG2_Y = DISPLAY_HEIGHT;
 	}
 	break;
     case 20:
-	if (gTasks[taskId].data[10]++ > 30)
+	if (gTasks[taskId].tDebugMoveRepeatDelay++ > 30)
 	{
-	    gTasks[taskId].data[10] = 0;
-	    gTasks[taskId].data[0] = 1;
+	    gTasks[taskId].tDebugMoveRepeatDelay = 0;
+	    gTasks[taskId].tDebugMoveState = 1;
 	}
 	break;
     }
 }
+
+#undef tDebugMoveState
+#undef tDebugMoveId
+#undef tDebugMoveSpriteId
+#undef tDebugMoveDelay
+#undef tDebugMoveRepeatDelay
 
 #endif
 
@@ -2786,23 +2809,23 @@ static void FieldCB_ContestReturnToField(void)
 }
 
 // Expands a one-digit number in the string
-void InsertStringDigit(u8 *str, s32 n)
+void ReplaceContestDigitPlaceholder(u8 *text, s32 digit)
 {
     while (1)
     {
-        if (*str == EOS)
+        if (*text == EOS)
             break;
         // Find the EXT_CTRL_CODE_BEGIN, 0 sequence, and place the number there
-        if (*str == EXT_CTRL_CODE_BEGIN && *(str + 1) == 0)
+        if (*text == EXT_CTRL_CODE_BEGIN && *(text + 1) == 0)
         {
-            u8 *end;
+            u8 *digitEnd;
 
-            end = ConvertIntToDecimalStringN(str, n, STR_CONV_MODE_LEFT_ALIGN, 1);
-            *end = EOS;  // ConvertIntToDecimalStringN already does this.
-            StringAppend(end, str + 2);  // Shift the rest of the string over.
+            digitEnd = ConvertIntToDecimalStringN(text, digit, STR_CONV_MODE_LEFT_ALIGN, 1);
+            *digitEnd = EOS;  // ConvertIntToDecimalStringN already does this.
+            StringAppend(digitEnd, text + 2);  // Shift the rest of the string over.
             break;
         }
-        str++;
+        text++;
     }
 }
 
@@ -3008,10 +3031,10 @@ static void DrawContestantWindowText(void)
         Text_FillWindowRectDefPalette(
             &gWindowTemplate_Contest_MoveDescription,
             0,
-            gUnknown_083CA308[gContestantTurnOrder[i]][0],
-            gUnknown_083CA308[gContestantTurnOrder[i]][1],
-            gUnknown_083CA310[gContestantTurnOrder[i]][0] + 5,
-            gUnknown_083CA310[gContestantTurnOrder[i]][1] + 1);
+            gContestantMonNameTextCoords[gContestantTurnOrder[i]][0],
+            gContestantMonNameTextCoords[gContestantTurnOrder[i]][1],
+            gContestantTrainerNameTextCoords[gContestantTurnOrder[i]][0] + 5,
+            gContestantTrainerNameTextCoords[gContestantTurnOrder[i]][1] + 1);
         PrintContestantTrainerName(i);
         PrintContestantMonName(i);
     }
@@ -3019,7 +3042,7 @@ static void DrawContestantWindowText(void)
 
 static u8 *Contest_CopyStringWithColor(u8 *dest, const u8 *src, u8 color)
 {
-    dest = StringCopy(dest, gUnknown_083CC59C); // {HIGHLIGHT TRANSPARENT}{COLOR}$
+    dest = StringCopy(dest, gText_ContestantTextColorPrefix); // {HIGHLIGHT TRANSPARENT}{COLOR}$
     *dest++ = color;
     dest = StringCopy(dest, src);
     return dest;
@@ -3049,8 +3072,8 @@ static void PrintContestantTrainerNameWithColor(u8 contestant, u8 color)
             &gWindowTemplate_Contest_MoveDescription,
             gDisplayedStringBattle,
             592 + gContestantTurnOrder[contestant] * 22,
-            251 + gUnknown_083CA310[gContestantTurnOrder[contestant]][0] * TILE_WIDTH,
-            gUnknown_083CA310[gContestantTurnOrder[contestant]][1] * TILE_HEIGHT,
+            251 + gContestantTrainerNameTextCoords[gContestantTurnOrder[contestant]][0] * TILE_WIDTH,
+            gContestantTrainerNameTextCoords[gContestantTurnOrder[contestant]][1] * TILE_HEIGHT,
             1);
     }
     else
@@ -3060,8 +3083,8 @@ static void PrintContestantTrainerNameWithColor(u8 contestant, u8 color)
             &gWindowTemplate_Contest_MoveDescription,
             gDisplayedStringBattle,
             592 + gContestantTurnOrder[contestant] * 22,
-            gUnknown_083CA310[gContestantTurnOrder[contestant]][0],
-            gUnknown_083CA310[gContestantTurnOrder[contestant]][1]);
+            gContestantTrainerNameTextCoords[gContestantTurnOrder[contestant]][0],
+            gContestantTrainerNameTextCoords[gContestantTurnOrder[contestant]][1]);
     }
 }
 
@@ -3086,8 +3109,8 @@ static void PrintContestantMonNameWithColor(u8 contestant, u8 color)
         &gWindowTemplate_Contest_MoveDescription,
         gDisplayedStringBattle,
         512 + gContestantTurnOrder[contestant] * 20,
-        253 + gUnknown_083CA308[gContestantTurnOrder[contestant]][0] * TILE_WIDTH,
-        gUnknown_083CA308[gContestantTurnOrder[contestant]][1] * TILE_HEIGHT,
+        253 + gContestantMonNameTextCoords[gContestantTurnOrder[contestant]][0] * TILE_WIDTH,
+        gContestantMonNameTextCoords[gContestantTurnOrder[contestant]][1] * TILE_HEIGHT,
         1);
 }
 
@@ -3162,7 +3185,7 @@ u8 CreateJudgeSpeechBubbleSprite(void)
 }
 
 UNUSED
-u8 unref_sub_80AE908(void)
+u8 CreateUnusedContestantFrontSprite(void)
 {
     u16 species = gContestMons[gContestPlayerMonIndex].species;
     u8 spriteId;
@@ -3232,13 +3255,13 @@ bool8 IsSpeciesNotUnown(u16 species)
 // tiles are actually drawn on screen.
 void SwapMoveDescAndContestTilemaps(void)
 {
-    __copy_tilemap(BG_SCREEN_ADDR(24));
-    __copy_tilemap(BG_SCREEN_ADDR(28));
+    CopyContestTilemapToOffscreenRows(BG_SCREEN_ADDR(24));
+    CopyContestTilemapToOffscreenRows(BG_SCREEN_ADDR(28));
 }
 
-void __copy_tilemap(void *a)
+void CopyContestTilemapToOffscreenRows(void *tilemap)
 {
-    DmaCopy16Defvars(3, a, (u8 *)a + 0x500, 0x280);
+    DmaCopy16Defvars(3, tilemap, (u8 *)tilemap + 0x500, 0x280);
 }
 
 static u16 GetMoveEffectSymbolTileOffset(u16 move, u8 contestant)
@@ -3372,20 +3395,20 @@ static u16 GetStarTileOffset(u8 unused)
 bool8 UpdateConditionStars(u8 contestantIdx, bool8 resetMod)
 {
     u8 contestantOffset;
-    u16 r8;
-    s32 r4;
+    u16 starTile;
+    s32 starIndex;
 
     if (eContestantStatus[contestantIdx].conditionMod == CONDITION_NO_CHANGE)
         return FALSE;
     contestantOffset = gContestantTurnOrder[contestantIdx] * 5 + 2;
     if (eContestantStatus[contestantIdx].conditionMod == CONDITION_GAIN)
     {
-        r8 = GetStarTileOffset(contestantIdx);
-        r4 = 0;
-        while (eContestantStatus[contestantIdx].condition / 10 > r4)
+        starTile = GetStarTileOffset(contestantIdx);
+        starIndex = 0;
+        while (eContestantStatus[contestantIdx].condition / 10 > starIndex)
         {
-            *(u16 *)(VRAM + 0xC026 + (contestantOffset + r4) * 64) = r8;
-            r4++;
+            *(u16 *)(VRAM + 0xC026 + (contestantOffset + starIndex) * 64) = starTile;
+            starIndex++;
         }
         if (resetMod != FALSE)
         {
@@ -3395,12 +3418,12 @@ bool8 UpdateConditionStars(u8 contestantIdx, bool8 resetMod)
     }
     else // CONDITION_LOSE
     {
-        r8 = 0;
-        r4 = 3;
-        while (eContestantStatus[contestantIdx].condition / 10 < r4)
+        starTile = 0;
+        starIndex = 3;
+        while (eContestantStatus[contestantIdx].condition / 10 < starIndex)
         {
-            *(u16 *)(VRAM + 0xBFE6 + (contestantOffset + r4) * 64) = r8;
-            r4--;
+            *(u16 *)(VRAM + 0xBFE6 + (contestantOffset + starIndex) * 64) = starTile;
+            starIndex--;
         }
         if (resetMod != FALSE)
         {
@@ -3414,24 +3437,24 @@ bool8 UpdateConditionStars(u8 contestantIdx, bool8 resetMod)
 static void DrawConditionStars(void)
 {
     s32 i;
-    s32 r4;
+    s32 starIndex;
 
     for (i = 0; i < CONTESTANT_COUNT; i++)
     {
         u8 contestantOffset = gContestantTurnOrder[i] * 5 + 2;
         u16 starOffset = GetStarTileOffset(i);
 
-        r4 = 0;
-        while (r4 < eContestantStatus[i].condition / 10)
+        starIndex = 0;
+        while (starIndex < eContestantStatus[i].condition / 10)
         {
-            *(u16 *)(VRAM + 0xC026 + (contestantOffset + r4) * 64) = starOffset;
-            r4++;
+            *(u16 *)(VRAM + 0xC026 + (contestantOffset + starIndex) * 64) = starOffset;
+            starIndex++;
         }
         starOffset = 0;
-        while (r4 < 3)
+        while (starIndex < 3)
         {
-            *(u16 *)(VRAM + 0xC026 + (contestantOffset + r4) * 64) = starOffset;
-            r4++;
+            *(u16 *)(VRAM + 0xC026 + (contestantOffset + starIndex) * 64) = starOffset;
+            starIndex++;
         }
     }
 }
@@ -3533,56 +3556,56 @@ void GetAllChosenMoves(void)
 }
 
 UNUSED
-void sub_80AF1E4(u8 a, u8 b)
+void PrintUnusedContestantMoveText(u8 contestant, u8 useFixedColor)
 {
-    u8 r3;
+    u8 color;
 
-    if (b == 0)
-        r3 = a + CONTESTANT_TEXT_COLOR_START;
+    if (useFixedColor == 0)
+        color = contestant + CONTESTANT_TEXT_COLOR_START;
     else
-        r3 = 14;
-    if (eContestantStatus[a].currMove == MOVE_NONE)
-        Contest_CopyStringWithColor(gDisplayedStringBattle, gTest_MissedTurn, r3);
+        color = 14;
+    if (eContestantStatus[contestant].currMove == MOVE_NONE)
+        Contest_CopyStringWithColor(gDisplayedStringBattle, gTest_MissedTurn, color);
     else
         Contest_CopyStringWithColor(
-            gDisplayedStringBattle, gMoveNames[eContestantStatus[a].currMove], r3);
-    sub_80AF2A0(a);
+            gDisplayedStringBattle, gMoveNames[eContestantStatus[contestant].currMove], color);
+    ClearUnusedContestantMoveText(contestant);
     Text_InitWindowAndPrintText(
         &gWindowTemplate_Contest_MoveDescription,
         gDisplayedStringBattle,
-        696 + a * 20,
-        gUnknown_083CA318[a][0],
-        gUnknown_083CA318[a][1]);
+        696 + contestant * 20,
+        gUnknown_083CA318[contestant][0],
+        gUnknown_083CA318[contestant][1]);
 }
 
 UNUSED
-void unref_sub_80AF280(u8 a)
+void PrintUnusedContestantMoveTexts(u8 useFixedColor)
 {
     u8 i;
 
     for (i = 0; i < CONTESTANT_COUNT; i++)
-        sub_80AF1E4(i, a);
+        PrintUnusedContestantMoveText(i, useFixedColor);
 }
 
 UNUSED
-void sub_80AF2A0(u8 a)
+void ClearUnusedContestantMoveText(u8 contestant)
 {
     Text_FillWindowRectDefPalette(
         &gWindowTemplate_Contest_MoveDescription,
         0,
-        gUnknown_083CA318[a][0],
-        gUnknown_083CA318[a][1],
-        gUnknown_083CA318[a][0] + 7,
-        gUnknown_083CA318[a][1] + 1);
+        gUnknown_083CA318[contestant][0],
+        gUnknown_083CA318[contestant][1],
+        gUnknown_083CA318[contestant][0] + 7,
+        gUnknown_083CA318[contestant][1] + 1);
 }
 
 UNUSED
-void unref_sub_80AF2E0(void)
+void ClearUnusedContestantMoveTexts(void)
 {
     u8 i;
 
     for (i = 0; i < CONTESTANT_COUNT; i++)
-        sub_80AF2A0(i);
+        ClearUnusedContestantMoveText(i);
 }
 
 void RankContestants(void)
@@ -3865,60 +3888,66 @@ void ContestPrintLinkStandby(void)
     Text_InitWindowAndPrintText(&gMenuWindow, gText_LinkStandby4, 776, 1, 15);
 }
 
+#define tUnusedHeartCount      data[0]
+#define tUnusedHeartDelta      data[1]
+#define tUnusedHeartTile       data[2]
+#define tUnusedHeartContestant data[3]
+#define tUnusedHeartDelay      data[10]
+
 UNUSED
-u8 unref_sub_80AF89C(s16 appealStart, s16 appealDelta, u8 tileOffs, u8 contestant)
+u8 UpdateUnusedAppealHearts(s16 appealStart, s16 appealDelta, u8 tileOffset, u8 contestant)
 {
     u8 taskId;
     u8 heartsStart;
     s8 heartsDelta;
-    u16 baseBlock;
+    u16 baseTileEntry;
 
     eContestGfxState[contestant].updatingAppealHearts = TRUE;
-    taskId = CreateTask(Task_unused_80AF94C, 20);
+    taskId = CreateTask(Task_UpdateUnusedAppealHearts, 20);
     heartsStart = GetNumHeartsFromAppealPoints(appealStart);
     heartsDelta = GetNumHeartsFromAppealPoints(appealStart + appealDelta) - heartsStart;
-    baseBlock = GetAppealHeartTileOffset(contestant);
-    gTasks[taskId].data[0] = heartsStart;
-    gTasks[taskId].data[1] = heartsDelta;
-    gTasks[taskId].data[2] = baseBlock + tileOffs;
-    gTasks[taskId].data[3] = contestant;
+    baseTileEntry = GetAppealHeartTileOffset(contestant);
+    gTasks[taskId].tUnusedHeartCount = heartsStart;
+    gTasks[taskId].tUnusedHeartDelta = heartsDelta;
+    gTasks[taskId].tUnusedHeartTile = baseTileEntry + tileOffset;
+    gTasks[taskId].tUnusedHeartContestant = contestant;
     if (appealDelta < 0)
         nullsub_19(contestant);
     return taskId;
 }
 
 UNUSED
-void Task_unused_80AF94C(u8 taskId)
+void Task_UpdateUnusedAppealHearts(u8 taskId)
 {
-    u8 contestant = gTasks[taskId].data[3];
+    u8 contestant = gTasks[taskId].tUnusedHeartContestant;
 
-    if (gTasks[taskId].data[1] == 0)
+    if (gTasks[taskId].tUnusedHeartDelta == 0)
     {
         nullsub_19(contestant);
         DestroyTask(taskId);
         eContestGfxState[contestant].updatingAppealHearts = FALSE;
     }
-    else if (++gTasks[taskId].data[10] > 29)
+    else if (++gTasks[taskId].tUnusedHeartDelay > 29)
     {
         u8 numHearts;
 
-        gTasks[taskId].data[10] = 0;
-        if (gTasks[taskId].data[1] < 0)
+        gTasks[taskId].tUnusedHeartDelay = 0;
+        if (gTasks[taskId].tUnusedHeartDelta < 0)
         {
-            numHearts = gTasks[taskId].data[0]--;
-            gTasks[taskId].data[1]++;
+            numHearts = gTasks[taskId].tUnusedHeartCount--;
+            gTasks[taskId].tUnusedHeartDelta++;
             PlaySE(SE_BOO);
         }
         else
         {
-            numHearts = ++gTasks[taskId].data[0];
-            gTasks[taskId].data[1]--;
+            numHearts = ++gTasks[taskId].tUnusedHeartCount;
+            gTasks[taskId].tUnusedHeartDelta--;
             PlaySE(SE_PIN);
         }
-        if ((u16)gTasks[taskId].data[2] != 0xFFFF)
+        if ((u16)gTasks[taskId].tUnusedHeartTile != 0xFFFF)
         {
             RequestSpriteCopy(
-                &gTasks[taskId].data[2],
+                &gTasks[taskId].tUnusedHeartTile,
                 (void *)(VRAM + 0xC000 + (147 + numHearts + contestant * 160) * 2),
                 2);
         }
@@ -3942,6 +3971,12 @@ void Task_unused_80AF94C(u8 taskId)
     }
 }
 
+#undef tUnusedHeartCount
+#undef tUnusedHeartDelta
+#undef tUnusedHeartTile
+#undef tUnusedHeartContestant
+#undef tUnusedHeartDelay
+
 void FillContestantWindowBgs(void)
 {
     u8 i;
@@ -3954,31 +3989,31 @@ void FillContestantWindowBgs(void)
 }
 
 UNUSED
-void unref_sub_80AFAB8(s16 a, u8 b)
+void DrawUnusedAppealHearts(s16 appeal, u8 contestant)
 {
-    u8 r5 = GetNumHeartsFromAppealPoints(a);
-    u16 r2;
+    u8 numHearts = GetNumHeartsFromAppealPoints(appeal);
+    u16 heartTile;
     u8 i;
-    u16 arr[9];
+    u16 tiles[9];
 
-    if (b == 0)
-        r2 = 0x50A2;
-    else if (b == 1)
-        r2 = 0x60A2;
-    else if (b == 2)
-        r2 = 0x70A2;
+    if (contestant == 0)
+        heartTile = 0x50A2;
+    else if (contestant == 1)
+        heartTile = 0x60A2;
+    else if (contestant == 2)
+        heartTile = 0x70A2;
     else
-        r2 = 0x80A2;
+        heartTile = 0x80A2;
 
     for (i = 0; i < 9; i++)
     {
-        if (i < r5)
-            arr[i] = r2;
+        if (i < numHearts)
+            tiles[i] = heartTile;
         else
-            arr[i] = 0;
+            tiles[i] = 0;
     }
 
-    DmaCopy16Defvars(3, arr, (void *)(VRAM + 0xC000 + (148 + b * 160) * 2), sizeof(arr));
+    DmaCopy16Defvars(3, tiles, (void *)(VRAM + 0xC000 + (148 + contestant * 160) * 2), sizeof(tiles));
 }
 
 static u16 GetAppealHeartTileOffset(u8 contestant)
@@ -4264,41 +4299,43 @@ void nullsub_18(s8 unused)
 {
 }
 
-void unref_sub_80B011C(void)
+#define sUnusedRankingContestant data[0]
+
+void CreateUnusedContestantRankingSprites(void)
 {
     u8 i;
 
-    LoadCompressedSpriteSheet(&gUnknown_083CC3AC);
+    LoadCompressedSpriteSheet(&gSpriteSheet_UnusedContestantRanking);
     for (i = 0; i < CONTESTANT_COUNT; i++)
-        LoadCompressedSpritePalette(&gUnknown_083CC3B4[i]);
+        LoadCompressedSpritePalette(&gSpritePalettes_UnusedContestantRanking[i]);
     for (i = 0; i < CONTESTANT_COUNT; i++)
     {
         u8 spriteId = CreateSprite(
-            &gSpriteTemplate_83CC454[i],
-            gUnknown_083CA330[i][0], gUnknown_083CA330[i][1],
+            &gSpriteTemplates_UnusedContestantRanking[i],
+            gUnusedContestantRankingSpriteCoords[i][0], gUnusedContestantRankingSpriteCoords[i][1],
             5);
 
         gSprites[spriteId].invisible = TRUE;
-        gSprites[spriteId].data[0] = i;
-        eContest.unk1920D[i] = spriteId;
+        gSprites[spriteId].sUnusedRankingContestant = i;
+        eContest.rankingSpriteIds[i] = spriteId;
     }
 }
 
-void unref_sub_80B01B0(void)
+void StartUnusedContestantRankingSpriteAnims(void)
 {
     s32 i;
 
     for (i = 0; i < CONTESTANT_COUNT; i++)
-        gSprites[eContest.unk1920D[i]].callback = sub_80B0238;
+        gSprites[eContest.rankingSpriteIds[i]].callback = SpriteCB_StartUnusedContestantRankingSpriteAnim;
 }
 
-bool8 unref_sub_80B01E0(void)
+bool8 AreUnusedContestantRankingSpriteAnimsFinished(void)
 {
     s32 i;
 
     for (i = 0; i < CONTESTANT_COUNT; i++)
     {
-        if (gSprites[eContest.unk1920D[i]].callback != SpriteCallbackDummy)
+        if (gSprites[eContest.rankingSpriteIds[i]].callback != SpriteCallbackDummy)
             break;
     }
     if (i == CONTESTANT_COUNT)
@@ -4307,40 +4344,40 @@ bool8 unref_sub_80B01E0(void)
         return FALSE;
 }
 
-void sub_80B0238(struct Sprite *sprite)
+void SpriteCB_StartUnusedContestantRankingSpriteAnim(struct Sprite *sprite)
 {
     sprite->oam.affineMode = ST_OAM_AFFINE_NORMAL;
     InitSpriteAffineAnim(sprite);
     if (sprite->invisible)
     {
-        sprite->callback = sub_80B02A8;
+        sprite->callback = SpriteCB_ShowUnusedContestantRankingSprite;
     }
     else
     {
         StartSpriteAffineAnim(sprite, 1);
-        sprite->callback = sub_80B0280;
+        sprite->callback = SpriteCB_WaitHideUnusedContestantRankingSprite;
     }
 }
 
-void sub_80B0280(struct Sprite *sprite)
+void SpriteCB_WaitHideUnusedContestantRankingSprite(struct Sprite *sprite)
 {
     if (sprite->affineAnimEnded)
     {
         sprite->invisible = TRUE;
-        sprite->callback = sub_80B02A8;
+        sprite->callback = SpriteCB_ShowUnusedContestantRankingSprite;
     }
 }
 
-void sub_80B02A8(struct Sprite *sprite)
+void SpriteCB_ShowUnusedContestantRankingSprite(struct Sprite *sprite)
 {
     sprite->invisible = FALSE;
-    StartSpriteAnim(sprite, eContestantStatus[sprite->data[0]].ranking);
+    StartSpriteAnim(sprite, eContestantStatus[sprite->sUnusedRankingContestant].ranking);
     StartSpriteAffineAnim(sprite, 2);
-    sprite->callback = sub_80B02F4;
+    sprite->callback = SpriteCB_FinishUnusedContestantRankingSpriteAnim;
     PlaySE(SE_CONTEST_PLACE);
 }
 
-void sub_80B02F4(struct Sprite *sprite)
+void SpriteCB_FinishUnusedContestantRankingSpriteAnim(struct Sprite *sprite)
 {
     if (sprite->affineAnimEnded)
     {
@@ -4349,6 +4386,8 @@ void sub_80B02F4(struct Sprite *sprite)
         sprite->callback = SpriteCallbackDummy;
     }
 }
+
+#undef sUnusedRankingContestant
 
 void CreateJudgeAttentionEyeTask(void)
 {
@@ -4492,17 +4531,17 @@ static void Task_UnusedBlend(u8 taskId)
 }
 
 // This task is never used
-u8 CreateUnusedBrokenBlendTask(u8 *a)
+u8 CreateUnusedBrokenBlendTask(u8 *blendModes)
 {
     u8 i;
     u8 taskId = CreateTask(Task_UnusedBrokenBlend, 10);
 
     for (i = 0; i < CONTESTANT_COUNT; i++)
     {
-        u8 r0 = i * 4;
+        u8 dataOffset = i * 4;
 
-        gTasks[taskId].data[r0] = a[i];
-        if (a[i] != 0)
+        gTasks[taskId].data[dataOffset] = blendModes[i];
+        if (blendModes[i] != 0)
             eContestGfxState[i].boxBlinking = TRUE;
     }
     return taskId;
@@ -4564,7 +4603,7 @@ void Task_UnusedBrokenBlend(u8 taskId)
                 if (r6 == 3)
                 {
                     r6 = 0;
-                    BlendPalette((r4 + 5) * 16 + 1, 3, r5, gUnknown_083CC5A4[r4]);
+                    BlendPalette((r4 + 5) * 16 + 1, 3, r5, gContestUnusedBoxBlendColors[r4]);
                     if (r5 == 0 && r8 == 2)
                     {
                         gTasks[taskId].data[r1 + 0] = 0;
@@ -4755,7 +4794,7 @@ _080B0820:\n\
 	adds r0, r4, 0x5\n\
 	lsls r0, 4\n\
 	adds r0, 0x1\n\
-	ldr r2, _080B0854 @ =gUnknown_083CC5A4\n\
+	ldr r2, _080B0854 @ =gContestUnusedBoxBlendColors\n\
 	lsls r1, r4, 1\n\
 	adds r1, r2\n\
 	ldrh r3, [r1]\n\
@@ -4771,7 +4810,7 @@ _080B0820:\n\
 	strh r6, [r3]\n\
 	b _080B08EA\n\
 	.align 2, 0\n\
-_080B0854: .4byte gUnknown_083CC5A4\n\
+_080B0854: .4byte gContestUnusedBoxBlendColors\n\
 _080B0858:\n\
 	adds r0, r5, 0x1\n\
 	lsls r0, 24\n\
@@ -4954,15 +4993,15 @@ void StartStopFlashJudgeAttentionEye(u8 contestant)
 
 u8 CreateContestantBoxBlinkSprites(u8 contestant)
 {
-    u8 r5 = gContestantTurnOrder[contestant] * 40 + 32;
+    u8 y = gContestantTurnOrder[contestant] * 40 + 32;
     u8 spriteId1;
     u8 spriteId2;
     volatile u8 zero;
 
     LoadCompressedSpriteSheet(&sSpriteSheets_ContestantsTurnBlinkEffect[contestant]);
     LoadSpritePalette(&sSpritePalettes_ContestantsTurnBlinkEffect[contestant]);
-    spriteId1 = CreateSprite(&sSpriteTemplates_ContestantsTurnBlinkEffect[contestant], 184, r5, 29);
-    spriteId2 = CreateSprite(&sSpriteTemplates_ContestantsTurnBlinkEffect[contestant], 248, r5, 29);
+    spriteId1 = CreateSprite(&sSpriteTemplates_ContestantsTurnBlinkEffect[contestant], 184, y, 29);
+    spriteId2 = CreateSprite(&sSpriteTemplates_ContestantsTurnBlinkEffect[contestant], 248, y, 29);
     gSprites[spriteId2].oam.tileNum += 64;
 
     CopySpriteTiles(SPRITE_SHAPE(64x64), SPRITE_SIZE(64x64), (void *)VRAM, (u16 *)(VRAM + 0xE000 + gContestantTurnOrder[contestant] * 5 * 64 + 0x26), (u8 *)(OBJ_VRAM0 + gSprites[spriteId1].oam.tileNum * TILE_SIZE_4BPP));
@@ -5043,9 +5082,9 @@ static void SpriteCB_EndBlinkContestantBox(struct Sprite *sprite)
     ResetBlendForContestantBoxBlink();
 }
 
-void Unused_EndBlinkingState(u8 a, int unused)
+void Unused_EndBlinkingState(u8 contestant, int unused)
 {
-    eContestGfxState[a].boxBlinking = FALSE;
+    eContestGfxState[contestant].boxBlinking = FALSE;
 }
 
 void ContestDebugTogglePointTotal(void)
@@ -5060,10 +5099,10 @@ void ContestDebugTogglePointTotal(void)
             Text_FillWindowRectDefPalette(
                 &gWindowTemplate_Contest_MoveDescription,
                 0,
-                gUnknown_083CA308[i][0],
-                gUnknown_083CA308[i][1],
-                gUnknown_083CA310[i][0] + 5,
-                gUnknown_083CA310[i][1] + 1);
+                gContestantMonNameTextCoords[i][0],
+                gContestantMonNameTextCoords[i][1],
+                gContestantTrainerNameTextCoords[i][0] + 5,
+                gContestantTrainerNameTextCoords[i][1] + 1);
         }
         DrawContestantWindowText();
         SwapMoveDescAndContestTilemaps();
@@ -5076,7 +5115,7 @@ void ContestDebugTogglePointTotal(void)
 
 void ContestDebugDoPrint(void)
 {
-    u8 r5 = 0;
+    u8 digitOffset = 0;
     u8 text[8];
 
     if (eContestDebugMode != CONTEST_DEBUG_MODE_OFF)
@@ -5089,10 +5128,10 @@ void ContestDebugDoPrint(void)
             Text_FillWindowRectDefPalette(
                 &gWindowTemplate_Contest_MoveDescription,
                 0,
-                gUnknown_083CA308[i][0],
-                gUnknown_083CA308[i][1],
-                gUnknown_083CA310[i][0] + 5,
-                gUnknown_083CA310[i][1] + 1);
+                gContestantMonNameTextCoords[i][0],
+                gContestantMonNameTextCoords[i][1],
+                gContestantTrainerNameTextCoords[i][0] + 5,
+                gContestantTrainerNameTextCoords[i][1] + 1);
         }
         for (i = 0; i < CONTESTANT_COUNT; i++)
         {
@@ -5101,16 +5140,16 @@ void ContestDebugDoPrint(void)
             {
                 value = -value;
                 text[0] = CHAR_HYPHEN;
-                r5++;
+                digitOffset++;
             }
-            ConvertIntToDecimalStringN(text + r5, value, STR_CONV_MODE_LEFT_ALIGN, 4);
+            ConvertIntToDecimalStringN(text + digitOffset, value, STR_CONV_MODE_LEFT_ALIGN, 4);
             Text_InitWindowAndPrintText(
                 &gWindowTemplate_Contest_MoveDescription,
                 text,
                 592 + gContestantTurnOrder[i] * 22,
-                gUnknown_083CA310[gContestantTurnOrder[i]][0],
-                gUnknown_083CA310[gContestantTurnOrder[i]][1]);
-            r5 = 0;
+                gContestantTrainerNameTextCoords[gContestantTurnOrder[i]][0],
+                gContestantTrainerNameTextCoords[gContestantTurnOrder[i]][1]);
+            digitOffset = 0;
         }
         for (i = 0; i < CONTESTANT_COUNT; i++)
         {
@@ -5119,36 +5158,36 @@ void ContestDebugDoPrint(void)
             {
                 value = -value;
                 text[0] = CHAR_HYPHEN;
-                r5++;
+                digitOffset++;
             }
-            ConvertIntToDecimalStringN(text + r5, value, STR_CONV_MODE_LEFT_ALIGN, 4);
+            ConvertIntToDecimalStringN(text + digitOffset, value, STR_CONV_MODE_LEFT_ALIGN, 4);
             Text_InitWindowAndPrintText(
                 &gWindowTemplate_Contest_MoveDescription,
                 text,
                 512 + gContestantTurnOrder[i] * 20,
-                gUnknown_083CA308[gContestantTurnOrder[i]][0],
-                gUnknown_083CA308[gContestantTurnOrder[i]][1]);
-            r5 = 0;
+                gContestantMonNameTextCoords[gContestantTurnOrder[i]][0],
+                gContestantMonNameTextCoords[gContestantTurnOrder[i]][1]);
+            digitOffset = 0;
         }
         SwapMoveDescAndContestTilemaps();
     }
 }
 
-void unref_sub_80B0EE8(s32 *a, s32 b)
+void UnusedSortS32Array(s32 *values, s32 count)
 {
     s32 i;
     s32 j;
 
-    for (i = 0; i < b - 1; i++)
+    for (i = 0; i < count - 1; i++)
     {
-        for (j = b - 1; j > i; j--)
+        for (j = count - 1; j > i; j--)
         {
-            if (a[j - 1] > a[j])
+            if (values[j - 1] > values[j])
             {
-                s32 temp = a[j];
+                s32 value = values[j];
 
-                a[j] = a[j - 1];
-                a[j - 1] = temp;
+                values[j] = values[j - 1];
+                values[j - 1] = value;
             }
         }
     }
@@ -5284,13 +5323,13 @@ void DrawContestantWindows(void)
 
 void CalculateAppealMoveImpact(u8 contestant)
 {
-    bool8 r8;
+    bool8 canUseTurn;
     s32 i;
 
     eContestantStatus[contestant].appeal = 0;
     eContestantStatus[contestant].baseAppeal = 0;
-    r8 = ContestantCanUseTurn(contestant);
-    if (r8)
+    canUseTurn = ContestantCanUseTurn(contestant);
+    if (canUseTurn)
     {
         u16 move = eContestantStatus[contestant].currMove;
         u8 effect = gContestMoves[move].effect;
@@ -5582,11 +5621,11 @@ void UpdateApplauseMeter(void)
 }
 
 UNUSED
-void unref_sub_80B19D0(void)
+void PrintUnusedContestTensionText(void)
 {
-    u8 str[20];
-    StringCopy(str, gText_Tension);
-    Text_InitWindowAndPrintText(&gWindowTemplate_Contest_MoveDescription, str, 680, 0, 0);
+    u8 text[20];
+    StringCopy(text, gText_Tension);
+    Text_InitWindowAndPrintText(&gWindowTemplate_Contest_MoveDescription, text, 680, 0, 0);
 }
 
 s8 Contest_GetMoveExcitement(u16 move)
