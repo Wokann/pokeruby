@@ -7,7 +7,7 @@ struct UnkDebugMenu3Items {
 };
 
 // start_menu_debug
-void DebugMenu_8077048(void);
+void DebugMenu_OpenMainMenu(void);
 
 // matsuda_debug_menu
 void sub_80AAF30(void);
