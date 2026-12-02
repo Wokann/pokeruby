@@ -946,24 +946,24 @@ u8 DebugMenu_SetEnigmaBerryPreset(void)
     switch (Menu_GetCursorPos())
     {
         case 0:
-            debug_sub_80C2C18(gDebugText_EnigmaBerryHp, 1, 4);
-            debug_sub_80C2D24(0xff, 0xff, 0xff, 0, 0xff, 0xff);
+            Debug_SetEnigmaBerry(gDebugText_EnigmaBerryHp, 1, 4);
+            Debug_SetEnigmaBerryFlavorsAndSmoothness(0xff, 0xff, 0xff, 0, 0xff, 0xff);
             break;
         case 1:
-            debug_sub_80C2C18(gDebugText_EnigmaBerryParalysis, 2, 0);
-            debug_sub_80C2D24(0xff, 0xff, 0, 0xff, 0xff, 0xff);
+            Debug_SetEnigmaBerry(gDebugText_EnigmaBerryParalysis, 2, 0);
+            Debug_SetEnigmaBerryFlavorsAndSmoothness(0xff, 0xff, 0, 0xff, 0xff, 0xff);
             break;
         case 2:
-            debug_sub_80C2C18(gDebugText_EnigmaBerrySleep, 3, 0);
-            debug_sub_80C2D24(0xff, 0, 0xff, 0xff, 0xff, 0xff);
+            Debug_SetEnigmaBerry(gDebugText_EnigmaBerrySleep, 3, 0);
+            Debug_SetEnigmaBerryFlavorsAndSmoothness(0xff, 0, 0xff, 0xff, 0xff, 0xff);
             break;
         case 3:
-            debug_sub_80C2C18(gDebugText_EnigmaBerryPoison, 4, 0);
-            debug_sub_80C2D24(0, 0xff, 0xff, 0xff, 0xff, 0xff);
+            Debug_SetEnigmaBerry(gDebugText_EnigmaBerryPoison, 4, 0);
+            Debug_SetEnigmaBerryFlavorsAndSmoothness(0, 0xff, 0xff, 0xff, 0xff, 0xff);
             break;
         case 4:
-            debug_sub_80C2C18(gDebugText_EnigmaBerryUmai, 4, 0);
-            debug_sub_80C2D24(0xff, 0xff, 0xff, 0xff, 0xff, 0xff);
+            Debug_SetEnigmaBerry(gDebugText_EnigmaBerryUmai, 4, 0);
+            Debug_SetEnigmaBerryFlavorsAndSmoothness(0xff, 0xff, 0xff, 0xff, 0xff, 0xff);
             break;
     }
     CloseMenu();
@@ -2260,7 +2260,7 @@ u8 DebugMenu_CellInfo(void)
 
 u8 DebugMenu_OpenBerryInfo(void)
 {
-    const u8 * berryInfo = DebugOpenBerryInfo();
+    const u8 * berryInfo = Debug_BuildBerryTreeInfoString();
     if (berryInfo != NULL)
     {
         Menu_DrawStdWindowFrame(0, 0, 19, DISPLAY_TILE_HEIGHT - 1);
