@@ -176,7 +176,7 @@ static void ChooseTypeOfMoveUsedString(u8* dst);
 static void ExpandBattleTextBuffPlaceholders(const u8* src, u8* dst);
 
 #ifdef GERMAN
-extern u8 *de_sub_804110C();
+extern u8 *GetGermanBattleString();
 #endif
 
 void BufferStringBattle(u16 stringID)
@@ -218,7 +218,7 @@ void BufferStringBattle(u16 stringID)
             {
                 stringPtr = sText_Trainer1WantsToBattle;
 #ifdef GERMAN
-                stringPtr = de_sub_804110C(0xFFFF, stringPtr);
+                stringPtr = GetGermanBattleString(0xFFFF, stringPtr);
 #endif
             }
         }
@@ -259,7 +259,7 @@ void BufferStringBattle(u16 stringID)
                 {
                     stringPtr = sText_Trainer1SentOutTwoPkmn;
 #ifdef GERMAN
-                    stringPtr = de_sub_804110C(0xFFFF, stringPtr);
+                    stringPtr = GetGermanBattleString(0xFFFF, stringPtr);
 #endif
                 }
             }
@@ -269,7 +269,7 @@ void BufferStringBattle(u16 stringID)
             {
                 stringPtr = sText_Trainer1SentOutPkmn;
 #ifdef GERMAN
-                stringPtr = de_sub_804110C(0xFFFF, stringPtr);
+                stringPtr = GetGermanBattleString(0xFFFF, stringPtr);
 #endif
             }
         }
@@ -299,7 +299,7 @@ void BufferStringBattle(u16 stringID)
             {
                 stringPtr = sText_Trainer1WithdrewPkmn;
 #ifdef GERMAN
-                stringPtr = de_sub_804110C(0xFFFF, stringPtr);
+                stringPtr = GetGermanBattleString(0xFFFF, stringPtr);
 #endif
             }
         }
@@ -329,7 +329,7 @@ void BufferStringBattle(u16 stringID)
             {
                 stringPtr = sText_Trainer1SentOutPkmn2;
 #ifdef GERMAN
-                stringPtr = de_sub_804110C(0xFFFF, stringPtr);
+                stringPtr = GetGermanBattleString(0xFFFF, stringPtr);
 #endif
             }
         }
@@ -405,7 +405,7 @@ void BufferStringBattle(u16 stringID)
         {
             stringPtr = gBattleStringsTable[stringID - BATTLESTRINGS_TABLE_START];
 #ifdef GERMAN
-            stringPtr = de_sub_804110C(stringID, stringPtr);
+            stringPtr = GetGermanBattleString(stringID, stringPtr);
 #endif
         }
         break;
@@ -447,7 +447,7 @@ static const u8* TryGetStatusString(u8* src)
 
 #ifdef GERMAN
 extern u8 *de_sub_8073174(u8 *, const u8 *);
-extern const u8 *de_sub_8041024(s32, u32);
+extern const u8 *GetGermanTrainerClassName(s32, u32);
 #endif
 
 #ifdef ENGLISH
@@ -680,13 +680,13 @@ u32 BattleStringExpandPlaceholders(const u8* src, u8* dst)
                 break;
 #else
                 if (gTrainerBattleOpponent_A == TRAINER_SECRET_BASE)
-                    toCpy = de_sub_8041024(gTrainerBattleOpponent_A, 0);
+                    toCpy = GetGermanTrainerClassName(gTrainerBattleOpponent_A, 0);
                 else if (gBattleTypeFlags & BATTLE_TYPE_BATTLE_TOWER)
-                    toCpy = de_sub_8041024(BATTLE_TYPE_BATTLE_TOWER, 0);
+                    toCpy = GetGermanTrainerClassName(BATTLE_TYPE_BATTLE_TOWER, 0);
                 else if (gBattleTypeFlags & BATTLE_TYPE_EREADER_TRAINER)
-                    toCpy = de_sub_8041024(BATTLE_TYPE_EREADER_TRAINER, 0);
+                    toCpy = GetGermanTrainerClassName(BATTLE_TYPE_EREADER_TRAINER, 0);
                 else
-                    toCpy = de_sub_8041024(0, gTrainerBattleOpponent_A);
+                    toCpy = GetGermanTrainerClassName(0, gTrainerBattleOpponent_A);
                 break;
 #endif
             case B_TXT_TRAINER1_NAME: // trainer name

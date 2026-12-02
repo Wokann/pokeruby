@@ -8,7 +8,7 @@
 
 #if GERMAN
 
-const u8 *de_sub_8040FE0(u8 gender)
+const u8 *GetGermanSchoolKidTrainerClassName(u8 gender)
 {
     if (gender)
         gender++;
@@ -16,7 +16,7 @@ const u8 *de_sub_8040FE0(u8 gender)
     return gTrainerClassNames[gender];
 }
 
-const u8 *de_sub_8040FF4(u8 gender)
+const u8 *GetGermanRivalTrainerClassName(u8 gender)
 {
     if (gender)
         gender++;
@@ -24,7 +24,7 @@ const u8 *de_sub_8040FF4(u8 gender)
     return gTrainerClassNames[gender];
 }
 
-const u8 *de_sub_804100C(u8 gender)
+const u8 *GetGermanLeaderTrainerClassName(u8 gender)
 {
     if (gender)
         gender++;
@@ -35,50 +35,50 @@ const u8 *de_sub_804100C(u8 gender)
 #ifdef NONMATCHING
 
 
-const u8 *de_sub_8041024(s32 arg0, u32 trainerId)
+const u8 *GetGermanTrainerClassName(s32 trainerSource, u32 trainerId)
 {
-    u8 nameIndex, trainerClass, gender;
+    u8 trainerClassNameIndex, trainerClass, gender;
     const struct Trainer *trainer;
-    u8 local2;
+    u8 encounterMusicId;
 
-    switch (arg0)
+    switch (trainerSource)
     {
     case TRAINER_SECRET_BASE:
-        nameIndex = GetSecretBaseTrainerClass();
+        trainerClassNameIndex = GetSecretBaseTrainerClass();
         gender = eSecretBaseRecord.gender;
-        if (nameIndex == TRAINER_CLASS_SCHOOL_KID)
-            return de_sub_8040FE0(gender);
-        return gTrainerClassNames[nameIndex];
+        if (trainerClassNameIndex == TRAINER_CLASS_SCHOOL_KID)
+            return GetGermanSchoolKidTrainerClassName(gender);
+        return gTrainerClassNames[trainerClassNameIndex];
     case BATTLE_TYPE_BATTLE_TOWER:
         trainerClass = GetBattleTowerTrainerFacilityClass();
-        nameIndex = GetBattleTowerOpponentClass();
+        trainerClassNameIndex = GetBattleTowerOpponentClass();
         if (trainerClass == FACILITY_CLASS_SCHOOL_KID_F)
-            return de_sub_8040FE0(FEMALE);
+            return GetGermanSchoolKidTrainerClassName(FEMALE);
         if (trainerClass == FACILITY_CLASS_MAY_1 || trainerClass == FACILITY_CLASS_MAY_2 || trainerClass == FACILITY_CLASS_MAY_3)
-            return de_sub_8040FF4(FEMALE);
-        return gTrainerClassNames[nameIndex];
+            return GetGermanRivalTrainerClassName(FEMALE);
+        return gTrainerClassNames[trainerClassNameIndex];
     case BATTLE_TYPE_EREADER_TRAINER:
         trainerClass = GetEreaderTrainerFacilityClass();
-        nameIndex = GetEreaderTrainerClassId();
+        trainerClassNameIndex = GetEreaderTrainerClassId();
         if (trainerClass == FACILITY_CLASS_SCHOOL_KID_F)
-            return de_sub_8040FE0(FEMALE);
+            return GetGermanSchoolKidTrainerClassName(FEMALE);
         if (trainerClass == FACILITY_CLASS_MAY_1 || trainerClass == FACILITY_CLASS_MAY_2 || trainerClass == FACILITY_CLASS_MAY_3)
-            return de_sub_8040FF4(FEMALE);
-        return gTrainerClassNames[nameIndex];
+            return GetGermanRivalTrainerClassName(FEMALE);
+        return gTrainerClassNames[trainerClassNameIndex];
     default:
         trainer = &gTrainers[trainerId];
         trainerClass = trainer->trainerClass;
-        local2 = GetTrainerEncounterMusicId(trainerId);
+        encounterMusicId = GetTrainerEncounterMusicId(trainerId);
         if (trainerClass == FACILITY_CLASS_LEADER_F)
-            return de_sub_8040FE0(local2);
-        if (trainerClass == FACILITY_CLASS_BIRD_KEEPER && local2 == FEMALE)
-            return de_sub_8040FF4(FEMALE);
+            return GetGermanSchoolKidTrainerClassName(encounterMusicId);
+        if (trainerClass == FACILITY_CLASS_BIRD_KEEPER && encounterMusicId == FEMALE)
+            return GetGermanRivalTrainerClassName(FEMALE);
         if (trainerClass == FACILITY_CLASS_ELITE_FOUR_F)
         {
             if (gTrainers[trainerId].doubleBattle == TRUE)
-                return de_sub_804100C(FEMALE);
+                return GetGermanLeaderTrainerClassName(FEMALE);
             else
-                return de_sub_804100C(MALE);
+                return GetGermanLeaderTrainerClassName(MALE);
         }
         return gTrainerClassNames[trainerClass];
     }
@@ -91,7 +91,7 @@ const u8 *de_sub_8041024(s32 arg0, u32 trainerId)
 #define ASM_CONST(value) ASM_CONST_IMPL(value)
 
 NAKED
-void de_sub_8041024(void) {
+void GetGermanTrainerClassName(void) {
     asm(
         ".syntax unified\n"
         "    push {r4-r6,lr}\n"
@@ -152,7 +152,7 @@ void de_sub_8041024(void) {
         "    b _08041070\n"
         "_08041094:\n"
         "    movs r0, " ASM_CONST(FEMALE) "\n"
-        "    bl de_sub_8040FE0\n"
+        "    bl GetGermanSchoolKidTrainerClassName\n"
         "    b _08041102\n"
         "_0804109C:\n"
         "    ldr r1, _080410C0 @ =gTrainers\n"
@@ -170,7 +170,7 @@ void de_sub_8041024(void) {
         "    bne _080410C4\n"
         "_080410B8:\n"
         "    adds r0, r2, 0\n"
-        "    bl de_sub_8040FE0\n"
+        "    bl GetGermanSchoolKidTrainerClassName\n"
         "    b _08041102\n"
         "    .align 2, 0\n"
         "_080410C0: .4byte gTrainers\n"
@@ -181,7 +181,7 @@ void de_sub_8041024(void) {
         "    bne _080410D4\n"
         "_080410CC:\n"
         "    movs r0, " ASM_CONST(FEMALE) "\n"
-        "    bl de_sub_8040FF4\n"
+        "    bl GetGermanRivalTrainerClassName\n"
         "    b _08041102\n"
         "_080410D4:\n"
         "    cmp r5, %5 @ TRAINER_CLASS_LEADER\n"
@@ -197,7 +197,7 @@ void de_sub_8041024(void) {
         "    movs r2, " ASM_CONST(FEMALE) "\n"
         "_080410EA:\n"
         "    adds r0, r2, 0\n"
-        "    bl de_sub_804100C\n"
+        "    bl GetGermanLeaderTrainerClassName\n"
         "    b _08041102\n"
         "    .align 2, 0\n"
         "_080410F4: .4byte gTrainers\n"
@@ -228,9 +228,9 @@ void de_sub_8041024(void) {
 }
 #endif
 
-u32 de_sub_804110C(u32 arg0, u32 arg1)
+u32 GetGermanBattleString(u32 unusedStringId, u32 battleString)
 {
-    return arg1;
+    return battleString;
 }
 
 #endif

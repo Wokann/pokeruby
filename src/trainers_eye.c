@@ -9,7 +9,7 @@
 #include "constants/opponents.h"
 #include "constants/region_map_sections.h"
 #include "text.h"
-#include "de_rom_8040FE0.h"
+#include "de_string_util.h"
 #include "string_util.h"
 
 struct TrainersEyeGymLeadersAndE4
@@ -177,7 +177,7 @@ void sub_80F700C(u8 *str, u16 index)
 #if ENGLISH
         str2 = StringCopy(str2, gTrainerClassNames[trainer->trainerClass]);
 #elif GERMAN
-        str2 = StringCopy(str2, de_sub_8041024(0, gPokenavStructPtr->trainersEye[index].opponentId));
+        str2 = StringCopy(str2, GetGermanTrainerClassName(0, gPokenavStructPtr->trainersEye[index].opponentId));
 #endif
 
         str2[0] = EXT_CTRL_CODE_BEGIN;
