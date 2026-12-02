@@ -101,7 +101,7 @@ void ScriptUnfreezeObjectEvents(void)
     UnfreezeObjectEvents();
 }
 
-void unref_sub_8064E5C(void)
+void UnlockPlayerAndSelectedObjectEvent(void)
 {
     u8 playerObjectId;
 
