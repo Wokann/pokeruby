@@ -32,7 +32,7 @@ static EWRAM_DATA struct RecordMixingDaycareMail sRecordMixMail = {0};
 u32 gRecordStructSize;
 
 static bool8 sReadyToReceive;
-static u8 gUnknown_0300071C[MAX_LINK_PLAYERS];
+static u8 sBattleTowerPlayerIndices[MAX_LINK_PLAYERS];
 
 static struct SecretBase *sSecretBasesSave = gSaveBlock1.secretBases;
 static TVShow *sTvShowsSave = gSaveBlock1.tvShows;
@@ -59,7 +59,7 @@ static void *LoadPtrFromTaskData(const u16 *taskData);
 static void StorePtrInTaskData(void *records, u16 *taskData);
 static u8 GetMultiplayerId_(void);
 static u16 *GetPlayerRecvBuffer(u8 player);
-void sub_80B9A78(void);
+void SetRecordStructSize(void);
 static void ShufflePlayerIndices(u8 *data);
 static void ReceiveOldManData(u8 *records, size_t recordSize, u8 multiplayerId);
 static void ReceiveBattleTowerData(void *records, u32 recordSize, u8 multiplayerId);
@@ -223,7 +223,7 @@ static void Task_MixingRecordsRecv(u8 taskId)
     switch (task->tState)
     {
     case 0:
-        sub_80B9A78();
+        SetRecordStructSize();
         Menu_DisplayDialogueFrame();
         Menu_PrintText(gText_MixingRecords, 2, 15);
         task->data[8] = 0x708;
@@ -429,7 +429,7 @@ static u16 *GetPlayerRecvBuffer(u8 player)
 #undef tNumChunksRecv
 #undef tRecvRecords
 
-void sub_80B9A78(void)
+void SetRecordStructSize(void)
 {
     gRecordStructSize = sizeof(struct PlayerRecordRS);
 }
@@ -496,8 +496,8 @@ static void ReceiveOldManData(u8 *records, size_t recordSize, u8 multiplayerId)
 
 static void ReceiveBattleTowerData(void *records, u32 recordSize, u8 multiplayerId)
 {
-    ShufflePlayerIndices(gUnknown_0300071C);
-    memcpy(records + recordSize * multiplayerId, records + recordSize * gUnknown_0300071C[multiplayerId], sizeof(struct RSBattleTowerRecord));
+    ShufflePlayerIndices(sBattleTowerPlayerIndices);
+    memcpy(records + recordSize * multiplayerId, records + recordSize * sBattleTowerPlayerIndices[multiplayerId], sizeof(struct RSBattleTowerRecord));
     PutNewBattleTowerRecord(records + recordSize * multiplayerId);
 }
 
