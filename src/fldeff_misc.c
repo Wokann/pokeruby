@@ -344,7 +344,7 @@ static void AdjustSecretPowerSpritePixelOffsets(void)
 
 void Debug_SetUpFieldMove_SecretPower(void)
 {
-    u8 metatile;
+    u8 behavior;
 
     CheckPlayerHasSecretBase();
 
@@ -355,20 +355,20 @@ void Debug_SetUpFieldMove_SecretPower(void)
     }
 
     GetXYCoordsOneStepInFrontOfPlayer(&gPlayerFacingPosition.x, &gPlayerFacingPosition.y);
-    metatile = MapGridGetMetatileBehaviorAt(gPlayerFacingPosition.x, gPlayerFacingPosition.y);
-    if (MetatileBehavior_IsSecretBaseCave(metatile) == TRUE)
+    behavior = MapGridGetMetatileBehaviorAt(gPlayerFacingPosition.x, gPlayerFacingPosition.y);
+    if (MetatileBehavior_IsSecretBaseCave(behavior) == TRUE)
     {
         SetCurrentSecretBase();
         gMonMenuSelection = 0;
         FieldCallback_SecretBaseCave();
     }
-    else if (MetatileBehavior_IsSecretBaseTree(metatile) == TRUE)
+    else if (MetatileBehavior_IsSecretBaseTree(behavior) == TRUE)
     {
         SetCurrentSecretBase();
         gMonMenuSelection = 0;
         FieldCallback_SecretBaseTree();
     }
-    else if (MetatileBehavior_IsSecretBaseShrub(metatile) == TRUE)
+    else if (MetatileBehavior_IsSecretBaseShrub(behavior) == TRUE)
     {
         SetCurrentSecretBase();
         gMonMenuSelection = 0;
