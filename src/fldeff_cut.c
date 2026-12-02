@@ -96,7 +96,7 @@ void Debug_SetUpFieldMove_Cut(void)
 
     if (CheckObjectGraphicsInFrontOfPlayer(OBJ_EVENT_GFX_CUTTABLE_TREE) == TRUE)
     {
-        gLastFieldPokeMenuOpened = 0;
+        gMonMenuSelection = 0;
         FieldCallback_CutTree();
         return;
     }
@@ -114,7 +114,7 @@ void Debug_SetUpFieldMove_Cut(void)
                 if (MetatileBehavior_IsPokeGrass(metatileBehavior) == TRUE
                  || MetatileBehavior_IsAshGrass(metatileBehavior) == TRUE)
                 {
-                    gLastFieldPokeMenuOpened = 0;
+                    gMonMenuSelection = 0;
                     FieldCallback_CutGrass();
                     return;
                 }
@@ -172,7 +172,7 @@ bool8 SetUpFieldMove_Cut(void)
 static void FieldCallback_CutGrass(void)
 {
     FieldEffectStart(FLDEFF_USE_CUT_ON_GRASS);
-    gFieldEffectArguments[0] = gLastFieldPokeMenuOpened;
+    gFieldEffectArguments[0] = gMonMenuSelection;
 }
 
 bool8 FldEff_UseCutOnGrass(void)
@@ -187,7 +187,7 @@ bool8 FldEff_UseCutOnGrass(void)
 
 static void FieldCallback_CutTree(void)
 {
-    gFieldEffectArguments[0] = gLastFieldPokeMenuOpened;
+    gFieldEffectArguments[0] = gMonMenuSelection;
     ScriptContext_SetupScript(EventScript_UseCut);
 }
 

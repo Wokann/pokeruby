@@ -256,9 +256,9 @@ static bool8 HasPartySlotAlreadyBeenSelected(u8 slot)
 static void sub_81221F8(u8 taskId)
 {
     PrintPartyMenuPromptText(PARTY_MSG_DO_WHAT_WITH_MON, 1);
-    if (GetBattleEntryEligibility(&gPlayerParty[gLastFieldPokeMenuOpened]) == TRUE)
+    if (GetBattleEntryEligibility(&gPlayerParty[gMonMenuSelection]) == TRUE)
     {
-        if (HasPartySlotAlreadyBeenSelected(gLastFieldPokeMenuOpened + 1) == TRUE)
+        if (HasPartySlotAlreadyBeenSelected(gMonMenuSelection + 1) == TRUE)
         {
             gTasks[taskId].data[4] = 1;
             ShowPartyPopupMenu(1, sBattleTowerEntryMenu, sBattleTowerEntryMenuItems, 0);
@@ -284,10 +284,10 @@ void HandleBattleTowerPartyMenu(u8 taskId)
         {
         case A_BUTTON:
             PlaySE(SE_SELECT);
-            gLastFieldPokeMenuOpened = GetCursorSelectionMonId(taskId);
-            if (gLastFieldPokeMenuOpened != PARTY_SIZE)
+            gMonMenuSelection = GetCursorSelectionMonId(taskId);
+            if (gMonMenuSelection != PARTY_SIZE)
             {
-                GetMonNickname(&gPlayerParty[gLastFieldPokeMenuOpened], gStringVar1);
+                GetMonNickname(&gPlayerParty[gMonMenuSelection], gStringVar1);
                 sub_81221F8(taskId);
                 gTasks[taskId].func = sub_812238C;
             }
@@ -295,7 +295,7 @@ void HandleBattleTowerPartyMenu(u8 taskId)
             {
                 gTasks[taskId].func = Task_ValidateChosenHalfParty;
             }
-            sub_808B5B4(taskId);
+            SetTaskToWaitForLinkRecvQueueSpace(taskId);
             break;
         case B_BUTTON:
             PlaySE(SE_SELECT);
@@ -403,7 +403,7 @@ static void sub_8122530(void)
             SetPartyMenuCursorSelection(ePartyMenu2.menuHandlerTaskId, gLastViewedMonIndex);
             ChangeBattleTowerPartyMenuSelection(ePartyMenu2.menuHandlerTaskId, 0);
             GetMonNickname(&gPlayerParty[gLastViewedMonIndex], gStringVar1);
-            gLastFieldPokeMenuOpened = gLastViewedMonIndex;
+            gMonMenuSelection = gLastViewedMonIndex;
             sub_81221F8(ePartyMenu2.menuHandlerTaskId);
             SetMainCallback2(CB2_UpdatePartyMenu);
             break;
@@ -448,8 +448,8 @@ static void CursorCb_Enter(u8 taskId)
     {
         if (gSelectedOrderFromParty[i] == 0)
         {
-            gSelectedOrderFromParty[i] = gLastFieldPokeMenuOpened + 1;
-            DrawMonDescriptorStatus(gLastFieldPokeMenuOpened, i * 14 + 0x1C);
+            gSelectedOrderFromParty[i] = gMonMenuSelection + 1;
+            DrawMonDescriptorStatus(gMonMenuSelection, i * 14 + 0x1C);
             if (i == ARRAY_COUNT(gSelectedOrderFromParty) - 1)
                 SelectBattleTowerOKButton(taskId);
             BattleTowerEntryMenuCallback_Exit(taskId);
@@ -483,7 +483,7 @@ static void CursorCb_NoEntry(u8 taskId)
 
     for (i = 0; i < ARRAY_COUNT(gSelectedOrderFromParty); i++)
     {
-        if (gSelectedOrderFromParty[i] == gLastFieldPokeMenuOpened + 1)
+        if (gSelectedOrderFromParty[i] == gMonMenuSelection + 1)
         {
             gSelectedOrderFromParty[i] = 0;
             switch (i)
@@ -501,7 +501,7 @@ static void CursorCb_NoEntry(u8 taskId)
             break;  // exit loop
         }
     }
-    DrawMonDescriptorStatus(gLastFieldPokeMenuOpened, 0x70);
+    DrawMonDescriptorStatus(gMonMenuSelection, 0x70);
     if (gSelectedOrderFromParty[0] != 0)
         DrawMonDescriptorStatus(gSelectedOrderFromParty[0] - 1, 0x1C);
     if (gSelectedOrderFromParty[1] != 0)
@@ -791,7 +791,7 @@ static const struct PartyPopupMenu sDaycareStorageMenus[] =
 
 static void sub_8122D94(u8 taskId)
 {
-    if (!GetMonData(&gPlayerParty[gLastFieldPokeMenuOpened], MON_DATA_IS_EGG))
+    if (!GetMonData(&gPlayerParty[gMonMenuSelection], MON_DATA_IS_EGG))
     {
         gTasks[taskId].data[4] = 0;
         ShowPartyPopupMenu(0, sDaycareStorageMenus, sDaycareStorageMenuItems, 0);
@@ -811,14 +811,14 @@ void HandleDaycarePartyMenu(u8 taskId)
         {
         case A_BUTTON:
             PlaySE(SE_SELECT);
-            gLastFieldPokeMenuOpened = GetCursorSelectionMonId(taskId);
-            GetMonNickname(&gPlayerParty[gLastFieldPokeMenuOpened], gStringVar1);
+            gMonMenuSelection = GetCursorSelectionMonId(taskId);
+            GetMonNickname(&gPlayerParty[gMonMenuSelection], gStringVar1);
             sub_8122D94(taskId);
             gTasks[taskId].func = Task_DaycareStorageMenu8122EAC;
             break;
         case B_BUTTON:
             PlaySE(SE_SELECT);
-            gLastFieldPokeMenuOpened = PARTY_NOTHING_CHOSEN;
+            gMonMenuSelection = PARTY_NOTHING_CHOSEN;
             gSpecialVar_0x8004 = PARTY_NOTHING_CHOSEN;
             sub_8123138(taskId);
             break;
@@ -871,7 +871,7 @@ static void Task_DaycareStorageMenu8122EAC(u8 taskId)
 
 static void CursorCb_Store(u8 taskId)
 {
-    gSpecialVar_0x8004 = gLastFieldPokeMenuOpened;
+    gSpecialVar_0x8004 = gMonMenuSelection;
     sub_8123138(taskId);
 }
 
@@ -884,7 +884,7 @@ static void sub_8122F90(void)
             SetPartyMenuCursorSelection(ePartyMenu2.menuHandlerTaskId, gLastViewedMonIndex);
             ChangePartyMenuSelection(ePartyMenu2.menuHandlerTaskId, 0);
             GetMonNickname(&gPlayerParty[gLastViewedMonIndex], gStringVar1);
-            gLastFieldPokeMenuOpened = gLastViewedMonIndex;
+            gMonMenuSelection = gLastViewedMonIndex;
             sub_8122D94(ePartyMenu2.menuHandlerTaskId);
             SetMainCallback2(CB2_UpdatePartyMenu);
             break;

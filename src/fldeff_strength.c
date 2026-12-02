@@ -24,13 +24,13 @@ void debug_sub_8130318(void)
 {
     if (ShouldDoBrailleStrengthEffect())
     {
-        gLastFieldPokeMenuOpened = 0;
+        gMonMenuSelection = 0;
         gSpecialVar_Result = 0;
         sub_811AA38();
     }
     else if (CheckObjectGraphicsInFrontOfPlayer(OBJ_EVENT_GFX_PUSHABLE_BOULDER) == TRUE)
     {
-        gLastFieldPokeMenuOpened = 0;
+        gMonMenuSelection = 0;
         gSpecialVar_Result = 0;
         FieldCallback_Strength();
     }
@@ -45,7 +45,7 @@ bool8 SetUpFieldMove_Strength(void)
 {
     if (ShouldDoBrailleStrengthEffect())
     {
-        gSpecialVar_Result = gLastFieldPokeMenuOpened;
+        gSpecialVar_Result = gMonMenuSelection;
         gFieldCallback = FieldCallback_PrepareFadeInFromMenu;
         gPostMenuFieldCallback = sub_811AA38;
     }
@@ -53,7 +53,7 @@ bool8 SetUpFieldMove_Strength(void)
     {
         if (CheckObjectGraphicsInFrontOfPlayer(OBJ_EVENT_GFX_PUSHABLE_BOULDER) != TRUE)
             return FALSE;
-        gSpecialVar_Result = gLastFieldPokeMenuOpened;
+        gSpecialVar_Result = gMonMenuSelection;
         gFieldCallback = FieldCallback_PrepareFadeInFromMenu;
         gPostMenuFieldCallback = FieldCallback_Strength;
     }
@@ -63,13 +63,13 @@ bool8 SetUpFieldMove_Strength(void)
 
 static void FieldCallback_Strength(void)
 {
-    gFieldEffectArguments[0] = gLastFieldPokeMenuOpened;
+    gFieldEffectArguments[0] = gMonMenuSelection;
     ScriptContext_SetupScript(EventScript_UseStrength);
 }
 
 static void sub_811AA38(void)
 {
-    gFieldEffectArguments[0] = gLastFieldPokeMenuOpened;
+    gFieldEffectArguments[0] = gMonMenuSelection;
     FieldEffectStart(FLDEFF_USE_STRENGTH);
 }
 

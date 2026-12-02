@@ -118,7 +118,7 @@ void debug_sub_8120968(void)
 {
     if (CheckObjectGraphicsInFrontOfPlayer(OBJ_EVENT_GFX_BREAKABLE_ROCK) == TRUE)
     {
-        gLastFieldPokeMenuOpened = 0;
+        gMonMenuSelection = 0;
         FieldCallback_RockSmash();
     }
     else
@@ -144,7 +144,7 @@ bool8 SetUpFieldMove_RockSmash(void)
 
 static void FieldCallback_RockSmash(void)
 {
-    gFieldEffectArguments[0] = gLastFieldPokeMenuOpened;
+    gFieldEffectArguments[0] = gMonMenuSelection;
     ScriptContext_SetupScript(EventScript_UseRockSmash);
 }
 

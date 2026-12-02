@@ -95,7 +95,7 @@ bool8 SetUpFieldMove_Flash(void)
 static void FieldCallback_Flash(void)
 {
     u8 taskId = CreateFieldMoveTask();
-    gFieldEffectArguments[0] = gLastFieldPokeMenuOpened;
+    gFieldEffectArguments[0] = gMonMenuSelection;
     gTasks[taskId].data[8] = HIHALF((uintptr_t)FldEff_UseFlash);
     gTasks[taskId].data[9] = LOHALF((uintptr_t)FldEff_UseFlash);
 }

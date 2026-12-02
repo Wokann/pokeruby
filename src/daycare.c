@@ -147,7 +147,7 @@ static void StorePokemonInDaycare(struct Pokemon * mon, struct DayCare * daycare
 
 void StoreSelectedPokemonInDaycare(void)
 {
-    StorePokemonInDaycare(&gPlayerParty[gLastFieldPokeMenuOpened], &gSaveBlock1.daycare);
+    StorePokemonInDaycare(&gPlayerParty[gMonMenuSelection], &gSaveBlock1.daycare);
 }
 
 // Shifts the second daycare pokemon slot into the first slot.
@@ -812,8 +812,8 @@ static void _GetDaycareMonNicknames(struct DayCare *daycare)
 
 u16 GetSelectedMonNicknameAndSpecies(void)
 {
-    GetBoxMonNickname(&gPlayerParty[gLastFieldPokeMenuOpened].box, gStringVar1);
-    return GetBoxMonData(&gPlayerParty[gLastFieldPokeMenuOpened].box, MON_DATA_SPECIES);
+    GetBoxMonNickname(&gPlayerParty[gMonMenuSelection].box, gStringVar1);
+    return GetBoxMonData(&gPlayerParty[gMonMenuSelection].box, MON_DATA_SPECIES);
 }
 
 void GetDaycareMonNicknames(void)
@@ -1053,7 +1053,7 @@ static void Task_HandleDaycareLevelMenuInput(u8 taskId)
     {
         Menu_DestroyCursor();
         PlaySE(SE_SELECT);
-        gLastFieldPokeMenuOpened = gSpecialVar_Result = gTasks[taskId].tCursorPos;
+        gMonMenuSelection = gSpecialVar_Result = gTasks[taskId].tCursorPos;
         DestroyTask(taskId);
         Menu_EraseWindowRect(15, 6, 29, 13);
         ScriptContext_Enable();
@@ -1061,7 +1061,7 @@ static void Task_HandleDaycareLevelMenuInput(u8 taskId)
     else if (JOY_NEW(B_BUTTON))
     {
         Menu_DestroyCursor();
-        gLastFieldPokeMenuOpened = gSpecialVar_Result = DAYCARE_EXITED_LEVEL_MENU;
+        gMonMenuSelection = gSpecialVar_Result = DAYCARE_EXITED_LEVEL_MENU;
         DestroyTask(taskId);
         Menu_EraseWindowRect(15, 6, 29, 13);
         ScriptContext_Enable();

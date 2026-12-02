@@ -123,7 +123,7 @@ EWRAM_DATA u8 gPartyMenuType = PARTY_LAYOUT_SINGLE;
 
 static void GetMedicineItemEffectMessage(u16);
 
-extern u8 gLastFieldPokeMenuOpened;
+extern u8 gMonMenuSelection;
 
 extern u16 gUnknown_08E9A300[];
 extern struct Coords8 const sPartyMenuMonTextTileCoords[12][PARTY_SIZE];
@@ -2514,7 +2514,7 @@ void ShowPartyPopupMenu(u8 menuIndex, const struct PartyPopupMenu *menu, const s
     u8 top;
 
     SetPartyPopupMenuOffsets(menuIndex, &left, &top, menu);
-    sub_8089C50(left, top, menu[menuIndex].width, menu[menuIndex].numChoices, menuActions, menu[menuIndex].items);
+    DrawPartyPopupMenu(left, top, menu[menuIndex].width, menu[menuIndex].numChoices, menuActions, menu[menuIndex].items);
 
     InitMenu(0, left + 1, top + 1, menu[menuIndex].numChoices, cursorPos, menu[menuIndex].width - 1);
 }
@@ -3041,7 +3041,7 @@ void Task_DisplayPartyMenuForgotMoveMessage(u8 taskId)
         u16 move;
 
         gTasks[taskId].func = TaskDummy;
-        SetPartyMenuItemUseContext(taskId, gSpecialVar_ItemId, sub_808B508);
+        SetPartyMenuItemUseContext(taskId, gSpecialVar_ItemId, Task_ExitPartyMenuToBag);
         moveIndex = GetMoveSlotToReplace();
         move = GetMonData(gPartyMenu.pokemon, MON_DATA_MOVE1 + moveIndex);
         GetMonNickname(gPartyMenu.pokemon, gStringVar1);
@@ -3067,7 +3067,7 @@ void Task_ReturnToPartyMenuAndStopLearningMove(u8 taskId)
     if (!gPaletteFade.active)
     {
         gTasks[taskId].func = TaskDummy;
-        SetPartyMenuItemUseContext(taskId, gSpecialVar_ItemId, sub_808B508);
+        SetPartyMenuItemUseContext(taskId, gSpecialVar_ItemId, Task_ExitPartyMenuToBag);
         StringCopy(gStringVar2, gMoveNames[gPartyMenu.moveToLearn]);
         StringExpandPlaceholders(gStringVar4, gText_StopLearningMove2);
         DisplayPartyMenuMessage(gStringVar4, TRUE);
@@ -3509,7 +3509,7 @@ void Task_SacredAshLoop(u8 taskId)
             RemoveBagItem(gPartyMenu.secondarySelectedIndex, 1);
             gTasks[taskId].func = gPartyMenu.followupCallback;
         }
-        gLastFieldPokeMenuOpened = 0;
+        gMonMenuSelection = 0;
     }
     else
     {
@@ -3604,7 +3604,7 @@ void ReturnToUseOnWhichMon(u8 taskId)
     if (gMain.inBattle)
         gTasks[gPartyMenu.menuTaskId].func = HandleBattlePartyMenu;
     else
-        gTasks[gPartyMenu.menuTaskId].func = sub_808B0C0;
+        gTasks[gPartyMenu.menuTaskId].func = Task_HandlePartyMenuItemUseInput;
     PrintPartyMenuPromptText(PARTY_MSG_USE_ON_WHICH_MON, 0);
     DestroyTask(taskId);
 }

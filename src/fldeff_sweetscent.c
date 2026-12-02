@@ -31,7 +31,7 @@ bool8 SetUpFieldMove_SweetScent(void)
 static void FieldCallback_SweetScent(void)
 {
     FieldEffectStart(FLDEFF_SWEET_SCENT);
-    gFieldEffectArguments[0] = gLastFieldPokeMenuOpened;
+    gFieldEffectArguments[0] = gMonMenuSelection;
 }
 
 bool8 FldEff_SweetScent(void)

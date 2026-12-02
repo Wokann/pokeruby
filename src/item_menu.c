@@ -1605,7 +1605,7 @@ static void Task_BagMenu_HandleInput(u8 taskId)
     {
         if (sub_80A4F74(taskId) == TRUE)
         {
-            sub_808B5B4(taskId);
+            SetTaskToWaitForLinkRecvQueueSpace(taskId);
             return;
         }
 
@@ -1620,7 +1620,7 @@ static void Task_BagMenu_HandleInput(u8 taskId)
                     PlaySE(SE_SELECT);
                     StartItemSwap(taskId);
                 }
-                sub_808B5B4(taskId);
+                SetTaskToWaitForLinkRecvQueueSpace(taskId);
             }
             else
             {
@@ -1633,7 +1633,7 @@ static void Task_BagMenu_HandleInput(u8 taskId)
                 {
                     CancelItemSwap(taskId);
                 }
-                sub_808B5B4(taskId);
+                SetTaskToWaitForLinkRecvQueueSpace(taskId);
             }
             return;
         }
@@ -1651,7 +1651,7 @@ static void Task_BagMenu_HandleInput(u8 taskId)
                 {
                     CancelItemSwap(taskId);
                 }
-                sub_808B5B4(taskId);
+                SetTaskToWaitForLinkRecvQueueSpace(taskId);
             }
             else
             {
@@ -1671,7 +1671,7 @@ static void Task_BagMenu_HandleInput(u8 taskId)
                 {
                     DoItemSwap(taskId);
                 }
-                sub_808B5B4(taskId);
+                SetTaskToWaitForLinkRecvQueueSpace(taskId);
             }
             return;
         }
@@ -1690,7 +1690,7 @@ static void Task_BagMenu_HandleInput(u8 taskId)
             {
                 CancelItemSwap(taskId);
             }
-            sub_808B5B4(taskId);
+            SetTaskToWaitForLinkRecvQueueSpace(taskId);
             return;
         }
     }
@@ -1999,7 +1999,7 @@ static void OnBagClose_Field0(u8 taskId)
 {
     gTasks[taskId].data[8] = (u32)CB2_ReturnToFieldWithOpenMenu >> 16;
     gTasks[taskId].data[9] = (u32)CB2_ReturnToFieldWithOpenMenu;
-    gLastFieldPokeMenuOpened = 0;
+    gMonMenuSelection = 0;
     sub_80A5AE4(taskId);
 }
 
