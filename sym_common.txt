@@ -277,7 +277,7 @@ gWatanabeDebugTrainerAISelectionFlags = .;
 SYMBOL(gRecordStructSize, 4)
 
 // sound_check_menu.c
-SYMBOL(gUnknown_03005D30, 4)
+SYMBOL(gSoundCheckCryPlayer, 4)
 SYMBOL(gSoundTestCryNum, 4)
 
 // tv.c
