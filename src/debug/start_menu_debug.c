@@ -896,7 +896,7 @@ u8 DebugMenu_OpenNohara(void)
 u8 DebugMenu_OpenWatanabe(void)
 {
     CloseMenu();
-    SetMainCallback2(InitWatanabeDebugMenu);
+    SetMainCallback2(CB2_WatanabeDebugSaveGame);
     LockPlayerFieldControls();
     return TRUE;
 }
