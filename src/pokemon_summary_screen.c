@@ -58,12 +58,12 @@ enum
 
 static void SummaryScreen_PrintPokemonInfoLabels(void);
 static void SummaryScreen_PrintPokemonSkillsLabels(void);
-static void sub_809F63C(struct Pokemon *);
-static void sub_809F650(struct Pokemon *);
-static void sub_809F664(struct Pokemon *);
+static void RefreshInfoPage(struct Pokemon *);
+static void RefreshSkillsPage(struct Pokemon *);
+static void RefreshMovesPage(struct Pokemon *);
 static void PrintInfoPageText(struct Pokemon *);
 static void PrintSkillsPageText(struct Pokemon *);
-static void sub_80A015C(struct Pokemon *);
+static void PrintMoveNamesAndPP(struct Pokemon *);
 static void CB2_InitSummaryScreen(void);
 static void Task_SetHandleReplaceMoveInput(u8);
 static void SetDefaultTilemaps(void);
@@ -74,12 +74,12 @@ static bool8 LoadPokemonSummaryScreenGraphics(void);
 static bool8 HasMoreThanOneMove(struct Pokemon *);
 static void PrintSummaryWindowHeaderText(void);
 static void RemoveAndCreateMonMarkingsSprite(struct Pokemon *);
-static void sub_809FE80(void);
-static void sub_80A00A4(void);
-static void sub_80A0390(void);
+static void ClearInfoPageText(void);
+static void ClearSkillsPageText(void);
+static void ClearMoveNamesAndPP(void);
 static u8 CreateMonSprite(struct Pokemon *);
 static void SummaryScreen_PrintColoredIntPixelCoords(s32, u8, u8, u8, u8, u16, s32);
-static void sub_80A0958(struct Pokemon *);
+static void PrintMonSpeciesLevelAndGender(struct Pokemon *);
 static void PokemonSummaryScreen_PrintTrainerMemo(struct Pokemon *, u8, u8);
 static void PokemonSummaryScreen_PrintEggTrainerMemo(struct Pokemon *, u8, u8);
 static void SummaryScreen_PrintColoredTextPixelCoords(const u8 *, u8, u8, u16, s32);
@@ -98,14 +98,14 @@ static void CloseMoveSelectMode(u8);
 static void Task_HandleInput_MovePositionSwitch(u8);
 static void ExitMovePositionSwitchMode(u8, s8);
 static void SetMainMoveSelectorColor(u8);
-static void sub_80A2078(int);
+static void SetSummaryTaskToWaitForLinkRecvQueueSpace(int);
 static void Task_HandleInput_MoveSelect(u8);
 static void Task_HandleInput(u8);
 static void DestroyMoveSelectorSprites(u8);
 static void TilemapFiveMovesDisplay(u8);
 static void CreateMoveSelectorSprites(u8);
 void DrawSummaryScreenNavigationDots(void);
-static void sub_80A00F4(u8);
+static void PrintMoveDetailLabels(u8);
 static void PrintNewMoveDetailsOrCancelText(struct Pokemon *);
 static void HidePageSpecificSprites(void);
 static void Task_SlideAppealJamWindow(u8);
@@ -113,7 +113,7 @@ static void Task_SlidePowerAccWindow(u8);
 static void Task_ChangeSummaryMon(u8);
 static s8 AdvanceMonIndex(s8);
 static s8 AdvanceMultiBattleMonIndex(s8);
-static bool8 sub_809F5F8(void);
+static bool8 RefreshSummaryScreen(void);
 static void CreateCaughtBallSprite(struct Pokemon *);
 static u8 LoadMonGfxAndSprite(struct Pokemon *, u8 *);
 static void DrawPokerusCuredSymbol(struct Pokemon *);
@@ -126,14 +126,14 @@ static void PositionPowerAccSlidingWindow(s8, u8);
 static void SummaryScreen_PrintPokemonInfo(struct Pokemon *);
 static void SummaryScreen_PrintPokemonSkills(struct Pokemon *);
 static void SetSpriteInvisibility(u8, bool8);
-static void KeepMoveSelectorVisible(u8 a);
+static void KeepMoveSelectorVisible(u8 selectorIndex);
 static void SetTypeSpritePosAndPal(u8, u8, u8, u8);
 static u16 GetMonMove(struct Pokemon *, u8);
 static void PrintMovePowerAndAccuracy(u16);
 static void DrawContestMoveHearts(u16);
 static void PrintContestMoveDescription(u16);
-static void sub_80A046C(u16);
-static void sub_80A20A8(u8);
+static void PrintBattleMoveDescription(u16);
+static void Task_SummaryWaitForLinkRecvQueueSpace(u8);
 static void CopyMonToSummaryStruct(struct Pokemon *);
 static void SpriteCB_MoveSelector(struct Sprite *sprite);
 static void SummaryScreen_SpritePlayCry(struct Sprite *);
@@ -146,7 +146,7 @@ static void SummaryScreen_PrintColoredText(const u8 *, u8, u8, u8);
 
 extern u8 AdvanceStorageMonIndex(struct BoxPokemon *, u8, u8, u8);
 
-TaskFunc gUnknown_03005CF0;
+TaskFunc gSavedTaskFuncForLinkRecvQueueSpace;
 
 #define sSpriteIds (&gSharedMem[0x1A000])
 
@@ -177,6 +177,18 @@ static EWRAM_DATA struct Sprite *sMarkingsSprite = NULL;
 #include "data/text/nature_names_de.h"
 #endif
 
+enum
+{
+    PSS_HEADER_TEXT_EMPTY = 0,
+    PSS_HEADER_TEXT_POKEMON_INFO = 1,
+    PSS_HEADER_TEXT_POKEMON_SKILLS = 2,
+    PSS_HEADER_TEXT_BATTLE_MOVES = 3,
+    PSS_HEADER_TEXT_CONTEST_MOVES = 4,
+    PSS_HEADER_TEXT_SWITCH = 5,
+    PSS_HEADER_TEXT_INFO = 6,
+    PSS_HEADER_TEXT_CANCEL = 7,
+};
+
 static const u8 * const sPageHeaderTexts[] = {
     gText_EmptyString,
     gText_PkmnInfo,
@@ -193,7 +205,7 @@ static const union AffineAnimCmd sUnusedSpriteAffineAnim[] = {
     AFFINEANIMCMD_END,
 };
 
-static const union AffineAnimCmd *const sUnsuedSpriteAffineAnimTable[] = {
+static const union AffineAnimCmd *const sUnusedSpriteAffineAnimTable[] = {
     sUnusedSpriteAffineAnim,
 };
 
@@ -534,32 +546,32 @@ extern const u16 gSummaryScreenTextTiles[];
 
 static const u16 sButtons_Gfx[] = INCBIN_U16("graphics/summary_screen/buttons.4bpp");
 
-static const u16 sUnknown_083C157C[] = { RGB(26, 26, 23) };
-static const u16 sUnknown_083C157E[] = { RGB(30, 30, 27) };
+static const u16 sMonPicBackgroundColor_Normal[] = { RGB(26, 26, 23) };
+static const u16 sMonPicBackgroundColor_Shiny[] = { RGB(30, 30, 27) };
 
-static void (*const sUnknown_083C1580[])(void) = {
+static void (*const sPageLabelPrinters[])(void) = {
     SummaryScreen_PrintPokemonInfoLabels,
     SummaryScreen_PrintPokemonSkillsLabels,
 };
 
-static void (*const sUnknown_083C1588[])(struct Pokemon *) = {
-    sub_809F63C,
-    sub_809F650,
-    sub_809F664,
-    sub_809F664,
+static void (*const sPageRefreshFuncs[])(struct Pokemon *) = {
+    RefreshInfoPage,
+    RefreshSkillsPage,
+    RefreshMovesPage,
+    RefreshMovesPage,
 };
 
 static void (*const sTextPrinterFunctions[])(struct Pokemon *) = {
     PrintInfoPageText,
     PrintSkillsPageText,
-    sub_80A015C,
-    sub_80A015C,
+    PrintMoveNamesAndPP,
+    PrintMoveNamesAndPP,
 };
 
 static const u8 sMultiBattleOrder[] = { 0, 2, 3, 1, 4, 5 };
 
-static const u8 sUnknown_083C15AE[] = _("{STR_VAR_1}{CLEAR_TO 64}");
-static const u8 sUnknown_083C15B4[] = _("{STR_VAR_1}{CLEAR_TO 72}");
+static const u8 sText_RibbonCountWithClear[] = _("{STR_VAR_1}{CLEAR_TO 64}");
+static const u8 sText_HeldItemNameWithClear[] = _("{STR_VAR_1}{CLEAR_TO 72}");
 
 struct TextColors {
     u8 id;
@@ -568,15 +580,27 @@ struct TextColors {
     u8 shadow;
 };
 
+enum
+{
+    PSS_TEXT_COLOR_YELLOW = 8,
+    PSS_TEXT_COLOR_BLUE = 9,
+    PSS_TEXT_COLOR_PINK = 10,
+    PSS_TEXT_COLOR_MALE_SYMBOL = 11,
+    PSS_TEXT_COLOR_FEMALE_SYMBOL = 12,
+    PSS_TEXT_COLOR_WHITE = 13,
+    PSS_TEXT_COLOR_RED = 14,
+    PSS_TEXT_COLOR_KEEP_CURRENT = 0xFF,
+};
+
 // The TEXT_COLOR constants don't apply. Refer to the palette for this screen.
 static const struct TextColors sSummaryScreenTextColors[] = {
-    {  9,  1, 0,  2 }, // blue
-    { 10,  3, 0,  4 }, // pink
-    {  8,  5, 0,  6 }, // yellow
-    { 11,  7, 0,  8 }, // blue2
-    { 14,  9, 0, 10 }, // red
-    { 12, 11, 0, 12 }, // pink2
-    { 13, 13, 0, 14 }, // white
+    {  PSS_TEXT_COLOR_BLUE,  1, 0,  2 }, // blue
+    { PSS_TEXT_COLOR_PINK,  3, 0,  4 }, // pink
+    {  PSS_TEXT_COLOR_YELLOW,  5, 0,  6 }, // yellow
+    { PSS_TEXT_COLOR_MALE_SYMBOL,  7, 0,  8 }, // blue2
+    { PSS_TEXT_COLOR_RED,  9, 0, 10 }, // red
+    { PSS_TEXT_COLOR_FEMALE_SYMBOL, 11, 0, 12 }, // pink2
+    { PSS_TEXT_COLOR_WHITE, 13, 0, 14 }, // white
     { -1, 15, 0, 10 }, // black
 };
 
@@ -634,16 +658,16 @@ void ShowPokemonSummaryScreen(struct Pokemon *mons, u8 monIndex, u8 maxMonIndex,
         sMonSummaryScreen.maxPageIndex = PSS_PAGE_CONTEST_MOVES;
         sMonSummaryScreen.unk77 = 0;
         sMonSummaryScreen.unk78 = 0;
-        sMonSummaryScreen.headerTextId = 1;
-        sMonSummaryScreen.headerActionTextId = 7;
+        sMonSummaryScreen.headerTextId = PSS_HEADER_TEXT_POKEMON_INFO;
+        sMonSummaryScreen.headerActionTextId = PSS_HEADER_TEXT_CANCEL;
         break;
     case SUMMARY_MODE_LOCK_MOVES:
         sMonSummaryScreen.minPageIndex = PSS_PAGE_INFO;
         sMonSummaryScreen.maxPageIndex = PSS_PAGE_CONTEST_MOVES;
         sMonSummaryScreen.unk77 = 0;
         sMonSummaryScreen.unk78 = 0;
-        sMonSummaryScreen.headerTextId = 1;
-        sMonSummaryScreen.headerActionTextId = 7;
+        sMonSummaryScreen.headerTextId = PSS_HEADER_TEXT_POKEMON_INFO;
+        sMonSummaryScreen.headerActionTextId = PSS_HEADER_TEXT_CANCEL;
         sMonSummaryScreen.lockMovesFlag = TRUE;
         break;
     case SUMMARY_MODE_SELECT_MOVE:
@@ -651,8 +675,8 @@ void ShowPokemonSummaryScreen(struct Pokemon *mons, u8 monIndex, u8 maxMonIndex,
         sMonSummaryScreen.maxPageIndex = PSS_PAGE_CONTEST_MOVES;
         sMonSummaryScreen.unk77 = 1;
         sMonSummaryScreen.unk78 = 1;
-        sMonSummaryScreen.headerTextId = 3;
-        sMonSummaryScreen.headerActionTextId = 0;
+        sMonSummaryScreen.headerTextId = PSS_HEADER_TEXT_BATTLE_MOVES;
+        sMonSummaryScreen.headerActionTextId = PSS_HEADER_TEXT_EMPTY;
         sMonSummaryScreen.firstMoveIndex = 0;
         break;
     case PSS_MODE_MOVES_ONLY:
@@ -674,7 +698,7 @@ void ShowSelectMovePokemonSummaryScreen(struct Pokemon *mons, u8 monIndex, u8 ma
     sMonSummaryScreen.newMove = newMove;
 }
 
-void sub_809DA1C(void)
+void CreateSummaryScreenInputTask(void)
 {
     switch (sMonSummaryScreen.mode)
     {
@@ -734,7 +758,7 @@ static bool8 LoadGraphics(void)
             gMain.state++;
         break;
     case 8:
-        sub_809DA1C();
+        CreateSummaryScreenInputTask();
         gMain.state++;
         break;
     case 9:
@@ -787,7 +811,7 @@ static bool8 LoadGraphics(void)
         break;
     case 17:
         if (sMonSummaryScreen.currPageIndex <= PSS_PAGE_SKILLS)
-            sUnknown_083C1580[sMonSummaryScreen.currPageIndex]();
+            sPageLabelPrinters[sMonSummaryScreen.currPageIndex]();
         gMain.state++;
         break;
     case 18:
@@ -1192,14 +1216,14 @@ static void SwapBoxMonMoves(void)
     SetBoxMonData(mon, MON_DATA_PP_BONUSES, &ppBonuses);
 }
 
-void sub_809E7F0(u8 taskId)
+void Task_WaitForMoveSwapRefresh(u8 taskId)
 {
-    if (sub_809F5F8())
+    if (RefreshSummaryScreen())
     {
         sMonSummaryScreen.loadGfxState = 0;
         PrintMoveDetails(&sMonSummaryScreen.currentMon, &sMonSummaryScreen.firstMoveIndex);
         gTasks[taskId].func = Task_HandleInput_MoveSelect;
-        sub_80A2078(taskId);
+        SetSummaryTaskToWaitForLinkRecvQueueSpace(taskId);
     }
 }
 
@@ -1223,7 +1247,7 @@ static void ExitMovePositionSwitchMode(u8 taskId, s8 swapMoves)
             CopyMonToSummaryStruct(&sMonSummaryScreen.currentMon);
             sMonSummaryScreen.loadGfxState = 1;
 
-            gTasks[taskId].func = sub_809E7F0;
+            gTasks[taskId].func = Task_WaitForMoveSwapRefresh;
             return;
         }
     }
@@ -1233,27 +1257,29 @@ static void ExitMovePositionSwitchMode(u8 taskId, s8 swapMoves)
     }
 
     gTasks[taskId].func = Task_HandleInput_MoveSelect;
-    sub_80A2078(taskId);
+    SetSummaryTaskToWaitForLinkRecvQueueSpace(taskId);
 }
+
+#define tShowMoveDetailsAfterHmMessage data[13]
 
 static void ChangeSelectedMove(u8 taskId, s8 direction, u8 *moveIndexPtr)
 {
     s8 i;
     s8 newMoveIndex;
-    s8 var;
-    bool8 bln;
+    s8 maxMoveIndex;
+    bool8 shouldPrintMoveDetails;
 
-    bln = TRUE;
+    shouldPrintMoveDetails = TRUE;
     PlaySE(SE_SELECT);
     newMoveIndex = *moveIndexPtr;
-    var = (s8)gTasks[taskId].data[0];
+    maxMoveIndex = (s8)gTasks[taskId].data[0];
     for (i = 0; i < MAX_MON_MOVES; i++)
     {
         newMoveIndex += direction;
-        if (newMoveIndex > var)
+        if (newMoveIndex > maxMoveIndex)
             newMoveIndex = 0;
         else if (newMoveIndex < 0)
-            newMoveIndex = var;
+            newMoveIndex = maxMoveIndex;
 
         if (GetMonMove(&sMonSummaryScreen.currentMon, newMoveIndex) != 0 || newMoveIndex == MAX_MON_MOVES)
             break;
@@ -1262,12 +1288,12 @@ static void ChangeSelectedMove(u8 taskId, s8 direction, u8 *moveIndexPtr)
     if ((*moveIndexPtr == MAX_MON_MOVES
          && newMoveIndex != MAX_MON_MOVES
          && sMonSummaryScreen.newMove == MOVE_NONE)
-         || gTasks[taskId].data[13] == 1)
+         || gTasks[taskId].tShowMoveDetailsAfterHmMessage == 1)
     {
         PositionPowerAccSlidingWindow(2, newMoveIndex);
         PositionAppealJamSlidingWindow(2, newMoveIndex);
-        gTasks[taskId].data[13] = 0;
-        bln = FALSE;
+        gTasks[taskId].tShowMoveDetailsAfterHmMessage = 0;
+        shouldPrintMoveDetails = FALSE;
     }
     if (*moveIndexPtr != MAX_MON_MOVES
         && newMoveIndex == MAX_MON_MOVES
@@ -1284,9 +1310,9 @@ static void ChangeSelectedMove(u8 taskId, s8 direction, u8 *moveIndexPtr)
     else
         KeepMoveSelectorVisible(1);
 
-    if (bln)
+    if (shouldPrintMoveDetails)
         PrintMoveDetails(&sMonSummaryScreen.currentMon, moveIndexPtr);
-    sub_80A2078(taskId);
+    SetSummaryTaskToWaitForLinkRecvQueueSpace(taskId);
 }
 
 static void SwitchToMoveSelection(u8 taskId)
@@ -1299,7 +1325,7 @@ static void SwitchToMoveSelection(u8 taskId)
 
     if (!sMonSummaryScreen.lockMovesFlag)
     {
-        sMonSummaryScreen.headerActionTextId = 5;
+        sMonSummaryScreen.headerActionTextId = PSS_HEADER_TEXT_SWITCH;
         PrintSummaryWindowHeaderText();
     }
 
@@ -1308,7 +1334,7 @@ static void SwitchToMoveSelection(u8 taskId)
     CreateMoveSelectorSprites(SPRITE_ARR_ID_MOVE_SELECTOR1);
 
     gTasks[taskId].func = Task_HandleInput_MoveSelect;
-    sub_80A2078(taskId);
+    SetSummaryTaskToWaitForLinkRecvQueueSpace(taskId);
 }
 
 static void CloseMoveSelectMode(u8 taskId)
@@ -1325,7 +1351,7 @@ static void CloseMoveSelectMode(u8 taskId)
     Menu_EraseWindowRect(15, 12, 28, 13);
     Menu_EraseWindowRect(11, 15, 28, 18);
 
-    sMonSummaryScreen.headerActionTextId = 6;
+    sMonSummaryScreen.headerActionTextId = PSS_HEADER_TEXT_INFO;
     PrintSummaryWindowHeaderText();
 
     gTasks[taskId].func = Task_HandleInput;
@@ -1377,7 +1403,7 @@ static void SetDefaultTilemaps(void)
 
 static void PssScrollLeft(u8 taskId)
 {
-    u8 minus2;
+    u8 moveSelectionModeOffset;
     s16 *taskData = gTasks[taskId].data;
 
     switch (taskData[0])
@@ -1411,9 +1437,9 @@ static void PssScrollLeft(u8 taskId)
     case 1:
         if (sMonSummaryScreen.bgDisplayOrder == 0)
         {
-            int var2 = gBattle_BG1_X - 0x20;
-            gBattle_BG1_X = var2;
-            if (var2 << 16 == 0)
+            int bgX = gBattle_BG1_X - 0x20;
+            gBattle_BG1_X = bgX;
+            if (bgX << 16 == 0)
             {
                 REG_BG1CNT = (REG_BG1CNT & 0xFFFC) + 2;
                 REG_BG2CNT = (REG_BG2CNT & 0xFFFC) + 1;
@@ -1422,9 +1448,9 @@ static void PssScrollLeft(u8 taskId)
         }
         else
         {
-            int var2 = gBattle_BG2_X - 0x20;
-            gBattle_BG2_X = var2;
-            if (var2 << 16 == 0)
+            int bgX = gBattle_BG2_X - 0x20;
+            gBattle_BG2_X = bgX;
+            if (bgX << 16 == 0)
             {
                 REG_BG1CNT = (REG_BG1CNT & 0xFFFC) + 1;
                 REG_BG2CNT = (REG_BG2CNT & 0xFFFC) + 2;
@@ -1433,23 +1459,23 @@ static void PssScrollLeft(u8 taskId)
         }
         break;
     case 2:
-        sMonSummaryScreen.headerTextId = sMonSummaryScreen.currPageIndex + 1;
-        minus2 = sMonSummaryScreen.mode - SUMMARY_MODE_SELECT_MOVE;
-        if (minus2 < 2)
+        sMonSummaryScreen.headerTextId = sMonSummaryScreen.currPageIndex + PSS_HEADER_TEXT_POKEMON_INFO;
+        moveSelectionModeOffset = sMonSummaryScreen.mode - SUMMARY_MODE_SELECT_MOVE;
+        if (moveSelectionModeOffset < 2)
         {
-            sMonSummaryScreen.headerActionTextId = 0;
+            sMonSummaryScreen.headerActionTextId = PSS_HEADER_TEXT_EMPTY;
             PrintNewMoveDetailsOrCancelText(&sMonSummaryScreen.currentMon);
             PrintMoveDetails(&sMonSummaryScreen.currentMon, &sMonSummaryScreen.firstMoveIndex);
-            sub_80A00F4(sMonSummaryScreen.firstMoveIndex);
+            PrintMoveDetailLabels(sMonSummaryScreen.firstMoveIndex);
         }
         else
         {
             if (sMonSummaryScreen.currPageIndex >= PSS_PAGE_BATTLE_MOVES && (!sMonSummaryScreen.lockMovesFlag || sMonSummaryScreen.mode == SUMMARY_MODE_LOCK_MOVES))
-                sMonSummaryScreen.headerActionTextId = 6;
+                sMonSummaryScreen.headerActionTextId = PSS_HEADER_TEXT_INFO;
             else if (sMonSummaryScreen.currPageIndex == PSS_PAGE_INFO)
-                sMonSummaryScreen.headerActionTextId = 7;
+                sMonSummaryScreen.headerActionTextId = PSS_HEADER_TEXT_CANCEL;
             else
-                sMonSummaryScreen.headerActionTextId = 0;
+                sMonSummaryScreen.headerActionTextId = PSS_HEADER_TEXT_EMPTY;
         }
         taskData[0]++;
         break;
@@ -1465,7 +1491,7 @@ static void PssScrollLeft(u8 taskId)
         break;
     case 5:
         if (Overworld_IsRecvQueueAtMax() != TRUE)
-            gTasks[taskId].func = gUnknown_03005CF0;
+            gTasks[taskId].func = gSavedTaskFuncForLinkRecvQueueSpace;
         break;
     }
 }
@@ -1533,22 +1559,22 @@ static void PssScrollRight(u8 taskId)
         }
         break;
     case 3:
-        sMonSummaryScreen.headerTextId = sMonSummaryScreen.currPageIndex + 1;
+        sMonSummaryScreen.headerTextId = sMonSummaryScreen.currPageIndex + PSS_HEADER_TEXT_POKEMON_INFO;
         if (sMonSummaryScreen.mode == SUMMARY_MODE_SELECT_MOVE || sMonSummaryScreen.mode == PSS_MODE_MOVE_DELETER)
         {
-            sMonSummaryScreen.headerActionTextId = 0;
+            sMonSummaryScreen.headerActionTextId = PSS_HEADER_TEXT_EMPTY;
             PrintNewMoveDetailsOrCancelText(&sMonSummaryScreen.currentMon);
             PrintMoveDetails(&sMonSummaryScreen.currentMon, &sMonSummaryScreen.firstMoveIndex);
-            sub_80A00F4(sMonSummaryScreen.firstMoveIndex);
+            PrintMoveDetailLabels(sMonSummaryScreen.firstMoveIndex);
         }
         else
         {
             if (sMonSummaryScreen.currPageIndex >= PSS_PAGE_BATTLE_MOVES && (!sMonSummaryScreen.lockMovesFlag || sMonSummaryScreen.mode == SUMMARY_MODE_LOCK_MOVES))
-                sMonSummaryScreen.headerActionTextId = 6;
+                sMonSummaryScreen.headerActionTextId = PSS_HEADER_TEXT_INFO;
             else if (sMonSummaryScreen.currPageIndex == PSS_PAGE_INFO)
-                sMonSummaryScreen.headerActionTextId = 7;
+                sMonSummaryScreen.headerActionTextId = PSS_HEADER_TEXT_CANCEL;
             else
-                sMonSummaryScreen.headerActionTextId = 0;
+                sMonSummaryScreen.headerActionTextId = PSS_HEADER_TEXT_EMPTY;
         }
         taskData[0]++;
         break;
@@ -1564,7 +1590,7 @@ static void PssScrollRight(u8 taskId)
         break;
     case 6:
         if (Overworld_IsRecvQueueAtMax() != TRUE)
-            gTasks[taskId].func = gUnknown_03005CF0;
+            gTasks[taskId].func = gSavedTaskFuncForLinkRecvQueueSpace;
         break;
     }
 }
@@ -1572,7 +1598,7 @@ static void PssScrollRight(u8 taskId)
 static void ChangePage(u8 taskId, s8 direction)
 {
     sMonSummaryScreen.currPageIndex += direction;
-    gUnknown_03005CF0 = gTasks[taskId].func;
+    gSavedTaskFuncForLinkRecvQueueSpace = gTasks[taskId].func;
     HidePageSpecificSprites();
     gTasks[taskId].data[0] = 0;
 
@@ -1647,7 +1673,7 @@ static void ChangeSummaryPokemon(u8 taskId, s8 delta)
         }
 
         sMonSummaryScreen.curMonIndex = monId;
-        sMonSummaryScreen.unk84 = gTasks[taskId].func;
+        sMonSummaryScreen.savedChangeMonTaskFunc = gTasks[taskId].func;
         gTasks[taskId].func = Task_ChangeSummaryMon;
     }
 }
@@ -1655,7 +1681,7 @@ static void ChangeSummaryPokemon(u8 taskId, s8 delta)
 static s8 AdvanceMonIndex(s8 delta)
 {
     struct Pokemon *mons = sMonSummaryScreen.monList.mons;
-    s8 r6 = 0;
+    s8 indexOffset = 0;
     
     if (sMonSummaryScreen.currPageIndex == PSS_PAGE_INFO)
     {
@@ -1669,11 +1695,11 @@ static s8 AdvanceMonIndex(s8 delta)
     // unlike Emerald, the do while needs to be inversed in order to match
     while (1)
     {
-        r6 += delta;
-        if (sMonSummaryScreen.curMonIndex + r6 < 0 || sMonSummaryScreen.curMonIndex + r6 > sMonSummaryScreen.maxMonIndex)
+        indexOffset += delta;
+        if (sMonSummaryScreen.curMonIndex + indexOffset < 0 || sMonSummaryScreen.curMonIndex + indexOffset > sMonSummaryScreen.maxMonIndex)
             return -1;
-        if (GetMonData(&mons[sMonSummaryScreen.curMonIndex + r6], MON_DATA_IS_EGG) == 0)
-            return sMonSummaryScreen.curMonIndex + r6;
+        if (GetMonData(&mons[sMonSummaryScreen.curMonIndex + indexOffset], MON_DATA_IS_EGG) == 0)
+            return sMonSummaryScreen.curMonIndex + indexOffset;
     }
 }
 
@@ -1687,27 +1713,27 @@ static bool8 IsValidToViewInMulti(struct Pokemon *mon)
     return FALSE;
 }
 
-s8 sub_809F344(u8 partyIndex)
+s8 GetNextMultiBattleMonIndex(u8 orderIndex)
 {
     while (1)
     {
-        partyIndex++;
-        if (partyIndex == PARTY_SIZE)
+        orderIndex++;
+        if (orderIndex == PARTY_SIZE)
             return -1;
-        if (IsValidToViewInMulti(&gPlayerParty[sMultiBattleOrder[partyIndex]]) == TRUE)
-            return sMultiBattleOrder[partyIndex];
+        if (IsValidToViewInMulti(&gPlayerParty[sMultiBattleOrder[orderIndex]]) == TRUE)
+            return sMultiBattleOrder[orderIndex];
     }
 }
 
-s8 sub_809F388(u8 partyIndex)
+s8 GetPreviousMultiBattleMonIndex(u8 orderIndex)
 {
     while (1)
     {
-        if (partyIndex == 0)
+        if (orderIndex == 0)
             return -1;
-        partyIndex--;
-        if (IsValidToViewInMulti(&gPlayerParty[sMultiBattleOrder[partyIndex]]) == TRUE)
-            return sMultiBattleOrder[partyIndex];
+        orderIndex--;
+        if (IsValidToViewInMulti(&gPlayerParty[sMultiBattleOrder[orderIndex]]) == TRUE)
+            return sMultiBattleOrder[orderIndex];
     }
 }
 
@@ -1728,9 +1754,9 @@ static s8 AdvanceMultiBattleMonIndex(s8 delta)
     if ((delta == -1 && arrId == 0) || (delta == 1 && arrId == (PARTY_SIZE - 1)))
         return -1;
     if (delta != 1)
-        return sub_809F388(arrId);
+        return GetPreviousMultiBattleMonIndex(arrId);
     else if (arrId != (PARTY_SIZE - 1))
-        return sub_809F344(arrId);
+        return GetNextMultiBattleMonIndex(arrId);
 
     return -1;
 }
@@ -1783,7 +1809,7 @@ static void Task_ChangeSummaryMon(u8 taskId)
         gMain.state++;
         break;
     case 8:
-        if (sub_809F5F8())
+        if (RefreshSummaryScreen())
         {
             sMonSummaryScreen.loadGfxState = 0;
             gMain.state++;
@@ -1793,13 +1819,13 @@ static void Task_ChangeSummaryMon(u8 taskId)
         if (Overworld_IsRecvQueueAtMax() != TRUE)
         {
             gMain.state = 0;
-            gTasks[taskId].func = sMonSummaryScreen.unk84;
+            gTasks[taskId].func = sMonSummaryScreen.savedChangeMonTaskFunc;
         }
         break;
     }
 }
 
-static bool8 sub_809F5F8(void)
+static bool8 RefreshSummaryScreen(void)
 {
     if (sMonSummaryScreen.loadGfxState == 0)
     {
@@ -1809,27 +1835,27 @@ static bool8 sub_809F5F8(void)
     }
     else
     {
-        sUnknown_083C1588[sMonSummaryScreen.currPageIndex](&sMonSummaryScreen.currentMon);
+        sPageRefreshFuncs[sMonSummaryScreen.currPageIndex](&sMonSummaryScreen.currentMon);
         return TRUE;
     }
 }
 
-static void sub_809F63C(struct Pokemon *mon)
+static void RefreshInfoPage(struct Pokemon *mon)
 {
-    sub_809FE80();
+    ClearInfoPageText();
     SummaryScreen_PrintPokemonInfo(mon);
 }
 
-static void sub_809F650(struct Pokemon *mon)
+static void RefreshSkillsPage(struct Pokemon *mon)
 {
-    sub_80A00A4();
+    ClearSkillsPageText();
     SummaryScreen_PrintPokemonSkills(mon);
 }
 
-static void sub_809F664(struct Pokemon *mon)
+static void RefreshMovesPage(struct Pokemon *mon)
 {
-    sub_80A0390();
-    sub_80A015C(mon);
+    ClearMoveNamesAndPP();
+    PrintMoveNamesAndPP(mon);
 }
 
 static void CopyMonToSummaryStruct(struct Pokemon *mon)
@@ -1926,28 +1952,31 @@ static bool8 CanReplaceMove(u8 taskId)
     return TRUE;
 }
 
+#define tHmMessageFrameCounter data[14]
+#define tMoveIndexBeforeHmMessage data[15]
+
 static void Task_HandleInputCantForgetHMsMoves(u8 taskId)
 {
-    s16 *taskData = gTasks[taskId].data;
+    s16 *data = gTasks[taskId].data;
 
-    if (taskData[14] < 4)
+    if (tHmMessageFrameCounter < 4)
     {
-        taskData[14]++;
+        tHmMessageFrameCounter++;
     }
     else if (JOY_NEW(DPAD_UP))
     {
         gTasks[taskId].func = Task_HandleReplaceMoveInput;
-        taskData[0] = MAX_MON_MOVES;
-        taskData[13] = 1;
-        sMonSummaryScreen.firstMoveIndex = taskData[15];
+        data[0] = MAX_MON_MOVES;
+        tShowMoveDetailsAfterHmMessage = 1;
+        sMonSummaryScreen.firstMoveIndex = tMoveIndexBeforeHmMessage;
         ChangeSelectedMove(taskId, -1, &sMonSummaryScreen.firstMoveIndex);
     }
     else if (JOY_NEW(DPAD_DOWN))
     {
         gTasks[taskId].func = Task_HandleReplaceMoveInput;
-        taskData[0] = MAX_MON_MOVES;
-        taskData[13] = 1;
-        sMonSummaryScreen.firstMoveIndex = taskData[15];
+        data[0] = MAX_MON_MOVES;
+        tShowMoveDetailsAfterHmMessage = 1;
+        sMonSummaryScreen.firstMoveIndex = tMoveIndexBeforeHmMessage;
         ChangeSelectedMove(taskId, 1, &sMonSummaryScreen.firstMoveIndex);
     }
     else if (JOY_NEW(DPAD_LEFT) || GetLRKeysPressed() == MENU_L_PRESSED)
@@ -1960,8 +1989,8 @@ static void Task_HandleInputCantForgetHMsMoves(u8 taskId)
             gTasks[taskId].func = Task_HandleReplaceMoveInput;
 
             SummaryScreenHandleLeftRightInput(taskId, -1);
-            PositionPowerAccSlidingWindow(1, taskData[15]);
-            PositionAppealJamSlidingWindow(1, taskData[15]);
+            PositionPowerAccSlidingWindow(1, tMoveIndexBeforeHmMessage);
+            PositionAppealJamSlidingWindow(1, tMoveIndexBeforeHmMessage);
         }
     }
     else if (JOY_NEW(DPAD_RIGHT) || GetLRKeysPressed() == MENU_R_PRESSED)
@@ -1974,14 +2003,14 @@ static void Task_HandleInputCantForgetHMsMoves(u8 taskId)
             gTasks[taskId].func = Task_HandleReplaceMoveInput;
 
             SummaryScreenHandleLeftRightInput(taskId, 1);
-            PositionPowerAccSlidingWindow(1, taskData[15]);
-            PositionAppealJamSlidingWindow(1, taskData[15]);
+            PositionPowerAccSlidingWindow(1, tMoveIndexBeforeHmMessage);
+            PositionAppealJamSlidingWindow(1, tMoveIndexBeforeHmMessage);
         }
     }
     else if (JOY_NEW(A_BUTTON) || JOY_NEW(B_BUTTON))
     {
-        PositionPowerAccSlidingWindow(2, taskData[15]);
-        PositionAppealJamSlidingWindow(2, taskData[15]);
+        PositionPowerAccSlidingWindow(2, tMoveIndexBeforeHmMessage);
+        PositionAppealJamSlidingWindow(2, tMoveIndexBeforeHmMessage);
 
         gTasks[taskId].func = Task_HandleReplaceMoveInput;
     }
@@ -1989,9 +2018,9 @@ static void Task_HandleInputCantForgetHMsMoves(u8 taskId)
 
 static void ShowCantForgetHMsWindow(u8 taskId, u8 moveIndex)
 {
-    s16 *taskData = gTasks[taskId].data;
-    taskData[14] = 0;
-    taskData[15] = moveIndex;
+    s16 *data = gTasks[taskId].data;
+    tHmMessageFrameCounter = 0;
+    tMoveIndexBeforeHmMessage = moveIndex;
 
     PositionPowerAccSlidingWindow(-2, 4);
     PositionAppealJamSlidingWindow(-2, 4);
@@ -2000,6 +2029,10 @@ static void ShowCantForgetHMsWindow(u8 taskId, u8 moveIndex)
 
     gTasks[taskId].func = Task_HandleInputCantForgetHMsMoves;
 }
+
+#undef tShowMoveDetailsAfterHmMessage
+#undef tHmMessageFrameCounter
+#undef tMoveIndexBeforeHmMessage
 
 u8 GetMoveSlotToReplace(void)
 {
@@ -2022,12 +2055,12 @@ static bool8 SetMonPicBackgroundPalette(struct Pokemon *mon)
 {
     if (!IsMonShiny(mon))
     {
-        LoadPalette(sUnknown_083C157C, 4, 2);
+        LoadPalette(sMonPicBackgroundColor_Normal, 4, 2);
         return FALSE;
     }
     else
     {
-        LoadPalette(sUnknown_083C157E, 4, 2);
+        LoadPalette(sMonPicBackgroundColor_Shiny, 4, 2);
         return TRUE;
     }
 }
@@ -2044,8 +2077,8 @@ static void PrintMonInfo(struct Pokemon *mon)
         Menu_EraseWindowRect(3, 16, 9, 17);
         Menu_EraseWindowRect(0, 12, 11, 15);
         GetMonNickname(mon, gStringVar1);
-        SummaryScreen_PrintColoredText(gStringVar1, 13, 3, 16);
-        LoadPalette(sUnknown_083C157C, 4, 2);
+        SummaryScreen_PrintColoredText(gStringVar1, PSS_TEXT_COLOR_WHITE, 3, 16);
+        LoadPalette(sMonPicBackgroundColor_Normal, 4, 2);
     }
     else
     {
@@ -2056,12 +2089,12 @@ static void PrintMonInfo(struct Pokemon *mon)
             if (!shiny)
             {
                 SummaryScreen_PlaceTextTile_White(2, 1, 2);
-                SummaryScreen_PrintColoredIntPixelCoords(dexNum, 13, 3, STR_CONV_MODE_LEADING_ZEROS, 17, 16, 1);
+                SummaryScreen_PrintColoredIntPixelCoords(dexNum, PSS_TEXT_COLOR_WHITE, 3, STR_CONV_MODE_LEADING_ZEROS, 17, 16, 1);
             }
             else
             {
                 SummaryScreen_PlaceTextTile(2, 8, 1, 2);
-                SummaryScreen_PrintColoredIntPixelCoords(dexNum, 8, 3, STR_CONV_MODE_LEADING_ZEROS, 17, 16, 1);
+                SummaryScreen_PrintColoredIntPixelCoords(dexNum, PSS_TEXT_COLOR_YELLOW, 3, STR_CONV_MODE_LEADING_ZEROS, 17, 16, 1);
             }
         }
         else
@@ -2070,7 +2103,7 @@ static void PrintMonInfo(struct Pokemon *mon)
         }
 
         buffer = gStringVar1;
-        buffer = SummaryScreen_SetTextColor(buffer, 13);
+        buffer = SummaryScreen_SetTextColor(buffer, PSS_TEXT_COLOR_WHITE);
         buffer = GetMonNickname(mon, buffer);
         buffer[0] = EXT_CTRL_CODE_BEGIN;
         buffer[1] = EXT_CTRL_CODE_CLEAR_TO;
@@ -2078,7 +2111,7 @@ static void PrintMonInfo(struct Pokemon *mon)
         buffer[3] = EOS;
         Menu_PrintText(gStringVar1, 1, 12);
 
-        sub_80A0958(mon);
+        PrintMonSpeciesLevelAndGender(mon);
     }
 }
 
@@ -2115,7 +2148,7 @@ static void SummaryScreen_PrintPokemonInfo(struct Pokemon *mon)
     if (GetMonData(mon, MON_DATA_IS_EGG))
     {
         buffer = gStringVar1;
-        buffer = SummaryScreen_SetTextColor(buffer, 13);
+        buffer = SummaryScreen_SetTextColor(buffer, PSS_TEXT_COLOR_WHITE);
         buffer = StringCopy(buffer, gText_OTSlash);
         buffer = StringCopy(buffer, gText_FiveMarks);
         buffer[0] = EXT_CTRL_CODE_BEGIN;
@@ -2124,7 +2157,7 @@ static void SummaryScreen_PrintPokemonInfo(struct Pokemon *mon)
         buffer[3] = EOS;
         Menu_PrintText(gStringVar1, 11, 4);
 
-        SummaryScreen_PrintColoredTextPixelCoords(gText_FiveMarks, 13, 193, 32, 1);
+        SummaryScreen_PrintColoredTextPixelCoords(gText_FiveMarks, PSS_TEXT_COLOR_WHITE, 193, 32, 1);
         SetTypeSpritePosAndPal(TYPE_MYSTERY, 120, 48, 0);
 
         friendship = GetMonData(mon, MON_DATA_FRIENDSHIP);
@@ -2146,13 +2179,13 @@ static void SummaryScreen_PrintPokemonInfo(struct Pokemon *mon)
         ConvertInternationalString(gStringVar2, language);
 
         buffer = gStringVar1;
-        buffer = SummaryScreen_SetTextColor(buffer, 13);
+        buffer = SummaryScreen_SetTextColor(buffer, PSS_TEXT_COLOR_WHITE);
         buffer = StringCopy(buffer, gText_OTSlash);
 
         if (GetMonData(mon, MON_DATA_OT_GENDER) == MALE)
-            buffer = SummaryScreen_SetTextColor(buffer, 9);
+            buffer = SummaryScreen_SetTextColor(buffer, PSS_TEXT_COLOR_BLUE);
         else
-            buffer = SummaryScreen_SetTextColor(buffer, 10);
+            buffer = SummaryScreen_SetTextColor(buffer, PSS_TEXT_COLOR_PINK);
 
         buffer = StringCopy(buffer, gStringVar2);
         buffer[0] = EXT_CTRL_CODE_BEGIN;
@@ -2161,7 +2194,7 @@ static void SummaryScreen_PrintPokemonInfo(struct Pokemon *mon)
         buffer[3] = EOS;
         Menu_PrintText(gStringVar1, 11, 4);
 
-        SummaryScreen_PrintColoredIntPixelCoords(GetMonData(mon, MON_DATA_OT_ID) & 0xFFFF, 13, 5, STR_CONV_MODE_LEADING_ZEROS, 193, 32, 1);
+        SummaryScreen_PrintColoredIntPixelCoords(GetMonData(mon, MON_DATA_OT_ID) & 0xFFFF, PSS_TEXT_COLOR_WHITE, 5, STR_CONV_MODE_LEADING_ZEROS, 193, 32, 1);
 
         species = GetMonData(mon, MON_DATA_SPECIES);
         SetTypeSpritePosAndPal(gSpeciesInfo[species].types[0], 120, 48, 0);
@@ -2169,7 +2202,7 @@ static void SummaryScreen_PrintPokemonInfo(struct Pokemon *mon)
             SetTypeSpritePosAndPal(gSpeciesInfo[species].types[1], 160, 48, 1);
 
         ability = GetAbilityBySpecies(GetMonData(mon, MON_DATA_SPECIES), GetMonData(mon, MON_DATA_ABILITY_NUM));
-        SummaryScreen_PrintColoredText(gAbilityNames[ability], 13, 11, 9);
+        SummaryScreen_PrintColoredText(gAbilityNames[ability], PSS_TEXT_COLOR_WHITE, 11, 9);
         Menu_PrintText(gAbilityDescriptionPointers[ability], 11, 11);
 
         PokemonSummaryScreen_PrintTrainerMemo(mon, 11, 14);
@@ -2182,7 +2215,7 @@ static void PrintInfoPageText(struct Pokemon *mon)
     SummaryScreen_PrintPokemonInfo(mon);
 }
 
-static void sub_809FE80(void)
+static void ClearInfoPageText(void)
 {
     Menu_EraseWindowRect(14, 4, 18, 5);
     Menu_EraseWindowRect(25, 4, 30, 5);
@@ -2192,16 +2225,16 @@ static void sub_809FE80(void)
 
 static void SummaryScreen_PrintPokemonSkillsLabels(void)
 {
-    SummaryScreen_PrintColoredText(gText_ExpPoints, 13, 11, 14);
-    SummaryScreen_PrintColoredText(gText_NextLv, 13, 11, 16);
+    SummaryScreen_PrintColoredText(gText_ExpPoints, PSS_TEXT_COLOR_WHITE, 11, 14);
+    SummaryScreen_PrintColoredText(gText_NextLv, PSS_TEXT_COLOR_WHITE, 11, 16);
     Menu_PrintText(gOtherText_Terminator18, 21, 16);
 
-    SummaryScreen_PrintColoredTextCentered(gText_HP4, 13, 11, 7, 42);
-    SummaryScreen_PrintColoredTextCentered(gText_Attack3, 13, 11, 9, 42);
-    SummaryScreen_PrintColoredTextCentered(gText_Defense3, 13, 11, 11, 42);
-    SummaryScreen_PrintColoredTextCentered(gText_SpAtk4, 13, 22, 7, 36);
-    SummaryScreen_PrintColoredTextCentered(gText_SpDef4, 13, 22, 9, 36);
-    SummaryScreen_PrintColoredTextCentered(gText_Speed2, 13, 22, 11, 36);
+    SummaryScreen_PrintColoredTextCentered(gText_HP4, PSS_TEXT_COLOR_WHITE, 11, 7, 42);
+    SummaryScreen_PrintColoredTextCentered(gText_Attack3, PSS_TEXT_COLOR_WHITE, 11, 9, 42);
+    SummaryScreen_PrintColoredTextCentered(gText_Defense3, PSS_TEXT_COLOR_WHITE, 11, 11, 42);
+    SummaryScreen_PrintColoredTextCentered(gText_SpAtk4, PSS_TEXT_COLOR_WHITE, 22, 7, 36);
+    SummaryScreen_PrintColoredTextCentered(gText_SpDef4, PSS_TEXT_COLOR_WHITE, 22, 9, 36);
+    SummaryScreen_PrintColoredTextCentered(gText_Speed2, PSS_TEXT_COLOR_WHITE, 22, 11, 36);
 }
 
 static void SummaryScreen_PrintPokemonSkills(struct Pokemon *mon)
@@ -2251,7 +2284,7 @@ static void PrintSkillsPageText(struct Pokemon *mon)
     SummaryScreen_PrintPokemonSkills(mon);
 }
 
-static void sub_80A00A4(void)
+static void ClearSkillsPageText(void)
 {
     Menu_EraseWindowRect(11, 4, 19, 5);
     Menu_EraseWindowRect(16, 7, 21, 8);
@@ -2261,24 +2294,24 @@ static void sub_80A00A4(void)
     Menu_EraseWindowRect(23, 16, 28, 17);
 }
 
-static void sub_80A00F4(u8 a)
+static void PrintMoveDetailLabels(u8 moveIndex)
 {
-    if (sMonSummaryScreen.newMove != MOVE_NONE || a != MAX_MON_MOVES)
+    if (sMonSummaryScreen.newMove != MOVE_NONE || moveIndex != MAX_MON_MOVES)
     {
         if (sMonSummaryScreen.currPageIndex == PSS_PAGE_BATTLE_MOVES)
         {
-            SummaryScreen_PrintColoredText(gText_Power, 13, 1, 15);
-            SummaryScreen_PrintColoredText(gText_Accuracy2, 13, 1, 17);
+            SummaryScreen_PrintColoredText(gText_Power, PSS_TEXT_COLOR_WHITE, 1, 15);
+            SummaryScreen_PrintColoredText(gText_Accuracy2, PSS_TEXT_COLOR_WHITE, 1, 17);
         }
         else
         {
-            SummaryScreen_PrintColoredText(gText_Appeal, 13, 1, 15);
-            SummaryScreen_PrintColoredText(gText_Jam, 13, 1, 17);
+            SummaryScreen_PrintColoredText(gText_Appeal, PSS_TEXT_COLOR_WHITE, 1, 15);
+            SummaryScreen_PrintColoredText(gText_Jam, PSS_TEXT_COLOR_WHITE, 1, 17);
         }
     }
 }
 
-static void sub_80A015C(struct Pokemon *mon)
+static void PrintMoveNamesAndPP(struct Pokemon *mon)
 {
     u8 i;
     u16 move;
@@ -2295,7 +2328,7 @@ static void sub_80A015C(struct Pokemon *mon)
         if (move == MOVE_NONE)
         {
             SetSpriteInvisibility(i, TRUE);
-            SummaryScreen_PrintColoredText(gText_OneDash, 13, 15, (2 * i) + 4);
+            SummaryScreen_PrintColoredText(gText_OneDash, PSS_TEXT_COLOR_WHITE, 15, (2 * i) + 4);
             Menu_PrintText(gText_TwoDashes, 26, (2 * i) + 4);
         }
         else
@@ -2305,7 +2338,7 @@ static void sub_80A015C(struct Pokemon *mon)
             else
                 SetTypeSpritePosAndPal(gContestMoves[move].contestCategory + NUMBER_OF_MON_TYPES, 87, ((2 * i) + 4) * 8, i);
 
-            SummaryScreen_PrintColoredText(gMoveNames[move], 13, 15, (2 * i) + 4);
+            SummaryScreen_PrintColoredText(gMoveNames[move], PSS_TEXT_COLOR_WHITE, 15, (2 * i) + 4);
             SummaryScreen_PlaceTextTile_White(1, 24, (2 * i) + 4);
 
             ppBonuses = GetMonData(mon, MON_DATA_PP_BONUSES);
@@ -2328,7 +2361,7 @@ static void PrintNewMoveDetailsOrCancelText(struct Pokemon *mon)
 
     if (sMonSummaryScreen.newMove == MOVE_NONE)
     {
-        SummaryScreen_PrintColoredText(gText_Cancel2, 13, 15, 12);
+        SummaryScreen_PrintColoredText(gText_Cancel2, PSS_TEXT_COLOR_WHITE, 15, 12);
         return;
     }
 
@@ -2340,9 +2373,9 @@ static void PrintNewMoveDetailsOrCancelText(struct Pokemon *mon)
         SetTypeSpritePosAndPal(gContestMoves[move].contestCategory + NUMBER_OF_MON_TYPES, 87, 96, MAX_MON_MOVES);
 
     if (sMonSummaryScreen.currPageIndex == PSS_PAGE_BATTLE_MOVES)
-        SummaryScreen_PrintColoredText(gMoveNames[move], 10, 15, 12);
+        SummaryScreen_PrintColoredText(gMoveNames[move], PSS_TEXT_COLOR_PINK, 15, 12);
     else
-        SummaryScreen_PrintColoredText(gMoveNames[move], 9, 15, 12);
+        SummaryScreen_PrintColoredText(gMoveNames[move], PSS_TEXT_COLOR_BLUE, 15, 12);
 
     SummaryScreen_PlaceTextTile_White(1, 24, 12);
 
@@ -2354,7 +2387,7 @@ static void PrintNewMoveDetailsOrCancelText(struct Pokemon *mon)
     Menu_PrintText(gStringVar1, 25, 12);
 }
 
-static void sub_80A0390(void)
+static void ClearMoveNamesAndPP(void)
 {
     u8 i;
 
@@ -2362,7 +2395,7 @@ static void sub_80A0390(void)
         Menu_EraseWindowRect(15, (i * 2) + 4, 28, (i * 2) + 5);
 }
 
-u16 sub_80A03BC(struct Pokemon *mon, u8 selectedMoveIndex)
+u16 GetSummarySelectedMoveId(struct Pokemon *mon, u8 selectedMoveIndex)
 {
     u16 move;
 
@@ -2375,20 +2408,20 @@ u16 sub_80A03BC(struct Pokemon *mon, u8 selectedMoveIndex)
         if (sMonSummaryScreen.newMove != MOVE_NONE)
             move = sMonSummaryScreen.newMove;
         else
-            move = 0xFFFF;
+            move = MOVE_UNAVAILABLE;
     }
 
     return move;
 }
 
-void sub_80A03F0(struct Pokemon *mon, u8 *selectedMoveIndex)
+void PrintSelectedMoveStats(struct Pokemon *mon, u8 *selectedMoveIndex)
 {
-    u16 move = sub_80A03BC(mon, *selectedMoveIndex);
+    u16 move = GetSummarySelectedMoveId(mon, *selectedMoveIndex);
 
     if (sMonSummaryScreen.currPageIndex == PSS_PAGE_BATTLE_MOVES)
     {
         PrintMovePowerAndAccuracy(move);
-        DrawContestMoveHearts(0xFFFF);
+        DrawContestMoveHearts(MOVE_UNAVAILABLE);
     }
     else
     {
@@ -2398,26 +2431,26 @@ void sub_80A03F0(struct Pokemon *mon, u8 *selectedMoveIndex)
 
 static void PrintMoveDetails(struct Pokemon *mon, u8 *selectedMoveIndex)
 {
-    u16 move = sub_80A03BC(mon, *selectedMoveIndex);
+    u16 move = GetSummarySelectedMoveId(mon, *selectedMoveIndex);
     Menu_EraseWindowRect(11, 15, 28, 18);
 
     if (sMonSummaryScreen.currPageIndex == PSS_PAGE_BATTLE_MOVES)
-        sub_80A046C(move);
+        PrintBattleMoveDescription(move);
     else
         PrintContestMoveDescription(move);
 
-    sub_80A03F0(mon, selectedMoveIndex);
+    PrintSelectedMoveStats(mon, selectedMoveIndex);
 }
 
-static void sub_80A046C(u16 move)
+static void PrintBattleMoveDescription(u16 move)
 {
-    if (move != 0xFFFF)
+    if (move != MOVE_UNAVAILABLE)
         Menu_PrintText(gMoveDescriptionPointers[move - 1], 11, 15);
 }
 
 static void PrintContestMoveDescription(u16 move)
 {
-    if (move != 0xFFFF)
+    if (move != MOVE_UNAVAILABLE)
         Menu_PrintText(gContestEffectDescriptionPointers[gContestMoves[move].effect], 11, 15);
 }
 
@@ -2425,7 +2458,7 @@ static void PrintMovePowerAndAccuracy(u16 move)
 {
     u8 *buffer;
 
-    if (move != 0xFFFF)
+    if (move != MOVE_UNAVAILABLE)
     {
         if (gBattleMoves[move].power <= 1)
         {
@@ -2464,7 +2497,7 @@ static void DrawContestMoveHearts(u16 move)
 
     // The function didn't change much between Ruby and Emerald, but unlike
     // Emerald, shifts are oddly an absolute requirement to match.
-    if (move != 0xFFFF)
+    if (move != MOVE_UNAVAILABLE)
     {
         effectValue = gContestEffects[gContestMoves[move].effect].appeal;
         if (effectValue != 0xFF)
@@ -2482,7 +2515,7 @@ static void DrawContestMoveHearts(u16 move)
         }
     }
 
-    if (move != 0xFFFF)
+    if (move != MOVE_UNAVAILABLE)
     {
         effectValue = gContestEffects[gContestMoves[move].effect].jam;
         if (effectValue != 0xFF)
@@ -2574,13 +2607,13 @@ static void PokemonSummaryScreen_PrintTrainerMemo(struct Pokemon *mon, u8 left, 
     u8 nature = GetNature(mon);
 
 #if ENGLISH
-    ptr = SummaryScreen_CopyColoredString(ptr, gNatureNamePointers[nature], 14);
+    ptr = SummaryScreen_CopyColoredString(ptr, gNatureNamePointers[nature], PSS_TEXT_COLOR_RED);
     if (nature != NATURE_BOLD && nature != NATURE_GENTLE)
         ptr = StringCopy(ptr, gOtherText_Terminator4);
     ptr = StringCopy(ptr, gOtherText_Nature);
 #elif GERMAN
     ptr = StringCopy(gStringVar4, gOtherText_Nature);
-    ptr = SummaryScreen_CopyColoredString(ptr, gNatureNamePointers[nature], 14);
+    ptr = SummaryScreen_CopyColoredString(ptr, gNatureNamePointers[nature], PSS_TEXT_COLOR_RED);
     ptr = StringCopy(ptr, gOtherText_Terminator4);
 #endif
 
@@ -2595,7 +2628,7 @@ static void PokemonSummaryScreen_PrintTrainerMemo(struct Pokemon *mon, u8 left, 
             ptr++;
 
             CopyLocationName(gStringVar1, locationMet);
-            ptr = SummaryScreen_CopyColoredString(ptr, gStringVar1, 14);
+            ptr = SummaryScreen_CopyColoredString(ptr, gStringVar1, PSS_TEXT_COLOR_RED);
             StringCopy(ptr, gOtherText_Egg2);
         }
         else if (locationMet >= 88)
@@ -2614,7 +2647,7 @@ static void PokemonSummaryScreen_PrintTrainerMemo(struct Pokemon *mon, u8 left, 
             ptr++;
 
             CopyLocationName(gStringVar1, locationMet);
-            ptr = SummaryScreen_CopyColoredString(ptr, gStringVar1, 14);
+            ptr = SummaryScreen_CopyColoredString(ptr, gStringVar1, PSS_TEXT_COLOR_RED);
             StringCopy(ptr, gOtherText_Met);
         }
     }
@@ -2658,7 +2691,7 @@ static void PokemonSummaryScreen_PrintTrainerMemo(struct Pokemon *mon, u8 left, 
                 ptr++;
 
                 CopyLocationName(gStringVar1, locationMet);
-                ptr = SummaryScreen_CopyColoredString(ptr, gStringVar1, 14);
+                ptr = SummaryScreen_CopyColoredString(ptr, gStringVar1, PSS_TEXT_COLOR_RED);
                 StringCopy(ptr, gOtherText_Met2);
             }
         }
@@ -2667,7 +2700,7 @@ static void PokemonSummaryScreen_PrintTrainerMemo(struct Pokemon *mon, u8 left, 
     Menu_PrintText(gStringVar4, left++, top++);
 }
 
-static void sub_80A0958(struct Pokemon *mon)
+static void PrintMonSpeciesLevelAndGender(struct Pokemon *mon)
 {
     u16 species;
     u8 *buffer;
@@ -2676,7 +2709,7 @@ static void sub_80A0958(struct Pokemon *mon)
     species = GetMonData(mon, MON_DATA_SPECIES);
 
     buffer = gStringVar1;
-    buffer = SummaryScreen_SetTextColor(buffer, 13);
+    buffer = SummaryScreen_SetTextColor(buffer, PSS_TEXT_COLOR_WHITE);
     buffer[0] = EXT_CTRL_CODE_BEGIN;
     buffer[1] = EXT_CTRL_CODE_CLEAR;
     buffer[2] = 0x7;
@@ -2694,7 +2727,7 @@ static void sub_80A0958(struct Pokemon *mon)
 
     level = GetMonData(mon, MON_DATA_LEVEL);
 
-    buffer = SummaryScreen_SetTextColor(gStringVar1, 13);
+    buffer = SummaryScreen_SetTextColor(gStringVar1, PSS_TEXT_COLOR_WHITE);
     buffer[0] = CHAR_LV;
     buffer += 1;
     buffer = ConvertIntToDecimalStringSimple(buffer, level);
@@ -2726,11 +2759,11 @@ static void PrintGenderSymbol(struct Pokemon *mon, u8 left, u8 top)
             return;
         case MON_MALE:
             genderSymbol = gText_MaleSymbol;
-            color = 11;
+            color = PSS_TEXT_COLOR_MALE_SYMBOL;
             break;
         case MON_FEMALE:
             genderSymbol = gText_FemaleSymbol;
-            color = 12;
+            color = PSS_TEXT_COLOR_FEMALE_SYMBOL;
             break;
         }
 
@@ -2786,7 +2819,7 @@ static void PrintRibbonCount(struct Pokemon *mon)
         ConvertIntToDecimalStringN(&text[3], ribbonCount, STR_CONV_MODE_RIGHT_ALIGN, 2);
     }
 
-    Menu_PrintText(sUnknown_083C15AE, 21, 4);
+    Menu_PrintText(sText_RibbonCountWithClear, 21, 4);
 }
 
 static void PrintHeldItemName(u16 itemId, u8 left, u8 top)
@@ -2801,7 +2834,7 @@ static void PrintHeldItemName(u16 itemId, u8 left, u8 top)
     else
         CopyItemName(itemId, gStringVar1);
 
-    Menu_PrintText(sUnknown_083C15B4, left, top);
+    Menu_PrintText(sText_HeldItemNameWithClear, left, top);
 }
 
 static void DrawExperienceProgressBar(struct Pokemon *mon, u8 left, u8 top)
@@ -2879,7 +2912,7 @@ static void PrintSummaryWindowHeaderText(void)
     buffer[2] = 0x2;
 
     buffer += 3;
-    buffer = SummaryScreen_SetTextColor(buffer, 13);
+    buffer = SummaryScreen_SetTextColor(buffer, PSS_TEXT_COLOR_WHITE);
     buffer = StringCopy(buffer, sPageHeaderTexts[sMonSummaryScreen.headerTextId]);
 
     buffer[0] = EXT_CTRL_CODE_BEGIN;
@@ -2889,7 +2922,7 @@ static void PrintSummaryWindowHeaderText(void)
 
     Menu_PrintText(gStringVar1, 0, 0);
 
-    if (sMonSummaryScreen.headerActionTextId != 0)
+    if (sMonSummaryScreen.headerActionTextId != PSS_HEADER_TEXT_EMPTY)
     {
         SummaryScreen_PlaceTextTile_White(5, 23, 0);
         SummaryScreen_PlaceTextTile_White(6, 24, 0);
@@ -2900,7 +2933,7 @@ static void PrintSummaryWindowHeaderText(void)
     }
 
     buffer = gStringVar1;
-    buffer = SummaryScreen_SetTextColor(buffer, 13);
+    buffer = SummaryScreen_SetTextColor(buffer, PSS_TEXT_COLOR_WHITE);
     buffer = StringCopy(buffer, sPageHeaderTexts[sMonSummaryScreen.headerActionTextId]);
 
     buffer[0] = EXT_CTRL_CODE_BEGIN;
@@ -3020,6 +3053,8 @@ static void CreateSetStatusSprite(void);
 
 #define tScrollingSpeed data[0]
 #define tVisibleColumns data[1]
+#define tFillTile data[2]
+#define tSelectedMoveIndex data[3]
 
 static void Task_SlideStatusWindow(u8 taskId)
 {
@@ -3036,15 +3071,15 @@ static void Task_SlideStatusWindow(u8 taskId)
     }
     for (i = tVisibleColumns; i < 10; i++)
     {
-        DmaCopy16Defvars(3, &data[2], (void *)(BG_SCREEN_ADDR(28) + 0x480 + 2 * i), 2);
-        DmaCopy16Defvars(3, &data[2], (void *)(BG_SCREEN_ADDR(28) + 0x4C0 + 2 * i), 2);
-        DmaCopy16Defvars(3, &data[2], (void *)(BG_SCREEN_ADDR(29) + 0x480 + 2 * i), 2);
-        DmaCopy16Defvars(3, &data[2], (void *)(BG_SCREEN_ADDR(29) + 0x4C0 + 2 * i), 2);
+        DmaCopy16Defvars(3, &tFillTile, (void *)(BG_SCREEN_ADDR(28) + 0x480 + 2 * i), 2);
+        DmaCopy16Defvars(3, &tFillTile, (void *)(BG_SCREEN_ADDR(28) + 0x4C0 + 2 * i), 2);
+        DmaCopy16Defvars(3, &tFillTile, (void *)(BG_SCREEN_ADDR(29) + 0x480 + 2 * i), 2);
+        DmaCopy16Defvars(3, &tFillTile, (void *)(BG_SCREEN_ADDR(29) + 0x4C0 + 2 * i), 2);
     }
     if (tScrollingSpeed == 0 || tVisibleColumns <= 0 || tVisibleColumns >= 10)
     {
         if (tVisibleColumns >= 10)
-            SummaryScreen_PrintColoredText(gText_Status, 13, 1, 18);
+            SummaryScreen_PrintColoredText(gText_Status, PSS_TEXT_COLOR_WHITE, 1, 18);
         CreateSetStatusSprite();
         DestroyTask(taskId);
     }
@@ -3065,7 +3100,7 @@ static void PositionStatusSlidingWindow(s8 speed)
     else
         gTasks[newTaskId].tVisibleColumns = 0;
 
-    gTasks[newTaskId].data[2] = 1;
+    gTasks[newTaskId].tFillTile = 1;
 }
 
 // void sub_80A1334(u8 taskId)
@@ -3165,7 +3200,7 @@ static void Task_SlidePowerAccWindow(u8 taskId)
         dest = (u8 *)(VRAM + 0x5B40);
         for (i = 0; i < 7; i++)
         {
-            CpuFill16(data[2], dest, (10 - visibleColumns) * 2);
+            CpuFill16(tFillTile, dest, (10 - visibleColumns) * 2);
             dest += 64;
         }
     }
@@ -3179,24 +3214,24 @@ static void Task_SlidePowerAccWindow(u8 taskId)
         if (sMonSummaryScreen.currPageIndex == PSS_PAGE_BATTLE_MOVES)
         {
             Menu_EraseWindowRect(0, 14, 9, 18);
-            sub_80A0958(&sMonSummaryScreen.currentMon);
+            PrintMonSpeciesLevelAndGender(&sMonSummaryScreen.currentMon);
             if (GetMonAilment(&sMonSummaryScreen.currentMon))
-                SummaryScreen_PrintColoredText(gText_Status, 13, 1, 18);
+                SummaryScreen_PrintColoredText(gText_Status, PSS_TEXT_COLOR_WHITE, 1, 18);
         }
         DestroyTask(taskId);
     }
     if (tVisibleColumns >= 10)
     {
         if (sMonSummaryScreen.currPageIndex == PSS_PAGE_BATTLE_MOVES)
-            sub_80A00F4(data[3]);
-        PrintMoveDetails(&sMonSummaryScreen.currentMon, (u8 *)&data[3]);
+            PrintMoveDetailLabels(tSelectedMoveIndex);
+        PrintMoveDetails(&sMonSummaryScreen.currentMon, (u8 *)&tSelectedMoveIndex);
         DestroyTask(taskId);
     }
 }
 
 // Related to re-drawing the summary area underneath the pokemon's picture
 // in all of the summary screen tabs.
-static void PositionPowerAccSlidingWindow(s8 speed, u8 b)
+static void PositionPowerAccSlidingWindow(s8 speed, u8 selectedMoveIndex)
 {
     u8 taskId;
 
@@ -3214,8 +3249,8 @@ static void PositionPowerAccSlidingWindow(s8 speed, u8 b)
     else
         gTasks[taskId].tVisibleColumns = 0;
 
-    gTasks[taskId].data[2] = 0;
-    gTasks[taskId].data[3] = b;
+    gTasks[taskId].tFillTile = 0;
+    gTasks[taskId].tSelectedMoveIndex = selectedMoveIndex;
 }
 
 static void Task_SlideAppealJamWindow(u8 taskId)
@@ -3247,7 +3282,7 @@ static void Task_SlideAppealJamWindow(u8 taskId)
         dest = (u8 *)(VRAM + 0x6B40);
         for (i = 0; i < 7; i++)
         {
-            CpuFill16(data[2], dest, (10 - visibleColumns) * 2);
+            CpuFill16(tFillTile, dest, (10 - visibleColumns) * 2);
             dest += 64;
         }
     }
@@ -3261,22 +3296,22 @@ static void Task_SlideAppealJamWindow(u8 taskId)
         if (sMonSummaryScreen.currPageIndex == PSS_PAGE_CONTEST_MOVES)
         {
             Menu_EraseWindowRect(0, 14, 9, 18);
-            sub_80A0958(&sMonSummaryScreen.currentMon);
+            PrintMonSpeciesLevelAndGender(&sMonSummaryScreen.currentMon);
             if (GetMonAilment(&sMonSummaryScreen.currentMon))
-                SummaryScreen_PrintColoredText(gText_Status, 13, 1, 18);
+                SummaryScreen_PrintColoredText(gText_Status, PSS_TEXT_COLOR_WHITE, 1, 18);
         }
         DestroyTask(taskId);
     }
     if (tVisibleColumns >= 10)
     {
         if (sMonSummaryScreen.currPageIndex == PSS_PAGE_CONTEST_MOVES)
-            sub_80A00F4(data[3]);
-        PrintMoveDetails(&sMonSummaryScreen.currentMon, (u8 *)&data[3]);
+            PrintMoveDetailLabels(tSelectedMoveIndex);
+        PrintMoveDetails(&sMonSummaryScreen.currentMon, (u8 *)&tSelectedMoveIndex);
         DestroyTask(taskId);
     }
 }
 
-static void PositionAppealJamSlidingWindow(s8 speed, u8 b)
+static void PositionAppealJamSlidingWindow(s8 speed, u8 selectedMoveIndex)
 {
     u8 taskId;
 
@@ -3294,12 +3329,14 @@ static void PositionAppealJamSlidingWindow(s8 speed, u8 b)
     else
         gTasks[taskId].tVisibleColumns = 0;
 
-    gTasks[taskId].data[2] = 0;
-    gTasks[taskId].data[3] = b;
+    gTasks[taskId].tFillTile = 0;
+    gTasks[taskId].tSelectedMoveIndex = selectedMoveIndex;
 }
 
 #undef tScrollingSpeed
 #undef tVisibleColumns
+#undef tFillTile
+#undef tSelectedMoveIndex
 
 static void TilemapFiveMovesDisplay(u8 remove)
 {
@@ -3523,17 +3560,17 @@ static void SpriteCB_MoveSelector(struct Sprite *sprite)
         sprite->y2 = sMonSummaryScreen.secondMoveIndex * 16;
 }
 
-#define shared1A009 ((u8 *)(gSharedMem + 0x1A009))
+#define sMoveSelectorSpriteIds ((u8 *)(gSharedMem + 0x1A009))
 
-static void KeepMoveSelectorVisible(u8 a)
+static void KeepMoveSelectorVisible(u8 selectorIndex)
 {
     u8 i;
 
-    a *= MOVE_SELECTOR_SPRITES_COUNT;
-    for (i = a; i < a + MOVE_SELECTOR_SPRITES_COUNT; i++)
+    selectorIndex *= MOVE_SELECTOR_SPRITES_COUNT;
+    for (i = selectorIndex; i < selectorIndex + MOVE_SELECTOR_SPRITES_COUNT; i++)
     {
-        gSprites[shared1A009[i]].data[1] = 0;
-        gSprites[shared1A009[i]].invisible = FALSE;
+        gSprites[sMoveSelectorSpriteIds[i]].data[1] = 0;
+        gSprites[sMoveSelectorSpriteIds[i]].invisible = FALSE;
     }
 }
 
@@ -3629,13 +3666,13 @@ static void CreateCaughtBallSprite(struct Pokemon *mon)
     gSprites[sMonSummaryScreen.ballSpriteId].oam.priority = 3;
 }
 
-static u8 *SummaryScreen_SetTextColor(u8 *text, u8 id)
+static u8 *SummaryScreen_SetTextColor(u8 *text, u8 colorId)
 {
-    if (id != 0xFF)
+    if (colorId != PSS_TEXT_COLOR_KEEP_CURRENT)
     {
         const struct TextColors *colors = sSummaryScreenTextColors;
 
-        while (colors->id != 0xFF && colors->id != id)
+        while (colors->id != 0xFF && colors->id != colorId)
             colors++;
 
         text[0] = EXT_CTRL_CODE_BEGIN;
@@ -3650,16 +3687,16 @@ static u8 *SummaryScreen_SetTextColor(u8 *text, u8 id)
     return text;
 }
 
-static u8 *SummaryScreen_CopyColoredString(u8 *dest, const u8 *src, u8 id)
+static u8 *SummaryScreen_CopyColoredString(u8 *dest, const u8 *src, u8 colorId)
 {
     u8 colors[3];
 
     Menu_GetTextColors(&colors[0], &colors[1], &colors[2]);
 
-    dest = SummaryScreen_SetTextColor(dest, id);
+    dest = SummaryScreen_SetTextColor(dest, colorId);
     dest = StringCopy(dest, src);
 
-    if (id != 0xFF)
+    if (colorId != PSS_TEXT_COLOR_KEEP_CURRENT)
     {
         dest[0] = EXT_CTRL_CODE_BEGIN;
         dest[1] = EXT_CTRL_CODE_COLOR_HIGHLIGHT_SHADOW;
@@ -3674,27 +3711,27 @@ static u8 *SummaryScreen_CopyColoredString(u8 *dest, const u8 *src, u8 id)
     return dest;
 }
 
-static void SummaryScreen_PrintColoredTextPixelCoords(const u8 *text, u8 id, u8 left, u16 top, s32 e)
+static void SummaryScreen_PrintColoredTextPixelCoords(const u8 *text, u8 colorId, u8 left, u16 top, s32 clipLeftAtLineStart)
 {
-    SummaryScreen_CopyColoredString(gStringVar4, text, id);
-    Menu_PrintTextPixelCoords(gStringVar4, left, top, (bool8)e);
+    SummaryScreen_CopyColoredString(gStringVar4, text, colorId);
+    Menu_PrintTextPixelCoords(gStringVar4, left, top, (bool8)clipLeftAtLineStart);
 }
 
-static void SummaryScreen_PrintColoredTextCentered(const u8 *text, u8 id, u8 left, u8 top, u16 width)
+static void SummaryScreen_PrintColoredTextCentered(const u8 *text, u8 colorId, u8 left, u8 top, u16 width)
 {
-    SummaryScreen_CopyColoredString(gStringVar4, text, id);
+    SummaryScreen_CopyColoredString(gStringVar4, text, colorId);
     MenuPrint_Centered(gStringVar4, left, top, width);
 }
 
-static void SummaryScreen_PrintColoredIntPixelCoords(s32 value, u8 id, u8 n, u8 mode, u8 left, u16 top, s32 e)
+static void SummaryScreen_PrintColoredIntPixelCoords(s32 value, u8 colorId, u8 digits, u8 mode, u8 left, u16 top, s32 clipLeftAtLineStart)
 {
-    ConvertIntToDecimalStringN(gStringVar1, value, mode, n);
-    SummaryScreen_PrintColoredTextPixelCoords(gStringVar1, id, left, top, e);
+    ConvertIntToDecimalStringN(gStringVar1, value, mode, digits);
+    SummaryScreen_PrintColoredTextPixelCoords(gStringVar1, colorId, left, top, clipLeftAtLineStart);
 }
 
-static void SummaryScreen_PrintColoredText(const u8 *text, u8 id, u8 left, u8 top)
+static void SummaryScreen_PrintColoredText(const u8 *text, u8 colorId, u8 left, u8 top)
 {
-    SummaryScreen_CopyColoredString(gStringVar4, text, id);
+    SummaryScreen_CopyColoredString(gStringVar4, text, colorId);
     Menu_PrintText(gStringVar4, left, top);
 }
 
@@ -3708,21 +3745,21 @@ u8 *PokemonSummaryScreen_CopyPokemonLevel(u8 *dest, u8 level)
         level = EGG_HATCH_LEVEL;
 
     ConvertIntToDecimalStringSimple(buffer, level);
-    dest = SummaryScreen_CopyColoredString(dest, buffer, 14);
+    dest = SummaryScreen_CopyColoredString(dest, buffer, PSS_TEXT_COLOR_RED);
     dest = StringCopy(dest, gOtherText_Comma);
 
     return dest;
 }
 
-static void sub_80A2078(int taskId)
+static void SetSummaryTaskToWaitForLinkRecvQueueSpace(int taskId)
 {
-    gUnknown_03005CF0 = gTasks[taskId].func;
-    gTasks[taskId].func = sub_80A20A8;
+    gSavedTaskFuncForLinkRecvQueueSpace = gTasks[taskId].func;
+    gTasks[taskId].func = Task_SummaryWaitForLinkRecvQueueSpace;
     gTasks[taskId].func((u8)taskId);
 }
 
-static void sub_80A20A8(u8 taskId)
+static void Task_SummaryWaitForLinkRecvQueueSpace(u8 taskId)
 {
     if (Overworld_IsRecvQueueAtMax() != TRUE)
-        gTasks[taskId].func = gUnknown_03005CF0;
+        gTasks[taskId].func = gSavedTaskFuncForLinkRecvQueueSpace;
 }
