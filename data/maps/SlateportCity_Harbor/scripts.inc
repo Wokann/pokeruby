@@ -159,7 +159,7 @@ SlateportCity_Harbor_EventScript_AskForTicket:: @ 81560D9
 	end
 
 SlateportCity_Harbor_EventScript_ChooseDestination:: @ 81560FD
-	multichoicedefault 18, 6, 52, 2, FALSE
+	multichoicedefault 18, 6, MULTI_SSTIDAL_SLATEPORT_WITH_BATTLE_TOWER, 2, FALSE
 	switch VAR_RESULT
 	case 0, SlateportCity_Harbor_EventScript_Lilycove
 	case 1, SlateportCity_Harbor_EventScript_BattleTower
