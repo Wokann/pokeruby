@@ -216,7 +216,7 @@ void NewGameInitData(void)
 
 #if DEBUG
 extern void Debug_InitFirstStorageBoxMon(void);
-extern void debug_sub_80A3714(void);
+extern void Debug_InitBagItems(void);
 extern void debug_sub_8120F98(void);
 
 void Debug_NewGameInit(bool32 setKroteNickname)
@@ -234,7 +234,7 @@ void Debug_NewGameInit(bool32 setKroteNickname)
         SetMonData(&gPlayerParty[0], MON_DATA_NICKNAME, gText_DebugTreeckoNickname);
 
     Debug_InitFirstStorageBoxMon();
-    debug_sub_80A3714();
+    Debug_InitBagItems();
     debug_sub_8120F98();
     FlagSet(FLAG_UNLOCKED_TRENDY_SAYINGS);
     UnlockRandomTrendySaying();

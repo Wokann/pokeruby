@@ -583,7 +583,7 @@ static void BuyMenuPrintItemQuantityAndPrice(u8 taskId)
     gStringVar1[2] = 0x6;
     ConvertIntToDecimalStringN(&gStringVar1[3], gTasks[taskId].tItemCount, STR_CONV_MODE_RIGHT_ALIGN, BAG_ITEM_CAPACITY_DIGITS);
     Menu_PrintText(gText_xVar1, 1, 11);
-    sub_80A3FA0(gBGTilemapBuffers[1], 1, 11, 12, 2, ((SHOP_MENU_PALETTE_ID << 12) | 0x3E1));
+    FillTilemapRectFixedWidth(gBGTilemapBuffers[1], 1, 11, 12, 2, ((SHOP_MENU_PALETTE_ID << 12) | 0x3E1));
 }
 
 static void Shop_DisplayNormalPriceInList(u16 itemId, u8 y, bool32 hasControlCode)
@@ -715,7 +715,7 @@ static void Shop_DoPricePrintAndReturnToBuyMenu(u8 taskId)
 static void BuyMenuTryMakePurchase(u8 taskId)
 {
     Menu_EraseWindowRect(0x7, 0x8, 0xD, 0xD);
-    sub_80A3FA0(gBGTilemapBuffers[1], 8, 9, 4, 4, 0);
+    FillTilemapRectFixedWidth(gBGTilemapBuffers[1], 8, 9, 4, 4, 0);
     BuyMenuDrawTextboxBG_Restore();
     BuyMenuDrawMapBg();
 
@@ -758,7 +758,7 @@ static void BuyMenuTryMakePurchase(u8 taskId)
 static void BuyMenuConfirmPurchase(u8 taskId)
 {
     DisplayYesNoMenu(7, 8, 1);
-    sub_80A3FA0(gBGTilemapBuffers[1], 8, 9, 4, 4, ((SHOP_MENU_PALETTE_ID << 12) | 0x3E1));
+    FillTilemapRectFixedWidth(gBGTilemapBuffers[1], 8, 9, 4, 4, ((SHOP_MENU_PALETTE_ID << 12) | 0x3E1));
     DoYesNoFuncWithChoice(taskId, &sShopPurchaseYesNoFuncs);
 }
 
@@ -766,7 +766,7 @@ static void Task_CancelItemPurchase(u8 taskId)
 {
     Shop_DisplayPriceInList(sMartInfo.selectedRow, sMartInfo.selectedRow, FALSE);
     Menu_EraseWindowRect(0x7, 0x8, 0xD, 0xD);
-    sub_80A3FA0(gBGTilemapBuffers[1], 0x8, 0x9, 0x4, 0x4, 0);
+    FillTilemapRectFixedWidth(gBGTilemapBuffers[1], 0x8, 0x9, 0x4, 0x4, 0);
     BuyMenuReturnToItemList(taskId);
 }
 
@@ -779,7 +779,7 @@ static void Task_BuyHowManyDialogueHandleInput(u8 taskId)
     {
         gMartTotalCost = (GetItemPrice(sMartInfo.itemList[sMartInfo.scrollOffset + sMartInfo.selectedRow]) >> IsPokeNewsActive(POKENEWS_SLATEPORT)) * gTasks[taskId].tItemCount; // set total cost of your purchase.
         Menu_EraseWindowRect(0, 0xA, 0xD, 0xD);
-        sub_80A3FA0(gBGTilemapBuffers[1], 0x1, 0xB, 0xC, 0x2, 0);
+        FillTilemapRectFixedWidth(gBGTilemapBuffers[1], 0x1, 0xB, 0xC, 0x2, 0);
         BuyMenuDrawTextboxBG_Restore();
         BuyMenuDrawMapBg();
         CopyItemName(sMartInfo.itemList[sMartInfo.scrollOffset + sMartInfo.selectedRow], gStringVar1);
@@ -1199,7 +1199,7 @@ static void BuyMenuReturnToItemList(u8 taskId)
 {
     Menu_EraseWindowRect(0, 0xE, 0x1D, 0x13);
     Menu_EraseWindowRect(0, 0xA, 0xD, 0xD);
-    sub_80A3FA0(gBGTilemapBuffers[1], 0x1, 0xB, 0xC, 0x2, 0);
+    FillTilemapRectFixedWidth(gBGTilemapBuffers[1], 0x1, 0xB, 0xC, 0x2, 0);
     BuyMenuDrawMapBg();
     Shop_InitMenus(MAX_ITEMS_SHOWN - 2, MAX_ITEMS_SHOWN - 1);
     Shop_PrintItemDesc();

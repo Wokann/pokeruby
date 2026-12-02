@@ -106,6 +106,9 @@ static const struct YesNoFuncTable sUseTMHMYesNoFuncTable =
     .noFunc = CloseItemMessage,
 };
 
+#define tBagExitCallbackHi data[8]
+#define tBagExitCallbackLo data[9]
+
 static void SetUpItemUseCallback(u8 taskId)
 {
     u8 type;
@@ -115,11 +118,14 @@ static void SetUpItemUseCallback(u8 taskId)
     else
         type = GetItemType(gSpecialVar_ItemId) - 1;
 
-    gTasks[taskId].data[8] = (u32)sItemUseCallbacks[type] >> 16;
-    gTasks[taskId].data[9] = (u32)sItemUseCallbacks[type];
+    gTasks[taskId].tBagExitCallbackHi = (u32)sItemUseCallbacks[type] >> 16;
+    gTasks[taskId].tBagExitCallbackLo = (u32)sItemUseCallbacks[type];
     gTasks[taskId].func = Task_CloseBagMenu;
 }
 
+
+#undef tBagExitCallbackHi
+#undef tBagExitCallbackLo
 void ItemMenu_ConfirmNormalFade(u8 var)
 {
     SetUpItemUseCallback(var);
@@ -188,7 +194,7 @@ void ItemMenu_ReadMail(u8 taskId)
     if (!gPaletteFade.active)
     {
         mailStruct.itemId = gSpecialVar_ItemId;
-        ReadMail(&mailStruct, sub_80A5D04, FALSE);
+        ReadMail(&mailStruct, CB2_ReturnToBagMenuAfterMail, FALSE);
         DestroyTask(taskId);
     }
 }
@@ -674,14 +680,17 @@ void ItemUseOutOfBattle_SSTicket(u8 taskId)
     }
 }
 
+#define tBagExitCallbackHi data[8]
+#define tBagExitCallbackLo data[9]
+
 void ItemUseOutOfBattle_Berry(u8 taskId)
 {
     if (IsPlayerFacingEmptyBerryTreePatch() == TRUE)
     {
         gFieldItemUseCallback = ItemUseOnFieldCB_Berry;
         gFieldCallback = ExecuteItemUseFromBlackPalette;
-        gTasks[taskId].data[8] = (u32)CB2_ReturnToField >> 16;
-        gTasks[taskId].data[9] = (u32)CB2_ReturnToField;
+        gTasks[taskId].tBagExitCallbackHi = (u32)CB2_ReturnToField >> 16;
+        gTasks[taskId].tBagExitCallbackLo = (u32)CB2_ReturnToField;
         gTasks[taskId].func = Task_CloseBagMenu;
         BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 0x10, RGB_BLACK);
     }
@@ -691,6 +700,9 @@ void ItemUseOutOfBattle_Berry(u8 taskId)
     }
 }
 
+
+#undef tBagExitCallbackHi
+#undef tBagExitCallbackLo
 static void ItemUseOnFieldCB_Berry(u8 taskId)
 {
     RemoveBagItem(gSpecialVar_ItemId, 1);
@@ -797,7 +809,7 @@ static void Task_ShowTMHMContainedMessage(u8 taskId)
 static void UseTMHMYesNo(u8 taskId)
 {
     DisplayYesNoMenu(7, 7, 1);
-    sub_80A3FA0(gBGTilemapBuffers[1], 8, 8, 5, 4, 1);
+    FillTilemapRectFixedWidth(gBGTilemapBuffers[1], 8, 8, 5, 4, 1);
     DoYesNoFuncWithChoice(taskId, &sUseTMHMYesNoFuncTable);
 }
 
@@ -810,7 +822,7 @@ static void UseTMHM(u8 taskId)
 static void RemoveUsedItem(void)
 {
     RemoveBagItem(gSpecialVar_ItemId, 1);
-    sub_80A3E0C();
+    RefreshCurrentBagItemSlot();
     CopyItemName(gSpecialVar_ItemId, gStringVar2);
     StringExpandPlaceholders(gStringVar4, gText_PlayerUsedVar2);
 }
@@ -831,7 +843,7 @@ void ItemUseOutOfBattle_Repel(u8 taskId)
 
 static void sub_80CA07C(void)
 {
-    sub_80A3E0C();
+    RefreshCurrentBagItemSlot();
     CopyItemName(gSpecialVar_ItemId, gStringVar2);
 }
 
@@ -913,7 +925,7 @@ void ItemUseInBattle_PokeBall(u8 taskId)
     if (IsPlayerPartyAndPokemonStorageFull() == FALSE) // have room for mon?
     {
         RemoveBagItem(gSpecialVar_ItemId, 1);
-        sub_80A7094(taskId);
+        CloseBagMenuForBattle(taskId);
     }
     else
     {
@@ -925,7 +937,7 @@ void ItemUseInBattle_PokeBall(u8 taskId)
 static void Task_CloseStatIncreaseMessage(u8 taskId)
 {
     if (JOY_NEW(A_BUTTON) || JOY_NEW(B_BUTTON))
-        sub_80A7094(taskId);
+        CloseBagMenuForBattle(taskId);
 }
 
 static void Task_UseStatIncreaseItem(u8 taskId)
@@ -998,7 +1010,7 @@ void unref_sub_80CA448(u8 var)
         RemoveBagItem(gSpecialVar_ItemId, 1);
         GetMonNickname(&gPlayerParty[0], gStringVar1);
         StringExpandPlaceholders(gStringVar4, gText_PkmnSnappedOutOfConfusion);
-        DisplayItemMessageOnField(var, gStringVar4, sub_80A7094, 1);
+        DisplayItemMessageOnField(var, gStringVar4, CloseBagMenuForBattle, 1);
     }
     else
     {
@@ -1013,7 +1025,7 @@ void ItemUseInBattle_Escape(u8 taskId)
     if ((gBattleTypeFlags & BATTLE_TYPE_TRAINER) == FALSE)
     {
         RemoveUsedItem();
-        DisplayItemMessageOnField(taskId, gStringVar4, sub_80A7094, 1);
+        DisplayItemMessageOnField(taskId, gStringVar4, CloseBagMenuForBattle, 1);
     }
     else
     {
