@@ -1209,7 +1209,7 @@ u8 GetCurrentMapBattleScene(void)
 
 #if DEBUG
 
-void debug_sub_8076B68(void);
+void DebugMenu_InitTestMenu(void);
 
 void CB2_DebugTestMenu(void);
 
@@ -1227,7 +1227,7 @@ void CB2_InitTestMenu(void)
     ScanlineEffect_Stop();
     Text_LoadWindowTemplate(&gMenuTextWindowTemplate);
     InitMenuWindow(&gMenuTextWindowTemplate);
-    debug_sub_8076B68();
+    DebugMenu_InitTestMenu();
     BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
     REG_IE |= INTR_FLAG_VBLANK;
     REG_DISPCNT = DISPCNT_OBJ_ON | DISPCNT_BG0_ON | DISPCNT_OBJ_1D_MAP;
