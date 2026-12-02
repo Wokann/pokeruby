@@ -132,7 +132,7 @@ u16 GetCaughtMonsCount(void)
 
 void FormatPlayTime(char *playtime, u16 hours, u16 minutes, u16 colon)
 {
-    s16 _colon = colon;
+    s16 showColon = colon;
     playtime = ConvertIntToDecimalStringSimple(playtime, hours);
 
     // playtime[0] is hours.
@@ -141,7 +141,7 @@ void FormatPlayTime(char *playtime, u16 hours, u16 minutes, u16 colon)
 
     playtime[0] = CHAR_SPACE;
 
-    if (_colon)
+    if (showColon)
         playtime[1] = CHAR_COLON; // set middle character to ":"
     else
         playtime[1] = CHAR_SPACE;
