@@ -2440,23 +2440,23 @@ void PartyMenuDoDrawHPBar(u8 monIndex, u8 menuLayout, u16 currentHP, u16 maxHP)
     u8 hpBarLevel;
     u16 *vramPtr;
     int var = -32768;
-    struct BattleInterfaceStruct1 battleInterface;
+    struct PartyMenuHpBarInfo battleInterface;
     battleInterface.maxValue = maxHP;
     battleInterface.oldValue = currentHP;
     battleInterface.receivedValue = 0;
 
     hpBarLevel = GetHPBarLevel(currentHP, maxHP);
     if (hpBarLevel > HP_BAR_YELLOW)
-        battleInterface.unkC_0 = 4;
+        battleInterface.paletteNum = 4;
     if (hpBarLevel == HP_BAR_YELLOW)
-        battleInterface.unkC_0 = 5;
+        battleInterface.paletteNum = 5;
     if (hpBarLevel < HP_BAR_YELLOW)
-        battleInterface.unkC_0 = 6;
+        battleInterface.paletteNum = 6;
 
-    battleInterface.unk10 = 0x100;
+    battleInterface.baseTileNum = 0x100;
 
     vramPtr = gUnknown_08376858[menuLayout][monIndex];
-    sub_80460C8(&battleInterface, &var, vramPtr, 0);
+    UpdatePartyMenuHpBar(&battleInterface, &var, vramPtr, 0);
 
     vramPtr -= 2;
 
@@ -3137,7 +3137,7 @@ bool8 IsMoveHm(u16 move)
 #define tMaxHP   data[10]
 #define tStartHP data[11]
 
-s16 sub_806F7E8(u8 taskId, struct BattleInterfaceStruct1 *b, s8 c)
+s16 sub_806F7E8(u8 taskId, struct PartyMenuHpBarInfo *b, s8 c)
 {
     s16 *data;
     u8 hpBarLevel;
@@ -3148,21 +3148,21 @@ s16 sub_806F7E8(u8 taskId, struct BattleInterfaceStruct1 *b, s8 c)
     b->maxValue = tMaxHP;
     b->oldValue = tStartHP;
     b->receivedValue = data[12] * c;
-    b->unk10 = 0x100;
+    b->baseTileNum = 0x100;
     hpBarLevel = GetHPBarLevel(ePartyMenu2.pmUnk282, b->maxValue);
     if (hpBarLevel > HP_BAR_YELLOW)
-        b->unkC_0 = 4;
+        b->paletteNum = 4;
     if (hpBarLevel == HP_BAR_YELLOW)
-        b->unkC_0 = 5;
+        b->paletteNum = 5;
     if (hpBarLevel < HP_BAR_YELLOW)
-        b->unkC_0 = 6;
+        b->paletteNum = 6;
     vramPtr = gUnknown_08376858[IsDoubleBattle()][gPartyMenu.primarySelectedMonIndex];
-    return sub_80460C8(b, (int *)&gPartyMenu.unkC, vramPtr, 0);
+    return UpdatePartyMenuHpBar(b, (int *)&gPartyMenu.unkC, vramPtr, 0);
 }
 
 void sub_806F8AC(u8 taskId)
 {
-    struct BattleInterfaceStruct1 sp0;
+    struct PartyMenuHpBarInfo sp0;
     u16 sp14;
 
     ePartyMenu2.pmUnk282 = sub_806F7E8(taskId, &sp0, -1);
@@ -3198,7 +3198,7 @@ void sub_806F8AC(u8 taskId)
 
 void sub_806FA18(u8 taskId)
 {
-    struct BattleInterfaceStruct1 sp0;
+    struct PartyMenuHpBarInfo sp0;
 
     ePartyMenu2.pmUnk282 = sub_806F7E8(taskId, &sp0, 1);
     if (ePartyMenu2.pmUnk282 == -1)

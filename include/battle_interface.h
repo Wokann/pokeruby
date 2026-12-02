@@ -3,13 +3,13 @@
 
 #include "battle_controllers.h"  // for struct HpAndStatus
 
-struct BattleInterfaceStruct1
+struct PartyMenuHpBarInfo
 {
     s32 maxValue;
     s32 oldValue;
     s32 receivedValue;
-    u32 unkC_0:5;
-    u32 unk10;
+    u32 paletteNum:5;
+    u32 baseTileNum;
 };
 
 enum
@@ -84,7 +84,7 @@ u8 CreatePartyStatusSummarySprites(u8 battler, const struct HpAndStatus *partyIn
 void Task_HidePartyStatusSummary(u8 taskId);
 void UpdateHealthboxAttribute(u8 healthboxSpriteId, struct Pokemon *mon, u8 elementId);
 s32 MoveBattleBar(u8 battler, u8 healthboxSpriteId, u8 whichBar, u8 unused);
-s16 sub_80460C8(struct BattleInterfaceStruct1 *barInfo, int *currValue, u16 *dest, int unused);
+s16 UpdatePartyMenuHpBar(struct PartyMenuHpBarInfo *barInfo, int *currValue, u16 *dest, int unused);
 u8 GetScaledHPFraction(s16 hp, s16 maxhp, u8 scale);
 u8 GetHPBarLevel(s16 hp, s16 maxhp);
 void UpdateHpTextInHealthbox(u8 healthboxSpriteId, s16 value, u8 maxOrCurrent);
