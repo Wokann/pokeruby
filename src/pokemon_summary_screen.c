@@ -3018,29 +3018,32 @@ void DrawSummaryScreenNavigationDots(void)
 
 static void CreateSetStatusSprite(void);
 
+#define tScrollingSpeed data[0]
+#define tVisibleColumns data[1]
+
 static void Task_SlideStatusWindow(u8 taskId)
 {
     s16 * data = gTasks[taskId].data;
     u8 i;
 
-    data[1] += data[0];
-    if (data[1] != 0)
+    tVisibleColumns += tScrollingSpeed;
+    if (tVisibleColumns != 0)
     {
-        DmaCopyLargeCheckFirst16(&gSummaryPage_Info_Tilemap[0x24A - data[1]], (void *)(BG_SCREEN_ADDR(28) + 0x480), data[1] * 2);
-        DmaCopyLargeCheckFirst16(&gSummaryPage_Info_Tilemap[0x26A - data[1]], (void *)(BG_SCREEN_ADDR(28) + 0x4C0), data[1] * 2);
-        DmaCopyLargeCheckFirst16(&gSummaryPage_Info_Tilemap[0x24A - data[1]], (void *)(BG_SCREEN_ADDR(29) + 0x480), data[1] * 2);
-        DmaCopyLargeCheckFirst16(&gSummaryPage_Info_Tilemap[0x26A - data[1]], (void *)(BG_SCREEN_ADDR(29) + 0x4C0), data[1] * 2);
+        DmaCopyLargeCheckFirst16(&gSummaryPage_Info_Tilemap[0x24A - tVisibleColumns], (void *)(BG_SCREEN_ADDR(28) + 0x480), tVisibleColumns * 2);
+        DmaCopyLargeCheckFirst16(&gSummaryPage_Info_Tilemap[0x26A - tVisibleColumns], (void *)(BG_SCREEN_ADDR(28) + 0x4C0), tVisibleColumns * 2);
+        DmaCopyLargeCheckFirst16(&gSummaryPage_Info_Tilemap[0x24A - tVisibleColumns], (void *)(BG_SCREEN_ADDR(29) + 0x480), tVisibleColumns * 2);
+        DmaCopyLargeCheckFirst16(&gSummaryPage_Info_Tilemap[0x26A - tVisibleColumns], (void *)(BG_SCREEN_ADDR(29) + 0x4C0), tVisibleColumns * 2);
     }
-    for (i = data[1]; i < 10; i++)
+    for (i = tVisibleColumns; i < 10; i++)
     {
         DmaCopy16Defvars(3, &data[2], (void *)(BG_SCREEN_ADDR(28) + 0x480 + 2 * i), 2);
         DmaCopy16Defvars(3, &data[2], (void *)(BG_SCREEN_ADDR(28) + 0x4C0 + 2 * i), 2);
         DmaCopy16Defvars(3, &data[2], (void *)(BG_SCREEN_ADDR(29) + 0x480 + 2 * i), 2);
         DmaCopy16Defvars(3, &data[2], (void *)(BG_SCREEN_ADDR(29) + 0x4C0 + 2 * i), 2);
     }
-    if (data[0] == 0 || data[1] <= 0 || data[1] >= 10)
+    if (tScrollingSpeed == 0 || tVisibleColumns <= 0 || tVisibleColumns >= 10)
     {
-        if (data[1] >= 10)
+        if (tVisibleColumns >= 10)
             SummaryScreen_PrintColoredText(gText_Status, 13, 1, 18);
         CreateSetStatusSprite();
         DestroyTask(taskId);
@@ -3055,12 +3058,12 @@ static void PositionStatusSlidingWindow(s8 speed)
     DestroySpriteInArray(SPRITE_ARR_ID_STATUS);
 
     newTaskId = CreateTask(Task_SlideStatusWindow, 0);
-    gTasks[newTaskId].data[0] = speed;
+    gTasks[newTaskId].tScrollingSpeed = speed;
 
     if (speed < 0)
-        gTasks[newTaskId].data[1] = 10;
+        gTasks[newTaskId].tVisibleColumns = 10;
     else
-        gTasks[newTaskId].data[1] = 0;
+        gTasks[newTaskId].tVisibleColumns = 0;
 
     gTasks[newTaskId].data[2] = 1;
 }
@@ -3140,13 +3143,13 @@ static void Task_SlidePowerAccWindow(u8 taskId)
     u8 i;
     s16 visibleColumns;
 
-    data[1] += data[0];
-    if (data[1] < 0)
+    tVisibleColumns += tScrollingSpeed;
+    if (tVisibleColumns < 0)
         visibleColumns = 0;
-    else if (data[1] > 10)
+    else if (tVisibleColumns > 10)
         visibleColumns = 10;
     else
-        visibleColumns = data[1];
+        visibleColumns = tVisibleColumns;
 
     if (visibleColumns > 0)
     {
@@ -3171,7 +3174,7 @@ static void Task_SlidePowerAccWindow(u8 taskId)
         Menu_EraseWindowRect(0, 19, 9, 19);
     }
 
-    if (data[0] == 0 || data[1] < 0)
+    if (tScrollingSpeed == 0 || tVisibleColumns < 0)
     {
         if (sMonSummaryScreen.currPageIndex == PSS_PAGE_BATTLE_MOVES)
         {
@@ -3182,7 +3185,7 @@ static void Task_SlidePowerAccWindow(u8 taskId)
         }
         DestroyTask(taskId);
     }
-    if (data[1] >= 10)
+    if (tVisibleColumns >= 10)
     {
         if (sMonSummaryScreen.currPageIndex == PSS_PAGE_BATTLE_MOVES)
             sub_80A00F4(data[3]);
@@ -3204,12 +3207,12 @@ static void PositionPowerAccSlidingWindow(s8 speed, u8 b)
     if (taskId == TASK_NONE)
         taskId = CreateTask(Task_SlidePowerAccWindow, 0);
 
-    gTasks[taskId].data[0] = speed;
+    gTasks[taskId].tScrollingSpeed = speed;
 
     if (speed < 0)
-        gTasks[taskId].data[1] = 10;
+        gTasks[taskId].tVisibleColumns = 10;
     else
-        gTasks[taskId].data[1] = 0;
+        gTasks[taskId].tVisibleColumns = 0;
 
     gTasks[taskId].data[2] = 0;
     gTasks[taskId].data[3] = b;
@@ -3222,13 +3225,13 @@ static void Task_SlideAppealJamWindow(u8 taskId)
     u8 i;
     s16 visibleColumns;
 
-    data[1] += data[0];
-    if (data[1] < 0)
+    tVisibleColumns += tScrollingSpeed;
+    if (tVisibleColumns < 0)
         visibleColumns = 0;
-    else if (data[1] > 10)
+    else if (tVisibleColumns > 10)
         visibleColumns = 10;
     else
-        visibleColumns = data[1];
+        visibleColumns = tVisibleColumns;
 
     if (visibleColumns > 0)
     {
@@ -3253,7 +3256,7 @@ static void Task_SlideAppealJamWindow(u8 taskId)
         Menu_EraseWindowRect(0, 19, 9, 19);
     }
 
-    if (data[0] == 0 || data[1] < 0)
+    if (tScrollingSpeed == 0 || tVisibleColumns < 0)
     {
         if (sMonSummaryScreen.currPageIndex == PSS_PAGE_CONTEST_MOVES)
         {
@@ -3264,7 +3267,7 @@ static void Task_SlideAppealJamWindow(u8 taskId)
         }
         DestroyTask(taskId);
     }
-    if (data[1] >= 10)
+    if (tVisibleColumns >= 10)
     {
         if (sMonSummaryScreen.currPageIndex == PSS_PAGE_CONTEST_MOVES)
             sub_80A00F4(data[3]);
@@ -3284,16 +3287,19 @@ static void PositionAppealJamSlidingWindow(s8 speed, u8 b)
     if (taskId == TASK_NONE)
         taskId = CreateTask(Task_SlideAppealJamWindow, 0);
 
-    gTasks[taskId].data[0] = speed;
+    gTasks[taskId].tScrollingSpeed = speed;
 
     if (speed < 0)
-        gTasks[taskId].data[1] = 10;
+        gTasks[taskId].tVisibleColumns = 10;
     else
-        gTasks[taskId].data[1] = 0;
+        gTasks[taskId].tVisibleColumns = 0;
 
     gTasks[taskId].data[2] = 0;
     gTasks[taskId].data[3] = b;
 }
+
+#undef tScrollingSpeed
+#undef tVisibleColumns
 
 static void TilemapFiveMovesDisplay(u8 remove)
 {
