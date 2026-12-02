@@ -150,7 +150,7 @@ u8 MoriDebugMenu_BreedEgg(void)
             SetMonData(&gPlayerParty[loopCounter], MON_DATA_FRIENDSHIP, &friendship);
         }
     }
-    gSaveBlock1.daycare.misc.countersEtc.stepCounter = -3;
+    gSaveBlock1.daycare.misc.progress.stepCounter = -3;
     CloseMenu();
     return TRUE;
 }

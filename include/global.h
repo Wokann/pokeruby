@@ -362,7 +362,7 @@ struct DaycareMail
     /*0x24*/ u8 names[PLAYER_NAME_LENGTH + POKEMON_NAME_LENGTH + 2];
 };
 
-struct DayCareStepCountersEtc {
+struct DayCareProgress {
     u32 steps[DAYCARE_MON_COUNT];
     u16 pendingEggPersonality;
     u8 stepCounter;
@@ -371,7 +371,7 @@ struct DayCareStepCountersEtc {
 struct DayCareMisc
 {
     struct DaycareMail mail[DAYCARE_MON_COUNT];
-    struct DayCareStepCountersEtc countersEtc;
+    struct DayCareProgress progress;
 };
 
 struct DayCare {
