@@ -1326,12 +1326,12 @@ static void ItemListMenu_InitDescription(s16 itemId)
 
     if (gBagPocketScrollStates[sCurrentBagPocket].scrollPosition + gBagPocketScrollStates[sCurrentBagPocket].cursorPosition == gBagPocketScrollStates[sCurrentBagPocket].numSlots)
     {
-        r5 = sub_8072A18(gOtherText_ReturnTo, 4, 0x68, 0x68, 1);
-        r5 += sub_8072A18(gBagMenu_ReturnToStrings[sReturnLocation], 4, 0x78, 0x68, 1);
+        r5 = Menu_PrintTextWithLineClearing(gOtherText_ReturnTo, 4, 0x68, 0x68, 1);
+        r5 += Menu_PrintTextWithLineClearing(gBagMenu_ReturnToStrings[sReturnLocation], 4, 0x78, 0x68, 1);
     }
     else
     {
-        r5 = sub_8072A18(GetItemDescription(itemId), 4, 0x68, 0x68, 1);
+        r5 = Menu_PrintTextWithLineClearing(GetItemDescription(itemId), 4, 0x68, 0x68, 1);
     }
 
     if (r5 < 3)
@@ -1467,7 +1467,7 @@ static void sub_80A4BF0(u16 *a)
             InitMenu(0, 1, 8, sContextMenuNumItems, sPopupMenuSelection, 1);
         else
             InitMenu(0, 1, 8, sContextMenuNumItems, 0, 1);
-        sub_8072DCC(0x2F);
+        Menu_SetCursorWidthInPixels(0x2F);
     }
     else
     {
@@ -1476,7 +1476,7 @@ static void sub_80A4BF0(u16 *a)
         for (i = 0; i < sContextMenuNumItems; i++)
             Menu_PrintText(sItemMenuActions[sPopupMenuActionList[i]].text, 1 + (i / 3) * 6, 6 + (i % 3) * 2);
         InitMenu(0, 1, 6, sContextMenuNumItems, 0, 1);
-        sub_8072DCC(0x2F);
+        Menu_SetCursorWidthInPixels(0x2F);
     }
     sub_80A7528(2);
 }
@@ -1782,7 +1782,7 @@ static void sub_80A5414(u8 taskId)
                 if ((sPopupMenuSelection & 1) && sPopupMenuActionList[sPopupMenuSelection - 1] != ACTION_DUMMY)
                 {
                     PlaySE(SE_SELECT);
-                    sPopupMenuSelection = MoveMenuCursor3(-1);
+                    sPopupMenuSelection = MoveMenuCursorInTwoColumns(-1);
                 }
                 break;
             }
@@ -1791,7 +1791,7 @@ static void sub_80A5414(u8 taskId)
                 if ((!(sPopupMenuSelection & 1)) && sPopupMenuActionList[sPopupMenuSelection + 1] != ACTION_DUMMY)
                 {
                     PlaySE(SE_SELECT);
-                    sPopupMenuSelection = MoveMenuCursor3(1);
+                    sPopupMenuSelection = MoveMenuCursorInTwoColumns(1);
                 }
                 break;
             }
@@ -1800,7 +1800,7 @@ static void sub_80A5414(u8 taskId)
                 if ((sPopupMenuSelection >= 2) && sPopupMenuActionList[sPopupMenuSelection - 2] != ACTION_DUMMY)
                 {
                     PlaySE(SE_SELECT);
-                    sPopupMenuSelection = MoveMenuCursor3(-2);
+                    sPopupMenuSelection = MoveMenuCursorInTwoColumns(-2);
                 }
                 break;
             }
@@ -1809,7 +1809,7 @@ static void sub_80A5414(u8 taskId)
                 if ((sPopupMenuSelection < 2) && sPopupMenuActionList[sPopupMenuSelection + 2] != ACTION_DUMMY)
                 {
                     PlaySE(SE_SELECT);
-                    sPopupMenuSelection = MoveMenuCursor3(2);
+                    sPopupMenuSelection = MoveMenuCursorInTwoColumns(2);
                 }
                 break;
             }
@@ -1838,18 +1838,18 @@ static void sub_80A5414(u8 taskId)
         if (sReturnLocation == RETURN_TO_FIELD_5)
         {
             if (sPopupMenuSelection == 0)
-                sub_8072DDC(12);
+                Menu_SetCursorWidthInTiles(12);
             else if (sPopupMenuSelection < 2)
-                sub_8072DCC(47);
+                Menu_SetCursorWidthInPixels(47);
             else
-                sub_8072DCC(48);
+                Menu_SetCursorWidthInPixels(48);
         }
         else
         {
             if (sPopupMenuSelection < 2)
-                sub_8072DCC(47);
+                Menu_SetCursorWidthInPixels(47);
             else
-                sub_8072DCC(48);
+                Menu_SetCursorWidthInPixels(48);
         }
     }
 }
@@ -1865,7 +1865,7 @@ static void sub_80A5600(u8 taskId)
             if (sPopupMenuSelection != 0 && sPopupMenuActionList[sPopupMenuSelection - 1] != ACTION_DUMMY)
             {
                 PlaySE(SE_SELECT);
-                sPopupMenuSelection = MoveMenuCursor3(-1);
+                sPopupMenuSelection = MoveMenuCursorInTwoColumns(-1);
             }
             break;
         }
@@ -1874,7 +1874,7 @@ static void sub_80A5600(u8 taskId)
             if (sPopupMenuSelection != sContextMenuNumItems - 1 && sPopupMenuSelection != 2 && sPopupMenuActionList[sPopupMenuSelection + 1] != ACTION_DUMMY)
             {
                 PlaySE(SE_SELECT);
-                sPopupMenuSelection = MoveMenuCursor3(1);
+                sPopupMenuSelection = MoveMenuCursorInTwoColumns(1);
             }
             break;
         }
@@ -1883,7 +1883,7 @@ static void sub_80A5600(u8 taskId)
             if ((sPopupMenuSelection >= 3) && sPopupMenuActionList[sPopupMenuSelection - 3] != ACTION_DUMMY)
             {
                 PlaySE(SE_SELECT);
-                sPopupMenuSelection = MoveMenuCursor3(-3);
+                sPopupMenuSelection = MoveMenuCursorInTwoColumns(-3);
             }
             break;
         }
@@ -1892,7 +1892,7 @@ static void sub_80A5600(u8 taskId)
             if ((sPopupMenuSelection < 3) && sPopupMenuActionList[sPopupMenuSelection + 3] != ACTION_DUMMY)
             {
                 PlaySE(SE_SELECT);
-                sPopupMenuSelection = MoveMenuCursor3(3);
+                sPopupMenuSelection = MoveMenuCursorInTwoColumns(3);
             }
             break;
         }
@@ -1919,15 +1919,15 @@ static void sub_80A5600(u8 taskId)
     {
         if (sPopupMenuSelection == 0)
         {
-            sub_8072DDC(12);
+            Menu_SetCursorWidthInTiles(12);
         }
         else if (sPopupMenuSelection < 3)
         {
-            sub_8072DCC(47);
+            Menu_SetCursorWidthInPixels(47);
         }
         else
         {
-            sub_8072DCC(48);
+            Menu_SetCursorWidthInPixels(48);
         }
     }
 }

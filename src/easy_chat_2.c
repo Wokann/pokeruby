@@ -1092,7 +1092,7 @@ u8 sub_80E91A4(void)
 
 void PrintEasyChatText(const u8 *str, u8 x, u8 y, u8 d)
 {
-    sub_8072AB0(str, x * 8, y * 8, 176, d * 8, 1);
+    Menu_PrintTextAndClearRemainingRows(str, x * 8, y * 8, 176, d * 8, 1);
 }
 
 void PrintEasyChatStdMessage(u8 msgId)

@@ -247,7 +247,7 @@ bool8 debug_sub_808F4AC(void)
 void debug_sub_808F4EC(void)
 {
     debug_sub_808F6BC();
-    sub_8071F40(gUnknown_Debug_083C4980);
+    Menu_PrintTextWithStdFrame(gUnknown_Debug_083C4980);
     DisplayYesNoMenu(3, 3, 1);
     gMenuCallback = debug_sub_808F648;
 }
@@ -417,7 +417,7 @@ bool8 debug_sub_808F8AC(void)
 void debug_sub_808F8CC(void)
 {
     gDebug_03000724 = 0;
-    sub_8071F40(gUnknown_Debug_083C49CA);
+    Menu_PrintTextWithStdFrame(gUnknown_Debug_083C49CA);
     Menu_BlankWindowRect(13, 6, 26, 8);
     Menu_PrintText(gUnknown_Debug_083C4ACC[0], 14, 7);
     Menu_BlankWindowRect(22, 1, 24, 2);
@@ -765,7 +765,7 @@ bool8 debug_sub_808FEBC(void)
 void debug_sub_808FECC(void)
 {
     gDebug_03000724 = 0;
-    sub_8071F40(gUnknown_Debug_083C49CA);
+    Menu_PrintTextWithStdFrame(gUnknown_Debug_083C49CA);
     Menu_BlankWindowRect(13, 6, 23, 8);
     Menu_PrintText(gUnknown_Debug_083C4B24[0], 14, 7);
     Menu_BlankWindowRect(22, 1, 24, 2);
