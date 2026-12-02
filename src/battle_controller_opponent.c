@@ -41,7 +41,7 @@ static void CompleteOnHealthbarDone(void);
 static void CompleteOnFinishedStatusAnimation(void);
 static void DoHitAnimBlinkSpriteEffect(void);
 static void OpponentDummy(void);
-extern void sub_8031B74();
+extern void FreeTrainerFrontPicGfx();
 extern void Intro_TryShinyAnimShowHealthbox(void);
 static void CompleteOnFinishedBattleAnimation(void);
 
@@ -221,7 +221,7 @@ void FreeTrainerSpriteAfterSlide(void)
 {
     if (gSprites[gBattlerSpriteIds[gActiveBattler]].callback == SpriteCallbackDummy)
     {
-        sub_8031B74(gSprites[gBattlerSpriteIds[gActiveBattler]].oam.affineParam);
+        FreeTrainerFrontPicGfx(gSprites[gBattlerSpriteIds[gActiveBattler]].oam.affineParam);
         gSprites[gBattlerSpriteIds[gActiveBattler]].oam.tileNum = gSprites[gBattlerSpriteIds[gActiveBattler]].data[5];
         FreeSpriteOamMatrix(&gSprites[gBattlerSpriteIds[gActiveBattler]]);
         DestroySprite(&gSprites[gBattlerSpriteIds[gActiveBattler]]);
@@ -1728,7 +1728,7 @@ static void OpponentHandleIntroTrainerBallThrow(void)
 
 void SpriteCB_FreeOpponentSprite(struct Sprite *sprite)
 {
-    sub_8031B74(sprite->oam.affineParam);
+    FreeTrainerFrontPicGfx(sprite->oam.affineParam);
     sprite->oam.tileNum = sprite->data[5];
     FreeSpriteOamMatrix(sprite);
     DestroySprite(sprite);

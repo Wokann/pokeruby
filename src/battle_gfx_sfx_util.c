@@ -408,7 +408,7 @@ void BattleGfxSfxDummy3(u8 gender)
 {
 }
 
-void sub_8031B74(u16 frontPicId)
+void FreeTrainerFrontPicGfx(u16 frontPicId)
 {
     FreeSpritePaletteByTag(gTrainerFrontPicPaletteTable[frontPicId].tag);
     FreeSpriteTilesByTag(gTrainerFrontPicTable[frontPicId].tag);
@@ -700,8 +700,8 @@ void BattleLoadSubstituteOrMonSpriteGfx(u8 battler, bool8 loadMonSprite)
 {
     u8 position;
     u16 palOffset;
-    const u32 *gSubstituteDollPal_;
-    u8 *src;
+    const u32 *substituteDollPal;
+    u8 *firstFrame;
     s32 i;
 
     if (loadMonSprite == FALSE)
@@ -718,11 +718,11 @@ void BattleLoadSubstituteOrMonSpriteGfx(u8 battler, bool8 loadMonSprite)
             LZDecompressVram(gSubstituteDollBackGfx, gMonSpriteGfx_Sprite_ptr[position]);
         // There is probably a way to do this without all the temp variables, but I couldn't figure it out.
         palOffset = PLTT_ID(battler);
-        gSubstituteDollPal_ = gSubstituteDollPal;
-        src = gMonSpriteGfx_Sprite_ptr[position];
+        substituteDollPal = gSubstituteDollPal;
+        firstFrame = gMonSpriteGfx_Sprite_ptr[position];
         for (i = 0; i < MAX_MON_PIC_FRAMES - 1; i++)
-            DmaCopy32(3, src, src + i * MON_PIC_SIZE + MON_PIC_SIZE, MON_PIC_SIZE);
-        LoadCompressedPalette(gSubstituteDollPal_, OBJ_PLTT_OFFSET + palOffset, PLTT_SIZE_4BPP);
+            DmaCopy32(3, firstFrame, firstFrame + i * MON_PIC_SIZE + MON_PIC_SIZE, MON_PIC_SIZE);
+        LoadCompressedPalette(substituteDollPal, OBJ_PLTT_OFFSET + palOffset, PLTT_SIZE_4BPP);
     }
     else
     {
