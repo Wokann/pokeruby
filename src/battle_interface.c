@@ -356,47 +356,47 @@ const struct SpriteTemplate gStatusSummaryBallsSpriteTemplates[] = {
     }
 };
 
-u8 *const gUnknown_0820A804[2] =
+u8 *const gPlayerSingleHealthboxLevelTextVram[2] =
 {
     OBJ_VRAM0 + TILE_SIZE_4BPP * 74,
     OBJ_VRAM0 + TILE_SIZE_4BPP * 75,
 };
 
-u8 *const gUnknown_0820A80C[2] =
+u8 *const gOpponentHealthboxLevelTextVram[2] =
 {
     OBJ_VRAM0 + TILE_SIZE_4BPP * 41,
     OBJ_VRAM0 + TILE_SIZE_4BPP * 42,
 };
 
-u8 *const gUnknown_0820A814[2] =
+u8 *const gPlayerDoubleHealthboxLevelTextVram[2] =
 {
     OBJ_VRAM0 + TILE_SIZE_4BPP * 42,
     OBJ_VRAM0 + TILE_SIZE_4BPP * 43,
 };
 
-const u8 gUnknown_0820A81C[] = __("{COLOR DARK_GRAY}{HIGHLIGHT RED}                        ");
+const u8 gText_HealthboxLevelFill[] = __("{COLOR DARK_GRAY}{HIGHLIGHT RED}                        ");
 
-u8 *const gUnknown_0820A83C[3] =
+u8 *const gPlayerSingleHealthboxCurrentHpTextVram[3] =
 {
     OBJ_VRAM0 + TILE_SIZE_4BPP * 31,
     OBJ_VRAM0 + TILE_SIZE_4BPP * 88,
     OBJ_VRAM0 + TILE_SIZE_4BPP * 89,
 };
 
-u8 *const gUnknown_0820A848[3] =
+u8 *const gOpponentSingleHealthboxCurrentHpTextVram[3] =
 {
     OBJ_VRAM0 + TILE_SIZE_4BPP * 22,
     OBJ_VRAM0 + TILE_SIZE_4BPP * 23,
     OBJ_VRAM0 + TILE_SIZE_4BPP * 48,
 };
 
-u8 *const gUnknown_0820A854[2] =
+u8 *const gPlayerSingleHealthboxMaxHpTextVram[2] =
 {
     OBJ_VRAM0 + TILE_SIZE_4BPP * 90,
     OBJ_VRAM0 + TILE_SIZE_4BPP * 91,
 };
 
-u8 *const gUnknown_0820A85C[2] =
+u8 *const gOpponentSingleHealthboxMaxHpTextVram[2] =
 {
     OBJ_VRAM0 + TILE_SIZE_4BPP * 49,
     OBJ_VRAM0 + TILE_SIZE_4BPP * 50,
@@ -404,7 +404,7 @@ u8 *const gUnknown_0820A85C[2] =
 
 static const u8 sDarkGrayText_RedHighlight[] = _("{COLOR DARK_GRAY}{HIGHLIGHT RED}              /");
 
-u8 *const gUnknown_0820A87C[6] =
+u8 *const gHealthboxCurrentHpTextVram[6] =
 {
     OBJ_VRAM0 + TILE_SIZE_4BPP * 0,
     OBJ_VRAM0 + TILE_SIZE_4BPP * 1,
@@ -414,7 +414,7 @@ u8 *const gUnknown_0820A87C[6] =
     OBJ_VRAM0 + TILE_SIZE_4BPP * 5,
 };
 
-u8 *const gUnknown_0820A894[2] =
+u8 *const gHealthboxMaxHpTextVram[2] =
 {
     OBJ_VRAM0 + TILE_SIZE_4BPP * 6,
     OBJ_VRAM0 + TILE_SIZE_4BPP * 7,
@@ -423,7 +423,7 @@ u8 *const gUnknown_0820A894[2] =
 const u8 gEmptyDarkGrayText_TransparentHighlight[] = __("{COLOR DARK_GRAY}{HIGHLIGHT TRANSPARENT}              ");
 const u8 gText_HealthboxNickname[] = _("{HIGHLIGHT RED}");
 
-u8 *const gUnknown_0820A8B4[10] =
+u8 *const gPlayerSingleHealthboxNicknameTextVram[10] =
 {
     OBJ_VRAM0 + TILE_SIZE_4BPP *  2,
     OBJ_VRAM0 + TILE_SIZE_4BPP *  3,
@@ -437,7 +437,7 @@ u8 *const gUnknown_0820A8B4[10] =
     OBJ_VRAM0 + TILE_SIZE_4BPP * 67,
 };
 
-u8 *const gUnknown_0820A8DC[10] =
+u8 *const gOpponentHealthboxNicknameTextVram[10] =
 {
     OBJ_VRAM0 + TILE_SIZE_4BPP *  1,
     OBJ_VRAM0 + TILE_SIZE_4BPP *  2,
@@ -451,7 +451,7 @@ u8 *const gUnknown_0820A8DC[10] =
     OBJ_VRAM0 + TILE_SIZE_4BPP * 34,
 };
 
-u8 *const gUnknown_0820A904[10] =
+u8 *const gPlayerDoubleHealthboxNicknameTextVram[10] =
 {
     OBJ_VRAM0 + TILE_SIZE_4BPP *  2,
     OBJ_VRAM0 + TILE_SIZE_4BPP *  3,
@@ -484,7 +484,7 @@ static s32 CalcNewBarValue(s32 maxValue, s32 oldValue, s32 receivedValue, s32 *c
 static u8 GetScaledExpFraction(s32 oldValue, s32 receivedValue, s32 maxValue, u8 scale);
 static void MoveBattleBarGraphically(u8 battler, u8 whichBar);
 static u8 CalcBarFilledPixels(s32 maxValue, s32 oldValue, s32 receivedValue, s32 *currValue, u8 *pixelsArray, u8 scale);
-static void sub_8046128(struct BattleInterfaceStruct1 *barInfo, int *currValue, u16 *dest);
+static void WritePartyMenuHpBarTiles(struct PartyMenuHpBarInfo *barInfo, int *currValue, u16 *dest);
 
 static s32 DummiedOutFunction(s16 unused1, s16 unused2, s32 unused3)
 {
@@ -828,26 +828,26 @@ void InitBattlerHealthboxCoords(u8 battler)
 /*static*/ void UpdateLvlInHealthbox(u8 healthboxSpriteId, u8 lvl)
 {
     u8 text[30];
-    u8 *const *r7;
+    u8 *const *levelTextVram;
     u8 *ptr;
     s32 i;
-    s32 two;
+    s32 numTiles;
 
     // TODO: Make this a local variable
-    memcpy(text, gUnknown_0820A81C, sizeof(text));
+    memcpy(text, gText_HealthboxLevelFill, sizeof(text));
     if (!IsDoubleBattle())
     {
         if (GetBattlerSide(gSprites[healthboxSpriteId].hMain_Battler) == B_SIDE_PLAYER)
-            r7 = gUnknown_0820A804;
+            levelTextVram = gPlayerSingleHealthboxLevelTextVram;
         else
-            r7 = gUnknown_0820A80C;
+            levelTextVram = gOpponentHealthboxLevelTextVram;
     }
     else
     {
         if (GetBattlerSide(gSprites[healthboxSpriteId].hMain_Battler) == B_SIDE_PLAYER)
-            r7 = gUnknown_0820A814;
+            levelTextVram = gPlayerDoubleHealthboxLevelTextVram;
         else
-            r7 = gUnknown_0820A80C;
+            levelTextVram = gOpponentHealthboxLevelTextVram;
     }
 
     ptr = text + 6;
@@ -876,9 +876,9 @@ void InitBattlerHealthboxCoords(u8 battler)
     *(ptr++) = EOS;
     RenderTextHandleBold(eBattleInterfaceGfxBuffer, text);
 
-    two = 2;
-    for (i = 0; i < two; i++)
-        CpuCopy32(&eBattleInterfaceGfxBuffer[i * 2 * TILE_SIZE_4BPP + TILE_SIZE_4BPP], r7[i] + gSprites[healthboxSpriteId].oam.tileNum * TILE_SIZE_4BPP, TILE_SIZE_4BPP);
+    numTiles = 2;
+    for (i = 0; i < numTiles; i++)
+        CpuCopy32(&eBattleInterfaceGfxBuffer[i * 2 * TILE_SIZE_4BPP + TILE_SIZE_4BPP], levelTextVram[i] + gSprites[healthboxSpriteId].oam.tileNum * TILE_SIZE_4BPP, TILE_SIZE_4BPP);
 }
 
 void UpdateHpTextInHealthbox(u8 healthboxSpriteId, s16 value, u8 maxOrCurrent)
@@ -886,9 +886,9 @@ void UpdateHpTextInHealthbox(u8 healthboxSpriteId, s16 value, u8 maxOrCurrent)
     u8 text[0x14];
     u8 *ptr;
     s32 battler;
-    u8 *const *r4;
+    u8 *const *hpTextVram;
     s32 i;
-    u8 r8;
+    u8 numTiles;
 
     // TODO: make this a local variable
     memcpy(text, sDarkGrayText_RedHighlight, sizeof(text));
@@ -906,10 +906,10 @@ void UpdateHpTextInHealthbox(u8 healthboxSpriteId, s16 value, u8 maxOrCurrent)
         if (maxOrCurrent == HP_CURRENT)
         {
             if (GetBattlerSide(gSprites[healthboxSpriteId].hMain_Battler) == B_SIDE_PLAYER)
-                r4 = gUnknown_0820A83C;
+                hpTextVram = gPlayerSingleHealthboxCurrentHpTextVram;
             else
-                r4 = gUnknown_0820A848;
-            r8 = 3;
+                hpTextVram = gOpponentSingleHealthboxCurrentHpTextVram;
+            numTiles = 3;
             ptr = AlignBoldTextInteger(ptr, value, 19, 1);
             *(ptr++) = CHAR_SLASH;
             *(ptr++) = EOS;
@@ -917,20 +917,20 @@ void UpdateHpTextInHealthbox(u8 healthboxSpriteId, s16 value, u8 maxOrCurrent)
         else
         {
             if (GetBattlerSide(gSprites[healthboxSpriteId].hMain_Battler) == B_SIDE_PLAYER)
-                r4 = gUnknown_0820A854;
+                hpTextVram = gPlayerSingleHealthboxMaxHpTextVram;
             else
-                r4 = gUnknown_0820A85C;
-            r8 = 2;
+                hpTextVram = gOpponentSingleHealthboxMaxHpTextVram;
+            numTiles = 2;
             ptr = AlignBoldTextInteger(ptr, value, 15, 1);
         }
         RenderTextHandleBold(eBattleInterfaceGfxBuffer, text);
         //asm(""::"r"(a));
         //_080441B6
-        for (i = 0; i < r8; i++)  // _080440BC
+        for (i = 0; i < numTiles; i++)  // _080440BC
         {
             CpuCopy32(
                 &eBattleInterfaceGfxBuffer[i * 2 * TILE_SIZE_4BPP + TILE_SIZE_4BPP],
-                r4[i] + gSprites[healthboxSpriteId].oam.tileNum * TILE_SIZE_4BPP,
+                hpTextVram[i] + gSprites[healthboxSpriteId].oam.tileNum * TILE_SIZE_4BPP,
                 0x20
             );
         }
@@ -941,8 +941,8 @@ static void UpdateHpTextInHealthboxInDoubles(u8 healthboxSpriteId, s16 value, u8
 {
     u8 text[0x14];
     u8 *ptr;
-    u8 *const *r7;
-    int r10;
+    u8 *const *hpTextVram;
+    int numTiles;
     int r4;
     int i;
 
@@ -954,16 +954,16 @@ static void UpdateHpTextInHealthboxInDoubles(u8 healthboxSpriteId, s16 value, u8
     ptr = text + 6;
     if (maxOrCurrent == HP_CURRENT)
     {
-        r7 = gUnknown_0820A87C;
-        r10 = 6;
+        hpTextVram = gHealthboxCurrentHpTextVram;
+        numTiles = 6;
         ptr = AlignBoldTextInteger(ptr, value, 0x2B, 1);
         *(ptr++) = CHAR_SLASH;
         *(ptr++) = EOS;
     }
     else
     {
-        r7 = gUnknown_0820A894;
-        r10 = 2;
+        hpTextVram = gHealthboxMaxHpTextVram;
+        numTiles = 2;
         AlignBoldTextInteger(ptr, value, 0xF, 1);
         if (GetBattlerSide(r4) == B_SIDE_PLAYER)
         {
@@ -972,9 +972,9 @@ static void UpdateHpTextInHealthboxInDoubles(u8 healthboxSpriteId, s16 value, u8
     }
     r4 = gSprites[healthboxSpriteId].hMain_HealthBarSpriteId;
     RenderTextHandleBold(eBattleInterfaceGfxBuffer, text);
-    for (i = 0; i < r10; i++)
+    for (i = 0; i < numTiles; i++)
     {
-        CpuCopy32((void *)(&eBattleInterfaceGfxBuffer[i * 2 * TILE_SIZE_4BPP + TILE_SIZE_4BPP]), r7[i] + gSprites[r4].oam.tileNum * TILE_SIZE_4BPP, TILE_SIZE_4BPP);
+        CpuCopy32((void *)(&eBattleInterfaceGfxBuffer[i * 2 * TILE_SIZE_4BPP + TILE_SIZE_4BPP]), hpTextVram[i] + gSprites[r4].oam.tileNum * TILE_SIZE_4BPP, TILE_SIZE_4BPP);
     }
 }
 
@@ -984,17 +984,17 @@ static void PrintSafariMonInfo(u8 healthboxSpriteId, struct Pokemon *mon)
     s32 j;
     u8* spriteTileNum;
     u8 *barFontGfx;
-    u8 i, var, nature, healthBarSpriteId;
+    u8 i, numTiles, nature, healthBarSpriteId;
 
     // TODO: make this a local variable
     memcpy(text, sDarkGrayText_RedHighlight, sizeof(text));
     barFontGfx = &eBattleInterfaceGfxBuffer[0x520 + GetBattlerPosition(gSprites[healthboxSpriteId].hMain_Battler) * 0x180];
-    var = 5;
+    numTiles = 5;
     nature = GetNature(mon);
     StringCopy(text + 6, gNatureNamePointers[nature]);
     RenderTextHandleBold(barFontGfx, text);
 
-    for (j = 6, i = 0; i < var; i++, j++)
+    for (j = 6, i = 0; i < numTiles; i++, j++)
     {
         u8 elementId;
 
@@ -1008,7 +1008,7 @@ static void PrintSafariMonInfo(u8 healthboxSpriteId, struct Pokemon *mon)
         CpuCopy32(GetHealthboxElementGfxPtr(elementId), &barFontGfx[i * 64], TILE_SIZE_4BPP);
     }
 
-    for (j = 1; j < var + 1; j++)
+    for (j = 1; j < numTiles + 1; j++)
     {
         spriteTileNum = (gSprites[healthboxSpriteId].oam.tileNum + (j % 8) + (j / 8 * 64)) * TILE_SIZE_4BPP + (void *)OBJ_VRAM0;
         CpuCopy32(barFontGfx, spriteTileNum, TILE_SIZE_4BPP);
@@ -1560,8 +1560,8 @@ static void SpriteCB_StatusSummaryBalls_OnSwitchout(struct Sprite *sprite)
     u8 language;
     u8 *ptr;
     s32 i;
-    s32 _7;
-    u8 *const *r1;
+    s32 numTiles;
+    u8 *const *nicknameTextVram;
 
     StringCopy(gDisplayedStringBattle, gText_HealthboxNickname);
     GetMonData(mon, MON_DATA_NICKNAME, nickname);
@@ -1606,7 +1606,7 @@ static void SpriteCB_StatusSummaryBalls_OnSwitchout(struct Sprite *sprite)
     RenderTextHandleBold(ptr, gDisplayedStringBattle);
 
     i = 0;
-    _7 = 7;
+    numTiles = 7;
     if (GetMonData(mon, MON_DATA_LANGUAGE) == LANGUAGE_JAPANESE
      && GetMonData(mon, MON_DATA_IS_EGG) == 0)
     {
@@ -1620,57 +1620,57 @@ static void SpriteCB_StatusSummaryBalls_OnSwitchout(struct Sprite *sprite)
             }
             else
             {
-                u8 r0;
+                u8 elementId;
 
                 if ((*p >= 0x37 && *p <= 0x4A) || (*p >= 0x87 && *p <= 0x9A))
-                    r0 = 0x2C;
+                    elementId = 0x2C;
                 else if ((*p >= 0x4B && *p <= 0x4F) || (*p >= 0x9B && *p <= 0x9F))
-                    r0 = 0x2D;
+                    elementId = 0x2D;
                 else
-                    r0 = 0x2B;
+                    elementId = 0x2B;
 
-                CpuCopy32(GetHealthboxElementGfxPtr(r0), ptr + 0x40 * i, TILE_SIZE_4BPP);
+                CpuCopy32(GetHealthboxElementGfxPtr(elementId), ptr + 0x40 * i, TILE_SIZE_4BPP);
                 i++;
                 p++;
             }
         }
     }
 
-    for (; i < _7; i++)
+    for (; i < numTiles; i++)
         CpuCopy32(GetHealthboxElementGfxPtr(HEALTHBOX_GFX_43), ptr + 64 * i, TILE_SIZE_4BPP);
 
     if (GetBattlerSide(gSprites[healthboxSpriteId].hMain_Battler) == B_SIDE_PLAYER && !IsDoubleBattle())
     {
-        r1 = (u8 *const *)gUnknown_0820A8B4;
-        for (i = 0; i < _7; i++)
+        nicknameTextVram = (u8 *const *)gPlayerSingleHealthboxNicknameTextVram;
+        for (i = 0; i < numTiles; i++)
         {
-            u8 *r4 = r1[i];
+            u8 *objVram = nicknameTextVram[i];
 
-            r4 += gSprites[healthboxSpriteId].oam.tileNum * TILE_SIZE_4BPP;
-            CpuCopy32(ptr, r4, TILE_SIZE_4BPP);
+            objVram += gSprites[healthboxSpriteId].oam.tileNum * TILE_SIZE_4BPP;
+            CpuCopy32(ptr, objVram, TILE_SIZE_4BPP);
             ptr += TILE_SIZE_4BPP;
 
-            r4 += 0x100;
-            CpuCopy32(ptr, r4, TILE_SIZE_4BPP);
+            objVram += 0x100;
+            CpuCopy32(ptr, objVram, TILE_SIZE_4BPP);
             ptr += TILE_SIZE_4BPP;
         }
     }
     else
     {
         if (GetBattlerSide(gSprites[healthboxSpriteId].hMain_Battler) == B_SIDE_PLAYER)
-            r1 = (u8 *const *)gUnknown_0820A904;
+            nicknameTextVram = (u8 *const *)gPlayerDoubleHealthboxNicknameTextVram;
         else
-            r1 = (u8 *const *)gUnknown_0820A8DC;
-        for (i = 0; i < _7; i++)
+            nicknameTextVram = (u8 *const *)gOpponentHealthboxNicknameTextVram;
+        for (i = 0; i < numTiles; i++)
         {
-            u8 *r4 = r1[i];
+            u8 *objVram = nicknameTextVram[i];
 
-            r4 += gSprites[healthboxSpriteId].oam.tileNum * TILE_SIZE_4BPP;
-            CpuCopy32(ptr, r4, TILE_SIZE_4BPP);
+            objVram += gSprites[healthboxSpriteId].oam.tileNum * TILE_SIZE_4BPP;
+            CpuCopy32(ptr, objVram, TILE_SIZE_4BPP);
             ptr += TILE_SIZE_4BPP;
 
-            r4 += 0x100;
-            CpuCopy32(ptr, r4, TILE_SIZE_4BPP);
+            objVram += 0x100;
+            CpuCopy32(ptr, objVram, TILE_SIZE_4BPP);
             ptr += TILE_SIZE_4BPP;
         }
     }
@@ -1844,26 +1844,26 @@ static u8 GetStatusIconForBattlerId(u8 statusElementId, u8 battler)
 
 /*static*/ void UpdateSafariBallsTextOnHealthbox(u8 healthboxSpriteId)
 {
-    u8 *r6;
-    u8 r8;
+    u8 *barFontGfx;
+    u8 numTiles;
     u8 i;
-    s32 r7;
+    s32 tileIndex;
     u8 *addr;
 
-    r6 = &eBattleInterfaceGfxBuffer[0x520 + GetBattlerPosition(gSprites[healthboxSpriteId].hMain_Battler) * 0x180];
-    r8 = 7;
-    RenderTextHandleBold(r6, gText_SafariBalls);
-    for (i = 0; i < r8; i++)
-        CpuCopy32(GetHealthboxElementGfxPtr(HEALTHBOX_GFX_43), r6 + i * 64, TILE_SIZE_4BPP);
-    for (r7 = 3; r7 < 3 + r8; r7++)
+    barFontGfx = &eBattleInterfaceGfxBuffer[0x520 + GetBattlerPosition(gSprites[healthboxSpriteId].hMain_Battler) * 0x180];
+    numTiles = 7;
+    RenderTextHandleBold(barFontGfx, gText_SafariBalls);
+    for (i = 0; i < numTiles; i++)
+        CpuCopy32(GetHealthboxElementGfxPtr(HEALTHBOX_GFX_43), barFontGfx + i * 64, TILE_SIZE_4BPP);
+    for (tileIndex = 3; tileIndex < 3 + numTiles; tileIndex++)
     {
-        addr = OBJ_VRAM0 + (gSprites[healthboxSpriteId].oam.tileNum + (r7 % 8) + (r7 / 8 * 64)) * TILE_SIZE_4BPP;
-        CpuCopy32(r6, addr, TILE_SIZE_4BPP);
-        r6 += TILE_SIZE_4BPP;
+        addr = OBJ_VRAM0 + (gSprites[healthboxSpriteId].oam.tileNum + (tileIndex % 8) + (tileIndex / 8 * 64)) * TILE_SIZE_4BPP;
+        CpuCopy32(barFontGfx, addr, TILE_SIZE_4BPP);
+        barFontGfx += TILE_SIZE_4BPP;
 
-        addr = OBJ_VRAM0 + (8 + gSprites[healthboxSpriteId].oam.tileNum + (r7 % 8) + (r7 / 8 * 64)) * TILE_SIZE_4BPP;
-        CpuCopy32(r6, addr, TILE_SIZE_4BPP);
-        r6 += TILE_SIZE_4BPP;
+        addr = OBJ_VRAM0 + (8 + gSprites[healthboxSpriteId].oam.tileNum + (tileIndex % 8) + (tileIndex / 8 * 64)) * TILE_SIZE_4BPP;
+        CpuCopy32(barFontGfx, addr, TILE_SIZE_4BPP);
+        barFontGfx += TILE_SIZE_4BPP;
     }
 
 }
@@ -1872,7 +1872,7 @@ static u8 GetStatusIconForBattlerId(u8 statusElementId, u8 battler)
 {
     u8 *r7;
     u8 status;
-    s32 r6;
+    s32 numTiles;
     s32 i;
 
     r7 = StringCopy(gDisplayedStringBattle, gText_SafariBallLeft);
@@ -1880,10 +1880,10 @@ static u8 GetStatusIconForBattlerId(u8 statusElementId, u8 battler)
     StringAppend(r7, BattleText_HighlightRed);
     status = GetBattlerPosition(gSprites[healthboxSpriteId].hMain_Battler);
     r7 = &eBattleInterfaceGfxBuffer[0x520 + status * 0x180];
-    r6 = 5;
+    numTiles = 5;
     RenderTextHandleBold(r7, gDisplayedStringBattle);
     r7 = &eBattleInterfaceGfxBuffer[0x520 + status * 0x180 + 32];
-    for (i = 6; i < 6 + r6; i++)
+    for (i = 6; i < 6 + numTiles; i++)
     {
         CpuCopy32(r7, OBJ_VRAM0 + (gSprites[healthboxSpriteId].oam.tileNum + 0x18 + (i % 8) + (i / 8 * 64)) * TILE_SIZE_4BPP, TILE_SIZE_4BPP);
         r7 += 64;
@@ -2057,7 +2057,7 @@ static void MoveBattleBarGraphically(u8 battler, u8 whichBar)
 static s32 CalcNewBarValue(s32 maxValue, s32 oldValue, s32 receivedValue, s32 *currValue, u8 scale, u16 toAdd)
 {
     u8 totalPixels = scale * TILE_WIDTH;
-    s32 r6;
+    s32 currentValue;
     s32 ret;
 
     if (*currValue == -32768)
@@ -2075,16 +2075,16 @@ static s32 CalcNewBarValue(s32 maxValue, s32 oldValue, s32 receivedValue, s32 *c
         oldValue = maxValue;
     if (maxValue < totalPixels)
     {
-        s32 var = Q_24_8_TO_INT(*currValue);
+        s32 currentInt = Q_24_8_TO_INT(*currValue);
 
-        r6 = *currValue;
-        if (oldValue == var && (r6 & 0xFF) == 0)
+        currentValue = *currValue;
+        if (oldValue == currentInt && (currentValue & 0xFF) == 0)
             return -1;
     }
     else
     {
-        r6 = *currValue;
-        if (oldValue == r6)
+        currentValue = *currValue;
+        if (oldValue == currentValue)
             return -1;
     }
     //_08045FC4
@@ -2094,7 +2094,7 @@ static s32 CalcNewBarValue(s32 maxValue, s32 oldValue, s32 receivedValue, s32 *c
 
         if (receivedValue < 0)
         {
-            *currValue = r6 + toAdd;
+            *currValue = currentValue + toAdd;
             ret = Q_24_8_TO_INT(*currValue);
             if (ret >= oldValue)
             {
@@ -2105,7 +2105,7 @@ static s32 CalcNewBarValue(s32 maxValue, s32 oldValue, s32 receivedValue, s32 *c
         //_08045FE2
         else
         {
-            *currValue = r6 - toAdd;
+            *currValue = currentValue - toAdd;
             ret = Q_24_8_TO_INT(*currValue);
             if ((*currValue & 0xFF) > 0)
                 ret++;
@@ -2181,23 +2181,23 @@ static u8 CalcBarFilledPixels(s32 maxValue, s32 oldValue, s32 receivedValue, s32
     return r3;
 }
 
-// These two functions seem as if they were made for testing the health bar.
-s16 sub_80460C8(struct BattleInterfaceStruct1 *barInfo, int *currValue, u16 *dest, int unused)
+// The party menu draws HP bars into its background tilemap.
+s16 UpdatePartyMenuHpBar(struct PartyMenuHpBarInfo *barInfo, int *currValue, u16 *dest, int unused)
 {
     u16 ret;
-    s16 r1;
+    s16 value;
 
     ret = CalcNewBarValue(barInfo->maxValue, barInfo->oldValue, barInfo->receivedValue, currValue, B_HEALTHBAR_PIXELS / TILE_WIDTH, 1);
-    sub_8046128(barInfo, currValue, dest);
+    WritePartyMenuHpBarTiles(barInfo, currValue, dest);
     if (barInfo->maxValue < B_HEALTHBAR_PIXELS)
-        r1 = Q_24_8_TO_INT(*currValue);
+        value = Q_24_8_TO_INT(*currValue);
     else
-        r1 = *currValue;
-    DummiedOutFunction(barInfo->maxValue, r1, unused);
+        value = *currValue;
+    DummiedOutFunction(barInfo->maxValue, value, unused);
     return ret;
 }
 
-static void sub_8046128(struct BattleInterfaceStruct1 *barInfo, int *currValue, u16 *dest)
+static void WritePartyMenuHpBarTiles(struct PartyMenuHpBarInfo *barInfo, int *currValue, u16 *dest)
 {
     u8 pixels[B_HEALTHBAR_PIXELS / TILE_WIDTH];
     u16 src[B_HEALTHBAR_PIXELS / TILE_WIDTH];
@@ -2205,7 +2205,7 @@ static void sub_8046128(struct BattleInterfaceStruct1 *barInfo, int *currValue, 
 
     CalcBarFilledPixels(barInfo->maxValue, barInfo->oldValue, barInfo->receivedValue, currValue, (u8 *)pixels, B_HEALTHBAR_PIXELS / TILE_WIDTH);
     for (i = 0; i < B_HEALTHBAR_PIXELS / TILE_WIDTH; i++)
-        src[i] = (barInfo->unkC_0 << 12) | (barInfo->unk10 + pixels[i]);
+        src[i] = (barInfo->paletteNum << 12) | (barInfo->baseTileNum + pixels[i]);
     CpuCopy16(src, dest, sizeof(src));
 }
 
