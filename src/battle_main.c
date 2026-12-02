@@ -2002,7 +2002,7 @@ void StartDebugBattleFromPartyEditor(void)
     }
     else if (gDebugBattlePartyData[0][0x22] == 7)
     {
-        gDebugBattleFlags |= 0x20;
+        gDebugBattleFlags |= BATTLE_DEBUG_NO_TRAINER_ITEMS;
         PlayBattleBGM();
     }
     else if (gDebugBattlePartyData[0][0x22] == 6)
@@ -2016,7 +2016,7 @@ void StartDebugBattleFromPartyEditor(void)
     }
     else if (gDebugBattlePartyData[0][0x22] == 5)
     {
-        gDebugBattleFlags |= 0x21;
+        gDebugBattleFlags |= BATTLE_DEBUG_NO_TRAINER_ITEMS | 0x01;
         PlayBattleBGM();
     }
     else

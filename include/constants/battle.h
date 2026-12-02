@@ -70,6 +70,9 @@ enum BattlerId
 #define BATTLE_TYPE_REGI            0x4000
 #define BATTLE_TYPE_LINK_DOUBLE     (BATTLE_TYPE_MULTI | BATTLE_TYPE_TRAINER | BATTLE_TYPE_LINK | BATTLE_TYPE_DOUBLE)
 
+// Debug Battle Flags
+#define BATTLE_DEBUG_NO_TRAINER_ITEMS (1 << 5)
+
 // Battle Outcome defines
 #define B_OUTCOME_WON                  0x1
 #define B_OUTCOME_LOST                 0x2

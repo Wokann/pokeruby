@@ -478,7 +478,7 @@ void AI_TrySwitchOrUseItem(void)
         else
         {
             #if DEBUG
-            if (!(gDebugBattleFlags & 0x20) && ShouldUseItem())
+            if (!(gDebugBattleFlags & BATTLE_DEBUG_NO_TRAINER_ITEMS) && ShouldUseItem())
                 return;
             #else
             if (ShouldUseItem())
