@@ -8,8 +8,8 @@ struct PCScreenEffectStruct
     /*0x04*/ u16 horzIncrement;
     /*0x06*/ u16 vertIncrement;
     /*0x08*/ u16 state;
-    /*0x0A*/ u16 unk0A;
-    /*0x0C*/ s16 unk0C;
+    /*0x0A*/ u16 spritesFinished;
+    /*0x0C*/ s16 revealHalfHeight;
     /*0x10*/ u32 selectedPalettes;
 };
 

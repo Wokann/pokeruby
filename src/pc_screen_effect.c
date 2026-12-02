@@ -5,99 +5,106 @@
 #include "sprite.h"
 #include "pc_screen_effect.h"
 #include "fldeff_misc.h"
-static void sub_80C603C(void);
-static void sub_80C6078(void);
-static void sub_80C60CC(struct Sprite *);
-static void sub_80C6130(struct Sprite *);
+static void HBlankCB_PCScreenBlend(void);
+static void HBlankCB_PCScreenReveal(void);
+static void SpriteCB_PCScreenMoveOutward(struct Sprite *);
+static void SpriteCB_PCScreenMoveInward(struct Sprite *);
 static void HBlankIntrOn(IntrFunc);
 static void HBlankIntrOff(void);
 
-struct OamData gOamData_83D18D8 = {
+struct OamData gPCScreenEffectOam = {
     .shape = SPRITE_SHAPE(32x8),
     .size = SPRITE_SIZE(32x8)
 };
 
-union AnimCmd gSpriteAnim_83D18E0[] = {
+union AnimCmd gPCScreenEffectAnim[] = {
     ANIMCMD_FRAME(0, 5),
     ANIMCMD_END
 };
 
-const union AnimCmd *gSpriteAnimTable_83D18E8[] = {
-    gSpriteAnim_83D18E0
+const union AnimCmd *gPCScreenEffectAnimTable[] = {
+    gPCScreenEffectAnim
 };
 
-u16 gUnknownPal_083D18EC[] = INCBIN_U16("graphics/unknown/unknown_3D18EC.gbapal");
-u8 gUnknownGfx_083D190C[] = INCBIN_U8("graphics/unknown/unknown_3D190C.4bpp");
+u16 gPCScreenEffectPal[] = INCBIN_U16("graphics/pc_screen_effect/palette.gbapal");
+u8 gPCScreenEffectGfx[] = INCBIN_U8("graphics/pc_screen_effect/tiles.4bpp");
 
-EWRAM_DATA struct PCScreenEffectStruct *gUnknown_020387EC = NULL;
+EWRAM_DATA struct PCScreenEffectStruct *gPCScreenEffect = NULL;
 
-void ComputerScreenOpenEffect(struct PCScreenEffectStruct *unkStruct)
+#define PC_SCREEN_EFFECT_SPRITE_COUNT 8
+
+#define sXDelta     data[0]
+#define sDirection  data[1]
+#define sTargetX    data[2]
+#define sFinished   data[4]
+
+void ComputerScreenOpenEffect(struct PCScreenEffectStruct *effect)
 {
     u16 i;
 
-    struct SpriteSheet sprSheet = { gUnknownGfx_083D190C, sizeof(gUnknownGfx_083D190C), 0 };
-    struct SpritePalette sprPalette = { gUnknownPal_083D18EC, 0 };
+    struct SpriteSheet sprSheet = { gPCScreenEffectGfx, sizeof(gPCScreenEffectGfx), 0 };
+    struct SpritePalette sprPalette = { gPCScreenEffectPal, 0 };
     struct SpriteTemplate sprTemplate =
         {
             0,
             0,
-            &gOamData_83D18D8,
-            gSpriteAnimTable_83D18E8,
+            &gPCScreenEffectOam,
+            gPCScreenEffectAnimTable,
             NULL,
             gDummySpriteAffineAnimTable,
-            sub_80C60CC,
+            SpriteCB_PCScreenMoveOutward,
         };
 
-    sprSheet.tag = unkStruct->tileTag;
-    sprTemplate.tileTag =  unkStruct->tileTag;
-    sprPalette.tag = unkStruct->paletteTag;
-    sprTemplate.paletteTag = unkStruct->paletteTag;
+    sprSheet.tag = effect->tileTag;
+    sprTemplate.tileTag =  effect->tileTag;
+    sprPalette.tag = effect->paletteTag;
+    sprTemplate.paletteTag = effect->paletteTag;
 
     LoadSpriteSheet(&sprSheet);
     LoadSpritePalette(&sprPalette);
 
-    unkStruct->unk0C = 1;
-    unkStruct->unk0A = 0;
-    unkStruct->state = 0;
-    unkStruct->selectedPalettes  = ~(0x10000 << IndexOfSpritePaletteTag(unkStruct->paletteTag)) & PALETTES_OBJECTS;
+    effect->revealHalfHeight = 1;
+    effect->spritesFinished = 0;
+    effect->state = 0;
+    effect->selectedPalettes  = ~(0x10000 << IndexOfSpritePaletteTag(effect->paletteTag)) & PALETTES_OBJECTS;
 
-    if (unkStruct->horzIncrement == 0)
-        unkStruct->horzIncrement = 16;
+    if (effect->horzIncrement == 0)
+        effect->horzIncrement = 16;
 
-    if (unkStruct->vertIncrement == 0)
-        unkStruct->vertIncrement = 20;
+    if (effect->vertIncrement == 0)
+        effect->vertIncrement = 20;
 
-    gUnknown_020387EC = unkStruct;
+    gPCScreenEffect = effect;
 
-    for (i = 0; i < 8; i++)
+    for (i = 0; i < PC_SCREEN_EFFECT_SPRITE_COUNT; i++)
     {
         u8 spriteId = CreateSprite(&sprTemplate, 32 * i + 8, DISPLAY_HEIGHT / 2, 0);
         if (spriteId == MAX_SPRITES)
             break;
-        gSprites[spriteId].data[0] = (i < 4) ? -unkStruct->horzIncrement : unkStruct->horzIncrement;
+        gSprites[spriteId].sXDelta = (i < 4) ? -effect->horzIncrement : effect->horzIncrement;
     }
 
     REG_BLDCNT = BLDCNT_TGT1_ALL | BLDCNT_EFFECT_LIGHTEN;
     REG_BLDY = 16;
 }
 
-bool8 sub_80C5DCC(void)
+bool8 UpdateComputerScreenOpenEffect(void)
 {
-    if (gUnknown_020387EC->state == 0)
+    if (gPCScreenEffect->state == 0)
     {
-        BlendPalettes(gUnknown_020387EC->selectedPalettes, 16, RGB_WHITEALPHA);
-        HBlankIntrOn(sub_80C603C);
-        gUnknown_020387EC->state++;
+        BlendPalettes(gPCScreenEffect->selectedPalettes, 16, RGB_WHITEALPHA);
+        HBlankIntrOn(HBlankCB_PCScreenBlend);
+        gPCScreenEffect->state++;
     }
 
-    if (gUnknown_020387EC->unk0A < 8)
+    if (gPCScreenEffect->spritesFinished < PC_SCREEN_EFFECT_SPRITE_COUNT)
         return FALSE;
 
-    gUnknown_020387EC->unk0C += gUnknown_020387EC->vertIncrement;
+    gPCScreenEffect->revealHalfHeight += gPCScreenEffect->vertIncrement;
 
-    if (gUnknown_020387EC->unk0C >= DISPLAY_HEIGHT / 2)
+    if (gPCScreenEffect->revealHalfHeight >= DISPLAY_HEIGHT / 2)
     {
-        gUnknown_020387EC->unk0C = DISPLAY_HEIGHT / 2;
+        gPCScreenEffect->revealHalfHeight = DISPLAY_HEIGHT / 2;
         REG_BLDCNT = 0;
         REG_BLDY = 0;
         HBlankIntrOff();
@@ -109,51 +116,51 @@ bool8 sub_80C5DCC(void)
     }
 }
 
-void ComputerScreenCloseEffect(struct PCScreenEffectStruct * a0)
+void ComputerScreenCloseEffect(struct PCScreenEffectStruct * effect)
 {
     u16 i;
     u8 spriteId;
 
-    struct SpriteSheet spriteSheet = { gUnknownGfx_083D190C, sizeof(gUnknownGfx_083D190C), 0 };
-    struct SpritePalette spritePalette = { gUnknownPal_083D18EC, 0 };
+    struct SpriteSheet spriteSheet = { gPCScreenEffectGfx, sizeof(gPCScreenEffectGfx), 0 };
+    struct SpritePalette spritePalette = { gPCScreenEffectPal, 0 };
     struct SpriteTemplate spriteTemplate =
         {
             0,
             0,
-            &gOamData_83D18D8,
-            gSpriteAnimTable_83D18E8,
+            &gPCScreenEffectOam,
+            gPCScreenEffectAnimTable,
             NULL,
             gDummySpriteAffineAnimTable,
-            sub_80C6130,
+            SpriteCB_PCScreenMoveInward,
         };
 
-    spriteSheet.tag = a0->tileTag;
-    spriteTemplate.tileTag = a0->tileTag;
-    spritePalette.tag = a0->paletteTag;
-    spriteTemplate.paletteTag = a0->paletteTag;
+    spriteSheet.tag = effect->tileTag;
+    spriteTemplate.tileTag = effect->tileTag;
+    spritePalette.tag = effect->paletteTag;
+    spriteTemplate.paletteTag = effect->paletteTag;
 
     LoadSpriteSheet(&spriteSheet);
     LoadSpritePalette(&spritePalette);
 
-    a0->unk0C = DISPLAY_HEIGHT / 2;
-    a0->state = 0;
-    a0->unk0A = 0;
-    a0->selectedPalettes = PALETTES_OBJECTS & ~(0x10000 << IndexOfSpritePaletteTag(a0->paletteTag));
-    if (a0->horzIncrement == 0)
-        a0->horzIncrement = 16;
-    if (a0->vertIncrement == 0)
-        a0->vertIncrement = 20;
-    gUnknown_020387EC = a0;
+    effect->revealHalfHeight = DISPLAY_HEIGHT / 2;
+    effect->state = 0;
+    effect->spritesFinished = 0;
+    effect->selectedPalettes = PALETTES_OBJECTS & ~(0x10000 << IndexOfSpritePaletteTag(effect->paletteTag));
+    if (effect->horzIncrement == 0)
+        effect->horzIncrement = 16;
+    if (effect->vertIncrement == 0)
+        effect->vertIncrement = 20;
+    gPCScreenEffect = effect;
 
-    for (i = 0; i < 8; i++)
+    for (i = 0; i < PC_SCREEN_EFFECT_SPRITE_COUNT; i++)
     {
         if (i < 4)
         {
             spriteId = CreateSprite(&spriteTemplate, i * 32 - 0x70, DISPLAY_HEIGHT / 2, 0);
             if (spriteId == MAX_SPRITES)
                 break;
-            gSprites[spriteId].data[0] = a0->horzIncrement;
-            gSprites[spriteId].data[1] = 1;
+            gSprites[spriteId].sXDelta = effect->horzIncrement;
+            gSprites[spriteId].sDirection = 1;
         }
         else
         {
@@ -161,46 +168,46 @@ void ComputerScreenCloseEffect(struct PCScreenEffectStruct * a0)
             spriteId = CreateSprite(&spriteTemplate, ((i << 21) + (0x80 << 16)) >> 16, DISPLAY_HEIGHT / 2, 0);
             if (spriteId == MAX_SPRITES)
                 break;
-            gSprites[spriteId].data[0] = -a0->horzIncrement;
-            gSprites[spriteId].data[1] = -1;
+            gSprites[spriteId].sXDelta = -effect->horzIncrement;
+            gSprites[spriteId].sDirection = -1;
         }
-        gSprites[spriteId].data[2] = i * 32 + 8;
-        gSprites[spriteId].data[4] = FALSE;
+        gSprites[spriteId].sTargetX = i * 32 + 8;
+        gSprites[spriteId].sFinished = FALSE;
         gSprites[spriteId].invisible = TRUE;
     }
     REG_BLDCNT = BLDCNT_TGT1_BG0 | BLDCNT_TGT1_BG1 | BLDCNT_TGT1_BG2 | BLDCNT_TGT1_BG3 | BLDCNT_TGT1_OBJ | BLDCNT_TGT1_BD | BLDCNT_EFFECT_DARKEN;
     REG_BLDY = 16;
-    HBlankIntrOn(sub_80C6078);
+    HBlankIntrOn(HBlankCB_PCScreenReveal);
 }
 
-bool8 sub_80C5F98(void)
+bool8 UpdateComputerScreenCloseEffect(void)
 {
-    switch (gUnknown_020387EC->state)
+    switch (gPCScreenEffect->state)
     {
         case 0:
-            gUnknown_020387EC->unk0C -= gUnknown_020387EC->vertIncrement;
-            if (gUnknown_020387EC->unk0C < 2)
+            gPCScreenEffect->revealHalfHeight -= gPCScreenEffect->vertIncrement;
+            if (gPCScreenEffect->revealHalfHeight < 2)
             {
-                BlendPalettes(gUnknown_020387EC->selectedPalettes, 16, RGB_WHITEALPHA);
-                SetHBlankCallback(sub_80C603C);
-                gUnknown_020387EC->unk0C = 1;
-                gUnknown_020387EC->state++;
+                BlendPalettes(gPCScreenEffect->selectedPalettes, 16, RGB_WHITEALPHA);
+                SetHBlankCallback(HBlankCB_PCScreenBlend);
+                gPCScreenEffect->revealHalfHeight = 1;
+                gPCScreenEffect->state++;
             }
             break;
         case 1:
-            if (gUnknown_020387EC->unk0A == 8)
+            if (gPCScreenEffect->spritesFinished == PC_SCREEN_EFFECT_SPRITE_COUNT)
             {
                 BlendPalettes(PALETTES_ALL, 16, RGB_BLACK);
-                gUnknown_020387EC->state++;
+                gPCScreenEffect->state++;
             }
             break;
         case 2:
             REG_BLDCNT = 0;
             REG_BLDY = 0;
-            FreeSpriteTilesByTag(gUnknown_020387EC->tileTag);
-            FreeSpritePaletteByTag(gUnknown_020387EC->paletteTag);
+            FreeSpriteTilesByTag(gPCScreenEffect->tileTag);
+            FreeSpritePaletteByTag(gPCScreenEffect->paletteTag);
             HBlankIntrOff();
-            gUnknown_020387EC->state++;
+            gPCScreenEffect->state++;
             return TRUE;
         default:
             return TRUE;
@@ -208,7 +215,7 @@ bool8 sub_80C5F98(void)
     return FALSE;
 }
 
-static void sub_80C603C(void)
+static void HBlankCB_PCScreenBlend(void)
 {
     vu16 vcount = REG_VCOUNT & 0xFF;
     if (vcount == DISPLAY_HEIGHT / 2)
@@ -217,56 +224,63 @@ static void sub_80C603C(void)
         REG_BLDCNT = BLDCNT_TGT1_BG0 | BLDCNT_TGT1_BG1 | BLDCNT_TGT1_BG2 | BLDCNT_TGT1_BG3 | BLDCNT_TGT1_OBJ | BLDCNT_TGT1_BD | BLDCNT_EFFECT_DARKEN;
 }
 
-static void sub_80C6078(void)
+static void HBlankCB_PCScreenReveal(void)
 {
     vu16 vcount = REG_VCOUNT & 0xFF;
-    if (vcount > DISPLAY_HEIGHT / 2 - gUnknown_020387EC->unk0C && vcount < DISPLAY_HEIGHT / 2 + gUnknown_020387EC->unk0C)
+    if (vcount > DISPLAY_HEIGHT / 2 - gPCScreenEffect->revealHalfHeight && vcount < DISPLAY_HEIGHT / 2 + gPCScreenEffect->revealHalfHeight)
         REG_BLDY = 0;
     else
         REG_BLDY = 16;
 }
 
-static void sub_80C60CC(struct Sprite *sprite)
+static void SpriteCB_PCScreenMoveOutward(struct Sprite *sprite)
 {
-    sprite->x += sprite->data[0];
+    sprite->x += sprite->sXDelta;
     if (sprite->x < -0x08 || sprite->x > DISPLAY_WIDTH + 8)
     {
         DestroySprite(sprite);
-        gUnknown_020387EC->unk0A++;
-        if (gUnknown_020387EC->unk0A == 8)
+        gPCScreenEffect->spritesFinished++;
+        if (gPCScreenEffect->spritesFinished == PC_SCREEN_EFFECT_SPRITE_COUNT)
         {
-            FreeSpriteTilesByTag(gUnknown_020387EC->tileTag);
-            FreeSpritePaletteByTag(gUnknown_020387EC->paletteTag);
-            BlendPalettes(gUnknown_020387EC->selectedPalettes, 0, RGB_WHITEALPHA);
-            SetHBlankCallback(sub_80C6078);
+            FreeSpriteTilesByTag(gPCScreenEffect->tileTag);
+            FreeSpritePaletteByTag(gPCScreenEffect->paletteTag);
+            BlendPalettes(gPCScreenEffect->selectedPalettes, 0, RGB_WHITEALPHA);
+            SetHBlankCallback(HBlankCB_PCScreenReveal);
         }
     }
 }
 
-static void sub_80C6130(struct Sprite *sprite)
+static void SpriteCB_PCScreenMoveInward(struct Sprite *sprite)
 {
-    if (sprite->data[4] == FALSE && gUnknown_020387EC->unk0C == 1)
+    if (sprite->sFinished == FALSE && gPCScreenEffect->revealHalfHeight == 1)
     {
-        sprite->x += sprite->data[0];
+        sprite->x += sprite->sXDelta;
         if (sprite->x > -0x10 && sprite->x < DISPLAY_WIDTH + 16)
             sprite->invisible = FALSE;
-        if (sprite->data[1] > 0)
+        if (sprite->sDirection > 0)
         {
-            if (sprite->x >= sprite->data[2])
-                sprite->data[4] = TRUE;
+            if (sprite->x >= sprite->sTargetX)
+                sprite->sFinished = TRUE;
         }
         else
         {
-            if (sprite->x <= sprite->data[2])
-                sprite->data[4] = TRUE;
+            if (sprite->x <= sprite->sTargetX)
+                sprite->sFinished = TRUE;
         }
-        if (sprite->data[4])
+        if (sprite->sFinished)
         {
-            gUnknown_020387EC->unk0A++;
-            sprite->x = sprite->data[2];
+            gPCScreenEffect->spritesFinished++;
+            sprite->x = sprite->sTargetX;
         }
     }
 }
+
+#undef sXDelta
+#undef sDirection
+#undef sTargetX
+#undef sFinished
+
+#undef PC_SCREEN_EFFECT_SPRITE_COUNT
 
 static void HBlankIntrOn(IntrFunc cb)
 {

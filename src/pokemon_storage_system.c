@@ -1317,7 +1317,7 @@ void PokeStorageCB_Show(void)
         gPokemonStorageSystemPtr->state++;
         break;
     case 2:
-        if (sub_80C5DCC())
+        if (UpdateComputerScreenOpenEffect())
             SetPSSCallback(PokeStorageCB_Main);
         break;
     }
@@ -2253,7 +2253,7 @@ void PokeStorageCB_OnCloseBoxPressed(void)
         gPokemonStorageSystemPtr->state++;
         break;
     case 4:
-        if (sub_80C5F98())
+        if (UpdateComputerScreenCloseEffect())
         {
             gPlayerPartyCount = CalculatePlayerPartyCount();
             SetMainCallback2(CB2_ExitPokeStorage);
@@ -2312,7 +2312,7 @@ void PokeStorageCB_OnBPressed(void)
         gPokemonStorageSystemPtr->state++;
         break;
     case 4:
-        if (sub_80C5F98())
+        if (UpdateComputerScreenCloseEffect())
         {
             gPlayerPartyCount = CalculatePlayerPartyCount();
             SetMainCallback2(CB2_ExitPokeStorage);
