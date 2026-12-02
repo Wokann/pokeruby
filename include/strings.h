@@ -1172,7 +1172,7 @@ extern const u8 gOtherText_Lv100[];
 extern const u8 gOtherText_CancelAndLv[];
 
 // pokemon_2
-extern const u8 gEggNickname[];
+extern const u8 gText_BoxMonEggNickname[];
 
 // move_relearner
 
