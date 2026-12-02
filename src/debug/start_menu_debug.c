@@ -112,7 +112,7 @@ u8 DebugMenu_ToggleClearFlag(void);
 u8 DebugMenu_ControlEncounter(void);
 u8 DebugMenu_OpenPlayTimeEditor(void);
 u8 DebugMenu_MakeItems(void);
-u8 debug_sub_8091300(void);
+u8 TayaDebugMenu_OpenFlyMap(void);
 u8 DebugMenu_ViewPortraits(void);
 u8 DebugMenu_TimeRecords(void);
 u8 DebugMenu_SetTime(void);
@@ -243,7 +243,7 @@ const struct MenuAction gDebugMenuActions[] =
     { gDebugText_ControlEncounter, DebugMenu_ControlEncounter },
     { gDebugText_PlayTime, DebugMenu_OpenPlayTimeEditor },
     { gDebugText_MakeItems, DebugMenu_MakeItems },
-    { gDebugText_Transport, debug_sub_8091300 },
+    { gDebugText_Transport, TayaDebugMenu_OpenFlyMap },
     { gDebugText_ViewPortraits, DebugMenu_ViewPortraits },
     { gDebugText_TimeRecords, DebugMenu_TimeRecords },
     { gDebugText_SetTime, DebugMenu_SetTime },
