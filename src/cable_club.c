@@ -55,7 +55,7 @@ static void Task_StartWiredTradeFromCableClubSeat(u8 taskId);
 static void CreateTask_StartWiredTrade(void);
 static void Task_WaitExitToScript(u8 taskId);
 #if DEBUG
-static u8 debug_sub_808B850(void);
+static u8 Debug_GetLinkBlockReceivedFlags(void);
 #endif
 
 #ifdef GERMAN
@@ -79,7 +79,10 @@ static const u8 *const sTrainerCardColorNames[] =
 };
 
 #if DEBUG
-u8 debug_sub_808A4D0(TaskFunc func)
+#define tDebugLinkupTaskId         data[0]
+#define tDebugLinkupInactiveFrames data[1]
+
+u8 Debug_GetLinkupTaskStateCode(TaskFunc func)
 {
     if (func == Task_LinkupAwaitConnection)
         return 1;
@@ -100,15 +103,15 @@ u8 debug_sub_808A4D0(TaskFunc func)
     return 0;
 }
 
-void debug_sub_808A55C(u8 taskId)
+void Task_DebugDisplayLinkTest(u8 taskId)
 {
     s32 i;
     
-    if (!gTasks[gTasks[taskId].data[0]].isActive)
+    if (!gTasks[gTasks[taskId].tDebugLinkupTaskId].isActive)
     {
-        if (gTasks[taskId].data[1] == 5)
+        if (gTasks[taskId].tDebugLinkupInactiveFrames == 5)
             DestroyTask(taskId);
-        gTasks[taskId].data[1]++;
+        gTasks[taskId].tDebugLinkupInactiveFrames++;
     }
 
     LinkTest_PrintHex(gShouldAdvanceLinkState, 2, 0, 2);
@@ -127,13 +130,13 @@ void debug_sub_808A55C(u8 taskId)
     LinkTest_PrintHex(EXTRACT_PLAYER_COUNT(gLinkStatus), 11, 10, 2);
     LinkTest_PrintHex(IsLinkConnectionEstablished(), 11, 12, 1);
     LinkTest_PrintHex(IsLinkTaskFinished(), 15, 10, 1);
-    LinkTest_PrintHex(debug_sub_808A4D0(gTasks[gTasks[taskId].data[0]].func), 15, 12, 2);
+    LinkTest_PrintHex(Debug_GetLinkupTaskStateCode(gTasks[gTasks[taskId].tDebugLinkupTaskId].func), 15, 12, 2);
     LinkTest_PrintHex((uintptr_t)gLinkCallback, 2, 13, 8);
     LinkTest_PrintHex(HasLinkErrorOccurred(), 2, 2, 1);
     for (i = 0; i < MAX_LINK_PLAYERS; i++)
         LinkTest_PrintHex(gLinkPlayers[i].linkType, 2 + i * 6, 3, 4);
     LinkTest_PrintHex(REG_SIOCNT, 2, 6, 4);
-    LinkTest_PrintHex(debug_sub_808B850(), 25, 3, 1);
+    LinkTest_PrintHex(Debug_GetLinkBlockReceivedFlags(), 25, 3, 1);
 }
 #endif
 
@@ -153,7 +156,7 @@ static void CreateLinkupTask(u8 minPlayers, u8 maxPlayers)
     {
         u8 taskId1;
 #if DEBUG
-        u8 taskId2;
+        u8 debugTaskId;
 #endif
 
         taskId1 = CreateTask(Task_LinkupStart, 80);
@@ -161,11 +164,14 @@ static void CreateLinkupTask(u8 minPlayers, u8 maxPlayers)
         gTasks[taskId1].tMaxPlayers = maxPlayers;
 
 #if DEBUG
-        taskId2 = CreateTask(debug_sub_808A55C, 80);
-        gTasks[taskId2].data[0] = taskId1;
+        debugTaskId = CreateTask(Task_DebugDisplayLinkTest, 80);
+        gTasks[debugTaskId].tDebugLinkupTaskId = taskId1;
 #endif
     }
 }
+
+#undef tDebugLinkupTaskId
+#undef tDebugLinkupInactiveFrames
 
 static void PrintNumPlayersInLink(u32 numPlayers)
 {
@@ -1026,21 +1032,21 @@ static void UNUSED ExitLinkToScript(u8 taskId)
 }
 
 #if DEBUG
-EWRAM_DATA static u8 unk_2030220 = 0;
+EWRAM_DATA static u8 sDebugLinkBlockReceivedFlags = 0;
 
-void debug_sub_808B82C(void)
+void Debug_ClearLinkBlockReceivedFlags(void)
 {
-    unk_2030220 = 0;
+    sDebugLinkBlockReceivedFlags = 0;
 }
 
-void debug_sub_808B838(u8 a)
+void Debug_SetLinkBlockReceivedFlag(u8 linkPlayerId)
 {
-    unk_2030220 |= 1 << a;
+    sDebugLinkBlockReceivedFlags |= 1 << linkPlayerId;
 }
 
-static u8 debug_sub_808B850(void)
+static u8 Debug_GetLinkBlockReceivedFlags(void)
 {
-    return unk_2030220;
+    return sDebugLinkBlockReceivedFlags;
 }
 #endif
 

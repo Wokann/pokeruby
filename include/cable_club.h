@@ -22,7 +22,7 @@ void Script_ShowLinkTrainerCard(void);
 bool32 GetLinkTrainerCardColor(u8 linkPlayerIndex);
 void Task_WaitForLinkPlayerConnection(u8 taskId);
 #if DEBUG
-void debug_sub_808B838(u8);
+void Debug_SetLinkBlockReceivedFlag(u8);
 bool8 debug_sub_8138CC4(void);
 #endif
 
