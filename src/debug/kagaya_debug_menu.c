@@ -17,43 +17,43 @@
 #include "trainer_card.h"
 #include "constants/field_effects.h"
 #include "constants/slot_machine.h"
-void InitKagayaDebugMenu_B(void);
-u8 debug_sub_80B061C(void);
-u8 KagayaDebugMenu_TrainerCard(void);
-u8 debug_sub_80B068C(void);
-u8 KagayaDebugMenu_CardToExchange(void);
-u8 debug_sub_80B06E0(void);
-u8 KagayaDebugMenu_SlotMachine(void);
-u8 Kagaya_80B0734(void);
-u8 debug_sub_80B07DC(void);
+void InitKagayaDebugMenuDisplay(void);
+u8 KagayaDebugMenu_ProcessInput(void);
+u8 KagayaDebugMenu_ShowTrainerCard(void);
+u8 KagayaDebugMenu_ShowTrainerCardAfterFade(void);
+u8 KagayaDebugMenu_ShowTestLinkTrainerCard(void);
+u8 KagayaDebugMenu_ShowTestLinkTrainerCardAfterFade(void);
+u8 KagayaDebugMenu_PlaySlotMachine(void);
+u8 KagayaDebugMenu_PlaySlotMachineAfterFade(void);
+u8 Debug_OpenFlyMapAfterFade(void);
 
-const u8 Str_83EBB34[] = _("Trainer's card");
-const u8 Str_83EBB43[] = _("Card to exchange");
-const u8 Str_83EBB54[] = _("Slot machine");
+const u8 gText_KagayaDebug_TrainerCard[] = _("Trainer's card");
+const u8 gText_KagayaDebug_LinkTrainerCard[] = _("Card to exchange");
+const u8 gText_KagayaDebug_SlotMachine[] = _("Slot machine");
 
-const struct MenuAction _83EBB64[] =
+const struct MenuAction gMenuActions_KagayaDebug[] =
 {
-	{ Str_83EBB34, KagayaDebugMenu_TrainerCard },
-	{ Str_83EBB43, KagayaDebugMenu_CardToExchange },
-	{ Str_83EBB54, KagayaDebugMenu_SlotMachine },
+	{ gText_KagayaDebug_TrainerCard, KagayaDebugMenu_ShowTrainerCard },
+	{ gText_KagayaDebug_LinkTrainerCard, KagayaDebugMenu_ShowTestLinkTrainerCard },
+	{ gText_KagayaDebug_SlotMachine, KagayaDebugMenu_PlaySlotMachine },
 };
 
-u8 InitKagayaDebugMenu_A(void)
+u8 InitKagayaDebugMenu(void)
 {
-    InitKagayaDebugMenu_B();
+    InitKagayaDebugMenuDisplay();
     return FALSE;
 }
 
-void InitKagayaDebugMenu_B(void)
+void InitKagayaDebugMenuDisplay(void)
 {
     Menu_EraseScreen();
     Menu_DrawStdWindowFrame(0, 0, 14, 7);
-    PrintMenuActionTextsAtPos(2, 1, ARRAY_COUNT(_83EBB64), _83EBB64);
-    InitMenu(0, 1, 1, ARRAY_COUNT(_83EBB64), 0, 13);
-    gMenuCallback = debug_sub_80B061C;
+    PrintMenuActionTextsAtPos(2, 1, ARRAY_COUNT(gMenuActions_KagayaDebug), gMenuActions_KagayaDebug);
+    InitMenu(0, 1, 1, ARRAY_COUNT(gMenuActions_KagayaDebug), 0, 13);
+    gMenuCallback = KagayaDebugMenu_ProcessInput;
 }
 
-u8 debug_sub_80B061C(void)
+u8 KagayaDebugMenu_ProcessInput(void)
 {
     s8 input = Menu_ProcessInput();
 
@@ -68,19 +68,19 @@ u8 debug_sub_80B061C(void)
     }
     else
     {
-        gMenuCallback = _83EBB64[input].func;
+        gMenuCallback = gMenuActions_KagayaDebug[input].func;
         return FALSE;
     }
 }
 
-u8 KagayaDebugMenu_TrainerCard(void)
+u8 KagayaDebugMenu_ShowTrainerCard(void)
 {
     BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
-    gMenuCallback = debug_sub_80B068C;
+    gMenuCallback = KagayaDebugMenu_ShowTrainerCardAfterFade;
     return FALSE;
 }
 
-u8 debug_sub_80B068C(void)
+u8 KagayaDebugMenu_ShowTrainerCardAfterFade(void)
 {
     if (!UpdatePaletteFade())
     {
@@ -92,14 +92,14 @@ u8 debug_sub_80B068C(void)
     return FALSE;
 }
 
-u8 KagayaDebugMenu_CardToExchange(void)
+u8 KagayaDebugMenu_ShowTestLinkTrainerCard(void)
 {
     BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
-    gMenuCallback = debug_sub_80B06E0;
+    gMenuCallback = KagayaDebugMenu_ShowTestLinkTrainerCardAfterFade;
     return FALSE;
 }
 
-u8 debug_sub_80B06E0(void)
+u8 KagayaDebugMenu_ShowTestLinkTrainerCardAfterFade(void)
 {
     if (!UpdatePaletteFade())
     {
@@ -111,14 +111,14 @@ u8 debug_sub_80B06E0(void)
     return FALSE;
 }
 
-u8 KagayaDebugMenu_SlotMachine(void)
+u8 KagayaDebugMenu_PlaySlotMachine(void)
 {
     BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
-    gMenuCallback = Kagaya_80B0734;
+    gMenuCallback = KagayaDebugMenu_PlaySlotMachineAfterFade;
     return FALSE;
 }
 
-u8 Kagaya_80B0734(void)
+u8 KagayaDebugMenu_PlaySlotMachineAfterFade(void)
 {
     if (!UpdatePaletteFade())
     {
@@ -130,7 +130,7 @@ u8 Kagaya_80B0734(void)
     return FALSE;
 }
 
-u8 debug_sub_80B0770(void)
+u8 Debug_TryUseSurf(void)
 {
     if (!(gPlayerAvatar.flags & PLAYER_AVATAR_FLAG_SURFING))
     {
@@ -148,14 +148,14 @@ u8 debug_sub_80B0770(void)
     return TRUE;
 }
 
-u8 debug_sub_80B07B0(void)
+u8 Debug_OpenFlyMap(void)
 {
     BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
-    gMenuCallback = debug_sub_80B07DC;
+    gMenuCallback = Debug_OpenFlyMapAfterFade;
     return FALSE;
 }
 
-u8 debug_sub_80B07DC(void)
+u8 Debug_OpenFlyMapAfterFade(void)
 {
     if (!UpdatePaletteFade())
     {
@@ -166,16 +166,16 @@ u8 debug_sub_80B07DC(void)
     return FALSE;
 }
 
-u8 debug_sub_80B0800(void)
+u8 Debug_TryUseDive(void)
 {
-    u8 r2;
+    u8 diveWarpResult;
 
     CloseMenu();
-    r2 = TrySetDiveWarp();
-    if (r2 != 0)
+    diveWarpResult = TrySetDiveWarp();
+    if (diveWarpResult != 0)
     {
         gFieldEffectArguments[0] = 0;
-        gFieldEffectArguments[1] = r2 - 1;
+        gFieldEffectArguments[1] = diveWarpResult - 1;
         FieldEffectStart(FLDEFF_USE_DIVE);
     }
     return TRUE;
