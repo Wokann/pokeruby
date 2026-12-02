@@ -574,7 +574,7 @@ void PrintDecorationItemMenuItems(u8 taskId, u8 dummy1)
         }
         if (i == sNumOwnedDecorationsInCurCategory)
         {
-            sub_8072A18(gText_Exit, 0x08, 8 * ni, 0x68, 1);
+            Menu_PrintTextWithLineClearing(gText_Exit, 0x08, 8 * ni, 0x68, 1);
             break;
         }
         if (gCurDecorationItems[i] != DECOR_NONE)
@@ -582,10 +582,10 @@ void PrintDecorationItemMenuItems(u8 taskId, u8 dummy1)
             if (sDecorationContext.isPlayerRoom == TRUE && sCurDecorationCategory != DECORCAT_DOLL && sCurDecorationCategory != DECORCAT_CUSHION && gTasks[taskId].tDecorationMenuCommand == DECOR_MENU_PLACE)
             {
                 StringCopy(gStringVar1, gDecorations[gCurDecorationItems[i]].name);
-                sub_8072A18(gUnknown_083EC65A, 0x08, 8 * ni, 0x68, 1);
+                Menu_PrintTextWithLineClearing(gUnknown_083EC65A, 0x08, 8 * ni, 0x68, 1);
             } else
             {
-                sub_8072A18(gDecorations[gCurDecorationItems[i]].name, 0x08, 8 * ni, 0x68, 1);
+                Menu_PrintTextWithLineClearing(gDecorations[gCurDecorationItems[i]].name, 0x08, 8 * ni, 0x68, 1);
             }
             for (j=0; j<16; j++)
             {
@@ -723,7 +723,7 @@ void ShowDecorationCategorySummaryWindow(u8 category)
 #if ENGLISH
 void PrintDecorationItemDescription(u8 itemIndex)
 {
-    sub_8072AB0(gDecorations[gCurDecorationItems[itemIndex]].description, 0x80, 0x68, 0x68, 0x30, 0x1);
+    Menu_PrintTextAndClearRemainingRows(gDecorations[gCurDecorationItems[itemIndex]].description, 0x80, 0x68, 0x68, 0x30, 0x1);
 }
 #elif GERMAN
 int PrintDecorationItemDescription(u8 itemIndex)
@@ -731,7 +731,7 @@ int PrintDecorationItemDescription(u8 itemIndex)
     if (itemIndex == sNumOwnedDecorationsInCurCategory)
         return FALSE;
 
-    sub_8072AB0(gDecorations[gCurDecorationItems[itemIndex]].description, 0x80, 0x68, 0x68, 0x30, 0x1);
+    Menu_PrintTextAndClearRemainingRows(gDecorations[gCurDecorationItems[itemIndex]].description, 0x80, 0x68, 0x68, 0x30, 0x1);
     return TRUE;
 }
 #endif

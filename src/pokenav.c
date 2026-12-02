@@ -629,7 +629,7 @@ void UpdateMapSecInfoWindow(void)
         break;
     case MAPSECTYPE_ROUTE:
     case 4:
-        sub_8072A18(gPokenavStructPtr->regionMap.mapSecName, 0x70, top * 8, 0x78, 1);
+        Menu_PrintTextWithLineClearing(gPokenavStructPtr->regionMap.mapSecName, 0x70, top * 8, 0x78, 1);
         top += 2;
         if (gLinkOpen == TRUE)
         {
@@ -649,13 +649,13 @@ void UpdateMapSecInfoWindow(void)
 
                 if (landmarkName == NULL)
                     break;
-                sub_8072A18(landmarkName, 0x70, top * 8, 0x78, 1);
+                Menu_PrintTextWithLineClearing(landmarkName, 0x70, top * 8, 0x78, 1);
                 top += 2;
             }
         }
         break;
     case MAPSECTYPE_CITY_CANFLY:
-        sub_8072A18(gPokenavStructPtr->regionMap.mapSecName, 0x70, top * 8, 0x78, 1);
+        Menu_PrintTextWithLineClearing(gPokenavStructPtr->regionMap.mapSecName, 0x70, top * 8, 0x78, 1);
         top += 2;
         mapSectionId = gPokenavStructPtr->regionMap.mapSecId;
         pos = gPokenavStructPtr->regionMap.posWithinMapSec;
@@ -668,7 +668,7 @@ void UpdateMapSecInfoWindow(void)
         }
         break;
     case MAPSECTYPE_CITY_CANTFLY:
-        sub_8072A18(gPokenavStructPtr->regionMap.mapSecName, 0x70, top * 8, 0x78, 1);
+        Menu_PrintTextWithLineClearing(gPokenavStructPtr->regionMap.mapSecName, 0x70, top * 8, 0x78, 1);
         top += 2;
         break;
     }
@@ -1825,7 +1825,7 @@ void PrintLandmarkNames(void)
 
         if (landmarkName)
         {
-            sub_8072A18(landmarkName, 0x70, 4 * (ptr[1] * 4 + 12), 0x78, 1);
+            Menu_PrintTextWithLineClearing(landmarkName, 0x70, 4 * (ptr[1] * 4 + 12), 0x78, 1);
             if (++ptr[1] != 4)
                 return;
         }

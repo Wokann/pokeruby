@@ -697,7 +697,7 @@ static void DrawBattleMoveInfoHeaders(bool8 noTeachMoveText)
     }
 
     if (!noTeachMoveText)
-        sub_8072AB0(gText_TeachWhichMoveToPkmn, 24, 120, 192, 32, 1);
+        Menu_PrintTextAndClearRemainingRows(gText_TeachWhichMoveToPkmn, 24, 120, 192, 32, 1);
 }
 
 static u8 ChangeToContestMoveInfoWindow(void)
@@ -743,7 +743,7 @@ static void DrawContestMoveInfoHeaders(bool8 noTeachMoveText)
     }
 
     if (!noTeachMoveText)
-        sub_8072AB0(gText_TeachWhichMoveToPkmn, 24, 120, 192, 32, 1);
+        Menu_PrintTextAndClearRemainingRows(gText_TeachWhichMoveToPkmn, 24, 120, 192, 32, 1);
 }
 
 static u8 ChangeToBattleMoveInfoWindow(void)
@@ -1059,7 +1059,7 @@ static void DrawMoveInfoWindow(bool8 contestInfo, int unused)
                 gSprites[sMoveRelearnerStruct->spriteIDs[i + 4]].invisible = FALSE;
             for (i = 0; i < (s32)ARRAY_COUNT(sContestMoveInfoCoordIds); i++)
                 PrintMoveInfo(moveId, sMoveInfoTextCoords[sContestMoveInfoCoordIds[i]]);
-            sub_8072AB0(gContestEffectDescriptionPointers[gContestMoves[moveId].effect], 0x58, 0x48, 0x90, 32, 1);
+            Menu_PrintTextAndClearRemainingRows(gContestEffectDescriptionPointers[gContestMoves[moveId].effect], 0x58, 0x48, 0x90, 32, 1);
         }
         else
         {
@@ -1067,7 +1067,7 @@ static void DrawMoveInfoWindow(bool8 contestInfo, int unused)
 
             for (i = 0; i < (s32)ARRAY_COUNT(sBattleMoveInfoCoordIds); i++)
                 PrintMoveInfo(moveId, sMoveInfoTextCoords[sBattleMoveInfoCoordIds[i]]);
-            var = sub_8072A18(gMoveDescriptionPointers[moveId - 1], 0x58, 0x48, 0x90, 1);
+            var = Menu_PrintTextWithLineClearing(gMoveDescriptionPointers[moveId - 1], 0x58, 0x48, 0x90, 1);
             if (var < 2)
             {
                 u8 r1 = var * 2 + 9;

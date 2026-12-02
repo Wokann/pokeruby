@@ -373,7 +373,7 @@ void ShowBattleTowerRecords(void)
     Menu_PrintText(gOtherText_Lv100, 5, 12);
     for (i = 5; i < 26; i++)
     {
-        sub_8071F60(CHAR_HYPHEN, i, 10);
+        Menu_PrintChar(CHAR_HYPHEN, i, 10);
     }
     TowerPrintPrevOrCurrentStreak(0, 10, 6);
     TowerPrintRecordStreak(0, 10, 8);

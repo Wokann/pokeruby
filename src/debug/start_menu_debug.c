@@ -679,7 +679,7 @@ void DebugMenu_DrawFieldStartNameMenu(void)
     PrintMenuActionTextsAtPos(2, 1, ARRAY_COUNT(gTestMenu_FieldStartNames), gTestMenu_FieldStartNames);
     for (i = 0; i < ARRAY_COUNT(gTestMenu_FieldStartNames); i++)
     {
-        sub_8071F60((gTestMenu_FieldStartNames[i].flags & 1) == MALE ? CHAR_MALE : CHAR_FEMALE, 10, 2 * i + 1);
+        Menu_PrintChar((gTestMenu_FieldStartNames[i].flags & 1) == MALE ? CHAR_MALE : CHAR_FEMALE, 10, 2 * i + 1);
     }
     InitMenu(0, 1, 1, ARRAY_COUNT(gTestMenu_FieldStartNames), 0, 9);
 }
@@ -1249,7 +1249,7 @@ bool8 DebugMenu_ShowTrainerRematchStatus(void)
         StringCopy(gStringVar2, gDebugText_On);
     else
         StringCopy(gStringVar2, gDebugText_Off);
-    sub_8071F40(gDebugText_TrainerRematchStatus);
+    Menu_PrintTextWithStdFrame(gDebugText_TrainerRematchStatus);
     gMenuCallback = DebugMenu_CloseMessageOnA;
     return FALSE;
 }
@@ -1337,9 +1337,9 @@ bool8 DebugMenu_ShowSafariFeederStatus(void)
 {
     Menu_EraseScreen();
     if (GetInFrontFeederPokeblockAndSteps())
-        sub_8071F40(gDebugText_SafariFeederStatus);
+        Menu_PrintTextWithStdFrame(gDebugText_SafariFeederStatus);
     else
-        sub_8071F40(gDebugText_NoPokeblockAtFeeder);
+        Menu_PrintTextWithStdFrame(gDebugText_NoPokeblockAtFeeder);
     gMenuCallback = DebugMenu_CloseMessageOnA;
     return FALSE;
 }
@@ -1374,7 +1374,7 @@ u8 DebugMenu_Safari(void)
     Menu_EraseScreen();
     DebugMenu_DrawActionMenu(gDebugMenuSafariActions, 14, ARRAY_COUNT(gDebugMenuSafariActions));
     ConvertIntToDecimalStringN(gStringVar1, gSafariZoneStepCounter, STR_CONV_MODE_RIGHT_ALIGN, 3);
-    sub_8071F40(gDebugText_SafariRemainingSteps);
+    Menu_PrintTextWithStdFrame(gDebugText_SafariRemainingSteps);
     gMenuCallback = DebugMenu_HandleSafariMenuInput;
     LockPlayerFieldControls();
     return FALSE;
@@ -1830,7 +1830,7 @@ const u8 gDebugText_MirageIslandRandomNumber[] = _("Miracle Island emerged\n"
 void DebugMenu_ShowMirageIslandRandomNumber(u16 randomNumber)
 {
     ConvertIntToHexStringN(gStringVar1, randomNumber, STR_CONV_MODE_LEFT_ALIGN, 4);
-    sub_8071F40(gDebugText_MirageIslandRandomNumber);
+    Menu_PrintTextWithStdFrame(gDebugText_MirageIslandRandomNumber);
 }
 
 void Task_DebugMenuEditMirageIslandRandomNumber(u8 taskId)
@@ -2366,7 +2366,7 @@ const u8 gDebugText_PokeblockGroup[] = DTR("ポロック　グループ{STR_VAR_
 void DebugMenu_ShowPokeblockGroup(u16 group)
 {
     ConvertIntToHexStringN(gStringVar1, group, STR_CONV_MODE_LEFT_ALIGN, 1);
-    sub_8071F40(gDebugText_PokeblockGroup);
+    Menu_PrintTextWithStdFrame(gDebugText_PokeblockGroup);
 }
 
 const struct Pokeblock gDebugPokeblockFillTemplate[] = {
@@ -2602,17 +2602,17 @@ const struct DebugPlayTimeField gDebugPlayTimeFieldInfo[] = {
 void DebugMenu_DrawPlayTimeCursor(s16 * taskData)
 {
     Menu_BlankWindowRect(2, 15, 22, 16);
-    sub_8071F60(CHAR_V, gDebugPlayTimeFieldInfo[*taskData].cursorX, 15);
+    Menu_PrintChar(CHAR_V, gDebugPlayTimeFieldInfo[*taskData].cursorX, 15);
 }
 
 void DebugMenu_DrawPlayTime(s16 * taskData)
 {
     ConvertIntToDecimalStringN(gStringVar1, taskData[1], STR_CONV_MODE_RIGHT_ALIGN, 3);
     Menu_PrintText(gStringVar1, 2, 17);
-    sub_8071F60(CHAR_COLON, 5, 17);
+    Menu_PrintChar(CHAR_COLON, 5, 17);
     ConvertIntToDecimalStringN(gStringVar1, taskData[2], STR_CONV_MODE_LEADING_ZEROS, 2);
     Menu_PrintText(gStringVar1, 6, 17);
-    sub_8071F60(CHAR_COLON, 8, 17);
+    Menu_PrintChar(CHAR_COLON, 8, 17);
     ConvertIntToDecimalStringN(gStringVar1, taskData[3], STR_CONV_MODE_LEADING_ZEROS, 2);
     Menu_PrintText(gStringVar1, 9, 17);
 }

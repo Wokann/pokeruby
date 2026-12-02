@@ -22,17 +22,17 @@ struct Menu
     s8 maxCursorPos;
     u8 columns;
     u8 rows;
-    u8 menu_field_7;
+    u8 destroyCursorOnExit;
     u8 columnXCoords[8];
 };
 
 static void MultistepInitMenuWindowInternal(const struct WindowTemplate *, u16);
 static void InitMenuWindowInternal(const struct WindowTemplate *, u16);
 static bool8 IsGridCursorMovementClamped(void);
-static u8 InitMenuGrid(u8 left, u8 top, u8 numChoices, u8 initialCursorPos, u8 columns, u8 a6, u32 a7);
-static u8 sub_80724F4(u8 left, u8 top, u8 itemCount, const struct MenuAction menuActions[], u8 columns);
+static u8 InitMenuGrid(u8 left, u8 top, u8 numChoices, u8 initialCursorPos, u8 columns, u8 cursorWidth, u32 destroyCursorOnExit);
+static u8 DrawMenuActionGridWindow(u8 left, u8 top, u8 itemCount, const struct MenuAction menuActions[], u8 columns);
 static void PrintMenuActionGridText(u8 left, u8 top, u8 itemCount, const struct MenuAction menuActions[], u8 columns);
-static void sub_8072D18(u8, u8);
+static void CreateMenuOutlineCursor(u8, u8);
 static void RedrawMenuCursor(u8, u8);
 
 static struct Menu sMenu;
@@ -125,7 +125,7 @@ static void InitMenuWindowInternal(const struct WindowTemplate *winTemplate, u16
     gMenuMessageBoxContentTileOffset = TextWindow_SetDlgFrameBaseTileNum(gMenuTextWindowContentTileOffset);
 }
 
-void unref_sub_8071DA4(struct WindowTemplate *winTemplate, u16 tileOffset)
+void InitMenuWindowWithCustomTileOffsets(struct WindowTemplate *winTemplate, u16 tileOffset)
 {
     gMenuWindowPtr = &gMenuWindow;
     Text_InitWindowWithTemplate(&gMenuWindow, winTemplate);
@@ -178,25 +178,25 @@ void Menu_DrawStdWindowFrame(u8 left, u8 top, u8 right, u8 bottom)
     TextWindow_DrawStdFrame(gMenuWindowPtr, left, top, right, bottom);
 }
 
-void sub_8071F40(const u8 *str)
+void Menu_PrintTextWithStdFrame(const u8 *str)
 {
     Menu_DrawStdWindowFrame(2, 14, 28, DISPLAY_TILE_HEIGHT - 1);
     Menu_PrintText(str, 3, 15);
 }
 
-void sub_8071F60(u8 a1, u8 a2, u8 a3)
+void Menu_PrintChar(u8 c, u8 left, u8 top)
 {
-    Text_InitWindowAndPrintChar(gMenuWindowPtr, a1, gMenuTextTileOffset, a2, a3);
+    Text_InitWindowAndPrintChar(gMenuWindowPtr, c, gMenuTextTileOffset, left, top);
 }
 
-u16 unref_sub_8071F98(u8 x, u8 y)
+u16 Menu_GetWindowTilemapEntry(u8 x, u8 y)
 {
     return Text_GetWindowTilemapEntry(gMenuWindowPtr, x, y);
 }
 
-void unref_sub_8071FBC(u16 a1, u8 a2, u8 a3, u8 a4, u8 a5)
+void Menu_FillWindowBorder(u16 tilemapEntry, u8 left, u8 top, u8 right, u8 bottom)
 {
-    Text_FillWindowBorder(gMenuWindowPtr, a1, a2, a3, a4, a5);
+    Text_FillWindowBorder(gMenuWindowPtr, tilemapEntry, left, top, right, bottom);
 }
 
 void Menu_DisplayDialogueFrame(void)
@@ -224,7 +224,7 @@ u8 Menu_UpdateWindowText(void)
     return Text_UpdateWindow(gMenuWindowPtr);
 }
 
-u8 unref_sub_8072098(void)
+u8 Menu_PrintWindowSimple(void)
 {
     return Text_PrintWindowSimple(gMenuWindowPtr);
 }
@@ -274,14 +274,14 @@ s8 Menu_ProcessInput(void)
     if (JOY_NEW(A_BUTTON))
     {
         PlaySE(SE_SELECT);
-        if (sMenu.menu_field_7)
+        if (sMenu.destroyCursorOnExit)
             Menu_DestroyCursor();
         return sMenu.cursorPos;
     }
 
     if (JOY_NEW(B_BUTTON))
     {
-        if (sMenu.menu_field_7)
+        if (sMenu.destroyCursorOnExit)
             Menu_DestroyCursor();
         return MENU_B_PRESSED;
     }
@@ -309,14 +309,14 @@ s8 Menu_ProcessInputNoWrap(void)
     if (JOY_NEW(A_BUTTON))
     {
         PlaySE(SE_SELECT);
-        if (sMenu.menu_field_7)
+        if (sMenu.destroyCursorOnExit)
             Menu_DestroyCursor();
         return sMenu.cursorPos;
     }
 
     if (JOY_NEW(B_BUTTON))
     {
-        if (sMenu.menu_field_7)
+        if (sMenu.destroyCursorOnExit)
             Menu_DestroyCursor();
         return MENU_B_PRESSED;
     }
@@ -338,7 +338,7 @@ s8 Menu_ProcessInputNoWrap(void)
     return MENU_NOTHING_CHOSEN;
 }
 
-u8 MoveMenuCursor3(s8 delta)
+u8 MoveMenuCursorInTwoColumns(s8 delta)
 {
     u8 menuHeight = (sMenu.maxCursorPos + 1) >> 1;
     s32 newPos = sMenu.cursorPos + delta;
@@ -417,21 +417,21 @@ static bool8 IsGridCursorMovementClamped(void)
     return FALSE;
 }
 
-static u8 InitMenuGrid(u8 left, u8 top, u8 numChoices, u8 initialCursorPos, u8 columns, u8 a6, u32 a7)
+static u8 InitMenuGrid(u8 left, u8 top, u8 numChoices, u8 initialCursorPos, u8 columns, u8 cursorWidth, u32 destroyCursorOnExit)
 {
-    u8 v7;
+    u8 destroyCursorFlag;
 
     sMenu.columns = columns;
     sMenu.rows = numChoices / columns;
-    InitMenu(0, left, top, numChoices, initialCursorPos, a6);
-    v7 = 0;
-    if (a7)
-        v7 = -1;
-    sMenu.menu_field_7 = v7;
+    InitMenu(0, left, top, numChoices, initialCursorPos, cursorWidth);
+    destroyCursorFlag = 0;
+    if (destroyCursorOnExit)
+        destroyCursorFlag = -1;
+    sMenu.destroyCursorOnExit = destroyCursorFlag;
     return initialCursorPos;
 }
 
-static u8 sub_80724F4(u8 left, u8 top, u8 itemCount, const struct MenuAction menuActions[], u8 columns)
+static u8 DrawMenuActionGridWindow(u8 left, u8 top, u8 itemCount, const struct MenuAction menuActions[], u8 columns)
 {
     u8 i;
     u8 maxWidth;
@@ -523,11 +523,11 @@ static void PrintMenuActionGridText(u8 left, u8 top, u8 itemCount, const struct 
     }
 }
 
-void sub_807274C(u8 left, u8 top, u8 itemCount, u8 initialCursorPos, const struct MenuAction menuActions[], u8 columns, u32 a7)
+void DrawMenuActionGrid(u8 left, u8 top, u8 itemCount, u8 initialCursorPos, const struct MenuAction menuActions[], u8 columns, u32 destroyCursorOnExit)
 {
-    u8 maxWidth = sub_80724F4(left, top, itemCount, menuActions, columns);
+    u8 maxWidth = DrawMenuActionGridWindow(left, top, itemCount, menuActions, columns);
 
-    InitMenuGrid(left + 1, top + 1, itemCount, initialCursorPos, columns, maxWidth, a7);
+    InitMenuGrid(left + 1, top + 1, itemCount, initialCursorPos, columns, maxWidth, destroyCursorOnExit);
     PrintMenuActionGridText(left + 1, top + 1, itemCount, menuActions, columns);
 }
 
@@ -535,7 +535,7 @@ s8 Menu_ProcessGridInput(void)
 {
     if (JOY_NEW(A_BUTTON))
     {
-        if (sMenu.menu_field_7)
+        if (sMenu.destroyCursorOnExit)
             Menu_DestroyCursor();
         PlaySE(SE_SELECT);
         return Menu_GetCursorPos();
@@ -543,7 +543,7 @@ s8 Menu_ProcessGridInput(void)
 
     if (JOY_NEW(B_BUTTON))
     {
-        if (sMenu.menu_field_7)
+        if (sMenu.destroyCursorOnExit)
             Menu_DestroyCursor();
         return MENU_B_PRESSED;
     }
@@ -599,17 +599,17 @@ void PrintMenuActionTexts(u8 left, u8 top, u8 itemCount, const void * menuAction
         Menu_PrintText(((const struct MenuAction *)menuActions)[actionIds[i]].text, left, top + 2 * i);
 }
 
-void InitYesNoMenu(u8 left, u8 top, u8 a3)
+void InitYesNoMenu(u8 left, u8 top, u8 cursorWidth)
 {
     PrintMenuActionTextsAtPos(left + 1, top + 1, ARRAY_COUNT(gMenuYesNoItems), gMenuYesNoItems);
-    InitMenu(0, left + 1, top + 1, ARRAY_COUNT(gMenuYesNoItems), 0, a3);
+    InitMenu(0, left + 1, top + 1, ARRAY_COUNT(gMenuYesNoItems), 0, cursorWidth);
 }
 
-void DisplayYesNoMenu(u8 left, u8 top, u32 a3)
+void DisplayYesNoMenu(u8 left, u8 top, u32 destroyCursorOnExit)
 {
     Menu_DrawStdWindowFrame(left, top, left + 6, top + 5);
     InitYesNoMenu(left, top, 5);
-    sMenu.menu_field_7 = a3 ? -1 : 0;
+    sMenu.destroyCursorOnExit = destroyCursorOnExit ? -1 : 0;
 }
 
 s8 Menu_ProcessInputNoWrap_(void)
@@ -617,24 +617,24 @@ s8 Menu_ProcessInputNoWrap_(void)
     return Menu_ProcessInputNoWrap();
 }
 
-u8 Menu_PrintTextPixelCoords(const u8 *text, u8 left, u16 top, u8 a4)
+u8 Menu_PrintTextPixelCoords(const u8 *text, u8 left, u16 top, u8 clipLeftAtLineStart)
 {
-    return Text_InitWindowAtPixelPositionAndPrint(gMenuWindowPtr, text, gMenuTextTileOffset, left, top, a4);
+    return Text_InitWindowAtPixelPositionAndPrint(gMenuWindowPtr, text, gMenuTextTileOffset, left, top, clipLeftAtLineStart);
 }
 
-u8 sub_8072A18(const u8 *text, u8 left, u16 top, u8 width, u32 a5)
+u8 Menu_PrintTextWithLineClearing(const u8 *text, u8 left, u16 top, u8 width, u32 clipLeftAtLineStart)
 {
-    return Text_PrintWithLineClearing(gMenuWindowPtr, NULL, text, gMenuTextTileOffset, left, top, width, a5);
+    return Text_PrintWithLineClearing(gMenuWindowPtr, NULL, text, gMenuTextTileOffset, left, top, width, clipLeftAtLineStart);
 }
 
-u8 unref_sub_8072A5C(u8 *dest, u8 *src, u8 left, u16 top, u8 width, u32 a6)
+u8 Menu_PrintTextWithLineClearingToBuffer(u8 *dest, u8 *src, u8 left, u16 top, u8 width, u32 clipLeftAtLineStart)
 {
-    return Text_PrintWithLineClearing(gMenuWindowPtr, dest, src, gMenuTextTileOffset, left, top, width, a6);
+    return Text_PrintWithLineClearing(gMenuWindowPtr, dest, src, gMenuTextTileOffset, left, top, width, clipLeftAtLineStart);
 }
 
-int sub_8072AB0(const u8 *str, u8 left, u16 top, u8 width, u8 height, u32 a6)
+int Menu_PrintTextAndClearRemainingRows(const u8 *str, u8 left, u16 top, u8 width, u8 height, u32 clipLeftAtLineStart)
 {
-    u8 newlineCount = Text_PrintWithLineClearing(gMenuWindowPtr, NULL, str, gMenuTextTileOffset, left, top, width, a6);
+    u8 newlineCount = Text_PrintWithLineClearing(gMenuWindowPtr, NULL, str, gMenuTextTileOffset, left, top, width, clipLeftAtLineStart);
 
 #if ENGLISH
     left /= TILE_WIDTH;
@@ -713,14 +713,14 @@ u32 Menu_UpdateWindowTextOverrideLineLength(u8 lineLength)
     return Text_UpdateWindowOverrideLineLength(gMenuWindowPtr, lineLength);
 }
 
-struct Window *unref_sub_8072D0C(void)
+struct Window *Menu_GetWindow(void)
 {
     return gMenuWindowPtr;
 }
 
-static void sub_8072D18(u8 a1, u8 a2)
+static void CreateMenuOutlineCursor(u8 subpriority, u8 widthInTiles)
 {
-    MenuCursor_Create814A5C0(a1, TAG_NONE, 12, RGB(31, 12, 11), TILE_WIDTH * a2);
+    MenuCursor_Create814A5C0(subpriority, TAG_NONE, 12, RGB(31, 12, 11), TILE_WIDTH * widthInTiles);
 }
 
 u8 InitMenu(u8 cursorSubpriority, u8 left, u8 top, u8 numChoices, u8 initialCursorPos, u8 cursorWidth)
@@ -728,13 +728,13 @@ u8 InitMenu(u8 cursorSubpriority, u8 left, u8 top, u8 numChoices, u8 initialCurs
     s32 pos;
 
     if (cursorWidth)
-        sub_8072D18(cursorSubpriority, cursorWidth);
+        CreateMenuOutlineCursor(cursorSubpriority, cursorWidth);
 
     sMenu.left = left - 1;
     sMenu.top = top;
     sMenu.minCursorPos = 0;
     sMenu.maxCursorPos = numChoices - 1;
-    sMenu.menu_field_7 = 0;
+    sMenu.destroyCursorOnExit = 0;
 
     pos = initialCursorPos;
 
@@ -752,19 +752,19 @@ static void RedrawMenuCursor(u8 x, u8 y)
     MenuCursor_SetPos814A880((x + 1) * TILE_WIDTH, TILE_HEIGHT * y);
 }
 
-void unref_sub_8072DC0()
+void Menu_HideCursor()
 {
     sub_814A904();
 }
 
-void sub_8072DCC(u8 a1)
+void Menu_SetCursorWidthInPixels(u8 widthInPixels)
 {
-    sub_814A958(a1);
+    sub_814A958(widthInPixels);
 }
 
-void sub_8072DDC(u8 a1)
+void Menu_SetCursorWidthInTiles(u8 widthInTiles)
 {
-    sub_8072DCC(TILE_WIDTH * a1);
+    Menu_SetCursorWidthInPixels(TILE_WIDTH * widthInTiles);
 }
 
 void Menu_DestroyCursor(void)

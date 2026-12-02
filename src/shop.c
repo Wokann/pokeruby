@@ -600,7 +600,7 @@ static void Shop_DisplayNormalPriceInList(u16 itemId, u8 y, bool32 hasControlCod
 
     CopyItemName(itemId, stringPtr);
 
-    sub_8072A18(&gStringVar1[0], 0x70, y << 3, 0x58, 0x1);
+    Menu_PrintTextWithLineClearing(&gStringVar1[0], 0x70, y << 3, 0x58, 0x1);
     stringPtr = gStringVar1;
 
     if (hasControlCode)
@@ -623,7 +623,7 @@ static void Shop_DisplayDecorationPriceInList(u16 itemId, u8 y, bool32 hasContro
     }
 
     StringCopy(stringPtr, gDecorations[itemId].name);
-    sub_8072A18(&gStringVar1[0], 0x70, y << 3, 0x58, 0x1);
+    Menu_PrintTextWithLineClearing(&gStringVar1[0], 0x70, y << 3, 0x58, 0x1);
     stringPtr = gStringVar1;
 
     if (hasControlCode)
@@ -668,18 +668,18 @@ static void Shop_PrintItemDescText(void)
     {
         if (sMartInfo.martType == MART_TYPE_NORMAL)
         {
-            sub_8072AB0(GetItemDescription(sMartInfo.itemList[sMartInfo.scrollOffset + sMartInfo.selectedRow]),
+            Menu_PrintTextAndClearRemainingRows(GetItemDescription(sMartInfo.itemList[sMartInfo.scrollOffset + sMartInfo.selectedRow]),
                 0x4, 0x68, 0x68, 0x30, 0);
         }
         else
         {
-            sub_8072AB0(gDecorations[sMartInfo.itemList[sMartInfo.scrollOffset + sMartInfo.selectedRow]].description,
+            Menu_PrintTextAndClearRemainingRows(gDecorations[sMartInfo.itemList[sMartInfo.scrollOffset + sMartInfo.selectedRow]].description,
                 0x4, 0x68, 0x68, 0x30, 0);
         }
     }
     else
     {
-        sub_8072AB0(gText_QuitShopping, 0x4, 0x68, 0x68, 0x30, 0);
+        Menu_PrintTextAndClearRemainingRows(gText_QuitShopping, 0x4, 0x68, 0x68, 0x30, 0);
     }
 }
 
