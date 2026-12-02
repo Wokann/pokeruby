@@ -10,9 +10,9 @@
 #include "start_menu.h"
 #include "string_util.h"
 
-u8 gUnknown_03004DA0[0x20];
+u8 gMoriDebugLinkPartnerKeysText[0x20];
 
-const u8 gUnknown_0839B22C[][3] =
+const u8 gMoriDebugLinkKeyNames[][3] =
 {
 	_(" A"),
 	_(" B"),
@@ -26,49 +26,49 @@ const u8 gUnknown_0839B22C[][3] =
 	_("LT"),
 };
 
-const u8 gUnknown_0839B24A[] = _("ND");
-const u8 gUnknown_0839B24D[] = DTR("の　こどもは\n", "'s child is\n");
-const u8 gUnknown_0839B255[] = _(" ");
-const u8 gUnknown_0839B257[] = DTR("ながいなまえぽけもん", "LongName{PKMN}"); // "long name pokemon" (used as test name)
-const u8 Text_39B262[] = _("Search a child");
-const u8 Text_39B271[] = _("Egg");
-const u8 Text_39B275[] = _("Egg (male)");
-const u8 Text_39B280[] = _("1000 steps");
-const u8 Text_39B28B[] = _("10000 steps");
-const u8 Text_39B297[] = _("MOVE TUTOR");
-const u8 Text_39B2A2[] = _("Breed an egg");
-const u8 Text_39B2AF[] = _("Long name");
+const u8 gText_MoriDebugLinkKeysPrefix[] = _("ND");
+const u8 gText_MoriDebugChildIs[] = DTR("の　こどもは\n", "'s child is\n");
+const u8 gText_MoriDebugChildSpeciesTrailingSpace[] = _(" ");
+const u8 gText_MoriDebugLongTestNickname[] = DTR("ながいなまえぽけもん", "LongName{PKMN}"); // "long name pokemon" (used as test name)
+const u8 gText_MoriDebugSearchChild[] = _("Search a child");
+const u8 gText_MoriDebugEgg[] = _("Egg");
+const u8 gText_MoriDebugMaleEgg[] = _("Egg (male)");
+const u8 gText_MoriDebug1000Steps[] = _("1000 steps");
+const u8 gText_MoriDebug10000Steps[] = _("10000 steps");
+const u8 gText_MoriDebugMoveTutor[] = _("MOVE TUTOR");
+const u8 gText_MoriDebugBreedEgg[] = _("Breed an egg");
+const u8 gText_MoriDebugLongName[] = _("Long name");
 #if (ENGLISH && !DEBUG_FIX)
-const u8 Text_39B2B9[] = _("ポロックけす");
+const u8 gText_MoriDebugDeletePokeblocks[] = _("ポロックけす");
 #else
-const u8 Text_39B2B9[] = _("Delete {POKEBLOCK}");
+const u8 gText_MoriDebugDeletePokeblocks[] = _("Delete {POKEBLOCK}");
 #endif
 
 const struct MenuAction gMoriDebugMenuActions[] =
 {
-    {Text_39B262, (u8 (*) (void))MoriDebugMenu_SearchChild}, // ugly cast needed to stop complaints of u8 (*func)() not being compatible with this declaration (TODO: Make MenuAction a Callback union to allow a new definition.)
-    {Text_39B271, MoriDebugMenu_Egg},
-    {Text_39B275, MoriDebugMenu_MaleEgg},
-    {Text_39B280, MoriDebugMenu_1000Steps},
-    {Text_39B28B, MoriDebugMenu_10000Steps},
-    {Text_39B297, MoriDebugMenu_MoveTutor},
-    {Text_39B2A2, MoriDebugMenu_BreedEgg},
-    {Text_39B2AF, MoriDebugMenu_LongName},
-    {Text_39B2B9, MoriDebugMenu_PokeblockCase},
+    {gText_MoriDebugSearchChild, (u8 (*) (void))MoriDebugMenu_SearchChild}, // ugly cast needed to stop complaints of u8 (*func)() not being compatible with this declaration (TODO: Make MenuAction a Callback union to allow a new definition.)
+    {gText_MoriDebugEgg, MoriDebugMenu_Egg},
+    {gText_MoriDebugMaleEgg, MoriDebugMenu_MaleEgg},
+    {gText_MoriDebug1000Steps, MoriDebugMenu_1000Steps},
+    {gText_MoriDebug10000Steps, MoriDebugMenu_10000Steps},
+    {gText_MoriDebugMoveTutor, MoriDebugMenu_MoveRelearner},
+    {gText_MoriDebugBreedEgg, MoriDebugMenu_PreparePartyEggsToHatch},
+    {gText_MoriDebugLongName, MoriDebugMenu_LongName},
+    {gText_MoriDebugDeletePokeblocks, MoriDebugMenu_ClearPokeblocks},
 };
 
-void unref_sub_8083CF0(void)
+void MoriDebugMenu_BuildLinkPartnerKeysText(void)
 {
     int i;
-    int id = SIO_MULTI_CNT->id;
-    gUnknown_03004DA0[0] = EOS;
-    StringAppend(gUnknown_03004DA0, gUnknown_0839B24A);
-    for (i = 0; i < (int)ARRAY_COUNT(gUnknown_0839B22C); i++)
-        if ((gLinkPartnersHeldKeys[id ^ 1] >> i) & 1)
-            StringAppend(gUnknown_03004DA0, gUnknown_0839B22C[i]);
+    int localLinkPlayerId = SIO_MULTI_CNT->id;
+    gMoriDebugLinkPartnerKeysText[0] = EOS;
+    StringAppend(gMoriDebugLinkPartnerKeysText, gText_MoriDebugLinkKeysPrefix);
+    for (i = 0; i < (int)ARRAY_COUNT(gMoriDebugLinkKeyNames); i++)
+        if ((gLinkPartnersHeldKeys[localLinkPlayerId ^ 1] >> i) & 1)
+            StringAppend(gMoriDebugLinkPartnerKeysText, gMoriDebugLinkKeyNames[i]);
 }
 
-bool8 sub_8083D4C(void)
+bool8 MoriDebugMenu_WaitForSearchChildDismissal(void)
 {
     if (JOY_NEW(A_BUTTON))
     {
@@ -81,20 +81,20 @@ bool8 sub_8083D4C(void)
 
 u8 MoriDebugMenu_SearchChild(u8 a1, u8 a2, u8 *ptr)
 {
-    u8 localPtr[52];
-    u16 monData;
+    u8 text[52];
+    u16 parentSpecies;
     u16 eggSpecies;
 
-    monData = GetMonData(gPlayerParty, MON_DATA_SPECIES, ptr);
-    eggSpecies = GetEggSpecies(monData);
-    StringCopy(localPtr, gSpeciesNames[monData]);
-    StringAppend(localPtr, gUnknown_0839B24D);
-    StringAppend(localPtr, gSpeciesNames[eggSpecies]);
-    StringAppend(localPtr, gUnknown_0839B255);
+    parentSpecies = GetMonData(gPlayerParty, MON_DATA_SPECIES, ptr);
+    eggSpecies = GetEggSpecies(parentSpecies);
+    StringCopy(text, gSpeciesNames[parentSpecies]);
+    StringAppend(text, gText_MoriDebugChildIs);
+    StringAppend(text, gSpeciesNames[eggSpecies]);
+    StringAppend(text, gText_MoriDebugChildSpeciesTrailingSpace);
     Menu_EraseScreen();
     Menu_DrawStdWindowFrame(0, 14, 30, 19);
-    Menu_PrintText(localPtr, 1, 15);
-    gMenuCallback = sub_8083D4C;
+    Menu_PrintText(text, 1, 15);
+    gMenuCallback = MoriDebugMenu_WaitForSearchChildDismissal;
     return FALSE;
 }
 
@@ -130,14 +130,14 @@ u8 MoriDebugMenu_10000Steps(void)
     return TRUE;
 }
 
-u8 MoriDebugMenu_MoveTutor(void)
+u8 MoriDebugMenu_MoveRelearner(void)
 {
     TeachMoveRelearnerMove();
     CloseMenu();
     return TRUE;
 }
 
-u8 MoriDebugMenu_BreedEgg(void)
+u8 MoriDebugMenu_PreparePartyEggsToHatch(void)
 {
     u8 loopCounter;
 
@@ -157,12 +157,12 @@ u8 MoriDebugMenu_BreedEgg(void)
 
 u8 MoriDebugMenu_LongName(void)
 {
-    SetMonData(gPlayerParty, MON_DATA_NICKNAME, gUnknown_0839B257);
+    SetMonData(gPlayerParty, MON_DATA_NICKNAME, gText_MoriDebugLongTestNickname);
     CloseMenu();
     return TRUE;
 }
 
-u8 MoriDebugMenu_PokeblockCase(void)
+u8 MoriDebugMenu_ClearPokeblocks(void)
 {
     s32 loopCounter;
 
