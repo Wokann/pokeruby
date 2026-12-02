@@ -41,7 +41,7 @@ bool8 Debug_TryUseDive(void);
 bool8 InitNoharaDebugMenu(void);
 
 // watanabe_debug_menu
-void InitWatanabeDebugMenu(void);
+void CB2_WatanabeDebugSaveGame(void);
 void InitSizeComparison(void);
 void InitBattleForDebug(void);
 void InitCreatePokemon(void);
