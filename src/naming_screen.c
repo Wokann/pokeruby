@@ -113,8 +113,8 @@ struct NamingScreenData
  /*0x3C*/ u16 keyRepeatStartDelayCopy;
  /*0x3E*/ u16 speciesOrPlayerGender;
  /*0x40*/ u16 monGender;
- /*0x42*/ u32 monPersonality;
- /*0x46*/ MainCallback returnCallback;
+ /*0x44*/ u32 monPersonality;
+ /*0x48*/ MainCallback returnCallback;
 };
 
 enum
@@ -176,16 +176,16 @@ static void NamingScreen_ClearOam(void);
 static void NamingScreen_SetUpVideoRegs(void);
 static void NamingScreen_SetUpWindow(void);
 static void NamingScreen_ResetObjects(void);
-static void sub_80B5DFC(void);
+static void NamingScreen_LoadGfxAndDrawInitialScreen(void);
 static void CreateSprites(void);
 static void CreateHelperTasks(void);
 static void NamingScreen_InitDisplayMode(void);
-static void Task_DoNothing(u8);
-static void sub_80B7558(void);
-static void sub_80B753C(void);
-static void sub_80B7680(void);
-static void sub_80B75C4(void);
-static void sub_80B7794(void);
+static void Task_NamingScreenParameterPlaceholder(u8);
+static void LoadNamingScreenBgTilesAndPalettes(void);
+static void LoadNamingScreenSpriteResources(void);
+static void LoadNamingScreenBackgroundTilemap(void);
+static void LoadInitialKeyboardPageTilemaps(void);
+static void DrawInitialKeyboardPageKeys(void);
 static void DrawTextEntryBox(void);
 static void DrawTextEntry(void);
 static void CreateCursorSprite(void);
@@ -207,16 +207,16 @@ static void StartPageSwapAnim(void);
 static void SetCursorInvisibility(bool8 invisible);
 static void TryStartButtonFlash(u8 button, bool8 keepFlashing, bool8 interruptCurFlash);
 static bool8 IsPageSwapAnimNotInProgress(void);
-static void sub_80B7614(void);
+static void LoadKeyboardPageOnDeckTilemap(void);
 static void GetCursorPos(s16 *, s16 *);
 static void SetCursorPos(s16, s16);
-static void sub_80B77F8(void);
+static void DrawKeyboardPageOnDeckKeys(void);
 static void SaveInputText(void);
 static void DisplaySentToPCMessage(void);
 static u8 GetKeyRoleAtCursorPos(void);
 static bool8 SwapKeyboardPage(void);
 static void DeleteTextCharacter(void);
-static void sub_80B7090(void);
+static void CycleLastKanaDiacritics(void);
 static u8 GetInputEvent(void);
 static bool8 AddTextCharacter(void);
 static void SquishCursor(void);
@@ -224,21 +224,21 @@ static void Task_HandlePageSwapAnim(u8);
 static void SetPageSwapButtonGfx(u8 page, struct Sprite *text, struct Sprite *button);
 static u8 GetTextEntryPosition(void);
 static u8 GetCharAtKeyboardPos(s16 x, s16 y);
-static bool8 sub_80B7104(void);
-static bool8 sub_80B713C(void);
+static bool8 TryApplyDakutenToLastCharacter(void);
+static bool8 TryApplyHandakutenToLastCharacter(void);
 static void BufferCharacter(u8 ch);
-static bool8 sub_80B7198(u8);
-static bool8 sub_80B7264(u8);
-static void sub_80B7370(u8, u8);
-static void sub_80B73CC(u8, u8);
-static bool8 sub_80B71E4(u8);
-static void sub_80B7474(u8, u8);
-static void sub_80B72A4(u8, u8);
-static bool8 sub_80B720C(u8);
-static void sub_80B7568(void);
+static bool8 IsDakutenKana(u8);
+static bool8 CanApplyHandakutenToKana(u8);
+static void ApplyHandakutenToKana(u8, u8);
+static void RemoveDakutenFromKana(u8, u8);
+static bool8 IsHandakutenKana(u8);
+static void RemoveHandakutenFromKana(u8, u8);
+static void ApplyDakutenToKana(u8, u8);
+static bool8 CanApplyDakutenToKana(u8);
+static void LoadNamingScreenBgTiles(void);
 static void LoadPalettes(void);
-static void sub_80B7698(u16 *, const u16 *);
-static void sub_80B76E0();
+static void CopyKeyboardTilemapToVram(u16 *, const u16 *);
+static void CopyBackgroundTilemapToVram();
 static void NamingScreen_Dummy(u8, u8);
 static void PrintKeyboardKeys(u8);
 
@@ -278,7 +278,7 @@ static void CB2_LoadNamingScreen(void)
         gMain.state++;
         break;
     case 6:
-        sub_80B5DFC();
+        NamingScreen_LoadGfxAndDrawInitialScreen();
         gMain.state++;
         break;
     case 7:
@@ -311,19 +311,27 @@ static void VBlankCB_NamingScreen(void)
     REG_BG2CNT |= sNamingScreen->bg2Priority;
 }
 
+#define tNamingScreenTemplateNum data[0]
+#define tNamingScreenSpeciesOrPlayerGender data[1]
+#define tNamingScreenMonGender data[2]
+#define tNamingScreenMonPersonalityHigh data[3]
+#define tNamingScreenMonPersonalityLow data[4]
+#define tNamingScreenDestBuffer data[5]
+#define tNamingScreenReturnCallback data[7]
+
 static void StoreNamingScreenParameters(u8 templateNum, u8 *destBuffer, u16 speciesOrPlayerGender, u16 monGender, u32 monPersonality, MainCallback returnCallback)
 {
     struct Task *task;
 
     //Create a task that does nothing, and use it as a temporary space to store parameters
-    task = &gTasks[CreateTask(Task_DoNothing, 0xFF)];
-    task->data[0] = templateNum;
-    task->data[1] = speciesOrPlayerGender;
-    task->data[2] = monGender;
-    task->data[3] = monPersonality >> 16;
-    task->data[4] = monPersonality;
-    StoreWordInTwoHalfwords(&task->data[5], (u32)destBuffer);
-    StoreWordInTwoHalfwords(&task->data[7], (u32)returnCallback);
+    task = &gTasks[CreateTask(Task_NamingScreenParameterPlaceholder, 0xFF)];
+    task->tNamingScreenTemplateNum = templateNum;
+    task->tNamingScreenSpeciesOrPlayerGender = speciesOrPlayerGender;
+    task->tNamingScreenMonGender = monGender;
+    task->tNamingScreenMonPersonalityHigh = monPersonality >> 16;
+    task->tNamingScreenMonPersonalityLow = monPersonality;
+    StoreWordInTwoHalfwords(&task->tNamingScreenDestBuffer, (u32)destBuffer);
+    StoreWordInTwoHalfwords(&task->tNamingScreenReturnCallback, (u32)returnCallback);
 }
 
 static void GetNamingScreenParameters(void)
@@ -331,18 +339,26 @@ static void GetNamingScreenParameters(void)
     u8 taskId;
     struct Task *task;
 
-    taskId = FindTaskIdByFunc(Task_DoNothing);
+    taskId = FindTaskIdByFunc(Task_NamingScreenParameterPlaceholder);
     task = &gTasks[taskId];
-    sNamingScreen->templateNum = task->data[0];
-    sNamingScreen->speciesOrPlayerGender = task->data[1];
-    sNamingScreen->monGender = task->data[2];
-    sNamingScreen->monPersonality = (task->data[3] << 16) | (u16)task->data[4];
-    LoadWordFromTwoHalfwords(&task->data[5], (u32 *)&sNamingScreen->destBuffer);
-    LoadWordFromTwoHalfwords(&task->data[7], (u32 *)&sNamingScreen->returnCallback);
+    sNamingScreen->templateNum = task->tNamingScreenTemplateNum;
+    sNamingScreen->speciesOrPlayerGender = task->tNamingScreenSpeciesOrPlayerGender;
+    sNamingScreen->monGender = task->tNamingScreenMonGender;
+    sNamingScreen->monPersonality = (task->tNamingScreenMonPersonalityHigh << 16) | (u16)task->tNamingScreenMonPersonalityLow;
+    LoadWordFromTwoHalfwords(&task->tNamingScreenDestBuffer, (u32 *)&sNamingScreen->destBuffer);
+    LoadWordFromTwoHalfwords(&task->tNamingScreenReturnCallback, (u32 *)&sNamingScreen->returnCallback);
     DestroyTask(taskId);
 }
 
-static void Task_DoNothing(u8 taskId)
+#undef tNamingScreenTemplateNum
+#undef tNamingScreenSpeciesOrPlayerGender
+#undef tNamingScreenMonGender
+#undef tNamingScreenMonPersonalityHigh
+#undef tNamingScreenMonPersonalityLow
+#undef tNamingScreenDestBuffer
+#undef tNamingScreenReturnCallback
+
+static void Task_NamingScreenParameterPlaceholder(u8 taskId)
 {
 }
 
@@ -434,13 +450,13 @@ static void NamingScreen_ResetObjects(void)
     ResetTasks();
 }
 
-static void sub_80B5DFC(void)
+static void NamingScreen_LoadGfxAndDrawInitialScreen(void)
 {
-    sub_80B7558();
-    sub_80B753C();
-    sub_80B7680();
-    sub_80B75C4();
-    sub_80B7794();
+    LoadNamingScreenBgTilesAndPalettes();
+    LoadNamingScreenSpriteResources();
+    LoadNamingScreenBackgroundTilemap();
+    LoadInitialKeyboardPageTilemaps();
+    DrawInitialKeyboardPageKeys();
     DrawTextEntryBox();
     DrawTextEntry();
 }
@@ -560,8 +576,8 @@ static bool8 MainState_WaitPageSwap(struct Task *task)
         sNamingScreen->state = STATE_HANDLE_INPUT;
         sNamingScreen->currentPage++;
         sNamingScreen->currentPage %= KBPAGE_COUNT;
-        sub_80B7614();
-        sub_80B77F8();
+        LoadKeyboardPageOnDeckTilemap();
+        DrawKeyboardPageOnDeckKeys();
         SetInputState(INPUT_STATE_ENABLED);
         GetCursorPos(&cursorX, &cursorY);
 #if ENGLISH
@@ -659,7 +675,7 @@ static bool8 HandleKeyboardEvent(void)
     }
     else if (input == 7)
     {
-        sub_80B7090();
+        CycleLastKanaDiacritics();
         return FALSE;
     }
     return sKeyboardKeyHandlers[keyRole](input);
@@ -1538,21 +1554,21 @@ static bool8 AddTextCharacter(void)
     s16 x;
     s16 y;
     u8 ch;
-    bool8 r4;
+    bool8 inputApplied;
 
     GetCursorPos(&x, &y);
     x = CursorColToKeyboardCol(x);
     ch = GetCharAtKeyboardPos(x, y);
-    r4 = TRUE;
+    inputApplied = TRUE;
     if (ch == 0xFF)
-        r4 = sub_80B7104();
+        inputApplied = TryApplyDakutenToLastCharacter();
     else if (ch == 0xFE)
-        r4 = sub_80B713C();
+        inputApplied = TryApplyHandakutenToLastCharacter();
     else
         BufferCharacter(ch);
     DrawTextEntry();
     PlaySE(SE_SELECT);
-    if (r4)
+    if (inputApplied)
     {
         if (GetPreviousTextCaretPosition() == sNamingScreen->template->maxChars - 1)
             return TRUE;
@@ -1560,56 +1576,56 @@ static bool8 AddTextCharacter(void)
     return FALSE;
 }
 
-static void sub_80B7090(void) // DoInput?
+static void CycleLastKanaDiacritics(void) // DoInput?
 {
-    u8 r5;
-    u8 r4;
+    u8 lastCharIndex;
+    u8 lastChar;
 
-    r5 = GetPreviousTextCaretPosition();
-    r4 = sNamingScreen->textBuffer[r5];
-    if (sub_80B7198(r4))
+    lastCharIndex = GetPreviousTextCaretPosition();
+    lastChar = sNamingScreen->textBuffer[lastCharIndex];
+    if (IsDakutenKana(lastChar))
     {
-        if (sub_80B7264(r4))
-            sub_80B7370(r4, r5);
+        if (CanApplyHandakutenToKana(lastChar))
+            ApplyHandakutenToKana(lastChar, lastCharIndex);
         else
-            sub_80B73CC(r4, r5);
+            RemoveDakutenFromKana(lastChar, lastCharIndex);
     }
     else
     {
-        if (sub_80B71E4(r4))
-            sub_80B7474(r4, r5);
+        if (IsHandakutenKana(lastChar))
+            RemoveHandakutenFromKana(lastChar, lastCharIndex);
         else
-            sub_80B72A4(r4, r5);
+            ApplyDakutenToKana(lastChar, lastCharIndex);
     }
     DrawTextEntry();
     PlaySE(SE_SELECT);
 }
 
-static bool8 sub_80B7104(void)
+static bool8 TryApplyDakutenToLastCharacter(void)
 {
-    u8 r5;
-    u8 r4;
+    u8 lastCharIndex;
+    u8 lastChar;
 
-    r5 = GetPreviousTextCaretPosition();
-    r4 = sNamingScreen->textBuffer[r5];
-    if (sub_80B720C(r4))
+    lastCharIndex = GetPreviousTextCaretPosition();
+    lastChar = sNamingScreen->textBuffer[lastCharIndex];
+    if (CanApplyDakutenToKana(lastChar))
     {
-        sub_80B72A4(r4, r5);
+        ApplyDakutenToKana(lastChar, lastCharIndex);
         return TRUE;
     }
     return FALSE;
 }
 
-static bool8 sub_80B713C(void)
+static bool8 TryApplyHandakutenToLastCharacter(void)
 {
-    u8 r5;
-    u8 r4;
+    u8 lastCharIndex;
+    u8 lastChar;
 
-    r5 = GetPreviousTextCaretPosition();
-    r4 = sNamingScreen->textBuffer[r5];
-    if (sub_80B7264(r4))
+    lastCharIndex = GetPreviousTextCaretPosition();
+    lastChar = sNamingScreen->textBuffer[lastCharIndex];
+    if (CanApplyHandakutenToKana(lastChar))
     {
-        sub_80B7370(r4, r5);
+        ApplyHandakutenToKana(lastChar, lastCharIndex);
         return TRUE;
     }
     return FALSE;
@@ -1622,125 +1638,125 @@ static void BufferCharacter(u8 ch)
     sNamingScreen->textBuffer[index] = ch;
 }
 
-static bool8 sub_80B7198(u8 a)
+static bool8 IsDakutenKana(u8 ch)
 {
-    if ((a >= 55 && a <= 74)
-     || (a >= 135 && a <= 139)
-     || (a >= 140 && a <= 144)
-     || (a >= 145 && a <= 149)
-     || (a >= 150 && a <= 154))
+    if ((ch >= 55 && ch <= 74)
+     || (ch >= 135 && ch <= 139)
+     || (ch >= 140 && ch <= 144)
+     || (ch >= 145 && ch <= 149)
+     || (ch >= 150 && ch <= 154))
         return TRUE;
     else
         return FALSE;
 }
 
-static bool8 sub_80B71E4(u8 a)
+static bool8 IsHandakutenKana(u8 ch)
 {
-    if ((a >= 75 && a <= 79)
-     || (a >= 155 && a <= 159))
+    if ((ch >= 75 && ch <= 79)
+     || (ch >= 155 && ch <= 159))
         return TRUE;
     else
         return FALSE;
 }
 
-static bool8 sub_80B720C(u8 a)
+static bool8 CanApplyDakutenToKana(u8 ch)
 {
-    if ((a >= 6 && a <= 20)
-     || (a >= 26 && a <= 30)
-     || (a >= 75 && a <= 79)
-     || (a >= 86 && a <= 100)
-     || (a >= 106 && a <= 110)
-     || (a >= 155 && a <= 159))
+    if ((ch >= 6 && ch <= 20)
+     || (ch >= 26 && ch <= 30)
+     || (ch >= 75 && ch <= 79)
+     || (ch >= 86 && ch <= 100)
+     || (ch >= 106 && ch <= 110)
+     || (ch >= 155 && ch <= 159))
         return TRUE;
     else
         return FALSE;
 }
 
-static bool8 sub_80B7264(u8 a)
+static bool8 CanApplyHandakutenToKana(u8 ch)
 {
-    if ((a >= 26 && a <= 30)
-     || (a >= 70 && a <= 74)
-     || (a >= 106 && a <= 110)
-     || (a >= 150 && a <= 154))
+    if ((ch >= 26 && ch <= 30)
+     || (ch >= 70 && ch <= 74)
+     || (ch >= 106 && ch <= 110)
+     || (ch >= 150 && ch <= 154))
         return TRUE;
     else
         return FALSE;
 }
 
-static void sub_80B72A4(u8 a, u8 b)
+static void ApplyDakutenToKana(u8 ch, u8 textIndex)
 {
-    u8 chr = a;
+    u8 modifiedChar = ch;
 
-    if (a >= 6 && a <= 10)
-        chr = a + 0x31;
-    else if (a >= 11 && a <= 15)
-        chr = a + 0x31;
-    else if (a >= 16 && a <= 20)
-        chr = a + 0x31;
-    else if (a >= 26 && a <= 30)
-        chr = a + 0x2C;
-    else if (a >= 75 && a <= 79)
-        chr = a + 0xFB;
-    else if (a >= 86 && a <= 90)
-        chr = a + 0x31;
-    else if (a >= 91 && a <= 95)
-        chr = a + 0x31;
-    else if (a >= 96 && a <= 100)
-        chr = a + 0x31;
-    else if (a >= 106 && a <= 110)
-        chr = a + 0x2C;
-    else if (a >= 155 && a <= 159)
-        chr = a + 0xFB;
-    sNamingScreen->textBuffer[b] = chr;
+    if (ch >= 6 && ch <= 10)
+        modifiedChar = ch + 0x31;
+    else if (ch >= 11 && ch <= 15)
+        modifiedChar = ch + 0x31;
+    else if (ch >= 16 && ch <= 20)
+        modifiedChar = ch + 0x31;
+    else if (ch >= 26 && ch <= 30)
+        modifiedChar = ch + 0x2C;
+    else if (ch >= 75 && ch <= 79)
+        modifiedChar = ch + 0xFB;
+    else if (ch >= 86 && ch <= 90)
+        modifiedChar = ch + 0x31;
+    else if (ch >= 91 && ch <= 95)
+        modifiedChar = ch + 0x31;
+    else if (ch >= 96 && ch <= 100)
+        modifiedChar = ch + 0x31;
+    else if (ch >= 106 && ch <= 110)
+        modifiedChar = ch + 0x2C;
+    else if (ch >= 155 && ch <= 159)
+        modifiedChar = ch + 0xFB;
+    sNamingScreen->textBuffer[textIndex] = modifiedChar;
 }
 
-static void sub_80B7370(u8 a, u8 b)
+static void ApplyHandakutenToKana(u8 ch, u8 textIndex)
 {
-    u8 chr = a;
+    u8 modifiedChar = ch;
 
-    if (a >= 26 && a <= 30)
-        chr = a + 0x31;
-    else if (a >= 70 && a <= 74)
-        chr = a + 5;
-    else if (a >= 106 && a <= 110)
-        chr = a + 0x31;
-    else if (a >= 150 && a <= 154)
-        chr = a + 5;
-    sNamingScreen->textBuffer[b] = chr;
+    if (ch >= 26 && ch <= 30)
+        modifiedChar = ch + 0x31;
+    else if (ch >= 70 && ch <= 74)
+        modifiedChar = ch + 5;
+    else if (ch >= 106 && ch <= 110)
+        modifiedChar = ch + 0x31;
+    else if (ch >= 150 && ch <= 154)
+        modifiedChar = ch + 5;
+    sNamingScreen->textBuffer[textIndex] = modifiedChar;
 }
 
-static void sub_80B73CC(u8 a, u8 b)
+static void RemoveDakutenFromKana(u8 ch, u8 textIndex)
 {
-    u8 chr = a;
+    u8 modifiedChar = ch;
 
-    if (a >= 55 && a <= 59)
-        chr = a + 0xCF;
-    else if (a >= 60 && a <= 64)
-        chr = a + 0xCF;
-    else if (a >= 65 && a <= 69)
-        chr = a + 0xCF;
-    else if (a >= 70 && a <= 74)
-        chr = a + 0xD4;
-    else if (a >= 135 && a <= 139)
-        chr = a + 0xCF;
-    else if (a >= 140 && a <= 144)
-        chr = a + 0xCF;
-    else if (a >= 145 && a <= 149)
-        chr = a + 0xCF;
-    else if (a >= 150 && a <= 154)
-        chr = a + 0xD4;
-    sNamingScreen->textBuffer[b] = chr;
+    if (ch >= 55 && ch <= 59)
+        modifiedChar = ch + 0xCF;
+    else if (ch >= 60 && ch <= 64)
+        modifiedChar = ch + 0xCF;
+    else if (ch >= 65 && ch <= 69)
+        modifiedChar = ch + 0xCF;
+    else if (ch >= 70 && ch <= 74)
+        modifiedChar = ch + 0xD4;
+    else if (ch >= 135 && ch <= 139)
+        modifiedChar = ch + 0xCF;
+    else if (ch >= 140 && ch <= 144)
+        modifiedChar = ch + 0xCF;
+    else if (ch >= 145 && ch <= 149)
+        modifiedChar = ch + 0xCF;
+    else if (ch >= 150 && ch <= 154)
+        modifiedChar = ch + 0xD4;
+    sNamingScreen->textBuffer[textIndex] = modifiedChar;
 }
 
-static void sub_80B7474(u8 a, u8 b)
+static void RemoveHandakutenFromKana(u8 ch, u8 textIndex)
 {
-    u8 chr = a;
+    u8 modifiedChar = ch;
 
-    if (a >= 75 && a <= 79)
-        chr = a + 0xCF;
-    else if (a >= 155 && a <= 159)
-        chr = a + 0xCF;
-    sNamingScreen->textBuffer[b] = chr;
+    if (ch >= 75 && ch <= 79)
+        modifiedChar = ch + 0xCF;
+    else if (ch >= 155 && ch <= 159)
+        modifiedChar = ch + 0xCF;
+    sNamingScreen->textBuffer[textIndex] = modifiedChar;
 }
 
 static void SaveInputText(void)
@@ -1766,19 +1782,19 @@ static void DisplaySentToPCMessage(void)
     MenuPrintMessageDefaultCoords(gStringVar4);
 }
 
-static void sub_80B753C(void)
+static void LoadNamingScreenSpriteResources(void)
 {
     LoadSpriteSheets(sSpriteSheets);
     LoadSpritePalettes(sSpritePalettes);
 }
 
-static void sub_80B7558(void)
+static void LoadNamingScreenBgTilesAndPalettes(void)
 {
-    sub_80B7568();
+    LoadNamingScreenBgTiles();
     LoadPalettes();
 }
 
-static void sub_80B7568(void)
+static void LoadNamingScreenBgTiles(void)
 {
     DmaCopy16Defvars(3, gNamingScreenMenu_Gfx, (void *)(VRAM + gMenuMessageBoxContentTileOffset * TILE_SIZE_4BPP), 64 * TILE_SIZE_4BPP);
     DmaCopy16Defvars(3, gNamingScreenMenu_Gfx, (void *)(VRAM + 2 * BG_CHAR_SIZE + gMenuMessageBoxContentTileOffset * TILE_SIZE_4BPP), 64 * TILE_SIZE_4BPP);
@@ -1789,95 +1805,95 @@ static void LoadPalettes(void)
     LoadPalette(gNamingScreenMenu_Pal, BG_PLTT_ID(0), 4 * PLTT_SIZE_4BPP);
 }
 
-static void sub_80B7650(u16 *);
-static void sub_80B7660(u16 *);
-static void sub_80B7670(u16 *);
+static void LoadLowercaseKeyboardTilemap(u16 *);
+static void LoadUppercaseKeyboardTilemap(u16 *);
+static void LoadSymbolsKeyboardTilemap(u16 *);
 
-static void (*const gUnknown_083CE2F0[][2])(u16 *) =
+static void (*const sKeyboardPageTilemapLoaders[][2])(u16 *) =
 {
-    [KBPAGE_LETTERS_UPPER]  = {sub_80B7660, sub_80B7650},
-    [KBPAGE_LETTERS_LOWER]  = {sub_80B7650, sub_80B7670},
-    [KBPAGE_SYMBOLS] = {sub_80B7670, sub_80B7660},
+    [KBPAGE_LETTERS_UPPER]  = {LoadUppercaseKeyboardTilemap, LoadLowercaseKeyboardTilemap},
+    [KBPAGE_LETTERS_LOWER]  = {LoadLowercaseKeyboardTilemap, LoadSymbolsKeyboardTilemap},
+    [KBPAGE_SYMBOLS] = {LoadSymbolsKeyboardTilemap, LoadUppercaseKeyboardTilemap},
 };
 
-static void sub_80B75C4(void)
+static void LoadInitialKeyboardPageTilemaps(void)
 {
-    u16 *const arr[] =
+    u16 *const bgTilemapBuffers[] =
     {
         (u16 *)(BG_SCREEN_ADDR(28)),
         (u16 *)(BG_SCREEN_ADDR(29)),
     };
 
-    gUnknown_083CE2F0[sNamingScreen->currentPage][0](arr[sNamingScreen->bgToReveal]);
-    gUnknown_083CE2F0[sNamingScreen->currentPage][1](arr[sNamingScreen->bgToHide]);
+    sKeyboardPageTilemapLoaders[sNamingScreen->currentPage][0](bgTilemapBuffers[sNamingScreen->bgToReveal]);
+    sKeyboardPageTilemapLoaders[sNamingScreen->currentPage][1](bgTilemapBuffers[sNamingScreen->bgToHide]);
 }
 
-static void sub_80B7614(void)
+static void LoadKeyboardPageOnDeckTilemap(void)
 {
-    u16 *const arr[] =
+    u16 *const bgTilemapBuffers[] =
     {
         (u16 *)(BG_SCREEN_ADDR(28)),
         (u16 *)(BG_SCREEN_ADDR(29)),
     };
 
-    gUnknown_083CE2F0[sNamingScreen->currentPage][1](arr[sNamingScreen->bgToHide]);
+    sKeyboardPageTilemapLoaders[sNamingScreen->currentPage][1](bgTilemapBuffers[sNamingScreen->bgToHide]);
 }
 
-static void sub_80B7650(u16 *vramBuffer)
+static void LoadLowercaseKeyboardTilemap(u16 *vramBuffer)
 {
-    sub_80B7698(vramBuffer, gNamingScreenKeyboardLower_Tilemap);
+    CopyKeyboardTilemapToVram(vramBuffer, gNamingScreenKeyboardLower_Tilemap);
 }
 
-static void sub_80B7660(u16 *vramBuffer)
+static void LoadUppercaseKeyboardTilemap(u16 *vramBuffer)
 {
-    sub_80B7698(vramBuffer, gNamingScreenKeyboardUpper_Tilemap);
+    CopyKeyboardTilemapToVram(vramBuffer, gNamingScreenKeyboardUpper_Tilemap);
 }
 
-static void sub_80B7670(u16 *vramBuffer)
+static void LoadSymbolsKeyboardTilemap(u16 *vramBuffer)
 {
-    sub_80B7698(vramBuffer, gNamingScreenKeyboardSymbols_Tilemap);
+    CopyKeyboardTilemapToVram(vramBuffer, gNamingScreenKeyboardSymbols_Tilemap);
 }
 
-static void sub_80B7680(void)
+static void LoadNamingScreenBackgroundTilemap(void)
 {
-    sub_80B76E0(BG_SCREEN_ADDR(30), (const u16 *)gNamingScreenBackground_Tilemap);
+    CopyBackgroundTilemapToVram(BG_SCREEN_ADDR(30), (const u16 *)gNamingScreenBackground_Tilemap);
 }
 
-static void sub_80B7698(u16 *vramBuffer, const u16 *src)
+static void CopyKeyboardTilemapToVram(u16 *vramBuffer, const u16 *src)
 {
-    s16 i;
-    s16 j;
+    s16 row;
+    s16 col;
 
-    for (i = 0; i < DISPLAY_TILE_HEIGHT; i++)
+    for (row = 0; row < DISPLAY_TILE_HEIGHT; row++)
     {
-        for (j = 0; j < DISPLAY_TILE_WIDTH; j++, src++)
+        for (col = 0; col < DISPLAY_TILE_WIDTH; col++, src++)
         {
-            vramBuffer[i * 32 + j] = *src + gMenuMessageBoxContentTileOffset;
+            vramBuffer[row * 32 + col] = *src + gMenuMessageBoxContentTileOffset;
         }
     }
 }
 
-static void sub_80B76E0(u16 *vramBuffer, const u16 *src)
+static void CopyBackgroundTilemapToVram(u16 *vramBuffer, const u16 *src)
 {
-    s16 i;
-    s16 j;
+    s16 row;
+    s16 col;
 
-    for (i = 0; i < DISPLAY_TILE_HEIGHT; i++)
+    for (row = 0; row < DISPLAY_TILE_HEIGHT; row++)
     {
-        for (j = 0; j < DISPLAY_TILE_WIDTH; j++, src++)
+        for (col = 0; col < DISPLAY_TILE_WIDTH; col++, src++)
         {
-            vramBuffer[i * 32 + j] = *src + gMenuMessageBoxContentTileOffset;
+            vramBuffer[row * 32 + col] = *src + gMenuMessageBoxContentTileOffset;
         }
         src += 2;
     }
 }
 
-static void sub_80B772C(void)
+static void CallCurrentKeyboardPageDummy(void)
 {
     NamingScreen_Dummy(sNamingScreen->currentPage, sNamingScreen->bgToReveal);
 }
 
-static void sub_80B7740(void)
+static void CallNextKeyboardPageDummy(void)
 {
     NamingScreen_Dummy((sNamingScreen->currentPage + 1) % KBPAGE_COUNT, sNamingScreen->bgToHide);
 }
@@ -1886,18 +1902,18 @@ static void NamingScreen_Dummy(u8 page, u8 bg)
 {
 }
 
-static void sub_80B7838(void);
-static void sub_80B7844(void);
-static void sub_80B7850(void);
+static void PrintLowercaseKeyboardKeys(void);
+static void PrintUppercaseKeyboardKeys(void);
+static void PrintSymbolsKeyboardKeys(void);
 
-static void (*const gUnknown_083CE310[][2])(void) =
+static void (*const sKeyboardPageKeyPrinters[][2])(void) =
 {
-    [KBPAGE_LETTERS_UPPER]  = {sub_80B7844, sub_80B7838},
-    [KBPAGE_LETTERS_LOWER]  = {sub_80B7838, sub_80B7850},
-    [KBPAGE_SYMBOLS] = {sub_80B7850, sub_80B7844},
+    [KBPAGE_LETTERS_UPPER]  = {PrintUppercaseKeyboardKeys, PrintLowercaseKeyboardKeys},
+    [KBPAGE_LETTERS_LOWER]  = {PrintLowercaseKeyboardKeys, PrintSymbolsKeyboardKeys},
+    [KBPAGE_SYMBOLS] = {PrintSymbolsKeyboardKeys, PrintUppercaseKeyboardKeys},
 };
 
-static const struct WindowTemplate *const gUnknown_083CE328[][2][2] =
+static const struct WindowTemplate *const sKeyboardPageWindowTemplates[][2][2] =
 {
     [KBPAGE_LETTERS_UPPER]  = {
         {&gNamingScreenKeyboardUpperWindowTemplateBg1, &gNamingScreenKeyboardUpperWindowTemplateBg2},
@@ -1913,15 +1929,15 @@ static const struct WindowTemplate *const gUnknown_083CE328[][2][2] =
     },
 };
 
-static void nullsub_61(void);
-static void sub_80B78F8(void);
+static void DummyTextEntryTitlePreparation(void);
+static void BufferSpeciesNameForTitle(void);
 
-static void (*const gUnknown_083CE358[])(void) =
+static void (*const sPrepareTextEntryTitleFuncs[])(void) =
 {
-    [NAMING_SCREEN_PLAYER]     = nullsub_61,
-    [NAMING_SCREEN_BOX]        = nullsub_61,
-    [NAMING_SCREEN_CAUGHT_MON] = sub_80B78F8,
-    [NAMING_SCREEN_NICKNAME]   = sub_80B78F8,
+    [NAMING_SCREEN_PLAYER]     = DummyTextEntryTitlePreparation,
+    [NAMING_SCREEN_BOX]        = DummyTextEntryTitlePreparation,
+    [NAMING_SCREEN_CAUGHT_MON] = BufferSpeciesNameForTitle,
+    [NAMING_SCREEN_NICKNAME]   = BufferSpeciesNameForTitle,
 };
 
 static void DummyGenderIcon(void);
@@ -1940,60 +1956,60 @@ static u8 GetCharAtKeyboardPos(s16 x, s16 y)
     return sKeyboardCharacters[sNamingScreen->currentPage][y][x];
 }
 
-static void sub_80B7794(void)
+static void DrawInitialKeyboardPageKeys(void)
 {
-    BasicInitMenuWindow(gUnknown_083CE328[sNamingScreen->currentPage][0][sNamingScreen->bgToReveal]);
-    gUnknown_083CE310[sNamingScreen->currentPage][0]();
-    BasicInitMenuWindow(gUnknown_083CE328[sNamingScreen->currentPage][1][sNamingScreen->bgToHide]);
-    gUnknown_083CE310[sNamingScreen->currentPage][1]();
-    sub_80B772C();
-    sub_80B7740();
+    BasicInitMenuWindow(sKeyboardPageWindowTemplates[sNamingScreen->currentPage][0][sNamingScreen->bgToReveal]);
+    sKeyboardPageKeyPrinters[sNamingScreen->currentPage][0]();
+    BasicInitMenuWindow(sKeyboardPageWindowTemplates[sNamingScreen->currentPage][1][sNamingScreen->bgToHide]);
+    sKeyboardPageKeyPrinters[sNamingScreen->currentPage][1]();
+    CallCurrentKeyboardPageDummy();
+    CallNextKeyboardPageDummy();
 }
 
-static void sub_80B77F8(void)
+static void DrawKeyboardPageOnDeckKeys(void)
 {
-    BasicInitMenuWindow(gUnknown_083CE328[sNamingScreen->currentPage][1][sNamingScreen->bgToHide]);
-    gUnknown_083CE310[sNamingScreen->currentPage][1]();
-    sub_80B7740();
+    BasicInitMenuWindow(sKeyboardPageWindowTemplates[sNamingScreen->currentPage][1][sNamingScreen->bgToHide]);
+    sKeyboardPageKeyPrinters[sNamingScreen->currentPage][1]();
+    CallNextKeyboardPageDummy();
 }
 
-static void sub_80B7838(void)
+static void PrintLowercaseKeyboardKeys(void)
 {
-    PrintKeyboardKeys(1);
+    PrintKeyboardKeys(KBPAGE_LETTERS_LOWER);
 }
 
-static void sub_80B7844(void)
+static void PrintUppercaseKeyboardKeys(void)
 {
-    PrintKeyboardKeys(0);
+    PrintKeyboardKeys(KBPAGE_LETTERS_UPPER);
 }
 
-static void sub_80B7850(void)
+static void PrintSymbolsKeyboardKeys(void)
 {
-    PrintKeyboardKeys(2);
+    PrintKeyboardKeys(KBPAGE_SYMBOLS);
 }
 
 static void PrintKeyboardKeys(u8 page)  //print letters on page
 {
     s16 i;
-    s16 r5;
+    s16 y;
 
-    for (i = 0, r5 = 9; i < KBROW_COUNT; i++, r5 += 2)
-        Menu_PrintText(sKeyboardCharacters[page][i], 3, r5);
+    for (i = 0, y = 9; i < KBROW_COUNT; i++, y += 2)
+        Menu_PrintText(sKeyboardCharacters[page][i], 3, y);
 }
 
 static void DrawTextEntryBox(void)
 {
     BasicInitMenuWindow(&gNamingScreenTextEntryWindowTemplate);
-    gUnknown_083CE358[sNamingScreen->templateNum]();
+    sPrepareTextEntryTitleFuncs[sNamingScreen->templateNum]();
     sDrawGenderIconFuncs[sNamingScreen->template->addGenderIcon]();
     Menu_PrintText(sNamingScreen->template->title, 9, 2);
 }
 
-static void nullsub_61(void)
+static void DummyTextEntryTitlePreparation(void)
 {
 }
 
-static void sub_80B78F8(void)
+static void BufferSpeciesNameForTitle(void)
 {
     StringCopy(gStringVar1, gSpeciesNames[(s16)sNamingScreen->speciesOrPlayerGender]);
 }
