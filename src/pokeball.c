@@ -648,6 +648,7 @@ static void SpriteCB_BallThrow_Shake(struct Sprite *sprite)
 #define tCryTaskSpecies         data[0]
 #define tCryTaskPan             data[1]
 #define tCryTaskWantedCry       data[2]
+#define tCryTaskStartDelay      data[8]
 #define tCryTaskFrames          data[10]
 #define tCryTaskState           data[15]
 
@@ -661,8 +662,8 @@ static void Task_PlayCryWhenReleasedFromBall(u8 taskId)
     {
     case 0:
     default:
-        if (gTasks[taskId].data[8] < 3)
-            gTasks[taskId].data[8]++;
+        if (gTasks[taskId].tCryTaskStartDelay < 3)
+            gTasks[taskId].tCryTaskStartDelay++;
         else
             gTasks[taskId].tCryTaskState = wantedCry + 1;
         break;
@@ -782,6 +783,7 @@ static void SpriteCB_ReleaseMonFromBall(struct Sprite *sprite)
 #undef tCryTaskSpecies
 #undef tCryTaskPan
 #undef tCryTaskWantedCry
+#undef tCryTaskStartDelay
 #undef tCryTaskFrames
 #undef tCryTaskState
 
