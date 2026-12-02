@@ -8,7 +8,7 @@
 #define BLENDER_COMM_STOP_TYPE    2
 #define BLENDER_COMM_PLAYER_ID    3
 
-void debug_sub_80524BC(void);
+void CB2_InitBerryBlenderDebugMenu(void);
 void StartBlender(void);
 
 extern u8 gInGameOpponentsNo;
