@@ -3661,7 +3661,7 @@ extern const u32 gBattleAnimBgTilemap_SurfOpponent[];
 extern const u32 gBattleAnimBgTilemap_SurfPlayer[];
 extern const u32 gBattleAnimBgTilemap_SurfContest[];
 
-extern const u8 gUnknown_08E964B8[];
+extern const u8 gContestResultsTitleWords_Tilemap[];
 
 extern const u32 gRouletteMenu_Gfx[];
 extern const u32 gRouletteWheel_Gfx[];

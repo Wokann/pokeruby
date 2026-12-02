@@ -1033,7 +1033,7 @@ const u16 gSlotMachineMenu_Pal[] = INCGFX_U16("graphics/slot_machine/menu_ruby.p
 
 const u16 gSlotMachineMenu_Tilemap[] = INCBIN_U16("graphics/slot_machine/menu.bin");
 const u16 gSlotMachineInfoBox_Tilemap[] = INCBIN_U16("graphics/slot_machine/info_box.bin");
-const u8 gUnknown_08E964B8[] = INCBIN_U8("graphics/contest/contest_words.bin");
+const u8 gContestResultsTitleWords_Tilemap[] = INCBIN_U8("graphics/contest/results_screen/title_words.bin");
 const u16 gMonMarkingsMenu_Pal[] = INCGFX_U16("graphics/interface/mon_markings_menu.pal", ".gbapal");
 
 const u16 gMonIconPalettes[][PLTT_SIZE_4BPP / sizeof(u16)] =

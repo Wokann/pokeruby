@@ -112,9 +112,9 @@ struct ContestMonResults {
     u8 numHearts;
 };
 
-#define eContestLink80C2020Struct2018000 (*(struct ContestResultsInternal *)(gSharedMem + 0x18000))
-#define eContestLink80C2020Struct2018018 ((struct ContestMonResults *)(gSharedMem + 0x18018))
-#define eContestLink80C2020Struct2018068 (gSharedMem + 0x18068)
+#define eContestResults (*(struct ContestResultsInternal *)(gSharedMem + 0x18000))
+#define eContestMonResults ((struct ContestMonResults *)(gSharedMem + 0x18018))
+#define eContestResultsTextWindowBuffer (gSharedMem + 0x18068)
 
 static void CB2_ShowContestResults(void);
 static void VBlankCB_ShowContestResults(void);
@@ -139,7 +139,7 @@ static void LoadAllContestMonIcons(u8 srcOffset, bool8 useDmaNow);
 static void LoadAllContestMonIconPalettes(void);
 static void DrawResultsTextWindow(const u8 * text, u8 spriteId);
 static void CreateResultsTextWindowSprites(void);
-u16 sub_80C34AC(const u8 * string);
+u16 GetResultsTextWindowX(const u8 * string);
 static void StartTextBoxSlideIn(s16 x, u16 y, u16 slideOutTimer, u16 slideIncrement);
 static void StartTextBoxSlideOut(u16 slideIncrement);
 static void SpriteCB_TextBoxSlideIn(struct Sprite *sprite);
@@ -261,9 +261,9 @@ static const struct CompressedSpritePalette sSpritePalette_Confetti =
     .tag = TAG_CONFETTI
 };
 
-const u8 gUnknown_083D17DC[] = _("{COLOR RED}");
-const u8 gUnknown_083D17E0[] = _("/");
-const u8 gUnknown_083D17E2[] = _("{SIZE 3}{COLOR_HIGHLIGHT_SHADOW WHITE2 DARK_GRAY LIGHT_BLUE}");
+const u8 gText_ContestPlayerNameColor[] = _("{COLOR RED}");
+const u8 gText_ContestNameSeparator[] = _("/");
+const u8 gText_ContestResultsTextWindowStyle[] = _("{SIZE 3}{COLOR_HIGHLIGHT_SHADOW WHITE2 DARK_GRAY LIGHT_BLUE}");
 
 static void InitContestResultsDisplay(void)
 {
@@ -352,7 +352,7 @@ static void LoadContestMonName(u8 monIndex)
     u8 *str;
 
     if (monIndex == gContestPlayerMonIndex)
-        str = StringCopy(gDisplayedStringBattle, gUnknown_083D17DC);
+        str = StringCopy(gDisplayedStringBattle, gText_ContestPlayerNameColor);
     else
         str = gDisplayedStringBattle;
     str[0] = EXT_CTRL_CODE_BEGIN;
@@ -364,7 +364,7 @@ static void LoadContestMonName(u8 monIndex)
     str[1] = EXT_CTRL_CODE_CLEAR_TO;
     str[2] = 0x32;
     str += 3;
-    str = StringCopy(str, gUnknown_083D17E0);
+    str = StringCopy(str, gText_ContestNameSeparator);
     if (gLinkContestFlags & LINK_CONTEST_FLAG_IS_LINK)
         StringCopy(str, gLinkPlayers[monIndex].name);
     else
@@ -394,12 +394,12 @@ void CB2_StartShowContestResults(void)
     LoadAllContestMonIconPalettes();
     LoadAllContestMonIcons(0, TRUE);
     LoadAllContestMonNames();
-    eContestLink80C2020Struct2018000 = (struct ContestResultsInternal){};
-    memset(eContestLink80C2020Struct2018018, 0, CONTESTANT_COUNT * sizeof(struct ContestMonResults));
+    eContestResults = (struct ContestResultsInternal){};
+    memset(eContestMonResults, 0, CONTESTANT_COUNT * sizeof(struct ContestMonResults));
     CreateResultsTextWindowSprites();
     BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
     gPaletteFade.bufferTransferDisabled = FALSE;
-    eContestLink80C2020Struct2018000.showResultsTaskId = CreateTask(Task_ShowContestResults, 5);
+    eContestResults.showResultsTaskId = CreateTask(Task_ShowContestResults, 5);
     SetMainCallback2(CB2_ShowContestResults);
     gBattle_WIN1H = WIN_RANGE(0, DISPLAY_WIDTH);
     gBattle_WIN1V = WIN_RANGE(DISPLAY_HEIGHT - 32, DISPLAY_HEIGHT);
@@ -476,7 +476,7 @@ static void Task_WaitForLinkPartnerMonIdxs(u8 taskId)
     if (IsLinkTaskFinished())
     {
         DestroyTask(taskId);
-        gTasks[eContestLink80C2020Struct2018000.showResultsTaskId].func = Task_AnnouncePreliminaryResults;
+        gTasks[eContestResults.showResultsTaskId].func = Task_AnnouncePreliminaryResults;
         HideLinkResultsTextBox();
     }
 }
@@ -486,13 +486,13 @@ static void Task_AnnouncePreliminaryResults(u8 taskId)
     if (gTasks[taskId].tState == 0)
     {
         CreateTask(Task_FlashStarsAndHearts, 20);
-        DrawResultsTextWindow(gText_AnnouncingResults, eContestLink80C2020Struct2018000.slidingTextBoxSpriteId);
-        StartTextBoxSlideIn(sub_80C34AC(gText_AnnouncingResults), TEXT_BOX_Y, 0x78, 0x440);
+        DrawResultsTextWindow(gText_AnnouncingResults, eContestResults.slidingTextBoxSpriteId);
+        StartTextBoxSlideIn(GetResultsTextWindowX(gText_AnnouncingResults), TEXT_BOX_Y, 0x78, 0x440);
         gTasks[taskId].tState++;
     }
     else if (gTasks[taskId].tState == 1)
     {
-        if (eContestLink80C2020Struct2018000.slidingTextBoxState == SLIDING_TEXT_OFFSCREEN)
+        if (eContestResults.slidingTextBoxState == SLIDING_TEXT_OFFSCREEN)
         {
             gTasks[taskId].tTimer = 0;
             gTasks[taskId].tState++;
@@ -508,13 +508,13 @@ static void Task_AnnouncePreliminaryResults(u8 taskId)
     }
     else if (gTasks[taskId].tState == 3)
     {
-        DrawResultsTextWindow(gText_PreliminaryResults, eContestLink80C2020Struct2018000.slidingTextBoxSpriteId);
-        StartTextBoxSlideIn(sub_80C34AC(gText_PreliminaryResults), TEXT_BOX_Y, 0xffff, 0x440);
+        DrawResultsTextWindow(gText_PreliminaryResults, eContestResults.slidingTextBoxSpriteId);
+        StartTextBoxSlideIn(GetResultsTextWindowX(gText_PreliminaryResults), TEXT_BOX_Y, 0xffff, 0x440);
         gTasks[taskId].tState++;
     }
     else if (gTasks[taskId].tState == 4)
     {
-        if (eContestLink80C2020Struct2018000.slidingTextBoxState == SLIDING_TEXT_ARRIVED)
+        if (eContestResults.slidingTextBoxState == SLIDING_TEXT_ARRIVED)
         {
             gTasks[taskId].tState = 0;
             gTasks[taskId].func = Task_ShowPreliminaryResults;
@@ -527,10 +527,10 @@ static void Task_ShowPreliminaryResults(u8 taskId)
     switch (gTasks[taskId].tState)
     {
         case 0:
-            if (eContestLink80C2020Struct2018000.pointsFlashing == FALSE)
+            if (eContestResults.pointsFlashing == FALSE)
             {
                 UpdateContestResultBars(FALSE, gTasks[taskId].tCounter++);
-                if (eContestLink80C2020Struct2018000.numBarsUpdating == 0)
+                if (eContestResults.numBarsUpdating == 0)
                 {
                     gTasks[taskId].tState = 2;
                 }
@@ -541,7 +541,7 @@ static void Task_ShowPreliminaryResults(u8 taskId)
             }
             break;
         case 1:
-            if (eContestLink80C2020Struct2018000.numBarsUpdating == 0)
+            if (eContestResults.numBarsUpdating == 0)
             {
                 gTasks[taskId].tState = 0;
             }
@@ -557,16 +557,16 @@ static void Task_ShowPreliminaryResults(u8 taskId)
 
 static void Task_AnnounceRound2Results(u8 taskId)
 {
-    if (eContestLink80C2020Struct2018000.slidingTextBoxState == SLIDING_TEXT_OFFSCREEN)
+    if (eContestResults.slidingTextBoxState == SLIDING_TEXT_OFFSCREEN)
     {
         if (++gTasks[taskId].tTimer == 21)
         {
             gTasks[taskId].tTimer = 0;
-            DrawResultsTextWindow(gText_Round2Results, eContestLink80C2020Struct2018000.slidingTextBoxSpriteId);
-            StartTextBoxSlideIn(sub_80C34AC(gText_Round2Results), TEXT_BOX_Y, 0xffff, 0x440);
+            DrawResultsTextWindow(gText_Round2Results, eContestResults.slidingTextBoxSpriteId);
+            StartTextBoxSlideIn(GetResultsTextWindowX(gText_Round2Results), TEXT_BOX_Y, 0xffff, 0x440);
         }
     }
-    else if (eContestLink80C2020Struct2018000.slidingTextBoxState == SLIDING_TEXT_ARRIVED)
+    else if (eContestResults.slidingTextBoxState == SLIDING_TEXT_ARRIVED)
     {
         gTasks[taskId].func = Task_ShowRound2Results;
     }
@@ -577,10 +577,10 @@ static void Task_ShowRound2Results(u8 taskId)
     switch (gTasks[taskId].tState)
     {
         case 0:
-            if (eContestLink80C2020Struct2018000.pointsFlashing == FALSE)
+            if (eContestResults.pointsFlashing == FALSE)
             {
                 UpdateContestResultBars(TRUE, gTasks[taskId].tCounter++);
-                if (eContestLink80C2020Struct2018000.numBarsUpdating == 0)
+                if (eContestResults.numBarsUpdating == 0)
                 {
                     gTasks[taskId].tState = 2;
                 }
@@ -591,7 +591,7 @@ static void Task_ShowRound2Results(u8 taskId)
             }
             break;
         case 1:
-            if (eContestLink80C2020Struct2018000.numBarsUpdating == 0)
+            if (eContestResults.numBarsUpdating == 0)
             {
                 gTasks[taskId].tState = 0;
             }
@@ -616,7 +616,7 @@ static void Task_AnnounceWinner(u8 taskId)
     switch (gTasks[taskId].tState)
     {
         case 0:
-            if (eContestLink80C2020Struct2018000.slidingTextBoxState == SLIDING_TEXT_OFFSCREEN)
+            if (eContestResults.slidingTextBoxState == SLIDING_TEXT_OFFSCREEN)
                 gTasks[taskId].tState++;
             break;
         case 1:
@@ -636,7 +636,7 @@ static void Task_AnnounceWinner(u8 taskId)
             gTasks[taskId].tState++;
             break;
         case 3:
-            if (eContestLink80C2020Struct2018000.numStandingsPrinted == CONTESTANT_COUNT)
+            if (eContestResults.numStandingsPrinted == CONTESTANT_COUNT)
             {
                 if (++gTasks[taskId].tTimer == 31)
                 {
@@ -663,8 +663,8 @@ static void Task_AnnounceWinner(u8 taskId)
                 }
                 StringCopy(gStringVar2, gContestMons[i].nickname);
                 StringExpandPlaceholders(winnerTextBuffer, gText_ContestantsMonWon);
-                DrawResultsTextWindow(winnerTextBuffer, eContestLink80C2020Struct2018000.slidingTextBoxSpriteId);
-                StartTextBoxSlideIn(sub_80C34AC(winnerTextBuffer), TEXT_BOX_Y, 0xffff, 0x440);
+                DrawResultsTextWindow(winnerTextBuffer, eContestResults.slidingTextBoxSpriteId);
+                StartTextBoxSlideIn(GetResultsTextWindowX(winnerTextBuffer), TEXT_BOX_Y, 0xffff, 0x440);
                 gTasks[taskId].tState++;
             }
             break;
@@ -705,7 +705,7 @@ static void Task_ShowWinnerMonBanner(u8 taskId)
             gSprites[spriteId].data[1] = species;
             gSprites[spriteId].oam.priority = 0;
             gSprites[spriteId].callback = SpriteCB_WinnerMonSlideIn;
-            eContestLink80C2020Struct2018000.winnerMonSpriteId = spriteId;
+            eContestResults.winnerMonSpriteId = spriteId;
             LoadCompressedSpriteSheet(&sSpriteSheet_Confetti);
             LoadCompressedSpritePalette(&sSpritePalette_Confetti);
             CreateTask(Task_CreateConfetti, 10);
@@ -728,7 +728,7 @@ static void Task_ShowWinnerMonBanner(u8 taskId)
             }
             break;
         case 2:
-            if (eContestLink80C2020Struct2018000.winnerMonSlidingState == SLIDING_MON_ENTERED)
+            if (eContestResults.winnerMonSlidingState == SLIDING_MON_ENTERED)
             {
                 gTasks[taskId].tState++;
             }
@@ -737,12 +737,12 @@ static void Task_ShowWinnerMonBanner(u8 taskId)
             if (++gTasks[taskId].tTimer == 121)
             {
                 gTasks[taskId].tTimer = 0;
-                gSprites[eContestLink80C2020Struct2018000.winnerMonSpriteId].callback = SpriteCB_WinnerMonSlideOut;
+                gSprites[eContestResults.winnerMonSpriteId].callback = SpriteCB_WinnerMonSlideOut;
                 gTasks[taskId].tState++;
             }
             break;
         case 4:
-            if (eContestLink80C2020Struct2018000.winnerMonSlidingState == SLIDING_MON_EXITED)
+            if (eContestResults.winnerMonSlidingState == SLIDING_MON_EXITED)
             {
                 u8 top = (gBattle_WIN0V >> 8);
                 top += 2;
@@ -756,9 +756,9 @@ static void Task_ShowWinnerMonBanner(u8 taskId)
             }
             break;
         case 5:
-            if (eContestLink80C2020Struct2018000.winnerMonSlidingState == SLIDING_MON_EXITED)
+            if (eContestResults.winnerMonSlidingState == SLIDING_MON_EXITED)
             {
-                eContestLink80C2020Struct2018000.destroyConfetti = TRUE;
+                eContestResults.destroyConfetti = TRUE;
                 gTasks[taskId].tState = 0;
                 gTasks[taskId].func = Task_SetSeenWinnerMon;
             }
@@ -825,7 +825,7 @@ static void Task_EndShowContestResults(u8 taskId)
     {
         if (gTasks[taskId].tTimer == 0)
         {
-            DestroyTask(eContestLink80C2020Struct2018000.highlightWinnerTaskId);
+            DestroyTask(eContestResults.highlightWinnerTaskId);
             BlendPalettes(PALETTES_BG, 16, RGB_BLACK);
             gTasks[taskId].tTimer++;
         }
@@ -880,9 +880,9 @@ static void Task_FlashStarsAndHearts(u8 taskId)
         BlendPalette(BG_PLTT_ID(6) + 14, 1, gTasks[taskId].tCoeff, RGB(30, 29, 29));
     }
     if (gTasks[taskId].tCoeff == 0)
-        eContestLink80C2020Struct2018000.pointsFlashing = FALSE;
+        eContestResults.pointsFlashing = FALSE;
     else
-        eContestLink80C2020Struct2018000.pointsFlashing = TRUE;
+        eContestResults.pointsFlashing = TRUE;
 }
 
 #undef tDelay
@@ -948,28 +948,28 @@ static void DrawResultsTextWindow(const u8 *text, u8 spriteId)
     u8 width;
     u8 * displayedStringBattle;
     void * dst;
-    u8 * d1;
-    u8 * d2;
-    void *d3;
-    void *d4;
-    void *d5;
-    void *d6;
+    u8 * textTilesForRow2;
+    u8 * textTilesForRow1;
+    void *sprite3TileCursor;
+    void *sprite2TileCursor;
+    void *sprite1TileCursor;
+    void *sprite0TileCursor;
     int tileWidth;
-    u16 sp00[4];
+    u16 spriteTileNums[4];
     struct Sprite *sprite = &gSprites[spriteId];
-    sp00[0] = gSprites[spriteId].oam.tileNum;
-    sp00[1] = gSprites[sprite->data[0]].oam.tileNum;
-    sp00[2] = gSprites[sprite->data[1]].oam.tileNum;
-    sp00[3] = gSprites[sprite->data[2]].oam.tileNum;
+    spriteTileNums[0] = gSprites[spriteId].oam.tileNum;
+    spriteTileNums[1] = gSprites[sprite->data[0]].oam.tileNum;
+    spriteTileNums[2] = gSprites[sprite->data[1]].oam.tileNum;
+    spriteTileNums[3] = gSprites[sprite->data[2]].oam.tileNum;
 
     for (i = 0; i < 4; i++)
     {
-        DmaClear32(3, (void *)VRAM + 0x10000 + 32 * sp00[i], 0x400);
+        DmaClear32(3, (void *)VRAM + 0x10000 + 32 * spriteTileNums[i], 0x400);
     }
 
     width = Text_GetStringWidthFromWindowTemplate(&gContestResultsTextWindowTemplate, text);
     displayedStringBattle = gDisplayedStringBattle;
-    displayedStringBattle = StringCopy(displayedStringBattle, gUnknown_083D17E2);
+    displayedStringBattle = StringCopy(displayedStringBattle, gText_ContestResultsTextWindowStyle);
     if ((~width + 1) & 7)
     {
         displayedStringBattle[0] = EXT_CTRL_CODE_BEGIN;
@@ -986,46 +986,46 @@ static void DrawResultsTextWindow(const u8 *text, u8 spriteId)
     displayedStringBattle[2] = width;
     displayedStringBattle[3] = EOS;
 
-    RenderTextHandleBold(eContestLink80C2020Struct2018068, gDisplayedStringBattle);
+    RenderTextHandleBold(eContestResultsTextWindowBuffer, gDisplayedStringBattle);
 
-    CpuCopy32(&sResultsTextWindow_Gfx[0x0], (void *)(VRAM + 0x10000) + 32 * sp00[0], 32);
-    CpuCopy32(&sResultsTextWindow_Gfx[0x40], (void *)(VRAM + 0x10000) + 32 * sp00[0] + 0x100, 32);
-    CpuCopy32(&sResultsTextWindow_Gfx[0x40], (void *)(VRAM + 0x10000) + 32 * sp00[0] + 0x200, 32);
-    CpuCopy32(&sResultsTextWindow_Gfx[0x20], (void *)(VRAM + 0x10000) + 32 * sp00[0] + 0x300, 32);
+    CpuCopy32(&sResultsTextWindow_Gfx[0x0], (void *)(VRAM + 0x10000) + 32 * spriteTileNums[0], 32);
+    CpuCopy32(&sResultsTextWindow_Gfx[0x40], (void *)(VRAM + 0x10000) + 32 * spriteTileNums[0] + 0x100, 32);
+    CpuCopy32(&sResultsTextWindow_Gfx[0x40], (void *)(VRAM + 0x10000) + 32 * spriteTileNums[0] + 0x200, 32);
+    CpuCopy32(&sResultsTextWindow_Gfx[0x20], (void *)(VRAM + 0x10000) + 32 * spriteTileNums[0] + 0x300, 32);
 
     tileWidth = width / 8;
     j = 0;
     if (j <= tileWidth)
     {
-        d2 = eContestLink80C2020Struct2018068 + 0x20;
-        d1 = eContestLink80C2020Struct2018068;
-        d3 = (void *)VRAM + 0x0FD20;
-        d4 = (void *)VRAM + 0x0FE20;
-        d5 = (void *)VRAM + 0x0FF20;
-        d6 = (void *)VRAM + 0x10020;
+        textTilesForRow1 = eContestResultsTextWindowBuffer + 0x20;
+        textTilesForRow2 = eContestResultsTextWindowBuffer;
+        sprite3TileCursor = (void *)VRAM + 0x0FD20;
+        sprite2TileCursor = (void *)VRAM + 0x0FE20;
+        sprite1TileCursor = (void *)VRAM + 0x0FF20;
+        sprite0TileCursor = (void *)VRAM + 0x10020;
         while (j <= tileWidth)
         {
             if (j < 7)
-                dst = 32 * sp00[0] + d6;
+                dst = 32 * spriteTileNums[0] + sprite0TileCursor;
             else if (j < 15)
-                dst = 32 * sp00[1] + d5;
+                dst = 32 * spriteTileNums[1] + sprite1TileCursor;
             else if (j < 23)
-                dst = 32 * sp00[2] + d4;
+                dst = 32 * spriteTileNums[2] + sprite2TileCursor;
             else
-                dst = 32 * sp00[3] + d3;
+                dst = 32 * spriteTileNums[3] + sprite3TileCursor;
 
             if (j == tileWidth)
                 break;
 
             CpuCopy32((sResultsTextWindow_Gfx + 0x60), dst, 32);
             CpuCopy32((sResultsTextWindow_Gfx + 0x60) + 0x10, dst + 0x300, 32);
-            CpuCopy32(j * 0x40 + d2, dst + 0x100, 32);
-            CpuCopy32(j * 0x40 + d1, dst + 0x200, 32);
+            CpuCopy32(j * 0x40 + textTilesForRow1, dst + 0x100, 32);
+            CpuCopy32(j * 0x40 + textTilesForRow2, dst + 0x200, 32);
 
-            d3 += 0x20;
-            d4 += 0x20;
-            d5 += 0x20;
-            d6 += 0x20;
+            sprite3TileCursor += 0x20;
+            sprite2TileCursor += 0x20;
+            sprite1TileCursor += 0x20;
+            sprite0TileCursor += 0x20;
             j++;
         }
     }
@@ -1119,7 +1119,7 @@ static void DrawResultsTextWindow(const u8 * text, u8 spriteId)
                 "\tlsls r0, 24\n"
                 "\tlsrs r5, r0, 24\n"
                 "\tldr r2, _080C32D4 @ =gDisplayedStringBattle\n"
-                "\tldr r1, _080C32D8 @ =gUnknown_083D17E2\n"
+                "\tldr r1, _080C32D8 @ =gText_ContestResultsTextWindowStyle\n"
                 "\tadds r0, r2, 0\n"
                 "\tbl StringCopy\n"
                 "\tadds r2, r0, 0\n"
@@ -1222,7 +1222,7 @@ static void DrawResultsTextWindow(const u8 * text, u8 spriteId)
                 "_080C32CC: .4byte 0x040000d4\n"
                 "_080C32D0: .4byte 0x85000100\n"
                 "_080C32D4: .4byte gDisplayedStringBattle\n"
-                "_080C32D8: .4byte gUnknown_083D17E2\n"
+                "_080C32D8: .4byte gText_ContestResultsTextWindowStyle\n"
                 "_080C32DC: .4byte gSharedMem + 0x18068\n"
                 "_080C32E0: .4byte sResultsTextWindow_Gfx\n"
                 "_080C32E4: .4byte REG_BG0CNT\n"
@@ -1364,13 +1364,13 @@ static void CreateResultsTextWindowSprites(void)
     gSprites[spriteIds[4]].data[1] = spriteIds[6];
     gSprites[spriteIds[4]].data[2] = spriteIds[7];
 
-    eContestLink80C2020Struct2018000.slidingTextBoxSpriteId = spriteIds[0];
-    eContestLink80C2020Struct2018000.slidingTextBoxState = SLIDING_TEXT_OFFSCREEN;
-    eContestLink80C2020Struct2018000.linkTextBoxSpriteId = spriteIds[4];
+    eContestResults.slidingTextBoxSpriteId = spriteIds[0];
+    eContestResults.slidingTextBoxState = SLIDING_TEXT_OFFSCREEN;
+    eContestResults.linkTextBoxSpriteId = spriteIds[4];
     HideLinkResultsTextBox();
 }
 
-u16 sub_80C34AC(const u8 * string)
+u16 GetResultsTextWindowX(const u8 * string)
 {
     u8 width = (StringLength(string) * 6);
     return 0x70 - (width / 2);
@@ -1383,7 +1383,7 @@ u16 sub_80C34AC(const u8 * string)
 
 static void StartTextBoxSlideIn(s16 x, u16 y, u16 slideOutTimer, u16 slideIncrement)
 {
-    struct Sprite *sprite = &gSprites[eContestLink80C2020Struct2018000.slidingTextBoxSpriteId];
+    struct Sprite *sprite = &gSprites[eContestResults.slidingTextBoxSpriteId];
     sprite->x = TEXT_BOX_X;
     sprite->y = y;
     sprite->x2 = 0;
@@ -1393,12 +1393,12 @@ static void StartTextBoxSlideIn(s16 x, u16 y, u16 slideOutTimer, u16 slideIncrem
     sprite->sSlideIncrement = slideIncrement;
     sprite->sDistance = 0;
     sprite->callback = SpriteCB_TextBoxSlideIn;
-    eContestLink80C2020Struct2018000.slidingTextBoxState = SLIDING_TEXT_ENTERING;
+    eContestResults.slidingTextBoxState = SLIDING_TEXT_ENTERING;
 }
 
 static void StartTextBoxSlideOut(u16 slideIncrement)
 {
-    struct Sprite *sprite = &gSprites[eContestLink80C2020Struct2018000.slidingTextBoxSpriteId];
+    struct Sprite *sprite = &gSprites[eContestResults.slidingTextBoxSpriteId];
     sprite->x += sprite->x2;
     sprite->y += sprite->y2;
     sprite->y2 = 0;
@@ -1406,7 +1406,7 @@ static void StartTextBoxSlideOut(u16 slideIncrement)
     sprite->sSlideIncrement = slideIncrement;
     sprite->sDistance = 0;
     sprite->callback = SpriteCB_TextBoxSlideOut;
-    eContestLink80C2020Struct2018000.slidingTextBoxState = SLIDING_TEXT_EXITING;
+    eContestResults.slidingTextBoxState = SLIDING_TEXT_EXITING;
 }
 
 static void EndTextBoxSlideOut(struct Sprite *sprite)
@@ -1416,7 +1416,7 @@ static void EndTextBoxSlideOut(struct Sprite *sprite)
     sprite->y2 = 0;
     sprite->x2 = 0;
     sprite->callback = SpriteCallbackDummy;
-    eContestLink80C2020Struct2018000.slidingTextBoxState = SLIDING_TEXT_OFFSCREEN;
+    eContestResults.slidingTextBoxState = SLIDING_TEXT_OFFSCREEN;
 }
 
 
@@ -1443,7 +1443,7 @@ static void SpriteCB_TextBoxSlideIn(struct Sprite *sprite)
 
 static void SpriteCB_EndTextBoxSlideIn(struct Sprite *sprite)
 {
-    eContestLink80C2020Struct2018000.slidingTextBoxState = SLIDING_TEXT_ARRIVED;
+    eContestResults.slidingTextBoxState = SLIDING_TEXT_ARRIVED;
     if ((u16)sprite->sSlideOutTimer != 0xFFFF)
     {
         if (--sprite->sSlideOutTimer == -1)
@@ -1480,9 +1480,9 @@ static void ShowLinkResultsTextBox(const u8 *text)
     u16 x;
     struct Sprite *sprite;
 
-    DrawResultsTextWindow(text, eContestLink80C2020Struct2018000.linkTextBoxSpriteId);
-    x = sub_80C34AC(text);
-    sprite = &gSprites[eContestLink80C2020Struct2018000.linkTextBoxSpriteId];
+    DrawResultsTextWindow(text, eContestResults.linkTextBoxSpriteId);
+    x = GetResultsTextWindowX(text);
+    sprite = &gSprites[eContestResults.linkTextBoxSpriteId];
     sprite->x = x + 32;
     sprite->y = DISPLAY_HEIGHT / 2;
     sprite->invisible = FALSE;
@@ -1503,7 +1503,7 @@ static void HideLinkResultsTextBox(void)
     int i;
     struct Sprite *sprite;
 
-    sprite = &gSprites[eContestLink80C2020Struct2018000.linkTextBoxSpriteId];
+    sprite = &gSprites[eContestResults.linkTextBoxSpriteId];
     sprite->invisible = TRUE;
     for (i = 0; i < 3; i++)
         gSprites[sprite->data[i]].invisible = TRUE;
@@ -1517,68 +1517,68 @@ static void HideLinkResultsTextBox(void)
 
 #ifdef ENGLISH
 #ifdef NONMATCHING
-static inline s32 de_sub_80C39A8(s32 a0)
+static inline s32 LoadContestResultsRankOrLinkTitleTilemap(s32 destLeft)
 {
     s32 result = 0;
     if (gLinkContestFlags & LINK_CONTEST_FLAG_IS_LINK)
     {
-        CopyTilemapRectFixedWidth((void *)(VRAM + 0xE000), a0, 1, gUnknown_08E964B8, 9, 2, 8, 2);
+        CopyTilemapRectFixedWidth((void *)(VRAM + 0xE000), destLeft, 1, gContestResultsTitleWords_Tilemap, 9, 2, 8, 2);
         result = 8;
     }
     else if (gSpecialVar_ContestRank == CONTEST_RANK_NORMAL)
     {
-        CopyTilemapRectFixedWidth((void *)(VRAM + 0xE000), a0, 1, gUnknown_08E964B8, 0, 0, 9, 2);
+        CopyTilemapRectFixedWidth((void *)(VRAM + 0xE000), destLeft, 1, gContestResultsTitleWords_Tilemap, 0, 0, 9, 2);
         result = 9;
     }
     else if (gSpecialVar_ContestRank == CONTEST_RANK_SUPER)
     {
-        CopyTilemapRectFixedWidth((void *)(VRAM + 0xE000), a0, 1, gUnknown_08E964B8, 9, 0, 8, 2);
+        CopyTilemapRectFixedWidth((void *)(VRAM + 0xE000), destLeft, 1, gContestResultsTitleWords_Tilemap, 9, 0, 8, 2);
         result = 8;
     }
     else if (gSpecialVar_ContestRank == CONTEST_RANK_HYPER)
     {
-        CopyTilemapRectFixedWidth((void *)(VRAM + 0xE000), a0, 1, gUnknown_08E964B8, 17, 0, 8, 2);
+        CopyTilemapRectFixedWidth((void *)(VRAM + 0xE000), destLeft, 1, gContestResultsTitleWords_Tilemap, 17, 0, 8, 2);
         result = 8;
     }
     else
     {
-        CopyTilemapRectFixedWidth((void *)(VRAM + 0xE000), a0, 1, gUnknown_08E964B8, 0, 2, 9, 2);
+        CopyTilemapRectFixedWidth((void *)(VRAM + 0xE000), destLeft, 1, gContestResultsTitleWords_Tilemap, 0, 2, 9, 2);
         result = 9;
     }
     return result;
 }
 
-static inline s32 de_sub_80C3A84(s32 a0, s32 * a1)
+static inline s32 LoadContestResultsCategoryTitleTilemap(s32 destLeft, s32 * paletteNum)
 {
     s32 result;
     if (gSpecialVar_ContestCategory == CONTEST_CATEGORY_COOL)
     {
-        *a1 = 0;
-        CopyTilemapRectFixedWidth((void *)(VRAM + 0xE000), a0, 1, gUnknown_08E964B8, 17, 2, 10, 2);
+        *paletteNum = 0;
+        CopyTilemapRectFixedWidth((void *)(VRAM + 0xE000), destLeft, 1, gContestResultsTitleWords_Tilemap, 17, 2, 10, 2);
         result = 10;
     }
     else if (gSpecialVar_ContestCategory == CONTEST_CATEGORY_BEAUTY)
     {
-        *a1 = 1;
-        CopyTilemapRectFixedWidth((void *)(VRAM + 0xE000), a0, 1, gUnknown_08E964B8, 0, 4, 11, 2);
+        *paletteNum = 1;
+        CopyTilemapRectFixedWidth((void *)(VRAM + 0xE000), destLeft, 1, gContestResultsTitleWords_Tilemap, 0, 4, 11, 2);
         result = 11;
     }
     else if (gSpecialVar_ContestCategory == CONTEST_CATEGORY_CUTE)
     {
-        *a1 = 2;
-        CopyTilemapRectFixedWidth((void *)(VRAM + 0xE000), a0, 1, gUnknown_08E964B8, 11, 4, 10, 2);
+        *paletteNum = 2;
+        CopyTilemapRectFixedWidth((void *)(VRAM + 0xE000), destLeft, 1, gContestResultsTitleWords_Tilemap, 11, 4, 10, 2);
         result = 10;
     }
     else if (gSpecialVar_ContestCategory == CONTEST_CATEGORY_SMART)
     {
-        *a1 = 3;
-        CopyTilemapRectFixedWidth((void *)(VRAM + 0xE000), a0, 1, gUnknown_08E964B8, 21, 4, 10, 2);
+        *paletteNum = 3;
+        CopyTilemapRectFixedWidth((void *)(VRAM + 0xE000), destLeft, 1, gContestResultsTitleWords_Tilemap, 21, 4, 10, 2);
         result = 10;
     }
     else
     {
-        *a1 = 4;
-        CopyTilemapRectFixedWidth((void *)(VRAM + 0xE000), a0, 1, gUnknown_08E964B8, 0, 6, 10, 2);
+        *paletteNum = 4;
+        CopyTilemapRectFixedWidth((void *)(VRAM + 0xE000), destLeft, 1, gContestResultsTitleWords_Tilemap, 0, 6, 10, 2);
         result = 10;
     }
     return result;
@@ -1588,7 +1588,7 @@ static void LoadContestResultsTitleBarTilemaps(void)
 {
     s32 palette;
     s32 i;
-    de_sub_80C3A84(de_sub_80C39A8(5) + 5, &palette);
+    LoadContestResultsCategoryTitleTilemap(LoadContestResultsRankOrLinkTitleTilemap(5) + 5, &palette);
     for (i = 0; i < 0x80; i++)
     {
         ((vu16 *)(VRAM + 0xE000))[i] &= 0xFFF;
@@ -1610,7 +1610,7 @@ static void LoadContestResultsTitleBarTilemaps(void)
                 "\tcmp r1, 0\n"
                 "\tbeq _080C3814\n"
                 "\tldr r0, _080C380C @ =0x0600e000\n"
-                "\tldr r3, _080C3810 @ =gUnknown_08E964B8\n"
+                "\tldr r3, _080C3810 @ =gContestResultsTitleWords_Tilemap\n"
                 "\tmovs r1, 0x9\n"
                 "\tstr r1, [sp]\n"
                 "\tmovs r2, 0x2\n"
@@ -1619,7 +1619,7 @@ static void LoadContestResultsTitleBarTilemaps(void)
                 "\t.align 2, 0\n"
                 "_080C3808: .4byte gLinkContestFlags\n"
                 "_080C380C: .4byte 0x0600e000\n"
-                "_080C3810: .4byte gUnknown_08E964B8\n"
+                "_080C3810: .4byte gContestResultsTitleWords_Tilemap\n"
                 "_080C3814:\n"
                 "\tldr r0, _080C3830 @ =gSpecialVar_ContestRank\n"
                 "\tldrh r2, [r0]\n"
@@ -1627,7 +1627,7 @@ static void LoadContestResultsTitleBarTilemaps(void)
                 "\tbne _080C383C\n"
                 "\tmovs r4, 0x1\n"
                 "\tldr r0, _080C3834 @ =0x0600e000\n"
-                "\tldr r3, _080C3838 @ =gUnknown_08E964B8\n"
+                "\tldr r3, _080C3838 @ =gContestResultsTitleWords_Tilemap\n"
                 "\tstr r2, [sp]\n"
                 "\tstr r2, [sp, 0x4]\n"
                 "\tmovs r1, 0x9\n"
@@ -1638,12 +1638,12 @@ static void LoadContestResultsTitleBarTilemaps(void)
                 "\t.align 2, 0\n"
                 "_080C3830: .4byte gSpecialVar_ContestRank\n"
                 "_080C3834: .4byte 0x0600e000\n"
-                "_080C3838: .4byte gUnknown_08E964B8\n"
+                "_080C3838: .4byte gContestResultsTitleWords_Tilemap\n"
                 "_080C383C:\n"
                 "\tcmp r2, 0x1\n"
                 "\tbne _080C385C\n"
                 "\tldr r0, _080C3854 @ =0x0600e000\n"
-                "\tldr r3, _080C3858 @ =gUnknown_08E964B8\n"
+                "\tldr r3, _080C3858 @ =gContestResultsTitleWords_Tilemap\n"
                 "\tmovs r1, 0x9\n"
                 "\tstr r1, [sp]\n"
                 "\tstr r4, [sp, 0x4]\n"
@@ -1654,12 +1654,12 @@ static void LoadContestResultsTitleBarTilemaps(void)
                 "\tb _080C3870\n"
                 "\t.align 2, 0\n"
                 "_080C3854: .4byte 0x0600e000\n"
-                "_080C3858: .4byte gUnknown_08E964B8\n"
+                "_080C3858: .4byte gContestResultsTitleWords_Tilemap\n"
                 "_080C385C:\n"
                 "\tcmp r2, 0x2\n"
                 "\tbne _080C3884\n"
                 "\tldr r0, _080C387C @ =0x0600e000\n"
-                "\tldr r3, _080C3880 @ =gUnknown_08E964B8\n"
+                "\tldr r3, _080C3880 @ =gContestResultsTitleWords_Tilemap\n"
                 "\tmovs r1, 0x11\n"
                 "\tstr r1, [sp]\n"
                 "\tstr r4, [sp, 0x4]\n"
@@ -1674,11 +1674,11 @@ static void LoadContestResultsTitleBarTilemaps(void)
                 "\tb _080C389E\n"
                 "\t.align 2, 0\n"
                 "_080C387C: .4byte 0x0600e000\n"
-                "_080C3880: .4byte gUnknown_08E964B8\n"
+                "_080C3880: .4byte gContestResultsTitleWords_Tilemap\n"
                 "_080C3884:\n"
                 "\tmovs r4, 0x1\n"
                 "\tldr r0, _080C38C0 @ =0x0600e000\n"
-                "\tldr r3, _080C38C4 @ =gUnknown_08E964B8\n"
+                "\tldr r3, _080C38C4 @ =gContestResultsTitleWords_Tilemap\n"
                 "\tstr r1, [sp]\n"
                 "\tmovs r2, 0x2\n"
                 "\tstr r2, [sp, 0x4]\n"
@@ -1696,7 +1696,7 @@ static void LoadContestResultsTitleBarTilemaps(void)
                 "\tbne _080C38CC\n"
                 "\tmovs r6, 0\n"
                 "\tldr r0, _080C38C0 @ =0x0600e000\n"
-                "\tldr r3, _080C38C4 @ =gUnknown_08E964B8\n"
+                "\tldr r3, _080C38C4 @ =gContestResultsTitleWords_Tilemap\n"
                 "\tmovs r1, 0x11\n"
                 "\tstr r1, [sp]\n"
                 "\tmovs r2, 0x2\n"
@@ -1707,14 +1707,14 @@ static void LoadContestResultsTitleBarTilemaps(void)
                 "\tb _080C392A\n"
                 "\t.align 2, 0\n"
                 "_080C38C0: .4byte 0x0600e000\n"
-                "_080C38C4: .4byte gUnknown_08E964B8\n"
+                "_080C38C4: .4byte gContestResultsTitleWords_Tilemap\n"
                 "_080C38C8: .4byte gSpecialVar_ContestCategory\n"
                 "_080C38CC:\n"
                 "\tcmp r0, 0x1\n"
                 "\tbne _080C38EC\n"
                 "\tmovs r6, 0x1\n"
                 "\tldr r0, _080C38E4 @ =0x0600e000\n"
-                "\tldr r3, _080C38E8 @ =gUnknown_08E964B8\n"
+                "\tldr r3, _080C38E8 @ =gContestResultsTitleWords_Tilemap\n"
                 "\tmovs r1, 0\n"
                 "\tstr r1, [sp]\n"
                 "\tmovs r1, 0x4\n"
@@ -1723,13 +1723,13 @@ static void LoadContestResultsTitleBarTilemaps(void)
                 "\tb _080C3924\n"
                 "\t.align 2, 0\n"
                 "_080C38E4: .4byte 0x0600e000\n"
-                "_080C38E8: .4byte gUnknown_08E964B8\n"
+                "_080C38E8: .4byte gContestResultsTitleWords_Tilemap\n"
                 "_080C38EC:\n"
                 "\tcmp r0, 0x2\n"
                 "\tbne _080C3910\n"
                 "\tmovs r6, 0x2\n"
                 "\tldr r0, _080C3908 @ =0x0600e000\n"
-                "\tldr r3, _080C390C @ =gUnknown_08E964B8\n"
+                "\tldr r3, _080C390C @ =gContestResultsTitleWords_Tilemap\n"
                 "\tmovs r1, 0xB\n"
                 "\tstr r1, [sp]\n"
                 "\tmovs r1, 0x4\n"
@@ -1740,13 +1740,13 @@ static void LoadContestResultsTitleBarTilemaps(void)
                 "\tb _080C392A\n"
                 "\t.align 2, 0\n"
                 "_080C3908: .4byte 0x0600e000\n"
-                "_080C390C: .4byte gUnknown_08E964B8\n"
+                "_080C390C: .4byte gContestResultsTitleWords_Tilemap\n"
                 "_080C3910:\n"
                 "\tcmp r0, 0x3\n"
                 "\tbne _080C393C\n"
                 "\tmovs r6, 0x3\n"
                 "\tldr r0, _080C3934 @ =0x0600e000\n"
-                "\tldr r3, _080C3938 @ =gUnknown_08E964B8\n"
+                "\tldr r3, _080C3938 @ =gContestResultsTitleWords_Tilemap\n"
                 "\tmovs r1, 0x15\n"
                 "\tstr r1, [sp]\n"
                 "\tmovs r1, 0x4\n"
@@ -1763,11 +1763,11 @@ static void LoadContestResultsTitleBarTilemaps(void)
                 "\tb _080C395A\n"
                 "\t.align 2, 0\n"
                 "_080C3934: .4byte 0x0600e000\n"
-                "_080C3938: .4byte gUnknown_08E964B8\n"
+                "_080C3938: .4byte gContestResultsTitleWords_Tilemap\n"
                 "_080C393C:\n"
                 "\tmovs r6, 0x4\n"
                 "\tldr r0, _080C3984 @ =0x0600e000\n"
-                "\tldr r3, _080C3988 @ =gUnknown_08E964B8\n"
+                "\tldr r3, _080C3988 @ =gContestResultsTitleWords_Tilemap\n"
                 "\tmovs r1, 0\n"
                 "\tstr r1, [sp]\n"
                 "\tmovs r1, 0x6\n"
@@ -1803,74 +1803,74 @@ static void LoadContestResultsTitleBarTilemaps(void)
                 "\tbx r0\n"
                 "\t.align 2, 0\n"
                 "_080C3984: .4byte 0x0600e000\n"
-                "_080C3988: .4byte gUnknown_08E964B8\n"
+                "_080C3988: .4byte gContestResultsTitleWords_Tilemap\n"
                 "_080C398C: .4byte 0x00000fff");
 }
 #endif // NONMATCHING
 
 #elif defined(GERMAN)
-s16 de_sub_80C39A8(s32 a0)
+s16 LoadContestResultsRankOrLinkTitleTilemap(s32 destLeft)
 {
     s16 result;
     if (gLinkContestFlags & LINK_CONTEST_FLAG_IS_LINK)
     {
-        CopyTilemapRectFixedWidth((void *)(VRAM + 0xE000), a0, 0, gUnknown_08E964B8, 11, 3, 8, 3);
+        CopyTilemapRectFixedWidth((void *)(VRAM + 0xE000), destLeft, 0, gContestResultsTitleWords_Tilemap, 11, 3, 8, 3);
         result = 8;
     }
     else if (gSpecialVar_ContestRank == CONTEST_RANK_NORMAL)
     {
-        CopyTilemapRectFixedWidth((void *)(VRAM + 0xE000), a0, 0, gUnknown_08E964B8, 0, 0, 11, 3);
+        CopyTilemapRectFixedWidth((void *)(VRAM + 0xE000), destLeft, 0, gContestResultsTitleWords_Tilemap, 0, 0, 11, 3);
         result = 11;
     }
     else if (gSpecialVar_ContestRank == CONTEST_RANK_SUPER)
     {
-        CopyTilemapRectFixedWidth((void *)(VRAM + 0xE000), a0, 0, gUnknown_08E964B8, 11, 0, 10, 3);
+        CopyTilemapRectFixedWidth((void *)(VRAM + 0xE000), destLeft, 0, gContestResultsTitleWords_Tilemap, 11, 0, 10, 3);
         result = 10;
     }
     else if (gSpecialVar_ContestRank == CONTEST_RANK_HYPER)
     {
-        CopyTilemapRectFixedWidth((void *)(VRAM + 0xE000), a0, 0, gUnknown_08E964B8, 21, 0, 10, 3);
+        CopyTilemapRectFixedWidth((void *)(VRAM + 0xE000), destLeft, 0, gContestResultsTitleWords_Tilemap, 21, 0, 10, 3);
         result = 10;
     }
     else
     {
-        CopyTilemapRectFixedWidth((void *)(VRAM + 0xE000), a0, 0, gUnknown_08E964B8, 0, 3, 11, 3);
+        CopyTilemapRectFixedWidth((void *)(VRAM + 0xE000), destLeft, 0, gContestResultsTitleWords_Tilemap, 0, 3, 11, 3);
         result = 11;
     }
     return result;
 }
 
-s16 de_sub_80C3A84(s32 a0, s32 * a1)
+s16 LoadContestResultsCategoryTitleTilemap(s32 destLeft, s32 * paletteNum)
 {
     s16 result;
     if (gSpecialVar_ContestCategory == CONTEST_CATEGORY_COOL)
     {
-        *a1 = 0;
-        CopyTilemapRectFixedWidth((void *)(VRAM + 0xE000), a0, 0, gUnknown_08E964B8, 19, 3, 7, 3);
+        *paletteNum = 0;
+        CopyTilemapRectFixedWidth((void *)(VRAM + 0xE000), destLeft, 0, gContestResultsTitleWords_Tilemap, 19, 3, 7, 3);
         result = 7;
     }
     else if (gSpecialVar_ContestCategory == CONTEST_CATEGORY_BEAUTY)
     {
-        *a1 = 1;
-        CopyTilemapRectFixedWidth((void *)(VRAM + 0xE000), a0, 0, gUnknown_08E964B8, 0, 6, 7, 3);
+        *paletteNum = 1;
+        CopyTilemapRectFixedWidth((void *)(VRAM + 0xE000), destLeft, 0, gContestResultsTitleWords_Tilemap, 0, 6, 7, 3);
         result = 7;
     }
     else if (gSpecialVar_ContestCategory == CONTEST_CATEGORY_CUTE)
     {
-        *a1 = 2;
-        CopyTilemapRectFixedWidth((void *)(VRAM + 0xE000), a0, 0, gUnknown_08E964B8, 7, 6, 4, 3);
+        *paletteNum = 2;
+        CopyTilemapRectFixedWidth((void *)(VRAM + 0xE000), destLeft, 0, gContestResultsTitleWords_Tilemap, 7, 6, 4, 3);
         result = 4;
     }
     else if (gSpecialVar_ContestCategory == CONTEST_CATEGORY_SMART)
     {
-        *a1 = 3;
-        CopyTilemapRectFixedWidth((void *)(VRAM + 0xE000), a0, 0, gUnknown_08E964B8, 11, 6, 6, 3);
+        *paletteNum = 3;
+        CopyTilemapRectFixedWidth((void *)(VRAM + 0xE000), destLeft, 0, gContestResultsTitleWords_Tilemap, 11, 6, 6, 3);
         result = 6;
     }
     else
     {
-        *a1 = 4;
-        CopyTilemapRectFixedWidth((void *)(VRAM + 0xE000), a0, 0, gUnknown_08E964B8, 17, 6, 5, 3);
+        *paletteNum = 4;
+        CopyTilemapRectFixedWidth((void *)(VRAM + 0xE000), destLeft, 0, gContestResultsTitleWords_Tilemap, 17, 6, 5, 3);
         result = 5;
     }
     return result;
@@ -1880,7 +1880,7 @@ static void LoadContestResultsTitleBarTilemaps(void)
 {
     s32 palette;
     s32 i;
-    de_sub_80C3A84(de_sub_80C39A8(6) + 6, &palette);
+    LoadContestResultsCategoryTitleTilemap(LoadContestResultsRankOrLinkTitleTilemap(6) + 6, &palette);
     for (i = 0; i < 0x80; i++)
     {
         ((vu16 *)(VRAM + 0xE000))[i] &= 0xFFF;
@@ -1963,7 +1963,7 @@ static void Task_DrawFinalStandingNumber(u8 taskId)
             *(vu16 *)((VRAM + 0xE144) + gTasks[taskId].tMonIndex * 192) = firstTileNum + 0x01;
             *(vu16 *)((VRAM + 0xE182) + gTasks[taskId].tMonIndex * 192) = firstTileNum + 0x10;
             *(vu16 *)((VRAM + 0xE184) + gTasks[taskId].tMonIndex * 192) = firstTileNum + 0x11;
-            eContestLink80C2020Struct2018000.numStandingsPrinted++;
+            eContestResults.numStandingsPrinted++;
             DestroyTask(taskId);
             PlaySE(SE_CONTEST_PLACE);
         }
@@ -1997,7 +1997,7 @@ static void Task_StartHighlightWinnersBox(u8 taskId)
     gTasks[taskId].data[10] = i;
     gTasks[taskId].data[12] = 1;
     gTasks[taskId].func = Task_HighlightWinnersBox;
-    eContestLink80C2020Struct2018000.highlightWinnerTaskId = taskId;
+    eContestResults.highlightWinnerTaskId = taskId;
 }
 #else
 NAKED
@@ -2131,7 +2131,7 @@ static void SpriteCB_WinnerMonSlideIn(struct Sprite *sprite)
         {
             sprite->callback = SpriteCallbackDummy;
             sprite->data[1] = 0;
-            eContestLink80C2020Struct2018000.winnerMonSlidingState = SLIDING_MON_ENTERED;
+            eContestResults.winnerMonSlidingState = SLIDING_MON_ENTERED;
         }
     }
 }
@@ -2145,7 +2145,7 @@ static void SpriteCB_WinnerMonSlideOut(struct Sprite *sprite)
     {
         sprite->callback = SpriteCallbackDummy;
         sprite->invisible = TRUE;
-        eContestLink80C2020Struct2018000.winnerMonSlidingState = SLIDING_MON_EXITED;
+        eContestResults.winnerMonSlidingState = SLIDING_MON_EXITED;
     }
 }
 
@@ -2154,18 +2154,18 @@ static void Task_CreateConfetti(u8 taskId)
     if (++gTasks[taskId].data[0] == 5)
     {
         gTasks[taskId].data[0] = 0;
-        if (eContestLink80C2020Struct2018000.confettiCount < 40)
+        if (eContestResults.confettiCount < 40)
         {
             u8 spriteId = CreateSprite(&sSpriteTemplate_Confetti, (Random() % DISPLAY_WIDTH) - 20, 44, 5);
             gSprites[spriteId].data[0] = Random() % 512;
             gSprites[spriteId].data[1] = (Random() % 24) + 16;
             gSprites[spriteId].data[2] = (Random() % 256) + 48;
             gSprites[spriteId].oam.tileNum += Random() % 17;
-            eContestLink80C2020Struct2018000.confettiCount++;
+            eContestResults.confettiCount++;
         }
     }
 
-    if (eContestLink80C2020Struct2018000.destroyConfetti)
+    if (eContestResults.destroyConfetti)
         DestroyTask(taskId);
 }
 
@@ -2181,13 +2181,13 @@ static void SpriteCB_Confetti(struct Sprite *sprite)
     sprite->data[4] &= 0xff;
 
     sprite->y++;
-    if (eContestLink80C2020Struct2018000.destroyConfetti)
+    if (eContestResults.destroyConfetti)
         sprite->invisible = TRUE;
 
     if (sprite->x > DISPLAY_WIDTH + 8 || sprite->y > 116)
     {
         DestroySprite(sprite);
-        eContestLink80C2020Struct2018000.confettiCount--;
+        eContestResults.confettiCount--;
     }
 }
 
@@ -2252,42 +2252,42 @@ static void CalculateContestantsResultData(void)
         relativePoints = 1000 * gContestMonRound1Points[i] / ABS(highestPoints);
         if ((relativePoints % 10) >= 5)
             relativePoints += 10;
-        eContestLink80C2020Struct2018018[i].relativePreliminaryPoints = relativePoints / 10;
+        eContestMonResults[i].relativePreliminaryPoints = relativePoints / 10;
 
         relativePoints = 1000 * ABS(gContestMonRound2Points[i]) / ABS(highestPoints);
         if ((relativePoints % 10) >= 5)
             relativePoints += 10;
-        eContestLink80C2020Struct2018018[i].relativeRound2Points = relativePoints / 10;
+        eContestMonResults[i].relativeRound2Points = relativePoints / 10;
 
         if (gContestMonRound2Points[i] < 0)
-            eContestLink80C2020Struct2018018[i].lostPoints = TRUE;
+            eContestMonResults[i].lostPoints = TRUE;
 
-        barLength = 22528 * eContestLink80C2020Struct2018018[i].relativePreliminaryPoints / 100;
+        barLength = 22528 * eContestMonResults[i].relativePreliminaryPoints / 100;
         if ((barLength % 256) >= 128)
             barLength += 256;
-        eContestLink80C2020Struct2018018[i].barLengthPreliminary = barLength / 256;
+        eContestMonResults[i].barLengthPreliminary = barLength / 256;
 
-        barLength = eContestLink80C2020Struct2018018[i].relativeRound2Points * 22528 / 100;
+        barLength = eContestMonResults[i].relativeRound2Points * 22528 / 100;
         if ((barLength % 256) >= 128)
             barLength += 256;
-        eContestLink80C2020Struct2018018[i].barLengthRound2 = barLength / 256;
+        eContestMonResults[i].barLengthRound2 = barLength / 256;
 
-        eContestLink80C2020Struct2018018[i].numStars = GetNumPreliminaryPoints(i, TRUE);
+        eContestMonResults[i].numStars = GetNumPreliminaryPoints(i, TRUE);
         round2Points = GetNumRound2Points(i, TRUE);
-        eContestLink80C2020Struct2018018[i].numHearts = ABS(round2Points);
+        eContestMonResults[i].numHearts = ABS(round2Points);
 
         if (gContestFinalStandings[i])
         {
-            s16 barLengthPreliminary = eContestLink80C2020Struct2018018[i].barLengthPreliminary;
-            s16 barLengthRound2 = eContestLink80C2020Struct2018018[i].barLengthRound2;
-            if (eContestLink80C2020Struct2018018[i].lostPoints)
+            s16 barLengthPreliminary = eContestMonResults[i].barLengthPreliminary;
+            s16 barLengthRound2 = eContestMonResults[i].barLengthRound2;
+            if (eContestMonResults[i].lostPoints)
                 barLengthRound2 = -barLengthRound2;
             if (barLengthPreliminary + barLengthRound2 == MAX_BAR_LENGTH)
             {
                 if (barLengthRound2 > 0)
-                    eContestLink80C2020Struct2018018[i].barLengthRound2--;
+                    eContestMonResults[i].barLengthRound2--;
                 else if (barLengthPreliminary > 0)
-                    eContestLink80C2020Struct2018018[i].barLengthPreliminary--;
+                    eContestMonResults[i].barLengthPreliminary--;
             }
         }
     }
@@ -2311,7 +2311,7 @@ static void UpdateContestResultBars(bool8 isRound2, u8 numUpdates)
         u32 target;
         for (i = 0; i < CONTESTANT_COUNT; i++)
         {
-            u8 numStars = eContestLink80C2020Struct2018018[i].numStars;
+            u8 numStars = eContestMonResults[i].numStars;
             if (numUpdates < numStars)
             {
                 int x = numStars + 19;
@@ -2320,13 +2320,13 @@ static void UpdateContestResultBars(bool8 isRound2, u8 numUpdates)
                 x--;
                 *(vu16 *)((VRAM + 0xC000) + 2 * x) = 0x60B3;
                 taskId = CreateTask(Task_UpdateContestResultBar, 10);
-                target = ((eContestLink80C2020Struct2018018[i].barLengthPreliminary << 16) / eContestLink80C2020Struct2018018[i].numStars) * (numUpdates + 1);
+                target = ((eContestMonResults[i].barLengthPreliminary << 16) / eContestMonResults[i].numStars) * (numUpdates + 1);
                 if ((target % 0x10000) >= 0x8000)
                     target += 0x10000;
 
                 gTasks[taskId].tMonId = i;
                 gTasks[taskId].tTarget = target >> 16;
-                eContestLink80C2020Struct2018000.numBarsUpdating++;
+                eContestResults.numBarsUpdating++;
                 numIncreasing++;
             }
         }
@@ -2337,8 +2337,8 @@ static void UpdateContestResultBars(bool8 isRound2, u8 numUpdates)
         for (i = 0; i < CONTESTANT_COUNT; i++)
         {
             int tile;
-            s8 numHearts = eContestLink80C2020Struct2018018[i].numHearts;
-            tile = eContestLink80C2020Struct2018018[i].lostPoints ? 0x60A5 : 0x60A3;
+            s8 numHearts = eContestMonResults[i].numHearts;
+            tile = eContestMonResults[i].lostPoints ? 0x60A5 : 0x60A3;
             if (numUpdates < numHearts)
             {
                 int x = numHearts + 19;
@@ -2347,12 +2347,12 @@ static void UpdateContestResultBars(bool8 isRound2, u8 numUpdates)
                 x--;
                 *(vu16 *)((VRAM + 0xC000) + 2 * x) = tile;
                 taskId = CreateTask(Task_UpdateContestResultBar, 10);
-                target = ((eContestLink80C2020Struct2018018[i].barLengthRound2 << 16) / eContestLink80C2020Struct2018018[i].numHearts) * (numUpdates + 1);
+                target = ((eContestMonResults[i].barLengthRound2 << 16) / eContestMonResults[i].numHearts) * (numUpdates + 1);
                 if ((target % 0x10000) >= 0x8000)
                     target += 0x10000;
 
                 gTasks[taskId].tMonId = i;
-                if (eContestLink80C2020Struct2018018[i].lostPoints)
+                if (eContestMonResults[i].lostPoints)
                 {
                     gTasks[taskId].tDecreasing = TRUE;
                     numDecreasing++;
@@ -2362,12 +2362,12 @@ static void UpdateContestResultBars(bool8 isRound2, u8 numUpdates)
                     numIncreasing++;
                 }
 
-                if (eContestLink80C2020Struct2018018[i].lostPoints)
-                    gTasks[taskId].tTarget =  -(target >> 16) + eContestLink80C2020Struct2018018[i].barLengthPreliminary;
+                if (eContestMonResults[i].lostPoints)
+                    gTasks[taskId].tTarget =  -(target >> 16) + eContestMonResults[i].barLengthPreliminary;
                 else
-                    gTasks[taskId].tTarget = (target >> 16) + eContestLink80C2020Struct2018018[i].barLengthPreliminary;
+                    gTasks[taskId].tTarget = (target >> 16) + eContestMonResults[i].barLengthPreliminary;
 
-                eContestLink80C2020Struct2018000.numBarsUpdating++;
+                eContestResults.numBarsUpdating++;
             }
         }
     }
@@ -2640,30 +2640,30 @@ void Task_UpdateContestResultBar(u8 taskId /*r12*/)
 
     if (decreasing != FALSE)
     {
-        if (eContestLink80C2020Struct2018000.barLength[monId] <= 0)
+        if (eContestResults.barLength[monId] <= 0)
             minMaxReached = TRUE;
     }
     else
     {
-        if (eContestLink80C2020Struct2018000.barLength[monId] >= MAX_BAR_LENGTH)
+        if (eContestResults.barLength[monId] >= MAX_BAR_LENGTH)
             minMaxReached = TRUE;
     }
-    if (eContestLink80C2020Struct2018000.barLength[monId] == target)
+    if (eContestResults.barLength[monId] == target)
         targetReached = TRUE;
 
     if (!targetReached)
     {
         if (minMaxReached)
         {
-            eContestLink80C2020Struct2018000.barLength[monId] = target;
+            eContestResults.barLength[monId] = target;
         }
         else if (decreasing != FALSE)
         {
-            eContestLink80C2020Struct2018000.barLength[monId]--;
+            eContestResults.barLength[monId]--;
         }
         else
         {
-            eContestLink80C2020Struct2018000.barLength[monId]++;
+            eContestResults.barLength[monId]++;
         }
     }
     if (!minMaxReached)
@@ -2674,13 +2674,13 @@ void Task_UpdateContestResultBar(u8 taskId /*r12*/)
             {
                 u8 tileOffset;
                 u16 tileNum;
-                if (eContestLink80C2020Struct2018000.barLength[monId] >= BAR_SEGMENT_LENGTH * (i + 1))
+                if (eContestResults.barLength[monId] >= BAR_SEGMENT_LENGTH * (i + 1))
                 {
                     tileOffset = BAR_SEGMENT_LENGTH;
                 }
-                else if (eContestLink80C2020Struct2018000.barLength[monId] >= BAR_SEGMENT_LENGTH * i)
+                else if (eContestResults.barLength[monId] >= BAR_SEGMENT_LENGTH * i)
                 {
-                    tileOffset = eContestLink80C2020Struct2018000.barLength[monId] % BAR_SEGMENT_LENGTH;
+                    tileOffset = eContestResults.barLength[monId] % BAR_SEGMENT_LENGTH;
                 }
                 else
                 {
@@ -2696,7 +2696,7 @@ void Task_UpdateContestResultBar(u8 taskId /*r12*/)
     }
     if (targetReached)
     {
-        eContestLink80C2020Struct2018000.numBarsUpdating--;
+        eContestResults.numBarsUpdating--;
         DestroyTask(taskId);
     }
 }
@@ -2807,12 +2807,12 @@ void Contest_CopyAndConvertTrainerName_Intl(u8 * dest, const u8 * src)
         ConvertInternationalString(dest, LANGUAGE_JAPANESE);
 }
 
-void Contest_CopyAndConvertNicknameI_Intl(u8 * dest, u8 idx)
+void Contest_CopyAndConvertNicknameByIndex(u8 * dest, u8 monIndex)
 {
-    StringCopy(dest, gContestMons[idx].nickname);
+    StringCopy(dest, gContestMons[monIndex].nickname);
     if (gLinkContestFlags & LINK_CONTEST_FLAG_IS_LINK)
     {
-        if (gLinkPlayers[idx].language == LANGUAGE_JAPANESE)
+        if (gLinkPlayers[monIndex].language == LANGUAGE_JAPANESE)
         {
             ConvertInternationalString(dest, GetMonNicknameLanguage(dest));
         }
@@ -2833,7 +2833,7 @@ void BufferContestantTrainerName(void)
 
 void BufferContestantMonNickname(void)
 {
-    Contest_CopyAndConvertNicknameI_Intl(gStringVar3, gSpecialVar_0x8006);
+    Contest_CopyAndConvertNicknameByIndex(gStringVar3, gSpecialVar_0x8006);
 }
 
 void GetContestMonConditionRanking(void)
@@ -2889,7 +2889,7 @@ void BufferContestWinnerMonName(void)
     for (i = 0; i < CONTESTANT_COUNT && gContestFinalStandings[i] != 0; i++)
         ;
 
-    Contest_CopyAndConvertNicknameI_Intl(gStringVar1, i);
+    Contest_CopyAndConvertNicknameByIndex(gStringVar1, i);
 }
 
 void CB2_SetStartContestCallback(void)
@@ -3228,7 +3228,7 @@ void GetContestantNamesAtRank(void)
     }
 
     // Use contestant id to get names
-    Contest_CopyAndConvertNicknameI_Intl(gStringVar1, i);
+    Contest_CopyAndConvertNicknameByIndex(gStringVar1, i);
 
     if (gLinkContestFlags & LINK_CONTEST_FLAG_IS_LINK)
         Contest_CopyAndConvertTrainerName_Intl(gStringVar2, gLinkPlayers[i].name);
@@ -3297,6 +3297,9 @@ u8 IsContestDebugActive(void)
     return gContestArtistDebugActive;
 }
 
+#define tWindowLeft data[3]
+#define tWindowTop data[4]
+
 void ShowContestEntryMonPic(void)
 {
     const struct CompressedSpritePalette *palette;
@@ -3331,8 +3334,8 @@ void ShowContestEntryMonPic(void)
         gMultiuseSpriteTemplate.paletteTag = palette->tag;
         spriteId = CreateSprite(&gMultiuseSpriteTemplate, (left + 1) * 8 + 32, (top * 8) + 40, 0);
         gTasks[taskId].data[2] = spriteId;
-        gTasks[taskId].data[3] = left;
-        gTasks[taskId].data[4] = top;
+        gTasks[taskId].tWindowLeft = left;
+        gTasks[taskId].tWindowTop = top;
         gSprites[spriteId].callback = SpriteCallbackDummy;
         gSprites[spriteId].oam.priority = 0;
     }
@@ -3367,7 +3370,7 @@ static void Task_ShowContestEntryMonPic(u8 taskId)
         task->data[0]++;
         break;
     case 3:
-        Menu_EraseWindowRect(task->data[3], task->data[4], task->data[3] + 9, task->data[4] + 10);
+        Menu_EraseWindowRect(task->tWindowLeft, task->tWindowTop, task->tWindowLeft + 9, task->tWindowTop + 10);
         DestroyTask(taskId);
         break;
     case 1:
@@ -3375,6 +3378,9 @@ static void Task_ShowContestEntryMonPic(u8 taskId)
         break;
     }
 }
+
+#undef tWindowLeft
+#undef tWindowTop
 
 void GetContestMultiplayerId(void)
 {
