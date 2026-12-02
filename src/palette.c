@@ -201,9 +201,9 @@ static void UNUSED PaletteStruct_Run(u8 a1, u32 *unkFlags)
         {
             if (palstruct->template->pst_field_8_0 == a1)
             {
-                u8 val1 = palstruct->srcIndex;
-                u8 val2 = palstruct->template->srcCount;
-                if (val1 == val2)
+                u8 srcIndex = palstruct->srcIndex;
+                u8 srcCount = palstruct->template->srcCount;
+                if (srcIndex == srcCount)
                 {
                     PaletteStruct_TryEnd(palstruct);
                     if (!palstruct->active)
