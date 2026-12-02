@@ -362,7 +362,7 @@ u32 GetBoxMonData3(struct BoxPokemon *boxMon, s32 field, u8 *data)
         }
         else if (boxMon->isEgg)
         {
-            StringCopy(data, gEggNickname);
+            StringCopy(data, gText_BoxMonEggNickname);
             retVal = StringLength(data);
         }
         else
