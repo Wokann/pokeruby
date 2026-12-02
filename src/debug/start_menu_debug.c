@@ -880,7 +880,7 @@ u8 DebugMenu_OpenTamada(void)
 
 u8 DebugMenu_OpenKagaya(void)
 {
-    return InitKagayaDebugMenu_A();
+    return InitKagayaDebugMenu();
 }
 
 u8 DebugMenu_OpenMatsuda(void)
@@ -1422,10 +1422,10 @@ const struct MenuAction gDebugMenuFieldMoveActions[] = {
     {gMoveNames[MOVE_FLASH], DebugMenu_UseFlash},
     {gMoveNames[MOVE_ROCK_SMASH], DebugMenu_UseRockSmash},
     {gMoveNames[MOVE_STRENGTH], DebugMenu_UseStrength},
-    {gMoveNames[MOVE_SURF], debug_sub_80B0770},
-    {gMoveNames[MOVE_FLY], debug_sub_80B07B0},
+    {gMoveNames[MOVE_SURF], Debug_TryUseSurf},
+    {gMoveNames[MOVE_FLY], Debug_OpenFlyMap},
     {gMoveNames[MOVE_WATERFALL], DebugMenu_UseWaterfall},
-    {gMoveNames[MOVE_DIVE], debug_sub_80B0800},
+    {gMoveNames[MOVE_DIVE], Debug_TryUseDive},
     {gMoveNames[MOVE_SECRET_POWER], DebugMenu_UseSecretPower}
 };
 
