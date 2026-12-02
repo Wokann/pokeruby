@@ -46,7 +46,7 @@ const u8 gStatStageRatios[MAX_STAT_STAGE + 1][2] =
     {40, 10}  //  6
 };
 
-const u8 unknownGameFreakAbbrev_820825E[] = _("ゲーフリ");
+const u8 gText_GameFreakAbbrevJpn[] = _("ゲーフリ");
 
 static const u8 sHoldEffectToType[][2] =
 {
