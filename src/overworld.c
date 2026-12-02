@@ -64,7 +64,7 @@ static u16 KeyInterCB_DeferToRecvQueue(u32 key);
 static u16 KeyInterCB_DeferToSendQueue(u32 key);
 static u16 KeyInterCB_ExitingSeat(u32 key);
 static u16 KeyInterCB_Ready(u32 linkPlayerId);
-static u16 KeyInterCB_WaitForPlayersToExit(u32 a1);
+static u16 KeyInterCB_WaitForPlayersToExit(u32 unused);
 
 
 static u16 GetCenterScreenMetatileBehavior(void);
@@ -1211,9 +1211,9 @@ u8 GetCurrentMapBattleScene(void)
 
 void debug_sub_8076B68(void);
 
-void debug_sub_80589D8(void);
+void CB2_DebugTestMenu(void);
 
-void debug_sub_8058A50(void);
+void VBlankCB_DebugTestMenu(void);
 
 void CB2_InitTestMenu(void)
 {
@@ -1232,12 +1232,12 @@ void CB2_InitTestMenu(void)
     REG_IE |= INTR_FLAG_VBLANK;
     REG_DISPCNT = DISPCNT_OBJ_ON | DISPCNT_BG0_ON | DISPCNT_OBJ_1D_MAP;
     m4aSoundVSyncOn();
-    SetVBlankCallback(debug_sub_8058A50);
+    SetVBlankCallback(VBlankCB_DebugTestMenu);
     m4aSongNumStart(MUS_TITLE);
-    SetMainCallback2(debug_sub_80589D8);
+    SetMainCallback2(CB2_DebugTestMenu);
 }
 
-void debug_sub_80589D8(void)
+void CB2_DebugTestMenu(void)
 {
     if (UpdatePaletteFade())
         return;
@@ -1247,7 +1247,7 @@ void debug_sub_80589D8(void)
     BuildOamBuffer();
 }
 
-void debug_sub_80589F4(void)
+void CB2_ExitDebugTestMenu(void)
 {
     if (UpdatePaletteFade())
         return;
@@ -1260,7 +1260,7 @@ void debug_sub_80589F4(void)
     SetMainCallback2(gMain.savedCallback);
 }
 
-void debug_sub_8058A50(void)
+void VBlankCB_DebugTestMenu(void)
 {
     ProcessSpriteCopyRequests();
     LoadOam();
@@ -1375,7 +1375,7 @@ void CB2_NewGame(void)
 
 #if DEBUG
 
-void debug_sub_8058C00(void)
+void CB2_DebugFieldStart(void)
 {
     FieldClearVBlankHBlankCallbacks();
     StopMapMusic();
@@ -2316,7 +2316,7 @@ static u16 KeyInterCB_SendNothing(u32 key)
     return LINK_KEY_CODE_EMPTY;
 }
 
-static u16 KeyInterCB_WaitForPlayersToExit(u32 a1)
+static u16 KeyInterCB_WaitForPlayersToExit(u32 unused)
 {
     if (AreAllPlayersInLinkState(PLAYER_LINK_STATE_EXITING_ROOM) == TRUE)
     {

@@ -173,7 +173,7 @@ void ClearLinkPlayerObjectEvents(void);
 void CB2_ReturnToFieldFromMultiplayer(void);
 
 void CB2_InitTestMenu(void);
-void debug_sub_8058C00(void);
+void CB2_DebugFieldStart(void);
 void CB2_ReturnToFieldContinueScript(void);
 
 void SetContinueGameWarp(s8 mapGroup, s8 mapNum, s8 warpId, s8 x, s8 y);
