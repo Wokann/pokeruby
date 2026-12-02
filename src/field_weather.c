@@ -48,7 +48,7 @@ struct WeatherCallbacks
 
 EWRAM_DATA struct Weather gWeather = {0};
 EWRAM_DATA static u8 ALIGNED(2) sFieldEffectPaletteColorMapTypes[32] = {0};
-EWRAM_DATA u16 gUnknown_0202FF58 = 0;
+EWRAM_DATA u16 gDroughtBrightnessStepDelay = 0;
 
 static const u8 *sPaletteColorMapTypes;
 
@@ -166,38 +166,38 @@ static const u8 ALIGNED(2) sBasePaletteColorMapTypes[32] =
 #if DEBUG
 
 static const u8 sDebugText_Weather_None[]        = DTR("なし　　　", "NONE      ");
-static const u8 sDebugText_Weather_Clear[]       = DTR("はれ　　　", "CLOUDY    ");
-static const u8 sDebugText_Weather_Clear2[]      = DTR("はれ2　　", "SUNNY     ");
+static const u8 sDebugText_Weather_SunnyClouds[]       = DTR("はれ　　　", "CLOUDY    ");
+static const u8 sDebugText_Weather_Sunny[]      = DTR("はれ2　　", "SUNNY     ");
 static const u8 sDebugText_Weather_Rain[]        = DTR("あめ　　　", "RAIN      ");
 static const u8 sDebugText_Weather_Snow[]        = DTR("ゆき　　　", "SNOW      ");
 static const u8 sDebugText_Weather_Lightning[]   = DTR("かみなり　", "LIGHTNING ");
-static const u8 sDebugText_Weather_Fog[]         = DTR("きり　　　", "FOG 1     ");
+static const u8 sDebugText_Weather_FogHorizontal[]         = DTR("きり　　　", "FOG 1     ");
 static const u8 sDebugText_Weather_VolcanicAsh[] = DTR("かざんばい", "ASH       ");
 static const u8 sDebugText_Weather_Sandstorm[]   = DTR("すなあらし", "SANDSTORM ");
-static const u8 sDebugText_Weather_Fog2[]        = DTR("きり2　　", "FOG 2     ");
+static const u8 sDebugText_Weather_FogDiagonal[]        = DTR("きり2　　", "FOG 2     ");
 static const u8 sDebugText_Weather_Underwater[]  = DTR("かいてい　", "FOG 3     ");
-static const u8 sDebugText_Weather_Cloudy[]      = DTR("くもり　　", "SHADE     ");
-static const u8 sDebugText_Weather_Clear3[]      = DTR("はれ3　　", "DROUGHT   ");
+static const u8 sDebugText_Weather_Shade[]      = DTR("くもり　　", "SHADE     ");
+static const u8 sDebugText_Weather_Drought[]      = DTR("はれ3　　", "DROUGHT   ");
 static const u8 sDebugText_Weather_HeavyRain[]   = DTR("おおあめ", "HEAVY RAIN");
-static const u8 sDebugText_Weather_Underwater2[] = DTR("かいてい2",  "UNDERWATER");
+static const u8 sDebugText_Weather_UnderwaterBubbles[] = DTR("かいてい2",  "UNDERWATER");
 
 static const u8 *const sDebugText_Weather[] =
 {
     [WEATHER_NONE]              = sDebugText_Weather_None,
-    [WEATHER_SUNNY_CLOUDS]      = sDebugText_Weather_Clear,
-    [WEATHER_SUNNY]             = sDebugText_Weather_Clear2,
+    [WEATHER_SUNNY_CLOUDS]      = sDebugText_Weather_SunnyClouds,
+    [WEATHER_SUNNY]             = sDebugText_Weather_Sunny,
     [WEATHER_RAIN]              = sDebugText_Weather_Rain,
     [WEATHER_SNOW]              = sDebugText_Weather_Snow,
     [WEATHER_RAIN_THUNDERSTORM] = sDebugText_Weather_Lightning,
-    [WEATHER_FOG_HORIZONTAL]    = sDebugText_Weather_Fog,
+    [WEATHER_FOG_HORIZONTAL]    = sDebugText_Weather_FogHorizontal,
     [WEATHER_VOLCANIC_ASH]      = sDebugText_Weather_VolcanicAsh,
     [WEATHER_SANDSTORM]         = sDebugText_Weather_Sandstorm,
-    [WEATHER_FOG_DIAGONAL]      = sDebugText_Weather_Fog2,
+    [WEATHER_FOG_DIAGONAL]      = sDebugText_Weather_FogDiagonal,
     [WEATHER_UNDERWATER]             = sDebugText_Weather_Underwater,
-    [WEATHER_SHADE]             = sDebugText_Weather_Cloudy,
-    [WEATHER_DROUGHT]           = sDebugText_Weather_Clear3,
+    [WEATHER_SHADE]             = sDebugText_Weather_Shade,
+    [WEATHER_DROUGHT]           = sDebugText_Weather_Drought,
     [WEATHER_DOWNPOUR]        = sDebugText_Weather_HeavyRain,
-    [WEATHER_UNDERWATER_BUBBLES]           = sDebugText_Weather_Underwater2,
+    [WEATHER_UNDERWATER_BUBBLES]           = sDebugText_Weather_UnderwaterBubbles,
 };
 
 #endif
@@ -991,7 +991,7 @@ void DroughtStateInit(void)
     gWeatherPtr->droughtTimer = 0;
     gWeatherPtr->droughtState = 0;
     gWeatherPtr->droughtLastBrightnessStage = 0;
-    gUnknown_0202FF58 = 5;
+    gDroughtBrightnessStepDelay = 5;
 }
 
 void DroughtStateRun(void)
@@ -999,7 +999,7 @@ void DroughtStateRun(void)
     switch (gWeatherPtr->droughtState)
     {
     case 0:
-        if (++gWeatherPtr->droughtTimer > gUnknown_0202FF58)
+        if (++gWeatherPtr->droughtTimer > gDroughtBrightnessStepDelay)
         {
             gWeatherPtr->droughtTimer = 0;
             SetDroughtColorMap(gWeatherPtr->droughtBrightnessStage++);
@@ -1019,7 +1019,7 @@ void DroughtStateRun(void)
         gWeatherPtr->droughtLastBrightnessStage = gWeatherPtr->droughtBrightnessStage;
         break;
     case 2:
-        if (++gWeatherPtr->droughtTimer > gUnknown_0202FF58)
+        if (++gWeatherPtr->droughtTimer > gDroughtBrightnessStepDelay)
         {
             gWeatherPtr->droughtTimer = 0;
             SetDroughtColorMap(--gWeatherPtr->droughtBrightnessStage);
@@ -1201,7 +1201,7 @@ void ResetPreservedPalettesInWeather(void)
 
 EWRAM_DATA static u8 sSelectedDebugWeather = 0;
 
-bool8 debug_sub_8085564(void)
+bool8 TayaDebugMenu_HandleWeatherInput(void)
 {
     bool8 changed = FALSE;
 
@@ -1237,13 +1237,13 @@ bool8 debug_sub_8085564(void)
     return FALSE;
 }
 
-bool8 debug_sub_808560C(void)
+bool8 TayaDebugMenu_Weather(void)
 {
     sSelectedDebugWeather = gWeather.currWeather;
     Menu_EraseScreen();
     Menu_BlankWindowRect(22, 1, 28, 2);
     Menu_PrintText(sDebugText_Weather[sSelectedDebugWeather], 23, 1);
-    gMenuCallback = debug_sub_8085564;
+    gMenuCallback = TayaDebugMenu_HandleWeatherInput;
     return FALSE;
 }
 
