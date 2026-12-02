@@ -97,7 +97,7 @@ static const struct MenuAction MultichoiceList_BattleMode[] =
     {gText_Cancel2, NULL},
 };
 
-static const struct MenuAction MultichoiceList_19[] =
+static const struct MenuAction MultichoiceList_LittlerootSlateportLilycove[] =
 {
     {gText_Littleroot, NULL},
     {gText_Slateport, NULL},
@@ -485,7 +485,7 @@ static const struct MultichoiceListStruct sMultichoiceLists[] =
     [MULTI_VIEWED_PAINTINGS]             = MULTICHOICE(MultichoiceList_ViewedPaintings),
     [MULTI_YESNOINFO]                    = MULTICHOICE(MultichoiceList_YesNoInfo),
     [MULTI_BATTLE_MODE]                  = MULTICHOICE(MultichoiceList_BattleMode),
-    MULTICHOICE(MultichoiceList_19),
+    MULTICHOICE(MultichoiceList_LittlerootSlateportLilycove),
     [MULTI_YESNOINFO_2]                  = MULTICHOICE(MultichoiceList_YesNoInfo2),
     MULTICHOICE(MultichoiceList_Exit),
     MULTICHOICE(MultichoiceList_Exit),

@@ -21,7 +21,7 @@ static void Task_HandleMultichoiceGridInput(u8 taskId);
 static u16 GetStringWidthInTilesForScriptMenu(const u8 *str);
 static void DrawMultichoiceMenu(u8 left, u8 top, u8 count, const struct MenuAction *actions, bool8 ignoreBPress, u8 cursorPos);
 static void InitMultichoiceCheckWrap(u8 left, u8 top, u8 right, u8 bottom, u8 ignoreBPress, u8 count);
-static void sub_80B53B4(u8 left, u8 top, u8 count, const struct MenuAction *list, u8 ignoreBPress);
+static void DrawMultichoiceMenuWithoutFrame(u8 left, u8 top, u8 count, const struct MenuAction *actions, u8 ignoreBPress);
 static void CreatePCMultichoice(void);
 static bool8 IsPicboxClosed(void);
 
@@ -155,14 +155,14 @@ bool8 Multichoice(u8 left, u8 top, u8 multichoiceId, u8 ignoreBPress)
     else
     {
         gSpecialVar_Result = 0xFF;
-        sub_80B53B4(left, top, sMultichoiceLists[multichoiceId].count, sMultichoiceLists[multichoiceId].list, ignoreBPress);
+        DrawMultichoiceMenuWithoutFrame(left, top, sMultichoiceLists[multichoiceId].count, sMultichoiceLists[multichoiceId].list, ignoreBPress);
         return TRUE;
     }
 }
 
-static void sub_80B53B4(u8 left, u8 top, u8 count, const struct MenuAction *list, u8 ignoreBPress)
+static void DrawMultichoiceMenuWithoutFrame(u8 left, u8 top, u8 count, const struct MenuAction *actions, u8 ignoreBPress)
 {
-    u16 width = GetStringWidthInTilesForScriptMenu(list[0].text);
+    u16 width = GetStringWidthInTilesForScriptMenu(actions[0].text);
     u16 newWidth;
     u8 i;
     u8 right;
@@ -170,7 +170,7 @@ static void sub_80B53B4(u8 left, u8 top, u8 count, const struct MenuAction *list
 
     for (i = 1; i < count; i++)
     {
-        newWidth = GetStringWidthInTilesForScriptMenu(list[i].text);
+        newWidth = GetStringWidthInTilesForScriptMenu(actions[i].text);
         if (width < newWidth)
             width = newWidth;
     }
@@ -179,7 +179,7 @@ static void sub_80B53B4(u8 left, u8 top, u8 count, const struct MenuAction *list
     right = (right + left) + 2;
     bottom = top + (2 * count + 1);
 
-    PrintMenuActionTextsAtPos(left, top, count, list);
+    PrintMenuActionTextsAtPos(left, top, count, actions);
     InitMenu(0, left, top, count, 0, right - left - 1);
     InitMultichoiceCheckWrap(left, top, right, bottom, ignoreBPress, count);
 }
@@ -340,24 +340,24 @@ static void CreatePCMultichoice(void)
     else
         width = 8;
 #elif GERMAN
-    s32 sp8[4];
-    s32 r4 = 0;
-    s32 r5;
+    s32 optionWidths[4];
+    s32 widthCount = 0;
+    s32 i;
 
     if (FlagGet(FLAG_SYS_PC_LANETTE))
-        sp8[r4++] = GetStringWidthInTilesForScriptMenu(gText_LanettesPC);
+        optionWidths[widthCount++] = GetStringWidthInTilesForScriptMenu(gText_LanettesPC);
     else
-        sp8[r4++] = GetStringWidthInTilesForScriptMenu(gText_SomeonesPC);
-    sp8[r4++] = GetStringWidthInTilesForScriptMenu(gText_PlayersPC);
-    sp8[r4++] = GetStringWidthInTilesForScriptMenu(gText_LogOff);
+        optionWidths[widthCount++] = GetStringWidthInTilesForScriptMenu(gText_SomeonesPC);
+    optionWidths[widthCount++] = GetStringWidthInTilesForScriptMenu(gText_PlayersPC);
+    optionWidths[widthCount++] = GetStringWidthInTilesForScriptMenu(gText_LogOff);
     if (FlagGet(FLAG_SYS_GAME_CLEAR))
-        sp8[r4++] = GetStringWidthInTilesForScriptMenu(gText_HallOfFame);
+        optionWidths[widthCount++] = GetStringWidthInTilesForScriptMenu(gText_HallOfFame);
 
     width = 0;
-    for (r5 = 0; r5 < r4; r5++)
+    for (i = 0; i < widthCount; i++)
     {
-        if (width < sp8[r5])
-            width = sp8[r5];
+        if (width < optionWidths[i])
+            width = optionWidths[i];
     }
 #endif
 
