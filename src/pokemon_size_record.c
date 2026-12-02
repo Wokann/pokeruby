@@ -11,7 +11,7 @@
 
 #define DEFAULT_MAX_SIZE 0x8100
 
-const u16 Unknown_083D17EC[] = INCBIN_U16("graphics/unknown/unknown_3D17EC.gbapal");
+const u16 gContestResultsPaletteBank10_Duplicate[] = INCBIN_U16("graphics/contest/results_screen/palette_bank10_duplicate.gbapal");
 
 struct UnknownStruct
 {
