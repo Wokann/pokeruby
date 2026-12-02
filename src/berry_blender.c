@@ -106,7 +106,7 @@ struct BerryBlender
 {
     u8 mainState;
     u8 loadGfxState;
-    struct Window field_4;
+    struct Window menuWindow;
     u8 field_35;
     u8 field_36;
     u8 field_37;
@@ -197,7 +197,7 @@ struct BlenderDebug
     s8 cursorPos;
     s8 berries[BLENDER_MAX_PLAYERS];
     struct Pokeblock pokeblock;
-    u8 field_10;
+    u8 needsRedraw;
     u8 spicy;
     u8 dry;
     u8 sweet;
@@ -223,13 +223,13 @@ extern const struct WindowTemplate gBerryBlenderWindowTemplate;
 
 
 // ewram
-static EWRAM_DATA u8 gUnknown_020297DC = 0;
-static EWRAM_DATA u32 gUnknown_020297E0 = 0;
-static EWRAM_DATA u32 gUnknown_020297E4 = 0;
-static EWRAM_DATA u8 gUnknown_020297E8 = 0;
+static EWRAM_DATA u8 sBlenderDebugRngTestState = 0;
+static EWRAM_DATA u32 sBlenderDebugRngRunLength = 0;
+static EWRAM_DATA u32 sBlenderDebugRngRunIndex = 0;
+static EWRAM_DATA u8 sBlenderDebugRngBit = 0;
 
 // iwram common
-u16 gUnknown_03004830;
+u16 gBlenderDebugRngFirstSample;
 COMMON_DATA u8 gInGameOpponentsNo = 0;
 u16 gUnknown_03004840[10];
 struct BerryBlender* gBerryBlender;
@@ -246,7 +246,7 @@ static struct BlenderDebug sBlenderDebug;
 
 // this file's functions
 
-static void sub_80514A4(void);
+static void ApplyBlenderCenterAffine(void);
 static void SetBgPos(void);
 static void CB2_LoadBerryBlender(void);
 static void InitLocalPlayers(u8 opponentsNum);
@@ -274,7 +274,7 @@ static void CB2_CheckPlayAgainLink(void);
 static void UpdateProgressBar(u16 value, u16 limit);
 static void PrintMadePokeblockString(struct Pokeblock* pokeblock, u8* dst);
 static void Task_PlayPokeblockFanfare(u8 taskId);
-static void sub_8052AF8(void);
+static void CB2_BerryBlenderDebugMenu(void);
 static void Task_HandleOpponent1(u8 taskId);
 static void Task_HandleOpponent2(u8 taskId);
 static void Task_HandleOpponent3(u8 taskId);
@@ -309,12 +309,12 @@ static const u8 sUnknownJpnString8[10] = _("あきと"); // Akito (Mori)
 static const u8 sUnknownJpnString9[10] = _("シゲル"); // Shigeru (Ohmori)
 static const u8 sUnknownJpnString10[10] = _("ヨシノリ"); // Yoshinori (Matsuda)
 
-static const u8 sUnknownText_2Pok[] = _("2Pok");
-static const u8 sUnknownText_3Pok[] = _("3Pok");
-static const u8 sUnknownText_4Pok[] = _("4Pok");
-static const u8* const gUnknown_08216284[] =
+static const u8 sText_2Pok[] = _("2Pok");
+static const u8 sText_3Pok[] = _("3Pok");
+static const u8 sText_4Pok[] = _("4Pok");
+static const u8* const sBlenderLinkPlayerCountTexts[] =
 {
-      sUnknownText_2Pok, sUnknownText_3Pok, sUnknownText_4Pok
+      sText_2Pok, sText_3Pok, sText_4Pok
 };
 
 // unreferenced player strings
@@ -348,7 +348,7 @@ static const s8 sPlayerArrowQuadrant[BLENDER_MAX_PLAYERS][2] =
     {-1, -1}, {1, -1}, {-1, 1}, {1, 1}
 };
 
-static const u8 gUnknown_082162D4[][2] =
+static const u8 sPlayerNameTextCoords[][2] =
 {
     {2, 6}, {23, 6}, {2, 12}, {23, 12}, {1, 6}, {22, 6}, {1, 12}, {22, 12}
 };
@@ -811,9 +811,9 @@ static const u8 sBlackPokeblockFlavorFlags[] = {
     (1 << FLAVOR_SWEET)  | (1 << FLAVOR_DRY)    | (1 << FLAVOR_SPICY),
     (1 << FLAVOR_SOUR)   | (1 << FLAVOR_SWEET)  | (1 << FLAVOR_SPICY),
 };
-static const u8 gUnknown_082165E9[] = {6, 6, 6, 6, 5};
-static const u8 gUnknown_082165EE[] = {3, 3, 3, 2, 2};
-static const u8 gUnknown_082165F3[] = {3, 3, 3, 3, 2};
+static const u8 sResultsPlayerNameStartY[] = {6, 6, 6, 6, 5};
+static const u8 sResultsPlayerNameSpacingY[] = {3, 3, 3, 2, 2};
+static const u8 sRankingPlayerNameSpacingY[] = {3, 3, 3, 3, 2};
 
 static const u8 sText_Space[] = _(" ");
 static const u8 sText_BPM[] = _("BPM");
@@ -828,14 +828,14 @@ static void UpdateHitPitch(void)
 
 static void VBlankCB_BerryBlender(void)
 {
-    sub_80514A4();
+    ApplyBlenderCenterAffine();
     SetBgPos();
     LoadOam();
     ProcessSpriteCopyRequests();
     TransferPlttBuffer();
 }
 
-static void VBlankCB1_BerryBlender(void)
+static void VBlankCB_BerryBlenderDebugMenu(void)
 {
     LoadOam();
     ProcessSpriteCopyRequests();
@@ -1428,7 +1428,7 @@ static void PrintPlayerNames(void)
             if (GetMultiplayerId() == gBerryBlender->arrowIdToPlayerId[i])
                 stringPtr = StringCopy(stringPtr, sRedColorString);
             StringCopy(stringPtr, gLinkPlayers[gBerryBlender->arrowIdToPlayerId[i]].name);
-            Menu_PrintTextPixelCoords(gStringVar1, gUnknown_082162D4[i][0] * 8 + 1, gUnknown_082162D4[i][1] * 8, 1);
+            Menu_PrintTextPixelCoords(gStringVar1, sPlayerNameTextCoords[i][0] * 8 + 1, sPlayerNameTextCoords[i][1] * 8, 1);
         }
     }
 }
@@ -1858,7 +1858,7 @@ static void UpdateOpponentScores(void)
                 CreateScoreSymbolSprite(LINKCMD_BLENDER_SCORE_MISS, arrowId);
                 UpdateSpeedFromHit(LINKCMD_BLENDER_SCORE_MISS);
                 // looks like a bug
-                if (gBerryBlender->field_4.clipLeftAtLineStart > MAX_PROGRESS_BAR)
+                if (gBerryBlender->menuWindow.clipLeftAtLineStart > MAX_PROGRESS_BAR)
                     gBerryBlender->progressBarValue = MAX_PROGRESS_BAR;
                 if (gBerryBlender->scores[i][SCORE_MISS] < 999)
                     gBerryBlender->scores[i][SCORE_MISS]++;
@@ -2216,19 +2216,19 @@ static void Debug_SetStageVars(void)
     Debug_SetMaxRPMStage(stage);
 }
 
-static void sub_80508D4(u8 value)
+static void SetBlenderContinueMenuCursor(u8 value)
 {
     gBerryBlender->yesNoAnswer = value;
     MenuCursor_SetPos814A880(192, (gBerryBlender->yesNoAnswer * 16) + 72);
 }
 
-static void sub_80508FC(void)
+static void ShowBlenderContinueMenu(void)
 {
     gBerryBlender->yesNoAnswer = 0;
     Menu_DrawStdWindowFrame(23, 8, 28, 13);
     MenuCursor_Create814A5C0(0, -1, 12, 0x2D9F, 32);
     Menu_PrintText(gOtherText_YesNoTerminating, 24, 9);
-    sub_80508D4(gBerryBlender->yesNoAnswer);
+    SetBlenderContinueMenuCursor(gBerryBlender->yesNoAnswer);
 }
 
 static void CB2_EndBlenderGame(void)
@@ -2309,7 +2309,7 @@ static void CB2_EndBlenderGame(void)
         break;
     case 9:
         gBerryBlender->yesNoAnswer = 0;
-        sub_80508FC();
+        ShowBlenderContinueMenu();
         gBerryBlender->gameEndState++;
         break;
     case 10:
@@ -2317,13 +2317,13 @@ static void CB2_EndBlenderGame(void)
         {
             if (gBerryBlender->yesNoAnswer != 0)
                 PlaySE(SE_SELECT);
-            sub_80508D4(0);
+            SetBlenderContinueMenuCursor(0);
         }
         else if (JOY_NEW(DPAD_DOWN))
         {
             if (gBerryBlender->yesNoAnswer != 1)
                 PlaySE(SE_SELECT);
-            sub_80508D4(1);
+            SetBlenderContinueMenuCursor(1);
         }
         else if (JOY_NEW(A_BUTTON))
         {
@@ -2334,7 +2334,7 @@ static void CB2_EndBlenderGame(void)
         {
             PlaySE(SE_SELECT);
             gBerryBlender->gameEndState++;
-            sub_80508D4(1);
+            SetBlenderContinueMenuCursor(1);
         }
         break;
     case 11:
@@ -2717,7 +2717,7 @@ static void UpdateBlenderCenter(void)
     DrawBlenderCenter(&gBerryBlender->bgAffineDst);
 }
 
-static void sub_80514A4(void)
+static void ApplyBlenderCenterAffine(void)
 {
     REG_BG2PA = gBerryBlender->bgAffineDst.pa;
     REG_BG2PB = gBerryBlender->bgAffineDst.pb;
@@ -2793,7 +2793,7 @@ void SetPlayerBerryData(u8 playerId, u16 itemId)
     ConvertItemToBlenderBerry(&gBerryBlender->blendedBerries[playerId], itemId);
 }
 
-void unref_sub_80516F8(u8 taskID)
+void Task_WaitForBlenderLinkPlayers(u8 taskID)
 {
     struct Task* task = &gTasks[taskID];
     if (gReceivedRemoteLinkPlayers)
@@ -2805,12 +2805,12 @@ void unref_sub_80516F8(u8 taskID)
                 task->data[0] = 0;
             if (task->data[0] == 100)
             {
-                Text_EraseWindowRect(&gBerryBlender->field_4, 0, 0, 16, 20);
+                Text_EraseWindowRect(&gBerryBlender->menuWindow, 0, 0, 16, 20);
                 Menu_DrawStdWindowFrame(4, 4, 10, 12);
                 for (i = 0; i < BLENDER_MAX_PLAYERS - 1; i++)
                 {
                     if (gLinkPlayers[i + 1].trainerId != 0)
-                        Menu_PrintText(gUnknown_08216284[i], 5, (2 * i) + 5);
+                        Menu_PrintText(sBlenderLinkPlayerCountTexts[i], 5, (2 * i) + 5);
                     Menu_DrawStdWindowFrame(0, 13, 29, 19);
                     Menu_PrintText(sText_PressAToStart, 1, 15);
                 }
@@ -3105,7 +3105,7 @@ bool8 PrintBlendingResults(void)
                 txtPtr += 3;
                 txtPtr = AlignStringInMenuWindow(txtPtr, gLinkPlayers[place].name, 88, 0);
                 AlignStringInMenuWindow(txtPtr, text[0], 157, 0);
-                Menu_PrintText(gBerryBlender->stringVar, 5, gUnknown_082165E9[gBerryBlender->numPlayers] + (i * gUnknown_082165EE[gBerryBlender->numPlayers]));
+                Menu_PrintText(gBerryBlender->stringVar, 5, sResultsPlayerNameStartY[gBerryBlender->numPlayers] + (i * sResultsPlayerNameSpacingY[gBerryBlender->numPlayers]));
             }
             ConvertIntToDecimalStringN(text[0], gBerryBlender->maxRPM % 100, STR_CONV_MODE_LEADING_ZEROS, 2);
             txtPtr = gBerryBlender->stringVar;
@@ -3314,7 +3314,7 @@ static bool8 PrintBlendingRanking(void)
             txtPtr = AlignInt1InMenuWindow(txtPtr, gBerryBlender->scores[place][SCORE_GOOD], 132, 1);
             txtPtr = AlignInt1InMenuWindow(txtPtr, gBerryBlender->scores[place][SCORE_MISS], 156, 1);
 
-            Menu_PrintText(gBerryBlender->stringVar, 5, i * gUnknown_082165F3[gBerryBlender->numPlayers] + 8);
+            Menu_PrintText(gBerryBlender->stringVar, 5, i * sRankingPlayerNameSpacingY[gBerryBlender->numPlayers] + 8);
         }
         gBerryBlender->framesToWait = 0;
         gBerryBlender->mainState++;
@@ -3339,12 +3339,12 @@ static bool8 PrintBlendingRanking(void)
 
 // debug menu goes here
 
-void debug_sub_80524BC(void)
+void CB2_InitBerryBlenderDebugMenu(void)
 {
     ResetSpriteData();
     FreeAllSpritePalettes();
     ResetTasks();
-    SetVBlankCallback(VBlankCB1_BerryBlender);
+    SetVBlankCallback(VBlankCB_BerryBlenderDebugMenu);
     Text_LoadWindowTemplate(&gMenuTextWindowTemplate);
     InitMenuWindow(&gMenuTextWindowTemplate);
     SeedRng(gMain.vblankCounter1);
@@ -3354,8 +3354,8 @@ void debug_sub_80524BC(void)
     BuildOamBuffer();
     UpdatePaletteFade();
     sBlenderDebug.BPM = 8000;
-    sBlenderDebug.field_10++;
-    SetMainCallback2(sub_8052AF8);
+    sBlenderDebug.needsRedraw++;
+    SetMainCallback2(CB2_BerryBlenderDebugMenu);
 }
 
 // Partially fixes the clipping on longer names.
@@ -3378,7 +3378,7 @@ static void BlenderDebug_PrintBerryData(void)
 
     for (i = 0; i < BLENDER_MAX_PLAYERS; i++)
     {
-        u8 var;
+        u8 berryRowY;
 
         if (sBlenderDebug.cursorPos == i)
         {
@@ -3391,8 +3391,8 @@ static void BlenderDebug_PrintBerryData(void)
             text[BLENDER_DEBUG_BERRY_LEN] = CHAR_SPACE;
             text[BLENDER_DEBUG_BERRY_LEN + 1] = EOS;
         }
-        var = (i * 3) + 3;
-        Menu_PrintText(text, 2, var);
+        berryRowY = (i * 3) + 3;
+        Menu_PrintText(text, 2, berryRowY);
 
         ConvertIntToDecimalStringN(&text[0], gBerries[sBlenderDebug.berries[i]].spicy, STR_CONV_MODE_LEADING_ZEROS, 2);
         StringAppend(text, sText_Space);
@@ -3412,7 +3412,7 @@ static void BlenderDebug_PrintBerryData(void)
         ConvertIntToDecimalStringN(&text[15], gBerries[sBlenderDebug.berries[i]].smoothness, STR_CONV_MODE_LEADING_ZEROS, 2);
 
         text[17] = EOS;
-        Menu_PrintText(text, BLENDER_DEBUG_BERRY_LEN + 1, var);
+        Menu_PrintText(text, BLENDER_DEBUG_BERRY_LEN + 1, berryRowY);
     }
     if (sBlenderDebug.pokeblock.color != PBLOCK_CLR_NONE)
     {
@@ -3441,142 +3441,142 @@ static void BlenderDebug_PrintBerryData(void)
     }
 }
 
-static void sub_80527BC(void)
+static void UpdateBerryBlenderDebugRngTest(void)
 {
     u8 text[70];
     u8 buffer[10];
     u16 i;
 
-    if (gUnknown_020297DC == 1)
+    if (sBlenderDebugRngTestState == 1)
     {
         u16 j;
         for (j = 0; j < 10; j++)
             gUnknown_03004840[j] = 0;
-        gUnknown_03004830 = Random();
-        gUnknown_020297E0 = 0;
-        gUnknown_020297DC = 2;
+        gBlenderDebugRngFirstSample = Random();
+        sBlenderDebugRngRunLength = 0;
+        sBlenderDebugRngTestState = 2;
         for (i = 0; i < 200; i++)
             gSharedMem[i] = 0;
-        gUnknown_020297E8 = 0;
+        sBlenderDebugRngBit = 0;
     }
     for (i = 0; i < 100; i++)
     {
-        if (((Random() >> 15) & 1) == gUnknown_020297E8)
-            gUnknown_020297E0++;
+        if (((Random() >> 15) & 1) == sBlenderDebugRngBit)
+            sBlenderDebugRngRunLength++;
         else
         {
             u16* ewramPtr = ((u16*)(gSharedMem));
-            ewramPtr[gUnknown_020297E4] = gUnknown_020297E0;
-            gUnknown_020297E4++;
-            gUnknown_020297E0 = 0;
-            gUnknown_020297E8 ^= 1;
+            ewramPtr[sBlenderDebugRngRunIndex] = sBlenderDebugRngRunLength;
+            sBlenderDebugRngRunIndex++;
+            sBlenderDebugRngRunLength = 0;
+            sBlenderDebugRngBit ^= 1;
         }
     }
     text[0] = EOS;
 
-    ConvertIntToHexStringN(buffer, gUnknown_03004830, STR_CONV_MODE_LEADING_ZEROS, 8);
+    ConvertIntToHexStringN(buffer, gBlenderDebugRngFirstSample, STR_CONV_MODE_LEADING_ZEROS, 8);
     StringAppend(text, buffer);
     StringAppend(text, sText_Space);
 
-    ConvertIntToHexStringN(buffer, gUnknown_020297E0, STR_CONV_MODE_LEADING_ZEROS, 8);
+    ConvertIntToHexStringN(buffer, sBlenderDebugRngRunLength, STR_CONV_MODE_LEADING_ZEROS, 8);
     StringAppend(text, buffer);
     StringAppend(text, sNewLineString_1);
 
-    if (gUnknown_020297DC == 3)
+    if (sBlenderDebugRngTestState == 3)
     {
-        ConvertIntToHexStringN(buffer, gUnknown_020297E4, STR_CONV_MODE_LEADING_ZEROS, 16);
+        ConvertIntToHexStringN(buffer, sBlenderDebugRngRunIndex, STR_CONV_MODE_LEADING_ZEROS, 16);
         StringAppend(text, buffer);
-        gUnknown_020297DC = 0;
+        sBlenderDebugRngTestState = 0;
     }
 
     Menu_PrintText(text, 2, 15);
 }
 
-static void sub_8052918(void)
+static void HandleBerryBlenderDebugMenuInput(void)
 {
     if (JOY_NEW(R_BUTTON))
     {
         sBlenderDebug.BPM += 1000;
         if (sBlenderDebug.BPM > 30000)
             sBlenderDebug.BPM = 1000;
-        sBlenderDebug.field_10++;
+        sBlenderDebug.needsRedraw++;
     }
     if (JOY_NEW(L_BUTTON))
     {
         sBlenderDebug.BPM -= 1000;
         if (sBlenderDebug.BPM < 0)
             sBlenderDebug.BPM = 30000;
-        sBlenderDebug.field_10++;
+        sBlenderDebug.needsRedraw++;
     }
     if (JOY_NEW(DPAD_UP))
     {
         sBlenderDebug.cursorPos -= 1;
         if (sBlenderDebug.cursorPos < 0)
             sBlenderDebug.cursorPos = 3;
-        sBlenderDebug.field_10++;
+        sBlenderDebug.needsRedraw++;
     }
     if (JOY_NEW(DPAD_DOWN))
     {
         sBlenderDebug.cursorPos += 1;
         if (sBlenderDebug.cursorPos > 3)
             sBlenderDebug.cursorPos = 0;
-        sBlenderDebug.field_10++;
+        sBlenderDebug.needsRedraw++;
     }
     if (JOY_NEW(DPAD_LEFT))
     {
         if (--sBlenderDebug.berries[sBlenderDebug.cursorPos] < 0)
             sBlenderDebug.berries[sBlenderDebug.cursorPos] = (ITEM_TO_BERRY(ITEM_ENIGMA_BERRY) - 1);
-        sBlenderDebug.field_10++;
+        sBlenderDebug.needsRedraw++;
     }
     if (JOY_NEW(DPAD_RIGHT))
     {
         if (++sBlenderDebug.berries[sBlenderDebug.cursorPos] > (ITEM_TO_BERRY(ITEM_ENIGMA_BERRY) - 1))
             sBlenderDebug.berries[sBlenderDebug.cursorPos] = 0;
-        sBlenderDebug.field_10++;
+        sBlenderDebug.needsRedraw++;
     }
     if (JOY_NEW(A_BUTTON))
     {
         u16 berryIDs[BLENDER_MAX_PLAYERS];
         struct BlenderBerry berries[BLENDER_MAX_PLAYERS];
 
-        u16 i, notEnigma = 0;
+        u16 i, numNonEnigmaBerries = 0;
         for (i = 0; i < BLENDER_MAX_PLAYERS; i++)
         {
             if (sBlenderDebug.berries[i] != (ITEM_TO_BERRY(ITEM_ENIGMA_BERRY) - 1))
             {
-                notEnigma++;
+                numNonEnigmaBerries++;
                 berryIDs[i] = sBlenderDebug.berries[i];
                 ConvertItemToBlenderBerry(&berries[i], sBlenderDebug.berries[i] + FIRST_BERRY_INDEX);
             }
             else
                 break;
         }
-        if (notEnigma > 1)
+        if (numNonEnigmaBerries > 1)
         {
-            Debug_CalculatePokeblock(berries, &sBlenderDebug.pokeblock, notEnigma, &sBlenderDebug.spicy, sBlenderDebug.BPM);
-            sBlenderDebug.field_10++;
+            Debug_CalculatePokeblock(berries, &sBlenderDebug.pokeblock, numNonEnigmaBerries, &sBlenderDebug.spicy, sBlenderDebug.BPM);
+            sBlenderDebug.needsRedraw++;
         }
         else
             sBlenderDebug.pokeblock.color = 0xFF;
     }
-    if (sBlenderDebug.field_10)
+    if (sBlenderDebug.needsRedraw)
     {
         BlenderDebug_PrintBerryData();
-        sBlenderDebug.field_10 = 0;
+        sBlenderDebug.needsRedraw = 0;
     }
-    if (JOY_NEW(SELECT_BUTTON) && gUnknown_020297DC == 0)
+    if (JOY_NEW(SELECT_BUTTON) && sBlenderDebugRngTestState == 0)
     {
-        gUnknown_020297DC++;
-        gUnknown_020297E0 = 0;
+        sBlenderDebugRngTestState++;
+        sBlenderDebugRngRunLength = 0;
         SeedRng(gMain.vblankCounter1);
     }
-    if (gUnknown_020297DC != 0)
-        sub_80527BC();
+    if (sBlenderDebugRngTestState != 0)
+        UpdateBerryBlenderDebugRngTest();
 }
 
-static void sub_8052AF8(void)
+static void CB2_BerryBlenderDebugMenu(void)
 {
-    sub_8052918();
+    HandleBerryBlenderDebugMenuInput();
     RunTasks();
     AnimateSprites();
     BuildOamBuffer();
