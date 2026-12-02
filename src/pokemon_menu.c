@@ -61,7 +61,7 @@ extern void (*gPokemonItemUseCallback)(u8 taskID, u16 itemID, TaskFunc func);
 extern TaskFunc gSavedTaskFuncForLinkRecvQueueSpace;
 
 static void CB2_ReturnToPartyMenuFromWritingMail(void);
-void sub_80A61D0(void);
+void CB2_BagMenuFromParty(void);
 
 #define sFieldMovesTerminator 0xFF // note: should be changed to 0xFFFF, because currently it makes it impossible to add a field move with 0xFF index
 
@@ -607,7 +607,7 @@ static void Task_SelectBagItemToGive(u8 taskId)
 {
     if (!gPaletteFade.active)
     {
-        SetMainCallback2(sub_80A61D0);
+        SetMainCallback2(CB2_BagMenuFromParty);
         DestroyTask(taskId);
     }
 }

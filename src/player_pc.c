@@ -627,7 +627,7 @@ static void ItemStorage_DoItemAction(u8 taskId)
     }
     tQuantity = 1;
     Menu_DrawStdWindowFrame(6, 8, 13, 11);
-    sub_80A418C(tQuantity, STR_CONV_MODE_RIGHT_ALIGN, 8, 9, 3);
+    PrintItemQuantityAt(tQuantity, STR_CONV_MODE_RIGHT_ALIGN, 8, 9, 3);
     TASK.FUNC = ItemStorage_HandleQuantityRolling;
 }
 
@@ -643,7 +643,7 @@ static void ItemStorage_HandleQuantityRolling(u8 taskId)
         else
             tQuantity = 1; // you are at the max amount of items you have when you press Up, set your quantity back to 1.
 
-        sub_80A418C(tQuantity, STR_CONV_MODE_RIGHT_ALIGN, 8, 9, 3); // print quantity?
+        PrintItemQuantityAt(tQuantity, STR_CONV_MODE_RIGHT_ALIGN, 8, 9, 3); // print quantity?
     }
     else if (JOY_REPEAT(DPAD_DOWN))
     {
@@ -652,7 +652,7 @@ static void ItemStorage_HandleQuantityRolling(u8 taskId)
         else
             tQuantity = gSaveBlock1.pcItems[trueIndex].quantity; // you are at 0 when you press down, set your quantity to the amount you have.
 
-        sub_80A418C(tQuantity, STR_CONV_MODE_RIGHT_ALIGN, 8, 9, 3); // print quantity?
+        PrintItemQuantityAt(tQuantity, STR_CONV_MODE_RIGHT_ALIGN, 8, 9, 3); // print quantity?
     }
     else if (JOY_REPEAT(DPAD_LEFT)) // reduce by 10.
     {
@@ -661,7 +661,7 @@ static void ItemStorage_HandleQuantityRolling(u8 taskId)
         if(tQuantity <= 0)
             tQuantity = 1; // dont underflow or allow 0!
 
-        sub_80A418C(tQuantity, STR_CONV_MODE_RIGHT_ALIGN, 8, 9, 3); // print quantity?
+        PrintItemQuantityAt(tQuantity, STR_CONV_MODE_RIGHT_ALIGN, 8, 9, 3); // print quantity?
     }
     else if (JOY_REPEAT(DPAD_RIGHT)) // add 10.
     {
@@ -670,7 +670,7 @@ static void ItemStorage_HandleQuantityRolling(u8 taskId)
         if(tQuantity > gSaveBlock1.pcItems[trueIndex].quantity)
             tQuantity = gSaveBlock1.pcItems[trueIndex].quantity; // dont overflow!
 
-        sub_80A418C(tQuantity, STR_CONV_MODE_RIGHT_ALIGN, 8, 9, 3); // print quantity?
+        PrintItemQuantityAt(tQuantity, STR_CONV_MODE_RIGHT_ALIGN, 8, 9, 3); // print quantity?
     }
     else if (JOY_NEW(A_BUTTON)) // confirm quantity.
     {
@@ -835,7 +835,7 @@ static void ItemStorage_FinishItemSwap(u8 taskId, bool8 canceled)
 
 static void ItemStorage_DrawItemQuantity(u16 value, enum StringConvertMode mode, u8 arg3, u8 n, int isSwapSelected)
 {
-    sub_80A4164(gStringVar1, value, mode, n);
+    ConvertIntToItemQuantityString(gStringVar1, value, mode, n);
 
     if(isSwapSelected != FALSE)
         Menu_PrintText(gSelectedItemQuantityFormatText, 0x1A, arg3);

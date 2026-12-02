@@ -12,7 +12,7 @@ enum
     ITEMMENULOCATION_PARTY,
     ITEMMENULOCATION_SHOP,
     ITEMMENULOCATION_BERRY_TREE,
-    RETURN_TO_FIELD_5,
+    ITEMMENULOCATION_BERRY_BLENDER,
     ITEMMENULOCATION_ITEMPC,
     ITEMMENULOCATION_WALLY,
 };
@@ -38,16 +38,16 @@ extern struct PocketScrollState gBagPocketScrollStates[];
 extern struct ItemSlot *gCurrentBagPocketItemSlots;
 extern u16 gSpecialVar_ItemId;
 
-void sub_80A3E0C(void);
-void sub_80A3FA0(u16 *a, u8 b, u8 c, u8 d, u8 e, u16 f);
-void sub_80A4164(u8 *, u16, enum StringConvertMode, u8);
-void sub_80A418C(u16 a, enum StringConvertMode b, u8 c, u8 d, u8 e);
+void RefreshCurrentBagItemSlot(void);
+void FillTilemapRectFixedWidth(u16 *tilemap, u8 left, u8 top, u8 width, u8 height, u16 tile);
+void ConvertIntToItemQuantityString(u8 *, u16, enum StringConvertMode, u8);
+void PrintItemQuantityAt(u16 value, enum StringConvertMode mode, u8 left, u8 top, u8 digits);
 void CB2_ReturnToBagMenuPocket(void);
 void CleanUpOverworldMessage(u8);
 void ExecuteItemUseFromBlackPalette(void);
-void sub_80A5D04(void);
+void CB2_ReturnToBagMenuAfterMail(void);
 bool32 UseRegisteredKeyItemOnField(void);
-void sub_80A7094(u8);
+void CloseBagMenuForBattle(u8);
 
 void CB2_BagMenuFromStartMenu(void);
 void CB2_BagMenuFromBattle(void);

@@ -209,7 +209,7 @@ const u8 *const gBagMenu_ReturnToStrings[7] =
     [ITEMMENULOCATION_PARTY]             = gText_ThePokemonList,
     [ITEMMENULOCATION_SHOP]              = gText_TheShop,
     [ITEMMENULOCATION_BERRY_TREE]        = OtherText_TheField,
-    [RETURN_TO_FIELD_5]                  = OtherText_TheField2,
+    [ITEMMENULOCATION_BERRY_BLENDER]                  = OtherText_TheField2,
     [ITEMMENULOCATION_ITEMPC]            = gText_ThePC,
 };
 
@@ -1137,7 +1137,7 @@ const u8 *const gBagMenu_ReturnToStrings[7] =
     [ITEMMENULOCATION_PARTY]             = gText_ThePokemonList,
     [ITEMMENULOCATION_SHOP]              = gText_TheShop,
     [ITEMMENULOCATION_BERRY_TREE]        = OtherText_TheField,
-    [RETURN_TO_FIELD_5]                  = OtherText_TheField2,
+    [ITEMMENULOCATION_BERRY_BLENDER]                  = OtherText_TheField2,
     [ITEMMENULOCATION_ITEMPC]            = gText_ThePC,
 };
 
