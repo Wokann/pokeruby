@@ -82,11 +82,11 @@ bool8 SetupContestPartyMenu(void)
         ePartyMenu2.pmSetupState++;
         break;
     case 2:
-        CreateHeldItemIcons_806DC34(ePartyMenu2.menuHandlerTaskId);
+        CreatePartyMenuHeldItemSprites(ePartyMenu2.menuHandlerTaskId);
         ePartyMenu2.pmSetupState++;
         break;
     case 3:
-        if (sub_806BD58(ePartyMenu2.menuHandlerTaskId, ePartyMenu2.pmMonIndex) != TRUE)
+        if (CreatePartyMenuCursor(ePartyMenu2.menuHandlerTaskId, ePartyMenu2.pmMonIndex) != TRUE)
         {
             ePartyMenu2.pmMonIndex++;
             break;
@@ -190,11 +190,11 @@ bool8 SetupMoveTutorPartyMenu(void)
         ePartyMenu2.pmSetupState++;
         break;
     case 2:
-        CreateHeldItemIcons_806DC34(ePartyMenu2.menuHandlerTaskId);
+        CreatePartyMenuHeldItemSprites(ePartyMenu2.menuHandlerTaskId);
         ePartyMenu2.pmSetupState++;
         break;
     case 3:
-        if (sub_806BD58(ePartyMenu2.menuHandlerTaskId, ePartyMenu2.pmMonIndex) != TRUE)
+        if (CreatePartyMenuCursor(ePartyMenu2.menuHandlerTaskId, ePartyMenu2.pmMonIndex) != TRUE)
         {
             ePartyMenu2.pmMonIndex++;
         }

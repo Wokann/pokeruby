@@ -82,34 +82,34 @@ static void Task_SlideSelectedSlotsOnscreenMainAndWide(u8 taskId);
 static void Task_SlideSelectedSlotsOnscreenWide(u8 taskId);
 static void Task_SwitchPartyMon(u8 taskId);
 static void Task_PrintAndWaitForText(u8 taskId);
-static void sub_8070D90(u8 taskId);
-static void sub_806D5B8(u8 taskId);
+static void Task_FinishPartyMenuMoveLearning(u8 taskId);
+static void ClearPartyMenuMonText(u8 monIndex);
 static void Task_SlideSelectedSlotsOffscreenMainAndWide(u8 taskId);
 static void Task_SlideSelectedSlotsOffscreenWide(u8 taskId);
 static void CB2_InitPartyMenu(void);
 static void ReDrawPartyMonBackgrounds(void);
-static void sub_806BA94(s16 a, u16 b, u8 c, u8 d);
-static void sub_806B9A4(s16 a, u16 b, u8 c);
-static void sub_806CA18(u8 taskId, u8 b);
+static void DrawPartyMenuLargeMonBackground(s16 x, u16 y, u8 isEmpty, u8 paletteNum);
+static void DrawPartyMenuSmallMonBackground(s16 x, u16 y, u8 paletteNum);
+static void SetPartyMenuCursorSpriteId(u8 taskId, u8 spriteId);
 static void ChangeDoubleBattlePartyMenuSelection(u8 spriteId, u8 menuIndex, s8 directionPressed);
 static void ChangeDefaultPartyMenuSelection(u8 spriteId, u8 menuIndex, s8 directionPressed);
 void ChangeLinkDoubleBattlePartyMenuSelection(u8 spriteId, u8 menuIndex, s8 directionPressed);
 static void SpriteCB_BouncePartyMonIcon(struct Sprite *sprite);
 static void SpriteCB_UpdatePartyMonIcon(struct Sprite *sprite);
 static void AnimateSelectedPartyIcon(u8 taskId, u8 monIndex, u8 animNum);
-static u8 sub_806CA00(u8 taskId);
-static void SpriteCB_sub_806D37C(struct Sprite *sprite);
+static u8 GetPartyMenuCursorSpriteId(u8 taskId);
+static void SpriteCB_PartyMonIconSlide(struct Sprite *sprite);
 static u8 GetMonIconSpriteId(u8 taskId, u8 monIndex);
 void SpriteCB_UpdateHeldItemIconPosition(struct Sprite *sprite);
 static void SetSelectedMoveForPPItem(u8 taskId);
 static void ReturnToUseOnWhichMon(u8 taskId);
 static bool8 SetupDefaultPartyMenu(void);
-/*static*/ void sub_806B4A8(void);
+/*static*/ void InitPartyMenuGpuRegs(void);
 static void VBlankCB_PartyMenu(void);
-/*static*/ bool8 LoadPartyMenuGraphics(u8 a);
-static void sub_806BF24(const u8 *a, u8 monIndex, u8 c, u8 d);
-static void sub_806BB9C(u8 a);
-static void sub_806BBEC(u8 a);
+/*static*/ bool8 LoadPartyMenuGraphics(u8 loadStep);
+static void DrawPartyMenuMonBackgroundWithStatus(const u8 *coords, u8 monIndex, u8 paletteNum, u8 useAlternatePalette);
+static void DrawBattleTowerOkButton(u8 paletteNum);
+static void DrawPartyMenuCancelButton(u8 paletteNum);
 
 COMMON_DATA void (*gPokemonItemUseCallback)(u8 taskId, u16 itemId, TaskFunc taskFunc) = NULL;
 
@@ -126,7 +126,7 @@ static void GetMedicineItemEffectMessage(u16);
 extern u8 gLastFieldPokeMenuOpened;
 
 extern u16 gUnknown_08E9A300[];
-extern struct Coords8 const gUnknown_08376738[12][PARTY_SIZE];
+extern struct Coords8 const sPartyMenuMonTextTileCoords[12][PARTY_SIZE];
 extern struct Window gWindowTemplate_Contest_MoveDescription;
 
 extern const u8 gPartyMenuMisc_Gfx[];
@@ -230,11 +230,11 @@ bool8 SetupDefaultPartyMenu(void)
         ePartyMenu2.pmSetupState++;
         break;
     case 2:
-        CreateHeldItemIcons_806DC34(ePartyMenu2.menuHandlerTaskId);
+        CreatePartyMenuHeldItemSprites(ePartyMenu2.menuHandlerTaskId);
         ePartyMenu2.pmSetupState++;
         break;
     case 3:
-        if (sub_806BD58(ePartyMenu2.menuHandlerTaskId, ePartyMenu2.pmMonIndex) != 1)
+        if (CreatePartyMenuCursor(ePartyMenu2.menuHandlerTaskId, ePartyMenu2.pmMonIndex) != 1)
         {
             ePartyMenu2.pmMonIndex++;
         }
@@ -298,7 +298,7 @@ bool8 InitPartyMenu(void)
         gMain.state++;
         break;
     case 2:
-        sub_806B4A8();
+        InitPartyMenuGpuRegs();
         ePartyMenu2.pmSetupState = 0;
         ePartyMenu2.pmMonIndex = 0;
         ePartyMenu2.pmUnk268 = 0;
@@ -400,7 +400,7 @@ static void CB2_InitPartyMenu(void)
     SetMainCallback2(CB2_UpdatePartyMenu);
 }
 
-void sub_806B4A8(void)
+void InitPartyMenuGpuRegs(void)
 {
     SetHBlankCallback(NULL);
     REG_DISPCNT = DISPCNT_OBJ_1D_MAP | DISPCNT_BG_ALL_ON | DISPCNT_OBJ_ON;
@@ -431,18 +431,18 @@ bool8 IsLinkDoubleBattle()
 // Draws the blue rectangular regions surrounding each of the party mons.
 void ReDrawPartyMonBackgrounds(void)
 {
-    if (ePartyMenu2.unk261)
+    if (ePartyMenu2.backgroundRedrawState)
     {
         DmaCopy16Defvars(3, gBGTilemapBuffers[2], (void *)(BG_VRAM + 6 * BG_SCREEN_SIZE), BG_SCREEN_SIZE);
 
-        if (ePartyMenu2.unk261 == 2)
-            ePartyMenu2.unk261 = 0;
+        if (ePartyMenu2.backgroundRedrawState == 2)
+            ePartyMenu2.backgroundRedrawState = 0;
     }
 }
 
 bool8 DrawPartyMonBackground(u8 monIndex)
 {
-    const u8 *arr;
+    const u8 *coords;
 
     if (!IsDoubleBattle())
         gPartyMenuType = PARTY_LAYOUT_SINGLE;
@@ -451,7 +451,7 @@ bool8 DrawPartyMonBackground(u8 monIndex)
     else
         gPartyMenuType = PARTY_LAYOUT_DOUBLE;
 
-    arr = &gUnknown_083769A8[gPartyMenuType * 12];
+    coords = &gUnknown_083769A8[gPartyMenuType * 12];
 
     switch (monIndex)
     {
@@ -459,31 +459,31 @@ bool8 DrawPartyMonBackground(u8 monIndex)
         memset(&gBGTilemapBuffers[2], 0, BG_SCREEN_SIZE);
         break;
     case 1:
-        sub_806B9A4(arr[0], arr[1], 3);
-        sub_806BF24(&arr[0], 0, 3, 0);
+        DrawPartyMenuSmallMonBackground(coords[0], coords[1], 3);
+        DrawPartyMenuMonBackgroundWithStatus(&coords[0], 0, 3, 0);
         break;
     case 2:
         if (!IsDoubleBattle())
         {
             if (gPlayerPartyCount > 1)
             {
-                sub_806BA94(arr[2], arr[3], 0, 3);
-                sub_806BF24(&arr[2], 1, 3, 0);
+                DrawPartyMenuLargeMonBackground(coords[2], coords[3], 0, 3);
+                DrawPartyMenuMonBackgroundWithStatus(&coords[2], 1, 3, 0);
             }
             else
             {
-                sub_806BA94(arr[2], arr[3], 1, 3);
+                DrawPartyMenuLargeMonBackground(coords[2], coords[3], 1, 3);
             }
         }
         else if (IsLinkDoubleBattle() == TRUE)
         {
-            sub_806B9A4(arr[2], arr[3], 4);
-            sub_806BF24(&arr[2], 1, 4, 0);
+            DrawPartyMenuSmallMonBackground(coords[2], coords[3], 4);
+            DrawPartyMenuMonBackgroundWithStatus(&coords[2], 1, 4, 0);
         }
         else
         {
-            sub_806B9A4(arr[2], arr[3], 3);
-            sub_806BF24(&arr[2], 1, 3, 0);
+            DrawPartyMenuSmallMonBackground(coords[2], coords[3], 3);
+            DrawPartyMenuMonBackgroundWithStatus(&coords[2], 1, 3, 0);
         }
         break;
     case 3:
@@ -491,34 +491,34 @@ bool8 DrawPartyMonBackground(u8 monIndex)
         {
             if (gPlayerPartyCount > 2)
             {
-                sub_806BA94(arr[4], arr[5], 0, 3);
-                sub_806BF24(&arr[4], 2, 3, 0);
+                DrawPartyMenuLargeMonBackground(coords[4], coords[5], 0, 3);
+                DrawPartyMenuMonBackgroundWithStatus(&coords[4], 2, 3, 0);
             }
             else
             {
-                sub_806BA94(arr[4], arr[5], 1, 3);
+                DrawPartyMenuLargeMonBackground(coords[4], coords[5], 1, 3);
             }
         }
         else if (IsLinkDoubleBattle() == TRUE)
         {
             if (GetMonData(&gPlayerParty[2], MON_DATA_SPECIES))
             {
-                sub_806BA94(arr[4], arr[5], 0, 3);
-                sub_806BF24(&arr[4], 2, 3, 0);
+                DrawPartyMenuLargeMonBackground(coords[4], coords[5], 0, 3);
+                DrawPartyMenuMonBackgroundWithStatus(&coords[4], 2, 3, 0);
             }
             else
             {
-                sub_806BA94(arr[4], arr[5], 1, 3);
+                DrawPartyMenuLargeMonBackground(coords[4], coords[5], 1, 3);
             }
         }
         else if (gPlayerPartyCount > 2)
         {
-            sub_806BA94(arr[4], arr[5], 0, 3);
-            sub_806BF24(&arr[4], 2, 3, 0);
+            DrawPartyMenuLargeMonBackground(coords[4], coords[5], 0, 3);
+            DrawPartyMenuMonBackgroundWithStatus(&coords[4], 2, 3, 0);
         }
         else
         {
-            sub_806BA94(arr[4], arr[5], 1, 3);
+            DrawPartyMenuLargeMonBackground(coords[4], coords[5], 1, 3);
         }
         break;
     case 4:
@@ -526,34 +526,34 @@ bool8 DrawPartyMonBackground(u8 monIndex)
         {
             if (gPlayerPartyCount > 3)
             {
-                sub_806BA94(arr[6], arr[7], 0, 3);
-                sub_806BF24(&arr[6], 3, 3, 0);
+                DrawPartyMenuLargeMonBackground(coords[6], coords[7], 0, 3);
+                DrawPartyMenuMonBackgroundWithStatus(&coords[6], 3, 3, 0);
             }
             else
             {
-                sub_806BA94(arr[6], arr[7], 1, 3);
+                DrawPartyMenuLargeMonBackground(coords[6], coords[7], 1, 3);
             }
         }
         else if (IsLinkDoubleBattle() == TRUE)
         {
             if (GetMonData(&gPlayerParty[3], MON_DATA_SPECIES))
             {
-                sub_806BA94(arr[6], arr[7], 0, 3);
-                sub_806BF24(&arr[6], 3, 3, 0);
+                DrawPartyMenuLargeMonBackground(coords[6], coords[7], 0, 3);
+                DrawPartyMenuMonBackgroundWithStatus(&coords[6], 3, 3, 0);
             }
             else
             {
-                sub_806BA94(arr[6], arr[7], 1, 3);
+                DrawPartyMenuLargeMonBackground(coords[6], coords[7], 1, 3);
             }
         }
         else if (gPlayerPartyCount > 3)
         {
-            sub_806BA94(arr[6], arr[7], 0, 3);
-            sub_806BF24(&arr[6], 3, 3, 0);
+            DrawPartyMenuLargeMonBackground(coords[6], coords[7], 0, 3);
+            DrawPartyMenuMonBackgroundWithStatus(&coords[6], 3, 3, 0);
         }
         else
         {
-            sub_806BA94(arr[6], arr[7], 1, 3);
+            DrawPartyMenuLargeMonBackground(coords[6], coords[7], 1, 3);
         }
         break;
     case 5:
@@ -561,34 +561,34 @@ bool8 DrawPartyMonBackground(u8 monIndex)
         {
             if (gPlayerPartyCount > 4)
             {
-                sub_806BA94(arr[8], arr[9], 0, 3);
-                sub_806BF24(&arr[8], 4, 3, 0);
+                DrawPartyMenuLargeMonBackground(coords[8], coords[9], 0, 3);
+                DrawPartyMenuMonBackgroundWithStatus(&coords[8], 4, 3, 0);
             }
             else
             {
-                sub_806BA94(arr[8], arr[9], 1, 3);
+                DrawPartyMenuLargeMonBackground(coords[8], coords[9], 1, 3);
             }
         }
         else if (IsLinkDoubleBattle() == TRUE)
         {
             if (GetMonData(&gPlayerParty[4], MON_DATA_SPECIES))
             {
-                sub_806BA94(arr[8], arr[9], 0, 4);
-                sub_806BF24(&arr[8], 4, 4, 0);
+                DrawPartyMenuLargeMonBackground(coords[8], coords[9], 0, 4);
+                DrawPartyMenuMonBackgroundWithStatus(&coords[8], 4, 4, 0);
             }
             else
             {
-                sub_806BA94(arr[8], arr[9], 1, 4);
+                DrawPartyMenuLargeMonBackground(coords[8], coords[9], 1, 4);
             }
         }
         else if (gPlayerPartyCount > 4)
         {
-            sub_806BA94(arr[8], arr[9], 0, 3);
-            sub_806BF24(&arr[8], 4, 3, 0);
+            DrawPartyMenuLargeMonBackground(coords[8], coords[9], 0, 3);
+            DrawPartyMenuMonBackgroundWithStatus(&coords[8], 4, 3, 0);
         }
         else
         {
-            sub_806BA94(arr[8], arr[9], 1, 3);
+            DrawPartyMenuLargeMonBackground(coords[8], coords[9], 1, 3);
         }
         break;
     case 6:
@@ -596,137 +596,137 @@ bool8 DrawPartyMonBackground(u8 monIndex)
         {
             if (gPlayerPartyCount > 5)
             {
-                sub_806BA94(arr[10], arr[11], 0, 3);
-                sub_806BF24(&arr[10], 5, 3, 0);
+                DrawPartyMenuLargeMonBackground(coords[10], coords[11], 0, 3);
+                DrawPartyMenuMonBackgroundWithStatus(&coords[10], 5, 3, 0);
             }
             else
             {
-                sub_806BA94(arr[10], arr[11], 1, 3);
+                DrawPartyMenuLargeMonBackground(coords[10], coords[11], 1, 3);
             }
         }
         else if (IsLinkDoubleBattle() == TRUE)
         {
             if (GetMonData(&gPlayerParty[5], MON_DATA_SPECIES))
             {
-                sub_806BA94(arr[10], arr[11], 0, 4);
-                sub_806BF24(&arr[10], 5, 4, 0);
+                DrawPartyMenuLargeMonBackground(coords[10], coords[11], 0, 4);
+                DrawPartyMenuMonBackgroundWithStatus(&coords[10], 5, 4, 0);
             }
             else
             {
-                sub_806BA94(arr[10], arr[11], 1, 4);
+                DrawPartyMenuLargeMonBackground(coords[10], coords[11], 1, 4);
             }
         }
         else if (gPlayerPartyCount > 5)
         {
-            sub_806BA94(arr[10], arr[11], 0, 3);
-            sub_806BF24(&arr[10], 5, 3, 0);
+            DrawPartyMenuLargeMonBackground(coords[10], coords[11], 0, 3);
+            DrawPartyMenuMonBackgroundWithStatus(&coords[10], 5, 3, 0);
         }
         else
         {
-            sub_806BA94(arr[10], arr[11], 1, 3);
+            DrawPartyMenuLargeMonBackground(coords[10], coords[11], 1, 3);
         }
         break;
     case 7:
         if (ePartyMenu2.menuType == PARTY_MENU_TYPE_BATTLE_TOWER)
-            sub_806BB9C(1);
-        sub_806BBEC(1);
+            DrawBattleTowerOkButton(1);
+        DrawPartyMenuCancelButton(1);
         break;
     case 8:
-        ePartyMenu2.unk261 = 2;
+        ePartyMenu2.backgroundRedrawState = 2;
         return TRUE;
     }
 
     return FALSE;
 }
 
-void sub_806B908(void)
+void DrawLinkMultiBattlePartyMonBackgrounds(void)
 {
-    const u8 * r4;
+    const u8 * coords;
     struct Pokemon * pokemon;
     memset(&gBGTilemapBuffers[2], 0, BG_SCREEN_SIZE);
     gPartyMenuType = PARTY_LAYOUT_MULTI_SHOWCASE;
 
-    r4 = ({const u8 * r0 = gUnknown_083769A8; r0 + 36;});
+    coords = ({const u8 * baseCoords = gUnknown_083769A8; baseCoords + 36;});
     pokemon = &gPlayerParty[1];
-    sub_806B9A4(r4[0], r4[1], 3);
+    DrawPartyMenuSmallMonBackground(coords[0], coords[1], 3);
 
     if (GetMonData(pokemon, MON_DATA_SPECIES))
-        sub_806BA94(r4[4], r4[5], 0, 3);
+        DrawPartyMenuLargeMonBackground(coords[4], coords[5], 0, 3);
     else
-        sub_806BA94(r4[4], r4[5], 1, 3);
+        DrawPartyMenuLargeMonBackground(coords[4], coords[5], 1, 3);
 
     if (GetMonData(pokemon + 1, MON_DATA_SPECIES))
-        sub_806BA94(r4[6], r4[7], 0, 3);
+        DrawPartyMenuLargeMonBackground(coords[6], coords[7], 0, 3);
     else
-        sub_806BA94(r4[6], r4[7], 1, 3);
+        DrawPartyMenuLargeMonBackground(coords[6], coords[7], 1, 3);
 
-    ePartyMenu2.unk261 = 2;
+    ePartyMenu2.backgroundRedrawState = 2;
 }
 
-void sub_806B9A4(s16 a, u16 b, u8 c)
+void DrawPartyMenuSmallMonBackground(s16 x, u16 y, u8 paletteNum)
 {
     u8 i;
-    u16 var1 = b * 32;
+    u16 tilemapRowOffset = y * 32;
 
     for (i = 0; i <= 6; i++)
     {
         u8 j = 0;
 
-        if (a <= 0x1F)
+        if (x <= 0x1F)
         {
-            for (; j <= 10 && a + j <= 0x1F; j++)
+            for (; j <= 10 && x + j <= 0x1F; j++)
             {
-                if (a + j >= 0)
-                    gBGTilemapBuffers[2][var1 + (i * 32) + (a + j)] = (c << 12) | gUnknown_083769D8[i * 11 + j];
+                if (x + j >= 0)
+                    gBGTilemapBuffers[2][tilemapRowOffset + (i * 32) + (x + j)] = (paletteNum << 12) | sSlotTilemap_Main[i * 11 + j];
             }
         }
     }
 }
 
-void sub_806BA34(s16 a, u16 b)
+void ClearPartyMenuSmallMonBackground(s16 x, u16 y)
 {
     u8 i;
-    u16 var1 = b * 32;
+    u16 tilemapRowOffset = y * 32;
 
     for (i = 0; i <= 6; i++)
     {
         u8 j = 0;
 
-        if (a <= 0x1F)
+        if (x <= 0x1F)
         {
-            for (; j <= 10 && a + j <= 0x1F; j++)
+            for (; j <= 10 && x + j <= 0x1F; j++)
             {
-                if (a + j >= 0)
-                    gBGTilemapBuffers[2][var1 + (i * 32) + (a + j)] = 0;
+                if (x + j >= 0)
+                    gBGTilemapBuffers[2][tilemapRowOffset + (i * 32) + (x + j)] = 0;
             }
         }
     }
 }
 
-void sub_806BA94(s16 a, u16 b, u8 c, u8 d)
+void DrawPartyMenuLargeMonBackground(s16 x, u16 y, u8 isEmpty, u8 paletteNum)
 {
     u8 i;
-    const u8 *arr;
-    u16 var1;
+    const u8 *tiles;
+    u16 tilemapRowOffset;
 
-    if (c == 0)
-        arr = gUnknown_08376A25;
+    if (isEmpty == 0)
+        tiles = sSlotTilemap_Wide;
     else
-        arr = gUnknown_08376A5E;
+        tiles = sSlotTilemap_WideEmpty;
 
-    var1 = b * 32;
+    tilemapRowOffset = y * 32;
 
     for (i = 0; i < 3; i++)
     {
         u8 j = 0;
 
-        if (a <= 0x1F)
+        if (x <= 0x1F)
         {
-            while (j <= 0x12 && a + j <= 0x1F)
+            while (j <= 0x12 && x + j <= 0x1F)
             {
-                if (a + j >= 0)
+                if (x + j >= 0)
                 {
-                    gBGTilemapBuffers[2][var1 + (i * 32) + (a + j)] = (d << 12) | arr[i * 19 + j];
+                    gBGTilemapBuffers[2][tilemapRowOffset + (i * 32) + (x + j)] = (paletteNum << 12) | tiles[i * 19 + j];
                 }
 
                 j++;
@@ -735,32 +735,32 @@ void sub_806BA94(s16 a, u16 b, u8 c, u8 d)
     }
 }
 
-void sub_806BB3C(s16 a, u16 b)
+void ClearPartyMenuLargeMonBackground(s16 x, u16 y)
 {
     u8 i;
-    u16 var1 = (b * 32);
+    u16 tilemapRowOffset = (y * 32);
 
     for (i = 0; i < 3; i++)
     {
         u8 j = 0;
 
-        if (a <= 0x1F)
+        if (x <= 0x1F)
         {
-            for (; j <= 0x12 && a + j <= 0x1F; j++)
+            for (; j <= 0x12 && x + j <= 0x1F; j++)
             {
-                if (a + j >= 0)
+                if (x + j >= 0)
                 {
-                    gBGTilemapBuffers[2][var1 + (i * 32) + (a + j)] = 0;
+                    gBGTilemapBuffers[2][tilemapRowOffset + (i * 32) + (x + j)] = 0;
                 }
             }
         }
     }
 }
 
-void sub_806BB9C(u8 a)
+void DrawBattleTowerOkButton(u8 paletteNum)
 {
     u8 i;
-    u16 arr[12] =
+    u16 tiles[12] =
     {
         0x2A, 0x2B, 0x2C, 0x2D, 0x2E, 0x2F,
         0x3A, 0x3B, 0x3C, 0x3D, 0x3E, 0x3F,
@@ -769,15 +769,15 @@ void sub_806BB9C(u8 a)
 
     for (i = 0; i < PARTY_SIZE; i++)
     {
-        vramPtr[i] = arr[i] + (a << 12);
-        vramPtr[i + 0x20] = arr[i + PARTY_SIZE] + (a << 12);
+        vramPtr[i] = tiles[i] + (paletteNum << 12);
+        vramPtr[i + 0x20] = tiles[i + PARTY_SIZE] + (paletteNum << 12);
     }
 }
 
-void sub_806BBEC(u8 a)
+void DrawPartyMenuCancelButton(u8 paletteNum)
 {
     u8 i;
-    u16 arr[12] =
+    u16 tiles[12] =
     {
         0x2A, 0x0B, 0x0C, 0x0D, 0x0E, 0x2F,
         0x1A, 0x1B, 0x1C, 0x1D, 0x1E, 0x1F,
@@ -786,8 +786,8 @@ void sub_806BBEC(u8 a)
 
     for (i = 0; i < PARTY_SIZE; i++)
     {
-        vramPtr[i] = arr[i] + (a << 12);
-        vramPtr[i + 0x20] = arr[i + PARTY_SIZE] + (a << 12);
+        vramPtr[i] = tiles[i] + (paletteNum << 12);
+        vramPtr[i + 0x20] = tiles[i + PARTY_SIZE] + (paletteNum << 12);
     }
 }
 
@@ -797,7 +797,7 @@ void DrawMonDescriptorStatus(u8 monIndex, u8 descriptorOffset)
 {
     u8 i;
     u32 offset;
-    u16 *vramPtr = gUnknown_08376918[IsDoubleBattle()][monIndex];
+    u16 *vramPtr = sPartyMenuDescriptorStatusTilemapPtrs[IsDoubleBattle()][monIndex];
     int paletteNum = 0;
 
     for (i = 0; i < 7; i++)
@@ -808,7 +808,7 @@ void DrawMonDescriptorStatus(u8 monIndex, u8 descriptorOffset)
     }
 }
 
-void unref_sub_806BCB8(u8 descriptorOffset)
+void DrawAllPartyMonDescriptorStatuses(u8 descriptorOffset)
 {
     u8 i;
 
@@ -817,7 +817,7 @@ void unref_sub_806BCB8(u8 descriptorOffset)
 }
 
 // This is ultimately unreferenced, since it's caller is unreferenced.
-void sub_806BCE8()
+void DrawPartyMonGenderDescriptorStatuses()
 {
     u8 i;
 
@@ -845,10 +845,10 @@ void sub_806BCE8()
     }
 }
 
-u8 sub_806BD58(u8 taskId, u8 b)
+u8 CreatePartyMenuCursor(u8 taskId, u8 unused)
 {
     u8 spriteId = CreateInvisibleSpriteWithCallback(SpriteCallbackDummy);
-    sub_806CA18(taskId, spriteId);
+    SetPartyMenuCursorSpriteId(taskId, spriteId);
     return 1;
 }
 
@@ -875,8 +875,8 @@ u16 HandleDefaultPartyMenuInput(u8 taskId)
     if (menuDirectionPressed == 0)
     {
         // Check L/R input
-        u8 var1 = GetLRKeysPressedAndHeld();
-        switch (var1)
+        u8 lrInput = GetLRKeysPressedAndHeld();
+        switch (lrInput)
         {
         case MENU_L_PRESSED:
             menuDirectionPressed = MENU_DIR_UP;
@@ -892,7 +892,7 @@ u16 HandleDefaultPartyMenuInput(u8 taskId)
         ChangePartyMenuSelection(taskId, menuDirectionPressed);
         return gMain.newAndRepeatedKeys;
     }
-    else if (JOY_NEW(A_BUTTON) && gSprites[sub_806CA00(taskId)].data[0] == (PARTY_SIZE + 1))
+    else if (JOY_NEW(A_BUTTON) && gSprites[GetPartyMenuCursorSpriteId(taskId)].data[0] == (PARTY_SIZE + 1))
     {
         // Selected "CANCEL"
         return B_BUTTON;
@@ -953,7 +953,7 @@ u16 HandleBattleTowerPartyMenuInput(u8 taskId)
         {
             if (JOY_NEW(A_BUTTON))
             {
-                if (gSprites[sub_806CA00(taskId)].data[0] == (PARTY_SIZE + 1))
+                if (gSprites[GetPartyMenuCursorSpriteId(taskId)].data[0] == (PARTY_SIZE + 1))
                     return B_BUTTON;
             }
         }
@@ -962,29 +962,29 @@ u16 HandleBattleTowerPartyMenuInput(u8 taskId)
     return JOY_NEW(A_BUTTON | B_BUTTON);
 }
 
-void task_pc_turn_off(const u8 *a, u8 b)
+void DrawPartyMenuMonBackgroundAt(const u8 *coords, u8 paletteNum)
 {
-    if (a[0])
-        sub_806BA94(a[0], a[1], 0, b);
+    if (coords[0])
+        DrawPartyMenuLargeMonBackground(coords[0], coords[1], 0, paletteNum);
     else
-        sub_806B9A4(a[0], a[1], b);
+        DrawPartyMenuSmallMonBackground(coords[0], coords[1], paletteNum);
 }
 
-void sub_806BF24(const u8 *a, u8 monIndex, u8 c, u8 d)
+void DrawPartyMenuMonBackgroundWithStatus(const u8 *coords, u8 monIndex, u8 paletteNum, u8 useAlternatePalette)
 {
     if (GetMonData(&gPlayerParty[monIndex], MON_DATA_SPECIES) && GetMonData(&gPlayerParty[monIndex], MON_DATA_HP) == 0)
-        c = PARTY_SIZE - 1;
+        paletteNum = PARTY_SIZE - 1;
 
-    if (d == 1)
-        c += 4;
+    if (useAlternatePalette == 1)
+        paletteNum += 4;
 
-    task_pc_turn_off(a, c);
+    DrawPartyMenuMonBackgroundAt(coords, paletteNum);
 }
 
 void ChangePartyMenuSelection(u8 taskId, s8 directionPressed)
 {
     bool8 isLinkDoubleBattle;
-    u8 spriteId = sub_806CA00(taskId);
+    u8 spriteId = GetPartyMenuCursorSpriteId(taskId);
     u8 menuIndex = gSprites[spriteId].data[0];
 
     AnimateSelectedPartyIcon(taskId, menuIndex, 0);
@@ -993,34 +993,34 @@ void ChangePartyMenuSelection(u8 taskId, s8 directionPressed)
     if (isLinkDoubleBattle == 1)
     {
         if (menuIndex == 0 || menuIndex == 2 || menuIndex == 3)
-            sub_806BF24(&gUnknown_083769C0[menuIndex * 2], menuIndex, 3, 0);
+            DrawPartyMenuMonBackgroundWithStatus(&gUnknown_083769C0[menuIndex * 2], menuIndex, 3, 0);
         if (menuIndex == 1 || menuIndex == 4 || menuIndex == 5)
-            sub_806BF24(&gUnknown_083769C0[menuIndex * 2], menuIndex, 4, 0);
+            DrawPartyMenuMonBackgroundWithStatus(&gUnknown_083769C0[menuIndex * 2], menuIndex, 4, 0);
         if (menuIndex == (PARTY_SIZE + 1))
-            sub_806BBEC(1);
+            DrawPartyMenuCancelButton(1);
 
         ChangeLinkDoubleBattlePartyMenuSelection(spriteId, menuIndex, directionPressed);
 
         if (gSprites[spriteId].data[0] == 0 || gSprites[spriteId].data[0] == 2 || gSprites[spriteId].data[0] == 3)
-            sub_806BF24(&gUnknown_083769C0[gSprites[spriteId].data[0] * 2], gSprites[spriteId].data[0], 3, 1);
+            DrawPartyMenuMonBackgroundWithStatus(&gUnknown_083769C0[gSprites[spriteId].data[0] * 2], gSprites[spriteId].data[0], 3, 1);
         if (gSprites[spriteId].data[0] == 1 || gSprites[spriteId].data[0] == 4 || gSprites[spriteId].data[0] == 5)
-                sub_806BF24(&gUnknown_083769C0[gSprites[spriteId].data[0] * 2], gSprites[spriteId].data[0], 4, 1);
+                DrawPartyMenuMonBackgroundWithStatus(&gUnknown_083769C0[gSprites[spriteId].data[0] * 2], gSprites[spriteId].data[0], 4, 1);
         if (gSprites[spriteId].data[0] == (PARTY_SIZE + 1))
-            sub_806BBEC(2);
+            DrawPartyMenuCancelButton(2);
 
-        ePartyMenu2.unk261 = 2;
+        ePartyMenu2.backgroundRedrawState = 2;
 
-        gSprites[spriteId].x = gUnknown_083768B8[PARTY_LAYOUT_MULTI][gSprites[spriteId].data[0]].x;
-        gSprites[spriteId].y = gUnknown_083768B8[PARTY_LAYOUT_MULTI][gSprites[spriteId].data[0]].y;
+        gSprites[spriteId].x = sPartyMenuCursorCoords[PARTY_LAYOUT_MULTI][gSprites[spriteId].data[0]].x;
+        gSprites[spriteId].y = sPartyMenuCursorCoords[PARTY_LAYOUT_MULTI][gSprites[spriteId].data[0]].y;
     }
     else
     {
         u8 isDoubleBattle = IsDoubleBattle();
 
         if (menuIndex < PARTY_SIZE)
-            sub_806BF24(&gUnknown_083769A8[isDoubleBattle * 12 + menuIndex * 2], menuIndex, 3, 0);
+            DrawPartyMenuMonBackgroundWithStatus(&gUnknown_083769A8[isDoubleBattle * 12 + menuIndex * 2], menuIndex, 3, 0);
         else
-            sub_806BBEC(1);
+            DrawPartyMenuCancelButton(1);
 
         if (!isDoubleBattle)
             ChangeDefaultPartyMenuSelection(spriteId, menuIndex, directionPressed);
@@ -1028,14 +1028,14 @@ void ChangePartyMenuSelection(u8 taskId, s8 directionPressed)
             ChangeDoubleBattlePartyMenuSelection(spriteId, menuIndex, directionPressed);
 
         if (gSprites[spriteId].data[0] < PARTY_SIZE)
-            sub_806BF24(&gUnknown_083769A8[isDoubleBattle * 12 + gSprites[spriteId].data[0] * 2], gSprites[spriteId].data[0], 3, 1);
+            DrawPartyMenuMonBackgroundWithStatus(&gUnknown_083769A8[isDoubleBattle * 12 + gSprites[spriteId].data[0] * 2], gSprites[spriteId].data[0], 3, 1);
         else
-            sub_806BBEC(2);
+            DrawPartyMenuCancelButton(2);
 
-        ePartyMenu2.unk261 = 2;
+        ePartyMenu2.backgroundRedrawState = 2;
 
-        gSprites[spriteId].x = gUnknown_083768B8[isDoubleBattle][gSprites[spriteId].data[0]].x;
-        gSprites[spriteId].y = gUnknown_083768B8[isDoubleBattle][gSprites[spriteId].data[0]].y;
+        gSprites[spriteId].x = sPartyMenuCursorCoords[isDoubleBattle][gSprites[spriteId].data[0]].x;
+        gSprites[spriteId].y = sPartyMenuCursorCoords[isDoubleBattle][gSprites[spriteId].data[0]].y;
     }
 
     AnimateSelectedPartyIcon(taskId, gSprites[spriteId].data[0], 1);
@@ -1108,7 +1108,7 @@ void ChangeDefaultPartyMenuSelection(u8 spriteId, u8 menuIndex, s8 directionPres
 
 void ChangeDoubleBattlePartyMenuSelection(u8 spriteId, u8 menuIndex, s8 directionPressed)
 {
-    u8 var1;
+    u8 slotPairOffset;
     s8 menuMovement = directionPressed + 2;
 
     switch(menuMovement)
@@ -1153,8 +1153,8 @@ void ChangeDoubleBattlePartyMenuSelection(u8 spriteId, u8 menuIndex, s8 directio
         {
             if (gPlayerPartyCount > 2)
             {
-                u16 var1 = gSprites[spriteId].data[1] - 2;
-                if (var1 > 1)
+                u16 slotPairOffset = gSprites[spriteId].data[1] - 2;
+                if (slotPairOffset > 1)
                     gSprites[spriteId].data[0] = 2;
                 else
                     gSprites[spriteId].data[0] = gSprites[spriteId].data[1];
@@ -1164,8 +1164,8 @@ void ChangeDoubleBattlePartyMenuSelection(u8 spriteId, u8 menuIndex, s8 directio
         {
             if (gPlayerPartyCount > 4)
             {
-                u16 var1 = gSprites[spriteId].data[1] - 4;
-                if (var1 <= 1)
+                u16 slotPairOffset = gSprites[spriteId].data[1] - 4;
+                if (slotPairOffset <= 1)
                     gSprites[spriteId].data[0] = gSprites[spriteId].data[1];
                 else
                     gSprites[spriteId].data[0] = 4;
@@ -1173,16 +1173,16 @@ void ChangeDoubleBattlePartyMenuSelection(u8 spriteId, u8 menuIndex, s8 directio
         }
         break;
     case (MENU_DIR_LEFT + 2): // moving left
-        var1 = menuIndex - 2;
-        if (var1 <= 1)
+        slotPairOffset = menuIndex - 2;
+        if (slotPairOffset <= 1)
         {
             gSprites[spriteId].data[0] = 0;
             gSprites[spriteId].data[1] = menuIndex;
         }
         else
         {
-            u8 var2 = menuIndex - 4;
-            if (var2 <= 1)
+            u8 alternatePairOffset = menuIndex - 4;
+            if (alternatePairOffset <= 1)
             {
                 gSprites[spriteId].data[0] = 1;
                 gSprites[spriteId].data[1] = menuIndex;
@@ -1283,17 +1283,17 @@ void ChangeBattleTowerPartyMenuSelection(u8 taskId, s8 directionPressed)
     u8 newMenuIndex2;
     u8 newMenuIndex3;
     s8 menuMovement;
-    u8 spriteId = sub_806CA00(taskId);
+    u8 spriteId = GetPartyMenuCursorSpriteId(taskId);
     u8 menuIndex = gSprites[spriteId].data[0];
 
     AnimateSelectedPartyIcon(taskId, menuIndex, 0);
 
     if (menuIndex < PARTY_SIZE)
-        sub_806BF24(&gUnknown_083769A8[menuIndex * 2], menuIndex, 3, 0);
+        DrawPartyMenuMonBackgroundWithStatus(&gUnknown_083769A8[menuIndex * 2], menuIndex, 3, 0);
     else if (menuIndex == PARTY_SIZE)
-        sub_806BB9C(1);
+        DrawBattleTowerOkButton(1);
     else
-        sub_806BBEC(1);
+        DrawPartyMenuCancelButton(1);
 
     menuMovement = directionPressed + 2;
     switch (menuMovement)
@@ -1337,19 +1337,19 @@ void ChangeBattleTowerPartyMenuSelection(u8 taskId, s8 directionPressed)
         break;
     }
 
-    gSprites[spriteId].x = gUnknown_083768B8[PARTY_LAYOUT_SINGLE][gSprites[spriteId].data[0]].x;
-    gSprites[spriteId].y = gUnknown_083768B8[PARTY_LAYOUT_SINGLE][gSprites[spriteId].data[0]].y;
+    gSprites[spriteId].x = sPartyMenuCursorCoords[PARTY_LAYOUT_SINGLE][gSprites[spriteId].data[0]].x;
+    gSprites[spriteId].y = sPartyMenuCursorCoords[PARTY_LAYOUT_SINGLE][gSprites[spriteId].data[0]].y;
 
 
     newMenuIndex = gSprites[spriteId].data[0];
     if (gSprites[spriteId].data[0] < PARTY_SIZE)
-        sub_806BF24(&gUnknown_083769A8[gSprites[spriteId].data[0] * 2], newMenuIndex, 3, 1);
+        DrawPartyMenuMonBackgroundWithStatus(&gUnknown_083769A8[gSprites[spriteId].data[0] * 2], newMenuIndex, 3, 1);
     else if (gSprites[spriteId].data[0] == PARTY_SIZE)
-        sub_806BB9C(2);
+        DrawBattleTowerOkButton(2);
     else
-        sub_806BBEC(2);
+        DrawPartyMenuCancelButton(2);
 
-    ePartyMenu2.unk261 = 2;
+    ePartyMenu2.backgroundRedrawState = 2;
 
     newMenuIndex2 = gSprites[spriteId].data[0];
     AnimateSelectedPartyIcon(taskId, newMenuIndex2, 1);
@@ -1361,7 +1361,7 @@ void ChangeBattleTowerPartyMenuSelection(u8 taskId, s8 directionPressed)
 // Selects the "OK" button in the Battle Tower party menu.
 void SelectBattleTowerOKButton(u8 taskId)
 {
-    u8 spriteId = sub_806CA00(taskId);
+    u8 spriteId = GetPartyMenuCursorSpriteId(taskId);
 
     u8 menuIndex = gSprites[spriteId].data[0];
     if (menuIndex != PARTY_SIZE)
@@ -1369,23 +1369,23 @@ void SelectBattleTowerOKButton(u8 taskId)
         AnimateSelectedPartyIcon(taskId, menuIndex, 0);
 
         if (menuIndex < PARTY_SIZE)
-            sub_806BF24(&gUnknown_083769A8[menuIndex * 2], menuIndex, 3, 0);
+            DrawPartyMenuMonBackgroundWithStatus(&gUnknown_083769A8[menuIndex * 2], menuIndex, 3, 0);
         else
-            sub_806BBEC(1);
+            DrawPartyMenuCancelButton(1);
 
         gSprites[spriteId].data[1] = 0;
         gSprites[spriteId].data[0] = PARTY_SIZE;
-        gSprites[spriteId].x = gUnknown_083768B8[PARTY_LAYOUT_SINGLE][PARTY_SIZE].x;
-        gSprites[spriteId].y = gUnknown_083768B8[PARTY_LAYOUT_SINGLE][PARTY_SIZE].y;
+        gSprites[spriteId].x = sPartyMenuCursorCoords[PARTY_LAYOUT_SINGLE][PARTY_SIZE].x;
+        gSprites[spriteId].y = sPartyMenuCursorCoords[PARTY_LAYOUT_SINGLE][PARTY_SIZE].y;
 
-        sub_806BB9C(2);
+        DrawBattleTowerOkButton(2);
 
-        ePartyMenu2.unk261 = 2;
+        ePartyMenu2.backgroundRedrawState = 2;
         PlaySE(SE_SELECT);
     }
 }
 
-void sub_806C92C(u8 spriteId)
+void UpdatePartyMenuCursorColumnSelection(u8 spriteId)
 {
     u8 menuIndex1 = gSprites[spriteId].data[0];
     u8 menuIndex2 = gSprites[spriteId].data[1];
@@ -1420,55 +1420,55 @@ void sub_806C92C(u8 spriteId)
     gSprites[spriteId].data[1] = menuIndex2;
 }
 
-void sub_806C994(u8 taskId, u8 b)
+void SetPartyMenuCursorSelection(u8 taskId, u8 selection)
 {
-    u8 spriteId = sub_806CA00(taskId);
+    u8 spriteId = GetPartyMenuCursorSpriteId(taskId);
 
-    gSprites[spriteId].data[0] = b;
-    sub_806C92C(spriteId);
+    gSprites[spriteId].data[0] = selection;
+    UpdatePartyMenuCursorColumnSelection(spriteId);
 }
 
-void sub_806C9C4(u8 taskId, u8 spriteId)
+void CopyPartyMenuCursorPosition(u8 taskId, u8 destSpriteId)
 {
-    u8 spriteId2 = sub_806CA00(taskId);
+    u8 cursorSpriteId = GetPartyMenuCursorSpriteId(taskId);
 
-    gSprites[spriteId].x = gSprites[spriteId2].x;
-    gSprites[spriteId].y = gSprites[spriteId2].y;
-    gSprites[spriteId].data[0] = gSprites[spriteId2].data[0];
+    gSprites[destSpriteId].x = gSprites[cursorSpriteId].x;
+    gSprites[destSpriteId].y = gSprites[cursorSpriteId].y;
+    gSprites[destSpriteId].data[0] = gSprites[cursorSpriteId].data[0];
 }
 
-u8 sub_806CA00(u8 taskId)
+u8 GetPartyMenuCursorSpriteId(u8 taskId)
 {
     return gTasks[taskId].data[3] >> 8;
 }
 
-void sub_806CA18(u8 taskId, u8 b)
+void SetPartyMenuCursorSpriteId(u8 taskId, u8 spriteId)
 {
-    u8 var1 = gTasks[taskId].data[3];
-    gTasks[taskId].data[3] = var1 | (b << 8);
+    u8 savedLowByte = gTasks[taskId].data[3];
+    gTasks[taskId].data[3] = savedLowByte | (spriteId << 8);
 }
 
 u8 GetCursorSelectionMonId(u8 taskId)
 {
-    u8 spriteId = sub_806CA00(taskId);
+    u8 spriteId = GetPartyMenuCursorSpriteId(taskId);
     return gSprites[spriteId].data[0];
 }
 
 void SetupDefaultPartyMenuSwitchPokemon(u8 taskId)
 {
     gTasks[taskId].func = TaskDummy;
-    ePartyMenu.unk0 = taskId;
+    ePartyMenu.partyMenuTaskId = taskId;
 
     CreateTask(HandlePartyMenuSwitchPokemonInput, 0);
     ePartyMenu.slotId = CreateInvisibleSpriteWithCallback(SpriteCallbackDummy);
 
-    sub_806C9C4(taskId, ePartyMenu.slotId);
-    ePartyMenu.slotId2 = sub_806CA00(taskId);
+    CopyPartyMenuCursorPosition(taskId, ePartyMenu.slotId);
+    ePartyMenu.slotId2 = GetPartyMenuCursorSpriteId(taskId);
 
-    PrintPartyMenuPromptText(ePartyMenu2.pmUnk272, 0);
+    PrintPartyMenuPromptText(ePartyMenu2.pmTwoMonActionPromptTextId, 0);
 
-    sub_806BF24(&gUnknown_083769A8[gSprites[ePartyMenu.slotId].data[0] * 2], gSprites[ePartyMenu.slotId].data[0], 6, 0);
-    ePartyMenu2.unk261 = 2;
+    DrawPartyMenuMonBackgroundWithStatus(&gUnknown_083769A8[gSprites[ePartyMenu.slotId].data[0] * 2], gSprites[ePartyMenu.slotId].data[0], 6, 0);
+    ePartyMenu2.backgroundRedrawState = 2;
 }
 
 // Handles changing the the current mon selection when choosing mons to swap places.
@@ -1480,9 +1480,9 @@ void ChangePartyMenuSwitchPokemonSelection(u8 taskId, s16 menuDirectionPressed)
     ChangePartyMenuSelection(taskId, menuDirectionPressed);
 
     if (sprite1->data[0] != sprite2->data[0])
-        sub_806BF24(&gUnknown_083769A8[sprite1->data[0] * 2], sprite1->data[0], 6, 1);
+        DrawPartyMenuMonBackgroundWithStatus(&gUnknown_083769A8[sprite1->data[0] * 2], sprite1->data[0], 6, 1);
     else
-        sub_806BF24(&gUnknown_083769A8[sprite1->data[0] * 2], sprite1->data[0], 6, 0);
+        DrawPartyMenuMonBackgroundWithStatus(&gUnknown_083769A8[sprite1->data[0] * 2], sprite1->data[0], 6, 0);
 }
 
 void HandlePartyMenuSwitchPokemonInput(u8 taskId)
@@ -1490,23 +1490,23 @@ void HandlePartyMenuSwitchPokemonInput(u8 taskId)
     switch (gMain.newAndRepeatedKeys)
     {
     case DPAD_UP:
-        ChangePartyMenuSwitchPokemonSelection(ePartyMenu.unk0, MENU_DIR_UP);
+        ChangePartyMenuSwitchPokemonSelection(ePartyMenu.partyMenuTaskId, MENU_DIR_UP);
         break;
     case DPAD_DOWN:
-        ChangePartyMenuSwitchPokemonSelection(ePartyMenu.unk0, MENU_DIR_DOWN);
+        ChangePartyMenuSwitchPokemonSelection(ePartyMenu.partyMenuTaskId, MENU_DIR_DOWN);
         break;
     case DPAD_LEFT:
-        ChangePartyMenuSwitchPokemonSelection(ePartyMenu.unk0, MENU_DIR_LEFT);
+        ChangePartyMenuSwitchPokemonSelection(ePartyMenu.partyMenuTaskId, MENU_DIR_LEFT);
         break;
     case DPAD_RIGHT:
-        ChangePartyMenuSwitchPokemonSelection(ePartyMenu.unk0, MENU_DIR_RIGHT);
+        ChangePartyMenuSwitchPokemonSelection(ePartyMenu.partyMenuTaskId, MENU_DIR_RIGHT);
         break;
     }
 
     if (JOY_NEW(A_BUTTON))
     {
         PlaySE(SE_SELECT);
-        gTasks[taskId].func = ePartyMenu.unkC;
+        gTasks[taskId].func = ePartyMenu.twoMonActionCallback;
         gTasks[taskId].func(taskId);
     }
     else if (gMain.newKeys == B_BUTTON)
@@ -1521,15 +1521,15 @@ void FinishTwoMonAction(u8 taskId)
     DestroySprite(&gSprites[ePartyMenu.slotId]);
     PrintPartyMenuPromptText(PARTY_MSG_CHOOSE_MON, 0);
 
-    ePartyMenu2.unk261 = 2;
-    SwitchTaskToFollowupFunc(ePartyMenu.unk0);
+    ePartyMenu2.backgroundRedrawState = 2;
+    SwitchTaskToFollowupFunc(ePartyMenu.partyMenuTaskId);
     DestroyTask(taskId);
 }
 
 void FinishSwitchingPartyMons(u8 taskId)
 {
-    sub_806BF24(&gUnknown_083769A8[gSprites[ePartyMenu.slotId2].data[0] * 2], gSprites[ePartyMenu.slotId2].data[0], 3, 1);
-    sub_806BF24(&gUnknown_083769A8[gSprites[ePartyMenu.slotId].data[0] * 2], gSprites[ePartyMenu.slotId].data[0], 3, 0);
+    DrawPartyMenuMonBackgroundWithStatus(&gUnknown_083769A8[gSprites[ePartyMenu.slotId2].data[0] * 2], gSprites[ePartyMenu.slotId2].data[0], 3, 1);
+    DrawPartyMenuMonBackgroundWithStatus(&gUnknown_083769A8[gSprites[ePartyMenu.slotId].data[0] * 2], gSprites[ePartyMenu.slotId].data[0], 3, 0);
     FinishTwoMonAction(taskId);
 }
 
@@ -1539,9 +1539,9 @@ void RestoreTwoMonActionPalettes()
     u8 monIndex2 = gSprites[ePartyMenu.slotId2].data[0];
 
     if (monIndex1 <= (PARTY_SIZE - 1))
-        sub_806BF24(&gUnknown_083769A8[monIndex1 * 2], monIndex1, 3, 0);
+        DrawPartyMenuMonBackgroundWithStatus(&gUnknown_083769A8[monIndex1 * 2], monIndex1, 3, 0);
     if (monIndex2 <= (PARTY_SIZE - 1))
-        sub_806BF24(&gUnknown_083769A8[monIndex2 * 2], monIndex2, 3, 1);
+        DrawPartyMenuMonBackgroundWithStatus(&gUnknown_083769A8[monIndex2 * 2], monIndex2, 3, 1);
 }
 
 void CancelTwoMonAction(u8 taskId)
@@ -1561,55 +1561,55 @@ void SwitchSelectedMons(u8 taskId)
     }
     else
     {
-        u8 var1;
+        u8 firstSwitchIndex;
 
-        sub_806D5B8(monIndex1);
-        sub_806D5B8(monIndex2);
+        ClearPartyMenuMonText(monIndex1);
+        ClearPartyMenuMonText(monIndex2);
 
         if (monIndex1 > monIndex2)
         {
-            ePartyMenu.unk5 = monIndex2;
-            ePartyMenu.unk6 = monIndex1;
+            ePartyMenu.lowerMonIndex = monIndex2;
+            ePartyMenu.higherMonIndex = monIndex1;
         }
         else
         {
-            ePartyMenu.unk5 = monIndex1;
-            ePartyMenu.unk6 = monIndex2;
+            ePartyMenu.lowerMonIndex = monIndex1;
+            ePartyMenu.higherMonIndex = monIndex2;
         }
 
-        ePartyMenu.unk3 = GetMonIconSpriteId(ePartyMenu.unk0, ePartyMenu.unk5);
-        ePartyMenu.unk4 = GetMonIconSpriteId(ePartyMenu.unk0, ePartyMenu.unk6);
+        ePartyMenu.lowerMonIconSpriteId = GetMonIconSpriteId(ePartyMenu.partyMenuTaskId, ePartyMenu.lowerMonIndex);
+        ePartyMenu.higherMonIconSpriteId = GetMonIconSpriteId(ePartyMenu.partyMenuTaskId, ePartyMenu.higherMonIndex);
 
-        var1 = ePartyMenu.unk5;
-        if (!var1)
+        firstSwitchIndex = ePartyMenu.lowerMonIndex;
+        if (!firstSwitchIndex)
         {
-            gSprites[ePartyMenu.unk3].data[0] = -8;
-            gSprites[ePartyMenu.unk3].data[2] = -0xA8;
-            ePartyMenu.unk8 = var1;
-            ePartyMenu.unkA = 11;
+            gSprites[ePartyMenu.lowerMonIconSpriteId].data[0] = -8;
+            gSprites[ePartyMenu.lowerMonIconSpriteId].data[2] = -0xA8;
+            ePartyMenu.lowerMonBackgroundX = firstSwitchIndex;
+            ePartyMenu.higherMonBackgroundX = 11;
 
             gTasks[taskId].func = Task_SlideSelectedSlotsOffscreenMainAndWide;
-            ePartyMenu2.unk261 = 1;
+            ePartyMenu2.backgroundRedrawState = 1;
         }
         else
         {
-            gSprites[ePartyMenu.unk3].data[0] = 8;
-            gSprites[ePartyMenu.unk3].data[2] = 0xA8;
-            ePartyMenu.unk8 = 11;
-            ePartyMenu.unkA = 11;
+            gSprites[ePartyMenu.lowerMonIconSpriteId].data[0] = 8;
+            gSprites[ePartyMenu.lowerMonIconSpriteId].data[2] = 0xA8;
+            ePartyMenu.lowerMonBackgroundX = 11;
+            ePartyMenu.higherMonBackgroundX = 11;
 
             gTasks[taskId].func = Task_SlideSelectedSlotsOffscreenWide;
-            ePartyMenu2.unk261 = 1;
+            ePartyMenu2.backgroundRedrawState = 1;
         }
 
-        gSprites[ePartyMenu.unk3].callback = SpriteCB_sub_806D37C;
+        gSprites[ePartyMenu.lowerMonIconSpriteId].callback = SpriteCB_PartyMonIconSlide;
 
-        gSprites[ePartyMenu.unk4].data[0] = 8;
-        gSprites[ePartyMenu.unk4].data[2] = 0xA8;
-        gSprites[ePartyMenu.unk4].callback = SpriteCB_sub_806D37C;
+        gSprites[ePartyMenu.higherMonIconSpriteId].data[0] = 8;
+        gSprites[ePartyMenu.higherMonIconSpriteId].data[2] = 0xA8;
+        gSprites[ePartyMenu.higherMonIconSpriteId].callback = SpriteCB_PartyMonIconSlide;
 
-        gSprites[ePartyMenu.unk3].callback(&gSprites[ePartyMenu.unk3]);
-        gSprites[ePartyMenu.unk4].callback(&gSprites[ePartyMenu.unk4]);
+        gSprites[ePartyMenu.lowerMonIconSpriteId].callback(&gSprites[ePartyMenu.lowerMonIconSpriteId]);
+        gSprites[ePartyMenu.higherMonIconSpriteId].callback(&gSprites[ePartyMenu.higherMonIconSpriteId]);
     }
 }
 
@@ -1620,97 +1620,97 @@ void SwapValues_s16(s16 *a, s16 *b)
     *b = temp;
 }
 
-void sub_806CF04(void)
+void SwapPartyMenuMonIconPositions(void)
 {
-    SwapValues_s16(&gSprites[ePartyMenu.unk3].x, &gSprites[ePartyMenu.unk4].x);
-    SwapValues_s16(&gSprites[ePartyMenu.unk3].y, &gSprites[ePartyMenu.unk4].y);
-    SwapValues_s16(&gSprites[ePartyMenu.unk3].x2, &gSprites[ePartyMenu.unk4].x2);
-    SwapValues_s16(&gSprites[ePartyMenu.unk3].data[0], &gSprites[ePartyMenu.unk4].data[0]);
+    SwapValues_s16(&gSprites[ePartyMenu.lowerMonIconSpriteId].x, &gSprites[ePartyMenu.higherMonIconSpriteId].x);
+    SwapValues_s16(&gSprites[ePartyMenu.lowerMonIconSpriteId].y, &gSprites[ePartyMenu.higherMonIconSpriteId].y);
+    SwapValues_s16(&gSprites[ePartyMenu.lowerMonIconSpriteId].x2, &gSprites[ePartyMenu.higherMonIconSpriteId].x2);
+    SwapValues_s16(&gSprites[ePartyMenu.lowerMonIconSpriteId].data[0], &gSprites[ePartyMenu.higherMonIconSpriteId].data[0]);
 
-    gSprites[ePartyMenu.unk3].callback = SpriteCB_sub_806D37C;
-    gSprites[ePartyMenu.unk4].callback = SpriteCB_sub_806D37C;
+    gSprites[ePartyMenu.lowerMonIconSpriteId].callback = SpriteCB_PartyMonIconSlide;
+    gSprites[ePartyMenu.higherMonIconSpriteId].callback = SpriteCB_PartyMonIconSlide;
 }
 
-void sub_806CFA0(u8 taskId, u8 b)
+void AnimatePartyMenuLeftColumnSwitchBackgrounds(u8 unusedTaskId, u8 slideOnscreen)
 {
-    u8 var1 = ((ePartyMenu.unk6 - 1) * 3) + 1;
+    u8 higherMonBackgroundY = ((ePartyMenu.higherMonIndex - 1) * 3) + 1;
 
-    sub_806BA34(ePartyMenu.unk8, 3);
-    sub_806BB3C(ePartyMenu.unkA, var1);
+    ClearPartyMenuSmallMonBackground(ePartyMenu.lowerMonBackgroundX, 3);
+    ClearPartyMenuLargeMonBackground(ePartyMenu.higherMonBackgroundX, higherMonBackgroundY);
 
-    if (!b)
+    if (!slideOnscreen)
     {
-        ePartyMenu.unk8--;
-        ePartyMenu.unkA++;
+        ePartyMenu.lowerMonBackgroundX--;
+        ePartyMenu.higherMonBackgroundX++;
     }
     else
     {
-        ePartyMenu.unk8++;
-        ePartyMenu.unkA--;
+        ePartyMenu.lowerMonBackgroundX++;
+        ePartyMenu.higherMonBackgroundX--;
     }
 
-    sub_806B9A4(ePartyMenu.unk8, 3, 10);
-    sub_806BA94(ePartyMenu.unkA, var1, 0, 10);
+    DrawPartyMenuSmallMonBackground(ePartyMenu.lowerMonBackgroundX, 3, 10);
+    DrawPartyMenuLargeMonBackground(ePartyMenu.higherMonBackgroundX, higherMonBackgroundY, 0, 10);
 }
 
 void Task_SlideSelectedSlotsOffscreenMainAndWide(u8 taskId)
 {
-    sub_806CFA0(taskId, 0);
+    AnimatePartyMenuLeftColumnSwitchBackgrounds(taskId, 0);
 
-    if (ePartyMenu.unk8 < -13 && ePartyMenu.unkA > 32)
+    if (ePartyMenu.lowerMonBackgroundX < -13 && ePartyMenu.higherMonBackgroundX > 32)
     {
-        sub_806CF04();
+        SwapPartyMenuMonIconPositions();
         gTasks[taskId].func = Task_SlideSelectedSlotsOnscreenMainAndWide;
     }
 }
 
 void Task_SlideSelectedSlotsOnscreenMainAndWide(u8 taskId)
 {
-    sub_806CFA0(taskId, 1);
+    AnimatePartyMenuLeftColumnSwitchBackgrounds(taskId, 1);
 
-    if (ePartyMenu.unk8 == 0 && ePartyMenu.unkA == 11)
+    if (ePartyMenu.lowerMonBackgroundX == 0 && ePartyMenu.higherMonBackgroundX == 11)
         gTasks[taskId].func = Task_SwitchPartyMon;
 }
 
-void sub_806D098(u8 a, u8 b)
+void AnimatePartyMenuRightColumnSwitchBackgrounds(u8 unusedTaskId, u8 slideOnscreen)
 {
-    u8 var1 = ((ePartyMenu.unk5 - 1) * 3) + 1;
-    u8 var2 = ((ePartyMenu.unk6 - 1) * 3) + 1;
+    u8 lowerMonBackgroundY = ((ePartyMenu.lowerMonIndex - 1) * 3) + 1;
+    u8 higherMonBackgroundY = ((ePartyMenu.higherMonIndex - 1) * 3) + 1;
 
-    sub_806BB3C(ePartyMenu.unk8, var1);
-    sub_806BB3C(ePartyMenu.unkA, var2);
+    ClearPartyMenuLargeMonBackground(ePartyMenu.lowerMonBackgroundX, lowerMonBackgroundY);
+    ClearPartyMenuLargeMonBackground(ePartyMenu.higherMonBackgroundX, higherMonBackgroundY);
 
-    if (!b)
+    if (!slideOnscreen)
     {
-        ePartyMenu.unk8++;
-        ePartyMenu.unkA++;
+        ePartyMenu.lowerMonBackgroundX++;
+        ePartyMenu.higherMonBackgroundX++;
     }
     else
     {
-        ePartyMenu.unk8--;
-        ePartyMenu.unkA--;
+        ePartyMenu.lowerMonBackgroundX--;
+        ePartyMenu.higherMonBackgroundX--;
     }
 
-    sub_806BA94(ePartyMenu.unk8, var1, 0, 10);
-    sub_806BA94(ePartyMenu.unkA, var2, 0, 10);
+    DrawPartyMenuLargeMonBackground(ePartyMenu.lowerMonBackgroundX, lowerMonBackgroundY, 0, 10);
+    DrawPartyMenuLargeMonBackground(ePartyMenu.higherMonBackgroundX, higherMonBackgroundY, 0, 10);
 }
 
 void Task_SlideSelectedSlotsOffscreenWide(u8 taskId)
 {
-    sub_806D098(taskId, 0);
+    AnimatePartyMenuRightColumnSwitchBackgrounds(taskId, 0);
 
-    if (ePartyMenu.unk8 > 32 && ePartyMenu.unkA > 32)
+    if (ePartyMenu.lowerMonBackgroundX > 32 && ePartyMenu.higherMonBackgroundX > 32)
     {
-        sub_806CF04();
+        SwapPartyMenuMonIconPositions();
         gTasks[taskId].func = Task_SlideSelectedSlotsOnscreenWide;
     }
 }
 
 void Task_SlideSelectedSlotsOnscreenWide(u8 taskId)
 {
-    sub_806D098(taskId, 1);
+    AnimatePartyMenuRightColumnSwitchBackgrounds(taskId, 1);
 
-    if (ePartyMenu.unk8 == 11 && ePartyMenu.unkA == 11)
+    if (ePartyMenu.lowerMonBackgroundX == 11 && ePartyMenu.higherMonBackgroundX == 11)
         gTasks[taskId].func = Task_SwitchPartyMon;
 }
 
@@ -1718,41 +1718,41 @@ void Task_SwitchPartyMon(u8 taskId)
 {
     u8 spriteId;
 
-    SetMonIconSpriteId(ePartyMenu.unk0, ePartyMenu.unk5, ePartyMenu.unk4);
-    SetMonIconSpriteId(ePartyMenu.unk0, ePartyMenu.unk6, ePartyMenu.unk3);
+    SetMonIconSpriteId(ePartyMenu.partyMenuTaskId, ePartyMenu.lowerMonIndex, ePartyMenu.higherMonIconSpriteId);
+    SetMonIconSpriteId(ePartyMenu.partyMenuTaskId, ePartyMenu.higherMonIndex, ePartyMenu.lowerMonIconSpriteId);
 
-    gSprites[ePartyMenu.unk3].x = gUnknown_08376678[IsDoubleBattle()][ePartyMenu.unk6].x;
-    gSprites[ePartyMenu.unk3].y = gUnknown_08376678[IsDoubleBattle()][ePartyMenu.unk6].y;
-    gSprites[ePartyMenu.unk3].x2 = 0;
-    gSprites[ePartyMenu.unk3].y2 = 0;
-    gSprites[ePartyMenu.unk3].callback = SpriteCB_UpdatePartyMonIcon;
+    gSprites[ePartyMenu.lowerMonIconSpriteId].x = sPartyMenuMonIconCoords[IsDoubleBattle()][ePartyMenu.higherMonIndex].x;
+    gSprites[ePartyMenu.lowerMonIconSpriteId].y = sPartyMenuMonIconCoords[IsDoubleBattle()][ePartyMenu.higherMonIndex].y;
+    gSprites[ePartyMenu.lowerMonIconSpriteId].x2 = 0;
+    gSprites[ePartyMenu.lowerMonIconSpriteId].y2 = 0;
+    gSprites[ePartyMenu.lowerMonIconSpriteId].callback = SpriteCB_UpdatePartyMonIcon;
 
-    gSprites[ePartyMenu.unk4].x = gUnknown_08376678[IsDoubleBattle()][ePartyMenu.unk5].x;
-    gSprites[ePartyMenu.unk4].y = gUnknown_08376678[IsDoubleBattle()][ePartyMenu.unk5].y;
-    gSprites[ePartyMenu.unk4].x2 = 0;
-    gSprites[ePartyMenu.unk4].y2 = 0;
-    gSprites[ePartyMenu.unk4].callback = SpriteCB_UpdatePartyMonIcon;
+    gSprites[ePartyMenu.higherMonIconSpriteId].x = sPartyMenuMonIconCoords[IsDoubleBattle()][ePartyMenu.lowerMonIndex].x;
+    gSprites[ePartyMenu.higherMonIconSpriteId].y = sPartyMenuMonIconCoords[IsDoubleBattle()][ePartyMenu.lowerMonIndex].y;
+    gSprites[ePartyMenu.higherMonIconSpriteId].x2 = 0;
+    gSprites[ePartyMenu.higherMonIconSpriteId].y2 = 0;
+    gSprites[ePartyMenu.higherMonIconSpriteId].callback = SpriteCB_UpdatePartyMonIcon;
 
-    spriteId = GetMonIconSpriteId(ePartyMenu.unk0, gSprites[ePartyMenu.slotId2].data[0]);
+    spriteId = GetMonIconSpriteId(ePartyMenu.partyMenuTaskId, gSprites[ePartyMenu.slotId2].data[0]);
     gSprites[spriteId].callback = SpriteCB_BouncePartyMonIcon;
 
-    SwapPartyPokemon(&gPlayerParty[ePartyMenu.unk5], &gPlayerParty[ePartyMenu.unk6]);
+    SwapPartyPokemon(&gPlayerParty[ePartyMenu.lowerMonIndex], &gPlayerParty[ePartyMenu.higherMonIndex]);
 
-    PartyMenuPrintMonLevelOrStatus(ePartyMenu.unk5, &gPlayerParty[ePartyMenu.unk5]);
-    TryPrintPartyMenuMonNickname(ePartyMenu.unk5, &gPlayerParty[ePartyMenu.unk5]);
-    PartyMenuTryPrintHP(ePartyMenu.unk5, &gPlayerParty[ePartyMenu.unk5]);
-    nullsub_12(ePartyMenu.unk5, &gPlayerParty[ePartyMenu.unk5]);
+    PartyMenuPrintMonLevelOrStatus(ePartyMenu.lowerMonIndex, &gPlayerParty[ePartyMenu.lowerMonIndex]);
+    TryPrintPartyMenuMonNickname(ePartyMenu.lowerMonIndex, &gPlayerParty[ePartyMenu.lowerMonIndex]);
+    PartyMenuTryPrintHP(ePartyMenu.lowerMonIndex, &gPlayerParty[ePartyMenu.lowerMonIndex]);
+    nullsub_12(ePartyMenu.lowerMonIndex, &gPlayerParty[ePartyMenu.lowerMonIndex]);
 
-    PartyMenuPrintMonLevelOrStatus(ePartyMenu.unk6, &gPlayerParty[ePartyMenu.unk6]);
-    TryPrintPartyMenuMonNickname(ePartyMenu.unk6, &gPlayerParty[ePartyMenu.unk6]);
-    PartyMenuTryPrintHP(ePartyMenu.unk6, &gPlayerParty[ePartyMenu.unk6]);
-    nullsub_12(ePartyMenu.unk6, &gPlayerParty[ePartyMenu.unk6]);
+    PartyMenuPrintMonLevelOrStatus(ePartyMenu.higherMonIndex, &gPlayerParty[ePartyMenu.higherMonIndex]);
+    TryPrintPartyMenuMonNickname(ePartyMenu.higherMonIndex, &gPlayerParty[ePartyMenu.higherMonIndex]);
+    PartyMenuTryPrintHP(ePartyMenu.higherMonIndex, &gPlayerParty[ePartyMenu.higherMonIndex]);
+    nullsub_12(ePartyMenu.higherMonIndex, &gPlayerParty[ePartyMenu.higherMonIndex]);
 
     PartyMenuDrawHPBars();
     FinishSwitchingPartyMons(taskId);
 }
 
-void SpriteCB_sub_806D37C(struct Sprite *sprite)
+void SpriteCB_PartyMonIconSlide(struct Sprite *sprite)
 {
     UpdateMonIconFrame(sprite);
 
@@ -1768,52 +1768,52 @@ void SpriteCB_sub_806D37C(struct Sprite *sprite)
     }
 }
 
-void sub_806D3B4(u8 taskId, u16 species1, u16 species2)
+void UpdateLinkMultiBattlePartnerPartyBackgrounds(u8 taskId, u16 species1, u16 species2)
 {
-    const u8 *var1 = gUnknown_083769C0;
+    const u8 *coords = gUnknown_083769C0;
 
-    sub_806BA34(var1[2] + gTasks[taskId].data[0], var1[3]);
-    sub_806BB3C(var1[8] + gTasks[taskId].data[0], var1[9]);
-    sub_806BB3C(var1[10] + gTasks[taskId].data[0], var1[11]);
+    ClearPartyMenuSmallMonBackground(coords[2] + gTasks[taskId].data[0], coords[3]);
+    ClearPartyMenuLargeMonBackground(coords[8] + gTasks[taskId].data[0], coords[9]);
+    ClearPartyMenuLargeMonBackground(coords[10] + gTasks[taskId].data[0], coords[11]);
 
     gTasks[taskId].data[0]--;
 
-    sub_806B9A4(var1[2] + gTasks[taskId].data[0], var1[3], 4);
+    DrawPartyMenuSmallMonBackground(coords[2] + gTasks[taskId].data[0], coords[3], 4);
 
     if (species1)
-        sub_806BA94(var1[8] + gTasks[taskId].data[0], var1[9], 0, 4);
+        DrawPartyMenuLargeMonBackground(coords[8] + gTasks[taskId].data[0], coords[9], 0, 4);
     else
-        sub_806BA94(var1[8] + gTasks[taskId].data[0], var1[9], 1, 4);
+        DrawPartyMenuLargeMonBackground(coords[8] + gTasks[taskId].data[0], coords[9], 1, 4);
 
     if (species2)
-        sub_806BA94(var1[10] + gTasks[taskId].data[0], var1[11], 0, 4);
+        DrawPartyMenuLargeMonBackground(coords[10] + gTasks[taskId].data[0], coords[11], 0, 4);
     else
-        sub_806BA94(var1[10] + gTasks[taskId].data[0], var1[11], 1, 4);
+        DrawPartyMenuLargeMonBackground(coords[10] + gTasks[taskId].data[0], coords[11], 1, 4);
 }
 
-void sub_806D4AC(u8 taskId, u16 species, u8 c)
+void StartLinkMultiBattlePartnerMonIconSlide(u8 taskId, u16 species, u8 partnerMonIndex)
 {
     if (species)
     {
-        u8 monIndex = c + 3;
+        u8 monIndex = partnerMonIndex + 3;
         u8 spriteId = GetMonIconSpriteId(taskId, monIndex);
 
         gSprites[spriteId].data[0] = -8;
         gSprites[spriteId].data[2] = gTasks[taskId].data[0] * -8;
-        gSprites[spriteId].callback = SpriteCB_sub_806D37C;
+        gSprites[spriteId].callback = SpriteCB_PartyMonIconSlide;
     }
 }
 
-void sub_806D50C(u8 taskId, u8 monIndex)
+void OffsetLinkMultiBattlePartnerMonIcon(u8 taskId, u8 monIndex)
 {
     gSprites[GetMonIconSpriteId(taskId, monIndex)].x += 0xF0;
 }
 
-void PrintPartyMenuPromptText(u8 textId, u8 b)
+void PrintPartyMenuPromptText(u8 textId, u8 frameWidthId)
 {
     if (textId != PARTY_MSG_NONE)
     {
-        switch (b)
+        switch (frameWidthId)
         {
         case 0:
             Menu_DrawStdWindowFrame(0, 16, 23, DISPLAY_TILE_HEIGHT - 1);
@@ -1838,60 +1838,60 @@ void PartyMenuEraseMsgBoxAndFrame(void)
     Menu_EraseWindowRect(0, 16, DISPLAY_TILE_WIDTH - 1, DISPLAY_TILE_HEIGHT - 1);
 }
 
-void sub_806D5B8(u8 monIndex)
+void ClearPartyMenuMonText(u8 monIndex)
 {
-    u8 left = gUnknown_08376948[IsDoubleBattle()][monIndex].left;
-    u8 top = gUnknown_08376948[IsDoubleBattle()][monIndex].top;
-    u8 right = gUnknown_08376948[IsDoubleBattle()][monIndex].right;
-    u8 bottom = gUnknown_08376948[IsDoubleBattle()][monIndex].bottom;
+    u8 left = sPartyMenuMonTextWindowCoords[IsDoubleBattle()][monIndex].left;
+    u8 top = sPartyMenuMonTextWindowCoords[IsDoubleBattle()][monIndex].top;
+    u8 right = sPartyMenuMonTextWindowCoords[IsDoubleBattle()][monIndex].right;
+    u8 bottom = sPartyMenuMonTextWindowCoords[IsDoubleBattle()][monIndex].bottom;
 
     Text_EraseWindowRect(&gWindowTemplate_Contest_MoveDescription, left, top, right, bottom);
 
     CpuFastFill(0, OBJ_VRAM1 + monIndex * (32 * TILE_SIZE_4BPP), (32 * TILE_SIZE_4BPP));
 }
 
-void sub_806D668(u8 monIndex)
+void ClearPartyMonDescriptorStatus(u8 monIndex)
 {
-    u8 left = gUnknown_08376978[IsDoubleBattle()][monIndex].left;
-    u8 top = gUnknown_08376978[IsDoubleBattle()][monIndex].top;
-    u8 right = gUnknown_08376978[IsDoubleBattle()][monIndex].right;
-    u8 bottom = gUnknown_08376978[IsDoubleBattle()][monIndex].bottom;
+    u8 left = sPartyMenuDescriptorStatusWindowCoords[IsDoubleBattle()][monIndex].left;
+    u8 top = sPartyMenuDescriptorStatusWindowCoords[IsDoubleBattle()][monIndex].top;
+    u8 right = sPartyMenuDescriptorStatusWindowCoords[IsDoubleBattle()][monIndex].right;
+    u8 bottom = sPartyMenuDescriptorStatusWindowCoords[IsDoubleBattle()][monIndex].bottom;
 
     Text_EraseWindowRect(&gWindowTemplate_Contest_MoveDescription, left, top, right, bottom);
 
     CpuFastFill(0, OBJ_VRAM1 + (24 * TILE_SIZE_4BPP) + monIndex * (32 * TILE_SIZE_4BPP), (8 * TILE_SIZE_4BPP));
 }
 
-bool8 LoadPartyMenuGraphics(u8 a)
+bool8 LoadPartyMenuGraphics(u8 loadStep)
 {
     u16 palette = RGB_WHITE;
     bool8 retVal = FALSE;
 
-    if (a < 2)
+    if (loadStep < 2)
         LZDecompressVram((const u32 *)gPartyMenuMisc_Gfx, (void *)BG_VRAM);
 
-    if (a == 2 || a == 0)
+    if (loadStep == 2 || loadStep == 0)
         LZDecompressVram((const u32 *)gPartyMenuMisc_Tilemap, (void *)(BG_VRAM + 7 * BG_SCREEN_SIZE));
 
-    if (a == 3 || a == 0)
+    if (loadStep == 3 || loadStep == 0)
         LoadCompressedPalette(gPartyMenuMisc_Pal, BG_PLTT_ID(0), 11 * PLTT_SIZE_4BPP);
 
-    if (a == 4 || a == 0)
+    if (loadStep == 4 || loadStep == 0)
     {
         LoadPalette(&palette, BG_PLTT_ID(0), sizeof(palette));
         LoadPalette(gFontDefaultPalette, BG_PLTT_ID(15), PLTT_SIZE_4BPP);
     }
 
-    if (a == 5 || a == 0)
+    if (loadStep == 5 || loadStep == 0)
         LZDecompressVram((const u32 *)gPartyMenuHpBar_Gfx, (void *)(BG_VRAM + 0x6000));
 
-    if (a == 6 || a == 0)
+    if (loadStep == 6 || loadStep == 0)
         LZDecompressVram((const u32 *)gPartyMenuOrderText_Gfx, (void *)(BG_VRAM + 0x6180));
 
-    if (a == 7 || a == 0)
+    if (loadStep == 7 || loadStep == 0)
         LZDecompressVram(gStatusGfx_Icons, (void *)(BG_VRAM + 0x7180));
 
-    if (a == 8 || a == 0)
+    if (loadStep == 8 || loadStep == 0)
     {
         LoadCompressedPalette(gStatusPal_Icons, BG_PLTT_ID(11), PLTT_SIZE_4BPP);
         retVal = TRUE;
@@ -1930,8 +1930,8 @@ static void UpdatePartyMonHPBar(u8 spriteId, struct Pokemon *mon)
 
 void CreatePartyMenuMonIcon(u8 taskId, u8 monIndex, u8 menuType, struct Pokemon *pokemon)
 {
-    u8 x = gUnknown_08376678[menuType][monIndex].x;
-    u8 y = gUnknown_08376678[menuType][monIndex].y;
+    u8 x = sPartyMenuMonIconCoords[menuType][monIndex].x;
+    u8 y = sPartyMenuMonIconCoords[menuType][monIndex].y;
 
     u16 species2 = GetMonData(pokemon, MON_DATA_SPECIES_OR_EGG);
     u32 personality = GetMonData(pokemon, MON_DATA_PERSONALITY);
@@ -1952,7 +1952,7 @@ void TryCreatePartyMenuMonIcon(u8 taskId, u8 monIndex, struct Pokemon *pokemon)
     }
 }
 
-void unref_sub_806D964(u8 taskId)
+void CreatePartyMenuMonIcons(u8 taskId)
 {
     u8 i;
 
@@ -1962,8 +1962,8 @@ void unref_sub_806D964(u8 taskId)
 
 void CreateMonIcon_LinkMultiBattle(u8 taskId, u8 monIndex, u8 menuType, struct MultiPartnerMenuPokemon *pokemon)
 {
-    u8 x = gUnknown_08376678[menuType][monIndex].x;
-    u8 y = gUnknown_08376678[menuType][monIndex].y;
+    u8 x = sPartyMenuMonIconCoords[menuType][monIndex].x;
+    u8 y = sPartyMenuMonIconCoords[menuType][monIndex].y;
 
     u8 spriteId = CreateMonIcon(pokemon->species, SpriteCB_MonIcon, x, y, 5, pokemon->personality);
     SetMonIconSpriteId(taskId, monIndex, spriteId);
@@ -2067,7 +2067,7 @@ void DrawHeldItemIconsForTrade(u8 *partyCounts, u8 *partySpriteIds, u8 whichPart
     }
 }
 
-void CreateHeldItemIcons_806DC34(u8 taskId)
+void CreatePartyMenuHeldItemSprites(u8 taskId)
 {
     u8 i;
     u8 monIconSpriteId;
@@ -2091,18 +2091,18 @@ void CreateHeldItemIcons_806DC34(u8 taskId)
     }
 }
 
-void CreateHeldItemIcon_806DCD4(u8 taskId, u8 monIndex, u16 item)
+void CreatePartyMonHeldItemSprite(u8 taskId, u8 monIndex, u16 item)
 {
     u8 monIconSpriteId;
     u8 heldItemSpriteId;
-    struct Sprite * r1;
+    struct Sprite * sprites;
     struct Sprite * heldItemSprite;
 
     monIconSpriteId = GetMonIconSpriteId(taskId, monIndex);
     heldItemSpriteId = CreateSprite(&sSpriteTemplate_HeldItem, 0xFA, 0xAA, 4);
 
-    r1 = gSprites;
-    heldItemSprite = r1 + heldItemSpriteId;
+    sprites = gSprites;
+    heldItemSprite = sprites + heldItemSpriteId;
     heldItemSprite->x2 = 4;
     heldItemSprite->y2 = 10;
     heldItemSprite->data[7] = monIconSpriteId;
@@ -2228,18 +2228,18 @@ void SetHeldItemIconVisibility(u8 taskId, u8 monIndex)
     }
 }
 
-void PartyMenuDoPrintMonNickname(u8 monIndex, int b, const u8 *nameBuffer)
+void PartyMenuDoPrintMonNickname(u8 monIndex, int unusedMenuLayout, const u8 *nameBuffer)
 {
     CpuFastFill(0, gTileBufferPtr, (32 * TILE_SIZE_4BPP));
     Text_RenderToTileBuffer((struct WindowTemplate *)&gPartyMenuMonDataWindowTemplate, gTileBufferPtr, nameBuffer);
     CpuFastCopy(gTileBufferPtr, OBJ_VRAM1 + (monIndex * (32 * TILE_SIZE_4BPP)), (16 * TILE_SIZE_4BPP));
 }
 
-void PrintPartyMenuMonNickname(u8 monIndex, u8 b, struct Pokemon *pokemon)
+void PrintPartyMenuMonNickname(u8 monIndex, u8 menuLayout, struct Pokemon *pokemon)
 {
     u8 nameBuffer[12];
     GetMonNickname(pokemon, nameBuffer);
-    PartyMenuDoPrintMonNickname(monIndex, b, nameBuffer);
+    PartyMenuDoPrintMonNickname(monIndex, menuLayout, nameBuffer);
 }
 
 void TryPrintPartyMenuMonNickname(u8 monIndex, struct Pokemon *pokemon)
@@ -2270,13 +2270,13 @@ u8 *GetMonNickname(struct Pokemon *mon, u8 *dest)
 void PartyMenuPutStatusTilemap(u8 monIndex, u8 menuLayout, u8 status)
 {
     u8 i;
-    u8 x = gUnknown_08376738[menuLayout][monIndex].x - 1;
-    u8 y = gUnknown_08376738[menuLayout][monIndex].y + 1;
+    u8 x = sPartyMenuMonTextTileCoords[menuLayout][monIndex].x - 1;
+    u8 y = sPartyMenuMonTextTileCoords[menuLayout][monIndex].y + 1;
     u16 *vramPtr = (u16*)(VRAM + 0xF000) + (x + y * 32);
-    u8 var1 = status * 4;
+    u8 statusTileOffset = status * 4;
 
     for (i = 0; i < 4; i++)
-        vramPtr[i] = (0x18C + var1 + i) | -0x5000;
+        vramPtr[i] = (0x18C + statusTileOffset + i) | -0x5000;
 }
 
 static void PartyMenuClearLevelStatusTilemap(u8 monIndex)
@@ -2292,25 +2292,25 @@ static void PartyMenuClearLevelStatusTilemap(u8 monIndex)
     else
         menuLayout = IsDoubleBattle();
 
-    x = gUnknown_08376738[menuLayout][monIndex].x - 1;
-    y = gUnknown_08376738[menuLayout][monIndex].y + 1;
+    x = sPartyMenuMonTextTileCoords[menuLayout][monIndex].x - 1;
+    y = sPartyMenuMonTextTileCoords[menuLayout][monIndex].y + 1;
 
     vramPtr = (u16*)(VRAM + 0xF000) + (x + y * 32);
     for (i = 0; i < 4; i++)
         vramPtr[i] = 0;
 }
 
-static void PartyMenuWriteTilemap(u8 a, u8 x, u8 y)
+static void PartyMenuWriteTilemap(u8 tileOffset, u8 x, u8 y)
 {
     u16 *vramPtr = (u16*)(VRAM + 0xF000) + (x + y * 32);
-    *vramPtr = a + 0x10C;
+    *vramPtr = tileOffset + 0x10C;
 }
 
 void PartyMenuDoPrintLevel(u8 monIndex, u8 menuLayout, u8 level)
 {
     u8 *stringVar;
-    u8 x = gUnknown_08376738[menuLayout][monIndex].x;
-    u8 y = gUnknown_08376738[menuLayout][monIndex].y;
+    u8 x = sPartyMenuMonTextTileCoords[menuLayout][monIndex].x;
+    u8 y = sPartyMenuMonTextTileCoords[menuLayout][monIndex].y;
 
     PartyMenuWriteTilemap(0x40, x - 1, y + 1);
 
@@ -2365,8 +2365,8 @@ void PartyMenuDoPrintGenderIcon(u16 species, u8 gender, u8 menuLayout, u8 monInd
 {
     if (!ShouldHideGenderIcon(species, nickname))
     {
-        u8 x = gUnknown_08376738[menuLayout][monIndex].x + 3;
-        u8 y = gUnknown_08376738[menuLayout][monIndex].y + 1;
+        u8 x = sPartyMenuMonTextTileCoords[menuLayout][monIndex].x + 3;
+        u8 y = sPartyMenuMonTextTileCoords[menuLayout][monIndex].y + 1;
 
         switch (gender)
         {
@@ -2391,7 +2391,7 @@ void PartyMenuPrintGenderIcon(u8 monIndex, u8 menuLayout, struct Pokemon *pokemo
     PartyMenuDoPrintGenderIcon(species2, gender, menuLayout, monIndex, gStringVar1);
 }
 
-void PartyMenuDoPrintHP(u8 monIndex, u8 b, u16 currentHP, u16 maxHP)
+void PartyMenuDoPrintHP(u8 monIndex, u8 unusedMenuLayout, u16 currentHP, u16 maxHP)
 {
     register u8 *stringVar1 asm("r2") = gStringVar1;
     register u8 *textPtr asm("r2") = AlignInt1InMenuWindow(stringVar1, currentHP, 15, 1);
@@ -2403,12 +2403,12 @@ void PartyMenuDoPrintHP(u8 monIndex, u8 b, u16 currentHP, u16 maxHP)
     CpuFastCopy(gTileBufferPtr + (8 * TILE_SIZE_4BPP), OBJ_VRAM1 + (24 * TILE_SIZE_4BPP) + (monIndex * (32 * TILE_SIZE_4BPP)), (8 * TILE_SIZE_4BPP));
 }
 
-void PartyMenuPrintHP(u8 monIndex, u8 b, struct Pokemon *pokemon)
+void PartyMenuPrintHP(u8 monIndex, u8 menuLayout, struct Pokemon *pokemon)
 {
     u16 currentHP = GetMonData(pokemon, MON_DATA_HP);
     u16 maxHP = GetMonData(pokemon, MON_DATA_MAX_HP);
 
-    PartyMenuDoPrintHP(monIndex, b, currentHP, maxHP);
+    PartyMenuDoPrintHP(monIndex, menuLayout, currentHP, maxHP);
 }
 
 void PartyMenuTryPrintHP(u8 monIndex, struct Pokemon *pokemon)
@@ -2455,7 +2455,7 @@ void PartyMenuDoDrawHPBar(u8 monIndex, u8 menuLayout, u16 currentHP, u16 maxHP)
 
     battleInterface.baseTileNum = 0x100;
 
-    vramPtr = gUnknown_08376858[menuLayout][monIndex];
+    vramPtr = sPartyMenuHpBarTilemapPtrs[menuLayout][monIndex];
     UpdatePartyMenuHpBar(&battleInterface, &var, vramPtr, 0);
 
     vramPtr -= 2;
@@ -2566,12 +2566,12 @@ static void Task_PrintAndWaitForText(u8 taskId)
 
 #undef tKeepOpen
 
-void sub_806E8D0(u8 taskId, u16 b, TaskFunc c)
+void SetPartyMenuItemUseContext(u8 taskId, u16 itemId, TaskFunc callback)
 {
-    gPartyMenu.unk10 = c;
-    gPartyMenu.unk4 = taskId;
+    gPartyMenu.followupCallback = callback;
+    gPartyMenu.menuTaskId = taskId;
     gPartyMenu.primarySelectedMonIndex = GetCursorSelectionMonId(taskId);
-    gPartyMenu.secondarySelectedIndex = b;
+    gPartyMenu.secondarySelectedIndex = itemId;
     gPartyMenu.pokemon = &gPlayerParty[gPartyMenu.primarySelectedMonIndex];
 }
 
@@ -2596,12 +2596,12 @@ bool8 PartyMenuUpdateMonHeldItem(struct Pokemon *mon, u16 item)
     return FALSE;
 }
 
-void PartyMenuTryGiveMonHeldItem(u8 taskId, u16 newItem, TaskFunc c)
+void PartyMenuTryGiveMonHeldItem(u8 taskId, u16 newItem, TaskFunc returnTask)
 {
     u16 currentItem;
 
     gTasks[taskId].func = TaskDummy;
-    sub_806E8D0(taskId, newItem, c);
+    SetPartyMenuItemUseContext(taskId, newItem, returnTask);
     currentItem = GetMonData(gPartyMenu.pokemon, MON_DATA_HELD_ITEM);
     gUnknown_0202E8F4 = 0;
     gPartyMenuItemId = 0;
@@ -2629,7 +2629,7 @@ void PartyMenuTryGiveMonHeldItem(u8 taskId, u16 newItem, TaskFunc c)
         RemoveBagItem(newItem, 1);
         if (ItemIsMail(newItem))
         {
-            gTasks[taskId].func = c;
+            gTasks[taskId].func = returnTask;
         }
         else
         {
@@ -2643,8 +2643,8 @@ void Task_UpdateHeldItemSpriteAndResumeParent(u8 taskId)
 {
     if (gPartyMenuMessage_IsPrinting == FALSE)
     {
-        SetHeldItemIconVisibility(gPartyMenu.unk4, gPartyMenu.primarySelectedMonIndex);
-        gTasks[gPartyMenu.unk4].func = gPartyMenu.unk10;
+        SetHeldItemIconVisibility(gPartyMenu.menuTaskId, gPartyMenu.primarySelectedMonIndex);
+        gTasks[gPartyMenu.menuTaskId].func = gPartyMenu.followupCallback;
         DestroyTask(taskId);
     }
 }
@@ -2700,9 +2700,9 @@ void Task_SwitchItemsYesNo(u8 taskId)
     }
 }
 
-void DisplayGiveHeldItemMessage(u8 a, u16 item, bool8 keepOpen)
+void DisplayGiveHeldItemMessage(u8 monIndex, u16 item, bool8 keepOpen)
 {
-    GetMonNickname(&gPlayerParty[a], gStringVar1);
+    GetMonNickname(&gPlayerParty[monIndex], gStringVar1);
     CopyItemName(item, gStringVar2);
     StringExpandPlaceholders(gStringVar4, gText_PkmnWasGivenItem);
     DisplayPartyMenuMessage(gStringVar4, keepOpen);
@@ -2710,16 +2710,16 @@ void DisplayGiveHeldItemMessage(u8 a, u16 item, bool8 keepOpen)
 
 void PartyMenuTryGiveMonMail(u8 taskId, TaskFunc func)
 {
-    u32 var1;
+    u32 mailboxCursorSlot;
     u16 currentItem;
     struct Mail *mail;
 
     gTasks[taskId].func = TaskDummy;
-    sub_806E8D0(taskId, 0, func);
+    SetPartyMenuItemUseContext(taskId, 0, func);
     currentItem = GetMonData(gPartyMenu.pokemon, MON_DATA_HELD_ITEM);
     gUnknown_0202E8F4 = 0;
-    var1 = eMailboxInfo.cursorPos + 6;
-    mail = &gSaveBlock1.mail[var1 + eMailboxInfo.itemsAbove];
+    mailboxCursorSlot = eMailboxInfo.cursorPos + 6;
+    mail = &gSaveBlock1.mail[mailboxCursorSlot + eMailboxInfo.itemsAbove];
 
     if (currentItem != ITEM_NONE)
     {
@@ -2740,7 +2740,7 @@ void PartyMenuTryTakeMonHeldItem(u8 taskId, TaskFunc func)
     u16 currentItem;
 
     gTasks[taskId].func = TaskDummy;
-    sub_806E8D0(taskId, 0, func);
+    SetPartyMenuItemUseContext(taskId, 0, func);
     currentItem = GetMonData(gPartyMenu.pokemon, MON_DATA_HELD_ITEM);
     if (currentItem == ITEM_NONE)
     {
@@ -2769,9 +2769,9 @@ void PartyMenuTryTakeMonHeldItem(u8 taskId, TaskFunc func)
     }
 }
 
-void DisplayTakeHeldItemMessage(u8 a, u16 item, bool8 keepOpen)
+void DisplayTakeHeldItemMessage(u8 monIndex, u16 item, bool8 keepOpen)
 {
-    GetMonNickname(&gPlayerParty[a], gStringVar1);
+    GetMonNickname(&gPlayerParty[monIndex], gStringVar1);
     CopyItemName(item, gStringVar2);
     StringExpandPlaceholders(gStringVar4, gText_ReceivedItemFromPkmn);
     DisplayPartyMenuMessage(gStringVar4, keepOpen);
@@ -2780,7 +2780,7 @@ void DisplayTakeHeldItemMessage(u8 a, u16 item, bool8 keepOpen)
 void DoTakeMail(u8 taskId, TaskFunc func)
 {
     gTasks[taskId].func = TaskDummy;
-    sub_806E8D0(taskId, 0, func);
+    SetPartyMenuItemUseContext(taskId, 0, func);
     gPartyMenu.secondarySelectedIndex = GetMonData(gPartyMenu.pokemon, MON_DATA_HELD_ITEM);
     DisplayPartyMenuMessage(gText_SendMailToPC, TRUE);
     CreateTask(Task_SendMailToPCYesNo, 5);
@@ -2881,7 +2881,7 @@ void ItemUseCB_TMHM(u8 taskId, u16 move, TaskFunc func)
 {
     PlaySE(SE_SELECT);
     gTasks[taskId].func = TaskDummy;
-    sub_806E8D0(taskId, move, func);
+    SetPartyMenuItemUseContext(taskId, move, func);
     CreateTask(Task_TryLearnTMMove, 5);
 }
 
@@ -2892,10 +2892,10 @@ extern u8 gUnknown_020297ED;
 void Task_TryLearnTMMove(u8 taskId)
 {
     GetMonNickname(gPartyMenu.pokemon, gStringVar1);
-    gPartyMenu.unk8 = ItemIdToBattleMoveId(gPartyMenu.secondarySelectedIndex);
-    StringCopy(gStringVar2, gMoveNames[gPartyMenu.unk8]);
+    gPartyMenu.moveToLearn = ItemIdToBattleMoveId(gPartyMenu.secondarySelectedIndex);
+    StringCopy(gStringVar2, gMoveNames[gPartyMenu.moveToLearn]);
     ePartyMenu2.pmUnk282 = 0;
-    if (MonKnowsMove(gPartyMenu.pokemon, gPartyMenu.unk8))
+    if (MonKnowsMove(gPartyMenu.pokemon, gPartyMenu.moveToLearn))
     {
         StringExpandPlaceholders(gStringVar4, gText_PkmnAlreadyKnows);
         DisplayPartyMenuMessage(gStringVar4, TRUE);
@@ -2915,7 +2915,7 @@ void Task_TryLearnTMMove(u8 taskId)
         }
         else
         {
-            if (GiveMoveToMon(gPartyMenu.pokemon, gPartyMenu.unk8) != MON_HAS_MAX_MOVES)
+            if (GiveMoveToMon(gPartyMenu.pokemon, gPartyMenu.moveToLearn) != MON_HAS_MAX_MOVES)
             {
                 Task_LearnedMove(taskId);
             }
@@ -2931,7 +2931,7 @@ void Task_TryLearnTMMove(u8 taskId)
 
 void Task_LearnedMove(u8 taskId)
 {
-    StringCopy(gStringVar2, gMoveNames[gPartyMenu.unk8]);
+    StringCopy(gStringVar2, gMoveNames[gPartyMenu.moveToLearn]);
     StringExpandPlaceholders(gStringVar4, gText_PkmnLearnedMove3);
     DisplayPartyMenuMessage(gStringVar4, TRUE);
     AdjustFriendship(gPartyMenu.pokemon, FRIENDSHIP_EVENT_LEARN_TMHM);
@@ -2955,14 +2955,14 @@ void Task_LearnNextMoveOrResumeParent(u8 taskId)
     {
         if (JOY_NEW(A_BUTTON) || JOY_NEW(B_BUTTON))
         {
-            SetHeldItemIconVisibility(gPartyMenu.unk4, gPartyMenu.primarySelectedMonIndex);
+            SetHeldItemIconVisibility(gPartyMenu.menuTaskId, gPartyMenu.primarySelectedMonIndex);
             if (ePartyMenu2.pmUnk282 == 1)
             {
                 Task_TryLearningNextMove(taskId);
             }
             else
             {
-                gTasks[gPartyMenu.unk4].func = gPartyMenu.unk10;
+                gTasks[gPartyMenu.menuTaskId].func = gPartyMenu.followupCallback;
                 DestroyTask(taskId);
             }
         }
@@ -2973,14 +2973,14 @@ void Task_TryLearningNextMoveAfterText(u8 taskId)
 {
     if (gPartyMenuMessage_IsPrinting == FALSE)
     {
-        SetHeldItemIconVisibility(gPartyMenu.unk4, gPartyMenu.primarySelectedMonIndex);
+        SetHeldItemIconVisibility(gPartyMenu.menuTaskId, gPartyMenu.primarySelectedMonIndex);
         if (ePartyMenu2.pmUnk282 == 1)
         {
             Task_TryLearningNextMove(taskId);
         }
         else
         {
-            gTasks[gPartyMenu.unk4].func = gPartyMenu.unk10;
+            gTasks[gPartyMenu.menuTaskId].func = gPartyMenu.followupCallback;
             DestroyTask(taskId);
         }
     }
@@ -3019,7 +3019,7 @@ void Task_WaitFadeAndShowSummaryScreenToForgetMove(u8 taskId)
 {
     if (!gPaletteFade.active)
     {
-        ShowSelectMovePokemonSummaryScreen(gPlayerParty, gPartyMenu.primarySelectedMonIndex, gPlayerPartyCount - 1, CB2_ReturnToPartyMenuWhileLearningMove, gPartyMenu.unk8);
+        ShowSelectMovePokemonSummaryScreen(gPlayerParty, gPartyMenu.primarySelectedMonIndex, gPlayerPartyCount - 1, CB2_ReturnToPartyMenuWhileLearningMove, gPartyMenu.moveToLearn);
         DestroyTask(taskId);
     }
 }
@@ -3041,7 +3041,7 @@ void Task_DisplayPartyMenuForgotMoveMessage(u8 taskId)
         u16 move;
 
         gTasks[taskId].func = TaskDummy;
-        sub_806E8D0(taskId, gSpecialVar_ItemId, sub_808B508);
+        SetPartyMenuItemUseContext(taskId, gSpecialVar_ItemId, sub_808B508);
         moveIndex = GetMoveSlotToReplace();
         move = GetMonData(gPartyMenu.pokemon, MON_DATA_MOVE1 + moveIndex);
         GetMonNickname(gPartyMenu.pokemon, gStringVar1);
@@ -3057,7 +3057,7 @@ void Task_PartyMenuReplaceMove(u8 taskId)
     if (gPartyMenuMessage_IsPrinting == FALSE)
     {
         RemoveMonPPBonus(gPartyMenu.pokemon, GetMoveSlotToReplace());
-        SetMonMoveSlot(gPartyMenu.pokemon, gPartyMenu.unk8, GetMoveSlotToReplace());
+        SetMonMoveSlot(gPartyMenu.pokemon, gPartyMenu.moveToLearn, GetMoveSlotToReplace());
         Task_LearnedMove(taskId);
     }
 }
@@ -3067,8 +3067,8 @@ void Task_ReturnToPartyMenuAndStopLearningMove(u8 taskId)
     if (!gPaletteFade.active)
     {
         gTasks[taskId].func = TaskDummy;
-        sub_806E8D0(taskId, gSpecialVar_ItemId, sub_808B508);
-        StringCopy(gStringVar2, gMoveNames[gPartyMenu.unk8]);
+        SetPartyMenuItemUseContext(taskId, gSpecialVar_ItemId, sub_808B508);
+        StringCopy(gStringVar2, gMoveNames[gPartyMenu.moveToLearn]);
         StringExpandPlaceholders(gStringVar4, gText_StopLearningMove2);
         DisplayPartyMenuMessage(gStringVar4, TRUE);
         CreateTask(Task_StopLearningMoveYesNo, 5);
@@ -3078,7 +3078,7 @@ void Task_ReturnToPartyMenuAndStopLearningMove(u8 taskId)
 void StopLearningMovePrompt(u8 taskId)
 {
     Menu_EraseWindowRect(23, 8, DISPLAY_TILE_WIDTH - 1, 13);
-    StringCopy(gStringVar2, gMoveNames[gPartyMenu.unk8]);
+    StringCopy(gStringVar2, gMoveNames[gPartyMenu.moveToLearn]);
     StringExpandPlaceholders(gStringVar4, gText_StopLearningMove2);
     DisplayPartyMenuMessage(gStringVar4, TRUE);
     gTasks[taskId].func = Task_StopLearningMoveYesNo;
@@ -3101,7 +3101,7 @@ void Task_HandleStopLearningMoveYesNoInput(u8 taskId)
     {
         Menu_EraseWindowRect(23, 8, DISPLAY_TILE_WIDTH - 1, 13);
         GetMonNickname(gPartyMenu.pokemon, gStringVar1);
-        StringCopy(gStringVar2, gMoveNames[gPartyMenu.unk8]);
+        StringCopy(gStringVar2, gMoveNames[gPartyMenu.moveToLearn]);
         StringExpandPlaceholders(gStringVar4, gText_MoveNotLearned);
         DisplayPartyMenuMessage(gStringVar4, TRUE);
         gTasks[taskId].func = Task_TryLearningNextMoveAfterText;
@@ -3114,7 +3114,7 @@ void Task_HandleStopLearningMoveYesNoInput(u8 taskId)
             PlaySE(SE_SELECT);
         Menu_EraseWindowRect(23, 8, DISPLAY_TILE_WIDTH - 1, 13);
         GetMonNickname(gPartyMenu.pokemon, gStringVar1);
-        StringCopy(gStringVar2, gMoveNames[gPartyMenu.unk8]);
+        StringCopy(gStringVar2, gMoveNames[gPartyMenu.moveToLearn]);
         StringExpandPlaceholders(gStringVar4, gText_PkmnNeedsToReplaceMove);
         DisplayPartyMenuMessage(gStringVar4, TRUE);
         gTasks[taskId].func = Task_ReplaceMoveYesNo;
@@ -3137,7 +3137,7 @@ bool8 IsMoveHm(u16 move)
 #define tMaxHP   data[10]
 #define tStartHP data[11]
 
-s16 sub_806F7E8(u8 taskId, struct PartyMenuHpBarInfo *b, s8 c)
+s16 UpdatePartyMenuHpBarAnimation(u8 taskId, struct PartyMenuHpBarInfo *barInfo, s8 hpChangeDirection)
 {
     s16 *data;
     u8 hpBarLevel;
@@ -3145,98 +3145,98 @@ s16 sub_806F7E8(u8 taskId, struct PartyMenuHpBarInfo *b, s8 c)
 
     data = gTasks[taskId].data;
 
-    b->maxValue = tMaxHP;
-    b->oldValue = tStartHP;
-    b->receivedValue = data[12] * c;
-    b->baseTileNum = 0x100;
-    hpBarLevel = GetHPBarLevel(ePartyMenu2.pmUnk282, b->maxValue);
+    barInfo->maxValue = tMaxHP;
+    barInfo->oldValue = tStartHP;
+    barInfo->receivedValue = data[12] * hpChangeDirection;
+    barInfo->baseTileNum = 0x100;
+    hpBarLevel = GetHPBarLevel(ePartyMenu2.pmUnk282, barInfo->maxValue);
     if (hpBarLevel > HP_BAR_YELLOW)
-        b->paletteNum = 4;
+        barInfo->paletteNum = 4;
     if (hpBarLevel == HP_BAR_YELLOW)
-        b->paletteNum = 5;
+        barInfo->paletteNum = 5;
     if (hpBarLevel < HP_BAR_YELLOW)
-        b->paletteNum = 6;
-    vramPtr = gUnknown_08376858[IsDoubleBattle()][gPartyMenu.primarySelectedMonIndex];
-    return UpdatePartyMenuHpBar(b, (int *)&gPartyMenu.unkC, vramPtr, 0);
+        barInfo->paletteNum = 6;
+    vramPtr = sPartyMenuHpBarTilemapPtrs[IsDoubleBattle()][gPartyMenu.primarySelectedMonIndex];
+    return UpdatePartyMenuHpBar(barInfo, (int *)&gPartyMenu.hpBarAnimationState, vramPtr, 0);
 }
 
-void sub_806F8AC(u8 taskId)
+void Task_AnimatePartyMenuHpRestore(u8 taskId)
 {
-    struct PartyMenuHpBarInfo sp0;
-    u16 sp14;
+    struct PartyMenuHpBarInfo barInfo;
+    u16 hp;
 
-    ePartyMenu2.pmUnk282 = sub_806F7E8(taskId, &sp0, -1);
+    ePartyMenu2.pmUnk282 = UpdatePartyMenuHpBarAnimation(taskId, &barInfo, -1);
     if (ePartyMenu2.pmUnk282 == -1)
     {
-        gPartyMenu.unkC = 0;
-        if (-sp0.receivedValue + sp0.oldValue > sp0.maxValue)
-            sp14 = sp0.maxValue - sp0.oldValue;
+        gPartyMenu.hpBarAnimationState = 0;
+        if (-barInfo.receivedValue + barInfo.oldValue > barInfo.maxValue)
+            hp = barInfo.maxValue - barInfo.oldValue;
         else
-            sp14 = -sp0.receivedValue;
-        gBattleMoveDamage = -sp14;
+            hp = -barInfo.receivedValue;
+        gBattleMoveDamage = -hp;
         GetMonNickname(gPartyMenu.pokemon, gStringVar1);
-        ConvertIntToDecimalStringN(gStringVar2, sp14, STR_CONV_MODE_LEFT_ALIGN, 3);
+        ConvertIntToDecimalStringN(gStringVar2, hp, STR_CONV_MODE_LEFT_ALIGN, 3);
         if (gTasks[taskId].data[14] == 0)
             StringExpandPlaceholders(gStringVar4, gText_PkmnHPRestoredByVar2);
         else
             StringExpandPlaceholders(gStringVar4, gOtherText_RegainedHealth);
-        UpdatePartyMonHPBar(GetMonIconSpriteId(gPartyMenu.unk4, gPartyMenu.primarySelectedMonIndex), gPartyMenu.pokemon);
-        task_pc_turn_off(&gUnknown_083769A8[IsDoubleBattle() * 12 + gPartyMenu.primarySelectedMonIndex * 2], 7);
-        ePartyMenu2.unk261 = 2;
+        UpdatePartyMonHPBar(GetMonIconSpriteId(gPartyMenu.menuTaskId, gPartyMenu.primarySelectedMonIndex), gPartyMenu.pokemon);
+        DrawPartyMenuMonBackgroundAt(&gUnknown_083769A8[IsDoubleBattle() * 12 + gPartyMenu.primarySelectedMonIndex * 2], 7);
+        ePartyMenu2.backgroundRedrawState = 2;
         DisplayPartyMenuMessage(gStringVar4, TRUE);
-        sp14 += sp0.oldValue;
-        SetMonData(gPartyMenu.pokemon, MON_DATA_HP, &sp14);
+        hp += barInfo.oldValue;
+        SetMonData(gPartyMenu.pokemon, MON_DATA_HP, &hp);
         RemoveBagItem(gPartyMenu.secondarySelectedIndex, 1);
         HandleBattleLowHpMusicChange();
-        gTasks[taskId].func = sub_806FB44;
+        gTasks[taskId].func = Task_WaitForPartyMenuMessageThenFollowup;
     }
     else
     {
-        PartyMenuDoPrintHP(gPartyMenu.primarySelectedMonIndex, IsDoubleBattle(), ePartyMenu2.pmUnk282, sp0.maxValue);
+        PartyMenuDoPrintHP(gPartyMenu.primarySelectedMonIndex, IsDoubleBattle(), ePartyMenu2.pmUnk282, barInfo.maxValue);
     }
 }
 
-void sub_806FA18(u8 taskId)
+void Task_SoftboiledReduceUserHp(u8 taskId)
 {
-    struct PartyMenuHpBarInfo sp0;
+    struct PartyMenuHpBarInfo barInfo;
 
-    ePartyMenu2.pmUnk282 = sub_806F7E8(taskId, &sp0, 1);
+    ePartyMenu2.pmUnk282 = UpdatePartyMenuHpBarAnimation(taskId, &barInfo, 1);
     if (ePartyMenu2.pmUnk282 == -1)
     {
         PlaySE(SE_USE_ITEM);
-        gPartyMenu.unkC = 0;
+        gPartyMenu.hpBarAnimationState = 0;
         gTasks[taskId].tStartHP -= gTasks[taskId].data[12];
         SetMonData(gPartyMenu.pokemon, MON_DATA_HP, &gTasks[taskId].tStartHP);
-        UpdatePartyMonHPBar(GetMonIconSpriteId(gPartyMenu.unk4, ePartyMenu.slotId), gPartyMenu.pokemon);
+        UpdatePartyMonHPBar(GetMonIconSpriteId(gPartyMenu.menuTaskId, ePartyMenu.slotId), gPartyMenu.pokemon);
         gPartyMenu.primarySelectedMonIndex = gSprites[ePartyMenu.slotId2].data[0];
         gPartyMenu.pokemon = &gPlayerParty[gPartyMenu.primarySelectedMonIndex];
         gTasks[taskId].tMaxHP = GetMonData(gPartyMenu.pokemon, MON_DATA_MAX_HP);
         gTasks[taskId].tStartHP = GetMonData(gPartyMenu.pokemon, MON_DATA_HP);
-        gPartyMenu.unkC = -32768;
-        gPartyMenu.unk14 = gPartyMenu.unk10;
-        gTasks[taskId].func = sub_806F8AC;
+        gPartyMenu.hpBarAnimationState = -32768;
+        gPartyMenu.afterHpAnimationCallback = gPartyMenu.followupCallback;
+        gTasks[taskId].func = Task_AnimatePartyMenuHpRestore;
         ePartyMenu2.pmUnk282 = gTasks[taskId].tStartHP;
     }
     else
     {
-        PartyMenuDoPrintHP(gPartyMenu.primarySelectedMonIndex, IsDoubleBattle(), ePartyMenu2.pmUnk282, sp0.maxValue);
+        PartyMenuDoPrintHP(gPartyMenu.primarySelectedMonIndex, IsDoubleBattle(), ePartyMenu2.pmUnk282, barInfo.maxValue);
     }
 }
 
-void sub_806FB0C(u8 taskId)
+void Task_WaitForPartyMenuMessage(u8 taskId)
 {
     if (gPartyMenuMessage_IsPrinting == FALSE)
     {
-        gTasks[gPartyMenu.unk4].func = gPartyMenu.unk10;
+        gTasks[gPartyMenu.menuTaskId].func = gPartyMenu.followupCallback;
         DestroyTask(taskId);
     }
 }
 
-void sub_806FB44(u8 taskId)
+void Task_WaitForPartyMenuMessageThenFollowup(u8 taskId)
 {
     if (gPartyMenuMessage_IsPrinting == FALSE)
     {
-        gTasks[gPartyMenu.unk4].func = gPartyMenu.unk14;
+        gTasks[gPartyMenu.menuTaskId].func = gPartyMenu.afterHpAnimationCallback;
         DestroyTask(taskId);
     }
 }
@@ -3346,25 +3346,25 @@ bool8 ExecuteTableBasedItemEffect_(u8 partyMonIndex, u16 item, u8 monMoveIndex)
 
 void ItemUseCB_Medicine(u8 taskId, u16 item, TaskFunc task)
 {
-    u8 r7;
+    u8 itemEffectTaskId;
     bool8 canHeal = FALSE;
     bool8 cannotUse;
 
     gTasks[taskId].func = TaskDummy;
-    r7 = CreateTask(TaskDummy, 5);
-    sub_806E8D0(taskId, item, task);
+    itemEffectTaskId = CreateTask(TaskDummy, 5);
+    SetPartyMenuItemUseContext(taskId, item, task);
     if (!IsMedicineIneffective(gPartyMenu.pokemon, item))
     {
         canHeal = IsHPRecoveryItem(item);
         if (canHeal == TRUE)
         {
-            gTasks[r7].tMaxHP = GetMonData(gPartyMenu.pokemon, MON_DATA_MAX_HP);
-            gTasks[r7].tStartHP = GetMonData(gPartyMenu.pokemon, MON_DATA_HP);
-            if (gTasks[r7].tMaxHP == gTasks[r7].tStartHP)
+            gTasks[itemEffectTaskId].tMaxHP = GetMonData(gPartyMenu.pokemon, MON_DATA_MAX_HP);
+            gTasks[itemEffectTaskId].tStartHP = GetMonData(gPartyMenu.pokemon, MON_DATA_HP);
+            if (gTasks[itemEffectTaskId].tMaxHP == gTasks[itemEffectTaskId].tStartHP)
             {
                 canHeal = FALSE;
-                gTasks[r7].tMaxHP = 0;
-                gTasks[r7].tStartHP = 0;
+                gTasks[itemEffectTaskId].tMaxHP = 0;
+                gTasks[itemEffectTaskId].tStartHP = 0;
             }
         }
         cannotUse = ExecuteTableBasedItemEffect_(gPartyMenu.primarySelectedMonIndex, item, 0);
@@ -3379,7 +3379,7 @@ void ItemUseCB_Medicine(u8 taskId, u16 item, TaskFunc task)
         gUnknown_0202E8F4 = 0;
         PlaySE(SE_SELECT);
         DisplayPartyMenuMessage(gText_WontHaveEffect, TRUE);
-        gTasks[r7].func = sub_806FB0C;
+        gTasks[itemEffectTaskId].func = Task_WaitForPartyMenuMessage;
     }
     else
     {
@@ -3395,15 +3395,15 @@ void ItemUseCB_Medicine(u8 taskId, u16 item, TaskFunc task)
             PartyMenuUpdateLevelOrStatus(gPartyMenu.pokemon, gPartyMenu.primarySelectedMonIndex);
         if (canHeal == TRUE)
         {
-            gTasks[r7].data[12] = GetMonData(gPartyMenu.pokemon, MON_DATA_HP) - gTasks[r7].tStartHP;
-            gPartyMenu.unkC = -32768;
-            if (gTasks[r7].tStartHP == 0)
-                gTasks[r7].data[14] = 1;
+            gTasks[itemEffectTaskId].data[12] = GetMonData(gPartyMenu.pokemon, MON_DATA_HP) - gTasks[itemEffectTaskId].tStartHP;
+            gPartyMenu.hpBarAnimationState = -32768;
+            if (gTasks[itemEffectTaskId].tStartHP == 0)
+                gTasks[itemEffectTaskId].data[14] = 1;
             else
-                gTasks[r7].data[14] = 0;
-            gPartyMenu.unk14 = gPartyMenu.unk10;
-            gTasks[r7].func = sub_806F8AC;
-            ePartyMenu2.pmUnk282 = gTasks[r7].tStartHP;
+                gTasks[itemEffectTaskId].data[14] = 0;
+            gPartyMenu.afterHpAnimationCallback = gPartyMenu.followupCallback;
+            gTasks[itemEffectTaskId].func = Task_AnimatePartyMenuHpRestore;
+            ePartyMenu2.pmUnk282 = gTasks[itemEffectTaskId].tStartHP;
         }
         else
         {
@@ -3413,7 +3413,7 @@ void ItemUseCB_Medicine(u8 taskId, u16 item, TaskFunc task)
             GetMedicineItemEffectMessage(item);
             TryPrintPartyMenuMonNickname(gPartyMenu.primarySelectedMonIndex, gPartyMenu.pokemon);
             DisplayPartyMenuMessage(gStringVar4, TRUE);
-            gTasks[r7].func = sub_806FB0C;
+            gTasks[itemEffectTaskId].func = Task_WaitForPartyMenuMessage;
         }
     }
 }
@@ -3430,12 +3430,12 @@ bool8 IsBlueYellowRedFlute(u16 item)
 
 void ItemUseCB_SacredAsh(u8 taskId, u16 item, TaskFunc func)
 {
-    gPartyMenu.unk10 = func;
-    gPartyMenu.unk4 = taskId;
+    gPartyMenu.followupCallback = func;
+    gPartyMenu.menuTaskId = taskId;
     gPartyMenu.secondarySelectedIndex = item;
     gPartyMenu.primarySelectedMonIndex = 0;
-    gPartyMenu.unk14 = Task_SacredAshLoop;
-    ePartyMenu2.pmUnk27E = 0;
+    gPartyMenu.afterHpAnimationCallback = Task_SacredAshLoop;
+    ePartyMenu2.pmSacredAshRestoreInProgress = 0;
     ePartyMenu2.pmUnk280 = 0;
     UseSacredAsh(taskId);
 }
@@ -3469,30 +3469,30 @@ void UseSacredAsh(u8 taskId)
             Menu_EraseWindowRect(WINDOW_LEFT, 14, WINDOW_RIGHT, DISPLAY_TILE_HEIGHT - 1);
             PlaySE(SE_USE_ITEM);
             PartyMenuUpdateLevelOrStatus(gPartyMenu.pokemon, gPartyMenu.primarySelectedMonIndex);
-            task_pc_turn_off(&gUnknown_083769A8[IsDoubleBattle() * 12 + gPartyMenu.primarySelectedMonIndex * 2], 9);
-            ePartyMenu2.unk261 = 2;
+            DrawPartyMenuMonBackgroundAt(&gUnknown_083769A8[IsDoubleBattle() * 12 + gPartyMenu.primarySelectedMonIndex * 2], 9);
+            ePartyMenu2.backgroundRedrawState = 2;
             data[12] = GetMonData(gPartyMenu.pokemon, MON_DATA_HP) - tStartHP;
             data[14] = 1;
-            ePartyMenu2.pmUnk27E = 1;
+            ePartyMenu2.pmSacredAshRestoreInProgress = 1;
             ePartyMenu2.pmUnk280 = 1;
             ePartyMenu2.pmUnk282 = tStartHP;
-            gPartyMenu.unkC = -32768;
-            gTasks[taskId2].func = sub_806F8AC;
+            gPartyMenu.hpBarAnimationState = -32768;
+            gTasks[taskId2].func = Task_AnimatePartyMenuHpRestore;
         }
     }
 }
 
 void Task_SacredAshLoop(u8 taskId)
 {
-    if (ePartyMenu2.pmUnk27E == 1)
+    if (ePartyMenu2.pmSacredAshRestoreInProgress == 1)
     {
         AddBagItem(gPartyMenu.secondarySelectedIndex, 1);
         if (GetMonData(&gPlayerParty[gPartyMenu.primarySelectedMonIndex], MON_DATA_SPECIES) != SPECIES_NONE)
         {
-            task_pc_turn_off(&gUnknown_083769A8[IsDoubleBattle() * 12 + gPartyMenu.primarySelectedMonIndex * 2], 3);
-            ePartyMenu2.unk261 = 2;
+            DrawPartyMenuMonBackgroundAt(&gUnknown_083769A8[IsDoubleBattle() * 12 + gPartyMenu.primarySelectedMonIndex * 2], 3);
+            ePartyMenu2.backgroundRedrawState = 2;
         }
-        ePartyMenu2.pmUnk27E = 0;
+        ePartyMenu2.pmSacredAshRestoreInProgress = 0;
     }
     gPartyMenu.primarySelectedMonIndex++;
     if (gPartyMenu.primarySelectedMonIndex == PARTY_SIZE)
@@ -3502,12 +3502,12 @@ void Task_SacredAshLoop(u8 taskId)
         {
             gTasks[taskId].func = TaskDummy;
             DisplayPartyMenuMessage(gText_WontHaveEffect, TRUE);
-            CreateTask(sub_806FB0C, 8);
+            CreateTask(Task_WaitForPartyMenuMessage, 8);
         }
         else
         {
             RemoveBagItem(gPartyMenu.secondarySelectedIndex, 1);
-            gTasks[taskId].func = gPartyMenu.unk10;
+            gTasks[taskId].func = gPartyMenu.followupCallback;
         }
         gLastFieldPokeMenuOpened = 0;
     }
@@ -3552,12 +3552,12 @@ void Task_HandleWhichMoveInput(u8 taskId)
     }
     else if (JOY_NEW(A_BUTTON))
     {
-        gUnknown_08376B54[0](taskId);
+        sPartyMenuPPItemMoveMenuCallbacks[0](taskId);
     }
     else if (JOY_NEW(B_BUTTON))
     {
         PlaySE(SE_SELECT);
-        gUnknown_08376B54[1](taskId);
+        sPartyMenuPPItemMoveMenuCallbacks[1](taskId);
     }
 }
 
@@ -3572,7 +3572,7 @@ void ItemUseCB_PPRecovery(u8 taskId, u16 item, TaskFunc c)
         itemEffect = gItemEffectTable[item - ITEM_POTION];
     gTasks[taskId].func = TaskDummy;
     taskId2 = CreateTask(TaskDummy, 5);
-    sub_806E8D0(taskId, item, c);
+    SetPartyMenuItemUseContext(taskId, item, c);
     if (!(itemEffect[4] & ITEM4_HEAL_PP_ONE))
     {
         gTasks[taskId2].data[11] = 0;
@@ -3602,9 +3602,9 @@ void ReturnToUseOnWhichMon(u8 taskId)
     Menu_DestroyCursor();
     Menu_EraseWindowRect(19, 10, DISPLAY_TILE_WIDTH - 1, DISPLAY_TILE_HEIGHT - 1);
     if (gMain.inBattle)
-        gTasks[gPartyMenu.unk4].func = HandleBattlePartyMenu;
+        gTasks[gPartyMenu.menuTaskId].func = HandleBattlePartyMenu;
     else
-        gTasks[gPartyMenu.unk4].func = sub_808B0C0;
+        gTasks[gPartyMenu.menuTaskId].func = sub_808B0C0;
     PrintPartyMenuPromptText(PARTY_MSG_USE_ON_WHICH_MON, 0);
     DestroyTask(taskId);
 }
@@ -3629,13 +3629,13 @@ void TryUsePPItem(u8 taskId)
         GetMedicineItemEffectMessage(gPartyMenu.secondarySelectedIndex);
         DisplayPartyMenuMessage(gStringVar4, TRUE);
     }
-    gTasks[taskId].func = sub_806FB0C;
+    gTasks[taskId].func = Task_WaitForPartyMenuMessage;
 }
 
 void ItemUseCB_PPUp(u8 taskId, u16 b, TaskFunc c)
 {
     gTasks[taskId].func = TaskDummy;
-    sub_806E8D0(taskId, b, c);
+    SetPartyMenuItemUseContext(taskId, b, c);
     PlaySE(SE_SELECT);
     PrintPartyMenuPromptText(PARTY_MSG_BOOST_PP_WHICH_MOVE, 3);
     ShowMoveSelectWindow(gPartyMenu.primarySelectedMonIndex);
@@ -3665,9 +3665,9 @@ static const u8 StatDataTypes[] =
 
 #if DEBUG
 
-const u8 gUnknown_Debug_839B6CE[] = {0x40, 0, 0, 0, 0x44, 0, 0xFF, 0, 0, 0};
+const u8 gDebugEnigmaBerryItemEffect[] = {0x40, 0, 0, 0, 0x44, 0, 0xFF, 0, 0, 0};
 
-const u8 gUnknown_Debug_839B6D8[] = _(
+const u8 gDebugText_ExecutionCountAndTime[] = _(
     "{STR_VAR_1}かい　じっこう\n"
     "{STR_VAR_2}たんいじかん　しょうひ");
 
@@ -3679,7 +3679,7 @@ void ItemUseCB_RareCandy(u8 taskId, u16 item, TaskFunc c)
     bool8 noEffect;
 
     gTasks[taskId].func = TaskDummy;
-    sub_806E8D0(taskId, item, c);
+    SetPartyMenuItemUseContext(taskId, item, c);
 
     if (GetMonData(gPartyMenu.pokemon, MON_DATA_LEVEL) != MAX_LEVEL)
     {
@@ -3695,7 +3695,7 @@ void ItemUseCB_RareCandy(u8 taskId, u16 item, TaskFunc c)
         gUnknown_0202E8F4 = 0;
         PlaySE(SE_SELECT);
         DisplayPartyMenuMessage(gText_WontHaveEffect, TRUE);
-        CreateTask(sub_806FB0C, 5);
+        CreateTask(Task_WaitForPartyMenuMessage, 5);
     }
     else
     {
@@ -3824,11 +3824,11 @@ void UpdateMonDisplayInfoAfterRareCandy(u8 monIndex, struct Pokemon *pokemon)
     PartyMenuDoPrintHP(monIndex, IsDoubleBattle(), GetMonData(pokemon, MON_DATA_HP), GetMonData(pokemon, MON_DATA_MAX_HP));
     PartyMenuTryDrawHPBar(monIndex, pokemon);
 
-    icon = GetMonIconSpriteId(gPartyMenu.unk4, monIndex);
+    icon = GetMonIconSpriteId(gPartyMenu.menuTaskId, monIndex);
     UpdatePartyMonHPBar(icon, pokemon);
 
-    task_pc_turn_off(&gUnknown_083769A8[IsDoubleBattle() * 12 + monIndex * 2], 7);
-    ePartyMenu2.unk261 = 2;
+    DrawPartyMenuMonBackgroundAt(&gUnknown_083769A8[IsDoubleBattle() * 12 + monIndex * 2], 7);
+    ePartyMenu2.backgroundRedrawState = 2;
 }
 
 void Task_TryLearnNewMoves(u8 taskId)
@@ -3858,7 +3858,7 @@ void Task_TryLearnNewMoves(u8 taskId)
                 }
                 else
                 {
-                    sub_8070D90(taskId);
+                    Task_FinishPartyMenuMoveLearning(taskId);
                 }
                 break;
             case MON_HAS_MAX_MOVES:
@@ -3869,7 +3869,7 @@ void Task_TryLearnNewMoves(u8 taskId)
                 StringExpandPlaceholders(gStringVar4, gText_PkmnNeedsToReplaceMove);
                 DisplayPartyMenuMessage(gStringVar4, TRUE);
 
-                gPartyMenu.unk8 = gMoveToLearn;
+                gPartyMenu.moveToLearn = gMoveToLearn;
                 gTasks[taskId].func = Task_ReplaceMoveYesNo;
                 break;
             case MON_ALREADY_KNOWS_MOVE:
@@ -3910,7 +3910,7 @@ void Task_TryLearningNextMove(u8 taskId)
         }
         else
         {
-            sub_8070D90(taskId);
+            Task_FinishPartyMenuMoveLearning(taskId);
         }
         break;
     case MON_HAS_MAX_MOVES:
@@ -3921,7 +3921,7 @@ void Task_TryLearningNextMove(u8 taskId)
         StringExpandPlaceholders(gStringVar4, gText_PkmnNeedsToReplaceMove);
         DisplayPartyMenuMessage(gStringVar4, TRUE);
 
-        gPartyMenu.unk8 = gMoveToLearn;
+        gPartyMenu.moveToLearn = gMoveToLearn;
         gTasks[taskId].func = Task_ReplaceMoveYesNo;
         break;
     case MON_ALREADY_KNOWS_MOVE:
@@ -3941,9 +3941,9 @@ void Task_TryLearningNextMove(u8 taskId)
     }
 }
 
-static void sub_8070D90(u8 taskId)
+static void Task_FinishPartyMenuMoveLearning(u8 taskId)
 {
-    gTasks[gPartyMenu.unk4].func = gPartyMenu.unk10;
+    gTasks[gPartyMenu.menuTaskId].func = gPartyMenu.followupCallback;
     DestroyTask(taskId);
 }
 
@@ -3952,7 +3952,7 @@ void ItemUseCB_EvolutionStone(u8 taskId, u16 evolutionStoneItem, TaskFunc c)
     PlaySE(SE_SELECT);
 
     gTasks[taskId].func = TaskDummy;
-    sub_806E8D0(taskId, evolutionStoneItem, c);
+    SetPartyMenuItemUseContext(taskId, evolutionStoneItem, c);
 
     gCB2_AfterEvolution = CB2_BagMenuFromStartMenu;
 
@@ -3961,7 +3961,7 @@ void ItemUseCB_EvolutionStone(u8 taskId, u16 evolutionStoneItem, TaskFunc c)
         gUnknown_0202E8F4 = 0;
         DisplayPartyMenuMessage(gText_WontHaveEffect, TRUE);
 
-        CreateTask(sub_806FB0C, 5);
+        CreateTask(Task_WaitForPartyMenuMessage, 5);
     }
     else
     {

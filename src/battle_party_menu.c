@@ -299,10 +299,10 @@ static void UpdatePartyToBattleOrder(void)
 {
     u8 i;
 
-    memcpy(ePartyMenu2.unk0, gPlayerParty, sizeof(gPlayerParty));
+    memcpy(ePartyMenu2.partyBuffer, gPlayerParty, sizeof(gPlayerParty));
     for (i = 0; i < PARTY_SIZE; i++)
     {
-        memcpy(&gPlayerParty[GetPartyIdFromBattlePartyId(i)], &ePartyMenu2.unk0[i], sizeof(struct Pokemon));
+        memcpy(&gPlayerParty[GetPartyIdFromBattlePartyId(i)], &ePartyMenu2.partyBuffer[i], sizeof(struct Pokemon));
     }
 }
 
@@ -392,11 +392,11 @@ bool8 SetUpBattlePartyMenu(void)
         ePartyMenu2.pmSetupState++;
         break;
     case 2:
-        CreateHeldItemIcons_806DC34(ePartyMenu2.menuHandlerTaskId);
+        CreatePartyMenuHeldItemSprites(ePartyMenu2.menuHandlerTaskId);
         ePartyMenu2.pmSetupState++;
         break;
     case 3:
-        if (sub_806BD58(ePartyMenu2.menuHandlerTaskId, ePartyMenu2.pmMonIndex) == TRUE)
+        if (CreatePartyMenuCursor(ePartyMenu2.menuHandlerTaskId, ePartyMenu2.pmMonIndex) == TRUE)
         {
             ePartyMenu2.pmMonIndex = 0;
             ePartyMenu2.pmSetupState++;
@@ -573,7 +573,7 @@ static void CB2_InitBattlePartyMenuFromSummaryScreen(void)
     {
         if (InitPartyMenu() == TRUE)
         {
-            sub_806C994(ePartyMenu2.menuHandlerTaskId, gLastViewedMonIndex);
+            SetPartyMenuCursorSelection(ePartyMenu2.menuHandlerTaskId, gLastViewedMonIndex);
             ChangePartyMenuSelection(ePartyMenu2.menuHandlerTaskId, 0);
             GetMonNickname(&gPlayerParty[gLastViewedMonIndex], gStringVar1);
             sub_8095050(ePartyMenu2.menuHandlerTaskId, gLastViewedMonIndex);

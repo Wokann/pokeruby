@@ -47,8 +47,8 @@ bool8 SetUpFieldMove_SoftBoiled(void) {
 }
 
 void ChooseMonForSoftboiled(u8 taskId) {
-    ePartyMenu.unkC = Task_TryUseSoftboiledOnPartyMon;
-    ePartyMenu2.pmUnk272 = PARTY_MSG_USE_ON_WHICH_MON;
+    ePartyMenu.twoMonActionCallback = Task_TryUseSoftboiledOnPartyMon;
+    ePartyMenu2.pmTwoMonActionPromptTextId = PARTY_MSG_USE_ON_WHICH_MON;
     DoPokemonMenu_Switch(taskId);
 }
 
@@ -85,8 +85,8 @@ static void Task_TryUseSoftboiledOnPartyMon(u8 taskId) {
     pokemon = &gPlayerParty[gPartyMenu.primarySelectedMonIndex];
     gPartyMenu.pokemon = pokemon;
     gPartyMenu.secondarySelectedIndex = 0;
-    gPartyMenu.unkC = -0x8000;
-    gPartyMenu.unk10 = Task_FinishSoftboiled;
+    gPartyMenu.hpBarAnimationState = -0x8000;
+    gPartyMenu.followupCallback = Task_FinishSoftboiled;
 
 
     gTasks[taskId].data[10] = GetMonData(gPartyMenu.pokemon, MON_DATA_MAX_HP);
@@ -94,7 +94,7 @@ static void Task_TryUseSoftboiledOnPartyMon(u8 taskId) {
     gTasks[taskId].data[12] = gTasks[taskId].data[10] / 5;
 
     PartyMenuEraseMsgBoxAndFrame();
-    gTasks[taskId].func = sub_806FA18;
+    gTasks[taskId].func = Task_SoftboiledReduceUserHp;
     ePartyMenu2.pmUnk282 = gTasks[taskId].data[11];
 }
 
@@ -119,9 +119,9 @@ static void CantUseSoftboiledOnMon(u8 taskId) {
 static void Task_FinishSoftboiled(u8 taskId)
 {
     RestoreTwoMonActionPalettes();
-    ePartyMenu2.unk261 = 2;
+    ePartyMenu2.backgroundRedrawState = 2;
     DestroySprite(&gSprites[ePartyMenu.slotId]);
     Menu_EraseWindowRect(WINDOW_LEFT, 14, WINDOW_RIGHT, 19);
     PrintPartyMenuPromptText(PARTY_MSG_CHOOSE_MON, 0);
-    SwitchTaskToFollowupFunc(ePartyMenu.unk0);
+    SwitchTaskToFollowupFunc(ePartyMenu.partyMenuTaskId);
 }
