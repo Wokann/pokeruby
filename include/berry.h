@@ -2,7 +2,7 @@
 #define GUARD_BERRY_H
 
 void ClearEnigmaBerries(void);
-void debug_sub_80C2C18(const u8 *name, u8 holdEffect, u8 holdEffectParam);
+void Debug_SetEnigmaBerry(const u8 *name, u8 holdEffect, u8 holdEffectParam);
 void SetEnigmaBerry(u8 *src);
 bool32 IsEnigmaBerryValid(void);
 const struct Berry *GetBerryInfo(u8 berry);
@@ -25,8 +25,8 @@ void ObjectEventInteractionPickBerryTree(void);
 void ObjectEventInteractionRemoveBerryTree(void);
 bool8 PlayerHasBerries(void);
 void SetBerryTreesSeen(void);
-void debug_sub_80C2D24(u8 spicy, u8 dry, u8 sweet, u8 bitter, u8 sour, u8 smoothness);
-u8 * DebugOpenBerryInfo(void);
+void Debug_SetEnigmaBerryFlavorsAndSmoothness(u8 spicy, u8 dry, u8 sweet, u8 bitter, u8 sour, u8 smoothness);
+u8 * Debug_BuildBerryTreeInfoString(void);
 
 extern const struct Berry gBerries[];
 

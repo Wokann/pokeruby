@@ -1039,7 +1039,7 @@ static u16 GetStageDurationByBerryType(u8 berry);
 
 #define tPlayerX          data[4]
 
-u8 debug_sub_80C2B04(void)
+u8 Debug_StartEscalatorDown(void)
 {
     u8 taskId = CreateEscalatorTask(FALSE);
 
@@ -1048,7 +1048,7 @@ u8 debug_sub_80C2B04(void)
     return 1;
 }
 
-u8 debug_sub_80C2B30(void)
+u8 Debug_StartEscalatorUp(void)
 {
     u8 taskId = CreateEscalatorTask(TRUE);
 
@@ -1118,22 +1118,22 @@ extern const u8 gSpriteImage_UnusedCherry[];
 extern const u16 gSpritePalette_UnusedCherry[];
 extern u8 gDebugEnigmaBerryItemEffect[];
 
-static const u8 gUnknown_Debug_083F7F84[] = DTR("そとから　きた　きのみ", "An exterior BERRY");
-static const u8 gUnknown_Debug_083F7F90[] = DTR("ただいま　かいはつちゅう", "Currently under development");
+static const u8 sText_DebugEnigmaBerryDescription1[] = DTR("そとから　きた　きのみ", "An exterior BERRY");
+static const u8 sText_DebugEnigmaBerryDescription2[] = DTR("ただいま　かいはつちゅう", "Currently under development");
 
-void debug_sub_80C2C18(const u8 *name, u8 holdEffect, u8 holdEffectParam)
+void Debug_SetEnigmaBerry(const u8 *name, u8 holdEffect, u8 holdEffectParam)
 {
     s32 i;
 
     gSaveBlock1.enigmaBerry.berry = gBerries[ITEM_CHERI_BERRY - FIRST_BERRY_INDEX];
     StringCopy(gSaveBlock1.enigmaBerry.berry.name, name);
-    StringCopy(gSaveBlock1.enigmaBerry.description1, gUnknown_Debug_083F7F84);
-    StringCopy(gSaveBlock1.enigmaBerry.description2, gUnknown_Debug_083F7F90);
+    StringCopy(gSaveBlock1.enigmaBerry.description1, sText_DebugEnigmaBerryDescription1);
+    StringCopy(gSaveBlock1.enigmaBerry.description2, sText_DebugEnigmaBerryDescription2);
     gSaveBlock1.enigmaBerry.berry.description1 = gSaveBlock1.enigmaBerry.description1;
     gSaveBlock1.enigmaBerry.berry.description2 = gSaveBlock1.enigmaBerry.description2;
-    for (i = 0; i < 0x480; i++)
+    for (i = 0; i < ENIGMA_BERRY_PIC_SIZE; i++)
         gSaveBlock1.enigmaBerry.pic[i] = gSpriteImage_UnusedCherry[i];
-    for (i = 0; i < 16; i++)
+    for (i = 0; i < ENIGMA_BERRY_PALETTE_COLOR_COUNT; i++)
         gSaveBlock1.enigmaBerry.palette[i] = gSpritePalette_UnusedCherry[i];
     for (i = 0; i < BERRY_ITEM_EFFECT_COUNT; i++)
         gSaveBlock1.enigmaBerry.itemEffect[i] = gDebugEnigmaBerryItemEffect[i];
@@ -1142,7 +1142,7 @@ void debug_sub_80C2C18(const u8 *name, u8 holdEffect, u8 holdEffectParam)
     gSaveBlock1.enigmaBerry.checksum = GetEnigmaBerryChecksum(&gSaveBlock1.enigmaBerry);
 }
 
-void debug_sub_80C2D24(u8 spicy, u8 dry, u8 sweet, u8 bitter, u8 sour, u8 smoothness)
+void Debug_SetEnigmaBerryFlavorsAndSmoothness(u8 spicy, u8 dry, u8 sweet, u8 bitter, u8 sour, u8 smoothness)
 {
     gSaveBlock1.enigmaBerry.berry.spicy = spicy;
     gSaveBlock1.enigmaBerry.berry.dry = dry;
@@ -1521,24 +1521,24 @@ bool8 PlayerHasBerries(void)
 }
 
 #if DEBUG
-void debug_sub_80C33FC(const u8 *buffer, s32 value, u8 n)
+void Debug_AppendBerryTreeInfoValue(const u8 *label, s32 value, u8 numDigits)
 {
-    StringAppend(gStringVar4, buffer);
-    ConvertIntToDecimalStringN(gStringVar1, value, STR_CONV_MODE_LEADING_ZEROS, n);
+    StringAppend(gStringVar4, label);
+    ConvertIntToDecimalStringN(gStringVar1, value, STR_CONV_MODE_LEADING_ZEROS, numDigits);
     StringAppend(gStringVar4, gStringVar1);
 }
 
-static const u8 gUnknown_Debug_083F7F9D[] = _("POS:");
-static const u8 gUnknown_Debug_083F7FA2[] = _("\nTYPE:");
-static const u8 gUnknown_Debug_083F7FA9[] = _("\nGROW:");
-static const u8 gUnknown_Debug_083F7FB0[] = _("\nTIME:");
-static const u8 gUnknown_Debug_083F7FB7[] = _("\nFCNT:");
-static const u8 gUnknown_Debug_083F7FBE[] = _("\nSCNT:");
-static const u8 gUnknown_Debug_083F7FC5[] = _("\nHOOK:");
-static const u8 gUnknown_Debug_083F7FCC[] = _("\nWBIT:");
-static const u8 gUnknown_Debug_083F7FD3[] = _("");
+static const u8 sText_DebugBerryTreeIdLabel[] = _("POS:");
+static const u8 sText_DebugBerryTreeBerryTypeLabel[] = _("\nTYPE:");
+static const u8 sText_DebugBerryTreeGrowthStageLabel[] = _("\nGROW:");
+static const u8 sText_DebugBerryTreeMinutesUntilNextStageLabel[] = _("\nTIME:");
+static const u8 sText_DebugBerryTreeYieldLabel[] = _("\nFCNT:");
+static const u8 sText_DebugBerryTreeRegrowthCountLabel[] = _("\nSCNT:");
+static const u8 sText_DebugBerryTreeStopGrowthLabel[] = _("\nHOOK:");
+static const u8 sText_DebugBerryTreeWateredFlagsLabel[] = _("\nWBIT:");
+static const u8 sText_DebugBerryTreeWateredContinuationLabel[] = _("");
 
-u8* DebugOpenBerryInfo(void)
+u8* Debug_BuildBerryTreeInfoString(void)
 {
     if (GetObjectEventScriptPointerPlayerFacing() != BerryTreeScript)
     {
@@ -1553,17 +1553,17 @@ u8* DebugOpenBerryInfo(void)
         for (i = 0; i < 500; i++)
             gStringVar4[i] = EOS;
 
-        debug_sub_80C33FC(gUnknown_Debug_083F7F9D, berryTreeId, 3);
-        debug_sub_80C33FC(gUnknown_Debug_083F7FA2, berryTree->berry, 2);
-        debug_sub_80C33FC(gUnknown_Debug_083F7FA9, berryTree->stage, 2);
-        debug_sub_80C33FC(gUnknown_Debug_083F7FB0, berryTree->minutesUntilNextStage, 5);
-        debug_sub_80C33FC(gUnknown_Debug_083F7FB7, berryTree->berryYield, 2);
-        debug_sub_80C33FC(gUnknown_Debug_083F7FBE, berryTree->regrowthCount, 3);
-        debug_sub_80C33FC(gUnknown_Debug_083F7FC5, berryTree->stopGrowth, 1);
-        debug_sub_80C33FC(gUnknown_Debug_083F7FCC, berryTree->watered1, 1);
-        debug_sub_80C33FC(gUnknown_Debug_083F7FD3, berryTree->watered2, 1);
-        debug_sub_80C33FC(gUnknown_Debug_083F7FD3, berryTree->watered3, 1);
-        debug_sub_80C33FC(gUnknown_Debug_083F7FD3, berryTree->watered4, 1);
+        Debug_AppendBerryTreeInfoValue(sText_DebugBerryTreeIdLabel, berryTreeId, 3);
+        Debug_AppendBerryTreeInfoValue(sText_DebugBerryTreeBerryTypeLabel, berryTree->berry, 2);
+        Debug_AppendBerryTreeInfoValue(sText_DebugBerryTreeGrowthStageLabel, berryTree->stage, 2);
+        Debug_AppendBerryTreeInfoValue(sText_DebugBerryTreeMinutesUntilNextStageLabel, berryTree->minutesUntilNextStage, 5);
+        Debug_AppendBerryTreeInfoValue(sText_DebugBerryTreeYieldLabel, berryTree->berryYield, 2);
+        Debug_AppendBerryTreeInfoValue(sText_DebugBerryTreeRegrowthCountLabel, berryTree->regrowthCount, 3);
+        Debug_AppendBerryTreeInfoValue(sText_DebugBerryTreeStopGrowthLabel, berryTree->stopGrowth, 1);
+        Debug_AppendBerryTreeInfoValue(sText_DebugBerryTreeWateredFlagsLabel, berryTree->watered1, 1);
+        Debug_AppendBerryTreeInfoValue(sText_DebugBerryTreeWateredContinuationLabel, berryTree->watered2, 1);
+        Debug_AppendBerryTreeInfoValue(sText_DebugBerryTreeWateredContinuationLabel, berryTree->watered3, 1);
+        Debug_AppendBerryTreeInfoValue(sText_DebugBerryTreeWateredContinuationLabel, berryTree->watered4, 1);
 
         return gStringVar4;
     }

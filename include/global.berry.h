@@ -3,6 +3,8 @@
 
 #define BERRY_NAME_LENGTH 6
 #define BERRY_ITEM_EFFECT_COUNT 18
+#define ENIGMA_BERRY_PIC_SIZE ((6 * 6) * TILE_SIZE_4BPP)
+#define ENIGMA_BERRY_PALETTE_COLOR_COUNT 16
 
 struct Berry
 {
@@ -25,8 +27,8 @@ struct Berry
 struct EnigmaBerry
 {
     /*0x000*/ struct Berry berry;
-    /*0x01B*/ u8 pic[(6 * 6) * TILE_SIZE_4BPP];
-    /*0x49C*/ u16 palette[16];
+    /*0x01C*/ u8 pic[ENIGMA_BERRY_PIC_SIZE];
+    /*0x49C*/ u16 palette[ENIGMA_BERRY_PALETTE_COLOR_COUNT];
     /*0x4BC*/ u8 description1[45];
     /*0x4E9*/ u8 description2[45];
     /*0x516*/ u8 itemEffect[BERRY_ITEM_EFFECT_COUNT];
