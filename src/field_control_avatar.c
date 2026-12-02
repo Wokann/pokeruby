@@ -226,7 +226,7 @@ int ProcessPlayerFieldInput(struct FieldInput *input)
 #if DEBUG
     if (input->debugCycleWarp)
     {
-        debug_sub_80888D8();
+        Debug_CycleWarpDestinationAndWarp();
         return TRUE;
     }
     if (input->debugOpenMenu)

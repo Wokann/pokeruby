@@ -26,7 +26,7 @@ void DoTeleportTileWarp(void);
 void DoPortholeWarp(void);
 void DoCableClubWarp(void);
 void DoContestHallWarp(void);
-void debug_sub_80888D8(void);
+void Debug_CycleWarpDestinationAndWarp(void);
 
 void AnimateFlash(u8 newFlashLevel);
 void WriteFlashScanlineEffectBuffer(u8 flashLevel);
