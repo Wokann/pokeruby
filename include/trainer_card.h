@@ -34,8 +34,8 @@ void ShowPlayerTrainerCard(void (*callback)(void));
 void ShowTrainerCardInLink(u8 playerIndex, void (*callback)(void));
 void TrainerCard_GenerateCardForPlayer(struct TrainerCard *);
 u8 GetTrainerCardStars(u8 cardId);
-void debug_sub_80A0710(void (*)(void));
-void debug_sub_80A073C(void (*)(void));
+void Debug_ShowPlayerTrainerCard(void (*)(void));
+void Debug_ShowTestLinkTrainerCard(void (*)(void));
 
 extern struct TrainerCard gTrainerCards[4];
 
