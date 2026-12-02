@@ -56,7 +56,7 @@ static const struct ContestWinner sEmptyMuseumPortrait =
 #if DEBUG
 #define MAX_MONEY 999999
 
-const s8 gUnknown_Debug_0823C788[][2] =
+const s8 gDebugWarpDestinations[][2] =
 {
     { MAP_GROUP(MAP_INSIDE_OF_TRUCK),                   MAP_NUM(MAP_INSIDE_OF_TRUCK) },
     { MAP_GROUP(MAP_OLDALE_TOWN_POKEMON_CENTER_2F),     MAP_NUM(MAP_OLDALE_TOWN_POKEMON_CENTER_2F) },
@@ -64,7 +64,7 @@ const s8 gUnknown_Debug_0823C788[][2] =
     { MAP_GROUP(MAP_LITTLEROOT_TOWN_BRENDANS_HOUSE_2F), MAP_NUM(MAP_LITTLEROOT_TOWN_BRENDANS_HOUSE_2F) }
 };
 
-const u8 gUnknown_Debug_0823C790[] = _("KRÖTE");
+const u8 gText_DebugTreeckoNickname[] = _("KRÖTE");
 #endif
 
 void SetTrainerId(u32 trainerId, u8 *dst)
@@ -120,26 +120,26 @@ void ZeroBattleTowerData(void)
 }
 
 #if DEBUG
-void debug_sub_8052E04()
+void Debug_SetNextWarpDestination()
 {
     u8 i;
 
-    for (i = 0; i < (int)ARRAY_COUNT(gUnknown_Debug_0823C788); i++)
+    for (i = 0; i < (int)ARRAY_COUNT(gDebugWarpDestinations); i++)
     {
-        if (gUnknown_Debug_0823C788[i][0] == gSaveBlock1.location.mapGroup &&
-            gUnknown_Debug_0823C788[i][1] == gSaveBlock1.location.mapNum)
+        if (gDebugWarpDestinations[i][0] == gSaveBlock1.location.mapGroup &&
+            gDebugWarpDestinations[i][1] == gSaveBlock1.location.mapNum)
         {
             break;
         }
     }
 
     i++;
-    if (i >= (int)ARRAY_COUNT(gUnknown_Debug_0823C788))
+    if (i >= (int)ARRAY_COUNT(gDebugWarpDestinations))
     {
         i = 0;
     }
 
-    SetWarpDestination(gUnknown_Debug_0823C788[i][0], gUnknown_Debug_0823C788[i][1], WARP_ID_NONE, -1, -1);
+    SetWarpDestination(gDebugWarpDestinations[i][0], gDebugWarpDestinations[i][1], WARP_ID_NONE, -1, -1);
 }
 #endif
 
@@ -219,7 +219,7 @@ extern void debug_sub_80A3904(void);
 extern void debug_sub_80A3714(void);
 extern void debug_sub_8120F98(void);
 
-void debug_sub_8057508(bool32 arg0)
+void Debug_NewGameInit(bool32 setKroteNickname)
 {
     gUnknown_020297ED = TRUE;
     NewGameInitData();
@@ -230,8 +230,8 @@ void debug_sub_8057508(bool32 arg0)
     FlagSet(FLAG_SYS_B_DASH);
     ScriptGiveMon(SPECIES_TREECKO, 99, ITEM_NONE, 0, 0, 0);
 
-    if (arg0 == TRUE)
-        SetMonData(&gPlayerParty[0], MON_DATA_NICKNAME, gUnknown_Debug_0823C790);
+    if (setKroteNickname == TRUE)
+        SetMonData(&gPlayerParty[0], MON_DATA_NICKNAME, gText_DebugTreeckoNickname);
 
     debug_sub_80A3904();
     debug_sub_80A3714();
