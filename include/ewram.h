@@ -61,9 +61,9 @@ extern u8 gSharedMem[];
 #define ewramSavedPokeballsPocket       ((struct ItemSlot *)(gSharedMem + 0x1F000))  // saved Pokeballs pocket (for Wally battle)
 
 // party_menu.c
-#define ePartyMenu                      (*(struct Unk2001000 *)(gSharedMem + 0x1000))
+#define ePartyMenu                      (*(struct PartyMenuTwoMonActionState *)(gSharedMem + 0x1000))
 #define eMoveTutorMenu                  (struct MoveTutorMenu *)(gSharedMem + 0x17000)
-#define ePartyMenu2                     (*(struct Unk201B000 *)(gSharedMem + 0x1B000))
+#define ePartyMenu2                     (*(struct PartyMenuWorkState *)(gSharedMem + 0x1B000))
 
 // player_pc.c, party_menu.c
 #define eMailboxInfo                    (*(struct MailboxStruct *)(gSharedMem + 0x1FE00))

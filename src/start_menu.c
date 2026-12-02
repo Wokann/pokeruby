@@ -137,7 +137,7 @@ u8 debug_sub_8075C30(void)
     return TRUE;
 }
 
-extern const u8 gUnknown_Debug_839B6D8[];
+extern const u8 gDebugText_ExecutionCountAndTime[];
 
 void debug_sub_8075C40(u8 taskId)
 {
@@ -178,7 +178,7 @@ void debug_sub_8075C40(u8 taskId)
         ConvertIntToDecimalStringN(gStringVar1, _debugStartMenu_1, STR_CONV_MODE_RIGHT_ALIGN, 8);
         ConvertIntToDecimalStringN(gStringVar2, _debugStartMenu_0, STR_CONV_MODE_RIGHT_ALIGN, 8);
         Menu_DisplayDialogueFrame();
-        Menu_PrintText(gUnknown_Debug_839B6D8, 2, 15);
+        Menu_PrintText(gDebugText_ExecutionCountAndTime, 2, 15);
         data[0]++;
         break;
     case 3:

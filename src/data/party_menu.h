@@ -89,7 +89,7 @@ static const u8 *const PartyMenuPromptTexts[] = {
     [PARTY_MSG_TEACH_WHICH_MON] = gText_TeachWhichPokemon,
 };
 
-static const struct Coords8 gUnknown_08376678[8][PARTY_SIZE] = {
+static const struct Coords8 sPartyMenuMonIconCoords[8][PARTY_SIZE] = {
     {{16, 40}, {104, 18}, {104, 42}, {104, 66}, {104, 90}, {104, 114}}, // PARTY_LAYOUT_SINGLE
     {{16, 24}, { 16, 80}, {104, 18}, {104, 50}, {104, 82}, {104, 114}}, // PARTY_LAYOUT_DOUBLE
     {{16, 24}, { 16, 80}, {104, 26}, {104, 50}, {104, 82}, {104, 106}}, // PARTY_LAYOUT_MULTI
@@ -100,7 +100,7 @@ static const struct Coords8 gUnknown_08376678[8][PARTY_SIZE] = {
     {{ 5,  2}, { 16,  2}, { 16,  5}, {  5,  9}, { 16,  9}, { 16,  12}},
 };
 
-static const struct Coords8 gUnknown_08376738[12][PARTY_SIZE] = {
+static const struct Coords8 sPartyMenuMonTextTileCoords[12][PARTY_SIZE] = {
     {{6,  5}, {17,  2}, {17,  5}, {17,  8}, {17, 11}, {17, 14}},
     {{6,  3}, { 6, 10}, {17,  2}, {17,  6}, {17, 10}, {17, 14}},
     {{6,  3}, { 6, 10}, {17,  3}, {17,  6}, {17, 10}, {17, 13}},
@@ -115,30 +115,30 @@ static const struct Coords8 gUnknown_08376738[12][PARTY_SIZE] = {
     {{7,  5}, {26,  3}, {26,  6}, { 7, 12}, {26, 10}, {26, 13}},
 };
 
-static u16 *const gUnknown_08376858[PARTY_LAYOUT_COUNT][PARTY_SIZE] = {
+static u16 *const sPartyMenuHpBarTilemapPtrs[PARTY_LAYOUT_COUNT][PARTY_SIZE] = {
     {(u16*)(BG_VRAM + 0xF1C8), (u16*)(BG_VRAM + 0xF0AE), (u16*)(BG_VRAM + 0xF16E), (u16*)(BG_VRAM + 0xF22E), (u16*)(BG_VRAM + 0xF2EE), (u16*)(BG_VRAM + 0xF3AE)}, // PARTY_LAYOUT_SINGLE
     {(u16*)(BG_VRAM + 0xF148), (u16*)(BG_VRAM + 0xF308), (u16*)(BG_VRAM + 0xF0AE), (u16*)(BG_VRAM + 0xF1AE), (u16*)(BG_VRAM + 0xF2AE), (u16*)(BG_VRAM + 0xF3AE)}, // PARTY_LAYOUT_DOUBLE
     {(u16*)(BG_VRAM + 0xF148), (u16*)(BG_VRAM + 0xF308), (u16*)(BG_VRAM + 0xF0EE), (u16*)(BG_VRAM + 0xF1AE), (u16*)(BG_VRAM + 0xF2AE), (u16*)(BG_VRAM + 0xF36E)}, // PARTY_LAYOUT_MULTI
     {(u16*)(BG_VRAM + 0xF148), (u16*)(BG_VRAM + 0xF0EE), (u16*)(BG_VRAM + 0xF1AE), (u16*)(BG_VRAM + 0xF308), (u16*)(BG_VRAM + 0xF2AE), (u16*)(BG_VRAM + 0xF36E)}, // PARTY_LAYOUT_MULTI_SHOWCASE
 };
 
-static const struct Coords8 gUnknown_083768B8[3][PARTY_SIZE + 2] = {
+static const struct Coords8 sPartyMenuCursorCoords[3][PARTY_SIZE + 2] = {
     {{8,  44}, {92,  22}, {92,  46}, {92,  70}, {92,  94}, {92, 118}, {196, 136}, {196, 152}}, // PARTY_LAYOUT_SINGLE
     {{8,  28}, { 8,  84}, {92,  22}, {92,  54}, {92,  86}, {92, 118}, {196, 136}, {196, 152}}, // PARTY_LAYOUT_DOUBLE
     {{8,  28}, { 8,  84}, {92,  30}, {92,  54}, {92,  86}, {92, 110}, {196, 136}, {196, 152}}, // PARTY_LAYOUT_MULTI
 };
 
-static u16 *const gUnknown_08376918[2][PARTY_SIZE] = {
+static u16 *const sPartyMenuDescriptorStatusTilemapPtrs[2][PARTY_SIZE] = {
     {(u16*)(BG_VRAM + 0xF1C6), (u16*)(BG_VRAM + 0xF06C), (u16*)(BG_VRAM + 0xF12C), (u16*)(BG_VRAM + 0xF1EC), (u16*)(BG_VRAM + 0xF2AC), (u16*)(BG_VRAM + 0xF36C)},
     {(u16*)(BG_VRAM + 0xF148), (u16*)(BG_VRAM + 0xF308), (u16*)(BG_VRAM + 0xF0AE), (u16*)(BG_VRAM + 0xF1AE), (u16*)(BG_VRAM + 0xF2AE), (u16*)(BG_VRAM + 0xF3AE)},
 };
 
-static const struct PartyMenuWindowCoords gUnknown_08376948[2][PARTY_SIZE] = {
+static const struct PartyMenuWindowCoords sPartyMenuMonTextWindowCoords[2][PARTY_SIZE] = {
     {{2, 4, 10, 9}, {16, 1, 29,  3}, {16, 4, 29, 6}, {16, 7, 29, 9}, {16, 10, 29, 12}, {16, 13, 29, 15}},
     {{2, 2, 10, 7}, { 2, 9, 10, 14}, {16, 1, 29, 3}, {16, 5, 29, 7}, {16,  9, 29, 11}, {16, 13, 29, 15}},
 };
 
-static const struct PartyMenuWindowCoords gUnknown_08376978[2][PARTY_SIZE] = {
+static const struct PartyMenuWindowCoords sPartyMenuDescriptorStatusWindowCoords[2][PARTY_SIZE] = {
     {{2, 7, 10,  9}, {21, 1, 29,  3}, {21, 4, 29,  6}, {21, 7, 29, 9}, {21, 10, 29, 12}, {21, 13, 29, 15}},
     {{2, 2, 10,  7}, { 2, 9, 10, 14}, {16, 1, 29,  3}, {16, 5, 29, 7}, {16,  9, 29, 11}, {16, 13, 29, 15}},
 };
@@ -150,14 +150,14 @@ static const u8 gUnknown_083769A8[] = {
 };
 
 // This is actually a 2x6x2 array, but the code reads it as a flat array.
-//FIXME: sub_806B908() accesses this data via gUnknown_083769A8 (directly above this). This means these
+//FIXME: DrawLinkMultiBattlePartyMonBackgrounds() accesses this data via gUnknown_083769A8 (directly above this). This means these
 // two arrays might be a struct, rather than separate arrays.
 static const u8 gUnknown_083769C0[] = {
     0, 1,    0, 8,   11, 2,    11, 5,    11, 9,    11, 12,
     0, 1,    0, 8,   11, 2,    11, 5,    11, 9,    11, 12, // Double battle
 };
 
-static const u8 gUnknown_083769D8[] = {
+static const u8 sSlotTilemap_Main[] = {
     0x24,0x25,0x25,0x25,0x25,0x25,0x25,0x25,0x25,0x25,0x27,
     0x34,0x35,0x35,0x35,0x35,0x35,0x35,0x35,0x35,0x35,0x37,
     0x34,0x35,0x35,0x35,0x35,0x35,0x35,0x35,0x35,0x35,0x37,
@@ -167,13 +167,13 @@ static const u8 gUnknown_083769D8[] = {
     0x54,0x55,0x55,0x55,0x55,0x55,0x55,0x55,0x55,0x55,0x57,
 };
 
-static const u8 gUnknown_08376A25[] = {
+static const u8 sSlotTilemap_Wide[] = {
     0x50,0x51,0x51,0x51,0x51,0x51,0x51,0x51,0x51,0x51,0x51,0x51,0x51,0x51,0x51,0x51,0x51,0x51,0x53,
     0x60,0x61,0x61,0x61,0x61,0x61,0x61,0x61,0x61,0x61,0x61,0x61,0x61,0x61,0x61,0x61,0x61,0x61,0x63,
     0x70,0x71,0x71,0x71,0x71,0x71,0x71,0x71,0x71,0x71,0x71,0x71,0x71,0x71,0x71,0x71,0x71,0x71,0x73,
 };
 
-static const u8 gUnknown_08376A5E[] = {
+static const u8 sSlotTilemap_WideEmpty[] = {
     0x20,0x21,0x21,0x21,0x21,0x21,0x21,0x21,0x21,0x21,0x21,0x21,0x21,0x21,0x21,0x21,0x21,0x21,0x23,
     0x30,0x31,0x31,0x31,0x31,0x31,0x31,0x31,0x31,0x31,0x31,0x31,0x31,0x31,0x31,0x31,0x31,0x31,0x33,
     0x40,0x41,0x41,0x41,0x41,0x41,0x41,0x41,0x41,0x41,0x41,0x41,0x41,0x41,0x41,0x41,0x41,0x41,0x43,
@@ -199,7 +199,7 @@ static const u8 gUnusedData_08376A97[] = {
     0x02,0x27,0x2D,0x3E,0x3F,0x3B,0x3C,0x12,0x45,0x3D,
 };
 
-static const TaskFunc gUnknown_08376B54[] = {
+static const TaskFunc sPartyMenuPPItemMoveMenuCallbacks[] = {
     SetSelectedMoveForPPItem,
     ReturnToUseOnWhichMon,
 };
