@@ -280,12 +280,12 @@ static void Task_OptionMenuFadeOut(u8 taskId)
 }
 
 //This version uses addition '+' instead of OR '|'.
-#define WIN_RANGE_(a, b) (((a) << 8) + (b))
+#define WIN_RANGE_ADD(a, b) (((a) << 8) + (b))
 
 static void HighlightOptionMenuItem(u8 index)
 {
     REG_WIN1H = WIN_RANGE(24, 215);
-    REG_WIN1V = WIN_RANGE_(index * 16 + 40, index * 16 + 56);
+    REG_WIN1V = WIN_RANGE_ADD(index * 16 + 40, index * 16 + 56);
 }
 
 static void DrawOptionMenuChoice(const u8 *text, u8 x, u8 y, u8 style)
@@ -322,12 +322,12 @@ static u8 TextSpeed_ProcessInput(u8 selection)
 
 #if ENGLISH
 #define TEXTSPEED_SLOW_LEFT (120)
-#define TEXTSPEED_MIX_LEFT (155)
+#define TEXTSPEED_MID_LEFT (155)
 #define TEXTSPEED_FAST_LEFT (184)
 #endif
 #if GERMAN
 #define TEXTSPEED_SLOW_LEFT (120)
-#define TEXTSPEED_MIX_LEFT (161)
+#define TEXTSPEED_MID_LEFT (161)
 #define TEXTSPEED_FAST_LEFT (202)
 #endif
 
@@ -341,7 +341,7 @@ static void TextSpeed_DrawChoices(u8 selection)
     styles[selection] = 0x8;
 
     DrawOptionMenuChoice(gText_TextSpeedSlow, TEXTSPEED_SLOW_LEFT, 40, styles[OPTIONS_TEXT_SPEED_SLOW]);
-    DrawOptionMenuChoice(gText_TextSpeedMid,  TEXTSPEED_MIX_LEFT,  40, styles[OPTIONS_TEXT_SPEED_MID]);
+    DrawOptionMenuChoice(gText_TextSpeedMid,  TEXTSPEED_MID_LEFT,  40, styles[OPTIONS_TEXT_SPEED_MID]);
     DrawOptionMenuChoice(gText_TextSpeedFast, TEXTSPEED_FAST_LEFT, 40, styles[OPTIONS_TEXT_SPEED_FAST]);
 }
 
@@ -466,22 +466,22 @@ static void FrameType_DrawChoices(u8 selection)
 #elif GERMAN
     u8 text[16];
     u8 n = selection + 1;
-    u8 *str;
+    u8 *writePtr;
 
     StringCopy(text, gText_FrameType);
-    str = StringAppend(text, gText_FrameTypeNumber);
+    writePtr = StringAppend(text, gText_FrameTypeNumber);
 
     if (n / 10 != 0)
     {
-        *str++ = n / 10 + CHAR_0;
-        *str++ = n % 10 + CHAR_0;
+        *writePtr++ = n / 10 + CHAR_0;
+        *writePtr++ = n % 10 + CHAR_0;
     }
     else
     {
-        *str++ = n % 10 + CHAR_0;
-        *str++ = CHAR_SPACE;
+        *writePtr++ = n % 10 + CHAR_0;
+        *writePtr++ = CHAR_SPACE;
     }
-    *str = EOS;
+    *writePtr = EOS;
     Menu_PrintText(text, 15, 15);
 #endif
 }
