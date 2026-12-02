@@ -3060,7 +3060,7 @@ static void Task_LinkContest_WaitDisconnect(u8 taskId)
 #define CONTEST_ENTRY_PIC_LEFT 10
 #define CONTEST_ENTRY_PIC_TOP 3
 
-extern u8 gUnknown_0203856C;
+extern u8 gContestArtistDebugActive;
 
 static void Task_ShowContestEntryMonPic(u8 taskId);
 
@@ -3253,13 +3253,13 @@ static void ExitContestPainting(void)
 
 void ShowContestPainting(void)
 {
-    if(gUnknown_0203856C)
+    if(gContestArtistDebugActive)
     {
-        sub_80AAF30();
+        PrepareContestArtistDebugResult();
         gCurContestWinnerIsForArtist = TRUE;
         gCurContestWinnerSaveIdx = GetContestWinnerSaveIdx(CONTEST_SAVE_FOR_ARTIST, FALSE);
         SaveContestWinner(CONTEST_RANK_MASTER);
-        gUnknown_0203856C = FALSE;
+        gContestArtistDebugActive = FALSE;
     }
     SetMainCallback2(CB2_ContestPainting);
     gMain.savedCallback = ExitContestPainting;
@@ -3294,7 +3294,7 @@ bool8 GiveMonArtistRibbon(void)
 
 u8 IsContestDebugActive(void)
 {
-    return gUnknown_0203856C;
+    return gContestArtistDebugActive;
 }
 
 void ShowContestEntryMonPic(void)

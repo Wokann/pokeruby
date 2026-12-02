@@ -20,28 +20,28 @@
 #include "string_util.h"
 #include "task.h"
 #include "text.h"
-extern u8 gUnknown_0203856C;
+extern u8 gContestArtistDebugActive;
 
-static bool8 sub_80A9B78(void);
+static bool8 MatsudaDebugMenu_ProcessInput(void);
 static void Task_StartShowContestResults(u8 taskId);
 static void Task_StartCommunication(u8);
 static void Task_StartCommunicateRngRS(u8);
 static void Task_StartCommunicateLeaderIdsRS(u8);
 static void Task_LinkContest_SetUpContestRS(u8);
-static void sub_80A9DBC(u8);
-static void sub_80A9DD8(u8);
-static void sub_80A9E04(u8 taskId);
-static void sub_80A9E3C(u8 taskId);
-static void sub_80A9E80(u8);
-static void sub_80A9ED8(u8);
-static void sub_80A9F10(u8);
-static void sub_80AA10C(void);
-static void sub_80AA5BC(u8);
-static void sub_80AA614(u8, u8);
-static void sub_80AAD08(struct Sprite *, s8);
+static void Task_MatsudaDebugMenu_LinkTest_CommunicateTurnOrder(u8);
+static void Task_MatsudaDebugMenu_LinkTest_Finish(u8);
+static void Task_MatsudaDebugMenu_LinkTest_CheckCancel(u8 taskId);
+static void Task_MatsudaDebugMenu_LinkTest_OpenLink(u8 taskId);
+static void Task_MatsudaDebugMenu_LinkTest_WaitForPlayers(u8);
+static void Task_MatsudaDebugMenu_LinkTest_AdvanceMasterState(u8);
+static void Task_MatsudaDebugMenu_LinkTest_WaitForRemotePlayers(u8);
+static void OpenMatsudaDebugContestEditor(void);
+static void PrintMatsudaDebugContestCategory(u8);
+static void PrintMatsudaDebugContestantRound1Points(u8, u8);
+static void StartMatsudaDebugContest(struct Sprite *, s8);
 
 // unused
-const u8 gText_Unused83C9150[] = DTR("テストです", "Test");
+const u8 gText_MatsudaDebugUnusedTest[] = DTR("テストです", "Test");
 const u8 gMatsudaDebugMenu_ActionContestText[] = _("Contest");
 const u8 gMatsudaDebugMenu_ActionContestResultsText[] = _("Contest results");
 // unused
@@ -71,11 +71,11 @@ u8 InitMatsudaDebugMenu(void)
     Menu_DrawStdWindowFrame(0, 0, 17, 18);
     PrintMenuActionTextsAtPos(1, 1, ARRAY_COUNT(gMatsudaDebugMenuActions), gMatsudaDebugMenuActions);
     InitMenu(0, 1, 1, ARRAY_COUNT(gMatsudaDebugMenuActions), 0, 16);
-    gMenuCallback = sub_80A9B78;
+    gMenuCallback = MatsudaDebugMenu_ProcessInput;
     return FALSE;
 }
 
-static bool8 sub_80A9B78(void)
+static bool8 MatsudaDebugMenu_ProcessInput(void)
 {
     s8 choice = Menu_ProcessInput();
 
@@ -115,26 +115,29 @@ static void Task_StartShowContestResults(u8 taskId)
 u8 MatsudaDebugMenu_Contest(void)
 {
     gLinkContestFlags = 0;
-    sub_80AA10C();
+    OpenMatsudaDebugContestEditor();
     return FALSE;
 }
 
 u8 MatsudaDebugMenu_ContestComm(void)
 {
-    sub_80AA10C();
+    OpenMatsudaDebugContestEditor();
     return FALSE;
 }
 
+#define tMatsudaLinkTimer         data[0]
+#define tMatsudaLinkPartnerTaskId data[10]
+
 u8 MatsudaDebugMenu_CommTest(void)
 {
-    u8 newTaskId;
-    u8 newTaskId2;
+    u8 linkTaskId;
+    u8 cancelTaskId;
 
-    newTaskId = CreateTask(sub_80A9E3C, 0);
-    SetTaskFuncWithFollowupFunc(newTaskId, sub_80A9E3C, Task_StartCommunication);
-    newTaskId2 = CreateTask(sub_80A9E04, 1);
-    gTasks[newTaskId2].data[10] = newTaskId;
-    gTasks[newTaskId].data[10] = newTaskId2;
+    linkTaskId = CreateTask(Task_MatsudaDebugMenu_LinkTest_OpenLink, 0);
+    SetTaskFuncWithFollowupFunc(linkTaskId, Task_MatsudaDebugMenu_LinkTest_OpenLink, Task_StartCommunication);
+    cancelTaskId = CreateTask(Task_MatsudaDebugMenu_LinkTest_CheckCancel, 1);
+    gTasks[cancelTaskId].tMatsudaLinkPartnerTaskId = linkTaskId;
+    gTasks[linkTaskId].tMatsudaLinkPartnerTaskId = cancelTaskId;
     return TRUE;
 }
 
@@ -158,7 +161,7 @@ static void Task_LinkContest_WaitDisconnect(u8 taskId)
 {
     if (gReceivedRemoteLinkPlayers == FALSE)
     {
-        DestroyTask(gTasks[taskId].data[10]);
+        DestroyTask(gTasks[taskId].tMatsudaLinkPartnerTaskId);
         DestroyTask(taskId);
         CloseMenu();
     }
@@ -181,28 +184,28 @@ static void Task_LinkContest_SetUpContestRS(u8 taskId)
    gContestLinkLeaderIndex = LinkContest_GetLeaderIndex(leaderIds);
    CalculateRound1Points((u8)gSpecialVar_ContestCategory);
    SortContestants(0);
-   SetTaskFuncWithFollowupFunc(taskId, Task_LinkContest_CommunicateRound1Points, sub_80A9DBC);
+   SetTaskFuncWithFollowupFunc(taskId, Task_LinkContest_CommunicateRound1Points, Task_MatsudaDebugMenu_LinkTest_CommunicateTurnOrder);
 }
 
-static void sub_80A9DBC(u8 taskId)
+static void Task_MatsudaDebugMenu_LinkTest_CommunicateTurnOrder(u8 taskId)
 {
-    SetTaskFuncWithFollowupFunc(taskId, Task_LinkContest_CommunicateTurnOrder, sub_80A9DD8);
+    SetTaskFuncWithFollowupFunc(taskId, Task_LinkContest_CommunicateTurnOrder, Task_MatsudaDebugMenu_LinkTest_Finish);
 }
 
-static void sub_80A9DD8(u8 taskId)
+static void Task_MatsudaDebugMenu_LinkTest_Finish(u8 taskId)
 {
-    DestroyTask(gTasks[taskId].data[10]);
+    DestroyTask(gTasks[taskId].tMatsudaLinkPartnerTaskId);
     DestroyTask(taskId);
     CloseMenu();
 }
 
-static void sub_80A9E04(u8 taskId)
+static void Task_MatsudaDebugMenu_LinkTest_CheckCancel(u8 taskId)
 {
     if (gMain.newKeys == B_BUTTON)
-        gTasks[(u8)gTasks[taskId].data[10]].func = Task_LinkContest_Disconnect;
+        gTasks[(u8)gTasks[taskId].tMatsudaLinkPartnerTaskId].func = Task_LinkContest_Disconnect;
 }
 
-static void sub_80A9E3C(u8 taskId)
+static void Task_MatsudaDebugMenu_LinkTest_OpenLink(u8 taskId)
 {
     u8 i;
 
@@ -211,48 +214,48 @@ static void sub_80A9E3C(u8 taskId)
     for (i = 0; i < MAX_LINK_PLAYERS; i++)
         gBlockRecvBuffer[i][0] = 255;
 
-    gTasks[taskId].data[0] = 0;
-    gTasks[taskId].func = sub_80A9E80;
+    gTasks[taskId].tMatsudaLinkTimer = 0;
+    gTasks[taskId].func = Task_MatsudaDebugMenu_LinkTest_WaitForPlayers;
 }
 
-static void sub_80A9E80(u8 taskId)
+static void Task_MatsudaDebugMenu_LinkTest_WaitForPlayers(u8 taskId)
 {
-    TaskFunc func;
+    TaskFunc nextTaskFunc;
 
-    if (gTasks[taskId].data[0] < 10)
-        gTasks[taskId].data[0]++;
+    if (gTasks[taskId].tMatsudaLinkTimer < 10)
+        gTasks[taskId].tMatsudaLinkTimer++;
     else
     {
         if (GetLinkPlayerCount_2() > MAX_LINK_PLAYERS - 1)
         {
-            gTasks[taskId].data[0] = 0;
+            gTasks[taskId].tMatsudaLinkTimer = 0;
 
             if (IsLinkMaster())
             {
-                func = sub_80A9ED8;
-                gTasks[taskId].func = (TaskFunc)func;
+                nextTaskFunc = Task_MatsudaDebugMenu_LinkTest_AdvanceMasterState;
+                gTasks[taskId].func = (TaskFunc)nextTaskFunc;
             }
             else
             {
-                func = sub_80A9F10;
-                gTasks[taskId].func = (TaskFunc)func;
+                nextTaskFunc = Task_MatsudaDebugMenu_LinkTest_WaitForRemotePlayers;
+                gTasks[taskId].func = (TaskFunc)nextTaskFunc;
             }
         }
     }
 }
 
-static void sub_80A9ED8(u8 taskId)
+static void Task_MatsudaDebugMenu_LinkTest_AdvanceMasterState(u8 taskId)
 {
-    gTasks[taskId].data[0] = gTasks[taskId].data[0] + 1;
-    if ((gTasks[taskId].data[0]) == 101)
+    gTasks[taskId].tMatsudaLinkTimer = gTasks[taskId].tMatsudaLinkTimer + 1;
+    if ((gTasks[taskId].tMatsudaLinkTimer) == 101)
     {
         CheckShouldAdvanceLinkState();
-        gTasks[taskId].data[0] = 0;
-        gTasks[taskId].func = sub_80A9F10;
+        gTasks[taskId].tMatsudaLinkTimer = 0;
+        gTasks[taskId].func = Task_MatsudaDebugMenu_LinkTest_WaitForRemotePlayers;
     }
 }
 
-static void sub_80A9F10(u8 taskId)
+static void Task_MatsudaDebugMenu_LinkTest_WaitForRemotePlayers(u8 taskId)
 {
     if (gReceivedRemoteLinkPlayers)
     {
@@ -265,7 +268,10 @@ static void sub_80A9F10(u8 taskId)
     }
 }
 
-static void sub_80A9F50(void)
+#undef tMatsudaLinkTimer
+#undef tMatsudaLinkPartnerTaskId
+
+static void InitMatsudaDebugContestEditorDisplay(void)
 {
     REG_DISPCNT = DISPCNT_MODE_0 | DISPCNT_OBJ_1D_MAP;
     REG_DISPCNT |= DISPCNT_OBJ_ON | DISPCNT_BG0_ON;
@@ -287,19 +293,19 @@ static void sub_80A9F50(void)
     gBattle_BG3_Y = 0;
 }
 
-static void sub_80A9FE4(void)
+static void InitMatsudaDebugContestEditorTextGraphics(void)
 {
-    u8 ptr[] = _("{HIGHLIGHT WHITE2} ");
+    u8 highlightedBlankText[] = _("{HIGHLIGHT WHITE2} ");
     DmaFill32Large(3, 0, (void *)VRAM, VRAM_SIZE, 0x1000);
-    RenderTextHandleBold((void *)VRAM, ptr);
+    RenderTextHandleBold((void *)VRAM, highlightedBlankText);
     LoadFontDefaultPalette(&gDefaultMenuWindowTemplate);
 }
 
 //const u8 gMatsudaDebugMenu_UnknownByteArray[] = {0xFC, 0x02, 0x0F, 0x00, 0xFF};
-const u8 Unknown_083C922D[] = INCBIN_U8("graphics/unknown/ball.4bpp");
-const u16 Unknown_083C924E[] = INCBIN_U16("graphics/unknown/ball.gbapal");
+const u8 gMatsudaDebugContestCursor_Gfx[] = INCBIN_U8("graphics/contest/matsuda_debug_cursor.4bpp");
+const u16 gMatsudaDebugContestCursor_Pal[] = INCBIN_U16("graphics/contest/matsuda_debug_cursor.gbapal");
 
-const u8 gUnknown_083C926E[][2] =
+const u8 gMatsudaDebugContestantNameCoords[][2] =
     {
         {2,  0},
         {17, 0},
@@ -317,7 +323,7 @@ const u8 gMatsudaDebugMenuContestTopLeft[][2] =
         {15, 10},
     };
 
-const u8 gUnknown_083C9282[] =
+const u8 gMatsudaDebugContestConditionValueCoords[] =
     {
         // TODO: 2d array?
         7,   6,
@@ -328,7 +334,7 @@ const u8 gUnknown_083C9282[] =
         22, 10,
     };
 
-const u8 gUnknown_083C928E[][2] =
+const u8 gMatsudaDebugContestMoveCoords[][2] =
     {
         {2,  14},
         {17, 14},
@@ -336,13 +342,13 @@ const u8 gUnknown_083C928E[][2] =
         {17, 16},
     };
 
-const u8 gUnknown_083C9296[] = {0x08, 0x80, 0x08, 0x80, 0x10, 0x10, 0x30, 0xA8, 0x30, 0xA8, 0x30, 0xA8, 0x08, 0x80, 0x08, 0x80, 0x10, 0x88};
-const u8 gUnknown_083C92A8[] = {0x08, 0x18, 0x28, 0x38, 0x48, 0x58, 0x78, 0x88, 0x98};
+const u8 gMatsudaDebugContestCursorXCoords[] = {0x08, 0x80, 0x08, 0x80, 0x10, 0x10, 0x30, 0xA8, 0x30, 0xA8, 0x30, 0xA8, 0x08, 0x80, 0x08, 0x80, 0x10, 0x88};
+const u8 gMatsudaDebugContestCursorYCoords[] = {0x08, 0x18, 0x28, 0x38, 0x48, 0x58, 0x78, 0x88, 0x98};
 
-const struct SpriteSheet gUnknown_083C92B4[] = {Unknown_083C922D, TILE_SIZE_4BPP, 0x4B0};
-const struct SpritePalette gUnknown_083C92BC[] = {Unknown_083C924E, 0x4B0};
+const struct SpriteSheet gMatsudaDebugContestCursorSpriteSheet[] = {gMatsudaDebugContestCursor_Gfx, TILE_SIZE_4BPP, 0x4B0};
+const struct SpritePalette gMatsudaDebugContestCursorSpritePalette[] = {gMatsudaDebugContestCursor_Pal, 0x4B0};
 
-const struct OamData gOamData_83C92C4 =
+const struct OamData gMatsudaDebugContestCursorOamData =
     {
         .y = 0,
         .affineMode = ST_OAM_AFFINE_OFF,
@@ -359,38 +365,38 @@ const struct OamData gOamData_83C92C4 =
         .affineParam = 0,
     };
 
-const struct SpriteTemplate gSpriteTemplate_83C92CC =
+const struct SpriteTemplate gMatsudaDebugContestCursorSpriteTemplate =
     {
         .tileTag = 1200,
         .paletteTag = 1200,
-        .oam = &gOamData_83C92C4,
+        .oam = &gMatsudaDebugContestCursorOamData,
         .anims = gDummySpriteAnimTable,
         .images = NULL,
         .affineAnims = gDummySpriteAffineAnimTable,
-        .callback = sub_80AA754,
+        .callback = SpriteCB_MatsudaDebugContestCursor,
     };
 
-static void (* const gUnknown_083C92E4[][2])(struct Sprite *, s8) =
+static void (* const sMatsudaDebugContestCursorActions[][2])(struct Sprite *, s8) =
     {
-        {sub_80AA8C8, sub_80AA8D8},
-        {sub_80AA8E8, sub_80AA8F8},
-        {sub_80AAC5C, sub_80AAC5C},
-        {sub_80AA930, sub_80AA974},
-        {sub_80AA9B8, sub_80AA9FC},
-        {sub_80AAA40, sub_80AAA84},
-        {sub_80AAAF0, sub_80AAB30},
-        {sub_80AAB70, sub_80AABB0},
-        {sub_80AABF0, sub_80AAD44},
+        {SelectMatsudaDebugContestant0, SelectMatsudaDebugContestant1},
+        {SelectMatsudaDebugContestant2, SelectMatsudaDebugContestant3},
+        {AdjustMatsudaDebugContestRank, AdjustMatsudaDebugContestRank},
+        {AdjustMatsudaDebugContestantCool, AdjustMatsudaDebugContestantCute},
+        {AdjustMatsudaDebugContestantBeauty, AdjustMatsudaDebugContestantSmart},
+        {AdjustMatsudaDebugContestantTough, AdjustMatsudaDebugContestantSheen},
+        {AdjustMatsudaDebugContestantMove1, AdjustMatsudaDebugContestantMove2},
+        {AdjustMatsudaDebugContestantMove3, AdjustMatsudaDebugContestantMove4},
+        {AdjustMatsudaDebugContestCategory, ReturnToFieldWithMatsudaDebugContestScores},
     };
 
-static const u8 gMatsudaDebugMenu_StartText[] = _("{COLOR CYAN}{HIGHLIGHT RED}");
+static const u8 sMatsudaDebugSelectedContestantNamePrefix[] = _("{COLOR CYAN}{HIGHLIGHT RED}");
 static const u8 gMatsudaDebugMenu_StartJapText[] = DTR("かいし", "START"); // because StartText is only called by StringCopy, this part appears to be unused.
 static const u8 gMatsudaDebugMenu_GoBackText[] = DTR("もどる", "BACK");
 
 #ifdef GERMAN
-static const u8 gMatsudaDebugMenu_BattlePointsText[] = _("{COLOR MAGENTA}BP,");
+static const u8 sMatsudaDebugContestRound1PointsLabel[] = _("{COLOR MAGENTA}BP,");
 #else
-static const u8 gMatsudaDebugMenu_BattlePointsText[] = _("{COLOR MAGENTA}BP.");
+static const u8 sMatsudaDebugContestRound1PointsLabel[] = _("{COLOR MAGENTA}BP.");
 #endif
 
 static const u8 MatsudaDebugMenuText_Cool[] = DTR("かっこよさ", "COOL");
@@ -400,7 +406,7 @@ static const u8 MatsudaDebugMenuText_Smart[] = DTR("かしこさ", "SMART");
 static const u8 MatsudaDebugMenuText_Tough[] = DTR("たくましさ", "TOUGH");
 static const u8 MatsudaDebugMenuText_Sheen[] = DTR("けづや", "SHEEN");
 
-static const u8 *const gMatsudaDebugMenuTextList1[] =
+static const u8 *const sMatsudaDebugContestConditionLabels[] =
     {
         MatsudaDebugMenuText_Cool,
         MatsudaDebugMenuText_Cute,
@@ -416,7 +422,7 @@ static const u8 MatsudaDebugMenuText_CuteContest[] = DTR("かわいさコンテ�
 static const u8 MatsudaDebugMenuText_SmartContest[] = DTR("かしこさコンテスト　", "SMART CONTEST");
 static const u8 MatsudaDebugMenuText_ToughContest[] = DTR("たくましさコンテスト", "TOUGH CONTEST");
 
-static const u8 *const gMatsudaDebugMenuTextList2[] =
+static const u8 *const sMatsudaDebugContestCategoryTitles[] =
     {
         MatsudaDebugMenuText_CoolContest,
         MatsudaDebugMenuText_BeautyContest,
@@ -430,7 +436,7 @@ static const u8 MatsudaDebugMenuText_Verdanturf[] = DTR("シダケ/スーパー�
 static const u8 MatsudaDebugMenuText_Slateport[] = DTR("カイナ/ハイパー　", "SLATEPORT/HYPER"); // Slateport / Hyper
 static const u8 MatsudaDebugMenuText_Lilycove[] = DTR("ミナモ/マスター　", "LILYCOVE/MASTER"); // Lilycove / Master
 
-static const u8 *const gMatsudaDebugMenuTextList3[] =
+static const u8 *const sMatsudaDebugContestRankLabels[] =
     {
         MatsudaDebugMenuText_Fallarbor,
         MatsudaDebugMenuText_Verdanturf,
@@ -438,7 +444,7 @@ static const u8 *const gMatsudaDebugMenuTextList3[] =
         MatsudaDebugMenuText_Lilycove,
     };
 
-static const struct OamData gUnknown_083C9400 =
+static const struct OamData sMatsudaDebugTextSpriteOamData =
     {
         .y = 0,
         .affineMode = ST_OAM_AFFINE_OFF,
@@ -455,7 +461,7 @@ static const struct OamData gUnknown_083C9400 =
         .affineParam = 0,
     };
 
-static void sub_80AA064(void)
+static void CB2_MatsudaDebugContestEditor(void)
 {
     AnimateSprites();
     BuildOamBuffer();
@@ -465,7 +471,7 @@ static void sub_80AA064(void)
         SetMainCallback2(CB2_ReturnToFieldWithOpenMenu);
 }
 
-static void sub_80AA090(void)
+static void VBlankCB_MatsudaDebugContestEditor(void)
 {
     REG_BG0HOFS = gBattle_BG0_X;
     REG_BG0VOFS = gBattle_BG0_Y;
@@ -481,7 +487,12 @@ static void sub_80AA090(void)
     ScanlineEffect_InitHBlankDmaTransfer();
 }
 
-static void sub_80AA10C(void)
+#define sMatsudaContestCursorColumn       data[0]
+#define sMatsudaContestCursorRow          data[1]
+#define sMatsudaContestCursorContestantId data[2]
+#define sMatsudaContestCursorCategory     data[3]
+
+static void OpenMatsudaDebugContestEditor(void)
 {
     u8 i;
     u8 zero;
@@ -489,15 +500,15 @@ static void sub_80AA10C(void)
 
     gPaletteFade.bufferTransferDisabled = TRUE;
     SetVBlankCallback(NULL);
-    sub_80A9F50();
+    InitMatsudaDebugContestEditorDisplay();
     ScanlineEffect_Clear();
     ResetPaletteFade();
     ResetSpriteData();
     ResetTasks();
     FreeAllSpritePalettes();
-    sub_80A9FE4();
-    SetVBlankCallback(sub_80AA090);
-    SetMainCallback2(sub_80AA064);
+    InitMatsudaDebugContestEditorTextGraphics();
+    SetVBlankCallback(VBlankCB_MatsudaDebugContestEditor);
+    SetMainCallback2(CB2_MatsudaDebugContestEditor);
     gPaletteFade.bufferTransferDisabled = FALSE;
     gContestMonPartyIndex = 0;
 
@@ -506,123 +517,123 @@ static void sub_80AA10C(void)
 
     CreateContestMonFromParty(gContestMonPartyIndex);
 
-    for (i = 0; i < (s32)ARRAY_COUNT(gMatsudaDebugMenuTextList1); i++)
+    for (i = 0; i < (s32)ARRAY_COUNT(sMatsudaDebugContestConditionLabels); i++)
     {
-        Text_InitWindowAndPrintText(&gMenuWindow, gMatsudaDebugMenuTextList1[i],
+        Text_InitWindowAndPrintText(&gMenuWindow, sMatsudaDebugContestConditionLabels[i],
             (0xA * i + 0x2A), gMatsudaDebugMenuContestTopLeft[i][0],
             gMatsudaDebugMenuContestTopLeft[i][1]);
     }
 
     gSpecialVar_ContestCategory = gSpecialVar_ContestRank = 0;
     zero = 0; // it's possible this was some assignment that matsuda used to quickly edit and test things without changing whats passed to the later functions.
-    sub_80AA5BC(zero);
-    sub_80AA5E8(gSpecialVar_ContestRank);
+    PrintMatsudaDebugContestCategory(zero);
+    PrintMatsudaDebugContestRank(gSpecialVar_ContestRank);
     Text_InitWindowAndPrintText(&gMenuWindow, gMatsudaDebugMenu_GoBackText, 0xD6, 0x12, 0x12);
-    Text_InitWindowAndPrintText(&gMenuWindow, gMatsudaDebugMenu_BattlePointsText, 0xDC, zero, 0xC);
-    LoadSpriteSheet(gUnknown_083C92B4);
-    LoadSpritePalette(gUnknown_083C92BC);
-    sub_80AA280(CONTESTANT_COUNT - 1);
-    sub_80AA658(CONTESTANT_COUNT - 1);
-    sub_80AA614(CONTESTANT_COUNT - 1, zero);
-    spriteId = CreateSprite(&gSpriteTemplate_83C92CC, gUnknown_083C9296[3], gUnknown_083C92A8[1], 5);
-    gSprites[spriteId].data[0] = 1;
-    gSprites[spriteId].data[1] = 1;
-    gSprites[spriteId].data[2] = CONTESTANT_COUNT - 1;
-    gSprites[spriteId].data[3] = zero; // only this assignment of zero is necessary. other replacements of 0 with zero do not change the asm, compiler will treat it the same.
+    Text_InitWindowAndPrintText(&gMenuWindow, sMatsudaDebugContestRound1PointsLabel, 0xDC, zero, 0xC);
+    LoadSpriteSheet(gMatsudaDebugContestCursorSpriteSheet);
+    LoadSpritePalette(gMatsudaDebugContestCursorSpritePalette);
+    PrintMatsudaDebugContestantNames(CONTESTANT_COUNT - 1);
+    PrintMatsudaDebugContestantData(CONTESTANT_COUNT - 1);
+    PrintMatsudaDebugContestantRound1Points(CONTESTANT_COUNT - 1, zero);
+    spriteId = CreateSprite(&gMatsudaDebugContestCursorSpriteTemplate, gMatsudaDebugContestCursorXCoords[3], gMatsudaDebugContestCursorYCoords[1], 5);
+    gSprites[spriteId].sMatsudaContestCursorColumn = 1;
+    gSprites[spriteId].sMatsudaContestCursorRow = 1;
+    gSprites[spriteId].sMatsudaContestCursorContestantId = CONTESTANT_COUNT - 1;
+    gSprites[spriteId].sMatsudaContestCursorCategory = zero; // only this assignment of zero is necessary. other replacements of 0 with zero do not change the asm, compiler will treat it the same.
 }
 
-void sub_80AA280(u8 var) // no?
+void PrintMatsudaDebugContestantNames(u8 selectedContestantId) // no?
 {
     u8 i;
 
     Text_FillWindowRectDefPalette(&gMenuWindow, 0, 0, 0, 0x1E, 3);
-    StringCopy(gSharedMem, gMatsudaDebugMenu_StartText);
-    StringAppend(gSharedMem, gContestMons[var].trainerName);
+    StringCopy(gSharedMem, sMatsudaDebugSelectedContestantNamePrefix);
+    StringAppend(gSharedMem, gContestMons[selectedContestantId].trainerName);
 
     for (i = 0; i < CONTESTANT_COUNT; i++)
     {
-        if (var == i)
-            Text_InitWindowAndPrintText(&gMenuWindow, gSharedMem, 10 * i + 2, gUnknown_083C926E[i][0], gUnknown_083C926E[i][1]);
+        if (selectedContestantId == i)
+            Text_InitWindowAndPrintText(&gMenuWindow, gSharedMem, 10 * i + 2, gMatsudaDebugContestantNameCoords[i][0], gMatsudaDebugContestantNameCoords[i][1]);
         else
-            Text_InitWindowAndPrintText(&gMenuWindow, gContestMons[i].trainerName, 10 * i + 2, gUnknown_083C926E[i][0], gUnknown_083C926E[i][1]);
+            Text_InitWindowAndPrintText(&gMenuWindow, gContestMons[i].trainerName, 10 * i + 2, gMatsudaDebugContestantNameCoords[i][0], gMatsudaDebugContestantNameCoords[i][1]);
     }
 }
 
-static void sub_80AA340(u8 var)
+static void PrintMatsudaDebugContestantCool(u8 contestantId)
 {
-    ConvertIntToDecimalStringN(gSharedMem, gContestMons[var].cool, STR_CONV_MODE_RIGHT_ALIGN, 3);
-    Text_InitWindowAndPrintText(&gMenuWindow, gSharedMem, 0x66, gUnknown_083C9282[0], gUnknown_083C9282[1]);
+    ConvertIntToDecimalStringN(gSharedMem, gContestMons[contestantId].cool, STR_CONV_MODE_RIGHT_ALIGN, 3);
+    Text_InitWindowAndPrintText(&gMenuWindow, gSharedMem, 0x66, gMatsudaDebugContestConditionValueCoords[0], gMatsudaDebugContestConditionValueCoords[1]);
 }
 
-static void sub_80AA388(u8 var)
+static void PrintMatsudaDebugContestantCute(u8 contestantId)
 {
-    ConvertIntToDecimalStringN(gSharedMem, gContestMons[var].cute, STR_CONV_MODE_RIGHT_ALIGN, 3);
-    Text_InitWindowAndPrintText(&gMenuWindow, gSharedMem, 0x6C, gUnknown_083C9282[2], gUnknown_083C9282[3]);
+    ConvertIntToDecimalStringN(gSharedMem, gContestMons[contestantId].cute, STR_CONV_MODE_RIGHT_ALIGN, 3);
+    Text_InitWindowAndPrintText(&gMenuWindow, gSharedMem, 0x6C, gMatsudaDebugContestConditionValueCoords[2], gMatsudaDebugContestConditionValueCoords[3]);
 }
 
-static void sub_80AA3D0(u8 var)
+static void PrintMatsudaDebugContestantBeauty(u8 contestantId)
 {
-    ConvertIntToDecimalStringN(gSharedMem, gContestMons[var].beauty, STR_CONV_MODE_RIGHT_ALIGN, 3);
-    Text_InitWindowAndPrintText(&gMenuWindow, gSharedMem, 0x72, gUnknown_083C9282[4], gUnknown_083C9282[5]);
+    ConvertIntToDecimalStringN(gSharedMem, gContestMons[contestantId].beauty, STR_CONV_MODE_RIGHT_ALIGN, 3);
+    Text_InitWindowAndPrintText(&gMenuWindow, gSharedMem, 0x72, gMatsudaDebugContestConditionValueCoords[4], gMatsudaDebugContestConditionValueCoords[5]);
 }
 
-static void sub_80AA418(u8 var)
+static void PrintMatsudaDebugContestantSmart(u8 contestantId)
 {
-    ConvertIntToDecimalStringN(gSharedMem, gContestMons[var].smart, STR_CONV_MODE_RIGHT_ALIGN, 3);
-    Text_InitWindowAndPrintText(&gMenuWindow, gSharedMem, 0x78, gUnknown_083C9282[6], gUnknown_083C9282[7]);
+    ConvertIntToDecimalStringN(gSharedMem, gContestMons[contestantId].smart, STR_CONV_MODE_RIGHT_ALIGN, 3);
+    Text_InitWindowAndPrintText(&gMenuWindow, gSharedMem, 0x78, gMatsudaDebugContestConditionValueCoords[6], gMatsudaDebugContestConditionValueCoords[7]);
 }
 
-static void sub_80AA460(u8 var)
+static void PrintMatsudaDebugContestantTough(u8 contestantId)
 {
-    ConvertIntToDecimalStringN(gSharedMem, gContestMons[var].tough, STR_CONV_MODE_RIGHT_ALIGN, 3);
-    Text_InitWindowAndPrintText(&gMenuWindow, gSharedMem, 0x7E, gUnknown_083C9282[8], gUnknown_083C9282[9]);
+    ConvertIntToDecimalStringN(gSharedMem, gContestMons[contestantId].tough, STR_CONV_MODE_RIGHT_ALIGN, 3);
+    Text_InitWindowAndPrintText(&gMenuWindow, gSharedMem, 0x7E, gMatsudaDebugContestConditionValueCoords[8], gMatsudaDebugContestConditionValueCoords[9]);
 }
 
-static void sub_80AA4A8(u8 var)
+static void PrintMatsudaDebugContestantSheen(u8 contestantId)
 {
-    ConvertIntToDecimalStringN(gSharedMem, gContestMons[var].sheen, STR_CONV_MODE_RIGHT_ALIGN, 3);
-    Text_InitWindowAndPrintText(&gMenuWindow, gSharedMem, 0x84, gUnknown_083C9282[10], gUnknown_083C9282[11]);
+    ConvertIntToDecimalStringN(gSharedMem, gContestMons[contestantId].sheen, STR_CONV_MODE_RIGHT_ALIGN, 3);
+    Text_InitWindowAndPrintText(&gMenuWindow, gSharedMem, 0x84, gMatsudaDebugContestConditionValueCoords[10], gMatsudaDebugContestConditionValueCoords[11]);
 }
 
-static void sub_80AA4F0(u8 var1, u8 var2)
+static void PrintMatsudaDebugContestantMove(u8 contestantId, u8 moveSlot)
 {
-    Text_FillWindowRectDefPalette(&gMenuWindow, 0, gUnknown_083C928E[var2][0], gUnknown_083C928E[var2][1], gUnknown_083C928E[var2][0] + 7, gUnknown_083C928E[var2][1] + 1);
-    Text_InitWindowAndPrintText(&gMenuWindow, gMoveNames[gContestMons[var1].moves[var2]], 0x8A + var2 * 14, gUnknown_083C928E[var2][0], gUnknown_083C928E[var2][1]);
-    ConvertIntToDecimalStringN(gStringVar1, gContestMons[var1].moves[var2], STR_CONV_MODE_LEADING_ZEROS, 3);
-    Text_InitWindowAndPrintText(&gMenuWindow, gStringVar1, 0xFA + var2 * 6, gUnknown_083C928E[var2][0] + 7, gUnknown_083C928E[var2][1]);
+    Text_FillWindowRectDefPalette(&gMenuWindow, 0, gMatsudaDebugContestMoveCoords[moveSlot][0], gMatsudaDebugContestMoveCoords[moveSlot][1], gMatsudaDebugContestMoveCoords[moveSlot][0] + 7, gMatsudaDebugContestMoveCoords[moveSlot][1] + 1);
+    Text_InitWindowAndPrintText(&gMenuWindow, gMoveNames[gContestMons[contestantId].moves[moveSlot]], 0x8A + moveSlot * 14, gMatsudaDebugContestMoveCoords[moveSlot][0], gMatsudaDebugContestMoveCoords[moveSlot][1]);
+    ConvertIntToDecimalStringN(gStringVar1, gContestMons[contestantId].moves[moveSlot], STR_CONV_MODE_LEADING_ZEROS, 3);
+    Text_InitWindowAndPrintText(&gMenuWindow, gStringVar1, 0xFA + moveSlot * 6, gMatsudaDebugContestMoveCoords[moveSlot][0] + 7, gMatsudaDebugContestMoveCoords[moveSlot][1]);
 }
 
-static void sub_80AA5BC(u8 var)
+static void PrintMatsudaDebugContestCategory(u8 category)
 {
-    Text_InitWindowAndPrintText(&gMenuWindow, gMatsudaDebugMenuTextList2[var], 0xC2, 3, 0x12);
+    Text_InitWindowAndPrintText(&gMenuWindow, sMatsudaDebugContestCategoryTitles[category], 0xC2, 3, 0x12);
 }
 
-void sub_80AA5E8(u8 var)
+void PrintMatsudaDebugContestRank(u8 rank)
 {
-    Text_InitWindowAndPrintText(&gMenuWindow, gMatsudaDebugMenuTextList3[var], 0xE8, 3, 4);
+    Text_InitWindowAndPrintText(&gMenuWindow, sMatsudaDebugContestRankLabels[rank], 0xE8, 3, 4);
 }
 
-static void sub_80AA614(u8 var1, u8 var2)
+static void PrintMatsudaDebugContestantRound1Points(u8 contestantId, u8 category)
 {
-    u16 var = CalculateContestantRound1Points(var1, var2);
+    u16 points = CalculateContestantRound1Points(contestantId, category);
 
-    ConvertIntToDecimalStringN(gSharedMem, var, STR_CONV_MODE_RIGHT_ALIGN, 3);
+    ConvertIntToDecimalStringN(gSharedMem, points, STR_CONV_MODE_RIGHT_ALIGN, 3);
     Text_InitWindowAndPrintText(&gMenuWindow, gSharedMem, 0xE2, 3, 0xC);
 }
 
-void sub_80AA658(u8 var)
+void PrintMatsudaDebugContestantData(u8 contestantId)
 {
     u8 i;
 
-    sub_80AA340(var);
-    sub_80AA388(var);
-    sub_80AA3D0(var);
-    sub_80AA418(var);
-    sub_80AA460(var);
-    sub_80AA4A8(var);
+    PrintMatsudaDebugContestantCool(contestantId);
+    PrintMatsudaDebugContestantCute(contestantId);
+    PrintMatsudaDebugContestantBeauty(contestantId);
+    PrintMatsudaDebugContestantSmart(contestantId);
+    PrintMatsudaDebugContestantTough(contestantId);
+    PrintMatsudaDebugContestantSheen(contestantId);
 
     for (i = 0; i < MAX_MON_MOVES; i++)
-        sub_80AA4F0(var, i);
+        PrintMatsudaDebugContestantMove(contestantId, i);
 }
 
 void SetDebugMonForContest(void)
@@ -639,217 +650,217 @@ void SetDebugMonForContest(void)
     SetMonData(&gPlayerParty[0], MON_DATA_MOVE4, &gContestMons[gContestPlayerMonIndex].moves[3]);
 }
 
-void sub_80AA754(struct Sprite *sprite)
+void SpriteCB_MatsudaDebugContestCursor(struct Sprite *sprite)
 {
     switch (gMain.newAndRepeatedKeys)
     {
     case DPAD_RIGHT:
     case DPAD_LEFT:
-        sprite->data[0] ^= 1;
+        sprite->sMatsudaContestCursorColumn ^= 1;
         break;
     case DPAD_UP:
-        if (sprite->data[1] == 0)
-            sprite->data[1] = (s32)ARRAY_COUNT(gUnknown_083C92E4) - 1;
+        if (sprite->sMatsudaContestCursorRow == 0)
+            sprite->sMatsudaContestCursorRow = (s32)ARRAY_COUNT(sMatsudaDebugContestCursorActions) - 1;
         else
-            sprite->data[1]--;
+            sprite->sMatsudaContestCursorRow--;
         break;
     case DPAD_DOWN:
-        if (sprite->data[1] == (s32)ARRAY_COUNT(gUnknown_083C92E4) - 1)
-            sprite->data[1] = 0;
+        if (sprite->sMatsudaContestCursorRow == (s32)ARRAY_COUNT(sMatsudaDebugContestCursorActions) - 1)
+            sprite->sMatsudaContestCursorRow = 0;
         else
-            sprite->data[1]++;
+            sprite->sMatsudaContestCursorRow++;
         break;
     case A_BUTTON:
-        gUnknown_083C92E4[sprite->data[1]][sprite->data[0]](sprite, 1);
-        sub_80AA614(sprite->data[2], sprite->data[3]);
+        sMatsudaDebugContestCursorActions[sprite->sMatsudaContestCursorRow][sprite->sMatsudaContestCursorColumn](sprite, 1);
+        PrintMatsudaDebugContestantRound1Points(sprite->sMatsudaContestCursorContestantId, sprite->sMatsudaContestCursorCategory);
         break;
     case B_BUTTON:
-        gUnknown_083C92E4[sprite->data[1]][sprite->data[0]](sprite, -1);
-        sub_80AA614(sprite->data[2], sprite->data[3]);
+        sMatsudaDebugContestCursorActions[sprite->sMatsudaContestCursorRow][sprite->sMatsudaContestCursorColumn](sprite, -1);
+        PrintMatsudaDebugContestantRound1Points(sprite->sMatsudaContestCursorContestantId, sprite->sMatsudaContestCursorCategory);
         break;
     case R_BUTTON:
-        gUnknown_083C92E4[sprite->data[1]][sprite->data[0]](sprite, 10);
-        sub_80AA614(sprite->data[2], sprite->data[3]);
+        sMatsudaDebugContestCursorActions[sprite->sMatsudaContestCursorRow][sprite->sMatsudaContestCursorColumn](sprite, 10);
+        PrintMatsudaDebugContestantRound1Points(sprite->sMatsudaContestCursorContestantId, sprite->sMatsudaContestCursorCategory);
         break;
     case L_BUTTON:
-        gUnknown_083C92E4[sprite->data[1]][sprite->data[0]](sprite, -10);
-        sub_80AA614(sprite->data[2], sprite->data[3]);
+        sMatsudaDebugContestCursorActions[sprite->sMatsudaContestCursorRow][sprite->sMatsudaContestCursorColumn](sprite, -10);
+        PrintMatsudaDebugContestantRound1Points(sprite->sMatsudaContestCursorContestantId, sprite->sMatsudaContestCursorCategory);
         break;
     case START_BUTTON:
-        sub_80AAD08(sprite, 1);
+        StartMatsudaDebugContest(sprite, 1);
         break;
     }
-    sprite->x = gUnknown_083C9296[sprite->data[0] + sprite->data[1] * 2];
-    sprite->y = gUnknown_083C92A8[sprite->data[1]];
+    sprite->x = gMatsudaDebugContestCursorXCoords[sprite->sMatsudaContestCursorColumn + sprite->sMatsudaContestCursorRow * 2];
+    sprite->y = gMatsudaDebugContestCursorYCoords[sprite->sMatsudaContestCursorRow];
 }
 
-static void sub_80AA8A0(struct Sprite *sprite, s8 var1, u8 var2)
+static void SelectMatsudaDebugContestant(struct Sprite *sprite, s8 delta, u8 contestantId)
 {
-    if (var1 == 1)
+    if (delta == 1)
     {
-        sprite->data[2] = var2;
-        sub_80AA280(var2);
-        sub_80AA658(sprite->data[2]);
+        sprite->sMatsudaContestCursorContestantId = contestantId;
+        PrintMatsudaDebugContestantNames(contestantId);
+        PrintMatsudaDebugContestantData(sprite->sMatsudaContestCursorContestantId);
     }
 }
 
-void sub_80AA8C8(struct Sprite *sprite, s8 var1)
+void SelectMatsudaDebugContestant0(struct Sprite *sprite, s8 delta)
 {
-    sub_80AA8A0(sprite, var1, 0);
+    SelectMatsudaDebugContestant(sprite, delta, 0);
 }
 
-void sub_80AA8D8(struct Sprite *sprite, s8 var1)
+void SelectMatsudaDebugContestant1(struct Sprite *sprite, s8 delta)
 {
-    sub_80AA8A0(sprite, var1, 1);
+    SelectMatsudaDebugContestant(sprite, delta, 1);
 }
 
-void sub_80AA8E8(struct Sprite *sprite, s8 var1)
+void SelectMatsudaDebugContestant2(struct Sprite *sprite, s8 delta)
 {
-    sub_80AA8A0(sprite, var1, 2);
+    SelectMatsudaDebugContestant(sprite, delta, 2);
 }
 
-void sub_80AA8F8(struct Sprite *sprite, s8 var1)
+void SelectMatsudaDebugContestant3(struct Sprite *sprite, s8 delta)
 {
-    sub_80AA8A0(sprite, var1, 3);
+    SelectMatsudaDebugContestant(sprite, delta, 3);
 }
 
-static u8 sub_80AA908(u32 a1, u8 a2, s8 a3) // first param is unused.
+static u8 AdjustMatsudaDebugContestCondition(u32 unusedContestantId, u8 condition, s8 delta) // first param is unused.
 {
-    s16 val = a2 + a3;
+    s16 adjustedCondition = condition + delta;
 
-    if (val > MAX_CONDITION)
-        val = MAX_CONDITION;
-    else if (val < 0)
-        val = 0;
+    if (adjustedCondition > MAX_CONDITION)
+        adjustedCondition = MAX_CONDITION;
+    else if (adjustedCondition < 0)
+        adjustedCondition = 0;
 
-    return val;
+    return adjustedCondition;
 }
 
-void sub_80AA930(struct Sprite *sprite, s8 var2)
+void AdjustMatsudaDebugContestantCool(struct Sprite *sprite, s8 delta)
 {
-    u8 val = sprite->data[2];
+    u8 contestantId = sprite->sMatsudaContestCursorContestantId;
 
-    gContestMons[sprite->data[2]].cool = sub_80AA908(val, gContestMons[sprite->data[2]].cool, var2);
-    sub_80AA340(sprite->data[2]);
+    gContestMons[sprite->sMatsudaContestCursorContestantId].cool = AdjustMatsudaDebugContestCondition(contestantId, gContestMons[sprite->sMatsudaContestCursorContestantId].cool, delta);
+    PrintMatsudaDebugContestantCool(sprite->sMatsudaContestCursorContestantId);
 }
 
-void sub_80AA974(struct Sprite *sprite, s8 var2)
+void AdjustMatsudaDebugContestantCute(struct Sprite *sprite, s8 delta)
 {
-    u8 val = sprite->data[2];
+    u8 contestantId = sprite->sMatsudaContestCursorContestantId;
 
-    gContestMons[sprite->data[2]].cute = sub_80AA908(val, gContestMons[sprite->data[2]].cute, var2);
-    sub_80AA388(sprite->data[2]);
+    gContestMons[sprite->sMatsudaContestCursorContestantId].cute = AdjustMatsudaDebugContestCondition(contestantId, gContestMons[sprite->sMatsudaContestCursorContestantId].cute, delta);
+    PrintMatsudaDebugContestantCute(sprite->sMatsudaContestCursorContestantId);
 }
 
-void sub_80AA9B8(struct Sprite *sprite, s8 var2)
+void AdjustMatsudaDebugContestantBeauty(struct Sprite *sprite, s8 delta)
 {
-    u8 val = sprite->data[2];
+    u8 contestantId = sprite->sMatsudaContestCursorContestantId;
 
-    gContestMons[sprite->data[2]].beauty = sub_80AA908(val, gContestMons[sprite->data[2]].beauty, var2);
-    sub_80AA3D0(sprite->data[2]);
+    gContestMons[sprite->sMatsudaContestCursorContestantId].beauty = AdjustMatsudaDebugContestCondition(contestantId, gContestMons[sprite->sMatsudaContestCursorContestantId].beauty, delta);
+    PrintMatsudaDebugContestantBeauty(sprite->sMatsudaContestCursorContestantId);
 }
 
-void sub_80AA9FC(struct Sprite *sprite, s8 var2)
+void AdjustMatsudaDebugContestantSmart(struct Sprite *sprite, s8 delta)
 {
-    u8 val = sprite->data[2];
+    u8 contestantId = sprite->sMatsudaContestCursorContestantId;
 
-    gContestMons[sprite->data[2]].smart = sub_80AA908(val, gContestMons[sprite->data[2]].smart, var2);
-    sub_80AA418(sprite->data[2]);
+    gContestMons[sprite->sMatsudaContestCursorContestantId].smart = AdjustMatsudaDebugContestCondition(contestantId, gContestMons[sprite->sMatsudaContestCursorContestantId].smart, delta);
+    PrintMatsudaDebugContestantSmart(sprite->sMatsudaContestCursorContestantId);
 }
 
-void sub_80AAA40(struct Sprite *sprite, s8 var2)
+void AdjustMatsudaDebugContestantTough(struct Sprite *sprite, s8 delta)
 {
-    u8 val = sprite->data[2];
+    u8 contestantId = sprite->sMatsudaContestCursorContestantId;
 
-    gContestMons[sprite->data[2]].tough = sub_80AA908(val, gContestMons[sprite->data[2]].tough, var2);
-    sub_80AA460(sprite->data[2]);
+    gContestMons[sprite->sMatsudaContestCursorContestantId].tough = AdjustMatsudaDebugContestCondition(contestantId, gContestMons[sprite->sMatsudaContestCursorContestantId].tough, delta);
+    PrintMatsudaDebugContestantTough(sprite->sMatsudaContestCursorContestantId);
 }
 
-void sub_80AAA84(struct Sprite *sprite, s8 var2)
+void AdjustMatsudaDebugContestantSheen(struct Sprite *sprite, s8 delta)
 {
-    u8 val = sprite->data[2];
+    u8 contestantId = sprite->sMatsudaContestCursorContestantId;
 
-    gContestMons[sprite->data[2]].sheen = sub_80AA908(val, gContestMons[sprite->data[2]].sheen, var2);
-    sub_80AA4A8(sprite->data[2]);
+    gContestMons[sprite->sMatsudaContestCursorContestantId].sheen = AdjustMatsudaDebugContestCondition(contestantId, gContestMons[sprite->sMatsudaContestCursorContestantId].sheen, delta);
+    PrintMatsudaDebugContestantSheen(sprite->sMatsudaContestCursorContestantId);
 }
 
 // a similar function is at 0x80AA908, however, it apparently returns the wrong type (u8 vs u16).
-static u16 sub_80AAAC8(u32 a1, u16 a2, s8 a3) // first param is unused.
+static u16 AdjustMatsudaDebugContestMoveId(u32 unusedContestantId, u16 moveId, s8 delta) // first param is unused.
 {
-    s16 val = a2 + a3;
+    s16 adjustedMoveId = moveId + delta;
 
-    if (val > MOVES_COUNT - 1)
-        val = 1;
-    else if (val < 0)
-        val = MOVES_COUNT - 1;
+    if (adjustedMoveId > MOVES_COUNT - 1)
+        adjustedMoveId = 1;
+    else if (adjustedMoveId < 0)
+        adjustedMoveId = MOVES_COUNT - 1;
 
-    return val;
+    return adjustedMoveId;
 }
 
-void sub_80AAAF0(struct Sprite *sprite, s8 var2)
+void AdjustMatsudaDebugContestantMove1(struct Sprite *sprite, s8 delta)
 {
-    u8 val = sprite->data[2];
+    u8 contestantId = sprite->sMatsudaContestCursorContestantId;
 
-    gContestMons[sprite->data[2]].moves[0] = sub_80AAAC8(val, gContestMons[sprite->data[2]].moves[0], var2);
-    sub_80AA4F0(sprite->data[2], 0);
+    gContestMons[sprite->sMatsudaContestCursorContestantId].moves[0] = AdjustMatsudaDebugContestMoveId(contestantId, gContestMons[sprite->sMatsudaContestCursorContestantId].moves[0], delta);
+    PrintMatsudaDebugContestantMove(sprite->sMatsudaContestCursorContestantId, 0);
 }
 
-void sub_80AAB30(struct Sprite *sprite, s8 var2)
+void AdjustMatsudaDebugContestantMove2(struct Sprite *sprite, s8 delta)
 {
-    u8 val = sprite->data[2];
+    u8 contestantId = sprite->sMatsudaContestCursorContestantId;
 
-    gContestMons[sprite->data[2]].moves[1] = sub_80AAAC8(val, gContestMons[sprite->data[2]].moves[1], var2);
-    sub_80AA4F0(sprite->data[2], 1);
+    gContestMons[sprite->sMatsudaContestCursorContestantId].moves[1] = AdjustMatsudaDebugContestMoveId(contestantId, gContestMons[sprite->sMatsudaContestCursorContestantId].moves[1], delta);
+    PrintMatsudaDebugContestantMove(sprite->sMatsudaContestCursorContestantId, 1);
 }
 
-void sub_80AAB70(struct Sprite *sprite, s8 var2)
+void AdjustMatsudaDebugContestantMove3(struct Sprite *sprite, s8 delta)
 {
-    u8 val = sprite->data[2];
+    u8 contestantId = sprite->sMatsudaContestCursorContestantId;
 
-    gContestMons[sprite->data[2]].moves[2] = sub_80AAAC8(val, gContestMons[sprite->data[2]].moves[2], var2);
-    sub_80AA4F0(sprite->data[2], 2);
+    gContestMons[sprite->sMatsudaContestCursorContestantId].moves[2] = AdjustMatsudaDebugContestMoveId(contestantId, gContestMons[sprite->sMatsudaContestCursorContestantId].moves[2], delta);
+    PrintMatsudaDebugContestantMove(sprite->sMatsudaContestCursorContestantId, 2);
 }
 
-void sub_80AABB0(struct Sprite *sprite, s8 var2)
+void AdjustMatsudaDebugContestantMove4(struct Sprite *sprite, s8 delta)
 {
-    u8 val = sprite->data[2];
+    u8 contestantId = sprite->sMatsudaContestCursorContestantId;
 
-    gContestMons[sprite->data[2]].moves[3] = sub_80AAAC8(val, gContestMons[sprite->data[2]].moves[3], var2);
-    sub_80AA4F0(sprite->data[2], 3);
+    gContestMons[sprite->sMatsudaContestCursorContestantId].moves[3] = AdjustMatsudaDebugContestMoveId(contestantId, gContestMons[sprite->sMatsudaContestCursorContestantId].moves[3], delta);
+    PrintMatsudaDebugContestantMove(sprite->sMatsudaContestCursorContestantId, 3);
 }
 
-void sub_80AABF0(struct Sprite *sprite, s8 var2)
+void AdjustMatsudaDebugContestCategory(struct Sprite *sprite, s8 delta)
 {
-    s8 a = (var2 > 0) ? 1 : -1;
-    s8 r4 = sprite->data[3] + a;
+    s8 categoryStep = (delta > 0) ? 1 : -1;
+    s8 category = sprite->sMatsudaContestCursorCategory + categoryStep;
 
-    if (r4 < CONTEST_CATEGORY_COOL)
-        r4 = CONTEST_CATEGORY_COOL;
-    else if (r4 > CONTEST_CATEGORY_TOUGH)
-        r4 = CONTEST_CATEGORY_TOUGH;
-    sub_80AA5BC(r4);
-    sprite->data[3] = r4;
-    gSpecialVar_ContestCategory = sprite->data[3];
-    SetContestants(sprite->data[3], gSpecialVar_ContestRank);
-    sub_80AA280(sprite->data[2]);
-    sub_80AA658(sprite->data[2]);
+    if (category < CONTEST_CATEGORY_COOL)
+        category = CONTEST_CATEGORY_COOL;
+    else if (category > CONTEST_CATEGORY_TOUGH)
+        category = CONTEST_CATEGORY_TOUGH;
+    PrintMatsudaDebugContestCategory(category);
+    sprite->sMatsudaContestCursorCategory = category;
+    gSpecialVar_ContestCategory = sprite->sMatsudaContestCursorCategory;
+    SetContestants(sprite->sMatsudaContestCursorCategory, gSpecialVar_ContestRank);
+    PrintMatsudaDebugContestantNames(sprite->sMatsudaContestCursorContestantId);
+    PrintMatsudaDebugContestantData(sprite->sMatsudaContestCursorContestantId);
 }
 
-void sub_80AAC5C(struct Sprite *sprite, s8 var2)
+void AdjustMatsudaDebugContestRank(struct Sprite *sprite, s8 delta)
 {
-    if (var2 > 0)
+    if (delta > 0)
         gSpecialVar_ContestRank++;
     else if (gSpecialVar_ContestRank != CONTEST_RANK_NORMAL)
         gSpecialVar_ContestRank--;
     if (gSpecialVar_ContestRank > CONTEST_RANK_MASTER)
         gSpecialVar_ContestRank = CONTEST_RANK_MASTER;
-    sub_80AA5E8(gSpecialVar_ContestRank);
+    PrintMatsudaDebugContestRank(gSpecialVar_ContestRank);
     SetContestants(gSpecialVar_ContestCategory, gSpecialVar_ContestRank);
-    sub_80AA280(sprite->data[2]);
-    sub_80AA658(sprite->data[2]);
+    PrintMatsudaDebugContestantNames(sprite->sMatsudaContestCursorContestantId);
+    PrintMatsudaDebugContestantData(sprite->sMatsudaContestCursorContestantId);
 }
 
-void sub_80AACC4(void)
+void CB2_StartMatsudaDebugContest(void)
 {
     UpdatePaletteFade();
     if (!gPaletteFade.active)
@@ -861,19 +872,19 @@ void sub_80AACC4(void)
     }
 }
 
-void sub_80AAD08(struct Sprite *sprite, s8 var2)
+void StartMatsudaDebugContest(struct Sprite *sprite, s8 delta)
 {
-    if (var2 == 1)
+    if (delta == 1)
     {
-        gSharedMem[0] = sprite->data[3];
-        SetMainCallback2(sub_80AACC4);
+        gSharedMem[0] = sprite->sMatsudaContestCursorCategory;
+        SetMainCallback2(CB2_StartMatsudaDebugContest);
         BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB(0, 0, 0));
     }
 }
 
-void sub_80AAD44(struct Sprite *sprite, s8 var2)
+void ReturnToFieldWithMatsudaDebugContestScores(struct Sprite *sprite, s8 delta)
 {
-    if (var2 == 1)
+    if (delta == 1)
     {
         int i;
 
@@ -884,16 +895,21 @@ void sub_80AAD44(struct Sprite *sprite, s8 var2)
     }
 }
 
-void sub_80AAD84(u8 *string, u8 b, u8 c, u8 d)
+#undef sMatsudaContestCursorColumn
+#undef sMatsudaContestCursorRow
+#undef sMatsudaContestCursorContestantId
+#undef sMatsudaContestCursorCategory
+
+void PrintMatsudaDebugTextSprite(u8 *string, u8 x, u8 y, u8 textSlot)
 {
     u16 len;
-    u8 r7;
+    u8 oamIndex;
     s32 i;
-    u8 sp0[32];
-    u8 sp20[32];
-    u8 str2[2];
+    u8 renderBuffer[32];
+    u8 dmaSource[32];
+    u8 singleCharText[2];
 
-    DmaClear32(3, (void *)(VRAM + VRAM_SIZE - (d + 1) * 256), 0x100);
+    DmaClear32(3, (void *)(VRAM + VRAM_SIZE - (textSlot + 1) * 256), 0x100);
 
     len = StringLength(string);
     if (len > 8)
@@ -901,44 +917,44 @@ void sub_80AAD84(u8 *string, u8 b, u8 c, u8 d)
 
     for (i = 0; i < len; i++)
     {
-        str2[0] = string[i];
-        str2[1] = EOS;
-        RenderTextHandleBold(sp0, str2);
-        DmaCopy32Defvars(3, sp20, (void *)(VRAM + VRAM_SIZE - (d + 1) * 256 + i * 32), sizeof(sp0));
+        singleCharText[0] = string[i];
+        singleCharText[1] = EOS;
+        RenderTextHandleBold(renderBuffer, singleCharText);
+        DmaCopy32Defvars(3, dmaSource, (void *)(VRAM + VRAM_SIZE - (textSlot + 1) * 256 + i * 32), sizeof(renderBuffer));
     }
 
-    r7 = 124 - d * 2;
+    oamIndex = 124 - textSlot * 2;
 
-    gMain.oamBuffer[r7] = gUnknown_083C9400;
-    gMain.oamBuffer[r7].tileNum = TOTAL_OBJ_TILE_COUNT - (d + 1) * 8;
-    gMain.oamBuffer[r7].x = b;
-    gMain.oamBuffer[r7].y = c;
+    gMain.oamBuffer[oamIndex] = sMatsudaDebugTextSpriteOamData;
+    gMain.oamBuffer[oamIndex].tileNum = TOTAL_OBJ_TILE_COUNT - (textSlot + 1) * 8;
+    gMain.oamBuffer[oamIndex].x = x;
+    gMain.oamBuffer[oamIndex].y = y;
 
-    gMain.oamBuffer[r7 + 1] = gUnknown_083C9400;
-    gMain.oamBuffer[r7 + 1].tileNum = gMain.oamBuffer[r7].tileNum + 4;
-    gMain.oamBuffer[r7 + 1].x = b + 32;
-    gMain.oamBuffer[r7 + 1].y = c;
+    gMain.oamBuffer[oamIndex + 1] = sMatsudaDebugTextSpriteOamData;
+    gMain.oamBuffer[oamIndex + 1].tileNum = gMain.oamBuffer[oamIndex].tileNum + 4;
+    gMain.oamBuffer[oamIndex + 1].x = x + 32;
+    gMain.oamBuffer[oamIndex + 1].y = y;
 }
 
-void unref_sub_80AAEE8(s32 a, u8 b, u8 c, u8 d)
+void PrintMatsudaDebugSignedNumberSprite(s32 value, u8 x, u8 y, u8 textSlot)
 {
     u8 string[12];
     u8 offset = 0;
 
-    if (a < 0)
+    if (value < 0)
     {
         string[0] = CHAR_HYPHEN;
         offset = 1;
     }
-    ConvertIntToDecimalStringN(string + offset, (a < 0) ? -a : a, STR_CONV_MODE_LEFT_ALIGN, 8);
-    sub_80AAD84(string, b, c, d);
+    ConvertIntToDecimalStringN(string + offset, (value < 0) ? -value : value, STR_CONV_MODE_LEFT_ALIGN, 8);
+    PrintMatsudaDebugTextSprite(string, x, y, textSlot);
 }
 
-void sub_80AAF30(void)
+void PrepareContestArtistDebugResult(void)
 {
     s32 i;
 
-    gUnknown_0203856C = 1;
+    gContestArtistDebugActive = 1;
     gContestPlayerMonIndex = CONTESTANT_COUNT - 1;
     CreateContestMonFromParty(0);
 
@@ -961,7 +977,7 @@ void sub_80AAF30(void)
 
 u8 MatsudaDebugMenu_SetHighScore(void)
 {
-    sub_80AAF30();
+    PrepareContestArtistDebugResult();
     CloseMenu();
     return TRUE;
 }
@@ -970,7 +986,7 @@ u8 MatsudaDebugMenu_ResetHighScore(void)
 {
     s32 i;
 
-    gUnknown_0203856C = 0;
+    gContestArtistDebugActive = 0;
     for (i = 0; i < CONTESTANT_COUNT; i++)
     {
         gContestMonRound1Points[i] = 0;
