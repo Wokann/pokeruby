@@ -415,7 +415,7 @@ const u8 gInitialMovementTypeFacingDirections[] = {
 #define OBJ_EVENT_PAL_TAG_QUINTY_PLUMP 0x110B
 #define OBJ_EVENT_PAL_TAG_QUINTY_PLUMP_REFLECTION 0x110C
 #define OBJ_EVENT_PAL_TAG_TRUCK 0x110D
-#define OBJ_EVENT_PAL_TAG_15 0x110E
+#define OBJ_EVENT_PAL_TAG_MACHOKE_MOVER 0x110E
 #define OBJ_EVENT_PAL_TAG_POOCHYENA 0x110F
 #define OBJ_EVENT_PAL_TAG_MAY 0x1110
 #define OBJ_EVENT_PAL_TAG_UNUSED 0x1111
@@ -454,7 +454,7 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_QuintyPlump, OBJ_EVENT_PAL_TAG_QUINTY_PLUMP},
     {gObjectEventPal_QuintyPlumpReflection, OBJ_EVENT_PAL_TAG_QUINTY_PLUMP_REFLECTION},
     {gObjectEventPal_Truck, OBJ_EVENT_PAL_TAG_TRUCK},
-    {gObjectEventPalette15, OBJ_EVENT_PAL_TAG_15},
+    {gObjectEventPal_MachokeMover, OBJ_EVENT_PAL_TAG_MACHOKE_MOVER},
     {gObjectEventPal_Poochyena, OBJ_EVENT_PAL_TAG_POOCHYENA},
     {gObjectEventPal_May, OBJ_EVENT_PAL_TAG_MAY},
     {gUnusedObjectEventPalette, OBJ_EVENT_PAL_TAG_UNUSED},
@@ -513,10 +513,10 @@ static const u16 sReflectionPaletteTags_Truck[] = {
 };
 
 const u16 gMachokeMoverReflectionPaletteTags[] = {
-    OBJ_EVENT_PAL_TAG_15,
-    OBJ_EVENT_PAL_TAG_15,
-    OBJ_EVENT_PAL_TAG_15,
-    OBJ_EVENT_PAL_TAG_15,
+    OBJ_EVENT_PAL_TAG_MACHOKE_MOVER,
+    OBJ_EVENT_PAL_TAG_MACHOKE_MOVER,
+    OBJ_EVENT_PAL_TAG_MACHOKE_MOVER,
+    OBJ_EVENT_PAL_TAG_MACHOKE_MOVER,
 };
 
 static const u16 sReflectionPaletteTags_MovingBox[] = {
@@ -573,7 +573,7 @@ static const struct ReflectionPaletteSet sSpecialObjectReflectionPaletteSets[] =
     {OBJ_EVENT_PAL_TAG_MAY, sReflectionPaletteTags_Brendan},
     {OBJ_EVENT_PAL_TAG_QUINTY_PLUMP, sReflectionPaletteTags_QuintyPlump},
     {OBJ_EVENT_PAL_TAG_TRUCK, sReflectionPaletteTags_Truck},
-    {OBJ_EVENT_PAL_TAG_15, gMachokeMoverReflectionPaletteTags},
+    {OBJ_EVENT_PAL_TAG_MACHOKE_MOVER, gMachokeMoverReflectionPaletteTags},
     {OBJ_EVENT_PAL_TAG_MOVING_BOX, sReflectionPaletteTags_MovingBox},
     {OBJ_EVENT_PAL_TAG_CABLE_CAR, sReflectionPaletteTags_CableCar},
     {OBJ_EVENT_PAL_TAG_SSTIDAL, sReflectionPaletteTags_SSTidal},
@@ -1134,7 +1134,7 @@ static u16 sCurrentSpecialObjectPaletteTag;
 
 struct ObjectEvent gObjectEvents[OBJECT_EVENTS_COUNT];
 #if DEBUG
-u8 gUnknown_Debug_03004BC0;
+u8 gDebugActiveObjectEventCount;
 #endif
 
 static void ClearObjectEvent(struct ObjectEvent *objectEvent)
@@ -1153,7 +1153,7 @@ static void ClearAllObjectEvents(void)
     for (i = 0; i < OBJECT_EVENTS_COUNT; i++)
         ClearObjectEvent(&gObjectEvents[i]);
 #if DEBUG
-    gUnknown_Debug_03004BC0 = 0;
+    gDebugActiveObjectEventCount = 0;
 #endif
 }
 
@@ -1298,7 +1298,7 @@ static u8 InitObjectEventStateFromTemplate(const struct ObjectEventTemplate *tem
     }
 
 #if DEBUG
-    gUnknown_Debug_03004BC0++;
+    gDebugActiveObjectEventCount++;
 #endif
     return objectEventId;
 }
@@ -1347,7 +1347,7 @@ static void RemoveObjectEvent(struct ObjectEvent *objectEvent)
     objectEvent->active = FALSE;
     RemoveObjectEventInternal(objectEvent);
 #if DEBUG
-    gUnknown_Debug_03004BC0--;
+    gDebugActiveObjectEventCount--;
 #endif
 }
 
@@ -1411,7 +1411,7 @@ static u8 TrySetupObjectEventSprite(const struct ObjectEventTemplate *objectEven
     if (spriteId == MAX_SPRITES)
     {
 #if DEBUG
-        gUnknown_Debug_03004BC0--;
+        gDebugActiveObjectEventCount--;
 #endif
         gObjectEvents[objectEventId].active = FALSE;
         return OBJECT_EVENTS_COUNT;
@@ -1660,7 +1660,7 @@ void SpawnObjectEventsOnReturnToField(u16 x, u16 y)
     u8 i;
 
 #if DEBUG
-    gUnknown_Debug_03004BC0 = 0;
+    gDebugActiveObjectEventCount = 0;
 #endif
     ClearPlayerAvatarInfo();
     for (i = 0; i < OBJECT_EVENTS_COUNT; i++)
@@ -1669,7 +1669,7 @@ void SpawnObjectEventsOnReturnToField(u16 x, u16 y)
         {
             SpawnObjectEventOnReturnToField(i, x, y);
 #if DEBUG
-            gUnknown_Debug_03004BC0++;
+            gDebugActiveObjectEventCount++;
 #endif
         }
     }
@@ -4760,10 +4760,10 @@ static void GetObjectEventMovingCameraOffset(s16 *x, s16 *y)
 
 void ObjectEventMoveDestCoords(struct ObjectEvent *objectEvent, u32 direction, s16 *x, s16 *y)
 {
-    u8 newDirn = direction;
+    u8 moveDirection = direction;
     *x = objectEvent->currentCoords.x;
     *y = objectEvent->currentCoords.y;
-    MoveCoords(newDirn, x, y);
+    MoveCoords(moveDirection, x, y);
 }
 
 bool8 ObjectEventIsMovementOverridden(struct ObjectEvent *objectEvent)
@@ -5023,15 +5023,15 @@ static u32 GetPlayerDirectionForCopy(u8 initDir, u8 moveDir)
 
 static u32 GetCopyDirection(u8 copyInitDir, u32 playerInitDir, u32 playerMoveDir)
 {
-    u32 zffuOffset;
+    u32 relativePlayerDirection;
     u8 playerInitDir8 = playerInitDir;
     u8 playerMoveDir8 = playerMoveDir;
     if (playerInitDir8 == DIR_NONE || playerMoveDir8 == DIR_NONE || playerInitDir8 > DIR_EAST || playerMoveDir8 > DIR_EAST)
     {
         return DIR_NONE;
     }
-    zffuOffset = GetPlayerDirectionForCopy(playerInitDir8, playerMoveDir);
-    return sPlayerDirectionToCopyDirection[copyInitDir - 1][zffuOffset - 1];
+    relativePlayerDirection = GetPlayerDirectionForCopy(playerInitDir8, playerMoveDir);
+    return sPlayerDirectionToCopyDirection[copyInitDir - 1][relativePlayerDirection - 1];
 }
 
 static void ObjectEventExecHeldMovementAction(struct ObjectEvent *objectEvent, struct Sprite *sprite)

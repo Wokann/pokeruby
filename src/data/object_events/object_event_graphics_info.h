@@ -796,7 +796,7 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_HexManiac = {
     .affineAnims = gDummySpriteAffineAnimTable,
 };
 
-const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Woman8 = {
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_ContestAudienceWoman = {
     .tileTag = TAG_NONE,
     .paletteTag = OBJ_EVENT_PAL_TAG_NPC_3,
     .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
@@ -811,7 +811,7 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Woman8 = {
     .oam = &gObjectEventBaseOam_16x32,
     .subspriteTables = sOamTables_16x32,
     .anims = sAnimTable_Standard,
-    .images = gObjectEventPicTable_Woman8,
+    .images = gObjectEventPicTable_ContestAudienceWoman,
     .affineAnims = gDummySpriteAffineAnimTable,
 };
 
@@ -1805,7 +1805,7 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Truck = {
 
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_MachokeCarryingBox = {
     .tileTag = TAG_NONE,
-    .paletteTag = OBJ_EVENT_PAL_TAG_15,
+    .paletteTag = OBJ_EVENT_PAL_TAG_MACHOKE_MOVER,
     .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
     .size = 512,
     .width = 32,
@@ -1824,7 +1824,7 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_MachokeCarryingBox
 
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_MachokeFacingAway = {
     .tileTag = TAG_NONE,
-    .paletteTag = OBJ_EVENT_PAL_TAG_15,
+    .paletteTag = OBJ_EVENT_PAL_TAG_MACHOKE_MOVER,
     .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
     .size = 512,
     .width = 32,
