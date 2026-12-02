@@ -57,7 +57,7 @@ static void SpriteCB_VersionBannerRight(struct Sprite *sprite);
 static void SpriteCB_PressStartCopyrightBanner(struct Sprite *sprite);
 static void SpriteCB_PokemonLogoShine(struct Sprite *sprite);
 
-static EWRAM_DATA u8 gUnknown_0202F7E4 = 0;
+static EWRAM_DATA u8 sTitleScreenTaskId = 0;
 
 #ifdef SAPPHIRE
 static const u16 sLegendaryMonPalettes[][PLTT_ID(1)] =
@@ -389,6 +389,7 @@ static void UpdateLegendaryMarkingColor(u8);
 #define tPointless  data[2]
 #define tBg2Y       data[3]
 #define tBg1Y       data[4]
+#define tVersionBannerFadeTimer data[5]
 
 #define sParentTaskId  data[1]
 
@@ -404,14 +405,14 @@ static void SpriteCB_VersionBannerLeft(struct Sprite *sprite)
     }
     else
     {
-        if (task->data[5] != 0)
-            task->data[5]--;
-        if (task->data[5] < 64)
+        if (task->tVersionBannerFadeTimer != 0)
+            task->tVersionBannerFadeTimer--;
+        if (task->tVersionBannerFadeTimer < 64)
         {
             sprite->invisible = FALSE;
             if (sprite->y != VERSION_BANNER_Y_GOAL)
                 sprite->y++;
-            REG_BLDALPHA = gTitleScreenAlphaBlend[task->data[5] / 2];
+            REG_BLDALPHA = gTitleScreenAlphaBlend[task->tVersionBannerFadeTimer / 2];
         }
     }
 }
@@ -428,7 +429,7 @@ static void SpriteCB_VersionBannerRight(struct Sprite *sprite)
     }
     else
     {
-        if (task->data[5] < 64)
+        if (task->tVersionBannerFadeTimer < 64)
         {
             sprite->invisible = FALSE;
             if (sprite->y != VERSION_BANNER_Y_GOAL)
@@ -495,12 +496,13 @@ static void CreateCopyrightBanner(s16 x, s16 y)
 #define SHINE_SPEED  4
 
 #define sBgColor  data[1]
+#define sFlashBackground data[0]
 
 static void SpriteCB_PokemonLogoShine(struct Sprite *sprite)
 {
-    if (gTasks[gUnknown_0202F7E4].tSkipToNext == FALSE && sprite->x < DISPLAY_WIDTH + 32)
+    if (gTasks[sTitleScreenTaskId].tSkipToNext == FALSE && sprite->x < DISPLAY_WIDTH + 32)
     {
-        if (sprite->data[0]) //Flash background
+        if (sprite->sFlashBackground) //Flash background
         {
             u16 backgroundColor;
 
@@ -539,10 +541,11 @@ static void StartPokemonLogoShine(bool8 flashBackground)
     u8 spriteId = CreateSprite(&sPokemonLogoShineSpriteTemplate, 0, 68, 0);
 
     gSprites[spriteId].oam.objMode = ST_OAM_OBJ_WINDOW;
-    gSprites[spriteId].data[0] = flashBackground;
+    gSprites[spriteId].sFlashBackground = flashBackground;
 }
 
 #undef sBgColor
+#undef sFlashBackground
 
 static void VBlankCB(void)
 {
@@ -608,7 +611,7 @@ void CB2_InitTitleScreen(void)
         gTasks[taskId].tSkipToNext = FALSE;
         gTasks[taskId].tPointless = -16;
         gTasks[taskId].tBg2Y = -32;
-        gUnknown_0202F7E4 = taskId;
+        sTitleScreenTaskId = taskId;
         gMain.state = 3;
         break;
     }
@@ -709,13 +712,14 @@ static void Task_TitleScreenPhase1(u8 taskId)
         gSprites[spriteId].invisible = TRUE;
         gSprites[spriteId].sParentTaskId = taskId;
 
-        gTasks[taskId].data[5] = 88;
+        gTasks[taskId].tVersionBannerFadeTimer = 88;
         gTasks[taskId].tCounter = 144;
         gTasks[taskId].func = Task_TitleScreenPhase2;
     }
 }
 
 #undef sParentTaskId
+#undef tVersionBannerFadeTimer
 
 //Create "Press Start" and copyright banners, and slide Pokemon logo up
 static void Task_TitleScreenPhase2(u8 taskId)
