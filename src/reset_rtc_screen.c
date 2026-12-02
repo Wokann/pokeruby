@@ -650,12 +650,12 @@ static void Task_ResetRtcScreen(u8 taskId)
 #undef tSubTaskId
 
 #if DEBUG
-void debug_sub_806F8F8(void)
+void Debug_StartResetRtcScreen(void)
 {
     SetMainCallback2(CB2_InitResetRtcScreen);
 }
 
-void debug_sub_806F908(u8 taskId)
+void Task_DebugSetRtcTime(u8 taskId)
 {
     s16 *data = gTasks[taskId].data;
 
@@ -679,17 +679,17 @@ void debug_sub_806F908(u8 taskId)
     }
 }
 
-void debug_sub_806F99C(void)
+void Debug_StartSetRtcTime(void)
 {
     RtcCalcLocalTime();
-    CreateTask(debug_sub_806F908, 80);
+    CreateTask(Task_DebugSetRtcTime, 80);
     LockPlayerFieldControls();
 }
 
-void debug_sub_806F9B8(void)
+void Debug_StartSetRtcTimeFromLastBerryUpdate(void)
 {
     gLocalTime = gSaveBlock2.lastBerryTreeUpdate;
-    CreateTask(debug_sub_806F908, 80);
+    CreateTask(Task_DebugSetRtcTime, 80);
     LockPlayerFieldControls();
 }
 
@@ -698,7 +698,7 @@ static const u8 sDebugText_Time[] = DTR("じかん", "time");
 static const u8 sDebugText_GameTime[] = DTR("ゲームない　じかん", "game time");
 static const u8 sDebugText_RTCTime[] = DTR("RTC　じかん", "RTC time");
 
-void debug_sub_806F9E4(u8 taskId)
+void Task_DebugDisplayRtcInfo(u8 taskId)
 {
     s16 *data = gTasks[taskId].data;
     u8 *str = gStringVar4;
