@@ -141,13 +141,13 @@ void FeebasSeedRng(u16 seed)
 }
 
 #if DEBUG
-u16 FeebasDebug_GetTrueNumberOfWaterTilesInMapThird(u8 arg0)
+u16 FeebasDebug_GetTrueNumberOfWaterTilesInMapThird(u8 section)
 {
-    if (arg0 == 0)
+    if (section == 0)
         return NUM_FISHING_SPOTS_1;
-    if (arg0 == 1)
+    if (section == 1)
         return NUM_FISHING_SPOTS_2;
-    if (arg0 == 2)
+    if (section == 2)
         return NUM_FISHING_SPOTS_3;
     return 0;
 }
@@ -382,20 +382,20 @@ static bool8 EncounterOddsCheck(u16 encounterRate)
 }
 
 #if DEBUG
-u16 debug_sub_809283C(u16 attempts)
+u16 Debug_CountWildEncounterOddsHits(u16 attempts)
 {
-    u16 retval = 0;
+    u16 hits = 0;
     u16 i = 0;
 
     while (i < attempts)
     {
         if (EncounterOddsCheck(320) == TRUE)
-            retval++;
+            hits++;
 
         i++;
     }
 
-    return retval;
+    return hits;
 }
 #endif
 
