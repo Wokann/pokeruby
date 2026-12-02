@@ -78,10 +78,10 @@ void FieldClearPlayerInput(struct FieldInput *input)
     input->heldDirection2 = FALSE;
     input->tookStep = FALSE;
     input->pressedBButton = FALSE;
-    input->input_field_1_0 = FALSE;
-    input->input_field_1_1 = FALSE;
-    input->input_field_1_2 = FALSE;
-    input->input_field_1_3 = FALSE;
+    input->debugCycleWarp = FALSE;
+    input->debugRButtonHeld = FALSE;
+    input->debugOpenMenu = FALSE;
+    input->debugDiveWarp = FALSE;
     input->dpadDirection = DIR_NONE;
 }
 
@@ -132,7 +132,7 @@ void FieldGetPlayerInput(struct FieldInput *input, u16 newKeys, u16 heldKeys)
 #if DEBUG
     if ((heldKeys & R_BUTTON) && input->pressedStartButton)
     {
-        input->input_field_1_2 = TRUE;
+        input->debugOpenMenu = TRUE;
         input->pressedStartButton = FALSE;
     }
 
@@ -140,20 +140,20 @@ void FieldGetPlayerInput(struct FieldInput *input, u16 newKeys, u16 heldKeys)
     {
         if (heldKeys & R_BUTTON)
         {
-            input->input_field_1_1 = TRUE;
+            input->debugRButtonHeld = TRUE;
             input->tookStep = FALSE;
             input->checkStandardWildEncounter = FALSE;
             input->heldDirection = FALSE;
             input->heldDirection2 = FALSE;
             if (newKeys & SELECT_BUTTON)
             {
-                input->input_field_1_0 = TRUE;
+                input->debugCycleWarp = TRUE;
                 input->pressedSelectButton = FALSE;
             }
         }
 
         if (heldKeys & L_BUTTON)
-            input->input_field_1_3 = TRUE;
+            input->debugDiveWarp = TRUE;
     }
 #endif
 }
@@ -168,20 +168,20 @@ int ProcessPlayerFieldInput(struct FieldInput *input)
     GetPlayerPosition(&position);
     metatileBehavior = MapGridGetMetatileBehaviorAt(position.x, position.y);
 #if DEBUG
-    if (input->input_field_1_3 && TryDoDiveWarp(&position, metatileBehavior) == TRUE)
+    if (input->debugDiveWarp && TryDoDiveWarp(&position, metatileBehavior) == TRUE)
         return TRUE;
 #endif
 
     if (
 #if DEBUG
-     !input->input_field_1_1 &&
+     !input->debugRButtonHeld &&
 #endif
      CheckForTrainersWantingBattle() == TRUE)
         return TRUE;
 
     if (
 #if DEBUG
-     !input->input_field_1_1 &&
+     !input->debugRButtonHeld &&
 #endif
      TryRunOnFrameMapScript() == TRUE)
         return TRUE;
@@ -224,12 +224,12 @@ int ProcessPlayerFieldInput(struct FieldInput *input)
         return TRUE;
 
 #if DEBUG
-    if (input->input_field_1_0)
+    if (input->debugCycleWarp)
     {
         debug_sub_80888D8();
         return TRUE;
     }
-    if (input->input_field_1_2)
+    if (input->debugOpenMenu)
     {
         PlaySE(SE_WIN_OPEN);
         DebugMenu_8077048();
