@@ -1025,8 +1025,8 @@ static const u16 sSpriteImageSizes[3][4] =
     },
 };
 
-// duplicate of CreateMonIcon
-u8 unref_sub_809D26C(u16 species, void (*callback)(struct Sprite *), s16 x, s16 y, u8 subpriority)
+// Duplicate of CreateMonIconNoPersonality.
+u8 CreateMonIconNoPersonality_Duplicate(u16 species, void (*callback)(struct Sprite *), s16 x, s16 y, u8 subpriority)
 {
     u8 spriteId;
     struct MonIconSpriteTemplate iconTemplate =
