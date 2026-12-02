@@ -47,8 +47,8 @@ enum {
 };
 
 #if DEBUG
-static u32 _debugStartMenu_0  __attribute__((unused));
-static u32 _debugStartMenu_1 __attribute__((unused));
+static u32 sDmaTimingTestTimerTicks  __attribute__((unused));
+static u32 sDmaTimingTestIterations __attribute__((unused));
 #endif
 
 static u8 (*sSaveDialogCallback)(void);
@@ -128,18 +128,18 @@ static void Task_SaveAfterLinkBattle(u8 taskId);
 
 #if DEBUG
 
-void debug_sub_8075D9C(void);
+void Debug_StartDmaTimingTest(void);
 
-u8 debug_sub_8075C30(void)
+u8 DebugMenu_StartDmaTimingTest(void)
 {
     CloseMenu();
-    debug_sub_8075D9C();
+    Debug_StartDmaTimingTest();
     return TRUE;
 }
 
 extern const u8 gDebugText_ExecutionCountAndTime[];
 
-void debug_sub_8075C40(u8 taskId)
+void Task_DebugDmaTimingTest(u8 taskId)
 {
     s16 *data = gTasks[taskId].data;
     u16 savedIme;
@@ -166,17 +166,17 @@ void debug_sub_8075C40(u8 taskId)
             DmaStop(0);
         }
         REG_TM2CNT_H = 0;
-        _debugStartMenu_0 = REG_TM2CNT_L;
+        sDmaTimingTestTimerTicks = REG_TM2CNT_L;
         REG_TM2CNT_L = 0;
         REG_IME = savedIme;
-        _debugStartMenu_1 = i;
+        sDmaTimingTestIterations = i;
         m4aSoundVSyncOn();
         data[0]++;
         break;
     case 2:
         PlaySE(SE_PIN);
-        ConvertIntToDecimalStringN(gStringVar1, _debugStartMenu_1, STR_CONV_MODE_RIGHT_ALIGN, 8);
-        ConvertIntToDecimalStringN(gStringVar2, _debugStartMenu_0, STR_CONV_MODE_RIGHT_ALIGN, 8);
+        ConvertIntToDecimalStringN(gStringVar1, sDmaTimingTestIterations, STR_CONV_MODE_RIGHT_ALIGN, 8);
+        ConvertIntToDecimalStringN(gStringVar2, sDmaTimingTestTimerTicks, STR_CONV_MODE_RIGHT_ALIGN, 8);
         Menu_DisplayDialogueFrame();
         Menu_PrintText(gDebugText_ExecutionCountAndTime, 2, 15);
         data[0]++;
@@ -192,27 +192,27 @@ void debug_sub_8075C40(u8 taskId)
     }
 }
 
-void debug_sub_8075D9C(void)
+void Debug_StartDmaTimingTest(void)
 {
-    CreateTask(debug_sub_8075C40, 10);
+    CreateTask(Task_DebugDmaTimingTest, 10);
     LockPlayerFieldControls();
 }
 
-void debug_sub_8075DB4(struct BattleTowerEReaderTrainer *ereaderTrainer, const u8 *b, u32 trainerId)
+void Debug_CreateEReaderTrainer(struct BattleTowerEReaderTrainer *ereaderTrainer, const u8 *trainerName, u32 trainerId)
 {
     s32 i;
-    s32 j;
+    s32 farewellWordId;
 
     ereaderTrainer->facilityClass = trainerId % 77;
     SetTrainerId(trainerId, ereaderTrainer->trainerId);
-    StringCopy_TrainerRecordName(ereaderTrainer->name, b);
-    j = 7;
+    StringCopy_TrainerRecordName(ereaderTrainer->name, trainerName);
+    farewellWordId = 7;
     for (i = 0; i < (s32)ARRAY_COUNT(ereaderTrainer->greeting); i++)
     {
         ereaderTrainer->greeting[i] = gSaveBlock1.easyChats.easyChatBattleStart[i];
-        ereaderTrainer->farewellPlayerLost[i] = j;
-        ereaderTrainer->farewellPlayerWon[i] = j + 6;
-        j++;
+        ereaderTrainer->farewellPlayerLost[i] = farewellWordId;
+        ereaderTrainer->farewellPlayerWon[i] = farewellWordId + 6;
+        farewellWordId++;
     }
     for (i = 0; i < (s32)ARRAY_COUNT(ereaderTrainer->party); i++)
         ConvertPokemonToBattleTowerPokemon(&gPlayerParty[i], &ereaderTrainer->party[i]);

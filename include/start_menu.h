@@ -13,8 +13,8 @@ void ShowStartMenu(void);
 void SaveGame(void);
 void CB2_SetUpSaveAfterLinkBattle(void);
 void AppendToList(u8 *list, u8 *pos, u32 newEntry);
-void debug_sub_8075DB4(struct BattleTowerEReaderTrainer *ereaderTrainer, const u8 *b, u32 trainerId);
-bool8 debug_sub_8075C30(void);
+void Debug_CreateEReaderTrainer(struct BattleTowerEReaderTrainer *ereaderTrainer, const u8 *trainerName, u32 trainerId);
+bool8 DebugMenu_StartDmaTimingTest(void);
 
 #if DEBUG
 
