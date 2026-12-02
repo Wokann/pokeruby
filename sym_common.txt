@@ -233,7 +233,7 @@ unk_3004E98 = .;
 #endif
 
 // mori_debug_menu.c
-SYMBOL(gUnknown_03004DA0, 32)
+SYMBOL(gMoriDebugLinkPartnerKeysText, 32)
 
 // scanline_effect.c
 SYMBOL(gScanlineEffect, 32)
