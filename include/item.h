@@ -49,7 +49,7 @@ u16 GetItemPrice(u16 itemId);
 u8 GetItemHoldEffect(u16 itemId);
 u8 GetItemHoldEffectParam(u16 itemId);
 const u8 *GetItemDescription(u16 itemId);
-bool32 ItemId_CopyDescription(u8 *a, u32 itemId, u32 c);
+bool32 CopyItemDescriptionLine(u8 *dest, u32 itemId, u32 textLine);
 u8 GetItemImportance(u16 itemId);
 u8 GetItemRegistrability(u16 itemId);
 u8 GetItemPocket(u16 itemId);

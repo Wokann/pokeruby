@@ -1364,7 +1364,7 @@ static void ItemListMenu_ChangeDescription(s16 itemId, int line)
     {
         if (line == 0)
             Menu_EraseWindowRect(0, 13, 13, 20);
-        if (ItemId_CopyDescription(description, itemId, line))
+        if (CopyItemDescriptionLine(description, itemId, line))
             Menu_PrintTextPixelCoords(description, 4, 104 + line * 16, 0);
     }
 }

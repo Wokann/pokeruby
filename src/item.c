@@ -36,13 +36,13 @@ void CopyItemName(u16 itemId, u8 *dst)
 }
 
 //Unreferenced
-s8 CountUsedBagPocketSlots(u8 pocket)
+s8 FindFreeBagPocketSlot(u8 pocketIndex)
 {
     u8 i;
 
-    for (i = 0; i < gBagPockets[pocket].capacity; i++)
+    for (i = 0; i < gBagPockets[pocketIndex].capacity; i++)
     {
-        if (gBagPockets[pocket].itemSlots[i].itemId == ITEM_NONE)
+        if (gBagPockets[pocketIndex].itemSlots[i].itemId == ITEM_NONE)
             return i;
     }
     return -1;
@@ -439,29 +439,29 @@ const u8 *GetItemDescription(u16 itemId)
     return gItems[SanitizeItemId(itemId)].description;
 }
 
-bool32 ItemId_CopyDescription(u8 *dest, u32 itemId, u32 textLine)
+bool32 CopyItemDescriptionLine(u8 *dest, u32 itemId, u32 textLine)
 {
-    u32 curTextLine = textLine + 1;
+    u32 linesRemaining = textLine + 1;
     const u8 *description = gItems[SanitizeItemId(itemId)].description;
-    u8 *str = dest;
+    u8 *writePtr = dest;
 
     for (;;)
     {
         if (*description == EOS || *description == CHAR_NEWLINE)
         {
-            curTextLine--;
-            if (curTextLine == 0)
+            linesRemaining--;
+            if (linesRemaining == 0)
             {
-                *str = EOS;
+                *writePtr = EOS;
                 return TRUE;
             }
             if (*description == EOS)
                 return FALSE;
-            str = dest;
+            writePtr = dest;
             description++;
         }
         else
-            *(str++) = *(description++);
+            *(writePtr++) = *(description++);
     }
 }
 
