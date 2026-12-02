@@ -623,7 +623,7 @@ void HandleTurnActionSelectionState(void);
 void CB2_StartDebugBattlePartyEditor(void);
 
 // asm/battle_5.o
-void nullsub_8(u8);
+void ActionSelectionDestroyCursorAtDummy(u8);
 
 int GameClear(void);
 

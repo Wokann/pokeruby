@@ -31,9 +31,9 @@
 #include "constants/party_menu.h"
 #include "constants/songs.h"
 #if ENGLISH
-#define SUB_803037C_TILE_DATA_OFFSET 440
+#define PLAYER_ACTION_PROMPT_TILE_OFFSET 440
 #elif GERMAN
-#define SUB_803037C_TILE_DATA_OFFSET 444
+#define PLAYER_ACTION_PROMPT_TILE_OFFSET 444
 #endif
 
 extern struct Window gWindowTemplate_Contest_MoveDescription;
@@ -104,7 +104,7 @@ static void PlayerCmdEnd(void);
 static void PlayerBufferRunCommand(void);
 static void HandleInputChooseTarget(void);
 static void HandleInputChooseMove(void);
-void sub_802E12C(s32, const u8 *);
+void MoveSelectionDisplayMoveName(s32, const u8 *);
 static void MoveSelectionDisplayPPNumber(void);
 static void MoveSelectionDisplayMoveType(void);
 static void MoveSelectionDisplayMoveNames(void);
@@ -118,7 +118,7 @@ static void DestroyExpTaskAndCompleteOnInactiveTextPrinter(u8);
 static void Task_GiveExpWithExpBar(u8);
 static void Task_UpdateLvlInHealthbox(u8);
 static void MoveSelectionCreateCursorAt(u8, int);
-void nullsub_7(u8);
+void MoveSelectionDestroyCursorAtDummy(u8);
 static void PrintLinkStandbyMsg(void);
 static u32 CopyPlayerMonData(u8, u8 *);
 static void SetPlayerMonData(u8);
@@ -128,7 +128,7 @@ static void PlayerDoMoveAnimation(void);
 static void Task_StartSendOutAnim(u8);
 static void EndDrawPartyStatusSummary(void);
 
-const u8 gString_TurnJP[] = _("ターン");
+const u8 gText_DebugMoveTestTurnJpn[] = _("ターン");
 
 static void (*const sPlayerBufferCommands[CONTROLLER_CMDS_COUNT])(void) =
 {
@@ -271,7 +271,7 @@ void HandleInputChooseAction(void)
         if (gActionSelectionCursor[gActiveBattler] & 1)
         {
             PlaySE(SE_SELECT);
-            nullsub_8(gActionSelectionCursor[gActiveBattler]);
+            ActionSelectionDestroyCursorAtDummy(gActionSelectionCursor[gActiveBattler]);
             gActionSelectionCursor[gActiveBattler] ^= 1;
             ActionSelectionCreateCursorAt(gActionSelectionCursor[gActiveBattler], 0);
         }
@@ -281,7 +281,7 @@ void HandleInputChooseAction(void)
         if (!(gActionSelectionCursor[gActiveBattler] & 1)) // if is B_ACTION_USE_MOVE or B_ACTION_SWITCH
         {
             PlaySE(SE_SELECT);
-            nullsub_8(gActionSelectionCursor[gActiveBattler]);
+            ActionSelectionDestroyCursorAtDummy(gActionSelectionCursor[gActiveBattler]);
             gActionSelectionCursor[gActiveBattler] ^= 1;
             ActionSelectionCreateCursorAt(gActionSelectionCursor[gActiveBattler], 0);
         }
@@ -291,7 +291,7 @@ void HandleInputChooseAction(void)
         if (gActionSelectionCursor[gActiveBattler] & 2) // if is B_ACTION_SWITCH or B_ACTION_RUN
         {
             PlaySE(SE_SELECT);
-            nullsub_8(gActionSelectionCursor[gActiveBattler]);
+            ActionSelectionDestroyCursorAtDummy(gActionSelectionCursor[gActiveBattler]);
             gActionSelectionCursor[gActiveBattler] ^= 2;
             ActionSelectionCreateCursorAt(gActionSelectionCursor[gActiveBattler], 0);
         }
@@ -301,7 +301,7 @@ void HandleInputChooseAction(void)
         if (!(gActionSelectionCursor[gActiveBattler] & 2)) // if is B_ACTION_USE_MOVE or B_ACTION_USE_ITEM
         {
             PlaySE(SE_SELECT);
-            nullsub_8(gActionSelectionCursor[gActiveBattler]);
+            ActionSelectionDestroyCursorAtDummy(gActionSelectionCursor[gActiveBattler]);
             gActionSelectionCursor[gActiveBattler] ^= 2;
             ActionSelectionCreateCursorAt(gActionSelectionCursor[gActiveBattler], 0);
         }
@@ -473,9 +473,9 @@ static void HandleInputChooseTarget(void)
     }
 }
 
-const u8 gUnknown_081FAE80[] = _("{PALETTE 5}{COLOR_HIGHLIGHT_SHADOW WHITE LIGHT_BLUE WHITE2}");
+const u8 gText_MoveSelectionHighlightFormat[] = _("{PALETTE 5}{COLOR_HIGHLIGHT_SHADOW WHITE LIGHT_BLUE WHITE2}");
 
-void debug_sub_8030C24(void);
+void Debug_HandleMoveTestInput(void);
 
 static void HandleInputChooseMove(void)
 {
@@ -561,7 +561,7 @@ static void HandleInputChooseMove(void)
     {
         if (gMoveSelectionCursor[gActiveBattler] & 1)
         {
-            nullsub_7(gMoveSelectionCursor[gActiveBattler]);
+            MoveSelectionDestroyCursorAtDummy(gMoveSelectionCursor[gActiveBattler]);
             gMoveSelectionCursor[gActiveBattler] ^= 1;
             PlaySE(SE_SELECT);
             MoveSelectionCreateCursorAt(gMoveSelectionCursor[gActiveBattler], 0);
@@ -574,7 +574,7 @@ static void HandleInputChooseMove(void)
         if (!(gMoveSelectionCursor[gActiveBattler] & 1)
          && (gMoveSelectionCursor[gActiveBattler] ^ 1) < gNumberOfMovesToChoose)
         {
-            nullsub_7(gMoveSelectionCursor[gActiveBattler]);
+            MoveSelectionDestroyCursorAtDummy(gMoveSelectionCursor[gActiveBattler]);
             gMoveSelectionCursor[gActiveBattler] ^= 1;
             PlaySE(SE_SELECT);
             MoveSelectionCreateCursorAt(gMoveSelectionCursor[gActiveBattler], 0);
@@ -586,7 +586,7 @@ static void HandleInputChooseMove(void)
     {
         if (gMoveSelectionCursor[gActiveBattler] & 2)
         {
-            nullsub_7(gMoveSelectionCursor[gActiveBattler]);
+            MoveSelectionDestroyCursorAtDummy(gMoveSelectionCursor[gActiveBattler]);
             gMoveSelectionCursor[gActiveBattler] ^= 2;
             PlaySE(SE_SELECT);
             MoveSelectionCreateCursorAt(gMoveSelectionCursor[gActiveBattler], 0);
@@ -599,7 +599,7 @@ static void HandleInputChooseMove(void)
         if (!(gMoveSelectionCursor[gActiveBattler] & 2)
          && (gMoveSelectionCursor[gActiveBattler] ^ 2) < gNumberOfMovesToChoose)
         {
-            nullsub_7(gMoveSelectionCursor[gActiveBattler]);
+            MoveSelectionDestroyCursorAtDummy(gMoveSelectionCursor[gActiveBattler]);
             gMoveSelectionCursor[gActiveBattler] ^= 2;
             PlaySE(SE_SELECT);
             MoveSelectionCreateCursorAt(gMoveSelectionCursor[gActiveBattler], 0);
@@ -611,7 +611,7 @@ static void HandleInputChooseMove(void)
     {
         if (gNumberOfMovesToChoose > 1 && !(gBattleTypeFlags & BATTLE_TYPE_LINK))
         {
-            sub_802E12C(gMoveSelectionCursor[gActiveBattler], gUnknown_081FAE80);
+            MoveSelectionDisplayMoveName(gMoveSelectionCursor[gActiveBattler], gText_MoveSelectionHighlightFormat);
 
             if (gMoveSelectionCursor[gActiveBattler] != 0)
                 gMultiUsePlayerCursor = 0;
@@ -639,7 +639,7 @@ static void HandleInputChooseMove(void)
             GetMonData(&gPlayerParty[gBattlerPartyIndexes[gActiveBattler]], MON_DATA_MOVE1),
             STR_CONV_MODE_LEADING_ZEROS, 3);
         Text_InitWindowAndPrintText(&gWindowTemplate_Contest_MoveDescription, gDisplayedStringBattle, 0x110, 10, 0x37);
-        Text_InitWindowAndPrintText(&gWindowTemplate_Contest_MoveDescription, gString_TurnJP, 0x116, 1, 0x39);
+        Text_InitWindowAndPrintText(&gWindowTemplate_Contest_MoveDescription, gText_DebugMoveTestTurnJpn, 0x116, 1, 0x39);
         ConvertIntToDecimalStringN(gDisplayedStringBattle, gAnimMoveTurn, STR_CONV_MODE_LEADING_ZEROS, 3);
         Text_InitWindowAndPrintText(&gWindowTemplate_Contest_MoveDescription, gDisplayedStringBattle, 0x11C, 4, 0x39);
         for (i = 0; i < MAX_SPRITES; i++)
@@ -659,7 +659,7 @@ static void HandleInputChooseMove(void)
         }
         ConvertIntToDecimalStringN(gDisplayedStringBattle, count, STR_CONV_MODE_LEADING_ZEROS, 2);
         Text_InitWindowAndPrintText(&gWindowTemplate_Contest_MoveDescription, gDisplayedStringBattle, 0x12A, 14, 0x39);
-        gBattlerControllerFuncs[gActiveBattler] = debug_sub_8030C24;
+        gBattlerControllerFuncs[gActiveBattler] = Debug_HandleMoveTestInput;
     }
 #endif
 }
@@ -758,7 +758,7 @@ static void HandleMoveSwitching(void)
         }
         else
         {
-            sub_802E12C(gMultiUsePlayerCursor, gText_MoveInterfaceDynamicColors);
+            MoveSelectionDisplayMoveName(gMultiUsePlayerCursor, gText_MoveInterfaceDynamicColors);
         }
         gBattlerControllerFuncs[gActiveBattler] = HandleInputChooseMove;
         gMoveSelectionCursor[gActiveBattler] = gMultiUsePlayerCursor;
@@ -772,9 +772,9 @@ static void HandleMoveSwitching(void)
     if (JOY_NEW(B_BUTTON | SELECT_BUTTON))
     {
         PlaySE(SE_SELECT);
-        nullsub_7(gMultiUsePlayerCursor);
+        MoveSelectionDestroyCursorAtDummy(gMultiUsePlayerCursor);
         MoveSelectionCreateCursorAt(gMoveSelectionCursor[gActiveBattler], 0);
-        sub_802E12C(gMoveSelectionCursor[gActiveBattler], gText_MoveInterfaceDynamicColors);
+        MoveSelectionDisplayMoveName(gMoveSelectionCursor[gActiveBattler], gText_MoveInterfaceDynamicColors);
         gBattlerControllerFuncs[gActiveBattler] = HandleInputChooseMove;
         Text_FillWindowRect(&gWindowTemplate_Contest_MoveDescription, 0x1016, 0x17, 0x37, 0x1C, 0x3A);
         Text_InitWindow(&gWindowTemplate_Contest_MoveDescription, gText_MoveInterfacePPType, 0x290, 0x17, 0x37);
@@ -789,7 +789,7 @@ static void HandleMoveSwitching(void)
             if (gMultiUsePlayerCursor == gMoveSelectionCursor[gActiveBattler])
                 MoveSelectionCreateCursorAt(gMoveSelectionCursor[gActiveBattler], 29);
             else
-                nullsub_7(gMultiUsePlayerCursor);
+                MoveSelectionDestroyCursorAtDummy(gMultiUsePlayerCursor);
 
             gMultiUsePlayerCursor ^= 1;
             PlaySE(SE_SELECT);
@@ -807,7 +807,7 @@ static void HandleMoveSwitching(void)
             if (gMultiUsePlayerCursor == gMoveSelectionCursor[gActiveBattler])
                 MoveSelectionCreateCursorAt(gMoveSelectionCursor[gActiveBattler], 29);
             else
-                nullsub_7(gMultiUsePlayerCursor);
+                MoveSelectionDestroyCursorAtDummy(gMultiUsePlayerCursor);
 
             gMultiUsePlayerCursor ^= 1;
             PlaySE(SE_SELECT);
@@ -825,7 +825,7 @@ static void HandleMoveSwitching(void)
             if (gMultiUsePlayerCursor == gMoveSelectionCursor[gActiveBattler])
                 MoveSelectionCreateCursorAt(gMoveSelectionCursor[gActiveBattler], 29);
             else
-                nullsub_7(gMultiUsePlayerCursor);
+                MoveSelectionDestroyCursorAtDummy(gMultiUsePlayerCursor);
 
             gMultiUsePlayerCursor ^= 2;
             PlaySE(SE_SELECT);
@@ -843,7 +843,7 @@ static void HandleMoveSwitching(void)
             if (gMultiUsePlayerCursor == gMoveSelectionCursor[gActiveBattler])
                 MoveSelectionCreateCursorAt(gMoveSelectionCursor[gActiveBattler], 29);
             else
-                nullsub_7(gMultiUsePlayerCursor);
+                MoveSelectionDestroyCursorAtDummy(gMultiUsePlayerCursor);
 
             gMultiUsePlayerCursor ^= 2;
             PlaySE(SE_SELECT);
@@ -888,9 +888,9 @@ static void SetBattleEndCallbacks(void)
 
 #if DEBUG
 
-void debug_sub_803107C(void);
+void Debug_WaitForMoveTestAnimation(void);
 
-void debug_sub_8030C24(void)
+void Debug_HandleMoveTestInput(void)
 {
     s16 move = GetMonData(&gPlayerParty[gBattlerPartyIndexes[gActiveBattler]], MON_DATA_MOVE1);
 
@@ -908,7 +908,7 @@ void debug_sub_8030C24(void)
             gBattlerTarget = GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT);
         SetBattlerSpriteAffineMode(ST_OAM_AFFINE_OFF);
         DoMoveAnim(move);
-        gBattlerControllerFuncs[gActiveBattler] = debug_sub_803107C;
+        gBattlerControllerFuncs[gActiveBattler] = Debug_WaitForMoveTestAnimation;
         break;
     case SELECT_BUTTON:
         EndBounceEffect(gActiveBattler, BOUNCE_HEALTHBOX);
@@ -922,7 +922,7 @@ void debug_sub_8030C24(void)
             gBattlerAttacker = GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT);
         SetBattlerSpriteAffineMode(ST_OAM_AFFINE_OFF);
         DoMoveAnim(move);
-        gBattlerControllerFuncs[gActiveBattler] = debug_sub_803107C;
+        gBattlerControllerFuncs[gActiveBattler] = Debug_WaitForMoveTestAnimation;
         break;
     case R_BUTTON:
         if ((gMain.heldKeysRaw & B_BUTTON) && (gBattleTypeFlags & BATTLE_TYPE_DOUBLE))
@@ -933,7 +933,7 @@ void debug_sub_8030C24(void)
             gBattlerTarget = GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT);
             SetBattlerSpriteAffineMode(ST_OAM_AFFINE_OFF);
             DoMoveAnim(move);
-            gBattlerControllerFuncs[gActiveBattler] = debug_sub_803107C;
+            gBattlerControllerFuncs[gActiveBattler] = Debug_WaitForMoveTestAnimation;
         }
         else
         {
@@ -958,7 +958,7 @@ void debug_sub_8030C24(void)
             gBattlerTarget = GetBattlerAtPosition(B_POSITION_OPPONENT_RIGHT);
             SetBattlerSpriteAffineMode(ST_OAM_AFFINE_OFF);
             DoMoveAnim(move);
-            gBattlerControllerFuncs[gActiveBattler] = debug_sub_803107C;
+            gBattlerControllerFuncs[gActiveBattler] = Debug_WaitForMoveTestAnimation;
         }
         else
         {
@@ -1007,7 +1007,7 @@ void debug_sub_8030C24(void)
     }
 }
 
-void debug_sub_803107C(void)
+void Debug_WaitForMoveTestAnimation(void)
 {
     u8 count = 0;
 
@@ -1040,7 +1040,7 @@ void debug_sub_803107C(void)
         ConvertIntToDecimalStringN(gDisplayedStringBattle, count, STR_CONV_MODE_LEADING_ZEROS, 2);
         Text_InitWindowAndPrintText(&gWindowTemplate_Contest_MoveDescription, gDisplayedStringBattle, 298, 14, 0x39);
 
-        gBattlerControllerFuncs[gActiveBattler] = debug_sub_8030C24;
+        gBattlerControllerFuncs[gActiveBattler] = Debug_HandleMoveTestInput;
     }
 }
 
@@ -1502,18 +1502,18 @@ static void DoHitAnimBlinkSpriteEffect(void)
     }
 }
 
-void sub_802E12C(s32 a, const u8 *b)
+void MoveSelectionDisplayMoveName(s32 cursorPosition, const u8 *format)
 {
-    struct ChooseMoveStruct *r4 = (struct ChooseMoveStruct *)&gBattleBufferA[gActiveBattler][4];
+    struct ChooseMoveStruct *moveInfo = (struct ChooseMoveStruct *)&gBattleBufferA[gActiveBattler][4];
 
-    StringCopy(gDisplayedStringBattle, b);
-    StringAppend(gDisplayedStringBattle, gMoveNames[r4->moves[a]]);
+    StringCopy(gDisplayedStringBattle, format);
+    StringAppend(gDisplayedStringBattle, gMoveNames[moveInfo->moves[cursorPosition]]);
     Text_InitWindow(
       &gWindowTemplate_Contest_MoveDescription,
       gDisplayedStringBattle,
-      0x300 + a * 20,
-      (a & 1) ? 11 : 1,
-      (a < 2) ? 0x37 : 0x39);
+      0x300 + cursorPosition * 20,
+      (cursorPosition & 1) ? 11 : 1,
+      (cursorPosition < 2) ? 0x37 : 0x39);
     Text_PrintWindowToEnd(&gWindowTemplate_Contest_MoveDescription);
 }
 
@@ -1526,8 +1526,8 @@ static void MoveSelectionDisplayMoveNames(void)
     Text_FillWindowRect(&gWindowTemplate_Contest_MoveDescription, 0x1016, 1, 0x37, 0x14, 0x3A);
     for (i = 0; i < MAX_MON_MOVES; i++)
     {
-        nullsub_7(i);
-        sub_802E12C(i, gText_MoveInterfaceDynamicColors);
+        MoveSelectionDestroyCursorAtDummy(i);
+        MoveSelectionDisplayMoveName(i, gText_MoveInterfaceDynamicColors);
         if (moveInfo->moves[i] != MOVE_NONE)
             gNumberOfMovesToChoose++;
     }
@@ -1580,7 +1580,7 @@ static void MoveSelectionDisplayMoveType(void)
     Text_PrintWindowToEnd(&gWindowTemplate_Contest_MoveDescription);
 }
 
-const u8 gUnknown_081FAE89[][2] =
+const u8 gMoveSelectionCursorCoords[][2] =
 {
     { 8, 120},
     {88, 120},
@@ -1588,7 +1588,7 @@ const u8 gUnknown_081FAE89[][2] =
     {88, 136},
 };
 
-const u8 gUnknown_081FAE91[][2] =
+const u8 gActionSelectionCursorCoords[][2] =
 {
     {144, 120},
     {190, 120},
@@ -1603,20 +1603,20 @@ const u8 gUnknown_081FAE91[][2] =
 static void MoveSelectionCreateCursorAt(u8 cursorPosition, int unused)
 {
     sub_814A958(0x48);
-    MenuCursor_SetPos814A880(gUnknown_081FAE89[cursorPosition][0], gUnknown_081FAE89[cursorPosition][1]);
+    MenuCursor_SetPos814A880(gMoveSelectionCursorCoords[cursorPosition][0], gMoveSelectionCursorCoords[cursorPosition][1]);
 }
 
-void nullsub_7(u8 a)
+void MoveSelectionDestroyCursorAtDummy(u8 unused)
 {
 }
 
 void ActionSelectionCreateCursorAt(u8 cursorPosition, int unused)
 {
     sub_814A958(0x2A);
-    MenuCursor_SetPos814A880(gUnknown_081FAE91[cursorPosition][0], gUnknown_081FAE91[cursorPosition][1]);
+    MenuCursor_SetPos814A880(gActionSelectionCursorCoords[cursorPosition][0], gActionSelectionCursorCoords[cursorPosition][1]);
 }
 
-void nullsub_8(u8 a)
+void ActionSelectionDestroyCursorAtDummy(u8 unused)
 {
 }
 
@@ -2559,12 +2559,12 @@ void PlayerHandleChooseAction(void)
     MenuCursor_Create814A5C0(0, 0xFFFF, 12, 11679, 0);
 
     for (i = 0; i < 4; i++)
-        nullsub_8(i);
+        ActionSelectionDestroyCursorAtDummy(i);
 
     ActionSelectionCreateCursorAt(gActionSelectionCursor[gActiveBattler], 0);
 
     BattleStringExpandPlaceholdersToDisplayedString(gText_WhatWillPkmnDo);
-    Text_InitWindow(&gWindowTemplate_Contest_MoveDescription, gDisplayedStringBattle, SUB_803037C_TILE_DATA_OFFSET, 2, 35);
+    Text_InitWindow(&gWindowTemplate_Contest_MoveDescription, gDisplayedStringBattle, PLAYER_ACTION_PROMPT_TILE_OFFSET, 2, 35);
     Text_PrintWindowToEnd(&gWindowTemplate_Contest_MoveDescription);
 }
 
