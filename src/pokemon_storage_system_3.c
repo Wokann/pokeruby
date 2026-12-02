@@ -788,6 +788,9 @@ enum {
     GFXTAG_BOX_TITLE_ALT = 4,
     GFXTAG_ARROW = 6,
     PALTAG_BOX_TITLE = 0xDAC8,
+    PALTAG_STORAGE_ARROW = 0xDACF,
+    PALTAG_STORAGE_CURSOR_NORMAL = 0xDAC6,
+    PALTAG_STORAGE_CURSOR_AUTO_ACTION = 0xDAD1,
 };
 
 // Static type declarations
@@ -803,9 +806,9 @@ struct Wallpaper {
 
 EWRAM_DATA static struct Pokemon sSavedMovingMon = {};
 #if DEBUG
-EWRAM_DATA u8 unk_2038790 = 0;
-EWRAM_DATA u32 unk_2038794 = 0;
-EWRAM_DATA u32 unk_2038798 = 0;
+EWRAM_DATA u8 gDebugStorageMonSelectionActive = 0;
+EWRAM_DATA u32 gDebugStorageMonSelectionCallback = 0;
+EWRAM_DATA u32 gDebugStorageMonSelectionDest = 0;
 #endif
 EWRAM_DATA static s8 sCursorArea = CURSOR_AREA_IN_BOX;
 EWRAM_DATA static s8 sCursorPosition = 0;
@@ -865,7 +868,7 @@ const u16 PCPal_Arrow[] = INCBIN_U16("graphics/pokemon_storage/arrow.gbapal");
 static const u8 sArrow_Gfx[] = INCGFX_U8("graphics/pokemon_storage/arrow.png", ".4bpp");
 
 static const struct SpriteSheet sSpriteSheet_Arrow = {sArrow_Gfx, sizeof(sArrow_Gfx), GFXTAG_ARROW};
-const struct SpritePalette gUnknown_083BB290 = {PCPal_Arrow, 0xdacf};
+const struct SpritePalette gSpritePalette_StorageArrow = {PCPal_Arrow, PALTAG_STORAGE_ARROW};
 
 static const struct OamData sOamData_BoxTitle = {
     .shape = SPRITE_SHAPE(32x16),
@@ -920,7 +923,7 @@ static const union AnimCmd *const sAnims_Arrow[] = {
 
 static const struct SpriteTemplate sSpriteTemplate_Arrow = {
     .tileTag = GFXTAG_ARROW,
-    .paletteTag = 0xdacf,
+    .paletteTag = PALTAG_STORAGE_ARROW,
     .oam = &sOamData_Arrow,
     .anims = sAnims_Arrow,
     .images = NULL,
@@ -1206,13 +1209,13 @@ static void ClearLowestWallpaperTiles(u16 *buffer)
 
 void DrawTextWindowAndBufferTiles(const u8 *dst, const u8 *string)
 {
-    u8 *r5 = gPokeStorageTextTileBuffer;
-    DmaClear16(3, r5, 16 * TILE_SIZE_4BPP);
-    Text_RenderToTileBuffer(&gPokemonStorageBoxTextWindowTemplate, r5, string);
-    DmaCopy16(3, r5 + 0x000, dst + 0x000, 4 * TILE_SIZE_4BPP);
-    DmaCopy16(3, r5 + 8 * TILE_SIZE_4BPP, dst + 4 * TILE_SIZE_4BPP, 4 * TILE_SIZE_4BPP);
-    DmaCopy16(3, r5 + 4 * TILE_SIZE_4BPP, dst + 8 * TILE_SIZE_4BPP, 4 * TILE_SIZE_4BPP);
-    DmaCopy16(3, r5 + 12 * TILE_SIZE_4BPP, dst + 12 * TILE_SIZE_4BPP, 4 * TILE_SIZE_4BPP);
+    u8 *tileBuffer = gPokeStorageTextTileBuffer;
+    DmaClear16(3, tileBuffer, 16 * TILE_SIZE_4BPP);
+    Text_RenderToTileBuffer(&gPokemonStorageBoxTextWindowTemplate, tileBuffer, string);
+    DmaCopy16(3, tileBuffer + 0x000, dst + 0x000, 4 * TILE_SIZE_4BPP);
+    DmaCopy16(3, tileBuffer + 8 * TILE_SIZE_4BPP, dst + 4 * TILE_SIZE_4BPP, 4 * TILE_SIZE_4BPP);
+    DmaCopy16(3, tileBuffer + 4 * TILE_SIZE_4BPP, dst + 8 * TILE_SIZE_4BPP, 4 * TILE_SIZE_4BPP);
+    DmaCopy16(3, tileBuffer + 12 * TILE_SIZE_4BPP, dst + 12 * TILE_SIZE_4BPP, 4 * TILE_SIZE_4BPP);
 }
 
 static const struct SpriteTemplate sSpriteTemplate_BoxTitle;
@@ -1362,7 +1365,7 @@ static void CreateBoxScrollArrows(void)
     u16 i;
 
     LoadSpriteSheet(&sSpriteSheet_Arrow);
-    LoadSpritePalette(&gUnknown_083BB290);
+    LoadSpritePalette(&gSpritePalette_StorageArrow);
     for (i = 0; i < (int)ARRAY_COUNT(gPokemonStorageSystemPtr->arrowSprites); i++)
     {
         u8 spriteId = CreateSprite(&sSpriteTemplate_Arrow, 0x5c + i * 0x88, 0x1c, 21);
@@ -2879,13 +2882,13 @@ static void AddBoxOptionsMenu(void)
 }
 
 #if DEBUG
-u8 debug_sub_80AA40C(void)
+u8 Debug_SetSelectionMenuTexts(void)
 {
     if (!GetSpeciesAtCursorPosition())
         return FALSE;
 
     InitPokeStorageMenu();
-    SetMenuText(32);
+    SetMenuText(MENU_DEBUG_SET);
     SetMenuText(MENU_SUMMARY);
     return TRUE;
 }
@@ -2896,8 +2899,8 @@ static bool8 SetMenuTexts_Mon(void)
     u16 species;
 
 #if DEBUG
-    if (unk_2038790)
-        return debug_sub_80AA40C();
+    if (gDebugStorageMonSelectionActive)
+        return Debug_SetSelectionMenuTexts();
 #endif
 
     InitPokeStorageMenu();
@@ -2958,7 +2961,7 @@ void SpriteCB_CursorShadow(struct Sprite *sprite)
     sprite->y = gPokemonStorageSystemPtr->cursorSprite->y + 20;
 }
 
-void sub_809CB94(struct Pokemon *mon)
+void CopyStorageMonBoxDataAtCursor(struct Pokemon *mon)
 {
     if (sCursorArea == CURSOR_AREA_IN_PARTY)
     {
@@ -2985,8 +2988,8 @@ static void CreateCursorSprites(void)
 
     struct SpritePalette spritePalettes[3] =
     {
-        {HandCursorPalette, 56006},
-        {HandCursorAltPalette, 56017},
+        {HandCursorPalette, PALTAG_STORAGE_CURSOR_NORMAL},
+        {HandCursorAltPalette, PALTAG_STORAGE_CURSOR_AUTO_ACTION},
         {}
     };
 
@@ -3040,7 +3043,7 @@ static void CreateCursorSprites(void)
     static const struct SpriteTemplate sSpriteTemplate_Cursor =
     {
         .tileTag = GFXTAG_CURSOR,
-        .paletteTag = 56006,
+        .paletteTag = PALTAG_STORAGE_CURSOR_NORMAL,
         .oam = &sOamData_Cursor,
         .anims = sAnims_Cursor,
         .images = NULL,
@@ -3051,7 +3054,7 @@ static void CreateCursorSprites(void)
     static const struct SpriteTemplate sSpriteTemplate_CursorShadow =
     {
         .tileTag = GFXTAG_CURSOR_SHADOW,
-        .paletteTag = 56006,
+        .paletteTag = PALTAG_STORAGE_CURSOR_NORMAL,
         .oam = &sOamData_CursorShadow,
         .anims = gDummySpriteAnimTable,
         .images = NULL,
@@ -3061,8 +3064,8 @@ static void CreateCursorSprites(void)
 
     LoadSpriteSheets(spriteSheets);
     LoadSpritePalettes(spritePalettes);
-    gPokemonStorageSystemPtr->cursorPalNums[0] = IndexOfSpritePaletteTag(0xDAC6);
-    gPokemonStorageSystemPtr->cursorPalNums[1] = IndexOfSpritePaletteTag(0xDAD1);
+    gPokemonStorageSystemPtr->cursorPalNums[0] = IndexOfSpritePaletteTag(PALTAG_STORAGE_CURSOR_NORMAL);
+    gPokemonStorageSystemPtr->cursorPalNums[1] = IndexOfSpritePaletteTag(PALTAG_STORAGE_CURSOR_AUTO_ACTION);
 
     GetCursorCoordsByPos(sCursorArea, sCursorPosition, &x, &y);
     spriteId = CreateSprite(&sSpriteTemplate_Cursor, x, y, 6);
@@ -3117,9 +3120,9 @@ void InitPokeStorageMenu(void)
 
 #if DEBUG
 #if STORAGE_DEBUG_FIX
-const u8 gUnknown_Debug_0x83E6268[] = _("SET");
+const u8 gText_DebugPokeStorageSet[] = _("SET");
 #else
-const u8 gUnknown_Debug_0x83E6268[] = _("セットする");
+const u8 gText_DebugPokeStorageSet[] = _("セットする");
 #endif
 #endif
 
@@ -3158,14 +3161,14 @@ static const u8 *const sMenuTexts[] =
     [MENU_MACHINE] = gPCText_Machine,
     [MENU_SIMPLE] = gPCText_Simple,
 #if DEBUG
-    [32] = gUnknown_Debug_0x83E6268,
+    [MENU_DEBUG_SET] = gText_DebugPokeStorageSet,
 #endif
 };
 
 void SetMenuText(u8 textId)
 {
     u8 width;
-    u8 var0;
+    u8 widthInTiles;
 
     if (gPokemonStorageSystemPtr->menuItemsCount < 7)
     {
@@ -3173,9 +3176,9 @@ void SetMenuText(u8 textId)
         menu->text = sMenuTexts[textId];
         menu->textId = textId;
         width = GetStringWidthInMenuWindow(menu->text);
-        var0 = (width + (TILE_WIDTH - 1)) / TILE_WIDTH;
-        if (var0 > gPokemonStorageSystemPtr->menuWidth)
-            gPokemonStorageSystemPtr->menuWidth = var0;
+        widthInTiles = (width + (TILE_WIDTH - 1)) / TILE_WIDTH;
+        if (widthInTiles > gPokemonStorageSystemPtr->menuWidth)
+            gPokemonStorageSystemPtr->menuWidth = widthInTiles;
 
         gPokemonStorageSystemPtr->menuItemsCount++;
     }
@@ -3191,18 +3194,18 @@ static s8 GetMenuItemTextId(u8 menuIdx)
 
 void AddMenu(void)
 {
-    gPokemonStorageSystemPtr->unk_11bc = 14 - gPokemonStorageSystemPtr->menuItemsCount * 2;
-    gPokemonStorageSystemPtr->unk_11ba = 28 - gPokemonStorageSystemPtr->menuWidth;
-    Menu_DrawStdWindowFrame(gPokemonStorageSystemPtr->unk_11ba, gPokemonStorageSystemPtr->unk_11bc, 29, 15);
+    gPokemonStorageSystemPtr->menuTop = 14 - gPokemonStorageSystemPtr->menuItemsCount * 2;
+    gPokemonStorageSystemPtr->menuLeft = 28 - gPokemonStorageSystemPtr->menuWidth;
+    Menu_DrawStdWindowFrame(gPokemonStorageSystemPtr->menuLeft, gPokemonStorageSystemPtr->menuTop, 29, 15);
     PrintMenuActionTextsAtPos(
-        gPokemonStorageSystemPtr->unk_11ba + 1,
-        gPokemonStorageSystemPtr->unk_11bc + 1,
+        gPokemonStorageSystemPtr->menuLeft + 1,
+        gPokemonStorageSystemPtr->menuTop + 1,
         gPokemonStorageSystemPtr->menuItemsCount,
         gPokemonStorageSystemPtr->menuItems);
     InitMenu(
         0,
-        gPokemonStorageSystemPtr->unk_11ba + 1,
-        gPokemonStorageSystemPtr->unk_11bc + 1,
+        gPokemonStorageSystemPtr->menuLeft + 1,
+        gPokemonStorageSystemPtr->menuTop + 1,
         gPokemonStorageSystemPtr->menuItemsCount,
         0,
         gPokemonStorageSystemPtr->menuWidth);
@@ -3242,8 +3245,8 @@ s16 HandleMenuInput(void)
         {
             Menu_DestroyCursor();
             Menu_EraseWindowRect(
-                gPokemonStorageSystemPtr->unk_11ba,
-                gPokemonStorageSystemPtr->unk_11bc,
+                gPokemonStorageSystemPtr->menuLeft,
+                gPokemonStorageSystemPtr->menuTop,
                 29,
                 15);
         }
@@ -3312,15 +3315,15 @@ void UnkUtil_CpuRun(struct UnkUtilData *data)
     }
 }
 
-void sub_809D104(u8 *dest, u16 dLeft, u16 dTop, const u8 *src, u16 sLeft, u16 sTop, u16 width, u16 height)
+void CopyTilemapRectFixedWidth(u8 *dest, u16 dLeft, u16 dTop, const u8 *src, u16 sLeft, u16 sTop, u16 width, u16 height)
 {
     const u8 *from = src + (sTop * (32 * (int)sizeof(u16))) + (sLeft * (int)sizeof(u16));
     u8 *to = dest + (dTop * (32 * (int)sizeof(u16))) + (dLeft * (int)sizeof(u16));
     u8 *end = dest + (dTop + height) * (32 * (int)sizeof(u16));
-    int width2 = width * (int)sizeof(u16);
+    int rowSize = width * (int)sizeof(u16);
     while (to < end)
     {
-        CpuCopy16(from, to, width2);
+        CpuCopy16(from, to, rowSize);
         to += (32 * (int)sizeof(u16));
         from += (32 * (int)sizeof(u16));
     }

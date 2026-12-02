@@ -247,52 +247,52 @@ void PrintHelpBarText(u8 textId)
 {
     u8 var1;
 
-    sub_809D104(BG_SCREEN_ADDR(27), 0, 22, gUnknown_08E9A100, 0, 0, 17, 2);
+    CopyTilemapRectFixedWidth(BG_SCREEN_ADDR(27), 0, 22, gUnknown_08E9A100, 0, 0, 17, 2);
 
     switch (textId)
     {
     case 0:
-        sub_809D104(BG_SCREEN_ADDR(27), 0, 22, gUnknown_08E9A100, 17, 0, 10, 2);
-        sub_809D104(BG_SCREEN_ADDR(27), 10, 22, gUnknown_08E9A100, 0, 6, 7, 2);
+        CopyTilemapRectFixedWidth(BG_SCREEN_ADDR(27), 0, 22, gUnknown_08E9A100, 17, 0, 10, 2);
+        CopyTilemapRectFixedWidth(BG_SCREEN_ADDR(27), 10, 22, gUnknown_08E9A100, 0, 6, 7, 2);
         break;
     case 11:
-        sub_809D104(BG_SCREEN_ADDR(27), 8, 22, gUnknown_08E9A100, 0, 6, 7, 2);
+        CopyTilemapRectFixedWidth(BG_SCREEN_ADDR(27), 8, 22, gUnknown_08E9A100, 0, 6, 7, 2);
         break;
     case 2:
         var1 = gPokenavStructPtr->unk6DAC;
         if (!var1)
         {
-            sub_809D104(BG_SCREEN_ADDR(27), 0, 22, gUnknown_08E9A100, 10, 2, 10, 2);
-            sub_809D104(BG_SCREEN_ADDR(27), 10, 22, gUnknown_08E9A100, var1, 6, 7, 2);
+            CopyTilemapRectFixedWidth(BG_SCREEN_ADDR(27), 0, 22, gUnknown_08E9A100, 10, 2, 10, 2);
+            CopyTilemapRectFixedWidth(BG_SCREEN_ADDR(27), 10, 22, gUnknown_08E9A100, var1, 6, 7, 2);
         }
         else
         {
-            sub_809D104(BG_SCREEN_ADDR(27), 10, 22, gUnknown_08E9A100, 0, 6, 7, 2);
+            CopyTilemapRectFixedWidth(BG_SCREEN_ADDR(27), 10, 22, gUnknown_08E9A100, 0, 6, 7, 2);
         }
         break;
     case 3:
-        sub_809D104(BG_SCREEN_ADDR(27), 0, 22, gUnknown_08E9A100, 0, 4, 10, 2);
-        sub_809D104(BG_SCREEN_ADDR(27), 10, 22, gUnknown_08E9A100, 0, 6, 7, 2);
+        CopyTilemapRectFixedWidth(BG_SCREEN_ADDR(27), 0, 22, gUnknown_08E9A100, 0, 4, 10, 2);
+        CopyTilemapRectFixedWidth(BG_SCREEN_ADDR(27), 10, 22, gUnknown_08E9A100, 0, 6, 7, 2);
         break;
     case 4:
-        sub_809D104(BG_SCREEN_ADDR(27), 0, 22, gUnknown_08E9A100, 20, 2, 10, 2);
-        sub_809D104(BG_SCREEN_ADDR(27), 10, 22, gUnknown_08E9A100, 0, 6, 7, 2);
+        CopyTilemapRectFixedWidth(BG_SCREEN_ADDR(27), 0, 22, gUnknown_08E9A100, 20, 2, 10, 2);
+        CopyTilemapRectFixedWidth(BG_SCREEN_ADDR(27), 10, 22, gUnknown_08E9A100, 0, 6, 7, 2);
         break;
     case 7:
-        sub_809D104(BG_SCREEN_ADDR(27), 0, 22, gUnknown_08E9A100, 10, 4, 10, 2);
-        sub_809D104(BG_SCREEN_ADDR(27), 7, 22, gUnknown_08E9A100, 0, 6, 7, 2);
+        CopyTilemapRectFixedWidth(BG_SCREEN_ADDR(27), 0, 22, gUnknown_08E9A100, 10, 4, 10, 2);
+        CopyTilemapRectFixedWidth(BG_SCREEN_ADDR(27), 7, 22, gUnknown_08E9A100, 0, 6, 7, 2);
         break;
     case 8:
-        sub_809D104(BG_SCREEN_ADDR(27), 0, 22, gUnknown_08E9A100, 20, 4, 10, 2);
-        sub_809D104(BG_SCREEN_ADDR(27), 7, 22, gUnknown_08E9A100, 0, 6, 7, 2);
+        CopyTilemapRectFixedWidth(BG_SCREEN_ADDR(27), 0, 22, gUnknown_08E9A100, 20, 4, 10, 2);
+        CopyTilemapRectFixedWidth(BG_SCREEN_ADDR(27), 7, 22, gUnknown_08E9A100, 0, 6, 7, 2);
         break;
     case 5:
     case 9:
-        sub_809D104(BG_SCREEN_ADDR(27), 0, 22, gUnknown_08E9A100, 0, 2, 10, 2);
-        sub_809D104(BG_SCREEN_ADDR(27), 8, 22, gUnknown_08E9A100, 0, 6, 7, 2);
+        CopyTilemapRectFixedWidth(BG_SCREEN_ADDR(27), 0, 22, gUnknown_08E9A100, 0, 2, 10, 2);
+        CopyTilemapRectFixedWidth(BG_SCREEN_ADDR(27), 8, 22, gUnknown_08E9A100, 0, 6, 7, 2);
         break;
     case 10:
-        sub_809D104(BG_SCREEN_ADDR(27), 8, 22, gUnknown_08E9A100, 0, 6, 7, 2);
+        CopyTilemapRectFixedWidth(BG_SCREEN_ADDR(27), 8, 22, gUnknown_08E9A100, 0, 6, 7, 2);
         break;
     }
 }

@@ -738,7 +738,7 @@ static void sub_80A39B8(u16 *a, u8 b)
 {
     u8 var = b * 2;
 
-    sub_809D104((void *)a, 4, 10, gBagScreenLabels_Tilemap, 0, var, 8, 2);
+    CopyTilemapRectFixedWidth((void *)a, 4, 10, gBagScreenLabels_Tilemap, 0, var, 8, 2);
 }
 
 static void sub_80A39E4(u16 *a, u8 b, u8 c, s8 d)
@@ -752,8 +752,8 @@ static void sub_80A39E4(u16 *a, u8 b, u8 c, s8 d)
         if (b == POCKET_KEY_ITEMS)
             r7 = 2;
 
-        sub_809D104((void *)a, 4, 10, gBagScreenLabels_Tilemap, 8 - c, r2, c, 2);
-        sub_809D104((void *)a, c + 4, 10, gBagScreenLabels_Tilemap, 0, r7, 8 - c, 2);
+        CopyTilemapRectFixedWidth((void *)a, 4, 10, gBagScreenLabels_Tilemap, 8 - c, r2, c, 2);
+        CopyTilemapRectFixedWidth((void *)a, c + 4, 10, gBagScreenLabels_Tilemap, 0, r7, 8 - c, 2);
     }
     else if (d == 1)
     {
@@ -761,8 +761,8 @@ static void sub_80A39E4(u16 *a, u8 b, u8 c, s8 d)
         if (b == POCKET_ITEMS)
             r7 = POCKET_KEY_ITEMS * 2;
 
-        sub_809D104((void *)a, 4, 10, gBagScreenLabels_Tilemap, c, r7, 8 - c, 2);
-        sub_809D104((void *)a, 12 - c, 10, gBagScreenLabels_Tilemap, 0, r2, c, 2);
+        CopyTilemapRectFixedWidth((void *)a, 4, 10, gBagScreenLabels_Tilemap, c, r7, 8 - c, 2);
+        CopyTilemapRectFixedWidth((void *)a, 12 - c, 10, gBagScreenLabels_Tilemap, 0, r2, c, 2);
     }
 }
 

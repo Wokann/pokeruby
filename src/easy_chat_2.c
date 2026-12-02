@@ -25,7 +25,7 @@
 #include "data/text/easy_chat/group_name_table.h"
 
 extern void WriteRectCpu();
-extern void sub_809D104(void *, u16, u16, const void *, u16, u16, u16, u16);
+extern void CopyTilemapRectFixedWidth(void *, u16, u16, const void *, u16, u16, u16, u16);
 
 void CreateMainCursorSprite(void);
 void SpriteCB_Cursor(struct Sprite *);
@@ -1230,22 +1230,22 @@ void sub_80E948C(void)
     switch (gEasyChatStruct->frameId)
     {
     case 4:
-        sub_809D104(BG_SCREEN_ADDR(13), 3, 3, gUnknown_08E94AD0, 0, 26, 24, 6);
+        CopyTilemapRectFixedWidth(BG_SCREEN_ADDR(13), 3, 3, gUnknown_08E94AD0, 0, 26, 24, 6);
         break;
     case 5:
-        sub_809D104(BG_SCREEN_ADDR(13), 14, 2, gUnknown_08E94AD0, 0, 18, 13, 8);
+        CopyTilemapRectFixedWidth(BG_SCREEN_ADDR(13), 14, 2, gUnknown_08E94AD0, 0, 18, 13, 8);
         break;
     case 0:
-        sub_809D104(BG_SCREEN_ADDR(13), 2, 2, gUnknown_08E94AD0, 0, 10, 26, 8);
+        CopyTilemapRectFixedWidth(BG_SCREEN_ADDR(13), 2, 2, gUnknown_08E94AD0, 0, 10, 26, 8);
         break;
     case 1:
-        sub_809D104(BG_SCREEN_ADDR(13), 2, 0, gUnknown_08E94AD0, 0, 0, 26, 10);
+        CopyTilemapRectFixedWidth(BG_SCREEN_ADDR(13), 2, 0, gUnknown_08E94AD0, 0, 0, 26, 10);
         break;
     case 2:
-        sub_809D104(BG_SCREEN_ADDR(13), 14, 3, gUnknown_08E94AD0, 13, 18, 13, 4);
+        CopyTilemapRectFixedWidth(BG_SCREEN_ADDR(13), 14, 3, gUnknown_08E94AD0, 13, 18, 13, 4);
         break;
     case 3:
-        sub_809D104(BG_SCREEN_ADDR(13), 3, 2, gUnknown_08E94AD0, 0, 32, 24, 4);
+        CopyTilemapRectFixedWidth(BG_SCREEN_ADDR(13), 3, 2, gUnknown_08E94AD0, 0, 32, 24, 4);
         break;
     }
 }
@@ -2076,7 +2076,7 @@ void sub_80EACBC(void *a, u16 *b, struct UnknownEasyChatStruct1 *c)
     s16 r5 = b[3] - b[2];
 
     if (r6 > 0 && r5 > 0)
-        sub_809D104(a, b[0], b[2], c->unk8, c->unk0, c->unk2, r6, r5);
+        CopyTilemapRectFixedWidth(a, b[0], b[2], c->unk8, c->unk0, c->unk2, r6, r5);
 }
 
 // Strange...
