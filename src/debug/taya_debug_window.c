@@ -78,7 +78,7 @@ const struct {
     {gUnknown_Debug_083C4E6B, EASY_CHAT_TYPE_GOOD_SAYING},
     {gUnknown_Debug_083C4E77, EASY_CHAT_TYPE_BATTLE_LOST},
     {gUnknown_Debug_083C4E85, EASY_CHAT_TYPE_MAIL},
-    {gUnknown_Debug_083C4E8A, 0x5},
+    {gUnknown_Debug_083C4E8A, EASY_CHAT_TYPE_INTERVIEW},
     {gUnknown_Debug_083C4E9A, EASY_CHAT_TYPE_BARD_SONG},
     {gUnknown_Debug_083C4EA6, EASY_CHAT_TYPE_FAN_CLUB},
     {gUnknown_Debug_083C4EB0, EASY_CHAT_TYPE_BATTLE_TOWER_INTERVIEW}
@@ -286,7 +286,7 @@ bool8 debug_sub_809089C(void)
             gSpecialVar_0x8004 = gUnknown_Debug_083C4EC0[input].round1Points;
             switch (gSpecialVar_0x8004)
             {
-                case 5:
+                case EASY_CHAT_TYPE_INTERVIEW:
                 case EASY_CHAT_TYPE_FAN_CLUB:
                 case 8:
                 case EASY_CHAT_TYPE_CONTEST_INTERVIEW:
