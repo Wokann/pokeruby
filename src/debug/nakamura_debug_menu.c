@@ -290,7 +290,7 @@ static bool8 MakeBasesToMax(void)
                 gSaveBlock1.secretBases[i].decorationPositions[j] = 0;
             }
 
-            unref_sub_80BCD7C(i);
+            Debug_SetSecretBaseTestMon(i);
         }
     }
 
