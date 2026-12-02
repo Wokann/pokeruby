@@ -93,7 +93,7 @@ struct PokemonStorageSystemData {
     struct PCScreenEffectStruct unk_000c;
     struct UnkUtil unkUtil;
     struct UnkUtilData unkUtilData[8];
-    u8 unk_00a8[0x800];
+    u8 partyMenuTilemapBuffer[0x800];
     u16 unk_08a8;
     u16 partyMenuY;
     u8 unk_08ac;

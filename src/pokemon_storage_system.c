@@ -2545,7 +2545,7 @@ static void InitSupplementalTilemaps(void)
 {
     REG_BG1CNT = BGCNT_PRIORITY(1) | BGCNT_SCREENBASE(15);
     LZ77UnCompVram(gPSSMenuMisc_Gfx, BG_SCREEN_ADDR(13));
-    LZ77UnCompWram(gPSSMenuMisc_Tilemap, gPokemonStorageSystemPtr->unk_00a8);
+    LZ77UnCompWram(gPSSMenuMisc_Tilemap, gPokemonStorageSystemPtr->partyMenuTilemapBuffer);
     LoadPalette(gPSSMenu3_Pal, BG_PLTT_ID(2), PLTT_SIZE_4BPP);
     LoadPalette(gPSSMenu4_Pal, BG_PLTT_ID(3), PLTT_SIZE_4BPP);
     DmaClear16(3, BG_SCREEN_ADDR(15), BG_SCREEN_SIZE);
@@ -2554,11 +2554,11 @@ static void InitSupplementalTilemaps(void)
     {
         UpdateCloseBoxButtonTilemap(TRUE);
         CreatePartyMonsSprites(TRUE);
-        UnkUtil_CpuAdd(BG_SCREEN_ADDR(15), 10, 0, gPokemonStorageSystemPtr->unk_00a8, 0, 0, 12, 22);
+        UnkUtil_CpuAdd(BG_SCREEN_ADDR(15), 10, 0, gPokemonStorageSystemPtr->partyMenuTilemapBuffer, 0, 0, 12, 22);
     }
     else
     {
-        UnkUtil_CpuAdd(BG_SCREEN_ADDR(15), 10, 0, gPokemonStorageSystemPtr->unk_00a8, 0, 20, 12, 2);
+        UnkUtil_CpuAdd(BG_SCREEN_ADDR(15), 10, 0, gPokemonStorageSystemPtr->partyMenuTilemapBuffer, 0, 20, 12, 2);
         UpdateCloseBoxButtonTilemap(TRUE);
     }
     gPokemonStorageSystemPtr->closeBoxFlashing = FALSE;
@@ -2578,7 +2578,7 @@ static bool8 ShowPartyMenu(void)
         return FALSE;
     gPokemonStorageSystemPtr->unk_08a8--;
     gPokemonStorageSystemPtr->partyMenuY++;
-    UnkUtil_CpuAdd(BG_SCREEN_ADDR(15), 10, 0, gPokemonStorageSystemPtr->unk_00a8, 0, gPokemonStorageSystemPtr->unk_08a8, 12, gPokemonStorageSystemPtr->partyMenuY);
+    UnkUtil_CpuAdd(BG_SCREEN_ADDR(15), 10, 0, gPokemonStorageSystemPtr->partyMenuTilemapBuffer, 0, gPokemonStorageSystemPtr->unk_08a8, 12, gPokemonStorageSystemPtr->partyMenuY);
     MovePartySprites(TILE_HEIGHT);
     if (++gPokemonStorageSystemPtr->partyMenuMoveTimer == 20)
     {
@@ -2601,7 +2601,7 @@ static bool8 HidePartyMenu(void)
         return FALSE;
     gPokemonStorageSystemPtr->unk_08a8++;
     gPokemonStorageSystemPtr->partyMenuY--;
-    UnkUtil_CpuAdd(BG_SCREEN_ADDR(15), 10, 0, gPokemonStorageSystemPtr->unk_00a8, 0, gPokemonStorageSystemPtr->unk_08a8, 12, gPokemonStorageSystemPtr->partyMenuY);
+    UnkUtil_CpuAdd(BG_SCREEN_ADDR(15), 10, 0, gPokemonStorageSystemPtr->partyMenuTilemapBuffer, 0, gPokemonStorageSystemPtr->unk_08a8, 12, gPokemonStorageSystemPtr->partyMenuY);
     UnkUtil_DmaAdd(BG_SCREEN_ADDR(15), 10, gPokemonStorageSystemPtr->partyMenuY, 12, 1);
     MovePartySprites(-TILE_HEIGHT);
     if (++gPokemonStorageSystemPtr->partyMenuMoveTimer == 20)
@@ -2609,7 +2609,7 @@ static bool8 HidePartyMenu(void)
         sInPartyMenu = FALSE;
         DestroyAllPartyMonIcons();
         CompactPartySlots();
-        UnkUtil_CpuAdd(BG_SCREEN_ADDR(15), 21, 0, gPokemonStorageSystemPtr->unk_00a8, 12, 0, 1, 2);
+        UnkUtil_CpuAdd(BG_SCREEN_ADDR(15), 21, 0, gPokemonStorageSystemPtr->partyMenuTilemapBuffer, 12, 0, 1, 2);
         return FALSE;
     }
     return TRUE;
@@ -2618,9 +2618,9 @@ static bool8 HidePartyMenu(void)
 static void UpdateCloseBoxButtonTilemap(bool8 normal)
 {
     if (normal)
-        UnkUtil_CpuAdd(BG_SCREEN_ADDR(15), 21, 0, gPokemonStorageSystemPtr->unk_00a8, 12, 0, 9, 2);
+        UnkUtil_CpuAdd(BG_SCREEN_ADDR(15), 21, 0, gPokemonStorageSystemPtr->partyMenuTilemapBuffer, 12, 0, 9, 2);
     else
-        UnkUtil_CpuAdd(BG_SCREEN_ADDR(15), 21, 0, gPokemonStorageSystemPtr->unk_00a8, 12, 2, 9, 2);
+        UnkUtil_CpuAdd(BG_SCREEN_ADDR(15), 21, 0, gPokemonStorageSystemPtr->partyMenuTilemapBuffer, 12, 2, 9, 2);
 }
 
 static void StartFlashingCloseBoxButton(void)
@@ -2660,14 +2660,14 @@ static void SetPartySlotTilemaps(void)
         if (hasMon)
             hasMon = TRUE;
         r1 = hasMon ? 12 : 16;
-        sub_809D104(gPokemonStorageSystemPtr->unk_00a8, 7, (i - 1) * 3 + 1, gPokemonStorageSystemPtr->unk_00a8, r1, 4, 4, 3);
+        sub_809D104(gPokemonStorageSystemPtr->partyMenuTilemapBuffer, 7, (i - 1) * 3 + 1, gPokemonStorageSystemPtr->partyMenuTilemapBuffer, r1, 4, 4, 3);
     }
 }
 
 static void UpdatePartySlotColors(void)
 {
     SetPartySlotTilemaps();
-    UnkUtil_CpuAdd(BG_SCREEN_ADDR(15), 10, 0, gPokemonStorageSystemPtr->unk_00a8, 0, 0, 12, 22);
+    UnkUtil_CpuAdd(BG_SCREEN_ADDR(15), 10, 0, gPokemonStorageSystemPtr->partyMenuTilemapBuffer, 0, 0, 12, 22);
 }
 
 static void SetUpDoShowPartyMenu(void)
