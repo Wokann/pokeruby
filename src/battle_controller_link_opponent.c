@@ -39,7 +39,7 @@ static void LinkOpponentDummy(void);
 static void Intro_TryShinyAnimShowHealthbox(void);
 extern void FreeTrainerFrontPicGfx();
 static void CompleteOnFinishedBattleAnimation(void);
-extern void SetBattleEndCallbacks(void);
+extern void LinkOpponentWaitForBattleEndFade(void);
 static void LinkOpponentBufferExecCompleted(void);
 
 // this file's functions
@@ -444,7 +444,7 @@ static void SwitchIn_TryShinyAnim(void)
     }
 }
 
-void SetLinkBattleEndCallbacks(void)
+void LinkOpponentWaitForDisconnect(void)
 {
     if (gReceivedRemoteLinkPlayers == FALSE)
     {
@@ -455,14 +455,14 @@ void SetLinkBattleEndCallbacks(void)
     }
 }
 
-void SetBattleEndCallbacks(void)
+void LinkOpponentWaitForBattleEndFade(void)
 {
     if (!gPaletteFade.active)
     {
         if (gBattleTypeFlags & BATTLE_TYPE_LINK)
         {
             SetCloseLinkCallback();
-            gBattlerControllerFuncs[gActiveBattler] = SetLinkBattleEndCallbacks;
+            gBattlerControllerFuncs[gActiveBattler] = LinkOpponentWaitForDisconnect;
         }
         else
         {
@@ -1719,7 +1719,7 @@ void LinkOpponentHandleEndLinkBattle(void)
     FadeOutMapMusic(5);
     BeginFastPaletteFade(FAST_FADE_OUT_TO_BLACK);
     LinkOpponentBufferExecCompleted();
-    gBattlerControllerFuncs[gActiveBattler] = SetBattleEndCallbacks;
+    gBattlerControllerFuncs[gActiveBattler] = LinkOpponentWaitForBattleEndFade;
 }
 
 static void LinkOpponentCmdEnd(void)
