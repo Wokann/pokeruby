@@ -147,16 +147,16 @@ static void BufferBattlePartyOrder(u8 partyBattleOrder[PARTY_SIZE / 2], u8 flank
 static void BufferBattlePartyOrderBySide(u8 partyBattleOrder[PARTY_SIZE / 2], u8 flankId, u32 battler)
 {
     u8 partyIndexes[PARTY_SIZE];
-    int i, j;
+    int i, rightBattler;
     if (!GetBattlerSide(battler))
     {
         i = GetBattlerAtPosition(B_POSITION_PLAYER_LEFT);
-        j = GetBattlerAtPosition(B_POSITION_PLAYER_RIGHT);
+        rightBattler = GetBattlerAtPosition(B_POSITION_PLAYER_RIGHT);
     }
     else
     {
         i = GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT);
-        j = GetBattlerAtPosition(B_POSITION_OPPONENT_RIGHT);
+        rightBattler = GetBattlerAtPosition(B_POSITION_OPPONENT_RIGHT);
     }
     if (IsLinkDoubleBattle() == TRUE)
     {
@@ -191,7 +191,7 @@ static void BufferBattlePartyOrderBySide(u8 partyBattleOrder[PARTY_SIZE / 2], u8
     {
         int pos = 2;
         partyIndexes[0] = gBattlerPartyIndexes[i];
-        partyIndexes[1] = gBattlerPartyIndexes[j];
+        partyIndexes[1] = gBattlerPartyIndexes[rightBattler];
         for (i = 0; i < PARTY_SIZE; i++)
         {
             if (i != partyIndexes[0] && i != partyIndexes[1])
