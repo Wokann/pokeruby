@@ -59,7 +59,7 @@ struct PokemonSummaryScreenData
     /*0x7E*/ u8 headerTextId; // used as index into sPageHeaderTexts
     /*0x7F*/ u8 headerActionTextId; // used as index into sPageHeaderTexts
     /*0x80*/ u8 bgDisplayOrder;
-    /*0x84*/ TaskFunc unk84;
+    /*0x84*/ TaskFunc savedChangeMonTaskFunc;
 };
 
 void ShowPokemonSummaryScreen(struct Pokemon *mons, u8 monIndex, u8 maxMonIndex, MainCallback callback, u8 mode);

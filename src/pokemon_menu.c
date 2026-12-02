@@ -58,7 +58,7 @@ extern bool8 gPartyMenuMessage_IsPrinting;
 extern u8 gPokemonItemUseType;
 extern u16 gPartyMenuItemId;
 extern void (*gPokemonItemUseCallback)(u8 taskID, u16 itemID, TaskFunc func);
-extern TaskFunc gUnknown_03005CF0;
+extern TaskFunc gSavedTaskFuncForLinkRecvQueueSpace;
 
 static void CB2_ReturnToPartyMenuFromWritingMail(void);
 void sub_80A61D0(void);
@@ -1228,7 +1228,7 @@ void CB2_ReturnToPartyMenuWhileLearningMove(void)
 
 void SetTaskToWaitForLinkRecvQueueSpace(u32 taskId)
 {
-    gUnknown_03005CF0 = gTasks[taskId].func;
+    gSavedTaskFuncForLinkRecvQueueSpace = gTasks[taskId].func;
     gTasks[taskId].func = Task_WaitForLinkRecvQueueSpace;
     Task_WaitForLinkRecvQueueSpace(taskId);
 }
@@ -1236,5 +1236,5 @@ void SetTaskToWaitForLinkRecvQueueSpace(u32 taskId)
 static void Task_WaitForLinkRecvQueueSpace(u8 taskId)
 {
     if (Overworld_IsRecvQueueAtMax() != TRUE)
-        gTasks[taskId].func = gUnknown_03005CF0;
+        gTasks[taskId].func = gSavedTaskFuncForLinkRecvQueueSpace;
 }
