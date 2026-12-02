@@ -90,7 +90,7 @@ extern u8 gSharedMem[];
 #define ePokedexCryScreen               (*(struct PokedexCryScreen *)(gSharedMem + 0x1C000))
 #define ePokedexCryScreen2              (*(struct PokedexCryMeterNeedle *)(gSharedMem + 0x1C800))
 
-#define ewram_2010000                   (*(struct TradeEwramStruct *)(gSharedMem + 0x10000))
+#define eTradeSharedMem                 (*(struct TradeSharedMem *)(gSharedMem + 0x10000))
 #define eBerryBlenderGfxBuffer          (&gSharedMem[0x10000])
 #define eSlotMachineGfxBuffer           (void *)(gSharedMem + 0x10000) // slot machine
 #define sReelTimeGfxPtr                 (&gSharedMem[0x13200])

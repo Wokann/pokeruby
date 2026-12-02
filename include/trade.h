@@ -4,7 +4,7 @@
 
 #include "constants/trade.h"
 
-struct TradeEwramSubstruct2 {
+struct TradeAnimState {
     /*0x0000*/ u8 filler_0000;
     /*0x0004*/ struct Window window;
     /*0x0034*/ u8 textWindowBaseTileNum;
@@ -47,7 +47,7 @@ struct TradeEwramSubstruct2 {
     /*0x0124*/ u16 cachedMapMusic;
 };
 
-extern struct TradeEwramSubstruct2 *gTradeAnim;
+extern struct TradeAnimState *gTradeAnim;
 extern struct Mail gTradeMail[PARTY_SIZE];
 extern u8 gSelectedTradeMonPositions[2];
 extern const u16 gTradePlatform_Tilemap[];

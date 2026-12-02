@@ -48,8 +48,8 @@ asm(".include \"constants/gba_constants.inc\"");
 #endif
 
 #ifdef ENGLISH
-#define sub_804A96C_alt sub_804A96C
-asm(".set sub_804A96C_alt, sub_804A96C");
+#define CopyTradeTilemapToBufferAndRequestUpload CopyTradeTilemapToBuffer
+asm(".set CopyTradeTilemapToBufferAndRequestUpload, CopyTradeTilemapToBuffer");
 #endif
 
 // IDs for RunTradeMenuCallback
@@ -220,21 +220,21 @@ struct UnkStructC {
     /*0x20*/ u16 heldItem;
 };
 
-struct UnkStructD {
+struct TradeTilemapBuffer {
     /*0x00*/ u8 filler_00[8];
     /*0x08*/ void *vramAddr;
     /*0x0c*/ u8 filler_0c[4];
-    /*0x10*/ u8 unk_10;
+    /*0x10*/ u8 needsUpload;
     /*0x12*/ u16 tilemapBuffer[BG_SCREEN_SIZE / 2];
 };
 
-struct UnkStructE {
+struct TradeQueuedAction {
     /*0x00*/ bool8 active;
     /*0x02*/ u16 delay;
     /*0x04*/ u8 actionId;
 };
 
-struct TradeEwramSubstruct {
+struct TradeMenuState {
     /*0x0000*/ u8 bg2hofs;
     /*0x0001*/ u8 bg3hofs;
     /*0x0004*/ struct Window window;
@@ -248,9 +248,9 @@ struct TradeEwramSubstruct {
     /*0x0069*/ u8 hpBarLevels[2][PARTY_SIZE];
     /*0x0075*/ u8 bufferPartyState;
     /*0x0076*/ u8 filler_0076[4];
-    /*0x007a*/ u8 unk_007a;
+    /*0x007a*/ u8 textWindowBaseTileNum;
     /*0x007b*/ u8 callbackId;
-    /*0x007c*/ u8 unk_007c;
+    /*0x007c*/ u8 menuCursorPosition;
     /*0x007d*/ u8 unk_007d;
     /*0x007e*/ u16 bottomTextTileStart;
     /*0x0080*/ u8 drawSelectedMonState[2];
@@ -265,37 +265,37 @@ struct TradeEwramSubstruct {
     /*0x00b4*/ u8 timer;
     /*0x00b5*/ u8 giftRibbons[GIFT_RIBBONS_COUNT];
     /*0x00c0*/ u8 filler_00c0[8];
-    /*0x00c8*/ struct UnkStructD unk_00c8;
-    /*0x08dc*/ struct UnkStructE queuedActions[4];
+    /*0x00c8*/ struct TradeTilemapBuffer tilemapState;
+    /*0x08dc*/ struct TradeQueuedAction queuedActions[4];
     /*0x08fc*/ u8 filler_08fc[0x704];
 };
 
-struct TradeEwramSubstruct2 *gTradeAnim;
+struct TradeAnimState *gTradeAnim;
 
 static u8 gUnknown_03000508[8];
 
-struct UnkStructF {
+struct TradeSummaryCursorState {
     u8 filler_0000[9];
     u8 curMonIndex;
     u8 filler_000a[0xff6];
 };
 
-struct TradeEwramStruct {
+struct TradeSharedMem {
     /*0x00000*/ u8 filler_00000[0x7000];
-    /*0x07000*/ struct TradeEwramSubstruct unk_07000;
-    /*0x08000*/ struct UnkStructF unk_08000;
+    /*0x07000*/ struct TradeMenuState tradeMenu;
+    /*0x08000*/ struct TradeSummaryCursorState summaryCursor;
     /*0x09000*/ u8 filler_09000[0x4000];
     /*0x0d000*/ u8 tileBuffers[NUM_MENU_TEXT_SPRITES][256];
     /*0x0dd00*/ u8 filler_0dd00[0x1300];
-    /*0x0f000*/ struct TradeEwramSubstruct2 unk_0f000;
+    /*0x0f000*/ struct TradeAnimState tradeAnim;
 };
 
 static void CB2_CreateTradeMenu(void);
-static void sub_804AFB8(const struct WindowTemplate *, u8 *, const u8 *, u8);
+static void RenderTradeMenuTextTiles(const struct WindowTemplate *, u8 *, const u8 *, u8);
 static void DrawBottomRowText(const u8 *, u8 *, u8);
 static void nullsub_5(u8, u8);
-static void sub_804AA88(void);
-static void sub_804A964(struct UnkStructD *, void *);
+static void InitTradeMenuActionQueue(void);
+static void InitTradeTilemapBuffer(struct TradeTilemapBuffer *, void *);
 static void VBlankCB_TradeMenu(void);
 static void PrintTradeMessage(u8);
 static bool8 BufferTradeParties(void);
@@ -309,29 +309,29 @@ static void ComputePartyHPBarLevels(u8);
 static void SetTradePartyHPBarSprites(void);
 static void CB1_UpdateLink(void);
 static void CB2_TradeMenu(void);
-static void sub_804A940(struct UnkStructD *);
+static void UploadTradeTilemapIfNeeded(struct TradeTilemapBuffer *);
 static void RunTradeMenuCallback(void);
 static void DoQueuedActions(void);
 static void DrawSelectedMonScreen(u8);
 static void PrintPartyLevelsAndGenders(u8);
-static void sub_804A938(struct UnkStructD *);
+static void MarkTradeTilemapForUpload(struct TradeTilemapBuffer *);
 static void Task_DrawSelectionSummary(u8);
 static void Task_DrawSelectionTrade(u8);
 static void SetSelectedMon(u8);
 static void QueueAction(u16, u8);
 static void PrintTradePartnerPartyNicknames(void);
-static u8 sub_80499F0(const u8 *, u8, u8);
+static u8 CountCachedLiveMonsExceptSelected(const u8 *, u8, u8);
 static void RedrawPartyWindow(u8);
 u8 GetMonNicknameWidth(u8 *, u8, u8);
-static void sub_804A96C_alt(struct UnkStructD *, u8, u8, const u16 *, u8, u8, u16);
-static void sub_804A96C(struct UnkStructD *, u8, u8, const u16 *, u8, u8, u16);
+static void CopyTradeTilemapToBufferAndRequestUpload(struct TradeTilemapBuffer *, u8, u8, const u16 *, u8, u8, u16);
+static void CopyTradeTilemapToBuffer(struct TradeTilemapBuffer *, u8, u8, const u16 *, u8, u8, u16);
 static void UNUSED BufferMovesString(u8 *, u8, u8);
 void PrintLevelAndGender(u8, u8, u8, u8, u8, u8);
 static void SpriteCB_BouncingPokeballDepartEnd(struct Sprite *);
 static bool8 DoTradeAnim(void);
 static void CB2_WaitTradeComplete(void);
 static u8 TradeGetMultiplayerId(void);
-static void sub_804E144(void);
+static void CB2_ReturnToTradeMenuAfterLinkTrade(void);
 static void Task_InGameTrade(u8);
 static void GetInGameTradeMail(struct Mail *, const struct InGameTrade *);
 static void CB2_SaveAndEndTrade(void);
@@ -354,7 +354,7 @@ static EWRAM_DATA u8 *sMenuTextTileBuffers[NUM_MENU_TEXT_SPRITES] = {0};
 EWRAM_DATA struct Mail gTradeMail[PARTY_SIZE] = {0};
 EWRAM_DATA u8 gSelectedTradeMonPositions[2] = {0};
 
-struct TradeEwramSubstruct *gTradeMenu;
+struct TradeMenuState *gTradeMenu;
 
 #include "data/trade.h"
 
@@ -365,47 +365,47 @@ void CB2_StartCreateTradeMenu(void)
     SetMainCallback2(CB2_CreateTradeMenu);
 }
 
-static void sub_8047CE8(void)
+static void BufferTradeMenuText(void)
 {
     u8 mpId;
-    sub_804AFB8(&gTradeMenuTextWindowTemplate, sMenuTextTileBuffers[GFXTAG_PLAYER_NAME_L], gSaveBlock2.playerName, 0xC);
+    RenderTradeMenuTextTiles(&gTradeMenuTextWindowTemplate, sMenuTextTileBuffers[GFXTAG_PLAYER_NAME_L], gSaveBlock2.playerName, 0xC);
     mpId = GetMultiplayerId();
-    sub_804AFB8(&gTradeMenuTextWindowTemplate, sMenuTextTileBuffers[GFXTAG_PARTNER_NAME_L], gLinkPlayers[mpId ^ 1].name, 0xC);
-    sub_804AFB8(&gTradeMenuTextWindowTemplate, sMenuTextTileBuffers[GFXTAG_CANCEL_L], sActionTexts[TEXT_CANCEL], 0x8);
+    RenderTradeMenuTextTiles(&gTradeMenuTextWindowTemplate, sMenuTextTileBuffers[GFXTAG_PARTNER_NAME_L], gLinkPlayers[mpId ^ 1].name, 0xC);
+    RenderTradeMenuTextTiles(&gTradeMenuTextWindowTemplate, sMenuTextTileBuffers[GFXTAG_CANCEL_L], sActionTexts[TEXT_CANCEL], 0x8);
     DrawBottomRowText(sActionTexts[TEXT_CHOOSE_MON], sMenuTextTileBuffers[GFXTAG_CHOOSE_PKMN_L], 0x14);
     nullsub_5(3, 0);
 }
 
-static void sub_8047D58(void)
+static void CreateTradeMenuNameSprites(void)
 {
     struct SpriteTemplate spriteTemplate;
     int i;
     u8 mpId;
     u16 slen;
-    int language;
+    int nameLengthLayout;
 
     slen = StringLength(gSaveBlock2.playerName);
-    language = slen <= 5 ? 0 : 1;
+    nameLengthLayout = slen <= 5 ? 0 : 1;
     for (i = 0; i < NUM_PLAYER_NAME_SPRITES; i ++)
     {
         spriteTemplate = sSpriteTemplate_MenuText;
         spriteTemplate.tileTag += i + GFXTAG_PLAYER_NAME_L;
-        CreateSprite(&spriteTemplate, gTradeUnknownSpriteCoords[language][0][0] + 32 * i, gTradeUnknownSpriteCoords[language][0][1], 1);
+        CreateSprite(&spriteTemplate, gTradeMenuNameSpriteCoords[nameLengthLayout][0][0] + 32 * i, gTradeMenuNameSpriteCoords[nameLengthLayout][0][1], 1);
     }
 
     mpId = GetMultiplayerId();
     slen = StringLength(gLinkPlayers[mpId ^ 1].name);
-    language = slen <= 5 ? 0 : 1;
+    nameLengthLayout = slen <= 5 ? 0 : 1;
     for (i = 0; i < NUM_PARTNER_NAME_SPRITES; i ++)
     {
         spriteTemplate = sSpriteTemplate_MenuText;
         spriteTemplate.tileTag += i + GFXTAG_PARTNER_NAME_L;
-        CreateSprite(&spriteTemplate, gTradeUnknownSpriteCoords[language][1][0] + 32 * i, gTradeUnknownSpriteCoords[language][1][1], 1);
+        CreateSprite(&spriteTemplate, gTradeMenuNameSpriteCoords[nameLengthLayout][1][0] + 32 * i, gTradeMenuNameSpriteCoords[nameLengthLayout][1][1], 1);
     }
     nullsub_5(5, 0);
 }
 
-static void sub_8047E44(void)
+static void CreateTradeMenuActionTextSprites(void)
 {
     struct SpriteTemplate spriteTemplate;
     int i;
@@ -432,23 +432,23 @@ static void CB2_CreateTradeMenu(void)
     switch (gMain.state)
     {
         case  0:
-            gTradeMenu = &ewram_2010000.unk_07000;
-            sub_804AA88();
+            gTradeMenu = &eTradeSharedMem.tradeMenu;
+            InitTradeMenuActionQueue();
             ResetSpriteData();
             FreeAllSpritePalettes();
             ResetTasks();
-            sub_804A964(&gTradeMenu->unk_00c8, BG_SCREEN_ADDR(5));
+            InitTradeTilemapBuffer(&gTradeMenu->tilemapState, BG_SCREEN_ADDR(5));
             SetVBlankCallback(VBlankCB_TradeMenu);
             InitMenuWindow(&gMenuTextWindowTemplate);
             Text_LoadWindowTemplate(&gTradeAndHatchMessageWindowTemplate);
             Text_InitWindowWithTemplate(&gTradeMenu->window, &gTradeAndHatchMessageWindowTemplate);
-            gTradeMenu->unk_007a = TextWindow_SetBaseTileNum(20);
+            gTradeMenu->textWindowBaseTileNum = TextWindow_SetBaseTileNum(20);
             TextWindow_LoadStdFrameGraphics(&gTradeMenu->window);
             Menu_EraseScreen();
             LoadMonIconPalettes();
             gTradeMenu->bufferPartyState = 0;
             gTradeMenu->callbackId = CB_MAIN_MENU;
-            gTradeMenu->unk_007c = 0;
+            gTradeMenu->menuCursorPosition = 0;
             gTradeMenu->drawSelectedMonState[TRADE_PLAYER] = 0;
             gTradeMenu->drawSelectedMonState[TRADE_PARTNER] = 0;
             gTradeMenu->playerConfirmStatus = STATUS_NONE;
@@ -457,9 +457,9 @@ static void CB2_CreateTradeMenu(void)
             gUnknown_03000508[0] = 0;
             gMain.state ++;
             PrintTradeMessage(MSG_STANDBY);
-            CpuFill16(0, ewram_2010000.tileBuffers, sizeof(ewram_2010000.tileBuffers));
+            CpuFill16(0, eTradeSharedMem.tileBuffers, sizeof(eTradeSharedMem.tileBuffers));
             for (i = 0; i < NUM_MENU_TEXT_SPRITES; i ++)
-                sMenuTextTileBuffers[i] = ewram_2010000.tileBuffers[i];
+                sMenuTextTileBuffers[i] = eTradeSharedMem.tileBuffers[i];
             break;
         case  1:
             gLinkType = LINKTYPE_TRADE_CONNECTING;
@@ -530,7 +530,7 @@ static void CB2_CreateTradeMenu(void)
             gMain.state ++;
             break;
         case  9:
-            sub_8047CE8();
+            BufferTradeMenuText();
             gMain.state ++;
             gTradeMenu->timer = 0;
             break;
@@ -540,11 +540,11 @@ static void CB2_CreateTradeMenu(void)
                 gMain.state ++;
             break;
         case 11:
-            sub_8047D58();
+            CreateTradeMenuNameSprites();
             gMain.state ++;
             break;
         case 12:
-            sub_8047E44();
+            CreateTradeMenuActionTextSprites();
             gTradeMenu->cursorSpriteId = CreateSprite(&sSpriteTemplate_Cursor, sTradeMonSpriteCoords[0][0] * 8 + 32, sTradeMonSpriteCoords[0][1] * 8, 2);
             gTradeMenu->cursorPosition = 0;
             gMain.state ++;
@@ -608,27 +608,27 @@ static void CB2_CreateTradeMenu(void)
 static void CB2_ReturnToTradeMenu(void)
 {
     int i;
-    struct UnkStructF *unkStructF;
+    struct TradeSummaryCursorState *summaryCursorState;
 
     switch (gMain.state)
     {
         case  0:
-            gTradeMenu = &ewram_2010000.unk_07000;
+            gTradeMenu = &eTradeSharedMem.tradeMenu;
             ResetSpriteData();
             FreeAllSpritePalettes();
             ResetTasks();
-            sub_804A964(&gTradeMenu->unk_00c8, BG_SCREEN_ADDR(5));
+            InitTradeTilemapBuffer(&gTradeMenu->tilemapState, BG_SCREEN_ADDR(5));
             SetVBlankCallback(VBlankCB_TradeMenu);
             InitMenuWindow(&gMenuTextWindowTemplate);
             Text_LoadWindowTemplate(&gTradeAndHatchMessageWindowTemplate);
             Text_InitWindowWithTemplate(&gTradeMenu->window, &gTradeAndHatchMessageWindowTemplate);
-            gTradeMenu->unk_007a = TextWindow_SetBaseTileNum(20);
+            gTradeMenu->textWindowBaseTileNum = TextWindow_SetBaseTileNum(20);
             TextWindow_LoadStdFrameGraphics(&gTradeMenu->window);
             Menu_EraseScreen();
             LoadMonIconPalettes();
             gTradeMenu->bufferPartyState = 0;
             gTradeMenu->callbackId = CB_MAIN_MENU;
-            gTradeMenu->unk_007c = 0;
+            gTradeMenu->menuCursorPosition = 0;
             gTradeMenu->drawSelectedMonState[TRADE_PLAYER] = 0;
             gTradeMenu->drawSelectedMonState[TRADE_PARTNER] = 0;
             gTradeMenu->playerConfirmStatus = STATUS_NONE;
@@ -637,7 +637,7 @@ static void CB2_ReturnToTradeMenu(void)
             gUnknown_03000508[0] = 0;
             gMain.state ++;
             for (i = 0; i < NUM_MENU_TEXT_SPRITES; i ++)
-                sMenuTextTileBuffers[i] = ewram_2010000.tileBuffers[i];
+                sMenuTextTileBuffers[i] = eTradeSharedMem.tileBuffers[i];
             break;
         case  1:
             gMain.state ++;
@@ -680,7 +680,7 @@ static void CB2_ReturnToTradeMenu(void)
             gMain.state ++;
             break;
         case  9:
-            sub_8047CE8();
+            BufferTradeMenuText();
             gMain.state ++;
             gTradeMenu->timer = 0;
             break;
@@ -692,16 +692,16 @@ static void CB2_ReturnToTradeMenu(void)
             }
             break;
         case 11:
-            sub_8047D58();
+            CreateTradeMenuNameSprites();
             gMain.state ++;
             break;
         case 12:
-            sub_8047E44();
-            unkStructF = &ewram_2010000.unk_08000;
+            CreateTradeMenuActionTextSprites();
+            summaryCursorState = &eTradeSharedMem.summaryCursor;
             if (gTradeMenu->cursorPosition < 6)
-                gTradeMenu->cursorPosition = unkStructF->curMonIndex;
+                gTradeMenu->cursorPosition = summaryCursorState->curMonIndex;
             else
-                gTradeMenu->cursorPosition = unkStructF->curMonIndex + PARTY_SIZE;
+                gTradeMenu->cursorPosition = summaryCursorState->curMonIndex + PARTY_SIZE;
             gTradeMenu->cursorSpriteId = CreateSprite(&sSpriteTemplate_Cursor, sTradeMonSpriteCoords[gTradeMenu->cursorPosition][0] * 8 + 32, sTradeMonSpriteCoords[gTradeMenu->cursorPosition][1] * 8, 2);
             gMain.state = 15;
             nullsub_5(6, 0);
@@ -749,7 +749,7 @@ static void CB2_ReturnToTradeMenu(void)
 
 static void VBlankCB_TradeMenu(void)
 {
-    sub_804A940(&gTradeMenu->unk_00c8);
+    UploadTradeTilemapIfNeeded(&gTradeMenu->tilemapState);
     LoadOam();
     ProcessSpriteCopyRequests();
     TransferPlttBuffer();
@@ -811,15 +811,15 @@ void LoadTradeBgGfx(u8 state)
                 gPlttBufferFaded[i] = *(gTradeMenu_Pal + i);
             }
             DmaCopyLarge16(3, gTradeMenu_Gfx, (void *)BG_VRAM, 0x1280, 0x1000);
-            for (i = 0; i < (int)ARRAY_COUNT(gTradeMenu->unk_00c8.tilemapBuffer); i ++)
-                gTradeMenu->unk_00c8.tilemapBuffer[i] = gTradeMenu_Tilemap[i];
+            for (i = 0; i < (int)ARRAY_COUNT(gTradeMenu->tilemapState.tilemapBuffer); i ++)
+                gTradeMenu->tilemapState.tilemapBuffer[i] = gTradeMenu_Tilemap[i];
             DmaCopy16Defvars(3, sTradeStripesBG2Tilemap, BG_SCREEN_ADDR(6), BG_SCREEN_SIZE);
             break;
         case 1:
             DmaCopy16Defvars(3, sTradeStripesBG3Tilemap, BG_SCREEN_ADDR(7), BG_SCREEN_SIZE);
             PrintPartyLevelsAndGenders(TRADE_PLAYER);
             PrintPartyLevelsAndGenders(TRADE_PARTNER);
-            sub_804A938(&gTradeMenu->unk_00c8);
+            MarkTradeTilemapForUpload(&gTradeMenu->tilemapState);
             REG_BG0CNT &= ~0x03; // BGCNT_PRIORITY(0)
             REG_BG1CNT = BGCNT_PRIORITY(1) | BGCNT_SCREENBASE(5);
             REG_BG2CNT = BGCNT_PRIORITY(2) | BGCNT_SCREENBASE(6);
@@ -1300,12 +1300,12 @@ static void CB_ProcessSelectedMonInput(void)
     if (JOY_REPEAT(DPAD_UP))
     {
         PlaySE(SE_SELECT);
-        gTradeMenu->unk_007c = Menu_MoveCursor(MENU_CURSOR_DELTA_UP);
+        gTradeMenu->menuCursorPosition = Menu_MoveCursor(MENU_CURSOR_DELTA_UP);
     }
     else if (JOY_REPEAT(DPAD_DOWN))
     {
         PlaySE(SE_SELECT);
-        gTradeMenu->unk_007c = Menu_MoveCursor(MENU_CURSOR_DELTA_DOWN);
+        gTradeMenu->menuCursorPosition = Menu_MoveCursor(MENU_CURSOR_DELTA_DOWN);
     }
     if (JOY_NEW(A_BUTTON))
     {
@@ -1315,7 +1315,7 @@ static void CB_ProcessSelectedMonInput(void)
             BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
             gTradeMenu->callbackId = CB_SHOW_MON_SUMMARY;
         }
-        else if (sub_80499F0(gTradeMenu->isLiveMon[TRADE_PLAYER], gTradeMenu->partyCounts[TRADE_PLAYER], gTradeMenu->cursorPosition) == 0)
+        else if (CountCachedLiveMonsExceptSelected(gTradeMenu->isLiveMon[TRADE_PLAYER], gTradeMenu->partyCounts[TRADE_PLAYER], gTradeMenu->cursorPosition) == 0)
         {
             QueueAction(QUEUE_DELAY_MSG, QUEUE_ONLY_MON1);
             gTradeMenu->callbackId = CB_HANDLE_TRADE_CANCELED;
@@ -1357,18 +1357,18 @@ static void CB_ShowTradeMonSummaryScreen(void)
     }
 }
 
-static u8 sub_80499F0(const u8 *aliveMons, u8 playerPartyCount, u8 playerMonIdx)
+static u8 CountCachedLiveMonsExceptSelected(const u8 *aliveMons, u8 playerPartyCount, u8 playerMonIdx)
 {
-    u8 retval = 0;
+    u8 remainingCount = 0;
     int i;
     for (i = 0; i < playerPartyCount; i ++)
     {
         if (playerMonIdx != i)
         {
-            retval += aliveMons[i];
+            remainingCount += aliveMons[i];
         }
     }
-    return retval;
+    return remainingCount;
 }
 
 static void CheckMonsBeforeTrade(void)
@@ -1379,7 +1379,7 @@ static void CheckMonsBeforeTrade(void)
     {
         aliveMons[i] = gTradeMenu->isLiveMon[TRADE_PLAYER][i];
     }
-    if (sub_80499F0(aliveMons, gTradeMenu->partyCounts[TRADE_PLAYER], gTradeMenu->cursorPosition) == 0)
+    if (CountCachedLiveMonsExceptSelected(aliveMons, gTradeMenu->partyCounts[TRADE_PLAYER], gTradeMenu->cursorPosition) == 0)
     {
         QueueAction(QUEUE_DELAY_MSG, QUEUE_ONLY_MON1);
         gTradeMenu->linkData[0] = LINKCMD_READY_CANCEL_TRADE;
@@ -1401,12 +1401,12 @@ static void CB_ProcessConfirmTradeInput(void)
     if (JOY_REPEAT(DPAD_UP))
     {
         PlaySE(SE_SELECT);
-        gTradeMenu->unk_007c = Menu_MoveCursor(MENU_CURSOR_DELTA_UP);
+        gTradeMenu->menuCursorPosition = Menu_MoveCursor(MENU_CURSOR_DELTA_UP);
     }
     else if (JOY_REPEAT(DPAD_DOWN))
     {
         PlaySE(SE_SELECT);
-        gTradeMenu->unk_007c = Menu_MoveCursor(MENU_CURSOR_DELTA_DOWN);
+        gTradeMenu->menuCursorPosition = Menu_MoveCursor(MENU_CURSOR_DELTA_DOWN);
     }
     if (JOY_NEW(A_BUTTON))
     {
@@ -1431,7 +1431,7 @@ static void CB_ProcessConfirmTradeInput(void)
         QueueAction(QUEUE_DELAY_MSG, QUEUE_STANDBY);
         if (Menu_GetCursorPos() == 0)
         {
-            gTradeMenu->unk_007c = Menu_MoveCursor(MENU_CURSOR_DELTA_DOWN);
+            gTradeMenu->menuCursorPosition = Menu_MoveCursor(MENU_CURSOR_DELTA_DOWN);
         }
         gTradeMenu->linkData[0] = LINKCMD_READY_CANCEL_TRADE;
         Trade_SendData(gTradeMenu);
@@ -1444,12 +1444,12 @@ static void CB_ProcessCancelTradeInput(void)
     if (JOY_REPEAT(DPAD_UP))
     {
         PlaySE(SE_SELECT);
-        gTradeMenu->unk_007c = Menu_MoveCursor(MENU_CURSOR_DELTA_UP);
+        gTradeMenu->menuCursorPosition = Menu_MoveCursor(MENU_CURSOR_DELTA_UP);
     }
     else if (JOY_REPEAT(DPAD_DOWN))
     {
         PlaySE(SE_SELECT);
-        gTradeMenu->unk_007c = Menu_MoveCursor(MENU_CURSOR_DELTA_DOWN);
+        gTradeMenu->menuCursorPosition = Menu_MoveCursor(MENU_CURSOR_DELTA_DOWN);
     }
     if (JOY_NEW(A_BUTTON))
     {
@@ -1627,8 +1627,8 @@ static void DrawSelectedMonScreen(u8 whichParty)
             gTradeMenu->drawSelectedMonState[whichParty] ++;
             Trade_MoveSelectedMonToTarget(&gSprites[gTradeMenu->partySpriteIds[selectedMonParty][partyIdx]]);
             Menu_DestroyCursor();
-            Text_FillWindowRectDefPalette(&gTradeMenu->window, 0, gUnknown_0820C330[selectedMonParty][0], 0, gUnknown_0820C330[selectedMonParty][1], 19);
-            sub_804A96C_alt(&gTradeMenu->unk_00c8, 15 * whichParty, 0, sTradePartyBoxTilemap, 15, 17, 0);
+            Text_FillWindowRectDefPalette(&gTradeMenu->window, 0, gTradePartyWindowColumnBounds[selectedMonParty][0], 0, gTradePartyWindowColumnBounds[selectedMonParty][1], 19);
+            CopyTradeTilemapToBufferAndRequestUpload(&gTradeMenu->tilemapState, 15 * whichParty, 0, sTradePartyBoxTilemap, 15, 17, 0);
             if (selectedMonParty == TRADE_PLAYER)
             {
                 PrintTradePartnerPartyNicknames();
@@ -1641,7 +1641,7 @@ static void DrawSelectedMonScreen(u8 whichParty)
             }
             break;
         case 3:
-            sub_804A96C_alt(&gTradeMenu->unk_00c8, 15 * selectedMonParty, 0, sTradePartyBoxTilemap, 15, 17, 0);
+            CopyTradeTilemapToBufferAndRequestUpload(&gTradeMenu->tilemapState, 15 * selectedMonParty, 0, sTradePartyBoxTilemap, 15, 17, 0);
             gSprites[gTradeMenu->partySpriteIds[selectedMonParty][partyIdx]].x = (sTradeMonSpriteCoords[PARTY_SIZE * selectedMonParty + partyIdx ][0] + sTradeMonSpriteCoords[PARTY_SIZE * selectedMonParty + partyIdx + 1][0]) / 2 * 8 + 14;
             gSprites[gTradeMenu->partySpriteIds[selectedMonParty][partyIdx]].y = sTradeMonSpriteCoords[PARTY_SIZE * selectedMonParty + partyIdx ][1] * 8 - 12;
             gSprites[gTradeMenu->partySpriteIds[selectedMonParty][partyIdx]].x2 = 0;
@@ -1653,10 +1653,10 @@ static void DrawSelectedMonScreen(u8 whichParty)
             nickname[3] = EXT_CTRL_CODE_BEGIN;
             nickname[4] = EXT_CTRL_CODE_CLEAR;
             nickname[5] = (64 - nameStringWidth) / 2;
-            Text_InitWindowAndPrintText(&gTradeMenu->window, nickname, gTradeMenu->unk_007a + selectedMonParty * PARTY_SIZE * 32, gUnknown_0820C334[selectedMonParty][0], gUnknown_0820C334[selectedMonParty][1]);
+            Text_InitWindowAndPrintText(&gTradeMenu->window, nickname, gTradeMenu->textWindowBaseTileNum + selectedMonParty * PARTY_SIZE * 32, gTradeSelectedMonTextCoords[selectedMonParty][0], gTradeSelectedMonTextCoords[selectedMonParty][1]);
             BufferMovesString(movesString, selectedMonParty, partyIdx);
-            Text_InitWindowAndPrintText(&gTradeMenu->window, gOtherText_Terminator2, gTradeMenu->unk_007a + selectedMonParty * PARTY_SIZE * 32 + 32, gUnknown_0820C334[selectedMonParty + 1][0], gUnknown_0820C334[selectedMonParty + 1][1] + 1);
-            Text_InitWindowAndPrintText(&gTradeMenu->window, movesString, gTradeMenu->unk_007a + selectedMonParty * PARTY_SIZE * 32 + 38, gUnknown_0820C334[selectedMonParty + 1][0], gUnknown_0820C334[selectedMonParty + 1][1] + 1);
+            Text_InitWindowAndPrintText(&gTradeMenu->window, gOtherText_Terminator2, gTradeMenu->textWindowBaseTileNum + selectedMonParty * PARTY_SIZE * 32 + 32, gTradeSelectedMonTextCoords[selectedMonParty + 1][0], gTradeSelectedMonTextCoords[selectedMonParty + 1][1] + 1);
+            Text_InitWindowAndPrintText(&gTradeMenu->window, movesString, gTradeMenu->textWindowBaseTileNum + selectedMonParty * PARTY_SIZE * 32 + 38, gTradeSelectedMonTextCoords[selectedMonParty + 1][0], gTradeSelectedMonTextCoords[selectedMonParty + 1][1] + 1);
             gTradeMenu->drawSelectedMonState[whichParty] ++;
             break;
         case 4:
@@ -1859,7 +1859,7 @@ static void DrawSelectedMonScreen(u8 whichParty)
                     "\tldr r3, _0804A09C @ =gTradeMenu\n"
                     "\tldr r0, [r3]\n"
                     "\tadds r0, 0x4\n"
-                    "\tldr r1, _0804A0A4 @ =gUnknown_0820C330\n"
+                    "\tldr r1, _0804A0A4 @ =gTradePartyWindowColumnBounds\n"
                     "\tmov r5, r9\n"
                     "\tadds r2, r5, r1\n"
                     "\tldrb r2, [r2]\n"
@@ -1888,7 +1888,7 @@ static void DrawSelectedMonScreen(u8 whichParty)
                     "\tmovs r5, 0\n"
                     "\tstr r5, [sp, 0x8]\n"
                     "\tmovs r2, 0\n"
-                    "\tbl sub_804A96C_alt\n"
+                    "\tbl CopyTradeTilemapToBufferAndRequestUpload\n"
                     "\tldr r0, [sp, 0x6C]\n"
                     "\tcmp r0, 0\n"
                     "\tbeq _0804A08C\n"
@@ -1901,7 +1901,7 @@ static void DrawSelectedMonScreen(u8 whichParty)
                     "_0804A098: .4byte sTradeMonSpriteCoords\n"
                     "_0804A09C: .4byte gTradeMenu\n"
                     "_0804A0A0: .4byte SpriteCB_MonIcon\n"
-                    "_0804A0A4: .4byte gUnknown_0820C330\n"
+                    "_0804A0A4: .4byte gTradePartyWindowColumnBounds\n"
                     "_0804A0A8: .4byte sTradePartyBoxTilemap\n"
                     "_0804A0AC:\n"
                     "\tldr r2, _0804A0DC @ =gSprites\n"
@@ -1947,7 +1947,7 @@ static void DrawSelectedMonScreen(u8 whichParty)
                     "\tmovs r5, 0\n"
                     "\tstr r5, [sp, 0x8]\n"
                     "\tmovs r2, 0\n"
-                    "\tbl sub_804A96C_alt\n"
+                    "\tbl CopyTradeTilemapToBufferAndRequestUpload\n"
                     "\tldr r0, _0804A22C @ =gTradeMenu\n"
                     "\tldr r3, [r0]\n"
                     "\tldr r1, [sp, 0x6C]\n"
@@ -2037,12 +2037,12 @@ static void DrawSelectedMonScreen(u8 whichParty)
                     "\tlsls r1, 6\n"
                     "\tmov r9, r1\n"
                     "\tadd r2, r9\n"
-                    "\tldr r4, _0804A238 @ =gUnknown_0820C334\n"
+                    "\tldr r4, _0804A238 @ =gTradeSelectedMonTextCoords\n"
                     "\tldr r3, [sp, 0x6C]\n"
                     "\tlsls r1, r3, 2\n"
                     "\tadds r3, r1, r4\n"
                     "\tldrb r3, [r3]\n"
-                    "\tldr r5, _0804A23C @ =gUnknown_0820C334 + 0x1\n"
+                    "\tldr r5, _0804A23C @ =gTradeSelectedMonTextCoords + 0x1\n"
                     "\tadds r1, r5\n"
                     "\tldrb r1, [r1]\n"
                     "\tstr r1, [sp]\n"
@@ -2065,7 +2065,7 @@ static void DrawSelectedMonScreen(u8 whichParty)
                     "\tlsls r6, 1\n"
                     "\tadds r4, r6, r4\n"
                     "\tldrb r5, [r4]\n"
-                    "\tldr r3, _0804A23C @ =gUnknown_0820C334 + 0x1\n"
+                    "\tldr r3, _0804A23C @ =gTradeSelectedMonTextCoords + 0x1\n"
                     "\tadds r6, r3\n"
                     "\tldrb r4, [r6]\n"
                     "\tadds r4, 0x1\n"
@@ -2093,8 +2093,8 @@ static void DrawSelectedMonScreen(u8 whichParty)
                     "_0804A22C: .4byte gTradeMenu\n"
                     "_0804A230: .4byte gSprites\n"
                     "_0804A234: .4byte sTradeMonSpriteCoords\n"
-                    "_0804A238: .4byte gUnknown_0820C334\n"
-                    "_0804A23C: .4byte gUnknown_0820C334 + 0x1\n"
+                    "_0804A238: .4byte gTradeSelectedMonTextCoords\n"
+                    "_0804A23C: .4byte gTradeSelectedMonTextCoords + 0x1\n"
                     "_0804A240: .4byte gOtherText_Terminator2\n"
                     "_0804A244:\n"
                     "\tldr r0, _0804A2A4 @ =sActionTexts\n"
@@ -2232,7 +2232,7 @@ static void PrintPartyNicknames(u8 whichParty)
         StringCopy_Nickname(str + 6, nickname);
         GetMonGender(pokemon);
         str[5] = (50 - Text_GetStringWidthFromWindowTemplate(&gTradeNicknameWindowTemplate, str + 6)) / 2;
-        Text_InitWindowAndPrintText(&gTradeMenu->window, str, gTradeMenu->unk_007a + 22 * PARTY_SIZE * whichParty + 22 * i, sTradeMonSpriteCoords[i + PARTY_SIZE * whichParty][0], sTradeMonSpriteCoords[i + PARTY_SIZE * whichParty][1]);
+        Text_InitWindowAndPrintText(&gTradeMenu->window, str, gTradeMenu->textWindowBaseTileNum + 22 * PARTY_SIZE * whichParty + 22 * i, sTradeMonSpriteCoords[i + PARTY_SIZE * whichParty][0], sTradeMonSpriteCoords[i + PARTY_SIZE * whichParty][1]);
     }
 }
 #else
@@ -2380,7 +2380,7 @@ void PrintLevelAndGender(u8 whichParty, u8 monIdx, u8 x, u8 y, u8 width, u8 heig
     u8 level;
     u8 gender;
     u8 lv_div_10;
-    sub_804A96C(&gTradeMenu->unk_00c8, width, height, gTradeMenuMonBox_Tilemap, 6, 3, 0);
+    CopyTradeTilemapToBuffer(&gTradeMenu->tilemapState, width, height, gTradeMenuMonBox_Tilemap, 6, 3, 0);
     if (whichParty == TRADE_PLAYER)
     {
         level = GetMonData(&gPlayerParty[monIdx], MON_DATA_LEVEL, NULL);
@@ -2398,31 +2398,31 @@ void PrintLevelAndGender(u8 whichParty, u8 monIdx, u8 x, u8 y, u8 width, u8 heig
         lv_div_10 = level / 10;
         if (lv_div_10 != 0)
         {
-            gTradeMenu->unk_00c8.tilemapBuffer[x + 32 * y] = lv_div_10 + 0x60;
+            gTradeMenu->tilemapState.tilemapBuffer[x + 32 * y] = lv_div_10 + 0x60;
         }
-        gTradeMenu->unk_00c8.tilemapBuffer[x + 32 * y + 1] = (u8)(level % 10) + 0x70;
+        gTradeMenu->tilemapState.tilemapBuffer[x + 32 * y + 1] = (u8)(level % 10) + 0x70;
         if (gender == MON_MALE)
         {
             if (!NameHasGenderSymbol(nickname, MON_MALE))
             {
-                gTradeMenu->unk_00c8.tilemapBuffer[x + 32 * y - 31] += 1;
+                gTradeMenu->tilemapState.tilemapBuffer[x + 32 * y - 31] += 1;
             }
         }
         else if (gender == MON_FEMALE)
         {
             if (!NameHasGenderSymbol(nickname, MON_FEMALE))
             {
-                gTradeMenu->unk_00c8.tilemapBuffer[x + 32 * y - 31] += 2;
+                gTradeMenu->tilemapState.tilemapBuffer[x + 32 * y - 31] += 2;
             }
         }
     }
     else
     {
-        gTradeMenu->unk_00c8.tilemapBuffer[x + 32 * y - 32] = gTradeMenu->unk_00c8.tilemapBuffer[x + 32 * y - 33];
-        gTradeMenu->unk_00c8.tilemapBuffer[x + 32 * y - 31] = gTradeMenu->unk_00c8.tilemapBuffer[x + 32 * y - 36] | 0x400;
+        gTradeMenu->tilemapState.tilemapBuffer[x + 32 * y - 32] = gTradeMenu->tilemapState.tilemapBuffer[x + 32 * y - 33];
+        gTradeMenu->tilemapState.tilemapBuffer[x + 32 * y - 31] = gTradeMenu->tilemapState.tilemapBuffer[x + 32 * y - 36] | 0x400;
     }
 #ifdef GERMAN
-    gTradeMenu->unk_00c8.unk_10 = TRUE;
+    gTradeMenu->tilemapState.needsUpload = TRUE;
 #endif
 }
 
@@ -2451,7 +2451,7 @@ static void ShowTradePartyMonIcons(u8 whichParty)
 
 static void PrintTradePartnerPartyNicknames(void)
 {
-    Text_FillWindowRectDefPalette(&gTradeMenu->window, 0, gUnknown_0820C330[1][0], 0, gUnknown_0820C330[1][1], 19);
+    Text_FillWindowRectDefPalette(&gTradeMenu->window, 0, gTradePartyWindowColumnBounds[1][0], 0, gTradePartyWindowColumnBounds[1][1], 19);
     PrintPartyNicknames(TRADE_PARTNER);
 }
 
@@ -2459,48 +2459,48 @@ static void RedrawPartyWindow(u8 whichParty)
 {
     if (whichParty == TRADE_PLAYER)
     {
-        Text_FillWindowRectDefPalette(&gTradeMenu->window, 0, gUnknown_0820C330[0][0], 0, gUnknown_0820C330[0][1], 19);
-        sub_804A96C_alt(&gTradeMenu->unk_00c8, 0, 0, sTradePartyBoxTilemap, 15, 17, 0);
+        Text_FillWindowRectDefPalette(&gTradeMenu->window, 0, gTradePartyWindowColumnBounds[0][0], 0, gTradePartyWindowColumnBounds[0][1], 19);
+        CopyTradeTilemapToBufferAndRequestUpload(&gTradeMenu->tilemapState, 0, 0, sTradePartyBoxTilemap, 15, 17, 0);
         PrintPartyLevelsAndGenders(TRADE_PLAYER);
         PrintPartyNicknames(TRADE_PLAYER);
         ShowTradePartyMonIcons(TRADE_PLAYER);
-        sub_804A938(&gTradeMenu->unk_00c8);
+        MarkTradeTilemapForUpload(&gTradeMenu->tilemapState);
     }
     else
     {
         Menu_DestroyCursor();
-        Text_FillWindowRectDefPalette(&gTradeMenu->window, 0, gUnknown_0820C330[1][0], 0, gUnknown_0820C330[1][1], 19);
-        sub_804A96C_alt(&gTradeMenu->unk_00c8, 15, 0, sTradePartyBoxTilemap, 15, 17, 0);
+        Text_FillWindowRectDefPalette(&gTradeMenu->window, 0, gTradePartyWindowColumnBounds[1][0], 0, gTradePartyWindowColumnBounds[1][1], 19);
+        CopyTradeTilemapToBufferAndRequestUpload(&gTradeMenu->tilemapState, 15, 0, sTradePartyBoxTilemap, 15, 17, 0);
         PrintPartyLevelsAndGenders(TRADE_PARTNER);
         PrintPartyNicknames(TRADE_PARTNER);
         ShowTradePartyMonIcons(TRADE_PARTNER);
-        sub_804A938(&gTradeMenu->unk_00c8);
+        MarkTradeTilemapForUpload(&gTradeMenu->tilemapState);
     }
     DrawBottomRowText(sActionTexts[TEXT_CHOOSE_MON], OBJ_VRAM0 + TILE_SIZE_4BPP * gTradeMenu->bottomTextTileStart, 20);
     gTradeMenu->drawSelectedMonState[whichParty] = 0;
 }
 
-static void sub_804A938(struct UnkStructD *unkStructD)
+static void MarkTradeTilemapForUpload(struct TradeTilemapBuffer *buffer)
 {
-    unkStructD->unk_10 = TRUE;
+    buffer->needsUpload = TRUE;
 }
 
-static void sub_804A940(struct UnkStructD *unkStructD)
+static void UploadTradeTilemapIfNeeded(struct TradeTilemapBuffer *buffer)
 {
-    if (unkStructD->unk_10)
+    if (buffer->needsUpload)
     {
-        CpuCopy16(unkStructD->tilemapBuffer, unkStructD->vramAddr, sizeof(unkStructD->tilemapBuffer));
-        unkStructD->unk_10 = FALSE;
+        CpuCopy16(buffer->tilemapBuffer, buffer->vramAddr, sizeof(buffer->tilemapBuffer));
+        buffer->needsUpload = FALSE;
     }
 }
 
-static void sub_804A964(struct UnkStructD *unkStructD, void *dest)
+static void InitTradeTilemapBuffer(struct TradeTilemapBuffer *buffer, void *dest)
 {
-    unkStructD->unk_10 = FALSE;
-    unkStructD->vramAddr = dest;
+    buffer->needsUpload = FALSE;
+    buffer->vramAddr = dest;
 }
 
-static void sub_804A96C(struct UnkStructD *arg0, u8 destX, u8 destY, const u16 *tilemap, u8 rectWidth, u8 rectHeight, u16 sp8) {
+static void CopyTradeTilemapToBuffer(struct TradeTilemapBuffer *buffer, u8 destX, u8 destY, const u16 *tilemap, u8 rectWidth, u8 rectHeight, u16 tileFlags) {
     int y, x;
 
     for (y = 0; y < rectHeight; y++)
@@ -2508,20 +2508,20 @@ static void sub_804A96C(struct UnkStructD *arg0, u8 destX, u8 destY, const u16 *
 
         for (x = 0; x < rectWidth; x++)
         {
-            arg0->tilemapBuffer[(destY * 32 + destX) + y * 32 + x] = tilemap[rectWidth * y + x] | sp8;
+            buffer->tilemapBuffer[(destY * 32 + destX) + y * 32 + x] = tilemap[rectWidth * y + x] | tileFlags;
         }
     }
 
 #if ENGLISH
-    arg0->unk_10 = TRUE;
+    buffer->needsUpload = TRUE;
 #endif
 }
 
 #if GERMAN
-static void sub_804A96C_alt(struct UnkStructD *arg0, u8 destX, u8 destY, const u16 *tilemap, u8 rectWidth, u8 rectHeight, u16 sp8) {
-    sub_804A96C(arg0, destX, destY, tilemap, rectWidth, rectHeight, sp8);
+static void CopyTradeTilemapToBufferAndRequestUpload(struct TradeTilemapBuffer *buffer, u8 destX, u8 destY, const u16 *tilemap, u8 rectWidth, u8 rectHeight, u16 tileFlags) {
+    CopyTradeTilemapToBuffer(buffer, destX, destY, tilemap, rectWidth, rectHeight, tileFlags);
 
-    arg0->unk_10 = TRUE;
+    buffer->needsUpload = TRUE;
 }
 #endif
 
@@ -2538,10 +2538,10 @@ static void Task_DrawSelectionTrade(u8 unused)
 static void PrintTradeMessage(u8 messageId)
 {
     TextWindow_DrawStdFrame(&gTradeMenu->window, gTradeMessageWindowRects[messageId][0], gTradeMessageWindowRects[messageId][1], gTradeMessageWindowRects[messageId][2], gTradeMessageWindowRects[messageId][3]);
-    Text_InitWindowAndPrintText(&gTradeMenu->window, sMessages[messageId], 0x180 + gTradeMenu->unk_007a, gTradeMessageWindowRects[messageId][0] + 1, gTradeMessageWindowRects[messageId][1] + 1);
+    Text_InitWindowAndPrintText(&gTradeMenu->window, sMessages[messageId], 0x180 + gTradeMenu->textWindowBaseTileNum, gTradeMessageWindowRects[messageId][0] + 1, gTradeMessageWindowRects[messageId][1] + 1);
 }
 
-static void sub_804AA88(void)
+static void InitTradeMenuActionQueue(void)
 {
     int i;
     for (i = 0; i < (int)ARRAY_COUNT(gTradeMenu->queuedActions); i ++)
@@ -2610,7 +2610,7 @@ static bool8 LoadUISpriteGfx(void)
     switch (gTradeMenu->timer)
     {
         case GFXTAG_CHOOSE_PKMN_L:
-            gTradeMenu->bottomTextTileStart = LoadSpriteSheet(&gUnknown_0820C07C[gTradeMenu->timer]);
+            gTradeMenu->bottomTextTileStart = LoadSpriteSheet(&gTradeMenuTextSpriteSheets[gTradeMenu->timer]);
             gTradeMenu->timer ++;
             return FALSE;
         case NUM_MENU_TEXT_SPRITES:
@@ -2629,15 +2629,15 @@ static bool8 LoadUISpriteGfx(void)
             gTradeMenu->timer = 0;
             return TRUE;
         default:
-            LoadSpriteSheet(&gUnknown_0820C07C[gTradeMenu->timer]);
+            LoadSpriteSheet(&gTradeMenuTextSpriteSheets[gTradeMenu->timer]);
             gTradeMenu->timer ++;
             return FALSE;
     }
 }
 
-static void DrawBottomRowText(const u8 *str, u8 *dest, u8 a2)
+static void DrawBottomRowText(const u8 *str, u8 *dest, u8 widthInTiles)
 {
-    sub_804AFB8(&gTradeMenuTextWindowTemplate, dest, str, a2);
+    RenderTradeMenuTextTiles(&gTradeMenuTextWindowTemplate, dest, str, widthInTiles);
 }
 
 // replacing [who] with [0]/[1] depending on case compiles better code
@@ -2739,7 +2739,7 @@ static void SaveTradeGiftRibbons(void)
             gSaveBlock1.giftRibbons[i] = gTradeMenu->giftRibbons[i];
 }
 
-static void sub_804AFB8(const struct WindowTemplate *windowConfig, u8 *dest, const u8 *src, u8 size)
+static void RenderTradeMenuTextTiles(const struct WindowTemplate *windowConfig, u8 *dest, const u8 *src, u8 size)
 {
     u8 i;
     u8 *tileBuffer;
@@ -2928,7 +2928,7 @@ void CB2_LinkTrade(void)
             REG_DISPCNT = 0;
             ResetTasks();
             CloseLink();
-            gTradeAnim = &ewram_2010000.unk_0f000;
+            gTradeAnim = &eTradeSharedMem.tradeAnim;
             ResetSpriteData();
             FreeAllSpritePalettes();
             SetVBlankCallback(VBlankCB_TradeAnim);
@@ -3438,7 +3438,7 @@ void CB2_InitInGameTrade(void)
             StringCopy(gLinkPlayers[1].name, otName);
             REG_DISPCNT = 0;
             ResetTasks();
-            gTradeAnim = &ewram_2010000.unk_0f000;
+            gTradeAnim = &eTradeSharedMem.tradeAnim;
             ResetSpriteData();
             FreeAllSpritePalettes();
             SetVBlankCallback(VBlankCB_TradeAnim);
@@ -3669,9 +3669,9 @@ static void SetTradeSequenceBgGpuRegs(u8 state)
     }
 }
 
-static void sub_804C0F8(u8 a0)
+static void UpdateTradeBGAffinePan(u8 direction)
 {
-    if (a0 == 0)
+    if (direction == 0)
     {
         if (gTradeAnim->bg1vofs < 0x10a)
         {
@@ -3858,13 +3858,13 @@ static bool8 DoTradeAnim(void)
             {
                 gTradeAnim->state = STATE_LINK_MON_TRAVEL_OFFSCREEN;
             }
-            sub_804C0F8(0);
+            UpdateTradeBGAffinePan(0);
             REG_DISPCNT = DISPCNT_MODE_1 | DISPCNT_OBJ_1D_MAP | DISPCNT_BG1_ON | DISPCNT_BG2_ON | DISPCNT_OBJ_ON;
             break;
         case STATE_LINK_MON_TRAVEL_OFFSCREEN:
             gSprites[gTradeAnim->connectionSpriteId1].y -= 2;
             gSprites[gTradeAnim->connectionSpriteId2].y -= 2;
-            sub_804C0F8(0);
+            UpdateTradeBGAffinePan(0);
             if (gSprites[gTradeAnim->connectionSpriteId1].y < -8)
             {
                 gTradeAnim->state = STATE_FADE_OUT_TO_CROSSING;
@@ -3986,14 +3986,14 @@ static bool8 DoTradeAnim(void)
             break;
         case STATE_WAIT_FADE_OUT_TO_GBA_RECV:
             REG_DISPCNT = DISPCNT_MODE_1 | DISPCNT_OBJ_1D_MAP | DISPCNT_BG1_ON | DISPCNT_BG2_ON | DISPCNT_OBJ_ON;
-            sub_804C0F8(1);
+            UpdateTradeBGAffinePan(1);
             if (!gPaletteFade.active)
             {
                 gTradeAnim->state ++;
             }
             break;
         case STATE_LINK_MON_TRAVEL_IN:
-            sub_804C0F8(1);
+            UpdateTradeBGAffinePan(1);
             gSprites[gTradeAnim->connectionSpriteId1].y2 += 3;
             gSprites[gTradeAnim->connectionSpriteId2].y2 += 3;
             if (gSprites[gTradeAnim->connectionSpriteId1].y2 + gSprites[gTradeAnim->connectionSpriteId1].y == 64)
@@ -4002,7 +4002,7 @@ static bool8 DoTradeAnim(void)
             }
             break;
         case STATE_PAN_TO_GBA:
-            sub_804C0F8(1);
+            UpdateTradeBGAffinePan(1);
             if ((gTradeAnim->bg1vofs += 2) > 0x13c)
             {
                 gTradeAnim->bg1vofs = 0x13c;
@@ -4445,7 +4445,7 @@ static void CB2_SaveAndEndTrade(void)
     switch (gMain.state)
     {
         case 0:
-            gTradeAnim = &ewram_2010000.unk_0f000;
+            gTradeAnim = &eTradeSharedMem.tradeAnim;
             gMain.state ++;
             Text_EraseWindowRect(&gTradeAnim->window, 0, 0, 29, 19);
             StringExpandPlaceholders(gStringVar4, gText_CommunicationStandby5);
@@ -4558,7 +4558,7 @@ static void CB2_SaveAndEndTrade(void)
         case 9:
             if (!gReceivedRemoteLinkPlayers)
             {
-                SetMainCallback2(sub_804E144);
+                SetMainCallback2(CB2_ReturnToTradeMenuAfterLinkTrade);
             }
             break;
     }
@@ -4571,7 +4571,7 @@ static void CB2_SaveAndEndTrade(void)
     UpdatePaletteFade();
 }
 
-static void sub_804E144(void)
+static void CB2_ReturnToTradeMenuAfterLinkTrade(void)
 {
     if (!gPaletteFade.active)
         SetMainCallback2((CB2_StartCreateTradeMenu));
