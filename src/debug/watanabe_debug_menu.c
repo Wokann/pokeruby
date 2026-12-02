@@ -1140,7 +1140,7 @@ void debug_80C43A8(u8 taskId)
     if (JOY_NEW(A_BUTTON))
     {
         PlaySE(SE_SELECT);
-        debug_sub_80A433C(gPlayerParty + gUnknown_Debug_2038A0C[1], debug_80C41D4);
+        Debug_OpenPokeStorageForMon(gPlayerParty + gUnknown_Debug_2038A0C[1], debug_80C41D4);
         DestroyTask(taskId);
     }
     else if (JOY_NEW(B_BUTTON))
@@ -1187,7 +1187,7 @@ void debug_80C4550(u8 taskId)
     if (JOY_NEW(A_BUTTON))
     {
         PlaySE(SE_SELECT);
-        debug_sub_80A433C(gEnemyParty + gUnknown_Debug_2038A0C[2], debug_80C41F4);
+        Debug_OpenPokeStorageForMon(gEnemyParty + gUnknown_Debug_2038A0C[2], debug_80C41F4);
         DestroyTask(taskId);
     }
     else if (JOY_NEW(B_BUTTON))
