@@ -264,9 +264,9 @@ static void Task_DisplayCaughtMonDexPage(u8);
 static void Task_HandleCaughtMonPageInput(u8);
 static void Task_ExitCaughtMonPage(u8);
 static void SpriteCB_SlideCaughtMonToCenter(struct Sprite *);
-static void sub_8090C68(void);
+static void TogglePokedexDescriptionPage(void);
 static void ResetOtherVideoRegisters(u16);
-static void PrintEntryScreenDexNum(u16 order, u8, u8);
+static void PrintEntryScreenDexNum(u16 dexNum, u8, u8);
 static u8 PrintEntryScreenSpeciesName(u16 num, u8, u8);
 static u8 PrintCryScreenSpeciesName(u16 num, u8, u8, u8);
 static void PrintMonCategoryText(const u8 *categoryName, u8, u8);
@@ -1197,8 +1197,8 @@ static const struct SearchOption sSearchOptions[] =
     [SEARCH_ORDER] = { .texts = sDexOrderOptions, .taskDataCursorPos = 4, .taskDataScrollOffset = 5, .numOptions = ARRAY_COUNT(sDexOrderOptions) - 1 },
     [SEARCH_MODE] = { .texts = sDexModeOptions, .taskDataCursorPos = 2, .taskDataScrollOffset = 3, .numOptions = ARRAY_COUNT(sDexModeOptions) - 1 },
 };
-static const u8 gUnknown_083B5AAC[] = _("{STR_VAR_1}{CLEAR_TO 43}");
-static const u8 gUnknown_083B5AB2[] = _("{STR_VAR_1}{CLEAR_TO 96}");
+static const u8 sText_SearchParameterClearTo43[] = _("{STR_VAR_1}{CLEAR_TO 43}");
+static const u8 sText_SearchParameterClearTo96[] = _("{STR_VAR_1}{CLEAR_TO 96}");
 
 void ResetPokedex(void)
 {
@@ -1370,8 +1370,10 @@ void CB2_OpenPokedex(void)
     }
 }
 
+#define tLoadScreenTaskId data[0]
+
 UNUSED
-u8 unref_sub_808C540(void (*func)(u8))
+u8 CreatePokedexCallbackTask(void (*func)(u8))
 {
     u16 savedIme;
     u8 taskId;
@@ -1392,8 +1394,8 @@ u8 unref_sub_808C540(void (*func)(u8))
         taskId = CreateTask(Task_WaitForExitInfoScreen, 0);
     else
         taskId = CreateTask(Task_WaitForExitSearchResultsInfoScreen, 0);
-    gTasks[taskId].data[0] = CreateTask(func, 0);
-    return gTasks[taskId].data[0];
+    gTasks[taskId].tLoadScreenTaskId = CreateTask(func, 0);
+    return gTasks[taskId].tLoadScreenTaskId;
 }
 
 static void CB2_Pokedex(void)
@@ -1412,8 +1414,6 @@ static void Task_OpenPokedexMainPage(u8 taskId)
 }
 
 //Hide menu and process input on main screen
-#define tLoadScreenTaskId data[0]
-
 static void Task_HandlePokedexInput(u8 taskId)
 {
     REG_BG0VOFS = sPokedexView->menuY;
@@ -2127,38 +2127,38 @@ static void CreateMonListEntry(u8 position, u16 b, u16 screenBase)
 static void CreateMonDexNum(u16 entryNum, u8 left, u8 top, u16 screenBase)
 {
     u8 text[4];
-    u16 unk[2];
+    u16 tileIds[2];
     u16 dexNum = sPokedexView->pokedexList[entryNum].dexNum;
 
     if (sPokedexView->dexMode == DEX_MODE_HOENN)
         dexNum = NationalToHoennOrder(dexNum);
-    unk[0] = 0x3FC;
-    unk[1] = 0x3FD;
+    tileIds[0] = 0x3FC;
+    tileIds[1] = 0x3FD;
     text[0] = CHAR_0 + dexNum / 100;
     text[1] = CHAR_0 + (dexNum % 100) / 10;
     text[2] = CHAR_0 + (dexNum % 100) % 10;
     text[3] = EOS;
-    *(u16 *)(BG_VRAM + screenBase * BG_SCREEN_SIZE + top * 0x40 + left * 2) = unk[0];
-    *(u16 *)(BG_VRAM + screenBase * BG_SCREEN_SIZE + (top + 1) * 0x40 + left * 2) = unk[1];
+    *(u16 *)(BG_VRAM + screenBase * BG_SCREEN_SIZE + top * 0x40 + left * 2) = tileIds[0];
+    *(u16 *)(BG_VRAM + screenBase * BG_SCREEN_SIZE + (top + 1) * 0x40 + left * 2) = tileIds[1];
     Menu_PrintText(text, left - 15, top);
 }
 
 static void CreateCaughtBall(bool16 owned, u8 x, u8 y, u16 screenBase)
 {
-    u16 unk[2];
+    u16 tileIds[2];
 
     if (owned)
     {
-        unk[0] = 0x3FE;
-        unk[1] = 0x3FF;
+        tileIds[0] = 0x3FE;
+        tileIds[1] = 0x3FF;
     }
     else
     {
-        unk[0] = 0;
-        unk[1] = 0;
+        tileIds[0] = 0;
+        tileIds[1] = 0;
     }
-    *(u16 *)(BG_VRAM + screenBase * BG_SCREEN_SIZE + y * 0x40 + x * 2) = unk[0];
-    *(u16 *)(BG_VRAM + screenBase * BG_SCREEN_SIZE + (y + 1) * 0x40 + x * 2) = unk[1];
+    *(u16 *)(BG_VRAM + screenBase * BG_SCREEN_SIZE + y * 0x40 + x * 2) = tileIds[0];
+    *(u16 *)(BG_VRAM + screenBase * BG_SCREEN_SIZE + (y + 1) * 0x40 + x * 2) = tileIds[1];
 }
 
 static u8 CreateMonName(u16 num, u8 left, u8 top)
@@ -2969,7 +2969,7 @@ static void Task_HandleInfoScreenInput(u8 taskId)
         switch (sPokedexView->selectedScreen)
         {
         case PAGE_SCREEN:
-            sub_8090C68();
+            TogglePokedexDescriptionPage();
             break;
         case AREA_SCREEN:
             BeginNormalPaletteFade(PALETTES_ALL & ~(0x14), 0, 0, 16, RGB_BLACK);
@@ -3421,38 +3421,38 @@ static void HighlightScreenSelectBarItem(u8 selectedScreen, u16 screenBase)
 {
     u8 i;   //r1
     u8 j;   //r3
-    u32 r6;
-    register u8 r7;
+    u32 paletteBits;
+    register u8 columnOffset;
 
     for (i = 0; i < SCREEN_COUNT; i++)
     {
-        r7 = i * 5 + 1;
-        r6 = 0x4000;
+        columnOffset = i * 5 + 1;
+        paletteBits = 0x4000;
 
         if (i == selectedScreen)
-            r6 = 0x2000;
+            paletteBits = 0x2000;
 
         for (j = 0; j < 5; j++)
         {
-            u32 r0 = screenBase * 0x800 + (r7 + j) * 2;
+            u32 vramOffset = screenBase * 0x800 + (columnOffset + j) * 2;
             u8 *ptr;
 
             ptr = (void *)VRAM;
-            *(u16 *)(ptr + r0) = (*(u16 *)(ptr + r0) & 0xFFF) | r6;
+            *(u16 *)(ptr + vramOffset) = (*(u16 *)(ptr + vramOffset) & 0xFFF) | paletteBits;
             ptr = (void *)VRAM + 0x40;
-            *(u16 *)(ptr + r0) = (*(u16 *)(ptr + r0) & 0xFFF) | r6;
+            *(u16 *)(ptr + vramOffset) = (*(u16 *)(ptr + vramOffset) & 0xFFF) | paletteBits;
         }
     }
-    r6 = 0x4000;
+    paletteBits = 0x4000;
     for (j = 0; j < 5; j++)
     {
-        u32 r0 = screenBase * 0x800 + j * 2;
+        u32 vramOffset = screenBase * 0x800 + j * 2;
         u8 *ptr;
 
         ptr = (void *)VRAM + 0x32;
-        *(u16 *)(ptr + r0) = (*(u16 *)(ptr + r0) & 0xFFF) | r6;
+        *(u16 *)(ptr + vramOffset) = (*(u16 *)(ptr + vramOffset) & 0xFFF) | paletteBits;
         ptr = (void *)VRAM + 0x72;
-        *(u16 *)(ptr + r0) = (*(u16 *)(ptr + r0) & 0xFFF) | r6;
+        *(u16 *)(ptr + vramOffset) = (*(u16 *)(ptr + vramOffset) & 0xFFF) | paletteBits;
     }
 }
 #else
@@ -3570,22 +3570,22 @@ static void HighlightSubmenuScreenSelectBarItem(u8 selectedScreen, u16 screenBas
 
     for (i = 0; i < 4; i++)
     {
-        u8 r8 = i * 5 + 1;
-        u32 r5;
+        u8 columnOffset = i * 5 + 1;
+        u32 paletteBits;
 
         if (i == selectedScreen || i == 0)
-            r5 = 0x2000;
+            paletteBits = 0x2000;
         else if (selectedScreen != 0)
-            r5 = 0x4000;
+            paletteBits = 0x4000;
 
         for (j = 0; j < 5; j++)
         {
             u16 (*vramData)[0x400];
 
             vramData = (u16 (*)[])VRAM;
-            vramData[screenBase][r8 + j] = (vramData[screenBase][r8 + j] & 0xFFF) | r5;
+            vramData[screenBase][columnOffset + j] = (vramData[screenBase][columnOffset + j] & 0xFFF) | paletteBits;
             vramData = (u16 (*)[])(VRAM + 0x40);
-            vramData[screenBase][r8 + j] = (vramData[screenBase][r8 + j] & 0xFFF) | r5;
+            vramData[screenBase][columnOffset + j] = (vramData[screenBase][columnOffset + j] & 0xFFF) | paletteBits;
         }
     }
 
@@ -3715,6 +3715,7 @@ _08090708: .4byte 0x06000072\n\
 #define tDexNum data[1]
 #define tPalTimer data[2]
 #define tMonSpriteId data[3]
+#define tHasShownSecondDescriptionPage data[4]
 #define tOtIdLo data[12]
 #define tOtIdHi data[13]
 #define tPersonalityLo data[14]
@@ -3809,7 +3810,7 @@ static void Task_DisplayCaughtMonDexPage(u8 taskId)
         {
             PlayCry_Normal(NationalPokedexNumToSpecies(dexNum), 0);
             gTasks[taskId].tPalTimer = 0;
-            gTasks[taskId].data[4] = 0;
+            gTasks[taskId].tHasShownSecondDescriptionPage = 0;
             gTasks[taskId].func = Task_HandleCaughtMonPageInput;
         }
         break;
@@ -3827,15 +3828,15 @@ static void Task_HandleCaughtMonPageInput(u8 taskId)
     }
     else if (JOY_NEW(A_BUTTON))
     {
-        if (gTasks[taskId].data[4] == 0)
+        if (gTasks[taskId].tHasShownSecondDescriptionPage == 0)
         {
-            u16 r4 = gTasks[taskId].tDexNum;
+            u16 dexNum = gTasks[taskId].tDexNum;
 
             Menu_EraseWindowRect(2, 13, 27, 19);
-            Menu_PrintText(gPokedexEntries[r4].descriptionPage2, 2, 13);
+            Menu_PrintText(gPokedexEntries[dexNum].descriptionPage2, 2, 13);
             (*(u16 *)(BG_VRAM + 0x7ACA))++;
             (*(u16 *)(BG_VRAM + 0x7B0A))++;
-            gTasks[taskId].data[4] = 1;
+            gTasks[taskId].tHasShownSecondDescriptionPage = 1;
             PlaySE(SE_PIN);
         }
         else
@@ -3880,6 +3881,7 @@ static void Task_ExitCaughtMonPage(u8 taskId)
 #undef tDexNum
 #undef tPalTimer
 #undef tMonSpriteId
+#undef tHasShownSecondDescriptionPage
 #undef tOtIdLo
 #undef tOtIdHi
 #undef tPersonalityLo
@@ -3898,7 +3900,7 @@ static void SpriteCB_SlideCaughtMonToCenter(struct Sprite *sprite)
         sprite->y -= 1;
 }
 
-static void sub_8090C68(void)
+static void TogglePokedexDescriptionPage(void)
 {
     if (sPokedexListItem->owned)
     {
@@ -4125,13 +4127,13 @@ static void ResetOtherVideoRegisters(u16 regBits)
     }
 }
 
-static void PrintEntryScreenDexNum(u16 order, u8 left, u8 top)
+static void PrintEntryScreenDexNum(u16 dexNum, u8 left, u8 top)
 {
     u8 str[4];
 
-    str[0] = CHAR_0 + order / 100;
-    str[1] = CHAR_0 + (order % 100) / 10;
-    str[2] = CHAR_0 + (order % 100) % 10;
+    str[0] = CHAR_0 + dexNum / 100;
+    str[1] = CHAR_0 + (dexNum % 100) / 10;
+    str[2] = CHAR_0 + (dexNum % 100) % 10;
     str[3] = EOS;
     Menu_PrintText(str, left, top);
 }
@@ -4158,14 +4160,14 @@ static u8 PrintEntryScreenSpeciesName(u16 num, u8 left, u8 top)
     return i;
 }
 
-static u8 PrintCryScreenSpeciesName(u16 num, u8 left, u8 top, u8 d)
+static u8 PrintCryScreenSpeciesName(u16 num, u8 left, u8 top, u8 clearToX)
 {
     u8 str[40];
     u8 *end;
     u8 i;
 
     end = StringCopy(str, sText_ClearTo0);
-    str[2] = d;
+    str[2] = clearToX;
     num = NationalPokedexNumToSpecies(num);
     switch (num)
     {
@@ -4188,17 +4190,17 @@ static void PrintMonCategoryText(const u8 *categoryName, u8 left, u8 top)
     u8 str[32];
     u8 i;
 #if ENGLISH
-    u8 j;
+    u8 suffixIndex;
 #endif
 
     for (i = 0; categoryName[i] != EOS && i < 11; i++)
         str[i] = categoryName[i];
 #if ENGLISH
-    for (j = 0; gText_5MarksPokemon[j] == CHAR_QUESTION_MARK || gText_5MarksPokemon[j] == CHAR_SPACE; j++)
+    for (suffixIndex = 0; gText_5MarksPokemon[suffixIndex] == CHAR_QUESTION_MARK || gText_5MarksPokemon[suffixIndex] == CHAR_SPACE; suffixIndex++)
         ;
-    j--;
-    while (gText_5MarksPokemon[j] != EOS)
-        str[i++] = gText_5MarksPokemon[j++];
+    suffixIndex--;
+    while (gText_5MarksPokemon[suffixIndex] != EOS)
+        str[i++] = gText_5MarksPokemon[suffixIndex++];
 #endif
     str[i] = EOS;
     MenuPrint_AlignedToRightOfReferenceString(str, left, top, gText_5MarksPokemon);
@@ -4248,12 +4250,12 @@ static void UNUSED PrintDecimalNum(u16 num, u8 left, u8 top)
     int offset;
     u8 result;
 
-    u8 r6 = 0;
+    u8 bufferIndex = 0;
     offset = 0;
 
-    buffer[r6++] = EXT_CTRL_CODE_BEGIN;
-    buffer[r6++] = EXT_CTRL_CODE_CLEAR_TO;
-    r6++;
+    buffer[bufferIndex++] = EXT_CTRL_CODE_BEGIN;
+    buffer[bufferIndex++] = EXT_CTRL_CODE_CLEAR_TO;
+    bufferIndex++;
 
     result = (num / 1000);
     if (result == 0)
@@ -4262,7 +4264,7 @@ static void UNUSED PrintDecimalNum(u16 num, u8 left, u8 top)
     }
     else
     {
-        buffer[r6++] = result + CHAR_0;
+        buffer[bufferIndex++] = result + CHAR_0;
     }
 
     result = (num % 1000) / 100;
@@ -4273,14 +4275,14 @@ static void UNUSED PrintDecimalNum(u16 num, u8 left, u8 top)
     }
     else
     {
-        buffer[r6++] = result + CHAR_0;
+        buffer[bufferIndex++] = result + CHAR_0;
     }
 
-    buffer[r6++] = (((num % 1000) % 100) / 10) + CHAR_0;
-    buffer[r6++] = CHAR_COMMA;
-    buffer[r6++] = (((num % 1000) % 100) % 10) + CHAR_0;
+    buffer[bufferIndex++] = (((num % 1000) % 100) / 10) + CHAR_0;
+    buffer[bufferIndex++] = CHAR_COMMA;
+    buffer[bufferIndex++] = (((num % 1000) % 100) % 10) + CHAR_0;
 
-    buffer[r6++] = EOS;
+    buffer[bufferIndex++] = EOS;
     buffer[2] = offset;
     Menu_PrintText(buffer, left, top);
 }
@@ -4659,14 +4661,14 @@ static int DoPokedexSearch(u8 dexMode, u8 order, u8 abcGroup, u8 bodyColor, u8 t
 }
 
 #if ENGLISH
-#define SUB_8091E20_WIDTH (208)
+#define SEARCH_TEXT_BOX_WIDTH (208)
 #elif GERMAN
-#define SUB_8091E20_WIDTH (216)
+#define SEARCH_TEXT_BOX_WIDTH (216)
 #endif
 
 static void EraseAndPrintSearchTextBox(const u8 *str)
 {
-    Menu_PrintTextAndClearRemainingRows(str, 9, 120, SUB_8091E20_WIDTH, 32, 1);
+    Menu_PrintTextAndClearRemainingRows(str, 9, 120, SEARCH_TEXT_BOX_WIDTH, 32, 1);
 }
 
 static u8 LoadSearchMenu(void)
@@ -5234,29 +5236,29 @@ static void PrintSelectedSearchParameters(u8 taskId)
 
     searchParamId = gTasks[taskId].tCursorPos_Name + gTasks[taskId].tScrollOffset_Name;
     StringCopy(gStringVar1, sDexSearchNameOptions[searchParamId].title);
-    Menu_PrintTextPixelCoords(gUnknown_083B5AB2, 45, 16, 1);
+    Menu_PrintTextPixelCoords(sText_SearchParameterClearTo96, 45, 16, 1);
 
     searchParamId = gTasks[taskId].tCursorPos_Color + gTasks[taskId].tScrollOffset_Color;
     StringCopy(gStringVar1, sDexSearchColorOptions[searchParamId].title);
-    Menu_PrintTextPixelCoords(gUnknown_083B5AB2, 45, 32, 1);
+    Menu_PrintTextPixelCoords(sText_SearchParameterClearTo96, 45, 32, 1);
 
     searchParamId = gTasks[taskId].tCursorPos_TypeLeft + gTasks[taskId].tScrollOffset_TypeLeft;
     StringCopy(gStringVar1, sDexSearchTypeOptions[searchParamId].title);
-    Menu_PrintTextPixelCoords(gUnknown_083B5AAC, 45, 48, 1);
+    Menu_PrintTextPixelCoords(sText_SearchParameterClearTo43, 45, 48, 1);
 
     searchParamId = gTasks[taskId].tCursorPos_TypeRight + gTasks[taskId].tScrollOffset_TypeRight;
     StringCopy(gStringVar1, sDexSearchTypeOptions[searchParamId].title);
-    Menu_PrintTextPixelCoords(gUnknown_083B5AAC, 93, 48, 1);
+    Menu_PrintTextPixelCoords(sText_SearchParameterClearTo43, 93, 48, 1);
 
     searchParamId = gTasks[taskId].tCursorPos_Order + gTasks[taskId].tScrollOffset_Order;
     StringCopy(gStringVar1, sDexOrderOptions[searchParamId].title);
-    Menu_PrintTextPixelCoords(gUnknown_083B5AB2, 45, 64, 1);
+    Menu_PrintTextPixelCoords(sText_SearchParameterClearTo96, 45, 64, 1);
 
     if (IsNationalPokedexEnabled())
     {
         searchParamId = gTasks[taskId].tCursorPos_Mode + gTasks[taskId].tScrollOffset_Mode;
         StringCopy(gStringVar1, sDexModeOptions[searchParamId].title);
-        Menu_PrintTextPixelCoords(gUnknown_083B5AB2, 45, 80, 1);
+        Menu_PrintTextPixelCoords(sText_SearchParameterClearTo96, 45, 80, 1);
     }
 }
 
