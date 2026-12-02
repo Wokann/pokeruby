@@ -302,7 +302,7 @@ size_t debug_sub_813C93C(u8 * dest)
     memcpy(dest, src, size);
     SavePlayerParty();
     debug_sub_813C904();
-    debug_sub_8075DB4(&ereaderTrainer, Str_842E253 + 5, 9999);
+    Debug_CreateEReaderTrainer(&ereaderTrainer, Str_842E253 + 5, 9999);
     LoadPlayerParty();
 
     memcpy(gUnknown_Debug_845E506 - src + dest, &ereaderTrainer, sizeof(ereaderTrainer));
