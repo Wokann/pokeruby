@@ -1206,7 +1206,7 @@ static void ClearLowestWallpaperTiles(u16 *buffer)
 
 void DrawTextWindowAndBufferTiles(const u8 *dst, const u8 *string)
 {
-    u8 *r5 = gUnknown_083B6DB8;
+    u8 *r5 = gPokeStorageTextTileBuffer;
     DmaClear16(3, r5, 16 * TILE_SIZE_4BPP);
     Text_RenderToTileBuffer(&gPokemonStorageBoxTextWindowTemplate, r5, string);
     DmaCopy16(3, r5 + 0x000, dst + 0x000, 4 * TILE_SIZE_4BPP);

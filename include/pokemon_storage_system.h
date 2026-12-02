@@ -83,18 +83,18 @@ struct ChooseBoxMenu {
 }; // 0244
 
 struct PokemonStorageSystemData {
-    void (*unk_0000)(void);
+    void (*callback)(void);
     u8 state;
     u8 boxOption;
     u8 screenChangeType;
-    u8 unk_0007;
-    u16 unk_0008;
-    u16 unk_000a;
-    struct PCScreenEffectStruct unk_000c;
+    u8 scrollBackgroundTimer;
+    u16 bg3_Y;
+    u16 bg3_X;
+    struct PCScreenEffectStruct pcScreenEffect;
     struct UnkUtil unkUtil;
     struct UnkUtilData unkUtilData[8];
     u8 partyMenuTilemapBuffer[0x800];
-    u16 unk_08a8;
+    u16 partyMenuTilemapSourceY;
     u16 partyMenuY;
     u8 unk_08ac;
     u8 partyMenuMoveTimer;
@@ -213,7 +213,7 @@ struct PokemonStorageSystemData {
         struct BoxPokemon *box;
     } summaryMon;
     u8 messageText[18];
-    u8 unk_26a6[62];
+    u8 messageTextBoundary[62];
     u8 releaseMonName[0x16];
     u16 displayMonPalOffset;
     u16 *displayMonTilePtr;
@@ -225,9 +225,9 @@ struct PokemonStorageSystemData {
     u8 unk_4784[0x800];
 };
 
-extern u8 gUnknown_02039760[0xC00];
+extern u8 gPSSMenuHeaderTilemapBuffer[0xC00];
 extern struct PokemonStorageSystemData *const gPokemonStorageSystemPtr;
-extern u8 *const gUnknown_083B6DB8;
+extern u8 *const gPokeStorageTextTileBuffer;
 
 u8 CountPartyMons(void);
 s16 GetFirstFreeBoxSpot(u8 boxId);
@@ -315,7 +315,7 @@ void sub_809D104(u8 *dest, u16 dLeft, u16 dTop, const u8 *src, u16 sLeft, u16 sT
 bool8 UnkUtil_DmaAdd(void *dest, u16 dLeft, u16 dTop, u16 width, u16 height);
 void ShowPokemonStorageSystemPC(void);
 
-void debug_sub_80A433C(struct Pokemon *pokemon, void (*func)(void));
+void Debug_OpenPokeStorageForMon(struct Pokemon *mon, void (*returnCallback)(void));
 
 #endif // !__ASSEMBLER__
 
