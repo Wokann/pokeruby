@@ -2706,28 +2706,28 @@ void Task_DebugFlyingMonSpriteOffsetEditor(u8 taskId)
         if (JOY_NEW(DPAD_UP))
         {
             PlaySE(SE_SELECT);
-            nullsub_8(gTasks[taskId].data[2]);
+            ActionSelectionDestroyCursorAtDummy(gTasks[taskId].data[2]);
             gTasks[taskId].data[2] &= ~2;
             ActionSelectionCreateCursorAt(gTasks[taskId].data[2], 0);
         }
         else if (JOY_NEW(DPAD_DOWN))
         {
             PlaySE(SE_SELECT);
-            nullsub_8(gTasks[taskId].data[2]);
+            ActionSelectionDestroyCursorAtDummy(gTasks[taskId].data[2]);
             gTasks[taskId].data[2] |= 2;
             ActionSelectionCreateCursorAt(gTasks[taskId].data[2], 0);
         }
         else if (JOY_NEW(DPAD_LEFT))
         {
             PlaySE(SE_SELECT);
-            nullsub_8(gTasks[taskId].data[2]);
+            ActionSelectionDestroyCursorAtDummy(gTasks[taskId].data[2]);
             gTasks[taskId].data[2] &= ~1;
             ActionSelectionCreateCursorAt(gTasks[taskId].data[2], 0);
         }
         else if (JOY_NEW(DPAD_RIGHT))
         {
             PlaySE(SE_SELECT);
-            nullsub_8(gTasks[taskId].data[2]);
+            ActionSelectionDestroyCursorAtDummy(gTasks[taskId].data[2]);
             gTasks[taskId].data[2] |= 1;
             ActionSelectionCreateCursorAt(gTasks[taskId].data[2], 0);
         }
