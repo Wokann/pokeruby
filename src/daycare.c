@@ -139,7 +139,7 @@ static void StorePokemonInDaycare(struct Pokemon * mon, struct DayCare * daycare
 
     daycare->mons[emptySlot] = mon->box;
     BoxMonRestorePP(&daycare->mons[emptySlot]);
-    daycare->misc.countersEtc.steps[emptySlot] = 0;
+    daycare->misc.progress.steps[emptySlot] = 0;
     ZeroMonData(mon);
     CompactPartySlots();
     CalculatePlayerPartyCount();
@@ -160,8 +160,8 @@ static void ShiftDaycareSlots(struct DayCare * daycare)
         ZeroBoxMonData(&daycare->mons[1]);
 
         daycare->misc.mail[0] = daycare->misc.mail[1];
-        daycare->misc.countersEtc.steps[0] = daycare->misc.countersEtc.steps[1];
-        daycare->misc.countersEtc.steps[1] = 0;
+        daycare->misc.progress.steps[0] = daycare->misc.progress.steps[1];
+        daycare->misc.progress.steps[1] = 0;
         ClearDaycareMonMail(&daycare->misc.mail[1]);
     }
 }
@@ -211,7 +211,7 @@ static u16 TakeSelectedPokemonFromDaycare(struct DayCare * daycare, u8 slot)
 
     if (GetMonData(&pokemon, MON_DATA_LEVEL) != MAX_LEVEL)
     {
-        experience = GetMonData(&pokemon, MON_DATA_EXP) + daycare->misc.countersEtc.steps[slot];
+        experience = GetMonData(&pokemon, MON_DATA_EXP) + daycare->misc.progress.steps[slot];
         SetMonData(&pokemon, MON_DATA_EXP, &experience);
         ApplyDaycareExperience(&pokemon);
     }
@@ -225,7 +225,7 @@ static u16 TakeSelectedPokemonFromDaycare(struct DayCare * daycare, u8 slot)
 
     CompactPartySlots();
     ZeroBoxMonData(&daycare->mons[slot]);
-    daycare->misc.countersEtc.steps[slot] = 0;
+    daycare->misc.progress.steps[slot] = 0;
     ShiftDaycareSlots(daycare);
     CalculatePlayerPartyCount();
     return species;
@@ -251,7 +251,7 @@ static u8 GetNumLevelsGainedFromSteps(struct DayCare *daycare, u8 slot)
     u8 levelAfter;
 
     levelBefore = GetLevelFromBoxMonExp(&daycare->mons[slot]);
-    levelAfter = GetLevelAfterDaycareSteps(&daycare->mons[slot], daycare->misc.countersEtc.steps[slot]);
+    levelAfter = GetLevelAfterDaycareSteps(&daycare->mons[slot], daycare->misc.progress.steps[slot]);
     return levelAfter - levelBefore;
 }
 
@@ -281,8 +281,8 @@ void GetDaycareCostAndPrepareString(void)
 
 void Debug_AddDaycareSteps(u16 numSteps)
 {
-    gSaveBlock1.daycare.misc.countersEtc.steps[0] += numSteps;
-    gSaveBlock1.daycare.misc.countersEtc.steps[1] += numSteps;
+    gSaveBlock1.daycare.misc.progress.steps[0] += numSteps;
+    gSaveBlock1.daycare.misc.progress.steps[1] += numSteps;
 }
 
 u8 GetNumLevelsGainedFromDaycare(void)
@@ -318,12 +318,12 @@ void ClearAllDaycareData(struct DayCare *daycare)
     for (slot = 0; slot < ARRAY_COUNT(daycare->mons); slot++)
     {
         ZeroBoxMonData(&daycare->mons[slot]);
-        daycare->misc.countersEtc.steps[slot] = 0;
+        daycare->misc.progress.steps[slot] = 0;
         ClearDaycareMonMail(&daycare->misc.mail[slot]);
     }
 
-    daycare->misc.countersEtc.pendingEggPersonality = 0;
-    daycare->misc.countersEtc.stepCounter = 0;
+    daycare->misc.progress.pendingEggPersonality = 0;
+    daycare->misc.progress.stepCounter = 0;
 }
 
 // Determines what the species of an Egg would be based on the given species.
@@ -364,13 +364,13 @@ u16 GetEggSpecies(u16 species)
 
 static void _TriggerPendingDaycareEgg(struct DayCare *daycare)
 {
-    daycare->misc.countersEtc.pendingEggPersonality = (Random() % (USHRT_MAX - 1)) + 1;
+    daycare->misc.progress.pendingEggPersonality = (Random() % (USHRT_MAX - 1)) + 1;
     FlagSet(FLAG_PENDING_DAYCARE_EGG);
 }
 
 static void _TriggerPendingDaycareMaleEgg(struct DayCare *daycare)
 {
-    daycare->misc.countersEtc.pendingEggPersonality = Random() | EGG_GENDER_MALE;
+    daycare->misc.progress.pendingEggPersonality = Random() | EGG_GENDER_MALE;
     FlagSet(FLAG_PENDING_DAYCARE_EGG);
 }
 
@@ -596,8 +596,8 @@ static void BuildEggMoveset(struct Pokemon *egg, struct BoxPokemon *father, stru
 
 static void RemoveEggFromDayCare(struct DayCare *daycare)
 {
-    daycare->misc.countersEtc.pendingEggPersonality = 0;
-    daycare->misc.countersEtc.stepCounter = 0;
+    daycare->misc.progress.pendingEggPersonality = 0;
+    daycare->misc.progress.stepCounter = 0;
 }
 
 void RejectEggFromDayCare(void)
@@ -649,11 +649,11 @@ static u16 DetermineEggSpeciesAndParentSlots(struct DayCare *daycare, u8 *parent
     }
 
     eggSpecies = GetEggSpecies(species[parentSlots[0]]);
-    if (eggSpecies == SPECIES_NIDORAN_F && daycare->misc.countersEtc.pendingEggPersonality & EGG_GENDER_MALE)
+    if (eggSpecies == SPECIES_NIDORAN_F && daycare->misc.progress.pendingEggPersonality & EGG_GENDER_MALE)
     {
         eggSpecies = SPECIES_NIDORAN_M;
     }
-    if (eggSpecies == SPECIES_ILLUMISE && daycare->misc.countersEtc.pendingEggPersonality & EGG_GENDER_MALE)
+    if (eggSpecies == SPECIES_ILLUMISE && daycare->misc.progress.pendingEggPersonality & EGG_GENDER_MALE)
     {
         eggSpecies = SPECIES_VOLBEAT;
     }
@@ -724,7 +724,7 @@ static void SetInitialEggData(struct Pokemon *mon, u16 species, struct DayCare *
     u8 metLevel;
     u8 language;
 
-    personality = daycare->misc.countersEtc.pendingEggPersonality | (Random() << 16);
+    personality = daycare->misc.progress.pendingEggPersonality | (Random() << 16);
     CreateMon(mon, species, EGG_HATCH_LEVEL, USE_RANDOM_IVS, TRUE, personality, OT_ID_PLAYER_ID, 0);
     metLevel = 0;
     ball = ITEM_POKE_BALL;
@@ -753,15 +753,15 @@ static bool8 TryProduceOrHatchEgg(struct DayCare *daycare)
         parent = &daycare->mons[i];
         if (GetBoxMonData(parent, MON_DATA_SANITY_HAS_SPECIES))
         {
-            daycare->misc.countersEtc.steps[i]++;
+            daycare->misc.progress.steps[i]++;
             numParents++;
         }
     }
 
-    if (daycare->misc.countersEtc.pendingEggPersonality == 0 && numParents == DAYCARE_MON_COUNT && (daycare->misc.countersEtc.steps[1] % (UCHAR_MAX + 1)) == UCHAR_MAX && GetDaycareCompatibilityScore(daycare) > (u32)(Random() * 100) / USHRT_MAX)
+    if (daycare->misc.progress.pendingEggPersonality == 0 && numParents == DAYCARE_MON_COUNT && (daycare->misc.progress.steps[1] % (UCHAR_MAX + 1)) == UCHAR_MAX && GetDaycareCompatibilityScore(daycare) > (u32)(Random() * 100) / USHRT_MAX)
         TriggerPendingDaycareEgg();
 
-    if (++daycare->misc.countersEtc.stepCounter == UCHAR_MAX)
+    if (++daycare->misc.progress.stepCounter == UCHAR_MAX)
     {
         for (i = 0; i < gPlayerPartyCount; i++)
         {
@@ -790,7 +790,7 @@ bool8 ShouldEggHatch(void)
 
 static bool8 IsEggPending(struct DayCare *daycare)
 {
-    return (daycare->misc.countersEtc.pendingEggPersonality != 0);
+    return (daycare->misc.progress.pendingEggPersonality != 0);
 }
 
 static void _GetDaycareMonNicknames(struct DayCare *daycare)
@@ -1012,7 +1012,7 @@ static void GetDaycareLevelMenuLevelText(struct DayCare *daycare, u8 *dest)
     *dest = EOS;
     for (i = 0; i < DAYCARE_MON_COUNT; i++)
     {
-        level = GetLevelAfterDaycareSteps(&daycare->mons[i], daycare->misc.countersEtc.steps[i]);
+        level = GetLevelAfterDaycareSteps(&daycare->mons[i], daycare->misc.progress.steps[i]);
         dest[0] = CHAR_LV;
         dest[1] = EXT_CTRL_CODE_BEGIN;
         dest[2] = EXT_CTRL_CODE_MIN_LETTER_SPACING;
@@ -1027,22 +1027,24 @@ static void GetDaycareLevelMenuLevelText(struct DayCare *daycare, u8 *dest)
     *dest = EOS;
 }
 
+#define tCursorPos data[0]
+
 static void Task_HandleDaycareLevelMenuInput(u8 taskId)
 {
     if (JOY_NEW(DPAD_UP))
     {
-        if (gTasks[taskId].data[0] != 0)
+        if (gTasks[taskId].tCursorPos != 0)
         {
-            gTasks[taskId].data[0] --;
+            gTasks[taskId].tCursorPos --;
             Menu_MoveCursor(MENU_CURSOR_DELTA_UP);
             PlaySE(SE_SELECT);
         }
     }
     else if (JOY_NEW(DPAD_DOWN))
     {
-        if (gTasks[taskId].data[0] != DAYCARE_MON_COUNT)
+        if (gTasks[taskId].tCursorPos != DAYCARE_MON_COUNT)
         {
-            gTasks[taskId].data[0]++;
+            gTasks[taskId].tCursorPos++;
             Menu_MoveCursor(MENU_CURSOR_DELTA_DOWN);
             PlaySE(SE_SELECT);
         }
@@ -1051,7 +1053,7 @@ static void Task_HandleDaycareLevelMenuInput(u8 taskId)
     {
         Menu_DestroyCursor();
         PlaySE(SE_SELECT);
-        gLastFieldPokeMenuOpened = gSpecialVar_Result = gTasks[taskId].data[0];
+        gLastFieldPokeMenuOpened = gSpecialVar_Result = gTasks[taskId].tCursorPos;
         DestroyTask(taskId);
         Menu_EraseWindowRect(15, 6, 29, 13);
         ScriptContext_Enable();
@@ -1065,6 +1067,8 @@ static void Task_HandleDaycareLevelMenuInput(u8 taskId)
         ScriptContext_Enable();
     }
 }
+
+#undef tCursorPos
 
 void ShowDaycareLevelMenu(void)
 {
