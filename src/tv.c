@@ -1105,8 +1105,8 @@ static void TryStartRandomMassOutbreak(void)
         {
             u16 rand = Random();
             u16 outbreakIdx = rand % ARRAY_COUNT(sPokeOutbreakSpeciesList);
-            s32 val2 = sCurTVShowSlot;
-            struct TVShowMassOutbreak *massOutbreak = &gSaveBlock1.tvShows[val2].massOutbreak;
+            s32 showSlot = sCurTVShowSlot;
+            struct TVShowMassOutbreak *massOutbreak = &gSaveBlock1.tvShows[showSlot].massOutbreak;
 
             massOutbreak->kind = TVSHOW_MASS_OUTBREAK;
             massOutbreak->active = TRUE;
@@ -1189,26 +1189,26 @@ static void TryEndMassOutbreak(u16 days)
 
 void RecordFishingAttemptForTV(bool8 caughtFish)
 {
-    u8 var0, var1;
+    u8 oppositeStreakCount, currentStreakCount;
 
     if (caughtFish)
     {
-        var0 = sPokemonAnglerAttemptCounters >> 8;
-        if (var0 > 4)
+        oppositeStreakCount = sPokemonAnglerAttemptCounters >> 8;
+        if (oppositeStreakCount > 4)
             TryPutFishingAdviceOnAir();
         sPokemonAnglerAttemptCounters &= 0xFF;
-        var1 = sPokemonAnglerAttemptCounters & 0xFF;
-        if (var1 != 0xFF)
+        currentStreakCount = sPokemonAnglerAttemptCounters & 0xFF;
+        if (currentStreakCount != 0xFF)
             sPokemonAnglerAttemptCounters++;
     }
     else
     {
-        var0 = sPokemonAnglerAttemptCounters & 0xFF;
-        if (var0 > 4)
+        oppositeStreakCount = sPokemonAnglerAttemptCounters & 0xFF;
+        if (oppositeStreakCount > 4)
             TryPutFishingAdviceOnAir();
         sPokemonAnglerAttemptCounters &= 0xFF00;
-        var1 = sPokemonAnglerAttemptCounters >> 8;
-        if (var1 != 0xFF)
+        currentStreakCount = sPokemonAnglerAttemptCounters >> 8;
+        if (currentStreakCount != 0xFF)
             sPokemonAnglerAttemptCounters += 0x100;
     }
 }
@@ -1741,13 +1741,13 @@ u8 NicknameDiffersFromSpeciesName(u8 monIdx)
 {
     u8 langData[4];
     u32 species;
-    u8 *tmp;
+    u8 *languageDataPtr;
 
     GetMonData(&gPlayerParty[monIdx], MON_DATA_NICKNAME, gStringVar1);
 
-    tmp = langData;
-    tmp[0] = GetMonData(&gPlayerParty[monIdx], MON_DATA_LANGUAGE, langData);
-    if (tmp[0] != GAME_LANGUAGE)
+    languageDataPtr = langData;
+    languageDataPtr[0] = GetMonData(&gPlayerParty[monIdx], MON_DATA_LANGUAGE, langData);
+    if (languageDataPtr[0] != GAME_LANGUAGE)
         return TRUE;
 
     species = GetMonData(&gPlayerParty[monIdx], MON_DATA_SPECIES, NULL);
