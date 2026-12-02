@@ -271,7 +271,7 @@ extern const u8 *const sInvalidContestMoveNames[];
 extern const u8 gUnknownText_UnknownFormatting2[];
 extern const u8 gUnknownText_UnknownFormatting3[];
 
-EWRAM_DATA u8 gUnknown_0203856C = 0;
+EWRAM_DATA u8 gContestArtistDebugActive = 0;
 EWRAM_DATA struct ContestPokemon gContestMons[CONTESTANT_COUNT] = {0};
 EWRAM_DATA s16 gContestMonRound1Points[CONTESTANT_COUNT] = {0};
 EWRAM_DATA s16 gContestMonTotalPoints[CONTESTANT_COUNT] = {0};
