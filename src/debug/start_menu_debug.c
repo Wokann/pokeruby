@@ -503,7 +503,7 @@ u8 DebugMenu_8076CBC(void)
 
 u8 DebugMenu_8076CC0(void)
 {
-    SetMainCallback2(debug_nullsub_66);
+    SetMainCallback2(CB2_DebugMenuTest2NoOp);
     return FALSE;
 }
 
