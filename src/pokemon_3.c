@@ -1349,7 +1349,7 @@ bool32 ShouldHideGenderIcon(u16 species, u8 *name)
     return ShouldHideGenderIconForLanguage(species, name, language);
 }
 
-bool32 unref_sub_8040DAC(struct Pokemon *mon)
+bool32 ShouldHideGenderIconForMon(struct Pokemon *mon)
 {
     u8 name[12];
     u16 species = GetMonData(mon, MON_DATA_SPECIES, 0);
