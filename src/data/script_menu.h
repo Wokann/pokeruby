@@ -310,7 +310,7 @@ static const struct MenuAction MultichoiceList_HowsFishing[] =
     {gText_NotSoGood, NULL},
 };
 
-static const struct MenuAction MultichoiceList_52[] =
+static const struct MenuAction MultichoiceList_SSTidalSlateportWithBattleTower[] =
 {
     {gText_Lilycove, NULL},
     {OtherText_BattleTower, NULL},
@@ -518,7 +518,7 @@ static const struct MultichoiceListStruct sMultichoiceLists[] =
     [MULTI_GAME_CORNER_COINS]            = MULTICHOICE(MultichoiceList_GameCornerCoins),
     [MULTI_HOWS_FISHING]                 = MULTICHOICE(MultichoiceList_HowsFishing),
     MULTICHOICE(MultichoiceList_Exit),
-    MULTICHOICE(MultichoiceList_52),
+    [MULTI_SSTIDAL_SLATEPORT_WITH_BATTLE_TOWER] = MULTICHOICE(MultichoiceList_SSTidalSlateportWithBattleTower),
     [MULTI_SSTIDAL_BATTLE_TOWER]         = MULTICHOICE(MultichoiceList_SSTidalBattleTower),
     [MULTI_RIGHTLEFT]                    = MULTICHOICE(MultichoiceList_RightLeft),
     [MULTI_GAME_CORNER_TMS]              = MULTICHOICE(MultichoiceList_GameCornerTMs),
