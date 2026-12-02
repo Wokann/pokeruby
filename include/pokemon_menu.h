@@ -34,16 +34,16 @@ enum
     POKEMENU_SWEET_SCENT,       // 23
 };
 
-extern u8 gLastFieldPokeMenuOpened;
+extern u8 gMonMenuSelection;
 
 void HandleDefaultPartyMenu(u8 taskId);
-void sub_808B5B4(u32 taskId);
-void sub_8089C50(u8 arg0, u8 arg1, u8 arg2, u8 noOfOptions, const struct MenuAction2 *menuActions, const u8 *order);
+void SetTaskToWaitForLinkRecvQueueSpace(u32 taskId);
+void DrawPartyPopupMenu(u8 left, u8 top, u8 width, u8 noOfOptions, const struct MenuAction2 *menuActions, const u8 *order);
 void DoPokemonMenu_Switch(u8 taskId);
-void sub_808B0C0(u8 taskId);
-void sub_808B508(u8 taskId);
+void Task_HandlePartyMenuItemUseInput(u8 taskId);
+void Task_ExitPartyMenuToBag(u8 taskId);
 void CB2_ReturnToPartyMenuWhileLearningMove(void);
-void debug_sub_80986AC(void);
+void Debug_TryUseWaterfall(void);
 void CB2_GiveHoldItem(void);
 
 #endif // GUARD_POKEMON_MENU_H

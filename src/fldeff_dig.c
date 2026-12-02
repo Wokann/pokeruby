@@ -31,7 +31,7 @@ static void FieldCallback_Dig(void)
 {
     Overworld_ResetStateAfterDigEscRope();
     FieldEffectStart(FLDEFF_USE_DIG);
-    gFieldEffectArguments[0] = gLastFieldPokeMenuOpened;
+    gFieldEffectArguments[0] = gMonMenuSelection;
 }
 
 bool8 FldEff_UseDig(void)

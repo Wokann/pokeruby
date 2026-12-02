@@ -34,8 +34,8 @@ bool8 SetUpFieldMove_SoftBoiled(void) {
     u16 hp;
     u16 minHp;
 
-    maxHp = GetMonData(&gPlayerParty[gLastFieldPokeMenuOpened], MON_DATA_MAX_HP);
-    hp = GetMonData(&gPlayerParty[gLastFieldPokeMenuOpened], MON_DATA_HP);
+    maxHp = GetMonData(&gPlayerParty[gMonMenuSelection], MON_DATA_MAX_HP);
+    hp = GetMonData(&gPlayerParty[gMonMenuSelection], MON_DATA_HP);
 
     minHp = (maxHp / 5);
     if (hp >= minHp)

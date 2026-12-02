@@ -240,7 +240,7 @@ SYMBOL(gScanlineEffect, 32)
 SYMBOL(gScanlineEffectRegBuffers, 3840)
 
 // pokemon_menu.c
-SYMBOL(gLastFieldPokeMenuOpened, 4)
+SYMBOL(gMonMenuSelection, 4)
 SYMBOL(gPostMenuFieldCallback, 4)
 
 // pokedex.c

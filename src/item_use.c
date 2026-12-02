@@ -45,7 +45,7 @@ extern void (*gFieldItemUseCallback)(u8);
 extern void (*gPokemonItemUseCallback)(u8, u16, TaskFunc);
 
 extern u8 gPokemonItemUseType;
-extern u8 gLastFieldPokeMenuOpened;
+extern u8 gMonMenuSelection;
 
 
 
@@ -735,13 +735,13 @@ void ItemUseOutOfBattle_SacredAsh(u8 taskId)
 {
     u8 i;
 
-    gLastFieldPokeMenuOpened = 0;
+    gMonMenuSelection = 0;
 
     for (i = 0; i < PARTY_SIZE; i++)
     {
         if (GetMonData(&gPlayerParty[i], MON_DATA_SPECIES) != SPECIES_NONE && GetMonData(&gPlayerParty[i], MON_DATA_HP) == 0)
         {
-            gLastFieldPokeMenuOpened = i;
+            gMonMenuSelection = i;
             break;
         }
     }

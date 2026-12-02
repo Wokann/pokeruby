@@ -359,19 +359,19 @@ void Debug_SetUpFieldMove_SecretPower(void)
     if (MetatileBehavior_IsSecretBaseCave(metatile) == TRUE)
     {
         SetCurrentSecretBase();
-        gLastFieldPokeMenuOpened = 0;
+        gMonMenuSelection = 0;
         FieldCallback_SecretBaseCave();
     }
     else if (MetatileBehavior_IsSecretBaseTree(metatile) == TRUE)
     {
         SetCurrentSecretBase();
-        gLastFieldPokeMenuOpened = 0;
+        gMonMenuSelection = 0;
         FieldCallback_SecretBaseTree();
     }
     else if (MetatileBehavior_IsSecretBaseShrub(metatile) == TRUE)
     {
         SetCurrentSecretBase();
-        gLastFieldPokeMenuOpened = 0;
+        gMonMenuSelection = 0;
         FieldCallback_SecretBaseShrub();
     }
     else
@@ -422,7 +422,7 @@ bool8 SetUpFieldMove_SecretPower(void)
 
 static void FieldCallback_SecretBaseCave(void)
 {
-    gFieldEffectArguments[0] = gLastFieldPokeMenuOpened;
+    gFieldEffectArguments[0] = gMonMenuSelection;
     ScriptContext_SetupScript(SecretBase_EventScript_CaveUseSecretPower);
 }
 
@@ -483,7 +483,7 @@ static void SpriteCB_CaveEntranceEnd(struct Sprite *sprite)
 
 static void FieldCallback_SecretBaseTree(void)
 {
-    gFieldEffectArguments[0] = gLastFieldPokeMenuOpened;
+    gFieldEffectArguments[0] = gMonMenuSelection;
     ScriptContext_SetupScript(SecretBase_EventScript_TreeUseSecretPower);
 }
 
@@ -556,7 +556,7 @@ static void SpriteCB_TreeEntranceEnd(struct Sprite *sprite)
 
 static void FieldCallback_SecretBaseShrub(void)
 {
-    gFieldEffectArguments[0] = gLastFieldPokeMenuOpened;
+    gFieldEffectArguments[0] = gMonMenuSelection;
     ScriptContext_SetupScript(SecretBase_EventScript_ShrubUseSecretPower);
 }
 

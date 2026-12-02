@@ -1406,7 +1406,7 @@ bool8 DebugMenu_UseStrength(void)
 
 bool8 DebugMenu_UseWaterfall(void)
 {
-    debug_sub_80986AC();
+    Debug_TryUseWaterfall();
     CloseMenu();
     return TRUE;
 }
