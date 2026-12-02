@@ -167,9 +167,9 @@ void ChooseHalfPartyForBattle(void)
 
 static void CB2_ReturnFromChooseHalfParty(void)
 {
-    u8 var = gSelectedOrderFromParty[0];
+    u8 firstSelectedSlot = gSelectedOrderFromParty[0];
 
-    switch(var)
+    switch(firstSelectedSlot)
     {
     case 0:
         gSpecialVar_Result = FALSE;
@@ -190,9 +190,9 @@ void ChooseBattleTowerPlayerParty(void)
 
 void SetBattleTowerPlayerParty(void)
 {
-    u8 var = gSelectedOrderFromParty[0];
+    u8 firstSelectedSlot = gSelectedOrderFromParty[0];
 
-    switch(var)
+    switch(firstSelectedSlot)
     {
     case 0: // player quit battle tower?
         LoadPlayerParty();
