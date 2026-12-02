@@ -630,11 +630,11 @@ static void Shop_DisplayDecorationPriceInList(u16 itemId, u8 y, bool32 hasContro
         stringPtr = &gStringVar1[3];
 
     // some names are the maximum string length for a shop item. Because there is no room for
-    // a 6 character price (including the currency), a sprite is instead used for anything that
+    // a 6 character price (including the currency), a tile graphic is instead used for anything that
     // is the maximum decoration price in order to fit it on screen.
     if (gDecorations[itemId].price == 10000)
     {
-        Draw10000Sprite(0x19, y, hasControlCode);
+        DrawDecorationPrice10000Tiles(0x19, y, hasControlCode);
     }
     else
     {

@@ -1124,7 +1124,7 @@ static void PrintIdOnCard(void)
 
 static void PrintMoneyOnCard(void)
 {
-    sub_80B7AEC(sData->trainerCard.money, 16, 8);
+    PrintMoneyAmountRightAligned(sData->trainerCard.money, 16, 8);
 }
 
 static void PrintPokedexOnCard(void)

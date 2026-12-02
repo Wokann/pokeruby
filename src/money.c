@@ -102,34 +102,34 @@ void RemoveMoney(u32 *moneyPtr, u32 toSub)
     }
 }
 
-void GetMoneyAmountText(u8 *buffer, u32 amount, u8 arg2)
+void GetMoneyAmountText(u8 *buffer, u32 amount, u8 fieldWidth)
 {
-    u8 width;
+    u8 amountWidth;
     u8 i;
 
     if (amount > 999999)
-        width = 7;
+        amountWidth = 7;
     else if (amount > 99999)
-        width = 6;
-    // A special sprite is used for 10000 in the decoration
+        amountWidth = 6;
+    // A special tile graphic is used for 10000 in the decoration
     // shop, so be sure to account for this.
     else if (amount > 10000)
-        width = 5;
+        amountWidth = 5;
     else if (amount > 999)
-        width = 4;
+        amountWidth = 4;
     else if (amount > 99)
-        width = 3;
+        amountWidth = 3;
     else if (amount > 9)
-        width = 2;
+        amountWidth = 2;
     else
-        width = 1;
+        amountWidth = 1;
 
     buffer[0] = EXT_CTRL_CODE_BEGIN;
     buffer[1] = EXT_CTRL_CODE_MIN_LETTER_SPACING;
     buffer[2] = 0x06;
     buffer += 3;
 
-    for (i = 0; i < arg2 - width; i++)
+    for (i = 0; i < fieldWidth - amountWidth; i++)
     {
         buffer[0] = CHAR_SPACE;
         buffer += 1;
@@ -146,26 +146,26 @@ void GetMoneyAmountText(u8 *buffer, u32 amount, u8 arg2)
     buffer[3] = EOS;
 }
 
-void PrintMoneyAmount(u32 amount, u8 size, u8 x, u8 y)
+void PrintMoneyAmount(u32 amount, u8 fieldWidth, u8 x, u8 y)
 {
     u8 buffer[16];
     u8 stringWidth;
 
-    GetMoneyAmountText(buffer, amount, size);
+    GetMoneyAmountText(buffer, amount, fieldWidth);
     stringWidth = GetStringWidthInMenuWindow(buffer);
 
-    if (stringWidth >= (size + 1) * TILE_WIDTH)
+    if (stringWidth >= (fieldWidth + 1) * TILE_WIDTH)
     {
         Menu_PrintText(buffer, x, y);
     }
     else
     {
         int xPlusOne = x + 1;
-        Menu_PrintTextPixelCoords(buffer, (xPlusOne + size) * TILE_WIDTH - stringWidth, y * TILE_HEIGHT, TRUE);
+        Menu_PrintTextPixelCoords(buffer, (xPlusOne + fieldWidth) * TILE_WIDTH - stringWidth, y * TILE_HEIGHT, TRUE);
     }
 }
 
-void sub_80B7AEC(u32 arg0, u8 right, u8 top)
+void PrintMoneyAmountRightAligned(u32 amount, u8 right, u8 top)
 {
     u8 buffer[32];
     u8 *ptr;
@@ -175,7 +175,7 @@ void sub_80B7AEC(u32 arg0, u8 right, u8 top)
     ptr[0] = CHAR_CURRENCY;
     ptr++;
 
-    ptr = ConvertIntToDecimalStringSimple(ptr, arg0);
+    ptr = ConvertIntToDecimalStringSimple(ptr, amount);
 
     MenuPrint_RightAligned(buffer, right, top);
 
@@ -187,25 +187,25 @@ void sub_80B7AEC(u32 arg0, u8 right, u8 top)
 #endif
 }
 
-void Draw10000Sprite(u8 var1, u8 var2, s32 var3)
+void DrawDecorationPrice10000Tiles(u8 x, u8 y, s32 isHighlighted)
 {
     // Copy the two four-tile rows of the decoration price label.
-    u16 i;
+    u16 tileColumn;
 
     CpuFastSet(
-        (void*)&gDecoration10000_Gfx[var3 * 0x100],
-        (void*)(VRAM + 0x8000 + (var2 * 0x3c0) + ((var1 + 1) * 0x20)),
+        (void*)&gDecoration10000_Gfx[isHighlighted * 0x100],
+        (void*)(VRAM + 0x8000 + (y * 0x3c0) + ((x + 1) * 0x20)),
         32);
     CpuFastSet(
-        (void*)&gDecoration10000_Gfx[var3 * 0x100 + 0x80],
-        (void*)(VRAM + 0x8000 + ((var2 + 1) * 0x3c0) + ((var1 + 1) * 0x20)),
+        (void*)&gDecoration10000_Gfx[isHighlighted * 0x100 + 0x80],
+        (void*)(VRAM + 0x8000 + ((y + 1) * 0x3c0) + ((x + 1) * 0x20)),
         32);
 
-    for (i = 0; i < 4; i++)
+    for (tileColumn = 0; tileColumn < 4; tileColumn++)
     {
-        u32 base = var2 * 0x20 + var1 + i;
-        ((u16 *)(VRAM + 0xF800))[base] = var2 * 0x1e + 1 + var1 + i + (u16)-4096;
-        ((u16 *)(VRAM + 0xF840))[base] = (var2 + 1) * 0x1e + 1 + var1 + i + (u16)-4096;
+        u32 tilemapIndex = y * 0x20 + x + tileColumn;
+        ((u16 *)(VRAM + 0xF800))[tilemapIndex] = y * 0x1e + 1 + x + tileColumn + (u16)-4096;
+        ((u16 *)(VRAM + 0xF840))[tilemapIndex] = (y + 1) * 0x1e + 1 + x + tileColumn + (u16)-4096;
     }
 }
 
