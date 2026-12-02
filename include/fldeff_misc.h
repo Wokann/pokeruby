@@ -3,10 +3,10 @@
 
 struct PCScreenEffectStruct;
 
-void ComputerScreenOpenEffect(struct PCScreenEffectStruct *unkStruct);
-bool8 sub_80C5DCC(void);
-void ComputerScreenCloseEffect(struct PCScreenEffectStruct *unkStruct);
-bool8 sub_80C5F98(void);
+void ComputerScreenOpenEffect(struct PCScreenEffectStruct *effect);
+bool8 UpdateComputerScreenOpenEffect(void);
+void ComputerScreenCloseEffect(struct PCScreenEffectStruct *effect);
+bool8 UpdateComputerScreenCloseEffect(void);
 
 bool8 SetUpFieldMove_SecretPower(void);
 bool8 FldEff_UseSecretPowerCave(void);

@@ -807,7 +807,7 @@ void CB2_DoHallOfFamePC(void)
         AnimateSprites();
         BuildOamBuffer();
         UpdatePaletteFade();
-        if (sub_80C5DCC())
+        if (UpdateComputerScreenOpenEffect())
             gMain.state++;
         break;
     case 5:
@@ -1018,7 +1018,7 @@ static void Task_HofPC_HandlePaletteOnExit(u8 taskId)
 
 static void Task_HofPC_HandleExit(u8 taskId)
 {
-    if (sub_80C5F98())
+    if (UpdateComputerScreenCloseEffect())
     {
         DestroyTask(taskId);
         ReturnFromHallOfFamePC();
