@@ -64,8 +64,8 @@ static void SpriteCB_Egg_WaitHatch(struct Sprite* sprite);
 static void SpriteCB_Egg_Hatch(struct Sprite* sprite);
 static void SpriteCB_Egg_Reveal(struct Sprite* sprite);
 static void SpriteCB_EggShard(struct Sprite* sprite);
-static void EggHatchPrintMessage2(u8* string);
-static void EggHatchPrintMessage1(u8* string);
+static void EggHatchPrintMessageToEnd(u8* string);
+static void EggHatchStartTextPrinter(u8* string);
 static bool8 EggHatchUpdateWindowText(void);
 static void CreateRandomEggShardSprite(void);
 static void CreateEggShardSprite(u8 x, u8 y, s16 velocityX, s16 velocityY, s16 acceleration, u8 spriteAnimIndex);
@@ -533,7 +533,7 @@ static void CB2_EggHatch(void)
     case 4:
         GetMonNickname2(&gPlayerParty[gEggHatchData->eggPartyId], gStringVar1);
         StringExpandPlaceholders(gStringVar4, gText_HatchedFromEgg);
-        EggHatchPrintMessage2(gStringVar4);
+        EggHatchPrintMessageToEnd(gStringVar4);
         PlayFanfare(MUS_EVOLVED);
         gEggHatchData->state++;
         break;
@@ -548,7 +548,7 @@ static void CB2_EggHatch(void)
     case 7:
         GetMonNickname2(&gPlayerParty[gEggHatchData->eggPartyId], gStringVar1);
         StringExpandPlaceholders(gStringVar4, gText_NicknameHatchPrompt);
-        EggHatchPrintMessage1(gStringVar4);
+        EggHatchStartTextPrinter(gStringVar4);
         gEggHatchData->state++;
         break;
     case 8:
@@ -782,12 +782,12 @@ static void CreateEggShardSprite(u8 x, u8 y, s16 velocityX, s16 velocityY, s16 a
     StartSpriteAnim(&gSprites[spriteId], spriteAnimIndex);
 }
 
-static void EggHatchPrintMessage1(u8* string)
+static void EggHatchStartTextPrinter(u8* string)
 {
     Contest_StartTextPrinter(&gEggHatchData->window, string, gEggHatchData->tileDataStartOffset, 3, 15);
 }
 
-static void EggHatchPrintMessage2(u8* string)
+static void EggHatchPrintMessageToEnd(u8* string)
 {
     Text_InitWindowAndPrintText(&gEggHatchData->window, string, gEggHatchData->tileDataStartOffset, 3, 15);
 }
