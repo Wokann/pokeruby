@@ -11,10 +11,10 @@ struct FieldInput
     bool8 heldDirection2:1;
     bool8 tookStep:1;
     bool8 pressedBButton:1;
-    bool8 input_field_1_0:1;
-    bool8 input_field_1_1:1;
-    bool8 input_field_1_2:1;
-    bool8 input_field_1_3:1;
+    bool8 debugCycleWarp:1;
+    bool8 debugRButtonHeld:1;
+    bool8 debugOpenMenu:1;
+    bool8 debugDiveWarp:1;
     bool8 input_field_1_4:1;
     bool8 input_field_1_5:1;
     bool8 input_field_1_6:1;
