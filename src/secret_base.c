@@ -67,7 +67,7 @@ static void Task_ShowSecretBaseRegistryMenu(u8 taskId);
 static void BuildRegistryMenuItems(u8 taskId);
 static void FinalizeRegistryMenu(u8 taskId);
 static void HandleRegistryMenuInput(u8 taskId);
-static u8 sub_80BC948(u8 a);
+static u8 GetRegisteredSecretBaseIndex(u8 registryIndex);
 static void ShowRegistryMenuActions(u8 taskId);
 static void HandleRegistryMenuActionsInput(u8 taskId);
 static void ShowRegistryMenuDeleteConfirmation(u8 taskId);
@@ -218,9 +218,9 @@ static void ClearSecretBase(struct SecretBase *secretBase)
     }
 }
 
-void ResetSecretBase(u8 idx)
+void ResetSecretBase(u8 secretBaseIndex)
 {
-    ClearSecretBase(&gSaveBlock1.secretBases[idx]);
+    ClearSecretBase(&gSaveBlock1.secretBases[secretBaseIndex]);
 }
 
 void ClearSecretBases(void)
@@ -285,14 +285,14 @@ void GetSecretBaseTypeInFrontOfPlayer(void)
     gSpecialVar_0x8007 = GetSecretBaseTypeInFrontOfPlayer_();
 }
 
-s16 unref_sub_80BB724(u16 *a0, u8 a1)
+s16 FindFirstLow12BitMatchIndex(u16 *entries, u8 matchValue)
 {
-    u16 v2;
+    u16 index;
 
-    for (v2 = 0; v2 < 0x200; v2++)
+    for (index = 0; index < 0x200; index++)
     {
-        if ((a0[v2] & 0xFFF) == a1)
-            return v2;
+        if ((entries[index] & 0xFFF) == matchValue)
+            return index;
     }
     return -1;
 }
@@ -665,14 +665,14 @@ void IsCurSecretBaseOwnedByAnotherPlayer(void)
         gSpecialVar_Result = FALSE;
 }
 
-u8 sub_80BC14C(u8 sbid)
+u8 GetSecretBaseIndexFromIdOrZero(u8 secretBaseId)
 {
-    s16 idx;
+    s16 secretBaseIndex;
 
-    for (idx = 0; idx < SECRET_BASES_COUNT; idx++)
+    for (secretBaseIndex = 0; secretBaseIndex < SECRET_BASES_COUNT; secretBaseIndex++)
     {
-        if (gSaveBlock1.secretBases[idx].secretBaseId == sbid)
-            return idx;
+        if (gSaveBlock1.secretBases[secretBaseIndex].secretBaseId == secretBaseId)
+            return secretBaseIndex;
     }
     return 0;
 }
@@ -822,7 +822,7 @@ static u8 GetNumRegisteredSecretBases(void)
 
 void GetCurSecretBaseRegistrationValidity(void)
 {
-    if (IsSecretBaseRegistered(sub_80BC14C(sCurSecretBaseId)) == TRUE)
+    if (IsSecretBaseRegistered(GetSecretBaseIndexFromIdOrZero(sCurSecretBaseId)) == TRUE)
         gSpecialVar_Result = 1;
     else if (GetNumRegisteredSecretBases() > 9)
         gSpecialVar_Result = 2;
@@ -832,7 +832,7 @@ void GetCurSecretBaseRegistrationValidity(void)
 
 void ToggleCurSecretBaseRegistry(void)
 {
-    gSaveBlock1.secretBases[sub_80BC14C(sCurSecretBaseId)].registryStatus ^= 1;
+    gSaveBlock1.secretBases[GetSecretBaseIndexFromIdOrZero(sCurSecretBaseId)].registryStatus ^= 1;
     FlagSet(FLAG_SECRET_BASE_REGISTRY_ENABLED);
 }
 
@@ -849,6 +849,7 @@ void ShowSecretBaseRegistryMenu(void)
 #define tNumBases data[0]
 #define tSelectedRow data[1]
 #define tScrollOffset data[2]
+#define tMaxVisibleRow data[3]
 #define tSelectedBaseId data[4]
 
 static void Task_ShowSecretBaseRegistryMenu(u8 taskId)
@@ -864,9 +865,9 @@ static void Task_ShowSecretBaseRegistryMenu(u8 taskId)
     if (tNumBases != 0)
     {
         if (tNumBases > 7)
-            data[3] = 7;
+            tMaxVisibleRow = 7;
         else
-            data[3] = tNumBases;
+            tMaxVisibleRow = tNumBases;
 
         tSelectedRow = 0;
         tScrollOffset = 0;
@@ -886,43 +887,43 @@ static void BuildRegistryMenuItems(u8 taskId)
 {
     u8 i;
     s16 *data = gTasks[taskId].data;
-    u8 m = 0;
-    u8 n = 0;
+    u8 registeredCountOrBaseIndex = 0;
+    u8 displayRow = 0;
 
     for (i = 1; i < SECRET_BASES_COUNT; i++)
     {
-        if (m == tScrollOffset)
+        if (registeredCountOrBaseIndex == tScrollOffset)
         {
-            m = i;
+            registeredCountOrBaseIndex = i;
             break;
         }
 
         if (IsSecretBaseRegistered(i) == TRUE)
-            m++;
+            registeredCountOrBaseIndex++;
     }
 
-    for (i = m; i < SECRET_BASES_COUNT; i++)
+    for (i = registeredCountOrBaseIndex; i < SECRET_BASES_COUNT; i++)
     {
         if (IsSecretBaseRegistered(i) == TRUE)
         {
             GetSecretBaseName(gStringVar1, i);
-            Menu_BlankWindowRect(18, 2 * n + 2, 28, 2 * n + 3);
-            Menu_PrintText(gStringVar1, 18, 2 * n + 2);
-            if (++n == 8)
+            Menu_BlankWindowRect(18, 2 * displayRow + 2, 28, 2 * displayRow + 3);
+            Menu_PrintText(gStringVar1, 18, 2 * displayRow + 2);
+            if (++displayRow == 8)
                 break;
         }
     }
 
-    if (n < 8)
+    if (displayRow < 8)
     {
-        Menu_BlankWindowRect(18, 2 * n + 2, 28, 2 * n + 3);
-        Menu_PrintText(gText_Exit, 18, 2 * n + 2);
+        Menu_BlankWindowRect(18, 2 * displayRow + 2, 28, 2 * displayRow + 3);
+        Menu_PrintText(gText_Exit, 18, 2 * displayRow + 2);
         DestroyVerticalScrollIndicator(SCROLL_ARROW_DOWN);
-        if (n != 7)
+        if (displayRow != 7)
         {
-            n++;
-            n--;
-            Menu_BlankWindowRect(18, n * 2 + 4, 28, 18);
+            displayRow++;
+            displayRow--;
+            Menu_BlankWindowRect(18, displayRow * 2 + 4, 28, 18);
         }
     }
     else
@@ -940,7 +941,7 @@ static void FinalizeRegistryMenu(u8 taskId)
 {
     u16 *data = gTasks[taskId].data;
     Menu_DrawStdWindowFrame(17, 0, 29, 19);
-    InitMenu(0, 18, 2, data[3] + 1, tSelectedRow, 11);
+    InitMenu(0, 18, 2, tMaxVisibleRow + 1, tSelectedRow, 11);
 
     BuildRegistryMenuItems(taskId);
 }
@@ -965,7 +966,7 @@ static void HandleRegistryMenuInput(u8 taskId)
     }
     else if (JOY_REPEAT(DPAD_DOWN))
     {
-        if (tSelectedRow == data[3])
+        if (tSelectedRow == tMaxVisibleRow)
         {
             if (tScrollOffset + tSelectedRow != tNumBases)
             {
@@ -992,7 +993,7 @@ static void HandleRegistryMenuInput(u8 taskId)
         else
         {
             Menu_DestroyCursor();
-            tSelectedBaseId = sub_80BC948(tSelectedRow + tScrollOffset);
+            tSelectedBaseId = GetRegisteredSecretBaseIndex(tSelectedRow + tScrollOffset);
             ShowRegistryMenuActions(taskId);
         }
     }
@@ -1005,7 +1006,7 @@ static void HandleRegistryMenuInput(u8 taskId)
     }
 }
 
-u8 sub_80BC948(u8 a)
+u8 GetRegisteredSecretBaseIndex(u8 registryIndex)
 {
     u8 secretBaseIndex;
     u8 count = 0;
@@ -1014,7 +1015,7 @@ u8 sub_80BC948(u8 a)
     {
         if (IsSecretBaseRegistered(secretBaseIndex) == TRUE)
         {
-            if (a == count)
+            if (registryIndex == count)
             {
                 return secretBaseIndex;
             }
@@ -1099,7 +1100,7 @@ void DeleteRegistry_Yes_Callback(u8 taskId)
         tScrollOffset--;
 
     if (tNumBases < 8)
-        data[3]--;
+        tMaxVisibleRow--;
 
     FinalizeRegistryMenu(taskId);
     gTasks[taskId].func = HandleRegistryMenuInput;
@@ -1123,7 +1124,7 @@ static void ReturnToMainRegistryMenu(u8 taskId)
 {
     s16 *data = gTasks[taskId].data;
 
-    InitMenu(0, 18, 2, data[3] + 1, tSelectedRow, 11);
+    InitMenu(0, 18, 2, tMaxVisibleRow + 1, tSelectedRow, 11);
     Menu_EraseWindowRect(1, 0, 12, 5);
     StartVerticalScrollIndicators(SCROLL_ARROW_UP);
     StartVerticalScrollIndicators(SCROLL_ARROW_DOWN);
@@ -1150,6 +1151,7 @@ static void GoToSecretBasePCRegisterMenu(u8 taskId)
 #undef tNumBases
 #undef tSelectedRow
 #undef tScrollOffset
+#undef tMaxVisibleRow
 #undef tSelectedBaseId
 
 static u8 GetSecretBaseOwnerType(u8 secretBaseIdx)
@@ -1174,18 +1176,18 @@ const u8 *GetSecretBaseTrainerLoseText(void)
 }
 
 // Debugging function to test secret base battles.
-void unref_sub_80BCD7C(u8 secretBaseIndex)
+void Debug_SetSecretBaseTestMon(u8 secretBaseIndex)
 {
-    u16 i;
+    u16 monIndex;
 
-    for (i = 0; i < 1; i++)
+    for (monIndex = 0; monIndex < 1; monIndex++)
     {
-        gSaveBlock1.secretBases[secretBaseIndex].party.personality[i] = i + 1;
-        gSaveBlock1.secretBases[secretBaseIndex].party.moves[i * MAX_MON_MOVES] = i + 1;
-        gSaveBlock1.secretBases[secretBaseIndex].party.species[i] = SPECIES_TREECKO;
-        gSaveBlock1.secretBases[secretBaseIndex].party.heldItems[i] = i + 1;
-        gSaveBlock1.secretBases[secretBaseIndex].party.levels[i] = i + 5;
-        gSaveBlock1.secretBases[secretBaseIndex].party.EVs[i] = i * 5;
+        gSaveBlock1.secretBases[secretBaseIndex].party.personality[monIndex] = monIndex + 1;
+        gSaveBlock1.secretBases[secretBaseIndex].party.moves[monIndex * MAX_MON_MOVES] = monIndex + 1;
+        gSaveBlock1.secretBases[secretBaseIndex].party.species[monIndex] = SPECIES_TREECKO;
+        gSaveBlock1.secretBases[secretBaseIndex].party.heldItems[monIndex] = monIndex + 1;
+        gSaveBlock1.secretBases[secretBaseIndex].party.levels[monIndex] = monIndex + 5;
+        gSaveBlock1.secretBases[secretBaseIndex].party.EVs[monIndex] = monIndex * 5;
     }
 }
 

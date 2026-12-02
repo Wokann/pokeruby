@@ -19,7 +19,7 @@ const u8 *GetSecretBaseTrainerLoseText(void);
 void SecretBasePerStepCallback(u8 taskId);
 void ReceiveSecretBasesData(void *secretBases, u32 recordSize, u8 linkIdx);
 #if DEBUG
-void unref_sub_80BCD7C(u8 secretBaseIndex);
+void Debug_SetSecretBaseTestMon(u8 secretBaseIndex);
 u8 *GetSecretBaseName(u8 *dest, u8 secretBaseIdx);
 #endif
 
