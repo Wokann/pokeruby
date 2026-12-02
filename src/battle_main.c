@@ -2009,9 +2009,9 @@ void StartDebugBattleFromPartyEditor(void)
     {
         gDebugBattleFlags |= 0x10;
         if (gDebugBattlePartyData[0][2] > 5)
-            gBattleStruct->unk160A3 = gDebugBattlePartyData[0][2] - 2;
+            gBattleStruct->debugTrainerPicIndex = gDebugBattlePartyData[0][2] - 2;
         else
-            gBattleStruct->unk160A3 = gDebugBattlePartyData[0][2];
+            gBattleStruct->debugTrainerPicIndex = gDebugBattlePartyData[0][2];
         PlayBattleBGM();
     }
     else if (gDebugBattlePartyData[0][0x22] == 5)

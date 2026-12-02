@@ -1151,7 +1151,7 @@ void OpponentHandleDrawTrainerPic(void)
 #if DEBUG
     if (gDebugBattleFlags & 0x10)
     {
-        trainerPicId = gSharedMem[BSTRUCT_OFF(unk160A3)];
+        trainerPicId = gSharedMem[BSTRUCT_OFF(debugTrainerPicIndex)];
     }
     else
 #endif
@@ -1382,7 +1382,7 @@ void OpponentHandleChooseMove(void)
     u16 move;
     struct ChooseMoveStruct *moveInfo = (struct ChooseMoveStruct *)&gBattleBufferA[gActiveBattler][4];
 #if DEBUG
-    u16 battler;
+    u16 targetBattler;
     if (gDebugBattleFlags & 4)
     {
         // Move selection cycle
@@ -1406,7 +1406,7 @@ void OpponentHandleChooseMove(void)
         }
         if (gBattleMoves[move].target & (MOVE_TARGET_USER_OR_SELECTED | MOVE_TARGET_USER))
         {
-            battler = gActiveBattler;
+            targetBattler = gActiveBattler;
         }
         else if (gBattleTypeFlags & BATTLE_TYPE_DOUBLE)
         {
@@ -1414,23 +1414,23 @@ void OpponentHandleChooseMove(void)
             {
                 if (gBattleMoves[move].target == MOVE_TARGET_SELECTED)
                 {
-                    battler = GetBattlerAtPosition(GetBattlerPosition(gActiveBattler) ^ BIT_FLANK);
+                    targetBattler = GetBattlerAtPosition(GetBattlerPosition(gActiveBattler) ^ BIT_FLANK);
                 }
                 else
                 {
-                    battler = GetBattlerAtPosition(B_POSITION_PLAYER_LEFT);
+                    targetBattler = GetBattlerAtPosition(B_POSITION_PLAYER_LEFT);
                 }
             }
             else
             {
-                battler = (Random() & BIT_FLANK);
+                targetBattler = (Random() & BIT_FLANK);
             }
         }
         else
         {
-            battler = GetBattlerAtPosition(B_POSITION_PLAYER_LEFT);
+            targetBattler = GetBattlerAtPosition(B_POSITION_PLAYER_LEFT);
         }
-        BtlController_EmitTwoReturnValues(B_COMM_TO_ENGINE, B_ACTION_EXEC_SCRIPT, (battler << 8) | chosenMoveId);
+        BtlController_EmitTwoReturnValues(B_COMM_TO_ENGINE, B_ACTION_EXEC_SCRIPT, (targetBattler << 8) | chosenMoveId);
         OpponentBufferExecCompleted();
     }
     else
