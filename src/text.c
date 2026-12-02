@@ -788,7 +788,7 @@ const struct WindowTemplate gEasyChatMessageWindowTemplate =
     BG_SCREEN_ADDR(11), // tilemap
 };
 
-const struct WindowTemplate gWindowTemplate_TrainerCard_Back_Values =
+const struct WindowTemplate gWindowTemplate_TrainerCard =
 {
     0, // BG number
     2, // BG character base block
@@ -809,7 +809,7 @@ const struct WindowTemplate gWindowTemplate_TrainerCard_Back_Values =
     BG_SCREEN_ADDR(30), // tilemap
 };
 
-const struct WindowTemplate gWindowTemplate_TrainerCard_Back_Labels =
+const struct WindowTemplate gWindowTemplate_TrainerCard_Back_Values =
 {
     0, // BG number
     2, // BG character base block
