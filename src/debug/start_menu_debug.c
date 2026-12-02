@@ -708,7 +708,7 @@ void DebugMenu_8076F60(u8 taskId)
             else
                 Debug_NewGameInit(TRUE);
             DestroyTask(taskId);
-            SetMainCallback2(debug_sub_8058C00);
+            SetMainCallback2(CB2_DebugFieldStart);
             break;
         }
     }
