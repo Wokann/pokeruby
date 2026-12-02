@@ -27,88 +27,88 @@ enum {
     TVGROUP_OUTBREAK,
 };
 
-static u8 gDebug_03000724;
-static u8 gDebug_03000725;
-static u8 gDebug_03000726;
+static u8 sTVDataTypeIndex;
+static u8 sTVDataSlotIndex;
+static u8 sTVDataStatesDisplayed;
 
-bool8 debug_sub_808F414(void);
+bool8 NoharaDebugMenu_HandleInput(void);
 bool8 NoharaDebugMenu_TV(void);
-bool8 debug_sub_808F4AC(void);
-void debug_sub_808F4EC(void);
-bool8 debug_sub_808F560(void);
-bool8 debug_sub_808F594(void);
-bool8 debug_sub_808F5D8(void);
-bool8 debug_sub_808F648(void);
-void debug_sub_808F6BC(void);
-void debug_sub_808F7B4(void);
-bool8 debug_sub_808F8AC(void);
-void debug_sub_808F8CC(void);
-bool8 debug_sub_808F93C(void);
-void debug_sub_808FA88(u8, u8);
-bool8 debug_sub_808FEBC(void);
-void debug_sub_808FECC(void);
-bool8 debug_sub_808FF3C(void);
-void debug_sub_8090080(u8, u8);
-bool8 debug_sub_80900AC(void);
+bool8 NoharaDebugMenu_TV_HandleInput(void);
+void NoharaDebugMenu_TV_ShowSecretTypePrompt(void);
+bool8 NoharaDebugMenu_TV_ClearAllActiveFlags(void);
+bool8 NoharaDebugMenu_TV_SetPopulatedShowsActive(void);
+bool8 NoharaDebugMenu_TV_ShowSlotMachineHitTable(void);
+bool8 NoharaDebugMenu_TV_HandleSecretTypePrompt(void);
+void NoharaDebugMenu_TV_PrintDataKinds(void);
+void NoharaDebugMenu_TV_PrintDataStates(void);
+bool8 NoharaDebugMenu_TV_EnableBroadcasts(void);
+void NoharaDebugMenu_TV_OpenCreateShowMenu(void);
+bool8 NoharaDebugMenu_TV_HandleCreateShowInput(void);
+void NoharaDebugMenu_TV_CreateShow(u8, u8);
+bool8 NoharaDebugMenu_TV_ClearShowAndNewsData(void);
+void NoharaDebugMenu_TV_OpenCreateCommercialMenu(void);
+bool8 NoharaDebugMenu_TV_HandleCreateCommercialInput(void);
+void NoharaDebugMenu_TV_CreateCommercial(u8, u8);
+bool8 NoharaDebugMenu_TV_FillEmptySlots(void);
 bool8 NoharaDebugMenu_Fan(void);
-bool8 debug_sub_80901A4(void);
-bool8 debug_sub_80901E4(void);
-bool8 debug_sub_80901F8(void);
-bool8 debug_sub_8090238(void);
-bool8 debug_sub_809029C(void);
-bool8 debug_sub_80902E4(void);
-bool8 debug_sub_80902FC(void);
-bool8 debug_sub_8090310(void);
-bool8 debug_sub_8090324(void);
-bool8 debug_sub_8090338(void);
-bool8 debug_sub_8090278(void);
+bool8 NoharaDebugMenu_Fan_HandleInput(void);
+bool8 NoharaDebugMenu_Fan_InitProgress(void);
+bool8 NoharaDebugMenu_Fan_GainRandomFan(void);
+bool8 NoharaDebugMenu_Fan_LoseRandomFan(void);
+bool8 NoharaDebugMenu_Fan_ShowPoints(void);
+bool8 NoharaDebugMenu_Fan_AddSixHours(void);
+bool8 NoharaDebugMenu_Fan_ApplyDrakeFanCounter(void);
+bool8 NoharaDebugMenu_Fan_ApplySecretBaseFanCounter(void);
+bool8 NoharaDebugMenu_Fan_ApplyContestFanCounter(void);
+bool8 NoharaDebugMenu_Fan_ApplyBattleTowerFanCounter(void);
+bool8 NoharaDebugMenu_WaitForAButton(void);
 bool8 NoharaDebugMenu_BattleVSDad(void);
 bool8 NoharaDebugMenu_DadAfterBattle(void);
 bool8 NoharaDebugMenu_SootopolisCity(void);
-bool8 NoharaDebugMenu_Embark(void);
-bool8 NoharaDebugMenu_Yes9999(void);
-bool8 NoharaDebugMenu_LegendsFlagOn(void);
+bool8 NoharaDebugMenu_ShowMrBrineyAtHome(void);
+bool8 NoharaDebugMenu_SetAshCount9999(void);
+bool8 NoharaDebugMenu_OpenRegiDoors(void);
 bool8 NoharaDebugMenu_AddNumWinningStreaks(void);
 
-const u8 gUnknown_Debug_083C48C4[] = _("TV");
-const u8 gUnknown_Debug_083C48C7[] = DTR("Fan", "LILYCOVE TRAINER FAN CLUB");
-const u8 gUnknown_Debug_083C48CB[] = _("Battle (vs Dad)");
-const u8 gUnknown_Debug_083C48DB[] = _("Dad after battle");
-const u8 gUnknown_Debug_083C48EC[] = _("SOOTOPOLIS CITY");
-const u8 gUnknown_Debug_083C48FC[] = DTR("Embark", "Reset Mr. BRINEY");
-const u8 gUnknown_Debug_083C4903[] = _("Yes 9999");
-const u8 gUnknown_Debug_083C490C[] = _("Legends flag ON");
-const u8 gUnknown_Debug_083C491C[] = _("Add num of winning streaks");
+const u8 gText_NoharaDebug_TV[] = _("TV");
+const u8 gText_NoharaDebug_FanClub[] = DTR("Fan", "LILYCOVE TRAINER FAN CLUB");
+const u8 gText_NoharaDebug_BattleVsDad[] = _("Battle (vs Dad)");
+const u8 gText_NoharaDebug_DadAfterBattle[] = _("Dad after battle");
+const u8 gText_NoharaDebug_SootopolisCity[] = _("SOOTOPOLIS CITY");
+const u8 gText_NoharaDebug_ShowMrBrineyAtHome[] = DTR("Embark", "Reset Mr. BRINEY");
+const u8 gText_NoharaDebug_SetAshCount9999[] = _("Yes 9999");
+const u8 gText_NoharaDebug_OpenRegiDoors[] = _("Legends flag ON");
+const u8 gText_NoharaDebug_AddWinningStreaks[] = _("Add num of winning streaks");
 
-const struct MenuAction gUnknown_Debug_083C4938[] = {
-    {gUnknown_Debug_083C48C4, NoharaDebugMenu_TV},
-    {gUnknown_Debug_083C48C7, NoharaDebugMenu_Fan},
-    {gUnknown_Debug_083C48CB, NoharaDebugMenu_BattleVSDad},
-    {gUnknown_Debug_083C48DB, NoharaDebugMenu_DadAfterBattle},
-    {gUnknown_Debug_083C48EC, NoharaDebugMenu_SootopolisCity},
-    {gUnknown_Debug_083C48FC, NoharaDebugMenu_Embark},
-    {gUnknown_Debug_083C4903, NoharaDebugMenu_Yes9999},
-    {gUnknown_Debug_083C490C, NoharaDebugMenu_LegendsFlagOn},
-    {gUnknown_Debug_083C491C, NoharaDebugMenu_AddNumWinningStreaks}
+const struct MenuAction gMenuActions_NoharaDebug[] = {
+    {gText_NoharaDebug_TV, NoharaDebugMenu_TV},
+    {gText_NoharaDebug_FanClub, NoharaDebugMenu_Fan},
+    {gText_NoharaDebug_BattleVsDad, NoharaDebugMenu_BattleVSDad},
+    {gText_NoharaDebug_DadAfterBattle, NoharaDebugMenu_DadAfterBattle},
+    {gText_NoharaDebug_SootopolisCity, NoharaDebugMenu_SootopolisCity},
+    {gText_NoharaDebug_ShowMrBrineyAtHome, NoharaDebugMenu_ShowMrBrineyAtHome},
+    {gText_NoharaDebug_SetAshCount9999, NoharaDebugMenu_SetAshCount9999},
+    {gText_NoharaDebug_OpenRegiDoors, NoharaDebugMenu_OpenRegiDoors},
+    {gText_NoharaDebug_AddWinningStreaks, NoharaDebugMenu_AddNumWinningStreaks}
 };
 
 bool8 InitNoharaDebugMenu(void)
 {
     Menu_EraseScreen();
     Menu_DrawStdWindowFrame(0, 0, 19, 19);
-    PrintMenuActionTextsAtPos(1, 1, ARRAY_COUNT(gUnknown_Debug_083C4938), gUnknown_Debug_083C4938);
-    InitMenu(0, 1, 1, ARRAY_COUNT(gUnknown_Debug_083C4938), 0, 18);
-    gMenuCallback = debug_sub_808F414;
+    PrintMenuActionTextsAtPos(1, 1, ARRAY_COUNT(gMenuActions_NoharaDebug), gMenuActions_NoharaDebug);
+    InitMenu(0, 1, 1, ARRAY_COUNT(gMenuActions_NoharaDebug), 0, 18);
+    gMenuCallback = NoharaDebugMenu_HandleInput;
     return FALSE;
 }
 
-bool8 debug_sub_808F414(void)
+bool8 NoharaDebugMenu_HandleInput(void)
 {
     s8 input = Menu_ProcessInput();
     switch (input)
     {
         default:
-            gMenuCallback = gUnknown_Debug_083C4938[input].func;
+            gMenuCallback = gMenuActions_NoharaDebug[input].func;
             return FALSE;
         case MENU_NOTHING_CHOSEN:
             return FALSE;
@@ -119,36 +119,36 @@ bool8 debug_sub_808F414(void)
 }
 
 #if (ENGLISH && REVISION == 0)
-const u8 gUnknown_Debug_083C4980[] = _("ひみつがたを すぐみれるように    ひだりキーで\n"
+const u8 gText_NoharaDebug_TV_SecretTypePrompt[] = _("ひみつがたを すぐみれるように    ひだりキーで\n"
                                        "データタイプを へんこうしますか？  きりかえ");
 #else
-const u8 gUnknown_Debug_083C4980[] = _("Want to change data type{CLEAR_TO 143}Press　Left\n"
+const u8 gText_NoharaDebug_TV_SecretTypePrompt[] = _("Want to change data type{CLEAR_TO 143}Press　Left\n"
                                        "to see secret type now？{CLEAR_TO 143}to　switch");
 #endif
 
-const u8 gUnknown_Debug_083C49CA[] = _("Choose the TV data you wish to\n"
+const u8 gText_NoharaDebug_TV_CreateShowPrompt[] = _("Choose the TV data you wish to\n"
                                        "create to check a transmission。");
 
-const u8 gUnknown_Debug_083C4A09[] = DTR("ほうそうの　はっせいりつを　セット\n"
+const u8 gText_NoharaDebug_TV_TransmissionFrequencyPrompt[] = DTR("ほうそうの　はっせいりつを　セット\n"
                                          "してください　？ぶんの1に　なります",
                                          "Please set the transmission frequency\n"
                                          "Part 1");
 
-const u8 gUnknown_Debug_083C4A2E[] = _("SURVEY");
-const u8 gUnknown_Debug_083C4A35[] = _("RECENT HAPPENINGS");
-const u8 gUnknown_Debug_083C4A47[] = _("POKéMON FAN CLUB");
-const u8 gUnknown_Debug_083C4A58[] = DTR("ジム", "GYM");
-const u8 gUnknown_Debug_083C4A5B[] = _("OUTBREAKS");
-const u8 gUnknown_Debug_083C4A65[] = _("NAME RATER");
-const u8 gUnknown_Debug_083C4A70[] = _("CONTEST");
-const u8 gUnknown_Debug_083C4A78[] = _("INTRODUCTION");
-const u8 gUnknown_Debug_083C4A85[] = _("SHOPPING");
-const u8 gUnknown_Debug_083C4A8E[] = _("MISFORTUNE");
-const u8 gUnknown_Debug_083C4A99[] = _("FISHING");
-const u8 gUnknown_Debug_083C4AA1[] = _("MEMORABLE DAY");
-const u8 gUnknown_Debug_083C4AAF[] = _("BRAVO TRAINER");
+const u8 gText_NoharaDebug_TV_Survey[] = _("SURVEY");
+const u8 gText_NoharaDebug_TV_RecentHappenings[] = _("RECENT HAPPENINGS");
+const u8 gText_NoharaDebug_TV_PokemonFanClub[] = _("POKéMON FAN CLUB");
+const u8 gText_NoharaDebug_TV_Gym[] = DTR("ジム", "GYM");
+const u8 gText_NoharaDebug_TV_Outbreaks[] = _("OUTBREAKS");
+const u8 gText_NoharaDebug_TV_NameRater[] = _("NAME RATER");
+const u8 gText_NoharaDebug_TV_Contest[] = _("CONTEST");
+const u8 gText_NoharaDebug_TV_Introduction[] = _("INTRODUCTION");
+const u8 gText_NoharaDebug_TV_Shopping[] = _("SHOPPING");
+const u8 gText_NoharaDebug_TV_Misfortune[] = _("MISFORTUNE");
+const u8 gText_NoharaDebug_TV_Fishing[] = _("FISHING");
+const u8 gText_NoharaDebug_TV_MemorableDay[] = _("MEMORABLE DAY");
+const u8 gText_NoharaDebug_TV_BravoTrainer[] = _("BRAVO TRAINER");
 
-const u8 gUnknown_Debug_083C4ABD[] = {
+const u8 gNoharaDebugTVShowKinds[] = {
     TVSHOW_FAN_CLUB_LETTER,
     TVSHOW_RECENT_HAPPENINGS,
     TVSHOW_PKMN_FAN_CLUB_OPINIONS,
@@ -163,78 +163,78 @@ const u8 gUnknown_Debug_083C4ABD[] = {
     TVSHOW_BRAVO_TRAINER_BATTLE_TOWER_PROFILE
 };
 
-const u8 *const gUnknown_Debug_083C4ACC[] = {
-    gUnknown_Debug_083C4A2E,
-    gUnknown_Debug_083C4A35,
-    gUnknown_Debug_083C4A47,
-    gUnknown_Debug_083C4A5B,
-    gUnknown_Debug_083C4A65,
-    gUnknown_Debug_083C4A70,
-    gUnknown_Debug_083C4A78,
-    gUnknown_Debug_083C4A85,
-    gUnknown_Debug_083C4A8E,
-    gUnknown_Debug_083C4A99,
-    gUnknown_Debug_083C4AA1,
-    gUnknown_Debug_083C4AAF
+const u8 *const gNoharaDebugTVShowKindNames[] = {
+    gText_NoharaDebug_TV_Survey,
+    gText_NoharaDebug_TV_RecentHappenings,
+    gText_NoharaDebug_TV_PokemonFanClub,
+    gText_NoharaDebug_TV_Outbreaks,
+    gText_NoharaDebug_TV_NameRater,
+    gText_NoharaDebug_TV_Contest,
+    gText_NoharaDebug_TV_Introduction,
+    gText_NoharaDebug_TV_Shopping,
+    gText_NoharaDebug_TV_Misfortune,
+    gText_NoharaDebug_TV_Fishing,
+    gText_NoharaDebug_TV_MemorableDay,
+    gText_NoharaDebug_TV_BravoTrainer
 };
 
 const u8 gDebugText_BigSale[] = _("BIG SALE");
 
-const u8 gUnknown_Debug_083C4B05[] = _("SERVICE DAY");
-const u8 gUnknown_Debug_083C4B11[] = _("CLEAR-OUT SALE");
-const u8 gUnknown_Debug_083C4B20[] = {POKENEWS_SLATEPORT, POKENEWS_GAME_CORNER, POKENEWS_LILYCOVE};
+const u8 gText_NoharaDebug_TV_ServiceDay[] = _("SERVICE DAY");
+const u8 gText_NoharaDebug_TV_ClearOutSale[] = _("CLEAR-OUT SALE");
+const u8 gNoharaDebugPokeNewsKinds[] = {POKENEWS_SLATEPORT, POKENEWS_GAME_CORNER, POKENEWS_LILYCOVE};
 
-const u8 *const gUnknown_Debug_083C4B24[] = {
+const u8 *const gNoharaDebugPokeNewsKindNames[] = {
     gDebugText_BigSale,
-    gUnknown_Debug_083C4B05,
-    gUnknown_Debug_083C4B11
+    gText_NoharaDebug_TV_ServiceDay,
+    gText_NoharaDebug_TV_ClearOutSale
 };
 
-const u8 gUnknown_Debug_083C4B30[] = _("Secret type");
-const u8 gUnknown_Debug_083C4B3C[] = _("Start");
-const u8 gUnknown_Debug_083C4B42[] = _("Create TV");
-const u8 gUnknown_Debug_083C4B4C[] = _("All clear");
-const u8 gUnknown_Debug_083C4B56[] = _("All seen");
-const u8 gUnknown_Debug_083C4B5F[] = _("Create CM");
-const u8 gUnknown_Debug_083C4B69[] = _("Not yet seen");
-const u8 gUnknown_Debug_083C4B76[] = _("Hit Table");
-const u8 gUnknown_Debug_083C4B80[] = _("Set full");
+const u8 gText_NoharaDebug_TV_SecretType[] = _("Secret type");
+const u8 gText_NoharaDebug_TV_Start[] = _("Start");
+const u8 gText_NoharaDebug_TV_CreateTV[] = _("Create TV");
+const u8 gText_NoharaDebug_TV_AllClear[] = _("All clear");
+const u8 gText_NoharaDebug_TV_AllSeen[] = _("All seen");
+const u8 gText_NoharaDebug_TV_CreateCM[] = _("Create CM");
+const u8 gText_NoharaDebug_TV_NotYetSeen[] = _("Not yet seen");
+const u8 gText_NoharaDebug_TV_HitTable[] = _("Hit Table");
+const u8 gText_NoharaDebug_TV_SetFull[] = _("Set full");
 
 // Normaly these would be struct MenuAction, but the prototype of
 // member .func is not consistent.
 const struct {
     const u8 * text;
     void *func;
-} gUnknown_Debug_083C4B8C[] = {
-    {gUnknown_Debug_083C4B30, debug_sub_808F4EC},
-    {gUnknown_Debug_083C4B3C, debug_sub_808F8AC},
-    {gUnknown_Debug_083C4B42, debug_sub_808F8CC},
-    {gUnknown_Debug_083C4B4C, debug_sub_808FEBC},
-    {gUnknown_Debug_083C4B56, debug_sub_808F560},
-    {gUnknown_Debug_083C4B5F, debug_sub_808FECC},
-    {gUnknown_Debug_083C4B69, debug_sub_808F594},
-    {gUnknown_Debug_083C4B76, debug_sub_808F5D8},
-    {gUnknown_Debug_083C4B80, debug_sub_80900AC}
+} gMenuActions_NoharaDebug_TV[] = {
+    {gText_NoharaDebug_TV_SecretType, NoharaDebugMenu_TV_ShowSecretTypePrompt},
+    {gText_NoharaDebug_TV_Start, NoharaDebugMenu_TV_EnableBroadcasts},
+    {gText_NoharaDebug_TV_CreateTV, NoharaDebugMenu_TV_OpenCreateShowMenu},
+    {gText_NoharaDebug_TV_AllClear, NoharaDebugMenu_TV_ClearShowAndNewsData},
+    {gText_NoharaDebug_TV_AllSeen, NoharaDebugMenu_TV_ClearAllActiveFlags},
+    {gText_NoharaDebug_TV_CreateCM, NoharaDebugMenu_TV_OpenCreateCommercialMenu},
+    {gText_NoharaDebug_TV_NotYetSeen, NoharaDebugMenu_TV_SetPopulatedShowsActive},
+    {gText_NoharaDebug_TV_HitTable, NoharaDebugMenu_TV_ShowSlotMachineHitTable},
+    {gText_NoharaDebug_TV_SetFull, NoharaDebugMenu_TV_FillEmptySlots}
 };
 
 bool8 NoharaDebugMenu_TV(void)
 {
-    gDebug_03000726 = 0;
+    sTVDataStatesDisplayed = 0;
     Menu_EraseScreen();
     Menu_DrawStdWindowFrame(0, 0, 10, 19);
-    PrintMenuActionTextsAtPos(1, 1, ARRAY_COUNT(gUnknown_Debug_083C4B8C), gUnknown_Debug_083C4B8C);
-    InitMenu(0, 1, 1, ARRAY_COUNT(gUnknown_Debug_083C4B8C), 0, 9);
-    gMenuCallback = debug_sub_808F4AC;
+    PrintMenuActionTextsAtPos(1, 1, ARRAY_COUNT(gMenuActions_NoharaDebug_TV), gMenuActions_NoharaDebug_TV);
+    InitMenu(0, 1, 1, ARRAY_COUNT(gMenuActions_NoharaDebug_TV), 0, 9);
+    gMenuCallback = NoharaDebugMenu_TV_HandleInput;
     return FALSE;
 }
 
-bool8 debug_sub_808F4AC(void)
+bool8 NoharaDebugMenu_TV_HandleInput(void)
 {
     s8 input = Menu_ProcessInput();
     switch (input)
     {
         default:
-            gMenuCallback = (MenuFunc)gUnknown_Debug_083C4B8C[input].func;
+            gMenuCallback = (MenuFunc)gMenuActions_NoharaDebug_TV[input].func;
             return FALSE;
         case MENU_NOTHING_CHOSEN:
             return FALSE;
@@ -244,15 +244,15 @@ bool8 debug_sub_808F4AC(void)
     }
 }
 
-void debug_sub_808F4EC(void)
+void NoharaDebugMenu_TV_ShowSecretTypePrompt(void)
 {
-    debug_sub_808F6BC();
-    Menu_PrintTextWithStdFrame(gUnknown_Debug_083C4980);
+    NoharaDebugMenu_TV_PrintDataKinds();
+    Menu_PrintTextWithStdFrame(gText_NoharaDebug_TV_SecretTypePrompt);
     DisplayYesNoMenu(3, 3, 1);
-    gMenuCallback = debug_sub_808F648;
+    gMenuCallback = NoharaDebugMenu_TV_HandleSecretTypePrompt;
 }
 
-void debug_sub_808F518(void)
+void NoharaDebugMenu_TV_ActivateInactiveRecordMixShows(void)
 {
     u8 i;
 
@@ -265,7 +265,7 @@ void debug_sub_808F518(void)
     }
 }
 
-bool8 debug_sub_808F560(void)
+bool8 NoharaDebugMenu_TV_ClearAllActiveFlags(void)
 {
     u8 i;
 
@@ -275,7 +275,7 @@ bool8 debug_sub_808F560(void)
     return TRUE;
 }
 
-bool8 debug_sub_808F594(void)
+bool8 NoharaDebugMenu_TV_SetPopulatedShowsActive(void)
 {
     u8 i;
 
@@ -288,7 +288,7 @@ bool8 debug_sub_808F594(void)
     return TRUE;
 }
 
-const u8 gUnknown_Debug_083C4BD4[][12] = {
+const u8 gNoharaDebugSlotMachineHitTableCoords[][12] = {
     {0x0C, 0x04},
     {0x0C, 0x08},
     {0x0C, 0x0A},
@@ -303,31 +303,31 @@ const u8 gUnknown_Debug_083C4BD4[][12] = {
     {0x12, 0x0A}
 };
 
-bool8 debug_sub_808F5D8(void)
+bool8 NoharaDebugMenu_TV_ShowSlotMachineHitTable(void)
 {
     u8 i;
 
-    for (i = 0; i < ARRAY_COUNT(gUnknown_Debug_083C4BD4); i++)
+    for (i = 0; i < ARRAY_COUNT(gNoharaDebugSlotMachineHitTableCoords); i++)
     {
         gSpecialVar_0x8004 = i;
         ConvertIntToDecimalStringN(gStringVar1, GetSlotMachineId(), STR_CONV_MODE_LEFT_ALIGN, 1);
-        Menu_PrintText(gStringVar1, gUnknown_Debug_083C4BD4[i][0], gUnknown_Debug_083C4BD4[i][1]);
+        Menu_PrintText(gStringVar1, gNoharaDebugSlotMachineHitTableCoords[i][0], gNoharaDebugSlotMachineHitTableCoords[i][1]);
     }
     gSpecialVar_0x8004 = 0;
-    gMenuCallback = debug_sub_8090278;
+    gMenuCallback = NoharaDebugMenu_WaitForAButton;
     return FALSE;
 }
 
-bool8 debug_sub_808F648(void)
+bool8 NoharaDebugMenu_TV_HandleSecretTypePrompt(void)
 {
     if (JOY_NEW(DPAD_LEFT))
     {
         Menu_EraseWindowRect(10, 0, 29, 13);
-        gDebug_03000726 ^= 1;
-        if (gDebug_03000726)
-            debug_sub_808F7B4();
+        sTVDataStatesDisplayed ^= 1;
+        if (sTVDataStatesDisplayed)
+            NoharaDebugMenu_TV_PrintDataStates();
         else
-            debug_sub_808F6BC();
+            NoharaDebugMenu_TV_PrintDataKinds();
         return FALSE;
     }
     else
@@ -338,7 +338,7 @@ bool8 debug_sub_808F648(void)
             case MENU_NOTHING_CHOSEN:
                 return FALSE;
             case 0:
-                debug_sub_808F518();
+                NoharaDebugMenu_TV_ActivateInactiveRecordMixShows();
                 // fallthrough
             case MENU_B_PRESSED:
             default:
@@ -348,7 +348,7 @@ bool8 debug_sub_808F648(void)
     }
 }
 
-void debug_sub_808F6BC(void)
+void NoharaDebugMenu_TV_PrintDataKinds(void)
 {
     u8 i;
 
@@ -377,7 +377,7 @@ void debug_sub_808F6BC(void)
     }
 }
 
-void debug_sub_808F7B4(void)
+void NoharaDebugMenu_TV_PrintDataStates(void)
 {
     u8 i;
 
@@ -406,7 +406,7 @@ void debug_sub_808F7B4(void)
     }
 }
 
-bool8 debug_sub_808F8AC(void)
+bool8 NoharaDebugMenu_TV_EnableBroadcasts(void)
 {
     FlagSet(FLAG_SYS_TV_START);
     FlagSet(FLAG_VISITED_MAUVILLE_CITY);
@@ -414,65 +414,65 @@ bool8 debug_sub_808F8AC(void)
     return TRUE;
 }
 
-void debug_sub_808F8CC(void)
+void NoharaDebugMenu_TV_OpenCreateShowMenu(void)
 {
-    gDebug_03000724 = 0;
-    Menu_PrintTextWithStdFrame(gUnknown_Debug_083C49CA);
+    sTVDataTypeIndex = 0;
+    Menu_PrintTextWithStdFrame(gText_NoharaDebug_TV_CreateShowPrompt);
     Menu_BlankWindowRect(13, 6, 26, 8);
-    Menu_PrintText(gUnknown_Debug_083C4ACC[0], 14, 7);
+    Menu_PrintText(gNoharaDebugTVShowKindNames[0], 14, 7);
     Menu_BlankWindowRect(22, 1, 24, 2);
     ConvertIntToDecimalStringN(gStringVar1, 0, STR_CONV_MODE_LEFT_ALIGN, 2);
     Menu_PrintText(gStringVar1, 23, 1);
-    gMenuCallback = debug_sub_808F93C;
+    gMenuCallback = NoharaDebugMenu_TV_HandleCreateShowInput;
 }
 
-bool8 debug_sub_808F93C(void)
+bool8 NoharaDebugMenu_TV_HandleCreateShowInput(void)
 {
     bool8 updateDisplay = FALSE;
     if (JOY_NEW(DPAD_UP))
     {
-        gDebug_03000725++;
-        if (gDebug_03000725 == LAST_TVSHOW_IDX)
-            gDebug_03000725 = 0;
+        sTVDataSlotIndex++;
+        if (sTVDataSlotIndex == LAST_TVSHOW_IDX)
+            sTVDataSlotIndex = 0;
         PlaySE(SE_SELECT);
         updateDisplay = TRUE;
     }
     if (JOY_NEW(DPAD_DOWN))
     {
-        if (gDebug_03000725 == 0)
-            gDebug_03000725 = LAST_TVSHOW_IDX;
-        gDebug_03000725--;
+        if (sTVDataSlotIndex == 0)
+            sTVDataSlotIndex = LAST_TVSHOW_IDX;
+        sTVDataSlotIndex--;
         PlaySE(SE_SELECT);
         updateDisplay = TRUE;
     }
     if (JOY_NEW(DPAD_RIGHT))
     {
-        gDebug_03000724++;
-        if (gDebug_03000724 == ARRAY_COUNT(gUnknown_Debug_083C4ABD))
-            gDebug_03000724 = 0;
+        sTVDataTypeIndex++;
+        if (sTVDataTypeIndex == ARRAY_COUNT(gNoharaDebugTVShowKinds))
+            sTVDataTypeIndex = 0;
         PlaySE(SE_SELECT);
         updateDisplay = TRUE;
     }
     if (JOY_NEW(DPAD_LEFT))
     {
-        if (gDebug_03000724 == 0)
-            gDebug_03000724 = ARRAY_COUNT(gUnknown_Debug_083C4ABD);
-        gDebug_03000724--;
+        if (sTVDataTypeIndex == 0)
+            sTVDataTypeIndex = ARRAY_COUNT(gNoharaDebugTVShowKinds);
+        sTVDataTypeIndex--;
         PlaySE(SE_SELECT);
         updateDisplay = TRUE;
     }
     if (updateDisplay)
     {
         Menu_BlankWindowRect(13, 6, 26, 8);
-        Menu_PrintText(gUnknown_Debug_083C4ACC[gDebug_03000724], 14, 7);
+        Menu_PrintText(gNoharaDebugTVShowKindNames[sTVDataTypeIndex], 14, 7);
         Menu_BlankWindowRect(22, 1, 24, 2);
-        ConvertIntToDecimalStringN(gStringVar1, gDebug_03000725, STR_CONV_MODE_LEFT_ALIGN, 2);
+        ConvertIntToDecimalStringN(gStringVar1, sTVDataSlotIndex, STR_CONV_MODE_LEFT_ALIGN, 2);
         Menu_PrintText(gStringVar1, 23, 1);
     }
     if (JOY_NEW(A_BUTTON))
     {
         PlaySE(SE_PIN);
-        debug_sub_808FA88(gDebug_03000725, gUnknown_Debug_083C4ABD[gDebug_03000724]);
+        NoharaDebugMenu_TV_CreateShow(sTVDataSlotIndex, gNoharaDebugTVShowKinds[sTVDataTypeIndex]);
     }
     if (JOY_NEW(B_BUTTON | START_BUTTON))
     {
@@ -483,52 +483,52 @@ bool8 debug_sub_808F93C(void)
     return FALSE;
 }
 
-void debug_sub_808FA88(u8 a0, u8 a1)
+void NoharaDebugMenu_TV_CreateShow(u8 slot, u8 showKind)
 {
     u8 i;
     u8 leadMonIndex = GetLeadMonIndex();
-    u8 channel;
+    u8 showGroup;
 
 // This is garbage.
-#define GF_ACCESS(x) ((struct x*)(&(gSaveBlock1.tvShows[a0])))
-#define TERU_ACCESS(x) show->x
-#define DECLARE_TERU_POINTER TVShow * show = gSaveBlock1.tvShows + a0
+#define TV_FIXTURE_AS_STRUCT(type) ((struct type*)(&(gSaveBlock1.tvShows[slot])))
+#define TV_FIXTURE_MEMBER(member) show->member
+#define DECLARE_TV_FIXTURE_POINTER TVShow * show = gSaveBlock1.tvShows + slot
 
-    gSaveBlock1.tvShows[a0].commonInit.kind = a1;
-    gSaveBlock1.tvShows[a0].commonInit.active = TRUE;
-    for (i = 0; i < ARRAY_COUNT(gSaveBlock1.tvShows[a0].commonInit.data); i++)
-        gSaveBlock1.tvShows[a0].commonInit.data[i] = 1;
+    gSaveBlock1.tvShows[slot].commonInit.kind = showKind;
+    gSaveBlock1.tvShows[slot].commonInit.active = TRUE;
+    for (i = 0; i < ARRAY_COUNT(gSaveBlock1.tvShows[slot].commonInit.data); i++)
+        gSaveBlock1.tvShows[slot].commonInit.data[i] = 1;
 
-    channel = GetTVGroupByShowId(a1);
-    switch (channel)
+    showGroup = GetTVGroupByShowId(showKind);
+    switch (showGroup)
     {
         case TVGROUP_NORMAL:
         case TVGROUP_OUTBREAK:
-            StorePlayerIdInNormalShow(&gSaveBlock1.tvShows[a0]);
+            StorePlayerIdInNormalShow(&gSaveBlock1.tvShows[slot]);
             break;
         case TVGROUP_RECORD_MIX:
-            StorePlayerIdInRecordMixShow(&gSaveBlock1.tvShows[a0]);
+            StorePlayerIdInRecordMixShow(&gSaveBlock1.tvShows[slot]);
             break;
     }
 
 #if (ENGLISH && REVISION == 0)
-    switch (a1)
+    switch (showKind)
     {
         case TVSHOW_FAN_CLUB_LETTER:
         case TVSHOW_RECENT_HAPPENINGS:
         {
-            GF_ACCESS(TVShowFanClubLetter)->species = SPECIES_BULBASAUR;
-            StringCopy(GF_ACCESS(TVShowFanClubLetter)->playerName, gSaveBlock2.playerName);
-            GF_ACCESS(TVShowFanClubLetter)->language = GAME_LANGUAGE;
+            TV_FIXTURE_AS_STRUCT(TVShowFanClubLetter)->species = SPECIES_BULBASAUR;
+            StringCopy(TV_FIXTURE_AS_STRUCT(TVShowFanClubLetter)->playerName, gSaveBlock2.playerName);
+            TV_FIXTURE_AS_STRUCT(TVShowFanClubLetter)->language = GAME_LANGUAGE;
             break;
         }
         case TVSHOW_PKMN_FAN_CLUB_OPINIONS:
         {
-            GF_ACCESS(TVShowFanclubOpinions)->species = SPECIES_BULBASAUR;
-            StringCopy(GF_ACCESS(TVShowFanclubOpinions)->playerName, gSaveBlock2.playerName);
-            GetMonData(&gPlayerParty[leadMonIndex], MON_DATA_NICKNAME, GF_ACCESS(TVShowFanclubOpinions)->nickname);
-            GF_ACCESS(TVShowFanclubOpinions)->language = GAME_LANGUAGE;
-            GF_ACCESS(TVShowFanclubOpinions)->pokemonNameLanguage = GetMonData(&gPlayerParty[leadMonIndex], MON_DATA_LANGUAGE);
+            TV_FIXTURE_AS_STRUCT(TVShowFanclubOpinions)->species = SPECIES_BULBASAUR;
+            StringCopy(TV_FIXTURE_AS_STRUCT(TVShowFanclubOpinions)->playerName, gSaveBlock2.playerName);
+            GetMonData(&gPlayerParty[leadMonIndex], MON_DATA_NICKNAME, TV_FIXTURE_AS_STRUCT(TVShowFanclubOpinions)->nickname);
+            TV_FIXTURE_AS_STRUCT(TVShowFanclubOpinions)->language = GAME_LANGUAGE;
+            TV_FIXTURE_AS_STRUCT(TVShowFanclubOpinions)->pokemonNameLanguage = GetMonData(&gPlayerParty[leadMonIndex], MON_DATA_LANGUAGE);
             break;
         }
         case TVSHOW_DUMMY:
@@ -537,74 +537,74 @@ void debug_sub_808FA88(u8 a0, u8 a1)
         }
         case TVSHOW_NAME_RATER_SHOW:
         {
-            GF_ACCESS(TVShowNameRaterShow)->species = GetMonData(&gPlayerParty[leadMonIndex], MON_DATA_SPECIES);
-            GF_ACCESS(TVShowNameRaterShow)->randomSpecies = SPECIES_BULBASAUR;
-            StringCopy(GF_ACCESS(TVShowNameRaterShow)->trainerName, gSaveBlock2.playerName);
-            GetMonData(&gPlayerParty[leadMonIndex], MON_DATA_NICKNAME, GF_ACCESS(TVShowNameRaterShow)->pokemonName);
-            GF_ACCESS(TVShowNameRaterShow)->language = GAME_LANGUAGE;
-            GF_ACCESS(TVShowNameRaterShow)->pokemonNameLanguage = GetMonData(&gPlayerParty[leadMonIndex], MON_DATA_LANGUAGE);
+            TV_FIXTURE_AS_STRUCT(TVShowNameRaterShow)->species = GetMonData(&gPlayerParty[leadMonIndex], MON_DATA_SPECIES);
+            TV_FIXTURE_AS_STRUCT(TVShowNameRaterShow)->randomSpecies = SPECIES_BULBASAUR;
+            StringCopy(TV_FIXTURE_AS_STRUCT(TVShowNameRaterShow)->trainerName, gSaveBlock2.playerName);
+            GetMonData(&gPlayerParty[leadMonIndex], MON_DATA_NICKNAME, TV_FIXTURE_AS_STRUCT(TVShowNameRaterShow)->pokemonName);
+            TV_FIXTURE_AS_STRUCT(TVShowNameRaterShow)->language = GAME_LANGUAGE;
+            TV_FIXTURE_AS_STRUCT(TVShowNameRaterShow)->pokemonNameLanguage = GetMonData(&gPlayerParty[leadMonIndex], MON_DATA_LANGUAGE);
             break;
         }
         case TVSHOW_BRAVO_TRAINER_POKEMON_PROFILE:
         {
-            GF_ACCESS(TVShowBravoTrainerPokemonProfiles)->species = SPECIES_BULBASAUR;
-            StringCopy(GF_ACCESS(TVShowBravoTrainerPokemonProfiles)->playerName, gSaveBlock2.playerName);
-            GetMonData(&gPlayerParty[leadMonIndex], MON_DATA_NICKNAME, GF_ACCESS(TVShowBravoTrainerPokemonProfiles)->pokemonNickname);
-            GF_ACCESS(TVShowBravoTrainerPokemonProfiles)->language = GAME_LANGUAGE;
-            GF_ACCESS(TVShowBravoTrainerPokemonProfiles)->pokemonNameLanguage = GetMonData(&gPlayerParty[leadMonIndex], MON_DATA_LANGUAGE);
+            TV_FIXTURE_AS_STRUCT(TVShowBravoTrainerPokemonProfiles)->species = SPECIES_BULBASAUR;
+            StringCopy(TV_FIXTURE_AS_STRUCT(TVShowBravoTrainerPokemonProfiles)->playerName, gSaveBlock2.playerName);
+            GetMonData(&gPlayerParty[leadMonIndex], MON_DATA_NICKNAME, TV_FIXTURE_AS_STRUCT(TVShowBravoTrainerPokemonProfiles)->pokemonNickname);
+            TV_FIXTURE_AS_STRUCT(TVShowBravoTrainerPokemonProfiles)->language = GAME_LANGUAGE;
+            TV_FIXTURE_AS_STRUCT(TVShowBravoTrainerPokemonProfiles)->pokemonNameLanguage = GetMonData(&gPlayerParty[leadMonIndex], MON_DATA_LANGUAGE);
             break;
         }
         case TVSHOW_BRAVO_TRAINER_BATTLE_TOWER_PROFILE:
         {
-            GF_ACCESS(TVShowBravoTrainerBattleTowerSpotlight)->species = SPECIES_BULBASAUR;
-            GF_ACCESS(TVShowBravoTrainerBattleTowerSpotlight)->defeatedSpecies = SPECIES_BULBASAUR;
-            StringCopy(GF_ACCESS(TVShowBravoTrainerBattleTowerSpotlight)->playerName, gSaveBlock2.playerName);
-            StringCopy(GF_ACCESS(TVShowBravoTrainerBattleTowerSpotlight)->opponentName, gSaveBlock2.playerName);
-            GF_ACCESS(TVShowBravoTrainerBattleTowerSpotlight)->playerLanguage = GAME_LANGUAGE;
+            TV_FIXTURE_AS_STRUCT(TVShowBravoTrainerBattleTowerSpotlight)->species = SPECIES_BULBASAUR;
+            TV_FIXTURE_AS_STRUCT(TVShowBravoTrainerBattleTowerSpotlight)->defeatedSpecies = SPECIES_BULBASAUR;
+            StringCopy(TV_FIXTURE_AS_STRUCT(TVShowBravoTrainerBattleTowerSpotlight)->playerName, gSaveBlock2.playerName);
+            StringCopy(TV_FIXTURE_AS_STRUCT(TVShowBravoTrainerBattleTowerSpotlight)->opponentName, gSaveBlock2.playerName);
+            TV_FIXTURE_AS_STRUCT(TVShowBravoTrainerBattleTowerSpotlight)->playerLanguage = GAME_LANGUAGE;
             break;
         }
         case TVSHOW_MASS_OUTBREAK:
         {
-            GF_ACCESS(TVShowMassOutbreak)->species = SPECIES_BULBASAUR;
-            GF_ACCESS(TVShowMassOutbreak)->daysBeforeOutbreak = 1;
+            TV_FIXTURE_AS_STRUCT(TVShowMassOutbreak)->species = SPECIES_BULBASAUR;
+            TV_FIXTURE_AS_STRUCT(TVShowMassOutbreak)->daysBeforeOutbreak = 1;
             break;
         }
         case TVSHOW_POKEMON_TODAY_CAUGHT:
         {
-            GF_ACCESS(TVShowPokemonToday)->species = SPECIES_BULBASAUR;
-            StringCopy(GF_ACCESS(TVShowPokemonToday)->playerName, gSaveBlock2.playerName);
-            GetMonData(&gPlayerParty[leadMonIndex], MON_DATA_NICKNAME, GF_ACCESS(TVShowPokemonToday)->nickname);
-            GF_ACCESS(TVShowPokemonToday)->language = GAME_LANGUAGE;
-            GF_ACCESS(TVShowPokemonToday)->language2 = GetMonData(&gPlayerParty[leadMonIndex], MON_DATA_LANGUAGE);
+            TV_FIXTURE_AS_STRUCT(TVShowPokemonToday)->species = SPECIES_BULBASAUR;
+            StringCopy(TV_FIXTURE_AS_STRUCT(TVShowPokemonToday)->playerName, gSaveBlock2.playerName);
+            GetMonData(&gPlayerParty[leadMonIndex], MON_DATA_NICKNAME, TV_FIXTURE_AS_STRUCT(TVShowPokemonToday)->nickname);
+            TV_FIXTURE_AS_STRUCT(TVShowPokemonToday)->language = GAME_LANGUAGE;
+            TV_FIXTURE_AS_STRUCT(TVShowPokemonToday)->language2 = GetMonData(&gPlayerParty[leadMonIndex], MON_DATA_LANGUAGE);
             break;
         }
         case TVSHOW_SMART_SHOPPER:
         {
-            StringCopy(GF_ACCESS(TVShowSmartShopper)->playerName, gSaveBlock2.playerName);
-            GF_ACCESS(TVShowSmartShopper)->language = GAME_LANGUAGE;
+            StringCopy(TV_FIXTURE_AS_STRUCT(TVShowSmartShopper)->playerName, gSaveBlock2.playerName);
+            TV_FIXTURE_AS_STRUCT(TVShowSmartShopper)->language = GAME_LANGUAGE;
             break;
         }
         case TVSHOW_POKEMON_TODAY_FAILED:
         {
-            GF_ACCESS(TVShowPokemonTodayFailed)->species = SPECIES_BULBASAUR;
-            GF_ACCESS(TVShowPokemonTodayFailed)->species2 = SPECIES_BULBASAUR;
-            StringCopy(GF_ACCESS(TVShowPokemonTodayFailed)->playerName, gSaveBlock2.playerName);
-            GF_ACCESS(TVShowPokemonTodayFailed)->language = GAME_LANGUAGE;
+            TV_FIXTURE_AS_STRUCT(TVShowPokemonTodayFailed)->species = SPECIES_BULBASAUR;
+            TV_FIXTURE_AS_STRUCT(TVShowPokemonTodayFailed)->species2 = SPECIES_BULBASAUR;
+            StringCopy(TV_FIXTURE_AS_STRUCT(TVShowPokemonTodayFailed)->playerName, gSaveBlock2.playerName);
+            TV_FIXTURE_AS_STRUCT(TVShowPokemonTodayFailed)->language = GAME_LANGUAGE;
             break;
         }
         case TVSHOW_FISHING_ADVICE:
         {
-            GF_ACCESS(TVShowPokemonAngler)->species = SPECIES_BULBASAUR;
-            StringCopy(GF_ACCESS(TVShowPokemonAngler)->playerName, gSaveBlock2.playerName);
-            GF_ACCESS(TVShowPokemonAngler)->language = GAME_LANGUAGE;
+            TV_FIXTURE_AS_STRUCT(TVShowPokemonAngler)->species = SPECIES_BULBASAUR;
+            StringCopy(TV_FIXTURE_AS_STRUCT(TVShowPokemonAngler)->playerName, gSaveBlock2.playerName);
+            TV_FIXTURE_AS_STRUCT(TVShowPokemonAngler)->language = GAME_LANGUAGE;
             break;
         }
         case TVSHOW_WORLD_OF_MASTERS:
         {
-            GF_ACCESS(TVShowWorldOfMasters)->caughtPoke = SPECIES_BULBASAUR;
-            GF_ACCESS(TVShowWorldOfMasters)->species = SPECIES_BULBASAUR;
-            StringCopy(GF_ACCESS(TVShowWorldOfMasters)->playerName, gSaveBlock2.playerName);
-            GF_ACCESS(TVShowWorldOfMasters)->language = GAME_LANGUAGE;
+            TV_FIXTURE_AS_STRUCT(TVShowWorldOfMasters)->caughtPoke = SPECIES_BULBASAUR;
+            TV_FIXTURE_AS_STRUCT(TVShowWorldOfMasters)->species = SPECIES_BULBASAUR;
+            StringCopy(TV_FIXTURE_AS_STRUCT(TVShowWorldOfMasters)->playerName, gSaveBlock2.playerName);
+            TV_FIXTURE_AS_STRUCT(TVShowWorldOfMasters)->language = GAME_LANGUAGE;
             break;
         }
     }
@@ -612,27 +612,27 @@ void debug_sub_808FA88(u8 a0, u8 a1)
 // Murakawa must have really hated working with GF code. He devised his own, less complicated
 // access method after US rev0. Also, this iteration of the code has his self inserts: TERUKUN,
 // TERU, and TERUDA. Who all love Wigglytuff.
-    switch (a1)
+    switch (showKind)
     {
         case TVSHOW_FAN_CLUB_LETTER:
         case TVSHOW_RECENT_HAPPENINGS:
         {
-            DECLARE_TERU_POINTER;
+            DECLARE_TV_FIXTURE_POINTER;
             
-            GF_ACCESS(TVShowFanClubLetter)->species = SPECIES_BULBASAUR; // Yet he didn't change Game Freak's lines.
-            StringCopy(GF_ACCESS(TVShowFanClubLetter)->playerName, gSaveBlock2.playerName);
-            TERU_ACCESS(fanclubLetter).language = GAME_LANGUAGE;
+            TV_FIXTURE_AS_STRUCT(TVShowFanClubLetter)->species = SPECIES_BULBASAUR; // Yet he didn't change Game Freak's lines.
+            StringCopy(TV_FIXTURE_AS_STRUCT(TVShowFanClubLetter)->playerName, gSaveBlock2.playerName);
+            TV_FIXTURE_MEMBER(fanclubLetter).language = GAME_LANGUAGE;
             break;
         }
         case TVSHOW_PKMN_FAN_CLUB_OPINIONS:
         {
-            DECLARE_TERU_POINTER;
+            DECLARE_TV_FIXTURE_POINTER;
             
-            GF_ACCESS(TVShowFanclubOpinions)->species = SPECIES_BULBASAUR;
-            StringCopy(GF_ACCESS(TVShowFanclubOpinions)->playerName, gSaveBlock2.playerName);
-            GetMonData(&gPlayerParty[leadMonIndex], MON_DATA_NICKNAME, GF_ACCESS(TVShowFanclubOpinions)->nickname);
-            TERU_ACCESS(fanclubOpinions).language = GAME_LANGUAGE;
-            TERU_ACCESS(fanclubOpinions).pokemonNameLanguage = GetMonData(&gPlayerParty[leadMonIndex], MON_DATA_LANGUAGE);
+            TV_FIXTURE_AS_STRUCT(TVShowFanclubOpinions)->species = SPECIES_BULBASAUR;
+            StringCopy(TV_FIXTURE_AS_STRUCT(TVShowFanclubOpinions)->playerName, gSaveBlock2.playerName);
+            GetMonData(&gPlayerParty[leadMonIndex], MON_DATA_NICKNAME, TV_FIXTURE_AS_STRUCT(TVShowFanclubOpinions)->nickname);
+            TV_FIXTURE_MEMBER(fanclubOpinions).language = GAME_LANGUAGE;
+            TV_FIXTURE_MEMBER(fanclubOpinions).pokemonNameLanguage = GetMonData(&gPlayerParty[leadMonIndex], MON_DATA_LANGUAGE);
             break;
         }
         case TVSHOW_DUMMY:
@@ -642,174 +642,174 @@ void debug_sub_808FA88(u8 a0, u8 a1)
         case TVSHOW_NAME_RATER_SHOW:
         {
             u16 species = GetMonData(&gPlayerParty[leadMonIndex], MON_DATA_SPECIES);
-            DECLARE_TERU_POINTER;
+            DECLARE_TV_FIXTURE_POINTER;
             
-            GF_ACCESS(TVShowNameRaterShow)->species = species;
-            GF_ACCESS(TVShowNameRaterShow)->randomSpecies = SPECIES_BULBASAUR;
-            StringCopy(GF_ACCESS(TVShowNameRaterShow)->trainerName, gSaveBlock2.playerName);
-            GetMonData(&gPlayerParty[leadMonIndex], MON_DATA_NICKNAME, GF_ACCESS(TVShowNameRaterShow)->pokemonName);
-            TERU_ACCESS(nameRaterShow).language = GAME_LANGUAGE;
-            TERU_ACCESS(nameRaterShow).pokemonNameLanguage = GetMonData(&gPlayerParty[leadMonIndex], MON_DATA_LANGUAGE);
+            TV_FIXTURE_AS_STRUCT(TVShowNameRaterShow)->species = species;
+            TV_FIXTURE_AS_STRUCT(TVShowNameRaterShow)->randomSpecies = SPECIES_BULBASAUR;
+            StringCopy(TV_FIXTURE_AS_STRUCT(TVShowNameRaterShow)->trainerName, gSaveBlock2.playerName);
+            GetMonData(&gPlayerParty[leadMonIndex], MON_DATA_NICKNAME, TV_FIXTURE_AS_STRUCT(TVShowNameRaterShow)->pokemonName);
+            TV_FIXTURE_MEMBER(nameRaterShow).language = GAME_LANGUAGE;
+            TV_FIXTURE_MEMBER(nameRaterShow).pokemonNameLanguage = GetMonData(&gPlayerParty[leadMonIndex], MON_DATA_LANGUAGE);
             break;
         }
         case TVSHOW_BRAVO_TRAINER_POKEMON_PROFILE:
         {
-            DECLARE_TERU_POINTER;
+            DECLARE_TV_FIXTURE_POINTER;
             
-            GF_ACCESS(TVShowBravoTrainerPokemonProfiles)->species = SPECIES_BULBASAUR;
-            StringCopy(GF_ACCESS(TVShowBravoTrainerPokemonProfiles)->playerName, gSaveBlock2.playerName);
-            GetMonData(&gPlayerParty[leadMonIndex], MON_DATA_NICKNAME, GF_ACCESS(TVShowBravoTrainerPokemonProfiles)->pokemonNickname);
-            TERU_ACCESS(bravoTrainer).language = GAME_LANGUAGE;
-            TERU_ACCESS(bravoTrainer).pokemonNameLanguage = GetMonData(&gPlayerParty[leadMonIndex], MON_DATA_LANGUAGE);
+            TV_FIXTURE_AS_STRUCT(TVShowBravoTrainerPokemonProfiles)->species = SPECIES_BULBASAUR;
+            StringCopy(TV_FIXTURE_AS_STRUCT(TVShowBravoTrainerPokemonProfiles)->playerName, gSaveBlock2.playerName);
+            GetMonData(&gPlayerParty[leadMonIndex], MON_DATA_NICKNAME, TV_FIXTURE_AS_STRUCT(TVShowBravoTrainerPokemonProfiles)->pokemonNickname);
+            TV_FIXTURE_MEMBER(bravoTrainer).language = GAME_LANGUAGE;
+            TV_FIXTURE_MEMBER(bravoTrainer).pokemonNameLanguage = GetMonData(&gPlayerParty[leadMonIndex], MON_DATA_LANGUAGE);
             break;
         }
         case TVSHOW_BRAVO_TRAINER_BATTLE_TOWER_PROFILE:
         {
-            DECLARE_TERU_POINTER;
+            DECLARE_TV_FIXTURE_POINTER;
             
-            GF_ACCESS(TVShowBravoTrainerBattleTowerSpotlight)->species = SPECIES_BULBASAUR;
-            GF_ACCESS(TVShowBravoTrainerBattleTowerSpotlight)->defeatedSpecies = SPECIES_BULBASAUR;
-            StringCopy(GF_ACCESS(TVShowBravoTrainerBattleTowerSpotlight)->playerName, gSaveBlock2.playerName);
-            StringCopy(GF_ACCESS(TVShowBravoTrainerBattleTowerSpotlight)->opponentName, gSaveBlock2.playerName);
-            TERU_ACCESS(bravoTrainerTower).playerLanguage = GAME_LANGUAGE;
+            TV_FIXTURE_AS_STRUCT(TVShowBravoTrainerBattleTowerSpotlight)->species = SPECIES_BULBASAUR;
+            TV_FIXTURE_AS_STRUCT(TVShowBravoTrainerBattleTowerSpotlight)->defeatedSpecies = SPECIES_BULBASAUR;
+            StringCopy(TV_FIXTURE_AS_STRUCT(TVShowBravoTrainerBattleTowerSpotlight)->playerName, gSaveBlock2.playerName);
+            StringCopy(TV_FIXTURE_AS_STRUCT(TVShowBravoTrainerBattleTowerSpotlight)->opponentName, gSaveBlock2.playerName);
+            TV_FIXTURE_MEMBER(bravoTrainerTower).playerLanguage = GAME_LANGUAGE;
             break;
         }
         case TVSHOW_MASS_OUTBREAK:
         {
-            GF_ACCESS(TVShowMassOutbreak)->species = SPECIES_BULBASAUR;
-            GF_ACCESS(TVShowMassOutbreak)->daysBeforeOutbreak = 1;
+            TV_FIXTURE_AS_STRUCT(TVShowMassOutbreak)->species = SPECIES_BULBASAUR;
+            TV_FIXTURE_AS_STRUCT(TVShowMassOutbreak)->daysBeforeOutbreak = 1;
             break;
         }
         case TVSHOW_POKEMON_TODAY_CAUGHT:
         {
-            DECLARE_TERU_POINTER;
-            u8 gUnknown_Debug_083C4C64[] = _("TERUKUN");
-            u8 gUnknown_Debug_083C4C6C[] = _("TERUTERUDA");
+            DECLARE_TV_FIXTURE_POINTER;
+            u8 fixturePlayerName[] = _("TERUKUN");
+            u8 fixtureMonNickname[] = _("TERUTERUDA");
 
-            TERU_ACCESS(pokemonToday).nBallsUsed = 255;
-            StringCopy(TERU_ACCESS(pokemonToday).playerName, gUnknown_Debug_083C4C64);
-            StringCopy(TERU_ACCESS(pokemonToday).nickname, gUnknown_Debug_083C4C6C);
-            TERU_ACCESS(pokemonToday).ball = ITEM_PREMIER_BALL;
-            TERU_ACCESS(pokemonToday).species = SPECIES_WIGGLYTUFF;
-            TERU_ACCESS(pokemonToday).language = GAME_LANGUAGE;
-            TERU_ACCESS(pokemonToday).language2 = GAME_LANGUAGE;
+            TV_FIXTURE_MEMBER(pokemonToday).nBallsUsed = 255;
+            StringCopy(TV_FIXTURE_MEMBER(pokemonToday).playerName, fixturePlayerName);
+            StringCopy(TV_FIXTURE_MEMBER(pokemonToday).nickname, fixtureMonNickname);
+            TV_FIXTURE_MEMBER(pokemonToday).ball = ITEM_PREMIER_BALL;
+            TV_FIXTURE_MEMBER(pokemonToday).species = SPECIES_WIGGLYTUFF;
+            TV_FIXTURE_MEMBER(pokemonToday).language = GAME_LANGUAGE;
+            TV_FIXTURE_MEMBER(pokemonToday).language2 = GAME_LANGUAGE;
             break;
         }
         case TVSHOW_SMART_SHOPPER:
         {
-            DECLARE_TERU_POINTER;
-            u8 gUnknown_Debug_083C4C64[] = _("TERUKUN");
-            int ii;
+            DECLARE_TV_FIXTURE_POINTER;
+            u8 fixturePlayerName[] = _("TERUKUN");
+            int itemIndex;
 
-            for (ii = 0; ii < SMARTSHOPPER_NUM_ITEMS; ii++)
-                TERU_ACCESS(smartshopperShow).itemAmounts[ii] = 254;
-            TERU_ACCESS(smartshopperShow).priceReduced = TRUE;
-            TERU_ACCESS(smartshopperShow).shopLocation = MAPSEC_ROUTE_125;
-            for (ii = 0; ii < SMARTSHOPPER_NUM_ITEMS; ii++)
-                TERU_ACCESS(smartshopperShow).itemIds[ii] = ITEM_ENERGY_POWDER;
-            StringCopy(TERU_ACCESS(smartshopperShow).playerName, gUnknown_Debug_083C4C64);
-            TERU_ACCESS(smartshopperShow).language = GAME_LANGUAGE;
+            for (itemIndex = 0; itemIndex < SMARTSHOPPER_NUM_ITEMS; itemIndex++)
+                TV_FIXTURE_MEMBER(smartshopperShow).itemAmounts[itemIndex] = 254;
+            TV_FIXTURE_MEMBER(smartshopperShow).priceReduced = TRUE;
+            TV_FIXTURE_MEMBER(smartshopperShow).shopLocation = MAPSEC_ROUTE_125;
+            for (itemIndex = 0; itemIndex < SMARTSHOPPER_NUM_ITEMS; itemIndex++)
+                TV_FIXTURE_MEMBER(smartshopperShow).itemIds[itemIndex] = ITEM_ENERGY_POWDER;
+            StringCopy(TV_FIXTURE_MEMBER(smartshopperShow).playerName, fixturePlayerName);
+            TV_FIXTURE_MEMBER(smartshopperShow).language = GAME_LANGUAGE;
             break;
         }
         case TVSHOW_POKEMON_TODAY_FAILED:
         {
-            DECLARE_TERU_POINTER;
-            u8 gUnknown_Debug_083C4C64[] = _("TERUKUN");
+            DECLARE_TV_FIXTURE_POINTER;
+            u8 fixturePlayerName[] = _("TERUKUN");
 
-            TERU_ACCESS(pokemonTodayFailed).species = SPECIES_WIGGLYTUFF;
-            TERU_ACCESS(pokemonTodayFailed).species2 = SPECIES_WIGGLYTUFF;
-            TERU_ACCESS(pokemonTodayFailed).location = MAPSEC_LAVARIDGE_TOWN;
-            TERU_ACCESS(pokemonTodayFailed).nBallsUsed = 0xff;
-            TERU_ACCESS(pokemonTodayFailed).outcome = 1;
-            StringCopy(TERU_ACCESS(pokemonTodayFailed).playerName, gUnknown_Debug_083C4C64);
-            TERU_ACCESS(pokemonTodayFailed).language = GAME_LANGUAGE;
+            TV_FIXTURE_MEMBER(pokemonTodayFailed).species = SPECIES_WIGGLYTUFF;
+            TV_FIXTURE_MEMBER(pokemonTodayFailed).species2 = SPECIES_WIGGLYTUFF;
+            TV_FIXTURE_MEMBER(pokemonTodayFailed).location = MAPSEC_LAVARIDGE_TOWN;
+            TV_FIXTURE_MEMBER(pokemonTodayFailed).nBallsUsed = 0xff;
+            TV_FIXTURE_MEMBER(pokemonTodayFailed).outcome = 1;
+            StringCopy(TV_FIXTURE_MEMBER(pokemonTodayFailed).playerName, fixturePlayerName);
+            TV_FIXTURE_MEMBER(pokemonTodayFailed).language = GAME_LANGUAGE;
             break;
         }
         case TVSHOW_FISHING_ADVICE:
         {
-            DECLARE_TERU_POINTER;
-            u8 gUnknown_Debug_083C4C64[] = _("TERUKUN");
+            DECLARE_TV_FIXTURE_POINTER;
+            u8 fixturePlayerName[] = _("TERUKUN");
 
-            TERU_ACCESS(pokemonAngler).nBites = 0xff;
-            TERU_ACCESS(pokemonAngler).nFails = 0;
-            TERU_ACCESS(pokemonAngler).species = SPECIES_WIGGLYTUFF;
-            StringCopy(TERU_ACCESS(pokemonAngler).playerName, gUnknown_Debug_083C4C64);
-            TERU_ACCESS(pokemonAngler).language = GAME_LANGUAGE;
+            TV_FIXTURE_MEMBER(pokemonAngler).nBites = 0xff;
+            TV_FIXTURE_MEMBER(pokemonAngler).nFails = 0;
+            TV_FIXTURE_MEMBER(pokemonAngler).species = SPECIES_WIGGLYTUFF;
+            StringCopy(TV_FIXTURE_MEMBER(pokemonAngler).playerName, fixturePlayerName);
+            TV_FIXTURE_MEMBER(pokemonAngler).language = GAME_LANGUAGE;
             break;
         }
         case TVSHOW_WORLD_OF_MASTERS:
         {
-            DECLARE_TERU_POINTER;
-            u8 gUnknown_Debug_083C4C64[] = _("TERUKUN");
+            DECLARE_TV_FIXTURE_POINTER;
+            u8 fixturePlayerName[] = _("TERUKUN");
 
-            TERU_ACCESS(worldOfMasters).numPokeCaught = 0xffff;
-            TERU_ACCESS(worldOfMasters).steps = 0xffff;
-            TERU_ACCESS(worldOfMasters).caughtPoke = SPECIES_WIGGLYTUFF;
-            TERU_ACCESS(worldOfMasters).species = SPECIES_WIGGLYTUFF;
-            TERU_ACCESS(worldOfMasters).location = MAPSEC_LAVARIDGE_TOWN;
-            StringCopy(TERU_ACCESS(worldOfMasters).playerName, gUnknown_Debug_083C4C64);
-            TERU_ACCESS(worldOfMasters).language = GAME_LANGUAGE;
+            TV_FIXTURE_MEMBER(worldOfMasters).numPokeCaught = 0xffff;
+            TV_FIXTURE_MEMBER(worldOfMasters).steps = 0xffff;
+            TV_FIXTURE_MEMBER(worldOfMasters).caughtPoke = SPECIES_WIGGLYTUFF;
+            TV_FIXTURE_MEMBER(worldOfMasters).species = SPECIES_WIGGLYTUFF;
+            TV_FIXTURE_MEMBER(worldOfMasters).location = MAPSEC_LAVARIDGE_TOWN;
+            StringCopy(TV_FIXTURE_MEMBER(worldOfMasters).playerName, fixturePlayerName);
+            TV_FIXTURE_MEMBER(worldOfMasters).language = GAME_LANGUAGE;
             break;
         }
     }
 #endif
 }
 
-bool8 debug_sub_808FEBC(void)
+bool8 NoharaDebugMenu_TV_ClearShowAndNewsData(void)
 {
     ClearTVShowData();
     CloseMenu();
     return TRUE;
 }
 
-void debug_sub_808FECC(void)
+void NoharaDebugMenu_TV_OpenCreateCommercialMenu(void)
 {
-    gDebug_03000724 = 0;
-    Menu_PrintTextWithStdFrame(gUnknown_Debug_083C49CA);
+    sTVDataTypeIndex = 0;
+    Menu_PrintTextWithStdFrame(gText_NoharaDebug_TV_CreateShowPrompt);
     Menu_BlankWindowRect(13, 6, 23, 8);
-    Menu_PrintText(gUnknown_Debug_083C4B24[0], 14, 7);
+    Menu_PrintText(gNoharaDebugPokeNewsKindNames[0], 14, 7);
     Menu_BlankWindowRect(22, 1, 24, 2);
     ConvertIntToDecimalStringN(gStringVar1, 0, STR_CONV_MODE_LEFT_ALIGN, 2);
     Menu_PrintText(gStringVar1, 23, 1);
-    gMenuCallback = debug_sub_808FF3C;
+    gMenuCallback = NoharaDebugMenu_TV_HandleCreateCommercialInput;
 }
 
-bool8 debug_sub_808FF3C(void)
+bool8 NoharaDebugMenu_TV_HandleCreateCommercialInput(void)
 {
     bool8 updateDisplay = FALSE;
 
     if (JOY_NEW(DPAD_UP))
     {
-        gDebug_03000725++;
-        if (gDebug_03000725 == POKE_NEWS_COUNT)
-            gDebug_03000725 = 0;
+        sTVDataSlotIndex++;
+        if (sTVDataSlotIndex == POKE_NEWS_COUNT)
+            sTVDataSlotIndex = 0;
         PlaySE(SE_SELECT);
         updateDisplay = TRUE;
     }
 
     if (JOY_NEW(DPAD_DOWN))
     {
-        if (gDebug_03000725 == 0)
-            gDebug_03000725 = POKE_NEWS_COUNT;
-        gDebug_03000725--;
+        if (sTVDataSlotIndex == 0)
+            sTVDataSlotIndex = POKE_NEWS_COUNT;
+        sTVDataSlotIndex--;
         PlaySE(SE_SELECT);
         updateDisplay = TRUE;
     }
 
     if (JOY_NEW(DPAD_RIGHT))
     {
-        gDebug_03000724++;
-        if (gDebug_03000724 == ARRAY_COUNT(gUnknown_Debug_083C4B20))
-            gDebug_03000724 = 0;
+        sTVDataTypeIndex++;
+        if (sTVDataTypeIndex == ARRAY_COUNT(gNoharaDebugPokeNewsKinds))
+            sTVDataTypeIndex = 0;
         PlaySE(SE_SELECT);
         updateDisplay = TRUE;
     }
 
     if (JOY_NEW(DPAD_LEFT))
     {
-        if (gDebug_03000724 == 0)
-            gDebug_03000724 = ARRAY_COUNT(gUnknown_Debug_083C4B20);
-        gDebug_03000724--;
+        if (sTVDataTypeIndex == 0)
+            sTVDataTypeIndex = ARRAY_COUNT(gNoharaDebugPokeNewsKinds);
+        sTVDataTypeIndex--;
         PlaySE(SE_SELECT);
         updateDisplay = TRUE;
     }
@@ -817,16 +817,16 @@ bool8 debug_sub_808FF3C(void)
     if (updateDisplay)
     {
         Menu_BlankWindowRect(13, 6, 23, 8);
-        Menu_PrintText(gUnknown_Debug_083C4B24[gDebug_03000724], 14, 7);
+        Menu_PrintText(gNoharaDebugPokeNewsKindNames[sTVDataTypeIndex], 14, 7);
         Menu_BlankWindowRect(22, 1, 24, 2);
-        ConvertIntToDecimalStringN(gStringVar1, gDebug_03000725, STR_CONV_MODE_LEFT_ALIGN, 2);
+        ConvertIntToDecimalStringN(gStringVar1, sTVDataSlotIndex, STR_CONV_MODE_LEFT_ALIGN, 2);
         Menu_PrintText(gStringVar1, 23, 1);
     }
 
     if (JOY_NEW(A_BUTTON))
     {
         PlaySE(SE_PIN);
-        debug_sub_8090080(gDebug_03000725, gUnknown_Debug_083C4B20[gDebug_03000724]);
+        NoharaDebugMenu_TV_CreateCommercial(sTVDataSlotIndex, gNoharaDebugPokeNewsKinds[sTVDataTypeIndex]);
     }
 
     if (JOY_NEW(B_BUTTON | START_BUTTON))
@@ -839,14 +839,14 @@ bool8 debug_sub_808FF3C(void)
     return FALSE;
 }
 
-void debug_sub_8090080(u8 a0, u8 a1)
+void NoharaDebugMenu_TV_CreateCommercial(u8 slot, u8 newsKind)
 {
-    gSaveBlock1.pokeNews[a0].kind = a1;
-    gSaveBlock1.pokeNews[a0].state = POKENEWS_STATE_UPCOMING;
-    gSaveBlock1.pokeNews[a0].dayCountdown = POKENEWS_COUNTDOWN;
+    gSaveBlock1.pokeNews[slot].kind = newsKind;
+    gSaveBlock1.pokeNews[slot].state = POKENEWS_STATE_UPCOMING;
+    gSaveBlock1.pokeNews[slot].dayCountdown = POKENEWS_COUNTDOWN;
 }
 
-bool8 debug_sub_80900AC(void)
+bool8 NoharaDebugMenu_TV_FillEmptySlots(void)
 {
     u8 i;
     u8 j;
@@ -856,9 +856,9 @@ bool8 debug_sub_80900AC(void)
     {
         if (gSaveBlock1.tvShows[i].common.kind == TVSHOW_OFF_AIR)
         {
-            if (j == ARRAY_COUNT(gUnknown_Debug_083C4ABD))
+            if (j == ARRAY_COUNT(gNoharaDebugTVShowKinds))
                 j = 0;
-            debug_sub_808FA88(i, gUnknown_Debug_083C4ABD[j]);
+            NoharaDebugMenu_TV_CreateShow(i, gNoharaDebugTVShowKinds[j]);
             gSaveBlock1.tvShows[i].common.active = FALSE;
             j++;
         }
@@ -869,9 +869,9 @@ bool8 debug_sub_80900AC(void)
     {
         if (gSaveBlock1.pokeNews[i].kind == POKENEWS_NONE)
         {
-            if (j == ARRAY_COUNT(gUnknown_Debug_083C4B20))
+            if (j == ARRAY_COUNT(gNoharaDebugPokeNewsKinds))
                 j = 0;
-            debug_sub_8090080(i, gUnknown_Debug_083C4B20[j]);
+            NoharaDebugMenu_TV_CreateCommercial(i, gNoharaDebugPokeNewsKinds[j]);
             j++;
         }
     }
@@ -883,65 +883,65 @@ bool8 debug_sub_80900AC(void)
 // TRN: These translations are probably wrong but it is really hard to tell with
 // the abbreviations. They are mosly based on observation
 // The first one is selected by default when there are no fans.
-const u8 gUnknown_Debug_083C4C77[] = DTR("1　スクル", "1 LASS/NONE"); // school (girl)
-const u8 gUnknown_Debug_083C4C7D[] = DTR("2　ミドル", "2 MIDDLE AGE MAN"); // middle
-const u8 gUnknown_Debug_083C4C83[] = DTR("3　オジヨ", "3 DAUGHTER"); // おしょう (daughter)
-const u8 gUnknown_Debug_083C4C89[] = DTR("4　ボーヤ", "4 YOUNG BOY"); // 坊や (boy)
-const u8 gUnknown_Debug_083C4C8F[] = DTR("5　ボーイ", "5 BOY"); // boy
-const u8 gUnknown_Debug_083C4C95[] = DTR("6　ヤング", "6 YOUNG MAN"); // young
-const u8 gUnknown_Debug_083C4C9B[] = DTR("7　ヲーカ", "7 MOM"); // お母さん? (probably typo)
-const u8 gUnknown_Debug_083C4CA1[] = DTR("8　オルド", "8 OLD LADY"); // old
+const u8 gText_NoharaDebug_Fan_Member1[] = DTR("1　スクル", "1 LASS/NONE"); // school (girl)
+const u8 gText_NoharaDebug_Fan_Member2[] = DTR("2　ミドル", "2 MIDDLE AGE MAN"); // middle
+const u8 gText_NoharaDebug_Fan_Member3[] = DTR("3　オジヨ", "3 DAUGHTER"); // おしょう (daughter)
+const u8 gText_NoharaDebug_Fan_Member4[] = DTR("4　ボーヤ", "4 YOUNG BOY"); // 坊や (boy)
+const u8 gText_NoharaDebug_Fan_Member5[] = DTR("5　ボーイ", "5 BOY"); // boy
+const u8 gText_NoharaDebug_Fan_Member6[] = DTR("6　ヤング", "6 YOUNG MAN"); // young
+const u8 gText_NoharaDebug_Fan_Member7[] = DTR("7　ヲーカ", "7 MOM"); // お母さん? (probably typo)
+const u8 gText_NoharaDebug_Fan_Member8[] = DTR("8　オルド", "8 OLD LADY"); // old
 
-const u8 *const gUnknown_Debug_083C4CA8[] = {
-    gUnknown_Debug_083C4C77,
-    gUnknown_Debug_083C4C7D,
-    gUnknown_Debug_083C4C83,
-    gUnknown_Debug_083C4C89,
-    gUnknown_Debug_083C4C8F,
-    gUnknown_Debug_083C4C95,
-    gUnknown_Debug_083C4C9B,
-    gUnknown_Debug_083C4CA1
+const u8 *const gNoharaDebugFanClubMemberNames[] = {
+    gText_NoharaDebug_Fan_Member1,
+    gText_NoharaDebug_Fan_Member2,
+    gText_NoharaDebug_Fan_Member3,
+    gText_NoharaDebug_Fan_Member4,
+    gText_NoharaDebug_Fan_Member5,
+    gText_NoharaDebug_Fan_Member6,
+    gText_NoharaDebug_Fan_Member7,
+    gText_NoharaDebug_Fan_Member8
 };
 
-const u8 gUnknown_Debug_083C4CC8[] = _("Start"); // Starts the "Oh! I've heard of you' script"
-const u8 gUnknown_Debug_083C4CCE[] = _("Increase"); // Increases popularity
-const u8 gUnknown_Debug_083C4CD7[] = _("Reduce"); // reduces popularity
-const u8 gUnknown_Debug_083C4CDE[] = _("Points");
-const u8 gUnknown_Debug_083C4CE5[] = _("Play time 6");
-const u8 gUnknown_Debug_083C4CF1[] = _("P ELITE FOUR");
-const u8 gUnknown_Debug_083C4CFE[] = _("P SECRET BASE");
-const u8 gUnknown_Debug_083C4D0C[] = _("P CONTEST");
-const u8 gUnknown_Debug_083C4D16[] = _("P BATTLE TOWER");
+const u8 gText_NoharaDebug_Fan_Start[] = _("Start"); // Starts the "Oh! I've heard of you' script"
+const u8 gText_NoharaDebug_Fan_Increase[] = _("Increase"); // Increases popularity
+const u8 gText_NoharaDebug_Fan_Reduce[] = _("Reduce"); // reduces popularity
+const u8 gText_NoharaDebug_Fan_Points[] = _("Points");
+const u8 gText_NoharaDebug_Fan_AddSixHours[] = _("Play time 6");
+const u8 gText_NoharaDebug_Fan_EliteFour[] = _("P ELITE FOUR");
+const u8 gText_NoharaDebug_Fan_SecretBase[] = _("P SECRET BASE");
+const u8 gText_NoharaDebug_Fan_Contest[] = _("P CONTEST");
+const u8 gText_NoharaDebug_Fan_BattleTower[] = _("P BATTLE TOWER");
 
-const struct MenuAction gUnknown_Debug_083C4D28[] = {
-    {gUnknown_Debug_083C4CC8, debug_sub_80901E4},
-    {gUnknown_Debug_083C4CCE, debug_sub_80901F8},
-    {gUnknown_Debug_083C4CD7, debug_sub_8090238},
-    {gUnknown_Debug_083C4CDE, debug_sub_809029C},
-    {gUnknown_Debug_083C4CE5, debug_sub_80902E4},
-    {gUnknown_Debug_083C4CF1, debug_sub_80902FC},
-    {gUnknown_Debug_083C4CFE, debug_sub_8090310},
-    {gUnknown_Debug_083C4D0C, debug_sub_8090324},
-    {gUnknown_Debug_083C4D16, debug_sub_8090338}
+const struct MenuAction gMenuActions_NoharaDebug_Fan[] = {
+    {gText_NoharaDebug_Fan_Start, NoharaDebugMenu_Fan_InitProgress},
+    {gText_NoharaDebug_Fan_Increase, NoharaDebugMenu_Fan_GainRandomFan},
+    {gText_NoharaDebug_Fan_Reduce, NoharaDebugMenu_Fan_LoseRandomFan},
+    {gText_NoharaDebug_Fan_Points, NoharaDebugMenu_Fan_ShowPoints},
+    {gText_NoharaDebug_Fan_AddSixHours, NoharaDebugMenu_Fan_AddSixHours},
+    {gText_NoharaDebug_Fan_EliteFour, NoharaDebugMenu_Fan_ApplyDrakeFanCounter},
+    {gText_NoharaDebug_Fan_SecretBase, NoharaDebugMenu_Fan_ApplySecretBaseFanCounter},
+    {gText_NoharaDebug_Fan_Contest, NoharaDebugMenu_Fan_ApplyContestFanCounter},
+    {gText_NoharaDebug_Fan_BattleTower, NoharaDebugMenu_Fan_ApplyBattleTowerFanCounter}
 };
 
 bool8 NoharaDebugMenu_Fan(void)
 {
     Menu_EraseScreen();
     Menu_DrawStdWindowFrame(0, 0, 11, 19);
-    PrintMenuActionTextsAtPos(1, 1, ARRAY_COUNT(gUnknown_Debug_083C4D28), gUnknown_Debug_083C4D28);
-    InitMenu(0, 1, 1, ARRAY_COUNT(gUnknown_Debug_083C4D28), 0, 10);
-    gMenuCallback = debug_sub_80901A4;
+    PrintMenuActionTextsAtPos(1, 1, ARRAY_COUNT(gMenuActions_NoharaDebug_Fan), gMenuActions_NoharaDebug_Fan);
+    InitMenu(0, 1, 1, ARRAY_COUNT(gMenuActions_NoharaDebug_Fan), 0, 10);
+    gMenuCallback = NoharaDebugMenu_Fan_HandleInput;
     return FALSE;
 }
 
-bool8 debug_sub_80901A4(void)
+bool8 NoharaDebugMenu_Fan_HandleInput(void)
 {
     s8 input = Menu_ProcessInput();
     switch (input)
     {
         default:
-            gMenuCallback = gUnknown_Debug_083C4D28[input].func;
+            gMenuCallback = gMenuActions_NoharaDebug_Fan[input].func;
             return FALSE;
         case MENU_NOTHING_CHOSEN:
             return FALSE;
@@ -951,7 +951,7 @@ bool8 debug_sub_80901A4(void)
     }
 }
 
-bool8 debug_sub_80901E4(void)
+bool8 NoharaDebugMenu_Fan_InitProgress(void)
 {
     ResetFanClub();
     UpdateTrainerFanClubGameClear();
@@ -959,23 +959,23 @@ bool8 debug_sub_80901E4(void)
     return TRUE;
 }
 
-bool8 debug_sub_80901F8(void)
+bool8 NoharaDebugMenu_Fan_GainRandomFan(void)
 {
-    u8 r0 = PlayerGainRandomTrainerFan();
-    Menu_PrintText(gUnknown_Debug_083C4CA8[gFanClubMemberIds_Gain[r0] - FANCLUB_MEMBER1], 14, 7);
-    gMenuCallback = debug_sub_8090278;
+    u8 fanTableIndex = PlayerGainRandomTrainerFan();
+    Menu_PrintText(gNoharaDebugFanClubMemberNames[gFanClubMemberIds_Gain[fanTableIndex] - FANCLUB_MEMBER1], 14, 7);
+    gMenuCallback = NoharaDebugMenu_WaitForAButton;
     return FALSE;
 }
 
-bool8 debug_sub_8090238(void)
+bool8 NoharaDebugMenu_Fan_LoseRandomFan(void)
 {
-    u8 r0 = PlayerLoseRandomTrainerFan();
-    Menu_PrintText(gUnknown_Debug_083C4CA8[gFanClubMemberIds_Lose[r0] - FANCLUB_MEMBER1], 14, 7);
-    gMenuCallback = debug_sub_8090278;
+    u8 fanTableIndex = PlayerLoseRandomTrainerFan();
+    Menu_PrintText(gNoharaDebugFanClubMemberNames[gFanClubMemberIds_Lose[fanTableIndex] - FANCLUB_MEMBER1], 14, 7);
+    gMenuCallback = NoharaDebugMenu_WaitForAButton;
     return FALSE;
 }
 
-bool8 debug_sub_8090278(void)
+bool8 NoharaDebugMenu_WaitForAButton(void)
 {
     if (JOY_NEW(A_BUTTON))
     {
@@ -986,43 +986,43 @@ bool8 debug_sub_8090278(void)
     return FALSE;
 }
 
-bool8 debug_sub_809029C(void)
+bool8 NoharaDebugMenu_Fan_ShowPoints(void)
 {
     ConvertIntToDecimalStringN(gStringVar1, gSaveBlock1.vars[VAR_FANCLUB_FAN_COUNTER - VARS_START] & FANCLUB_COUNTER, STR_CONV_MODE_LEFT_ALIGN, 2);
     Menu_PrintText(gStringVar1, 16, 7);
-    gMenuCallback = debug_sub_8090278;
+    gMenuCallback = NoharaDebugMenu_WaitForAButton;
     return FALSE;
 }
 
-bool8 debug_sub_80902E4(void)
+bool8 NoharaDebugMenu_Fan_AddSixHours(void)
 {
     gSaveBlock2.playTimeHours += 6;
     CloseMenu();
     return TRUE;
 }
 
-bool8 debug_sub_80902FC(void)
+bool8 NoharaDebugMenu_Fan_ApplyDrakeFanCounter(void)
 {
     TryGainNewFanFromCounter(FANCOUNTER_DEFEATED_DRAKE);
     CloseMenu();
     return TRUE;
 }
 
-bool8 debug_sub_8090310(void)
+bool8 NoharaDebugMenu_Fan_ApplySecretBaseFanCounter(void)
 {
     TryGainNewFanFromCounter(FANCOUNTER_BATTLED_AT_BASE);
     CloseMenu();
     return TRUE;
 }
 
-bool8 debug_sub_8090324(void)
+bool8 NoharaDebugMenu_Fan_ApplyContestFanCounter(void)
 {
     TryGainNewFanFromCounter(FANCOUNTER_FINISHED_CONTEST);
     CloseMenu();
     return TRUE;
 }
 
-bool8 debug_sub_8090338(void)
+bool8 NoharaDebugMenu_Fan_ApplyBattleTowerFanCounter(void)
 {
     TryGainNewFanFromCounter(FANCOUNTER_USED_BATTLE_TOWER);
     CloseMenu();
@@ -1052,7 +1052,7 @@ bool8 NoharaDebugMenu_SootopolisCity(void)
     return TRUE;
 }
 
-bool8 NoharaDebugMenu_Embark(void)
+bool8 NoharaDebugMenu_ShowMrBrineyAtHome(void)
 {
     FlagClear(FLAG_HIDE_BRINEYS_HOUSE_MR_BRINEY);
     VarSet(VAR_BRINEY_HOUSE_STATE, 1);
@@ -1060,14 +1060,14 @@ bool8 NoharaDebugMenu_Embark(void)
     return TRUE;
 }
 
-bool8 NoharaDebugMenu_Yes9999(void)
+bool8 NoharaDebugMenu_SetAshCount9999(void)
 {
     VarSet(VAR_ASH_GATHER_COUNT, 9999);
     CloseMenu();
     return TRUE;
 }
 
-bool8 NoharaDebugMenu_LegendsFlagOn(void)
+bool8 NoharaDebugMenu_OpenRegiDoors(void)
 {
     FlagSet(FLAG_REGI_DOORS_OPENED);
     CloseMenu();
