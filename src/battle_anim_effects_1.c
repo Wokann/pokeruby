@@ -3375,8 +3375,8 @@ static void AnimTrickBag(struct Sprite *sprite)
 {
     CMD_ARGS(initialY, waveOffset);
 
-    int a;
-    int b;
+    int adjustedWaveOffset;
+    int quotientInput;
 
     if (sprite->data[0] == 0)
     {
@@ -3387,13 +3387,13 @@ static void AnimTrickBag(struct Sprite *sprite)
         }
         else
         {
-            a = cmd->waveOffset - 32;
-            if (a < 0)
-                b = cmd->waveOffset + 0xDF;
+            adjustedWaveOffset = cmd->waveOffset - 32;
+            if (adjustedWaveOffset < 0)
+                quotientInput = cmd->waveOffset + 0xDF;
             else
-                b = a;
+                quotientInput = adjustedWaveOffset;
 
-            sprite->data[1] = a - ((b >> 8) << 8);
+            sprite->data[1] = adjustedWaveOffset - ((quotientInput >> 8) << 8);
             sprite->x = 70;
         }
 
@@ -5595,11 +5595,11 @@ static void AnimWavyMusicNotes_Step(struct Sprite *sprite)
 
 static void AnimFlyingMusicNotes(struct Sprite *sprite)
 {
-    int a;
+    int xOffset;
     if (GetBattlerSide(gBattleAnimAttacker) == B_SIDE_OPPONENT)
     {
-        a = gBattleAnimArgs[1];
-        *(u16*)&gBattleAnimArgs[1] = -a;
+        xOffset = gBattleAnimArgs[1];
+        *(u16*)&gBattleAnimArgs[1] = -xOffset;
     }
 
     sprite->x = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_X_2) + gBattleAnimArgs[1];
