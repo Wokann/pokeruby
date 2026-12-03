@@ -126,15 +126,15 @@ static void SetUpItemUseCallback(u8 taskId)
 
 #undef tBagExitCallbackHi
 #undef tBagExitCallbackLo
-void ItemMenu_ConfirmNormalFade(u8 var)
+void ItemMenu_ConfirmNormalFade(u8 taskId)
 {
-    SetUpItemUseCallback(var);
+    SetUpItemUseCallback(taskId);
     BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
 }
 
-void ItemMenu_ConfirmComplexFade(u8 var)
+void ItemMenu_ConfirmComplexFade(u8 taskId)
 {
-    SetUpItemUseCallback(var);
+    SetUpItemUseCallback(taskId);
     FadeScreen(FADE_TO_BLACK, 0);
 }
 
@@ -363,7 +363,7 @@ static void Task_CloseItemfinderMessage(u8 taskId)
 
 static bool8 ItemfinderCheckForHiddenItems(const struct MapEvents *events, u8 taskId)
 {
-    int distanceX, distanceY;
+    int itemX, itemY;
     u16 playerX, playerY;
     s16 newDistanceX, newDistanceY, i;
 
@@ -375,10 +375,10 @@ static bool8 ItemfinderCheckForHiddenItems(const struct MapEvents *events, u8 ta
         if ((events->bgEvents[i].kind == BG_EVENT_HIDDEN_ITEM) && !FlagGet(events->bgEvents[i].bgUnion.hiddenItem.hiddenItemId + FLAG_HIDDEN_ITEMS_START))
         {
             // do a distance lookup of each item so long as the index remains less than the objects on the current map.
-            distanceX = (u16)events->bgEvents[i].x + MAP_OFFSET;
-            newDistanceX = distanceX - playerX;
-            distanceY = (u16)events->bgEvents[i].y + MAP_OFFSET;
-            newDistanceY = distanceY - playerY;
+            itemX = (u16)events->bgEvents[i].x + MAP_OFFSET;
+            newDistanceX = itemX - playerX;
+            itemY = (u16)events->bgEvents[i].y + MAP_OFFSET;
+            newDistanceY = itemY - playerY;
 
             // is item in range?
             if ((u16)(newDistanceX + 7) < 15 && (newDistanceY >= -5) && (newDistanceY < 6))
@@ -654,13 +654,13 @@ void ItemUseOutOfBattle_CoinCase(u8 taskId)
     }
 }
 
-static void SSTicketWaitForAButtonPress(u8 taskId)
+static void Task_CloseBagSSTicketMessage(u8 taskId)
 {
     if (JOY_NEW(A_BUTTON))
         CloseItemMessage(taskId);
 }
 
-static void SSTicketWaitForAButtonPress2(u8 taskId)
+static void Task_CloseFieldSSTicketMessage(u8 taskId)
 {
     if (JOY_NEW(A_BUTTON))
         CleanUpOverworldMessage(taskId);
@@ -672,11 +672,11 @@ void ItemUseOutOfBattle_SSTicket(u8 taskId)
     if (gTasks[taskId].tUsingRegisteredKeyItem == 0)
     {
         Menu_EraseWindowRect(0, 13, 13, 20);
-        DisplayItemMessageOnField(taskId, sSSTidalBetaStrings[GetItemSecondaryId(gSpecialVar_ItemId)], SSTicketWaitForAButtonPress, 1);
+        DisplayItemMessageOnField(taskId, sSSTidalBetaStrings[GetItemSecondaryId(gSpecialVar_ItemId)], Task_CloseBagSSTicketMessage, 1);
     }
     else
     {
-        DisplayItemMessageOnField(taskId, sSSTidalBetaStrings[GetItemSecondaryId(gSpecialVar_ItemId)], SSTicketWaitForAButtonPress2, 0);
+        DisplayItemMessageOnField(taskId, sSSTidalBetaStrings[GetItemSecondaryId(gSpecialVar_ItemId)], Task_CloseFieldSSTicketMessage, 0);
     }
 }
 
@@ -841,7 +841,7 @@ void ItemUseOutOfBattle_Repel(u8 taskId)
     }
 }
 
-static void sub_80CA07C(void)
+static void PrepareFluteUseMessage(void)
 {
     RefreshCurrentBagItemSlot();
     CopyItemName(gSpecialVar_ItemId, gStringVar2);
@@ -862,7 +862,7 @@ void ItemUseOutOfBattle_BlackWhiteFlute(u8 taskId)
     {
         FlagSet(FLAG_SYS_ENC_UP_ITEM);
         FlagClear(FLAG_SYS_ENC_DOWN_ITEM);
-        sub_80CA07C();
+        PrepareFluteUseMessage();
         StringExpandPlaceholders(gStringVar4, gText_UsedVar2WildLured);
         gTasks[taskId].func = Task_UsedBlackWhiteFlute;
         gTasks[taskId].data[15] = 0;
@@ -871,7 +871,7 @@ void ItemUseOutOfBattle_BlackWhiteFlute(u8 taskId)
     {
         FlagSet(FLAG_SYS_ENC_DOWN_ITEM);
         FlagClear(FLAG_SYS_ENC_UP_ITEM);
-        sub_80CA07C();
+        PrepareFluteUseMessage();
         StringExpandPlaceholders(gStringVar4, gText_UsedVar2WildRepelled);
         gTasks[taskId].func = Task_UsedBlackWhiteFlute;
         gTasks[taskId].data[15] = 0;
@@ -967,7 +967,7 @@ void ItemUseInBattle_StatIncrease(u8 taskId)
     }
 }
 
-void sub_80CA394(u8 taskId)
+void Task_OpenBattleItemPartyMenuAfterFade(u8 taskId)
 {
     if (!gPaletteFade.active)
     {
@@ -979,7 +979,7 @@ void sub_80CA394(u8 taskId)
 
 static void ItemUseInBattle_ShowPartyMenu(u8 taskId)
 {
-    gTasks[taskId].func = sub_80CA394;
+    gTasks[taskId].func = Task_OpenBattleItemPartyMenuAfterFade;
     BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
 }
 
@@ -1001,7 +1001,7 @@ void ItemUseInBattle_PPRecovery(u8 taskId)
     ItemUseInBattle_ShowPartyMenu(taskId);
 }
 
-void unref_sub_80CA448(u8 var)
+void ItemUseInBattle_TryItemEffectOnFirstPartyMon(u8 taskId)
 {
     Menu_EraseWindowRect(0, 13, 13, 20);
 
@@ -1010,11 +1010,11 @@ void unref_sub_80CA448(u8 var)
         RemoveBagItem(gSpecialVar_ItemId, 1);
         GetMonNickname(&gPlayerParty[0], gStringVar1);
         StringExpandPlaceholders(gStringVar4, gText_PkmnSnappedOutOfConfusion);
-        DisplayItemMessageOnField(var, gStringVar4, CloseBagMenuForBattle, 1);
+        DisplayItemMessageOnField(taskId, gStringVar4, CloseBagMenuForBattle, 1);
     }
     else
     {
-        DisplayItemMessageOnField(var, gText_WontHaveEffect, CloseItemMessage, 1);
+        DisplayItemMessageOnField(taskId, gText_WontHaveEffect, CloseItemMessage, 1);
     }
 }
 
