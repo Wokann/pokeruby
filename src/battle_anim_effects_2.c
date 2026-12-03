@@ -1777,7 +1777,7 @@ void AnimTask_AirCutterProjectile(u8 taskId)
     s16 attackerX = 0;
     s16 targetX = 0;
     s16 targetY = 0;
-    s16 r4;
+    s16 axisDistance;
 
     if (IsContest())
     {
@@ -1817,22 +1817,22 @@ void AnimTask_AirCutterProjectile(u8 taskId)
     targetX = gTasks[taskId].data[11] = targetX + gBattleAnimArgs[0];
     targetY = gTasks[taskId].data[12] = targetY + gBattleAnimArgs[1];
     if (targetX >= attackerX)
-        r4 = targetX - attackerX;
+        axisDistance = targetX - attackerX;
     else
-        r4 = attackerX - targetX;
+        axisDistance = attackerX - targetX;
 
-    gTasks[taskId].data[5] = MathUtil_Mul16(r4, MathUtil_Inv16(gBattleAnimArgs[2] & ~1));
+    gTasks[taskId].data[5] = MathUtil_Mul16(axisDistance, MathUtil_Inv16(gBattleAnimArgs[2] & ~1));
     gTasks[taskId].data[6] = MathUtil_Mul16(gTasks[taskId].data[5], Q_8_8(0.5));
     gTasks[taskId].data[7] = gBattleAnimArgs[2];
     if (targetY >= attackerY)
     {
-        r4 = targetY - attackerY;
-        gTasks[taskId].data[8] = MathUtil_Mul16(r4, MathUtil_Inv16(gTasks[taskId].data[5])) & ~1;
+        axisDistance = targetY - attackerY;
+        gTasks[taskId].data[8] = MathUtil_Mul16(axisDistance, MathUtil_Inv16(gTasks[taskId].data[5])) & ~1;
     }
     else
     {
-        r4 = attackerY - targetY;
-        gTasks[taskId].data[8] = MathUtil_Mul16(r4, MathUtil_Inv16(gTasks[taskId].data[5])) | 1;
+        axisDistance = attackerY - targetY;
+        gTasks[taskId].data[8] = MathUtil_Mul16(axisDistance, MathUtil_Inv16(gTasks[taskId].data[5])) | 1;
     }
 
     gTasks[taskId].data[3] = gBattleAnimArgs[3];
@@ -3146,22 +3146,22 @@ void AnimTask_LoadMusicNotesPals(u8 taskId)
 {
     int i;
     u8 paletteNums[8];
-    const void *src;
-    void *dest;
-    void *what;
+    const void *compressedPaletteData;
+    void *decompressedPaletteData;
+    void *paletteData;
     paletteNums[0] = IndexOfSpritePaletteTag(ANIM_TAG_MUSIC_NOTES_2);
     for (i = 1; i < NUM_MUSIC_NOTE_PAL_TAGS; i++)
     {
         paletteNums[i] = AllocSpritePalette(ANIM_SPRITES_START - i);
     }
 
-    src = &gBattleAnimSpritePal_MusicNotes2;
-    dest = (IsContest()) ? gSharedMem + 0x18000 - 0x3800: gSharedMem + 0x18000;
-    LZDecompressWram(src, dest);
+    compressedPaletteData = &gBattleAnimSpritePal_MusicNotes2;
+    decompressedPaletteData = (IsContest()) ? gSharedMem + 0x18000 - 0x3800: gSharedMem + 0x18000;
+    LZDecompressWram(compressedPaletteData, decompressedPaletteData);
     for (i = 0; i < NUM_MUSIC_NOTE_PAL_TAGS; i++)
     {
-        what = ((IsContest()) ? gSharedMem + 0x14800 : gSharedMem + 0x18000) + (i << 5);
-        LoadPalette(what, (u16)(OBJ_PLTT_ID(paletteNums[i])), PLTT_SIZE_4BPP);
+        paletteData = ((IsContest()) ? gSharedMem + 0x14800 : gSharedMem + 0x18000) + (i << 5);
+        LoadPalette(paletteData, (u16)(OBJ_PLTT_ID(paletteNums[i])), PLTT_SIZE_4BPP);
     }
 
     DestroyAnimVisualTask(taskId);
@@ -3220,9 +3220,9 @@ static void AnimMagentaHeart(struct Sprite *sprite)
 void AnimTask_FakeOut(u8 taskId)
 {
     int win0v;
-    bool8 result = IsContest();
+    bool8 isContest = IsContest();
     u16 win0h = DISPLAY_WIDTH;
-    if (result)
+    if (isContest)
     {
         win0h = 0x98;
         win0v = 0;
@@ -3845,7 +3845,7 @@ static void AnimTask_UproarDistortion_Step(u8 taskId)
 
 static void AnimJaggedMusicNote(struct Sprite *sprite)
 {
-    int var1;
+    int scaledOffset;
     u8 battler = gBattleAnimArgs[0] == 0 ? gBattleAnimAttacker : gBattleAnimTarget;
 
     if (GetBattlerSide(battler) == B_SIDE_OPPONENT)
@@ -3859,15 +3859,15 @@ static void AnimJaggedMusicNote(struct Sprite *sprite)
     sprite->data[1] = (u16)sprite->x << 3;
     sprite->data[2] = (u16)sprite->y << 3;
 
-    var1 = gBattleAnimArgs[1] << 3;
-    if (var1 < 0)
-        var1 += 7;
-    sprite->data[3] = var1 >> 3;
+    scaledOffset = gBattleAnimArgs[1] << 3;
+    if (scaledOffset < 0)
+        scaledOffset += 7;
+    sprite->data[3] = scaledOffset >> 3;
 
-    var1 = gBattleAnimArgs[2] << 3;
-    if (var1 < 0)
-        var1 += 7;
-    sprite->data[4] = var1 >> 3;
+    scaledOffset = gBattleAnimArgs[2] << 3;
+    if (scaledOffset < 0)
+        scaledOffset += 7;
+    sprite->data[4] = scaledOffset >> 3;
 
     sprite->oam.tileNum += gBattleAnimArgs[3] * 16;
     sprite->callback = AnimJaggedMusicNote_Step;
@@ -3909,7 +3909,7 @@ static void AnimPerishSongMusicNote2(struct Sprite *sprite)
 static void AnimPerishSongMusicNote(struct Sprite *sprite)
 {
     int index;
-    int var2;
+    int angleMask;
 
     if (sprite->data[0] == 0)
     {
@@ -3926,10 +3926,10 @@ static void AnimPerishSongMusicNote(struct Sprite *sprite)
 
     sprite->data[1] = (sprite->data[0] + ((u16)sprite->data[0] >> 31)) / 2;
     index = ((sprite->data[0] * 3) + (u16)sprite->data[3]);
-    var2 = 0xFF;
+    angleMask = 0xFF;
     sprite->data[6] = (sprite->data[6] + 10) & 0xFF;
 
-    index &= var2;
+    index &= angleMask;
     sprite->x2 = Cos(index, 100);
 
     sprite->y2 = sprite->data[1] + Sin(index, 10) + Cos(sprite->data[6], 4);
@@ -3972,8 +3972,8 @@ static void AnimPerishSongMusicNote_Step2(struct Sprite *sprite)
 
     if (sprite->data[4] > 3)
     {
-        int var1 = sprite->data[2];
-        sprite->invisible = var1 - (((s32)(var1 + ((u32)var1 >> 31)) >> 1) << 1);
+        int verticalVelocity = sprite->data[2];
+        sprite->invisible = verticalVelocity - (((s32)(verticalVelocity + ((u32)verticalVelocity >> 31)) >> 1) << 1);
         DestroyAnimSprite(sprite);
     }
 
