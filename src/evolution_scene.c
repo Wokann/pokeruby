@@ -81,7 +81,7 @@ static void EvoDummyFunc(void);
 static void EvoDummyFunc2(void);
 static void VBlankCB_EvolutionScene(void);
 static void VBlankCB_TradeEvolutionScene(void);
-static void sub_81150D8(void);
+static void UpdateEvolutionMoveMenuCursor(void);
 
 // iwram common
 MainCallback gCB2_AfterEvolution;
@@ -520,8 +520,10 @@ static void CreateShedinja(u16 preEvoSpecies, struct Pokemon* mon)
 enum {
     EVOSTATE_FADE_IN,
     EVOSTATE_INTRO_MSG,
+    EVOSTATE_INTRO_CRY = 2,
     EVOSTATE_INTRO_SOUND = 3,
     EVOSTATE_START_MUSIC,
+    EVOSTATE_START_SPARKLE_SPIRAL = 5,
     EVOSTATE_SPARKLE_ARC = 6,
     EVOSTATE_CYCLE_MON_SPRITE,
     EVOSTATE_WAIT_CYCLE_MON_SPRITE,
@@ -533,6 +535,7 @@ enum {
     EVOSTATE_TRY_LEARN_MOVE,
     EVOSTATE_END,
     EVOSTATE_CANCEL,
+    EVOSTATE_CANCEL_CRY = 17,
     EVOSTATE_CANCEL_MSG = 18,
     EVOSTATE_LEARNED_MOVE,
     EVOSTATE_TRY_LEARN_ANOTHER_MOVE,
@@ -584,7 +587,7 @@ static void Task_EvolutionScene(u8 taskId)
             gTasks[taskId].tState++;
         }
         break;
-    case 2: // wait for string, play cry
+    case EVOSTATE_INTRO_CRY: // wait for string, play cry
         if (gWindowTemplate_Contest_MoveDescription.state == 0)
         {
             PlayCry_Normal(gTasks[taskId].tPreEvoSpecies, 0);
@@ -606,7 +609,7 @@ static void Task_EvolutionScene(u8 taskId)
             BeginNormalPaletteFade(0x1C, 4, 0, 16, RGB_BLACK);
         }
         break;
-    case 5: // after screen fade, preapre evo sparkles
+    case EVOSTATE_START_SPARKLE_SPIRAL: // after screen fade, preapre evo sparkles
         if (!gPaletteFade.active)
         {
             sEvoGraphicsTaskId = EvolutionSparkles_SpiralUpward(17);
@@ -726,7 +729,7 @@ static void Task_EvolutionScene(u8 taskId)
             gTasks[taskId].tState++;
         }
         break;
-    case 17: // play cry of the pokemon trying to evolve again, evolution has been stopped
+    case EVOSTATE_CANCEL_CRY: // play cry of the pokemon trying to evolve again, evolution has been stopped
         if (!gPaletteFade.active)
         {
             PlayCry_Normal(gTasks[taskId].tPreEvoSpecies, 0);
@@ -923,12 +926,14 @@ enum {
     T_EVOSTATE_INTRO_CRY,
     T_EVOSTATE_INTRO_SOUND,
     T_EVOSTATE_START_MUSIC,
+    T_EVOSTATE_START_SPARKLE_SPIRAL = 4,
     T_EVOSTATE_SPARKLE_ARC = 5,
     T_EVOSTATE_CYCLE_MON_SPRITE,
     T_EVOSTATE_WAIT_CYCLE_MON_SPRITE,
     T_EVOSTATE_SPARKLE_CIRCLE,
     T_EVOSTATE_SPARKLE_SPRAY,
     T_EVOSTATE_EVO_SOUND,
+    T_EVOSTATE_EVO_CRY = 11,
     T_EVOSTATE_SET_MON_EVOLVED = 12,
     T_EVOSTATE_TRY_LEARN_MOVE,
     T_EVOSTATE_END,
@@ -991,7 +996,7 @@ static void Task_TradeEvolutionScene(u8 taskId)
             BeginNormalPaletteFade(0x1C, 4, 0, 16, RGB_BLACK);
         }
         break;
-    case 4:
+    case T_EVOSTATE_START_SPARKLE_SPIRAL:
         if (!gPaletteFade.active)
         {
             REG_DISPCNT = DISPCNT_OBJ_ON | DISPCNT_BG0_ON | DISPCNT_BG1_ON | DISPCNT_OBJ_1D_MAP;
@@ -1040,7 +1045,7 @@ static void Task_TradeEvolutionScene(u8 taskId)
             gTasks[taskId].tState++;
         }
         break;
-    case 11:
+    case T_EVOSTATE_EVO_CRY:
         if (IsSEPlaying())
         {
             PlayCry_Normal(gTasks[taskId].tPostEvoSpecies, 0);
@@ -1177,7 +1182,7 @@ static void Task_TradeEvolutionScene(u8 taskId)
                 Text_InitWindow(&gTradeAnim->window, gText_YesNo, gTradeAnim->textWindowBaseTileNum + 128, 25, 9);
                 Text_PrintWindowToEnd(&gTradeAnim->window);
                 MenuCursor_Create814A5C0(0, TAG_NONE, 0xC, RGB(31, 12, 11), 0x20);
-                sub_81150D8();
+                UpdateEvolutionMoveMenuCursor();
                 gTasks[taskId].tLearnMoveState++;
                 sEvoCursorPos = 0;
             }
@@ -1188,14 +1193,14 @@ static void Task_TradeEvolutionScene(u8 taskId)
                 PlaySE(SE_SELECT);
                 EvoDummyFunc2();
                 sEvoCursorPos = 0;
-                sub_81150D8();
+                UpdateEvolutionMoveMenuCursor();
             }
             if (JOY_NEW(DPAD_DOWN) && sEvoCursorPos == 0)
             {
                 PlaySE(SE_SELECT);
                 EvoDummyFunc2();
                 sEvoCursorPos = 1;
-                sub_81150D8();
+                UpdateEvolutionMoveMenuCursor();
             }
             if (JOY_NEW(A_BUTTON))
             {
@@ -1339,7 +1344,7 @@ NOTE:
 */
 
 /*
-void unref_sub_8113B50(u8 *a, u8 *b)
+void EvoScene_UnusedPrototypeLayout(u8 *a, u8 *b)
 {
     //u8 *sp0 = a;
     //u8 *sp4 = b;
@@ -1546,21 +1551,21 @@ void unref_sub_8113B50(u8 *a, u8 *b)
                     }
                 }
                 //_08113F3E
-                sub_81141F0(spC, sp10, sp8);
+                EvoScene_UnusedPrototypeSetTransition(spC, sp10, sp8);
             }
             //_08113F54
 
             for (r6 = 0; r6 < sEvoInfo.unk44[sp8]; r6++)
             {
                 if (sEvoInfo.unkC4[sp8][r6] == 0 && sEvoInfo.unk8C4[sp8][r6] == 0)
-                    sub_811430C(r6, sp8);
+                    EvoScene_UnusedPrototypeCenterTransition(r6, sp8);
             }
         }
         //_08113F9E
         if (sEvoInfo.round1Points[sp8] == sEvoInfo.unk44[sp8])
         {
             for (r6 = 0; r6 < sEvoInfo.round1Points[sp8]; r6++)
-                sub_81141F0(r6, r6, sp8);
+                EvoScene_UnusedPrototypeSetTransition(r6, r6, sp8);
         }
         //_08113FCC
         if (sEvoInfo.round1Points[sp8] > sEvoInfo.unk44[sp8])
@@ -1605,7 +1610,7 @@ void unref_sub_8113B50(u8 *a, u8 *b)
                 if (sEvoInfo.unkC4[sp8][r6] != 0)
                 {
                     sEvoInfo.unkC4[sp8][r6] = 0;
-                    sub_81141F0(r6, r6, sp8);
+                    EvoScene_UnusedPrototypeSetTransition(r6, r6, sp8);
                 }
                 else
                 {
@@ -1623,7 +1628,7 @@ void unref_sub_8113B50(u8 *a, u8 *b)
 
                     sEvoInfo.unk20C4[sp8][r6] = sEvoInfo.unk28C4[sp8][r6] = r2_ + r2 / 2;
                     sEvoInfo.unk28C4[sp8][r6]++;
-                    sub_81141F0(r6, r6, sp8);
+                    EvoScene_UnusedPrototypeSetTransition(r6, r6, sp8);
                 }
             }
         }
@@ -1634,7 +1639,7 @@ void unref_sub_8113B50(u8 *a, u8 *b)
 }
 */
 NAKED
-void unref_sub_8113B50()
+void EvoScene_UnusedPrototypeLayout()
 {
     asm(".syntax unified\n\
     push {r4-r7,lr}\n\
@@ -2165,7 +2170,7 @@ _08113F3E:\n\
     ldr r0, [sp, 0xC]\n\
     ldr r1, [sp, 0x10]\n\
     ldr r2, [sp, 0x8]\n\
-    bl sub_81141F0\n\
+    bl EvoScene_UnusedPrototypeSetTransition\n\
     ldr r5, [sp, 0x34]\n\
     str r5, [sp, 0xC]\n\
     ldr r0, [sp, 0x18]\n\
@@ -2204,7 +2209,7 @@ _08113F6E:\n\
     bne _08113F94\n\
     adds r0, r6, 0\n\
     adds r1, r5, 0\n\
-    bl sub_811430C\n\
+    bl EvoScene_UnusedPrototypeCenterTransition\n\
 _08113F94:\n\
     adds r6, 0x1\n\
     ldr r2, _08114058 @ =gSharedMem + 0x14800\n\
@@ -2230,7 +2235,7 @@ _08113FBA:\n\
     adds r0, r6, 0\n\
     adds r1, r6, 0\n\
     ldr r2, [sp, 0x8]\n\
-    bl sub_81141F0\n\
+    bl EvoScene_UnusedPrototypeSetTransition\n\
     adds r6, 0x1\n\
     ldrb r5, [r4]\n\
     cmp r6, r5\n\
@@ -2439,7 +2444,7 @@ _0811411E:\n\
     adds r0, r6, 0\n\
     adds r1, r6, 0\n\
     ldr r2, [sp, 0x8]\n\
-    bl sub_81141F0\n\
+    bl EvoScene_UnusedPrototypeSetTransition\n\
     b _081141B4\n\
     .align 2, 0\n\
 _08114164: .4byte gSharedMem + 0x14800\n\
@@ -2473,7 +2478,7 @@ _08114184:\n\
     adds r0, r6, 0\n\
     adds r1, r6, 0\n\
     ldr r2, [sp, 0x8]\n\
-    bl sub_81141F0\n\
+    bl EvoScene_UnusedPrototypeSetTransition\n\
 _081141B4:\n\
     adds r6, 0x1\n\
     ldr r4, _081141E8 @ =gSharedMem + 0x14800\n\
@@ -2506,7 +2511,7 @@ _081141EC: .4byte gSharedMem + 0x14804\n\
         .syntax divided");
 }
 
-void sub_81141F0(s32 a, s32 b, s32 c)
+void EvoScene_UnusedPrototypeSetTransition(s32 a, s32 b, s32 c)
 {
     u32 r7;
 
@@ -2542,7 +2547,7 @@ void sub_81141F0(s32 a, s32 b, s32 c)
     sEvoInfo.unk84[c]++;
 }
 
-void sub_811430C(u32 a, u32 b)
+void EvoScene_UnusedPrototypeCenterTransition(u32 a, u32 b)
 {
     u8 r2 = sEvoInfo.unk28C4[b][a];
     u8 r3 = sEvoInfo.unk20C4[b][a];
@@ -2559,7 +2564,7 @@ void sub_811430C(u32 a, u32 b)
 }
 
 NAKED
-void unref_sub_81143CC()
+void EvoScene_UnusedPrototypeUpdate()
 {
     asm(".syntax unified\n\
             push {r4-r7,lr}\n\
@@ -2679,7 +2684,7 @@ _081144B8:\n\
     ldr r0, [sp]\n\
     str r2, [sp, 0xC]\n\
     str r3, [sp, 0x10]\n\
-    bl sub_8114DB4\n\
+    bl EvoScene_UnusedPrototypeSetTileNibble\n\
     ldrb r0, [r4]\n\
     ldr r2, [sp, 0xC]\n\
     ldr r3, [sp, 0x10]\n\
@@ -2749,7 +2754,7 @@ _08114548:\n\
     ldr r0, [sp]\n\
     str r2, [sp, 0xC]\n\
     str r3, [sp, 0x10]\n\
-    bl sub_8114DF0\n\
+    bl EvoScene_UnusedPrototypeClearTileNibble\n\
     ldrb r0, [r4]\n\
     subs r0, 0x1\n\
     strb r0, [r4]\n\
@@ -2813,7 +2818,7 @@ _081145C8:\n\
     ldr r0, [sp]\n\
     str r2, [sp, 0xC]\n\
     str r3, [sp, 0x10]\n\
-    bl sub_8114DB4\n\
+    bl EvoScene_UnusedPrototypeSetTileNibble\n\
     ldrb r0, [r4]\n\
     ldr r2, [sp, 0xC]\n\
     ldr r3, [sp, 0x10]\n\
@@ -2883,7 +2888,7 @@ _08114658:\n\
     ldr r0, [sp]\n\
     str r2, [sp, 0xC]\n\
     str r3, [sp, 0x10]\n\
-    bl sub_8114DF0\n\
+    bl EvoScene_UnusedPrototypeClearTileNibble\n\
     ldrb r0, [r4]\n\
     adds r0, 0x1\n\
     strb r0, [r4]\n\
@@ -2911,7 +2916,7 @@ _0811468C:\n\
     ldrb r1, [r0]\n\
     ldr r0, [sp]\n\
     str r3, [sp, 0x10]\n\
-    bl sub_8114E48\n\
+    bl EvoScene_UnusedPrototypeAnimateTileNibbles\n\
     lsls r0, 24\n\
     ldr r3, [sp, 0x10]\n\
     adds r2, r3, 0x1\n\
@@ -2941,7 +2946,7 @@ _081146C8:\n\
     ldrb r1, [r0]\n\
     ldr r0, [sp]\n\
     str r3, [sp, 0x10]\n\
-    bl sub_8114E48\n\
+    bl EvoScene_UnusedPrototypeAnimateTileNibbles\n\
     lsls r0, 24\n\
     ldr r3, [sp, 0x10]\n\
     adds r2, r3, 0x1\n\
@@ -2971,7 +2976,7 @@ _08114704:\n\
     ldrb r1, [r0]\n\
     ldr r0, [sp]\n\
     str r3, [sp, 0x10]\n\
-    bl sub_8114E48\n\
+    bl EvoScene_UnusedPrototypeAnimateTileNibbles\n\
     lsls r0, 24\n\
     ldr r3, [sp, 0x10]\n\
     adds r2, r3, 0x1\n\
@@ -3001,7 +3006,7 @@ _08114740:\n\
     ldrb r1, [r0]\n\
     ldr r0, [sp]\n\
     str r3, [sp, 0x10]\n\
-    bl sub_8114E48\n\
+    bl EvoScene_UnusedPrototypeAnimateTileNibbles\n\
     lsls r0, 24\n\
     ldr r3, [sp, 0x10]\n\
     adds r2, r3, 0x1\n\
@@ -3031,7 +3036,7 @@ _0811477C:\n\
     ldrb r1, [r4]\n\
     ldr r0, [sp]\n\
     str r3, [sp, 0x10]\n\
-    bl sub_8114DB4\n\
+    bl EvoScene_UnusedPrototypeSetTileNibble\n\
     ldr r2, _081147BC @ =0x000020c4\n\
     adds r0, r6, r2\n\
     adds r0, r5, r0\n\
@@ -3072,7 +3077,7 @@ _081147D0:\n\
     ldrb r1, [r4]\n\
     ldr r0, [sp]\n\
     str r3, [sp, 0x10]\n\
-    bl sub_8114DF0\n\
+    bl EvoScene_UnusedPrototypeClearTileNibble\n\
     ldr r1, _0811480C @ =0x000020c4\n\
     adds r0, r6, r1\n\
     adds r0, r5, r0\n\
@@ -3102,7 +3107,7 @@ _08114810:\n\
     ldrb r1, [r4]\n\
     ldr r0, [sp]\n\
     str r3, [sp, 0x10]\n\
-    bl sub_8114DB4\n\
+    bl EvoScene_UnusedPrototypeSetTileNibble\n\
     ldr r1, _08114854 @ =0x000020c4\n\
     adds r0, r6, r1\n\
     adds r0, r5, r0\n\
@@ -3137,7 +3142,7 @@ _08114858:\n\
     ldrb r1, [r4]\n\
     ldr r0, [sp]\n\
     str r3, [sp, 0x10]\n\
-    bl sub_8114DF0\n\
+    bl EvoScene_UnusedPrototypeClearTileNibble\n\
     ldr r1, _0811489C @ =0x000020c4\n\
     adds r0, r6, r1\n\
     adds r0, r5, r0\n\
@@ -3273,7 +3278,7 @@ _0811497E:\n\
     ldr r0, [sp]\n\
     str r2, [sp, 0xC]\n\
     str r3, [sp, 0x10]\n\
-    bl sub_8114DB4\n\
+    bl EvoScene_UnusedPrototypeSetTileNibble\n\
     ldrb r0, [r4]\n\
     ldr r2, [sp, 0xC]\n\
     ldr r3, [sp, 0x10]\n\
@@ -3340,7 +3345,7 @@ _08114A0C:\n\
     adds r1, r0, 0\n\
     ldr r0, [sp]\n\
     str r2, [sp, 0xC]\n\
-    bl sub_8114DF0\n\
+    bl EvoScene_UnusedPrototypeClearTileNibble\n\
     ldrb r0, [r4]\n\
     subs r0, 0x1\n\
     strb r0, [r4]\n\
@@ -3402,7 +3407,7 @@ _08114A86:\n\
     ldr r0, [sp]\n\
     str r2, [sp, 0xC]\n\
     str r3, [sp, 0x10]\n\
-    bl sub_8114DB4\n\
+    bl EvoScene_UnusedPrototypeSetTileNibble\n\
     ldrb r0, [r4]\n\
     ldr r2, [sp, 0xC]\n\
     ldr r3, [sp, 0x10]\n\
@@ -3469,7 +3474,7 @@ _08114B14:\n\
     adds r1, r0, 0\n\
     ldr r0, [sp]\n\
     str r2, [sp, 0xC]\n\
-    bl sub_8114DF0\n\
+    bl EvoScene_UnusedPrototypeClearTileNibble\n\
     ldrb r0, [r4]\n\
     adds r0, 0x1\n\
     strb r0, [r4]\n\
@@ -3495,7 +3500,7 @@ _08114B44:\n\
     adds r0, r4, r0\n\
     ldrb r1, [r0]\n\
     ldr r0, [sp]\n\
-    bl sub_8114E48\n\
+    bl EvoScene_UnusedPrototypeAnimateTileNibbles\n\
     lsls r0, 24\n\
     cmp r0, 0\n\
     bne _08114B64\n\
@@ -3521,7 +3526,7 @@ _08114B7C:\n\
     adds r0, r4, r0\n\
     ldrb r1, [r0]\n\
     ldr r0, [sp]\n\
-    bl sub_8114E48\n\
+    bl EvoScene_UnusedPrototypeAnimateTileNibbles\n\
     lsls r0, 24\n\
     cmp r0, 0\n\
     bne _08114B9C\n\
@@ -3547,7 +3552,7 @@ _08114BB4:\n\
     adds r0, r4, r0\n\
     ldrb r1, [r0]\n\
     ldr r0, [sp]\n\
-    bl sub_8114E48\n\
+    bl EvoScene_UnusedPrototypeAnimateTileNibbles\n\
     lsls r0, 24\n\
     cmp r0, 0\n\
     bne _08114BD4\n\
@@ -3573,7 +3578,7 @@ _08114BEC:\n\
     adds r0, r4, r0\n\
     ldrb r1, [r0]\n\
     ldr r0, [sp]\n\
-    bl sub_8114E48\n\
+    bl EvoScene_UnusedPrototypeAnimateTileNibbles\n\
     lsls r0, 24\n\
     cmp r0, 0\n\
     bne _08114C0C\n\
@@ -3599,7 +3604,7 @@ _08114C24:\n\
     adds r4, r5, r4\n\
     ldrb r1, [r4]\n\
     ldr r0, [sp]\n\
-    bl sub_8114DB4\n\
+    bl EvoScene_UnusedPrototypeSetTileNibble\n\
     ldr r2, _08114C60 @ =0x000028c4\n\
     adds r0, r6, r2\n\
     adds r0, r5, r0\n\
@@ -3638,7 +3643,7 @@ _08114C78:\n\
     adds r4, r5, r4\n\
     ldrb r1, [r4]\n\
     ldr r0, [sp]\n\
-    bl sub_8114DF0\n\
+    bl EvoScene_UnusedPrototypeClearTileNibble\n\
     ldr r1, _08114CB0 @ =0x000028c4\n\
     adds r0, r6, r1\n\
     adds r0, r5, r0\n\
@@ -3667,7 +3672,7 @@ _08114CB8:\n\
     adds r4, r5, r4\n\
     ldrb r1, [r4]\n\
     ldr r0, [sp]\n\
-    bl sub_8114DB4\n\
+    bl EvoScene_UnusedPrototypeSetTileNibble\n\
     ldr r1, _08114CF0 @ =0x000028c4\n\
     adds r0, r6, r1\n\
     adds r0, r5, r0\n\
@@ -3696,7 +3701,7 @@ _08114CF8:\n\
     adds r4, r5, r4\n\
     ldrb r1, [r4]\n\
     ldr r0, [sp]\n\
-    bl sub_8114DF0\n\
+    bl EvoScene_UnusedPrototypeClearTileNibble\n\
     ldr r1, _08114D34 @ =0x000028c4\n\
     adds r0, r6, r1\n\
     adds r0, r5, r0\n\
@@ -3783,7 +3788,7 @@ _08114DB0: .4byte gSharedMem + 0x14800\n\
         .syntax divided");
 }
 
-void sub_8114DB4(u32 a, u8 b)
+void EvoScene_UnusedPrototypeSetTileNibble(u32 a, u8 b)
 {
     u8 *r2 = sEvoInfo.unk40C4[a][b / 2];
 
@@ -3793,7 +3798,7 @@ void sub_8114DB4(u32 a, u8 b)
         *r2 |= 0x0F;
 }
 
-void sub_8114DF0(u32 a, u8 b)
+void EvoScene_UnusedPrototypeClearTileNibble(u32 a, u8 b)
 {
     u8 *r2 = sEvoInfo.unk40C4[a][b / 2];
     u8 *r1 = r2 + 0x6000;
@@ -3811,7 +3816,7 @@ void sub_8114DF0(u32 a, u8 b)
 }
 
 NAKED
-void sub_8114E48()
+void EvoScene_UnusedPrototypeAnimateTileNibbles()
 {
     asm(".syntax unified\n\
         push {r4-r7,lr}\n\
@@ -4070,7 +4075,7 @@ static void VBlankCB_TradeEvolutionScene(void)
     ScanlineEffect_InitHBlankDmaTransfer();
 }
 
-static void sub_81150D8(void)
+static void UpdateEvolutionMoveMenuCursor(void)
 {
     MenuCursor_SetPos814A880(200, 72 + (sEvoCursorPos * 16));
 }
