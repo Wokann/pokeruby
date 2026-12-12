@@ -27,7 +27,6 @@
 #include "ewram.h"
 #include "constants/songs.h"
 #include "constants/trainers.h"
-extern struct Window gWindowTemplate_Contest_MoveDescription;
 
 // this file's functions
 static void WallyHandleGetMonData(void);
@@ -253,7 +252,7 @@ static void CompleteOnBattlerSpriteCallbackDummy(void)
 
 static void CompleteOnInactiveTextPrinter(void)
 {
-    if (gWindowTemplate_Contest_MoveDescription.state == 0)
+    if (gSharedTextWindow.state == 0)
         WallyBufferExecCompleted();
 }
 
@@ -1183,7 +1182,7 @@ static void WallyHandlePrintString(void)
     if (*stringId == STRINGID_RETURNMON)
         DestroyMenuCursor();
     BufferStringBattle(*stringId);
-    Text_StartPrinter(&gWindowTemplate_Contest_MoveDescription, gDisplayedStringBattle, 0x90, 2, 15);
+    Text_StartPrinter(&gSharedTextWindow, gDisplayedStringBattle, 0x90, 2, 15);
     gBattlerControllerFuncs[gActiveBattler] = CompleteOnInactiveTextPrinter;
 }
 
@@ -1201,23 +1200,23 @@ static void WallyHandleChooseAction(void)
 
     gBattle_BG0_X = 0;
     gBattle_BG0_Y = DISPLAY_HEIGHT;
-    gWindowTemplate_Contest_MoveDescription.paletteNum = 0;
-    Text_FillWindowRectDefPalette(&gWindowTemplate_Contest_MoveDescription, 10, 2, 15, 27, 18);
-    Text_FillWindowRectDefPalette(&gWindowTemplate_Contest_MoveDescription, 10, 2, 35, 16, 36);
+    gSharedTextWindow.paletteNum = 0;
+    Text_FillWindowRectDefPalette(&gSharedTextWindow, 10, 2, 15, 27, 18);
+    Text_FillWindowRectDefPalette(&gSharedTextWindow, 10, 2, 35, 16, 36);
     gBattlerControllerFuncs[gActiveBattler] = WallyHandleActions;
-    Text_InitWindow(&gWindowTemplate_Contest_MoveDescription, gText_BattleMenu, 400, 18, 35);
-    Text_PrintWindowToEnd(&gWindowTemplate_Contest_MoveDescription);
+    Text_InitWindow(&gSharedTextWindow, gText_BattleMenu, 400, 18, 35);
+    Text_PrintWindowToEnd(&gSharedTextWindow);
     CreateOutlineCursor(0, 0xFFFF, 12, 0x2D9F, 0);
     for (i = 0; i < 4; i++)
         ActionSelectionDestroyCursorAtDummy(i);
     ActionSelectionCreateCursorAt(0, 0);
     BattleStringExpandPlaceholdersToDisplayedString(gText_WhatWillWallyDo);
 #ifdef ENGLISH
-    Text_InitWindow(&gWindowTemplate_Contest_MoveDescription, gDisplayedStringBattle, 440, 2, 35);
+    Text_InitWindow(&gSharedTextWindow, gDisplayedStringBattle, 440, 2, 35);
 #else
-    Text_InitWindow(&gWindowTemplate_Contest_MoveDescription, gDisplayedStringBattle, 444, 2, 35);
+    Text_InitWindow(&gSharedTextWindow, gDisplayedStringBattle, 444, 2, 35);
 #endif
-    Text_PrintWindowToEnd(&gWindowTemplate_Contest_MoveDescription);
+    Text_PrintWindowToEnd(&gSharedTextWindow);
 }
 
 static void WallyHandleYesNoBox(void)

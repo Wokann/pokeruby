@@ -16,8 +16,6 @@
 #include "ewram.h"
 #include "constants/trainers.h"
 
-extern struct Window gWindowTemplate_Contest_MoveDescription;
-
 
 // this file's functions
 static void CB2_ReshowBattleScreenAfterMenu(void);
@@ -50,7 +48,7 @@ static void CB2_ReshowBattleScreenAfterMenu(void)
         ScanlineEffect_Clear();
         Text_LoadWindowTemplate(&gBattleAndEvolutionWindowTemplate);
         ResetPaletteFade();
-        Text_InitWindowWithTemplate(&gWindowTemplate_Contest_MoveDescription, &gBattleAndEvolutionWindowTemplate);
+        Text_InitWindowWithTemplate(&gSharedTextWindow, &gBattleAndEvolutionWindowTemplate);
         gBattle_BG0_X = 0;
         gBattle_BG0_Y = 0;
         gBattle_BG1_X = 0;

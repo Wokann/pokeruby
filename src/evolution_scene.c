@@ -65,7 +65,6 @@ struct EvoInfo
 void ShowBattleYesNoMenu(void);
 void HideBattleYesNoMenu(void);
 
-extern struct Window gWindowTemplate_Contest_MoveDescription;
 extern u8 gBattleEnvironment;
 
 #define sEvoCursorPos        gBattleCommunication[1] // when learning a new move
@@ -194,7 +193,7 @@ void EvolutionScene(struct Pokemon* mon, u16 postEvoSpecies, bool8 canStopEvo, u
     gBattle_BG3_X = 256;
     gBattle_BG3_Y = 0;
 
-    Text_InitWindowWithTemplate(&gWindowTemplate_Contest_MoveDescription, &gBattleAndEvolutionWindowTemplate);
+    Text_InitWindowWithTemplate(&gSharedTextWindow, &gBattleAndEvolutionWindowTemplate);
     gBattleEnvironment = BATTLE_ENVIRONMENT_PLAIN;
 
     InitBattleBgsVideo();
@@ -302,7 +301,7 @@ static void CB2_EvolutionSceneLoadGraphics(void)
     gBattle_BG3_X = 256;
     gBattle_BG3_Y = 0;
 
-    Text_InitWindowWithTemplate(&gWindowTemplate_Contest_MoveDescription, &gBattleAndEvolutionWindowTemplate);
+    Text_InitWindowWithTemplate(&gSharedTextWindow, &gBattleAndEvolutionWindowTemplate);
     gBattleEnvironment = BATTLE_ENVIRONMENT_PLAIN;
 
     InitBattleBgsVideo();
@@ -466,7 +465,7 @@ static void CB2_EvolutionSceneUpdate(void)
 {
     AnimateSprites();
     BuildOamBuffer();
-    Text_UpdateWindowInBattle(&gWindowTemplate_Contest_MoveDescription);
+    Text_UpdateWindowInBattle(&gSharedTextWindow);
     UpdatePaletteFade();
     RunTasks();
 }
@@ -583,12 +582,12 @@ static void Task_EvolutionScene(u8 taskId)
         if (!gPaletteFade.active)
         {
             StringExpandPlaceholders(gStringVar4, gText_PkmnIsEvolving);
-            Text_StartPrinter(&gWindowTemplate_Contest_MoveDescription, gStringVar4, 144, 2, 15);
+            Text_StartPrinter(&gSharedTextWindow, gStringVar4, 144, 2, 15);
             gTasks[taskId].tState++;
         }
         break;
     case EVOSTATE_INTRO_CRY: // wait for string, play cry
-        if (gWindowTemplate_Contest_MoveDescription.state == 0)
+        if (gSharedTextWindow.state == 0)
         {
             PlayCry_Normal(gTasks[taskId].tPreEvoSpecies, 0);
             gTasks[taskId].tState++;
@@ -671,7 +670,7 @@ static void Task_EvolutionScene(u8 taskId)
         if (IsCryFinished() && !gPaletteFade.active)
         {
             StringExpandPlaceholders(gStringVar4, gText_CongratsPkmnEvolved);
-            Text_StartPrinter(&gWindowTemplate_Contest_MoveDescription, gStringVar4, 144, 2, 15);
+            Text_StartPrinter(&gSharedTextWindow, gStringVar4, 144, 2, 15);
             PlayBGM(MUS_EVOLVED);
             gTasks[taskId].tState++;
             SetMonData(mon, MON_DATA_SPECIES, (void*)(&gTasks[taskId].tPostEvoSpecies));
@@ -683,7 +682,7 @@ static void Task_EvolutionScene(u8 taskId)
         }
         break;
     case EVOSTATE_TRY_LEARN_MOVE: // check if it wants to learn a new move
-        if (gWindowTemplate_Contest_MoveDescription.state == 0)
+        if (gSharedTextWindow.state == 0)
         {
             var = MonTryLearningNewMove(mon, gTasks[taskId].tLearnsFirstMove);
             if (var != MOVE_NONE && !gTasks[taskId].tEvoWasStopped)
@@ -740,59 +739,59 @@ static void Task_EvolutionScene(u8 taskId)
         if (IsCryFinished())
         {
             StringExpandPlaceholders(gStringVar4, gText_PkmnStoppedEvolving);
-            Text_StartPrinter(&gWindowTemplate_Contest_MoveDescription, gStringVar4, 144, 2, 15);
+            Text_StartPrinter(&gSharedTextWindow, gStringVar4, 144, 2, 15);
             gTasks[taskId].tEvoWasStopped = TRUE;
             gTasks[taskId].tState = EVOSTATE_TRY_LEARN_MOVE;
         }
         break;
     case EVOSTATE_LEARNED_MOVE: // pokemon learned a new move, print string and play a fanfare
-        if (gWindowTemplate_Contest_MoveDescription.state == 0 && !IsSEPlaying())
+        if (gSharedTextWindow.state == 0 && !IsSEPlaying())
         {
             BufferMoveToLearnIntoBattleTextBuff2();
             PlayFanfare(MUS_LEVEL_UP);
             BattleStringExpandPlaceholdersToDisplayedString(gBattleStringsTable[STRINGID_PKMNLEARNEDMOVE - BATTLESTRINGS_TABLE_START]);
-            Text_StartPrinter(&gWindowTemplate_Contest_MoveDescription, gDisplayedStringBattle, 144, 2, 15);
+            Text_StartPrinter(&gSharedTextWindow, gDisplayedStringBattle, 144, 2, 15);
             gTasks[taskId].tLearnsFirstMove = 0x40; // re-used as a counter
             gTasks[taskId].tState++;
         }
         break;
     case EVOSTATE_TRY_LEARN_ANOTHER_MOVE: // wait a bit and check if can learn another move
-        if (gWindowTemplate_Contest_MoveDescription.state == 0 && !IsSEPlaying() && --gTasks[taskId].tLearnsFirstMove == 0)
+        if (gSharedTextWindow.state == 0 && !IsSEPlaying() && --gTasks[taskId].tLearnsFirstMove == 0)
             gTasks[taskId].tState = EVOSTATE_TRY_LEARN_MOVE;
         break;
     case EVOSTATE_REPLACE_MOVE: // try to learn a new move
         switch (gTasks[taskId].tLearnMoveState)
         {
         case MVSTATE_INTRO_MSG_1:
-            if (gWindowTemplate_Contest_MoveDescription.state == 0 && !IsSEPlaying())
+            if (gSharedTextWindow.state == 0 && !IsSEPlaying())
             {
                 BufferMoveToLearnIntoBattleTextBuff2();
                 BattleStringExpandPlaceholdersToDisplayedString(gBattleStringsTable[STRINGID_TRYTOLEARNMOVE1 - BATTLESTRINGS_TABLE_START]);
-                Text_StartPrinter(&gWindowTemplate_Contest_MoveDescription, gDisplayedStringBattle, 144, 2, 15);
+                Text_StartPrinter(&gSharedTextWindow, gDisplayedStringBattle, 144, 2, 15);
                 gTasks[taskId].tLearnMoveState++;
             }
             break;
         case MVSTATE_INTRO_MSG_2:
-            if (gWindowTemplate_Contest_MoveDescription.state == 0 && !IsSEPlaying())
+            if (gSharedTextWindow.state == 0 && !IsSEPlaying())
             {
                 BattleStringExpandPlaceholdersToDisplayedString(gBattleStringsTable[STRINGID_TRYTOLEARNMOVE2 - BATTLESTRINGS_TABLE_START]);
-                Text_StartPrinter(&gWindowTemplate_Contest_MoveDescription, gDisplayedStringBattle, 144, 2, 15);
+                Text_StartPrinter(&gSharedTextWindow, gDisplayedStringBattle, 144, 2, 15);
                 gTasks[taskId].tLearnMoveState++;
             }
             break;
         case MVSTATE_INTRO_MSG_3:
-            if (gWindowTemplate_Contest_MoveDescription.state != 0)
+            if (gSharedTextWindow.state != 0)
                 break;
             if (!IsSEPlaying())
             {
                 BattleStringExpandPlaceholdersToDisplayedString(gBattleStringsTable[STRINGID_TRYTOLEARNMOVE3 - BATTLESTRINGS_TABLE_START]);
-                Text_StartPrinter(&gWindowTemplate_Contest_MoveDescription, gDisplayedStringBattle, 144, 2, 15);
+                Text_StartPrinter(&gSharedTextWindow, gDisplayedStringBattle, 144, 2, 15);
                 gTasks[taskId].tLearnMoveYesState = MVSTATE_SHOW_MOVE_SELECT;
                 gTasks[taskId].tLearnMoveNoState = MVSTATE_ASK_CANCEL;
                 gTasks[taskId].tLearnMoveState++;
             }
         case MVSTATE_PRINT_YES_NO:
-            if (gWindowTemplate_Contest_MoveDescription.state == 0 && !IsSEPlaying())
+            if (gSharedTextWindow.state == 0 && !IsSEPlaying())
             {
                 ShowBattleYesNoMenu();
                 gTasks[taskId].tLearnMoveState++;
@@ -819,7 +818,7 @@ static void Task_EvolutionScene(u8 taskId)
             {
                 HideBattleYesNoMenu();
                 BattleStringExpandPlaceholdersToDisplayedString(gBattleStringsTable[STRINGID_EMPTYSTRING3 - BATTLESTRINGS_TABLE_START]);
-                Text_StartPrinter(&gWindowTemplate_Contest_MoveDescription, gDisplayedStringBattle, 144, 2, 15);
+                Text_StartPrinter(&gSharedTextWindow, gDisplayedStringBattle, 144, 2, 15);
                 PlaySE(SE_SELECT);
                 if (sEvoCursorPos != 0)
                     gTasks[taskId].tLearnMoveState = gTasks[taskId].tLearnMoveNoState;
@@ -834,7 +833,7 @@ static void Task_EvolutionScene(u8 taskId)
             {
                 HideBattleYesNoMenu();
                 BattleStringExpandPlaceholdersToDisplayedString(gBattleStringsTable[STRINGID_EMPTYSTRING3 - BATTLESTRINGS_TABLE_START]);
-                Text_StartPrinter(&gWindowTemplate_Contest_MoveDescription, gDisplayedStringBattle, 144, 2, 15);
+                Text_StartPrinter(&gSharedTextWindow, gDisplayedStringBattle, 144, 2, 15);
                 PlaySE(SE_SELECT);
                 gTasks[taskId].tLearnMoveState = gTasks[taskId].tLearnMoveNoState;
             }
@@ -860,7 +859,7 @@ static void Task_EvolutionScene(u8 taskId)
                     if (IsHMMove2(move))
                     {
                         BattleStringExpandPlaceholdersToDisplayedString(gBattleStringsTable[STRINGID_HMMOVESCANTBEFORGOTTEN - BATTLESTRINGS_TABLE_START]);
-                        Text_StartPrinter(&gWindowTemplate_Contest_MoveDescription,
+                        Text_StartPrinter(&gSharedTextWindow,
                             gDisplayedStringBattle,
                             144,
                             2,
@@ -873,7 +872,7 @@ static void Task_EvolutionScene(u8 taskId)
                         RemoveMonPPBonus(mon, var);
                         SetMonMoveSlot(mon, gMoveToLearn, var);
                         BattleStringExpandPlaceholdersToDisplayedString(gBattleStringsTable[STRINGID_123POOF - BATTLESTRINGS_TABLE_START]);
-                        Text_StartPrinter(&gWindowTemplate_Contest_MoveDescription,
+                        Text_StartPrinter(&gSharedTextWindow,
                             gDisplayedStringBattle,
                             144,
                             2,
@@ -884,35 +883,35 @@ static void Task_EvolutionScene(u8 taskId)
             }
             break;
         case MVSTATE_FORGET_MSG_2:
-            if (gWindowTemplate_Contest_MoveDescription.state == 0 && !IsSEPlaying())
+            if (gSharedTextWindow.state == 0 && !IsSEPlaying())
             {
                 BattleStringExpandPlaceholdersToDisplayedString(gBattleStringsTable[STRINGID_PKMNFORGOTMOVE - BATTLESTRINGS_TABLE_START]);
-                Text_StartPrinter(&gWindowTemplate_Contest_MoveDescription, gDisplayedStringBattle, 144, 2, 15);
+                Text_StartPrinter(&gSharedTextWindow, gDisplayedStringBattle, 144, 2, 15);
                 gTasks[taskId].tLearnMoveState++;
             }
             break;
         case MVSTATE_LEARNED_MOVE:
-            if (gWindowTemplate_Contest_MoveDescription.state == 0 && !IsSEPlaying())
+            if (gSharedTextWindow.state == 0 && !IsSEPlaying())
             {
                 BattleStringExpandPlaceholdersToDisplayedString(gBattleStringsTable[STRINGID_ANDELLIPSIS - BATTLESTRINGS_TABLE_START]);
-                Text_StartPrinter(&gWindowTemplate_Contest_MoveDescription, gDisplayedStringBattle, 144, 2, 15);
+                Text_StartPrinter(&gSharedTextWindow, gDisplayedStringBattle, 144, 2, 15);
                 gTasks[taskId].tState = EVOSTATE_LEARNED_MOVE;
             }
             break;
         case MVSTATE_ASK_CANCEL:
             BattleStringExpandPlaceholdersToDisplayedString(gBattleStringsTable[STRINGID_STOPLEARNINGMOVE - BATTLESTRINGS_TABLE_START]);
-            Text_StartPrinter(&gWindowTemplate_Contest_MoveDescription, gDisplayedStringBattle, 144, 2, 15);
+            Text_StartPrinter(&gSharedTextWindow, gDisplayedStringBattle, 144, 2, 15);
             gTasks[taskId].tLearnMoveYesState = MVSTATE_CANCEL;
             gTasks[taskId].tLearnMoveNoState = MVSTATE_INTRO_MSG_1;
             gTasks[taskId].tLearnMoveState = MVSTATE_PRINT_YES_NO;
             break;
         case MVSTATE_CANCEL:
             BattleStringExpandPlaceholdersToDisplayedString(gBattleStringsTable[STRINGID_DIDNOTLEARNMOVE - BATTLESTRINGS_TABLE_START]);
-            Text_StartPrinter(&gWindowTemplate_Contest_MoveDescription, gDisplayedStringBattle, 144, 2, 15);
+            Text_StartPrinter(&gSharedTextWindow, gDisplayedStringBattle, 144, 2, 15);
             gTasks[taskId].tState = EVOSTATE_TRY_LEARN_MOVE;
             break;
         case MVSTATE_RETRY_AFTER_HM:
-            if (gWindowTemplate_Contest_MoveDescription.state == 0 && !IsSEPlaying())
+            if (gSharedTextWindow.state == 0 && !IsSEPlaying())
                 gTasks[taskId].tLearnMoveState = MVSTATE_SHOW_MOVE_SELECT;
             break;
         }

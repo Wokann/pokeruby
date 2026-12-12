@@ -8,6 +8,7 @@
 #include "constants/species.h"
 #include "constants/trade.h"
 #include "party_menu.h"
+#include "text.h"
 #include "player_pc.h"
 #include "battle.h"
 #include "battle_interface.h"
@@ -128,7 +129,6 @@ extern u8 gMonMenuSelection;
 
 extern u16 gPartyMenuDescriptorStatus_Tilemap[];
 extern struct Coords8 const sPartyMenuMonTextTileCoords[12][PARTY_SIZE];
-extern struct Window gWindowTemplate_Contest_MoveDescription;
 
 extern const u8 gPartyMenuMisc_Gfx[];
 extern const u8 gPartyMenuMisc_Tilemap[];
@@ -328,8 +328,8 @@ bool8 InitPartyMenu(void)
         gMain.state++;
         break;
     case 8:
-        Text_InitWindowWithTemplate(&gWindowTemplate_Contest_MoveDescription, &gPartyMenuWindowTemplate);
-        MultistepInitWindowTileData(&gWindowTemplate_Contest_MoveDescription, 1);
+        Text_InitWindowWithTemplate(&gSharedTextWindow, &gPartyMenuWindowTemplate);
+        MultistepInitWindowTileData(&gSharedTextWindow, 1);
         gMain.state++;
         break;
     case 9:
@@ -1848,7 +1848,7 @@ void ClearPartyMenuMonText(u8 monIndex)
     u8 right = sPartyMenuMonTextWindowCoords[IsDoubleBattle()][monIndex].right;
     u8 bottom = sPartyMenuMonTextWindowCoords[IsDoubleBattle()][monIndex].bottom;
 
-    Text_EraseWindowRect(&gWindowTemplate_Contest_MoveDescription, left, top, right, bottom);
+    Text_EraseWindowRect(&gSharedTextWindow, left, top, right, bottom);
 
     CpuFastFill(0, OBJ_VRAM1 + monIndex * (32 * TILE_SIZE_4BPP), (32 * TILE_SIZE_4BPP));
 }
@@ -1860,7 +1860,7 @@ void ClearPartyMonDescriptorStatus(u8 monIndex)
     u8 right = sPartyMenuDescriptorStatusWindowCoords[IsDoubleBattle()][monIndex].right;
     u8 bottom = sPartyMenuDescriptorStatusWindowCoords[IsDoubleBattle()][monIndex].bottom;
 
-    Text_EraseWindowRect(&gWindowTemplate_Contest_MoveDescription, left, top, right, bottom);
+    Text_EraseWindowRect(&gSharedTextWindow, left, top, right, bottom);
 
     CpuFastFill(0, OBJ_VRAM1 + (24 * TILE_SIZE_4BPP) + monIndex * (32 * TILE_SIZE_4BPP), (8 * TILE_SIZE_4BPP));
 }

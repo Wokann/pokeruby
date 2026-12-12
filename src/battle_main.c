@@ -159,7 +159,7 @@ s8 gBattleEnvironment;
 COMMON_DATA void (*gBattleMainFunc)(void) = NULL;
 
 u32 gUnknown_03004284;
-struct Window gWindowTemplate_Contest_MoveDescription;
+struct Window gSharedTextWindow;
 struct Window gBattleWindowBg1;
 struct Window gBattleWindowBg2;
 
@@ -224,7 +224,7 @@ static void CB2_InitBattleInternal(void)
     gBattleEnvironment = BattleSetup_GetEnvironmentId();
 #endif
 
-    Text_InitWindowWithTemplate(&gWindowTemplate_Contest_MoveDescription, &gBattleAndEvolutionWindowTemplate);
+    Text_InitWindowWithTemplate(&gSharedTextWindow, &gBattleAndEvolutionWindowTemplate);
     Text_InitWindowWithTemplate(&gBattleWindowBg1, &gBattleWindowTemplateBg1);
     Text_InitWindowWithTemplate(&gBattleWindowBg2, &gBattleWindowTemplateBg2);
     InitBattleBgsVideo();
@@ -947,7 +947,7 @@ void BattleMainCB2(void)
     }
 #endif
 
-    Text_UpdateWindowInBattle(&gWindowTemplate_Contest_MoveDescription);
+    Text_UpdateWindowInBattle(&gSharedTextWindow);
     UpdatePaletteFade();
     RunTasks();
 }
@@ -1235,7 +1235,7 @@ void CB2_InitEndLinkBattle(void)
     gBattle_BG3_X = 0;
     gBattle_BG3_Y = 0;
 
-    Text_InitWindowWithTemplate(&gWindowTemplate_Contest_MoveDescription, &gBattleAndEvolutionWindowTemplate);
+    Text_InitWindowWithTemplate(&gSharedTextWindow, &gBattleAndEvolutionWindowTemplate);
     Text_InitWindowWithTemplate(&gBattleWindowBg1, &gBattleWindowTemplateBg1);
     Text_InitWindowWithTemplate(&gBattleWindowBg2, &gBattleWindowTemplateBg2);
     InitBattleBgsVideo();
@@ -2556,7 +2556,7 @@ void InitDebugFlyingMonSpriteOffsetEditor(void)
 	FreeAllSpritePalettes();
 	gReservedSpritePaletteCount = MAX_BATTLERS_COUNT;
 	gCurrentMove = 1;
-	Text_InitWindowWithTemplate(&gWindowTemplate_Contest_MoveDescription, &gBattleAndEvolutionWindowTemplate);
+	Text_InitWindowWithTemplate(&gSharedTextWindow, &gBattleAndEvolutionWindowTemplate);
 	DecompressPicFromTable_2(
 	  &gMonFrontPicTable[gCurrentMove],
 	  gMonFrontPicCoords[gCurrentMove].size,
@@ -2583,7 +2583,7 @@ void CB2_DebugFlyingMonSpriteOffsetEditor(void)
 {
 	AnimateSprites();
 	BuildOamBuffer();
-	Text_UpdateWindowInBattle(&gWindowTemplate_Contest_MoveDescription);
+	Text_UpdateWindowInBattle(&gSharedTextWindow);
 	UpdatePaletteFade();
 	RunTasks();
 	if (gMain.heldKeys == (SELECT_BUTTON | R_BUTTON))
@@ -2593,25 +2593,25 @@ void CB2_DebugFlyingMonSpriteOffsetEditor(void)
 void DrawDebugFlyingMonSpecies(void)
 {
     FillDebugBattleTextBuffer(0, 9);
-    Text_InitWindow(&gWindowTemplate_Contest_MoveDescription, gBattleTextBuff1, 144, 2, 35);
-    Text_PrintWindowToEnd(&gWindowTemplate_Contest_MoveDescription);
+    Text_InitWindow(&gSharedTextWindow, gBattleTextBuff1, 144, 2, 35);
+    Text_PrintWindowToEnd(&gSharedTextWindow);
     ConvertIntToDecimalStringN(gBattleTextBuff1, gCurrentMove, STR_CONV_MODE_LEADING_ZEROS, 3);
     gBattleTextBuff1[3] = CHAR_SPACE;
     gBattleTextBuff1[4] = B_BUFF_EOS;
     StringAppend(gBattleTextBuff1, gSpeciesNames[gCurrentMove]);
-    Text_InitWindow(&gWindowTemplate_Contest_MoveDescription, gBattleTextBuff1, 144, 2, 35);
-    Text_PrintWindowToEnd(&gWindowTemplate_Contest_MoveDescription);
+    Text_InitWindow(&gSharedTextWindow, gBattleTextBuff1, 144, 2, 35);
+    Text_PrintWindowToEnd(&gSharedTextWindow);
 }
 
 void DrawDebugFlyingMonSpriteOffset(u8 taskId)
 {
     FillDebugBattleTextBuffer(0, 7);
-    Text_InitWindow(&gWindowTemplate_Contest_MoveDescription, gBattleTextBuff1, 162, 2, 37);
-    Text_PrintWindowToEnd(&gWindowTemplate_Contest_MoveDescription);
+    Text_InitWindow(&gSharedTextWindow, gBattleTextBuff1, 162, 2, 37);
+    Text_PrintWindowToEnd(&gSharedTextWindow);
     StringCopy(gBattleTextBuff1, gText_DebugFlyingMonHeight);
     ConvertIntToDecimalStringN(gBattleTextBuff1 + 4, gDebugFlyingMonSpriteOffsets[gCurrentMove - 1], STR_CONV_MODE_LEADING_ZEROS, 3);
-    Text_InitWindow(&gWindowTemplate_Contest_MoveDescription, gBattleTextBuff1, 162, 2, 37);
-    Text_PrintWindowToEnd(&gWindowTemplate_Contest_MoveDescription);
+    Text_InitWindow(&gSharedTextWindow, gBattleTextBuff1, 162, 2, 37);
+    Text_PrintWindowToEnd(&gSharedTextWindow);
     gSprites[gTasks[taskId].data[1]].y2 = -gDebugFlyingMonSpriteOffsets[gCurrentMove - 1];
 }
 
@@ -2671,8 +2671,8 @@ void SetDebugFlyingMonEditorMenuState(u8 taskId, u8 returnToHeightEditor)
     {
         HandleBattleWindow(24, 28, 29, 33, 0);
         gTasks[taskId].data[0] = 2;
-        Text_InitWindow(&gWindowTemplate_Contest_MoveDescription, gText_DebugFlyingMonLoadSaveMenu, 656, 26, 29);
-        Text_PrintWindowToEnd(&gWindowTemplate_Contest_MoveDescription);
+        Text_InitWindow(&gSharedTextWindow, gText_DebugFlyingMonLoadSaveMenu, 656, 26, 29);
+        Text_PrintWindowToEnd(&gSharedTextWindow);
         gTasks[taskId].data[3] = 0;
         ShowDebugFlyingMonYesNoCursor(0);
     }
@@ -2681,25 +2681,25 @@ void SetDebugFlyingMonEditorMenuState(u8 taskId, u8 returnToHeightEditor)
 void ShowDebugFlyingMonFlashConfirmation(u8 taskId, u8 save)
 {
     FillDebugBattleTextBuffer(0, 9);
-    Text_InitWindow(&gWindowTemplate_Contest_MoveDescription, gBattleTextBuff1, 144, 2, 35);
-    Text_PrintWindowToEnd(&gWindowTemplate_Contest_MoveDescription);
+    Text_InitWindow(&gSharedTextWindow, gBattleTextBuff1, 144, 2, 35);
+    Text_PrintWindowToEnd(&gSharedTextWindow);
     FillDebugBattleTextBuffer(0, 7);
-    Text_InitWindow(&gWindowTemplate_Contest_MoveDescription, gBattleTextBuff1, 162, 2, 37);
-    Text_PrintWindowToEnd(&gWindowTemplate_Contest_MoveDescription);
+    Text_InitWindow(&gSharedTextWindow, gBattleTextBuff1, 162, 2, 37);
+    Text_PrintWindowToEnd(&gSharedTextWindow);
     HandleBattleWindow(24, 28, 29, 33, 0);
     if (save != 0)
     {
         gTasks[taskId].data[0] = 4;
-        Text_InitWindow(&gWindowTemplate_Contest_MoveDescription, gText_DebugFlyingMonSaveConfirm, 144, 2, 35);
+        Text_InitWindow(&gSharedTextWindow, gText_DebugFlyingMonSaveConfirm, 144, 2, 35);
     }
     else
     {
         gTasks[taskId].data[0] = 3;
-        Text_InitWindow(&gWindowTemplate_Contest_MoveDescription, gText_DebugFlyingMonLoadConfirm, 144, 2, 35);
+        Text_InitWindow(&gSharedTextWindow, gText_DebugFlyingMonLoadConfirm, 144, 2, 35);
     }
-    Text_PrintWindowToEnd(&gWindowTemplate_Contest_MoveDescription);
-    Text_InitWindow(&gWindowTemplate_Contest_MoveDescription, gText_BattleYesNoChoice, 656, 26, 29);
-    Text_PrintWindowToEnd(&gWindowTemplate_Contest_MoveDescription);
+    Text_PrintWindowToEnd(&gSharedTextWindow);
+    Text_InitWindow(&gSharedTextWindow, gText_BattleYesNoChoice, 656, 26, 29);
+    Text_PrintWindowToEnd(&gSharedTextWindow);
     gTasks[taskId].data[3] = 1;
     ShowDebugFlyingMonYesNoCursor(1);
 }
@@ -2711,8 +2711,8 @@ void Task_DebugFlyingMonSpriteOffsetEditor(u8 taskId)
     case 0:
         DrawDebugFlyingMonSpecies();
         DrawDebugFlyingMonSpriteOffset(taskId);
-        Text_InitWindow(&gWindowTemplate_Contest_MoveDescription, gText_DebugFlyingMonEditorMenu, 400, 19, 35);
-        Text_PrintWindowToEnd(&gWindowTemplate_Contest_MoveDescription);
+        Text_InitWindow(&gSharedTextWindow, gText_DebugFlyingMonEditorMenu, 400, 19, 35);
+        Text_PrintWindowToEnd(&gSharedTextWindow);
         gTasks[taskId].data[0]++;
         ActionSelectionCreateCursorAt(gTasks[taskId].data[2], 0);
         break;

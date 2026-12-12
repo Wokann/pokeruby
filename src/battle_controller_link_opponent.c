@@ -22,8 +22,6 @@
 #include "util.h"
 #include "ewram.h"
 
-extern struct Window gWindowTemplate_Contest_MoveDescription;
-
 static void TryShinyAnimAfterMonAnim(void);
 static void SwitchIn_TryShinyAnim(void);
 static void FreeMonSpriteAfterSwitchOutAnim(void);
@@ -368,7 +366,7 @@ static void FreeMonSpriteAfterSwitchOutAnim(void)
 
 static void CompleteOnInactiveTextPrinter(void)
 {
-    if (gWindowTemplate_Contest_MoveDescription.state == 0)
+    if (gSharedTextWindow.state == 0)
         LinkOpponentBufferExecCompleted();
 }
 
@@ -1357,7 +1355,7 @@ static void LinkOpponentHandlePrintString(void)
     gBattle_BG0_Y = 0;
     stringId = (u16 *)(&gBattleBufferA[gActiveBattler][2]);
     BufferStringBattle(*stringId);
-    Text_StartPrinter(&gWindowTemplate_Contest_MoveDescription, gDisplayedStringBattle, 144, 2, 15);
+    Text_StartPrinter(&gSharedTextWindow, gDisplayedStringBattle, 144, 2, 15);
     gBattlerControllerFuncs[gActiveBattler] = CompleteOnInactiveTextPrinter;
 }
 

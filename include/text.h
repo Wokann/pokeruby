@@ -63,6 +63,8 @@ struct Window
  /*0x2C*/ const struct WindowTemplate *template;
 };
 
+extern struct Window gSharedTextWindow;
+
 extern vu16 *const gBGControlRegs[];
 extern vu16 *const gBGHOffsetRegs[];
 extern vu16 *const gBGVOffsetRegs[];

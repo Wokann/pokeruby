@@ -37,11 +37,7 @@
 #define PLAYER_ACTION_PROMPT_TILE_OFFSET 444
 #endif
 
-extern struct Window gWindowTemplate_Contest_MoveDescription;
-
 extern u32 gOamMatrixAllocBitmap;
-
-extern struct Window gWindowTemplate_Contest_MoveDescription;
 
 static void PlayerHandleGetMonData(void);
 static void PlayerHandleSetMonData(void);
@@ -618,9 +614,9 @@ static void HandleInputChooseMove(void)
                 gMultiUsePlayerCursor = gMoveSelectionCursor[gActiveBattler] + 1;
 
             MoveSelectionCreateCursorAt(gMultiUsePlayerCursor, 27);
-            Text_FillWindowRect(&gWindowTemplate_Contest_MoveDescription, 0x1016, 0x17, 0x37, 0x1C, 0x3A);
-            Text_InitWindow(&gWindowTemplate_Contest_MoveDescription, gText_BattleSwitchWhich, 0x290, 0x17, 0x37);
-            Text_PrintWindowToEnd(&gWindowTemplate_Contest_MoveDescription);
+            Text_FillWindowRect(&gSharedTextWindow, 0x1016, 0x17, 0x37, 0x1C, 0x3A);
+            Text_InitWindow(&gSharedTextWindow, gText_BattleSwitchWhich, 0x290, 0x17, 0x37);
+            Text_PrintWindowToEnd(&gSharedTextWindow);
             gBattlerControllerFuncs[gActiveBattler] = HandleMoveSwitching;
         }
     }
@@ -630,34 +626,34 @@ static void HandleInputChooseMove(void)
         const u8 *moveName;
         s32 i;
 
-        Text_FillWindowRect(&gWindowTemplate_Contest_MoveDescription, 0x1016, 1, 0x37, 16, 0x3A);
+        Text_FillWindowRect(&gSharedTextWindow, 0x1016, 1, 0x37, 16, 0x3A);
         moveName = gMoveNames[GetMonData(&gPlayerParty[gBattlerPartyIndexes[gActiveBattler]], MON_DATA_MOVE1)];
-        Text_InitWindowAndPrintText(&gWindowTemplate_Contest_MoveDescription, moveName, 0x100, 2, 0x37);
+        Text_InitWindowAndPrintText(&gSharedTextWindow, moveName, 0x100, 2, 0x37);
         ConvertIntToDecimalStringN(
             gDisplayedStringBattle,
             GetMonData(&gPlayerParty[gBattlerPartyIndexes[gActiveBattler]], MON_DATA_MOVE1),
             STR_CONV_MODE_LEADING_ZEROS, 3);
-        Text_InitWindowAndPrintText(&gWindowTemplate_Contest_MoveDescription, gDisplayedStringBattle, 0x110, 10, 0x37);
-        Text_InitWindowAndPrintText(&gWindowTemplate_Contest_MoveDescription, gText_DebugMoveTestTurnJpn, 0x116, 1, 0x39);
+        Text_InitWindowAndPrintText(&gSharedTextWindow, gDisplayedStringBattle, 0x110, 10, 0x37);
+        Text_InitWindowAndPrintText(&gSharedTextWindow, gText_DebugMoveTestTurnJpn, 0x116, 1, 0x39);
         ConvertIntToDecimalStringN(gDisplayedStringBattle, gAnimMoveTurn, STR_CONV_MODE_LEADING_ZEROS, 3);
-        Text_InitWindowAndPrintText(&gWindowTemplate_Contest_MoveDescription, gDisplayedStringBattle, 0x11C, 4, 0x39);
+        Text_InitWindowAndPrintText(&gSharedTextWindow, gDisplayedStringBattle, 0x11C, 4, 0x39);
         for (i = 0; i < MAX_SPRITES; i++)
         {
             if (gSprites[i].inUse)
                 count++;
         }
         ConvertIntToDecimalStringN(gDisplayedStringBattle, count, STR_CONV_MODE_LEADING_ZEROS, 2);
-        Text_InitWindowAndPrintText(&gWindowTemplate_Contest_MoveDescription, gDisplayedStringBattle, 0x122, 8, 0x39);
+        Text_InitWindowAndPrintText(&gSharedTextWindow, gDisplayedStringBattle, 0x122, 8, 0x39);
         count = GetTaskCount();
         ConvertIntToDecimalStringN(gDisplayedStringBattle, count, STR_CONV_MODE_LEADING_ZEROS, 2);
-        Text_InitWindowAndPrintText(&gWindowTemplate_Contest_MoveDescription, gDisplayedStringBattle, 0x126, 11, 0x39);
+        Text_InitWindowAndPrintText(&gSharedTextWindow, gDisplayedStringBattle, 0x126, 11, 0x39);
         for (i = 0, count = 0; i < 32; i++)
         {
             if (gOamMatrixAllocBitmap & (1 << i))
                 count++;
         }
         ConvertIntToDecimalStringN(gDisplayedStringBattle, count, STR_CONV_MODE_LEADING_ZEROS, 2);
-        Text_InitWindowAndPrintText(&gWindowTemplate_Contest_MoveDescription, gDisplayedStringBattle, 0x12A, 14, 0x39);
+        Text_InitWindowAndPrintText(&gSharedTextWindow, gDisplayedStringBattle, 0x12A, 14, 0x39);
         gBattlerControllerFuncs[gActiveBattler] = Debug_HandleMoveTestInput;
     }
 #endif
@@ -762,9 +758,9 @@ static void HandleMoveSwitching(void)
         gBattlerControllerFuncs[gActiveBattler] = HandleInputChooseMove;
         gMoveSelectionCursor[gActiveBattler] = gMultiUsePlayerCursor;
         MoveSelectionCreateCursorAt(gMoveSelectionCursor[gActiveBattler], 0);
-        Text_FillWindowRect(&gWindowTemplate_Contest_MoveDescription, 0x1016, 0x17, 0x37, 0x1C, 0x3A);
-        Text_InitWindow(&gWindowTemplate_Contest_MoveDescription, gText_MoveInterfacePPType, 0x290, 0x17, 0x37);
-        Text_PrintWindowToEnd(&gWindowTemplate_Contest_MoveDescription);
+        Text_FillWindowRect(&gSharedTextWindow, 0x1016, 0x17, 0x37, 0x1C, 0x3A);
+        Text_InitWindow(&gSharedTextWindow, gText_MoveInterfacePPType, 0x290, 0x17, 0x37);
+        Text_PrintWindowToEnd(&gSharedTextWindow);
         MoveSelectionDisplayPPNumber();
         MoveSelectionDisplayMoveType();
     }
@@ -775,9 +771,9 @@ static void HandleMoveSwitching(void)
         MoveSelectionCreateCursorAt(gMoveSelectionCursor[gActiveBattler], 0);
         MoveSelectionDisplayMoveName(gMoveSelectionCursor[gActiveBattler], gText_MoveInterfaceDynamicColors);
         gBattlerControllerFuncs[gActiveBattler] = HandleInputChooseMove;
-        Text_FillWindowRect(&gWindowTemplate_Contest_MoveDescription, 0x1016, 0x17, 0x37, 0x1C, 0x3A);
-        Text_InitWindow(&gWindowTemplate_Contest_MoveDescription, gText_MoveInterfacePPType, 0x290, 0x17, 0x37);
-        Text_PrintWindowToEnd(&gWindowTemplate_Contest_MoveDescription);
+        Text_FillWindowRect(&gSharedTextWindow, 0x1016, 0x17, 0x37, 0x1C, 0x3A);
+        Text_InitWindow(&gSharedTextWindow, gText_MoveInterfacePPType, 0x290, 0x17, 0x37);
+        Text_PrintWindowToEnd(&gSharedTextWindow);
         MoveSelectionDisplayPPNumber();
         MoveSelectionDisplayMoveType();
     }
@@ -942,10 +938,10 @@ void Debug_HandleMoveTestInput(void)
                 move = 1;
             SetMonData(&gPlayerParty[gBattlerPartyIndexes[gActiveBattler]], MON_DATA_MOVE1, &move);
             gBattleMons[gActiveBattler].moves[0] = move;
-            Text_FillWindowRect(&gWindowTemplate_Contest_MoveDescription, 0x1016, 1, 0x37, 16, 0x38);
-            Text_InitWindowAndPrintText(&gWindowTemplate_Contest_MoveDescription, gMoveNames[move], 0x100, 2, 0x37);
+            Text_FillWindowRect(&gSharedTextWindow, 0x1016, 1, 0x37, 16, 0x38);
+            Text_InitWindowAndPrintText(&gSharedTextWindow, gMoveNames[move], 0x100, 2, 0x37);
             ConvertIntToDecimalStringN(gDisplayedStringBattle, move, STR_CONV_MODE_LEADING_ZEROS, 3);
-            Text_InitWindowAndPrintText(&gWindowTemplate_Contest_MoveDescription, gDisplayedStringBattle, 272, 10, 0x37);
+            Text_InitWindowAndPrintText(&gSharedTextWindow, gDisplayedStringBattle, 272, 10, 0x37);
         }
         break;
     case L_BUTTON:
@@ -967,10 +963,10 @@ void Debug_HandleMoveTestInput(void)
                 move = MOVES_COUNT - 1;
             SetMonData(&gPlayerParty[gBattlerPartyIndexes[gActiveBattler]], MON_DATA_MOVE1, &move);
             gBattleMons[gActiveBattler].moves[0] = move;
-            Text_FillWindowRect(&gWindowTemplate_Contest_MoveDescription, 0x1016, 1, 0x37, 16, 0x38);
-            Text_InitWindowAndPrintText(&gWindowTemplate_Contest_MoveDescription, gMoveNames[move], 0x100, 2, 0x37);
+            Text_FillWindowRect(&gSharedTextWindow, 0x1016, 1, 0x37, 16, 0x38);
+            Text_InitWindowAndPrintText(&gSharedTextWindow, gMoveNames[move], 0x100, 2, 0x37);
             ConvertIntToDecimalStringN(gDisplayedStringBattle, move, STR_CONV_MODE_LEADING_ZEROS, 3);
-            Text_InitWindowAndPrintText(&gWindowTemplate_Contest_MoveDescription, gDisplayedStringBattle, 272, 10, 0x37);
+            Text_InitWindowAndPrintText(&gSharedTextWindow, gDisplayedStringBattle, 272, 10, 0x37);
         }
         break;
     case DPAD_UP:
@@ -980,7 +976,7 @@ void Debug_HandleMoveTestInput(void)
         else
             gAnimMoveTurn++;
         ConvertIntToDecimalStringN(gDisplayedStringBattle, gAnimMoveTurn, STR_CONV_MODE_LEADING_ZEROS, 3);
-        Text_InitWindowAndPrintText(&gWindowTemplate_Contest_MoveDescription, gDisplayedStringBattle, 284, 4, 0x39);
+        Text_InitWindowAndPrintText(&gSharedTextWindow, gDisplayedStringBattle, 284, 4, 0x39);
         break;
     }
 
@@ -995,12 +991,12 @@ void Debug_HandleMoveTestInput(void)
             move = GetMonData(&gPlayerParty[gBattlerPartyIndexes[gActiveBattler]], MON_DATA_MOVE1 + i);
             StringAppend(gDisplayedStringBattle, gMoveNames[move]);
             Text_InitWindow(
-                &gWindowTemplate_Contest_MoveDescription,
+                &gSharedTextWindow,
                 gDisplayedStringBattle,
                 0x100 + i * 16,
                 (i & 1) ? 10 : 2,
                 (i < 2) ? 0x37 : 0x39);
-            Text_PrintWindowToEnd(&gWindowTemplate_Contest_MoveDescription);
+            Text_PrintWindowToEnd(&gSharedTextWindow);
         }
         gBattlerControllerFuncs[gActiveBattler] = HandleInputChooseMove;
     }
@@ -1025,11 +1021,11 @@ void Debug_WaitForMoveTestAnimation(void)
             count++;
         }
         ConvertIntToDecimalStringN(gDisplayedStringBattle, count, STR_CONV_MODE_LEADING_ZEROS, 2);
-        Text_InitWindowAndPrintText(&gWindowTemplate_Contest_MoveDescription, gDisplayedStringBattle, 290, 8, 0x39);
+        Text_InitWindowAndPrintText(&gSharedTextWindow, gDisplayedStringBattle, 290, 8, 0x39);
 
         count = GetTaskCount();
         ConvertIntToDecimalStringN(gDisplayedStringBattle, count, STR_CONV_MODE_LEADING_ZEROS, 2);
-        Text_InitWindowAndPrintText(&gWindowTemplate_Contest_MoveDescription, gDisplayedStringBattle, 294, 11, 0x39);
+        Text_InitWindowAndPrintText(&gSharedTextWindow, gDisplayedStringBattle, 294, 11, 0x39);
 
         for (i = 0, count = 0; i < 32; i++)
         {
@@ -1037,7 +1033,7 @@ void Debug_WaitForMoveTestAnimation(void)
             count++;
         }
         ConvertIntToDecimalStringN(gDisplayedStringBattle, count, STR_CONV_MODE_LEADING_ZEROS, 2);
-        Text_InitWindowAndPrintText(&gWindowTemplate_Contest_MoveDescription, gDisplayedStringBattle, 298, 14, 0x39);
+        Text_InitWindowAndPrintText(&gSharedTextWindow, gDisplayedStringBattle, 298, 14, 0x39);
 
         gBattlerControllerFuncs[gActiveBattler] = Debug_HandleMoveTestInput;
     }
@@ -1228,7 +1224,7 @@ static void CompleteOnHealthbarDone(void)
 
 static void CompleteOnInactiveTextPrinter(void)
 {
-    if (gWindowTemplate_Contest_MoveDescription.state == 0)
+    if (gSharedTextWindow.state == 0)
         PlayerBufferExecCompleted();
 }
 
@@ -1424,7 +1420,7 @@ static void FreeMonSpriteAfterSwitchOutAnim(void)
 
 static void CompleteOnInactiveTextPrinter2(void)
 {
-    if (gWindowTemplate_Contest_MoveDescription.state == 0)
+    if (gSharedTextWindow.state == 0)
         PlayerBufferExecCompleted();
 }
 
@@ -1508,12 +1504,12 @@ void MoveSelectionDisplayMoveName(s32 cursorPosition, const u8 *format)
     StringCopy(gDisplayedStringBattle, format);
     StringAppend(gDisplayedStringBattle, gMoveNames[moveInfo->moves[cursorPosition]]);
     Text_InitWindow(
-      &gWindowTemplate_Contest_MoveDescription,
+      &gSharedTextWindow,
       gDisplayedStringBattle,
       0x300 + cursorPosition * 20,
       (cursorPosition & 1) ? 11 : 1,
       (cursorPosition < 2) ? 0x37 : 0x39);
-    Text_PrintWindowToEnd(&gWindowTemplate_Contest_MoveDescription);
+    Text_PrintWindowToEnd(&gSharedTextWindow);
 }
 
 static void MoveSelectionDisplayMoveNames(void)
@@ -1522,7 +1518,7 @@ static void MoveSelectionDisplayMoveNames(void)
     struct ChooseMoveStruct *moveInfo = (struct ChooseMoveStruct *)(&gBattleBufferA[gActiveBattler][4]);
     gNumberOfMovesToChoose = 0;
 
-    Text_FillWindowRect(&gWindowTemplate_Contest_MoveDescription, 0x1016, 1, 0x37, 0x14, 0x3A);
+    Text_FillWindowRect(&gSharedTextWindow, 0x1016, 1, 0x37, 0x14, 0x3A);
     for (i = 0; i < MAX_MON_MOVES; i++)
     {
         MoveSelectionDestroyCursorAtDummy(i);
@@ -1555,16 +1551,16 @@ static void MoveSelectionDisplayPPNumber(void)
     txtPtr = ConvertIntToDecimalStringN(txtPtr, moveInfo->currentPP[gMoveSelectionCursor[gActiveBattler]], STR_CONV_MODE_RIGHT_ALIGN, 2);
     *(txtPtr)++ = CHAR_SLASH;
     ConvertIntToDecimalStringN(txtPtr, moveInfo->maxPP[gMoveSelectionCursor[gActiveBattler]], STR_CONV_MODE_RIGHT_ALIGN, 2);
-    Text_InitWindow(&gWindowTemplate_Contest_MoveDescription, gDisplayedStringBattle, 0x2A2, 0x19, 0x37);
-    Text_PrintWindowToEnd(&gWindowTemplate_Contest_MoveDescription);
+    Text_InitWindow(&gSharedTextWindow, gDisplayedStringBattle, 0x2A2, 0x19, 0x37);
+    Text_PrintWindowToEnd(&gSharedTextWindow);
 }
 
 static void MoveSelectionDisplayMoveType(void)
 {
     if (gBattleBufferA[gActiveBattler][2] == TRUE)
     {
-        Text_FillWindowRect(&gWindowTemplate_Contest_MoveDescription, 0x1016, 0x17, 0x37, 0x1C, 0x3A);
-        Text_InitWindow(&gWindowTemplate_Contest_MoveDescription, gText_WhichMoveToForget4, 0x290, 0x13, 0x37);
+        Text_FillWindowRect(&gSharedTextWindow, 0x1016, 0x17, 0x37, 0x1C, 0x3A);
+        Text_InitWindow(&gSharedTextWindow, gText_WhichMoveToForget4, 0x290, 0x13, 0x37);
     }
     else
     {
@@ -1573,10 +1569,10 @@ static void MoveSelectionDisplayMoveType(void)
 
         txtPtr = StringCopy(txtPtr, gText_MoveInterfaceDynamicColors);
         StringCopy(txtPtr, gTypeNames[gBattleMoves[moveInfo->moves[gMoveSelectionCursor[gActiveBattler]]].type]);
-        Text_FillWindowRect(&gWindowTemplate_Contest_MoveDescription, 0x1016, 0x17, 0x39, 0x1C, 0x3A);
-        Text_InitWindow(&gWindowTemplate_Contest_MoveDescription, gDisplayedStringBattle, 0x2C0, 0x17, 0x39);
+        Text_FillWindowRect(&gSharedTextWindow, 0x1016, 0x17, 0x39, 0x1C, 0x3A);
+        Text_InitWindow(&gSharedTextWindow, gDisplayedStringBattle, 0x2C0, 0x17, 0x39);
     }
-    Text_PrintWindowToEnd(&gWindowTemplate_Contest_MoveDescription);
+    Text_PrintWindowToEnd(&gSharedTextWindow);
 }
 
 const u8 gMoveSelectionCursorCoords[][2] =
@@ -1647,7 +1643,7 @@ static void PrintLinkStandbyMsg(void)
     {
         gBattle_BG0_X = 0;
         gBattle_BG0_Y = 0;
-        Text_StartPrinter(&gWindowTemplate_Contest_MoveDescription, gText_LinkStandby, 0x90, 2, 15);
+        Text_StartPrinter(&gSharedTextWindow, gText_LinkStandby, 0x90, 2, 15);
     }
 }
 
@@ -2530,7 +2526,7 @@ static void PlayerHandlePrintString(void)
     gBattle_BG0_X = 0;
     gBattle_BG0_Y = 0;
     BufferStringBattle(*(u16 *)&gBattleBufferA[gActiveBattler][2]);
-    Text_StartPrinter(&gWindowTemplate_Contest_MoveDescription, gDisplayedStringBattle, 0x90, 2, 15);
+    Text_StartPrinter(&gSharedTextWindow, gDisplayedStringBattle, 0x90, 2, 15);
     gBattlerControllerFuncs[gActiveBattler] = CompleteOnInactiveTextPrinter2;
 }
 
@@ -2548,13 +2544,13 @@ void PlayerHandleChooseAction(void)
 
     gBattle_BG0_X = 0;
     gBattle_BG0_Y = DISPLAY_HEIGHT;
-    Text_FillWindowRect(&gWindowTemplate_Contest_MoveDescription, 10, 2, 15, 27, 18);
-    Text_FillWindowRect(&gWindowTemplate_Contest_MoveDescription, 10, 2, 35, 16, 38);
+    Text_FillWindowRect(&gSharedTextWindow, 10, 2, 15, 27, 18);
+    Text_FillWindowRect(&gSharedTextWindow, 10, 2, 35, 16, 38);
 
     gBattlerControllerFuncs[gActiveBattler] = HandleInputChooseAction;
 
-    Text_InitWindow(&gWindowTemplate_Contest_MoveDescription, gText_BattleMenu, 400, 18, 35);
-    Text_PrintWindowToEnd(&gWindowTemplate_Contest_MoveDescription);
+    Text_InitWindow(&gSharedTextWindow, gText_BattleMenu, 400, 18, 35);
+    Text_PrintWindowToEnd(&gSharedTextWindow);
     CreateOutlineCursor(0, TAG_NONE, 12, RGB(31, 12, 11), 0);
 
     for (i = 0; i < 4; i++)
@@ -2563,8 +2559,8 @@ void PlayerHandleChooseAction(void)
     ActionSelectionCreateCursorAt(gActionSelectionCursor[gActiveBattler], 0);
 
     BattleStringExpandPlaceholdersToDisplayedString(gText_WhatWillPkmnDo);
-    Text_InitWindow(&gWindowTemplate_Contest_MoveDescription, gDisplayedStringBattle, PLAYER_ACTION_PROMPT_TILE_OFFSET, 2, 35);
-    Text_PrintWindowToEnd(&gWindowTemplate_Contest_MoveDescription);
+    Text_InitWindow(&gSharedTextWindow, gDisplayedStringBattle, PLAYER_ACTION_PROMPT_TILE_OFFSET, 2, 35);
+    Text_PrintWindowToEnd(&gSharedTextWindow);
 }
 
 void PlayerHandleYesNoBox()
@@ -2587,8 +2583,8 @@ void InitMoveSelectionsVarsAndStrings(void)
     MoveSelectionCreateCursorAt(gMoveSelectionCursor[gActiveBattler], 0);
     if (gBattleBufferA[gActiveBattler][2] != TRUE)
     {
-        Text_InitWindow(&gWindowTemplate_Contest_MoveDescription, gText_MoveInterfacePPType, 656, 23, 55);
-        Text_PrintWindowToEnd(&gWindowTemplate_Contest_MoveDescription);
+        Text_InitWindow(&gSharedTextWindow, gText_MoveInterfacePPType, 656, 23, 55);
+        Text_PrintWindowToEnd(&gSharedTextWindow);
     }
     MoveSelectionDisplayPPNumber();
     MoveSelectionDisplayMoveType();
