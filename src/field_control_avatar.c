@@ -16,6 +16,7 @@
 #include "item_menu.h"
 #include "link.h"
 #include "metatile_behavior.h"
+#include "new_game.h"
 #include "overworld.h"
 #include "safari_zone.h"
 #include "script.h"
@@ -31,8 +32,6 @@
 #include "constants/field_poison.h"
 #include "constants/map_types.h"
 #include "constants/maps.h"
-
-extern u8 gUnknown_020297ED;
 
 static EWRAM_DATA u8 sWildEncounterImmunitySteps = 0;
 static EWRAM_DATA u16 sPreviousPlayerMetatileBehavior = 0;
@@ -136,7 +135,7 @@ void FieldGetPlayerInput(struct FieldInput *input, u16 newKeys, u16 heldKeys)
         input->pressedStartButton = FALSE;
     }
 
-    if (gUnknown_020297ED)
+    if (gIsDebugMode)
     {
         if (heldKeys & R_BUTTON)
         {

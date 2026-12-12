@@ -14,6 +14,7 @@
 #include "main.h"
 #include "menu.h"
 #include "menu_cursor.h"
+#include "new_game.h"
 #include "overworld.h"
 #include "palette.h"
 #include "pokeblock.h"
@@ -214,8 +215,6 @@ struct BlenderDebug
 #ifdef GERMAN
 extern void de_sub_8073110();
 #endif
-
-extern u8 gUnknown_020297ED;
 
 extern const struct WindowTemplate gBerryBlenderWindowTemplate;
 
@@ -1909,7 +1908,7 @@ static void HandlePlayerInput(void)
             gBerryBlender->speed--;
         gBerryBlender->slowdownTimer = 0;
     }
-    if (gUnknown_020297ED && JOY_NEW(L_BUTTON))
+    if (gIsDebugMode && JOY_NEW(L_BUTTON))
         gBerryBlender->perfectOpponents ^= 1;
 }
 

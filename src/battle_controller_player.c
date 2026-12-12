@@ -17,6 +17,7 @@
 #include "main.h"
 #include "m4a.h"
 #include "menu_cursor.h"
+#include "new_game.h"
 #include "palette.h"
 #include "pokeball.h"
 #include "pokemon.h"
@@ -39,7 +40,6 @@
 extern struct Window gWindowTemplate_Contest_MoveDescription;
 
 extern u32 gOamMatrixAllocBitmap;
-extern u8 gUnknown_020297ED;
 
 extern struct Window gWindowTemplate_Contest_MoveDescription;
 extern u8 gUnknown_0202E8F4;
@@ -626,7 +626,7 @@ static void HandleInputChooseMove(void)
         }
     }
 #if DEBUG
-    else if (gUnknown_020297ED == 1 && JOY_NEW(START_BUTTON))
+    else if (gIsDebugMode == 1 && JOY_NEW(START_BUTTON))
     {
         const u8 *moveName;
         s32 i;

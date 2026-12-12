@@ -4,6 +4,7 @@
 #include "battle_message.h"
 #include "battle_interface.h"
 #include "decompress.h"
+#include "new_game.h"
 #include "palette.h"
 #include "pokedex.h"
 #include "pokemon.h"
@@ -1047,8 +1048,6 @@ static void PrintSafariMonInfo(u8 healthboxSpriteId, struct Pokemon *mon)
     }
 }
 
-extern u8 gUnknown_020297ED;
-
 void SwapHpBarsWithHpText(void)
 {
     s32 i;
@@ -1058,7 +1057,7 @@ void SwapHpBarsWithHpText(void)
     {
         if (gSprites[gHealthboxSpriteIds[i]].callback == SpriteCallbackDummy
 #if DEBUG
-         && (gUnknown_020297ED != 0 || GetBattlerSide(i) != B_SIDE_OPPONENT)
+         && (gIsDebugMode != 0 || GetBattlerSide(i) != B_SIDE_OPPONENT)
 #else
          && GetBattlerSide(i) != B_SIDE_OPPONENT
 #endif
@@ -1946,7 +1945,7 @@ void UpdateHealthboxAttribute(u8 healthboxSpriteId, struct Pokemon *mon, u8 elem
         if (elementId == HEALTHBOX_LEVEL || elementId == HEALTHBOX_ALL)
             UpdateLvlInHealthbox(healthboxSpriteId, GetMonData(mon, MON_DATA_LEVEL));
 #if DEBUG
-        if (gUnknown_020297ED == 1)
+        if (gIsDebugMode == 1)
         {
             if (elementId == HEALTHBOX_CURRENT_HP || elementId == HEALTHBOX_ALL)
                 UpdateHpTextInHealthbox(healthboxSpriteId, GetMonData(mon, MON_DATA_HP), HP_CURRENT);

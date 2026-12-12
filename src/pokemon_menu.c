@@ -1,6 +1,7 @@
 #include "global.h"
 #include "constants/rgb.h"
 #include "easy_chat.h"
+#include "new_game.h"
 #include "pokemon.h"
 #include "pokemon_menu.h"
 #include "party_menu.h"
@@ -52,7 +53,6 @@ struct PokeMenuFieldMoveFunc
     u8 msgId;
 };
 
-extern u8 gUnknown_020297ED;
 extern u8 gUnknown_0202E8F4;
 extern bool8 gPartyMenuMessage_IsPrinting;
 extern u8 gPokemonItemUseType;
@@ -960,7 +960,7 @@ static void UpdatePartyMenuForTMHM(void)
             ClearPartyMonDescriptorStatus(i);
             if (
 #if DEBUG
-             gUnknown_020297ED == 0 &&
+             gIsDebugMode == 0 &&
 #endif
              (GetMonData(&gPlayerParty[i], MON_DATA_IS_EGG) || !CanMonLearnTMHM(&gPlayerParty[i], tmHmIndex)))
                 DrawMonDescriptorStatus(i, 0x9A);

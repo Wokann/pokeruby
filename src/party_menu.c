@@ -24,6 +24,7 @@
 #include "main.h"
 #include "menu.h"
 #include "menu_helpers.h"
+#include "new_game.h"
 #include "palette.h"
 #include "pokemon.h"
 #include "pokemon_icon.h"
@@ -2885,10 +2886,6 @@ void ItemUseCB_TMHM(u8 taskId, u16 move, TaskFunc func)
     CreateTask(Task_TryLearnTMMove, 5);
 }
 
-#if DEBUG
-extern u8 gUnknown_020297ED;
-#endif
-
 void Task_TryLearnTMMove(u8 taskId)
 {
     GetMonNickname(gPartyMenu.pokemon, gStringVar1);
@@ -2905,7 +2902,7 @@ void Task_TryLearnTMMove(u8 taskId)
     {
         if (
 #if DEBUG
-         !gUnknown_020297ED &&
+         !gIsDebugMode &&
 #endif
          !CanMonLearnTMHM(gPartyMenu.pokemon, gPartyMenu.secondarySelectedIndex - (u8)ITEM_TM_FOCUS_PUNCH))
         {

@@ -6,6 +6,7 @@
 #include "fieldmap.h"
 #include "global.fieldmap.h"
 #include "metatile_behavior.h"
+#include "new_game.h"
 #include "overworld.h"
 #include "sound.h"
 #include "constants/event_object_movement.h"
@@ -14,7 +15,6 @@
 #include "constants/songs.h"
 
 #if DEBUG
-extern u8 gUnknown_020297ED;
 u8 Debug_TryMovePlayerFaster(u8);
 #endif
 
@@ -143,7 +143,7 @@ void MovePlayerOnBike(u8 direction, u16 newKeys, u16 heldKeys)
 static void MovePlayerOnMachBike(u8 direction, u16 newKeys, u16 heldKeys)
 {
 #if DEBUG
-    if (gUnknown_020297ED && Debug_TryMovePlayerFaster(direction))
+    if (gIsDebugMode && Debug_TryMovePlayerFaster(direction))
     {
         Bike_SetBikeStill();
         return;
@@ -287,7 +287,7 @@ static void MachBikeTransition_TrySlowDown(u8 direction)
 static void MovePlayerOnAcroBike(u8 newDirection, u16 newKeys, u16 heldKeys)
 {
 #if DEBUG
-    if (gUnknown_020297ED && Debug_TryMovePlayerFaster(newDirection))
+    if (gIsDebugMode && Debug_TryMovePlayerFaster(newDirection))
     {
         Bike_SetBikeStill();
         return;
