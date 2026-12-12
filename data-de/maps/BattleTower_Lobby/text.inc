@@ -163,7 +163,7 @@ BattleTower_Lobby_Text_CanLeaveUntilLossOrSevenWins:: @ 819A946
 	.string "Überlege also gut, bevor du als\n"
 	.string "Herausforderer antrittst.$"
 
-BattleTower_Lobby_Text_19A9EE:: @ 819A9EE
+BattleTower_Lobby_Text_OfferSilverShield:: @ 819A9EE
 	.string "Hahaha! Absolut großartig!\n"
 	.string "Wirklich einfach großartig!\p"
 	.string "Bist du dir bewusst, was du geschafft\n"
@@ -173,7 +173,7 @@ BattleTower_Lobby_Text_19A9EE:: @ 819A9EE
 	.string "Als EIGENTÜMER dieses DUELLTURMS\n"
 	.string "überreiche ich dir hiermit ein Andenken!$"
 
-BattleTower_Lobby_Text_19AAC4:: @ 819AAC4
+BattleTower_Lobby_Text_OfferGoldShield:: @ 819AAC4
 	.string "Hahaha! Absolut großartig!\n"
 	.string "Wirklich einfach großartig!\p"
 	.string "Bist du dir bewusst, was du geschafft\n"
@@ -183,17 +183,17 @@ BattleTower_Lobby_Text_19AAC4:: @ 819AAC4
 	.string "Als EIGENTÜMER dieses DUELLTURMS\n"
 	.string "überreiche ich dir hiermit ein Andenken.$"
 
-BattleTower_Lobby_Text_19ABAA:: @ 819ABAA
+BattleTower_Lobby_Text_DisplayShield:: @ 819ABAA
 	.string "Ich vermute, du willst es hier auf-\n"
 	.string "hängen. Das findet sicher Beachtung!$"
 
-BattleTower_Lobby_Text_19ABED:: @ 819ABED
+BattleTower_Lobby_Text_PleaseComeBackForShield:: @ 819ABED
 	.string "Ach!\n"
 	.string "Auf deinem PC ist kein Platz mehr dafür.\p"
 	.string "Aber deshalb sollten wir es nicht weg-\n"
 	.string "werfen! Bitte regle das und komm wieder.$"
 
-BattleTower_Lobby_Text_19AC55:: @ 819AC55
+BattleTower_Lobby_Text_AwardManSatisfied:: @ 819AC55
 	.string "Ich bin einfach überwältigt von deiner\n"
 	.string "großartigen Leistung!\p"
 	.string "TRAINER wie du geben dem DUELLTURM\n"

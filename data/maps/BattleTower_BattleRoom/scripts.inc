@@ -70,7 +70,7 @@ BattleTower_BattleRoom_EventScript_AskRetireChallenge:: @ 8160A0E
 	msgbox BattleTower_BattleRoom_Text_CancelYourChallenge, MSGBOX_YESNO
 	switch VAR_RESULT
 	case NO, BattleTower_BattleRoom_EventScript_AskReadyForOpponent
-	case YES, BattleTower_BattleRoom_EventScript_160AB1
+	case YES, BattleTower_BattleRoom_EventScript_SoftResetAfterChallengeExit
 	case MULTI_B_PRESSED, BattleTower_BattleRoom_EventScript_AskReadyForOpponent
 
 BattleTower_BattleRoom_EventScript_ContinueChallenge:: @ 8160A3C
@@ -106,7 +106,7 @@ BattleTower_BattleRoom_EventScript_PauseChallenge:: @ 8160A94
 	waitse
 	msgbox gText_PlayerSavedGame, MSGBOX_DEFAULT
 
-BattleTower_BattleRoom_EventScript_160AB1:: @ 8160AB1
+BattleTower_BattleRoom_EventScript_SoftResetAfterChallengeExit:: @ 8160AB1
 	fadescreen FADE_TO_BLACK
 	special BattleTower_SoftReset
 	end

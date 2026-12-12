@@ -77,14 +77,14 @@ BattleTower_Outside_EventScript_BattleTowerSign:: @ 816025A
 	msgbox BattleTower_Outside_Text_BattleTowerSign, MSGBOX_SIGN
 	end
 
-BattleTower_Outside_EventScript_160263:: @ 8160263
+BattleTower_Outside_EventScript_BugCatcher:: @ 8160263
 	msgbox BattleTower_Outside_Text_ThisIsBattleTower, MSGBOX_NPC
 	end
 
-BattleTower_Outside_EventScript_16026C:: @ 816026C
-	msgbox BattleTower_Outside_Text_199E9C, MSGBOX_NPC
+BattleTower_Outside_EventScript_Woman:: @ 816026C
+	msgbox BattleTower_Outside_Text_NotLeavingUntil35Wins, MSGBOX_NPC
 	end
 
-BattleTower_Outside_EventScript_160275:: @ 8160275
-	msgbox BattleTower_Outside_Text_199ED4, MSGBOX_NPC
+BattleTower_Outside_EventScript_Boy:: @ 8160275
+	msgbox BattleTower_Outside_Text_NotReadyToEnter, MSGBOX_NPC
 	end
