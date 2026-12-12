@@ -81,8 +81,8 @@ $(INTROGFXDIR)/scene_1/drops_logo.4bpp: $(INTROGFXDIR)/scene_1/drops.4bpp $(INTR
 $(INTROGFXDIR)/scene_1/bg.4bpp: $(INTROGFXDIR)/scene_1/bg_base.4bpp $(INTROGFXDIR)/scene_1/bg_leaves.4bpp
 	@cat $(INTROGFXDIR)/scene_1/bg_base.4bpp $(INTROGFXDIR)/scene_1/bg_leaves.4bpp >$@
 
-$(INTROGFXDIR)/intro3_misc.4bpp: $(INTROGFXDIR)/intro3_star.4bpp $(INTROGFXDIR)/intro3_attackgfx.4bpp $(INTROGFXDIR)/intro3_explosion.4bpp
-	@cat $(INTROGFXDIR)/intro3_star.4bpp $(INTROGFXDIR)/intro3_attackgfx.4bpp $(INTROGFXDIR)/intro3_explosion.4bpp >$@
+$(INTROGFXDIR)/scene_3/battle_effects.4bpp: $(INTROGFXDIR)/scene_3/battle_star.4bpp $(INTROGFXDIR)/scene_3/battle_attack.4bpp $(INTROGFXDIR)/scene_3/battle_explosion.4bpp
+	@cat $(INTROGFXDIR)/scene_3/battle_star.4bpp $(INTROGFXDIR)/scene_3/battle_attack.4bpp $(INTROGFXDIR)/scene_3/battle_explosion.4bpp >$@
 
 $(INTROGFXDIR)/copyright.4bpp: GFX_OPTS := -num_tiles 43
 
