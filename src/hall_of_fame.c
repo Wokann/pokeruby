@@ -77,14 +77,14 @@ static void SpriteCB_GetOnScreen(struct Sprite* sprite);
 static void SpriteCB_HofConfetti(struct Sprite* sprite);
 static void SpriteCB_HallOfFame_Dummy(struct Sprite* sprite);
 
-static void HallOfFame_PrintWelcomeText(u8 unusedPossiblyWindowId, u8 a1);
-static void HallOfFame_PrintMonInfo(struct HallofFameMon* currMon, u8 a1, u8 a2);
-static void HallOfFame_PrintPlayerInfo(u8 a0, u8 a1);
+static void HallOfFame_PrintWelcomeText(u8 unusedPossiblyWindowId, u8 y);
+static void HallOfFame_PrintMonInfo(struct HallofFameMon* currMon, u8 x, u8 y);
+static void HallOfFame_PrintPlayerInfo(u8 x, u8 y);
 static void ClearVramOamPltt_LoadHofPal(void);
 static void LoadHofGfx(void);
 static void InitHofBgs(void);
 static u32 HallOfFame_LoadPokemonPic(u16 species, s16 posX, s16 posY, u16 pokeID, u32 otId, u32 personality);
-static u32 HallOfFame_LoadTrainerPic(u16 trainerPicId, s16 posX, s16 posY, u16 a3);
+static u32 HallOfFame_LoadTrainerPic(u16 trainerPicId, s16 posX, s16 posY, u16 spriteSlot);
 static bool8 CreateHofConfettiSprite(void);
 
 // data and gfx
@@ -125,7 +125,7 @@ static const struct PCScreenEffectStruct sPCScreenEffectTemplate = {
 
 static const u8 sHallOfFame_SlotOrder[PARTY_SIZE] = {2, 1, 3, 6, 4, 5};
 
-static const struct OamData sOamData_840B598 =
+static const struct OamData sOamData_HallOfFameSprite =
 {
     .y = 0,
     .affineMode = ST_OAM_AFFINE_OFF,
@@ -142,7 +142,7 @@ static const struct OamData sOamData_840B598 =
     .affineParam = 0,
 };
 
-void* const gUnknown_0840B5A0[] =
+void* const gHallOfFameGfxBufferPtrs[] =
 {
     eHofGfxPtr + 0x0000,
     eHofGfxPtr + 0x2000,
@@ -153,7 +153,7 @@ void* const gUnknown_0840B5A0[] =
     eHofGfxPtr + 0x10000
 };
 
-static const struct SpriteFrameImage sSpriteImageTable_840B5BC[] =
+static const struct SpriteFrameImage sHallOfFameMon0SpriteImages[] =
 {
     {eHofGfxPtr + 0x0000, MON_PIC_SIZE},
     {eHofGfxPtr + 0x800, MON_PIC_SIZE},
@@ -161,7 +161,7 @@ static const struct SpriteFrameImage sSpriteImageTable_840B5BC[] =
     {eHofGfxPtr + 0x1800, MON_PIC_SIZE}
 };
 
-static const struct SpriteFrameImage sSpriteImageTable_840B5DC[] =
+static const struct SpriteFrameImage sHallOfFameMon1SpriteImages[] =
 {
     {eHofGfxPtr + 0x2000, MON_PIC_SIZE},
     {eHofGfxPtr + 0x2800, MON_PIC_SIZE},
@@ -169,7 +169,7 @@ static const struct SpriteFrameImage sSpriteImageTable_840B5DC[] =
     {eHofGfxPtr + 0x3800, MON_PIC_SIZE}
 };
 
-static const struct SpriteFrameImage sSpriteImageTable_840B5FC[] =
+static const struct SpriteFrameImage sHallOfFameMon2SpriteImages[] =
 {
     {eHofGfxPtr + 0x4000, MON_PIC_SIZE},
     {eHofGfxPtr + 0x4800, MON_PIC_SIZE},
@@ -177,7 +177,7 @@ static const struct SpriteFrameImage sSpriteImageTable_840B5FC[] =
     {eHofGfxPtr + 0x5800, MON_PIC_SIZE}
 };
 
-static const struct SpriteFrameImage sSpriteImageTable_840B61C[] =
+static const struct SpriteFrameImage sHallOfFameMon3SpriteImages[] =
 {
     {eHofGfxPtr + 0x6000, MON_PIC_SIZE},
     {eHofGfxPtr + 0x6800, MON_PIC_SIZE},
@@ -185,7 +185,7 @@ static const struct SpriteFrameImage sSpriteImageTable_840B61C[] =
     {eHofGfxPtr + 0x7800, MON_PIC_SIZE}
 };
 
-static const struct SpriteFrameImage sSpriteImageTable_840B63C[] =
+static const struct SpriteFrameImage sHallOfFameMon4SpriteImages[] =
 {
     {eHofGfxPtr + 0x8000, MON_PIC_SIZE},
     {eHofGfxPtr + 0x8800, MON_PIC_SIZE},
@@ -193,7 +193,7 @@ static const struct SpriteFrameImage sSpriteImageTable_840B63C[] =
     {eHofGfxPtr + 0x9800, MON_PIC_SIZE}
 };
 
-static const struct SpriteFrameImage sSpriteImageTable_840B65C[] =
+static const struct SpriteFrameImage sHallOfFameMon5SpriteImages[] =
 {
     {eHofGfxPtr + 0xC000, MON_PIC_SIZE},
     {eHofGfxPtr + 0xC800, MON_PIC_SIZE},
@@ -201,7 +201,7 @@ static const struct SpriteFrameImage sSpriteImageTable_840B65C[] =
     {eHofGfxPtr + 0xD800, MON_PIC_SIZE}
 };
 
-static const struct SpriteFrameImage sSpriteImageTable_840B67C[] =
+static const struct SpriteFrameImage sHallOfFameTrainerSpriteImages[] =
 {
     {eHofGfxPtr + 0x10000, MON_PIC_SIZE},
     {eHofGfxPtr + 0x10800, MON_PIC_SIZE},
@@ -209,24 +209,24 @@ static const struct SpriteFrameImage sSpriteImageTable_840B67C[] =
     {eHofGfxPtr + 0x11800, MON_PIC_SIZE}
 };
 
-static const struct SpriteFrameImage* const sUnknown_0840B69C[7] =
+static const struct SpriteFrameImage* const sHallOfFameSpriteImageTables[7] =
 {
-    sSpriteImageTable_840B5BC,
-    sSpriteImageTable_840B5DC,
-    sSpriteImageTable_840B5FC,
-    sSpriteImageTable_840B61C,
-    sSpriteImageTable_840B63C,
-    sSpriteImageTable_840B65C,
-    sSpriteImageTable_840B67C
+    sHallOfFameMon0SpriteImages,
+    sHallOfFameMon1SpriteImages,
+    sHallOfFameMon2SpriteImages,
+    sHallOfFameMon3SpriteImages,
+    sHallOfFameMon4SpriteImages,
+    sHallOfFameMon5SpriteImages,
+    sHallOfFameTrainerSpriteImages
 };
 
-static const struct SpriteTemplate sUnknown_0840B6B8 =
+static const struct SpriteTemplate sSpriteTemplate_HallOfFameSprite =
 {
     .tileTag = TAG_NONE,
     .paletteTag = TAG_NONE,
-    .oam = &sOamData_840B598,
+    .oam = &sOamData_HallOfFameSprite,
     .anims = NULL,
-    .images = sSpriteImageTable_840B5BC,
+    .images = sHallOfFameMon0SpriteImages,
     .affineAnims = gDummySpriteAffineAnimTable,
     .callback = SpriteCB_HallOfFame_Dummy
 };
@@ -1044,12 +1044,12 @@ static void Task_HofPC_ExitOnButtonPress(u8 taskId)
 #undef tMonNo
 #undef tMonSpriteId
 
-static void HallOfFame_PrintWelcomeText(u8 unusedPossiblyWindowId, u8 a1)
+static void HallOfFame_PrintWelcomeText(u8 unusedPossiblyWindowId, u8 y)
 {
-    MenuPrint_Centered(gMenuText_WelcomeToHOFAndDexRating, 0, a1 + 1, DISPLAY_WIDTH);
+    MenuPrint_Centered(gMenuText_WelcomeToHOFAndDexRating, 0, y + 1, DISPLAY_WIDTH);
 }
 
-static void HallOfFame_PrintMonInfo(struct HallofFameMon* currMon, u8 a1, u8 a2)
+static void HallOfFame_PrintMonInfo(struct HallofFameMon* currMon, u8 x, u8 y)
 {
     u8* stringPtr;
     u16 monData;
@@ -1071,7 +1071,7 @@ static void HallOfFame_PrintMonInfo(struct HallofFameMon* currMon, u8 a1, u8 a2)
         }
     }
 
-    Menu_PrintText(gStringVar1, a1 + 4, a2 + 1);
+    Menu_PrintText(gStringVar1, x + 4, y + 1);
     stringPtr = gStringVar1;
 
     for (i = 0; i < POKEMON_NAME_LENGTH && currMon->nickname[i] != EOS; stringPtr[i] = currMon->nickname[i], i++) {}
@@ -1084,8 +1084,8 @@ static void HallOfFame_PrintMonInfo(struct HallofFameMon* currMon, u8 a1, u8 a2)
         stringPtr[1] = EXT_CTRL_CODE_CLEAR_TO;
         stringPtr[2] = 0xA0;
         stringPtr[3] = EOS;
-        Menu_PrintText(gStringVar1, a1 + 9, a2 + 1);
-        Menu_EraseWindowRect(0, a2 + 3, 29, a2 + 4);
+        Menu_PrintText(gStringVar1, x + 9, y + 1);
+        Menu_EraseWindowRect(0, y + 3, 29, y + 4);
     }
     else
     {
@@ -1124,7 +1124,7 @@ static void HallOfFame_PrintMonInfo(struct HallofFameMon* currMon, u8 a1, u8 a2)
         stringPtr[2] = 0xA0;
         stringPtr[3] = EOS;
 
-        Menu_PrintText(gStringVar1, a1 + 9, a2 + 1);
+        Menu_PrintText(gStringVar1, x + 9, y + 1);
 
         monData = currMon->lvl;
 
@@ -1142,33 +1142,33 @@ static void HallOfFame_PrintMonInfo(struct HallofFameMon* currMon, u8 a1, u8 a2)
         stringPtr[2] = 0x30;
         stringPtr[3] = EOS;
 
-        Menu_PrintText(gStringVar1, a1 + 7, a2 + 3);
+        Menu_PrintText(gStringVar1, x + 7, y + 3);
 
         monData = currMon->tid;
 
         stringPtr = StringCopy(gStringVar1, gText_IdNumberSlash);
         ConvertIntToDecimalStringN(stringPtr, monData, STR_CONV_MODE_LEADING_ZEROS, 5);
 
-        Menu_PrintText(gStringVar1, a1 + 13, a2 + 3);
+        Menu_PrintText(gStringVar1, x + 13, y + 3);
     }
 }
 
 #define ByteRead16(ptr) ((ptr)[0] | ((ptr)[1] << 8))
 
-static void HallOfFame_PrintPlayerInfo(u8 a0, u8 a1)
+static void HallOfFame_PrintPlayerInfo(u8 x, u8 y)
 {
     u8* stringPtr;
     u16 visibleTid;
 
-    Menu_PrintText(gText_Name, a0 + 1, a1 + 1);
-    MenuPrint_RightAligned(gSaveBlock2.playerName, a0 + 14, a1 + 1);
+    Menu_PrintText(gText_Name, x + 1, y + 1);
+    MenuPrint_RightAligned(gSaveBlock2.playerName, x + 14, y + 1);
 
-    Menu_PrintText(gText_IDNumber, a0 + 1, a1 + 3);
+    Menu_PrintText(gText_IDNumber, x + 1, y + 3);
     visibleTid = ByteRead16(gSaveBlock2.playerTrainerId);
     ConvertIntToDecimalStringN(gStringVar1, visibleTid, STR_CONV_MODE_LEADING_ZEROS, 5);
 
-    MenuPrint_RightAligned(gStringVar1, a0 + 14, a1 + 3);
-    Menu_PrintText(gText_Time, a0 + 1, a1 + 5);
+    MenuPrint_RightAligned(gStringVar1, x + 14, y + 3);
+    Menu_PrintText(gText_Time, x + 1, y + 5);
 
     stringPtr = ConvertIntToDecimalStringSimple(gStringVar1, gSaveBlock2.playTimeHours);
     stringPtr[0] = CHAR_SPACE;
@@ -1179,7 +1179,7 @@ static void HallOfFame_PrintPlayerInfo(u8 a0, u8 a1)
     stringPtr = ConvertIntToDecimalStringN(stringPtr, gSaveBlock2.playTimeMinutes, STR_CONV_MODE_LEADING_ZEROS, 2);
     stringPtr[0] = EOS;
 
-    MenuPrint_RightAligned(gStringVar1, a0 + 14, a1 + 5);
+    MenuPrint_RightAligned(gStringVar1, x + 14, y + 5);
 }
 
 static void ClearVramOamPltt_LoadHofPal(void)
@@ -1277,19 +1277,19 @@ static void SpriteCB_HallOfFame_Dummy(struct Sprite* sprite)
 
 }
 
-void sub_8143648(u16 paletteTag, u8 animID)
+void PrepareHallOfFameMonPicSpriteTemplate(u16 paletteTag, u8 spriteSlot)
 {
-    gMultiuseSpriteTemplate = sUnknown_0840B6B8;
+    gMultiuseSpriteTemplate = sSpriteTemplate_HallOfFameSprite;
     gMultiuseSpriteTemplate.paletteTag = paletteTag;
-    gMultiuseSpriteTemplate.images = sUnknown_0840B69C[animID];
+    gMultiuseSpriteTemplate.images = sHallOfFameSpriteImageTables[spriteSlot];
     gMultiuseSpriteTemplate.anims = gAnims_MonPic;
 }
 
-void sub_8143680(u16 paletteTag, u8 animID)
+void PrepareHallOfFameTrainerPicSpriteTemplate(u16 paletteTag, u8 spriteSlot)
 {
-    gMultiuseSpriteTemplate = sUnknown_0840B6B8;
+    gMultiuseSpriteTemplate = sSpriteTemplate_HallOfFameSprite;
     gMultiuseSpriteTemplate.paletteTag = paletteTag;
-    gMultiuseSpriteTemplate.images = sUnknown_0840B69C[animID];
+    gMultiuseSpriteTemplate.images = sHallOfFameSpriteImageTables[spriteSlot];
     gMultiuseSpriteTemplate.anims = gTrainerFrontAnimsPtrTable[0];
 }
 
@@ -1298,28 +1298,28 @@ static u32 HallOfFame_LoadPokemonPic(u16 species, s16 posX, s16 posY, u16 pokeID
     u8 spriteId;
     const u32 *pokePal;
 
-    LoadSpecialPokePic(&gMonFrontPicTable[species], gMonFrontPicCoords[species].size, gMonFrontPicCoords[species].y_offset, (void *)EWRAM, gUnknown_0840B5A0[pokeID], species, personality, TRUE);
+    LoadSpecialPokePic(&gMonFrontPicTable[species], gMonFrontPicCoords[species].size, gMonFrontPicCoords[species].y_offset, (void *)EWRAM, gHallOfFameGfxBufferPtrs[pokeID], species, personality, TRUE);
 
     pokePal = GetMonSpritePalFromSpeciesAndPersonality(species, otId, personality);
     LoadCompressedPalette(pokePal, OBJ_PLTT_ID(pokeID), PLTT_SIZE_4BPP);
 
-    sub_8143648(pokeID, pokeID);
+    PrepareHallOfFameMonPicSpriteTemplate(pokeID, pokeID);
     spriteId = CreateSprite(&gMultiuseSpriteTemplate, posX, posY, 10 - pokeID);
     gSprites[spriteId].oam.paletteNum = pokeID;
     return spriteId;
 }
 
-static u32 HallOfFame_LoadTrainerPic(u16 trainerPicId, s16 posX, s16 posY, u16 a3)
+static u32 HallOfFame_LoadTrainerPic(u16 trainerPicId, s16 posX, s16 posY, u16 spriteSlot)
 {
     u8 spriteId;
 
-    DecompressPicFromTable_2(&gTrainerFrontPicTable[trainerPicId], gTrainerFrontPicCoords[trainerPicId].size, gTrainerFrontPicCoords[trainerPicId].y_offset, (void*)EWRAM, gUnknown_0840B5A0[a3], trainerPicId);
+    DecompressPicFromTable_2(&gTrainerFrontPicTable[trainerPicId], gTrainerFrontPicCoords[trainerPicId].size, gTrainerFrontPicCoords[trainerPicId].y_offset, (void*)EWRAM, gHallOfFameGfxBufferPtrs[spriteSlot], trainerPicId);
 
-    LoadCompressedPalette(gTrainerFrontPicPaletteTable[trainerPicId].data, OBJ_PLTT_ID(a3), PLTT_SIZE_4BPP);
-    sub_8143680(a3, a3);
+    LoadCompressedPalette(gTrainerFrontPicPaletteTable[trainerPicId].data, OBJ_PLTT_ID(spriteSlot), PLTT_SIZE_4BPP);
+    PrepareHallOfFameTrainerPicSpriteTemplate(spriteSlot, spriteSlot);
 
     spriteId = CreateSprite(&gMultiuseSpriteTemplate, posX, posY, 1);
-    gSprites[spriteId].oam.paletteNum = a3;
+    gSprites[spriteId].oam.paletteNum = spriteSlot;
 
     return spriteId;
 }

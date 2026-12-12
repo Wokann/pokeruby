@@ -203,7 +203,7 @@ static EWRAM_DATA bool8 sUsedSpeedUp = FALSE;
 
 
 // data/hall_of_fame
-extern void *gUnknown_0840B5A0[];
+extern void *gHallOfFameGfxBufferPtrs[];
 
 // data/credits
 static const u16 sCredits_Pal[] = INCBIN_U16("graphics/credits/credits.gbapal");
@@ -1620,7 +1620,7 @@ static u8 CreateCreditsMonSprite(u16 species, s16 x, s16 y, u16 position)
         gMonFrontPicCoords[species].size,
         gMonFrontPicCoords[species].y_offset,
         (void *)EWRAM,
-        gUnknown_0840B5A0[position],
+        gHallOfFameGfxBufferPtrs[position],
         species,
         personality,
         TRUE
@@ -1628,7 +1628,7 @@ static u8 CreateCreditsMonSprite(u16 species, s16 x, s16 y, u16 position)
 
     lzPaletteData = GetMonSpritePalFromSpeciesAndPersonality(species, 0, 0xFFFF);
     LoadCompressedPalette(lzPaletteData, OBJ_PLTT_ID(position), PLTT_SIZE_4BPP);
-    sub_8143648(position, position);
+    PrepareHallOfFameMonPicSpriteTemplate(position, position);
 
     monSpriteId = CreateSprite(&gMultiuseSpriteTemplate, x, y, 0);
     gSprites[monSpriteId].oam.paletteNum = position;

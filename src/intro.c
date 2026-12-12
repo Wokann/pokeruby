@@ -24,7 +24,7 @@
 #include "scanline_effect.h"
 #include "ewram.h"
 extern const u16 gIntroCopyright_Tilemap[];
-extern void *const gUnknown_0840B5A0[];
+extern void *const gHallOfFameGfxBufferPtrs[];
 
 enum {
     COPYRIGHT_INITIALIZE,
@@ -1670,12 +1670,12 @@ static u16 CreateIntroBattleMonSprite(u16 species, s16 x, s16 y, u16 spritePicId
     u8 spriteId;
 
     if (front)
-        LoadSpecialPokePic(&gMonFrontPicTable[species], gMonFrontPicCoords[species].size, gMonFrontPicCoords[species].y_offset, (void *)EWRAM, gUnknown_0840B5A0[spritePicId], species, 0, 1);
+        LoadSpecialPokePic(&gMonFrontPicTable[species], gMonFrontPicCoords[species].size, gMonFrontPicCoords[species].y_offset, (void *)EWRAM, gHallOfFameGfxBufferPtrs[spritePicId], species, 0, 1);
     else
-        LoadSpecialPokePic(&gMonBackPicTable[species], gMonBackPicCoords[species].size, gMonBackPicCoords[species].y_offset, (void *)EWRAM, gUnknown_0840B5A0[spritePicId], species, 0, 0);
+        LoadSpecialPokePic(&gMonBackPicTable[species], gMonBackPicCoords[species].size, gMonBackPicCoords[species].y_offset, (void *)EWRAM, gHallOfFameGfxBufferPtrs[spritePicId], species, 0, 0);
     lzPaletteData = GetMonSpritePalFromSpeciesAndPersonality(species, 0, 0xFFFF);
     LoadCompressedPalette(lzPaletteData, OBJ_PLTT_ID(spritePicId), PLTT_SIZE_4BPP);
-    sub_8143648(spritePicId, spritePicId);
+    PrepareHallOfFameMonPicSpriteTemplate(spritePicId, spritePicId);
     spriteId = CreateSprite(&gMultiuseSpriteTemplate, x, y, (spritePicId + 1) * 4);
     gSprites[spriteId].oam.paletteNum = spritePicId;
     gSprites[spriteId].oam.priority = 1;
@@ -1686,9 +1686,9 @@ static u8 CreateIntroTrainerSprite(u16 trainerPicId, u16 x, u16 y, u16 spritePic
 {
     u8 spriteId;
 
-    DecompressPicFromTable_2(&gTrainerBackPicTable[trainerPicId], gTrainerBackPicCoords[trainerPicId].size, gTrainerBackPicCoords[trainerPicId].y_offset, (void *)EWRAM, gUnknown_0840B5A0[spritePicId], trainerPicId);
+    DecompressPicFromTable_2(&gTrainerBackPicTable[trainerPicId], gTrainerBackPicCoords[trainerPicId].size, gTrainerBackPicCoords[trainerPicId].y_offset, (void *)EWRAM, gHallOfFameGfxBufferPtrs[spritePicId], trainerPicId);
     LoadCompressedPalette(gTrainerBackPicPaletteTable[trainerPicId].data, OBJ_PLTT_ID(spritePicId), PLTT_SIZE_4BPP);
-    sub_8143680(spritePicId, spritePicId);
+    PrepareHallOfFameTrainerPicSpriteTemplate(spritePicId, spritePicId);
     gMultiuseSpriteTemplate.anims = sAnims_IntroTrainer;
     spriteId = CreateSprite(&gMultiuseSpriteTemplate, x, y, 1);
     gSprites[spriteId].oam.paletteNum = spritePicId;
