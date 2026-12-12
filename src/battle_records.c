@@ -2,6 +2,7 @@
 #include "battle_records.h"
 #include "battle_tower.h"
 #include "battle.h"
+#include "constants/battle_tower.h"
 #include "constants/game_stat.h"
 #include "link.h"
 #include "menu.h"
@@ -309,21 +310,21 @@ static bool32 IsWinStreakActive(u8 lvlMode)
 {
     struct BattleTowerData *battleTower = &gSaveBlock2.battleTower;
 
-    switch (battleTower->var_4AE[lvlMode])
+    switch (battleTower->challengeStatus[lvlMode])
     {
-    case 0:
+    case BATTLE_TOWER_CHALLENGE_STATUS_INACTIVE:
         return FALSE;
-    case 1:
+    case BATTLE_TOWER_CHALLENGE_STATUS_IN_PROGRESS:
         return FALSE;
-    case 2:
+    case BATTLE_TOWER_CHALLENGE_STATUS_PAUSED:
         return TRUE;
-    case 4:
+    case BATTLE_TOWER_CHALLENGE_STATUS_WON:
         return FALSE;
-    case 3:
+    case BATTLE_TOWER_CHALLENGE_STATUS_BETWEEN_CHALLENGES:
         return TRUE;
-    case 5:
+    case BATTLE_TOWER_CHALLENGE_STATUS_LOST:
         return FALSE;
-    case 6:
+    case BATTLE_TOWER_CHALLENGE_STATUS_PRIZE_BAG_FULL:
         return TRUE;
     default:
         return FALSE;
