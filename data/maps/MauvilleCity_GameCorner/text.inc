@@ -28,7 +28,7 @@ MauvilleCity_GameCorner_Text_DontNeedCoinsThen:: @ 8181D73
 	.string "Oh... You don't need COINS, then?\n"
 	.string "Good luck on your adventure!$"
 
-UnknownString_8181DB2: @ 8181DB2
+MauvilleCity_GameCorner_Text_Offer50Coins: @ 8181DB2
 	.string "It's ¥1,000 for 50 COINS.\n"
 	.string "Would you like some?$"
 
