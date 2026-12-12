@@ -373,7 +373,7 @@ static void CB2_MoveRelearnerMain(void)
     if (sMoveRelearnerStruct->redrawCursor)
     {
         sMoveRelearnerStruct->redrawCursor = FALSE;
-        MenuCursor_SetPos814AD7C(0x58, (sMoveRelearnerStruct->cursorPos * 2 + 1) * 8);
+        SetBlendedOutlineCursorPosition(0x58, (sMoveRelearnerStruct->cursorPos * 2 + 1) * 8);
     }
     if (sMoveRelearnerStruct->redrawMoveSelectionWindow)
     {

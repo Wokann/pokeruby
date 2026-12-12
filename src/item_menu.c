@@ -2990,18 +2990,18 @@ static void ItemListMenu_InitMenu(void)
 
 static void SetBagListCursorPosition(void)
 {
-    MenuCursor_SetPos814AD7C(0x70, gBagPocketScrollStates[sCurrentBagPocket].cursorPosition * 16 + 16);
+    SetBlendedOutlineCursorPosition(0x70, gBagPocketScrollStates[sCurrentBagPocket].cursorPosition * 16 + 16);
 }
 
 static void HideBagListCursor(void)
 {
-    sub_814ADC8();
+    HideBlendedOutlineCursor();
 }
 
 static void DestroyBagListCursor(void)
 {
     Menu_DestroyCursor();
-    MenuCursor_Destroy814AD44();
+    DestroyBlendedOutlineCursor();
 }
 
 static void UpdateBagMenuPrinters(void)

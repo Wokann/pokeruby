@@ -356,5 +356,5 @@ gSpecials::
 	def_special GenerateContestRand
 	def_special ValidateMixingGameLanguage, waitstate=1
 .ifdef GERMAN
-	def_special nullsub_814B200
+	def_special Special_GermanNoOp
 .endif

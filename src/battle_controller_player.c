@@ -1602,8 +1602,8 @@ const u8 gActionSelectionCursorCoords[][2] =
 
 static void MoveSelectionCreateCursorAt(u8 cursorPosition, int unused)
 {
-    sub_814A958(0x48);
-    MenuCursor_SetPos814A880(gMoveSelectionCursorCoords[cursorPosition][0], gMoveSelectionCursorCoords[cursorPosition][1]);
+    SetOutlineCursorWidth(0x48);
+    SetOutlineCursorPosition(gMoveSelectionCursorCoords[cursorPosition][0], gMoveSelectionCursorCoords[cursorPosition][1]);
 }
 
 void MoveSelectionDestroyCursorAtDummy(u8 unused)
@@ -1612,8 +1612,8 @@ void MoveSelectionDestroyCursorAtDummy(u8 unused)
 
 void ActionSelectionCreateCursorAt(u8 cursorPosition, int unused)
 {
-    sub_814A958(0x2A);
-    MenuCursor_SetPos814A880(gActionSelectionCursorCoords[cursorPosition][0], gActionSelectionCursorCoords[cursorPosition][1]);
+    SetOutlineCursorWidth(0x2A);
+    SetOutlineCursorPosition(gActionSelectionCursorCoords[cursorPosition][0], gActionSelectionCursorCoords[cursorPosition][1]);
 }
 
 void ActionSelectionDestroyCursorAtDummy(u8 unused)
@@ -2556,7 +2556,7 @@ void PlayerHandleChooseAction(void)
 
     Text_InitWindow(&gWindowTemplate_Contest_MoveDescription, gText_BattleMenu, 400, 18, 35);
     Text_PrintWindowToEnd(&gWindowTemplate_Contest_MoveDescription);
-    MenuCursor_Create814A5C0(0, 0xFFFF, 12, 11679, 0);
+    CreateOutlineCursor(0, 0xFFFF, 12, 11679, 0);
 
     for (i = 0; i < 4; i++)
         ActionSelectionDestroyCursorAtDummy(i);
@@ -2574,7 +2574,7 @@ void PlayerHandleYesNoBox()
 
 void PlayerHandleChooseMove(void)
 {
-    MenuCursor_Create814A5C0(0, 0xFFFF, 12, 0x2D9F, 0);
+    CreateOutlineCursor(0, 0xFFFF, 12, 0x2D9F, 0);
     InitMoveSelectionsVarsAndStrings();
     gBattlerControllerFuncs[gActiveBattler] = HandleInputChooseMove;
 }

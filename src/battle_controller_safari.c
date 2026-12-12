@@ -465,7 +465,7 @@ static void SafariHandleChooseAction(void)
 
     Text_InitWindow(&gWindowTemplate_Contest_MoveDescription, gText_SafariZoneMenu, 400, 18, 35);
     Text_PrintWindowToEnd(&gWindowTemplate_Contest_MoveDescription);
-    MenuCursor_Create814A5C0(0, 0xFFFF, 12, 11679, 0);
+    CreateOutlineCursor(0, 0xFFFF, 12, 11679, 0);
 
     for (i = 0; i < 4; i++)
         ActionSelectionDestroyCursorAtDummy(i);

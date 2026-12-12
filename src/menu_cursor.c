@@ -3,13 +3,13 @@
 #include "palette.h"
 #include "sprite.h"
 
-EWRAM_DATA static u16 gUnknown_0203A360[PLTT_SIZE_4BPP / sizeof(u16)] = {};
-EWRAM_DATA static struct Subsprite gMenuCursorSubsprites[10] = {0};
-EWRAM_DATA static u8 gUnknown_0203A3D0 = 0;
-EWRAM_DATA static u8 gUnknown_0203A3D1 = 0;
-EWRAM_DATA static u8 gUnknown_0203A3D2 = 0;
-EWRAM_DATA static u8 gUnknown_0203A3D3 = 0;
-EWRAM_DATA static u8 gUnknown_0203A3D4 = 0;
+EWRAM_DATA static u16 sMenuCursorPalette[PLTT_SIZE_4BPP / sizeof(u16)] = {};
+EWRAM_DATA static struct Subsprite sMenuCursorSubsprites[10] = {0};
+EWRAM_DATA static u8 sOutlineCursorSpriteId = 0;
+EWRAM_DATA static u8 sOutlineCursorWindowSpriteId = 0;
+EWRAM_DATA static u8 sBlendedOutlineCursorSpriteId = 0;
+EWRAM_DATA static u8 sWasObjWindowEnabled = 0;
+EWRAM_DATA static u8 sSavedWinOutHigh = 0;
 
 #if ENGLISH
 #include "data/menu_cursor_en.h"
@@ -19,46 +19,46 @@ EWRAM_DATA static u8 gUnknown_0203A3D4 = 0;
 
 void ResetOutlineCursorState(void)
 {
-    gUnknown_0203A3D0 = MAX_SPRITES;
-    gUnknown_0203A3D1 = MAX_SPRITES;
-    gUnknown_0203A3D2 = MAX_SPRITES;
-    gUnknown_0203A3D3 = 0;
-    gUnknown_0203A3D4 = 0;
+    sOutlineCursorSpriteId = MAX_SPRITES;
+    sOutlineCursorWindowSpriteId = MAX_SPRITES;
+    sBlendedOutlineCursorSpriteId = MAX_SPRITES;
+    sWasObjWindowEnabled = 0;
+    sSavedWinOutHigh = 0;
 }
 
-u8 MenuCursor_Create814A5C0(u8 subpriority, u16 paletteTag, u8 a3, u16 a4, u8 rowWidth)
+u8 CreateOutlineCursor(u8 subpriority, u16 paletteTag, u8 colorIndex, u16 color, u8 rowWidth)
 {
-    int v9;
+    int templateIndex;
     struct Sprite *sprite;
 
-    if (gUnknown_0203A3D0 != MAX_SPRITES || gUnknown_0203A3D1 != MAX_SPRITES)
+    if (sOutlineCursorSpriteId != MAX_SPRITES || sOutlineCursorWindowSpriteId != MAX_SPRITES)
         DestroyMenuCursor();
 
-    v9 = 1;
+    templateIndex = 1;
     if (paletteTag == TAG_NONE)
     {
-        gUnknown_0203A360[a3 & 0xF] = a4;
-        if (LoadSpritePalette(&gUnknown_0842F240) != 0xFF)
+        sMenuCursorPalette[colorIndex & 0xF] = color;
+        if (LoadSpritePalette(&gOutlineCursorSpritePalette) != 0xFF)
         {
             paletteTag = 0xFFF0;
-            v9 = 0;
+            templateIndex = 0;
         }
     }
 
-    LoadSpriteSheetDeferred(&gUnknown_0842F140[a3 & 0xF]);
-    gUnknown_0203A3D0 = CreateSprite(&gSpriteTemplate_842F250[v9], 0, DISPLAY_HEIGHT, subpriority);
-    gUnknown_0203A3D1 = CreateSprite(&gSpriteTemplate_842F250[2], 0, DISPLAY_HEIGHT, subpriority);
-    if (gUnknown_0203A3D0 != MAX_SPRITES)
+    LoadSpriteSheetDeferred(&gOutlineCursorSpriteSheets[colorIndex & 0xF]);
+    sOutlineCursorSpriteId = CreateSprite(&gOutlineCursorSpriteTemplates[templateIndex], 0, DISPLAY_HEIGHT, subpriority);
+    sOutlineCursorWindowSpriteId = CreateSprite(&gOutlineCursorSpriteTemplates[2], 0, DISPLAY_HEIGHT, subpriority);
+    if (sOutlineCursorSpriteId != MAX_SPRITES)
     {
-        sprite = &gSprites[gUnknown_0203A3D0];
+        sprite = &gSprites[sOutlineCursorSpriteId];
         if (paletteTag == TAG_NONE)
             sprite->oam.paletteNum = 0;
         else
             sprite->oam.paletteNum = IndexOfSpritePaletteTag(paletteTag);
     }
-    if (gUnknown_0203A3D1 != MAX_SPRITES)
+    if (sOutlineCursorWindowSpriteId != MAX_SPRITES)
     {
-        sprite = &gSprites[gUnknown_0203A3D1];
+        sprite = &gSprites[sOutlineCursorWindowSpriteId];
         if (paletteTag == TAG_NONE)
             sprite->oam.paletteNum = 0;
         else
@@ -66,76 +66,76 @@ u8 MenuCursor_Create814A5C0(u8 subpriority, u16 paletteTag, u8 a3, u16 a4, u8 ro
 
         if (!(REG_DISPCNT & (DISPCNT_WIN0_ON | DISPCNT_WIN1_ON)))
             *(u8 *)(REG_ADDR_WINOUT) |= WINOUT_WIN01_BG_ALL | WINOUT_WIN01_OBJ;
-        gUnknown_0203A3D3 = REG_DISPCNT >> 0xF;
-        gUnknown_0203A3D4 = *(u8 *)(REG_BASE + REG_OFFSET_WINOUT + 1);
+        sWasObjWindowEnabled = REG_DISPCNT >> 0xF;
+        sSavedWinOutHigh = *(u8 *)(REG_BASE + REG_OFFSET_WINOUT + 1);
         REG_DISPCNT |= DISPCNT_OBJWIN_ON;
         *(u8 *)(REG_ADDR_WINOUT + 1) = WINOUT_WINOBJ_OBJ >> 8;
     }
-    sub_814A958(rowWidth);
-    return gUnknown_0203A3D0;
+    SetOutlineCursorWidth(rowWidth);
+    return sOutlineCursorSpriteId;
 }
 
 // unused
-u8 sub_814A758(u8 subpriority, u8 palNum, u8 a3, u8 rowWidth)
+u8 CreateOutlineCursorWithPaletteNum(u8 subpriority, u8 palNum, u8 colorIndex, u8 rowWidth)
 {
     u8 result;
     struct Sprite *sprite;
 
-    result = MenuCursor_Create814A5C0(subpriority, 0, a3, 0, rowWidth);
+    result = CreateOutlineCursor(subpriority, 0, colorIndex, 0, rowWidth);
     if (result != MAX_SPRITES)
     {
-        sprite = &gSprites[gUnknown_0203A3D0];
+        sprite = &gSprites[sOutlineCursorSpriteId];
         sprite->oam.paletteNum = palNum;
     }
     return result;
 }
 
-u8 unref_sub_814A7AC(u8 subpriority, u16 a2, u8 rowWidth)
+u8 CreateOutlineCursorWithPaletteColor(u8 subpriority, u16 color, u8 rowWidth)
 {
     u16 i;
     u8 palNum = 0;
-    u16 val2 = 0xF;
+    u16 colorIndex = 0xF;
 
     for (i = 0; i < BG_PLTT_SIZE / sizeof(u16); i++)
     {
-        if (gPlttBufferUnfaded[i] == a2)
+        if (gPlttBufferUnfaded[i] == color)
         {
             palNum = (u8)(i >> 4);
-            val2 = i & 0xF;
+            colorIndex = i & 0xF;
         }
     }
 
-    return sub_814A758(subpriority, palNum, val2, rowWidth);
+    return CreateOutlineCursorWithPaletteNum(subpriority, palNum, colorIndex, rowWidth);
 }
 
 void DestroyMenuCursor(void)
 {
-    if (gUnknown_0203A3D0 != MAX_SPRITES)
+    if (sOutlineCursorSpriteId != MAX_SPRITES)
     {
-        LoadTilesForSpriteSheet(&gUnknown_0842F140[0]);
-        DestroySpriteAndFreeResources(&gSprites[gUnknown_0203A3D0]);
-        gUnknown_0203A3D0 = MAX_SPRITES;
+        LoadTilesForSpriteSheet(&gOutlineCursorSpriteSheets[0]);
+        DestroySpriteAndFreeResources(&gSprites[sOutlineCursorSpriteId]);
+        sOutlineCursorSpriteId = MAX_SPRITES;
     }
 
-    if (gUnknown_0203A3D1 != MAX_SPRITES)
+    if (sOutlineCursorWindowSpriteId != MAX_SPRITES)
     {
-        DestroySpriteAndFreeResources(&gSprites[gUnknown_0203A3D1]);
-        gUnknown_0203A3D1 = MAX_SPRITES;
-        if (!gUnknown_0203A3D3)
+        DestroySpriteAndFreeResources(&gSprites[sOutlineCursorWindowSpriteId]);
+        sOutlineCursorWindowSpriteId = MAX_SPRITES;
+        if (!sWasObjWindowEnabled)
             REG_DISPCNT &= ~DISPCNT_OBJWIN_ON;
-        *(u8 *)(REG_BASE + REG_OFFSET_WINOUT + 1) = gUnknown_0203A3D4;
+        *(u8 *)(REG_BASE + REG_OFFSET_WINOUT + 1) = sSavedWinOutHigh;
     }
 
     return;
 }
 
-void MenuCursor_SetPos814A880(u8 x, u8 y)
+void SetOutlineCursorPosition(u8 x, u8 y)
 {
     struct Sprite *sprite;
 
-    if (gUnknown_0203A3D0 != MAX_SPRITES)
+    if (sOutlineCursorSpriteId != MAX_SPRITES)
     {
-        sprite = &gSprites[gUnknown_0203A3D0];
+        sprite = &gSprites[sOutlineCursorSpriteId];
         sprite->invisible = FALSE;
         sprite->centerToCornerVecX = 0;
         sprite->centerToCornerVecY = 0;
@@ -143,9 +143,9 @@ void MenuCursor_SetPos814A880(u8 x, u8 y)
         sprite->y = y;
     }
 
-    if (gUnknown_0203A3D1 != MAX_SPRITES)
+    if (sOutlineCursorWindowSpriteId != MAX_SPRITES)
     {
-        sprite = &gSprites[gUnknown_0203A3D1];
+        sprite = &gSprites[sOutlineCursorWindowSpriteId];
         sprite->invisible = FALSE;
         sprite->centerToCornerVecX = 0;
         sprite->centerToCornerVecY = 0;
@@ -156,19 +156,19 @@ void MenuCursor_SetPos814A880(u8 x, u8 y)
     return;
 }
 
-void sub_814A904(void)
+void HideOutlineCursor(void)
 {
     struct Sprite *sprite;
 
-    if (gUnknown_0203A3D0 != MAX_SPRITES)
+    if (sOutlineCursorSpriteId != MAX_SPRITES)
     {
-        sprite = &gSprites[gUnknown_0203A3D0];
+        sprite = &gSprites[sOutlineCursorSpriteId];
         sprite->invisible = TRUE;
     }
 
-    if (gUnknown_0203A3D1 != MAX_SPRITES)
+    if (sOutlineCursorWindowSpriteId != MAX_SPRITES)
     {
-        sprite = &gSprites[gUnknown_0203A3D1];
+        sprite = &gSprites[sOutlineCursorWindowSpriteId];
         sprite->invisible = TRUE;
     }
 
@@ -178,10 +178,10 @@ void sub_814A904(void)
 #if ENGLISH
 #ifdef NONMATCHING
 // Fix pls
-void sub_814A958(u8 rowWidth)
+void SetOutlineCursorWidth(u8 rowWidth)
 {
     u8 count;
-    struct Subsprite *subsprites = &gMenuCursorSubsprites[0];
+    struct Subsprite *subsprites = &sMenuCursorSubsprites[0];
     s16 r2 = -1;
     s32 _a = rowWidth;
     s16 r5;
@@ -198,7 +198,7 @@ void sub_814A958(u8 rowWidth)
     {
         if (i > 0x1F)
         {
-            *subsprites = gUnknown_0842F780;
+            *subsprites = gOutlineCursorSubsprite_BodyLarge;
             subsprites->x = r2;
             r2 += 32;
             r5 = rowWidth;
@@ -209,14 +209,14 @@ void sub_814A958(u8 rowWidth)
             r5 = rowWidth;
             if (_a > 0x27 && i > 8)
             {
-                *subsprites = gUnknown_0842F780;
+                *subsprites = gOutlineCursorSubsprite_BodyLarge;
                 subsprites->x = (r2 - 32) + (i & ~7);
                 r2 += i & 0x18;
             }
             //_0814AA0A
             else
             {
-                *subsprites = gUnknown_0842F788;
+                *subsprites = gOutlineCursorSubsprite_BodySmall;
                 subsprites->x = r2;
                 r2 += 8;
             }
@@ -227,17 +227,17 @@ void sub_814A958(u8 rowWidth)
         i = r5;
     }
     //_0814AA3A
-    *subsprites = gUnknown_0842F790;
+    *subsprites = gOutlineCursorSubsprite_Right;
     subsprites->x = r2 - 7 + i;
     count++;
-    if (gUnknown_0203A3D0 != MAX_SPRITES)
-        SetSubspriteTables(&gSprites[gUnknown_0203A3D0], gSubspriteTables_842F5C0 + count);
-    if (gUnknown_0203A3D1 != MAX_SPRITES)
-        SetSubspriteTables(&gSprites[gUnknown_0203A3D1], gSubspriteTables_842F5C0 + count);
+    if (sOutlineCursorSpriteId != MAX_SPRITES)
+        SetSubspriteTables(&gSprites[sOutlineCursorSpriteId], gDynamicOutlineCursorSubspriteTables + count);
+    if (sOutlineCursorWindowSpriteId != MAX_SPRITES)
+        SetSubspriteTables(&gSprites[sOutlineCursorWindowSpriteId], gDynamicOutlineCursorSubspriteTables + count);
 }
 #else
 NAKED
-void sub_814A958(u8 rowWidth)
+void SetOutlineCursorWidth(u8 rowWidth)
 {
     asm(".syntax unified\n\
     push {r4-r7,lr}\n\
@@ -295,10 +295,10 @@ _0814A99E:\n\
     lsls r5, r3, 16\n\
     b _0814AA20\n\
     .align 2, 0\n\
-_0814A9C4: .4byte gMenuCursorSubsprites\n\
+_0814A9C4: .4byte sMenuCursorSubsprites\n\
 _0814A9C8: .4byte 0x0000ffff\n\
-_0814A9CC: .4byte gUnknown_0842F780\n\
-_0814A9D0: .4byte gUnknown_0842F788\n\
+_0814A9CC: .4byte gOutlineCursorSubsprite_BodyLarge\n\
+_0814A9D0: .4byte gOutlineCursorSubsprite_BodySmall\n\
 _0814A9D4:\n\
     ldr r6, [sp]\n\
     lsls r5, r6, 16\n\
@@ -410,17 +410,17 @@ _0814AA98:\n\
     pop {r0}\n\
     bx r0\n\
     .align 2, 0\n\
-_0814AAA8: .4byte gUnknown_0842F790\n\
-_0814AAAC: .4byte gUnknown_0203A3D0\n\
+_0814AAA8: .4byte gOutlineCursorSubsprite_Right\n\
+_0814AAAC: .4byte sOutlineCursorSpriteId\n\
 _0814AAB0: .4byte gSprites\n\
-_0814AAB4: .4byte gSubspriteTables_842F5C0\n\
-_0814AAB8: .4byte gUnknown_0203A3D1\n\
+_0814AAB4: .4byte gDynamicOutlineCursorSubspriteTables\n\
+_0814AAB8: .4byte sOutlineCursorWindowSpriteId\n\
     .syntax divided\n");
 }
 #endif
 #elif GERMAN
 NAKED
-void sub_814A958(u8 rowWidth)
+void SetOutlineCursorWidth(u8 rowWidth)
 {
     asm(".syntax unified\n\
     push {r4-r7,lr}\n\
@@ -430,11 +430,11 @@ void sub_814A958(u8 rowWidth)
     push {r5-r7}\n\
     sub sp, 0x4\n\
     lsls r0, 24\n\
-    ldr r4, _0814A9C4 @ =gMenuCursorSubsprites\n\
+    ldr r4, _0814A9C4 @ =sMenuCursorSubsprites\n\
     ldr r2, _0814A9C8 @ =0x0000ffff\n\
     lsrs r0, 24\n\
     str r0, [sp]\n\
-    ldr r0, _0814A9CC @ =gUnknown_0842F780\n\
+    ldr r0, _0814A9CC @ =gOutlineCursorSubsprite_Left\n\
     ldr r1, [r0, 0x4]\n\
     ldr r0, [r0]\n\
     str r0, [r4]\n\
@@ -450,13 +450,13 @@ void sub_814A958(u8 rowWidth)
     asrs r0, 16\n\
     cmp r0, 0x7\n\
     ble _0814AA3E\n\
-    ldr r0, _0814A9D0 @ =gUnknown_0842F788\n\
+    ldr r0, _0814A9D0 @ =gOutlineCursorSubsprite_BodyLarge\n\
     mov r12, r0\n\
     mov r8, r1\n\
     movs r1, 0x8\n\
     negs r1, r1\n\
     mov r10, r1\n\
-    ldr r5, _0814A9D4 @ =gUnknown_0842F790\n\
+    ldr r5, _0814A9D4 @ =gOutlineCursorSubsprite_BodySmall\n\
     mov r9, r5\n\
 _0814A99E:\n\
     lsls r0, r3, 16\n\
@@ -478,11 +478,11 @@ _0814A99E:\n\
     lsls r5, r3, 16\n\
     b _0814AA24\n\
     .align 2, 0\n\
-_0814A9C4: .4byte gMenuCursorSubsprites\n\
+_0814A9C4: .4byte sMenuCursorSubsprites\n\
 _0814A9C8: .4byte 0x0000ffff\n\
-_0814A9CC: .4byte gUnknown_0842F780\n\
-_0814A9D0: .4byte gUnknown_0842F788\n\
-_0814A9D4: .4byte gUnknown_0842F790\n\
+_0814A9CC: .4byte gOutlineCursorSubsprite_Left\n\
+_0814A9D0: .4byte gOutlineCursorSubsprite_BodyLarge\n\
+_0814A9D4: .4byte gOutlineCursorSubsprite_BodySmall\n\
 _0814A9D8:\n\
     ldr r6, [sp]\n\
     lsls r5, r6, 16\n\
@@ -538,7 +538,7 @@ _0814AA24:\n\
     cmp r1, 0x7\n\
     bgt _0814A99E\n\
 _0814AA3E:\n\
-    ldr r5, _0814AAAC @ =gUnknown_0842F798\n\
+    ldr r5, _0814AAAC @ =gOutlineCursorSubsprite_Right\n\
     ldr r0, [r5]\n\
     ldr r1, [r5, 0x4]\n\
     str r0, [r4]\n\
@@ -553,7 +553,7 @@ _0814AA3E:\n\
     adds r0, r7, 0x1\n\
     lsls r0, 24\n\
     lsrs r7, r0, 24\n\
-    ldr r6, _0814AAB0 @ =gUnknown_0203A3D0\n\
+    ldr r6, _0814AAB0 @ =sOutlineCursorSpriteId\n\
     ldrb r0, [r6]\n\
     cmp r0, 0x40\n\
     beq _0814AA7C\n\
@@ -564,12 +564,12 @@ _0814AA3E:\n\
     ldr r1, _0814AAB4 @ =gSprites\n\
     adds r2, r0, r1\n\
     lsls r1, r7, 3\n\
-    ldr r0, _0814AAB8 @ =gSubspriteTables_842F5C0\n\
+    ldr r0, _0814AAB8 @ =gDynamicOutlineCursorSubspriteTables\n\
     adds r1, r0\n\
     adds r0, r2, 0\n\
     bl SetSubspriteTables\n\
 _0814AA7C:\n\
-    ldr r1, _0814AABC @ =gUnknown_0203A3D1\n\
+    ldr r1, _0814AABC @ =sOutlineCursorWindowSpriteId\n\
     ldrb r0, [r1]\n\
     cmp r0, 0x40\n\
     beq _0814AA9C\n\
@@ -580,7 +580,7 @@ _0814AA7C:\n\
     ldr r1, _0814AAB4 @ =gSprites\n\
     adds r2, r0, r1\n\
     lsls r1, r7, 3\n\
-    ldr r0, _0814AAB8 @ =gSubspriteTables_842F5C0\n\
+    ldr r0, _0814AAB8 @ =gDynamicOutlineCursorSubspriteTables\n\
     adds r1, r0\n\
     adds r0, r2, 0\n\
     bl SetSubspriteTables\n\
@@ -594,156 +594,156 @@ _0814AA9C:\n\
     pop {r0}\n\
     bx r0\n\
     .align 2, 0\n\
-_0814AAAC: .4byte gUnknown_0842F798\n\
-_0814AAB0: .4byte gUnknown_0203A3D0\n\
+_0814AAAC: .4byte gOutlineCursorSubsprite_Right\n\
+_0814AAB0: .4byte sOutlineCursorSpriteId\n\
 _0814AAB4: .4byte gSprites\n\
-_0814AAB8: .4byte gSubspriteTables_842F5C0\n\
-_0814AABC: .4byte gUnknown_0203A3D1\n\
+_0814AAB8: .4byte gDynamicOutlineCursorSubspriteTables\n\
+_0814AABC: .4byte sOutlineCursorWindowSpriteId\n\
     .syntax divided\n");
 }
 #endif
 
-void sub_814AABC(void (*callback)(struct Sprite *))
+void SetOutlineCursorCallback(void (*callback)(struct Sprite *))
 {
     struct Sprite *sprite;
 
-    if (gUnknown_0203A3D0 != MAX_SPRITES)
+    if (sOutlineCursorSpriteId != MAX_SPRITES)
     {
-        sprite = &gSprites[gUnknown_0203A3D0];
+        sprite = &gSprites[sOutlineCursorSpriteId];
         sprite->callback = callback;
     }
 
-    if (gUnknown_0203A3D1 != MAX_SPRITES)
+    if (sOutlineCursorWindowSpriteId != MAX_SPRITES)
     {
-        sprite = &gSprites[gUnknown_0203A3D1];
+        sprite = &gSprites[sOutlineCursorWindowSpriteId];
         sprite->callback = callback;
     }
 
     return;
 }
 
-void sub_814AAF8(u16 a1)
+void UpdateOutlineCursorPaletteByColor(u16 color)
 {
     struct Sprite *sprite;
     u8 palNum;
-    u8 v3;
-    u16 v4;
+    u8 colorIndex;
+    u16 paletteEntryIndex;
 
-    if (gUnknown_0203A3D0 != MAX_SPRITES)
+    if (sOutlineCursorSpriteId != MAX_SPRITES)
     {
-        sprite = &gSprites[gUnknown_0203A3D0];
+        sprite = &gSprites[sOutlineCursorSpriteId];
         if (sprite->template->paletteTag == TAG_NONE)
         {
-            for (palNum = 0, v3 = 0xF, v4 = 0; v4 < BG_PLTT_SIZE / sizeof(u16); v4++)
+            for (palNum = 0, colorIndex = 0xF, paletteEntryIndex = 0; paletteEntryIndex < BG_PLTT_SIZE / sizeof(u16); paletteEntryIndex++)
             {
-                if (gPlttBufferUnfaded[v4] == a1)
+                if (gPlttBufferUnfaded[paletteEntryIndex] == color)
                 {
-                    palNum = v4 >> 4;
-                    v3 = v4 & 0xF;
+                    palNum = paletteEntryIndex >> 4;
+                    colorIndex = paletteEntryIndex & 0xF;
                 }
             }
             sprite->oam.paletteNum = palNum;
-            RequestSpriteSheetCopy(&gUnknown_0842F140[v3 & 0xF]);
+            RequestSpriteSheetCopy(&gOutlineCursorSpriteSheets[colorIndex & 0xF]);
         }
     }
     return;
 }
 
-void sub_814AB84(void)
+void DestroyOutlineCursorWindowSprite(void)
 {
     struct Sprite *sprite;
 
-    if (gUnknown_0203A3D1 != MAX_SPRITES)
+    if (sOutlineCursorWindowSpriteId != MAX_SPRITES)
     {
-        sprite = &gSprites[gUnknown_0203A3D1];
+        sprite = &gSprites[sOutlineCursorWindowSpriteId];
         FreeSpriteOamMatrix(sprite);
         DestroySprite(sprite);
-        gUnknown_0203A3D1 = MAX_SPRITES;
+        sOutlineCursorWindowSpriteId = MAX_SPRITES;
 
-        if (!gUnknown_0203A3D3)
+        if (!sWasObjWindowEnabled)
             REG_DISPCNT &= ~DISPCNT_OBJWIN_ON;
-        *(u8 *)(REG_ADDR_WINOUT + 1) = gUnknown_0203A3D4;
+        *(u8 *)(REG_ADDR_WINOUT + 1) = sSavedWinOutHigh;
     }
     return;
 }
 
-void unref_sub_814ABE4(int a1)
+void SetOutlineCursorWindowSubsprites(int tableIndex)
 {
     struct Sprite *sprite;
 
-    CpuCopy16(gUnknown_0842F5BC[a1], &gMenuCursorSubsprites, sizeof(gMenuCursorSubsprites));
+    CpuCopy16(gOutlineCursorWindowSubspritePointers[tableIndex], &sMenuCursorSubsprites, sizeof(sMenuCursorSubsprites));
 
-    if (gUnknown_0203A3D0 != MAX_SPRITES)
+    if (sOutlineCursorSpriteId != MAX_SPRITES)
     {
-        sprite = &gSprites[gUnknown_0203A3D0];
-        SetSubspriteTables(sprite, &gUnknown_0842F758[a1]);
+        sprite = &gSprites[sOutlineCursorSpriteId];
+        SetSubspriteTables(sprite, &gOutlineCursorWindowSubspriteTable[tableIndex]);
     }
-    if (gUnknown_0203A3D1 != MAX_SPRITES)
+    if (sOutlineCursorWindowSpriteId != MAX_SPRITES)
     {
-        sprite = &gSprites[gUnknown_0203A3D1];
-        SetSubspriteTables(sprite, &gUnknown_0842F758[a1]);
+        sprite = &gSprites[sOutlineCursorWindowSpriteId];
+        SetSubspriteTables(sprite, &gOutlineCursorWindowSubspriteTable[tableIndex]);
     }
     return;
 }
 
-u8 CreateBlendedOutlineCursor(u8 subpriority, u16 paletteTag, u8 a3, u16 a4, u8 a5)
+u8 CreateBlendedOutlineCursor(u8 subpriority, u16 paletteTag, u8 colorIndex, u16 color, u8 widthIndex)
 {
-    int v8;
+    int templateIndex;
     struct Sprite *sprite;
 
-    if (gUnknown_0203A3D2 != MAX_SPRITES)
-        MenuCursor_Destroy814AD44();
+    if (sBlendedOutlineCursorSpriteId != MAX_SPRITES)
+        DestroyBlendedOutlineCursor();
 
-    v8 = 1;
+    templateIndex = 1;
 
     if (paletteTag == TAG_NONE)
     {
-        gUnknown_0203A360[a3 & 0xF] = a4;
-        if (LoadSpritePalette(&gUnknown_0842F248) != 0xFF )
+        sMenuCursorPalette[colorIndex & 0xF] = color;
+        if (LoadSpritePalette(&gBlendedOutlineCursorSpritePalette) != 0xFF )
         {
             paletteTag = 0xFFF1;
-            v8 = 0;
+            templateIndex = 0;
         }
     }
 
-    LoadSpriteSheetDeferred(&gUnknown_0842F1C0[a3 & 0xF]);
+    LoadSpriteSheetDeferred(&gBlendedOutlineCursorSpriteSheets[colorIndex & 0xF]);
 #if ENGLISH
-    gUnknown_0203A3D2 = CreateSprite(&gSpriteTemplate_842F298[v8], 0, DISPLAY_HEIGHT, subpriority);
+    sBlendedOutlineCursorSpriteId = CreateSprite(&gBlendedOutlineCursorSpriteTemplates[templateIndex], 0, DISPLAY_HEIGHT, subpriority);
 #elif GERMAN
-    gUnknown_0203A3D2 = CreateSprite(&gSpriteTemplate_842F298[v8], 0, DISPLAY_HEIGHT + 1, subpriority);
+    sBlendedOutlineCursorSpriteId = CreateSprite(&gBlendedOutlineCursorSpriteTemplates[templateIndex], 0, DISPLAY_HEIGHT + 1, subpriority);
 #endif
 
-    if (gUnknown_0203A3D2 != MAX_SPRITES)
+    if (sBlendedOutlineCursorSpriteId != MAX_SPRITES)
     {
-        sprite = &gSprites[gUnknown_0203A3D2];
+        sprite = &gSprites[sBlendedOutlineCursorSpriteId];
 
         if (paletteTag == TAG_NONE)
             sprite->oam.paletteNum = 0;
         else
             sprite->oam.paletteNum = IndexOfSpritePaletteTag(paletteTag);
     }
-    sub_814ADF4(a5);
+    SetBlendedOutlineCursorWidth(widthIndex);
 
-    return gUnknown_0203A3D2;
+    return sBlendedOutlineCursorSpriteId;
 }
 
-void MenuCursor_Destroy814AD44(void)
+void DestroyBlendedOutlineCursor(void)
 {
-    if (gUnknown_0203A3D2 != MAX_SPRITES)
+    if (sBlendedOutlineCursorSpriteId != MAX_SPRITES)
     {
-        LoadTilesForSpriteSheet(&gUnknown_0842F1C0[0]);
-        DestroySpriteAndFreeResources(&gSprites[gUnknown_0203A3D2]);
-        gUnknown_0203A3D2 = MAX_SPRITES;
+        LoadTilesForSpriteSheet(&gBlendedOutlineCursorSpriteSheets[0]);
+        DestroySpriteAndFreeResources(&gSprites[sBlendedOutlineCursorSpriteId]);
+        sBlendedOutlineCursorSpriteId = MAX_SPRITES;
     }
     return;
 }
 
-void MenuCursor_SetPos814AD7C(u8 x, u8 y)
+void SetBlendedOutlineCursorPosition(u8 x, u8 y)
 {
     struct Sprite *sprite;
-    if (gUnknown_0203A3D2 != MAX_SPRITES)
+    if (sBlendedOutlineCursorSpriteId != MAX_SPRITES)
     {
-        sprite = &gSprites[gUnknown_0203A3D2];
+        sprite = &gSprites[sBlendedOutlineCursorSpriteId];
         sprite->invisible = FALSE;
         sprite->centerToCornerVecX = 0;
         sprite->centerToCornerVecY = 0;
@@ -753,29 +753,29 @@ void MenuCursor_SetPos814AD7C(u8 x, u8 y)
     return;
 }
 
-void sub_814ADC8()
+void HideBlendedOutlineCursor()
 {
     struct Sprite *sprite;
-    if (gUnknown_0203A3D2 != MAX_SPRITES)
+    if (sBlendedOutlineCursorSpriteId != MAX_SPRITES)
     {
-        sprite = &gSprites[gUnknown_0203A3D2];
+        sprite = &gSprites[sBlendedOutlineCursorSpriteId];
         sprite->invisible = TRUE;
     }
     return;
 }
 
-void sub_814ADF4(u8 a1)
+void SetBlendedOutlineCursorWidth(u8 widthIndex)
 {
-    if (a1 > ARRAY_COUNT(gSubspriteTables_842F6C0) - 1)
-        a1 = 0;
+    if (widthIndex > ARRAY_COUNT(gBlendedOutlineCursorSubspriteTables) - 1)
+        widthIndex = 0;
 
-    if (gUnknown_0203A3D2 != MAX_SPRITES)
-        SetSubspriteTables(&gSprites[gUnknown_0203A3D2], &gSubspriteTables_842F6C0[a1]);
+    if (sBlendedOutlineCursorSpriteId != MAX_SPRITES)
+        SetSubspriteTables(&gSprites[sBlendedOutlineCursorSpriteId], &gBlendedOutlineCursorSubspriteTables[widthIndex]);
     return;
 }
 
 #if GERMAN
-void nullsub_814B200(void)
+void Special_GermanNoOp(void)
 {
 }
 #endif
