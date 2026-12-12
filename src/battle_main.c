@@ -109,7 +109,7 @@ COMMON_DATA u8 gHealthboxSpriteIds[MAX_BATTLERS_COUNT] = {0};
 COMMON_DATA u8 gBattleControllerData[MAX_BATTLERS_COUNT] = {0}; // Used by the battle controllers to store misc sprite/task IDs for each battler
 extern void (* const sTurnActionsFuncsTable[])(void);
 extern void (* const sEndTurnFuncsTable[])(void);
-extern u8 gUnknown_081D8E0D[];
+extern u8 BattleScript_BattleTowerOrEReaderTrainerBattleWon[];
 extern const u8 *const gBattleScriptsForMoveEffects[];
 extern u8 * const gBattlescriptsForBallThrow[];
 extern u8 * const gBattlescriptsForRunningByItem[];
@@ -4888,7 +4888,7 @@ void HandleEndTurn_BattleWon(void)
     }
     else if (gBattleTypeFlags & (BATTLE_TYPE_BATTLE_TOWER | BATTLE_TYPE_EREADER_TRAINER))
     {
-        gBattlescriptCurrInstr = gUnknown_081D8E0D;
+        gBattlescriptCurrInstr = BattleScript_BattleTowerOrEReaderTrainerBattleWon;
     }
     else if (gBattleTypeFlags & BATTLE_TYPE_TRAINER && !(gBattleTypeFlags & BATTLE_TYPE_LINK))
     {
