@@ -42,7 +42,7 @@ static bool8 FishingPoints(void);
 static void NakaGenderTest_PrintSpeciesName(u8);
 static void NakaGenderTest_PrintSpeciesGender(u8);
 static void NakaGenderTest_PrintSpeciesLevel(u8);
-static void NakaGenderTest_JoypadAction(u8);
+static void NakaGenderTest_MoveCursor(u8);
 static bool8 NakaGenderTest_HandleJoypad(void);
 static u8 NakaGenderTest_ForceRerollPokemon(u8);
 static bool8 SetPokeblock(void);
@@ -51,27 +51,27 @@ static bool8 SetPokeblock(void);
 // TOP MENU
 // =======================================================
 
-static const u8 Str_843E36C[] = _("Berries");
-static const u8 Str_843E374[] = _("Goods");
-static const u8 Str_843E37A[] = _("{PKMN} list");
+static const u8 sText_Berries[] = _("Berries");
+static const u8 sText_Goods[] = _("Goods");
+static const u8 sText_PokemonList[] = _("{PKMN} list");
 static const u8 Str_843E382[] = DTR("トラップ", "Trap");
-static const u8 Str_843E387[] = _("Move your base");
-static const u8 Str_843E396[] = _("Moving {PKMN}");
-static const u8 Str_843E3A0[] = _("Fishing points");
-static const u8 Str_843E3AF[] = _("Set {POKEBLOCK}");
-static const u8 Str_843E3B9[] = _("Make bases(to max)");
-static const u8 Str_843E3CC[] = _("Base location");
+static const u8 sText_MoveYourBase[] = _("Move your base");
+static const u8 sText_MovingPokemon[] = _("Moving {PKMN}");
+static const u8 sText_FishingPoints[] = _("Fishing points");
+static const u8 sText_SetPokeblock[] = _("Set {POKEBLOCK}");
+static const u8 sText_MakeBasesToMax[] = _("Make bases(to max)");
+static const u8 sText_BaseLocation[] = _("Base location");
 
 static const struct MenuAction sNakamuraTopMenuActions[] = {
-	{ Str_843E36C, Give999OfAllBerries },
-	{ Str_843E37A, SwitchToPkmnListMenu },
-	{ Str_843E374, GiveAllDecorations },
-	{ Str_843E387, SwitchToMoveYourBaseSubmenu },
-	{ Str_843E3B9, MakeBasesToMax },
-	{ Str_843E3CC, BaseLocation },
-	{ Str_843E396, MovingPKMN },
-	{ Str_843E3A0, FishingPoints },
-	{ Str_843E3AF, SetPokeblock },
+	{ sText_Berries, Give999OfAllBerries },
+	{ sText_PokemonList, SwitchToPkmnListMenu },
+	{ sText_Goods, GiveAllDecorations },
+	{ sText_MoveYourBase, SwitchToMoveYourBaseSubmenu },
+	{ sText_MakeBasesToMax, MakeBasesToMax },
+	{ sText_BaseLocation, BaseLocation },
+	{ sText_MovingPokemon, MovingPKMN },
+	{ sText_FishingPoints, FishingPoints },
+	{ sText_SetPokeblock, SetPokeblock },
 };
 
 static void DrawNakamuraDebugMenu(void)
@@ -228,9 +228,9 @@ static const u8 sSecretBaseTemplates[] = {
     0xE9,   119,     6,     2 ,
 };
 
-static const u8 Str_843E550[] = _("R");
-static const u8 Str_843E552[] = _("X");
-static const u8 Str_843E554[] = _("Y");
+static const u8 sText_RouteLabel[] = _("R");
+static const u8 sText_XCoordinateLabel[] = _("X");
+static const u8 sText_YCoordinateLabel[] = _("Y");
 static const u8 Str_843E556[] = _(
                                     "♂1\n"
                                     "♂2\n"
@@ -297,7 +297,7 @@ static bool8 MakeBasesToMax(void)
     return TRUE;
 }
 
-static void BaseLocation_GetCurSecretBaseData(u8 * R, u8 * X, u8 * Y)
+static void BaseLocation_GetCurSecretBaseData(u8 * route, u8 * x, u8 * y)
 {
     u8 i;
     u8 sbId = gSaveBlock1.secretBases[sSecretBaseIdx].secretBaseId;
@@ -306,9 +306,9 @@ static void BaseLocation_GetCurSecretBaseData(u8 * R, u8 * X, u8 * Y)
     {
         if (sSecretBaseTemplates[i * 4] == sbId)
         {
-            *R = sSecretBaseTemplates[i * 4 + 1];
-            *X = sSecretBaseTemplates[i * 4 + 2];
-            *Y = sSecretBaseTemplates[i * 4 + 3];
+            *route = sSecretBaseTemplates[i * 4 + 1];
+            *x = sSecretBaseTemplates[i * 4 + 2];
+            *y = sSecretBaseTemplates[i * 4 + 3];
             break;
         }
     }
@@ -330,15 +330,15 @@ static void BaseLocation_Redraw(void)
         GetSecretBaseName(gStringVar1, sSecretBaseIdx);
         Menu_PrintText(gStringVar1, 1, 3);
 
-        Menu_PrintText(Str_843E550, 1, 5);
+        Menu_PrintText(sText_RouteLabel, 1, 5);
         ConvertIntToDecimalStringN(gStringVar1, R, STR_CONV_MODE_LEFT_ALIGN, 3);
         Menu_PrintText(gStringVar1, 2, 5);
 
-        Menu_PrintText(Str_843E552, 1, 7);
+        Menu_PrintText(sText_XCoordinateLabel, 1, 7);
         ConvertIntToDecimalStringN(gStringVar1, X, STR_CONV_MODE_LEFT_ALIGN, 3);
         Menu_PrintText(gStringVar1, 3, 7);
 
-        Menu_PrintText(Str_843E554, 1, 9);
+        Menu_PrintText(sText_YCoordinateLabel, 1, 9);
         ConvertIntToDecimalStringN(gStringVar1, Y, STR_CONV_MODE_LEFT_ALIGN, 3);
         Menu_PrintText(gStringVar1, 3, 9);
     }
@@ -393,8 +393,8 @@ EWRAM_DATA u8 sMoveYourBase_CursorPos = 0;
 EWRAM_DATA u8 sMoveYourBase_XCursorPos = 0;
 EWRAM_DATA u8 sSecretBaseNameCharGroup = 0;
 
-static const u8 Str_843E574[] = _("ー");
-static const u8 Str_843E576[][2] = {
+static const u8 sText_NameCursor[] = _("ー");
+static const u8 sText_SecretBaseNameCharGroups[][2] = {
     _("あ"),
     _("ア"),
     _("A"),
@@ -436,7 +436,7 @@ static void MoveYourBase_Redraw(void)
 static void MoveYourBase_UpdateXCursorPosition(void)
 {
     Menu_BlankWindowRect(2, 5, 11, 6);
-    Menu_PrintText(Str_843E574, sMoveYourBase_XCursorPos + 2, 5);
+    Menu_PrintText(sText_NameCursor, sMoveYourBase_XCursorPos + 2, 5);
 }
 
 static void MoveYourBase_PrintCharacterSetName(void)
@@ -444,7 +444,7 @@ static void MoveYourBase_PrintCharacterSetName(void)
     if (sMoveYourBase_CursorPos)
         Menu_BlankWindowRect(11, 1, 11, 2);
     else
-        Menu_PrintText(Str_843E576[sSecretBaseNameCharGroup], 11, 1);
+        Menu_PrintText(sText_SecretBaseNameCharGroups[sSecretBaseNameCharGroup], 11, 1);
 }
 
 static void MoveYourBase_EditOwnerID(s8 direction)
@@ -465,14 +465,14 @@ static void MoveYourBase_EditOwnerID(s8 direction)
     MoveYourBase_PrintSBOwnerID();
 }
 
-static void MoveYourBase_EditOwnerNameChar(s8 a0)
+static void MoveYourBase_EditOwnerNameChar(s8 charDelta)
 {
     u8 * namePtr = gSaveBlock1.secretBases[sSecretBaseIdx].trainerName;
     u8 r2 = 0;
     u8 r3 = 0;
     u8 i;
 
-    if (a0 == 100)
+    if (charDelta == 100)
     {
         for (i = sMoveYourBase_XCursorPos; i < PLAYER_NAME_LENGTH; i++)
         {
@@ -505,7 +505,7 @@ static void MoveYourBase_EditOwnerNameChar(s8 a0)
                 break;
         }
 
-        namePtr[sMoveYourBase_XCursorPos] += a0;
+        namePtr[sMoveYourBase_XCursorPos] += charDelta;
         if (namePtr[sMoveYourBase_XCursorPos] < r3)
             namePtr[sMoveYourBase_XCursorPos] = r2;
         if (namePtr[sMoveYourBase_XCursorPos] > r2)
@@ -514,7 +514,7 @@ static void MoveYourBase_EditOwnerNameChar(s8 a0)
     MoveYourBase_PrintSBOwnerName();
 }
 
-static bool8 MoveYourBase_HandleJoypad_2(void)
+static bool8 MoveYourBase_EditJoypadAction(void)
 {
     u32 r4 = sMoveYourBase_CursorPos == 0 ? PLAYER_NAME_LENGTH : 10;
 
@@ -624,7 +624,7 @@ static bool8 MoveYourBase_JoypadAction(void)
             sMoveYourBase_XCursorPos = 0;
             MoveYourBase_UpdateXCursorPosition();
             MoveYourBase_PrintCharacterSetName();
-            gMenuCallback = MoveYourBase_HandleJoypad_2;
+            gMenuCallback = MoveYourBase_EditJoypadAction;
         }
         return FALSE;
     }
@@ -654,7 +654,7 @@ static bool8 SwitchToMoveYourBaseSubmenu(void)
 // MOVING PKMN (aka Roamers)
 // =======================================================
 
-static const u8 Str_843E580[] = _(
+static const u8 sText_RoamerActions[] = _(
                                     "ADD\n"
                                     "DEL\n"
                                     "EXIT");
@@ -705,7 +705,7 @@ static bool8 MovingPKMN(void)
     Debug_GetRoamerLocation(gStringVar1);
     Menu_DrawStdWindowFrame(0, 0, 11, 9);
     Menu_PrintText(gStringVar1, 1, 1);
-    Menu_PrintText(Str_843E580, 2, 3);
+    Menu_PrintText(sText_RoamerActions, 2, 3);
     InitMenu(0, 1, 3, 3, 0, 10);
     return FALSE;
 }
@@ -746,7 +746,7 @@ static bool8 GiveAllDecorations(void)
 // =======================================================
 
 #if (ENGLISH && REVISION == 0)
-static const u8 Str_843E58D[] = _(
+static const u8 sText_FishingLocations[] = _(
                                     "つりばしょ     R119\n"
                                     " Y1\n"
                                     " Y2\n"
@@ -756,7 +756,7 @@ static const u8 Str_843E58D[] = _(
                                     "\n"
                                     "じぶんのまえ");
 #else
-static const u8 Str_843E58D[] = _(
+static const u8 sText_FishingLocations[] = _(
                                     "Fishing location R119\n"
                                     " Y1\n"
                                     " Y2\n"
@@ -835,7 +835,7 @@ static bool8 FishingPoints(void)
 
     Menu_EraseWindowRect(0, 0, 29, 19);
     Menu_DrawStdWindowFrame(0, 0, 16, 19);
-    Menu_PrintText(Str_843E58D, 1, 1);
+    Menu_PrintText(sText_FishingLocations, 1, 1);
 
     ConvertIntToDecimalStringN(gStringVar1, FishingPoints_CountFishingTilesInMapThird(0), STR_CONV_MODE_RIGHT_ALIGN, 5);
     Menu_PrintText(gStringVar1, 5, 3);
@@ -887,12 +887,12 @@ static bool8 FishingPoints(void)
 static struct {
     s16 species;
     s8 level;
-    u8 unk3;
+    u8 hasSelectedSpecies;
 } sNakaGenderTestData[PARTY_SIZE];
 
 EWRAM_DATA u8 sNakaGenderTest_CursorPosition = 0;
-static const u8 _843E5D1[] = {0x0F, 0x16, 0x19};
-static const u8 Str_843E5D4[] = DTR(
+static const u8 sGenderTestCursorXPositions[] = {0x0F, 0x16, 0x19};
+static const u8 sText_GenderTestInstructions[] = DTR(
                                     "Aボタン　{TALL_PLUS}　　Bボタン　ー\n"
                                     "START　けってい",
                                     "A BUTTON {TALL_PLUS}    B BUTTON {JPN}ー{ENG}\n"
@@ -904,7 +904,7 @@ void NakaGenderTest(void)
 
     Menu_DrawStdWindowFrame(14, 0, 29, 13);
     Menu_DrawStdWindowFrame(0, 14, 29, 19);
-    Menu_PrintText(Str_843E5D4, 1, 15);
+    Menu_PrintText(sText_GenderTestInstructions, 1, 15);
 
     for (i = 0; i < PARTY_SIZE; i++)
     {
@@ -918,7 +918,7 @@ void NakaGenderTest(void)
         }
         else
             sNakaGenderTestData[i].level = MIN_LEVEL;
-        sNakaGenderTestData[i].unk3 = 0;
+        sNakaGenderTestData[i].hasSelectedSpecies = 0;
     }
 
     sNakaGenderTest_CursorPosition = 0;
@@ -960,44 +960,44 @@ static void NakaGenderTest_RedrawCurrent(u8 i)
         NakaGenderTest_PrintSpeciesGender(i);
         NakaGenderTest_PrintSpeciesLevel(i);
     }
-    NakaGenderTest_JoypadAction(5);
+    NakaGenderTest_MoveCursor(5);
 }
 
-static void NakaGenderTest_AdjustSpecies(u8 i, s8 dirn)
+static void NakaGenderTest_AdjustSpecies(u8 partySlot, s8 speciesDelta)
 {
-    if (sNakaGenderTestData[i].species == SPECIES_NONE && sNakaGenderTestData[i].unk3 == 0 && dirn == 1)
-        sNakaGenderTestData[i].species = SPECIES_TREECKO - 1;
-    sNakaGenderTestData[i].species += dirn;
-    if (sNakaGenderTestData[i].species >= SPECIES_CHIMECHO)
-        sNakaGenderTestData[i].species -= SPECIES_CHIMECHO;
-    if (sNakaGenderTestData[i].species < 0)
-        sNakaGenderTestData[i].species += SPECIES_CHIMECHO;
-    CreateMon(gPlayerParty + i, sNakaGenderTestData[i].species, sNakaGenderTestData[i].level, USE_RANDOM_IVS, FALSE, 0, OT_ID_PLAYER_ID, 0);
-    sNakaGenderTestData[i].unk3 = 1;
+    if (sNakaGenderTestData[partySlot].species == SPECIES_NONE && sNakaGenderTestData[partySlot].hasSelectedSpecies == 0 && speciesDelta == 1)
+        sNakaGenderTestData[partySlot].species = SPECIES_TREECKO - 1;
+    sNakaGenderTestData[partySlot].species += speciesDelta;
+    if (sNakaGenderTestData[partySlot].species >= SPECIES_CHIMECHO)
+        sNakaGenderTestData[partySlot].species -= SPECIES_CHIMECHO;
+    if (sNakaGenderTestData[partySlot].species < 0)
+        sNakaGenderTestData[partySlot].species += SPECIES_CHIMECHO;
+    CreateMon(gPlayerParty + partySlot, sNakaGenderTestData[partySlot].species, sNakaGenderTestData[partySlot].level, USE_RANDOM_IVS, FALSE, 0, OT_ID_PLAYER_ID, 0);
+    sNakaGenderTestData[partySlot].hasSelectedSpecies = 1;
 }
 
-static void NakaGenderTest_RerollPokemon(u8 i)
+static void NakaGenderTest_RerollPokemon(u8 partySlot)
 {
-    if (sNakaGenderTestData[i].species != SPECIES_NONE)
-        NakaGenderTest_ForceRerollPokemon(i);
+    if (sNakaGenderTestData[partySlot].species != SPECIES_NONE)
+        NakaGenderTest_ForceRerollPokemon(partySlot);
 }
 
-static void NakaGenderTest_AdjustLevel(u8 i, s8 dirn)
+static void NakaGenderTest_AdjustLevel(u8 partySlot, s8 levelDelta)
 {
-    if (sNakaGenderTestData[i].species != SPECIES_NONE)
+    if (sNakaGenderTestData[partySlot].species != SPECIES_NONE)
     {
-        sNakaGenderTestData[i].level += dirn;
-        if (sNakaGenderTestData[i].level > MAX_LEVEL)
-            sNakaGenderTestData[i].level = MIN_LEVEL;
-        if (sNakaGenderTestData[i].level < MIN_LEVEL)
-            sNakaGenderTestData[i].level = MAX_LEVEL;
-        SetMonData(gPlayerParty + i, MON_DATA_EXP, gExperienceTables[gSpeciesInfo[sNakaGenderTestData[i].species].growthRate] + sNakaGenderTestData[i].level);
+        sNakaGenderTestData[partySlot].level += levelDelta;
+        if (sNakaGenderTestData[partySlot].level > MAX_LEVEL)
+            sNakaGenderTestData[partySlot].level = MIN_LEVEL;
+        if (sNakaGenderTestData[partySlot].level < MIN_LEVEL)
+            sNakaGenderTestData[partySlot].level = MAX_LEVEL;
+        SetMonData(gPlayerParty + partySlot, MON_DATA_EXP, gExperienceTables[gSpeciesInfo[sNakaGenderTestData[partySlot].species].growthRate] + sNakaGenderTestData[partySlot].level);
 // TODO: check other revisions
 #if (ENGLISH && REVISION == 0)
-        CalculateMonStats(gPlayerParty + i);
+        CalculateMonStats(gPlayerParty + partySlot);
 #else
         // Same function, but without the Shedninja specific code.
-        Nakamura_NakaGenderTest_RecalcStats(gPlayerParty + i);
+        Nakamura_NakaGenderTest_RecalcStats(gPlayerParty + partySlot);
 #endif
     }
 }
@@ -1028,75 +1028,75 @@ static void NakaGenderTest_PartyCompactionEnsureAtLeastOne(void)
     }
 }
 
-static void NakaGenderTest_JoypadAction(u8 i)
+static void NakaGenderTest_MoveCursor(u8 direction)
 {
-    u8 q;
-    u8 r;
+    u8 column;
+    u8 row;
     PlaySE(SE_SELECT);
-    q = sNakaGenderTest_CursorPosition / PARTY_SIZE;
-    r = sNakaGenderTest_CursorPosition % PARTY_SIZE;
-    Menu_BlankWindowRect(_843E5D1[q], r * 2 + 1, _843E5D1[q], r * 2 + 2);
+    column = sNakaGenderTest_CursorPosition / PARTY_SIZE;
+    row = sNakaGenderTest_CursorPosition % PARTY_SIZE;
+    Menu_BlankWindowRect(sGenderTestCursorXPositions[column], row * 2 + 1, sGenderTestCursorXPositions[column], row * 2 + 2);
 
-    if (i == 0)
+    if (direction == 0)
     {
-        if (r != 0)
+        if (row != 0)
             sNakaGenderTest_CursorPosition--;
         else
-            sNakaGenderTest_CursorPosition = q * PARTY_SIZE + (PARTY_SIZE - 1);
+            sNakaGenderTest_CursorPosition = column * PARTY_SIZE + (PARTY_SIZE - 1);
     }
 
-    if (i == 1)
+    if (direction == 1)
     {
-        if (r != PARTY_SIZE - 1)
+        if (row != PARTY_SIZE - 1)
             sNakaGenderTest_CursorPosition++;
         else
-            sNakaGenderTest_CursorPosition = q * PARTY_SIZE;
+            sNakaGenderTest_CursorPosition = column * PARTY_SIZE;
     }
 
-    if (i == 2)
+    if (direction == 2)
     {
-        if (q != 0)
+        if (column != 0)
             sNakaGenderTest_CursorPosition -= PARTY_SIZE;
         else
-            sNakaGenderTest_CursorPosition = PARTY_SIZE * 2 + r;
+            sNakaGenderTest_CursorPosition = PARTY_SIZE * 2 + row;
     }
 
-    if (i == 3)
+    if (direction == 3)
     {
-        if (q != 2)
+        if (column != 2)
             sNakaGenderTest_CursorPosition += PARTY_SIZE;
         else
-            sNakaGenderTest_CursorPosition = r;
+            sNakaGenderTest_CursorPosition = row;
     }
 
-    q = sNakaGenderTest_CursorPosition / PARTY_SIZE;
-    r = sNakaGenderTest_CursorPosition % PARTY_SIZE;
-    PrintTriangleCursorWithPalette(_843E5D1[q], r * 2 + 1, 0xFF);
+    column = sNakaGenderTest_CursorPosition / PARTY_SIZE;
+    row = sNakaGenderTest_CursorPosition % PARTY_SIZE;
+    PrintTriangleCursorWithPalette(sGenderTestCursorXPositions[column], row * 2 + 1, 0xFF);
 }
 
 static bool8 NakaGenderTest_HandleJoypad(void)
 {
     if (JOY_NEW(DPAD_UP))
     {
-        NakaGenderTest_JoypadAction(0);
+        NakaGenderTest_MoveCursor(0);
         return FALSE;
     }
 
     if (JOY_NEW(DPAD_DOWN))
     {
-        NakaGenderTest_JoypadAction(1);
+        NakaGenderTest_MoveCursor(1);
         return FALSE;
     }
 
     if (JOY_NEW(DPAD_LEFT))
     {
-        NakaGenderTest_JoypadAction(2);
+        NakaGenderTest_MoveCursor(2);
         return FALSE;
     }
 
     if (JOY_NEW(DPAD_RIGHT))
     {
-        NakaGenderTest_JoypadAction(3);
+        NakaGenderTest_MoveCursor(3);
         return FALSE;
     }
 
@@ -1158,15 +1158,15 @@ static bool8 NakaGenderTest_HandleJoypad(void)
     return FALSE;
 }
 
-static u8 NakaGenderTest_ForceRerollPokemon(u8 i)
+static u8 NakaGenderTest_ForceRerollPokemon(u8 partySlot)
 {
-    u16 species = GetMonData(gPlayerParty + i, MON_DATA_SPECIES);
-    u8 gender = GetMonGender(gPlayerParty + i);
+    u16 species = GetMonData(gPlayerParty + partySlot, MON_DATA_SPECIES);
+    u8 gender = GetMonGender(gPlayerParty + partySlot);
     u8 ratio = gSpeciesInfo[species].genderRatio;
     u32 personality;
 
     if (ratio == MON_MALE || ratio == MON_FEMALE || ratio ==  MON_GENDERLESS)
-        return GetMonGender(gPlayerParty + i);
+        return GetMonGender(gPlayerParty + partySlot);
 
     switch (gender)
     {
@@ -1186,8 +1186,8 @@ static u8 NakaGenderTest_ForceRerollPokemon(u8 i)
         personality |= (Random() << 16);
     } while (GetGenderFromSpeciesAndPersonality(species, personality) != ratio);
 
-    GetMonData(gPlayerParty + i, MON_DATA_IVS);
-    CreateMon(gPlayerParty + i, sNakaGenderTestData[i].species, sNakaGenderTestData[i].level, USE_RANDOM_IVS, TRUE, personality, OT_ID_PLAYER_ID, 0);
+    GetMonData(gPlayerParty + partySlot, MON_DATA_IVS);
+    CreateMon(gPlayerParty + partySlot, sNakaGenderTestData[partySlot].species, sNakaGenderTestData[partySlot].level, USE_RANDOM_IVS, TRUE, personality, OT_ID_PLAYER_ID, 0);
     return ratio;
 }
 
@@ -1713,7 +1713,7 @@ static u8 SetPokeblock_CalcColor(u8 * dest, struct Pokeblock * pokeblock)
 }
 #endif // NONMATCHING
 
-static void NakaDebug_PrintNum3Chars(u8 * buff, s16 a1)
+static void NakaDebug_PrintNum3Chars(u8 * str, s16 value)
 {
     u8 i;
     s16 divisor;
@@ -1721,100 +1721,100 @@ static void NakaDebug_PrintNum3Chars(u8 * buff, s16 a1)
     s16 printZero;
 
     for (i = 0; i < 4; i++)
-        buff[i] = CHAR_SPACE;
-    buff[4] = EOS;
+        str[i] = CHAR_SPACE;
+    str[4] = EOS;
 
-    if (a1 == 0)
-        buff[3] = CHAR_0;
-    else if (a1 > 0)
+    if (value == 0)
+        str[3] = CHAR_0;
+    else if (value > 0)
     {
         divisor = 100;
         printZero = FALSE;
         for (i = 0; i < 3; i++)
         {
-            quot = a1 / divisor;
+            quot = value / divisor;
             if (printZero || i == 2 || quot != 0)
             {
-                buff[i + 1] = CHAR_0 + quot;
+                str[i + 1] = CHAR_0 + quot;
                 printZero = TRUE;
             }
-            a1 %= divisor;
+            value %= divisor;
             divisor /= 10;
         }
     }
-    else if (a1 < 0)
+    else if (value < 0)
     {
-        a1 = -a1;
+        value = -value;
         divisor = 100;
         printZero = FALSE;
         for (i = 0; i < 3; i++)
         {
-            quot = a1 / divisor;
+            quot = value / divisor;
             if (printZero || i == 2 || quot != 0)
             {
-                buff[i + 1] = CHAR_0 + quot;
+                str[i + 1] = CHAR_0 + quot;
                 if (!printZero)
-                    buff[i] = CHAR_HYPHEN;
+                    str[i] = CHAR_HYPHEN;
                 printZero = TRUE;
             }
-            a1 %= divisor;
+            value %= divisor;
             divisor /= 10;
         }
     }
 }
 
-static void SetPokeblock_PrintFlavorValue(u8 a0)
+static void SetPokeblock_PrintFlavorValue(u8 flavorIndex)
 {
     struct Pokeblock *pkblk = &sPokeblock;
 
-    if (a0 == FLAVOR_SPICY)
+    if (flavorIndex == FLAVOR_SPICY)
     {
         NakaDebug_PrintNum3Chars(gStringVar1, pkblk->spicy);
         Menu_PrintText(gStringVar1, 8, 3);
     }
-    else if (a0 == FLAVOR_DRY)
+    else if (flavorIndex == FLAVOR_DRY)
     {
         NakaDebug_PrintNum3Chars(gStringVar1, pkblk->dry);
         Menu_PrintText(gStringVar1, 8, 5);
     }
-    else if (a0 == FLAVOR_SWEET)
+    else if (flavorIndex == FLAVOR_SWEET)
     {
         NakaDebug_PrintNum3Chars(gStringVar1, pkblk->sweet);
         Menu_PrintText(gStringVar1, 8, 7);
     }
-    else if (a0 == FLAVOR_BITTER)
+    else if (flavorIndex == FLAVOR_BITTER)
     {
         NakaDebug_PrintNum3Chars(gStringVar1, pkblk->bitter);
         Menu_PrintText(gStringVar1, 8, 9);
     }
-    else if (a0 == FLAVOR_SOUR)
+    else if (flavorIndex == FLAVOR_SOUR)
     {
         NakaDebug_PrintNum3Chars(gStringVar1, pkblk->sour);
         Menu_PrintText(gStringVar1, 8, 11);
     }
-    else if (a0 == (PBLOCK_FEEL - PBLOCK_SPICY))
+    else if (flavorIndex == (PBLOCK_FEEL - PBLOCK_SPICY))
     {
         NakaDebug_PrintNum3Chars(gStringVar1, pkblk->feel);
         Menu_PrintText(gStringVar1, 8, 13);
     }
 }
 
-static void SetPokeblock_AdjustFlavor(u8 a0, s8 a1)
+static void SetPokeblock_AdjustFlavor(u8 flavorIndex, s8 delta)
 {
     struct Pokeblock *pkblk = &sPokeblock;
 
-    if (a0 == FLAVOR_SPICY)
-        pkblk->spicy += a1;
-    else if (a0 == FLAVOR_DRY)
-        pkblk->dry += a1;
-    else if (a0 == FLAVOR_SWEET)
-        pkblk->sweet += a1;
-    else if (a0 == FLAVOR_BITTER)
-        pkblk->bitter += a1;
-    else if (a0 == FLAVOR_SOUR)
-        pkblk->sour += a1;
-    else if (a0 == (PBLOCK_FEEL - PBLOCK_SPICY))
-        pkblk->feel += a1;
+    if (flavorIndex == FLAVOR_SPICY)
+        pkblk->spicy += delta;
+    else if (flavorIndex == FLAVOR_DRY)
+        pkblk->dry += delta;
+    else if (flavorIndex == FLAVOR_SWEET)
+        pkblk->sweet += delta;
+    else if (flavorIndex == FLAVOR_BITTER)
+        pkblk->bitter += delta;
+    else if (flavorIndex == FLAVOR_SOUR)
+        pkblk->sour += delta;
+    else if (flavorIndex == (PBLOCK_FEEL - PBLOCK_SPICY))
+        pkblk->feel += delta;
 }
 
 static void SetPokeblock_RecomputeAndPrintColor(void)
@@ -1942,27 +1942,27 @@ static bool8 SetPokeblock(void)
 
 EWRAM_DATA u8 sEVTest_CursorPosition = 0;
 
-static const u8 Str_843E5F2[] = DTR("HP　どりょくち", "HP EVs");
-static const u8 Str_843E5FB[] = DTR("こうげき　どりょくち", "ATK EVs");
-static const u8 Str_843E606[] = DTR("ぼうぎょ　どりょくち", "DEF EVs");
-static const u8 Str_843E611[] = DTR("すばやさ　どりょくち", "SPE EVs");
-static const u8 Str_843E61C[] = DTR("とくこう　どりょくち", "SPA EVs");
-static const u8 Str_843E627[] = DTR("とくぼう　どりょくち", "SPD EVs");
-static const u8 Str_843E632[] = DTR("なつきど", "FRIENDSHIP");
-static const u8 Str_843E637[] = DTR("どりょくち　ごうけい", "EV TOTAL");
+static const u8 sText_HpEvs[] = DTR("HP　どりょくち", "HP EVs");
+static const u8 sText_AttackEvs[] = DTR("こうげき　どりょくち", "ATK EVs");
+static const u8 sText_DefenseEvs[] = DTR("ぼうぎょ　どりょくち", "DEF EVs");
+static const u8 sText_SpeedEvs[] = DTR("すばやさ　どりょくち", "SPE EVs");
+static const u8 sText_SpAttackEvs[] = DTR("とくこう　どりょくち", "SPA EVs");
+static const u8 sText_SpDefenseEvs[] = DTR("とくぼう　どりょくち", "SPD EVs");
+static const u8 sText_Friendship[] = DTR("なつきど", "FRIENDSHIP");
+static const u8 sText_TotalEvs[] = DTR("どりょくち　ごうけい", "EV TOTAL");
 
 static void EVTest_Init(void)
 {
     Menu_DrawStdWindowFrame(0, 0, 22, 19);
     Menu_PrintText(gText_Slash, 11, 1);
-    Menu_PrintText(Str_843E5F2, 2, 3);
-    Menu_PrintText(Str_843E5FB, 2, 5);
-    Menu_PrintText(Str_843E606, 2, 7);
-    Menu_PrintText(Str_843E611, 2, 9);
-    Menu_PrintText(Str_843E61C, 2, 11);
-    Menu_PrintText(Str_843E627, 2, 13);
-    Menu_PrintText(Str_843E637, 2, 15);
-    Menu_PrintText(Str_843E632, 2, 17);
+    Menu_PrintText(sText_HpEvs, 2, 3);
+    Menu_PrintText(sText_AttackEvs, 2, 5);
+    Menu_PrintText(sText_DefenseEvs, 2, 7);
+    Menu_PrintText(sText_SpeedEvs, 2, 9);
+    Menu_PrintText(sText_SpAttackEvs, 2, 11);
+    Menu_PrintText(sText_SpDefenseEvs, 2, 13);
+    Menu_PrintText(sText_TotalEvs, 2, 15);
+    Menu_PrintText(sText_Friendship, 2, 17);
 }
 
 static void EVTest_PrintMonData(struct Pokemon *pokemon)
@@ -2022,10 +2022,10 @@ static void EVTest_PrintMonData(struct Pokemon *pokemon)
     Menu_PrintText(gStringVar1, 13, 17);
 }
 
-static void EVTest_MovePartyCursor(s8 a0)
+static void EVTest_MovePartyCursor(s8 direction)
 {
     s16 i;
-    if (a0 == -1)
+    if (direction == -1)
     {
         if (sEVTest_CursorPosition == 0)
         {
@@ -2038,13 +2038,13 @@ static void EVTest_MovePartyCursor(s8 a0)
                 }
             }
         }
-        sEVTest_CursorPosition += a0;
+        sEVTest_CursorPosition += direction;
         return;
     }
 
-    if (a0 == 1)
+    if (direction == 1)
     {
-        sEVTest_CursorPosition += a0;
+        sEVTest_CursorPosition += direction;
         if (sEVTest_CursorPosition == PARTY_SIZE)
             sEVTest_CursorPosition = 0;
         else if (GetMonData(gPlayerParty + sEVTest_CursorPosition, MON_DATA_SPECIES) == SPECIES_NONE)
@@ -2097,15 +2097,15 @@ EWRAM_DATA u16 sRngRight = 0;
 EWRAM_DATA u16 sNumSamples = 0;
 EWRAM_DATA u16 sRngMax = 0;
 
-static const u8 Str_843E642[] = DTR("ここから", "FROM");
-static const u8 Str_843E647[] = DTR("ここまで", "TO");
-static const u8 Str_843E64C[] = DTR("かいすう", "TIMES");
-static const u8 Str_843E651[] = DTR("けっか", "RESULT");
-static const u8 Str_843E655[] = DTR("かい", "×");
-static const u8 Str_843E658[] = _("0");
-static const u8 Str_843E65A[] = DTR("はんい", "RANGE");
+static const u8 sText_From[] = DTR("ここから", "FROM");
+static const u8 sText_To[] = DTR("ここまで", "TO");
+static const u8 sText_Times[] = DTR("かいすう", "TIMES");
+static const u8 sText_Result[] = DTR("けっか", "RESULT");
+static const u8 sText_TimesSymbol[] = DTR("かい", "×");
+static const u8 sText_Zero[] = _("0");
+static const u8 sText_Range[] = DTR("はんい", "RANGE");
 
-static u16 EVTest_GetDiscreteUniformRandomSamples(void)
+static u16 RNGTest_CountSamplesInRange(void)
 {
     u16 sampCount = 0;
     u16 left;
@@ -2125,8 +2125,8 @@ static u16 EVTest_GetDiscreteUniformRandomSamples(void)
 
     for (i = 0; i < sNumSamples; i++)
     {
-        u16 r0 = Random() % sRngMax;
-        if (r0 >= left && r0 <= right)
+        u16 sample = Random() % sRngMax;
+        if (sample >= left && sample <= right)
             sampCount++;
     }
 
@@ -2136,37 +2136,37 @@ static u16 EVTest_GetDiscreteUniformRandomSamples(void)
 static void RNGTest_Init(void)
 {
     Menu_DrawStdWindowFrame(0, 0, 15, 11);
-    Menu_PrintText(Str_843E642, 2, 1);
-    Menu_PrintText(Str_843E647, 2, 3);
-    Menu_PrintText(Str_843E65A, 2, 5);
-    Menu_PrintText(Str_843E64C, 2, 7);
-    Menu_PrintText(Str_843E651, 2, 9);
-    Menu_PrintText(Str_843E655, 13, 9);
-    Menu_PrintText(Str_843E658, 12, 1);
-    Menu_PrintText(Str_843E658, 12, 3);
-    Menu_PrintText(Str_843E658, 12, 5);
-    Menu_PrintText(Str_843E658, 12, 7);
-    Menu_PrintText(Str_843E658, 12, 9);
+    Menu_PrintText(sText_From, 2, 1);
+    Menu_PrintText(sText_To, 2, 3);
+    Menu_PrintText(sText_Range, 2, 5);
+    Menu_PrintText(sText_Times, 2, 7);
+    Menu_PrintText(sText_Result, 2, 9);
+    Menu_PrintText(sText_TimesSymbol, 13, 9);
+    Menu_PrintText(sText_Zero, 12, 1);
+    Menu_PrintText(sText_Zero, 12, 3);
+    Menu_PrintText(sText_Zero, 12, 5);
+    Menu_PrintText(sText_Zero, 12, 7);
+    Menu_PrintText(sText_Zero, 12, 9);
     InitMenu(0, 1, 1, 4, 0, 14);
 }
 
-static void RNGTest_PrintNum(u16 a0)
+static void RNGTest_PrintNum(u16 value)
 {
-    ConvertIntToDecimalStringN(gStringVar1, a0, STR_CONV_MODE_RIGHT_ALIGN, 5);
+    ConvertIntToDecimalStringN(gStringVar1, value, STR_CONV_MODE_RIGHT_ALIGN, 5);
     Menu_PrintText(gStringVar1, 8, 9);
 }
 
-static void RNGTest_AdjustAndPrintNumAtLine(u16 * a0, s8 a1, u8 a2)
+static void RNGTest_AdjustAndPrintNumAtLine(u16 * value, s8 delta, u8 line)
 {
-    *a0 += a1;
-    ConvertIntToDecimalStringN(gStringVar1, *a0, STR_CONV_MODE_RIGHT_ALIGN, 5);
-    Menu_PrintText(gStringVar1, 8, a2);
+    *value += delta;
+    ConvertIntToDecimalStringN(gStringVar1, *value, STR_CONV_MODE_RIGHT_ALIGN, 5);
+    Menu_PrintText(gStringVar1, 8, line);
 }
 
 static bool8 RNGTest_HandleJoypad(void)
 {
-    s8 r5 = JOY_HELD(R_BUTTON) ? 100 : 1;
-    s8 r4;
+    s8 increment = JOY_HELD(R_BUTTON) ? 100 : 1;
+    s8 cursorPos;
 
     if (JOY_REPEAT(DPAD_UP))
     {
@@ -2182,29 +2182,29 @@ static bool8 RNGTest_HandleJoypad(void)
 
     if (JOY_REPEAT(DPAD_LEFT))
     {
-        r4 = Menu_GetCursorPos();
-        if (r4 == 0)
-            RNGTest_AdjustAndPrintNumAtLine(&sRngLeft, -r5, 1);
-        if (r4 == 1)
-            RNGTest_AdjustAndPrintNumAtLine(&sRngRight, -r5, 3);
-        if (r4 == 2)
-            RNGTest_AdjustAndPrintNumAtLine(&sRngMax, -r5, 5);
-        if (r4 == 3)
-            RNGTest_AdjustAndPrintNumAtLine(&sNumSamples, -r5, 7);
+        cursorPos = Menu_GetCursorPos();
+        if (cursorPos == 0)
+            RNGTest_AdjustAndPrintNumAtLine(&sRngLeft, -increment, 1);
+        if (cursorPos == 1)
+            RNGTest_AdjustAndPrintNumAtLine(&sRngRight, -increment, 3);
+        if (cursorPos == 2)
+            RNGTest_AdjustAndPrintNumAtLine(&sRngMax, -increment, 5);
+        if (cursorPos == 3)
+            RNGTest_AdjustAndPrintNumAtLine(&sNumSamples, -increment, 7);
         return FALSE;
     }
 
     if (JOY_REPEAT(DPAD_RIGHT))
     {
-        r4 = Menu_GetCursorPos();
-        if (r4 == 0)
-            RNGTest_AdjustAndPrintNumAtLine(&sRngLeft, r5, 1);
-        if (r4 == 1)
-            RNGTest_AdjustAndPrintNumAtLine(&sRngRight, r5, 3);
-        if (r4 == 2)
-            RNGTest_AdjustAndPrintNumAtLine(&sRngMax, r5, 5);
-        if (r4 == 3)
-            RNGTest_AdjustAndPrintNumAtLine(&sNumSamples, r5, 7);
+        cursorPos = Menu_GetCursorPos();
+        if (cursorPos == 0)
+            RNGTest_AdjustAndPrintNumAtLine(&sRngLeft, increment, 1);
+        if (cursorPos == 1)
+            RNGTest_AdjustAndPrintNumAtLine(&sRngRight, increment, 3);
+        if (cursorPos == 2)
+            RNGTest_AdjustAndPrintNumAtLine(&sRngMax, increment, 5);
+        if (cursorPos == 3)
+            RNGTest_AdjustAndPrintNumAtLine(&sNumSamples, increment, 7);
         return FALSE;
     }
 
@@ -2213,7 +2213,7 @@ static bool8 RNGTest_HandleJoypad(void)
         if (sRngMax != 0)
         {
             PlaySE(SE_SELECT);
-            RNGTest_PrintNum(EVTest_GetDiscreteUniformRandomSamples());
+            RNGTest_PrintNum(RNGTest_CountSamplesInRange());
         }
         return FALSE;
     }
