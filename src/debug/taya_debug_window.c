@@ -498,7 +498,7 @@ bool8 TayaDebugMenu_HandleLotteryNumberInput(void)
         }
         if (JOY_NEW(A_BUTTON))
         {
-            SetLotteryNumber16_Unused(eTayaLuckyNumber.curLuckyId);
+            SetLotteryNumber16(eTayaLuckyNumber.curLuckyId);
             CloseMenu();
             return TRUE;
         }
