@@ -524,12 +524,12 @@ const u8 *GetExpandedPlaceholder(u32 id)
         [PLACEHOLDER_ID_KUN]            = ExpandPlaceholder_KunChan,
         [PLACEHOLDER_ID_RIVAL]          = ExpandPlaceholder_RivalName,
         [PLACEHOLDER_ID_VERSION]        = ExpandPlaceholder_Version,
-        ExpandPlaceholder_EvilTeam,
-        ExpandPlaceholder_GoodTeam,
-        ExpandPlaceholder_EvilLeader,
-        ExpandPlaceholder_GoodLeader,
-        ExpandPlaceholder_EvilLegendary,
-        ExpandPlaceholder_GoodLegendary,
+        [PLACEHOLDER_ID_EVIL_TEAM]      = ExpandPlaceholder_EvilTeam,
+        [PLACEHOLDER_ID_GOOD_TEAM]      = ExpandPlaceholder_GoodTeam,
+        [PLACEHOLDER_ID_EVIL_LEADER]    = ExpandPlaceholder_EvilLeader,
+        [PLACEHOLDER_ID_GOOD_LEADER]    = ExpandPlaceholder_GoodLeader,
+        [PLACEHOLDER_ID_EVIL_LEGENDARY] = ExpandPlaceholder_EvilLegendary,
+        [PLACEHOLDER_ID_GOOD_LEGENDARY] = ExpandPlaceholder_GoodLegendary,
     };
 
     if (id >= ARRAY_COUNT(funcs))
