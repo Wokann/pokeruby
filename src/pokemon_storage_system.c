@@ -1030,9 +1030,9 @@ static const u16 sWaveform_Pal[] = INCGFX_U16("graphics/pokemon_storage/waveform
 
 static const u8 sWaveform_Gfx[] = INCGFX_U8("graphics/pokemon_storage/waveform.png", ".4bpp");
 
-const u16 gUnknown_083B6D74[] = INCBIN_U16("graphics/pokemon_storage/83B6D74.gbapal");
-
-const u16 gUnknown_083B6D94[] = INCBIN_U16("graphics/pokemon_storage/83B6D94.gbapal");
+// Ruby and Sapphire load the two halves of Emerald's unused.pal separately.
+static const u16 sExtraBgBlue_Pal[] = INCGFX_U16("graphics/pokemon_storage/extra_bg_blue.pal", ".gbapal");
+static const u16 sExtraBgRed_Pal[] = INCGFX_U16("graphics/pokemon_storage/extra_bg_red.pal", ".gbapal");
 
 struct PokemonStorageSystemData *const gPokemonStorageSystemPtr = &ePokemonStorageSystem;
 
@@ -2349,8 +2349,8 @@ static void InitPalettesAndSprites(void)
     UnkUtil_CpuAdd(BG_SCREEN_ADDR(15), 0, 0, gPSSMenuHeaderTilemapBuffer, 0, 0, 10, 20);
     LoadPalette(gPSSMenu1_Pal, BG_PLTT_ID(1), PLTT_SIZE_4BPP);
     LoadPalette(gPSSMenu2_Pal, BG_PLTT_ID(0), PLTT_SIZE_4BPP);
-    LoadPalette(gUnknown_083B6D74, BG_PLTT_ID(11), PLTT_SIZE_4BPP);
-    LoadPalette(gUnknown_083B6D94, BG_PLTT_ID(12), PLTT_SIZE_4BPP);
+    LoadPalette(sExtraBgBlue_Pal, BG_PLTT_ID(11), PLTT_SIZE_4BPP);
+    LoadPalette(sExtraBgRed_Pal, BG_PLTT_ID(12), PLTT_SIZE_4BPP);
     LoadPalette(gSharedMenuPalette +  1, (BG_PLTT_ID(15) + 1), PLTT_SIZEOF(1));
     LoadPalette(gSharedMenuPalette +  1, (BG_PLTT_ID(15) + 2), PLTT_SIZEOF(1));
     LoadPalette(gSharedMenuPalette +  5, (BG_PLTT_ID(15) + 3), PLTT_SIZEOF(1));
