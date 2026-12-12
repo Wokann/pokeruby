@@ -772,7 +772,7 @@ void AnimTask_TintPalettes(u8 taskId)
 static void AnimShakeMonOrBattlePlatforms(struct Sprite *sprite)
 {
     CMD_ARGS(velocity, shakeTimer, shakeDuration, type, battlerSelector);
-    u16 var0;
+    u16 monShakeTypeOffset;
 
     sprite->invisible = TRUE;
     sprite->sShakeVelocity = -cmd->velocity;
@@ -802,8 +802,8 @@ static void AnimShakeMonOrBattlePlatforms(struct Sprite *sprite)
     sprite->sOriginalValue = *(u32 *)(sprite->sShakePtrLo | (sprite->sShakePtrHi << 16));
     #endif
     sprite->sType = cmd->type;
-    var0 = sprite->sType - SHAKE_MON_X;
-    if (var0 < 2)
+    monShakeTypeOffset = sprite->sType - SHAKE_MON_X;
+    if (monShakeTypeOffset < 2)
         AnimShakeMonOrBattlePlatforms_UpdateCoordOffsetEnabled();
 
     sprite->callback = AnimShakeMonOrBattlePlatforms_Step;
@@ -812,7 +812,7 @@ static void AnimShakeMonOrBattlePlatforms(struct Sprite *sprite)
 static void AnimShakeMonOrBattlePlatforms_Step(struct Sprite *sprite)
 {
     u8 i;
-    u16 var0;
+    u16 monShakeTypeOffset;
 
     if (sprite->sTimer > 0)
     {
@@ -839,8 +839,8 @@ static void AnimShakeMonOrBattlePlatforms_Step(struct Sprite *sprite)
         #else
         *(u32 *)(sprite->sShakePtrLo | (sprite->sShakePtrHi << 16)) = sprite->sOriginalValue;
         #endif
-        var0 = sprite->sType - SHAKE_MON_X;
-        if (var0 < 2)
+        monShakeTypeOffset = sprite->sType - SHAKE_MON_X;
+        if (monShakeTypeOffset < 2)
         {
             for (i = 0; i < gBattlersCount; i++)
                 gSprites[gBattlerSpriteIds[i]].coordOffsetEnabled = FALSE;
