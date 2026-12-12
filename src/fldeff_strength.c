@@ -16,17 +16,17 @@
 #include "constants/event_objects.h"
 
 static void FieldCallback_Strength(void);
-static void sub_811AA38(void);
+static void FieldCallback_BrailleStrength(void);
 static void StartStrengthFieldEffect(void);
 
 #if DEBUG
-void debug_sub_8130318(void)
+void Debug_UseStrength(void)
 {
     if (ShouldDoBrailleStrengthEffect())
     {
         gMonMenuSelection = 0;
         gSpecialVar_Result = 0;
-        sub_811AA38();
+        FieldCallback_BrailleStrength();
     }
     else if (CheckObjectGraphicsInFrontOfPlayer(OBJ_EVENT_GFX_PUSHABLE_BOULDER) == TRUE)
     {
@@ -47,7 +47,7 @@ bool8 SetUpFieldMove_Strength(void)
     {
         gSpecialVar_Result = gMonMenuSelection;
         gFieldCallback = FieldCallback_PrepareFadeInFromMenu;
-        gPostMenuFieldCallback = sub_811AA38;
+        gPostMenuFieldCallback = FieldCallback_BrailleStrength;
     }
     else
     {
@@ -67,7 +67,7 @@ static void FieldCallback_Strength(void)
     ScriptContext_SetupScript(EventScript_UseStrength);
 }
 
-static void sub_811AA38(void)
+static void FieldCallback_BrailleStrength(void)
 {
     gFieldEffectArguments[0] = gMonMenuSelection;
     FieldEffectStart(FLDEFF_USE_STRENGTH);

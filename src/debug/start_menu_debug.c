@@ -1400,7 +1400,7 @@ bool8 DebugMenu_UseRockSmash(void)
 
 bool8 DebugMenu_UseStrength(void)
 {
-    debug_sub_8130318();
+    Debug_UseStrength();
     return TRUE;
 }
 
