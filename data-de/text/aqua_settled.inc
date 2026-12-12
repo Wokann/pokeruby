@@ -1,9 +1,9 @@
-UnknownString_81B4F03: @ 81B4F03
+CaveOfOrigin_B4F_Text_BlueOrbGlows: @ 81B4F03
 	.string "Die BLAUE KUGEL von {PLAYER}\n"
 	.string "beginnt plötzlich von innen\l"
 	.string "heraus zu leuchten!$"
 
-UnknownString_81B4F29: @ 81B4F29
+CaveOfOrigin_B4F_Text_KyogreSettlesIntoSleep: @ 81B4F29
 	.string "KYOGRE wurde offensichtlich\n"
 	.string "wieder in Schlaf versetzt...$"
 
