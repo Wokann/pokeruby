@@ -5006,15 +5006,15 @@ static void Cmd_handlelearnnewmove(void)
 
 void ShowBattleYesNoMenu(void)
 {
-    HandleBattleWindow(0x18, 8, 0x1D, 0xD, FALSE);
-    Text_InitWindow(&gWindowTemplate_Contest_MoveDescription, gText_BattleYesNoChoice, 0x100, 0x19, 0x9);
+    HandleBattleWindow(24, 8, 29, 13, FALSE);
+    Text_InitWindow(&gWindowTemplate_Contest_MoveDescription, gText_BattleYesNoChoice, 0x100, 25, 9);
     Text_PrintWindowToEnd(&gWindowTemplate_Contest_MoveDescription);
-    CreateOutlineCursor(0, 0xFFFF, 0xC, 0x2D9F, 0x20);
+    CreateOutlineCursor(0, TAG_NONE, 0xC, RGB(31, 12, 11), 0x20);
 }
 
 void HideBattleYesNoMenu(void)
 {
-    HandleBattleWindow(0x18, 8, 0x1D, 0xD, TRUE);
+    HandleBattleWindow(24, 8, 29, 13, TRUE);
     DestroyMenuCursor();
 }
 
@@ -8946,7 +8946,7 @@ void HandleBattleWindow(u8 xStart, u8 yStart, u8 xEnd, u8 yEnd, u8 clear)
 
 void UpdateBattleYesNoCursor(void)
 {
-    SetOutlineCursorPosition(0xC8, ((gBattleCommunication[CURSOR_POSITION] << 28) + 1207959552) >> 24); //what could that be?
+    SetOutlineCursorPosition(25 * TILE_WIDTH, (9 + 2 * gBattleCommunication[CURSOR_POSITION]) * TILE_HEIGHT);
 }
 
 void nullsub_6(void)
