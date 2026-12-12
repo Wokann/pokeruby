@@ -4757,7 +4757,7 @@ FutureSight:
 	blendoff
 	goto FutureSightContinue
 
-Unknown_81CDD7A: @ 81CDD7A
+UnusedFutureSightHit: @ 81CDD7A
 	monbg ANIM_DEF_PARTNER
 	playsewithpan SE_M_PSYBEAM, SOUND_PAN_ATTACKER
 	call SetPsychicBackground
