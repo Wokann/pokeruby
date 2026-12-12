@@ -11,14 +11,14 @@
 #include "strings.h"
 #include "trainer_card.h"
 
-struct DebugStruct1
+struct DebugLinkBattleRecord
 {
-    u16 var0;
-    u8 var1[10];
+    u16 trainerId;
+    u8 playerName[10];
 };
 
 #if DEBUG
-const struct DebugStruct1 gUnknown_Debug_4245CC[] =
+const struct DebugLinkBattleRecord gDebugLinkBattleRecords[] =
 {
     { 1, _("NUMBER1") },
     { 2, DTR("ナンバー2", "NUMBER2") },
@@ -29,11 +29,11 @@ const struct DebugStruct1 gUnknown_Debug_4245CC[] =
     { 7, DTR("ナンバー7", "NUMBER7") },
 };
 
-const struct {u8 totalPoints; u8 nextTurnSpriteId;} gUnknown_Debug_8424620[] =
+const struct {u8 playerNumber; u8 battleOutcome;} gDebugLinkBattleRecordUpdates[] =
 {
-    { 1, 1 },
-    { 2, 1 },
-    { 3, 1 },
+    { 1, B_OUTCOME_WON },
+    { 2, B_OUTCOME_WON },
+    { 3, B_OUTCOME_WON },
 };
 #endif
 
@@ -224,20 +224,20 @@ void UpdatePlayerLinkBattleRecords(s32 battler)
 }
 
 #if DEBUG
-void debug_sub_81257E0(void)
+void Debug_CreateSampleLinkBattleRecords(void)
 {
     u32 i;
 
     ClearPlayerLinkBattleRecords();
     for (i = 0; i < 3; i++)
     {
-        u32 id = gUnknown_Debug_8424620[i].totalPoints - 1;
+        u32 id = gDebugLinkBattleRecordUpdates[i].playerNumber - 1;
 
         UpdateLinkBattleRecords(
             gSaveBlock1.linkBattleRecords,
-            gUnknown_Debug_4245CC[id].var1,
-            gUnknown_Debug_4245CC[id].var0,
-            gUnknown_Debug_8424620[i].nextTurnSpriteId,
+            gDebugLinkBattleRecords[id].playerName,
+            gDebugLinkBattleRecords[id].trainerId,
+            gDebugLinkBattleRecordUpdates[i].battleOutcome,
             gLinkPlayers[gLinkPlayerObjectEvents[id].linkPlayerId].language);
     }
 }
