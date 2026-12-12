@@ -46,7 +46,7 @@ MtPyre_Summit_EventScript_EvilTeamExits:: @ 815D4E1
 	setflag FLAG_HIDE_GRUNTS_MT_PYRE_SUMMIT
 	fadescreen FADE_FROM_BLACK
 	delay 20
-	call MtPyre_Summit_EventScript_15D57A
+	call MtPyre_Summit_EventScript_SetOrbStolenStoryState
 	call_if_eq VAR_0x8008, 0, MtPyre_Summit_EventScript_OldLadyApproachPlayer0
 	call_if_eq VAR_0x8008, 1, MtPyre_Summit_EventScript_OldLadyApproachPlayer1
 	call_if_eq VAR_0x8008, 2, MtPyre_Summit_EventScript_OldLadyApproachPlayer2
@@ -60,7 +60,7 @@ MtPyre_Summit_EventScript_EvilTeamExits:: @ 815D4E1
 	releaseall
 	end
 
-MtPyre_Summit_EventScript_15D57A:: @ 815D57A
+MtPyre_Summit_EventScript_SetOrbStolenStoryState:: @ 815D57A
 	setflag FLAG_MT_PYRE_ORB_STOLEN
 	setvar VAR_SLATEPORT_CITY_STATE, 1
 	clearflag FLAG_HIDE_SLATEPORT_CITY_CAPTAIN_STERN
@@ -153,7 +153,7 @@ MtPyre_Summit_EventScript_OldLady:: @ 815D623
 	lock
 	faceplayer
 	goto_if_set FLAG_RETURNED_RED_OR_BLUE_ORB, MtPyre_Summit_EventScript_OldLadyAfterOrbsReturned
-	goto_if_set FLAG_LEGENDARY_BATTLE_COMPLETED, MtPyre_Summit_EventScript_15D64A
+	goto_if_set FLAG_LEGENDARY_BATTLE_COMPLETED, MtPyre_Summit_EventScript_AskToReturnOrb
 	goto_if_set FLAG_LEGEND_ESCAPED_SEAFLOOR_CAVERN, MtPyre_Summit_EventScript_OldLadyLegendariesAwake
 	.ifdef SAPPHIRE
 	msgbox MtPyre_Summit_Text_BlueOrbAndStolenRedOrb, MSGBOX_DEFAULT
@@ -163,17 +163,17 @@ MtPyre_Summit_EventScript_OldLady:: @ 815D623
 	release
 	end
 
-MtPyre_Summit_EventScript_15D64A:: @ 815D64A
+MtPyre_Summit_EventScript_AskToReturnOrb:: @ 815D64A
 	.ifdef SAPPHIRE
-	msgbox UnknownString_81B5647, MSGBOX_YESNO
+	msgbox MtPyre_Summit_Text_AskToReturnBlueOrb, MSGBOX_YESNO
 	.else
-	msgbox MtPyre_Summit_Text_1B6283, MSGBOX_YESNO
+	msgbox MtPyre_Summit_Text_AskToReturnRedOrb, MSGBOX_YESNO
 	.endif
-	goto_if_eq VAR_RESULT, YES, MtPyre_Summit_EventScript_15D669
-	goto_if_eq VAR_RESULT, NO, MtPyre_Summit_EventScript_15D69B
+	goto_if_eq VAR_RESULT, YES, MtPyre_Summit_EventScript_ReturnOrb
+	goto_if_eq VAR_RESULT, NO, MtPyre_Summit_EventScript_AskAgainToReturnOrb
 	end
 
-MtPyre_Summit_EventScript_15D669:: @ 815D669
+MtPyre_Summit_EventScript_ReturnOrb:: @ 815D669
 	setvar VAR_0x8004, ITEM_RED_OR_BLUE_ORB
 	call Common_EventScript_PlayerHandedOverTheItem
 	closemessage
@@ -182,22 +182,22 @@ MtPyre_Summit_EventScript_15D669:: @ 815D669
 	applywaitmovement VAR_LAST_TALKED, Common_Movement_FacePlayer
 	delay 10
 	.ifdef SAPPHIRE
-	msgbox UnknownString_81B5762, MSGBOX_DEFAULT
+	msgbox MtPyre_Summit_Text_BlueOrbReturned, MSGBOX_DEFAULT
 	.else
-	msgbox MtPyre_Summit_Text_1B639C, MSGBOX_DEFAULT
+	msgbox MtPyre_Summit_Text_RedOrbReturned, MSGBOX_DEFAULT
 	.endif
 	setflag FLAG_RETURNED_RED_OR_BLUE_ORB
 	release
 	end
 
-MtPyre_Summit_EventScript_15D69B:: @ 815D69B
+MtPyre_Summit_EventScript_AskAgainToReturnOrb:: @ 815D69B
 	.ifdef SAPPHIRE
-	msgbox UnknownString_81B56AB, MSGBOX_YESNO
+	msgbox MtPyre_Summit_Text_AskAgainToReturnBlueOrb, MSGBOX_YESNO
 	.else
-	msgbox MtPyre_Summit_Text_1B62E7, MSGBOX_YESNO
+	msgbox MtPyre_Summit_Text_AskAgainToReturnRedOrb, MSGBOX_YESNO
 	.endif
-	goto_if_eq VAR_RESULT, YES, MtPyre_Summit_EventScript_15D669
-	goto_if_eq VAR_RESULT, NO, MtPyre_Summit_EventScript_15D69B
+	goto_if_eq VAR_RESULT, YES, MtPyre_Summit_EventScript_ReturnOrb
+	goto_if_eq VAR_RESULT, NO, MtPyre_Summit_EventScript_AskAgainToReturnOrb
 	end
 
 MtPyre_Summit_EventScript_OldLadyLegendariesAwake:: @ 815D6BA
@@ -218,83 +218,83 @@ MtPyre_Summit_EventScript_OldLadyAfterOrbsReturned:: @ 815D6C4
 	release
 	end
 
-MtPyre_Summit_EventScript_15D6CE:: @ 815D6CE
+MtPyre_Summit_EventScript_TriggerLeaderReturnsOrbLeft:: @ 815D6CE
 	lockall
 	setvar VAR_0x8008, 0
-	goto MtPyre_Summit_EventScript_15D6F2
+	goto MtPyre_Summit_EventScript_LeaderReturnsOrbScene
 	end
 
-MtPyre_Summit_EventScript_15D6DA:: @ 815D6DA
+MtPyre_Summit_EventScript_TriggerLeaderReturnsOrbCenter:: @ 815D6DA
 	lockall
 	setvar VAR_0x8008, 1
-	goto MtPyre_Summit_EventScript_15D6F2
+	goto MtPyre_Summit_EventScript_LeaderReturnsOrbScene
 	end
 
-MtPyre_Summit_EventScript_15D6E6:: @ 815D6E6
+MtPyre_Summit_EventScript_TriggerLeaderReturnsOrbRight:: @ 815D6E6
 	lockall
 	setvar VAR_0x8008, 2
-	goto MtPyre_Summit_EventScript_15D6F2
+	goto MtPyre_Summit_EventScript_LeaderReturnsOrbScene
 	end
 
-MtPyre_Summit_EventScript_15D6F2:: @ 815D6F2
+MtPyre_Summit_EventScript_LeaderReturnsOrbScene:: @ 815D6F2
 	applywaitmovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterUp
 	applywaitmovement LOCALID_MT_PYRE_SUMMIT_LEADER, Common_Movement_WalkInPlaceFasterDown
 	delay 50
-	call_if_eq VAR_0x8008, 0, MtPyre_Summit_EventScript_15D75E
-	call_if_eq VAR_0x8008, 1, MtPyre_Summit_EventScript_15D769
-	call_if_eq VAR_0x8008, 2, MtPyre_Summit_EventScript_15D774
+	call_if_eq VAR_0x8008, 0, MtPyre_Summit_EventScript_LeaderFaceOrbReturnPlayerLeft
+	call_if_eq VAR_0x8008, 1, MtPyre_Summit_EventScript_LeaderStayFacingOrbReturnPlayerCenter
+	call_if_eq VAR_0x8008, 2, MtPyre_Summit_EventScript_LeaderFaceOrbReturnPlayerRight
 	.ifdef SAPPHIRE
-	msgbox UnknownString_81B5BFC, MSGBOX_DEFAULT
+	msgbox MtPyre_Summit_Text_ArchieReturnsRedOrb, MSGBOX_DEFAULT
 	.else
-	msgbox MtPyre_Summit_Text_1B6848, MSGBOX_DEFAULT
+	msgbox MtPyre_Summit_Text_MaxieReturnsBlueOrb, MSGBOX_DEFAULT
 	.endif
 	closemessage
-	call_if_eq VAR_0x8008, 0, MtPyre_Summit_EventScript_15D77F
-	call_if_eq VAR_0x8008, 1, MtPyre_Summit_EventScript_15D78A
-	call_if_eq VAR_0x8008, 2, MtPyre_Summit_EventScript_15D795
+	call_if_eq VAR_0x8008, 0, MtPyre_Summit_EventScript_LeaderExitAfterOrbReturnLeftTrigger
+	call_if_eq VAR_0x8008, 1, MtPyre_Summit_EventScript_LeaderExitAfterOrbReturnCenterTrigger
+	call_if_eq VAR_0x8008, 2, MtPyre_Summit_EventScript_LeaderExitAfterOrbReturnRightTrigger
 	removeobject LOCALID_MT_PYRE_SUMMIT_LEADER
 	setvar VAR_MT_PYRE_STATE, 3
 	releaseall
 	end
 
-MtPyre_Summit_EventScript_15D75E:: @ 815D75E
-	applywaitmovement LOCALID_MT_PYRE_SUMMIT_LEADER, MtPyre_Summit_Movement_15D7A0
+MtPyre_Summit_EventScript_LeaderFaceOrbReturnPlayerLeft:: @ 815D75E
+	applywaitmovement LOCALID_MT_PYRE_SUMMIT_LEADER, MtPyre_Summit_Movement_LeaderFaceOrbReturnPlayerLeft
 	return
 
-MtPyre_Summit_EventScript_15D769:: @ 815D769
-	applywaitmovement LOCALID_MT_PYRE_SUMMIT_LEADER, MtPyre_Summit_Movement_15D7A3
+MtPyre_Summit_EventScript_LeaderStayFacingOrbReturnPlayerCenter:: @ 815D769
+	applywaitmovement LOCALID_MT_PYRE_SUMMIT_LEADER, MtPyre_Summit_Movement_LeaderStayFacingOrbReturnPlayerCenter
 	return
 
-MtPyre_Summit_EventScript_15D774:: @ 815D774
-	applywaitmovement LOCALID_MT_PYRE_SUMMIT_LEADER, MtPyre_Summit_Movement_15D7A4
+MtPyre_Summit_EventScript_LeaderFaceOrbReturnPlayerRight:: @ 815D774
+	applywaitmovement LOCALID_MT_PYRE_SUMMIT_LEADER, MtPyre_Summit_Movement_LeaderFaceOrbReturnPlayerRight
 	return
 
-MtPyre_Summit_EventScript_15D77F:: @ 815D77F
-	applywaitmovement LOCALID_MT_PYRE_SUMMIT_LEADER, MtPyre_Summit_Movement_15D7A7
+MtPyre_Summit_EventScript_LeaderExitAfterOrbReturnLeftTrigger:: @ 815D77F
+	applywaitmovement LOCALID_MT_PYRE_SUMMIT_LEADER, MtPyre_Summit_Movement_LeaderExitAfterOrbReturnLeftTrigger
 	return
 
-MtPyre_Summit_EventScript_15D78A:: @ 815D78A
-	applywaitmovement LOCALID_MT_PYRE_SUMMIT_LEADER, MtPyre_Summit_Movement_15D7B0
+MtPyre_Summit_EventScript_LeaderExitAfterOrbReturnCenterTrigger:: @ 815D78A
+	applywaitmovement LOCALID_MT_PYRE_SUMMIT_LEADER, MtPyre_Summit_Movement_LeaderExitAfterOrbReturnCenterTrigger
 	return
 
-MtPyre_Summit_EventScript_15D795:: @ 815D795
-	applywaitmovement LOCALID_MT_PYRE_SUMMIT_LEADER, MtPyre_Summit_Movement_15D7B9
+MtPyre_Summit_EventScript_LeaderExitAfterOrbReturnRightTrigger:: @ 815D795
+	applywaitmovement LOCALID_MT_PYRE_SUMMIT_LEADER, MtPyre_Summit_Movement_LeaderExitAfterOrbReturnRightTrigger
 	return
 
-MtPyre_Summit_Movement_15D7A0:: @ 815D7A0
+MtPyre_Summit_Movement_LeaderFaceOrbReturnPlayerLeft:: @ 815D7A0
 	walk_left
 	walk_in_place_faster_down
 	step_end
 
-MtPyre_Summit_Movement_15D7A3:: @ 815D7A3
+MtPyre_Summit_Movement_LeaderStayFacingOrbReturnPlayerCenter:: @ 815D7A3
 	step_end
 
-MtPyre_Summit_Movement_15D7A4:: @ 815D7A4
+MtPyre_Summit_Movement_LeaderFaceOrbReturnPlayerRight:: @ 815D7A4
 	walk_right
 	walk_in_place_faster_down
 	step_end
 
-MtPyre_Summit_Movement_15D7A7:: @ 815D7A7
+MtPyre_Summit_Movement_LeaderExitAfterOrbReturnLeftTrigger:: @ 815D7A7
 	walk_right
 	walk_down
 	walk_down
@@ -305,7 +305,7 @@ MtPyre_Summit_Movement_15D7A7:: @ 815D7A7
 	walk_down
 	step_end
 
-MtPyre_Summit_Movement_15D7B0:: @ 815D7B0
+MtPyre_Summit_Movement_LeaderExitAfterOrbReturnCenterTrigger:: @ 815D7B0
 	walk_right
 	walk_down
 	walk_down
@@ -316,7 +316,7 @@ MtPyre_Summit_Movement_15D7B0:: @ 815D7B0
 	walk_down
 	step_end
 
-MtPyre_Summit_Movement_15D7B9:: @ 815D7B9
+MtPyre_Summit_Movement_LeaderExitAfterOrbReturnRightTrigger:: @ 815D7B9
 	walk_left
 	walk_down
 	walk_down
