@@ -1006,12 +1006,12 @@ void InitEasyChatBgs(void)
 
     DmaClear32(3, BG_SCREEN_ADDR(15), BG_SCREEN_SIZE);
     LoadPalette(sText_Pal, BG_PLTT_ID(2), sizeof(sText_Pal));
-    gPlttBufferUnfaded[63] = RGB_WHITE;
-    gPlttBufferUnfaded[49] = RGB(27, 26, 27);
-    gPlttBufferUnfaded[56] = RGB(28, 28, 28);
-    gPlttBufferFaded[63] = RGB_WHITE;
-    gPlttBufferFaded[49] = RGB(27, 26, 27);
-    gPlttBufferFaded[56] = RGB(28, 28, 28);
+    gPlttBufferUnfaded[BG_PLTT_ID(3) + 15] = RGB_WHITE;
+    gPlttBufferUnfaded[BG_PLTT_ID(3) + 1] = RGB(27, 26, 27);
+    gPlttBufferUnfaded[BG_PLTT_ID(3) + 8] = RGB(28, 28, 28);
+    gPlttBufferFaded[BG_PLTT_ID(3) + 15] = RGB_WHITE;
+    gPlttBufferFaded[BG_PLTT_ID(3) + 1] = RGB(27, 26, 27);
+    gPlttBufferFaded[BG_PLTT_ID(3) + 8] = RGB(28, 28, 28);
 
     gEasyChatScreen->unkBC = 0;
     sub_80E8FA4();
@@ -1069,8 +1069,8 @@ void sub_80E9108(s8 a)
     gEasyChatScreen->unk9C32 += a;
     for (i = 0; i < 3; i++)
     {
-        gPlttBufferUnfaded[81 + i] = gEasyChatScreen->unk9C34[i][gEasyChatScreen->unk9C32];
-        gPlttBufferFaded[81 + i] = gEasyChatScreen->unk9C34[i][gEasyChatScreen->unk9C32];
+        gPlttBufferUnfaded[BG_PLTT_ID(5) + 1 + i] = gEasyChatScreen->unk9C34[i][gEasyChatScreen->unk9C32];
+        gPlttBufferFaded[BG_PLTT_ID(5) + 1 + i] = gEasyChatScreen->unk9C34[i][gEasyChatScreen->unk9C32];
     }
 }
 
