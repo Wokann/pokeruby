@@ -37,7 +37,6 @@ static void DoHitAnimBlinkSpriteEffect(void);
 static void SpriteCB_FreeOpponentSprite(struct Sprite *);
 static void LinkOpponentDummy(void);
 static void Intro_TryShinyAnimShowHealthbox(void);
-extern void FreeTrainerFrontPicGfx();
 static void CompleteOnFinishedBattleAnimation(void);
 extern void LinkOpponentWaitForBattleEndFade(void);
 static void LinkOpponentBufferExecCompleted(void);
