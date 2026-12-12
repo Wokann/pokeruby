@@ -25,7 +25,6 @@
 #include "gba/m4a_internal.h"
 #include "ewram.h"
 #include "graphics.h"
-extern struct Window gWindowTemplate_Contest_MoveDescription;
 extern const u8 *const gBattleAnims_General[];
 extern const u8 *const gBattleAnims_Special[];
 extern const struct CompressedSpriteSheet gSpriteSheet_EnemyShadow;

@@ -20,7 +20,6 @@
 #include "text.h"
 #include "util.h"
 #include "constants/songs.h"
-extern struct Window gWindowTemplate_Contest_MoveDescription;
 
 #if ENGLISH
 #define SAFARI_ACTION_PROMPT_TILE_OFFSET 440
@@ -263,7 +262,7 @@ static void CompleteOnBattlerSpriteCallbackDummy(void)
 
 static void CompleteOnInactiveTextPrinter(void)
 {
-    if (gWindowTemplate_Contest_MoveDescription.state == 0)
+    if (gSharedTextWindow.state == 0)
         SafariBufferExecCompleted();
 }
 
@@ -440,7 +439,7 @@ static void SafariHandlePrintString(void)
     gBattle_BG0_Y = 0;
     stringId = (u16 *)(&gBattleBufferA[gActiveBattler][2]);
     BufferStringBattle(*stringId);
-    Text_StartPrinter(&gWindowTemplate_Contest_MoveDescription, gDisplayedStringBattle, 144, 2, 15);
+    Text_StartPrinter(&gSharedTextWindow, gDisplayedStringBattle, 144, 2, 15);
     gBattlerControllerFuncs[gActiveBattler] = CompleteOnInactiveTextPrinter;
 }
 
@@ -458,13 +457,13 @@ static void SafariHandleChooseAction(void)
 
     gBattle_BG0_X = 0;
     gBattle_BG0_Y = DISPLAY_HEIGHT;
-    gWindowTemplate_Contest_MoveDescription.paletteNum = 0;
-    Text_FillWindowRectDefPalette(&gWindowTemplate_Contest_MoveDescription, 10, 2, 15, 27, 18);
-    Text_FillWindowRectDefPalette(&gWindowTemplate_Contest_MoveDescription, 10, 2, 35, 16, 36);
+    gSharedTextWindow.paletteNum = 0;
+    Text_FillWindowRectDefPalette(&gSharedTextWindow, 10, 2, 15, 27, 18);
+    Text_FillWindowRectDefPalette(&gSharedTextWindow, 10, 2, 35, 16, 36);
     gBattlerControllerFuncs[gActiveBattler] = HandleInputChooseAction;
 
-    Text_InitWindow(&gWindowTemplate_Contest_MoveDescription, gText_SafariZoneMenu, 400, 18, 35);
-    Text_PrintWindowToEnd(&gWindowTemplate_Contest_MoveDescription);
+    Text_InitWindow(&gSharedTextWindow, gText_SafariZoneMenu, 400, 18, 35);
+    Text_PrintWindowToEnd(&gSharedTextWindow);
     CreateOutlineCursor(0, 0xFFFF, 12, 11679, 0);
 
     for (i = 0; i < 4; i++)
@@ -473,8 +472,8 @@ static void SafariHandleChooseAction(void)
     ActionSelectionCreateCursorAt(gActionSelectionCursor[gActiveBattler], 0);
     BattleStringExpandPlaceholdersToDisplayedString(gText_WhatWillPkmnDo2);
 
-    Text_InitWindow(&gWindowTemplate_Contest_MoveDescription, gDisplayedStringBattle, SAFARI_ACTION_PROMPT_TILE_OFFSET, 2, 35);
-    Text_PrintWindowToEnd(&gWindowTemplate_Contest_MoveDescription);
+    Text_InitWindow(&gSharedTextWindow, gDisplayedStringBattle, SAFARI_ACTION_PROMPT_TILE_OFFSET, 2, 35);
+    Text_PrintWindowToEnd(&gSharedTextWindow);
 }
 
 static void SafariHandleYesNoBox(void)

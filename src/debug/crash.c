@@ -4,8 +4,6 @@
 #include "text.h"
 #include "palette.h"
 
-extern struct Window gWindowTemplate_Contest_MoveDescription;
-
 static void CB2_CrashIdle(void);
 
 // unused exception handler. Takes a string input describing the exception
@@ -37,9 +35,9 @@ void Crash(u8 *text)
     SetMainCallback2(CB2_CrashIdle);
     DmaFill32Large(3, 0, (void *)VRAM, VRAM_SIZE, 0x1000);
     Text_LoadWindowTemplate(&gContestMainWindowTemplate);
-    Text_InitWindowWithTemplate(&gWindowTemplate_Contest_MoveDescription, &gContestMainWindowTemplate);
+    Text_InitWindowWithTemplate(&gSharedTextWindow, &gContestMainWindowTemplate);
     LoadFontDefaultPalette(&gContestMainWindowTemplate);
-    Text_InitWindowAndPrintText(&gWindowTemplate_Contest_MoveDescription, text, 1, 9, 7);
+    Text_InitWindowAndPrintText(&gSharedTextWindow, text, 1, 9, 7);
 }
 
 static void CB2_CrashIdle(void)

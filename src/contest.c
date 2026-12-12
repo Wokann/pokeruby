@@ -243,7 +243,6 @@ static void Task_EndCommunicateFinalStandings(u8 taskId);
 static void Task_ContestReturnToField(u8 taskId);
 static void FieldCB_ContestReturnToField(void);
 
-extern struct Window gWindowTemplate_Contest_MoveDescription;
 u32 gContestRngValue;
 
 extern const u8 gContestMoveSelectTextRects[][4];
@@ -376,7 +375,6 @@ static void SetBattleTargetSpritePosition(void);
 
 extern void Task_UpdateContestantBoxOrder(u8 taskId);
 
-extern struct Window gWindowTemplate_Contest_MoveDescription;
 extern void (*const gContestEffectFuncs[])(void);
 
 #include "data/contest_opponents.h"
@@ -1056,7 +1054,7 @@ void LoadContestBgAfterMoveAnim(void)
 static void InitContestWindows(void)
 {
     Text_LoadWindowTemplate(&gContestMainWindowTemplate);
-    Text_InitWindowWithTemplate(&gWindowTemplate_Contest_MoveDescription, &gContestMainWindowTemplate);
+    Text_InitWindowWithTemplate(&gSharedTextWindow, &gContestMainWindowTemplate);
     Text_InitWindowWithTemplate(&gMenuWindow, &gContestMenuWindowTemplate);
 }
 
@@ -1386,7 +1384,7 @@ static void Task_ShowMoveSelectScreen(u8 taskId)
     gBattle_BG0_Y = DISPLAY_HEIGHT;
     gBattle_BG2_Y = DISPLAY_HEIGHT;
     Text_FillWindowRectDefPalette(
-      &gWindowTemplate_Contest_MoveDescription,
+      &gSharedTextWindow,
       0,
       gContestMoveSelectTextRects[0][0],
       gContestMoveSelectTextRects[0][1],
@@ -1416,13 +1414,13 @@ static void Task_ShowMoveSelectScreen(u8 taskId)
         moveNameBuffer = StringCopy(moveNameBuffer, gMoveNames[move]);
 
         Text_InitWindowAtPixelPosition(
-          &gWindowTemplate_Contest_MoveDescription,
+          &gSharedTextWindow,
           moveName,
           776 + i * 20,
           gContestMoveSelectTextRects[i][0] * TILE_WIDTH + 4,
           gContestMoveSelectTextRects[i][1] * TILE_HEIGHT,
           1);
-        Text_PrintWindowToEnd(&gWindowTemplate_Contest_MoveDescription);
+        Text_PrintWindowToEnd(&gSharedTextWindow);
     }
 
     CreateOutlineCursor(0, TAG_NONE, 12, RGB(31, 12, 11), 72);
@@ -1460,7 +1458,7 @@ static void Task_HandleMoveSelectInput(u8 taskId)
             PlaySE(SE_SELECT);
             SetBottomSliderHeartsInvisibility(FALSE);
             Text_FillWindowRectDefPalette(
-              &gWindowTemplate_Contest_MoveDescription,
+              &gSharedTextWindow,
               0,
               gContestMoveSelectTextRects[0][0],
               gContestMoveSelectTextRects[0][1],
@@ -1537,21 +1535,21 @@ void Task_DebugSelectContestMove(u8 taskId)
     {
     case 0:
 	Text_FillWindowRectDefPalette(
-	  &gWindowTemplate_Contest_MoveDescription,
+	  &gSharedTextWindow,
 	  0,
 	  gContestMoveSelectTextRects[0][0],
 	  gContestMoveSelectTextRects[0][1],
 	  gContestMoveSelectTextRects[0][2],
 	  gContestMoveSelectTextRects[0][3]);
 	Text_InitWindowAndPrintText(
-	  &gWindowTemplate_Contest_MoveDescription,
+	  &gSharedTextWindow,
 	  gMoveNames[gTasks[taskId].tDebugMoveId],
 	  776,
 	  gContestMoveSelectTextRects[0][0],
 	  gContestMoveSelectTextRects[0][1]);
 	ConvertIntToDecimalStringN(text, gTasks[taskId].tDebugMoveId, STR_CONV_MODE_LEADING_ZEROS, 3);
 	Text_InitWindowAndPrintText(
-	  &gWindowTemplate_Contest_MoveDescription,
+	  &gSharedTextWindow,
 	  text,
 	  796,
 	  gContestMoveSelectTextRects[1][0],
@@ -3028,7 +3026,7 @@ static void DrawContestantWindowText(void)
     for (i = 0; i < CONTESTANT_COUNT; i++)
     {
         Text_FillWindowRectDefPalette(
-            &gWindowTemplate_Contest_MoveDescription,
+            &gSharedTextWindow,
             0,
             gContestantMonNameTextCoords[gContestantTurnOrder[i]][0],
             gContestantMonNameTextCoords[gContestantTurnOrder[i]][1],
@@ -3068,7 +3066,7 @@ static void PrintContestantTrainerNameWithColor(u8 contestant, u8 color)
     {
         StringCopy(str, gLinkPlayers[contestant].name);
         Text_InitWindowAtPixelPositionAndPrint(
-            &gWindowTemplate_Contest_MoveDescription,
+            &gSharedTextWindow,
             gDisplayedStringBattle,
             592 + gContestantTurnOrder[contestant] * 22,
             251 + gContestantTrainerNameTextCoords[gContestantTurnOrder[contestant]][0] * TILE_WIDTH,
@@ -3079,7 +3077,7 @@ static void PrintContestantTrainerNameWithColor(u8 contestant, u8 color)
     {
         StringCopy(str, gContestMons[contestant].trainerName);
         Text_InitWindowAndPrintText(
-            &gWindowTemplate_Contest_MoveDescription,
+            &gSharedTextWindow,
             gDisplayedStringBattle,
             592 + gContestantTurnOrder[contestant] * 22,
             gContestantTrainerNameTextCoords[gContestantTurnOrder[contestant]][0],
@@ -3105,7 +3103,7 @@ static void PrintContestantMonNameWithColor(u8 contestant, u8 color)
     *str = EOS;
 
     Text_InitWindowAtPixelPositionAndPrint(
-        &gWindowTemplate_Contest_MoveDescription,
+        &gSharedTextWindow,
         gDisplayedStringBattle,
         512 + gContestantTurnOrder[contestant] * 20,
         253 + gContestantMonNameTextCoords[gContestantTurnOrder[contestant]][0] * TILE_WIDTH,
@@ -3293,7 +3291,7 @@ void PrintContestMoveDescription(u16 move)
     s32 i;
     u8 numHearts;
 
-    Text_FillWindowRectDefPalette(&gWindowTemplate_Contest_MoveDescription, 0, 11, 31, 16, 34);
+    Text_FillWindowRectDefPalette(&gSharedTextWindow, 0, 11, 31, 16, 34);
 
     category = gContestMoves[move].contestCategory;
     if      (category == CONTEST_CATEGORY_COOL)
@@ -3342,13 +3340,13 @@ void PrintContestMoveDescription(u16 move)
             *(u16 *)(VRAM + 0xC82A + i * 2) = TILE_EMPTY_JAM_HEART;
     }
 
-    Text_InitWindowAndPrintText(&gWindowTemplate_Contest_MoveDescription, gContestEffectDescriptionPointers[gContestMoves[move].effect], 868, 11, 35);
-    Text_InitWindowAndPrintText(&gWindowTemplate_Contest_MoveDescription, sText_Slash, 866, 16, 31);
+    Text_InitWindowAndPrintText(&gSharedTextWindow, gContestEffectDescriptionPointers[gContestMoves[move].effect], 868, 11, 35);
+    Text_InitWindowAndPrintText(&gSharedTextWindow, sText_Slash, 866, 16, 31);
 }
 
 void Contest_ClearMoveDescriptionBox(void)
 {
-    Text_FillWindowRectDefPalette(&gWindowTemplate_Contest_MoveDescription, 0, 11, 35, 28, 40);
+    Text_FillWindowRectDefPalette(&gSharedTextWindow, 0, 11, 35, 28, 40);
 }
 
 UNUSED
@@ -3525,7 +3523,7 @@ void DrawStatusSymbols(void)
 
 void ContestClearGeneralTextWindow(void)
 {
-    Text_FillWindowRectDefPalette(&gWindowTemplate_Contest_MoveDescription, 0, 1, 15, 17, 18);
+    Text_FillWindowRectDefPalette(&gSharedTextWindow, 0, 1, 15, 17, 18);
 }
 
 u16 GetChosenMove(u8 contestant)
@@ -3570,7 +3568,7 @@ void PrintUnusedContestantMoveText(u8 contestant, u8 useFixedColor)
             gDisplayedStringBattle, gMoveNames[eContestantStatus[contestant].currMove], color);
     ClearUnusedContestantMoveText(contestant);
     Text_InitWindowAndPrintText(
-        &gWindowTemplate_Contest_MoveDescription,
+        &gSharedTextWindow,
         gDisplayedStringBattle,
         696 + contestant * 20,
         gUnknown_083CA318[contestant][0],
@@ -3590,7 +3588,7 @@ UNUSED
 void ClearUnusedContestantMoveText(u8 contestant)
 {
     Text_FillWindowRectDefPalette(
-        &gWindowTemplate_Contest_MoveDescription,
+        &gSharedTextWindow,
         0,
         gUnknown_083CA318[contestant][0],
         gUnknown_083CA318[contestant][1],
@@ -5096,7 +5094,7 @@ void ContestDebugTogglePointTotal(void)
         for (i = 0; i < CONTESTANT_COUNT; i++)
         {
             Text_FillWindowRectDefPalette(
-                &gWindowTemplate_Contest_MoveDescription,
+                &gSharedTextWindow,
                 0,
                 gContestantMonNameTextCoords[i][0],
                 gContestantMonNameTextCoords[i][1],
@@ -5125,7 +5123,7 @@ void ContestDebugDoPrint(void)
         for (i = 0; i < CONTESTANT_COUNT; i++)
         {
             Text_FillWindowRectDefPalette(
-                &gWindowTemplate_Contest_MoveDescription,
+                &gSharedTextWindow,
                 0,
                 gContestantMonNameTextCoords[i][0],
                 gContestantMonNameTextCoords[i][1],
@@ -5143,7 +5141,7 @@ void ContestDebugDoPrint(void)
             }
             ConvertIntToDecimalStringN(text + digitOffset, value, STR_CONV_MODE_LEFT_ALIGN, 4);
             Text_InitWindowAndPrintText(
-                &gWindowTemplate_Contest_MoveDescription,
+                &gSharedTextWindow,
                 text,
                 592 + gContestantTurnOrder[i] * 22,
                 gContestantTrainerNameTextCoords[gContestantTurnOrder[i]][0],
@@ -5161,7 +5159,7 @@ void ContestDebugDoPrint(void)
             }
             ConvertIntToDecimalStringN(text + digitOffset, value, STR_CONV_MODE_LEFT_ALIGN, 4);
             Text_InitWindowAndPrintText(
-                &gWindowTemplate_Contest_MoveDescription,
+                &gSharedTextWindow,
                 text,
                 512 + gContestantTurnOrder[i] * 20,
                 gContestantMonNameTextCoords[gContestantTurnOrder[i]][0],
@@ -5624,7 +5622,7 @@ void PrintUnusedContestTensionText(void)
 {
     u8 text[20];
     StringCopy(text, gText_Tension);
-    Text_InitWindowAndPrintText(&gWindowTemplate_Contest_MoveDescription, text, 680, 0, 0);
+    Text_InitWindowAndPrintText(&gSharedTextWindow, text, 680, 0, 0);
 }
 
 s8 Contest_GetMoveExcitement(u16 move)

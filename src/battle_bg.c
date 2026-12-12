@@ -25,8 +25,6 @@
 extern u16 gBattleTypeFlags;
 extern u8 gBattleOutcome;
 
-extern struct Window gWindowTemplate_Contest_MoveDescription;
-
 extern const u8 gGameVersion;
 extern u16 gBattleTypeFlags;
 extern u16 gTrainerBattleOpponent_A;
@@ -243,9 +241,9 @@ void InitBattleBgsVideo(void)
 void ApplyPlayerChosenFrameToBattleMenu(void)
 {
     TextWindow_SetBaseTileNum(0x12);
-    TextWindow_LoadStdFrameGraphicsOverridePal(&gWindowTemplate_Contest_MoveDescription, 1);
+    TextWindow_LoadStdFrameGraphicsOverridePal(&gSharedTextWindow, 1);
     TextWindow_SetBaseTileNum(0x22);
-    TextWindow_LoadStdFrameGraphicsOverridePal(&gWindowTemplate_Contest_MoveDescription, 1);
+    TextWindow_LoadStdFrameGraphicsOverridePal(&gSharedTextWindow, 1);
     gPlttBufferUnfaded[BG_PLTT_ID(5) + 12] = RGB_CYAN;
     gPlttBufferUnfaded[BG_PLTT_ID(5) + 13] = RGB(9, 9, 9);
     gPlttBufferUnfaded[BG_PLTT_ID(5) + 14] = RGB_WHITE;
@@ -440,8 +438,8 @@ static void DrawLinkBattleParticipantPokeballs(u8 taskId, u8 multiplayerId, u8 *
 
 #define PRINT_MESSAGE(text, tileDataStartOffset, x)                             \
 {                                                                               \
-    Text_InitWindow(&gWindowTemplate_Contest_MoveDescription, text, tileDataStartOffset, x, MESSAGE_Y);    \
-    Text_PrintWindowToEnd(&gWindowTemplate_Contest_MoveDescription);                                            \
+    Text_InitWindow(&gSharedTextWindow, text, tileDataStartOffset, x, MESSAGE_Y);    \
+    Text_PrintWindowToEnd(&gSharedTextWindow);                                            \
 }
 
 #define PRINT_MESSAGE_LEFT(text, tileDataStartOffset)       PRINT_MESSAGE(text, tileDataStartOffset, LEFT_MESSAGE_X)

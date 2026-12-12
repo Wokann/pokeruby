@@ -57,7 +57,6 @@ extern u8 gBattlerTarget;
 extern u8 gBattleCommunication[];
 extern s32 gHpDealt;
 extern u16 gExpShareExp;
-extern struct Window gWindowTemplate_Contest_MoveDescription;
 extern u8 gPlayerPartyCount;
 extern u16 gMoveToLearn; //move to learn
 extern const u8 *const gBattleScriptsForMoveEffects[];
@@ -5007,8 +5006,8 @@ static void Cmd_handlelearnnewmove(void)
 void ShowBattleYesNoMenu(void)
 {
     HandleBattleWindow(24, 8, 29, 13, FALSE);
-    Text_InitWindow(&gWindowTemplate_Contest_MoveDescription, gText_BattleYesNoChoice, 0x100, 25, 9);
-    Text_PrintWindowToEnd(&gWindowTemplate_Contest_MoveDescription);
+    Text_InitWindow(&gSharedTextWindow, gText_BattleYesNoChoice, 0x100, 25, 9);
+    Text_PrintWindowToEnd(&gSharedTextWindow);
     CreateOutlineCursor(0, TAG_NONE, 0xC, RGB(31, 12, 11), 0x20);
 }
 
@@ -5569,8 +5568,8 @@ static void Cmd_drawlvlupbox(void)
                 *textEnd = EOS;
             }
         }
-        Text_InitWindow(&gWindowTemplate_Contest_MoveDescription, gStringVar4, 0x100, 12, 1);
-        Text_PrintWindowToEnd(&gWindowTemplate_Contest_MoveDescription);
+        Text_InitWindow(&gSharedTextWindow, gStringVar4, 0x100, 12, 1);
+        Text_PrintWindowToEnd(&gSharedTextWindow);
         gBattleStruct->drawlvlupboxState++;
         break;
     case 1:
@@ -5611,8 +5610,8 @@ static void Cmd_drawlvlupbox(void)
                     *textEnd = EOS;
                 }
             }
-            Text_InitWindow(&gWindowTemplate_Contest_MoveDescription, gStringVar4, 0x100, 12, 1);
-            Text_PrintWindowToEnd(&gWindowTemplate_Contest_MoveDescription);
+            Text_InitWindow(&gSharedTextWindow, gStringVar4, 0x100, 12, 1);
+            Text_PrintWindowToEnd(&gSharedTextWindow);
             gBattleStruct->drawlvlupboxState++;
         }
         break;
