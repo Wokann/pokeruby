@@ -144,6 +144,24 @@ void UseFlyAncientTomb_Finish(void)
     UnlockPlayerFieldControls();
 }
 
+#define BRAILLE_WAIT_DURATION_FRAMES 7200
+#define BRAILLE_WAIT_OPEN_DELAY_FRAMES 30
+
+enum
+{
+    TD_BRAILLE_WAIT_STATE,
+    TD_BRAILLE_WAIT_TIMER
+};
+
+enum
+{
+    BRAILLE_WAIT_STATE_INIT,
+    BRAILLE_WAIT_STATE_WAIT,
+    BRAILLE_WAIT_STATE_WAIT_AFTER_DISMISS,
+    BRAILLE_WAIT_STATE_WAIT_TO_OPEN,
+    BRAILLE_WAIT_STATE_OPEN_ENTRANCE
+};
+
 void DoBrailleWait(void)
 {
     if (!FlagGet(FLAG_SYS_BRAILLE_REGICE_COMPLETED))
@@ -154,48 +172,48 @@ void Task_BrailleWait(u8 taskId)
 {
     s16 *data = gTasks[taskId].data;
 
-    switch (data[0])
+    switch (data[TD_BRAILLE_WAIT_STATE])
     {
-    case 0:
-        data[1] = 7200;
-        data[0] = 1;
+    case BRAILLE_WAIT_STATE_INIT:
+        data[TD_BRAILLE_WAIT_TIMER] = BRAILLE_WAIT_DURATION_FRAMES;
+        data[TD_BRAILLE_WAIT_STATE] = BRAILLE_WAIT_STATE_WAIT;
         break;
-    case 1:
+    case BRAILLE_WAIT_STATE_WAIT:
         if (BrailleWait_CheckButtonPress() != FALSE)
         {
             Menu_EraseScreen();
             PlaySE(SE_SELECT);
-            data[0] = 2;
+            data[TD_BRAILLE_WAIT_STATE] = BRAILLE_WAIT_STATE_WAIT_AFTER_DISMISS;
         }
         else
         {
-            data[1] = data[1] - 1;
-            if (data[1] == 0)
+            data[TD_BRAILLE_WAIT_TIMER] = data[TD_BRAILLE_WAIT_TIMER] - 1;
+            if (data[TD_BRAILLE_WAIT_TIMER] == 0)
             {
                 Menu_EraseScreen();
-                data[0] = 3;
-                data[1] = 30;
+                data[TD_BRAILLE_WAIT_STATE] = BRAILLE_WAIT_STATE_WAIT_TO_OPEN;
+                data[TD_BRAILLE_WAIT_TIMER] = BRAILLE_WAIT_OPEN_DELAY_FRAMES;
             }
         }
         break;
-    case 2:
+    case BRAILLE_WAIT_STATE_WAIT_AFTER_DISMISS:
         if (BrailleWait_CheckButtonPress() == FALSE)
         {
-            data[1] = data[1] - 1;
-            if (data[1] == 0)
-                data[0] = 4;
+            data[TD_BRAILLE_WAIT_TIMER] = data[TD_BRAILLE_WAIT_TIMER] - 1;
+            if (data[TD_BRAILLE_WAIT_TIMER] == 0)
+                data[TD_BRAILLE_WAIT_STATE] = BRAILLE_WAIT_STATE_OPEN_ENTRANCE;
             break;
         }
         ScriptUnfreezeObjectEvents();
         DestroyTask(taskId);
         UnlockPlayerFieldControls();
         break;
-    case 3:
-        data[1] = data[1] - 1;
-        if (data[1] == 0)
-            data[0] = 4;
+    case BRAILLE_WAIT_STATE_WAIT_TO_OPEN:
+        data[TD_BRAILLE_WAIT_TIMER] = data[TD_BRAILLE_WAIT_TIMER] - 1;
+        if (data[TD_BRAILLE_WAIT_TIMER] == 0)
+            data[TD_BRAILLE_WAIT_STATE] = BRAILLE_WAIT_STATE_OPEN_ENTRANCE;
         break;
-    case 4:
+    case BRAILLE_WAIT_STATE_OPEN_ENTRANCE:
         ScriptUnfreezeObjectEvents();
         ScriptContext_SetupScript(IslandCave_EventScript_OpenRegiEntrance);
         DestroyTask(taskId);
