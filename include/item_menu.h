@@ -40,6 +40,8 @@ extern u8 gCurSelectedItemSlotIndex;
 extern u8 gPokemonItemUseType;
 extern TaskFunc gItemUseOnFieldCB;
 extern u16 gSpecialVar_ItemId;
+extern const u8 gDebugEnigmaBerry_Gfx[];
+extern const u16 gDebugEnigmaBerry_Pal[];
 
 void RefreshCurrentBagItemSlot(void);
 void FillTilemapRectFixedWidth(u16 *tilemap, u8 left, u8 top, u8 width, u8 height, u16 tile);
