@@ -41,7 +41,6 @@ static void CompleteOnHealthbarDone(void);
 static void CompleteOnFinishedStatusAnimation(void);
 static void DoHitAnimBlinkSpriteEffect(void);
 static void OpponentDummy(void);
-extern void FreeTrainerFrontPicGfx();
 extern void Intro_TryShinyAnimShowHealthbox(void);
 static void CompleteOnFinishedBattleAnimation(void);
 
