@@ -81,7 +81,7 @@ enum {
 #define sState data[0]
 
 static EWRAM_DATA u16 sIntroCharacterGender = 0;
-static EWRAM_DATA u16 gUnknown_0203931A = 0;
+static EWRAM_DATA u16 sIntroBattleAttackEffectsFinished = 0;
 
 u32 gIntroFrameCounter;
 struct GcmbStruct gMultibootProgramStruct;
@@ -127,9 +127,9 @@ static const u32 sIntroPokeball_Gfx[] = INCBIN_U32("graphics/intro/scene_3/pokeb
 static const u16 sIntroStreaks_Pal[] = INCBIN_U16("graphics/intro/scene_3/streaks.gbapal");
 static const u32 sIntroStreaks_Gfx[] = INCBIN_U32("graphics/intro/scene_3/streaks.4bpp.lz");
 static const u32 sIntroStreaks_Tilemap[] = INCBIN_U32("graphics/intro/scene_3/streaks_map.bin.lz");
-static const u16 gIntro3Misc1Palette[] = INCBIN_U16("graphics/intro/intro3_misc1.gbapal");
-static const u16 gIntro3Misc2Palette[] = INCBIN_U16("graphics/intro/intro3_misc2.gbapal");
-static const u32 gIntro3MiscTiles[] = INCBIN_U32("graphics/intro/intro3_misc.4bpp.lz");
+static const u16 sIntroBattleBurst_Pal[] = INCBIN_U16("graphics/intro/scene_3/battle_burst.gbapal");
+static const u16 sIntroBattleAttack_Pal[] = INCBIN_U16("graphics/intro/scene_3/battle_attack.gbapal");
+static const u32 sIntroBattleEffects_Gfx[] = INCBIN_U32("graphics/intro/scene_3/battle_effects.4bpp.lz");
 static const u16 sIntroLatiSilhouette_Pal[] = INCBIN_U16("graphics/intro/scene_1/lati.gbapal");
 static const u32 sIntroLati_Gfx[] = INCBIN_U32("graphics/intro/scene_1/lati.4bpp.lz");
 static const struct OamData sOamData_WaterDrop =
@@ -342,7 +342,7 @@ static const union AnimCmd sAnim_GameFreakLogo[] =
     ANIMCMD_END,
 };
 #if GERMAN
-static const union AnimCmd gSpriteAnim_8416DA4[] =
+static const union AnimCmd sAnim_PresentsLetter_GermanExtra[] =
 {
     ANIMCMD_FRAME(118, 8),
     ANIMCMD_END,
@@ -367,7 +367,7 @@ static const union AnimCmd *const sAnims_PresentsLetter[] =
     [PRESENTS_N] = sAnim_PresentsLetter_N,
     [PRESENTS_T] = sAnim_PresentsLetter_T,
 #if GERMAN
-    gSpriteAnim_8416DA4,
+    sAnim_PresentsLetter_GermanExtra,
 #endif
 };
 static const union AnimCmd *const sAnims_GameFreakLogo[] =
@@ -397,7 +397,7 @@ static const s16 sPresentsLetterData[][2] =
     {PRESENTS_T, 20},
     {PRESENTS_S, 28},
 };
-static void sub_813D908(struct Sprite *sprite);
+static void SpriteCB_LogoLetter(struct Sprite *sprite);
 static const struct SpriteTemplate sSpriteTemplate_GameFreakLetter =
 {
     .tileTag = GFXTAG_DROPS_LOGO,
@@ -406,7 +406,7 @@ static const struct SpriteTemplate sSpriteTemplate_GameFreakLetter =
     .anims = sAnims_GameFreakLetter,
     .images = NULL,
     .affineAnims = gDummySpriteAffineAnimTable,
-    .callback = sub_813D908,
+    .callback = SpriteCB_LogoLetter,
 };
 static const struct SpriteTemplate sSpriteTemplate_PresentsLetter =
 {
@@ -416,7 +416,7 @@ static const struct SpriteTemplate sSpriteTemplate_PresentsLetter =
     .anims = sAnims_PresentsLetter,
     .images = NULL,
     .affineAnims = gDummySpriteAffineAnimTable,
-    .callback = sub_813D908,
+    .callback = SpriteCB_LogoLetter,
 };
 static const struct SpriteTemplate sSpriteTemplate_GameFreakLogo =
 {
@@ -426,7 +426,7 @@ static const struct SpriteTemplate sSpriteTemplate_GameFreakLogo =
     .anims = sAnims_GameFreakLogo,
     .images = NULL,
     .affineAnims = gDummySpriteAffineAnimTable,
-    .callback = sub_813D908,
+    .callback = SpriteCB_LogoLetter,
 };
 static const struct OamData sOamData_LatiSilhouette =
 {
@@ -481,29 +481,29 @@ static const struct SpritePalette sSpritePalettes_Intro1[] =
     {sIntroLatiSilhouette_Pal, TAG_LATI_SILHOUETTE},
     {NULL},
 };
-static const union AnimCmd gUnknown_0840B048[] =
+static const union AnimCmd sAnim_IntroTrainerIdle[] =
 {
     ANIMCMD_FRAME(3, 0),
     ANIMCMD_END,
 };
-static const union AnimCmd gUnknown_0840B050[] =
+static const union AnimCmd sAnim_IntroTrainerReady[] =
 {
     ANIMCMD_FRAME(0, 8),
     ANIMCMD_END,
 };
-static const union AnimCmd gUnknown_0840B058[] =
+static const union AnimCmd sAnim_IntroTrainerThrowPokeball[] =
 {
     ANIMCMD_FRAME(1, 8),
     ANIMCMD_FRAME(2, 8),
     ANIMCMD_END,
 };
-static const union AnimCmd *const gUnknown_0840B064[] =
+static const union AnimCmd *const sAnims_IntroTrainer[] =
 {
-    gUnknown_0840B048,
-    gUnknown_0840B050,
-    gUnknown_0840B058,
+    sAnim_IntroTrainerIdle,
+    sAnim_IntroTrainerReady,
+    sAnim_IntroTrainerThrowPokeball,
 };
-static const struct OamData gOamData_840B070 =
+static const struct OamData sOamData_IntroFlyingPokeball =
 {
     .y = DISPLAY_HEIGHT,
     .affineMode = ST_OAM_AFFINE_OFF,
@@ -519,27 +519,27 @@ static const struct OamData gOamData_840B070 =
     .paletteNum = 0,
     .affineParam = 0,
 };
-static const union AnimCmd gSpriteAnim_840B078[] =
+static const union AnimCmd sAnim_IntroFlyingPokeball[] =
 {
     ANIMCMD_FRAME(0, 8),
     ANIMCMD_END,
 };
-static const union AnimCmd *const gSpriteAnimTable_840B080[] =
+static const union AnimCmd *const sAnims_IntroFlyingPokeball[] =
 {
-    gSpriteAnim_840B078,
+    sAnim_IntroFlyingPokeball,
 };
-static void sub_813E30C(struct Sprite *sprite);
-static const struct SpriteTemplate gSpriteTemplate_840B084 =
+static void SpriteCB_IntroFlyingPokeball(struct Sprite *sprite);
+static const struct SpriteTemplate sSpriteTemplate_IntroFlyingPokeball =
 {
     .tileTag = 2002,
     .paletteTag = 2002,
-    .oam = &gOamData_840B070,
-    .anims = gSpriteAnimTable_840B080,
+    .oam = &sOamData_IntroFlyingPokeball,
+    .anims = sAnims_IntroFlyingPokeball,
     .images = NULL,
     .affineAnims = gDummySpriteAffineAnimTable,
-    .callback = sub_813E30C,
+    .callback = SpriteCB_IntroFlyingPokeball,
 };
-static const struct OamData gOamData_840B09C =
+static const struct OamData sOamData_IntroBurstParticle =
 {
     .y = DISPLAY_HEIGHT,
     .affineMode = ST_OAM_AFFINE_OFF,
@@ -555,27 +555,27 @@ static const struct OamData gOamData_840B09C =
     .paletteNum = 0,
     .affineParam = 0,
 };
-static const union AnimCmd gSpriteAnim_840B0A4[] =
+static const union AnimCmd sAnim_IntroBurstParticle[] =
 {
     ANIMCMD_FRAME(1, 8),
     ANIMCMD_END,
 };
-static const union AnimCmd *const gSpriteAnimTable_840B0AC[] =
+static const union AnimCmd *const sAnims_IntroBurstParticle[] =
 {
-    gSpriteAnim_840B0A4,
+    sAnim_IntroBurstParticle,
 };
-static void sub_813E4B8(struct Sprite *sprite);
-static const struct SpriteTemplate gSpriteTemplate_840B0B0 =
+static void SpriteCB_IntroBurstParticle(struct Sprite *sprite);
+static const struct SpriteTemplate sSpriteTemplate_IntroBurstParticle =
 {
     .tileTag = 2003,
     .paletteTag = 2003,
-    .oam = &gOamData_840B09C,
-    .anims = gSpriteAnimTable_840B0AC,
+    .oam = &sOamData_IntroBurstParticle,
+    .anims = sAnims_IntroBurstParticle,
     .images = NULL,
     .affineAnims = gDummySpriteAffineAnimTable,
-    .callback = sub_813E4B8,
+    .callback = SpriteCB_IntroBurstParticle,
 };
-static const struct OamData gOamData_840B0C8 =
+static const struct OamData sOamData_IntroAttackParticle =
 {
     .y = DISPLAY_HEIGHT,
     .affineMode = ST_OAM_AFFINE_OFF,
@@ -591,38 +591,38 @@ static const struct OamData gOamData_840B0C8 =
     .paletteNum = 0,
     .affineParam = 0,
 };
-static const union AnimCmd gSpriteAnim_840B0D0[] =
+static const union AnimCmd sAnim_IntroAttackParticle[] =
 {
     ANIMCMD_FRAME(14, 8),
     ANIMCMD_END,
 };
-static const union AnimCmd *const gSpriteAnimTable_840B0D8[] =
+static const union AnimCmd *const sAnims_IntroAttackParticle[] =
 {
-    gSpriteAnim_840B0D0,
+    sAnim_IntroAttackParticle,
 };
-static void sub_813E5E0(struct Sprite *sprite);
-static const struct SpriteTemplate gSpriteTemplate_840B0DC =
-{
-    .tileTag = 2003,
-    .paletteTag = 2004,
-    .oam = &gOamData_840B0C8,
-    .anims = gSpriteAnimTable_840B0D8,
-    .images = NULL,
-    .affineAnims = gDummySpriteAffineAnimTable,
-    .callback = sub_813E5E0,
-};
-static void sub_813E6C0(struct Sprite *sprite);
-static const struct SpriteTemplate gSpriteTemplate_840B0F4 =
+static void SpriteCB_IntroAttackParticle(struct Sprite *sprite);
+static const struct SpriteTemplate sSpriteTemplate_IntroAttackParticle =
 {
     .tileTag = 2003,
     .paletteTag = 2004,
-    .oam = &gOamData_840B0C8,
-    .anims = gSpriteAnimTable_840B0D8,
+    .oam = &sOamData_IntroAttackParticle,
+    .anims = sAnims_IntroAttackParticle,
     .images = NULL,
     .affineAnims = gDummySpriteAffineAnimTable,
-    .callback = sub_813E6C0,
+    .callback = SpriteCB_IntroAttackParticle,
 };
-static const struct OamData gOamData_840B10C =
+static void SpriteCB_IntroAttackParticleSpawner(struct Sprite *sprite);
+static const struct SpriteTemplate sSpriteTemplate_IntroAttackParticleSpawner =
+{
+    .tileTag = 2003,
+    .paletteTag = 2004,
+    .oam = &sOamData_IntroAttackParticle,
+    .anims = sAnims_IntroAttackParticle,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCB_IntroAttackParticleSpawner,
+};
+static const struct OamData sOamData_IntroOrbitingParticle =
 {
     .y = DISPLAY_HEIGHT,
     .affineMode = ST_OAM_AFFINE_OFF,
@@ -638,28 +638,28 @@ static const struct OamData gOamData_840B10C =
     .paletteNum = 0,
     .affineParam = 0,
 };
-static const union AnimCmd gSpriteAnim_840B114[] =
+static const union AnimCmd sAnim_IntroOrbitingParticle[] =
 {
     ANIMCMD_FRAME(6, 8),
     ANIMCMD_FRAME(6, 8, .hFlip = TRUE),
     ANIMCMD_JUMP(0),
 };
-static const union AnimCmd *const gSpriteAnimTable_840B120[] =
+static const union AnimCmd *const sAnims_IntroOrbitingParticle[] =
 {
-    gSpriteAnim_840B114,
+    sAnim_IntroOrbitingParticle,
 };
-static void sub_813E804(struct Sprite *sprite);
-static const struct SpriteTemplate gSpriteTemplate_840B124 =
+static void SpriteCB_IntroOrbitingParticle(struct Sprite *sprite);
+static const struct SpriteTemplate sSpriteTemplate_IntroOrbitingParticle =
 {
     .tileTag = 2003,
     .paletteTag = 2004,
-    .oam = &gOamData_840B10C,
-    .anims = gSpriteAnimTable_840B120,
+    .oam = &sOamData_IntroOrbitingParticle,
+    .anims = sAnims_IntroOrbitingParticle,
     .images = NULL,
     .affineAnims = gDummySpriteAffineAnimTable,
-    .callback = sub_813E804,
+    .callback = SpriteCB_IntroOrbitingParticle,
 };
-static const struct OamData gOamData_840B13C =
+static const struct OamData sOamData_IntroTorchicAttackParticle =
 {
     .y = DISPLAY_HEIGHT,
     .affineMode = ST_OAM_AFFINE_OFF,
@@ -675,40 +675,40 @@ static const struct OamData gOamData_840B13C =
     .paletteNum = 0,
     .affineParam = 0,
 };
-static const union AnimCmd gSpriteAnim_840B144[] =
+static const union AnimCmd sAnim_IntroTorchicAttackParticle[] =
 {
     ANIMCMD_FRAME(10, 8),
     ANIMCMD_END,
 };
-static const union AnimCmd *const gSpriteAnimTable_840B14C[] =
+static const union AnimCmd *const sAnims_IntroTorchicAttackParticle[] =
 {
-    gSpriteAnim_840B144,
+    sAnim_IntroTorchicAttackParticle,
 };
-static void sub_813E980(struct Sprite *sprite);
-static const struct SpriteTemplate gSpriteTemplate_840B150 =
-{
-    .tileTag = 2003,
-    .paletteTag = 2004,
-    .oam = &gOamData_840B13C,
-    .anims = gSpriteAnimTable_840B14C,
-    .images = NULL,
-    .affineAnims = gDummySpriteAffineAnimTable,
-    .callback = sub_813E980,
-};
-static const u8 gUnknown_0840B168[] = {0xE6, 0xEB, 0xE4, 0xEA, 0xE5, 0xE9, 0xE7, 0xE8};
-static void sub_813EA60(struct Sprite *sprite);
-static const struct SpriteTemplate gSpriteTemplate_840B170 =
+static void SpriteCB_IntroTorchicAttackParticle(struct Sprite *sprite);
+static const struct SpriteTemplate sSpriteTemplate_IntroTorchicAttackParticle =
 {
     .tileTag = 2003,
     .paletteTag = 2004,
-    .oam = &gOamData_840B13C,
-    .anims = gSpriteAnimTable_840B14C,
+    .oam = &sOamData_IntroTorchicAttackParticle,
+    .anims = sAnims_IntroTorchicAttackParticle,
     .images = NULL,
     .affineAnims = gDummySpriteAffineAnimTable,
-    .callback = sub_813EA60,
+    .callback = SpriteCB_IntroTorchicAttackParticle,
 };
-static const u16 gUnknown_0840B188[] = {0x200, 0x1C0, 0x180, 0x140, 0x100, 0xE0, 0xC0, 0xA0, 0x80, 0x80};
-static const struct OamData gOamData_840B19C =
+static const u8 sTorchicAttackParticleAngles[] = {0xE6, 0xEB, 0xE4, 0xEA, 0xE5, 0xE9, 0xE7, 0xE8};
+static void SpriteCB_IntroTorchicAttackSpawner(struct Sprite *sprite);
+static const struct SpriteTemplate sSpriteTemplate_IntroTorchicAttackSpawner =
+{
+    .tileTag = 2003,
+    .paletteTag = 2004,
+    .oam = &sOamData_IntroTorchicAttackParticle,
+    .anims = sAnims_IntroTorchicAttackParticle,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCB_IntroTorchicAttackSpawner,
+};
+static const u16 sTorchicAttackParticleScales[] = {0x200, 0x1C0, 0x180, 0x140, 0x100, 0xE0, 0xC0, 0xA0, 0x80, 0x80};
+static const struct OamData sOamData_IntroMudkipAttackParticle =
 {
     .y = DISPLAY_HEIGHT,
     .affineMode = ST_OAM_AFFINE_OFF,
@@ -724,38 +724,38 @@ static const struct OamData gOamData_840B19C =
     .paletteNum = 0,
     .affineParam = 0,
 };
-static const union AnimCmd gSpriteAnim_840B1A4[] =
+static const union AnimCmd sAnim_IntroMudkipAttackParticle[] =
 {
     ANIMCMD_FRAME(2, 8),
     ANIMCMD_END,
 };
-static const union AnimCmd *const gSpriteAnimTable_840B1AC[] =
+static const union AnimCmd *const sAnims_IntroMudkipAttackParticle[] =
 {
-    gSpriteAnim_840B1A4,
+    sAnim_IntroMudkipAttackParticle,
 };
-static void sub_813EBBC(struct Sprite *sprite);
-static const struct SpriteTemplate gSpriteTemplate_840B1B0 =
-{
-    .tileTag = 2003,
-    .paletteTag = 2004,
-    .oam = &gOamData_840B19C,
-    .anims = gSpriteAnimTable_840B1AC,
-    .images = NULL,
-    .affineAnims = gDummySpriteAffineAnimTable,
-    .callback = sub_813EBBC,
-};
-static void sub_813EC90(struct Sprite *sprite);
-static const struct SpriteTemplate gSpriteTemplate_840B1C8 =
+static void SpriteCB_IntroMudkipAttackParticle(struct Sprite *sprite);
+static const struct SpriteTemplate sSpriteTemplate_IntroMudkipAttackParticle =
 {
     .tileTag = 2003,
     .paletteTag = 2004,
-    .oam = &gOamData_840B19C,
-    .anims = gSpriteAnimTable_840B1AC,
+    .oam = &sOamData_IntroMudkipAttackParticle,
+    .anims = sAnims_IntroMudkipAttackParticle,
     .images = NULL,
     .affineAnims = gDummySpriteAffineAnimTable,
-    .callback = sub_813EC90,
+    .callback = SpriteCB_IntroMudkipAttackParticle,
 };
-static const struct OamData gOamData_840B1E0 =
+static void SpriteCB_IntroMudkipAttackSpawner(struct Sprite *sprite);
+static const struct SpriteTemplate sSpriteTemplate_IntroMudkipAttackSpawner =
+{
+    .tileTag = 2003,
+    .paletteTag = 2004,
+    .oam = &sOamData_IntroMudkipAttackParticle,
+    .anims = sAnims_IntroMudkipAttackParticle,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCB_IntroMudkipAttackSpawner,
+};
+static const struct OamData sOamData_IntroBattleFlash =
 {
     .y = DISPLAY_HEIGHT,
     .affineMode = ST_OAM_AFFINE_OFF,
@@ -771,45 +771,45 @@ static const struct OamData gOamData_840B1E0 =
     .paletteNum = 0,
     .affineParam = 0,
 };
-static const union AnimCmd gSpriteAnim_840B1E8[] =
+static const union AnimCmd sAnim_IntroBattleFlash[] =
 {
     ANIMCMD_FRAME(16, 8),
     ANIMCMD_END,
 };
-static const union AnimCmd *const gSpriteAnimTable_840B1F0[] =
+static const union AnimCmd *const sAnims_IntroBattleFlash[] =
 {
-    gSpriteAnim_840B1E8,
+    sAnim_IntroBattleFlash,
 };
-static void sub_813EDFC(struct Sprite *sprite);
-static const struct SpriteTemplate gSpriteTemplate_840B1F4 =
+static void SpriteCB_IntroBattleFlash(struct Sprite *sprite);
+static const struct SpriteTemplate sSpriteTemplate_IntroBattleFlash =
 {
     .tileTag = 2003,
     .paletteTag = 2003,
-    .oam = &gOamData_840B1E0,
-    .anims = gSpriteAnimTable_840B1F0,
+    .oam = &sOamData_IntroBattleFlash,
+    .anims = sAnims_IntroBattleFlash,
     .images = NULL,
     .affineAnims = gDummySpriteAffineAnimTable,
-    .callback = sub_813EDFC,
+    .callback = SpriteCB_IntroBattleFlash,
 };
-const struct CompressedSpriteSheet gIntro3PokeballGfx_Table[] =
+const struct CompressedSpriteSheet gSpriteSheet_IntroBattlePokeball[] =
 {
     {gBallGfx_Poke, 0x100, 2002},
     {NULL},
 };
-const struct CompressedSpriteSheet gIntro3MiscGfx_Table[] =
+const struct CompressedSpriteSheet gSpriteSheet_IntroBattleEffects[] =
 {
-    {gIntro3MiscTiles, 0xa00, 2003},
+    {sIntroBattleEffects_Gfx, 0xa00, 2003},
     {NULL},
 };
-const struct CompressedSpritePalette gInterfacePokeballPal_Table[] =
+const struct CompressedSpritePalette gSpritePalette_IntroBattlePokeball[] =
 {
     {gBallPal_Poke, 2002},
     {NULL},
 };
-const struct SpritePalette gIntro3MiscPal_Table[] =
+const struct SpritePalette gSpritePalettes_IntroBattleEffects[] =
 {
-    {gIntro3Misc1Palette, 2003},
-    {gIntro3Misc2Palette, 2004},
+    {sIntroBattleBurst_Pal, 2003},
+    {sIntroBattleAttack_Pal, 2004},
     {NULL},
 };
 
@@ -830,20 +830,20 @@ static void Task_Scene2_BikeRide(u8 taskId);
 static void Task_Scene2_End(u8 taskId);
 static void Task_Scene3_Load(u8 taskId);
 static void Task_Scene3_SpinPokeball(u8 taskId);
-static void Task_IntroWaitToSetupPart3DoubleFight(u8);
-static void Task_IntroLoadPart3Streaks(u8);
-static void task_intro_14(u8);
+static void Task_Scene3_WaitForBattle(u8);
+static void Task_Scene3_LoadBattleStreaks(u8);
+static void Task_Scene3_InitBattleWindow(u8);
 static void Task_Scene3_NarrowWindow(u8 taskId);
 static void Task_Scene3_EndNarrowWindow(u8 taskId);
-static void task_intro_17(u8);
-static void Task_IntroPokemonBattle(u8);
+static void Task_Scene3_StartPokemonBattle(u8);
+static void Task_Scene3_PokemonBattle(u8);
 static void Task_EndIntroMovie(u8 taskId);
-static void task_intro_20(u8);
+static void Task_Scene3_AnimateBattleBackground(u8);
 static void IntroResetGpuRegs(void);
-static void sub_813CCE8(u8);
-static u16 sub_813CE88(u16, s16, s16, u16, u8);
-static u8 sub_813CFA8(u16, u16, u16, u16);
-static void sub_813D084(u8);
+static void Task_AnimateGameFreakLogoBlend(u8);
+static u16 CreateIntroBattleMonSprite(u16, s16, s16, u16, u8);
+static u8 CreateIntroTrainerSprite(u16, u16, u16, u16);
+static void SetIntroBattleBackgroundColor(u8);
 static void SpriteCB_WaterDrop_Slide(struct Sprite *sprite);
 static void SpriteCB_WaterDrop_ReachLeafEnd(struct Sprite *sprite);
 static void SpriteCB_WaterDrop_DangleFromLeaf(struct Sprite *sprite);
@@ -852,13 +852,13 @@ static u8 CreateWaterDrop(s16 x, s16 y, u16 c, u16 d, u16 e, u8 fallImmediately)
 static void SpriteCB_PlayerOnBicycle(struct Sprite *sprite);
 static void SpriteCB_Lati(struct Sprite *);
 static u8 CreateGameFreakLogoSprites(s16 x, s16 y, u8 c);
-static void sub_813DB9C(struct Sprite *);
-static void sub_813DE70(struct Sprite *);
-static void sub_813E10C(struct Sprite *);
-static void sub_813E210(struct Sprite *);
-static void sub_813E580(u16, u16);
-static void sub_813E7C0(u8);
-static void sub_813E930(u8);
+static void SpriteCB_IntroOpposingPokemon(struct Sprite *);
+static void SpriteCB_IntroTrainer(struct Sprite *);
+static void SpriteCB_IntroOpposingPokemonBattle(struct Sprite *);
+static void SpriteCB_IntroPartnerPokemonBattle(struct Sprite *);
+static void CreateIntroBurstParticles(u16, u16);
+static void CreateIntroOpposingAttackEffect(u8);
+static void CreateIntroOrbitingParticles(u8);
 static void InitIntroTorchicAttackAnim(u8);
 static void InitIntroMudkipAttackAnim(u8);
 
@@ -1060,7 +1060,7 @@ static void Task_Scene1_WaterDrops(u8 taskId)
         CreateWaterDrop(200, 60, 0x400, 9, 0x80, TRUE);
 
     if (gIntroFrameCounter == 560)
-        CreateGameFreakLogoSprites(DISPLAY_WIDTH / 2, DISPLAY_HEIGHT / 2, CreateTask(sub_813CCE8, 0));
+        CreateGameFreakLogoSprites(DISPLAY_WIDTH / 2, DISPLAY_HEIGHT / 2, CreateTask(Task_AnimateGameFreakLogoBlend, 0));
 
     if (gIntroFrameCounter > 739)
     {
@@ -1266,7 +1266,7 @@ static void Task_Scene3_SpinPokeball(u8 taskId)
     }
     else
     {
-        gTasks[taskId].func = Task_IntroWaitToSetupPart3DoubleFight;
+        gTasks[taskId].func = Task_Scene3_WaitForBattle;
     }
     PanFadeAndZoomScreen(DISPLAY_WIDTH / 2, DISPLAY_HEIGHT / 2, 0x10000 / gTasks[taskId].tZoomDiv, gTasks[taskId].tAlpha);
     if (gIntroFrameCounter == 44)
@@ -1277,13 +1277,13 @@ static void Task_Scene3_SpinPokeball(u8 taskId)
 #undef tZoomDiv
 #undef tZoomDivSpeed
 
-static void Task_IntroWaitToSetupPart3DoubleFight(u8 taskId)
+static void Task_Scene3_WaitForBattle(u8 taskId)
 {
     if (gIntroFrameCounter > 59)
-        gTasks[taskId].func = Task_IntroLoadPart3Streaks;
+        gTasks[taskId].func = Task_Scene3_LoadBattleStreaks;
 }
 
-static void Task_IntroLoadPart3Streaks(u8 taskId)
+static void Task_Scene3_LoadBattleStreaks(u8 taskId)
 {
     u16 i;
 
@@ -1305,7 +1305,7 @@ static void Task_IntroLoadPart3Streaks(u8 taskId)
         ((u16 *)(VRAM + 0x3C00))[i] = 0xF002;
     gPlttBufferUnfaded[0xF0] = RGB_WHITE;
     gPlttBufferFaded[0xF0] = RGB_WHITE;
-    sub_813D084(1);
+    SetIntroBattleBackgroundColor(1);
     gPlttBufferUnfaded[0xF2] = RGB_BLACK;
     gPlttBufferFaded[0xF2] = RGB_BLACK;
     LZ77UnCompVram(sIntroStreaks_Gfx, BG_CHAR_ADDR(1));
@@ -1314,14 +1314,14 @@ static void Task_IntroLoadPart3Streaks(u8 taskId)
     ResetSpriteData();
     FreeAllSpritePalettes();
     gReservedSpritePaletteCount = 8;
-    LoadCompressedSpriteSheet(&gIntro3PokeballGfx_Table[0]);
-    LoadCompressedSpriteSheet(&gIntro3MiscGfx_Table[0]);
-    LoadCompressedSpritePalette(&gInterfacePokeballPal_Table[0]);
-    LoadSpritePalettes(gIntro3MiscPal_Table);
-    gTasks[taskId].func = task_intro_14;
+    LoadCompressedSpriteSheet(&gSpriteSheet_IntroBattlePokeball[0]);
+    LoadCompressedSpriteSheet(&gSpriteSheet_IntroBattleEffects[0]);
+    LoadCompressedSpritePalette(&gSpritePalette_IntroBattlePokeball[0]);
+    LoadSpritePalettes(gSpritePalettes_IntroBattleEffects);
+    gTasks[taskId].func = Task_Scene3_InitBattleWindow;
 }
 
-static void task_intro_14(u8 taskId)
+static void Task_Scene3_InitBattleWindow(u8 taskId)
 {
     REG_WIN0H = WIN_RANGE(0, DISPLAY_WIDTH);
     REG_WIN0V = WIN_RANGE(0, DISPLAY_HEIGHT);
@@ -1338,7 +1338,7 @@ static void task_intro_14(u8 taskId)
                | BGCNT_16COLOR
                | BGCNT_TXT256x256;
     REG_DISPCNT = DISPCNT_MODE_0 | DISPCNT_OBJ_1D_MAP | DISPCNT_BG0_ON | DISPCNT_BG3_ON | DISPCNT_OBJ_ON | DISPCNT_WIN0_ON;
-    gTasks[taskId].data[15] = CreateTask(task_intro_20, 0);
+    gTasks[taskId].data[15] = CreateTask(Task_Scene3_AnimateBattleBackground, 0);
     gTasks[gTasks[taskId].data[15]].data[0] = 0;
     gTasks[taskId].data[0] = 0;
     gTasks[taskId].func = Task_Scene3_NarrowWindow;
@@ -1364,38 +1364,38 @@ static void Task_Scene3_NarrowWindow(u8 taskId)
 
 static void Task_Scene3_EndNarrowWindow(u8 taskId)
 {
-    gTasks[taskId].func = task_intro_17;
+    gTasks[taskId].func = Task_Scene3_StartPokemonBattle;
 }
 
-static void task_intro_17(u8 taskId)
+static void Task_Scene3_StartPokemonBattle(u8 taskId)
 {
-    gUnknown_0203931A = 0;
-    gTasks[taskId].func = Task_IntroPokemonBattle;
+    sIntroBattleAttackEffectsFinished = 0;
+    gTasks[taskId].func = Task_Scene3_PokemonBattle;
 }
 
-static void Task_IntroPokemonBattle(u8 taskId)
+static void Task_Scene3_PokemonBattle(u8 taskId)
 {
     u8 spriteId;
 
     if (gIntroFrameCounter == 80)
     {
-        spriteId = sub_813CE88(SPECIES_SHARPEDO, 0xF0, 0xA0, 5, 1);
-        gSprites[spriteId].callback = sub_813DB9C;
+        spriteId = CreateIntroBattleMonSprite(SPECIES_SHARPEDO, 0xF0, 0xA0, 5, 1);
+        gSprites[spriteId].callback = SpriteCB_IntroOpposingPokemon;
         gSprites[spriteId].data[1] = 1;
         gSprites[spriteId].data[2] = 0;
     }
     if (gIntroFrameCounter == 152)
     {
-        spriteId = sub_813CE88(SPECIES_DUSKULL, 0, 0xA0, 4, 1);
-        gSprites[spriteId].callback = sub_813DB9C;
+        spriteId = CreateIntroBattleMonSprite(SPECIES_DUSKULL, 0, 0xA0, 4, 1);
+        gSprites[spriteId].callback = SpriteCB_IntroOpposingPokemon;
         gSprites[spriteId].data[1] = 2;
         gSprites[spriteId].data[2] = 1;
     }
     if (gIntroFrameCounter == 219)
     {
-        sub_813D084(0);
-        spriteId = sub_813CFA8(sIntroCharacterGender, 0x110, 0x60, 6);
-        gSprites[spriteId].callback = sub_813DE70;
+        SetIntroBattleBackgroundColor(0);
+        spriteId = CreateIntroTrainerSprite(sIntroCharacterGender, 0x110, 0x60, 6);
+        gSprites[spriteId].callback = SpriteCB_IntroTrainer;
         gTasks[taskId].data[1] = spriteId;
     }
     if (gIntroFrameCounter == 304)
@@ -1423,18 +1423,18 @@ static void Task_IntroPokemonBattle(u8 taskId)
     }
     if (gIntroFrameCounter == 463)
     {
-        sub_813D084(1);
-        spriteId = sub_813CE88(SPECIES_SHARPEDO, 0xD0, 8, 5, 1);
-        gSprites[spriteId].callback = sub_813E10C;
+        SetIntroBattleBackgroundColor(1);
+        spriteId = CreateIntroBattleMonSprite(SPECIES_SHARPEDO, 0xD0, 8, 5, 1);
+        gSprites[spriteId].callback = SpriteCB_IntroOpposingPokemonBattle;
         gTasks[taskId].data[2] = spriteId;
-        sub_813E7C0(spriteId);
+        CreateIntroOpposingAttackEffect(spriteId);
     }
     if (gIntroFrameCounter == 539)
     {
-        spriteId = sub_813CE88(SPECIES_DUSKULL, 0xF8, 0x10, 4, 1);
-        gSprites[spriteId].callback = sub_813E10C;
+        spriteId = CreateIntroBattleMonSprite(SPECIES_DUSKULL, 0xF8, 0x10, 4, 1);
+        gSprites[spriteId].callback = SpriteCB_IntroOpposingPokemonBattle;
         gTasks[taskId].data[3] = spriteId;
-        sub_813E930(spriteId);
+        CreateIntroOrbitingParticles(spriteId);
     }
     if (gIntroFrameCounter == 623)
     {
@@ -1444,34 +1444,34 @@ static void Task_IntroPokemonBattle(u8 taskId)
     }
     if (gIntroFrameCounter == 624)
     {
-        sub_813D084(0);
-        spriteId = sub_813CE88(SPECIES_MUDKIP, 0x20, 0x98, 0, 0);
-        gSprites[spriteId].callback = sub_813E210;
+        SetIntroBattleBackgroundColor(0);
+        spriteId = CreateIntroBattleMonSprite(SPECIES_MUDKIP, 0x20, 0x98, 0, 0);
+        gSprites[spriteId].callback = SpriteCB_IntroPartnerPokemonBattle;
         gTasks[taskId].data[4] = spriteId;
         InitIntroMudkipAttackAnim(spriteId);
     }
     if (gIntroFrameCounter == 700)
     {
-        spriteId = sub_813CE88(SPECIES_TORCHIC, -8, 0x90, 1, 0);
-        gSprites[spriteId].callback = sub_813E210;
+        spriteId = CreateIntroBattleMonSprite(SPECIES_TORCHIC, -8, 0x90, 1, 0);
+        gSprites[spriteId].callback = SpriteCB_IntroPartnerPokemonBattle;
         gTasks[taskId].data[5] = spriteId;
         InitIntroTorchicAttackAnim(spriteId);
     }
     if (gIntroFrameCounter == 776)
     {
-        gUnknown_0203931A = 1;
+        sIntroBattleAttackEffectsFinished = 1;
         gSprites[gTasks[taskId].data[4]].data[0] = 2;
         gSprites[gTasks[taskId].data[5]].data[0] = 2;
         gTasks[gTasks[taskId].data[15]].data[0] = 0;
     }
     if (gIntroFrameCounter == 781)
     {
-        sub_813D084(2);
+        SetIntroBattleBackgroundColor(2);
         gSprites[gTasks[taskId].data[2]].data[0] = 3;
         gSprites[gTasks[taskId].data[3]].data[0] = 3;
         gSprites[gTasks[taskId].data[4]].data[0] = 3;
         gSprites[gTasks[taskId].data[5]].data[0] = 3;
-        spriteId = CreateSprite(&gSpriteTemplate_840B1F4, 0x78, 0x50, 15);
+        spriteId = CreateSprite(&sSpriteTemplate_IntroBattleFlash, 0x78, 0x50, 15);
         gSprites[spriteId].invisible = TRUE;
     }
     if (gIntroFrameCounter == 800)
@@ -1488,7 +1488,7 @@ static void Task_EndIntroMovie(u8 taskId)
     SetMainCallback2(MainCB2_EndIntro);
 }
 
-static void task_intro_20(u8 taskId)
+static void Task_Scene3_AnimateBattleBackground(u8 taskId)
 {
 #define BG2_FLAGS (BGCNT_PRIORITY(3) | BGCNT_CHARBASE(1) | BGCNT_SCREENBASE(14) | BGCNT_16COLOR | BGCNT_TXT256x256)
 #define DISPCNT_FLAGS (DISPCNT_MODE_0 | DISPCNT_OBJ_1D_MAP | DISPCNT_BG0_ON | DISPCNT_BG2_ON | DISPCNT_BG3_ON | DISPCNT_OBJ_ON | DISPCNT_WIN0_ON)
@@ -1570,7 +1570,7 @@ static void IntroResetGpuRegs(void)
     REG_BLDY = 0;
 }
 
-static void sub_813CCE8(u8 taskId)
+static void Task_AnimateGameFreakLogoBlend(u8 taskId)
 {
     switch (gTasks[taskId].tState)
     {
@@ -1664,43 +1664,43 @@ void PanFadeAndZoomScreen(u16 screenX, u16 screenY, u16 zoom, u16 alpha)
     REG_BG2Y = dest.dy;
 }
 
-static u16 sub_813CE88(u16 species, s16 x, s16 y, u16 d, u8 front)
+static u16 CreateIntroBattleMonSprite(u16 species, s16 x, s16 y, u16 spritePicId, u8 front)
 {
     const u32 *lzPaletteData;
     u8 spriteId;
 
     if (front)
-        LoadSpecialPokePic(&gMonFrontPicTable[species], gMonFrontPicCoords[species].size, gMonFrontPicCoords[species].y_offset, (void *)EWRAM, gUnknown_0840B5A0[d], species, 0, 1);
+        LoadSpecialPokePic(&gMonFrontPicTable[species], gMonFrontPicCoords[species].size, gMonFrontPicCoords[species].y_offset, (void *)EWRAM, gUnknown_0840B5A0[spritePicId], species, 0, 1);
     else
-        LoadSpecialPokePic(&gMonBackPicTable[species], gMonBackPicCoords[species].size, gMonBackPicCoords[species].y_offset, (void *)EWRAM, gUnknown_0840B5A0[d], species, 0, 0);
+        LoadSpecialPokePic(&gMonBackPicTable[species], gMonBackPicCoords[species].size, gMonBackPicCoords[species].y_offset, (void *)EWRAM, gUnknown_0840B5A0[spritePicId], species, 0, 0);
     lzPaletteData = GetMonSpritePalFromSpeciesAndPersonality(species, 0, 0xFFFF);
-    LoadCompressedPalette(lzPaletteData, OBJ_PLTT_ID(d), PLTT_SIZE_4BPP);
-    sub_8143648(d, d);
-    spriteId = CreateSprite(&gMultiuseSpriteTemplate, x, y, (d + 1) * 4);
-    gSprites[spriteId].oam.paletteNum = d;
+    LoadCompressedPalette(lzPaletteData, OBJ_PLTT_ID(spritePicId), PLTT_SIZE_4BPP);
+    sub_8143648(spritePicId, spritePicId);
+    spriteId = CreateSprite(&gMultiuseSpriteTemplate, x, y, (spritePicId + 1) * 4);
+    gSprites[spriteId].oam.paletteNum = spritePicId;
     gSprites[spriteId].oam.priority = 1;
     return spriteId;
 }
 
-static u8 sub_813CFA8(u16 a, u16 b, u16 c, u16 d)
+static u8 CreateIntroTrainerSprite(u16 trainerPicId, u16 x, u16 y, u16 spritePicId)
 {
     u8 spriteId;
 
-    DecompressPicFromTable_2(&gTrainerBackPicTable[a], gTrainerBackPicCoords[a].size, gTrainerBackPicCoords[a].y_offset, (void *)EWRAM, gUnknown_0840B5A0[d], a);
-    LoadCompressedPalette(gTrainerBackPicPaletteTable[a].data, OBJ_PLTT_ID(d), PLTT_SIZE_4BPP);
-    sub_8143680(d, d);
-    gMultiuseSpriteTemplate.anims = gUnknown_0840B064;
-    spriteId = CreateSprite(&gMultiuseSpriteTemplate, b, c, 1);
-    gSprites[spriteId].oam.paletteNum = d;
+    DecompressPicFromTable_2(&gTrainerBackPicTable[trainerPicId], gTrainerBackPicCoords[trainerPicId].size, gTrainerBackPicCoords[trainerPicId].y_offset, (void *)EWRAM, gUnknown_0840B5A0[spritePicId], trainerPicId);
+    LoadCompressedPalette(gTrainerBackPicPaletteTable[trainerPicId].data, OBJ_PLTT_ID(spritePicId), PLTT_SIZE_4BPP);
+    sub_8143680(spritePicId, spritePicId);
+    gMultiuseSpriteTemplate.anims = sAnims_IntroTrainer;
+    spriteId = CreateSprite(&gMultiuseSpriteTemplate, x, y, 1);
+    gSprites[spriteId].oam.paletteNum = spritePicId;
     gSprites[spriteId].oam.priority = 1;
     return spriteId;
 }
 
-static void sub_813D084(u8 a)
+static void SetIntroBattleBackgroundColor(u8 colorId)
 {
     u16 color;
 
-    switch (a)
+    switch (colorId)
     {
     default:
     case 0:
@@ -2036,7 +2036,7 @@ static void SpriteCB_Lati(struct Sprite *sprite)
 
 #undef sSinIdx
 
-static void sub_813D908(struct Sprite *sprite)
+static void SpriteCB_LogoLetter(struct Sprite *sprite)
 {
     if (gTasks[sprite->data[0]].data[0] == 0)
     {
@@ -2052,7 +2052,7 @@ static void sub_813D908(struct Sprite *sprite)
     }
 }
 
-static u8 CreateGameFreakLogoSprites(s16 x, s16 y, u8 c)
+static u8 CreateGameFreakLogoSprites(s16 x, s16 y, u8 blendTaskId)
 {
     u8 spriteId;
     u16 i;
@@ -2060,17 +2060,17 @@ static u8 CreateGameFreakLogoSprites(s16 x, s16 y, u8 c)
     for (i = 0; i < NUM_GF_LETTERS; i++)
     {
         spriteId = CreateSprite(&sSpriteTemplate_GameFreakLetter, sGameFreakLetterData[i][1] + x, y - 4, 0);
-        gSprites[spriteId].data[0] = c;
+        gSprites[spriteId].data[0] = blendTaskId;
         StartSpriteAnim(&gSprites[spriteId], sGameFreakLetterData[i][0]);
     }
     for (i = 0; i < ARRAY_COUNT(sPresentsLetterData); i++)
     {
         spriteId = CreateSprite(&sSpriteTemplate_PresentsLetter, sPresentsLetterData[i][1] + x, y + 12, 0);
-        gSprites[spriteId].data[0] = c;
+        gSprites[spriteId].data[0] = blendTaskId;
         StartSpriteAnim(&gSprites[spriteId], sPresentsLetterData[i][0]);
     }
     spriteId = CreateSprite(&sSpriteTemplate_GameFreakLogo, 120, y - 4, 0);
-    gSprites[spriteId].data[0] = c;
+    gSprites[spriteId].data[0] = blendTaskId;
 
     return spriteId;
 }
@@ -2142,7 +2142,7 @@ static void SpriteCB_LatiSilhouette(struct Sprite *sprite)
 #undef sPos
 #undef sTimer
 
-static void sub_813DB9C(struct Sprite *sprite)
+static void SpriteCB_IntroOpposingPokemon(struct Sprite *sprite)
 {
     switch (sprite->sState)
     {
@@ -2196,7 +2196,7 @@ static void sub_813DB9C(struct Sprite *sprite)
         if (sprite->y + sprite->y2 > -32
          && sprite->x + sprite->x2 > -64)
         {
-            u16 r2;
+            u16 scale;
 
             sprite->y2 = -(sprite->data[4] * sprite->data[4]) / 8;
             if (sprite->data[2] != 0)
@@ -2205,11 +2205,11 @@ static void sub_813DB9C(struct Sprite *sprite)
                 sprite->x2 -= sprite->data[4];
             if (sprite->data[3] < 128)
                 sprite->data[3] += 8;
-            r2 = 256 - sprite->data[3];
+            scale = 256 - sprite->data[3];
             if (sprite->data[2] != 0)
-                SetOamMatrix(sprite->data[1], -r2, 0, 0, r2);
+                SetOamMatrix(sprite->data[1], -scale, 0, 0, scale);
             else
-                SetOamMatrix(sprite->data[1], r2, 0, 0, r2);
+                SetOamMatrix(sprite->data[1], scale, 0, 0, scale);
         }
         else
         {
@@ -2218,7 +2218,7 @@ static void sub_813DB9C(struct Sprite *sprite)
     }
 }
 
-static void sub_813DD58(struct Sprite *sprite)
+static void SpriteCB_IntroPartnerPokemon(struct Sprite *sprite)
 {
     switch (sprite->sState)
     {
@@ -2261,7 +2261,7 @@ static void sub_813DD58(struct Sprite *sprite)
     }
 }
 
-static void sub_813DE70(struct Sprite *sprite)
+static void SpriteCB_IntroTrainer(struct Sprite *sprite)
 {
     switch (sprite->sState)
     {
@@ -2274,8 +2274,8 @@ static void sub_813DE70(struct Sprite *sprite)
         else
         {
             StartSpriteAnim(sprite, 1);
-            sprite->data[6] = CreateSprite(&gSpriteTemplate_840B084, 16, 104, 100);
-            sprite->data[7] = CreateSprite(&gSpriteTemplate_840B084, 12, 106, 101);
+            sprite->data[6] = CreateSprite(&sSpriteTemplate_IntroFlyingPokeball, 16, 104, 100);
+            sprite->data[7] = CreateSprite(&sSpriteTemplate_IntroFlyingPokeball, 12, 106, 101);
             sprite->sState = 1;
         }
         break;
@@ -2301,27 +2301,27 @@ static void sub_813DE70(struct Sprite *sprite)
         break;
     case 4:
     {
-        s16 r4, r5;
+        s16 ballY, ballX;
 
-        r5 = gSprites[sprite->data[6]].x + gSprites[sprite->data[6]].x2;
-        r4 = gSprites[sprite->data[6]].y + gSprites[sprite->data[6]].y2;
+        ballX = gSprites[sprite->data[6]].x + gSprites[sprite->data[6]].x2;
+        ballY = gSprites[sprite->data[6]].y + gSprites[sprite->data[6]].y2;
         DestroySprite(&gSprites[sprite->data[6]]);
-        sprite->data[6] = sub_813CE88(SPECIES_TORCHIC, r5, r4, 2, 1);
-        gSprites[sprite->data[6]].callback = sub_813DD58;
+        sprite->data[6] = CreateIntroBattleMonSprite(SPECIES_TORCHIC, ballX, ballY, 2, 1);
+        gSprites[sprite->data[6]].callback = SpriteCB_IntroPartnerPokemon;
         gSprites[sprite->data[6]].invisible = TRUE;
         gSprites[sprite->data[6]].data[1] = 1;
         gSprites[sprite->data[6]].data[2] = 1;
-        sub_813E580(r5, r4);
+        CreateIntroBurstParticles(ballX, ballY);
 
-        r5 = gSprites[sprite->data[7]].x + gSprites[sprite->data[7]].x2;
-        r4 = gSprites[sprite->data[7]].y + gSprites[sprite->data[7]].y2;
+        ballX = gSprites[sprite->data[7]].x + gSprites[sprite->data[7]].x2;
+        ballY = gSprites[sprite->data[7]].y + gSprites[sprite->data[7]].y2;
         DestroySprite(&gSprites[sprite->data[7]]);
-        sprite->data[7] = sub_813CE88(SPECIES_MUDKIP, r5, r4, 3, 1);
-        gSprites[sprite->data[7]].callback = sub_813DD58;
+        sprite->data[7] = CreateIntroBattleMonSprite(SPECIES_MUDKIP, ballX, ballY, 3, 1);
+        gSprites[sprite->data[7]].callback = SpriteCB_IntroPartnerPokemon;
         gSprites[sprite->data[7]].invisible = TRUE;
         gSprites[sprite->data[7]].data[1] = 2;
         gSprites[sprite->data[7]].data[2] = 0;
-        sub_813E580(r5, r4);
+        CreateIntroBurstParticles(ballX, ballY);
 
         BeginNormalPaletteFade(0xFF0000, 0, 16, 16, RGB(31, 23, 31));
         sprite->sState = 1;
@@ -2339,7 +2339,7 @@ static void sub_813DE70(struct Sprite *sprite)
     }
 }
 
-static void sub_813E10C(struct Sprite *sprite)
+static void SpriteCB_IntroOpposingPokemonBattle(struct Sprite *sprite)
 {
     switch (sprite->sState)
     {
@@ -2407,7 +2407,7 @@ static void sub_813E10C(struct Sprite *sprite)
     }
 }
 
-static void sub_813E210(struct Sprite *sprite)
+static void SpriteCB_IntroPartnerPokemonBattle(struct Sprite *sprite)
 {
     switch (sprite->sState)
     {
@@ -2475,9 +2475,9 @@ static void sub_813E210(struct Sprite *sprite)
     }
 }
 
-static void sub_813E30C(struct Sprite *sprite)
+static void SpriteCB_IntroFlyingPokeball(struct Sprite *sprite)
 {
-    u16 r4, r1;
+    u16 sinVal, cosVal;
 
     sprite->data[7]++;
     switch (sprite->sState)
@@ -2502,9 +2502,9 @@ static void sub_813E30C(struct Sprite *sprite)
         sprite->data[3] -= sprite->data[4];
         if ((sprite->data[7] & 1) && sprite->data[4] != 0)
             sprite->data[4]--;
-        r4 = gSineTable[(u8)sprite->data[3]];
-        r1 = gSineTable[(u8)(sprite->data[3] + 64)];
-        SetOamMatrix(1, r1, r4, -r4, r1);
+        sinVal = gSineTable[(u8)sprite->data[3]];
+        cosVal = gSineTable[(u8)(sprite->data[3] + 64)];
+        SetOamMatrix(1, cosVal, sinVal, -sinVal, cosVal);
         break;
     case 2:
         sprite->oam.affineMode = ST_OAM_AFFINE_NORMAL;
@@ -2523,18 +2523,18 @@ static void sub_813E30C(struct Sprite *sprite)
         sprite->data[3] -= sprite->data[4];
         if ((sprite->data[7] & 1) && sprite->data[4] != 0)
             sprite->data[4]--;
-        r4 = gSineTable[(u8)sprite->data[3]];
-        r1 = gSineTable[(u8)(sprite->data[3] + 64)];
-        SetOamMatrix(2, r1, r4, -r4, r1);
+        sinVal = gSineTable[(u8)sprite->data[3]];
+        cosVal = gSineTable[(u8)(sprite->data[3] + 64)];
+        SetOamMatrix(2, cosVal, sinVal, -sinVal, cosVal);
         break;
     }
 }
 
-static void sub_813E4B8(struct Sprite *sprite)
+static void SpriteCB_IntroBurstParticle(struct Sprite *sprite)
 {
-    u16 r4;
-    u16 r2;
-    u16 r1;
+    u16 radius;
+    u16 sinVal;
+    u16 cosVal;
 
     sprite->data[7]++;
     if (sprite->data[7] & 1)
@@ -2547,28 +2547,28 @@ static void sub_813E4B8(struct Sprite *sprite)
         return;
     }
     sprite->data[2] += 2;
-    r4 = Sin((u8)sprite->data[2], 40);
-    sprite->x2 = Cos((u8)(sprite->data[0] * 32), r4);
-    sprite->y2 = Sin((u8)(sprite->data[0] * 32), r4);
+    radius = Sin((u8)sprite->data[2], 40);
+    sprite->x2 = Cos((u8)(sprite->data[0] * 32), radius);
+    sprite->y2 = Sin((u8)(sprite->data[0] * 32), radius);
     if (sprite->data[0] == 0)
     {
         sprite->data[3] -= sprite->data[1];
         if ((sprite->data[7] & 1) && sprite->data[1] != 0)
             sprite->data[1]--;
-        r2 = gSineTable[(u8)sprite->data[3]];
-        r1 = gSineTable[(u8)(sprite->data[3] + 64)];
-        SetOamMatrix(16, r1, r2, -r2, r1);
+        sinVal = gSineTable[(u8)sprite->data[3]];
+        cosVal = gSineTable[(u8)(sprite->data[3] + 64)];
+        SetOamMatrix(16, cosVal, sinVal, -sinVal, cosVal);
     }
 }
 
-static void sub_813E580(u16 x, u16 y)
+static void CreateIntroBurstParticles(u16 x, u16 y)
 {
     u8 i;
     u8 spriteId;
 
     for (i = 0; i < 8; i++)
     {
-        spriteId = CreateSprite(&gSpriteTemplate_840B0B0, x, y, 0);
+        spriteId = CreateSprite(&sSpriteTemplate_IntroBurstParticle, x, y, 0);
         gSprites[spriteId].oam.affineMode = ST_OAM_AFFINE_NORMAL;
         gSprites[spriteId].oam.matrixNum = 16;
         gSprites[spriteId].data[0] = i;
@@ -2576,9 +2576,9 @@ static void sub_813E580(u16 x, u16 y)
     }
 }
 
-static void sub_813E5E0(struct Sprite *sprite)
+static void SpriteCB_IntroAttackParticle(struct Sprite *sprite)
 {
-    if (gUnknown_0203931A != 0)
+    if (sIntroBattleAttackEffectsFinished != 0)
     {
         DestroySprite(sprite);
     }
@@ -2598,14 +2598,14 @@ static void sub_813E5E0(struct Sprite *sprite)
     }
 }
 
-static void sub_813E6C0(struct Sprite *sprite)
+static void SpriteCB_IntroAttackParticleSpawner(struct Sprite *sprite)
 {
     u8 spriteId;
     u8 i;
-    s16 var1;
-    s16 var2;
+    s16 particleX;
+    s16 particleY;
 
-    if (gUnknown_0203931A != 0)
+    if (sIntroBattleAttackEffectsFinished != 0)
     {
         DestroySprite(sprite);
     }
@@ -2615,24 +2615,24 @@ static void sub_813E6C0(struct Sprite *sprite)
         sprite->invisible = TRUE;
         if (gSprites[sprite->data[0]].data[0] == 1 && !(sprite->data[7] & 3))
         {
-            var1 = sprite->data[1] + gSprites[sprite->data[0]].x;
-            var2 = sprite->data[2] + gSprites[sprite->data[0]].y;
+            particleX = sprite->data[1] + gSprites[sprite->data[0]].x;
+            particleY = sprite->data[2] + gSprites[sprite->data[0]].y;
             for (i = 0; i < 3; i++)
             {
-                u8 r3 = gSprites[sprite->data[0]].subpriority - 1;
+                u8 subpriority = gSprites[sprite->data[0]].subpriority - 1;
                 //Make redundant copies of these variables to get the asm to match
-                s16 _var1 = var1;
-                s16 _var2 = var2;
+                s16 spriteX = particleX;
+                s16 spriteY = particleY;
 
-                spriteId = CreateSprite(&gSpriteTemplate_840B0DC, _var1, _var2, r3);
+                spriteId = CreateSprite(&sSpriteTemplate_IntroAttackParticle, spriteX, spriteY, subpriority);
                 if (spriteId != MAX_SPRITES)
                 {
                     gSprites[spriteId].data[0] = sprite->data[0];
                     gSprites[spriteId].data[1] = (((sprite->data[7] >> 2) & 7) << 5) + i * 85;
                     gSprites[spriteId].data[2] = sprite->data[3];
                     gSprites[spriteId].data[3] = 104;
-                    gSprites[spriteId].data[4] = var1;
-                    gSprites[spriteId].data[5] = var2;
+                    gSprites[spriteId].data[4] = particleX;
+                    gSprites[spriteId].data[5] = particleY;
                     gSprites[spriteId].data[6] = 0;
                 }
             }
@@ -2640,23 +2640,23 @@ static void sub_813E6C0(struct Sprite *sprite)
     }
 }
 
-static void sub_813E7C0(u8 a)
+static void CreateIntroOpposingAttackEffect(u8 monSpriteId)
 {
     u8 spriteId;
 
-    spriteId = CreateSprite(&gSpriteTemplate_840B0F4, 0, 0, 0);
+    spriteId = CreateSprite(&sSpriteTemplate_IntroAttackParticleSpawner, 0, 0, 0);
     if (spriteId != MAX_SPRITES)
     {
-        gSprites[spriteId].data[0] = a;
+        gSprites[spriteId].data[0] = monSpriteId;
         gSprites[spriteId].data[1] = -12;
         gSprites[spriteId].data[2] = 0;
         gSprites[spriteId].data[3] = 136;
     }
 }
 
-static void sub_813E804(struct Sprite *sprite)
+static void SpriteCB_IntroOrbitingParticle(struct Sprite *sprite)
 {
-    if (gUnknown_0203931A != 0)
+    if (sIntroBattleAttackEffectsFinished != 0)
     {
         DestroySprite(sprite);
     }
@@ -2679,31 +2679,31 @@ static void sub_813E804(struct Sprite *sprite)
     }
 }
 
-static void sub_813E930(u8 a)
+static void CreateIntroOrbitingParticles(u8 monSpriteId)
 {
     u8 i;
     u8 spriteId;
 
     for (i = 0; i < 8; i++)
     {
-        spriteId = CreateSprite(&gSpriteTemplate_840B124, gSprites[a].x, gSprites[a].y, 0);
+        spriteId = CreateSprite(&sSpriteTemplate_IntroOrbitingParticle, gSprites[monSpriteId].x, gSprites[monSpriteId].y, 0);
         if (spriteId != MAX_SPRITES)
         {
-            gSprites[spriteId].data[0] = a;
+            gSprites[spriteId].data[0] = monSpriteId;
             gSprites[spriteId].data[1] = i * 32;
         }
     }
 }
 
-static void sub_813E980(struct Sprite *sprite)
+static void SpriteCB_IntroTorchicAttackParticle(struct Sprite *sprite)
 {
-    if (gUnknown_0203931A != 0)
+    if (sIntroBattleAttackEffectsFinished != 0)
     {
         DestroySprite(sprite);
     }
     else
     {
-        u8 r0;
+        u8 scaleIndex;
         u16 matrixNum;
 
         sprite->invisible = gSprites[sprite->data[0]].invisible;
@@ -2711,23 +2711,23 @@ static void sub_813E980(struct Sprite *sprite)
         sprite->data[6] += 8;
         sprite->x = sprite->data[4] + gSineTable[(u8)(sprite->data[3] + 64)] * sprite->data[6] / 256;
         sprite->y = sprite->data[5] + gSineTable[(u8)(sprite->data[3] + 0)] * sprite->data[6] / 256;
-        r0 = sprite->data[6] / 16;
-        if (r0 > 9)
-            r0 = 9;
-        matrixNum = (r0 + 18) & 31;
+        scaleIndex = sprite->data[6] / 16;
+        if (scaleIndex > 9)
+            scaleIndex = 9;
+        matrixNum = (scaleIndex + 18) & 31;
         sprite->oam.matrixNum = matrixNum;
         if (sprite->data[6] > 160)
             DestroySprite(sprite);
     }
 }
 
-static void sub_813EA60(struct Sprite *sprite)
+static void SpriteCB_IntroTorchicAttackSpawner(struct Sprite *sprite)
 {
     bool32 r6;
-    s16 r1, r2;
+    s16 particleX, particleY;
     u8 spriteId;
 
-    if (gUnknown_0203931A != 0)
+    if (sIntroBattleAttackEffectsFinished != 0)
     {
         DestroySprite(sprite);
     }
@@ -2740,18 +2740,18 @@ static void sub_813EA60(struct Sprite *sprite)
             r6 = (sprite->data[7] & 1);
             if (!r6)
             {
-                r1 = sprite->data[1] + gSprites[sprite->data[0]].x;
-                r2 = sprite->data[2] + gSprites[sprite->data[0]].y;
-                spriteId = CreateSprite(&gSpriteTemplate_840B150, r1, r2, gSprites[sprite->data[0]].subpriority + 1);
+                particleX = sprite->data[1] + gSprites[sprite->data[0]].x;
+                particleY = sprite->data[2] + gSprites[sprite->data[0]].y;
+                spriteId = CreateSprite(&sSpriteTemplate_IntroTorchicAttackParticle, particleX, particleY, gSprites[sprite->data[0]].subpriority + 1);
                 if (spriteId != MAX_SPRITES)
                 {
                     gSprites[spriteId].oam.affineMode = ST_OAM_AFFINE_DOUBLE;
                     gSprites[spriteId].oam.matrixNum = 18;
                     CalcCenterToCornerVec(&gSprites[spriteId], SPRITE_SHAPE(16x16), SPRITE_SIZE(16x16), ST_OAM_AFFINE_DOUBLE);
                     gSprites[spriteId].data[0] = sprite->data[0];
-                    gSprites[spriteId].data[3] = gUnknown_0840B168[(sprite->data[7] >> 1) & 7];
-                    gSprites[spriteId].data[4] = r1;
-                    gSprites[spriteId].data[5] = r2;
+                    gSprites[spriteId].data[3] = sTorchicAttackParticleAngles[(sprite->data[7] >> 1) & 7];
+                    gSprites[spriteId].data[4] = particleX;
+                    gSprites[spriteId].data[5] = particleY;
                     gSprites[spriteId].data[6] = r6;
                 }
             }
@@ -2759,28 +2759,28 @@ static void sub_813EA60(struct Sprite *sprite)
     }
 }
 
-static void InitIntroTorchicAttackAnim(u8 a)
+static void InitIntroTorchicAttackAnim(u8 monSpriteId)
 {
     u8 spriteId;
     u8 i;
 
-    spriteId = CreateSprite(&gSpriteTemplate_840B170, 0, 0, 0);
+    spriteId = CreateSprite(&sSpriteTemplate_IntroTorchicAttackSpawner, 0, 0, 0);
     if (spriteId != MAX_SPRITES)
     {
-        gSprites[spriteId].data[0] = a;
+        gSprites[spriteId].data[0] = monSpriteId;
         gSprites[spriteId].data[1] = 0;
         gSprites[spriteId].data[2] = 8;
         gSprites[spriteId].data[3] = 24;
     }
     for (i = 0; i < 10; i++)
     {
-        SetOamMatrix(18 + i, gUnknown_0840B188[i], 0, 0, gUnknown_0840B188[i]);
+        SetOamMatrix(18 + i, sTorchicAttackParticleScales[i], 0, 0, sTorchicAttackParticleScales[i]);
     }
 }
 
-static void sub_813EBBC(struct Sprite *sprite)
+static void SpriteCB_IntroMudkipAttackParticle(struct Sprite *sprite)
 {
-    if (gUnknown_0203931A != 0)
+    if (sIntroBattleAttackEffectsFinished != 0)
     {
         DestroySprite(sprite);
     }
@@ -2798,14 +2798,14 @@ static void sub_813EBBC(struct Sprite *sprite)
     }
 }
 
-static void sub_813EC90(struct Sprite *sprite)
+static void SpriteCB_IntroMudkipAttackSpawner(struct Sprite *sprite)
 {
     bool32 r6;
-    s16 r1, r2;
+    s16 particleX, particleY;
     u8 spriteId;
     u16 foo;
 
-    if (gUnknown_0203931A != 0)
+    if (sIntroBattleAttackEffectsFinished != 0)
     {
         DestroySprite(sprite);
     }
@@ -2818,9 +2818,9 @@ static void sub_813EC90(struct Sprite *sprite)
             r6 = sprite->data[7] & 1;
             if (!r6)
             {
-                r1 = sprite->data[1] + gSprites[sprite->data[0]].x;
-                r2 = sprite->data[2] + gSprites[sprite->data[0]].y;
-                spriteId = CreateSprite(&gSpriteTemplate_840B1B0, r1, r2, gSprites[sprite->data[0]].subpriority + 1);
+                particleX = sprite->data[1] + gSprites[sprite->data[0]].x;
+                particleY = sprite->data[2] + gSprites[sprite->data[0]].y;
+                spriteId = CreateSprite(&sSpriteTemplate_IntroMudkipAttackParticle, particleX, particleY, gSprites[sprite->data[0]].subpriority + 1);
                 if (spriteId != MAX_SPRITES)
                 {
                     gSprites[spriteId].oam.affineMode = ST_OAM_AFFINE_DOUBLE;
@@ -2830,8 +2830,8 @@ static void sub_813EC90(struct Sprite *sprite)
                     gSprites[spriteId].data[1] = ((sprite->data[7] >> 2) & 7) << 5;
                     gSprites[spriteId].data[2] = sprite->data[3];
                     gSprites[spriteId].data[3] = 232;
-                    gSprites[spriteId].data[4] = r1;
-                    gSprites[spriteId].data[5] = r2;
+                    gSprites[spriteId].data[4] = particleX;
+                    gSprites[spriteId].data[5] = particleY;
                     gSprites[spriteId].data[6] = r6;
                 }
             }
@@ -2843,21 +2843,21 @@ static void sub_813EC90(struct Sprite *sprite)
     }
 }
 
-static void InitIntroMudkipAttackAnim(u8 a)
+static void InitIntroMudkipAttackAnim(u8 monSpriteId)
 {
     u8 spriteId;
 
-    spriteId = CreateSprite(&gSpriteTemplate_840B1C8, 0, 0, 0);
+    spriteId = CreateSprite(&sSpriteTemplate_IntroMudkipAttackSpawner, 0, 0, 0);
     if (spriteId != MAX_SPRITES)
     {
-        gSprites[spriteId].data[0] = a;
+        gSprites[spriteId].data[0] = monSpriteId;
         gSprites[spriteId].data[1] = 0;
         gSprites[spriteId].data[2] = 12;
         gSprites[spriteId].data[3] = 24;
     }
 }
 
-static void sub_813EDFC(struct Sprite *sprite)
+static void SpriteCB_IntroBattleFlash(struct Sprite *sprite)
 {
     u16 foo;
     switch (sprite->sState)
