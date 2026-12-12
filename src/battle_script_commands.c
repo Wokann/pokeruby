@@ -50,7 +50,6 @@ extern u16 gBattleTypeFlags;
 extern u8 gBattlersCount;
 extern u16 gBattlerPartyIndexes[MAX_BATTLERS_COUNT];
 extern u8 gBattleOutcome;
-extern u8 gBattleEnvironment;
 extern u16 gTrainerBattleOpponent_A;
 extern u8 gBattlerAttacker;
 extern u8 gBattlerTarget;
