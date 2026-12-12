@@ -963,7 +963,7 @@ void SetUpScrollToBox(u8 boxId)
     gPokemonStorageSystemPtr->scrollDirectionUnused = direction;
     gPokemonStorageSystemPtr->scrollUnused3 = direction > 0 ? 0x108 : 0x38;
     gPokemonStorageSystemPtr->scrollUnused4 = direction > 0 ? 0 : 5;
-    gPokemonStorageSystemPtr->unk_08c4 = direction;
+    gPokemonStorageSystemPtr->scrollDirectionUnused2 = direction;
     gPokemonStorageSystemPtr->scrollUnused5 = 0;
     gPokemonStorageSystemPtr->scrollUnused6 = 2;
     InitBoxMonIconScroll(boxId, direction);
