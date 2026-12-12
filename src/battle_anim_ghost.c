@@ -285,19 +285,19 @@ static void AnimConfuseRayBallBounce_Step2(struct Sprite *sprite)
 
 static void UpdateConfuseRayBallBlend(struct Sprite *sprite)
 {
-    
-    s16 r0; 
+
+    s16 previousBlendState;
     if (sprite->data[6] > 0xFF)
     {
         if (++sprite->data[6] == 0x10d)
             sprite->data[6] = 0;
         return;
     }
-    
-    r0 = sprite->data[7];
+
+    previousBlendState = sprite->data[7];
     sprite->data[7]++;
-    
-    if ((r0 & 0xFF) == 0)
+
+    if ((previousBlendState & 0xFF) == 0)
     {
         sprite->data[7] &= 0xff00;
         if ((sprite->data[7] & 0x100) != 0)
