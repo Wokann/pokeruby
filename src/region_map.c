@@ -1666,9 +1666,9 @@ void CB_ExitFlyMap(void)
 
 #if DEBUG
 
-void debug_sub_8110CCC(void)
+void DebugDrawRegionMapSectionName(void)
 {
-    bool8 r7 = FALSE;
+    bool8 printedDestinationName = FALSE;
     u16 i;
     s16 indent;
 
@@ -1681,7 +1681,7 @@ void debug_sub_8110CCC(void)
                 indent = 12 - StringLength(sMultiNameFlyDestinations[i].name[gRegionMapState->regionMap.posWithinMapSec]);
                 if (indent < 0)
                     indent = 0;
-                r7 = TRUE;
+                printedDestinationName = TRUE;
                 Menu_DrawStdWindowFrame(16, 14, 29, 19);
                 Menu_PrintText(gRegionMapState->regionMap.mapSecName, 17, 15);
                 Menu_PrintText(sMultiNameFlyDestinations[i].name[gRegionMapState->regionMap.posWithinMapSec], 17 + indent, 17);
@@ -1689,7 +1689,7 @@ void debug_sub_8110CCC(void)
             break;
         }
     }
-    if (!r7)
+    if (!printedDestinationName)
     {
         Menu_DrawStdWindowFrame(16, 16, 29, 19);
         Menu_PrintText(gRegionMapState->regionMap.mapSecName, 17, 17);
@@ -1697,7 +1697,7 @@ void debug_sub_8110CCC(void)
     }
 }
 
-void debug_sub_8110D84(void)
+void DebugHandleRegionMapInput(void)
 {
     switch (gRegionMapState->state)
     {
@@ -1715,7 +1715,7 @@ void debug_sub_8110D84(void)
         case MAP_INPUT_NONE:
             break;
         case MAP_INPUT_MOVE_END:
-            debug_sub_8110CCC();
+            DebugDrawRegionMapSectionName();
             break;
         case MAP_INPUT_A_BUTTON:
             if (gRegionMapState->regionMap.mapSecType != MAPSECTYPE_NONE)
@@ -1739,7 +1739,7 @@ void debug_sub_8110D84(void)
     case 4:
         if (DoRegionMapInputCallback() != MAP_INPUT_NONE)
         {
-            debug_sub_8110CCC();
+            DebugDrawRegionMapSectionName();
         }
         else if (JOY_NEW(A_BUTTON))
         {
@@ -1758,7 +1758,7 @@ void debug_sub_8110D84(void)
     case 6:
         if (DoRegionMapInputCallback() != MAP_INPUT_NONE)
         {
-            debug_sub_8110CCC();
+            DebugDrawRegionMapSectionName();
         }
         if (JOY_NEW(A_BUTTON))  // no "else if" like above?
         {
@@ -1777,15 +1777,15 @@ void debug_sub_8110D84(void)
     }
 }
 
-void debug_sub_8110F28(void)
+void CB2_OpenDebugRegionMap(void)
 {
     CB2_OpenFlyMap();
     
     if (gMain.callback2 == CB2_FlyMap)
     {
         TrySetPlayerIconBlink();
-        SetFlyMapCallback(debug_sub_8110D84);
-        debug_sub_8110CCC();
+        SetFlyMapCallback(DebugHandleRegionMapInput);
+        DebugDrawRegionMapSectionName();
     }
 }
 
