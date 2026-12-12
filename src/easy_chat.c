@@ -45,7 +45,7 @@ struct Shared1000 *const gEasyChatStruct = (struct Shared1000 *)(gSharedMem + 0x
 const struct ScanlineEffectParams gUnknown_083DB698 =
 {
     &REG_BG3VOFS,
-    ((DMA_ENABLE | DMA_START_HBLANK | DMA_REPEAT | DMA_DEST_RELOAD) << 16) | 1,
+    SCANLINE_EFFECT_DMACNT_16BIT,
     1
 };
 
@@ -729,7 +729,7 @@ void DoDeleteAllButton(void)
         {
             PrintEasyChatStdMessage(2);
             DisplayYesNoMenu(23, 8, 1);
-            Menu_MoveCursor(1);
+            Menu_MoveCursor(MENU_CURSOR_DELTA_DOWN);
             gEasyChatStruct->funcState++;
         }
         break;
@@ -742,7 +742,7 @@ void DoDeleteAllButton(void)
             PrintCurrentPhrase();
             gEasyChatStruct->funcState++;
             break;
-        case -1:
+        case MENU_B_PRESSED:
         case 1:
             gEasyChatStruct->funcState++;
             break;
@@ -767,7 +767,7 @@ void StartConfirmExitPrompt(void)
         sub_80E8398(2);
         PrintEasyChatStdMessage(3);
         DisplayYesNoMenu(23, 8, 0);
-        Menu_MoveCursor(1);
+        Menu_MoveCursor(MENU_CURSOR_DELTA_DOWN);
         if (gEasyChatStruct->type == EASY_CHAT_TYPE_TRENDY_PHRASE
          || gEasyChatStruct->type == EASY_CHAT_TYPE_MAIL
          || gEasyChatStruct->type == EASY_CHAT_TYPE_FAN_CLUB
@@ -787,10 +787,10 @@ void StartConfirmExitPrompt(void)
         case 0:
             PrintEasyChatStdMessage(4);
             DisplayYesNoMenu(23, 8, 0);
-            Menu_MoveCursor(1);
+            Menu_MoveCursor(MENU_CURSOR_DELTA_DOWN);
             gEasyChatStruct->funcState++;
             break;
-        case -1:
+        case MENU_B_PRESSED:
         case 1:
             gEasyChatStruct->funcState = 0xFF;
             break;
@@ -803,7 +803,7 @@ void StartConfirmExitPrompt(void)
             gSpecialVar_Result = 0;
             StartEasyChatFunction(ExitEasyChatScreen);
             break;
-        case -1:
+        case MENU_B_PRESSED:
         case 1:
             gEasyChatStruct->funcState = 0xFF;
             break;
@@ -853,7 +853,7 @@ void TryConfirmWords(void)
             PrintEasyChatStdMessage(1);
             sub_80E9744();
             DisplayYesNoMenu(23, 8, 0);
-            Menu_MoveCursor(0);
+            Menu_MoveCursor(MENU_CURSOR_DELTA_NONE);
             gEasyChatStruct->funcState++;
         }
         break;
@@ -878,7 +878,7 @@ void TryConfirmWords(void)
             }
             StartEasyChatFunction(ExitEasyChatScreen);
             break;
-        case -1:
+        case MENU_B_PRESSED:
         case 1:
             Menu_DestroyCursor();
             ClosePrompt();
