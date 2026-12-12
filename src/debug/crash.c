@@ -1,4 +1,5 @@
 #include "global.h"
+#include "debug.h"
 #include "main.h"
 #include "task.h"
 #include "text.h"
@@ -6,9 +7,8 @@
 
 static void CB2_CrashIdle(void);
 
-// unused exception handler. Takes a string input describing the exception
-// and halts on a black screen. Used in German Debug Ruby.
-void Crash(u8 *text)
+// Debug builds display this message when the task list or sprite copy queue is full.
+void Crash(const u8 *text)
 {
     u16 savedIme;
 
