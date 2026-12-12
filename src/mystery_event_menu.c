@@ -254,15 +254,15 @@ static void CB2_MysteryEventMenu(void)
 
 #if DEBUG
 
-static const u8 Str_843DA70[] = _("CARDーE　emulation。。。");
-static const u8 Str_843DA84[] = _("LR:　select　A:　send。");
-static const u8 Str_843DA98[] = _("sending。。。");
-static const u8 Str_843DAA3[] = _("completed。");
+static const u8 sText_EReaderEmulationTitle[] = _("CARDーE　emulation。。。");
+static const u8 sText_EReaderEmulationControls[] = _("LR:　select　A:　send。");
+static const u8 sText_EReaderEmulationSending[] = _("sending。。。");
+static const u8 sText_EReaderEmulationCompleted[] = _("completed。");
 
 
-void debug_sub_815D1D8();
+void CB2_EReaderEmulation();
 
-void debug_sub_815D04C(u8 taskId)
+void Task_DebugSelectEReaderPayload(u8 taskId)
 {
     if (gTasks[taskId].data[0] == 0)
     {
@@ -290,16 +290,16 @@ void debug_sub_815D04C(u8 taskId)
     if (JOY_NEW(A_BUTTON))
     {
         // TODO: fix this
-        s32 var = gTasks[taskId].data[1];
-        asm(""::"r"(var * 8));
-        gMysteryEventDebugDataSources[var].func(gSharedMem + 0x4000);
+        s32 payloadIndex = gTasks[taskId].data[1];
+        asm(""::"r"(payloadIndex * 8));
+        gMysteryEventDebugDataSources[payloadIndex].func(gSharedMem + 0x4000);
 
         gMain.state++;
         DestroyTask(taskId);
     }
 }
 
-void debug_sub_815D15C(void)
+void CB2_InitEReaderEmulation(void)
 {
     ResetSpriteData();
     FreeAllSpritePalettes();
@@ -318,10 +318,10 @@ void debug_sub_815D15C(void)
     BuildOamBuffer();
     UpdatePaletteFade();
     FillPalette(RGB_BLACK, BG_PLTT_ID(0), PLTT_SIZEOF(1));
-    SetMainCallback2(debug_sub_815D1D8);
+    SetMainCallback2(CB2_EReaderEmulation);
 }
 
-void debug_sub_815D1D8(void)
+void CB2_EReaderEmulation(void)
 {
     switch (gMain.state)
     {
@@ -335,7 +335,7 @@ void debug_sub_815D1D8(void)
         {
             if (JOY_HELD(R_BUTTON))
                 gUnknown_Debug_30030E0++;
-            MenuPrintMessage(Str_843DA70, 4, 15);
+            MenuPrintMessage(sText_EReaderEmulationTitle, 4, 15);
             gMain.state++;
         }
         break;
@@ -351,18 +351,18 @@ void debug_sub_815D1D8(void)
         if (gReceivedRemoteLinkPlayers != 0)
         {
             gMain.state++;
-            MenuPrintMessage(Str_843DA84, 4, 15);
+            MenuPrintMessage(sText_EReaderEmulationControls, 4, 15);
         }
         break;
     case 4:
         if (Menu_UpdateWindowText())
         {
-            CreateTask(debug_sub_815D04C, 10);
+            CreateTask(Task_DebugSelectEReaderPayload, 10);
             gMain.state++;
         }
         break;
     case 6:
-        MenuPrintMessage(Str_843DA98, 4, 15);
+        MenuPrintMessage(sText_EReaderEmulationSending, 4, 15);
         SendBlock(0, gSharedMem + 0x4000, 0x2004);
         gMain.state++;
         break;
@@ -379,7 +379,7 @@ void debug_sub_815D1D8(void)
         if (gReceivedRemoteLinkPlayers == 0)
         {
             Menu_BlankWindowRect(4, 15, 26, 18);
-            Menu_PrintText(Str_843DAA3, 4, 15);
+            Menu_PrintText(sText_EReaderEmulationCompleted, 4, 15);
             gMain.state++;
         }
         break;
