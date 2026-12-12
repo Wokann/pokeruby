@@ -21,7 +21,7 @@
       "movement_range_y": 2,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "SlateportCity_ContestHall_EventScript_15554C",
+      "script": "SlateportCity_ContestHall_EventScript_AdviceForContests",
       "flag": "0"
     },
     {
@@ -34,7 +34,7 @@
       "movement_range_y": 3,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "SlateportCity_ContestHall_EventScript_155555",
+      "script": "SlateportCity_ContestHall_EventScript_MyPapaIsContestJudge",
       "flag": "0"
     },
     {
