@@ -2,6 +2,8 @@
 #include <stddef.h>
 #include "battle.h"
 #include "data.h"
+#include "de_string_util.h"
+#include "pokemon.h"
 #include "battle_tower.h"
 #include "ewram.h"
 #include "constants/trainers.h"
@@ -37,43 +39,43 @@ const u8 *GetGermanLeaderTrainerClassName(u8 gender)
 
 const u8 *GetGermanTrainerClassName(s32 trainerSource, u32 trainerId)
 {
-    u8 trainerClassNameIndex, trainerClass, gender;
+    u8 trainerClass, facilityClass, gender;
     const struct Trainer *trainer;
     u8 encounterMusicId;
 
     switch (trainerSource)
     {
     case TRAINER_SECRET_BASE:
-        trainerClassNameIndex = GetSecretBaseTrainerClass();
-        gender = eSecretBaseRecord.gender;
-        if (trainerClassNameIndex == TRAINER_CLASS_SCHOOL_KID)
+        trainerClass = GetSecretBaseTrainerClass();
+        gender = eSecretBaseRecord->gender;
+        if (trainerClass == TRAINER_CLASS_SCHOOL_KID)
             return GetGermanSchoolKidTrainerClassName(gender);
-        return gTrainerClassNames[trainerClassNameIndex];
+        return gTrainerClassNames[trainerClass];
     case BATTLE_TYPE_BATTLE_TOWER:
-        trainerClass = GetBattleTowerTrainerFacilityClass();
-        trainerClassNameIndex = GetBattleTowerOpponentClass();
-        if (trainerClass == FACILITY_CLASS_SCHOOL_KID_F)
+        facilityClass = GetBattleTowerTrainerFacilityClass();
+        trainerClass = GetBattleTowerOpponentClass();
+        if (facilityClass == FACILITY_CLASS_SCHOOL_KID_F)
             return GetGermanSchoolKidTrainerClassName(FEMALE);
-        if (trainerClass == FACILITY_CLASS_MAY_1 || trainerClass == FACILITY_CLASS_MAY_2 || trainerClass == FACILITY_CLASS_MAY_3)
+        if (facilityClass == FACILITY_CLASS_MAY_1 || facilityClass == FACILITY_CLASS_MAY_2 || facilityClass == FACILITY_CLASS_MAY_3)
             return GetGermanRivalTrainerClassName(FEMALE);
-        return gTrainerClassNames[trainerClassNameIndex];
+        return gTrainerClassNames[trainerClass];
     case BATTLE_TYPE_EREADER_TRAINER:
-        trainerClass = GetEreaderTrainerFacilityClass();
-        trainerClassNameIndex = GetEreaderTrainerClassId();
-        if (trainerClass == FACILITY_CLASS_SCHOOL_KID_F)
+        facilityClass = GetEreaderTrainerFacilityClass();
+        trainerClass = GetEreaderTrainerClassId();
+        if (facilityClass == FACILITY_CLASS_SCHOOL_KID_F)
             return GetGermanSchoolKidTrainerClassName(FEMALE);
-        if (trainerClass == FACILITY_CLASS_MAY_1 || trainerClass == FACILITY_CLASS_MAY_2 || trainerClass == FACILITY_CLASS_MAY_3)
+        if (facilityClass == FACILITY_CLASS_MAY_1 || facilityClass == FACILITY_CLASS_MAY_2 || facilityClass == FACILITY_CLASS_MAY_3)
             return GetGermanRivalTrainerClassName(FEMALE);
-        return gTrainerClassNames[trainerClassNameIndex];
+        return gTrainerClassNames[trainerClass];
     default:
         trainer = &gTrainers[trainerId];
         trainerClass = trainer->trainerClass;
         encounterMusicId = GetTrainerEncounterMusicId(trainerId);
-        if (trainerClass == FACILITY_CLASS_LEADER_F)
+        if (trainerClass == TRAINER_CLASS_SCHOOL_KID)
             return GetGermanSchoolKidTrainerClassName(encounterMusicId);
-        if (trainerClass == FACILITY_CLASS_BIRD_KEEPER && encounterMusicId == FEMALE)
+        if (trainerClass == TRAINER_CLASS_RIVAL && encounterMusicId == TRAINER_ENCOUNTER_MUSIC_FEMALE)
             return GetGermanRivalTrainerClassName(FEMALE);
-        if (trainerClass == FACILITY_CLASS_ELITE_FOUR_F)
+        if (trainerClass == TRAINER_CLASS_LEADER)
         {
             if (gTrainers[trainerId].doubleBattle == TRUE)
                 return GetGermanLeaderTrainerClassName(FEMALE);
@@ -91,7 +93,8 @@ const u8 *GetGermanTrainerClassName(s32 trainerSource, u32 trainerId)
 #define ASM_CONST(value) ASM_CONST_IMPL(value)
 
 NAKED
-void GetGermanTrainerClassName(void) {
+const u8 *GetGermanTrainerClassName(s32 trainerSource, u32 trainerId)
+{
     asm(
         ".syntax unified\n"
         "    push {r4-r6,lr}\n"
@@ -228,7 +231,7 @@ void GetGermanTrainerClassName(void) {
 }
 #endif
 
-u32 GetGermanBattleString(u32 unusedStringId, u32 battleString)
+const u8 *GetGermanBattleString(u32 unusedStringId, const u8 *battleString)
 {
     return battleString;
 }

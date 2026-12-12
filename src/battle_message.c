@@ -13,6 +13,7 @@
 #include "constants/items.h"
 #include "pokemon.h"
 #include "data.h"
+#include "de_string_util.h"
 #include "battle_main.h"
 #include "text.h"
 #include "string_util.h"
@@ -174,10 +175,6 @@ extern struct BattleMsgData* gSelectedOrderFromParty;
 static void ChooseMoveUsedParticle(u8* textBuff);
 static void ChooseTypeOfMoveUsedString(u8* dst);
 static void ExpandBattleTextBuffPlaceholders(const u8* src, u8* dst);
-
-#ifdef GERMAN
-extern u8 *GetGermanBattleString();
-#endif
 
 void BufferStringBattle(u16 stringID)
 {
@@ -447,7 +444,6 @@ static const u8* TryGetStatusString(u8* src)
 
 #ifdef GERMAN
 extern u8 *de_sub_8073174(u8 *, const u8 *);
-extern const u8 *GetGermanTrainerClassName(s32, u32);
 #endif
 
 #ifdef ENGLISH
