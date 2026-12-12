@@ -22,6 +22,8 @@ enum
     PARTY_LAYOUT_COUNT,
 };
 
+#define KEEP_BATTLE_TYPE_FLAGS 0xFF
+
 enum
 {
     PARTY_MENU_TYPE_FIELD,

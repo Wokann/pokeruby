@@ -339,7 +339,7 @@ void OpenPartyMenuInBattle(u8 partyAction)
     gBattlePartyMenuAction = partyAction;
     ReshowBattleScreenDummy();
     UpdatePartyToBattleOrder();
-    OpenPartyMenu(PARTY_MENU_TYPE_IN_BATTLE, 0xFF);
+    OpenPartyMenu(PARTY_MENU_TYPE_IN_BATTLE, KEEP_BATTLE_TYPE_FLAGS);
 }
 
 void ChooseMonForInBattleItem(void)
@@ -350,7 +350,6 @@ void ChooseMonForInBattleItem(void)
 bool8 SetUpBattlePartyMenu(void)
 {
     switch (ePartyMenu2.pmSetupState)
-    //switch (ePartyMenu2.unk264[0])
     {
     case 0:
         //TODO: try to get rid of this duplicate code
@@ -562,7 +561,7 @@ static void Task_ReturnToBattleBagAfterFade(u8 taskId)
 static void CB2_ReturnToBattlePartyMenuFromSummaryScreen(void)
 {
     gPaletteFade.bufferTransferDisabled = TRUE;
-    SetPartyMenuSettings(PARTY_MENU_TYPE_IN_BATTLE, 0xFF, HandleBattlePartyMenu, PARTY_MSG_DO_WHAT_WITH_MON);
+    SetPartyMenuSettings(PARTY_MENU_TYPE_IN_BATTLE, KEEP_BATTLE_TYPE_FLAGS, HandleBattlePartyMenu, PARTY_MSG_DO_WHAT_WITH_MON);
     SetMainCallback2(CB2_InitBattlePartyMenuFromSummaryScreen);
 }
 
