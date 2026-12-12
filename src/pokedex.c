@@ -638,7 +638,7 @@ ALIGNED(4) static const u8 sExpandedPlaceholder_PokedexDescription[] = _("");
 static const u16 sSizeScreenSilhouette_Pal[PLTT_SIZE_4BPP / sizeof(u16)] = {0};
 #include "data/pokemon_graphics/footprint_table.h"
 static const u8 sText_ClearTo0[] = _("{CLEAR_TO 0}");
-const u8 gUnknown_083B555C[] = INCBIN_U8("graphics/unknown/unknown_3B555C.bin");
+const u8 gMonFootprint_UnusedQuestionMark[] = INCGFX_U8("graphics/pokemon/question_mark/footprint.png", ".1bpp");
 static const struct OamData sOamData_MonOrTrainerPic =
 {
     .y = 0,
