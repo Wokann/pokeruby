@@ -1,16 +1,16 @@
-const union AnimCmd gSpriteAnim_81EC134[] =
+static const union AnimCmd sAnimCmd_Lass_1[] =
 {
     ANIMCMD_FRAME(0, 7),
     ANIMCMD_END,
 };
 
-const union AnimCmd gSpriteAnim_81EC13C[] =
+static const union AnimCmd sAnimCmd_Lady_1[] =
 {
     ANIMCMD_FRAME(0, 2),
     ANIMCMD_END,
 };
 
-const union AnimCmd gSpriteAnim_81EC144[] =
+static const union AnimCmd sAnimCmd_CyclingTriathleteM_1[] =
 {
     ANIMCMD_FRAME(0, 2),
     ANIMCMD_END,
@@ -29,7 +29,7 @@ static const union AnimCmd *const sAnims_RubySapphireMay[] =
 static const union AnimCmd *const sAnims_Lass[] =
 {
     sAnim_GeneralFrame0,
-    gSpriteAnim_81EC134,
+    sAnimCmd_Lass_1,
 };
 
 static const union AnimCmd *const sAnims_Youngster[] =
@@ -55,13 +55,13 @@ static const union AnimCmd *const sAnims_Fisherman[] =
 static const union AnimCmd *const sAnims_Lady[] =
 {
     sAnim_GeneralFrame0,
-    gSpriteAnim_81EC13C,
+    sAnimCmd_Lady_1,
 };
 
 static const union AnimCmd *const sAnims_CyclingTriathleteM[] =
 {
     sAnim_GeneralFrame0,
-    gSpriteAnim_81EC144,
+    sAnimCmd_CyclingTriathleteM_1,
 };
 
 static const union AnimCmd *const sAnims_AquaGruntM[] =
@@ -274,12 +274,12 @@ static const union AnimCmd *const sAnims_PokemonRangerF[] =
     sAnim_GeneralFrame0,
 };
 
-const union AnimCmd *const gSpriteAnimTable_81EC224[] =
+static const union AnimCmd *const sAnims_MagmaAdminM[] =
 {
     sAnim_GeneralFrame0,
 };
 
-const union AnimCmd *const gSpriteAnimTable_81EC228[] =
+static const union AnimCmd *const sAnims_MagmaAdminF[] =
 {
     sAnim_GeneralFrame0,
 };
@@ -364,7 +364,7 @@ static const union AnimCmd *const sAnims_AquaAdminF[] =
     sAnim_GeneralFrame0,
 };
 
-const union AnimCmd *const gSpriteAnimTable_81EC26C[] =
+static const union AnimCmd *const sAnims_UnusedAqua[] =
 {
     sAnim_GeneralFrame0,
 };
@@ -409,7 +409,7 @@ static const union AnimCmd *const sAnims_LeaderTateAndLiza[] =
     sAnim_GeneralFrame0,
 };
 
-const union AnimCmd *const gSpriteAnimTable_81EC290[] =
+static const union AnimCmd *const sAnims_LeaderWallace[] =
 {
     sAnim_GeneralFrame0,
 };
@@ -487,8 +487,8 @@ const union AnimCmd *const *const gTrainerFrontAnimsPtrTable[] =
     [TRAINER_PIC_POKEMON_BREEDER_M] = sAnims_PokemonBreederM,
     [TRAINER_PIC_POKEMON_RANGER_M] = sAnims_PokemonRangerM,
     [TRAINER_PIC_POKEMON_RANGER_F] = sAnims_PokemonRangerF,
-    [TRAINER_PIC_MAGMA_ADMIN_M] = gSpriteAnimTable_81EC224,
-    [TRAINER_PIC_MAGMA_ADMIN_F] = gSpriteAnimTable_81EC228,
+    [TRAINER_PIC_MAGMA_ADMIN_M] = sAnims_MagmaAdminM,
+    [TRAINER_PIC_MAGMA_ADMIN_F] = sAnims_MagmaAdminF,
     [TRAINER_PIC_AROMA_LADY] = sAnims_AromaLady,
     [TRAINER_PIC_RUIN_MANIAC] = sAnims_RuinManiac,
     [TRAINER_PIC_COOLTRAINER_M] = sAnims_CoolTrainerM,
@@ -505,7 +505,7 @@ const union AnimCmd *const *const gTrainerFrontAnimsPtrTable[] =
     [TRAINER_PIC_OLD_COUPLE] = sAnims_OldCouple,
     [TRAINER_PIC_AQUA_ADMIN_M] = sAnims_AquaAdminM,
     [TRAINER_PIC_AQUA_ADMIN_F] = sAnims_AquaAdminF,
-    [TRAINER_PIC_UNUSED_AQUA] = gSpriteAnimTable_81EC26C,
+    [TRAINER_PIC_UNUSED_AQUA] = sAnims_UnusedAqua,
     [TRAINER_PIC_AQUA_LEADER_ARCHIE] = sAnims_AquaLeaderArchie,
     [TRAINER_PIC_LEADER_ROXANNE] = sAnims_LeaderRoxanne,
     [TRAINER_PIC_LEADER_BRAWLY] = sAnims_LeaderBrawly,
@@ -514,7 +514,7 @@ const union AnimCmd *const *const gTrainerFrontAnimsPtrTable[] =
     [TRAINER_PIC_LEADER_NORMAN] = sAnims_LeaderNorman,
     [TRAINER_PIC_LEADER_WINONA] = sAnims_LeaderWinona,
     [TRAINER_PIC_LEADER_TATE_AND_LIZA] = sAnims_LeaderTateAndLiza,
-    [TRAINER_PIC_WALLACE] = gSpriteAnimTable_81EC290,
+    [TRAINER_PIC_WALLACE] = sAnims_LeaderWallace,
     [TRAINER_PIC_ELITE_FOUR_SIDNEY] = sAnims_EliteFourSidney,
     [TRAINER_PIC_ELITE_FOUR_PHOEBE] = sAnims_EliteFourPhoebe,
     [TRAINER_PIC_ELITE_FOUR_GLACIA] = sAnims_EliteFourGlacia,
