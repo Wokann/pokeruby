@@ -91,9 +91,9 @@ struct PokedexAreaScreenEwramStruct
 // Static ROM declarations
 
 static void CB2_UnusedPokedexAreaScreen(void);
-static void VBlankCB_AreaScren(void);
-static void MainCB_AreaScren(void);
-static void SetCallback(void (*func)(void));
+static void VBlankCB_PokedexAreaScreen(void);
+static void MainCB_PokedexAreaScreen(void);
+static void SetPokedexAreaScreenCallback(void (*func)(void));
 static void ResetDrawAreaGlowState(void);
 static bool8 DrawAreaGlow(void);
 static void FindMapsWithMon(u16 species);
@@ -132,11 +132,11 @@ static struct PokedexAreaScreenEwramStruct *const sPokedexAreaScreen = &ePokedex
 
 // .text
 
-void UnusedPokedexAreaScreen(u16 a0, MainCallback a1, MainCallback a2)
+void UnusedPokedexAreaScreen(u16 species, MainCallback prev, MainCallback next)
 {
-    sPokedexAreaScreen->prev = a1;
-    sPokedexAreaScreen->next = a2;
-    sPokedexAreaScreen->species = a0;
+    sPokedexAreaScreen->prev = prev;
+    sPokedexAreaScreen->next = next;
+    sPokedexAreaScreen->species = species;
     SetMainCallback2(CB2_UnusedPokedexAreaScreen);
 }
 
@@ -173,7 +173,7 @@ static void CB2_UnusedPokedexAreaScreen(void)
         case 4:
             CreateRegionMapPlayerIcon(1, 1);
             PokedexAreaScreen_UpdateRegionMapVariablesAndVideoRegs(0, -8);
-            SetVBlankCallback(VBlankCB_AreaScren);
+            SetVBlankCallback(VBlankCB_PokedexAreaScreen);
             break;
         case 5:
             BeginNormalPaletteFade(PALETTES_ALL & ~(0x14), 0, 16, 0, RGB_BLACK);
@@ -184,21 +184,21 @@ static void CB2_UnusedPokedexAreaScreen(void)
             REG_DISPCNT = DISPCNT_MODE_1 | DISPCNT_OBJ_1D_MAP | DISPCNT_BG0_ON | DISPCNT_BG1_ON | DISPCNT_BG2_ON | DISPCNT_OBJ_ON | DISPCNT_WIN0_ON | DISPCNT_WIN1_ON;
             break;
         case 7:
-            SetCallback(DebugCB_WaitFade);
-            SetMainCallback2(MainCB_AreaScren);
+            SetPokedexAreaScreenCallback(DebugCB_WaitFade);
+            SetMainCallback2(MainCB_PokedexAreaScreen);
             return;
     }
     gMain.state++;
 }
 
-static void VBlankCB_AreaScren(void)
+static void VBlankCB_PokedexAreaScreen(void)
 {
     LoadOam();
     ProcessSpriteCopyRequests();
     TransferPlttBuffer();
 }
 
-static void MainCB_AreaScren(void)
+static void MainCB_PokedexAreaScreen(void)
 {
     sPokedexAreaScreen->callback();
     DoAreaGlow();
@@ -207,7 +207,7 @@ static void MainCB_AreaScren(void)
     UpdatePaletteFade();
 }
 
-static void SetCallback(void (*func)(void))
+static void SetPokedexAreaScreenCallback(void (*func)(void))
 {
     sPokedexAreaScreen->callback = func;
     sPokedexAreaScreen->state = 0;
@@ -380,123 +380,123 @@ static bool8 MonListHasSpecies(const struct WildPokemonInfo *info, u16 species, 
 #ifdef NONMATCHING
 static void BuildAreaGlowTilemap(void)
 {
-    static EWRAM_DATA u16 gUnknown_02039260 = 0;
-    static EWRAM_DATA u16 gUnknown_02039262 = 0;
-    static EWRAM_DATA u16 gUnknown_02039264 = 0;
-    static EWRAM_DATA u16 gUnknown_02039266 = 0;
-    static EWRAM_DATA u16 gUnknown_02039268 = 0;
-    static EWRAM_DATA u16 gUnknown_0203926A = 0;
+    static EWRAM_DATA u16 gPokedexAreaGlowIndex = 0;
+    static EWRAM_DATA u16 gPokedexAreaGlowX = 0;
+    static EWRAM_DATA u16 gPokedexAreaGlowY = 0;
+    static EWRAM_DATA u16 gPokedexAreaGlowTilemapIndex = 0;
+    static EWRAM_DATA u16 gPokedexAreaGlowEdgeFlags = 0;
+    static EWRAM_DATA u16 gPokedexAreaGlowCornerFlags = 0;
     u32 r3;
 
-    for (gUnknown_02039260 = 0; gUnknown_02039260 < ARRAY_COUNT(sPokedexAreaScreen->areaGlowTilemap); gUnknown_02039260++)
-        sPokedexAreaScreen->areaGlowTilemap[gUnknown_02039260] = 0;
+    for (gPokedexAreaGlowIndex = 0; gPokedexAreaGlowIndex < ARRAY_COUNT(sPokedexAreaScreen->areaGlowTilemap); gPokedexAreaGlowIndex++)
+        sPokedexAreaScreen->areaGlowTilemap[gPokedexAreaGlowIndex] = 0;
 
-    for (gUnknown_02039260 = 0; gUnknown_02039260 < sPokedexAreaScreen->numOverworldAreas; gUnknown_02039260++)
+    for (gPokedexAreaGlowIndex = 0; gPokedexAreaGlowIndex < sPokedexAreaScreen->numOverworldAreas; gPokedexAreaGlowIndex++)
     {
-        gUnknown_02039266 = 0;
-        for (gUnknown_02039264 = 0; gUnknown_02039264 < AREA_SCREEN_HEIGHT; gUnknown_02039264++)
+        gPokedexAreaGlowTilemapIndex = 0;
+        for (gPokedexAreaGlowY = 0; gPokedexAreaGlowY < AREA_SCREEN_HEIGHT; gPokedexAreaGlowY++)
         {
-            for (gUnknown_02039262 = 0; gUnknown_02039262 < AREA_SCREEN_WIDTH; gUnknown_02039262++)
+            for (gPokedexAreaGlowX = 0; gPokedexAreaGlowX < AREA_SCREEN_WIDTH; gPokedexAreaGlowX++)
             {
-                if (GetRegionMapSecIdAt(gUnknown_02039262, gUnknown_02039264) == sPokedexAreaScreen->overworldAreasWithMons[gUnknown_02039260].regionMapSectionId)
+                if (GetRegionMapSecIdAt(gPokedexAreaGlowX, gPokedexAreaGlowY) == sPokedexAreaScreen->overworldAreasWithMons[gPokedexAreaGlowIndex].regionMapSectionId)
                 {
-                    sPokedexAreaScreen->areaGlowTilemap[gUnknown_02039266] = GLOW_FULL;
+                    sPokedexAreaScreen->areaGlowTilemap[gPokedexAreaGlowTilemapIndex] = GLOW_FULL;
                 }
-                gUnknown_02039266++;
+                gPokedexAreaGlowTilemapIndex++;
             }
         }
     }
 
-    gUnknown_02039266 = 0;
-    for (gUnknown_02039264 = 0; gUnknown_02039264 < AREA_SCREEN_HEIGHT; gUnknown_02039264++)
+    gPokedexAreaGlowTilemapIndex = 0;
+    for (gPokedexAreaGlowY = 0; gPokedexAreaGlowY < AREA_SCREEN_HEIGHT; gPokedexAreaGlowY++)
     {
-        for (gUnknown_02039262 = 0; gUnknown_02039262 < AREA_SCREEN_WIDTH; gUnknown_02039262++)
+        for (gPokedexAreaGlowX = 0; gPokedexAreaGlowX < AREA_SCREEN_WIDTH; gPokedexAreaGlowX++)
         {
-            if (sPokedexAreaScreen->areaGlowTilemap[gUnknown_02039266] == GLOW_FULL)
+            if (sPokedexAreaScreen->areaGlowTilemap[gPokedexAreaGlowTilemapIndex] == GLOW_FULL)
             {
-                if (gUnknown_02039262 != 0 && sPokedexAreaScreen->areaGlowTilemap[gUnknown_02039266 - 1] != GLOW_FULL)
-                    sPokedexAreaScreen->areaGlowTilemap[gUnknown_02039266 - 1] |= GLOW_EDGE_L;
-                if (gUnknown_02039262 != AREA_SCREEN_WIDTH - 1 && sPokedexAreaScreen->areaGlowTilemap[gUnknown_02039266 + 1] != GLOW_FULL)
-                    sPokedexAreaScreen->areaGlowTilemap[gUnknown_02039266 + 1] |= GLOW_EDGE_R;
-                if (gUnknown_02039264 != 0 && sPokedexAreaScreen->areaGlowTilemap[gUnknown_02039266 - AREA_SCREEN_WIDTH] != GLOW_FULL)
-                    sPokedexAreaScreen->areaGlowTilemap[gUnknown_02039266 - AREA_SCREEN_WIDTH] |= GLOW_EDGE_T;
-                if (gUnknown_02039264 != AREA_SCREEN_HEIGHT - 1 && sPokedexAreaScreen->areaGlowTilemap[gUnknown_02039266 + AREA_SCREEN_WIDTH] != GLOW_FULL)
-                    sPokedexAreaScreen->areaGlowTilemap[gUnknown_02039266 + AREA_SCREEN_WIDTH] |= GLOW_EDGE_B;
-                if (gUnknown_02039262 != 0 && gUnknown_02039264 != 0 && sPokedexAreaScreen->areaGlowTilemap[gUnknown_02039266 - AREA_SCREEN_WIDTH - 1] != GLOW_FULL)
-                    sPokedexAreaScreen->areaGlowTilemap[gUnknown_02039266 - AREA_SCREEN_WIDTH - 1] |= GLOW_CORNER_TL;
-                if (gUnknown_02039262 != AREA_SCREEN_WIDTH - 1 && gUnknown_02039264 != 0 && sPokedexAreaScreen->areaGlowTilemap[gUnknown_02039266 - AREA_SCREEN_WIDTH + 1] != GLOW_FULL)
-                    sPokedexAreaScreen->areaGlowTilemap[gUnknown_02039266 - AREA_SCREEN_WIDTH + 1] |= GLOW_CORNER_TR;
-                if (gUnknown_02039262 != 0 && gUnknown_02039264 != AREA_SCREEN_HEIGHT - 1 && sPokedexAreaScreen->areaGlowTilemap[gUnknown_02039266 + AREA_SCREEN_WIDTH - 1] != GLOW_FULL)
-                    sPokedexAreaScreen->areaGlowTilemap[gUnknown_02039266 + AREA_SCREEN_WIDTH - 1] |= GLOW_CORNER_BL;
-                if (gUnknown_02039262 != AREA_SCREEN_WIDTH - 1 && gUnknown_02039264 != AREA_SCREEN_HEIGHT - 1 && sPokedexAreaScreen->areaGlowTilemap[gUnknown_02039266 + AREA_SCREEN_WIDTH + 1] != GLOW_FULL)
-                    sPokedexAreaScreen->areaGlowTilemap[gUnknown_02039266 + AREA_SCREEN_WIDTH + 1] |= GLOW_CORNER_BR;
+                if (gPokedexAreaGlowX != 0 && sPokedexAreaScreen->areaGlowTilemap[gPokedexAreaGlowTilemapIndex - 1] != GLOW_FULL)
+                    sPokedexAreaScreen->areaGlowTilemap[gPokedexAreaGlowTilemapIndex - 1] |= GLOW_EDGE_L;
+                if (gPokedexAreaGlowX != AREA_SCREEN_WIDTH - 1 && sPokedexAreaScreen->areaGlowTilemap[gPokedexAreaGlowTilemapIndex + 1] != GLOW_FULL)
+                    sPokedexAreaScreen->areaGlowTilemap[gPokedexAreaGlowTilemapIndex + 1] |= GLOW_EDGE_R;
+                if (gPokedexAreaGlowY != 0 && sPokedexAreaScreen->areaGlowTilemap[gPokedexAreaGlowTilemapIndex - AREA_SCREEN_WIDTH] != GLOW_FULL)
+                    sPokedexAreaScreen->areaGlowTilemap[gPokedexAreaGlowTilemapIndex - AREA_SCREEN_WIDTH] |= GLOW_EDGE_T;
+                if (gPokedexAreaGlowY != AREA_SCREEN_HEIGHT - 1 && sPokedexAreaScreen->areaGlowTilemap[gPokedexAreaGlowTilemapIndex + AREA_SCREEN_WIDTH] != GLOW_FULL)
+                    sPokedexAreaScreen->areaGlowTilemap[gPokedexAreaGlowTilemapIndex + AREA_SCREEN_WIDTH] |= GLOW_EDGE_B;
+                if (gPokedexAreaGlowX != 0 && gPokedexAreaGlowY != 0 && sPokedexAreaScreen->areaGlowTilemap[gPokedexAreaGlowTilemapIndex - AREA_SCREEN_WIDTH - 1] != GLOW_FULL)
+                    sPokedexAreaScreen->areaGlowTilemap[gPokedexAreaGlowTilemapIndex - AREA_SCREEN_WIDTH - 1] |= GLOW_CORNER_TL;
+                if (gPokedexAreaGlowX != AREA_SCREEN_WIDTH - 1 && gPokedexAreaGlowY != 0 && sPokedexAreaScreen->areaGlowTilemap[gPokedexAreaGlowTilemapIndex - AREA_SCREEN_WIDTH + 1] != GLOW_FULL)
+                    sPokedexAreaScreen->areaGlowTilemap[gPokedexAreaGlowTilemapIndex - AREA_SCREEN_WIDTH + 1] |= GLOW_CORNER_TR;
+                if (gPokedexAreaGlowX != 0 && gPokedexAreaGlowY != AREA_SCREEN_HEIGHT - 1 && sPokedexAreaScreen->areaGlowTilemap[gPokedexAreaGlowTilemapIndex + AREA_SCREEN_WIDTH - 1] != GLOW_FULL)
+                    sPokedexAreaScreen->areaGlowTilemap[gPokedexAreaGlowTilemapIndex + AREA_SCREEN_WIDTH - 1] |= GLOW_CORNER_BL;
+                if (gPokedexAreaGlowX != AREA_SCREEN_WIDTH - 1 && gPokedexAreaGlowY != AREA_SCREEN_HEIGHT - 1 && sPokedexAreaScreen->areaGlowTilemap[gPokedexAreaGlowTilemapIndex + AREA_SCREEN_WIDTH + 1] != GLOW_FULL)
+                    sPokedexAreaScreen->areaGlowTilemap[gPokedexAreaGlowTilemapIndex + AREA_SCREEN_WIDTH + 1] |= GLOW_CORNER_BR;
             }
-            gUnknown_02039266++;
+            gPokedexAreaGlowTilemapIndex++;
         }
     }
 
-    for (gUnknown_02039260 = 0; gUnknown_02039260 < ARRAY_COUNT(sPokedexAreaScreen->areaGlowTilemap); gUnknown_02039260++) // Register difference on induction: expected r3, got r1
+    for (gPokedexAreaGlowIndex = 0; gPokedexAreaGlowIndex < ARRAY_COUNT(sPokedexAreaScreen->areaGlowTilemap); gPokedexAreaGlowIndex++) // Register difference on induction: expected r3, got r1
     {
-        if (sPokedexAreaScreen->areaGlowTilemap[gUnknown_02039260] == GLOW_FULL)
-            sPokedexAreaScreen->areaGlowTilemap[gUnknown_02039260] = 0x10;
-        else if (sPokedexAreaScreen->areaGlowTilemap[gUnknown_02039260] != 0)
+        if (sPokedexAreaScreen->areaGlowTilemap[gPokedexAreaGlowIndex] == GLOW_FULL)
+            sPokedexAreaScreen->areaGlowTilemap[gPokedexAreaGlowIndex] = 0x10;
+        else if (sPokedexAreaScreen->areaGlowTilemap[gPokedexAreaGlowIndex] != 0)
         {
-            if (sPokedexAreaScreen->areaGlowTilemap[gUnknown_02039260] & GLOW_EDGE_L)
-                sPokedexAreaScreen->areaGlowTilemap[gUnknown_02039260] &= (u16)~(GLOW_CORNER_TL | GLOW_CORNER_BL);
-            if (sPokedexAreaScreen->areaGlowTilemap[gUnknown_02039260] & GLOW_EDGE_R)
-                sPokedexAreaScreen->areaGlowTilemap[gUnknown_02039260] &= (u16)~(GLOW_CORNER_TR | GLOW_CORNER_BR);
-            if (sPokedexAreaScreen->areaGlowTilemap[gUnknown_02039260] & GLOW_EDGE_T)
-                sPokedexAreaScreen->areaGlowTilemap[gUnknown_02039260] &= (u16)~(GLOW_CORNER_TR | GLOW_CORNER_TL);
-            if (sPokedexAreaScreen->areaGlowTilemap[gUnknown_02039260] & GLOW_EDGE_B)
-                sPokedexAreaScreen->areaGlowTilemap[gUnknown_02039260] &= (u16)~(GLOW_CORNER_BR | GLOW_CORNER_BL);
-            gUnknown_02039268 = sPokedexAreaScreen->areaGlowTilemap[gUnknown_02039260] & (GLOW_EDGE_R | GLOW_EDGE_L | GLOW_EDGE_B | GLOW_EDGE_T);
-            gUnknown_0203926A = sPokedexAreaScreen->areaGlowTilemap[gUnknown_02039260] & (GLOW_CORNER_TL | GLOW_CORNER_BL | GLOW_CORNER_TR | GLOW_CORNER_BR);
-            if (gUnknown_0203926A)
+            if (sPokedexAreaScreen->areaGlowTilemap[gPokedexAreaGlowIndex] & GLOW_EDGE_L)
+                sPokedexAreaScreen->areaGlowTilemap[gPokedexAreaGlowIndex] &= (u16)~(GLOW_CORNER_TL | GLOW_CORNER_BL);
+            if (sPokedexAreaScreen->areaGlowTilemap[gPokedexAreaGlowIndex] & GLOW_EDGE_R)
+                sPokedexAreaScreen->areaGlowTilemap[gPokedexAreaGlowIndex] &= (u16)~(GLOW_CORNER_TR | GLOW_CORNER_BR);
+            if (sPokedexAreaScreen->areaGlowTilemap[gPokedexAreaGlowIndex] & GLOW_EDGE_T)
+                sPokedexAreaScreen->areaGlowTilemap[gPokedexAreaGlowIndex] &= (u16)~(GLOW_CORNER_TR | GLOW_CORNER_TL);
+            if (sPokedexAreaScreen->areaGlowTilemap[gPokedexAreaGlowIndex] & GLOW_EDGE_B)
+                sPokedexAreaScreen->areaGlowTilemap[gPokedexAreaGlowIndex] &= (u16)~(GLOW_CORNER_BR | GLOW_CORNER_BL);
+            gPokedexAreaGlowEdgeFlags = sPokedexAreaScreen->areaGlowTilemap[gPokedexAreaGlowIndex] & (GLOW_EDGE_R | GLOW_EDGE_L | GLOW_EDGE_B | GLOW_EDGE_T);
+            gPokedexAreaGlowCornerFlags = sPokedexAreaScreen->areaGlowTilemap[gPokedexAreaGlowIndex] & (GLOW_CORNER_TL | GLOW_CORNER_BL | GLOW_CORNER_TR | GLOW_CORNER_BR);
+            if (gPokedexAreaGlowCornerFlags)
             {
-                sPokedexAreaScreen->areaGlowTilemap[gUnknown_02039260] &= (GLOW_EDGE_R | GLOW_EDGE_L | GLOW_EDGE_B | GLOW_EDGE_T);
-                switch (gUnknown_02039268)
+                sPokedexAreaScreen->areaGlowTilemap[gPokedexAreaGlowIndex] &= (GLOW_EDGE_R | GLOW_EDGE_L | GLOW_EDGE_B | GLOW_EDGE_T);
+                switch (gPokedexAreaGlowEdgeFlags)
                 {
                     case 0:
-                        if (gUnknown_0203926A != 0)
-                            sPokedexAreaScreen->areaGlowTilemap[gUnknown_02039260] += (gUnknown_0203926A >> 4) + 0x10;
+                        if (gPokedexAreaGlowCornerFlags != 0)
+                            sPokedexAreaScreen->areaGlowTilemap[gPokedexAreaGlowIndex] += (gPokedexAreaGlowCornerFlags >> 4) + 0x10;
                         break;
                     case GLOW_EDGE_L:
-                        if (gUnknown_0203926A != 0)
-                            sPokedexAreaScreen->areaGlowTilemap[gUnknown_02039260] += (gUnknown_0203926A >> 4) + 0x1E;
+                        if (gPokedexAreaGlowCornerFlags != 0)
+                            sPokedexAreaScreen->areaGlowTilemap[gPokedexAreaGlowIndex] += (gPokedexAreaGlowCornerFlags >> 4) + 0x1E;
                         break;
                     case GLOW_EDGE_R:
-                        if (gUnknown_0203926A != 0)
-                            sPokedexAreaScreen->areaGlowTilemap[gUnknown_02039260] += (gUnknown_0203926A >> 6) + 0x20;
+                        if (gPokedexAreaGlowCornerFlags != 0)
+                            sPokedexAreaScreen->areaGlowTilemap[gPokedexAreaGlowIndex] += (gPokedexAreaGlowCornerFlags >> 6) + 0x20;
                         break;
                     case GLOW_EDGE_T:
-                        if (gUnknown_0203926A != 0)
+                        if (gPokedexAreaGlowCornerFlags != 0)
                         {
                             r3 = 0;
-                            if (gUnknown_0203926A & GLOW_CORNER_BR)
+                            if (gPokedexAreaGlowCornerFlags & GLOW_CORNER_BR)
                                 r3 |= 1;
-                            if (gUnknown_0203926A & GLOW_CORNER_BL)
+                            if (gPokedexAreaGlowCornerFlags & GLOW_CORNER_BL)
                                 r3 |= 2;
-                            sPokedexAreaScreen->areaGlowTilemap[gUnknown_02039260] += r3 + 0x20;
+                            sPokedexAreaScreen->areaGlowTilemap[gPokedexAreaGlowIndex] += r3 + 0x20;
                         }
                         break;
                     case GLOW_EDGE_B:
-                        if (gUnknown_0203926A != 0)
+                        if (gPokedexAreaGlowCornerFlags != 0)
                         {
                             r3 = 0;
-                            if (gUnknown_0203926A & GLOW_CORNER_TR)
+                            if (gPokedexAreaGlowCornerFlags & GLOW_CORNER_TR)
                                 r3 |= 1;
-                            if (gUnknown_0203926A & GLOW_CORNER_TL)
+                            if (gPokedexAreaGlowCornerFlags & GLOW_CORNER_TL)
                                 r3 |= 2;
-                            sPokedexAreaScreen->areaGlowTilemap[gUnknown_02039260] += r3 + 0x21;
+                            sPokedexAreaScreen->areaGlowTilemap[gPokedexAreaGlowIndex] += r3 + 0x21;
                         }
                         break;
                     case GLOW_EDGE_R | GLOW_EDGE_B:
                     case GLOW_EDGE_L | GLOW_EDGE_B:
-                        sPokedexAreaScreen->areaGlowTilemap[gUnknown_02039260] += 0x27;
+                        sPokedexAreaScreen->areaGlowTilemap[gPokedexAreaGlowIndex] += 0x27;
                         break;
                     case GLOW_EDGE_R | GLOW_EDGE_T:
                     case GLOW_EDGE_L | GLOW_EDGE_T:
-                        sPokedexAreaScreen->areaGlowTilemap[gUnknown_02039260] += 0x25;
+                        sPokedexAreaScreen->areaGlowTilemap[gPokedexAreaGlowIndex] += 0x25;
                         break;
                 }
             }
@@ -504,12 +504,12 @@ static void BuildAreaGlowTilemap(void)
     }
 }
 # else
-EWRAM_DATA u16 gUnknown_02039260 = 0;
-EWRAM_DATA u16 gUnknown_02039262 = 0;
-EWRAM_DATA u16 gUnknown_02039264 = 0;
-EWRAM_DATA u16 gUnknown_02039266 = 0;
-EWRAM_DATA u16 gUnknown_02039268 = 0;
-EWRAM_DATA u16 gUnknown_0203926A = 0;
+EWRAM_DATA u16 gPokedexAreaGlowIndex = 0;
+EWRAM_DATA u16 gPokedexAreaGlowX = 0;
+EWRAM_DATA u16 gPokedexAreaGlowY = 0;
+EWRAM_DATA u16 gPokedexAreaGlowTilemapIndex = 0;
+EWRAM_DATA u16 gPokedexAreaGlowEdgeFlags = 0;
+EWRAM_DATA u16 gPokedexAreaGlowCornerFlags = 0;
 static NAKED void BuildAreaGlowTilemap(void)
 {
     asm_unified("\tpush {r4-r7,lr}\n"
@@ -518,13 +518,13 @@ static NAKED void BuildAreaGlowTilemap(void)
                 "\tmov r5, r8\n"
                 "\tpush {r5-r7}\n"
                 "\tsub sp, 0xC\n"
-                "\tldr r1, _08110E5C @ =gUnknown_02039260\n"
+                "\tldr r1, _08110E5C @ =gPokedexAreaGlowIndex\n"
                 "\tmovs r0, 0\n"
                 "\tstrh r0, [r1]\n"
                 "\tmov r9, r1\n"
                 "\tldr r0, _08110E60 @ =gSharedMem\n"
                 "\tmov r8, r0\n"
-                "\tldr r1, _08110E64 @ =gUnknown_02039262\n"
+                "\tldr r1, _08110E64 @ =gPokedexAreaGlowX\n"
                 "\tmov r12, r1\n"
                 "\tmov r1, r9\n"
                 "\tmovs r4, 0x8B\n"
@@ -553,20 +553,20 @@ static NAKED void BuildAreaGlowTilemap(void)
                 "\tldrh r0, [r1]\n"
                 "\tcmp r0, 0\n"
                 "\tbeq _08110D04\n"
-                "\tldr r4, _08110E6C @ =gUnknown_02039266\n"
+                "\tldr r4, _08110E6C @ =gPokedexAreaGlowTilemapIndex\n"
                 "\tmovs r2, 0\n"
-                "\tldr r5, _08110E64 @ =gUnknown_02039262\n"
+                "\tldr r5, _08110E64 @ =gPokedexAreaGlowX\n"
                 "\tmov r0, r8\n"
                 "\tstr r0, [sp, 0x8]\n"
                 "\tmovs r1, 0x8B\n"
                 "\tlsls r1, 1\n"
                 "\tadd r1, r8\n"
                 "\tmov r10, r1\n"
-                "\tldr r6, _08110E70 @ =gUnknown_02039264\n"
+                "\tldr r6, _08110E70 @ =gPokedexAreaGlowY\n"
                 "\tmov r7, r9\n"
                 "_08110C9A:\n"
                 "\tstrh r2, [r4]\n"
-                "\tldr r3, _08110E70 @ =gUnknown_02039264\n"
+                "\tldr r3, _08110E70 @ =gPokedexAreaGlowY\n"
                 "\tstrh r2, [r3]\n"
                 "_08110CA0:\n"
                 "\tmov r0, r12\n"
@@ -607,7 +607,7 @@ static NAKED void BuildAreaGlowTilemap(void)
                 "\tstrh r0, [r6]\n"
                 "\tlsls r0, 16\n"
                 "\tlsrs r0, 16\n"
-                "\tldr r1, _08110E64 @ =gUnknown_02039262\n"
+                "\tldr r1, _08110E64 @ =gPokedexAreaGlowX\n"
                 "\tmov r12, r1\n"
                 "\tcmp r0, 0x13\n"
                 "\tbls _08110CA0\n"
@@ -622,16 +622,16 @@ static NAKED void BuildAreaGlowTilemap(void)
                 "\tbcc _08110C9A\n"
                 "_08110D04:\n"
                 "\tmovs r0, 0\n"
-                "\tldr r1, _08110E6C @ =gUnknown_02039266\n"
+                "\tldr r1, _08110E6C @ =gPokedexAreaGlowTilemapIndex\n"
                 "\tstrh r0, [r1]\n"
-                "\tldr r3, _08110E70 @ =gUnknown_02039264\n"
+                "\tldr r3, _08110E70 @ =gPokedexAreaGlowY\n"
                 "\tstrh r0, [r3]\n"
-                "\tldr r6, _08110E64 @ =gUnknown_02039262\n"
+                "\tldr r6, _08110E64 @ =gPokedexAreaGlowX\n"
                 "\tmov r10, r0\n"
                 "\tadds r3, r1, 0\n"
                 "\tldr r5, _08110E7C @ =gSharedMem + 0x116\n"
                 "\tldr r4, _08110E74 @ =0x0000ffff\n"
-                "\tldr r7, _08110E70 @ =gUnknown_02039264\n"
+                "\tldr r7, _08110E70 @ =gPokedexAreaGlowY\n"
                 "_08110D1A:\n"
                 "\tmov r0, r10\n"
                 "\tstrh r0, [r6]\n"
@@ -806,12 +806,12 @@ static NAKED void BuildAreaGlowTilemap(void)
                 "\tstrh r0, [r3]\n"
                 "\tb _0811105E\n"
                 "\t.align 2, 0\n"
-                "_08110E5C: .4byte gUnknown_02039260\n"
+                "_08110E5C: .4byte gPokedexAreaGlowIndex\n"
                 "_08110E60: .4byte gSharedMem\n"
-                "_08110E64: .4byte gUnknown_02039262\n"
+                "_08110E64: .4byte gPokedexAreaGlowX\n"
                 "_08110E68: .4byte 0x0000027f\n"
-                "_08110E6C: .4byte gUnknown_02039266\n"
-                "_08110E70: .4byte gUnknown_02039264\n"
+                "_08110E6C: .4byte gPokedexAreaGlowTilemapIndex\n"
+                "_08110E70: .4byte gPokedexAreaGlowY\n"
                 "_08110E74: .4byte 0x0000ffff\n"
                 "_08110E78: .4byte gSharedMem + 0x110\n"
                 "_08110E7C: .4byte gSharedMem + 0x116\n"
@@ -867,7 +867,7 @@ static NAKED void BuildAreaGlowTilemap(void)
                 "\tands r0, r1\n"
                 "\tstrh r0, [r2]\n"
                 "_08110EDC:\n"
-                "\tldr r6, _08110F38 @ =gUnknown_02039268\n"
+                "\tldr r6, _08110F38 @ =gPokedexAreaGlowEdgeFlags\n"
                 "\tmov r3, r9\n"
                 "\tldrh r0, [r3]\n"
                 "\tlsls r0, 1\n"
@@ -877,7 +877,7 @@ static NAKED void BuildAreaGlowTilemap(void)
                 "\tadds r0, r5, 0\n"
                 "\tands r0, r1\n"
                 "\tstrh r0, [r6]\n"
-                "\tldr r2, _08110F3C @ =gUnknown_0203926A\n"
+                "\tldr r2, _08110F3C @ =gPokedexAreaGlowCornerFlags\n"
                 "\tldrh r0, [r3]\n"
                 "\tlsls r0, 1\n"
                 "\tadds r0, r4\n"
@@ -912,8 +912,8 @@ static NAKED void BuildAreaGlowTilemap(void)
                 "_08110F2C: .4byte 0x0000ff3f\n"
                 "_08110F30: .4byte 0x0000ffaf\n"
                 "_08110F34: .4byte 0x0000ff5f\n"
-                "_08110F38: .4byte gUnknown_02039268\n"
-                "_08110F3C: .4byte gUnknown_0203926A\n"
+                "_08110F38: .4byte gPokedexAreaGlowEdgeFlags\n"
+                "_08110F3C: .4byte gPokedexAreaGlowCornerFlags\n"
                 "_08110F40: .4byte _08110F44\n"
                 "\t.align 2, 0\n"
                 "_08110F44:\n"
@@ -1158,7 +1158,7 @@ static void DebugCB_WaitFade(void)
         case 1:
             if (!UpdatePaletteFade())
             {
-                SetCallback(DebugCB_WaitButton);
+                SetPokedexAreaScreenCallback(DebugCB_WaitButton);
             }
             break;
     }
@@ -1171,11 +1171,11 @@ static void DebugCB_WaitButton(void)
         case 0:
             if (JOY_NEW(B_BUTTON))
             {
-                SetCallback(DebugCB_GoBack);
+                SetPokedexAreaScreenCallback(DebugCB_GoBack);
             }
             else if (JOY_NEW(DPAD_RIGHT) || (JOY_NEW(R_BUTTON) && gSaveBlock2.optionsButtonMode == OPTIONS_BUTTON_MODE_LR))
             {
-                SetCallback(DebugCB_GoNext);
+                SetPokedexAreaScreenCallback(DebugCB_GoNext);
             }
             break;
     }
