@@ -21,6 +21,7 @@
 #include "constants/characters.h"
 
 #define STARTER_MON_COUNT   3
+#define NO_PREVIOUS_STARTER_SELECTION 0xFF
 
 #define TAG_POKEBALL_SELECT 0x1000
 #define TAG_STARTER_CIRCLE  0x1001
@@ -376,7 +377,7 @@ static void CB2_StarterChoose(void)
 
 static void Task_StarterChoose(u8 taskId)
 {
-    CreateStarterPokemonLabel(0xFF, gTasks[taskId].tStarterSelection);
+    CreateStarterPokemonLabel(NO_PREVIOUS_STARTER_SELECTION, gTasks[taskId].tStarterSelection);
     Menu_DrawStdWindowFrame(2, 14, 27, 19);
     Menu_PrintText(gText_BirchInTrouble, 3, 15);
     gTasks[taskId].func = Task_HandleStarterChooseInput;
@@ -516,7 +517,7 @@ static void CreateStarterPokemonLabel(u8 prevSelection, u8 selection)
     u8 labelTop;
     u8 labelBottom;
 
-    if (prevSelection != 0xFF)
+    if (prevSelection != NO_PREVIOUS_STARTER_SELECTION)
     {
         //Remove the old Pokemon label
         Menu_EraseWindowRect(
