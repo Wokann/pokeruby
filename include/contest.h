@@ -275,6 +275,7 @@ struct ContestFinalStandings
     s32 contestant;
 };
 
+extern bool8 gContestArtistDebugActive;
 extern u8 gContestPlayerMonIndex;
 extern u8 gLinkContestFlags;
 extern u32 gContestRngValue;

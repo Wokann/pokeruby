@@ -8,6 +8,7 @@
 #include "contest_link.h"
 #include "contest_util.h"
 #include "data.h"
+#include "debug.h"
 #include "ewram.h"
 #include "link.h"
 #include "main.h"
@@ -20,7 +21,6 @@
 #include "string_util.h"
 #include "task.h"
 #include "text.h"
-extern u8 gContestArtistDebugActive;
 
 static bool8 MatsudaDebugMenu_ProcessInput(void);
 static void Task_StartShowContestResults(u8 taskId);
@@ -65,7 +65,7 @@ const struct MenuAction gMatsudaDebugMenuActions[] =
     {gMatsudaDebugMenu_ActionSetAllArtMuseumText, MatsudaDebugMenu_SetArtMuseumItems},
 };
 
-u8 InitMatsudaDebugMenu(void)
+bool8 InitMatsudaDebugMenu(void)
 {
     Menu_EraseScreen();
     Menu_DrawStdWindowFrame(0, 0, 17, 18);
@@ -92,7 +92,7 @@ static bool8 MatsudaDebugMenu_ProcessInput(void)
     }
 }
 
-u8 MatsudaDebugMenu_ContestResults(void)
+bool8 MatsudaDebugMenu_ContestResults(void)
 {
     BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB(0, 0, 0));
     CreateTask(Task_StartShowContestResults, 0xFF);
@@ -112,14 +112,14 @@ static void Task_StartShowContestResults(u8 taskId)
     }
 }
 
-u8 MatsudaDebugMenu_Contest(void)
+bool8 MatsudaDebugMenu_Contest(void)
 {
     gLinkContestFlags = 0;
     OpenMatsudaDebugContestEditor();
     return FALSE;
 }
 
-u8 MatsudaDebugMenu_ContestComm(void)
+bool8 MatsudaDebugMenu_ContestComm(void)
 {
     OpenMatsudaDebugContestEditor();
     return FALSE;
@@ -128,7 +128,7 @@ u8 MatsudaDebugMenu_ContestComm(void)
 #define tMatsudaLinkTimer         data[0]
 #define tMatsudaLinkPartnerTaskId data[10]
 
-u8 MatsudaDebugMenu_CommTest(void)
+bool8 MatsudaDebugMenu_CommTest(void)
 {
     u8 linkTaskId;
     u8 cancelTaskId;
@@ -954,7 +954,7 @@ void PrepareContestArtistDebugResult(void)
 {
     s32 i;
 
-    gContestArtistDebugActive = 1;
+    gContestArtistDebugActive = TRUE;
     gContestPlayerMonIndex = CONTESTANT_COUNT - 1;
     CreateContestMonFromParty(0);
 
@@ -975,18 +975,18 @@ void PrepareContestArtistDebugResult(void)
     SaveContestWinner(CONTEST_SAVE_FOR_ARTIST);
 }
 
-u8 MatsudaDebugMenu_SetHighScore(void)
+bool8 MatsudaDebugMenu_SetHighScore(void)
 {
     PrepareContestArtistDebugResult();
     CloseMenu();
     return TRUE;
 }
 
-u8 MatsudaDebugMenu_ResetHighScore(void)
+bool8 MatsudaDebugMenu_ResetHighScore(void)
 {
     s32 i;
 
-    gContestArtistDebugActive = 0;
+    gContestArtistDebugActive = FALSE;
     for (i = 0; i < CONTESTANT_COUNT; i++)
     {
         gContestMonRound1Points[i] = 0;
@@ -997,7 +997,7 @@ u8 MatsudaDebugMenu_ResetHighScore(void)
     return TRUE;
 }
 
-u8 MatsudaDebugMenu_SetArtMuseumItems(void)
+bool8 MatsudaDebugMenu_SetArtMuseumItems(void)
 {
     s32 i;
 

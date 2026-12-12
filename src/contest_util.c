@@ -3060,8 +3060,6 @@ static void Task_LinkContest_WaitDisconnect(u8 taskId)
 #define CONTEST_ENTRY_PIC_LEFT 10
 #define CONTEST_ENTRY_PIC_TOP 3
 
-extern u8 gContestArtistDebugActive;
-
 static void Task_ShowContestEntryMonPic(u8 taskId);
 
 void SetContestTrainerGfxIds(void)
@@ -3253,7 +3251,7 @@ static void ExitContestPainting(void)
 
 void ShowContestPainting(void)
 {
-    if(gContestArtistDebugActive)
+    if (gContestArtistDebugActive)
     {
         PrepareContestArtistDebugResult();
         gCurContestWinnerIsForArtist = TRUE;
@@ -3292,7 +3290,7 @@ bool8 GiveMonArtistRibbon(void)
     }
 }
 
-u8 IsContestDebugActive(void)
+bool8 IsContestDebugActive(void)
 {
     return gContestArtistDebugActive;
 }

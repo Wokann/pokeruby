@@ -269,7 +269,7 @@ extern const u8 *const sInvalidContestMoveNames[];
 extern const u8 gText_ContestComboMoveColor[];
 extern const u8 gText_ContestRepeatedMoveColor[];
 
-EWRAM_DATA u8 gContestArtistDebugActive = 0;
+EWRAM_DATA bool8 gContestArtistDebugActive = FALSE;
 EWRAM_DATA struct ContestPokemon gContestMons[CONTESTANT_COUNT] = {0};
 EWRAM_DATA s16 gContestMonRound1Points[CONTESTANT_COUNT] = {0};
 EWRAM_DATA s16 gContestMonTotalPoints[CONTESTANT_COUNT] = {0};
