@@ -1181,7 +1181,7 @@ Common_EventScript_NopReturn:: @ 81A14DC
 	.include "data/scripts/cave_hole.inc"
 
 @ 81C6BF9
-	msgbox Text_1C6C2B, MSGBOX_NPC
+	msgbox Text_TestWelcomeToPokemonWorld, MSGBOX_NPC
 	end
 
 EventScript_TestSignpostMsg:: @ 81C6C02
@@ -1192,7 +1192,7 @@ EventScript_TestSignpostMsg:: @ 81C6C02
 	end
 
 @ 81C6C0C
-	msgbox Text_1C6C62, MSGBOX_SIGN
+	msgbox Text_TestCoordinateCheckEvent, MSGBOX_SIGN
 	end
 
 @ 81C6C15
@@ -1209,7 +1209,7 @@ EventScript_TestSignpostMsg:: @ 81C6C02
 	releaseall
 	end
 
-Text_1C6C2B: @ 81C6C2B
+Text_TestWelcomeToPokemonWorld: @ 81C6C2B
 	@ This is a test message!
 	@ Welcome to the world of Pokémon!
 	.string "テストよう　メッセージです！\n"
@@ -1221,7 +1221,7 @@ Text_ThisIsATestSignpostMsg: @ 81C6C4B
 	.string "テストよう　メッセージです！\n"
 	.string "かんばん　です$"
 
-Text_1C6C62: @ 81C6C62
+Text_TestCoordinateCheckEvent: @ 81C6C62
 	@ This is a test message!
 	@ This is a coordinate-check event.
 	.string "テストよう　メッセージです！\n"
