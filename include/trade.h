@@ -55,7 +55,7 @@ extern const u16 gTradePlatform_Tilemap[];
 void CB2_StartCreateTradeMenu(void);
 void CB2_LinkTrade(void);
 void CB2_InitInGameTrade(void);
-void sub_804E174(void);
+void DoInGameTradeScene(void);
 
 void LoadTradeAnimGfx(void);
 
