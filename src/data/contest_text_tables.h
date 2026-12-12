@@ -203,7 +203,7 @@ static const u8 *const sRoundResultTexts[] = {
 };
 
 const u8 gText_AnticipationSwelledForMonsAppealNext2[] = _("Anticipation swelled for\n{STR_VAR_1}'s appeal next.");
-const u8 ContestString_JudgeSatisfied[] = _("The JUDGE was very\nsatisfied.");
+const u8 gText_Contest_JudgeSatisfied[] = _("The JUDGE was very\nsatisfied.");
 const u8 gText_EmptyContestString[] = _("");
 const u8 gText_JudgesViewsOnMonHeldFirm[] = _("The JUDGE 's views on\n{STR_VAR_1} held firm.");
 const u8 gText_MonsXChangedPerceptions[] = _("{STR_VAR_1}'s {STR_VAR_3}\nchanged perceptions.");
@@ -227,7 +227,7 @@ const u8 gText_StoodOutAsMuchAsSpecialAppeals[] = _("It stood out as much as\nsp
 const u8 gText_StoodOutAsMuchAsMon[] = _("It stood out as much as\n{STR_VAR_1}.");
 const u8 gText_JammedAppealsMadeEvenLessNoticeable[] = _("Jammed appeals were made\neven less noticeable.");
 const u8 gText_EveryonesAppealsMadeSame[] = _("Everyone's appeals were\nmade the same.");
-const u8 ContestString_AppealFullWorse[] = _("Its {STR_VAR_1} is full.\nIt worsened its appeal.");
+const u8 gText_Contest_AppealFullWorse[] = _("Its {STR_VAR_1} is full.\nIt worsened its appeal.");
 
 static const u8 *const sUnusedRoundResultTexts[] = {
     gText_JudgesViewsOnMonHeldFirm,
@@ -442,9 +442,9 @@ static const u8 *const sInvalidContestMoveNames[] = {
 };
 
 // unused?
-const u8 ContestString_Rank[] = _("RANK");
+const u8 gText_Contest_Rank[] = _("RANK");
 
-const u8 ContestString_HighlightTransparent_ColorMagenta[] = _("{HIGHLIGHT TRANSPARENT}{COLOR MAGENTA} ");
+const u8 gText_Contest_HighlightTransparent_ColorMagenta[] = _("{HIGHLIGHT TRANSPARENT}{COLOR MAGENTA} ");
 
 const u8 gTest_MissedTurn[] = _("Missed turn");
 
