@@ -2556,7 +2556,7 @@ void PlayerHandleChooseAction(void)
 
     Text_InitWindow(&gWindowTemplate_Contest_MoveDescription, gText_BattleMenu, 400, 18, 35);
     Text_PrintWindowToEnd(&gWindowTemplate_Contest_MoveDescription);
-    CreateOutlineCursor(0, 0xFFFF, 12, 11679, 0);
+    CreateOutlineCursor(0, TAG_NONE, 12, RGB(31, 12, 11), 0);
 
     for (i = 0; i < 4; i++)
         ActionSelectionDestroyCursorAtDummy(i);
@@ -2574,7 +2574,7 @@ void PlayerHandleYesNoBox()
 
 void PlayerHandleChooseMove(void)
 {
-    CreateOutlineCursor(0, 0xFFFF, 12, 0x2D9F, 0);
+    CreateOutlineCursor(0, TAG_NONE, 12, RGB(31, 12, 11), 0);
     InitMoveSelectionsVarsAndStrings();
     gBattlerControllerFuncs[gActiveBattler] = HandleInputChooseMove;
 }
