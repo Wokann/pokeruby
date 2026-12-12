@@ -21,6 +21,7 @@ enum
 void ClearBGTilemapBuffers(void);
 void DoYesNoFuncWithChoice(u8 taskId, const struct YesNoFuncTable *funcTable);
 void sub_80F914C(u8, const struct YesNoFuncTable *);
+bool8 AdjustQuantityAccordingToDPadInput(u8 taskId, u16 max);
 u8 GetLRKeysPressed(void);
 u8 GetLRKeysPressedAndHeld(void);
 bool8 IsHoldingItemAllowed(u16 itemId);
