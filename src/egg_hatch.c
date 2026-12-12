@@ -784,7 +784,7 @@ static void CreateEggShardSprite(u8 x, u8 y, s16 velocityX, s16 velocityY, s16 a
 
 static void EggHatchStartTextPrinter(u8* string)
 {
-    Contest_StartTextPrinter(&gEggHatchData->window, string, gEggHatchData->tileDataStartOffset, 3, 15);
+    Text_StartPrinter(&gEggHatchData->window, string, gEggHatchData->tileDataStartOffset, 3, 15);
 }
 
 static void EggHatchPrintMessageToEnd(u8* string)

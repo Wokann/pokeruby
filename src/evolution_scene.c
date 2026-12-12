@@ -583,7 +583,7 @@ static void Task_EvolutionScene(u8 taskId)
         if (!gPaletteFade.active)
         {
             StringExpandPlaceholders(gStringVar4, gText_PkmnIsEvolving);
-            Contest_StartTextPrinter(&gWindowTemplate_Contest_MoveDescription, gStringVar4, 144, 2, 15);
+            Text_StartPrinter(&gWindowTemplate_Contest_MoveDescription, gStringVar4, 144, 2, 15);
             gTasks[taskId].tState++;
         }
         break;
@@ -671,7 +671,7 @@ static void Task_EvolutionScene(u8 taskId)
         if (IsCryFinished() && !gPaletteFade.active)
         {
             StringExpandPlaceholders(gStringVar4, gText_CongratsPkmnEvolved);
-            Contest_StartTextPrinter(&gWindowTemplate_Contest_MoveDescription, gStringVar4, 144, 2, 15);
+            Text_StartPrinter(&gWindowTemplate_Contest_MoveDescription, gStringVar4, 144, 2, 15);
             PlayBGM(MUS_EVOLVED);
             gTasks[taskId].tState++;
             SetMonData(mon, MON_DATA_SPECIES, (void*)(&gTasks[taskId].tPostEvoSpecies));
@@ -740,7 +740,7 @@ static void Task_EvolutionScene(u8 taskId)
         if (IsCryFinished())
         {
             StringExpandPlaceholders(gStringVar4, gText_PkmnStoppedEvolving);
-            Contest_StartTextPrinter(&gWindowTemplate_Contest_MoveDescription, gStringVar4, 144, 2, 15);
+            Text_StartPrinter(&gWindowTemplate_Contest_MoveDescription, gStringVar4, 144, 2, 15);
             gTasks[taskId].tEvoWasStopped = TRUE;
             gTasks[taskId].tState = EVOSTATE_TRY_LEARN_MOVE;
         }
@@ -751,7 +751,7 @@ static void Task_EvolutionScene(u8 taskId)
             BufferMoveToLearnIntoBattleTextBuff2();
             PlayFanfare(MUS_LEVEL_UP);
             BattleStringExpandPlaceholdersToDisplayedString(gBattleStringsTable[STRINGID_PKMNLEARNEDMOVE - BATTLESTRINGS_TABLE_START]);
-            Contest_StartTextPrinter(&gWindowTemplate_Contest_MoveDescription, gDisplayedStringBattle, 144, 2, 15);
+            Text_StartPrinter(&gWindowTemplate_Contest_MoveDescription, gDisplayedStringBattle, 144, 2, 15);
             gTasks[taskId].tLearnsFirstMove = 0x40; // re-used as a counter
             gTasks[taskId].tState++;
         }
@@ -768,7 +768,7 @@ static void Task_EvolutionScene(u8 taskId)
             {
                 BufferMoveToLearnIntoBattleTextBuff2();
                 BattleStringExpandPlaceholdersToDisplayedString(gBattleStringsTable[STRINGID_TRYTOLEARNMOVE1 - BATTLESTRINGS_TABLE_START]);
-                Contest_StartTextPrinter(&gWindowTemplate_Contest_MoveDescription, gDisplayedStringBattle, 144, 2, 15);
+                Text_StartPrinter(&gWindowTemplate_Contest_MoveDescription, gDisplayedStringBattle, 144, 2, 15);
                 gTasks[taskId].tLearnMoveState++;
             }
             break;
@@ -776,7 +776,7 @@ static void Task_EvolutionScene(u8 taskId)
             if (gWindowTemplate_Contest_MoveDescription.state == 0 && !IsSEPlaying())
             {
                 BattleStringExpandPlaceholdersToDisplayedString(gBattleStringsTable[STRINGID_TRYTOLEARNMOVE2 - BATTLESTRINGS_TABLE_START]);
-                Contest_StartTextPrinter(&gWindowTemplate_Contest_MoveDescription, gDisplayedStringBattle, 144, 2, 15);
+                Text_StartPrinter(&gWindowTemplate_Contest_MoveDescription, gDisplayedStringBattle, 144, 2, 15);
                 gTasks[taskId].tLearnMoveState++;
             }
             break;
@@ -786,7 +786,7 @@ static void Task_EvolutionScene(u8 taskId)
             if (!IsSEPlaying())
             {
                 BattleStringExpandPlaceholdersToDisplayedString(gBattleStringsTable[STRINGID_TRYTOLEARNMOVE3 - BATTLESTRINGS_TABLE_START]);
-                Contest_StartTextPrinter(&gWindowTemplate_Contest_MoveDescription, gDisplayedStringBattle, 144, 2, 15);
+                Text_StartPrinter(&gWindowTemplate_Contest_MoveDescription, gDisplayedStringBattle, 144, 2, 15);
                 gTasks[taskId].tLearnMoveYesState = MVSTATE_SHOW_MOVE_SELECT;
                 gTasks[taskId].tLearnMoveNoState = MVSTATE_ASK_CANCEL;
                 gTasks[taskId].tLearnMoveState++;
@@ -819,7 +819,7 @@ static void Task_EvolutionScene(u8 taskId)
             {
                 HideBattleYesNoMenu();
                 BattleStringExpandPlaceholdersToDisplayedString(gBattleStringsTable[STRINGID_EMPTYSTRING3 - BATTLESTRINGS_TABLE_START]);
-                Contest_StartTextPrinter(&gWindowTemplate_Contest_MoveDescription, gDisplayedStringBattle, 144, 2, 15);
+                Text_StartPrinter(&gWindowTemplate_Contest_MoveDescription, gDisplayedStringBattle, 144, 2, 15);
                 PlaySE(SE_SELECT);
                 if (sEvoCursorPos != 0)
                     gTasks[taskId].tLearnMoveState = gTasks[taskId].tLearnMoveNoState;
@@ -834,7 +834,7 @@ static void Task_EvolutionScene(u8 taskId)
             {
                 HideBattleYesNoMenu();
                 BattleStringExpandPlaceholdersToDisplayedString(gBattleStringsTable[STRINGID_EMPTYSTRING3 - BATTLESTRINGS_TABLE_START]);
-                Contest_StartTextPrinter(&gWindowTemplate_Contest_MoveDescription, gDisplayedStringBattle, 144, 2, 15);
+                Text_StartPrinter(&gWindowTemplate_Contest_MoveDescription, gDisplayedStringBattle, 144, 2, 15);
                 PlaySE(SE_SELECT);
                 gTasks[taskId].tLearnMoveState = gTasks[taskId].tLearnMoveNoState;
             }
@@ -860,7 +860,7 @@ static void Task_EvolutionScene(u8 taskId)
                     if (IsHMMove2(move))
                     {
                         BattleStringExpandPlaceholdersToDisplayedString(gBattleStringsTable[STRINGID_HMMOVESCANTBEFORGOTTEN - BATTLESTRINGS_TABLE_START]);
-                        Contest_StartTextPrinter(&gWindowTemplate_Contest_MoveDescription,
+                        Text_StartPrinter(&gWindowTemplate_Contest_MoveDescription,
                             gDisplayedStringBattle,
                             144,
                             2,
@@ -873,7 +873,7 @@ static void Task_EvolutionScene(u8 taskId)
                         RemoveMonPPBonus(mon, var);
                         SetMonMoveSlot(mon, gMoveToLearn, var);
                         BattleStringExpandPlaceholdersToDisplayedString(gBattleStringsTable[STRINGID_123POOF - BATTLESTRINGS_TABLE_START]);
-                        Contest_StartTextPrinter(&gWindowTemplate_Contest_MoveDescription,
+                        Text_StartPrinter(&gWindowTemplate_Contest_MoveDescription,
                             gDisplayedStringBattle,
                             144,
                             2,
@@ -887,7 +887,7 @@ static void Task_EvolutionScene(u8 taskId)
             if (gWindowTemplate_Contest_MoveDescription.state == 0 && !IsSEPlaying())
             {
                 BattleStringExpandPlaceholdersToDisplayedString(gBattleStringsTable[STRINGID_PKMNFORGOTMOVE - BATTLESTRINGS_TABLE_START]);
-                Contest_StartTextPrinter(&gWindowTemplate_Contest_MoveDescription, gDisplayedStringBattle, 144, 2, 15);
+                Text_StartPrinter(&gWindowTemplate_Contest_MoveDescription, gDisplayedStringBattle, 144, 2, 15);
                 gTasks[taskId].tLearnMoveState++;
             }
             break;
@@ -895,20 +895,20 @@ static void Task_EvolutionScene(u8 taskId)
             if (gWindowTemplate_Contest_MoveDescription.state == 0 && !IsSEPlaying())
             {
                 BattleStringExpandPlaceholdersToDisplayedString(gBattleStringsTable[STRINGID_ANDELLIPSIS - BATTLESTRINGS_TABLE_START]);
-                Contest_StartTextPrinter(&gWindowTemplate_Contest_MoveDescription, gDisplayedStringBattle, 144, 2, 15);
+                Text_StartPrinter(&gWindowTemplate_Contest_MoveDescription, gDisplayedStringBattle, 144, 2, 15);
                 gTasks[taskId].tState = EVOSTATE_LEARNED_MOVE;
             }
             break;
         case MVSTATE_ASK_CANCEL:
             BattleStringExpandPlaceholdersToDisplayedString(gBattleStringsTable[STRINGID_STOPLEARNINGMOVE - BATTLESTRINGS_TABLE_START]);
-            Contest_StartTextPrinter(&gWindowTemplate_Contest_MoveDescription, gDisplayedStringBattle, 144, 2, 15);
+            Text_StartPrinter(&gWindowTemplate_Contest_MoveDescription, gDisplayedStringBattle, 144, 2, 15);
             gTasks[taskId].tLearnMoveYesState = MVSTATE_CANCEL;
             gTasks[taskId].tLearnMoveNoState = MVSTATE_INTRO_MSG_1;
             gTasks[taskId].tLearnMoveState = MVSTATE_PRINT_YES_NO;
             break;
         case MVSTATE_CANCEL:
             BattleStringExpandPlaceholdersToDisplayedString(gBattleStringsTable[STRINGID_DIDNOTLEARNMOVE - BATTLESTRINGS_TABLE_START]);
-            Contest_StartTextPrinter(&gWindowTemplate_Contest_MoveDescription, gDisplayedStringBattle, 144, 2, 15);
+            Text_StartPrinter(&gWindowTemplate_Contest_MoveDescription, gDisplayedStringBattle, 144, 2, 15);
             gTasks[taskId].tState = EVOSTATE_TRY_LEARN_MOVE;
             break;
         case MVSTATE_RETRY_AFTER_HM:
@@ -966,7 +966,7 @@ static void Task_TradeEvolutionScene(u8 taskId)
     {
     case T_EVOSTATE_INTRO_MSG:
         StringExpandPlaceholders(gStringVar4, gText_PkmnIsEvolving);
-        Contest_StartTextPrinter(&gTradeAnim->window,
+        Text_StartPrinter(&gTradeAnim->window,
             gStringVar4,
             gTradeAnim->textWindowBaseTileNum,
             2,
@@ -1058,7 +1058,7 @@ static void Task_TradeEvolutionScene(u8 taskId)
         if (IsCryFinished() && !gPaletteFade.active)
         {
             StringExpandPlaceholders(gStringVar4, gText_CongratsPkmnEvolved);
-            Contest_StartTextPrinter(&gTradeAnim->window,
+            Text_StartPrinter(&gTradeAnim->window,
                 gStringVar4,
                 gTradeAnim->textWindowBaseTileNum,
                 2,
@@ -1096,7 +1096,7 @@ static void Task_TradeEvolutionScene(u8 taskId)
             else
             {
                 PlayBGM(MUS_EVOLUTION);
-                Contest_StartTextPrinter(&gTradeAnim->window,
+                Text_StartPrinter(&gTradeAnim->window,
                     gText_CommunicationStandby5,
                     gTradeAnim->textWindowBaseTileNum,
                     2,
@@ -1118,7 +1118,7 @@ static void Task_TradeEvolutionScene(u8 taskId)
             BufferMoveToLearnIntoBattleTextBuff2();
             PlayFanfare(MUS_LEVEL_UP);
             BattleStringExpandPlaceholdersToDisplayedString(gBattleStringsTable[STRINGID_PKMNLEARNEDMOVE - BATTLESTRINGS_TABLE_START]);
-            Contest_StartTextPrinter(&gTradeAnim->window,
+            Text_StartPrinter(&gTradeAnim->window,
                 gDisplayedStringBattle,
                 gTradeAnim->textWindowBaseTileNum,
                 2,
@@ -1139,7 +1139,7 @@ static void Task_TradeEvolutionScene(u8 taskId)
             {
                 BufferMoveToLearnIntoBattleTextBuff2();
                 BattleStringExpandPlaceholdersToDisplayedString(gBattleStringsTable[STRINGID_TRYTOLEARNMOVE1 - BATTLESTRINGS_TABLE_START]);
-                Contest_StartTextPrinter(&gTradeAnim->window,
+                Text_StartPrinter(&gTradeAnim->window,
                     gDisplayedStringBattle,
                     gTradeAnim->textWindowBaseTileNum,
                     2,
@@ -1151,7 +1151,7 @@ static void Task_TradeEvolutionScene(u8 taskId)
             if (gTradeAnim->window.state == 0 && !IsSEPlaying())
             {
                 BattleStringExpandPlaceholdersToDisplayedString(gBattleStringsTable[STRINGID_TRYTOLEARNMOVE2 - BATTLESTRINGS_TABLE_START]);
-                Contest_StartTextPrinter(&gTradeAnim->window,
+                Text_StartPrinter(&gTradeAnim->window,
                     gDisplayedStringBattle,
                     gTradeAnim->textWindowBaseTileNum,
                     2,
@@ -1165,7 +1165,7 @@ static void Task_TradeEvolutionScene(u8 taskId)
             if (!IsSEPlaying())
             {
                 BattleStringExpandPlaceholdersToDisplayedString(gBattleStringsTable[STRINGID_TRYTOLEARNMOVE3 - BATTLESTRINGS_TABLE_START]);
-                Contest_StartTextPrinter(&gTradeAnim->window,
+                Text_StartPrinter(&gTradeAnim->window,
                     gDisplayedStringBattle,
                     gTradeAnim->textWindowBaseTileNum,
                     2,
@@ -1207,7 +1207,7 @@ static void Task_TradeEvolutionScene(u8 taskId)
                 Text_EraseWindowRect(&gTradeAnim->window, 0x18, 8, 0x1D, 0xD);
                 DestroyMenuCursor();
                 BattleStringExpandPlaceholdersToDisplayedString(gBattleStringsTable[STRINGID_EMPTYSTRING3 - BATTLESTRINGS_TABLE_START]);
-                Contest_StartTextPrinter(&gTradeAnim->window,
+                Text_StartPrinter(&gTradeAnim->window,
                     gDisplayedStringBattle,
                     gTradeAnim->textWindowBaseTileNum,
                     2,
@@ -1227,7 +1227,7 @@ static void Task_TradeEvolutionScene(u8 taskId)
                 Text_EraseWindowRect(&gTradeAnim->window, 0x18, 8, 0x1D, 0xD);
                 DestroyMenuCursor();
                 BattleStringExpandPlaceholdersToDisplayedString(gBattleStringsTable[STRINGID_EMPTYSTRING3 - BATTLESTRINGS_TABLE_START]);
-                Contest_StartTextPrinter(&gTradeAnim->window,
+                Text_StartPrinter(&gTradeAnim->window,
                     gDisplayedStringBattle,
                     gTradeAnim->textWindowBaseTileNum,
                     2,
@@ -1257,7 +1257,7 @@ static void Task_TradeEvolutionScene(u8 taskId)
                     if (IsHMMove2(move))
                     {
                         BattleStringExpandPlaceholdersToDisplayedString(gBattleStringsTable[STRINGID_HMMOVESCANTBEFORGOTTEN - BATTLESTRINGS_TABLE_START]);
-                        Contest_StartTextPrinter(&gTradeAnim->window,
+                        Text_StartPrinter(&gTradeAnim->window,
                             gDisplayedStringBattle,
                             gTradeAnim->textWindowBaseTileNum,
                             2,
@@ -1270,7 +1270,7 @@ static void Task_TradeEvolutionScene(u8 taskId)
                         RemoveMonPPBonus(mon, var);
                         SetMonMoveSlot(mon, gMoveToLearn, var);
                         BattleStringExpandPlaceholdersToDisplayedString(gBattleStringsTable[STRINGID_123POOF - BATTLESTRINGS_TABLE_START]);
-                        Contest_StartTextPrinter(&gTradeAnim->window,
+                        Text_StartPrinter(&gTradeAnim->window,
                             gDisplayedStringBattle,
                             gTradeAnim->textWindowBaseTileNum,
                             2,
@@ -1284,7 +1284,7 @@ static void Task_TradeEvolutionScene(u8 taskId)
             if (gTradeAnim->window.state == 0 && !IsSEPlaying())
             {
                 BattleStringExpandPlaceholdersToDisplayedString(gBattleStringsTable[STRINGID_PKMNFORGOTMOVE - BATTLESTRINGS_TABLE_START]);
-                Contest_StartTextPrinter(&gTradeAnim->window,
+                Text_StartPrinter(&gTradeAnim->window,
                     gDisplayedStringBattle,
                     gTradeAnim->textWindowBaseTileNum,
                     2,
@@ -1296,7 +1296,7 @@ static void Task_TradeEvolutionScene(u8 taskId)
             if (gTradeAnim->window.state == 0 && !IsSEPlaying())
             {
                 BattleStringExpandPlaceholdersToDisplayedString(gBattleStringsTable[STRINGID_ANDELLIPSIS - BATTLESTRINGS_TABLE_START]);
-                Contest_StartTextPrinter(&gTradeAnim->window,
+                Text_StartPrinter(&gTradeAnim->window,
                     gDisplayedStringBattle,
                     gTradeAnim->textWindowBaseTileNum,
                     2,
@@ -1306,7 +1306,7 @@ static void Task_TradeEvolutionScene(u8 taskId)
             break;
         case T_MVSTATE_ASK_CANCEL:
             BattleStringExpandPlaceholdersToDisplayedString(gBattleStringsTable[STRINGID_STOPLEARNINGMOVE - BATTLESTRINGS_TABLE_START]);
-            Contest_StartTextPrinter(&gTradeAnim->window,
+            Text_StartPrinter(&gTradeAnim->window,
                 gDisplayedStringBattle,
                 gTradeAnim->textWindowBaseTileNum,
                 2,
@@ -1317,7 +1317,7 @@ static void Task_TradeEvolutionScene(u8 taskId)
             break;
         case T_MVSTATE_CANCEL:
             BattleStringExpandPlaceholdersToDisplayedString(gBattleStringsTable[STRINGID_DIDNOTLEARNMOVE - BATTLESTRINGS_TABLE_START]);
-            Contest_StartTextPrinter(&gTradeAnim->window,
+            Text_StartPrinter(&gTradeAnim->window,
                 gDisplayedStringBattle,
                 gTradeAnim->textWindowBaseTileNum,
                 2,

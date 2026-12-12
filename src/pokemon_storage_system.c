@@ -2351,12 +2351,12 @@ static void InitPalettesAndSprites(void)
     LoadPalette(gPSSMenu2_Pal, BG_PLTT_ID(0), PLTT_SIZE_4BPP);
     LoadPalette(gUnknown_083B6D74, BG_PLTT_ID(11), PLTT_SIZE_4BPP);
     LoadPalette(gUnknown_083B6D94, BG_PLTT_ID(12), PLTT_SIZE_4BPP);
-    LoadPalette(gUnknownPalette_81E6692 +  1, (BG_PLTT_ID(15) + 1), PLTT_SIZEOF(1));
-    LoadPalette(gUnknownPalette_81E6692 +  1, (BG_PLTT_ID(15) + 2), PLTT_SIZEOF(1));
-    LoadPalette(gUnknownPalette_81E6692 +  5, (BG_PLTT_ID(15) + 3), PLTT_SIZEOF(1));
-    LoadPalette(gUnknownPalette_81E6692 + 12, (BG_PLTT_ID(15) + 4), PLTT_SIZEOF(2));
-    LoadPalette(gUnknownPalette_81E6692 + 10, (BG_PLTT_ID(15) + 6), PLTT_SIZEOF(2));
-    LoadPalette(gUnknownPalette_81E6692 +  2, (BG_PLTT_ID(15) + 15), PLTT_SIZEOF(1));
+    LoadPalette(gSharedMenuPalette +  1, (BG_PLTT_ID(15) + 1), PLTT_SIZEOF(1));
+    LoadPalette(gSharedMenuPalette +  1, (BG_PLTT_ID(15) + 2), PLTT_SIZEOF(1));
+    LoadPalette(gSharedMenuPalette +  5, (BG_PLTT_ID(15) + 3), PLTT_SIZEOF(1));
+    LoadPalette(gSharedMenuPalette + 12, (BG_PLTT_ID(15) + 4), PLTT_SIZEOF(2));
+    LoadPalette(gSharedMenuPalette + 10, (BG_PLTT_ID(15) + 6), PLTT_SIZEOF(2));
+    LoadPalette(gSharedMenuPalette +  2, (BG_PLTT_ID(15) + 15), PLTT_SIZEOF(1));
     LoadSpritePalette(&sWaveformSpritePalette);
     CreateDisplayMonSprite();
     CreateMarkingComboSprite();

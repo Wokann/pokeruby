@@ -239,7 +239,7 @@ static const u32 sDownArrowTiles[] = INCBIN_U32("graphics/fonts/down_arrow.4bpp"
 #include "data/text/font3_widths.h"
 // clang-format on
 
-const u16 gUnknownPalette_81E6692[] = INCBIN_U16("graphics/fonts/unknown_81E6692.gbapal");
+const u16 gSharedMenuPalette[] = INCBIN_U16("graphics/interface/shared_menu.gbapal");
 const u16 gFontDefaultPalette[] = INCBIN_U16("graphics/fonts/default.gbapal");
 
 const u8 sBlankTile[TILE_SIZE_1BPP] = { 0, 0, 0, 0, 0, 0, 0, 0, };
@@ -2020,7 +2020,7 @@ void Text_SetWindowText(struct Window *win, const u8 *text)
     win->delayCounter = 0;
 }
 
-void Contest_StartTextPrinter(struct Window *win, const u8 *text, u16 tileDataStartOffset, u8 left, u8 top)
+void Text_StartPrinter(struct Window *win, const u8 *text, u16 tileDataStartOffset, u8 left, u8 top)
 {
     gMain.watchedKeysMask = A_BUTTON | B_BUTTON;
     gMain.watchedKeysPressed = FALSE;
@@ -2108,10 +2108,8 @@ static u8 PrintNextChar(struct Window *win)
         return HandleExtCtrlCode(win);
     }
 
-// TODO: see if this is in rev1+
 #if (DEBUG && ENGLISH && REVISION == 0)
-    // Code related to the Murakawa task.
-    if ((gUnknown_Debug_03004BD0) && (!gUnknown_Debug_Murakawa2))
+    if (gDebugTextModeDisplayEnabled && !gDebugTextModeDisplaySuspended)
         c = win->textMode + CHAR_0;
 #endif
     sPrintGlyphFuncs[win->textMode](win, c);

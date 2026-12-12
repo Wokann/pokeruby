@@ -903,7 +903,7 @@ bool8 LoadConditionGraphScreenStep(void)
         break;
     case 11:
         LoadPalette(gConditionGraphData_Pal, BG_PLTT_ID(3), PLTT_SIZE_4BPP);
-        LoadPalette(gUnknownPalette_81E6692, BG_PLTT_ID(11), PLTT_SIZE_4BPP);
+        LoadPalette(gSharedMenuPalette, BG_PLTT_ID(11), PLTT_SIZE_4BPP);
         LoadPalette(&gPokenavCondition_Pal[1], BG_PLTT_ID(11) + 1, PLTT_SIZEOF(1));
         LoadPalette(&gPokenavCondition_Pal[8], BG_PLTT_ID(11) + 5, PLTT_SIZEOF(1));
         LoadPalette(&gPokenavCondition_Pal[15], BG_PLTT_ID(11) + 15, PLTT_SIZEOF(1));
@@ -1010,7 +1010,7 @@ bool8 LoadPokenavListScreenStep(void)
         {
             LoadPalette(gConditionSearchResultFramePal, BG_PLTT_ID(3), PLTT_SIZE_4BPP);
             gPlttBufferUnfaded[0] = gConditionSearchResultFramePal[5];
-            LoadPalette(gUnknownPalette_81E6692, BG_PLTT_ID(11), PLTT_SIZE_4BPP);
+            LoadPalette(gSharedMenuPalette, BG_PLTT_ID(11), PLTT_SIZE_4BPP);
             LoadPalette(&gPokenavListBackground_Pal[1], BG_PLTT_ID(11) + 1, PLTT_SIZEOF(1));
             LoadPalette(&gPokenavListBackground_Pal[8], BG_PLTT_ID(11) + 5, PLTT_SIZEOF(1));
             LoadPalette(&gConditionSearchResultFramePal[5], BG_PLTT_ID(11) + 15, PLTT_SIZEOF(1));
@@ -1019,7 +1019,7 @@ bool8 LoadPokenavListScreenStep(void)
         {
             LoadPalette(gMonRibbonListFramePal, BG_PLTT_ID(3), PLTT_SIZE_4BPP);
             gPlttBufferUnfaded[0] = gMonRibbonListFramePal[5];
-            LoadPalette(gUnknownPalette_81E6692, BG_PLTT_ID(11), PLTT_SIZE_4BPP);
+            LoadPalette(gSharedMenuPalette, BG_PLTT_ID(11), PLTT_SIZE_4BPP);
             LoadPalette(&gPokenavListBackground_Pal[1], BG_PLTT_ID(11) + 1, PLTT_SIZEOF(1));
             LoadPalette(&gPokenavListBackground_Pal[8], BG_PLTT_ID(11) + 5, PLTT_SIZEOF(1));
             LoadPalette(&gMonRibbonListFramePal[5], BG_PLTT_ID(11) + 15, PLTT_SIZEOF(1));
@@ -1528,7 +1528,7 @@ bool8 LoadRibbonsSummaryScreenStep(void)
         LoadPalette(gPokenavRibbonsSummaryBg_Pal, BG_PLTT_ID(2), PLTT_SIZE_4BPP);
         LoadPalette(gPokenavRibbonsSummary_Pal, BG_PLTT_ID(15), PLTT_SIZE_4BPP);
         LoadPalette(gRibbonIconPalettes[0], BG_PLTT_ID(3), 5 * PLTT_SIZE_4BPP);
-        LoadPalette(gUnknownPalette_81E6692, BG_PLTT_ID(11), PLTT_SIZE_4BPP);
+        LoadPalette(gSharedMenuPalette, BG_PLTT_ID(11), PLTT_SIZE_4BPP);
         LoadPalette(gPokenavRibbonsSummary_Pal + 0xF, BG_PLTT_ID(11) + 15, PLTT_SIZEOF(1));
         break;
     case 13:
@@ -1758,7 +1758,7 @@ bool8 LoadUsePokeblockMenuGfx(void)
         break;
     case 7:
         LoadPalette(gConditionGraphData_Pal, BG_PLTT_ID(3), PLTT_SIZE_4BPP);
-        LoadPalette(gUnknownPalette_81E6692, BG_PLTT_ID(11), PLTT_SIZE_4BPP);
+        LoadPalette(gSharedMenuPalette, BG_PLTT_ID(11), PLTT_SIZE_4BPP);
         LoadPalette(&gPokenavCondition_Pal[1], BG_PLTT_ID(11) + 1, PLTT_SIZEOF(1));
         LoadPalette(&gPokenavCondition_Pal[8], BG_PLTT_ID(11) + 5, PLTT_SIZEOF(1));
         LoadPalette(&gPokenavCondition_Pal[15], BG_PLTT_ID(11) + 15, PLTT_SIZEOF(1));

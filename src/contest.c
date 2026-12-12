@@ -1351,7 +1351,7 @@ static void Task_DisplayAppealNumberText(u8 taskId)
     ReplaceContestDigitPlaceholder(gDisplayedStringBattle, eContest.appealNumber + 1);
     ContestClearGeneralTextWindow();
     StringExpandPlaceholders(gStringVar4, gDisplayedStringBattle);
-    Contest_StartTextPrinter(&gMenuWindow, gStringVar4, 776, 1, 15);
+    Text_StartPrinter(&gMenuWindow, gStringVar4, 776, 1, 15);
     gTasks[taskId].func = Task_WaitForAppealNumberText;
 }
 
@@ -1880,7 +1880,7 @@ static void Task_DoAppeals(u8 taskId)
                 StringCopy(gStringVar2,
                     sInvalidContestMoveNames[eContestantStatus[contestant].moveCategory]);
             StringExpandPlaceholders(gStringVar4, gText_MonAppealedWithMove);
-            Contest_StartTextPrinter(&gMenuWindow, gStringVar4, 776, 1, 15);
+            Text_StartPrinter(&gMenuWindow, gStringVar4, 776, 1, 15);
             gTasks[taskId].tState = APPEALSTATE_WAIT_USED_MOVE_MSG;
         }
         return;
@@ -2140,7 +2140,7 @@ static void Task_DoAppeals(u8 taskId)
                 ContestClearGeneralTextWindow();
                 StringCopy(gStringVar1, gContestMons[contestant].nickname);
                 StringExpandPlaceholders(gStringVar4, gText_MonCantAppealNextTurn);
-                Contest_StartTextPrinter(&gMenuWindow, gStringVar4, 776, 1, 15);
+                Text_StartPrinter(&gMenuWindow, gStringVar4, 776, 1, 15);
             }
             gTasks[taskId].tState = APPEALSTATE_WAIT_SKIP_NEXT_TURN_MSG;
         }
@@ -2160,11 +2160,11 @@ static void Task_DoAppeals(u8 taskId)
         {
             ContestClearGeneralTextWindow();
             if (r4 == 1)
-                Contest_StartTextPrinter(&gMenuWindow, gText_AppealComboWentOverWell, 776, 1, 15);
+                Text_StartPrinter(&gMenuWindow, gText_AppealComboWentOverWell, 776, 1, 15);
             else if (r4 == 2)
-                Contest_StartTextPrinter(&gMenuWindow, gText_AppealComboWentOverVeryWell, 776, 1, 15);
+                Text_StartPrinter(&gMenuWindow, gText_AppealComboWentOverVeryWell, 776, 1, 15);
             else
-                Contest_StartTextPrinter(&gMenuWindow, gText_AppealComboWentOverExcellently, 776, 1, 15);
+                Text_StartPrinter(&gMenuWindow, gText_AppealComboWentOverExcellently, 776, 1, 15);
             DoJudgeSpeechBubble(JUDGE_SYMBOL_TWO_EXCLAMATIONS);
             gTasks[taskId].tCounter = 0;
             gTasks[taskId].tState = APPEALSTATE_WAIT_JUDGE_COMBO;
@@ -2174,7 +2174,7 @@ static void Task_DoAppeals(u8 taskId)
             ContestClearGeneralTextWindow();
             StringCopy(gStringVar1, gContestMons[contestant].nickname);
             StringExpandPlaceholders(gStringVar4, gText_JudgeLookedAtMonExpectantly);
-            Contest_StartTextPrinter(&gMenuWindow, gStringVar4, 776, 1, 15);
+            Text_StartPrinter(&gMenuWindow, gStringVar4, 776, 1, 15);
             DoJudgeSpeechBubble(JUDGE_SYMBOL_ONE_EXCLAMATION);
             gTasks[taskId].tCounter = 0;
             gTasks[taskId].tState = APPEALSTATE_WAIT_JUDGE_COMBO;
@@ -2216,7 +2216,7 @@ static void Task_DoAppeals(u8 taskId)
             ContestClearGeneralTextWindow();
             StringCopy(gStringVar1, gContestMons[contestant].nickname);
             StringExpandPlaceholders(gStringVar4, gText_RepeatedAppeal);
-            Contest_StartTextPrinter(&gMenuWindow, gStringVar4, 776, 1, 15);
+            Text_StartPrinter(&gMenuWindow, gStringVar4, 776, 1, 15);
             gTasks[taskId].tCounter = 0;
             DoJudgeSpeechBubble(JUDGE_SYMBOL_SWIRL);
             gTasks[taskId].tState = APPEALSTATE_WAIT_JUDGE_REPEATED_MOVE;
@@ -2288,7 +2288,7 @@ static void Task_DoAppeals(u8 taskId)
                     StringExpandPlaceholders(gStringVar4, gText_MonsXWentOverGreat);
                 else
                     StringExpandPlaceholders(gStringVar4, gText_MonsXGotTheCrowdGoing);
-                Contest_StartTextPrinter(&gMenuWindow, gStringVar4, 776, 1, 15);
+                Text_StartPrinter(&gMenuWindow, gStringVar4, 776, 1, 15);
                 gTasks[taskId].tCounter = 0;
                 gTasks[taskId].data[11] = 0;
                 if (r4 < 0)
@@ -2400,7 +2400,7 @@ static void Task_DoAppeals(u8 taskId)
         StringCopy(gStringVar1, gContestMons[contestant].nickname);
         StringCopy(gStringVar2, gMoveNames[eContestantStatus[contestant].currMove]);
         StringExpandPlaceholders(gStringVar4, gText_CrowdContinuesToWatchMon);
-        Contest_StartTextPrinter(&gMenuWindow, gStringVar4, 776, 1, 15);
+        Text_StartPrinter(&gMenuWindow, gStringVar4, 776, 1, 15);
         gTasks[taskId].tState = APPEALSTATE_PRINT_MON_MOVE_IGNORED_MSG;
         return;
     case APPEALSTATE_PRINT_MON_MOVE_IGNORED_MSG:
@@ -2408,7 +2408,7 @@ static void Task_DoAppeals(u8 taskId)
         {
             ContestClearGeneralTextWindow();
             StringExpandPlaceholders(gStringVar4, gText_MonsMoveIsIgnored);
-            Contest_StartTextPrinter(&gMenuWindow, gStringVar4, 776, 1, 15);
+            Text_StartPrinter(&gMenuWindow, gStringVar4, 776, 1, 15);
             gTasks[taskId].tState = APPEALSTATE_WAIT_MON_MOVE_IGNORED_MSG;
         }
         return;
@@ -2426,7 +2426,7 @@ static void Task_DoAppeals(u8 taskId)
         StringCopy(gStringVar1, gContestMons[contestant].nickname);
         StringCopy(gStringVar2, gMoveNames[eContestantStatus[contestant].currMove]);
         StringExpandPlaceholders(gStringVar4, gText_MonWasTooNervousToMove);
-        Contest_StartTextPrinter(&gMenuWindow, gStringVar4, 776, 1, 15);
+        Text_StartPrinter(&gMenuWindow, gStringVar4, 776, 1, 15);
         gTasks[taskId].tState = APPEALSTATE_WAIT_TOO_NERVOUS_MSG;
         return;
     case APPEALSTATE_WAIT_TOO_NERVOUS_MSG:
@@ -2472,7 +2472,7 @@ static void Task_DoAppeals(u8 taskId)
         ContestClearGeneralTextWindow();
         StringCopy(gStringVar1, gContestMons[contestant].nickname);
         StringExpandPlaceholders(gStringVar4, gText_MonWasWatchingOthers);
-        Contest_StartTextPrinter(&gMenuWindow, gStringVar4, 776, 1, 15);
+        Text_StartPrinter(&gMenuWindow, gStringVar4, 776, 1, 15);
         gTasks[taskId].tState = APPEALSTATE_WAIT_SKIP_TURN_MSG;
         return;
     case APPEALSTATE_WAIT_SKIP_TURN_MSG:
@@ -2648,7 +2648,7 @@ static void Task_PrintRoundResultText(u8 taskId)
     ContestClearGeneralTextWindow();
     StringCopy(gStringVar1, gContestMons[gContestPlayerMonIndex].nickname);
     StringExpandPlaceholders(gStringVar4, gContestStandOutStrings[attention]);
-    Contest_StartTextPrinter(&gMenuWindow, gStringVar4, 776, 1, 15);
+    Text_StartPrinter(&gMenuWindow, gStringVar4, 776, 1, 15);
     gTasks[taskId].func = Task_WaitPrintRoundResultText;
 }
 
@@ -2727,7 +2727,7 @@ static void Task_EndAppeals(u8 taskId)
     BravoTrainerPokemonProfile_BeforeInterview1(eContestantStatus[gContestPlayerMonIndex].prevMove);
     gContestRngValue = gRngValue;
     StringExpandPlaceholders(gStringVar4, gText_AllOutOfAppealTime);
-    Contest_StartTextPrinter(&gMenuWindow, gStringVar4, 776, 1, 15);
+    Text_StartPrinter(&gMenuWindow, gStringVar4, 776, 1, 15);
     gTasks[taskId].data[2] = 0;
     gTasks[taskId].func = Task_WaitForOutOfTimeMsg;
 }
@@ -5468,7 +5468,7 @@ void PrintAppealMoveResultText(u8 contestant, u8 stringId)
         StringCopy(gStringVar3, gText_Contest_Fear);
     StringExpandPlaceholders(gStringVar4, sAppealResultTexts[stringId]);
     ContestClearGeneralTextWindow();
-    Contest_StartTextPrinter(&gMenuWindow, gStringVar4, 776, 1, 15);
+    Text_StartPrinter(&gMenuWindow, gStringVar4, 776, 1, 15);
 }
 
 void MakeContestantNervous(u8 p)
