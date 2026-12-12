@@ -75,8 +75,6 @@ static EWRAM_DATA const u8 *sTopMenuOptionOrder = NULL;
 
 static u8 sTopMenuNumOptions;
 
-extern u8 gPokemonItemUseType;
-
 // event scripts
 extern u8 LittlerootTown_BrendansHouse_2F_EventScript_TurnOffPlayerPC[];
 extern u8 LittlerootTown_MaysHouse_2F_EventScript_TurnOffPlayerPC[];

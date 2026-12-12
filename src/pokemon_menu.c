@@ -53,9 +53,6 @@ struct PokeMenuFieldMoveFunc
     u8 msgId;
 };
 
-extern u8 gPokemonItemUseType;
-extern TaskFunc gSavedTaskFuncForLinkRecvQueueSpace;
-
 static void CB2_ReturnToPartyMenuFromWritingMail(void);
 void CB2_BagMenuFromParty(void);
 

@@ -36,6 +36,7 @@ struct PocketScrollState
 
 extern struct PocketScrollState gBagPocketScrollStates[];
 extern struct ItemSlot *gCurrentBagPocketItemSlots;
+extern u8 gPokemonItemUseType;
 extern u16 gSpecialVar_ItemId;
 
 void RefreshCurrentBagItemSlot(void);

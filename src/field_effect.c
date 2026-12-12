@@ -17,6 +17,7 @@
 #include "metatile_behavior.h"
 #include "overworld.h"
 #include "palette.h"
+#include "pokemon_menu.h"
 #include "pokemon_storage_system.h"
 #include "script.h"
 #include "sound.h"

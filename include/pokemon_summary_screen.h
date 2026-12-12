@@ -5,6 +5,7 @@
 #include "task.h"
 
 extern u8 gLastViewedMonIndex;
+extern TaskFunc gSavedTaskFuncForLinkRecvQueueSpace;
 
 extern const u8 *const gMoveDescriptionPointers[];
 extern const u8 *const gNatureNamePointers[];
