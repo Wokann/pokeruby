@@ -53,20 +53,6 @@ struct WatanabeDebugMenuItem {
     } data;
 };
 
-struct WatanabeDebugSecretBaseHeader {
-    u8 fill0;
-    u8 unk1_0:4;
-    u8 gender:1;
-    u8 unk1_5:3;
-    u8 trainerNameChar0;
-    u8 trainerNameChar1;
-    u8 fill4[5];
-    u8 trainerIdByte0;
-    u8 trainerIdByte1;
-    u8 trainerIdByte2;
-    u8 trainerIdByte3;
-};
-
 struct WatanabePokemonCreatorState {
     struct Pokemon pokemon;
     u32 values[0x40];
@@ -92,7 +78,6 @@ struct WatanabeGraphicsBrowserState {
     u16 savedPalette[PLTT_SIZE_4BPP / sizeof(u16)];
 };
 
-#define eWatanabeSecretBaseHeader (*(struct WatanabeDebugSecretBaseHeader *)(gSharedMem + 0x17000))
 #define eWatanabePokemonCreatorState (*(struct WatanabePokemonCreatorState *)(gSharedMem + 0x18000))
 #define eWatanabeGraphicsBrowserState (*(struct WatanabeGraphicsBrowserState *)(gSharedMem + 0x18000))
 
@@ -120,10 +105,10 @@ void Task_WatanabeDebugHandleBattleModeInput(u8 taskId);
 void Task_WatanabeDebugShowTrainerAICursor(u8 taskId);
 void Task_WatanabeDebugHandleTrainerAIInput(u8 taskId);
 void WatanabeDebug_DrawTrainerAIOptions(u8);
-void Task_WatanabeDebugInitBattleTerrainMenu(u8 taskId);
-void Task_WatanabeDebugShowBattleTerrainCursor(u8 taskId);
-void Task_WatanabeDebugHandleBattleTerrainInput(u8 taskId);
-void WatanabeDebug_DrawBattleTerrainOptions(u8);
+void Task_WatanabeDebugInitBattleEnvironmentMenu(u8 taskId);
+void Task_WatanabeDebugShowBattleEnvironmentCursor(u8 taskId);
+void Task_WatanabeDebugHandleBattleEnvironmentInput(u8 taskId);
+void WatanabeDebug_DrawBattleEnvironmentOptions(u8);
 void Task_WatanabeDebugInitGenderMenu(u8 taskId);
 void Task_WatanabeDebugShowGenderCursor(u8 taskId);
 void Task_WatanabeDebugHandleGenderInput(u8 taskId);
@@ -993,11 +978,11 @@ void WatanabeDebug_RecalculateAndHealParty(bool8 isEnemyParty)
 #define WATANABE_BATTLE_START_ON_ENEMY_PARTY 0
 #define WATANABE_BATTLE_PLAYER_PARTY_SELECTION 1
 #define WATANABE_BATTLE_ENEMY_PARTY_SELECTION 2
-#define WATANABE_BATTLE_BATTLE_MODE_SELECTION 3
+#define WATANABE_BATTLE_MODE_SELECTION 3
 #define WATANABE_BATTLE_TRAINER_AI_MENU_OFFSET 4
 #define WATANABE_BATTLE_TRAINER_AI_MENU_CURSOR 5
-#define WATANABE_BATTLE_BATTLE_TERRAIN_MENU_OFFSET 6
-#define WATANABE_BATTLE_BATTLE_TERRAIN_MENU_CURSOR 7
+#define WATANABE_BATTLE_ENVIRONMENT_MENU_OFFSET 6
+#define WATANABE_BATTLE_ENVIRONMENT_MENU_CURSOR 7
 #define WATANABE_BATTLE_PLAYER_GENDER_SELECTION 8
 #define WATANABE_BATTLE_REQUIRED_MONS_PER_SIDE 12
 #define WATANABE_BATTLE_SAVED_PLAYER_GENDER 13
@@ -1008,11 +993,11 @@ void InitBattleForDebug(void)
     gWatanabeBattleDebugState[WATANABE_BATTLE_START_ON_ENEMY_PARTY] = 0;
     gWatanabeBattleDebugState[WATANABE_BATTLE_PLAYER_PARTY_SELECTION] = 0;
     gWatanabeBattleDebugState[WATANABE_BATTLE_ENEMY_PARTY_SELECTION] = 0;
-    gWatanabeBattleDebugState[WATANABE_BATTLE_BATTLE_MODE_SELECTION] = 0;
+    gWatanabeBattleDebugState[WATANABE_BATTLE_MODE_SELECTION] = 0;
     gWatanabeBattleDebugState[WATANABE_BATTLE_TRAINER_AI_MENU_OFFSET] = 0;
     gWatanabeBattleDebugState[WATANABE_BATTLE_TRAINER_AI_MENU_CURSOR] = 0;
-    gWatanabeBattleDebugState[WATANABE_BATTLE_BATTLE_TERRAIN_MENU_OFFSET] = 0;
-    gWatanabeBattleDebugState[WATANABE_BATTLE_BATTLE_TERRAIN_MENU_CURSOR] = 0;
+    gWatanabeBattleDebugState[WATANABE_BATTLE_ENVIRONMENT_MENU_OFFSET] = 0;
+    gWatanabeBattleDebugState[WATANABE_BATTLE_ENVIRONMENT_MENU_CURSOR] = 0;
     gWatanabeBattleDebugState[WATANABE_BATTLE_PLAYER_GENDER_SELECTION] = MALE;
     gWatanabeBattleDebugState[WATANABE_BATTLE_REQUIRED_MONS_PER_SIDE] = 0;
     gWatanabeDebugTrainerAISelectionFlags = 0;
@@ -1072,26 +1057,26 @@ const struct WatanabeDebugMenuItem gWatanabeTrainerAIModeItems[] = {
 	{gText_WatanabeTrainerAIType10, {.trainerAiMask = 0x200}}
 };
 
-const u8 gText_WatanabeBattleTerrainGrass[] = DTR("くさ", "GRASS");
-const u8 gText_WatanabeBattleTerrainTallGrass[] = DTR("ながい　くさ", "TALL GRASS");
-const u8 gText_WatanabeBattleTerrainSand[] = DTR("すな", "SAND");
-const u8 gText_WatanabeBattleTerrainWater[] = DTR("みず", "WATER");
-const u8 gText_WatanabeBattleTerrainSea[] = DTR("うみ", "SEA");
-const u8 gText_WatanabeBattleTerrainPond[] = DTR("いけ", "POND");
-const u8 gText_WatanabeBattleTerrainRocky[] = DTR("いわ", "ROCKY");
-const u8 gText_WatanabeBattleTerrainCave[] = DTR("どうくつ", "CAVE");
-const u8 gText_WatanabeBattleTerrainOther[] = DTR("そのた", "OTHER");
+const u8 gText_WatanabeBattleEnvironmentGrass[] = DTR("くさ", "GRASS");
+const u8 gText_WatanabeBattleEnvironmentTallGrass[] = DTR("ながい　くさ", "TALL GRASS");
+const u8 gText_WatanabeBattleEnvironmentSand[] = DTR("すな", "SAND");
+const u8 gText_WatanabeBattleEnvironmentWater[] = DTR("みず", "WATER");
+const u8 gText_WatanabeBattleEnvironmentSea[] = DTR("うみ", "SEA");
+const u8 gText_WatanabeBattleEnvironmentPond[] = DTR("いけ", "POND");
+const u8 gText_WatanabeBattleEnvironmentRocky[] = DTR("いわ", "ROCKY");
+const u8 gText_WatanabeBattleEnvironmentCave[] = DTR("どうくつ", "CAVE");
+const u8 gText_WatanabeBattleEnvironmentOther[] = DTR("そのた", "OTHER");
 
-const struct WatanabeDebugMenuItem gWatanabeBattleTerrainItems[] = {
-	{gText_WatanabeBattleTerrainGrass, {.byteValue = BATTLE_ENVIRONMENT_GRASS}},
-	{gText_WatanabeBattleTerrainTallGrass, {.byteValue = BATTLE_ENVIRONMENT_LONG_GRASS}},
-	{gText_WatanabeBattleTerrainSand, {.byteValue = BATTLE_ENVIRONMENT_SAND}},
-	{gText_WatanabeBattleTerrainWater, {.byteValue = BATTLE_ENVIRONMENT_UNDERWATER}},
-	{gText_WatanabeBattleTerrainSea, {.byteValue = BATTLE_ENVIRONMENT_WATER}},
-	{gText_WatanabeBattleTerrainPond, {.byteValue = BATTLE_ENVIRONMENT_POND}},
-	{gText_WatanabeBattleTerrainRocky, {.byteValue = BATTLE_ENVIRONMENT_MOUNTAIN}},
-	{gText_WatanabeBattleTerrainCave, {.byteValue = BATTLE_ENVIRONMENT_CAVE}},
-	{gText_WatanabeBattleTerrainOther, {.byteValue = BATTLE_ENVIRONMENT_BUILDING}}
+const struct WatanabeDebugMenuItem gWatanabeBattleEnvironmentItems[] = {
+	{gText_WatanabeBattleEnvironmentGrass, {.byteValue = BATTLE_ENVIRONMENT_GRASS}},
+	{gText_WatanabeBattleEnvironmentTallGrass, {.byteValue = BATTLE_ENVIRONMENT_LONG_GRASS}},
+	{gText_WatanabeBattleEnvironmentSand, {.byteValue = BATTLE_ENVIRONMENT_SAND}},
+	{gText_WatanabeBattleEnvironmentWater, {.byteValue = BATTLE_ENVIRONMENT_UNDERWATER}},
+	{gText_WatanabeBattleEnvironmentSea, {.byteValue = BATTLE_ENVIRONMENT_WATER}},
+	{gText_WatanabeBattleEnvironmentPond, {.byteValue = BATTLE_ENVIRONMENT_POND}},
+	{gText_WatanabeBattleEnvironmentRocky, {.byteValue = BATTLE_ENVIRONMENT_MOUNTAIN}},
+	{gText_WatanabeBattleEnvironmentCave, {.byteValue = BATTLE_ENVIRONMENT_CAVE}},
+	{gText_WatanabeBattleEnvironmentOther, {.byteValue = BATTLE_ENVIRONMENT_BUILDING}}
 };
 
 void WatanabeDebug_ReturnFromPlayerPartyEditor(void)
@@ -1179,7 +1164,7 @@ void Task_WatanabeDebugHandlePlayerPartyInput(u8 taskId)
             PlaySE(SE_SELECT);
             CalculatePlayerPartyCount();
             CalculateEnemyPartyCount();
-            gTasks[taskId].func = Task_WatanabeDebugInitBattleTerrainMenu;
+            gTasks[taskId].func = Task_WatanabeDebugInitBattleEnvironmentMenu;
         }
     }
     else if (JOY_NEW(R_BUTTON | DPAD_RIGHT))
@@ -1226,7 +1211,7 @@ void Task_WatanabeDebugHandleEnemyPartyInput(u8 taskId)
             PlaySE(SE_SELECT);
             CalculatePlayerPartyCount();
             CalculateEnemyPartyCount();
-            gTasks[taskId].func = Task_WatanabeDebugInitBattleTerrainMenu;
+            gTasks[taskId].func = Task_WatanabeDebugInitBattleEnvironmentMenu;
         }
     }
     else if (JOY_NEW(L_BUTTON | DPAD_LEFT))
@@ -1312,7 +1297,7 @@ void Task_WatanabeDebugInitBattleModeMenu(u8 taskId)
 
 void Task_WatanabeDebugShowBattleModeCursor(u8 taskId)
 {
-    WatanabeDebug_DrawCursor(2 * gWatanabeBattleDebugState[WATANABE_BATTLE_BATTLE_MODE_SELECTION] + 3, 1, 1, 14, 1);
+    WatanabeDebug_DrawCursor(2 * gWatanabeBattleDebugState[WATANABE_BATTLE_MODE_SELECTION] + 3, 1, 1, 14, 1);
     REG_WIN1H = WIN_RANGE(1, 119);
     REG_WIN1V = WIN_RANGE(1, 127);
     gTasks[taskId].func = Task_WatanabeDebugHandleBattleModeInput;
@@ -1334,10 +1319,10 @@ void Task_WatanabeDebugHandleBattleModeInput(u8 taskId)
     else if (JOY_NEW(START_BUTTON) || JOY_NEW(A_BUTTON))
     {
         PlaySE(SE_SELECT);
-        gBattleTypeFlags = gWatanabeBattleModeItems[gWatanabeBattleDebugState[WATANABE_BATTLE_BATTLE_MODE_SELECTION]].data.battleModeValues[0];
+        gBattleTypeFlags = gWatanabeBattleModeItems[gWatanabeBattleDebugState[WATANABE_BATTLE_MODE_SELECTION]].data.battleModeValues[0];
         gDebugBattleFlags = BATTLE_DEBUG_USE_EDITOR_SETUP;
-        gWatanabeBattleDebugState[WATANABE_BATTLE_REQUIRED_MONS_PER_SIDE] = gWatanabeBattleModeItems[gWatanabeBattleDebugState[WATANABE_BATTLE_BATTLE_MODE_SELECTION]].data.battleModeValues[1];
-        if (gWatanabeBattleDebugState[WATANABE_BATTLE_BATTLE_MODE_SELECTION] == 1 || gWatanabeBattleDebugState[WATANABE_BATTLE_BATTLE_MODE_SELECTION] == 2)
+        gWatanabeBattleDebugState[WATANABE_BATTLE_REQUIRED_MONS_PER_SIDE] = gWatanabeBattleModeItems[gWatanabeBattleDebugState[WATANABE_BATTLE_MODE_SELECTION]].data.battleModeValues[1];
+        if (gWatanabeBattleDebugState[WATANABE_BATTLE_MODE_SELECTION] == 1 || gWatanabeBattleDebugState[WATANABE_BATTLE_MODE_SELECTION] == 2)
         {
             WatanabeDebug_DrawCursor(0, 1, 1, 14, 0);
             gTasks[taskId].func = Task_WatanabeDebugShowTrainerAICursor;
@@ -1347,14 +1332,14 @@ void Task_WatanabeDebugHandleBattleModeInput(u8 taskId)
             gTasks[taskId].func = Task_WatanabeDebugInitGenderMenu;
         }
     }
-    else if (JOY_REPEAT(DPAD_UP) && gWatanabeBattleDebugState[WATANABE_BATTLE_BATTLE_MODE_SELECTION] > 0)
+    else if (JOY_REPEAT(DPAD_UP) && gWatanabeBattleDebugState[WATANABE_BATTLE_MODE_SELECTION] > 0)
     {
-        gWatanabeBattleDebugState[WATANABE_BATTLE_BATTLE_MODE_SELECTION]--;
+        gWatanabeBattleDebugState[WATANABE_BATTLE_MODE_SELECTION]--;
         gTasks[taskId].func = Task_WatanabeDebugShowBattleModeCursor;
     }
-    else if (JOY_REPEAT(DPAD_DOWN) && gWatanabeBattleDebugState[WATANABE_BATTLE_BATTLE_MODE_SELECTION] < 2)
+    else if (JOY_REPEAT(DPAD_DOWN) && gWatanabeBattleDebugState[WATANABE_BATTLE_MODE_SELECTION] < 2)
     {
-        gWatanabeBattleDebugState[WATANABE_BATTLE_BATTLE_MODE_SELECTION]++;
+        gWatanabeBattleDebugState[WATANABE_BATTLE_MODE_SELECTION]++;
         gTasks[taskId].func = Task_WatanabeDebugShowBattleModeCursor;
     }
 }
@@ -1390,13 +1375,13 @@ void Task_WatanabeDebugHandleTrainerAIInput(u8 taskId)
     {
         PlaySE(SE_SELECT);
         gTrainerBattleOpponent_A = TRAINER_SECRET_BASE;
-        eWatanabeSecretBaseHeader.gender = 0;
-        eWatanabeSecretBaseHeader.trainerNameChar0 = 0xAC;
-        eWatanabeSecretBaseHeader.trainerNameChar1 = 0xFF;
-        eWatanabeSecretBaseHeader.trainerIdByte0 = 0;
-        eWatanabeSecretBaseHeader.trainerIdByte1 = 0;
-        eWatanabeSecretBaseHeader.trainerIdByte2 = 0;
-        eWatanabeSecretBaseHeader.trainerIdByte3 = 0;
+        eSecretBaseRecord->gender = MALE;
+        eSecretBaseRecord->trainerName[0] = CHAR_QUESTION_MARK;
+        eSecretBaseRecord->trainerName[1] = EOS;
+        eSecretBaseRecord->trainerId[0] = 0;
+        eSecretBaseRecord->trainerId[1] = 0;
+        eSecretBaseRecord->trainerId[2] = 0;
+        eSecretBaseRecord->trainerId[3] = 0;
         gTasks[taskId].func = Task_WatanabeDebugInitGenderMenu;
     }
     else if (JOY_REPEAT(DPAD_UP))
@@ -1453,35 +1438,35 @@ void WatanabeDebug_DrawTrainerAIOptions(u8 menuOffset)
     }
 }
 
-void Task_WatanabeDebugInitBattleTerrainMenu(u8 taskId)
+void Task_WatanabeDebugInitBattleEnvironmentMenu(u8 taskId)
 {
     u8 instructions[] = DTR("たいせんモードを　えらんでね", "Choose a battle mode");
     u8 beginText[] = DTR("{COLOR RED}START:かいし", "{COLOR RED}START: BEGIN");
-    u8 battleTerrainLabel[] = DTR("{COLOR RED}バトルちけい　せんたく", "{COLOR RED}Battle terrain:");
+    u8 battleEnvironmentLabel[] = DTR("{COLOR RED}バトルちけい　せんたく", "{COLOR RED}Battle terrain:");
 
     Menu_DrawStdWindowFrame(0, 16, 29, 19);
     Menu_PrintText(instructions, 1, 17);
     Menu_PrintText(beginText, 20, 17);
 
     Menu_DrawStdWindowFrame(0, 0, 14, 15);
-    Menu_PrintText(battleTerrainLabel, 2, 1);
-    WatanabeDebug_DrawBattleTerrainOptions(gWatanabeBattleDebugState[WATANABE_BATTLE_BATTLE_TERRAIN_MENU_OFFSET]);
+    Menu_PrintText(battleEnvironmentLabel, 2, 1);
+    WatanabeDebug_DrawBattleEnvironmentOptions(gWatanabeBattleDebugState[WATANABE_BATTLE_ENVIRONMENT_MENU_OFFSET]);
 
     Menu_DrawStdWindowFrame(15, 0, 29,15);
-    gTasks[taskId].func = Task_WatanabeDebugShowBattleTerrainCursor;
+    gTasks[taskId].func = Task_WatanabeDebugShowBattleEnvironmentCursor;
 }
 
-void Task_WatanabeDebugShowBattleTerrainCursor(u8 taskId)
+void Task_WatanabeDebugShowBattleEnvironmentCursor(u8 taskId)
 {
-    WatanabeDebug_DrawCursor(2 * gWatanabeBattleDebugState[WATANABE_BATTLE_BATTLE_TERRAIN_MENU_CURSOR] + 3, 1, 1, 14, 1);
+    WatanabeDebug_DrawCursor(2 * gWatanabeBattleDebugState[WATANABE_BATTLE_ENVIRONMENT_MENU_CURSOR] + 3, 1, 1, 14, 1);
     REG_WIN1H = WIN_RANGE(1, 119);
     REG_WIN1V = WIN_RANGE(1, 127);
-    gTasks[taskId].func = Task_WatanabeDebugHandleBattleTerrainInput;
+    gTasks[taskId].func = Task_WatanabeDebugHandleBattleEnvironmentInput;
 }
 
-void Task_WatanabeDebugHandleBattleTerrainInput(u8 taskId)
+void Task_WatanabeDebugHandleBattleEnvironmentInput(u8 taskId)
 {
-    u8 optionIndex = gWatanabeBattleDebugState[WATANABE_BATTLE_BATTLE_TERRAIN_MENU_OFFSET] + gWatanabeBattleDebugState[WATANABE_BATTLE_BATTLE_TERRAIN_MENU_CURSOR];
+    u8 optionIndex = gWatanabeBattleDebugState[WATANABE_BATTLE_ENVIRONMENT_MENU_OFFSET] + gWatanabeBattleDebugState[WATANABE_BATTLE_ENVIRONMENT_MENU_CURSOR];
     if (JOY_NEW(B_BUTTON))
     {
         gTasks[taskId].func = Task_WatanabeDebugInitPartySelection;
@@ -1489,42 +1474,42 @@ void Task_WatanabeDebugHandleBattleTerrainInput(u8 taskId)
     else if (JOY_NEW(START_BUTTON) || JOY_NEW(A_BUTTON))
     {
         PlaySE(SE_SELECT);
-        gBattleEnvironment = gWatanabeBattleTerrainItems[optionIndex].data.byteValue;
+        gBattleEnvironment = gWatanabeBattleEnvironmentItems[optionIndex].data.byteValue;
         gTasks[taskId].func = Task_WatanabeDebugStartBattle;
     }
     else if (JOY_REPEAT(DPAD_UP))
     {
-        if (gWatanabeBattleDebugState[WATANABE_BATTLE_BATTLE_TERRAIN_MENU_CURSOR] > 0)
-            gWatanabeBattleDebugState[WATANABE_BATTLE_BATTLE_TERRAIN_MENU_CURSOR]--;
-        else if (gWatanabeBattleDebugState[WATANABE_BATTLE_BATTLE_TERRAIN_MENU_OFFSET] > 0)
+        if (gWatanabeBattleDebugState[WATANABE_BATTLE_ENVIRONMENT_MENU_CURSOR] > 0)
+            gWatanabeBattleDebugState[WATANABE_BATTLE_ENVIRONMENT_MENU_CURSOR]--;
+        else if (gWatanabeBattleDebugState[WATANABE_BATTLE_ENVIRONMENT_MENU_OFFSET] > 0)
         {
-            gWatanabeBattleDebugState[WATANABE_BATTLE_BATTLE_TERRAIN_MENU_OFFSET]--;
-            WatanabeDebug_DrawBattleTerrainOptions(gWatanabeBattleDebugState[WATANABE_BATTLE_BATTLE_TERRAIN_MENU_OFFSET]);
+            gWatanabeBattleDebugState[WATANABE_BATTLE_ENVIRONMENT_MENU_OFFSET]--;
+            WatanabeDebug_DrawBattleEnvironmentOptions(gWatanabeBattleDebugState[WATANABE_BATTLE_ENVIRONMENT_MENU_OFFSET]);
         }
-        gTasks[taskId].func = Task_WatanabeDebugShowBattleTerrainCursor;
+        gTasks[taskId].func = Task_WatanabeDebugShowBattleEnvironmentCursor;
     }
-    else if (JOY_REPEAT(DPAD_DOWN) && gWatanabeBattleDebugState[WATANABE_BATTLE_BATTLE_TERRAIN_MENU_CURSOR] < (s32)ARRAY_COUNT(gWatanabeBattleTerrainItems) - 1)
+    else if (JOY_REPEAT(DPAD_DOWN) && gWatanabeBattleDebugState[WATANABE_BATTLE_ENVIRONMENT_MENU_CURSOR] < (s32)ARRAY_COUNT(gWatanabeBattleEnvironmentItems) - 1)
     {
-        if (gWatanabeBattleDebugState[WATANABE_BATTLE_BATTLE_TERRAIN_MENU_CURSOR] < 5)
-            gWatanabeBattleDebugState[WATANABE_BATTLE_BATTLE_TERRAIN_MENU_CURSOR]++;
-        else if (gWatanabeBattleDebugState[WATANABE_BATTLE_BATTLE_TERRAIN_MENU_OFFSET] < 3)
+        if (gWatanabeBattleDebugState[WATANABE_BATTLE_ENVIRONMENT_MENU_CURSOR] < 5)
+            gWatanabeBattleDebugState[WATANABE_BATTLE_ENVIRONMENT_MENU_CURSOR]++;
+        else if (gWatanabeBattleDebugState[WATANABE_BATTLE_ENVIRONMENT_MENU_OFFSET] < 3)
         {
-            gWatanabeBattleDebugState[WATANABE_BATTLE_BATTLE_TERRAIN_MENU_OFFSET]++;
-            WatanabeDebug_DrawBattleTerrainOptions(gWatanabeBattleDebugState[WATANABE_BATTLE_BATTLE_TERRAIN_MENU_OFFSET]);
+            gWatanabeBattleDebugState[WATANABE_BATTLE_ENVIRONMENT_MENU_OFFSET]++;
+            WatanabeDebug_DrawBattleEnvironmentOptions(gWatanabeBattleDebugState[WATANABE_BATTLE_ENVIRONMENT_MENU_OFFSET]);
         }
-        gTasks[taskId].func = Task_WatanabeDebugShowBattleTerrainCursor;
+        gTasks[taskId].func = Task_WatanabeDebugShowBattleEnvironmentCursor;
     }
 }
 
-void WatanabeDebug_DrawBattleTerrainOptions(u8 menuOffset)
+void WatanabeDebug_DrawBattleEnvironmentOptions(u8 menuOffset)
 {
     u8 i;
     Menu_BlankWindowRect(1, 3, 13, 14);
 
     for (i = 0; i < 6; i++)
     {
-        if (i < (s32)ARRAY_COUNT(gWatanabeBattleTerrainItems))
-            Menu_PrintText(gWatanabeBattleTerrainItems[i + menuOffset].text, 2, 2 * i + 3);
+        if (i < (s32)ARRAY_COUNT(gWatanabeBattleEnvironmentItems))
+            Menu_PrintText(gWatanabeBattleEnvironmentItems[i + menuOffset].text, 2, 2 * i + 3);
     }
 }
 
@@ -1618,11 +1603,11 @@ void Task_WatanabeDebugLaunchBattle(u8 taskId)
 #undef WATANABE_BATTLE_START_ON_ENEMY_PARTY
 #undef WATANABE_BATTLE_PLAYER_PARTY_SELECTION
 #undef WATANABE_BATTLE_ENEMY_PARTY_SELECTION
-#undef WATANABE_BATTLE_BATTLE_MODE_SELECTION
+#undef WATANABE_BATTLE_MODE_SELECTION
 #undef WATANABE_BATTLE_TRAINER_AI_MENU_OFFSET
 #undef WATANABE_BATTLE_TRAINER_AI_MENU_CURSOR
-#undef WATANABE_BATTLE_BATTLE_TERRAIN_MENU_OFFSET
-#undef WATANABE_BATTLE_BATTLE_TERRAIN_MENU_CURSOR
+#undef WATANABE_BATTLE_ENVIRONMENT_MENU_OFFSET
+#undef WATANABE_BATTLE_ENVIRONMENT_MENU_CURSOR
 #undef WATANABE_BATTLE_PLAYER_GENDER_SELECTION
 #undef WATANABE_BATTLE_REQUIRED_MONS_PER_SIDE
 #undef WATANABE_BATTLE_SAVED_PLAYER_GENDER
