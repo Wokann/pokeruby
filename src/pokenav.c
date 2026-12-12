@@ -48,13 +48,13 @@ static EWRAM_DATA u8 sRegionMapLinkLandmarkPrintState[4] = {};
 static EWRAM_DATA u16 sPokenavRibbonDescriptionId = 0;
 
 extern const u8 gTrainerEyesList_Pal[];
-extern const u16 gUnknown_08E9F9E8[];
+extern const u16 gPokenavTrainerEyesListBg_Pal[];
 extern const u16 gMonRibbonListFramePal[];
-extern const u8 gUnknown_08E9FC64[];
+extern const u8 gPokenavListBackground_Tilemap[];
 extern const u8 gTrainerEyesMisc_Gfx[];
-extern const u8 gUnknown_08E9FD64[];
-extern const u8 gUnknown_08E9FE54[];
-extern const u8 gUnknown_08E9FD1C[];
+extern const u8 gPokenavTrainerEyesListBottom_Tilemap[];
+extern const u8 gPokenavTrainerEyesListTop_Tilemap[];
+extern const u8 gPokenavListInfo_Tilemap[];
 extern const u16 gConditionSearchResultFramePal[];
 extern const u8 gTrainerEyesMisc_Pal[];
 extern const u16 gPokenavListBackground_Pal[];
@@ -90,7 +90,7 @@ extern const u16 gRibbonIconPalettes[][16];
 extern const u16 gRibbonGfxData[][2];
 extern const u8 *const gRibbonDescriptionPointers[][2];
 extern const u8 *const gGiftRibbonDescriptionPointers[][2];
-extern const u8 gUnknown_08E9FF58[];
+extern const u8 gPokenavMonInfoHeader_Tilemap[];
 extern const u8 gPokenavRibbonPokeView_Gfx[];
 extern const u16 gMonFrame_Pal[];
 extern const u16 gPokenavRibbonsMonFrame_Pal[];
@@ -121,7 +121,7 @@ extern const struct SpriteTemplate gSpriteTemplate_ConditionMonPic;
 extern const struct SpritePalette gSpritePalette_ConditionMonPic;
 extern const struct SpriteSheet gListArrowSpriteSheets[3];
 extern const struct SpritePalette gListArrowSpritePalette;
-extern const u16 gUnknown_08E9F988[];
+extern const u16 gPokenavListArrowsAlt_Pal[];
 extern const struct SpriteTemplate gSpriteTemplate_RightArrow;
 extern const struct SpriteTemplate gSpriteTemplate_UpDownArrow;
 extern const struct SpriteSheet gSpriteSheets_ConditionSelectionIcon[4];
@@ -184,7 +184,7 @@ bool8 LoadPokenavBackgroundStep(void)
         LZ77UnCompVram(gPokenavHoennMapMisc_Gfx, BG_CHAR_ADDR(3));
         break;
     case 1:
-        LZ77UnCompVram(gUnknown_08E99FB0, BG_SCREEN_ADDR(27));
+        LZ77UnCompVram(gPokenavBackground_Tilemap, BG_SCREEN_ADDR(27));
         break;
     case 2:
         LoadPalette(gPokenavHoennMap1_Pal, BG_PLTT_ID(1), PLTT_SIZE_4BPP);
@@ -247,52 +247,52 @@ void PrintHelpBarText(u8 textId)
 {
     u8 linkActive;
 
-    CopyTilemapRectFixedWidth(BG_SCREEN_ADDR(27), 0, 22, gUnknown_08E9A100, 0, 0, 17, 2);
+    CopyTilemapRectFixedWidth(BG_SCREEN_ADDR(27), 0, 22, gPokenavBottomToolbar_Tilemap, 0, 0, 17, 2);
 
     switch (textId)
     {
     case HELPBAR_CONDITION_MON_LIST:
-        CopyTilemapRectFixedWidth(BG_SCREEN_ADDR(27), 0, 22, gUnknown_08E9A100, 17, 0, 10, 2);
-        CopyTilemapRectFixedWidth(BG_SCREEN_ADDR(27), 10, 22, gUnknown_08E9A100, 0, 6, 7, 2);
+        CopyTilemapRectFixedWidth(BG_SCREEN_ADDR(27), 0, 22, gPokenavBottomToolbar_Tilemap, 17, 0, 10, 2);
+        CopyTilemapRectFixedWidth(BG_SCREEN_ADDR(27), 10, 22, gPokenavBottomToolbar_Tilemap, 0, 6, 7, 2);
         break;
     case HELPBAR_RIBBONS_CHECK:
-        CopyTilemapRectFixedWidth(BG_SCREEN_ADDR(27), 8, 22, gUnknown_08E9A100, 0, 6, 7, 2);
+        CopyTilemapRectFixedWidth(BG_SCREEN_ADDR(27), 8, 22, gPokenavBottomToolbar_Tilemap, 0, 6, 7, 2);
         break;
     case HELPBAR_CONDITION_MON_STATUS:
         linkActive = gPokenavState->isLinkActive;
         if (!linkActive)
         {
-            CopyTilemapRectFixedWidth(BG_SCREEN_ADDR(27), 0, 22, gUnknown_08E9A100, 10, 2, 10, 2);
-            CopyTilemapRectFixedWidth(BG_SCREEN_ADDR(27), 10, 22, gUnknown_08E9A100, linkActive, 6, 7, 2);
+            CopyTilemapRectFixedWidth(BG_SCREEN_ADDR(27), 0, 22, gPokenavBottomToolbar_Tilemap, 10, 2, 10, 2);
+            CopyTilemapRectFixedWidth(BG_SCREEN_ADDR(27), 10, 22, gPokenavBottomToolbar_Tilemap, linkActive, 6, 7, 2);
         }
         else
         {
-            CopyTilemapRectFixedWidth(BG_SCREEN_ADDR(27), 10, 22, gUnknown_08E9A100, 0, 6, 7, 2);
+            CopyTilemapRectFixedWidth(BG_SCREEN_ADDR(27), 10, 22, gPokenavBottomToolbar_Tilemap, 0, 6, 7, 2);
         }
         break;
     case HELPBAR_CONDITION_MARKINGS:
-        CopyTilemapRectFixedWidth(BG_SCREEN_ADDR(27), 0, 22, gUnknown_08E9A100, 0, 4, 10, 2);
-        CopyTilemapRectFixedWidth(BG_SCREEN_ADDR(27), 10, 22, gUnknown_08E9A100, 0, 6, 7, 2);
+        CopyTilemapRectFixedWidth(BG_SCREEN_ADDR(27), 0, 22, gPokenavBottomToolbar_Tilemap, 0, 4, 10, 2);
+        CopyTilemapRectFixedWidth(BG_SCREEN_ADDR(27), 10, 22, gPokenavBottomToolbar_Tilemap, 0, 6, 7, 2);
         break;
     case HELPBAR_RIBBONS_MON_LIST:
-        CopyTilemapRectFixedWidth(BG_SCREEN_ADDR(27), 0, 22, gUnknown_08E9A100, 20, 2, 10, 2);
-        CopyTilemapRectFixedWidth(BG_SCREEN_ADDR(27), 10, 22, gUnknown_08E9A100, 0, 6, 7, 2);
+        CopyTilemapRectFixedWidth(BG_SCREEN_ADDR(27), 0, 22, gPokenavBottomToolbar_Tilemap, 20, 2, 10, 2);
+        CopyTilemapRectFixedWidth(BG_SCREEN_ADDR(27), 10, 22, gPokenavBottomToolbar_Tilemap, 0, 6, 7, 2);
         break;
     case HELPBAR_MAP_ZOOMED_IN:
-        CopyTilemapRectFixedWidth(BG_SCREEN_ADDR(27), 0, 22, gUnknown_08E9A100, 10, 4, 10, 2);
-        CopyTilemapRectFixedWidth(BG_SCREEN_ADDR(27), 7, 22, gUnknown_08E9A100, 0, 6, 7, 2);
+        CopyTilemapRectFixedWidth(BG_SCREEN_ADDR(27), 0, 22, gPokenavBottomToolbar_Tilemap, 10, 4, 10, 2);
+        CopyTilemapRectFixedWidth(BG_SCREEN_ADDR(27), 7, 22, gPokenavBottomToolbar_Tilemap, 0, 6, 7, 2);
         break;
     case HELPBAR_MAP_ZOOMED_OUT:
-        CopyTilemapRectFixedWidth(BG_SCREEN_ADDR(27), 0, 22, gUnknown_08E9A100, 20, 4, 10, 2);
-        CopyTilemapRectFixedWidth(BG_SCREEN_ADDR(27), 7, 22, gUnknown_08E9A100, 0, 6, 7, 2);
+        CopyTilemapRectFixedWidth(BG_SCREEN_ADDR(27), 0, 22, gPokenavBottomToolbar_Tilemap, 20, 4, 10, 2);
+        CopyTilemapRectFixedWidth(BG_SCREEN_ADDR(27), 7, 22, gPokenavBottomToolbar_Tilemap, 0, 6, 7, 2);
         break;
     case HELPBAR_RIBBONS_LIST:
     case HELPBAR_TRAINER_EYES_LIST:
-        CopyTilemapRectFixedWidth(BG_SCREEN_ADDR(27), 0, 22, gUnknown_08E9A100, 0, 2, 10, 2);
-        CopyTilemapRectFixedWidth(BG_SCREEN_ADDR(27), 8, 22, gUnknown_08E9A100, 0, 6, 7, 2);
+        CopyTilemapRectFixedWidth(BG_SCREEN_ADDR(27), 0, 22, gPokenavBottomToolbar_Tilemap, 0, 2, 10, 2);
+        CopyTilemapRectFixedWidth(BG_SCREEN_ADDR(27), 8, 22, gPokenavBottomToolbar_Tilemap, 0, 6, 7, 2);
         break;
     case HELPBAR_TRAINER_EYES_CHECK_PAGE:
-        CopyTilemapRectFixedWidth(BG_SCREEN_ADDR(27), 8, 22, gUnknown_08E9A100, 0, 6, 7, 2);
+        CopyTilemapRectFixedWidth(BG_SCREEN_ADDR(27), 8, 22, gPokenavBottomToolbar_Tilemap, 0, 6, 7, 2);
         break;
     }
 }
@@ -783,7 +783,7 @@ void ShowRegionMapCityBanner(void)
 
 void HideRegionMapCityBanner(void)
 {
-    WriteRectCpu(BG_SCREEN_ADDR(31), 14, 16, gUnknown_08E9AC2C, 0, 0, 15, 1, 15);
+    WriteRectCpu(BG_SCREEN_ADDR(31), 14, 16, gPokenavRegionMapCityBannerBlank_Tilemap, 0, 0, 15, 1, 15);
     gPokenavState->cityBannerVisible = 0;
 }
 
@@ -796,13 +796,13 @@ void DrawRegionMapCityBannerFrame(u8 param0)
 
     if (gPokenavState->cityBannerVisible != 0)
     {
-        WriteRectCpu(BG_SCREEN_ADDR(31), 14, 16, gUnknown_08E9ABB4, gPokenavState->cityBannerTileOffset, 0, visibleWidth, 1, 60);
+        WriteRectCpu(BG_SCREEN_ADDR(31), 14, 16, gPokenavRegionMapCityBannerFrames_Tilemap, gPokenavState->cityBannerTileOffset, 0, visibleWidth, 1, 60);
 
         if (visibleWidth < 15)
         {
             u16 wrappedFrameX = visibleWidth + 14;
 
-            WriteRectCpu(BG_SCREEN_ADDR(31), wrappedFrameX, 16, gUnknown_08E9ABB4, 0, 0, (u16)(15 - visibleWidth), 1, 60);
+            WriteRectCpu(BG_SCREEN_ADDR(31), wrappedFrameX, 16, gPokenavRegionMapCityBannerFrames_Tilemap, 0, 0, (u16)(15 - visibleWidth), 1, 60);
         }
     }
 }
@@ -996,7 +996,7 @@ bool8 LoadPokenavListScreenStep(void)
         Menu_EraseScreen();
         break;
     case 5:
-        LZ77UnCompVram(gUnknown_08E9FC64, BG_SCREEN_ADDR(29));
+        LZ77UnCompVram(gPokenavListBackground_Tilemap, BG_SCREEN_ADDR(29));
         break;
     case 6:
         LZ77UnCompVram(gPokenavConditionSearch2_Gfx, BG_CHAR_ADDR(2));
@@ -1026,8 +1026,8 @@ bool8 LoadPokenavListScreenStep(void)
         }
         else
         {
-            LoadPalette(gUnknown_08E9F9E8, BG_PLTT_ID(3), PLTT_SIZE_4BPP);
-            gPlttBufferUnfaded[0] = *(pointer = &gUnknown_08E9F9E8[5]);
+            LoadPalette(gPokenavTrainerEyesListBg_Pal, BG_PLTT_ID(3), PLTT_SIZE_4BPP);
+            gPlttBufferUnfaded[0] = *(pointer = &gPokenavTrainerEyesListBg_Pal[5]);
             LoadPalette(gTrainerEyesList_Pal, BG_PLTT_ID(5), PLTT_SIZE_4BPP);
             LoadPalette(&gPokenavListBackground_Pal[1], BG_PLTT_ID(11) + 1, PLTT_SIZEOF(1));
             LoadPalette(&gPokenavListBackground_Pal[8], BG_PLTT_ID(11) + 5, PLTT_SIZEOF(1));
@@ -1038,12 +1038,12 @@ bool8 LoadPokenavListScreenStep(void)
     case 8:
         if (gPokenavState->listMode != 2)
         {
-            WriteRectCpu(BG_SCREEN_ADDR(29), 0, 5, gUnknown_08E9FD1C, 0, 0, 9, 4, 9);
+            WriteRectCpu(BG_SCREEN_ADDR(29), 0, 5, gPokenavListInfo_Tilemap, 0, 0, 9, 4, 9);
         }
         else
         {
-            WriteRectCpu(BG_SCREEN_ADDR(29), 0, 4, gUnknown_08E9FE54, 0, 0, 12, 10, 12);
-            WriteRectCpu(BG_SCREEN_ADDR(29), 0, 8, gUnknown_08E9FD64, 0, 0, 12, 10, 12);
+            WriteRectCpu(BG_SCREEN_ADDR(29), 0, 4, gPokenavTrainerEyesListTop_Tilemap, 0, 0, 12, 10, 12);
+            WriteRectCpu(BG_SCREEN_ADDR(29), 0, 8, gPokenavTrainerEyesListBottom_Tilemap, 0, 0, 12, 10, 12);
         }
         break;
     case 9:
@@ -1687,7 +1687,7 @@ bool8 LoadPokenavMonInfoHeaderGfxStep(u8 forRibbons)
     case 0:
         break;
     case 1:
-        LZ77UnCompVram(gUnknown_08E9FF58, BG_SCREEN_ADDR(29));
+        LZ77UnCompVram(gPokenavMonInfoHeader_Tilemap, BG_SCREEN_ADDR(29));
         break;
     case 2:
     DmaCopy16Defvars(3, gPokenavRibbonPokeView_Gfx, BG_CHAR_ADDR(3) + TILE_OFFSET_4BPP(256), 0xE0);
@@ -2770,7 +2770,7 @@ void CreateListArrowSprites(u8 paletteType)
     {
     case 1:
     case 2:
-        spritePalette.data = gUnknown_08E9F988;
+        spritePalette.data = gPokenavListArrowsAlt_Pal;
         break;
     }
 
