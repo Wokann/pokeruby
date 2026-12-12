@@ -254,7 +254,7 @@ static void LoadUsePokeblockMenu(void)
         case 6:
             gPokenavState->inSearchMode = 0;
             gPokenavState->loadNewSelection = NULL;
-            gPokenavState->unk030C = 0x20;
+            gPokenavState->menuHeaderYOffset = 0x20;
             sInfo->mainState++;
             break;
         case 7:
@@ -268,11 +268,11 @@ static void LoadUsePokeblockMenu(void)
             }
             break;
         case 9:
-            sub_80F2C80(1);
+            sub_80F2C80(POKENAV_GFX_CONDITION_MENU);
             sInfo->mainState++;
             // fallthrough
         case 10:
-            if (!sub_80F2CBC(1))
+            if (!sub_80F2CBC(POKENAV_GFX_CONDITION_MENU))
             {
                 sInfo->mainState++;
             }
@@ -306,7 +306,7 @@ static void LoadUsePokeblockMenu(void)
             }
             break;
         case 15:
-            sub_80F33A8();
+            CreateConditionPartyPokeballIndicators();
             sInfo->mainState++;
             break;
         case 16:
@@ -372,7 +372,7 @@ static void ShowUsePokeblockMenu(void)
         case 1:
             if (!gPaletteFade.active)
             {
-                sub_80F3C94();
+                LoadConditionSparkles();
                 CreateConditionSparkleSprites();
                 SetUsePokeblockCallback(UsePokeblockMenu);
             }
@@ -546,7 +546,7 @@ static void ShowUsePokeblockMenuForResults(void)
         case 6:
             if (!gPaletteFade.active)
             {
-                sub_80F3C94();
+                LoadConditionSparkles();
                 CreateConditionSparkleSprites();
                 SetUsePokeblockCallback(ShowPokeblockResults);
                 SetMainCallback2(CB2_UsePokeblockMenu);

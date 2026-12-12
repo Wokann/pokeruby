@@ -10,6 +10,32 @@ enum {
     POKENAV_GFX_MAIN_MENU,
     POKENAV_GFX_CONDITION_MENU,
     POKENAV_GFX_RIBBONS_MENU,
+    POKENAV_GFX_TRAINER_EYES_MENU,
+    POKENAV_GFX_MAP_MENU,
+    POKENAV_GFX_SEARCH_MENU,
+    POKENAV_GFX_PARTY_MENU,
+    POKENAV_GFX_COOL_MENU,
+    POKENAV_GFX_BEAUTY_MENU,
+    POKENAV_GFX_CUTE_MENU,
+    POKENAV_GFX_SMART_MENU,
+    POKENAV_GFX_TOUGH_MENU,
+    POKENAV_GFX_MENUS_END,
+};
+
+#define POKENAV_GFX_SUBMENUS_START POKENAV_GFX_SEARCH_MENU
+
+enum {
+    HELPBAR_CONDITION_MON_LIST,
+    HELPBAR_CONDITION_PARTY,
+    HELPBAR_CONDITION_MON_STATUS,
+    HELPBAR_CONDITION_MARKINGS,
+    HELPBAR_RIBBONS_MON_LIST,
+    HELPBAR_RIBBONS_LIST,
+    HELPBAR_MAP_ZOOMED_IN = 7,
+    HELPBAR_MAP_ZOOMED_OUT,
+    HELPBAR_TRAINER_EYES_LIST,
+    HELPBAR_TRAINER_EYES_CHECK_PAGE,
+    HELPBAR_RIBBONS_CHECK,
 };
 
 struct TrainersEyeStruct {
@@ -42,8 +68,8 @@ struct UnkPokenavStruct_Sub3 {
     /*0x00*/s16 unk0;
 };
 
-struct UnkUsePokeblockSub {
-    /*0x0*/ u8 unk0;
+struct PokenavMonListItem {
+    /*0x0*/ u8 data;
     /*0x1*/ u8 boxId;
     /*0x2*/ u16 monId:5;
     /*0x2*/ u16 unk2_5:9;
@@ -56,7 +82,7 @@ struct PokenavState {
     /*0x0304*/ u16 callbackStep;
     /*0x0306*/ u16 unk306;
     /*0x0306*/ int palettes;
-    /*0x030C*/ s16 unk030C;
+    /*0x030C*/ s16 menuHeaderYOffset;
     /*0x030E*/ s8 unk30E;
     /*0x030F*/ u8 unk30F;
     /*0x0310*/ u8 filler0310[0x1];
@@ -105,7 +131,7 @@ struct PokenavState {
     /*0x6E16*/ u8 transitionStep;
     /*0x6E17*/ u8 transitionGfxId;
     /*0x6E18*/ struct RegionMap regionMap;
-    /*0x7698*/ u16 unk7698;
+    /*0x7698*/ u16 regionMapBgY;
     /*0x769A*/ u16 unk769A;
     /*0x769C*/ u8 unk769C;
     /*0x769D*/ u8 unk769D;
@@ -143,7 +169,7 @@ struct PokenavState {
     /*0x87DC*/ s16 currIndex;
     /*0x87DE*/ u8 helperState;
     /*0x87E0*/ bool8 (*loadNewSelection)(void);
-    /*0x87E4*/ struct Sprite *unk87E4[PARTY_SIZE + 1];
+    /*0x87E4*/ struct Sprite *partyPokeballSprites[PARTY_SIZE + 1];
     /*0x8800*/ struct Sprite *conditionSparkleSprites[MAX_CONDITION_SPARKLES];
     /*0x8828*/ u8 playerPartyCount;
     /*0x8829*/ u8 nameText[3][64];
@@ -151,7 +177,7 @@ struct PokenavState {
     /*0x8931*/ u8 numSparkles[3];
     /*0x8934*/ u8 monMarks[3];
     /*0x8937*/ u8 unk8937[5];
-    /*0x893C*/ struct UnkUsePokeblockSub monData[0x1AA];
+    /*0x893C*/ struct PokenavMonListItem monData[0x1AA];
     /*0x8FE4*/ u16 listCount;
     /*0x8FE6*/ u8 boxId;
     /*0x8FE7*/ u8 monId;
@@ -229,8 +255,8 @@ void sub_80F2688(void);
 bool8 sub_80F26BC(void);
 bool8 sub_80F2CBC(u8);
 void sub_80F2E18(u8);
-void sub_80F33A8(void);
-void sub_80F3C94(void);
+void CreateConditionPartyPokeballIndicators(void);
+void LoadConditionSparkles(void);
 void InitPartyConditionListParameters(void);
 void ConditionGraph_Update(struct UCoords16*);
 void sub_80F567C(u8 *, struct UCoords16 *);
@@ -270,7 +296,7 @@ void OpenPokenavRegionMap();
 void OpenPokenavConditionMenu();
 void ShutdownPokenav();
 void OpenTrainerEyesList();
-bool8 sub_80EEF34();
+bool8 SlideMenuHeaderUp();
 void SetPokenavDisplayForTransition();
 void HandleRegionMapInput();
 void HandleConditionMenuInput();
@@ -348,7 +374,7 @@ void sub_80F1FF0(void);
 void sub_80F208C(void);
 void sub_80F22B0(struct Sprite *sprite);
 void sub_80F240C(struct Sprite *sprite);
-void sub_80F2598(void);
+void CreateRematchBlueLightSprite(void);
 void DestroyRematchBlueLightSprite(void);
 bool8 sub_80F26BC(void);
 void sub_80F2C58(struct Sprite *sprite);
@@ -362,7 +388,7 @@ void CreateListArrowSprites(u8);
 void DestroyListArrows(void);
 void sub_80F3264(void);
 void ToggleListArrows(u8);
-void sub_80F35B4(void);
+void CreateConditionMonMarkingsSprite(void);
 void MonMarkingsCallback(struct Sprite *sprite);
 void SetMonMarkings(u16, u16, u8);
 void sub_80F36F0(void);
@@ -398,8 +424,8 @@ void sub_80EFD3C(void);
 void WriteRectCpu();
 void sub_80EFDA0(void);
 void sub_80EFD74(void);
-bool8 sub_80EFC64(void);
-void sub_80EFC3C(void);
+bool8 DecompressCityMapsStep(void);
+void InitCityMapDecompression(void);
 void sub_80EF624(const u16 *, const u16 *, u8, u8, u16 *);
 void CreateMovingBgDotsTask(void);
 void sub_80EF54C(u8);
@@ -426,7 +452,7 @@ u8 sub_80F5DD4();
 void sub_80F0264(u8);
 bool8 sub_80F02A0();
 void UpdateMapSecInfoWindow(void);
-bool8 sub_80EFBDC(bool8);
+bool8 UpdateRegionMapBgYForZoom(bool8);
 void sub_80EFBB0(void);
 void PrintHelpBarText(u8);
 void DestroyMovingDotsBgTask(void);
@@ -437,7 +463,7 @@ void sub_80F6C20();
 void sub_80EF248(u8);
 bool8 sub_80EF284(u8);
 void PrintCurrentOptionDescription(u8, u8);
-bool8 sub_80EEF78();
+bool8 SlideMenuHeaderDown();
 void InitPokenavResources();
 void SetPokenavCallback(void (*func)(void));
 void CB2_ContinueInitPokeNav();
