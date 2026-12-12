@@ -1,9 +1,9 @@
-CaveOfOrigin_B4F_Text_1B4FE4:: @ 81B4FE4
+CaveOfOrigin_B4F_Text_RedOrbGlows:: @ 81B4FE4
 	.string "Die ROTE KUGEL von {PLAYER}\n"
 	.string "beginnt plötzlich von innen\l"
 	.string "heraus zu leuchten!$"
 
-CaveOfOrigin_B4F_Text_1B5009:: @ 81B5009
+CaveOfOrigin_B4F_Text_GroudonSettlesIntoSleep:: @ 81B5009
 	.string "GROUDON wurde offensichtlich\n"
 	.string "wieder in Schlaf versetzt...$"
 
