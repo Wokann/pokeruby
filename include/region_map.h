@@ -109,7 +109,7 @@ const u8 *GetMapName(u8 *dest, mapsec_u16_t regionMapId, u16 padLength);
 const u8 *GetMapNameGeneric(u8 *dest, mapsec_u16_t mapSecId);
 const u8 *CopyLocationName(u8 *dest, mapsec_u16_t mapSecId);
 void CB2_OpenFlyMap(void);
-void debug_sub_8110F28(void);
+void CB2_OpenDebugRegionMap(void);
 mapsec_u16_t GetRegionMapSecIdAt(u16 x, u16 y);
 void TrySetPlayerIconBlink(void);
 
