@@ -52,7 +52,7 @@ Route111_EventScript_RootFossil:: @ 8150023
 	setflag FLAG_HIDE_CLAW_FOSSIL
 	removeobject LOCALID_ROUTE111_ROOT_FOSSIL
 	delay 30
-	applywaitmovement LOCALID_ROUTE111_CLAW_FOSSIL, Route111_Movement_1500AF
+	applywaitmovement LOCALID_ROUTE111_CLAW_FOSSIL, Route111_Movement_BlinkOtherFossil
 	removeobject LOCALID_ROUTE111_CLAW_FOSSIL
 	releaseall
 	end
@@ -72,7 +72,7 @@ Route111_EventScript_ClawFossil:: @ 8150069
 	setflag FLAG_HIDE_ROOT_FOSSIL
 	removeobject LOCALID_ROUTE111_CLAW_FOSSIL
 	delay 30
-	applywaitmovement LOCALID_ROUTE111_ROOT_FOSSIL, Route111_Movement_1500AF
+	applywaitmovement LOCALID_ROUTE111_ROOT_FOSSIL, Route111_Movement_BlinkOtherFossil
 	removeobject LOCALID_ROUTE111_ROOT_FOSSIL
 	releaseall
 	end
@@ -82,7 +82,7 @@ Route111_EventScript_LeaveClawFossil:: @ 81500A5
 	releaseall
 	end
 
-Route111_Movement_1500AF:: @ 81500AF
+Route111_Movement_BlinkOtherFossil:: @ 81500AF
 	set_visible
 	delay_4
 	set_invisible
