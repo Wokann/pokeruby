@@ -37,7 +37,7 @@ PetalburgCity_Gym_EventScript_UnlockAllDoors:: @ 81544ED
 PetalburgCity_Gym_OnTransition:: @ 815451B
 	call_if_eq VAR_PETALBURG_GYM_STATE, 1, PetalburgCity_Gym_EventScript_MoveWallyToEntrance
 	call_if_lt VAR_PETALBURG_GYM_STATE, 6, PetalburgCity_Gym_EventScript_MoveNormanToEntrance
-	call_if_set FLAG_SYS_GAME_CLEAR, PetalburgCity_Gym_EventScript_15454B
+	call_if_set FLAG_SYS_GAME_CLEAR, PetalburgCity_Gym_EventScript_SetNormanPostgamePosition
 	end
 
 PetalburgCity_Gym_EventScript_MoveWallyToEntrance:: @ 815453B
@@ -48,7 +48,7 @@ PetalburgCity_Gym_EventScript_MoveNormanToEntrance:: @ 8154543
 	setobjectxyperm LOCALID_PETALBURG_GYM_NORMAN, 4, 107
 	return
 
-PetalburgCity_Gym_EventScript_15454B:: @ 815454B
+PetalburgCity_Gym_EventScript_SetNormanPostgamePosition:: @ 815454B
 	setobjectxyperm LOCALID_PETALBURG_GYM_NORMAN, 4, 107
 	return
 
@@ -364,48 +364,48 @@ PetalburgCity_Gym_EventScript_GiveFacade2:: @ 8154A2C
 	msgbox PetalburgCity_Gym_Text_ExplainFacade, MSGBOX_DEFAULT
 	msgbox PetalburgCity_Gym_Text_DadHappyAndSad, MSGBOX_DEFAULT
 	closemessage
-	call_if_eq VAR_FACING, DIR_NORTH, PetalburgCity_Gym_EventScript_154ABC
-	call_if_eq VAR_FACING, DIR_SOUTH, PetalburgCity_Gym_EventScript_154AC7
-	call_if_eq VAR_FACING, DIR_WEST, PetalburgCity_Gym_EventScript_154AD2
-	call_if_eq VAR_FACING, DIR_EAST, PetalburgCity_Gym_EventScript_154ADD
+	call_if_eq VAR_FACING, DIR_NORTH, PetalburgCity_Gym_EventScript_NormanTurnAwayFromPlayerSouth
+	call_if_eq VAR_FACING, DIR_SOUTH, PetalburgCity_Gym_EventScript_NormanTurnAwayFromPlayerNorth
+	call_if_eq VAR_FACING, DIR_WEST, PetalburgCity_Gym_EventScript_NormanTurnAwayFromPlayerEast
+	call_if_eq VAR_FACING, DIR_EAST, PetalburgCity_Gym_EventScript_NormanTurnAwayFromPlayerWest
 	delay 70
-	call_if_eq VAR_FACING, DIR_NORTH, PetalburgCity_Gym_EventScript_154AE8
-	call_if_eq VAR_FACING, DIR_SOUTH, PetalburgCity_Gym_EventScript_154AF3
-	call_if_eq VAR_FACING, DIR_WEST, PetalburgCity_Gym_EventScript_154AFE
-	call_if_eq VAR_FACING, DIR_EAST, PetalburgCity_Gym_EventScript_154B09
+	call_if_eq VAR_FACING, DIR_NORTH, PetalburgCity_Gym_EventScript_NormanTurnBackToPlayerSouth
+	call_if_eq VAR_FACING, DIR_SOUTH, PetalburgCity_Gym_EventScript_NormanTurnBackToPlayerNorth
+	call_if_eq VAR_FACING, DIR_WEST, PetalburgCity_Gym_EventScript_NormanTurnBackToPlayerEast
+	call_if_eq VAR_FACING, DIR_EAST, PetalburgCity_Gym_EventScript_NormanTurnBackToPlayerWest
 	msgbox PetalburgCity_Gym_Text_WallysParentsHaveGiftForYou, MSGBOX_DEFAULT
 	release
 	end
 
-PetalburgCity_Gym_EventScript_154ABC:: @ 8154ABC
+PetalburgCity_Gym_EventScript_NormanTurnAwayFromPlayerSouth:: @ 8154ABC
 	applywaitmovement LOCALID_PETALBURG_GYM_NORMAN, Common_Movement_WalkInPlaceFasterUp
 	return
 
-PetalburgCity_Gym_EventScript_154AC7:: @ 8154AC7
+PetalburgCity_Gym_EventScript_NormanTurnAwayFromPlayerNorth:: @ 8154AC7
 	applywaitmovement LOCALID_PETALBURG_GYM_NORMAN, Common_Movement_WalkInPlaceFasterDown
 	return
 
-PetalburgCity_Gym_EventScript_154AD2:: @ 8154AD2
+PetalburgCity_Gym_EventScript_NormanTurnAwayFromPlayerEast:: @ 8154AD2
 	applywaitmovement LOCALID_PETALBURG_GYM_NORMAN, Common_Movement_WalkInPlaceFasterLeft
 	return
 
-PetalburgCity_Gym_EventScript_154ADD:: @ 8154ADD
+PetalburgCity_Gym_EventScript_NormanTurnAwayFromPlayerWest:: @ 8154ADD
 	applywaitmovement LOCALID_PETALBURG_GYM_NORMAN, Common_Movement_WalkInPlaceFasterRight
 	return
 
-PetalburgCity_Gym_EventScript_154AE8:: @ 8154AE8
+PetalburgCity_Gym_EventScript_NormanTurnBackToPlayerSouth:: @ 8154AE8
 	applywaitmovement LOCALID_PETALBURG_GYM_NORMAN, Common_Movement_WalkInPlaceFasterDown
 	return
 
-PetalburgCity_Gym_EventScript_154AF3:: @ 8154AF3
+PetalburgCity_Gym_EventScript_NormanTurnBackToPlayerNorth:: @ 8154AF3
 	applywaitmovement LOCALID_PETALBURG_GYM_NORMAN, Common_Movement_WalkInPlaceFasterUp
 	return
 
-PetalburgCity_Gym_EventScript_154AFE:: @ 8154AFE
+PetalburgCity_Gym_EventScript_NormanTurnBackToPlayerEast:: @ 8154AFE
 	applywaitmovement LOCALID_PETALBURG_GYM_NORMAN, Common_Movement_WalkInPlaceFasterRight
 	return
 
-PetalburgCity_Gym_EventScript_154B09:: @ 8154B09
+PetalburgCity_Gym_EventScript_NormanTurnBackToPlayerWest:: @ 8154B09
 	applywaitmovement LOCALID_PETALBURG_GYM_NORMAN, Common_Movement_WalkInPlaceFasterLeft
 	return
 
