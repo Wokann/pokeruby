@@ -449,26 +449,26 @@ static void BattleIntroSlideLink(u8 taskId)
     }
 }
 
-void unref_sub_80E4EC8(u8 a, u8 b, u8 c, u8 d)
+void UnusedDrawBattlerOnBg(u8 left, u8 top, u8 battlerPosition, u8 paletteId)
 {
-    DrawBattlerOnBg(a, b, c, d, 0x4000, 30, 1);
+    DrawBattlerOnBg(left, top, battlerPosition, paletteId, 0x4000, 30, 1);
 }
 
 // draws some 8x8 tilemap
-void DrawBattlerOnBg(u8 left, u8 top, u8 battlerPosition, u8 paletteId, u16 e, u8 bgMap, u8 g)
+void DrawBattlerOnBg(u8 left, u8 top, u8 battlerPosition, u8 paletteId, u16 vramOffset, u8 screenBaseBlock, u8 charBaseBlock)
 {
     u32 tileNum;
     s32 x;
     s32 y;
     u8 battler = GetBattlerAtPosition(battlerPosition);
 
-    DmaCopy16(3, gMonSpriteGfx_Sprite_ptr[battlerPosition] + gBattleMonForms[battler] * MON_PIC_SIZE, (void *)(VRAM + e), MON_PIC_SIZE);
-    tileNum = e / TILE_SIZE_4BPP - g * 512;
+    DmaCopy16(3, gMonSpriteGfx_Sprite_ptr[battlerPosition] + gBattleMonForms[battler] * MON_PIC_SIZE, (void *)(VRAM + vramOffset), MON_PIC_SIZE);
+    tileNum = vramOffset / TILE_SIZE_4BPP - charBaseBlock * 512;
     for (y = top; y < top + MON_PIC_HEIGHT / TILE_HEIGHT; y++)
     {
         for (x = left; x < left + MON_PIC_WIDTH / TILE_WIDTH; x++)
         {
-            *(u16 *)(VRAM + x * 2 + bgMap * BG_SCREEN_SIZE + y * 64) = tileNum | (paletteId << 12);
+            *(u16 *)(VRAM + x * 2 + screenBaseBlock * BG_SCREEN_SIZE + y * 64) = tileNum | (paletteId << 12);
             tileNum++;
         }
     }
