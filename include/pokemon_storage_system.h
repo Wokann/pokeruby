@@ -100,7 +100,7 @@ struct PokemonStorageSystemData {
     u8 partyMenuTilemapBuffer[0x800];
     u16 partyMenuTilemapSourceY;
     u16 partyMenuY;
-    u8 unk_08ac;
+    u8 partyMenuUnused2;
     u8 partyMenuMoveTimer;
     u8 showPartyMenuState;
     bool8 closeBoxFlashing;
@@ -116,7 +116,7 @@ struct PokemonStorageSystemData {
     u16 scrollDirectionUnused;
     u16 scrollUnused3;
     u16 scrollUnused4;
-    u16 unk_08c4;
+    u16 scrollDirectionUnused2;
     u16 scrollUnused5;
     u16 scrollUnused6;
     u8 boxTitleTiles[0x400];
