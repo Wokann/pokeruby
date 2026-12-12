@@ -131,7 +131,6 @@ extern struct Coords8 const sPartyMenuMonTextTileCoords[12][PARTY_SIZE];
 extern const u8 gPartyMenuMisc_Gfx[];
 extern const u8 gPartyMenuMisc_Tilemap[];
 extern const u8 gPartyMenuMisc_Pal[];
-extern const u8 gFontDefaultPalette[];
 extern const u8 gPartyMenuHpBar_Gfx[];
 extern const u8 gPartyMenuOrderText_Gfx[];
 extern const u32 gStatusGfx_Icons[];

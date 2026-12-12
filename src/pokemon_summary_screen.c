@@ -10,6 +10,7 @@
 #include "decompress.h"
 #include "event_data.h"
 #include "ewram.h"
+#include "graphics.h"
 #include "item.h"
 #include "link.h"
 #include "m4a.h"
@@ -33,6 +34,7 @@
 #include "strings.h"
 
 #include "task.h"
+#include "text.h"
 #include "tv.h"
 #include "constants/items.h"
 #include "constants/moves.h"
@@ -148,22 +150,6 @@ static void SummaryScreen_PrintColoredText(const u8 *, u8, u8, u8);
 TaskFunc gSavedTaskFuncForLinkRecvQueueSpace;
 
 #define sSpriteIds (&gSharedMem[0x1A000])
-
-extern const u32 gStatusPal_Icons[];
-extern const u32 gStatusGfx_Icons[];
-extern const u32 gSummaryMoveSelect_Pal[];
-extern const u32 gSummaryMoveSelect_Gfx[];
-extern const u32 gMoveTypes_Gfx[];
-extern const u32 gMoveTypes_Pal[];
-extern const u32 gSummaryScreen_Pal[];
-extern const u32 gSummaryPage_Skills_Tilemap[];
-extern const u8 gSummaryPage_ContestMoves_Tilemap[];
-extern const u32 gSummaryPage_InfoEgg_Tilemap[];
-extern const u16 gSummaryPage_Info_Tilemap[];
-extern const u32 gSummaryScreen_Gfx[];
-extern const u8 gFontDefaultPalette[];
-extern const u8 gSummaryPage_BattleMoves_Tilemap[];
-extern const u16 gSummaryScreen_MoveEffect_Cancel_Tilemap[];
 
 EWRAM_DATA u8 gLastViewedMonIndex = 0;
 static EWRAM_DATA struct Sprite *sMarkingsSprite = NULL;
@@ -539,8 +525,6 @@ static const u16 sMarkings_Pal[] = INCGFX_U16("graphics/summary_screen/markings.
 
 #if ENGLISH
 static const u16 gSummaryScreenTextTiles[] = INCBIN_U16("graphics/summary_screen/text.4bpp");
-#elif GERMAN
-extern const u16 gSummaryScreenTextTiles[];
 #endif
 
 static const u16 sButtons_Gfx[] = INCBIN_U16("graphics/summary_screen/buttons.4bpp");
@@ -3063,10 +3047,10 @@ static void Task_SlideStatusWindow(u8 taskId)
     tVisibleColumns += tScrollingSpeed;
     if (tVisibleColumns != 0)
     {
-        DmaCopyLargeCheckFirst16(&gSummaryPage_Info_Tilemap[0x24A - tVisibleColumns], (void *)(BG_SCREEN_ADDR(28) + 0x480), tVisibleColumns * 2);
-        DmaCopyLargeCheckFirst16(&gSummaryPage_Info_Tilemap[0x26A - tVisibleColumns], (void *)(BG_SCREEN_ADDR(28) + 0x4C0), tVisibleColumns * 2);
-        DmaCopyLargeCheckFirst16(&gSummaryPage_Info_Tilemap[0x24A - tVisibleColumns], (void *)(BG_SCREEN_ADDR(29) + 0x480), tVisibleColumns * 2);
-        DmaCopyLargeCheckFirst16(&gSummaryPage_Info_Tilemap[0x26A - tVisibleColumns], (void *)(BG_SCREEN_ADDR(29) + 0x4C0), tVisibleColumns * 2);
+        DmaCopyLargeCheckFirst16(&gSummaryPage_Info_Tilemap[(0x24A - tVisibleColumns) * 2], (void *)(BG_SCREEN_ADDR(28) + 0x480), tVisibleColumns * 2);
+        DmaCopyLargeCheckFirst16(&gSummaryPage_Info_Tilemap[(0x26A - tVisibleColumns) * 2], (void *)(BG_SCREEN_ADDR(28) + 0x4C0), tVisibleColumns * 2);
+        DmaCopyLargeCheckFirst16(&gSummaryPage_Info_Tilemap[(0x24A - tVisibleColumns) * 2], (void *)(BG_SCREEN_ADDR(29) + 0x480), tVisibleColumns * 2);
+        DmaCopyLargeCheckFirst16(&gSummaryPage_Info_Tilemap[(0x26A - tVisibleColumns) * 2], (void *)(BG_SCREEN_ADDR(29) + 0x4C0), tVisibleColumns * 2);
     }
     for (i = tVisibleColumns; i < 10; i++)
     {
