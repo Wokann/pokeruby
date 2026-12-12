@@ -12,7 +12,7 @@ gText_SavingDontTurnOff:: @ 81C6CE1
 gText_PlayerSavedGame:: @ 81C6D05
 	.string "{PLAYER} saved the game.$"
 
-UnknownString_81C6D18: @ 81C6D18
+Text_SaveErrorShort: @ 81C6D18
 	.string "Save error...$"
 
 gText_DifferentSaveFile:: @ 81C6D26
