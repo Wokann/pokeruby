@@ -38,7 +38,7 @@ enum {
     HELPBAR_RIBBONS_CHECK,
 };
 
-struct TrainersEyeStruct {
+struct TrainerEyesEntry {
     /*0x0*/ u16 opponentId;
     /*0x2*/ u16 regionMapSectionId;
     /*0x4*/ u8 rematchTableIdx;
@@ -212,7 +212,7 @@ struct PokenavState {
     /*0xBC92*/ u8 isBigRibbonAnimating;
     /*0xBC93*/ u8 ribbonIconLoadIndex;
     /*0xBC94*/ u8 detailSelectionDelta;
-    /*0xBC95*/ u8 unkBC95;
+    /*0xBC95*/ u8 trainerEyesDetailDrawCount;
     /*0xBC96*/ u8 ribbonRowCounts[0x4];
     /*0xBC9A*/ u8 cityMapSectionIndex;
     /*0xBC9B*/ u8 cityMapBufferIndex;
@@ -225,15 +225,15 @@ struct PokenavState {
     /*0xCE8E*/ u16 palettesCE8E[0x21];
     /*0xCED0*/ struct Sprite *trainerEyesPortraitSprite;
     /*0xCED4*/ struct Sprite *trainerEyesNameSprites[5];
-    /*0xCEE8*/ struct TrainersEyeStruct trainersEye[69];
+    /*0xCEE8*/ struct TrainerEyesEntry trainerEyesEntries[69];
     /*0xD110*/ const u8 *trainerEyeDescriptionLines[4];
     /*0xD120*/ u8 fillerD114[0x18];
     /*0xD138*/ u8 trainerEyesLocationTextBuffer[0x20];
     /*0xD158*/ u16 numRegistered;
     /*0xD15A*/ s16 trainerEyesPortraitXOffset;
     /*0xD15C*/ u16 trainerEyesRowStep;
-    /*0xD15E*/ u8 unkD15E;
-    /*0xD15F*/ u8 unkD15F;
+    /*0xD15E*/ u8 rematchIconFlashFrameCounter;
+    /*0xD15F*/ u8 rematchIconFlashPhase;
     /*0xD160*/ u16 setupStep;
     /*0xD162*/ u8 unkD162;
     /*0xD164*/ struct UsePokeblockSession info;
@@ -324,7 +324,7 @@ u8 *BufferRibbonsMonListIndexText(u8*, u16);
 void PrintTrainerEyesListStats(u8);
 bool8 LoadPokenavListRowsStep(void);
 u8 *BufferPokenavMonListRowText(u8*, u16, u8);
-void sub_80F700C(u8*, u16);
+void BufferTrainerEyesListRowText(u8*, u16);
 void InitTrainerEyesListErase(void);
 bool8 EraseTrainerEyesListStep(void);
 void InitTrainerEyesListRestore(void);
@@ -430,14 +430,14 @@ void BuildPokenavPaletteGradient(const u16 *, const u16 *, u8, u8, u16 *);
 void CreateMovingBgDotsTask(void);
 void SetPokenavMenuPalette(u8);
 void InitPokenavPaletteGradient(u8);
-void sub_80F6FFC();
-void sub_80F6FB8(bool8);
-void sub_80F6DB8();
-bool8 sub_80F6E9C();
-bool8 sub_80F6ED4();
-bool8 sub_80F70FC();
-void sub_80F708C(s8);
-void sub_80F6F10();
+void StopTrainerEyesRematchIconFlash();
+void SetTrainerEyesRematchIconWindow(bool8);
+void InitTrainerEyesPortrait();
+bool8 SlideTrainerEyesPortraitIn();
+bool8 SlideTrainerEyesPortraitOut();
+bool8 UpdateTrainerEyesDetailSelection();
+void ChangeTrainerEyesDetailSelection(s8);
+void InitTrainerEyesRematchIconFlash();
 void PrintCurrentMonRibbonCount(void);
 void BeginRibbonsSummaryMonSwitch(s8);
 bool8 UpdateRibbonsSummaryMonSwitch();
@@ -459,7 +459,7 @@ void DestroyMovingDotsBgTask(void);
 void InitPokenavRegionMapGfx(void);
 bool8 LoadPokenavRegionMapGfxStep(void);
 bool8 AnyMonHasRibbonScanStep();
-void sub_80F6C20();
+void BuildTrainerEyesList();
 void InitPokenavMenuGfx(u8);
 bool8 LoadPokenavMenuGfxStep(u8);
 void PrintCurrentOptionDescription(u8, u8);
@@ -472,7 +472,7 @@ void CB2_Pokenav();
 void VBlankCB_Pokenav();
 void sub_80FB260();
 void UpdateRegionMapCityBanner(void);
-void sub_80F6F64();
+void UpdateTrainerEyesRematchIconFlash();
 
 u8 PokenavList_MoveCursorUp(void);
 u8 PokenavList_MoveCursorDown(void);

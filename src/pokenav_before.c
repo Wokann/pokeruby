@@ -1270,7 +1270,7 @@ void VBlankCB_PokenavTrainerEyes()
     LoadOam();
     ProcessSpriteCopyRequests();
     TransferPlttBuffer();
-    sub_80F6F64();
+    UpdateTrainerEyesRematchIconFlash();
 }
 
 void VBlankCB_PokenavSpritesOnly()
@@ -1555,7 +1555,7 @@ void HandleMainMenuInput()
 		}
 		break;
     case 6:
-        sub_80F6C20();
+        BuildTrainerEyesList();
         if (gPokenavState->numRegistered != 0)
         {
             PlaySE(SE_SELECT);
@@ -3039,7 +3039,7 @@ void OpenTrainerEyesList()
 			gPokenavState->callbackStep++;
         break;
     case 11:
-        sub_80F6F10();
+        InitTrainerEyesRematchIconFlash();
         BeginNormalPaletteFade(gPokenavState->palettes, -1, 16, 0, RGB_BLACK);
         SetVBlankCallback(&VBlankCB_PokenavTrainerEyes);
         gPokenavState->callbackStep++;
@@ -3130,16 +3130,16 @@ void HandleTrainerEyesDetails()
     case 3:
         if (!UpdateTrainerEyesDetailScroll())
         {
-			sub_80F6FB8(0x1);
+			SetTrainerEyesRematchIconWindow(0x1);
 			gPokenavState->callbackStep++;
 		}
         break;
     case 4:
-        sub_80F6DB8();
+        InitTrainerEyesPortrait();
         gPokenavState->callbackStep++;
         break;
     case 5:
-        sub_80F700C((u8 *)(gSharedMem + 0x8788), *(u16 *)(gSharedMem + 0x8788 - 0x1A));
+        BufferTrainerEyesListRowText((u8 *)(gSharedMem + 0x8788), *(u16 *)(gSharedMem + 0x8788 - 0x1A));
         CreateTrainerEyesNameSprites((u8 *)(gSharedMem + 0x8788));
         gPokenavState->callbackStep++;
         break;
@@ -3147,20 +3147,20 @@ void HandleTrainerEyesDetails()
         LoadTrainerEyesDescriptionLines();
         gPokenavState->callbackStep++;
     case 7:
-        if (!sub_80F6E9C() && !PrintTrainerEyesDescriptionStep())
+        if (!SlideTrainerEyesPortraitIn() && !PrintTrainerEyesDescriptionStep())
 			gPokenavState->callbackStep++;
         break;
     case 8:
         if (JOY_HELD(DPAD_UP) && gPokenavState->currIndex)
         {
 			PlaySE(SE_SELECT);
-			sub_80F708C(-1);
+			ChangeTrainerEyesDetailSelection(-1);
 			gPokenavState->callbackStep = 0x10;
         }
         else if (JOY_HELD(DPAD_DOWN) && gPokenavState->currIndex < gPokenavState->lastListIndex)
         {
 			PlaySE(SE_SELECT);
-			sub_80F708C(1);
+			ChangeTrainerEyesDetailSelection(1);
 			gPokenavState->callbackStep = 0x10;
         }
 		else if (JOY_NEW(B_BUTTON))
@@ -3172,9 +3172,9 @@ void HandleTrainerEyesDetails()
         }
         break;
     case 9:
-        if (!sub_80F6ED4() && !EraseTrainerEyesDescriptionStep())
+        if (!SlideTrainerEyesPortraitOut() && !EraseTrainerEyesDescriptionStep())
         {
-			sub_80F6FB8(0);
+			SetTrainerEyesRematchIconWindow(0);
 			DestroyTrainerEyesPortrait();
 			gPokenavState->callbackStep++;
 		}
@@ -3206,7 +3206,7 @@ void HandleTrainerEyesDetails()
         PausePokenavCallbackForLink();
         break;
     case 16:
-        if (!sub_80F70FC())
+        if (!UpdateTrainerEyesDetailSelection())
 			gPokenavState->callbackStep++;
         break;
     case 17:
@@ -3229,7 +3229,7 @@ void TrainerEyes_ReturnToMainMenu()
         {
 			DestroyListArrows();
 			DestroyPokenavLeftHeaderSprites(0x2);
-			sub_80F6FFC();
+			StopTrainerEyesRematchIconFlash();
 			gPokenavState->callbackStep++;
 		}
         break;
