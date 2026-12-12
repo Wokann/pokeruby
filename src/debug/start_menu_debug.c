@@ -143,9 +143,9 @@ u8 DebugMenu_OpenMurakawa(void);
 #if !(ENGLISH && REVISION == 0)
 u8 DebugMenu_OpenKiwa(void);
 #endif
-u8 DebugMenu_8076CBC(void);
-u8 DebugMenu_8076CC0(void);
-u8 DebugMenu_8076CD4(void);
+u8 DebugMenu_TestMenuHeaderNoOp(void);
+u8 DebugMenu_OpenDisabledTest2(void);
+u8 DebugMenu_BgTestNoOp(void);
 u8 DebugMenu_OpenBattlePartyEditor(void);
 u8 DebugMenu_OpenBerryBlender(void);
 u8 DebugMenu_OpenLinkTest(void);
@@ -321,9 +321,9 @@ const u8 gTestMenu_ConverterText[] = _("Converter");
 
 const struct MenuAction gDebug_TestMenuItems[] =
 {
-    { gTestMenu_TestMenuHeaderText,  DebugMenu_8076CBC }, // Disabled - nop header
-    { gTestMenu_Test2Text,           DebugMenu_8076CC0 }, // Disabled - freezes game (likely went to tomohara menu
-    { gTestMenu_BGTestText,          DebugMenu_8076CD4 }, // Disabled - nop
+    { gTestMenu_TestMenuHeaderText,  DebugMenu_TestMenuHeaderNoOp }, // Disabled
+    { gTestMenu_Test2Text,           DebugMenu_OpenDisabledTest2 }, // Disabled
+    { gTestMenu_BGTestText,          DebugMenu_BgTestNoOp }, // Disabled
     { gTestMenu_BattleText,          DebugMenu_OpenBattlePartyEditor },
     { gTestMenu_PokeblockTestText,   DebugMenu_OpenBerryBlender },
     { gTestMenu_LinkTest2Text,       DebugMenu_OpenLinkTest },
@@ -491,18 +491,18 @@ u8 DebugMenu_ContinueSavedGame(void)
     return FALSE;
 }
 
-u8 DebugMenu_8076CBC(void)
+u8 DebugMenu_TestMenuHeaderNoOp(void)
 {
     return FALSE;
 }
 
-u8 DebugMenu_8076CC0(void)
+u8 DebugMenu_OpenDisabledTest2(void)
 {
     SetMainCallback2(CB2_DebugMenuTest2NoOp);
     return FALSE;
 }
 
-u8 DebugMenu_8076CD4(void)
+u8 DebugMenu_BgTestNoOp(void)
 {
     return FALSE;
 }
