@@ -189,7 +189,7 @@ gDebugActiveObjectEventCount = .;
 // field_control_avatar.c
 SYMBOL(gSelectedObjectEvent, 4)
 
-// ???
+// party_menu.c
 SYMBOL(gPokemonItemUseCallback, 4)
 
 // start_menu.c

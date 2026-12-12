@@ -112,7 +112,7 @@ static void DrawPartyMenuMonBackgroundWithStatus(const u8 *coords, u8 monIndex, 
 static void DrawBattleTowerOkButton(u8 paletteNum);
 static void DrawPartyMenuCancelButton(u8 paletteNum);
 
-COMMON_DATA void (*gPokemonItemUseCallback)(u8 taskId, u16 itemId, TaskFunc taskFunc) = NULL;
+COMMON_DATA void (*gPokemonItemUseCallback)(u8 taskId, u16 itemId, TaskFunc task) = NULL;
 
 EWRAM_DATA u8 gUnknown_0202E8F4 = 0;
 EWRAM_DATA u8 gSelectedMonPartyId = 0;
@@ -2878,11 +2878,11 @@ bool8 MonKnowsMove(struct Pokemon *mon, u16 move)
     return FALSE;
 }
 
-void ItemUseCB_TMHM(u8 taskId, u16 move, TaskFunc func)
+void ItemUseCB_TMHM(u8 taskId, u16 itemId, TaskFunc task)
 {
     PlaySE(SE_SELECT);
     gTasks[taskId].func = TaskDummy;
-    SetPartyMenuItemUseContext(taskId, move, func);
+    SetPartyMenuItemUseContext(taskId, itemId, task);
     CreateTask(Task_TryLearnTMMove, 5);
 }
 
@@ -3341,7 +3341,7 @@ bool8 ExecuteTableBasedItemEffect_(u8 partyMonIndex, u16 item, u8 monMoveIndex)
         return ExecuteTableBasedItemEffect(&gPlayerParty[partyMonIndex], item, partyMonIndex, monMoveIndex);
 }
 
-void ItemUseCB_Medicine(u8 taskId, u16 item, TaskFunc task)
+void ItemUseCB_Medicine(u8 taskId, u16 itemId, TaskFunc task)
 {
     u8 itemEffectTaskId;
     bool8 canHeal = FALSE;
@@ -3349,10 +3349,10 @@ void ItemUseCB_Medicine(u8 taskId, u16 item, TaskFunc task)
 
     gTasks[taskId].func = TaskDummy;
     itemEffectTaskId = CreateTask(TaskDummy, 5);
-    SetPartyMenuItemUseContext(taskId, item, task);
-    if (!IsMedicineIneffective(gPartyMenu.pokemon, item))
+    SetPartyMenuItemUseContext(taskId, itemId, task);
+    if (!IsMedicineIneffective(gPartyMenu.pokemon, itemId))
     {
-        canHeal = IsHPRecoveryItem(item);
+        canHeal = IsHPRecoveryItem(itemId);
         if (canHeal == TRUE)
         {
             gTasks[itemEffectTaskId].tMaxHP = GetMonData(gPartyMenu.pokemon, MON_DATA_MAX_HP);
@@ -3364,7 +3364,7 @@ void ItemUseCB_Medicine(u8 taskId, u16 item, TaskFunc task)
                 gTasks[itemEffectTaskId].tStartHP = 0;
             }
         }
-        cannotUse = ExecuteTableBasedItemEffect_(gPartyMenu.primarySelectedMonIndex, item, 0);
+        cannotUse = ExecuteTableBasedItemEffect_(gPartyMenu.primarySelectedMonIndex, itemId, 0);
     }
     else
     {
@@ -3383,7 +3383,7 @@ void ItemUseCB_Medicine(u8 taskId, u16 item, TaskFunc task)
         u8 statusAndPkrs;
 
         gUnknown_0202E8F4 = 1;
-        if (!IsBlueYellowRedFlute(item))
+        if (!IsBlueYellowRedFlute(itemId))
             PlaySE(SE_USE_ITEM);
         else
             PlaySE(SE_GLASS_FLUTE);
@@ -3405,9 +3405,9 @@ void ItemUseCB_Medicine(u8 taskId, u16 item, TaskFunc task)
         else
         {
             GetMonNickname(gPartyMenu.pokemon, gStringVar1);
-            if (!IsBlueYellowRedFlute(item))
-                RemoveBagItem(item, 1);
-            GetMedicineItemEffectMessage(item);
+            if (!IsBlueYellowRedFlute(itemId))
+                RemoveBagItem(itemId, 1);
+            GetMedicineItemEffectMessage(itemId);
             TryPrintPartyMenuMonNickname(gPartyMenu.primarySelectedMonIndex, gPartyMenu.pokemon);
             DisplayPartyMenuMessage(gStringVar4, TRUE);
             gTasks[itemEffectTaskId].func = Task_WaitForPartyMenuMessage;
@@ -3425,11 +3425,11 @@ bool8 IsBlueYellowRedFlute(u16 item)
         return FALSE;
 }
 
-void ItemUseCB_SacredAsh(u8 taskId, u16 item, TaskFunc func)
+void ItemUseCB_SacredAsh(u8 taskId, u16 itemId, TaskFunc task)
 {
-    gPartyMenu.followupCallback = func;
+    gPartyMenu.followupCallback = task;
     gPartyMenu.menuTaskId = taskId;
-    gPartyMenu.secondarySelectedIndex = item;
+    gPartyMenu.secondarySelectedIndex = itemId;
     gPartyMenu.primarySelectedMonIndex = 0;
     gPartyMenu.afterHpAnimationCallback = Task_SacredAshLoop;
     ePartyMenu2.pmSacredAshRestoreInProgress = 0;
@@ -3558,18 +3558,18 @@ void Task_HandleWhichMoveInput(u8 taskId)
     }
 }
 
-void ItemUseCB_PPRecovery(u8 taskId, u16 item, TaskFunc c)
+void ItemUseCB_PPRecovery(u8 taskId, u16 itemId, TaskFunc task)
 {
     const u8 *itemEffect;
     u8 taskId2;
 
-    if (item == ITEM_ENIGMA_BERRY)
+    if (itemId == ITEM_ENIGMA_BERRY)
         itemEffect = gSaveBlock1.enigmaBerry.itemEffect;
     else
-        itemEffect = gItemEffectTable[item - ITEM_POTION];
+        itemEffect = gItemEffectTable[itemId - ITEM_POTION];
     gTasks[taskId].func = TaskDummy;
     taskId2 = CreateTask(TaskDummy, 5);
-    SetPartyMenuItemUseContext(taskId, item, c);
+    SetPartyMenuItemUseContext(taskId, itemId, task);
     if (!(itemEffect[4] & ITEM4_HEAL_PP_ONE))
     {
         gTasks[taskId2].data[11] = 0;
@@ -3629,10 +3629,10 @@ void TryUsePPItem(u8 taskId)
     gTasks[taskId].func = Task_WaitForPartyMenuMessage;
 }
 
-void ItemUseCB_PPUp(u8 taskId, u16 b, TaskFunc c)
+void ItemUseCB_PPUp(u8 taskId, u16 itemId, TaskFunc task)
 {
     gTasks[taskId].func = TaskDummy;
-    SetPartyMenuItemUseContext(taskId, b, c);
+    SetPartyMenuItemUseContext(taskId, itemId, task);
     PlaySE(SE_SELECT);
     PrintPartyMenuPromptText(PARTY_MSG_BOOST_PP_WHICH_MOVE, 3);
     ShowMoveSelectWindow(gPartyMenu.primarySelectedMonIndex);
@@ -3670,19 +3670,19 @@ const u8 gDebugText_ExecutionCountAndTime[] = _(
 
 #endif
 
-void ItemUseCB_RareCandy(u8 taskId, u16 item, TaskFunc c)
+void ItemUseCB_RareCandy(u8 taskId, u16 itemId, TaskFunc task)
 {
     u8 i;
     bool8 noEffect;
 
     gTasks[taskId].func = TaskDummy;
-    SetPartyMenuItemUseContext(taskId, item, c);
+    SetPartyMenuItemUseContext(taskId, itemId, task);
 
     if (GetMonData(gPartyMenu.pokemon, MON_DATA_LEVEL) != MAX_LEVEL)
     {
         for (i = 0; i < NUM_STATS; i++)
             ePartyMenu2.pmStatGrowths[i] = GetMonData(gPartyMenu.pokemon, StatDataTypes[i]);
-        noEffect = ExecuteTableBasedItemEffect_(gPartyMenu.primarySelectedMonIndex, item, 0);
+        noEffect = ExecuteTableBasedItemEffect_(gPartyMenu.primarySelectedMonIndex, itemId, 0);
     }
     else
         noEffect = TRUE;
@@ -3701,7 +3701,7 @@ void ItemUseCB_RareCandy(u8 taskId, u16 item, TaskFunc c)
         gUnknown_0202E8F4 = 1;
         PlayFanfareByFanfareNum(FANFARE_LEVEL_UP);
         UpdateMonDisplayInfoAfterRareCandy(gPartyMenu.primarySelectedMonIndex, gPartyMenu.pokemon);
-        RemoveBagItem(item, 1);
+        RemoveBagItem(itemId, 1);
         GetMonNickname(gPartyMenu.pokemon, gStringVar1);
         level = GetMonData(gPartyMenu.pokemon, MON_DATA_LEVEL);
         ConvertIntToDecimalStringN(gStringVar2, level, STR_CONV_MODE_LEFT_ALIGN, 3);
@@ -3944,12 +3944,12 @@ static void Task_FinishPartyMenuMoveLearning(u8 taskId)
     DestroyTask(taskId);
 }
 
-void ItemUseCB_EvolutionStone(u8 taskId, u16 evolutionStoneItem, TaskFunc c)
+void ItemUseCB_EvolutionStone(u8 taskId, u16 evolutionStoneItem, TaskFunc task)
 {
     PlaySE(SE_SELECT);
 
     gTasks[taskId].func = TaskDummy;
-    SetPartyMenuItemUseContext(taskId, evolutionStoneItem, c);
+    SetPartyMenuItemUseContext(taskId, evolutionStoneItem, task);
 
     gCB2_AfterEvolution = CB2_BagMenuFromStartMenu;
 
