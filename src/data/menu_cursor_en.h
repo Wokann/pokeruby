@@ -18,29 +18,29 @@ const u8 OutlineCursorTiles_13[] = INCBIN_U8("graphics/interface/outline_cursor_
 const u8 OutlineCursorTiles_14[] = INCBIN_U8("graphics/interface/outline_cursor_14.4bpp");
 const u8 OutlineCursorTiles_15[] = INCBIN_U8("graphics/interface/outline_cursor_15.4bpp");
 
-const struct OamData gOamData_842F11C = {
+const struct OamData gOamData_OutlineCursor = {
     .objMode = ST_OAM_OBJ_NORMAL,
     .shape = SPRITE_SHAPE(8x16)
 };
-const struct OamData gOamData_842F124 = {
+const struct OamData gOamData_OutlineCursorWindow = {
     .objMode = ST_OAM_OBJ_WINDOW,
     .shape = SPRITE_SHAPE(8x16)
 };
-const struct OamData gOamData_842F12C = {
+const struct OamData gOamData_BlendedOutlineCursor = {
     .objMode = ST_OAM_OBJ_NORMAL,
     .shape = SPRITE_SHAPE(8x16)
 };
 
-const union AnimCmd gSpriteAnim_842F134[] = {
+const union AnimCmd gSpriteAnim_OutlineCursor[] = {
     ANIMCMD_FRAME(0, 63),
     ANIMCMD_END
 };
 
-const union AnimCmd *const gSpriteAnimTable_842F13C[] = {
-    gSpriteAnim_842F134
+const union AnimCmd *const gSpriteAnimTable_OutlineCursor[] = {
+    gSpriteAnim_OutlineCursor
 };
 
-const struct SpriteSheet gUnknown_0842F140[] = {
+const struct SpriteSheet gOutlineCursorSpriteSheets[] = {
     { OutlineCursorTiles_00, 0x1C0, 0xFFF0 },
     { OutlineCursorTiles_01, 0x1C0, 0xFFF0 },
     { OutlineCursorTiles_02, 0x1C0, 0xFFF0 },
@@ -59,7 +59,7 @@ const struct SpriteSheet gUnknown_0842F140[] = {
     { OutlineCursorTiles_15, 0x1C0, 0xFFF0 }
 };
 
-const struct SpriteSheet gUnknown_0842F1C0[] = {
+const struct SpriteSheet gBlendedOutlineCursorSpriteSheets[] = {
     { OutlineCursorTiles_00, 0x1C0, 0xFFF1 },
     { OutlineCursorTiles_01, 0x1C0, 0xFFF1 },
     { OutlineCursorTiles_02, 0x1C0, 0xFFF1 },
@@ -78,90 +78,90 @@ const struct SpriteSheet gUnknown_0842F1C0[] = {
     { OutlineCursorTiles_15, 0x1C0, 0xFFF1 }
 };
 
-const struct SpritePalette gUnknown_0842F240 = {
-    gUnknown_0203A360, 0xfff0
+const struct SpritePalette gOutlineCursorSpritePalette = {
+    sMenuCursorPalette, 0xfff0
 };
-const struct SpritePalette gUnknown_0842F248 = {
-    gUnknown_0203A360, 0xfff1
+const struct SpritePalette gBlendedOutlineCursorSpritePalette = {
+    sMenuCursorPalette, 0xfff1
 };
 
-const struct SpriteTemplate gSpriteTemplate_842F250[] = {
+const struct SpriteTemplate gOutlineCursorSpriteTemplates[] = {
     {
-        0xfff0, 0xfff0, &gOamData_842F11C, gSpriteAnimTable_842F13C, NULL, gDummySpriteAffineAnimTable, SpriteCallbackDummy
+        0xfff0, 0xfff0, &gOamData_OutlineCursor, gSpriteAnimTable_OutlineCursor, NULL, gDummySpriteAffineAnimTable, SpriteCallbackDummy
     }, {
-        0xfff0, TAG_NONE, &gOamData_842F11C, gSpriteAnimTable_842F13C, NULL, gDummySpriteAffineAnimTable, SpriteCallbackDummy
+        0xfff0, TAG_NONE, &gOamData_OutlineCursor, gSpriteAnimTable_OutlineCursor, NULL, gDummySpriteAffineAnimTable, SpriteCallbackDummy
     }, {
-        0xfff0, TAG_NONE, &gOamData_842F124, gSpriteAnimTable_842F13C, NULL, gDummySpriteAffineAnimTable, SpriteCallbackDummy
+        0xfff0, TAG_NONE, &gOamData_OutlineCursorWindow, gSpriteAnimTable_OutlineCursor, NULL, gDummySpriteAffineAnimTable, SpriteCallbackDummy
     }
 };
-const struct SpriteTemplate gSpriteTemplate_842F298[] = {
+const struct SpriteTemplate gBlendedOutlineCursorSpriteTemplates[] = {
     {
-        0xfff1, 0xfff1, &gOamData_842F12C, gSpriteAnimTable_842F13C, NULL, gDummySpriteAffineAnimTable, SpriteCallbackDummy
+        0xfff1, 0xfff1, &gOamData_BlendedOutlineCursor, gSpriteAnimTable_OutlineCursor, NULL, gDummySpriteAffineAnimTable, SpriteCallbackDummy
     }, {
-        0xfff1, TAG_NONE, &gOamData_842F12C, gSpriteAnimTable_842F13C, NULL, gDummySpriteAffineAnimTable, SpriteCallbackDummy
+        0xfff1, TAG_NONE, &gOamData_BlendedOutlineCursor, gSpriteAnimTable_OutlineCursor, NULL, gDummySpriteAffineAnimTable, SpriteCallbackDummy
     }
 };
 
 
-const struct Subsprite gSubspriteTable_842F2C8[] = {
+const struct Subsprite gSubsprites_BlendedOutlineCursor_Width0Or1[] = {
     {  -1, 0, SPRITE_SHAPE(8x16), SPRITE_SIZE(8x16), 0, 0 },
     {   1, 0, SPRITE_SHAPE(8x16), SPRITE_SIZE(8x16), 4, 0 }
 };
 
-const struct Subsprite gSubspriteTable_842F2D8[] = {
+const struct Subsprite gSubsprites_BlendedOutlineCursor_Width2[] = {
     {  -1, 0, SPRITE_SHAPE(8x16), SPRITE_SIZE(8x16), 0, 0 },
     {   1, 0, SPRITE_SHAPE(8x16), SPRITE_SIZE(8x16), 2, 0 },
     {   9, 0, SPRITE_SHAPE(8x16), SPRITE_SIZE(8x16), 4, 0 }
 };
 
-const struct Subsprite gSubspriteTable_842F2F0[] = {
+const struct Subsprite gSubsprites_BlendedOutlineCursor_Width3[] = {
     {  -1, 0, SPRITE_SHAPE(8x16), SPRITE_SIZE(8x16), 0, 0 },
     {   1, 0, SPRITE_SHAPE(8x16), SPRITE_SIZE(8x16), 2, 0 },
     {   9, 0, SPRITE_SHAPE(8x16), SPRITE_SIZE(8x16), 2, 0 },
     {  17, 0, SPRITE_SHAPE(8x16), SPRITE_SIZE(8x16), 4, 0 }
 };
 
-const struct Subsprite gSubspriteTable_842F310[] = {
+const struct Subsprite gSubsprites_BlendedOutlineCursor_Width4[] = {
     {  -1, 0, SPRITE_SHAPE(8x16), SPRITE_SIZE(8x16), 0, 0 },
     {   1, 0, SPRITE_SHAPE(32x16), SPRITE_SIZE(32x16), 6, 0 },
     {  25, 0, SPRITE_SHAPE(8x16), SPRITE_SIZE(8x16), 4, 0 }
 };
 
-const struct Subsprite gSubspriteTable_842F328[] = {
+const struct Subsprite gSubsprites_BlendedOutlineCursor_Width5[] = {
     {  -1, 0, SPRITE_SHAPE(8x16), SPRITE_SIZE(8x16), 0, 0 },
     {   1, 0, SPRITE_SHAPE(32x16), SPRITE_SIZE(32x16), 6, 0 },
     {  33, 0, SPRITE_SHAPE(8x16), SPRITE_SIZE(8x16), 4, 0 }
 };
 
-const struct Subsprite gSubspriteTable_842F340[] = {
+const struct Subsprite gSubsprites_BlendedOutlineCursor_Width6[] = {
     {  -1, 0, SPRITE_SHAPE(8x16), SPRITE_SIZE(8x16), 0, 0 },
     {   1, 0, SPRITE_SHAPE(8x16), SPRITE_SIZE(8x16), 2, 0 },
     {   9, 0, SPRITE_SHAPE(32x16), SPRITE_SIZE(32x16), 6, 0 },
     {  41, 0, SPRITE_SHAPE(8x16), SPRITE_SIZE(8x16), 4, 0 }
 };
 
-const struct Subsprite gSubspriteTable_842F360[] = {
+const struct Subsprite gSubsprites_BlendedOutlineCursor_Width7[] = {
     {  -1, 0, SPRITE_SHAPE(8x16), SPRITE_SIZE(8x16), 0, 0 },
     {   1, 0, SPRITE_SHAPE(32x16), SPRITE_SIZE(32x16), 6, 0 },
     {  17, 0, SPRITE_SHAPE(32x16), SPRITE_SIZE(32x16), 6, 0 },
     {  49, 0, SPRITE_SHAPE(8x16), SPRITE_SIZE(8x16), 4, 0 }
 };
 
-const struct Subsprite gSubspriteTable_842F380[] = {
+const struct Subsprite gSubsprites_BlendedOutlineCursor_Width8[] = {
     {  -1, 0, SPRITE_SHAPE(8x16), SPRITE_SIZE(8x16), 0, 0 },
     {   1, 0, SPRITE_SHAPE(32x16), SPRITE_SIZE(32x16), 6, 0 },
     {  25, 0, SPRITE_SHAPE(32x16), SPRITE_SIZE(32x16), 6, 0 },
     {  57, 0, SPRITE_SHAPE(8x16), SPRITE_SIZE(8x16), 4, 0 }
 };
 
-const struct Subsprite gSubspriteTable_842F3A0[] = {
+const struct Subsprite gSubsprites_BlendedOutlineCursor_Width9[] = {
     {  -1, 0, SPRITE_SHAPE(8x16), SPRITE_SIZE(8x16), 0, 0 },
     {   1, 0, SPRITE_SHAPE(32x16), SPRITE_SIZE(32x16), 6, 0 },
     {  33, 0, SPRITE_SHAPE(32x16), SPRITE_SIZE(32x16), 6, 0 },
     {  65, 0, SPRITE_SHAPE(8x16), SPRITE_SIZE(8x16), 4, 0 }
 };
 
-const struct Subsprite gSubspriteTable_842F3C0[] = {
+const struct Subsprite gSubsprites_BlendedOutlineCursor_Width10[] = {
     {  -1, 0, SPRITE_SHAPE(8x16), SPRITE_SIZE(8x16), 0, 0 },
     {   1, 0, SPRITE_SHAPE(8x16), SPRITE_SIZE(8x16), 2, 0 },
     {   9, 0, SPRITE_SHAPE(32x16), SPRITE_SIZE(32x16), 6, 0 },
@@ -169,7 +169,7 @@ const struct Subsprite gSubspriteTable_842F3C0[] = {
     {  73, 0, SPRITE_SHAPE(8x16), SPRITE_SIZE(8x16), 4, 0 }
 };
 
-const struct Subsprite gSubspriteTable_842F3E8[] = {
+const struct Subsprite gSubsprites_BlendedOutlineCursor_Width11[] = {
     {  -1, 0, SPRITE_SHAPE(8x16), SPRITE_SIZE(8x16), 0, 0 },
     {   1, 0, SPRITE_SHAPE(32x16), SPRITE_SIZE(32x16), 6, 0 },
     {  33, 0, SPRITE_SHAPE(32x16), SPRITE_SIZE(32x16), 6, 0 },
@@ -177,7 +177,7 @@ const struct Subsprite gSubspriteTable_842F3E8[] = {
     {  81, 0, SPRITE_SHAPE(8x16), SPRITE_SIZE(8x16), 4, 0 }
 };
 
-const struct Subsprite gSubspriteTable_842F410[] = {
+const struct Subsprite gSubsprites_BlendedOutlineCursor_Width12[] = {
     {  -1, 0, SPRITE_SHAPE(8x16), SPRITE_SIZE(8x16), 0, 0 },
     {   1, 0, SPRITE_SHAPE(32x16), SPRITE_SIZE(32x16), 6, 0 },
     {  33, 0, SPRITE_SHAPE(32x16), SPRITE_SIZE(32x16), 6, 0 },
@@ -185,7 +185,7 @@ const struct Subsprite gSubspriteTable_842F410[] = {
     {  89, 0, SPRITE_SHAPE(8x16), SPRITE_SIZE(8x16), 4, 0 }
 };
 
-const struct Subsprite gSubspriteTable_842F438[] = {
+const struct Subsprite gSubsprites_BlendedOutlineCursor_Width13[] = {
     {  -1, 0, SPRITE_SHAPE(8x16), SPRITE_SIZE(8x16), 0, 0 },
     {   1, 0, SPRITE_SHAPE(32x16), SPRITE_SIZE(32x16), 6, 0 },
     {  33, 0, SPRITE_SHAPE(32x16), SPRITE_SIZE(32x16), 6, 0 },
@@ -193,7 +193,7 @@ const struct Subsprite gSubspriteTable_842F438[] = {
     {  97, 0, SPRITE_SHAPE(8x16), SPRITE_SIZE(8x16), 4, 0 }
 };
 
-const struct Subsprite gSubspriteTable_842F460[] = {
+const struct Subsprite gSubsprites_BlendedOutlineCursor_Width14[] = {
     {  -1, 0, SPRITE_SHAPE(8x16), SPRITE_SIZE(8x16), 0, 0 },
     {   1, 0, SPRITE_SHAPE(8x16), SPRITE_SIZE(8x16), 2, 0 },
     {   9, 0, SPRITE_SHAPE(32x16), SPRITE_SIZE(32x16), 6, 0 },
@@ -202,7 +202,7 @@ const struct Subsprite gSubspriteTable_842F460[] = {
     { 105, 0, SPRITE_SHAPE(8x16), SPRITE_SIZE(8x16), 4, 0 }
 };
 
-const struct Subsprite gSubspriteTable_842F490[] = {
+const struct Subsprite gSubsprites_BlendedOutlineCursor_Width15[] = {
     {  -1, 0, SPRITE_SHAPE(8x16), SPRITE_SIZE(8x16), 0, 0 },
     {   1, 0, SPRITE_SHAPE(32x16), SPRITE_SIZE(32x16), 6, 0 },
     {  33, 0, SPRITE_SHAPE(32x16), SPRITE_SIZE(32x16), 6, 0 },
@@ -211,7 +211,7 @@ const struct Subsprite gSubspriteTable_842F490[] = {
     { 113, 0, SPRITE_SHAPE(8x16), SPRITE_SIZE(8x16), 4, 0 }
 };
 
-const struct Subsprite gSubspriteTable_842F4C0[] = {
+const struct Subsprite gSubsprites_BlendedOutlineCursor_Width16[] = {
     {  -1, 0, SPRITE_SHAPE(8x16), SPRITE_SIZE(8x16), 0, 0 },
     {   1, 0, SPRITE_SHAPE(32x16), SPRITE_SIZE(32x16), 6, 0 },
     {  33, 0, SPRITE_SHAPE(32x16), SPRITE_SIZE(32x16), 6, 0 },
@@ -220,7 +220,7 @@ const struct Subsprite gSubspriteTable_842F4C0[] = {
     { 121, 0, SPRITE_SHAPE(8x16), SPRITE_SIZE(8x16), 4, 0 }
 };
 
-const struct Subsprite gSubspriteTable_842F4F0[] = {
+const struct Subsprite gSubsprites_BlendedOutlineCursor_Width17[] = {
     {  -1, 0, SPRITE_SHAPE(8x16), SPRITE_SIZE(8x16), 0, 0 },
     {   1, 0, SPRITE_SHAPE(32x16), SPRITE_SIZE(32x16), 6, 0 },
     {  33, 0, SPRITE_SHAPE(32x16), SPRITE_SIZE(32x16), 6, 0 },
@@ -229,7 +229,7 @@ const struct Subsprite gSubspriteTable_842F4F0[] = {
     { 129, 0, SPRITE_SHAPE(8x16), SPRITE_SIZE(8x16), 4, 0 }
 };
 
-const struct Subsprite gSubspriteTable_842F520[] = {
+const struct Subsprite gSubsprites_BlendedOutlineCursor_Width18[] = {
     {  -1, 0, SPRITE_SHAPE(8x16), SPRITE_SIZE(8x16), 0, 0 },
     {   1, 0, SPRITE_SHAPE(8x16), SPRITE_SIZE(8x16), 2, 0 },
     {   9, 0, SPRITE_SHAPE(32x16), SPRITE_SIZE(32x16), 6, 0 },
@@ -239,97 +239,97 @@ const struct Subsprite gSubspriteTable_842F520[] = {
     { 137, 0, SPRITE_SHAPE(8x16), SPRITE_SIZE(8x16), 4, 0 }
 };
 
-const struct Subsprite gSubspriteTable_842F558[] = {
+const struct Subsprite gSubsprites_OutlineCursorWindow[] = {
     {  -1, 0, SPRITE_SHAPE(8x16), SPRITE_SIZE(8x16), 0, 0 },
     {   7, 0, SPRITE_SHAPE(32x16), SPRITE_SIZE(32x16), 6, 0 },
     {  35, 0, SPRITE_SHAPE(8x16), SPRITE_SIZE(8x16), 4, 0 }
 };
 
 const struct Subsprite *const gUnknown_0842F570[] = {
-    gSubspriteTable_842F2C8,
-    gSubspriteTable_842F2C8,
-    gSubspriteTable_842F2D8,
-    gSubspriteTable_842F2F0,
-    gSubspriteTable_842F310,
-    gSubspriteTable_842F328,
-    gSubspriteTable_842F340,
-    gSubspriteTable_842F360,
-    gSubspriteTable_842F380,
-    gSubspriteTable_842F3A0,
-    gSubspriteTable_842F3C0,
-    gSubspriteTable_842F3E8,
-    gSubspriteTable_842F410,
-    gSubspriteTable_842F438,
-    gSubspriteTable_842F460,
-    gSubspriteTable_842F490,
-    gSubspriteTable_842F4C0,
-    gSubspriteTable_842F4F0,
-    gSubspriteTable_842F520
+    gSubsprites_BlendedOutlineCursor_Width0Or1,
+    gSubsprites_BlendedOutlineCursor_Width0Or1,
+    gSubsprites_BlendedOutlineCursor_Width2,
+    gSubsprites_BlendedOutlineCursor_Width3,
+    gSubsprites_BlendedOutlineCursor_Width4,
+    gSubsprites_BlendedOutlineCursor_Width5,
+    gSubsprites_BlendedOutlineCursor_Width6,
+    gSubsprites_BlendedOutlineCursor_Width7,
+    gSubsprites_BlendedOutlineCursor_Width8,
+    gSubsprites_BlendedOutlineCursor_Width9,
+    gSubsprites_BlendedOutlineCursor_Width10,
+    gSubsprites_BlendedOutlineCursor_Width11,
+    gSubsprites_BlendedOutlineCursor_Width12,
+    gSubsprites_BlendedOutlineCursor_Width13,
+    gSubsprites_BlendedOutlineCursor_Width14,
+    gSubsprites_BlendedOutlineCursor_Width15,
+    gSubsprites_BlendedOutlineCursor_Width16,
+    gSubsprites_BlendedOutlineCursor_Width17,
+    gSubsprites_BlendedOutlineCursor_Width18
 };
 
-const struct Subsprite *const gUnknown_0842F5BC[] = {
-    gSubspriteTable_842F558
+const struct Subsprite *const gOutlineCursorWindowSubspritePointers[] = {
+    gSubsprites_OutlineCursorWindow
 };
 
-const struct SubspriteTable gSubspriteTables_842F5C0[] = {
-    {1, gMenuCursorSubsprites},
-    {1, gMenuCursorSubsprites},
-    {2, gMenuCursorSubsprites},
-    {3, gMenuCursorSubsprites},
-    {4, gMenuCursorSubsprites},
-    {5, gMenuCursorSubsprites},
-    {6, gMenuCursorSubsprites},
-    {7, gMenuCursorSubsprites},
-    {8, gMenuCursorSubsprites},
-    {9, gMenuCursorSubsprites},
-    {10, gMenuCursorSubsprites},
-    {11, gMenuCursorSubsprites},
-    {12, gMenuCursorSubsprites},
-    {13, gMenuCursorSubsprites},
-    {14, gMenuCursorSubsprites},
-    {15, gMenuCursorSubsprites},
-    {1, gMenuCursorSubsprites},
-    {17, gMenuCursorSubsprites},
-    {18, gMenuCursorSubsprites},
-    {19, gMenuCursorSubsprites},
-    {20, gMenuCursorSubsprites},
-    {21, gMenuCursorSubsprites},
-    {22, gMenuCursorSubsprites},
-    {23, gMenuCursorSubsprites},
-    {24, gMenuCursorSubsprites},
-    {25, gMenuCursorSubsprites},
-    {26, gMenuCursorSubsprites},
-    {27, gMenuCursorSubsprites},
-    {28, gMenuCursorSubsprites},
-    {29, gMenuCursorSubsprites},
-    {30, gMenuCursorSubsprites},
-    {31, gMenuCursorSubsprites}
+const struct SubspriteTable gDynamicOutlineCursorSubspriteTables[] = {
+    {1, sMenuCursorSubsprites},
+    {1, sMenuCursorSubsprites},
+    {2, sMenuCursorSubsprites},
+    {3, sMenuCursorSubsprites},
+    {4, sMenuCursorSubsprites},
+    {5, sMenuCursorSubsprites},
+    {6, sMenuCursorSubsprites},
+    {7, sMenuCursorSubsprites},
+    {8, sMenuCursorSubsprites},
+    {9, sMenuCursorSubsprites},
+    {10, sMenuCursorSubsprites},
+    {11, sMenuCursorSubsprites},
+    {12, sMenuCursorSubsprites},
+    {13, sMenuCursorSubsprites},
+    {14, sMenuCursorSubsprites},
+    {15, sMenuCursorSubsprites},
+    {1, sMenuCursorSubsprites},
+    {17, sMenuCursorSubsprites},
+    {18, sMenuCursorSubsprites},
+    {19, sMenuCursorSubsprites},
+    {20, sMenuCursorSubsprites},
+    {21, sMenuCursorSubsprites},
+    {22, sMenuCursorSubsprites},
+    {23, sMenuCursorSubsprites},
+    {24, sMenuCursorSubsprites},
+    {25, sMenuCursorSubsprites},
+    {26, sMenuCursorSubsprites},
+    {27, sMenuCursorSubsprites},
+    {28, sMenuCursorSubsprites},
+    {29, sMenuCursorSubsprites},
+    {30, sMenuCursorSubsprites},
+    {31, sMenuCursorSubsprites}
 };
 
-const struct SubspriteTable gSubspriteTables_842F6C0[] = {
-    {ARRAY_COUNT(gSubspriteTable_842F2C8), gSubspriteTable_842F2C8},
-    {ARRAY_COUNT(gSubspriteTable_842F2C8), gSubspriteTable_842F2C8},
-    {ARRAY_COUNT(gSubspriteTable_842F2D8), gSubspriteTable_842F2D8},
-    {ARRAY_COUNT(gSubspriteTable_842F2F0), gSubspriteTable_842F2F0},
-    {ARRAY_COUNT(gSubspriteTable_842F310), gSubspriteTable_842F310},
-    {ARRAY_COUNT(gSubspriteTable_842F328), gSubspriteTable_842F328},
-    {ARRAY_COUNT(gSubspriteTable_842F340), gSubspriteTable_842F340},
-    {ARRAY_COUNT(gSubspriteTable_842F360), gSubspriteTable_842F360},
-    {ARRAY_COUNT(gSubspriteTable_842F380), gSubspriteTable_842F380},
-    {ARRAY_COUNT(gSubspriteTable_842F3A0), gSubspriteTable_842F3A0},
-    {ARRAY_COUNT(gSubspriteTable_842F3C0), gSubspriteTable_842F3C0},
-    {ARRAY_COUNT(gSubspriteTable_842F3E8), gSubspriteTable_842F3E8},
-    {ARRAY_COUNT(gSubspriteTable_842F410), gSubspriteTable_842F410},
-    {ARRAY_COUNT(gSubspriteTable_842F438), gSubspriteTable_842F438},
-    {ARRAY_COUNT(gSubspriteTable_842F460), gSubspriteTable_842F460},
-    {ARRAY_COUNT(gSubspriteTable_842F490), gSubspriteTable_842F490},
-    {ARRAY_COUNT(gSubspriteTable_842F4C0), gSubspriteTable_842F4C0},
-    {ARRAY_COUNT(gSubspriteTable_842F4F0), gSubspriteTable_842F4F0},
-    {ARRAY_COUNT(gSubspriteTable_842F520), gSubspriteTable_842F520}
+const struct SubspriteTable gBlendedOutlineCursorSubspriteTables[] = {
+    {ARRAY_COUNT(gSubsprites_BlendedOutlineCursor_Width0Or1), gSubsprites_BlendedOutlineCursor_Width0Or1},
+    {ARRAY_COUNT(gSubsprites_BlendedOutlineCursor_Width0Or1), gSubsprites_BlendedOutlineCursor_Width0Or1},
+    {ARRAY_COUNT(gSubsprites_BlendedOutlineCursor_Width2), gSubsprites_BlendedOutlineCursor_Width2},
+    {ARRAY_COUNT(gSubsprites_BlendedOutlineCursor_Width3), gSubsprites_BlendedOutlineCursor_Width3},
+    {ARRAY_COUNT(gSubsprites_BlendedOutlineCursor_Width4), gSubsprites_BlendedOutlineCursor_Width4},
+    {ARRAY_COUNT(gSubsprites_BlendedOutlineCursor_Width5), gSubsprites_BlendedOutlineCursor_Width5},
+    {ARRAY_COUNT(gSubsprites_BlendedOutlineCursor_Width6), gSubsprites_BlendedOutlineCursor_Width6},
+    {ARRAY_COUNT(gSubsprites_BlendedOutlineCursor_Width7), gSubsprites_BlendedOutlineCursor_Width7},
+    {ARRAY_COUNT(gSubsprites_BlendedOutlineCursor_Width8), gSubsprites_BlendedOutlineCursor_Width8},
+    {ARRAY_COUNT(gSubsprites_BlendedOutlineCursor_Width9), gSubsprites_BlendedOutlineCursor_Width9},
+    {ARRAY_COUNT(gSubsprites_BlendedOutlineCursor_Width10), gSubsprites_BlendedOutlineCursor_Width10},
+    {ARRAY_COUNT(gSubsprites_BlendedOutlineCursor_Width11), gSubsprites_BlendedOutlineCursor_Width11},
+    {ARRAY_COUNT(gSubsprites_BlendedOutlineCursor_Width12), gSubsprites_BlendedOutlineCursor_Width12},
+    {ARRAY_COUNT(gSubsprites_BlendedOutlineCursor_Width13), gSubsprites_BlendedOutlineCursor_Width13},
+    {ARRAY_COUNT(gSubsprites_BlendedOutlineCursor_Width14), gSubsprites_BlendedOutlineCursor_Width14},
+    {ARRAY_COUNT(gSubsprites_BlendedOutlineCursor_Width15), gSubsprites_BlendedOutlineCursor_Width15},
+    {ARRAY_COUNT(gSubsprites_BlendedOutlineCursor_Width16), gSubsprites_BlendedOutlineCursor_Width16},
+    {ARRAY_COUNT(gSubsprites_BlendedOutlineCursor_Width17), gSubsprites_BlendedOutlineCursor_Width17},
+    {ARRAY_COUNT(gSubsprites_BlendedOutlineCursor_Width18), gSubsprites_BlendedOutlineCursor_Width18}
 };
 
-const struct SubspriteTable gUnknown_0842F758[] = {
-    {3, gMenuCursorSubsprites}
+const struct SubspriteTable gOutlineCursorWindowSubspriteTable[] = {
+    {3, sMenuCursorSubsprites}
 };
 
 const struct Subsprite gUnknown_0842F760 = {
@@ -348,15 +348,15 @@ const struct Subsprite gUnknown_0842F778 = {
     .shape = SPRITE_SHAPE(8x16), .tileOffset = 2
 };
 
-const struct Subsprite gUnknown_0842F780 = {
+const struct Subsprite gOutlineCursorSubsprite_BodyLarge = {
     .shape = SPRITE_SHAPE(32x16), .size = SPRITE_SIZE(32x16), .tileOffset = 6
 };
 
-const struct Subsprite gUnknown_0842F788 = {
+const struct Subsprite gOutlineCursorSubsprite_BodySmall = {
     .shape = SPRITE_SHAPE(8x16), .tileOffset = 2
 };
 
-const struct Subsprite gUnknown_0842F790 = {
+const struct Subsprite gOutlineCursorSubsprite_Right = {
     .shape = SPRITE_SHAPE(8x16), .tileOffset = 4
 };
 

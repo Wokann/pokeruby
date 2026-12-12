@@ -720,7 +720,7 @@ struct Window *Menu_GetWindow(void)
 
 static void CreateMenuOutlineCursor(u8 subpriority, u8 widthInTiles)
 {
-    MenuCursor_Create814A5C0(subpriority, TAG_NONE, 12, RGB(31, 12, 11), TILE_WIDTH * widthInTiles);
+    CreateOutlineCursor(subpriority, TAG_NONE, 12, RGB(31, 12, 11), TILE_WIDTH * widthInTiles);
 }
 
 u8 InitMenu(u8 cursorSubpriority, u8 left, u8 top, u8 numChoices, u8 initialCursorPos, u8 cursorWidth)
@@ -749,17 +749,17 @@ u8 InitMenu(u8 cursorSubpriority, u8 left, u8 top, u8 numChoices, u8 initialCurs
 
 static void RedrawMenuCursor(u8 x, u8 y)
 {
-    MenuCursor_SetPos814A880((x + 1) * TILE_WIDTH, TILE_HEIGHT * y);
+    SetOutlineCursorPosition((x + 1) * TILE_WIDTH, TILE_HEIGHT * y);
 }
 
 void Menu_HideCursor()
 {
-    sub_814A904();
+    HideOutlineCursor();
 }
 
 void Menu_SetCursorWidthInPixels(u8 widthInPixels)
 {
-    sub_814A958(widthInPixels);
+    SetOutlineCursorWidth(widthInPixels);
 }
 
 void Menu_SetCursorWidthInTiles(u8 widthInTiles)

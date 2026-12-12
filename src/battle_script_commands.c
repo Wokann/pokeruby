@@ -5010,7 +5010,7 @@ void ShowBattleYesNoMenu(void)
     HandleBattleWindow(0x18, 8, 0x1D, 0xD, FALSE);
     Text_InitWindow(&gWindowTemplate_Contest_MoveDescription, gText_BattleYesNoChoice, 0x100, 0x19, 0x9);
     Text_PrintWindowToEnd(&gWindowTemplate_Contest_MoveDescription);
-    MenuCursor_Create814A5C0(0, 0xFFFF, 0xC, 0x2D9F, 0x20);
+    CreateOutlineCursor(0, 0xFFFF, 0xC, 0x2D9F, 0x20);
 }
 
 void HideBattleYesNoMenu(void)
@@ -8945,7 +8945,7 @@ void HandleBattleWindow(u8 xStart, u8 yStart, u8 xEnd, u8 yEnd, u8 clear)
 
 void UpdateBattleYesNoCursor(void)
 {
-    MenuCursor_SetPos814A880(0xC8, ((gBattleCommunication[CURSOR_POSITION] << 28) + 1207959552) >> 24); //what could that be?
+    SetOutlineCursorPosition(0xC8, ((gBattleCommunication[CURSOR_POSITION] << 28) + 1207959552) >> 24); //what could that be?
 }
 
 void nullsub_6(void)

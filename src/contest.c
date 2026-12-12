@@ -1426,7 +1426,7 @@ static void Task_ShowMoveSelectScreen(u8 taskId)
         Text_PrintWindowToEnd(&gWindowTemplate_Contest_MoveDescription);
     }
 
-    MenuCursor_Create814A5C0(0, TAG_NONE, 12, RGB(31, 12, 11), 72);
+    CreateOutlineCursor(0, TAG_NONE, 12, RGB(31, 12, 11), 72);
     DrawMoveSelectArrow(eContest.playerMoveChoice);
     PrintContestMoveDescription(gContestMons[gContestPlayerMonIndex].moves[eContest.playerMoveChoice]);
     gTasks[taskId].func = Task_HandleMoveSelectInput;
@@ -1457,7 +1457,7 @@ static void Task_HandleMoveSelectInput(u8 taskId)
         switch (gMain.newAndRepeatedKeys)
         {
         case B_BUTTON:
-            sub_814A904();
+            HideOutlineCursor();
             PlaySE(SE_SELECT);
             SetBottomSliderHeartsInvisibility(FALSE);
             Text_FillWindowRectDefPalette(
@@ -1707,7 +1707,7 @@ void Task_DebugPreviewContestMove(u8 taskId)
 
 static void DrawMoveSelectArrow(s8 moveIndex)
 {
-    MenuCursor_SetPos814A880(4, 88 + moveIndex * 16);
+    SetOutlineCursorPosition(4, 88 + moveIndex * 16);
 }
 
 static void EraseMoveSelectArrow(s8 moveIndex)

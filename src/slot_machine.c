@@ -1301,7 +1301,7 @@ static bool8 SlotTask_AskQuit(struct Task *task)
 {
     PrintSlotMachineDialogue(gText_QuitTheGame);
     DisplayYesNoMenu(21, 7, 1);
-    sub_814AB84();
+    DestroyOutlineCursorWindowSprite();
     sSlotMachine->state = SLOTTASK_HANDLE_QUIT_INPUT;
     return FALSE;
 }
