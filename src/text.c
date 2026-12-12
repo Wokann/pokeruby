@@ -1994,17 +1994,17 @@ void Text_InitWindow(struct Window *win, const u8 *text, u16 tileDataStartOffset
     SetWindowForegroundColor(win, winTemplate->fgColor);
 }
 
-void Text_InitWindowAtPixelPosition(struct Window *win, const u8 *text, u16 tileDataStartOffset, u8 left, u16 top, u32 a6)
+void Text_InitWindowAtPixelPosition(struct Window *win, const u8 *text, u16 tileDataStartOffset, u8 left, u16 top, u32 clipLeftAtLineStart)
 {
-    u8 val;
+    u8 clipFlag;
 
     Text_InitWindow(win, text, tileDataStartOffset, 0, 0);
     win->left = left;
     win->top = top;
-    val = 0;
-    if (a6)
-        val = 255;
-    win->clipLeftAtLineStart = val;
+    clipFlag = 0;
+    if (clipLeftAtLineStart)
+        clipFlag = 255;
+    win->clipLeftAtLineStart = clipFlag;
     if (win->clipLeftAtLineStart)
         ClipLeft(win);
 }
@@ -3672,9 +3672,9 @@ u8 GetStringWidth(struct Window *win, const u8 *str)
     return width;
 }
 
-u8 Text_InitWindowAtPixelPositionAndPrint(struct Window *win, const u8 *text, u16 tileDataStartOffset, u8 left, u16 top, u32 a6)
+u8 Text_InitWindowAtPixelPositionAndPrint(struct Window *win, const u8 *text, u16 tileDataStartOffset, u8 left, u16 top, u32 clipLeftAtLineStart)
 {
-    Text_InitWindowAtPixelPosition(win, text, tileDataStartOffset, left, top, a6);
+    Text_InitWindowAtPixelPosition(win, text, tileDataStartOffset, left, top, clipLeftAtLineStart);
     return Text_PrintWindowToEnd(win);
 }
 
@@ -3817,7 +3817,7 @@ s32 StringCompareWithoutExtCtrlCodes(const u8 *str1, const u8 *str2)
     return retVal;
 }
 
-u8 Text_PrintWithLineClearing(struct Window *win, u8 *dest, const u8 *src, u16 tileDataStartOffset, u8 left, u16 top, u8 width, u32 a8)
+u8 Text_PrintWithLineClearing(struct Window *win, u8 *dest, const u8 *src, u16 tileDataStartOffset, u8 left, u16 top, u8 width, u32 clipLeftAtLineStart)
 {
     u8 newlineCount = 0;
     u8 extCtrlCodeLength;
@@ -3867,7 +3867,7 @@ u8 Text_PrintWithLineClearing(struct Window *win, u8 *dest, const u8 *src, u16 t
     if (endsWithoutNewline)
         newlineCount++;
 
-    Text_InitWindowAtPixelPosition(win, start, tileDataStartOffset, left, top, a8);
+    Text_InitWindowAtPixelPosition(win, start, tileDataStartOffset, left, top, clipLeftAtLineStart);
     Text_PrintWindowToEnd(win);
 
     return newlineCount;

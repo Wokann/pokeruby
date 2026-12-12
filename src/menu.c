@@ -645,13 +645,12 @@ int Menu_PrintTextAndClearRemainingRows(const u8 *str, u8 left, u16 top, u8 widt
     if (newlineCount < height)
         Menu_BlankWindowRect(left, top + 2 * newlineCount, left + width - 1, height + top - 1);
 #elif GERMAN
-    // This looks suspiciously macro-like
-    u8 r1;
+    u8 lastTileOffset;
     if ((left & (TILE_WIDTH - 1)) == 0)
-        r1 = (width + (TILE_WIDTH - 1)) / TILE_WIDTH - 1;
+        lastTileOffset = (width + (TILE_WIDTH - 1)) / TILE_WIDTH - 1;
     else
-        r1 = (width + (left & (TILE_WIDTH - 1)) - 1) / TILE_WIDTH;
-    width = r1;
+        lastTileOffset = (width + (left & (TILE_WIDTH - 1)) - 1) / TILE_WIDTH;
+    width = lastTileOffset;
     left /= TILE_WIDTH;
     height = (height + (TILE_HEIGHT - 1)) / TILE_HEIGHT;
     top /= TILE_HEIGHT;
@@ -773,49 +772,50 @@ void Menu_DestroyCursor(void)
 }
 
 #if GERMAN
-void de_sub_8073110(u8 * buffer, u8 * name) {
-    u8 * ptr, *ptr2, *ptr3;
+void GermanStringReplaceNamePlaceholder(u8 *buffer, u8 *name)
+{
+    u8 *expanded, *src, *dest;
 
-    ptr2 = buffer;
-    ptr = &gStringVar1[1 + StringLengthN(gStringVar1, 256)];
-    ptr3 = ptr;
+    src = buffer;
+    expanded = &gStringVar1[1 + StringLengthN(gStringVar1, ARRAY_COUNT(gStringVar1))];
+    dest = expanded;
 
     for (;;)
     {
-        if (*ptr2 == EOS)
+        if (*src == EOS)
             break;
 
-        if (*ptr2 == PLACEHOLDER_BEGIN)
+        if (*src == PLACEHOLDER_BEGIN)
         {
+            *dest = EOS;
+            src += 2;
 
-            *ptr3 = EOS;
-            ptr2 += 2;
-
-            StringAppend(ptr, name);
-            StringAppend(ptr, ptr2);
+            StringAppend(expanded, name);
+            StringAppend(expanded, src);
 
             buffer[0] = EOS;
-            StringAppend(buffer, ptr);
+            StringAppend(buffer, expanded);
             break;
         }
 
-        *ptr3 = *ptr2;
-        ptr2 += 1;
-        ptr3 += 1;
+        *dest = *src;
+        src += 1;
+        dest += 1;
     }
 }
 
-u8 *de_sub_8073174(u8 *name, const u8 *format) {
-    u32 offset;
-    u8 *ptr;
+u8 *GermanStringFormatName(u8 *name, const u8 *format)
+{
+    u32 length;
+    u8 *formatBuffer;
 
-    offset = StringLengthN(gStringVar2, 0x100);
-    ptr = &gStringVar2[1 + offset];
+    length = StringLengthN(gStringVar2, ARRAY_COUNT(gStringVar2));
+    formatBuffer = &gStringVar2[1 + length];
 
-    StringCopy(ptr, format);
+    StringCopy(formatBuffer, format);
 
-    de_sub_8073110(ptr, name);
+    GermanStringReplaceNamePlaceholder(formatBuffer, name);
 
-    return StringCopy(name, ptr);
+    return StringCopy(name, formatBuffer);
 }
 #endif

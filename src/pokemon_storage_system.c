@@ -2756,7 +2756,7 @@ static void PrintMessage(u8 id)
 #if ENGLISH
         txtPtr = StringCopy(txtPtr, sMessages[id].text);
 #elif GERMAN
-        txtPtr = de_sub_8073174(gPokemonStorageSystemPtr->messageText, sMessages[id].text);
+        txtPtr = GermanStringFormatName(gPokemonStorageSystemPtr->messageText, sMessages[id].text);
 #endif
         break;
     case MSG_VAR_MON_NAME_3:

@@ -72,10 +72,10 @@ void PrintMenuActionTexts(u8 left, u8 top, u8 itemCount, const void *menuActions
 void InitYesNoMenu(u8, u8, u8);
 void DisplayYesNoMenu(u8, u8, u32);
 s8 Menu_ProcessInputNoWrap_(void);
-u8 Menu_PrintTextPixelCoords(const u8 *, u8, u16, u8);
-u8 Menu_PrintTextWithLineClearing(const u8 *, u8, u16, u8, u32);
-u8 Menu_PrintTextWithLineClearingToBuffer(u8 *, u8 *, u8, u16, u8, u32);
-int Menu_PrintTextAndClearRemainingRows(const u8 *, u8, u16, u8, u8, u32);
+u8 Menu_PrintTextPixelCoords(const u8 *text, u8 left, u16 top, u8 clipLeftAtLineStart);
+u8 Menu_PrintTextWithLineClearing(const u8 *text, u8 left, u16 top, u8 width, u32 clipLeftAtLineStart);
+u8 Menu_PrintTextWithLineClearingToBuffer(u8 *dest, u8 *src, u8 left, u16 top, u8 width, u32 clipLeftAtLineStart);
+int Menu_PrintTextAndClearRemainingRows(const u8 *str, u8 left, u16 top, u8 width, u8 height, u32 clipLeftAtLineStart);
 void MenuPrint_RightAligned(const u8 *, u8, u8);
 
 // Prints src aligned to right edge of widthRefStr in window defined by left and top
@@ -97,7 +97,8 @@ void Menu_DestroyCursor(void);
 u8 MoveMenuCursorInTwoColumns(s8 delta);
 
 #if GERMAN
-u8 *de_sub_8073174(u8 *name, const u8 *format);
+void GermanStringReplaceNamePlaceholder(u8 *buffer, u8 *name);
+u8 *GermanStringFormatName(u8 *name, const u8 *format);
 #endif
 
 #endif // GUARD_MENU_H
