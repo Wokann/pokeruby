@@ -10,11 +10,11 @@ Route120_OnResume:: @ 815161E
 
 Route120_EventScript_RemoveKecleonObject:: @ 8151628
 	call_if_eq VAR_0x8004, 0, Route120_EventScript_RemoveBridgeKecleon
-	call_if_eq VAR_0x8004, 1, Route120_EventScript_151672
-	call_if_eq VAR_0x8004, 2, Route120_EventScript_151676
-	call_if_eq VAR_0x8004, 3, Route120_EventScript_15167A
-	call_if_eq VAR_0x8004, 4, Route120_EventScript_15167E
-	call_if_eq VAR_0x8004, 5, Route120_EventScript_151682
+	call_if_eq VAR_0x8004, 1, Route120_EventScript_RemoveKecleon1
+	call_if_eq VAR_0x8004, 2, Route120_EventScript_RemoveKecleon2
+	call_if_eq VAR_0x8004, 3, Route120_EventScript_RemoveKecleon3
+	call_if_eq VAR_0x8004, 4, Route120_EventScript_RemoveKecleon4
+	call_if_eq VAR_0x8004, 5, Route120_EventScript_RemoveKecleon5
 	return
 
 Route120_EventScript_RemoveBridgeKecleon:: @ 815166B
@@ -22,24 +22,24 @@ Route120_EventScript_RemoveBridgeKecleon:: @ 815166B
 	removeobject LOCALID_BRIDGE_KECLEON_SHADOW
 	return
 
-Route120_EventScript_151672:: @ 8151672
-	removeobject 37
+Route120_EventScript_RemoveKecleon1:: @ 8151672
+	removeobject LOCALID_ROUTE120_KECLEON_1
 	return
 
-Route120_EventScript_151676:: @ 8151676
-	removeobject 38
+Route120_EventScript_RemoveKecleon2:: @ 8151676
+	removeobject LOCALID_ROUTE120_KECLEON_2
 	return
 
-Route120_EventScript_15167A:: @ 815167A
-	removeobject 39
+Route120_EventScript_RemoveKecleon3:: @ 815167A
+	removeobject LOCALID_ROUTE120_KECLEON_3
 	return
 
-Route120_EventScript_15167E:: @ 815167E
-	removeobject 41
+Route120_EventScript_RemoveKecleon4:: @ 815167E
+	removeobject LOCALID_ROUTE120_KECLEON_4
 	return
 
-Route120_EventScript_151682:: @ 8151682
-	removeobject 40
+Route120_EventScript_RemoveKecleon5:: @ 8151682
+	removeobject LOCALID_ROUTE120_KECLEON_5
 	return
 
 Route120_OnLoad:: @ 8151686

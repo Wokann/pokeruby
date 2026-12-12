@@ -498,6 +498,7 @@
       "flag": "FLAG_HIDE_ROUTE_120_KECLEON_BRIDGE_SHADOW"
     },
     {
+      "local_id": "LOCALID_ROUTE120_KECLEON_1",
       "graphics_id": "OBJ_EVENT_GFX_KECLEON",
       "x": 20,
       "y": 11,
@@ -511,6 +512,7 @@
       "flag": "FLAG_HIDE_ROUTE_120_KECLEON_1"
     },
     {
+      "local_id": "LOCALID_ROUTE120_KECLEON_2",
       "graphics_id": "OBJ_EVENT_GFX_KECLEON",
       "x": 27,
       "y": 2,
@@ -524,6 +526,7 @@
       "flag": "FLAG_HIDE_ROUTE_120_KECLEON_2"
     },
     {
+      "local_id": "LOCALID_ROUTE120_KECLEON_3",
       "graphics_id": "OBJ_EVENT_GFX_KECLEON",
       "x": 4,
       "y": 77,
@@ -537,6 +540,7 @@
       "flag": "FLAG_HIDE_ROUTE_120_KECLEON_3"
     },
     {
+      "local_id": "LOCALID_ROUTE120_KECLEON_5",
       "graphics_id": "OBJ_EVENT_GFX_KECLEON",
       "x": 7,
       "y": 51,
@@ -550,6 +554,7 @@
       "flag": "FLAG_HIDE_ROUTE_120_KECLEON_5"
     },
     {
+      "local_id": "LOCALID_ROUTE120_KECLEON_4",
       "graphics_id": "OBJ_EVENT_GFX_KECLEON",
       "x": 19,
       "y": 48,
