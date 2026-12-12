@@ -12,7 +12,7 @@
 #include "pokemon_summary_screen.h"
 #include "overworld.h"
 #include "script.h"
-#include "script_pokemon_80F9.h"
+#include "script_party_menu.h"
 #include "constants/songs.h"
 #include "sound.h"
 #include "string_util.h"
@@ -168,7 +168,7 @@ void HandleSelectPartyMenu(u8 taskId)
     }
 }
 
-bool8 SetupMoveTutorPartyMenu(void)
+bool8 SetupMoveRelearnerPartyMenu(void)
 {
     switch (ePartyMenu2.pmSetupState)
     {
@@ -245,7 +245,7 @@ void DisplayPartyPokemonDataForRelearner(void)
     }
 }
 
-void HandleMoveTutorPartyMenu(u8 taskId)
+void HandleMoveRelearnerPartyMenu(u8 taskId)
 {
     if (!gPaletteFade.active)
     {
@@ -326,9 +326,9 @@ void MoveDeleterForgetMove(void)
 
 void IsSelectedMonEgg(void)
 {
-    struct Pokemon *party = &gPlayerParty[gSpecialVar_0x8004];
+    struct Pokemon *mon = &gPlayerParty[gSpecialVar_0x8004];
     gSpecialVar_Result = FALSE;
 
-    if (GetMonData(party, MON_DATA_IS_EGG))
+    if (GetMonData(mon, MON_DATA_IS_EGG))
         gSpecialVar_Result = TRUE;
 }

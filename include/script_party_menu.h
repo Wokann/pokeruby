@@ -1,5 +1,5 @@
-#ifndef GUARD_SCRIPTPOKE80F9_H
-#define GUARD_SCRIPTPOKE80F9_H
+#ifndef GUARD_SCRIPT_PARTY_MENU_H
+#define GUARD_SCRIPT_PARTY_MENU_H
 
 struct UnknownStruct2018000
 {
@@ -12,7 +12,7 @@ void DisplayPartyPokemonDataForContest(void);
 void DisplayPartyPokemonDataForRelearner(void);
 void HandleSelectPartyMenu(u8 taskId);
 bool8 SetupContestPartyMenu(void);
-void HandleMoveTutorPartyMenu(u8 taskId);
-bool8 SetupMoveTutorPartyMenu(void);
+void HandleMoveRelearnerPartyMenu(u8 taskId);
+bool8 SetupMoveRelearnerPartyMenu(void);
 
 #endif
