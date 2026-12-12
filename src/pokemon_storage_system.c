@@ -209,7 +209,7 @@ static void UNUSED UnusedWriteRectDma(u16 *dest, u16 dest_left, u16 dest_top, u1
         Dma3FillLarge16_(0, dest, width);
 }
 
-s16 AdvanceStorageMonIndex(struct BoxPokemon *boxMons, s8 currIndex, u8 maxIndex, u8 mode)
+s16 AdvanceStorageMonIndex(struct BoxPokemon *boxMons, u8 currIndex, u8 maxIndex, u8 mode)
 {
     s16 i;
     s16 direction;
@@ -223,7 +223,7 @@ s16 AdvanceStorageMonIndex(struct BoxPokemon *boxMons, s8 currIndex, u8 maxIndex
     }
     if (mode == 2 || mode == 3)
     {
-        for (i = currIndex + direction; i >= 0 && i <= maxIndex; i += direction)
+        for (i = (s8)currIndex + direction; i >= 0 && i <= maxIndex; i += direction)
         {
             if (GetBoxMonData(boxMons + i, MON_DATA_SPECIES) != SPECIES_NONE)
                 return i;
@@ -231,7 +231,7 @@ s16 AdvanceStorageMonIndex(struct BoxPokemon *boxMons, s8 currIndex, u8 maxIndex
     }
     else
     {
-        for (i = currIndex + direction; i >= 0 && i <= maxIndex; i += direction)
+        for (i = (s8)currIndex + direction; i >= 0 && i <= maxIndex; i += direction)
         {
             if (GetBoxMonData(boxMons + i, MON_DATA_SPECIES) != SPECIES_NONE && !GetBoxMonData(boxMons + i, MON_DATA_IS_EGG))
                 return i;
