@@ -1087,8 +1087,6 @@ void EnablePokeStorageDisplay(void)
     REG_DISPCNT = DISPCNT_MODE_0 | DISPCNT_OBJ_1D_MAP | DISPCNT_BG_ALL_ON | DISPCNT_OBJ_ON;
 }
 
-extern u8 gDebugStorageMonSelectionActive;
-
 void CB2_InitPokeStorage(void)
 {
     switch (gMain.state)
@@ -1098,7 +1096,7 @@ void CB2_InitPokeStorage(void)
         REG_DISPCNT = 0;
         ResetForPokeStorage();
 #if DEBUG
-        gDebugStorageMonSelectionActive = 0;
+        gDebugStorageMonSelectionActive = FALSE;
 #endif
         gMain.state++;
         break;
@@ -1226,15 +1224,10 @@ void Debug_InitPokeStorage(void)
     gPokemonStorageSystemPtr->boxOption = OPTION_WITHDRAW;
     CB2_InitPokeStorage();
     if (gMain.callback2 == CB2_PokeStorage)
-        gDebugStorageMonSelectionActive = 1;
+        gDebugStorageMonSelectionActive = TRUE;
 }
 
-extern void (*gDebugStorageMonSelectionCallback)(void);
-extern struct Pokemon * gDebugStorageMonSelectionDest;
-
-extern void CopyStorageMonBoxDataAtCursor(struct Pokemon *);
-
-void Debug_OpenPokeStorageForMon(struct Pokemon * mon, void (*returnCallback)(void))
+void Debug_OpenPokeStorageForMon(struct Pokemon *mon, void (*returnCallback)(void))
 {
     gDebugStorageMonSelectionCallback = returnCallback;
     gDebugStorageMonSelectionDest = mon;
@@ -1373,14 +1366,14 @@ void PokeStorageCB_Main(void)
             break;
         case INPUT_CLOSE_BOX:
 #if DEBUG
-            if (gDebugStorageMonSelectionActive != 0)
+            if (gDebugStorageMonSelectionActive)
                 break;
 #endif
             SetPSSCallback(PokeStorageCB_OnCloseBoxPressed);
             break;
         case INPUT_PRESSED_B:
 #if DEBUG
-            if (gDebugStorageMonSelectionActive != 0)
+            if (gDebugStorageMonSelectionActive)
                 break;
 #endif
             SetPSSCallback(PokeStorageCB_OnBPressed);

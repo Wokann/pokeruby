@@ -806,9 +806,9 @@ struct Wallpaper {
 
 EWRAM_DATA static struct Pokemon sSavedMovingMon = {};
 #if DEBUG
-EWRAM_DATA u8 gDebugStorageMonSelectionActive = 0;
-EWRAM_DATA u32 gDebugStorageMonSelectionCallback = 0;
-EWRAM_DATA u32 gDebugStorageMonSelectionDest = 0;
+EWRAM_DATA bool8 gDebugStorageMonSelectionActive = FALSE;
+EWRAM_DATA void (*gDebugStorageMonSelectionCallback)(void) = NULL;
+EWRAM_DATA struct Pokemon *gDebugStorageMonSelectionDest = NULL;
 #endif
 EWRAM_DATA static s8 sCursorArea = CURSOR_AREA_IN_BOX;
 EWRAM_DATA static s8 sCursorPosition = 0;
