@@ -409,20 +409,20 @@ static bool8 SetupBagMenu(void)
         gMain.state++;
         break;
     case 10:
-        ClearVerticalScrollIndicatorPalettes();
+        ResetScrollIndicatorState();
         LoadScrollIndicatorPalette();
-        CreateVerticalScrollIndicators(SCROLL_ARROW_UP, 172, 12);
-        CreateVerticalScrollIndicators(SCROLL_ARROW_DOWN, 172, 148);
-        CreateVerticalScrollIndicators(SCROLL_ARROW_LEFT, 28, 88);
-        CreateVerticalScrollIndicators(SCROLL_ARROW_RIGHT, 100, 88);
-        SetVerticalScrollIndicatorPriority(SCROLL_ARROW_UP, 2);
-        SetVerticalScrollIndicatorPriority(SCROLL_ARROW_DOWN, 2);
-        SetVerticalScrollIndicatorPriority(SCROLL_ARROW_LEFT, 2);
-        SetVerticalScrollIndicatorPriority(SCROLL_ARROW_RIGHT, 2);
+        CreateScrollIndicatorArrow(SCROLL_ARROW_UP, 172, 12);
+        CreateScrollIndicatorArrow(SCROLL_ARROW_DOWN, 172, 148);
+        CreateScrollIndicatorArrow(SCROLL_ARROW_LEFT, 28, 88);
+        CreateScrollIndicatorArrow(SCROLL_ARROW_RIGHT, 100, 88);
+        SetScrollIndicatorArrowPriority(SCROLL_ARROW_UP, 2);
+        SetScrollIndicatorArrowPriority(SCROLL_ARROW_DOWN, 2);
+        SetScrollIndicatorArrowPriority(SCROLL_ARROW_LEFT, 2);
+        SetScrollIndicatorArrowPriority(SCROLL_ARROW_RIGHT, 2);
         if (sReturnLocation == ITEMMENULOCATION_BERRY_TREE || sReturnLocation == ITEMMENULOCATION_BERRY_BLENDER)
         {
-            SetVerticalScrollIndicators(SCROLL_ARROW_LEFT, INVISIBLE);
-            SetVerticalScrollIndicators(SCROLL_ARROW_RIGHT, INVISIBLE);
+            SetScrollIndicatorArrowInvisibility(SCROLL_ARROW_LEFT, INVISIBLE);
+            SetScrollIndicatorArrowInvisibility(SCROLL_ARROW_RIGHT, INVISIBLE);
         }
         gMain.state++;
         break;
@@ -672,10 +672,10 @@ static void SetFieldBagContextActions(void)
 static void ReturnToItemList(u8 taskId)
 {
     gTasks[taskId].func = Task_BagMenu_HandleInput;
-    StartVerticalScrollIndicators(SCROLL_ARROW_UP);
-    StartVerticalScrollIndicators(SCROLL_ARROW_DOWN);
-    StartVerticalScrollIndicators(SCROLL_ARROW_LEFT);
-    StartVerticalScrollIndicators(SCROLL_ARROW_RIGHT);
+    StartScrollIndicatorArrow(SCROLL_ARROW_UP);
+    StartScrollIndicatorArrow(SCROLL_ARROW_DOWN);
+    StartScrollIndicatorArrow(SCROLL_ARROW_LEFT);
+    StartScrollIndicatorArrow(SCROLL_ARROW_RIGHT);
 }
 
 static void Task_SwitchBagPocket(u8 taskId)
@@ -717,8 +717,8 @@ static void Task_SwitchBagPocket(u8 taskId)
         ReturnToItemList(FindTaskIdByFunc(Task_HandlePocketSwitchWhileAnimating));
         DestroyTask(taskId);
         ItemListMenu_InitMenu();
-        SetVerticalScrollIndicators(SCROLL_ARROW_LEFT, VISIBLE);
-        SetVerticalScrollIndicators(SCROLL_ARROW_RIGHT, VISIBLE);
+        SetScrollIndicatorArrowInvisibility(SCROLL_ARROW_LEFT, VISIBLE);
+        SetScrollIndicatorArrowInvisibility(SCROLL_ARROW_RIGHT, VISIBLE);
     }
 }
 
@@ -1306,14 +1306,14 @@ static void PrintBagItemRowsAndScrollArrows(u16 taskId, int topItemOffset, int b
         break;
     }
     if (gBagPocketScrollStates[sCurrentBagPocket].scrollPosition != 0)
-        SetVerticalScrollIndicators(SCROLL_ARROW_UP, VISIBLE);
+        SetScrollIndicatorArrowInvisibility(SCROLL_ARROW_UP, VISIBLE);
     else
-        SetVerticalScrollIndicators(SCROLL_ARROW_UP, INVISIBLE);
+        SetScrollIndicatorArrowInvisibility(SCROLL_ARROW_UP, INVISIBLE);
     if ((sReturnLocation != ITEMMENULOCATION_BERRY_BLENDER && gBagPocketScrollStates[sCurrentBagPocket].scrollPosition + MAX_ITEMS_SHOWN < gBagPocketScrollStates[sCurrentBagPocket].numSlots + 1)
      || (sReturnLocation == ITEMMENULOCATION_BERRY_BLENDER && gBagPocketScrollStates[sCurrentBagPocket].scrollPosition + MAX_ITEMS_SHOWN < gBagPocketScrollStates[sCurrentBagPocket].numSlots))
-        SetVerticalScrollIndicators(SCROLL_ARROW_DOWN, VISIBLE);
+        SetScrollIndicatorArrowInvisibility(SCROLL_ARROW_DOWN, VISIBLE);
     else
-        SetVerticalScrollIndicators(SCROLL_ARROW_DOWN, INVISIBLE);
+        SetScrollIndicatorArrowInvisibility(SCROLL_ARROW_DOWN, INVISIBLE);
 }
 
 static void PrintBagItemRows(u16 taskId, int topItemOffset, int bottomItemOffset)
@@ -1508,14 +1508,14 @@ static void DrawBagQuantityWindow(u8 taskId, u8 left, u8 top, u8 width, u8 heigh
 static void StartBagPocketSwitch(s8 delta, u8 ballRotation)
 {
     PlaySE(SE_SELECT);
-    SetVerticalScrollIndicators(SCROLL_ARROW_UP, INVISIBLE);
-    SetVerticalScrollIndicators(SCROLL_ARROW_DOWN, INVISIBLE);
-    SetVerticalScrollIndicators(SCROLL_ARROW_LEFT, INVISIBLE);
-    SetVerticalScrollIndicators(SCROLL_ARROW_RIGHT, INVISIBLE);
-    PauseVerticalScrollIndicator(SCROLL_ARROW_UP);
-    PauseVerticalScrollIndicator(SCROLL_ARROW_DOWN);
-    PauseVerticalScrollIndicator(SCROLL_ARROW_LEFT);
-    PauseVerticalScrollIndicator(SCROLL_ARROW_RIGHT);
+    SetScrollIndicatorArrowInvisibility(SCROLL_ARROW_UP, INVISIBLE);
+    SetScrollIndicatorArrowInvisibility(SCROLL_ARROW_DOWN, INVISIBLE);
+    SetScrollIndicatorArrowInvisibility(SCROLL_ARROW_LEFT, INVISIBLE);
+    SetScrollIndicatorArrowInvisibility(SCROLL_ARROW_RIGHT, INVISIBLE);
+    PauseScrollIndicatorArrow(SCROLL_ARROW_UP);
+    PauseScrollIndicatorArrow(SCROLL_ARROW_DOWN);
+    PauseScrollIndicatorArrow(SCROLL_ARROW_LEFT);
+    PauseScrollIndicatorArrow(SCROLL_ARROW_RIGHT);
     ChangePocket(gBGTilemapBuffers[2], delta);
     DrawPocketIndicatorDots(gBGTilemapBuffers[2], sCurrentBagPocket);
     SetFieldBagContextActions();
@@ -1667,10 +1667,10 @@ static void Task_BagMenu_HandleInput(u8 taskId)
                     gCurSelectedItemSlotIndex = gBagPocketScrollStates[sCurrentBagPocket].scrollPosition + gBagPocketScrollStates[sCurrentBagPocket].cursorPosition;
                     gSpecialVar_ItemId = gCurrentBagPocketItemSlots[gCurSelectedItemSlotIndex].itemId;
                     sItemSelectFuncs[sReturnLocation].onItemSelect(taskId);
-                    StopVerticalScrollIndicators(SCROLL_ARROW_UP);
-                    StopVerticalScrollIndicators(SCROLL_ARROW_DOWN);
-                    StopVerticalScrollIndicators(SCROLL_ARROW_LEFT);
-                    StopVerticalScrollIndicators(SCROLL_ARROW_RIGHT);
+                    StopScrollIndicatorArrow(SCROLL_ARROW_UP);
+                    StopScrollIndicatorArrow(SCROLL_ARROW_DOWN);
+                    StopScrollIndicatorArrow(SCROLL_ARROW_LEFT);
+                    StopScrollIndicatorArrow(SCROLL_ARROW_RIGHT);
                     RequestBagItemListRedrawPause();
                 }
                 else
@@ -2946,8 +2946,8 @@ static void Task_WallyTutorialBagMenu(u8 taskId)
         break;
     case WALLY_BAG_DELAY * 2:
         PlaySE(SE_SELECT);
-        StopVerticalScrollIndicators(SCROLL_ARROW_LEFT);
-        StopVerticalScrollIndicators(SCROLL_ARROW_RIGHT);
+        StopScrollIndicatorArrow(SCROLL_ARROW_LEFT);
+        StopScrollIndicatorArrow(SCROLL_ARROW_RIGHT);
         gSpecialVar_ItemId = ITEM_POKE_BALL;
         sPopupMenuActionList = sContextMenuItems_BattleUse;
         sContextMenuNumItems = 2;

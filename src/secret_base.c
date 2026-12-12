@@ -857,7 +857,7 @@ static void Task_ShowSecretBaseRegistryMenu(u8 taskId)
     s16 *data;
 
     LockPlayerFieldControls();
-    ClearVerticalScrollIndicatorPalettes();
+    ResetScrollIndicatorState();
     LoadScrollIndicatorPalette();
 
     data = gTasks[taskId].data;
@@ -918,7 +918,7 @@ static void BuildRegistryMenuItems(u8 taskId)
     {
         Menu_BlankWindowRect(18, 2 * displayRow + 2, 28, 2 * displayRow + 3);
         Menu_PrintText(gText_Exit, 18, 2 * displayRow + 2);
-        DestroyVerticalScrollIndicator(SCROLL_ARROW_DOWN);
+        DestroyScrollIndicatorArrow(SCROLL_ARROW_DOWN);
         if (displayRow != 7)
         {
             displayRow++;
@@ -928,13 +928,13 @@ static void BuildRegistryMenuItems(u8 taskId)
     }
     else
     {
-        CreateVerticalScrollIndicators(SCROLL_ARROW_DOWN, 0xbc, 0x98);
+        CreateScrollIndicatorArrow(SCROLL_ARROW_DOWN, 0xbc, 0x98);
     }
 
     if (tScrollOffset == 0)
-        DestroyVerticalScrollIndicator(SCROLL_ARROW_UP);
+        DestroyScrollIndicatorArrow(SCROLL_ARROW_UP);
     else
-        CreateVerticalScrollIndicators(SCROLL_ARROW_UP, 0xbc, 0x08);
+        CreateScrollIndicatorArrow(SCROLL_ARROW_UP, 0xbc, 0x08);
 }
 
 static void FinalizeRegistryMenu(u8 taskId)
@@ -1029,8 +1029,8 @@ u8 GetRegisteredSecretBaseIndex(u8 registryIndex)
 
 static void ShowRegistryMenuActions(u8 taskId)
 {
-    PauseVerticalScrollIndicator(SCROLL_ARROW_UP);
-    PauseVerticalScrollIndicator(SCROLL_ARROW_DOWN);
+    PauseScrollIndicatorArrow(SCROLL_ARROW_UP);
+    PauseScrollIndicatorArrow(SCROLL_ARROW_DOWN);
     Menu_DrawStdWindowFrame(1, 0, 12, 5);
     PrintMenuActionTextsAtPos(2, 1, ARRAY_COUNT(sRegistryMenuActions), (const struct MenuAction *)sRegistryMenuActions);
     InitMenu(0, 2, 1, ARRAY_COUNT(sRegistryMenuActions), 0, 10);
@@ -1071,8 +1071,8 @@ static void ShowRegistryMenuDeleteConfirmation(u8 taskId)
 {
     s16 *data = gTasks[taskId].data;
 
-    DestroyVerticalScrollIndicator(SCROLL_ARROW_UP);
-    DestroyVerticalScrollIndicator(SCROLL_ARROW_DOWN);
+    DestroyScrollIndicatorArrow(SCROLL_ARROW_UP);
+    DestroyScrollIndicatorArrow(SCROLL_ARROW_DOWN);
     Menu_DestroyCursor();
     Menu_EraseWindowRect(0, 0, 29, 19);
 
@@ -1126,8 +1126,8 @@ static void ReturnToMainRegistryMenu(u8 taskId)
 
     InitMenu(0, 18, 2, tMaxVisibleRow + 1, tSelectedRow, 11);
     Menu_EraseWindowRect(1, 0, 12, 5);
-    StartVerticalScrollIndicators(SCROLL_ARROW_UP);
-    StartVerticalScrollIndicators(SCROLL_ARROW_DOWN);
+    StartScrollIndicatorArrow(SCROLL_ARROW_UP);
+    StartScrollIndicatorArrow(SCROLL_ARROW_DOWN);
 
     gTasks[taskId].func = HandleRegistryMenuInput;
 }
@@ -1136,9 +1136,9 @@ static void GoToSecretBasePCRegisterMenu(u8 taskId)
 {
     u16 curBaseIndex = VarGet(VAR_CURRENT_SECRET_BASE);
 
-    BuyMenuFreeMemory();
-    DestroyVerticalScrollIndicator(SCROLL_ARROW_UP);
-    DestroyVerticalScrollIndicator(SCROLL_ARROW_DOWN);
+    FreeScrollIndicatorPalette();
+    DestroyScrollIndicatorArrow(SCROLL_ARROW_UP);
+    DestroyScrollIndicatorArrow(SCROLL_ARROW_DOWN);
 
     if (curBaseIndex == 0)
         ScriptContext_SetupScript(SecretBase_EventScript_PCCancel);

@@ -384,8 +384,8 @@ void HandleDecorationCategoriesMenuInput(u8 taskId)
                     CondenseDecorationsInCategory(sCurDecorationCategory);
                     gCurDecorationItems = gDecorationInventories[sCurDecorationCategory].items;
                     IdentifyOwnedDecorationsCurrentlyInUse(taskId);
-                    ClearVerticalScrollIndicatorPalettes();
-                    sub_80F9480(gUnknown_020388F7, 8);
+                    ResetScrollIndicatorState();
+                    InitDecorationMarkerSpriteIds(gUnknown_020388F7, 8);
                     LoadScrollIndicatorPalette();
                     gTasks[taskId].func = ShowDecorationItemsWindow;
                 } else
@@ -553,24 +553,24 @@ void PrintDecorationItemMenuItems(u8 taskId, u8 dummy1)
     u16 i;
     u16 j;
     u8 ni;
-    if (sDecorationsScrollOffset != 0 || (DestroyVerticalScrollIndicator(SCROLL_ARROW_UP), sDecorationsScrollOffset != 0))
+    if (sDecorationsScrollOffset != 0 || (DestroyScrollIndicatorArrow(SCROLL_ARROW_UP), sDecorationsScrollOffset != 0))
     {
-        CreateVerticalScrollIndicators(SCROLL_ARROW_UP, 0x3c, 0x08);
+        CreateScrollIndicatorArrow(SCROLL_ARROW_UP, 0x3c, 0x08);
     }
     if (sDecorationsScrollOffset + 7 == sNumOwnedDecorationsInCurCategory)
     {
-        DestroyVerticalScrollIndicator(SCROLL_ARROW_DOWN);
+        DestroyScrollIndicatorArrow(SCROLL_ARROW_DOWN);
     }
     if (sDecorationsScrollOffset + 7 < sNumOwnedDecorationsInCurCategory)
     {
-        CreateVerticalScrollIndicators(SCROLL_ARROW_DOWN, 0x3c, 0x98);
+        CreateScrollIndicatorArrow(SCROLL_ARROW_DOWN, 0x3c, 0x98);
     }
     for (i=sDecorationsScrollOffset; i<sDecorationsScrollOffset+8; i++)
     {
         ni = 2 * (i - sDecorationsScrollOffset) + 2;
         if (gUnknown_020388F7[i - sDecorationsScrollOffset])
         {
-            sub_80F94F8(&gUnknown_020388F7[i - sDecorationsScrollOffset]);
+            DestroyDecorationMarkerSprite(&gUnknown_020388F7[i - sDecorationsScrollOffset]);
         }
         if (i == sNumOwnedDecorationsInCurCategory)
         {
@@ -591,7 +591,7 @@ void PrintDecorationItemMenuItems(u8 taskId, u8 dummy1)
             {
                 if (sSecretBaseItemsIndicesBuffer[j] - 1 == i)
                 {
-                    sub_80F94A4(4, &gUnknown_020388F7[i - sDecorationsScrollOffset], 0x6c, (i - sDecorationsScrollOffset) * 16 + 24);
+                    CreateDecorationMarkerSprite(4, &gUnknown_020388F7[i - sDecorationsScrollOffset], 0x6c, (i - sDecorationsScrollOffset) * 16 + 24);
                     break;
                 }
             }
@@ -599,7 +599,7 @@ void PrintDecorationItemMenuItems(u8 taskId, u8 dummy1)
             {
                 if (sPlayerRoomItemsIndicesBuffer[j] - 1 == i)
                 {
-                    sub_80F94A4(5, &gUnknown_020388F7[i - sDecorationsScrollOffset], 0x6c, (i - sDecorationsScrollOffset) * 16 + 24);
+                    CreateDecorationMarkerSprite(5, &gUnknown_020388F7[i - sDecorationsScrollOffset], 0x6c, (i - sDecorationsScrollOffset) * 16 + 24);
                     break;
                 }
             }
@@ -838,9 +838,9 @@ void IdentifyOwnedDecorationsCurrentlyInUse(u8 taskId)
 
 void sub_80FEF74(void)
 {
-    sub_80F9520(gUnknown_020388F7, 8);
-    DestroyVerticalScrollIndicator(SCROLL_ARROW_UP);
-    DestroyVerticalScrollIndicator(SCROLL_ARROW_DOWN);
+    DestroyDecorationMarkerSprites(gUnknown_020388F7, 8);
+    DestroyScrollIndicatorArrow(SCROLL_ARROW_UP);
+    DestroyScrollIndicatorArrow(SCROLL_ARROW_DOWN);
     Menu_DestroyCursor();
     Menu_EraseWindowRect(0, 0, 14, 19);
 }
@@ -878,10 +878,10 @@ void ReinitDecorationCategoriesWindow(u8 taskId)
 
 void DecorationItemsMenuAction_Cancel(u8 taskId)
 {
-    sub_80F9520(gUnknown_020388F7, 8);
-    DestroyVerticalScrollIndicator(SCROLL_ARROW_UP);
-    DestroyVerticalScrollIndicator(SCROLL_ARROW_DOWN);
-    BuyMenuFreeMemory();
+    DestroyDecorationMarkerSprites(gUnknown_020388F7, 8);
+    DestroyScrollIndicatorArrow(SCROLL_ARROW_UP);
+    DestroyScrollIndicatorArrow(SCROLL_ARROW_DOWN);
+    FreeScrollIndicatorPalette();
     gTasks[taskId].func = ReinitDecorationCategoriesWindow;
 }
 
@@ -1103,10 +1103,10 @@ void Task_PlaceDecoration(u8 taskId)
             if (!gPaletteFade.active)
             {
                 SetInitialPositions(taskId);
-                DestroyVerticalScrollIndicator(SCROLL_ARROW_UP);
-                DestroyVerticalScrollIndicator(SCROLL_ARROW_DOWN);
-                sub_80F9520(gUnknown_020388F7, 8);
-                BuyMenuFreeMemory();
+                DestroyScrollIndicatorArrow(SCROLL_ARROW_UP);
+                DestroyScrollIndicatorArrow(SCROLL_ARROW_DOWN);
+                DestroyDecorationMarkerSprites(gUnknown_020388F7, 8);
+                FreeScrollIndicatorPalette();
                 gTasks[taskId].tState = 1;
             }
             break;

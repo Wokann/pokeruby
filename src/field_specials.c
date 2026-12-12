@@ -1079,7 +1079,7 @@ static void sub_810E874(void)
         Menu_DrawStdWindowFrame(0, 0, 8, 11);
         InitMenu(0, 1, 1, 5, 0, 7);
         gUnknown_0203925C = 0;
-        ClearVerticalScrollIndicatorPalettes();
+        ResetScrollIndicatorState();
         LoadScrollIndicatorPalette();
         sub_810ECD4();
     }
@@ -1201,7 +1201,7 @@ void sub_810EB90(u8 newPos, u8 maxItems)
     if (newPos == 0)
     {
         gUnknown_0203925C ^= 0x02;
-        DestroyVerticalScrollIndicator(SCROLL_ARROW_UP);
+        DestroyScrollIndicatorArrow(SCROLL_ARROW_UP);
     }
     else
     {
@@ -1214,7 +1214,7 @@ void sub_810EB90(u8 newPos, u8 maxItems)
     else if (newPos + maxItems == gScrollableMultichoice_NumItems)
     {
         gUnknown_0203925C ^= 0x01;
-        DestroyVerticalScrollIndicator(SCROLL_ARROW_DOWN);
+        DestroyScrollIndicatorArrow(SCROLL_ARROW_DOWN);
     }
 }
 
@@ -1274,7 +1274,7 @@ void sub_810ECB0(void)
     if (gUnknown_0203925C >> 1 != 1)
     {
         gUnknown_0203925C |= 0x2;
-        CreateVerticalScrollIndicators(SCROLL_ARROW_UP, 0x24, 0x08);
+        CreateScrollIndicatorArrow(SCROLL_ARROW_UP, 0x24, 0x08);
     }
 }
 
@@ -1283,7 +1283,7 @@ void sub_810ECD4(void)
     if ((gUnknown_0203925C & 1) == 0)
     {
         gUnknown_0203925C |= 0x1;
-        CreateVerticalScrollIndicators(SCROLL_ARROW_DOWN, 0x24, 0x48);
+        CreateScrollIndicatorArrow(SCROLL_ARROW_DOWN, 0x24, 0x48);
     }
 }
 
@@ -1362,13 +1362,13 @@ void ScrollableMultichoice_RemoveScrollArrows(void)
 {
     if ((gUnknown_0203925C & 1) != 0)
     {
-        DestroyVerticalScrollIndicator(SCROLL_ARROW_DOWN);
+        DestroyScrollIndicatorArrow(SCROLL_ARROW_DOWN);
     }
     if ((gUnknown_0203925C >> 1) == 1)
     {
-        DestroyVerticalScrollIndicator(SCROLL_ARROW_UP);
+        DestroyScrollIndicatorArrow(SCROLL_ARROW_UP);
     }
-    BuyMenuFreeMemory();
+    FreeScrollIndicatorPalette();
 }
 
 void SetTrickHouseNuggetFlag(void)
@@ -1476,7 +1476,7 @@ void ShowGlassWorkshopMenu(void)
     Menu_DrawStdWindowFrame(0, 0, 10, 11);
     InitMenu(0, 1, 1, 5, 0, 9);
     gUnknown_0203925C = 0;
-    ClearVerticalScrollIndicatorPalettes();
+    ResetScrollIndicatorState();
     LoadScrollIndicatorPalette();
     sub_810F2B4();
     for (i=0; i<5; i++)
@@ -1575,7 +1575,7 @@ void sub_810F290(void)
     if (gUnknown_0203925C >> 1 != 1)
     {
         gUnknown_0203925C |= 0x02;
-        CreateVerticalScrollIndicators(SCROLL_ARROW_UP, 0x2c, 0x08);
+        CreateScrollIndicatorArrow(SCROLL_ARROW_UP, 0x2c, 0x08);
     }
 }
 
@@ -1584,7 +1584,7 @@ void sub_810F2B4(void)
     if (!(gUnknown_0203925C & 0x01))
     {
         gUnknown_0203925C |= 0x01;
-        CreateVerticalScrollIndicators(SCROLL_ARROW_DOWN, 0x2c, 0x58);
+        CreateScrollIndicatorArrow(SCROLL_ARROW_DOWN, 0x2c, 0x58);
     }
 }
 
@@ -1593,7 +1593,7 @@ void GlassWorkshopUpdateScrollIndicators(u8 newPos, u8 maxItems)
     if (newPos == 0)
     {
         gUnknown_0203925C ^= 0x02;
-        DestroyVerticalScrollIndicator(SCROLL_ARROW_UP);
+        DestroyScrollIndicatorArrow(SCROLL_ARROW_UP);
     }
     else
     {
@@ -1606,7 +1606,7 @@ void GlassWorkshopUpdateScrollIndicators(u8 newPos, u8 maxItems)
     else if (newPos + maxItems == gScrollableMultichoice_NumItems)
     {
         gUnknown_0203925C ^= 0x01;
-        DestroyVerticalScrollIndicator(SCROLL_ARROW_DOWN);
+        DestroyScrollIndicatorArrow(SCROLL_ARROW_DOWN);
     }
 }
 

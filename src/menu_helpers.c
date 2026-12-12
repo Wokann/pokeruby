@@ -20,109 +20,109 @@
 
 static void SpriteCallback_ScrollIndicatorArrow(struct Sprite *sprite);
 
-static EWRAM_DATA u8 gVerticalScrollIndicatorIds[4] = {0};
+static EWRAM_DATA u8 sScrollIndicatorArrowSpriteIds[4] = {0};
 static EWRAM_DATA struct YesNoFuncTable sYesNo = {0};
 
 static TaskFunc sMessageNextTask;
 
-static const u8 gSpriteImage_83E5808[] = INCBIN_U8("graphics/unknown_sprites/83E59A0/0.4bpp");
+static const u8 sSpriteGfx_VerticalScrollArrow_Up[] = INCBIN_U8("graphics/interface/scroll_indicator_up.4bpp");
 
-static const u8 gSpriteImage_83E5848[] = INCBIN_U8("graphics/unknown_sprites/83E59A0/1.4bpp");
+static const u8 sSpriteGfx_VerticalScrollArrow_Down[] = INCBIN_U8("graphics/interface/scroll_indicator_down.4bpp");
 
-static const u8 gSpriteImage_83E5888[] = INCBIN_U8("graphics/unknown_sprites/83E59B0/0.4bpp");
+static const u8 sSpriteGfx_HorizontalScrollArrow_Left[] = INCBIN_U8("graphics/interface/scroll_indicator_left.4bpp");
 
-static const u8 gSpriteImage_83E58C8[] = INCBIN_U8("graphics/unknown_sprites/83E59B0/1.4bpp");
+static const u8 sSpriteGfx_HorizontalScrollArrow_Right[] = INCBIN_U8("graphics/interface/scroll_indicator_right.4bpp");
 
-static const u8 gSpriteImage_83E5908[] = INCBIN_U8("graphics/unknown_sprites/83E59C0/0.4bpp");
+static const u8 sSpriteGfx_SecretBaseDecorationMarker[] = INCBIN_U8("graphics/decorations/secret_base_marker.4bpp");
 
-static const u8 gSpriteImage_83E5928[] = INCBIN_U8("graphics/unknown_sprites/83E59C0/1.4bpp");
+static const u8 sSpriteGfx_PlayerRoomDecorationMarker[] = INCBIN_U8("graphics/decorations/player_room_marker.4bpp");
 
-static const u16 Palette_3E5948[] = INCBIN_U16("graphics/interface/83E5948.gbapal");
+static const u16 sScrollIndicatorPal[] = INCBIN_U16("graphics/interface/scroll_indicator.gbapal");
 
-static const struct SpritePalette gUnknown_083E5968 = { Palette_3E5948, SCROLL_INDICATOR_PAL_TAG };
+static const struct SpritePalette sScrollIndicatorPalette = { sScrollIndicatorPal, SCROLL_INDICATOR_PAL_TAG };
 
-static const struct OamData gOamData_83E5970 =
+static const struct OamData sOamData_DecorationMarker =
 {
     .tileNum = 1
 };
 
-static const struct OamData gOamData_83E5978 =
+static const struct OamData sOamData_VerticalScrollArrow =
 {
     .shape = ST_OAM_H_RECTANGLE,
     .tileNum = 1
 };
 
-static const struct OamData gOamData_83E5980 =
+static const struct OamData sOamData_HorizontalScrollArrow =
 {
     .shape = ST_OAM_V_RECTANGLE,
     .tileNum = 1
 };
 
-static const union AnimCmd gSpriteAnim_83E5988[] =
+static const union AnimCmd sAnim_Frame0[] =
 {
     ANIMCMD_FRAME(0, 0),
     ANIMCMD_END,
 };
 
-static const union AnimCmd gSpriteAnim_83E5990[] =
+static const union AnimCmd sAnim_Frame1[] =
 {
     ANIMCMD_FRAME(1, 0),
     ANIMCMD_END,
 };
 
-static const union AnimCmd *const gSpriteAnimTable_83E5998[] =
+static const union AnimCmd *const sAnims_TwoFrame[] =
 {
-    gSpriteAnim_83E5988,
-    gSpriteAnim_83E5990,
+    sAnim_Frame0,
+    sAnim_Frame1,
 };
 
-static const struct SpriteFrameImage gSpriteImageTable_83E59A0[] =
+static const struct SpriteFrameImage sSpriteImage_VerticalScrollArrow[] =
 {
-    obj_frame_tiles(gSpriteImage_83E5808),
-    obj_frame_tiles(gSpriteImage_83E5848),
+    obj_frame_tiles(sSpriteGfx_VerticalScrollArrow_Up),
+    obj_frame_tiles(sSpriteGfx_VerticalScrollArrow_Down),
 };
 
-static const struct SpriteFrameImage gSpriteImageTable_83E59B0[] =
+static const struct SpriteFrameImage sSpriteImage_HorizontalScrollArrow[] =
 {
-    obj_frame_tiles(gSpriteImage_83E5888),
-    obj_frame_tiles(gSpriteImage_83E58C8),
+    obj_frame_tiles(sSpriteGfx_HorizontalScrollArrow_Left),
+    obj_frame_tiles(sSpriteGfx_HorizontalScrollArrow_Right),
 };
 
-static const struct SpriteFrameImage gSpriteImageTable_83E59C0[] =
+static const struct SpriteFrameImage sSpriteImage_DecorationMarker[] =
 {
-    obj_frame_tiles(gSpriteImage_83E5908),
-    obj_frame_tiles(gSpriteImage_83E5928),
+    obj_frame_tiles(sSpriteGfx_SecretBaseDecorationMarker),
+    obj_frame_tiles(sSpriteGfx_PlayerRoomDecorationMarker),
 };
 
-static const struct SpriteTemplate gSpriteTemplate_83E59D0 =
+static const struct SpriteTemplate sSpriteTemplate_VerticalScrollArrow =
 {
     .tileTag = TAG_NONE,
     .paletteTag = SCROLL_INDICATOR_PAL_TAG,
-    .oam = &gOamData_83E5978,
-    .anims = gSpriteAnimTable_83E5998,
-    .images = gSpriteImageTable_83E59A0,
+    .oam = &sOamData_VerticalScrollArrow,
+    .anims = sAnims_TwoFrame,
+    .images = sSpriteImage_VerticalScrollArrow,
     .affineAnims = gDummySpriteAffineAnimTable,
     .callback = SpriteCallback_ScrollIndicatorArrow,
 };
 
-static const struct SpriteTemplate gSpriteTemplate_83E59E8 =
+static const struct SpriteTemplate sSpriteTemplate_HorizontalScrollArrow =
 {
     .tileTag = TAG_NONE,
     .paletteTag = SCROLL_INDICATOR_PAL_TAG,
-    .oam = &gOamData_83E5980,
-    .anims = gSpriteAnimTable_83E5998,
-    .images = gSpriteImageTable_83E59B0,
+    .oam = &sOamData_HorizontalScrollArrow,
+    .anims = sAnims_TwoFrame,
+    .images = sSpriteImage_HorizontalScrollArrow,
     .affineAnims = gDummySpriteAffineAnimTable,
     .callback = SpriteCallback_ScrollIndicatorArrow,
 };
 
-static const struct SpriteTemplate gSpriteTemplate_83E5A00 =
+static const struct SpriteTemplate sSpriteTemplate_DecorationMarker =
 {
     .tileTag = TAG_NONE,
     .paletteTag = SCROLL_INDICATOR_PAL_TAG,
-    .oam = &gOamData_83E5970,
-    .anims = gSpriteAnimTable_83E5998,
-    .images = gSpriteImageTable_83E59C0,
+    .oam = &sOamData_DecorationMarker,
+    .anims = sAnims_TwoFrame,
+    .images = sSpriteImage_DecorationMarker,
     .affineAnims = gDummySpriteAffineAnimTable,
     .callback = SpriteCallbackDummy,
 };
@@ -322,20 +322,20 @@ void SetVBlankHBlankCallbacksToNull(void)
     SetHBlankCallback(NULL);
 }
 
-void ClearVerticalScrollIndicatorPalettes(void)
+void ResetScrollIndicatorState(void)
 {
     u8 i;
 
-    for (i = 0; i < ARRAY_COUNT(gVerticalScrollIndicatorIds); i++)
+    for (i = 0; i < ARRAY_COUNT(sScrollIndicatorArrowSpriteIds); i++)
     {
-        gVerticalScrollIndicatorIds[i] = SPRITE_NONE;
+        sScrollIndicatorArrowSpriteIds[i] = SPRITE_NONE;
     }
 
     FreeSpritePaletteByTag(SCROLL_INDICATOR_PAL_TAG);
-    LoadSpritePalette(&gUnknown_083E5968);
+    LoadSpritePalette(&sScrollIndicatorPalette);
 }
 
-void sub_80F9480(u8 *data, u8 n)
+void InitDecorationMarkerSpriteIds(u8 *data, u8 n)
 {
     u8 i;
 
@@ -345,20 +345,20 @@ void sub_80F9480(u8 *data, u8 n)
     }
 }
 
-void sub_80F94A4(u8 animNum, u8 *spriteId, s16 x, s16 y)
+void CreateDecorationMarkerSprite(u8 animNum, u8 *spriteId, s16 x, s16 y)
 {
     if (animNum <= 5)
     {
         if (*spriteId == SPRITE_NONE)
         {
-            *spriteId = CreateSprite(&gSpriteTemplate_83E5A00, x, y, 0);
+            *spriteId = CreateSprite(&sSpriteTemplate_DecorationMarker, x, y, 0);
         }
         animNum -= 4;
         StartSpriteAnim(&gSprites[*spriteId], animNum);
     }
 }
 
-void sub_80F94F8(u8 *spriteId)
+void DestroyDecorationMarkerSprite(u8 *spriteId)
 {
     if (*spriteId != SPRITE_NONE)
     {
@@ -367,19 +367,24 @@ void sub_80F94F8(u8 *spriteId)
     }
 }
 
-void sub_80F9520(u8 *data, u8 n)
+void DestroyDecorationMarkerSprites(u8 *data, u8 n)
 {
     u8 i;
 
     for (i = 0; i < 8; i++)
     {
-        sub_80F94F8(&data[i]);
+        DestroyDecorationMarkerSprite(&data[i]);
     }
 }
 
-void CreateVerticalScrollIndicators(u8 id, u16 x, u16 y)
+#define sXDelta     data[0]
+#define sXStepTimer data[1]
+#define sYDelta     data[2]
+#define sYStepTimer data[3]
+
+void CreateScrollIndicatorArrow(u8 id, u16 x, u16 y)
 {
-    if (id >= ARRAY_COUNT(gVerticalScrollIndicatorIds))
+    if (id >= ARRAY_COUNT(sScrollIndicatorArrowSpriteIds))
     {
         return;
     }
@@ -387,123 +392,123 @@ void CreateVerticalScrollIndicators(u8 id, u16 x, u16 y)
     switch (id)
     {
     case SCROLL_ARROW_UP:
-        if (gVerticalScrollIndicatorIds[SCROLL_ARROW_UP] == SPRITE_NONE)
+        if (sScrollIndicatorArrowSpriteIds[SCROLL_ARROW_UP] == SPRITE_NONE)
         {
-            gVerticalScrollIndicatorIds[SCROLL_ARROW_UP] = CreateSprite(&gSpriteTemplate_83E59D0, x, y, 0);
-            gSprites[gVerticalScrollIndicatorIds[SCROLL_ARROW_UP]].data[2] = -1;
-            if (gVerticalScrollIndicatorIds[SCROLL_ARROW_DOWN] != SPRITE_NONE)
+            sScrollIndicatorArrowSpriteIds[SCROLL_ARROW_UP] = CreateSprite(&sSpriteTemplate_VerticalScrollArrow, x, y, 0);
+            gSprites[sScrollIndicatorArrowSpriteIds[SCROLL_ARROW_UP]].sYDelta = -1;
+            if (sScrollIndicatorArrowSpriteIds[SCROLL_ARROW_DOWN] != SPRITE_NONE)
             {
-                gSprites[gVerticalScrollIndicatorIds[SCROLL_ARROW_UP]].y2 = gSprites[gVerticalScrollIndicatorIds[SCROLL_ARROW_DOWN]].y2 * -1;
-                gSprites[gVerticalScrollIndicatorIds[SCROLL_ARROW_UP]].data[3] = gSprites[gVerticalScrollIndicatorIds[SCROLL_ARROW_DOWN]].data[3];
+                gSprites[sScrollIndicatorArrowSpriteIds[SCROLL_ARROW_UP]].y2 = gSprites[sScrollIndicatorArrowSpriteIds[SCROLL_ARROW_DOWN]].y2 * -1;
+                gSprites[sScrollIndicatorArrowSpriteIds[SCROLL_ARROW_UP]].sYStepTimer = gSprites[sScrollIndicatorArrowSpriteIds[SCROLL_ARROW_DOWN]].sYStepTimer;
             }
             else
             {
-                gSprites[gVerticalScrollIndicatorIds[SCROLL_ARROW_UP]].data[3] = 0;
+                gSprites[sScrollIndicatorArrowSpriteIds[SCROLL_ARROW_UP]].sYStepTimer = 0;
             }
         }
         break;
 
     case SCROLL_ARROW_DOWN:
-        if (gVerticalScrollIndicatorIds[SCROLL_ARROW_DOWN] == SPRITE_NONE)
+        if (sScrollIndicatorArrowSpriteIds[SCROLL_ARROW_DOWN] == SPRITE_NONE)
         {
-            gVerticalScrollIndicatorIds[SCROLL_ARROW_DOWN] = CreateSprite(&gSpriteTemplate_83E59D0, x, y, 0);
-            gSprites[gVerticalScrollIndicatorIds[SCROLL_ARROW_DOWN]].data[2] = 1;
-            if (gVerticalScrollIndicatorIds[SCROLL_ARROW_UP] != SPRITE_NONE)
+            sScrollIndicatorArrowSpriteIds[SCROLL_ARROW_DOWN] = CreateSprite(&sSpriteTemplate_VerticalScrollArrow, x, y, 0);
+            gSprites[sScrollIndicatorArrowSpriteIds[SCROLL_ARROW_DOWN]].sYDelta = 1;
+            if (sScrollIndicatorArrowSpriteIds[SCROLL_ARROW_UP] != SPRITE_NONE)
             {
-                gSprites[gVerticalScrollIndicatorIds[SCROLL_ARROW_DOWN]].y2 = gSprites[gVerticalScrollIndicatorIds[SCROLL_ARROW_UP]].y2 * -1;
-                gSprites[gVerticalScrollIndicatorIds[SCROLL_ARROW_DOWN]].data[3] = gSprites[gVerticalScrollIndicatorIds[SCROLL_ARROW_UP]].data[3];
+                gSprites[sScrollIndicatorArrowSpriteIds[SCROLL_ARROW_DOWN]].y2 = gSprites[sScrollIndicatorArrowSpriteIds[SCROLL_ARROW_UP]].y2 * -1;
+                gSprites[sScrollIndicatorArrowSpriteIds[SCROLL_ARROW_DOWN]].sYStepTimer = gSprites[sScrollIndicatorArrowSpriteIds[SCROLL_ARROW_UP]].sYStepTimer;
             }
             else
             {
-                gSprites[gVerticalScrollIndicatorIds[SCROLL_ARROW_DOWN]].data[3] = 0;
+                gSprites[sScrollIndicatorArrowSpriteIds[SCROLL_ARROW_DOWN]].sYStepTimer = 0;
             }
         }
         break;
 
      case SCROLL_ARROW_LEFT:
-        if (gVerticalScrollIndicatorIds[SCROLL_ARROW_LEFT] == SPRITE_NONE)
+        if (sScrollIndicatorArrowSpriteIds[SCROLL_ARROW_LEFT] == SPRITE_NONE)
         {
-            gVerticalScrollIndicatorIds[SCROLL_ARROW_LEFT] = CreateSprite(&gSpriteTemplate_83E59E8, x, y, 0);
-            gSprites[gVerticalScrollIndicatorIds[SCROLL_ARROW_LEFT]].data[0] = -1;
-            if (gVerticalScrollIndicatorIds[SCROLL_ARROW_RIGHT] != SPRITE_NONE)
+            sScrollIndicatorArrowSpriteIds[SCROLL_ARROW_LEFT] = CreateSprite(&sSpriteTemplate_HorizontalScrollArrow, x, y, 0);
+            gSprites[sScrollIndicatorArrowSpriteIds[SCROLL_ARROW_LEFT]].sXDelta = -1;
+            if (sScrollIndicatorArrowSpriteIds[SCROLL_ARROW_RIGHT] != SPRITE_NONE)
             {
-                gSprites[gVerticalScrollIndicatorIds[SCROLL_ARROW_LEFT]].x2 = gSprites[gVerticalScrollIndicatorIds[SCROLL_ARROW_RIGHT]].x2 * -1;
-                gSprites[gVerticalScrollIndicatorIds[SCROLL_ARROW_LEFT]].data[1] = gSprites[gVerticalScrollIndicatorIds[SCROLL_ARROW_RIGHT]].data[1];
+                gSprites[sScrollIndicatorArrowSpriteIds[SCROLL_ARROW_LEFT]].x2 = gSprites[sScrollIndicatorArrowSpriteIds[SCROLL_ARROW_RIGHT]].x2 * -1;
+                gSprites[sScrollIndicatorArrowSpriteIds[SCROLL_ARROW_LEFT]].sXStepTimer = gSprites[sScrollIndicatorArrowSpriteIds[SCROLL_ARROW_RIGHT]].sXStepTimer;
             }
             else
             {
-                gSprites[gVerticalScrollIndicatorIds[SCROLL_ARROW_LEFT]].data[1] = 0;
+                gSprites[sScrollIndicatorArrowSpriteIds[SCROLL_ARROW_LEFT]].sXStepTimer = 0;
             }
         }
         break;
 
     case SCROLL_ARROW_RIGHT:
-        if (gVerticalScrollIndicatorIds[SCROLL_ARROW_RIGHT] == SPRITE_NONE)
+        if (sScrollIndicatorArrowSpriteIds[SCROLL_ARROW_RIGHT] == SPRITE_NONE)
         {
-            gVerticalScrollIndicatorIds[SCROLL_ARROW_RIGHT] = CreateSprite(&gSpriteTemplate_83E59E8, x, y, 0);
-            gSprites[gVerticalScrollIndicatorIds[SCROLL_ARROW_RIGHT]].data[0] = 1;
-            if (gVerticalScrollIndicatorIds[SCROLL_ARROW_LEFT] != SPRITE_NONE)
+            sScrollIndicatorArrowSpriteIds[SCROLL_ARROW_RIGHT] = CreateSprite(&sSpriteTemplate_HorizontalScrollArrow, x, y, 0);
+            gSprites[sScrollIndicatorArrowSpriteIds[SCROLL_ARROW_RIGHT]].sXDelta = 1;
+            if (sScrollIndicatorArrowSpriteIds[SCROLL_ARROW_LEFT] != SPRITE_NONE)
             {
-                gSprites[gVerticalScrollIndicatorIds[SCROLL_ARROW_RIGHT]].x2 = gSprites[gVerticalScrollIndicatorIds[SCROLL_ARROW_LEFT]].x2 * -1;
-                gSprites[gVerticalScrollIndicatorIds[SCROLL_ARROW_RIGHT]].data[1] = gSprites[gVerticalScrollIndicatorIds[SCROLL_ARROW_LEFT]].data[1];
+                gSprites[sScrollIndicatorArrowSpriteIds[SCROLL_ARROW_RIGHT]].x2 = gSprites[sScrollIndicatorArrowSpriteIds[SCROLL_ARROW_LEFT]].x2 * -1;
+                gSprites[sScrollIndicatorArrowSpriteIds[SCROLL_ARROW_RIGHT]].sXStepTimer = gSprites[sScrollIndicatorArrowSpriteIds[SCROLL_ARROW_LEFT]].sXStepTimer;
             }
             else
             {
-                gSprites[gVerticalScrollIndicatorIds[SCROLL_ARROW_RIGHT]].data[1] = 0;
+                gSprites[sScrollIndicatorArrowSpriteIds[SCROLL_ARROW_RIGHT]].sXStepTimer = 0;
             }
         }
         break;
     }
 
-    StartSpriteAnim(&gSprites[gVerticalScrollIndicatorIds[id]], id & 1);
+    StartSpriteAnim(&gSprites[sScrollIndicatorArrowSpriteIds[id]], id & 1);
 }
 
-void SetVerticalScrollIndicators(u8 id, bool8 invisible)
+void SetScrollIndicatorArrowInvisibility(u8 id, bool8 invisible)
 {
-    if (id < ARRAY_COUNT(gVerticalScrollIndicatorIds) && gVerticalScrollIndicatorIds[id] != SPRITE_NONE)
+    if (id < ARRAY_COUNT(sScrollIndicatorArrowSpriteIds) && sScrollIndicatorArrowSpriteIds[id] != SPRITE_NONE)
     {
-        gSprites[gVerticalScrollIndicatorIds[id]].invisible = invisible;
+        gSprites[sScrollIndicatorArrowSpriteIds[id]].invisible = invisible;
     }
 }
 
-void DestroyVerticalScrollIndicator(u8 id)
+void DestroyScrollIndicatorArrow(u8 id)
 {
-    if (id < ARRAY_COUNT(gVerticalScrollIndicatorIds) && gVerticalScrollIndicatorIds[id] != SPRITE_NONE)
+    if (id < ARRAY_COUNT(sScrollIndicatorArrowSpriteIds) && sScrollIndicatorArrowSpriteIds[id] != SPRITE_NONE)
     {
-        DestroySprite(&gSprites[gVerticalScrollIndicatorIds[id]]);
-        gVerticalScrollIndicatorIds[id] = SPRITE_NONE;
+        DestroySprite(&gSprites[sScrollIndicatorArrowSpriteIds[id]]);
+        sScrollIndicatorArrowSpriteIds[id] = SPRITE_NONE;
     }
 }
 
 void LoadScrollIndicatorPalette(void)
 {
-    LoadSpritePalette(&gUnknown_083E5968);
+    LoadSpritePalette(&sScrollIndicatorPalette);
 }
 
-void BuyMenuFreeMemory(void)
+void FreeScrollIndicatorPalette(void)
 {
     FreeSpritePaletteByTag(SCROLL_INDICATOR_PAL_TAG);
 }
 
 static void SpriteCallback_ScrollIndicatorArrow(struct Sprite *sprite)
 {
-    if (sprite->data[1] == 0)
+    if (sprite->sXStepTimer == 0)
     {
-        sprite->x2 += sprite->data[0];
+        sprite->x2 += sprite->sXDelta;
     }
-    if (sprite->data[3] == 0)
+    if (sprite->sYStepTimer == 0)
     {
-        sprite->y2 += sprite->data[2];
+        sprite->y2 += sprite->sYDelta;
     }
-    sprite->data[1]++;
-    sprite->data[3]++;
-    if (sprite->data[1] > 2)
+    sprite->sXStepTimer++;
+    sprite->sYStepTimer++;
+    if (sprite->sXStepTimer > 2)
     {
-        sprite->data[1] = 0;
+        sprite->sXStepTimer = 0;
     }
-    if (sprite->data[3] > 2)
+    if (sprite->sYStepTimer > 2)
     {
-        sprite->data[3] = 0;
+        sprite->sYStepTimer = 0;
     }
     if (sprite->x2 == 8 || sprite->x2 == -8)
     {
@@ -515,43 +520,48 @@ static void SpriteCallback_ScrollIndicatorArrow(struct Sprite *sprite)
     }
 }
 
-void StopVerticalScrollIndicators(u8 id)
+void StopScrollIndicatorArrow(u8 id)
 {
-    if (gVerticalScrollIndicatorIds[id] != SPRITE_NONE && id < ARRAY_COUNT(gVerticalScrollIndicatorIds))
+    if (sScrollIndicatorArrowSpriteIds[id] != SPRITE_NONE && id < ARRAY_COUNT(sScrollIndicatorArrowSpriteIds))
     {
-        gSprites[gVerticalScrollIndicatorIds[id]].callback = SpriteCallbackDummy;
+        gSprites[sScrollIndicatorArrowSpriteIds[id]].callback = SpriteCallbackDummy;
     }
 }
 
-void StartVerticalScrollIndicators(u8 id)
+void StartScrollIndicatorArrow(u8 id)
 {
-    if (gVerticalScrollIndicatorIds[id] != SPRITE_NONE && id < ARRAY_COUNT(gVerticalScrollIndicatorIds))
+    if (sScrollIndicatorArrowSpriteIds[id] != SPRITE_NONE && id < ARRAY_COUNT(sScrollIndicatorArrowSpriteIds))
     {
-        gSprites[gVerticalScrollIndicatorIds[id]].callback = SpriteCallback_ScrollIndicatorArrow;
+        gSprites[sScrollIndicatorArrowSpriteIds[id]].callback = SpriteCallback_ScrollIndicatorArrow;
     }
 }
 
-static void ResetVerticalScrollIndicators(u8 id)
+static void ResetScrollIndicatorArrowPosition(u8 id)
 {
-    if (gVerticalScrollIndicatorIds[id] != SPRITE_NONE && id < ARRAY_COUNT(gVerticalScrollIndicatorIds))
+    if (sScrollIndicatorArrowSpriteIds[id] != SPRITE_NONE && id < ARRAY_COUNT(sScrollIndicatorArrowSpriteIds))
     {
-        gSprites[gVerticalScrollIndicatorIds[id]].x2 = 0;
-        gSprites[gVerticalScrollIndicatorIds[id]].y2 = 0;
-        gSprites[gVerticalScrollIndicatorIds[id]].data[1] = 0;
-        gSprites[gVerticalScrollIndicatorIds[id]].data[3] = 0;
+        gSprites[sScrollIndicatorArrowSpriteIds[id]].x2 = 0;
+        gSprites[sScrollIndicatorArrowSpriteIds[id]].y2 = 0;
+        gSprites[sScrollIndicatorArrowSpriteIds[id]].sXStepTimer = 0;
+        gSprites[sScrollIndicatorArrowSpriteIds[id]].sYStepTimer = 0;
     }
 }
 
-void PauseVerticalScrollIndicator(u8 id)
+#undef sXDelta
+#undef sXStepTimer
+#undef sYDelta
+#undef sYStepTimer
+
+void PauseScrollIndicatorArrow(u8 id)
 {
-    StopVerticalScrollIndicators(id);
-    ResetVerticalScrollIndicators(id);
+    StopScrollIndicatorArrow(id);
+    ResetScrollIndicatorArrowPosition(id);
 }
 
-void SetVerticalScrollIndicatorPriority(u8 id, u8 priority)
+void SetScrollIndicatorArrowPriority(u8 id, u8 priority)
 {
-    if (gVerticalScrollIndicatorIds[id] != SPRITE_NONE && id < ARRAY_COUNT(gVerticalScrollIndicatorIds))
+    if (sScrollIndicatorArrowSpriteIds[id] != SPRITE_NONE && id < ARRAY_COUNT(sScrollIndicatorArrowSpriteIds))
     {
-        gSprites[gVerticalScrollIndicatorIds[id]].oam.priority = priority;
+        gSprites[sScrollIndicatorArrowSpriteIds[id]].oam.priority = priority;
     }
 }

@@ -364,27 +364,27 @@ static void LoadBuyMenuPaletteColors(void)
 
 static void BuyMenuAddScrollIndicatorArrows(void)
 {
-    ClearVerticalScrollIndicatorPalettes();
+    ResetScrollIndicatorState();
 
     if (sMartInfo.itemCount >= MAX_ITEMS_SHOWN)
     {
-        CreateVerticalScrollIndicators(SCROLL_ARROW_UP, 172, 12);
-        CreateVerticalScrollIndicators(SCROLL_ARROW_DOWN, 172, 148);
-        SetVerticalScrollIndicators(SCROLL_ARROW_UP, INVISIBLE);
+        CreateScrollIndicatorArrow(SCROLL_ARROW_UP, 172, 12);
+        CreateScrollIndicatorArrow(SCROLL_ARROW_DOWN, 172, 148);
+        SetScrollIndicatorArrowInvisibility(SCROLL_ARROW_UP, INVISIBLE);
     }
 }
 
 static void BuyMenuUpdateScrollIndicatorVisibility(void)
 {
     if (sMartInfo.scrollOffset == 0)
-        SetVerticalScrollIndicators(SCROLL_ARROW_UP, INVISIBLE);
+        SetScrollIndicatorArrowInvisibility(SCROLL_ARROW_UP, INVISIBLE);
     else
-        SetVerticalScrollIndicators(SCROLL_ARROW_UP, VISIBLE);
+        SetScrollIndicatorArrowInvisibility(SCROLL_ARROW_UP, VISIBLE);
 
     if (sMartInfo.scrollOffset + (MAX_ITEMS_SHOWN - 1) >= sMartInfo.itemCount)
-        SetVerticalScrollIndicators(SCROLL_ARROW_DOWN, INVISIBLE);
+        SetScrollIndicatorArrowInvisibility(SCROLL_ARROW_DOWN, INVISIBLE);
     else
-        SetVerticalScrollIndicators(SCROLL_ARROW_DOWN, VISIBLE);
+        SetScrollIndicatorArrowInvisibility(SCROLL_ARROW_DOWN, VISIBLE);
 }
 
 // what is the point of this function? the tiles always get overwritten by BuyMenuDrawTextboxBG.
@@ -1140,9 +1140,9 @@ static void Task_BuyMenu(u8 taskId)
 
             if (sMartInfo.scrollOffset + sMartInfo.selectedRow != sMartInfo.itemCount) // did you not hit CANCEL?
             {
-                PauseVerticalScrollIndicator(SCROLL_ARROW_UP);
-                PauseVerticalScrollIndicator(SCROLL_ARROW_DOWN);
-                SetVerticalScrollIndicators(SCROLL_ARROW_DOWN, INVISIBLE);
+                PauseScrollIndicatorArrow(SCROLL_ARROW_UP);
+                PauseScrollIndicatorArrow(SCROLL_ARROW_DOWN);
+                SetScrollIndicatorArrowInvisibility(SCROLL_ARROW_DOWN, INVISIBLE);
                 Shop_DisplayPriceInList(sMartInfo.selectedRow, sMartInfo.selectedRow, TRUE);
                 Menu_DestroyCursor();
                 Menu_EraseWindowRect(0, 0xC, 0xD, 0x13);
@@ -1203,8 +1203,8 @@ static void BuyMenuReturnToItemList(u8 taskId)
     BuyMenuDrawMapBg();
     Shop_InitMenus(MAX_ITEMS_SHOWN - 2, MAX_ITEMS_SHOWN - 1);
     Shop_PrintItemDesc();
-    StartVerticalScrollIndicators(SCROLL_ARROW_UP);
-    StartVerticalScrollIndicators(SCROLL_ARROW_DOWN);
+    StartScrollIndicatorArrow(SCROLL_ARROW_UP);
+    StartScrollIndicatorArrow(SCROLL_ARROW_DOWN);
     BuyMenuUpdateScrollIndicatorVisibility();
     gTasks[taskId].func = Task_BuyMenu;
 }
@@ -1221,7 +1221,7 @@ static void Task_ExitBuyMenu(u8 taskId)
     if (!gPaletteFade.active)
     {
         HideMoneyBox(0, 0);
-        BuyMenuFreeMemory();
+        FreeScrollIndicatorPalette();
         SetMainCallback2(CB2_ReturnToField);
         DestroyTask(taskId);
     }
