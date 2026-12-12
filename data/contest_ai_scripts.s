@@ -172,7 +172,7 @@ AI_CheckExcitement_Negative_1AwayFromMax_Not1stUp:
 AI_CheckExcitement_Negative_2AwayFromMax:
 	if_user_order_not_eq MON_1, AI_CheckExcitement_Negative_2AwayFromMax_Not1stUp
 	if_last_appeal AI_CheckExcitement_Negative_2AwayFromMax_LastAppeal
-AI_contest7D_2_081DC2AB:
+AI_CheckExcitement_Negative_2AwayFromMax_1stUpNotLastAppeal:
 	if_random_less_than 51, AI_CheckExcitement_End
 	score +10
 	end
