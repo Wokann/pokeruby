@@ -277,5 +277,5 @@ static const struct PartyMenuHandlersStruct PartyMenuHandlers[] =
     {HandleBattleTowerPartyMenu,     SetupBattleTowerPartyMenu,        0}, // PARTY_MENU_TYPE_BATTLE_TOWER
     {Task_InitMultiPartnerPartySlideIn, SetupLinkMultiBattlePartyMenu, 0xFF}, // PARTY_MENU_TYPE_MULTI_SHOWCASE
     {HandleDaycarePartyMenu,         SetupDefaultPartyMenu,         0x0F}, // PARTY_MENU_TYPE_DAYCARE
-    {HandleMoveTutorPartyMenu,       SetupMoveTutorPartyMenu,          0}, // PARTY_MENU_TYPE_MOVE_RELEARNER
+    {HandleMoveRelearnerPartyMenu,       SetupMoveRelearnerPartyMenu,          0}, // PARTY_MENU_TYPE_MOVE_RELEARNER
 };
