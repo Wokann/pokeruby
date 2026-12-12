@@ -7,6 +7,14 @@
 // Exported type declarations
 
 
+enum
+{
+    SOUND_STATE_START_OR_PLAY,
+    SOUND_STATE_SET_BASE,
+    SOUND_STATE_END = 0xFE,
+    SOUND_STATE_WAIT,
+};
+
 struct BardSoundTemplate
 {
     /*0x00*/ u8 songId;
