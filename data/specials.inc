@@ -82,7 +82,7 @@ gSpecials::
 	def_special GetSelectedTVShow
 	def_special InterviewBefore
 	def_special InterviewAfter
-	def_special LeadMonNicknamed
+	def_special IsLeadMonNicknamedForInterview
 	def_special SetContestCategoryStringVarForInterview
 	def_special GetNextActiveShowIfMassOutbreak
 	def_special IsTVShowAlreadyInQueue
