@@ -1,8 +1,8 @@
 MeteorFalls_1F_1R_MapScripts:: @ 815C490
-	map_script MAP_SCRIPT_ON_TRANSITION, MeteorFalls_1F_1R_MapScript1_15C496
+	map_script MAP_SCRIPT_ON_TRANSITION, MeteorFalls_1F_1R_OnTransition
 	.byte 0
 
-MeteorFalls_1F_1R_MapScript1_15C496:: @ 815C496
+MeteorFalls_1F_1R_OnTransition:: @ 815C496
 	call Common_EventScript_SetupEvilTeamGfxIds
 	end
 
