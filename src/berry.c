@@ -11,6 +11,7 @@
 #include "item_use.h"
 #include "main.h"
 #include "menu.h"
+#include "party_menu.h"
 #include "random.h"
 #include "siirtc.h"
 #include "task.h"
@@ -1114,8 +1115,6 @@ static u32 GetEnigmaBerryChecksum(struct EnigmaBerry *enigmaBerry)
 
 #if DEBUG
 
-extern u8 gDebugEnigmaBerryItemEffect[];
-
 static const u8 sText_DebugEnigmaBerryDescription1[] = DTR("そとから　きた　きのみ", "An exterior BERRY");
 static const u8 sText_DebugEnigmaBerryDescription2[] = DTR("ただいま　かいはつちゅう", "Currently under development");
 
@@ -1133,6 +1132,8 @@ void Debug_SetEnigmaBerry(const u8 *name, u8 holdEffect, u8 holdEffectParam)
         gSaveBlock1.enigmaBerry.pic[i] = gDebugEnigmaBerry_Gfx[i];
     for (i = 0; i < ENIGMA_BERRY_PALETTE_COLOR_COUNT; i++)
         gSaveBlock1.enigmaBerry.palette[i] = gDebugEnigmaBerry_Pal[i];
+    // The original 18-byte copy reads the 10-byte effect and the first
+    // 8 bytes of the following gDebugText_ExecutionCountAndTime string.
     for (i = 0; i < BERRY_ITEM_EFFECT_COUNT; i++)
         gSaveBlock1.enigmaBerry.itemEffect[i] = gDebugEnigmaBerryItemEffect[i];
     gSaveBlock1.enigmaBerry.holdEffect = holdEffect;

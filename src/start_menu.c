@@ -136,8 +136,6 @@ u8 DebugMenu_StartDmaTimingTest(void)
     return TRUE;
 }
 
-extern const u8 gDebugText_ExecutionCountAndTime[];
-
 void Task_DebugDmaTimingTest(u8 taskId)
 {
     s16 *data = gTasks[taskId].data;
