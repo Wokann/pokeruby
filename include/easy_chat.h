@@ -12,7 +12,7 @@ struct UnknownEasyChatStruct1
     void *unk8;
 };
 
-struct Shared1000
+struct EasyChatScreen
 {
     void (*exitCallback)(void);  // main cb 2
     u16 *savedPhrase;
@@ -21,25 +21,25 @@ struct Shared1000
     u8 maxWords;
     u8 displayedPersonType;
     u16 currentPhrase[9];
-    void (*unk20)(void);
+    void (*screenCallback)(void);
     u16 funcState;
     u8 inAlphabetMode;
-    u8 unk27;
+    u8 selectedPhraseWordIndex;
     u16 numUnlockedGroups;
     u8 unlockedGroupIds[11][2];
-    u8 unk40[4][14];
-    u8 unk78[5];
-    u8 unk7D;
-    u8 unk7E[5];
+    u8 alphabetGroupIds[4][14];
+    u8 optionalGroupUnlocked[5];
+    u8 restrictLongWords;
+    u8 longWordCountsByRow[5];
     s8 numColumns;
     s8 numRows;
     s8 mainCursorColumn;
     s8 mainCursorRow;
-    bool8 unk87;
-    u16 unk88;
-    u16 unk8A;
-    u8 unk8C[(0x96-0x8C)/2][2];
-    u8 unk96;
+    bool8 mainCursorMoved;
+    u16 phraseFrameLeft;
+    u16 phraseFrameTop;
+    u8 phraseWordSpacing[(0x96-0x8C)/2][2];
+    u8 keyboardCursorMoved;
     u8 filler97;
     struct Sprite *mainCursorSprite;
     struct Sprite *unk9C;
@@ -59,19 +59,19 @@ struct Shared1000
     struct UnknownEasyChatStruct1 unk148[(0x1A8-0x148)/12];
     s8 keyboardRow;
     s8 keyboardColumn;
-    s8 unk1AA[0xB5-0xAA];
+    s8 keyboardRowLengths[0xB5-0xAA];
     s8 keyboardScrollOffset;
     s8 keyboardLastRow;
-    s8 unk1B7;
-    u8 unk1B8;
-    u8 unk1B9;
+    s8 inButtonWindow;
+    u8 selectedGroupId;
+    u8 wordSelectCursorMoved;
     u16 scrollOffset;
     u16 scrollDest;
-    u8 unk1BE;
+    u8 scrollSpeedMagnitude;
     s8 scrollSpeed;
-    s8 unk1C0;
+    s8 scrollChange;
     u8 filler1C1[3];
-    void (*unk1C4)(void);
+    void (*postScrollCallback)(void);
     u8 unk1C8[0x500];
     u8 unk6C8[0xB78-0x6C8];
 #if GERMAN
@@ -80,12 +80,12 @@ struct Shared1000
     u16 unlockedAlphabetWords[27][255];
 #endif
     u16 numUnlockedAlphabetWords[(0x78-0x42)/2];  //0x446C
-    u16 unk4178[(0x41A4-0x4178)/2]; // unknown length
+    u16 numUnlockedWordsByGroup[(0x41A4-0x4178)/2]; // unknown length
     const u8 *ecWordStrings[0x16][0x100];  //0x44CE in german
     s8 wordSelectRow;
     s8 wordSelectColumn;
-    s8 unk99A6[130];
-    s8 unk9A28;
+    s8 wordSelectRowLengths[130];
+    s8 numWordSelectRows;
     s8 wordSelectScrollOffset;
     u16 selectedGroupWords[(0x9C32-0x9A2A)/4][2];  // unknown length
     u8 unk9C32;
@@ -98,24 +98,24 @@ struct Shared1000
     u8 filler9C72[2];
     struct Sprite *modeWindowSprite;
     u8 filler9C78[4];
-    u16 unk9C7C;  // this is at 0x9FA8 in German
-    s16 unk9C7E;
+    u16 temporaryWord1;  // this is at 0x9FA8 in German
+    s16 temporaryWord2;
     u8 instructionsText1[0xC9-0x80];
     u8 instructionsText2[0xD12-0xCC9];
     u8 confirmText1[0x5B-0x12];
     u8 confirmText2[0xA4-0x5B];
-    u8 unk9DA4[0xC9-0xA4];
+    u8 unusedBuffer[0xC9-0xA4];
     u8 unk9DC9[0xE14 - 0xDC9];
-    u8 unk9E14[0xE41 - 0xE14];
-    u8 unk9E41[0x6E - 0x41];
-    u8 unk9E6E[0xEE - 0x6E];
-    u8 unk9EEE[0xF6E - 0xEEE];
-    u8 unk9F6E[0x8E - 0x6E];  // unknown length
+    u8 wordPrintBuffer[0xE41 - 0xE14];
+    u8 wordCompareBuffer[0x6E - 0x41];
+    u8 phrasePrintBuffer[0xEE - 0x6E];
+    u8 berryMasterWifePhraseBuffer[0xF6E - 0xEEE];
+    u8 unusedClearText[0x8E - 0x6E];  // unknown length
     u8 unk9F8E[7];  // unknown length
 };
 
-// const pointer to shared1000. easy_chat might be two separate files.
-extern struct Shared1000 *const gEasyChatStruct;
+// The phrase editor and its display and word routines share this pointer.
+extern struct EasyChatScreen *const gEasyChatScreen;
 
 void ShowEasyChatScreen(void);
 void DoEasyChatScreen(u8 type, u16 *words, void (*exitCallback)(void), u8 displayedPersonType);

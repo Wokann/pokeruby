@@ -170,36 +170,36 @@ void CreateMainCursorSprite(void)
     u8 spriteId;
 
     spriteId = CreateSprite(&sSpriteTemplate_TriangleCursor, 0, 0, 0);
-    gSprites[spriteId].y = gEasyChatStruct->unk8A * 8 + 8;
-    gSprites[spriteId].x = gEasyChatStruct->unk88 * 8 + 4;
+    gSprites[spriteId].y = gEasyChatScreen->phraseFrameTop * 8 + 8;
+    gSprites[spriteId].x = gEasyChatScreen->phraseFrameLeft * 8 + 4;
     gSprites[spriteId].data[0] = 0;
     gSprites[spriteId].data[1] = 0;
-    gEasyChatStruct->mainCursorSprite = &gSprites[spriteId];
+    gEasyChatScreen->mainCursorSprite = &gSprites[spriteId];
 }
 
 void SpriteCB_Cursor(struct Sprite *sprite)
 {
     if (sprite->data[1] == 0)
     {
-        if (gEasyChatStruct->unk87)
+        if (gEasyChatScreen->mainCursorMoved)
         {
-            u16 r5 = gEasyChatStruct->mainCursorRow;
-            u16 r4 = gEasyChatStruct->mainCursorColumn;
+            u16 r5 = gEasyChatScreen->mainCursorRow;
+            u16 r4 = gEasyChatScreen->mainCursorColumn;
             u16 r7 = 0;
             u16 i;
 
             for (i = 0; i < r4; i++)
-                r7 += gEasyChatStruct->unk8C[r5][i];
+                r7 += gEasyChatScreen->phraseWordSpacing[r5][i];
 
-            if (r5 == gEasyChatStruct->numRows)
+            if (r5 == gEasyChatScreen->numRows)
             {
                 sprite->y = 96;
                 sprite->x = (r4 * 7  + 3) * 8 + 4;
             }
             else
             {
-                sprite->y = (gEasyChatStruct->unk8A + r5 * 2) * 8 + 8;
-                sprite->x = (gEasyChatStruct->unk88 + r7 + r4 * 11) * 8 + 4;
+                sprite->y = (gEasyChatScreen->phraseFrameTop + r5 * 2) * 8 + 8;
+                sprite->x = (gEasyChatScreen->phraseFrameLeft + r7 + r4 * 11) * 8 + 4;
             }
 
             sprite->x2 = -6;
@@ -222,19 +222,19 @@ void sub_80E8398(u8 a)
     switch (a)
     {
     case 0:
-        gEasyChatStruct->mainCursorSprite->data[1] = a;
-        gEasyChatStruct->mainCursorSprite->x2 = a;
-        gEasyChatStruct->mainCursorSprite->invisible = FALSE;
+        gEasyChatScreen->mainCursorSprite->data[1] = a;
+        gEasyChatScreen->mainCursorSprite->x2 = a;
+        gEasyChatScreen->mainCursorSprite->invisible = FALSE;
         break;
     case 1:
-        gEasyChatStruct->mainCursorSprite->data[1] = a;
-        gEasyChatStruct->mainCursorSprite->x2 = 0;
-        gEasyChatStruct->mainCursorSprite->invisible = FALSE;
+        gEasyChatScreen->mainCursorSprite->data[1] = a;
+        gEasyChatScreen->mainCursorSprite->x2 = 0;
+        gEasyChatScreen->mainCursorSprite->invisible = FALSE;
         break;
     case 2:
-        gEasyChatStruct->mainCursorSprite->data[1] = 1;
-        gEasyChatStruct->mainCursorSprite->x2 = 0;
-        gEasyChatStruct->mainCursorSprite->invisible = TRUE;
+        gEasyChatScreen->mainCursorSprite->data[1] = 1;
+        gEasyChatScreen->mainCursorSprite->x2 = 0;
+        gEasyChatScreen->mainCursorSprite->invisible = TRUE;
         break;
     }
 }
@@ -375,57 +375,57 @@ void CreateRectangleCursorSprites(void)
     u8 spriteId;
 
     spriteId = CreateSprite(&spriteTemplate_83DBCAC, 0, 0, 3);
-    gEasyChatStruct->unk9C = &gSprites[spriteId];
+    gEasyChatScreen->unk9C = &gSprites[spriteId];
 
     spriteTemplate_83DBCAC.anims = gSpriteAnimTable_83DBC8C;
     spriteTemplate_83DBCAC.callback = sub_80E872C;
     spriteId = CreateSprite(&spriteTemplate_83DBCAC, 0, 0, 4);
-    gEasyChatStruct->unkA0 = &gSprites[spriteId];
+    gEasyChatScreen->unkA0 = &gSprites[spriteId];
 
     spriteTemplate_83DBCAC.anims = gSpriteAnimTable_83DBC9C;
     spriteTemplate_83DBCAC.callback = sub_80E8760;
     spriteId = CreateSprite(&spriteTemplate_83DBCAC, 0, 0, 5);
-    gEasyChatStruct->unkA4 = &gSprites[spriteId];
+    gEasyChatScreen->unkA4 = &gSprites[spriteId];
 
-    gEasyChatStruct->unk9C->data[0] = 0;
-    gEasyChatStruct->unkA0->data[0] = 0;
-    gEasyChatStruct->unkA4->data[0] = 0;
+    gEasyChatScreen->unk9C->data[0] = 0;
+    gEasyChatScreen->unkA0->data[0] = 0;
+    gEasyChatScreen->unkA4->data[0] = 0;
 
-    gEasyChatStruct->unk9C->data[3] = 0x0101 + IndexOfSpritePaletteTag(PALTAG_RECTANGLE_CURSOR) * 16;
+    gEasyChatScreen->unk9C->data[3] = 0x0101 + IndexOfSpritePaletteTag(PALTAG_RECTANGLE_CURSOR) * 16;
     sub_80E8534();
-    gEasyChatStruct->unk96 = 1;
+    gEasyChatScreen->keyboardCursorMoved = 1;
     REG_BLDCNT = BLDCNT_EFFECT_BLEND | BLDCNT_TGT2_ALL;
 }
 
 void DestroyRectangleCursorSprites(void)
 {
-    DestroySprite(gEasyChatStruct->unk9C);
-    DestroySprite(gEasyChatStruct->unkA0);
-    DestroySprite(gEasyChatStruct->unkA4);
+    DestroySprite(gEasyChatScreen->unk9C);
+    DestroySprite(gEasyChatScreen->unkA0);
+    DestroySprite(gEasyChatScreen->unkA4);
 }
 
 void sub_80E8534(void)
 {
-    if (gEasyChatStruct->unk1B7 != 0)
+    if (gEasyChatScreen->inButtonWindow != 0)
         gUnknown_020388AC = RECTCURSOR_ANIM_ON_BUTTON;
-    else if (gEasyChatStruct->inAlphabetMode == 0)
+    else if (gEasyChatScreen->inAlphabetMode == 0)
         gUnknown_020388AC = RECTCURSOR_ANIM_ON_GROUP;
-    else if (gEasyChatStruct->keyboardRow == 0 && gEasyChatStruct->keyboardColumn == NUM_ALPHABET_COLUMNS - 1)
+    else if (gEasyChatScreen->keyboardRow == 0 && gEasyChatScreen->keyboardColumn == NUM_ALPHABET_COLUMNS - 1)
         gUnknown_020388AC = RECTCURSOR_ANIM_ON_OTHERS;
     else
         gUnknown_020388AC = RECTCURSOR_ANIM_ON_LETTER;
 
-    gEasyChatStruct->unk9C->data[2] = gUnknown_020388AC;
-    gEasyChatStruct->unkA0->data[2] = gUnknown_020388AC;
-    gEasyChatStruct->unkA4->data[2] = gUnknown_020388AC;
+    gEasyChatScreen->unk9C->data[2] = gUnknown_020388AC;
+    gEasyChatScreen->unkA0->data[2] = gUnknown_020388AC;
+    gEasyChatScreen->unkA4->data[2] = gUnknown_020388AC;
 
-    StartSpriteAnim(gEasyChatStruct->unk9C, gUnknown_020388AC);
-    StartSpriteAnim(gEasyChatStruct->unkA0, gUnknown_020388AC);
-    StartSpriteAnim(gEasyChatStruct->unkA4, gUnknown_020388AC);
+    StartSpriteAnim(gEasyChatScreen->unk9C, gUnknown_020388AC);
+    StartSpriteAnim(gEasyChatScreen->unkA0, gUnknown_020388AC);
+    StartSpriteAnim(gEasyChatScreen->unkA4, gUnknown_020388AC);
 
-    gEasyChatStruct->unk9C->data[5] = 8;
-    gEasyChatStruct->unk9C->data[6] = 8;
-    gEasyChatStruct->unk9C->data[1] = 0;
+    gEasyChatScreen->unk9C->data[5] = 8;
+    gEasyChatScreen->unk9C->data[6] = 8;
+    gEasyChatScreen->unk9C->data[1] = 0;
 }
 
 const s8 gUnknown_083DBCC4[][NUM_ALPHABET_COLUMNS] =
@@ -448,19 +448,19 @@ void sub_80E85F8(struct Sprite *sprite)
 
     REG_BLDALPHA = BLDALPHA_BLEND(sprite->data[5], sprite->data[6]);
 
-    if (gEasyChatStruct->unk96 != 0)
+    if (gEasyChatScreen->keyboardCursorMoved != 0)
     {
         sub_80E8534();
 
-        gEasyChatStruct->unk9C->data[5] = 8;
-        gEasyChatStruct->unk9C->data[6] = 8;
-        gEasyChatStruct->unk9C->data[1] = 0;
+        gEasyChatScreen->unk9C->data[5] = 8;
+        gEasyChatScreen->unk9C->data[6] = 8;
+        gEasyChatScreen->unk9C->data[1] = 0;
 
         switch (sprite->data[2])
         {
         case RECTCURSOR_ANIM_ON_GROUP:
-            sprite->x = gEasyChatStruct->keyboardColumn * 88 + 32;
-            sprite->y = (gEasyChatStruct->keyboardRow - gEasyChatStruct->keyboardScrollOffset) * 16 + 96;
+            sprite->x = gEasyChatScreen->keyboardColumn * 88 + 32;
+            sprite->y = (gEasyChatScreen->keyboardRow - gEasyChatScreen->keyboardScrollOffset) * 16 + 96;
             break;
         case RECTCURSOR_ANIM_ON_BUTTON:
 #if ENGLISH
@@ -468,15 +468,15 @@ void sub_80E85F8(struct Sprite *sprite)
 #else
             sprite->x = 214;
 #endif
-            sprite->y = gEasyChatStruct->keyboardRow * 16 + 96;
+            sprite->y = gEasyChatScreen->keyboardRow * 16 + 96;
             break;
         case RECTCURSOR_ANIM_ON_OTHERS:
             sprite->x = 151;
             sprite->y = 96;
             break;
         case RECTCURSOR_ANIM_ON_LETTER:
-            sprite->x = gUnknown_083DBCC4[gEasyChatStruct->keyboardRow][gEasyChatStruct->keyboardColumn] * 8 + 31;
-            sprite->y = (gEasyChatStruct->keyboardRow - gEasyChatStruct->keyboardScrollOffset) * 16 + 96;
+            sprite->x = gUnknown_083DBCC4[gEasyChatScreen->keyboardRow][gEasyChatScreen->keyboardColumn] * 8 + 31;
+            sprite->y = (gEasyChatScreen->keyboardRow - gEasyChatScreen->keyboardScrollOffset) * 16 + 96;
             break;
         }
     }
@@ -485,32 +485,32 @@ void sub_80E85F8(struct Sprite *sprite)
 
 void sub_80E872C(struct Sprite *sprite)
 {
-    if (gEasyChatStruct->unk96 != 0 && sprite->data[2] == RECTCURSOR_ANIM_ON_GROUP)
+    if (gEasyChatScreen->keyboardCursorMoved != 0 && sprite->data[2] == RECTCURSOR_ANIM_ON_GROUP)
     {
-        sprite->x = gEasyChatStruct->unk9C->x + 32;
-        sprite->y = gEasyChatStruct->unk9C->y;
+        sprite->x = gEasyChatScreen->unk9C->x + 32;
+        sprite->y = gEasyChatScreen->unk9C->y;
     }
 }
 
 void sub_80E8760(struct Sprite *sprite)
 {
-    if (gEasyChatStruct->unk96 != 0)
+    if (gEasyChatScreen->keyboardCursorMoved != 0)
     {
         switch (sprite->data[2])
         {
         case RECTCURSOR_ANIM_ON_GROUP:
-            sprite->x = gEasyChatStruct->unk9C->x + 64;
-            sprite->y = gEasyChatStruct->unk9C->y;
+            sprite->x = gEasyChatScreen->unk9C->x + 64;
+            sprite->y = gEasyChatScreen->unk9C->y;
             break;
 #if GERMAN
         case RECTCURSOR_ANIM_ON_BUTTON:
-            sprite->x = gEasyChatStruct->unk9C->x + 28;
-            sprite->y = gEasyChatStruct->unk9C->y;
+            sprite->x = gEasyChatScreen->unk9C->x + 28;
+            sprite->y = gEasyChatScreen->unk9C->y;
             break;
 #endif
         case RECTCURSOR_ANIM_ON_OTHERS:
-            sprite->x = gEasyChatStruct->unk9C->x + 21;
-            sprite->y = gEasyChatStruct->unk9C->y;
+            sprite->x = gEasyChatScreen->unk9C->x + 21;
+            sprite->y = gEasyChatScreen->unk9C->y;
             break;
         }
     }
@@ -518,16 +518,16 @@ void sub_80E8760(struct Sprite *sprite)
 
 void sub_80E87A4(u8 a)
 {
-    gEasyChatStruct->wordSelectCursorSprite->data[1] = (a == 0);
-    gEasyChatStruct->wordSelectCursorSprite->x2 = 0;
+    gEasyChatScreen->wordSelectCursorSprite->data[1] = (a == 0);
+    gEasyChatScreen->wordSelectCursorSprite->x2 = 0;
 }
 
 void sub_80E87CC(u8 a)
 {
-    gEasyChatStruct->wordSelectCursorSprite->invisible = (a == 0);
+    gEasyChatScreen->wordSelectCursorSprite->invisible = (a == 0);
     sub_80E87A4(a);
     if (a != 0)
-        gEasyChatStruct->unk1B9 = 1;
+        gEasyChatScreen->wordSelectCursorMoved = 1;
 }
 
 void CreateWordSelectCursorSprite(void)
@@ -536,8 +536,8 @@ void CreateWordSelectCursorSprite(void)
 
     gSprites[spriteId].data[0] = 0;
     gSprites[spriteId].data[1] = 0;
-    gEasyChatStruct->wordSelectCursorSprite = &gSprites[spriteId];
-    gEasyChatStruct->wordSelectCursorSprite->callback = SpriteCB_WordSelectCursor;
+    gEasyChatScreen->wordSelectCursorSprite = &gSprites[spriteId];
+    gEasyChatScreen->wordSelectCursorSprite->callback = SpriteCB_WordSelectCursor;
     sub_80E87CC(0);
 }
 
@@ -545,10 +545,10 @@ void SpriteCB_WordSelectCursor(struct Sprite *sprite)
 {
     if (sprite->data[1] == 0)
     {
-        if (gEasyChatStruct->unk1B9 != 0)
+        if (gEasyChatScreen->wordSelectCursorMoved != 0)
         {
-            sprite->x = gEasyChatStruct->wordSelectColumn * 88 + 44;
-            sprite->y = (gEasyChatStruct->wordSelectRow - gEasyChatStruct->wordSelectScrollOffset) * 16 + 96;
+            sprite->x = gEasyChatScreen->wordSelectColumn * 88 + 44;
+            sprite->y = (gEasyChatScreen->wordSelectRow - gEasyChatScreen->wordSelectScrollOffset) * 16 + 96;
             sprite->x2 = -6;
             sprite->data[0] = 0;
         }
@@ -570,14 +570,14 @@ void sub_80E88F0(void)
 {
     u16 i;
 
-    for (i = 0; i < ARRAY_COUNT(gEasyChatStruct->unkAC); i++)
+    for (i = 0; i < ARRAY_COUNT(gEasyChatScreen->unkAC); i++)
     {
-        gEasyChatStruct->unkAC[i]->invisible = TRUE;
-        gEasyChatStruct->unkAC[i]->data[1] = 0;
-        gEasyChatStruct->unkB4[i]->invisible = TRUE;
-        gEasyChatStruct->unkB4[i]->data[1] = 0;
+        gEasyChatScreen->unkAC[i]->invisible = TRUE;
+        gEasyChatScreen->unkAC[i]->data[1] = 0;
+        gEasyChatScreen->unkB4[i]->invisible = TRUE;
+        gEasyChatScreen->unkB4[i]->data[1] = 0;
     }
-    gEasyChatStruct->unk9C70 = 0;
+    gEasyChatScreen->unk9C70 = 0;
 }
 
 void sub_80E8958(u8 animNum)
@@ -588,36 +588,36 @@ void sub_80E8958(u8 animNum)
     if (animNum == 0)
     {
         r9 = 100;
-        gEasyChatStruct->unk9C6C = &gEasyChatStruct->keyboardScrollOffset;
-        if (gEasyChatStruct->inAlphabetMode == 0)
-            gEasyChatStruct->unk9C71 = gEasyChatStruct->keyboardLastRow - NUM_GROUP_NAME_ROWS;
+        gEasyChatScreen->unk9C6C = &gEasyChatScreen->keyboardScrollOffset;
+        if (gEasyChatScreen->inAlphabetMode == 0)
+            gEasyChatScreen->unk9C71 = gEasyChatScreen->keyboardLastRow - NUM_GROUP_NAME_ROWS;
         else
-            gEasyChatStruct->unk9C71 = 0;
+            gEasyChatScreen->unk9C71 = 0;
     }
     else
     {
         r9 = 120;
-        gEasyChatStruct->unk9C6C = &gEasyChatStruct->wordSelectScrollOffset;
-        gEasyChatStruct->unk9C71 = gEasyChatStruct->unk9A28 - NUM_WORD_SELECT_ROWS;
-        for (i = 0; i < ARRAY_COUNT(gEasyChatStruct->unkB4); i++)
+        gEasyChatScreen->unk9C6C = &gEasyChatScreen->wordSelectScrollOffset;
+        gEasyChatScreen->unk9C71 = gEasyChatScreen->numWordSelectRows - NUM_WORD_SELECT_ROWS;
+        for (i = 0; i < ARRAY_COUNT(gEasyChatScreen->unkB4); i++)
         {
-            gEasyChatStruct->unkB4[i]->invisible = FALSE;
-            gEasyChatStruct->unkB4[i]->data[1] = 1;
+            gEasyChatScreen->unkB4[i]->invisible = FALSE;
+            gEasyChatScreen->unkB4[i]->data[1] = 1;
         }
     }
 
-    if (gEasyChatStruct->unk9C71 < 0)
-        gEasyChatStruct->unk9C71 = 0;
+    if (gEasyChatScreen->unk9C71 < 0)
+        gEasyChatScreen->unk9C71 = 0;
 
-    for (i = 0; i < ARRAY_COUNT(gEasyChatStruct->unkAC); i++)
+    for (i = 0; i < ARRAY_COUNT(gEasyChatScreen->unkAC); i++)
     {
-        gEasyChatStruct->unkAC[i]->x = r9;
-        gEasyChatStruct->unkAC[i]->invisible = FALSE;
-        gEasyChatStruct->unkAC[i]->data[1] = 1;
-        StartSpriteAnim(gEasyChatStruct->unkAC[i], animNum);
+        gEasyChatScreen->unkAC[i]->x = r9;
+        gEasyChatScreen->unkAC[i]->invisible = FALSE;
+        gEasyChatScreen->unkAC[i]->data[1] = 1;
+        StartSpriteAnim(gEasyChatScreen->unkAC[i], animNum);
     }
 
-    gEasyChatStruct->unk9C70 = 1;
+    gEasyChatScreen->unk9C70 = 1;
 }
 
 static const struct OamData sOamData_ScrollIndicator =
@@ -688,25 +688,25 @@ void sub_80E8A7C(void)
     u16 i;
     u8 spriteId;
 
-    for (i = 0; i < ARRAY_COUNT(gEasyChatStruct->unkAC); i++)
+    for (i = 0; i < ARRAY_COUNT(gEasyChatScreen->unkAC); i++)
     {
         spriteId = CreateSprite(&spriteTemplate_83DBD18, 0, 84 + i * 72 , 0);
-        gEasyChatStruct->unkAC[i] = &gSprites[spriteId];
-        gEasyChatStruct->unkAC[i]->data[0] = i;
-        gEasyChatStruct->unkAC[i]->vFlip = i;
+        gEasyChatScreen->unkAC[i] = &gSprites[spriteId];
+        gEasyChatScreen->unkAC[i]->data[0] = i;
+        gEasyChatScreen->unkAC[i]->vFlip = i;
     }
 
     spriteTemplate_83DBD18.tileTag = GFXTAG_START_SELECT_BUTTONS;
     spriteTemplate_83DBD18.anims = gSpriteAnimTable_83DBD10;
 
-    for (i = 0; i < ARRAY_COUNT(gEasyChatStruct->unkB4); i++)
+    for (i = 0; i < ARRAY_COUNT(gEasyChatScreen->unkB4); i++)
     {
         spriteId = CreateSprite(&spriteTemplate_83DBD18, 142 + i * 40, 88, 0);
-        gEasyChatStruct->unkB4[i] = &gSprites[spriteId];
-        gEasyChatStruct->unkB4[i]->data[0] = i;
-        gEasyChatStruct->unkB4[i]->oam.shape = SPRITE_SHAPE(32x8);
-        gEasyChatStruct->unkB4[i]->oam.size = SPRITE_SIZE(32x8);
-        StartSpriteAnim(gEasyChatStruct->unkB4[i], i);
+        gEasyChatScreen->unkB4[i] = &gSprites[spriteId];
+        gEasyChatScreen->unkB4[i]->data[0] = i;
+        gEasyChatScreen->unkB4[i]->oam.shape = SPRITE_SHAPE(32x8);
+        gEasyChatScreen->unkB4[i]->oam.size = SPRITE_SIZE(32x8);
+        StartSpriteAnim(gEasyChatScreen->unkB4[i], i);
     }
 
     sub_80E8958(0);
@@ -717,19 +717,19 @@ void sub_80E8B78(struct Sprite *sprite)
 {
     bool8 invisible;
 
-    if (gEasyChatStruct->unk9C70 != 0 && sprite->data[1] != 0)
+    if (gEasyChatScreen->unk9C70 != 0 && sprite->data[1] != 0)
     {
         if (sprite->data[0] == 0)
         {
             invisible = FALSE;
-            if (*gEasyChatStruct->unk9C6C == 0)
+            if (*gEasyChatScreen->unk9C6C == 0)
                 invisible = TRUE;
             sprite->invisible = invisible;
         }
         else
         {
             invisible = FALSE;
-            if (*gEasyChatStruct->unk9C6C == gEasyChatStruct->unk9C71)
+            if (*gEasyChatScreen->unk9C6C == gEasyChatScreen->unk9C71)
                 invisible = TRUE;
             sprite->invisible = invisible;
         }
@@ -917,36 +917,36 @@ void sub_80E8CEC(void)
 
     spriteId = CreateSprite(&sSpriteTemplate_ModeWindow, 224, 88, 0);
     if (spriteId != MAX_SPRITES)
-        gEasyChatStruct->modeWindowSprite = &gSprites[spriteId];
+        gEasyChatScreen->modeWindowSprite = &gSprites[spriteId];
     else
-        gEasyChatStruct->modeWindowSprite = NULL;
+        gEasyChatScreen->modeWindowSprite = NULL;
 }
 
 void UpdateModeWindowAnim(void)
 {
-    if (gEasyChatStruct->modeWindowSprite != NULL)
+    if (gEasyChatScreen->modeWindowSprite != NULL)
     {
-        if (gEasyChatStruct->inAlphabetMode == 0)
-            StartSpriteAnim(gEasyChatStruct->modeWindowSprite, 1);
+        if (gEasyChatScreen->inAlphabetMode == 0)
+            StartSpriteAnim(gEasyChatScreen->modeWindowSprite, 1);
         else
-            StartSpriteAnim(gEasyChatStruct->modeWindowSprite, 2);
+            StartSpriteAnim(gEasyChatScreen->modeWindowSprite, 2);
     }
 }
 
 void sub_80E8D8C(u8 a)
 {
-    if (gEasyChatStruct->modeWindowSprite != NULL)
+    if (gEasyChatScreen->modeWindowSprite != NULL)
     {
         if (a != 0)
         {
-            if (gEasyChatStruct->inAlphabetMode == 0)
-                StartSpriteAnim(gEasyChatStruct->modeWindowSprite, 3);
+            if (gEasyChatScreen->inAlphabetMode == 0)
+                StartSpriteAnim(gEasyChatScreen->modeWindowSprite, 3);
             else
-                StartSpriteAnim(gEasyChatStruct->modeWindowSprite, 4);
+                StartSpriteAnim(gEasyChatScreen->modeWindowSprite, 4);
         }
         else
         {
-            StartSpriteAnim(gEasyChatStruct->modeWindowSprite, 5);
+            StartSpriteAnim(gEasyChatScreen->modeWindowSprite, 5);
         }
     }
 }
@@ -988,10 +988,10 @@ void InitEasyChatBgs(void)
     REG_BG0CNT = BGCNT_PRIORITY(0) | BGCNT_CHARBASE(0) | BGCNT_16COLOR | BGCNT_SCREENBASE(11) | BGCNT_TXT256x512;
     REG_BG1CNT = BGCNT_PRIORITY(1) | BGCNT_CHARBASE(2) | BGCNT_16COLOR | BGCNT_SCREENBASE(13) | BGCNT_TXT256x256;
 
-    CpuCopy16(gUnknown_08E945D0, gEasyChatStruct->unk1C8, sizeof(gEasyChatStruct->unk1C8));
-    LZ77UnCompWram(gUnknown_08E953D0, gEasyChatStruct->unk6C8);
+    CpuCopy16(gUnknown_08E945D0, gEasyChatScreen->unk1C8, sizeof(gEasyChatScreen->unk1C8));
+    LZ77UnCompWram(gUnknown_08E953D0, gEasyChatScreen->unk6C8);
     LZ77UnCompVram(gMenuWordGroupFrame_Gfx, BG_CHAR_ADDR(2));
-    CpuCopy16(gEasyChatStruct->unk1C8, BG_SCREEN_ADDR(13), sizeof(gEasyChatStruct->unk1C8));
+    CpuCopy16(gEasyChatScreen->unk1C8, BG_SCREEN_ADDR(13), sizeof(gEasyChatScreen->unk1C8));
     LoadPalette(gMenuWordGroupFrame1_Pal, BG_PLTT_ID(4), 2 * PLTT_SIZE_4BPP);
 
     REG_BG2CNT = BGCNT_PRIORITY(2) | BGCNT_CHARBASE(0) | BGCNT_16COLOR | BGCNT_SCREENBASE(14) | BGCNT_TXT256x256;
@@ -1013,7 +1013,7 @@ void InitEasyChatBgs(void)
     gPlttBufferFaded[49] = RGB(27, 26, 27);
     gPlttBufferFaded[56] = RGB(28, 28, 28);
 
-    gEasyChatStruct->unkBC = 0;
+    gEasyChatScreen->unkBC = 0;
     sub_80E8FA4();
     sub_80E948C();
     sub_80E9198(10);
@@ -1053,30 +1053,30 @@ void sub_80E8FA4(void)
 
         for (r4 = 0; r4 < 8; r4++)
         {
-            gEasyChatStruct->unk9C34[i][r4] = RGB_(sp0[0] >> 8, sp0[1] >> 8, sp0[2] >> 8);
+            gEasyChatScreen->unk9C34[i][r4] = RGB_(sp0[0] >> 8, sp0[1] >> 8, sp0[2] >> 8);
             for (r3 = 0; r3 < 3; r3++)
                 sp0[r3] += sp18[r3];
         }
-        gEasyChatStruct->unk9C34[i][r4] = RGB_(spC[0] >> 8, spC[1] >> 8, spC[2] >> 8);
+        gEasyChatScreen->unk9C34[i][r4] = RGB_(spC[0] >> 8, spC[1] >> 8, spC[2] >> 8);
     }
-    gEasyChatStruct->unk9C32 = 0;
+    gEasyChatScreen->unk9C32 = 0;
 }
 
 void sub_80E9108(s8 a)
 {
     u16 i;
 
-    gEasyChatStruct->unk9C32 += a;
+    gEasyChatScreen->unk9C32 += a;
     for (i = 0; i < 3; i++)
     {
-        gPlttBufferUnfaded[81 + i] = gEasyChatStruct->unk9C34[i][gEasyChatStruct->unk9C32];
-        gPlttBufferFaded[81 + i] = gEasyChatStruct->unk9C34[i][gEasyChatStruct->unk9C32];
+        gPlttBufferUnfaded[81 + i] = gEasyChatScreen->unk9C34[i][gEasyChatScreen->unk9C32];
+        gPlttBufferFaded[81 + i] = gEasyChatScreen->unk9C34[i][gEasyChatScreen->unk9C32];
     }
 }
 
 void sub_80E9178(void)
 {
-    gEasyChatStruct->unk9C32 = 0;
+    gEasyChatScreen->unk9C32 = 0;
     sub_80E9108(0);
 }
 
@@ -1113,19 +1113,19 @@ void PrintEasyChatStdMessage(u8 msgId)
     switch (msgId)
     {
     case 0:
-        PrintEasyChatText(gEasyChatStruct->instructionsText1, 4, 15, 2);
-        PrintEasyChatText(gEasyChatStruct->instructionsText2, 4, 17, 2);
+        PrintEasyChatText(gEasyChatScreen->instructionsText1, 4, 15, 2);
+        PrintEasyChatText(gEasyChatScreen->instructionsText2, 4, 17, 2);
         break;
     case 1:
-        PrintEasyChatText(gEasyChatStruct->confirmText1, 4, 15, 2);
-        PrintEasyChatText(gEasyChatStruct->confirmText2, 4, 17, 2);
+        PrintEasyChatText(gEasyChatScreen->confirmText1, 4, 15, 2);
+        PrintEasyChatText(gEasyChatScreen->confirmText2, 4, 17, 2);
         break;
     case 2:
         PrintEasyChatText(gText_AllTextBeingEditedWill, 4, 15, 2);
         PrintEasyChatText(gText_BeDeletedThatOkay, 4, 17, 2);
         break;
     case 3:
-        switch (gEasyChatStruct->type)
+        switch (gEasyChatScreen->type)
         {
         case EASY_CHAT_TYPE_TRENDY_PHRASE:
             PrintEasyChatText(gText_QuitGivingInfo, 4, 15, 4);
@@ -1202,32 +1202,32 @@ void PrintTitle(u8 type)
     }
 
     BasicInitMenuWindow(&gEasyChatTitleAndPhraseWindowTemplate);
-    gEasyChatStruct->unk9F8E[0] = EXT_CTRL_CODE_BEGIN;
-    gEasyChatStruct->unk9F8E[1] = EXT_CTRL_CODE_PALETTE;
-    gEasyChatStruct->unk9F8E[2] = 1;
+    gEasyChatScreen->unk9F8E[0] = EXT_CTRL_CODE_BEGIN;
+    gEasyChatScreen->unk9F8E[1] = EXT_CTRL_CODE_PALETTE;
+    gEasyChatScreen->unk9F8E[2] = 1;
     if (titleText != NULL)
     {
-        AlignStringInMenuWindow(gEasyChatStruct->unk9F8E + 3, titleText, DISPLAY_WIDTH, 2);
-        Menu_PrintText(gEasyChatStruct->unk9F8E, 0, 0);
+        AlignStringInMenuWindow(gEasyChatScreen->unk9F8E + 3, titleText, DISPLAY_WIDTH, 2);
+        Menu_PrintText(gEasyChatScreen->unk9F8E, 0, 0);
     }
     else
     {
-        u8 *str = gEasyChatStruct->unk9F8E + 3;
+        u8 *str = gEasyChatScreen->unk9F8E + 3;
 
         str[0] = EXT_CTRL_CODE_BEGIN;
         str[1] = EXT_CTRL_CODE_CLEAR;
         str[2] = 0x10;
         str[3] = EOS;
 
-        Menu_PrintText(gEasyChatStruct->unk9F8E, 0, 0);
-        Menu_PrintText(gEasyChatStruct->unk9F8E, 28, 0);
+        Menu_PrintText(gEasyChatScreen->unk9F8E, 0, 0);
+        Menu_PrintText(gEasyChatScreen->unk9F8E, 28, 0);
     }
     BasicInitMenuWindow(&gEasyChatMessageWindowTemplate);
 }
 
 void sub_80E948C(void)
 {
-    switch (gEasyChatStruct->frameId)
+    switch (gEasyChatScreen->frameId)
     {
     case 4:
         CopyTilemapRectFixedWidth(BG_SCREEN_ADDR(13), 3, 3, gUnknown_08E94AD0, 0, 26, 24, 6);
@@ -1253,7 +1253,7 @@ void sub_80E948C(void)
 void PrintCurrentPhrase(void)
 {
     BasicInitMenuWindow(&gEasyChatTitleAndPhraseWindowTemplate);
-    switch (gEasyChatStruct->frameId)
+    switch (gEasyChatScreen->frameId)
     {
     case 4:
         sub_80E9620(4, 6);
@@ -1284,27 +1284,27 @@ void sub_80E9620(u16 a, u16 b)
     u16 r10 = 0;
     u16 r7 = a;
 
-    for (i = 0; i < gEasyChatStruct->numRows; i++)
+    for (i = 0; i < gEasyChatScreen->numRows; i++)
     {
         u16 r6 = b;
 
-        for (j = 0; j < gEasyChatStruct->numColumns; j++)
+        for (j = 0; j < gEasyChatScreen->numColumns; j++)
         {
-            if (r10 >= gEasyChatStruct->maxWords)
+            if (r10 >= gEasyChatScreen->maxWords)
             {
                 Menu_PrintText(gUnknown_083DBEA8, r6, r7);
                 break;
             }
-            if (gEasyChatStruct->currentPhrase[r10] == EC_EMPTY_WORD)
+            if (gEasyChatScreen->currentPhrase[r10] == EC_EMPTY_WORD)
             {
                 WriteRectCpu(BG_SCREEN_ADDR(14), r6, r7, gUnknown_083DBE1C, 0, 0, 9, 2, 9);
                 r6 += 11;
             }
             else
             {
-                CopyEasyChatWordPadded(gEasyChatStruct->unk9E14, gEasyChatStruct->currentPhrase[r10], 11);
-                Menu_PrintText(gEasyChatStruct->unk9E14, r6, r7);
-                r6 += gEasyChatStruct->unk8C[i][j] + 11;
+                CopyEasyChatWordPadded(gEasyChatScreen->wordPrintBuffer, gEasyChatScreen->currentPhrase[r10], 11);
+                Menu_PrintText(gEasyChatScreen->wordPrintBuffer, r6, r7);
+                r6 += gEasyChatScreen->phraseWordSpacing[i][j] + 11;
             }
             r10++;
         }
@@ -1315,7 +1315,7 @@ void sub_80E9620(u16 a, u16 b)
 void sub_80E9744(void)
 {
     BasicInitMenuWindow(&gEasyChatTitleAndPhraseWindowTemplate);
-    switch (gEasyChatStruct->frameId)
+    switch (gEasyChatScreen->frameId)
     {
     case 4:
         sub_80E97C0(4, 6);
@@ -1346,31 +1346,31 @@ void sub_80E97C0(u16 a, u16 b)
 
     asm("":::"r9");
 
-    for (i = 0; i < gEasyChatStruct->numRows; i++)
+    for (i = 0; i < gEasyChatScreen->numRows; i++)
     {
         u8 r6;
-        u8 *r2 = gEasyChatStruct->unk9E6E;
+        u8 *r2 = gEasyChatScreen->phrasePrintBuffer;
         u32 r1;
 
-        for (r6 = 0; r6 < gEasyChatStruct->numColumns; r6++)
+        for (r6 = 0; r6 < gEasyChatScreen->numColumns; r6++)
         {
-            if (r7 >= gEasyChatStruct->maxWords)
+            if (r7 >= gEasyChatScreen->maxWords)
                 break;
-            if (gEasyChatStruct->currentPhrase[r7] != EC_EMPTY_WORD)
+            if (gEasyChatScreen->currentPhrase[r7] != EC_EMPTY_WORD)
             {
-                r2 = CopyEasyChatWordPadded(r2, gEasyChatStruct->currentPhrase[r7], 0);
+                r2 = CopyEasyChatWordPadded(r2, gEasyChatScreen->currentPhrase[r7], 0);
                 *r2++ = CHAR_SPACE;
             }
             r7++;
         }
 
-        r1 = gEasyChatStruct->numColumns * 11;
+        r1 = gEasyChatScreen->numColumns * 11;
         r2[0] = EXT_CTRL_CODE_BEGIN;
         r2[1] = EXT_CTRL_CODE_CLEAR_TO;
         r2[2] = r1 * 8;
         r2[3] = EOS;
 
-        Menu_PrintText(gEasyChatStruct->unk9E6E, b, a);
+        Menu_PrintText(gEasyChatScreen->phrasePrintBuffer, b, a);
 
         a += 2;
     }
@@ -1382,7 +1382,7 @@ void sub_80E98C4(void)
     u8 r3;
 
     BasicInitMenuWindow(&gEasyChatTitleAndPhraseWindowTemplate);
-    switch (gEasyChatStruct->frameId)
+    switch (gEasyChatScreen->frameId)
     {
     case 4:
         r1 = 4;
@@ -1454,12 +1454,12 @@ static const u8 *const sEasyChatKeyboardAlphabet[] =
 void PrintKeyboardText(void)
 {
     BasicInitMenuWindow(&gEasyChatInputSelectWindowTemplate);
-    if (gEasyChatStruct->inAlphabetMode == 0)
+    if (gEasyChatScreen->inAlphabetMode == 0)
     {
         u16 i;
 
-        for (i = gEasyChatStruct->keyboardScrollOffset; i < gEasyChatStruct->keyboardScrollOffset + NUM_GROUP_NAME_ROWS; i++)
-            PrintKeyboardGroupNames(gEasyChatStruct->unk9DC9, i);
+        for (i = gEasyChatScreen->keyboardScrollOffset; i < gEasyChatScreen->keyboardScrollOffset + NUM_GROUP_NAME_ROWS; i++)
+            PrintKeyboardGroupNames(gEasyChatScreen->unk9DC9, i);
     }
     else
     {
@@ -1474,13 +1474,13 @@ void PrintKeyboardText(void)
 void sub_80E9A14(void)
 {
     ResetLowerWindowScroll();
-    if (gEasyChatStruct->inAlphabetMode == 0)
-        gEasyChatStruct->scrollOffset += gEasyChatStruct->keyboardScrollOffset * 16;
+    if (gEasyChatScreen->inAlphabetMode == 0)
+        gEasyChatScreen->scrollOffset += gEasyChatScreen->keyboardScrollOffset * 16;
 }
 
 void ResetLowerWindowScroll(void)
 {
-    gEasyChatStruct->scrollOffset = 0;
+    gEasyChatScreen->scrollOffset = 0;
 }
 
 void sub_80E9A60(const u8 *a, u16 b, u16 c)
@@ -1501,9 +1501,9 @@ void sub_80E9A7C(u8 *dest, u16 b)
         dest[2] = 88 * i;
         dest += 3;
 
-        dest = CopyEasyChatGroupName(dest, gEasyChatStruct->unlockedGroupIds[b][i], 11);
+        dest = CopyEasyChatGroupName(dest, gEasyChatScreen->unlockedGroupIds[b][i], 11);
         r5++;
-        if (r5 >= gEasyChatStruct->numUnlockedGroups)
+        if (r5 >= gEasyChatScreen->numUnlockedGroups)
             break;
     }
 }
@@ -1524,31 +1524,31 @@ void PrintWordSelectText(u16 scrollOffset)
 
     EraseWordSelectRows(scrollOffset);
 
-    r8 = gEasyChatStruct->unk9E14;
+    r8 = gEasyChatScreen->wordPrintBuffer;
     r8[0] = EXT_CTRL_CODE_BEGIN;
     r8[1] = EXT_CTRL_CODE_CLEAR;
     r8[2] = 0x10;
     r8 += 3;
 
-    if (gEasyChatStruct->unk7D != 0)
+    if (gEasyChatScreen->restrictLongWords != 0)
     {
-        for (i = 0; i < gEasyChatStruct->unk99A6[scrollOffset]; i++)
+        for (i = 0; i < gEasyChatScreen->wordSelectRowLengths[scrollOffset]; i++)
         {
-            if (GetEasyChatWordStringLength(gEasyChatStruct->selectedGroupWords[scrollOffset][i]) == 7)
+            if (GetEasyChatWordStringLength(gEasyChatScreen->selectedGroupWords[scrollOffset][i]) == 7)
                 BasicInitMenuWindow(&gEasyChatWordSelectLongWordWindowTemplate);
             else
                 BasicInitMenuWindow(&gEasyChatInputSelectWindowTemplate);
-            CopyEasyChatWordPadded(r8, gEasyChatStruct->selectedGroupWords[scrollOffset][i], 9);
-            sub_80E9A60(gEasyChatStruct->unk9E14, i * 11 + 4, scrollOffset * 2);
+            CopyEasyChatWordPadded(r8, gEasyChatScreen->selectedGroupWords[scrollOffset][i], 9);
+            sub_80E9A60(gEasyChatScreen->wordPrintBuffer, i * 11 + 4, scrollOffset * 2);
         }
     }
     else
     {
         BasicInitMenuWindow(&gEasyChatInputSelectWindowTemplate);
-        for (i = 0; i < gEasyChatStruct->unk99A6[scrollOffset]; i++)
+        for (i = 0; i < gEasyChatScreen->wordSelectRowLengths[scrollOffset]; i++)
         {
-            CopyEasyChatWordPadded(r8, gEasyChatStruct->selectedGroupWords[scrollOffset][i], 9);
-            sub_80E9A60(gEasyChatStruct->unk9E14, i * 11 + 4, scrollOffset * 2);
+            CopyEasyChatWordPadded(r8, gEasyChatScreen->selectedGroupWords[scrollOffset][i], 9);
+            sub_80E9A60(gEasyChatScreen->wordPrintBuffer, i * 11 + 4, scrollOffset * 2);
         }
     }
 }
@@ -1561,11 +1561,11 @@ void EraseWordSelectRows(u16 scrollOffset)
 
 void PrintInitialWordSelectText(void)
 {
-    u16 r5 = min(gEasyChatStruct->unk9A28, NUM_WORD_SELECT_ROWS);
+    u16 r5 = min(gEasyChatScreen->numWordSelectRows, NUM_WORD_SELECT_ROWS);
     u16 i;
 
     for (i = 0; i < r5; i++)
-        PrintWordSelectText(gEasyChatStruct->wordSelectScrollOffset + i);
+        PrintWordSelectText(gEasyChatScreen->wordSelectScrollOffset + i);
     while (i < NUM_WORD_SELECT_ROWS)
         EraseWordSelectRows(i++);
 }
@@ -1575,15 +1575,15 @@ void sub_80E9D00(void)
     u16 r4;
     u16 r5;
 
-    if (gEasyChatStruct->unk1C0 > 0)
+    if (gEasyChatScreen->scrollChange > 0)
     {
-        r4 = gEasyChatStruct->unk1C0;
-        r5 = gEasyChatStruct->wordSelectScrollOffset + NUM_WORD_SELECT_ROWS;
+        r4 = gEasyChatScreen->scrollChange;
+        r5 = gEasyChatScreen->wordSelectScrollOffset + NUM_WORD_SELECT_ROWS;
     }
     else
     {
-        r4 = -gEasyChatStruct->unk1C0;
-        r5 = gEasyChatStruct->wordSelectScrollOffset - r4;
+        r4 = -gEasyChatScreen->scrollChange;
+        r5 = gEasyChatScreen->wordSelectScrollOffset - r4;
     }
     while (--r4 != 0xFFFF)
         PrintWordSelectText(r5++);
@@ -1596,33 +1596,33 @@ void sub_80E9D7C(void)
     u16 i;
 
     BasicInitMenuWindow(&gEasyChatInputSelectWindowTemplate);
-    if (gEasyChatStruct->unk1C0 < 0)
+    if (gEasyChatScreen->scrollChange < 0)
     {
-        r6 = -gEasyChatStruct->unk1C0;
-        r4 = gEasyChatStruct->keyboardScrollOffset - r6;
+        r6 = -gEasyChatScreen->scrollChange;
+        r4 = gEasyChatScreen->keyboardScrollOffset - r6;
     }
     else
     {
-        r6 = gEasyChatStruct->unk1C0;
-        r4 = gEasyChatStruct->keyboardScrollOffset + NUM_GROUP_NAME_ROWS;
+        r6 = gEasyChatScreen->scrollChange;
+        r4 = gEasyChatScreen->keyboardScrollOffset + NUM_GROUP_NAME_ROWS;
     }
     for (i = 0; i < r6; i++)
     {
-        PrintKeyboardGroupNames(gEasyChatStruct->unk9DC9, r4);
+        PrintKeyboardGroupNames(gEasyChatScreen->unk9DC9, r4);
         r4++;
     }
 }
 
 void InitLowerWindowScroll(u8 speed)
 {
-    gEasyChatStruct->scrollDest = (gEasyChatStruct->scrollOffset + gEasyChatStruct->unk1C0 * 16) & 0x7F;
-    gEasyChatStruct->scrollSpeed = (gEasyChatStruct->unk1C0 < 0) ? -speed : speed;
+    gEasyChatScreen->scrollDest = (gEasyChatScreen->scrollOffset + gEasyChatScreen->scrollChange * 16) & 0x7F;
+    gEasyChatScreen->scrollSpeed = (gEasyChatScreen->scrollChange < 0) ? -speed : speed;
 }
 
 bool8 UpdateLowerWindowScroll(void)
 {
-    gEasyChatStruct->scrollOffset = (gEasyChatStruct->scrollOffset + gEasyChatStruct->scrollSpeed) & 0x7F;
-    return (gEasyChatStruct->scrollOffset == gEasyChatStruct->scrollDest);
+    gEasyChatScreen->scrollOffset = (gEasyChatScreen->scrollOffset + gEasyChatScreen->scrollSpeed) & 0x7F;
+    return (gEasyChatScreen->scrollOffset == gEasyChatScreen->scrollDest);
 }
 
 void nullsub_23(void)
@@ -1631,37 +1631,37 @@ void nullsub_23(void)
 
 void sub_80E9E98(void)
 {
-    gEasyChatStruct->unkBE = 0;
+    gEasyChatScreen->unkBE = 0;
 }
 
 bool8 sub_80E9EA8(void)
 {
-    switch (gEasyChatStruct->unkBE)
+    switch (gEasyChatScreen->unkBE)
     {
     case 0:
         sub_80EA24C();
-        gEasyChatStruct->unkBE++;
+        gEasyChatScreen->unkBE++;
         // fall through
     case 1:
         if (sub_80EA1E0() != 0)
         {
             sub_80EA4A4();
-            gEasyChatStruct->unkBE++;
+            gEasyChatScreen->unkBE++;
         }
         break;
     case 2:
         if (sub_80EA1E0() != 0)
         {
             sub_80EA704();
-            gEasyChatStruct->unkBE++;
+            gEasyChatScreen->unkBE++;
         }
         break;
     case 3:
         if (sub_80EA1E0() != 0)
-            gEasyChatStruct->unkBE++;
+            gEasyChatScreen->unkBE++;
         break;
     case 4:
-        gEasyChatStruct->unkBE++;
+        gEasyChatScreen->unkBE++;
         break;
     case 5:
         return TRUE;
@@ -1671,32 +1671,32 @@ bool8 sub_80E9EA8(void)
 
 bool8 sub_80E9F50(void)
 {
-    switch (gEasyChatStruct->unkBE)
+    switch (gEasyChatScreen->unkBE)
     {
     case 0:
         nullsub_23();
         sub_80EA764();
-        gEasyChatStruct->unkBE++;
+        gEasyChatScreen->unkBE++;
         // fall through
     case 1:
         if (sub_80EA1E0() != 0)
-            gEasyChatStruct->unkBE++;
+            gEasyChatScreen->unkBE++;
         break;
     case 2:
         sub_80EA5A0();
-        gEasyChatStruct->unkBE++;
+        gEasyChatScreen->unkBE++;
         // fall through
     case 3:
         if (sub_80EA1E0() != 0)
-            gEasyChatStruct->unkBE++;
+            gEasyChatScreen->unkBE++;
         break;
     case 4:
         sub_80EA348();
-        gEasyChatStruct->unkBE++;
+        gEasyChatScreen->unkBE++;
         // fall through
     case 5:
         if (sub_80EA1E0() != 0)
-            gEasyChatStruct->unkBE++;
+            gEasyChatScreen->unkBE++;
         break;
     case 6:
         return TRUE;
@@ -1706,12 +1706,12 @@ bool8 sub_80E9F50(void)
 
 bool8 sub_80E9FD4(void)
 {
-    switch (gEasyChatStruct->unkBE)
+    switch (gEasyChatScreen->unkBE)
     {
     case 0:
         nullsub_23();
         sub_80EA5A0();
-        gEasyChatStruct->unkBE++;
+        gEasyChatScreen->unkBE++;
         // fall through
     case 1:
         if (sub_80EA1E0() != 0)
@@ -1723,11 +1723,11 @@ bool8 sub_80E9FD4(void)
 
 bool8 sub_80EA014(void)
 {
-    switch (gEasyChatStruct->unkBE)
+    switch (gEasyChatScreen->unkBE)
     {
     case 0:
         sub_80EA4A4();
-        gEasyChatStruct->unkBE++;
+        gEasyChatScreen->unkBE++;
         // fall through
     case 1:
         if (sub_80EA1E0() != 0)
@@ -1739,18 +1739,18 @@ bool8 sub_80EA014(void)
 
 bool8 sub_80EA050(void)
 {
-    switch (gEasyChatStruct->unkBE)
+    switch (gEasyChatScreen->unkBE)
     {
     case 0:
         nullsub_23();
         sub_80EA764();
-        gEasyChatStruct->unkBE++;
+        gEasyChatScreen->unkBE++;
         break;
     case 1:
         if (sub_80EA1E0() != 0)
         {
             sub_80EA7F4();
-            gEasyChatStruct->unkBE++;
+            gEasyChatScreen->unkBE++;
         }
         break;
     case 2:
@@ -1758,13 +1758,13 @@ bool8 sub_80EA050(void)
         if (sub_80EA1E0() != 0)
         {
             sub_80EA8BC();
-            gEasyChatStruct->unkBE++;
+            gEasyChatScreen->unkBE++;
         }
         break;
     case 3:
         sub_80E9108(1);
         if (sub_80EA1E0() != 0)
-            gEasyChatStruct->unkBE++;
+            gEasyChatScreen->unkBE++;
         break;
     case 4:
         return TRUE;
@@ -1774,18 +1774,18 @@ bool8 sub_80EA050(void)
 
 bool8 sub_80EA0E4(void)
 {
-    switch (gEasyChatStruct->unkBE)
+    switch (gEasyChatScreen->unkBE)
     {
     case 0:
         sub_80EA948();
-        gEasyChatStruct->unkBE++;
+        gEasyChatScreen->unkBE++;
         // fall through
     case 1:
         sub_80E9108(-1);
         if (sub_80EA1E0() != 0)
         {
             sub_80EAA44();
-            gEasyChatStruct->unkBE++;
+            gEasyChatScreen->unkBE++;
         }
         break;
     case 2:
@@ -1793,12 +1793,12 @@ bool8 sub_80EA0E4(void)
         if (sub_80EA1E0() != 0)
         {
             sub_80EA704();
-            gEasyChatStruct->unkBE++;
+            gEasyChatScreen->unkBE++;
         }
         break;
     case 3:
         if (sub_80EA1E0() != 0)
-            gEasyChatStruct->unkBE++;
+            gEasyChatScreen->unkBE++;
         break;
     case 4:
         return TRUE;
@@ -1808,15 +1808,15 @@ bool8 sub_80EA0E4(void)
 
 bool8 sub_80EA184(void)
 {
-    switch (gEasyChatStruct->unkBE)
+    switch (gEasyChatScreen->unkBE)
     {
     case 0:
         sub_80EAAD4();
-        gEasyChatStruct->unkBE++;
+        gEasyChatScreen->unkBE++;
         // fall through
     case 1:
         if (sub_80EA1E0() != 0)
-            gEasyChatStruct->unkBE++;
+            gEasyChatScreen->unkBE++;
         break;
     case 2:
         sub_80E9178();
@@ -1829,15 +1829,15 @@ bool8 sub_80EA1E0(void)
 {
     u16 i;
 
-    if (gEasyChatStruct->unkC4 != 0)
+    if (gEasyChatScreen->unkC4 != 0)
     {
-        for (i = 0; i < gEasyChatStruct->unkC2; i++)
+        for (i = 0; i < gEasyChatScreen->unkC2; i++)
         {
-            sub_80EAC0C(gEasyChatStruct->unkC8[i]);
-            sub_80EAC48(&gEasyChatStruct->unk148[i]);
+            sub_80EAC0C(gEasyChatScreen->unkC8[i]);
+            sub_80EAC48(&gEasyChatScreen->unk148[i]);
         }
-        gEasyChatStruct->unkBC = 1;
-        gEasyChatStruct->unkC4--;
+        gEasyChatScreen->unkBC = 1;
+        gEasyChatScreen->unkC4--;
         return FALSE;
     }
     return TRUE;
@@ -1845,182 +1845,182 @@ bool8 sub_80EA1E0(void)
 
 void sub_80EA24C(void)
 {
-    sub_80EABD4(gEasyChatStruct->unkC8[0], 13, 14, 13, 15, -2, 0, 0, 0);
-    sub_80EAC30(&gEasyChatStruct->unk148[0], 0, 0, 0, 0, gEasyChatStruct->unk6C8);
+    sub_80EABD4(gEasyChatScreen->unkC8[0], 13, 14, 13, 15, -2, 0, 0, 0);
+    sub_80EAC30(&gEasyChatScreen->unk148[0], 0, 0, 0, 0, gEasyChatScreen->unk6C8);
 
-    sub_80EABD4(gEasyChatStruct->unkC8[1], 12, 14, 12, 15, 0, 0, 2, 0);
-    sub_80EAC30(&gEasyChatStruct->unk148[1], 30, 0, -2, 0, gEasyChatStruct->unk6C8);
+    sub_80EABD4(gEasyChatScreen->unkC8[1], 12, 14, 12, 15, 0, 0, 2, 0);
+    sub_80EAC30(&gEasyChatScreen->unk148[1], 30, 0, -2, 0, gEasyChatScreen->unk6C8);
 
-    sub_80EABD4(gEasyChatStruct->unkC8[2], 13, 15, 13, 16, -2, 0, 0, 0);
-    sub_80EAC30(&gEasyChatStruct->unk148[2], 0, 9, 0, 0, gEasyChatStruct->unk6C8);
+    sub_80EABD4(gEasyChatScreen->unkC8[2], 13, 15, 13, 16, -2, 0, 0, 0);
+    sub_80EAC30(&gEasyChatScreen->unk148[2], 0, 9, 0, 0, gEasyChatScreen->unk6C8);
 
-    sub_80EABD4(gEasyChatStruct->unkC8[3], 12, 15, 12, 16, 0, 0, 2, 0);
-    sub_80EAC30(&gEasyChatStruct->unk148[3], 30, 9, -2, 0, gEasyChatStruct->unk6C8);
+    sub_80EABD4(gEasyChatScreen->unkC8[3], 12, 15, 12, 16, 0, 0, 2, 0);
+    sub_80EAC30(&gEasyChatScreen->unk148[3], 30, 9, -2, 0, gEasyChatScreen->unk6C8);
 
-    gEasyChatStruct->unkC2 = 4;
-    gEasyChatStruct->unkC4 = 6;
+    gEasyChatScreen->unkC2 = 4;
+    gEasyChatScreen->unkC4 = 6;
 }
 
 void sub_80EA348(void)
 {
-    sub_80EABD4(gEasyChatStruct->unkC8[0], 1, 14, 13, 15, 2, 0, 0, 0);
-    sub_80EAC30(&gEasyChatStruct->unk148[0], 0, 0, 0, 0, gEasyChatStruct->unk6C8);
+    sub_80EABD4(gEasyChatScreen->unkC8[0], 1, 14, 13, 15, 2, 0, 0, 0);
+    sub_80EAC30(&gEasyChatScreen->unk148[0], 0, 0, 0, 0, gEasyChatScreen->unk6C8);
 
-    sub_80EABD4(gEasyChatStruct->unkC8[1], 12, 14, 24, 15, 0, 0, -2, 0);
-    sub_80EAC30(&gEasyChatStruct->unk148[1], 18, 0, 2, 0, gEasyChatStruct->unk6C8);
+    sub_80EABD4(gEasyChatScreen->unkC8[1], 12, 14, 24, 15, 0, 0, -2, 0);
+    sub_80EAC30(&gEasyChatScreen->unk148[1], 18, 0, 2, 0, gEasyChatScreen->unk6C8);
 
-    sub_80EABD4(gEasyChatStruct->unkC8[2], 1, 15, 13, 16, 2, 0, 0, 0);
-    sub_80EAC30(&gEasyChatStruct->unk148[2], 0, 9, 0, 0, gEasyChatStruct->unk6C8);
+    sub_80EABD4(gEasyChatScreen->unkC8[2], 1, 15, 13, 16, 2, 0, 0, 0);
+    sub_80EAC30(&gEasyChatScreen->unk148[2], 0, 9, 0, 0, gEasyChatScreen->unk6C8);
 
-    sub_80EABD4(gEasyChatStruct->unkC8[3], 12, 15, 24, 16, 0, 0, -2, 0);
-    sub_80EAC30(&gEasyChatStruct->unk148[3], 18, 9, 2, 0, gEasyChatStruct->unk6C8);
+    sub_80EABD4(gEasyChatScreen->unkC8[3], 12, 15, 24, 16, 0, 0, -2, 0);
+    sub_80EAC30(&gEasyChatScreen->unk148[3], 18, 9, 2, 0, gEasyChatScreen->unk6C8);
 
-    sub_80EABD4(gEasyChatStruct->unkC8[4], 1, 14, 1, 16, 0, 0, 2, 0);
-    sub_80EAC30(&gEasyChatStruct->unk148[4], 1, 14, 0, 0, gEasyChatStruct->unk1C8);
+    sub_80EABD4(gEasyChatScreen->unkC8[4], 1, 14, 1, 16, 0, 0, 2, 0);
+    sub_80EAC30(&gEasyChatScreen->unk148[4], 1, 14, 0, 0, gEasyChatScreen->unk1C8);
 
-    sub_80EABD4(gEasyChatStruct->unkC8[5], 24, 14, 24, 16, -2, 0, 0, 0);
-    sub_80EAC30(&gEasyChatStruct->unk148[5], 24, 14, -2, 0, gEasyChatStruct->unk1C8);
+    sub_80EABD4(gEasyChatScreen->unkC8[5], 24, 14, 24, 16, -2, 0, 0, 0);
+    sub_80EAC30(&gEasyChatScreen->unk148[5], 24, 14, -2, 0, gEasyChatScreen->unk1C8);
 
-    gEasyChatStruct->unkC2 = 6;
-    gEasyChatStruct->unkC4 = 6;
+    gEasyChatScreen->unkC2 = 6;
+    gEasyChatScreen->unkC4 = 6;
 }
 
 void sub_80EA4A4(void)
 {
-    sub_80EABD4(gEasyChatStruct->unkC8[0], 1, 14, 13, 15, 0, -1, 0, 0);
-    sub_80EAC30(&gEasyChatStruct->unk148[0], 0, 0, 0, 0, gEasyChatStruct->unk6C8);
+    sub_80EABD4(gEasyChatScreen->unkC8[0], 1, 14, 13, 15, 0, -1, 0, 0);
+    sub_80EAC30(&gEasyChatScreen->unk148[0], 0, 0, 0, 0, gEasyChatScreen->unk6C8);
 
-    sub_80EABD4(gEasyChatStruct->unkC8[1], 12, 14, 24, 15, 0, -1, 0, 0);
-    sub_80EAC30(&gEasyChatStruct->unk148[1], 18, 0, 0, 0, gEasyChatStruct->unk6C8);
+    sub_80EABD4(gEasyChatScreen->unkC8[1], 12, 14, 24, 15, 0, -1, 0, 0);
+    sub_80EAC30(&gEasyChatScreen->unk148[1], 18, 0, 0, 0, gEasyChatScreen->unk6C8);
 
-    sub_80EABD4(gEasyChatStruct->unkC8[2], 1, 15, 13, 16, 0, 0, 0, 1);
-    sub_80EAC30(&gEasyChatStruct->unk148[2], 0, 9, 0, -1, gEasyChatStruct->unk6C8);
+    sub_80EABD4(gEasyChatScreen->unkC8[2], 1, 15, 13, 16, 0, 0, 0, 1);
+    sub_80EAC30(&gEasyChatScreen->unk148[2], 0, 9, 0, -1, gEasyChatScreen->unk6C8);
 
-    sub_80EABD4(gEasyChatStruct->unkC8[3], 12, 15, 24, 16, 0, 0, 0, 1);
-    sub_80EAC30(&gEasyChatStruct->unk148[3], 18, 9, 0, -1, gEasyChatStruct->unk6C8);
+    sub_80EABD4(gEasyChatScreen->unkC8[3], 12, 15, 24, 16, 0, 0, 0, 1);
+    sub_80EAC30(&gEasyChatScreen->unk148[3], 18, 9, 0, -1, gEasyChatScreen->unk6C8);
 
-    gEasyChatStruct->unkC2 = 4;
-    gEasyChatStruct->unkC4 = 4;
+    gEasyChatScreen->unkC2 = 4;
+    gEasyChatScreen->unkC4 = 4;
 }
 
 void sub_80EA5A0(void)
 {
-    sub_80EABD4(gEasyChatStruct->unkC8[0], 1, 10, 13, 15, 0, 1, 0, 0);
-    sub_80EAC30(&gEasyChatStruct->unk148[0], 0, 0, 0, 0, gEasyChatStruct->unk6C8);
+    sub_80EABD4(gEasyChatScreen->unkC8[0], 1, 10, 13, 15, 0, 1, 0, 0);
+    sub_80EAC30(&gEasyChatScreen->unk148[0], 0, 0, 0, 0, gEasyChatScreen->unk6C8);
 
-    sub_80EABD4(gEasyChatStruct->unkC8[1], 12, 10, 24, 15, 0, 1, 0, 0);
-    sub_80EAC30(&gEasyChatStruct->unk148[1], 18, 0, 0, 0, gEasyChatStruct->unk6C8);
+    sub_80EABD4(gEasyChatScreen->unkC8[1], 12, 10, 24, 15, 0, 1, 0, 0);
+    sub_80EAC30(&gEasyChatScreen->unk148[1], 18, 0, 0, 0, gEasyChatScreen->unk6C8);
 
-    sub_80EABD4(gEasyChatStruct->unkC8[2], 1, 15, 13, 20, 0, 0, 0, -1);
-    sub_80EAC30(&gEasyChatStruct->unk148[2], 0, 5, 0, 1, gEasyChatStruct->unk6C8);
+    sub_80EABD4(gEasyChatScreen->unkC8[2], 1, 15, 13, 20, 0, 0, 0, -1);
+    sub_80EAC30(&gEasyChatScreen->unk148[2], 0, 5, 0, 1, gEasyChatScreen->unk6C8);
 
-    sub_80EABD4(gEasyChatStruct->unkC8[3], 12, 15, 24, 20, 0, 0, 0, -1);
-    sub_80EAC30(&gEasyChatStruct->unk148[3], 18, 5, 0, 1, gEasyChatStruct->unk6C8);
+    sub_80EABD4(gEasyChatScreen->unkC8[3], 12, 15, 24, 20, 0, 0, 0, -1);
+    sub_80EAC30(&gEasyChatScreen->unk148[3], 18, 5, 0, 1, gEasyChatScreen->unk6C8);
 
-    sub_80EABD4(gEasyChatStruct->unkC8[4], 1, 10, 24, 10, 0, 0, 0, 1);
-    sub_80EAC30(&gEasyChatStruct->unk148[4], 1, 10, 0, 0, gEasyChatStruct->unk1C8);
+    sub_80EABD4(gEasyChatScreen->unkC8[4], 1, 10, 24, 10, 0, 0, 0, 1);
+    sub_80EAC30(&gEasyChatScreen->unk148[4], 1, 10, 0, 0, gEasyChatScreen->unk1C8);
 
-    sub_80EABD4(gEasyChatStruct->unkC8[5], 1, 20, 24, 20, 0, -1, 0, 0);
-    sub_80EAC30(&gEasyChatStruct->unk148[5], 1, 20, 0, -1, gEasyChatStruct->unk1C8);
+    sub_80EABD4(gEasyChatScreen->unkC8[5], 1, 20, 24, 20, 0, -1, 0, 0);
+    sub_80EAC30(&gEasyChatScreen->unk148[5], 1, 20, 0, -1, gEasyChatScreen->unk1C8);
 
-    gEasyChatStruct->unkC2 = 6;
-    gEasyChatStruct->unkC4 = 4;
+    gEasyChatScreen->unkC2 = 6;
+    gEasyChatScreen->unkC4 = 4;
 }
 
 void sub_80EA704(void)
 {
-    sub_80EABD4(gEasyChatStruct->unkC8[0], 24, 12, 25, 20, 0, 0, 1, 0);
-    sub_80EAC30(&gEasyChatStruct->unk148[0], 5, 10, -1, 0, gEasyChatStruct->unk6C8);
+    sub_80EABD4(gEasyChatScreen->unkC8[0], 24, 12, 25, 20, 0, 0, 1, 0);
+    sub_80EAC30(&gEasyChatScreen->unk148[0], 5, 10, -1, 0, gEasyChatScreen->unk6C8);
 
-    gEasyChatStruct->unkC2 = 1;
-    gEasyChatStruct->unkC4 = 5;
+    gEasyChatScreen->unkC2 = 1;
+    gEasyChatScreen->unkC4 = 5;
 }
 
 void sub_80EA764(void)
 {
-    sub_80EABD4(gEasyChatStruct->unkC8[0], 24, 12, 30, 20, 0, 0, -1, 0);
-    sub_80EAC30(&gEasyChatStruct->unk148[0], 0, 10, 1, 0, gEasyChatStruct->unk6C8);
+    sub_80EABD4(gEasyChatScreen->unkC8[0], 24, 12, 30, 20, 0, 0, -1, 0);
+    sub_80EAC30(&gEasyChatScreen->unk148[0], 0, 10, 1, 0, gEasyChatScreen->unk6C8);
 
-    sub_80EABD4(gEasyChatStruct->unkC8[1], 30, 12, 31, 20, -1, 0, 0, 0);
-    sub_80EAC30(&gEasyChatStruct->unk148[1], 30, 12, -1, 0, gEasyChatStruct->unk1C8);
+    sub_80EABD4(gEasyChatScreen->unkC8[1], 30, 12, 31, 20, -1, 0, 0, 0);
+    sub_80EAC30(&gEasyChatScreen->unk148[1], 30, 12, -1, 0, gEasyChatScreen->unk1C8);
 
-    gEasyChatStruct->unkC2 = 2;
-    gEasyChatStruct->unkC4 = 6;
+    gEasyChatScreen->unkC2 = 2;
+    gEasyChatScreen->unkC4 = 6;
 }
 
 void sub_80EA7F4(void)
 {
-    sub_80EABD4(gEasyChatStruct->unkC8[0], 20, 10, 25, 20, 0, 0, 1, 0);
-    sub_80EAC30(&gEasyChatStruct->unk148[0], 25, 0, -1, 0, gEasyChatStruct->unk6C8);
+    sub_80EABD4(gEasyChatScreen->unkC8[0], 20, 10, 25, 20, 0, 0, 1, 0);
+    sub_80EAC30(&gEasyChatScreen->unk148[0], 25, 0, -1, 0, gEasyChatScreen->unk6C8);
 
-    sub_80EABD4(gEasyChatStruct->unkC8[1], 0, 10, 1, 20, 0, 0, 1, 0);
-    sub_80EAC30(&gEasyChatStruct->unk148[1], 0, 10, 0, 0, gEasyChatStruct->unk1C8);
+    sub_80EABD4(gEasyChatScreen->unkC8[1], 0, 10, 1, 20, 0, 0, 1, 0);
+    sub_80EAC30(&gEasyChatScreen->unk148[1], 0, 10, 0, 0, gEasyChatScreen->unk1C8);
 
-    sub_80EABD4(gEasyChatStruct->unkC8[2], 1, 10, 4, 20, 1, 0, 0, 0);
-    sub_80EAC30(&gEasyChatStruct->unk148[2], 0, 0, 0, 0, gEasyChatStruct->unk6C8);
+    sub_80EABD4(gEasyChatScreen->unkC8[2], 1, 10, 4, 20, 1, 0, 0, 0);
+    sub_80EAC30(&gEasyChatScreen->unk148[2], 0, 0, 0, 0, gEasyChatScreen->unk6C8);
 
-    gEasyChatStruct->unkC2 = 3;
-    gEasyChatStruct->unkC4 = 2;
+    gEasyChatScreen->unkC2 = 3;
+    gEasyChatScreen->unkC4 = 2;
 }
 
 void sub_80EA8BC(void)
 {
-    sub_80EABD4(gEasyChatStruct->unkC8[0], 3, 10, 4, 20, 0, 0, 0, 0);
-    sub_80EAC30(&gEasyChatStruct->unk148[0], 0, 0, 0, 0, gEasyChatStruct->unk6C8);
+    sub_80EABD4(gEasyChatScreen->unkC8[0], 3, 10, 4, 20, 0, 0, 0, 0);
+    sub_80EAC30(&gEasyChatScreen->unk148[0], 0, 0, 0, 0, gEasyChatScreen->unk6C8);
 
-    sub_80EABD4(gEasyChatStruct->unkC8[1], 0, 10, 2, 20, 0, 0, 0, 0);
-    sub_80EAC30(&gEasyChatStruct->unk148[1], 0, 10, 0, 0, gEasyChatStruct->unk1C8);
+    sub_80EABD4(gEasyChatScreen->unkC8[1], 0, 10, 2, 20, 0, 0, 0, 0);
+    sub_80EAC30(&gEasyChatScreen->unk148[1], 0, 10, 0, 0, gEasyChatScreen->unk1C8);
 
-    gEasyChatStruct->unkC2 = 2;
-    gEasyChatStruct->unkC4 = 1;
+    gEasyChatScreen->unkC2 = 2;
+    gEasyChatScreen->unkC4 = 1;
 }
 
 void sub_80EA948(void)
 {
-    sub_80EABD4(gEasyChatStruct->unkC8[0], 0, 10, 2, 20, 0, 0, -1, 0);
-    sub_80EAC30(&gEasyChatStruct->unk148[0], 0, 10, 0, 0, gEasyChatStruct->unk1C8);
+    sub_80EABD4(gEasyChatScreen->unkC8[0], 0, 10, 2, 20, 0, 0, -1, 0);
+    sub_80EAC30(&gEasyChatScreen->unk148[0], 0, 10, 0, 0, gEasyChatScreen->unk1C8);
 
-    sub_80EABD4(gEasyChatStruct->unkC8[1], 3, 10, 5, 20, -1, 0, 0, 0);
-    sub_80EAC30(&gEasyChatStruct->unk148[1], 0, 0, 0, 0, gEasyChatStruct->unk6C8);
+    sub_80EABD4(gEasyChatScreen->unkC8[1], 3, 10, 5, 20, -1, 0, 0, 0);
+    sub_80EAC30(&gEasyChatScreen->unk148[1], 0, 0, 0, 0, gEasyChatScreen->unk6C8);
 
-    sub_80EABD4(gEasyChatStruct->unkC8[2], 26, 10, 30, 20, -1, 0, 0, 0);
-    sub_80EAC30(&gEasyChatStruct->unk148[2], 26, 10, -1, 0, gEasyChatStruct->unk1C8);
+    sub_80EABD4(gEasyChatScreen->unkC8[2], 26, 10, 30, 20, -1, 0, 0, 0);
+    sub_80EAC30(&gEasyChatScreen->unk148[2], 26, 10, -1, 0, gEasyChatScreen->unk1C8);
 
-    sub_80EABD4(gEasyChatStruct->unkC8[3], 25, 10, 26, 20, -1, 0, -1, 0);
-    sub_80EAC30(&gEasyChatStruct->unk148[3], 29, 0, 0, 0, gEasyChatStruct->unk6C8);
+    sub_80EABD4(gEasyChatScreen->unkC8[3], 25, 10, 26, 20, -1, 0, -1, 0);
+    sub_80EAC30(&gEasyChatScreen->unk148[3], 29, 0, 0, 0, gEasyChatScreen->unk6C8);
 
-    gEasyChatStruct->unkC2 = 4;
-    gEasyChatStruct->unkC4 = 2;
+    gEasyChatScreen->unkC2 = 4;
+    gEasyChatScreen->unkC4 = 2;
 }
 
 void sub_80EAA44(void)
 {
-    sub_80EABD4(gEasyChatStruct->unkC8[0], 24, 10, 30, 20, 0, 0, 0, 0);
-    sub_80EAC30(&gEasyChatStruct->unk148[0], 24, 10, 0, 0, gEasyChatStruct->unk1C8);
+    sub_80EABD4(gEasyChatScreen->unkC8[0], 24, 10, 30, 20, 0, 0, 0, 0);
+    sub_80EAC30(&gEasyChatScreen->unk148[0], 24, 10, 0, 0, gEasyChatScreen->unk1C8);
 
-    sub_80EABD4(gEasyChatStruct->unkC8[1], 23, 10, 24, 20, 0, 0, -1, 0);
-    sub_80EAC30(&gEasyChatStruct->unk148[1], 29, 0, 0, 0, gEasyChatStruct->unk6C8);
+    sub_80EABD4(gEasyChatScreen->unkC8[1], 23, 10, 24, 20, 0, 0, -1, 0);
+    sub_80EAC30(&gEasyChatScreen->unk148[1], 29, 0, 0, 0, gEasyChatScreen->unk6C8);
 
-    gEasyChatStruct->unkC2 = 2;
-    gEasyChatStruct->unkC4 = 1;
+    gEasyChatScreen->unkC2 = 2;
+    gEasyChatScreen->unkC4 = 1;
 }
 
 void sub_80EAAD4(void)
 {
-    sub_80EABD4(gEasyChatStruct->unkC8[0], 0, 10, 30, 15, 0, 1, 0, 0);
-    sub_80EAC30(&gEasyChatStruct->unk148[0], 0, 0, 0, 0, gEasyChatStruct->unk6C8);
+    sub_80EABD4(gEasyChatScreen->unkC8[0], 0, 10, 30, 15, 0, 1, 0, 0);
+    sub_80EAC30(&gEasyChatScreen->unk148[0], 0, 0, 0, 0, gEasyChatScreen->unk6C8);
 
-    sub_80EABD4(gEasyChatStruct->unkC8[1], 0, 15, 30, 20, 0, 0, 0, -1);
-    sub_80EAC30(&gEasyChatStruct->unk148[1], 0, 5, 0, 1, gEasyChatStruct->unk6C8);
+    sub_80EABD4(gEasyChatScreen->unkC8[1], 0, 15, 30, 20, 0, 0, 0, -1);
+    sub_80EAC30(&gEasyChatScreen->unk148[1], 0, 5, 0, 1, gEasyChatScreen->unk6C8);
 
-    sub_80EABD4(gEasyChatStruct->unkC8[2], 0, 10, 30, 10, 0, 0, 0, 1);
-    sub_80EAC30(&gEasyChatStruct->unk148[2], 0, 10, 0, 0, gEasyChatStruct->unk1C8);
+    sub_80EABD4(gEasyChatScreen->unkC8[2], 0, 10, 30, 10, 0, 0, 0, 1);
+    sub_80EAC30(&gEasyChatScreen->unk148[2], 0, 10, 0, 0, gEasyChatScreen->unk1C8);
 
-    sub_80EABD4(gEasyChatStruct->unkC8[3], 0, 20, 30, 20, 0, -1, 0, 0);
-    sub_80EAC30(&gEasyChatStruct->unk148[3], 0, 20, 0, -1, gEasyChatStruct->unk1C8);
+    sub_80EABD4(gEasyChatScreen->unkC8[3], 0, 20, 30, 20, 0, -1, 0, 0);
+    sub_80EAC30(&gEasyChatScreen->unk148[3], 0, 20, 0, -1, gEasyChatScreen->unk1C8);
 
-    gEasyChatStruct->unkC2 = 4;
-    gEasyChatStruct->unkC4 = 5;
+    gEasyChatScreen->unkC2 = 4;
+    gEasyChatScreen->unkC4 = 5;
 }
 
 void sub_80EABD4(u16 *a, u16 b, u16 c, u16 d, u16 e, u16 f, u16 g, u16 h, u16 i)
@@ -2062,11 +2062,11 @@ void sub_80EAC5C(void)
 {
     u16 i;
 
-    if (gEasyChatStruct->unkBC != 0)
+    if (gEasyChatScreen->unkBC != 0)
     {
-        for (i = 0; i < gEasyChatStruct->unkC2; i++)
-            sub_80EACBC(BG_SCREEN_ADDR(13), gEasyChatStruct->unkC8[i], &gEasyChatStruct->unk148[i]);
-        gEasyChatStruct->unkBC = 0;
+        for (i = 0; i < gEasyChatScreen->unkC2; i++)
+            sub_80EACBC(BG_SCREEN_ADDR(13), gEasyChatScreen->unkC8[i], &gEasyChatScreen->unk148[i]);
+        gEasyChatScreen->unkBC = 0;
     }
 }
 
@@ -2088,11 +2088,11 @@ void sub_80EAD08(void)
 
     r4 = gScanlineEffectRegBuffers[gScanlineEffect.srcBuffer];
     r4 += 88;
-    r2 = (gEasyChatStruct->scrollOffset - 88) & 0xFF;
+    r2 = (gEasyChatScreen->scrollOffset - 88) & 0xFF;
 
     for (i = 0; i < 64; i++)
     {
-        if (gEasyChatStruct->scrollOffset + i == 128)
+        if (gEasyChatScreen->scrollOffset + i == 128)
             r2 = (-i - 88) & 0xFF;
         *r4++ = r2;
     }
@@ -2125,7 +2125,7 @@ bool8 IsEasyChatIndexAndGroupUnlocked(u8 groupId, u16 wordIndex)
     switch (groupId)
     {
     case EC_GROUP_TRENDY_SAYING:
-        if (gEasyChatStruct->unk40[2][11 + groupId] == 0)
+        if (gEasyChatScreen->alphabetGroupIds[2][11 + groupId] == 0)
             return FALSE;
         return IsTrendySayingUnlocked(wordIndex);
     case EC_GROUP_POKEMON:
@@ -2133,7 +2133,7 @@ bool8 IsEasyChatIndexAndGroupUnlocked(u8 groupId, u16 wordIndex)
     case EC_GROUP_EVENTS:
     case EC_GROUP_MOVE_1:
     case EC_GROUP_MOVE_2:
-        if (gEasyChatStruct->unk40[2][11 + groupId] == 0)
+        if (gEasyChatScreen->alphabetGroupIds[2][11 + groupId] == 0)
             return FALSE;
         return TRUE;
     case EC_GROUP_POKEMON_NATIONAL:
@@ -2170,7 +2170,7 @@ void SetUnlockedWordsByAlphabet(void)
 	push {r5-r7}\n\
 	sub sp, 0x10\n\
 	movs r7, 0\n\
-	ldr r1, _080EAF08 @ =gEasyChatStruct\n\
+	ldr r1, _080EAF08 @ =gEasyChatScreen\n\
 	ldr r0, [r1]\n\
 	ldr r3, _080EAF0C @ =0x0000446c\n\
 	adds r3, r0, r3\n\
@@ -2195,7 +2195,7 @@ _080EAEE4:\n\
 	str r3, [sp, 0x8]\n\
 	b _080EB00C\n\
 	.align 2, 0\n\
-_080EAF08: .4byte gEasyChatStruct\n\
+_080EAF08: .4byte gEasyChatScreen\n\
 _080EAF0C: .4byte 0x0000446c\n\
 _080EAF10: .4byte gEasyChatWordsByLetter\n\
 _080EAF14:\n\
@@ -2248,7 +2248,7 @@ _080EAF4A:\n\
 	beq _080EAF9E\n\
 	cmp r3, 0\n\
 	bne _080EAF9E\n\
-	ldr r3, _080EAFBC @ =gEasyChatStruct\n\
+	ldr r3, _080EAFBC @ =gEasyChatScreen\n\
 	ldr r2, [r3]\n\
 	mov r1, r9\n\
 	adds r0, r1, 0x1\n\
@@ -2281,7 +2281,7 @@ _080EAFAC: .4byte gEasyChatWordsAlphabetized\n\
 _080EAFB0: .4byte 0x0000feff\n\
 _080EAFB4: .4byte 0x0000ffff\n\
 _080EAFB8: .4byte 0x000001ff\n\
-_080EAFBC: .4byte gEasyChatStruct\n\
+_080EAFBC: .4byte gEasyChatScreen\n\
 _080EAFC0: .4byte 0x00000b78\n\
 _080EAFC4: .4byte 0x0000446c\n\
 _080EAFC8:\n\
@@ -2294,7 +2294,7 @@ _080EAFC8:\n\
 	lsls r0, 24\n\
 	cmp r0, 0\n\
 	beq _080EB00C\n\
-	ldr r0, _080EB034 @ =gEasyChatStruct\n\
+	ldr r0, _080EB034 @ =gEasyChatScreen\n\
 	ldr r2, [r0]\n\
 	mov r1, r9\n\
 	adds r0, r1, 0x1\n\
@@ -2341,7 +2341,7 @@ _080EB020:\n\
 	bx r0\n\
 	.align 2, 0\n\
 _080EB030: .4byte 0x000001ff\n\
-_080EB034: .4byte gEasyChatStruct\n\
+_080EB034: .4byte gEasyChatScreen\n\
 _080EB038: .4byte 0x00000b78\n\
 _080EB03C: .4byte 0x0000446c\n\
     .syntax divided\n");
@@ -2360,7 +2360,7 @@ void SetUnlockedWordsByAlphabet(void)
         u16 word = gEasyChatWordsByLetter[i];
         u16 sp0 = gEasyChatWordsByLetter[i + 1];
 
-        gEasyChatStruct->numUnlockedAlphabetWords[i] = 0;
+        gEasyChatScreen->numUnlockedAlphabetWords[i] = 0;
         index = 0;
         r6 = word;
         while (r6 < sp0)
@@ -2376,8 +2376,8 @@ void SetUnlockedWordsByAlphabet(void)
                     word = gEasyChatWordsAlphabetized[r6++];
                     if (IsEasyChatIndexAndGroupUnlocked(EC_GROUP(word), EC_INDEX(word)) && !r7)
                     {
-                        gEasyChatStruct->unlockedAlphabetWords[i][index++] = word;
-                        gEasyChatStruct->numUnlockedAlphabetWords[i]++;
+                        gEasyChatScreen->unlockedAlphabetWords[i][index++] = word;
+                        gEasyChatScreen->numUnlockedAlphabetWords[i]++;
                         r7 = TRUE;
                     }
                 }
@@ -2386,8 +2386,8 @@ void SetUnlockedWordsByAlphabet(void)
             {
                 if (IsEasyChatIndexAndGroupUnlocked(EC_GROUP(word), EC_INDEX(word)))
                 {
-                    gEasyChatStruct->unlockedAlphabetWords[i][index++] = word;
-                    gEasyChatStruct->numUnlockedAlphabetWords[i]++;
+                    gEasyChatScreen->unlockedAlphabetWords[i][index++] = word;
+                    gEasyChatScreen->numUnlockedAlphabetWords[i]++;
                 }
             }
         }
@@ -2413,7 +2413,7 @@ void LoadEasyChatStrings(void)
             index = 0;
             while (*wordText != EOS)
             {
-                gEasyChatStruct->ecWordStrings[group][index] = wordText;
+                gEasyChatScreen->ecWordStrings[group][index] = wordText;
 
                 // Find the end of the current word
                 while (*wordText != EOS)
@@ -2434,20 +2434,20 @@ void SetSelectedWordGroup(void)
     u16 r9;
     u16 i;
 
-    if (gEasyChatStruct->inAlphabetMode == 0)
+    if (gEasyChatScreen->inAlphabetMode == 0)
     {
-        u16 groupId = gEasyChatStruct->unk1B8;
+        u16 groupId = gEasyChatScreen->selectedGroupId;
 
-        gEasyChatStruct->unk4178[groupId] = 0;
+        gEasyChatScreen->numUnlockedWordsByGroup[groupId] = 0;
         r7 = 0;
         r9 = 0;
         list = gEasyChatGroupOrders[groupId];
-        for (i = 0; i < gEasyChatGroupSizes[gEasyChatStruct->unk1B8]; i++)
+        for (i = 0; i < gEasyChatGroupSizes[gEasyChatScreen->selectedGroupId]; i++)
         {
             if (IsEasyChatIndexAndGroupUnlocked(groupId, list[i]))
             {
-                gEasyChatStruct->selectedGroupWords[r9][r7] = EC_WORD(groupId, list[i]);
-                gEasyChatStruct->unk4178[groupId]++;
+                gEasyChatScreen->selectedGroupWords[r9][r7] = EC_WORD(groupId, list[i]);
+                gEasyChatScreen->numUnlockedWordsByGroup[groupId]++;
                 r7++;
                 if (r7 >= NUM_WORD_SELECT_COLUMNS)
                 {
@@ -2459,14 +2459,14 @@ void SetSelectedWordGroup(void)
     }
     else
     {
-        u8 groupId = gEasyChatStruct->unk1B8;
+        u8 groupId = gEasyChatScreen->selectedGroupId;
         u16 r3 = 0;
         u16 r6 = 0;
         u16 i;
 
-        for (i = 0; i < gEasyChatStruct->numUnlockedAlphabetWords[groupId]; i++)
+        for (i = 0; i < gEasyChatScreen->numUnlockedAlphabetWords[groupId]; i++)
         {
-            gEasyChatStruct->selectedGroupWords[r6][r3] = gEasyChatStruct->unlockedAlphabetWords[groupId][i];
+            gEasyChatScreen->selectedGroupWords[r6][r3] = gEasyChatScreen->unlockedAlphabetWords[groupId][i];
             r3++;
             if (r3 >= NUM_WORD_SELECT_COLUMNS)
             {
@@ -2506,7 +2506,7 @@ u8 *CopyEasyChatWordPadded(u8 *dest, u16 easyChatWord, u16 totalChars)
             str = StringCopy(dest, gMoveNames[index]);
             break;
         default:
-            str = StringCopy(dest, gEasyChatStruct->ecWordStrings[groupId][index]);
+            str = StringCopy(dest, gEasyChatScreen->ecWordStrings[groupId][index]);
             break;
         }
     }
@@ -2550,7 +2550,7 @@ u16 GetEasyChatWordStringLength(u16 easyChatWord)
             wordText = gMoveNames[index];
             break;
         default:
-            wordText = gEasyChatStruct->ecWordStrings[groupId][index];
+            wordText = gEasyChatScreen->ecWordStrings[groupId][index];
             break;
         }
     }
