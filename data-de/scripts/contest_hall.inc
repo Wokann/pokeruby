@@ -2,37 +2,37 @@ LilycoveCity_ContestLobby_EventScript_SpeakToContestReceptionist:: @ 81A4E92
 	lock
 	faceplayer
 	checkitem ITEM_CONTEST_PASS, 1
-	call_if_eq VAR_RESULT, FALSE, FallarborTown_ContestLobby_EventScript_1A4EDD
+	call_if_eq VAR_RESULT, FALSE, ContestLobby_EventScript_ClearGreetingFlag
 	goto_if_ne VAR_CONTEST_PRIZE_PICKUP, 0, LilycoveCity_ContestLobby_EventScript_PickUpPrize
 	goto_if_set FLAG_TEMP_1, LilycoveCity_ContestLobby_EventScript_AskEnterContest
 	bufferstdstring STR_VAR_1, VAR_0x800B
 	msgbox ContestLobby_Text_ContestReception, MSGBOX_DEFAULT
 	checkitem ITEM_CONTEST_PASS, 1
-	goto_if_eq VAR_RESULT, FALSE, FallarborTown_ContestLobby_EventScript_1A4EE1
+	goto_if_eq VAR_RESULT, FALSE, ContestLobby_EventScript_HandleMissingContestPass
 	setflag FLAG_TEMP_1
 	goto LilycoveCity_ContestLobby_EventScript_AskEnterContest
 	end
 
-FallarborTown_ContestLobby_EventScript_1A4EDD:: @ 81A4EDD
+ContestLobby_EventScript_ClearGreetingFlag:: @ 81A4EDD
 	clearflag FLAG_TEMP_1
 	return
 
-FallarborTown_ContestLobby_EventScript_1A4EE1:: @ 81A4EE1
-	goto_if_eq VAR_CONTEST_RANK, CONTEST_RANK_NORMAL, FallarborTown_ContestLobby_EventScript_1A4EF6
-	msgbox FallarborTown_ContestLobby_Text_1A6340, MSGBOX_DEFAULT
+ContestLobby_EventScript_HandleMissingContestPass:: @ 81A4EE1
+	goto_if_eq VAR_CONTEST_RANK, CONTEST_RANK_NORMAL, ContestLobby_EventScript_OfferContestPass
+	msgbox ContestLobby_Text_GetContestPassInVerdanturf, MSGBOX_DEFAULT
 	releaseall
 	end
 
-FallarborTown_ContestLobby_EventScript_1A4EF6:: @ 81A4EF6
-	msgbox FallarborTown_ContestLobby_Text_1A64F4, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, YES, FallarborTown_ContestLobby_EventScript_1A4F13
-	msgbox FallarborTown_ContestLobby_Text_1A65EA, MSGBOX_DEFAULT
+ContestLobby_EventScript_OfferContestPass:: @ 81A4EF6
+	msgbox ContestLobby_Text_OfferContestPass, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, YES, ContestLobby_EventScript_IssueContestPass
+	msgbox ContestLobby_Text_ComeBackToEnterContest, MSGBOX_DEFAULT
 	releaseall
 	end
 
-FallarborTown_ContestLobby_EventScript_1A4F13:: @ 81A4F13
-	goto_if_set FLAG_RECEIVED_CONTEST_PASS, FallarborTown_ContestLobby_EventScript_1A4F44
-	msgbox FallarborTown_ContestLobby_Text_1A6583, MSGBOX_DEFAULT
+ContestLobby_EventScript_IssueContestPass:: @ 81A4F13
+	goto_if_set FLAG_RECEIVED_CONTEST_PASS, ContestLobby_EventScript_AlreadyIssuedContestPass
+	msgbox ContestLobby_Text_HereIsYourContestPass, MSGBOX_DEFAULT
 	giveitem ITEM_CONTEST_PASS
 	setflag FLAG_RECEIVED_CONTEST_PASS
 	setflag FLAG_TEMP_1
@@ -40,8 +40,8 @@ FallarborTown_ContestLobby_EventScript_1A4F13:: @ 81A4F13
 	goto LilycoveCity_ContestLobby_EventScript_AskEnterContest
 	end
 
-FallarborTown_ContestLobby_EventScript_1A4F44:: @ 81A4F44
-	msgbox FallarborTown_ContestLobby_Text_1A6590, MSGBOX_DEFAULT
+ContestLobby_EventScript_AlreadyIssuedContestPass:: @ 81A4F44
+	msgbox ContestLobby_Text_AlreadyIssuedContestPass, MSGBOX_DEFAULT
 	releaseall
 	end
 
@@ -925,7 +925,7 @@ ContestHall_EventScript_SetReadyForContestArtist:: @ 81A5C46
 
 ContestHall_EventScript_EndLinkContest:: @ 81A5C4C
 	delay 60
-	call LinkContestRoom1_EventScript_1A5C6A
+	call ContestHall_EventScript_TryRecordLinkContestWin
 	special ShouldReadyContestArtist
 	goto_if_eq VAR_0x8004, TRUE, ContestHall_EventScript_SetReadyForLinkContestArtist
 	closemessage
@@ -935,13 +935,13 @@ ContestHall_EventScript_SetReadyForLinkContestArtist:: @ 81A5C64
 	setvar VAR_LILYCOVE_CONTEST_LOBBY_STATE, 2
 	return
 
-LinkContestRoom1_EventScript_1A5C6A:: @ 81A5C6A
+ContestHall_EventScript_TryRecordLinkContestWin:: @ 81A5C6A
 	special GetContestPlayerId
 	special GetContestWinnerId
-	goto_if_eq VAR_0x8004, VAR_0x8005, LinkContestRoom1_EventScript_1A5C7C
+	goto_if_eq VAR_0x8004, VAR_0x8005, ContestHall_EventScript_RecordLinkContestWin
 	return
 
-LinkContestRoom1_EventScript_1A5C7C:: @ 81A5C7C
+ContestHall_EventScript_RecordLinkContestWin:: @ 81A5C7C
 	incrementgamestat GAME_STAT_WON_LINK_CONTEST
 	return
 
@@ -1260,7 +1260,7 @@ LilycoveCity_ContestLobby_Text_ExplainContestRanks:: @ 81A613F
 LilycoveCity_ContestLobby_Text_EnterWhichPokemon1:: @ 81A6319
 	.string "Welches POKéMON soll teilnehmen?$"
 
-FallarborTown_ContestLobby_Text_1A6340:: @ 81A6340
+ContestLobby_Text_GetContestPassInVerdanturf:: @ 81A6340
 	.string "Jeder, der eine WETTBEWERBSKARTE\n"
 	.string "besitzt, darf teilnehmen.\p"
 	.string "Du bekommst die WETTBEWERBSKARTE\n"
@@ -1282,7 +1282,7 @@ LilycoveCity_ContestLobby_Text_RegistrationsFromFourNeedContestPass:: @ 81A63F4
 	.string "Bitte hol dir die KARTE dort ab und komm\n"
 	.string "dann wieder.$"
 
-FallarborTown_ContestLobby_Text_1A64F4:: @ 81A64F4
+ContestLobby_Text_OfferContestPass:: @ 81A64F4
 	.string "Jeder, der eine WETTBEWERBSKARTE\n"
 	.string "besitzt, darf teilnehmen.\p"
 	.string "Wenn du keine hast, kann ich dir sofort\n"
@@ -1290,17 +1290,17 @@ FallarborTown_ContestLobby_Text_1A64F4:: @ 81A64F4
 	.string "Möchtest du eine WETTBEWERBSKARTE\n"
 	.string "haben?$"
 
-FallarborTown_ContestLobby_Text_1A6583:: @ 81A6583
+ContestLobby_Text_HereIsYourContestPass:: @ 81A6583
 	.string "Bitte schön!$"
 
-FallarborTown_ContestLobby_Text_1A6590:: @ 81A6590
+ContestLobby_Text_AlreadyIssuedContestPass:: @ 81A6590
 	.string "Oh!\p"
 	.string "Aber du besitzt ja bereits eine WETT-\n"
 	.string "BEWERBSKARTE, {PLAYER}.\p"
 	.string "Bitte bring die KARTE das nächste Mal\n"
 	.string "mit.$"
 
-FallarborTown_ContestLobby_Text_1A65EA:: @ 81A65EA
+ContestLobby_Text_ComeBackToEnterContest:: @ 81A65EA
 	.string "Bitte komm vorbei, wann immer du an\n"
 	.string "einem WETTBEWERB teilnehmen möchtest.$"
 
