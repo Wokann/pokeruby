@@ -157,7 +157,7 @@ BattleTower_Lobby_Text_CanLeaveUntilLossOrSevenWins:: @ 819A946
 	.string "You'd best be certain that you're up\n"
 	.string "to the challenge.$"
 
-BattleTower_Lobby_Text_19A9EE:: @ 819A9EE
+BattleTower_Lobby_Text_OfferSilverShield:: @ 819A9EE
 	.string "Hahahaha! Pure magnificence!\n"
 	.string "Pure magnificence indeed!\p"
 	.string "Do you realize what you've achieved?\n"
@@ -166,7 +166,7 @@ BattleTower_Lobby_Text_19A9EE:: @ 819A9EE
 	.string "As the OWNER of the BATTLE TOWER,\n"
 	.string "let me give you a memento!$"
 
-BattleTower_Lobby_Text_19AAC4:: @ 819AAC4
+BattleTower_Lobby_Text_OfferGoldShield:: @ 819AAC4
 	.string "Wahahaha! Pure magnificence!\n"
 	.string "Absolutely pure magnificence indeed!\p"
 	.string "Do you realize what you've achieved?\n"
@@ -175,17 +175,17 @@ BattleTower_Lobby_Text_19AAC4:: @ 819AAC4
 	.string "As the OWNER of the BATTLE TOWER,\n"
 	.string "let me give you a memento!$"
 
-BattleTower_Lobby_Text_19ABAA:: @ 819ABAA
+BattleTower_Lobby_Text_DisplayShield:: @ 819ABAA
 	.string "I suggest you keep it displayed.\n"
 	.string "It will surely attract attention.$"
 
-BattleTower_Lobby_Text_19ABED:: @ 819ABED
+BattleTower_Lobby_Text_PleaseComeBackForShield:: @ 819ABED
 	.string "Oh?\n"
 	.string "Your PC has no room for this...\p"
 	.string "But it would be a shame to waste this...\n"
 	.string "Please come back for this!$"
 
-BattleTower_Lobby_Text_19AC55:: @ 819AC55
+BattleTower_Lobby_Text_AwardManSatisfied:: @ 819AC55
 	.string "I'm overwhelmed with satisfaction after\n"
 	.string "seeing your magnificent performance.\p"
 	.string "It makes the building of the BATTLE\n"

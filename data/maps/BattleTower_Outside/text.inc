@@ -38,11 +38,11 @@ BattleTower_Outside_Text_PleaseBoardFerry:: @ 8199E4B
 BattleTower_Outside_Text_ThenWhereWouldYouLikeToGo:: @ 8199E7A
 	.string "Then, where would you like to go?$"
 
-BattleTower_Outside_Text_199E9C:: @ 8199E9C
+BattleTower_Outside_Text_NotLeavingUntil35Wins:: @ 8199E9C
 	.string "I'm not leaving until I've beaten 35\n"
 	.string "TRAINERS in a row!$"
 
-BattleTower_Outside_Text_199ED4:: @ 8199ED4
+BattleTower_Outside_Text_NotReadyToEnter:: @ 8199ED4
 	.string "Gee, there're a lot of tough-looking\n"
 	.string "TRAINERS here.\l"
 	.string "I'm not good enough to enter yet...$"
