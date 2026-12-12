@@ -130,7 +130,7 @@ static void SoundTask_LoopSEAdjustPanning_Step(u8 taskId)
 
 // used in 3 moves:
 //         Move_HOWL, Move_ROAR, Move_GROWL
-void sub_812B18C(u8 taskId)
+void SoundTask_PlayCryWithMode(u8 taskId)
 {
     u16 species = SPECIES_NONE;
     s8 pan = BattleAnimAdjustPanning(SOUND_PAN_ATTACKER);
@@ -182,7 +182,7 @@ void sub_812B18C(u8 taskId)
 }
 
 // used in Move_HYPER_VOICE
-void sub_812B2B8(u8 taskId)
+void SoundTask_PlayHyperVoiceCry(u8 taskId)
 {
     u16 species;
     s8 pan = BattleAnimAdjustPanning(SOUND_PAN_ATTACKER);
