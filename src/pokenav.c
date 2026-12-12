@@ -1263,11 +1263,11 @@ void PrintPokenavMonListRow(u16 listId, u16 row)
 
 void PrintTrainerEyesListRow(u16 listIndex, u16 tilemapRow)
 {
-    sub_80F700C(gPokenavState->pokenavTextBuffer, listIndex);
+    BufferTrainerEyesListRowText(gPokenavState->pokenavTextBuffer, listIndex);
     tilemapRow &= 0x1F;
     BasicInitMenuWindow(&gPokenavListWindowTemplate);
     Menu_PrintTextPixelCoords(gPokenavState->pokenavTextBuffer, 97, tilemapRow * 8, 0);
-    if (listIndex < gPokenavState->numRegistered && gPokenavState->trainersEye[listIndex].rematchNo != 0)
+    if (listIndex < gPokenavState->numRegistered && gPokenavState->trainerEyesEntries[listIndex].rematchNo != 0)
         WriteRectCpu(BG_SCREEN_ADDR(30), 29, tilemapRow, gTrainerEyesRematchIcon_Tilemap, 0, 0, 1, 2, 1);
     else
         WriteRectCpu(BG_SCREEN_ADDR(30), 29, tilemapRow, gTrainerEyesBlankRematchIcon_Tilemap, 0, 0, 1, 2, 1);
@@ -1362,7 +1362,7 @@ void LoadTrainerEyesDescriptionLines(void)
 
     gPokenavState->loadState = 0;
     gPokenavState->trainerEyesRowStep = 0;
-    trainerEyesId = gPokenavState->trainersEye[gPokenavState->listSelectedIndex].rematchTableIdx;
+    trainerEyesId = gPokenavState->trainerEyesEntries[gPokenavState->listSelectedIndex].rematchTableIdx;
     gPokenavState->trainerEyeDescriptionLines[0] = gTrainerEyeDescriptions[trainerEyesId];
 
     // Find the start of the 3 other lines in the Trainer's Eyes description.
@@ -1469,7 +1469,7 @@ bool8 UpdateTrainerEyesDetailScroll(void)
 
 void PrintTrainerEyesLocation(u8 listIndex)
 {
-    GetMapName(gPokenavState->pokenavTextBuffer, gPokenavState->trainersEye[listIndex].regionMapSectionId, 0);
+    GetMapName(gPokenavState->pokenavTextBuffer, gPokenavState->trainerEyesEntries[listIndex].regionMapSectionId, 0);
     BasicInitMenuWindow(&gPokenavInfoWindowTemplate);
     TruncateTrainerEyesLocationAtControlCode(gPokenavState->pokenavTextBuffer);
     AlignStringInMenuWindow(gPokenavState->trainerEyesLocationTextBuffer, gPokenavState->pokenavTextBuffer, 88, 2);
