@@ -56,7 +56,7 @@ struct UsePokeblockSession {
     /*0x52*/ u8 timer;
     /*0x53*/ u8 condition;
     /*0x54*/ u8 numEnhancements;
-    /*0x55*/ u8 unk55;
+    /*0x55*/ u8 isMenuLoaded;
     /*0x56*/ bool8 monInTopHalf;
     /*0x57*/ u8 conditionsBeforeBlock[CONDITION_COUNT];
     /*0x5c*/ u8 conditionsAfterBlock[CONDITION_COUNT];
