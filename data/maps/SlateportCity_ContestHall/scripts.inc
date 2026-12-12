@@ -1,11 +1,11 @@
 SlateportCity_ContestHall_MapScripts:: @ 815554B
 	.byte 0
 
-SlateportCity_ContestHall_EventScript_15554C:: @ 815554C
+SlateportCity_ContestHall_EventScript_AdviceForContests:: @ 815554C
 	msgbox SlateportCity_ContestHall_Text_AdviceForContests, MSGBOX_NPC
 	end
 
-SlateportCity_ContestHall_EventScript_155555:: @ 8155555
+SlateportCity_ContestHall_EventScript_MyPapaIsContestJudge:: @ 8155555
 	msgbox SlateportCity_ContestHall_Text_MyPapaIsContestJudge, MSGBOX_NPC
 	end
 
