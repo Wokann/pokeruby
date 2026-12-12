@@ -634,7 +634,7 @@ static void AcroBikeTransition_WheelieHoppingMoving(u8 direction)
     // TODO: Try to get rid of this goto
     if (collision == COLLISION_NONE || collision == COLLISION_WHEELIE_HOP)
     {
-        goto derp;
+        goto moving_hopping_wheelie;
     }
     else if (collision == COLLISION_LEDGE_JUMP)
     {
@@ -648,7 +648,7 @@ static void AcroBikeTransition_WheelieHoppingMoving(u8 direction)
         }
         else
         {
-        derp:
+        moving_hopping_wheelie:
             PlayerMovingHoppingWheelie(direction);
         }
     }
