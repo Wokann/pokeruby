@@ -427,7 +427,7 @@ const u8 gText_Contest_Cuteness[] = _("Anmut");
 const u8 gText_Contest_Smartness[] = _("Klugheit");
 const u8 gText_Contest_Toughness[] = _("Stärke");
 
-const u8 *const gContestCategoryStrings[] = {
+static const u8 *const sContestConditions[] = {
     [CONTEST_CATEGORY_COOL]   = gText_Contest_Coolness,
     [CONTEST_CATEGORY_BEAUTY] = gText_Contest_Beauty,
     [CONTEST_CATEGORY_CUTE]   = gText_Contest_Cuteness,
@@ -449,7 +449,7 @@ const u8 gText_ToughMove[] = _("STARKE Att.");
 
 const u8 gText_3QuestionMarks[] = _("???");
 
-const u8 *const sInvalidContestMoveNames[] = {
+static const u8 *const sInvalidContestMoveNames[] = {
     [CONTEST_CATEGORY_COOL]    = gText_CoolMove,
     [CONTEST_CATEGORY_BEAUTY]  = gText_BeautyMove,
     [CONTEST_CATEGORY_CUTE]    = gText_CuteMove,
