@@ -26,7 +26,7 @@
 
 #define AI_THINKING_STRUCT                ((struct AI_ThinkingStruct *)(gSharedMem + 0x16800))
 
-extern u32 gUnknown_02023A14_4C;
+extern u32 gDebugBattleTrainerAiFlags;
 extern const u8 *const gBattleAI_ScriptsTable[];
 
 /*
@@ -343,7 +343,7 @@ void BattleAI_SetupAIData(void)
         AI_THINKING_STRUCT->aiFlags = gTrainers[gTrainerBattleOpponent_A].aiFlags;
 #if DEBUG
     if (gDebugBattleFlags & 1)
-        AI_THINKING_STRUCT->aiFlags = gUnknown_02023A14_4C;
+        AI_THINKING_STRUCT->aiFlags = gDebugBattleTrainerAiFlags;
 #endif
 }
 
