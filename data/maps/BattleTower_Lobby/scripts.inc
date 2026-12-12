@@ -56,7 +56,7 @@ BattleTower_Lobby_OnFrame:: @ 8160302
 	.2byte 0
 
 BattleTower_Lobby_EventScript_GetChallengeStatus:: @ 816032C
-	special sub_8134548
+	special SetBattleTowerLobbyState
 	end
 
 BattleTower_Lobby_EventScript_QuitWithoutSaving:: @ 8160330
