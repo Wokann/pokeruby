@@ -21,7 +21,7 @@ extern const u8 gFanClubMemberIds_Lose[];
 void ResetCyclingRoadChallengeData(void);
 bool32 CountSSTidalStep(u16 delta);
 u8 GetSSTidalLocation(s8 *mapGroup, s8 *mapNum, s16 *x, s16 *y);
-void ScriptAddElevatorMenuItem(u8, u8, u8, u8);
+void ScriptAddElevatorMenuItem(u8 floorTextId, u8 mapGroup, u8 mapNum, u8 unused);
 void ScriptShowElevatorMenu(void);
 void SetShoalItemFlag(u16 unused);
 u8 GetLeadMonIndex(void);

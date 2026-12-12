@@ -1312,17 +1312,19 @@
 	.2byte \y
 	.endm
 
-	@ In FireRed, this command is a nop.
-	.macro addelevmenuitem a:req, b:req, c:req, d:req
+	@ Adds a floor label and destination to the elevator menu. Unused in Ruby/Sapphire.
+	@ FireRed and Emerald ignore the entry.
+	.macro addelevmenuitem floorTextId:req, mapGroup:req, mapNum:req, unused:req
 	.byte SCR_OP_ADDELEVMENUITEM
-	.byte \a
-	.2byte \b
-	.2byte \c
-	.2byte \d
+	.byte \floorTextId
+	.2byte \mapGroup
+	.2byte \mapNum
+	.2byte \unused
 	.endm
 
+	@ Shows the elevator menu and waits for a selection. Unused in Ruby/Sapphire.
 	@ In FireRed and Emerald, this command is a nop.
-	.macro showelevmenu 
+	.macro showelevmenu
 	.byte SCR_OP_SHOWELEVMENU
 	.endm
 
