@@ -40,17 +40,17 @@ void sub_80F6C20(void)
 {
     u16 i;
 
-    gPokenavStructPtr->numRegistered = 0;
+    gPokenavState->numRegistered = 0;
 
     for (i = 0; i < REMATCH_TABLE_ENTRIES; i++)
     {
         if (HasTrainerBeenFought(gRematchTable[i].trainerIds[0]))
         {
-            gPokenavStructPtr->trainersEye[gPokenavStructPtr->numRegistered].opponentId = gRematchTable[i].trainerIds[0];
-            gPokenavStructPtr->trainersEye[gPokenavStructPtr->numRegistered].rematchTableIdx = i;
-            gPokenavStructPtr->trainersEye[gPokenavStructPtr->numRegistered].rematchNo = gSaveBlock1.trainerRematches[i];
-            gPokenavStructPtr->trainersEye[gPokenavStructPtr->numRegistered].regionMapSectionId = Overworld_GetMapHeaderByGroupAndId(gRematchTable[i].mapGroup, gRematchTable[i].mapNum)->regionMapSectionId;
-            gPokenavStructPtr->numRegistered++;
+            gPokenavState->trainersEye[gPokenavState->numRegistered].opponentId = gRematchTable[i].trainerIds[0];
+            gPokenavState->trainersEye[gPokenavState->numRegistered].rematchTableIdx = i;
+            gPokenavState->trainersEye[gPokenavState->numRegistered].rematchNo = gSaveBlock1.trainerRematches[i];
+            gPokenavState->trainersEye[gPokenavState->numRegistered].regionMapSectionId = Overworld_GetMapHeaderByGroupAndId(gRematchTable[i].mapGroup, gRematchTable[i].mapNum)->regionMapSectionId;
+            gPokenavState->numRegistered++;
         }
     }
 
@@ -59,50 +59,50 @@ void sub_80F6C20(void)
         {
             if (HasTrainerBeenFought(sGymLeaderTrainersEye[i].opponentId))
             {
-                gPokenavStructPtr->trainersEye[gPokenavStructPtr->numRegistered].opponentId = sGymLeaderTrainersEye[i].opponentId;
-                gPokenavStructPtr->trainersEye[gPokenavStructPtr->numRegistered].regionMapSectionId = sGymLeaderTrainersEye[i].regionMapSectionId;
-                gPokenavStructPtr->trainersEye[gPokenavStructPtr->numRegistered].rematchNo = 0;
-                gPokenavStructPtr->trainersEye[gPokenavStructPtr->numRegistered].rematchTableIdx = i + REMATCH_TABLE_ENTRIES;
-                gPokenavStructPtr->numRegistered++;
+                gPokenavState->trainersEye[gPokenavState->numRegistered].opponentId = sGymLeaderTrainersEye[i].opponentId;
+                gPokenavState->trainersEye[gPokenavState->numRegistered].regionMapSectionId = sGymLeaderTrainersEye[i].regionMapSectionId;
+                gPokenavState->trainersEye[gPokenavState->numRegistered].rematchNo = 0;
+                gPokenavState->trainersEye[gPokenavState->numRegistered].rematchTableIdx = i + REMATCH_TABLE_ENTRIES;
+                gPokenavState->numRegistered++;
             }
         }
     }
 
-    gPokenavStructPtr->selectedIndexOffset = 0;
-    gPokenavStructPtr->windowTopIndex = 0;
-    gPokenavStructPtr->unk876E = 0;
-    gPokenavStructPtr->unk8772 = gPokenavStructPtr->numRegistered <= 8 ? gPokenavStructPtr->numRegistered - 1 : 7;
-    gPokenavStructPtr->unk8774 = gPokenavStructPtr->numRegistered - 1;
-    gPokenavStructPtr->unk87C9 = gPokenavStructPtr->unk8774 < 8 ? 0 : 1;
+    gPokenavState->selectedIndexOffset = 0;
+    gPokenavState->windowTopIndex = 0;
+    gPokenavState->unk876E = 0;
+    gPokenavState->unk8772 = gPokenavState->numRegistered <= 8 ? gPokenavState->numRegistered - 1 : 7;
+    gPokenavState->unk8774 = gPokenavState->numRegistered - 1;
+    gPokenavState->unk87C9 = gPokenavState->unk8774 < 8 ? 0 : 1;
 }
 
 void sub_80F6DB8(void)
 {
     s32 r1 = 0;
-    gPokenavStructPtr->loadId = r1;
+    gPokenavState->loadId = r1;
     sub_80F6E04(0);
-    gPokenavStructPtr->unkD15A = -72;
+    gPokenavState->unkD15A = -72;
     sub_80F2F7C(0);
-    gPokenavStructPtr->currIndex = gPokenavStructPtr->unk876E;
+    gPokenavState->currIndex = gPokenavState->unk876E;
 }
 
 void sub_80F6E04(u8 loadId)
 {
-    u16 index = gPokenavStructPtr->trainersEye[gPokenavStructPtr->unk876E].opponentId;
+    u16 index = gPokenavState->trainersEye[gPokenavState->unk876E].opponentId;
     u8 trainerPic = gTrainers[index].trainerPic;
-    DecompressPicFromTable_2(&gTrainerFrontPicTable[trainerPic], gTrainerFrontPicCoords[trainerPic].size, 1, gPokenavStructPtr->unk131E4, gPokenavStructPtr->unkD1E4[loadId], trainerPic);
-    LZ77UnCompWram(gTrainerFrontPicPaletteTable[trainerPic].data, gPokenavStructPtr->unk0[loadId]);
+    DecompressPicFromTable_2(&gTrainerFrontPicTable[trainerPic], gTrainerFrontPicCoords[trainerPic].size, 1, gPokenavState->unk131E4, gPokenavState->unkD1E4[loadId], trainerPic);
+    LZ77UnCompWram(gTrainerFrontPicPaletteTable[trainerPic].data, gPokenavState->unk0[loadId]);
 }
 
 bool8 sub_80F6E9C(void)
 {
-    if (gPokenavStructPtr->unkD15A == 0)
+    if (gPokenavState->unkD15A == 0)
     {
         return FALSE;
     }
-    if ((gPokenavStructPtr->unkD15A += 8) >= 0)
+    if ((gPokenavState->unkD15A += 8) >= 0)
     {
-        gPokenavStructPtr->unkD15A = 0;
+        gPokenavState->unkD15A = 0;
         return FALSE;
     }
     return TRUE;
@@ -110,13 +110,13 @@ bool8 sub_80F6E9C(void)
 
 bool8 sub_80F6ED4(void)
 {
-    if (gPokenavStructPtr->unkD15A == -72)
+    if (gPokenavState->unkD15A == -72)
     {
         return FALSE;
     }
-    if ((gPokenavStructPtr->unkD15A -= 8) <= -72)
+    if ((gPokenavState->unkD15A -= 8) <= -72)
     {
-        gPokenavStructPtr->unkD15A = -72;
+        gPokenavState->unkD15A = -72;
         return FALSE;
     }
     return TRUE;
@@ -124,8 +124,8 @@ bool8 sub_80F6ED4(void)
 
 void sub_80F6F10(void)
 {
-    gPokenavStructPtr->unkD15E = 0;
-    gPokenavStructPtr->unkD15F = 0;
+    gPokenavState->unkD15E = 0;
+    gPokenavState->unkD15F = 0;
     REG_BLDCNT = BLDCNT_TGT1_BG3 | BLDCNT_EFFECT_DARKEN;
     REG_BLDY = 0;
     REG_WININ = WININ_WIN0_ALL | WININ_WIN1_ALL;
@@ -135,11 +135,11 @@ void sub_80F6F10(void)
 
 void sub_80F6F64(void)
 {
-    if (++gPokenavStructPtr->unkD15E > 8)
+    if (++gPokenavState->unkD15E > 8)
     {
-        gPokenavStructPtr->unkD15E = 0;
-        ++gPokenavStructPtr->unkD15F;
-        if (gPokenavStructPtr->unkD15F & 1)
+        gPokenavState->unkD15E = 0;
+        ++gPokenavState->unkD15F;
+        if (gPokenavState->unkD15F & 1)
             REG_BLDY = 6;
         else
             REG_BLDY = 0;
@@ -168,16 +168,16 @@ void sub_80F6FFC(void)
 
 void sub_80F700C(u8 *str, u16 index)
 {
-    const struct Trainer *trainer = &gTrainers[gPokenavStructPtr->trainersEye[index].opponentId];
+    const struct Trainer *trainer = &gTrainers[gPokenavState->trainersEye[index].opponentId];
     u8 *str2 = str;
 
     str2 = str;
-    if (index < gPokenavStructPtr->numRegistered)
+    if (index < gPokenavState->numRegistered)
     {
 #if ENGLISH
         str2 = StringCopy(str2, gTrainerClassNames[trainer->trainerClass]);
 #elif GERMAN
-        str2 = StringCopy(str2, GetGermanTrainerClassName(0, gPokenavStructPtr->trainersEye[index].opponentId));
+        str2 = StringCopy(str2, GetGermanTrainerClassName(0, gPokenavState->trainersEye[index].opponentId));
 #endif
 
         str2[0] = EXT_CTRL_CODE_BEGIN;
@@ -195,59 +195,59 @@ void sub_80F700C(u8 *str, u16 index)
 
 void sub_80F708C(s8 delta)
 {
-    gPokenavStructPtr->unk876E += delta;
-    if (gPokenavStructPtr->unk876E < 0)
+    gPokenavState->unk876E += delta;
+    if (gPokenavState->unk876E < 0)
     {
-        gPokenavStructPtr->unk876E = gPokenavStructPtr->unk8774;
+        gPokenavState->unk876E = gPokenavState->unk8774;
     }
-    if (gPokenavStructPtr->unk876E > gPokenavStructPtr->unk8774)
+    if (gPokenavState->unk876E > gPokenavState->unk8774)
     {
-        gPokenavStructPtr->unk876E = 0;
+        gPokenavState->unk876E = 0;
     }
-    gPokenavStructPtr->unkBC94 = delta;
-    gPokenavStructPtr->currIndex = gPokenavStructPtr->unk876E;
-    gPokenavStructPtr->helperState = 0;
+    gPokenavState->unkBC94 = delta;
+    gPokenavState->currIndex = gPokenavState->unk876E;
+    gPokenavState->helperState = 0;
 }
 
 bool8 sub_80F70FC(void)
 {
-    switch (gPokenavStructPtr->helperState)
+    switch (gPokenavState->helperState)
     {
     case 0:
         if (!sub_80F6ED4())
-            gPokenavStructPtr->helperState++;
+            gPokenavState->helperState++;
         break;
     case 1:
         sub_80F6E04(0);
-        gPokenavStructPtr->helperState++;
+        gPokenavState->helperState++;
         break;
     case 2:
         sub_80F2F7C(0);
-        gPokenavStructPtr->helperState++;
+        gPokenavState->helperState++;
         break;
     case 3:
-        sub_80F700C(gPokenavStructPtr->unk8788, gPokenavStructPtr->unk876E);
-        sub_80F43D4(gPokenavStructPtr->unk8788);
+        sub_80F700C(gPokenavState->unk8788, gPokenavState->unk876E);
+        sub_80F43D4(gPokenavState->unk8788);
         sub_80F105C();
-        sub_80F0FFC(gPokenavStructPtr->unk876E);
-        gPokenavStructPtr->helperState++;
+        sub_80F0FFC(gPokenavState->unk876E);
+        gPokenavState->helperState++;
         break;
     case 4:
         LoadTrainerEyesDescriptionLines();
-        gPokenavStructPtr->unkBC95 = 0;
-        gPokenavStructPtr->helperState++;
+        gPokenavState->unkBC95 = 0;
+        gPokenavState->helperState++;
         // fallthrough
     case 5:
-        if (gPokenavStructPtr->unkBC95 < 2){
+        if (gPokenavState->unkBC95 < 2){
             sub_80F0D5C();
-            gPokenavStructPtr->unkBC95++;
+            gPokenavState->unkBC95++;
             break;
         }
-        gPokenavStructPtr->helperState++;
+        gPokenavState->helperState++;
         // fallthrough
     case 6:
         if (!sub_80F6E9C() && !sub_80F0D5C())
-            gPokenavStructPtr->helperState++;
+            gPokenavState->helperState++;
         break;
     default:
         return FALSE;
@@ -259,5 +259,5 @@ bool8 sub_80F70FC(void)
 void CalculateNumAdditionalSparkles(u8 monIndex)
 {
     u8 sheen = GetMonData(&gPlayerParty[monIndex], MON_DATA_SHEEN);
-    gPokenavStructPtr->numSparkles[gPokenavStructPtr->loadId] = GET_NUM_CONDITION_SPARKLES(sheen);
+    gPokenavState->numSparkles[gPokenavState->loadId] = GET_NUM_CONDITION_SPARKLES(sheen);
 }
