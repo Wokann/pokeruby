@@ -211,11 +211,6 @@ struct BlenderDebug
     s16 BPM;
 };
 
-// other files functions
-#ifdef GERMAN
-extern void de_sub_8073110();
-#endif
-
 extern const struct WindowTemplate gBerryBlenderWindowTemplate;
 
 
@@ -2474,7 +2469,7 @@ static void CB2_CheckPlayAgainLink(void)
         StringAppend(gStringVar4, sText_ApostropheSPokeblockCaseIsFull);
 #else
         StringCopy(gStringVar4, sText_ApostropheSPokeblockCaseIsFull);
-        de_sub_8073110(gStringVar4, gLinkPlayers[gBerryBlender->canceledPlayerId].name);
+        GermanStringReplaceNamePlaceholder(gStringVar4, gLinkPlayers[gBerryBlender->canceledPlayerId].name);
 #endif
         MenuPrintMessage(gStringVar4, 1, 15);
         break;
@@ -2487,7 +2482,7 @@ static void CB2_CheckPlayAgainLink(void)
         StringAppend(gStringVar4, sText_HasNoBerriesToPut);
 #else
         StringCopy(gStringVar4, sText_HasNoBerriesToPut);
-        de_sub_8073110(gStringVar4, gLinkPlayers[gBerryBlender->canceledPlayerId].name);
+        GermanStringReplaceNamePlaceholder(gStringVar4, gLinkPlayers[gBerryBlender->canceledPlayerId].name);
 #endif
         MenuPrintMessage(gStringVar4, 1, 15);
         break;
@@ -3092,7 +3087,7 @@ bool8 PrintBlendingResults(void)
 #ifdef ENGLISH
                 StringAppend(txtPtr, sText_SpaceBerry);
 #else
-                de_sub_8073174(txtPtr, sText_SpaceBerry);
+                GermanStringFormatName(txtPtr, sText_SpaceBerry);
 #endif
                 txtPtr = gBerryBlender->stringVar;
                 txtPtr = ConvertIntToDecimalStringSimple(txtPtr, i + 1);
@@ -3193,7 +3188,7 @@ static void PrintMadePokeblockString(struct Pokeblock* pokeblock, u8* dst)
 #ifdef ENGLISH
     StringAppend(dst, sText_WasMade);
 #else
-    de_sub_8073174(dst, sText_WasMade);
+    GermanStringFormatName(dst, sText_WasMade);
 #endif
     StringAppend(dst, sText_NewLine);
 

@@ -16,6 +16,7 @@
 #include "de_string_util.h"
 #include "battle_main.h"
 #include "text.h"
+#include "menu.h"
 #include "string_util.h"
 #include "link.h"
 #include "battle_setup.h"
@@ -442,10 +443,6 @@ static const u8* TryGetStatusString(u8* src)
     return NULL;
 }
 
-#ifdef GERMAN
-extern u8 *de_sub_8073174(u8 *, const u8 *);
-#endif
-
 #ifdef ENGLISH
 #define HANDLE_NICKNAME_STRING_CASE(battler, monIndex)                     \
     if (GetBattlerSide(battler) != B_SIDE_PLAYER)                                         \
@@ -629,7 +626,7 @@ u32 BattleStringExpandPlaceholders(const u8* src, u8* dst)
 #ifdef ENGLISH
                             StringAppend(text, sText_BerrySuffix);
 #else
-                            de_sub_8073174(text, sText_BerrySuffix);
+                            GermanStringFormatName(text, sText_BerrySuffix);
 #endif
                             toCpy = text;
                         }
@@ -917,7 +914,7 @@ static void ExpandBattleTextBuffPlaceholders(const u8* src, u8* dst)
 #ifdef ENGLISH
                             StringAppend(dst, sText_BerrySuffix);
 #else
-                            de_sub_8073174(dst, sText_BerrySuffix);
+                            GermanStringFormatName(dst, sText_BerrySuffix);
 #endif
                         }
                         else
