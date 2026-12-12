@@ -64,8 +64,8 @@ struct CableCar
     u8 groundYBase;
     u16 groundTileBuffer[9][12];
     u8 unused3[2];
-    u16 unk_00fc[0x20][0x20];
-    u16 unk_08fc[0x20][0x20];
+    u16 bg0TilemapBuffer[0x20][0x20];
+    u16 bg3TilemapBuffer[0x20][0x20];
 }; // size 0x10FC
 
 struct CableCarEwramStruct2
@@ -111,25 +111,25 @@ static void InitGroundTilemapData(bool8 goingDown);
 
 #if DEBUG
 
-void debug_sub_8138D74(void);
-void debug_sub_8138D8C(void);
-u8 debug_sub_8138C14(void);
-u8 debug_sub_8138C34(void);
+void Debug_StartCableCarUp(void);
+void Debug_StartCableCarDown(void);
+u8 Debug_StartRouletteTable1(void);
+u8 Debug_StartRouletteTable2(void);
 u8 DebugOpenMailMenu(void);
 
-const u8 Str_842DBD0[] = _("CABLE CAR U");
-const u8 Str_842DBDC[] = _("CABLE CAR D");
-const u8 Str_842DBE8[] = _("ROULETTE1");
-const u8 Str_842DBF2[] = _("ROULETTE3");
-const u8 Str_842DBFC[] = _("View a MAIL");
+const u8 gDebugText_CableCarUp[] = _("CABLE CAR U");
+const u8 gDebugText_CableCarDown[] = _("CABLE CAR D");
+const u8 gDebugText_Roulette1[] = _("ROULETTE1");
+const u8 gDebugText_Roulette3[] = _("ROULETTE3");
+const u8 gDebugText_ViewMail[] = _("View a MAIL");
 
-const struct MenuAction gUnkDebug4Menu[] =
+const struct MenuAction gDebugMiscMenuActions[] =
 {
-    {Str_842DBD0, (u8 (*)(void))debug_sub_8138D74},  // why do these two functions have a different prototype?
-    {Str_842DBDC, (u8 (*)(void))debug_sub_8138D8C},
-    {Str_842DBE8, debug_sub_8138C14},
-    {Str_842DBF2, debug_sub_8138C34},
-    {Str_842DBFC, DebugOpenMailMenu},
+    {gDebugText_CableCarUp, (u8 (*)(void))Debug_StartCableCarUp},  // why do these two functions have a different prototype?
+    {gDebugText_CableCarDown, (u8 (*)(void))Debug_StartCableCarDown},
+    {gDebugText_Roulette1, Debug_StartRouletteTable1},
+    {gDebugText_Roulette3, Debug_StartRouletteTable2},
+    {gDebugText_ViewMail, DebugOpenMailMenu},
 };
 
 #endif
@@ -223,7 +223,7 @@ extern u8 gRouletteDebugActive;
 extern const u8 Roulette_EventScript_Table1[];
 extern const u8 Roulette_EventScript_Table2[];
 
-u8 debug_sub_8138C14(void)
+u8 Debug_StartRouletteTable1(void)
 {
     gRouletteDebugActive = 1;
     ScriptContext_SetupScript(Roulette_EventScript_Table1);
@@ -231,7 +231,7 @@ u8 debug_sub_8138C14(void)
     return 1;
 }
 
-u8 debug_sub_8138C34(void)
+u8 Debug_StartRouletteTable2(void)
 {
     gRouletteDebugActive = 1;
     ScriptContext_SetupScript(Roulette_EventScript_Table2);
@@ -239,18 +239,18 @@ u8 debug_sub_8138C34(void)
     return 1;
 }
 
-u8 debug_sub_8138C54(void)
+u8 Debug_HandleMiscMenuInput(void)
 {
     if (gMain.newKeys == DPAD_UP)
         Menu_MoveCursor(-1);
     if (gMain.newKeys == DPAD_DOWN)
         Menu_MoveCursor(1);
     if (gMain.newKeys == A_BUTTON)
-        return gUnkDebug4Menu[Menu_GetCursorPos()].func();
+        return gDebugMiscMenuActions[Menu_GetCursorPos()].func();
     if (gMain.newKeys == (R_BUTTON | A_BUTTON))
     {
         gSpecialVar_0x8004 = 1;
-        return gUnkDebug4Menu[Menu_GetCursorPos()].func();
+        return gDebugMiscMenuActions[Menu_GetCursorPos()].func();
     }
     if (gMain.newKeys == B_BUTTON)
     {
@@ -260,14 +260,14 @@ u8 debug_sub_8138C54(void)
     return 0;
 }
 
-u8 debug_sub_8138CC4(void)
+u8 Debug_OpenMiscMenu(void)
 {
     gSpecialVar_0x8004 = 0;
     Menu_EraseScreen();
     Menu_DrawStdWindowFrame(19, 0, 29, 12);
-    PrintMenuActionTextsAtPos(20, 1, ARRAY_COUNT(gUnkDebug4Menu), gUnkDebug4Menu);
-    InitMenu(0, 20, 1, ARRAY_COUNT(gUnkDebug4Menu), 0, 8);
-    gMenuCallback = debug_sub_8138C54;
+    PrintMenuActionTextsAtPos(20, 1, ARRAY_COUNT(gDebugMiscMenuActions), gDebugMiscMenuActions);
+    InitMenu(0, 20, 1, ARRAY_COUNT(gDebugMiscMenuActions), 0, 8);
+    gMenuCallback = Debug_HandleMiscMenuInput;
     return 0;
 }
 
@@ -291,14 +291,14 @@ void CableCar(void)
 
 #if DEBUG
 
-void debug_sub_8138D74(void)
+void Debug_StartCableCarUp(void)
 {
     GOING_DOWN = FALSE;
     CloseMenu();
     CableCar();
 }
 
-void debug_sub_8138D8C(void)
+void Debug_StartCableCarDown(void)
 {
     GOING_DOWN = TRUE;
     CloseMenu();
@@ -379,20 +379,20 @@ static void CB2_LoadCableCar(void)
         case 5:
             CableCarUtil_CopyWrapped((void *)BG_SCREEN_ADDR(29), eCableCar2->treesTilemap, 0, 17, 32, 15);
             CableCarUtil_CopyWrapped((void *)BG_SCREEN_ADDR(30), eCableCar2->bgMountainsTilemap, 0, 0, 30, 20);
-            CableCarUtil_CopyWrapped(sCableCar->unk_08fc, sPylonTop_Tilemap, 0, 0, 5, 2);
-            CableCarUtil_CopyWrapped(sCableCar->unk_08fc, eCableCar2->pylonPoleTilemap, 0, 2, 2, 20);
+            CableCarUtil_CopyWrapped(sCableCar->bg3TilemapBuffer, sPylonTop_Tilemap, 0, 0, 5, 2);
+            CableCarUtil_CopyWrapped(sCableCar->bg3TilemapBuffer, eCableCar2->pylonPoleTilemap, 0, 2, 2, 20);
             gMain.state++;
             break;
         case 6:
             InitGroundTilemapData(GOING_DOWN);
-            CableCarUtil_CopyWrapped(sCableCar->unk_00fc, eCableCar2->groundTilemap + 0x48, 0, 14, 12, 3);
-            CableCarUtil_CopyWrapped(sCableCar->unk_00fc, eCableCar2->groundTilemap + 0x6C, 12, 17, 12, 3);
-            CableCarUtil_CopyWrapped(sCableCar->unk_00fc, eCableCar2->groundTilemap + 0x90, 24, 20, 12, 3);
-            CableCarUtil_CopyWrapped(sCableCar->unk_00fc, eCableCar2->groundTilemap + 0x00, 0, 17, 12, 3);
-            CableCarUtil_CopyWrapped(sCableCar->unk_00fc, eCableCar2->groundTilemap + 0x24, 0, 20, 12, 3);
-            CableCarUtil_CopyWrapped(sCableCar->unk_00fc, eCableCar2->groundTilemap + 0x00, 12, 20, 12, 3);
-            CableCarUtil_CopyWrapped(sCableCar->unk_00fc, eCableCar2->groundTilemap + 0x24, 12, 23, 12, 3);
-            CableCarUtil_CopyWrapped(sCableCar->unk_00fc, eCableCar2->groundTilemap + 0x00, 24, 23, 12, 3);
+            CableCarUtil_CopyWrapped(sCableCar->bg0TilemapBuffer, eCableCar2->groundTilemap + 0x48, 0, 14, 12, 3);
+            CableCarUtil_CopyWrapped(sCableCar->bg0TilemapBuffer, eCableCar2->groundTilemap + 0x6C, 12, 17, 12, 3);
+            CableCarUtil_CopyWrapped(sCableCar->bg0TilemapBuffer, eCableCar2->groundTilemap + 0x90, 24, 20, 12, 3);
+            CableCarUtil_CopyWrapped(sCableCar->bg0TilemapBuffer, eCableCar2->groundTilemap + 0x00, 0, 17, 12, 3);
+            CableCarUtil_CopyWrapped(sCableCar->bg0TilemapBuffer, eCableCar2->groundTilemap + 0x24, 0, 20, 12, 3);
+            CableCarUtil_CopyWrapped(sCableCar->bg0TilemapBuffer, eCableCar2->groundTilemap + 0x00, 12, 20, 12, 3);
+            CableCarUtil_CopyWrapped(sCableCar->bg0TilemapBuffer, eCableCar2->groundTilemap + 0x24, 12, 23, 12, 3);
+            CableCarUtil_CopyWrapped(sCableCar->bg0TilemapBuffer, eCableCar2->groundTilemap + 0x00, 24, 23, 12, 3);
             gMain.state++;
             break;
         case 7:
@@ -540,17 +540,17 @@ static void Task_AnimateBgGoingUp(u8 taskId)
         switch (sCableCar->bg3HorizontalOffset)
         {
             case 175:
-                CableCarUtil_FillWrapped(sCableCar->unk_08fc, 0, 0, 22, 2, 10);
+                CableCarUtil_FillWrapped(sCableCar->bg3TilemapBuffer, 0, 0, 22, 2, 10);
                 break;
             case 40:
-                CableCarUtil_FillWrapped(sCableCar->unk_08fc, 0, 3, 0, 2, 2);
+                CableCarUtil_FillWrapped(sCableCar->bg3TilemapBuffer, 0, 3, 0, 2, 2);
                 break;
             case 32:
-                CableCarUtil_FillWrapped(sCableCar->unk_08fc, 0, 2, 0, 1, 2);
+                CableCarUtil_FillWrapped(sCableCar->bg3TilemapBuffer, 0, 2, 0, 1, 2);
                 break;
             case 16:
-                CableCarUtil_CopyWrapped(sCableCar->unk_08fc, sPylonTop_Tilemap, 0, 0, 5, 2);
-                CableCarUtil_CopyWrapped(sCableCar->unk_08fc, eCableCar2->pylonPoleTilemap, 0, 2, 2, 30);
+                CableCarUtil_CopyWrapped(sCableCar->bg3TilemapBuffer, sPylonTop_Tilemap, 0, 0, 5, 2);
+                CableCarUtil_CopyWrapped(sCableCar->bg3TilemapBuffer, eCableCar2->pylonPoleTilemap, 0, 2, 2, 30);
                 sCableCar->bg3VerticalOffset = 64;
                 break;
         }
@@ -576,22 +576,22 @@ static void Task_AnimateBgGoingDown(u8 taskId)
         switch (sCableCar->bg3HorizontalOffset)
         {
             case 176:
-                CableCarUtil_CopyWrapped(sCableCar->unk_08fc, eCableCar2->pylonPoleTilemap, 0, 2, 2, 30);
+                CableCarUtil_CopyWrapped(sCableCar->bg3TilemapBuffer, eCableCar2->pylonPoleTilemap, 0, 2, 2, 30);
                 break;
             case 16:
-                CableCarUtil_FillWrapped(sCableCar->unk_08fc, 0, 2, 0, 3, 2);
-                CableCarUtil_FillWrapped(sCableCar->unk_08fc, 0, 0, 22, 2, 10);
+                CableCarUtil_FillWrapped(sCableCar->bg3TilemapBuffer, 0, 2, 0, 3, 2);
+                CableCarUtil_FillWrapped(sCableCar->bg3TilemapBuffer, 0, 0, 22, 2, 10);
                 sCableCar->bg3VerticalOffset = 192;
                 break;
             case 32:
-                sCableCar->unk_08fc[0][2] = (sPylonTop_Tilemap + 2)[0];
-                sCableCar->unk_08fc[0][3] = (sPylonTop_Tilemap + 2)[1];
-                sCableCar->unk_08fc[1][2] = (sPylonTop_Tilemap + 2)[5];
-                sCableCar->unk_08fc[1][3] = (sPylonTop_Tilemap + 2)[6];
+                sCableCar->bg3TilemapBuffer[0][2] = (sPylonTop_Tilemap + 2)[0];
+                sCableCar->bg3TilemapBuffer[0][3] = (sPylonTop_Tilemap + 2)[1];
+                sCableCar->bg3TilemapBuffer[1][2] = (sPylonTop_Tilemap + 2)[5];
+                sCableCar->bg3TilemapBuffer[1][3] = (sPylonTop_Tilemap + 2)[6];
                 break;
             case 40:
-                sCableCar->unk_08fc[0][4] = (sPylonTop_Tilemap + 4)[0];
-                sCableCar->unk_08fc[1][4] = (sPylonTop_Tilemap + 4)[5];
+                sCableCar->bg3TilemapBuffer[0][4] = (sPylonTop_Tilemap + 4)[0];
+                sCableCar->bg3TilemapBuffer[1][4] = (sPylonTop_Tilemap + 4)[5];
                 break;
         }
     }
@@ -607,8 +607,8 @@ static void Task_AnimateBgGoingDown(u8 taskId)
 
 static void VBlankCB_CableCar(void)
 {
-    DmaCopy16(3, sCableCar->unk_00fc, BG_SCREEN_ADDR(28), BG_SCREEN_SIZE);
-    DmaCopy16(3, sCableCar->unk_08fc, BG_SCREEN_ADDR(31), BG_SCREEN_SIZE);
+    DmaCopy16(3, sCableCar->bg0TilemapBuffer, BG_SCREEN_ADDR(28), BG_SCREEN_SIZE);
+    DmaCopy16(3, sCableCar->bg3TilemapBuffer, BG_SCREEN_ADDR(31), BG_SCREEN_SIZE);
     REG_BG3HOFS = sCableCar->bg3HorizontalOffset;
     REG_BG3VOFS = sCableCar->bg3VerticalOffset;
     REG_BG1HOFS = sCableCar->bg1HorizontalOffset;
@@ -914,7 +914,7 @@ static void CreateCableCarSprites(void)
             SetCurrentAndNextWeatherNoDelay(WEATHER_SUNNY);
             break;
         case TRUE:
-            CableCarUtil_CopyWrapped(sCableCar->unk_00fc, eCableCar2->groundTilemap + 0x24, 0x18, 0x1a, 0x0c, 0x03);
+            CableCarUtil_CopyWrapped(sCableCar->bg0TilemapBuffer, eCableCar2->groundTilemap + 0x24, 0x18, 0x1a, 0x0c, 0x03);
             spriteId = CreateObjectGraphicsSprite(playerGraphicsIds[gSaveBlock2.playerGender], SpriteCB_Player, 0x80, 0x27, 0x66);
             if (spriteId != MAX_SPRITES)
             {
@@ -1056,19 +1056,19 @@ static void DrawNextGroundSegmentGoingUp(void)
     {
         sGroundX_Up = sCableCar->groundSegmentXStart;
         sGroundY_Up = (sGroundSegmentY_Up + i) % 32;
-        sCableCar->unk_00fc[sGroundY_Up][sGroundX_Up] = sCableCar->groundTileBuffer[i][sCableCar->groundTileIdx];
+        sCableCar->bg0TilemapBuffer[sGroundY_Up][sGroundX_Up] = sCableCar->groundTileBuffer[i][sCableCar->groundTileIdx];
         sGroundX_Up = (sGroundX_Up + 1) % 32;
-        sCableCar->unk_00fc[sGroundY_Up][sGroundX_Up] = sCableCar->groundTileBuffer[i][sCableCar->groundTileIdx + 1];
+        sCableCar->bg0TilemapBuffer[sGroundY_Up][sGroundX_Up] = sCableCar->groundTileBuffer[i][sCableCar->groundTileIdx + 1];
     }
     sGroundX_Up = (sCableCar->groundSegmentXStart + 30) % 32;
-    CableCarUtil_FillWrapped(sCableCar->unk_00fc, 0, sGroundX_Up, 0, 2, 32);
+    CableCarUtil_FillWrapped(sCableCar->bg0TilemapBuffer, 0, sGroundX_Up, 0, 2, 32);
     if (sCableCar->groundTileIdx == 0)
     {
         sCableCar->groundSegmentYStart = (sCableCar->groundSegmentYStart + 29) % 32;
         sCableCar->groundTileIdx = 12;
         BufferNextGroundSegment();
         sGroundX_Up = (sCableCar->groundSegmentYStart + 1) % 32;
-        CableCarUtil_FillWrapped(sCableCar->unk_00fc, 0, 0, sGroundX_Up, 32, 9);
+        CableCarUtil_FillWrapped(sCableCar->bg0TilemapBuffer, 0, 0, sGroundX_Up, 32, 9);
     }
 }
 
@@ -1086,12 +1086,12 @@ static void DrawNextGroundSegmentGoingDown(void)
     {
         sGroundX_Down = sCableCar->groundSegmentXStart;
         sGroundY_Down = (sGroundSegmentY_Down + i) % 32;
-        sCableCar->unk_00fc[sGroundY_Down][sGroundX_Down] = sCableCar->groundTileBuffer[i][sCableCar->groundTileIdx];
+        sCableCar->bg0TilemapBuffer[sGroundY_Down][sGroundX_Down] = sCableCar->groundTileBuffer[i][sCableCar->groundTileIdx];
         sGroundX_Down = (sGroundX_Down + 1) % 32;
-        sCableCar->unk_00fc[sGroundY_Down][sGroundX_Down] = sCableCar->groundTileBuffer[i][sCableCar->groundTileIdx + 1];
+        sCableCar->bg0TilemapBuffer[sGroundY_Down][sGroundX_Down] = sCableCar->groundTileBuffer[i][sCableCar->groundTileIdx + 1];
     }
     sGroundY_Down = (sCableCar->groundSegmentYStart + 23) % 32;
-    CableCarUtil_FillWrapped(sCableCar->unk_00fc, 0, sCableCar->groundSegmentXStart, sGroundY_Down, 2, 9);
+    CableCarUtil_FillWrapped(sCableCar->bg0TilemapBuffer, 0, sCableCar->groundSegmentXStart, sGroundY_Down, 2, 9);
     if (sCableCar->groundTileIdx == 10)
     {
         sCableCar->groundSegmentYStart = (sCableCar->groundSegmentYStart + 3) % 32;
