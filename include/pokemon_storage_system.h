@@ -319,7 +319,15 @@ void CopyTilemapRectFixedWidth(u8 *dest, u16 dLeft, u16 dTop, const u8 *src, u16
 bool8 UnkUtil_DmaAdd(void *dest, u16 dLeft, u16 dTop, u16 width, u16 height);
 void ShowPokemonStorageSystemPC(void);
 
+void CopyStorageMonBoxDataAtCursor(struct Pokemon *mon);
+
+#if DEBUG
+extern bool8 gDebugStorageMonSelectionActive;
+extern void (*gDebugStorageMonSelectionCallback)(void);
+extern struct Pokemon *gDebugStorageMonSelectionDest;
+
 void Debug_OpenPokeStorageForMon(struct Pokemon *mon, void (*returnCallback)(void));
+#endif
 
 #endif // !__ASSEMBLER__
 
