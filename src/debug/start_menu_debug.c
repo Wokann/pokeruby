@@ -526,7 +526,7 @@ u8 DebugMenu_OpenMysteryEventMenu(void)
 
 u8 DebugMenu_OpenMysteryEventDebugMenu(void)
 {
-    SetMainCallback2(debug_sub_815D15C);
+    SetMainCallback2(CB2_InitEReaderEmulation);
     return FALSE;
 }
 
