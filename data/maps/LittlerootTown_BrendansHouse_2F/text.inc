@@ -12,7 +12,7 @@ PlayersHouse_2F_Text_HowDoYouLikeYourRoom:: @ 8172E4C
 	.string "Oh, you should make sure that\n"
 	.string "everything's all there on your desk.$"
 
-UnknownString_8172F31: @ 8172F31
+PlayersHouse_2F_Text_PokemonBookCollection: @ 8172F31
 	.string "The bookshelf is lined entirely with\n"
 	.string "books on POKéMON.\p"
 	.string "It's {PLAYER}'s prized collection.$"
