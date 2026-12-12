@@ -258,7 +258,7 @@ gSpecials::
 	def_special DetermineBattleTowerPrize
 	def_special GiveBattleTowerPrize
 	def_special AwardBattleTowerRibbons
-	def_special ChooseBattleTowerPlayerParty
+	def_special ChoosePartyForBattleTower
 	def_special ValidateEReaderTrainer
 	def_special GetBestBattleTowerStreak
 	def_special ReducePlayerPartyToSelectedMons

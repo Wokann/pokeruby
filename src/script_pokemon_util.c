@@ -28,6 +28,7 @@
 #include "constants/event_objects.h"
 
 static void CB2_ReturnFromChooseHalfParty(void);
+static void CB2_ReturnFromChooseBattleTowerParty(void);
 
 void HealPlayerParty(void)
 {
@@ -182,13 +183,13 @@ static void CB2_ReturnFromChooseHalfParty(void)
     SetMainCallback2(CB2_ReturnToFieldContinueScriptPlayMapMusic);
 }
 
-void ChooseBattleTowerPlayerParty(void)
+void ChoosePartyForBattleTower(void)
 {
-    gMain.savedCallback = SetBattleTowerPlayerParty;
+    gMain.savedCallback = CB2_ReturnFromChooseBattleTowerParty;
     InitChooseBattleTowerParty();
 }
 
-void SetBattleTowerPlayerParty(void)
+static void CB2_ReturnFromChooseBattleTowerParty(void)
 {
     u8 firstSelectedSlot = gSelectedOrderFromParty[0];
 
