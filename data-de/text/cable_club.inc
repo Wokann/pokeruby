@@ -155,7 +155,7 @@ RecordCorner_Text_TakeSeatAndWait:: @ 81A4DD7
 RecordCorner_Text_ThanksForComing:: @ 81A4DF7
 	.string "Danke für den Besuch!$"
 
-UnknownString_81A4E0A: @ 81A4E0A
+CableClub_Text_ChoosePokemonForMultiBattle: @ 81A4E0A
 	.string "Bitte wähle die POKéMON für den\n"
 	.string "MULTIKAMPF.$"
 
