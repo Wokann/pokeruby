@@ -141,7 +141,7 @@ static u8 sReturnLocation;
 static const u8 *sPopupMenuActionList;
 
 // common
-void (*gFieldItemUseCallback)(u8) = NULL;
+TaskFunc gItemUseOnFieldCB = NULL;
 struct PocketScrollState gBagPocketScrollStates[POCKETS_COUNT];
 struct ItemSlot *gCurrentBagPocketItemSlots;  // selected pocket item slots
 
@@ -2133,7 +2133,7 @@ void ExecuteItemUseFromBlackPalette(void)
 static void Task_CallItemUseOnFieldCallback(u8 taskId)
 {
     if (IsWeatherNotFadingIn() == TRUE)
-        gFieldItemUseCallback(taskId);
+        gItemUseOnFieldCB(taskId);
 }
 
 void CB2_ReturnToBagMenuAfterMail(void)
