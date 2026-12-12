@@ -193,7 +193,7 @@ const u8 gText_MonAttractedALotOfAttention[] = _("{STR_VAR_1} attracted a\nlot o
 const u8 gText_MonCommandedTotalAttention[] = _("{STR_VAR_1} commanded\ntotal attention.{PAUSE_UNTIL_PRESS}");
 const u8 gText_MonHasntMadeItsAppeal[] = _("{STR_VAR_1} hasn't made\nits appeal.{PAUSE_UNTIL_PRESS}");
 
-const u8 *const gContestStandOutStrings[] = {
+static const u8 *const sRoundResultTexts[] = {
     gText_MonFailedToStandOutAtAll,
     gText_MonDidntStandOutVeryMuch,
     gText_MonCaughtALittleAttention,
@@ -229,7 +229,7 @@ const u8 gText_JammedAppealsMadeEvenLessNoticeable[] = _("Jammed appeals were ma
 const u8 gText_EveryonesAppealsMadeSame[] = _("Everyone's appeals were\nmade the same.");
 const u8 ContestString_AppealFullWorse[] = _("Its {STR_VAR_1} is full.\nIt worsened its appeal.");
 
-const u8 *const gContestString_UnreferencedPtrTable3[] = {
+static const u8 *const sUnusedRoundResultTexts[] = {
     gText_JudgesViewsOnMonHeldFirm,
     gText_MonsXChangedPerceptions,
     gText_EmptyContestString,

@@ -256,7 +256,6 @@ extern const u8 gText_AppealComboWentOverVeryWell[];
 extern const u8 gText_AppealComboWentOverExcellently[];
 extern const u8 gText_MonWasTooNervousToMove[];
 extern const u8 gText_AllOutOfAppealTime[];
-extern const u8 *const gContestStandOutStrings[];
 extern const u8 gText_RepeatedAppeal[];
 extern const u8 gText_MonsXWentOverGreat[];
 extern const u8 gText_MonsXDidntGoOverWell[];
@@ -2642,7 +2641,7 @@ static void Task_PrintRoundResultText(u8 taskId)
 
     ContestClearGeneralTextWindow();
     StringCopy(gStringVar1, gContestMons[gContestPlayerMonIndex].nickname);
-    StringExpandPlaceholders(gStringVar4, gContestStandOutStrings[attention]);
+    StringExpandPlaceholders(gStringVar4, sRoundResultTexts[attention]);
     Text_StartPrinter(&gMenuWindow, gStringVar4, 776, 1, 15);
     gTasks[taskId].func = Task_WaitPrintRoundResultText;
 }
@@ -3754,12 +3753,12 @@ bool8 unref_sub_80AF5D0(u8 a, u8 b)
     {
         if (b == 3)
         {
-            eContest.unk1920A_0 = 1;
+            eContest.unused1 = TRUE;
             return TRUE;
         }
         if (b == 4)
         {
-            eContest.unk1920A_1 = 1;
+            eContest.unused2 = TRUE;
             return TRUE;
         }
         if (eContest.unk19206[i] == b)
@@ -4974,7 +4973,7 @@ _080B0990: .4byte gSharedMem + 0x19338\n\
 void unref_sub_80B0994(u8 a)
 {
     if (a != 0)
-        eContest.unk1920A_2 = 1;
+        eContest.unused3 = TRUE;
 }
 
 void StartStopFlashJudgeAttentionEye(u8 contestant)
