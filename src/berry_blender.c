@@ -211,8 +211,6 @@ struct BlenderDebug
 };
 
 // other files functions
-void SetOutlineCursorPosition(u8 x, u8 y);
-u8 CreateOutlineCursor(u8 subpriority, u16 paletteTag, u8 colorIndex, u16 color, u8 rowWidth);
 #ifdef GERMAN
 extern void de_sub_8073110();
 #endif
@@ -2219,14 +2217,14 @@ static void Debug_SetStageVars(void)
 static void SetBlenderContinueMenuCursor(u8 value)
 {
     gBerryBlender->yesNoAnswer = value;
-    SetOutlineCursorPosition(192, (gBerryBlender->yesNoAnswer * 16) + 72);
+    SetOutlineCursorPosition(24 * TILE_WIDTH, (9 + 2 * gBerryBlender->yesNoAnswer) * TILE_HEIGHT);
 }
 
 static void ShowBlenderContinueMenu(void)
 {
     gBerryBlender->yesNoAnswer = 0;
     Menu_DrawStdWindowFrame(23, 8, 28, 13);
-    CreateOutlineCursor(0, -1, 12, 0x2D9F, 32);
+    CreateOutlineCursor(0, TAG_NONE, 12, RGB(31, 12, 11), 32);
     Menu_PrintText(gOtherText_YesNoTerminating, 24, 9);
     SetBlenderContinueMenuCursor(gBerryBlender->yesNoAnswer);
 }
