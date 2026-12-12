@@ -460,7 +460,7 @@ static void ShiftWaveformOver(u8 bgId, s16 offset, bool8 rsVertical)
     }
 }
 
-bool8 LoadCryMeter(struct CryScreenWindow *window, UNUSED u8 arg1) {
+bool8 LoadCryMeter(struct CryScreenWindow *window, UNUSED u8 unused) {
     bool8 finished = FALSE;
 
     switch (gDexCryScreenState)
