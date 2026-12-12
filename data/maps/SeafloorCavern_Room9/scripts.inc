@@ -1,8 +1,8 @@
 SeafloorCavern_Room9_MapScripts:: @ 815DAE6
-	map_script MAP_SCRIPT_ON_TRANSITION, SeafloorCavern_Room9_MapScript1_15DAEC
+	map_script MAP_SCRIPT_ON_TRANSITION, SeafloorCavern_Room9_OnTransition
 	.byte 0
 
-SeafloorCavern_Room9_MapScript1_15DAEC:: @ 815DAEC
+SeafloorCavern_Room9_OnTransition:: @ 815DAEC
 	call Common_EventScript_SetupEvilTeamGfxIds
 	call Common_EventScript_SetupLegendaryGfxIds
 	.ifdef SAPPHIRE

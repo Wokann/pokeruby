@@ -1,8 +1,8 @@
 SeafloorCavern_Room4_MapScripts:: @ 815DABF
-	map_script MAP_SCRIPT_ON_TRANSITION, SeafloorCavern_Room4_MapScript1_15DAC5
+	map_script MAP_SCRIPT_ON_TRANSITION, SeafloorCavern_Room4_OnTransition
 	.byte 0
 
-SeafloorCavern_Room4_MapScript1_15DAC5:: @ 815DAC5
+SeafloorCavern_Room4_OnTransition:: @ 815DAC5
 	call Common_EventScript_SetupEvilTeamGfxIds
 	end
 
