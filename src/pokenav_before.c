@@ -674,7 +674,7 @@ extern const u16 gPokenavArrowsPalette[];
 
 const struct SpritePalette gUnknown_083E45A8 = {gPokenavArrowsPalette, 9};
 
-const struct OamData gOamData_83E45B0 = 
+static const struct OamData sOamData_RightArrow =
 {
     .y = 0,
     .affineMode = ST_OAM_AFFINE_OFF,
@@ -697,7 +697,7 @@ const struct SpriteTemplate gSpriteTemplate_83E45B8 =
 {
     .tileTag = 9,
     .paletteTag = 9,
-    .oam = &gOamData_83E45B0,
+    .oam = &sOamData_RightArrow,
     .anims = gDummySpriteAnimTable,
     .images = NULL,
     .affineAnims = gDummySpriteAffineAnimTable,
@@ -722,7 +722,7 @@ const union AnimCmd *const gSpriteAnimTable_83E45E0[] =
     gSpriteAnim_83E45D8,
 };
 
-const struct OamData gOamData_83E45E8 = 
+static const struct OamData sOamData_UpDownArrow =
 {
     .y = 0,
     .affineMode = ST_OAM_AFFINE_OFF,
@@ -745,7 +745,7 @@ const struct SpriteTemplate gSpriteTemplate_83E45F0 =
 {
     .tileTag = 10,
     .paletteTag = 9,
-    .oam = &gOamData_83E45E8,
+    .oam = &sOamData_UpDownArrow,
     .anims = gSpriteAnimTable_83E45E0,
     .images = NULL,
     .affineAnims = gDummySpriteAffineAnimTable,
