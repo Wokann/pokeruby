@@ -3,13 +3,13 @@
 
 struct Sprite;
 
-struct UnknownEasyChatStruct1
+struct EasyChatWindowAnimSource
 {
-    u16 unk0;
-    u16 unk2;
-    u16 unk4;
-    u16 unk6;
-    void *unk8;
+    u16 tilemapX;
+    u16 tilemapY;
+    u16 tilemapXStep;
+    u16 tilemapYStep;
+    void *tilemap;
 };
 
 struct EasyChatScreen
@@ -42,21 +42,21 @@ struct EasyChatScreen
     u8 keyboardCursorMoved;
     u8 filler97;
     struct Sprite *mainCursorSprite;
-    struct Sprite *unk9C;
-    struct Sprite *unkA0;
-    struct Sprite *unkA4;
+    struct Sprite *rectangleCursorPrimarySprite;
+    struct Sprite *rectangleCursorMiddleSprite;
+    struct Sprite *rectangleCursorEndSprite;
     struct Sprite *wordSelectCursorSprite;
-    struct Sprite *unkAC[2];
-    struct Sprite *unkB4[2];
-    u8 unkBC;
+    struct Sprite *scrollIndicatorSprites[2];
+    struct Sprite *startSelectButtonSprites[2];
+    u8 lowerWindowAnimDirty;
     u8 fillerBD;
-    u16 unkBE;
+    u16 lowerWindowAnimState;
     u8 fillerC0[2];
-    u16 unkC2;  // length of unkC8 and unk148 arrays
-    u16 unkC4;
+    u16 lowerWindowAnimRectCount;  // length of lowerWindowAnimRects and lowerWindowAnimSources arrays
+    u16 lowerWindowAnimFramesRemaining;
     u8 fillerC6[2];
-    u16 unkC8[(0x148-0xC8)/16][8];
-    struct UnknownEasyChatStruct1 unk148[(0x1A8-0x148)/12];
+    u16 lowerWindowAnimRects[(0x148-0xC8)/16][8];
+    struct EasyChatWindowAnimSource lowerWindowAnimSources[(0x1A8-0x148)/12];
     s8 keyboardRow;
     s8 keyboardColumn;
     s8 keyboardRowLengths[0xB5-0xAA];
@@ -72,8 +72,8 @@ struct EasyChatScreen
     s8 scrollChange;
     u8 filler1C1[3];
     void (*postScrollCallback)(void);
-    u8 unk1C8[0x500];
-    u8 unk6C8[0xB78-0x6C8];
+    u8 wordGroupTilemapBuffer[0x500];
+    u8 inputSelectTilemapBuffer[0xB78-0x6C8];
 #if GERMAN
     u16 unlockedAlphabetWords[27][270];
 #else
@@ -88,13 +88,13 @@ struct EasyChatScreen
     s8 numWordSelectRows;
     s8 wordSelectScrollOffset;
     u16 selectedGroupWords[(0x9C32-0x9A2A)/4][2];  // unknown length
-    u8 unk9C32;
+    u8 framePaletteBlendIndex;
     u8 filler9C33;
-    u16 unk9C34[3][9];
+    u16 framePaletteBlendColors[3][9];
     u8 filler9C6A[2];
-    s8 *unk9C6C;
-    u8 unk9C70;
-    s8 unk9C71;
+    s8 *indicatorScrollOffsetPtr;
+    u8 scrollIndicatorsActive;
+    s8 indicatorScrollOffsetMax;
     u8 filler9C72[2];
     struct Sprite *modeWindowSprite;
     u8 filler9C78[4];
@@ -105,13 +105,13 @@ struct EasyChatScreen
     u8 confirmText1[0x5B-0x12];
     u8 confirmText2[0xA4-0x5B];
     u8 unusedBuffer[0xC9-0xA4];
-    u8 unk9DC9[0xE14 - 0xDC9];
+    u8 groupNamePrintBuffer[0xE14 - 0xDC9];
     u8 wordPrintBuffer[0xE41 - 0xE14];
     u8 wordCompareBuffer[0x6E - 0x41];
     u8 phrasePrintBuffer[0xEE - 0x6E];
     u8 berryMasterWifePhraseBuffer[0xF6E - 0xEEE];
     u8 unusedClearText[0x8E - 0x6E];  // unknown length
-    u8 unk9F8E[7];  // unknown length
+    u8 titlePrintBuffer[7];  // unknown length
 };
 
 // The phrase editor and its display and word routines share this pointer.
@@ -130,10 +130,10 @@ u8 *ConvertEasyChatWordsToString(u8 *dest, u16 *src, u16 columns, u16 rows);
 u16 GetRandomEasyChatWordFromUnlockedGroup(u16 groupId);
 void UnlockTrendySaying(u8 wordIndex);
 u16 UnlockRandomTrendySaying(void);
-u8 *sub_80EB544(u8 *dest, u16 *src, u16 columns, u16 rows);
+u8 *ConvertEasyChatWordsToStringWithScroll(u8 *dest, u16 *src, u16 columns, u16 rows);
 
 #if GERMAN
-u32 de_sub_80EB748(s32, s32);
+u32 GetEasyChatWordIndexInGroup(s32, s32);
 #endif
 
 #endif // GUARD_EASYCHAT_H

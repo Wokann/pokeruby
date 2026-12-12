@@ -183,7 +183,7 @@ const struct BardSoundTemplate *GetWordSoundTemplates(u16 group, u16 word)
 const struct BardSoundTemplate *GetWordSoundTemplates(u16 group, u16 word)
 {
     const struct BardSoundTemplate (*sounds)[MAX_BARD_SOUNDS_PER_WORD] = sBardSoundTemplatesTable[group];
-    u32 index = de_sub_80EB748(group, word);
+    u32 index = GetEasyChatWordIndexInGroup(group, word);
 
     return sounds[index];
 }

@@ -1010,7 +1010,7 @@ void CheckBattleTowerPartyIneligibility(void)
 
 void BattleTowerSpeechToString(u16 *words)
 {
-    sub_80EB544(gStringVar4, words, 2, 3);
+    ConvertEasyChatWordsToStringWithScroll(gStringVar4, words, 2, 3);
 }
 
 void GetBattleTowerOpponentIntroSpeech(void)
