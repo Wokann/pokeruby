@@ -3068,7 +3068,7 @@ BattleScript_LinkBattleWonOrLost:: @ 81D8E02
 	waitmessage B_WAIT_TIME_LONG
 	end2
 
-gUnknown_081D8E0D:: @ 81D8E0D
+BattleScript_BattleTowerOrEReaderTrainerBattleWon:: @ 81D8E0D
 	printstring STRINGID_PLAYERDEFEATEDTRAINER1
 	trainerslidein B_SIDE_OPPONENT
 	waitstate
