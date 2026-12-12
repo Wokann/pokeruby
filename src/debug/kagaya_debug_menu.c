@@ -2,6 +2,7 @@
 
 #include "global.h"
 #include "constants/rgb.h"
+#include "debug.h"
 #include "field_effect.h"
 #include "field_control_avatar.h"
 #include "field_player_avatar.h"
@@ -18,14 +19,14 @@
 #include "constants/field_effects.h"
 #include "constants/slot_machine.h"
 void InitKagayaDebugMenuDisplay(void);
-u8 KagayaDebugMenu_ProcessInput(void);
-u8 KagayaDebugMenu_ShowTrainerCard(void);
-u8 KagayaDebugMenu_ShowTrainerCardAfterFade(void);
-u8 KagayaDebugMenu_ShowTestLinkTrainerCard(void);
-u8 KagayaDebugMenu_ShowTestLinkTrainerCardAfterFade(void);
-u8 KagayaDebugMenu_PlaySlotMachine(void);
-u8 KagayaDebugMenu_PlaySlotMachineAfterFade(void);
-u8 Debug_OpenFlyMapAfterFade(void);
+bool8 KagayaDebugMenu_ProcessInput(void);
+bool8 KagayaDebugMenu_ShowTrainerCard(void);
+bool8 KagayaDebugMenu_ShowTrainerCardAfterFade(void);
+bool8 KagayaDebugMenu_ShowTestLinkTrainerCard(void);
+bool8 KagayaDebugMenu_ShowTestLinkTrainerCardAfterFade(void);
+bool8 KagayaDebugMenu_PlaySlotMachine(void);
+bool8 KagayaDebugMenu_PlaySlotMachineAfterFade(void);
+bool8 Debug_OpenFlyMapAfterFade(void);
 
 const u8 gText_KagayaDebug_TrainerCard[] = _("Trainer's card");
 const u8 gText_KagayaDebug_LinkTrainerCard[] = _("Card to exchange");
@@ -38,7 +39,7 @@ const struct MenuAction gMenuActions_KagayaDebug[] =
 	{ gText_KagayaDebug_SlotMachine, KagayaDebugMenu_PlaySlotMachine },
 };
 
-u8 InitKagayaDebugMenu(void)
+bool8 InitKagayaDebugMenu(void)
 {
     InitKagayaDebugMenuDisplay();
     return FALSE;
@@ -53,7 +54,7 @@ void InitKagayaDebugMenuDisplay(void)
     gMenuCallback = KagayaDebugMenu_ProcessInput;
 }
 
-u8 KagayaDebugMenu_ProcessInput(void)
+bool8 KagayaDebugMenu_ProcessInput(void)
 {
     s8 input = Menu_ProcessInput();
 
@@ -73,14 +74,14 @@ u8 KagayaDebugMenu_ProcessInput(void)
     }
 }
 
-u8 KagayaDebugMenu_ShowTrainerCard(void)
+bool8 KagayaDebugMenu_ShowTrainerCard(void)
 {
     BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
     gMenuCallback = KagayaDebugMenu_ShowTrainerCardAfterFade;
     return FALSE;
 }
 
-u8 KagayaDebugMenu_ShowTrainerCardAfterFade(void)
+bool8 KagayaDebugMenu_ShowTrainerCardAfterFade(void)
 {
     if (!UpdatePaletteFade())
     {
@@ -92,14 +93,14 @@ u8 KagayaDebugMenu_ShowTrainerCardAfterFade(void)
     return FALSE;
 }
 
-u8 KagayaDebugMenu_ShowTestLinkTrainerCard(void)
+bool8 KagayaDebugMenu_ShowTestLinkTrainerCard(void)
 {
     BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
     gMenuCallback = KagayaDebugMenu_ShowTestLinkTrainerCardAfterFade;
     return FALSE;
 }
 
-u8 KagayaDebugMenu_ShowTestLinkTrainerCardAfterFade(void)
+bool8 KagayaDebugMenu_ShowTestLinkTrainerCardAfterFade(void)
 {
     if (!UpdatePaletteFade())
     {
@@ -111,14 +112,14 @@ u8 KagayaDebugMenu_ShowTestLinkTrainerCardAfterFade(void)
     return FALSE;
 }
 
-u8 KagayaDebugMenu_PlaySlotMachine(void)
+bool8 KagayaDebugMenu_PlaySlotMachine(void)
 {
     BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
     gMenuCallback = KagayaDebugMenu_PlaySlotMachineAfterFade;
     return FALSE;
 }
 
-u8 KagayaDebugMenu_PlaySlotMachineAfterFade(void)
+bool8 KagayaDebugMenu_PlaySlotMachineAfterFade(void)
 {
     if (!UpdatePaletteFade())
     {
@@ -130,7 +131,7 @@ u8 KagayaDebugMenu_PlaySlotMachineAfterFade(void)
     return FALSE;
 }
 
-u8 Debug_TryUseSurf(void)
+bool8 Debug_TryUseSurf(void)
 {
     if (!(gPlayerAvatar.flags & PLAYER_AVATAR_FLAG_SURFING))
     {
@@ -148,14 +149,14 @@ u8 Debug_TryUseSurf(void)
     return TRUE;
 }
 
-u8 Debug_OpenFlyMap(void)
+bool8 Debug_OpenFlyMap(void)
 {
     BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
     gMenuCallback = Debug_OpenFlyMapAfterFade;
     return FALSE;
 }
 
-u8 Debug_OpenFlyMapAfterFade(void)
+bool8 Debug_OpenFlyMapAfterFade(void)
 {
     if (!UpdatePaletteFade())
     {
@@ -166,7 +167,7 @@ u8 Debug_OpenFlyMapAfterFade(void)
     return FALSE;
 }
 
-u8 Debug_TryUseDive(void)
+bool8 Debug_TryUseDive(void)
 {
     u8 diveWarpResult;
 
