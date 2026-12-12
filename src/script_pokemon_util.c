@@ -185,7 +185,7 @@ static void CB2_ReturnFromChooseHalfParty(void)
 void ChooseBattleTowerPlayerParty(void)
 {
     gMain.savedCallback = SetBattleTowerPlayerParty;
-    sub_8121E34();
+    InitChooseBattleTowerParty();
 }
 
 void SetBattleTowerPlayerParty(void)

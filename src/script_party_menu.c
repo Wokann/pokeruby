@@ -156,13 +156,13 @@ void HandleSelectPartyMenu(u8 taskId)
             PlaySE(SE_SELECT);
             gContestMonPartyIndex = GetCursorSelectionMonId(taskId);
             gSpecialVar_0x8004 = gContestMonPartyIndex;
-            sub_8123138(taskId);
+            StartPartyMenuExitToField(taskId);
             break;
         case B_BUTTON:
             PlaySE(SE_SELECT);
             gContestMonPartyIndex = PARTY_NOTHING_CHOSEN;
             gSpecialVar_0x8004 = PARTY_NOTHING_CHOSEN;
-            sub_8123138(taskId);
+            StartPartyMenuExitToField(taskId);
             break;
         }
     }
@@ -255,12 +255,12 @@ void HandleMoveRelearnerPartyMenu(u8 taskId)
             PlaySE(SE_SELECT);
             gSpecialVar_0x8004 = GetCursorSelectionMonId(taskId);
             gSpecialVar_0x8005 = GetNumberOfRelearnableMoves(&gPlayerParty[gSpecialVar_0x8004]);
-            sub_8123138(taskId);
+            StartPartyMenuExitToField(taskId);
             break;
         case B_BUTTON:
             PlaySE(SE_SELECT);
             gSpecialVar_0x8004 = PARTY_NOTHING_CHOSEN;
-            sub_8123138(taskId);
+            StartPartyMenuExitToField(taskId);
         }
     }
 }
