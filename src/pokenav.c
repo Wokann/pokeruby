@@ -64,19 +64,19 @@ extern const u8 gGraphData_Tilemap[];
 extern const u8 *const gPokenavCityMaps[][2];
 extern const u16 gRegionMapCityZoomTiles_Pal[];
 extern const u8 gRegionMapCityZoomTiles_Gfx[];
-extern const u16 gUnknown_083E003C[];
+extern const u16 gPokenavBgDotsPal[];
 extern const u8 *const gUnknown_083E31B0[];
 extern const u8 *const gUnknown_083E31CC[];
 extern const u8 *const gUnknown_083E31D8[];
 extern u8 *gUnknown_083DFEC8;
+extern const u8 gPokenavMessageBox_Gfx[];
 extern const u8 gPokenavBgDotsTiles[];
-extern const u8 gUnknown_083E005C[];
-extern const u8 gUnknown_083E007C[];
+extern const u8 gPokenavBgDotsTilemap[];
 extern const u8 gPokenavDeviceBgTilemap[];
 extern const u8 gPokenavDeviceBgTiles[];
 extern const u16 gPokenavDeviceBgPal[];
-extern const u16 gPokenavBgDotsPal[];
-extern const u8 gPokenavBgDotsTilemap[];
+extern const u16 gPokenavMessageBox_Pal[];
+extern const u8 gPokenavMessageBox_Tilemap[];
 extern const u8 gPokenavHoennMapMisc_Gfx[];
 extern const u16 gPokenavHoennMap1_Pal[];
 extern void (*const gUnknown_083E3270[])(u16, u16);
@@ -86,7 +86,7 @@ extern const u8 *const gTrainerEyeDescriptions[];
 extern const u8 gRibbonIconsSmall_Gfx[];
 extern const u16 gPokenavRibbonsSummaryBg_Pal[];
 extern const u16 gUnknown_083E03A8[];
-extern const u16 gUnknown_083E3C60[][16];
+extern const u16 gRibbonIconPalettes[][16];
 extern const u16 gRibbonGfxData[][2];
 extern const u8 *const gRibbonDescriptionPointers[][2];
 extern const u8 *const gGiftRibbonDescriptionPointers[][2];
@@ -97,8 +97,8 @@ extern const u16 gUnknown_083E0144[];
 extern const u8 gPokenavMenuOptions_Gfx[];
 extern const u8 gPokenavConditionMenu_Gfx[];
 extern const u8 gPokenavConditionSearch_Gfx[];
-extern const struct SpriteTemplate gSpriteTemplate_83E4454;
-extern const union AffineAnimCmd *const gSpriteAffineAnimTable_83E4450[];
+extern const struct SpriteTemplate gMenuOptionSpriteTemplate;
+extern const union AffineAnimCmd *const gAffineAnims_MenuOptionZoom[];
 extern const u16 gUnknown_083E42F8[];
 extern const u16 gPokenavMenuOptions1_Pal[];
 extern const u16 gPokenavMenuOptions2_Pal[];
@@ -107,23 +107,23 @@ extern const u16 gPokenavCondition6_Pal[];
 extern const u16 gPokenavCondition7_Pal[];
 extern const struct SpriteSheet gSpriteSheet_PokenavBlueLight;
 extern const struct SpritePalette gSpritePalette_PokenavBlueLight;
-extern const struct SpriteTemplate gSpriteTemplate_83E4484;
+extern const struct SpriteTemplate gRematchBlueLightSpriteTemplate;
 extern const u8 gPokenavConditionMenuOptions_Gfx[];
 extern const u8 gPokenavConditionMenuOptions2_Gfx[];
 extern const u8 gPokenavTrainersEyesHeader_Gfx[];
 extern const struct SpritePalette gUnknown_083E449C[];
-extern const struct SpriteTemplate gSpriteTemplate_83E4530;
+extern const struct SpriteTemplate gSubmenuLeftHeaderSpriteTemplate;
 extern const struct SpriteTemplate gSpriteTemplate_83E4548;
-extern const struct SpriteTemplate gSpriteTemplate_83E44E0;
+extern const struct SpriteTemplate gLeftHeaderSpriteTemplate;
 extern const struct SpriteTemplate gSpriteTemplate_83E44F8;
 extern const struct SpriteSheet gUnknown_083E4568;
 extern const struct SpriteTemplate gSpriteTemplate_83E4570;
 extern const struct SpritePalette gUnknown_083E4588;
-extern const struct SpriteSheet gUnknown_083E4590[3];
-extern const struct SpritePalette gUnknown_083E45A8;
+extern const struct SpriteSheet gListArrowSpriteSheets[3];
+extern const struct SpritePalette gListArrowSpritePalette;
 extern const u16 gUnknown_08E9F988[];
-extern const struct SpriteTemplate gSpriteTemplate_83E45B8;
-extern const struct SpriteTemplate gSpriteTemplate_83E45F0;
+extern const struct SpriteTemplate gSpriteTemplate_RightArrow;
+extern const struct SpriteTemplate gSpriteTemplate_UpDownArrow;
 extern const struct SpriteSheet gUnknown_083E4628[4];
 extern const struct SpritePalette gUnknown_083E4648[3];
 extern const struct SpriteTemplate gSpriteTemplate_83E4660;
@@ -135,7 +135,7 @@ extern const struct SpritePalette gUnknown_083E478C;
 extern const struct SpriteTemplate gSpriteTemplate_ConditionSparkle;
 extern const s16 gConditionSparkleCoords[][2];
 extern const u8 gSpinningPokenav_Gfx[];
-extern const struct SpritePalette gUnknown_083E4818;
+extern const struct SpritePalette gSpinningPokenavSpritePalette;
 extern const struct SpriteTemplate gSpinningPokenavSpriteTemplate;
 extern const struct SpritePalette gUnknown_083E4868;
 extern const struct SpriteTemplate gSpriteTemplate_83E4878;
@@ -326,16 +326,16 @@ bool8 sub_80EF284(u8 menuType)
             return TRUE;
         break;
     case 4:
-    DmaCopy16Defvars(3, gPokenavBgDotsTiles, BG_CHAR_ADDR(1) + TILE_OFFSET_4BPP(128), 0xA0);
+    DmaCopy16Defvars(3, gPokenavMessageBox_Gfx, BG_CHAR_ADDR(1) + TILE_OFFSET_4BPP(128), 0xA0);
         break;
     case 5:
-        LZ77UnCompVram(gPokenavBgDotsTilemap, BG_SCREEN_ADDR(31));
+        LZ77UnCompVram(gPokenavMessageBox_Tilemap, BG_SCREEN_ADDR(31));
         break;
     case 6:
-    DmaCopy16Defvars(3, gUnknown_083E005C, BG_CHAR_ADDR(2), TILE_SIZE_4BPP);
+    DmaCopy16Defvars(3, gPokenavBgDotsTiles, BG_CHAR_ADDR(2), TILE_SIZE_4BPP);
         break;
     case 7:
-        LZ77UnCompVram(gUnknown_083E007C, BG_SCREEN_ADDR(28));
+        LZ77UnCompVram(gPokenavBgDotsTilemap, BG_SCREEN_ADDR(28));
         break;
     case 8:
         LZ77UnCompVram(gPokenavDeviceBgTilemap, BG_SCREEN_ADDR(29));
@@ -345,7 +345,7 @@ bool8 sub_80EF284(u8 menuType)
         break;
     case 10:
         sub_80EF54C(menuType);
-        LoadPalette(gPokenavBgDotsPal, BG_PLTT_ID(15), PLTT_SIZE_4BPP);
+        LoadPalette(gPokenavMessageBox_Pal, BG_PLTT_ID(15), PLTT_SIZE_4BPP);
         LoadPalette(gPokenavDeviceBgPal, BG_PLTT_ID(4), PLTT_SIZE_4BPP);
         CreateMovingBgDotsTask();
         break;
@@ -448,12 +448,12 @@ void sub_80EF58C(u8 a)
         break;
     case 1:
         palettes = gPokenavStructPtr->palettesCE52;
-        var1 = gUnknown_083E003C;
+        var1 = gPokenavBgDotsPal;
         sub_80EF624(&var1[1], &var1[3], 16, 2, palettes);
         break;
     case 2:
         palettes = gPokenavStructPtr->palettesCE8E;
-        var1 = gUnknown_083E003C;
+        var1 = gPokenavBgDotsPal;
         sub_80EF624(&var1[3], &var1[7], 16, 2, palettes);
         break;
     }
@@ -1527,7 +1527,7 @@ bool8 sub_80F1080(void)
     case 12:
         LoadPalette(gPokenavRibbonsSummaryBg_Pal, BG_PLTT_ID(2), PLTT_SIZE_4BPP);
         LoadPalette(gUnknown_083E03A8, BG_PLTT_ID(15), PLTT_SIZE_4BPP);
-        LoadPalette(gUnknown_083E3C60[0], BG_PLTT_ID(3), 5 * PLTT_SIZE_4BPP);
+        LoadPalette(gRibbonIconPalettes[0], BG_PLTT_ID(3), 5 * PLTT_SIZE_4BPP);
         LoadPalette(gUnknownPalette_81E6692, BG_PLTT_ID(11), PLTT_SIZE_4BPP);
         LoadPalette(gUnknown_083E03A8 + 0xF, BG_PLTT_ID(11) + 15, PLTT_SIZEOF(1));
         break;
@@ -1956,7 +1956,7 @@ bool8 CreateMenuOptionSprites(u8 menuType)
 
             for (j = 0; j < ARRAY_COUNT(gPokenavStructPtr->iconSprites[0]); j++)
             {
-                spriteId = CreateSprite(&gSpriteTemplate_83E4454, j * 32 + 256, (deltaY * i) + topOffset, 0);
+                spriteId = CreateSprite(&gMenuOptionSpriteTemplate, j * 32 + 256, (deltaY * i) + topOffset, 0);
                 if (spriteId == MAX_SPRITES)
                     return FALSE;
                 gPokenavStructPtr->iconSprites[i][j] = &gSprites[spriteId];
@@ -2047,7 +2047,7 @@ bool8 sub_80F1F10(void)
             {
                 struct Sprite *sprite = gPokenavStructPtr->iconSprites[gPokenavStructPtr->cursorPos][j];
                 sprite->oam.affineMode = ST_OAM_AFFINE_DOUBLE;
-                sprite->affineAnims = gSpriteAffineAnimTable_83E4450;
+                sprite->affineAnims = gAffineAnims_MenuOptionZoom;
                 InitSpriteAffineAnim(sprite);
                 sprite->data[4] = j * 4 - 6;
                 sprite->data[4] /= 2;
@@ -2329,7 +2329,7 @@ void sub_80F2598(void)
     {
         LoadSpriteSheet(&gSpriteSheet_PokenavBlueLight);
         LoadSpritePalette(&gSpritePalette_PokenavBlueLight);
-        spriteId = CreateSprite(&gSpriteTemplate_83E4484, 12, 96, 0);
+        spriteId = CreateSprite(&gRematchBlueLightSpriteTemplate, 12, 96, 0);
         if (spriteId != MAX_SPRITES)
         {
             gPokenavStructPtr->blueLightSprite = &gSprites[spriteId];
@@ -2501,7 +2501,7 @@ void ShowLeftHeaderGfx(u8 menuGfxId)
         endX = 32;
         width = 64;
         sprites = gPokenavStructPtr->leftHeaderSprites;
-        spriteTemplate = menuGfxId != 3 ? &gSpriteTemplate_83E44E0 : &gSpriteTemplate_83E44F8;
+        spriteTemplate = menuGfxId != 3 ? &gLeftHeaderSpriteTemplate : &gSpriteTemplate_83E44F8;
         break;
     case 4:
         initialX = 272;
@@ -2509,14 +2509,14 @@ void ShowLeftHeaderGfx(u8 menuGfxId)
         deltaX = -8;
         endX = 152;
         width = 64;
-        spriteTemplate = &gSpriteTemplate_83E44E0;
+        spriteTemplate = &gLeftHeaderSpriteTemplate;
         sprites = gPokenavStructPtr->leftHeaderSprites;
         break;
     case 5:
     case 6:
     case 8:
     case 9:
-        spriteTemplate = &gSpriteTemplate_83E4530;
+        spriteTemplate = &gSubmenuLeftHeaderSpriteTemplate;
         // fall through
     case 7:
     case 10:
@@ -2764,8 +2764,8 @@ void CreateListArrowSprites(u8 arg0)
     struct SpritePalette spritePalette;
     struct SpriteSheet spriteSheets[3];
 
-    memcpy(spriteSheets, gUnknown_083E4590, sizeof(gUnknown_083E4590));
-    spritePalette = gUnknown_083E45A8;
+    memcpy(spriteSheets, gListArrowSpriteSheets, sizeof(gListArrowSpriteSheets));
+    spritePalette = gListArrowSpritePalette;
     switch (arg0)
     {
     case 1:
@@ -2776,7 +2776,7 @@ void CreateListArrowSprites(u8 arg0)
 
     LoadSpriteSheets(spriteSheets);
     LoadSpritePalette(&spritePalette);
-    spriteId = CreateSprite(&gSpriteTemplate_83E45B8, 95, 0, 0);
+    spriteId = CreateSprite(&gSpriteTemplate_RightArrow, 95, 0, 0);
     if (spriteId == MAX_SPRITES)
     {
         gPokenavStructPtr->rightArrow = NULL;
@@ -2786,7 +2786,7 @@ void CreateListArrowSprites(u8 arg0)
         gPokenavStructPtr->rightArrow = &gSprites[spriteId];
         for (i = 0; i < ARRAY_COUNT(gPokenavStructPtr->unk87D0); i++)
         {
-            spriteId = CreateSprite(&gSpriteTemplate_83E45F0, 168, i * 128 + 8, 0);
+            spriteId = CreateSprite(&gSpriteTemplate_UpDownArrow, 168, i * 128 + 8, 0);
             if (spriteId != MAX_SPRITES)
             {
                 gPokenavStructPtr->unk87D0[i] = &gSprites[spriteId];
@@ -3163,7 +3163,7 @@ bool8 sub_80F39A4(void)
     LoadSpriteSheet(&spriteSheet);
     if (gPokenavStructPtr->unkBC93 < 5)
     {
-        spritePalette.data = gUnknown_083E3C60[gPokenavStructPtr->unkBC93];
+        spritePalette.data = gRibbonIconPalettes[gPokenavStructPtr->unkBC93];
         spritePalette.tag = gPokenavStructPtr->unkBC93 + 10;
         LoadSpritePalette(&spritePalette);
     }
@@ -3481,7 +3481,7 @@ bool8 InitPokenavMainMenuResources(void)
         break;
     }
     case 2:
-        spritePalette = gUnknown_083E4818;
+        spritePalette = gSpinningPokenavSpritePalette;
         LoadSpritePalette(&spritePalette);
         paletteIndex = IndexOfSpritePaletteTag(0x10);
         gPokenavStructPtr->palettes = -3 & ~(1 << (paletteIndex + 0x10));
