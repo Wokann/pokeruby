@@ -70,7 +70,7 @@ static const u32 sCaveTransitionTiles[] = INCBIN_U32("graphics/cave_transition/t
 
 #if DEBUG
 
-void debug_sub_8122080(void)
+void Debug_UseFlashInCave(void)
 {
     if (gMapHeader.cave == TRUE && !FlagGet(FLAG_SYS_USE_FLASH))
         FieldCallback_Flash();

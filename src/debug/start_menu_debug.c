@@ -1388,7 +1388,7 @@ bool8 DebugMenu_UseCut(void)
 
 bool8 DebugMenu_UseFlash(void)
 {
-    debug_sub_8122080();
+    Debug_UseFlashInCave();
     return TRUE;
 }
 
