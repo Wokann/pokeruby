@@ -185,7 +185,7 @@ static void VBlankCB_PartyMenu(void)
 
 void SetPartyMenuSettings(u8 menuType, u8 battleTypeFlags, TaskFunc menuHandlerFunc, u8 textId)
 {
-    if (battleTypeFlags != 0xFF)
+    if (battleTypeFlags != KEEP_BATTLE_TYPE_FLAGS)
     {
         gBattleTypeFlags = battleTypeFlags;
     }

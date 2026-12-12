@@ -358,7 +358,7 @@ static void CB2_InitPartyMenuFromSummaryScreen(void)
 static void CB2_ReturnToPartyMenuFromSummaryScreen(void)
 {
     gPaletteFade.bufferTransferDisabled = TRUE;
-    SetPartyMenuSettings(PARTY_MENU_TYPE_FIELD, 0xFF, Task_HandleSelectionMenuInput, PARTY_MSG_DO_WHAT_WITH_MON);
+    SetPartyMenuSettings(PARTY_MENU_TYPE_FIELD, KEEP_BATTLE_TYPE_FLAGS, Task_HandleSelectionMenuInput, PARTY_MSG_DO_WHAT_WITH_MON);
     SetMainCallback2(CB2_InitPartyMenuFromSummaryScreen);
 }
 
@@ -544,12 +544,12 @@ void CB2_GiveHoldItem(void)
     gPaletteFade.bufferTransferDisabled = TRUE;
     if (gSpecialVar_ItemId)
     {
-        SetPartyMenuSettings(PARTY_MENU_TYPE_FIELD, 0xFF, Task_GiveHeldItemFromBag, PARTY_MSG_NONE);
+        SetPartyMenuSettings(PARTY_MENU_TYPE_FIELD, KEEP_BATTLE_TYPE_FLAGS, Task_GiveHeldItemFromBag, PARTY_MSG_NONE);
         SetMainCallback2(CB2_InitPartyMenuForHeldItemFromBag);
     }
     else
     {
-        SetPartyMenuSettings(PARTY_MENU_TYPE_FIELD, 0xFF, Task_HandleSelectionMenuInput, PARTY_MSG_DO_WHAT_WITH_MON);
+        SetPartyMenuSettings(PARTY_MENU_TYPE_FIELD, KEEP_BATTLE_TYPE_FLAGS, Task_HandleSelectionMenuInput, PARTY_MSG_DO_WHAT_WITH_MON);
         SetMainCallback2(CB2_InitPartyMenuAfterCancelingBag);
     }
 }
@@ -580,10 +580,10 @@ static void CB2_ReturnToPartyMenuFromWritingMail(void)
         AddBagItem(GetMonData(&gPlayerParty[gMonMenuSelection], MON_DATA_HELD_ITEM), 1);
         TakeMailFromMon(&gPlayerParty[gMonMenuSelection]);
         SetMonData(&gPlayerParty[gMonMenuSelection], MON_DATA_HELD_ITEM, &gPartyMenuItemId);
-        SetPartyMenuSettings(PARTY_MENU_TYPE_FIELD, 0xFF, HandleDefaultPartyMenu, PARTY_MSG_CHOOSE_MON);
+        SetPartyMenuSettings(PARTY_MENU_TYPE_FIELD, KEEP_BATTLE_TYPE_FLAGS, HandleDefaultPartyMenu, PARTY_MSG_CHOOSE_MON);
     }
     else
-        SetPartyMenuSettings(PARTY_MENU_TYPE_FIELD, 0xFF, Task_DisplayGaveMailFromPartyMessage, PARTY_MSG_NONE);
+        SetPartyMenuSettings(PARTY_MENU_TYPE_FIELD, KEEP_BATTLE_TYPE_FLAGS, Task_DisplayGaveMailFromPartyMessage, PARTY_MSG_NONE);
     SetMainCallback2(CB2_InitPartyMenuAfterWritingMail);
 }
 
@@ -881,7 +881,7 @@ static void CB2_InitPartyMenuAfterFlyMap(void)
 void CB2_ReturnToPartyMenuFromFlyMap(void)
 {
     gPaletteFade.bufferTransferDisabled = TRUE;
-    SetPartyMenuSettings(PARTY_MENU_TYPE_FIELD, 0xFF, HandleDefaultPartyMenu, PARTY_MSG_CHOOSE_MON);
+    SetPartyMenuSettings(PARTY_MENU_TYPE_FIELD, KEEP_BATTLE_TYPE_FLAGS, HandleDefaultPartyMenu, PARTY_MSG_CHOOSE_MON);
     SetMainCallback2(CB2_InitPartyMenuAfterFlyMap);
 }
 
