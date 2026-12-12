@@ -53,21 +53,21 @@ static const u8 *const sContestCategoryNames[] =
 
 static const struct LabelPair sMuseumCaptions[NUM_PAINTING_CAPTIONS * CONTEST_CATEGORIES_COUNT] =
 {
-    [0 + NUM_PAINTING_CAPTIONS * CONTEST_CATEGORY_COOL]   = {OtherText_NonstopSuperCool, OtherText_Terminator6},
-    [1 + NUM_PAINTING_CAPTIONS * CONTEST_CATEGORY_COOL]   = {OtherText_GoodLookingPoke, OtherText_Terminator7},
-    [2 + NUM_PAINTING_CAPTIONS * CONTEST_CATEGORY_COOL]   = {OtherText_MarvelousGreat, OtherText_Terminator8},
-    [0 + NUM_PAINTING_CAPTIONS * CONTEST_CATEGORY_BEAUTY] = {OtherText_CenturyLastVenus, OtherText_Terminator9},
-    [1 + NUM_PAINTING_CAPTIONS * CONTEST_CATEGORY_BEAUTY] = {OtherText_Terminator10, OtherText_DazzlingSmile},
-    [2 + NUM_PAINTING_CAPTIONS * CONTEST_CATEGORY_BEAUTY] = {OtherText_PokeCenterIdol, OtherText_Terminator11},
-    [0 + NUM_PAINTING_CAPTIONS * CONTEST_CATEGORY_CUTE]   = {OtherText_LovelyAndSweet, OtherText_Terminator12},
-    [1 + NUM_PAINTING_CAPTIONS * CONTEST_CATEGORY_CUTE]   = {OtherText_ThePretty, OtherText_WinningPortrait},
-    [2 + NUM_PAINTING_CAPTIONS * CONTEST_CATEGORY_CUTE]   = {OtherText_GiveUsWink, OtherText_Terminator13},
-    [0 + NUM_PAINTING_CAPTIONS * CONTEST_CATEGORY_SMART]  = {OtherText_SmartnessMaestro, OtherText_Terminator15},
-    [1 + NUM_PAINTING_CAPTIONS * CONTEST_CATEGORY_SMART]  = {OtherText_ChosenPokeAmong, OtherText_Terminator15},
-    [2 + NUM_PAINTING_CAPTIONS * CONTEST_CATEGORY_SMART]  = {OtherText_TheExcellent, OtherText_ItsMomentOfElegance},
-    [0 + NUM_PAINTING_CAPTIONS * CONTEST_CATEGORY_TOUGH]  = {OtherText_PowerfullyMuscular, OtherText_Terminator16},
-    [1 + NUM_PAINTING_CAPTIONS * CONTEST_CATEGORY_TOUGH]  = {OtherText_StrongErEst, OtherText_Terminator17},
-    [2 + NUM_PAINTING_CAPTIONS * CONTEST_CATEGORY_TOUGH]  = {OtherText_MightyTough, OtherText_Exclamation},
+    [0 + NUM_PAINTING_CAPTIONS * CONTEST_CATEGORY_COOL]   = {gContestPaintingCool1Prefix, gContestPaintingCool1Suffix},
+    [1 + NUM_PAINTING_CAPTIONS * CONTEST_CATEGORY_COOL]   = {gContestPaintingCool2Prefix, gContestPaintingCool2Suffix},
+    [2 + NUM_PAINTING_CAPTIONS * CONTEST_CATEGORY_COOL]   = {gContestPaintingCool3Prefix, gContestPaintingCool3Suffix},
+    [0 + NUM_PAINTING_CAPTIONS * CONTEST_CATEGORY_BEAUTY] = {gContestPaintingBeauty1Prefix, gContestPaintingBeauty1Suffix},
+    [1 + NUM_PAINTING_CAPTIONS * CONTEST_CATEGORY_BEAUTY] = {gContestPaintingBeauty2Prefix, gContestPaintingBeauty2Suffix},
+    [2 + NUM_PAINTING_CAPTIONS * CONTEST_CATEGORY_BEAUTY] = {gContestPaintingBeauty3Prefix, gContestPaintingBeauty3Suffix},
+    [0 + NUM_PAINTING_CAPTIONS * CONTEST_CATEGORY_CUTE]   = {gContestPaintingCute1Prefix, gContestPaintingCute1Suffix},
+    [1 + NUM_PAINTING_CAPTIONS * CONTEST_CATEGORY_CUTE]   = {gContestPaintingCute2Prefix, gContestPaintingCute2Suffix},
+    [2 + NUM_PAINTING_CAPTIONS * CONTEST_CATEGORY_CUTE]   = {gContestPaintingCute3Prefix, gContestPaintingCute3Suffix},
+    [0 + NUM_PAINTING_CAPTIONS * CONTEST_CATEGORY_SMART]  = {gContestPaintingSmart1Prefix, gContestPaintingSmartSharedSuffix},
+    [1 + NUM_PAINTING_CAPTIONS * CONTEST_CATEGORY_SMART]  = {gContestPaintingSmart2Prefix, gContestPaintingSmartSharedSuffix},
+    [2 + NUM_PAINTING_CAPTIONS * CONTEST_CATEGORY_SMART]  = {gContestPaintingSmart3Prefix, gContestPaintingSmart3Suffix},
+    [0 + NUM_PAINTING_CAPTIONS * CONTEST_CATEGORY_TOUGH]  = {gContestPaintingTough1Prefix, gContestPaintingTough1Suffix},
+    [1 + NUM_PAINTING_CAPTIONS * CONTEST_CATEGORY_TOUGH]  = {gContestPaintingTough2Prefix, gContestPaintingTough2Suffix},
+    [2 + NUM_PAINTING_CAPTIONS * CONTEST_CATEGORY_TOUGH]  = {gContestPaintingTough3Prefix, gContestPaintingTough3Suffix},
 };
 
 static const struct OamData sContestPaintingMonOamData =
@@ -217,7 +217,7 @@ static void PrintContestPaintingCaption(u8 contestType, bool8 isForArtist)
     if (contestType < MUSEUM_CONTEST_WINNERS_START)
     {
         ptr = StringCopy(ptr, sContestCategoryNames[category]);
-        ptr = StringCopy(ptr, gContestText_ContestWinner);
+        ptr = StringCopy(ptr, gContestPaintingWinnerTitle);
 #if ENGLISH
         ptr = StringCopy(ptr, gContestPaintingWinner->trainerName);
 #elif GERMAN
@@ -229,7 +229,7 @@ static void PrintContestPaintingCaption(u8 contestType, bool8 isForArtist)
         ptr[1] = EXT_CTRL_CODE_ENG;
         ptr += 2;
 
-        ptr = StringCopy(ptr, gOtherText_Unknown1);
+        ptr = StringCopy(ptr, gContestPaintingTrainerSeparator);
 #if ENGLISH
         ptr = StringCopy_Nickname(ptr, gContestPaintingWinner->monName);
 #elif GERMAN
