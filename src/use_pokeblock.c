@@ -203,7 +203,7 @@ static void VBlankCB_UsePokeblockMenu(void)
     LoadOam();
     ProcessSpriteCopyRequests();
     TransferPlttBuffer();
-    sub_80F5CDC(6);
+    ConditionGraph_DrawAtYOffset(6);
     ScanlineEffect_InitHBlankDmaTransfer();
 }
 
@@ -258,21 +258,21 @@ static void LoadUsePokeblockMenu(void)
             sInfo->mainState++;
             break;
         case 7:
-            sub_80F2688();
+            InitPokenavMenuHeaderGfx();
             sInfo->mainState++;
             // fallthrough
         case 8:
-            if (!sub_80F26BC())
+            if (!LoadPokenavMenuHeaderGfxStep())
             {
                 sInfo->mainState++;
             }
             break;
         case 9:
-            sub_80F2C80(POKENAV_GFX_CONDITION_MENU);
+            BeginPokenavLeftHeaderLoad(POKENAV_GFX_CONDITION_MENU);
             sInfo->mainState++;
             // fallthrough
         case 10:
-            if (!sub_80F2CBC(POKENAV_GFX_CONDITION_MENU))
+            if (!LoadPokenavLeftHeaderStep(POKENAV_GFX_CONDITION_MENU))
             {
                 sInfo->mainState++;
             }
@@ -281,9 +281,9 @@ static void LoadUsePokeblockMenu(void)
             gKeyRepeatStartDelay = 20;
             gPokenavState->playerPartyCount = CalculatePlayerPartyCount();
             gPokenavState->needsDraw = 0;
-            gPokenavState->unk8768 = NULL;
+            gPokenavState->portraitSprite = NULL;
             InitPartyConditionListParameters();
-            gPokenavState->unkD160 = 0;
+            gPokenavState->setupStep = 0;
             sInfo->mainState++;
             break;
         case 12:
@@ -295,8 +295,8 @@ static void LoadUsePokeblockMenu(void)
             }
             break;
         case 13:
-            sub_80F2E18(0);
-            gPokenavState->unk8768->y2 = 0xffd8;
+            CreateOrUpdatePokenavPortraitSprite(0);
+            gPokenavState->portraitSprite->y2 = 0xffd8;
             sInfo->mainState++;
             break;
         case 14:
@@ -317,7 +317,7 @@ static void LoadUsePokeblockMenu(void)
             sInfo->mainState++;
             break;
         case 17:
-            sub_80F567C(gPokenavState->conditions[0], gPokenavState->savedPositions[0]);
+            CalcPokeblockConditionGraphPositions(gPokenavState->conditions[0], gPokenavState->savedPositions[0]);
             ConditionGraph_InitResetScanline();
             sInfo->mainState++;
             break;
@@ -332,7 +332,7 @@ static void LoadUsePokeblockMenu(void)
             sInfo->mainState++;
             break;
         case 20:
-            sub_80F1934();
+            PrintPokeblockMonNature();
             sInfo->mainState++;
             break;
         case 21:
@@ -418,7 +418,7 @@ static void UsePokeblockMenu(void)
             else if (JOY_NEW(A_BUTTON))
             {
                 PlaySE(SE_SELECT);
-                if (gPokenavState->currIndex == gPokenavState->unk87DA - 1)
+                if (gPokenavState->currIndex == gPokenavState->conditionListCount - 1)
                 {
                     sInfo->mainState = STATE_CLOSE;
                 }
@@ -429,7 +429,7 @@ static void UsePokeblockMenu(void)
             }
             break;
         case STATE_UPDATE_SELECTION:
-            if (!gpu_sync_bg_show())
+            if (!UpdateConditionGraphMonScroll())
             {
                 sInfo->mainState++;
             }
@@ -437,7 +437,7 @@ static void UsePokeblockMenu(void)
         case STATE_2:
             if (!Overworld_IsRecvQueueAtMax())
             {
-                sub_80F1934();
+                PrintPokeblockMonNature();
                 CreateConditionSparkleSprites();
                 sInfo->mainState = STATE_HANDLE_INPUT;
             }
@@ -518,7 +518,7 @@ static void ShowUsePokeblockMenuForResults(void)
             }
             break;
         case 1:
-            if (!gpu_sync_bg_show())
+            if (!UpdateConditionGraphMonScroll())
             {
                 sInfo->mainState++;
             }
@@ -526,7 +526,7 @@ static void ShowUsePokeblockMenuForResults(void)
         case 2:
             if (!Overworld_IsRecvQueueAtMax())
             {
-                sub_80F1934();
+                PrintPokeblockMonNature();
                 sInfo->mainState = 0;
             }
             break;
@@ -571,13 +571,13 @@ static void ShowPokeblockResults(void)
             break;
         case 2:
             CalculateConditionEnhancements();
-            sub_80F567C(sInfo->conditionsAfterBlock, gPokenavState->savedPositions[CONDITION_GRAPH_LOAD_MAX - 1]);
-            sub_80F5550(gPokenavState->savedPositions[gPokenavState->loadId], gPokenavState->savedPositions[CONDITION_GRAPH_LOAD_MAX - 1]);
+            CalcPokeblockConditionGraphPositions(sInfo->conditionsAfterBlock, gPokenavState->savedPositions[CONDITION_GRAPH_LOAD_MAX - 1]);
+            StartPokeblockConditionGraphReset(gPokenavState->savedPositions[gPokenavState->loadId], gPokenavState->savedPositions[CONDITION_GRAPH_LOAD_MAX - 1]);
             LoadAndCreateUpDownSprites();
             sInfo->mainState++;
             break;
         case 3:
-            if (!sub_80F555C())
+            if (!UpdatePokeblockConditionGraphReset())
             {
                 CalculateNumAdditionalSparkles(GetPartyIdFromSelectionId(gPokenavState->currIndex));
                 CreateConditionSparkleSprites();
@@ -617,7 +617,7 @@ static void CloseUsePokeblockMenu(void)
             }
             break;
         case 2:
-            sub_80F5BDC();
+            StopConditionGraphScanlineEffect();
             sInfo->mainState++;
             break;
         case 3:
