@@ -255,7 +255,7 @@ SYMBOL(gSavedTaskFuncForLinkRecvQueueSpace, 4)
 . = ALIGN(16);
 
 // item_menu.c
-gFieldItemUseCallback = .;
+gItemUseOnFieldCB = .;
 . += 0x10;
 gBagPocketScrollStates = .;
 . += 0x14;

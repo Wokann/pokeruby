@@ -9,7 +9,6 @@
 #include "string_util.h"
 #include "strings.h"
 
-extern u8 gCurSelectedItemSlotIndex;
 extern struct BagPocket gBagPockets[POCKETS_COUNT];
 
 #if ENGLISH

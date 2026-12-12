@@ -41,7 +41,6 @@
 #include "constants/map_types.h"
 #include "constants/species.h"
 #include "constants/vars.h"
-extern void (*gFieldItemUseCallback)(u8);
 
 static void SetUpItemUseCallback(u8);
 static void SetUpItemUseOnFieldCallback(u8);
@@ -141,7 +140,7 @@ static void SetUpItemUseOnFieldCallback(u8 taskId)
     }
     else
     {
-        gFieldItemUseCallback(taskId);
+        gItemUseOnFieldCB(taskId);
     }
 }
 
@@ -219,7 +218,7 @@ void ItemUseOutOfBattle_Bike(u8 taskId)
     {
         if (Overworld_IsBikingAllowed() == TRUE && IsBikingDisallowedByPlayer() == FALSE)
         {
-            gFieldItemUseCallback = (void *)ItemUseOnFieldCB_Bike;
+            gItemUseOnFieldCB = ItemUseOnFieldCB_Bike;
             SetUpItemUseOnFieldCallback(taskId);
         }
         else
@@ -273,7 +272,7 @@ void ItemUseOutOfBattle_Rod(u8 taskId)
 {
     if (CanFish() == TRUE)
     {
-        gFieldItemUseCallback = (void *)ItemUseOnFieldCB_Rod;
+        gItemUseOnFieldCB = ItemUseOnFieldCB_Rod;
         SetUpItemUseOnFieldCallback(taskId);
     }
     else
@@ -289,7 +288,7 @@ static void ItemUseOnFieldCB_Rod(u8 taskId)
 void ItemUseOutOfBattle_Itemfinder(u8 taskId)
 {
     IncrementGameStat(GAME_STAT_USED_ITEMFINDER);
-    gFieldItemUseCallback = (void *)ItemUseOnFieldCB_Itemfinder;
+    gItemUseOnFieldCB = ItemUseOnFieldCB_Itemfinder;
     SetUpItemUseOnFieldCallback(taskId);
 }
 
@@ -681,7 +680,7 @@ void ItemUseOutOfBattle_Berry(u8 taskId)
 {
     if (IsPlayerFacingEmptyBerryTreePatch() == TRUE)
     {
-        gFieldItemUseCallback = ItemUseOnFieldCB_Berry;
+        gItemUseOnFieldCB = ItemUseOnFieldCB_Berry;
         gFieldCallback = ExecuteItemUseFromBlackPalette;
         gTasks[taskId].tBagExitCallbackHi = (u32)CB2_ReturnToField >> 16;
         gTasks[taskId].tBagExitCallbackLo = (u32)CB2_ReturnToField;
@@ -709,7 +708,7 @@ void ItemUseOutOfBattle_WailmerPail(u8 taskId)
 {
     if (TryToWaterBerryTree() == TRUE)
     {
-        gFieldItemUseCallback = ItemUseOnFieldCB_WailmerPailBerry;
+        gItemUseOnFieldCB = ItemUseOnFieldCB_WailmerPailBerry;
         SetUpItemUseOnFieldCallback(taskId);
     }
     else
@@ -899,7 +898,7 @@ void ItemUseOutOfBattle_EscapeRope(u8 taskId)
 {
     if (CanUseDigOrEscapeRopeOnCurMap() == TRUE)
     {
-        gFieldItemUseCallback = ItemUseOnFieldCB_EscapeRope;
+        gItemUseOnFieldCB = ItemUseOnFieldCB_EscapeRope;
         SetUpItemUseOnFieldCallback(taskId);
     }
     else
