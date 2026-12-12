@@ -1775,12 +1775,12 @@ static void PremierBallOpenParticleAnimation_Step1(struct Sprite *sprite)
 static void DestroyBallOpenAnimationParticle(struct Sprite *sprite)
 {
     int j;
-    int temp;
+    int isLastParticle;
 
     if (!gMain.inBattle)
     {
-        temp = sprite->data[7]; // temp var needed to match
-        if (temp == 1)
+        isLastParticle = sprite->data[7]; // temp var needed to match
+        if (isLastParticle == 1)
             DestroySpriteAndFreeResources(sprite);
         else
             DestroySprite(sprite);
