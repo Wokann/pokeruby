@@ -90,15 +90,15 @@ enum
 #if ENGLISH
 #define NUM_MON_SLIDES 68
 #define LAST_PAGE (PAGE_TEXT_EDITOR)
-#define UNK_DEFINE_45 (0x45)
-#define UNK_DEFINE_82 (0x82)
-#define UNK_DEF_1F3 (499)
+#define FOREST_RIVAL_ARRIVAL_SINE_INDEX (0x45)
+#define CREDITS_PAGE_HOLD_FRAMES (0x82)
+#define FOREST_RIVAL_PULL_AHEAD_DELAY (499)
 #elif GERMAN
 #define NUM_MON_SLIDES 65
 #define LAST_PAGE (PAGE_NOE_TESTING)
-#define UNK_DEFINE_45 (8)
-#define UNK_DEFINE_82 (0x8D)
-#define UNK_DEF_1F3 (554)
+#define FOREST_RIVAL_ARRIVAL_SINE_INDEX (8)
+#define CREDITS_PAGE_HOLD_FRAMES (0x8D)
+#define FOREST_RIVAL_PULL_AHEAD_DELAY (554)
 #endif
 
 #define COLOR_DARK_GREEN RGB(7, 11, 6)
@@ -207,7 +207,7 @@ extern void *gHallOfFameGfxBufferPtrs[];
 
 // data/credits
 static const u16 sCredits_Pal[] = INCBIN_U16("graphics/credits/credits.gbapal");
-const u8 gUnknown_0840B7FC[] = INCBIN_U8("graphics/credits/ampersand.4bpp");
+const u8 gCreditsAmpersand_Gfx[] = INCBIN_U8("graphics/credits/ampersand.4bpp");
 
 static void SpriteCB_CreditsMonBg(struct Sprite *sprite);
 
@@ -507,7 +507,7 @@ void CB2_StartCreditsSequence(void)
     InitMenuWindow(&gCreditsWindowTemplate);
     LoadPalette(&sCredits_Pal, BG_PLTT_ID(8), sizeof(sCredits_Pal));
 
-    CpuCopy16(&gUnknown_0840B7FC, (void *)(VRAM + 0xBEE0), sizeof(gUnknown_0840B7FC));
+    CpuCopy16(&gCreditsAmpersand_Gfx, (void *)(VRAM + 0xBEE0), sizeof(gCreditsAmpersand_Gfx));
 
     REG_BG0VOFS = 0xFFFC;
 
@@ -867,7 +867,7 @@ static void Task_UpdatePage(u8 taskId)
         REG_DISPCNT |= DISPCNT_BG0_ON;
         if (!gPaletteFade.active)
         {
-            gTasks[taskId].tDelay = UNK_DEFINE_82;
+            gTasks[taskId].tDelay = CREDITS_PAGE_HOLD_FRAMES;
             gTasks[taskId].tState++;
         }
         return;
@@ -971,7 +971,7 @@ static u8 CheckChangeScene(u8 page, u8 taskId)
 
 static void Task_ShowMons(u8 taskId)
 {
-    struct CreditsData *r6 = &sCreditsData;
+    struct CreditsData *creditsData = &sCreditsData;
     u8 spriteId;
 
     switch (gTasks[taskId].tState)
@@ -979,30 +979,30 @@ static void Task_ShowMons(u8 taskId)
     case 0:
         break;
     case 1:
-        if (r6->nextImgPos == POS_LEFT && gTasks[gTasks[taskId].tMainTaskId].tPrintedPage == FALSE)
+        if (creditsData->nextImgPos == POS_LEFT && gTasks[gTasks[taskId].tMainTaskId].tPrintedPage == FALSE)
             break;
         gTasks[gTasks[taskId].tMainTaskId].tPrintedPage = FALSE;
         gTasks[taskId].tState++;
         break;
     case 2:
-        if (r6->imgCounter == NUM_MON_SLIDES || gTasks[gTasks[taskId].tMainTaskId].func != Task_CreditsMain)
+        if (creditsData->imgCounter == NUM_MON_SLIDES || gTasks[gTasks[taskId].tMainTaskId].func != Task_CreditsMain)
             break;
-        spriteId = CreateCreditsMonSprite(r6->monToShow[r6->currShownMon], sMonSpritePos[r6->nextImgPos][0], sMonSpritePos[r6->nextImgPos][1], r6->nextImgPos);
-        if (r6->currShownMon < r6->numMonToShow - 1)
+        spriteId = CreateCreditsMonSprite(creditsData->monToShow[creditsData->currShownMon], sMonSpritePos[creditsData->nextImgPos][0], sMonSpritePos[creditsData->nextImgPos][1], creditsData->nextImgPos);
+        if (creditsData->currShownMon < creditsData->numMonToShow - 1)
         {
-            r6->currShownMon++;
+            creditsData->currShownMon++;
             gSprites[spriteId].data[3] = 50;
         }
         else
         {
-            r6->currShownMon = 0;
+            creditsData->currShownMon = 0;
             gSprites[spriteId].data[3] = 512;
         }
-        r6->imgCounter++;
-        if (r6->nextImgPos == POS_RIGHT)
-            r6->nextImgPos = POS_LEFT;
+        creditsData->imgCounter++;
+        if (creditsData->nextImgPos == POS_RIGHT)
+            creditsData->nextImgPos = POS_LEFT;
         else
-            r6->nextImgPos++;
+            creditsData->nextImgPos++;
         gTasks[taskId].tDelay = 50;
         gTasks[taskId].tState++;
         break;
@@ -1150,7 +1150,7 @@ static void Task_CycleSceneryPalette(u8 taskId)
         if (gTasks[taskId].tTimer != TIMER_STOP)
         {
 
-            if (gTasks[taskId].tTimer == UNK_DEF_1F3)
+            if (gTasks[taskId].tTimer == FOREST_RIVAL_PULL_AHEAD_DELAY)
             {
                 gTasks[gTasks[gTasks[taskId].tMainTaskId].tTaskId_BikeScene].tState = 10;
                 gTasks[taskId].tTimer = TIMER_STOP;
@@ -1242,7 +1242,7 @@ static void SetBikeScene(u8 scene, u8 taskId)
     gTasks[gTasks[taskId].tTaskId_BikeScene].tDelay = 0;
 
     if (scene == SCENE_FOREST_RIVAL_ARRIVE)
-        gTasks[gTasks[taskId].tTaskId_BikeScene].tSinIdx = UNK_DEFINE_45;
+        gTasks[gTasks[taskId].tTaskId_BikeScene].tSinIdx = FOREST_RIVAL_ARRIVAL_SINE_INDEX;
 }
 
 #undef tTimer
