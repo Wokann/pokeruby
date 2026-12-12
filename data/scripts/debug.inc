@@ -1,46 +1,46 @@
 .if DEBUG
 
-DebugScript_081C1CFE:: @ 81C1CFE
+DebugScript_SetGameClearFlags:: @ 81C1CFE
 	setflag FLAG_SYS_GAME_CLEAR
 	call EverGrandeCity_HallOfFame_EventScript_SetGameClearFlags
 	end
 
-DebugScript_081C1D07:: @ 81C1D07
+DebugScript_GiveCoinCaseIfMissing:: @ 81C1D07
 	checkitem ITEM_COIN_CASE, 1
-	goto_if_eq VAR_RESULT, TRUE, DebugScript_081C1D1D
+	goto_if_eq VAR_RESULT, TRUE, DebugScript_EndIfHasCoinCase
 	additem ITEM_COIN_CASE, 1
 	end
 
-DebugScript_081C1D1D:: @ 81C1D1D
+DebugScript_EndIfHasCoinCase:: @ 81C1D1D
 	end
 
-DebugScript_081C1D1E:: @ 81C1D1E
+DebugScript_FinishRoute103RivalEvent:: @ 81C1D1E
 	goto Route103_EventScript_RivalEnd
 
 DebugScript_081C1D23:: @ 81C1D23
 	end
 
-DebugScript_081C1D24:: @ 81C1D24
+DebugScript_OpenNewMauville:: @ 81C1D24
 	setvar VAR_NEW_MAUVILLE_STATE, 1
 	end
 
-DebugScript_081C1D2A:: @ 81C1D2A
+DebugScript_GiveSSTicketAndSetGameClearFlags:: @ 81C1D2A
 	additem ITEM_SS_TICKET, 1
-	goto DebugScript_081C1CFE
+	goto DebugScript_SetGameClearFlags
 
 DebugScript_081C1D34:: @ 81C1D34
 	end
 
-DebugScript_081C1D35:: @ 81C1D35
+DebugScript_GiveKyogreEgg:: @ 81C1D35
 	getpartysize
-	goto_if_eq VAR_RESULT, PARTY_SIZE, DebugScript_081C1D45
+	goto_if_eq VAR_RESULT, PARTY_SIZE, DebugScript_EndKyogreEggWhenPartyFull
 	giveegg SPECIES_KYOGRE
 	end
 
-DebugScript_081C1D45:: @ 81C1D45
+DebugScript_EndKyogreEggWhenPartyFull:: @ 81C1D45
 	end
 
-DebugScript_081C1D46:: @ 81C1D46
+DebugScript_FillBag:: @ 81C1D46
 	additem ITEM_POTION, MAX_BAG_ITEM_CAPACITY
 	additem ITEM_ANTIDOTE, MAX_BAG_ITEM_CAPACITY
 	additem ITEM_BURN_HEAL, MAX_BAG_ITEM_CAPACITY
@@ -292,7 +292,7 @@ DebugScript_081C1D46:: @ 81C1D46
 	additem ITEM_ENIGMA_BERRY, MAX_BERRY_CAPACITY
 	end
 
-DebugScript_081C221F:: @ 81C221F
+DebugScript_FillDecorationStorage:: @ 81C221F
 	adddecoration DECOR_SMALL_DESK
 	adddecoration DECOR_SMALL_DESK
 	adddecoration DECOR_SMALL_DESK
@@ -445,79 +445,79 @@ DebugScript_081C221F:: @ 81C221F
 	adddecoration DECOR_KISS_CUSHION
 	end
 
-DebugScript_081C23E2:: @ 81C23E2
+DebugScript_AddMaxCoins:: @ 81C23E2
 	addcoins MAX_COINS
 	end
 
-DebugScript_081C23E6:: @ 81C23E6
+DebugScript_OpenSootopolisGym:: @ 81C23E6
 	setflag FLAG_LEGEND_ESCAPED_SEAFLOOR_CAVERN
 	setflag FLAG_LEGENDARY_BATTLE_COMPLETED
 	warp MAP_SOOTOPOLIS_CITY, WARP_ID_NONE, 31, 33
 	waitstate
 	end
 
-DebugScript_081C23F6:: @ 81C23F6
+DebugScript_ClearMoney:: @ 81C23F6
 	removemoney 999999, FALSE
 	end
 
-DebugScript_081C23FD:: @ 81C23FD
+DebugScript_FillPartyWithBarboach:: @ 81C23FD
 	getpartysize
-	goto_if_eq VAR_RESULT, 1, DebugScript_081C2436
-	goto_if_eq VAR_RESULT, 2, DebugScript_081C2445
-	goto_if_eq VAR_RESULT, 3, DebugScript_081C2454
-	goto_if_eq VAR_RESULT, 4, DebugScript_081C2463
-	goto_if_eq VAR_RESULT, 5, DebugScript_081C2472
+	goto_if_eq VAR_RESULT, 1, DebugScript_GiveFiveBarboach
+	goto_if_eq VAR_RESULT, 2, DebugScript_GiveFourBarboach
+	goto_if_eq VAR_RESULT, 3, DebugScript_GiveThreeBarboach
+	goto_if_eq VAR_RESULT, 4, DebugScript_GiveTwoBarboach
+	goto_if_eq VAR_RESULT, 5, DebugScript_GiveOneBarboach
 	end
 
-DebugScript_081C2436:: @ 81C2436
+DebugScript_GiveFiveBarboach:: @ 81C2436
 	givemon SPECIES_BARBOACH, 99, ITEM_NONE
-DebugScript_081C2445:
+DebugScript_GiveFourBarboach:
 	givemon SPECIES_BARBOACH, 99, ITEM_NONE
-DebugScript_081C2454:
+DebugScript_GiveThreeBarboach:
 	givemon SPECIES_BARBOACH, 99, ITEM_NONE
-DebugScript_081C2463:
+DebugScript_GiveTwoBarboach:
 	givemon SPECIES_BARBOACH, 99, ITEM_NONE
-DebugScript_081C2472:
+DebugScript_GiveOneBarboach:
 	givemon SPECIES_BARBOACH, 99, ITEM_NONE
 	end
 
-DebugScript_081C2482:: @ 81C2482
+DebugScript_FillPartyWithShroomish:: @ 81C2482
 	getpartysize
-	goto_if_eq VAR_RESULT, 1, DebugScript_081C24BB
-	goto_if_eq VAR_RESULT, 2, DebugScript_081C24CA
-	goto_if_eq VAR_RESULT, 3, DebugScript_081C24D9
-	goto_if_eq VAR_RESULT, 4, DebugScript_081C24E8
-	goto_if_eq VAR_RESULT, 5, DebugScript_081C24F7
+	goto_if_eq VAR_RESULT, 1, DebugScript_GiveFiveShroomish
+	goto_if_eq VAR_RESULT, 2, DebugScript_GiveFourShroomish
+	goto_if_eq VAR_RESULT, 3, DebugScript_GiveThreeShroomish
+	goto_if_eq VAR_RESULT, 4, DebugScript_GiveTwoShroomish
+	goto_if_eq VAR_RESULT, 5, DebugScript_GiveOneShroomish
 	end
 
-DebugScript_081C24BB:: @ 81C24BB
+DebugScript_GiveFiveShroomish:: @ 81C24BB
 	givemon SPECIES_SHROOMISH, 99, ITEM_NONE
-DebugScript_081C24CA:
+DebugScript_GiveFourShroomish:
 	givemon SPECIES_SHROOMISH, 99, ITEM_NONE
-DebugScript_081C24D9:
+DebugScript_GiveThreeShroomish:
 	givemon SPECIES_SHROOMISH, 99, ITEM_NONE
-DebugScript_081C24E8:
+DebugScript_GiveTwoShroomish:
 	givemon SPECIES_SHROOMISH, 99, ITEM_NONE
-DebugScript_081C24F7:
+DebugScript_GiveOneShroomish:
 	givemon SPECIES_SHROOMISH, 99, ITEM_NONE
 	end
 
-DebugScript_081C2507:: @ 81C2507
+DebugScript_GiveBarboachEgg:: @ 81C2507
 	getpartysize
-	goto_if_eq VAR_RESULT, PARTY_SIZE, DebugScript_081C2517
+	goto_if_eq VAR_RESULT, PARTY_SIZE, DebugScript_EndBarboachEggWhenPartyFull
 	giveegg SPECIES_BARBOACH
 	end
 
-DebugScript_081C2517:: @ 81C2517
+DebugScript_EndBarboachEggWhenPartyFull:: @ 81C2517
 	end
 
-DebugScript_081C2518:: @ 81C2518
+DebugScript_GiveShroomishEgg:: @ 81C2518
 	getpartysize
-	goto_if_eq VAR_RESULT, PARTY_SIZE, DebugScript_081C2528
+	goto_if_eq VAR_RESULT, PARTY_SIZE, DebugScript_EndShroomishEggWhenPartyFull
 	giveegg SPECIES_SHROOMISH
 	end
 
-DebugScript_081C2528:: @ 81C2528
+DebugScript_EndShroomishEggWhenPartyFull:: @ 81C2528
 	end
 
 .endif
