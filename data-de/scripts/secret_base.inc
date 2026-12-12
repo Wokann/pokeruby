@@ -10,7 +10,7 @@ SecretBase_Text_TreeUseSecretPower: @ 81A197B
 SecretBase_Text_VineDroppedDown: @ 81A19C4
 	.string "Ein dicker Ast fällt herunter!$"
 
-UnknownString_81A19DF: @ 81A19DF
+SecretBase_Text_MakeBaseHere1: @ 81A19DF
 	.string "Möchtest du hier deine GEHEIMBASIS\n"
 	.string "einrichten?$"
 
@@ -26,7 +26,7 @@ SecretBase_Text_ClumpUseSecretPower: @ 81A1A4B
 SecretBase_Text_DiscoveredSmallEntrance: @ 81A1AA9
 	.string "Ein kleiner Eingang wird sichtbar.$"
 
-UnknownString_81A1AC6: @ 81A1AC6
+SecretBase_Text_MakeBaseHere2: @ 81A1AC6
 	.string "Möchtest du hier deine GEHEIMBASIS\n"
 	.string "einrichten?$"
 
@@ -646,7 +646,7 @@ SecretBase_Text_DataUnregistered: @ 81A3A3A
 	.string "Daten wurden aus der Registrierung\n"
 	.string "genommen.$"
 
-UnknownString_81A3A56: @ 81A3A56
+SecretBase_Text_ThereAreNoDecorations: @ 81A3A56
 	.string "Es sind keine Dekorationen vorhanden.$"
 
 SecretBase_Text_BootUpPC: @ 81A3A72
