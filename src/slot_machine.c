@@ -6800,17 +6800,17 @@ static const struct SpriteSheet sReelBackgroundSpriteSheet = {
 static const u8 *const sReelBackground_Tilemap = gSlotMachineReelBackground_Tilemap;
 
 #ifdef SAPPHIRE
-static const u16 UnknownPalette_83EDCE8[] = INCBIN_U16("graphics/unknown/sapphire_83EDD40.gbapal");
+static const u16 sLitMatchLines_Pal[] = INCBIN_U16("graphics/slot_machine/lit_match_lines_sapphire.gbapal");
 #elif defined(RUBY)
-static const u16 UnknownPalette_83EDCE8[] = INCBIN_U16("graphics/unknown/ruby_83EDCE8.gbapal");
+static const u16 sLitMatchLines_Pal[] = INCBIN_U16("graphics/slot_machine/lit_match_lines_ruby.gbapal");
 #endif // RS
 
 static const u16 *const sLitMatchLinePalTable[NUM_MATCH_LINES] = {
-    [MATCH_MIDDLE_ROW] = UnknownPalette_83EDCE8 + 10,
-    [MATCH_TOP_ROW] = UnknownPalette_83EDCE8 + 11,
-    [MATCH_BOTTOM_ROW] = UnknownPalette_83EDCE8 + 12,
-    [MATCH_NWSE_DIAG] = UnknownPalette_83EDCE8 + 13,
-    [MATCH_NESW_DIAG] = UnknownPalette_83EDCE8 + 14,
+    [MATCH_MIDDLE_ROW] = sLitMatchLines_Pal + 10,
+    [MATCH_TOP_ROW] = sLitMatchLines_Pal + 11,
+    [MATCH_BOTTOM_ROW] = sLitMatchLines_Pal + 12,
+    [MATCH_NWSE_DIAG] = sLitMatchLines_Pal + 13,
+    [MATCH_NESW_DIAG] = sLitMatchLines_Pal + 14,
 };
 
 static const u16 *const sDarkMatchLinePalTable[NUM_MATCH_LINES] =
