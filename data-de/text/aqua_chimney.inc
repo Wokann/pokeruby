@@ -98,7 +98,7 @@ MtChimney_Text_HoseThemDown:: @ 81B34C6
 	.string "Yeah!\n"
 	.string "Jeder wird nass!$"
 
-MtChimney_Text_1B34DC:: @ 81B34DC
+MtChimney_Text_KeepExpandingTheSea:: @ 81B34DC
 	.string "Wir werden die Meere vergrößern.$"
 
 MtChimney_Text_BushaaSapphire:: @ 81B3503
