@@ -264,8 +264,6 @@ extern const u8 gText_MonsXGotTheCrowdGoing[];
 extern const u8 gText_MonCantAppealNextTurn[];
 extern const u8 gText_CrowdContinuesToWatchMon[];
 extern const u8 gText_MonsMoveIsIgnored[];
-extern const u8 *const gContestCategoryStrings[];
-extern const u8 *const sInvalidContestMoveNames[];
 extern const u8 gText_ContestComboMoveColor[];
 extern const u8 gText_ContestRepeatedMoveColor[];
 
@@ -2261,7 +2259,7 @@ static void Task_DoAppeals(u8 taskId)
             }
             else
             {
-                StringCopy(gStringVar3, gContestCategoryStrings[gContestMoves[eContestantStatus[contestant].currMove].contestCategory]);
+                StringCopy(gStringVar3, sContestConditions[gContestMoves[eContestantStatus[contestant].currMove].contestCategory]);
             }
             if (r4 > 0)
             {
