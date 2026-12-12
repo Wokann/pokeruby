@@ -20,8 +20,8 @@ static void AnimFallingFeather(struct Sprite *sprite);
 static void AnimFlyBallAttack_Step(struct Sprite *sprite);
 static void AnimFallingFeather_Step(struct Sprite *sprite);
 static void AnimUnusedBubbleThrow(struct Sprite *sprite);
-static void sub_80DAD84(struct Sprite *sprite);
-static void sub_80DAF0C(struct Sprite *sprite);
+static void AnimUnusedFallingFeatherBurst(struct Sprite *sprite);
+static void AnimUnusedFallingFeatherBurst_Step(struct Sprite *sprite);
 static void AnimWhirlwindLine(struct Sprite *sprite);
 static void AnimWhirlwindLine_Step(struct Sprite *sprite);
 static void AnimBounceBallShrink(struct Sprite *sprite);
@@ -181,7 +181,7 @@ const struct SpriteTemplate gFallingFeatherSpriteTemplate =
     .callback = AnimFallingFeather,
 };
 
-const u16 gUnknownPalette_83DA4B0[] = INCBIN_U16("graphics/unknown/unknown_3DA4B0.gbapal");
+static const u16 sUnusedFlyingPalette[] = INCBIN_U16("graphics/battle_anims/unused/flying.gbapal");
 
 // Unused
 static const struct SpriteTemplate sUnusedBubbleThrowSpriteTemplate =
@@ -195,7 +195,8 @@ static const struct SpriteTemplate sUnusedBubbleThrowSpriteTemplate =
     .callback = AnimUnusedBubbleThrow,
 };
 
-const struct SpriteTemplate gSpriteTemplate_83DA4E8 =
+// Unused
+static const struct SpriteTemplate sUnusedFallingFeatherBurstSpriteTemplate =
 {
     .tileTag = ANIM_TAG_WHITE_FEATHER,
     .paletteTag = ANIM_TAG_WHITE_FEATHER,
@@ -203,7 +204,7 @@ const struct SpriteTemplate gSpriteTemplate_83DA4E8 =
     .anims = sAnims_FallingFeather,
     .images = NULL,
     .affineAnims = gDummySpriteAffineAnimTable,
-    .callback = sub_80DAD84,
+    .callback = AnimUnusedFallingFeatherBurst,
 };
 
 static const union AnimCmd sAnim_WhirlwindLines[] =
@@ -835,7 +836,7 @@ static void AnimUnusedBubbleThrow(struct Sprite *sprite)
     sprite->callback = TranslateAnimSpriteToTargetMonLocation;
 }
 
-static void sub_80DAD84(struct Sprite * sprite)
+static void AnimUnusedFallingFeatherBurst(struct Sprite *sprite)
 {
     u32 matrixNum;
     s16 rand;
@@ -847,20 +848,18 @@ static void sub_80DAD84(struct Sprite * sprite)
 
     if (gMain.inBattle)
     {
-        if (gBattlerPositions[gBattleAnimTarget] & 1)
+        if (GET_BATTLER_SIDE2(gBattleAnimTarget) != B_SIDE_PLAYER)
         {
-            sprite->data[7] = GetBattlerSpriteCoord(gBattleAnimTarget, 1) + gBattleAnimArgs[3];
+            sprite->data[7] = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_Y) + gBattleAnimArgs[3];
         }
         else
         {
-            // 080dade0
-            sprite->data[7] = GetBattlerSpriteCoord(gBattleAnimTarget, 1) + 40;
+            sprite->data[7] = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_Y) + 40;
         }
 
         if (gBattleAnimArgs[4])
         {
             sprite->oam.priority = GetBattlerSpriteBGPriority(gBattleAnimTarget) + 1;
-            // 080dae24
         }
         else
         {
@@ -869,7 +868,7 @@ static void sub_80DAD84(struct Sprite * sprite)
     }
     else
     {
-        sprite->data[7] = GetBattlerSpriteCoord(gBattleAnimTarget, 1) + gBattleAnimArgs[3];
+        sprite->data[7] = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_Y) + gBattleAnimArgs[3];
     }
 
     sprite->data[4] = gSineTable[sprite->data[1] & 0xff];
@@ -892,20 +891,19 @@ static void sub_80DAD84(struct Sprite * sprite)
     gOamMatrices[matrixNum].b = sinVal;
     gOamMatrices[matrixNum].c = -sinVal;
 
-    sprite->animBeginning = 1;
-    sprite->animEnded = 0;
+    sprite->animBeginning = TRUE;
+    sprite->animEnded = FALSE;
 
     if (rand & 1)
     {
         sprite->animNum = 1;
-        sprite->hFlip = 1;
+        sprite->hFlip = TRUE;
     }
 
-    sprite->callback = sub_80DAF0C;
-
+    sprite->callback = AnimUnusedFallingFeatherBurst_Step;
 }
 
-static void sub_80DAF0C(struct Sprite *sprite)
+static void AnimUnusedFallingFeatherBurst_Step(struct Sprite *sprite)
 {
     u16 dataCpy[8];
     struct FeatherDanceData *data = (struct FeatherDanceData *)sprite->data;
