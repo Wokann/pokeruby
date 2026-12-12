@@ -26,7 +26,7 @@ size_t debug_sub_813C404(u8 * dest)
 {
     size_t size = gUnknown_Debug_845DAE1End - gUnknown_Debug_845DAE1;
     memcpy(dest, gUnknown_Debug_845DAE1, size);
-    debug_sub_812620C(dest, gUnknown_Debug_845DAE1);
+    TrySetMysteryEventScriptCRC(dest, gUnknown_Debug_845DAE1);
     return size;
 }
 
@@ -37,7 +37,7 @@ size_t debug_sub_813C430(u8 * dest)
 {
     size_t size = gUnknown_Debug_845E3E0End - gUnknown_Debug_845E3E0;
     memcpy(dest, gUnknown_Debug_845E3E0, size);
-    debug_sub_812620C(dest, gUnknown_Debug_845E3E0);
+    TrySetMysteryEventScriptCRC(dest, gUnknown_Debug_845E3E0);
     return size;
 }
 
@@ -48,7 +48,7 @@ size_t debug_sub_813C45C(u8 * dest)
 {
     size_t size = gUnknown_Debug_845E422End - gUnknown_Debug_845E422;
     memcpy(dest, gUnknown_Debug_845E422, size);
-    debug_sub_812620C(dest, gUnknown_Debug_845E422);
+    TrySetMysteryEventScriptCRC(dest, gUnknown_Debug_845E422);
     return size;
 }
 
@@ -59,7 +59,7 @@ size_t debug_sub_813C488(u8 * dest)
 {
     size_t size = gUnknown_Debug_845E402End - gUnknown_Debug_845E402;
     memcpy(dest, gUnknown_Debug_845E402, size);
-    debug_sub_812620C(dest, gUnknown_Debug_845E402);
+    TrySetMysteryEventScriptCRC(dest, gUnknown_Debug_845E402);
     return size;
 }
 
@@ -80,7 +80,7 @@ size_t debug_sub_813C4D4(u8 * dest)
 {
     size_t size = gUnknown_Debug_845E619End - gUnknown_Debug_845E619;
     memcpy(dest, gUnknown_Debug_845E619, size);
-    debug_sub_81261B4(dest, gUnknown_Debug_845E619);
+    TrySetMysteryEventScriptChecksum(dest, gUnknown_Debug_845E619);
     return size;
 }
 
@@ -91,7 +91,7 @@ size_t debug_sub_813C500(u8 * dest)
 {
     size_t size = gUnknown_Debug_845E712End - gUnknown_Debug_845E712;
     memcpy(dest, gUnknown_Debug_845E712, size);
-    debug_sub_812620C(dest, gUnknown_Debug_845E712);
+    TrySetMysteryEventScriptCRC(dest, gUnknown_Debug_845E712);
     return size;
 }
 
@@ -108,7 +108,7 @@ size_t debug_sub_813C52C(u8 * dest, u16 itemId)
     ptr += 3;
     ptr[0] = itemId;
     ptr[1] = itemId >> 8;
-    debug_sub_812620C(dest, gUnknown_Debug_845E797);
+    TrySetMysteryEventScriptCRC(dest, gUnknown_Debug_845E797);
     return size;
 }
 
@@ -157,7 +157,7 @@ size_t debug_sub_813C5B4(u8 * dest)
         berry[i] = saveBerry[i];
 
     ClearEnigmaBerries();
-    debug_sub_81261B4(dest, gUnknown_Debug_845DDB2);
+    TrySetMysteryEventScriptChecksum(dest, gUnknown_Debug_845DDB2);
     return size;
 }
 
@@ -253,7 +253,7 @@ size_t debug_sub_813C810(u8 * dest)
 
     memcpy(gUnknown_Debug_845E4CB - src + dest, &mail, sizeof(struct Mail));
 
-    debug_sub_812620C(dest, src);
+    TrySetMysteryEventScriptCRC(dest, src);
 
     return size;
 }
@@ -275,7 +275,7 @@ size_t debug_sub_813C888(u8 * dest)
 
     memcpy(gUnknown_Debug_845E4CB - src + dest, &mail, sizeof(struct Mail));
 
-    debug_sub_812620C(dest, src);
+    TrySetMysteryEventScriptCRC(dest, src);
 
     return size;
 }

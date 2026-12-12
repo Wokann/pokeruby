@@ -107,12 +107,12 @@ static u32 CalcByteArraySum(const u8 *data, u32 length)
     return sum;
 }
 
-static u32 GetWord(u8 *ptr)
+static u32 ReadMysteryEventScriptWord(u8 *ptr)
 {
     return ptr[0] | (ptr[1] << 8) | (ptr[2] << 16) | (ptr[3] << 24);
 }
 
-static void SetWord(u8 *ptr, u32 val)
+static void WriteMysteryEventScriptWord(u8 *ptr, u32 val)
 {
     ptr[0] = val;
     ptr[1] = val >> 8;
@@ -120,30 +120,30 @@ static void SetWord(u8 *ptr, u32 val)
     ptr[3] = val >> 24;
 }
 
-bool8 debug_sub_81261B4(u8 *a1, const u8 * _a2)
+bool8 TrySetMysteryEventScriptChecksum(u8 *script, const u8 * sourceScript)
 {
-    int a2 = (int)_a2;
-    if (a1[0x0] == 1 && a1[0x11] == 15 && !GetWord(a1 + 0x12))
+    int sourceScriptAddress = (int)sourceScript;
+    if (script[0x0] == 1 && script[0x11] == 15 && !ReadMysteryEventScriptWord(script + 0x12))
     {
-        int v4 = GetWord(a1 + 0x16) - a2 + (int)a1;
-        int v5 = GetWord(a1 + 0x1A);
-        int v6 = CalcByteArraySum((u8*)v4, v5 - a2 + (int)a1 - v4);
-        SetWord(a1 + 0x12, v6);
+        int dataStartAddress = ReadMysteryEventScriptWord(script + 0x16) - sourceScriptAddress + (int)script;
+        int sourceDataEndAddress = ReadMysteryEventScriptWord(script + 0x1A);
+        int checksum = CalcByteArraySum((u8*)dataStartAddress, sourceDataEndAddress - sourceScriptAddress + (int)script - dataStartAddress);
+        WriteMysteryEventScriptWord(script + 0x12, checksum);
         return TRUE;
     }
 
     return FALSE;
 }
 
-bool8 debug_sub_812620C(u8 *a1, const u8 * _a2)
+bool8 TrySetMysteryEventScriptCRC(u8 *script, const u8 * sourceScript)
 {
-    int a2 = (int)_a2;
-    if (a1[0x0] == 1 && a1[0x11] == 16 && !GetWord(a1 + 0x12))
+    int sourceScriptAddress = (int)sourceScript;
+    if (script[0x0] == 1 && script[0x11] == 16 && !ReadMysteryEventScriptWord(script + 0x12))
     {
-        int v4 = GetWord(a1 + 0x16) - a2 + (int)a1;
-        int v5 = GetWord(a1 + 0x1A);
-        int v6 = CalcCRC16((u8*)v4, v5 - a2 + (int)a1 - v4);
-        SetWord(a1 + 0x12, v6);
+        int dataStartAddress = ReadMysteryEventScriptWord(script + 0x16) - sourceScriptAddress + (int)script;
+        int sourceDataEndAddress = ReadMysteryEventScriptWord(script + 0x1A);
+        int crc = CalcCRC16((u8*)dataStartAddress, sourceDataEndAddress - sourceScriptAddress + (int)script - dataStartAddress);
+        WriteMysteryEventScriptWord(script + 0x12, crc);
         return TRUE;
     }
 
