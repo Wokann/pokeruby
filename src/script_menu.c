@@ -20,8 +20,8 @@ static void Task_HandleYesNoInput(u8 taskId);
 static void Task_HandleMultichoiceGridInput(u8 taskId);
 static u16 GetStringWidthInTilesForScriptMenu(const u8 *str);
 static void DrawMultichoiceMenu(u8 left, u8 top, u8 count, const struct MenuAction *actions, bool8 ignoreBPress, u8 cursorPos);
-static void InitMultichoiceCheckWrap(u8 left, u8 top, u8 right, u8 bottom, u8 ignoreBPress, u8 count);
-static void DrawMultichoiceMenuWithoutFrame(u8 left, u8 top, u8 count, const struct MenuAction *actions, u8 ignoreBPress);
+static void InitMultichoiceCheckWrap(u8 left, u8 top, u8 right, u8 bottom, bool8 ignoreBPress, u8 count);
+static void DrawMultichoiceMenuWithoutFrame(u8 left, u8 top, u8 count, const struct MenuAction *actions, bool8 ignoreBPress);
 static void CreatePCMultichoice(void);
 static bool8 IsPicboxClosed(void);
 
@@ -98,7 +98,7 @@ static void DrawMultichoiceMenu(u8 left, u8 top, u8 count, const struct MenuActi
 #define tIgnoreBPress data[4]
 #define tDoWrap       data[5]
 
-static void InitMultichoiceCheckWrap(u8 left, u8 top, u8 right, u8 bottom, u8 ignoreBPress, u8 count)
+static void InitMultichoiceCheckWrap(u8 left, u8 top, u8 right, u8 bottom, bool8 ignoreBPress, u8 count)
 {
     u8 taskId = CreateTask(Task_HandleMultichoiceInput, 80);
 
@@ -146,7 +146,7 @@ static void Task_HandleMultichoiceInput(u8 taskId)
     }
 }
 
-bool8 Multichoice(u8 left, u8 top, u8 multichoiceId, u8 ignoreBPress)
+bool8 ScriptMenu_MultichoiceWithoutFrame(u8 left, u8 top, u8 multichoiceId, bool8 ignoreBPress)
 {
     if (FuncIsActiveTask(Task_HandleMultichoiceInput) == TRUE)
     {
@@ -160,7 +160,7 @@ bool8 Multichoice(u8 left, u8 top, u8 multichoiceId, u8 ignoreBPress)
     }
 }
 
-static void DrawMultichoiceMenuWithoutFrame(u8 left, u8 top, u8 count, const struct MenuAction *actions, u8 ignoreBPress)
+static void DrawMultichoiceMenuWithoutFrame(u8 left, u8 top, u8 count, const struct MenuAction *actions, bool8 ignoreBPress)
 {
     u16 width = GetStringWidthInTilesForScriptMenu(actions[0].text);
     u16 newWidth;

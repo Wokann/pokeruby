@@ -1363,7 +1363,7 @@ bool8 ScrCmd_drawboxtext(struct ScriptContext *ctx)
     u8 multichoiceId = ScriptReadByte(ctx);
     bool8 ignoreBPress = ScriptReadByte(ctx);
 
-    if (Multichoice(left, top, multichoiceId, ignoreBPress) == TRUE)
+    if (ScriptMenu_MultichoiceWithoutFrame(left, top, multichoiceId, ignoreBPress) == TRUE)
     {
         ScriptContext_Stop();
         return TRUE;
