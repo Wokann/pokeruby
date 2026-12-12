@@ -3739,6 +3739,9 @@ extern const u32 gSummaryPage_Skills_Tilemap[];
 extern const u8 gSummaryPage_BattleMoves_Tilemap[];
 extern const u8 gSummaryPage_ContestMoves_Tilemap[];
 extern const u32 gSummaryPage_InfoEgg_Tilemap[];
+#if GERMAN
+extern const u8 gSummaryScreenTextTiles[];
+#endif
 
 extern const u32 gStatusGfx_Icons[];
 extern const u32 gStatusPal_Icons[];

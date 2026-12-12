@@ -180,5 +180,6 @@ u8 Text_GetStringWidthFromWindowTemplate(const struct WindowTemplate *winConfig,
 u8 Text_PrintWithLineClearing(struct Window *win, u8 *dest, const u8 *src, u16 tileDataStartOffset, u8 left, u16 top, u8 width, u32 clipLeftAtLineStart);
 
 extern const u16 gSharedMenuPalette[];
+extern const u16 gFontDefaultPalette[];
 
 #endif // GUARD_TEXT_H
