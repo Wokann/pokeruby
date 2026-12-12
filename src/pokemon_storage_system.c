@@ -2422,8 +2422,6 @@ static void SpriteCB_DisplayMonMosaic(struct Sprite *sprite)
     }
 }
 
-// sub_80980D4
-
 static const struct OamData sOamData_DisplayMon;
 
 static void CreateDisplayMonSprite(void)
@@ -2492,7 +2490,7 @@ static void LoadDisplayMonGfx(u16 species, u32 pid)
     {
         if (species != SPECIES_NONE)
         {
-            HandleLoadSpecialPokePic(gMonFrontPicTable + species, gMonFrontPicCoords[species].size, 1, gPokemonStorageSystemPtr->unk_4784, gPokemonStorageSystemPtr->tileBuffer, species, pid);
+            HandleLoadSpecialPokePic(gMonFrontPicTable + species, gMonFrontPicCoords[species].size, 1, gPokemonStorageSystemPtr->unusedBuffer, gPokemonStorageSystemPtr->tileBuffer, species, pid);
             LZ77UnCompWram(gPokemonStorageSystemPtr->displayMonPalette, gPokemonStorageSystemPtr->displayMonPalBuffer);
             CpuCopy32(gPokemonStorageSystemPtr->tileBuffer, gPokemonStorageSystemPtr->displayMonTilePtr, MON_PIC_SIZE);
             LoadPalette(gPokemonStorageSystemPtr->displayMonPalBuffer, gPokemonStorageSystemPtr->displayMonPalOffset, PLTT_SIZE_4BPP);

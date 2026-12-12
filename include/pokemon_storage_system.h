@@ -226,7 +226,7 @@ struct PokemonStorageSystemData {
     u8 filler_2724[0x60];
     u8 tileBuffer[MON_PIC_SIZE];
     u8 filler_2f84[0x1800];
-    u8 unk_4784[0x800];
+    u8 unusedBuffer[MON_PIC_SIZE];
 };
 
 extern u8 gPSSMenuHeaderTilemapBuffer[0xC00];
