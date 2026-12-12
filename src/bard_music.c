@@ -214,7 +214,7 @@ s32 CalcWordSounds(struct BardSong *song, const struct BardSoundTemplate *soundT
     song->lyricsIndex++;
     song->soundIndex = 0;
     song->timer = 0;
-    song->state = 0;
+    song->state = SOUND_STATE_START_OR_PLAY;
     song->voiceInflection = 0;
 
     //warning: no return statement in function returning non-void

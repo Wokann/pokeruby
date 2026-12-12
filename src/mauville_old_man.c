@@ -527,12 +527,12 @@ static void BardSing(struct Task *task, struct BardSong *song)
 
             switch (song->state)
             {
-            case 0:
+            case SOUND_STATE_START_OR_PLAY:
                 if (song->timer == 0)  // Timer has expired. Move to next phoneme
                 {
                     if (song->soundIndex == MAX_BARD_SOUNDS_PER_WORD || phoneme->songId == PHONEME_ID_NONE)
                     {
-                        song->state = 0xFE;
+                        song->state = SOUND_STATE_END;
                         break;
                     }
                     song->timer = phoneme->length;
@@ -542,7 +542,7 @@ static void BardSing(struct Task *task, struct BardSong *song)
 
                         m4aSongNumStart((FIRST_PHONEME_SONG + 1) + phonemeTripletId * 3);
                     }
-                    song->state = 1;
+                    song->state = SOUND_STATE_SET_BASE;
                 }
                 else
                 {
@@ -558,9 +558,9 @@ static void BardSing(struct Task *task, struct BardSong *song)
                 }
                 song->timer--;
                 break;
-            case 1:
+            case SOUND_STATE_SET_BASE:
                 song->soundIndex++;
-                song->state = 0;
+                song->state = SOUND_STATE_START_OR_PLAY;
                 if (phoneme->songId < NUM_PHONEME_SONGS)
                 {
                     song->volume = BARD_SONG_BASE_VOLUME + phoneme->volume * 16;
@@ -569,9 +569,9 @@ static void BardSing(struct Task *task, struct BardSong *song)
                     m4aMPlayPitchControl(&gMPlayInfo_SE2, TRACKS_ALL, song->pitch);
                 }
                 break;
-            case 0xFE:
+            case SOUND_STATE_END:
                 m4aMPlayStop(&gMPlayInfo_SE2);
-                song->state = 0xFF;
+                song->state = SOUND_STATE_WAIT;
                 break;
             }
         }
