@@ -9,7 +9,7 @@
 #include "ewram.h"
 
 // headless save section?
-struct UnkSaveSection
+struct SpecialSaveSector
 {
     u8 data[0xFF4];
     u32 signature;
@@ -31,11 +31,11 @@ static u8 GetSaveValidStatus(const struct SaveSectorLocation *locations);
 static u8 TryLoadSaveSector(u8 sectorId, u8 *data, u16 size);
 static bool8 ReadFlashSector(u8 sectorId, struct SaveSector *sector);
 static u16 CalculateChecksum(void *data, u16 size);
-bool8 unref_sub_8125F4C(struct UnkSaveSection *a1);
-u8 unref_sub_8125FA0(void);
-u8 unref_sub_8125FF0(u8 *data, u16 size);
-u8 unref_sub_8126068(u8 sector, u8 *data, u32 size);
-u8 unref_sub_8126080(u8 sector, u8 *data);
+bool8 TryReadSpecialSaveSector(struct SpecialSaveSector *section);
+u8 SaveGameAndClearSpecialSaveSectors(void);
+u8 TryWriteSpecialSaveSector(u8 *data, u16 size);
+u8 TryWriteFlashSector(u8 sector, u8 *data, u32 size);
+u8 ReadFlashSectorData(u8 sector, u8 *data);
 
 // Sector num to begin writing save data. Sectors are rotated each time the game is saved. (possibly to avoid wear on flash memory?)
 u16 gLastWrittenSector;
@@ -48,7 +48,7 @@ u16 gIncrementalSectorId;
 u16 gSaveFileStatus;
 MainCallback gGameContinueCallback;
 
-static EWRAM_DATA u32 gLastSaveSectorStatus = 0; // used but in an unferenced function, so unused
+static EWRAM_DATA u32 sSpecialSaveSectorWriteStatus = 0; // used but in an unferenced function, so unused
 
 /*
  * Sector Layout:
@@ -638,7 +638,7 @@ static u16 CalculateChecksum(void *data, u16 size)
 }
 
 #if DEBUG
-void sub_813B79C(void)
+void DebugFixSaveChecksums(void)
 {
     struct SaveSector *sbSector;
     struct SaveSector *hofSector;
@@ -826,31 +826,31 @@ u8 LoadGameSave(u8 saveType)
     return status;
 }
 
-const u8 sUnusedFlashSectors[] = { 30, 31 };
+const u8 gSpecialSaveSectors[] = { 30, 31 };
 
-bool8 unref_sub_8125F4C(struct UnkSaveSection *a1)
+bool8 TryReadSpecialSaveSector(struct SpecialSaveSector *section)
 {
     u16 i;
-    char *raw = (char *)a1;
+    char *raw = (char *)section;
 
     for (i = 0; i < sizeof(struct SaveSector); i++)
         raw[i] = 0;
 
-    ReadFlash(sUnusedFlashSectors[0], 0, a1->data, SECTOR_SIZE);
+    ReadFlash(gSpecialSaveSectors[0], 0, section->data, SECTOR_SIZE);
 
-    if (a1->signature != SECTOR_SIGNATURE)
+    if (section->signature != SECTOR_SIGNATURE)
         return FALSE;
 
     return TRUE;
 }
 
-u8 unref_sub_8125FA0(void)
+u8 SaveGameAndClearSpecialSaveSectors(void)
 {
     u16 i;
     u8 status = TrySavingData(SAVE_NORMAL);
 
-    for (i = 0; i < ARRAY_COUNT(sUnusedFlashSectors); i++)
-        EraseFlashSector(sUnusedFlashSectors[i]);
+    for (i = 0; i < ARRAY_COUNT(gSpecialSaveSectors); i++)
+        EraseFlashSector(gSpecialSaveSectors[i]);
 
     if (status == SAVE_STATUS_ERROR)
     {
@@ -867,10 +867,10 @@ u8 unref_sub_8125FA0(void)
     }
 }
 
-u8 unref_sub_8125FF0(u8 *data, u16 size)
+u8 TryWriteSpecialSaveSector(u8 *data, u16 size)
 {
     u16 i;
-    struct UnkSaveSection *section = (struct UnkSaveSection *)gSaveDataBuffer;
+    struct SpecialSaveSector *section = (struct SpecialSaveSector *)gSaveDataBuffer;
 
     for (i = 0; i < sizeof(struct SaveSector); i++)
         ((char *)section)[i] = 0;
@@ -880,15 +880,15 @@ u8 unref_sub_8125FF0(u8 *data, u16 size)
     for (i = 0; i < size; i++)
         section->data[i] = data[i];
 
-    gLastSaveSectorStatus = ProgramFlashSectorAndVerifyNBytes(sUnusedFlashSectors[0], section, sizeof(struct SaveSector));
+    sSpecialSaveSectorWriteStatus = ProgramFlashSectorAndVerifyNBytes(gSpecialSaveSectors[0], section, sizeof(struct SaveSector));
 
-    if (gLastSaveSectorStatus)
+    if (sSpecialSaveSectorWriteStatus)
         return SAVE_STATUS_ERROR;
     else
         return SAVE_STATUS_OK;
 }
 
-u8 unref_sub_8126068(u8 sector, u8 *data, u32 size)
+u8 TryWriteFlashSector(u8 sector, u8 *data, u32 size)
 {
     if (ProgramFlashSectorAndVerify(sector, data))
         return SAVE_STATUS_ERROR;
@@ -896,7 +896,7 @@ u8 unref_sub_8126068(u8 sector, u8 *data, u32 size)
         return SAVE_STATUS_OK;
 }
 
-u8 unref_sub_8126080(u8 sector, u8 *data)
+u8 ReadFlashSectorData(u8 sector, u8 *data)
 {
     ReadFlash(sector, 0, data, sizeof(struct SaveSector));
     return 1;
