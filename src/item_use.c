@@ -627,13 +627,13 @@ void ItemUseOutOfBattle_PokeblockCase(u8 taskId)
     }
     else if (gTasks[taskId].tUsingRegisteredKeyItem != TRUE)
     {
-        sub_810BA7C(0);
+        sub_810BA7C(PBLOCK_CASE_BAG);
         ItemMenu_ConfirmNormalFade(taskId);
     }
     else
     {
         gFieldCallback = (void *)FieldCB_ReturnToFieldNoScript;
-        sub_810BA7C(1);
+        sub_810BA7C(PBLOCK_CASE_FIELD);
         ItemMenu_ConfirmComplexFade(taskId);
     }
 }
