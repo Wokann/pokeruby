@@ -1,6 +1,7 @@
 #include "global.h"
 #include "battle.h"
 #include "battle_tower.h"
+#include "constants/battle_tower.h"
 #include "menu.h"
 #include "start_menu.h"
 
@@ -60,8 +61,8 @@ static u8 SogabeDebugMenu_HandleInput(void)
 
 static u8 SogabeDebugMenu_SetRound(void)
 {
-    gSaveBlock2.battleTower.var_4AE[0] = 3;
-    gSaveBlock2.battleTower.var_4AE[1] = 3;
+    gSaveBlock2.battleTower.challengeStatus[0] = BATTLE_TOWER_CHALLENGE_STATUS_BETWEEN_CHALLENGES;
+    gSaveBlock2.battleTower.challengeStatus[1] = BATTLE_TOWER_CHALLENGE_STATUS_BETWEEN_CHALLENGES;
     gSaveBlock2.battleTower.curStreakChallengesNum[0] = gBattleCommunication[0] + 1;
     gSaveBlock2.battleTower.curStreakChallengesNum[1] = gBattleCommunication[0] + 1;
     gSaveBlock2.battleTower.curChallengeBattleNum[0] = 1;

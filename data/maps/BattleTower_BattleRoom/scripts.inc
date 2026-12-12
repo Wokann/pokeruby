@@ -26,7 +26,7 @@ BattleTower_BattleRoom_EventScript_OpponentEnter:: @ 81608FA
 	case B_OUTCOME_WON, BattleTower_BattleRoom_EventScript_DefeatedOpponent
 	special LoadPlayerParty
 	setvar VAR_0x8004, 0
-	setvar VAR_0x8005, 5
+	setvar VAR_0x8005, BATTLE_TOWER_CHALLENGE_STATUS_LOST
 	special SetBattleTowerProperty
 	setvar VAR_0x8004, 14
 	special SetBattleTowerProperty
@@ -82,7 +82,7 @@ BattleTower_BattleRoom_EventScript_ContinueChallenge:: @ 8160A3C
 BattleTower_BattleRoom_EventScript_WarpToLobbyWon:: @ 8160A56
 	special LoadPlayerParty
 	setvar VAR_0x8004, 0
-	setvar VAR_0x8005, 4
+	setvar VAR_0x8005, BATTLE_TOWER_CHALLENGE_STATUS_WON
 	special SetBattleTowerProperty
 	setvar VAR_0x8004, 2
 	setvar VAR_0x8005, 1
@@ -97,7 +97,7 @@ BattleTower_BattleRoom_EventScript_WarpToLobbyWon:: @ 8160A56
 	waitstate
 
 BattleTower_BattleRoom_EventScript_PauseChallenge:: @ 8160A94
-	setvar VAR_0x8004, 2
+	setvar VAR_0x8004, BATTLE_TOWER_CHALLENGE_STATUS_PAUSED
 	special SaveBattleTowerProgress
 	message gText_SavingDontTurnOff
 	delay 60

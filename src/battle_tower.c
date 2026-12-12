@@ -6,6 +6,7 @@
 #include "battle_setup.h"
 #include "battle_transition.h"
 #include "constants/battle_frontier.h"
+#include "constants/battle_tower.h"
 #include "constants/characters.h"
 #include "constants/easy_chat.h"
 #include "constants/event_objects.h"
@@ -281,39 +282,41 @@ void SetBattleTowerLobbyState(void)
 
     for (levelType = 0; levelType < 2; levelType++)
     {
-        switch (gSaveBlock2.battleTower.var_4AE[levelType])
+        switch (gSaveBlock2.battleTower.challengeStatus[levelType])
         {
-        case 0:
+        case BATTLE_TOWER_CHALLENGE_STATUS_INACTIVE:
         default:
             ResetBattleTowerStreak(levelType);
             if (!numPendingChallenges)
                 VarSet(VAR_TEMP_CHALLENGE_STATUS, 5);
             break;
-        case 1:
+        case BATTLE_TOWER_CHALLENGE_STATUS_IN_PROGRESS:
             ResetBattleTowerStreak(levelType);
             VarSet(VAR_TEMP_CHALLENGE_STATUS, CHALLENGE_STATUS_SAVING);
             numPendingChallenges++;
             break;
-        case 4:
+        case BATTLE_TOWER_CHALLENGE_STATUS_WON:
             VarSet(VAR_TEMP_CHALLENGE_STATUS, CHALLENGE_STATUS_WON);
             numPendingChallenges++;
             break;
-        case 5:
+        case BATTLE_TOWER_CHALLENGE_STATUS_LOST:
             VarSet(VAR_TEMP_CHALLENGE_STATUS, CHALLENGE_STATUS_LOST);
             numPendingChallenges++;
             break;
-        case 2:
+        case BATTLE_TOWER_CHALLENGE_STATUS_PAUSED:
             VarSet(VAR_TEMP_CHALLENGE_STATUS, CHALLENGE_STATUS_PAUSED);
             numPendingChallenges++;
             break;
-        case 3:
-        case 6:
+        case BATTLE_TOWER_CHALLENGE_STATUS_BETWEEN_CHALLENGES:
+        case BATTLE_TOWER_CHALLENGE_STATUS_PRIZE_BAG_FULL:
             break;
         }
     }
 
-    if ((gSaveBlock2.battleTower.var_4AE[0] == 3 || gSaveBlock2.battleTower.var_4AE[0] == 6)
-     && (gSaveBlock2.battleTower.var_4AE[1] == 3 || gSaveBlock2.battleTower.var_4AE[1] == 6))
+    if ((gSaveBlock2.battleTower.challengeStatus[0] == BATTLE_TOWER_CHALLENGE_STATUS_BETWEEN_CHALLENGES
+      || gSaveBlock2.battleTower.challengeStatus[0] == BATTLE_TOWER_CHALLENGE_STATUS_PRIZE_BAG_FULL)
+     && (gSaveBlock2.battleTower.challengeStatus[1] == BATTLE_TOWER_CHALLENGE_STATUS_BETWEEN_CHALLENGES
+      || gSaveBlock2.battleTower.challengeStatus[1] == BATTLE_TOWER_CHALLENGE_STATUS_PRIZE_BAG_FULL))
         VarSet(VAR_TEMP_CHALLENGE_STATUS, 5);
 
     ValidateBattleTowerRecordChecksums();
@@ -321,7 +324,7 @@ void SetBattleTowerLobbyState(void)
 
 void ResetBattleTowerStreak(u8 levelType)
 {
-    gSaveBlock2.battleTower.var_4AE[levelType] = 0;
+    gSaveBlock2.battleTower.challengeStatus[levelType] = BATTLE_TOWER_CHALLENGE_STATUS_INACTIVE;
     gSaveBlock2.battleTower.curChallengeBattleNum[levelType] = 1;
     gSaveBlock2.battleTower.curStreakChallengesNum[levelType] = 1;
 }
@@ -1111,8 +1114,8 @@ void SetBattleTowerProperty(void)
     switch (gSpecialVar_0x8004)
     {
     case 0:
-        gBattleStruct->battleTowerPreviousChallengeStatus = gSaveBlock2.battleTower.var_4AE[battleTowerLevelType];
-        gSaveBlock2.battleTower.var_4AE[battleTowerLevelType] = gSpecialVar_0x8005;
+        gBattleStruct->battleTowerPreviousChallengeStatus = gSaveBlock2.battleTower.challengeStatus[battleTowerLevelType];
+        gSaveBlock2.battleTower.challengeStatus[battleTowerLevelType] = gSpecialVar_0x8005;
         break;
     case 1:
         gSaveBlock2.battleTower.battleTowerLevelType = gSpecialVar_0x8005;
@@ -1156,11 +1159,11 @@ void SetBattleTowerProperty(void)
         SetGameStat(GAME_STAT_BATTLE_TOWER_BEST_STREAK, gSaveBlock2.battleTower.bestBattleTowerWinStreak);
         break;
     case 11:
-        if (gSaveBlock2.battleTower.var_4AE[battleTowerLevelType] != 3)
+        if (gSaveBlock2.battleTower.challengeStatus[battleTowerLevelType] != BATTLE_TOWER_CHALLENGE_STATUS_BETWEEN_CHALLENGES)
             ResetBattleTowerStreak(battleTowerLevelType);
         break;
     case 12:
-        gSaveBlock2.battleTower.var_4AE[battleTowerLevelType] = gBattleStruct->battleTowerPreviousChallengeStatus;
+        gSaveBlock2.battleTower.challengeStatus[battleTowerLevelType] = gBattleStruct->battleTowerPreviousChallengeStatus;
         break;
     case 13:
         gSaveBlock2.battleTower.currentWinStreaks[battleTowerLevelType] = GetCurrentBattleTowerWinStreak(battleTowerLevelType);
@@ -1178,7 +1181,7 @@ void BattleTowerUtil(void)
     switch (gSpecialVar_0x8004)
     {
     case 0:
-        gSpecialVar_Result = gSaveBlock2.battleTower.var_4AE[battleTowerLevelType];
+        gSpecialVar_Result = gSaveBlock2.battleTower.challengeStatus[battleTowerLevelType];
         break;
     case 1:
         gSpecialVar_Result = gSaveBlock2.battleTower.battleTowerLevelType;
@@ -1209,7 +1212,7 @@ void BattleTowerUtil(void)
         ResetBattleTowerStreak(battleTowerLevelType);
         break;
     case 12:
-        gSaveBlock2.battleTower.var_4AE[battleTowerLevelType] = gBattleStruct->battleTowerPreviousChallengeStatus;
+        gSaveBlock2.battleTower.challengeStatus[battleTowerLevelType] = gBattleStruct->battleTowerPreviousChallengeStatus;
         break;
     case 13:
         gSaveBlock2.battleTower.currentWinStreaks[battleTowerLevelType] = GetCurrentBattleTowerWinStreak(battleTowerLevelType);
@@ -1300,7 +1303,7 @@ void SaveBattleTowerProgress(void)
 {
     u8 battleTowerLevelType = gSaveBlock2.battleTower.battleTowerLevelType;
 
-    if (gSpecialVar_0x8004 == 3 || gSpecialVar_0x8004 == 0)
+    if (gSpecialVar_0x8004 == BATTLE_TOWER_SAVE_KEEP_STATUS || gSpecialVar_0x8004 == BATTLE_TOWER_CHALLENGE_STATUS_INACTIVE)
     {
         if (gSaveBlock2.battleTower.curStreakChallengesNum[battleTowerLevelType] > 1
          || gSaveBlock2.battleTower.curChallengeBattleNum[battleTowerLevelType] > 1)
@@ -1311,8 +1314,8 @@ void SaveBattleTowerProgress(void)
 
     gSaveBlock2.battleTower.battleOutcome = gBattleOutcome;
 
-    if (gSpecialVar_0x8004 != 3)
-        gSaveBlock2.battleTower.var_4AE[battleTowerLevelType] = gSpecialVar_0x8004;
+    if (gSpecialVar_0x8004 != BATTLE_TOWER_SAVE_KEEP_STATUS)
+        gSaveBlock2.battleTower.challengeStatus[battleTowerLevelType] = gSpecialVar_0x8004;
 
     VarSet(VAR_TEMP_0, 0);
     gSaveBlock2.battleTower.skipProgressSave = 1;
@@ -1412,7 +1415,7 @@ void GiveBattleTowerPrize(void)
     else
     {
         gSpecialVar_Result = FALSE;
-        gSaveBlock2.battleTower.var_4AE[battleTowerLevelType] = 6;
+        gSaveBlock2.battleTower.challengeStatus[battleTowerLevelType] = BATTLE_TOWER_CHALLENGE_STATUS_PRIZE_BAG_FULL;
     }
 }
 
@@ -1575,9 +1578,9 @@ void TryHideBattleTowerReporter(void)
 {
     s32 i;
 
-    for (i = 0; i < (s32) ARRAY_COUNT(gSaveBlock2.battleTower.var_4AE); i++)
+    for (i = 0; i < (s32) ARRAY_COUNT(gSaveBlock2.battleTower.challengeStatus); i++)
     {
-        if (gSaveBlock2.battleTower.var_4AE[i] == 1)
+        if (gSaveBlock2.battleTower.challengeStatus[i] == BATTLE_TOWER_CHALLENGE_STATUS_IN_PROGRESS)
             HideBattleTowerReporter();
     }
 }

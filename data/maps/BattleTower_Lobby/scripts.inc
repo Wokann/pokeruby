@@ -75,7 +75,7 @@ BattleTower_Lobby_EventScript_WonChallenge:: @ 8160342
 	waitmessage
 	setvar VAR_0x8004, 0
 	special BattleTowerUtil
-	compare VAR_RESULT, 6
+	compare VAR_RESULT, BATTLE_TOWER_CHALLENGE_STATUS_PRIZE_BAG_FULL
 	goto_if_eq BattleTower_Lobby_EventScript_HandleChallengeRecordAndPrize
 	special AwardBattleTowerRibbons
 	goto_if_eq VAR_RESULT, FALSE, BattleTower_Lobby_EventScript_HandleChallengeRecordAndPrize
@@ -95,14 +95,14 @@ BattleTower_Lobby_EventScript_HandleChallengeRecordAndPrize:: @ 816037D
 	setvar VAR_0x8004, 13
 	special SetBattleTowerProperty
 	special DetermineBattleTowerPrize
-	setvar VAR_0x8004, 3
+	setvar VAR_0x8004, BATTLE_TOWER_SAVE_KEEP_STATUS
 	special SaveBattleTowerProgress
 	playse SE_SAVE
 	waitse
 
 BattleTower_Lobby_EventScript_GiveChallengePrize:: @ 81603AD
 	setvar VAR_0x8004, 0
-	setvar VAR_0x8005, 3
+	setvar VAR_0x8005, BATTLE_TOWER_CHALLENGE_STATUS_BETWEEN_CHALLENGES
 	special SetBattleTowerProperty
 	message BattleTower_Lobby_Text_EarnedFabulousPrize
 	waitmessage
@@ -142,7 +142,7 @@ BattleTower_Lobby_EventScript_LostChallenge:: @ 8160419
 	waitmessage
 	setvar VAR_0x8004, 13
 	special SetBattleTowerProperty
-	setvar VAR_0x8004, 0
+	setvar VAR_0x8004, BATTLE_TOWER_CHALLENGE_STATUS_INACTIVE
 	special SaveBattleTowerProgress
 	playse SE_SAVE
 	waitse
@@ -160,7 +160,7 @@ BattleTower_Lobby_EventScript_ResumeChallenge:: @ 816044B
 	waitmessage
 	message BattleTower_Lobby_Text_ProgressWillBeSaved
 	waitmessage
-	setvar VAR_0x8004, 1
+	setvar VAR_0x8004, BATTLE_TOWER_CHALLENGE_STATUS_IN_PROGRESS
 	special SaveBattleTowerProgress
 	playse SE_SAVE
 	waitse
@@ -182,7 +182,7 @@ BattleTower_Lobby_EventScript_SinglesAttendant:: @ 816049E
 	faceplayer
 	setvar VAR_0x8004, 0
 	special BattleTowerUtil
-	compare VAR_RESULT, 6
+	compare VAR_RESULT, BATTLE_TOWER_CHALLENGE_STATUS_PRIZE_BAG_FULL
 	goto_if_eq BattleTower_Lobby_EventScript_WonChallenge
 	special SavePlayerParty
 	msgbox BattleTower_Lobby_Text_WelcomSingleBattle, MSGBOX_DEFAULT
@@ -228,7 +228,7 @@ BattleTower_Lobby_EventScript_SaveBeforeSinglesChallenge:: @ 8160587
 	setvar VAR_0x8004, 11
 	special SetBattleTowerProperty
 	setvar VAR_0x8004, 0
-	setvar VAR_0x8005, 1
+	setvar VAR_0x8005, BATTLE_TOWER_CHALLENGE_STATUS_IN_PROGRESS
 	special SetBattleTowerProperty
 	setvar VAR_0x8004, 8
 	setvar VAR_0x8005, 0
