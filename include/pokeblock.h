@@ -33,6 +33,14 @@ enum
     PBLOCK_FEEL,
 };
 
+enum
+{
+    PBLOCK_CASE_BAG,
+    PBLOCK_CASE_FIELD,
+    PBLOCK_CASE_BATTLE,
+    PBLOCK_CASE_FEEDER,
+};
+
 extern u8 gPokeblockMonId;
 extern s16 gPokeblockGain;
 

@@ -37,7 +37,7 @@ struct PokeblockMenuStruct
     u8 unk3;
 };
 
-static EWRAM_DATA u8 sPokeblockCaseId = 0;
+static EWRAM_DATA u8 sPokeblockCaseId = PBLOCK_CASE_BAG;
 static EWRAM_DATA struct PokeblockMenuStruct sPokeblockMenu = {0};
 static EWRAM_DATA u8 sNumPokeblockActions = 0;
 
@@ -315,7 +315,7 @@ static bool8 InitPokeblockMenu(void)
             gMain.state++;
             break;
         case  4:
-            if (sPokeblockCaseId != 2)
+            if (sPokeblockCaseId != PBLOCK_CASE_BATTLE)
             {
                 ResetTasks();
             }
@@ -456,11 +456,11 @@ void sub_810BA7C(u8 caseId)
             sPokeblockActionIds = sActionsOnField;
             sNumPokeblockActions = ARRAY_COUNT(sActionsOnField);
             break;
-        case 2:
+        case PBLOCK_CASE_BATTLE:
             sPokeblockActionIds = sActionsInBattle;
             sNumPokeblockActions = ARRAY_COUNT(sActionsInBattle);
             break;
-        case 3:
+        case PBLOCK_CASE_FEEDER:
             sPokeblockActionIds = sActionsOnPokeblockFeeder;
             sNumPokeblockActions = ARRAY_COUNT(sActionsOnPokeblockFeeder);
             break;
@@ -469,13 +469,13 @@ void sub_810BA7C(u8 caseId)
 
 void OpenPokeblockCaseInBattle(void)
 {
-    sub_810BA7C(2);
+    sub_810BA7C(PBLOCK_CASE_BATTLE);
     SetMainCallback2(CB2_InitPokeblockMenu);
 }
 
 void OpenPokeblockCaseOnFeeder(void)
 {
-    sub_810BA7C(3);
+    sub_810BA7C(PBLOCK_CASE_FEEDER);
     SetMainCallback2(CB2_InitPokeblockMenu);
 }
 
@@ -831,7 +831,7 @@ static void Task_FreeDataAndExitPokeblockCase(u8 taskId)
 {
     if (!gPaletteFade.active)
     {
-        if (sPokeblockCaseId == 3)
+        if (sPokeblockCaseId == PBLOCK_CASE_FEEDER)
         {
             gFieldCallback = FieldCB_ContinueScriptHandleMusic;
         }
@@ -844,7 +844,7 @@ static void Task_FreeDataAndExitPokeblockCase(u8 taskId)
 static void FadePaletteAndSetTaskToClosePokeblockCase(u8 taskId)
 {
     BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
-    if (sPokeblockCaseId > 1)
+    if (sPokeblockCaseId > PBLOCK_CASE_FIELD)
     {
         gSpecialVar_ItemId = ITEM_NONE;
     }
@@ -854,7 +854,7 @@ static void FadePaletteAndSetTaskToClosePokeblockCase(u8 taskId)
 static void ShowPokeblockActionsWindow(u8 taskId)
 {
     int v0 = 0;
-    if (sPokeblockCaseId > 1)
+    if (sPokeblockCaseId > PBLOCK_CASE_FIELD)
         v0 = 2;
     StopScrollIndicatorArrow(SCROLL_ARROW_UP);
     StopScrollIndicatorArrow(SCROLL_ARROW_DOWN);
