@@ -125,8 +125,6 @@ static EWRAM_DATA u8 sPartyMenuLayout = PARTY_LAYOUT_SINGLE;
 
 static void GetMedicineItemEffectMessage(u16);
 
-extern u8 gMonMenuSelection;
-
 extern u16 gPartyMenuDescriptorStatus_Tilemap[];
 extern struct Coords8 const sPartyMenuMonTextTileCoords[12][PARTY_SIZE];
 

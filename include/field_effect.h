@@ -4,7 +4,6 @@
 #include "sprite.h"
 #include "task.h"
 
-extern u8 gMonMenuSelection;
 extern void (*gPostMenuFieldCallback)(void);
 
 u32 FieldEffectStart(u8 id);

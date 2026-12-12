@@ -43,11 +43,6 @@
 #include "constants/vars.h"
 extern void (*gFieldItemUseCallback)(u8);
 
-extern u8 gPokemonItemUseType;
-extern u8 gMonMenuSelection;
-
-
-
 static void SetUpItemUseCallback(u8);
 static void SetUpItemUseOnFieldCallback(u8);
 static void DisplayDadsAdviceCannotUseItemMessage(u8, bool8);
