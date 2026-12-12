@@ -22,7 +22,7 @@
 #include "strings.h"
 #include "task.h"
 #include "text.h"
-#define OFFSET_7B (123)
+#define BERRY_ITEM_TO_INDEX_OFFSET (123)
 
 struct Struct2000000
 {
@@ -53,12 +53,12 @@ static void Task_CloseBerryTagScreen(u8 taskId);
 static void PrepareToCloseBerryTagScreen(u8 taskId);
 static void Task_HandleInput(u8 taskId);
 static void PrintAllBerryData(void);
-static void CreateFlavorCircleSprites(u8 berry);
+static void CreateFlavorCircleSprites(u8 berryIndex);
 static void DestroyFlavorCircleSprites(void);
 static void TryChangeDisplayedBerry(u8 taskId, s8 toMove);
 static void Task_DisplayAnotherBerry(u8 taskId);
 static void HandleBagCursorPositionChange(s8 toMove);
-static void sub_81468BC(void);
+static void PrintBerryDataAndCreateSprites(void);
 
 static void CB2_BerryTagScreen(void)
 {
@@ -80,7 +80,7 @@ static void VblankCB(void)
 
 static bool8 InitBerryTagScreen(void)
 {
-    u8 berry;
+    u8 berryIndex;
     u16 backup;
 
     switch (gMain.state)
@@ -126,12 +126,12 @@ static bool8 InitBerryTagScreen(void)
         gMain.state++;
         break;
     case 8:
-        berry = gSpecialVar_ItemId + OFFSET_7B;
-        sBerrySpriteId = CreateBerryTagSprite(berry, 56, 64);
+        berryIndex = gSpecialVar_ItemId + BERRY_ITEM_TO_INDEX_OFFSET;
+        sBerrySpriteId = CreateBerryTagSprite(berryIndex, 56, 64);
         gMain.state++;
         break;
     case 9:
-        CreateFlavorCircleSprites(gSpecialVar_ItemId + OFFSET_7B);
+        CreateFlavorCircleSprites(gSpecialVar_ItemId + BERRY_ITEM_TO_INDEX_OFFSET);
         gMain.state++;
         break;
     case 10:
@@ -260,7 +260,7 @@ static void Task_HandleInput(u8 taskId)
 
 static void PrintAllBerryData(void)
 {
-    const struct Berry *berryInfo = GetBerryInfo(gSpecialVar_ItemId + OFFSET_7B + 1);
+    const struct Berry *berryInfo = GetBerryInfo(gSpecialVar_ItemId + BERRY_ITEM_TO_INDEX_OFFSET + 1);
 #ifdef UNITS_IMPERIAL
     u32 size;
     u32 sizeMajor;
@@ -316,9 +316,9 @@ static void PrintAllBerryData(void)
         Menu_PrintText(gText_ThreeMarks, 16, 9);
 }
 
-static void CreateFlavorCircleSprites(u8 berry)
+static void CreateFlavorCircleSprites(u8 berryIndex)
 {
-    const struct Berry *berryInfo = GetBerryInfo(berry + 1);
+    const struct Berry *berryInfo = GetBerryInfo(berryIndex + 1);
     u16 i;
 
     for (i = 0; i < FLAVOR_COUNT; i++)
@@ -391,7 +391,7 @@ static void Task_DisplayAnotherBerry(u8 taskId)
      || (data[0] < 0 && gBattle_BG1_Y == 112))
     {
         HandleBagCursorPositionChange(gTasks[taskId].data[1]);
-        sub_81468BC();
+        PrintBerryDataAndCreateSprites();
     }
     if (gBattle_BG1_Y == 0)
     {
@@ -435,13 +435,13 @@ static void HandleBagCursorPositionChange(s8 toMove)
     FreeBerryTagSpritePalette();
 }
 
-static void sub_81468BC(void)
+static void PrintBerryDataAndCreateSprites(void)
 {
     Menu_EraseWindowRect(0, 4, 29, 19);
     PrintAllBerryData();
 
     // center of berry sprite
-    sBerrySpriteId = CreateBerryTagSprite(gSpecialVar_ItemId + OFFSET_7B, 56, 64);
+    sBerrySpriteId = CreateBerryTagSprite(gSpecialVar_ItemId + BERRY_ITEM_TO_INDEX_OFFSET, 56, 64);
 
-    CreateFlavorCircleSprites(gSpecialVar_ItemId + OFFSET_7B);
+    CreateFlavorCircleSprites(gSpecialVar_ItemId + BERRY_ITEM_TO_INDEX_OFFSET);
 }
