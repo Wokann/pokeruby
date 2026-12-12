@@ -28,7 +28,7 @@ ProfileMan_EventScript_CreateProfile:: @ 81B1B7A
 	call Common_ShowEasyChatScreen
 	lock
 	faceplayer
-	call_if_eq VAR_0x8004, TRUE, PetalburgCity_PokemonCenter_1F_EventScript_1B1C77
+	call_if_eq VAR_0x8004, TRUE, ProfileMan_EventScript_TryUnlockMysteryEvent
 	goto_if_eq VAR_RESULT, FALSE, ProfileMan_EventScript_CancelShowProfile
 	goto_if_eq VAR_RESULT, TRUE, ProfileMan_EventScript_ShowProfile
 	end
@@ -79,7 +79,7 @@ ProfileMan_EventScript_CreateNewProfile:: @ 81B1C36
 	call Common_ShowEasyChatScreen
 	lock
 	faceplayer
-	call_if_eq VAR_0x8004, TRUE, PetalburgCity_PokemonCenter_1F_EventScript_1B1C77
+	call_if_eq VAR_0x8004, TRUE, ProfileMan_EventScript_TryUnlockMysteryEvent
 	goto_if_eq VAR_RESULT, FALSE, ProfileMan_EventScript_CancelShowProfile
 	goto_if_eq VAR_RESULT, TRUE, ProfileMan_EventScript_ShowProfile
 	end
@@ -89,7 +89,7 @@ ProfileMan_EventScript_DeclineNewProfile:: @ 81B1C6D
 	release
 	end
 
-PetalburgCity_PokemonCenter_1F_EventScript_1B1C77:: @ 81B1C77
+ProfileMan_EventScript_TryUnlockMysteryEvent:: @ 81B1C77
 	goto_if_unset FLAG_BADGE05_GET, ProfileMan_EventScript_Ret
 	goto_if_set FLAG_SYS_MYSTERY_EVENT_ENABLE, ProfileMan_EventScript_Ret
 	setflag FLAG_SYS_MYSTERY_EVENT_ENABLE
