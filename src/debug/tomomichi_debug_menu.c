@@ -62,15 +62,15 @@ static bool8 CallScript_SetOldaleStateAfterRoute103Rival(void);
 static bool8 CallScript_OpenNewMauville(void);
 static bool8 CallScript_GiveSSTicketAndDoHallOfFame(void);
 static bool8 CallScript_GiveKyogreEgg(void);
-static bool8 CallScript_GiveAllItems(void);
-static bool8 CallScript_GiveAllDecorations(void);
+static bool8 CallScript_FillBag(void);
+static bool8 CallScript_FillDecorationStorage(void);
 static bool8 CallScript_GiveAllCoins(void);
 static bool8 CallScript_OpenSootopolisGym(void);
 static bool8 CallScript_SetMoneyTo0(void);
-static bool8 CallScript_FillPartyWithBarboach(void);
 static bool8 CallScript_FillPartyWithShroomish(void);
-static bool8 CallScript_GiveBarboachEgg(void);
+static bool8 CallScript_FillPartyWithBarboach(void);
 static bool8 CallScript_GiveShroomishEgg(void);
+static bool8 CallScript_GiveBarboachEgg(void);
 static bool8 ContestGraphics_WaitForFade(void);
 static bool8 MuseumGraphics_WaitForFade(void);
 static bool8 ControlFlags_EventFlag_InitSubmenu(void);
@@ -212,21 +212,21 @@ static void PrepareDebugOverlayBeforeShowingContestPainting(u8 picTestMode);
 static void PrintBool(u8, u8, bool8);
 static void PrintUnsignedShort(u8, u8, u16);
 
-extern const u8 DebugScript_081C1CFE[];
-extern const u8 DebugScript_081C1D07[];
-extern const u8 DebugScript_081C1D1E[];
-extern const u8 DebugScript_081C1D24[];
-extern const u8 DebugScript_081C1D2A[];
-extern const u8 DebugScript_081C1D35[];
-extern const u8 DebugScript_081C1D46[];
-extern const u8 DebugScript_081C221F[];
-extern const u8 DebugScript_081C23E2[];
-extern const u8 DebugScript_081C23E6[];
-extern const u8 DebugScript_081C23F6[];
-extern const u8 DebugScript_081C2482[];
-extern const u8 DebugScript_081C23FD[];
-extern const u8 DebugScript_081C2518[];
-extern const u8 DebugScript_081C2507[];
+extern const u8 DebugScript_SetGameClearFlags[];
+extern const u8 DebugScript_GiveCoinCaseIfMissing[];
+extern const u8 DebugScript_FinishRoute103RivalEvent[];
+extern const u8 DebugScript_OpenNewMauville[];
+extern const u8 DebugScript_GiveSSTicketAndSetGameClearFlags[];
+extern const u8 DebugScript_GiveKyogreEgg[];
+extern const u8 DebugScript_FillBag[];
+extern const u8 DebugScript_FillDecorationStorage[];
+extern const u8 DebugScript_AddMaxCoins[];
+extern const u8 DebugScript_OpenSootopolisGym[];
+extern const u8 DebugScript_ClearMoney[];
+extern const u8 DebugScript_FillPartyWithShroomish[];
+extern const u8 DebugScript_FillPartyWithBarboach[];
+extern const u8 DebugScript_GiveShroomishEgg[];
+extern const u8 DebugScript_GiveBarboachEgg[];
 
 static const u8 sString_ContestGraphics[] = _("Contest graphics");
 static const u8 sString_ArtMuseumGraphics[] = _("Art Mus. graphics");
@@ -393,8 +393,8 @@ static const struct MenuAction sMenuActions_ControlEvents_Events1[] = {
     {sString_New_Mauville_open, CallScript_OpenNewMauville},
     {sString_Renrakusen_ni_noreru, CallScript_GiveSSTicketAndDoHallOfFame},
     {sString_Egg_tsuika, CallScript_GiveKyogreEgg},
-    {sString_Item_ippai, CallScript_GiveAllItems},
-    {sString_Gezzu_ippai, CallScript_GiveAllDecorations},
+    {sString_Item_ippai, CallScript_FillBag},
+    {sString_Gezzu_ippai, CallScript_FillDecorationStorage},
     {sString_Coin_ippai, CallScript_GiveAllCoins}
 };
 
@@ -409,10 +409,10 @@ static const u8 sString_ShroomishEgg[] = DTR("キノココ　タマゴ", "Get SH
 static const struct MenuAction sMenuActions_ControlEvents_Events2[] = {
     {sString_SootpolisGymOpen, CallScript_OpenSootopolisGym},
     {sString_MoneyTo0, CallScript_SetMoneyTo0},
-    {sString_BarboachFull, CallScript_FillPartyWithBarboach},
-    {sString_ShroomishFull, CallScript_FillPartyWithShroomish},
-    {sString_BarboachEgg, CallScript_GiveBarboachEgg},
-    {sString_ShroomishEgg, CallScript_GiveShroomishEgg}
+    {sString_BarboachFull, CallScript_FillPartyWithShroomish},
+    {sString_ShroomishFull, CallScript_FillPartyWithBarboach},
+    {sString_BarboachEgg, CallScript_GiveShroomishEgg},
+    {sString_ShroomishEgg, CallScript_GiveBarboachEgg}
 };
 
 static const u8 sString_Answork_Mikansei[] = DTR("ANSWORK　みかんせい", "ANSWORK Incomplete");
@@ -2322,105 +2322,105 @@ static bool8 ControlEvents_Events2_HandleInput(void)
 
 static bool8 CallScript_DoHallOfFame(void)
 {
-    ScriptContext_SetupScript(DebugScript_081C1CFE);
+    ScriptContext_SetupScript(DebugScript_SetGameClearFlags);
     CloseMenu();
     return TRUE;
 }
 
 static bool8 CallScript_GiveCoinCaseIfNotAlreadyOwned(void)
 {
-    ScriptContext_SetupScript(DebugScript_081C1D07);
+    ScriptContext_SetupScript(DebugScript_GiveCoinCaseIfMissing);
     CloseMenu();
     return TRUE;
 }
 
 static bool8 CallScript_SetOldaleStateAfterRoute103Rival(void)
 {
-    ScriptContext_SetupScript(DebugScript_081C1D1E);
+    ScriptContext_SetupScript(DebugScript_FinishRoute103RivalEvent);
     CloseMenu();
     return TRUE;
 }
 
 static bool8 CallScript_OpenNewMauville(void)
 {
-    ScriptContext_SetupScript(DebugScript_081C1D24);
+    ScriptContext_SetupScript(DebugScript_OpenNewMauville);
     CloseMenu();
     return TRUE;
 }
 
 static bool8 CallScript_GiveSSTicketAndDoHallOfFame(void)
 {
-    ScriptContext_SetupScript(DebugScript_081C1D2A);
+    ScriptContext_SetupScript(DebugScript_GiveSSTicketAndSetGameClearFlags);
     CloseMenu();
     return TRUE;
 }
 
 static bool8 CallScript_GiveKyogreEgg(void)
 {
-    ScriptContext_SetupScript(DebugScript_081C1D35);
+    ScriptContext_SetupScript(DebugScript_GiveKyogreEgg);
     CloseMenu();
     return TRUE;
 }
 
-static bool8 CallScript_GiveAllItems(void)
+static bool8 CallScript_FillBag(void)
 {
-    ScriptContext_SetupScript(DebugScript_081C1D46);
+    ScriptContext_SetupScript(DebugScript_FillBag);
     CloseMenu();
     return TRUE;
 }
 
-static bool8 CallScript_GiveAllDecorations(void)
+static bool8 CallScript_FillDecorationStorage(void)
 {
-    ScriptContext_SetupScript(DebugScript_081C221F);
+    ScriptContext_SetupScript(DebugScript_FillDecorationStorage);
     CloseMenu();
     return TRUE;
 }
 
 static bool8 CallScript_GiveAllCoins(void)
 {
-    ScriptContext_SetupScript(DebugScript_081C23E2);
+    ScriptContext_SetupScript(DebugScript_AddMaxCoins);
     CloseMenu();
     return TRUE;
 }
 
 static bool8 CallScript_OpenSootopolisGym(void)
 {
-    ScriptContext_SetupScript(DebugScript_081C23E6);
+    ScriptContext_SetupScript(DebugScript_OpenSootopolisGym);
     CloseMenu();
     return TRUE;
 }
 
 static bool8 CallScript_SetMoneyTo0(void)
 {
-    ScriptContext_SetupScript(DebugScript_081C23F6);
-    CloseMenu();
-    return TRUE;
-}
-
-static bool8 CallScript_FillPartyWithBarboach(void)
-{
-    ScriptContext_SetupScript(DebugScript_081C2482);
+    ScriptContext_SetupScript(DebugScript_ClearMoney);
     CloseMenu();
     return TRUE;
 }
 
 static bool8 CallScript_FillPartyWithShroomish(void)
 {
-    ScriptContext_SetupScript(DebugScript_081C23FD);
+    ScriptContext_SetupScript(DebugScript_FillPartyWithShroomish);
     CloseMenu();
     return TRUE;
 }
 
-static bool8 CallScript_GiveBarboachEgg(void)
+static bool8 CallScript_FillPartyWithBarboach(void)
 {
-    ScriptContext_SetupScript(DebugScript_081C2518);
+    ScriptContext_SetupScript(DebugScript_FillPartyWithBarboach);
     CloseMenu();
     return TRUE;
 }
 
 static bool8 CallScript_GiveShroomishEgg(void)
 {
-    ScriptContext_SetupScript(DebugScript_081C2507);
+    ScriptContext_SetupScript(DebugScript_GiveShroomishEgg);
+    CloseMenu();
+    return TRUE;
+}
+
+static bool8 CallScript_GiveBarboachEgg(void)
+{
+    ScriptContext_SetupScript(DebugScript_GiveBarboachEgg);
     CloseMenu();
     return TRUE;
 }
