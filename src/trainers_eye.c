@@ -70,10 +70,10 @@ void sub_80F6C20(void)
 
     gPokenavState->selectedIndexOffset = 0;
     gPokenavState->windowTopIndex = 0;
-    gPokenavState->unk876E = 0;
-    gPokenavState->unk8772 = gPokenavState->numRegistered <= 8 ? gPokenavState->numRegistered - 1 : 7;
-    gPokenavState->unk8774 = gPokenavState->numRegistered - 1;
-    gPokenavState->unk87C9 = gPokenavState->unk8774 < 8 ? 0 : 1;
+    gPokenavState->listSelectedIndex = 0;
+    gPokenavState->lastVisibleListIndex = gPokenavState->numRegistered <= 8 ? gPokenavState->numRegistered - 1 : 7;
+    gPokenavState->lastListIndex = gPokenavState->numRegistered - 1;
+    gPokenavState->hasListScrollArrows = gPokenavState->lastListIndex < 8 ? 0 : 1;
 }
 
 void sub_80F6DB8(void)
@@ -81,28 +81,28 @@ void sub_80F6DB8(void)
     s32 r1 = 0;
     gPokenavState->loadId = r1;
     sub_80F6E04(0);
-    gPokenavState->unkD15A = -72;
-    sub_80F2F7C(0);
-    gPokenavState->currIndex = gPokenavState->unk876E;
+    gPokenavState->trainerEyesPortraitXOffset = -72;
+    CreateOrUpdateTrainerEyesPortrait(0);
+    gPokenavState->currIndex = gPokenavState->listSelectedIndex;
 }
 
 void sub_80F6E04(u8 loadId)
 {
-    u16 index = gPokenavState->trainersEye[gPokenavState->unk876E].opponentId;
+    u16 index = gPokenavState->trainersEye[gPokenavState->listSelectedIndex].opponentId;
     u8 trainerPic = gTrainers[index].trainerPic;
-    DecompressPicFromTable_2(&gTrainerFrontPicTable[trainerPic], gTrainerFrontPicCoords[trainerPic].size, 1, gPokenavState->unk131E4, gPokenavState->unkD1E4[loadId], trainerPic);
-    LZ77UnCompWram(gTrainerFrontPicPaletteTable[trainerPic].data, gPokenavState->unk0[loadId]);
+    DecompressPicFromTable_2(&gTrainerFrontPicTable[trainerPic], gTrainerFrontPicCoords[trainerPic].size, 1, gPokenavState->spriteGfxScratchBuffer, gPokenavState->spriteGfxBuffers[loadId], trainerPic);
+    LZ77UnCompWram(gTrainerFrontPicPaletteTable[trainerPic].data, gPokenavState->portraitPaletteBuffers[loadId]);
 }
 
 bool8 sub_80F6E9C(void)
 {
-    if (gPokenavState->unkD15A == 0)
+    if (gPokenavState->trainerEyesPortraitXOffset == 0)
     {
         return FALSE;
     }
-    if ((gPokenavState->unkD15A += 8) >= 0)
+    if ((gPokenavState->trainerEyesPortraitXOffset += 8) >= 0)
     {
-        gPokenavState->unkD15A = 0;
+        gPokenavState->trainerEyesPortraitXOffset = 0;
         return FALSE;
     }
     return TRUE;
@@ -110,13 +110,13 @@ bool8 sub_80F6E9C(void)
 
 bool8 sub_80F6ED4(void)
 {
-    if (gPokenavState->unkD15A == -72)
+    if (gPokenavState->trainerEyesPortraitXOffset == -72)
     {
         return FALSE;
     }
-    if ((gPokenavState->unkD15A -= 8) <= -72)
+    if ((gPokenavState->trainerEyesPortraitXOffset -= 8) <= -72)
     {
-        gPokenavState->unkD15A = -72;
+        gPokenavState->trainerEyesPortraitXOffset = -72;
         return FALSE;
     }
     return TRUE;
@@ -195,17 +195,17 @@ void sub_80F700C(u8 *str, u16 index)
 
 void sub_80F708C(s8 delta)
 {
-    gPokenavState->unk876E += delta;
-    if (gPokenavState->unk876E < 0)
+    gPokenavState->listSelectedIndex += delta;
+    if (gPokenavState->listSelectedIndex < 0)
     {
-        gPokenavState->unk876E = gPokenavState->unk8774;
+        gPokenavState->listSelectedIndex = gPokenavState->lastListIndex;
     }
-    if (gPokenavState->unk876E > gPokenavState->unk8774)
+    if (gPokenavState->listSelectedIndex > gPokenavState->lastListIndex)
     {
-        gPokenavState->unk876E = 0;
+        gPokenavState->listSelectedIndex = 0;
     }
-    gPokenavState->unkBC94 = delta;
-    gPokenavState->currIndex = gPokenavState->unk876E;
+    gPokenavState->detailSelectionDelta = delta;
+    gPokenavState->currIndex = gPokenavState->listSelectedIndex;
     gPokenavState->helperState = 0;
 }
 
@@ -222,14 +222,14 @@ bool8 sub_80F70FC(void)
         gPokenavState->helperState++;
         break;
     case 2:
-        sub_80F2F7C(0);
+        CreateOrUpdateTrainerEyesPortrait(0);
         gPokenavState->helperState++;
         break;
     case 3:
-        sub_80F700C(gPokenavState->unk8788, gPokenavState->unk876E);
-        sub_80F43D4(gPokenavState->unk8788);
-        sub_80F105C();
-        sub_80F0FFC(gPokenavState->unk876E);
+        sub_80F700C(gPokenavState->pokenavTextBuffer, gPokenavState->listSelectedIndex);
+        UpdateTrainerEyesNameSprites(gPokenavState->pokenavTextBuffer);
+        RedrawSelectedTrainerEyesListRow();
+        PrintTrainerEyesLocation(gPokenavState->listSelectedIndex);
         gPokenavState->helperState++;
         break;
     case 4:
@@ -239,14 +239,14 @@ bool8 sub_80F70FC(void)
         // fallthrough
     case 5:
         if (gPokenavState->unkBC95 < 2){
-            sub_80F0D5C();
+            PrintTrainerEyesDescriptionStep();
             gPokenavState->unkBC95++;
             break;
         }
         gPokenavState->helperState++;
         // fallthrough
     case 6:
-        if (!sub_80F6E9C() && !sub_80F0D5C())
+        if (!sub_80F6E9C() && !PrintTrainerEyesDescriptionStep())
             gPokenavState->helperState++;
         break;
     default:

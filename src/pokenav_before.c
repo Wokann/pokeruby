@@ -34,7 +34,7 @@ struct UnknownPokenav0
     /* 0x0000 */ u8 var0[0x0300];
     /* 0x0300 */ void (*currentMenuCb1)(void);
     /* 0x0304 */ u16 callbackStep;
-    /* 0x0306 */ u16 var306;
+    /* 0x0306 */ u16 loadState;
     /* 0x0308 */ u32 palettes;
     /* 0x030C */ u8 fill030C[0x6a9f];
     /* 0x6dab */ u8 isPokenavInitialized;
@@ -65,13 +65,13 @@ struct UnknownPokenav0
     /* 0x876C */ u8 fill876C[0x2];
     /* 0x876E */ u8 var876E;
     /* 0x876F */ u8 fill876F[0x5];
-    /* 0x8774 */ s16 var8774;
+    /* 0x8774 */ s16 lastListIndex;
     /* 0x8776 */ u8 fill8776[0x55];
-    /* 0x87CB */ u8 var87CB;
+    /* 0x87CB */ u8 canScrollConditionGraph;
     /* 0x87CC */ u8 fill87CC[0xC];
     /* 0x87D8 */ u8 conditionDataId;
     /* 0x87D9 */ u8 fill87D9[0x1];
-    /* 0x87DA */ s16 var87DA;
+    /* 0x87DA */ s16 conditionListCount;
     /* 0x87DC */ s16 currIndex;
     /* 0x87DE */ u8 fill87DE[0x4a];
     /* 0x8828 */ u8 playerPartyCount;
@@ -196,14 +196,14 @@ const u8 *const gPokenavConditionSearchDescriptions[] =
 
 #include "data/region_map/city_map_entries.h"
 
-void sub_80F0A24(u16, u16);
-void sub_80F0A74(u16, u16);
+void PrintPokenavMonListRow(u16, u16);
+void PrintTrainerEyesListRow(u16, u16);
 
 void (*const gPokenavListRowPrinters[])(u16, u16) =
 {
-    sub_80F0A24,
-    sub_80F0A24,
-    sub_80F0A74,
+    PrintPokenavMonListRow,
+    PrintPokenavMonListRow,
+    PrintTrainerEyesListRow,
 };
 
 static const u16 sSpinningPokenav_Pal[] = INCBIN_U16("graphics/pokenav/nav_icon.gbapal");
@@ -739,7 +739,7 @@ static const struct OamData sOamData_UpDownArrow =
     .affineParam = 0,
 };
 
-void sub_80F31AC(struct Sprite *);
+void SpriteCB_UpdatePokenavListUpDownArrow(struct Sprite *);
 
 const struct SpriteTemplate gSpriteTemplate_UpDownArrow =
 {
@@ -749,7 +749,7 @@ const struct SpriteTemplate gSpriteTemplate_UpDownArrow =
     .anims = sAnims_UpDownArrow,
     .images = NULL,
     .affineAnims = gDummySpriteAffineAnimTable,
-    .callback = sub_80F31AC,
+    .callback = SpriteCB_UpdatePokenavListUpDownArrow,
 };
 
 static const struct OamData sOam_ConditionSelectionIcon =
@@ -1160,25 +1160,25 @@ void CB2_InitPokeNav()
         ScanlineEffect_Stop();
         break;
     case 7:
-        sub_80F1A90();
+        InitPokenavMenuOptionGfx();
         gMain.state++;
     case 8:
-        if (sub_80F1AC4())
+        if (LoadPokenavMenuOptionGfxStep())
             return;
         break;
     case 9:
-        sub_80F2688();
+        InitPokenavMenuHeaderGfx();
         gMain.state++;
         // fall through
     case 10:
-        if (sub_80F26BC())
+        if (LoadPokenavMenuHeaderGfxStep())
             return;
         break;
     case 11:
-        sub_80F36F0();
+        InitRibbonIconGfx();
         gMain.state++;
     case 12:
-        if (sub_80F3724())
+        if (LoadRibbonIconGfxStep())
             return;
         break;
     case 13:
@@ -1190,7 +1190,7 @@ void CB2_InitPokeNav()
         PlaySE(SE_POKENAV_ON);
         SetMainCallback2(&CB2_Pokenav);
         SetVBlankCallback(&VBlankCB_Pokenav);
-        sub_80F1A74();
+        StopRegionMapLinkLandmarks();
         break;
     }
 
@@ -1211,8 +1211,8 @@ void InitPokenavResources()
     gPokenavState->playerPartyCount = CalculatePlayerPartyCount();
     gPokenavState->mainMenuCursorPos = 0;
     gPokenavState->needsDraw = FALSE;
-    gPokenavState->unk8768 = 0;
-    gPokenavState->unkCED0 = 0;
+    gPokenavState->portraitSprite = 0;
+    gPokenavState->trainerEyesPortraitSprite = 0;
 
     for (i = 0; i < ARRAY_COUNT(gPokenavState->conditions[3]); ++i)
     {
@@ -1244,7 +1244,7 @@ void VBlankCB_Pokenav()
     LoadOam();
     ProcessSpriteCopyRequests();
     TransferPlttBuffer();
-    sub_80F1FF0();
+    UpdateMenuOptionBlendRegisters();
 }
 
 void VBlankCB_RegionMap()
@@ -1253,7 +1253,7 @@ void VBlankCB_RegionMap()
     ProcessSpriteCopyRequests();
     TransferPlttBuffer();
     UpdateRegionMapVideoRegs();
-    sub_80EFE7C();
+    UpdateRegionMapCityBanner();
 }
 
 void VBlankCB_PokenavConditionGraph()
@@ -1307,7 +1307,7 @@ void OpenPokenavMenuInitial()
         gPokenavState->callbackStep++;
         break;
     case 1:
-        sub_80F3FF0();
+        InitPokenavSpinningIconSprite();
         gPokenavState->callbackStep++;
         // fall through
     case 2:
@@ -1319,26 +1319,26 @@ void OpenPokenavMenuInitial()
         gPokenavState->callbackStep++;
         break;
     case 4:
-        sub_80EEE20();
+        InitPokenavBackground();
         gPokenavState->callbackStep++;
         // fall through
     case 5:
-        if (!sub_80EEE54())
+        if (!LoadPokenavBackgroundStep())
 		{
-			sub_80EEE08();
+			ResetPokenavSetupStep();
 			gPokenavState->callbackStep++;
 		}
         break;
     case 6:
-        sub_80EF248(0);
+        InitPokenavMenuGfx(0);
         gPokenavState->callbackStep++;
         // fall through
     case 7:
-        if (!sub_80EF284(0))
+        if (!LoadPokenavMenuGfxStep(0))
 			gPokenavState->callbackStep++;
         break;
     case 8:
-        sub_80F1B8C(0);
+        InitPokenavMenuOptionSprites(0);
         gPokenavState->callbackStep++;
 		// fall through
     case 9:
@@ -1362,11 +1362,11 @@ void OpenPokenavMenuInitial()
 			gPokenavState->callbackStep++;
         break;
     case 14:
-        sub_80F2C80(POKENAV_GFX_MAIN_MENU);
+        BeginPokenavLeftHeaderLoad(POKENAV_GFX_MAIN_MENU);
         gPokenavState->callbackStep++;
         // fall through
     case 15:
-        if (!sub_80F2CBC(POKENAV_GFX_MAIN_MENU))
+        if (!LoadPokenavLeftHeaderStep(POKENAV_GFX_MAIN_MENU))
 			gPokenavState->callbackStep++;
         break;
     case 16:
@@ -1374,7 +1374,7 @@ void OpenPokenavMenuInitial()
         gPokenavState->callbackStep++;
         break;
     case 17:
-        if (!sub_80F1E50())
+        if (!UpdateMenuOptionEntryHighlight())
         {
             PrintCurrentOptionDescription(0, 0);
             SetPokenavCallback(&HandleMainMenuInput);
@@ -1398,20 +1398,20 @@ void OpenPokenavMenuNotInitial()
             SetPokenavDisplayForMenu();
             gPokenavState->cursorPos = gPokenavState->mainMenuCursorPos;
             gPokenavState->menuItemCount = 5;
-            sub_80EEE08();
+            ResetPokenavSetupStep();
             gPokenavState->callbackStep++;
         }
         break;
     case 1:
-        sub_80EF248(0);
+        InitPokenavMenuGfx(0);
         gPokenavState->callbackStep++;
         // fall through
     case 2:
-        if (!sub_80EF284(0))
+        if (!LoadPokenavMenuGfxStep(0))
 			gPokenavState->callbackStep++;
         break;
     case 3:
-        sub_80F1B8C(0);
+        InitPokenavMenuOptionSprites(0);
         gPokenavState->callbackStep++;
         // fall through
     case 4:
@@ -1440,11 +1440,11 @@ void OpenPokenavMenuNotInitial()
         gPokenavState->callbackStep++;
         break;
     case 10:
-        sub_80F2C80(POKENAV_GFX_MAIN_MENU);
+        BeginPokenavLeftHeaderLoad(POKENAV_GFX_MAIN_MENU);
         gPokenavState->callbackStep++;
         // fall through
     case 11:
-        if (!sub_80F2CBC(POKENAV_GFX_MAIN_MENU))
+        if (!LoadPokenavLeftHeaderStep(POKENAV_GFX_MAIN_MENU))
 			gPokenavState->callbackStep++;
         break;
     case 12:
@@ -1452,7 +1452,7 @@ void OpenPokenavMenuNotInitial()
         gPokenavState->callbackStep++;
         break;
     case 13:
-        if (!sub_80F1E50())
+        if (!UpdateMenuOptionEntryHighlight())
         {
             PrintCurrentOptionDescription(0, gPokenavState->cursorPos);
 			SetPokenavCallback(&HandleMainMenuInput);
@@ -1527,15 +1527,15 @@ void HandleMainMenuInput()
         }
         break;
     case 1:
-        sub_80F208C();
+        ResetMenuOptionBlendOnPokenavExit();
         SetPokenavCallback(&ShutdownPokenav);
         break;
     case 2:
-        sub_80F6208();
+        InitAnyMonHasRibbonScan();
         gPokenavState->callbackStep++;
         // fall through
     case 3:
-        if (!sub_80F6250())
+        if (!AnyMonHasRibbonScanStep())
 			gPokenavState->callbackStep++;
         break;
     case 4:
@@ -1597,7 +1597,7 @@ void OpenPokenavRegionMap()
         gPokenavState->callbackStep++;
         break;
     case 1:
-        if (!sub_80F1F10())
+        if (!UpdateMenuOptionSpritesSlideOut())
         {
             if (gSaveBlock2.regionMapZoom)
                 textId = HELPBAR_MAP_ZOOMED_IN;
@@ -1631,23 +1631,23 @@ void OpenPokenavRegionMap()
         gPokenavState->callbackStep++;
         break;
     case 6:
-        sub_80EF840();
+        InitPokenavRegionMapGfx();
         gPokenavState->callbackStep++;
         // fall through
     case 7:
-        if (!sub_80EF874())
+        if (!LoadPokenavRegionMapGfxStep())
 			gPokenavState->callbackStep++;
         break;
     case 8:
-        sub_80F2C80(POKENAV_GFX_MAP_MENU);
+        BeginPokenavLeftHeaderLoad(POKENAV_GFX_MAP_MENU);
         gPokenavState->callbackStep++;
         // fall through
     case 9:
-        if (!sub_80F2CBC(POKENAV_GFX_MAP_MENU))
+        if (!LoadPokenavLeftHeaderStep(POKENAV_GFX_MAP_MENU))
 			gPokenavState->callbackStep++;
         break;
     case 0xA:
-        sub_80F2DD8();
+        CreatePokenavRegionMapIcons();
         SetVBlankCallback(&VBlankCB_RegionMap);
         gPokenavState->callbackStep++;
         break;
@@ -1714,7 +1714,7 @@ void HandleRegionMapInput()
         {
 			if (!gPokenavState->regionMap.zoomed)
 			{
-				sub_80EFBB0();
+				UpdateRegionMapHelpBar();
 				gPokenavState->callbackStep = 0;
 			}
 			else
@@ -1726,7 +1726,7 @@ void HandleRegionMapInput()
     case 3:
         if (!UpdateRegionMapBgYForZoom(0))
         {
-			sub_80EFBB0();
+			UpdateRegionMapHelpBar();
 			gPokenavState->callbackStep = 0;
 		}
         break;
@@ -1737,7 +1737,7 @@ void HandleRegionMapInput()
     case 5:
         if (!gPaletteFade.active)
         {
-			sub_80F2DF4();
+			FreePokenavRegionMapIcons();
 			HideMainOrSubMenuLeftHeader(POKENAV_GFX_MAP_MENU);
 			gSaveBlock2.regionMapZoom = (gPokenavState->regionMap.zoomed == TRUE) ? TRUE : FALSE;
 			SetPokenavCallback(&OpenPokenavMenuNotInitial);
@@ -1854,19 +1854,19 @@ void RestorePokenavConditionMenu()
 			SetPokenavDisplayForMenu();
 			gPokenavState->cursorPos = gPokenavState->conditionMenuCursorPos;
 			gPokenavState->menuItemCount = 3;
-			sub_80EEE08();
+			ResetPokenavSetupStep();
 			gPokenavState->callbackStep++;
 		}
         break;
     case 1:
-        sub_80EF248(1);
+        InitPokenavMenuGfx(1);
         gPokenavState->callbackStep++;
     case 2:
-        if (!sub_80EF284(1))
+        if (!LoadPokenavMenuGfxStep(1))
 			gPokenavState->callbackStep++;
         break;
     case 3:
-        sub_80F1B8C(1);
+        InitPokenavMenuOptionSprites(1);
         gPokenavState->callbackStep++;
     case 4:
         if (!CreateMenuOptionSprites(1))
@@ -1894,11 +1894,11 @@ void RestorePokenavConditionMenu()
 			gPokenavState->callbackStep++;
         break;
     case 10:
-        sub_80F2C80(POKENAV_GFX_CONDITION_MENU);
+        BeginPokenavLeftHeaderLoad(POKENAV_GFX_CONDITION_MENU);
         gPokenavState->callbackStep++;
 		// fall through
     case 11:
-        if (!sub_80F2CBC(POKENAV_GFX_CONDITION_MENU))
+        if (!LoadPokenavLeftHeaderStep(POKENAV_GFX_CONDITION_MENU))
 			gPokenavState->callbackStep++;
         break;
     case 12:
@@ -1906,7 +1906,7 @@ void RestorePokenavConditionMenu()
         gPokenavState->callbackStep++;
         break;
     case 13:
-        if (!sub_80F1E50())
+        if (!UpdateMenuOptionEntryHighlight())
         {
 			PrintCurrentOptionDescription(1, gPokenavState->cursorPos);
 			SetPokenavCallback(&HandleConditionMenuInput);
@@ -1998,29 +1998,29 @@ void ReturnToConditionSearchMenu()
         gPokenavState->callbackStep++;
         break;
     case 4:
-        sub_80F2D6C(POKENAV_GFX_CONDITION_MENU);
+        DestroyPokenavLeftHeaderSprites(POKENAV_GFX_CONDITION_MENU);
         gPokenavState->callbackStep++;
         break;
     case 5:
-        sub_80F2D6C(POKENAV_GFX_SUBMENUS_START);
+        DestroyPokenavLeftHeaderSprites(POKENAV_GFX_SUBMENUS_START);
         gPokenavState->callbackStep++;
         break;
     case 6:
         gPokenavState->cursorPos = gPokenavState->conditionSearchCursorPos;
         gPokenavState->menuItemCount = 0x6;
-        sub_80EEE08();
+        ResetPokenavSetupStep();
         gPokenavState->callbackStep++;
         break;
     case 7:
-        sub_80EF248(0x2);
+        InitPokenavMenuGfx(0x2);
         gPokenavState->callbackStep++;
         // fall through
     case 8:
-        if (!sub_80EF284(0x2))
+        if (!LoadPokenavMenuGfxStep(0x2))
 			gPokenavState->callbackStep++;
         break;
     case 9:
-        sub_80F1B8C(2);
+        InitPokenavMenuOptionSprites(2);
         gPokenavState->callbackStep++;
         // fall through
     case 10:
@@ -2049,29 +2049,29 @@ void ReturnToConditionSearchMenu()
 			gPokenavState->callbackStep++;
         break;
     case 16:
-        sub_80F2C80(POKENAV_GFX_CONDITION_MENU);
+        BeginPokenavLeftHeaderLoad(POKENAV_GFX_CONDITION_MENU);
         gPokenavState->callbackStep++;
         // fall through
     case 17:
-        if (!sub_80F2CBC(POKENAV_GFX_CONDITION_MENU))
+        if (!LoadPokenavLeftHeaderStep(POKENAV_GFX_CONDITION_MENU))
         {
-			gPokenavState->unk306 = 0;
+			gPokenavState->loadState = 0;
 			gPokenavState->callbackStep++;
 		}
         break;
     case 18:
-        sub_80F2C80(POKENAV_GFX_SEARCH_MENU);
+        BeginPokenavLeftHeaderLoad(POKENAV_GFX_SEARCH_MENU);
         gPokenavState->callbackStep++;
         // fall through
     case 19:
-        if (!sub_80F2CBC(POKENAV_GFX_SEARCH_MENU))
+        if (!LoadPokenavLeftHeaderStep(POKENAV_GFX_SEARCH_MENU))
         {
 			StartOptionAnimations_Enter();
 			gPokenavState->callbackStep++;
 		}
         break;
     case 20:
-        if (!sub_80F1E50())
+        if (!UpdateMenuOptionEntryHighlight())
 		{
 			PrintCurrentOptionDescription(2, gPokenavState->cursorPos);
 			SetPokenavCallback(&HandleConditionSearchMenuInput);
@@ -2095,7 +2095,7 @@ void OpenConditionSearchResults()
         gPokenavState->callbackStep++;
         break;
     case 1:
-        if (!sub_80F1F10())
+        if (!UpdateMenuOptionSpritesSlideOut())
         {
 			PrintHelpBarText(HELPBAR_CONDITION_MON_LIST);
 			gPokenavState->callbackStep++;
@@ -2122,11 +2122,11 @@ void OpenConditionSearchResults()
         gPokenavState->callbackStep++;
         break;
     case 5:
-        sub_80F4D44();
+        InitConditionSearchResults();
         gPokenavState->callbackStep++;
         // fall through
     case 6:
-        if (!sub_80F4D88())
+        if (!BuildConditionSearchResultsStep())
             gPokenavState->callbackStep += 2;
         else
 			gPokenavState->callbackStep += 1;
@@ -2140,11 +2140,11 @@ void OpenConditionSearchResults()
 			gPokenavState->callbackStep++;
         break;
     case 9:
-        sub_80F0264(0);
+        InitPokenavListScreen(0);
         gPokenavState->callbackStep++;
         // fall through
     case 10:
-        if (!sub_80F02A0())
+        if (!LoadPokenavListScreenStep())
 			gPokenavState->callbackStep++;
         break;
     case 11:
@@ -2167,27 +2167,27 @@ void OpenConditionSearchResults()
     case 15:
         if (!gPaletteFade.active)
         {
-			gPokenavState->unk306 = 0;
+			gPokenavState->loadState = 0;
 			gPokenavState->callbackStep++;
 		}
         break;
     case 16:
-        sub_80F2C80(POKENAV_GFX_CONDITION_MENU);
+        BeginPokenavLeftHeaderLoad(POKENAV_GFX_CONDITION_MENU);
         gPokenavState->callbackStep++;
         // fall through
     case 17:
-        if (!sub_80F2CBC(POKENAV_GFX_CONDITION_MENU))
+        if (!LoadPokenavLeftHeaderStep(POKENAV_GFX_CONDITION_MENU))
         {
-			gPokenavState->unk306 = 0;
+			gPokenavState->loadState = 0;
 			gPokenavState->callbackStep++;
 		}
         break;
     case 18:
-        sub_80F2C80(gPokenavState->conditionSearchCursorPos + POKENAV_GFX_COOL_MENU);
+        BeginPokenavLeftHeaderLoad(gPokenavState->conditionSearchCursorPos + POKENAV_GFX_COOL_MENU);
         gPokenavState->callbackStep++;
         // fall through
     case 19:
-        if (!sub_80F2CBC(gPokenavState->conditionSearchCursorPos + POKENAV_GFX_COOL_MENU))
+        if (!LoadPokenavLeftHeaderStep(gPokenavState->conditionSearchCursorPos + POKENAV_GFX_COOL_MENU))
 		{
 			SetPokenavCallback(&HandleConditionSearchInput);
 #if DEBUG
@@ -2204,11 +2204,11 @@ void HandleConditionSearchInput()
     switch (gPokenavState->callbackStep)
     {
     case 0:
-        switch (sub_80F5DD4())
+        switch (HandlePokenavListDpadInput())
         {
         case 1:
             PlaySE(SE_SELECT);
-            ShowMapNamePopUpWindow();
+            PrintPokenavListIndexOrRank();
             return;
         case 2:
             PlaySE(SE_SELECT);
@@ -2231,10 +2231,10 @@ void HandleConditionSearchInput()
         }
         break;
     case 1:
-        if (!sub_80F0718())
+        if (!UpdatePokenavListScroll())
         {
-			ShowMapNamePopUpWindow();
-			sub_80F3264();
+			PrintPokenavListIndexOrRank();
+			RefreshPokenavListArrowVisibility();
 			gPokenavState->callbackStep++;
 		}
         break;
@@ -2259,7 +2259,7 @@ void OpenConditionSearchListFromGraph()
         break;
     case 1:
         SetPokenavDisplayForTransition();
-        sub_80F6134();
+        RestorePokenavListSelection();
         gPokenavState->callbackStep++;
         break;
     case 2:
@@ -2267,11 +2267,11 @@ void OpenConditionSearchListFromGraph()
         gPokenavState->callbackStep++;
         break;
     case 3:
-        sub_80F0264(0);
+        InitPokenavListScreen(0);
         gPokenavState->callbackStep++;
         // fall through
     case 4:
-        if (!sub_80F02A0())
+        if (!LoadPokenavListScreenStep())
 			gPokenavState->callbackStep++;
         break;
     case 5:
@@ -2325,11 +2325,11 @@ void PokenavCallback_Init_ConditionGraph_Search()
         gPokenavState->callbackStep++;
         break;
     case 4:
-        sub_80EFF34();
+        InitConditionGraphScreen();
         gPokenavState->callbackStep++;
         // fall through
     case 5:
-        if (!sub_80EFF68())
+        if (!LoadConditionGraphScreenStep())
 			gPokenavState->callbackStep++;
         break;
     case 6:
@@ -2364,7 +2364,7 @@ void PokenavCallback_Init_ConditionGraph_Party()
         gPokenavState->callbackStep++;
         break;
     case 1:
-        if (!sub_80F1F10())
+        if (!UpdateMenuOptionSpritesSlideOut())
         {
 			PrintHelpBarText(HELPBAR_CONDITION_PARTY);
 			gPokenavState->callbackStep++;
@@ -2397,11 +2397,11 @@ void PokenavCallback_Init_ConditionGraph_Party()
         gPokenavState->callbackStep++;
         break;
     case 6:
-        sub_80EFF34();
+        InitConditionGraphScreen();
         gPokenavState->callbackStep++;
         // fall through
     case 7:
-        if (!sub_80EFF68())
+        if (!LoadConditionGraphScreenStep())
 			gPokenavState->callbackStep++;
         break;
     case 8:
@@ -2427,18 +2427,18 @@ void PokenavCallback_Init_ConditionGraph_Party()
 			gPokenavState->callbackStep++;
         break;
     case 13:
-        sub_80F2C80(POKENAV_GFX_CONDITION_MENU);
+        BeginPokenavLeftHeaderLoad(POKENAV_GFX_CONDITION_MENU);
         gPokenavState->callbackStep++;
     case 14:
-        if (!sub_80F2CBC(POKENAV_GFX_CONDITION_MENU))
+        if (!LoadPokenavLeftHeaderStep(POKENAV_GFX_CONDITION_MENU))
 			gPokenavState->callbackStep++;
         break;
     case 15:
-        sub_80F2C80(POKENAV_GFX_PARTY_MENU);
+        BeginPokenavLeftHeaderLoad(POKENAV_GFX_PARTY_MENU);
         gPokenavState->callbackStep++;
         // fall through
     case 16:
-        if (!sub_80F2CBC(POKENAV_GFX_PARTY_MENU))
+        if (!LoadPokenavLeftHeaderStep(POKENAV_GFX_PARTY_MENU))
 		{
 			SetPokenavCallback(&HandlePokenavConditionGraph);
 #if DEBUG
@@ -2454,7 +2454,7 @@ void DoConditionGraphEnterTransition(void);
 void ToggleGraphData(bool8);
 void OpenConditionMonMarkingsMenu(void);
 void SaveAndCloseConditionMonMarkingsMenu(void);
-void sub_80F2F48(void);
+void DestroyPokenavPortraitSprite(void);
 void DestroyConditionMonMarkingsSprite(void);
 void DestroyConditionPartyPokeballIndicators(void);
 void DoConditionGraphExitTransition(void);
@@ -2487,7 +2487,7 @@ void HandlePokenavConditionGraph(void)
     case 4:
         if (JOY_HELD(DPAD_UP))
         {
-            if (gPokenavState->unk87CB && (
+            if (gPokenavState->canScrollConditionGraph && (
                 gPokenavState->inSearchMode == FALSE
                 || gPokenavState->currIndex != 0
             ))
@@ -2501,9 +2501,9 @@ void HandlePokenavConditionGraph(void)
         }
         if (JOY_HELD(DPAD_DOWN))
         {
-            if (gPokenavState->unk87CB && (
+            if (gPokenavState->canScrollConditionGraph && (
                 gPokenavState->inSearchMode == FALSE
-                || gPokenavState->currIndex < gPokenavState->unk8774
+                || gPokenavState->currIndex < gPokenavState->lastListIndex
             ))
             {
                 PlaySE(SE_SELECT);
@@ -2525,7 +2525,7 @@ void HandlePokenavConditionGraph(void)
         {
             if (gPokenavState->inSearchMode == FALSE)
             {
-                if (gPokenavState->currIndex == gPokenavState->unk87DA - 1)
+                if (gPokenavState->currIndex == gPokenavState->conditionListCount - 1)
                 {
                     PlaySE(SE_SELECT);
                     gPokenavState->callbackStep = 9;
@@ -2543,7 +2543,7 @@ void HandlePokenavConditionGraph(void)
         }
         break;
     case 5:
-        if (!gpu_sync_bg_show())
+        if (!UpdateConditionGraphMonScroll())
         {
             CreateConditionSparkleSprites();
             gPokenavState->callbackStep = 6;
@@ -2570,7 +2570,7 @@ void HandlePokenavConditionGraph(void)
         if (!ConditionMenu_UpdateMonExit())
         {
             ToggleGraphData(FALSE);
-            sub_80F2F48();
+            DestroyPokenavPortraitSprite();
             BeginNormalPaletteFade(gPokenavState->palettes, -1, 0, 16, RGB_BLACK);
             gPokenavState->callbackStep = 11;
         }
@@ -2581,12 +2581,12 @@ void HandlePokenavConditionGraph(void)
         if (!gPaletteFade.active)
         {
             FreeConditionSparkles();
-            sub_80F5BDC();
+            StopConditionGraphScanlineEffect();
             if (!gPokenavState->inSearchMode)
             {
                 DestroyConditionPartyPokeballIndicators();
-                sub_80F2D6C(POKENAV_GFX_CONDITION_MENU);
-                sub_80F2D6C(POKENAV_GFX_PARTY_MENU);
+                DestroyPokenavLeftHeaderSprites(POKENAV_GFX_CONDITION_MENU);
+                DestroyPokenavLeftHeaderSprites(POKENAV_GFX_PARTY_MENU);
                 SetPokenavCallback(RestorePokenavConditionMenu);
             }
             else
@@ -2614,7 +2614,7 @@ void OpenRibbonsMonList()
         gPokenavState->callbackStep++;
         break;
     case 1:
-        if (!sub_80F1F10())
+        if (!UpdateMenuOptionSpritesSlideOut())
         {
 			PrintHelpBarText(HELPBAR_RIBBONS_MON_LIST);
 			gPokenavState->callbackStep++;
@@ -2641,10 +2641,10 @@ void OpenRibbonsMonList()
         gPokenavState->callbackStep++;
         break;
     case 5:
-        sub_80F638C();
+        InitRibbonsMonList();
         gPokenavState->callbackStep++;
     case 6:
-        if (!sub_80F63D0())
+        if (!BuildRibbonsMonListStep())
             gPokenavState->callbackStep += 2;
         else
 			gPokenavState->callbackStep += 1;
@@ -2658,17 +2658,17 @@ void OpenRibbonsMonList()
 			gPokenavState->callbackStep++;
         break;
     case 9:
-        sub_80F0264(0x1);
+        InitPokenavListScreen(0x1);
         gPokenavState->callbackStep++;
     case 10:
-        if (!sub_80F02A0())
+        if (!LoadPokenavListScreenStep())
 			gPokenavState->callbackStep++;
         break;
     case 11:
-        sub_80F2C80(POKENAV_GFX_RIBBONS_MENU);
+        BeginPokenavLeftHeaderLoad(POKENAV_GFX_RIBBONS_MENU);
         gPokenavState->callbackStep++;
     case 12:
-        if (!sub_80F2CBC(POKENAV_GFX_RIBBONS_MENU))
+        if (!LoadPokenavLeftHeaderStep(POKENAV_GFX_RIBBONS_MENU))
 			gPokenavState->callbackStep++;
         break;
     case 13:
@@ -2704,11 +2704,11 @@ void HandleRibbonsMonListInput()
     switch (gPokenavState->callbackStep)
     {
     case 0:
-        switch (sub_80F5DD4())
+        switch (HandlePokenavListDpadInput())
         {
         case 1:
             PlaySE(SE_SELECT);
-            ShowMapNamePopUpWindow();
+            PrintPokenavListIndexOrRank();
             return;
         case 2:
             PlaySE(SE_SELECT);
@@ -2731,10 +2731,10 @@ void HandleRibbonsMonListInput()
         }
         break;
     case 1:
-        if (!sub_80F0718())
+        if (!UpdatePokenavListScroll())
         {
-			ShowMapNamePopUpWindow();
-			sub_80F3264();
+			PrintPokenavListIndexOrRank();
+			RefreshPokenavListArrowVisibility();
 			gPokenavState->callbackStep++;
 		}
         break;
@@ -2761,7 +2761,7 @@ void RibbonsMonMenu_ReturnToMainMenu()
         if (!gPaletteFade.active)
         {
 			DestroyListArrows();
-			sub_80F2D6C(POKENAV_GFX_RIBBONS_MENU);
+			DestroyPokenavLeftHeaderSprites(POKENAV_GFX_RIBBONS_MENU);
 			gPokenavState->callbackStep++;
 		}
         break;
@@ -2791,19 +2791,19 @@ void OpenRibbonsSummaryMenu()
         break;
     case 2:
         GetMonRibbons();
-        sub_80EEE08();
+        ResetPokenavSetupStep();
         gPokenavState->callbackStep++;
         break;
     case 3:
-        if (!sub_80F1080())
+        if (!LoadRibbonsSummaryScreenStep())
 			gPokenavState->callbackStep++;
         break;
     case 4:
         PrintHelpBarText(HELPBAR_RIBBONS_LIST);
-        sub_80F38B8();
+        InitRibbonsSummarySpriteGfx();
         gPokenavState->callbackStep++;
     case 5:
-        if (!sub_80F38EC())
+        if (!LoadRibbonsSummarySpriteGfxStep())
 			gPokenavState->callbackStep++;
         break;
     case 6:
@@ -2846,13 +2846,13 @@ void RibbonsSummaryHandleInput()
         if (JOY_REPEAT(DPAD_UP) && (gPokenavState->currIndex))
         {
 			PlaySE(SE_SELECT);
-			sub_80F6A4C(-1);
+			BeginRibbonsSummaryMonSwitch(-1);
 			gPokenavState->callbackStep++;
         }
-		else if (JOY_REPEAT(DPAD_DOWN) && gPokenavState->currIndex < gPokenavState->unk8774)
+		else if (JOY_REPEAT(DPAD_DOWN) && gPokenavState->currIndex < gPokenavState->lastListIndex)
 		{
             PlaySE(SE_SELECT);
-            sub_80F6A4C(1);
+            BeginRibbonsSummaryMonSwitch(1);
             gPokenavState->callbackStep++;
         }
         else if (JOY_NEW(A_BUTTON))
@@ -2868,7 +2868,7 @@ void RibbonsSummaryHandleInput()
         }
         break;
     case 2:
-        if (!sub_80F6AF0())
+        if (!UpdateRibbonsSummaryMonSwitch())
 			gPokenavState->callbackStep++;
         break;
     case 3:
@@ -2888,7 +2888,7 @@ void RibbonsSummaryHandleInput()
 		}
         break;
     case 6:
-        switch (sub_80F68E8())
+        switch (HandleRibbonsSummaryCursorInput())
         {
         case 1:
             PlaySE(SE_SELECT);
@@ -2907,11 +2907,11 @@ void RibbonsSummaryHandleInput()
         }
         break;
     case 7:
-        if (!sub_80F3BD4())
+        if (!UpdateRibbonZoomOutAndDestroySprite())
 			gPokenavState->callbackStep = 0x4;
         break;
     case 8:
-        if (!sub_80F3BD4())
+        if (!UpdateRibbonZoomOutAndDestroySprite())
 		{
 			PrintHelpBarText(HELPBAR_RIBBONS_LIST);
 			gPokenavState->callbackStep = 0;
@@ -2937,17 +2937,17 @@ void OpenRibbonsMonListFromRibbonsSummary()
         {
 			SetVBlankCallback(NULL);
 			SetPokenavDisplayForTransition();
-			sub_80F3C2C();
-			sub_80EEE08();
+			FreeRibbonsSummarySprites();
+			ResetPokenavSetupStep();
 			gPokenavState->callbackStep++;
 		}
         break;
     case 2:
-        sub_80F6134();
-        sub_80F0264(0x1);
+        RestorePokenavListSelection();
+        InitPokenavListScreen(0x1);
         gPokenavState->callbackStep++;
     case 3:
-        if (!sub_80F02A0())
+        if (!LoadPokenavListScreenStep())
 			gPokenavState->callbackStep++;
         break;
     case 4:
@@ -2989,7 +2989,7 @@ void OpenTrainerEyesList()
         gPokenavState->callbackStep++;
         break;
     case 1:
-        if (!sub_80F1F10())
+        if (!UpdateMenuOptionSpritesSlideOut())
         {
 			PrintHelpBarText(HELPBAR_TRAINER_EYES_LIST);
 			gPokenavState->callbackStep++;
@@ -3008,7 +3008,7 @@ void OpenTrainerEyesList()
 			SetVBlankCallback(NULL);
 			SetPokenavDisplayForTransition();
 			DestroyMovingDotsBgTask();
-			sub_80EEE08();
+			ResetPokenavSetupStep();
 			gPokenavState->callbackStep++;
 		}
         break;
@@ -3017,17 +3017,17 @@ void OpenTrainerEyesList()
         gPokenavState->callbackStep++;
         break;
     case 5:
-        sub_80F0264(0x2);
+        InitPokenavListScreen(0x2);
         gPokenavState->callbackStep++;
     case 6:
-        if (!sub_80F02A0())
+        if (!LoadPokenavListScreenStep())
 			gPokenavState->callbackStep++;
         break;
     case 7:
-        sub_80F2C80(POKENAV_GFX_TRAINER_EYES_MENU);
+        BeginPokenavLeftHeaderLoad(POKENAV_GFX_TRAINER_EYES_MENU);
         gPokenavState->callbackStep++;
     case 8:
-        if (!sub_80F2CBC(POKENAV_GFX_TRAINER_EYES_MENU))
+        if (!LoadPokenavLeftHeaderStep(POKENAV_GFX_TRAINER_EYES_MENU))
 			gPokenavState->callbackStep++;
         break;
     case 9:
@@ -3064,11 +3064,11 @@ void HandleTrainerEyesListInput()
     switch (gPokenavState->callbackStep)
     {
     case 0:
-        switch (sub_80F5DD4())
+        switch (HandlePokenavListDpadInput())
         {
         case 1:
             PlaySE(SE_SELECT);
-            sub_80F0FFC(gPokenavState->unk876E);
+            PrintTrainerEyesLocation(gPokenavState->listSelectedIndex);
             return;
         case 2:
             PlaySE(SE_SELECT);
@@ -3091,10 +3091,10 @@ void HandleTrainerEyesListInput()
         }
         break;
     case 1:
-        if (!sub_80F0718())
+        if (!UpdatePokenavListScroll())
         {
-			sub_80F0FFC(gPokenavState->unk876E);
-			sub_80F3264();
+			PrintTrainerEyesLocation(gPokenavState->listSelectedIndex);
+			RefreshPokenavListArrowVisibility();
 			gPokenavState->callbackStep++;
 		}
         break;
@@ -3116,19 +3116,19 @@ void HandleTrainerEyesDetails()
     case 0:
         ToggleListArrows(TRUE);
         PrintHelpBarText(HELPBAR_TRAINER_EYES_CHECK_PAGE);
-        sub_80F0B24();
+        InitTrainerEyesListErase();
         gPokenavState->callbackStep++;
         break;
     case 1:
-        if (!sub_80F0B44())
+        if (!EraseTrainerEyesListStep())
 			gPokenavState->callbackStep++;
         break;
     case 2:
-        sub_80F0F64();
+        BeginTrainerEyesDetailEnterScroll();
         gPokenavState->callbackStep++;
         break;
     case 3:
-        if (!sub_80F0FEC())
+        if (!UpdateTrainerEyesDetailScroll())
         {
 			sub_80F6FB8(0x1);
 			gPokenavState->callbackStep++;
@@ -3140,14 +3140,14 @@ void HandleTrainerEyesDetails()
         break;
     case 5:
         sub_80F700C((u8 *)(gSharedMem + 0x8788), *(u16 *)(gSharedMem + 0x8788 - 0x1A));
-        sub_80F42C4((u8 *)(gSharedMem + 0x8788));
+        CreateTrainerEyesNameSprites((u8 *)(gSharedMem + 0x8788));
         gPokenavState->callbackStep++;
         break;
     case 6:
         LoadTrainerEyesDescriptionLines();
         gPokenavState->callbackStep++;
     case 7:
-        if (!sub_80F6E9C() && !sub_80F0D5C())
+        if (!sub_80F6E9C() && !PrintTrainerEyesDescriptionStep())
 			gPokenavState->callbackStep++;
         break;
     case 8:
@@ -3157,7 +3157,7 @@ void HandleTrainerEyesDetails()
 			sub_80F708C(-1);
 			gPokenavState->callbackStep = 0x10;
         }
-        else if (JOY_HELD(DPAD_DOWN) && gPokenavState->currIndex < gPokenavState->unk8774)
+        else if (JOY_HELD(DPAD_DOWN) && gPokenavState->currIndex < gPokenavState->lastListIndex)
         {
 			PlaySE(SE_SELECT);
 			sub_80F708C(1);
@@ -3166,37 +3166,37 @@ void HandleTrainerEyesDetails()
 		else if (JOY_NEW(B_BUTTON))
 		{
             PlaySE(SE_SELECT);
-            sub_80F4394();
-            sub_80F0EC0();
+            DestroyTrainerEyesNameSprites();
+            InitTrainerEyesDescriptionErase();
             gPokenavState->callbackStep++;
         }
         break;
     case 9:
-        if (!sub_80F6ED4() && !sub_80F0EF4())
+        if (!sub_80F6ED4() && !EraseTrainerEyesDescriptionStep())
         {
 			sub_80F6FB8(0);
-			sub_80F2FB0();
+			DestroyTrainerEyesPortrait();
 			gPokenavState->callbackStep++;
 		}
         break;
     case 10:
-        sub_80F6134();
+        RestorePokenavListSelection();
         gPokenavState->callbackStep++;
         break;
     case 11:
-        sub_80F0FA0();
+        BeginTrainerEyesDetailExitScroll();
         gPokenavState->callbackStep++;
         break;
     case 12:
-        if (!sub_80F0FEC())
+        if (!UpdateTrainerEyesDetailScroll())
 			gPokenavState->callbackStep++;
         break;
     case 13:
-        sub_80F0C28();
+        InitTrainerEyesListRestore();
         gPokenavState->callbackStep++;
         break;
     case 14:
-        if (!sub_80F0C48())
+        if (!RestoreTrainerEyesListStep())
 			gPokenavState->callbackStep++;
         break;
     case 15:
@@ -3228,7 +3228,7 @@ void TrainerEyes_ReturnToMainMenu()
         if (!gPaletteFade.active)
         {
 			DestroyListArrows();
-			sub_80F2D6C(0x2);
+			DestroyPokenavLeftHeaderSprites(0x2);
 			sub_80F6FFC();
 			gPokenavState->callbackStep++;
 		}
@@ -3251,7 +3251,7 @@ void ShutdownPokenav()
     {
         if (!gPaletteFade.active)
         {
-			sub_80F5BDC();
+			StopConditionGraphScanlineEffect();
 			CB2_ReturnToFieldWithOpenMenu();
 		}
     }
@@ -3266,15 +3266,15 @@ void StartPokenavMenuTransition(u8 menuType, u8 cursorPos, u8 menuGfxId)
     gPokenavState->transitionGfxId = menuGfxId;
 }
 
-bool8 sub_80EF4F8(void);
-void sub_80EF490(u8);
+bool8 UpdatePokenavPaletteTransition(void);
+void StartPokenavPaletteTransition(u8);
 
 bool8 UpdatePokenavMenuTransition(void)
 {
     switch (gPokenavState->transitionStep)
     {
     case 0:
-        if (!sub_80F1F10())
+        if (!UpdateMenuOptionSpritesSlideOut())
         {
             if (gPokenavState->transitionGfxId != POKENAV_GFX_MENUS_END)
                 gPokenavState->transitionStep = 1;
@@ -3283,11 +3283,11 @@ bool8 UpdatePokenavMenuTransition(void)
         }
         break;
     case 1:
-        sub_80F2C80(gPokenavState->transitionGfxId);
+        BeginPokenavLeftHeaderLoad(gPokenavState->transitionGfxId);
         gPokenavState->transitionStep++;
         // fallthrough
     case 2:
-        if (!sub_80F2CBC(gPokenavState->transitionGfxId))
+        if (!LoadPokenavLeftHeaderStep(gPokenavState->transitionGfxId))
             gPokenavState->transitionStep++;
         break;
     case 3:
@@ -3304,7 +3304,7 @@ bool8 UpdatePokenavMenuTransition(void)
             gPokenavState->menuItemCount = 6;
             break;
         }
-        sub_80F1B8C(gPokenavState->transitionMenuType);
+        InitPokenavMenuOptionSprites(gPokenavState->transitionMenuType);
         gPokenavState->transitionStep++;
         // fallthrough
     case 4:
@@ -3317,18 +3317,18 @@ bool8 UpdatePokenavMenuTransition(void)
         break;
     case 6:
         StartOptionAnimations_Enter();
-        sub_80EF490(gPokenavState->transitionMenuType);
+        StartPokenavPaletteTransition(gPokenavState->transitionMenuType);
         gPokenavState->transitionStep++;
         break;
     case 7:
-        if (!sub_80F1E50())
+        if (!UpdateMenuOptionEntryHighlight())
         {
             PrintCurrentOptionDescription(gPokenavState->transitionMenuType, gPokenavState->cursorPos);
             gPokenavState->transitionStep++;
         }
         break;
     case 8:
-        if (!sub_80EF4F8())
+        if (!UpdatePokenavPaletteTransition())
         {
             gPokenavState->transitionStep++;
             return FALSE;
