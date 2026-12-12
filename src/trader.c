@@ -215,10 +215,10 @@ void DecorationItemsMenuAction_Trade(u8 taskId)
 {
     Menu_DestroyCursor();
     Menu_EraseWindowRect(0, 0, DISPLAY_TILE_WIDTH - 1, DISPLAY_TILE_HEIGHT - 1);
-    DestroyVerticalScrollIndicator(SCROLL_ARROW_UP);
-    DestroyVerticalScrollIndicator(SCROLL_ARROW_DOWN);
-    sub_80F9520(gUnknown_020388F7, 8);
-    BuyMenuFreeMemory();
+    DestroyScrollIndicatorArrow(SCROLL_ARROW_UP);
+    DestroyScrollIndicatorArrow(SCROLL_ARROW_DOWN);
+    DestroyDecorationMarkerSprites(gUnknown_020388F7, 8);
+    FreeScrollIndicatorPalette();
     if (IsSelectedDecorInThePC() == TRUE)
     {
         gSpecialVar_0x8006 = gCurDecorationItems[gCurDecorationIndex];

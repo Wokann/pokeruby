@@ -357,10 +357,10 @@ static bool8 InitPokeblockMenu(void)
             }
             break;
         case 12:
-            ClearVerticalScrollIndicatorPalettes();
+            ResetScrollIndicatorState();
             LoadScrollIndicatorPalette();
-            CreateVerticalScrollIndicators(SCROLL_ARROW_UP, 0xb0, 0x08);
-            CreateVerticalScrollIndicators(SCROLL_ARROW_DOWN, 0xb0, 0x98);
+            CreateScrollIndicatorArrow(SCROLL_ARROW_UP, 0xb0, 0x08);
+            CreateScrollIndicatorArrow(SCROLL_ARROW_DOWN, 0xb0, 0x98);
             gMain.state++;
             break;
         case 13:
@@ -606,19 +606,19 @@ static void DrawPokeblockInfo(bool8 isSwapping)
     }
     if (sPokeblockMenu.scrollOffset)
     {
-        SetVerticalScrollIndicators(SCROLL_ARROW_UP, VISIBLE);
+        SetScrollIndicatorArrowInvisibility(SCROLL_ARROW_UP, VISIBLE);
     }
     else
     {
-        SetVerticalScrollIndicators(SCROLL_ARROW_UP, INVISIBLE);
+        SetScrollIndicatorArrowInvisibility(SCROLL_ARROW_UP, INVISIBLE);
     }
     if (sPokeblockMenu.unk2 > sPokeblockMenu.unk3 && sPokeblockMenu.scrollOffset + sPokeblockMenu.unk3 != sPokeblockMenu.unk2)
     {
-        SetVerticalScrollIndicators(SCROLL_ARROW_DOWN, VISIBLE);
+        SetScrollIndicatorArrowInvisibility(SCROLL_ARROW_DOWN, VISIBLE);
     }
     else
     {
-        SetVerticalScrollIndicators(SCROLL_ARROW_DOWN, INVISIBLE);
+        SetScrollIndicatorArrowInvisibility(SCROLL_ARROW_DOWN, INVISIBLE);
     }
     for (i=0; i<FLAVOR_COUNT; i++)
     {
@@ -822,9 +822,9 @@ static void SwapPokeblockMenuItems(u8 taskId)
 
 static void sub_810C2B0(void)
 {
-    DestroyVerticalScrollIndicator(SCROLL_ARROW_UP);
-    DestroyVerticalScrollIndicator(SCROLL_ARROW_DOWN);
-    BuyMenuFreeMemory();
+    DestroyScrollIndicatorArrow(SCROLL_ARROW_UP);
+    DestroyScrollIndicatorArrow(SCROLL_ARROW_DOWN);
+    FreeScrollIndicatorPalette();
 }
 
 static void Task_FreeDataAndExitPokeblockCase(u8 taskId)
@@ -856,8 +856,8 @@ static void ShowPokeblockActionsWindow(u8 taskId)
     int v0 = 0;
     if (sPokeblockCaseId > 1)
         v0 = 2;
-    StopVerticalScrollIndicators(SCROLL_ARROW_UP);
-    StopVerticalScrollIndicators(SCROLL_ARROW_DOWN);
+    StopScrollIndicatorArrow(SCROLL_ARROW_UP);
+    StopScrollIndicatorArrow(SCROLL_ARROW_DOWN);
     BasicInitMenuWindow(&gPokeblockWindowTemplate);
     Menu_DrawStdWindowFrame(7, v0 + 4, 13, 11);
     PrintMenuActionTexts(8, v0 + 5, sNumPokeblockActions, sPokeblockMenuActions, sPokeblockActionIds);
@@ -924,7 +924,7 @@ static void sub_810C540(u8 taskId)
 
 static void PokeblockAction_Toss(u8 taskId)
 {
-    SetVerticalScrollIndicators(SCROLL_ARROW_DOWN, INVISIBLE);
+    SetScrollIndicatorArrowInvisibility(SCROLL_ARROW_DOWN, INVISIBLE);
     gTasks[taskId].func = sub_810C540;
 }
 
@@ -946,11 +946,11 @@ static void TossedPokeblockMessage(u8 taskId)
 
 static void CloseTossPokeblockWindow(u8 taskId)
 {
-    StartVerticalScrollIndicators(SCROLL_ARROW_UP);
-    StartVerticalScrollIndicators(SCROLL_ARROW_DOWN);
+    StartScrollIndicatorArrow(SCROLL_ARROW_UP);
+    StartScrollIndicatorArrow(SCROLL_ARROW_DOWN);
     if (sPokeblockMenu.unk2 > sPokeblockMenu.unk3 && sPokeblockMenu.scrollOffset + sPokeblockMenu.unk3 != sPokeblockMenu.unk2)
     {
-        SetVerticalScrollIndicators(SCROLL_ARROW_DOWN, VISIBLE);
+        SetScrollIndicatorArrowInvisibility(SCROLL_ARROW_DOWN, VISIBLE);
     }
     BasicInitMenuWindow(&gPokeblockWindowTemplate);
     Menu_EraseWindowRect(7, 6, 13, 11);
@@ -970,14 +970,14 @@ static void sub_810C704(u8 taskId)
 {
     BasicInitMenuWindow(&gPokeblockCaseWindowTemplate);
     sub_810BC84(sPokeblockMenu.scrollOffset);
-    SetVerticalScrollIndicators(SCROLL_ARROW_DOWN, INVISIBLE);
+    SetScrollIndicatorArrowInvisibility(SCROLL_ARROW_DOWN, INVISIBLE);
     gTasks[taskId].func = sub_810C6DC;
 }
 
 static void PokeblockAction_Cancel(u8 taskId)
 {
-    StartVerticalScrollIndicators(SCROLL_ARROW_UP);
-    StartVerticalScrollIndicators(SCROLL_ARROW_DOWN);
+    StartScrollIndicatorArrow(SCROLL_ARROW_UP);
+    StartScrollIndicatorArrow(SCROLL_ARROW_DOWN);
     Menu_DestroyCursor();
     Menu_EraseWindowRect(7, 4, 13, 11);
     gTasks[taskId].func = Task_HandlePokeblockMenuInput;
