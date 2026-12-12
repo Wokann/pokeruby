@@ -1019,9 +1019,9 @@ const u16 gTilesetPalettes_General[][PLTT_SIZE_4BPP / sizeof(u16)] =
 };
 
 const u16 gSummaryScreen_MoveEffect_Cancel_Tilemap[] = INCBIN_U16("graphics/summary_screen/effect_cancel.bin");
-const u8 gUnknown_08E945D0[] = INCBIN_U8("graphics/interface/wordgroup_layout.bin");
-const u8 gUnknown_08E94AD0[] = INCBIN_U8("graphics/unknown/unknown_E94AD0.bin");
-const u8 gUnknown_08E953D0[] = INCGFX_U8("graphics/unknown/unknown_E953D0.bin", ".lz");
+const u8 gEasyChatWordGroup_Tilemap[] = INCBIN_U8("graphics/interface/wordgroup_layout.bin");
+const u8 gEasyChatFrame_Tilemap[] = INCBIN_U8("graphics/easy_chat/frame.bin");
+const u8 gEasyChatInputSelect_Tilemap[] = INCGFX_U8("graphics/easy_chat/input_select.bin", ".lz");
 const u32 gWallClockStart_Tilemap[] = INCGFX_U32("graphics/wallclock/clock_start.bin", ".lz");
 const u32 gWallClockView_Tilemap[] = INCGFX_U32("graphics/wallclock/clock_view.bin", ".lz");
 
@@ -1055,14 +1055,14 @@ const u8 gBagScreenLabels_Tilemap[] = INCBIN_U8("graphics/interface/bag_screen_l
 
 #include "data/graphics/slot_machine.h"
 
-const u8 gUnknown_08E99FB0[] = INCGFX_U8("graphics/unknown/unknown_E99FB0.bin", ".lz");
-const u8 gUnknown_08E9A100[] = INCBIN_U8("graphics/pokenav/bottom_toolbar.bin");
-const u8 gUnknown_08E9A300[] = INCBIN_U8("graphics/unknown/unknown_E9A300.bin");
-const u8 gUnknown_08E9AB00[] = INCBIN_U8("graphics/unknown/unknown_E9AB00.bin");
-const u8 gUnknown_08E9AB40[] = INCGFX_U8("graphics/unknown/unknown_E9AB40.pal", ".gbapal");
-const u8 gUnknown_08E9AB60[] = INCGFX_U8("graphics/unknown/unknown_E9AB60.bin", ".lz");
-const u8 gUnknown_08E9ABB4[] = INCBIN_U8("graphics/unknown/unknown_E9ABB4.bin");
-const u8 gUnknown_08E9AC2C[] = INCBIN_U8("graphics/unknown/unknown_E9AC2C.bin");
+const u8 gPokenavBackground_Tilemap[] = INCGFX_U8("graphics/pokenav/background.bin", ".lz");
+const u8 gPokenavBottomToolbar_Tilemap[] = INCBIN_U8("graphics/pokenav/bottom_toolbar.bin");
+const u8 gPartyMenuDescriptorStatus_Tilemap[] = INCBIN_U8("graphics/party_menu/descriptor_status_tilemap.bin");
+const u8 gEasyChatBg2_Gfx[] = INCBIN_U8("graphics/easy_chat/bg2_gfx.bin");
+const u8 gEasyChatBg2_Pal[] = INCGFX_U8("graphics/easy_chat/bg2.pal", ".gbapal");
+const u8 gEasyChatBg2_Tilemap[] = INCGFX_U8("graphics/easy_chat/bg2.bin", ".lz");
+const u8 gPokenavRegionMapCityBannerFrames_Tilemap[] = INCBIN_U8("graphics/pokenav/region_map/city_banner_frames.bin");
+const u8 gPokenavRegionMapCityBannerBlank_Tilemap[] = INCBIN_U8("graphics/pokenav/region_map/city_banner_blank.bin");
 const u32 gPokenavCondition_Tilemap[] = INCGFX_U32("graphics/pokenav/condition/graph.bin", ".lz");
 
 // text window frames
@@ -1130,19 +1130,19 @@ const u16 gTitleScreenBgPalettes[] = INCGFX_U16("graphics/title_screen/logo_ruby
 
 const u32 gTitleScreenPokemonLogoTilemap[] = INCGFX_U32("graphics/title_screen/pokemon_logo.bin", ".lz");
 const u16 gPokenavArrowsPalette[] = INCGFX_U16("graphics/pokenav/list_arrows.png", ".gbapal");
-const u16 gUnknown_08E9F988[] = INCGFX_U16("graphics/unknown/unknown_E9F988.pal", ".gbapal");
+const u16 gPokenavListArrowsAlt_Pal[] = INCGFX_U16("graphics/pokenav/list_arrows_alt.pal", ".gbapal");
 const u8 gPokenavArrow_Gfx[] = INCGFX_U8("graphics/pokenav/arrow2.png", ".4bpp");
-const u16 gUnknown_08E9F9E8[] = INCGFX_U16("graphics/unknown/unknown_E9F9E8.pal", ".gbapal");
+const u16 gPokenavTrainerEyesListBg_Pal[] = INCGFX_U16("graphics/pokenav/trainers_eyes/list_bg.pal", ".gbapal");
 const u8 gPokenavConditionSearch2_Gfx[] = INCGFX_U8("graphics/pokenav/condition_search2.png", ".4bpp.lz");
 const u8 gPokenavRibbonsSummaryBg_Pal[] = INCBIN_U8("graphics/pokenav/ribbons/summary_bg.pal.bin");
 const u32 gPokenavRibbonsSummaryBg_Gfx[] = INCGFX_U32("graphics/pokenav/ribbons/summary_bg.png", ".4bpp.lz");
 const u32 gPokenavRibbonsSummaryBg_Tilemap[] = INCGFX_U32("graphics/pokenav/ribbons/summary_bg.bin", ".lz");
-const u8 gUnknown_08E9FC64[] = INCGFX_U8("graphics/unknown/unknown_E9FC64.bin", ".lz");
-const u8 gUnknown_08E9FD1C[] = INCBIN_U8("graphics/unknown/unknown_E9FD1C.bin");
-const u8 gUnknown_08E9FD64[] = INCBIN_U8("graphics/unknown/unknown_E9FD64.bin");
-const u8 gUnknown_08E9FE54[] = INCBIN_U8("graphics/unknown/unknown_E9FE54.bin");
+const u8 gPokenavListBackground_Tilemap[] = INCGFX_U8("graphics/pokenav/list/background.bin", ".lz");
+const u8 gPokenavListInfo_Tilemap[] = INCBIN_U8("graphics/pokenav/list/info.bin");
+const u8 gPokenavTrainerEyesListBottom_Tilemap[] = INCBIN_U8("graphics/pokenav/trainers_eyes/list_bottom.bin");
+const u8 gPokenavTrainerEyesListTop_Tilemap[] = INCBIN_U8("graphics/pokenav/trainers_eyes/list_top.bin");
 const u8 gGraphData_Tilemap[] = INCGFX_U8("graphics/pokeblock/use_screen/graph_data.bin", ".lz");
-const u8 gUnknown_08E9FF58[] = INCGFX_U8("graphics/unknown/unknown_E9FF58.bin", ".lz");
+const u8 gPokenavMonInfoHeader_Tilemap[] = INCGFX_U8("graphics/pokenav/mon_info/header.bin", ".lz");
 const u8 gPokenavRibbonPokeView_Gfx[] = INCGFX_U8("graphics/pokenav/ribbon_pokeview.png", ".4bpp");
 const u8 gMessageBox_Gfx[] = INCGFX_U8("graphics/text_window/message_box.png", ".4bpp");
 

@@ -125,7 +125,7 @@ static void GetMedicineItemEffectMessage(u16);
 
 extern u8 gMonMenuSelection;
 
-extern u16 gUnknown_08E9A300[];
+extern u16 gPartyMenuDescriptorStatus_Tilemap[];
 extern struct Coords8 const sPartyMenuMonTextTileCoords[12][PARTY_SIZE];
 extern struct Window gWindowTemplate_Contest_MoveDescription;
 
@@ -803,8 +803,8 @@ void DrawMonDescriptorStatus(u8 monIndex, u8 descriptorOffset)
     for (i = 0; i < 7; i++)
     {
         offset = i + (descriptorOffset / 7) * 32;
-        vramPtr[i] = paletteNum | (gUnknown_08E9A300[offset] + 0x10C);
-        vramPtr[i + 0x20] = paletteNum | (gUnknown_08E9A300[offset + 0x20] + 0x10C);
+        vramPtr[i] = paletteNum | (gPartyMenuDescriptorStatus_Tilemap[offset] + 0x10C);
+        vramPtr[i + 0x20] = paletteNum | (gPartyMenuDescriptorStatus_Tilemap[offset + 0x20] + 0x10C);
     }
 }
 

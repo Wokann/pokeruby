@@ -988,8 +988,8 @@ void InitEasyChatBgs(void)
     REG_BG0CNT = BGCNT_PRIORITY(0) | BGCNT_CHARBASE(0) | BGCNT_16COLOR | BGCNT_SCREENBASE(11) | BGCNT_TXT256x512;
     REG_BG1CNT = BGCNT_PRIORITY(1) | BGCNT_CHARBASE(2) | BGCNT_16COLOR | BGCNT_SCREENBASE(13) | BGCNT_TXT256x256;
 
-    CpuCopy16(gUnknown_08E945D0, gEasyChatScreen->wordGroupTilemapBuffer, sizeof(gEasyChatScreen->wordGroupTilemapBuffer));
-    LZ77UnCompWram(gUnknown_08E953D0, gEasyChatScreen->inputSelectTilemapBuffer);
+    CpuCopy16(gEasyChatWordGroup_Tilemap, gEasyChatScreen->wordGroupTilemapBuffer, sizeof(gEasyChatScreen->wordGroupTilemapBuffer));
+    LZ77UnCompWram(gEasyChatInputSelect_Tilemap, gEasyChatScreen->inputSelectTilemapBuffer);
     LZ77UnCompVram(gMenuWordGroupFrame_Gfx, BG_CHAR_ADDR(2));
     CpuCopy16(gEasyChatScreen->wordGroupTilemapBuffer, BG_SCREEN_ADDR(13), sizeof(gEasyChatScreen->wordGroupTilemapBuffer));
     LoadPalette(gMenuWordGroupFrame1_Pal, BG_PLTT_ID(4), 2 * PLTT_SIZE_4BPP);
@@ -997,9 +997,9 @@ void InitEasyChatBgs(void)
     REG_BG2CNT = BGCNT_PRIORITY(2) | BGCNT_CHARBASE(0) | BGCNT_16COLOR | BGCNT_SCREENBASE(14) | BGCNT_TXT256x256;
 
     DmaClear16(3, BG_SCREEN_ADDR(14), BG_SCREEN_SIZE);
-    DmaCopy16Defvars(3, gUnknown_08E9AB00, BG_SCREEN_ADDR(12), 64);
-    LZ77UnCompVram(gUnknown_08E9AB60, BG_SCREEN_ADDR(14));
-    LoadPalette(gUnknown_08E9AB40, BG_PLTT_ID(0), PLTT_SIZE_4BPP);
+    DmaCopy16Defvars(3, gEasyChatBg2_Gfx, BG_SCREEN_ADDR(12), 64);
+    LZ77UnCompVram(gEasyChatBg2_Tilemap, BG_SCREEN_ADDR(14));
+    LoadPalette(gEasyChatBg2_Pal, BG_PLTT_ID(0), PLTT_SIZE_4BPP);
     LoadPalette(sTitleText_Pal, BG_PLTT_ID(1), sizeof(sTitleText_Pal));
 
     REG_BG3CNT = BGCNT_PRIORITY(3) | BGCNT_CHARBASE(3) | BGCNT_16COLOR | BGCNT_SCREENBASE(15) | BGCNT_TXT256x256;
@@ -1230,22 +1230,22 @@ void DrawEasyChatPhraseFrame(void)
     switch (gEasyChatScreen->frameId)
     {
     case 4:
-        CopyTilemapRectFixedWidth(BG_SCREEN_ADDR(13), 3, 3, gUnknown_08E94AD0, 0, 26, 24, 6);
+        CopyTilemapRectFixedWidth(BG_SCREEN_ADDR(13), 3, 3, gEasyChatFrame_Tilemap, 0, 26, 24, 6);
         break;
     case 5:
-        CopyTilemapRectFixedWidth(BG_SCREEN_ADDR(13), 14, 2, gUnknown_08E94AD0, 0, 18, 13, 8);
+        CopyTilemapRectFixedWidth(BG_SCREEN_ADDR(13), 14, 2, gEasyChatFrame_Tilemap, 0, 18, 13, 8);
         break;
     case 0:
-        CopyTilemapRectFixedWidth(BG_SCREEN_ADDR(13), 2, 2, gUnknown_08E94AD0, 0, 10, 26, 8);
+        CopyTilemapRectFixedWidth(BG_SCREEN_ADDR(13), 2, 2, gEasyChatFrame_Tilemap, 0, 10, 26, 8);
         break;
     case 1:
-        CopyTilemapRectFixedWidth(BG_SCREEN_ADDR(13), 2, 0, gUnknown_08E94AD0, 0, 0, 26, 10);
+        CopyTilemapRectFixedWidth(BG_SCREEN_ADDR(13), 2, 0, gEasyChatFrame_Tilemap, 0, 0, 26, 10);
         break;
     case 2:
-        CopyTilemapRectFixedWidth(BG_SCREEN_ADDR(13), 14, 3, gUnknown_08E94AD0, 13, 18, 13, 4);
+        CopyTilemapRectFixedWidth(BG_SCREEN_ADDR(13), 14, 3, gEasyChatFrame_Tilemap, 13, 18, 13, 4);
         break;
     case 3:
-        CopyTilemapRectFixedWidth(BG_SCREEN_ADDR(13), 3, 2, gUnknown_08E94AD0, 0, 32, 24, 4);
+        CopyTilemapRectFixedWidth(BG_SCREEN_ADDR(13), 3, 2, gEasyChatFrame_Tilemap, 0, 32, 24, 4);
         break;
     }
 }
