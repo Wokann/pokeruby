@@ -145,7 +145,7 @@ static const u8 sHoennTrainerCardBadges_Gfx[] = INCGFX_U8("graphics/trainer_card
 static struct TrainerCardData * const sData = (struct TrainerCardData *)gSharedMem;
 
 #if DEBUG
-const struct TrainerCard sTestTrainerCard =
+static const struct TrainerCard sTestTrainerCard =
 {
     .gender = FEMALE,
     .stars = 4,
@@ -172,7 +172,7 @@ const struct TrainerCard sTestTrainerCard =
 };
 #endif
 
-bool8 (*const TrainerCard_StateMachine[])(struct Task *) =
+static bool8 (*const sTrainerCardStateMachine[])(struct Task *) =
 {
     TrainerCard_Init,
     TrainerCard_WaitForFadeInToFinish,
@@ -632,7 +632,7 @@ static void TrainerCard_CreateStateMachine(void)
 
 static void Task_TrainerCard(u8 taskId)
 {
-    while (TrainerCard_StateMachine[sData->mainState](&gTasks[taskId]) != 0)
+    while (sTrainerCardStateMachine[sData->mainState](&gTasks[taskId]) != 0)
         ;
 }
 
