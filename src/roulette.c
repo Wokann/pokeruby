@@ -325,7 +325,7 @@ struct RouletteSlot
 };
 
 #if DEBUG
-void *gUnknown_Debug_03005FB8;
+void *gRouletteDebugState;
 #endif
 
 static void CB2_Roulette(void);
@@ -338,7 +338,7 @@ static void Task_AskKeepPlaying(u8 taskId);
 static void Task_ContinuePlaying(u8 taskId);
 static void Task_StopPlaying(u8 taskId);
 static void UpdateGridSelectionRect(u8 selectionId);
-static void UpdateGridSelection(u8 taskId, u8 r1);
+static void UpdateGridSelection(u8 taskId, u8 useCurrentBet);
 static void Task_StartHandleBetGridInput(u8 taskId);
 static void Task_SelectFirstEmptySquare(u8 taskId);
 static bool8 CanMoveSelectionInDir(s16 *selectionId, u8 dir);
@@ -379,7 +379,7 @@ static void Task_NotEnoughForMinBet(u8 taskId);
 static void Task_PrintMinBet(u8 taskId);
 static void Task_PrintRouletteEntryMsg(u8 taskId);
 
-void sub_8117838(bool8 free);
+void LoadOrFreeRouletteSpritePalettesAndLoadGfx(bool8 free);
 static void CreateGridSprites(void);
 static void ShowHideGridIcons(bool8 hideAll, u8 hideSquare);
 static void CreateGridBallSprites(void);
@@ -1012,8 +1012,8 @@ extern const u32 gUnknown_083F8ED8[];
 extern const u32 gUnknown_083F8EE8[];
 extern const u8 gUnknown_083F8EF4[];
 #if DEBUG
-EWRAM_DATA u8 unk_203955C[4] = { 0 };
-EWRAM_DATA u8 unk_2039560 = 0;
+EWRAM_DATA u8 gRouletteDebugActive[4] = { 0 };
+EWRAM_DATA u8 gRouletteDebugForceBallStuck = 0;
 #endif
 
 
@@ -1111,7 +1111,7 @@ static void CB2_LoadRoulette(void)
     u8 taskId;
 
 #if DEBUG
-    gUnknown_Debug_03005FB8 = sRoulette;
+    gRouletteDebugState = sRoulette;
 #endif
 
     switch (gMain.state)
@@ -1149,7 +1149,7 @@ static void CB2_LoadRoulette(void)
         gMain.state++;
         break;
     case 4:
-        sub_8117838(FALSE);
+        LoadOrFreeRouletteSpritePalettesAndLoadGfx(FALSE);
         CreateWheelBallSprites();
         CreateWheelCenterSprite();
         CreateInterfaceSprites();
@@ -1213,7 +1213,7 @@ static void Task_SpinWheel(u8 taskId)
     sRoulette->wheelRotation.b =  sin;
     sRoulette->wheelRotation.c = -sin;
 #if DEBUG
-    if (unk_203955C[0] != 0 && JOY_NEW(START_BUTTON))
+    if (gRouletteDebugActive[0] != 0 && JOY_NEW(START_BUTTON))
     {
         gTasks[sRoulette->playTaskId].func = Task_StopPlaying;
         m4aMPlayStop(&gMPlayInfo_SE1);
@@ -1292,9 +1292,9 @@ static void UpdateGridSelectionRect(u8 selectionId)
     }
 }
 
-static void UpdateGridSelection(u8 taskId, u8 r1)
+static void UpdateGridSelection(u8 taskId, u8 useCurrentBet)
 {
-    if (!r1)
+    if (!useCurrentBet)
         SetMultiplierSprite(gTasks[taskId].tSelectionId);
     else
         SetMultiplierSprite(sRoulette->betSelection[sRoulette->curBallNum]);
@@ -1797,8 +1797,8 @@ static void Task_PrintSpinResult(u8 taskId)
 
 static void Task_GivePayout(u8 taskId)
 {
-    s32 r0 = gTasks[taskId].data[7];
-    switch (r0)
+    s32 payoutState = gTasks[taskId].data[7];
+    switch (payoutState)
     {
     case 0:
         gTasks[taskId].tCoins++;
@@ -1806,7 +1806,7 @@ static void Task_GivePayout(u8 taskId)
         SetCreditDigits(gTasks[taskId].tCoins);
         if (gTasks[taskId].tCoins > MAX_COINS - 1)
         {
-            gTasks[taskId].tPayout = r0;
+            gTasks[taskId].tPayout = payoutState;
         }
         else
         {
@@ -1943,7 +1943,7 @@ static void Task_ExitRoulette(u8 taskId) // end roulette ?
         SetMainCallback2(&CB2_ReturnToField);
         DestroyTask(taskId);
 #if DEBUG
-        unk_203955C[0] = 0;
+        gRouletteDebugActive[0] = 0;
 #endif
     }
 }
@@ -2280,7 +2280,7 @@ static void Task_AcceptMinBet(u8 taskId)
 static void Task_DeclineMinBet(u8 taskId)
 {
 #if DEBUG
-    unk_203955C[0] = 0;
+    gRouletteDebugActive[0] = 0;
 #endif
     Menu_EraseScreen();
     UnlockPlayerFieldControls();
@@ -2347,12 +2347,12 @@ static void Task_PrintRouletteEntryMsg(u8 taskId)
 #if DEBUG
 
 #if (ENGLISH && REVISION == 0)
-    static const u8 gUnknown_Debug_0842510D[] = _("コインの かず STARTで きめて\nAーp1　Bーm1　R:Lー×10");
+    static const u8 sText_RouletteDebugSetCoins[] = _("コインの かず STARTで きめて\nAーp1　Bーm1　R:Lー×10");
 #else
-    static const u8 gUnknown_Debug_0842510D[] = _("Set　COIN　and　Press　START\nAーp1　Bーm1　R:Lー×10");
+    static const u8 sText_RouletteDebugSetCoins[] = _("Set　COIN　and　Press　START\nAーp1　Bーm1　R:Lー×10");
 #endif
 
-void debug_sub_812CDE4(u8 taskId)
+void Task_RouletteDebugSetCoins(u8 taskId)
 {
 #if (ENGLISH && REVISION == 0)
     u8 coinText[] = {0xFD, 0x02, 0xFF};
@@ -2426,7 +2426,7 @@ void debug_sub_812CDE4(u8 taskId)
         StringExpandPlaceholders(gStringVar4, gOtherText_Coins);
         MenuPrint_RightAligned(gStringVar4, 9, 1);
 #endif
-        unk_2039560 = 0;
+        gRouletteDebugForceBallStuck = 0;
     }
     else if (JOY_NEW(SELECT_BUTTON))
     {
@@ -2440,11 +2440,11 @@ void debug_sub_812CDE4(u8 taskId)
         StringExpandPlaceholders(gStringVar4, gOtherText_Coins);
         MenuPrint_RightAligned(gStringVar4, 9, 1);
 #endif
-        unk_2039560 = 1;
+        gRouletteDebugForceBallStuck = 1;
     }
 }
 
-void debug_sub_812CFE8(u8 taskId)
+void Task_RouletteDebugInit(u8 taskId)
 {
     gTasks[taskId].data[13] = gSaveBlock1.coins;
     if (Random() & 1)
@@ -2458,8 +2458,8 @@ void debug_sub_812CFE8(u8 taskId)
     MenuPrint_RightAligned(gStringVar4, 9, 1);
 #endif
     Menu_DrawStdWindowFrame(0, 14, 29, 19);
-    Menu_PrintText(gUnknown_Debug_0842510D, 1, 15);
-    gTasks[taskId].func = debug_sub_812CDE4;
+    Menu_PrintText(sText_RouletteDebugSetCoins, 1, 15);
+    gTasks[taskId].func = Task_RouletteDebugSetCoins;
 }
 
 #endif
@@ -2470,10 +2470,10 @@ void PlayRoulette(void)
 
     LockPlayerFieldControls();
 #if DEBUG
-    unk_2039560 = 0;
-    if (unk_203955C[0] != 0)
+    gRouletteDebugForceBallStuck = 0;
+    if (gRouletteDebugActive[0] != 0)
     {
-	    CreateTask(debug_sub_812CFE8, 0);
+	    CreateTask(Task_RouletteDebugInit, 0);
 	    return;
     }
 #endif
@@ -2549,7 +2549,7 @@ static void SpriteCB_Taillow(struct Sprite *sprite);
 static void SpriteCB_RollBall_Slow(struct Sprite *sprite);
 
 #if DEBUG
-extern u8 unk_2039560;
+extern u8 gRouletteDebugForceBallStuck;
 #endif //DEBUG
 
 #ifdef ENGLISH
@@ -2693,13 +2693,13 @@ static const struct OamData sOam_WheelIcon =
     .priority = 2,
 };
 
-const union AnimCmd gSpriteAnim_83F9ED0[] = {
+const union AnimCmd gAnim_RouletteShadow[] = {
     ANIMCMD_FRAME(0, 0),
     ANIMCMD_END
 };
 
-const union AnimCmd *const gSpriteAnimTable_83F9ED8[] = {
-    gSpriteAnim_83F9ED0
+const union AnimCmd *const gAnims_RouletteShadow[] = {
+    gAnim_RouletteShadow
 };
 
 static const union AffineAnimCmd sAffineAnim_Unused2[] = {
@@ -3259,7 +3259,7 @@ static const struct OamData sOam_Ball =
     .priority = 2,
 };
 
-const struct SpriteFrameImage gSpriteImageTable_83FA330[] =
+const struct SpriteFrameImage gRouletteBallImages[] =
 {
     {
         .data = (void *)ewram17E00 + 0,
@@ -3359,7 +3359,7 @@ static const struct SpriteTemplate sSpriteTemplate_Ball =
     .paletteTag = PALTAG_BALL,
     .oam = &sOam_Ball,
     .anims = sAnims_Ball,
-    .images = gSpriteImageTable_83FA330,
+    .images = gRouletteBallImages,
     .affineAnims = gDummySpriteAffineAnimTable,
     .callback = SpriteCallbackDummy,
 };
@@ -3410,7 +3410,7 @@ static const struct OamData sOam_Taillow =
     .priority = 2,
 };
 
-const struct SpriteFrameImage gSpriteImageTable_83FA45C[] =
+const struct SpriteFrameImage gRouletteShroomishTaillowImages[] =
 {
     {
         .data = (void *)ewram17000 + 0,
@@ -3506,7 +3506,7 @@ static const struct SpriteTemplate sSpriteTemplate_Shroomish =
     .paletteTag = PALTAG_SHROOMISH,
     .oam = &sOam_Shroomish,
     .anims = sAnims_Shroomish,
-    .images = gSpriteImageTable_83FA45C,
+    .images = gRouletteShroomishTaillowImages,
     .affineAnims = gDummySpriteAffineAnimTable,
     .callback = SpriteCallbackDummy,
 };
@@ -3517,7 +3517,7 @@ static const struct SpriteTemplate sSpriteTemplate_Taillow =
     .paletteTag = PALTAG_TAILLOW,
     .oam = &sOam_Taillow,
     .anims = sAnims_Taillow,
-    .images = gSpriteImageTable_83FA45C,
+    .images = gRouletteShroomishTaillowImages,
     .affineAnims = gDummySpriteAffineAnimTable,
     .callback = SpriteCB_Taillow,
 };
@@ -3549,7 +3549,7 @@ static const struct OamData sOam_TaillowShadow =
     .priority = 2,
 };
 
-const struct SpriteFrameImage gSpriteImageTable_83FA554[] =
+const struct SpriteFrameImage gRouletteShroomishBallShadowImages[] =
 {
     {
         .data = (void *)ewram18000 + 0,
@@ -3557,7 +3557,7 @@ const struct SpriteFrameImage gSpriteImageTable_83FA554[] =
     }
 };
 
-const struct SpriteFrameImage gSpriteImageTable_83FA55C[] =
+const struct SpriteFrameImage gRouletteUnstickMonShadowImages[] =
 {
     {
         .data = (void *)ewram18000 + 128,
@@ -3602,8 +3602,8 @@ static const struct SpriteTemplate sSpriteTemplate_ShroomishShadow[] =
         .tileTag = TAG_NONE,
         .paletteTag = PALTAG_SHADOW,
         .oam = &sOam_ShroomishBallShadow,
-        .anims = gSpriteAnimTable_83F9ED8,
-        .images = gSpriteImageTable_83FA554,
+        .anims = gAnims_RouletteShadow,
+        .images = gRouletteShroomishBallShadowImages,
         .affineAnims = gDummySpriteAffineAnimTable,
         .callback = SpriteCallbackDummy,
     },
@@ -3611,8 +3611,8 @@ static const struct SpriteTemplate sSpriteTemplate_ShroomishShadow[] =
         .tileTag = TAG_NONE,
         .paletteTag = PALTAG_SHADOW,
         .oam = &sOam_ShroomishShadow,
-        .anims = gSpriteAnimTable_83F9ED8,
-        .images = gSpriteImageTable_83FA55C,
+        .anims = gAnims_RouletteShadow,
+        .images = gRouletteUnstickMonShadowImages,
         .affineAnims = gDummySpriteAffineAnimTable,
         .callback = SpriteCB_Shroomish,
     }
@@ -3623,13 +3623,13 @@ static const struct SpriteTemplate sSpriteTemplate_TaillowShadow =
     .tileTag = TAG_NONE,
     .paletteTag = PALTAG_SHADOW,
     .oam = &sOam_TaillowShadow,
-    .anims = gSpriteAnimTable_83F9ED8,
-    .images = gSpriteImageTable_83FA55C,
+    .anims = gAnims_RouletteShadow,
+    .images = gRouletteUnstickMonShadowImages,
     .affineAnims = sAffineAnims_TaillowShadow,
     .callback = SpriteCB_Taillow,
 };
 
-void sub_8117838(bool8 free)
+void LoadOrFreeRouletteSpritePalettesAndLoadGfx(bool8 free)
 {
     if (!free)
     {
@@ -4326,7 +4326,7 @@ static void SpriteCB_RollBall_TryLandAdjacent(struct Sprite *sprite)
 
 #if DEBUG
 
-void debug_sub_812E698(struct Sprite *sprite)
+void SpriteCB_DebugForceBallStuck(struct Sprite *sprite)
 {
     UpdateBallPos(sprite);
     sprite->data[2] = 0;
@@ -4425,8 +4425,8 @@ static void SpriteCB_RollBall_Slow(struct Sprite *sprite)
                 / ((float)(s16)(p[sRoulette->tableId].wheelDelay + 1));
             sprite->sState = 4;
 #if DEBUG
-            if (unk_2039560 != 0)
-                sprite->callback = debug_sub_812E698;
+            if (gRouletteDebugForceBallStuck != 0)
+                sprite->callback = SpriteCB_DebugForceBallStuck;
             else
 #endif
                 sprite->callback = SpriteCB_RollBall_TryLand;
