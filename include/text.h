@@ -142,7 +142,7 @@ void Text_InitWindowWithTemplate(struct Window *win, const struct WindowTemplate
 void Text_InitWindow(struct Window *win, const u8 *text, u16 tileDataStartOffset, u8 left, u8 top);
 void Text_InitWindowAtPixelPosition(struct Window *win, const u8 *text, u16 tileDataStartOffset, u8 left, u16 top, u32 a6);
 void Text_SetWindowText(struct Window *win, const u8 *text);
-void Contest_StartTextPrinter(struct Window *win, const u8 *text, u16 tileDataStartOffset, u8 left, u8 top);
+void Text_StartPrinter(struct Window *win, const u8 *text, u16 tileDataStartOffset, u8 left, u8 top);
 u8 Text_PrintWindowToEnd(struct Window *win);
 u8 Text_PrintWindowSimple(struct Window *win);
 u8 Text_InitWindowAndPrintText(struct Window *win, const u8 *text, u16 tileDataStartOffset, u8 left, u8 top);
@@ -177,6 +177,6 @@ void Text_RenderToTileBuffer(const struct WindowTemplate *winConfig, u8 *tileDat
 u8 Text_GetStringWidthFromWindowTemplate(const struct WindowTemplate *winConfig, const u8 *s);
 u8 Text_PrintWithLineClearing(struct Window *win, u8 *dest, const u8 *src, u16 tileDataStartOffset, u8 left, u16 top, u8 width, u32 a8);
 
-extern const u16 gUnknownPalette_81E6692[];
+extern const u16 gSharedMenuPalette[];
 
 #endif // GUARD_TEXT_H

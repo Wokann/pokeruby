@@ -206,12 +206,12 @@ void Menu_DisplayDialogueFrame(void)
 
 void MenuPrintMessage(const u8 *str, u8 left, u8 top)
 {
-    Contest_StartTextPrinter(gMenuWindowPtr, str, gMenuTextTileOffset, left, top);
+    Text_StartPrinter(gMenuWindowPtr, str, gMenuTextTileOffset, left, top);
 }
 
 void MenuPrintMessageDefaultCoords(const u8 *str)
 {
-    Contest_StartTextPrinter(gMenuWindowPtr, str, gMenuTextTileOffset, 2, 15);
+    Text_StartPrinter(gMenuWindowPtr, str, gMenuTextTileOffset, 2, 15);
 }
 
 void Menu_SetText(const u8 *str)

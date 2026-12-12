@@ -202,7 +202,7 @@ u16 TextWindow_SetDlgFrameBaseTileNum(u16 baseTileNum)
 
 void TextWindow_PrintDialogueText(struct Window *win, u8 *text)
 {
-    Contest_StartTextPrinter(win, text, sDialogueFrameBaseTileNum + 14, 2, 15);
+    Text_StartPrinter(win, text, sDialogueFrameBaseTileNum + 14, 2, 15);
 }
 
 // Loads and draws a dialogue window frame

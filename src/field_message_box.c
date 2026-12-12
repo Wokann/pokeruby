@@ -121,13 +121,13 @@ bool8 ShowFieldMessageFromBuffer(const u8 *unused)
 static void ExpandStringAndStartDrawFieldMessage(const u8 *message)
 {
     StringExpandPlaceholders(gStringVar4, message);
-    Contest_StartTextPrinter(&sFieldMessageBoxWindow, gStringVar4, gMenuTextTileOffset, 2, 15);
+    Text_StartPrinter(&sFieldMessageBoxWindow, gStringVar4, gMenuTextTileOffset, 2, 15);
     CreateTask_DrawFieldMessage();
 }
 
 static void PrintFieldMessageFromStringVar4(void)
 {
-    Contest_StartTextPrinter(&sFieldMessageBoxWindow, gStringVar4, gMenuTextTileOffset, 2, 15);
+    Text_StartPrinter(&sFieldMessageBoxWindow, gStringVar4, gMenuTextTileOffset, 2, 15);
     CreateTask_DrawFieldMessage();
 }
 

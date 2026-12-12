@@ -2,6 +2,7 @@
 #include "gba/gba.h"
 #include "gba/flash_internal.h"
 #include "save.h"
+#include "start_menu.h"
 #include "decompress.h"
 #include "load_save.h"
 #include "overworld.h"
@@ -709,10 +710,6 @@ u8 HandleSavingData(u8 saveType)
     return 0;
 }
 
-#if (DEBUG && GERMAN)
-extern u32 gUnknown_Debug_03004BD0;
-#endif
-
 u8 TrySavingData(u8 saveType) // TrySave
 {
     if (gFlashMemoryPresent != TRUE)
@@ -721,7 +718,7 @@ u8 TrySavingData(u8 saveType) // TrySave
     HandleSavingData(saveType);
     if (!gDamagedSaveSectors
 #if (DEBUG && GERMAN)
-        && gUnknown_Debug_03004BD0 == 0
+        && gDebugForceFlashError == FALSE
 #endif
         )
         return SAVE_STATUS_OK;

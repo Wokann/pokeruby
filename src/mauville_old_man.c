@@ -591,7 +591,7 @@ static void Task_BardSong(u8 taskId)
     case BARD_STATE_INIT:  // Initialize song
         PrepareSongText();
         Text_InitWindowWithTemplate(gMenuWindowPtr, &gMenuTextWindowTemplate);
-        Contest_StartTextPrinter(gMenuWindowPtr, gStringVar4, 2, 4, 15);
+        Text_StartPrinter(gMenuWindowPtr, gStringVar4, 2, 4, 15);
         task->tWordState = 0;
         task->tDelay = 0;
         task->tCharIndex = 0;

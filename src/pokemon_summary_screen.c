@@ -948,21 +948,21 @@ static bool8 LoadPokemonSummaryScreenGraphics(void)
 
 static void SummaryScreen_LoadPalettes(void)
 {
-    LoadPalette(gUnknownPalette_81E6692 + 14, 129, 2);
-    LoadPalette(gUnknownPalette_81E6692 + 15, 136, 2);
-    LoadPalette(gUnknownPalette_81E6692 + 14, 143, 2);
-    LoadPalette(gUnknownPalette_81E6692 + 15, 137, 2);
-    LoadPalette(gUnknownPalette_81E6692 + 6,  209, 4);
-    LoadPalette(gUnknownPalette_81E6692 + 10, 211, 4);
-    LoadPalette(gUnknownPalette_81E6692 + 14, 213, 4);
-    LoadPalette(gUnknownPalette_81E6692 + 6,  215, 4);
-    LoadPalette(gUnknownPalette_81E6692 + 4,  217, 4);
-    LoadPalette(gUnknownPalette_81E6692 + 8,  219, 4);
-    LoadPalette(gUnknownPalette_81E6692 + 2,  221, 2);
-    LoadPalette(gUnknownPalette_81E6692 + 3,  222, 2);
-    LoadPalette(gUnknownPalette_81E6692 + 1,  223, 2);
+    LoadPalette(gSharedMenuPalette + 14, 129, 2);
+    LoadPalette(gSharedMenuPalette + 15, 136, 2);
+    LoadPalette(gSharedMenuPalette + 14, 143, 2);
+    LoadPalette(gSharedMenuPalette + 15, 137, 2);
+    LoadPalette(gSharedMenuPalette + 6,  209, 4);
+    LoadPalette(gSharedMenuPalette + 10, 211, 4);
+    LoadPalette(gSharedMenuPalette + 14, 213, 4);
+    LoadPalette(gSharedMenuPalette + 6,  215, 4);
+    LoadPalette(gSharedMenuPalette + 4,  217, 4);
+    LoadPalette(gSharedMenuPalette + 8,  219, 4);
+    LoadPalette(gSharedMenuPalette + 2,  221, 2);
+    LoadPalette(gSharedMenuPalette + 3,  222, 2);
+    LoadPalette(gSharedMenuPalette + 1,  223, 2);
     LoadPalette(gFontDefaultPalette,          240, 32);
-    LoadPalette(gUnknownPalette_81E6692 + 3,  249, 2);
+    LoadPalette(gSharedMenuPalette + 3,  249, 2);
 }
 
 static void BeginCloseSummaryScreen(u8 taskId)

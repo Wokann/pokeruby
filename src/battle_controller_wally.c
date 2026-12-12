@@ -1183,7 +1183,7 @@ static void WallyHandlePrintString(void)
     if (*stringId == STRINGID_RETURNMON)
         DestroyMenuCursor();
     BufferStringBattle(*stringId);
-    Contest_StartTextPrinter(&gWindowTemplate_Contest_MoveDescription, gDisplayedStringBattle, 0x90, 2, 15);
+    Text_StartPrinter(&gWindowTemplate_Contest_MoveDescription, gDisplayedStringBattle, 0x90, 2, 15);
     gBattlerControllerFuncs[gActiveBattler] = CompleteOnInactiveTextPrinter;
 }
 
