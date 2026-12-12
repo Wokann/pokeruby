@@ -22,28 +22,28 @@ void HideCoinsWindow(u8 x, u8 y)
     Menu_EraseWindowRect(x, y, x + 9, y + 3);
 }
 
-void PrintCoinsString(s32 coinAmount, u8 b, u8 x, u8 y)
+void PrintCoinsString(s32 coinAmount, u8 digitCount, u8 x, u8 y)
 {
     u8 string[16];
     u8 *ptr;
-    u8 r1;
-    u8 foo;
+    u8 alignmentOffset;
+    u8 pixelOffset;
 
     ConvertIntToDecimalStringSimple(string, coinAmount);
-    r1 = (b * 6 + 0x21 - 8 * (b + 2));
-    x = x - r1 / 8;
-    foo = r1 % 8;
+    alignmentOffset = (digitCount * 6 + 0x21 - 8 * (digitCount + 2));
+    x = x - alignmentOffset / 8;
+    pixelOffset = alignmentOffset % 8;
     ptr = gStringVar1;
-    if (foo)
+    if (pixelOffset)
     {
         ptr[0] = EXT_CTRL_CODE_BEGIN;
         ptr[1] = EXT_CTRL_CODE_CLEAR;
-        ptr[2] = 8 - (foo);
+        ptr[2] = 8 - (pixelOffset);
         ptr += 3;
     }
     ptr[0] = EXT_CTRL_CODE_BEGIN;
     ptr[1] = EXT_CTRL_CODE_CLEAR;
-    ptr[2] = (b - StringLength(string)) * 6;
+    ptr[2] = (digitCount - StringLength(string)) * 6;
     ptr += 3;
     StringCopy(ptr, string);
     Menu_PrintText(gText_Coins, x, y);
