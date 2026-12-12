@@ -71,8 +71,14 @@ enum BattlerId
 #define BATTLE_TYPE_LINK_DOUBLE     (BATTLE_TYPE_MULTI | BATTLE_TYPE_TRAINER | BATTLE_TYPE_LINK | BATTLE_TYPE_DOUBLE)
 
 // Debug Battle Flags
-#define BATTLE_DEBUG_NO_TRAINER_ITEMS (1 << 5)
-#define BATTLE_DEBUG_AUTO_ACTIONS     (1 << 7)
+#define BATTLE_DEBUG_OVERRIDE_AI_FLAGS     (1 << 0)
+#define BATTLE_DEBUG_TARGET_PARTNER        (1 << 1)
+#define BATTLE_DEBUG_CYCLE_MOVES           (1 << 2) // Also bypass chance checks for move and contact effects.
+#define BATTLE_DEBUG_USE_EDITOR_SETUP      (1 << 3)
+#define BATTLE_DEBUG_OVERRIDE_TRAINER_PIC  (1 << 4)
+#define BATTLE_DEBUG_NO_TRAINER_ITEMS      (1 << 5)
+#define BATTLE_DEBUG_OBEDIENCE_LEVEL_10    (1 << 6)
+#define BATTLE_DEBUG_AUTO_ACTIONS          (1 << 7)
 
 // Battle Outcome defines
 #define B_OUTCOME_WON                  0x1

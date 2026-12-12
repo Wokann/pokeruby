@@ -346,7 +346,8 @@ struct BattleStruct /* 0x2000000 */
     /*0x160A9*/ u8 wallyMovesState;
     /*0x160AA*/ u8 wallyWaitFrames;
     /*0x160AB*/ u8 wallyMoveFrames;
-    /*0x160AC*/ u16 lastTakenMove[2 * 2 * 2];
+    /*0x160AC*/ u16 lastTakenMove[MAX_BATTLERS_COUNT];
+    /*0x160B4*/ u16 debugMetronomeNextMove[MAX_BATTLERS_COUNT];
     /*0x160BC*/ u16 hpOnSwitchout[NUM_BATTLE_SIDES];
     /*0x160C0*/ u8 abilityPreventingSwitchout;
     /*0x160C1*/ u8 hpScale;

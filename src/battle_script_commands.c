@@ -45,7 +45,6 @@
 #include "ewram.h"
 #include "util.h"
 //extern needed variables
-extern u8 gDebugBattleFlags;
 extern s32 gBattleMoveDamage;
 extern u16 gBattleTypeFlags;
 extern u8 gBattlersCount;
@@ -2751,7 +2750,7 @@ static void Cmd_seteffectwithchance(void)
     else
         percentChance = gBattleMoves[gCurrentMove].secondaryEffectChance;
 
-    if (DEBUG && (gDebugBattleFlags & 4)
+    if (DEBUG && (gDebugBattleFlags & BATTLE_DEBUG_CYCLE_MOVES)
         && !(gBattleCommunication[MOVE_EFFECT_BYTE] & MOVE_EFFECT_CERTAIN)
         && !(gMoveResultFlags & MOVE_RESULT_NO_EFFECT))
     {
@@ -6993,7 +6992,7 @@ static void Cmd_mimicattackcopy(void)
 void Cmd_metronome(void)
 {
 #if DEBUG
-    u16 * debugNextMove = (u16 *)&gSharedMem[BSTRUCT_OFF(lastTakenMove) + 8 + (2 * gBattlerAttacker)];
+    u16 *debugNextMove = &gBattleStruct->debugMetronomeNextMove[gBattlerAttacker];
     if (
         gBattleMons[gBattlerAttacker].moves[1] == MOVE_NONE
      && gBattleMons[gBattlerAttacker].moves[2] != MOVE_NONE

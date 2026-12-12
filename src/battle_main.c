@@ -99,7 +99,7 @@ extern const u8 gText_DebugFlyingMonLoadConfirm[];
 extern const u8 gText_DebugFlyingMonSaveConfirm[];
 extern u8 sUnusedBattlersArray[];
 //extern u8 gDisableStructs[][0x1C];
-extern u8 gUnknown_02024D1F[];  // I don't actually know what type this is.
+extern u8 gBattleCommunicationTail[]; // gBattleCommunication[1] through [7]
 COMMON_DATA MainCallback gPreBattleCallback1 = NULL;
 COMMON_DATA u8 gMultiUsePlayerCursor = 0;
 COMMON_DATA u8 gNumberOfMovesToChoose = 0;
@@ -217,7 +217,7 @@ static void CB2_InitBattleInternal(void)
     gBattle_BG3_Y = 0;
 
 #if DEBUG
-    if (!(gDebugBattleFlags & 8))
+    if (!(gDebugBattleFlags & BATTLE_DEBUG_USE_EDITOR_SETUP))
         gBattleEnvironment = BattleSetup_GetEnvironmentId();
 #else
     gBattleEnvironment = BattleSetup_GetEnvironmentId();
@@ -241,7 +241,7 @@ static void CB2_InitBattleInternal(void)
         SetMainCallback2(CB2_HandleStartBattle);
     if (!(gBattleTypeFlags & BATTLE_TYPE_LINK)
 #if DEBUG
-     && !(gDebugBattleFlags & 8)
+     && !(gDebugBattleFlags & BATTLE_DEBUG_USE_EDITOR_SETUP)
 #endif
        )
     {
@@ -393,7 +393,7 @@ static void CB2_HandleStartBattle(void)
                 BufferPartyVsScreenHealth_AtStart();
                 SetPlayerBerryDataInBattleStruct();
 #if DEBUG
-                if (gDebugBattleFlags & 8)
+                if (gDebugBattleFlags & BATTLE_DEBUG_USE_EDITOR_SETUP)
                 {
                     for (id = 0; id < 2; id++)  // Why < 2 here?
                     {
@@ -520,7 +520,7 @@ static void CB2_HandleStartBattle(void)
         gBattleCommunication[SPRITES_INIT_STATE2] = 0;
         break;
     case 9:
-        if (BattleInitAllSprites(gUnknown_02024D1F, gUnknown_02024D1F + 1) != 0)
+        if (BattleInitAllSprites(gBattleCommunicationTail, gBattleCommunicationTail + 1) != 0)
         {
             gPreBattleCallback1 = gMain.callback1;
             gMain.callback1 = BattleMainCB1;
@@ -582,7 +582,7 @@ void CB2_PreInitMultiBattle(void)
         if (gReceivedRemoteLinkPlayers != 0)
         {
 #if DEBUG
-            if (gDebugBattleFlags & 8)
+            if (gDebugBattleFlags & BATTLE_DEBUG_USE_EDITOR_SETUP)
             {
                 for (i = 0; i < MAX_LINK_PLAYERS; i++)
                 {
@@ -655,7 +655,7 @@ static void CB2_HandleStartMultiBattle(void)
         if (gReceivedRemoteLinkPlayers != 0)
         {
 #if DEBUG
-            if (gDebugBattleFlags & 8)
+            if (gDebugBattleFlags & BATTLE_DEBUG_USE_EDITOR_SETUP)
             {
                 for (id = 0; id < MAX_LINK_PLAYERS; id++)
                 {
@@ -904,7 +904,7 @@ static void CB2_HandleStartMultiBattle(void)
         gBattleCommunication[SPRITES_INIT_STATE2] = 0;
         break;
     case 7:
-        if (BattleInitAllSprites(gUnknown_02024D1F, gUnknown_02024D1F + 1) != 0)
+        if (BattleInitAllSprites(gBattleCommunicationTail, gBattleCommunicationTail + 1) != 0)
         {
             gPreBattleCallback1 = gMain.callback1;
             gMain.callback1 = BattleMainCB1;
@@ -1317,8 +1317,23 @@ void Task_DebugFlyingMonSpriteOffsetEditor(u8);
 u32 WriteDebugDataToFlash(u8, void *, u32);
 void ReadDebugDataFromFlash(u8, void *, u32);
 
-extern s16 gDebugBattlePartyData[][35];
-extern s16 gDebugBattlePartyMoves[][PARTY_SIZE][MAX_MON_MOVES];
+// The final row follows six party records with five fields each.
+enum
+{
+    DEBUG_BATTLE_FIELD_TYPE_AND_ENVIRONMENT = PARTY_SIZE * 5,
+    DEBUG_BATTLE_FIELD_RESET,
+    DEBUG_BATTLE_FIELD_LOAD,
+    DEBUG_BATTLE_FIELD_SAVE,
+    DEBUG_BATTLE_FIELD_MODE,
+    DEBUG_BATTLE_FIELD_COUNT
+};
+
+extern s16 gDebugBattlePartyData[NUM_BATTLE_SIDES][DEBUG_BATTLE_FIELD_COUNT];
+extern s16 gDebugBattlePartyMoves[NUM_BATTLE_SIDES][PARTY_SIZE][MAX_MON_MOVES];
+
+// Both arrays are contiguous in sym_ewram.txt and saved together.
+#define DEBUG_BATTLE_PARTY_SAVE_SIZE (sizeof(gDebugBattlePartyData) + sizeof(gDebugBattlePartyMoves))
+
 u8 gDebugBattlePartyEditorSide;
 struct Window gDebugBattlePartyEditorWindow;
 u8 gDebugBattlePartyEditorColumn;
@@ -1347,7 +1362,7 @@ void ResetDebugBattlePartyData(void)
 
 	gDebugBattlePartyData[0][0] = SPECIES_TREECKO;
 	gDebugBattlePartyData[1][0] = SPECIES_TREECKO;
-	for (i = 1; i < 31; i++)
+	for (i = 1; i <= DEBUG_BATTLE_FIELD_TYPE_AND_ENVIRONMENT; i++)
 	{
 		gDebugBattlePartyData[0][i] = gDebugBattlePartyFieldData[i][4];
 		gDebugBattlePartyData[1][i] = gDebugBattlePartyFieldData[i][4];
@@ -1400,7 +1415,7 @@ void CB2_InitDebugBattlePartyEditor(void)
 	gDebugBattlePartyEditorSide = 0;
 	gDebugBattlePartyEditorColumn = 0;
 	gDebugBattlePartyEditorRow = 0;
-	for (i = 0; i < 31; i++)
+	for (i = 0; i <= DEBUG_BATTLE_FIELD_TYPE_AND_ENVIRONMENT; i++)
 		DrawDebugBattlePartyField(i);
 	for (gDebugBattlePartyEditorMoveSlot = 0; gDebugBattlePartyEditorMoveSlot < MAX_MON_MOVES; gDebugBattlePartyEditorMoveSlot++)
 		DrawDebugBattleMove();
@@ -1409,14 +1424,14 @@ void CB2_InitDebugBattlePartyEditor(void)
 	debug_ShowCurrentAnimAudioOptions();
 	gDebugBattlePartyEditorMoveSlot = 0;
 	ShowDebugBattlePartyCursor();
-	if (gDebugBattlePartyData[0][0x22] == 8)
+	if (gDebugBattlePartyData[0][DEBUG_BATTLE_FIELD_MODE] == 8)
 	{
 		StartDebugBattleFromPartyEditor();
 	}
 	else
 	{
 		for (i = 0; i < 8; i++)
-			gSharedMem[0x160B4 + i] = 0;
+			gSharedMem[BSTRUCT_OFF(debugMetronomeNextMove) + i] = 0;
 	}
 }
 
@@ -1519,7 +1534,7 @@ void CB2_DebugBattlePartyEditor(void)
                 SetMonData(&gPlayerParty[0], MON_DATA_MOVE1 + r5, &gDebugBattlePartyMoves[0][0][r5]);
                 SetMonData(&gPlayerParty[0], MON_DATA_PP1 + r5, &gBattleMoves[gDebugBattlePartyMoves[0][0][r5]].pp);
             }
-            switch (gDebugBattlePartyData[0][6 * 5 + 0])
+            switch (gDebugBattlePartyData[0][DEBUG_BATTLE_FIELD_TYPE_AND_ENVIRONMENT])
             {
             case 1:
                 gCB2_AfterEvolution = CB2_InitDebugBattlePartyEditor;
@@ -1613,7 +1628,7 @@ void CB2_DebugBattlePartyEditor(void)
     {
         switch (gDebugBattlePartyEditorColumn + gDebugBattlePartyEditorRow * 5)
         {
-        case 31:
+        case DEBUG_BATTLE_FIELD_RESET:
             ResetDebugBattlePartyData();
             DrawAllDebugBattlePartyFields();
             DrawAllDebugBattleMoves();
@@ -1621,31 +1636,31 @@ void CB2_DebugBattlePartyEditor(void)
             debug_ShowCurrentAnimAudioOptions();
             DrawDebugBattleAbilities(gDebugBattlePartyEditorRow * 5);
             break;
-        case 32:
-            ReadDebugDataFromFlash(31, gDebugBattlePartyData, 0xEC);
+        case DEBUG_BATTLE_FIELD_LOAD:
+            ReadDebugDataFromFlash(31, gDebugBattlePartyData, DEBUG_BATTLE_PARTY_SAVE_SIZE);
             DrawAllDebugBattlePartyFields();
             DrawAllDebugBattleMoves();
             DrawDebugBattleModeValue();
             debug_ShowCurrentAnimAudioOptions();
             DrawDebugBattleAbilities(gDebugBattlePartyEditorRow * 5);
             break;
-        case 33:
-            WriteDebugDataToFlash(31, gDebugBattlePartyData, 0xEC);
+        case DEBUG_BATTLE_FIELD_SAVE:
+            WriteDebugDataToFlash(31, gDebugBattlePartyData, DEBUG_BATTLE_PARTY_SAVE_SIZE);
             break;
-        case 34:
-            if (gDebugBattlePartyData[0][6 * 5 + 4] != 0)
+        case DEBUG_BATTLE_FIELD_MODE:
+            if (gDebugBattlePartyData[0][DEBUG_BATTLE_FIELD_MODE] != 0)
             {
-                gDebugBattlePartyData[0][6 * 5 + 4]--;
-                gDebugBattlePartyData[1][6 * 5 + 4]--;
+                gDebugBattlePartyData[0][DEBUG_BATTLE_FIELD_MODE]--;
+                gDebugBattlePartyData[1][DEBUG_BATTLE_FIELD_MODE]--;
             }
             else
             {
-                gDebugBattlePartyData[0][6 * 5 + 4] = 8;
-                gDebugBattlePartyData[1][6 * 5 + 4] = 8;
+                gDebugBattlePartyData[0][DEBUG_BATTLE_FIELD_MODE] = 8;
+                gDebugBattlePartyData[1][DEBUG_BATTLE_FIELD_MODE] = 8;
             }
             DrawDebugBattleModeValue();
             break;
-        case 30:
+        case DEBUG_BATTLE_FIELD_TYPE_AND_ENVIRONMENT:
             AdjustDebugBattleModeDigits(0);
             DrawDebugBattlePartyField(gDebugBattlePartyEditorColumn + gDebugBattlePartyEditorRow * 5);
             break;
@@ -1674,7 +1689,7 @@ void CB2_DebugBattlePartyEditor(void)
     {
         switch (gDebugBattlePartyEditorColumn + gDebugBattlePartyEditorRow * 5)
         {
-        case 31:
+        case DEBUG_BATTLE_FIELD_RESET:
             ResetDebugBattlePartyData();
             DrawAllDebugBattlePartyFields();
             DrawAllDebugBattleMoves();
@@ -1682,31 +1697,31 @@ void CB2_DebugBattlePartyEditor(void)
             debug_ShowCurrentAnimAudioOptions();
             DrawDebugBattleAbilities(gDebugBattlePartyEditorRow * 5);
             break;
-        case 32:
-            ReadDebugDataFromFlash(31, gDebugBattlePartyData, 0xEC);
+        case DEBUG_BATTLE_FIELD_LOAD:
+            ReadDebugDataFromFlash(31, gDebugBattlePartyData, DEBUG_BATTLE_PARTY_SAVE_SIZE);
             DrawAllDebugBattlePartyFields();
             DrawAllDebugBattleMoves();
             DrawDebugBattleModeValue();
             debug_ShowCurrentAnimAudioOptions();
             DrawDebugBattleAbilities(gDebugBattlePartyEditorRow * 5);
             break;
-        case 33:
-            WriteDebugDataToFlash(31, gDebugBattlePartyData, 0xEC);
+        case DEBUG_BATTLE_FIELD_SAVE:
+            WriteDebugDataToFlash(31, gDebugBattlePartyData, DEBUG_BATTLE_PARTY_SAVE_SIZE);
             break;
-        case 34:
-            if (gDebugBattlePartyData[0][6 * 5 + 4] < 8)
+        case DEBUG_BATTLE_FIELD_MODE:
+            if (gDebugBattlePartyData[0][DEBUG_BATTLE_FIELD_MODE] < 8)
             {
-                gDebugBattlePartyData[0][6 * 5 + 4]++;
-                gDebugBattlePartyData[1][6 * 5 + 4]++;
+                gDebugBattlePartyData[0][DEBUG_BATTLE_FIELD_MODE]++;
+                gDebugBattlePartyData[1][DEBUG_BATTLE_FIELD_MODE]++;
             }
             else
             {
-                gDebugBattlePartyData[0][6 * 5 + 4] = 0;
-                gDebugBattlePartyData[1][6 * 5 + 4] = 0;
+                gDebugBattlePartyData[0][DEBUG_BATTLE_FIELD_MODE] = 0;
+                gDebugBattlePartyData[1][DEBUG_BATTLE_FIELD_MODE] = 0;
             }
             DrawDebugBattleModeValue();
             break;
-        case 30:
+        case DEBUG_BATTLE_FIELD_TYPE_AND_ENVIRONMENT:
             AdjustDebugBattleModeDigits(1);
             DrawDebugBattlePartyField(gDebugBattlePartyEditorColumn + gDebugBattlePartyEditorRow * 5);
             break;
@@ -1739,7 +1754,7 @@ void CB2_DebugBattlePartyEditor(void)
         }
         else
         {
-            if (gDebugBattlePartyEditorRow * 5 + gDebugBattlePartyEditorColumn == 30)
+            if (gDebugBattlePartyEditorRow * 5 + gDebugBattlePartyEditorColumn == DEBUG_BATTLE_FIELD_TYPE_AND_ENVIRONMENT)
             {
                 AdjustDebugBattleModeDigits(2);
             }
@@ -1766,7 +1781,7 @@ void CB2_DebugBattlePartyEditor(void)
         }
         else
         {
-            if (gDebugBattlePartyEditorRow * 5 + gDebugBattlePartyEditorColumn == 30)
+            if (gDebugBattlePartyEditorRow * 5 + gDebugBattlePartyEditorColumn == DEBUG_BATTLE_FIELD_TYPE_AND_ENVIRONMENT)
             {
                 AdjustDebugBattleModeDigits(3);
             }
@@ -1871,7 +1886,7 @@ void StartDebugBattleFromPartyEditor(void)
 	gSaveBlock2.playerGender = r6 >> 1;
 	ZeroPlayerPartyMons();
 	ZeroEnemyPartyMons();
-	i = gDebugBattlePartyData[0][30];
+	i = gDebugBattlePartyData[0][DEBUG_BATTLE_FIELD_TYPE_AND_ENVIRONMENT];
 	spC = 0;
 	if (i >= 10)
 	{
@@ -1883,15 +1898,15 @@ void StartDebugBattleFromPartyEditor(void)
 		}
 	}
 	gBattleTypeFlags = gDebugBattleTypeFlags[i - 1];
-	gDebugBattleFlags = 8;
+	gDebugBattleFlags = BATTLE_DEBUG_USE_EDITOR_SETUP;
 	gBattleEnvironment = spC;
 	if (gBattleTypeFlags & BATTLE_TYPE_SAFARI)
 		EnterSafariMode();
-	if (gDebugBattlePartyData[0][30] >= 2 && gDebugBattlePartyData[0][30] <= 4)
+	if (gDebugBattlePartyData[0][DEBUG_BATTLE_FIELD_TYPE_AND_ENVIRONMENT] >= 2 && gDebugBattlePartyData[0][DEBUG_BATTLE_FIELD_TYPE_AND_ENVIRONMENT] <= 4)
 		gTrainerBattleOpponent_A = (Random() & 7) + 1;
 
 	gPlayerPartyCount = 0;
-	for (i = 0; i < 30; i += 5)
+	for (i = 0; i < PARTY_SIZE * 5; i += 5)
 	{
 		if (gDebugBattlePartyData[0][i] != 0)
 		{
@@ -1909,7 +1924,7 @@ void StartDebugBattleFromPartyEditor(void)
 				r6 = MON_GENDERLESS;
 				break;
 			}
-			if (gDebugBattlePartyData[0][i] == SPECIES_UNOWN && i + 5 < 30)
+			if (gDebugBattlePartyData[0][i] == SPECIES_UNOWN && i + 5 < PARTY_SIZE * 5)
 				unownLetter = gDebugBattlePartyData[0][i + 7];
 			else
 				unownLetter = 0;
@@ -1951,7 +1966,7 @@ void StartDebugBattleFromPartyEditor(void)
 				r6 = MON_GENDERLESS;
 				break;
 			}
-			if (gDebugBattlePartyData[1][i] == SPECIES_UNOWN && i + 5 < 30)
+			if (gDebugBattlePartyData[1][i] == SPECIES_UNOWN && i + 5 < PARTY_SIZE * 5)
 				unownLetter = gDebugBattlePartyData[1][i + 7];
 			else
 				unownLetter = 0;
@@ -1980,7 +1995,7 @@ void StartDebugBattleFromPartyEditor(void)
 		if (gDebugBattlePartyData[1][i + 3] > 2)
 		{
 			SetMonData(&gPlayerParty[i / 5], MON_DATA_OT_NAME, gText_DebugBattleOtName);
-			gDebugBattleFlags |= 0x40;
+			gDebugBattleFlags |= BATTLE_DEBUG_OBEDIENCE_LEVEL_10;
 		}
 	}
 
@@ -1995,38 +2010,38 @@ void StartDebugBattleFromPartyEditor(void)
         }
     }
 
-    if (gDebugBattlePartyData[0][0x22] == 8)
+    if (gDebugBattlePartyData[0][DEBUG_BATTLE_FIELD_MODE] == 8)
     {
         gDebugBattleFlags |= BATTLE_DEBUG_AUTO_ACTIONS;
         PlayBattleBGM();
     }
-    else if (gDebugBattlePartyData[0][0x22] == 7)
+    else if (gDebugBattlePartyData[0][DEBUG_BATTLE_FIELD_MODE] == 7)
     {
         gDebugBattleFlags |= BATTLE_DEBUG_NO_TRAINER_ITEMS;
         PlayBattleBGM();
     }
-    else if (gDebugBattlePartyData[0][0x22] == 6)
+    else if (gDebugBattlePartyData[0][DEBUG_BATTLE_FIELD_MODE] == 6)
     {
-        gDebugBattleFlags |= 0x10;
+        gDebugBattleFlags |= BATTLE_DEBUG_OVERRIDE_TRAINER_PIC;
         if (gDebugBattlePartyData[0][2] > 5)
             gBattleStruct->debugTrainerPicIndex = gDebugBattlePartyData[0][2] - 2;
         else
             gBattleStruct->debugTrainerPicIndex = gDebugBattlePartyData[0][2];
         PlayBattleBGM();
     }
-    else if (gDebugBattlePartyData[0][0x22] == 5)
+    else if (gDebugBattlePartyData[0][DEBUG_BATTLE_FIELD_MODE] == 5)
     {
-        gDebugBattleFlags |= BATTLE_DEBUG_NO_TRAINER_ITEMS | 0x01;
+        gDebugBattleFlags |= BATTLE_DEBUG_NO_TRAINER_ITEMS | BATTLE_DEBUG_OVERRIDE_AI_FLAGS;
         PlayBattleBGM();
     }
     else
     {
-        if (!(gDebugBattlePartyData[0][0x22] & 1))
+        if (!(gDebugBattlePartyData[0][DEBUG_BATTLE_FIELD_MODE] & 1))
             PlayBattleBGM();
-        if (gDebugBattlePartyData[0][0x22] & 2)
-            gDebugBattleFlags |= 4;
-        if (gDebugBattlePartyData[0][0x22] & 4)
-            gDebugBattleFlags |= 6;
+        if (gDebugBattlePartyData[0][DEBUG_BATTLE_FIELD_MODE] & 2)
+            gDebugBattleFlags |= BATTLE_DEBUG_CYCLE_MOVES;
+        if (gDebugBattlePartyData[0][DEBUG_BATTLE_FIELD_MODE] & 4)
+            gDebugBattleFlags |= BATTLE_DEBUG_CYCLE_MOVES | BATTLE_DEBUG_TARGET_PARTNER;
     }
 
     gMain.savedCallback = CB2_InitDebugBattlePartyEditor;
@@ -2112,7 +2127,7 @@ void DrawAllDebugBattlePartyFields(void)
 {
     s32 i;
 
-    for (i = 0; i < 31; i++)
+    for (i = 0; i <= DEBUG_BATTLE_FIELD_TYPE_AND_ENVIRONMENT; i++)
         DrawDebugBattlePartyField(i);
 }
 
@@ -2182,7 +2197,7 @@ void DrawDebugBattlePartyField(u8 fieldIndex)
     case 16:
     case 21:
     case 26:
-    case 30:
+    case DEBUG_BATTLE_FIELD_TYPE_AND_ENVIRONMENT:
         ConvertIntToDecimalStringN(gBattleTextBuff1, gDebugBattlePartyData[gDebugBattlePartyEditorSide][fieldIndex], STR_CONV_MODE_LEADING_ZEROS, 3);
         Text_InitWindow(
             &gDebugBattlePartyEditorWindow,
@@ -2305,10 +2320,10 @@ void DrawDebugBattlePartyField(u8 fieldIndex)
             gDebugBattlePartyFieldData[fieldIndex][2]);
         Text_PrintWindowToEnd(&gDebugBattlePartyEditorWindow);
         break;
-    case 31:
-    case 32:
-    case 33:
-    case 34:
+    case DEBUG_BATTLE_FIELD_RESET:
+    case DEBUG_BATTLE_FIELD_LOAD:
+    case DEBUG_BATTLE_FIELD_SAVE:
+    case DEBUG_BATTLE_FIELD_MODE:
         break;
     }
 }
@@ -2317,7 +2332,7 @@ void DrawDebugBattleMove(void)
 {
     u8 fieldIndex = gDebugBattlePartyEditorColumn + gDebugBattlePartyEditorRow * 5;
     
-    if (fieldIndex < 30)
+    if (fieldIndex < PARTY_SIZE * 5)
     {
 // TODO: check other revisions
 #if (ENGLISH && REVISION == 0)
@@ -2359,7 +2374,7 @@ extern const u16 gDebugBattleAbilityFieldData[];
 
 void DrawDebugBattleAbilities(u8 monRecordOffset)
 {
-    if (monRecordOffset < 30)
+    if (monRecordOffset < PARTY_SIZE * 5)
     {
 // TODO: check other revisions
 #if (ENGLISH && REVISION == 0)
@@ -2426,7 +2441,7 @@ void DrawDebugBattleAbilities(u8 monRecordOffset)
 
 void DrawDebugBattleModeValue(void)
 {
-    ConvertIntToDecimalStringN(gBattleTextBuff1, gDebugBattlePartyData[0][0x22], STR_CONV_MODE_LEFT_ALIGN, 1);
+    ConvertIntToDecimalStringN(gBattleTextBuff1, gDebugBattlePartyData[0][DEBUG_BATTLE_FIELD_MODE], STR_CONV_MODE_LEFT_ALIGN, 1);
     Text_InitWindow(
         &gDebugBattlePartyEditorWindow,
         gBattleTextBuff1,

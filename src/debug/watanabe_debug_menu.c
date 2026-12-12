@@ -1337,7 +1337,7 @@ void Task_WatanabeDebugHandleBattleModeInput(u8 taskId)
     {
         PlaySE(SE_SELECT);
         gBattleTypeFlags = gWatanabeBattleModeItems[gWatanabeBattleDebugState[WATANABE_BATTLE_BATTLE_MODE_SELECTION]].data.battleModeValues[0];
-        gDebugBattleFlags = 8;
+        gDebugBattleFlags = BATTLE_DEBUG_USE_EDITOR_SETUP;
         gWatanabeBattleDebugState[WATANABE_BATTLE_REQUIRED_MONS_PER_SIDE] = gWatanabeBattleModeItems[gWatanabeBattleDebugState[WATANABE_BATTLE_BATTLE_MODE_SELECTION]].data.battleModeValues[1];
         if (gWatanabeBattleDebugState[WATANABE_BATTLE_BATTLE_MODE_SELECTION] == 1 || gWatanabeBattleDebugState[WATANABE_BATTLE_BATTLE_MODE_SELECTION] == 2)
         {
