@@ -1582,7 +1582,8 @@ static void Cmd_adjustnormaldamage(void)
         gBattlescriptCurrInstr++;
 }
 
-static void Cmd_adjustnormaldamage2(void) // The same as 0x7 except it doesn't check for false swipe move effect.
+// Like Cmd_adjustnormaldamage, but skips the False Swipe check.
+static void Cmd_adjustnormaldamage2(void)
 {
     u8 holdEffect, param;
 
@@ -4007,7 +4008,6 @@ static void Cmd_playstatchangeanimation(void)
 
 
 
-// atk49, moveend cases
 void Cmd_moveend(void)
 {
     s32 i;
@@ -5431,7 +5431,8 @@ static void Cmd_cancelallactions(void)
     gBattlescriptCurrInstr++;
 }
 
-static void Cmd_adjustsetdamage(void) //literally a copy of atk07 except theres no rand dmg modifier...
+// Like Cmd_adjustnormaldamage, but skips the random damage multiplier.
+static void Cmd_adjustsetdamage(void)
 {
     u8 holdEffect, param;
     if (gBattleMons[gBattlerTarget].item == ITEM_ENIGMA_BERRY)
@@ -7089,7 +7090,8 @@ static void Cmd_counterdamagecalculator(void)
     }
 }
 
-static void Cmd_mirrorcoatdamagecalculator(void) //a copy of atkA1 with the physical -> special field changes
+// Like Cmd_counterdamagecalculator, but uses special damage and its source.
+static void Cmd_mirrorcoatdamagecalculator(void)
 {
     u8 sideAttacker = GetBattlerSide(gBattlerAttacker);
     u8 sideTarget = GetBattlerSide(gProtectStructs[gBattlerAttacker].specialBattlerId);
