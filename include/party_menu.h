@@ -201,6 +201,11 @@ extern u16 gPartyMenuItemId;
 extern u8 gSelectedOrderFromParty[3];
 extern u8 gBattlePartyCurrentOrder[PARTY_SIZE / 2];
 
+#if DEBUG
+extern const u8 gDebugEnigmaBerryItemEffect[];
+extern const u8 gDebugText_ExecutionCountAndTime[];
+#endif
+
 void HandleBattlePartyMenu(u8 taskId);
 bool8 SetUpBattlePartyMenu(void);
 u8 GetPartyIdFromBattleSlot(u8 slot);
