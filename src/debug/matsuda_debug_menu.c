@@ -390,8 +390,8 @@ static void (* const sMatsudaDebugContestCursorActions[][2])(struct Sprite *, s8
     };
 
 static const u8 sMatsudaDebugSelectedContestantNamePrefix[] = _("{COLOR CYAN}{HIGHLIGHT RED}");
-static const u8 gMatsudaDebugMenu_StartJapText[] = DTR("かいし", "START"); // because StartText is only called by StringCopy, this part appears to be unused.
-static const u8 gMatsudaDebugMenu_GoBackText[] = DTR("もどる", "BACK");
+static const u8 sText_MatsudaDebugStart[] = DTR("かいし", "START");
+static const u8 sText_MatsudaDebugBack[] = DTR("もどる", "BACK");
 
 #ifdef GERMAN
 static const u8 sMatsudaDebugContestRound1PointsLabel[] = _("{COLOR MAGENTA}BP,");
@@ -399,49 +399,49 @@ static const u8 sMatsudaDebugContestRound1PointsLabel[] = _("{COLOR MAGENTA}BP,"
 static const u8 sMatsudaDebugContestRound1PointsLabel[] = _("{COLOR MAGENTA}BP.");
 #endif
 
-static const u8 MatsudaDebugMenuText_Cool[] = DTR("かっこよさ", "COOL");
-static const u8 MatsudaDebugMenuText_Cute[] = DTR("かわいさ", "CUTE");
-static const u8 MatsudaDebugMenuText_Beauty[] = DTR("うつくしさ", "BEAUTY");
-static const u8 MatsudaDebugMenuText_Smart[] = DTR("かしこさ", "SMART");
-static const u8 MatsudaDebugMenuText_Tough[] = DTR("たくましさ", "TOUGH");
-static const u8 MatsudaDebugMenuText_Sheen[] = DTR("けづや", "SHEEN");
+static const u8 sText_MatsudaDebugCool[] = DTR("かっこよさ", "COOL");
+static const u8 sText_MatsudaDebugCute[] = DTR("かわいさ", "CUTE");
+static const u8 sText_MatsudaDebugBeauty[] = DTR("うつくしさ", "BEAUTY");
+static const u8 sText_MatsudaDebugSmart[] = DTR("かしこさ", "SMART");
+static const u8 sText_MatsudaDebugTough[] = DTR("たくましさ", "TOUGH");
+static const u8 sText_MatsudaDebugSheen[] = DTR("けづや", "SHEEN");
 
 static const u8 *const sMatsudaDebugContestConditionLabels[] =
     {
-        MatsudaDebugMenuText_Cool,
-        MatsudaDebugMenuText_Cute,
-        MatsudaDebugMenuText_Beauty,
-        MatsudaDebugMenuText_Smart,
-        MatsudaDebugMenuText_Tough,
-        MatsudaDebugMenuText_Sheen,
+        sText_MatsudaDebugCool,
+        sText_MatsudaDebugCute,
+        sText_MatsudaDebugBeauty,
+        sText_MatsudaDebugSmart,
+        sText_MatsudaDebugTough,
+        sText_MatsudaDebugSheen,
     };
 
-static const u8 MatsudaDebugMenuText_CoolContest[] = DTR("かっこよさコンテスト", "COOL CONTEST");
-static const u8 MatsudaDebugMenuText_BeautyContest[] = DTR("うつくしさコンテスト", "BEAUTY CONTEST");
-static const u8 MatsudaDebugMenuText_CuteContest[] = DTR("かわいさコンテスト　", "CUTE CONTEST");
-static const u8 MatsudaDebugMenuText_SmartContest[] = DTR("かしこさコンテスト　", "SMART CONTEST");
-static const u8 MatsudaDebugMenuText_ToughContest[] = DTR("たくましさコンテスト", "TOUGH CONTEST");
+static const u8 sText_MatsudaDebugCoolContest[] = DTR("かっこよさコンテスト", "COOL CONTEST");
+static const u8 sText_MatsudaDebugBeautyContest[] = DTR("うつくしさコンテスト", "BEAUTY CONTEST");
+static const u8 sText_MatsudaDebugCuteContest[] = DTR("かわいさコンテスト　", "CUTE CONTEST");
+static const u8 sText_MatsudaDebugSmartContest[] = DTR("かしこさコンテスト　", "SMART CONTEST");
+static const u8 sText_MatsudaDebugToughContest[] = DTR("たくましさコンテスト", "TOUGH CONTEST");
 
 static const u8 *const sMatsudaDebugContestCategoryTitles[] =
     {
-        MatsudaDebugMenuText_CoolContest,
-        MatsudaDebugMenuText_BeautyContest,
-        MatsudaDebugMenuText_CuteContest,
-        MatsudaDebugMenuText_SmartContest,
-        MatsudaDebugMenuText_ToughContest,
+        sText_MatsudaDebugCoolContest,
+        sText_MatsudaDebugBeautyContest,
+        sText_MatsudaDebugCuteContest,
+        sText_MatsudaDebugSmartContest,
+        sText_MatsudaDebugToughContest,
     };
 
-static const u8 MatsudaDebugMenuText_Fallarbor[] = DTR("ハジツゲ/ノーマル", "FALLARBOR/NORMAL"); // Fallarbor / Normal
-static const u8 MatsudaDebugMenuText_Verdanturf[] = DTR("シダケ/スーパー　", "VERDANTURF/SUPER"); // Verdanturf / Super
-static const u8 MatsudaDebugMenuText_Slateport[] = DTR("カイナ/ハイパー　", "SLATEPORT/HYPER"); // Slateport / Hyper
-static const u8 MatsudaDebugMenuText_Lilycove[] = DTR("ミナモ/マスター　", "LILYCOVE/MASTER"); // Lilycove / Master
+static const u8 sText_MatsudaDebugFallarbor[] = DTR("ハジツゲ/ノーマル", "FALLARBOR/NORMAL"); // Fallarbor / Normal
+static const u8 sText_MatsudaDebugVerdanturf[] = DTR("シダケ/スーパー　", "VERDANTURF/SUPER"); // Verdanturf / Super
+static const u8 sText_MatsudaDebugSlateport[] = DTR("カイナ/ハイパー　", "SLATEPORT/HYPER"); // Slateport / Hyper
+static const u8 sText_MatsudaDebugLilycove[] = DTR("ミナモ/マスター　", "LILYCOVE/MASTER"); // Lilycove / Master
 
 static const u8 *const sMatsudaDebugContestRankLabels[] =
     {
-        MatsudaDebugMenuText_Fallarbor,
-        MatsudaDebugMenuText_Verdanturf,
-        MatsudaDebugMenuText_Slateport,
-        MatsudaDebugMenuText_Lilycove,
+        sText_MatsudaDebugFallarbor,
+        sText_MatsudaDebugVerdanturf,
+        sText_MatsudaDebugSlateport,
+        sText_MatsudaDebugLilycove,
     };
 
 static const struct OamData sMatsudaDebugTextSpriteOamData =
@@ -528,7 +528,7 @@ static void OpenMatsudaDebugContestEditor(void)
     zero = 0; // it's possible this was some assignment that matsuda used to quickly edit and test things without changing whats passed to the later functions.
     PrintMatsudaDebugContestCategory(zero);
     PrintMatsudaDebugContestRank(gSpecialVar_ContestRank);
-    Text_InitWindowAndPrintText(&gMenuWindow, gMatsudaDebugMenu_GoBackText, 0xD6, 0x12, 0x12);
+    Text_InitWindowAndPrintText(&gMenuWindow, sText_MatsudaDebugBack, 0xD6, 0x12, 0x12);
     Text_InitWindowAndPrintText(&gMenuWindow, sMatsudaDebugContestRound1PointsLabel, 0xDC, zero, 0xC);
     LoadSpriteSheet(gMatsudaDebugContestCursorSpriteSheet);
     LoadSpritePalette(gMatsudaDebugContestCursorSpritePalette);
