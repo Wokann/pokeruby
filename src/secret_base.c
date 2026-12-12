@@ -1593,7 +1593,7 @@ void ReceiveSecretBasesData(void *secretBases, u32 recordSize, u8 linkIdx)
 {
     if (
 #if DEBUG
-     gUnknown_020297ED != 0 ||
+     gIsDebugMode != 0 ||
 #endif
      FlagGet(FLAG_RECEIVED_SECRET_POWER))
     {

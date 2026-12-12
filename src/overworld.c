@@ -1555,7 +1555,7 @@ void CB2_ContinueSavedGame(void)
     StopMapMusic();
 #if DEBUG
     if (JOY_HELD(R_BUTTON))
-        gUnknown_020297ED = TRUE;
+        gIsDebugMode = TRUE;
 #endif
     ResetSafariZoneFlag_();
     LoadSaveblockMapHeader();

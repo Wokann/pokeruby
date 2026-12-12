@@ -30,6 +30,7 @@
 #include "main.h"
 #include "m4a.h"
 #include "international_string_util.h"
+#include "new_game.h"
 #include "overworld.h"
 #include "palette.h"
 #include "party_menu.h"
@@ -1868,8 +1869,6 @@ extern const u8 gDebugBattlePlayerNames[][6];
 extern const u8 gText_DebugBattleOtName[];
 extern const struct Pokeblock gDebugBattlePokeblocks[];
 
-extern u8 gUnknown_020297ED;
-
 extern void CB2_InitDebugBattleTransition(void);
 
 void StartDebugBattleFromPartyEditor(void)
@@ -1880,7 +1879,7 @@ void StartDebugBattleFromPartyEditor(void)
 	s32 spC;
 	u16 ballItemIndex;
 
-	gUnknown_020297ED = 1;
+	gIsDebugMode = TRUE;
 	r6 = Random() % 4;
 	StringCopy(gSaveBlock2.playerName, gDebugBattlePlayerNames[r6]);
 	gSaveBlock2.playerGender = r6 >> 1;

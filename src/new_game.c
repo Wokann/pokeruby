@@ -42,7 +42,7 @@ static void ClearPokedexFlags(void);
 static void WarpToTruck(void);
 
 EWRAM_DATA bool8 gDifferentSaveFile = FALSE;
-EWRAM_DATA u8 gUnknown_020297ED = FALSE;
+EWRAM_DATA u8 gIsDebugMode = FALSE;
 
 
 extern const u8 EventScript_ResetAllMapFlags[];
@@ -159,7 +159,7 @@ void ResetMenuAndMonGlobals(void)
 {
     gDifferentSaveFile = FALSE;
 #if DEBUG
-    gUnknown_020297ED = FALSE;
+    gIsDebugMode = FALSE;
 #endif
     ResetPokedexScrollPositions();
     ZeroPlayerPartyMons();
@@ -221,7 +221,7 @@ extern void Debug_FillPokeblockCase(void);
 
 void Debug_NewGameInit(bool32 setKroteNickname)
 {
-    gUnknown_020297ED = TRUE;
+    gIsDebugMode = TRUE;
     NewGameInitData();
     gSaveBlock1.money = MAX_MONEY;
     FlagSet(FLAG_SYS_POKEMON_GET);

@@ -20,6 +20,7 @@
 #include "main.h"
 #include "menu.h"
 #include "menu_cursor.h"
+#include "new_game.h"
 #include "overworld.h"
 #include "palette.h"
 #include "random.h"
@@ -241,8 +242,6 @@ static void Task_CommunicateFinalStandings(u8 taskId);
 static void Task_EndCommunicateFinalStandings(u8 taskId);
 static void Task_ContestReturnToField(u8 taskId);
 static void FieldCB_ContestReturnToField(void);
-
-extern u8 gUnknown_020297ED;
 
 extern struct Window gWindowTemplate_Contest_MoveDescription;
 u32 gContestRngValue;
@@ -1309,7 +1308,7 @@ static void Task_RaiseCurtainAtStart(u8 taskId)
 static void CB2_ContestMain(void)
 {
 #if DEBUG
-    if (gUnknown_020297ED == 1 && gMain.newKeys == SELECT_BUTTON)
+    if (gIsDebugMode == 1 && gMain.newKeys == SELECT_BUTTON)
 	ContestDebugTogglePointTotal();
 #endif
     AnimateSprites();
@@ -1514,7 +1513,7 @@ static void Task_HandleMoveSelectInput(u8 taskId)
 #define tDebugMoveRepeatDelay data[10]
 
 	case START_BUTTON:
-	    if (gUnknown_020297ED == 1 && !(gLinkContestFlags & LINK_CONTEST_FLAG_IS_LINK))
+	    if (gIsDebugMode == 1 && !(gLinkContestFlags & LINK_CONTEST_FLAG_IS_LINK))
 	    {
 		gTasks[taskId].tDebugMoveState = 0;
 		gTasks[taskId].tDebugMoveId = gContestMons[gContestPlayerMonIndex].moves[0];
