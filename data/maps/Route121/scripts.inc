@@ -1,8 +1,8 @@
 Route121_MapScripts:: @ 8151AFE
-	map_script MAP_SCRIPT_ON_TRANSITION, Route121_MapScript1_151B04
+	map_script MAP_SCRIPT_ON_TRANSITION, Route121_OnTransition
 	.byte 0
 
-Route121_MapScript1_151B04:: @ 8151B04
+Route121_OnTransition:: @ 8151B04
 	call Common_EventScript_SetupEvilTeamGfxIds
 	end
 
