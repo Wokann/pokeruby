@@ -23,6 +23,7 @@
 #include "party_menu.h"
 #include "pokeball.h"
 #include "pokemon.h"
+#include "pokemon_storage_system.h"
 #include "pokemon_summary_screen.h"
 #include "region_map.h"
 #include "scanline_effect.h"
@@ -143,8 +144,6 @@ static u8 *SummaryScreen_SetTextColor(u8 *, u8);
 static u8 *SummaryScreen_CopyColoredString(u8 *, const u8 *, u8);
 static void PrintGenderSymbol(struct Pokemon *, u8, u8);
 static void SummaryScreen_PrintColoredText(const u8 *, u8, u8, u8);
-
-extern u8 AdvanceStorageMonIndex(struct BoxPokemon *, u8, u8, u8);
 
 TaskFunc gSavedTaskFuncForLinkRecvQueueSpace;
 
