@@ -1,8 +1,8 @@
 PetalburgWoods_MapScripts:: @ 815CC9C
-	map_script MAP_SCRIPT_ON_TRANSITION, PetalburgWoods_MapScript1_15CCA2
+	map_script MAP_SCRIPT_ON_TRANSITION, PetalburgWoods_OnTransition
 	.byte 0
 
-PetalburgWoods_MapScript1_15CCA2:: @ 815CCA2
+PetalburgWoods_OnTransition:: @ 815CCA2
 	call Common_EventScript_SetupEvilTeamGfxIds
 	end
 
