@@ -32,21 +32,21 @@ extern void PartyMenuPrintHP();
 
 static void ClearSelectedPartyOrder(void);
 static bool8 GetBattleEntryEligibility(struct Pokemon *mon);
-static void sub_812238C(u8 taskId);
+static void Task_HandleBattleTowerEntryPopup(u8 taskId);
 static void Task_ExitPartyMenu(u8 taskId);
 static void Task_ValidateChosenHalfParty(u8 taskId);
-static void sub_8122728(u8 taskId);
+static void Task_WaitBattleTowerPartyFullMessage(u8 taskId);
 static void BattleTowerEntryMenuCallback_Exit(u8 taskId);
-static void sub_81228E8(u8);
-static void sub_8122950(u8);
-static void sub_81229B8(void);
+static void CreateLinkMultiBattlePartyMonIcons(u8);
+static void CreateLinkMultiBattleHeldItemIcons(u8);
+static void PrintLinkMultiBattlePlayerPartyInfo(void);
 static void Task_MultiPartnerPartySlideIn(u8 taskId);
-static void sub_8122B10(u8 taskId);
+static void Task_PrintLinkMultiPartnerPartyInfo(u8 taskId);
 static void Task_WaitAfterMultiPartnerPartySlideIn(u8 taskId);
-static void Task_DaycareStorageMenu8122EAC(u8 taskId);
-void sub_8123138(u8 taskId);
-static void sub_8123170(u8 taskId);
-static void CB2_FadeFromPartyMenu(void);
+static void Task_HandleDaycareStoragePopup(u8 taskId);
+void StartPartyMenuExitToField(u8 taskId);
+static void Task_WaitPartyMenuExitFade(u8 taskId);
+static void FieldCallback_FadeFromPartyMenu(void);
 
 void InitChooseHalfPartyForBattle(void)
 {
@@ -55,7 +55,7 @@ void InitChooseHalfPartyForBattle(void)
     OpenPartyMenu(PARTY_MENU_TYPE_BATTLE_TOWER, 0);
 }
 
-void sub_8121E34(void)
+void InitChooseBattleTowerParty(void)
 {
     ClearSelectedPartyOrder();
     ePartyMenu2.battleTowerSelectionMode = 1;
@@ -231,13 +231,13 @@ static const struct MenuAction2 sBattleTowerEntryMenuItems[] =
 
 static const u8 sPartyMenuAction_EnterSummaryCancel[] = {1, 0, 3};
 static const u8 sPartyMenuAction_NoEntrySummaryCancel[] = {2, 0, 3};
-static const u8 gUnknown_084017D6[] = {0, 3};
+static const u8 sBattleTowerEntryActions_Ineligible[] = {0, 3};
 
 static const struct PartyPopupMenu sBattleTowerEntryMenu[] =
 {
     {ARRAY_COUNT(sPartyMenuAction_EnterSummaryCancel), 9, sPartyMenuAction_EnterSummaryCancel},
     {ARRAY_COUNT(sPartyMenuAction_NoEntrySummaryCancel), 9, sPartyMenuAction_NoEntrySummaryCancel},
-    {ARRAY_COUNT(gUnknown_084017D6), 9, gUnknown_084017D6},
+    {ARRAY_COUNT(sBattleTowerEntryActions_Ineligible), 9, sBattleTowerEntryActions_Ineligible},
 };
 
 
@@ -253,7 +253,7 @@ static bool8 HasPartySlotAlreadyBeenSelected(u8 slot)
     return FALSE;
 }
 
-static void sub_81221F8(u8 taskId)
+static void ShowBattleTowerEntryPopup(u8 taskId)
 {
     PrintPartyMenuPromptText(PARTY_MSG_DO_WHAT_WITH_MON, 1);
     if (GetBattleEntryEligibility(&gPlayerParty[gMonMenuSelection]) == TRUE)
@@ -288,8 +288,8 @@ void HandleBattleTowerPartyMenu(u8 taskId)
             if (gMonMenuSelection != PARTY_SIZE)
             {
                 GetMonNickname(&gPlayerParty[gMonMenuSelection], gStringVar1);
-                sub_81221F8(taskId);
-                gTasks[taskId].func = sub_812238C;
+                ShowBattleTowerEntryPopup(taskId);
+                gTasks[taskId].func = Task_HandleBattleTowerEntryPopup;
             }
             else
             {
@@ -308,7 +308,7 @@ void HandleBattleTowerPartyMenu(u8 taskId)
 }
 
 // Handle input
-static void sub_812238C(u8 taskId)
+static void Task_HandleBattleTowerEntryPopup(u8 taskId)
 {
     if (!gPaletteFade.active)
     {
@@ -394,7 +394,7 @@ static void Task_ValidateChosenHalfParty(u8 taskId)
 }
 
 // CB2 for menu?
-static void sub_8122530(void)
+static void CB2_ReturnToBattleTowerPartyMenu(void)
 {
     while (TRUE)
     {
@@ -404,7 +404,7 @@ static void sub_8122530(void)
             ChangeBattleTowerPartyMenuSelection(ePartyMenu2.menuHandlerTaskId, 0);
             GetMonNickname(&gPlayerParty[gLastViewedMonIndex], gStringVar1);
             gMonMenuSelection = gLastViewedMonIndex;
-            sub_81221F8(ePartyMenu2.menuHandlerTaskId);
+            ShowBattleTowerEntryPopup(ePartyMenu2.menuHandlerTaskId);
             SetMainCallback2(CB2_UpdatePartyMenu);
             break;
         }
@@ -413,15 +413,15 @@ static void sub_8122530(void)
     }
 }
 
-static void sub_81225A4(void)
+static void CB2_InitBattleTowerSummaryReturn(void)
 {
     gPaletteFade.bufferTransferDisabled = TRUE;
-    SetPartyMenuSettings(PARTY_MENU_TYPE_BATTLE_TOWER, 0xFF, sub_812238C, PARTY_MSG_DO_WHAT_WITH_MON);
-    SetMainCallback2(sub_8122530);
+    SetPartyMenuSettings(PARTY_MENU_TYPE_BATTLE_TOWER, 0xFF, Task_HandleBattleTowerEntryPopup, PARTY_MSG_DO_WHAT_WITH_MON);
+    SetMainCallback2(CB2_ReturnToBattleTowerPartyMenu);
 }
 
 // Wait for fade, then show summary screen
-static void sub_81225D4(u8 taskId)
+static void Task_OpenBattleTowerSummary(u8 taskId)
 {
     if (!gPaletteFade.active)
     {
@@ -429,7 +429,7 @@ static void sub_81225D4(u8 taskId)
 
         DestroyTask(taskId);
         ePartyMenu2.unk262 = 1;
-        ShowPokemonSummaryScreen(gPlayerParty, slotId, gPlayerPartyCount - 1, sub_81225A4, SUMMARY_MODE_NORMAL);
+        ShowPokemonSummaryScreen(gPlayerParty, slotId, gPlayerPartyCount - 1, CB2_InitBattleTowerSummaryReturn, SUMMARY_MODE_NORMAL);
     }
 }
 
@@ -437,7 +437,7 @@ static void sub_81225D4(u8 taskId)
 static void BattleTowerEntryMenuCallback_Summary(u8 taskId)
 {
     BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
-    gTasks[taskId].func = sub_81225D4;
+    gTasks[taskId].func = Task_OpenBattleTowerSummary;
 }
 
 static void CursorCb_Enter(u8 taskId)
@@ -461,10 +461,10 @@ static void CursorCb_Enter(u8 taskId)
     Menu_DestroyCursor();
     PartyMenuEraseMsgBoxAndFrame();
     DisplayPartyMenuMessage(gOtherText_NoMoreThreePoke, TRUE);
-    gTasks[taskId].func = sub_8122728;
+    gTasks[taskId].func = Task_WaitBattleTowerPartyFullMessage;
 }
 
-static void sub_8122728(u8 taskId)
+static void Task_WaitBattleTowerPartyFullMessage(u8 taskId)
 {
     if (gPartyMenuMessage_IsPrinting == TRUE)
         return;
@@ -509,7 +509,7 @@ static void CursorCb_NoEntry(u8 taskId)
     BattleTowerEntryMenuCallback_Exit(taskId);
 }
 
-static void sub_81227FC(u8 taskId)
+static void CloseBattleTowerEntryPopup(u8 taskId)
 {
     Menu_EraseWindowRect(20, 10, 29, 19);
     Menu_DestroyCursor();
@@ -520,7 +520,7 @@ static void sub_81227FC(u8 taskId)
 static void BattleTowerEntryMenuCallback_Exit(u8 taskId)
 {
     PlaySE(SE_SELECT);
-    sub_81227FC(taskId);
+    CloseBattleTowerEntryPopup(taskId);
 }
 
 #if DEBUG
@@ -556,7 +556,7 @@ bool8 SetupLinkMultiBattlePartyMenu(void)
     switch (ePartyMenu2.pmSetupState)
     {
     case 0:
-        sub_81228E8(ePartyMenu2.menuHandlerTaskId);
+        CreateLinkMultiBattlePartyMonIcons(ePartyMenu2.menuHandlerTaskId);
         ePartyMenu2.pmSetupState++;
         break;
     case 1:
@@ -564,11 +564,11 @@ bool8 SetupLinkMultiBattlePartyMenu(void)
         ePartyMenu2.pmSetupState++;
         break;
     case 2:
-        sub_8122950(ePartyMenu2.menuHandlerTaskId);
+        CreateLinkMultiBattleHeldItemIcons(ePartyMenu2.menuHandlerTaskId);
         ePartyMenu2.pmSetupState++;
         break;
     case 3:
-        sub_81229B8();
+        PrintLinkMultiBattlePlayerPartyInfo();
         ePartyMenu2.pmSetupState++;
         break;
     case 4:
@@ -578,23 +578,23 @@ bool8 SetupLinkMultiBattlePartyMenu(void)
     return FALSE;
 }
 
-static void sub_81228E8(u8 a)
+static void CreateLinkMultiBattlePartyMonIcons(u8 taskId)
 {
     u8 i;
 
     for (i = 0; i < MULTI_PARTY_SIZE; i++)
     {
         if (GetMonData(&gPlayerParty[i], MON_DATA_SPECIES) != SPECIES_NONE)
-            CreatePartyMenuMonIcon(a, i, PARTY_LAYOUT_MULTI_SHOWCASE, &gPlayerParty[i]);
+            CreatePartyMenuMonIcon(taskId, i, PARTY_LAYOUT_MULTI_SHOWCASE, &gPlayerParty[i]);
         if (gMultiPartnerParty[i].species != SPECIES_NONE)
         {
-            CreateMonIcon_LinkMultiBattle(a, i + MULTI_PARTY_SIZE, PARTY_LAYOUT_MULTI_SHOWCASE, &gMultiPartnerParty[i]);
-            OffsetLinkMultiBattlePartnerMonIcon(a, i + MULTI_PARTY_SIZE);
+            CreateMonIcon_LinkMultiBattle(taskId, i + MULTI_PARTY_SIZE, PARTY_LAYOUT_MULTI_SHOWCASE, &gMultiPartnerParty[i]);
+            OffsetLinkMultiBattlePartnerMonIcon(taskId, i + MULTI_PARTY_SIZE);
         }
     }
 }
 
-static void sub_8122950(u8 a)
+static void CreateLinkMultiBattleHeldItemIcons(u8 taskId)
 {
     u8 i;
 
@@ -604,14 +604,14 @@ static void sub_8122950(u8 a)
         {
             u16 item = GetMonData(&gPlayerParty[i], MON_DATA_HELD_ITEM);
 
-            CreatePartyMonHeldItemSprite(a, i, item);
+            CreatePartyMonHeldItemSprite(taskId, i, item);
         }
         if (gMultiPartnerParty[i].species != SPECIES_NONE)
-            CreatePartyMonHeldItemSprite(a, i + MULTI_PARTY_SIZE, gMultiPartnerParty[i].heldItem);
+            CreatePartyMonHeldItemSprite(taskId, i + MULTI_PARTY_SIZE, gMultiPartnerParty[i].heldItem);
     }
 }
 
-static void sub_81229B8(void)
+static void PrintLinkMultiBattlePlayerPartyInfo(void)
 {
     u8 i;
 
@@ -652,13 +652,13 @@ static void Task_MultiPartnerPartySlideIn(u8 taskId)
     UpdateLinkMultiBattlePartnerPartyBackgrounds(taskId, gMultiPartnerParty[1].species, gMultiPartnerParty[2].species);
     if (gTasks[taskId].data[0] == 0)
     {
-        gTasks[taskId].func = sub_8122B10;
+        gTasks[taskId].func = Task_PrintLinkMultiPartnerPartyInfo;
         ePartyMenu2.backgroundRedrawState = 2;
         PlaySE(SE_M_HARDEN);
     }
 }
 
-static void sub_8122B10(u8 taskId)
+static void Task_PrintLinkMultiPartnerPartyInfo(u8 taskId)
 {
     u8 i;
 
@@ -701,7 +701,7 @@ static void Task_WaitAfterMultiPartnerPartySlideIn(u8 taskId)
 }
 
 // Exactly the same as SetupBattleTowerPartyMenu except for case 6
-bool8 unref_sub_8122C60(void)
+bool8 Unused_SetupBattleTowerPartyMenuWithGenderDescriptors(void)
 {
     switch (ePartyMenu2.pmSetupState)
     {
@@ -781,15 +781,15 @@ static const struct MenuAction2 sDaycareStorageMenuItems[] =
 };
 
 static const u8 sPartyMenuAction_StoreSummaryCancel[] = {0, 1, 2};
-static const u8 gUnknown_0840180B[] = {1, 2};
+static const u8 sDaycareStorageActions_Egg[] = {1, 2};
 
 static const struct PartyPopupMenu sDaycareStorageMenus[] =
 {
     {ARRAY_COUNT(sPartyMenuAction_StoreSummaryCancel), 9, sPartyMenuAction_StoreSummaryCancel},
-    {ARRAY_COUNT(gUnknown_0840180B), 9, gUnknown_0840180B},
+    {ARRAY_COUNT(sDaycareStorageActions_Egg), 9, sDaycareStorageActions_Egg},
 };
 
-static void sub_8122D94(u8 taskId)
+static void ShowDaycareStoragePopup(u8 taskId)
 {
     if (!GetMonData(&gPlayerParty[gMonMenuSelection], MON_DATA_IS_EGG))
     {
@@ -813,20 +813,20 @@ void HandleDaycarePartyMenu(u8 taskId)
             PlaySE(SE_SELECT);
             gMonMenuSelection = GetCursorSelectionMonId(taskId);
             GetMonNickname(&gPlayerParty[gMonMenuSelection], gStringVar1);
-            sub_8122D94(taskId);
-            gTasks[taskId].func = Task_DaycareStorageMenu8122EAC;
+            ShowDaycareStoragePopup(taskId);
+            gTasks[taskId].func = Task_HandleDaycareStoragePopup;
             break;
         case B_BUTTON:
             PlaySE(SE_SELECT);
             gMonMenuSelection = PARTY_NOTHING_CHOSEN;
             gSpecialVar_0x8004 = PARTY_NOTHING_CHOSEN;
-            sub_8123138(taskId);
+            StartPartyMenuExitToField(taskId);
             break;
         }
     }
 }
 
-static void Task_DaycareStorageMenu8122EAC(u8 taskId)
+static void Task_HandleDaycareStoragePopup(u8 taskId)
 {
     if (!gPaletteFade.active)
     {
@@ -872,10 +872,10 @@ static void Task_DaycareStorageMenu8122EAC(u8 taskId)
 static void CursorCb_Store(u8 taskId)
 {
     gSpecialVar_0x8004 = gMonMenuSelection;
-    sub_8123138(taskId);
+    StartPartyMenuExitToField(taskId);
 }
 
-static void sub_8122F90(void)
+static void CB2_ReturnToDaycarePartyMenu(void)
 {
     while (TRUE)
     {
@@ -885,7 +885,7 @@ static void sub_8122F90(void)
             ChangePartyMenuSelection(ePartyMenu2.menuHandlerTaskId, 0);
             GetMonNickname(&gPlayerParty[gLastViewedMonIndex], gStringVar1);
             gMonMenuSelection = gLastViewedMonIndex;
-            sub_8122D94(ePartyMenu2.menuHandlerTaskId);
+            ShowDaycareStoragePopup(ePartyMenu2.menuHandlerTaskId);
             SetMainCallback2(CB2_UpdatePartyMenu);
             break;
         }
@@ -894,14 +894,14 @@ static void sub_8122F90(void)
     }
 }
 
-static void sub_8123004(void)
+static void CB2_InitDaycareSummaryReturn(void)
 {
     gPaletteFade.bufferTransferDisabled = TRUE;
-    SetPartyMenuSettings(PARTY_MENU_TYPE_DAYCARE, 0xFF, Task_DaycareStorageMenu8122EAC, PARTY_MSG_DO_WHAT_WITH_MON);
-    SetMainCallback2(sub_8122F90);
+    SetPartyMenuSettings(PARTY_MENU_TYPE_DAYCARE, 0xFF, Task_HandleDaycareStoragePopup, PARTY_MSG_DO_WHAT_WITH_MON);
+    SetMainCallback2(CB2_ReturnToDaycarePartyMenu);
 }
 
-static void sub_8123034(u8 taskId)
+static void Task_OpenDaycareSummary(u8 taskId)
 {
     if (!gPaletteFade.active)
     {
@@ -909,14 +909,14 @@ static void sub_8123034(u8 taskId)
 
         DestroyTask(taskId);
         ePartyMenu2.unk262 = 1;
-        ShowPokemonSummaryScreen(gPlayerParty, slotId, gPlayerPartyCount - 1, sub_8123004, SUMMARY_MODE_NORMAL);
+        ShowPokemonSummaryScreen(gPlayerParty, slotId, gPlayerPartyCount - 1, CB2_InitDaycareSummaryReturn, SUMMARY_MODE_NORMAL);
     }
 }
 
 static void DaycareStorageMenuCallback_Summary(u8 taskId)
 {
     BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
-    gTasks[taskId].func = sub_8123034;
+    gTasks[taskId].func = Task_OpenDaycareSummary;
 }
 
 static void DaycareStorageMenuCallback_Exit(u8 taskId)
@@ -928,17 +928,17 @@ static void DaycareStorageMenuCallback_Exit(u8 taskId)
     gTasks[taskId].func = HandleDaycarePartyMenu;
 }
 
-void sub_8123138(u8 taskId)
+void StartPartyMenuExitToField(u8 taskId)
 {
     BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
-    gTasks[taskId].func = sub_8123170;
+    gTasks[taskId].func = Task_WaitPartyMenuExitFade;
 }
 
-static void sub_8123170(u8 taskId)
+static void Task_WaitPartyMenuExitFade(u8 taskId)
 {
     if (!gPaletteFade.active)
     {
-        gFieldCallback = CB2_FadeFromPartyMenu;
+        gFieldCallback = FieldCallback_FadeFromPartyMenu;
         SetMainCallback2(CB2_ReturnToField);
         DestroyTask(taskId);
     }
@@ -948,7 +948,7 @@ static void sub_8123170(u8 taskId)
 
 static void Task_PartyMenuWaitForFade(u8 taskId);
 
-void CB2_FadeFromPartyMenu(void)
+void FieldCallback_FadeFromPartyMenu(void)
 {
     FadeInFromBlack();
     CreateTask(Task_PartyMenuWaitForFade, 10);
