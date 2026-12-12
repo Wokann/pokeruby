@@ -1997,7 +1997,7 @@ void StartDebugBattleFromPartyEditor(void)
 
     if (gDebugBattlePartyData[0][0x22] == 8)
     {
-        gDebugBattleFlags |= 0x80;
+        gDebugBattleFlags |= BATTLE_DEBUG_AUTO_ACTIONS;
         PlayBattleBGM();
     }
     else if (gDebugBattlePartyData[0][0x22] == 7)
@@ -3337,7 +3337,7 @@ void DebugAutoAdvancePlayerBattleAction(void)
 static void BattleMainCB1(void)
 {
 #if DEBUG
-    if (gDebugBattleFlags & 0x80)
+    if (gDebugBattleFlags & BATTLE_DEBUG_AUTO_ACTIONS)
     {
         for (gActiveBattler = 0; gActiveBattler < gBattlersCount; gActiveBattler++)
             DebugAutoAdvancePlayerBattleAction();
