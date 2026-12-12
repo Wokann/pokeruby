@@ -274,9 +274,9 @@ static void SetTowerInterviewData(void);
 static void AppendIfValid(u16 species, u16 heldItem, u16 hp, u8 battleTowerLevelType, u8 monLevel, u16 *validPartySpecies, u16 *validPartyHeldItems, u8 *numValid);
 static void ClearBattleTowerRecord(struct RSBattleTowerRecord *record);
 
-void sub_8134548(void)
+void SetBattleTowerLobbyState(void)
 {
-    u8 var1 = 0;
+    u8 numPendingChallenges = 0;
     s32 levelType;
 
     for (levelType = 0; levelType < 2; levelType++)
@@ -286,25 +286,25 @@ void sub_8134548(void)
         case 0:
         default:
             ResetBattleTowerStreak(levelType);
-            if (!var1)
+            if (!numPendingChallenges)
                 VarSet(VAR_TEMP_CHALLENGE_STATUS, 5);
             break;
         case 1:
             ResetBattleTowerStreak(levelType);
             VarSet(VAR_TEMP_CHALLENGE_STATUS, CHALLENGE_STATUS_SAVING);
-            var1++;
+            numPendingChallenges++;
             break;
         case 4:
             VarSet(VAR_TEMP_CHALLENGE_STATUS, CHALLENGE_STATUS_WON);
-            var1++;
+            numPendingChallenges++;
             break;
         case 5:
             VarSet(VAR_TEMP_CHALLENGE_STATUS, CHALLENGE_STATUS_LOST);
-            var1++;
+            numPendingChallenges++;
             break;
         case 2:
             VarSet(VAR_TEMP_CHALLENGE_STATUS, CHALLENGE_STATUS_PAUSED);
-            var1++;
+            numPendingChallenges++;
             break;
         case 3:
         case 6:
@@ -1111,7 +1111,7 @@ void SetBattleTowerProperty(void)
     switch (gSpecialVar_0x8004)
     {
     case 0:
-        gBattleStruct->unk160FB = gSaveBlock2.battleTower.var_4AE[battleTowerLevelType];
+        gBattleStruct->battleTowerPreviousChallengeStatus = gSaveBlock2.battleTower.var_4AE[battleTowerLevelType];
         gSaveBlock2.battleTower.var_4AE[battleTowerLevelType] = gSpecialVar_0x8005;
         break;
     case 1:
@@ -1148,7 +1148,7 @@ void SetBattleTowerProperty(void)
         gSpecialVar_Result = gSaveBlock2.battleTower.curStreakChallengesNum[battleTowerLevelType];
         break;
     case 8:
-        gSaveBlock2.battleTower.unk_554 = gSpecialVar_0x8005;
+        gSaveBlock2.battleTower.skipProgressSave = gSpecialVar_0x8005;
         break;
     case 9:
         break;
@@ -1160,7 +1160,7 @@ void SetBattleTowerProperty(void)
             ResetBattleTowerStreak(battleTowerLevelType);
         break;
     case 12:
-        gSaveBlock2.battleTower.var_4AE[battleTowerLevelType] = gBattleStruct->unk160FB;
+        gSaveBlock2.battleTower.var_4AE[battleTowerLevelType] = gBattleStruct->battleTowerPreviousChallengeStatus;
         break;
     case 13:
         gSaveBlock2.battleTower.currentWinStreaks[battleTowerLevelType] = GetCurrentBattleTowerWinStreak(battleTowerLevelType);
@@ -1197,7 +1197,7 @@ void BattleTowerUtil(void)
     case 7:
         break;
     case 8:
-        gSpecialVar_Result = gSaveBlock2.battleTower.unk_554;
+        gSpecialVar_Result = gSaveBlock2.battleTower.skipProgressSave;
         break;
     case 9:
         gSpecialVar_Result = GetCurrentBattleTowerWinStreak(battleTowerLevelType);
@@ -1209,7 +1209,7 @@ void BattleTowerUtil(void)
         ResetBattleTowerStreak(battleTowerLevelType);
         break;
     case 12:
-        gSaveBlock2.battleTower.var_4AE[battleTowerLevelType] = gBattleStruct->unk160FB;
+        gSaveBlock2.battleTower.var_4AE[battleTowerLevelType] = gBattleStruct->battleTowerPreviousChallengeStatus;
         break;
     case 13:
         gSaveBlock2.battleTower.currentWinStreaks[battleTowerLevelType] = GetCurrentBattleTowerWinStreak(battleTowerLevelType);
@@ -1315,7 +1315,7 @@ void SaveBattleTowerProgress(void)
         gSaveBlock2.battleTower.var_4AE[battleTowerLevelType] = gSpecialVar_0x8004;
 
     VarSet(VAR_TEMP_0, 0);
-    gSaveBlock2.battleTower.unk_554 = 1;
+    gSaveBlock2.battleTower.skipProgressSave = 1;
     TrySavingData(SAVE_EREADER);
 }
 

@@ -244,7 +244,7 @@ gSpecials::
 	def_special FinishCyclingRoadChallenge
 	def_special UpdateCyclingRoadState
 	def_special GetLeadMonFriendshipScore
-	def_special sub_8134548
+	def_special SetBattleTowerLobbyState
 	def_special ChooseNextBattleTowerTrainer
 	def_special CheckBattleTowerPartyIneligibility
 	def_special GetBattleTowerOpponentIntroSpeech
