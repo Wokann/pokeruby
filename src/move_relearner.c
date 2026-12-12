@@ -154,25 +154,25 @@ const u32 unkDataFF00FFEF = 0xFF00FFEF;
 const u8 *const gTileBuffer_ = gTileBuffer;
 
 static const struct OamData sHeartSpriteOamData = {.shape = SPRITE_SHAPE(8x8)};
-const struct OamData gOamData_8402D58 = {.shape = SPRITE_SHAPE(8x16)};
-const struct OamData gOamData_8402D60 = {.shape = SPRITE_SHAPE(16x8)};
+const struct OamData gHorizontalArrowSpriteOamData = {.shape = SPRITE_SHAPE(8x16)};
+const struct OamData gVerticalArrowSpriteOamData = {.shape = SPRITE_SHAPE(16x8)};
 
-const union AnimCmd gSpriteAnim_8402D68[] =
+const union AnimCmd gAnim_HorizontalArrowLeft[] =
 {
     ANIMCMD_FRAME(2, 5),
     ANIMCMD_END,
 };
 
-const union AnimCmd gSpriteAnim_8402D70[] =
+const union AnimCmd gAnim_HorizontalArrowRight[] =
 {
     ANIMCMD_FRAME(0, 5),
     ANIMCMD_END,
 };
 
-const union AnimCmd *const gSpriteAnimTable_8402D78[] =
+const union AnimCmd *const gAnims_HorizontalArrow[] =
 {
-    gSpriteAnim_8402D68,
-    gSpriteAnim_8402D70,
+    gAnim_HorizontalArrowLeft,
+    gAnim_HorizontalArrowRight,
 };
 
 static const struct SpriteSheet sMoveRelearnerSpriteSheet =
@@ -187,41 +187,41 @@ static const struct SpritePalette sMoveRelearnerPalette =
     .tag = PALTAG_UI
 };
 
-const struct SpriteTemplate gSpriteTemplate_8402D90 =
+const struct SpriteTemplate gHorizontalArrowSpriteTemplate =
 {
     .tileTag = GFXTAG_UI,
     .paletteTag = PALTAG_UI,
-    .oam = &gOamData_8402D58,
-    .anims = gSpriteAnimTable_8402D78,
+    .oam = &gHorizontalArrowSpriteOamData,
+    .anims = gAnims_HorizontalArrow,
     .images = NULL,
     .affineAnims = gDummySpriteAffineAnimTable,
     .callback = UpdateMoveTutorMenuCursorPosition,
 };
 
-const union AnimCmd gSpriteAnim_8402DA8[] =
+const union AnimCmd gAnim_VerticalArrowDown[] =
 {
     ANIMCMD_FRAME(4, 5),
     ANIMCMD_END,
 };
 
-const union AnimCmd gSpriteAnim_8402DB0[] =
+const union AnimCmd gAnim_VerticalArrowUp[] =
 {
     ANIMCMD_FRAME(6, 5),
     ANIMCMD_END,
 };
 
-const union AnimCmd *const gSpriteAnimTable_8402DB8[] =
+const union AnimCmd *const gAnims_VerticalArrow[] =
 {
-    gSpriteAnim_8402DA8,
-    gSpriteAnim_8402DB0,
+    gAnim_VerticalArrowDown,
+    gAnim_VerticalArrowUp,
 };
 
-const struct SpriteTemplate gSpriteTemplate_8402DC0 =
+const struct SpriteTemplate gVerticalArrowSpriteTemplate =
 {
     .tileTag = GFXTAG_UI,
     .paletteTag = PALTAG_UI,
-    .oam = &gOamData_8402D60,
-    .anims = gSpriteAnimTable_8402DB8,
+    .oam = &gVerticalArrowSpriteOamData,
+    .anims = gAnims_VerticalArrow,
     .images = NULL,
     .affineAnims = gDummySpriteAffineAnimTable,
     .callback = UpdateMoveTutorMenuCursorPosition,
@@ -785,17 +785,17 @@ static void ResetMoveTutorMenu(void)
 
 static void UpdateMoveTutorMenuCursorPosition(struct Sprite *sprite)
 {
-    s16 var = (sprite->data[1] * 10) & 0xFF;
+    s16 sineIndex = (sprite->data[1] * 10) & 0xFF;
 
     switch (sprite->data[0])
     {
     case 0:
         break;
     case 1:
-        sprite->x2 = Sin(var, 3) * sprite->data[2];
+        sprite->x2 = Sin(sineIndex, 3) * sprite->data[2];
         break;
     case 2:
-        sprite->y2 = Sin(var, 1) * sprite->data[2];
+        sprite->y2 = Sin(sineIndex, 1) * sprite->data[2];
         break;
     }
     sprite->data[1]++;
@@ -805,21 +805,21 @@ static void CreateUISprites(void)
 {
     s32 i;
 
-    sMoveRelearnerStruct->spriteIDs[0] = CreateSprite(&gSpriteTemplate_8402D90, 8, 16, 0);
+    sMoveRelearnerStruct->spriteIDs[0] = CreateSprite(&gHorizontalArrowSpriteTemplate, 8, 16, 0);
     gSprites[sMoveRelearnerStruct->spriteIDs[0]].data[0] = 1;
     gSprites[sMoveRelearnerStruct->spriteIDs[0]].data[2] = -1;
 
-    sMoveRelearnerStruct->spriteIDs[1] = CreateSprite(&gSpriteTemplate_8402D90, 72, 16, 0);
+    sMoveRelearnerStruct->spriteIDs[1] = CreateSprite(&gHorizontalArrowSpriteTemplate, 72, 16, 0);
     StartSpriteAnim(&gSprites[sMoveRelearnerStruct->spriteIDs[1]], 1);
     gSprites[sMoveRelearnerStruct->spriteIDs[1]].data[0] = 1;
     gSprites[sMoveRelearnerStruct->spriteIDs[1]].data[2] = 1;
 
-    sMoveRelearnerStruct->spriteIDs[2] = CreateSprite(&gSpriteTemplate_8402DC0, 160, 4, 0);
+    sMoveRelearnerStruct->spriteIDs[2] = CreateSprite(&gVerticalArrowSpriteTemplate, 160, 4, 0);
     StartSpriteAnim(&gSprites[sMoveRelearnerStruct->spriteIDs[2]], 1);
     gSprites[sMoveRelearnerStruct->spriteIDs[2]].data[0] = 2;
     gSprites[sMoveRelearnerStruct->spriteIDs[2]].data[2] = -1;
 
-    sMoveRelearnerStruct->spriteIDs[3] = CreateSprite(&gSpriteTemplate_8402DC0, 160, 60, 0);
+    sMoveRelearnerStruct->spriteIDs[3] = CreateSprite(&gVerticalArrowSpriteTemplate, 160, 60, 0);
     gSprites[sMoveRelearnerStruct->spriteIDs[3]].data[0] = 2;
     gSprites[sMoveRelearnerStruct->spriteIDs[3]].data[2] = 1;
 
@@ -1063,16 +1063,16 @@ static void DrawMoveInfoWindow(bool8 contestInfo, int unused)
         }
         else
         {
-            u8 var;
+            u8 numDescriptionLines;
 
             for (i = 0; i < (s32)ARRAY_COUNT(sBattleMoveInfoCoordIds); i++)
                 PrintMoveInfo(moveId, sMoveInfoTextCoords[sBattleMoveInfoCoordIds[i]]);
-            var = Menu_PrintTextWithLineClearing(gMoveDescriptionPointers[moveId - 1], 0x58, 0x48, 0x90, 1);
-            if (var < 2)
+            numDescriptionLines = Menu_PrintTextWithLineClearing(gMoveDescriptionPointers[moveId - 1], 0x58, 0x48, 0x90, 1);
+            if (numDescriptionLines < 2)
             {
-                u8 r1 = var * 2 + 9;
+                u8 blankWindowTop = numDescriptionLines * 2 + 9;
 
-                Menu_BlankWindowRect(11, r1, 28, 12);
+                Menu_BlankWindowRect(11, blankWindowTop, 28, 12);
             }
         }
     }
