@@ -82,13 +82,13 @@ MtPyre_Summit_Text_KyogreAwakened: @ 81B5540
 	.string "zwischen KYOGRE und der \l"
 	.string "URZEITHÖHLE...$"
 
-UnknownString_81B5647: @ 81B5647
+MtPyre_Summit_Text_AskToReturnBlueOrb: @ 81B5647
 	.string "Dieser Mann - er hat die ROTE KUGEL\n"
 	.string "zurückgebracht.\p"
 	.string "Bringst du die BLAUE KUGEL auch an\n"
 	.string "ihren angestammten Platz zurück?$"
 
-UnknownString_81B56AB: @ 81B56AB
+MtPyre_Summit_Text_AskAgainToReturnBlueOrb: @ 81B56AB
 	.string "Was soll das?\p"
 	.string "Wenn das Gleichgewicht nicht wiederher-\n"
 	.string "gestellt wird, weiß niemand, was\l"
@@ -100,7 +100,7 @@ UnknownString_81B5739: @ 81B5739
 	.string "{PLAYER} gibt der alten Frau die\n"
 	.string "BLAUE KUGEL.$"
 
-UnknownString_81B5762: @ 81B5762
+MtPyre_Summit_Text_BlueOrbReturned: @ 81B5762
 	.string "Ja...\n"
 	.string "Die beiden KUGELN müssen hier bleiben.\p"
 	.string "So soll es sein, zum Wohle aller in HOENN.$"
@@ -151,7 +151,7 @@ MtPyre_Summit_Text_WellThatTooIsFine: @ 81B5BD7
 	.string "Ich verstehe...\n"
 	.string "Nun, das ist auch in Ordnung...$"
 
-UnknownString_81B5BFC: @ 81B5BFC
+MtPyre_Summit_Text_ArchieReturnsRedOrb: @ 81B5BFC
 	.string "ADRIAN: Du...\n"
 	.string "Du hast KYOGRE aufgehalten...\p"
 	.string "Das sollte mich nicht überraschen...\p"
@@ -248,13 +248,13 @@ MtPyre_Summit_Text_GroudonAwakened:: @ 81B617B
 	.string "zwischen GROUDON und der\l"
 	.string "URZEITHÖHLE...$"
 
-MtPyre_Summit_Text_1B6283:: @ 81B6283
+MtPyre_Summit_Text_AskToReturnRedOrb:: @ 81B6283
 	.string "Dieser Mann - er hat die BLAUE KUGEL\n"
 	.string "zurückgebracht.\p"
 	.string "Bringst du die ROTE KUGEL auch an ihren\n"
 	.string "angestammten Platz zurück?$"
 
-MtPyre_Summit_Text_1B62E7:: @ 81B62E7
+MtPyre_Summit_Text_AskAgainToReturnRedOrb:: @ 81B62E7
 	.string "Was soll das?\p"
 	.string "Wenn das Gleichgewicht nicht wiederher-\n"
 	.string "gestellt wird, weiß niemand, was\l"
@@ -266,7 +266,7 @@ UnknownString_81B6374: @ 81B6374
 	.string "{PLAYER} gibt der alten Frau die\n"
 	.string "ROTE KUGEL.$"
 
-MtPyre_Summit_Text_1B639C:: @ 81B639C
+MtPyre_Summit_Text_RedOrbReturned:: @ 81B639C
 	.string "Ja...\n"
 	.string "Die beiden KUGELN müssen hier bleiben.\p"
 	.string "So soll es sein, zum Wohle aller in HOENN.$"
@@ -317,7 +317,7 @@ MtPyre_Summit_Text_WellThatTooIsFineRuby:: @ 81B6823
 	.string "Ich verstehe...\n"
 	.string "Nun, das ist auch in Ordnung...$"
 
-MtPyre_Summit_Text_1B6848:: @ 81B6848
+MtPyre_Summit_Text_MaxieReturnsBlueOrb:: @ 81B6848
 	.string "MARC: Du...\n"
 	.string "Du hast GROUDON aufgehalten...\p"
 	.string "Das sollte mich nicht überraschen...\p"

@@ -78,12 +78,12 @@ MtPyre_Summit_Text_KyogreAwakened: @ 81B5540
 	.string "There is perhaps a link between\n"
 	.string "KYOGRE and the CAVE OF ORIGIN...$"
 
-UnknownString_81B5647: @ 81B5647
+MtPyre_Summit_Text_AskToReturnBlueOrb: @ 81B5647
 	.string "That man, he returned the RED ORB.\p"
 	.string "Are you going to return the BLUE ORB\n"
 	.string "to its rightful place, too?$"
 
-UnknownString_81B56AB: @ 81B56AB
+MtPyre_Summit_Text_AskAgainToReturnBlueOrb: @ 81B56AB
 	.string "What's that?!\p"
 	.string "If the balance is not restored, there\n"
 	.string "is no telling what could happen.\p"
@@ -94,7 +94,7 @@ UnknownString_81B5739: @ 81B5739
 	.string "{PLAYER} handed the BLUE ORB to the\n"
 	.string "old woman.$"
 
-UnknownString_81B5762: @ 81B5762
+MtPyre_Summit_Text_BlueOrbReturned: @ 81B5762
 	.string "Yes...\n"
 	.string "The two ORBS should remain here.\p"
 	.string "It is how it should be for the good\n"
@@ -143,7 +143,7 @@ MtPyre_Summit_Text_WellThatTooIsFine: @ 81B5BD7
 	.string "I see...\n"
 	.string "Well, that, too, is fine...$"
 
-UnknownString_81B5BFC: @ 81B5BFC
+MtPyre_Summit_Text_ArchieReturnsRedOrb: @ 81B5BFC
 	.string "ARCHIE: You...\n"
 	.string "So you stopped KYOGRE...\p"
 	.string "I shouldn't be surprised...\p"
@@ -235,12 +235,12 @@ MtPyre_Summit_Text_GroudonAwakened:: @ 81B617B
 	.string "There is perhaps a link between\n"
 	.string "GROUDON and the CAVE OF ORIGIN...$"
 
-MtPyre_Summit_Text_1B6283:: @ 81B6283
+MtPyre_Summit_Text_AskToReturnRedOrb:: @ 81B6283
 	.string "That man, he returned the BLUE ORB.\p"
 	.string "Are you going to return the RED ORB\n"
 	.string "to its rightful place, too?$"
 
-MtPyre_Summit_Text_1B62E7:: @ 81B62E7
+MtPyre_Summit_Text_AskAgainToReturnRedOrb:: @ 81B62E7
 	.string "What's that?!\p"
 	.string "If the balance is not restored, there\n"
 	.string "is no telling what could happen.\p"
@@ -251,7 +251,7 @@ UnknownString_81B6374: @ 81B6374
 	.string "{PLAYER} handed the RED ORB to the\n"
 	.string "old woman.$"
 
-MtPyre_Summit_Text_1B639C:: @ 81B639C
+MtPyre_Summit_Text_RedOrbReturned:: @ 81B639C
 	.string "Yes...\n"
 	.string "The two ORBS should remain here.\p"
 	.string "It is how it should be for the good\n"
@@ -300,7 +300,7 @@ MtPyre_Summit_Text_WellThatTooIsFineRuby:: @ 81B6823
 	.string "I see...\n"
 	.string "Well, that, too, is fine...$"
 
-MtPyre_Summit_Text_1B6848:: @ 81B6848
+MtPyre_Summit_Text_MaxieReturnsBlueOrb:: @ 81B6848
 	.string "MAXIE: You...\n"
 	.string "So you stopped GROUDON...\p"
 	.string "I shouldn't be surprised...\p"
