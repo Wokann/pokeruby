@@ -729,7 +729,7 @@ static u16 GetMapsecType(mapsec_u16_t mapSecId)
         return FlagGet(FLAG_VISITED_EVER_GRANDE_CITY) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
 
     case MAPSEC_BATTLE_TOWER:
-        return FlagGet(FLAG_LANDMARK_BATTLE_TOWER) ? 4 : MAPSECTYPE_NONE;
+        return FlagGet(FLAG_LANDMARK_BATTLE_TOWER) ? MAPSECTYPE_BATTLE_TOWER : MAPSECTYPE_NONE;
     case MAPSEC_SOUTHERN_ISLAND:
         return FlagGet(FLAG_LANDMARK_SOUTHERN_ISLAND) ? MAPSECTYPE_ROUTE : MAPSECTYPE_NONE;
     default:
@@ -1426,7 +1426,7 @@ void SetFlyMapCallback(void (*callback)(void))
 
 static void DrawFlyDestTextWindow(void)
 {
-    if (gRegionMapState->regionMap.mapSecType == MAPSECTYPE_CITY_CANFLY || gRegionMapState->regionMap.mapSecType == 4)
+    if (gRegionMapState->regionMap.mapSecType == MAPSECTYPE_CITY_CANFLY || gRegionMapState->regionMap.mapSecType == MAPSECTYPE_BATTLE_TOWER)
     {
         bool8 namePrinted = FALSE;
         u16 i;
@@ -1603,7 +1603,7 @@ static void CB_HandleFlyMapInput(void)
             DrawFlyDestTextWindow();
             break;
         case MAP_INPUT_A_BUTTON:
-            if (gRegionMapState->regionMap.mapSecType == MAPSECTYPE_CITY_CANFLY || gRegionMapState->regionMap.mapSecType == 4)
+            if (gRegionMapState->regionMap.mapSecType == MAPSECTYPE_CITY_CANFLY || gRegionMapState->regionMap.mapSecType == MAPSECTYPE_BATTLE_TOWER)
             {
                 m4aSongNumStart(SE_SELECT);
                 gRegionMapState->choseFlyLocation = TRUE;
