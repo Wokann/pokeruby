@@ -114,7 +114,7 @@ static void Task_DoFieldMove_RunFunc(u8 taskId)
 }
 
 #if DEBUG
-void debug_sub_8120968(void)
+void Debug_UseRockSmashInFrontOfPlayer(void)
 {
     if (CheckObjectGraphicsInFrontOfPlayer(OBJ_EVENT_GFX_BREAKABLE_ROCK) == TRUE)
     {
