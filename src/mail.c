@@ -33,7 +33,7 @@ enum {
 
 struct MailLineLayout
 {
-    u8 unk_0_0:2;
+    u8 extraYTiles:2;
     u8 numEasyChatWords:2;
     u8 xOffset:4;
 };
@@ -42,7 +42,7 @@ struct MailLayout
 {
     u8 numLines;
     u8 signatureYPos;
-    u8 var2;
+    u8 signatureBaseX;
     u8 wordsYPos:4;
     u8 wordsXPos:4;
     const struct MailLineLayout *lines;
@@ -56,7 +56,7 @@ struct MailRead
     /* 0xF0*/ MainCallback callback;
     /* 0xF4*/ struct Mail *mail;
     /* 0xF8*/ bool8 hasText;
-    /* 0xF9*/ u8 varF9;
+    /* 0xF9*/ u8 signatureX;
     /* 0xFA*/ u8 mailType;
     /* 0xFB*/ u8 iconType;
     /* 0xFC*/ u8 monIconSpriteId;
@@ -235,51 +235,51 @@ static const struct MailLayout sMailLayouts_Tall[] =
 
 #if DEBUG
 
-const u8 Str_8411540[] = DTR("レイアウトを　にほんごで　ひょうじ？", "Display using JAPANESE layout?");
-const u8 Str_8411553[] = DTR("にほんご　", "JAPANESE");
-const u8 Str_8411559[] = DTR("かいがい　", "OVERSEAS");
+const u8 gDebugMailText_ChooseLayout[] = DTR("レイアウトを　にほんごで　ひょうじ？", "Display using JAPANESE layout?");
+const u8 gDebugMailText_JapaneseLayout[] = DTR("にほんご　", "JAPANESE");
+const u8 gDebugMailText_OverseasLayout[] = DTR("かいがい　", "OVERSEAS");
 
-const u8 *const _8411560[] =
+const u8 *const gDebugMailLayoutNames[] =
 {
-    Str_8411553,
-    Str_8411559,
+    gDebugMailText_JapaneseLayout,
+    gDebugMailText_OverseasLayout,
 };
 
-const u8 Str_8411568[] = DTR("イメージ　タイプを　えらんでね", "Choose an image type");
-const u8 Str_8411578[] = _("{STR_VAR_1}");
-const u8 Str_841157B[] = DTR("オレンジ　", "ORANGE ");
-const u8 Str_8411581[] = DTR("ハーバー　", "HARBOR ");
-const u8 Str_8411587[] = DTR("キラキラ　", "GLITTER");
-const u8 Str_841158D[] = DTR("メカニカル", "MECH   ");
-const u8 Str_8411593[] = DTR("ウッディー", "WOOD   ");
-const u8 Str_8411599[] = DTR("クロス　　", "WAVE   ");
-const u8 Str_841159F[] = DTR("トレジャー", "BEAD   ");
-const u8 Str_84115A5[] = DTR("シャドウ　", "SHADOW ");
-const u8 Str_84115AB[] = DTR("トロピカル", "TROPIC ");
-const u8 Str_84115B1[] = DTR("ドリーム　", "DREAM  ");
-const u8 Str_84115B7[] = DTR("ミラクル　", "FAB    ");
-const u8 Str_84115BD[] = DTR("レトロ　　", "RETRO  ");
+const u8 gDebugMailText_ChooseImageType[] = DTR("イメージ　タイプを　えらんでね", "Choose an image type");
+const u8 gDebugMailText_UnusedStringVar1[] = _("{STR_VAR_1}");
+const u8 gDebugMailText_Orange[] = DTR("オレンジ　", "ORANGE ");
+const u8 gDebugMailText_Harbor[] = DTR("ハーバー　", "HARBOR ");
+const u8 gDebugMailText_Glitter[] = DTR("キラキラ　", "GLITTER");
+const u8 gDebugMailText_Mech[] = DTR("メカニカル", "MECH   ");
+const u8 gDebugMailText_Wood[] = DTR("ウッディー", "WOOD   ");
+const u8 gDebugMailText_Wave[] = DTR("クロス　　", "WAVE   ");
+const u8 gDebugMailText_Bead[] = DTR("トレジャー", "BEAD   ");
+const u8 gDebugMailText_Shadow[] = DTR("シャドウ　", "SHADOW ");
+const u8 gDebugMailText_Tropic[] = DTR("トロピカル", "TROPIC ");
+const u8 gDebugMailText_Dream[] = DTR("ドリーム　", "DREAM  ");
+const u8 gDebugMailText_Fab[] = DTR("ミラクル　", "FAB    ");
+const u8 gDebugMailText_Retro[] = DTR("レトロ　　", "RETRO  ");
 
-const u8 *const _84115C4[] =
+const u8 *const gDebugMailImageTypeNames[] =
 {
-    Str_841157B,
-    Str_8411581,
-    Str_8411587,
-    Str_841158D,
-    Str_8411593,
-    Str_8411599,
-    Str_841159F,
-    Str_84115A5,
-    Str_84115AB,
-    Str_84115B1,
-    Str_84115B7,
-    Str_84115BD,
+    gDebugMailText_Orange,
+    gDebugMailText_Harbor,
+    gDebugMailText_Glitter,
+    gDebugMailText_Mech,
+    gDebugMailText_Wood,
+    gDebugMailText_Wave,
+    gDebugMailText_Bead,
+    gDebugMailText_Shadow,
+    gDebugMailText_Tropic,
+    gDebugMailText_Dream,
+    gDebugMailText_Fab,
+    gDebugMailText_Retro,
 };
 
-const u8 Str_84115F4[] = DTR("メールをみる", "View MAIL");
-const u8 Str_84115FB[] = DTR("メールとうろく", "Register MAIL");
-const u8 Str_8411603[] = DTR("もたせる", "Give MAIL");
-const u8 Str_8411608[] = DTR("メールをけす", "Delete MAIL");
+const u8 gDebugMailText_ViewMail[] = DTR("メールをみる", "View MAIL");
+const u8 gDebugMailText_RegisterMail[] = DTR("メールとうろく", "Register MAIL");
+const u8 gDebugMailText_GiveMail[] = DTR("もたせる", "Give MAIL");
+const u8 gDebugMailText_DeleteMail[] = DTR("メールをけす", "Delete MAIL");
 
 #endif
 
@@ -297,7 +297,7 @@ static void CB2_ExitOnKeyPress(void);
 static void CB2_ExitMailReadFreeVars(void);
 
 #if DEBUG
-static u8 gUnknown_Debug_0300079C;
+static u8 sDebugMailPreviewActive;
 #endif
 
 void ReadMail(struct Mail *mail, MainCallback exitCallback, bool8 hasText)
@@ -306,7 +306,7 @@ void ReadMail(struct Mail *mail, MainCallback exitCallback, bool8 hasText)
     u16 species;
 
 #if DEBUG
-    if (gUnknown_Debug_0300079C != 0)
+    if (sDebugMailPreviewActive != 0)
     {
         sMailRead->language = GAME_LANGUAGE;
         sMailRead->international = gSpecialVar_0x8004;
@@ -528,7 +528,7 @@ static void CB2_InitMailRead(void)
     } while (MenuHelpers_IsLinkActive() != TRUE);
 }
 
-static u8 *sub_80F8D7C(u8 *dest, u8 *src)
+static u8 *CopyAndConvertMailPlayerName(u8 *dest, u8 *src)
 {
     u16 length;
 
@@ -555,16 +555,16 @@ static void BufferMailText(void)
     ptr = sMailRead->playerName;
     if (sMailRead->international == FALSE)
     {
-        ptr = sub_80F8D7C(ptr, sMailRead->mail->playerName);
+        ptr = CopyAndConvertMailPlayerName(ptr, sMailRead->mail->playerName);
         StringCopy(ptr, gText_FromSpace);
-        sMailRead->varF9 = sMailRead->layout->var2 - StringLength(sMailRead->playerName);
+        sMailRead->signatureX = sMailRead->layout->signatureBaseX - StringLength(sMailRead->playerName);
 
     }
     else
     {
         ptr = StringCopy(ptr, gText_FromSpace);
-        sub_80F8D7C(ptr, sMailRead->mail->playerName);
-        sMailRead->varF9 = sMailRead->layout->var2;
+        CopyAndConvertMailPlayerName(ptr, sMailRead->mail->playerName);
+        sMailRead->signatureX = sMailRead->layout->signatureBaseX;
     }
 }
 
@@ -587,12 +587,12 @@ static void PrintMailText(void)
         }
 
         x = sMailRead->layout->lines[i].xOffset;
-        y += sMailRead->layout->lines[i].unk_0_0;
+        y += sMailRead->layout->lines[i].extraYTiles;
         Menu_PrintText(sMailRead->message[i], sMailRead->layout->wordsXPos + x, sMailRead->layout->wordsYPos + y);
         y += 2;
     }
 
-    Menu_PrintText(sMailRead->playerName, sMailRead->varF9, sMailRead->layout->signatureYPos);
+    Menu_PrintText(sMailRead->playerName, sMailRead->signatureX, sMailRead->layout->signatureYPos);
 }
 
 static void VBlankCB_MailRead(void)
@@ -655,59 +655,59 @@ static void CB2_ExitMailReadFreeVars(void)
 
 #if DEBUG
 
-void debug_sub_810CA7C(u8);
-void debug_sub_810CE1C(u8);
-void debug_sub_810D388(void);
-void debug_sub_810D340(void);
+void Task_DebugMailChooseLayout(u8);
+void Task_DebugMailRunMenuCallback(u8);
+void CB2_DebugMailInitMenu(void);
+void DebugMailDrawActionMenu(void);
 
-void debug_sub_810C910(u8 taskId)
+void Task_DebugMailPreviewAfterFade(u8 taskId)
 {
     if (!gPaletteFade.active)
     {
-        gUnknown_Debug_0300079C = TRUE;
+        sDebugMailPreviewActive = TRUE;
         Menu_EraseScreen();
         DestroyTask(taskId);
         if (gSaveBlock1.mail[gSpecialVar_0x8005].itemId == ITEM_NONE)
-            ReadMail(&gSaveBlock1.mail[gSpecialVar_0x8005], debug_sub_810D388, FALSE);
+            ReadMail(&gSaveBlock1.mail[gSpecialVar_0x8005], CB2_DebugMailInitMenu, FALSE);
         else
-            ReadMail(&gSaveBlock1.mail[gSpecialVar_0x8005], debug_sub_810D388, TRUE);
+            ReadMail(&gSaveBlock1.mail[gSpecialVar_0x8005], CB2_DebugMailInitMenu, TRUE);
     }
 }
 
-void debug_sub_810C990(u8 taskId)
+void Task_DebugMailChooseImageType(u8 taskId)
 {
     if (JOY_NEW(DPAD_LEFT | DPAD_DOWN))
     {
         gSpecialVar_0x8006 = (gSpecialVar_0x8006 + ((s32)ARRAY_COUNT(sMailGraphics) - 1)) % (s32)ARRAY_COUNT(sMailGraphics);
         Menu_DrawStdWindowFrame(1, 1, 10, 4);
-        Menu_PrintText(_84115C4[gSpecialVar_0x8006], 2, 2);
+        Menu_PrintText(gDebugMailImageTypeNames[gSpecialVar_0x8006], 2, 2);
     }
     else if (JOY_NEW(DPAD_UP | DPAD_RIGHT))
     {
         gSpecialVar_0x8006 = (gSpecialVar_0x8006 + 1) % (s32)ARRAY_COUNT(sMailGraphics);
         Menu_DrawStdWindowFrame(1, 1, 10, 4);
-        Menu_PrintText(_84115C4[gSpecialVar_0x8006], 2, 2);
+        Menu_PrintText(gDebugMailImageTypeNames[gSpecialVar_0x8006], 2, 2);
     }
     else if (JOY_NEW(A_BUTTON))
     {
         BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
-        gTasks[taskId].func = debug_sub_810C910;
+        gTasks[taskId].func = Task_DebugMailPreviewAfterFade;
     }
     else if (JOY_NEW(B_BUTTON))
     {
         Menu_DisplayDialogueFrame();
-        Menu_PrintText(Str_8411540, 4, 15);
-        Menu_PrintText(_8411560[gSpecialVar_0x8004], 2, 2);
-        gTasks[taskId].func = debug_sub_810CA7C;
+        Menu_PrintText(gDebugMailText_ChooseLayout, 4, 15);
+        Menu_PrintText(gDebugMailLayoutNames[gSpecialVar_0x8004], 2, 2);
+        gTasks[taskId].func = Task_DebugMailChooseLayout;
     }
 }
 
-void debug_sub_810CA7C(u8 taskId)
+void Task_DebugMailChooseLayout(u8 taskId)
 {
     if (JOY_NEW(DPAD_ANY))
     {
         gSpecialVar_0x8004 ^= 1;
-        Menu_PrintText(_8411560[gSpecialVar_0x8004], 2, 2);
+        Menu_PrintText(gDebugMailLayoutNames[gSpecialVar_0x8004], 2, 2);
     }
     else if (JOY_NEW(A_BUTTON))
     {
@@ -715,105 +715,105 @@ void debug_sub_810CA7C(u8 taskId)
         {
             gMain.watchedKeysPressed = FALSE;
             Menu_DisplayDialogueFrame();
-            Menu_PrintText(Str_8411540, 4, 15);
+            Menu_PrintText(gDebugMailText_ChooseLayout, 4, 15);
             Menu_DrawStdWindowFrame(1, 1, 10, 4);
-            Menu_PrintText(_8411560[gSpecialVar_0x8004], 2, 2);
+            Menu_PrintText(gDebugMailLayoutNames[gSpecialVar_0x8004], 2, 2);
         }
         else
         {
             Menu_DisplayDialogueFrame();
-            Menu_PrintText(Str_8411568, 4, 15);
+            Menu_PrintText(gDebugMailText_ChooseImageType, 4, 15);
             Menu_DrawStdWindowFrame(1, 1, 10, 4);
-            Menu_PrintText(_84115C4[gSpecialVar_0x8006], 2, 2);
-            gTasks[taskId].func = debug_sub_810C990;
+            Menu_PrintText(gDebugMailImageTypeNames[gSpecialVar_0x8006], 2, 2);
+            gTasks[taskId].func = Task_DebugMailChooseImageType;
         }
     }
 }
 
-void debug_sub_810CB50(u8 taskId)
+void Task_DebugMailEditSpecies(u8 taskId)
 {
-    u8 sp0[] = _("{STR_VAR_1}　{STR_VAR_2}");
-    u8 sp8[] = DTR("メール{STR_VAR_1}　{STR_VAR_2}", "MAIL{STR_VAR_1} {STR_VAR_2}");
-    bool8 r2 = FALSE;
+    u8 speciesFormat[] = _("{STR_VAR_1}　{STR_VAR_2}");
+    u8 assignedMailFormat[] = DTR("メール{STR_VAR_1}　{STR_VAR_2}", "MAIL{STR_VAR_1} {STR_VAR_2}");
+    bool8 redrawSpecies = FALSE;
 
     if (JOY_NEW(A_BUTTON))
     {
         ConvertIntToDecimalStringN(gStringVar1, gSpecialVar_0x8005, STR_CONV_MODE_LEADING_ZEROS, 1);
         StringCopy(gStringVar2, gSpeciesNames[gTasks[taskId].data[0]]);
         gSaveBlock1.mail[gSpecialVar_0x8005].species = gTasks[taskId].data[0];
-        StringExpandPlaceholders(gStringVar4, sp8);
+        StringExpandPlaceholders(gStringVar4, assignedMailFormat);
         Menu_DisplayDialogueFrame();
         Menu_PrintText(gStringVar4, 4, 15);
         DestroyTask(taskId);
-        CreateTask(debug_sub_810CE1C, 0);
-        debug_sub_810D340();
+        CreateTask(Task_DebugMailRunMenuCallback, 0);
+        DebugMailDrawActionMenu();
         return;
     }
     else if (JOY_NEW(B_BUTTON))
     {
         DestroyTask(taskId);
         Menu_EraseScreen();
-        CreateTask(debug_sub_810CE1C, 0);
-        debug_sub_810D340();
+        CreateTask(Task_DebugMailRunMenuCallback, 0);
+        DebugMailDrawActionMenu();
         return;
     }
     else if (JOY_NEW(DPAD_LEFT | DPAD_DOWN))
     {
         gTasks[taskId].data[0] = (gTasks[taskId].data[0] + (NUM_SPECIES - 1)) % NUM_SPECIES;
-        r2 = TRUE;
+        redrawSpecies = TRUE;
     }
     else if (JOY_NEW(DPAD_UP | DPAD_RIGHT))
     {
         gTasks[taskId].data[0] = (gTasks[taskId].data[0] + 1) % NUM_SPECIES;
-        r2 = TRUE;
+        redrawSpecies = TRUE;
     }
 
-    if (r2)
+    if (redrawSpecies)
     {
         ConvertIntToDecimalStringN(gStringVar1, gTasks[taskId].data[0], STR_CONV_MODE_LEADING_ZEROS, 3);
         StringCopy(gStringVar2, gSpeciesNames[gTasks[taskId].data[0]]);
-        StringExpandPlaceholders(gStringVar4, sp0);
+        StringExpandPlaceholders(gStringVar4, speciesFormat);
         Menu_DrawStdWindowFrame(0, 0, 12, 3);
         Menu_PrintText(gStringVar4, 1, 1);
     }
 }
 
-void debug_sub_810CCEC(u8 taskId)
+void Task_DebugMailPromptForSpecies(u8 taskId)
 {
-    u8 string1[] = DTR("メール{STR_VAR_1}を　だれに　もたせる？", "Give MAIL {STR_VAR_1} to who?");
-    u8 string2[] = _("000　{STR_VAR_1}");
+    u8 speciesPrompt[] = DTR("メール{STR_VAR_1}を　だれに　もたせる？", "Give MAIL {STR_VAR_1} to who?");
+    u8 initialSpeciesFormat[] = _("000　{STR_VAR_1}");
 
     ConvertIntToDecimalStringN(gStringVar1, gSpecialVar_0x8005, STR_CONV_MODE_RIGHT_ALIGN, 1);
-    StringExpandPlaceholders(gStringVar4, string1);
+    StringExpandPlaceholders(gStringVar4, speciesPrompt);
     Menu_DisplayDialogueFrame();
     Menu_PrintText(gStringVar4, 4, 15);
 
     StringCopy(gStringVar1, gSpeciesNames[SPECIES_NONE]);
-    StringExpandPlaceholders(gStringVar4, string2);
+    StringExpandPlaceholders(gStringVar4, initialSpeciesFormat);
     Menu_DrawStdWindowFrame(0, 0, 12, 3);
-    Menu_PrintText(string2, 1, 1);  // This probably should have been gStringVar4
+    Menu_PrintText(initialSpeciesFormat, 1, 1);  // This probably should have been gStringVar4
 
-    gTasks[taskId].func = debug_sub_810CB50;
+    gTasks[taskId].func = Task_DebugMailEditSpecies;
 }
 
-u8 debug_sub_810CD9C(void)
+u8 DebugOpenMailMenu(void)
 {
     CloseMenu();
     ScriptContext_Stop();
     LockPlayerFieldControls();
-    gUnknown_Debug_0300079C = FALSE;
+    sDebugMailPreviewActive = FALSE;
     gSpecialVar_0x8004 = gSpecialVar_0x8005 = gSpecialVar_0x8006 = 0;
-    SetMainCallback2(debug_sub_810D388);
+    SetMainCallback2(CB2_DebugMailInitMenu);
     return 1;
 }
 
-void debug_sub_810CDE0(void)
+void CB2_DebugMailMain(void)
 {
     UpdatePaletteFade();
     RunTasks();
 }
 
-void debug_sub_810CDF0(void)
+void CB2_DebugMailExit(void)
 {
     gMain.watchedKeysPressed = 0;
     gMain.watchedKeysMask = 0;
@@ -821,7 +821,7 @@ void debug_sub_810CDF0(void)
     SetMainCallback2(CB2_ReturnToField);
 }
 
-void debug_sub_810CE1C(u8 taskId)
+void Task_DebugMailRunMenuCallback(u8 taskId)
 {
     if (gMenuCallback() == TRUE)
     {
@@ -830,7 +830,7 @@ void debug_sub_810CE1C(u8 taskId)
     }
 }
 
-u8 debug_sub_810CE48(void)
+u8 DebugMailChoosePreviewSlot(void)
 {
     s8 input = Menu_ProcessInput();
 
@@ -838,21 +838,21 @@ u8 debug_sub_810CE48(void)
     {
     case MENU_B_PRESSED:
         Menu_EraseScreen();
-        debug_sub_810D340();
+        DebugMailDrawActionMenu();
         return 0;
     case MENU_NOTHING_CHOSEN:
         return 0;
     default:
         gSpecialVar_0x8005 = input;
         gSpecialVar_0x8006 %= (s32)ARRAY_COUNT(sMailGraphics);
-        CreateTask(debug_sub_810CA7C, 0);
+        CreateTask(Task_DebugMailChooseLayout, 0);
         gMain.watchedKeysPressed = TRUE;  // huh?
         gMain.watchedKeysMask = 0;
         return 1;
     }
 }
 
-u8 debug_sub_810CEA4(void)
+u8 DebugMailOpenEasyChatAfterFade(void)
 {
     if (!gPaletteFade.active)
     {
@@ -863,9 +863,9 @@ u8 debug_sub_810CEA4(void)
     return 0;
 }
 
-u8 debug_sub_810CED0(void)
+u8 DebugMailChooseRegistrationSlot(void)
 {
-    u8 text[] = DTR("せいきの　データが　とうろくずみ　です\n"
+    u8 cannotRegisterMessage[] = DTR("せいきの　データが　とうろくずみ　です\n"
                     "しんき　とうろく　できません",
                     "Normal data is registered.\n"
                     "Cannot register new data.");
@@ -884,25 +884,25 @@ u8 debug_sub_810CED0(void)
         {
             Menu_EraseScreen();
             Menu_DisplayDialogueFrame();
-            Menu_PrintText(text, 4, 15);
+            Menu_PrintText(cannotRegisterMessage, 4, 15);
         }
         else
         {
             gSaveBlock1.mail[gSpecialVar_0x8005].itemId = 0xFFFF;
             StringCopy(gSaveBlock1.mail[gSpecialVar_0x8005].playerName, gSaveBlock2.playerName);
             *(u32 *)gSaveBlock1.mail[gSpecialVar_0x8005].trainerId = *(u32 *)gSaveBlock2.playerTrainerId;
-            gMenuCallback = debug_sub_810CEA4;
+            gMenuCallback = DebugMailOpenEasyChatAfterFade;
             return 0;
         }
         break;
     }
-    debug_sub_810D340();
+    DebugMailDrawActionMenu();
     return 0;
 }
 
-u8 debug_sub_810CFA4(void)
+u8 DebugMailChooseSpeciesEditSlot(void)
 {
-    u8 text[] = DTR("せいきに　とうろくされたメールデータは\n"
+    u8 cannotEditRegularMailMessage[] = DTR("せいきに　とうろくされたメールデータは\n"
                     "へんこう　できません",
                     "Regularly, registered MAIL data\n"
                     "cannot be changed.");
@@ -912,7 +912,7 @@ u8 debug_sub_810CFA4(void)
     {
     case MENU_B_PRESSED:
         Menu_EraseScreen();
-        debug_sub_810D340();
+        DebugMailDrawActionMenu();
         return 0;
     case MENU_NOTHING_CHOSEN:
         return 0;
@@ -922,22 +922,22 @@ u8 debug_sub_810CFA4(void)
         {
             Menu_EraseScreen();
             Menu_DisplayDialogueFrame();
-            Menu_PrintText(text, 4, 15);
-            debug_sub_810D340();
+            Menu_PrintText(cannotEditRegularMailMessage, 4, 15);
+            DebugMailDrawActionMenu();
             return 0;
         }
         else
         {
-            CreateTask(debug_sub_810CCEC, 0);
+            CreateTask(Task_DebugMailPromptForSpecies, 0);
             return 1;
         }
     }
 }
 
-u8 debug_sub_810D030(void)
+u8 DebugMailChooseDeletionSlot(void)
 {
-    const u8 text1[] = DTR("メール{STR_VAR_1}　とうろく　かいじょ", "UNREGISTER MAIL{STR_VAR_1}");
-    const u8 text2[] = DTR("デバッグメニューから　とうろくした\n"
+    const u8 unregisteredMailFormat[] = DTR("メール{STR_VAR_1}　とうろく　かいじょ", "UNREGISTER MAIL{STR_VAR_1}");
+    const u8 cannotDeleteRegularMailMessage[] = DTR("デバッグメニューから　とうろくした\n"
                            "メール　いがいは　けせません",
                            "You cannot delete REGISTERED MAIL\n"
                            "from the DEBUG MENU");
@@ -947,7 +947,7 @@ u8 debug_sub_810D030(void)
     {
     case MENU_B_PRESSED:
         Menu_EraseScreen();
-        debug_sub_810D340();
+        DebugMailDrawActionMenu();
         return 0;
     case MENU_NOTHING_CHOSEN:
         return 0;
@@ -958,8 +958,8 @@ u8 debug_sub_810D030(void)
         {
             Menu_EraseScreen();
             Menu_DisplayDialogueFrame();
-            Menu_PrintText(text2, 4, 15);
-            debug_sub_810D340();
+            Menu_PrintText(cannotDeleteRegularMailMessage, 4, 15);
+            DebugMailDrawActionMenu();
             return 0;
         }
         else
@@ -973,21 +973,21 @@ u8 debug_sub_810D030(void)
             for (i = 0; i < MAIL_WORDS_COUNT; i++)
                 gSaveBlock1.mail[gSpecialVar_0x8005].words[i] = EC_EMPTY_WORD;
             ConvertIntToDecimalStringN(gStringVar1, gSpecialVar_0x8005, STR_CONV_MODE_RIGHT_ALIGN, 1);
-            StringExpandPlaceholders(gStringVar4, text1);
+            StringExpandPlaceholders(gStringVar4, unregisteredMailFormat);
             Menu_EraseScreen();
             Menu_DisplayDialogueFrame();
             Menu_PrintText(gStringVar4, 4, 15);
-            debug_sub_810D340();
+            DebugMailDrawActionMenu();
             return 0;
         }
     }
 }
 
-void debug_sub_810D174(u8 a)
+void DebugMailDrawSlotList(u8 action)
 {
-    u8 string[] = DTR("メール{STR_VAR_1}　{STR_VAR_2}　{STR_VAR_3}", "MAIL{STR_VAR_1} {STR_VAR_2} {STR_VAR_3}");
-    u8 buffer[9][20];
-    struct MenuAction menuActions[ARRAY_COUNT(buffer)];
+    u8 mailStatusFormat[] = DTR("メール{STR_VAR_1}　{STR_VAR_2}　{STR_VAR_3}", "MAIL{STR_VAR_1} {STR_VAR_2} {STR_VAR_3}");
+    u8 mailStatusStrings[9][20];
+    struct MenuAction menuActions[ARRAY_COUNT(mailStatusStrings)];
     u8 i;
 
     for (i = 0; i < (s32)ARRAY_COUNT(menuActions); i++)
@@ -1007,38 +1007,38 @@ void debug_sub_810D174(u8 a)
             gSaveBlock1.mail[i].itemId = ITEM_NONE;
         }
         StringCopy(gStringVar3, gSpeciesNames[gSaveBlock1.mail[i].species]);
-        StringExpandPlaceholders(buffer[i], string);
-        menuActions[i].text = buffer[i];
+        StringExpandPlaceholders(mailStatusStrings[i], mailStatusFormat);
+        menuActions[i].text = mailStatusStrings[i];
         menuActions[i].func = NULL;
     }
     Menu_DrawStdWindowFrame(0, 0, 16, 19);
     PrintMenuActionTextsAtPos(2, 1, ARRAY_COUNT(menuActions), menuActions);
     InitMenu(0, 1, 1, ARRAY_COUNT(menuActions), 0, 15);
-    switch (a)
+    switch (action)
     {
     case 0:
-        gMenuCallback = debug_sub_810CE48;
+        gMenuCallback = DebugMailChoosePreviewSlot;
         break;
     case 1:
-        gMenuCallback = debug_sub_810CED0;
+        gMenuCallback = DebugMailChooseRegistrationSlot;
         break;
     case 2:
-        gMenuCallback = debug_sub_810CFA4;
+        gMenuCallback = DebugMailChooseSpeciesEditSlot;
         break;
     case 3:
-        gMenuCallback = debug_sub_810D030;
+        gMenuCallback = DebugMailChooseDeletionSlot;
         break;
     }
 }
 
-u8 debug_sub_810D2F4(void)
+u8 DebugMailHandleActionInput(void)
 {
     s8 input = Menu_ProcessInput();
 
     switch (input)
     {
     case MENU_B_PRESSED:
-        SetMainCallback2(debug_sub_810CDF0);
+        SetMainCallback2(CB2_DebugMailExit);
         return 1;
     case MENU_NOTHING_CHOSEN:
         return 0;
@@ -1047,47 +1047,47 @@ u8 debug_sub_810D2F4(void)
     switch (input)
     {
     case 0:
-        debug_sub_810D174(input);
+        DebugMailDrawSlotList(input);
         return 0;
     case 1:
-        debug_sub_810D174(input);
+        DebugMailDrawSlotList(input);
         return 0;
     case 2:
-        debug_sub_810D174(input);
+        DebugMailDrawSlotList(input);
         return 0;
     case 3:
-        debug_sub_810D174(input);
+        DebugMailDrawSlotList(input);
         return 0;
     }
 
     return 1;
 }
 
-const struct MenuAction _84116BC[] =
+const struct MenuAction gDebugMailMenuActions[] =
 {
-    {Str_84115F4, NULL},
-    {Str_84115FB, NULL},
-    {Str_8411603, NULL},
-    {Str_8411608, NULL},
+    {gDebugMailText_ViewMail, NULL},
+    {gDebugMailText_RegisterMail, NULL},
+    {gDebugMailText_GiveMail, NULL},
+    {gDebugMailText_DeleteMail, NULL},
 };
 
-void debug_sub_810D340(void)
+void DebugMailDrawActionMenu(void)
 {
     Menu_DrawStdWindowFrame(0, 0, 9, 9);
-    PrintMenuActionTextsAtPos(2, 1, ARRAY_COUNT(_84116BC), _84116BC);
-    InitMenu(0, 1, 1, ARRAY_COUNT(_84116BC), 0, 8);
-    gMenuCallback = debug_sub_810D2F4;
+    PrintMenuActionTextsAtPos(2, 1, ARRAY_COUNT(gDebugMailMenuActions), gDebugMailMenuActions);
+    InitMenu(0, 1, 1, ARRAY_COUNT(gDebugMailMenuActions), 0, 8);
+    gMenuCallback = DebugMailHandleActionInput;
 }
 
-void debug_sub_810D388(void)
+void CB2_DebugMailInitMenu(void)
 {
     switch (gMain.state)
     {
     case 0:
-        if (gUnknown_Debug_0300079C != 0)
+        if (sDebugMailPreviewActive != 0)
         {
             gMain.state = 2;
-            gUnknown_Debug_0300079C = FALSE;
+            sDebugMailPreviewActive = FALSE;
             return;
         }
         else
@@ -1133,7 +1133,7 @@ void debug_sub_810D388(void)
         REG_BG1CNT = BGCNT_PRIORITY(1) | BGCNT_CHARBASE(0) | BGCNT_SCREENBASE(8) | BGCNT_16COLOR | BGCNT_TXT256x256;
         REG_BLDCNT = BLDCNT_EFFECT_NONE;
         REG_DISPCNT = DISPCNT_MODE_0 | DISPCNT_OBJ_1D_MAP | DISPCNT_BG0_ON | DISPCNT_BG1_ON;
-        debug_sub_810D340();
+        DebugMailDrawActionMenu();
         BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
         SetVBlankCallback(VBlankCB_MailRead);
         break;
@@ -1142,8 +1142,8 @@ void debug_sub_810D388(void)
             return;
         break;
     case 8:
-        CreateTask(debug_sub_810CE1C, 0);
-        SetMainCallback2(debug_sub_810CDE0);
+        CreateTask(Task_DebugMailRunMenuCallback, 0);
+        SetMainCallback2(CB2_DebugMailMain);
         break;
     default:
         return;
