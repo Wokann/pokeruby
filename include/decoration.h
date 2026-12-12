@@ -64,16 +64,16 @@ struct Decoration
 extern const struct Decoration gDecorations[];
 extern u8 *gCurDecorationItems;
 
-extern u8 gUnknown_020388F3;
+extern u8 gDecorationItemsMaxCursorPos;
 extern u8 gCurDecorationIndex;
 
 extern const u16 gUnknown_083EC654[3];
-extern u8 gUnknown_020388F7[];
+extern u8 gDecorationInUseMarkerSpriteIds[];
 extern const struct YesNoFuncTable gSecretBasePC_SelectedDecorationActions[];
-extern const u8 gUnknown_083EC65A[];
+extern const u8 gText_DecorationNameUnavailableInRoom[];
 
 void DoSecretBaseDecorationMenu(u8 taskId);
-void sub_80FE2B4(void);
+void LoadDecorationMenuPalette(void);
 void HandleDecorationActionsMenuInput(u8);
 void PrintCurMainMenuDescription(void);
 void DecorationMenuAction_Cancel(u8);

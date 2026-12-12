@@ -217,7 +217,7 @@ void DecorationItemsMenuAction_Trade(u8 taskId)
     Menu_EraseWindowRect(0, 0, DISPLAY_TILE_WIDTH - 1, DISPLAY_TILE_HEIGHT - 1);
     DestroyScrollIndicatorArrow(SCROLL_ARROW_UP);
     DestroyScrollIndicatorArrow(SCROLL_ARROW_DOWN);
-    DestroyDecorationMarkerSprites(gUnknown_020388F7, 8);
+    DestroyDecorationMarkerSprites(gDecorationInUseMarkerSpriteIds, 8);
     FreeScrollIndicatorPalette();
     if (IsSelectedDecorInThePC() == TRUE)
     {
