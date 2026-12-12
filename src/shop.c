@@ -33,7 +33,6 @@
 #include "decoration_inventory.h"
 #include "field_camera.h"
 #include "ewram.h"
-extern bool8 SellMenu_QuantityRoller(u8, u8);
 #include "graphics.h"
 #define MAX_ITEMS_SHOWN 8
 #define SHOP_MENU_PALETTE_ID 12
@@ -772,7 +771,7 @@ static void Task_CancelItemPurchase(u8 taskId)
 
 static void Task_BuyHowManyDialogueHandleInput(u8 taskId)
 {
-    if (SellMenu_QuantityRoller(taskId, sMartInfo.maxQuantity) == TRUE)
+    if (AdjustQuantityAccordingToDPadInput(taskId, sMartInfo.maxQuantity) == TRUE)
         BuyMenuPrintItemQuantityAndPrice(taskId);
 
     if (JOY_NEW(A_BUTTON))

@@ -40,7 +40,6 @@
 #include "task.h"
 #include "text.h"
 #include "scanline_effect.h"
-#include "menu_helpers.h"
 #include "ewram.h"
 #include "berry_blender.h"
 #include "field_screen_effect.h"
@@ -1702,7 +1701,7 @@ static void Task_BagMenu_HandleInput(u8 taskId)
     }
 }
 
-bool8 SellMenu_QuantityRoller(u8 taskId, u16 max)
+bool8 AdjustQuantityAccordingToDPadInput(u8 taskId, u16 max)
 {
     s16 *data = gTasks[taskId].data;
 
@@ -1749,7 +1748,7 @@ static bool8 UpdateBagItemQuantityInput(u8 taskId)
 {
     s16 *data = gTasks[taskId].data;
 
-    if (SellMenu_QuantityRoller(taskId, gCurrentBagPocketItemSlots[gCurSelectedItemSlotIndex].quantity) == TRUE)
+    if (AdjustQuantityAccordingToDPadInput(taskId, gCurrentBagPocketItemSlots[gCurSelectedItemSlotIndex].quantity) == TRUE)
     {
         // if (sCurrentBagPocket == BAG_POCKET_BERRIES)  Can't get it to match this way
         if (sCurrentBagPocket + 1 == BERRIES_POCKET + 1)
