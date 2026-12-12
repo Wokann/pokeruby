@@ -47,13 +47,13 @@ enum
 extern struct ToneData gCryTable[];
 extern struct ToneData gCryTable_Reverse[];
 
-static EWRAM_DATA u8 sSoundCheckExtraSoundUpdates = 0;
-static EWRAM_DATA u8 sDriverTestIsCryPlaying = 0;
-static EWRAM_DATA u8 sDriverTestWasCryPlaying = 0;
+static EWRAM_DATA bool8 sSoundCheckExtraSoundUpdates = FALSE;
+static EWRAM_DATA bool8 sDriverTestIsCryPlaying = FALSE;
+static EWRAM_DATA bool8 sDriverTestWasCryPlaying = FALSE;
 static EWRAM_DATA s8 sDriverTestSelection = 0;
 static EWRAM_DATA int sSoundTestParams[9] = {0};
-static EWRAM_DATA u8 sDriverTestReverseCry = 0;
-static EWRAM_DATA u8 sDriverTestStereo = 0;
+static EWRAM_DATA bool8 sDriverTestReverseCry = FALSE;
+static EWRAM_DATA bool8 sDriverTestStereo = FALSE;
 
 u16 gSoundTestCryNum;
 
@@ -93,7 +93,7 @@ void VBlankCB_SoundCheckMenu(void)
     ProcessSpriteCopyRequests();
     TransferPlttBuffer();
 
-    if (sSoundCheckExtraSoundUpdates != 0)
+    if (sSoundCheckExtraSoundUpdates)
     {
         m4aSoundMain();
         m4aSoundMain();
@@ -103,8 +103,8 @@ void VBlankCB_SoundCheckMenu(void)
 
 #define tStartedBgmIndex data[3]
 #define tStartedSeIndex data[4]
-#define SOUND_CHECK_LAST_BGM_INDEX 117
-#define SOUND_CHECK_LAST_SE_INDEX 247
+#define SOUND_CHECK_LAST_BGM_INDEX (MUS_VS_AQUA_MAGMA_LEADER - MUS_STOP)
+#define SOUND_CHECK_LAST_SE_INDEX SE_M_HYPER_BEAM2
 
 void CB2_StartSoundCheckMenu(void)
 {
@@ -150,7 +150,7 @@ void CB2_StartSoundCheckMenu(void)
     gTasks[taskId].tBgmIndex = 0;
     gTasks[taskId].tSeIndex = 0;
     gTasks[taskId].tStartedBgmIndex = 0;
-    sSoundCheckExtraSoundUpdates = 0;
+    sSoundCheckExtraSoundUpdates = FALSE;
     gTasks[taskId].tStartedBgmIndex = 0; // why?
     m4aSoundInit();
 }
@@ -185,16 +185,16 @@ void Task_InitSoundCheckMenu(u8 taskId)
 // ideally this should be a multi Coords8 struct, but it wont match when its treated like a struct.
 static const u8 sDriverTestCursorCoords[] = { 1, 1, 1, 3, 1, 5, 1, 7, 1, 9, 1, 11, 1, 13, 1, 15, 1, 17 };
 
-static const u8 *const gBGMNames[];
-static const u8 *const gSENames[];
+static const u8 *const sBGMNames[];
+static const u8 *const sSENames[];
 
 void Task_DrawSoundCheckMenuValues(u8 taskId) // Task_HandleDrawingSoundCheckMenuText
 {
     HighlightSelectedWindow(gTasks[taskId].tWindowSelected);
     PrintSoundNumber(gTasks[taskId].tBgmIndex + MUS_STOP, 7, 8); // print by BGM index
-    PrintSoundCheckName(gBGMNames[gTasks[taskId].tBgmIndex], 11, 8);
+    PrintSoundCheckName(sBGMNames[gTasks[taskId].tBgmIndex], 11, 8);
     PrintSoundNumber(gTasks[taskId].tSeIndex, 7, 15);
-    PrintSoundCheckName(gSENames[gTasks[taskId].tSeIndex], 11, 15);
+    PrintSoundCheckName(sSENames[gTasks[taskId].tSeIndex], 11, 15);
     gTasks[taskId].func = Task_ProcessSoundCheckInputAndScheduleRedraw;
 }
 
@@ -313,11 +313,11 @@ bool8 Task_ProcessSoundCheckMenuInput(u8 taskId)
     }
     else if (JOY_HELD(SELECT_BUTTON))
     {
-        sSoundCheckExtraSoundUpdates = 1;
+        sSoundCheckExtraSoundUpdates = TRUE;
     }
     else
     {
-        sSoundCheckExtraSoundUpdates = 0;
+        sSoundCheckExtraSoundUpdates = FALSE;
     }
     return FALSE;
 }
@@ -438,11 +438,11 @@ void Task_DrawDriverTestMenu(u8 taskId) // Task_DrawDriverTestMenu
     REG_WIN0H = WIN_RANGE(0, DISPLAY_WIDTH);
     REG_WIN0V = WIN_RANGE(0, DISPLAY_HEIGHT);
     sDriverTestSelection = 0;
-    sDriverTestIsCryPlaying = 0;
-    sDriverTestWasCryPlaying = 0;
+    sDriverTestIsCryPlaying = FALSE;
+    sDriverTestWasCryPlaying = FALSE;
     gSoundCheckCryPlayer = NULL;
-    sDriverTestReverseCry = 0;
-    sDriverTestStereo = 1;
+    sDriverTestReverseCry = FALSE;
+    sDriverTestStereo = TRUE;
     sSoundTestParams[CRY_TEST_VOICE] = 0;
     sSoundTestParams[CRY_TEST_VOLUME] = 120;
     sSoundTestParams[CRY_TEST_PANPOT] = 0;
@@ -1210,7 +1210,7 @@ SOUND_LIST_BGM
 #undef X
 
 #define X(songId, name) sBGMName_##songId,
-static const u8 *const gBGMNames[] =
+static const u8 *const sBGMNames[] =
 {
 SOUND_LIST_BGM
 };
@@ -1222,7 +1222,7 @@ SOUND_LIST_SE
 #undef X
 
 #define X(songId, name) sSEName_##songId,
-static const u8 *const gSENames[] =
+static const u8 *const sSENames[] =
 {
 SOUND_LIST_SE
 };
