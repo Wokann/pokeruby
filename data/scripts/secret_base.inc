@@ -10,7 +10,7 @@ SecretBase_Text_TreeUseSecretPower: @ 81A197B
 SecretBase_Text_VineDroppedDown: @ 81A19C4
 	.string "A thick vine dropped down!$"
 
-UnknownString_81A19DF: @ 81A19DF
+SecretBase_Text_MakeBaseHere1: @ 81A19DF
 	.string "Want to make your SECRET BASE here?$"
 
 SecretBase_Text_ClumpOfGrass: @ 81A1A03
@@ -25,7 +25,7 @@ SecretBase_Text_ClumpUseSecretPower: @ 81A1A4B
 SecretBase_Text_DiscoveredSmallEntrance: @ 81A1AA9
 	.string "Discovered a small entrance!$"
 
-UnknownString_81A1AC6: @ 81A1AC6
+SecretBase_Text_MakeBaseHere2: @ 81A1AC6
 	.string "Want to make your SECRET BASE here?$"
 
 	.include "data/text/secret_base_trainers.inc"
@@ -641,7 +641,7 @@ SecretBase_Text_RegistrationCompleted: @ 81A3A22
 SecretBase_Text_DataUnregistered: @ 81A3A3A
 	.string "Data has been unregistered.$"
 
-UnknownString_81A3A56: @ 81A3A56
+SecretBase_Text_ThereAreNoDecorations: @ 81A3A56
 	.string "There are no decorations...$"
 
 SecretBase_Text_BootUpPC: @ 81A3A72
