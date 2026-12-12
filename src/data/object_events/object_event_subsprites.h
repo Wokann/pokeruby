@@ -127,30 +127,30 @@ static const struct SubspriteTable sOamTables_48x48[] = {
     {ARRAY_COUNT(sOamTable_48x48), sOamTable_48x48}
 };
 
-const struct Subsprite gObjectEventSubspriteTable_64x32_0[] = {
+static const struct Subsprite sOamTable_64x32_0[] = {
     { .x = -32, .y = -16, .shape = SPRITE_SHAPE(64x32), .size = SPRITE_SIZE(64x32), .tileOffset = 0, .priority = 2 }
 };
 
-const struct Subsprite gObjectEventSubspriteTable_64x32_1[] = {
+static const struct Subsprite sOamTable_64x32_1[] = {
     { .x = -32, .y = -16, .shape = SPRITE_SHAPE(64x32), .size = SPRITE_SIZE(64x32), .tileOffset = 0, .priority = 1 }
 };
 
-const struct Subsprite gObjectEventSubspriteTable_64x32_2[] = {
+static const struct Subsprite sOamTable_64x32_2[] = {
     { .x = -32, .y = -16, .shape = SPRITE_SHAPE(64x32), .size = SPRITE_SIZE(64x32), .tileOffset = 0, .priority = 2 }
 };
 
-const struct Subsprite gObjectEventSubspriteTable_64x32_3[] = {
+static const struct Subsprite sOamTable_64x32_3[] = {
     { .x = -32, .y = -16, .shape = SPRITE_SHAPE(64x32), .size = SPRITE_SIZE(64x32), .tileOffset = 0, .priority = 2 }
 };
 
 // Unused
-const struct SubspriteTable gObjectEventSubspriteTables_64x32[] = {
+static const struct SubspriteTable sOamTables_64x32[] = {
     {0, NULL},
-    {1, gObjectEventSubspriteTable_64x32_0},
-    {1, gObjectEventSubspriteTable_64x32_1},
-    {1, gObjectEventSubspriteTable_64x32_2},
-    {1, gObjectEventSubspriteTable_64x32_3},
-    {1, gObjectEventSubspriteTable_64x32_3}
+    {1, sOamTable_64x32_0},
+    {1, sOamTable_64x32_1},
+    {1, sOamTable_64x32_2},
+    {1, sOamTable_64x32_3},
+    {1, sOamTable_64x32_3}
 };
 
 static const struct Subsprite sOamTable_64x64_0[] = {
