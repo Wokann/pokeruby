@@ -2354,7 +2354,7 @@ void TossDecorationPrompt(u8 taskId)
 void TossDecoration(u8 taskId)
 {
     Menu_EraseWindowRect(20, 8, 26, 14);
-    sub_8109A30(gCurDecorationItems[gCurDecorationIndex]);
+    SetRecycledDecoration(gCurDecorationItems[gCurDecorationIndex]);
     gCurDecorationItems[gCurDecorationIndex] = DECOR_NONE;
     UpdateDecorationItemsAfterRemoval(taskId);
     DisplayItemMessageOnField(taskId, gText_DecorationThrownAway, ReturnToDecorationItemsAfterInvalidSelection, 0);
