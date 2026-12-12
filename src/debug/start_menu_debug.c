@@ -1394,7 +1394,7 @@ bool8 DebugMenu_UseFlash(void)
 
 bool8 DebugMenu_UseRockSmash(void)
 {
-    debug_sub_8120968();
+    Debug_UseRockSmashInFrontOfPlayer();
     return TRUE;
 }
 

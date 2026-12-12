@@ -49,6 +49,6 @@ bool8 FldEff_UseRockSmash(void);
 
 // Ruby debug field moves
 void Debug_SetUpFieldMove_Cut(void);
-void debug_sub_8120968(void);
+void Debug_UseRockSmashInFrontOfPlayer(void);
 
 #endif // GUARD_FLDEFF_H
