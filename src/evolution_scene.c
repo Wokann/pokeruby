@@ -65,8 +65,6 @@ struct EvoInfo
 void ShowBattleYesNoMenu(void);
 void HideBattleYesNoMenu(void);
 
-extern u8 gBattleEnvironment;
-
 #define sEvoCursorPos        gBattleCommunication[1] // when learning a new move
 #define sEvoGraphicsTaskId   gBattleCommunication[2]
 

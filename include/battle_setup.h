@@ -23,7 +23,7 @@ void BattleSetup_StartLatiBattle(void);
 void BattleSetup_StartRayquazaBattle(void);
 void StartGroudonKyogreBattle(void);
 void StartRegiBattle(void);
-s8 BattleSetup_GetEnvironmentId(void);
+u8 BattleSetup_GetEnvironmentId(void);
 u8 GetSpecialBattleTransition(void);
 void ChooseStarter(void);
 const u8 *BattleSetup_ConfigureTrainerBattle(const u8 *data);

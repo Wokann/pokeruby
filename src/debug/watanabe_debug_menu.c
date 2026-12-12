@@ -103,8 +103,6 @@ EWRAM_DATA struct WatanabeGraphicsBrowserState * gWatanabeGraphicsBrowserState =
 
 u32 gWatanabeDebugTrainerAISelectionFlags;
 
-extern s8 gBattleEnvironment;
-
 void Task_WatanabeDebugInitSizeComparison(u8 taskId);
 void Task_WatanabeDebugHandleSizeComparisonInput(u8 taskId);
 void WatanabeDebug_InitBattleSetupScreen(u8);

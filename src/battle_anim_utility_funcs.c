@@ -15,8 +15,6 @@
 #include "constants/battle.h"
 #include "constants/songs.h"
 
-extern u8 gBattleEnvironment;
-
 static void StartBlendAnimSpriteColor(u8, u32);
 static void AnimTask_BlendSpriteColor_Step2(u8);
 static void AnimTask_HardwarePaletteFade_Step(u8);

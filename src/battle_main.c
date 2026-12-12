@@ -154,7 +154,7 @@ u8 gBattleTextBuff1[TEXT_BUFF_ARRAY_COUNT];
 u8 gBattleTextBuff2[TEXT_BUFF_ARRAY_COUNT];
 u8 gBattleTextBuff3[TEXT_BUFF_ARRAY_COUNT];
 
-s8 gBattleEnvironment;
+u8 gBattleEnvironment;
 
 COMMON_DATA void (*gBattleMainFunc)(void) = NULL;
 

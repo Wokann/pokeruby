@@ -29,10 +29,6 @@ extern const u8 gGameVersion;
 extern u16 gBattleTypeFlags;
 extern u16 gTrainerBattleOpponent_A;
 
-extern u8 gBattleEnvironment;
-
-
-
 extern u16 gBattle_BG1_X;
 extern u16 gBattle_BG1_Y;
 extern u16 gBattle_BG2_X;

@@ -547,6 +547,7 @@ extern u8 gNumberOfMovesToChoose;
 extern u8 gBattleControllerData[];
 
 extern u16 gBattleTypeFlags;
+extern u8 gBattleEnvironment;
 extern u8 gBattleOutcome;
 extern u8 gBattlersCount;
 extern u16 gBattlerPartyIndexes[MAX_BATTLERS_COUNT];
