@@ -53,7 +53,7 @@ Route119_WeatherInstitute_2F_EventScript_AdminDefeated:: @ 8163D45
 Route119_WeatherInstitute_2F_EventScript_ReceiveCastform:: @ 8163D7A
 	msgbox Route119_WeatherInstitute_2F_Text_ThanksPleaseTakePokemon, MSGBOX_DEFAULT
 	getpartysize
-	goto_if_eq VAR_RESULT, PARTY_SIZE, Route119_WeatherInstitute_2F_EventScript_163DB4
+	goto_if_eq VAR_RESULT, PARTY_SIZE, Route119_WeatherInstitute_2F_EventScript_NoRoomForCastform
 	playfanfare MUS_OBTAIN_ITEM
 	message Route119_WeatherInstitute_2F_Text_PlayerReceivedCastform
 	waitfanfare
@@ -64,7 +64,7 @@ Route119_WeatherInstitute_2F_EventScript_ReceiveCastform:: @ 8163D7A
 	release
 	end
 
-Route119_WeatherInstitute_2F_EventScript_163DB4:: @ 8163DB4
+Route119_WeatherInstitute_2F_EventScript_NoRoomForCastform:: @ 8163DB4
 	msgbox Route119_WeatherInstitute_2F_Text_NoRoomForPokemon, MSGBOX_DEFAULT
 	release
 	end

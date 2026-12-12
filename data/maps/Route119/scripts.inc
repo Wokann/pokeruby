@@ -8,16 +8,16 @@ Route119_OnResume:: @ 8151172
 	end
 
 Route119_EventScript_TryRemoveKecleon:: @ 815117C
-	call_if_eq VAR_0x8004, 6, Route119_EventScript_151193
-	call_if_eq VAR_0x8004, 7, Route119_EventScript_151197
+	call_if_eq VAR_0x8004, 6, Route119_EventScript_RemoveKecleon1
+	call_if_eq VAR_0x8004, 7, Route119_EventScript_RemoveKecleon2
 	return
 
-Route119_EventScript_151193:: @ 8151193
-	removeobject 35
+Route119_EventScript_RemoveKecleon1:: @ 8151193
+	removeobject LOCALID_ROUTE119_KECLEON_1
 	return
 
-Route119_EventScript_151197:: @ 8151197
-	removeobject 36
+Route119_EventScript_RemoveKecleon2:: @ 8151197
+	removeobject LOCALID_ROUTE119_KECLEON_2
 	return
 
 Route119_OnTransition:: @ 815119B
