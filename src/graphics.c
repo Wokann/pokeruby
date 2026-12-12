@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fonts.h"
 
 // Menu window and arrows.
 const u32 gBattleTextboxTiles[] = INCGFX_U32("graphics/battle_interface/textbox.png", ".4bpp.lz");

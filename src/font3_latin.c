@@ -1,16 +1,8 @@
 #include "global.h"
+#include "fonts.h"
 #include "text.h"
 #include "string_util.h"
 
-// static types
-
-// static declarations
-
-// rodata
-
-extern const u32 gFont3LatinGlyphs[];
-
-// text
 void CopyFont3LatinGlyphs(const u8 *text, u8 *tileDest, u8 replaceTransparentPixels, u16 tileRowStride, u8 bgColor, u8 *tileBuffer)
 {
     const u8 *glyphData;
