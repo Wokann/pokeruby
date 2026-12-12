@@ -151,43 +151,43 @@ void BufferCurrentPhraseToStringVar2(void);
 void ClosePrompt(void);
 void LoadEasyChatGfx(void);
 
-void sub_80E8398();
+void SetMainCursorState();
 void CreateRectangleCursorSprites(void);
 void DestroyRectangleCursorSprites(void);
-void sub_80E87CC();
+void SetWordSelectCursorVisibility();
 
-void sub_80E88F0(void);
-void sub_80E8958();
+void HideScrollAndPageIndicators(void);
+void SetScrollAndPageIndicatorMode();
 
-void sub_80E8BF4();
-void sub_80E8CEC(void);
+void CreateInterviewSceneSprites();
+void CreateModeWindowSprite(void);
 void UpdateModeWindowAnim(void);
-void sub_80E8D8C();
+void SetModeWindowAnimForVisibility();
 void InitEasyChatBgs(void);
 void PrintEasyChatStdMessage();
 void PrintTitle();
 void PrintCurrentPhrase(void);
-void sub_80E9744(void);
-void sub_80E98C4(void);
+void PrintCurrentPhraseAsText(void);
+void ClearPhraseWindow(void);
 void PrintKeyboardText(void);
-void sub_80E9A14(void);
+void RestoreKeyboardScrollOffset(void);
 void ResetLowerWindowScroll(void);
 void ClearWordSelectWindow(void);
 void PrintInitialWordSelectText(void);
-void sub_80E9D00(void);
-void sub_80E9D7C(void);
+void PrintWordSelectRowsDuringScroll(void);
+void PrintKeyboardRowsDuringScroll(void);
 void InitLowerWindowScroll();
 bool8 UpdateLowerWindowScroll(void);
-void sub_80E9E98(void);
-u8 sub_80E9EA8(void);
-u8 sub_80E9F50(void);
-u8 sub_80E9FD4(void);
-u8 sub_80EA014(void);
-u8 sub_80EA050(void);
-u8 sub_80EA0E4(void);
-u8 sub_80EA184(void);
-void sub_80EAC5C(void);
-void sub_80EAD08(void);
+void ResetLowerWindowAnimState(void);
+u8 RunKeyboardOpenAnimation(void);
+u8 RunKeyboardCloseAnimation(void);
+u8 RunKeyboardModeSwitchCloseAnimation(void);
+u8 RunKeyboardModeSwitchOpenAnimation(void);
+u8 RunWordSelectOpenAnimation(void);
+u8 RunReturnToKeyboardAnimation(void);
+u8 RunWordSelectCloseAnimation(void);
+void CopyLowerWindowAnimToVram(void);
+void UpdateEasyChatScanlineEffect(void);
 void SetUnlockedWordsByAlphabet(void);
 void LoadEasyChatStrings(void);
 void SetSelectedWordGroup(void);
@@ -296,7 +296,7 @@ void InitEasyChatScreen(void)
         ResetSpriteData();
         ScanlineEffect_Clear();
         ScanlineEffect_Stop();
-        sub_80EAD08();
+        UpdateEasyChatScanlineEffect();
         ScanlineEffect_SetParams(gEasyChatScanlineParams);
         FreeSpriteTileRanges();
         FreeAllSpritePalettes();
@@ -317,7 +317,7 @@ void InitEasyChatScreen(void)
         break;
     case 5:
         LoadEasyChatGfx();
-        sub_80E8CEC();
+        CreateModeWindowSprite();
         break;
     case 6:
         ShowEasyChatTitleAndPortrait();
@@ -641,7 +641,7 @@ void ShowEasyChatTitleAndPortrait(void)
     case EASY_CHAT_TYPE_CONTEST_INTERVIEW:
     case EASY_CHAT_TYPE_BATTLE_TOWER_INTERVIEW:
         PrintTitle(gEasyChatScreen->type);
-        sub_80E8BF4(gEasyChatScreen->displayedPersonType, gEasyChatScreen->frameId);
+        CreateInterviewSceneSprites(gEasyChatScreen->displayedPersonType, gEasyChatScreen->frameId);
         break;
     }
 }
@@ -650,7 +650,7 @@ void VBlankCB_EasyChatScreen(void)
 {
     LoadOam();
     ProcessSpriteCopyRequests();
-    sub_80EAC5C();
+    CopyLowerWindowAnimToVram();
     TransferPlttBuffer();
     ScanlineEffect_InitHBlankDmaTransfer();
 }
@@ -660,7 +660,7 @@ void CB2_EasyChatScreen(void)
     gEasyChatScreen->screenCallback();
     AnimateSprites();
     BuildOamBuffer();
-    sub_80EAD08();
+    UpdateEasyChatScanlineEffect();
 }
 
 void WaitForEasyChatFadeIn(void)
@@ -671,8 +671,8 @@ void WaitForEasyChatFadeIn(void)
 
 void RestoreEasyChatPhraseInput(void)
 {
-    sub_80E88F0();
-    sub_80E8398(0);
+    HideScrollAndPageIndicators();
+    SetMainCursorState(0);
     PrintEasyChatStdMessage(0);
     StartEasyChatFunction(HandleEasyChatInput_Phrase);
 }
@@ -719,7 +719,7 @@ void DoDeleteAllButton(void)
     switch (gEasyChatScreen->funcState)
     {
     case 0:
-        sub_80E8398(2);
+        SetMainCursorState(2);
         if (gEasyChatScreen->type == EASY_CHAT_TYPE_BARD_SONG)
         {
             PrintEasyChatStdMessage(6);
@@ -738,7 +738,7 @@ void DoDeleteAllButton(void)
         {
         case 0:
             ResetCurrentPhrase();
-            sub_80E98C4();
+            ClearPhraseWindow();
             PrintCurrentPhrase();
             gEasyChatScreen->funcState++;
             break;
@@ -764,7 +764,7 @@ void StartConfirmExitPrompt(void)
     switch (gEasyChatScreen->funcState)
     {
     case 0:
-        sub_80E8398(2);
+        SetMainCursorState(2);
         PrintEasyChatStdMessage(3);
         DisplayYesNoMenu(23, 8, 0);
         Menu_MoveCursor(MENU_CURSOR_DELTA_DOWN);
@@ -822,7 +822,7 @@ void TryConfirmWords(void)
     switch (gEasyChatScreen->funcState)
     {
     case 0:
-        sub_80E8398(2);
+        SetMainCursorState(2);
         if (IsCurrentPhraseEmpty())
         {
             PrintEasyChatStdMessage(5);
@@ -851,7 +851,7 @@ void TryConfirmWords(void)
         else
         {
             PrintEasyChatStdMessage(1);
-            sub_80E9744();
+            PrintCurrentPhraseAsText();
             DisplayYesNoMenu(23, 8, 0);
             Menu_MoveCursor(MENU_CURSOR_DELTA_NONE);
             gEasyChatScreen->funcState++;
@@ -919,19 +919,19 @@ void OpenKeyboard(void)
     switch (gEasyChatScreen->funcState)
     {
     case 0:
-        sub_80E8398(1);
+        SetMainCursorState(1);
         PrintEasyChatStdMessage(10);
         InitKeyboardSelection();
         PrintKeyboardText();
-        sub_80E9E98();
+        ResetLowerWindowAnimState();
         gEasyChatScreen->funcState++;
         break;
     case 1:
-        if (sub_80E9EA8() != 0)
+        if (RunKeyboardOpenAnimation() != 0)
         {
-            sub_80E8D8C(1);
+            SetModeWindowAnimForVisibility(1);
             CreateRectangleCursorSprites();
-            sub_80E8958(0);
+            SetScrollAndPageIndicatorMode(0);
             StartEasyChatFunction(HandleEasyChatInput_Keyboard);
         }
         break;
@@ -1002,9 +1002,9 @@ void CloseKeyboard(void)
     {
     case 0:
         DestroyRectangleCursorSprites();
-        sub_80E9E98();
-        sub_80E88F0();
-        sub_80E8D8C(0);
+        ResetLowerWindowAnimState();
+        HideScrollAndPageIndicators();
+        SetModeWindowAnimForVisibility(0);
         gEasyChatScreen->funcState++;
         break;
     case 1:
@@ -1012,7 +1012,7 @@ void CloseKeyboard(void)
         gEasyChatScreen->funcState++;
         break;
     case 3:
-        if (sub_80E9F50() != 0)
+        if (RunKeyboardCloseAnimation() != 0)
             gEasyChatScreen->funcState++;
         break;
     case 4:
@@ -1027,18 +1027,18 @@ void SwitchKeyboardMode(void)
     {
     case 0:
         DestroyRectangleCursorSprites();
-        sub_80E9E98();
-        sub_80E88F0();
+        ResetLowerWindowAnimState();
+        HideScrollAndPageIndicators();
         gEasyChatScreen->funcState++;
         UpdateModeWindowAnim();
         break;
     case 1:
-        if (sub_80E9FD4() != 0)
+        if (RunKeyboardModeSwitchCloseAnimation() != 0)
         {
             gEasyChatScreen->inAlphabetMode = !gEasyChatScreen->inAlphabetMode;
             InitKeyboardSelection();
             PrintKeyboardText();
-            sub_80E9E98();
+            ResetLowerWindowAnimState();
             gEasyChatScreen->funcState++;
         }
         break;
@@ -1046,10 +1046,10 @@ void SwitchKeyboardMode(void)
         gEasyChatScreen->funcState++;
         break;
     case 8:
-        if (sub_80EA014() != 0)
+        if (RunKeyboardModeSwitchOpenAnimation() != 0)
         {
             CreateRectangleCursorSprites();
-            sub_80E8958(0);
+            SetScrollAndPageIndicatorMode(0);
             StartEasyChatFunction(HandleEasyChatInput_Keyboard);
         }
         break;
@@ -1064,24 +1064,24 @@ void OpenWordSelect(void)
         gEasyChatScreen->funcState++;
         break;
     case 8:
-        sub_80E8D8C(0);
+        SetModeWindowAnimForVisibility(0);
         DestroyRectangleCursorSprites();
         ClearWordSelectWindow();
         InitWordSelectSelection();
-        sub_80E88F0();
-        sub_80E9E98();
+        HideScrollAndPageIndicators();
+        ResetLowerWindowAnimState();
         gEasyChatScreen->funcState++;
         break;
     case 9:
-        if (sub_80EA050() != 0)
+        if (RunWordSelectOpenAnimation() != 0)
         {
             PrintInitialWordSelectText();
             gEasyChatScreen->funcState++;
         }
         break;
     case 10:
-        sub_80E87CC(1);
-        sub_80E8958(1);
+        SetWordSelectCursorVisibility(1);
+        SetScrollAndPageIndicatorMode(1);
         StartEasyChatFunction(HandleEasyChatInput_WordSelect);
         break;
     case 11:
@@ -1125,8 +1125,8 @@ void CloseWordSelect(void)
         }
         else
         {
-            sub_80E88F0();
-            sub_80E87CC(0);
+            HideScrollAndPageIndicators();
+            SetWordSelectCursorVisibility(0);
             gEasyChatScreen->funcState++;
         }
         break;
@@ -1134,11 +1134,11 @@ void CloseWordSelect(void)
         gEasyChatScreen->funcState++;
         break;
     case 2:
-        sub_80E9E98();
+        ResetLowerWindowAnimState();
         gEasyChatScreen->funcState++;
         break;
     case 3:
-        if (sub_80EA184() != 0)
+        if (RunWordSelectCloseAnimation() != 0)
             gEasyChatScreen->funcState++;
         break;
     case 4:
@@ -1155,26 +1155,26 @@ void ReturnToKeyboard(void)
     switch (gEasyChatScreen->funcState)
     {
     case 0:
-        sub_80E87CC(0);
-        sub_80E88F0();
+        SetWordSelectCursorVisibility(0);
+        HideScrollAndPageIndicators();
         gEasyChatScreen->funcState++;
         break;
     case 1:
         ClearWordSelectWindow();
-        sub_80E9E98();
+        ResetLowerWindowAnimState();
         gEasyChatScreen->funcState++;
         break;
     case 2:
-        if (sub_80EA0E4() != 0)
+        if (RunReturnToKeyboardAnimation() != 0)
         {
-            sub_80E8D8C(1);
-            sub_80E9A14();
+            SetModeWindowAnimForVisibility(1);
+            RestoreKeyboardScrollOffset();
             gEasyChatScreen->funcState++;
         }
         break;
     case 3:
         CreateRectangleCursorSprites();
-        sub_80E8958(0);
+        SetScrollAndPageIndicatorMode(0);
         gEasyChatScreen->funcState++;
         break;
     case 4:
@@ -1190,9 +1190,9 @@ void ScrollEasyChatList(void)
     {
     case 0:
         if (gEasyChatScreen->postScrollCallback == HandleEasyChatInput_Keyboard)
-            sub_80E9D7C();
+            PrintKeyboardRowsDuringScroll();
         else
-            sub_80E9D00();
+            PrintWordSelectRowsDuringScroll();
         InitLowerWindowScroll(gEasyChatScreen->scrollSpeedMagnitude);
         gEasyChatScreen->funcState++;
         break;
@@ -1201,7 +1201,7 @@ void ScrollEasyChatList(void)
         {
             if (gEasyChatScreen->postScrollCallback == HandleEasyChatInput_Keyboard)
             {
-                sub_80E9D7C();
+                PrintKeyboardRowsDuringScroll();
                 gEasyChatScreen->keyboardScrollOffset += gEasyChatScreen->scrollChange;
                 ReduceToValidKeyboardColumn();
                 gEasyChatScreen->keyboardCursorMoved = TRUE;
