@@ -124,7 +124,7 @@ static void CB2_ShowUsePokeblockMenuForResults(void);
 static void CB2_UsePokeblockMenu(void);
 static void VBlankCB_UsePokeblockMenu(void);
 static void LoadUsePokeblockMenu(void);
-static void sub_81365A0(void);
+static void LoadUsePokeblockMenuImmediately(void);
 static void ShowUsePokeblockMenu(void);
 static void UsePokeblockMenu(void);
 static void ShowUsePokeblockMenuForResults(void);
@@ -215,16 +215,16 @@ static void SetUsePokeblockCallback(void (*const func)(void))
 
 static void LoadUsePokeblockMenu(void)
 {
-    bool32 c1LinkRelatedActive;
+    bool32 isLinkActive;
     switch (sInfo->mainState)
     {
         case 0:
-            c1LinkRelatedActive = IsOverworldLinkActive();
-            gPokenavState->isLinkActive = c1LinkRelatedActive;
-            if ((bool8)c1LinkRelatedActive == FALSE)
+            isLinkActive = IsOverworldLinkActive();
+            gPokenavState->isLinkActive = isLinkActive;
+            if ((bool8)isLinkActive == FALSE)
             {
-                sInfo->unk55 = 0;
-                SetUsePokeblockCallback(sub_81365A0);
+                sInfo->isMenuLoaded = 0;
+                SetUsePokeblockCallback(LoadUsePokeblockMenuImmediately);
                 sInfo->mainState++;
             }
             break;
@@ -346,15 +346,15 @@ static void LoadUsePokeblockMenu(void)
             REG_DISPCNT = DISPCNT_OBJ_1D_MAP | DISPCNT_BG_ALL_ON | DISPCNT_OBJ_ON | DISPCNT_WIN0_ON | DISPCNT_WIN1_ON;
             // fallthrough
         case 22:
-            sInfo->unk55 = 1;
+            sInfo->isMenuLoaded = 1;
             SetUsePokeblockCallback(ShowUsePokeblockMenu);
             break;
     }
 }
 
-static void sub_81365A0(void)
+static void LoadUsePokeblockMenuImmediately(void)
 {
-    while (!sInfo->unk55)
+    while (!sInfo->isMenuLoaded)
     {
         LoadUsePokeblockMenu();
     }
