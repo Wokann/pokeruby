@@ -1,6 +1,7 @@
 #include "global.h"
 #include "contest.h"
 #include "text.h"
+#include "fonts.h"
 #include "battle.h"
 #include "io_reg.h"
 #include "main.h"
@@ -402,11 +403,6 @@ static const ExtCtrlCodeFunc sExtCtrlCodeFuncs[] =
     [EXT_CTRL_CODE_JPN]                      = ExtCtrlCode_Japanese,
     [EXT_CTRL_CODE_ENG]                      = ExtCtrlCode_Latin,
 };
-
-extern const u32 gFont3LatinGlyphs[];
-extern const u32 gFont4LatinGlyphs[];
-extern const u32 gFont3JapaneseGlyphs[];
-extern const u32 gFont4JapaneseGlyphs[];
 
 // Getting rid of the u8 recasting will make the ROM no longer match due to
 // a const being required to pass the elements directly to the rodata structs.
@@ -1840,7 +1836,7 @@ static u16 LoadFixedWidthFont_Font4Latin(struct Window *win, u16 startOffset)
     u8 *buffer = win->tileData + TILE_SIZE_4BPP * startOffset;
     for (i = 0; i < 256; i++)
     {
-        ApplyColors_ShadowedFont(&gFont4LatinGlyphs[8 * i], buffer, win->fgColor, win->shadowColor, win->bgColor);
+        ApplyColors_ShadowedFont(&gFont4LatinGlyphs[TILE_OFFSET_4BPP(i)], buffer, win->fgColor, win->shadowColor, win->bgColor);
         buffer += TILE_SIZE_4BPP;
     }
     return i;
@@ -1927,7 +1923,7 @@ static void MultistepLoadFont_LoadGlyph(struct Window *win, u16 startOffset, u8 
     case 5:
         buffer = win->tileData + TILE_SIZE_4BPP * (glyphId + startOffset);
         ApplyColors_ShadowedFont(
-            &gFont4LatinGlyphs[8 * glyphId],
+            &gFont4LatinGlyphs[TILE_OFFSET_4BPP(glyphId)],
             buffer,
             win->fgColor,
             win->shadowColor,
