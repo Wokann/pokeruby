@@ -138,22 +138,22 @@ void SetMauvilleOldMan(void)
 }
 
 #if DEBUG
-void debug_sub_810B32C(u8 a)
+void DebugSetMauvilleOldMan(u8 oldManId)
 {
     u8 i;
-    u8 savedArr[8];
+    u8 savedUnlockedTrendySayings[8];
 
-    switch (a)
+    switch (oldManId)
     {
     case MAUVILLE_MAN_BARD:
         SetupBard();
         break;
     case MAUVILLE_MAN_HIPSTER:
-        for (i = 0; i < ARRAY_COUNT(savedArr); i++)
-            savedArr[i] = gSaveBlock1.unlockedTrendySayings[i];
+        for (i = 0; i < ARRAY_COUNT(savedUnlockedTrendySayings); i++)
+            savedUnlockedTrendySayings[i] = gSaveBlock1.unlockedTrendySayings[i];
         SetupHipster();
-        for (i = 0; i < ARRAY_COUNT(savedArr); i++)
-            gSaveBlock1.unlockedTrendySayings[i] = savedArr[i];
+        for (i = 0; i < ARRAY_COUNT(savedUnlockedTrendySayings); i++)
+            gSaveBlock1.unlockedTrendySayings[i] = savedUnlockedTrendySayings[i];
         break;
     case MAUVILLE_MAN_TRADER:
         SetupTrader();
@@ -901,7 +901,7 @@ static void ScrambleStatList(u8 *arr, s32 count)
 }
 
 // What purpose does this struct even serve? Only the length field is used.
-static const struct {u32 numStories; struct MauvilleManStoryteller *unused1; u32 unused2;} sStorytellerStuff =
+static const struct {u32 numStories; struct MauvilleManStoryteller *unused1; u32 unused2;} sStorytellerStoryListInfo =
 {
     ARRAY_COUNT(sStorytellerStories),
     &gSaveBlock1.oldMan.storyteller,  // unused
@@ -910,7 +910,7 @@ static const struct {u32 numStories; struct MauvilleManStoryteller *unused1; u32
 
 static bool8 StorytellerInitializeRandomStat(void)
 {
-    u8 storyIds[sStorytellerStuff.numStories];
+    u8 storyIds[sStorytellerStoryListInfo.numStories];
     s32 i;
     s32 j;
 

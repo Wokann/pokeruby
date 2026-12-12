@@ -323,7 +323,7 @@ bool8 TayaDebugMenu_HandleOldManInput(void)
         default:
             if (input < 5)
             {
-                debug_sub_810B32C(input);
+                DebugSetMauvilleOldMan(input);
                 CloseMenu();
                 return TRUE;
             }
