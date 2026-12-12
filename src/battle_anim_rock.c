@@ -584,7 +584,7 @@ void AnimTask_Rollout(u8 taskId)
 {
     u16 var0, var1, var2, var3;
     u8 rolloutCounter;
-    int var5;
+    int adjustedTravelDuration;
     s16 pan1, pan2;
     struct Task *task;
 
@@ -609,11 +609,11 @@ void AnimTask_Rollout(u8 taskId)
     task->data[9] = 0;
     task->data[12] = 1;
 
-    var5 = task->data[8];
-    if (var5 < 0)
-        var5 += 7;
+    adjustedTravelDuration = task->data[8];
+    if (adjustedTravelDuration < 0)
+        adjustedTravelDuration += 7;
 
-    task->data[10] = (var5 >> 3) - 1;
+    task->data[10] = (adjustedTravelDuration >> 3) - 1;
 
     task->data[2] = var0 * 8;
     task->data[3] = var1 * 8;
