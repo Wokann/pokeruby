@@ -54,11 +54,11 @@ static EWRAM_DATA u8 sSlidingDoorNextFrameCounter = 0;
 static EWRAM_DATA u8 sSlidingDoorFrame = 0;
 EWRAM_DATA u8 gScrollableMultichoice_NumItems = 0;
 EWRAM_DATA u8 gScrollableMultichoice_ItemIndex = 0;
-EWRAM_DATA u8 gUnknown_0203925C = 0;
+EWRAM_DATA u8 gScrollableMultichoice_ScrollArrowFlags = 0;
 
 static void RecordCyclingRoadResults(u32 numFrames, u8 numBikeCollisions);
 
-static struct ElevatorMenu gUnknown_03000760[20];
+static struct ElevatorMenu sElevatorMenuItems[20];
 
 void Special_ShowDiploma(void)
 {
@@ -975,19 +975,19 @@ void EndLotteryCornerComputerEffect(void)
 #undef tTimer
 #undef tIsScreenOn
 
-static void sub_810E874(void);
+static void ShowElevatorMenu(void);
 void ShowDeptStoreElevatorFloorSelect(void);
-void sub_810E984(u8);
-bool8 sub_810EAC8(u8, u8);
-void sub_810EB90(u8, u8);
+void Task_HandleElevatorMenuInput(u8);
+bool8 ScrollElevatorMenu(u8, u8);
+void UpdateElevatorMenuScrollIndicators(u8, u8);
 void MoveElevator(void);
 void Task_MoveElevator(u8);
-void sub_810EC9C(u8);
-void sub_810ECB0(void);
-void sub_810ECD4(void);
+void FinishScrollableMultichoiceTask(u8);
+void CreateElevatorMenuTopArrow(void);
+void CreateElevatorMenuBottomArrow(void);
 void MoveElevatorWindowLights(void);
 void Task_MoveElevatorWindowLights(u8);
-void sub_810ED60(struct Task *);
+void UpdateElevatorWindowLights(struct Task *);
 void ScrollableMultichoice_RemoveScrollArrows(void);
 
 const u8 *const gDeptStoreFloorNames[] = {
@@ -1039,20 +1039,20 @@ void SetDeptStoreFloor(void)
     VarSet(VAR_DEPT_STORE_FLOOR, deptStoreFloor);
 }
 
-void ScriptAddElevatorMenuItem(u8 a0, u8 a1, u8 a2, u8 a3)
+void ScriptAddElevatorMenuItem(u8 floorTextId, u8 mapGroup, u8 mapNum, u8 unused)
 {
     u8 i;
     if (gSpecialVar_0x8004 == 0)
     {
-        for (i = 0; i < (int)ARRAY_COUNT(gUnknown_03000760); i++)
+        for (i = 0; i < (int)ARRAY_COUNT(sElevatorMenuItems); i++)
         {
-            gUnknown_03000760[i].var0 = (int)ARRAY_COUNT(gDeptStoreFloorNames);
+            sElevatorMenuItems[i].floorTextId = (int)ARRAY_COUNT(gDeptStoreFloorNames);
         }
     }
-    gUnknown_03000760[gSpecialVar_0x8004].var0 = a0;
-    gUnknown_03000760[gSpecialVar_0x8004].var1 = a1;
-    gUnknown_03000760[gSpecialVar_0x8004].var2 = a2;
-    gUnknown_03000760[gSpecialVar_0x8004].var3 = a3;
+    sElevatorMenuItems[gSpecialVar_0x8004].floorTextId = floorTextId;
+    sElevatorMenuItems[gSpecialVar_0x8004].mapGroup = mapGroup;
+    sElevatorMenuItems[gSpecialVar_0x8004].mapNum = mapNum;
+    sElevatorMenuItems[gSpecialVar_0x8004].unused = unused;
     gSpecialVar_0x8004++;
 }
 
@@ -1062,15 +1062,15 @@ void ScriptShowElevatorMenu(void)
     gScrollableMultichoice_NumItems = 0;
     gScrollableMultichoice_ItemIndex = 0;
     ScriptAddElevatorMenuItem((int)ARRAY_COUNT(gDeptStoreFloorNames), 0, 0, 0);
-    while (gUnknown_03000760[i].var0 != (int)ARRAY_COUNT(gDeptStoreFloorNames))
+    while (sElevatorMenuItems[i].floorTextId != (int)ARRAY_COUNT(gDeptStoreFloorNames))
     {
         gScrollableMultichoice_NumItems++;
         i++;
     }
-    sub_810E874();
+    ShowElevatorMenu();
 }
 
-static void sub_810E874(void)
+static void ShowElevatorMenu(void)
 {
     u8 i;
     LockPlayerFieldControls();
@@ -1078,22 +1078,22 @@ static void sub_810E874(void)
     {
         Menu_DrawStdWindowFrame(0, 0, 8, 11);
         InitMenu(0, 1, 1, 5, 0, 7);
-        gUnknown_0203925C = 0;
+        gScrollableMultichoice_ScrollArrowFlags = 0;
         ResetScrollIndicatorState();
         LoadScrollIndicatorPalette();
-        sub_810ECD4();
+        CreateElevatorMenuBottomArrow();
     }
     else
     {
         Menu_DrawStdWindowFrame(0, 0, 8, 2 * gScrollableMultichoice_NumItems + 1);
         InitMenu(0, 1, 1, gScrollableMultichoice_NumItems, 0, 7);
     }
-    for (i = 0; i < 5 && gUnknown_03000760[i].var0 != (int)ARRAY_COUNT(gDeptStoreFloorNames); i ++)
+    for (i = 0; i < 5 && sElevatorMenuItems[i].floorTextId != (int)ARRAY_COUNT(gDeptStoreFloorNames); i ++)
     {
-        Menu_PrintText(gDeptStoreFloorNames[gUnknown_03000760[i].var0], 1, 2 * i + 1);
+        Menu_PrintText(gDeptStoreFloorNames[sElevatorMenuItems[i].floorTextId], 1, 2 * i + 1);
     }
     ShowDeptStoreElevatorFloorSelect();
-    CreateTask(sub_810E984, 8);
+    CreateTask(Task_HandleElevatorMenuInput, 8);
 }
 
 void ShowDeptStoreElevatorFloorSelect(void)
@@ -1103,7 +1103,7 @@ void ShowDeptStoreElevatorFloorSelect(void)
     MenuPrint_Centered(gDeptStoreFloorNames[gSpecialVar_0x8005], 21, 3, 64);
 }
 
-void sub_810E984(u8 taskId)
+void Task_HandleElevatorMenuInput(u8 taskId)
 {
     u8 curMenuPos;
     if (gMain.newKeys == DPAD_UP && gScrollableMultichoice_ItemIndex != 0)
@@ -1111,24 +1111,24 @@ void sub_810E984(u8 taskId)
         gScrollableMultichoice_ItemIndex--;
         curMenuPos = Menu_GetCursorPos();
         Menu_MoveCursorNoWrapAround(-1);
-        sub_810EAC8(curMenuPos, DPAD_UP);
+        ScrollElevatorMenu(curMenuPos, DPAD_UP);
     }
     if (gMain.newKeys == DPAD_DOWN && gScrollableMultichoice_ItemIndex != gScrollableMultichoice_NumItems - 1)
     {
         gScrollableMultichoice_ItemIndex++;
         curMenuPos = Menu_GetCursorPos();
         Menu_MoveCursorNoWrapAround(+1);
-        sub_810EAC8(curMenuPos, DPAD_DOWN);
+        ScrollElevatorMenu(curMenuPos, DPAD_DOWN);
     }
     if (JOY_NEW(A_BUTTON))
     {
-        SetDynamicWarpWithCoords(0, gUnknown_03000760[gScrollableMultichoice_ItemIndex].var1, gUnknown_03000760[gScrollableMultichoice_ItemIndex].var2, -1, 2, 1);
+        SetDynamicWarpWithCoords(0, sElevatorMenuItems[gScrollableMultichoice_ItemIndex].mapGroup, sElevatorMenuItems[gScrollableMultichoice_ItemIndex].mapNum, -1, 2, 1);
         if (gSpecialVar_0x8005 == gScrollableMultichoice_ItemIndex)
         {
             gSpecialVar_Result = 0;
             PlaySE(SE_SELECT);
             Menu_EraseWindowRect(0, 0, 29, 12);
-            sub_810EC9C(taskId);
+            FinishScrollableMultichoiceTask(taskId);
         }
         else
         {
@@ -1147,14 +1147,14 @@ void sub_810E984(u8 taskId)
         PlaySE(SE_SELECT);
         ScrollableMultichoice_RemoveScrollArrows();
         Menu_EraseWindowRect(0, 0, 29, 12);
-        sub_810EC9C(taskId);
+        FinishScrollableMultichoiceTask(taskId);
     }
 }
 
 /* Removing the NONMATCHING block will swap the roles of r4 and r5 throughout.
 Could possibly be fixed by writing code which increases the amount of references to newPos,
 or decreasing the amount of references to i.*/
-bool8 sub_810EAC8(u8 prevMenuPos, u8 dpadInput)
+bool8 ScrollElevatorMenu(u8 prevMenuPos, u8 dpadInput)
 {
     u8 i;
     bool8 flag = FALSE;
@@ -1181,11 +1181,11 @@ bool8 sub_810EAC8(u8 prevMenuPos, u8 dpadInput)
     }
     if (flag)
     {
-        sub_810EB90(newPos, 5);
+        UpdateElevatorMenuScrollIndicators(newPos, 5);
         Menu_BlankWindowRect(2, 1, 7, 10);
-        for (i=0; i<5 && gUnknown_03000760[newPos].var0 != (int)ARRAY_COUNT(gDeptStoreFloorNames); newPos++, i++)
+        for (i=0; i<5 && sElevatorMenuItems[newPos].floorTextId != (int)ARRAY_COUNT(gDeptStoreFloorNames); newPos++, i++)
         {
-            Menu_PrintText(gDeptStoreFloorNames[gUnknown_03000760[newPos].var0], 1, i * 2 + 1);
+            Menu_PrintText(gDeptStoreFloorNames[sElevatorMenuItems[newPos].floorTextId], 1, i * 2 + 1);
 #ifndef NONMATCHING
             asm(""::"r"(newPos));
             asm(""::"r"(newPos));
@@ -1196,24 +1196,24 @@ bool8 sub_810EAC8(u8 prevMenuPos, u8 dpadInput)
     return flag;
 }
 
-void sub_810EB90(u8 newPos, u8 maxItems)
+void UpdateElevatorMenuScrollIndicators(u8 newPos, u8 maxItems)
 {
     if (newPos == 0)
     {
-        gUnknown_0203925C ^= 0x02;
+        gScrollableMultichoice_ScrollArrowFlags ^= 0x02;
         DestroyScrollIndicatorArrow(SCROLL_ARROW_UP);
     }
     else
     {
-        sub_810ECB0();
+        CreateElevatorMenuTopArrow();
     }
     if (newPos + maxItems < gScrollableMultichoice_NumItems)
     {
-        sub_810ECD4();
+        CreateElevatorMenuBottomArrow();
     }
     else if (newPos + maxItems == gScrollableMultichoice_NumItems)
     {
-        gUnknown_0203925C ^= 0x01;
+        gScrollableMultichoice_ScrollArrowFlags ^= 0x01;
         DestroyScrollIndicatorArrow(SCROLL_ARROW_DOWN);
     }
 }
@@ -1252,7 +1252,7 @@ void Task_MoveElevator(u8 taskId)
             if (task->tMoveCounter == 23)
             {
                 PlaySE(SE_DING_DONG);
-                sub_810EC9C(taskId);
+                FinishScrollableMultichoiceTask(taskId);
                 InstallCameraPanAheadCallback();
             }
         }
@@ -1263,26 +1263,26 @@ void Task_MoveElevator(u8 taskId)
 #undef tMoveCounter
 #undef tVerticalPan
 
-void sub_810EC9C(u8 taskId)
+void FinishScrollableMultichoiceTask(u8 taskId)
 {
     DestroyTask(taskId);
     ScriptContext_Enable();
 }
 
-void sub_810ECB0(void)
+void CreateElevatorMenuTopArrow(void)
 {
-    if (gUnknown_0203925C >> 1 != 1)
+    if (gScrollableMultichoice_ScrollArrowFlags >> 1 != 1)
     {
-        gUnknown_0203925C |= 0x2;
+        gScrollableMultichoice_ScrollArrowFlags |= 0x2;
         CreateScrollIndicatorArrow(SCROLL_ARROW_UP, 0x24, 0x08);
     }
 }
 
-void sub_810ECD4(void)
+void CreateElevatorMenuBottomArrow(void)
 {
-    if ((gUnknown_0203925C & 1) == 0)
+    if ((gScrollableMultichoice_ScrollArrowFlags & 1) == 0)
     {
-        gUnknown_0203925C |= 0x1;
+        gScrollableMultichoice_ScrollArrowFlags |= 0x1;
         CreateScrollIndicatorArrow(SCROLL_ARROW_DOWN, 0x24, 0x48);
     }
 }
@@ -1306,10 +1306,10 @@ void MoveElevatorWindowLights(void)
 
 void Task_MoveElevatorWindowLights(u8 taskId)
 {
-    sub_810ED60(&gTasks[taskId]);
+    UpdateElevatorWindowLights(&gTasks[taskId]);
 }
 
-void sub_810ED60(struct Task *task)
+void UpdateElevatorWindowLights(struct Task *task)
 {
     if (task->tTimer == 8)
     {
@@ -1360,11 +1360,11 @@ void sub_810ED60(struct Task *task)
 
 void ScrollableMultichoice_RemoveScrollArrows(void)
 {
-    if ((gUnknown_0203925C & 1) != 0)
+    if ((gScrollableMultichoice_ScrollArrowFlags & 1) != 0)
     {
         DestroyScrollIndicatorArrow(SCROLL_ARROW_DOWN);
     }
-    if ((gUnknown_0203925C >> 1) == 1)
+    if ((gScrollableMultichoice_ScrollArrowFlags >> 1) == 1)
     {
         DestroyScrollIndicatorArrow(SCROLL_ARROW_UP);
     }
@@ -1464,9 +1464,9 @@ const u8 *const gGlassWorkshopMenuOptions[] = {
     gText_Cancel2
 };
 
-void sub_810F118(u8);
-bool8 sub_810F1F4(u8, u8);
-void sub_810F2B4(void);
+void Task_HandleGlassWorkshopMenuInput(u8);
+bool8 ScrollGlassWorkshopMenu(u8, u8);
+void CreateGlassWorkshopBottomArrow(void);
 void GlassWorkshopUpdateScrollIndicators(u8, u8);
 
 void ShowGlassWorkshopMenu(void)
@@ -1475,20 +1475,20 @@ void ShowGlassWorkshopMenu(void)
     LockPlayerFieldControls();
     Menu_DrawStdWindowFrame(0, 0, 10, 11);
     InitMenu(0, 1, 1, 5, 0, 9);
-    gUnknown_0203925C = 0;
+    gScrollableMultichoice_ScrollArrowFlags = 0;
     ResetScrollIndicatorState();
     LoadScrollIndicatorPalette();
-    sub_810F2B4();
+    CreateGlassWorkshopBottomArrow();
     for (i=0; i<5; i++)
     {
         Menu_PrintText(gGlassWorkshopMenuOptions[i], 1, 2 * i + 1);
     }
     gScrollableMultichoice_ItemIndex = 0;
     gScrollableMultichoice_NumItems = ARRAY_COUNT(gGlassWorkshopMenuOptions);
-    CreateTask(sub_810F118, 8);
+    CreateTask(Task_HandleGlassWorkshopMenuInput, 8);
 }
 
-void sub_810F118(u8 taskId)
+void Task_HandleGlassWorkshopMenuInput(u8 taskId)
 {
     u8 prevCursorPos;
     if (gMain.newKeys == DPAD_UP && gScrollableMultichoice_ItemIndex != 0)
@@ -1496,14 +1496,14 @@ void sub_810F118(u8 taskId)
         gScrollableMultichoice_ItemIndex--;
         prevCursorPos = Menu_GetCursorPos();
         Menu_MoveCursorNoWrapAround(-1);
-        sub_810F1F4(prevCursorPos, DPAD_UP);
+        ScrollGlassWorkshopMenu(prevCursorPos, DPAD_UP);
     }
     if (gMain.newKeys == DPAD_DOWN && gScrollableMultichoice_ItemIndex != gScrollableMultichoice_NumItems - 1)
     {
         gScrollableMultichoice_ItemIndex++;
         prevCursorPos = Menu_GetCursorPos();
         Menu_MoveCursorNoWrapAround(1);
-        sub_810F1F4(prevCursorPos, DPAD_DOWN);
+        ScrollGlassWorkshopMenu(prevCursorPos, DPAD_DOWN);
     }
     if (JOY_NEW(A_BUTTON))
     {
@@ -1512,7 +1512,7 @@ void sub_810F118(u8 taskId)
         PlaySE(SE_SELECT);
         ScrollableMultichoice_RemoveScrollArrows();
         Menu_EraseWindowRect(0, 0, 29, 12);
-        sub_810EC9C(taskId);
+        FinishScrollableMultichoiceTask(taskId);
     }
     if (JOY_NEW(B_BUTTON))
     {
@@ -1521,14 +1521,14 @@ void sub_810F118(u8 taskId)
         PlaySE(SE_SELECT);
         ScrollableMultichoice_RemoveScrollArrows();
         Menu_EraseWindowRect(0, 0, 29, 12);
-        sub_810EC9C(taskId);
+        FinishScrollableMultichoiceTask(taskId);
     }
 }
 
 /* Removing the NONMATCHING block will swap the roles of r4 and r5 throughout.
 Could possibly be fixed by writing code which increases the amount of references to newPos,
 or decreasing the amount of references to i.*/
-bool8 sub_810F1F4(u8 prevCursorPos, u8 dpadInput)
+bool8 ScrollGlassWorkshopMenu(u8 prevCursorPos, u8 dpadInput)
 {
     u8 i;
     u8 flag = FALSE;
@@ -1570,20 +1570,20 @@ bool8 sub_810F1F4(u8 prevCursorPos, u8 dpadInput)
     return flag;
 }
 
-void sub_810F290(void)
+void CreateGlassWorkshopTopArrow(void)
 {
-    if (gUnknown_0203925C >> 1 != 1)
+    if (gScrollableMultichoice_ScrollArrowFlags >> 1 != 1)
     {
-        gUnknown_0203925C |= 0x02;
+        gScrollableMultichoice_ScrollArrowFlags |= 0x02;
         CreateScrollIndicatorArrow(SCROLL_ARROW_UP, 0x2c, 0x08);
     }
 }
 
-void sub_810F2B4(void)
+void CreateGlassWorkshopBottomArrow(void)
 {
-    if (!(gUnknown_0203925C & 0x01))
+    if (!(gScrollableMultichoice_ScrollArrowFlags & 0x01))
     {
-        gUnknown_0203925C |= 0x01;
+        gScrollableMultichoice_ScrollArrowFlags |= 0x01;
         CreateScrollIndicatorArrow(SCROLL_ARROW_DOWN, 0x2c, 0x58);
     }
 }
@@ -1592,20 +1592,20 @@ void GlassWorkshopUpdateScrollIndicators(u8 newPos, u8 maxItems)
 {
     if (newPos == 0)
     {
-        gUnknown_0203925C ^= 0x02;
+        gScrollableMultichoice_ScrollArrowFlags ^= 0x02;
         DestroyScrollIndicatorArrow(SCROLL_ARROW_UP);
     }
     else
     {
-        sub_810F290();
+        CreateGlassWorkshopTopArrow();
     }
     if (newPos + maxItems < gScrollableMultichoice_NumItems)
     {
-        sub_810F2B4();
+        CreateGlassWorkshopBottomArrow();
     }
     else if (newPos + maxItems == gScrollableMultichoice_NumItems)
     {
-        gUnknown_0203925C ^= 0x01;
+        gScrollableMultichoice_ScrollArrowFlags ^= 0x01;
         DestroyScrollIndicatorArrow(SCROLL_ARROW_DOWN);
     }
 }

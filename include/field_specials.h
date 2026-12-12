@@ -5,15 +5,15 @@ extern bool8 gBikeCyclingChallenge;
 extern u8 gBikeCollisions;
 
 struct ElevatorMenu {
-    u8 var0;
-    s8 var1;
-    s8 var2;
-    u8 var3;
+    u8 floorTextId;
+    s8 mapGroup;
+    s8 mapNum;
+    u8 unused;
 };
 
 extern u8 gScrollableMultichoice_NumItems;
 extern u8 gScrollableMultichoice_ItemIndex;
-extern u8 gUnknown_0203925C;
+extern u8 gScrollableMultichoice_ScrollArrowFlags;
 
 extern const u8 gFanClubMemberIds_Gain[];
 extern const u8 gFanClubMemberIds_Lose[];
