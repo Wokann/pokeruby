@@ -32,10 +32,10 @@ static const u8 sDefaultTraderDecorations[NUM_TRADER_ITEMS] =
     DECOR_PRETTY_FLOWERS,
 };
 
-void sub_810993C(void)
+void CompactTraderDecorations(void)
 {
     u8 i, j;
-    u8 buffer[12];
+    u8 playerNameBuffer[12];
     struct MauvilleOldManTrader *trader = &gSaveBlock1.oldMan.trader;
 
     for (i = 0; i < NUM_TRADER_ITEMS - 1; i++)
@@ -44,12 +44,12 @@ void sub_810993C(void)
         {
             if (trader->decorations[i] == DECOR_NONE)
             {
-                u8 temp = trader->decorations[i];
+                u8 emptySlotDecorationId = trader->decorations[i];
                 trader->decorations[i] = trader->decorations[j];
-                trader->decorations[j] = temp;
-                StringCopy(buffer, trader->playerNames[i]);
+                trader->decorations[j] = emptySlotDecorationId;
+                StringCopy(playerNameBuffer, trader->playerNames[i]);
                 StringCopy(trader->playerNames[i], trader->playerNames[j]);
-                StringCopy(trader->playerNames[j], buffer);
+                StringCopy(trader->playerNames[j], playerNameBuffer);
             }
         }
     }
@@ -69,7 +69,7 @@ void TraderSetup(void)
         trader->decorations[i] = sDefaultTraderDecorations[i];
     }
 
-    sub_810993C();
+    CompactTraderDecorations();
 }
 
 void Trader_ResetFlag(void)
@@ -78,9 +78,9 @@ void Trader_ResetFlag(void)
     trader->alreadyTraded = FALSE;
 }
 
-void sub_8109A30(u8 value)
+void SetRecycledDecoration(u8 decorationId)
 {
-    VarSet(VAR_RECYCLE_GOODS, value);
+    VarSet(VAR_RECYCLE_GOODS, decorationId);
 }
 
 void CreateAvailableDecorationsMenu(u8 taskId)
@@ -250,7 +250,7 @@ void TraderDoDecorationTrade(void)
     DecorationAdd(gSpecialVar_0x8004);
     StringCopy(trader->playerNames[gSpecialVar_0x8005], gSaveBlock2.playerName);
     trader->decorations[gSpecialVar_0x8005] = gSpecialVar_0x8006;
-    sub_810993C();
+    CompactTraderDecorations();
     trader->alreadyTraded = TRUE;
 }
 
