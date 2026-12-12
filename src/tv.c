@@ -1725,7 +1725,7 @@ static void InterviewBefore_BravoTrainerBTProfile(void)
 }
 
 #if ENGLISH
-u8 NicknameDiffersFromSpeciesName(u8 monIdx)
+static bool8 IsPartyMonNicknamedForInterview(u8 monIdx)
 {
     u32 species;
 
@@ -1737,7 +1737,7 @@ u8 NicknameDiffersFromSpeciesName(u8 monIdx)
     return TRUE;
 }
 #elif GERMAN
-u8 NicknameDiffersFromSpeciesName(u8 monIdx)
+static bool8 IsPartyMonNicknamedForInterview(u8 monIdx)
 {
     u8 langData[4];
     u32 species;
@@ -1758,9 +1758,9 @@ u8 NicknameDiffersFromSpeciesName(u8 monIdx)
 }
 #endif
 
-u8 LeadMonNicknamed(void)
+bool8 IsLeadMonNicknamedForInterview(void)
 {
-    return NicknameDiffersFromSpeciesName(GetLeadMonIndex());
+    return IsPartyMonNicknamedForInterview(GetLeadMonIndex());
 }
 
 static void DeleteTVShowInArrayByIdx(TVShow shows[], u8 showidx)
