@@ -390,7 +390,8 @@ const u8 gContestantTrainerNameTextCoords[CONTESTANT_COUNT][2] = {
     {25, 15},
 };
 
-const u8 gUnknown_083CA318[][2] = {
+// Only the first four pairs are used to print and clear move names.
+const u8 gUnusedContestantMoveTextCoords[][2] = {
     {  20,   2 },
     {  20,   7 },
     {  20,  12 },
@@ -3568,8 +3569,8 @@ void PrintUnusedContestantMoveText(u8 contestant, u8 useFixedColor)
         &gSharedTextWindow,
         gDisplayedStringBattle,
         696 + contestant * 20,
-        gUnknown_083CA318[contestant][0],
-        gUnknown_083CA318[contestant][1]);
+        gUnusedContestantMoveTextCoords[contestant][0],
+        gUnusedContestantMoveTextCoords[contestant][1]);
 }
 
 UNUSED
@@ -3587,10 +3588,10 @@ void ClearUnusedContestantMoveText(u8 contestant)
     Text_FillWindowRectDefPalette(
         &gSharedTextWindow,
         0,
-        gUnknown_083CA318[contestant][0],
-        gUnknown_083CA318[contestant][1],
-        gUnknown_083CA318[contestant][0] + 7,
-        gUnknown_083CA318[contestant][1] + 1);
+        gUnusedContestantMoveTextCoords[contestant][0],
+        gUnusedContestantMoveTextCoords[contestant][1],
+        gUnusedContestantMoveTextCoords[contestant][0] + 7,
+        gUnusedContestantMoveTextCoords[contestant][1] + 1);
 }
 
 UNUSED
