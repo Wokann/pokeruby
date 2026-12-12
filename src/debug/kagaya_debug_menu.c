@@ -122,7 +122,7 @@ u8 KagayaDebugMenu_PlaySlotMachineAfterFade(void)
 {
     if (!UpdatePaletteFade())
     {
-        debug_sub_811609C(Random() % NUM_SLOT_MACHINE_IDS, CB2_ReturnToFieldWithOpenMenu);
+        Debug_PlaySlotMachine(Random() % NUM_SLOT_MACHINE_IDS, CB2_ReturnToFieldWithOpenMenu);
         CloseMenu();
         LockPlayerFieldControls();
         return TRUE;
