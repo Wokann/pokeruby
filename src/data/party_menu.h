@@ -143,18 +143,12 @@ static const struct PartyMenuWindowCoords sPartyMenuDescriptorStatusWindowCoords
     {{2, 2, 10,  7}, { 2, 9, 10, 14}, {16, 1, 29,  3}, {16, 5, 29, 7}, {16,  9, 29, 11}, {16, 13, 29, 15}},
 };
 
-// This is actually a 2x6x2 array, but the code reads it as a flat array.
-static const u8 gUnknown_083769A8[] = {
-    0, 3,   11, 1,   11, 4,    11, 7,    11, 10,    11, 13,
-    0, 1,    0, 8,   11, 1,    11, 5,    11,  9,    11, 13, // Double battle
-};
-
-// This is actually a 2x6x2 array, but the code reads it as a flat array.
-//FIXME: DrawLinkMultiBattlePartyMonBackgrounds() accesses this data via gUnknown_083769A8 (directly above this). This means these
-// two arrays might be a struct, rather than separate arrays.
-static const u8 gUnknown_083769C0[] = {
-    0, 1,    0, 8,   11, 2,    11, 5,    11, 9,    11, 12,
-    0, 1,    0, 8,   11, 2,    11, 5,    11, 9,    11, 12, // Double battle
+// Six pairs of background tile coordinates per party layout.
+static const u8 sPartyMenuMonBackgroundCoords[PARTY_LAYOUT_COUNT * PARTY_SIZE * 2] = {
+    [PARTY_LAYOUT_SINGLE * PARTY_SIZE * 2]         = 0, 3,   11, 1,   11, 4,    11, 7,    11, 10,    11, 13,
+    [PARTY_LAYOUT_DOUBLE * PARTY_SIZE * 2]         = 0, 1,    0, 8,   11, 1,    11, 5,    11,  9,    11, 13,
+    [PARTY_LAYOUT_MULTI * PARTY_SIZE * 2]          = 0, 1,    0, 8,   11, 2,    11, 5,    11, 9,    11, 12,
+    [PARTY_LAYOUT_MULTI_SHOWCASE * PARTY_SIZE * 2] = 0, 1,    0, 8,   11, 2,    11, 5,    11, 9,    11, 12,
 };
 
 static const u8 sSlotTilemap_Main[] = {
@@ -232,7 +226,7 @@ static const u16 PartyMonOAMSettings_RightColumn[] = {
 };
 
 // Controls where and how the mons' text appears in the party menu screen (nickname, HP, and level).
-static struct PartyMonTextSettingsStruct const PartyMonTextSettings[PARTY_LAYOUT_COUNT][PARTY_SIZE] =
+static struct PartyMonTextSettingsStruct const sPartyMonTextSettings[PARTY_LAYOUT_COUNT][PARTY_SIZE] =
 {
     [PARTY_LAYOUT_SINGLE] = {
         { 1,  4, PartyMonOAMSettings_LeftColumn},

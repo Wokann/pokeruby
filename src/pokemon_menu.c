@@ -53,10 +53,7 @@ struct PokeMenuFieldMoveFunc
     u8 msgId;
 };
 
-extern u8 gUnknown_0202E8F4;
-extern bool8 gPartyMenuMessage_IsPrinting;
 extern u8 gPokemonItemUseType;
-extern u16 gPartyMenuItemId;
 extern TaskFunc gSavedTaskFuncForLinkRecvQueueSpace;
 
 static void CB2_ReturnToPartyMenuFromWritingMail(void);
@@ -460,7 +457,7 @@ static void Task_UpdateHeldItemSprite(u8 taskId)
 
 static void Task_HandleGiveHeldItemResult(u8 taskId)
 {
-    if (ItemIsMail(gSpecialVar_ItemId) && gUnknown_0202E8F4 != 0)
+    if (ItemIsMail(gSpecialVar_ItemId) && gPartyMenuActionResult != PARTY_MENU_RESULT_NONE)
     {
         BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
         gTasks[taskId].func = Task_WriteMailToGiveMonAfterFade;
@@ -1117,7 +1114,7 @@ static void Task_FadeOutToMailbox(u8 taskId)
 
 static void Task_HandleBagGiveItemResult(u8 taskId)
 {
-    if (gUnknown_0202E8F4 == 2)
+    if (gPartyMenuActionResult == PARTY_MENU_RESULT_WRITE_MAIL)
     {
         BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
         gTasks[taskId].func = Task_WriteMailToGiveMonFromBag;

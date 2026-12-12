@@ -44,6 +44,14 @@ enum
     PARTY_ACTION_GIVE_ITEM,
 };
 
+// Results shared by the field and battle party menus.
+enum
+{
+    PARTY_MENU_RESULT_NONE,
+    PARTY_MENU_RESULT_SUCCESS,
+    PARTY_MENU_RESULT_WRITE_MAIL,
+};
+
 // Ruby/Sapphire party message IDs differ from Emerald's table positions.
 #define PARTY_MSG_CHOOSE_MON              0
 #define PARTY_MSG_MOVE_TO_WHERE           1
