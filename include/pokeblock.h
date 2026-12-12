@@ -54,7 +54,7 @@ u8 CreatePokeblockCaseSprite(s16 x, s16 y, u8 subpriority);
 u8 GetHighestPokeblocksFlavorLevel(const struct Pokeblock *pokeblock);
 s16 GetPokeblockData(const struct Pokeblock *pokeblock, u8 field);
 u8 GetPokeblocksFeel(const struct Pokeblock *pokeblock);
-void sub_810BA7C(u8 caseId);
+void SetPokeblockCaseContext(u8 caseId);
 void OpenPokeblockCaseInBattle(void);
 void OpenPokeblockCaseOnFeeder(void);
 void ClearPokeblocks(void);
