@@ -26,9 +26,9 @@
 	.section .rodata
 
 .ifdef ENGLISH
-    .set unkConstant, 2
+    .set LANGUAGE_MASK, 2
 .else @ GERMAN
-    .set unkConstant, 4
+    .set LANGUAGE_MASK, 4
 .endif @ GERMAN
 
 .ifdef SAPPHIRE
@@ -38,223 +38,223 @@
 .endif @ RUBY
 
 gDebugMysteryEventEonTicketScript::
-	me_checkcompat gDebugMysteryEventEonTicketScript, unkConstant, unkConstant, 0x4, VERSION_MASK
-	me_crc 0x0, _0845DAFF, _0845DAFFEnd
-_0845DAFF:
-	me_initramscript MAP_PETALBURG_CITY_GYM, LOCALID_PETALBURG_GYM_NORMAN, _845DB56, _845DB56End
+	me_checkcompat gDebugMysteryEventEonTicketScript, LANGUAGE_MASK, LANGUAGE_MASK, 0x4, VERSION_MASK
+	me_crc 0x0, sDebugMysteryEventEonTicketPayload, sDebugMysteryEventEonTicketPayloadEnd
+sDebugMysteryEventEonTicketPayload:
+	me_initramscript MAP_PETALBURG_CITY_GYM, LOCALID_PETALBURG_GYM_NORMAN, sDebugMysteryEventEonTicketRamScript, sDebugMysteryEventEonTicketRamScriptEnd
 	me_setrecordmixinggift 0x1, 0x5, ITEM_EON_TICKET
-	me_runscript _0845DD0D
+	me_runscript sDebugMysteryEventEonTicketResultScript
 	me_end
 
 .ifdef ENGLISH
-_0845DB16:
+sText_DebugMysteryEventEonTicketCollect:
 	.string "Go see your father at the GYM in\n"
 	.string "PETALBURG.$"
 .else @ GERMAN
-_0845DB16:
+sText_DebugMysteryEventEonTicketCollect:
 	.string "Lauf und besuche deinen Vater in der\n"
 	.string "ARENA von BLÜTENBURG CITY.$"
 .endif @ GERMAN
-_845DB56:
-	setvaddress _845DB56
+sDebugMysteryEventEonTicketRamScript:
+	setvaddress sDebugMysteryEventEonTicketRamScript
 	checkitem ITEM_EON_TICKET, 0x1
 	compare VAR_RESULT, TRUE
-	vgoto_if EQUAL, _0845DBB4
+	vgoto_if EQUAL, sDebugMysteryEventEonTicketRamScriptFinish
 	checkpcitem ITEM_EON_TICKET, 0x1
 	compare VAR_RESULT, TRUE
-	vgoto_if EQUAL, _0845DBB4
+	vgoto_if EQUAL, sDebugMysteryEventEonTicketRamScriptFinish
 	checkflag FLAG_ENCOUNTERED_LATIAS_OR_LATIOS
-	vgoto_if EQUAL, _0845DBB4
+	vgoto_if EQUAL, sDebugMysteryEventEonTicketRamScriptFinish
 	lock
 	faceplayer
-	vmessage _0845DBBE
+	vmessage sText_DebugMysteryEventEonTicketLetter
 	waitmessage
 	waitbuttonpress
 	checkitemspace ITEM_EON_TICKET, 0x1
 	compare VAR_RESULT, FALSE
-	vgoto_if EQUAL, _0845DBB5
+	vgoto_if EQUAL, sDebugMysteryEventEonTicketNoKeyItemSpace
 	setorcopyvar VAR_0x8000, ITEM_EON_TICKET
 	setorcopyvar VAR_0x8001, 0x1
 	callstd STD_OBTAIN_ITEM
 	setflag FLAG_ENABLE_SHIP_SOUTHERN_ISLAND
-	vmessage _0845DC00
+	vmessage sText_DebugMysteryEventEonTicketReceived
 	waitmessage
 	waitbuttonpress
 	release
-_0845DBB4:
+sDebugMysteryEventEonTicketRamScriptFinish:
 	endram
-_0845DBB5:
-	vmessage _0845DC94
+sDebugMysteryEventEonTicketNoKeyItemSpace:
+	vmessage sText_DebugMysteryEventEonTicketKeyItemsFull
 	waitmessage
 	waitbuttonpress
 	release
 	end
 
 .ifdef ENGLISH
-_0845DBBE:
+sText_DebugMysteryEventEonTicketLetter:
 	.string "DAD: {PLAYER}! Good to see you!\n"
 	.string "There's a letter here for you, {PLAYER}.$"
-_0845DC00:
+sText_DebugMysteryEventEonTicketReceived:
 	.string "DAD: It appears to be a ferry TICKET,\n"
 	.string "but I've never seen one like it before.\p"
 	.string "You should visit LILYCOVE and ask\n"
 	.string "about it there.$"
 
-_0845DC94:
+sText_DebugMysteryEventEonTicketKeyItemsFull:
 	.string "DAD: {PLAYER}, the KEY ITEMS POCKET in\n"
 	.string "your BAG is full.\p"
 	.string "Move some key items for safekeeping\n"
 	.string "in your PC, then come see me.$"
 .else @ GERMAN
-_0845DBBE:
+sText_DebugMysteryEventEonTicketLetter:
 	.string "VATER: {PLAYER}! Schön, dich zu sehen!\n"
 	.string "Hier ist ein Brief für dich, {PLAYER}.$"
-_0845DC00:
+sText_DebugMysteryEventEonTicketReceived:
 	.string "VATER: Ich bin mir nicht sicher, es\n"
 	.string "könnte ein TICKET für eine Fähre sein.\p"
 	.string "Du solltest nach SEEGRASULB CITY gehen\n"
 	.string "und dich dort genauer erkundigen.$"
 
-_0845DC94:
+sText_DebugMysteryEventEonTicketKeyItemsFull:
 	.string "VATER: {PLAYER}, die BASIS-TASCHE\n"
 	.string "deines BEUTELS ist voll.\p"
 	.string "Lagere einige deiner Basis-Items in\n"
 	.string "deinem PC und komm dann wieder.$"
 .endif @ GERMAN
 
-_845DB56End:
-	.size _845DB56, _845DB56End - _845DB56
+sDebugMysteryEventEonTicketRamScriptEnd:
+	.size sDebugMysteryEventEonTicketRamScript, sDebugMysteryEventEonTicketRamScriptEnd - sDebugMysteryEventEonTicketRamScript
 
-_0845DD0D:
-	setvaddress _0845DD0D
+sDebugMysteryEventEonTicketResultScript:
+	setvaddress sDebugMysteryEventEonTicketResultScript
 	checkitem ITEM_EON_TICKET, 0x1
 	compare VAR_RESULT, TRUE
-	vgoto_if EQUAL, _0845DD53
+	vgoto_if EQUAL, sDebugMysteryEventEonTicketAlreadyUsed
 	checkpcitem ITEM_EON_TICKET, 0x1
 	compare VAR_RESULT, TRUE
-	vgoto_if EQUAL, _0845DD53
+	vgoto_if EQUAL, sDebugMysteryEventEonTicketAlreadyUsed
 	checkflag FLAG_ENCOUNTERED_LATIAS_OR_LATIOS
-	vgoto_if EQUAL, _0845DD53
+	vgoto_if EQUAL, sDebugMysteryEventEonTicketAlreadyUsed
 	checkitemspace ITEM_EON_TICKET, 0x1
 	compare VAR_RESULT, FALSE
-	vgoto_if EQUAL, _0845DD5B
-	vbuffermessage _0845DB16
+	vgoto_if EQUAL, sDebugMysteryEventEonTicketBagFull
+	vbuffermessage sText_DebugMysteryEventEonTicketCollect
 	setmysteryeventstatus MEVENT_STATUS_SUCCESS
 	end
 
-_0845DD53:
-	vbuffermessage _0845DD63
+sDebugMysteryEventEonTicketAlreadyUsed:
+	vbuffermessage sText_DebugMysteryEventEonTicketAlreadyUsed
 	setmysteryeventstatus MEVENT_STATUS_FAILURE
 	end
 
-_0845DD5B:
-	vbuffermessage _0845DD95
+sDebugMysteryEventEonTicketBagFull:
+	vbuffermessage sText_DebugMysteryEventEonTicketBagFull
 	setmysteryeventstatus MEVENT_STATUS_FAILURE
 	end
 
 .ifdef ENGLISH
-_0845DD63:
+sText_DebugMysteryEventEonTicketAlreadyUsed:
 	.string "This EVENT may be played only once.$"
-_0845DD95:
+sText_DebugMysteryEventEonTicketBagFull:
 	.string "Your BAG's KEY ITEMS POCKET is full.$"
 .else @ GERMAN
-_0845DD63:
+sText_DebugMysteryEventEonTicketAlreadyUsed:
 	.string "Dieses GESCHEHEN kann nur einmal\n"
 	.string "gespielt werden.$"
-_0845DD95:
+sText_DebugMysteryEventEonTicketBagFull:
 	.string "Deine BASIS-TASCHE ist voll.$"
 .endif @ GERMAN
 
-_0845DAFFEnd:
-	.size _0845DAFF, _0845DAFFEnd - _0845DAFF
+sDebugMysteryEventEonTicketPayloadEnd:
+	.size sDebugMysteryEventEonTicketPayload, sDebugMysteryEventEonTicketPayloadEnd - sDebugMysteryEventEonTicketPayload
 gDebugMysteryEventEonTicketScriptEnd::
 
 gDebugMysteryEventEnigmaBerryScript::
-	me_checkcompat gDebugMysteryEventEnigmaBerryScript, unkConstant, unkConstant, 0x4, VERSION_MASK
-	me_checksum 0x0, _0845DDD0, _0845DDD0End
-_0845DDD0:
+	me_checkcompat gDebugMysteryEventEnigmaBerryScript, LANGUAGE_MASK, LANGUAGE_MASK, 0x4, VERSION_MASK
+	me_checksum 0x0, sDebugMysteryEventEnigmaBerryPayload, sDebugMysteryEventEnigmaBerryPayloadEnd
+sDebugMysteryEventEnigmaBerryPayload:
 	me_setenigmaberry gDebugMysteryEventEnigmaBerryData
 	me_end
 
 gDebugMysteryEventEnigmaBerryData::
 	.space 0x530
-_0845DDD0End:
-	.size _0845DDD0, _0845DDD0End - _0845DDD0
+sDebugMysteryEventEnigmaBerryPayloadEnd:
+	.size sDebugMysteryEventEnigmaBerryPayload, sDebugMysteryEventEnigmaBerryPayloadEnd - sDebugMysteryEventEnigmaBerryPayload
 gDebugMysteryEventEnigmaBerryScriptEnd::
 
 gDebugMysteryEventLuvdiscGiftScript::
-	me_checkcompat gDebugMysteryEventLuvdiscGiftScript, unkConstant, unkConstant, 0x4, VERSION_MASK
-	me_runscript _0845E329
-	me_setmsg MEVENT_STATUS_SUCCESS, _0845E34F
-	me_setmsg MEVENT_STATUS_FAILURE, _0845E387
+	me_checkcompat gDebugMysteryEventLuvdiscGiftScript, LANGUAGE_MASK, LANGUAGE_MASK, 0x4, VERSION_MASK
+	me_runscript sDebugMysteryEventLuvdiscGiftResultScript
+	me_setmsg MEVENT_STATUS_SUCCESS, sText_DebugMysteryEventLuvdiscGiftReceived
+	me_setmsg MEVENT_STATUS_FAILURE, sText_DebugMysteryEventLuvdiscGiftPartyFull
 	me_end
 
-_0845E329:
-	setvaddress _0845E329
+sDebugMysteryEventLuvdiscGiftResultScript:
+	setvaddress sDebugMysteryEventLuvdiscGiftResultScript
 	getpartysize
 	compare VAR_RESULT, PARTY_SIZE
-	vgoto_if EQUAL, _0845E34C
+	vgoto_if EQUAL, sDebugMysteryEventLuvdiscGiftPartyFull
 	givemon SPECIES_LUVDISC, 15, ITEM_BERRY_JUICE
 	setmysteryeventstatus MEVENT_STATUS_SUCCESS
 	end
 
-_0845E34C:
+sDebugMysteryEventLuvdiscGiftPartyFull:
 	setmysteryeventstatus MEVENT_STATUS_FAILURE
 	end
 
 .ifdef ENGLISH
-_0845E34F:
+sText_DebugMysteryEventLuvdiscGiftReceived:
 	.string "A POKéMON was added to the\n"
 	.string "player's party.$"
 
-_0845E387:
+sText_DebugMysteryEventLuvdiscGiftPartyFull:
 	.string "The player's party is full.\n"
 	.string "A POKéMON couldn't be added.$"
 .else @ GERMAN
-_0845E34F:
+sText_DebugMysteryEventLuvdiscGiftReceived:
 	.string "Ein POKéMON wurde in das Team des\n"
 	.string "Spielers aufgenommen.$"
 
-_0845E387:
+sText_DebugMysteryEventLuvdiscGiftPartyFull:
 	.string "Das Team des Spielers ist vollständig.\n"
 	.string "Es kann kein weiteres POKéMON\l"
 	.string "aufgenommen werden.$"
 .endif @ GERMAN
 
 gDebugMysteryEventMarineRibbonScript::
-	me_checkcompat gDebugMysteryEventMarineRibbonScript, unkConstant, unkConstant, 0x4, VERSION_MASK
-	me_crc 0x0, _0845E3FE, _0845E3FEEnd
-_0845E3FE:
+	me_checkcompat gDebugMysteryEventMarineRibbonScript, LANGUAGE_MASK, LANGUAGE_MASK, 0x4, VERSION_MASK
+	me_crc 0x0, sDebugMysteryEventMarineRibbonPayload, sDebugMysteryEventMarineRibbonPayloadEnd
+sDebugMysteryEventMarineRibbonPayload:
 	me_giveribbon MARINE_RIBBON - FIRST_GIFT_RIBBON, 0x1
 	me_end
-_0845E3FEEnd:
-	.size _0845E3FE, _0845E3FEEnd - _0845E3FE
+sDebugMysteryEventMarineRibbonPayloadEnd:
+	.size sDebugMysteryEventMarineRibbonPayload, sDebugMysteryEventMarineRibbonPayloadEnd - sDebugMysteryEventMarineRibbonPayload
 gDebugMysteryEventMarineRibbonScriptEnd::
 
 gDebugMysteryEventNationalDexScript::
-	me_checkcompat gDebugMysteryEventNationalDexScript, unkConstant, unkConstant, 0x4, VERSION_MASK
-	me_crc 0x0, _0845E420, _0845E420End
-_0845E420:
+	me_checkcompat gDebugMysteryEventNationalDexScript, LANGUAGE_MASK, LANGUAGE_MASK, 0x4, VERSION_MASK
+	me_crc 0x0, sDebugMysteryEventNationalDexPayload, sDebugMysteryEventNationalDexPayloadEnd
+sDebugMysteryEventNationalDexPayload:
 	me_givenationaldex
 	me_end
-_0845E420End:
-	.size _0845E420, _0845E420End - _0845E420
+sDebugMysteryEventNationalDexPayloadEnd:
+	.size sDebugMysteryEventNationalDexPayload, sDebugMysteryEventNationalDexPayloadEnd - sDebugMysteryEventNationalDexPayload
 gDebugMysteryEventNationalDexScriptEnd::
 
 gDebugMysteryEventRareWordScript::
-	me_checkcompat gDebugMysteryEventRareWordScript, unkConstant, unkConstant, 0x4, VERSION_MASK
-	me_crc 0x0, _0845E440, _0845E440End
-_0845E440:
+	me_checkcompat gDebugMysteryEventRareWordScript, LANGUAGE_MASK, LANGUAGE_MASK, 0x4, VERSION_MASK
+	me_crc 0x0, sDebugMysteryEventRareWordPayload, sDebugMysteryEventRareWordPayloadEnd
+sDebugMysteryEventRareWordPayload:
 	me_addrareword EC_INDEX(EC_WORD_YES_SIR_EXCL)
 	me_end
-_0845E440End:
-	.size _0845E440, _0845E440End - _0845E440
+sDebugMysteryEventRareWordPayloadEnd:
+	.size sDebugMysteryEventRareWordPayload, sDebugMysteryEventRareWordPayloadEnd - sDebugMysteryEventRareWordPayload
 gDebugMysteryEventRareWordScriptEnd::
 
 gDebugMysteryEventPokemonGiftScript::
-	me_checkcompat gDebugMysteryEventPokemonGiftScript, unkConstant, unkConstant, 0x4, VERSION_MASK
-	me_crc 0x0, _0845E461, _0845E461End
-_0845E461:
+	me_checkcompat gDebugMysteryEventPokemonGiftScript, LANGUAGE_MASK, LANGUAGE_MASK, 0x4, VERSION_MASK
+	me_crc 0x0, sDebugMysteryEventPokemonGiftPayload, sDebugMysteryEventPokemonGiftPayloadEnd
+sDebugMysteryEventPokemonGiftPayload:
 	me_givepokemon gDebugMysteryEventPokemonGiftData
 	me_end
 
@@ -263,12 +263,12 @@ gDebugMysteryEventPokemonGiftData::
 
 gDebugMysteryEventPokemonGiftMailData::
 	.space 36
-_0845E461End:
-	.size _0845E461, _0845E461End - _0845E461
+sDebugMysteryEventPokemonGiftPayloadEnd:
+	.size sDebugMysteryEventPokemonGiftPayload, sDebugMysteryEventPokemonGiftPayloadEnd - sDebugMysteryEventPokemonGiftPayload
 gDebugMysteryEventPokemonGiftScriptEnd::
 
 gDebugMysteryEventEReaderTrainerScript::
-	me_checkcompat gDebugMysteryEventEReaderTrainerScript, unkConstant, unkConstant, 0x4, VERSION_MASK
+	me_checkcompat gDebugMysteryEventEReaderTrainerScript, LANGUAGE_MASK, LANGUAGE_MASK, 0x4, VERSION_MASK
 	me_addtrainer gDebugMysteryEventEReaderTrainerData
 	me_end
 
@@ -277,41 +277,41 @@ gDebugMysteryEventEReaderTrainerData::
 gDebugMysteryEventEReaderTrainerScriptEnd::
 
 gDebugMysteryEventResetRtcScript::
-	me_checkcompat gDebugMysteryEventResetRtcScript, unkConstant, unkConstant, 0x4, VERSION_MASK
+	me_checkcompat gDebugMysteryEventResetRtcScript, LANGUAGE_MASK, LANGUAGE_MASK, 0x4, VERSION_MASK
 	me_enableresetrtc
 	me_end
 gDebugMysteryEventResetRtcScriptEnd::
 
 gDebugMysteryEventGanlonBerryScript::
-	me_checkcompat gDebugMysteryEventGanlonBerryScript, unkConstant, unkConstant, 0x4, VERSION_MASK
-	me_checksum 0x0, _0845E637, _0845E637End
-_0845E637:
-	me_initramscript MAP_PETALBURG_CITY_GYM, LOCALID_PETALBURG_GYM_NORMAN, _0845E683, _0845E683End
-	me_setmsg MEVENT_STATUS_FF, _0845E64C
+	me_checkcompat gDebugMysteryEventGanlonBerryScript, LANGUAGE_MASK, LANGUAGE_MASK, 0x4, VERSION_MASK
+	me_checksum 0x0, sDebugMysteryEventGanlonBerryPayload, sDebugMysteryEventGanlonBerryPayloadEnd
+sDebugMysteryEventGanlonBerryPayload:
+	me_initramscript MAP_PETALBURG_CITY_GYM, LOCALID_PETALBURG_GYM_NORMAN, sDebugMysteryEventGanlonBerryRamScript, sDebugMysteryEventGanlonBerryRamScriptEnd
+	me_setmsg MEVENT_STATUS_FF, sText_DebugMysteryEventGanlonBerryCollect
 	me_setstatus MEVENT_STATUS_SUCCESS
 	me_end
 
 .ifdef ENGLISH
-_0845E64C:
+sText_DebugMysteryEventGanlonBerryCollect:
 	.string "Go see your dad at the\n"
 	.string "PETALBURG GYM.$"
 .else @ GERMAN
-_0845E64C:
+sText_DebugMysteryEventGanlonBerryCollect:
 	.string "Besuche deinen Vater in der ARENA\n"
 	.string "von BLÜTENBURG CITY.$"
 .endif @ GERMAN
 
-_0845E683:
-	setvaddress _0845E683
+sDebugMysteryEventGanlonBerryRamScript:
+	setvaddress sDebugMysteryEventGanlonBerryRamScript
 	checkitem ITEM_GANLON_BERRY, 0x1
 	compare VAR_RESULT, TRUE
-	vgoto_if EQUAL, _0845E6BF
+	vgoto_if EQUAL, sDebugMysteryEventGanlonBerryAlreadyReceived
 	checkpcitem ITEM_GANLON_BERRY, 0x1
 	compare VAR_RESULT, TRUE
-	vgoto_if EQUAL, _0845E6BF
+	vgoto_if EQUAL, sDebugMysteryEventGanlonBerryAlreadyReceived
 	lock
 	faceplayer
-	vmessage _0845E6C0
+	vmessage sText_DebugMysteryEventGanlonBerryReceived
 	waitmessage
 	waitbuttonpress
 	setorcopyvar VAR_0x8000, ITEM_GANLON_BERRY
@@ -319,69 +319,69 @@ _0845E683:
 	callstd STD_OBTAIN_ITEM
 	release
 	endram
-_0845E6BF:
+sDebugMysteryEventGanlonBerryAlreadyReceived:
 	returnram
 
 .ifdef ENGLISH
-_0845E6C0:
+sText_DebugMysteryEventGanlonBerryReceived:
 	.string "DAD: Hi, {PLAYER}!\p"
 	.string "I just received a rare BERRY.\n"
 	.string "I'd like you to have it.$"
 .else @ GERMAN
-_0845E6C0:
+sText_DebugMysteryEventGanlonBerryReceived:
 	.string "VATER: Hi, {PLAYER}!\p"
 	.string "Ich habe gerade diese seltene BEERE\n"
 	.string "erhalten. Ich schenke sie dir!$"
 .endif @GERMAN
 
-_0845E637End:
-	.size _0845E637, _0845E637End - _0845E637
-_0845E683End:
-	.size _0845E683, _0845E683End - _0845E683
+sDebugMysteryEventGanlonBerryPayloadEnd:
+	.size sDebugMysteryEventGanlonBerryPayload, sDebugMysteryEventGanlonBerryPayloadEnd - sDebugMysteryEventGanlonBerryPayload
+sDebugMysteryEventGanlonBerryRamScriptEnd:
+	.size sDebugMysteryEventGanlonBerryRamScript, sDebugMysteryEventGanlonBerryRamScriptEnd - sDebugMysteryEventGanlonBerryRamScript
 gDebugMysteryEventGanlonBerryScriptEnd::
 
 gDebugMysteryEventRegisteelDollScript::
-	me_checkcompat gDebugMysteryEventRegisteelDollScript, unkConstant, unkConstant, 0x4, VERSION_MASK
-	me_crc 0x0, _0845E730, _0845E730End
-_0845E730:
-	me_runscript _0845E736
+	me_checkcompat gDebugMysteryEventRegisteelDollScript, LANGUAGE_MASK, LANGUAGE_MASK, 0x4, VERSION_MASK
+	me_crc 0x0, sDebugMysteryEventRegisteelDollPayload, sDebugMysteryEventRegisteelDollPayloadEnd
+sDebugMysteryEventRegisteelDollPayload:
+	me_runscript sDebugMysteryEventRegisteelDollResultScript
 	me_end
 
-_0845E736:
-	setvaddress _0845E736
+sDebugMysteryEventRegisteelDollResultScript:
+	setvaddress sDebugMysteryEventRegisteelDollResultScript
 	bufferdecorationname STR_VAR_1, DECOR_REGISTEEL_DOLL
 	adddecoration DECOR_REGISTEEL_DOLL
 	compare VAR_RESULT, FALSE
-	vgoto_if EQUAL, _0845E755
-	vbuffermessage _0845E75D
+	vgoto_if EQUAL, sDebugMysteryEventRegisteelDollNoRoom
+	vbuffermessage sText_DebugMysteryEventRegisteelDollReceived
 	setmysteryeventstatus MEVENT_STATUS_SUCCESS
 	end
 
-_0845E755:
-	vbuffermessage _0845E771
+sDebugMysteryEventRegisteelDollNoRoom:
+	vbuffermessage sText_DebugMysteryEventRegisteelDollNoRoom
 	setmysteryeventstatus MEVENT_STATUS_FAILURE
 	end
 
 .ifdef ENGLISH
-_0845E75D:
+sText_DebugMysteryEventRegisteelDollReceived:
 	.string "{STR_VAR_1} was received!$"
-_0845E771:
+sText_DebugMysteryEventRegisteelDollNoRoom:
 	.string "There was no room to accept\n"
 	.string "{STR_VAR_1}...$"
 .else @ GERMAN
-_0845E75D:
+sText_DebugMysteryEventRegisteelDollReceived:
 	.string "{STR_VAR_1} wurde übergeben.$"
-_0845E771:
+sText_DebugMysteryEventRegisteelDollNoRoom:
 	.string "Es ist kein Platz für {STR_VAR_1}\n"
 	.string "vorhanden...$"
 .endif @ GERMAN
 
-_0845E730End:
-	.size _0845E730, _0845E730End - _0845E730
+sDebugMysteryEventRegisteelDollPayloadEnd:
+	.size sDebugMysteryEventRegisteelDollPayload, sDebugMysteryEventRegisteelDollPayloadEnd - sDebugMysteryEventRegisteelDollPayload
 gDebugMysteryEventRegisteelDollScriptEnd::
 
 gDebugMysteryEventRecordMixingGiftScript::
-	me_checkcompat gDebugMysteryEventRecordMixingGiftScript, unkConstant, unkConstant, 0x4, VERSION_MASK
+	me_checkcompat gDebugMysteryEventRecordMixingGiftScript, LANGUAGE_MASK, LANGUAGE_MASK, 0x4, VERSION_MASK
 	me_crc 0x0, gDebugMysteryEventRecordMixingGiftData, gDebugMysteryEventRecordMixingGiftDataEnd
 gDebugMysteryEventRecordMixingGiftData::
 	me_setrecordmixinggift 0x1, 0x3, ITEM_POTION
