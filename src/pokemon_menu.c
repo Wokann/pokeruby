@@ -57,7 +57,6 @@ extern u8 gUnknown_0202E8F4;
 extern bool8 gPartyMenuMessage_IsPrinting;
 extern u8 gPokemonItemUseType;
 extern u16 gPartyMenuItemId;
-extern void (*gPokemonItemUseCallback)(u8 taskID, u16 itemID, TaskFunc func);
 extern TaskFunc gSavedTaskFuncForLinkRecvQueueSpace;
 
 static void CB2_ReturnToPartyMenuFromWritingMail(void);

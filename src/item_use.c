@@ -42,7 +42,6 @@
 #include "constants/species.h"
 #include "constants/vars.h"
 extern void (*gFieldItemUseCallback)(u8);
-extern void (*gPokemonItemUseCallback)(u8, u16, TaskFunc);
 
 extern u8 gPokemonItemUseType;
 extern u8 gMonMenuSelection;
