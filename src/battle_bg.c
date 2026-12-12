@@ -49,7 +49,6 @@ struct LinkResultWindow {
     u8 *pokeballTilemapDest;
 };
 
-#define gLinkResultWindows gUnknown_081F9680
 extern const struct LinkResultWindow gLinkResultWindows[];
 
 static const struct OamData sVsLetter_V_OamData = {
