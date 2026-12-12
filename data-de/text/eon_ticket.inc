@@ -1,8 +1,8 @@
-UnknownString_81C5033: @ 81C5033
+EventTicket_Text_DadHasLetterForPlayer: @ 81C5033
 	.string "VATER: {PLAYER}! Schön, dich zu sehen!\n"
 	.string "Hier habe ich einen Brief für dich.$"
 
-UnknownString_81C5070: @ 81C5070
+EventTicket_Text_DadSuggestsAskingInLilycove: @ 81C5070
 	.string "VATER: Das muss ein FAHRSCHEIN\n"
 	.string "für ein Schiff sein. Aber für welches?\p"
 	.string "In SEEGRASULB CITY kann dir bestimmt\n"
