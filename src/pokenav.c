@@ -628,7 +628,7 @@ void UpdateMapSecInfoWindow(void)
     case MAPSECTYPE_NONE:
         break;
     case MAPSECTYPE_ROUTE:
-    case 4:
+    case MAPSECTYPE_BATTLE_TOWER:
         Menu_PrintTextWithLineClearing(gPokenavState->regionMap.mapSecName, 0x70, top * 8, 0x78, 1);
         top += 2;
         if (gLinkOpen == TRUE)
