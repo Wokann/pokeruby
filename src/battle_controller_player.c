@@ -42,7 +42,6 @@ extern struct Window gWindowTemplate_Contest_MoveDescription;
 extern u32 gOamMatrixAllocBitmap;
 
 extern struct Window gWindowTemplate_Contest_MoveDescription;
-extern u8 gUnknown_0202E8F4;
 
 static void PlayerHandleGetMonData(void);
 static void PlayerHandleSetMonData(void);
@@ -1446,7 +1445,7 @@ static void WaitForMonSelection(void)
 {
     if (gMain.callback2 == BattleMainCB2 && !gPaletteFade.active)
     {
-        if (gUnknown_0202E8F4 == 1)
+        if (gPartyMenuActionResult == PARTY_MENU_RESULT_SUCCESS)
             BtlController_EmitChosenMonReturnValue(B_COMM_TO_ENGINE, gSelectedMonPartyId, gBattlePartyCurrentOrder);
         else
             BtlController_EmitChosenMonReturnValue(B_COMM_TO_ENGINE, PARTY_SIZE, NULL);

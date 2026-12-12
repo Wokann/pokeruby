@@ -25,9 +25,6 @@
 EWRAM_DATA u8 gBattlePartyCurrentOrder[PARTY_SIZE / 2] = {};
 EWRAM_DATA u8 gBattlePartyMenuAction = PARTY_ACTION_CHOOSE_MON;
 
-extern u8 gUnknown_0202E8F4;
-extern u8 gPartyMenuMessage_IsPrinting;
-
 static void BufferBattlePartyOrder(u8[PARTY_SIZE / 2], u8);
 static void BufferBattlePartyOrderBySide(u8[PARTY_SIZE / 2], u8, u32);
 static void UpdatePartyToFieldOrder(void);
@@ -511,12 +508,12 @@ void HandleBattlePartyMenu(u8 taskId)
                 PlaySE(SE_SELECT);
                 if (gBattlePartyMenuAction == PARTY_ACTION_USE_ITEM)
                 {
-                    gUnknown_0202E8F4 = 0;
+                    gPartyMenuActionResult = PARTY_MENU_RESULT_NONE;
                     gTasks[taskId].func = Task_ExitBattlePartyMenuFromItemUse;
                 }
                 else
                 {
-                    gUnknown_0202E8F4 = 0;
+                    gPartyMenuActionResult = PARTY_MENU_RESULT_NONE;
                     gTasks[taskId].func = Task_ClosePartyMenu;
                 }
             }
@@ -543,7 +540,7 @@ static void Task_ClosePartyMenuAndSetCB2(u8 taskId)
 
 static void Task_ExitBattlePartyMenuFromItemUse(u8 taskId)
 {
-    if (gUnknown_0202E8F4 != 0)
+    if (gPartyMenuActionResult != PARTY_MENU_RESULT_NONE)
         Task_ClosePartyMenu(taskId);
     else
     {
@@ -725,7 +722,7 @@ static void Task_BattlePartyMenuShift(u8 taskId)
         return;
     }
     gSelectedMonPartyId = GetPartyIdFromBattleSlot(partySelection);
-    gUnknown_0202E8F4 = 1;
+    gPartyMenuActionResult = PARTY_MENU_RESULT_SUCCESS;
     newSlot = GetPartyIdFromBattlePartyId(gBattlerPartyIndexes[gBattlerInMenuId]);
     SwitchPartyMonSlots(newSlot, partySelection);
     SwapPartyPokemon(&gPlayerParty[newSlot], &gPlayerParty[partySelection]);

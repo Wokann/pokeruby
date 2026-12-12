@@ -19,10 +19,6 @@
 #define WINDOW_RIGHT 29
 #endif
 
-// extern
-extern u8 gPartyMenuMessage_IsPrinting;
-extern u8 gUnknown_0202E8F4;
-
 // Static
 static void Task_TryUseSoftboiledOnPartyMon(u8 taskId);
 static void Task_ChooseNewMonForSoftboiled(u8 taskId);
@@ -95,7 +91,7 @@ static void Task_TryUseSoftboiledOnPartyMon(u8 taskId) {
 
     PartyMenuEraseMsgBoxAndFrame();
     gTasks[taskId].func = Task_SoftboiledReduceUserHp;
-    ePartyMenu2.pmUnk282 = gTasks[taskId].data[11];
+    ePartyMenu2.pmPartyMenuHpBarValue = gTasks[taskId].data[11];
 }
 
 static void Task_ChooseNewMonForSoftboiled(u8 taskId) {
@@ -110,7 +106,7 @@ static void Task_ChooseNewMonForSoftboiled(u8 taskId) {
 }
 
 static void CantUseSoftboiledOnMon(u8 taskId) {
-    gUnknown_0202E8F4 = 0;
+    gPartyMenuActionResult = PARTY_MENU_RESULT_NONE;
     PartyMenuEraseMsgBoxAndFrame();
     DisplayPartyMenuMessage(gText_CantBeUsedOnPkmn, TRUE);
     gTasks[taskId].func = Task_ChooseNewMonForSoftboiled;

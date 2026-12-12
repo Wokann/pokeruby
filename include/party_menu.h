@@ -15,14 +15,17 @@ struct PartyPopupMenu
     /*0x4*/const u8 *items;  // menu item ids (ids for a MenuAction2 array)
 };
 
-#define pmStatGrowths      data
-#define pmSetupState       data[0]
-#define pmMonIndex         data[1]
-#define pmUnk268           data[2]
-#define pmTwoMonActionPromptTextId           data[7]
-#define pmSacredAshRestoreInProgress           data[13]
-#define pmUnk280           data[14]
-#define pmUnk282           data[15]
+#define pmStatGrowths                  data
+#define pmSetupState                   data[0]
+#define pmMonIndex                     data[1]
+#define pmUnk268                       data[2]
+#define pmTwoMonActionPromptTextId     data[7]
+#define pmSacredAshRestoreInProgress   data[13]
+#define pmBattleTowerHeldItem          data[14]
+#define pmSacredAshHadEffect           data[14]
+#define pmBattleTowerSpecies           data[15]
+#define pmMoveLearningFromLevelUp      data[15]
+#define pmPartyMenuHpBarValue          data[15]
 
 struct PartyMenuWorkState
 {
@@ -191,7 +194,10 @@ bool8 IsMoveHm(u16 move);
 
 extern MainCallback gPostMenuFieldCallback;
 extern void (*gPokemonItemUseCallback)(u8 taskId, u16 itemId, TaskFunc task);
+extern u8 gPartyMenuActionResult;
 extern u8 gSelectedMonPartyId;
+extern u8 gPartyMenuMessage_IsPrinting;
+extern u16 gPartyMenuItemId;
 extern u8 gSelectedOrderFromParty[3];
 extern u8 gBattlePartyCurrentOrder[PARTY_SIZE / 2];
 
