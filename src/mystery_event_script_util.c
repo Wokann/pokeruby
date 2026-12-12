@@ -6,9 +6,9 @@
 #include "string_util.h"
 #include "text.h"
 
-void sub_812AF10(void);
+void ShowMysteryEventScriptResult(void);
 
-bool8 unref_sub_812AECC(u8 *script)
+bool8 RunMysteryEventScriptAndHandleResult(u8 *script)
 {
     u8 status = RunMysteryEventScript(script);
     switch (status)
@@ -19,18 +19,18 @@ bool8 unref_sub_812AECC(u8 *script)
         PlaySE(SE_BOO);
         return TRUE;
     case MEVENT_STATUS_SUCCESS:
-        sub_812AF10();
+        ShowMysteryEventScriptResult();
         return FALSE;
     case MEVENT_STATUS_FAILURE:
         PlaySE(SE_BOO);
-        sub_812AF10();
+        ShowMysteryEventScriptResult();
         return TRUE;
     default:
         return FALSE;
     }
 }
 
-void sub_812AF10(void)
+void ShowMysteryEventScriptResult(void)
 {
     Menu_DrawStdWindowFrame(2, 14, 27, 19);
     Menu_PrintText(gStringVar4, 3, 15);
