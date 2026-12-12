@@ -1149,7 +1149,7 @@ void OpponentHandleDrawTrainerPic(void)
     u32 trainerPicId;
 
 #if DEBUG
-    if (gDebugBattleFlags & 0x10)
+    if (gDebugBattleFlags & BATTLE_DEBUG_OVERRIDE_TRAINER_PIC)
     {
         trainerPicId = gSharedMem[BSTRUCT_OFF(debugTrainerPicIndex)];
     }
@@ -1383,7 +1383,7 @@ void OpponentHandleChooseMove(void)
     struct ChooseMoveStruct *moveInfo = (struct ChooseMoveStruct *)&gBattleBufferA[gActiveBattler][4];
 #if DEBUG
     u16 targetBattler;
-    if (gDebugBattleFlags & 4)
+    if (gDebugBattleFlags & BATTLE_DEBUG_CYCLE_MOVES)
     {
         // Move selection cycle
         move = MOVE_NONE;
@@ -1410,7 +1410,7 @@ void OpponentHandleChooseMove(void)
         }
         else if (gBattleTypeFlags & BATTLE_TYPE_DOUBLE)
         {
-            if (gDebugBattleFlags & 2)
+            if (gDebugBattleFlags & BATTLE_DEBUG_TARGET_PARTNER)
             {
                 if (gBattleMoves[move].target == MOVE_TARGET_SELECTED)
                 {

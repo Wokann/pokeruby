@@ -342,7 +342,7 @@ void BattleAI_SetupAIData(void)
     else // otherwise, just set aiFlags to whatever flags the trainer has set in their data.
         AI_THINKING_STRUCT->aiFlags = gTrainers[gTrainerBattleOpponent_A].aiFlags;
 #if DEBUG
-    if (gDebugBattleFlags & 1)
+    if (gDebugBattleFlags & BATTLE_DEBUG_OVERRIDE_AI_FLAGS)
         AI_THINKING_STRUCT->aiFlags = gDebugBattleTrainerAiFlags;
 #endif
 }
