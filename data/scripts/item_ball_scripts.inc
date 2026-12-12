@@ -170,7 +170,7 @@ Route123_EventScript_ItemCalcium:: @ 81B165B
 	finditem ITEM_CALCIUM
 	end
 
-Route123_EventScript_1B1668:: @ 81B1668
+Route123_EventScript_ItemRareCandy:: @ 81B1668
 	finditem ITEM_RARE_CANDY
 	end
 
@@ -434,19 +434,19 @@ AquaHideout_B2F_EventScript_ItemNestBall:: @ 81B19B5
 	finditem ITEM_NEST_BALL
 	end
 
-MagmaHideout_B1F_EventScript_1B19C2:: @ 81B19C2
+MagmaHideout_B1F_EventScript_ItemMasterBall:: @ 81B19C2
 	finditem ITEM_MASTER_BALL
 	end
 
-MagmaHideout_B1F_EventScript_1B19CF:: @ 81B19CF
+MagmaHideout_B1F_EventScript_ItemNugget:: @ 81B19CF
 	finditem ITEM_NUGGET
 	end
 
-MagmaHideout_B1F_EventScript_1B19DC:: @ 81B19DC
+MagmaHideout_B1F_EventScript_ItemMaxElixir:: @ 81B19DC
 	finditem ITEM_MAX_ELIXIR
 	end
 
-MagmaHideout_B2F_EventScript_1B19E9:: @ 81B19E9
+MagmaHideout_B2F_EventScript_ItemNestBall:: @ 81B19E9
 	finditem ITEM_NEST_BALL
 	end
 
@@ -474,7 +474,7 @@ SeafloorCavern_Room9_EventScript_ItemTMEarthquake:: @ 81B1A37
 	finditem ITEM_TM_EARTHQUAKE
 	end
 
-CaveOfOrigin_B3F_EventScript_1B1A44:: @ 81B1A44
+CaveOfOrigin_B3F_EventScript_ItemHMWaterfall:: @ 81B1A44
 	finditem ITEM_HM_WATERFALL
 	end
 
