@@ -109,15 +109,15 @@ LittlerootTown_MaysHouse_1F_Movement_RivalMomApproach:: @ 81529C0
 @ 81529C7
 	lockall
 	checkplayergender
-	call_if_eq VAR_RESULT, MALE, LittlerootTown_MaysHouse_1F_EventScript_1529E1
-	call_if_eq VAR_RESULT, FEMALE, LittlerootTown_MaysHouse_1F_EventScript_1529E2
+	call_if_eq VAR_RESULT, MALE, LittlerootTown_MaysHouse_1F_EventScript_ReturnForMalePlayer
+	call_if_eq VAR_RESULT, FEMALE, LittlerootTown_MaysHouse_1F_EventScript_ShowPetalburgGymReport
 	releaseall
 	end
 
-LittlerootTown_MaysHouse_1F_EventScript_1529E1:: @ 81529E1
+LittlerootTown_MaysHouse_1F_EventScript_ReturnForMalePlayer:: @ 81529E1
 	return
 
-LittlerootTown_MaysHouse_1F_EventScript_1529E2:: @ 81529E2
+LittlerootTown_MaysHouse_1F_EventScript_ShowPetalburgGymReport:: @ 81529E2
 	msgbox PlayersHouse_1F_Text_ReportFromPetalburgGym, MSGBOX_DEFAULT
 	return
 

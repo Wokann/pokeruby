@@ -27,17 +27,17 @@ LittlerootTown_BrendansHouse_2F_EventScript_CheckInitDecor:: @ 81527E4
 @ 81527F1
 	lockall
 	checkplayergender
-	goto_if_eq VAR_RESULT, MALE, LittlerootTown_BrendansHouse_2F_EventScript_15280A
-	goto_if_eq VAR_RESULT, FEMALE, LittlerootTown_BrendansHouse_2F_EventScript_152814
+	goto_if_eq VAR_RESULT, MALE, LittlerootTown_BrendansHouse_2F_EventScript_ShowPlayerPokemonBookCollection
+	goto_if_eq VAR_RESULT, FEMALE, LittlerootTown_BrendansHouse_2F_EventScript_ShowRivalPokemonPictureBooks
 	end
 
-LittlerootTown_BrendansHouse_2F_EventScript_15280A:: @ 815280A
-	msgbox UnknownString_8172F31, MSGBOX_DEFAULT
+LittlerootTown_BrendansHouse_2F_EventScript_ShowPlayerPokemonBookCollection:: @ 815280A
+	msgbox PlayersHouse_2F_Text_PokemonBookCollection, MSGBOX_DEFAULT
 	releaseall
 	end
 
-LittlerootTown_BrendansHouse_2F_EventScript_152814:: @ 8152814
-	msgbox UnknownString_8173A76, MSGBOX_DEFAULT
+LittlerootTown_BrendansHouse_2F_EventScript_ShowRivalPokemonPictureBooks:: @ 8152814
+	msgbox RivalsHouse_2F_Text_PokemonPictureBooks, MSGBOX_DEFAULT
 	releaseall
 	end
 
