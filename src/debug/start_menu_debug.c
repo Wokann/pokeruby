@@ -1086,7 +1086,7 @@ u8 DebugMenu_OpenNakamura(void)
 
 u8 DebugMenu_OpenIwasawa(void)
 {
-    return debug_sub_8138CC4();
+    return Debug_OpenMiscMenu();
 }
 
 u8 DebugMenu_Teleport(void)
