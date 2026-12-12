@@ -1114,8 +1114,6 @@ static u32 GetEnigmaBerryChecksum(struct EnigmaBerry *enigmaBerry)
 
 #if DEBUG
 
-extern const u8 gSpriteImage_UnusedCherry[];
-extern const u16 gSpritePalette_UnusedCherry[];
 extern u8 gDebugEnigmaBerryItemEffect[];
 
 static const u8 sText_DebugEnigmaBerryDescription1[] = DTR("そとから　きた　きのみ", "An exterior BERRY");
@@ -1132,9 +1130,9 @@ void Debug_SetEnigmaBerry(const u8 *name, u8 holdEffect, u8 holdEffectParam)
     gSaveBlock1.enigmaBerry.berry.description1 = gSaveBlock1.enigmaBerry.description1;
     gSaveBlock1.enigmaBerry.berry.description2 = gSaveBlock1.enigmaBerry.description2;
     for (i = 0; i < ENIGMA_BERRY_PIC_SIZE; i++)
-        gSaveBlock1.enigmaBerry.pic[i] = gSpriteImage_UnusedCherry[i];
+        gSaveBlock1.enigmaBerry.pic[i] = gDebugEnigmaBerry_Gfx[i];
     for (i = 0; i < ENIGMA_BERRY_PALETTE_COLOR_COUNT; i++)
-        gSaveBlock1.enigmaBerry.palette[i] = gSpritePalette_UnusedCherry[i];
+        gSaveBlock1.enigmaBerry.palette[i] = gDebugEnigmaBerry_Pal[i];
     for (i = 0; i < BERRY_ITEM_EFFECT_COUNT; i++)
         gSaveBlock1.enigmaBerry.itemEffect[i] = gDebugEnigmaBerryItemEffect[i];
     gSaveBlock1.enigmaBerry.holdEffect = holdEffect;

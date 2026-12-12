@@ -3423,8 +3423,8 @@ static int ConsumeBagItemListRedrawPause(void)
 static const u16 sRotatingBall_Pal[] = INCGFX_U16("graphics/bag/rotating_ball.pal", ".gbapal");
 static const u8 sRotatingBall_Gfx[] = INCGFX_U8("graphics/bag/rotating_ball.png", ".4bpp");
 
-const u8 gSpriteImage_UnusedCherry[] = INCGFX_U8("graphics/unused/cherry.png", ".4bpp");
-const u16 gSpritePalette_UnusedCherry[] = INCGFX_U16("graphics/unused/cherry.png", ".gbapal");
+const u8 gDebugEnigmaBerry_Gfx[] = INCGFX_U8("graphics/unused/cherry.png", ".4bpp");
+const u16 gDebugEnigmaBerry_Pal[] = INCGFX_U16("graphics/unused/cherry.png", ".gbapal");
 
 //------------------------------------------------------------------------------
 // Bag Sprite
