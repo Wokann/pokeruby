@@ -84,7 +84,7 @@ BerryBlender_Text_AllPlayersArrived:: @ 81B735A
 	.string "{STR_VAR_1}, {STR_VAR_2} und\n"
 	.string "{STR_VAR_3} sind eingetroffen.$"
 
-UnknownString_81B7372: @ 81B7372
+BerryBlender_Text_NobodyCame: @ 81B7372
 	.string "Keiner da...$"
 
 BerryBlender_Text_NoBerriesLink:: @ 81B7381

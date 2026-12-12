@@ -82,7 +82,7 @@ BerryBlender_Text_AllPlayersArrived:: @ 81B735A
 	.string "{STR_VAR_1}, {STR_VAR_2}, and\n"
 	.string "{STR_VAR_3} arrived.$"
 
-UnknownString_81B7372: @ 81B7372
+BerryBlender_Text_NobodyCame: @ 81B7372
 	.string "Nobody came...$"
 
 BerryBlender_Text_NoBerriesLink:: @ 81B7381
