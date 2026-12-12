@@ -472,7 +472,7 @@ gSongTable:: @ 845548C
 	song mus_vs_rival, MUSIC_PLAYER_BGM, 0
 	song mus_vs_elite_four, MUSIC_PLAYER_BGM, 0
 	song mus_vs_aqua_magma_leader, MUSIC_PLAYER_BGM, 0
-	song mus_radio_tower_takeover, MUSIC_PLAYER_BGM, 0
+	song mus_gsc_radio_tower_takeover, MUSIC_PLAYER_BGM, 0
 
 	.align 2
 dummy_song_header:      @ 845632C
