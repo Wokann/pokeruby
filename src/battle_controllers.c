@@ -61,10 +61,6 @@ void HandleLinkBattleSetup(void)
     }
 }
 
-#if DEBUG
-extern u8 gDebugBattleFlags;
-#endif
-
 void SetUpBattleVarsAndBirchPoochyena(void)
 {
     s32 i;
@@ -95,11 +91,11 @@ void SetUpBattleVarsAndBirchPoochyena(void)
     gUnusedFirstBattleVar2 = 0;
 
 #if DEBUG
-    if (gDebugBattleFlags & 0x80)
+    if (gDebugBattleFlags & BATTLE_DEBUG_AUTO_ACTIONS)
     {
-        gSharedMem[0x160fd] = 0;
-        gSharedMem[0x160fe] = 0;
-        gSharedMem[0x160ff] = 0;
+        gBattleStruct->debugAutoActionState = 0;
+        gBattleStruct->debugAutoActionDelay = 0;
+        gBattleStruct->unk160FF = 0;
         ((u32 *) gBattleBuffersTransferData)[64]++;
     }
 #endif

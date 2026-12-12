@@ -72,6 +72,7 @@ enum BattlerId
 
 // Debug Battle Flags
 #define BATTLE_DEBUG_NO_TRAINER_ITEMS (1 << 5)
+#define BATTLE_DEBUG_AUTO_ACTIONS     (1 << 7)
 
 // Battle Outcome defines
 #define B_OUTCOME_WON                  0x1
