@@ -37,8 +37,8 @@
     .set VERSION_MASK, 0x80
 .endif @ RUBY
 
-gUnknown_Debug_845DAE1::
-	me_checkcompat gUnknown_Debug_845DAE1, unkConstant, unkConstant, 0x4, VERSION_MASK
+gDebugMysteryEventEonTicketScript::
+	me_checkcompat gDebugMysteryEventEonTicketScript, unkConstant, unkConstant, 0x4, VERSION_MASK
 	me_crc 0x0, _0845DAFF, _0845DAFFEnd
 _0845DAFF:
 	me_initramscript MAP_PETALBURG_CITY_GYM, LOCALID_PETALBURG_GYM_NORMAN, _845DB56, _845DB56End
@@ -167,23 +167,23 @@ _0845DD95:
 
 _0845DAFFEnd:
 	.size _0845DAFF, _0845DAFFEnd - _0845DAFF
-gUnknown_Debug_845DAE1End::
+gDebugMysteryEventEonTicketScriptEnd::
 
-gUnknown_Debug_845DDB2::
-	me_checkcompat gUnknown_Debug_845DDB2, unkConstant, unkConstant, 0x4, VERSION_MASK
+gDebugMysteryEventEnigmaBerryScript::
+	me_checkcompat gDebugMysteryEventEnigmaBerryScript, unkConstant, unkConstant, 0x4, VERSION_MASK
 	me_checksum 0x0, _0845DDD0, _0845DDD0End
 _0845DDD0:
-	me_setenigmaberry gUnknown_Debug_845DDD6
+	me_setenigmaberry gDebugMysteryEventEnigmaBerryData
 	me_end
 
-gUnknown_Debug_845DDD6::
+gDebugMysteryEventEnigmaBerryData::
 	.space 0x530
 _0845DDD0End:
 	.size _0845DDD0, _0845DDD0End - _0845DDD0
-gUnknown_Debug_845DDB2End::
+gDebugMysteryEventEnigmaBerryScriptEnd::
 
-gUnknown_Debug_845E306::
-	me_checkcompat gUnknown_Debug_845E306, unkConstant, unkConstant, 0x4, VERSION_MASK
+gDebugMysteryEventLuvdiscGiftScript::
+	me_checkcompat gDebugMysteryEventLuvdiscGiftScript, unkConstant, unkConstant, 0x4, VERSION_MASK
 	me_runscript _0845E329
 	me_setmsg MEVENT_STATUS_SUCCESS, _0845E34F
 	me_setmsg MEVENT_STATUS_FAILURE, _0845E387
@@ -221,69 +221,69 @@ _0845E387:
 	.string "aufgenommen werden.$"
 .endif @ GERMAN
 
-gUnknown_Debug_845E3E0::
-	me_checkcompat gUnknown_Debug_845E3E0, unkConstant, unkConstant, 0x4, VERSION_MASK
+gDebugMysteryEventMarineRibbonScript::
+	me_checkcompat gDebugMysteryEventMarineRibbonScript, unkConstant, unkConstant, 0x4, VERSION_MASK
 	me_crc 0x0, _0845E3FE, _0845E3FEEnd
 _0845E3FE:
 	me_giveribbon MARINE_RIBBON - FIRST_GIFT_RIBBON, 0x1
 	me_end
 _0845E3FEEnd:
 	.size _0845E3FE, _0845E3FEEnd - _0845E3FE
-gUnknown_Debug_845E3E0End::
+gDebugMysteryEventMarineRibbonScriptEnd::
 
-gUnknown_Debug_845E402::
-	me_checkcompat gUnknown_Debug_845E402, unkConstant, unkConstant, 0x4, VERSION_MASK
+gDebugMysteryEventNationalDexScript::
+	me_checkcompat gDebugMysteryEventNationalDexScript, unkConstant, unkConstant, 0x4, VERSION_MASK
 	me_crc 0x0, _0845E420, _0845E420End
 _0845E420:
 	me_givenationaldex
 	me_end
 _0845E420End:
 	.size _0845E420, _0845E420End - _0845E420
-gUnknown_Debug_845E402End::
+gDebugMysteryEventNationalDexScriptEnd::
 
-gUnknown_Debug_845E422::
-	me_checkcompat gUnknown_Debug_845E422, unkConstant, unkConstant, 0x4, VERSION_MASK
+gDebugMysteryEventRareWordScript::
+	me_checkcompat gDebugMysteryEventRareWordScript, unkConstant, unkConstant, 0x4, VERSION_MASK
 	me_crc 0x0, _0845E440, _0845E440End
 _0845E440:
 	me_addrareword EC_INDEX(EC_WORD_YES_SIR_EXCL)
 	me_end
 _0845E440End:
 	.size _0845E440, _0845E440End - _0845E440
-gUnknown_Debug_845E422End::
+gDebugMysteryEventRareWordScriptEnd::
 
-gUnknown_Debug_845E443::
-	me_checkcompat gUnknown_Debug_845E443, unkConstant, unkConstant, 0x4, VERSION_MASK
+gDebugMysteryEventPokemonGiftScript::
+	me_checkcompat gDebugMysteryEventPokemonGiftScript, unkConstant, unkConstant, 0x4, VERSION_MASK
 	me_crc 0x0, _0845E461, _0845E461End
 _0845E461:
-	me_givepokemon gUnknown_Debug_845E467
+	me_givepokemon gDebugMysteryEventPokemonGiftData
 	me_end
 
-gUnknown_Debug_845E467::
+gDebugMysteryEventPokemonGiftData::
 	.space 100
 
-gUnknown_Debug_845E4CB::
+gDebugMysteryEventPokemonGiftMailData::
 	.space 36
 _0845E461End:
 	.size _0845E461, _0845E461End - _0845E461
-gUnknown_Debug_845E443End::
+gDebugMysteryEventPokemonGiftScriptEnd::
 
-gUnknown_Debug_845E4EF::
-	me_checkcompat gUnknown_Debug_845E4EF, unkConstant, unkConstant, 0x4, VERSION_MASK
-	me_addtrainer gUnknown_Debug_845E506
+gDebugMysteryEventEReaderTrainerScript::
+	me_checkcompat gDebugMysteryEventEReaderTrainerScript, unkConstant, unkConstant, 0x4, VERSION_MASK
+	me_addtrainer gDebugMysteryEventEReaderTrainerData
 	me_end
 
-gUnknown_Debug_845E506::
+gDebugMysteryEventEReaderTrainerData::
 	.space 256
-gUnknown_Debug_845E4EFEnd::
+gDebugMysteryEventEReaderTrainerScriptEnd::
 
-gUnknown_Debug_845E606::
-	me_checkcompat gUnknown_Debug_845E606, unkConstant, unkConstant, 0x4, VERSION_MASK
+gDebugMysteryEventResetRtcScript::
+	me_checkcompat gDebugMysteryEventResetRtcScript, unkConstant, unkConstant, 0x4, VERSION_MASK
 	me_enableresetrtc
 	me_end
-gUnknown_Debug_845E606End::
+gDebugMysteryEventResetRtcScriptEnd::
 
-gUnknown_Debug_845E619::
-	me_checkcompat gUnknown_Debug_845E619, unkConstant, unkConstant, 0x4, VERSION_MASK
+gDebugMysteryEventGanlonBerryScript::
+	me_checkcompat gDebugMysteryEventGanlonBerryScript, unkConstant, unkConstant, 0x4, VERSION_MASK
 	me_checksum 0x0, _0845E637, _0845E637End
 _0845E637:
 	me_initramscript MAP_PETALBURG_CITY_GYM, LOCALID_PETALBURG_GYM_NORMAN, _0845E683, _0845E683End
@@ -338,10 +338,10 @@ _0845E637End:
 	.size _0845E637, _0845E637End - _0845E637
 _0845E683End:
 	.size _0845E683, _0845E683End - _0845E683
-gUnknown_Debug_845E619End::
+gDebugMysteryEventGanlonBerryScriptEnd::
 
-gUnknown_Debug_845E712::
-	me_checkcompat gUnknown_Debug_845E712, unkConstant, unkConstant, 0x4, VERSION_MASK
+gDebugMysteryEventRegisteelDollScript::
+	me_checkcompat gDebugMysteryEventRegisteelDollScript, unkConstant, unkConstant, 0x4, VERSION_MASK
 	me_crc 0x0, _0845E730, _0845E730End
 _0845E730:
 	me_runscript _0845E736
@@ -378,16 +378,16 @@ _0845E771:
 
 _0845E730End:
 	.size _0845E730, _0845E730End - _0845E730
-gUnknown_Debug_845E712End::
+gDebugMysteryEventRegisteelDollScriptEnd::
 
-gUnknown_Debug_845E797::
-	me_checkcompat gUnknown_Debug_845E797, unkConstant, unkConstant, 0x4, VERSION_MASK
-	me_crc 0x0, gUnknown_Debug_845E7B5, gUnknown_Debug_845E7B5End
-gUnknown_Debug_845E7B5::
+gDebugMysteryEventRecordMixingGiftScript::
+	me_checkcompat gDebugMysteryEventRecordMixingGiftScript, unkConstant, unkConstant, 0x4, VERSION_MASK
+	me_crc 0x0, gDebugMysteryEventRecordMixingGiftData, gDebugMysteryEventRecordMixingGiftDataEnd
+gDebugMysteryEventRecordMixingGiftData::
 	me_setrecordmixinggift 0x1, 0x3, ITEM_POTION
 	me_end
-gUnknown_Debug_845E7B5End:
-	.size gUnknown_Debug_845E7B5, gUnknown_Debug_845E7B5End - gUnknown_Debug_845E7B5
-gUnknown_Debug_845E797End::
+gDebugMysteryEventRecordMixingGiftDataEnd:
+	.size gDebugMysteryEventRecordMixingGiftData, gDebugMysteryEventRecordMixingGiftDataEnd - gDebugMysteryEventRecordMixingGiftData
+gDebugMysteryEventRecordMixingGiftScriptEnd::
 
 .endif @ DEBUG
