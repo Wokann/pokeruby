@@ -207,7 +207,7 @@ static const u8 gNonSelectedItemFormattedText[] = _("{STR_VAR_1}{CLEAR_TO 80}");
 static const u8 gSelectedItemFormattedText[] = _("{COLOR RED}{STR_VAR_1}{CLEAR_TO 80}");
 static const u8 gNonSelectedItemQuantityFormatText[] = _("{STR_VAR_1}");
 static const u8 gSelectedItemQuantityFormatText[] = _("{COLOR RED}{STR_VAR_1}");
-static const u8 gUnknown_08406330[] = _("{CLEAR_TO 32}");
+static const u8 sEmptyItemQuantityText[] = _("{CLEAR_TO 32}");
 
 void NewGameInitPCItems(void)
 {
@@ -833,57 +833,57 @@ static void ItemStorage_FinishItemSwap(u8 taskId, bool8 canceled)
     }
 }
 
-static void ItemStorage_DrawItemQuantity(u16 value, enum StringConvertMode mode, u8 arg3, u8 n, int isSwapSelected)
+static void ItemStorage_DrawItemQuantity(u16 value, enum StringConvertMode mode, u8 y, u8 n, int isSwapSelected)
 {
     ConvertIntToItemQuantityString(gStringVar1, value, mode, n);
 
     if(isSwapSelected != FALSE)
-        Menu_PrintText(gSelectedItemQuantityFormatText, 0x1A, arg3);
+        Menu_PrintText(gSelectedItemQuantityFormatText, 0x1A, y);
     else
-        Menu_PrintText(gNonSelectedItemQuantityFormatText, 0x1A, arg3);
+        Menu_PrintText(gNonSelectedItemQuantityFormatText, 0x1A, y);
 }
 
-static void ItemStorage_DrawItemVoidQuantity(u8 var)
+static void ItemStorage_DrawItemVoidQuantity(u8 y)
 {
-    Menu_PrintText(gUnknown_08406330, 0x19, var);
+    Menu_PrintText(sEmptyItemQuantityText, 0x19, y);
 }
 
-static void ItemStorage_DrawItemName(struct ItemSlot *itemSlot, u8 var, int isSwapSelected)
+static void ItemStorage_DrawItemName(struct ItemSlot *itemSlot, u8 y, int isSwapSelected)
 {
     CopyItemName(itemSlot->itemId, gStringVar1);
 
     if(isSwapSelected != FALSE)
-        Menu_PrintText(gSelectedItemFormattedText, 16, var);
+        Menu_PrintText(gSelectedItemFormattedText, 16, y);
     else
-        Menu_PrintText(gNonSelectedItemFormattedText, 16, var);
+        Menu_PrintText(gNonSelectedItemFormattedText, 16, y);
 }
 
-static void ItemStorage_DrawNormalItemEntry(struct ItemSlot *itemSlot, u8 var, int var2)
+static void ItemStorage_DrawNormalItemEntry(struct ItemSlot *itemSlot, u8 y, int isSwapSelected)
 {
-    ItemStorage_DrawItemName(itemSlot, var, var2);
-    ItemStorage_DrawItemQuantity(itemSlot->quantity, STR_CONV_MODE_RIGHT_ALIGN, var, 3, var2);
+    ItemStorage_DrawItemName(itemSlot, y, isSwapSelected);
+    ItemStorage_DrawItemQuantity(itemSlot->quantity, STR_CONV_MODE_RIGHT_ALIGN, y, 3, isSwapSelected);
 }
 
-static void ItemStorage_DrawKeyItemEntry(struct ItemSlot *itemSlot, u8 var, int var2)
+static void ItemStorage_DrawKeyItemEntry(struct ItemSlot *itemSlot, u8 y, int isSwapSelected)
 {
-    ItemStorage_DrawItemName(itemSlot, var, var2);
-    ItemStorage_DrawItemVoidQuantity(var);
+    ItemStorage_DrawItemName(itemSlot, y, isSwapSelected);
+    ItemStorage_DrawItemVoidQuantity(y);
 }
 
-static void ItemStorage_DrawTMHMEntry(struct ItemSlot *itemSlot, u8 var, int var2)
+static void ItemStorage_DrawTMHMEntry(struct ItemSlot *itemSlot, u8 y, int isSwapSelected)
 {
-    ItemStorage_DrawItemName(itemSlot, var, var2);
+    ItemStorage_DrawItemName(itemSlot, y, isSwapSelected);
 
     if(itemSlot->itemId < ITEM_HM_CUT)
-        ItemStorage_DrawItemQuantity(itemSlot->quantity, STR_CONV_MODE_RIGHT_ALIGN, var, 3, var2);
+        ItemStorage_DrawItemQuantity(itemSlot->quantity, STR_CONV_MODE_RIGHT_ALIGN, y, 3, isSwapSelected);
     else
-        ItemStorage_DrawItemVoidQuantity(var); // HMs do not have a quantity.
+        ItemStorage_DrawItemVoidQuantity(y); // HMs do not have a quantity.
 }
 
 static void ItemStorage_DrawItemList(u8 taskId)
 {
     s16 *data = TASK.data;
-    int tempArg;
+    int isSwapSelected;
     u16 i;
     u16 yCoord = 0;
 
@@ -898,23 +898,23 @@ static void ItemStorage_DrawItemList(u8 taskId)
         }
         else
         {
-            tempArg = 0;
+            isSwapSelected = 0;
 
             if (SWITCH_MODE_ACTIVE != FALSE && i == SWAP_ITEM_INDEX)
-                tempArg = 1;
+                isSwapSelected = 1;
 
             switch (GetPocketByItemId(gSaveBlock1.pcItems[i].itemId) - 1)
             {
             case ITEMS_POCKET:
             case BALLS_POCKET:
             case BERRIES_POCKET:
-                ItemStorage_DrawNormalItemEntry((struct ItemSlot *)&gSaveBlock1.pcItems[i], yCoord + 2, tempArg);
+                ItemStorage_DrawNormalItemEntry((struct ItemSlot *)&gSaveBlock1.pcItems[i], yCoord + 2, isSwapSelected);
                 break;
             case KEYITEMS_POCKET:
-                ItemStorage_DrawKeyItemEntry((struct ItemSlot *)&gSaveBlock1.pcItems[i], yCoord + 2, tempArg);
+                ItemStorage_DrawKeyItemEntry((struct ItemSlot *)&gSaveBlock1.pcItems[i], yCoord + 2, isSwapSelected);
                 break;
             case TMHM_POCKET:
-                ItemStorage_DrawTMHMEntry((struct ItemSlot *)&gSaveBlock1.pcItems[i], yCoord + 2, tempArg);
+                ItemStorage_DrawTMHMEntry((struct ItemSlot *)&gSaveBlock1.pcItems[i], yCoord + 2, isSwapSelected);
                 break;
             }
         }
