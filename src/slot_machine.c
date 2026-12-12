@@ -315,7 +315,7 @@ struct SlotMachineEwramStruct
     /*0x43*/ u8 reelTimeSmokeSpriteId;
     /*0x44*/ u8 flashMatchLineSpriteIds[NUM_MATCH_LINES];
     /*0x49*/ u8 reelTimeMachineSpriteIds[2];
-    /*0x49*/ u8 reelTimeNumberSpriteIds[3];
+    /*0x4B*/ u8 reelTimeNumberSpriteIds[3];
     /*0x4E*/ u8 reelTimeShadowSpriteIds[2];
     /*0x50*/ u8 reelTimeBoltSpriteIds[2];
     /*0x52*/ u8 reelTimePikachuAuraSpriteIds[2];
@@ -327,17 +327,17 @@ struct SlotMachineEwramStruct
     /*0x60*/ u16 backupMapMusic;
     /*0x64*/ MainCallback prevMainCb;
 #if DEBUG
-             u32 unk68;
-             u32 unk6C;
-             u32 unk70;
-             u32 unk74;
-             u32 unk78;
-             u32 unk7C;
-             u32 unk80;
-             u32 unk84;
-             u32 unk88;
-             u32 unk8C;
-             s32 unk90;
+             u32 debugSpinCount;
+             u32 debugPayoutTotal;
+             u32 debugBiasDrawsCherry;
+             u32 debugBiasDrawsReplay;
+             u32 debugBiasDrawsLotad;
+             u32 debugBiasDrawsAzurill;
+             u32 debugBiasDrawsPower;
+             u32 debugBiasDrawsMixed7;
+             u32 debugBiasDrawsStraight7;
+             u32 debugBiasDrawsReelTime;
+             s32 debugMatchedStraight7Count;
 #endif
 };
 
@@ -360,13 +360,13 @@ static void CB2_SlotMachineSetup(void);
 static void CB2_SlotMachine(void);
 static void PlaySlotMachine_Internal(u8 machineId, MainCallback exitCallback);
 static void SlotMachineDummyTask(u8 taskId);
-static void SlotMachineSetup_0_0(void);
+static void SlotMachineSetup_DisableDisplayAndCallbacks(void);
 static void SlotMachineSetup_InitVBlank(void);
 static void SlotMachineSetup_InitVRAM(void);
 static void SlotMachineSetup_InitOAM(void);
 static void SlotMachineSetup_InitGpuRegs(void);
 static void InitSlotMachine(void);
-static void SlotMachineSetup_3_0(void);
+static void SlotMachineSetup_InitTextWindow(void);
 static void SlotMachineSetup_InitPalsSpritesTasks(void);
 static void SlotMachineSetup_LoadGfxAndTilemaps(void);
 static void CreateSlotMachineSprites(void);
@@ -401,9 +401,9 @@ static bool8 SlotTask_WaitMsg_MaxCoins(struct Task *task);
 static bool8 SlotTask_PrintMsg_NoMoreCoins(struct Task *task);
 static bool8 SlotTask_WaitMsg_NoMoreCoins(struct Task *task);
 static bool8 SlotTask_EndGame(struct Task *task);
-static bool8 sub_8102460(struct Task *task);
+static bool8 SlotTask_ReturnToPreviousCallback(struct Task *task);
 #if DEBUG
-static bool8 debug_sub_8116E74(struct Task *);
+static bool8 SlotTask_WaitDebugMenu(struct Task *);
 #endif
 static void DrawMachineBias(void);
 static void ResetBiasFailure(void);
@@ -507,7 +507,7 @@ static void InfoBox_FadeIn(struct Task *task);
 static void InfoBox_WaitFade(struct Task *task);
 static void InfoBox_DrawWindow(struct Task *task);
 static void InfoBox_WaitInput(struct Task *task);
-static void sub_8104BFC(struct Task *task);
+static void InfoBox_RestoreSlotMachineDisplay(struct Task *task);
 static void InfoBox_FreeTask(struct Task *task);
 static void CreateDigitalDisplayTask(void);
 static void CreateDigitalDisplayScene(u8 id);
@@ -552,21 +552,21 @@ static void SetReelButtonTilemap(s16 offset, u16 topLeft, u16 topRight, u16 bott
 static void LoadInfoBoxTilemap(void);
 
 #if DEBUG
-static void debug_sub_811B5D0(void);
-static void debug_sub_811B620(void);
-static void debug_sub_811B5B4(s32 *, s32);
-static void debug_sub_811B894(void);
-static u8 debug_sub_811B634(void);
-static void debug_sub_811B654(u8 taskId);
+static void DebugSlot_ResetCounters(void);
+static void DebugSlot_OpenMenu(void);
+static void DebugSlot_AddCounterClamped(s32 *, s32);
+static void DebugSlot_CheckErrors(void);
+static u8 DebugSlot_IsMenuClosed(void);
+static void Task_DebugSlotMenu(u8 taskId);
 #endif
 
 #if DEBUG
-static u8 unk_debug_bss_1_0;
-static u8 unk_debug_bss_1_1;
-static u8 unk_debug_bss_1_2;
-static u8 unk_debug_bss_1_3;
-static u8 unk_debug_bss_1_4;
-static u32 unk_debug_bss_1_8;
+static u8 sDebugSlotSelectedBias;
+static u8 sDebugSlotEnabled;
+static u8 sDebugSlotForceBiasPending;
+static u8 sDebugSlotForcedBias;
+static u8 sDebugSlotAutoSpinEnabled;
+static u32 sDebugSlotAutoStopTimer;
 #endif
 
 static struct SlotMachineEwramStruct *const sSlotMachine = eSlotMachine;
@@ -581,17 +581,17 @@ static const u16 sBiasesRegular[5];
 void PlaySlotMachine(u8 machineId, MainCallback exitCallback)
 {
 #if DEBUG
-    unk_debug_bss_1_1 = 0;
+    sDebugSlotEnabled = 0;
 #endif
     PlaySlotMachine_Internal(machineId, exitCallback);
     SetMainCallback2(CB2_SlotMachineSetup);
 }
 
 #if DEBUG
-void debug_sub_811609C(u8 a, void (*func)(void))
+void Debug_PlaySlotMachine(u8 machineId, void (*exitCallback)(void))
 {
-    unk_debug_bss_1_1 = 1;
-    PlaySlotMachine_Internal(a, func);
+    sDebugSlotEnabled = 1;
+    PlaySlotMachine_Internal(machineId, exitCallback);
     SetMainCallback2(CB2_SlotMachineSetup);
 }
 #endif
@@ -601,7 +601,7 @@ static void CB2_SlotMachineSetup(void)
     switch (gMain.state)
     {
         case 0:
-            SlotMachineSetup_0_0();
+            SlotMachineSetup_DisableDisplayAndCallbacks();
             InitSlotMachine();
             gMain.state++;
             break;
@@ -615,7 +615,7 @@ static void CB2_SlotMachineSetup(void)
             gMain.state++;
             break;
         case 3:
-            SlotMachineSetup_3_0();
+            SlotMachineSetup_InitTextWindow();
             gMain.state++;
             break;
         case 4:
@@ -678,7 +678,7 @@ static void SlotMachineDummyTask(u8 taskId)
 {
 }
 
-static void SlotMachineSetup_0_0(void)
+static void SlotMachineSetup_DisableDisplayAndCallbacks(void)
 {
     SetVBlankCallback(NULL);
     SetHBlankCallback(NULL);
@@ -764,13 +764,13 @@ static void InitSlotMachine(void)
         sSlotMachine->reelPixelOffsets[i] %= REEL_HEIGHT;
     }
 #if DEBUG
-    debug_sub_811B5D0();
-    if (unk_debug_bss_1_1 != 0)
+    DebugSlot_ResetCounters();
+    if (sDebugSlotEnabled != 0)
         sSlotMachine->coins = 1000;
 #endif
 }
 
-static void SlotMachineSetup_3_0(void)
+static void SlotMachineSetup_InitTextWindow(void)
 {
     Text_LoadWindowTemplate(&gSlotMachineMainWindowTemplate);
     InitMenuWindow(&gSlotMachineMainWindowTemplate);
@@ -843,9 +843,9 @@ static bool8 (*const sSlotTasks[])(struct Task *task) =
     [SLOTTASK_MSG_NO_MORE_COINS] = SlotTask_PrintMsg_NoMoreCoins,
     [SLOTTASK_WAIT_MSG_NO_MORE_COINS] = SlotTask_WaitMsg_NoMoreCoins,
     [SLOTTASK_END] = SlotTask_EndGame,
-    [SLOTTASK_FREE] = sub_8102460,
+    [SLOTTASK_FREE] = SlotTask_ReturnToPreviousCallback,
 #if DEBUG
-    debug_sub_8116E74,
+    SlotTask_WaitDebugMenu,
 #endif
 };
 
@@ -905,7 +905,7 @@ static bool8 SlotTask_AskInsertBet(struct Task *task)
     sSlotMachine->state = SLOTTASK_BET_INPUT;
     if (
 #if DEBUG
-      (unk_debug_bss_1_1 == 0 || unk_debug_bss_1_4 == 0) &&
+      (sDebugSlotEnabled == 0 || sDebugSlotAutoSpinEnabled == 0) &&
 #endif
       sSlotMachine->coins >= MAX_COINS)
         sSlotMachine->state = SLOTTASK_MSG_MAX_COINS;
@@ -917,11 +917,11 @@ static bool8 SlotTask_HandleBetInput(struct Task *task)
     s16 i;
 
 #if DEBUG
-    if (unk_debug_bss_1_1 != 0 && unk_debug_bss_1_4 != 0)
+    if (sDebugSlotEnabled != 0 && sDebugSlotAutoSpinEnabled != 0)
     {
         if (sSlotMachine->coins <= MAX_BET || JOY_HELD(B_BUTTON))
         {
-            unk_debug_bss_1_4 = 0;
+            sDebugSlotAutoSpinEnabled = 0;
         }
         else
         {
@@ -934,9 +934,9 @@ static bool8 SlotTask_HandleBetInput(struct Task *task)
             return 0;
         }
     }
-    if (unk_debug_bss_1_1 != 0 && JOY_NEW(START_BUTTON))
+    if (sDebugSlotEnabled != 0 && JOY_NEW(START_BUTTON))
     {
-        debug_sub_811B620();
+        DebugSlot_OpenMenu();
         sSlotMachine->state = 29;
         return 0;
     }
@@ -980,7 +980,7 @@ static bool8 SlotTask_HandleBetInput(struct Task *task)
     return FALSE;
 }
 
-static void sub_8101F2C(const u8 *str)
+static void PrintSlotMachineDialogue(const u8 *str)
 {
     Menu_DisplayDialogueFrame();
     Menu_PrintText(str, 2, 15);
@@ -988,7 +988,7 @@ static void sub_8101F2C(const u8 *str)
 
 static bool8 SlotTask_PrintMsg_Need3Coins(struct Task *task)
 {
-    sub_8101F2C(gText_YouDontHaveThreeCoins);
+    PrintSlotMachineDialogue(gText_YouDontHaveThreeCoins);
     sSlotMachine->state = SLOTTASK_WAIT_MSG_NEED_3_COINS;
     return FALSE;
 }
@@ -1032,8 +1032,8 @@ static bool8 SlotTask_StartSpin(struct Task *task)
     if (sSlotMachine->reelTimeSpinsLeft)
         sSlotMachine->reelSpeed = ReelTimeSpeed();
 #if DEBUG
-    if (unk_debug_bss_1_1 != 0)
-        debug_sub_811B5B4(&sSlotMachine->unk68, 1);
+    if (sDebugSlotEnabled != 0)
+        DebugSlot_AddCounterClamped(&sSlotMachine->debugSpinCount, 1);
 #endif
     return FALSE;
 }
@@ -1054,8 +1054,8 @@ static bool8 SlotTask_ResetBiasFailure(struct Task *task)
     if (++task->tTimer >= 30)
     {
 #if DEBUG
-        if (unk_debug_bss_1_1 != 0 && unk_debug_bss_1_4 != 0)
-            unk_debug_bss_1_8 = (Random() & 0x1F) + 1;
+        if (sDebugSlotEnabled != 0 && sDebugSlotAutoSpinEnabled != 0)
+            sDebugSlotAutoStopTimer = (Random() & 0x1F) + 1;
 #endif
         ResetBiasFailure();
         sSlotMachine->state = SLOTTASK_WAIT_REEL_STOP;
@@ -1066,15 +1066,15 @@ static bool8 SlotTask_ResetBiasFailure(struct Task *task)
 static bool8 SlotTask_WaitReelStop(struct Task *task)
 {
 #if DEBUG
-    if (unk_debug_bss_1_1 != 0 && unk_debug_bss_1_4 != 0)
+    if (sDebugSlotEnabled != 0 && sDebugSlotAutoSpinEnabled != 0)
     {
-        unk_debug_bss_1_8--;
-        if (unk_debug_bss_1_8 == 0)
+        sDebugSlotAutoStopTimer--;
+        if (sDebugSlotAutoStopTimer == 0)
         {
             PlaySE(SE_CONTEST_PLACE);
             StopSlotReel(sSlotMachine->currentReel);
             PressStopReelButton(sSlotMachine->currentReel);
-            unk_debug_bss_1_8 = (Random() & 0x1F) + 1;
+            sDebugSlotAutoStopTimer = (Random() & 0x1F) + 1;
             sSlotMachine->state = SLOTTASK_WAIT_ALL_REELS_STOP;
         }
         return FALSE;
@@ -1101,7 +1101,7 @@ static bool8 SlotTask_WaitAllReelsStop(struct Task *task)
         {
             sSlotMachine->state = SLOTTASK_CHECK_MATCHES;
 #if DEBUG
-            switch (unk_debug_bss_1_0)
+            switch (sDebugSlotSelectedBias)
             {
             case BIAS_CHERRY:
                 sSlotMachine->reelPositions[0] = 20;
@@ -1158,14 +1158,14 @@ bool8 SlotTask_CheckMatches(struct Task *task)
 #if DEBUG
     else
     {
-        debug_sub_811B894();
+        DebugSlot_CheckErrors();
     }
 #endif
 
     if (sSlotMachine->matches)
     {
 #if DEBUG
-        debug_sub_811B5B4(&sSlotMachine->unk6C, sSlotMachine->payout);
+        DebugSlot_AddCounterClamped(&sSlotMachine->debugPayoutTotal, sSlotMachine->payout);
 #endif
         sSlotMachine->state = SLOTTASK_WAIT_PAYOUT;
         AwardPayout();
@@ -1299,7 +1299,7 @@ static bool8 SlotTask_NoMatches(struct Task *task)
 
 static bool8 SlotTask_AskQuit(struct Task *task)
 {
-    sub_8101F2C(gText_QuitTheGame);
+    PrintSlotMachineDialogue(gText_QuitTheGame);
     DisplayYesNoMenu(21, 7, 1);
     sub_814AB84();
     sSlotMachine->state = SLOTTASK_HANDLE_QUIT_INPUT;
@@ -1328,7 +1328,7 @@ static bool8 SlotTask_HandleQuitInput(struct Task *task)
 
 static bool8 SlotTask_PrintMsg_MaxCoins(struct Task *task)
 {
-    sub_8101F2C(gText_YouveGot9999Coins);
+    PrintSlotMachineDialogue(gText_YouveGot9999Coins);
     sSlotMachine->state = SLOTTASK_WAIT_MSG_MAX_COINS;
     return FALSE;
 }
@@ -1345,7 +1345,7 @@ static bool8 SlotTask_WaitMsg_MaxCoins(struct Task *task)
 
 static bool8 SlotTask_PrintMsg_NoMoreCoins(struct Task *task)
 {
-    sub_8101F2C(gText_YouveRunOutOfCoins);
+    PrintSlotMachineDialogue(gText_YouveRunOutOfCoins);
     sSlotMachine->state = SLOTTASK_WAIT_MSG_NO_MORE_COINS;
     return FALSE;
 }
@@ -1363,7 +1363,7 @@ static bool8 SlotTask_WaitMsg_NoMoreCoins(struct Task *task)
 static bool8 SlotTask_EndGame(struct Task *task)
 {
 #if DEBUG
-    if (unk_debug_bss_1_1 == 0)
+    if (sDebugSlotEnabled == 0)
         gSaveBlock1.coins = sSlotMachine->coins;
 #else
     gSaveBlock1.coins = sSlotMachine->coins;
@@ -1373,7 +1373,7 @@ static bool8 SlotTask_EndGame(struct Task *task)
     return FALSE;
 }
 
-static bool8 sub_8102460(struct Task *task)
+static bool8 SlotTask_ReturnToPreviousCallback(struct Task *task)
 {
     if (!gPaletteFade.active)
     {
@@ -1387,9 +1387,9 @@ static bool8 sub_8102460(struct Task *task)
 
 #if DEBUG
 
-static bool8 debug_sub_8116E74(struct Task *task)
+static bool8 SlotTask_WaitDebugMenu(struct Task *task)
 {
-    if (debug_sub_811B634() != 0)
+    if (DebugSlot_IsMenuClosed() != 0)
         sSlotMachine->state = SLOTTASK_BET_INPUT;
     return FALSE;
 }
@@ -1403,27 +1403,27 @@ static void DrawMachineBias(void)
     if (sSlotMachine->reelTimeSpinsLeft == 0)
     {
 #if DEBUG
-        if (unk_debug_bss_1_1 != 0 && unk_debug_bss_1_2 != 0)
+        if (sDebugSlotEnabled != 0 && sDebugSlotForceBiasPending != 0)
         {
-            sSlotMachine->machineBias = unk_debug_bss_1_3;
-            unk_debug_bss_1_2 = 0;
-            unk_debug_bss_1_3 = 0;
+            sSlotMachine->machineBias = sDebugSlotForcedBias;
+            sDebugSlotForceBiasPending = 0;
+            sDebugSlotForcedBias = 0;
             if (sSlotMachine->machineBias & BIAS_STRAIGHT_7)
-                debug_sub_811B5B4(&sSlotMachine->unk88, 1);
+                DebugSlot_AddCounterClamped(&sSlotMachine->debugBiasDrawsStraight7, 1);
             if (sSlotMachine->machineBias & BIAS_MIXED_7)
-                debug_sub_811B5B4(&sSlotMachine->unk84, 1);
+                DebugSlot_AddCounterClamped(&sSlotMachine->debugBiasDrawsMixed7, 1);
             if (sSlotMachine->machineBias & BIAS_REELTIME)
-                debug_sub_811B5B4(&sSlotMachine->unk8C, 1);
+                DebugSlot_AddCounterClamped(&sSlotMachine->debugBiasDrawsReelTime, 1);
             if (sSlotMachine->machineBias & BIAS_POWER)
-                debug_sub_811B5B4(&sSlotMachine->unk80, 1);
+                DebugSlot_AddCounterClamped(&sSlotMachine->debugBiasDrawsPower, 1);
             if (sSlotMachine->machineBias & BIAS_AZURILL)
-                debug_sub_811B5B4(&sSlotMachine->unk7C, 1);
+                DebugSlot_AddCounterClamped(&sSlotMachine->debugBiasDrawsAzurill, 1);
             if (sSlotMachine->machineBias & BIAS_LOTAD)
-                debug_sub_811B5B4(&sSlotMachine->unk78, 1);
+                DebugSlot_AddCounterClamped(&sSlotMachine->debugBiasDrawsLotad, 1);
             if (sSlotMachine->machineBias & BIAS_REPLAY)
-                debug_sub_811B5B4(&sSlotMachine->unk74, 1);
+                DebugSlot_AddCounterClamped(&sSlotMachine->debugBiasDrawsReplay, 1);
             if (sSlotMachine->machineBias & BIAS_CHERRY)
-                debug_sub_811B5B4(&sSlotMachine->unk70, 1);
+                DebugSlot_AddCounterClamped(&sSlotMachine->debugBiasDrawsCherry, 1);
             return;
         }
 #endif
@@ -1437,11 +1437,11 @@ static void DrawMachineBias(void)
                     sSlotMachine->machineBias |= sBiasesSpecial[whichBias];
 #if DEBUG
                     if (sSlotMachine->machineBias & BIAS_STRAIGHT_7)
-                        debug_sub_811B5B4(&sSlotMachine->unk88, 1);
+                        DebugSlot_AddCounterClamped(&sSlotMachine->debugBiasDrawsStraight7, 1);
                     if (sSlotMachine->machineBias & BIAS_MIXED_7)
-                        debug_sub_811B5B4(&sSlotMachine->unk84, 1);
+                        DebugSlot_AddCounterClamped(&sSlotMachine->debugBiasDrawsMixed7, 1);
                     if (sSlotMachine->machineBias & BIAS_REELTIME)
-                        debug_sub_811B5B4(&sSlotMachine->unk8C, 1);
+                        DebugSlot_AddCounterClamped(&sSlotMachine->debugBiasDrawsReelTime, 1);
 #endif
                     if (whichBias != 1)
                     {
@@ -1455,15 +1455,15 @@ static void DrawMachineBias(void)
                 sSlotMachine->machineBias |= sBiasesRegular[whichBias];
 #if DEBUG
                 if (sSlotMachine->machineBias & BIAS_POWER)
-                    debug_sub_811B5B4(&sSlotMachine->unk80, 1);
+                    DebugSlot_AddCounterClamped(&sSlotMachine->debugBiasDrawsPower, 1);
                 if (sSlotMachine->machineBias & BIAS_AZURILL)
-                    debug_sub_811B5B4(&sSlotMachine->unk7C, 1);
+                    DebugSlot_AddCounterClamped(&sSlotMachine->debugBiasDrawsAzurill, 1);
                 if (sSlotMachine->machineBias & BIAS_LOTAD)
-                    debug_sub_811B5B4(&sSlotMachine->unk78, 1);
+                    DebugSlot_AddCounterClamped(&sSlotMachine->debugBiasDrawsLotad, 1);
                 if (sSlotMachine->machineBias & BIAS_REPLAY)
-                    debug_sub_811B5B4(&sSlotMachine->unk74, 1);
+                    DebugSlot_AddCounterClamped(&sSlotMachine->debugBiasDrawsReplay, 1);
                 if (sSlotMachine->machineBias & BIAS_CHERRY)
-                    debug_sub_811B5B4(&sSlotMachine->unk70, 1);
+                    DebugSlot_AddCounterClamped(&sSlotMachine->debugBiasDrawsCherry, 1);
 #endif
             }
         }
@@ -3336,7 +3336,7 @@ static void (*const sInfoBoxTasks[])(struct Task *task) =
     InfoBox_WaitFade,
     InfoBox_WaitInput,
     InfoBox_WaitFade,
-    sub_8104BFC,
+    InfoBox_RestoreSlotMachineDisplay,
     InfoBox_WaitFade,
     InfoBox_FreeTask
 };
@@ -3377,7 +3377,7 @@ static void InfoBox_WaitInput(struct Task *task)
     }
 }
 
-static void sub_8104BFC(struct Task *task)
+static void InfoBox_RestoreSlotMachineDisplay(struct Task *task)
 {
     Menu_EraseScreen();
     BasicInitMenuWindow(&gSlotMachineMainWindowTemplate);
@@ -6889,54 +6889,54 @@ static const u16 sReelTimeWindow_Tilemap[] = INCBIN_U16("graphics/slot_machine/r
 
 #if DEBUG
 
-static void debug_sub_811B1C4(void)
+static void DebugSlot_ForceCherryBias(void)
 {
-    unk_debug_bss_1_3 |= BIAS_CHERRY;
-    unk_debug_bss_1_0 = (unk_debug_bss_1_0 == BIAS_CHERRY) ? 0 : BIAS_CHERRY;
+    sDebugSlotForcedBias |= BIAS_CHERRY;
+    sDebugSlotSelectedBias = (sDebugSlotSelectedBias == BIAS_CHERRY) ? 0 : BIAS_CHERRY;
 }
 
-static void debug_sub_811B1EC(void)
+static void DebugSlot_ForceReplayBias(void)
 {
-    unk_debug_bss_1_3 |= BIAS_REPLAY;
-    unk_debug_bss_1_0 = (unk_debug_bss_1_0 == BIAS_REPLAY) ? 0 : BIAS_REPLAY;
+    sDebugSlotForcedBias |= BIAS_REPLAY;
+    sDebugSlotSelectedBias = (sDebugSlotSelectedBias == BIAS_REPLAY) ? 0 : BIAS_REPLAY;
 }
 
-static void debug_sub_811B210(void)
+static void DebugSlot_ForceLotadBias(void)
 {
-    unk_debug_bss_1_3 |= BIAS_LOTAD;
-    unk_debug_bss_1_0 = (unk_debug_bss_1_0 == BIAS_LOTAD) ? 0 : BIAS_LOTAD;
+    sDebugSlotForcedBias |= BIAS_LOTAD;
+    sDebugSlotSelectedBias = (sDebugSlotSelectedBias == BIAS_LOTAD) ? 0 : BIAS_LOTAD;
 }
 
-static void debug_sub_811B238(void)
+static void DebugSlot_ForceAzurillBias(void)
 {
-    unk_debug_bss_1_3 |= BIAS_AZURILL;
-    unk_debug_bss_1_0 = (unk_debug_bss_1_0 == BIAS_AZURILL) ? 0 : BIAS_AZURILL;
+    sDebugSlotForcedBias |= BIAS_AZURILL;
+    sDebugSlotSelectedBias = (sDebugSlotSelectedBias == BIAS_AZURILL) ? 0 : BIAS_AZURILL;
 }
 
-static void debug_sub_811B260(void)
+static void DebugSlot_ForcePowerBias(void)
 {
-    unk_debug_bss_1_3 |= BIAS_POWER;
-    unk_debug_bss_1_0 = (unk_debug_bss_1_0 == BIAS_POWER) ? 0 : BIAS_POWER;
+    sDebugSlotForcedBias |= BIAS_POWER;
+    sDebugSlotSelectedBias = (sDebugSlotSelectedBias == BIAS_POWER) ? 0 : BIAS_POWER;
 }
 
-static void debug_sub_811B288(void)
+static void DebugSlot_ForceMixed7Bias(void)
 {
-    unk_debug_bss_1_3 |= BIAS_MIXED_7;
-    unk_debug_bss_1_0 = (unk_debug_bss_1_0 == BIAS_MIXED_7) ? 0 : BIAS_MIXED_7;
+    sDebugSlotForcedBias |= BIAS_MIXED_7;
+    sDebugSlotSelectedBias = (sDebugSlotSelectedBias == BIAS_MIXED_7) ? 0 : BIAS_MIXED_7;
 }
 
-static void debug_sub_811B2B0(void)
+static void DebugSlot_ForceStraight7Bias(void)
 {
-    unk_debug_bss_1_3 |= BIAS_STRAIGHT_7;
-    unk_debug_bss_1_0 = (unk_debug_bss_1_0 == BIAS_STRAIGHT_7) ? 0 : BIAS_STRAIGHT_7;
+    sDebugSlotForcedBias |= BIAS_STRAIGHT_7;
+    sDebugSlotSelectedBias = (sDebugSlotSelectedBias == BIAS_STRAIGHT_7) ? 0 : BIAS_STRAIGHT_7;
 }
 
-static void debug_sub_811B2D8(void)
+static void DebugSlot_ForceReelTimeBias(void)
 {
-    unk_debug_bss_1_3 |= BIAS_REELTIME;
+    sDebugSlotForcedBias |= BIAS_REELTIME;
 }
 
-static void debug_sub_811B2E8(void)
+static void DebugSlot_PrintMachineSetting(void)
 {
     u8 text[2];
 
@@ -6944,65 +6944,65 @@ static void debug_sub_811B2E8(void)
     Menu_PrintText(text, 6, 1);
 }
 
-static const u8 Str_841B1C4[] = DTR("SETTEI", "SET");
-static const u8 Str_841B1CB[] = DTR("MAWASITA", "TURNED");
-static const u8 Str_841B1D4[] = DTR("MODOSI", "RETURN");
-static const u8 Str_841B1DB[] = DTR("NOMARE", "CONSUMED");
-static const u8 Str_841B1E2[] = DTR("MAE　7", "BEFORE 7");
-static const u8 Str_841B1E8[] = DTR("LR  HENKOU", "LR: CHANGE");
-static const u8 Str_841B1F3[] = DTR("START  JIDOUSU", "START: AUTO");
-static const u8 Str_841B202[] = DTR("SELECT  SETTEI", "SELECT: FORCE");
+static const u8 sDebugSlotText_Setting[] = DTR("SETTEI", "SET");
+static const u8 sDebugSlotText_Spins[] = DTR("MAWASITA", "TURNED");
+static const u8 sDebugSlotText_Returned[] = DTR("MODOSI", "RETURN");
+static const u8 sDebugSlotText_Consumed[] = DTR("NOMARE", "CONSUMED");
+static const u8 sDebugSlotText_Before7[] = DTR("MAE　7", "BEFORE 7");
+static const u8 sDebugSlotText_ChangeMachine[] = DTR("LR  HENKOU", "LR: CHANGE");
+static const u8 sDebugSlotText_AutoSpin[] = DTR("START  JIDOUSU", "START: AUTO");
+static const u8 sDebugSlotText_ForceBias[] = DTR("SELECT  SETTEI", "SELECT: FORCE");
 // Irregular Romaji: 抽選 (ちゅうせん/chuusen)
-static const u8 Str_841B211[] = DTR("TYUHSEN", "DRAWINGS");
-static const u8 Str_841B219[] = _("CHERRY");
-static const u8 Str_841B220[] = _("REPLAY");
-static const u8 Str_841B227[] = DTR("HASUBO", "LOTAD");
-static const u8 Str_841B22E[] = DTR("RURIRI", "AZURILL");
-static const u8 Str_841B235[] = DTR("INAZU", "LIGHTNING");
-static const u8 Str_841B23B[] = _("REG");
-static const u8 Str_841B23F[] = _("BIG");
-static const u8 Str_841B243[] = DTR("BD", "REEL TIME");
-static const u8 Str_841B246[] = _("R7");
-static const u8 Str_841B249[] = _("B7");
-static const u8 Str_841B24C[] = DTR("A  COIN", "A: COIN");
-static const u8 Str_841B254[] = DTR("TYUHSEN", "DRAWINGS");
-static const u8 Str_841B25C[] = _("UD  100");
-static const u8 Str_841B264[] = _("LR  1000");
-static const u8 Str_841B26D[] = _("×");
+static const u8 sDebugSlotText_Drawings[] = DTR("TYUHSEN", "DRAWINGS");
+static const u8 sDebugSlotText_Cherry[] = _("CHERRY");
+static const u8 sDebugSlotText_Replay[] = _("REPLAY");
+static const u8 sDebugSlotText_Lotad[] = DTR("HASUBO", "LOTAD");
+static const u8 sDebugSlotText_Azurill[] = DTR("RURIRI", "AZURILL");
+static const u8 sDebugSlotText_Lightning[] = DTR("INAZU", "LIGHTNING");
+static const u8 sDebugSlotText_Reg[] = _("REG");
+static const u8 sDebugSlotText_Big[] = _("BIG");
+static const u8 sDebugSlotText_ReelTime[] = DTR("BD", "REEL TIME");
+static const u8 sDebugSlotText_Red7[] = _("R7");
+static const u8 sDebugSlotText_Blue7[] = _("B7");
+static const u8 sDebugSlotText_AdjustCoins[] = DTR("A  COIN", "A: COIN");
+static const u8 sDebugSlotText_SelectDrawing[] = DTR("TYUHSEN", "DRAWINGS");
+static const u8 sDebugSlotText_Adjust100[] = _("UD  100");
+static const u8 sDebugSlotText_Adjust1000[] = _("LR  1000");
+static const u8 sDebugSlotText_SelectionMarker[] = _("×");
 
-void debug_sub_811B310(void)
+void DebugSlot_DrawStats(void)
 {
     u8 text[5];
 
-    Menu_PrintText(Str_841B1C4, 1, 1);
-    Menu_PrintText(Str_841B1CB, 1, 3);
-    Menu_PrintText(Str_841B1D4, 1, 5);
-    Menu_PrintText(Str_841B1DB, 1, 7);
-    Menu_PrintText(Str_841B1E2, 1, 9);
-    Menu_PrintText(Str_841B1E8, 1, 11);
-    Menu_PrintText(Str_841B1F3, 1, 13);
-    Menu_PrintText(Str_841B202, 1, 15);
-    Menu_PrintText(Str_841B24C, 1, 17);
-    Menu_PrintText(Str_841B211, 15, 1);
-    Menu_PrintText(Str_841B219, 15, 3);
-    Menu_PrintText(Str_841B220, 15, 5);
-    Menu_PrintText(Str_841B227, 15, 7);
-    Menu_PrintText(Str_841B22E, 15, 9);
-    Menu_PrintText(Str_841B235, 15, 11);
-    Menu_PrintText(Str_841B23B, 15, 13);
-    Menu_PrintText(Str_841B23F, 15, 15);
-    Menu_PrintText(Str_841B243, 15, 17);
+    Menu_PrintText(sDebugSlotText_Setting, 1, 1);
+    Menu_PrintText(sDebugSlotText_Spins, 1, 3);
+    Menu_PrintText(sDebugSlotText_Returned, 1, 5);
+    Menu_PrintText(sDebugSlotText_Consumed, 1, 7);
+    Menu_PrintText(sDebugSlotText_Before7, 1, 9);
+    Menu_PrintText(sDebugSlotText_ChangeMachine, 1, 11);
+    Menu_PrintText(sDebugSlotText_AutoSpin, 1, 13);
+    Menu_PrintText(sDebugSlotText_ForceBias, 1, 15);
+    Menu_PrintText(sDebugSlotText_AdjustCoins, 1, 17);
+    Menu_PrintText(sDebugSlotText_Drawings, 15, 1);
+    Menu_PrintText(sDebugSlotText_Cherry, 15, 3);
+    Menu_PrintText(sDebugSlotText_Replay, 15, 5);
+    Menu_PrintText(sDebugSlotText_Lotad, 15, 7);
+    Menu_PrintText(sDebugSlotText_Azurill, 15, 9);
+    Menu_PrintText(sDebugSlotText_Lightning, 15, 11);
+    Menu_PrintText(sDebugSlotText_Reg, 15, 13);
+    Menu_PrintText(sDebugSlotText_Big, 15, 15);
+    Menu_PrintText(sDebugSlotText_ReelTime, 15, 17);
     if (sSlotMachine->luckyGame == FALSE)
-        Menu_PrintText(Str_841B246, 10, 9);
+        Menu_PrintText(sDebugSlotText_Red7, 10, 9);
     else
-        Menu_PrintText(Str_841B249, 10, 9);
+        Menu_PrintText(sDebugSlotText_Blue7, 10, 9);
 
 #define PRINT_NUMBER(n, x, y)                  \
     ConvertIntToDecimalStringN(text, n, STR_CONV_MODE_LEADING_ZEROS, 4); \
     Menu_PrintText(text, x, y);
 
-    PRINT_NUMBER(sSlotMachine->unk68, 10, 3);
-    PRINT_NUMBER(sSlotMachine->unk6C, 10, 5);
+    PRINT_NUMBER(sSlotMachine->debugSpinCount, 10, 3);
+    PRINT_NUMBER(sSlotMachine->debugPayoutTotal, 10, 5);
     PRINT_NUMBER(sSlotMachine->netCoinLoss, 10, 7);
 
 #if DEBUG_FIX
@@ -7010,22 +7010,22 @@ void debug_sub_811B310(void)
 #else
 #define OFFSET 20
 #endif
-    PRINT_NUMBER(sSlotMachine->unk70, OFFSET, 3);
-    PRINT_NUMBER(sSlotMachine->unk74, OFFSET, 5);
-    PRINT_NUMBER(sSlotMachine->unk78, OFFSET, 7);
-    PRINT_NUMBER(sSlotMachine->unk7C, OFFSET, 9);
-    PRINT_NUMBER(sSlotMachine->unk80, OFFSET, 11);
-    PRINT_NUMBER(sSlotMachine->unk84, OFFSET, 13);
-    PRINT_NUMBER(sSlotMachine->unk88, OFFSET, 15);
-    PRINT_NUMBER(sSlotMachine->unk8C, OFFSET, 17);
+    PRINT_NUMBER(sSlotMachine->debugBiasDrawsCherry, OFFSET, 3);
+    PRINT_NUMBER(sSlotMachine->debugBiasDrawsReplay, OFFSET, 5);
+    PRINT_NUMBER(sSlotMachine->debugBiasDrawsLotad, OFFSET, 7);
+    PRINT_NUMBER(sSlotMachine->debugBiasDrawsAzurill, OFFSET, 9);
+    PRINT_NUMBER(sSlotMachine->debugBiasDrawsPower, OFFSET, 11);
+    PRINT_NUMBER(sSlotMachine->debugBiasDrawsMixed7, OFFSET, 13);
+    PRINT_NUMBER(sSlotMachine->debugBiasDrawsStraight7, OFFSET, 15);
+    PRINT_NUMBER(sSlotMachine->debugBiasDrawsReelTime, OFFSET, 17);
 #undef OFFSET
 #undef PRINT_NUMBER
 
-    if (unk_debug_bss_1_0 != 0)
+    if (sDebugSlotSelectedBias != 0)
     {
         u8 y = 0;
 
-        switch (unk_debug_bss_1_0)
+        switch (sDebugSlotSelectedBias)
         {
         case BIAS_CHERRY:
             y = 3;
@@ -7049,63 +7049,63 @@ void debug_sub_811B310(void)
             y = 15;
             break;
         }
-        Menu_PrintText(Str_841B26D, 23, y);
+        Menu_PrintText(sDebugSlotText_SelectionMarker, 23, y);
     }
-    debug_sub_811B2E8();
+    DebugSlot_PrintMachineSetting();
 }
 
-static void debug_sub_811B5B4(s32 *a, s32 b)
+static void DebugSlot_AddCounterClamped(s32 *counter, s32 amount)
 {
-    *a += b;
-    if (*a > 9999)
-        *a = 9999;
+    *counter += amount;
+    if (*counter > 9999)
+        *counter = 9999;
 }
 
-static void debug_sub_811B5D0(void)
+static void DebugSlot_ResetCounters(void)
 {
-    unk_debug_bss_1_0 = 0;
-    unk_debug_bss_1_2 = 0;
-    unk_debug_bss_1_3 = 0;
-    unk_debug_bss_1_4 = 0;
-    sSlotMachine->unk68 = 0;
-    sSlotMachine->unk6C = 0;
-    sSlotMachine->unk70 = 0;
-    sSlotMachine->unk74 = 0;
-    sSlotMachine->unk78 = 0;
-    sSlotMachine->unk7C = 0;
-    sSlotMachine->unk80 = 0;
-    sSlotMachine->unk84 = 0;
-    sSlotMachine->unk88 = 0;
-    sSlotMachine->unk8C = 0;
-    sSlotMachine->unk90 = 0;
+    sDebugSlotSelectedBias = 0;
+    sDebugSlotForceBiasPending = 0;
+    sDebugSlotForcedBias = 0;
+    sDebugSlotAutoSpinEnabled = 0;
+    sSlotMachine->debugSpinCount = 0;
+    sSlotMachine->debugPayoutTotal = 0;
+    sSlotMachine->debugBiasDrawsCherry = 0;
+    sSlotMachine->debugBiasDrawsReplay = 0;
+    sSlotMachine->debugBiasDrawsLotad = 0;
+    sSlotMachine->debugBiasDrawsAzurill = 0;
+    sSlotMachine->debugBiasDrawsPower = 0;
+    sSlotMachine->debugBiasDrawsMixed7 = 0;
+    sSlotMachine->debugBiasDrawsStraight7 = 0;
+    sSlotMachine->debugBiasDrawsReelTime = 0;
+    sSlotMachine->debugMatchedStraight7Count = 0;
 }
 
-static void debug_sub_811B620(void)
+static void DebugSlot_OpenMenu(void)
 {
-    CreateTask(debug_sub_811B654, 0);
+    CreateTask(Task_DebugSlotMenu, 0);
 }
 
-static u8 debug_sub_811B634(void)
+static u8 DebugSlot_IsMenuClosed(void)
 {
-    if (FindTaskIdByFunc(debug_sub_811B654) == TASK_NONE)
+    if (FindTaskIdByFunc(Task_DebugSlotMenu) == TASK_NONE)
         return TRUE;
     else
         return FALSE;
 }
 
-static const struct {const u8 *text; void (*func)();} _841B270[] =
+static const struct {const u8 *text; void (*func)();} sDebugSlotBiasChoices[] =
 {
-    {Str_841B219, debug_sub_811B1C4},
-    {Str_841B220, debug_sub_811B1EC},
-    {Str_841B227, debug_sub_811B210},
-    {Str_841B22E, debug_sub_811B238},
-    {Str_841B235, debug_sub_811B260},
-    {Str_841B23B, debug_sub_811B288},
-    {Str_841B23F, debug_sub_811B2B0},
-    {Str_841B243, debug_sub_811B2D8},
+    {sDebugSlotText_Cherry, DebugSlot_ForceCherryBias},
+    {sDebugSlotText_Replay, DebugSlot_ForceReplayBias},
+    {sDebugSlotText_Lotad, DebugSlot_ForceLotadBias},
+    {sDebugSlotText_Azurill, DebugSlot_ForceAzurillBias},
+    {sDebugSlotText_Lightning, DebugSlot_ForcePowerBias},
+    {sDebugSlotText_Reg, DebugSlot_ForceMixed7Bias},
+    {sDebugSlotText_Big, DebugSlot_ForceStraight7Bias},
+    {sDebugSlotText_ReelTime, DebugSlot_ForceReelTimeBias},
 };
 
-static void debug_sub_811B654(u8 taskId)
+static void Task_DebugSlotMenu(u8 taskId)
 {
     struct Task *task = &gTasks[taskId];
     s8 selection;
@@ -7119,7 +7119,7 @@ static void debug_sub_811B654(u8 taskId)
         Menu_DrawStdWindowFrame(0, 0, 24, 19);
 #endif
 
-        debug_sub_811B310();
+        DebugSlot_DrawStats();
         task->data[0]++;
         break;
     case 1:
@@ -7134,7 +7134,7 @@ static void debug_sub_811B654(u8 taskId)
             sSlotMachine->machineId--;
             if ((s8)sSlotMachine->machineId < 0)  // Why? It's unsigned
                 sSlotMachine->machineId = SLOT_MACHINE_LUCKIEST;
-            debug_sub_811B2E8();
+            DebugSlot_PrintMachineSetting();
             break;
         }
         if (JOY_NEW(DPAD_RIGHT))
@@ -7142,7 +7142,7 @@ static void debug_sub_811B654(u8 taskId)
             sSlotMachine->machineId++;
             if (sSlotMachine->machineId > SLOT_MACHINE_LUCKIEST)
                 sSlotMachine->machineId = SLOT_MACHINE_UNLUCKIEST;
-            debug_sub_811B2E8();
+            DebugSlot_PrintMachineSetting();
             break;
         }
         if (JOY_NEW(A_BUTTON))
@@ -7150,24 +7150,24 @@ static void debug_sub_811B654(u8 taskId)
             task->data[0] = 3;
             Menu_EraseScreen();
             Menu_DrawStdWindowFrame(0, 0, 9, 5);
-            Menu_PrintText(Str_841B25C, 1, 1);
-            Menu_PrintText(Str_841B264, 1, 3);
+            Menu_PrintText(sDebugSlotText_Adjust100, 1, 1);
+            Menu_PrintText(sDebugSlotText_Adjust1000, 1, 3);
             break;
         }
         if (JOY_NEW(SELECT_BUTTON))
         {
-            unk_debug_bss_1_2 = 0;
-            unk_debug_bss_1_3 = 0;
+            sDebugSlotForceBiasPending = 0;
+            sDebugSlotForcedBias = 0;
             Menu_EraseScreen();
             Menu_DrawStdWindowFrame(0, 0, 10, 19);
-            Menu_PrintText(Str_841B254, 1, 1);
-            PrintMenuActionTextsAtPos(2, 3, 8, (void *)_841B270);
+            Menu_PrintText(sDebugSlotText_SelectDrawing, 1, 1);
+            PrintMenuActionTextsAtPos(2, 3, 8, (void *)sDebugSlotBiasChoices);
             InitMenu(0, 1, 3, 8, 0, 9);
             task->data[0]++;
         }
         if (JOY_NEW(START_BUTTON))
         {
-            unk_debug_bss_1_4 = 1;
+            sDebugSlotAutoSpinEnabled = 1;
             Menu_EraseScreen();
             DestroyTask(taskId);
         }
@@ -7178,8 +7178,8 @@ static void debug_sub_811B654(u8 taskId)
             break;
         if (selection != MENU_B_PRESSED)
         {
-            unk_debug_bss_1_2 = 1;
-            _841B270[selection].func();
+            sDebugSlotForceBiasPending = 1;
+            sDebugSlotBiasChoices[selection].func();
         }
         Menu_EraseScreen();
         DestroyTask(taskId);
@@ -7222,35 +7222,35 @@ static void debug_sub_811B654(u8 taskId)
     }
 }
 
-static const u8 Str_841B2B0[] = DTR("·カウントエラーがおきました", "Count error occured.");
-static const u8 Str_841B2BF[] = DTR("·リールそうさで　エラーが　おきました", "Reel processing error occurred.");
-static const u8 Str_841B2D3[] = DTR("·フラグオフエラーが　おきました", "FLAG OFF error occurred.");
-static const u8 Str_841B2E4[] = DTR("·ボーナスこやくの　エラーが　おきました", "BONUS use error occurred."); // TRN
+static const u8 sDebugSlotText_CountError[] = DTR("·カウントエラーがおきました", "Count error occured.");
+static const u8 sDebugSlotText_ReelProcessingError[] = DTR("·リールそうさで　エラーが　おきました", "Reel processing error occurred.");
+static const u8 sDebugSlotText_FlagOffError[] = DTR("·フラグオフエラーが　おきました", "FLAG OFF error occurred.");
+static const u8 sDebugSlotText_BonusUseError[] = DTR("·ボーナスこやくの　エラーが　おきました", "BONUS use error occurred."); // TRN
 
-static void debug_sub_811B894(void)
+static void DebugSlot_CheckErrors(void)
 {
     if (sSlotMachine->matches & ((1 << MATCH_RED_7) | (1 << MATCH_BLUE_7)))
     {
-        sSlotMachine->unk90++;
-        if (sSlotMachine->unk90 > 9999)
-            sSlotMachine->unk90 = 9999;
-        if (sSlotMachine->unk90 != sSlotMachine->unk88)
+        sSlotMachine->debugMatchedStraight7Count++;
+        if (sSlotMachine->debugMatchedStraight7Count > 9999)
+            sSlotMachine->debugMatchedStraight7Count = 9999;
+        if (sSlotMachine->debugMatchedStraight7Count != sSlotMachine->debugBiasDrawsStraight7)
         {
-            Menu_PrintText(Str_841B2B0, 4, 15);
-            unk_debug_bss_1_4 = 0;
+            Menu_PrintText(sDebugSlotText_CountError, 4, 15);
+            sDebugSlotAutoSpinEnabled = 0;
         }
         if (!(sSlotMachine->machineBias & BIAS_STRAIGHT_7))
         {
-            Menu_PrintText(Str_841B2D3, 4, 17);
-            unk_debug_bss_1_4 = 0;
+            Menu_PrintText(sDebugSlotText_FlagOffError, 4, 17);
+            sDebugSlotAutoSpinEnabled = 0;
         }
     }
     else if (sSlotMachine->matches != 0)
     {
         if ((sSlotMachine->machineBias & BIAS_STRAIGHT_7) && !(sSlotMachine->matches & ((1 << MATCH_CHERRY) | (1 << MATCH_TOPBOT_CHERRY))))
         {
-            Menu_PrintText(Str_841B2E4, 4, 2);
-            unk_debug_bss_1_4 = 0;
+            Menu_PrintText(sDebugSlotText_BonusUseError, 4, 2);
+            sDebugSlotAutoSpinEnabled = 0;
         }
     }
     if (sSlotMachine->matches == 0 && sSlotMachine->bet == MAX_BET && !(sSlotMachine->machineBias & BIAS_STRAIGHT_7))
@@ -7278,8 +7278,8 @@ static void debug_sub_811B894(void)
          || (sym_0_1 == SYMBOL_7_BLUE && sym_1_2 == SYMBOL_7_RED && sym_2_3 == SYMBOL_7_BLUE)
          || (sym_0_3 == SYMBOL_7_BLUE && sym_1_2 == SYMBOL_7_RED && sym_2_1 == SYMBOL_7_BLUE))
         {
-            Menu_PrintText(Str_841B2BF, 4, 0);
-            unk_debug_bss_1_4 = 0;
+            Menu_PrintText(sDebugSlotText_ReelProcessingError, 4, 0);
+            sDebugSlotAutoSpinEnabled = 0;
         }
     }
 }
