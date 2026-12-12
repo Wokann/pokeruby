@@ -38,8 +38,8 @@ SootopolisCity_OnTransition:: @ 814D10D
 
 SootopolisCity_EventScript_SetWeather:: @ 814D123
 	call Common_EventScript_SetLegendaryWeather
-	setobjectxyperm 1, 29, 19
-	setobjectxyperm 2, 33, 19
+	setobjectxyperm LOCALID_SOOTOPOLIS_CAVE_ENTRANCE_WOMAN_1, 29, 19
+	setobjectxyperm LOCALID_SOOTOPOLIS_CAVE_ENTRANCE_WOMAN_2, 33, 19
 	call_if_eq VAR_SOOTOPOLIS_CITY_STATE, 1, SootopolisCity_EventScript_SetStevenWallaceInitialPositions
 	return
 
@@ -419,7 +419,7 @@ SootopolisCity_EventScript_YouMustGoWithOrb:: @ 814D48F
 SootopolisCity_EventScript_YoullBeOkay:: @ 814D498
 	lock
 	faceplayer
-	goto_if_set FLAG_LEGENDARY_BATTLE_COMPLETED, SootopolisCity_EventScript_14D4AD
+	goto_if_set FLAG_LEGENDARY_BATTLE_COMPLETED, SootopolisCity_EventScript_StevenLeaveAfterLegendary
 	.ifdef SAPPHIRE
 	msgbox SootopolisCity_Text_YoullBeOkaySapphire, MSGBOX_DEFAULT
 	.else
@@ -428,7 +428,7 @@ SootopolisCity_EventScript_YoullBeOkay:: @ 814D498
 	release
 	end
 
-SootopolisCity_EventScript_14D4AD:: @ 814D4AD
+SootopolisCity_EventScript_StevenLeaveAfterLegendary:: @ 814D4AD
 	msgbox SootopolisCity_Text_WeOweItAllToYou, MSGBOX_DEFAULT
 	closemessage
 	applywaitmovement VAR_LAST_TALKED, Common_Movement_WalkInPlaceFasterDown
