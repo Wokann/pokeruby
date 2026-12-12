@@ -3,9 +3,9 @@
 
 void CB2_DoHallOfFameScreen(void);
 void CB2_DoHallOfFameScreenDontSaveData(void);
-void sub_8143648(u16 paletteTag, u8 arg1);
+void PrepareHallOfFameMonPicSpriteTemplate(u16 paletteTag, u8 spriteSlot);
 void CB2_DoHallOfFamePC(void);
-void sub_8143680(u16, u8);
+void PrepareHallOfFameTrainerPicSpriteTemplate(u16 paletteTag, u8 spriteSlot);
 
 // hof_pc.c
 void ReturnFromHallOfFamePC(void);
