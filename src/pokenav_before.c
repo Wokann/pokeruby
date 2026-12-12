@@ -107,14 +107,14 @@ struct UnkPokenavStruct *const gPokenavStructPtr = (struct UnkPokenavStruct *)gS
 // rodata?
 const u8 *const gUnknown_083DFEC8 = gTileBuffer;
 
+const u16 gPokenavMessageBox_Pal[] = INCBIN_U16("graphics/pokenav/message.gbapal");
+
+const u8 gPokenavMessageBox_Gfx[] = INCBIN_U8("graphics/pokenav/message.4bpp");
+const u8 gPokenavMessageBox_Tilemap[] = INCBIN_U8("graphics/pokenav/message.bin.lz");
 const u16 gPokenavBgDotsPal[] = INCBIN_U16("graphics/pokenav/bg_dots.gbapal");
 
 const u8 gPokenavBgDotsTiles[] = INCBIN_U8("graphics/pokenav/bg_dots.4bpp");
 const u8 gPokenavBgDotsTilemap[] = INCBIN_U8("graphics/pokenav/bg_dots.bin.lz");
-const u16 gUnknown_083E003C[] = INCBIN_U16("graphics/pokenav/83E003C.gbapal");
-
-const u8 gUnknown_083E005C[] = INCBIN_U8("graphics/pokenav/83E005C.4bpp");
-const u8 gUnknown_083E007C[] = INCBIN_U8("graphics/pokenav/83E007C.bin.lz");
 const u16 gMonFrame_Pal[] = INCBIN_U16("graphics/pokeblock/use_screen/mon_frame_pal.bin");
 
 const u16 gUnknown_083E0144[] = INCBIN_U16("graphics/pokenav/83E0144_pal.bin");
@@ -216,7 +216,7 @@ static const u8 sListArrow_Gfx[] = INCBIN_U8("graphics/pokenav/list_arrows.4bpp"
 const u8 gUnknown_083E3BC0[] =  INCBIN_U8("graphics/pokenav/83E3BC0.bin");
 const u8 gTiles_083E3BE0[] = INCBIN_U8("graphics/unknown/unknown_3E3BE0.4bpp");
 
-const u16 gUnknown_083E3C60[][16] = 
+const u16 gRibbonIconPalettes[][16] =
 {
     INCBIN_U16("graphics/pokenav/ribbons/icons1.gbapal"),
     INCBIN_U16("graphics/pokenav/ribbons/icons2.gbapal"),
@@ -226,8 +226,8 @@ const u16 gUnknown_083E3C60[][16] =
 };
 
 const u8 gRibbonIconsBig_Gfx[] = INCBIN_U8("graphics/pokenav/ribbons/icons_big.4bpp.lz");
-const u16 PokenavBlueLightPalette[] = INCBIN_U16("graphics/pokenav/blue_light.gbapal");
-const u8 PokenavBlueLightTiles[] = INCBIN_U8("graphics/pokenav/blue_light.4bpp");
+static const u16 sRematchBlueLightPal[] = INCBIN_U16("graphics/pokenav/blue_light.gbapal");
+static const u8 sRematchBlueLightTiles[] = INCBIN_U8("graphics/pokenav/blue_light.4bpp");
 const u16 Palette_3E42D8[] = INCBIN_U16("graphics/pokenav/83E42D8.gbapal");
 
 const u16 gUnknown_083E42F8[] = 
@@ -250,7 +250,7 @@ const u16 gUnknown_083E42F8[] =
     BLDALPHA_BLEND(0, 16),
 };
 
-const struct OamData gOamData_83E4318 = 
+static const struct OamData sOamData_MenuOption =
 {
     .y = 0,
     .affineMode = ST_OAM_AFFINE_OFF,
@@ -439,33 +439,33 @@ const union AnimCmd *const gSpriteAnimTable_83E43E0[] =
     sSpriteAnim_83E43D8,
 };
 
-const union AffineAnimCmd gSpriteAffineAnim_83E4440[] = 
+static const union AffineAnimCmd sAffineAnim_MenuOption_Zoom[] =
 {
     AFFINEANIMCMD_FRAME(0x10, 0x10, 0, 16),
     AFFINEANIMCMD_END,
 };
 
-const union AffineAnimCmd *const gSpriteAffineAnimTable_83E4450[] = 
+const union AffineAnimCmd *const gAffineAnims_MenuOptionZoom[] =
 {
-    gSpriteAffineAnim_83E4440,
+    sAffineAnim_MenuOption_Zoom,
 };
 
-const struct SpriteTemplate gSpriteTemplate_83E4454 = 
+const struct SpriteTemplate gMenuOptionSpriteTemplate =
 {
     .tileTag = 0,
     .paletteTag = 0,
-    .oam = &gOamData_83E4318,
+    .oam = &sOamData_MenuOption,
     .anims = gSpriteAnimTable_83E43E0,
     .images = NULL,
     .affineAnims = gDummySpriteAffineAnimTable,
     .callback = SpriteCallbackDummy,
 };
 
-const struct SpriteSheet gSpriteSheet_PokenavBlueLight = {PokenavBlueLightTiles, sizeof(PokenavBlueLightTiles), 25};
+const struct SpriteSheet gSpriteSheet_PokenavBlueLight = {sRematchBlueLightTiles, sizeof(sRematchBlueLightTiles), 25};
 
-const struct SpritePalette gSpritePalette_PokenavBlueLight = {PokenavBlueLightPalette, 17};
+const struct SpritePalette gSpritePalette_PokenavBlueLight = {sRematchBlueLightPal, 17};
 
-const struct OamData gOamData_83E447C = 
+static const struct OamData sBlueLightOamData =
 {
     .y = 0,
     .affineMode = ST_OAM_AFFINE_OFF,
@@ -484,11 +484,11 @@ const struct OamData gOamData_83E447C =
 
 void SpriteCB_BlinkingBlueLight(struct Sprite *);
 
-const struct SpriteTemplate gSpriteTemplate_83E4484 = 
+const struct SpriteTemplate gRematchBlueLightSpriteTemplate =
 {
     .tileTag = 25,
     .paletteTag = 17,
-    .oam = &gOamData_83E447C,
+    .oam = &sBlueLightOamData,
     .anims = gDummySpriteAnimTable,
     .images = NULL,
     .affineAnims = gDummySpriteAffineAnimTable,
@@ -549,7 +549,7 @@ const union AnimCmd *const gSpriteAnimTable_83E44D4[] =
 
 void SpriteCB_MoveLeftHeader(struct Sprite *);
 
-const struct SpriteTemplate gSpriteTemplate_83E44E0 = 
+const struct SpriteTemplate gLeftHeaderSpriteTemplate =
 {
     .tileTag = 1,
     .paletteTag = 2,
@@ -606,7 +606,7 @@ const union AnimCmd *const gSpriteAnimTable_83E4528[] =
     gSpriteAnim_83E4520,
 };
 
-const struct SpriteTemplate gSpriteTemplate_83E4530 = 
+const struct SpriteTemplate gSubmenuLeftHeaderSpriteTemplate =
 {
     .tileTag = 2,
     .paletteTag = 2,
@@ -663,7 +663,7 @@ const struct SpriteTemplate gSpriteTemplate_83E4570 =
 const struct SpritePalette gUnknown_083E4588 = {NULL, 6};
 extern const u8 gPokenavArrow_Gfx[];
 
-const struct SpriteSheet gUnknown_083E4590[] = 
+const struct SpriteSheet gListArrowSpriteSheets[] =
 {
     {gPokenavArrow_Gfx, 0x40, 9},
     {sListArrow_Gfx, sizeof(sListArrow_Gfx), 10},
@@ -672,7 +672,7 @@ const struct SpriteSheet gUnknown_083E4590[] =
 
 extern const u16 gPokenavArrowsPalette[];
 
-const struct SpritePalette gUnknown_083E45A8 = {gPokenavArrowsPalette, 9};
+const struct SpritePalette gListArrowSpritePalette = {gPokenavArrowsPalette, 9};
 
 static const struct OamData sOamData_RightArrow =
 {
@@ -693,7 +693,7 @@ static const struct OamData sOamData_RightArrow =
 
 void SpriteCB_RightArrow(struct Sprite *);
 
-const struct SpriteTemplate gSpriteTemplate_83E45B8 = 
+const struct SpriteTemplate gSpriteTemplate_RightArrow =
 {
     .tileTag = 9,
     .paletteTag = 9,
@@ -741,7 +741,7 @@ static const struct OamData sOamData_UpDownArrow =
 
 void sub_80F31AC(struct Sprite *);
 
-const struct SpriteTemplate gSpriteTemplate_83E45F0 = 
+const struct SpriteTemplate gSpriteTemplate_UpDownArrow =
 {
     .tileTag = 10,
     .paletteTag = 9,
@@ -997,7 +997,7 @@ const struct SpriteTemplate gSpriteTemplate_ConditionSparkle =
     .callback = SpriteCB_ConditionSparkle,
 };
 
-const struct SpritePalette gUnknown_083E4818 = {sSpinningPokenav_Pal, 16};
+const struct SpritePalette gSpinningPokenavSpritePalette = {sSpinningPokenav_Pal, 16};
 
 static const union AnimCmd sSpinningPokenavAnims[] =
 {
