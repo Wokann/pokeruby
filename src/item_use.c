@@ -71,13 +71,13 @@ static void UseTMHMYesNo(u8);
 static void BootUpSoundTMHM(u8);
 static void Task_ShowTMHMContainedMessage(u8);
 
-static const u8 gSSTidalBetaString[] = _("この　チケットで　ふねに　のりほうだい\nはやく　のってみたいな");
-static const u8 gSSTidalBetaString2[] = _("この　チケットで　ふねに　のりほうだい\nはやく　のってみたいな");
+static const u8 sText_UnusedSSTicket1[] = _("この　チケットで　ふねに　のりほうだい\nはやく　のってみたいな");
+static const u8 sText_UnusedSSTicket2[] = _("この　チケットで　ふねに　のりほうだい\nはやく　のってみたいな");
 
-static const u8 *const sSSTidalBetaStrings[] =
+static const u8 *const sUnusedSSTicketMessages[] =
 {
-    gSSTidalBetaString,
-    gSSTidalBetaString2,
+    sText_UnusedSSTicket1,
+    sText_UnusedSSTicket2,
 };
 
 // Set by UseRegisteredKeyItemOnField in item_menu.c.
@@ -665,11 +665,11 @@ void ItemUseOutOfBattle_SSTicket(u8 taskId)
     if (gTasks[taskId].tUsingRegisteredKeyItem == 0)
     {
         Menu_EraseWindowRect(0, 13, 13, 20);
-        DisplayItemMessageOnField(taskId, sSSTidalBetaStrings[GetItemSecondaryId(gSpecialVar_ItemId)], Task_CloseBagSSTicketMessage, 1);
+        DisplayItemMessageOnField(taskId, sUnusedSSTicketMessages[GetItemSecondaryId(gSpecialVar_ItemId)], Task_CloseBagSSTicketMessage, 1);
     }
     else
     {
-        DisplayItemMessageOnField(taskId, sSSTidalBetaStrings[GetItemSecondaryId(gSpecialVar_ItemId)], Task_CloseFieldSSTicketMessage, 0);
+        DisplayItemMessageOnField(taskId, sUnusedSSTicketMessages[GetItemSecondaryId(gSpecialVar_ItemId)], Task_CloseFieldSSTicketMessage, 0);
     }
 }
 
