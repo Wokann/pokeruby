@@ -619,7 +619,7 @@ void Task_DebugMenuConfirmSaveConversion(u8 taskId)
             if (JOY_NEW(A_BUTTON))
             {
                 Menu_DisplayDialogueFrame();
-                sub_813B79C();
+                DebugFixSaveChecksums();
                 Menu_PrintText(gDebugText_SaveConversionSuccess, 2, 15);
                 PlaySE(SE_DING_DONG);
                 data[0]++;

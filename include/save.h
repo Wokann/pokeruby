@@ -81,7 +81,7 @@ bool8 LinkFullSave_SetLastSectorSignature(void);
 bool8 WriteSaveBlock2(void);
 bool8 WriteSaveBlock1Sector(void);
 u8 LoadGameSave(u8 saveType);
-void sub_813B79C(void);
+void DebugFixSaveChecksums(void);
 
 // save_failed_screen.c
 void DoSaveFailedScreen(u8 saveType);
