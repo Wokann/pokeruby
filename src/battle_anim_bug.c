@@ -392,13 +392,13 @@ static void AnimTranslateStinger(struct Sprite *sprite)
         {
             if (GetBattlerPosition(gBattleAnimTarget) == B_POSITION_PLAYER_LEFT || GetBattlerPosition(gBattleAnimTarget) == B_POSITION_OPPONENT_LEFT)
             {
-                s16 temp1, temp2;
+                s16 targetXOffset, initialXOffset;
 
-                temp1 = cmd->targetX;
-                cmd->targetX = -temp1;
+                targetXOffset = cmd->targetX;
+                cmd->targetX = -targetXOffset;
 
-                temp2 = cmd->initialX;
-                cmd->initialX = -temp2;
+                initialXOffset = cmd->initialX;
+                cmd->initialX = -initialXOffset;
             }
         }
     }
@@ -457,18 +457,18 @@ static void AnimMissileArc_Step(struct Sprite *sprite)
     else
     {
         s16 tempData[8];
-        u16 *data = sprite->data;
-        u16 x1 = sprite->x;
+        u16 *spriteData = sprite->data;
+        u16 baseX = sprite->x;
         s16 x2 = sprite->x2;
-        u16 y1 = sprite->y;
+        u16 baseY = sprite->y;
         s16 y2 = sprite->y2;
         int i;
 
         for (i = 0; i < 8; i++)
-            tempData[i] = data[i];
+            tempData[i] = spriteData[i];
 
-        x2 += x1;
-        y2 += y1;
+        x2 += baseX;
+        y2 += baseY;
 
         if (!TranslateAnimHorizontalArc(sprite))
         {
@@ -478,7 +478,7 @@ static void AnimMissileArc_Step(struct Sprite *sprite)
             TrySetSpriteRotScale(sprite, FALSE, 0x100, 0x100, rotation);
 
             for (i = 0; i < 8; i++)
-                data[i] = tempData[i];
+                spriteData[i] = tempData[i];
         }
     }
 }
