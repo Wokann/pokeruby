@@ -68,7 +68,6 @@ LilycoveCity_DepartmentStoreElevator_EventScript_MoveElevator:: @ 815A4B8
 	erasebox 0, 0, 29, 19
 	applywaitmovement VAR_LAST_TALKED, Common_Movement_WalkInPlaceFasterDown
 	special MoveElevator
-	waitstate
 	setflag FLAG_TEMP_2
 	return
 
