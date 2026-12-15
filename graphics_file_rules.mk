@@ -302,15 +302,6 @@ $(PKNAVGFXDIR)/options/german/condition_search.4bpp: $(PKNAVGFXDIR)/options/germ
 	@cat $^ >$@
 
 
-#### Trade ####
-
-TRADEGFXDIR := graphics/trade
-
-$(TRADEGFXDIR)/gba_affine.8bpp: GFX_OPTS := -num_tiles 129
-
-$(TRADEGFXDIR)/menu.4bpp: GFX_OPTS := -num_tiles 148
-
-
 #### Casino ####
 
 REELGFXDIR := graphics/slot_machine
