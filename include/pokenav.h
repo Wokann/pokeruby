@@ -1,6 +1,7 @@
 #ifndef GUARD_POKENAV_H
 #define GUARD_POKENAV_H
 
+#include "constants/rematches.h"
 #include "main.h"
 #include "menu_specialized.h"
 #include "region_map.h"
@@ -80,6 +81,35 @@ enum {
     POKENAV_LIST_RIBBONS,
     POKENAV_LIST_TRAINER_EYES,
 };
+
+enum {
+    CHECK_PAGE_STRATEGY,
+    CHECK_PAGE_POKEMON,
+    CHECK_PAGE_INTRO_1,
+    CHECK_PAGE_INTRO_2,
+    CHECK_PAGE_ENTRY_COUNT,
+};
+
+// League trainers follow the rematch entries in Trainer's Eyes.
+enum {
+    TRAINER_EYES_ROXANNE,
+    TRAINER_EYES_BRAWLY,
+    TRAINER_EYES_WATTSON,
+    TRAINER_EYES_FLANNERY,
+    TRAINER_EYES_NORMAN,
+    TRAINER_EYES_WINONA,
+    TRAINER_EYES_TATE_AND_LIZA,
+    TRAINER_EYES_WALLACE,
+    TRAINER_EYES_SIDNEY,
+    TRAINER_EYES_PHOEBE,
+    TRAINER_EYES_GLACIA,
+    TRAINER_EYES_DRAKE,
+    TRAINER_EYES_STEVEN,
+    TRAINER_EYES_LEAGUE_COUNT,
+};
+
+#define TRAINER_EYES_COUNT (REMATCH_TABLE_ENTRIES + TRAINER_EYES_LEAGUE_COUNT)
+#define POKENAV_LIST_ROWS 8
 
 struct TrainerEyesEntry {
     /*0x0*/ u16 opponentId;
@@ -268,8 +298,8 @@ struct PokenavState {
     /*0xCE8E*/ u16 palettesCE8E[0x21];
     /*0xCED0*/ struct Sprite *trainerEyesPortraitSprite;
     /*0xCED4*/ struct Sprite *trainerEyesNameSprites[5];
-    /*0xCEE8*/ struct TrainerEyesEntry trainerEyesEntries[69];
-    /*0xD110*/ const u8 *trainerEyeDescriptionLines[4];
+    /*0xCEE8*/ struct TrainerEyesEntry trainerEyesEntries[TRAINER_EYES_COUNT];
+    /*0xD110*/ const u8 *trainerEyeDescriptionLines[CHECK_PAGE_ENTRY_COUNT];
     /*0xD120*/ u8 fillerD114[0x18];
     /*0xD138*/ u8 trainerEyesLocationTextBuffer[0x20];
     /*0xD158*/ u16 numRegistered;
