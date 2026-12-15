@@ -121,7 +121,6 @@ extern const struct SpriteTemplate gSpriteTemplate_ConditionMonPic;
 extern const struct SpritePalette gSpritePalette_ConditionMonPic;
 extern const struct SpriteSheet gListArrowSpriteSheets[3];
 extern const struct SpritePalette gListArrowSpritePalette;
-extern const u16 gPokenavListArrowsAlt_Pal[];
 extern const struct SpriteTemplate gSpriteTemplate_RightArrow;
 extern const struct SpriteTemplate gSpriteTemplate_UpDownArrow;
 extern const struct SpriteSheet gSpriteSheets_ConditionSelectionIcon[4];

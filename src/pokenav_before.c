@@ -495,13 +495,10 @@ const struct SpriteTemplate gRematchBlueLightSpriteTemplate =
     .callback = SpriteCB_BlinkingBlueLight,
 };
 
-extern const u16 gPokenavMenuOptions3_Pal[];
-extern const u16 gPokenavCondition5_Pal[];
-
 const struct SpritePalette gLeftHeaderSpritePalettes[] =
 {
-    {gPokenavMenuOptions3_Pal, 2},
-    {gPokenavCondition5_Pal, 3},
+    {gPokenavLeftHeader_Pal, 2},
+    {gPokenavLeftHeaderAlt_Pal, 3},
     {NULL, 0},
 };
 
@@ -661,18 +658,15 @@ const struct SpriteTemplate gSpriteTemplate_ConditionMonPic =
 };
 
 const struct SpritePalette gSpritePalette_ConditionMonPic = {NULL, 6};
-extern const u8 gPokenavArrow_Gfx[];
 
 const struct SpriteSheet gListArrowSpriteSheets[] =
 {
-    {gPokenavArrow_Gfx, 0x40, 9},
+    {gPokenavRightArrow_Gfx, 0x40, 9},
     {sListArrow_Gfx, sizeof(sListArrow_Gfx), 10},
     {},
 };
 
-extern const u16 gPokenavArrowsPalette[];
-
-const struct SpritePalette gListArrowSpritePalette = {gPokenavArrowsPalette, 9};
+const struct SpritePalette gListArrowSpritePalette = {gPokenavListArrows_Pal, 9};
 
 static const struct OamData sOamData_RightArrow =
 {
@@ -795,13 +789,10 @@ const struct SpriteSheet gSpriteSheets_ConditionSelectionIcon[] =
     {},
 };
 
-extern const u16 gPokenavConditionPokeball_Pal[];
-extern const u16 gPokenavCondition4_Pal[];
-
 const struct SpritePalette gSpritePalettes_ConditionSelectionIcon[] =
 {
     {gPokenavConditionPokeball_Pal, 4},
-    {gPokenavCondition4_Pal, 5},
+    {gPokenavConditionCancelUnselected_Pal, 5},
     {NULL, 0},
 };
 

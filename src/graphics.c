@@ -918,7 +918,7 @@ const u32 gPokenavLeftHeaderMainMenu_Gfx[] = INCGFX_U32("graphics/pokenav/left_h
 const u8 gPokenavMenuOptions_Gfx[] = INCGFX_U8("graphics/pokenav/menu_options.4bpp", ".lz");
 const u16 gPokenavMenuOptions1_Pal[] = INCGFX_U16("graphics/pokenav/pokenav1.pal", ".gbapal");
 const u16 gPokenavMenuOptions2_Pal[] = INCGFX_U16("graphics/pokenav/pokenav2.pal", ".gbapal");
-const u16 gPokenavMenuOptions3_Pal[] = INCGFX_U16("graphics/pokenav/pokenav3.pal", ".gbapal");
+const u16 gPokenavLeftHeader_Pal[] = INCGFX_U16("graphics/pokenav/left_headers/palette.pal", ".gbapal");
 const u32 gPokenavLeftHeaderHoennMap_Gfx[] = INCGFX_U32("graphics/pokenav/left_headers/hoenn_map.png", ".4bpp.lz");
 const u8 gPokenavHoennMapMisc_Gfx[] = INCGFX_U8("graphics/pokenav/map_misc2.png", ".4bpp.lz");
 const u8 gRegionMapCityZoomTiles_Gfx[] = INCGFX_U8("graphics/pokenav/region_map/zoom_tiles.png", ".4bpp.lz");
@@ -931,11 +931,11 @@ const u32 gPokenavCondition_Gfx[] = INCGFX_U32("graphics/pokenav/condition/graph
 const u16 gPokenavCondition_Pal[] = INCGFX_U16("graphics/pokenav/condition/graph.pal", ".gbapal");
 const u8 gPokenavConditionMenuOptions_Gfx[] = INCGFX_U8("graphics/pokenav/condition_menu_options.png", ".4bpp.lz");
 const u8 gPokenavConditionCancel_Gfx[] = INCGFX_U8("graphics/pokenav/condition/cancel.png", ".4bpp");
-const u8 gPokenavConditionPokeball_Pal[] = INCGFX_U8("graphics/pokenav/condition3.pal", ".gbapal");//
-const u16 gPokenavCondition4_Pal[] = INCGFX_U16("graphics/pokenav/condition4.pal", ".gbapal");
+const u16 gPokenavConditionPokeball_Pal[] = INCGFX_U16("graphics/pokenav/condition/pokeball.pal", ".gbapal");
+const u16 gPokenavConditionCancelUnselected_Pal[] = INCGFX_U16("graphics/pokenav/condition/cancel_unselected.pal", ".gbapal");
 const u8 gPokenavConditionMenuOptions2_Gfx[] = INCGFX_U8("graphics/pokenav/condition_menu_options2.png", ".4bpp.lz");
 const u8 gMonMarkingsMenu_Gfx[] = INCGFX_U8("graphics/interface/mon_markings_menu.png", ".4bpp", "-num_tiles 41");
-const u16 gPokenavCondition5_Pal[] = INCGFX_U16("graphics/pokenav/condition5.pal", ".gbapal");
+const u16 gPokenavLeftHeaderAlt_Pal[] = INCGFX_U16("graphics/pokenav/left_headers/palette_alt.pal", ".gbapal");
 const u8 gPokenavConditionSearch_Gfx[] = INCGFX_U8("graphics/pokenav/condition_search.4bpp", ".lz");
 const u16 gPokenavCondition6_Pal[] = INCGFX_U16("graphics/pokenav/condition6.pal", ".gbapal");
 // another palette thats impossible to leave as native pal file due to 0xFFFF instead of 0x7FFF.
@@ -1130,9 +1130,9 @@ const u16 gTitleScreenBgPalettes[] = INCGFX_U16("graphics/title_screen/logo_ruby
 #endif // SAPPHIRE
 
 const u32 gTitleScreenPokemonLogoTilemap[] = INCGFX_U32("graphics/title_screen/pokemon_logo.bin", ".lz");
-const u16 gPokenavArrowsPalette[] = INCGFX_U16("graphics/pokenav/list_arrows.png", ".gbapal");
+const u16 gPokenavListArrows_Pal[] = INCGFX_U16("graphics/pokenav/list_arrows.png", ".gbapal");
 const u16 gPokenavListArrowsAlt_Pal[] = INCGFX_U16("graphics/pokenav/list_arrows_alt.pal", ".gbapal");
-const u8 gPokenavArrow_Gfx[] = INCGFX_U8("graphics/pokenav/arrow2.png", ".4bpp");
+const u8 gPokenavRightArrow_Gfx[] = INCGFX_U8("graphics/pokenav/right_arrow.png", ".4bpp");
 const u16 gPokenavTrainerEyesListBg_Pal[] = INCGFX_U16("graphics/pokenav/trainers_eyes/list_bg.pal", ".gbapal");
 const u8 gPokenavConditionSearch2_Gfx[] = INCGFX_U8("graphics/pokenav/condition_search2.png", ".4bpp.lz");
 const u8 gPokenavRibbonsSummaryBg_Pal[] = INCBIN_U8("graphics/pokenav/ribbons/summary_bg.pal.bin");
