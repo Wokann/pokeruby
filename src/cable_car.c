@@ -9,6 +9,7 @@
 #include "main.h"
 #include "menu.h"
 #include "roulette.h"
+#include "debug.h"
 #include "script.h"
 #include "task.h"
 #include "sound.h"
@@ -114,7 +115,6 @@ void Debug_StartCableCarUp(void);
 void Debug_StartCableCarDown(void);
 u8 Debug_StartRouletteTable1(void);
 u8 Debug_StartRouletteTable2(void);
-u8 DebugOpenMailMenu(void);
 
 const u8 gDebugText_CableCarUp[] = _("CABLE CAR U");
 const u8 gDebugText_CableCarDown[] = _("CABLE CAR D");
@@ -124,7 +124,7 @@ const u8 gDebugText_ViewMail[] = _("View a MAIL");
 
 const struct MenuAction gDebugMiscMenuActions[] =
 {
-    {gDebugText_CableCarUp, (u8 (*)(void))Debug_StartCableCarUp},  // why do these two functions have a different prototype?
+    {gDebugText_CableCarUp, (u8 (*)(void))Debug_StartCableCarUp},
     {gDebugText_CableCarDown, (u8 (*)(void))Debug_StartCableCarDown},
     {gDebugText_Roulette1, Debug_StartRouletteTable1},
     {gDebugText_Roulette3, Debug_StartRouletteTable2},

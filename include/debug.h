@@ -9,6 +9,12 @@ struct MysteryEventDebugDataSource {
 // start_menu_debug
 void DebugMenu_OpenMainMenu(void);
 
+// cable_car
+u8 Debug_OpenMiscMenu(void);
+
+// mail
+u8 DebugOpenMailMenu(void);
+
 // matsuda_debug_menu
 void PrepareContestArtistDebugResult(void);
 void Crash(const u8 *text);

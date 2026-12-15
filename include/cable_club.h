@@ -22,8 +22,7 @@ void Script_ShowLinkTrainerCard(void);
 bool32 GetLinkTrainerCardColor(u8 linkPlayerIndex);
 void Task_WaitForLinkPlayerConnection(u8 taskId);
 #if DEBUG
-void Debug_SetLinkBlockReceivedFlag(u8);
-bool8 Debug_OpenMiscMenu(void);
+void Debug_SetLinkBlockReceivedFlag(u8 linkPlayerId);
 #endif
 
 #endif // GUARD_CABLE_CLUB_H
