@@ -23,7 +23,11 @@ graphics/fonts/font3_lat_rev1.4bpp: graphics/fonts/font3_lat_rev1.png
 	$(RSFONT) $< $@ 254 1
 
 graphics/fonts/font4_lat.4bpp: graphics/fonts/font4_lat.png
+ifeq ($(GAME_LANGUAGE),GERMAN)
+	$(GBAGFX) $< $@ -num_tiles 220
+else
 	$(RSFONT) $< $@ 220 0
+endif
 
 graphics/fonts/font4_lat_rev1.4bpp: graphics/fonts/font4_lat_rev1.png
 	$(RSFONT) $< $@ 220 0
