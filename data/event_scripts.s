@@ -1321,7 +1321,7 @@ Common_EventScript_NopReturn:: @ 81A14DC
 
 	.include "data/scripts/roulette.inc"
 .ifdef GERMAN
-	.include "data/text/german/barboach.inc"
+	.include "data/text/german/pokemon_size_record.inc"
 	.include "data/text/german/pokedex_rating.inc"
 	.include "data/text/german/lottery_corner.inc"
 	.include "data/text/german/eon_ticket.inc"
@@ -1330,7 +1330,7 @@ Common_EventScript_NopReturn:: @ 81A14DC
 	.include "data/text/german/shoal_cave.inc"
 	.include "data/text/german/check_furniture.inc"
 .else
-	.include "data/text/barboach.inc"
+	.include "data/text/pokemon_size_record.inc"
 	.include "data/text/pokedex_rating.inc"
 	.include "data/text/lottery_corner.inc"
 	.include "data/text/eon_ticket.inc"
