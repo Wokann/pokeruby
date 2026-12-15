@@ -941,7 +941,7 @@ MauvilleCity_PokemonCenter_1F_EventScript_ToldEnoughTales:
 	release
 	end
 
-gTextBard_BardTesting: @ 81B0A83
+MauvilleCity_PokemonCenter_1F_Text_BardTesting: @ 81B0A83
 	.string "BARDEN Test.$"
 
 MauvilleCity_PokemonCenter_1F_Text_WouldYouLikeToHearMySong:: @ 81B0A91
