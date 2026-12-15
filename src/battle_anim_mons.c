@@ -1959,8 +1959,8 @@ u8 CreateAdditionalMonSpriteForMoveAnim(u16 species, bool8 isBackpic, u8 id, s16
             &gMonFrontPicTable[species],
             gMonFrontPicCoords[species].size,
             gMonFrontPicCoords[species].y_offset,
-            (void *)EWRAM,
-            (void *)EWRAM,
+            (void *)EWRAM_START,
+            (void *)EWRAM_START,
             species,
             personality,
             TRUE
@@ -1973,15 +1973,15 @@ u8 CreateAdditionalMonSpriteForMoveAnim(u16 species, bool8 isBackpic, u8 id, s16
             &gMonBackPicTable[species],
             gMonBackPicCoords[species].size,
             gMonBackPicCoords[species].y_offset,
-            (void *)EWRAM,
-            (void *)EWRAM,
+            (void *)EWRAM_START,
+            (void *)EWRAM_START,
             species,
             personality,
             FALSE
         );
     }
 
-    DmaCopy32Defvars(3, (void *)EWRAM, (void *)(OBJ_VRAM0 + TILE_OFFSET_4BPP(sheet)), MON_PIC_SIZE);
+    DmaCopy32Defvars(3, (void *)EWRAM_START, (void *)(OBJ_VRAM0 + TILE_OFFSET_4BPP(sheet)), MON_PIC_SIZE);
 
     if (!isBackpic)
         spriteId = CreateSprite(&sSpriteTemplates_MoveEffectMons[id], x, y + gMonFrontPicCoords[species].y_offset, subpriority);

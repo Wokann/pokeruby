@@ -216,7 +216,7 @@ void EvolutionScene(struct Pokemon* mon, u16 postEvoSpecies, bool8 canStopEvo, u
     DecompressPicFromTable_2(&gMonFrontPicTable[currSpecies],
                              gMonFrontPicCoords[currSpecies].size,
                              gMonFrontPicCoords[currSpecies].y_offset,
-                             (void*)EWRAM,
+                             (void*)EWRAM_START,
                              gMonSpriteGfxPtrs[B_POSITION_OPPONENT_LEFT], currSpecies);
     pokePal = GetMonSpritePalStructFromOtIdPersonality(currSpecies, trainerId, personality);
     LoadCompressedPalette(pokePal->data, OBJ_PLTT_ID(1), PLTT_SIZE_4BPP);
@@ -233,7 +233,7 @@ void EvolutionScene(struct Pokemon* mon, u16 postEvoSpecies, bool8 canStopEvo, u
     DecompressPicFromTable_2(&gMonFrontPicTable[postEvoSpecies],
                              gMonFrontPicCoords[postEvoSpecies].size,
                              gMonFrontPicCoords[postEvoSpecies].y_offset,
-                             (void*)EWRAM,
+                             (void*)EWRAM_START,
                              gMonSpriteGfxPtrs[B_POSITION_OPPONENT_RIGHT], postEvoSpecies);
     pokePal = GetMonSpritePalStructFromOtIdPersonality(postEvoSpecies, trainerId, personality);
     LoadCompressedPalette(pokePal->data, OBJ_PLTT_ID(2), PLTT_SIZE_4BPP);
@@ -258,7 +258,7 @@ void EvolutionScene(struct Pokemon* mon, u16 postEvoSpecies, bool8 canStopEvo, u
     gTasks[id].tEvoWasStopped = FALSE;
     gTasks[id].tPartyId = partyId;
 
-    memcpy((void *)(EWRAM + 0x9000), &gPlttBufferUnfaded[BG_PLTT_ID(2)], 3 * PLTT_SIZE_4BPP);
+    memcpy((void *)(EWRAM_START + 0x9000), &gPlttBufferUnfaded[BG_PLTT_ID(2)], 3 * PLTT_SIZE_4BPP);
 
     REG_DISPCNT = DISPCNT_OBJ_ON | DISPCNT_BG_ALL_ON | DISPCNT_OBJ_1D_MAP;
     SetHBlankCallback(EvoDummyFunc);
@@ -313,7 +313,7 @@ static void CB2_EvolutionSceneLoadGraphics(void)
     DecompressPicFromTable_2(&gMonFrontPicTable[postEvoSpecies],
                              gMonFrontPicCoords[postEvoSpecies].size,
                              gMonFrontPicCoords[postEvoSpecies].y_offset,
-                             (void*)EWRAM,
+                             (void*)EWRAM_START,
                              gMonSpriteGfxPtrs[B_POSITION_OPPONENT_RIGHT], postEvoSpecies);
     pokePal = GetMonSpritePalStructFromOtIdPersonality(postEvoSpecies, trainerId, personality);
     LoadCompressedPalette(pokePal->data, OBJ_PLTT_ID(2), PLTT_SIZE_4BPP);
@@ -383,7 +383,7 @@ static void CB2_TradeEvolutionSceneLoadGraphics(void)
             DecompressPicFromTable_2(&gMonFrontPicTable[postEvoSpecies],
                                      gMonFrontPicCoords[postEvoSpecies].size,
                                      gMonFrontPicCoords[postEvoSpecies].y_offset,
-                                     (void*)EWRAM,
+                                     (void*)EWRAM_START,
                                      gMonSpriteGfxPtrs[B_POSITION_OPPONENT_RIGHT], postEvoSpecies);
             pokePal = GetMonSpritePalStructFromOtIdPersonality(postEvoSpecies, trainerId, personality);
             LoadCompressedPalette(pokePal->data, OBJ_PLTT_ID(2), PLTT_SIZE_4BPP);
@@ -433,7 +433,7 @@ void TradeEvolutionScene(struct Pokemon* mon, u16 postEvoSpecies, u8 preEvoSprit
     DecompressPicFromTable_2(&gMonFrontPicTable[postEvoSpecies],
                              gMonFrontPicCoords[postEvoSpecies].size,
                              gMonFrontPicCoords[postEvoSpecies].y_offset,
-                             (void*)EWRAM,
+                             (void*)EWRAM_START,
                              gMonSpriteGfxPtrs[B_POSITION_OPPONENT_LEFT], postEvoSpecies);
     pokePal = GetMonSpritePalStructFromOtIdPersonality(postEvoSpecies, trainerId, personality);
     LoadCompressedPalette(pokePal->data, OBJ_PLTT_ID(2), PLTT_SIZE_4BPP);
@@ -661,7 +661,7 @@ static void Task_EvolutionScene(u8 taskId)
         {
             m4aMPlayAllStop();
             PlayCry_Normal(gTasks[taskId].tPostEvoSpecies, 0);
-            memcpy(&gPlttBufferUnfaded[BG_PLTT_ID(2)], (void *)(EWRAM + 0x9000), 3 * PLTT_SIZE_4BPP);
+            memcpy(&gPlttBufferUnfaded[BG_PLTT_ID(2)], (void *)(EWRAM_START + 0x9000), 3 * PLTT_SIZE_4BPP);
             BeginNormalPaletteFade(0x1C, 0, 16, 0, RGB_BLACK);
             gTasks[taskId].tState++;
         }
@@ -1048,7 +1048,7 @@ static void Task_TradeEvolutionScene(u8 taskId)
         if (IsSEPlaying())
         {
             PlayCry_Normal(gTasks[taskId].tPostEvoSpecies, 0);
-            memcpy(&gPlttBufferUnfaded[BG_PLTT_ID(2)], (void *)(EWRAM + 0x9000), 3 * PLTT_SIZE_4BPP);
+            memcpy(&gPlttBufferUnfaded[BG_PLTT_ID(2)], (void *)(EWRAM_START + 0x9000), 3 * PLTT_SIZE_4BPP);
             BeginNormalPaletteFade(0x1, 0, 16, 0, RGB_BLACK);
             gTasks[taskId].tState++;
         }

@@ -20,8 +20,8 @@ void LoadCompressedSpriteSheet(const struct CompressedSpriteSheet *src)
 {
     struct SpriteSheet dest;
 
-    LZ77UnCompWram(src->data, (void *)EWRAM);
-    dest.data = (void *)EWRAM;
+    LZ77UnCompWram(src->data, (void *)EWRAM_START);
+    dest.data = (void *)EWRAM_START;
     dest.size = src->size;
     dest.tag = src->tag;
     LoadSpriteSheet(&dest);
@@ -42,8 +42,8 @@ void LoadCompressedSpritePalette(const struct CompressedSpritePalette *src)
 {
     struct SpritePalette dest;
 
-    LZ77UnCompWram(src->data, (void *)EWRAM);
-    dest.data = (void *)EWRAM;
+    LZ77UnCompWram(src->data, (void *)EWRAM_START);
+    dest.data = (void *)EWRAM_START;
     dest.tag = src->tag;
     LoadSpritePalette(&dest);
 }

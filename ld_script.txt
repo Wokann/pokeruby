@@ -3,20 +3,21 @@ ENTRY(Start)
 gNumMusicPlayers = 4;
 gMaxLines = 60;
 
-SECTIONS {
-    . = 0x2000000;
+INCLUDE "memory.ld"
 
-    ewram (NOLOAD) :
+__gfx_load_address = 0x8D00000;
+
+SECTIONS {
+
+    ewram 0x2000000 (NOLOAD) :
     ALIGN(4)
     {
         INCLUDE "sym_ewram.ld"
 
         . = 0x40000;
-    }
+    } > EWRAM
 
-    . = 0x3000000;
-
-    iwram (NOLOAD) :
+    iwram 0x3000000 (NOLOAD) :
     ALIGN(4)
     {
         /* .bss starts at 0x3000000 */
@@ -32,8 +33,9 @@ SECTIONS {
         *(COMMON);
         end = .;
         . = 0x8000;
-    }
+    } > IWRAM
 
+    /* BEGIN ROM DATA */
     . = 0x8000000;
 
     .text :
@@ -274,7 +276,7 @@ SECTIONS {
         src/debug/sogabe_debug_menu.o(.text);
         src/international_string_util.o(.text);
         src/menu_cursor.o(.text);
-    } =0
+    } > ROM =0
 
     script_data :
     ALIGN(4)
@@ -287,7 +289,7 @@ SECTIONS {
         data/battle_ai_scripts.o(script_data);
         data/contest_ai_scripts.o(script_data);
         data/mystery_event_script_cmd_table.o(script_data);
-    } =0
+    } > ROM =0
 
     lib_text :
     ALIGN(4)
@@ -370,7 +372,7 @@ SECTIONS {
         *libc.a:*syscalls*.o(.text);
         *libc.a:*errno*.o(.text);
         src/libisagbprn.o(.text);
-    } =0
+    } > ROM =0
 
     .rodata :
     ALIGN(4)
@@ -592,7 +594,7 @@ SECTIONS {
         data/debug_mystery_event_scripts.o(.rodata);
         src/m4a_tables.o(.rodata);
         data/sound_data.o(.rodata);
-    } =0
+    } > ROM =0
 
     song_data :
     ALIGN(4)
@@ -1014,7 +1016,7 @@ SECTIONS {
         sound/songs/midi/mus_vs_elite_four.o(.rodata);
         sound/songs/midi/mus_vs_aqua_magma_leader.o(.rodata);
         sound/songs/midi/mus_gsc_radio_tower_takeover.o(.rodata);
-    } =0
+    } > ROM =0
 
     lib_rodata :
     ALIGN(4)
@@ -1029,15 +1031,13 @@ SECTIONS {
         *libc.a(.rodata);
         *libc.a(.data);
         src/libisagbprn.o(.rodata);
-    } =0
+    } > ROM =0
 
-    . = 0x8D00000;
-
-    gfx_data :
+    gfx_data __gfx_load_address :
     ALIGN(4)
     {
         src/graphics.o(.rodata);
-    } =0
+    } > ROM =0
 
     /* DWARF 2 sections */
     .debug_aranges  0 : { *(.debug_aranges) }

@@ -237,11 +237,18 @@ libagbsyscall:
 	@$(MAKE) -C libagbsyscall TOOLCHAIN=$(TOOLCHAIN) MODERN=$(MODERN)
 
 %.elf: $(LD_SCRIPT) $(ALL_OBJECTS) libagbsyscall
-	@echo "cd $(BUILD_DIR) && $(LD) -T $(LD_SCRIPT:$(BUILD_DIR)/%=%) -Map ../../$(MAP) -o ../../$@ <objects> <lib>"
-	@cd $(BUILD_DIR) && $(LD) -T $(LD_SCRIPT:$(BUILD_DIR)/%=%) -Map ../../$(MAP) -o ../../$@ $(OBJS_REL) $(LDFLAGS)
+	@echo "cd $(BUILD_DIR) && $(LD) -T $(LD_SCRIPT:$(BUILD_DIR)/%=%) --print-memory-usage -Map ../../$(MAP) -o ../../$@ <objects> <lib>"
+	@cd $(BUILD_DIR) && $(LD) -T $(LD_SCRIPT:$(BUILD_DIR)/%=%) --print-memory-usage -Map ../../$(MAP) -o ../../$@ $(OBJS_REL) $(LDFLAGS) | grep -v '^ *_'
 	$(GBAFIX) $@ -t"$(TITLE)" -c$(GAME_CODE) -m$(MAKER_CODE) -r$(GAME_REVISION) --silent
 
-$(LD_SCRIPT): $(LD_SCRIPT:$(BUILD_DIR)/%.ld=%.txt) $(BUILD_DIR)/sym_common.ld $(BUILD_DIR)/sym_ewram.ld $(BUILD_DIR)/sym_bss.ld
+$(BUILD_DIR)/memory.ld: memory.txt tools/cpp-toplevel-only.awk
+	$(CPP) $(CPPFLAGS) -C -MMD -MP -MQ $@ -MF $(BUILD_DIR)/memory.d -x c-header $< | awk -f tools/cpp-toplevel-only.awk > $@
+
+ifneq ($(NODEP),1)
+-include $(BUILD_DIR)/memory.d
+endif
+
+$(LD_SCRIPT): $(LD_SCRIPT:$(BUILD_DIR)/%.ld=%.txt) $(BUILD_DIR)/memory.ld $(BUILD_DIR)/sym_common.ld $(BUILD_DIR)/sym_ewram.ld $(BUILD_DIR)/sym_bss.ld
 	sed -e "s#tools/#../../tools/#g" $< >$@
 $(BUILD_DIR)/sym_%.ld: sym_%.txt
 	$(CPP) -P $(CPPFLAGS) $< | sed -e "s#tools/#../../tools/#g" > $@

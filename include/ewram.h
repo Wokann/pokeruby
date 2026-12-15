@@ -9,7 +9,7 @@ extern u8 gSharedMem[];
 // seperated.
 
 // battle_interface.c
-#define eBattleInterfaceGfxBuffer       ((u8 *)EWRAM)
+#define eBattleInterfaceGfxBuffer       ((u8 *)EWRAM_START)
 
 // region_map.c, field_region_map.c
 #define eRegionMapState                 (*(struct RegionMapState *)gSharedMem)

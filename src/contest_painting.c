@@ -313,7 +313,7 @@ static void InitContestMonPixels(u16 species, bool8 backPic)
             &gMonFrontPicTable[species],
             gMonFrontPicCoords[species].size,
             gMonFrontPicCoords[species].y_offset,
-            (void *)EWRAM,
+            (void *)EWRAM_START,
             gMonSpriteGfxPtrs[B_POSITION_OPPONENT_LEFT],
             species,
             (u32)gContestPaintingWinner->personality
@@ -326,7 +326,7 @@ static void InitContestMonPixels(u16 species, bool8 backPic)
             &gMonBackPicTable[species],
             gMonBackPicCoords[species].size,
             gMonBackPicCoords[species].y_offset,
-            (void *)EWRAM,
+            (void *)EWRAM_START,
             gMonSpriteGfxPtrs[B_POSITION_PLAYER_LEFT],
             species,
             (u32)gContestPaintingWinner->personality

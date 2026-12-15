@@ -775,8 +775,8 @@ static void LoadTilesetPalette(const struct Tileset *tileset, int destOffset, in
         }
         else
         {
-            LZ77UnCompVram(tileset->palettes, (void*)EWRAM);
-            LoadPalette((void*)EWRAM, destOffset, size);
+            LZ77UnCompVram(tileset->palettes, (void*)EWRAM_START);
+            LoadPalette((void*)EWRAM_START, destOffset, size);
         }
     }
 }

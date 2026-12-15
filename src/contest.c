@@ -3189,7 +3189,7 @@ u8 CreateUnusedContestantFrontSprite(void)
         &gMonFrontPicTable[species],
         gMonFrontPicCoords[species].size,
         gMonFrontPicCoords[species].y_offset,
-        (void *)EWRAM,
+        (void *)EWRAM_START,
         gMonSpriteGfxPtrs[1],
         species);
     LoadCompressedPalette(gMonPaletteTable[species].data, OBJ_PLTT_ID(1), PLTT_SIZE_4BPP);
@@ -3215,7 +3215,7 @@ u8 CreateContestantSprite(u16 species, u32 otId, u32 personality)
         &gMonBackPicTable[species],
         gMonBackPicCoords[species].size,
         gMonBackPicCoords[species].y_offset,
-        (void *)EWRAM,
+        (void *)EWRAM_START,
         gMonSpriteGfxPtrs[0],
         species,
         personality);

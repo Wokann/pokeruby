@@ -3,21 +3,19 @@ ENTRY(Start)
 gNumMusicPlayers = 4;
 gMaxLines = 60;
 
-SECTIONS {
-    . = 0x2000000;
+INCLUDE "memory.ld"
 
-    ewram (NOLOAD) :
+SECTIONS {
+    ewram 0x2000000 (NOLOAD) :
     ALIGN(4)
     {
         INCLUDE "sym_ewram.ld"
         *(ewram_data);
 
         . = 0x40000;
-    }
+    } > EWRAM
 
-    . = 0x3000000;
-
-    iwram (NOLOAD) :
+    iwram 0x3000000 (NOLOAD) :
     ALIGN(4)
     {
         /* .bss starts at 0x3000000 */
@@ -30,7 +28,7 @@ SECTIONS {
         *(COMMON);
         end = .;
         . = 0x8000;
-    }
+    } > IWRAM
 
     . = 0x8000000;
 
@@ -41,25 +39,25 @@ SECTIONS {
         src/rom_header_gf.o(.text.*);
         src/crt0.o(.text);
         *(.text*);
-    } =0
+    } > ROM =0
 
     script_data :
     ALIGN(4)
     {
     	*(script_data);
-    } =0
+    } > ROM =0
 
     .data :
     ALIGN(4)
     {
     	*(.data*);
-    } =0
+    } > ROM =0
 
     .rodata :
     ALIGN(4)
     {
     	*(.rodata*);
-    } =0
+    } > ROM =0
 
     /* DWARF 2 sections */
     .debug_aranges  0 : { *(.debug_aranges) }

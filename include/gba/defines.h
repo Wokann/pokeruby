@@ -18,8 +18,10 @@
 #define INTR_CHECK     (*(u16 *)0x3007FF8)
 #define INTR_VECTOR    (*(void **)0x3007FFC)
 
-#define EWRAM 0x2000000
-#define IWRAM 0x3000000
+#define EWRAM_START 0x02000000
+#define EWRAM_SIZE  0x40000
+#define IWRAM_START 0x03000000
+#define IWRAM_SIZE  0x8000
 
 #define PLTT      0x5000000
 #define PLTT_SIZE 0x400
@@ -58,6 +60,7 @@
 #define OAM_SIZE 0x400
 
 #define ROM_START 0x08000000
+#define ROM_SIZE  0x2000000
 
 // Dimensions of a tile in pixels
 #define TILE_WIDTH  8
