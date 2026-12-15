@@ -24,11 +24,6 @@
 #include "trig.h"
 #include "util.h"
 #include "ewram.h"
-#ifdef ENGLISH
-#define COLUMN_COUNT 9
-#elif GERMAN
-#define COLUMN_COUNT 10
-#endif
 
 enum
 {
@@ -44,6 +39,11 @@ enum
 };
 
 #define KBROW_COUNT 4
+#ifdef ENGLISH
+#define KBCOL_COUNT 8
+#elif GERMAN
+#define KBCOL_COUNT 9
+#endif
 
 enum
 {
@@ -828,8 +828,8 @@ static const s16 sDpadDeltaY[] =
     [INPUT_DPAD_RIGHT] = 0
 };
 
-static const s16 sKeyRowToButtonRow[] = {BUTTON_PAGE, BUTTON_BACK, BUTTON_BACK, BUTTON_OK};
-static const s16 sButtonRowToKeyRow[] = {0, 0, KBROW_COUNT - 1, 0};
+static const s16 sKeyRowToButtonRow[KBROW_COUNT] = {BUTTON_PAGE, BUTTON_BACK, BUTTON_BACK, BUTTON_OK};
+static const s16 sButtonRowToKeyRow[BUTTON_COUNT + 1] = {0, 0, KBROW_COUNT - 1, 0};
 
 static void HandleDpadMovement(struct Task *task)
 {
@@ -856,8 +856,8 @@ static void HandleDpadMovement(struct Task *task)
 
     //Wrap cursor position in the X direction
     if (cursorX < 0)
-        cursorX = COLUMN_COUNT - 1;
-    if (cursorX > COLUMN_COUNT - 1)
+        cursorX = KBCOL_COUNT;
+    if (cursorX > KBCOL_COUNT)
         cursorX = 0;
 
     //Handle cursor movement in X direction
@@ -871,18 +871,18 @@ static void HandleDpadMovement(struct Task *task)
 #endif
         {
             if (sDpadDeltaX[dpadDir] > 0)
-                cursorX = COLUMN_COUNT - 1;
+                cursorX = KBCOL_COUNT;
             else
                 cursorX = 5;
         }
 
-        if (cursorX == COLUMN_COUNT - 1)
+        if (cursorX == KBCOL_COUNT)
         {
             //We are now on the last column
             task->tButtonId = cursorY;
             cursorY = sKeyRowToButtonRow[cursorY];
         }
-        else if (prevCursorX == COLUMN_COUNT - 1)
+        else if (prevCursorX == KBCOL_COUNT)
         {
             if (cursorY == BUTTON_COUNT / 2)
                 cursorY = task->tButtonId;
@@ -891,7 +891,7 @@ static void HandleDpadMovement(struct Task *task)
         }
     }
 
-    if (cursorX == COLUMN_COUNT - 1)
+    if (cursorX == KBCOL_COUNT)
     {
         //There are only 3 keys on the last column, unlike the others,
         //so wrap Y accordingly
@@ -1137,7 +1137,7 @@ static void CreateCursorSprite(void)
     SetCursorPos(0, 0);
 }
 
-static const u8 sKeyboardSymbolPositions[][COLUMN_COUNT] = {
+static const u8 sKeyboardSymbolPositions[KBPAGE_COUNT][KBCOL_COUNT + 1] = {
 #if ENGLISH
     [KBPAGE_LETTERS_UPPER] = {1,  3,  5,  8, 10, 12, 14, 17, 19},  //Upper page
     [KBPAGE_LETTERS_LOWER] = {1,  3,  5,  8, 10, 12, 14, 17, 19},  //Lower page
@@ -1176,7 +1176,7 @@ static void GetCursorPos(s16 *x, s16 *y)
 
 static void MoveCursorToOKButton(void)
 {
-    SetCursorPos(COLUMN_COUNT - 1, BUTTON_OK);
+    SetCursorPos(KBCOL_COUNT, BUTTON_OK);
 }
 
 static void SetCursorInvisibility(bool8 invisible)
@@ -1209,7 +1209,7 @@ static u8 GetKeyRoleAtCursorPos(void)
     s16 cursorY;
 
     GetCursorPos(&cursorX, &cursorY);
-    if (cursorX < COLUMN_COUNT - 1)
+    if (cursorX < KBCOL_COUNT)
         return KEY_ROLE_CHAR;
     else
         return keyRoles[cursorY];
@@ -1220,7 +1220,7 @@ static void SpriteCB_Cursor(struct Sprite *sprite)
     if (sprite->animEnded)
         StartSpriteAnim(sprite, 0);
     sprite->invisible = (sprite->sInvisible);
-    if (sprite->sX == COLUMN_COUNT - 1)
+    if (sprite->sX == KBCOL_COUNT)
         sprite->invisible = TRUE;
     if (sprite->invisible || (sprite->sFlashing) == 0
      || sprite->sX != sprite->sPrevX || sprite->sY != sprite->sPrevY)
