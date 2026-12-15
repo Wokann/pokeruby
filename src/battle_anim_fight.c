@@ -844,16 +844,16 @@ static void AnimSuperpowerRock(struct Sprite *sprite)
 
 static void AnimSuperpowerRock_Step1(struct Sprite *sprite)
 {
-    void *var0;
+    void *rockY;
 
     if (sprite->data[0] != 0)
     {
-        var0 = LoadPointerFromVars(sprite->data[4], sprite->data[5]);
-        var0 -= sprite->data[6];
-        StorePointerInVars(&sprite->data[4], &sprite->data[5], var0);
+        rockY = LoadPointerFromVars(sprite->data[4], sprite->data[5]);
+        rockY -= sprite->data[6];
+        StorePointerInVars(&sprite->data[4], &sprite->data[5], rockY);
 
-        var0 = (void *)(((intptr_t)var0) >> 8);
-        sprite->y = (intptr_t)var0;
+        rockY = (void *)(((intptr_t)rockY) >> 8);
+        sprite->y = (intptr_t)rockY;
         if (sprite->y < -8)
             DestroyAnimSprite(sprite);
         else
@@ -861,13 +861,13 @@ static void AnimSuperpowerRock_Step1(struct Sprite *sprite)
     }
     else
     {
-        s16 pos0 = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_X_2);
-        s16 pos1 = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_Y_PIC_OFFSET);
-        s16 pos2 = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_X_2);
-        s16 pos3 = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_Y_PIC_OFFSET);
+        s16 attackerX = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_X_2);
+        s16 attackerY = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_Y_PIC_OFFSET);
+        s16 targetX = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_X_2);
+        s16 targetY = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_Y_PIC_OFFSET);
 
-        sprite->data[0] = pos2 - pos0;
-        sprite->data[1] = pos3 - pos1;
+        sprite->data[0] = targetX - attackerX;
+        sprite->data[1] = targetY - attackerY;
         sprite->data[2] = sprite->x << 4;
         sprite->data[3] = sprite->y << 4;
 
