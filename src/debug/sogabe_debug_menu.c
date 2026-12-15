@@ -61,12 +61,12 @@ static u8 SogabeDebugMenu_HandleInput(void)
 
 static u8 SogabeDebugMenu_SetRound(void)
 {
-    gSaveBlock2.battleTower.challengeStatus[0] = BATTLE_TOWER_CHALLENGE_STATUS_BETWEEN_CHALLENGES;
-    gSaveBlock2.battleTower.challengeStatus[1] = BATTLE_TOWER_CHALLENGE_STATUS_BETWEEN_CHALLENGES;
-    gSaveBlock2.battleTower.curStreakChallengesNum[0] = gBattleCommunication[0] + 1;
-    gSaveBlock2.battleTower.curStreakChallengesNum[1] = gBattleCommunication[0] + 1;
-    gSaveBlock2.battleTower.curChallengeBattleNum[0] = 1;
-    gSaveBlock2.battleTower.curChallengeBattleNum[1] = 1;
+    gSaveBlock2.battleTower.challengeStatus[FRONTIER_LVL_50] = BATTLE_TOWER_CHALLENGE_STATUS_BETWEEN_CHALLENGES;
+    gSaveBlock2.battleTower.challengeStatus[FRONTIER_LVL_100] = BATTLE_TOWER_CHALLENGE_STATUS_BETWEEN_CHALLENGES;
+    gSaveBlock2.battleTower.curStreakChallengesNum[FRONTIER_LVL_50] = gBattleCommunication[0] + 1;
+    gSaveBlock2.battleTower.curStreakChallengesNum[FRONTIER_LVL_100] = gBattleCommunication[0] + 1;
+    gSaveBlock2.battleTower.curChallengeBattleNum[FRONTIER_LVL_50] = 1;
+    gSaveBlock2.battleTower.curChallengeBattleNum[FRONTIER_LVL_100] = 1;
     CloseMenu();
     return TRUE;
 }

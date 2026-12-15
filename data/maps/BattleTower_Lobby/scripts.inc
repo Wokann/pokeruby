@@ -258,7 +258,7 @@ BattleTower_Lobby_EventScript_ExplainSinglesChallenge:: @ 8160600
 BattleTower_Lobby_EventScript_NotEnoughValidMons:: @ 816060D
 	switch VAR_RESULT
 	case FRONTIER_LVL_50, BattleTower_Lobby_EventScript_NotEnoughValidMonsLv50Singles
-	case 1, BattleTower_Lobby_EventScript_NotEnoughValidMonsLv100Singles
+	case FRONTIER_LVL_100, BattleTower_Lobby_EventScript_NotEnoughValidMonsLv100Singles
 
 BattleTower_Lobby_EventScript_NotEnoughValidMonsLv50Singles:: @ 8160628
 	msgbox BattleTower_Lobby_Text_NotEnoughValidMonsLv50Singles, MSGBOX_DEFAULT
