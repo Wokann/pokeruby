@@ -172,15 +172,26 @@ static const struct TrainerCard sTestTrainerCard =
 };
 #endif
 
+enum
+{
+    STATE_INIT,
+    STATE_WAIT_FADE_IN,
+    STATE_HANDLE_INPUT,
+    STATE_START_FLIP,
+    STATE_WAIT_FLIP_TO_BACK,
+    STATE_CLOSE_CARD,
+    STATE_WAIT_FADE_OUT,
+};
+
 static bool8 (*const sTrainerCardStateMachine[])(struct Task *) =
 {
-    TrainerCard_Init,
-    TrainerCard_WaitForFadeInToFinish,
-    TrainerCard_WaitForKeys,
-    TrainerCard_StartFlipAnimation,
-    TrainerCard_WaitForFlipToFinish,
-    TrainerCard_FadeOut,
-    TrainerCard_WaitForFadeOutToFinishAndQuit,
+    [STATE_INIT]              = TrainerCard_Init,
+    [STATE_WAIT_FADE_IN]      = TrainerCard_WaitForFadeInToFinish,
+    [STATE_HANDLE_INPUT]      = TrainerCard_WaitForKeys,
+    [STATE_START_FLIP]        = TrainerCard_StartFlipAnimation,
+    [STATE_WAIT_FLIP_TO_BACK] = TrainerCard_WaitForFlipToFinish,
+    [STATE_CLOSE_CARD]        = TrainerCard_FadeOut,
+    [STATE_WAIT_FADE_OUT]     = TrainerCard_WaitForFadeOutToFinishAndQuit,
 };
 
 static bool8 (*const sTrainerCardFlipTasks[])(struct Task *) =
@@ -515,7 +526,7 @@ static void InitTrainerCardData(void)
     u8 i;
 
     TrainerCard_FillTrainerCardStruct();
-    sData->mainState = 0;
+    sData->mainState = STATE_INIT;
     sData->onBack = FALSE;
     sData->allowDMACopy = FALSE;
     sData->starCount = sData->trainerCard.stars;
@@ -657,7 +668,7 @@ bool8 TrainerCard_WaitForKeys(struct Task *task)
 {
     if (JOY_NEW(B_BUTTON))
     {
-        sData->mainState = 5; /* Jump to fadeout state */
+        sData->mainState = STATE_CLOSE_CARD;
         return TRUE;
     }
     else if (JOY_NEW(A_BUTTON))
@@ -667,12 +678,12 @@ bool8 TrainerCard_WaitForKeys(struct Task *task)
            unintuitive. */
         if (sData->onBack)
         {
-            sData->mainState = 5; /* Jump to fadeout state */
+            sData->mainState = STATE_CLOSE_CARD;
         }
         else
         {
             sData->onBack ^= 1; /* Switch to back side  */
-            sData->mainState = 3; /* Jump to start flip animation state */
+            sData->mainState = STATE_START_FLIP;
         }
         return TRUE;
     }
@@ -701,7 +712,7 @@ bool8 TrainerCard_StartFlipAnimation(struct Task *task)
 bool8 TrainerCard_WaitForFlipToFinish(struct Task *task)
 {
     if (IsCardFlipTaskActive())
-        sData->mainState = 2; /* Return to wait for keys state */
+        sData->mainState = STATE_HANDLE_INPUT;
     return FALSE;
 }
 
