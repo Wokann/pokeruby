@@ -3,13 +3,13 @@
 #include "trig.h"
 
 static void AnimSludgeProjectile(struct Sprite *sprite);
+static void AnimSludgeProjectile_Step(struct Sprite *sprite);
 static void AnimAcidPoisonBubble(struct Sprite *sprite);
+static void AnimAcidPoisonBubble_Step(struct Sprite *sprite);
 static void AnimSludgeBombHitParticle(struct Sprite *sprite);
+static void AnimSludgeBombHitParticle_Step(struct Sprite *sprite);
 static void AnimAcidPoisonDroplet(struct Sprite *sprite);
 static void AnimBubbleEffect(struct Sprite *sprite);
-static void AnimSludgeProjectile_Step(struct Sprite *sprite);
-static void AnimAcidPoisonBubble_Step(struct Sprite *sprite);
-static void AnimSludgeBombHitParticle_Step(struct Sprite *sprite);
 static void AnimBubbleEffect_Step(struct Sprite *sprite);
 
 static const union AnimCmd sAnim_ToxicBubble[] =
