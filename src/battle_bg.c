@@ -194,7 +194,7 @@ void CB2_InitDebugBattleTransition(void)
 {
     u8 spriteId;
     ResetSpriteData();
-    spriteId = CreateSprite(&gUnusedBattleInitSprite, 0, 0, 0);
+    spriteId = CreateSprite(&gDebugBattleTransitionSprite, 0, 0, 0);
     gSprites[spriteId].invisible = TRUE;
     SetMainCallback2(CB2_RunDebugBattleTransition);
 }
