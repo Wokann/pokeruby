@@ -1478,7 +1478,7 @@ static void AnimLeer(struct Sprite *sprite)
 
 static void AnimLetterZ(struct Sprite *sprite)
 {
-    int var0;
+    int angle;
     if (sprite->data[0] == 0)
     {
         SetSpriteCoordsToAnimAttackerCoords(sprite);
@@ -1504,11 +1504,11 @@ static void AnimLetterZ(struct Sprite *sprite)
     }
 
     sprite->data[0]++;
-    var0 = (sprite->data[0] * 20) & 0xFF;
+    angle = (sprite->data[0] * 20) & 0xFF;
     sprite->data[3] += sprite->data[1];
     sprite->data[4] += sprite->data[2];
     sprite->x2 = sprite->data[3] / 2;
-    sprite->y2 = Sin(var0 & 0xFF, 5) + (sprite->data[4] / 2);
+    sprite->y2 = Sin(angle & 0xFF, 5) + (sprite->data[4] / 2);
 
     if ((u16)(sprite->x + sprite->x2) > DISPLAY_WIDTH)
         DestroyAnimSprite(sprite);
@@ -1742,29 +1742,29 @@ static void AnimRapidSpin_Step(struct Sprite *sprite)
 
 void AnimTask_RapinSpinMonElevation(u8 taskId)
 {
-    s16 var0;
+    s16 battlerY;
     u8 toBG2;
-    s16 var2;
-    int var3;
-    int var4;
+    s16 initialBgX;
+    int bgX;
+    int hiddenBgX;
     s16 i;
     struct ScanlineEffectParams scanlineParams;
     struct Task *task = &gTasks[taskId];
 
     if (gBattleAnimArgs[0] == 0)
     {
-        var0 = GetBattlerYCoordWithElevation(gBattleAnimAttacker);
+        battlerY = GetBattlerYCoordWithElevation(gBattleAnimAttacker);
         toBG2 = GetBattlerSpriteBGPriorityRank(gBattleAnimAttacker);
     }
     else
     {
-        var0 = GetBattlerYCoordWithElevation(gBattleAnimTarget);
+        battlerY = GetBattlerYCoordWithElevation(gBattleAnimTarget);
         toBG2 = GetBattlerSpriteBGPriorityRank(gBattleAnimTarget);
     }
 
-    task->data[0] = var0 + 36;
+    task->data[0] = battlerY + 36;
     task->data[1] = task->data[0];
-    task->data[2] = var0 - 33;
+    task->data[2] = battlerY - 33;
     if (task->data[2] < 0)
         task->data[2] = 0;
 
@@ -1776,29 +1776,29 @@ void AnimTask_RapinSpinMonElevation(u8 taskId)
 
     if (toBG2 == 1)
     {
-        var3 = gBattle_BG1_X;
-        task->data[8] = var3;
-        var4 = var3 + DISPLAY_WIDTH;
+        bgX = gBattle_BG1_X;
+        task->data[8] = bgX;
+        hiddenBgX = bgX + DISPLAY_WIDTH;
     }
     else
     {
-        var3 = gBattle_BG2_X;
-        task->data[8] = var3;
-        var4 = var3 + DISPLAY_WIDTH;
+        bgX = gBattle_BG2_X;
+        task->data[8] = bgX;
+        hiddenBgX = bgX + DISPLAY_WIDTH;
     }
 
-    task->data[9] = var4;
+    task->data[9] = hiddenBgX;
     task->data[10] = gBattleAnimArgs[2];
 
     if (gBattleAnimArgs[2] == 0)
     {
-        task->data[11] = var4;
-        var2 = task->data[8];
+        task->data[11] = hiddenBgX;
+        initialBgX = task->data[8];
     }
     else
     {
-        task->data[11] = var3;
-        var2 = task->data[9];
+        task->data[11] = bgX;
+        initialBgX = task->data[9];
     }
 
     task->data[15] = 0;
@@ -1806,8 +1806,8 @@ void AnimTask_RapinSpinMonElevation(u8 taskId)
     i = task->data[2];
     while (i <= task->data[3])
     {
-        gScanlineEffectRegBuffers[0][i] = var2;
-        gScanlineEffectRegBuffers[1][i] = var2;
+        gScanlineEffectRegBuffers[0][i] = initialBgX;
+        gScanlineEffectRegBuffers[1][i] = initialBgX;
         i++;
     }
 
@@ -1900,7 +1900,7 @@ void AnimTask_TormentAttacker(u8 taskId)
 
 static void TormentAttacker_Step(u8 taskId)
 {
-    int var0, var1;
+    int attackerX, xOffset;
     s16 x, y;
     u16 i, j;
     u8 spriteId;
@@ -1909,16 +1909,16 @@ static void TormentAttacker_Step(u8 taskId)
     switch (task->data[0])
     {
     case 0:
-        var0 = task->data[2];
+        attackerX = task->data[2];
         if (task->data[1] & 1)
         {
-            var1 = task->data[4];
-            x = var0 - var1;
+            xOffset = task->data[4];
+            x = attackerX - xOffset;
         }
         else
         {
-            var1 = task->data[4];
-            x = var0 + var1;
+            xOffset = task->data[4];
+            x = attackerX + xOffset;
         }
 
         y = task->data[3] + task->data[5];
@@ -3331,14 +3331,14 @@ void AnimTask_AcidArmor(u8 taskId)
 static void AnimTask_AcidArmor_Step(u8 taskId)
 {
     struct Task *task;
-    s16 var1;
-    s16 var2;
+    s16 sourceYFixed;
+    s16 sourceY;
     s16 bgX, bgY;
     s16 offset;
-    s16 var0;
+    s16 scanlineOrOffset;
     s16 i;
     s16 sineIndex;
-    s16 var3;
+    s16 xOffset;
 
     task = &gTasks[taskId];
     if (GetBattlerSpriteBGPriorityRank(task->data[5]) == 1)
@@ -3356,39 +3356,39 @@ static void AnimTask_AcidArmor_Step(u8 taskId)
     {
     case 0:
         offset = task->data[14] * 2;
-        var1 = 0;
-        var2 = 0;
+        sourceYFixed = 0;
+        sourceY = 0;
         i = 0;
         task->data[1] = (task->data[1] + 2) & 0xFF;
         sineIndex = task->data[1];
         task->data[9] = 0x7E0 / task->data[6];
         task->data[10] = -((task->data[7] * 2) / task->data[9]);
         task->data[11] = task->data[7];
-        var3 = task->data[11] >> 5;
-        task->data[12] = var3;
-        var0 = task->data[14];
-        while (var0 > task->data[13])
+        xOffset = task->data[11] >> 5;
+        task->data[12] = xOffset;
+        scanlineOrOffset = task->data[14];
+        while (scanlineOrOffset > task->data[13])
         {
-            gScanlineEffectRegBuffers[gScanlineEffect.srcBuffer][offset + 1] = (i - var2) + bgY;
-            gScanlineEffectRegBuffers[gScanlineEffect.srcBuffer][offset] = bgX + var3 + (gSineTable[sineIndex] >> 5);
+            gScanlineEffectRegBuffers[gScanlineEffect.srcBuffer][offset + 1] = (i - sourceY) + bgY;
+            gScanlineEffectRegBuffers[gScanlineEffect.srcBuffer][offset] = bgX + xOffset + (gSineTable[sineIndex] >> 5);
             sineIndex = (sineIndex + 10) & 0xFF;
             task->data[11] += task->data[10];
-            var3 = task->data[11] >> 5;
-            task->data[12] = var3;
+            xOffset = task->data[11] >> 5;
+            task->data[12] = xOffset;
 
             i++;
             offset -= 2;
-            var1 += task->data[6];
-            var2 = var1 >> 5;
-            var0--;
+            sourceYFixed += task->data[6];
+            sourceY = sourceYFixed >> 5;
+            scanlineOrOffset--;
         }
 
-        var0 *= 2;
-        while (var0 >= 0)
+        scanlineOrOffset *= 2;
+        while (scanlineOrOffset >= 0)
         {
-            gScanlineEffectRegBuffers[0][var0] = bgX + DISPLAY_WIDTH;
-            gScanlineEffectRegBuffers[1][var0] = bgX + DISPLAY_WIDTH;
-            var0 -= 2;
+            gScanlineEffectRegBuffers[0][scanlineOrOffset] = bgX + DISPLAY_WIDTH;
+            gScanlineEffectRegBuffers[1][scanlineOrOffset] = bgX + DISPLAY_WIDTH;
+            scanlineOrOffset -= 2;
         }
 
         if (++task->data[6] > 63)
@@ -3453,13 +3453,13 @@ void AnimTask_DeepInhale(u8 taskId)
 
 static void AnimTask_DeepInhale_Step(u8 taskId)
 {
-    u16 var0;
+    u16 shakeFrame;
 
     struct Task *task = &gTasks[taskId];
-    var0 = task->data[0];
+    shakeFrame = task->data[0];
     task->data[0]++;
-    var0 -= 20;
-    if (var0 < 23)
+    shakeFrame -= 20;
+    if (shakeFrame < 23)
     {
         if (++task->data[1] > 1)
         {
@@ -3545,8 +3545,8 @@ static void AnimSmokeBallEscapeCloud(struct Sprite *sprite)
 
 static void AnimTask_SlideMonForFocusBand_Step2(u8 taskId)
 {
-    u16 var0 = 0;
-    u16 var1 = 0;
+    u16 xOffsetFixed = 0;
+    u16 yOffsetFixed = 0;
 
     gTasks[taskId].data[0]--;
     if ((gTasks[taskId].data[6] & 0x8000) && (--gTasks[taskId].data[1] == -1))
@@ -3574,17 +3574,17 @@ static void AnimTask_SlideMonForFocusBand_Step2(u8 taskId)
         gTasks[taskId].data[1] = gTasks[taskId].data[13];
     }
 
-    var0 = gTasks[taskId].data[7];
-    var1 = gTasks[taskId].data[8];
+    xOffsetFixed = gTasks[taskId].data[7];
+    yOffsetFixed = gTasks[taskId].data[8];
     if (gTasks[taskId].data[2] & 0x8000)
-        gSprites[gTasks[taskId].data[15]].x2 = gTasks[taskId].data[9] - (var0 >> 8);
+        gSprites[gTasks[taskId].data[15]].x2 = gTasks[taskId].data[9] - (xOffsetFixed >> 8);
     else
-        gSprites[gTasks[taskId].data[15]].x2 = gTasks[taskId].data[9] + (var0 >> 8);
+        gSprites[gTasks[taskId].data[15]].x2 = gTasks[taskId].data[9] + (xOffsetFixed >> 8);
 
     if (gTasks[taskId].data[3] & 0x8000)
-        gSprites[gTasks[taskId].data[15]].y2 = gTasks[taskId].data[10] - (var1 >> 8);
+        gSprites[gTasks[taskId].data[15]].y2 = gTasks[taskId].data[10] - (yOffsetFixed >> 8);
     else
-        gSprites[gTasks[taskId].data[15]].y2 = gTasks[taskId].data[10] + (var1 >> 8);
+        gSprites[gTasks[taskId].data[15]].y2 = gTasks[taskId].data[10] + (yOffsetFixed >> 8);
 
     if (gTasks[taskId].data[0] < 1)
     {
@@ -3595,8 +3595,8 @@ static void AnimTask_SlideMonForFocusBand_Step2(u8 taskId)
 
 static void AnimTask_SlideMonForFocusBand_Step1(u8 taskId)
 {
-    u16 var0 = 0;
-    u16 var1 = 0;
+    u16 xOffsetFixed = 0;
+    u16 yOffsetFixed = 0;
 
     gTasks[taskId].data[0]--;
     if ((gTasks[taskId].data[6] & 0x8000) && (--gTasks[taskId].data[1] == -1))
@@ -3608,7 +3608,7 @@ static void AnimTask_SlideMonForFocusBand_Step1(u8 taskId)
         }
         else
         {
-            gTasks[taskId].data[9] = var0;
+            gTasks[taskId].data[9] = xOffsetFixed;
         }
 
         if (gTasks[taskId].data[10] == 0)
@@ -3624,20 +3624,20 @@ static void AnimTask_SlideMonForFocusBand_Step1(u8 taskId)
         gTasks[taskId].data[1] = gTasks[taskId].data[13];
     }
 
-    var0 = (gTasks[taskId].data[2] & 0x7FFF) + gTasks[taskId].data[7];
-    var1 = (gTasks[taskId].data[3] & 0x7FFF) + gTasks[taskId].data[8];
+    xOffsetFixed = (gTasks[taskId].data[2] & 0x7FFF) + gTasks[taskId].data[7];
+    yOffsetFixed = (gTasks[taskId].data[3] & 0x7FFF) + gTasks[taskId].data[8];
     if (gTasks[taskId].data[2] & 0x8000)
-        gSprites[gTasks[taskId].data[15]].x2 = gTasks[taskId].data[9] - (var0 >> 8);
+        gSprites[gTasks[taskId].data[15]].x2 = gTasks[taskId].data[9] - (xOffsetFixed >> 8);
     else
-        gSprites[gTasks[taskId].data[15]].x2 = gTasks[taskId].data[9] + (var0 >> 8);
+        gSprites[gTasks[taskId].data[15]].x2 = gTasks[taskId].data[9] + (xOffsetFixed >> 8);
 
     if (gTasks[taskId].data[3] & 0x8000)
-        gSprites[gTasks[taskId].data[15]].y2 = gTasks[taskId].data[10] - (var1 >> 8);
+        gSprites[gTasks[taskId].data[15]].y2 = gTasks[taskId].data[10] - (yOffsetFixed >> 8);
     else
-        gSprites[gTasks[taskId].data[15]].y2 = gTasks[taskId].data[10] + (var1 >> 8);
+        gSprites[gTasks[taskId].data[15]].y2 = gTasks[taskId].data[10] + (yOffsetFixed >> 8);
 
-    gTasks[taskId].data[7] = var0;
-    gTasks[taskId].data[8] = var1;
+    gTasks[taskId].data[7] = xOffsetFixed;
+    gTasks[taskId].data[8] = yOffsetFixed;
     if (gTasks[taskId].data[0] < 1)
     {
         gTasks[taskId].data[0] = 30;
