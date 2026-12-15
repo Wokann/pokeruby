@@ -171,8 +171,6 @@ MODERN_BUILDS := $(ALL_BUILDS:%=%_modern)
 .PHONY: all rom compare compare_all clean tidy syms libagbsyscall $(ALL_BUILDS)
 .PHONY: $(ALL_BUILDS:%=compare_%)
 
-infoshell = $(foreach line, $(shell $1 | sed "s/ /__SPACE__/g"), $(info $(subst __SPACE__, ,$(line))))
-
 # Wrapper targets delegate setup and dependency scanning to the selected build.
 RULES_NO_SCAN += clean tidy libagbsyscall generated compare_all $(ALL_BUILDS) $(MODERN_BUILDS) $(ALL_BUILDS:%=compare_%)
 NODEP ?= 0
@@ -186,11 +184,11 @@ endif
 
 .SHELLSTATUS ?= 0
 ifeq ($(SETUP_PREREQS),1)
-  $(call infoshell, $(MAKE) -f make_tools.mk)
+  $(foreach line, $(shell $(MAKE) -f make_tools.mk | sed "s/ /__SPACE__/g"), $(info $(subst __SPACE__, ,$(line))))
   ifneq ($(.SHELLSTATUS),0)
     $(error Failed to build tools)
   endif
-  $(call infoshell, $(MAKE) generated)
+  $(foreach line, $(shell $(MAKE) generated | sed "s/ /__SPACE__/g"), $(info $(subst __SPACE__, ,$(line))))
   ifneq ($(.SHELLSTATUS),0)
     $(error Failed to generate source files)
   endif
