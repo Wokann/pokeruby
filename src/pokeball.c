@@ -503,7 +503,7 @@ static void SpriteCB_BallThrow_Close(struct Sprite *sprite)
 
 static void SpriteCB_BallThrow_FallToGround(struct Sprite *sprite)
 {
-    bool8 r5 = FALSE;
+    bool8 finishedBouncing = FALSE;
 
     switch (sprite->data[3] & 0xFF)
     {
@@ -515,7 +515,7 @@ static void SpriteCB_BallThrow_FallToGround(struct Sprite *sprite)
             sprite->data[4] -= 10;
             sprite->data[3] += 0x101;
             if (sprite->data[3] >> 8 == 4)
-                r5 = TRUE;
+                finishedBouncing = TRUE;
             switch (sprite->data[3] >> 8)
             {
             case 1:
@@ -543,7 +543,7 @@ static void SpriteCB_BallThrow_FallToGround(struct Sprite *sprite)
         }
         break;
     }
-    if (r5)
+    if (finishedBouncing)
     {
         sprite->data[3] = 0;
         sprite->y += Cos(64, 32);
@@ -877,38 +877,38 @@ static void SpriteCB_PlayerMonSendOut_1(struct Sprite *sprite)
 
 static void SpriteCB_PlayerMonSendOut_2(struct Sprite *sprite)
 {
-    u32 r6;
-    u32 r7;
+    u32 movingLeft;
+    u32 movingUp;
 
     if (HIBYTE(sprite->data[7]) >= 35 && HIBYTE(sprite->data[7]) < 80)
     {
-        s16 r4;
+        s16 remainingFrames;
 
         if ((sprite->oam.affineParam & 0xFF00) == 0)
         {
-            r6 = sprite->data[1] & 1;
-            r7 = sprite->data[2] & 1;
-            sprite->data[1] = ((sprite->data[1] / 3) & ~1) | r6;
-            sprite->data[2] = ((sprite->data[2] / 3) & ~1) | r7;
+            movingLeft = sprite->data[1] & 1;
+            movingUp = sprite->data[2] & 1;
+            sprite->data[1] = ((sprite->data[1] / 3) & ~1) | movingLeft;
+            sprite->data[2] = ((sprite->data[2] / 3) & ~1) | movingUp;
             StartSpriteAffineAnim(sprite, BALL_AFFINE_ANIM_4);
         }
 
-        r4 = sprite->data[0];
+        remainingFrames = sprite->data[0];
         AnimTranslateLinear(sprite);
         sprite->data[7] += sprite->data[6] / 3;
         sprite->y2 += Sin(HIBYTE(sprite->data[7]), sprite->data[5]);
         sprite->oam.affineParam += 0x100;
         if ((sprite->oam.affineParam >> 8) % 3 != 0)
-            sprite->data[0] = r4;
+            sprite->data[0] = remainingFrames;
         else
-            sprite->data[0] = r4 - 1;
+            sprite->data[0] = remainingFrames - 1;
 
         if (HIBYTE(sprite->data[7]) >= 80)
         {
-            r6 = sprite->data[1] & 1;
-            r7 = sprite->data[2] & 1;
-            sprite->data[1] = ((sprite->data[1] * 3) & ~1) | r6;
-            sprite->data[2] = ((sprite->data[2] * 3) & ~1) | r7;
+            movingLeft = sprite->data[1] & 1;
+            movingUp = sprite->data[2] & 1;
+            sprite->data[1] = ((sprite->data[1] * 3) & ~1) | movingLeft;
+            sprite->data[2] = ((sprite->data[2] * 3) & ~1) | movingUp;
         }
     }
     else
@@ -1213,15 +1213,15 @@ void DoHitAnimHealthboxEffect(u8 battler)
 
 static void SpriteCB_HitAnimHealthoxEffect(struct Sprite *sprite)
 {
-    u8 r1 = sprite->data[1];
+    u8 healthboxSpriteId = sprite->data[1];
 
-    gSprites[r1].y2 = sprite->data[0];
+    gSprites[healthboxSpriteId].y2 = sprite->data[0];
     sprite->data[0] = -sprite->data[0];
     sprite->data[2]++;
     if (sprite->data[2] == 21)
     {
-        gSprites[r1].x2 = 0;
-        gSprites[r1].y2 = 0;
+        gSprites[healthboxSpriteId].x2 = 0;
+        gSprites[healthboxSpriteId].y2 = 0;
         DestroySprite(sprite);
     }
 }
