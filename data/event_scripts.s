@@ -1147,11 +1147,10 @@ Common_EventScript_NopReturn:: @ 81A14DC
 
 	.include "data/scripts/day_care.inc"
 
-	.include "data/scripts/magma_chimney.inc"
+	MtChimney_LeaderScripts
 	.include "data/scripts/magma_summit.inc"
 
-	.include "data/text/aqua_chimney.inc"
-	.include "data/text/magma_chimney.inc"
+	MtChimney_TeamText
 	.include "data/maps/SeafloorCavern_Room9/text.inc"
 	.include "data/maps/CaveOfOrigin_B4F/text.inc"
 	.include "data/maps/MtPyre_Summit/text.inc"
