@@ -371,7 +371,7 @@ u32 RtcGetMinuteCount(void)
 }
 
 #if DEBUG
-void RtcRefreshRawInfo()
+void RtcRefreshRawInfo(void)
 {
     RtcGetRawInfo(&sRtc);
 }
