@@ -83,7 +83,7 @@ static u8 ProcessRegionMapInput_Full(void);
 static u8 MoveRegionMapCursor_Full(void);
 static u8 ProcessRegionMapInput_Zoomed(void);
 static u8 MoveRegionMapCursor_Zoomed(void);
-static void CalcZoomScrollParams(s16 scrollX, s16 scrollY, s16 c, s16 d, u16 e, u16 f, u8 rotation);
+static void CalcZoomScrollParams(s16 scrollX, s16 scrollY, s16 centerX, s16 centerY, u16 scaleX, u16 scaleY, u8 rotation);
 static void RegionMap_SetBG2XAndBG2Y(s16 x, s16 y);
 static mapsec_u16_t GetMapSecIdAt(u16 x, u16 y);
 static void InitMapBasedOnPlayerLocation(void);
@@ -353,31 +353,31 @@ void SetRegionMapDataForZoom(void)
     {
         sRegionMap->scrollY = 0;
         sRegionMap->scrollX = 0;
-        sRegionMap->unk40 = 0;
-        sRegionMap->unk3C = 0;
-        sRegionMap->unk60 = sRegionMap->cursorPosX * 8 - 52;
-        sRegionMap->unk62 = sRegionMap->cursorPosY * 8 - 68;
-        sRegionMap->unk44 = (sRegionMap->unk60 << 8) / 16;
-        sRegionMap->unk48 = (sRegionMap->unk62 << 8) / 16;
+        sRegionMap->zoomScrollY = 0;
+        sRegionMap->zoomScrollX = 0;
+        sRegionMap->targetScrollX = sRegionMap->cursorPosX * 8 - 52;
+        sRegionMap->targetScrollY = sRegionMap->cursorPosY * 8 - 68;
+        sRegionMap->zoomScrollStepX = (sRegionMap->targetScrollX << 8) / 16;
+        sRegionMap->zoomScrollStepY = (sRegionMap->targetScrollY << 8) / 16;
         sRegionMap->zoomedCursorPosX = sRegionMap->cursorPosX;
         sRegionMap->zoomedCursorPosY = sRegionMap->cursorPosY;
-        sRegionMap->unk4C = (256 << 8);
-        sRegionMap->unk50 = -0x800;
+        sRegionMap->zoomScale = (256 << 8);
+        sRegionMap->zoomScaleStep = -0x800;
     }
     else
     {
-        sRegionMap->unk3C = sRegionMap->scrollX * 256;
-        sRegionMap->unk40 = sRegionMap->scrollY * 256;
-        sRegionMap->unk60 = 0;
-        sRegionMap->unk62 = 0;
-        sRegionMap->unk44 = -(sRegionMap->unk3C / 16);
-        sRegionMap->unk48 = -(sRegionMap->unk40 / 16);
+        sRegionMap->zoomScrollX = sRegionMap->scrollX * 256;
+        sRegionMap->zoomScrollY = sRegionMap->scrollY * 256;
+        sRegionMap->targetScrollX = 0;
+        sRegionMap->targetScrollY = 0;
+        sRegionMap->zoomScrollStepX = -(sRegionMap->zoomScrollX / 16);
+        sRegionMap->zoomScrollStepY = -(sRegionMap->zoomScrollY / 16);
         sRegionMap->cursorPosX = sRegionMap->zoomedCursorPosX;
         sRegionMap->cursorPosY = sRegionMap->zoomedCursorPosY;
-        sRegionMap->unk4C = (128 << 8);
-        sRegionMap->unk50 = 0x800;
+        sRegionMap->zoomScale = (128 << 8);
+        sRegionMap->zoomScaleStep = 0x800;
     }
-    sRegionMap->unk6E = 0;
+    sRegionMap->zoomFrame = 0;
     FreeRegionMapCursorSprite();
     HideRegionMapPlayerIcon();
 }
@@ -386,16 +386,16 @@ bool8 UpdateRegionMapZoom(void)
 {
     bool8 retVal;
 
-    if (sRegionMap->unk6E >= 16)
+    if (sRegionMap->zoomFrame >= 16)
         return FALSE;
-    sRegionMap->unk6E++;
-    if (sRegionMap->unk6E == 16)
+    sRegionMap->zoomFrame++;
+    if (sRegionMap->zoomFrame == 16)
     {
-        sRegionMap->unk44 = 0;
-        sRegionMap->unk48 = 0;
-        sRegionMap->scrollX = sRegionMap->unk60;
-        sRegionMap->scrollY = sRegionMap->unk62;
-        sRegionMap->unk4C = (sRegionMap->zoomed == FALSE) ? (128 << 8) : (256 << 8);
+        sRegionMap->zoomScrollStepX = 0;
+        sRegionMap->zoomScrollStepY = 0;
+        sRegionMap->scrollX = sRegionMap->targetScrollX;
+        sRegionMap->scrollY = sRegionMap->targetScrollY;
+        sRegionMap->zoomScale = (sRegionMap->zoomed == FALSE) ? (128 << 8) : (256 << 8);
         sRegionMap->zoomed = !sRegionMap->zoomed;
         sRegionMap->inputCallback = (sRegionMap->zoomed == FALSE) ? ProcessRegionMapInput_Full : ProcessRegionMapInput_Zoomed;
         CreateRegionMapCursor(sRegionMap->cursorTileTag, sRegionMap->cursorPaletteTag);
@@ -404,64 +404,64 @@ bool8 UpdateRegionMapZoom(void)
     }
     else
     {
-        sRegionMap->unk3C += sRegionMap->unk44;
-        sRegionMap->unk40 += sRegionMap->unk48;
-        sRegionMap->scrollX = sRegionMap->unk3C >> 8;
-        sRegionMap->scrollY = sRegionMap->unk40 >> 8;
-        sRegionMap->unk4C += sRegionMap->unk50;
-        if ((sRegionMap->unk44 < 0 && sRegionMap->scrollX < sRegionMap->unk60)
-         || (sRegionMap->unk44 > 0 && sRegionMap->scrollX > sRegionMap->unk60))
+        sRegionMap->zoomScrollX += sRegionMap->zoomScrollStepX;
+        sRegionMap->zoomScrollY += sRegionMap->zoomScrollStepY;
+        sRegionMap->scrollX = sRegionMap->zoomScrollX >> 8;
+        sRegionMap->scrollY = sRegionMap->zoomScrollY >> 8;
+        sRegionMap->zoomScale += sRegionMap->zoomScaleStep;
+        if ((sRegionMap->zoomScrollStepX < 0 && sRegionMap->scrollX < sRegionMap->targetScrollX)
+         || (sRegionMap->zoomScrollStepX > 0 && sRegionMap->scrollX > sRegionMap->targetScrollX))
         {
-            sRegionMap->scrollX = sRegionMap->unk60;
-            sRegionMap->unk44 = 0;
+            sRegionMap->scrollX = sRegionMap->targetScrollX;
+            sRegionMap->zoomScrollStepX = 0;
         }
-        if ((sRegionMap->unk48 < 0 && sRegionMap->scrollY < sRegionMap->unk62)
-         || (sRegionMap->unk48 > 0 && sRegionMap->scrollY > sRegionMap->unk62))
+        if ((sRegionMap->zoomScrollStepY < 0 && sRegionMap->scrollY < sRegionMap->targetScrollY)
+         || (sRegionMap->zoomScrollStepY > 0 && sRegionMap->scrollY > sRegionMap->targetScrollY))
         {
-            sRegionMap->scrollY = sRegionMap->unk62;
-            sRegionMap->unk48 = 0;
+            sRegionMap->scrollY = sRegionMap->targetScrollY;
+            sRegionMap->zoomScrollStepY = 0;
         }
         if (sRegionMap->zoomed == FALSE)
         {
-            if (sRegionMap->unk4C < (128 << 8))
+            if (sRegionMap->zoomScale < (128 << 8))
             {
-                sRegionMap->unk4C = (128 << 8);
-                sRegionMap->unk50 = 0;
+                sRegionMap->zoomScale = (128 << 8);
+                sRegionMap->zoomScaleStep = 0;
             }
         }
         else
         {
-            if (sRegionMap->unk4C > (256 << 8))
+            if (sRegionMap->zoomScale > (256 << 8))
             {
-                sRegionMap->unk4C = (256 << 8);
-                sRegionMap->unk50 = 0;
+                sRegionMap->zoomScale = (256 << 8);
+                sRegionMap->zoomScaleStep = 0;
             }
         }
         retVal = TRUE;
     }
-    CalcZoomScrollParams(sRegionMap->scrollX, sRegionMap->scrollY, 0x38, 0x48, sRegionMap->unk4C >> 8, sRegionMap->unk4C >> 8, 0);
+    CalcZoomScrollParams(sRegionMap->scrollX, sRegionMap->scrollY, 0x38, 0x48, sRegionMap->zoomScale >> 8, sRegionMap->zoomScale >> 8, 0);
     return retVal;
 }
 
-static void CalcZoomScrollParams(s16 scrollX, s16 scrollY, s16 c, s16 d, u16 e, u16 f, u8 rotation)
+static void CalcZoomScrollParams(s16 scrollX, s16 scrollY, s16 centerX, s16 centerY, u16 scaleX, u16 scaleY, u8 rotation)
 {
-    s32 var1;
-    s32 var2;
-    s32 var3;
-    s32 var4;
+    s32 mapCenterX;
+    s32 transformedCenterX;
+    s32 mapCenterY;
+    s32 transformedCenterY;
 
-    sRegionMap->bg2pa = e * gSineTable[rotation + 64] >> 8;
-    sRegionMap->bg2pc = e * -gSineTable[rotation] >> 8;
-    sRegionMap->bg2pb = f * gSineTable[rotation] >> 8;
-    sRegionMap->bg2pd = f * gSineTable[rotation + 64] >> 8;
+    sRegionMap->bg2pa = scaleX * gSineTable[rotation + 64] >> 8;
+    sRegionMap->bg2pc = scaleX * -gSineTable[rotation] >> 8;
+    sRegionMap->bg2pb = scaleY * gSineTable[rotation] >> 8;
+    sRegionMap->bg2pd = scaleY * gSineTable[rotation + 64] >> 8;
 
-    var1 = (scrollX << 8) + (c << 8);
-    var2 = d * sRegionMap->bg2pb + sRegionMap->bg2pa * c;
-    sRegionMap->bg2x = var1 - var2;
+    mapCenterX = (scrollX << 8) + (centerX << 8);
+    transformedCenterX = centerY * sRegionMap->bg2pb + sRegionMap->bg2pa * centerX;
+    sRegionMap->bg2x = mapCenterX - transformedCenterX;
 
-    var3 = (scrollY << 8) + (d << 8);
-    var4 = sRegionMap->bg2pd * d + sRegionMap->bg2pc * c;
-    sRegionMap->bg2y = var3 - var4;
+    mapCenterY = (scrollY << 8) + (centerY << 8);
+    transformedCenterY = sRegionMap->bg2pd * centerY + sRegionMap->bg2pc * centerX;
+    sRegionMap->bg2y = mapCenterY - transformedCenterY;
 
     sRegionMap->needUpdateVideoRegs = TRUE;
 }

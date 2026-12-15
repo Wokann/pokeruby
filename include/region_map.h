@@ -43,26 +43,26 @@ struct RegionMap
     /*0x30*/ u32 bg2pc;  //  Map rotation parameters
     /*0x34*/ u32 bg2pb;  //  Likely a scrapped feature
     /*0x38*/ u32 bg2pd;  //
-    /*0x3C*/ s32 unk3C;
-    /*0x40*/ s32 unk40;
-    /*0x44*/ s32 unk44;
-    /*0x48*/ s32 unk48;
-    /*0x4C*/ s32 unk4C;
-    /*0x50*/ s32 unk50;
+    /*0x3C*/ s32 zoomScrollX;
+    /*0x40*/ s32 zoomScrollY;
+    /*0x44*/ s32 zoomScrollStepX;
+    /*0x48*/ s32 zoomScrollStepY;
+    /*0x4C*/ s32 zoomScale;
+    /*0x50*/ s32 zoomScaleStep;
     /*0x54*/ u16 cursorPosX;
     /*0x56*/ u16 cursorPosY;
     /*0x58*/ u16 cursorTileTag;
     /*0x5A*/ u16 cursorPaletteTag;
     /*0x5C*/ s16 scrollX;
     /*0x5E*/ s16 scrollY;
-    /*0x60*/ s16 unk60;
-    /*0x62*/ s16 unk62;
+    /*0x60*/ s16 targetScrollX;
+    /*0x62*/ s16 targetScrollY;
     /*0x64*/ u16 zoomedCursorPosX;
     /*0x66*/ u16 zoomedCursorPosY;
     /*0x68*/ u16 zoomedCursorDeltaY;
     /*0x6A*/ u16 zoomedCursorDeltaX;
     /*0x6C*/ u16 zoomedCursorMovementFrameCounter;
-    /*0x6E*/ u16 unk6E;
+    /*0x6E*/ u16 zoomFrame;
     /*0x70*/ u16 playerIconTileTag;
     /*0x72*/ u16 playerIconPaletteTag;
     /*0x74*/ u16 playerIconSpritePosX;
