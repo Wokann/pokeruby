@@ -72,7 +72,7 @@ LilycoveCity_LilycoveMuseum_2F_EventScript_ShowExhibitHall:: @ 815867A
 	applywaitmovement LOCALID_MUSEUM_2F_CURATOR, Common_Movement_FacePlayer
 	applywaitmovement LOCALID_PLAYER, LilycoveCity_LilycoveMuseum_2F_Movement_PlayerWalkInPlaceLeft
 	msgbox LilycoveCity_LilycoveMuseum_2F_Text_PleaseObtainPaintingsForExhibit, MSGBOX_SIGN
-	copyvar VAR_LILYCOVE_MUSEUM_2F_STATE, 0x1
+	copyvar VAR_LILYCOVE_MUSEUM_2F_STATE, 1, warn=FALSE
 	releaseall
 	end
 
