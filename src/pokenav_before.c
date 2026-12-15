@@ -100,12 +100,20 @@ struct PokenavRibbonIconGfx {
     u8 paletteNum;
 };
 
+enum {
+    POKENAV_SCREEN_MENU,
+    POKENAV_SCREEN_REGION_MAP,
+    POKENAV_SCREEN_CONDITION_GRAPH,
+    POKENAV_SCREEN_RIBBONS_SUMMARY,
+    POKENAV_SCREEN_MON_LIST,
+    POKENAV_SCREEN_TRAINER_EYES,
+};
+
 static void (*sPokenavCallbackBeforeLinkWait)(void);
 
 struct PokenavState *const gPokenavState = (struct PokenavState *)gSharedMem;
 
-// rodata?
-const u8 *const gPokenavTileBuffer = gTileBuffer;
+u8 *const gPokenavTileBuffer = gTileBuffer;
 
 const u16 gPokenavMessageBox_Pal[] = INCBIN_U16("graphics/pokenav/message.gbapal");
 
@@ -195,9 +203,6 @@ const u8 *const gPokenavConditionSearchDescriptions[] =
 };
 
 #include "data/region_map/city_map_entries.h"
-
-void PrintPokenavMonListRow(u16, u16);
-void PrintTrainerEyesListRow(u16, u16);
 
 void (*const gPokenavListRowPrinters[])(u16, u16) =
 {
@@ -482,8 +487,6 @@ static const struct OamData sBlueLightOamData =
     .affineParam = 0,
 };
 
-void SpriteCB_BlinkingBlueLight(struct Sprite *);
-
 const struct SpriteTemplate gRematchBlueLightSpriteTemplate =
 {
     .tileTag = 25,
@@ -543,8 +546,6 @@ static const union AnimCmd *const sAnims_LeftHeader[] =
     sAnim_LeftHeader_Right,
     sAnim_LeftHeader_RightZoomed,
 };
-
-void SpriteCB_MoveLeftHeader(struct Sprite *);
 
 const struct SpriteTemplate gLeftHeaderSpriteTemplate =
 {
@@ -644,8 +645,6 @@ static const struct OamData sOam_ConditionMonPic =
 
 const struct SpriteSheet gSpriteSheet_ConditionMonPic = {NULL, MON_PIC_SIZE, 6};
 
-void MonPicGfxSpriteCallback(struct Sprite *);
-
 const struct SpriteTemplate gSpriteTemplate_ConditionMonPic =
 {
     .tileTag = 6,
@@ -684,8 +683,6 @@ static const struct OamData sOamData_RightArrow =
     .paletteNum = 0,
     .affineParam = 0,
 };
-
-void SpriteCB_RightArrow(struct Sprite *);
 
 const struct SpriteTemplate gSpriteTemplate_RightArrow =
 {
@@ -732,8 +729,6 @@ static const struct OamData sOamData_UpDownArrow =
     .paletteNum = 0,
     .affineParam = 0,
 };
-
-void SpriteCB_UpdatePokenavListUpDownArrow(struct Sprite *);
 
 const struct SpriteTemplate gSpriteTemplate_UpDownArrow =
 {
@@ -795,8 +790,6 @@ const struct SpritePalette gSpritePalettes_ConditionSelectionIcon[] =
     {gPokenavConditionCancelUnselected_Pal, 5},
     {NULL, 0},
 };
-
-void SpriteCB_PartyPokeball(struct Sprite *);
 
 const struct SpriteTemplate gSpriteTemplate_ConditionSelectionIcon =
 {
@@ -975,8 +968,6 @@ static const union AnimCmd *const sAnims_ConditionSparkle[] =
     &sAnim_ConditionSparkle[12],
 };
 
-void SpriteCB_ConditionSparkle(struct Sprite *sprite);
-
 const struct SpriteTemplate gSpriteTemplate_ConditionSparkle =
 {
     .tileTag = 23,
@@ -1024,8 +1015,6 @@ static const struct OamData sSpinningPokenavSpriteOam =
     .paletteNum = 0,
     .affineParam = 0,
 };
-
-void SpriteCB_SpinningPokenav(struct Sprite *);
 
 const struct SpriteTemplate gSpinningPokenavSpriteTemplate =
 {
@@ -1117,7 +1106,7 @@ const u16 gRibbonSummaryMonDataFields[] =
     MON_DATA_WORLD_RIBBON,
 };
 
-void CB2_InitPokeNav()
+void CB2_InitPokeNav(void)
 {
     switch (gMain.state)
     {
@@ -1188,13 +1177,13 @@ void CB2_InitPokeNav()
     gMain.state++;
 }
 
-void CB2_ContinueInitPokeNav()
+void CB2_ContinueInitPokeNav(void)
 {
     while (!gPokenavState->isPokenavInitialized)
         CB2_InitPokeNav();
 }
 
-void InitPokenavResources()
+void InitPokenavResources(void)
 {
     u16 i;
 
@@ -1216,7 +1205,7 @@ void InitPokenavResources()
     InitPokenavMenuOptions();
 }
 
-void InitPokenavMenuOptions()
+void InitPokenavMenuOptions(void)
 {
     gPokenavState->mainMenuItemIds[POKENAV_MENUITEM_MAP] = POKENAV_MENUITEM_MAP + 1;
     gPokenavState->mainMenuItemIds[POKENAV_MENUITEM_CONDITION] = POKENAV_MENUITEM_CONDITION + 1;
@@ -1230,7 +1219,7 @@ void InitPokenavMenuOptions()
     gPokenavState->mainMenuItemIds[POKENAV_MENUITEM_SWITCH_OFF] = POKENAV_MENUITEM_SWITCH_OFF + 1;
 }
 
-void VBlankCB_Pokenav()
+void VBlankCB_Pokenav(void)
 {
     LoadOam();
     ProcessSpriteCopyRequests();
@@ -1238,7 +1227,7 @@ void VBlankCB_Pokenav()
     UpdateMenuOptionBlendRegisters();
 }
 
-void VBlankCB_RegionMap()
+void VBlankCB_RegionMap(void)
 {
     LoadOam();
     ProcessSpriteCopyRequests();
@@ -1247,7 +1236,7 @@ void VBlankCB_RegionMap()
     UpdateRegionMapCityBanner();
 }
 
-void VBlankCB_PokenavConditionGraph()
+void VBlankCB_PokenavConditionGraph(void)
 {
     LoadOam();
     ProcessSpriteCopyRequests();
@@ -1256,7 +1245,7 @@ void VBlankCB_PokenavConditionGraph()
     ScanlineEffect_InitHBlankDmaTransfer();
 }
 
-void VBlankCB_PokenavTrainerEyes()
+void VBlankCB_PokenavTrainerEyes(void)
 {
     LoadOam();
     ProcessSpriteCopyRequests();
@@ -1264,13 +1253,13 @@ void VBlankCB_PokenavTrainerEyes()
     UpdateTrainerEyesRematchIconFlash();
 }
 
-void VBlankCB_PokenavSpritesOnly()
+void VBlankCB_PokenavSpritesOnly(void)
 {
     LoadOam();
     ProcessSpriteCopyRequests();
 }
 
-void CB2_Pokenav()
+void CB2_Pokenav(void)
 {
     gPokenavState->currentMenuCb1();
     AnimateSprites();
@@ -1286,7 +1275,7 @@ void SetPokenavCallback(void (*callback)(void))
     gPokenavState->callbackStep = 0;
 }
 
-void OpenPokenavMenuInitial()
+void OpenPokenavMenuInitial(void)
 {
     switch (gPokenavState->callbackStep)
     {
@@ -1345,7 +1334,7 @@ void OpenPokenavMenuInitial()
         gPokenavState->callbackStep++;
         break;
     case 12:
-        SetPokenavDisplayForScreen(0);
+        SetPokenavDisplayForScreen(POKENAV_SCREEN_MENU);
         gPokenavState->callbackStep++;
         break;
     case 13:
@@ -1378,7 +1367,7 @@ void OpenPokenavMenuInitial()
     }
 }
 
-void OpenPokenavMenuNotInitial()
+void OpenPokenavMenuNotInitial(void)
 {
     switch (gPokenavState->callbackStep)
     {
@@ -1419,7 +1408,7 @@ void OpenPokenavMenuNotInitial()
         gPokenavState->callbackStep++;
         break;
     case 7:
-        SetPokenavDisplayForScreen(0);
+        SetPokenavDisplayForScreen(POKENAV_SCREEN_MENU);
         gPokenavState->callbackStep++;
         break;
     case 8:
@@ -1456,7 +1445,7 @@ void OpenPokenavMenuNotInitial()
     }
 }
 
-void ReturnToMainMenu()
+void ReturnToMainMenu(void)
 {
     switch (gPokenavState->callbackStep)
     {
@@ -1472,7 +1461,7 @@ void ReturnToMainMenu()
     }
 }
 
-void HandleMainMenuInput()
+void HandleMainMenuInput(void)
 {
     u8 cursorMoved;
 
@@ -1576,7 +1565,7 @@ void HandleMainMenuInput()
     }
 }
 
-void OpenPokenavRegionMap()
+void OpenPokenavRegionMap(void)
 {
     u32 textId;
 
@@ -1651,7 +1640,7 @@ void OpenPokenavRegionMap()
         gPokenavState->callbackStep++;
         break;
     case 0xD:
-        SetPokenavDisplayForScreen(0x1);
+        SetPokenavDisplayForScreen(POKENAV_SCREEN_REGION_MAP);
 #if DEBUG
 		if (gLinkOpen == TRUE)
 			InitDebugHexPrinter((void *)(VRAM + 0x75E0), 0, (void *)(VRAM + 0xF800), 4);
@@ -1665,7 +1654,7 @@ void OpenPokenavRegionMap()
     }
 }
 
-void HandleRegionMapInput()
+void HandleRegionMapInput(void)
 {
     switch (gPokenavState->callbackStep)
     {
@@ -1741,7 +1730,7 @@ void HandleRegionMapInput()
 #endif
 }
 
-void OpenPokenavConditionMenu()
+void OpenPokenavConditionMenu(void)
 {
     switch (gPokenavState->callbackStep)
     {
@@ -1757,7 +1746,7 @@ void OpenPokenavConditionMenu()
     }
 }
 
-void HandleConditionMenuInput()
+void HandleConditionMenuInput(void)
 {
     switch (gPokenavState->callbackStep)
     {
@@ -1800,7 +1789,7 @@ void HandleConditionMenuInput()
     }
 }
 
-void OpenPokenavConditionSearchMenu()
+void OpenPokenavConditionSearchMenu(void)
 {
     switch (gPokenavState->callbackStep)
     {
@@ -1815,7 +1804,7 @@ void OpenPokenavConditionSearchMenu()
     }
 }
 
-void ReturnToConditionMenu()
+void ReturnToConditionMenu(void)
 {
     switch (gPokenavState->callbackStep)
     {
@@ -1834,7 +1823,7 @@ void ReturnToConditionMenu()
     }
 }
 
-void RestorePokenavConditionMenu()
+void RestorePokenavConditionMenu(void)
 {
     switch (gPokenavState->callbackStep)
     {
@@ -1873,7 +1862,7 @@ void RestorePokenavConditionMenu()
         gPokenavState->callbackStep++;
         break;
     case 7:
-        SetPokenavDisplayForScreen(0);
+        SetPokenavDisplayForScreen(POKENAV_SCREEN_MENU);
         gPokenavState->callbackStep++;
         break;
     case 8:
@@ -1910,7 +1899,7 @@ void RestorePokenavConditionMenu()
     }
 }
 
-void HandleConditionSearchMenuInput()
+void HandleConditionSearchMenuInput(void)
 {
     switch (gPokenavState->callbackStep)
     {
@@ -1964,7 +1953,7 @@ void HandleConditionSearchMenuInput()
     }
 }
 
-void ReturnToConditionSearchMenu()
+void ReturnToConditionSearchMenu(void)
 {
     switch (gPokenavState->callbackStep)
     {
@@ -2028,7 +2017,7 @@ void ReturnToConditionSearchMenu()
         gPokenavState->callbackStep++;
         break;
     case 13:
-        SetPokenavDisplayForScreen(0);
+        SetPokenavDisplayForScreen(POKENAV_SCREEN_MENU);
         gPokenavState->callbackStep++;
         break;
     case 14:
@@ -2075,7 +2064,7 @@ void ReturnToConditionSearchMenu()
     }
 }
 
-void OpenConditionSearchResults()
+void OpenConditionSearchResults(void)
 {
     switch (gPokenavState->callbackStep)
     {
@@ -2152,7 +2141,7 @@ void OpenConditionSearchResults()
         gPokenavState->callbackStep++;
         break;
     case 14:
-        SetPokenavDisplayForScreen(0x4);
+        SetPokenavDisplayForScreen(POKENAV_SCREEN_MON_LIST);
         gPokenavState->callbackStep++;
         break;
     case 15:
@@ -2190,7 +2179,7 @@ void OpenConditionSearchResults()
     }
 }
 
-void HandleConditionSearchInput()
+void HandleConditionSearchInput(void)
 {
     switch (gPokenavState->callbackStep)
     {
@@ -2240,7 +2229,7 @@ void HandleConditionSearchInput()
 #endif
 }
 
-void OpenConditionSearchListFromGraph()
+void OpenConditionSearchListFromGraph(void)
 {
     switch (gPokenavState->callbackStep)
     {
@@ -2276,7 +2265,7 @@ void OpenConditionSearchListFromGraph()
         gPokenavState->callbackStep++;
         break;
     case 7:
-        SetPokenavDisplayForScreen(0x4);
+        SetPokenavDisplayForScreen(POKENAV_SCREEN_MON_LIST);
         gPokenavState->callbackStep++;
 #if DEBUG
 		if (gLinkOpen == TRUE)
@@ -2290,7 +2279,7 @@ void OpenConditionSearchListFromGraph()
     }
 }
 
-void PokenavCallback_Init_ConditionGraph_Search()
+void PokenavCallback_Init_ConditionGraph_Search(void)
 {
     switch (gPokenavState->callbackStep)
     {
@@ -2331,7 +2320,7 @@ void PokenavCallback_Init_ConditionGraph_Search()
         gPokenavState->callbackStep++;
         break;
     case 7:
-        SetPokenavDisplayForScreen(0x2);
+        SetPokenavDisplayForScreen(POKENAV_SCREEN_CONDITION_GRAPH);
         gPokenavState->callbackStep++;
 #if DEBUG
 		if (gLinkOpen == TRUE)
@@ -2345,7 +2334,7 @@ void PokenavCallback_Init_ConditionGraph_Search()
     }
 }
 
-void PokenavCallback_Init_ConditionGraph_Party()
+void PokenavCallback_Init_ConditionGraph_Party(void)
 {
     switch (gPokenavState->callbackStep)
     {
@@ -2410,7 +2399,7 @@ void PokenavCallback_Init_ConditionGraph_Party()
         gPokenavState->callbackStep++;
         break;
     case 11:
-        SetPokenavDisplayForScreen(0x2);
+        SetPokenavDisplayForScreen(POKENAV_SCREEN_CONDITION_GRAPH);
         gPokenavState->callbackStep++;
         break;
     case 12:
@@ -2440,15 +2429,6 @@ void PokenavCallback_Init_ConditionGraph_Party()
         break;
     }
 }
-
-void DoConditionGraphEnterTransition(void);
-void ToggleGraphData(bool8);
-void OpenConditionMonMarkingsMenu(void);
-void SaveAndCloseConditionMonMarkingsMenu(void);
-void DestroyPokenavPortraitSprite(void);
-void DestroyConditionMonMarkingsSprite(void);
-void DestroyConditionPartyPokeballIndicators(void);
-void DoConditionGraphExitTransition(void);
 
 void HandlePokenavConditionGraph(void)
 {
@@ -2595,7 +2575,7 @@ void HandlePokenavConditionGraph(void)
 #endif
 }
 
-void OpenRibbonsMonList()
+void OpenRibbonsMonList(void)
 {
     switch (gPokenavState->callbackStep)
     {
@@ -2676,7 +2656,7 @@ void OpenRibbonsMonList()
         gPokenavState->callbackStep++;
         break;
     case 16:
-        SetPokenavDisplayForScreen(0x4);
+        SetPokenavDisplayForScreen(POKENAV_SCREEN_MON_LIST);
         gPokenavState->callbackStep++;
 #if DEBUG
 		if (gLinkOpen == TRUE)
@@ -2690,7 +2670,7 @@ void OpenRibbonsMonList()
     }
 }
 
-void HandleRibbonsMonListInput()
+void HandleRibbonsMonListInput(void)
 {
     switch (gPokenavState->callbackStep)
     {
@@ -2740,7 +2720,7 @@ void HandleRibbonsMonListInput()
 #endif
 }
 
-void RibbonsMonMenu_ReturnToMainMenu()
+void RibbonsMonMenu_ReturnToMainMenu(void)
 {
     switch (gPokenavState->callbackStep)
     {
@@ -2763,7 +2743,7 @@ void RibbonsMonMenu_ReturnToMainMenu()
 
 }
 
-void OpenRibbonsSummaryMenu()
+void OpenRibbonsSummaryMenu(void)
 {
     switch (gPokenavState->callbackStep)
     {
@@ -2807,7 +2787,7 @@ void OpenRibbonsSummaryMenu()
         gPokenavState->callbackStep++;
         break;
     case 8:
-        SetPokenavDisplayForScreen(0x3);
+        SetPokenavDisplayForScreen(POKENAV_SCREEN_RIBBONS_SUMMARY);
         gPokenavState->callbackStep++;
 #if DEBUG
 		if (gLinkOpen == TRUE)
@@ -2825,7 +2805,7 @@ void OpenRibbonsSummaryMenu()
     }
 }
 
-void RibbonsSummaryHandleInput()
+void RibbonsSummaryHandleInput(void)
 {
     switch (gPokenavState->callbackStep)
     {
@@ -2915,7 +2895,7 @@ void RibbonsSummaryHandleInput()
 #endif
 }
 
-void OpenRibbonsMonListFromRibbonsSummary()
+void OpenRibbonsMonListFromRibbonsSummary(void)
 {
     switch (gPokenavState->callbackStep)
     {
@@ -2956,7 +2936,7 @@ void OpenRibbonsMonListFromRibbonsSummary()
         gPokenavState->callbackStep++;
         break;
     case 7:
-        SetPokenavDisplayForScreen(0x4);
+        SetPokenavDisplayForScreen(POKENAV_SCREEN_MON_LIST);
         gPokenavState->callbackStep++;
 #if DEBUG
 		if (gLinkOpen == TRUE)
@@ -2970,7 +2950,7 @@ void OpenRibbonsMonListFromRibbonsSummary()
     }
 }
 
-void OpenTrainerEyesList()
+void OpenTrainerEyesList(void)
 {
     switch (gPokenavState->callbackStep)
     {
@@ -3036,7 +3016,7 @@ void OpenTrainerEyesList()
         gPokenavState->callbackStep++;
         break;
     case 12:
-        SetPokenavDisplayForScreen(0x5);
+        SetPokenavDisplayForScreen(POKENAV_SCREEN_TRAINER_EYES);
         gPokenavState->callbackStep++;
 #if DEBUG
 		if (gLinkOpen == TRUE)
@@ -3050,7 +3030,7 @@ void OpenTrainerEyesList()
     }
 }
 
-void HandleTrainerEyesListInput()
+void HandleTrainerEyesListInput(void)
 {
     switch (gPokenavState->callbackStep)
     {
@@ -3100,7 +3080,7 @@ void HandleTrainerEyesListInput()
 #endif
 }
 
-void HandleTrainerEyesDetails()
+void HandleTrainerEyesDetails(void)
 {
     switch (gPokenavState->callbackStep)
     {
@@ -3207,7 +3187,7 @@ void HandleTrainerEyesDetails()
     }
 }
 
-void TrainerEyes_ReturnToMainMenu()
+void TrainerEyes_ReturnToMainMenu(void)
 {
     switch (gPokenavState->callbackStep)
     {
@@ -3230,7 +3210,7 @@ void TrainerEyes_ReturnToMainMenu()
     }
 }
 
-void ShutdownPokenav()
+void ShutdownPokenav(void)
 {
     if (!gPokenavState->callbackStep)
     {
@@ -3256,9 +3236,6 @@ void StartPokenavMenuTransition(u8 menuType, u8 cursorPos, u8 menuGfxId)
     gPokenavState->transitionStep = 0;
     gPokenavState->transitionGfxId = menuGfxId;
 }
-
-bool8 UpdatePokenavPaletteTransition(void);
-void StartPokenavPaletteTransition(u8);
 
 bool8 UpdatePokenavMenuTransition(void)
 {
@@ -3333,7 +3310,7 @@ bool8 UpdatePokenavMenuTransition(void)
 }
 
 // cursorPos and menuItemCount must be s8 in this func
-bool8 UpdateMainMenuCursorPos()
+bool8 UpdateMainMenuCursorPos(void)
 {
     if (JOY_NEW(DPAD_UP))
     {
@@ -3360,7 +3337,7 @@ bool8 UpdateMainMenuCursorPos()
     return FALSE;
 }
 
-bool8 UpdateMenuCursorPos()
+bool8 UpdateMenuCursorPos(void)
 {
     if (JOY_NEW(DPAD_UP))
     {
@@ -3381,12 +3358,12 @@ bool8 UpdateMenuCursorPos()
     return FALSE;
 }
 
-void SetPokenavDisplayForTransition()
+void SetPokenavDisplayForTransition(void)
 {
     REG_DISPCNT = DISPCNT_MODE_0 | DISPCNT_BG1_ON;
 }
 
-void SetPokenavDisplayForMenu()
+void SetPokenavDisplayForMenu(void)
 {
     REG_DISPCNT = DISPCNT_MODE_0 | DISPCNT_OBJ_1D_MAP | DISPCNT_BG1_ON | DISPCNT_OBJ_ON;
 }
@@ -3394,20 +3371,20 @@ void SetPokenavDisplayForMenu()
 void SetPokenavDisplayForScreen(u8 screenId)
 {
     switch (screenId) {
-    case 0:
+    case POKENAV_SCREEN_MENU:
         REG_DISPCNT = DISPCNT_MODE_0 | DISPCNT_OBJ_1D_MAP | DISPCNT_BG_ALL_ON | DISPCNT_OBJ_ON;
         break;
-    case 1:
+    case POKENAV_SCREEN_REGION_MAP:
         REG_DISPCNT = DISPCNT_MODE_1 | DISPCNT_OBJ_1D_MAP | DISPCNT_BG0_ON | DISPCNT_BG1_ON | DISPCNT_BG2_ON | DISPCNT_OBJ_ON;
         break;
-    case 3:
-    case 4:
+    case POKENAV_SCREEN_RIBBONS_SUMMARY:
+    case POKENAV_SCREEN_MON_LIST:
         REG_DISPCNT = DISPCNT_MODE_0 | DISPCNT_OBJ_1D_MAP | DISPCNT_BG_ALL_ON | DISPCNT_OBJ_ON;
         break;
-    case 2:
+    case POKENAV_SCREEN_CONDITION_GRAPH:
         REG_DISPCNT = DISPCNT_MODE_0 | DISPCNT_OBJ_1D_MAP | DISPCNT_BG0_ON | DISPCNT_BG1_ON | DISPCNT_BG3_ON | DISPCNT_OBJ_ON | DISPCNT_WIN0_ON | DISPCNT_WIN1_ON;
         break;
-    case 5:
+    case POKENAV_SCREEN_TRAINER_EYES:
         REG_DISPCNT = DISPCNT_MODE_0 | DISPCNT_OBJ_1D_MAP | DISPCNT_BG_ALL_ON | DISPCNT_OBJ_ON | DISPCNT_WIN0_ON;
         break;
     }

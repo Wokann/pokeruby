@@ -59,7 +59,7 @@ extern const u16 gPokenavBgDotsPal[];
 extern const u8 *const gPokenavMainMenuDescriptions[];
 extern const u8 *const gPokenavConditionMenuDescriptions[];
 extern const u8 *const gPokenavConditionSearchDescriptions[];
-extern u8 *gPokenavTileBuffer;
+extern u8 *const gPokenavTileBuffer;
 extern const u8 gPokenavMessageBox_Gfx[];
 extern const u8 gPokenavBgDotsTiles[];
 extern const u8 gPokenavBgDotsTilemap[];
@@ -69,8 +69,8 @@ extern const u16 gPokenavDeviceBgPal[];
 extern const u16 gPokenavMessageBox_Pal[];
 extern const u8 gPokenavMessageBox_Tilemap[];
 extern void (*const gPokenavListRowPrinters[])(u16, u16);
-extern const u8 gTrainerEyesRematchIcon_Tilemap[];
-extern const u8 gTrainerEyesBlankRematchIcon_Tilemap[];
+extern const u8 gTrainerEyesRematchIcon_Tilemap[][4];
+extern const u8 gTrainerEyesBlankRematchIcon_Tilemap[][8];
 extern const u8 *const gTrainerEyeDescriptions[];
 extern const u8 gRibbonIconsSmall_Gfx[];
 extern const u16 gPokenavRibbonsSummary_Pal[];
@@ -107,7 +107,7 @@ extern const struct SpriteTemplate gSpriteTemplate_RibbonIconBig;
 extern const struct SpriteSheet gSpriteSheet_ConditionSparkle;
 extern const struct SpritePalette gSpritePalette_ConditionSparkle;
 extern const struct SpriteTemplate gSpriteTemplate_ConditionSparkle;
-extern const s16 gConditionSparkleCoords[][2];
+extern const s16 gConditionSparkleCoords[MAX_CONDITION_SPARKLES][2];
 extern const u8 gSpinningPokenav_Gfx[];
 extern const struct SpritePalette gSpinningPokenavSpritePalette;
 extern const struct SpriteTemplate gSpinningPokenavSpriteTemplate;
@@ -637,7 +637,7 @@ void UpdateMapSecInfoWindow(void)
         {
             Menu_BlankWindowRect(14, top, 15, 15);
             Menu_BlankWindowRect(26, top, 28, 15);
-            WriteRectCpu(BG_SCREEN_ADDR(31), 16, 6, gPokenavState->cityMapTilemapPtrs[mapSectionId][pos], 0, 0, 10, 10, 10);
+            WriteRectCpu(BG_SCREEN_ADDR(31), 16, 6, (const u16 *)gPokenavState->cityMapTilemapPtrs[mapSectionId][pos], 0, 0, 10, 10, 10);
             top += 11;
         }
         break;
@@ -757,7 +757,7 @@ void ShowRegionMapCityBanner(void)
 
 void HideRegionMapCityBanner(void)
 {
-    WriteRectCpu(BG_SCREEN_ADDR(31), 14, 16, gPokenavRegionMapCityBannerBlank_Tilemap, 0, 0, 15, 1, 15);
+    WriteRectCpu(BG_SCREEN_ADDR(31), 14, 16, (const u16 *)gPokenavRegionMapCityBannerBlank_Tilemap, 0, 0, 15, 1, 15);
     gPokenavState->cityBannerVisible = 0;
 }
 
@@ -770,13 +770,13 @@ void DrawRegionMapCityBannerFrame(u8 param0)
 
     if (gPokenavState->cityBannerVisible != 0)
     {
-        WriteRectCpu(BG_SCREEN_ADDR(31), 14, 16, gPokenavRegionMapCityBannerFrames_Tilemap, gPokenavState->cityBannerTileOffset, 0, visibleWidth, 1, 60);
+        WriteRectCpu(BG_SCREEN_ADDR(31), 14, 16, (const u16 *)gPokenavRegionMapCityBannerFrames_Tilemap, gPokenavState->cityBannerTileOffset, 0, visibleWidth, 1, 60);
 
         if (visibleWidth < 15)
         {
             u16 wrappedFrameX = visibleWidth + 14;
 
-            WriteRectCpu(BG_SCREEN_ADDR(31), wrappedFrameX, 16, gPokenavRegionMapCityBannerFrames_Tilemap, 0, 0, (u16)(15 - visibleWidth), 1, 60);
+            WriteRectCpu(BG_SCREEN_ADDR(31), wrappedFrameX, 16, (const u16 *)gPokenavRegionMapCityBannerFrames_Tilemap, 0, 0, (u16)(15 - visibleWidth), 1, 60);
         }
     }
 }
@@ -870,7 +870,7 @@ bool8 LoadConditionGraphScreenStep(void)
         break;
     case 9:
         if (gPokenavState->inSearchMode == 1)
-            WriteRectCpu(BG_SCREEN_ADDR(30), 0, 5, gPokenavOptions_Tilemap, 0, 0, 9, 4, 9);
+            WriteRectCpu(BG_SCREEN_ADDR(30), 0, 5, (const u16 *)gPokenavOptions_Tilemap, 0, 0, 9, 4, 9);
         break;
     case 10:
         LZ77UnCompVram(gGraphData_Tilemap, BG_SCREEN_ADDR(23));
@@ -1012,12 +1012,12 @@ bool8 LoadPokenavListScreenStep(void)
     case 8:
         if (gPokenavState->listMode != POKENAV_LIST_TRAINER_EYES)
         {
-            WriteRectCpu(BG_SCREEN_ADDR(29), 0, 5, gPokenavListInfo_Tilemap, 0, 0, 9, 4, 9);
+            WriteRectCpu(BG_SCREEN_ADDR(29), 0, 5, (const u16 *)gPokenavListInfo_Tilemap, 0, 0, 9, 4, 9);
         }
         else
         {
-            WriteRectCpu(BG_SCREEN_ADDR(29), 0, 4, gPokenavTrainerEyesListTop_Tilemap, 0, 0, 12, 10, 12);
-            WriteRectCpu(BG_SCREEN_ADDR(29), 0, 8, gPokenavTrainerEyesListBottom_Tilemap, 0, 0, 12, 10, 12);
+            WriteRectCpu(BG_SCREEN_ADDR(29), 0, 4, (const u16 *)gPokenavTrainerEyesListTop_Tilemap, 0, 0, 12, 10, 12);
+            WriteRectCpu(BG_SCREEN_ADDR(29), 0, 8, (const u16 *)gPokenavTrainerEyesListBottom_Tilemap, 0, 0, 12, 10, 12);
         }
         break;
     case 9:
@@ -1242,9 +1242,9 @@ void PrintTrainerEyesListRow(u16 listIndex, u16 tilemapRow)
     BasicInitMenuWindow(&gPokenavListWindowTemplate);
     Menu_PrintTextPixelCoords(gPokenavState->pokenavTextBuffer, 97, tilemapRow * 8, 0);
     if (listIndex < gPokenavState->numRegistered && gPokenavState->trainerEyesEntries[listIndex].rematchNo != 0)
-        WriteRectCpu(BG_SCREEN_ADDR(30), 29, tilemapRow, gTrainerEyesRematchIcon_Tilemap, 0, 0, 1, 2, 1);
+        WriteRectCpu(BG_SCREEN_ADDR(30), 29, tilemapRow, (const u16 *)gTrainerEyesRematchIcon_Tilemap, 0, 0, 1, 2, 1);
     else
-        WriteRectCpu(BG_SCREEN_ADDR(30), 29, tilemapRow, gTrainerEyesBlankRematchIcon_Tilemap, 0, 0, 1, 2, 1);
+        WriteRectCpu(BG_SCREEN_ADDR(30), 29, tilemapRow, (const u16 *)gTrainerEyesBlankRematchIcon_Tilemap, 0, 0, 1, 2, 1);
 }
 
 void InitTrainerEyesListErase(void)
@@ -1597,9 +1597,9 @@ void PrintRibbonNameAndDescription(void)
     u8 *tileBuffer1 = &gPokenavTileBuffer[0x800];
     u8 *tileBuffer2 = &gPokenavTileBuffer[0xA98];
 
-    if (gPokenavState->ribbonCursorRow < 3)
+    if (gPokenavState->ribbonCursorRow < GIFT_RIBBON_ROW)
     {
-        sPokenavRibbonDescriptionId = gPokenavState->ribbonCursorRow * 9 + gPokenavState->ribbonCursorCol;
+        sPokenavRibbonDescriptionId = gPokenavState->ribbonCursorRow * RIBBONS_PER_ROW + gPokenavState->ribbonCursorCol;
         sPokenavRibbonDescriptionId = gPokenavState->ribbonIds[sPokenavRibbonDescriptionId];
         AlignStringInMenuWindow(tileBuffer1, gRibbonDescriptionPointers[sPokenavRibbonDescriptionId][0], 128, 0);
         AlignStringInMenuWindow(tileBuffer2, gRibbonDescriptionPointers[sPokenavRibbonDescriptionId][1], 128, 0);
@@ -1725,7 +1725,7 @@ bool8 LoadUsePokeblockMenuGfx(void)
         LoadPalette(gPokenavCondition_Pal, BG_PLTT_ID(2), PLTT_SIZE_4BPP);
         break;
     case 5:
-        WriteRectCpu(BG_SCREEN_ADDR(30), 0, 13, gUsePokeblockNatureWin_Tilemap, 0, 0, 12, 4, 12);
+        WriteRectCpu(BG_SCREEN_ADDR(30), 0, 13, (const u16 *)gUsePokeblockNatureWin_Tilemap, 0, 0, 12, 4, 12);
         break;
     case 6:
         LZ77UnCompVram(gGraphData_Tilemap, BG_SCREEN_ADDR(23));
@@ -2123,7 +2123,7 @@ void StartSelectedMenuOptionFadeOut(void)
     }
 }
 
-void ResetBldCnt()
+void ResetBldCnt(void)
 {
     gPokenavState->menuOptionBlendMode = 0;
     REG_BLDCNT = BLDCNT_EFFECT_NONE;

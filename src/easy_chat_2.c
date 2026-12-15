@@ -25,7 +25,6 @@
 #include "data/text/easy_chat/group_orders.h"
 #include "data/text/easy_chat/group_name_table.h"
 
-extern void WriteRectCpu(u16 *, u16, u16, const u16 *, u16, u16, u16, u16, u16);
 
 void CreateMainCursorSprite(void);
 void SpriteCB_Cursor(struct Sprite *);
