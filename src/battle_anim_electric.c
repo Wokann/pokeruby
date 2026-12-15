@@ -727,67 +727,67 @@ void AnimTask_ElectricBolt(u8 taskId)
 
 static void AnimTask_ElectricBolt_Step(u8 taskId)
 {
-    u16 r8;
-    u16 r2;
-    s16 r12;
+    u16 tileOffset;
+    u16 tileStride;
+    s16 yOffset;
     u8 spriteId = 0;
-    u8 r7 = 0;
-    u8 sp = gTasks[taskId].data[2];
+    u8 createdSegment = 0;
+    u8 segmentSize = gTasks[taskId].data[2];
     s16 x = gTasks[taskId].data[0];
     s16 y = gTasks[taskId].data[1];
 
     if (gTasks[taskId].data[2] == 0)
     {
-        r8 = 0;
-        r2 = 1;
-        r12 = 16;
+        tileOffset = 0;
+        tileStride = 1;
+        yOffset = 16;
     }
     else
     {
-        r12 = 16;
-        r8 = 8;
-        r2 = 4;
+        yOffset = 16;
+        tileOffset = 8;
+        tileStride = 4;
     }
 
     switch (gTasks[taskId].data[10])
     {
     case 0:
-        r12 *= 1;
-        spriteId = CreateSprite(&gElectricBoltSegmentSpriteTemplate, x, y + r12, 2);
-        r7++;
+        yOffset *= 1;
+        spriteId = CreateSprite(&gElectricBoltSegmentSpriteTemplate, x, y + yOffset, 2);
+        createdSegment++;
         break;
     case 2:
-        r12 *= 2;
-        r8 += r2;
-        spriteId = CreateSprite(&gElectricBoltSegmentSpriteTemplate, x, y + r12, 2);
-        r7++;
+        yOffset *= 2;
+        tileOffset += tileStride;
+        spriteId = CreateSprite(&gElectricBoltSegmentSpriteTemplate, x, y + yOffset, 2);
+        createdSegment++;
         break;
     case 4:
-        r12 *= 3;
-        r8 += r2 * 2;
-        spriteId = CreateSprite(&gElectricBoltSegmentSpriteTemplate, x, y + r12, 2);
-        r7++;
+        yOffset *= 3;
+        tileOffset += tileStride * 2;
+        spriteId = CreateSprite(&gElectricBoltSegmentSpriteTemplate, x, y + yOffset, 2);
+        createdSegment++;
         break;
     case 6:
-        r12 *= 4;
-        r8 += r2 * 3;
-        spriteId = CreateSprite(&gElectricBoltSegmentSpriteTemplate, x, y + r12, 2);
-        r7++;
+        yOffset *= 4;
+        tileOffset += tileStride * 3;
+        spriteId = CreateSprite(&gElectricBoltSegmentSpriteTemplate, x, y + yOffset, 2);
+        createdSegment++;
         break;
     case 8:
-        r12 *= 5;
-        spriteId = CreateSprite(&gElectricBoltSegmentSpriteTemplate, x, y + r12, 2);
-        r7++;
+        yOffset *= 5;
+        spriteId = CreateSprite(&gElectricBoltSegmentSpriteTemplate, x, y + yOffset, 2);
+        createdSegment++;
         break;
     case 10:
         DestroyAnimVisualTask(taskId);
         return;
     }
 
-    if (r7)
+    if (createdSegment)
     {
-        gSprites[spriteId].oam.tileNum += r8;
-        gSprites[spriteId].data[0] = sp;
+        gSprites[spriteId].oam.tileNum += tileOffset;
+        gSprites[spriteId].data[0] = segmentSize;
         gSprites[spriteId].callback(&gSprites[spriteId]);
     }
 
