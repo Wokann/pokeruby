@@ -120,7 +120,7 @@ void ZeroBattleTowerData(void)
 }
 
 #if DEBUG
-void Debug_SetNextWarpDestination()
+void Debug_SetNextWarpDestination(void)
 {
     u8 i;
 
