@@ -19,11 +19,6 @@ jobs:
       - name: Checkout
         uses: actions/checkout@master
 
-      - name: Checkout DE
-        uses: actions/checkout@master
-        with:
-          path: 'build_de'
-
       - name: Checkout Symbols
         if: ${{ github.event_name == 'push' }}
         uses: actions/checkout@master
@@ -49,10 +44,14 @@ jobs:
         run: |
           ./build.sh
           ./install.sh ../
-          ./install.sh ../build_de
         working-directory: ./agbcc
 
       - name: Compare
+        run: make -j${nproc} all syms
+
+      - name: Compare Ruby Debug
+        env:
+          DEBUG: 1
         run: make -j${nproc} all syms
 
       - name: Compare rev1
@@ -68,6 +67,12 @@ jobs:
       - name: Compare Sapphire
         env:
           GAME_VERSION: SAPPHIRE
+        run: make -j${nproc} all syms
+
+      - name: Compare Sapphire Debug
+        env:
+          GAME_VERSION: SAPPHIRE
+          DEBUG: 1
         run: make -j${nproc} all syms
 
       - name: Compare Sapphire rev1
@@ -88,36 +93,35 @@ jobs:
           COMPARE: 0
         run: make -j${nproc} $(git grep -wl NONMATCHING src | sed -r 'i-W')
 
-      - name: Setup German
-        run: sh de_before.sh
-        working-directory: ./build_de
-
       - name: German Ruby
         env:
           GAME_LANGUAGE: GERMAN
         run: make -j${nproc} all syms
-        working-directory: ./build_de
 
       - name: German Ruby Debug
         env:
           GAME_LANGUAGE: GERMAN
           DEBUG: 1
         run: make -j${nproc} all syms
-        working-directory: ./build_de
 
       - name: German Ruby rev1
         env:
           GAME_LANGUAGE: GERMAN
           GAME_REVISION: 1
         run: make -j${nproc} all syms
-        working-directory: ./build_de
 
       - name: German Sapphire
         env:
           GAME_LANGUAGE: GERMAN
           GAME_VERSION: SAPPHIRE
         run: make -j${nproc} all syms
-        working-directory: ./build_de
+
+      - name: German Sapphire Debug
+        env:
+          GAME_LANGUAGE: GERMAN
+          GAME_VERSION: SAPPHIRE
+          DEBUG: 1
+        run: make -j${nproc} all syms
 
       - name: German Sapphire rev1
         env:
@@ -125,7 +129,6 @@ jobs:
           GAME_VERSION: SAPPHIRE
           GAME_REVISION: 1
         run: make -j${nproc} all syms
-        working-directory: ./build_de
 
       - name: Modern
         env:
@@ -145,7 +148,6 @@ jobs:
         if: ${{ github.event_name == 'push' }}
         run: |
           cp *.sym symbols/
-          cp build_de/*.sym symbols/
           echo "SYMBOLS_COMMIT_MSG=$( git log --format=%s -n1 ${GITHUB_SHA} )" >> $GITHUB_ENV
 
       - name: Update symfiles

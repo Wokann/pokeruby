@@ -65,28 +65,21 @@ To compare between official ROM images for each target:
 
 * If the repository was previously set up using Cygwin, delete the `.exe` files in the subfolders of the `tools` folder except for `agbcc` and try building again. [Learn the differences between MSYS2 and Cygwin.](https://github.com/msys2/msys2/wiki/How-does-MSYS2-differ-from-Cygwin)
 
-## Notes about the German language ROMs
-This repository also supports the "first edition" German versions of Ruby and Sapphire. However, due to major differences in scripts, text, and graphics, a special configuration needs to be set up before compilation and torn down after.
+## German ROMs
 
-To set up the repository:
-
-    make clean
-    sh de_before.sh
-
-To compile the "first edition" German ROMs:
+English is the default. German builds use the same checkout and select
+their own texts, graphics and maps. No setup or restore step is needed.
 
     make ruby_de
     make sapphire_de
-
-To compile their debug equivalents:
-
+    make ruby_de_rev1
+    make sapphire_de_rev1
     make ruby_de_debug
     make sapphire_de_debug
 
-To restore the repository (**MUST BE DONE BEFORE ATTEMPTING TO BUILD ANY ENGLISH LANGUAGE ROM**):
-
-    make clean
-    sh de_after.sh
+Use the corresponding compare target to build and verify a ROM, for
+example `make -j16 compare_ruby_de`. You can switch directly back to an English
+target such as `make -j16 compare_ruby`.
 
 ## Parallel builds
 

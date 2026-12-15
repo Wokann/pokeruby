@@ -2859,7 +2859,8 @@
       "primary_tileset": "gTileset_General",
       "secondary_tileset": "gTileset_Cave",
       "border_filepath": "data/layouts/VictoryRoad_B1F/border.bin",
-      "blockdata_filepath": "data/layouts/VictoryRoad_B1F/map.bin"
+      "blockdata_filepath": "data/layouts/VictoryRoad_B1F/map.bin",
+      "blockdata_filepath_de": "data/layouts/VictoryRoad_B1F/map_de.bin"
     },
     {
       "id": "LAYOUT_VICTORY_ROAD_B2F",
@@ -2869,7 +2870,8 @@
       "primary_tileset": "gTileset_General",
       "secondary_tileset": "gTileset_Cave",
       "border_filepath": "data/layouts/VictoryRoad_B2F/border.bin",
-      "blockdata_filepath": "data/layouts/VictoryRoad_B2F/map.bin"
+      "blockdata_filepath": "data/layouts/VictoryRoad_B2F/map.bin",
+      "blockdata_filepath_de": "data/layouts/VictoryRoad_B2F/map_de.bin"
     },
     {
       "id": "LAYOUT_ROUTE104_PROTOTYPE",

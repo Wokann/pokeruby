@@ -42,15 +42,11 @@ EventScript_CancelCut: @ 81B0E3C
 	releaseall
 	end
 
-Text_WantToCut: @ 81B0E3F
-	.string "This tree looks like it can be CUT down.\p"
-	.string "Would you like to CUT it?$"
-
-Text_MonUsedFieldMove: @ 81B0E82
-	.string "{STR_VAR_1} used {STR_VAR_2}.$"
-
-Text_CantCut: @ 81B0E8E
-	.string "This tree looks like it can be CUT down.$"
+.ifdef GERMAN
+	.include "data/text/german/cut.inc"
+.else
+	.include "data/text/cut.inc"
+.endif
 
 EventScript_RockSmash:: @ 81B0EB7
 	lockall
@@ -105,13 +101,11 @@ EventScript_CancelSmash: @ 81B0F48
 	releaseall
 	end
 
-Text_WantToSmash: @ 81B0F4B
-	.string "This rock appears to be breakable.\n"
-	.string "Would you like to use ROCK SMASH?$"
-
-Text_CantSmash: @ 81B0F90
-	.string "It's a rugged rock, but a POKéMON\n"
-	.string "may be able to smash it.$"
+.ifdef GERMAN
+	.include "data/text/german/rock_smash.inc"
+.else
+	.include "data/text/rock_smash.inc"
+.endif
 
 EventScript_StrengthBoulder:: @ 81B0FCB
 	lockall
@@ -156,23 +150,11 @@ EventScript_CancelStrength: @ 81B103A
 	releaseall
 	end
 
-Text_WantToStrength: @ 81B103D
-	.string "It's a big boulder, but a POKéMON\n"
-	.string "may be able to push it aside.\p"
-	.string "Would you like to use STRENGTH?$"
-
-Text_MonUsedStrength: @ 81B109D
-	.string "{STR_VAR_1} used STRENGTH.\p"
-	.string "{STR_VAR_1}'s STRENGTH made it possible\n"
-	.string "to move boulders around.$"
-
-Text_CantStrength: @ 81B10E7
-	.string "It's a big boulder, but a POKéMON\n"
-	.string "may be able to push it aside.$"
-
-Text_StrengthActivated: @ 81B1127
-	.string "STRENGTH made it possible to move\n"
-	.string "boulders around.$"
+.ifdef GERMAN
+	.include "data/text/german/strength.inc"
+.else
+	.include "data/text/strength.inc"
+.endif
 
 EventScript_UseWaterfall:: @ 81B115A
 	lockall
@@ -194,16 +176,11 @@ EventScript_EndWaterfall:  @ 81B119D
 	releaseall
 	end
 
-Text_CantWaterfall: @ 81B119F
-	.string "A wall of water is crashing down with\n"
-	.string "a mighty roar.$"
-
-Text_WantToWaterfall: @ 81B11D4
-	.string "It's a large waterfall.\n"
-	.string "Would you like to use WATERFALL?$"
-
-Text_MonUsedWaterfall: @ 81B120D
-	.string "{STR_VAR_1} used WATERFALL.$"
+.ifdef GERMAN
+	.include "data/text/german/waterfall.inc"
+.else
+	.include "data/text/waterfall.inc"
+.endif
 
 EventScript_UseDive:: @ 81B1220
 	lockall
@@ -253,32 +230,18 @@ EventScript_EndSurface: @ 81B12BE
 	releaseall
 	end
 
-Text_CantDive: @ 81B12C0
-	.string "The sea is deep here. A POKéMON may be\n"
-	.string "able to go underwater here.$"
-
-Text_WantToDive: @ 81B1303
-	.string "The sea is deep here.\n"
-	.string "Would you like to use DIVE?$"
-
-Text_MonUsedDive: @ 81B1335
-	.string "{STR_VAR_1} used DIVE.$"
-
-Text_CantSurface: @ 81B1343
-	.string "Light is filtering down from above.\n"
-	.string "A POKéMON may be able to surface here.$"
-
-Text_WantToSurface: @ 81B138E
-	.string "Light is filtering down from above.\n"
-	.string "Would you like to use DIVE?$"
-
-Text_SurfacingBlocked: @ 81B13CE
-	.string "There is something in the way above.\n"
-	.string "DIVE can't be used here.$"
+.ifdef GERMAN
+	.include "data/text/german/dive.inc"
+.else
+	.include "data/text/dive.inc"
+.endif
 
 EventScript_FailSweetScent:: @ 81B140C
 	msgbox Text_FailSweetScent, MSGBOX_SIGN
 	end
 
-Text_FailSweetScent: @ 81B1415
-	.string "There appears to be nothing here...$"
+.ifdef GERMAN
+	.include "data/text/german/sweet_scent.inc"
+.else
+	.include "data/text/sweet_scent.inc"
+.endif

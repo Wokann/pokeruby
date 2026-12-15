@@ -352,16 +352,28 @@ sAffineAnims_Unused:: @ 81F971C
 	.include "data/type_effectiveness.inc"
 
 @ 81F9870
+.ifdef GERMAN
+	.include "data/text/german/type_names.inc"
+.else
 	.include "data/text/type_names.inc"
+.endif
 
 @ 81F98F0
 	.include "data/trainer_money.inc"
 
 @ 81F99CC
+.ifdef GERMAN
+	.include "data/text/german/ability_descriptions.inc"
+.else
 	.include "data/text/ability_descriptions.inc"
+.endif
 
 @ 81FA248
+.ifdef GERMAN
+	.include "data/text/german/ability_names.inc"
+.else
 	.include "data/text/ability_names.inc"
+.endif
 
 	.align 2
 sTurnActionsFuncsTable:: @ 81FA640

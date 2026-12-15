@@ -598,9 +598,16 @@ string generate_layout_headers_text(Json layouts_data) {
         string blockdata_label = layoutName + "_Blockdata";
         text << border_label << "::\n"
              << "\t.incbin \"" << json_to_string(layout, "border_filepath") << "\"\n\n"
-             << blockdata_label << "::\n"
-             << "\t.incbin \"" << json_to_string(layout, "blockdata_filepath") << "\"\n\n"
-             << "\t.align 2\n"
+             << blockdata_label << "::\n";
+        if (!layout["blockdata_filepath_de"].is_null()) {
+            text << ".ifdef GERMAN\n"
+                 << "\t.incbin \"" << json_to_string(layout, "blockdata_filepath_de") << "\"\n"
+                 << ".else\n";
+        }
+        text << "\t.incbin \"" << json_to_string(layout, "blockdata_filepath") << "\"\n";
+        if (!layout["blockdata_filepath_de"].is_null())
+            text << ".endif\n";
+        text << "\n\t.align 2\n"
              << layoutName << "::\n"
              << "\t.4byte " << json_to_string(layout, "width") << "\n"
              << "\t.4byte " << json_to_string(layout, "height") << "\n"

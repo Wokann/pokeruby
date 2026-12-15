@@ -28,6 +28,5 @@ data/battle_scripts_2.s linguist-vendored
 data/contest_ai_scripts.s linguist-vendored
 data/field_effect_scripts.s linguist-vendored
 data/event_scripts.s linguist-vendored
-data-de/scripts/field_move_scripts.inc linguist-vendored
 # sound data
 sound/songs/*.s linguist-vendored

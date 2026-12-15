@@ -85,6 +85,7 @@ $(INTROGFXDIR)/scene_3/battle_effects.4bpp: $(INTROGFXDIR)/scene_3/battle_star.4
 	@cat $(INTROGFXDIR)/scene_3/battle_star.4bpp $(INTROGFXDIR)/scene_3/battle_attack.4bpp $(INTROGFXDIR)/scene_3/battle_explosion.4bpp >$@
 
 $(INTROGFXDIR)/copyright.4bpp: GFX_OPTS := -num_tiles 43
+$(INTROGFXDIR)/german/copyright.4bpp: GFX_OPTS := -num_tiles 47
 
 
 #### Title Screen ####
@@ -99,6 +100,7 @@ $(TITLEGFXDIR)/press_start.4bpp: GFX_OPTS := -num_tiles 41
 MENUGFXDIR := graphics/interface
 
 $(MENUGFXDIR)/wordgroup_frame.4bpp: GFX_OPTS := -num_tiles 65
+$(MENUGFXDIR)/german/wordgroup_frame.4bpp: GFX_OPTS := -num_tiles 76
 
 $(MENUGFXDIR)/party_menu_misc.4bpp: GFX_OPTS := -num_tiles 116
 
@@ -129,8 +131,14 @@ $(PKNAVGFXDIR)/device_outline.4bpp: GFX_OPTS := -num_tiles 43
 $(PKNAVGFXDIR)/options/options.4bpp: $(PKNAVGFXDIR)/options/hoenn_map.4bpp $(PKNAVGFXDIR)/options/condition.4bpp $(PKNAVGFXDIR)/options/trainers_eyes.4bpp $(PKNAVGFXDIR)/options/ribbons.4bpp $(PKNAVGFXDIR)/options/switch_off.4bpp
 	@cat $(PKNAVGFXDIR)/options/hoenn_map.4bpp $(PKNAVGFXDIR)/options/condition.4bpp $(PKNAVGFXDIR)/options/trainers_eyes.4bpp $(PKNAVGFXDIR)/options/ribbons.4bpp $(PKNAVGFXDIR)/options/switch_off.4bpp >$@
 
+$(PKNAVGFXDIR)/options/german/options.4bpp: $(PKNAVGFXDIR)/options/german/hoenn_map.4bpp $(PKNAVGFXDIR)/options/german/condition.4bpp $(PKNAVGFXDIR)/options/german/trainers_eyes.4bpp $(PKNAVGFXDIR)/options/german/ribbons.4bpp $(PKNAVGFXDIR)/options/german/switch_off.4bpp
+	@cat $^ >$@
+
 $(PKNAVGFXDIR)/options/condition_search.4bpp: $(PKNAVGFXDIR)/options/cool.4bpp $(PKNAVGFXDIR)/options/beauty.4bpp $(PKNAVGFXDIR)/options/cute.4bpp $(PKNAVGFXDIR)/options/smart.4bpp $(PKNAVGFXDIR)/options/tough.4bpp $(PKNAVGFXDIR)/options/cancel.4bpp
 	@cat $(PKNAVGFXDIR)/options/cool.4bpp $(PKNAVGFXDIR)/options/beauty.4bpp $(PKNAVGFXDIR)/options/cute.4bpp $(PKNAVGFXDIR)/options/smart.4bpp $(PKNAVGFXDIR)/options/tough.4bpp $(PKNAVGFXDIR)/options/cancel.4bpp >$@
+
+$(PKNAVGFXDIR)/options/german/condition_search.4bpp: $(PKNAVGFXDIR)/options/german/cool.4bpp $(PKNAVGFXDIR)/options/german/beauty.4bpp $(PKNAVGFXDIR)/options/german/cute.4bpp $(PKNAVGFXDIR)/options/german/smart.4bpp $(PKNAVGFXDIR)/options/german/tough.4bpp $(PKNAVGFXDIR)/options/german/cancel.4bpp
+	@cat $^ >$@
 
 
 #### Trade ####
@@ -211,6 +219,9 @@ contest_types := cool beauty cute smart tough
 $(TYPESGFXDIR)/move_types.4bpp: $(types:%=$(TYPESGFXDIR)/%.4bpp) $(contest_types:%=$(TYPESGFXDIR)/contest_%.4bpp)
 	@cat $^ >$@
 
+$(TYPESGFXDIR)/german/move_types.4bpp: $(foreach type,$(types),$(TYPESGFXDIR)/$(if $(filter normal mystery,$(type)),,german/)$(type).4bpp) $(contest_types:%=$(TYPESGFXDIR)/german/contest_%.4bpp)
+	@cat $^ >$@
+
 $(TYPESGFXDIR)/move_types.gbapal: $(TYPESGFXDIR)/move_types_1.gbapal $(TYPESGFXDIR)/move_types_2.gbapal $(TYPESGFXDIR)/move_types_3.gbapal
 	@cat $(TYPESGFXDIR)/move_types_1.gbapal $(TYPESGFXDIR)/move_types_2.gbapal $(TYPESGFXDIR)/move_types_3.gbapal >$@
 
@@ -222,6 +233,7 @@ MISCGFXDIR := graphics/misc
 $(MISCGFXDIR)/hof.4bpp: GFX_OPTS := -num_tiles 37
 
 graphics/credits/the_end_copyright.4bpp: GFX_OPTS := -num_tiles 90
+graphics/credits/german/the_end_copyright.4bpp: GFX_OPTS := -num_tiles 92
 
 STARTERCHOOSEGFXDIR := graphics/starter_choose
 
@@ -261,3 +273,5 @@ $(UNUSEDGFXDIR)/obi1.4bpp: $(UNUSEDGFXDIR)/old_bulbasaur.4bpp $(UNUSEDGFXDIR)/ol
 
 $(UNUSEDGFXDIR)/obi2.4bpp: $(UNUSEDGFXDIR)/old_bulbasaur2.4bpp $(UNUSEDGFXDIR)/old_battle_interface_1.4bpp $(UNUSEDGFXDIR)/old_battle_interface_2.4bpp $(UNUSEDGFXDIR)/old_battle_interface_3.4bpp
 	@cat $(UNUSEDGFXDIR)/old_bulbasaur2.4bpp $(UNUSEDGFXDIR)/old_battle_interface_1.4bpp $(UNUSEDGFXDIR)/old_battle_interface_2.4bpp $(UNUSEDGFXDIR)/old_battle_interface_3.4bpp >$@
+
+graphics/bag/german/check_berry.4bpp: GFX_OPTS := -num_tiles 97

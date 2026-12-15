@@ -19,6 +19,9 @@ graphics/fonts/font1_lat.1bpp: graphics/fonts/font1_lat.png
 graphics/fonts/font3_lat.4bpp: graphics/fonts/font3_lat.png
 	$(RSFONT) $< $@ 254 1
 
+graphics/fonts/german/font3_lat.4bpp: graphics/fonts/german/font3_lat.png
+	$(RSFONT) $< $@ 254 1
+
 graphics/fonts/font3_lat_rev1.4bpp: graphics/fonts/font3_lat_rev1.png
 	$(RSFONT) $< $@ 254 1
 
