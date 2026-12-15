@@ -5,6 +5,8 @@
 #include "menu.h"
 #include "menu_helpers.h"
 
+#define DECOR_MAX_SHOWN_ITEMS 8
+
 struct PlaceDecorationGraphicsDataBuffer;
 
 enum DecorationPermission {
@@ -68,7 +70,7 @@ extern u8 gDecorationItemsMaxCursorPos;
 extern u8 gCurDecorationIndex;
 
 extern const u16 gUnknown_083EC654[3];
-extern u8 gDecorationInUseMarkerSpriteIds[];
+extern u8 gDecorationInUseMarkerSpriteIds[DECOR_MAX_SHOWN_ITEMS];
 extern const struct YesNoFuncTable gSecretBasePC_SelectedDecorationActions[];
 extern const u8 gText_DecorationNameUnavailableInRoom[];
 
