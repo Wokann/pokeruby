@@ -54,12 +54,12 @@ static const u8 *sPaletteColorMapTypes;
 
 // Ruby stores the drought color maps as compressed deltas.
 // LoadDroughtWeatherPalette rebuilds them in shared RAM.
-const u8 gDroughtWeatherColorDeltas_0[] = INCBIN_U8("graphics/weather/drought/color_deltas_0.bin.lz");
-const u8 gDroughtWeatherColorDeltas_1[] = INCBIN_U8("graphics/weather/drought/color_deltas_1.bin.lz");
-const u8 gDroughtWeatherColorDeltas_2[] = INCBIN_U8("graphics/weather/drought/color_deltas_2.bin.lz");
-const u8 gDroughtWeatherColorDeltas_3[] = INCBIN_U8("graphics/weather/drought/color_deltas_3.bin.lz");
-const u8 gDroughtWeatherColorDeltas_4[] = INCBIN_U8("graphics/weather/drought/color_deltas_4.bin.lz");
-const u8 gDroughtWeatherColorDeltas_5[] = INCBIN_U8("graphics/weather/drought/color_deltas_5.bin.lz");
+const u8 gDroughtWeatherColorDeltas_0[] = INCGFX_U8("graphics/weather/drought/color_deltas_0.bin", ".lz");
+const u8 gDroughtWeatherColorDeltas_1[] = INCGFX_U8("graphics/weather/drought/color_deltas_1.bin", ".lz");
+const u8 gDroughtWeatherColorDeltas_2[] = INCGFX_U8("graphics/weather/drought/color_deltas_2.bin", ".lz");
+const u8 gDroughtWeatherColorDeltas_3[] = INCGFX_U8("graphics/weather/drought/color_deltas_3.bin", ".lz");
+const u8 gDroughtWeatherColorDeltas_4[] = INCGFX_U8("graphics/weather/drought/color_deltas_4.bin", ".lz");
+const u8 gDroughtWeatherColorDeltas_5[] = INCGFX_U8("graphics/weather/drought/color_deltas_5.bin", ".lz");
 
 static const u8 *const sCompressedDroughtWeatherColorDeltas[] =
 {
