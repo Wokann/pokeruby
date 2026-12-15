@@ -4,7 +4,7 @@
 #include "constants/easy_chat.h"
 #include "load_save.h"
 #include "constants/species.h"
-#include "constants/opponents.h"
+#include "constants/trainers.h"
 #include "random.h"
 #include "palette.h"
 #include "ewram.h"

@@ -8,7 +8,6 @@
 #include "constants/species.h"
 #include "constants/moves.h"
 #include "constants/items.h"
-#include "constants/opponents.h"
 #include "constants/trainers.h"
 
 #include "constants/pokemon.h"

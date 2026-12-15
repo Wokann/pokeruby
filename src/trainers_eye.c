@@ -6,7 +6,7 @@
 #include "pokenav.h"
 #include "battle.h"
 #include "data.h"
-#include "constants/opponents.h"
+#include "constants/trainers.h"
 #include "constants/region_map_sections.h"
 #include "text.h"
 #include "international_string_util.h"

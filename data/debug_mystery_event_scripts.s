@@ -14,7 +14,6 @@
 #include "constants/event_objects.h"
 #include "constants/maps.h"
 #include "constants/moves.h"
-#include "constants/opponents.h"
 #include "constants/songs.h"
 #include "constants/species.h"
 #include "constants/weather.h"

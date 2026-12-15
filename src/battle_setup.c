@@ -8,7 +8,6 @@
 #include "constants/items.h"
 #include "constants/map_types.h"
 #include "constants/maps.h"
-#include "constants/opponents.h"
 #include "constants/songs.h"
 #include "constants/species.h"
 #include "constants/weather.h"

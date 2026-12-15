@@ -1,6 +1,8 @@
 #ifndef GUARD_TRAINERS_H
 #define GUARD_TRAINERS_H
 
+#include "constants/opponents.h"
+
 #define TRAINER_SECRET_BASE 0x400
 #define TRAINER_LINK_OPPONENT 0x800
 
