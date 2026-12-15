@@ -988,25 +988,25 @@ void Task_WaitForLinkPlayerConnection(u8 taskId)
 #undef tTimer
 
 #if DEBUG
-u16 unk_3004E94;
-u32 unk_3004E98;
+u16 gDebugLinkTimerFlags;
+u32 gDebugLinkTimerStartCount;
 
-static void debug_sub_808B7A8(u8);
+static void Task_DebugLinkTimer(u8);
 
-void debug_sub_808B778(void)
+void Debug_StartLinkTimer(void)
 {
-    if (!FuncIsActiveTask(debug_sub_808B7A8))
-        CreateTask(debug_sub_808B7A8, 80);
-    unk_3004E98++;
+    if (!FuncIsActiveTask(Task_DebugLinkTimer))
+        CreateTask(Task_DebugLinkTimer, 80);
+    gDebugLinkTimerStartCount++;
 }
 
-static void debug_sub_808B7A8(u8 taskId)
+static void Task_DebugLinkTimer(u8 taskId)
 {
     gTasks[taskId].data[0]++;
     if (gTasks[taskId].data[0] == 30)
     {
         gTasks[taskId].data[0] = 0;
-        unk_3004E94 |= 1;
+        gDebugLinkTimerFlags |= 1;
     }
 }
 #endif

@@ -227,9 +227,9 @@ SYMBOL(gTasks, 640)
 #if DEBUG
 unk_debug_common_1 = .;
 . += 0x4;
-unk_3004E94 = .;
+gDebugLinkTimerFlags = .;
 . += 0x4;
-unk_3004E98 = .;
+gDebugLinkTimerStartCount = .;
 . += 0x8;
 #endif
 
