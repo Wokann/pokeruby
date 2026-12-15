@@ -5,7 +5,6 @@ Route110_SeasideCyclingRoadSouthEntrance_Text_GoAllOutOnCyclingRoad:: @ 819E326
 	.string "auf, dass du mit niemandem\l"
 	.string "zusammenstößt.$"
 
-Route110_SeasideCyclingRoadNorthEntrance_Text_TooDangerousToWalk:: @ 819E3AD
 Route110_SeasideCyclingRoadSouthEntrance_Text_TooDangerousToWalk:: @ 819E3AD
 	.string "Tut mir Leid, aber auf dem RADWEG\n"
 	.string "sind Fußgänger nicht gestattet.\p"

@@ -36,7 +36,7 @@ Route110_SeasideCyclingRoadNorthEntrance_EventScript_OnMachBike:: @ 816351D
 
 Route110_SeasideCyclingRoadNorthEntrance_EventScript_NoBike:: @ 8163523
 @ You don't have a bike!
-	msgbox Route110_SeasideCyclingRoadNorthEntrance_Text_TooDangerousToWalk, MSGBOX_DEFAULT
+	msgbox Route110_SeasideCyclingRoadSouthEntrance_Text_TooDangerousToWalk, MSGBOX_DEFAULT
 	closemessage
 	applywaitmovement LOCALID_PLAYER, Route110_SeasideCyclingRoadNorthEntrance_Movement_PushPlayerBackFromCounter
 	releaseall
