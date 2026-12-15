@@ -2620,20 +2620,19 @@ void ClearTVShowEasyChatWords(u8 group, u16 showIndex)
     u16 *words;
     u16 wordCount;
 
-    // FIXME: find actual tv shows used
     switch (group)
     {
-    case 5:
+    case EASY_CHAT_TYPE_INTERVIEW:
         wordCount = 6;
-        words = (u16*)((void *)&gSaveBlock1.tvShows[showIndex] + 0x04);
+        words = gSaveBlock1.tvShows[showIndex].fanclubLetter.words;
         break;
-    case 7:
+    case EASY_CHAT_TYPE_FAN_CLUB:
         wordCount = 2;
-        words = (u16*)((void *)&gSaveBlock1.tvShows[showIndex] + 0x1C);
+        words = gSaveBlock1.tvShows[showIndex].fanclubOpinions.words;
         break;
-    case 8:
+    case EASY_CHAT_TYPE_DUMMY_SHOW:
         wordCount = 1;
-        words = (u16*)((void *)&gSaveBlock1.tvShows[showIndex] + 0x02);
+        words = gSaveBlock1.tvShows[showIndex].dummy.words;
         break;
     default:
         return;

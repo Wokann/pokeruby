@@ -241,12 +241,11 @@ void ShowEasyChatScreen(void)
         }
         break;
     case EASY_CHAT_TYPE_INTERVIEW:
-        // TODO: Is this the right TV show?
+        // Fan Club Letter and Recent Happenings share this six-word field.
         words = gSaveBlock1.tvShows[gSpecialVar_0x8005].fanclubLetter.words;
         displayedPersonType = gSpecialVar_0x8006;
         break;
     case EASY_CHAT_TYPE_FAN_CLUB:
-        // TODO: Is this the right TV show?
         words = &gSaveBlock1.tvShows[gSpecialVar_0x8005].fanclubOpinions.words[gSpecialVar_0x8006];
         displayedPersonType = EASY_CHAT_PERSON_REPORTER_FEMALE;
         break;
@@ -263,12 +262,10 @@ void ShowEasyChatScreen(void)
         displayedPersonType = EASY_CHAT_PERSON_REPORTER_FEMALE;
         break;
     case EASY_CHAT_TYPE_CONTEST_INTERVIEW:
-        // TODO: Is this the right TV show?
         words = &gSaveBlock1.tvShows[gSpecialVar_0x8005].bravoTrainer.words[gSpecialVar_0x8006];
         displayedPersonType = EASY_CHAT_PERSON_REPORTER_MALE;
         break;
     case EASY_CHAT_TYPE_BATTLE_TOWER_INTERVIEW:
-        // TODO: Is this the right TV show?
         words = gSaveBlock1.tvShows[gSpecialVar_0x8005].bravoTrainerTower.words;
         displayedPersonType = EASY_CHAT_PERSON_REPORTER_FEMALE;
         break;
