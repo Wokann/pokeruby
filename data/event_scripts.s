@@ -1290,7 +1290,7 @@ Common_EventScript_NopReturn:: @ 81A14DC
 	.include "data/scripts/day_care.inc"
 
 	MtChimney_LeaderScripts
-	.include "data/scripts/magma_summit.inc"
+	MtPyre_Summit_GruntScripts
 	MtChimney_TeamText
 
 .ifdef GERMAN
