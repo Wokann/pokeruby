@@ -945,7 +945,7 @@ static void NakaGenderTest_PrintSpeciesName(u8 i)
 
 static void NakaGenderTest_PrintSpeciesGender(u8 i)
 {
-    u8 sp0[] = _("？");
+    u8 genderlessText[] = _("？");
     u8 gender;
 
     gender = GetMonGender(gPlayerParty + i);
@@ -954,7 +954,7 @@ static void NakaGenderTest_PrintSpeciesGender(u8 i)
     else if (gender == MON_FEMALE)
         Menu_PrintText(gText_FemaleSymbol, 23, 2 * i + 1);
     else
-        Menu_PrintText(sp0, 23, 2 * i + 1);
+        Menu_PrintText(genderlessText, 23, 2 * i + 1);
 }
 
 static void NakaGenderTest_PrintSpeciesLevel(u8 i)
