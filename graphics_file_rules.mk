@@ -72,76 +72,103 @@ graphics/fonts/font6_braille.1bpp: graphics/fonts/font6_braille.png
 
 #### Pokemon Storage System ####
 
-PSSGFXDIR := graphics/pokemon_storage
+WALLPAPERGFXDIR := graphics/pokemon_storage/wallpapers
 
-$(PSSGFXDIR)/header.4bpp: GFX_OPTS := -num_tiles 47
+$(WALLPAPERGFXDIR)/forest/frame.4bpp: %.4bpp: %.png
+	$(GBAGFX) $< $@ -num_tiles 49 -Wnum_tiles
 
-$(PSSGFXDIR)/misc1.4bpp: GFX_OPTS := -num_tiles 91
+$(WALLPAPERGFXDIR)/forest/tiles.4bpp: $(WALLPAPERGFXDIR)/forest/frame.4bpp $(WALLPAPERGFXDIR)/forest/bg.4bpp
+	@cat $^ >$@
 
-$(PSSGFXDIR)/wallpapers/forest/frame.4bpp: GFX_OPTS := -num_tiles 49
-$(PSSGFXDIR)/wallpapers/forest/tiles.4bpp: $(PSSGFXDIR)/wallpapers/forest/frame.4bpp $(PSSGFXDIR)/wallpapers/forest/bg.4bpp
-	@cat $(PSSGFXDIR)/wallpapers/forest/frame.4bpp $(PSSGFXDIR)/wallpapers/forest/bg.4bpp >$@
+$(WALLPAPERGFXDIR)/city/frame.4bpp: %.4bpp: %.png
+	$(GBAGFX) $< $@ -num_tiles 37 -Wnum_tiles
 
-$(PSSGFXDIR)/wallpapers/city/frame.4bpp: GFX_OPTS := -num_tiles 37
-$(PSSGFXDIR)/wallpapers/city/tiles.4bpp: $(PSSGFXDIR)/wallpapers/city/frame.4bpp $(PSSGFXDIR)/wallpapers/city/bg.4bpp
-	@cat $(PSSGFXDIR)/wallpapers/city/frame.4bpp $(PSSGFXDIR)/wallpapers/city/bg.4bpp >$@
+$(WALLPAPERGFXDIR)/city/tiles.4bpp: $(WALLPAPERGFXDIR)/city/frame.4bpp $(WALLPAPERGFXDIR)/city/bg.4bpp
+	@cat $^ >$@
 
-$(PSSGFXDIR)/wallpapers/desert/frame.4bpp: GFX_OPTS := -num_tiles 48
-$(PSSGFXDIR)/wallpapers/desert/tiles.4bpp: $(PSSGFXDIR)/wallpapers/desert/frame.4bpp $(PSSGFXDIR)/wallpapers/desert/bg.4bpp
-	@cat $(PSSGFXDIR)/wallpapers/desert/frame.4bpp $(PSSGFXDIR)/wallpapers/desert/bg.4bpp >$@
+$(WALLPAPERGFXDIR)/desert/frame.4bpp: %.4bpp: %.png
+	$(GBAGFX) $< $@ -num_tiles 48 -Wnum_tiles
 
-$(PSSGFXDIR)/wallpapers/savanna/frame.4bpp: GFX_OPTS := -num_tiles 40
-$(PSSGFXDIR)/wallpapers/savanna/tiles.4bpp: $(PSSGFXDIR)/wallpapers/savanna/frame.4bpp $(PSSGFXDIR)/wallpapers/savanna/bg.4bpp
-	@cat $(PSSGFXDIR)/wallpapers/savanna/frame.4bpp $(PSSGFXDIR)/wallpapers/savanna/bg.4bpp >$@
+$(WALLPAPERGFXDIR)/desert/tiles.4bpp: $(WALLPAPERGFXDIR)/desert/frame.4bpp $(WALLPAPERGFXDIR)/desert/bg.4bpp
+	@cat $^ >$@
 
-$(PSSGFXDIR)/wallpapers/crag/frame.4bpp: GFX_OPTS := -num_tiles 46
-$(PSSGFXDIR)/wallpapers/crag/tiles.4bpp: $(PSSGFXDIR)/wallpapers/crag/frame.4bpp $(PSSGFXDIR)/wallpapers/crag/bg.4bpp
-	@cat $(PSSGFXDIR)/wallpapers/crag/frame.4bpp $(PSSGFXDIR)/wallpapers/crag/bg.4bpp >$@
+$(WALLPAPERGFXDIR)/savanna/frame.4bpp: %.4bpp: %.png
+	$(GBAGFX) $< $@ -num_tiles 40 -Wnum_tiles
 
-$(PSSGFXDIR)/wallpapers/volcano/frame.4bpp: GFX_OPTS := -num_tiles 49
-$(PSSGFXDIR)/wallpapers/volcano/tiles.4bpp: $(PSSGFXDIR)/wallpapers/volcano/frame.4bpp $(PSSGFXDIR)/wallpapers/volcano/bg.4bpp
-	@cat $(PSSGFXDIR)/wallpapers/volcano/frame.4bpp $(PSSGFXDIR)/wallpapers/volcano/bg.4bpp >$@
+$(WALLPAPERGFXDIR)/savanna/tiles.4bpp: $(WALLPAPERGFXDIR)/savanna/frame.4bpp $(WALLPAPERGFXDIR)/savanna/bg.4bpp
+	@cat $^ >$@
 
-$(PSSGFXDIR)/wallpapers/snow/frame.4bpp: GFX_OPTS := -num_tiles 46
-$(PSSGFXDIR)/wallpapers/snow/tiles.4bpp: $(PSSGFXDIR)/wallpapers/snow/frame.4bpp $(PSSGFXDIR)/wallpapers/snow/bg.4bpp
-	@cat $(PSSGFXDIR)/wallpapers/snow/frame.4bpp $(PSSGFXDIR)/wallpapers/snow/bg.4bpp >$@
+$(WALLPAPERGFXDIR)/crag/frame.4bpp: %.4bpp: %.png
+	$(GBAGFX) $< $@ -num_tiles 46 -Wnum_tiles
 
-$(PSSGFXDIR)/wallpapers/cave/frame.4bpp: GFX_OPTS := -num_tiles 57
-$(PSSGFXDIR)/wallpapers/cave/tiles.4bpp: $(PSSGFXDIR)/wallpapers/cave/frame.4bpp $(PSSGFXDIR)/wallpapers/cave/bg.4bpp
-	@cat $(PSSGFXDIR)/wallpapers/cave/frame.4bpp $(PSSGFXDIR)/wallpapers/cave/bg.4bpp >$@
+$(WALLPAPERGFXDIR)/crag/tiles.4bpp: $(WALLPAPERGFXDIR)/crag/frame.4bpp $(WALLPAPERGFXDIR)/crag/bg.4bpp
+	@cat $^ >$@
 
-$(PSSGFXDIR)/wallpapers/beach/frame.4bpp: GFX_OPTS := -num_tiles 48
-$(PSSGFXDIR)/wallpapers/beach/tiles.4bpp: $(PSSGFXDIR)/wallpapers/beach/frame.4bpp $(PSSGFXDIR)/wallpapers/beach/bg.4bpp
-	@cat $(PSSGFXDIR)/wallpapers/beach/frame.4bpp $(PSSGFXDIR)/wallpapers/beach/bg.4bpp >$@
+$(WALLPAPERGFXDIR)/volcano/frame.4bpp: %.4bpp: %.png
+	$(GBAGFX) $< $@ -num_tiles 49 -Wnum_tiles
 
-$(PSSGFXDIR)/wallpapers/seafloor/frame.4bpp: GFX_OPTS := -num_tiles 45
-$(PSSGFXDIR)/wallpapers/seafloor/tiles.4bpp: $(PSSGFXDIR)/wallpapers/seafloor/frame.4bpp $(PSSGFXDIR)/wallpapers/seafloor/bg.4bpp
-	@cat $(PSSGFXDIR)/wallpapers/seafloor/frame.4bpp $(PSSGFXDIR)/wallpapers/seafloor/bg.4bpp >$@
+$(WALLPAPERGFXDIR)/volcano/tiles.4bpp: $(WALLPAPERGFXDIR)/volcano/frame.4bpp $(WALLPAPERGFXDIR)/volcano/bg.4bpp
+	@cat $^ >$@
 
-$(PSSGFXDIR)/wallpapers/river/frame.4bpp: GFX_OPTS := -num_tiles 57
-$(PSSGFXDIR)/wallpapers/river/tiles.4bpp: $(PSSGFXDIR)/wallpapers/river/frame.4bpp $(PSSGFXDIR)/wallpapers/river/bg.4bpp
-	@cat $(PSSGFXDIR)/wallpapers/river/frame.4bpp $(PSSGFXDIR)/wallpapers/river/bg.4bpp >$@
+$(WALLPAPERGFXDIR)/snow/frame.4bpp: %.4bpp: %.png
+	$(GBAGFX) $< $@ -num_tiles 46 -Wnum_tiles
 
-$(PSSGFXDIR)/wallpapers/sky/frame.4bpp: GFX_OPTS := -num_tiles 45
-$(PSSGFXDIR)/wallpapers/sky/tiles.4bpp: $(PSSGFXDIR)/wallpapers/sky/frame.4bpp $(PSSGFXDIR)/wallpapers/sky/bg.4bpp
-	@cat $(PSSGFXDIR)/wallpapers/sky/frame.4bpp $(PSSGFXDIR)/wallpapers/sky/bg.4bpp >$@
+$(WALLPAPERGFXDIR)/snow/tiles.4bpp: $(WALLPAPERGFXDIR)/snow/frame.4bpp $(WALLPAPERGFXDIR)/snow/bg.4bpp
+	@cat $^ >$@
 
-$(PSSGFXDIR)/wallpapers/polkadot/frame.4bpp: GFX_OPTS := -num_tiles 34
-$(PSSGFXDIR)/wallpapers/polkadot/tiles.4bpp: $(PSSGFXDIR)/wallpapers/polkadot/frame.4bpp $(PSSGFXDIR)/wallpapers/polkadot/bg.4bpp
-	@cat $(PSSGFXDIR)/wallpapers/polkadot/frame.4bpp $(PSSGFXDIR)/wallpapers/polkadot/bg.4bpp >$@
+$(WALLPAPERGFXDIR)/cave/frame.4bpp: %.4bpp: %.png
+	$(GBAGFX) $< $@ -num_tiles 57 -Wnum_tiles
 
-$(PSSGFXDIR)/wallpapers/pokecenter/bg.4bpp: GFX_OPTS := -num_tiles 38
-$(PSSGFXDIR)/wallpapers/pokecenter/tiles.4bpp: $(PSSGFXDIR)/wallpapers/pokecenter/frame.4bpp $(PSSGFXDIR)/wallpapers/pokecenter/bg.4bpp
-	@cat $(PSSGFXDIR)/wallpapers/pokecenter/frame.4bpp $(PSSGFXDIR)/wallpapers/pokecenter/bg.4bpp >$@
+$(WALLPAPERGFXDIR)/cave/tiles.4bpp: $(WALLPAPERGFXDIR)/cave/frame.4bpp $(WALLPAPERGFXDIR)/cave/bg.4bpp
+	@cat $^ >$@
 
-$(PSSGFXDIR)/wallpapers/machine/frame.4bpp: GFX_OPTS := -num_tiles 46
-$(PSSGFXDIR)/wallpapers/machine/tiles.4bpp: $(PSSGFXDIR)/wallpapers/machine/frame.4bpp $(PSSGFXDIR)/wallpapers/machine/bg.4bpp
-	@cat $(PSSGFXDIR)/wallpapers/machine/frame.4bpp $(PSSGFXDIR)/wallpapers/machine/bg.4bpp >$@
+$(WALLPAPERGFXDIR)/beach/frame.4bpp: %.4bpp: %.png
+	$(GBAGFX) $< $@ -num_tiles 48 -Wnum_tiles
 
-$(PSSGFXDIR)/wallpapers/plain/frame.4bpp: GFX_OPTS := -num_tiles 18
-$(PSSGFXDIR)/wallpapers/plain/tiles.4bpp: $(PSSGFXDIR)/wallpapers/plain/frame.4bpp $(PSSGFXDIR)/wallpapers/plain/bg.4bpp
-	@cat $(PSSGFXDIR)/wallpapers/plain/frame.4bpp $(PSSGFXDIR)/wallpapers/plain/bg.4bpp >$@
+$(WALLPAPERGFXDIR)/beach/tiles.4bpp: $(WALLPAPERGFXDIR)/beach/frame.4bpp $(WALLPAPERGFXDIR)/beach/bg.4bpp
+	@cat $^ >$@
 
+$(WALLPAPERGFXDIR)/seafloor/frame.4bpp: %.4bpp: %.png
+	$(GBAGFX) $< $@ -num_tiles 45 -Wnum_tiles
+
+$(WALLPAPERGFXDIR)/seafloor/tiles.4bpp: $(WALLPAPERGFXDIR)/seafloor/frame.4bpp $(WALLPAPERGFXDIR)/seafloor/bg.4bpp
+	@cat $^ >$@
+
+$(WALLPAPERGFXDIR)/river/frame.4bpp: %.4bpp: %.png
+	$(GBAGFX) $< $@ -num_tiles 57 -Wnum_tiles
+
+$(WALLPAPERGFXDIR)/river/tiles.4bpp: $(WALLPAPERGFXDIR)/river/frame.4bpp $(WALLPAPERGFXDIR)/river/bg.4bpp
+	@cat $^ >$@
+
+$(WALLPAPERGFXDIR)/sky/frame.4bpp: %.4bpp: %.png
+	$(GBAGFX) $< $@ -num_tiles 45 -Wnum_tiles
+
+$(WALLPAPERGFXDIR)/sky/tiles.4bpp: $(WALLPAPERGFXDIR)/sky/frame.4bpp $(WALLPAPERGFXDIR)/sky/bg.4bpp
+	@cat $^ >$@
+
+$(WALLPAPERGFXDIR)/polkadot/frame.4bpp: %.4bpp: %.png
+	$(GBAGFX) $< $@ -num_tiles 34 -Wnum_tiles
+
+$(WALLPAPERGFXDIR)/polkadot/tiles.4bpp: $(WALLPAPERGFXDIR)/polkadot/frame.4bpp $(WALLPAPERGFXDIR)/polkadot/bg.4bpp
+	@cat $^ >$@
+
+$(WALLPAPERGFXDIR)/pokecenter/bg.4bpp: %.4bpp: %.png
+	$(GBAGFX) $< $@ -num_tiles 38 -Wnum_tiles
+
+$(WALLPAPERGFXDIR)/pokecenter/tiles.4bpp: $(WALLPAPERGFXDIR)/pokecenter/frame.4bpp $(WALLPAPERGFXDIR)/pokecenter/bg.4bpp
+	@cat $^ >$@
+
+$(WALLPAPERGFXDIR)/machine/frame.4bpp: %.4bpp: %.png
+	$(GBAGFX) $< $@ -num_tiles 46 -Wnum_tiles
+
+$(WALLPAPERGFXDIR)/machine/tiles.4bpp: $(WALLPAPERGFXDIR)/machine/frame.4bpp $(WALLPAPERGFXDIR)/machine/bg.4bpp
+	@cat $^ >$@
+
+$(WALLPAPERGFXDIR)/plain/frame.4bpp: %.4bpp: %.png
+	$(GBAGFX) $< $@ -num_tiles 18 -Wnum_tiles
+
+$(WALLPAPERGFXDIR)/plain/tiles.4bpp: $(WALLPAPERGFXDIR)/plain/frame.4bpp $(WALLPAPERGFXDIR)/plain/bg.4bpp
+	@cat $^ >$@
 
 #### Intro ####
 
