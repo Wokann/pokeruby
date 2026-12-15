@@ -34,8 +34,7 @@ MossdeepCity_MysteryEventsHouse_1F_Text_HopeToSeeGoodMatch:: @ 818E777
 MossdeepCity_MysteryEventsHouse_1F_Text_StrVar1Tie: @ 818E793
 	.string "{STR_VAR_1}$"
 
-MossdeepCity_MysteryEventsHouse_B1F_Text_MatchEndedUpDraw:: @ 818E796
-	.string "The match ended up a draw.$"
+	.include "data/maps/MossdeepCity_MysteryEventsHouse_B1F/text.inc"
 
 MossdeepCity_MysteryEventsHouse_1F_Text_BrilliantStandoff:: @ 818E7B1
 	.string "So, it became a standoff.\p"
