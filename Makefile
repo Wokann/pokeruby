@@ -344,6 +344,9 @@ include map_data_rules.mk
 include json_data_rules.mk
 include audio_rules.mk
 
+# Both C and data assembly pass through preproc, including the map rules.
+$(C_OBJECTS) $(filter $(BUILD_DIR)/data/%.o,$(ASM_OBJECTS)): charmap.txt $(PREPROC)
+
 generated: $(AUTO_GEN_TARGETS)
 
 %.1bpp:   %.png ; $(GBAGFX) $< $@ $(GFX_OPTS)
