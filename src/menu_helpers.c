@@ -345,16 +345,16 @@ void InitDecorationMarkerSpriteIds(u8 *data, u8 n)
     }
 }
 
-void CreateDecorationMarkerSprite(u8 animNum, u8 *spriteId, s16 x, s16 y)
+void CreateDecorationMarkerSprite(u8 marker, u8 *spriteId, s16 x, s16 y)
 {
-    if (animNum <= 5)
+    if (marker <= DECOR_MARKER_PLAYER_ROOM)
     {
         if (*spriteId == SPRITE_NONE)
         {
             *spriteId = CreateSprite(&sSpriteTemplate_DecorationMarker, x, y, 0);
         }
-        animNum -= 4;
-        StartSpriteAnim(&gSprites[*spriteId], animNum);
+        marker -= DECOR_MARKER_SECRET_BASE;
+        StartSpriteAnim(&gSprites[*spriteId], marker);
     }
 }
 

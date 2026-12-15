@@ -592,7 +592,7 @@ void PrintDecorationItemMenuItems(u8 taskId, u8 dummy1)
             {
                 if (sSecretBaseItemsIndicesBuffer[j] - 1 == i)
                 {
-                    CreateDecorationMarkerSprite(4, &gDecorationInUseMarkerSpriteIds[i - sDecorationsScrollOffset], 0x6c, (i - sDecorationsScrollOffset) * 16 + 24);
+                    CreateDecorationMarkerSprite(DECOR_MARKER_SECRET_BASE, &gDecorationInUseMarkerSpriteIds[i - sDecorationsScrollOffset], 0x6c, (i - sDecorationsScrollOffset) * 16 + 24);
                     break;
                 }
             }
@@ -600,7 +600,7 @@ void PrintDecorationItemMenuItems(u8 taskId, u8 dummy1)
             {
                 if (sPlayerRoomItemsIndicesBuffer[j] - 1 == i)
                 {
-                    CreateDecorationMarkerSprite(5, &gDecorationInUseMarkerSpriteIds[i - sDecorationsScrollOffset], 0x6c, (i - sDecorationsScrollOffset) * 16 + 24);
+                    CreateDecorationMarkerSprite(DECOR_MARKER_PLAYER_ROOM, &gDecorationInUseMarkerSpriteIds[i - sDecorationsScrollOffset], 0x6c, (i - sDecorationsScrollOffset) * 16 + 24);
                     break;
                 }
             }
