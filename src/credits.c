@@ -1535,14 +1535,14 @@ static void SpriteCB_CreditsMon(struct Sprite *sprite)
     case 3:
         if (sprite->data[3] != 0)
         {
-            int data3;
+            int evb;
             vu16 *reg;
 
             sprite->data[3]--;
 
             reg = &REG_BLDALPHA;
-            data3 = 16 - sprite->data[3];
-            *reg = (data3 << 8) + sprite->data[3];
+            evb = 16 - sprite->data[3];
+            *reg = (evb << 8) + sprite->data[3];
         }
         else
         {
