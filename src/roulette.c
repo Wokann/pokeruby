@@ -32,7 +32,6 @@
 #include "text.h"
 #include "trig.h"
 #include "scanline_effect.h"
-asm(".include \"constants/gba_constants.inc\"");
 
 #define BALLS_PER_ROUND 6
 
