@@ -5,8 +5,6 @@
 #include "pokemon.h"
 #include "overworld.h"
 
-extern u8 gPlayerPartyCount;
-
 COMMON_DATA bool32 gFlashMemoryPresent = 0;
 
 struct LoadedSaveData

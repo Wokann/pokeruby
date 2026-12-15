@@ -55,7 +55,6 @@ extern u8 gBattlerAttacker;
 extern u8 gBattlerTarget;
 extern s32 gHpDealt;
 extern u16 gExpShareExp;
-extern u8 gPlayerPartyCount;
 extern u16 gMoveToLearn; //move to learn
 extern const u8 *const gBattleScriptsForMoveEffects[];
 extern u8 gBattlerInMenuId;
