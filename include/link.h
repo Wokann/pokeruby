@@ -239,7 +239,7 @@ extern bool8 gReceivedRemoteLinkPlayers;
 extern bool8 gLinkOpen;
 extern bool8 gRemoteLinkPlayersNotReceived[MAX_LINK_PLAYERS];
 extern void (*gLinkCallback)(void);
-extern u8 gUnknown_Debug_30030E0;
+extern u8 gDebugEReaderEmulationRHeldCount;
 
 void Task_DestroySelf(u8 taskId);
 void SetLocalLinkPlayerId(u8 playerId);
