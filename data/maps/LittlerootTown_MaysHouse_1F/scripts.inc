@@ -106,7 +106,7 @@ LittlerootTown_MaysHouse_1F_Movement_RivalMomApproach:: @ 81529C0
 	walk_left
 	step_end
 
-@ 81529C7
+LittlerootTown_MaysHouse_1F_EventScript_TryShowPetalburgGymReport: @ 81529C7
 	lockall
 	checkplayergender
 	call_if_eq VAR_RESULT, MALE, LittlerootTown_MaysHouse_1F_EventScript_ReturnForMalePlayer

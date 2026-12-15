@@ -24,7 +24,7 @@ LittlerootTown_BrendansHouse_2F_EventScript_CheckInitDecor:: @ 81527E4
 	goto_if_eq VAR_RESULT, MALE, SecretBase_EventScript_InitDecorations
 	end
 
-@ 81527F1
+LittlerootTown_BrendansHouse_2F_EventScript_Bookshelf: @ 81527F1
 	lockall
 	checkplayergender
 	goto_if_eq VAR_RESULT, MALE, LittlerootTown_BrendansHouse_2F_EventScript_ShowPlayerPokemonBookCollection
