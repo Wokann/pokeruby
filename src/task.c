@@ -2,8 +2,6 @@
 #include "debug.h"
 #include "task.h"
 
-#define ACTIVE_SENTINEL 0x10
-
 // gTasks is a queue of the active 16 tasks
 COMMON_DATA struct Task gTasks[NUM_TASKS] = {0};
 
