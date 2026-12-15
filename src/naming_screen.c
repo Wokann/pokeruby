@@ -39,11 +39,7 @@ enum
 };
 
 #define KBROW_COUNT 4
-#ifdef ENGLISH
-#define KBCOL_COUNT 8
-#elif GERMAN
-#define KBCOL_COUNT 9
-#endif
+#define KBCOL_COUNT LANG_VAL(8, 9)
 
 enum
 {
@@ -145,8 +141,8 @@ enum
     INPUT_STATE_ENABLED,
 };
 
-static const u8 sPCIconOff_Gfx[] = INCBIN_U8("graphics/naming_screen/pc_icon_off.4bpp");
-static const u8 sPCIconOn_Gfx[] = INCBIN_U8("graphics/naming_screen/pc_icon_on.4bpp");
+static const u8 sPCIconOff_Gfx[] = INCGFX_U8("graphics/naming_screen/pc_icon_off.png", ".4bpp");
+static const u8 sPCIconOn_Gfx[] = INCGFX_U8("graphics/naming_screen/pc_icon_on.png", ".4bpp");
 
 static struct NamingScreenData *const sNamingScreen = &namingScreenData;
 
