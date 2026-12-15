@@ -61,7 +61,7 @@ enum
 #define tUsedSlots data[2]
 #define tQuantity data[3]
 
-// this is potentially an ewram access occuring in high ewram. TODO: investigate this further.
+// Read the ROM item table as pairs of halfwords to match the original indexing.
 #define NEW_GAME_PC_ITEMS(i, type) ((u16)((u16 *)sNewGamePCItems + type)[i * 2])
 
 // defined and used in the above macro
@@ -186,7 +186,6 @@ static const struct YesNoFuncTable ResumeFromWithdrawYesNoFuncList = // ResumeFr
     Mailbox_CancelMoveToBag
 };
 
-// the use of this struct is meant to be an ItemSlot struct, but NewGameInitPCItems refuses to match without a weird pointer access.
 static const struct ItemSlot sNewGamePCItems[] =
 {
     { ITEM_POTION, 1 },

@@ -1339,7 +1339,6 @@ static void LoadContestResultsTitleBarTilemaps(void)
 }
 #endif
 
-// fakematching?
 static u8 GetNumPreliminaryPoints(u8 monIndex, bool8 capPoints)
 {
     u32 condition;
