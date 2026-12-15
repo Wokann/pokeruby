@@ -1737,11 +1737,11 @@ u8 DidPlayerInputABerryMasterWifePhrase(void)
 
 void BufferCurrentPhraseToStringVar2(void)
 {
-    u8 *ptr;
+    u8 *str;
 
-    ptr = CopyEasyChatWordPadded(gStringVar2, gEasyChatScreen->temporaryWord1, 0);
-    *ptr++ = CHAR_SPACE;
-    CopyEasyChatWordPadded(ptr, gEasyChatScreen->temporaryWord2, 0);
+    str = CopyEasyChatWordPadded(gStringVar2, gEasyChatScreen->temporaryWord1, 0);
+    *str++ = CHAR_SPACE;
+    CopyEasyChatWordPadded(str, gEasyChatScreen->temporaryWord2, 0);
 }
 
 void ClosePrompt(void)
