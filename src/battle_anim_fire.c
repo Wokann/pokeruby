@@ -11,11 +11,35 @@
 
 static void AnimFireSpiralInward(struct Sprite *sprite);
 static void AnimFireSpread(struct Sprite *sprite);
-static void AnimLargeFlame(struct Sprite *sprite);
 static void AnimFirePlume(struct Sprite *sprite);
+static void AnimLargeFlame(struct Sprite *sprite);
+static void AnimLargeFlame_Step(struct Sprite *sprite);
 static void AnimUnusedSmallEmber(struct Sprite *sprite);
-static void AnimLargeFlame_Step(struct Sprite *);
-static void AnimUnusedSmallEmber_Step(struct Sprite *);
+static void AnimUnusedSmallEmber_Step(struct Sprite *sprite);
+static void AnimSunlight(struct Sprite *sprite);
+static void AnimEmberFlare(struct Sprite *sprite);
+static void AnimBurnFlame(struct Sprite *sprite);
+static void AnimFireRing(struct Sprite *sprite);
+static void AnimFireRing_Step1(struct Sprite *sprite);
+static void AnimFireRing_Step2(struct Sprite *sprite);
+static void AnimFireRing_Step3(struct Sprite *sprite);
+static void UpdateFireRingCircleOffset(struct Sprite *sprite);
+static void AnimFireCross(struct Sprite *sprite);
+static void AnimFireSpiralOutward(struct Sprite *sprite);
+static void AnimFireSpiralOutward_Step1(struct Sprite *sprite);
+static void AnimFireSpiralOutward_Step2(struct Sprite *sprite);
+static void AnimTask_EruptionLaunchRocks_Step(u8 taskId);
+static void CreateEruptionLaunchRocks(u8 spriteId, u8 taskId, u8 activeSpritesIdx);
+static void AnimEruptionLaunchRock(struct Sprite *sprite);
+static u16 GetEruptionLaunchRockInitialYPos(u8 spriteId);
+static void InitEruptionLaunchRockCoordData(struct Sprite *sprite, s16 speedX, s16 speedY);
+static void UpdateEruptionLaunchRockPos(struct Sprite *sprite);
+static void AnimEruptionFallingRock(struct Sprite *sprite);
+static void AnimEruptionFallingRock_Step(struct Sprite *sprite);
+static void AnimWillOWispOrb(struct Sprite *sprite);
+static void AnimWillOWispOrb_Step(struct Sprite *sprite);
+static void AnimWillOWispFire(struct Sprite *sprite);
+static void AnimTask_MoveHeatWaveTargets_Step(u8 taskId);
 
 static const union AnimCmd sAnim_FireSpiralSpread_0[] =
 {
@@ -176,8 +200,6 @@ static const struct SpriteTemplate sUnusedSmallEmberSpriteTemplate =
     .callback = AnimUnusedSmallEmber,
 };
 
-static void AnimSunlight(struct Sprite *sprite);
-
 static const union AffineAnimCmd sAffineAnim_SunlightRay[] =
 {
     AFFINEANIMCMD_FRAME(0x50, 0x50, 0, 0),
@@ -200,26 +222,6 @@ const struct SpriteTemplate gSunlightRaySpriteTemplate =
     .affineAnims = sAffineAnims_SunlightRay,
     .callback = AnimSunlight,
 };
-
-static void AnimEmberFlare(struct Sprite *sprite);
-static void AnimBurnFlame(struct Sprite *sprite);
-static void AnimFireRing(struct Sprite *sprite);
-static void AnimFireCross(struct Sprite *sprite);
-static void AnimFireSpiralOutward(struct Sprite *sprite);
-static void AnimEruptionLaunchRock(struct Sprite *sprite);
-static void AnimEruptionFallingRock(struct Sprite *sprite);
-static void AnimFireRing_Step1(struct Sprite *);
-static void UpdateFireRingCircleOffset(struct Sprite *);
-static void AnimFireRing_Step2(struct Sprite *);
-static void AnimFireRing_Step3(struct Sprite *);
-static void AnimFireSpiralOutward_Step1(struct Sprite *);
-static void AnimFireSpiralOutward_Step2(struct Sprite *);
-static void AnimTask_EruptionLaunchRocks_Step(u8 taskId);
-static void CreateEruptionLaunchRocks(u8 spriteId, u8 taskId, u8 activeSpritesIdx);
-static u16 GetEruptionLaunchRockInitialYPos(u8 spriteId);
-static void InitEruptionLaunchRockCoordData(struct Sprite *sprite, s16 speedX, s16 speedY);
-static void UpdateEruptionLaunchRockPos(struct Sprite *);
-static void AnimEruptionFallingRock_Step(struct Sprite *);
 
 static const union AnimCmd sAnim_BasicFire[] =
 {
@@ -344,7 +346,6 @@ const struct SpriteTemplate gWeatherBallFireDownSpriteTemplate =
     .callback = AnimWeatherBallDown,
 };
 
-
 const struct SpriteTemplate gEruptionLaunchRockSpriteTemplate =
 {
     .tileTag = ANIM_TAG_WARM_ROCK,
@@ -377,9 +378,6 @@ const struct SpriteTemplate gEruptionFallingRockSpriteTemplate =
     .affineAnims = gDummySpriteAffineAnimTable,
     .callback = AnimEruptionFallingRock,
 };
-
-static void AnimWillOWispOrb(struct Sprite *sprite);
-static void AnimWillOWispOrb_Step(struct Sprite *);
 
 // wisp_orb (animates the wisp orbs)
 // Used in Will-O-Wisp
@@ -429,9 +427,6 @@ const struct SpriteTemplate gWillOWispOrbSpriteTemplate =
     .affineAnims = gDummySpriteAffineAnimTable,
     .callback = AnimWillOWispOrb,
 };
-
-static void AnimWillOWispFire(struct Sprite *sprite);
-static void AnimTask_MoveHeatWaveTargets_Step(u8 taskId);
 
 static const union AnimCmd sAnim_WillOWispFire[] =
 {
