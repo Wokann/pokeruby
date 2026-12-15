@@ -201,7 +201,7 @@ LilycoveCity_ContestHall_Text_WantCuteMonOfMyOwn:: @ 8189E5F
 	.string "Ich möchte auch gerne eines haben!\p"
 	.string "Ich werde mir jetzt eines fangen.$"
 
-UnknownString_8189EC0: @ 8189EC0
+LilycoveCity_ContestHall_Text_CoolContestStage: @ 8189EC0
 	.string "BÜHNE des COOLNESS-WETTBEWERBS\n"
 	.string "ERZITTERE VOR DEN COOLEN POKéMON!$"
 
@@ -217,6 +217,6 @@ LilycoveCity_ContestHall_Text_SmartContestStage:: @ 8189F5C
 	.string "BÜHNE des KLUGHEITS-WETTBEWERBS\n"
 	.string "SEI BEEINDRUCKT VON KLUGEN POKéMON!$"
 
-UnknownString_8189F93: @ 8189F93
+LilycoveCity_ContestHall_Text_ToughContestStage: @ 8189F93
 	.string "BÜHNE des STÄRKEWETTBEWERBS\n"
 	.string "FÜRCHTE DICH VOR STARKEN POKéMON!$"
