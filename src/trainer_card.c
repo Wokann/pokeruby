@@ -804,7 +804,7 @@ static bool8 Task_BeginCardFlip(struct Task *task)
 
 static bool8 Task_AnimateCardFlipDown(struct Task *task)
 {
-    u32 cardHeight, r5, r10, cardTop, r6, var_24, cardBottom, var;
+    u32 cardHeight, offsetStep, stepDelta, cardTop, offset, bottomOffset, cardBottom, bgVOffset;
     s16 i;
 
     sData->allowDMACopy = FALSE;
@@ -815,26 +815,26 @@ static bool8 Task_AnimateCardFlipDown(struct Task *task)
     cardTop = task->tCardTop;
     cardBottom = DISPLAY_HEIGHT - cardTop;
     cardHeight = cardBottom - cardTop;
-    r6 = -cardTop << 16;
-    r5 = (DISPLAY_HEIGHT << 16) / cardHeight;
-    r5 -= 1 << 16;
-    var_24 = r6;
-    var_24 += r5 * cardHeight;
-    r10 = r5 / cardHeight;
-    r5 *= 2;
+    offset = -cardTop << 16;
+    offsetStep = (DISPLAY_HEIGHT << 16) / cardHeight;
+    offsetStep -= 1 << 16;
+    bottomOffset = offset;
+    bottomOffset += offsetStep * cardHeight;
+    stepDelta = offsetStep / cardHeight;
+    offsetStep *= 2;
 
     for (i = 0; i < cardTop; i++)
         gScanlineEffectRegBuffers[0][i] = (u32)-i + -4;
     for (; i < (s16)cardBottom; i++)
     {
-        var = r6 >> 16;
-        r6 += r5;
-        r5 -= r10;
-        gScanlineEffectRegBuffers[0][i] = var + -4;
+        bgVOffset = offset >> 16;
+        offset += offsetStep;
+        offsetStep -= stepDelta;
+        gScanlineEffectRegBuffers[0][i] = bgVOffset + -4;
     }
-    for (var = var_24 >> 16; i < DISPLAY_HEIGHT;
+    for (bgVOffset = bottomOffset >> 16; i < DISPLAY_HEIGHT;
         // WHAT?!
-        gScanlineEffectRegBuffers[0][i] = var + -4,
+        gScanlineEffectRegBuffers[0][i] = bgVOffset + -4,
         i++);
 
     sData->allowDMACopy = TRUE;
@@ -858,7 +858,7 @@ static bool8 Task_DrawFlippedCardSide(struct Task *task)
 
 static bool8 Task_AnimateCardFlipUp(struct Task *task)
 {
-    u32 cardHeight, r5, r10, cardTop, r6, var_24, cardBottom, var;
+    u32 cardHeight, offsetStep, stepDelta, cardTop, offset, bottomOffset, cardBottom, bgVOffset;
     s16 i;
 
     sData->allowDMACopy = FALSE;
@@ -869,26 +869,26 @@ static bool8 Task_AnimateCardFlipUp(struct Task *task)
     cardTop = task->tCardTop;
     cardBottom = DISPLAY_HEIGHT - cardTop;
     cardHeight = cardBottom - cardTop;
-    r6 = -cardTop << 16;
-    r5 = (DISPLAY_HEIGHT << 16) / cardHeight;
-    r5 -= 1 << 16;
-    var_24 = r6;
-    var_24 += r5 * cardHeight;
-    r10 = r5 / cardHeight;
-    r5 /= 2;
+    offset = -cardTop << 16;
+    offsetStep = (DISPLAY_HEIGHT << 16) / cardHeight;
+    offsetStep -= 1 << 16;
+    bottomOffset = offset;
+    bottomOffset += offsetStep * cardHeight;
+    stepDelta = offsetStep / cardHeight;
+    offsetStep /= 2;
 
     for (i = 0; i < cardTop; i++)
         gScanlineEffectRegBuffers[0][i] = (u32)-i + -4;
     for (; i < (s16)cardBottom; i++)
     {
-        var = r6 >> 16;
-        r6 += r5;
-        r5 += r10;
-        gScanlineEffectRegBuffers[0][i] = var + -4;
+        bgVOffset = offset >> 16;
+        offset += offsetStep;
+        offsetStep += stepDelta;
+        gScanlineEffectRegBuffers[0][i] = bgVOffset + -4;
     }
-    for (var = var_24 >> 16; i < DISPLAY_HEIGHT;
+    for (bgVOffset = bottomOffset >> 16; i < DISPLAY_HEIGHT;
         // WHAT?!
-        gScanlineEffectRegBuffers[0][i] = var + -4,
+        gScanlineEffectRegBuffers[0][i] = bgVOffset + -4,
         i++);
 
     sData->allowDMACopy = TRUE;
