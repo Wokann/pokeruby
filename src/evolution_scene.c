@@ -76,6 +76,8 @@ static void EvoDummyFunc2(void);
 static void VBlankCB_EvolutionScene(void);
 static void VBlankCB_TradeEvolutionScene(void);
 static void UpdateEvolutionMoveMenuCursor(void);
+void EvoScene_UnusedPrototypeSetTransition(s32 sourceRun, s32 targetRun, s32 row);
+void EvoScene_UnusedPrototypeCenterTransition(u32 run, u32 row);
 void EvoScene_UnusedPrototypeSetTileNibble(u32 row, u8 x);
 void EvoScene_UnusedPrototypeClearTileNibble(u32 row, u8 x);
 bool8 EvoScene_UnusedPrototypeCanUpdatePixel(int row, u8 x);
@@ -1340,1172 +1342,264 @@ NOTE:
     functions.
 */
 
-/*
-void EvoScene_UnusedPrototypeLayout(u8 *a, u8 *b)
+void EvoScene_UnusedPrototypeLayout(u8 *sourceTiles, u8 *targetTiles)
 {
-    //u8 *sp0 = a;
-    //u8 *sp4 = b;
-#define sp0 a
-#define sp4 b
-    s32 sp8;
-    s32 spC = 0;
-    u32 sp10 = 0;
-    s32 sp14;
-    s32 r6;
-    u32 r8;
+    u32 inRun;
+    u8 *pixelByte;
+    s32 distance;
+    s32 row;
+    s32 sourceRun = 0;
+    s32 targetRun = 0;
+    s32 bestDistance;
+    s32 i;
+    u32 rowOffset;
 
-    for (sp8 = 0; sp8 < 64; sp8++)
+    for (row = 0; row < 64; row++)
     {
-        sEvoInfo.transitionCounts[sp8] = 0;
-        sEvoInfo.sourceRunCounts[sp8] = 0;
-        sEvoInfo.targetRunCounts[sp8] = 0;
-        for (r6 = 0; r6 < 32; r6++)
+        sEvoInfo.transitionCounts[row] = 0;
+        sEvoInfo.sourceRunCounts[row] = 0;
+        sEvoInfo.targetRunCounts[row] = 0;
+        for (i = 0; i < 32; i++)
         {
-            sEvoInfo.sourceLeftX[sp8][r6] = 0;
-            sEvoInfo.sourceRightX[sp8][r6] = 0;
-            sEvoInfo.targetLeftX[sp8][r6] = 0;
-            sEvoInfo.targetRightX[sp8][r6] = 0;
-            sEvoInfo.leftActions[sp8][r6] = 0;
-            sEvoInfo.rightActions[sp8][r6] = 0;
-            sEvoInfo.currentLeftX[sp8][r6] = 0;
-            sEvoInfo.currentRightX[sp8][r6] = 0;
-
-            sEvoInfo.leftStepRemainders[sp8][r6] = 0;
-            sEvoInfo.rightStepRemainders[sp8][r6] = 0;
-            sEvoInfo.leftStepIncrements[sp8][r6] = 0;
-            sEvoInfo.rightStepIncrements[sp8][r6] = 0;
+            sEvoInfo.sourceLeftX[row][i] = 0;
+            sEvoInfo.sourceRightX[row][i] = 0;
+            sEvoInfo.targetLeftX[row][i] = 0;
+            sEvoInfo.targetRightX[row][i] = 0;
+            sEvoInfo.leftActions[row][i] = 0;
+            sEvoInfo.rightActions[row][i] = 0;
+            sEvoInfo.currentLeftX[row][i] = 0;
+            sEvoInfo.currentRightX[row][i] = 0;
+            sEvoInfo.leftStepRemainders[row][i] = 0;
+            sEvoInfo.rightStepRemainders[row][i] = 0;
+            sEvoInfo.leftStepIncrements[row][i] = 0;
+            sEvoInfo.rightStepIncrements[row][i] = 0;
         }
     }
 
     sEvoInfo.updatesLeft = 64;
-    r8 = 0;
-    for (sp8 = 0; sp8 < 64; sp8++)
-    {
-        //_08113C32
-        u32 r3 = 0;
-        u8 *r2 = sp0 + r8;
 
-        for (r6 = 0; r6 < 64; r6++)
+    // Scan each row of the 4bpp tiles for nontransparent runs.
+    rowOffset = 0;
+    for (row = 0; row < 64; row++)
+    {
+        inRun = 0;
+        pixelByte = sourceTiles + rowOffset;
+
+        for (i = 0; i < 64; i++)
         {
-            sEvoInfo.pixelBytePtrs[sp8][r6 >> 1] = r2;
-            switch (r3)
+            sEvoInfo.pixelBytePtrs[row][i >> 1] = pixelByte;
+            switch (inRun)
             {
             case 0:
-                switch (r6 & 1)
+                switch (i & 1)
                 {
                 case 0:
-                    if (*r2 & 0xF)
+                    if (*pixelByte & 0xF)
                     {
-                        sEvoInfo.sourceLeftX[sp8][sEvoInfo.sourceRunCounts[sp8]] = r6;
-                        r3 = 1;
+                        sEvoInfo.sourceLeftX[row][sEvoInfo.sourceRunCounts[row]] = i;
+                        inRun = 1;
                     }
                     break;
                 case 1:
-                    if (*r2 & 0xF0)
+                    if (*pixelByte & 0xF0)
                     {
-                        sEvoInfo.sourceLeftX[sp8][sEvoInfo.sourceRunCounts[sp8]] = r6;
-                        r3 = 1;
+                        sEvoInfo.sourceLeftX[row][sEvoInfo.sourceRunCounts[row]] = i;
+                        inRun = 1;
                     }
                     break;
                 }
                 break;
             case 1:
-                switch (r6 & r3)
+                switch (i & inRun)
                 {
                  case 0:
-                    if (*r2 & 0xF)
+                    if ((*pixelByte & 0xF) == 0)
                     {
-                        sEvoInfo.sourceRightX[sp8][sEvoInfo.sourceRunCounts[sp8]] = r6 - 1;
-                        sEvoInfo.sourceRunCounts[sp8]++;
-                        r3 = 0;
+                        sEvoInfo.sourceRightX[row][sEvoInfo.sourceRunCounts[row]] = i - 1;
+                        sEvoInfo.sourceRunCounts[row]++;
+                        inRun = 0;
                     }
                     break;
                 case 1:
-                    if (*r2 & 0xF0)
+                    if ((*pixelByte & 0xF0) == 0)
                     {
-                        sEvoInfo.sourceRightX[sp8][sEvoInfo.sourceRunCounts[sp8]] = r6 - 1;
-                        sEvoInfo.sourceRunCounts[sp8]++;
-                        r3 = 0;
+                        sEvoInfo.sourceRightX[row][sEvoInfo.sourceRunCounts[row]] = i - 1;
+                        sEvoInfo.sourceRunCounts[row]++;
+                        inRun = 0;
                     }
                     break;
                 }
             }
-            //if (!((r6 + 1) & 7))
-            if ((r6 + 1) % 8 == 0)
-                r2 += 0x1D;
-            else if (r6 & 1)
-                r2 += 1;
+            if ((i + 1) % 8 == 0)
+                pixelByte += TILE_SIZE_4BPP - 3;
+            else if (i & 1)
+                pixelByte += 1;
         }
-        if (r3)
+        if (inRun)
         {
-            sEvoInfo.sourceRightX[sp8][sEvoInfo.sourceRunCounts[sp8]] = r6;
-            sEvoInfo.sourceRunCounts[sp8]++;
+            sEvoInfo.sourceRightX[row][sEvoInfo.sourceRunCounts[row]] = i;
+            sEvoInfo.sourceRunCounts[row]++;
         }
-        //_08113D26
-        if (!((sp8 + 1) & 7))
-            r8 += 0xE4;
+        if (!((row + 1) & 7))
+            rowOffset += 8 * TILE_SIZE_4BPP - 7 * 4;
         else
-            r8 += 4;
+            rowOffset += 4;
     }
-    //_08113D4A
-    r8 = 0;
-    for (sp8 = 0; sp8 < 64; sp8++)
+    rowOffset = 0;
+    for (row = 0; row < 64; row++)
     {
-        //_08113D6A
-        u32 r3 = 0;
-        u8 *r2 = sp4 + r8;
+        inRun = 0;
+        pixelByte = targetTiles + rowOffset;
 
-        for (r6 = 0; r6 < 64; r6++)
+        for (i = 0; i < 64; i++)
         {
-            switch (r3)
+            switch (inRun)
             {
             case 0:
-                switch (r6 & 1)
+                switch (i & 1)
                 {
                 case 0:
-                    if (*r2 & 0xF)
+                    if (*pixelByte & 0xF)
                     {
-                        sEvoInfo.targetLeftX[sp8][sEvoInfo.targetRunCounts[sp8]] = r6;
-                        r3 = 1;
+                        sEvoInfo.targetLeftX[row][sEvoInfo.targetRunCounts[row]] = i;
+                        inRun = 1;
                     }
                     break;
                 case 1:
-                    if (*r2 & 0xF0)
+                    if (*pixelByte & 0xF0)
                     {
-                        sEvoInfo.targetLeftX[sp8][sEvoInfo.targetRunCounts[sp8]] = r6;
-                        r3 = 1;
+                        sEvoInfo.targetLeftX[row][sEvoInfo.targetRunCounts[row]] = i;
+                        inRun = 1;
                     }
                     break;
                 }
                 break;
             case 1:
-                switch (r6 & r3)
+                switch (i & inRun)
                 {
                  case 0:
-                    if (*r2 & 0xF)
+                    if ((*pixelByte & 0xF) == 0)
                     {
-                        sEvoInfo.targetRightX[sp8][sEvoInfo.targetRunCounts[sp8]] = r6 - 1;
-                        sEvoInfo.targetRunCounts[sp8]++;
-                        r3 = 0;
+                        sEvoInfo.targetRightX[row][sEvoInfo.targetRunCounts[row]] = i - 1;
+                        sEvoInfo.targetRunCounts[row]++;
+                        inRun = 0;
                     }
                     break;
                 case 1:
-                    if (*r2 & 0xF0)
+                    if ((*pixelByte & 0xF0) == 0)
                     {
-                        sEvoInfo.targetRightX[sp8][sEvoInfo.targetRunCounts[sp8]] = r6 - 1;
-                        sEvoInfo.targetRunCounts[sp8]++;
-                        r3 = 0;
+                        sEvoInfo.targetRightX[row][sEvoInfo.targetRunCounts[row]] = i - 1;
+                        sEvoInfo.targetRunCounts[row]++;
+                        inRun = 0;
                     }
                     break;
                 }
             }
-            //_08113DE4
-            if (!((r6 + 1) & 7))
-                r2 += 0x1D;
-            else if (r6 & 1)
-                r2 += 1;
+            if (!((i + 1) & 7))
+                pixelByte += TILE_SIZE_4BPP - 3;
+            else if (i & 1)
+                pixelByte += 1;
 
         }
-        if (r3)
+        if (inRun)
         {
-            sEvoInfo.targetRightX[sp8][sEvoInfo.targetRunCounts[sp8]] = r6;
-            sEvoInfo.targetRunCounts[sp8]++;
+            sEvoInfo.targetRightX[row][sEvoInfo.targetRunCounts[row]] = i;
+            sEvoInfo.targetRunCounts[row]++;
         }
-        //if (!((sp8 + 1) & 7))
-        if ((sp8 + 1) % 8 == 0)
-            r8 += 0xE4;
+        if ((row + 1) % 8 == 0)
+            rowOffset += 8 * TILE_SIZE_4BPP - 7 * 4;
         else
-            r8 += 4;
+            rowOffset += 4;
     }
 
-    for (sp8 = 0; sp8 < 0x40; sp8++)  //_08113E3A
+    // Pair runs by the distance between their endpoints.
+    for (row = 0; row < 64; row++)
     {
-        if (sEvoInfo.sourceRunCounts[sp8] < sEvoInfo.targetRunCounts[sp8])
+        if (sEvoInfo.sourceRunCounts[row] < sEvoInfo.targetRunCounts[row])
         {
-            for (spC = 0; spC < sEvoInfo.sourceRunCounts[sp8]; spC++)
+            for (sourceRun = 0; sourceRun < sEvoInfo.sourceRunCounts[row]; sourceRun++)
             {
-                sp14 = 0x100;
+                bestDistance = 0x100;
 
-                for (r6 = 0; r6 < sEvoInfo.targetRunCounts[sp8]; r6++)
+                for (i = 0; i < sEvoInfo.targetRunCounts[row]; i++)
                 {
-                    s32 r3;
-
-                    //_08113EA4
-                    if (sEvoInfo.sourceLeftX[sp8][spC] > sEvoInfo.targetLeftX[sp8][r6])
-                        r3 = sEvoInfo.sourceLeftX[sp8][spC] - sEvoInfo.targetLeftX[sp8][r6];
+                    if (sEvoInfo.sourceLeftX[row][sourceRun] > sEvoInfo.targetLeftX[row][i])
+                        distance = sEvoInfo.sourceLeftX[row][sourceRun] - sEvoInfo.targetLeftX[row][i];
                     else
-                        r3 = sEvoInfo.targetLeftX[sp8][r6] - sEvoInfo.sourceLeftX[sp8][spC];
+                        distance = sEvoInfo.targetLeftX[row][i] - sEvoInfo.sourceLeftX[row][sourceRun];
 
-                    if (sEvoInfo.sourceRightX[sp8][spC] > sEvoInfo.targetRightX[sp8][spC])
-                        r3 += sEvoInfo.sourceRightX[sp8][spC] - sEvoInfo.targetRightX[sp8][spC];
+                    if (sEvoInfo.sourceRightX[row][sourceRun] > sEvoInfo.targetRightX[row][i])
+                        distance += sEvoInfo.sourceRightX[row][sourceRun] - sEvoInfo.targetRightX[row][i];
                     else
-                        r3 += sEvoInfo.targetRightX[sp8][spC] - sEvoInfo.sourceRightX[sp8][spC];
+                        distance += sEvoInfo.targetRightX[row][i] - sEvoInfo.sourceRightX[row][sourceRun];
 
-                    if (sp14 >= r3 && sEvoInfo.leftActions[sp8][r6] == 0 && sEvoInfo.rightActions[sp8][r6] == 0)
+                    if (bestDistance > distance && sEvoInfo.leftActions[row][i] == 0 && sEvoInfo.rightActions[row][i] == 0)
                     {
-                        sp10 = r6;
-                        sp14 = r3;
+                        targetRun = i;
+                        bestDistance = distance;
                     }
                 }
-                //_08113F3E
-                EvoScene_UnusedPrototypeSetTransition(spC, sp10, sp8);
+                EvoScene_UnusedPrototypeSetTransition(sourceRun, targetRun, row);
             }
-            //_08113F54
 
-            for (r6 = 0; r6 < sEvoInfo.targetRunCounts[sp8]; r6++)
+            for (i = 0; i < sEvoInfo.targetRunCounts[row]; i++)
             {
-                if (sEvoInfo.leftActions[sp8][r6] == 0 && sEvoInfo.rightActions[sp8][r6] == 0)
-                    EvoScene_UnusedPrototypeCenterTransition(r6, sp8);
+                if (sEvoInfo.leftActions[row][i] == 0 && sEvoInfo.rightActions[row][i] == 0)
+                    EvoScene_UnusedPrototypeCenterTransition(i, row);
             }
         }
-        //_08113F9E
-        if (sEvoInfo.sourceRunCounts[sp8] == sEvoInfo.targetRunCounts[sp8])
+        if (sEvoInfo.sourceRunCounts[row] == sEvoInfo.targetRunCounts[row])
         {
-            for (r6 = 0; r6 < sEvoInfo.sourceRunCounts[sp8]; r6++)
-                EvoScene_UnusedPrototypeSetTransition(r6, r6, sp8);
+            for (i = 0; i < sEvoInfo.sourceRunCounts[row]; i++)
+                EvoScene_UnusedPrototypeSetTransition(i, i, row);
         }
-        //_08113FCC
-        if (sEvoInfo.sourceRunCounts[sp8] > sEvoInfo.targetRunCounts[sp8])
+        if (sEvoInfo.sourceRunCounts[row] > sEvoInfo.targetRunCounts[row])
         {
-            for (sp10 = 0; sp10 < sEvoInfo.targetRunCounts[sp8]; sp10++)
+            for (targetRun = 0; targetRun < sEvoInfo.targetRunCounts[row]; targetRun++)
             {
-                sp14 = 0x100;
+                bestDistance = 0x100;
 
-                for (r6 = 0; r6 < sEvoInfo.sourceRunCounts[sp8]; r6++)
+                for (i = 0; i < sEvoInfo.sourceRunCounts[row]; i++)
                 {
-                    s32 r3;
-
-                    if (sEvoInfo.sourceLeftX[sp8][r6] > sEvoInfo.targetLeftX[sp8][sp10])
-                        r3 = sEvoInfo.sourceLeftX[sp8][r6] - sEvoInfo.targetLeftX[sp8][sp10];
+                    if (sEvoInfo.sourceLeftX[row][i] > sEvoInfo.targetLeftX[row][targetRun])
+                        distance = sEvoInfo.sourceLeftX[row][i] - sEvoInfo.targetLeftX[row][targetRun];
                     else
-                        r3 = sEvoInfo.targetLeftX[sp8][sp10] - sEvoInfo.sourceLeftX[sp8][r6];
+                        distance = sEvoInfo.targetLeftX[row][targetRun] - sEvoInfo.sourceLeftX[row][i];
 
-                    if (sEvoInfo.sourceRightX[sp8][r6] > sEvoInfo.targetRightX[sp8][sp10])
-                        r3 += sEvoInfo.sourceRightX[sp8][r6] - sEvoInfo.targetRightX[sp8][sp10];
+                    if (sEvoInfo.sourceRightX[row][i] > sEvoInfo.targetRightX[row][targetRun])
+                        distance += sEvoInfo.sourceRightX[row][i] - sEvoInfo.targetRightX[row][targetRun];
                     else
-                        r3 += sEvoInfo.targetRightX[sp8][sp10] - sEvoInfo.sourceRightX[sp8][r6];
+                        distance += sEvoInfo.targetRightX[row][targetRun] - sEvoInfo.sourceRightX[row][i];
 
-                    //r3 = abs(sEvoInfo.sourceLeftX[sp8][r6] - sEvoInfo.targetLeftX[sp8][sp10]);
-                    //r3 += abs(sEvoInfo.sourceRightX[sp8][r6] - sEvoInfo.targetRightX[sp8][sp10]);
-
-                    if (sp14 > r3 && sEvoInfo.leftActions[sp8][r6] == 0)
+                    if (bestDistance > distance && sEvoInfo.leftActions[row][i] == 0)
                     {
-                        spC = r6;
-                        sp14 = r3;
+                        sourceRun = i;
+                        bestDistance = distance;
                     }
                 }
-                //_081140C4
-                sEvoInfo.currentLeftX[sp8][spC] = sEvoInfo.targetLeftX[sp8][sp10];
-                sEvoInfo.currentRightX[sp8][spC] = sEvoInfo.targetRightX[sp8][sp10];
-                sEvoInfo.leftActions[sp8][spC] = 1;
+                sEvoInfo.currentLeftX[row][sourceRun] = sEvoInfo.targetLeftX[row][targetRun];
+                sEvoInfo.currentRightX[row][sourceRun] = sEvoInfo.targetRightX[row][targetRun];
+                sEvoInfo.leftActions[row][sourceRun] = 1;
             }
-            //_08114104
-            for (r6 = 0; r6 < sEvoInfo.sourceRunCounts[sp8]; r6++)
+            for (i = 0; i < sEvoInfo.sourceRunCounts[row]; i++)
             {
-                sEvoInfo.targetLeftX[sp8][r6] = sEvoInfo.currentLeftX[sp8][r6];
-                sEvoInfo.targetRightX[sp8][r6] = sEvoInfo.currentRightX[sp8][r6];
-                if (sEvoInfo.leftActions[sp8][r6] != 0)
+                sEvoInfo.targetLeftX[row][i] = sEvoInfo.currentLeftX[row][i];
+                sEvoInfo.targetRightX[row][i] = sEvoInfo.currentRightX[row][i];
+                if (sEvoInfo.leftActions[row][i] != 0)
                 {
-                    sEvoInfo.leftActions[sp8][r6] = 0;
-                    EvoScene_UnusedPrototypeSetTransition(r6, r6, sp8);
+                    sEvoInfo.leftActions[row][i] = 0;
+                    EvoScene_UnusedPrototypeSetTransition(i, i, row);
                 }
                 else
                 {
-                    // Ugh, can't get this part right
-                    //u8 *ptr1 = &sEvoInfo.sourceLeftX[sp8][r6];
-                    //u8 *ptr2 = &sEvoInfo.sourceRightX[sp8][r6];
-                    //s32 r2 = *ptr1 + (*ptr2 - *ptr1) / 2;
-
-                    //u8 r0_ = sEvoInfo.sourceLeftX[sp8][r6];
-                    //u8 r2_ = sEvoInfo.sourceRightX[sp8][r6];
-                    //s32 r2 = (r0_ - r2_) / 2;
-
-                    s32 r2 = (sEvoInfo.sourceRightX[sp8][r6] - sEvoInfo.sourceLeftX[sp8][r6]);
-                    s32 r2_ = sEvoInfo.sourceLeftX[sp8][r6];
-
-                    sEvoInfo.targetLeftX[sp8][r6] = sEvoInfo.targetRightX[sp8][r6] = r2_ + r2 / 2;
-                    sEvoInfo.targetRightX[sp8][r6]++;
-                    EvoScene_UnusedPrototypeSetTransition(r6, r6, sp8);
+                    sEvoInfo.targetLeftX[row][i] = sEvoInfo.targetRightX[row][i] =
+                        sEvoInfo.sourceLeftX[row][i] + (sEvoInfo.sourceRightX[row][i] - sEvoInfo.sourceLeftX[row][i]) / 2;
+                    sEvoInfo.targetRightX[row][i]--;
+                    EvoScene_UnusedPrototypeSetTransition(i, i, row);
                 }
             }
         }
-        //_081141C4
     }
-#undef sp0
-#undef sp4
-}
-*/
-NAKED
-void EvoScene_UnusedPrototypeLayout()
-{
-    asm(".syntax unified\n\
-    push {r4-r7,lr}\n\
-    mov r7, r10\n\
-    mov r6, r9\n\
-    mov r5, r8\n\
-    push {r5-r7}\n\
-    sub sp, 0x3C\n\
-    str r0, [sp]\n\
-    str r1, [sp, 0x4]\n\
-    movs r0, 0\n\
-    str r0, [sp, 0xC]\n\
-    movs r1, 0\n\
-    str r1, [sp, 0x10]\n\
-    movs r2, 0\n\
-    str r2, [sp, 0x8]\n\
-    ldr r3, _08113C60 @ =gSharedMem + 0x14800\n\
-    mov r12, r3\n\
-    ldr r4, _08113C64 @ =0x000018c4\n\
-    add r4, r12\n\
-    mov r10, r4\n\
-    ldr r5, _08113C68 @ =0x000020c4\n\
-    add r5, r12\n\
-    mov r8, r5\n\
-_08113B7C:\n\
-    adds r0, r3, 0\n\
-    adds r0, 0x84\n\
-    ldr r1, [sp, 0x8]\n\
-    adds r0, r1, r0\n\
-    strb r2, [r0]\n\
-    adds r0, r3, 0x4\n\
-    adds r0, r1, r0\n\
-    strb r2, [r0]\n\
-    ldr r4, _08113C6C @ =gSharedMem + 0x14844\n\
-    adds r0, r1, r4\n\
-    strb r2, [r0]\n\
-    movs r6, 0\n\
-    lsls r1, 5\n\
-    mov r9, r1\n\
-    ldr r5, [sp, 0x8]\n\
-    lsls r4, r5, 6\n\
-_08113B9C:\n\
-    mov r0, r9\n\
-    adds r1, r6, r0\n\
-    ldr r5, _08113C70 @ =gSharedMem + 0x158C4\n\
-    adds r0, r1, r5\n\
-    strb r2, [r0]\n\
-    mov r5, r10\n\
-    adds r0, r1, r5\n\
-    strb r2, [r0]\n\
-    mov r5, r8\n\
-    adds r0, r1, r5\n\
-    strb r2, [r0]\n\
-    ldr r5, _08113C74 @ =gSharedMem + 0x170C4\n\
-    adds r0, r1, r5\n\
-    strb r2, [r0]\n\
-    adds r7, r3, 0\n\
-    adds r7, 0xC4\n\
-    adds r0, r1, r7\n\
-    strb r2, [r0]\n\
-    ldr r5, _08113C78 @ =0x000008c4\n\
-    adds r0, r3, r5\n\
-    adds r0, r1, r0\n\
-    strb r2, [r0]\n\
-    ldr r5, _08113C7C @ =0x000030c4\n\
-    adds r0, r3, r5\n\
-    adds r0, r1, r0\n\
-    strb r2, [r0]\n\
-    ldr r5, _08113C80 @ =0x000038c4\n\
-    adds r0, r3, r5\n\
-    adds r1, r0\n\
-    strb r2, [r1]\n\
-    lsls r1, r6, 1\n\
-    adds r1, r4\n\
-    ldr r5, _08113C84 @ =0x000060c4\n\
-    adds r0, r3, r5\n\
-    adds r0, r1, r0\n\
-    strh r2, [r0]\n\
-    ldr r5, _08113C88 @ =0x000070c4\n\
-    adds r0, r3, r5\n\
-    adds r0, r1, r0\n\
-    strh r2, [r0]\n\
-    ldr r5, _08113C8C @ =0x000080c4\n\
-    adds r0, r3, r5\n\
-    adds r0, r1, r0\n\
-    strh r2, [r0]\n\
-    ldr r5, _08113C90 @ =0x000090c4\n\
-    adds r0, r3, r5\n\
-    adds r1, r0\n\
-    strh r2, [r1]\n\
-    adds r6, 0x1\n\
-    cmp r6, 0x1F\n\
-    ble _08113B9C\n\
-    ldr r0, [sp, 0x8]\n\
-    adds r0, 0x1\n\
-    str r0, [sp, 0x8]\n\
-    cmp r0, 0x3F\n\
-    ble _08113B7C\n\
-    ldr r1, _08113C94 @ =0x0000a0c4\n\
-    add r1, r12\n\
-    movs r0, 0x40\n\
-    strb r0, [r1]\n\
-    movs r1, 0\n\
-    mov r8, r1\n\
-    movs r2, 0\n\
-    str r2, [sp, 0x8]\n\
-    movs r3, 0x80\n\
-    lsls r3, 5\n\
-    adds r3, r7\n\
-    mov r12, r3\n\
-    movs r4, 0xC0\n\
-    lsls r4, 5\n\
-    adds r4, r7\n\
-    mov r9, r4\n\
-    movs r5, 0\n\
-    adds r4, r7, 0\n\
-    subs r4, 0xC0\n\
-_08113C32:\n\
-    movs r3, 0\n\
-    ldr r2, [sp]\n\
-    add r2, r8\n\
-    movs r6, 0\n\
-    ldr r0, [sp, 0x8]\n\
-    adds r0, 0x1\n\
-    str r0, [sp, 0x30]\n\
-    ldr r1, [sp, 0x8]\n\
-    lsls r1, 7\n\
-    mov r10, r1\n\
-    movs r7, 0x1\n\
-    negs r7, r7\n\
-_08113C4A:\n\
-    asrs r0, r6, 1\n\
-    lsls r0, 2\n\
-    add r0, r10\n\
-    ldr r1, _08113C98 @ =gSharedMem + 0x188C4\n\
-    adds r0, r1\n\
-    str r2, [r0]\n\
-    cmp r3, 0\n\
-    beq _08113C9C\n\
-    cmp r3, 0x1\n\
-    beq _08113CC6\n\
-    b _08113CF4\n\
-    .align 2, 0\n\
-_08113C60: .4byte gSharedMem + 0x14800\n\
-_08113C64: .4byte 0x000018c4\n\
-_08113C68: .4byte 0x000020c4\n\
-_08113C6C: .4byte gSharedMem + 0x14844\n\
-_08113C70: .4byte gSharedMem + 0x158C4\n\
-_08113C74: .4byte gSharedMem + 0x170C4\n\
-_08113C78: .4byte 0x000008c4\n\
-_08113C7C: .4byte 0x000030c4\n\
-_08113C80: .4byte 0x000038c4\n\
-_08113C84: .4byte 0x000060c4\n\
-_08113C88: .4byte 0x000070c4\n\
-_08113C8C: .4byte 0x000080c4\n\
-_08113C90: .4byte 0x000090c4\n\
-_08113C94: .4byte 0x0000a0c4\n\
-_08113C98: .4byte gSharedMem + 0x188C4\n\
-_08113C9C:\n\
-    movs r0, 0x1\n\
-    ands r0, r6\n\
-    cmp r0, 0\n\
-    beq _08113CAA\n\
-    cmp r0, 0x1\n\
-    beq _08113CB0\n\
-    b _08113CF4\n\
-_08113CAA:\n\
-    ldrb r1, [r2]\n\
-    movs r0, 0xF\n\
-    b _08113CB4\n\
-_08113CB0:\n\
-    ldrb r1, [r2]\n\
-    movs r0, 0xF0\n\
-_08113CB4:\n\
-    ands r0, r1\n\
-    cmp r0, 0\n\
-    beq _08113CF4\n\
-    ldrb r0, [r4]\n\
-    adds r0, r5\n\
-    add r0, r12\n\
-    strb r6, [r0]\n\
-    movs r3, 0x1\n\
-    b _08113CF4\n\
-_08113CC6:\n\
-    adds r0, r6, 0\n\
-    ands r0, r3\n\
-    cmp r0, 0\n\
-    beq _08113CD4\n\
-    cmp r0, 0x1\n\
-    beq _08113CDA\n\
-    b _08113CF4\n\
-_08113CD4:\n\
-    ldrb r1, [r2]\n\
-    movs r0, 0xF\n\
-    b _08113CDE\n\
-_08113CDA:\n\
-    ldrb r1, [r2]\n\
-    movs r0, 0xF0\n\
-_08113CDE:\n\
-    ands r0, r1\n\
-    cmp r0, 0\n\
-    bne _08113CF4\n\
-    ldrb r0, [r4]\n\
-    adds r0, r5\n\
-    add r0, r9\n\
-    strb r7, [r0]\n\
-    ldrb r0, [r4]\n\
-    adds r0, 0x1\n\
-    strb r0, [r4]\n\
-    movs r3, 0\n\
-_08113CF4:\n\
-    adds r0, r6, 0x1\n\
-    movs r1, 0x7\n\
-    ands r0, r1\n\
-    cmp r0, 0\n\
-    bne _08113D02\n\
-    adds r2, 0x1D\n\
-    b _08113D0C\n\
-_08113D02:\n\
-    movs r0, 0x1\n\
-    ands r0, r6\n\
-    cmp r0, 0\n\
-    beq _08113D0C\n\
-    adds r2, 0x1\n\
-_08113D0C:\n\
-    adds r7, 0x1\n\
-    adds r6, 0x1\n\
-    cmp r6, 0x3F\n\
-    ble _08113C4A\n\
-    cmp r3, 0\n\
-    beq _08113D26\n\
-    ldrb r0, [r4]\n\
-    adds r0, r5\n\
-    add r0, r9\n\
-    strb r6, [r0]\n\
-    ldrb r0, [r4]\n\
-    adds r0, 0x1\n\
-    strb r0, [r4]\n\
-_08113D26:\n\
-    movs r0, 0x7\n\
-    ldr r2, [sp, 0x30]\n\
-    ands r2, r0\n\
-    cmp r2, 0\n\
-    bne _08113D36\n\
-    movs r3, 0xE4\n\
-    add r8, r3\n\
-    b _08113D3A\n\
-_08113D36:\n\
-    movs r0, 0x4\n\
-    add r8, r0\n\
-_08113D3A:\n\
-    adds r5, 0x20\n\
-    adds r4, 0x1\n\
-    ldr r1, [sp, 0x8]\n\
-    adds r1, 0x1\n\
-    str r1, [sp, 0x8]\n\
-    cmp r1, 0x3F\n\
-    bgt _08113D4A\n\
-    b _08113C32\n\
-_08113D4A:\n\
-    movs r2, 0\n\
-    mov r8, r2\n\
-    movs r3, 0\n\
-    str r3, [sp, 0x8]\n\
-    ldr r0, _08113D84 @ =gSharedMem + 0x14844\n\
-    movs r4, 0x82\n\
-    lsls r4, 6\n\
-    adds r4, r0\n\
-    mov r10, r4\n\
-    movs r5, 0xA2\n\
-    lsls r5, 6\n\
-    adds r7, r0, r5\n\
-    movs r5, 0\n\
-    adds r4, r0, 0\n\
-    movs r0, 0x1\n\
-    mov r9, r0\n\
-_08113D6A:\n\
-    movs r3, 0\n\
-    ldr r2, [sp, 0x4]\n\
-    add r2, r8\n\
-    movs r6, 0\n\
-    ldr r1, [sp, 0x8]\n\
-    adds r1, 0x1\n\
-    str r1, [sp, 0x30]\n\
-_08113D78:\n\
-    cmp r3, 0\n\
-    beq _08113D88\n\
-    cmp r3, 0x1\n\
-    beq _08113DB4\n\
-    b _08113DE4\n\
-    .align 2, 0\n\
-_08113D84: .4byte gSharedMem + 0x14844\n\
-_08113D88:\n\
-    adds r0, r6, 0\n\
-    mov r1, r9\n\
-    ands r0, r1\n\
-    cmp r0, 0\n\
-    beq _08113D98\n\
-    cmp r0, 0x1\n\
-    beq _08113D9E\n\
-    b _08113DE4\n\
-_08113D98:\n\
-    ldrb r1, [r2]\n\
-    movs r0, 0xF\n\
-    b _08113DA2\n\
-_08113D9E:\n\
-    ldrb r1, [r2]\n\
-    movs r0, 0xF0\n\
-_08113DA2:\n\
-    ands r0, r1\n\
-    cmp r0, 0\n\
-    beq _08113DE4\n\
-    ldrb r0, [r4]\n\
-    adds r0, r5\n\
-    add r0, r10\n\
-    strb r6, [r0]\n\
-    movs r3, 0x1\n\
-    b _08113DE4\n\
-_08113DB4:\n\
-    adds r0, r6, 0\n\
-    ands r0, r3\n\
-    cmp r0, 0\n\
-    beq _08113DC2\n\
-    cmp r0, 0x1\n\
-    beq _08113DC8\n\
-    b _08113DE4\n\
-_08113DC2:\n\
-    ldrb r1, [r2]\n\
-    movs r0, 0xF\n\
-    b _08113DCC\n\
-_08113DC8:\n\
-    ldrb r1, [r2]\n\
-    movs r0, 0xF0\n\
-_08113DCC:\n\
-    ands r0, r1\n\
-    cmp r0, 0\n\
-    bne _08113DE4\n\
-    ldrb r0, [r4]\n\
-    adds r0, r5\n\
-    adds r0, r7\n\
-    subs r1, r6, 0x1\n\
-    strb r1, [r0]\n\
-    ldrb r0, [r4]\n\
-    adds r0, 0x1\n\
-    strb r0, [r4]\n\
-    movs r3, 0\n\
-_08113DE4:\n\
-    adds r1, r6, 0x1\n\
-    movs r0, 0x7\n\
-    ands r0, r1\n\
-    cmp r0, 0\n\
-    bne _08113DF2\n\
-    adds r2, 0x1D\n\
-    b _08113DFC\n\
-_08113DF2:\n\
-    mov r0, r9\n\
-    ands r6, r0\n\
-    cmp r6, 0\n\
-    beq _08113DFC\n\
-    adds r2, 0x1\n\
-_08113DFC:\n\
-    adds r6, r1, 0\n\
-    cmp r6, 0x3F\n\
-    ble _08113D78\n\
-    cmp r3, 0\n\
-    beq _08113E14\n\
-    ldrb r0, [r4]\n\
-    adds r0, r5\n\
-    adds r0, r7\n\
-    strb r6, [r0]\n\
-    ldrb r0, [r4]\n\
-    adds r0, 0x1\n\
-    strb r0, [r4]\n\
-_08113E14:\n\
-    movs r0, 0x7\n\
-    ldr r1, [sp, 0x30]\n\
-    ands r1, r0\n\
-    cmp r1, 0\n\
-    bne _08113E24\n\
-    movs r2, 0xE4\n\
-    add r8, r2\n\
-    b _08113E28\n\
-_08113E24:\n\
-    movs r3, 0x4\n\
-    add r8, r3\n\
-_08113E28:\n\
-    adds r5, 0x20\n\
-    adds r4, 0x1\n\
-    ldr r0, [sp, 0x8]\n\
-    adds r0, 0x1\n\
-    str r0, [sp, 0x8]\n\
-    cmp r0, 0x3F\n\
-    ble _08113D6A\n\
-    movs r1, 0\n\
-    str r1, [sp, 0x8]\n\
-_08113E3A:\n\
-    ldr r3, [sp, 0x8]\n\
-    ldr r4, _08113EBC @ =gSharedMem + 0x14804\n\
-    adds r2, r3, r4\n\
-    ldr r5, _08113EC0 @ =gSharedMem + 0x14844\n\
-    adds r1, r3, r5\n\
-    ldrb r0, [r2]\n\
-    adds r3, 0x1\n\
-    str r3, [sp, 0x30]\n\
-    ldrb r1, [r1]\n\
-    cmp r0, r1\n\
-    bcc _08113E52\n\
-    b _08113F9E\n\
-_08113E52:\n\
-    movs r0, 0\n\
-    str r0, [sp, 0xC]\n\
-    ldrb r2, [r2]\n\
-    cmp r0, r2\n\
-    bge _08113F54\n\
-    ldr r0, _08113EC4 @ =gSharedMem + 0x14800\n\
-    adds r0, 0x4\n\
-    ldr r1, [sp, 0x8]\n\
-    adds r0, r1, r0\n\
-    str r0, [sp, 0x18]\n\
-_08113E66:\n\
-    movs r2, 0x80\n\
-    lsls r2, 1\n\
-    str r2, [sp, 0x14]\n\
-    movs r6, 0\n\
-    ldr r3, [sp, 0x8]\n\
-    ldr r4, _08113EC0 @ =gSharedMem + 0x14844\n\
-    adds r0, r3, r4\n\
-    ldr r5, [sp, 0xC]\n\
-    adds r5, 0x1\n\
-    str r5, [sp, 0x34]\n\
-    ldrb r0, [r0]\n\
-    cmp r6, r0\n\
-    bge _08113F3E\n\
-    ldr r0, _08113EC4 @ =gSharedMem + 0x14800\n\
-    mov r10, r0\n\
-    lsls r0, r3, 5\n\
-    ldr r2, [sp, 0xC]\n\
-    adds r1, r2, r0\n\
-    mov r9, r0\n\
-    ldr r0, _08113EC4 @ =gSharedMem + 0x14800\n\
-    adds r0, 0xC4\n\
-    mov r3, r9\n\
-    adds r7, r3, r0\n\
-    mov r5, r9\n\
-    ldr r4, _08113EC4 @ =gSharedMem + 0x14800\n\
-    ldr r2, _08113EC8 @ =0x000010c4\n\
-    adds r0, r4, r2\n\
-    adds r1, r0\n\
-    mov r8, r1\n\
-    ldrb r3, [r1]\n\
-    str r3, [sp, 0x1C]\n\
-_08113EA4:\n\
-    ldr r0, _08113ECC @ =0x000020c4\n\
-    add r0, r10\n\
-    adds r0, r5, r0\n\
-    ldr r4, [sp, 0x1C]\n\
-    ldrb r1, [r0]\n\
-    cmp r4, r1\n\
-    bls _08113ED0\n\
-    mov r2, r8\n\
-    ldrb r1, [r2]\n\
-    ldrb r0, [r0]\n\
-    b _08113ED6\n\
-    .align 2, 0\n\
-_08113EBC: .4byte gSharedMem + 0x14804\n\
-_08113EC0: .4byte gSharedMem + 0x14844\n\
-_08113EC4: .4byte gSharedMem + 0x14800\n\
-_08113EC8: .4byte 0x000010c4\n\
-_08113ECC: .4byte 0x000020c4\n\
-_08113ED0:\n\
-    ldrb r1, [r0]\n\
-    mov r3, r8\n\
-    ldrb r0, [r3]\n\
-_08113ED6:\n\
-    subs r3, r1, r0\n\
-    ldr r1, [sp, 0xC]\n\
-    add r1, r9\n\
-    ldr r0, _08113EFC @ =0x000018c4\n\
-    add r0, r10\n\
-    adds r4, r1, r0\n\
-    ldr r0, _08113F00 @ =0x000028c4\n\
-    add r0, r10\n\
-    adds r2, r5, r0\n\
-    ldrb r0, [r4]\n\
-    ldr r1, _08113F04 @ =gSharedMem + 0x14800\n\
-    mov r12, r1\n\
-    ldrb r1, [r2]\n\
-    cmp r0, r1\n\
-    bls _08113F08\n\
-    adds r1, r0, 0\n\
-    ldrb r0, [r2]\n\
-    b _08113F0C\n\
-    .align 2, 0\n\
-_08113EFC: .4byte 0x000018c4\n\
-_08113F00: .4byte 0x000028c4\n\
-_08113F04: .4byte gSharedMem + 0x14800\n\
-_08113F08:\n\
-    ldrb r1, [r2]\n\
-    ldrb r0, [r4]\n\
-_08113F0C:\n\
-    subs r1, r0\n\
-    adds r3, r1\n\
-    ldr r2, [sp, 0x14]\n\
-    cmp r2, r3\n\
-    ble _08113F2C\n\
-    ldrb r0, [r7]\n\
-    cmp r0, 0\n\
-    bne _08113F2C\n\
-    ldr r0, _08114050 @ =0x000008c4\n\
-    add r0, r12\n\
-    adds r0, r5, r0\n\
-    ldrb r0, [r0]\n\
-    cmp r0, 0\n\
-    bne _08113F2C\n\
-    str r6, [sp, 0x10]\n\
-    str r3, [sp, 0x14]\n\
-_08113F2C:\n\
-    adds r7, 0x1\n\
-    adds r5, 0x1\n\
-    adds r6, 0x1\n\
-    ldr r3, [sp, 0x8]\n\
-    ldr r4, _08114054 @ =gSharedMem + 0x14844\n\
-    adds r0, r3, r4\n\
-    ldrb r0, [r0]\n\
-    cmp r6, r0\n\
-    blt _08113EA4\n\
-_08113F3E:\n\
-    ldr r0, [sp, 0xC]\n\
-    ldr r1, [sp, 0x10]\n\
-    ldr r2, [sp, 0x8]\n\
-    bl EvoScene_UnusedPrototypeSetTransition\n\
-    ldr r5, [sp, 0x34]\n\
-    str r5, [sp, 0xC]\n\
-    ldr r0, [sp, 0x18]\n\
-    ldrb r0, [r0]\n\
-    cmp r5, r0\n\
-    blt _08113E66\n\
-_08113F54:\n\
-    movs r6, 0\n\
-    ldr r2, _08114058 @ =gSharedMem + 0x14800\n\
-    ldr r1, [sp, 0x8]\n\
-    ldr r3, _08114054 @ =gSharedMem + 0x14844\n\
-    adds r0, r1, r3\n\
-    adds r4, r2, 0\n\
-    mov r12, r4\n\
-    ldrb r0, [r0]\n\
-    cmp r6, r0\n\
-    bge _08113F9E\n\
-    mov r0, r12\n\
-    adds r0, 0x44\n\
-    adds r4, r1, r0\n\
-_08113F6E:\n\
-    ldr r5, [sp, 0x8]\n\
-    lsls r0, r5, 5\n\
-    adds r1, r6, r0\n\
-    adds r0, r2, 0\n\
-    adds r0, 0xC4\n\
-    adds r0, r1, r0\n\
-    ldrb r0, [r0]\n\
-    cmp r0, 0\n\
-    bne _08113F94\n\
-    ldr r3, _08114050 @ =0x000008c4\n\
-    adds r0, r2, r3\n\
-    adds r0, r1, r0\n\
-    ldrb r0, [r0]\n\
-    cmp r0, 0\n\
-    bne _08113F94\n\
-    adds r0, r6, 0\n\
-    adds r1, r5, 0\n\
-    bl EvoScene_UnusedPrototypeCenterTransition\n\
-_08113F94:\n\
-    adds r6, 0x1\n\
-    ldr r2, _08114058 @ =gSharedMem + 0x14800\n\
-    ldrb r5, [r4]\n\
-    cmp r6, r5\n\
-    blt _08113F6E\n\
-_08113F9E:\n\
-    ldr r0, [sp, 0x8]\n\
-    ldr r1, _0811405C @ =gSharedMem + 0x14804\n\
-    adds r2, r0, r1\n\
-    ldr r3, _08114054 @ =gSharedMem + 0x14844\n\
-    adds r1, r0, r3\n\
-    ldrb r0, [r2]\n\
-    ldrb r1, [r1]\n\
-    cmp r0, r1\n\
-    bne _08113FCC\n\
-    movs r6, 0\n\
-    ldrb r4, [r2]\n\
-    cmp r6, r4\n\
-    bge _08113FCC\n\
-    adds r4, r2, 0\n\
-_08113FBA:\n\
-    adds r0, r6, 0\n\
-    adds r1, r6, 0\n\
-    ldr r2, [sp, 0x8]\n\
-    bl EvoScene_UnusedPrototypeSetTransition\n\
-    adds r6, 0x1\n\
-    ldrb r5, [r4]\n\
-    cmp r6, r5\n\
-    blt _08113FBA\n\
-_08113FCC:\n\
-    ldr r0, [sp, 0x8]\n\
-    ldr r1, _0811405C @ =gSharedMem + 0x14804\n\
-    adds r2, r0, r1\n\
-    ldr r3, _08114054 @ =gSharedMem + 0x14844\n\
-    adds r1, r0, r3\n\
-    ldrb r0, [r2]\n\
-    ldr r4, _08114058 @ =gSharedMem + 0x14800\n\
-    ldrb r5, [r1]\n\
-    cmp r0, r5\n\
-    bhi _08113FE2\n\
-    b _081141C4\n\
-_08113FE2:\n\
-    movs r0, 0\n\
-    str r0, [sp, 0x10]\n\
-    ldrb r1, [r1]\n\
-    cmp r0, r1\n\
-    blt _08113FEE\n\
-    b _08114104\n\
-_08113FEE:\n\
-    str r2, [sp, 0x2C]\n\
-    ldr r1, [sp, 0x8]\n\
-    lsls r1, 5\n\
-    mov r9, r1\n\
-    adds r0, r4, 0\n\
-    adds r0, 0x44\n\
-    ldr r2, [sp, 0x8]\n\
-    adds r0, r2, r0\n\
-    str r0, [sp, 0x20]\n\
-    mov r3, r9\n\
-    str r3, [sp, 0x24]\n\
-_08114004:\n\
-    movs r4, 0x80\n\
-    lsls r4, 1\n\
-    str r4, [sp, 0x14]\n\
-    movs r6, 0\n\
-    ldr r5, [sp, 0x10]\n\
-    adds r5, 0x1\n\
-    str r5, [sp, 0x38]\n\
-    ldr r0, [sp, 0x2C]\n\
-    ldrb r0, [r0]\n\
-    cmp r6, r0\n\
-    bge _081140C4\n\
-    ldr r1, [sp, 0x10]\n\
-    ldr r2, [sp, 0x24]\n\
-    adds r1, r2\n\
-    mov r10, r1\n\
-    ldr r0, _08114058 @ =gSharedMem + 0x14800\n\
-    adds r0, 0xC4\n\
-    adds r2, r0\n\
-    mov r8, r2\n\
-    ldr r7, [sp, 0x24]\n\
-    ldr r3, _08114058 @ =gSharedMem + 0x14800\n\
-    ldr r4, _08114060 @ =0x000010c4\n\
-    adds r0, r3, r4\n\
-    adds r5, r7, r0\n\
-    ldr r0, _08114064 @ =gSharedMem + 0x168C4\n\
-    add r0, r10\n\
-    mov r12, r0\n\
-    ldrb r1, [r0]\n\
-    str r1, [sp, 0x28]\n\
-_0811403E:\n\
-    ldrb r0, [r5]\n\
-    ldr r2, [sp, 0x28]\n\
-    cmp r0, r2\n\
-    bls _08114068\n\
-    adds r1, r0, 0\n\
-    mov r3, r12\n\
-    ldrb r0, [r3]\n\
-    b _0811406E\n\
-    .align 2, 0\n\
-_08114050: .4byte 0x000008c4\n\
-_08114054: .4byte gSharedMem + 0x14844\n\
-_08114058: .4byte gSharedMem + 0x14800\n\
-_0811405C: .4byte gSharedMem + 0x14804\n\
-_08114060: .4byte 0x000010c4\n\
-_08114064: .4byte gSharedMem + 0x168C4\n\
-_08114068:\n\
-    mov r4, r12\n\
-    ldrb r1, [r4]\n\
-    ldrb r0, [r5]\n\
-_0811406E:\n\
-    subs r3, r1, r0\n\
-    ldr r1, _0811408C @ =gSharedMem + 0x14800\n\
-    ldr r2, _08114090 @ =0x000018c4\n\
-    adds r0, r1, r2\n\
-    adds r4, r7, r0\n\
-    ldr r2, _08114094 @ =gSharedMem + 0x170C4\n\
-    add r2, r10\n\
-    ldrb r0, [r4]\n\
-    ldrb r1, [r2]\n\
-    cmp r0, r1\n\
-    bls _08114098\n\
-    adds r1, r0, 0\n\
-    ldrb r0, [r2]\n\
-    b _0811409C\n\
-    .align 2, 0\n\
-_0811408C: .4byte gSharedMem + 0x14800\n\
-_08114090: .4byte 0x000018c4\n\
-_08114094: .4byte gSharedMem + 0x170C4\n\
-_08114098:\n\
-    ldrb r1, [r2]\n\
-    ldrb r0, [r4]\n\
-_0811409C:\n\
-    subs r1, r0\n\
-    adds r3, r1\n\
-    ldr r2, [sp, 0x14]\n\
-    cmp r2, r3\n\
-    ble _081140B2\n\
-    mov r4, r8\n\
-    ldrb r0, [r4]\n\
-    cmp r0, 0\n\
-    bne _081140B2\n\
-    str r6, [sp, 0xC]\n\
-    str r3, [sp, 0x14]\n\
-_081140B2:\n\
-    movs r0, 0x1\n\
-    add r8, r0\n\
-    adds r7, 0x1\n\
-    adds r5, 0x1\n\
-    adds r6, 0x1\n\
-    ldr r1, [sp, 0x2C]\n\
-    ldrb r1, [r1]\n\
-    cmp r6, r1\n\
-    blt _0811403E\n\
-_081140C4:\n\
-    ldr r3, [sp, 0xC]\n\
-    add r3, r9\n\
-    ldr r2, _08114164 @ =gSharedMem + 0x14800\n\
-    ldr r4, _08114168 @ =0x000030c4\n\
-    adds r1, r2, r4\n\
-    adds r1, r3, r1\n\
-    ldr r2, [sp, 0x10]\n\
-    add r2, r9\n\
-    ldr r5, _0811416C @ =gSharedMem + 0x168C4\n\
-    adds r0, r2, r5\n\
-    ldrb r0, [r0]\n\
-    strb r0, [r1]\n\
-    ldr r0, _08114164 @ =gSharedMem + 0x14800\n\
-    ldr r4, _08114170 @ =0x000038c4\n\
-    adds r1, r0, r4\n\
-    adds r1, r3, r1\n\
-    ldr r5, _08114174 @ =gSharedMem + 0x170C4\n\
-    adds r2, r5\n\
-    ldrb r0, [r2]\n\
-    strb r0, [r1]\n\
-    ldr r0, _08114164 @ =gSharedMem + 0x14800\n\
-    adds r0, 0xC4\n\
-    adds r3, r0\n\
-    movs r0, 0x1\n\
-    strb r0, [r3]\n\
-    ldr r0, [sp, 0x38]\n\
-    str r0, [sp, 0x10]\n\
-    ldr r1, [sp, 0x20]\n\
-    ldrb r1, [r1]\n\
-    cmp r0, r1\n\
-    bge _08114104\n\
-    b _08114004\n\
-_08114104:\n\
-    movs r6, 0\n\
-    ldr r4, _08114164 @ =gSharedMem + 0x14800\n\
-    ldr r2, [sp, 0x8]\n\
-    ldr r3, _08114178 @ =gSharedMem + 0x14804\n\
-    adds r0, r2, r3\n\
-    ldrb r0, [r0]\n\
-    cmp r6, r0\n\
-    bge _081141C4\n\
-    adds r7, r4, 0\n\
-    mov r9, r6\n\
-    movs r5, 0xC4\n\
-    adds r5, r7\n\
-    mov r8, r5\n\
-_0811411E:\n\
-    ldr r1, [sp, 0x8]\n\
-    lsls r0, r1, 5\n\
-    adds r2, r6, r0\n\
-    ldr r3, _0811417C @ =0x000020c4\n\
-    adds r0, r7, r3\n\
-    adds r0, r2\n\
-    mov r10, r0\n\
-    ldr r5, _08114168 @ =0x000030c4\n\
-    adds r0, r7, r5\n\
-    adds r0, r2, r0\n\
-    ldrb r0, [r0]\n\
-    mov r1, r10\n\
-    strb r0, [r1]\n\
-    ldr r3, _08114180 @ =0x000028c4\n\
-    adds r0, r7, r3\n\
-    adds r3, r2, r0\n\
-    ldr r5, _08114170 @ =0x000038c4\n\
-    adds r0, r7, r5\n\
-    adds r0, r2, r0\n\
-    ldrb r0, [r0]\n\
-    strb r0, [r3]\n\
-    mov r0, r8\n\
-    adds r1, r2, r0\n\
-    ldrb r0, [r1]\n\
-    cmp r0, 0\n\
-    beq _08114184\n\
-    mov r2, r9\n\
-    strb r2, [r1]\n\
-    adds r0, r6, 0\n\
-    adds r1, r6, 0\n\
-    ldr r2, [sp, 0x8]\n\
-    bl EvoScene_UnusedPrototypeSetTransition\n\
-    b _081141B4\n\
-    .align 2, 0\n\
-_08114164: .4byte gSharedMem + 0x14800\n\
-_08114168: .4byte 0x000030c4\n\
-_0811416C: .4byte gSharedMem + 0x168C4\n\
-_08114170: .4byte 0x000038c4\n\
-_08114174: .4byte gSharedMem + 0x170C4\n\
-_08114178: .4byte gSharedMem + 0x14804\n\
-_0811417C: .4byte 0x000020c4\n\
-_08114180: .4byte 0x000028c4\n\
-_08114184:\n\
-    ldr r5, _081141E0 @ =0x000010c4\n\
-    adds r1, r4, r5\n\
-    adds r1, r2, r1\n\
-    ldr r5, _081141E4 @ =0x000018c4\n\
-    adds r0, r4, r5\n\
-    adds r0, r2, r0\n\
-    ldrb r0, [r0]\n\
-    ldrb r2, [r1]\n\
-    subs r0, r2\n\
-    lsrs r1, r0, 31\n\
-    adds r0, r1\n\
-    asrs r0, 1\n\
-    adds r2, r0\n\
-    strb r2, [r3]\n\
-    mov r0, r10\n\
-    strb r2, [r0]\n\
-    ldrb r0, [r3]\n\
-    subs r0, 0x1\n\
-    strb r0, [r3]\n\
-    adds r0, r6, 0\n\
-    adds r1, r6, 0\n\
-    ldr r2, [sp, 0x8]\n\
-    bl EvoScene_UnusedPrototypeSetTransition\n\
-_081141B4:\n\
-    adds r6, 0x1\n\
-    ldr r4, _081141E8 @ =gSharedMem + 0x14800\n\
-    ldr r1, [sp, 0x8]\n\
-    ldr r2, _081141EC @ =gSharedMem + 0x14804\n\
-    adds r0, r1, r2\n\
-    ldrb r0, [r0]\n\
-    cmp r6, r0\n\
-    blt _0811411E\n\
-_081141C4:\n\
-    ldr r3, [sp, 0x30]\n\
-    str r3, [sp, 0x8]\n\
-    cmp r3, 0x3F\n\
-    bgt _081141CE\n\
-    b _08113E3A\n\
-_081141CE:\n\
-    add sp, 0x3C\n\
-    pop {r3-r5}\n\
-    mov r8, r3\n\
-    mov r9, r4\n\
-    mov r10, r5\n\
-    pop {r4-r7}\n\
-    pop {r0}\n\
-    bx r0\n\
-    .align 2, 0\n\
-_081141E0: .4byte 0x000010c4\n\
-_081141E4: .4byte 0x000018c4\n\
-_081141E8: .4byte gSharedMem + 0x14800\n\
-_081141EC: .4byte gSharedMem + 0x14804\n\
-        .syntax divided");
 }
 
 // Actions for the two ends of each pixel run in the evolution prototype.
