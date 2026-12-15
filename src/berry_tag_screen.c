@@ -24,13 +24,13 @@
 #include "text.h"
 #define BERRY_ITEM_TO_INDEX_OFFSET (123)
 
-struct Struct2000000
+struct BerryTagScreenStruct
 {
     /*0x00*/ u8 filler_0[0x1FFFF];
     /*0x1FFFF*/ u8 gfxState;
 };
 
-extern struct Struct2000000 gSharedMem;
+extern struct BerryTagScreenStruct gSharedMem;
 
 static EWRAM_DATA u8 sBerrySpriteId = 0;
 static EWRAM_DATA s16 sFlavorCircleIds[FLAVOR_COUNT] = {0};
@@ -353,6 +353,9 @@ static void DestroyFlavorCircleSprites(void)
 
 #define DISPLAY_SPEED 16
 
+#define tScrollSpeed data[0]
+#define tCursorDelta data[1]
+
 static void TryChangeDisplayedBerry(u8 taskId, s8 toMove)
 {
     u8 berryPocket = BERRIES_POCKET;
@@ -367,18 +370,18 @@ static void TryChangeDisplayedBerry(u8 taskId, s8 toMove)
 
     PlaySE(SE_SELECT);
     if (gBagPocketScrollStates[berryPocket].scrollPosition + gBagPocketScrollStates[berryPocket].cursorPosition + toMove < 0)
-        data[1] = -(gBagPocketScrollStates[berryPocket].scrollPosition + gBagPocketScrollStates[berryPocket].cursorPosition);
+        tCursorDelta = -(gBagPocketScrollStates[berryPocket].scrollPosition + gBagPocketScrollStates[berryPocket].cursorPosition);
     else if (gBagPocketScrollStates[berryPocket].scrollPosition + gBagPocketScrollStates[berryPocket].cursorPosition + toMove >= gBagPocketScrollStates[berryPocket].numSlots)
-        data[1] = gBagPocketScrollStates[berryPocket].numSlots - gBagPocketScrollStates[berryPocket].scrollPosition - gBagPocketScrollStates[berryPocket].cursorPosition - 1;
+        tCursorDelta = gBagPocketScrollStates[berryPocket].numSlots - gBagPocketScrollStates[berryPocket].scrollPosition - gBagPocketScrollStates[berryPocket].cursorPosition - 1;
     else
-        data[1] = toMove;
+        tCursorDelta = toMove;
 
     gTasks[taskId].func = Task_DisplayAnotherBerry;
 
     if (toMove < 0)
-        data[0] = -DISPLAY_SPEED;
+        tScrollSpeed = -DISPLAY_SPEED;
     else
-        data[0] = DISPLAY_SPEED;
+        tScrollSpeed = DISPLAY_SPEED;
 
 }
 
@@ -386,20 +389,23 @@ static void Task_DisplayAnotherBerry(u8 taskId)
 {
     s16 *data = gTasks[taskId].data;
 
-    gBattle_BG1_Y = (gBattle_BG1_Y + data[0]) & 0xFF;
-    if ((data[0] > 0 && gBattle_BG1_Y == 144)
-     || (data[0] < 0 && gBattle_BG1_Y == 112))
+    gBattle_BG1_Y = (gBattle_BG1_Y + tScrollSpeed) & 0xFF;
+    if ((tScrollSpeed > 0 && gBattle_BG1_Y == 144)
+     || (tScrollSpeed < 0 && gBattle_BG1_Y == 112))
     {
-        HandleBagCursorPositionChange(gTasks[taskId].data[1]);
+        HandleBagCursorPositionChange(gTasks[taskId].tCursorDelta);
         PrintBerryDataAndCreateSprites();
     }
     if (gBattle_BG1_Y == 0)
     {
-        gTasks[taskId].data[0] = gBattle_BG1_Y;
-        gTasks[taskId].data[1] = gBattle_BG1_Y;
+        gTasks[taskId].tScrollSpeed = gBattle_BG1_Y;
+        gTasks[taskId].tCursorDelta = gBattle_BG1_Y;
         gTasks[taskId].func = Task_HandleInput;
     }
 }
+
+#undef tScrollSpeed
+#undef tCursorDelta
 
 static void HandleBagCursorPositionChange(s8 toMove)
 {
