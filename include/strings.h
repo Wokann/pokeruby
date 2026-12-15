@@ -187,7 +187,7 @@ extern const u8 gText_DexSearchTypeNone[];
 extern const u8 gText_SelectorArrow[];
 extern const u8 DexText_Terminator6[];
 
-extern const u8 gMenuText_WelcomeToHOFAndDexRating[];
+extern const u8 gText_WelcomeToHOF[];
 extern const u8 gText_HOFDexSaving[];
 extern const u8 gText_HOFCorrupted[];
 extern const u8 gText_HOFNumber[];
@@ -242,7 +242,7 @@ extern const u8 gMenuText_Walk[];
 
 extern const u8 gText_Exit[];
 extern const u8 gText_Cancel2[];
-extern const u8 gOtherText_CancelWithTerminator[];
+extern const u8 gText_EmptyString2[];
 
 extern const u8 gText_Item[];
 extern const u8 gText_Mail[];
@@ -264,7 +264,7 @@ extern const u8 gText_ThreeDashes[];
 extern const u8 gText_MaleSymbol[];
 extern const u8 gText_FemaleSymbol[];
 extern const u8 gOtherText_Lv[];
-extern const u8 gOtherText_TallPlusAndRightArrow[];
+extern const u8 gText_PlusSymbol[];
 extern const u8 gText_GoBackPrevMenu[];
 extern const u8 gText_WhatWouldYouLike[];
 

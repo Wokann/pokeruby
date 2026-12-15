@@ -1029,7 +1029,7 @@ void PlayTrainerEncounterMusic(void)
 static const u8 *ReturnEmptyStringIfNull(const u8 *string)
 {
     if (string == NULL)
-        return gOtherText_CancelWithTerminator;
+        return gText_EmptyString2;
     else
         return string;
 }
