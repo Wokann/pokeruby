@@ -1709,9 +1709,9 @@ static u16 CreateIntroBattleMonSprite(u16 species, s16 x, s16 y, u16 spritePicId
     u8 spriteId;
 
     if (front)
-        LoadSpecialPokePic(&gMonFrontPicTable[species], gMonFrontPicCoords[species].size, gMonFrontPicCoords[species].y_offset, (void *)EWRAM, gHallOfFameGfxBufferPtrs[spritePicId], species, 0, 1);
+        LoadSpecialPokePic(&gMonFrontPicTable[species], gMonFrontPicCoords[species].size, gMonFrontPicCoords[species].y_offset, (void *)EWRAM_START, gHallOfFameGfxBufferPtrs[spritePicId], species, 0, 1);
     else
-        LoadSpecialPokePic(&gMonBackPicTable[species], gMonBackPicCoords[species].size, gMonBackPicCoords[species].y_offset, (void *)EWRAM, gHallOfFameGfxBufferPtrs[spritePicId], species, 0, 0);
+        LoadSpecialPokePic(&gMonBackPicTable[species], gMonBackPicCoords[species].size, gMonBackPicCoords[species].y_offset, (void *)EWRAM_START, gHallOfFameGfxBufferPtrs[spritePicId], species, 0, 0);
     lzPaletteData = GetMonSpritePalFromSpeciesAndPersonality(species, 0, 0xFFFF);
     LoadCompressedPalette(lzPaletteData, OBJ_PLTT_ID(spritePicId), PLTT_SIZE_4BPP);
     PrepareHallOfFameMonPicSpriteTemplate(spritePicId, spritePicId);
@@ -1725,7 +1725,7 @@ static u8 CreateIntroTrainerSprite(u16 trainerPicId, u16 x, u16 y, u16 spritePic
 {
     u8 spriteId;
 
-    DecompressPicFromTable_2(&gTrainerBackPicTable[trainerPicId], gTrainerBackPicCoords[trainerPicId].size, gTrainerBackPicCoords[trainerPicId].y_offset, (void *)EWRAM, gHallOfFameGfxBufferPtrs[spritePicId], trainerPicId);
+    DecompressPicFromTable_2(&gTrainerBackPicTable[trainerPicId], gTrainerBackPicCoords[trainerPicId].size, gTrainerBackPicCoords[trainerPicId].y_offset, (void *)EWRAM_START, gHallOfFameGfxBufferPtrs[spritePicId], trainerPicId);
     LoadCompressedPalette(gTrainerBackPicPaletteTable[trainerPicId].data, OBJ_PLTT_ID(spritePicId), PLTT_SIZE_4BPP);
     PrepareHallOfFameTrainerPicSpriteTemplate(spritePicId, spritePicId);
     gMultiuseSpriteTemplate.anims = sAnims_IntroTrainer;

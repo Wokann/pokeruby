@@ -2560,7 +2560,7 @@ void InitDebugFlyingMonSpriteOffsetEditor(void)
 	  &gMonFrontPicTable[gCurrentMove],
 	  gMonFrontPicCoords[gCurrentMove].size,
 	  gMonFrontPicCoords[gCurrentMove].y_offset,
-	  (void *)EWRAM,
+	  (void *)EWRAM_START,
 	  gMonSpriteGfxPtrs[1],
 	  gCurrentMove);
 	LoadCompressedPalette(gMonPaletteTable[gCurrentMove].data, OBJ_PLTT_ID(1), PLTT_SIZE_4BPP);
@@ -2620,7 +2620,7 @@ void ReloadDebugFlyingMonSprite(u8 taskId)
       &gMonFrontPicTable[gCurrentMove],
       gMonFrontPicCoords[gCurrentMove].size,
       gMonFrontPicCoords[gCurrentMove].y_offset,
-      (void *)EWRAM,
+      (void *)EWRAM_START,
       gMonSpriteGfxPtrs[1],
       gCurrentMove);
     LoadCompressedPalette(gMonPaletteTable[gCurrentMove].data, OBJ_PLTT_ID(1), PLTT_SIZE_4BPP);

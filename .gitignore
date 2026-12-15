@@ -30,6 +30,8 @@ ld_script_sapphire.txt
 *.nam
 *.til
 *.ld
+!/ld_script.ld
+!/ld_script_modern.ld
 tags
 types_*.taghl
 *.swp

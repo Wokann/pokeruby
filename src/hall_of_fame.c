@@ -48,6 +48,9 @@ struct HallofFameTeam
 #define HALL_OF_FAME_MAX_TEAMS 50
 #define TAG_CONFETTI 1001
 
+// Check that the Hall of Fame fits in its two flash sectors.
+__attribute__((section(".pseudo.hall_of_fame"))) const struct HallofFameTeam _hallOfFame[HALL_OF_FAME_MAX_TEAMS] = {0};
+
 static void Task_Hof_InitMonData(u8 taskId);
 static void Task_Hof_SetMonDisplayTask(u8 taskId);
 static void Task_Hof_InitTeamSaveData(u8 taskId);
@@ -1300,7 +1303,7 @@ static u32 HallOfFame_LoadPokemonPic(u16 species, s16 posX, s16 posY, u16 pokeID
     u8 spriteId;
     const u32 *pokePal;
 
-    LoadSpecialPokePic(&gMonFrontPicTable[species], gMonFrontPicCoords[species].size, gMonFrontPicCoords[species].y_offset, (void *)EWRAM, gHallOfFameGfxBufferPtrs[pokeID], species, personality, TRUE);
+    LoadSpecialPokePic(&gMonFrontPicTable[species], gMonFrontPicCoords[species].size, gMonFrontPicCoords[species].y_offset, (void *)EWRAM_START, gHallOfFameGfxBufferPtrs[pokeID], species, personality, TRUE);
 
     pokePal = GetMonSpritePalFromSpeciesAndPersonality(species, otId, personality);
     LoadCompressedPalette(pokePal, OBJ_PLTT_ID(pokeID), PLTT_SIZE_4BPP);
@@ -1315,7 +1318,7 @@ static u32 HallOfFame_LoadTrainerPic(u16 trainerPicId, s16 posX, s16 posY, u16 s
 {
     u8 spriteId;
 
-    DecompressPicFromTable_2(&gTrainerFrontPicTable[trainerPicId], gTrainerFrontPicCoords[trainerPicId].size, gTrainerFrontPicCoords[trainerPicId].y_offset, (void*)EWRAM, gHallOfFameGfxBufferPtrs[spriteSlot], trainerPicId);
+    DecompressPicFromTable_2(&gTrainerFrontPicTable[trainerPicId], gTrainerFrontPicCoords[trainerPicId].size, gTrainerFrontPicCoords[trainerPicId].y_offset, (void*)EWRAM_START, gHallOfFameGfxBufferPtrs[spriteSlot], trainerPicId);
 
     LoadCompressedPalette(gTrainerFrontPicPaletteTable[trainerPicId].data, OBJ_PLTT_ID(spriteSlot), PLTT_SIZE_4BPP);
     PrepareHallOfFameTrainerPicSpriteTemplate(spriteSlot, spriteSlot);

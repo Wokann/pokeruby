@@ -4303,7 +4303,7 @@ u16 CreateMonSpriteFromNationalDexNumber(u16 nationalNum, s16 x, s16 y, u16 pale
           &gMonFrontPicTable[nationalNum],
           gMonFrontPicCoords[nationalNum].size,
           gMonFrontPicCoords[nationalNum].y_offset,
-          (void *)EWRAM,
+          (void *)EWRAM_START,
           sMonOrTrainerPicDecompressDestPtrs[paletteSlot],
           nationalNum);
         break;
@@ -4312,7 +4312,7 @@ u16 CreateMonSpriteFromNationalDexNumber(u16 nationalNum, s16 x, s16 y, u16 pale
           &gMonFrontPicTable[nationalNum],
           gMonFrontPicCoords[nationalNum].size,
           gMonFrontPicCoords[nationalNum].y_offset,
-          (void *)EWRAM,
+          (void *)EWRAM_START,
           sMonOrTrainerPicDecompressDestPtrs[paletteSlot],
           nationalNum,
           gSaveBlock2.pokedex.spindaPersonality,
@@ -4323,7 +4323,7 @@ u16 CreateMonSpriteFromNationalDexNumber(u16 nationalNum, s16 x, s16 y, u16 pale
           &gMonFrontPicTable[nationalNum],
           gMonFrontPicCoords[nationalNum].size,
           gMonFrontPicCoords[nationalNum].y_offset,
-          (void *)EWRAM,
+          (void *)EWRAM_START,
           sMonOrTrainerPicDecompressDestPtrs[paletteSlot],
           nationalNum,
           gSaveBlock2.pokedex.unownPersonality,
@@ -4345,7 +4345,7 @@ u16 CreateSizeScreenTrainerPic(u16 gender, s16 x, s16 y, u16 paletteSlot)
       &gTrainerFrontPicTable[gender],
       gTrainerFrontPicCoords[gender].size,
       gTrainerFrontPicCoords[gender].y_offset,
-      (void *)EWRAM,
+      (void *)EWRAM_START,
       sMonOrTrainerPicDecompressDestPtrs[0],
       gender);
     SetSpriteTemplateForSizeComparisonTrainerPic(gender, 0);

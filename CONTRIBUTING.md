@@ -34,7 +34,7 @@ It must be the first include in the file. Other includes will assume you have in
 
 ## 2. Include it in the rom
 
-Include `src/cable_car.c` in the rom by adding `src/cable_car.o` to `ld_script.txt`:
+Include `src/cable_car.c` in the rom by adding `src/cable_car.o` to `ld_script.ld`:
 ```diff
          asm/battle_message.o(.text);
          asm/choose_party.o(.text);
@@ -336,5 +336,5 @@ src/cable_car.o:(.text+0x0): first defined here
 
 ## 6. Repeat until `asm/cable_car.s` is empty
 
-Once you're done, you can delete `asm/cable_car.s`, and remove it from `ld_script.txt`.
+Once you're done, you can delete `asm/cable_car.s`, and remove it from `ld_script.ld`.
 

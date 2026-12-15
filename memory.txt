@@ -1,0 +1,23 @@
+#include "gba/defines.h"
+#include "save.h"
+
+MEMORY
+{
+    EWRAM (rwx) : ORIGIN = EWRAM_START, LENGTH = EWRAM_SIZE
+    IWRAM (rwx) : ORIGIN = IWRAM_START, LENGTH = IWRAM_SIZE
+    ROM    (rx) : ORIGIN = ROM_START, LENGTH = ROM_SIZE
+
+    /* Check flash usage without adding data to the ROM. */
+    SaveBlock1 : ORIGIN = 0, LENGTH = SECTOR_DATA_SIZE * NUM_SAVEBLOCK1_SECTORS
+    SaveBlock2 : ORIGIN = 0, LENGTH = SECTOR_DATA_SIZE * NUM_SAVEBLOCK2_SECTORS
+    PokemonStorage : ORIGIN = 0, LENGTH = SECTOR_DATA_SIZE * NUM_PKMN_STORAGE_SECTORS
+    HallOfFame : ORIGIN = 0, LENGTH = SECTOR_DATA_SIZE * NUM_HOF_SECTORS
+}
+
+SECTIONS
+{
+    .pseudo.save_block_1 (NOLOAD) : { KEEP(*(.pseudo.save_block_1)) } > SaveBlock1
+    .pseudo.save_block_2 (NOLOAD) : { KEEP(*(.pseudo.save_block_2)) } > SaveBlock2
+    .pseudo.pokemon_storage (NOLOAD) : { KEEP(*(.pseudo.pokemon_storage)) } > PokemonStorage
+    .pseudo.hall_of_fame (NOLOAD) : { KEEP(*(.pseudo.hall_of_fame)) } > HallOfFame
+}

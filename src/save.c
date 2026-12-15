@@ -38,6 +38,13 @@ u8 TryWriteSpecialSaveSector(u8 *src, u16 size);
 u8 TryWriteFlashSector(u8 sector, u8 *data, u32 size);
 u8 ReadFlashSectorData(u8 sector, u8 *data);
 
+// 1. Produce a link error if a struct is larger than the space allotted
+//    for it in the flash.
+// 2. Produce a summary of space used/available during the build.
+__attribute__((section(".pseudo.save_block_1"))) const struct SaveBlock1 _saveBlock1 = {0};
+__attribute__((section(".pseudo.save_block_2"))) const struct SaveBlock2 _saveBlock2 = {0};
+__attribute__((section(".pseudo.pokemon_storage"))) const struct PokemonStorage _pokemonStorage = {0};
+
 // Sector num to begin writing save data. Sectors are rotated each time the game is saved. (possibly to avoid wear on flash memory?)
 u16 gLastWrittenSector;
 u32 gLastSaveCounter;

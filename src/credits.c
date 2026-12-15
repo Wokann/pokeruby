@@ -1585,7 +1585,7 @@ static u8 CreateCreditsMonSprite(u16 species, s16 x, s16 y, u16 position)
         &gMonFrontPicTable[species],
         gMonFrontPicCoords[species].size,
         gMonFrontPicCoords[species].y_offset,
-        (void *)EWRAM,
+        (void *)EWRAM_START,
         gHallOfFameGfxBufferPtrs[position],
         species,
         personality,
