@@ -1935,20 +1935,20 @@ static void CreatePokedexList(u8 dexMode, u8 order)
         }
         else
         {
-            s16 r5, r10;
-            for (i = 0, r5 = 0, r10 = 0; i < temp_dexCount; i++)
+            s16 listIndex, foundSeenMon;
+            for (i = 0, listIndex = 0, foundSeenMon = 0; i < temp_dexCount; i++)
             {
                 temp_dexNum = i + 1;
                 if (GetSetPokedexFlag(temp_dexNum, FLAG_GET_SEEN))
-                    r10 = 1;
-                if (r10)
+                    foundSeenMon = 1;
+                if (foundSeenMon)
                 {
-                    sPokedexView->pokedexList[r5].dexNum = temp_dexNum;
-                    sPokedexView->pokedexList[r5].seen = GetSetPokedexFlag(temp_dexNum, FLAG_GET_SEEN);
-                    sPokedexView->pokedexList[r5].owned = GetSetPokedexFlag(temp_dexNum, FLAG_GET_CAUGHT);
-                    if (sPokedexView->pokedexList[r5].seen)
-                        sPokedexView->pokemonListCount = r5 + 1;
-                    r5++;
+                    sPokedexView->pokedexList[listIndex].dexNum = temp_dexNum;
+                    sPokedexView->pokedexList[listIndex].seen = GetSetPokedexFlag(temp_dexNum, FLAG_GET_SEEN);
+                    sPokedexView->pokedexList[listIndex].owned = GetSetPokedexFlag(temp_dexNum, FLAG_GET_CAUGHT);
+                    if (sPokedexView->pokedexList[listIndex].seen)
+                        sPokedexView->pokemonListCount = listIndex + 1;
+                    listIndex++;
                 }
             }
         }
@@ -2698,7 +2698,7 @@ static void SpriteCB_ScrollArrow(struct Sprite *sprite)
     }
     else
     {
-        u8 r0;
+        u8 angle;
 
         if (sprite->sIsDownArrow)
         {
@@ -2706,7 +2706,7 @@ static void SpriteCB_ScrollArrow(struct Sprite *sprite)
                 sprite->invisible = TRUE;
             else
                 sprite->invisible = FALSE;
-            r0 = sprite->data[2];
+            angle = sprite->data[2];
         }
         else
         {
@@ -2714,9 +2714,9 @@ static void SpriteCB_ScrollArrow(struct Sprite *sprite)
                 sprite->invisible = TRUE;
             else
                 sprite->invisible = FALSE;
-            r0 = sprite->data[2] - 128;
+            angle = sprite->data[2] - 128;
         }
-        sprite->y2 = gSineTable[r0] / 64;
+        sprite->y2 = gSineTable[angle] / 64;
         sprite->data[2] = sprite->data[2] + 8;
         if (sPokedexView->menuIsOpen == FALSE && sPokedexView->menuY == 0 && sprite->invisible == FALSE)
             sprite->invisible = FALSE;
@@ -2739,20 +2739,20 @@ static void SpriteCB_RotatingPokeBall(struct Sprite *sprite)
     }
     else
     {
-        u8 val;
-        s16 r3;
-        s16 r0;
+        u8 angle;
+        s16 sine;
+        s16 cosine;
 
-        val = sPokedexView->pokeBallRotation + sprite->data[1];
-        r3 = gSineTable[val];
-        r0 = gSineTable[val + 0x40];
-        SetOamMatrix(sprite->data[0], r0, r3, -r3, r0);
+        angle = sPokedexView->pokeBallRotation + sprite->data[1];
+        sine = gSineTable[angle];
+        cosine = gSineTable[angle + 0x40];
+        SetOamMatrix(sprite->data[0], cosine, sine, -sine, cosine);
 
-        val = sPokedexView->pokeBallRotation + (sprite->data[1] + 0x40);
-        r3 = gSineTable[val];
-        r0 = gSineTable[val + 0x40];
-        sprite->x2 = r0 * 40 / 256;
-        sprite->y2 = r3 * 40 / 256;
+        angle = sPokedexView->pokeBallRotation + (sprite->data[1] + 0x40);
+        sine = gSineTable[angle];
+        cosine = gSineTable[angle + 0x40];
+        sprite->x2 = cosine * 40 / 256;
+        sprite->y2 = sine * 40 / 256;
     }
 }
 
@@ -2764,9 +2764,9 @@ static void SpriteCB_DexListStartMenuCursor(struct Sprite *sprite)
     }
     else
     {
-        u16 r1 = sPokedexView->currentPage == PAGE_MAIN ? 80 : 96;
+        u16 openMenuY = sPokedexView->currentPage == PAGE_MAIN ? 80 : 96;
 
-        if (sPokedexView->menuIsOpen && sPokedexView->menuY == r1)
+        if (sPokedexView->menuIsOpen && sPokedexView->menuY == openMenuY)
         {
             sprite->invisible = FALSE;
             sprite->y2 = sPokedexView->menuCursorPos * 16;
@@ -2832,18 +2832,18 @@ static void Task_LoadInfoScreen(u8 taskId)
     default:
         if (!gPaletteFade.active)
         {
-            u16 r2;
+            u16 preservedLayers;
 
             sPokedexView->currentPage = PAGE_INFO;
             sPokedexView->descriptionPageNum = 0;
             gPokedexVBlankCB = gMain.vblankCallback;
             SetVBlankCallback(NULL);
-            r2 = 0;
+            preservedLayers = 0;
             if (gTasks[taskId].tMonSpriteDone)
-                r2 += DISPCNT_OBJ_ON;
+                preservedLayers += DISPCNT_OBJ_ON;
             if (gTasks[taskId].tBgLoaded)
-                r2 |= DISPCNT_BG1_ON;
-            ResetOtherVideoRegisters(r2);
+                preservedLayers |= DISPCNT_BG1_ON;
+            ResetOtherVideoRegisters(preservedLayers);
             gMain.state = 1;
         }
         break;
@@ -3757,9 +3757,9 @@ static void Task_DisplayCaughtMonDexPage(u8 taskId)
         LZ77UnCompVram(gPokedexInfoScreen_Tilemap, (void *)(VRAM + 0x7800));
         for (i = 0; i < 0x280; i++)
         {
-            u16 temp = *(u16 *)(BG_VRAM + 0x7800 + 2 * i);
-            temp += 0x2000;
-            *(u16 *)(BG_VRAM + 0x7800 + 2 * i) = temp;
+            u16 tilemapEntry = *(u16 *)(BG_VRAM + 0x7800 + 2 * i);
+            tilemapEntry += 0x2000;
+            *(u16 *)(BG_VRAM + 0x7800 + 2 * i) = tilemapEntry;
         }
         DrawFootprint(gTasks[taskId].tDexNum, 2, 0x3FC);
         ResetPaletteFade();
@@ -5418,7 +5418,7 @@ static void SpriteCB_SearchParameterScrollArrow(struct Sprite *sprite)
 {
     if (gTasks[sprite->sTaskId].func == Task_HandleSearchParameterInput)
     {
-        u8 val;
+        u8 angle;
 
         if (sprite->sIsDownArrow)
         {
@@ -5434,8 +5434,8 @@ static void SpriteCB_SearchParameterScrollArrow(struct Sprite *sprite)
             else
                 sprite->invisible = FALSE;
         }
-        val = sprite->data[2] + sprite->sIsDownArrow * 128;
-        sprite->y2 = gSineTable[val] / 128;
+        angle = sprite->data[2] + sprite->sIsDownArrow * 128;
+        sprite->y2 = gSineTable[angle] / 128;
         sprite->data[2] += 8;
     }
     else
