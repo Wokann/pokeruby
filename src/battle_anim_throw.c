@@ -1452,7 +1452,7 @@ static void PokeBallOpenParticleAnimation(u8 taskId)
     u8 x, y;
     u8 priority, subpriority;
     u8 ballId;
-    u8 var0;
+    u8 directionIndex;
 
     ballId = gTasks[taskId].data[15];
     if (gTasks[taskId].data[0] < 16)
@@ -1467,11 +1467,11 @@ static void PokeBallOpenParticleAnimation(u8 taskId)
         gSprites[spriteId].callback = PokeBallOpenParticleAnimation_Step1;
         gSprites[spriteId].oam.priority = priority;
 
-        var0 = (u8)gTasks[taskId].data[0];
-        if (var0 >= 8)
-            var0 -= 8;
+        directionIndex = (u8)gTasks[taskId].data[0];
+        if (directionIndex >= 8)
+            directionIndex -= 8;
 
-        gSprites[spriteId].data[0] = var0 * 32;
+        gSprites[spriteId].data[0] = directionIndex * 32;
         if (gTasks[taskId].data[0] == 15)
         {
             gSprites[spriteId].data[7] = 1;
