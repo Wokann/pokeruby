@@ -1331,7 +1331,7 @@ static void ItemListMenu_InitDescription(s16 itemId)
 
     if (gBagPocketScrollStates[sCurrentBagPocket].scrollPosition + gBagPocketScrollStates[sCurrentBagPocket].cursorPosition == gBagPocketScrollStates[sCurrentBagPocket].numSlots)
     {
-        linesPrinted = Menu_PrintTextWithLineClearing(gOtherText_ReturnTo, 4, 0x68, 0x68, 1);
+        linesPrinted = Menu_PrintTextWithLineClearing(gText_ReturnTo, 4, 0x68, 0x68, 1);
         linesPrinted += Menu_PrintTextWithLineClearing(gBagMenu_ReturnToStrings[sReturnLocation], 4, 0x78, 0x68, 1);
     }
     else
@@ -1352,7 +1352,7 @@ static void ItemListMenu_ChangeDescription(s16 itemId, int line)
         if (line == 0)
         {
             Menu_EraseWindowRect(0, 13, 13, 20);
-            Menu_PrintTextPixelCoords(gOtherText_ReturnTo, 4, 0x68, 0);
+            Menu_PrintTextPixelCoords(gText_ReturnTo, 4, 0x68, 0);
         }
         else if (line == 1)
         {
@@ -3032,13 +3032,13 @@ static void UpdateBagDescriptionPrinter(void)
             ItemListMenu_ChangeDescription(gCurrentBagPocketItemSlots[slot].itemId, printer->textLine);
             break;
         case 1:
-            PrintBagDescriptionLine(gOtherText_SwitchWhichItem, printer->textLine);
+            PrintBagDescriptionLine(gText_SwitchWhichItem, printer->textLine);
             break;
         case 2:
-            PrintBagDescriptionLine(gOtherText_WhatWillYouDo2, printer->textLine);
+            PrintBagDescriptionLine(gText_WhatWouldYouLikeToDo, printer->textLine);
             break;
         case 3:
-            PrintBagDescriptionLine(gOtherText_HowManyToToss, printer->textLine);
+            PrintBagDescriptionLine(gText_TossHowMany, printer->textLine);
             break;
         case 4:
             PrintBagDescriptionLine(gText_ThrewAwayVar2Var1s, printer->textLine);
@@ -3047,7 +3047,7 @@ static void UpdateBagDescriptionPrinter(void)
             PrintBagDescriptionLine(gText_ConfirmTossItems, printer->textLine);
             break;
         case 6:
-            PrintBagDescriptionLine(gOtherText_HowManyToDeposit, printer->textLine);
+            PrintBagDescriptionLine(gText_DepositHowMany, printer->textLine);
             break;
         case 7:
             PrintBagDescriptionLine(gText_DepositedVar2Var1s, printer->textLine);
@@ -3056,7 +3056,7 @@ static void UpdateBagDescriptionPrinter(void)
             PrintBagDescriptionLine(gText_NoRoomForItems, printer->textLine);
             break;
         case 9:
-            PrintBagDescriptionLine(gOtherText_CantStoreSomeoneItem, printer->textLine);
+            PrintBagDescriptionLine(gText_CantStoreSomeoneElsesItem, printer->textLine);
             break;
         }
         printer->textLine++;
