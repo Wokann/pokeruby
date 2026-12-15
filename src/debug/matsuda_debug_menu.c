@@ -302,8 +302,8 @@ static void InitMatsudaDebugContestEditorTextGraphics(void)
 }
 
 //const u8 gMatsudaDebugMenu_UnknownByteArray[] = {0xFC, 0x02, 0x0F, 0x00, 0xFF};
-const u8 gMatsudaDebugContestCursor_Gfx[] = INCBIN_U8("graphics/contest/matsuda_debug_cursor.4bpp");
-const u16 gMatsudaDebugContestCursor_Pal[] = INCBIN_U16("graphics/contest/matsuda_debug_cursor.gbapal");
+const u8 gMatsudaDebugContestCursor_Gfx[] = INCGFX_U8("graphics/contest/matsuda_debug_cursor.png", ".4bpp");
+const u16 gMatsudaDebugContestCursor_Pal[] = INCGFX_U16("graphics/contest/matsuda_debug_cursor.png", ".gbapal");
 
 const u8 gMatsudaDebugContestantNameCoords[CONTESTANT_COUNT][2] =
     {
