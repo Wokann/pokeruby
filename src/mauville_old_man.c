@@ -25,7 +25,7 @@ struct BardSong gBardSong;
 
 EWRAM_DATA static u16 sUnusedPitchTableIndex = 0;  // set but not used?
 
-static const u16 sDefaultBardSongLyrics[] =
+static const u16 sDefaultBardSongLyrics[NUM_BARD_SONG_WORDS] =
 {
 #ifdef ENGLISH
     EC_WORD_SISTER,
