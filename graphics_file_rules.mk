@@ -297,11 +297,11 @@ $(PKNAVGFXDIR)/options/german/condition_search.4bpp: $(PKNAVGFXDIR)/options/germ
 
 #### Casino ####
 
-REELGFXDIR := graphics/slot_machine
+SLOTMACHINEGFXDIR := graphics/slot_machine
 ROULGFXDIR := graphics/roulette
 
-$(REELGFXDIR)/reel_time_gfx.4bpp: $(REELGFXDIR)/reel_time_pikachu.4bpp $(REELGFXDIR)/reel_time_machine.4bpp
-	@cat $(REELGFXDIR)/reel_time_pikachu.4bpp $(REELGFXDIR)/reel_time_machine.4bpp >$@
+$(SLOTMACHINEGFXDIR)/reel_time_gfx.4bpp: $(SLOTMACHINEGFXDIR)/reel_time_pikachu.4bpp $(SLOTMACHINEGFXDIR)/reel_time_machine.4bpp
+	@cat $^ >$@
 
 $(ROULGFXDIR)/roulette_tilt.4bpp: $(ROULGFXDIR)/shroomish.4bpp $(ROULGFXDIR)/tailow.4bpp
 	@cat $(ROULGFXDIR)/shroomish.4bpp $(ROULGFXDIR)/tailow.4bpp >$@
