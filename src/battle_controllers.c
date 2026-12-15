@@ -22,7 +22,7 @@ static void InitLinkBtlControllers(void);
 static void UNUSED BtlController_EmitGetRawMonData(u8 bufferId, u8 monId, u8 bytes);
 static void UNUSED BtlController_EmitPaletteFade(u8 bufferId);
 static void UNUSED BtlController_EmitSuccessBallThrowAnim(u8 bufferId);
-static void UNUSED BtlController_EmitCmd23(u8 bufferId);
+static void UNUSED BtlController_EmitStopLowHpSoundAndFade(u8 bufferId);
 static void UNUSED BtlController_EmitStatusXor(u8 bufferId, u8 statusMask);
 static void UNUSED BtlController_EmitClearUnkVar(u8 bufferId);
 static void UNUSED BtlController_EmitSetUnkVar(u8 bufferId, u8 b);
@@ -874,12 +874,12 @@ void BtlController_EmitChoosePokemon(u8 bufferId, u8 caseId, u8 slotId, u8 abili
     PrepareBufferDataTransfer(bufferId, gBattleBuffersTransferData, 8);  //but only 7 bytes were written
 }
 
-static void UNUSED BtlController_EmitCmd23(u8 bufferId)
+static void UNUSED BtlController_EmitStopLowHpSoundAndFade(u8 bufferId)
 {
-    gBattleBuffersTransferData[0] = CONTROLLER_23;
-    gBattleBuffersTransferData[1] = CONTROLLER_23;
-    gBattleBuffersTransferData[2] = CONTROLLER_23;
-    gBattleBuffersTransferData[3] = CONTROLLER_23;
+    gBattleBuffersTransferData[0] = CONTROLLER_STOPLOWHPSOUNDANDFADE;
+    gBattleBuffersTransferData[1] = CONTROLLER_STOPLOWHPSOUNDANDFADE;
+    gBattleBuffersTransferData[2] = CONTROLLER_STOPLOWHPSOUNDANDFADE;
+    gBattleBuffersTransferData[3] = CONTROLLER_STOPLOWHPSOUNDANDFADE;
     PrepareBufferDataTransfer(bufferId, gBattleBuffersTransferData, 4);
 }
 
