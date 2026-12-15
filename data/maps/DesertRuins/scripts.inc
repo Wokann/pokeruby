@@ -58,7 +58,7 @@ DesertRuins_EventScript_Regirock:: @ 815CB85
 	playmoncry SPECIES_REGIROCK, CRY_MODE_ENCOUNTER
 	delay 40
 	waitmoncry
-	setwildbattle SPECIES_REGIROCK, 40, ITEM_NONE
+	setwildbattle SPECIES_REGIROCK, 40
 	setflag FLAG_HIDE_REGIROCK
 	setflag FLAG_SYS_CTRL_OBJ_DELETE
 	special StartRegiBattle

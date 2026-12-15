@@ -282,7 +282,7 @@ LilycoveCity_ContestLobby_Movement_LinkArtistReturnToPlayer:: @ 8158B7C
 
 LilycoveCity_ContestLobby_EventScript_LinkContestReceptionist:: @ 8158B85
 	lockall
-	checkitem ITEM_CONTEST_PASS, 1
+	checkitem ITEM_CONTEST_PASS
 	goto_if_eq VAR_RESULT, FALSE, LilycoveCity_ContestLobby_EventScript_RegistrationsFromFourNeedContestPass
 	goto_if_set FLAG_TEMP_2, LilycoveCity_ContestLobby_EventScript_AskEnterLinkContestAgain
 	message ContestHall_Text_OnlyRegister4Players

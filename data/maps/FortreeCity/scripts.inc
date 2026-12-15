@@ -55,7 +55,7 @@ FortreeCity_EventScript_GymSign:: @ 814C9AA
 FortreeCity_EventScript_Kecleon:: @ 814C9B3
 	lock
 	faceplayer
-	checkitem ITEM_DEVON_SCOPE, 1
+	checkitem ITEM_DEVON_SCOPE
 	goto_if_eq VAR_RESULT, TRUE, FortreeCity_EventScript_AskUseDevonScope
 	msgbox FortreeCity_Text_SomethingUnseeable, MSGBOX_DEFAULT
 	release

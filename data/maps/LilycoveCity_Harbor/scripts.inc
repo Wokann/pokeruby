@@ -9,7 +9,7 @@ LilycoveCity_Harbor_OnTransition:: @ 8159899
 LilycoveCity_Harbor_EventScript_FerryAttendant:: @ 81598A2
 	lock
 	faceplayer
-	checkitem ITEM_EON_TICKET, 1
+	checkitem ITEM_EON_TICKET
 	goto_if_eq VAR_RESULT, TRUE, LilycoveCity_Harbor_EventScript_EonTicket
 	goto LilycoveCity_Harbor_EventScript_FerryUnavailable
 	end
@@ -22,7 +22,7 @@ LilycoveCity_Harbor_EventScript_FerryUnavailable:: @ 81598BA
 
 LilycoveCity_Harbor_EventScript_CheckSSTicket:: @ 81598CD
 	msgbox LilycoveCity_Harbor_Text_MayISeeYourTicket, MSGBOX_DEFAULT
-	checkitem ITEM_SS_TICKET, 1
+	checkitem ITEM_SS_TICKET
 	goto_if_eq VAR_RESULT, FALSE, LilycoveCity_Harbor_EventScript_NoTicket
 	message LilycoveCity_Harbor_Text_FlashTicketWhereTo
 	waitmessage

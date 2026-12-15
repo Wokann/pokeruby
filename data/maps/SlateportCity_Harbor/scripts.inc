@@ -151,7 +151,7 @@ SlateportCity_Harbor_EventScript_FerryAttendant:: @ 81560C4
 
 SlateportCity_Harbor_EventScript_AskForTicket:: @ 81560D9
 	msgbox SlateportCity_Harbor_Text_MayISeeYourTicket, MSGBOX_DEFAULT
-	checkitem ITEM_SS_TICKET, 1
+	checkitem ITEM_SS_TICKET
 	goto_if_eq VAR_RESULT, FALSE, SlateportCity_Harbor_EventScript_NoTicket
 	message SlateportCity_Harbor_Text_FlashedTicketWhereTo
 	waitmessage
@@ -272,7 +272,7 @@ SlateportCity_Harbor_EventScript_NeedDive:: @ 8156265
 
 SlateportCity_Harbor_EventScript_CaptSternFerryOrScannerComment:: @ 815626F
 	goto_if_eq VAR_TEMP_1, 1, SlateportCity_Harbor_EventScript_TradedScanner
-	checkitem ITEM_SCANNER, 1
+	checkitem ITEM_SCANNER
 	goto_if_eq VAR_RESULT, TRUE, SlateportCity_Harbor_EventScript_AskToTradeScanner
 	goto_if_set FLAG_SYS_GAME_CLEAR, SlateportCity_Harbor_EventScript_FerryFinished
 	msgbox SlateportCity_Harbor_Text_WontBeLongBeforeWeFinishFerry, MSGBOX_DEFAULT

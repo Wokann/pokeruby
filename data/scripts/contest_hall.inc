@@ -1,13 +1,13 @@
 LilycoveCity_ContestLobby_EventScript_SpeakToContestReceptionist:: @ 81A4E92
 	lock
 	faceplayer
-	checkitem ITEM_CONTEST_PASS, 1
+	checkitem ITEM_CONTEST_PASS
 	call_if_eq VAR_RESULT, FALSE, ContestLobby_EventScript_ClearGreetingFlag
 	goto_if_ne VAR_CONTEST_PRIZE_PICKUP, 0, LilycoveCity_ContestLobby_EventScript_PickUpPrize
 	goto_if_set FLAG_TEMP_1, LilycoveCity_ContestLobby_EventScript_AskEnterContest
 	bufferstdstring STR_VAR_1, VAR_0x800B
 	msgbox ContestLobby_Text_ContestReception, MSGBOX_DEFAULT
-	checkitem ITEM_CONTEST_PASS, 1
+	checkitem ITEM_CONTEST_PASS
 	goto_if_eq VAR_RESULT, FALSE, ContestLobby_EventScript_HandleMissingContestPass
 	setflag FLAG_TEMP_1
 	goto LilycoveCity_ContestLobby_EventScript_AskEnterContest

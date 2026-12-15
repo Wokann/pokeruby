@@ -11,7 +11,7 @@ FallarborTown_MoveRelearnersHouse_EventScript_MoveRelearner:: @ 8153C91
 	end
 
 FallarborTown_MoveRelearnersHouse_EventScript_AskTeachMove:: @ 8153CB6
-	checkitem ITEM_HEART_SCALE, 1
+	checkitem ITEM_HEART_SCALE
 	goto_if_eq VAR_RESULT, FALSE, FallarborTown_MoveRelearnersHouse_EventScript_ComeBackWithHeartScale
 	msgbox FallarborTown_MoveRelearnersHouse_Text_ThatsAHeartScaleWantMeToTeachMove, MSGBOX_YESNO
 	switch VAR_RESULT

@@ -47,7 +47,7 @@ CaveOfOrigin_B4F_EventScript_LegendaryBattle:: @ 815DDD7
 	special FadeOutOrbEffect
 	applywaitmovement LOCALID_CAVE_OF_ORIGIN_LEGENDARY, CaveOfOrigin_B4F_Movement_LegendaryApproachPlayer
 	delay 60
-	setwildbattle SPECIES_GROUDON_OR_KYOGRE, 45, ITEM_NONE
+	setwildbattle SPECIES_GROUDON_OR_KYOGRE, 45
 	waitse
 	playmoncry SPECIES_GROUDON_OR_KYOGRE, CRY_MODE_ENCOUNTER
 	delay 40

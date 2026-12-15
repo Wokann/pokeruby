@@ -159,7 +159,7 @@ NewMauville_Inside_EventScript_GeneratorOff:: @ 815E8F6
 NewMauville_Inside_EventScript_Voltorb1:: @ 815E900
 	lock
 	faceplayer
-	setwildbattle SPECIES_VOLTORB, 25, ITEM_NONE
+	setwildbattle SPECIES_VOLTORB, 25
 	waitse
 	playmoncry SPECIES_VOLTORB, CRY_MODE_ENCOUNTER
 	delay 40
@@ -174,7 +174,7 @@ NewMauville_Inside_EventScript_Voltorb1:: @ 815E900
 NewMauville_Inside_EventScript_Voltorb2:: @ 815E91E
 	lock
 	faceplayer
-	setwildbattle SPECIES_VOLTORB, 25, ITEM_NONE
+	setwildbattle SPECIES_VOLTORB, 25
 	waitse
 	playmoncry SPECIES_VOLTORB, CRY_MODE_ENCOUNTER
 	delay 40
@@ -189,7 +189,7 @@ NewMauville_Inside_EventScript_Voltorb2:: @ 815E91E
 NewMauville_Inside_EventScript_Voltorb3:: @ 815E93C
 	lock
 	faceplayer
-	setwildbattle SPECIES_VOLTORB, 25, ITEM_NONE
+	setwildbattle SPECIES_VOLTORB, 25
 	waitse
 	playmoncry SPECIES_VOLTORB, CRY_MODE_ENCOUNTER
 	delay 40

@@ -54,7 +54,7 @@ Route121_SafariZoneEntrance_EventScript_EntranceCounterTrigger:: @ 815C383
 	end
 
 Route121_SafariZoneEntrance_EventScript_TryEnterSafariZone:: @ 815C3B3
-	checkitem ITEM_POKEBLOCK_CASE, 1
+	checkitem ITEM_POKEBLOCK_CASE
 	goto_if_eq VAR_RESULT, FALSE, Route121_SafariZoneEntrance_EventScript_NoPokeblockCase
 	call Route121_SafariZoneEntrance_EventScript_CheckHasRoomForPokemon
 	checkmoney 500, FALSE

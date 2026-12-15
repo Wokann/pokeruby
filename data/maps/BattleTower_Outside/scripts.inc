@@ -12,7 +12,7 @@ BattleTower_Outside_EventScript_FerryAttendant:: @ 8160168
 	lock
 	faceplayer
 	msgbox BattleTower_Outside_Text_MayISeeYourTicket, MSGBOX_DEFAULT
-	checkitem ITEM_SS_TICKET, 1
+	checkitem ITEM_SS_TICKET
 	goto_if_eq VAR_RESULT, FALSE, BattleTower_Outside_EventScript_NoSSTicket
 	message BattleTower_Outside_Text_WhereWouldYouLikeToGo
 	waitmessage

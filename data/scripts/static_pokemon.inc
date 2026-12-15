@@ -1,7 +1,7 @@
 Hideout_B1F_EventScript_Electrode1:: @ 81A04FD
 	lock
 	faceplayer
-	setwildbattle SPECIES_ELECTRODE, 30, ITEM_NONE
+	setwildbattle SPECIES_ELECTRODE, 30
 	waitse
 	playmoncry SPECIES_ELECTRODE, CRY_MODE_ENCOUNTER
 	delay 40
@@ -16,7 +16,7 @@ Hideout_B1F_EventScript_Electrode1:: @ 81A04FD
 Hideout_B1F_EventScript_Electrode2:: @ 81A051B
 	lock
 	faceplayer
-	setwildbattle SPECIES_ELECTRODE, 30, ITEM_NONE
+	setwildbattle SPECIES_ELECTRODE, 30
 	waitse
 	playmoncry SPECIES_ELECTRODE, CRY_MODE_ENCOUNTER
 	delay 40

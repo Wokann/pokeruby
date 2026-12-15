@@ -13,7 +13,7 @@ SkyPillar_Top_EventScript_RemoveRayquaza:: @ 815F312
 SkyPillar_Top_EventScript_Rayquaza:: @ 815F316
 	lock
 	faceplayer
-	setwildbattle SPECIES_RAYQUAZA, 70, ITEM_NONE
+	setwildbattle SPECIES_RAYQUAZA, 70
 	waitse
 	playmoncry SPECIES_RAYQUAZA, CRY_MODE_ENCOUNTER
 	delay 40

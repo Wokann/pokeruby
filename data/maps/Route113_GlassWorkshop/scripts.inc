@@ -39,7 +39,7 @@ Route113_GlassWorkshop_EventScript_ExplainSootSack:: @ 81635AB
 	end
 
 Route113_GlassWorkshop_EventScript_CheckCollectedAsh:: @ 81635B5
-	checkitem ITEM_SOOT_SACK, 1
+	checkitem ITEM_SOOT_SACK
 	goto_if_eq VAR_RESULT, FALSE, Route113_GlassWorkshop_EventScript_SootSackNotInBag
 	msgbox Route113_GlassWorkshop_Text_LetsSeeCollectedAshes, MSGBOX_DEFAULT
 	goto_if_lt VAR_ASH_GATHER_COUNT, LOWEST_ASH_PRICE, Route113_GlassWorkshop_EventScript_NotEnoughAsh

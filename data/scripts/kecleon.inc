@@ -49,7 +49,7 @@ Route119_EventScript_Kecleon2:: @ 81A0587
 	end
 
 EventScript_Kecleon:: @ 81A0594
-	checkitem ITEM_DEVON_SCOPE, 1
+	checkitem ITEM_DEVON_SCOPE
 	goto_if_eq VAR_RESULT, TRUE, EventScript_AskUseDevonScope
 	msgbox Kecleon_Text_SomethingUnseeable, MSGBOX_DEFAULT
 	release
@@ -70,7 +70,7 @@ EventScript_BattleKecleon:: @ 81A05C3
 	playmoncry SPECIES_KECLEON, CRY_MODE_ENCOUNTER
 	delay 40
 	waitmoncry
-	setwildbattle SPECIES_KECLEON, 30, ITEM_NONE
+	setwildbattle SPECIES_KECLEON, 30
 	call_if_eq VAR_0x8004, 1, Route120_EventScript_HideKecleon1
 	call_if_eq VAR_0x8004, 2, Route120_EventScript_HideKecleon2
 	call_if_eq VAR_0x8004, 3, Route120_EventScript_HideKecleon3

@@ -16,7 +16,7 @@ MauvilleCity_GameCorner_EventScript_CoinsClerk:: @ 8156A34
 	lock
 	faceplayer
 	msgbox MauvilleCity_GameCorner_Text_ThisIsMauvilleGameCorner, MSGBOX_DEFAULT
-	checkitem ITEM_COIN_CASE, 1
+	checkitem ITEM_COIN_CASE
 	goto_if_eq VAR_RESULT, FALSE, MauvilleCity_GameCorner_EventScript_NeedCoinCase
 	message MauvilleCity_GameCorner_Text_WereYouLookingForCoins
 	waitmessage
@@ -104,7 +104,7 @@ MauvilleCity_GameCorner_EventScript_PrizeCornerDolls:: @ 8156B6C
 	lock
 	faceplayer
 	msgbox MauvilleCity_GameCorner_Text_ExchangeCoinsForPrizes, MSGBOX_DEFAULT
-	checkitem ITEM_COIN_CASE, 1
+	checkitem ITEM_COIN_CASE
 	goto_if_eq VAR_RESULT, TRUE, MauvilleCity_GameCorner_EventScript_ChooseDollPrizeMessage
 	release
 	end
@@ -217,7 +217,7 @@ MauvilleCity_GameCorner_EventScript_PrizeCornerTMs:: @ 8156D1A
 	lock
 	faceplayer
 	msgbox MauvilleCity_GameCorner_Text_ExchangeCoinsForPrizes, MSGBOX_DEFAULT
-	checkitem ITEM_COIN_CASE, 1
+	checkitem ITEM_COIN_CASE
 	goto_if_eq VAR_RESULT, TRUE, MauvilleCity_GameCorner_EventScript_ChooseTMPrizeMessage
 	release
 	end
@@ -432,7 +432,7 @@ MauvilleCity_GameCorner_EventScript_ReceivedStarterDoll:: @ 8157072
 MauvilleCity_GameCorner_EventScript_PokefanM:: @ 815707C
 	lock
 	faceplayer
-	checkitem ITEM_COIN_CASE, 1
+	checkitem ITEM_COIN_CASE
 	goto_if_eq VAR_RESULT, TRUE, MauvilleCity_GameCorner_EventScript_TryGive20Coins
 	msgbox MauvilleCity_GameCorner_Text_NeedCoinCaseGoNextDoor, MSGBOX_DEFAULT
 	goto MauvilleCity_GameCorner_EventScript_NPCReturnToSlots
@@ -497,7 +497,7 @@ MauvilleCity_GameCorner_EventScript_Woman:: @ 8157125
 
 MauvilleCity_GameCorner_EventScript_SlotMachine0:: @ 8157135
 	lockall
-	checkitem ITEM_COIN_CASE, 1
+	checkitem ITEM_COIN_CASE
 	goto_if_eq VAR_RESULT, FALSE, MauvilleCity_GameCorner_EventScript_NoCoinCase
 	setvar VAR_0x8004, 0
 	specialvar VAR_RESULT, GetSlotMachineId
@@ -507,7 +507,7 @@ MauvilleCity_GameCorner_EventScript_SlotMachine0:: @ 8157135
 
 MauvilleCity_GameCorner_EventScript_SlotMachine1:: @ 8157155
 	lockall
-	checkitem ITEM_COIN_CASE, 1
+	checkitem ITEM_COIN_CASE
 	goto_if_eq VAR_RESULT, FALSE, MauvilleCity_GameCorner_EventScript_NoCoinCase
 	setvar VAR_0x8004, 1
 	specialvar VAR_RESULT, GetSlotMachineId
@@ -517,7 +517,7 @@ MauvilleCity_GameCorner_EventScript_SlotMachine1:: @ 8157155
 
 MauvilleCity_GameCorner_EventScript_SlotMachine2:: @ 8157175
 	lockall
-	checkitem ITEM_COIN_CASE, 1
+	checkitem ITEM_COIN_CASE
 	goto_if_eq VAR_RESULT, FALSE, MauvilleCity_GameCorner_EventScript_NoCoinCase
 	setvar VAR_0x8004, 2
 	specialvar VAR_RESULT, GetSlotMachineId
@@ -527,7 +527,7 @@ MauvilleCity_GameCorner_EventScript_SlotMachine2:: @ 8157175
 
 MauvilleCity_GameCorner_EventScript_SlotMachine3:: @ 8157195
 	lockall
-	checkitem ITEM_COIN_CASE, 1
+	checkitem ITEM_COIN_CASE
 	goto_if_eq VAR_RESULT, FALSE, MauvilleCity_GameCorner_EventScript_NoCoinCase
 	setvar VAR_0x8004, 3
 	specialvar VAR_RESULT, GetSlotMachineId
@@ -537,7 +537,7 @@ MauvilleCity_GameCorner_EventScript_SlotMachine3:: @ 8157195
 
 MauvilleCity_GameCorner_EventScript_SlotMachine4:: @ 81571B5
 	lockall
-	checkitem ITEM_COIN_CASE, 1
+	checkitem ITEM_COIN_CASE
 	goto_if_eq VAR_RESULT, FALSE, MauvilleCity_GameCorner_EventScript_NoCoinCase
 	setvar VAR_0x8004, 4
 	specialvar VAR_RESULT, GetSlotMachineId
@@ -547,7 +547,7 @@ MauvilleCity_GameCorner_EventScript_SlotMachine4:: @ 81571B5
 
 MauvilleCity_GameCorner_EventScript_SlotMachine5:: @ 81571D5
 	lockall
-	checkitem ITEM_COIN_CASE, 1
+	checkitem ITEM_COIN_CASE
 	goto_if_eq VAR_RESULT, FALSE, MauvilleCity_GameCorner_EventScript_NoCoinCase
 	setvar VAR_0x8004, 5
 	specialvar VAR_RESULT, GetSlotMachineId
@@ -557,7 +557,7 @@ MauvilleCity_GameCorner_EventScript_SlotMachine5:: @ 81571D5
 
 MauvilleCity_GameCorner_EventScript_SlotMachine6:: @ 81571F5
 	lockall
-	checkitem ITEM_COIN_CASE, 1
+	checkitem ITEM_COIN_CASE
 	goto_if_eq VAR_RESULT, FALSE, MauvilleCity_GameCorner_EventScript_NoCoinCase
 	setvar VAR_0x8004, 6
 	specialvar VAR_RESULT, GetSlotMachineId
@@ -567,7 +567,7 @@ MauvilleCity_GameCorner_EventScript_SlotMachine6:: @ 81571F5
 
 MauvilleCity_GameCorner_EventScript_SlotMachine7:: @ 8157215
 	lockall
-	checkitem ITEM_COIN_CASE, 1
+	checkitem ITEM_COIN_CASE
 	goto_if_eq VAR_RESULT, FALSE, MauvilleCity_GameCorner_EventScript_NoCoinCase
 	setvar VAR_0x8004, 7
 	specialvar VAR_RESULT, GetSlotMachineId
@@ -577,7 +577,7 @@ MauvilleCity_GameCorner_EventScript_SlotMachine7:: @ 8157215
 
 MauvilleCity_GameCorner_EventScript_SlotMachine8:: @ 8157235
 	lockall
-	checkitem ITEM_COIN_CASE, 1
+	checkitem ITEM_COIN_CASE
 	goto_if_eq VAR_RESULT, FALSE, MauvilleCity_GameCorner_EventScript_NoCoinCase
 	setvar VAR_0x8004, 8
 	specialvar VAR_RESULT, GetSlotMachineId
@@ -587,7 +587,7 @@ MauvilleCity_GameCorner_EventScript_SlotMachine8:: @ 8157235
 
 MauvilleCity_GameCorner_EventScript_SlotMachine9:: @ 8157255
 	lockall
-	checkitem ITEM_COIN_CASE, 1
+	checkitem ITEM_COIN_CASE
 	goto_if_eq VAR_RESULT, FALSE, MauvilleCity_GameCorner_EventScript_NoCoinCase
 	setvar VAR_0x8004, 9
 	specialvar VAR_RESULT, GetSlotMachineId
@@ -597,7 +597,7 @@ MauvilleCity_GameCorner_EventScript_SlotMachine9:: @ 8157255
 
 MauvilleCity_GameCorner_EventScript_SlotMachine10:: @ 8157275
 	lockall
-	checkitem ITEM_COIN_CASE, 1
+	checkitem ITEM_COIN_CASE
 	goto_if_eq VAR_RESULT, FALSE, MauvilleCity_GameCorner_EventScript_NoCoinCase
 	setvar VAR_0x8004, 10
 	specialvar VAR_RESULT, GetSlotMachineId
@@ -607,7 +607,7 @@ MauvilleCity_GameCorner_EventScript_SlotMachine10:: @ 8157275
 
 MauvilleCity_GameCorner_EventScript_SlotMachine11:: @ 8157295
 	lockall
-	checkitem ITEM_COIN_CASE, 1
+	checkitem ITEM_COIN_CASE
 	goto_if_eq VAR_RESULT, FALSE, MauvilleCity_GameCorner_EventScript_NoCoinCase
 	setvar VAR_0x8004, 11
 	specialvar VAR_RESULT, GetSlotMachineId

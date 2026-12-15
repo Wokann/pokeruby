@@ -150,7 +150,7 @@ Route111_EventScript_ViciousSandstormTriggerRight:: @ 815012E
 	end
 
 Route111_EventScript_ViciousSandstormTrigger:: @ 815013A
-	checkitem ITEM_GO_GOGGLES, 1
+	checkitem ITEM_GO_GOGGLES
 	goto_if_eq VAR_RESULT, FALSE, Route111_EventScript_PreventRouteAccess
 	setvar VAR_TEMP_3, 1
 	releaseall

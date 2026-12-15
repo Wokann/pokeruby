@@ -50,7 +50,7 @@ VerdanturfTown_ContestLobby_EventScript_AskToBlendWithNPCs:: @ 81B7681
 	end
 
 BerryBlender_EventScript_TryUseBerryBlender:: @ 81B76A1
-	checkitem ITEM_POKEBLOCK_CASE, 1
+	checkitem ITEM_POKEBLOCK_CASE
 	goto_if_eq VAR_RESULT, FALSE, BerryBlender_EventScript_BlenderNoCase
 	specialvar VAR_RESULT, PlayerHasBerries
 	goto_if_eq VAR_RESULT, FALSE, BerryBlender_EventScript_BlenderNoBerries
@@ -194,7 +194,7 @@ BerryBlender_EventScript_BerryBlenderLink:: @ 81B783B
 	lockall
 	specialvar VAR_RESULT, PlayerHasBerries
 	goto_if_eq VAR_RESULT, FALSE, BerryBlender_EventScript_LinkBlenderNoBerries
-	checkitem ITEM_POKEBLOCK_CASE, 1
+	checkitem ITEM_POKEBLOCK_CASE
 	goto_if_eq VAR_RESULT, FALSE, BerryBlender_EventScript_LinkBlenderNoCase
 	specialvar VAR_RESULT, GetFirstFreePokeblockSlot
 	goto_if_ne VAR_RESULT, -1, BerryBlender_EventScript_LinkBlenderSaveGame

@@ -134,7 +134,7 @@ BerryTree_EventScript_ItemUsePlantBerry:: @ 81A1654
 	end
 
 BerryTree_EventScript_WantToWater:: @ 81A165F
-	checkitem ITEM_WAILMER_PAIL, 1
+	checkitem ITEM_WAILMER_PAIL
 	goto_if_eq VAR_RESULT, FALSE, BerryTree_EventScript_DontWater
 	msgbox BerryTree_Text_WantToWater, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, YES, BerryTree_EventScript_WaterBerry

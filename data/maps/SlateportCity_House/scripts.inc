@@ -8,7 +8,7 @@ SlateportCity_House_EventScript_PokefanM:: @ 8156390
 SlateportCity_House_EventScript_Girl:: @ 8156399
 	lock
 	faceplayer
-	checkitem ITEM_CONTEST_PASS, 1
+	checkitem ITEM_CONTEST_PASS
 	goto_if_eq VAR_RESULT, TRUE, SlateportCity_House_EventScript_HaveContestPass
 	msgbox SlateportCity_House_Text_NeedContestPass, MSGBOX_DEFAULT
 	release

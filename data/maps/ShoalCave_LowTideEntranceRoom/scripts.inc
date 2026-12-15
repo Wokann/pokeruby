@@ -59,9 +59,9 @@ ShoalCave_LowTideEntranceRoom_EventScript_NoRoomForShellBell:: @ 815E12E
 	end
 
 ShoalCave_LowTideEntranceRoom_EventScript_NotEnoughShoalSaltOrShells:: @ 815E138
-	checkitem ITEM_SHOAL_SALT, 1
+	checkitem ITEM_SHOAL_SALT
 	goto_if_eq VAR_RESULT, TRUE, ShoalCave_LowTideEntranceRoom_EventScript_HasSomeShoalSaltOrShell
-	checkitem ITEM_SHOAL_SHELL, 1
+	checkitem ITEM_SHOAL_SHELL
 	goto_if_eq VAR_RESULT, TRUE, ShoalCave_LowTideEntranceRoom_EventScript_HasSomeShoalSaltOrShell
 	msgbox ShoalCave_LowTideEntranceRoom_Text_AreYouPlanningOnGoingInThere, MSGBOX_DEFAULT
 	release

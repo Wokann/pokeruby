@@ -136,7 +136,7 @@ Route116_EventScript_BrineyTrigger:: @ 8150B6E
 Route116_EventScript_GlassesMan:: @ 8150B8F
 	lock
 	faceplayer
-	checkitem ITEM_BLACK_GLASSES, 1
+	checkitem ITEM_BLACK_GLASSES
 	goto_if_eq VAR_RESULT, TRUE, Route116_EventScript_PlayerHasGlasses
 	specialvar VAR_RESULT, FoundBlackGlasses
 	goto_if_eq VAR_RESULT, TRUE, Route116_EventScript_FoundGlassesNotOnPlayer

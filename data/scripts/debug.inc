@@ -6,7 +6,7 @@ DebugScript_SetGameClearFlags:: @ 81C1CFE
 	end
 
 DebugScript_GiveCoinCaseIfMissing:: @ 81C1D07
-	checkitem ITEM_COIN_CASE, 1
+	checkitem ITEM_COIN_CASE
 	goto_if_eq VAR_RESULT, TRUE, DebugScript_EndIfHasCoinCase
 	additem ITEM_COIN_CASE, 1
 	end
