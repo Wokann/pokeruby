@@ -189,3 +189,6 @@ static const struct Wallpaper sWallpapers[WALLPAPER_COUNT] = {
     [WALLPAPER_MACHINE] = WALLPAPER_ENTRY(Machine), // Machine
     [WALLPAPER_PLAIN] = WALLPAPER_ENTRY(Plain) // Plain
 };
+
+static const u16 sArrow_Pal[] = INCBIN_U16("graphics/pokemon_storage/arrow.gbapal");
+static const u8 sArrow_Gfx[] = INCGFX_U8("graphics/pokemon_storage/arrow.png", ".4bpp");
