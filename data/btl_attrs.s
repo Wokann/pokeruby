@@ -192,7 +192,7 @@ gDebugBattlePlayerNames:: @ 0x821F631
 gText_DebugBattleOtName:: @ 0x821F649
 	.string "TETSUJI$"
 
-debug_unk_0b::
+gText_DebugBattleTwoSpaces::
     .string "  "
 
 gText_DebugBattleSceneOn::
@@ -225,7 +225,7 @@ gDebugBattlePlayerNames:: @ 0x821F631
 gText_DebugBattleOtName:: @ 0x821F649
 	.string "てつじ$"
 
-debug_unk_0b::
+gText_DebugBattleTwoSpaces::
     .string "  "
 
 gText_DebugBattleSceneOn::
