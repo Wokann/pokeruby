@@ -2,6 +2,9 @@
 #define GUARD_ITEM_H
 
 #include "constants/item.h"
+#include "constants/items.h"
+#include "constants/tms_hms.h"
+
 typedef void (*ItemUseFunc)(u8);
 
 struct Item

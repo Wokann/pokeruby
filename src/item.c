@@ -92,7 +92,7 @@ bool8 CheckBagHasSpace(u16 itemId, u16 count)
     if (GetItemPocket(itemId) == POCKET_NONE)
         return FALSE;
     pocket = GetItemPocket(itemId) - 1;
-    if (pocket != POCKET_BERRIES - 1)
+    if (pocket != BERRIES_POCKET)
         slotCapacity = MAX_BAG_ITEM_CAPACITY;
     else
         slotCapacity = MAX_BERRY_CAPACITY;
@@ -104,7 +104,7 @@ bool8 CheckBagHasSpace(u16 itemId, u16 count)
         {
             if (gBagPockets[pocket].itemSlots[i].quantity + count <= slotCapacity)
                 return TRUE;
-            if (pocket == POCKET_TM_HM - 1 || pocket == POCKET_BERRIES - 1)
+            if (pocket == TMHM_POCKET || pocket == BERRIES_POCKET)
                 return FALSE;
             count -= slotCapacity - gBagPockets[pocket].itemSlots[i].quantity;
             if (count == 0)
@@ -146,7 +146,7 @@ bool8 AddBagItem(u16 itemId, u16 count)
     pocket = GetItemPocket(itemId) - 1;
     //Copy the bag pocket
     memcpy(newItems, gBagPockets[pocket].itemSlots, gBagPockets[pocket].capacity * sizeof(struct ItemSlot));
-    if (pocket != POCKET_BERRIES - 1)
+    if (pocket != BERRIES_POCKET)
         slotCapacity = MAX_BAG_ITEM_CAPACITY;
     else
         slotCapacity = MAX_BERRY_CAPACITY;
@@ -163,7 +163,7 @@ bool8 AddBagItem(u16 itemId, u16 count)
                 memcpy(gBagPockets[pocket].itemSlots, newItems, gBagPockets[pocket].capacity * sizeof(struct ItemSlot));
                 return TRUE;
             }
-            if (pocket == POCKET_TM_HM - 1 || pocket == POCKET_BERRIES - 1)
+            if (pocket == TMHM_POCKET || pocket == BERRIES_POCKET)
                 return FALSE;
             count -= slotCapacity - newItems[i].quantity;
             newItems[i].quantity = slotCapacity;
