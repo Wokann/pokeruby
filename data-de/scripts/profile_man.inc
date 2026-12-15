@@ -131,7 +131,7 @@ ProfileMan_Text_EasyChatExplanation:: @ 81B1D3A
 	.string "Gruppen aus, um dein ganz persönliches\l"
 	.string "Profil zu erstellen.$"
 
-UnknownString_81B1F7A: @ 81B1F7A
+ProfileMan_Text_EmptyString: @ 81B1F7A
 	.string "$"
 
 ProfileMan_Text_LetsSeeItThen:: @ 81B1F7B
