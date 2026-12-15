@@ -1547,8 +1547,8 @@ void DrawMonRibbonIcons(void)
     for (i = 0; i < numNormalRibbons; i++)
     {
         ribbonId = gPokenavState->ribbonIds[i];
-        palNum = gRibbonGfxData[ribbonId][1] + 3;
-        tileNum = gRibbonGfxData[ribbonId][0] * 2 + 0x10;
+        palNum = gRibbonGfxData[ribbonId][RIBBON_PAL_NUM_OFFSET] + 3;
+        tileNum = gRibbonGfxData[ribbonId][RIBBON_TILE_NUM_OFFSET] * 2 + 0x10;
         gPokenavState->ribbonsSummaryTilemap[offset] = (palNum << 12) | tileNum;
         gPokenavState->ribbonsSummaryTilemap[offset + 1] = ((palNum << 12) | 0x400) | tileNum;
         gPokenavState->ribbonsSummaryTilemap[offset + 0x20] = (palNum << 12) | (tileNum + 1);
@@ -1564,8 +1564,8 @@ void DrawMonRibbonIcons(void)
     for (i = 0; i < gPokenavState->numGiftRibbons; i++)
     {
         ribbonId = gPokenavState->ribbonIds[numNormalRibbons + i];
-        palNum = gRibbonGfxData[ribbonId][1] + 3;
-        tileNum = gRibbonGfxData[ribbonId][0] * 2 + 0x10;
+        palNum = gRibbonGfxData[ribbonId][RIBBON_PAL_NUM_OFFSET] + 3;
+        tileNum = gRibbonGfxData[ribbonId][RIBBON_TILE_NUM_OFFSET] * 2 + 0x10;
         gPokenavState->ribbonsSummaryTilemap[offset] = (palNum << 12) | tileNum;
         gPokenavState->ribbonsSummaryTilemap[offset + 1] = ((palNum << 12) | 0x400) | tileNum;
         gPokenavState->ribbonsSummaryTilemap[offset + 0x20] = (palNum << 12) | (tileNum + 1);
@@ -1939,7 +1939,7 @@ bool8 CreateMenuOptionSprites(u8 menuType)
 
                 if ((menuType == POKENAV_MENU_TYPE_CONDITION_SEARCH || menuType == POKENAV_MENU_TYPE_MAIN) && i > 2)
                 {
-                    gPokenavState->iconSprites[i][j]->oam.paletteNum = IndexOfSpritePaletteTag(0x1);
+                    gPokenavState->iconSprites[i][j]->oam.paletteNum = IndexOfSpritePaletteTag(PALTAG_OPTIONS_ALT);
                 }
             }
         }
@@ -2034,9 +2034,9 @@ bool8 UpdateMenuOptionSpritesSlideOut(void)
         if (AreSelectedMenuOptionSpritesGone())
         {
             ResetBldCnt();
-            FreeSpriteTilesByTag(0x0);
-            FreeSpritePaletteByTag(0x0);
-            FreeSpritePaletteByTag(0x1);
+            FreeSpriteTilesByTag(GFXTAG_OPTIONS);
+            FreeSpritePaletteByTag(PALTAG_OPTIONS_DEFAULT);
+            FreeSpritePaletteByTag(PALTAG_OPTIONS_ALT);
             return FALSE;
         }
         break;
@@ -2241,17 +2241,17 @@ void LoadMenuOptionSpriteSheet(u8 menuType)
     case POKENAV_MENU_TYPE_MAIN:
         gPokenavState->menuOptionSpriteSheet.data = gPokenavState->menuOptionsGfx;
         gPokenavState->menuOptionSpriteSheet.size = sizeof(gPokenavState->menuOptionsGfx);
-        gPokenavState->menuOptionSpriteSheet.tag = 0x0;
+        gPokenavState->menuOptionSpriteSheet.tag = GFXTAG_OPTIONS;
         break;
     case POKENAV_MENU_TYPE_CONDITION:
         gPokenavState->menuOptionSpriteSheet.data = gPokenavState->conditionMenuGfx;
         gPokenavState->menuOptionSpriteSheet.size = sizeof(gPokenavState->conditionMenuGfx);
-        gPokenavState->menuOptionSpriteSheet.tag = 0x0;
+        gPokenavState->menuOptionSpriteSheet.tag = GFXTAG_OPTIONS;
         break;
     case POKENAV_MENU_TYPE_CONDITION_SEARCH:
         gPokenavState->menuOptionSpriteSheet.data = gPokenavState->conditionSearchGfx;
         gPokenavState->menuOptionSpriteSheet.size = sizeof(gPokenavState->conditionSearchGfx);
-        gPokenavState->menuOptionSpriteSheet.tag = 0x0;
+        gPokenavState->menuOptionSpriteSheet.tag = GFXTAG_OPTIONS;
         break;
     default:
         return;
@@ -2268,21 +2268,21 @@ void LoadPokenavOptionPalettes(u8 menuType)
     {
     case POKENAV_MENU_TYPE_MAIN:
         spritePalette.data = gPokenavOptions_Pal;
-        spritePalette.tag = 0;
+        spritePalette.tag = PALTAG_OPTIONS_DEFAULT;
         LoadSpritePalette(&spritePalette);
         spritePalette.data = gPokenavOptionsAlt_Pal;
-        spritePalette.tag = 0x1;
+        spritePalette.tag = PALTAG_OPTIONS_ALT;
         break;
     case POKENAV_MENU_TYPE_CONDITION:
         spritePalette.data = gPokenavConditionMenu_Pal;
-        spritePalette.tag = 0x0;
+        spritePalette.tag = PALTAG_OPTIONS_DEFAULT;
         break;
     case POKENAV_MENU_TYPE_CONDITION_SEARCH:
         spritePalette.data = gPokenavConditionSearch_Pal;
-        spritePalette.tag = 0;
+        spritePalette.tag = PALTAG_OPTIONS_DEFAULT;
         LoadSpritePalette(&spritePalette);
         spritePalette.data = gPokenavConditionSearchAlt_Pal;
-        spritePalette.tag = 0x1;
+        spritePalette.tag = PALTAG_OPTIONS_ALT;
         break;
     default:
         return;
@@ -2307,8 +2307,8 @@ void CreateRematchBlueLightSprite(void)
         }
         else
         {
-            FreeSpriteTilesByTag(0x19);
-            FreeSpritePaletteByTag(0x11);
+            FreeSpriteTilesByTag(GFXTAG_BLUE_LIGHT);
+            FreeSpritePaletteByTag(PALTAG_BLUE_LIGHT);
         }
     }
 }
@@ -2318,8 +2318,8 @@ void DestroyRematchBlueLightSprite(void)
     if (gPokenavState->blueLightSprite)
     {
         DestroySprite(gPokenavState->blueLightSprite);
-        FreeSpriteTilesByTag(0x19);
-        FreeSpritePaletteByTag(0x11);
+        FreeSpriteTilesByTag(GFXTAG_BLUE_LIGHT);
+        FreeSpritePaletteByTag(PALTAG_BLUE_LIGHT);
         gPokenavState->blueLightSprite = NULL;
     }
 }
@@ -2385,62 +2385,62 @@ void LoadLeftHeaderGfxForIndex(u8 menuGfxId)
     case POKENAV_GFX_MAIN_MENU:
         spriteSheet.data = gPokenavState->mainMenuHeaderGfx;
         spriteSheet.size = sizeof(gPokenavState->mainMenuHeaderGfx);
-        spriteSheet.tag = 0x1;
+        spriteSheet.tag = GFXTAG_LEFT_HEADER;
         break;
     case POKENAV_GFX_CONDITION_MENU:
         spriteSheet.data = gPokenavState->conditionMenuHeaderGfx;
         spriteSheet.size = sizeof(gPokenavState->conditionMenuHeaderGfx);
-        spriteSheet.tag = 0x1;
+        spriteSheet.tag = GFXTAG_LEFT_HEADER;
         break;
     case POKENAV_GFX_TRAINER_EYES_MENU:
         spriteSheet.data = gPokenavState->trainerEyesHeaderGfx;
         spriteSheet.size = sizeof(gPokenavState->trainerEyesHeaderGfx);
-        spriteSheet.tag = 0x1;
+        spriteSheet.tag = GFXTAG_LEFT_HEADER;
         break;
     case POKENAV_GFX_RIBBONS_MENU:
         spriteSheet.data = gPokenavState->ribbonsHeaderGfx;
         spriteSheet.size = sizeof(gPokenavState->ribbonsHeaderGfx);
-        spriteSheet.tag = 0x1;
+        spriteSheet.tag = GFXTAG_LEFT_HEADER;
         break;
     case POKENAV_GFX_MAP_MENU:
         spriteSheet.data = gPokenavState->hoennMapHeaderGfx;
         spriteSheet.size = sizeof(gPokenavState->hoennMapHeaderGfx);
-        spriteSheet.tag = 0x1;
+        spriteSheet.tag = GFXTAG_LEFT_HEADER;
         break;
     case POKENAV_GFX_SEARCH_MENU:
         spriteSheet.data = gPokenavState->searchHeaderGfx;
         spriteSheet.size = sizeof(gPokenavState->searchHeaderGfx);
-        spriteSheet.tag = 0x2;
+        spriteSheet.tag = GFXTAG_SUBMENU_LEFT_HEADER;
         break;
     case POKENAV_GFX_PARTY_MENU:
         spriteSheet.data = gPokenavState->partyHeaderGfx;
         spriteSheet.size = sizeof(gPokenavState->partyHeaderGfx);
-        spriteSheet.tag = 0x2;
+        spriteSheet.tag = GFXTAG_SUBMENU_LEFT_HEADER;
         break;
     case POKENAV_GFX_BEAUTY_MENU:
         spriteSheet.data = gPokenavState->beautyHeaderGfx;
         spriteSheet.size = sizeof(gPokenavState->beautyHeaderGfx);
-        spriteSheet.tag = 0x2;
+        spriteSheet.tag = GFXTAG_SUBMENU_LEFT_HEADER;
         break;
     case POKENAV_GFX_CUTE_MENU:
         spriteSheet.data = gPokenavState->cuteHeaderGfx;
         spriteSheet.size = sizeof(gPokenavState->cuteHeaderGfx);
-        spriteSheet.tag = 0x2;
+        spriteSheet.tag = GFXTAG_SUBMENU_LEFT_HEADER;
         break;
     case POKENAV_GFX_TOUGH_MENU:
         spriteSheet.data = gPokenavState->toughHeaderGfx;
         spriteSheet.size = sizeof(gPokenavState->toughHeaderGfx);
-        spriteSheet.tag = 0x2;
+        spriteSheet.tag = GFXTAG_SUBMENU_LEFT_HEADER;
         break;
     case POKENAV_GFX_SMART_MENU:
         spriteSheet.data = gPokenavState->smartHeaderGfx;
         spriteSheet.size = sizeof(gPokenavState->smartHeaderGfx);
-        spriteSheet.tag = 0x2;
+        spriteSheet.tag = GFXTAG_SUBMENU_LEFT_HEADER;
         break;
     case POKENAV_GFX_COOL_MENU:
         spriteSheet.data = gPokenavState->coolHeaderGfx;
         spriteSheet.size = sizeof(gPokenavState->coolHeaderGfx);
-        spriteSheet.tag = 0x2;
+        spriteSheet.tag = GFXTAG_SUBMENU_LEFT_HEADER;
         break;
     default:
         return;
@@ -2563,9 +2563,9 @@ void SpriteCB_SlideLeftHeaderOut(struct Sprite *sprite)
         if (sprite->data[2] == 1)
         {
             if (sprite->data[3] < POKENAV_GFX_SUBMENUS_START)
-                FreeSpriteTilesByTag(0x1);
+                FreeSpriteTilesByTag(GFXTAG_LEFT_HEADER);
             else
-                FreeSpriteTilesByTag(0x2);
+                FreeSpriteTilesByTag(GFXTAG_SUBMENU_LEFT_HEADER);
         }
 
         DestroySprite(sprite);
@@ -2624,13 +2624,13 @@ void DestroyPokenavLeftHeaderSprites(u8 menuGfxId)
 
     if (menuGfxId < POKENAV_GFX_SUBMENUS_START)
     {
-        FreeSpriteTilesByTag(0x1);
+        FreeSpriteTilesByTag(GFXTAG_LEFT_HEADER);
         for (i = 0; i < ARRAY_COUNT(gPokenavState->leftHeaderSprites); i++)
             DestroySprite(gPokenavState->leftHeaderSprites[i]);
     }
     else
     {
-        FreeSpriteTilesByTag(0x2);
+        FreeSpriteTilesByTag(GFXTAG_SUBMENU_LEFT_HEADER);
         for (i = 0; i < ARRAY_COUNT(gPokenavState->submenuLeftHeaderSprites); i++)
             DestroySprite(gPokenavState->submenuLeftHeaderSprites[i]);
     }
@@ -2674,8 +2674,8 @@ void CreateOrUpdatePokenavPortraitSprite(u8 portraitSlot)
         spriteId = CreateSprite(&spriteTemplate, 38, 104, 0);
         if (spriteId == MAX_SPRITES)
         {
-            FreeSpriteTilesByTag(0x6);
-            FreeSpritePaletteByTag(0x6);
+            FreeSpriteTilesByTag(GFXTAG_CONDITION_MON);
+            FreeSpritePaletteByTag(PALTAG_CONDITION_MON);
             gPokenavState->portraitSprite = NULL;
         }
         else
@@ -2697,8 +2697,8 @@ void DestroyPokenavPortraitSprite(void)
     if (gPokenavState->portraitSprite)
     {
         DestroySprite(gPokenavState->portraitSprite);
-        FreeSpriteTilesByTag(0x6);
-        FreeSpritePaletteByTag(0x6);
+        FreeSpriteTilesByTag(GFXTAG_CONDITION_MON);
+        FreeSpritePaletteByTag(PALTAG_CONDITION_MON);
         gPokenavState->portraitSprite = NULL;
     }
 }
@@ -2715,8 +2715,8 @@ void DestroyTrainerEyesPortrait(void)
     if (gPokenavState->trainerEyesPortraitSprite)
     {
         DestroySprite(gPokenavState->trainerEyesPortraitSprite);
-        FreeSpriteTilesByTag(0x6);
-        FreeSpritePaletteByTag(0x6);
+        FreeSpriteTilesByTag(GFXTAG_CONDITION_MON);
+        FreeSpritePaletteByTag(PALTAG_CONDITION_MON);
         gPokenavState->trainerEyesPortraitSprite = NULL;
         gPokenavState->portraitSprite = NULL;
     }
@@ -2784,8 +2784,8 @@ void DestroyListArrows(void)
     if (gPokenavState->rightArrow)
     {
         DestroySprite(gPokenavState->rightArrow);
-        FreeSpriteTilesByTag(0x9);
-        FreeSpritePaletteByTag(0x9);
+        FreeSpriteTilesByTag(GFXTAG_RIGHT_ARROW);
+        FreeSpritePaletteByTag(PALTAG_LIST_ARROW);
         gPokenavState->rightArrow = NULL;
     }
 
@@ -2798,7 +2798,7 @@ void DestroyListArrows(void)
         }
     }
 
-    FreeSpriteTilesByTag(0xA);
+    FreeSpriteTilesByTag(GFXTAG_LIST_ARROW);
 }
 
 void SpriteCB_RightArrow(struct Sprite *sprite)
@@ -2876,9 +2876,9 @@ void SpriteCB_PartyPokeball(struct Sprite *sprite)
 void HighlightCurrentPartyIndexPokeball(struct Sprite *sprite)
 {
     if (gPokenavState->currIndex == gPokenavState->conditionListCount - 1)
-        sprite->oam.paletteNum = IndexOfSpritePaletteTag(0x4);
+        sprite->oam.paletteNum = IndexOfSpritePaletteTag(PALTAG_CONDITION_BALL);
     else
-        sprite->oam.paletteNum = IndexOfSpritePaletteTag(0x5);
+        sprite->oam.paletteNum = IndexOfSpritePaletteTag(PALTAG_CONDITION_CANCEL);
 }
 
 void CreateConditionPartyPokeballIndicators(void)
@@ -2909,7 +2909,7 @@ void CreateConditionPartyPokeballIndicators(void)
         }
     }
 
-    spriteTemplate.tileTag = 0x4;
+    spriteTemplate.tileTag = GFXTAG_CONDITION_BALL_PLACEHOLDER;
     spriteTemplate.callback = SpriteCallbackDummy;
     for (; i < PARTY_SIZE; i++)
     {
@@ -2925,7 +2925,7 @@ void CreateConditionPartyPokeballIndicators(void)
         }
     }
 
-    spriteTemplate.tileTag = 0x5;
+    spriteTemplate.tileTag = GFXTAG_CONDITION_CANCEL;
     spriteTemplate.callback = HighlightCurrentPartyIndexPokeball;
     spriteId = CreateSprite(&spriteTemplate, 222, i * 20 + 8, 0);
     if (spriteId != MAX_SPRITES)
@@ -2958,11 +2958,11 @@ void CreateConditionMonMarkingsSprite(void)
 {
     struct Sprite *sprite;
 
-    gPokenavState->marksMenu.baseTileTag = 0x1C;
-    gPokenavState->marksMenu.basePaletteTag = 0x13;
+    gPokenavState->marksMenu.baseTileTag = GFXTAG_CONDITION_MARKINGS_MENU;
+    gPokenavState->marksMenu.basePaletteTag = PALTAG_CONDITION_MARKINGS_MENU;
     InitMonMarkingsMenu(&gPokenavState->marksMenu);
     BufferMonMarkingsMenuTiles();
-    sprite = CreateMonMarkingAllCombosSprite(27, 21, gMonMarkings_Pal);
+    sprite = CreateMonMarkingAllCombosSprite(GFXTAG_CONDITION_MON_MARKINGS, PALTAG_CONDITION_MON_MARKINGS, gMonMarkings_Pal);
     sprite->oam.priority = 3;
     sprite->x = 192;
     sprite->y = 32;
@@ -2973,8 +2973,8 @@ void CreateConditionMonMarkingsSprite(void)
 void DestroyConditionMonMarkingsSprite(void)
 {
     DestroySprite(gPokenavState->monMarksSprite);
-    FreeSpriteTilesByTag(0x1B);
-    FreeSpritePaletteByTag(0x15);
+    FreeSpriteTilesByTag(GFXTAG_CONDITION_MON_MARKINGS);
+    FreeSpritePaletteByTag(PALTAG_CONDITION_MON_MARKINGS);
 }
 
 void MonMarkingsCallback(struct Sprite *sprite)
@@ -3130,12 +3130,12 @@ bool8 LoadRibbonIconSpriteSheetStep(void)
 
     spriteSheet.data = &gPokenavState->ribbonIconBigGfx[gPokenavState->ribbonIconLoadIndex][0];
     spriteSheet.size = sizeof(gPokenavState->ribbonIconBigGfx[0]);
-    spriteSheet.tag = gPokenavState->ribbonIconLoadIndex + 11;
+    spriteSheet.tag = gPokenavState->ribbonIconLoadIndex + GFXTAG_RIBBON_ICONS_BIG;
     LoadSpriteSheet(&spriteSheet);
     if (gPokenavState->ribbonIconLoadIndex < 5)
     {
         spritePalette.data = gRibbonIconPalettes[gPokenavState->ribbonIconLoadIndex];
-        spritePalette.tag = gPokenavState->ribbonIconLoadIndex + 10;
+        spritePalette.tag = gPokenavState->ribbonIconLoadIndex + PALTAG_RIBBON_ICONS_1;
         LoadSpritePalette(&spritePalette);
     }
 
@@ -3159,8 +3159,8 @@ struct Sprite *CreateBigRibbonSprite(u16 col, u16 row)
 
     ribbonId = gPokenavState->ribbonIds[ribbonIndex];
     spriteTemplate = gSpriteTemplate_RibbonIconBig;
-    spriteTemplate.tileTag = gRibbonGfxData[ribbonId][0] + 11;
-    spriteTemplate.paletteTag = gRibbonGfxData[ribbonId][1] + 10;
+    spriteTemplate.tileTag = gRibbonGfxData[ribbonId][RIBBON_TILE_NUM_OFFSET] + GFXTAG_RIBBON_ICONS_BIG;
+    spriteTemplate.paletteTag = gRibbonGfxData[ribbonId][RIBBON_PAL_NUM_OFFSET] + PALTAG_RIBBON_ICONS_1;
     spriteId = CreateSprite(&spriteTemplate, col * 16 + 96, row * 16 + 40, 2);
     if (spriteId != MAX_SPRITES)
         return &gSprites[spriteId];
@@ -3240,10 +3240,10 @@ void FreeRibbonsSummarySprites(void)
     }
 
     for (i = 0; i < ARRAY_COUNT(gPokenavState->ribbonIconBigGfx); i++)
-        FreeSpriteTilesByTag(i + 0xB);
+        FreeSpriteTilesByTag(i + GFXTAG_RIBBON_ICONS_BIG);
 
     for (i = 0; i < 5; i++)
-        FreeSpritePaletteByTag(i + 0xA);
+        FreeSpritePaletteByTag(i + PALTAG_RIBBON_ICONS_1);
 
     DestroyPokenavPortraitSprite();
 }
@@ -3265,8 +3265,8 @@ void LoadConditionSparkles(void)
 void FreeConditionSparkles(void)
 {
     DestroyConditionSparkleSprites();
-    FreeSpriteTilesByTag(0x17);
-    FreeSpritePaletteByTag(0xF);
+    FreeSpriteTilesByTag(GFXTAG_CONDITION_SPARKLE);
+    FreeSpritePaletteByTag(PALTAG_CONDITION_SPARKLE);
 }
 
 void CreateConditionSparkleSprites(void)
@@ -3446,7 +3446,7 @@ bool8 InitPokenavMainMenuResources(void)
         struct SpriteSheet spriteSheet = {
             .data = gPokenavState->spriteGfxScratchBuffer,
             .size = sizeof(gPokenavState->spriteGfxScratchBuffer),
-            .tag = 0x18,
+            .tag = GFXTAG_SPINNING_POKENAV,
         };
         LoadSpriteSheet(&spriteSheet);
         break;
@@ -3454,7 +3454,7 @@ bool8 InitPokenavMainMenuResources(void)
     case 2:
         spritePalette = gSpinningPokenavSpritePalette;
         LoadSpritePalette(&spritePalette);
-        paletteIndex = IndexOfSpritePaletteTag(0x10);
+        paletteIndex = IndexOfSpritePaletteTag(PALTAG_SPINNING_POKENAV);
         gPokenavState->palettes = -3 & ~(1 << (paletteIndex + 0x10));
         break;
     case 3:
@@ -3548,7 +3548,7 @@ void CreateTrainerEyesNameSprites(u8 *text)
     struct SpriteSheet spriteSheet = {
         .data = gPokenavState->spriteGfxBuffers[0],
         .size = 0x500,
-        .tag = 0x1A,
+        .tag = GFXTAG_TRAINER_EYES_NAME,
     };
 
     BuildTrainerEyesNameSpriteGfx(gPokenavState->spriteGfxBuffers[0], text);
@@ -3583,8 +3583,8 @@ void DestroyTrainerEyesNameSprites(void)
             DestroySprite(gPokenavState->trainerEyesNameSprites[i]);
     }
 
-    FreeSpriteTilesByTag(0x1A);
-    FreeSpritePaletteByTag(0x12);
+    FreeSpriteTilesByTag(GFXTAG_TRAINER_EYES_NAME);
+    FreeSpritePaletteByTag(PALTAG_TRAINER_EYES_NAME);
 }
 
 void UpdateTrainerEyesNameSprites(u8 *text)
@@ -3592,7 +3592,7 @@ void UpdateTrainerEyesNameSprites(u8 *text)
     u16 tile;
 
     BuildTrainerEyesNameSpriteGfx(gPokenavState->spriteGfxBuffers[0], text);
-    tile = GetSpriteTileStartByTag(0x1A);
+    tile = GetSpriteTileStartByTag(GFXTAG_TRAINER_EYES_NAME);
     if (tile != 0xFFFF)
     DmaCopy32Defvars(3, gPokenavState->spriteGfxBuffers[0], OBJ_VRAM0 + TILE_OFFSET_4BPP(tile), 0x500);
 }

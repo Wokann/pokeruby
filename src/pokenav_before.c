@@ -457,8 +457,8 @@ const union AffineAnimCmd *const gAffineAnims_MenuOptionZoom[] =
 
 const struct SpriteTemplate gMenuOptionSpriteTemplate =
 {
-    .tileTag = 0,
-    .paletteTag = 0,
+    .tileTag = GFXTAG_OPTIONS,
+    .paletteTag = PALTAG_OPTIONS_DEFAULT,
     .oam = &sOamData_MenuOption,
     .anims = sAnims_MenuOption,
     .images = NULL,
@@ -466,9 +466,9 @@ const struct SpriteTemplate gMenuOptionSpriteTemplate =
     .callback = SpriteCallbackDummy,
 };
 
-const struct SpriteSheet gSpriteSheet_PokenavBlueLight = {sRematchBlueLightTiles, sizeof(sRematchBlueLightTiles), 25};
+const struct SpriteSheet gSpriteSheet_PokenavBlueLight = {sRematchBlueLightTiles, sizeof(sRematchBlueLightTiles), GFXTAG_BLUE_LIGHT};
 
-const struct SpritePalette gSpritePalette_PokenavBlueLight = {sRematchBlueLightPal, 17};
+const struct SpritePalette gSpritePalette_PokenavBlueLight = {sRematchBlueLightPal, PALTAG_BLUE_LIGHT};
 
 static const struct OamData sBlueLightOamData =
 {
@@ -489,8 +489,8 @@ static const struct OamData sBlueLightOamData =
 
 const struct SpriteTemplate gRematchBlueLightSpriteTemplate =
 {
-    .tileTag = 25,
-    .paletteTag = 17,
+    .tileTag = GFXTAG_BLUE_LIGHT,
+    .paletteTag = PALTAG_BLUE_LIGHT,
     .oam = &sBlueLightOamData,
     .anims = gDummySpriteAnimTable,
     .images = NULL,
@@ -500,8 +500,8 @@ const struct SpriteTemplate gRematchBlueLightSpriteTemplate =
 
 const struct SpritePalette gLeftHeaderSpritePalettes[] =
 {
-    {gPokenavLeftHeader_Pal, 2},
-    {gPokenavLeftHeaderAlt_Pal, 3},
+    {gPokenavLeftHeader_Pal, PALTAG_LEFT_HEADER},
+    {gPokenavLeftHeaderAlt_Pal, PALTAG_LEFT_HEADER_ALT},
     {NULL, 0},
 };
 
@@ -549,8 +549,8 @@ static const union AnimCmd *const sAnims_LeftHeader[] =
 
 const struct SpriteTemplate gLeftHeaderSpriteTemplate =
 {
-    .tileTag = 1,
-    .paletteTag = 2,
+    .tileTag = GFXTAG_LEFT_HEADER,
+    .paletteTag = PALTAG_LEFT_HEADER,
     .oam = &sOamData_LeftHeader,
     .anims = sAnims_LeftHeader,
     .images = NULL,
@@ -560,8 +560,8 @@ const struct SpriteTemplate gLeftHeaderSpriteTemplate =
 
 const struct SpriteTemplate gTrainerEyesLeftHeaderSpriteTemplate =
 {
-    .tileTag = 1,
-    .paletteTag = 3,
+    .tileTag = GFXTAG_LEFT_HEADER,
+    .paletteTag = PALTAG_LEFT_HEADER_ALT,
     .oam = &sOamData_LeftHeader,
     .anims = sAnims_LeftHeader,
     .images = NULL,
@@ -606,8 +606,8 @@ static const union AnimCmd *const sAnims_SubmenuLeftHeader[] =
 
 const struct SpriteTemplate gSubmenuLeftHeaderSpriteTemplate =
 {
-    .tileTag = 2,
-    .paletteTag = 2,
+    .tileTag = GFXTAG_SUBMENU_LEFT_HEADER,
+    .paletteTag = PALTAG_LEFT_HEADER,
     .oam = &sOamData_SubmenuLeftHeader,
     .anims = sAnims_SubmenuLeftHeader,
     .images = NULL,
@@ -617,8 +617,8 @@ const struct SpriteTemplate gSubmenuLeftHeaderSpriteTemplate =
 
 const struct SpriteTemplate gSubmenuLeftHeaderAltPaletteSpriteTemplate =
 {
-    .tileTag = 2,
-    .paletteTag = 3,
+    .tileTag = GFXTAG_SUBMENU_LEFT_HEADER,
+    .paletteTag = PALTAG_LEFT_HEADER_ALT,
     .oam = &sOamData_SubmenuLeftHeader,
     .anims = sAnims_SubmenuLeftHeader,
     .images = NULL,
@@ -643,12 +643,12 @@ static const struct OamData sOam_ConditionMonPic =
     .affineParam = 0,
 };
 
-const struct SpriteSheet gSpriteSheet_ConditionMonPic = {NULL, MON_PIC_SIZE, 6};
+const struct SpriteSheet gSpriteSheet_ConditionMonPic = {NULL, MON_PIC_SIZE, GFXTAG_CONDITION_MON};
 
 const struct SpriteTemplate gSpriteTemplate_ConditionMonPic =
 {
-    .tileTag = 6,
-    .paletteTag = 6,
+    .tileTag = GFXTAG_CONDITION_MON,
+    .paletteTag = PALTAG_CONDITION_MON,
     .oam = &sOam_ConditionMonPic,
     .anims = gDummySpriteAnimTable,
     .images = NULL,
@@ -656,16 +656,16 @@ const struct SpriteTemplate gSpriteTemplate_ConditionMonPic =
     .callback = MonPicGfxSpriteCallback,
 };
 
-const struct SpritePalette gSpritePalette_ConditionMonPic = {NULL, 6};
+const struct SpritePalette gSpritePalette_ConditionMonPic = {NULL, PALTAG_CONDITION_MON};
 
 const struct SpriteSheet gListArrowSpriteSheets[] =
 {
-    {gPokenavRightArrow_Gfx, 0x40, 9},
-    {sListArrow_Gfx, sizeof(sListArrow_Gfx), 10},
+    {gPokenavRightArrow_Gfx, 0x40, GFXTAG_RIGHT_ARROW},
+    {sListArrow_Gfx, sizeof(sListArrow_Gfx), GFXTAG_LIST_ARROW},
     {},
 };
 
-const struct SpritePalette gListArrowSpritePalette = {gPokenavListArrows_Pal, 9};
+const struct SpritePalette gListArrowSpritePalette = {gPokenavListArrows_Pal, PALTAG_LIST_ARROW};
 
 static const struct OamData sOamData_RightArrow =
 {
@@ -686,8 +686,8 @@ static const struct OamData sOamData_RightArrow =
 
 const struct SpriteTemplate gSpriteTemplate_RightArrow =
 {
-    .tileTag = 9,
-    .paletteTag = 9,
+    .tileTag = GFXTAG_RIGHT_ARROW,
+    .paletteTag = PALTAG_LIST_ARROW,
     .oam = &sOamData_RightArrow,
     .anims = gDummySpriteAnimTable,
     .images = NULL,
@@ -732,8 +732,8 @@ static const struct OamData sOamData_UpDownArrow =
 
 const struct SpriteTemplate gSpriteTemplate_UpDownArrow =
 {
-    .tileTag = 10,
-    .paletteTag = 9,
+    .tileTag = GFXTAG_LIST_ARROW,
+    .paletteTag = PALTAG_LIST_ARROW,
     .oam = &sOamData_UpDownArrow,
     .anims = sAnims_UpDownArrow,
     .images = NULL,
@@ -778,23 +778,23 @@ static const union AnimCmd *const sAnims_ConditionSelectionIcon[] =
 
 const struct SpriteSheet gSpriteSheets_ConditionSelectionIcon[] =
 {
-    {sConditionPokeball_Gfx, sizeof(sConditionPokeball_Gfx), 3},
-    {sConditionPokeballPlaceholder_Gfx, sizeof(sConditionPokeballPlaceholder_Gfx), 4},
-    {gPokenavConditionCancel_Gfx, 0x100, 5},
+    {sConditionPokeball_Gfx, sizeof(sConditionPokeball_Gfx), GFXTAG_CONDITION_BALL},
+    {sConditionPokeballPlaceholder_Gfx, sizeof(sConditionPokeballPlaceholder_Gfx), GFXTAG_CONDITION_BALL_PLACEHOLDER},
+    {gPokenavConditionCancel_Gfx, 0x100, GFXTAG_CONDITION_CANCEL},
     {},
 };
 
 const struct SpritePalette gSpritePalettes_ConditionSelectionIcon[] =
 {
-    {gPokenavConditionPokeball_Pal, 4},
-    {gPokenavConditionCancelUnselected_Pal, 5},
+    {gPokenavConditionPokeball_Pal, PALTAG_CONDITION_BALL},
+    {gPokenavConditionCancelUnselected_Pal, PALTAG_CONDITION_CANCEL},
     {NULL, 0},
 };
 
 const struct SpriteTemplate gSpriteTemplate_ConditionSelectionIcon =
 {
-    .tileTag = 3,
-    .paletteTag = 4,
+    .tileTag = GFXTAG_CONDITION_BALL,
+    .paletteTag = PALTAG_CONDITION_BALL,
     .oam = &sOam_ConditionSelectionIcon,
     .anims = sAnims_ConditionSelectionIcon,
     .images = NULL,
@@ -819,40 +819,42 @@ enum {
     RIBBONGFX_GIFT_3,
 };
 
+#define TO_PAL_OFFSET(palNum) ((palNum) - PALTAG_RIBBON_ICONS_1)
+
 const u16 gRibbonGfxData[][2] =
 {
-    [CHAMPION_RIBBON] = {RIBBONGFX_CHAMPION, 0},
-    [COOL_RIBBON_NORMAL] = {RIBBONGFX_CONTEST_NORMAL, 0},
-    [COOL_RIBBON_SUPER] = {RIBBONGFX_CONTEST_SUPER, 0},
-    [COOL_RIBBON_HYPER] = {RIBBONGFX_CONTEST_HYPER, 0},
-    [COOL_RIBBON_MASTER] = {RIBBONGFX_CONTEST_MASTER, 0},
-    [BEAUTY_RIBBON_NORMAL] = {RIBBONGFX_CONTEST_NORMAL, 1},
-    [BEAUTY_RIBBON_SUPER] = {RIBBONGFX_CONTEST_SUPER, 1},
-    [BEAUTY_RIBBON_HYPER] = {RIBBONGFX_CONTEST_HYPER, 1},
-    [BEAUTY_RIBBON_MASTER] = {RIBBONGFX_CONTEST_MASTER, 1},
-    [CUTE_RIBBON_NORMAL] = {RIBBONGFX_CONTEST_NORMAL, 2},
-    [CUTE_RIBBON_SUPER] = {RIBBONGFX_CONTEST_SUPER, 2},
-    [CUTE_RIBBON_HYPER] = {RIBBONGFX_CONTEST_HYPER, 2},
-    [CUTE_RIBBON_MASTER] = {RIBBONGFX_CONTEST_MASTER, 2},
-    [SMART_RIBBON_NORMAL] = {RIBBONGFX_CONTEST_NORMAL, 3},
-    [SMART_RIBBON_SUPER] = {RIBBONGFX_CONTEST_SUPER, 3},
-    [SMART_RIBBON_HYPER] = {RIBBONGFX_CONTEST_HYPER, 3},
-    [SMART_RIBBON_MASTER] = {RIBBONGFX_CONTEST_MASTER, 3},
-    [TOUGH_RIBBON_NORMAL] = {RIBBONGFX_CONTEST_NORMAL, 4},
-    [TOUGH_RIBBON_SUPER] = {RIBBONGFX_CONTEST_SUPER, 4},
-    [TOUGH_RIBBON_HYPER] = {RIBBONGFX_CONTEST_HYPER, 4},
-    [TOUGH_RIBBON_MASTER] = {RIBBONGFX_CONTEST_MASTER, 4},
-    [WINNING_RIBBON] = {RIBBONGFX_WINNING, 0},
-    [VICTORY_RIBBON] = {RIBBONGFX_VICTORY, 0},
-    [ARTIST_RIBBON] = {RIBBONGFX_ARTIST, 1},
-    [EFFORT_RIBBON] = {RIBBONGFX_EFFORT, 2},
-    [MARINE_RIBBON] = {RIBBONGFX_GIFT_1, 1},
-    [LAND_RIBBON] = {RIBBONGFX_GIFT_1, 3},
-    [SKY_RIBBON] = {RIBBONGFX_GIFT_1, 4},
-    [COUNTRY_RIBBON] = {RIBBONGFX_GIFT_2, 3},
-    [NATIONAL_RIBBON] = {RIBBONGFX_GIFT_2, 4},
-    [EARTH_RIBBON] = {RIBBONGFX_GIFT_3, 0},
-    [WORLD_RIBBON] = {RIBBONGFX_GIFT_3, 1},
+    [CHAMPION_RIBBON] = {RIBBONGFX_CHAMPION, TO_PAL_OFFSET(PALTAG_RIBBON_ICONS_1)},
+    [COOL_RIBBON_NORMAL] = {RIBBONGFX_CONTEST_NORMAL, TO_PAL_OFFSET(PALTAG_RIBBON_ICONS_1)},
+    [COOL_RIBBON_SUPER] = {RIBBONGFX_CONTEST_SUPER, TO_PAL_OFFSET(PALTAG_RIBBON_ICONS_1)},
+    [COOL_RIBBON_HYPER] = {RIBBONGFX_CONTEST_HYPER, TO_PAL_OFFSET(PALTAG_RIBBON_ICONS_1)},
+    [COOL_RIBBON_MASTER] = {RIBBONGFX_CONTEST_MASTER, TO_PAL_OFFSET(PALTAG_RIBBON_ICONS_1)},
+    [BEAUTY_RIBBON_NORMAL] = {RIBBONGFX_CONTEST_NORMAL, TO_PAL_OFFSET(PALTAG_RIBBON_ICONS_2)},
+    [BEAUTY_RIBBON_SUPER] = {RIBBONGFX_CONTEST_SUPER, TO_PAL_OFFSET(PALTAG_RIBBON_ICONS_2)},
+    [BEAUTY_RIBBON_HYPER] = {RIBBONGFX_CONTEST_HYPER, TO_PAL_OFFSET(PALTAG_RIBBON_ICONS_2)},
+    [BEAUTY_RIBBON_MASTER] = {RIBBONGFX_CONTEST_MASTER, TO_PAL_OFFSET(PALTAG_RIBBON_ICONS_2)},
+    [CUTE_RIBBON_NORMAL] = {RIBBONGFX_CONTEST_NORMAL, TO_PAL_OFFSET(PALTAG_RIBBON_ICONS_3)},
+    [CUTE_RIBBON_SUPER] = {RIBBONGFX_CONTEST_SUPER, TO_PAL_OFFSET(PALTAG_RIBBON_ICONS_3)},
+    [CUTE_RIBBON_HYPER] = {RIBBONGFX_CONTEST_HYPER, TO_PAL_OFFSET(PALTAG_RIBBON_ICONS_3)},
+    [CUTE_RIBBON_MASTER] = {RIBBONGFX_CONTEST_MASTER, TO_PAL_OFFSET(PALTAG_RIBBON_ICONS_3)},
+    [SMART_RIBBON_NORMAL] = {RIBBONGFX_CONTEST_NORMAL, TO_PAL_OFFSET(PALTAG_RIBBON_ICONS_4)},
+    [SMART_RIBBON_SUPER] = {RIBBONGFX_CONTEST_SUPER, TO_PAL_OFFSET(PALTAG_RIBBON_ICONS_4)},
+    [SMART_RIBBON_HYPER] = {RIBBONGFX_CONTEST_HYPER, TO_PAL_OFFSET(PALTAG_RIBBON_ICONS_4)},
+    [SMART_RIBBON_MASTER] = {RIBBONGFX_CONTEST_MASTER, TO_PAL_OFFSET(PALTAG_RIBBON_ICONS_4)},
+    [TOUGH_RIBBON_NORMAL] = {RIBBONGFX_CONTEST_NORMAL, TO_PAL_OFFSET(PALTAG_RIBBON_ICONS_5)},
+    [TOUGH_RIBBON_SUPER] = {RIBBONGFX_CONTEST_SUPER, TO_PAL_OFFSET(PALTAG_RIBBON_ICONS_5)},
+    [TOUGH_RIBBON_HYPER] = {RIBBONGFX_CONTEST_HYPER, TO_PAL_OFFSET(PALTAG_RIBBON_ICONS_5)},
+    [TOUGH_RIBBON_MASTER] = {RIBBONGFX_CONTEST_MASTER, TO_PAL_OFFSET(PALTAG_RIBBON_ICONS_5)},
+    [WINNING_RIBBON] = {RIBBONGFX_WINNING, TO_PAL_OFFSET(PALTAG_RIBBON_ICONS_1)},
+    [VICTORY_RIBBON] = {RIBBONGFX_VICTORY, TO_PAL_OFFSET(PALTAG_RIBBON_ICONS_1)},
+    [ARTIST_RIBBON] = {RIBBONGFX_ARTIST, TO_PAL_OFFSET(PALTAG_RIBBON_ICONS_2)},
+    [EFFORT_RIBBON] = {RIBBONGFX_EFFORT, TO_PAL_OFFSET(PALTAG_RIBBON_ICONS_3)},
+    [MARINE_RIBBON] = {RIBBONGFX_GIFT_1, TO_PAL_OFFSET(PALTAG_RIBBON_ICONS_2)},
+    [LAND_RIBBON] = {RIBBONGFX_GIFT_1, TO_PAL_OFFSET(PALTAG_RIBBON_ICONS_4)},
+    [SKY_RIBBON] = {RIBBONGFX_GIFT_1, TO_PAL_OFFSET(PALTAG_RIBBON_ICONS_5)},
+    [COUNTRY_RIBBON] = {RIBBONGFX_GIFT_2, TO_PAL_OFFSET(PALTAG_RIBBON_ICONS_4)},
+    [NATIONAL_RIBBON] = {RIBBONGFX_GIFT_2, TO_PAL_OFFSET(PALTAG_RIBBON_ICONS_5)},
+    [EARTH_RIBBON] = {RIBBONGFX_GIFT_3, TO_PAL_OFFSET(PALTAG_RIBBON_ICONS_1)},
+    [WORLD_RIBBON] = {RIBBONGFX_GIFT_3, TO_PAL_OFFSET(PALTAG_RIBBON_ICONS_2)},
 };
 
 static const struct OamData sOamData_RibbonIconBig =
@@ -901,8 +903,8 @@ static const union AffineAnimCmd *const sAffineAnims_RibbonIconBig[] =
 
 const struct SpriteTemplate gSpriteTemplate_RibbonIconBig =
 {
-    .tileTag = 11,
-    .paletteTag = 10,
+    .tileTag = GFXTAG_RIBBON_ICONS_BIG,
+    .paletteTag = PALTAG_RIBBON_ICONS_1,
     .oam = &sOamData_RibbonIconBig,
     .anims = gDummySpriteAnimTable,
     .images = NULL,
@@ -910,8 +912,8 @@ const struct SpriteTemplate gSpriteTemplate_RibbonIconBig =
     .callback = SpriteCallbackDummy,
 };
 
-const struct SpriteSheet gSpriteSheet_ConditionSparkle = {sPokenavSparkle_Gfx, sizeof(sPokenavSparkle_Gfx), 0x0017};
-const struct SpritePalette gSpritePalette_ConditionSparkle = {sPokenavSparkle_Pal, 0x000f};
+const struct SpriteSheet gSpriteSheet_ConditionSparkle = {sPokenavSparkle_Gfx, sizeof(sPokenavSparkle_Gfx), GFXTAG_CONDITION_SPARKLE};
+const struct SpritePalette gSpritePalette_ConditionSparkle = {sPokenavSparkle_Pal, PALTAG_CONDITION_SPARKLE};
 
 const s16 gConditionSparkleCoords[MAX_CONDITION_SPARKLES][2] =
 {
@@ -970,8 +972,8 @@ static const union AnimCmd *const sAnims_ConditionSparkle[] =
 
 const struct SpriteTemplate gSpriteTemplate_ConditionSparkle =
 {
-    .tileTag = 23,
-    .paletteTag = 15,
+    .tileTag = GFXTAG_CONDITION_SPARKLE,
+    .paletteTag = PALTAG_CONDITION_SPARKLE,
     .oam = &sOam_ConditionSparkle,
     .anims = sAnims_ConditionSparkle,
     .images = NULL,
@@ -979,7 +981,7 @@ const struct SpriteTemplate gSpriteTemplate_ConditionSparkle =
     .callback = SpriteCB_ConditionSparkle,
 };
 
-const struct SpritePalette gSpinningPokenavSpritePalette = {sSpinningPokenav_Pal, 16};
+const struct SpritePalette gSpinningPokenavSpritePalette = {sSpinningPokenav_Pal, PALTAG_SPINNING_POKENAV};
 
 static const union AnimCmd sSpinningPokenavAnims[] =
 {
@@ -1018,8 +1020,8 @@ static const struct OamData sSpinningPokenavSpriteOam =
 
 const struct SpriteTemplate gSpinningPokenavSpriteTemplate =
 {
-    .tileTag = 24,
-    .paletteTag = 16,
+    .tileTag = GFXTAG_SPINNING_POKENAV,
+    .paletteTag = PALTAG_SPINNING_POKENAV,
     .oam = &sSpinningPokenavSpriteOam,
     .anims = sSpinningPokenavAnimTable,
     .images = NULL,
@@ -1027,7 +1029,7 @@ const struct SpriteTemplate gSpinningPokenavSpriteTemplate =
     .callback = SpriteCB_SpinningPokenav,
 };
 
-const struct SpritePalette gSpritePalette_TrainerEyesName = {sTrainerEyesName_Pal, 18};
+const struct SpritePalette gSpritePalette_TrainerEyesName = {sTrainerEyesName_Pal, PALTAG_TRAINER_EYES_NAME};
 
 static const struct OamData sOamData_TrainerEyesName =
 {
@@ -1048,8 +1050,8 @@ static const struct OamData sOamData_TrainerEyesName =
 
 const struct SpriteTemplate gSpriteTemplate_TrainerEyesName =
 {
-    .tileTag = 26,
-    .paletteTag = 18,
+    .tileTag = GFXTAG_TRAINER_EYES_NAME,
+    .paletteTag = PALTAG_TRAINER_EYES_NAME,
     .oam = &sOamData_TrainerEyesName,
     .anims = gDummySpriteAnimTable,
     .images = NULL,
