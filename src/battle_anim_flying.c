@@ -16,14 +16,14 @@ static void AnimAirWaveCrescent(struct Sprite *sprite);
 static void AnimFlyBallUp(struct Sprite *sprite);
 static void AnimFlyBallUp_Step(struct Sprite *sprite);
 static void AnimFlyBallAttack(struct Sprite *sprite);
-static void AnimFallingFeather(struct Sprite *sprite);
 static void AnimFlyBallAttack_Step(struct Sprite *sprite);
+static void AnimFallingFeather(struct Sprite *sprite);
 static void AnimFallingFeather_Step(struct Sprite *sprite);
-static void AnimUnusedBubbleThrow(struct Sprite *sprite);
 static void AnimUnusedFallingFeatherBurst(struct Sprite *sprite);
 static void AnimUnusedFallingFeatherBurst_Step(struct Sprite *sprite);
-static void AnimWhirlwindLine(struct Sprite *sprite);
 static void AnimWhirlwindLine_Step(struct Sprite *sprite);
+static void AnimUnusedBubbleThrow(struct Sprite *sprite);
+static void AnimWhirlwindLine(struct Sprite *sprite);
 static void AnimBounceBallShrink(struct Sprite *sprite);
 static void AnimBounceBallLand(struct Sprite *sprite);
 static void AnimDiveBall(struct Sprite *sprite);
@@ -36,7 +36,6 @@ static void AnimUnusedFlashingLight(struct Sprite *sprite);
 static void AnimUnusedFlashingLight_Step(struct Sprite *sprite);
 static void AnimSkyAttackBird(struct Sprite *sprite);
 static void AnimSkyAttackBird_Step(struct Sprite *sprite);
-
 static void AnimTask_AnimateGustTornadoPalette_Step(u8 taskId);
 
 const struct SpriteTemplate gEllipticalGustSpriteTemplate =
