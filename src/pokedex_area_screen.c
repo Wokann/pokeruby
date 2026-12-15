@@ -31,6 +31,7 @@
 #define AREA_SCREEN_WIDTH 32
 #define AREA_SCREEN_HEIGHT 20
 
+#define GLOW_PALETTE 0
 #define GLOW_FULL      0xFFFF
 #define GLOW_EDGE_R    (1 << 0)
 #define GLOW_EDGE_L    (1 << 1)
@@ -108,6 +109,12 @@ static void PokedexAreaScreen_WaitFade(void);
 static void PokedexAreaScreen_WaitButton(void);
 static void PokedexAreaScreen_GoBack(void);
 static void PokedexAreaScreen_GoNext(void);
+static void Task_ShowPokedexAreaScreen(u8 taskId);
+static void Task_HandlePokedexAreaScreenInput(u8 taskId);
+static void CreateAreaMarkerSprites(void);
+static void DestroyAreaScreenSprites(void);
+static void LoadAreaUnknownGraphics(void);
+static void CreateAreaUnknownSprites(void);
 
 // .rodata
 
@@ -235,7 +242,7 @@ static bool8 DrawAreaGlow(void)
             DmaCopy16(3, sPokedexAreaScreen->areaGlowTilemap, BG_SCREEN_ADDR(30), sizeof(sPokedexAreaScreen->areaGlowTilemap));
             break;
         case 4:
-            LoadPalette(sAreaGlow_Pal, BG_PLTT_ID(0), sizeof(sAreaGlow_Pal));
+            LoadPalette(sAreaGlow_Pal, BG_PLTT_ID(GLOW_PALETTE), sizeof(sAreaGlow_Pal));
             break;
         case 5:
             REG_BG0CNT = BGCNT_PRIORITY(1) | BGCNT_CHARBASE(3) | BGCNT_16COLOR | BGCNT_SCREENBASE(30) | BGCNT_TXT256x256;
@@ -1216,13 +1223,6 @@ static void PokedexAreaScreen_GoNext(void)
             break;
     }
 }
-
-static void Task_ShowPokedexAreaScreen(u8 taskId);
-static void Task_HandlePokedexAreaScreenInput(u8 taskId);
-static void CreateAreaMarkerSprites(void);
-static void DestroyAreaScreenSprites(void);
-static void LoadAreaUnknownGraphics(void);
-static void CreateAreaUnknownSprites(void);
 
 #define tState data[0]
 
