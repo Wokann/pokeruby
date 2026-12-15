@@ -332,19 +332,12 @@ compare_sapphire_de_debug: ; @$(MAKE) GAME_VERSION=SAPPHIRE GAME_LANGUAGE=GERMAN
 compare_sapphire_de_rev1:  ; @$(MAKE) GAME_VERSION=SAPPHIRE GAME_LANGUAGE=GERMAN GAME_REVISION=1 COMPARE=1
 
 
-include audio_rules.mk
-
-#### Graphics Rules ####
-
 GFX_OPTS :=
 
-include castform.mk
-include tilesets.mk
-include fonts.mk
-include misc.mk
-include spritesheet_rules.mk
+include graphics_file_rules.mk
 include map_data_rules.mk
 include json_data_rules.mk
+include audio_rules.mk
 
 generated: $(AUTO_GEN_TARGETS)
 
