@@ -227,4 +227,9 @@ void GetNumMovesSelectedMonHas(void);
 void BufferMoveDeleterNicknameAndMove(void);
 void MoveDeleterForgetMove(void);
 
+void HandleSelectPartyMenu(u8 taskId);
+bool8 SetupContestPartyMenu(void);
+void HandleMoveRelearnerPartyMenu(u8 taskId);
+bool8 SetupMoveRelearnerPartyMenu(void);
+
 #endif // GUARD_PARTY_MENU_H

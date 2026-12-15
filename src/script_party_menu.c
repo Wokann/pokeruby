@@ -12,13 +12,16 @@
 #include "pokemon_summary_screen.h"
 #include "overworld.h"
 #include "script.h"
-#include "script_party_menu.h"
 #include "constants/songs.h"
 #include "sound.h"
 #include "string_util.h"
 #include "task.h"
 #include "text.h"
 #include "ewram.h"
+
+static void Task_OpenPartyMenuFromScript(u8 taskId);
+static void DisplayPartyPokemonDataForContest(void);
+static void DisplayPartyPokemonDataForRelearner(void);
 
 #define tMenuType data[0]
 
@@ -27,7 +30,7 @@ void ChooseContestMon(void)
     u8 taskId;
 
     LockPlayerFieldControls();
-    taskId = CreateTask((void *)OpenPartyMenuFromScriptContext, 0xA);
+    taskId = CreateTask(Task_OpenPartyMenuFromScript, 10);
     gTasks[taskId].tMenuType = PARTY_MENU_TYPE_CONTEST;
     BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
 }
@@ -37,7 +40,7 @@ void ChoosePartyMon(void)
     u8 taskId;
 
     LockPlayerFieldControls();
-    taskId = CreateTask((void *)OpenPartyMenuFromScriptContext, 0xA);
+    taskId = CreateTask(Task_OpenPartyMenuFromScript, 10);
     gTasks[taskId].tMenuType = PARTY_MENU_TYPE_CHOOSE_MON;
     BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
 }
@@ -47,12 +50,12 @@ void ChooseMonForMoveRelearner(void)
     u8 taskId;
 
     LockPlayerFieldControls();
-    taskId = CreateTask((void *)OpenPartyMenuFromScriptContext, 0xA);
+    taskId = CreateTask(Task_OpenPartyMenuFromScript, 10);
     gTasks[taskId].tMenuType = PARTY_MENU_TYPE_MOVE_RELEARNER;
     BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
 }
 
-void OpenPartyMenuFromScriptContext(u8 taskId)
+static void Task_OpenPartyMenuFromScript(u8 taskId)
 {
     if (!gPaletteFade.active)
     {
@@ -129,7 +132,7 @@ bool8 SetupContestPartyMenu(void)
     return FALSE;
 }
 
-void DisplayPartyPokemonDataForContest(void)
+static void DisplayPartyPokemonDataForContest(void)
 {
     u8 slot;
 
@@ -236,7 +239,7 @@ bool8 SetupMoveRelearnerPartyMenu(void)
     return FALSE;
 }
 
-void DisplayPartyPokemonDataForRelearner(void)
+static void DisplayPartyPokemonDataForRelearner(void)
 {
     u8 slot;
 
