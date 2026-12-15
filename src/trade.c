@@ -3528,7 +3528,7 @@ static void UpdatePokedexForReceivedMon(u8 partyIdx)
 static void TryEnableNationalDexFromLinkPartner(void)
 {
     u8 mpId = GetMultiplayerId();
-    if (gLinkPlayers[mpId ^ 1].lp_field_2 == 0x8000)
+    if (gLinkPlayers[mpId ^ 1].nationalDexUnlockCode == 0x8000)
         EnableNationalPokedex();
 }
 
