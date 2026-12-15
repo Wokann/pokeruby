@@ -9,8 +9,6 @@
 #include "text.h"
 #include "ewram.h"
 
-extern u16 gSpecialVar_Result;
-extern u16 gSpecialVar_0x8004;
 
 enum {
     SORT_MODE_NORMAL,
