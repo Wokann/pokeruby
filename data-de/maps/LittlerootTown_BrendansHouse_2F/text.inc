@@ -18,7 +18,7 @@ PlayersHouse_2F_Text_PokemonBookCollection: @ 8172F31
 	.string "Das ist die wertvolle Sammlung\l"
 	.string "von {PLAYER}.$"
 
-UnknownString_8172F85: @ 8172F85
+PlayersHouse_2F_Text_BootUpPC: @ 8172F85
 	.string "{PLAYER} schaltet den PC ein.$"
 
 PlayersHouse_2F_Text_Notebook:: @ 8172F9A

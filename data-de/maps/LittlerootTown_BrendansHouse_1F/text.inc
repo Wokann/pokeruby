@@ -151,5 +151,5 @@ PlayersHouse_1F_Text_LatiEmergencyNewsFlashRed: @ 8172D30
 	.string "Und damit schalten wir wieder um in\n"
 	.string "unser laufendes Programm.$"
 
-UnknownString_8172E0F: @ 8172E0F
+PlayersHouse_1F_Text_GauGau: @ 8172E0F
 	.string "Gau gau!$"
