@@ -63,7 +63,7 @@ bool8 PokemonUseItemEffects(struct Pokemon *mon, u16 item, u8 partyIndex, u8 mov
     bool8 retVal = TRUE;
     const u8 *itemEffect;
     u8 itemEffectParam = ITEM_EFFECT_ARG_START;
-    u32 temp1;
+    u32 oldMaxPPOrEffectBit;
     s8 friendshipChange = 0;
     u8 holdEffect;
     u8 battler = MAX_BATTLERS_COUNT; // Not active
@@ -231,34 +231,34 @@ bool8 PokemonUseItemEffects(struct Pokemon *mon, u16 item, u8 partyIndex, u8 mov
             {
                 effectFlags &= ~ITEM4_PP_UP;
                 dataUnsigned = (GetMonData(mon, MON_DATA_PP_BONUSES, NULL) & gPPUpGetMask[moveIndex]) >> (moveIndex * 2);
-                temp1 = CalculatePPWithBonus(GetMonData(mon, MON_DATA_MOVE1 + moveIndex, NULL), GetMonData(mon, MON_DATA_PP_BONUSES, NULL), moveIndex);
-                if (dataUnsigned <= 2 && temp1 > 4)
+                oldMaxPPOrEffectBit = CalculatePPWithBonus(GetMonData(mon, MON_DATA_MOVE1 + moveIndex, NULL), GetMonData(mon, MON_DATA_PP_BONUSES, NULL), moveIndex);
+                if (dataUnsigned <= 2 && oldMaxPPOrEffectBit > 4)
                 {
                     dataUnsigned = GetMonData(mon, MON_DATA_PP_BONUSES, NULL) + gPPUpAddValues[moveIndex];
                     SetMonData(mon, MON_DATA_PP_BONUSES, &dataUnsigned);
 
-                    dataUnsigned = CalculatePPWithBonus(GetMonData(mon, MON_DATA_MOVE1 + moveIndex, NULL), dataUnsigned, moveIndex) - temp1;
+                    dataUnsigned = CalculatePPWithBonus(GetMonData(mon, MON_DATA_MOVE1 + moveIndex, NULL), dataUnsigned, moveIndex) - oldMaxPPOrEffectBit;
                     dataUnsigned = GetMonData(mon, MON_DATA_PP1 + moveIndex, NULL) + dataUnsigned;
                     SetMonData(mon, MON_DATA_PP1 + moveIndex, &dataUnsigned);
                     retVal = FALSE;
                 }
             }
-            temp1 = 0;
+            oldMaxPPOrEffectBit = 0;
             while (effectFlags != 0)
             {
                 if (effectFlags & 1)
                 {
                     u16 evCount;
-                    s32 temp2;
+                    s32 savedBattlerOrMoveSlot;
      
-                    switch (temp1)
+                    switch (oldMaxPPOrEffectBit)
                     {
                     case 0: // ITEM4_EV_HP
                     case 1: // ITEM4_EV_ATK
                         evCount = GetMonEVCount(mon);
                         if (evCount >= MAX_TOTAL_EVS)
                             return TRUE;
-                        dataUnsigned = GetMonData(mon, sGetMonDataEVConstants[temp1], NULL);
+                        dataUnsigned = GetMonData(mon, sGetMonDataEVConstants[oldMaxPPOrEffectBit], NULL);
                         if (dataUnsigned < EV_ITEM_RAISE_LIMIT)
                         {
                             if (dataUnsigned + itemEffect[itemEffectParam] > EV_ITEM_RAISE_LIMIT)
@@ -268,7 +268,7 @@ bool8 PokemonUseItemEffects(struct Pokemon *mon, u16 item, u8 partyIndex, u8 mov
                             if (evCount + evChange > MAX_TOTAL_EVS)
                                 evChange += MAX_TOTAL_EVS - (evCount + evChange);
                             dataUnsigned += evChange;
-                            SetMonData(mon, sGetMonDataEVConstants[temp1], &dataUnsigned);
+                            SetMonData(mon, sGetMonDataEVConstants[oldMaxPPOrEffectBit], &dataUnsigned);
                             CalculateMonStats(mon);
                             itemEffectParam++;
                             retVal = FALSE;
@@ -339,11 +339,11 @@ bool8 PokemonUseItemEffects(struct Pokemon *mon, u16 item, u8 partyIndex, u8 mov
                                         if (gBattleResults.numHealingItemsUsed < 255)
                                             gBattleResults.numHealingItemsUsed++;
                                         // I have to re-use this variable to match.
-                                        temp2 = gActiveBattler;
+                                        savedBattlerOrMoveSlot = gActiveBattler;
                                         gActiveBattler = battler;
                                         BtlController_EmitGetMonData(B_COMM_TO_CONTROLLER, REQUEST_ALL_BATTLE, 0);
                                         MarkBattlerForControllerExec(gActiveBattler);
-                                        gActiveBattler = temp2;
+                                        gActiveBattler = savedBattlerOrMoveSlot;
                                     }
                                 }
                             }
@@ -358,24 +358,24 @@ bool8 PokemonUseItemEffects(struct Pokemon *mon, u16 item, u8 partyIndex, u8 mov
                     case 3: // ITEM4_HEAL_PP
                         if (!(effectFlags & (ITEM4_HEAL_PP_ONE >> 3)))
                         {
-                            for (temp2 = 0; temp2 < MAX_MON_MOVES; temp2++)
+                            for (savedBattlerOrMoveSlot = 0; savedBattlerOrMoveSlot < MAX_MON_MOVES; savedBattlerOrMoveSlot++)
                             {
                                 u16 move;
 
-                                dataUnsigned = GetMonData(mon, MON_DATA_PP1 + temp2, NULL);
-                                move = GetMonData(mon, MON_DATA_MOVE1 + temp2, NULL);
-                                if (dataUnsigned != CalculatePPWithBonus(move, GetMonData(mon, MON_DATA_PP_BONUSES, NULL), temp2))
+                                dataUnsigned = GetMonData(mon, MON_DATA_PP1 + savedBattlerOrMoveSlot, NULL);
+                                move = GetMonData(mon, MON_DATA_MOVE1 + savedBattlerOrMoveSlot, NULL);
+                                if (dataUnsigned != CalculatePPWithBonus(move, GetMonData(mon, MON_DATA_PP_BONUSES, NULL), savedBattlerOrMoveSlot))
                                 {
                                     dataUnsigned += itemEffect[itemEffectParam];
-                                    move = GetMonData(mon, MON_DATA_MOVE1 + temp2, NULL);
-                                    if (dataUnsigned > CalculatePPWithBonus(move, GetMonData(mon, MON_DATA_PP_BONUSES, NULL), temp2))
+                                    move = GetMonData(mon, MON_DATA_MOVE1 + savedBattlerOrMoveSlot, NULL);
+                                    if (dataUnsigned > CalculatePPWithBonus(move, GetMonData(mon, MON_DATA_PP_BONUSES, NULL), savedBattlerOrMoveSlot))
                                     {
-                                        move = GetMonData(mon, MON_DATA_MOVE1 + temp2, NULL);
-                                        dataUnsigned = CalculatePPWithBonus(move, GetMonData(mon, MON_DATA_PP_BONUSES, NULL), temp2);
+                                        move = GetMonData(mon, MON_DATA_MOVE1 + savedBattlerOrMoveSlot, NULL);
+                                        dataUnsigned = CalculatePPWithBonus(move, GetMonData(mon, MON_DATA_PP_BONUSES, NULL), savedBattlerOrMoveSlot);
                                     }
-                                    SetMonData(mon, MON_DATA_PP1 + temp2, &dataUnsigned);
-                                    if (gMain.inBattle && battler != MAX_BATTLERS_COUNT && MOVE_IS_PERMANENT(battler, temp2))
-                                        gBattleMons[battler].pp[temp2] = dataUnsigned;
+                                    SetMonData(mon, MON_DATA_PP1 + savedBattlerOrMoveSlot, &dataUnsigned);
+                                    if (gMain.inBattle && battler != MAX_BATTLERS_COUNT && MOVE_IS_PERMANENT(battler, savedBattlerOrMoveSlot))
+                                        gBattleMons[battler].pp[savedBattlerOrMoveSlot] = dataUnsigned;
                                     retVal = FALSE;
                                 }
                             }
@@ -416,20 +416,20 @@ bool8 PokemonUseItemEffects(struct Pokemon *mon, u16 item, u8 partyIndex, u8 mov
                         break;
                     }
                 }
-                temp1++;
+                oldMaxPPOrEffectBit++;
                 effectFlags >>= 1;
             }
             break;
         case 5:
             effectFlags = itemEffect[cmdIndex];
-            temp1 = 0;
+            oldMaxPPOrEffectBit = 0;
             while (effectFlags != 0)
             {
                 if (effectFlags & 1)
                 {
                     u16 evCount;
 
-                    switch (temp1)
+                    switch (oldMaxPPOrEffectBit)
                     {
                     case 0: // ITEM5_EV_DEF
                     case 1: // ITEM5_EV_SPEED
@@ -438,7 +438,7 @@ bool8 PokemonUseItemEffects(struct Pokemon *mon, u16 item, u8 partyIndex, u8 mov
                         evCount = GetMonEVCount(mon);
                         if (evCount >= MAX_TOTAL_EVS)
                             return TRUE;
-                        dataUnsigned = GetMonData(mon, sGetMonDataEVConstants[temp1 + 2], NULL);
+                        dataUnsigned = GetMonData(mon, sGetMonDataEVConstants[oldMaxPPOrEffectBit + 2], NULL);
                         if (dataUnsigned < EV_ITEM_RAISE_LIMIT)
                         {
                             if (dataUnsigned + itemEffect[itemEffectParam] > EV_ITEM_RAISE_LIMIT)
@@ -448,7 +448,7 @@ bool8 PokemonUseItemEffects(struct Pokemon *mon, u16 item, u8 partyIndex, u8 mov
                             if (evCount + evChange > MAX_TOTAL_EVS)
                                 evChange += MAX_TOTAL_EVS - (evCount + evChange);
                             dataUnsigned += evChange;
-                            SetMonData(mon, sGetMonDataEVConstants[temp1 + 2], &dataUnsigned);
+                            SetMonData(mon, sGetMonDataEVConstants[oldMaxPPOrEffectBit + 2], &dataUnsigned);
                             CalculateMonStats(mon);
                             retVal = FALSE;
                             itemEffectParam++;
@@ -492,7 +492,7 @@ bool8 PokemonUseItemEffects(struct Pokemon *mon, u16 item, u8 partyIndex, u8 mov
                         break;
                     }
                 }
-                temp1++;
+                oldMaxPPOrEffectBit++;
                 effectFlags >>= 1;
             }
             break;
