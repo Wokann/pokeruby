@@ -26,15 +26,15 @@
 	.section .rodata
 
 .ifdef ENGLISH
-    .set LANGUAGE_MASK, 2
+    .set LANGUAGE_MASK, MEVENT_LANGUAGE_ENGLISH
 .else @ GERMAN
-    .set LANGUAGE_MASK, 4
+    .set LANGUAGE_MASK, MEVENT_LANGUAGE_GERMAN
 .endif @ GERMAN
 
 .ifdef SAPPHIRE
-    .set VERSION_MASK, 0x100
+    .set VERSION_MASK, MEVENT_VERSION_SAPPHIRE
 .else @ RUBY
-    .set VERSION_MASK, 0x80
+    .set VERSION_MASK, MEVENT_VERSION_RUBY
 .endif @ RUBY
 
 gDebugMysteryEventEonTicketScript::

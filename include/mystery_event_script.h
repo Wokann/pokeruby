@@ -1,6 +1,13 @@
 #ifndef GUARD_MYSTERY_EVENT_SCRIPT_H
 #define GUARD_MYSTERY_EVENT_SCRIPT_H
 
+// English FRLG and Emerald use 0x1. FireRed, LeafGreen and Emerald
+// use version masks 0x1, 0x2 and 0x200, respectively.
+#define MEVENT_LANGUAGE_ENGLISH  (1 << 1)
+#define MEVENT_LANGUAGE_GERMAN   (1 << 2)
+#define MEVENT_VERSION_RUBY      (1 << 7)
+#define MEVENT_VERSION_SAPPHIRE  (1 << 8)
+
 enum {
     MEVENT_STATUS_LOAD_OK,
     MEVENT_STATUS_LOAD_ERROR,
