@@ -276,18 +276,18 @@ u32 ProgramFlashSectorAndVerify(u16 sectorNum, u8 *src)
     return result; // return 0 if verified and programmed.
 }
 
-u32 ProgramFlashSectorAndVerifyNBytes(u16 sectorNum, void *dataSrc, u32 n)
+u32 ProgramFlashSectorAndVerifyNBytes(u16 sectorNum, void *src, u32 n)
 {
     u8 i;
     u32 result;
 
     for (i = 0; i < 3; i++)
     {
-        result = ProgramFlashSector(sectorNum, dataSrc);
+        result = ProgramFlashSector(sectorNum, src);
         if (result != 0)
             continue;
 
-        result = VerifyFlashSectorNBytes(sectorNum, dataSrc, n);
+        result = VerifyFlashSectorNBytes(sectorNum, src, n);
         if (result == 0)
             break;
     }
