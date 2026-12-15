@@ -498,8 +498,8 @@ static void ReelTime_ExplodeMachine(struct Task *task);
 static void ReelTime_WaitExplode(struct Task *task);
 static void ReelTime_WaitSmoke(struct Task *task);
 static void ReelTime_EndFailure(struct Task *task);
-static void LoadReelTimeWindowTilemap(s16 a0, s16 a1);
-static void ClearReelTimeWindowTilemap(s16 a0);
+static void LoadReelTimeWindowTilemap(s16 destColumn, s16 srcColumn);
+static void ClearReelTimeWindowTilemap(s16 destColumn);
 static void OpenInfoBox(u8 digDisplayId);
 static bool8 IsInfoBoxClosed(void);
 static void Task_InfoBox(u8 taskId);
@@ -2827,13 +2827,13 @@ static void PikaPowerBolt_WaitAnim(struct Task *task)
     u16 *vaddr = (u16 *)BG_SCREEN_ADDR(29);
     if (gSprites[task->tSpriteId].data[7])
     {
-        s16 r2 = task->tNumBolts + 2;
-        u8 r0 = 0;
+        s16 tileX = task->tNumBolts + 2;
+        u8 tileType = 0;
         if (task->tNumBolts == 1)
-            r0 = 1;
+            tileType = 1;
         else if (task->tNumBolts == 16)
-            r0 = 2;
-        vaddr[r2 + 0x40] = sPikaPowerTileTable[r0][0];
+            tileType = 2;
+        vaddr[tileX + 0x40] = sPikaPowerTileTable[tileType][0];
         DestroyPikaPowerBoltSprite(task->tSpriteId);
         task->tState = PIKABOLT_TASK_IDLE;
         task->tAnimating = FALSE;
@@ -2843,15 +2843,15 @@ static void PikaPowerBolt_WaitAnim(struct Task *task)
 static void PikaPowerBolt_ClearAll(struct Task *task)
 {
     u16 *vaddr = (u16 *)BG_SCREEN_ADDR(29);
-    s16 r4 = task->tNumBolts + 2;
-    u8 r2 = 0;
+    s16 tileX = task->tNumBolts + 2;
+    u8 tileType = 0;
     if (task->tNumBolts == 1)
-        r2 = 1;
+        tileType = 1;
     else if (task->tNumBolts == 16)
-        r2 = 2;
+        tileType = 2;
     if (task->tTimer == 0)
     {
-        vaddr[r4 + 0x40] = sPikaPowerTileTable[r2][1];
+        vaddr[tileX + 0x40] = sPikaPowerTileTable[tileType][1];
         task->tNumBolts--;
     }
     if (++task->tTimer >= 20)
@@ -2874,26 +2874,26 @@ static void ResetPikaPowerBoltTask(struct Task *task)
 static void LoadPikaPowerMeter(u8 bolts)
 {
     s16 i;
-    u8 r3;
-    s16 r2 = 3;
+    u8 tileType;
+    s16 tileX = 3;
     u16 *vaddr = (u16 *)BG_SCREEN_ADDR(29);
-    for (i = 0; i < bolts; i++, r2++)
+    for (i = 0; i < bolts; i++, tileX++)
     {
-        r3 = 0;
+        tileType = 0;
         if (i == 0)
-            r3 = 1;
+            tileType = 1;
         else if (i == 15)
-            r3 = 2;
-        vaddr[r2 + 0x40] = sPikaPowerTileTable[r3][0];
+            tileType = 2;
+        vaddr[tileX + 0x40] = sPikaPowerTileTable[tileType][0];
     }
-    for (; i < 16; i++, r2++)
+    for (; i < 16; i++, tileX++)
     {
-        r3 = 0;
+        tileType = 0;
         if (i == 0)
-            r3 = 1;
+            tileType = 1;
         else if (i == 15)
-            r3 = 2;
-        vaddr[r2 + 0x40] = sPikaPowerTileTable[r3][1];
+            tileType = 2;
+        vaddr[tileX + 0x40] = sPikaPowerTileTable[tileType][1];
     }
     gTasks[sSlotMachine->pikaPowerBoltTaskId].tNumBolts = bolts;
 }
@@ -2979,16 +2979,16 @@ static void ReelTime_Init(struct Task *task)
 
 static void ReelTime_WindowEnter(struct Task *task)
 {
-    s16 r3;
+    s16 destColumn;
     gSpriteCoordOffsetX -= 8;
     task->data[1] += 8;
-    r3 = ((task->data[1] + 240) & 0xff) >> 3;
+    destColumn = ((task->data[1] + 240) & 0xff) >> 3;
     REG_BG1HOFS = task->data[1] & 0x1ff;
-    if (r3 != task->data[2] && task->data[3] <= 18)
+    if (destColumn != task->data[2] && task->data[3] <= 18)
     {
-        task->data[2] = r3;
+        task->data[2] = destColumn;
         task->data[3] = task->data[1] >> 3;
-        LoadReelTimeWindowTilemap(r3, task->data[3]);
+        LoadReelTimeWindowTilemap(destColumn, task->data[3]);
     }
     if (task->data[1] >= 200)
     {
@@ -3142,14 +3142,14 @@ static void ReelTime_WaitClearPikaPower(struct Task *task)
 
 static void ReelTime_CloseWindow(struct Task *task)
 {
-    s16 r4;
+    s16 destColumn;
     gSpriteCoordOffsetX -= 8;
     task->data[1] += 8;
     task->data[3] += 8;
-    r4 = ((task->data[1] - 8) & 0xff) >> 3;
+    destColumn = ((task->data[1] - 8) & 0xff) >> 3;
     REG_BG1HOFS = task->data[1] & 0x1ff;
     if (task->data[3] >> 3 <= 25)
-        ClearReelTimeWindowTilemap(r4);
+        ClearReelTimeWindowTilemap(destColumn);
     else
         task->tState++;
 }
@@ -3254,24 +3254,24 @@ static void ReelTime_EndFailure(struct Task *task)
 
 static const u16 sReelTimeWindow_Tilemap[];
 
-static void LoadReelTimeWindowTilemap(s16 a0, s16 a1)
+static void LoadReelTimeWindowTilemap(s16 destColumn, s16 srcColumn)
 {
     s16 i;
 
     for (i = 4; i < 15; i++)
     {
-        u16 tile = sReelTimeWindow_Tilemap[a1 + (i - 4) * 20];
-        ((u16 *)BG_SCREEN_ADDR(28))[32 * i + a0] = tile;
+        u16 tile = sReelTimeWindow_Tilemap[srcColumn + (i - 4) * 20];
+        ((u16 *)BG_SCREEN_ADDR(28))[32 * i + destColumn] = tile;
     }
 }
 
-static void ClearReelTimeWindowTilemap(s16 a0)
+static void ClearReelTimeWindowTilemap(s16 destColumn)
 {
     s16 i;
 
     for (i = 4; i < 15; i++)
     {
-        ((u16 *)BG_SCREEN_ADDR(28))[32 * i + a0] = 0;
+        ((u16 *)BG_SCREEN_ADDR(28))[32 * i + destColumn] = 0;
     }
 }
 
@@ -3625,24 +3625,24 @@ static const struct SpriteTemplate sSpriteTemplate_ReelTimeNumbers;
 static void CreateReelTimeNumberSprites(void)
 {
     u8 i;
-    s16 r5;
-    for (i = 0, r5 = 0; i < ARRAY_COUNT(sSlotMachine->reelTimeNumberSpriteIds); i++, r5 += 20)
+    s16 yOffset;
+    for (i = 0, yOffset = 0; i < ARRAY_COUNT(sSlotMachine->reelTimeNumberSpriteIds); i++, yOffset += 20)
     {
         u8 spriteId = CreateSprite(&sSpriteTemplate_ReelTimeNumbers, 0x170, 0x00, 10);
         struct Sprite *sprite = &gSprites[spriteId];
         sprite->oam.priority = 1;
         sprite->coordOffsetEnabled = TRUE;
-        sprite->data[7] = r5;
+        sprite->data[7] = yOffset;
         sSlotMachine->reelTimeNumberSpriteIds[i] = spriteId;
     }
 }
 
 static void SpriteCB_ReelTimeNumbers(struct Sprite *sprite)
 {
-    s16 r0 = (u16)(sSlotMachine->reeltimePixelOffset + sprite->data[7]);
-    r0 %= 40;
-    sprite->y = r0 + 59;
-    StartSpriteAnimIfDifferent(sprite, GetReelTimeSymbol(r0 / REELTIME_SYMBOL_HEIGHT));
+    s16 reelY = (u16)(sSlotMachine->reeltimePixelOffset + sprite->data[7]);
+    reelY %= 40;
+    sprite->y = reelY + 59;
+    StartSpriteAnimIfDifferent(sprite, GetReelTimeSymbol(reelY / REELTIME_SYMBOL_HEIGHT));
 }
 
 static const struct SpriteTemplate sSpriteTemplate_ReelTimeShadow;
@@ -4295,15 +4295,15 @@ static void SpriteCB_DigitalDisplay_RegBonus(struct Sprite *sprite)
 
 static void SpriteCB_DigitalDisplay_BigBonus(struct Sprite *sprite)
 {
-    s16 sp0[] = {160, 192, 224, 104, 80, 64, 48, 24};
+    s16 letterAngles[] = {160, 192, 224, 104, 80, 64, 48, 24};
 
     if (sprite->sState == 0)
     {
         sprite->sState++;
         sprite->sCounter = 12;
     }
-    sprite->x2 = Cos(sp0[sprite->sSpriteId], sprite->sCounter);
-    sprite->y2 = Sin(sp0[sprite->sSpriteId], sprite->sCounter);
+    sprite->x2 = Cos(letterAngles[sprite->sSpriteId], sprite->sCounter);
+    sprite->y2 = Sin(letterAngles[sprite->sSpriteId], sprite->sCounter);
     if (sprite->sCounter != 0)
         sprite->sCounter--;
 }
