@@ -55,7 +55,7 @@
 #include "ewram.h"
 #include "constants/battle_string_ids.h"
 #include "constants/trainers.h"
-void SpriteCB_UnusedBattleInit_Main(struct Sprite *);
+void SpriteCB_DebugBattleTransition_Main(struct Sprite *);
 void SpriteCB_Flicker(struct Sprite *);
 void SpriteCB_MoveWildMonToRight(struct Sprite *sprite);
 void SpriteCB_WildMonShowHealthbox(struct Sprite *sprite);
@@ -954,13 +954,13 @@ void BattleMainCB2(void)
 #define sState data[0]
 #define sDelay data[4]
 
-void SpriteCB_UnusedBattleInit(struct Sprite *sprite)
+void SpriteCB_DebugBattleTransition(struct Sprite *sprite)
 {
     sprite->sState = 0;
-    sprite->callback = SpriteCB_UnusedBattleInit_Main;
+    sprite->callback = SpriteCB_DebugBattleTransition_Main;
 }
 
-void SpriteCB_UnusedBattleInit_Main(struct Sprite *sprite)
+void SpriteCB_DebugBattleTransition_Main(struct Sprite *sprite)
 {
     u16 *arr = (u16 *)gSharedMem;
 

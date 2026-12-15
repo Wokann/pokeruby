@@ -65,8 +65,8 @@ sText_ShedinjaJpnName:: @ 81F96C8
 	.string "ヌケニン$" @ "Nukenin" (Shedinja)
 
 	.align 2
-gUnusedBattleInitSprite:: @ 81F96D0
-	spr_template 0, 0, gDummyOamData, gDummySpriteAnimTable, NULL, gDummySpriteAffineAnimTable, SpriteCB_UnusedBattleInit
+gDebugBattleTransitionSprite:: @ 81F96D0
+	spr_template 0, 0, gDummyOamData, gDummySpriteAnimTable, NULL, gDummySpriteAffineAnimTable, SpriteCB_DebugBattleTransition
 
 .if DEBUG
 
