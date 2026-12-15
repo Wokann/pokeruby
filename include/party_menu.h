@@ -128,7 +128,7 @@ void PartyMenuDoPrintGenderIcon(u16 species, u8 gender, u8 c, u8 monIndex, u8 *n
 void PartyMenuPrintGenderIcon(u8 monIndex, u8 b, struct Pokemon *pokemon);
 void PartyMenuDoPrintHP(u8 monIndex, u8 unusedMenuLayout, u16 currentHP, u16 maxHP);
 void PartyMenuTryPrintMonsHP(void);
-void nullsub_13(void);
+void DummyPartyMenuAfterMonsHP(void);
 void PartyMenuDoDrawHPBar(u8 monIndex, u8 b, u16 currentHP, u16 maxHP);
 void PartyMenuDrawHPBar(u8 monIndex, u8 b, struct Pokemon *pokemon);
 void PartyMenuTryDrawHPBar(u8 monIndex, struct Pokemon *pokemon);

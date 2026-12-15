@@ -412,7 +412,7 @@ bool8 SetUpBattlePartyMenu(void)
         ePartyMenu2.pmSetupState++;
         break;
     case 7:
-        nullsub_13();
+        DummyPartyMenuAfterMonsHP();
         ePartyMenu2.pmSetupState++;
         break;
     case 8:
