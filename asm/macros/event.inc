@@ -872,12 +872,12 @@
 	.byte \ignoreBPress
 	.endm
 
-	.macro drawbox byte1:req, byte2:req, byte3:req, byte4:req
+	.macro drawbox left:req, top:req, right:req, bottom:req
 	.byte SCR_OP_DRAWBOX
-	.byte \byte1
-	.byte \byte2
-	.byte \byte3
-	.byte \byte4
+	.byte \left
+	.byte \top
+	.byte \right
+	.byte \bottom
 	.endm
 
 	.macro erasebox left:req, top:req, right:req, bottom:req
