@@ -1513,297 +1513,76 @@ static void HideLinkResultsTextBox(void)
 }
 
 #ifdef ENGLISH
-#ifdef NONMATCHING
-static inline s32 LoadContestResultsRankOrLinkTitleTilemap(s32 destLeft)
+static void LoadContestResultsTitleBarTilemaps(void)
 {
-    s32 result = 0;
-    if (gLinkContestFlags & LINK_CONTEST_FLAG_IS_LINK)
-    {
-        CopyTilemapRectFixedWidth((void *)(VRAM + 0xE000), destLeft, 1, gContestResultsTitleWords_Tilemap, 9, 2, 8, 2);
-        result = 8;
-    }
-    else if (gSpecialVar_ContestRank == CONTEST_RANK_NORMAL)
-    {
-        CopyTilemapRectFixedWidth((void *)(VRAM + 0xE000), destLeft, 1, gContestResultsTitleWords_Tilemap, 0, 0, 9, 2);
-        result = 9;
-    }
-    else if (gSpecialVar_ContestRank == CONTEST_RANK_SUPER)
-    {
-        CopyTilemapRectFixedWidth((void *)(VRAM + 0xE000), destLeft, 1, gContestResultsTitleWords_Tilemap, 9, 0, 8, 2);
-        result = 8;
-    }
-    else if (gSpecialVar_ContestRank == CONTEST_RANK_HYPER)
-    {
-        CopyTilemapRectFixedWidth((void *)(VRAM + 0xE000), destLeft, 1, gContestResultsTitleWords_Tilemap, 17, 0, 8, 2);
-        result = 8;
-    }
-    else
-    {
-        CopyTilemapRectFixedWidth((void *)(VRAM + 0xE000), destLeft, 1, gContestResultsTitleWords_Tilemap, 0, 2, 9, 2);
-        result = 9;
-    }
-    return result;
-}
+    u8 palette;
+    int i;
+    u8 y = 1;
+    u8 extraTile = 0;
+    u16 x;
 
-static inline s32 LoadContestResultsCategoryTitleTilemap(s32 destLeft, s32 * paletteNum)
-{
-    s32 result;
+    // Group the rank drawing and position calculation for agbcc.
+    do
+    {
+        if (gLinkContestFlags & LINK_CONTEST_FLAG_IS_LINK)
+        {
+            CopyTilemapRectFixedWidth(BG_SCREEN_ADDR(28), 5, 1, gContestResultsTitleWords_Tilemap, 9, 2, 8, 2);
+        }
+        else if (gSpecialVar_ContestRank == CONTEST_RANK_NORMAL)
+        {
+            extraTile = 1;
+            CopyTilemapRectFixedWidth(BG_SCREEN_ADDR(28), 5, 1, gContestResultsTitleWords_Tilemap, 0, 0, 9, 2);
+        }
+        else if (gSpecialVar_ContestRank == CONTEST_RANK_SUPER)
+        {
+            CopyTilemapRectFixedWidth(BG_SCREEN_ADDR(28), 5, 1, gContestResultsTitleWords_Tilemap, 9, 0, 8, 2);
+        }
+        else if (gSpecialVar_ContestRank == CONTEST_RANK_HYPER)
+        {
+            CopyTilemapRectFixedWidth(BG_SCREEN_ADDR(28), 5, 1, gContestResultsTitleWords_Tilemap, 17, 0, 8, 2);
+        }
+        else // CONTEST_RANK_MASTER
+        {
+            extraTile = 1;
+            CopyTilemapRectFixedWidth(BG_SCREEN_ADDR(28), 5, 1, gContestResultsTitleWords_Tilemap, 0, 2, 9, 2);
+        }
+
+        // Normal and Master are nine tiles wide, the other titles are eight.
+        x = 5 + 8 + extraTile;
+    } while (0);
+
     if (gSpecialVar_ContestCategory == CONTEST_CATEGORY_COOL)
     {
-        *paletteNum = 0;
-        CopyTilemapRectFixedWidth((void *)(VRAM + 0xE000), destLeft, 1, gContestResultsTitleWords_Tilemap, 17, 2, 10, 2);
-        result = 10;
+        palette = 0;
+        CopyTilemapRectFixedWidth(BG_SCREEN_ADDR(28), x, y, gContestResultsTitleWords_Tilemap, 17, 2, 10, 2);
     }
     else if (gSpecialVar_ContestCategory == CONTEST_CATEGORY_BEAUTY)
     {
-        *paletteNum = 1;
-        CopyTilemapRectFixedWidth((void *)(VRAM + 0xE000), destLeft, 1, gContestResultsTitleWords_Tilemap, 0, 4, 11, 2);
-        result = 11;
+        palette = 1;
+        CopyTilemapRectFixedWidth(BG_SCREEN_ADDR(28), x, y, gContestResultsTitleWords_Tilemap, 0, 4, 11, 2);
     }
     else if (gSpecialVar_ContestCategory == CONTEST_CATEGORY_CUTE)
     {
-        *paletteNum = 2;
-        CopyTilemapRectFixedWidth((void *)(VRAM + 0xE000), destLeft, 1, gContestResultsTitleWords_Tilemap, 11, 4, 10, 2);
-        result = 10;
+        palette = 2;
+        CopyTilemapRectFixedWidth(BG_SCREEN_ADDR(28), x, y, gContestResultsTitleWords_Tilemap, 11, 4, 10, 2);
     }
     else if (gSpecialVar_ContestCategory == CONTEST_CATEGORY_SMART)
     {
-        *paletteNum = 3;
-        CopyTilemapRectFixedWidth((void *)(VRAM + 0xE000), destLeft, 1, gContestResultsTitleWords_Tilemap, 21, 4, 10, 2);
-        result = 10;
+        palette = 3;
+        CopyTilemapRectFixedWidth(BG_SCREEN_ADDR(28), x, y, gContestResultsTitleWords_Tilemap, 21, 4, 10, 2);
     }
     else
     {
-        *paletteNum = 4;
-        CopyTilemapRectFixedWidth((void *)(VRAM + 0xE000), destLeft, 1, gContestResultsTitleWords_Tilemap, 0, 6, 10, 2);
-        result = 10;
+        palette = 4;
+        CopyTilemapRectFixedWidth(BG_SCREEN_ADDR(28), x, y, gContestResultsTitleWords_Tilemap, 0, 6, 10, 2);
     }
-    return result;
-}
 
-static void LoadContestResultsTitleBarTilemaps(void)
-{
-    s32 palette;
-    s32 i;
-    LoadContestResultsCategoryTitleTilemap(LoadContestResultsRankOrLinkTitleTilemap(5) + 5, &palette);
     for (i = 0; i < 0x80; i++)
     {
-        ((vu16 *)(VRAM + 0xE000))[i] &= 0xFFF;
-        ((vu16 *)(VRAM + 0xE000))[i] |= palette << 12;;
+        ((vu16 *)BG_SCREEN_ADDR(28))[i] &= 0xFFF;
+        ((vu16 *)BG_SCREEN_ADDR(28))[i] |= palette << 12;
     }
 }
-#else
-NAKED
-static void LoadContestResultsTitleBarTilemaps(void)
-{
-    asm_unified("\tpush {r4-r6,lr}\n"
-                "\tsub sp, 0x10\n"
-                "\tmovs r5, 0x1\n"
-                "\tmovs r4, 0\n"
-                "\tldr r0, _080C3808 @ =gLinkContestFlags\n"
-                "\tldrb r0, [r0]\n"
-                "\tadds r1, r5, 0\n"
-                "\tands r1, r0\n"
-                "\tcmp r1, 0\n"
-                "\tbeq _080C3814\n"
-                "\tldr r0, _080C380C @ =0x0600e000\n"
-                "\tldr r3, _080C3810 @ =gContestResultsTitleWords_Tilemap\n"
-                "\tmovs r1, 0x9\n"
-                "\tstr r1, [sp]\n"
-                "\tmovs r2, 0x2\n"
-                "\tstr r2, [sp, 0x4]\n"
-                "\tb _080C386A\n"
-                "\t.align 2, 0\n"
-                "_080C3808: .4byte gLinkContestFlags\n"
-                "_080C380C: .4byte 0x0600e000\n"
-                "_080C3810: .4byte gContestResultsTitleWords_Tilemap\n"
-                "_080C3814:\n"
-                "\tldr r0, _080C3830 @ =gSpecialVar_ContestRank\n"
-                "\tldrh r2, [r0]\n"
-                "\tcmp r2, 0\n"
-                "\tbne _080C383C\n"
-                "\tmovs r4, 0x1\n"
-                "\tldr r0, _080C3834 @ =0x0600e000\n"
-                "\tldr r3, _080C3838 @ =gContestResultsTitleWords_Tilemap\n"
-                "\tstr r2, [sp]\n"
-                "\tstr r2, [sp, 0x4]\n"
-                "\tmovs r1, 0x9\n"
-                "\tstr r1, [sp, 0x8]\n"
-                "\tmovs r1, 0x2\n"
-                "\tstr r1, [sp, 0xC]\n"
-                "\tb _080C3870\n"
-                "\t.align 2, 0\n"
-                "_080C3830: .4byte gSpecialVar_ContestRank\n"
-                "_080C3834: .4byte 0x0600e000\n"
-                "_080C3838: .4byte gContestResultsTitleWords_Tilemap\n"
-                "_080C383C:\n"
-                "\tcmp r2, 0x1\n"
-                "\tbne _080C385C\n"
-                "\tldr r0, _080C3854 @ =0x0600e000\n"
-                "\tldr r3, _080C3858 @ =gContestResultsTitleWords_Tilemap\n"
-                "\tmovs r1, 0x9\n"
-                "\tstr r1, [sp]\n"
-                "\tstr r4, [sp, 0x4]\n"
-                "\tmovs r1, 0x8\n"
-                "\tstr r1, [sp, 0x8]\n"
-                "\tmovs r1, 0x2\n"
-                "\tstr r1, [sp, 0xC]\n"
-                "\tb _080C3870\n"
-                "\t.align 2, 0\n"
-                "_080C3854: .4byte 0x0600e000\n"
-                "_080C3858: .4byte gContestResultsTitleWords_Tilemap\n"
-                "_080C385C:\n"
-                "\tcmp r2, 0x2\n"
-                "\tbne _080C3884\n"
-                "\tldr r0, _080C387C @ =0x0600e000\n"
-                "\tldr r3, _080C3880 @ =gContestResultsTitleWords_Tilemap\n"
-                "\tmovs r1, 0x11\n"
-                "\tstr r1, [sp]\n"
-                "\tstr r4, [sp, 0x4]\n"
-                "_080C386A:\n"
-                "\tmovs r1, 0x8\n"
-                "\tstr r1, [sp, 0x8]\n"
-                "\tstr r2, [sp, 0xC]\n"
-                "_080C3870:\n"
-                "\tmovs r1, 0x5\n"
-                "\tmovs r2, 0x1\n"
-                "\tbl CopyTilemapRectFixedWidth\n"
-                "\tb _080C389E\n"
-                "\t.align 2, 0\n"
-                "_080C387C: .4byte 0x0600e000\n"
-                "_080C3880: .4byte gContestResultsTitleWords_Tilemap\n"
-                "_080C3884:\n"
-                "\tmovs r4, 0x1\n"
-                "\tldr r0, _080C38C0 @ =0x0600e000\n"
-                "\tldr r3, _080C38C4 @ =gContestResultsTitleWords_Tilemap\n"
-                "\tstr r1, [sp]\n"
-                "\tmovs r2, 0x2\n"
-                "\tstr r2, [sp, 0x4]\n"
-                "\tmovs r1, 0x9\n"
-                "\tstr r1, [sp, 0x8]\n"
-                "\tstr r2, [sp, 0xC]\n"
-                "\tmovs r1, 0x5\n"
-                "\tmovs r2, 0x1\n"
-                "\tbl CopyTilemapRectFixedWidth\n"
-                "_080C389E:\n"
-                "\tadds r4, 0xD\n"
-                "\tldr r0, _080C38C8 @ =gSpecialVar_ContestCategory\n"
-                "\tldrh r0, [r0]\n"
-                "\tcmp r0, 0\n"
-                "\tbne _080C38CC\n"
-                "\tmovs r6, 0\n"
-                "\tldr r0, _080C38C0 @ =0x0600e000\n"
-                "\tldr r3, _080C38C4 @ =gContestResultsTitleWords_Tilemap\n"
-                "\tmovs r1, 0x11\n"
-                "\tstr r1, [sp]\n"
-                "\tmovs r2, 0x2\n"
-                "\tstr r2, [sp, 0x4]\n"
-                "\tmovs r1, 0xA\n"
-                "\tstr r1, [sp, 0x8]\n"
-                "\tstr r2, [sp, 0xC]\n"
-                "\tb _080C392A\n"
-                "\t.align 2, 0\n"
-                "_080C38C0: .4byte 0x0600e000\n"
-                "_080C38C4: .4byte gContestResultsTitleWords_Tilemap\n"
-                "_080C38C8: .4byte gSpecialVar_ContestCategory\n"
-                "_080C38CC:\n"
-                "\tcmp r0, 0x1\n"
-                "\tbne _080C38EC\n"
-                "\tmovs r6, 0x1\n"
-                "\tldr r0, _080C38E4 @ =0x0600e000\n"
-                "\tldr r3, _080C38E8 @ =gContestResultsTitleWords_Tilemap\n"
-                "\tmovs r1, 0\n"
-                "\tstr r1, [sp]\n"
-                "\tmovs r1, 0x4\n"
-                "\tstr r1, [sp, 0x4]\n"
-                "\tmovs r1, 0xB\n"
-                "\tb _080C3924\n"
-                "\t.align 2, 0\n"
-                "_080C38E4: .4byte 0x0600e000\n"
-                "_080C38E8: .4byte gContestResultsTitleWords_Tilemap\n"
-                "_080C38EC:\n"
-                "\tcmp r0, 0x2\n"
-                "\tbne _080C3910\n"
-                "\tmovs r6, 0x2\n"
-                "\tldr r0, _080C3908 @ =0x0600e000\n"
-                "\tldr r3, _080C390C @ =gContestResultsTitleWords_Tilemap\n"
-                "\tmovs r1, 0xB\n"
-                "\tstr r1, [sp]\n"
-                "\tmovs r1, 0x4\n"
-                "\tstr r1, [sp, 0x4]\n"
-                "\tmovs r1, 0xA\n"
-                "\tstr r1, [sp, 0x8]\n"
-                "\tstr r6, [sp, 0xC]\n"
-                "\tb _080C392A\n"
-                "\t.align 2, 0\n"
-                "_080C3908: .4byte 0x0600e000\n"
-                "_080C390C: .4byte gContestResultsTitleWords_Tilemap\n"
-                "_080C3910:\n"
-                "\tcmp r0, 0x3\n"
-                "\tbne _080C393C\n"
-                "\tmovs r6, 0x3\n"
-                "\tldr r0, _080C3934 @ =0x0600e000\n"
-                "\tldr r3, _080C3938 @ =gContestResultsTitleWords_Tilemap\n"
-                "\tmovs r1, 0x15\n"
-                "\tstr r1, [sp]\n"
-                "\tmovs r1, 0x4\n"
-                "\tstr r1, [sp, 0x4]\n"
-                "\tmovs r1, 0xA\n"
-                "_080C3924:\n"
-                "\tstr r1, [sp, 0x8]\n"
-                "\tmovs r1, 0x2\n"
-                "\tstr r1, [sp, 0xC]\n"
-                "_080C392A:\n"
-                "\tadds r1, r4, 0\n"
-                "\tadds r2, r5, 0\n"
-                "\tbl CopyTilemapRectFixedWidth\n"
-                "\tb _080C395A\n"
-                "\t.align 2, 0\n"
-                "_080C3934: .4byte 0x0600e000\n"
-                "_080C3938: .4byte gContestResultsTitleWords_Tilemap\n"
-                "_080C393C:\n"
-                "\tmovs r6, 0x4\n"
-                "\tldr r0, _080C3984 @ =0x0600e000\n"
-                "\tldr r3, _080C3988 @ =gContestResultsTitleWords_Tilemap\n"
-                "\tmovs r1, 0\n"
-                "\tstr r1, [sp]\n"
-                "\tmovs r1, 0x6\n"
-                "\tstr r1, [sp, 0x4]\n"
-                "\tmovs r1, 0xA\n"
-                "\tstr r1, [sp, 0x8]\n"
-                "\tmovs r1, 0x2\n"
-                "\tstr r1, [sp, 0xC]\n"
-                "\tadds r1, r4, 0\n"
-                "\tadds r2, r5, 0\n"
-                "\tbl CopyTilemapRectFixedWidth\n"
-                "_080C395A:\n"
-                "\tldr r5, _080C398C @ =0x00000fff\n"
-                "\tlsls r4, r6, 12\n"
-                "\tldr r2, _080C3984 @ =0x0600e000\n"
-                "\tmovs r3, 0x7F\n"
-                "_080C3962:\n"
-                "\tldrh r1, [r2]\n"
-                "\tadds r0, r5, 0\n"
-                "\tands r0, r1\n"
-                "\tstrh r0, [r2]\n"
-                "\tldrh r1, [r2]\n"
-                "\tadds r0, r4, 0\n"
-                "\torrs r0, r1\n"
-                "\tstrh r0, [r2]\n"
-                "\tadds r2, 0x2\n"
-                "\tsubs r3, 0x1\n"
-                "\tcmp r3, 0\n"
-                "\tbge _080C3962\n"
-                "\tadd sp, 0x10\n"
-                "\tpop {r4-r6}\n"
-                "\tpop {r0}\n"
-                "\tbx r0\n"
-                "\t.align 2, 0\n"
-                "_080C3984: .4byte 0x0600e000\n"
-                "_080C3988: .4byte gContestResultsTitleWords_Tilemap\n"
-                "_080C398C: .4byte 0x00000fff");
-}
-#endif // NONMATCHING
 
 #elif defined(GERMAN)
 s16 LoadContestResultsRankOrLinkTitleTilemap(s32 destLeft)
@@ -2199,9 +1978,9 @@ static void CalculateContestantsResultData(void)
 #define tTarget     data[1]
 #define tDecreasing data[2]
 
-#ifdef NONMATCHING
 static void UpdateContestResultBars(bool8 isRound2, u8 numUpdates)
 {
+    u32 target;
     int i;
     u8 taskId;
     u8 numIncreasing, numDecreasing;
@@ -2210,17 +1989,18 @@ static void UpdateContestResultBars(bool8 isRound2, u8 numUpdates)
     numDecreasing = 0;
     if (!isRound2)
     {
-        u32 target;
         for (i = 0; i < CONTESTANT_COUNT; i++)
         {
             u8 numStars = eContestMonResults[i].numStars;
             if (numUpdates < numStars)
             {
                 int x = numStars + 19;
-                x += 32 * (i * 3 + 5);
-                x -= numUpdates;
-                x--;
-                *(vu16 *)((VRAM + 0xC000) + 2 * x) = 0x60B3;
+                int tileIndex = 32 * (i * 3 + 5);
+
+                tileIndex += x;
+                tileIndex -= numUpdates;
+                tileIndex--;
+                ((vu16 *)BG_SCREEN_ADDR(24))[tileIndex] = 0x60B3;
                 taskId = CreateTask(Task_UpdateContestResultBar, 10);
                 target = ((eContestMonResults[i].barLengthPreliminary << 16) / eContestMonResults[i].numStars) * (numUpdates + 1);
                 if ((target % 0x10000) >= 0x8000)
@@ -2235,7 +2015,6 @@ static void UpdateContestResultBars(bool8 isRound2, u8 numUpdates)
     }
     else
     {
-        u32 target;
         for (i = 0; i < CONTESTANT_COUNT; i++)
         {
             int tile;
@@ -2244,10 +2023,12 @@ static void UpdateContestResultBars(bool8 isRound2, u8 numUpdates)
             if (numUpdates < numHearts)
             {
                 int x = numHearts + 19;
-                x += 32 * (i * 3 + 6);
-                x -= numUpdates;
-                x--;
-                *(vu16 *)((VRAM + 0xC000) + 2 * x) = tile;
+                int tileIndex = 32 * (i * 3 + 6);
+
+                tileIndex += x;
+                tileIndex -= numUpdates;
+                tileIndex--;
+                ((vu16 *)BG_SCREEN_ADDR(24))[tileIndex] = tile;
                 taskId = CreateTask(Task_UpdateContestResultBar, 10);
                 target = ((eContestMonResults[i].barLengthRound2 << 16) / eContestMonResults[i].numHearts) * (numUpdates + 1);
                 if ((target % 0x10000) >= 0x8000)
@@ -2280,259 +2061,6 @@ static void UpdateContestResultBars(bool8 isRound2, u8 numUpdates)
     if (numIncreasing)
         PlaySE(SE_PIN);
 }
-#else
-// Keep the shared contestant bound in the matching assembly too.
-#define ASM_STR_(x) #x
-#define ASM_STR(x) ASM_STR_(x)
-// Assorted register differences
-NAKED
-static void UpdateContestResultBars(bool8 isRound2, u8 numUpdates)
-{
-    asm_unified("\tpush {r4-r7,lr}\n"
-                "\tmov r7, r10\n"
-                "\tmov r6, r9\n"
-                "\tmov r5, r8\n"
-                "\tpush {r5-r7}\n"
-                "\tsub sp, 0x8\n"
-                "\tlsls r0, 24\n"
-                "\tlsls r1, 24\n"
-                "\tlsrs r7, r1, 24\n"
-                "\tmovs r1, 0\n"
-                "\tmov r10, r1\n"
-                "\tmovs r2, 0\n"
-                "\tstr r2, [sp]\n"
-                "\tcmp r0, 0\n"
-                "\tbne _080C4198\n"
-                "\tmov r8, r2\n"
-                "\tldr r0, _080C417C @ =gSharedMem + 0x18018\n"
-                "\tsubs r1, 0x18\n"
-                "\tadds r1, r0\n"
-                "\tmov r9, r1\n"
-                "\tadds r4, r0, 0\n"
-                "\tadds r4, 0x8\n"
-                "\tmovs r6, 0xA0\n"
-                "_080C4102:\n"
-                "\tldrb r0, [r4, 0x9]\n"
-                "\tcmp r7, r0\n"
-                "\tbcs _080C416A\n"
-                "\tadds r0, 0x13\n"
-                "\tadds r0, r6, r0\n"
-                "\tsubs r0, r7\n"
-                "\tlsls r0, 1\n"
-                "\tldr r2, _080C4180 @ =0x0600bffe\n"
-                "\tadds r0, r2\n"
-                "\tldr r2, _080C4184 @ =0x000060b3\n"
-                "\tadds r1, r2, 0\n"
-                "\tstrh r1, [r0]\n"
-                "\tldr r0, _080C4188 @ =Task_UpdateContestResultBar\n"
-                "\tmovs r1, 0xA\n"
-                "\tbl CreateTask\n"
-                "\tlsls r0, 24\n"
-                "\tlsrs r5, r0, 24\n"
-                "\tldr r0, [r4]\n"
-                "\tlsls r0, 16\n"
-                "\tldrb r1, [r4, 0x9]\n"
-                "\tbl __udivsi3\n"
-                "\tadds r1, r7, 0x1\n"
-                "\tadds r3, r0, 0\n"
-                "\tmuls r3, r1\n"
-                "\tldr r0, _080C418C @ =0x0000ffff\n"
-                "\tands r0, r3\n"
-                "\tldr r1, _080C4190 @ =0x00007fff\n"
-                "\tcmp r0, r1\n"
-                "\tbls _080C4146\n"
-                "\tmovs r0, 0x80\n"
-                "\tlsls r0, 9\n"
-                "\tadds r3, r0\n"
-                "_080C4146:\n"
-                "\tldr r1, _080C4194 @ =gTasks\n"
-                "\tlsls r0, r5, 2\n"
-                "\tadds r0, r5\n"
-                "\tlsls r0, 3\n"
-                "\tadds r0, r1\n"
-                "\tmov r1, r8\n"
-                "\tstrh r1, [r0, 0x8]\n"
-                "\tlsrs r1, r3, 16\n"
-                "\tstrh r1, [r0, 0xA]\n"
-                "\tmov r2, r9\n"
-                "\tldrb r0, [r2, 0x14]\n"
-                "\tadds r0, 0x1\n"
-                "\tstrb r0, [r2, 0x14]\n"
-                "\tmov r0, r10\n"
-                "\tadds r0, 0x1\n"
-                "\tlsls r0, 24\n"
-                "\tlsrs r0, 24\n"
-                "\tmov r10, r0\n"
-                "_080C416A:\n"
-                "\tadds r4, 0x14\n"
-                "\tadds r6, 0x60\n"
-                "\tmovs r0, 0x1\n"
-                "\tadd r8, r0\n"
-                "\tmov r1, r8\n"
-                "\tcmp r1, " ASM_STR(CONTESTANT_COUNT - 1) "\n"
-                "\tble _080C4102\n"
-                "\tb _080C4292\n"
-                "\t.align 2, 0\n"
-                "_080C417C: .4byte gSharedMem + 0x18018\n"
-                "_080C4180: .4byte 0x0600bffe\n"
-                "_080C4184: .4byte 0x000060b3\n"
-                "_080C4188: .4byte Task_UpdateContestResultBar\n"
-                "_080C418C: .4byte 0x0000ffff\n"
-                "_080C4190: .4byte 0x00007fff\n"
-                "_080C4194: .4byte gTasks\n"
-                "_080C4198:\n"
-                "\tmovs r2, 0\n"
-                "\tmov r8, r2\n"
-                "\tldr r0, _080C4220 @ =gSharedMem + 0x18018\n"
-                "\tmov r12, r0\n"
-                "\tmov r9, r2\n"
-                "\tmovs r1, 0xC0\n"
-                "\tstr r1, [sp, 0x4]\n"
-                "_080C41A6:\n"
-                "\tmov r6, r9\n"
-                "\tadd r6, r12\n"
-                "\tldrb r1, [r6, 0x12]\n"
-                "\tldrb r0, [r6, 0x10]\n"
-                "\tldr r2, _080C4224 @ =0x000060a3\n"
-                "\tcmp r0, 0\n"
-                "\tbeq _080C41B6\n"
-                "\tadds r2, 0x2\n"
-                "_080C41B6:\n"
-                "\tlsls r0, r1, 24\n"
-                "\tasrs r0, 24\n"
-                "\tcmp r7, r0\n"
-                "\tbge _080C427E\n"
-                "\tadds r0, 0x13\n"
-                "\tldr r1, [sp, 0x4]\n"
-                "\tadds r0, r1, r0\n"
-                "\tsubs r0, r7\n"
-                "\tlsls r0, 1\n"
-                "\tldr r1, _080C4228 @ =0x0600bffe\n"
-                "\tadds r0, r1\n"
-                "\tstrh r2, [r0]\n"
-                "\tldr r0, _080C422C @ =Task_UpdateContestResultBar\n"
-                "\tmovs r1, 0xA\n"
-                "\tbl CreateTask\n"
-                "\tlsls r0, 24\n"
-                "\tlsrs r5, r0, 24\n"
-                "\tldr r0, [r6, 0xC]\n"
-                "\tlsls r0, 16\n"
-                "\tldrb r1, [r6, 0x12]\n"
-                "\tbl __udivsi3\n"
-                "\tadds r1, r7, 0x1\n"
-                "\tadds r3, r0, 0\n"
-                "\tmuls r3, r1\n"
-                "\tldr r0, _080C4230 @ =0x0000ffff\n"
-                "\tands r0, r3\n"
-                "\tldr r1, _080C4234 @ =0x00007fff\n"
-                "\tcmp r0, r1\n"
-                "\tbls _080C41FA\n"
-                "\tmovs r2, 0x80\n"
-                "\tlsls r2, 9\n"
-                "\tadds r3, r2\n"
-                "_080C41FA:\n"
-                "\tldr r1, _080C4238 @ =gTasks\n"
-                "\tlsls r2, r5, 2\n"
-                "\tadds r0, r2, r5\n"
-                "\tlsls r0, 3\n"
-                "\tadds r4, r0, r1\n"
-                "\tmov r0, r8\n"
-                "\tstrh r0, [r4, 0x8]\n"
-                "\tldrb r0, [r6, 0x10]\n"
-                "\tadds r6, r1, 0\n"
-                "\tcmp r0, 0\n"
-                "\tbeq _080C423C\n"
-                "\tmovs r0, 0x1\n"
-                "\tstrh r0, [r4, 0xC]\n"
-                "\tldr r0, [sp]\n"
-                "\tadds r0, 0x1\n"
-                "\tlsls r0, 24\n"
-                "\tlsrs r0, 24\n"
-                "\tstr r0, [sp]\n"
-                "\tb _080C4246\n"
-                "\t.align 2, 0\n"
-                "_080C4220: .4byte gSharedMem + 0x18018\n"
-                "_080C4224: .4byte 0x000060a3\n"
-                "_080C4228: .4byte 0x0600bffe\n"
-                "_080C422C: .4byte Task_UpdateContestResultBar\n"
-                "_080C4230: .4byte 0x0000ffff\n"
-                "_080C4234: .4byte 0x00007fff\n"
-                "_080C4238: .4byte gTasks\n"
-                "_080C423C:\n"
-                "\tmov r0, r10\n"
-                "\tadds r0, 0x1\n"
-                "\tlsls r0, 24\n"
-                "\tlsrs r0, 24\n"
-                "\tmov r10, r0\n"
-                "_080C4246:\n"
-                "\tldr r0, _080C4264 @ =gSharedMem + 0x18018\n"
-                "\tmov r1, r9\n"
-                "\tadds r4, r1, r0\n"
-                "\tldrb r1, [r4, 0x10]\n"
-                "\tmov r12, r0\n"
-                "\tcmp r1, 0\n"
-                "\tbeq _080C4268\n"
-                "\tadds r0, r2, r5\n"
-                "\tlsls r0, 3\n"
-                "\tadds r0, r6\n"
-                "\tlsrs r2, r3, 16\n"
-                "\tldr r1, [r4, 0x8]\n"
-                "\tsubs r1, r2\n"
-                "\tb _080C4274\n"
-                "\t.align 2, 0\n"
-                "_080C4264: .4byte gSharedMem + 0x18018\n"
-                "_080C4268:\n"
-                "\tadds r0, r2, r5\n"
-                "\tlsls r0, 3\n"
-                "\tadds r0, r6\n"
-                "\tlsrs r2, r3, 16\n"
-                "\tldr r1, [r4, 0x8]\n"
-                "\tadds r1, r2\n"
-                "_080C4274:\n"
-                "\tstrh r1, [r0, 0xA]\n"
-                "\tldr r1, _080C42BC @ =gSharedMem + 0x18000\n"
-                "\tldrb r0, [r1, 0x14]\n"
-                "\tadds r0, 0x1\n"
-                "\tstrb r0, [r1, 0x14]\n"
-                "_080C427E:\n"
-                "\tmovs r2, 0x14\n"
-                "\tadd r9, r2\n"
-                "\tldr r0, [sp, 0x4]\n"
-                "\tadds r0, 0x60\n"
-                "\tstr r0, [sp, 0x4]\n"
-                "\tmovs r1, 0x1\n"
-                "\tadd r8, r1\n"
-                "\tmov r2, r8\n"
-                "\tcmp r2, " ASM_STR(CONTESTANT_COUNT - 1) "\n"
-                "\tble _080C41A6\n"
-                "_080C4292:\n"
-                "\tldr r0, [sp]\n"
-                "\tcmp r0, 0\n"
-                "\tbeq _080C429E\n"
-                "\tmovs r0, 0x16\n"
-                "\tbl PlaySE\n"
-                "_080C429E:\n"
-                "\tmov r1, r10\n"
-                "\tcmp r1, 0\n"
-                "\tbeq _080C42AA\n"
-                "\tmovs r0, 0x15\n"
-                "\tbl PlaySE\n"
-                "_080C42AA:\n"
-                "\tadd sp, 0x8\n"
-                "\tpop {r3-r5}\n"
-                "\tmov r8, r3\n"
-                "\tmov r9, r4\n"
-                "\tmov r10, r5\n"
-                "\tpop {r4-r7}\n"
-                "\tpop {r0}\n"
-                "\tbx r0\n"
-                "\t.align 2, 0\n"
-                "_080C42BC: .4byte gSharedMem + 0x18000");
-}
-#endif //NONMATCHING
-
-#undef ASM_STR
-#undef ASM_STR_
 
 void Task_UpdateContestResultBar(u8 taskId /*r12*/)
 {
