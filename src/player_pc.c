@@ -942,13 +942,13 @@ static void ItemStorage_PrintItemPcResponse(u16 itemId)
             string = gText_GoBackPrevMenu;
             break;
         case MSG_HOW_MANY_TO_WITHDRAW:
-            string = gOtherText_HowManyToWithdraw;
+            string = gText_WithdrawHowMany;
             break;
         case MSG_WITHDREW_ITEM:
             string = gText_WithdrawXItems;
             break;
         case MSG_HOW_MANY_TO_TOSS:
-            string = gOtherText_HowManyToToss;
+            string = gText_TossHowMany;
             break;
         case MSG_THREW_AWAY_ITEM:
             string = gText_ThrewAwayVar2Var1s;
@@ -963,7 +963,7 @@ static void ItemStorage_PrintItemPcResponse(u16 itemId)
             string = gText_ConfirmTossItems;
             break;
         case MSG_SWITCH_WHICH_ITEM:
-            string = gOtherText_SwitchWhichItem;
+            string = gText_SwitchWhichItem;
             break;
         default:
             string = GetItemDescription(itemId);

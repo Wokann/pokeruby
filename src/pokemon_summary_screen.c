@@ -2210,7 +2210,7 @@ static void SummaryScreen_PrintPokemonSkillsLabels(void)
 {
     SummaryScreen_PrintColoredText(gText_ExpPoints, PSS_TEXT_COLOR_WHITE, 11, 14);
     SummaryScreen_PrintColoredText(gText_NextLv, PSS_TEXT_COLOR_WHITE, 11, 16);
-    Menu_PrintText(gOtherText_Terminator18, 21, 16);
+    Menu_PrintText(gText_NextLvEmpty, 21, 16);
 
     SummaryScreen_PrintColoredTextCentered(gText_HP4, PSS_TEXT_COLOR_WHITE, 11, 7, 42);
     SummaryScreen_PrintColoredTextCentered(gText_Attack3, PSS_TEXT_COLOR_WHITE, 11, 9, 42);
@@ -2791,7 +2791,7 @@ static void PrintRibbonCount(struct Pokemon *mon)
         u8 ribbonsStringLength;
         u8 *text;
 
-        StringCopy(gStringVar1, gOtherText_Ribbons00);
+        StringCopy(gStringVar1, gText_Ribbons00);
         ribbonsStringLength = StringLength(gStringVar1);
 
         text = &gStringVar1[ribbonsStringLength - 2];

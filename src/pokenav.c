@@ -1368,21 +1368,21 @@ bool8 PrintTrainerEyesDescriptionStep(void)
     default:
         return FALSE;
     case 0:
-        Menu_PrintTextPixelCoords(gOtherText_Strategy, 0x61, tilemapRow * 8, 0);
+        Menu_PrintTextPixelCoords(gText_PokenavTrainersEyes_Strategy, 0x61, tilemapRow * 8, 0);
         break;
     case 1:
         AlignStringInMenuWindow(gPokenavState->pokenavTextBuffer, gPokenavState->trainerEyeDescriptionLines[0], 0x88, 0);
         Menu_PrintTextPixelCoords(gPokenavState->pokenavTextBuffer, 0x61, tilemapRow * 8, 0);
         break;
     case 2:
-        Menu_PrintTextPixelCoords(gOtherText_TrainersPokemon, 0x61, tilemapRow * 8, 0);
+        Menu_PrintTextPixelCoords(gText_PokenavTrainersEyes_TrainerPokemon, 0x61, tilemapRow * 8, 0);
         break;
     case 3:
         AlignStringInMenuWindow(gPokenavState->pokenavTextBuffer, gPokenavState->trainerEyeDescriptionLines[1], 0x88, 0);
         Menu_PrintTextPixelCoords(gPokenavState->pokenavTextBuffer, 0x61, tilemapRow * 8, 0);
         break;
     case 4:
-        Menu_PrintTextPixelCoords(gOtherText_SelfIntroduction, 0x61, tilemapRow * 8, 0);
+        Menu_PrintTextPixelCoords(gText_PokenavTrainersEyes_SelfIntroduction, 0x61, tilemapRow * 8, 0);
         break;
     case 5:
         AlignStringInMenuWindow(gPokenavState->pokenavTextBuffer, gPokenavState->trainerEyeDescriptionLines[2], 0x88, 0);
