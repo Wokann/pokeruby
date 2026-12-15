@@ -32,5 +32,5 @@ endif
 graphics/fonts/font4_lat_rev1.4bpp: graphics/fonts/font4_lat_rev1.png
 	$(RSFONT) $< $@ 220 0
 
-graphics/fonts/font6_braille.1bpp: graphics/fonts/font6_braille.png
+graphics/fonts/braille.1bpp: graphics/fonts/braille.png
 	$(RSFONT) $< $@ 192 0

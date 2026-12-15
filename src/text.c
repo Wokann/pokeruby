@@ -227,7 +227,7 @@ static const u8 sFont0LatinGlyphs[] = INCBIN_U8("graphics/fonts/font0_lat.1bpp")
 static const u8 sFont1LatinGlyphs[] = INCBIN_U8("graphics/fonts/font1_lat.1bpp");
 static const u8 sFont0JapaneseGlyphs[] = INCBIN_U8("graphics/fonts/font0_jpn.1bpp");
 static const u8 sFont1JapaneseGlyphs[] = INCBIN_U8("graphics/fonts/font1_jpn.1bpp");
-static const u8 sBrailleGlyphs[] = INCBIN_U8("graphics/fonts/font6_braille.1bpp");
+static const u8 sBrailleGlyphs[] = INCBIN_U8("graphics/fonts/braille.1bpp");
 static const u32 sDownArrowTiles[] = INCGFX_U32("graphics/fonts/down_arrow.png", ".4bpp");
 
 // clang-format off
