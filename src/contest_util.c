@@ -78,12 +78,9 @@ enum {
 
 #define ABS(x) ((x) < 0 ? -(x) : (x))
 
-#define GET_CONTEST_WINNER_ID(var) {           \
-    for ((var) = 0; (var) < CONTESTANT_COUNT; (var)++)     \
-    {                                       \
-        if (gContestFinalStandings[i] == 0) \
-            break;                          \
-    }                                       \
+#define GET_CONTEST_WINNER_ID(i) {                                                    \
+    for ((i) = 0; (i) < CONTESTANT_COUNT && gContestFinalStandings[(i)] != 0; (i)++)  \
+        ;                                                                             \
 }
 
 struct ContestResultsInternal {
@@ -1974,121 +1971,26 @@ static void Task_DrawFinalStandingNumber(u8 taskId)
 #undef tMonIndex
 #undef tState
 
-// Keep the shared contestant bound in the matching assembly too.
-#define ASM_STR_(x) #x
-#define ASM_STR(x) ASM_STR_(x)
-
-#ifdef NONMATCHING
 static void Task_StartHighlightWinnersBox(u8 taskId)
 {
-    int i, j, k;
+    int winner, row, col;
 
-    for (i = 0; i < CONTESTANT_COUNT && gContestFinalStandings[i] != 0; i++)
-        ;
+    GET_CONTEST_WINNER_ID(winner);
 
-    for (j = 0; j < 3; j++)
+    for (row = 0; row < 3; row++)
     {
-        for (k = 0; k < 30; k++)
+        for (col = 0; col < DISPLAY_TILE_WIDTH; col++)
         {
-            ((u16 *)((VRAM + 0xE100) + 2 * (96 * i + 32 * j)))[k] &= 0x0FFF;
-            ((u16 *)((VRAM + 0xE100) + 2 * (96 * i + 32 * j)))[k] |= 0x9000;
+            int tileIndex = col + 32 * row + 3 * 32 * winner;
+            ((u16 *)BG_SCREEN_ADDR(28) + 4 * 32)[tileIndex] &= 0x0FFF;
+            ((u16 *)BG_SCREEN_ADDR(28) + 4 * 32)[tileIndex] |= 0x9000;
         }
     }
-    gTasks[taskId].data[10] = i;
+    gTasks[taskId].data[10] = winner;
     gTasks[taskId].data[12] = 1;
     gTasks[taskId].func = Task_HighlightWinnersBox;
     eContestResults.highlightWinnerTaskId = taskId;
 }
-#else
-NAKED
-static void Task_StartHighlightWinnersBox(u8 taskId)
-{
-    asm_unified("\tpush {r4-r7,lr}\n"
-                "\tmov r7, r10\n"
-                "\tmov r6, r9\n"
-                "\tmov r5, r8\n"
-                "\tpush {r5-r7}\n"
-                "\tlsls r0, 24\n"
-                "\tlsrs r0, 24\n"
-                "\tmov r12, r0\n"
-                "\tmovs r5, 0\n"
-                "\tldr r1, _080C3BC0 @ =gContestFinalStandings\n"
-                "\tldrb r0, [r1]\n"
-                "\tldr r2, _080C3BC4 @ =gTasks\n"
-                "\tmov r10, r2\n"
-                "\tcmp r0, 0\n"
-                "\tbeq _080C3B5C\n"
-                "_080C3B4E:\n"
-                "\tadds r5, 0x1\n"
-                "\tcmp r5, " ASM_STR(CONTESTANT_COUNT - 1) "\n"
-                "\tbgt _080C3B5C\n"
-                "\tadds r0, r5, r1\n"
-                "\tldrb r0, [r0]\n"
-                "\tcmp r0, 0\n"
-                "\tbne _080C3B4E\n"
-                "_080C3B5C:\n"
-                "\tmovs r1, 0\n"
-                "\tlsls r0, r5, 1\n"
-                "\tmov r2, r12\n"
-                "\tlsls r2, 2\n"
-                "\tmov r9, r2\n"
-                "\tadds r0, r5\n"
-                "\tlsls r0, 5\n"
-                "\tmov r8, r0\n"
-                "\tldr r7, _080C3BC8 @ =0x00000fff\n"
-                "\tmovs r0, 0x90\n"
-                "\tlsls r0, 8\n"
-                "\tadds r6, r0, 0\n"
-                "_080C3B74:\n"
-                "\tlsls r0, r1, 5\n"
-                "\tadds r4, r1, 0x1\n"
-                "\tadd r0, r8\n"
-                "\t@ the next two instructions are swapped\n"
-                "\tmovs r3, 0x1D\n"
-                "\tlsls r0, 1\n"
-                "\tldr r1, _080C3BCC @ =0x0600e100\n"
-                "\tadds r2, r0, r1\n"
-                "_080C3B82:\n"
-                "\tldrh r1, [r2]\n"
-                "\tadds r0, r7, 0\n"
-                "\tands r0, r1\n"
-                "\torrs r0, r6\n"
-                "\tstrh r0, [r2]\n"
-                "\tadds r2, 0x2\n"
-                "\tsubs r3, 0x1\n"
-                "\tcmp r3, 0\n"
-                "\tbge _080C3B82\n"
-                "\tadds r1, r4, 0\n"
-                "\tcmp r1, 0x2\n"
-                "\tble _080C3B74\n"
-                "\tmov r0, r9\n"
-                "\tadd r0, r12\n"
-                "\tlsls r0, 3\n"
-                "\tadd r0, r10\n"
-                "\tstrh r5, [r0, 0x1C]\n"
-                "\tmovs r1, 0x1\n"
-                "\tstrh r1, [r0, 0x20]\n"
-                "\tldr r2, _080C3BD0 @ =Task_HighlightWinnersBox\n"
-                "\tstr r2, [r0]\n"
-                "\tmov r1, r12\n"
-                "\tldr r0, _080C3BD4 @ =gSharedMem + 0x18000\n"
-                "\tstrb r1, [r0, 0x3]\n"
-                "\tpop {r3-r5}\n"
-                "\tmov r8, r3\n"
-                "\tmov r9, r4\n"
-                "\tmov r10, r5\n"
-                "\tpop {r4-r7}\n"
-                "\tpop {r0}\n"
-                "\tbx r0\n"
-                "\t.align 2, 0\n"
-                "_080C3BC0: .4byte gContestFinalStandings\n"
-                "_080C3BC4: .4byte gTasks\n"
-                "_080C3BC8: .4byte 0x00000fff\n"
-                "_080C3BCC: .4byte 0x0600e100\n"
-                "_080C3BD0: .4byte Task_HighlightWinnersBox\n"
-                "_080C3BD4: .4byte gSharedMem + 0x18000");
-}
-#endif //NONMATCHING
 
 void Task_HighlightWinnersBox(u8 taskId)
 {
@@ -2379,6 +2281,9 @@ static void UpdateContestResultBars(bool8 isRound2, u8 numUpdates)
         PlaySE(SE_PIN);
 }
 #else
+// Keep the shared contestant bound in the matching assembly too.
+#define ASM_STR_(x) #x
+#define ASM_STR(x) ASM_STR_(x)
 // Assorted register differences
 NAKED
 static void UpdateContestResultBars(bool8 isRound2, u8 numUpdates)
