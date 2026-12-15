@@ -57,6 +57,7 @@ enum
 // Ruby/Sapphire party message IDs differ from Emerald's table positions.
 #define PARTY_MSG_CHOOSE_MON              0
 #define PARTY_MSG_MOVE_TO_WHERE           1
+#define PARTY_MSG_TEACH_WHICH_MON_2       2
 #define PARTY_MSG_USE_ON_WHICH_MON        3
 #define PARTY_MSG_GIVE_TO_WHICH_MON       4
 #define PARTY_MSG_DO_WHAT_WITH_MON        5
@@ -66,10 +67,12 @@ enum
 #define PARTY_MSG_CANT_USE_HERE           9
 #define PARTY_MSG_RESTORE_WHICH_MOVE      10
 #define PARTY_MSG_BOOST_PP_WHICH_MOVE     11
+#define PARTY_MSG_CANCEL_WITH_TERMINATOR  12
 #define PARTY_MSG_DO_WHAT_WITH_ITEM       13
 #define PARTY_MSG_NO_MON_FOR_BATTLE       14
 #define PARTY_MSG_CHOOSE_MON_2            15
 #define PARTY_MSG_NOT_ENOUGH_HP           16
+#define PARTY_MSG_THREE_MONS_ARE_NEEDED   17
 #define PARTY_MSG_MONS_CANT_BE_SAME       18
 #define PARTY_MSG_NO_SAME_HOLD_ITEMS      19
 #define PARTY_MSG_TEACH_WHICH_MON         20

@@ -462,7 +462,7 @@ extern const u8 gText_DoWhatWithItem[];
 extern const u8 gText_NoPokemonForBattle[];
 extern const u8 gText_ChoosePokemon2[];
 extern const u8 gText_NotEnoughHp[];
-extern const u8 OtherText_ThreePokeNeeded[];
+extern const u8 gText_ThreePokemonAreNeeded[];
 extern const u8 gText_PokemonCantBeSame[];
 extern const u8 gText_NoIdenticalHoldItems[];
 extern const u8 gText_TeachWhichPokemon[];

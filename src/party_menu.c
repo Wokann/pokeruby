@@ -74,7 +74,7 @@ struct PartyMenuHandlersStruct
 {
     /*0x0*/TaskFunc menuHandler;
     /*0x4*/bool8 (*menuSetup)(void);
-    /*0x8*/u8 initialPromptTextId; // element in PartyMenuPromptTexts
+    /*0x8*/u8 initialPromptTextId; // element in sActionStringTable
 };
 
 static void nullsub_12(u8 monIndex, struct Pokemon *pokemon);
@@ -202,7 +202,7 @@ void DoOpenPartyMenu(u8 menuType, u8 battleFlags, TaskFunc menuHandlerFunc, u8 t
 
 void OpenPartyMenu(u8 menuType, u8 battleFlags)
 {
-    DoOpenPartyMenu(menuType, battleFlags, PartyMenuHandlers[menuType].menuHandler, PartyMenuHandlers[menuType].initialPromptTextId);
+    DoOpenPartyMenu(menuType, battleFlags, sPartyMenuHandlers[menuType].menuHandler, sPartyMenuHandlers[menuType].initialPromptTextId);
 }
 
 // This is a Task which is repeatedly called until it eventually returns TRUE when finished.
@@ -352,7 +352,7 @@ bool8 InitPartyMenu(void)
         gMain.state++;
         break;
     case 12:
-        if (PartyMenuHandlers[ePartyMenu2.menuType].menuSetup() == TRUE)
+        if (sPartyMenuHandlers[ePartyMenu2.menuType].menuSetup() == TRUE)
             gMain.state++;
         break;
     case 13:
@@ -1829,7 +1829,7 @@ void PrintPartyMenuPromptText(u8 textId, u8 frameWidthId)
             break;
         }
 
-        Menu_PrintText(PartyMenuPromptTexts[textId], 1, 17);
+        Menu_PrintText(sActionStringTable[textId], 1, 17);
     }
 }
 
@@ -3639,7 +3639,7 @@ void ItemUseCB_PPUp(u8 taskId, u16 itemId, TaskFunc task)
     gMain.newKeys = 0;
 }
 
-static const u8 *const StatNames[] =
+static const u8 *const sStatNames[] =
 {
     gText_HP4,
     gText_Attack3,
@@ -3649,7 +3649,7 @@ static const u8 *const StatNames[] =
     gText_Speed2,
 };
 
-static const u8 StatDataTypes[] =
+static const u8 sStatDataTypes[] =
 {
     MON_DATA_MAX_HP,
     MON_DATA_ATK,
@@ -3680,7 +3680,7 @@ void ItemUseCB_RareCandy(u8 taskId, u16 itemId, TaskFunc task)
     if (GetMonData(gPartyMenu.pokemon, MON_DATA_LEVEL) != MAX_LEVEL)
     {
         for (i = 0; i < NUM_STATS; i++)
-            ePartyMenu2.pmStatGrowths[i] = GetMonData(gPartyMenu.pokemon, StatDataTypes[i]);
+            ePartyMenu2.pmStatGrowths[i] = GetMonData(gPartyMenu.pokemon, sStatDataTypes[i]);
         noEffect = ExecuteTableBasedItemEffect_(gPartyMenu.primarySelectedMonIndex, itemId, 0);
     }
     else
@@ -3748,7 +3748,7 @@ void DisplayLevelUpStatsPg1(u8 taskId)
         u8 *ptr;
 #endif
 
-        stat = GetMonData(gPartyMenu.pokemon, StatDataTypes[i]);
+        stat = GetMonData(gPartyMenu.pokemon, sStatDataTypes[i]);
 
         ePartyMenu2.pmStatGrowths[i + NUM_STATS] = stat;
         ePartyMenu2.pmStatGrowths[i] = stat - ePartyMenu2.pmStatGrowths[i];
@@ -3757,7 +3757,7 @@ void DisplayLevelUpStatsPg1(u8 taskId)
         y = ((i % 3) << 1) + 1;
 
 #if GERMAN
-        ptr = StringCopy(gStringVar1, StatNames[i]);
+        ptr = StringCopy(gStringVar1, sStatNames[i]);
         *ptr++ = EXT_CTRL_CODE_BEGIN;
         *ptr++ = EXT_CTRL_CODE_CLEAR_TO;
         *ptr++ = 0x2E;
@@ -3768,7 +3768,7 @@ void DisplayLevelUpStatsPg1(u8 taskId)
         ConvertIntToDecimalStringN(ptr, ePartyMenu2.pmStatGrowths[i], STR_CONV_MODE_RIGHT_ALIGN, 2);
         Menu_PrintText(gStringVar1, x + 1, y);
 #else
-        Menu_PrintTextPixelCoords(StatNames[i], (x + 1) * TILE_WIDTH, y * TILE_HEIGHT, 1);
+        Menu_PrintTextPixelCoords(sStatNames[i], (x + 1) * TILE_WIDTH, y * TILE_HEIGHT, 1);
         if (i == 2)
             Menu_PrintTextPixelCoords(gOtherText_TallPlusAndRightArrow, (x + 6) * TILE_WIDTH + 6, y * TILE_HEIGHT, 0);
         else
@@ -3793,7 +3793,7 @@ void DisplayLevelUpStatsPg2(u8 taskId)
         u32 stat;
         u32 newStatIndex;
 
-        stat = GetMonData(gPartyMenu.pokemon, StatDataTypes[i]);
+        stat = GetMonData(gPartyMenu.pokemon, sStatDataTypes[i]);
         newStatIndex = i + NUM_STATS;
         ePartyMenu2.pmStatGrowths[newStatIndex] = stat;
 
