@@ -7,10 +7,10 @@ CaveOfOrigin_B4F_Text_KyogreSettlesIntoSleep: @ 81B4F29
 	.string "KYOGRE wurde offensichtlich\n"
 	.string "wieder in Schlaf versetzt...$"
 
-UnknownString_81B4F5C: @ 81B4F5C
+Text_ArchieThis: @ 81B4F5C
 	.string "ADRIAN: Das...$"
 
-UnknownString_81B4F6C: @ 81B4F6C
+Text_ArchieThisIsGoodbye: @ 81B4F6C
 	.string "ADRIAN: ... ... ... ... ... ...\n"
 	.string "... ... ... ... ... ... ... ...\p"
 	.string "Das heißt wohl Goodbye. Das ist das\n"
