@@ -107,17 +107,17 @@ static u32 CalcByteArraySum(const u8 *data, u32 length)
     return sum;
 }
 
-static u32 ReadMysteryEventScriptWord(u8 *ptr)
+static u32 ReadMysteryEventScriptWord(u8 *src)
 {
-    return ptr[0] | (ptr[1] << 8) | (ptr[2] << 16) | (ptr[3] << 24);
+    return src[0] | (src[1] << 8) | (src[2] << 16) | (src[3] << 24);
 }
 
-static void WriteMysteryEventScriptWord(u8 *ptr, u32 val)
+static void WriteMysteryEventScriptWord(u8 *dest, u32 word)
 {
-    ptr[0] = val;
-    ptr[1] = val >> 8;
-    ptr[2] = val >> 16;
-    ptr[3] = val >> 24;
+    dest[0] = word;
+    dest[1] = word >> 8;
+    dest[2] = word >> 16;
+    dest[3] = word >> 24;
 }
 
 bool8 TrySetMysteryEventScriptChecksum(u8 *script, const u8 * sourceScript)
