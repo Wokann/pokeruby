@@ -25,11 +25,9 @@
 #include "pokeblock.h"
 #define TAG_UP_DOWN 0
 
-#ifdef GERMAN
-extern const u8 gUsePokeblockUpDown_Gfx[0x200];
-#else
-const u16 gUsePokeblockUpDown_Pal[] = INCBIN_U16("graphics/pokeblock/use_screen/updown.gbapal");
-const u8 gUsePokeblockUpDown_Gfx[] = INCBIN_U8("graphics/pokeblock/use_screen/updown.4bpp");
+#ifdef ENGLISH
+const u16 gUsePokeblockUpDown_Pal[] = INCGFX_U16("graphics/pokeblock/use_screen/updown.png", ".gbapal");
+const u8 gUsePokeblockUpDown_Gfx[] = INCGFX_U8("graphics/pokeblock/use_screen/updown.png", ".4bpp");
 #endif
 
 static const u32 sConditionToMonData[CONDITION_COUNT] =
