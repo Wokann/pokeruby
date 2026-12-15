@@ -34,40 +34,40 @@ $(ASSETS_DIR_NAME)/$(TILESETDIR)/secondary/pokemon_day_care/tiles.png%.lz: GFX_O
 $(ASSETS_DIR_NAME)/$(TILESETDIR)/secondary/inside_of_truck/tiles.png%.lz: GFX_OPTS := -overflow 10
 $(ASSETS_DIR_NAME)/$(TILESETDIR)/secondary/battle_tower/tiles.png%.lz: GFX_OPTS := -overflow 16
 
-graphics/fonts/font0_jpn.1bpp: graphics/fonts/font0_jpn.png
+graphics/fonts/font0_jpn.1bpp: graphics/fonts/font0_jpn.png $(RSFONT)
 	$(RSFONT) $< $@ 240 1
 
-graphics/fonts/font1_jpn.1bpp: graphics/fonts/font1_jpn.png
+graphics/fonts/font1_jpn.1bpp: graphics/fonts/font1_jpn.png $(RSFONT)
 	$(RSFONT) $< $@ 256 0
 
-graphics/fonts/font3_jpn.4bpp: graphics/fonts/font3_jpn.png
+graphics/fonts/font3_jpn.4bpp: graphics/fonts/font3_jpn.png $(RSFONT)
 	$(RSFONT) $< $@ 252 2
 
-graphics/fonts/font4_jpn.4bpp: graphics/fonts/font4_jpn.png
+graphics/fonts/font4_jpn.4bpp: graphics/fonts/font4_jpn.png $(RSFONT)
 	$(RSFONT) $< $@ 220 0
 
-graphics/fonts/font0_lat.1bpp: graphics/fonts/font0_lat.png
+graphics/fonts/font0_lat.1bpp: graphics/fonts/font0_lat.png $(RSFONT)
 	$(RSFONT) $< $@ 256 1
 
-graphics/fonts/font1_lat.1bpp: graphics/fonts/font1_lat.png
+graphics/fonts/font1_lat.1bpp: graphics/fonts/font1_lat.png $(RSFONT)
 	$(RSFONT) $< $@ 256 0
 
-graphics/fonts/font3_lat.4bpp: graphics/fonts/font3_lat.png
+graphics/fonts/font3_lat.4bpp: graphics/fonts/font3_lat.png $(RSFONT)
 	$(RSFONT) $< $@ 254 1
 
-graphics/fonts/german/font3_lat.4bpp: graphics/fonts/german/font3_lat.png
+graphics/fonts/german/font3_lat.4bpp: graphics/fonts/german/font3_lat.png $(RSFONT)
 	$(RSFONT) $< $@ 254 1
 
-graphics/fonts/font3_lat_rev1.4bpp: graphics/fonts/font3_lat_rev1.png
+graphics/fonts/font3_lat_rev1.4bpp: graphics/fonts/font3_lat_rev1.png $(RSFONT)
 	$(RSFONT) $< $@ 254 1
 
-graphics/fonts/font4_lat.4bpp: graphics/fonts/font4_lat.png
+graphics/fonts/font4_lat.4bpp: graphics/fonts/font4_lat.png $(RSFONT)
 	$(RSFONT) $< $@ 220 0
 
-graphics/fonts/font4_lat_rev1.4bpp: graphics/fonts/font4_lat_rev1.png
+graphics/fonts/font4_lat_rev1.4bpp: graphics/fonts/font4_lat_rev1.png $(RSFONT)
 	$(RSFONT) $< $@ 220 0
 
-graphics/fonts/font6_braille.1bpp: graphics/fonts/font6_braille.png
+graphics/fonts/braille.1bpp: graphics/fonts/braille.png $(RSFONT)
 	$(RSFONT) $< $@ 192 0
 
 #### Pokemon Storage System ####
