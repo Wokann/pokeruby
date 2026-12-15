@@ -77,7 +77,7 @@ struct PartyMenuHandlersStruct
     /*0x8*/u8 initialPromptTextId; // element in sActionStringTable
 };
 
-static void nullsub_12(u8 monIndex, struct Pokemon *pokemon);
+static void DummyPartyMenuAfterMonHP(u8 monIndex, struct Pokemon *pokemon);
 static void TryPrintPartyMenuMonNickname(u8 monIndex, struct Pokemon *pokemon);
 static void PartyMenuTryPrintHP(u8 monIndex, struct Pokemon *pokemon);
 static void Task_SlideSelectedSlotsOnscreenMainAndWide(u8 taskId);
@@ -255,7 +255,7 @@ bool8 SetupDefaultPartyMenu(void)
         ePartyMenu2.pmSetupState++;
         break;
     case 7:
-        nullsub_13();
+        DummyPartyMenuAfterMonsHP();
         ePartyMenu2.pmSetupState++;
         break;
     case 8:
@@ -1741,12 +1741,12 @@ void Task_SwitchPartyMon(u8 taskId)
     PartyMenuPrintMonLevelOrStatus(ePartyMenu.lowerMonIndex, &gPlayerParty[ePartyMenu.lowerMonIndex]);
     TryPrintPartyMenuMonNickname(ePartyMenu.lowerMonIndex, &gPlayerParty[ePartyMenu.lowerMonIndex]);
     PartyMenuTryPrintHP(ePartyMenu.lowerMonIndex, &gPlayerParty[ePartyMenu.lowerMonIndex]);
-    nullsub_12(ePartyMenu.lowerMonIndex, &gPlayerParty[ePartyMenu.lowerMonIndex]);
+    DummyPartyMenuAfterMonHP(ePartyMenu.lowerMonIndex, &gPlayerParty[ePartyMenu.lowerMonIndex]);
 
     PartyMenuPrintMonLevelOrStatus(ePartyMenu.higherMonIndex, &gPlayerParty[ePartyMenu.higherMonIndex]);
     TryPrintPartyMenuMonNickname(ePartyMenu.higherMonIndex, &gPlayerParty[ePartyMenu.higherMonIndex]);
     PartyMenuTryPrintHP(ePartyMenu.higherMonIndex, &gPlayerParty[ePartyMenu.higherMonIndex]);
-    nullsub_12(ePartyMenu.higherMonIndex, &gPlayerParty[ePartyMenu.higherMonIndex]);
+    DummyPartyMenuAfterMonHP(ePartyMenu.higherMonIndex, &gPlayerParty[ePartyMenu.higherMonIndex]);
 
     PartyMenuDrawHPBars();
     FinishSwitchingPartyMons(taskId);
@@ -2432,8 +2432,8 @@ void PartyMenuTryPrintMonsHP(void)
 
 void unref_sub_806E564(void) { }
 void unref_sub_806E568(void) { }
-void nullsub_12(u8 monIndex, struct Pokemon *pokemon) { }
-void nullsub_13(void) { }
+void DummyPartyMenuAfterMonHP(u8 monIndex, struct Pokemon *pokemon) { }
+void DummyPartyMenuAfterMonsHP(void) { }
 
 void PartyMenuDoDrawHPBar(u8 monIndex, u8 menuLayout, u16 currentHP, u16 maxHP)
 {
