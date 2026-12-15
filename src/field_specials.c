@@ -1164,13 +1164,11 @@ void Task_HandleElevatorMenuInput(u8 taskId)
     }
 }
 
-/* Removing the NONMATCHING block will swap the roles of r4 and r5 throughout.
-Could possibly be fixed by writing code which increases the amount of references to newPos,
-or decreasing the amount of references to i.*/
 bool8 ScrollElevatorMenu(u8 prevMenuPos, u8 dpadInput)
 {
     u8 i;
     bool8 flag = FALSE;
+    u8 itemIndex;
     u8 newPos = 0;
     if (gScrollableMultichoice_NumItems < MAX_SCROLL_MULTI_ON_SCREEN)
     {
@@ -1196,14 +1194,11 @@ bool8 ScrollElevatorMenu(u8 prevMenuPos, u8 dpadInput)
     {
         UpdateElevatorMenuScrollIndicators(newPos, MAX_SCROLL_MULTI_ON_SCREEN);
         Menu_BlankWindowRect(2, 1, 7, 10);
-        for (i = 0; i < MAX_SCROLL_MULTI_ON_SCREEN && sElevatorMenuItems[newPos].floorTextId != (int)ARRAY_COUNT(gDeptStoreFloorNames); newPos++, i++)
+
+        itemIndex = newPos;
+        for (i = 0; i < MAX_SCROLL_MULTI_ON_SCREEN && sElevatorMenuItems[itemIndex].floorTextId != (int)ARRAY_COUNT(gDeptStoreFloorNames); itemIndex++, i++)
         {
-            Menu_PrintText(gDeptStoreFloorNames[sElevatorMenuItems[newPos].floorTextId], 1, i * 2 + 1);
-#ifndef NONMATCHING
-            asm(""::"r"(newPos));
-            asm(""::"r"(newPos));
-            asm(""::"r"(newPos));
-#endif
+            Menu_PrintText(gDeptStoreFloorNames[sElevatorMenuItems[itemIndex].floorTextId], 1, i * 2 + 1);
         }
     }
     return flag;
@@ -1541,13 +1536,11 @@ void Task_HandleGlassWorkshopMenuInput(u8 taskId)
     }
 }
 
-/* Removing the NONMATCHING block will swap the roles of r4 and r5 throughout.
-Could possibly be fixed by writing code which increases the amount of references to newPos,
-or decreasing the amount of references to i.*/
 bool8 ScrollGlassWorkshopMenu(u8 prevCursorPos, u8 dpadInput)
 {
     u8 i;
     u8 flag = FALSE;
+    u8 itemIndex;
     u8 newPos = 0;
     if (gScrollableMultichoice_NumItems < MAX_SCROLL_MULTI_ON_SCREEN)
     {
@@ -1573,14 +1566,11 @@ bool8 ScrollGlassWorkshopMenu(u8 prevCursorPos, u8 dpadInput)
     {
         GlassWorkshopUpdateScrollIndicators(newPos, MAX_SCROLL_MULTI_ON_SCREEN);
         Menu_BlankWindowRect(2, 1, 9, 10);
-        for (i = 0; i < MAX_SCROLL_MULTI_ON_SCREEN; newPos++, i++)
+
+        itemIndex = newPos;
+        for (i = 0; i < MAX_SCROLL_MULTI_ON_SCREEN; itemIndex++, i++)
         {
-            Menu_PrintText(gGlassWorkshopMenuOptions[newPos], 1, 2 * i + 1);
-#ifndef NONMATCHING
-            asm(""::"r"(newPos));
-            asm(""::"r"(newPos));
-            asm(""::"r"(newPos));
-#endif
+            Menu_PrintText(gGlassWorkshopMenuOptions[itemIndex], 1, 2 * i + 1);
         }
     }
     return flag;
