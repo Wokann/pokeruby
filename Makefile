@@ -166,7 +166,8 @@ ALL_BUILDS := ruby ruby_debug ruby_rev1 ruby_rev2 sapphire sapphire_debug sapphi
 MODERN_BUILDS := $(ALL_BUILDS:%=%_modern)
 
 # Available targets
-.PHONY: all clean tidy syms libagbsyscall $(ALL_BUILDS)
+.PHONY: all rom compare clean tidy syms libagbsyscall $(ALL_BUILDS)
+.PHONY: $(ALL_BUILDS:%=compare_%)
 
 infoshell = $(foreach line, $(shell $1 | sed "s/ /__SPACE__/g"), $(info $(subst __SPACE__, ,$(line))))
 
