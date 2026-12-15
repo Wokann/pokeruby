@@ -47,13 +47,8 @@ static void Task_ReestablishLink(u8 taskId);
 static void Task_ReestablishLinkAwaitConnection(u8 taskId);
 static void Task_ReestablishLinkLeader(u8 taskId);
 static void Task_ReestablishLinkAwaitConfirmation(u8 taskId);
-static void Task_StartWiredCableClubBattle(u8 taskId);
 static void CB2_ReturnFromCableClubBattle(void);
-static void Task_EnterCableClubSeat(u8 taskId);
-static void Task_StartWiredTrade(u8 taskId);
-static void Task_StartWiredTradeFromCableClubSeat(u8 taskId);
 static void CreateTask_StartWiredTrade(void);
-static void Task_WaitExitToScript(u8 taskId);
 #if DEBUG
 static u8 Debug_GetLinkBlockReceivedFlags(void);
 #endif
