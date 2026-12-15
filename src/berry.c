@@ -32,50 +32,6 @@ static u8 GetBerryCountByBerryTreeId(u8 id);
 static u16 GetStageDurationByBerryType(u8 berry);
 
 #ifdef ENGLISH
-#define NAME_CHERI_BERRY   _("CHERI")
-#define NAME_CHESTO_BERRY  _("CHESTO")
-#define NAME_PECHA_BERRY   _("PECHA")
-#define NAME_RAWST_BERRY   _("RAWST")
-#define NAME_ASPEAR_BERRY  _("ASPEAR")
-#define NAME_LEPPA_BERRY   _("LEPPA")
-#define NAME_ORAN_BERRY    _("ORAN")
-#define NAME_PERSIM_BERRY  _("PERSIM")
-#define NAME_LUM_BERRY     _("LUM")
-#define NAME_SITRUS_BERRY  _("SITRUS")
-#define NAME_FIGY_BERRY    _("FIGY")
-#define NAME_WIKI_BERRY    _("WIKI")
-#define NAME_MAGO_BERRY    _("MAGO")
-#define NAME_AGUAV_BERRY   _("AGUAV")
-#define NAME_IAPAPA_BERRY  _("IAPAPA")
-#define NAME_RAZZ_BERRY    _("RAZZ")
-#define NAME_BLUK_BERRY    _("BLUK")
-#define NAME_NANAB_BERRY   _("NANAB")
-#define NAME_WEPEAR_BERRY  _("WEPEAR")
-#define NAME_PINAP_BERRY   _("PINAP")
-#define NAME_POMEG_BERRY   _("POMEG")
-#define NAME_KELPSY_BERRY  _("KELPSY")
-#define NAME_QUALOT_BERRY  _("QUALOT")
-#define NAME_HONDEW_BERRY  _("HONDEW")
-#define NAME_GREPA_BERRY   _("GREPA")
-#define NAME_TAMATO_BERRY  _("TAMATO")
-#define NAME_CORNN_BERRY   _("CORNN")
-#define NAME_MAGOST_BERRY  _("MAGOST")
-#define NAME_RABUTA_BERRY  _("RABUTA")
-#define NAME_NOMEL_BERRY   _("NOMEL")
-#define NAME_SPELON_BERRY  _("SPELON")
-#define NAME_PAMTRE_BERRY  _("PAMTRE")
-#define NAME_WATMEL_BERRY  _("WATMEL")
-#define NAME_DURIN_BERRY   _("DURIN")
-#define NAME_BELUE_BERRY   _("BELUE")
-#define NAME_LIECHI_BERRY  _("LIECHI")
-#define NAME_GANLON_BERRY  _("GANLON")
-#define NAME_SALAC_BERRY   _("SALAC")
-#define NAME_PETAYA_BERRY  _("PETAYA")
-#define NAME_APICOT_BERRY  _("APICOT")
-#define NAME_LANSAT_BERRY  _("LANSAT")
-#define NAME_STARF_BERRY   _("STARF")
-#define NAME_ENIGMA_BERRY  _("ENIGMA")
-
 static const u8 sBerryDescriptionPart1_Cheri[] = _("Blooms with delicate pretty flowers.");
 static const u8 sBerryDescriptionPart2_Cheri[] = _("The bright red BERRY is very spicy.");
 static const u8 sBerryDescriptionPart1_Chesto[] = _("The BERRY's thick skin and fruit are");
@@ -163,50 +119,6 @@ static const u8 sBerryDescriptionPart2_Starf[] = _("world's edge. Considered a m
 static const u8 sBerryDescriptionPart1_Enigma[] = _("A completely enigmatic BERRY.");
 static const u8 sBerryDescriptionPart2_Enigma[] = _("Appears to have the power of stars.");
 #elif defined(GERMAN)
-#define NAME_CHERI_BERRY   _("AMRENA")
-#define NAME_CHESTO_BERRY  _("MARON")
-#define NAME_PECHA_BERRY   _("PIRSIF")
-#define NAME_RAWST_BERRY   _("FRAGIA")
-#define NAME_ASPEAR_BERRY  _("WILBIR")
-#define NAME_LEPPA_BERRY   _("JONAGO")
-#define NAME_ORAN_BERRY    _("SINEL")
-#define NAME_PERSIM_BERRY  _("PERSIM")
-#define NAME_LUM_BERRY     _("PRUNUS")
-#define NAME_SITRUS_BERRY  _("TSITRU")
-#define NAME_FIGY_BERRY    _("GIEFE")
-#define NAME_WIKI_BERRY    _("WIKI")
-#define NAME_MAGO_BERRY    _("MAGO")
-#define NAME_AGUAV_BERRY   _("GAUVE")
-#define NAME_IAPAPA_BERRY  _("YAPA")
-#define NAME_RAZZ_BERRY    _("HIMMIH")
-#define NAME_BLUK_BERRY    _("MORB")
-#define NAME_NANAB_BERRY   _("NANAB")
-#define NAME_WEPEAR_BERRY  _("NIRBE")
-#define NAME_PINAP_BERRY   _("SANANA")
-#define NAME_POMEG_BERRY   _("GRANA")
-#define NAME_KELPSY_BERRY  _("SETANG")
-#define NAME_QUALOT_BERRY  _("QUALOT")
-#define NAME_HONDEW_BERRY  _("HONMEL")
-#define NAME_GREPA_BERRY   _("LABRUS")
-#define NAME_TAMATO_BERRY  _("TAMOT")
-#define NAME_CORNN_BERRY   _("SAIM")
-#define NAME_MAGOST_BERRY  _("MAGOST")
-#define NAME_RABUTA_BERRY  _("RABUTA")
-#define NAME_NOMEL_BERRY   _("TRONZI")
-#define NAME_SPELON_BERRY  _("KIWAN")
-#define NAME_PAMTRE_BERRY  _("PALLM")
-#define NAME_WATMEL_BERRY  _("WASMEL")
-#define NAME_DURIN_BERRY   _("DURIN")
-#define NAME_BELUE_BERRY   _("MYRTIL")
-#define NAME_LIECHI_BERRY  _("LYDZI")
-#define NAME_GANLON_BERRY  _("LINGAN")
-#define NAME_SALAC_BERRY   _("SALKA")
-#define NAME_PETAYA_BERRY  _("TAHAY")
-#define NAME_APICOT_BERRY  _("APIKO")
-#define NAME_LANSAT_BERRY  _("LANSAT")
-#define NAME_STARF_BERRY   _("KRAMBO")
-#define NAME_ENIGMA_BERRY  _("ENIGMA")
-
 static const u8 sBerryDescriptionPart1_Cheri[] = _("Erblüht mit hübschen, zarten Blumen.");
 static const u8 sBerryDescriptionPart2_Cheri[] = _("Diese knallrote BEERE ist sehr scharf.");
 static const u8 sBerryDescriptionPart1_Chesto[] = _("Diese BEERE hat eine dicke Haut und");
@@ -299,7 +211,7 @@ const struct Berry gBerries[] =
 {
     [ITEM_CHERI_BERRY - FIRST_BERRY_INDEX] =
     {
-        .name = NAME_CHERI_BERRY,
+        .name = LANGUAGE_STRING("CHERI", "AMRENA"),
         .firmness = BERRY_FIRMNESS_SOFT,
         .size = 20,
         .maxYield = 3,
@@ -316,7 +228,7 @@ const struct Berry gBerries[] =
     },
     [ITEM_CHESTO_BERRY - FIRST_BERRY_INDEX] =
     {
-        .name = NAME_CHESTO_BERRY,
+        .name = LANGUAGE_STRING("CHESTO", "MARON"),
         .firmness = BERRY_FIRMNESS_SUPER_HARD,
         .size = 80,
         .maxYield = 3,
@@ -333,7 +245,7 @@ const struct Berry gBerries[] =
     },
     [ITEM_PECHA_BERRY - FIRST_BERRY_INDEX] =
     {
-        .name = NAME_PECHA_BERRY,
+        .name = LANGUAGE_STRING("PECHA", "PIRSIF"),
         .firmness = BERRY_FIRMNESS_VERY_SOFT,
         .size = 40,
         .maxYield = 3,
@@ -350,7 +262,7 @@ const struct Berry gBerries[] =
     },
     [ITEM_RAWST_BERRY - FIRST_BERRY_INDEX] =
     {
-        .name = NAME_RAWST_BERRY,
+        .name = LANGUAGE_STRING("RAWST", "FRAGIA"),
         .firmness = BERRY_FIRMNESS_HARD,
         .size = 32,
         .maxYield = 3,
@@ -367,7 +279,7 @@ const struct Berry gBerries[] =
     },
     [ITEM_ASPEAR_BERRY - FIRST_BERRY_INDEX] =
     {
-        .name = NAME_ASPEAR_BERRY,
+        .name = LANGUAGE_STRING("ASPEAR", "WILBIR"),
         .firmness = BERRY_FIRMNESS_SUPER_HARD,
         .size = 50,
         .maxYield = 3,
@@ -384,7 +296,7 @@ const struct Berry gBerries[] =
     },
     [ITEM_LEPPA_BERRY - FIRST_BERRY_INDEX] =
     {
-        .name = NAME_LEPPA_BERRY,
+        .name = LANGUAGE_STRING("LEPPA", "JONAGO"),
         .firmness = BERRY_FIRMNESS_VERY_HARD,
         .size = 28,
         .maxYield = 3,
@@ -401,7 +313,7 @@ const struct Berry gBerries[] =
     },
     [ITEM_ORAN_BERRY - FIRST_BERRY_INDEX] =
     {
-        .name = NAME_ORAN_BERRY,
+        .name = LANGUAGE_STRING("ORAN", "SINEL"),
         .firmness = BERRY_FIRMNESS_SUPER_HARD,
         .size = 35,
         .maxYield = 3,
@@ -418,7 +330,7 @@ const struct Berry gBerries[] =
     },
     [ITEM_PERSIM_BERRY - FIRST_BERRY_INDEX] =
     {
-        .name = NAME_PERSIM_BERRY,
+        .name = LANGUAGE_STRING("PERSIM", "PERSIM"),
         .firmness = BERRY_FIRMNESS_HARD,
         .size = 47,
         .maxYield = 3,
@@ -435,7 +347,7 @@ const struct Berry gBerries[] =
     },
     [ITEM_LUM_BERRY - FIRST_BERRY_INDEX] =
     {
-        .name = NAME_LUM_BERRY,
+        .name = LANGUAGE_STRING("LUM", "PRUNUS"),
         .firmness = BERRY_FIRMNESS_SUPER_HARD,
         .size = 34,
         .maxYield = 2,
@@ -452,7 +364,7 @@ const struct Berry gBerries[] =
     },
     [ITEM_SITRUS_BERRY - FIRST_BERRY_INDEX] =
     {
-        .name = NAME_SITRUS_BERRY,
+        .name = LANGUAGE_STRING("SITRUS", "TSITRU"),
         .firmness = BERRY_FIRMNESS_VERY_HARD,
         .size = 95,
         .maxYield = 3,
@@ -469,7 +381,7 @@ const struct Berry gBerries[] =
     },
     [ITEM_FIGY_BERRY - FIRST_BERRY_INDEX] =
     {
-        .name = NAME_FIGY_BERRY,
+        .name = LANGUAGE_STRING("FIGY", "GIEFE"),
         .firmness = BERRY_FIRMNESS_SOFT,
         .size = 100,
         .maxYield = 3,
@@ -486,7 +398,7 @@ const struct Berry gBerries[] =
     },
     [ITEM_WIKI_BERRY - FIRST_BERRY_INDEX] =
     {
-        .name = NAME_WIKI_BERRY,
+        .name = LANGUAGE_STRING("WIKI", "WIKI"),
         .firmness = BERRY_FIRMNESS_HARD,
         .size = 115,
         .maxYield = 3,
@@ -503,7 +415,7 @@ const struct Berry gBerries[] =
     },
     [ITEM_MAGO_BERRY - FIRST_BERRY_INDEX] =
     {
-        .name = NAME_MAGO_BERRY,
+        .name = LANGUAGE_STRING("MAGO", "MAGO"),
         .firmness = BERRY_FIRMNESS_HARD,
         .size = 126,
         .maxYield = 3,
@@ -520,7 +432,7 @@ const struct Berry gBerries[] =
     },
     [ITEM_AGUAV_BERRY - FIRST_BERRY_INDEX] =
     {
-        .name = NAME_AGUAV_BERRY,
+        .name = LANGUAGE_STRING("AGUAV", "GAUVE"),
         .firmness = BERRY_FIRMNESS_SUPER_HARD,
         .size = 64,
         .maxYield = 3,
@@ -537,7 +449,7 @@ const struct Berry gBerries[] =
     },
     [ITEM_IAPAPA_BERRY - FIRST_BERRY_INDEX] =
     {
-        .name = NAME_IAPAPA_BERRY,
+        .name = LANGUAGE_STRING("IAPAPA", "YAPA"),
         .firmness = BERRY_FIRMNESS_SOFT,
         .size = 223,
         .maxYield = 3,
@@ -554,7 +466,7 @@ const struct Berry gBerries[] =
     },
     [ITEM_RAZZ_BERRY - FIRST_BERRY_INDEX] =
     {
-        .name = NAME_RAZZ_BERRY,
+        .name = LANGUAGE_STRING("RAZZ", "HIMMIH"),
         .firmness = BERRY_FIRMNESS_VERY_HARD,
         .size = 120,
         .maxYield = 6,
@@ -571,7 +483,7 @@ const struct Berry gBerries[] =
     },
     [ITEM_BLUK_BERRY - FIRST_BERRY_INDEX] =
     {
-        .name = NAME_BLUK_BERRY,
+        .name = LANGUAGE_STRING("BLUK", "MORB"),
         .firmness = BERRY_FIRMNESS_SOFT,
         .size = 108,
         .maxYield = 6,
@@ -588,7 +500,7 @@ const struct Berry gBerries[] =
     },
     [ITEM_NANAB_BERRY - FIRST_BERRY_INDEX] =
     {
-        .name = NAME_NANAB_BERRY,
+        .name = LANGUAGE_STRING("NANAB", "NANAB"),
         .firmness = BERRY_FIRMNESS_VERY_HARD,
         .size = 77,
         .maxYield = 6,
@@ -605,7 +517,7 @@ const struct Berry gBerries[] =
     },
     [ITEM_WEPEAR_BERRY - FIRST_BERRY_INDEX] =
     {
-        .name = NAME_WEPEAR_BERRY,
+        .name = LANGUAGE_STRING("WEPEAR", "NIRBE"),
         .firmness = BERRY_FIRMNESS_SUPER_HARD,
         .size = 74,
         .maxYield = 6,
@@ -622,7 +534,7 @@ const struct Berry gBerries[] =
     },
     [ITEM_PINAP_BERRY - FIRST_BERRY_INDEX] =
     {
-        .name = NAME_PINAP_BERRY,
+        .name = LANGUAGE_STRING("PINAP", "SANANA"),
         .firmness = BERRY_FIRMNESS_HARD,
         .size = 80,
         .maxYield = 6,
@@ -639,7 +551,7 @@ const struct Berry gBerries[] =
     },
     [ITEM_POMEG_BERRY - FIRST_BERRY_INDEX] =
     {
-        .name = NAME_POMEG_BERRY,
+        .name = LANGUAGE_STRING("POMEG", "GRANA"),
         .firmness = BERRY_FIRMNESS_VERY_HARD,
         .size = 135,
         .maxYield = 6,
@@ -656,7 +568,7 @@ const struct Berry gBerries[] =
     },
     [ITEM_KELPSY_BERRY - FIRST_BERRY_INDEX] =
     {
-        .name = NAME_KELPSY_BERRY,
+        .name = LANGUAGE_STRING("KELPSY", "SETANG"),
         .firmness = BERRY_FIRMNESS_HARD,
         .size = 150,
         .maxYield = 6,
@@ -673,7 +585,7 @@ const struct Berry gBerries[] =
     },
     [ITEM_QUALOT_BERRY - FIRST_BERRY_INDEX] =
     {
-        .name = NAME_QUALOT_BERRY,
+        .name = LANGUAGE_STRING("QUALOT", "QUALOT"),
         .firmness = BERRY_FIRMNESS_HARD,
         .size = 110,
         .maxYield = 6,
@@ -690,7 +602,7 @@ const struct Berry gBerries[] =
     },
     [ITEM_HONDEW_BERRY - FIRST_BERRY_INDEX] =
     {
-        .name = NAME_HONDEW_BERRY,
+        .name = LANGUAGE_STRING("HONDEW", "HONMEL"),
         .firmness = BERRY_FIRMNESS_HARD,
         .size = 162,
         .maxYield = 6,
@@ -707,7 +619,7 @@ const struct Berry gBerries[] =
     },
     [ITEM_GREPA_BERRY - FIRST_BERRY_INDEX] =
     {
-        .name = NAME_GREPA_BERRY,
+        .name = LANGUAGE_STRING("GREPA", "LABRUS"),
         .firmness = BERRY_FIRMNESS_SOFT,
         .size = 149,
         .maxYield = 6,
@@ -724,7 +636,7 @@ const struct Berry gBerries[] =
     },
     [ITEM_TAMATO_BERRY - FIRST_BERRY_INDEX] =
     {
-        .name = NAME_TAMATO_BERRY,
+        .name = LANGUAGE_STRING("TAMATO", "TAMOT"),
         .firmness = BERRY_FIRMNESS_SOFT,
         .size = 200,
         .maxYield = 4,
@@ -741,7 +653,7 @@ const struct Berry gBerries[] =
     },
     [ITEM_CORNN_BERRY - FIRST_BERRY_INDEX] =
     {
-        .name = NAME_CORNN_BERRY,
+        .name = LANGUAGE_STRING("CORNN", "SAIM"),
         .firmness = BERRY_FIRMNESS_HARD,
         .size = 75,
         .maxYield = 4,
@@ -758,7 +670,7 @@ const struct Berry gBerries[] =
     },
     [ITEM_MAGOST_BERRY - FIRST_BERRY_INDEX] =
     {
-        .name = NAME_MAGOST_BERRY,
+        .name = LANGUAGE_STRING("MAGOST", "MAGOST"),
         .firmness = BERRY_FIRMNESS_HARD,
         .size = 140,
         .maxYield = 4,
@@ -775,7 +687,7 @@ const struct Berry gBerries[] =
     },
     [ITEM_RABUTA_BERRY - FIRST_BERRY_INDEX] =
     {
-        .name = NAME_RABUTA_BERRY,
+        .name = LANGUAGE_STRING("RABUTA", "RABUTA"),
         .firmness = BERRY_FIRMNESS_SOFT,
         .size = 226,
         .maxYield = 4,
@@ -792,7 +704,7 @@ const struct Berry gBerries[] =
     },
     [ITEM_NOMEL_BERRY - FIRST_BERRY_INDEX] =
     {
-        .name = NAME_NOMEL_BERRY,
+        .name = LANGUAGE_STRING("NOMEL", "TRONZI"),
         .firmness = BERRY_FIRMNESS_SUPER_HARD,
         .size = 285,
         .maxYield = 4,
@@ -809,7 +721,7 @@ const struct Berry gBerries[] =
     },
     [ITEM_SPELON_BERRY - FIRST_BERRY_INDEX] =
     {
-        .name = NAME_SPELON_BERRY,
+        .name = LANGUAGE_STRING("SPELON", "KIWAN"),
         .firmness = BERRY_FIRMNESS_SOFT,
         .size = 133,
         .maxYield = 2,
@@ -826,7 +738,7 @@ const struct Berry gBerries[] =
     },
     [ITEM_PAMTRE_BERRY - FIRST_BERRY_INDEX] =
     {
-        .name = NAME_PAMTRE_BERRY,
+        .name = LANGUAGE_STRING("PAMTRE", "PALLM"),
         .firmness = BERRY_FIRMNESS_VERY_SOFT,
         .size = 244,
         .maxYield = 2,
@@ -843,7 +755,7 @@ const struct Berry gBerries[] =
     },
     [ITEM_WATMEL_BERRY - FIRST_BERRY_INDEX] =
     {
-        .name = NAME_WATMEL_BERRY,
+        .name = LANGUAGE_STRING("WATMEL", "WASMEL"),
         .firmness = BERRY_FIRMNESS_SOFT,
         .size = 250,
         .maxYield = 2,
@@ -860,7 +772,7 @@ const struct Berry gBerries[] =
     },
     [ITEM_DURIN_BERRY - FIRST_BERRY_INDEX] =
     {
-        .name = NAME_DURIN_BERRY,
+        .name = LANGUAGE_STRING("DURIN", "DURIN"),
         .firmness = BERRY_FIRMNESS_HARD,
         .size = 280,
         .maxYield = 2,
@@ -877,7 +789,7 @@ const struct Berry gBerries[] =
     },
     [ITEM_BELUE_BERRY - FIRST_BERRY_INDEX] =
     {
-        .name = NAME_BELUE_BERRY,
+        .name = LANGUAGE_STRING("BELUE", "MYRTIL"),
         .firmness = BERRY_FIRMNESS_VERY_SOFT,
         .size = 300,
         .maxYield = 2,
@@ -894,7 +806,7 @@ const struct Berry gBerries[] =
     },
     [ITEM_LIECHI_BERRY - FIRST_BERRY_INDEX] =
     {
-        .name = NAME_LIECHI_BERRY,
+        .name = LANGUAGE_STRING("LIECHI", "LYDZI"),
         .firmness = BERRY_FIRMNESS_VERY_HARD,
         .size = 111,
         .maxYield = 2,
@@ -911,7 +823,7 @@ const struct Berry gBerries[] =
     },
     [ITEM_GANLON_BERRY - FIRST_BERRY_INDEX] =
     {
-        .name = NAME_GANLON_BERRY,
+        .name = LANGUAGE_STRING("GANLON", "LINGAN"),
         .firmness = BERRY_FIRMNESS_VERY_HARD,
         .size = 33,
         .maxYield = 2,
@@ -928,7 +840,7 @@ const struct Berry gBerries[] =
     },
     [ITEM_SALAC_BERRY - FIRST_BERRY_INDEX] =
     {
-        .name = NAME_SALAC_BERRY,
+        .name = LANGUAGE_STRING("SALAC", "SALKA"),
         .firmness = BERRY_FIRMNESS_VERY_HARD,
         .size = 95,
         .maxYield = 2,
@@ -945,7 +857,7 @@ const struct Berry gBerries[] =
     },
     [ITEM_PETAYA_BERRY - FIRST_BERRY_INDEX] =
     {
-        .name = NAME_PETAYA_BERRY,
+        .name = LANGUAGE_STRING("PETAYA", "TAHAY"),
         .firmness = BERRY_FIRMNESS_VERY_HARD,
         .size = 237,
         .maxYield = 2,
@@ -962,7 +874,7 @@ const struct Berry gBerries[] =
     },
     [ITEM_APICOT_BERRY - FIRST_BERRY_INDEX] =
     {
-        .name = NAME_APICOT_BERRY,
+        .name = LANGUAGE_STRING("APICOT", "APIKO"),
         .firmness = BERRY_FIRMNESS_HARD,
         .size = 75,
         .maxYield = 2,
@@ -979,7 +891,7 @@ const struct Berry gBerries[] =
     },
     [ITEM_LANSAT_BERRY - FIRST_BERRY_INDEX] =
     {
-        .name = NAME_LANSAT_BERRY,
+        .name = LANGUAGE_STRING("LANSAT", "LANSAT"),
         .firmness = BERRY_FIRMNESS_SOFT,
         .size = 97,
         .maxYield = 2,
@@ -996,7 +908,7 @@ const struct Berry gBerries[] =
     },
     [ITEM_STARF_BERRY - FIRST_BERRY_INDEX] =
     {
-        .name = NAME_STARF_BERRY,
+        .name = LANGUAGE_STRING("STARF", "KRAMBO"),
         .firmness = BERRY_FIRMNESS_SUPER_HARD,
         .size = 153,
         .maxYield = 2,
@@ -1013,7 +925,7 @@ const struct Berry gBerries[] =
     },
     [ITEM_ENIGMA_BERRY - FIRST_BERRY_INDEX] =
     {
-        .name = NAME_ENIGMA_BERRY,
+        .name = LANGUAGE_STRING("ENIGMA", "ENIGMA"),
         .firmness = BERRY_FIRMNESS_UNKNOWN,
         .size = 0,
         .maxYield = 2,
