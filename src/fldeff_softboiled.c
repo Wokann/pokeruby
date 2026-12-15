@@ -11,14 +11,6 @@
 #include "task.h"
 #include "ewram.h"
 
-#if ENGLISH
-#define WINDOW_LEFT 3
-#define WINDOW_RIGHT 26
-#elif GERMAN
-#define WINDOW_LEFT 0
-#define WINDOW_RIGHT 29
-#endif
-
 // Static
 static void Task_TryUseSoftboiledOnPartyMon(u8 taskId);
 static void Task_ChooseNewMonForSoftboiled(u8 taskId);
@@ -108,7 +100,7 @@ static void Task_ChooseNewMonForSoftboiled(u8 taskId) {
         return;
     }
 
-    Menu_EraseWindowRect(WINDOW_LEFT, 14, WINDOW_RIGHT, 19);
+    Menu_EraseWindowRect(PARTY_MSG_WINDOW_LEFT, 14, PARTY_MSG_WINDOW_RIGHT, DISPLAY_TILE_HEIGHT - 1);
     PrintPartyMenuPromptText(PARTY_MSG_USE_ON_WHICH_MON, 0);
     gTasks[taskId].func = HandlePartyMenuSwitchPokemonInput;
 }
@@ -125,7 +117,7 @@ static void Task_FinishSoftboiled(u8 taskId)
     RestoreTwoMonActionPalettes();
     ePartyMenu2.backgroundRedrawState = 2;
     DestroySprite(&gSprites[ePartyMenu.slotId]);
-    Menu_EraseWindowRect(WINDOW_LEFT, 14, WINDOW_RIGHT, 19);
+    Menu_EraseWindowRect(PARTY_MSG_WINDOW_LEFT, 14, PARTY_MSG_WINDOW_RIGHT, DISPLAY_TILE_HEIGHT - 1);
     PrintPartyMenuPromptText(PARTY_MSG_CHOOSE_MON, 0);
     SwitchTaskToFollowupFunc(ePartyMenu.partyMenuTaskId);
 }

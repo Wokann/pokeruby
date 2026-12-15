@@ -135,14 +135,6 @@ extern const u8 gPartyMenuOrderText_Gfx[];
 extern const u32 gStatusGfx_Icons[];
 extern const u32 gStatusPal_Icons[];
 
-#if ENGLISH
-#define WINDOW_LEFT (3)
-#define WINDOW_RIGHT (26)
-#elif GERMAN
-#define WINDOW_LEFT (0)
-#define WINDOW_RIGHT (29)
-#endif
-
 void CB2_UpdatePartyMenu(void)
 {
     const struct PartyMonTextSettingsStruct *textSettings;
@@ -2543,8 +2535,8 @@ u8 DisplayPartyMenuMessage(const u8 *message, bool8 keepOpen)
 
     gPartyMenuMessage_IsPrinting = TRUE;
 
-    Menu_DrawStdWindowFrame(WINDOW_LEFT, 14, WINDOW_RIGHT, DISPLAY_TILE_HEIGHT - 1);
-    MenuPrintMessage(message, WINDOW_LEFT + 1, 15);
+    Menu_DrawStdWindowFrame(PARTY_MSG_WINDOW_LEFT, 14, PARTY_MSG_WINDOW_RIGHT, DISPLAY_TILE_HEIGHT - 1);
+    MenuPrintMessage(message, PARTY_MSG_WINDOW_LEFT + 1, 15);
 
     taskId = CreateTask(Task_PrintAndWaitForText, 1);
     gTasks[taskId].tKeepOpen = keepOpen;
@@ -2558,7 +2550,7 @@ static void Task_PrintAndWaitForText(u8 taskId)
     {
         gPartyMenuMessage_IsPrinting = FALSE;
         if (gTasks[taskId].tKeepOpen == FALSE)
-            Menu_EraseWindowRect(WINDOW_LEFT, 14, WINDOW_RIGHT, DISPLAY_TILE_HEIGHT - 1);
+            Menu_EraseWindowRect(PARTY_MSG_WINDOW_LEFT, 14, PARTY_MSG_WINDOW_RIGHT, DISPLAY_TILE_HEIGHT - 1);
         DestroyTask(taskId);
     }
 }
@@ -3462,7 +3454,7 @@ void UseSacredAsh(u8 taskId)
         else
         {
             gPartyMenuActionResult = PARTY_MENU_RESULT_SUCCESS;
-            Menu_EraseWindowRect(WINDOW_LEFT, 14, WINDOW_RIGHT, DISPLAY_TILE_HEIGHT - 1);
+            Menu_EraseWindowRect(PARTY_MSG_WINDOW_LEFT, 14, PARTY_MSG_WINDOW_RIGHT, DISPLAY_TILE_HEIGHT - 1);
             PlaySE(SE_USE_ITEM);
             PartyMenuUpdateLevelOrStatus(gPartyMenu.pokemon, gPartyMenu.primarySelectedMonIndex);
             DrawPartyMenuMonBackgroundAt(&sPartyMenuMonBackgroundCoords[IsDoubleBattle() * (PARTY_SIZE * 2) + gPartyMenu.primarySelectedMonIndex * 2], 9);

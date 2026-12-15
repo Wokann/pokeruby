@@ -6,6 +6,9 @@
 #include "constants/party_menu.h"
 #include "task.h"
 
+#define PARTY_MSG_WINDOW_LEFT  LANG_VAL(3, 0)
+#define PARTY_MSG_WINDOW_RIGHT LANG_VAL(26, 29)
+
 struct MultiPartnerMenuPokemon;
 
 struct PartyPopupMenu
