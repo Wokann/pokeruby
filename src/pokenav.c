@@ -71,7 +71,7 @@ extern const u8 gPokenavMessageBox_Tilemap[];
 extern void (*const gPokenavListRowPrinters[])(u16, u16);
 extern const u8 gTrainerEyesRematchIcon_Tilemap[][4];
 extern const u8 gTrainerEyesBlankRematchIcon_Tilemap[][8];
-extern const u8 *const gTrainerEyeDescriptions[];
+extern const u8 *const gTrainerEyeDescriptions[TRAINER_EYES_COUNT];
 extern const u8 gRibbonIconsSmall_Gfx[];
 extern const u16 gPokenavRibbonsSummary_Pal[];
 extern const u16 gRibbonIconPalettes[][16];
@@ -1188,7 +1188,7 @@ void ClearTrainerEyesListStats(void)
 void InitListItems(void)
 {
     s16 visibleRowCount = (gPokenavState->lastVisibleListIndex - gPokenavState->windowTopIndex) + 1;
-    if (visibleRowCount < 8)
+    if (visibleRowCount < POKENAV_LIST_ROWS)
         Menu_EraseWindowRect(12, 1, 31, 15);
 
     PrintListItems(gPokenavState->windowTopIndex, 0, visibleRowCount);
@@ -1256,7 +1256,7 @@ void InitTrainerEyesListErase(void)
 bool8 EraseTrainerEyesListStep(void)
 {
     int top;
-    if (gPokenavState->trainerEyesRowStep > 8)
+    if (gPokenavState->trainerEyesRowStep > POKENAV_LIST_ROWS)
     {
         return FALSE;
     }
@@ -1264,7 +1264,7 @@ bool8 EraseTrainerEyesListStep(void)
     if (++gPokenavState->loadState > 1)
     {
         gPokenavState->loadState = 0;
-        if (gPokenavState->trainerEyesRowStep < 8)
+        if (gPokenavState->trainerEyesRowStep < POKENAV_LIST_ROWS)
         {
             top = (gPokenavState->listTilemapRow + (gPokenavState->trainerEyesRowStep * 2)) & 0x1F;
             if (gPokenavState->trainerEyesRowStep != gPokenavState->selectedIndexOffset)
@@ -1308,7 +1308,7 @@ void InitTrainerEyesListRestore(void)
 
 bool8 RestoreTrainerEyesListStep(void)
 {
-    if (gPokenavState->trainerEyesRowStep > 7)
+    if (gPokenavState->trainerEyesRowStep >= POKENAV_LIST_ROWS)
         return FALSE;
 
     if (++gPokenavState->loadState > 1)
@@ -1318,7 +1318,7 @@ bool8 RestoreTrainerEyesListStep(void)
         PrintTrainerEyesListRow(gPokenavState->windowTopIndex + gPokenavState->trainerEyesRowStep,
                     gPokenavState->listTilemapRow + gPokenavState->trainerEyesRowStep * 2);
 
-        if ((++gPokenavState->trainerEyesRowStep) > 7)
+        if ((++gPokenavState->trainerEyesRowStep) >= POKENAV_LIST_ROWS)
         {
             PrintTrainerEyesListStats(0);
             return FALSE;
@@ -1337,11 +1337,11 @@ void LoadTrainerEyesDescriptionLines(void)
     gPokenavState->loadState = 0;
     gPokenavState->trainerEyesRowStep = 0;
     trainerEyesId = gPokenavState->trainerEyesEntries[gPokenavState->listSelectedIndex].rematchTableIdx;
-    gPokenavState->trainerEyeDescriptionLines[0] = gTrainerEyeDescriptions[trainerEyesId];
+    gPokenavState->trainerEyeDescriptionLines[CHECK_PAGE_STRATEGY] = gTrainerEyeDescriptions[trainerEyesId];
 
     // Find the start of the 3 other lines in the Trainer's Eyes description.
-    curChar = gPokenavState->trainerEyeDescriptionLines[0];
-    for (i = 0; i < 3; i++)
+    curChar = gPokenavState->trainerEyeDescriptionLines[CHECK_PAGE_STRATEGY];
+    for (i = 0; i < CHECK_PAGE_ENTRY_COUNT - 1; i++)
     {
         while (*curChar != EOS)
             curChar++;
@@ -1349,11 +1349,22 @@ void LoadTrainerEyesDescriptionLines(void)
     }
 }
 
+enum {
+    CHECK_PAGE_ROW_STRATEGY_TITLE,
+    CHECK_PAGE_ROW_STRATEGY,
+    CHECK_PAGE_ROW_POKEMON_TITLE,
+    CHECK_PAGE_ROW_POKEMON,
+    CHECK_PAGE_ROW_INTRO_TITLE,
+    CHECK_PAGE_ROW_INTRO_1,
+    CHECK_PAGE_ROW_INTRO_2,
+    CHECK_PAGE_ROW_COUNT,
+};
+
 bool8 PrintTrainerEyesDescriptionStep(void)
 {
     u32 tilemapRow;
 
-    if (gPokenavState->trainerEyesRowStep == 7)
+    if (gPokenavState->trainerEyesRowStep == CHECK_PAGE_ROW_COUNT)
         return FALSE;
     if (++gPokenavState->loadState < 2)
         return TRUE;
@@ -1367,29 +1378,29 @@ bool8 PrintTrainerEyesDescriptionStep(void)
     {
     default:
         return FALSE;
-    case 0:
+    case CHECK_PAGE_ROW_STRATEGY_TITLE:
         Menu_PrintTextPixelCoords(gText_PokenavTrainersEyes_Strategy, 0x61, tilemapRow * 8, 0);
         break;
-    case 1:
-        AlignStringInMenuWindow(gPokenavState->pokenavTextBuffer, gPokenavState->trainerEyeDescriptionLines[0], 0x88, 0);
+    case CHECK_PAGE_ROW_STRATEGY:
+        AlignStringInMenuWindow(gPokenavState->pokenavTextBuffer, gPokenavState->trainerEyeDescriptionLines[CHECK_PAGE_STRATEGY], 0x88, 0);
         Menu_PrintTextPixelCoords(gPokenavState->pokenavTextBuffer, 0x61, tilemapRow * 8, 0);
         break;
-    case 2:
+    case CHECK_PAGE_ROW_POKEMON_TITLE:
         Menu_PrintTextPixelCoords(gText_PokenavTrainersEyes_TrainerPokemon, 0x61, tilemapRow * 8, 0);
         break;
-    case 3:
-        AlignStringInMenuWindow(gPokenavState->pokenavTextBuffer, gPokenavState->trainerEyeDescriptionLines[1], 0x88, 0);
+    case CHECK_PAGE_ROW_POKEMON:
+        AlignStringInMenuWindow(gPokenavState->pokenavTextBuffer, gPokenavState->trainerEyeDescriptionLines[CHECK_PAGE_POKEMON], 0x88, 0);
         Menu_PrintTextPixelCoords(gPokenavState->pokenavTextBuffer, 0x61, tilemapRow * 8, 0);
         break;
-    case 4:
+    case CHECK_PAGE_ROW_INTRO_TITLE:
         Menu_PrintTextPixelCoords(gText_PokenavTrainersEyes_SelfIntroduction, 0x61, tilemapRow * 8, 0);
         break;
-    case 5:
-        AlignStringInMenuWindow(gPokenavState->pokenavTextBuffer, gPokenavState->trainerEyeDescriptionLines[2], 0x88, 0);
+    case CHECK_PAGE_ROW_INTRO_1:
+        AlignStringInMenuWindow(gPokenavState->pokenavTextBuffer, gPokenavState->trainerEyeDescriptionLines[CHECK_PAGE_INTRO_1], 0x88, 0);
         Menu_PrintTextPixelCoords(gPokenavState->pokenavTextBuffer, 0x61, tilemapRow * 8, 0);
         break;
-    case 6:
-        AlignStringInMenuWindow(gPokenavState->pokenavTextBuffer, gPokenavState->trainerEyeDescriptionLines[3], 0x88, 0);
+    case CHECK_PAGE_ROW_INTRO_2:
+        AlignStringInMenuWindow(gPokenavState->pokenavTextBuffer, gPokenavState->trainerEyeDescriptionLines[CHECK_PAGE_INTRO_2], 0x88, 0);
         Menu_PrintTextPixelCoords(gPokenavState->pokenavTextBuffer, 0x61, tilemapRow * 8, 0);
         return FALSE;
     }
@@ -1407,7 +1418,7 @@ void InitTrainerEyesDescriptionErase(void)
 bool8 EraseTrainerEyesDescriptionStep(void)
 {
     int top;
-    if (gPokenavState->trainerEyesRowStep > 6)
+    if (gPokenavState->trainerEyesRowStep >= CHECK_PAGE_ROW_COUNT)
         return FALSE;
 
     if (++gPokenavState->loadState > 1)
@@ -3793,9 +3804,9 @@ void FinalizePokenavMonListRanks(void)
     gPokenavState->selectedIndexOffset = 0;
     gPokenavState->windowTopIndex = 0;
     gPokenavState->listSelectedIndex = 0;
-    gPokenavState->lastVisibleListIndex = gPokenavState->listCount < 9 ? (gPokenavState->listCount - 1) : 7;
+    gPokenavState->lastVisibleListIndex = gPokenavState->listCount <= POKENAV_LIST_ROWS ? (gPokenavState->listCount - 1) : POKENAV_LIST_ROWS - 1;
     gPokenavState->lastListIndex = gPokenavState->listCount - 1;
-    gPokenavState->hasListScrollArrows = gPokenavState->lastListIndex > 7;
+    gPokenavState->hasListScrollArrows = gPokenavState->lastListIndex >= POKENAV_LIST_ROWS;
 }
 
 void LoadInitialMonInfo(void)
@@ -4504,7 +4515,7 @@ u8 PokenavList_MoveCursorDown(void)
     {
         return 0;
     }
-    if (gPokenavState->hasListScrollArrows != 0 && gPokenavState->selectedIndexOffset == 7)
+    if (gPokenavState->hasListScrollArrows != 0 && gPokenavState->selectedIndexOffset == POKENAV_LIST_ROWS - 1)
     {
         MoveListWindow(1);
         UpdatePokenavListIndicesAfterScroll(1);
@@ -4530,13 +4541,13 @@ u8 PokenavList_PageUp(void)
     {
         return 0;
     }
-    if (gPokenavState->windowTopIndex < 8)
+    if (gPokenavState->windowTopIndex < POKENAV_LIST_ROWS)
     {
         scroll = -gPokenavState->windowTopIndex;
     }
     else
     {
-        scroll = -8;
+        scroll = -POKENAV_LIST_ROWS;
     }
     MoveListWindow(scroll);
     UpdatePokenavListIndicesAfterScroll(scroll);
@@ -4551,9 +4562,9 @@ u8 PokenavList_PageDown(void)
         return 0;
     }
     scroll = gPokenavState->lastListIndex - gPokenavState->lastVisibleListIndex;
-    if (scroll > 8)
+    if (scroll > POKENAV_LIST_ROWS)
     {
-        scroll = 8;
+        scroll = POKENAV_LIST_ROWS;
     }
     MoveListWindow(scroll);
     UpdatePokenavListIndicesAfterScroll(scroll);
@@ -4595,12 +4606,12 @@ void RestorePokenavListSelection(void)
 {
     if (gPokenavState->hasListScrollArrows != 0)
     {
-        if (gPokenavState->currIndex < gPokenavState->lastListIndex - 7)
+        if (gPokenavState->currIndex < gPokenavState->lastListIndex - (POKENAV_LIST_ROWS - 1))
         {
             gPokenavState->selectedIndexOffset = 0;
             gPokenavState->windowTopIndex = gPokenavState->currIndex;
             gPokenavState->listSelectedIndex = gPokenavState->currIndex;
-            gPokenavState->lastVisibleListIndex = gPokenavState->windowTopIndex + 7;
+            gPokenavState->lastVisibleListIndex = gPokenavState->windowTopIndex + (POKENAV_LIST_ROWS - 1);
             if (gPokenavState->lastVisibleListIndex > gPokenavState->lastListIndex)
             {
                 gPokenavState->lastVisibleListIndex -= gPokenavState->lastListIndex + 1;
@@ -4608,10 +4619,10 @@ void RestorePokenavListSelection(void)
         }
         else
         {
-            gPokenavState->windowTopIndex = gPokenavState->lastListIndex - 7;
+            gPokenavState->windowTopIndex = gPokenavState->lastListIndex - (POKENAV_LIST_ROWS - 1);
             gPokenavState->lastVisibleListIndex = gPokenavState->lastListIndex;
             gPokenavState->listSelectedIndex = gPokenavState->currIndex;
-            gPokenavState->selectedIndexOffset = 7 - (gPokenavState->lastListIndex -  gPokenavState->listSelectedIndex);
+            gPokenavState->selectedIndexOffset = POKENAV_LIST_ROWS - 1 - (gPokenavState->lastListIndex -  gPokenavState->listSelectedIndex);
         }
     }
     else

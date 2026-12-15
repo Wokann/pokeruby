@@ -18,20 +18,20 @@ struct TrainerEyesLeagueTrainer
     u16 regionMapSectionId;
 };
 
-static const struct TrainerEyesLeagueTrainer sTrainerEyesLeagueTrainers[13] = {
-    {TRAINER_ROXANNE,       MAPSEC_RUSTBORO_CITY},
-    {TRAINER_BRAWLY,        MAPSEC_DEWFORD_TOWN},
-    {TRAINER_WATTSON,       MAPSEC_MAUVILLE_CITY},
-    {TRAINER_FLANNERY,      MAPSEC_LAVARIDGE_TOWN},
-    {TRAINER_NORMAN,        MAPSEC_PETALBURG_CITY},
-    {TRAINER_WINONA,        MAPSEC_FORTREE_CITY},
-    {TRAINER_TATE_AND_LIZA, MAPSEC_MOSSDEEP_CITY},
-    {TRAINER_WALLACE,       MAPSEC_SOOTOPOLIS_CITY},
-    {TRAINER_SIDNEY,        MAPSEC_EVER_GRANDE_CITY},
-    {TRAINER_PHOEBE,        MAPSEC_EVER_GRANDE_CITY},
-    {TRAINER_GLACIA,        MAPSEC_EVER_GRANDE_CITY},
-    {TRAINER_DRAKE,         MAPSEC_EVER_GRANDE_CITY},
-    {TRAINER_STEVEN,        MAPSEC_EVER_GRANDE_CITY}
+static const struct TrainerEyesLeagueTrainer sTrainerEyesLeagueTrainers[TRAINER_EYES_LEAGUE_COUNT] = {
+    [TRAINER_EYES_ROXANNE]       = {TRAINER_ROXANNE,       MAPSEC_RUSTBORO_CITY},
+    [TRAINER_EYES_BRAWLY]        = {TRAINER_BRAWLY,        MAPSEC_DEWFORD_TOWN},
+    [TRAINER_EYES_WATTSON]       = {TRAINER_WATTSON,       MAPSEC_MAUVILLE_CITY},
+    [TRAINER_EYES_FLANNERY]      = {TRAINER_FLANNERY,      MAPSEC_LAVARIDGE_TOWN},
+    [TRAINER_EYES_NORMAN]        = {TRAINER_NORMAN,        MAPSEC_PETALBURG_CITY},
+    [TRAINER_EYES_WINONA]        = {TRAINER_WINONA,        MAPSEC_FORTREE_CITY},
+    [TRAINER_EYES_TATE_AND_LIZA] = {TRAINER_TATE_AND_LIZA, MAPSEC_MOSSDEEP_CITY},
+    [TRAINER_EYES_WALLACE]       = {TRAINER_WALLACE,       MAPSEC_SOOTOPOLIS_CITY},
+    [TRAINER_EYES_SIDNEY]        = {TRAINER_SIDNEY,        MAPSEC_EVER_GRANDE_CITY},
+    [TRAINER_EYES_PHOEBE]        = {TRAINER_PHOEBE,        MAPSEC_EVER_GRANDE_CITY},
+    [TRAINER_EYES_GLACIA]        = {TRAINER_GLACIA,        MAPSEC_EVER_GRANDE_CITY},
+    [TRAINER_EYES_DRAKE]         = {TRAINER_DRAKE,         MAPSEC_EVER_GRANDE_CITY},
+    [TRAINER_EYES_STEVEN]        = {TRAINER_STEVEN,        MAPSEC_EVER_GRANDE_CITY}
 };
 
 void LoadTrainerEyesPortraitGfx(u8);
@@ -71,9 +71,9 @@ void BuildTrainerEyesList(void)
     gPokenavState->selectedIndexOffset = 0;
     gPokenavState->windowTopIndex = 0;
     gPokenavState->listSelectedIndex = 0;
-    gPokenavState->lastVisibleListIndex = gPokenavState->numRegistered <= 8 ? gPokenavState->numRegistered - 1 : 7;
+    gPokenavState->lastVisibleListIndex = gPokenavState->numRegistered <= POKENAV_LIST_ROWS ? gPokenavState->numRegistered - 1 : POKENAV_LIST_ROWS - 1;
     gPokenavState->lastListIndex = gPokenavState->numRegistered - 1;
-    gPokenavState->hasListScrollArrows = gPokenavState->lastListIndex < 8 ? 0 : 1;
+    gPokenavState->hasListScrollArrows = gPokenavState->lastListIndex < POKENAV_LIST_ROWS ? 0 : 1;
 }
 
 void InitTrainerEyesPortrait(void)
