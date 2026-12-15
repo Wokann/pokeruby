@@ -576,8 +576,9 @@ static void Task_Hof_SetMonDisplayTask(u8 taskId)
     gTasks[taskId].func = Task_Hof_DisplayMon;
 }
 
-#define tDestinationX data[1]
-#define tDestinationY data[2]
+#define sReachedDestination data[0]
+#define tDestinationX       data[1]
+#define tDestinationY       data[2]
 
 static void Task_Hof_DisplayMon(u8 taskId)
 {
@@ -606,7 +607,7 @@ static void Task_Hof_DisplayMon(u8 taskId)
     spriteId = HallOfFame_LoadPokemonPic(currMon->species, startX, startY, currMonId, currMon->tid, currMon->personality);
     gSprites[spriteId].tDestinationX = destX;
     gSprites[spriteId].tDestinationY = destY;
-    gSprites[spriteId].data[0] = 0;
+    gSprites[spriteId].sReachedDestination = FALSE;
     gSprites[spriteId].callback = SpriteCB_GetOnScreen;
     gTasks[taskId].tMonSpriteId(currMonId) = spriteId;
     Menu_EraseWindowRect(0, 14, 29, 19);
@@ -619,7 +620,7 @@ static void Task_Hof_PrintMonInfoAfterAnimating(u8 taskId)
     u16 currMonId = gTasks[taskId].tDisplayedMonId;
     struct HallofFameMon* currMon = &fameMons->mon[currMonId];
 
-    if (gSprites[gTasks[taskId].tMonSpriteId(currMonId)].data[0] != 0)
+    if (gSprites[gTasks[taskId].tMonSpriteId(currMonId)].sReachedDestination)
     {
         if (currMon->species != SPECIES_EGG)
             PlayCry_Normal(currMon->species, 0);
@@ -1264,11 +1265,12 @@ static void SpriteCB_GetOnScreen(struct Sprite* sprite)
     }
     else
     {
-        sprite->data[0] = 1;
+        sprite->sReachedDestination = TRUE;
         sprite->callback = SpriteCB_HallOfFame_Dummy;
     }
 }
 
+#undef sReachedDestination
 #undef tDestinationX
 #undef tDestinationY
 
