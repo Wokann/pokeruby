@@ -19,7 +19,7 @@ struct PaletteStructTemplate
 {
     u16 id;
     u16 *src;
-    bool16 pst_field_8_0:1;
+    bool16 fadedOnly:1;
     u16 unused:9;
     u16 size:5;
     u16 pst_field_9_7:1;
@@ -190,7 +190,7 @@ static bool8 UNUSED BeginPlttFade(u32 selectedPalettes, s8 delay, u8 startY, u8 
     return BeginNormalPaletteFade(selectedPalettes, delay, startY, targetY, blendColor);
 }
 
-static void UNUSED PaletteStruct_Run(u8 a1, u32 *unkFlags)
+static void UNUSED PaletteStruct_Run(u8 fadedOnly, u32 *copiedPalettes)
 {
     u8 i;
 
@@ -199,7 +199,7 @@ static void UNUSED PaletteStruct_Run(u8 a1, u32 *unkFlags)
         struct PaletteStruct *palstruct = &sPaletteStructs[i];
         if (palstruct->active)
         {
-            if (palstruct->template->pst_field_8_0 == a1)
+            if (palstruct->template->fadedOnly == fadedOnly)
             {
                 u8 srcIndex = palstruct->srcIndex;
                 u8 srcCount = palstruct->template->srcCount;
@@ -210,24 +210,24 @@ static void UNUSED PaletteStruct_Run(u8 a1, u32 *unkFlags)
                         continue;
                 }
                 if (palstruct->countdown1 == 0)
-                    PaletteStruct_Copy(palstruct, unkFlags);
+                    PaletteStruct_Copy(palstruct, copiedPalettes);
                 else
                     palstruct->countdown1--;
 
-                PaletteStruct_Blend(palstruct, unkFlags);
+                PaletteStruct_Blend(palstruct, copiedPalettes);
             }
         }
     }
 }
 
-static void PaletteStruct_Copy(struct PaletteStruct *palStruct, u32 *unkFlags)
+static void PaletteStruct_Copy(struct PaletteStruct *palStruct, u32 *copiedPalettes)
 {
     s32 srcIndex;
     s32 srcCount;
     u8 i = 0;
     u16 srcOffset = palStruct->srcIndex * palStruct->template->size;
 
-    if (!palStruct->template->pst_field_8_0)
+    if (!palStruct->template->fadedOnly)
     {
         while (i < palStruct->template->size)
         {
@@ -263,14 +263,14 @@ static void PaletteStruct_Copy(struct PaletteStruct *palStruct, u32 *unkFlags)
         palStruct->srcIndex = 0;
     }
 
-    *unkFlags |= 1 << (palStruct->baseDestOffset >> 4);
+    *copiedPalettes |= 1 << (palStruct->baseDestOffset >> 4);
 }
 
-static void PaletteStruct_Blend(struct PaletteStruct *palStruct, u32 *unkFlags)
+static void PaletteStruct_Blend(struct PaletteStruct *palStruct, u32 *copiedPalettes)
 {
     if (gPaletteFade.active && ((1 << (palStruct->baseDestOffset >> 4)) & gPaletteFade_selectedPalettes))
     {
-        if (!palStruct->template->pst_field_8_0)
+        if (!palStruct->template->fadedOnly)
         {
             if (gPaletteFade.delayCounter != gPaletteFade_delay)
             {
