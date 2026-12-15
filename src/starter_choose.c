@@ -531,7 +531,7 @@ static void CreateStarterPokemonLabel(u8 prevSelection, u8 selection)
 
     species = GetStarterPokemon(selection);
     category = GetPokedexCategoryName(SpeciesToNationalPokedexNum(species));
-    AddTextColorCtrlCode(labelText, 0, 15, 8);
+    AddTextColorCtrlCode(labelText, TEXT_COLOR_TRANSPARENT, TEXT_COLOR_WHITE2, TEXT_COLOR_LIGHT_GRAY);
 #if ENGLISH
     dstIndex = 5;
     SET_CHAR(labelText, 5, EXT_CTRL_CODE_BEGIN);
@@ -563,7 +563,7 @@ static void CreateStarterPokemonLabel(u8 prevSelection, u8 selection)
         labelText,
         sStarterLabelCoords[selection][0],
         sStarterLabelCoords[selection][1]);
-    AddTextColorCtrlCode(labelText, 0, 15, 8);
+    AddTextColorCtrlCode(labelText, TEXT_COLOR_TRANSPARENT, TEXT_COLOR_WHITE2, TEXT_COLOR_LIGHT_GRAY);
 
     //Copy Pokemon name to label
 #if ENGLISH
@@ -584,7 +584,7 @@ static void CreateStarterPokemonLabel(u8 prevSelection, u8 selection)
     REG_WIN0V = WIN_RANGE(labelTop, labelBottom);
 }
 
-static void nullsub_72(struct Sprite *sprite)
+static void SpriteCB_Dummy(struct Sprite *sprite)
 {
 }
 
@@ -600,7 +600,7 @@ static u8 CreatePokemonFrontSprite(u16 species, u8 x, u8 y)
     LoadCompressedSpritePalette(&gMonPaletteTable[species]);
     SetMultiuseSpriteTemplateToPokemon(species, B_POSITION_OPPONENT_LEFT);
     spriteId = CreateSprite(&gMultiuseSpriteTemplate, x, y, 0);
-    gSprites[spriteId].callback = nullsub_72;
+    gSprites[spriteId].callback = SpriteCB_Dummy;
     gSprites[spriteId].oam.priority = 0;
     return spriteId;
 }
