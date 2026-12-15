@@ -73,8 +73,8 @@ static const union AnimCmd *const sAnims_MenuText[] = {
     sAnim_MenuText_5
 };
 
-static const u16 sMenuText_Pal[] = INCBIN_U16("graphics/trade/text.gbapal");
-const u16 UnrefTradeScreenTextPalette[] = INCBIN_U16("graphics/trade/text2.gbapal");
+static const u16 sMenuText_Pal[] = INCGFX_U16("graphics/trade/text.pal", ".gbapal");
+const u16 UnrefTradeScreenTextPalette[] = INCGFX_U16("graphics/trade/text2.pal", ".gbapal");
 
 const struct SpriteSheet gTradeMenuTextSpriteSheets[] = {
     {eTradeSharedMem.tileBuffers[ GFXTAG_PLAYER_NAME_L], 256, GFXTAG_MENU_TEXT + GFXTAG_PLAYER_NAME_L},
@@ -378,8 +378,8 @@ static const u8 sSelectedMonLevelGenderCoords[3][2] =
     [TRADE_PARTNER] = {19, 3}
 };
 
-static const u16 sPokeball_Pal[] = INCBIN_U16("graphics/trade/pokeball.gbapal");
-static const u32 sPokeball_Gfx[] = INCBIN_U32("graphics/trade/pokeball.4bpp");
+static const u16 sPokeball_Pal[] = INCGFX_U16("graphics/trade/pokeball.png", ".gbapal");
+static const u32 sPokeball_Gfx[] = INCGFX_U32("graphics/trade/pokeball.png", ".4bpp");
 const u16 gTradeGba2_Pal[][16] = {
     INCBIN_U16("graphics/trade/unknown.gbapal"),
     INCBIN_U16("graphics/trade/gba.gbapal"),
@@ -390,7 +390,7 @@ const u16 gTradeGba2_Pal[][16] = {
 
 const u32 gTradeGba_Gfx[] = INCBIN_U32("graphics/trade/gba.4bpp");
 const u32 gTradeGbaShadow_Gfx[] = INCBIN_U32("graphics/trade/shadow.4bpp");
-static const u32 sPokeballSymbol_Gfx[] = INCBIN_U32("graphics/trade/pokeball_symbol.8bpp");
+static const u32 sPokeballSymbol_Gfx[] = INCGFX_U32("graphics/trade/pokeball_symbol.png", ".8bpp");
 const u16 gTradePlatform_Tilemap[] = INCBIN_U16("graphics/trade/platform.bin");
 static const u16 sGbaMapCable[] = INCBIN_U16("graphics/trade/gba_map_cable.bin");
 static const u16 sCableCloseup_Map[] = INCBIN_U16("graphics/trade/crossing_highlight_cable.bin");
@@ -399,12 +399,12 @@ const u16 gTradeUnusedPal1[] = INCBIN_U16("graphics/trade/unused1.gbapal");
 static const u16 sGba_Pal[] = INCGFX_U16("graphics/trade/gba.pal", ".gbapal");
 const u16 gTradeUnusedPal2[] = INCBIN_U16("graphics/trade/unused2.gbapal");
 const u16 gTradeBlankPalette[16] = {};
-static const u16 sLinkMon_Pal[] = INCBIN_U16("graphics/trade/link_mon.gbapal");
-static const u32 sLinkMonGlow_Gfx[] = INCBIN_U32("graphics/trade/link_mon_glow.4bpp");
-static const u32 sLinkMonShadow_Gfx[] = INCBIN_U32("graphics/trade/link_mon_shadow.4bpp");
-static const u32 sCableEnd_Gfx[] = INCBIN_U32("graphics/trade/cable_end.4bpp");
-static const u32 sGbaScreen_Gfx[] = INCBIN_U32("graphics/trade/gba_screen.4bpp");
-static const u32 sGbaAffine_Gfx[] = INCBIN_U32("graphics/trade/gba_affine.8bpp");
+static const u16 sLinkMon_Pal[] = INCGFX_U16("graphics/trade/link_mon.pal", ".gbapal");
+static const u32 sLinkMonGlow_Gfx[] = INCGFX_U32("graphics/trade/link_mon_glow.png", ".4bpp");
+static const u32 sLinkMonShadow_Gfx[] = INCGFX_U32("graphics/trade/link_mon_shadow.png", ".4bpp");
+static const u32 sCableEnd_Gfx[] = INCGFX_U32("graphics/trade/cable_end.png", ".4bpp");
+static const u32 sGbaScreen_Gfx[] = INCGFX_U32("graphics/trade/gba_screen.png", ".4bpp");
+static const u32 sGbaAffine_Gfx[] = INCGFX_U32("graphics/trade/gba_affine.png", ".8bpp", "-num_tiles 129");
 static const u16 sGbaAffineMapCable[] = INCBIN_U16("graphics/trade/gba_affine_map_cable.bin");
 
 static const struct OamData sOamData_Pokeball = {
