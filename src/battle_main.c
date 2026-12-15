@@ -3125,7 +3125,6 @@ void SpriteCB_AnimFaintOpponent(struct Sprite *sprite)
         }
         else
         {
-            // this should use a MEMSET_ALT, but *(dst++) wont match with it.
             dst = (u8 *)gMonSpriteGfxPtrs[GetBattlerPosition(sprite->sBattler)] + (gBattleMonForms[sprite->sBattler] * MON_PIC_SIZE) + (sprite->data[3] * (MON_PIC_WIDTH / TILE_WIDTH * TILE_SIZE_4BPP));
             for (i = 0; i < MON_PIC_WIDTH / TILE_WIDTH * TILE_SIZE_4BPP; i++)
                 *(dst++) = 0;
@@ -3380,7 +3379,9 @@ static void BattleStartClearSetData(void)
     {
         gStatuses3[i] = 0;
 
-        MEMSET_ALT(&gDisableStructs[i], 0, (s32)sizeof(struct DisableStruct), j, dataPtr);
+        dataPtr = (u8 *)&gDisableStructs[i];
+        for (j = 0; j < sizeof(struct DisableStruct); j++)
+            dataPtr[j] = 0;
         gDisableStructs[i].isFirstTurn = 2;
         sUnusedBattlersArray[i] = 0;
         gLastMoves[i] = MOVE_NONE;
@@ -3396,14 +3397,18 @@ static void BattleStartClearSetData(void)
     for (i = 0; i < NUM_BATTLE_SIDES; i++)
     {
         gSideStatuses[i] = 0;
-        MEMSET_ALT(&gSideTimers[i], 0, sizeof(struct SideTimer), j, dataPtr);
+        dataPtr = (u8 *)&gSideTimers[i];
+        for (j = 0; j < sizeof(struct SideTimer); j++)
+            dataPtr[j] = 0;
     }
 
     gBattlerAttacker = 0;
     gBattlerTarget = 0;
     gBattleWeather = 0;
 
-    MEMSET_ALT(&gWishFutureKnock, 0, sizeof(struct WishFutureKnock), i, dataPtr);
+    dataPtr = (u8 *)&gWishFutureKnock;
+    for (i = 0; i < sizeof(struct WishFutureKnock); i++)
+        dataPtr[i] = 0;
 
     gHitMarker = 0;
     if ((gBattleTypeFlags & BATTLE_TYPE_LINK) == 0 && gSaveBlock2.optionsBattleSceneOff == TRUE)
@@ -3534,7 +3539,9 @@ void SwitchInClearSetData(void)
     gActionSelectionCursor[gActiveBattler] = 0;
     gMoveSelectionCursor[gActiveBattler] = 0;
 
-    MEMSET_ALT(&gDisableStructs[gActiveBattler], 0, (s32)sizeof(struct DisableStruct), i, ptr);
+    ptr = (u8 *)&gDisableStructs[gActiveBattler];
+    for (i = 0; i < sizeof(struct DisableStruct); i++)
+        ptr[i] = 0;
 
     if (gBattleMoves[gCurrentMove].effect == EFFECT_BATON_PASS)
     {
@@ -3587,7 +3594,9 @@ void FaintClearSetData(void)
     gActionSelectionCursor[gActiveBattler] = 0;
     gMoveSelectionCursor[gActiveBattler] = 0;
 
-    MEMSET_ALT(&gDisableStructs[gActiveBattler], 0, (s32)sizeof(struct DisableStruct), i, ptr);
+    ptr = (u8 *)&gDisableStructs[gActiveBattler];
+    for (i = 0; i < sizeof(struct DisableStruct); i++)
+        ptr[i] = 0;
     gProtectStructs[gActiveBattler].protected = FALSE;
     gProtectStructs[gActiveBattler].endured = FALSE;
     gProtectStructs[gActiveBattler].noValidMoves = FALSE;
@@ -3679,13 +3688,17 @@ void BattleIntroDrawTrainersOrMonsSprites(void)
             if ((gBattleTypeFlags & BATTLE_TYPE_SAFARI)
              && GetBattlerSide(gActiveBattler) == B_SIDE_PLAYER)
             {
-                MEMSET_ALT(&gBattleMons[gActiveBattler], 0, (s32)sizeof(struct BattlePokemon), i, ptr);
+                ptr = (u8 *)&gBattleMons[gActiveBattler];
+                for (i = 0; i < sizeof(struct BattlePokemon); i++)
+                    ptr[i] = 0;
             }
             else
             {
                 u16 *hpOnSwitchout;
 
-                MEMSET_ALT(&gBattleMons[gActiveBattler], gBattleBufferB[gActiveBattler][4 + i], (s32)sizeof(struct BattlePokemon), i, ptr);
+                ptr = (u8 *)&gBattleMons[gActiveBattler];
+                for (i = 0; i < sizeof(struct BattlePokemon); i++)
+                    ptr[i] = gBattleBufferB[gActiveBattler][4 + i];
                 gBattleMons[gActiveBattler].types[0] = gSpeciesInfo[gBattleMons[gActiveBattler].species].types[0];
                 gBattleMons[gActiveBattler].types[1] = gSpeciesInfo[gBattleMons[gActiveBattler].species].types[1];
                 gBattleMons[gActiveBattler].ability = GetAbilityBySpecies(gBattleMons[gActiveBattler].species, gBattleMons[gActiveBattler].abilityNum);
