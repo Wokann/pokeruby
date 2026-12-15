@@ -19,7 +19,7 @@ enum {
 };
 
 static const u16 sWallpaperPalettes_Forest[][16] = {
-    INCBIN_U16("graphics/pokemon_storage/box_bg1.gbapal"),
+    INCGFX_U16("graphics/pokemon_storage/box_bg1.pal", ".gbapal"),
     INCGFX_U16("graphics/pokemon_storage/wallpapers/forest/frame.png", ".gbapal"),
     INCGFX_U16("graphics/pokemon_storage/wallpapers/forest/bg.png", ".gbapal"),
 };
@@ -29,7 +29,7 @@ static const u8 sWallpaperTiles_Forest[] = INCGFX_U8("graphics/pokemon_storage/w
 static const u8 sWallpaperTilemap_Forest[] = INCGFX_U8("graphics/pokemon_storage/wallpapers/forest/tilemap.bin", ".lz");
 
 static const u16 sWallpaperPalettes_City[][16] = {
-    INCBIN_U16("graphics/pokemon_storage/box_bg1.gbapal"),
+    INCGFX_U16("graphics/pokemon_storage/box_bg1.pal", ".gbapal"),
     INCGFX_U16("graphics/pokemon_storage/wallpapers/city/frame.png", ".gbapal"),
     INCGFX_U16("graphics/pokemon_storage/wallpapers/city/bg.png", ".gbapal"),
 };
@@ -39,7 +39,7 @@ static const u8 sWallpaperTiles_City[] = INCGFX_U8("graphics/pokemon_storage/wal
 static const u8 sWallpaperTilemap_City[] = INCGFX_U8("graphics/pokemon_storage/wallpapers/city/tilemap.bin", ".lz");
 
 static const u16 sWallpaperPalettes_Desert[][16] = {
-    INCBIN_U16("graphics/pokemon_storage/box_bg1.gbapal"),
+    INCGFX_U16("graphics/pokemon_storage/box_bg1.pal", ".gbapal"),
     INCGFX_U16("graphics/pokemon_storage/wallpapers/desert/frame.png", ".gbapal"),
     INCGFX_U16("graphics/pokemon_storage/wallpapers/desert/bg.png", ".gbapal"),
 };
@@ -49,7 +49,7 @@ static const u8 sWallpaperTiles_Desert[] = INCGFX_U8("graphics/pokemon_storage/w
 static const u8 sWallpaperTilemap_Desert[] = INCGFX_U8("graphics/pokemon_storage/wallpapers/desert/tilemap.bin", ".lz");
 
 static const u16 sWallpaperPalettes_Savanna[][16] = {
-    INCBIN_U16("graphics/pokemon_storage/box_bg1.gbapal"),
+    INCGFX_U16("graphics/pokemon_storage/box_bg1.pal", ".gbapal"),
     INCGFX_U16("graphics/pokemon_storage/wallpapers/savanna/frame.png", ".gbapal"),
     INCGFX_U16("graphics/pokemon_storage/wallpapers/savanna/bg.png", ".gbapal"),
 };
@@ -59,7 +59,7 @@ static const u8 sWallpaperTiles_Savanna[] = INCGFX_U8("graphics/pokemon_storage/
 static const u8 sWallpaperTilemap_Savanna[] = INCGFX_U8("graphics/pokemon_storage/wallpapers/savanna/tilemap.bin", ".lz");
 
 static const u16 sWallpaperPalettes_Crag[][16] = {
-    INCBIN_U16("graphics/pokemon_storage/box_bg1.gbapal"),
+    INCGFX_U16("graphics/pokemon_storage/box_bg1.pal", ".gbapal"),
     INCGFX_U16("graphics/pokemon_storage/wallpapers/crag/frame.png", ".gbapal"),
     INCGFX_U16("graphics/pokemon_storage/wallpapers/crag/bg.png", ".gbapal"),
 };
@@ -69,7 +69,7 @@ static const u8 sWallpaperTiles_Crag[] = INCGFX_U8("graphics/pokemon_storage/wal
 static const u8 sWallpaperTilemap_Crag[] = INCGFX_U8("graphics/pokemon_storage/wallpapers/crag/tilemap.bin", ".lz");
 
 static const u16 sWallpaperPalettes_Volcano[][16] = {
-    INCBIN_U16("graphics/pokemon_storage/box_bg1.gbapal"),
+    INCGFX_U16("graphics/pokemon_storage/box_bg1.pal", ".gbapal"),
     INCGFX_U16("graphics/pokemon_storage/wallpapers/volcano/frame.png", ".gbapal"),
     INCGFX_U16("graphics/pokemon_storage/wallpapers/volcano/bg.png", ".gbapal"),
 };
@@ -80,7 +80,7 @@ const u32 filler_83b871c = 0; // needed to match but otherwise garbage
 static const u8 sWallpaperTilemap_Volcano[] = INCGFX_U8("graphics/pokemon_storage/wallpapers/volcano/tilemap.bin", ".lz");
 
 static const u16 sWallpaperPalettes_Snow[][16] = {
-    INCBIN_U16("graphics/pokemon_storage/box_bg1.gbapal"),
+    INCGFX_U16("graphics/pokemon_storage/box_bg1.pal", ".gbapal"),
     INCGFX_U16("graphics/pokemon_storage/wallpapers/snow/frame.png", ".gbapal"),
     INCGFX_U16("graphics/pokemon_storage/wallpapers/snow/bg.png", ".gbapal"),
 };
@@ -90,7 +90,7 @@ static const u8 sWallpaperTiles_Snow[] = INCGFX_U8("graphics/pokemon_storage/wal
 static const u8 sWallpaperTilemap_Snow[] = INCGFX_U8("graphics/pokemon_storage/wallpapers/snow/tilemap.bin", ".lz");
 
 static const u16 sWallpaperPalettes_Cave[][16] = {
-    INCBIN_U16("graphics/pokemon_storage/box_bg1.gbapal"),
+    INCGFX_U16("graphics/pokemon_storage/box_bg1.pal", ".gbapal"),
     INCGFX_U16("graphics/pokemon_storage/wallpapers/cave/frame.png", ".gbapal"),
     INCGFX_U16("graphics/pokemon_storage/wallpapers/cave/bg.png", ".gbapal"),
 };
@@ -100,7 +100,7 @@ static const u8 sWallpaperTiles_Cave[] = INCGFX_U8("graphics/pokemon_storage/wal
 static const u8 sWallpaperTilemap_Cave[] = INCGFX_U8("graphics/pokemon_storage/wallpapers/cave/tilemap.bin", ".lz");
 
 static const u16 sWallpaperPalettes_Beach[][16] = {
-    INCBIN_U16("graphics/pokemon_storage/box_bg1.gbapal"),
+    INCGFX_U16("graphics/pokemon_storage/box_bg1.pal", ".gbapal"),
     INCGFX_U16("graphics/pokemon_storage/wallpapers/beach/frame.png", ".gbapal"),
     INCGFX_U16("graphics/pokemon_storage/wallpapers/beach/bg.png", ".gbapal"),
 };
@@ -110,7 +110,7 @@ static const u8 sWallpaperTiles_Beach[] = INCGFX_U8("graphics/pokemon_storage/wa
 static const u8 sWallpaperTilemap_Beach[] = INCGFX_U8("graphics/pokemon_storage/wallpapers/beach/tilemap.bin", ".lz");
 
 static const u16 sWallpaperPalettes_Seafloor[][16] = {
-    INCBIN_U16("graphics/pokemon_storage/box_bg1.gbapal"),
+    INCGFX_U16("graphics/pokemon_storage/box_bg1.pal", ".gbapal"),
     INCGFX_U16("graphics/pokemon_storage/wallpapers/seafloor/frame.png", ".gbapal"),
     INCGFX_U16("graphics/pokemon_storage/wallpapers/seafloor/bg.png", ".gbapal"),
 };
@@ -120,7 +120,7 @@ static const u8 sWallpaperTiles_Seafloor[] = INCGFX_U8("graphics/pokemon_storage
 static const u8 sWallpaperTilemap_Seafloor[] = INCGFX_U8("graphics/pokemon_storage/wallpapers/seafloor/tilemap.bin", ".lz");
 
 static const u16 sWallpaperPalettes_River[][16] = {
-    INCBIN_U16("graphics/pokemon_storage/box_bg1.gbapal"),
+    INCGFX_U16("graphics/pokemon_storage/box_bg1.pal", ".gbapal"),
     INCGFX_U16("graphics/pokemon_storage/wallpapers/river/frame.png", ".gbapal"),
     INCGFX_U16("graphics/pokemon_storage/wallpapers/river/bg.png", ".gbapal"),
 };
@@ -130,7 +130,7 @@ static const u8 sWallpaperTiles_River[] = INCGFX_U8("graphics/pokemon_storage/wa
 static const u8 sWallpaperTilemap_River[] = INCGFX_U8("graphics/pokemon_storage/wallpapers/river/tilemap.bin", ".lz");
 
 static const u16 sWallpaperPalettes_Sky[][16] = {
-    INCBIN_U16("graphics/pokemon_storage/box_bg1.gbapal"),
+    INCGFX_U16("graphics/pokemon_storage/box_bg1.pal", ".gbapal"),
     INCGFX_U16("graphics/pokemon_storage/wallpapers/sky/frame.png", ".gbapal"),
     INCGFX_U16("graphics/pokemon_storage/wallpapers/sky/bg.png", ".gbapal"),
 };
@@ -140,7 +140,7 @@ static const u8 sWallpaperTiles_Sky[] = INCGFX_U8("graphics/pokemon_storage/wall
 static const u8 sWallpaperTilemap_Sky[] = INCGFX_U8("graphics/pokemon_storage/wallpapers/sky/tilemap.bin", ".lz");
 
 static const u16 sWallpaperPalettes_PolkaDot[][16] = {
-    INCBIN_U16("graphics/pokemon_storage/box_bg2.gbapal"),
+    INCGFX_U16("graphics/pokemon_storage/box_bg2.pal", ".gbapal"),
     INCGFX_U16("graphics/pokemon_storage/wallpapers/polkadot/frame.png", ".gbapal"),
     INCGFX_U16("graphics/pokemon_storage/wallpapers/polkadot/bg.png", ".gbapal"),
 };
@@ -150,7 +150,7 @@ static const u8 sWallpaperTiles_PolkaDot[] = INCGFX_U8("graphics/pokemon_storage
 static const u8 sWallpaperTilemap_PolkaDot[] = INCGFX_U8("graphics/pokemon_storage/wallpapers/polkadot/tilemap.bin", ".lz");
 
 static const u16 sWallpaperPalettes_Pokecenter[][16] = {
-    INCBIN_U16("graphics/pokemon_storage/box_bg2.gbapal"),
+    INCGFX_U16("graphics/pokemon_storage/box_bg2.pal", ".gbapal"),
     INCGFX_U16("graphics/pokemon_storage/wallpapers/pokecenter/frame.png", ".gbapal"),
     INCGFX_U16("graphics/pokemon_storage/wallpapers/pokecenter/bg.png", ".gbapal"),
 };
@@ -160,7 +160,7 @@ static const u8 sWallpaperTiles_Pokecenter[] = INCGFX_U8("graphics/pokemon_stora
 static const u8 sWallpaperTilemap_Pokecenter[] = INCGFX_U8("graphics/pokemon_storage/wallpapers/pokecenter/tilemap.bin", ".lz");
 
 static const u16 sWallpaperPalettes_Machine[][16] = {
-    INCBIN_U16("graphics/pokemon_storage/box_bg3.gbapal"),
+    INCGFX_U16("graphics/pokemon_storage/box_bg3.pal", ".gbapal"),
     INCGFX_U16("graphics/pokemon_storage/wallpapers/machine/frame.png", ".gbapal"),
     INCGFX_U16("graphics/pokemon_storage/wallpapers/machine/bg.png", ".gbapal"),
 };
@@ -170,7 +170,7 @@ static const u8 sWallpaperTiles_Machine[] = INCGFX_U8("graphics/pokemon_storage/
 static const u8 sWallpaperTilemap_Machine[] = INCGFX_U8("graphics/pokemon_storage/wallpapers/machine/tilemap.bin", ".lz");
 
 static const u16 sWallpaperPalettes_Plain[][16] = {
-    INCBIN_U16("graphics/pokemon_storage/box_bg4.gbapal"),
+    INCGFX_U16("graphics/pokemon_storage/box_bg4.pal", ".gbapal"),
     INCGFX_U16("graphics/pokemon_storage/wallpapers/plain/frame.png", ".gbapal"),
     INCGFX_U16("graphics/pokemon_storage/wallpapers/plain/bg.png", ".gbapal"),
 };
@@ -222,5 +222,5 @@ static const struct Wallpaper sWallpapers[WALLPAPER_COUNT] = {
     [WALLPAPER_PLAIN] = WALLPAPER_ENTRY(Plain) // Plain
 };
 
-static const u16 sArrow_Pal[] = INCBIN_U16("graphics/pokemon_storage/arrow.gbapal");
+static const u16 sArrow_Pal[] = INCGFX_U16("graphics/pokemon_storage/arrow.png", ".gbapal");
 static const u8 sArrow_Gfx[] = INCGFX_U8("graphics/pokemon_storage/arrow.png", ".4bpp");
