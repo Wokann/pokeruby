@@ -1240,14 +1240,14 @@ static void InitPoisonGasCloudAnim(struct Sprite *sprite)
 // Animates the gas clouds towards the target mon in Poison Gas.
 static void MovePoisonGasCloud(struct Sprite *sprite)
 {
-    int value;
+    int sine;
 
     switch (sprite->data[7] & 0xFF)
     {
     case 0:
         AnimTranslateLinear(sprite);
-        value = gSineTable[sprite->data[5]];
-        sprite->x2 += value >> 4;
+        sine = gSineTable[sprite->data[5]];
+        sprite->x2 += sine >> 4;
         if (sprite->data[6])
             sprite->data[5] = (sprite->data[5] - 8) & 0xFF;
         else
@@ -1271,21 +1271,21 @@ static void MovePoisonGasCloud(struct Sprite *sprite)
                 sprite->data[5] = 80;
 
             sprite->y2 = 0;
-            value = gSineTable[sprite->data[5]];
-            sprite->x2 = value >> 3;
+            sine = gSineTable[sprite->data[5]];
+            sprite->x2 = sine >> 3;
             sprite->data[5] = (sprite->data[5] + 2) & 0xFF;
             InitAnimLinearTranslation(sprite);
         }
         break;
     case 1:
         AnimTranslateLinear(sprite);
-        value = gSineTable[sprite->data[5]];
-        sprite->x2 += value >> 3;
+        sine = gSineTable[sprite->data[5]];
+        sprite->x2 += sine >> 3;
         sprite->y2 += (gSineTable[sprite->data[5] + 0x40] * -3) >> 8;
         if (gMain.inBattle)
         {
-            u16 var0 = sprite->data[5] - 0x40;
-            if (var0 <= 0x7F)
+            u16 angleFromQuarterTurn = sprite->data[5] - 0x40;
+            if (angleFromQuarterTurn <= 0x7F)
                 sprite->oam.priority = sprite->data[7] >> 8;
             else
                 sprite->oam.priority = (sprite->data[7] >> 8) + 1;
@@ -1294,8 +1294,8 @@ static void MovePoisonGasCloud(struct Sprite *sprite)
         }
         else
         {
-            u16 var0 = sprite->data[5] - 0x40;
-            if (var0 <= 0x7F)
+            u16 angleFromQuarterTurn = sprite->data[5] - 0x40;
+            if (angleFromQuarterTurn <= 0x7F)
                 sprite->subpriority = 128;
             else
                 sprite->subpriority = 140;
