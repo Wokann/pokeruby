@@ -61,7 +61,7 @@ Route104_MrBrineysHouse_Text_TellMeWheneverYouWantToSail:: @ 8191EDB
 	.string "Lass dir Zeit. Ein Wort genügt und wir\n"
 	.string "setzen Segel.$"
 
-UnknownString_8191F4F: @ 8191F4F
+Route104_MrBrineysHouse_Text_LandedInPetalburg: @ 8191F4F
 	.string "MR. BRACK: Ahoi!\n"
 	.string "Wir haben in BLÜTENBURG CITY angelegt.\p"
 	.string "Lass dir Zeit. Ein Wort genügt und wir\n"

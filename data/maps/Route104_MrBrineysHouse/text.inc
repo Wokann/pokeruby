@@ -57,7 +57,7 @@ Route104_MrBrineysHouse_Text_TellMeWheneverYouWantToSail:: @ 8191EDB
 	.string "You just go on and tell me whenever\n"
 	.string "you want to set sail!$"
 
-UnknownString_8191F4F: @ 8191F4F
+Route104_MrBrineysHouse_Text_LandedInPetalburg: @ 8191F4F
 	.string "MR. BRINEY: Ahoy!\n"
 	.string "We've made land in PETALBURG!\p"
 	.string "You just go on and tell me whenever\n"
