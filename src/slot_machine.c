@@ -572,7 +572,7 @@ static u32 sDebugSlotAutoStopTimer;
 static struct SlotMachineEwramStruct *const sSlotMachine = eSlotMachine;
 
 static const struct DigitalDisplaySprite *const sDigitalDisplayScenes[];
-static const u16 gPalette_83EDE24[];
+static const u16 sUnkPalette[];
 static const u8 sSpecialDrawOdds[NUM_SLOT_MACHINE_IDS][MAX_BET];
 static const u8 sBiasSymbols[];
 static const u16 sBiasesSpecial[3];
@@ -4430,7 +4430,7 @@ static void LoadMenuGfx(void)
     DmaCopyLarge16(3, eSlotMachineGfxBuffer, BG_VRAM, SLOTMACHINE_GFX_TILES * TILE_SIZE_4BPP, 0x1000);
 
     LoadPalette(gSlotMachineMenu_Pal, BG_PLTT_ID(0), 5 * PLTT_SIZE_4BPP);
-    LoadPalette(gPalette_83EDE24, BG_PLTT_ID(13), PLTT_SIZE_4BPP);
+    LoadPalette(sUnkPalette, BG_PLTT_ID(13), PLTT_SIZE_4BPP);
 }
 
 static void LoadMenuAndReelOverlayTilemaps(void)
@@ -6839,7 +6839,10 @@ static const u16 *const sPokeballShiningPalTable[] = {
 
 static const u16 *const sDigitalDisplay_Pal = gSlotMachineDigitalDisplay_Pal;
 
-static const u16 gPalette_83EDE24[] = INCBIN_U16("graphics/slot_machine/83EDE24_pal.bin");
+static const u16 sUnkPalette[16] = {
+    [1] = RGB_WHITEALPHA,
+    [15] = RGB(8, 8, 8),
+};
 
 static const struct SpritePalette sSlotMachineSpritePalettes[] = {
     {gSlotMachineReelSymbols_Pal, PALTAG_REEL},
