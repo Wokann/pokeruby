@@ -98,7 +98,7 @@ SlateportCity_ContestLobby_EventScript_Woman:: @ 81554F0
 SlateportCity_ContestLobby_EventScript_LittleGirl:: @ 81554F9
 	lockall
 	goto_if_set FLAG_RECEIVED_POKEBLOCK_CASE, SlateportCity_ContestLobby_EventScript_HavePokeblockCase
-	applywaitmovement 7, Common_Movement_FacePlayer
+	applywaitmovement LOCALID_CONTEST_LOBBY_LITTLE_GIRL, Common_Movement_FacePlayer
 	msgbox SlateportCity_ContestLobby_Text_YouCanHavePokeblockCase, MSGBOX_DEFAULT
 	giveitem ITEM_POKEBLOCK_CASE
 	setflag FLAG_RECEIVED_POKEBLOCK_CASE
