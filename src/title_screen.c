@@ -62,21 +62,21 @@ static EWRAM_DATA u8 sTitleScreenTaskId = 0;
 #ifdef SAPPHIRE
 static const u16 sLegendaryMonPalettes[][PLTT_ID(1)] =
 {
-    INCBIN_U16("graphics/title_screen/kyogre_dark.gbapal"),
-    INCBIN_U16("graphics/title_screen/kyogre_glow.gbapal"),
+    INCGFX_U16("graphics/title_screen/kyogre_dark.pal", ".gbapal"),
+    INCGFX_U16("graphics/title_screen/kyogre_glow.pal", ".gbapal"),
 };
-static const u8 sLegendaryMonPixelData[] = INCBIN_U8("graphics/title_screen/kyogre.4bpp.lz");
-static const u8 sLegendaryMonTilemap[] = INCBIN_U8("graphics/title_screen/kyogre_map.bin.lz");
-static const u8 sBackdropTilemap[] = INCBIN_U8("graphics/title_screen/water_map.bin.lz");
+static const u8 sLegendaryMonPixelData[] = INCGFX_U8("graphics/title_screen/kyogre.png", ".4bpp.lz");
+static const u8 sLegendaryMonTilemap[] = INCGFX_U8("graphics/title_screen/kyogre_map.bin", ".lz");
+static const u8 sBackdropTilemap[] = INCGFX_U8("graphics/title_screen/water_map.bin", ".lz");
 #else
 static const u16 sLegendaryMonPalettes[][PLTT_ID(1)] =
 {
-    INCBIN_U16("graphics/title_screen/groudon_dark.gbapal"),
-    INCBIN_U16("graphics/title_screen/groudon_glow.gbapal"),
+    INCGFX_U16("graphics/title_screen/groudon_dark.pal", ".gbapal"),
+    INCGFX_U16("graphics/title_screen/groudon_glow.pal", ".gbapal"),
 };
-static const u8 sLegendaryMonPixelData[] = INCBIN_U8("graphics/title_screen/groudon.4bpp.lz");
-static const u8 sLegendaryMonTilemap[] = INCBIN_U8("graphics/title_screen/groudon_map.bin.lz");
-static const u8 sBackdropTilemap[] = INCBIN_U8("graphics/title_screen/lava_map.bin.lz");
+static const u8 sLegendaryMonPixelData[] = INCGFX_U8("graphics/title_screen/groudon.png", ".4bpp.lz");
+static const u8 sLegendaryMonTilemap[] = INCGFX_U8("graphics/title_screen/groudon_map.bin", ".lz");
+static const u8 sBackdropTilemap[] = INCGFX_U8("graphics/title_screen/lava_map.bin", ".lz");
 #endif
 static const u32 sTitleScreenLogoShineGfx[] = INCGFX_U32("graphics/title_screen/logo_shine.png", ".4bpp.lz");
 const u16 gTitleScreenAlphaBlend[] =
