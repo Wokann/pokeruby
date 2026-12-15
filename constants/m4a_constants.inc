@@ -179,7 +179,7 @@
 	struct_field o_MusicPlayerTrack_ToneData_release, 1
 	struct_field o_MusicPlayerTrack_gap, 10
 	struct_field o_MusicPlayerTrack_timer, 2
-	struct_field o_MusicPlayerTrack_unk_3C, 4
+	struct_field o_MusicPlayerTrack_sampleOffset, 4
 	struct_field o_MusicPlayerTrack_cmdPtr, 4
 	struct_field o_MusicPlayerTrack_patternStack, 12
 	struct_field MusicPlayerTrack_size, 0
@@ -192,7 +192,7 @@
 	struct_field o_MusicPlayerInfo_trackCount, 1
 	struct_field o_MusicPlayerInfo_priority, 1
 	struct_field o_MusicPlayerInfo_cmd, 1
-	struct_field o_MusicPlayerInfo_unk_B, 1
+	struct_field o_MusicPlayerInfo_checkPriority, 1
 	struct_field o_MusicPlayerInfo_clock, 4
 	struct_field o_MusicPlayerInfo_gap, 8
 	struct_field o_MusicPlayerInfo_memAccArea, 4

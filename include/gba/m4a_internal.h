@@ -244,8 +244,8 @@ struct PokemonCrySong
     u8 cont[2]; // 0x1A
     u8 volCmd; // 0x1C
     u8 volumeValue; // 0x1D
-    u8 unkCmd0D[2]; // 0x1E
-    u32 unkCmd0DParam; // 0x20
+    u8 xoffsetCmd[2]; // 0x1E
+    u32 sampleOffset; // 0x20
     u8 xreleCmd[2]; // 0x24
     u8 releaseValue; // 0x26
     u8 panCmd;
@@ -303,7 +303,7 @@ struct MusicPlayerTrack
     struct ToneData tone;
     u8 gap[10];
     u16 timer;
-    u32 unk_3C;
+    u32 sampleOffset;
     u8 *cmdPtr;
     u8 *patternStack[3];
 };
@@ -327,7 +327,7 @@ struct MusicPlayerInfo
     u8 trackCount;
     u8 priority;
     u8 cmd;
-    u8 unk_B;
+    u8 checkPriority;
     u32 clock;
     u8 gap[8];
     u8 *memAccArea;
@@ -350,7 +350,7 @@ struct MusicPlayer
     struct MusicPlayerInfo *info;
     struct MusicPlayerTrack *track;
     u8 numTracks;
-    u16 unk_A;
+    u16 checkPriority;
 };
 
 struct Song
@@ -448,7 +448,7 @@ void SetPokemonCryPanpot(s8 val);
 void SetPokemonCryPitch(s16 val);
 void SetPokemonCryLength(u16 val);
 void SetPokemonCryRelease(u8 val);
-void SetPokemonCryProgress(u32 val);
+void SetPokemonCryProgress(u32 sampleOffset);
 bool32 IsPokemonCryPlaying(struct MusicPlayerInfo *mplayInfo);
 void SetPokemonCryChorus(s8 val);
 void SetPokemonCryStereo(u32 val);
@@ -492,6 +492,6 @@ void ply_xiecl(struct MusicPlayerInfo *, struct MusicPlayerTrack *);
 void ply_xleng(struct MusicPlayerInfo *, struct MusicPlayerTrack *);
 void ply_xswee(struct MusicPlayerInfo *, struct MusicPlayerTrack *);
 void ply_xwait(struct MusicPlayerInfo *, struct MusicPlayerTrack *);
-void ply_xcmd_0D(struct MusicPlayerInfo *, struct MusicPlayerTrack *);
+void ply_xoffset(struct MusicPlayerInfo *, struct MusicPlayerTrack *);
 
 #endif // GUARD_GBA_M4A_INTERNAL_H

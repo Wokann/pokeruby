@@ -4,12 +4,12 @@
 	.2byte \unknown
 	.endm
 
-	.macro music_player info_struct:req, track_struct:req, num_tracks:req, unknown:req
+	.macro music_player info_struct:req, track_struct:req, num_tracks:req, check_priority:req
 	.4byte \info_struct
 	.4byte \track_struct
 	.byte \num_tracks
 	.space 1  @ Padding
-	.2byte \unknown
+	.2byte \check_priority
 	.endm
 
 	.macro voice_group label:req, starting_note

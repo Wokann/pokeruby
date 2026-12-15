@@ -252,6 +252,7 @@ const u8 gClockTable[] =
 #define xIECV  0x08
 #define xIECL  0x09
 #define xWAIT  0x0c
+#define xOFFSET 0x0d
 
 #define EOT    0xce
 #define TIE    0xcf
@@ -274,8 +275,8 @@ const struct PokemonCrySong gPokemonCrySongTemplate =
     .cont = {VOICE, 0}, // part0 jumps here with gotoCmd
     .volCmd = VOL,
     .volumeValue = 127,
-    .unkCmd0D = {XCMD, 0x0D},
-    .unkCmd0DParam = 0,
+    .xoffsetCmd = {XCMD, xOFFSET},
+    .sampleOffset = 0,
     .xreleCmd = {XCMD, xRELE},
     .releaseValue = 0,
     .panCmd = PAN,
@@ -303,5 +304,5 @@ const XcmdFunc gXcmdTable[] =
     ply_xleng,
     ply_xswee,
     ply_xwait,
-    ply_xcmd_0D,
+    ply_xoffset,
 };
