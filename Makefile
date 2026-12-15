@@ -173,7 +173,9 @@ MODERN_BUILDS := $(ALL_BUILDS:%=%_modern)
 
 # Wrapper targets delegate setup and dependency scanning to the selected build.
 BUILD_WRAPPERS := compare_all $(ALL_BUILDS) $(MODERN_BUILDS) $(ALL_BUILDS:%=compare_%)
-RULES_NO_SCAN += clean tidy libagbsyscall generated $(BUILD_WRAPPERS)
+RULES_NO_SCAN += clean clean-assets tidy tidymodern tidynonmodern generated clean-generated
+RULES_NO_SCAN += libagbsyscall $(BUILD_WRAPPERS)
+.PHONY: clean-assets tidymodern tidynonmodern generated clean-generated
 
 # Shared assets must have one writer. Each recursive build still uses -j.
 ifneq (,$(filter $(BUILD_WRAPPERS),$(MAKECMDGOALS)))
@@ -230,22 +232,33 @@ endif
 
 syms: $(SYM)
 
-clean: tidy
+clean: tidy clean-tools clean-generated clean-assets
 	@$(MAKE) clean -C libagbsyscall
-	find sound/direct_sound_samples \( -iname '*.bin' \) -exec rm {} +
-	$(RM) $(ALL_OBJECTS)
-	find . \( -iname '*.1bpp' -o -iname '*.4bpp' -o -iname '*.8bpp' -o -iname '*.gbapal' -o -iname '*.lz' -o -iname '*.rl' \) -exec rm {} +
-	rm -f $(MID_SUBDIR)/*.s
-	rm -f graphics/unused/redyellowgreen_frame.bin
-	rm -f data/layouts/layouts.inc data/layouts/layouts_table.inc
-	rm -f data/maps/connections.inc data/maps/events.inc data/maps/groups.inc data/maps/headers.inc
-	find data/maps \( -iname 'connections.inc' -o -iname 'events.inc' -o -iname 'header.inc' \) -exec rm {} +
-	rm -f $(AUTO_GEN_TARGETS)
 
-tidy:
-	$(RM) $(ALL_BUILDS:%=poke%{.gba,.elf,.map})
-	$(RM) $(MODERN_BUILDS:%=poke%{.gba,.elf,.map})
-	$(RM) -r build
+clean-assets:
+	$(RM) -r $(ASSETS_DIR_NAME)
+	$(RM) $(MID_SUBDIR)/*.s
+	$(RM) graphics/unused/redyellowgreen_frame.bin
+	$(RM) $(DATA_ASM_SUBDIR)/layouts/layouts.inc $(DATA_ASM_SUBDIR)/layouts/layouts_table.inc
+	$(RM) $(DATA_ASM_SUBDIR)/maps/connections.inc $(DATA_ASM_SUBDIR)/maps/events.inc $(DATA_ASM_SUBDIR)/maps/groups.inc $(DATA_ASM_SUBDIR)/maps/headers.inc
+	find sound/direct_sound_samples -iname '*.bin' -exec rm {} +
+	find graphics \( -iname '*.1bpp' -o -iname '*.4bpp' -o -iname '*.8bpp' -o -iname '*.gbapal' -o -iname '*.lz' -o -iname '*.rl' \) -exec rm {} +
+	find $(DATA_ASM_SUBDIR)/maps \( -iname 'connections.inc' -o -iname 'events.inc' -o -iname 'header.inc' \) -exec rm {} +
+
+tidy: tidynonmodern tidymodern
+
+# Include the selected configuration even for nonmatching DEBUG_FIX builds.
+CLEAN_BUILDS := $(sort $(ALL_BUILDS) $(patsubst %_modern,%,$(BUILD_NAME)))
+ALL_BUILDS_DIRS := $(CLEAN_BUILDS:%=build/%)
+MODERN_BUILDS_DIRS := $(CLEAN_BUILDS:%=build/%_modern)
+
+tidynonmodern:
+	$(RM) $(CLEAN_BUILDS:%=poke%{.gba,.elf,.map})
+	$(RM) -r $(ALL_BUILDS_DIRS)
+
+tidymodern:
+	$(RM) $(CLEAN_BUILDS:%=poke%_modern{.gba,.elf,.map})
+	$(RM) -r $(MODERN_BUILDS_DIRS)
 
 $(ROM): %.gba: %.elf
 	$(OBJCOPY) -O binary --gap-fill 0xFF --pad-to 0x9000000 $< $@
@@ -359,6 +372,9 @@ $(MAPJSON): $(TOOLS_DIR)/mapjson ;
 $(JSONPROC): $(TOOLS_DIR)/jsonproc ;
 
 generated: $(AUTO_GEN_TARGETS)
+
+clean-generated:
+	$(RM) $(AUTO_GEN_TARGETS)
 
 %.1bpp:   %.png ; $(GBAGFX) $< $@ $(GFX_OPTS)
 %.4bpp:   %.png ; $(GBAGFX) $< $@ $(GFX_OPTS)
