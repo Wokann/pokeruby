@@ -180,7 +180,7 @@ static const u8 sDebugMessages[7][12] =
 
 static const u8 sColorCodes[] = _("{HIGHLIGHT TRANSPARENT}{COLOR WHITE2}");
 
-const struct BlockRequest sBlockRequests[5] =
+const struct BlockRequest gBlockRequests[5] =
 {
     [BLOCK_REQ_SIZE_NONE]  = {gBlockSendBuffer, 200},
     [BLOCK_REQ_SIZE_200]   = {gBlockSendBuffer, 200},
@@ -565,25 +565,25 @@ static void ProcessRecvCmds(u8 unusedParam)
             break;
         case LINKCMD_SEND_BLOCK_REQ:
 #if defined(ENGLISH)
-            SendBlock(0, sBlockRequests[gRecvCmds[1][i]].address, sBlockRequests[gRecvCmds[1][i]].size);
+            SendBlock(0, gBlockRequests[gRecvCmds[1][i]].address, gBlockRequests[gRecvCmds[1][i]].size);
 #elif defined(GERMAN)
-            if (gGermanBlockRequestState == 1)
+            if (gGermanBlockRequestState == GERMAN_BLOCK_REQ_ARMED)
             {
-                gGermanBlockRequestState = 2;
+                gGermanBlockRequestState = GERMAN_BLOCK_REQ_PENDING;
                 gGermanDeferredBlockRequestType = gRecvCmds[1][i];
             }
-            else if (gGermanBlockRequestState == 2 || gGermanBlockRequestState == 3)
+            else if (gGermanBlockRequestState == GERMAN_BLOCK_REQ_PENDING || gGermanBlockRequestState == GERMAN_BLOCK_REQ_CATEGORY_READY)
             {
-                SendBlock(0, sBlockRequests[gRecvCmds[1][i]].address, sBlockRequests[gRecvCmds[1][i]].size);
+                SendBlock(0, gBlockRequests[gRecvCmds[1][i]].address, gBlockRequests[gRecvCmds[1][i]].size);
 
-                if (gGermanBlockRequestState == 2)
-                    gGermanBlockRequestState = 1;
+                if (gGermanBlockRequestState == GERMAN_BLOCK_REQ_PENDING)
+                    gGermanBlockRequestState = GERMAN_BLOCK_REQ_ARMED;
                 else
-                    gGermanBlockRequestState = 0;
+                    gGermanBlockRequestState = GERMAN_BLOCK_REQ_INACTIVE;
             }
             else
             {
-                SendBlock(0, sBlockRequests[gRecvCmds[1][i]].address, sBlockRequests[gRecvCmds[1][i]].size);
+                SendBlock(0, gBlockRequests[gRecvCmds[1][i]].address, gBlockRequests[gRecvCmds[1][i]].size);
             }
 #endif
             break;

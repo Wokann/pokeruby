@@ -507,7 +507,7 @@ static void Task_LinkupAwaitTrainerCardData(u8 taskId)
         if (gLinkType != LINKTYPE_BERRY_BLENDER_SETUP)
         {
             if (gLinkType == LINKTYPE_CONTEST_GMODE)
-                gGermanBlockRequestState = 1;
+                gGermanBlockRequestState = GERMAN_BLOCK_REQ_ARMED;
         }
         ClearLinkPlayerCountWindow();
 #endif
