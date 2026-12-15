@@ -136,7 +136,7 @@ SYMBOL(gMultiUsePlayerCursor, 4)
 SYMBOL(gNumberOfMovesToChoose, 4)
 SYMBOL(gBattleControllerData, 4)
 
-// pokemon_1.c
+// pokemon.c
 SYMBOL(gPlayerPartyCount, 4)
 SYMBOL(gPlayerParty, 600)
 SYMBOL(gEnemyPartyCount, 4)
