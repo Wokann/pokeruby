@@ -83,7 +83,7 @@ bool8 InitPartyMenu(void);
 bool8 IsLinkDoubleBattle(void);
 u8 DrawPartyMonBackground(u8);
 void DrawLinkMultiBattlePartyMonBackgrounds(void);
-void DrawMonDescriptorStatus(u8, u8);
+void DrawMonDescriptorStatus(u8 monIndex, u8 descriptorOffset);
 void DrawPartyMonGenderDescriptorStatuses(void);
 u8 CreatePartyMenuCursor(u8, u8);
 u8 CreatePartyMenuCursor(u8, u8);
@@ -120,6 +120,7 @@ u8 GetAilmentFromStatus(u32 status);
 u8 GetMonAilment(struct Pokemon *mon);
 void PartyMenuPutStatusTilemap(u8 monIndex, u8 b, u8 status);
 void PartyMenuDoPrintLevel(u8 monIndex, u8 b, u8 level);
+void PartyMenuPrintHP(u8 monIndex, u8 menuLayout, struct Pokemon *pokemon);
 void PartyMenuPrintLevel(u8 monIndex, u8 b, struct Pokemon *pokemon);
 void PartyMenuPrintMonLevelOrStatus(u8 monIndex, struct Pokemon *pokemon);
 void PartyMenuPrintMonsLevelOrStatus(void);
@@ -198,7 +199,7 @@ extern u8 gPartyMenuActionResult;
 extern u8 gSelectedMonPartyId;
 extern u8 gPartyMenuMessage_IsPrinting;
 extern u16 gPartyMenuItemId;
-extern u8 gSelectedOrderFromParty[3];
+extern u8 gSelectedOrderFromParty[FRONTIER_PARTY_SIZE];
 extern u8 gBattlePartyCurrentOrder[PARTY_SIZE / 2];
 
 #if DEBUG

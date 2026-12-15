@@ -1,6 +1,8 @@
 #include "global.h"
 #include "constants/rgb.h"
 #include "battle_main.h"
+#include "battle_tower.h"
+#include "choose_party.h"
 #include "event_data.h"
 #include "field_screen_effect.h"
 #include "main.h"
@@ -23,11 +25,15 @@
 #include "task.h"
 #include "text.h"
 #include "ewram.h"
-extern const u16 gBattleTowerBannedSpecies[];
 
-EWRAM_DATA u8 gSelectedOrderFromParty[3] = {0};
+enum {
+    SELECT_HALF_PARTY,
+    SELECT_BATTLE_TOWER_PARTY,
+};
 
-extern void PartyMenuPrintHP();
+#define tActionType data[4]
+
+EWRAM_DATA u8 gSelectedOrderFromParty[FRONTIER_PARTY_SIZE] = {0};
 
 static void ClearSelectedPartyOrder(void);
 static bool8 GetBattleEntryEligibility(struct Pokemon *mon);
@@ -35,29 +41,27 @@ static void Task_HandleBattleTowerEntryPopup(u8 taskId);
 static void Task_ExitPartyMenu(u8 taskId);
 static void Task_ValidateChosenHalfParty(u8 taskId);
 static void Task_WaitBattleTowerPartyFullMessage(u8 taskId);
-static void BattleTowerEntryMenuCallback_Exit(u8 taskId);
-static void CreateLinkMultiBattlePartyMonIcons(u8);
-static void CreateLinkMultiBattleHeldItemIcons(u8);
+static void CreateLinkMultiBattlePartyMonIcons(u8 taskId);
+static void CreateLinkMultiBattleHeldItemIcons(u8 taskId);
 static void PrintLinkMultiBattlePlayerPartyInfo(void);
 static void Task_MultiPartnerPartySlideIn(u8 taskId);
 static void Task_PrintLinkMultiPartnerPartyInfo(u8 taskId);
 static void Task_WaitAfterMultiPartnerPartySlideIn(u8 taskId);
 static void Task_HandleDaycareStoragePopup(u8 taskId);
-void StartPartyMenuExitToField(u8 taskId);
 static void Task_WaitPartyMenuExitFade(u8 taskId);
 static void FieldCallback_FadeFromPartyMenu(void);
 
 void InitChooseHalfPartyForBattle(void)
 {
     ClearSelectedPartyOrder();
-    ePartyMenu2.battleTowerSelectionMode = 0;
+    ePartyMenu2.battleTowerSelectionMode = SELECT_HALF_PARTY;
     OpenPartyMenu(PARTY_MENU_TYPE_BATTLE_TOWER, 0);
 }
 
 void InitChooseBattleTowerParty(void)
 {
     ClearSelectedPartyOrder();
-    ePartyMenu2.battleTowerSelectionMode = 1;
+    ePartyMenu2.battleTowerSelectionMode = SELECT_BATTLE_TOWER_PARTY;
     OpenPartyMenu(PARTY_MENU_TYPE_BATTLE_TOWER, 0);
 }
 
@@ -124,16 +128,16 @@ bool8 SetupBattleTowerPartyMenu(void)
             {
                 if (gSelectedOrderFromParty[j] == i + 1)
                 {
-                    DrawMonDescriptorStatus(i, j * 14 + 0x1C);
+                    DrawMonDescriptorStatus(i, j * PARTYBOX_DESC_SIZE + PARTYBOX_DESC_FIRST);
                     break;
                 }
             }
             if (j == ARRAY_COUNT(gSelectedOrderFromParty))
             {
                 if (GetBattleEntryEligibility(&gPlayerParty[i]) == TRUE)
-                    DrawMonDescriptorStatus(i, 0x70);
+                    DrawMonDescriptorStatus(i, PARTYBOX_DESC_ABLE);
                 else
-                    DrawMonDescriptorStatus(i, 0x7E);
+                    DrawMonDescriptorStatus(i, PARTYBOX_DESC_NOT_ABLE);
             }
         }
         ePartyMenu2.pmSetupState++;
@@ -162,7 +166,7 @@ static bool8 GetBattleEntryEligibility(struct Pokemon *mon)
     if (GetMonData(mon, MON_DATA_IS_EGG))
         return FALSE;
 
-    if (ePartyMenu2.battleTowerSelectionMode == 0)
+    if (ePartyMenu2.battleTowerSelectionMode == SELECT_HALF_PARTY)
     {
         if (GetMonData(mon, MON_DATA_HP) == 0)
             return FALSE;
@@ -189,7 +193,7 @@ static u8 CheckBattleEntriesAndGetMessage(void)
 {
     u8 i;
 
-    if (ePartyMenu2.battleTowerSelectionMode == 0)
+    if (ePartyMenu2.battleTowerSelectionMode == SELECT_HALF_PARTY)
         return PARTY_MSG_NONE;
     if (gSelectedOrderFromParty[2] == 0)
         return PARTY_MSG_THREE_MONS_ARE_NEEDED;
@@ -220,23 +224,36 @@ static void CursorCb_Enter(u8 taskId);
 static void CursorCb_NoEntry(u8 taskId);
 static void BattleTowerEntryMenuCallback_Exit(u8 taskId);
 
-static const struct MenuAction2 sBattleTowerEntryMenuItems[] =
-{
-    {gText_Summary5, BattleTowerEntryMenuCallback_Summary},
-    {gText_Enter, CursorCb_Enter},
-    {gText_NoEntry, CursorCb_NoEntry},
-    {gText_Exit, BattleTowerEntryMenuCallback_Exit},
+enum {
+    MENU_TOWER_SUMMARY,
+    MENU_TOWER_ENTER,
+    MENU_TOWER_NO_ENTRY,
+    MENU_TOWER_CANCEL,
 };
 
-static const u8 sPartyMenuAction_EnterSummaryCancel[] = {1, 0, 3};
-static const u8 sPartyMenuAction_NoEntrySummaryCancel[] = {2, 0, 3};
-static const u8 sBattleTowerEntryActions_Ineligible[] = {0, 3};
+enum {
+    ACTIONS_TOWER_ENTER,
+    ACTIONS_TOWER_NO_ENTRY,
+    ACTIONS_TOWER_SUMMARY_ONLY,
+};
+
+static const struct MenuAction2 sBattleTowerEntryMenuItems[] =
+{
+    [MENU_TOWER_SUMMARY] = {gText_Summary5, BattleTowerEntryMenuCallback_Summary},
+    [MENU_TOWER_ENTER] = {gText_Enter, CursorCb_Enter},
+    [MENU_TOWER_NO_ENTRY] = {gText_NoEntry, CursorCb_NoEntry},
+    [MENU_TOWER_CANCEL] = {gText_Exit, BattleTowerEntryMenuCallback_Exit},
+};
+
+static const u8 sPartyMenuAction_EnterSummaryCancel[] = {MENU_TOWER_ENTER, MENU_TOWER_SUMMARY, MENU_TOWER_CANCEL};
+static const u8 sPartyMenuAction_NoEntrySummaryCancel[] = {MENU_TOWER_NO_ENTRY, MENU_TOWER_SUMMARY, MENU_TOWER_CANCEL};
+static const u8 sBattleTowerEntryActions_Ineligible[] = {MENU_TOWER_SUMMARY, MENU_TOWER_CANCEL};
 
 static const struct PartyPopupMenu sBattleTowerEntryMenu[] =
 {
-    {ARRAY_COUNT(sPartyMenuAction_EnterSummaryCancel), 9, sPartyMenuAction_EnterSummaryCancel},
-    {ARRAY_COUNT(sPartyMenuAction_NoEntrySummaryCancel), 9, sPartyMenuAction_NoEntrySummaryCancel},
-    {ARRAY_COUNT(sBattleTowerEntryActions_Ineligible), 9, sBattleTowerEntryActions_Ineligible},
+    [ACTIONS_TOWER_ENTER] = {ARRAY_COUNT(sPartyMenuAction_EnterSummaryCancel), 9, sPartyMenuAction_EnterSummaryCancel},
+    [ACTIONS_TOWER_NO_ENTRY] = {ARRAY_COUNT(sPartyMenuAction_NoEntrySummaryCancel), 9, sPartyMenuAction_NoEntrySummaryCancel},
+    [ACTIONS_TOWER_SUMMARY_ONLY] = {ARRAY_COUNT(sBattleTowerEntryActions_Ineligible), 9, sBattleTowerEntryActions_Ineligible},
 };
 
 
@@ -259,19 +276,19 @@ static void ShowBattleTowerEntryPopup(u8 taskId)
     {
         if (HasPartySlotAlreadyBeenSelected(gMonMenuSelection + 1) == TRUE)
         {
-            gTasks[taskId].data[4] = 1;
-            ShowPartyPopupMenu(1, sBattleTowerEntryMenu, sBattleTowerEntryMenuItems, 0);
+            gTasks[taskId].tActionType = ACTIONS_TOWER_NO_ENTRY;
+            ShowPartyPopupMenu(ACTIONS_TOWER_NO_ENTRY, sBattleTowerEntryMenu, sBattleTowerEntryMenuItems, 0);
         }
         else
         {
-            gTasks[taskId].data[4] = 0;
-            ShowPartyPopupMenu(0, sBattleTowerEntryMenu, sBattleTowerEntryMenuItems, 0);
+            gTasks[taskId].tActionType = ACTIONS_TOWER_ENTER;
+            ShowPartyPopupMenu(ACTIONS_TOWER_ENTER, sBattleTowerEntryMenu, sBattleTowerEntryMenuItems, 0);
         }
     }
     else
     {
-        gTasks[taskId].data[4] = 2;
-        ShowPartyPopupMenu(2, sBattleTowerEntryMenu, sBattleTowerEntryMenuItems, 0);
+        gTasks[taskId].tActionType = ACTIONS_TOWER_SUMMARY_ONLY;
+        ShowPartyPopupMenu(ACTIONS_TOWER_SUMMARY_ONLY, sBattleTowerEntryMenu, sBattleTowerEntryMenuItems, 0);
     }
 }
 
@@ -335,7 +352,7 @@ static void Task_HandleBattleTowerEntryPopup(u8 taskId)
 
             PlaySE(SE_SELECT);
             popupMenuFunc = PartyMenuGetPopupMenuFunc(
-              gTasks[taskId].data[4],
+              gTasks[taskId].tActionType,
               sBattleTowerEntryMenu,
               sBattleTowerEntryMenuItems,
               Menu_GetCursorPos());
@@ -448,7 +465,7 @@ static void CursorCb_Enter(u8 taskId)
         if (gSelectedOrderFromParty[i] == 0)
         {
             gSelectedOrderFromParty[i] = gMonMenuSelection + 1;
-            DrawMonDescriptorStatus(gMonMenuSelection, i * 14 + 0x1C);
+            DrawMonDescriptorStatus(gMonMenuSelection, i * PARTYBOX_DESC_SIZE + PARTYBOX_DESC_FIRST);
             if (i == ARRAY_COUNT(gSelectedOrderFromParty) - 1)
                 SelectBattleTowerOKButton(taskId);
             BattleTowerEntryMenuCallback_Exit(taskId);
@@ -500,11 +517,11 @@ static void CursorCb_NoEntry(u8 taskId)
             break;  // exit loop
         }
     }
-    DrawMonDescriptorStatus(gMonMenuSelection, 0x70);
+    DrawMonDescriptorStatus(gMonMenuSelection, PARTYBOX_DESC_ABLE);
     if (gSelectedOrderFromParty[0] != 0)
-        DrawMonDescriptorStatus(gSelectedOrderFromParty[0] - 1, 0x1C);
+        DrawMonDescriptorStatus(gSelectedOrderFromParty[0] - 1, PARTYBOX_DESC_FIRST);
     if (gSelectedOrderFromParty[1] != 0)
-        DrawMonDescriptorStatus(gSelectedOrderFromParty[1] - 1, 0x2A);
+        DrawMonDescriptorStatus(gSelectedOrderFromParty[1] - 1, PARTYBOX_DESC_SECOND);
     BattleTowerEntryMenuCallback_Exit(taskId);
 }
 
@@ -772,33 +789,44 @@ static void CursorCb_Store(u8 taskId);
 static void DaycareStorageMenuCallback_Summary(u8 taskId);
 static void DaycareStorageMenuCallback_Exit(u8 taskId);
 
-static const struct MenuAction2 sDaycareStorageMenuItems[] =
-{
-    {gText_Store, CursorCb_Store},
-    {gText_Summary5, DaycareStorageMenuCallback_Summary},
-    {gText_Exit, DaycareStorageMenuCallback_Exit},
+enum {
+    MENU_DAYCARE_STORE,
+    MENU_DAYCARE_SUMMARY,
+    MENU_DAYCARE_CANCEL,
 };
 
-static const u8 sPartyMenuAction_StoreSummaryCancel[] = {0, 1, 2};
-static const u8 sDaycareStorageActions_Egg[] = {1, 2};
+enum {
+    ACTIONS_DAYCARE_STORE,
+    ACTIONS_DAYCARE_SUMMARY_ONLY,
+};
+
+static const struct MenuAction2 sDaycareStorageMenuItems[] =
+{
+    [MENU_DAYCARE_STORE] = {gText_Store, CursorCb_Store},
+    [MENU_DAYCARE_SUMMARY] = {gText_Summary5, DaycareStorageMenuCallback_Summary},
+    [MENU_DAYCARE_CANCEL] = {gText_Exit, DaycareStorageMenuCallback_Exit},
+};
+
+static const u8 sPartyMenuAction_StoreSummaryCancel[] = {MENU_DAYCARE_STORE, MENU_DAYCARE_SUMMARY, MENU_DAYCARE_CANCEL};
+static const u8 sDaycareStorageActions_Egg[] = {MENU_DAYCARE_SUMMARY, MENU_DAYCARE_CANCEL};
 
 static const struct PartyPopupMenu sDaycareStorageMenus[] =
 {
-    {ARRAY_COUNT(sPartyMenuAction_StoreSummaryCancel), 9, sPartyMenuAction_StoreSummaryCancel},
-    {ARRAY_COUNT(sDaycareStorageActions_Egg), 9, sDaycareStorageActions_Egg},
+    [ACTIONS_DAYCARE_STORE] = {ARRAY_COUNT(sPartyMenuAction_StoreSummaryCancel), 9, sPartyMenuAction_StoreSummaryCancel},
+    [ACTIONS_DAYCARE_SUMMARY_ONLY] = {ARRAY_COUNT(sDaycareStorageActions_Egg), 9, sDaycareStorageActions_Egg},
 };
 
 static void ShowDaycareStoragePopup(u8 taskId)
 {
     if (!GetMonData(&gPlayerParty[gMonMenuSelection], MON_DATA_IS_EGG))
     {
-        gTasks[taskId].data[4] = 0;
-        ShowPartyPopupMenu(0, sDaycareStorageMenus, sDaycareStorageMenuItems, 0);
+        gTasks[taskId].tActionType = ACTIONS_DAYCARE_STORE;
+        ShowPartyPopupMenu(ACTIONS_DAYCARE_STORE, sDaycareStorageMenus, sDaycareStorageMenuItems, 0);
     }
     else
     {
-        gTasks[taskId].data[4] = 1;
-        ShowPartyPopupMenu(1, sDaycareStorageMenus, sDaycareStorageMenuItems, 0);
+        gTasks[taskId].tActionType = ACTIONS_DAYCARE_SUMMARY_ONLY;
+        ShowPartyPopupMenu(ACTIONS_DAYCARE_SUMMARY_ONLY, sDaycareStorageMenus, sDaycareStorageMenuItems, 0);
     }
 }
 
@@ -853,7 +881,7 @@ static void Task_HandleDaycareStoragePopup(u8 taskId)
 
             PlaySE(SE_SELECT);
             popupMenuFunc = PartyMenuGetPopupMenuFunc(
-              gTasks[taskId].data[4],
+              gTasks[taskId].tActionType,
               sDaycareStorageMenus,
               sDaycareStorageMenuItems,
               Menu_GetCursorPos());

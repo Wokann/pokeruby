@@ -140,11 +140,11 @@ void DisplayPartyPokemonDataForContest(void)
         case CANT_ENTER_CONTEST:
         case CANT_ENTER_CONTEST_EGG:
         case CANT_ENTER_CONTEST_FAINTED:
-            DrawMonDescriptorStatus(slot, 0x7E);
+            DrawMonDescriptorStatus(slot, PARTYBOX_DESC_NOT_ABLE);
             break;
         case CAN_ENTER_CONTEST_EQUAL_RANK:
         case CAN_ENTER_CONTEST_HIGH_RANK:
-            DrawMonDescriptorStatus(slot, 0x70);
+            DrawMonDescriptorStatus(slot, PARTYBOX_DESC_ABLE);
             break;
         }
     }
@@ -243,9 +243,9 @@ void DisplayPartyPokemonDataForRelearner(void)
     for (slot = 0; slot < gPlayerPartyCount; slot++)
     {
         if (!GetNumberOfRelearnableMoves(&gPlayerParty[slot]))
-            DrawMonDescriptorStatus(slot, 0x9A);
+            DrawMonDescriptorStatus(slot, PARTYBOX_DESC_NOT_ABLE_2);
         else
-            DrawMonDescriptorStatus(slot, 0x8C);
+            DrawMonDescriptorStatus(slot, PARTYBOX_DESC_ABLE_2);
     }
 }
 
