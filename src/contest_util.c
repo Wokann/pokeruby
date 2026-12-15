@@ -895,15 +895,15 @@ static void LoadContestMonIcon(u16 species, u8 monIndex, u8 srcOffset, bool8 use
     int j;
     u16 tile;
     u16 offset;
-    u16 var0;
-    u16 var1;
+    u16 paletteBits;
+    u16 tileNum;
 
     if (useDmaNow)
     {
         DmaCopy32Defvars(3, GetMonIconPtr(species, personality) + (srcOffset << 9) + 0x80, BG_CHAR_ADDR(1) + (monIndex << 9), 0x180);
-        var0 = ((monIndex + 10) << 12);
-        var1 = (monIndex * 16 + 0x200);
-        tile = var1 | var0;
+        paletteBits = ((monIndex + 10) << 12);
+        tileNum = (monIndex * 16 + 0x200);
+        tile = tileNum | paletteBits;
         offset = monIndex * 0x60 + 0x83;
         for (i = 0; i < 3; i++)
         {
@@ -1912,22 +1912,22 @@ static u8 GetNumPreliminaryPoints(u8 monIndex, bool8 capPoints)
 
 static s8 GetNumRound2Points(u8 monIndex, bool8 capPoints)
 {
-    u32 r4;
+    u32 absPointsFixed;
     u32 numHearts;
     s16 results;
     s8 points;
 
     results = gContestMonRound2Points[monIndex];
     if (results < 0)
-        r4 = -results << 16;
+        absPointsFixed = -results << 16;
     else
-        r4 =  results << 16;
-    numHearts = r4 / 80;
+        absPointsFixed =  results << 16;
+    numHearts = absPointsFixed / 80;
     if (numHearts & 0xFFFF)
         numHearts += 0x10000;
 
     numHearts >>= 16;
-    if (numHearts == 0 && r4 != 0)
+    if (numHearts == 0 && absPointsFixed != 0)
         numHearts = 1;
 
     if (capPoints != FALSE && numHearts > 10)
