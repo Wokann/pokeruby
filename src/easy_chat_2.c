@@ -12,6 +12,7 @@
 #include "menu.h"
 #include "palette.h"
 #include "pokedex.h"
+#include "pokemon_storage_system.h"
 #include "random.h"
 #include "sprite.h"
 #include "string_util.h"
@@ -24,8 +25,7 @@
 #include "data/text/easy_chat/group_orders.h"
 #include "data/text/easy_chat/group_name_table.h"
 
-extern void WriteRectCpu();
-extern void CopyTilemapRectFixedWidth(void *, u16, u16, const void *, u16, u16, u16, u16);
+extern void WriteRectCpu(u16 *, u16, u16, const u16 *, u16, u16, u16, u16, u16);
 
 void CreateMainCursorSprite(void);
 void SpriteCB_Cursor(struct Sprite *);
@@ -239,7 +239,7 @@ void SetMainCursorState(u8 state)
     }
 }
 
-const struct OamData gOamData_EasyChatRectangleCursor =
+static const struct OamData sOamData_RectangleCursor =
 {
     .y = 0,
     .affineMode = ST_OAM_AFFINE_OFF,
@@ -256,13 +256,13 @@ const struct OamData gOamData_EasyChatRectangleCursor =
     .affineParam = 0,
 };
 
-const union AnimCmd gAnim_EasyChatRectangleCursorPrimary_OnGroup[] =
+static const union AnimCmd sAnim_RectangleCursorPrimary_OnGroup[] =
 {
     ANIMCMD_FRAME(0, 5),
     ANIMCMD_END,
 };
 
-const union AnimCmd gAnim_EasyChatRectangleCursorPrimary_OnButton[] =
+static const union AnimCmd sAnim_RectangleCursorPrimary_OnButton[] =
 {
 #if ENGLISH
     ANIMCMD_FRAME(8, 5),
@@ -272,49 +272,49 @@ const union AnimCmd gAnim_EasyChatRectangleCursorPrimary_OnButton[] =
     ANIMCMD_END,
 };
 
-const union AnimCmd gAnim_EasyChatRectangleCursorPrimary_OnOthers[] =
+static const union AnimCmd sAnim_RectangleCursorPrimary_OnOthers[] =
 {
     ANIMCMD_FRAME(0, 5),
     ANIMCMD_END,
 };
 
-const union AnimCmd gAnim_EasyChatRectangleCursorPrimary_OnLetter[] =
+static const union AnimCmd sAnim_RectangleCursorPrimary_OnLetter[] =
 {
     ANIMCMD_FRAME(24, 5),
     ANIMCMD_END,
 };
 
-const union AnimCmd gAnim_EasyChatRectangleCursorMiddle_OnGroup[] =
+static const union AnimCmd sAnim_RectangleCursorMiddle_OnGroup[] =
 {
     ANIMCMD_FRAME(32, 5),
     ANIMCMD_END,
 };
 
-const union AnimCmd gAnim_EasyChatRectangleCursorMiddle_OnButton[] =
+static const union AnimCmd sAnim_RectangleCursorMiddle_OnButton[] =
 {
     ANIMCMD_FRAME(40, 5),
     ANIMCMD_END,
 };
 
-const union AnimCmd gAnim_EasyChatRectangleCursorMiddle_OnOthers[] =
+static const union AnimCmd sAnim_RectangleCursorMiddle_OnOthers[] =
 {
     ANIMCMD_FRAME(40, 5),
     ANIMCMD_END,
 };
 
-const union AnimCmd gAnim_EasyChatRectangleCursorMiddle_OnLetter[] =
+static const union AnimCmd sAnim_RectangleCursorMiddle_OnLetter[] =
 {
     ANIMCMD_FRAME(40, 5),
     ANIMCMD_END,
 };
 
-const union AnimCmd gAnim_EasyChatRectangleCursorEnd_OnGroup[] =
+static const union AnimCmd sAnim_RectangleCursorEnd_OnGroup[] =
 {
     ANIMCMD_FRAME(48, 5),
     ANIMCMD_END,
 };
 
-const union AnimCmd gAnim_EasyChatRectangleCursorEnd_OnButton[] =
+static const union AnimCmd sAnim_RectangleCursorEnd_OnButton[] =
 {
 #if ENGLISH
     ANIMCMD_FRAME(40, 5),
@@ -324,40 +324,40 @@ const union AnimCmd gAnim_EasyChatRectangleCursorEnd_OnButton[] =
     ANIMCMD_END,
 };
 
-const union AnimCmd gAnim_EasyChatRectangleCursorEnd_OnOthers[] =
+static const union AnimCmd sAnim_RectangleCursorEnd_OnOthers[] =
 {
     ANIMCMD_FRAME(48, 5),
     ANIMCMD_END,
 };
 
-const union AnimCmd gAnim_EasyChatRectangleCursorEnd_OnLetter[] =
+static const union AnimCmd sAnim_RectangleCursorEnd_OnLetter[] =
 {
     ANIMCMD_FRAME(40, 5),
     ANIMCMD_END,
 };
 
-const union AnimCmd *const gAnims_EasyChatRectangleCursorPrimary[] =
+static const union AnimCmd *const sAnims_RectangleCursorPrimary[] =
 {
-    gAnim_EasyChatRectangleCursorPrimary_OnGroup,
-    gAnim_EasyChatRectangleCursorPrimary_OnButton,
-    gAnim_EasyChatRectangleCursorPrimary_OnOthers,
-    gAnim_EasyChatRectangleCursorPrimary_OnLetter,
+    sAnim_RectangleCursorPrimary_OnGroup,
+    sAnim_RectangleCursorPrimary_OnButton,
+    sAnim_RectangleCursorPrimary_OnOthers,
+    sAnim_RectangleCursorPrimary_OnLetter,
 };
 
-const union AnimCmd *const gAnims_EasyChatRectangleCursorMiddle[] =
+static const union AnimCmd *const sAnims_RectangleCursorMiddle[] =
 {
-    gAnim_EasyChatRectangleCursorMiddle_OnGroup,
-    gAnim_EasyChatRectangleCursorMiddle_OnButton,
-    gAnim_EasyChatRectangleCursorMiddle_OnOthers,
-    gAnim_EasyChatRectangleCursorMiddle_OnLetter,
+    sAnim_RectangleCursorMiddle_OnGroup,
+    sAnim_RectangleCursorMiddle_OnButton,
+    sAnim_RectangleCursorMiddle_OnOthers,
+    sAnim_RectangleCursorMiddle_OnLetter,
 };
 
-const union AnimCmd *const gAnims_EasyChatRectangleCursorEnd[] =
+static const union AnimCmd *const sAnims_RectangleCursorEnd[] =
 {
-    gAnim_EasyChatRectangleCursorEnd_OnGroup,
-    gAnim_EasyChatRectangleCursorEnd_OnButton,
-    gAnim_EasyChatRectangleCursorEnd_OnOthers,
-    gAnim_EasyChatRectangleCursorEnd_OnLetter,
+    sAnim_RectangleCursorEnd_OnGroup,
+    sAnim_RectangleCursorEnd_OnButton,
+    sAnim_RectangleCursorEnd_OnOthers,
+    sAnim_RectangleCursorEnd_OnLetter,
 };
 
 void CreateRectangleCursorSprites(void)
@@ -366,8 +366,8 @@ void CreateRectangleCursorSprites(void)
     {
         .tileTag = GFXTAG_RECTANGLE_CURSOR,
         .paletteTag = PALTAG_RECTANGLE_CURSOR,
-        .oam = &gOamData_EasyChatRectangleCursor,
-        .anims = gAnims_EasyChatRectangleCursorPrimary,
+        .oam = &sOamData_RectangleCursor,
+        .anims = sAnims_RectangleCursorPrimary,
         .images = NULL,
         .affineAnims = gDummySpriteAffineAnimTable,
         .callback = SpriteCB_RectangleCursorPrimary,
@@ -377,12 +377,12 @@ void CreateRectangleCursorSprites(void)
     spriteId = CreateSprite(&spriteTemplate, 0, 0, 3);
     gEasyChatScreen->rectangleCursorPrimarySprite = &gSprites[spriteId];
 
-    spriteTemplate.anims = gAnims_EasyChatRectangleCursorMiddle;
+    spriteTemplate.anims = sAnims_RectangleCursorMiddle;
     spriteTemplate.callback = SpriteCB_RectangleCursorMiddle;
     spriteId = CreateSprite(&spriteTemplate, 0, 0, 4);
     gEasyChatScreen->rectangleCursorMiddleSprite = &gSprites[spriteId];
 
-    spriteTemplate.anims = gAnims_EasyChatRectangleCursorEnd;
+    spriteTemplate.anims = sAnims_RectangleCursorEnd;
     spriteTemplate.callback = SpriteCB_RectangleCursorEnd;
     spriteId = CreateSprite(&spriteTemplate, 0, 0, 5);
     gEasyChatScreen->rectangleCursorEndSprite = &gSprites[spriteId];
@@ -428,7 +428,7 @@ void UpdateRectangleCursorAnim(void)
     gEasyChatScreen->rectangleCursorPrimarySprite->data[1] = 0;
 }
 
-const s8 gEasyChatAlphabetCursorColumnOffsets[][NUM_ALPHABET_COLUMNS] =
+static const s8 sEasyChatAlphabetCursorColumnOffsets[][NUM_ALPHABET_COLUMNS] =
 {
     {1,  3,  5,  8, 10, 12, 15},
     {1,  3,  5,  8, 10, 12,  0},
@@ -475,7 +475,7 @@ void SpriteCB_RectangleCursorPrimary(struct Sprite *sprite)
             sprite->y = 96;
             break;
         case RECTCURSOR_ANIM_ON_LETTER:
-            sprite->x = gEasyChatAlphabetCursorColumnOffsets[gEasyChatScreen->keyboardRow][gEasyChatScreen->keyboardColumn] * 8 + 31;
+            sprite->x = sEasyChatAlphabetCursorColumnOffsets[gEasyChatScreen->keyboardRow][gEasyChatScreen->keyboardColumn] * 8 + 31;
             sprite->y = (gEasyChatScreen->keyboardRow - gEasyChatScreen->keyboardScrollOffset) * 16 + 96;
             break;
         }
@@ -637,40 +637,40 @@ static const struct OamData sOamData_ScrollIndicator =
     .affineParam = 0,
 };
 
-const union AnimCmd gAnim_EasyChatScrollIndicator_Keyboard[] =
+static const union AnimCmd sAnim_ScrollIndicator_Keyboard[] =
 {
     ANIMCMD_FRAME(0, 5),
     ANIMCMD_END,
 };
 
-const union AnimCmd gAnim_EasyChatScrollIndicator_WordSelect[] =
+static const union AnimCmd sAnim_ScrollIndicator_WordSelect[] =
 {
     ANIMCMD_FRAME(4, 5),
     ANIMCMD_END,
 };
 
-const union AnimCmd *const gAnims_EasyChatScrollIndicator[] =
+static const union AnimCmd *const sAnims_ScrollIndicator[] =
 {
-    gAnim_EasyChatScrollIndicator_Keyboard,
-    gAnim_EasyChatScrollIndicator_WordSelect,
+    sAnim_ScrollIndicator_Keyboard,
+    sAnim_ScrollIndicator_WordSelect,
 };
 
-const union AnimCmd gAnim_EasyChatStartButton[] =
+static const union AnimCmd sAnim_StartButton[] =
 {
     ANIMCMD_FRAME(0, 5),
     ANIMCMD_END,
 };
 
-const union AnimCmd gAnim_EasyChatSelectButton[] =
+static const union AnimCmd sAnim_SelectButton[] =
 {
     ANIMCMD_FRAME(4, 5),
     ANIMCMD_END,
 };
 
-const union AnimCmd *const gAnims_EasyChatStartSelectButtons[] =
+static const union AnimCmd *const sAnims_StartSelectButtons[] =
 {
-    gAnim_EasyChatStartButton,
-    gAnim_EasyChatSelectButton,
+    sAnim_StartButton,
+    sAnim_SelectButton,
 };
 
 void CreateScrollAndPageIndicatorSprites(void)
@@ -680,7 +680,7 @@ void CreateScrollAndPageIndicatorSprites(void)
         .tileTag = GFXTAG_SCROLL_INDICATOR,
         .paletteTag = PALTAG_TRIANGLE_CURSOR,
         .oam = &sOamData_ScrollIndicator,
-        .anims = gAnims_EasyChatScrollIndicator,
+        .anims = sAnims_ScrollIndicator,
         .images = NULL,
         .affineAnims = gDummySpriteAffineAnimTable,
         .callback = SpriteCB_ScrollAndPageIndicator,
@@ -697,7 +697,7 @@ void CreateScrollAndPageIndicatorSprites(void)
     }
 
     spriteTemplate.tileTag = GFXTAG_START_SELECT_BUTTONS;
-    spriteTemplate.anims = gAnims_EasyChatStartSelectButtons;
+    spriteTemplate.anims = sAnims_StartSelectButtons;
 
     for (i = 0; i < ARRAY_COUNT(gEasyChatScreen->startSelectButtonSprites); i++)
     {
@@ -737,7 +737,7 @@ void SpriteCB_ScrollAndPageIndicator(struct Sprite *sprite)
 }
 
 // defined below
-extern const struct SpriteTemplate gSpriteTemplate_EasyChatInterviewFrame;
+static const struct SpriteTemplate sSpriteTemplate_InterviewFrame;
 
 void CreateInterviewSceneSprites(u8 displayedPersonType, u8 frameId)
 {
@@ -774,7 +774,7 @@ void CreateInterviewSceneSprites(u8 displayedPersonType, u8 frameId)
 
     LoadCompressedSpriteSheet(&interviewFrameSheet);
     LoadSpritePalette(&interviewFramePalette);
-    CreateSprite(&gSpriteTemplate_EasyChatInterviewFrame, x, y, 1);
+    CreateSprite(&sSpriteTemplate_InterviewFrame, x, y, 1);
 
     spriteId = CreateObjectGraphicsSprite(
       (gSaveBlock2.playerGender == MALE) ? OBJ_EVENT_GFX_RIVAL_BRENDAN_NORMAL : OBJ_EVENT_GFX_RIVAL_MAY_NORMAL,
@@ -793,7 +793,7 @@ void CreateInterviewSceneSprites(u8 displayedPersonType, u8 frameId)
     }
 }
 
-const struct OamData gOamData_EasyChatInterviewFrame =
+static const struct OamData sOamData_InterviewFrame =
 {
     .y = 0,
     .affineMode = ST_OAM_AFFINE_OFF,
@@ -810,20 +810,20 @@ const struct OamData gOamData_EasyChatInterviewFrame =
     .affineParam = 0,
 };
 
-const struct SpriteTemplate gSpriteTemplate_EasyChatInterviewFrame =
+static const struct SpriteTemplate sSpriteTemplate_InterviewFrame =
 {
     .tileTag = 6,
     .paletteTag = 4,
-    .oam = &gOamData_EasyChatInterviewFrame,
+    .oam = &sOamData_InterviewFrame,
     .anims = gDummySpriteAnimTable,
     .images = NULL,
     .affineAnims = gDummySpriteAffineAnimTable,
     .callback = SpriteCallbackDummy,
 };
 
-const struct CompressedSpriteSheet gEasyChatModeWindowSpriteSheet = {gEasyChatMode_Gfx, 4096, 0x0007};
+static const struct CompressedSpriteSheet sEasyChatModeWindowSpriteSheet = {gEasyChatMode_Gfx, 4096, 0x0007};
 
-const struct SpritePalette gEasyChatModeWindowSpritePalette = {gEasyChatMode_Pal, 0x0005};
+static const struct SpritePalette sEasyChatModeWindowSpritePalette = {gEasyChatMode_Pal, 0x0005};
 
 static const struct OamData sOamData_ModeWindow =
 {
@@ -842,13 +842,13 @@ static const struct OamData sOamData_ModeWindow =
     .affineParam = 0,
 };
 
-const union AnimCmd gAnim_EasyChatModeWindow_Hidden[] =
+static const union AnimCmd sAnim_ModeWindow_Hidden[] =
 {
     ANIMCMD_FRAME(96, 3),
     ANIMCMD_END,
 };
 
-const union AnimCmd gAnim_EasyChatModeWindow_ToAlphabet[] =
+static const union AnimCmd sAnim_ModeWindow_ToAlphabet[] =
 {
     ANIMCMD_FRAME(64, 4),
     ANIMCMD_FRAME(96, 4),
@@ -857,7 +857,7 @@ const union AnimCmd gAnim_EasyChatModeWindow_ToAlphabet[] =
     ANIMCMD_END,
 };
 
-const union AnimCmd gAnim_EasyChatModeWindow_ToGroup[] =
+static const union AnimCmd sAnim_ModeWindow_ToGroup[] =
 {
     ANIMCMD_FRAME(64, 4),
     ANIMCMD_FRAME(96, 4),
@@ -866,21 +866,21 @@ const union AnimCmd gAnim_EasyChatModeWindow_ToGroup[] =
     ANIMCMD_END,
 };
 
-const union AnimCmd gAnim_EasyChatModeWindow_ShowGroup[] =
+static const union AnimCmd sAnim_ModeWindow_ShowGroup[] =
 {
     ANIMCMD_FRAME(64, 2),
     ANIMCMD_FRAME(32, 2),
     ANIMCMD_END,
 };
 
-const union AnimCmd gAnim_EasyChatModeWindow_ShowAlphabet[] =
+static const union AnimCmd sAnim_ModeWindow_ShowAlphabet[] =
 {
     ANIMCMD_FRAME(64, 2),
     ANIMCMD_FRAME(0, 2),
     ANIMCMD_END,
 };
 
-const union AnimCmd gAnim_EasyChatModeWindow_ToHidden[] =
+static const union AnimCmd sAnim_ModeWindow_ToHidden[] =
 {
     ANIMCMD_FRAME(64, 2),
     ANIMCMD_FRAME(96, 2),
@@ -889,12 +889,12 @@ const union AnimCmd gAnim_EasyChatModeWindow_ToHidden[] =
 
 static const union AnimCmd *const sAnims_ModeWindow[] =
 {
-    gAnim_EasyChatModeWindow_Hidden,
-    gAnim_EasyChatModeWindow_ToAlphabet,
-    gAnim_EasyChatModeWindow_ToGroup,
-    gAnim_EasyChatModeWindow_ShowGroup,
-    gAnim_EasyChatModeWindow_ShowAlphabet,
-    gAnim_EasyChatModeWindow_ToHidden,
+    sAnim_ModeWindow_Hidden,
+    sAnim_ModeWindow_ToAlphabet,
+    sAnim_ModeWindow_ToGroup,
+    sAnim_ModeWindow_ShowGroup,
+    sAnim_ModeWindow_ShowAlphabet,
+    sAnim_ModeWindow_ToHidden,
 };
 
 static const struct SpriteTemplate sSpriteTemplate_ModeWindow =
@@ -912,8 +912,8 @@ void CreateModeWindowSprite(void)
 {
     u8 spriteId;
 
-    LoadCompressedSpriteSheet(&gEasyChatModeWindowSpriteSheet);
-    LoadSpritePalette(&gEasyChatModeWindowSpritePalette);
+    LoadCompressedSpriteSheet(&sEasyChatModeWindowSpriteSheet);
+    LoadSpritePalette(&sEasyChatModeWindowSpritePalette);
 
     spriteId = CreateSprite(&sSpriteTemplate_ModeWindow, 224, 88, 0);
     if (spriteId != MAX_SPRITES)
@@ -953,7 +953,7 @@ void SetModeWindowAnimForVisibility(u8 visible)
 
 static const u16 sTitleText_Pal[] = INCBIN_U16("graphics/easy_chat/title_text.gbapal");
 
-const u16 gEasyChatEmptyWordTilemap[] =
+static const u16 sEasyChatEmptyWordTilemap[] =
 {
     0x300, 0x300, 0x300, 0x300, 0x300, 0x300, 0x300, 0x300, 0x300,
     0x301, 0x301, 0x301, 0x301, 0x301, 0x300, 0x300, 0x300, 0x300,
@@ -972,7 +972,7 @@ const u16 gUnused_083DBE60[] =
     0x5050, 0x5051, 0x5052, 0x5053, 0x5054, 0x5055,
 };
 
-const u8 gEasyChatClearPhraseRowText[] = _("{CLEAR_TO 88}");
+static const u8 sEasyChatClearPhraseRowText[] = _("{CLEAR_TO 88}");
 
 void InitEasyChatBgs(void)
 {
@@ -1292,12 +1292,12 @@ void PrintCurrentPhraseWords(u16 top, u16 left)
         {
             if (phraseWordIndex >= gEasyChatScreen->maxWords)
             {
-                Menu_PrintText(gEasyChatClearPhraseRowText, x, y);
+                Menu_PrintText(sEasyChatClearPhraseRowText, x, y);
                 break;
             }
             if (gEasyChatScreen->currentPhrase[phraseWordIndex] == EC_EMPTY_WORD)
             {
-                WriteRectCpu(BG_SCREEN_ADDR(14), x, y, gEasyChatEmptyWordTilemap, 0, 0, 9, 2, 9);
+                WriteRectCpu(BG_SCREEN_ADDR(14), x, y, sEasyChatEmptyWordTilemap, 0, 0, 9, 2, 9);
                 x += 11;
             }
             else
@@ -1436,17 +1436,17 @@ static const u8 sEasyChatKeyboardAlphabet[NUM_ALPHABET_ROWS][32] =
 
 #else
 
-const u8 gEasyChatGermanAlphabetRow0[] = _("{MIN_LETTER_SPACING 8} A B C  D E F  {MIN_LETTER_SPACING 0}mehr");
-const u8 gEasyChatGermanAlphabetRow1[] = _("{MIN_LETTER_SPACING 8} G H I  J K L      ");
-const u8 gEasyChatGermanAlphabetRow2[] = _("{MIN_LETTER_SPACING 8} M N O  P Q R S    ");
-const u8 gEasyChatGermanAlphabetRow3[] = _("{MIN_LETTER_SPACING 8} T U V  W X Y Z    ");
+static const u8 sEasyChatGermanAlphabetRow0[] = _("{MIN_LETTER_SPACING 8} A B C  D E F  {MIN_LETTER_SPACING 0}mehr");
+static const u8 sEasyChatGermanAlphabetRow1[] = _("{MIN_LETTER_SPACING 8} G H I  J K L      ");
+static const u8 sEasyChatGermanAlphabetRow2[] = _("{MIN_LETTER_SPACING 8} M N O  P Q R S    ");
+static const u8 sEasyChatGermanAlphabetRow3[] = _("{MIN_LETTER_SPACING 8} T U V  W X Y Z    ");
 static const u8 *const sEasyChatKeyboardAlphabet[] =
 {
-    gEasyChatGermanAlphabetRow0,
-    gEasyChatGermanAlphabetRow1,
-    gEasyChatGermanAlphabetRow2,
-    gEasyChatGermanAlphabetRow3,
-    gEasyChatGermanAlphabetRow0 + 21,  // pointer to "mehr". What is this for?
+    sEasyChatGermanAlphabetRow0,
+    sEasyChatGermanAlphabetRow1,
+    sEasyChatGermanAlphabetRow2,
+    sEasyChatGermanAlphabetRow3,
+    sEasyChatGermanAlphabetRow0 + 21,  // pointer to "mehr". What is this for?
 };
 
 #endif
