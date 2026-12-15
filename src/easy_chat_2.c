@@ -86,11 +86,15 @@ enum {
     GFXTAG_RECTANGLE_CURSOR,
     GFXTAG_SCROLL_INDICATOR,
     GFXTAG_START_SELECT_BUTTONS,
+    GFXTAG_RS_INTERVIEW_FRAME = 6,
+    GFXTAG_MODE_WINDOW,
 };
 
 enum {
     PALTAG_TRIANGLE_CURSOR,
     PALTAG_RECTANGLE_CURSOR,
+    PALTAG_RS_INTERVIEW_FRAME = 4,
+    PALTAG_MODE_WINDOW,
 };
 
 enum {
@@ -740,8 +744,8 @@ static const struct SpriteTemplate sSpriteTemplate_InterviewFrame;
 
 void CreateInterviewSceneSprites(u8 displayedPersonType, u8 frameId)
 {
-    struct CompressedSpriteSheet interviewFrameSheet = {sRSInterviewFrame_Gfx, 2048, 0x0006};
-    struct SpritePalette interviewFramePalette = {sRSInterviewFrame_Pal, 0x0004};
+    struct CompressedSpriteSheet interviewFrameSheet = {sRSInterviewFrame_Gfx, 2048, GFXTAG_RS_INTERVIEW_FRAME};
+    struct SpritePalette interviewFramePalette = {sRSInterviewFrame_Pal, PALTAG_RS_INTERVIEW_FRAME};
     s16 x;
     s16 y;
     u16 reporterGfxId;
@@ -811,8 +815,8 @@ static const struct OamData sOamData_InterviewFrame =
 
 static const struct SpriteTemplate sSpriteTemplate_InterviewFrame =
 {
-    .tileTag = 6,
-    .paletteTag = 4,
+    .tileTag = GFXTAG_RS_INTERVIEW_FRAME,
+    .paletteTag = PALTAG_RS_INTERVIEW_FRAME,
     .oam = &sOamData_InterviewFrame,
     .anims = gDummySpriteAnimTable,
     .images = NULL,
@@ -820,9 +824,9 @@ static const struct SpriteTemplate sSpriteTemplate_InterviewFrame =
     .callback = SpriteCallbackDummy,
 };
 
-static const struct CompressedSpriteSheet sEasyChatModeWindowSpriteSheet = {gEasyChatMode_Gfx, 4096, 0x0007};
+static const struct CompressedSpriteSheet sEasyChatModeWindowSpriteSheet = {gEasyChatMode_Gfx, 4096, GFXTAG_MODE_WINDOW};
 
-static const struct SpritePalette sEasyChatModeWindowSpritePalette = {gEasyChatMode_Pal, 0x0005};
+static const struct SpritePalette sEasyChatModeWindowSpritePalette = {gEasyChatMode_Pal, PALTAG_MODE_WINDOW};
 
 static const struct OamData sOamData_ModeWindow =
 {
@@ -898,8 +902,8 @@ static const union AnimCmd *const sAnims_ModeWindow[] =
 
 static const struct SpriteTemplate sSpriteTemplate_ModeWindow =
 {
-    .tileTag = 7,
-    .paletteTag = 5,
+    .tileTag = GFXTAG_MODE_WINDOW,
+    .paletteTag = PALTAG_MODE_WINDOW,
     .oam = &sOamData_ModeWindow,
     .anims = sAnims_ModeWindow,
     .images = NULL,
