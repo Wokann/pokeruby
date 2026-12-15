@@ -132,7 +132,7 @@ const struct SpriteTemplate gSpriteTemplate_EnemyShadow =
 
 #define BATTLER_OFFSET(i) (gSharedMem + 0x8000 + MON_PIC_SIZE * (i))
 
-u8 *const gMonSpriteGfxPtrs[] =
+u8 *const gMonSpriteGfxPtrs[MAX_BATTLERS_COUNT] =
 {
     BATTLER_OFFSET(0 * MAX_MON_PIC_FRAMES),
     BATTLER_OFFSET(1 * MAX_MON_PIC_FRAMES),
