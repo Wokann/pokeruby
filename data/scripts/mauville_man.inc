@@ -122,7 +122,7 @@ MauvilleCity_PokemonCenter_1F_EventScript_Trader:
 	end
 
 MauvilleCity_PokemonCenter_1F_EventScript_DeclineTrade:
-	msgbox gTextTrader_FeelUnwanted1, MSGBOX_NPC
+	msgbox MauvilleCity_PokemonCenter_1F_Text_TraderFeelUnwanted, MSGBOX_NPC
 	end
 
 MauvilleCity_PokemonCenter_1F_EventScript_AlreadyTraded:
@@ -252,7 +252,7 @@ MauvilleCity_PokemonCenter_1F_EventScript_TellPlayersTale:
 	end
 
 MauvilleCity_PokemonCenter_1F_EventScript_DeclineStoryteller:
-	msgbox gTextStoryteller_OhIFeelStifled, MSGBOX_DEFAULT
+	msgbox MauvilleCity_PokemonCenter_1F_Text_StorytellerFeelStifled, MSGBOX_DEFAULT
 	closemessage
 	release
 	end
@@ -309,7 +309,7 @@ MauvilleCity_PokemonCenter_1F_EventScript_GiddyTellTale:
 	end
 
 MauvilleCity_PokemonCenter_1F_EventScript_DeclineGiddy:
-	msgbox gTextGiddy_YouveDeflatedMe, MSGBOX_DEFAULT
+	msgbox MauvilleCity_PokemonCenter_1F_Text_GiddyYouveDeflatedMe, MSGBOX_DEFAULT
 	release
 	end
 

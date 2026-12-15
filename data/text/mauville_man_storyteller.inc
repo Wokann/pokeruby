@@ -4,7 +4,7 @@ MauvilleCity_PokemonCenter_1F_Text_WillYouHearMyTale:: @ 81AECC6
 	.string "TRAINERS.\p"
 	.string "Will you hear my tale?$"
 
-gTextStoryteller_OhIFeelStifled:: @ 81AED1D
+MauvilleCity_PokemonCenter_1F_Text_StorytellerFeelStifled:: @ 81AED1D
 	.string "Oh...\n"
 	.string "I feel stifled...$"
 

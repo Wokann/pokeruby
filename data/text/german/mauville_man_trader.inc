@@ -2,7 +2,7 @@ MauvilleCity_PokemonCenter_1F_Text_WantToTradeDecor:: @ 81AE88F
 	.string "Hallo! Ich bin der HÄNDLER. Möchtest\n"
 	.string "du Dekorationen mit mir tauschen?$"
 
-gTextTrader_FeelUnwanted1:: @ 81AE8C6
+MauvilleCity_PokemonCenter_1F_Text_TraderFeelUnwanted:: @ 81AE8C6
 	.string "Oh...\n"
 	.string "Ich fühle mich überflüssig...$"
 

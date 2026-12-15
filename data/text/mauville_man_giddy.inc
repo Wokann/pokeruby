@@ -3,7 +3,7 @@ MauvilleCity_PokemonCenter_1F_Text_HearMyStory:: @ 81B092A
 	.string "I have a scintillating story for you!\p"
 	.string "Would you like to hear my story?$"
 
-gTextGiddy_YouveDeflatedMe:: @ 81B097C
+MauvilleCity_PokemonCenter_1F_Text_GiddyYouveDeflatedMe:: @ 81B097C
 	.string "Oh...\n"
 	.string "You've deflated me...$"
 
