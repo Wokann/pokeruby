@@ -34,7 +34,8 @@ enum
     CRY_TEST_RELEASE,
     CRY_TEST_PROGRESS,
     CRY_TEST_CHORUS,
-    CRY_TEST_PRIORITY
+    CRY_TEST_PRIORITY,
+    CRY_TEST_COUNT
 };
 
 // minmax range enums
@@ -51,7 +52,7 @@ static EWRAM_DATA bool8 sSoundCheckExtraSoundUpdates = FALSE;
 static EWRAM_DATA bool8 sDriverTestIsCryPlaying = FALSE;
 static EWRAM_DATA bool8 sDriverTestWasCryPlaying = FALSE;
 static EWRAM_DATA s8 sDriverTestSelection = 0;
-static EWRAM_DATA int sSoundTestParams[9] = {0};
+static EWRAM_DATA int sSoundTestParams[CRY_TEST_COUNT] = {0};
 static EWRAM_DATA bool8 sDriverTestReverseCry = FALSE;
 static EWRAM_DATA bool8 sDriverTestStereo = FALSE;
 
@@ -473,7 +474,7 @@ void Task_ProcessDriverTestInput(u8 taskId)
         u8 previousSelection = sDriverTestSelection;
 
         if(--sDriverTestSelection < 0)
-            sDriverTestSelection = 8;
+            sDriverTestSelection = CRY_TEST_COUNT - 1;
         UpdateDriverTestCursor(previousSelection, sDriverTestSelection);
         return;
     }
@@ -481,7 +482,7 @@ void Task_ProcessDriverTestInput(u8 taskId)
     {
         u8 previousSelection = sDriverTestSelection;
 
-        if(++sDriverTestSelection > 8)
+        if(++sDriverTestSelection >= CRY_TEST_COUNT)
             sDriverTestSelection = 0;
         UpdateDriverTestCursor(previousSelection, sDriverTestSelection);
         return;
@@ -687,7 +688,7 @@ void PrintSignedNumber(int number, u16 x, u16 y, u8 digits)
 #define PAN_TEST_SWEEP_LR 127
 #define PAN_TEST_SWEEP_RL (-128)
 
-static const s8 sPanTestPanpotOptions[5] = { 0x3F, 0x00, 0xC0, PAN_TEST_SWEEP_LR, PAN_TEST_SWEEP_RL };
+static const s8 sPanTestPanpotOptions[] = { 0x3F, 0x00, 0xC0, PAN_TEST_SWEEP_LR, PAN_TEST_SWEEP_RL };
 
 void Task_DrawSoundCheckPanTest(u8 taskId)
 {
@@ -780,14 +781,14 @@ void Task_ProcessSoundCheckPanTestInput(u8 taskId)
     if (JOY_NEW(L_BUTTON)) // _080BB15E
     {
         sSoundTestParams[PAN_TEST_PAN_OPTION]++;
-        if (sSoundTestParams[PAN_TEST_PAN_OPTION] > 4)
+        if (sSoundTestParams[PAN_TEST_PAN_OPTION] >= (int)ARRAY_COUNT(sPanTestPanpotOptions))
             sSoundTestParams[PAN_TEST_PAN_OPTION] = 0;
     }
     if (JOY_NEW(R_BUTTON)) // _080BB176
     {
         sSoundTestParams[PAN_TEST_PAN_OPTION]--;
         if (sSoundTestParams[PAN_TEST_PAN_OPTION] < 0)
-            sSoundTestParams[PAN_TEST_PAN_OPTION] = 4;
+            sSoundTestParams[PAN_TEST_PAN_OPTION] = ARRAY_COUNT(sPanTestPanpotOptions) - 1;
     }
     if (JOY_REPEAT(DPAD_RIGHT)) // _080BB192
     {
