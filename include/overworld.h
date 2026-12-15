@@ -20,7 +20,7 @@
 #define LINK_KEY_CODE_HANDLE_RECV_QUEUE 0x1B
 #define LINK_KEY_CODE_HANDLE_SEND_QUEUE 0x1C
 #define LINK_KEY_CODE_EXIT_SEAT 0x1D
-#define LINK_KEY_CODE_UNK_8 0x1E
+#define LINK_KEY_CODE_END 0x1E
 
 #define MOVEMENT_MODE_FREE 0
 #define MOVEMENT_MODE_FROZEN 1
@@ -126,13 +126,13 @@ void CB2_ReturnToFieldContinueScript(void);
 void CB2_ReturnToFieldContinueScriptPlayMapMusic(void);
 void CB2_ReturnToFieldFadeFromBlack(void);
 void CB2_ContinueSavedGame(void);
-bool32 LoadMapInStepsLocal(u8 *, bool32);
+bool32 LoadMapInStepsLocal(u8 *state, bool32 returningToContestHall);
 bool32 ReturnToFieldLocal(u8 *);
 bool32 ReturnToFieldLink(u8 *state);
 void DoMapLoadLoop(u8 *state);
 void ResetScreenForMapLoad(void);
 void InitViewGraphics(void);
-void ResumeMap(bool32 a1);
+void ResumeMap(bool32 skipFieldTasks);
 void InitObjectEventsLocal(void);
 void InitObjectEventsReturnToField(void);
 s32 GetCableClubPartnersReady(void);

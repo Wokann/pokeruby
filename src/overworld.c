@@ -715,7 +715,7 @@ void LoadMapFromCameraTransition(u8 mapGroup, u8 mapNum)
     ShowMapNamePopup();
 }
 
-void LoadMapFromWarp(bool32 a1)
+void LoadMapFromWarp(bool32 skipTimeAndIndoorEvents)
 {
     bool8 isOutdoors;
     bool8 isIndoors;
@@ -728,7 +728,7 @@ void LoadMapFromWarp(bool32 a1)
     ResetCyclingRoadChallengeData();
     RestartWildEncounterImmunitySteps();
     TryUpdateRandomTrainerRematches(gSaveBlock1.location.mapGroup, gSaveBlock1.location.mapNum);
-    if (a1 != TRUE)
+    if (skipTimeAndIndoorEvents != TRUE)
         DoTimeBasedEvents();
     SetSavedWeatherFromCurrMapHeader();
     ChooseAmbientCrySpecies();
@@ -740,7 +740,7 @@ void LoadMapFromWarp(bool32 a1)
     UpdateLocationHistoryForRoamer();
     RoamerMoveToOtherLocationSet();
     InitMap();
-    if (a1 != TRUE && isIndoors)
+    if (skipTimeAndIndoorEvents != TRUE && isIndoors)
     {
         UpdateTVScreensOnMap(gBackupMapLayout.width, gBackupMapLayout.height);
         InitSecretBaseAppearance(TRUE);
@@ -1689,13 +1689,13 @@ static bool32 LoadMapInStepsLink(u8 *state)
     return FALSE;
 }
 
-bool32 LoadMapInStepsLocal(u8 *state, bool32 a2)
+bool32 LoadMapInStepsLocal(u8 *state, bool32 returningToContestHall)
 {
     switch (*state)
     {
     case 0:
         FieldClearVBlankHBlankCallbacks();
-        LoadMapFromWarp(a2);
+        LoadMapFromWarp(returningToContestHall);
         (*state)++;
         break;
     case 1:
@@ -1703,7 +1703,7 @@ bool32 LoadMapInStepsLocal(u8 *state, bool32 a2)
         (*state)++;
         break;
     case 2:
-        ResumeMap(a2);
+        ResumeMap(returningToContestHall);
         (*state)++;
         break;
     case 3:
@@ -1901,7 +1901,7 @@ static void InitOverworldGraphicsRegisters(void)
     REG_DISPCNT = gBgLayerDisplayFlags[1] | DISPCNT_OBJ_ON | DISPCNT_WIN0_ON | DISPCNT_WIN1_ON | DISPCNT_OBJ_1D_MAP | DISPCNT_HBLANK_INTERVAL | gBgLayerDisplayFlags[2] | gBgLayerDisplayFlags[0] | gBgLayerDisplayFlags[3];
 }
 
-void ResumeMap(bool32 a1)
+void ResumeMap(bool32 skipFieldTasks)
 {
     ResetTasks();
     ResetSpriteData();
@@ -1914,7 +1914,7 @@ void ResumeMap(bool32 a1)
     InitFieldMessageBox();
     StartWeather();
     ResumePausedWeather();
-    if (!a1)
+    if (!skipFieldTasks)
         SetUpFieldTasks();
     RunOnResumeMapScript();
 }
@@ -2154,7 +2154,7 @@ static void UpdateAllLinkPlayers(u16 *keys, s32 selfId)
 
 static void UpdateHeldKeyCode(u16 key)
 {
-    if (key >= LINK_KEY_CODE_EMPTY && key < LINK_KEY_CODE_UNK_8)
+    if (key >= LINK_KEY_CODE_EMPTY && key < LINK_KEY_CODE_END)
         gHeldKeyCodeToSend = key;
     else
         gHeldKeyCodeToSend = LINK_KEY_CODE_EMPTY;
@@ -2823,8 +2823,8 @@ static void CreateLinkPlayerSprite(u8 linkPlayerId)
 
     if (linkPlayerObjEvent->active)
     {
-        u8 val = GetRivalAvatarGraphicsIdByStateIdAndGender(PLAYER_AVATAR_STATE_NORMAL, linkGender(objEvent));
-        objEvent->spriteId = CreateObjectGraphicsSprite(val, SpriteCB_LinkPlayer, 0, 0, 0);
+        u8 graphicsId = GetRivalAvatarGraphicsIdByStateIdAndGender(PLAYER_AVATAR_STATE_NORMAL, linkGender(objEvent));
+        objEvent->spriteId = CreateObjectGraphicsSprite(graphicsId, SpriteCB_LinkPlayer, 0, 0, 0);
         sprite = &gSprites[objEvent->spriteId];
         sprite->coordOffsetEnabled = TRUE;
         sprite->data[0] = linkPlayerId;
