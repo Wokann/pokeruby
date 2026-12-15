@@ -23,19 +23,19 @@ static EWRAM_DATA struct YesNoFuncTable sYesNo = {0};
 
 static TaskFunc sMessageNextTask;
 
-static const u8 sSpriteGfx_VerticalScrollArrow_Up[] = INCBIN_U8("graphics/interface/scroll_indicator_up.4bpp");
+static const u8 sSpriteGfx_VerticalScrollArrow_Up[] = INCGFX_U8("graphics/interface/scroll_indicator_up.png", ".4bpp");
 
-static const u8 sSpriteGfx_VerticalScrollArrow_Down[] = INCBIN_U8("graphics/interface/scroll_indicator_down.4bpp");
+static const u8 sSpriteGfx_VerticalScrollArrow_Down[] = INCGFX_U8("graphics/interface/scroll_indicator_down.png", ".4bpp");
 
-static const u8 sSpriteGfx_HorizontalScrollArrow_Left[] = INCBIN_U8("graphics/interface/scroll_indicator_left.4bpp");
+static const u8 sSpriteGfx_HorizontalScrollArrow_Left[] = INCGFX_U8("graphics/interface/scroll_indicator_left.png", ".4bpp");
 
-static const u8 sSpriteGfx_HorizontalScrollArrow_Right[] = INCBIN_U8("graphics/interface/scroll_indicator_right.4bpp");
+static const u8 sSpriteGfx_HorizontalScrollArrow_Right[] = INCGFX_U8("graphics/interface/scroll_indicator_right.png", ".4bpp");
 
-static const u8 sSpriteGfx_SecretBaseDecorationMarker[] = INCBIN_U8("graphics/decorations/secret_base_marker.4bpp");
+static const u8 sSpriteGfx_SecretBaseDecorationMarker[] = INCGFX_U8("graphics/decorations/secret_base_marker.png", ".4bpp");
 
-static const u8 sSpriteGfx_PlayerRoomDecorationMarker[] = INCBIN_U8("graphics/decorations/player_room_marker.4bpp");
+static const u8 sSpriteGfx_PlayerRoomDecorationMarker[] = INCGFX_U8("graphics/decorations/player_room_marker.png", ".4bpp");
 
-static const u16 sScrollIndicatorPal[] = INCBIN_U16("graphics/interface/scroll_indicator.gbapal");
+static const u16 sScrollIndicatorPal[] = INCGFX_U16("graphics/interface/scroll_indicator.pal", ".gbapal");
 
 static const struct SpritePalette sScrollIndicatorPalette = { sScrollIndicatorPal, SCROLL_INDICATOR_PAL_TAG };
 
