@@ -43,9 +43,6 @@
 #include "battle_interface.h"
 #include "trade.h"
 #include "ewram.h"
-#ifndef NONMATCHING
-asm(".include \"constants/gba_constants.inc\"");
-#endif
 
 #ifdef ENGLISH
 #define CopyTradeTilemapToBufferAndRequestUpload CopyTradeTilemapToBuffer
