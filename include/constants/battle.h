@@ -329,9 +329,4 @@ enum BattlerId
 
 #define CASTFORM_SUBSTITUTE (1 << 7)
 
-#define AI_ACTION_UNK5          0x0010
-#define AI_ACTION_UNK6          0x0020
-#define AI_ACTION_UNK7          0x0040
-#define AI_ACTION_UNK8          0x0080
-
 #endif // GUARD_CONSTANTS_BATTLE_CONSTANTS_H
