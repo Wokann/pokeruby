@@ -696,7 +696,6 @@ gStdScripts_End::
 	.include "data/maps/Route110_SeasideCyclingRoadSouthEntrance/text.inc"
 	.include "data/maps/Route110_SeasideCyclingRoadNorthEntrance/text.inc"
 	.include "data/maps/Route113_GlassWorkshop/text.inc"
-	.include "data/maps/Route123_BerryMastersHouse/text.inc"
 	.include "data/maps/Route119_WeatherInstitute_1F/text.inc"
 	.include "data/maps/Route119_WeatherInstitute_2F/text.inc"
 	.include "data/maps/Route119_House/text.inc"
