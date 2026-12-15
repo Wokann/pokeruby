@@ -2866,9 +2866,8 @@ static void ClipLeft(struct Window *win)
 
 static void ClipRight(struct Window *win)
 {
-    register u8 cursorX asm("r0") = win->cursorX;
-    u8 left = win->left;
-    u32 pixelX = (cursorX + left) & (TILE_WIDTH - 1);
+    u8 pixelX = win->left;
+    pixelX = (pixelX + win->cursorX) & (TILE_WIDTH - 1);
 
     if (win->textMode != TEXT_MODE_MONOSPACE && pixelX != 0)
     {

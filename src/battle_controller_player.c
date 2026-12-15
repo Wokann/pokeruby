@@ -399,16 +399,10 @@ static void HandleInputChooseTarget(void)
             {
             case B_POSITION_PLAYER_LEFT:
             case B_POSITION_PLAYER_RIGHT:
-                if (gActiveBattler == gMultiUsePlayerCursor)
-                {
-                    u32 moveId;
-
-                    asm("":::"memory");
-                    moveId = GetMonData(&gPlayerParty[gBattlerPartyIndexes[gActiveBattler]], MON_DATA_MOVE1 + gMoveSelectionCursor[gActiveBattler]);
-                    if (!(gBattleMoves[moveId].target & MOVE_TARGET_USER_OR_SELECTED))
-                        break;
-                }
-                i++;
+                if (gActiveBattler != gMultiUsePlayerCursor)
+                    i++;
+                else if (gBattleMoves[GetMonData(&gPlayerParty[gBattlerPartyIndexes[gActiveBattler]], MON_DATA_MOVE1 + gMoveSelectionCursor[gActiveBattler])].target & MOVE_TARGET_USER_OR_SELECTED)
+                    i++;
                 break;
             case B_POSITION_OPPONENT_LEFT:
             case B_POSITION_OPPONENT_RIGHT:
@@ -446,16 +440,10 @@ static void HandleInputChooseTarget(void)
             {
             case B_POSITION_PLAYER_LEFT:
             case B_POSITION_PLAYER_RIGHT:
-                if (gActiveBattler == gMultiUsePlayerCursor)
-                {
-                    u32 moveId;
-
-                    asm("":::"memory");
-                    moveId = GetMonData(&gPlayerParty[gBattlerPartyIndexes[gActiveBattler]], MON_DATA_MOVE1 + gMoveSelectionCursor[gActiveBattler]);
-                    if (!(gBattleMoves[moveId].target & MOVE_TARGET_USER_OR_SELECTED))
-                        break;
-                }
-                i++;
+                if (gActiveBattler != gMultiUsePlayerCursor)
+                    i++;
+                else if (gBattleMoves[GetMonData(&gPlayerParty[gBattlerPartyIndexes[gActiveBattler]], MON_DATA_MOVE1 + gMoveSelectionCursor[gActiveBattler])].target & MOVE_TARGET_USER_OR_SELECTED)
+                    i++;
                 break;
             case B_POSITION_OPPONENT_LEFT:
             case B_POSITION_OPPONENT_RIGHT:
