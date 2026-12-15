@@ -750,12 +750,12 @@ void CreateInterviewSceneSprites(u8 displayedPersonType, u8 frameId)
 
     switch (frameId)
     {
-    case 2:
+    case FRAMEID_INTERVIEW_SHOW_PERSON:
     default:
         x = 64;
         y = 40;
         break;
-    case 5:
+    case FRAMEID_INTERVIEW:
         x = 36;
         y = 48;
         break;
@@ -1229,22 +1229,22 @@ void DrawEasyChatPhraseFrame(void)
 {
     switch (gEasyChatScreen->frameId)
     {
-    case 4:
+    case FRAMEID_GENERAL_2x2:
         CopyTilemapRectFixedWidth(BG_SCREEN_ADDR(13), 3, 3, gEasyChatFrame_Tilemap, 0, 26, 24, 6);
         break;
-    case 5:
+    case FRAMEID_INTERVIEW:
         CopyTilemapRectFixedWidth(BG_SCREEN_ADDR(13), 14, 2, gEasyChatFrame_Tilemap, 0, 18, 13, 8);
         break;
-    case 0:
+    case FRAMEID_GENERAL_2x3:
         CopyTilemapRectFixedWidth(BG_SCREEN_ADDR(13), 2, 2, gEasyChatFrame_Tilemap, 0, 10, 26, 8);
         break;
-    case 1:
+    case FRAMEID_MAIL:
         CopyTilemapRectFixedWidth(BG_SCREEN_ADDR(13), 2, 0, gEasyChatFrame_Tilemap, 0, 0, 26, 10);
         break;
-    case 2:
+    case FRAMEID_INTERVIEW_SHOW_PERSON:
         CopyTilemapRectFixedWidth(BG_SCREEN_ADDR(13), 14, 3, gEasyChatFrame_Tilemap, 13, 18, 13, 4);
         break;
-    case 3:
+    case FRAMEID_COMBINE_TWO_WORDS:
         CopyTilemapRectFixedWidth(BG_SCREEN_ADDR(13), 3, 2, gEasyChatFrame_Tilemap, 0, 32, 24, 4);
         break;
     }
@@ -1255,22 +1255,22 @@ void PrintCurrentPhrase(void)
     BasicInitMenuWindow(&gEasyChatTitleAndPhraseWindowTemplate);
     switch (gEasyChatScreen->frameId)
     {
-    case 4:
+    case FRAMEID_GENERAL_2x2:
         PrintCurrentPhraseWords(4, 6);
         break;
-    case 5:
+    case FRAMEID_INTERVIEW:
         PrintCurrentPhraseWords(2, 17);
         break;
-    case 0:
+    case FRAMEID_GENERAL_2x3:
         PrintCurrentPhraseWords(3, 5);
         break;
-    case 1:
+    case FRAMEID_MAIL:
         PrintCurrentPhraseWords(0, 5);
         break;
-    case 2:
+    case FRAMEID_INTERVIEW_SHOW_PERSON:
         PrintCurrentPhraseWords(4, 17);
         break;
-    case 3:
+    case FRAMEID_COMBINE_TWO_WORDS:
         PrintCurrentPhraseWords(3, 6);
         break;
     }
@@ -1317,22 +1317,22 @@ void PrintCurrentPhraseAsText(void)
     BasicInitMenuWindow(&gEasyChatTitleAndPhraseWindowTemplate);
     switch (gEasyChatScreen->frameId)
     {
-    case 4:
+    case FRAMEID_GENERAL_2x2:
         PrintCurrentPhraseAsTextAt(4, 6);
         break;
-    case 5:
+    case FRAMEID_INTERVIEW:
         PrintCurrentPhraseAsTextAt(2, 17);
         break;
-    case 0:
+    case FRAMEID_GENERAL_2x3:
         PrintCurrentPhraseAsTextAt(3, 5);
         break;
-    case 1:
+    case FRAMEID_MAIL:
         PrintCurrentPhraseAsTextAt(0, 5);
         break;
-    case 2:
+    case FRAMEID_INTERVIEW_SHOW_PERSON:
         PrintCurrentPhraseAsTextAt(4, 17);
         break;
-    case 3:
+    case FRAMEID_COMBINE_TWO_WORDS:
         PrintCurrentPhraseAsTextAt(3, 6);
         break;
     }
@@ -1384,27 +1384,27 @@ void ClearPhraseWindow(void)
     BasicInitMenuWindow(&gEasyChatTitleAndPhraseWindowTemplate);
     switch (gEasyChatScreen->frameId)
     {
-    case 4:
+    case FRAMEID_GENERAL_2x2:
         topRow = 4;
         numRows = 2;
         break;
-    case 5:
+    case FRAMEID_INTERVIEW:
         topRow = 3;
         numRows = 2;
         break;
-    case 0:
+    case FRAMEID_GENERAL_2x3:
         topRow = 3;
         numRows = 2;
         break;
-    case 1:
+    case FRAMEID_MAIL:
         topRow = 1;
         numRows = 3;
         break;
-    case 2:
+    case FRAMEID_INTERVIEW_SHOW_PERSON:
         topRow = 4;
         numRows = 1;
         break;
-    case 3:
+    case FRAMEID_COMBINE_TWO_WORDS:
         topRow = 3;
         numRows = 1;
         break;

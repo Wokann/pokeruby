@@ -3,6 +3,16 @@
 
 struct Sprite;
 
+enum
+{
+    FRAMEID_GENERAL_2x3,
+    FRAMEID_MAIL,
+    FRAMEID_INTERVIEW_SHOW_PERSON,
+    FRAMEID_COMBINE_TWO_WORDS,
+    FRAMEID_GENERAL_2x2,
+    FRAMEID_INTERVIEW,
+};
+
 struct EasyChatWindowAnimSource
 {
     u16 tilemapX;
