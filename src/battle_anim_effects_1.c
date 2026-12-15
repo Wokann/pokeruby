@@ -2937,6 +2937,8 @@ static void AnimConstrictBinding_Step2(struct Sprite *sprite)
 
 void AnimTask_ShrinkTargetCopy(u8 taskId)
 {
+    CMD_ARGS(xVelocity, duration);
+
     u8 spriteId = GetAnimBattlerSpriteId(ANIM_TARGET);
     if (gSprites[spriteId].invisible)
     {
@@ -2945,8 +2947,8 @@ void AnimTask_ShrinkTargetCopy(u8 taskId)
     else
     {
         PrepareBattlerSpriteForRotScale(spriteId, ST_OAM_OBJ_BLEND);
-        gTasks[taskId].data[0] = gBattleAnimArgs[0];
-        gTasks[taskId].data[1] = gBattleAnimArgs[1];
+        gTasks[taskId].data[0] = cmd->xVelocity;
+        gTasks[taskId].data[1] = cmd->duration;
         gTasks[taskId].data[11] = 256;
         gTasks[taskId].func = AnimTask_DuplicateAndShrinkToPos_Step1;
     }
@@ -3721,8 +3723,10 @@ static void AnimTask_LeafBlade_Step2_Callback(struct Sprite *sprite)
 
 static void AnimFlyingParticle(struct Sprite *sprite)
 {
+    CMD_ARGS(y, waveAmplitude, initialAngle, xVelocity, waveSpeed, positionMode, battler);
+
     u8 battler;
-    if (!gBattleAnimArgs[6])
+    if (!cmd->battler)
         battler = gBattleAnimAttacker;
     else
         battler = gBattleAnimTarget;
@@ -3730,35 +3734,35 @@ static void AnimFlyingParticle(struct Sprite *sprite)
     if (GetBattlerSide(battler) != B_SIDE_PLAYER)
     {
         sprite->data[4] = 0;
-        sprite->data[2] = gBattleAnimArgs[3];
+        sprite->data[2] = cmd->xVelocity;
         sprite->x = -16;
     }
     else
     {
         sprite->data[4] = 1;
-        sprite->data[2] = -gBattleAnimArgs[3];
+        sprite->data[2] = -cmd->xVelocity;
         sprite->x = DISPLAY_WIDTH + 16;
     }
 
-    sprite->data[1] = gBattleAnimArgs[1];
-    sprite->data[0] = gBattleAnimArgs[2];
-    sprite->data[3] = gBattleAnimArgs[4];
-    switch (gBattleAnimArgs[5])
+    sprite->data[1] = cmd->waveAmplitude;
+    sprite->data[0] = cmd->initialAngle;
+    sprite->data[3] = cmd->waveSpeed;
+    switch (cmd->positionMode)
     {
     case 0:
-        sprite->y = gBattleAnimArgs[0];
+        sprite->y = cmd->y;
         sprite->oam.priority = GetBattlerSpriteBGPriority(battler);
         break;
     case 1:
-        sprite->y = gBattleAnimArgs[0];
+        sprite->y = cmd->y;
         sprite->oam.priority = GetBattlerSpriteBGPriority(battler) + 1;
         break;
     case 2:
-        sprite->y = GetBattlerSpriteCoord(battler, BATTLER_COORD_Y_PIC_OFFSET) + gBattleAnimArgs[0];
+        sprite->y = GetBattlerSpriteCoord(battler, BATTLER_COORD_Y_PIC_OFFSET) + cmd->y;
         sprite->oam.priority = GetBattlerSpriteBGPriority(battler);
         break;
     case 3:
-        sprite->y = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_Y_PIC_OFFSET) + gBattleAnimArgs[0];
+        sprite->y = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_Y_PIC_OFFSET) + cmd->y;
         GetAnimBattlerSpriteId(ANIM_TARGET);
         sprite->oam.priority = GetBattlerSpriteBGPriority(battler) + 1;
         break;
@@ -3823,19 +3827,21 @@ void AnimTask_CycleMagicalLeafPal(u8 taskId)
 
 static void AnimNeedleArmSpike(struct Sprite *sprite)
 {
+    CMD_ARGS(battler, outward, x, y, duration);
+
     u8 a;
     u8 b;
     u16 c;
     u16 x;
     u16 y;
 
-    if (gBattleAnimArgs[4] == 0)
+    if (cmd->duration == 0)
     {
         DestroyAnimSprite(sprite);
     }
     else
     {
-        if (gBattleAnimArgs[0] == 0)
+        if (cmd->battler == 0)
         {
             a = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_X_2);
             b = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_Y_PIC_OFFSET);
@@ -3846,11 +3852,11 @@ static void AnimNeedleArmSpike(struct Sprite *sprite)
             b = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_Y_PIC_OFFSET);
         }
 
-        sprite->data[0] = gBattleAnimArgs[4];
-        if (gBattleAnimArgs[1] == 0)
+        sprite->data[0] = cmd->duration;
+        if (cmd->outward == 0)
         {
-            sprite->x = gBattleAnimArgs[2] + a;
-            sprite->y = gBattleAnimArgs[3] + b;
+            sprite->x = cmd->x + a;
+            sprite->y = cmd->y + b;
             sprite->data[5] = a;
             sprite->data[6] = b;
         }
@@ -3858,16 +3864,16 @@ static void AnimNeedleArmSpike(struct Sprite *sprite)
         {
             sprite->x = a;
             sprite->y = b;
-            sprite->data[5] = gBattleAnimArgs[2] + a;
-            sprite->data[6] = gBattleAnimArgs[3] + b;
+            sprite->data[5] = cmd->x + a;
+            sprite->data[6] = cmd->y + b;
         }
 
         x = sprite->x;
         sprite->data[1] = x * 16;
         y = sprite->y;
         sprite->data[2] = y * 16;
-        sprite->data[3] = (sprite->data[5] - sprite->x) * 16 / gBattleAnimArgs[4];
-        sprite->data[4] = (sprite->data[6] - sprite->y) * 16 / gBattleAnimArgs[4];
+        sprite->data[3] = (sprite->data[5] - sprite->x) * 16 / cmd->duration;
+        sprite->data[4] = (sprite->data[6] - sprite->y) * 16 / cmd->duration;
         c = ArcTan2Neg(sprite->data[5] - x, sprite->data[6] - y);
         if (IsContest())
             c -= 0x8000;
@@ -3901,15 +3907,17 @@ static void AnimWhipHit_WaitEnd(struct Sprite *sprite)
 
 static void AnimSlidingHit(struct Sprite *sprite)
 {
+    CMD_ARGS(x, y);
+
     if (GetBattlerSide(gBattleAnimAttacker) != B_SIDE_PLAYER)
     {
-        sprite->x -= gBattleAnimArgs[0];
-        sprite->y += gBattleAnimArgs[1];
+        sprite->x -= cmd->x;
+        sprite->y += cmd->y;
     }
     else
     {
-        sprite->x += gBattleAnimArgs[0];
-        sprite->y += gBattleAnimArgs[1];
+        sprite->x += cmd->x;
+        sprite->y += cmd->y;
     }
 
     sprite->callback = RunStoredCallbackWhenAnimEnds;
@@ -3918,23 +3926,27 @@ static void AnimSlidingHit(struct Sprite *sprite)
 
 static void AnimWhipHit(struct Sprite *sprite)
 {
+    CMD_ARGS(x, y);
+
     if (GetBattlerSide(gBattleAnimAttacker) == B_SIDE_PLAYER)
         StartSpriteAnim(sprite, 1);
 
     sprite->callback = AnimWhipHit_WaitEnd;
-    SetAnimSpriteInitialXOffset(sprite, gBattleAnimArgs[0]);
-    sprite->y += gBattleAnimArgs[1];
+    SetAnimSpriteInitialXOffset(sprite, cmd->x);
+    sprite->y += cmd->y;
 }
 
 static void AnimFlickeringPunch(struct Sprite *sprite)
 {
-    sprite->x += gBattleAnimArgs[0];
-    sprite->y += gBattleAnimArgs[1];
-    sprite->data[0] = gBattleAnimArgs[2];
-    sprite->data[1] = gBattleAnimArgs[3];
-    sprite->data[3] = gBattleAnimArgs[4];
-    sprite->data[5] = gBattleAnimArgs[5];
-    StartSpriteAffineAnim(sprite, gBattleAnimArgs[6]);
+    CMD_ARGS(x, y, duration, xVelocity, yVelocity, flickerInterval, affineAnimation);
+
+    sprite->x += cmd->x;
+    sprite->y += cmd->y;
+    sprite->data[0] = cmd->duration;
+    sprite->data[1] = cmd->xVelocity;
+    sprite->data[3] = cmd->yVelocity;
+    sprite->data[5] = cmd->flickerInterval;
+    StartSpriteAffineAnim(sprite, cmd->affineAnimation);
     StoreSpriteCallbackInData6(sprite, DestroySpriteAndMatrix);
     sprite->callback = TranslateSpriteLinearAndFlicker;
 }
@@ -3946,35 +3958,39 @@ static void AnimFlickeringPunch(struct Sprite *sprite)
 // arg 2: slice direction; 0 = right-to-left, 1 = left-to-right
 static void AnimCuttingSlice(struct Sprite *sprite)
 {
+    CMD_ARGS(x, y, direction);
+
     sprite->x = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_X);
     sprite->y = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_Y);
     if (GetBattlerSide(gBattleAnimTarget) == B_SIDE_PLAYER)
         sprite->y += 8;
 
     sprite->callback = AnimSlice_Step;
-    if (gBattleAnimArgs[2] == 0)
+    if (cmd->direction == 0)
     {
-        sprite->x += gBattleAnimArgs[0];
+        sprite->x += cmd->x;
     }
     else
     {
-        sprite->x -= gBattleAnimArgs[0];
+        sprite->x -= cmd->x;
         sprite->hFlip = 1;
     }
 
-    sprite->y += gBattleAnimArgs[1];
+    sprite->y += cmd->y;
     sprite->data[1] -= 0x400;
     sprite->data[2] += 0x400;
-    sprite->data[5] = gBattleAnimArgs[2];
+    sprite->data[5] = cmd->direction;
     if (sprite->data[5] == 1)
         sprite->data[1] = -sprite->data[1];
 }
 
 static void AnimAirCutterSlice(struct Sprite *sprite)
 {
+    CMD_ARGS(x, y, direction, targetPosition);
+
     u8 x;
     u8 y;
-    switch (gBattleAnimArgs[3])
+    switch (cmd->targetPosition)
     {
     case 1:
         x = GetBattlerSpriteCoord(BATTLE_PARTNER(gBattleAnimTarget), BATTLER_COORD_X);
@@ -4002,20 +4018,20 @@ static void AnimAirCutterSlice(struct Sprite *sprite)
         sprite->y += 8;
 
     sprite->callback = AnimSlice_Step;
-    if (gBattleAnimArgs[2] == 0)
+    if (cmd->direction == 0)
     {
-        sprite->x += gBattleAnimArgs[0];
+        sprite->x += cmd->x;
     }
     else
     {
-        sprite->x -= gBattleAnimArgs[0];
+        sprite->x -= cmd->x;
         sprite->hFlip = 1;
     }
 
-    sprite->y += gBattleAnimArgs[1];
+    sprite->y += cmd->y;
     sprite->data[1] -= 0x400;
     sprite->data[2] += 0x400;
-    sprite->data[5] = gBattleAnimArgs[2];
+    sprite->data[5] = cmd->direction;
     if (sprite->data[5] == 1)
         sprite->data[1] = -sprite->data[1];
 }
@@ -4076,16 +4092,18 @@ static void UNUSED UnusedFlickerAnim(struct Sprite *sprite)
 
 static void AnimCirclingMusicNote(struct Sprite *sprite)
 {
-    sprite->data[0] = gBattleAnimArgs[2];
-    if (GetBattlerSide(gBattleAnimAttacker) != B_SIDE_PLAYER)
-        sprite->x -= gBattleAnimArgs[0];
-    else
-        sprite->x += gBattleAnimArgs[0];
+    CMD_ARGS(x, y, initialAngle, angularSpeed, duration, animation);
 
-    StartSpriteAnim(sprite, gBattleAnimArgs[5]);
-    sprite->data[1] = -gBattleAnimArgs[3];
-    sprite->y += gBattleAnimArgs[1];
-    sprite->data[3] = gBattleAnimArgs[4];
+    sprite->data[0] = cmd->initialAngle;
+    if (GetBattlerSide(gBattleAnimAttacker) != B_SIDE_PLAYER)
+        sprite->x -= cmd->x;
+    else
+        sprite->x += cmd->x;
+
+    StartSpriteAnim(sprite, cmd->animation);
+    sprite->data[1] = -cmd->angularSpeed;
+    sprite->y += cmd->y;
+    sprite->data[3] = cmd->duration;
     sprite->callback = AnimCirclingMusicNote_Step;
     AnimCirclingMusicNote_Step(sprite);
 }
@@ -4109,19 +4127,21 @@ static void AnimCirclingMusicNote_Step(struct Sprite *sprite)
 
 static void AnimProtect(struct Sprite *sprite)
 {
+    CMD_ARGS(x, y, duration);
+
     if (IsContest() != FALSE)
     {
-        gBattleAnimArgs[1] += 8;
+        cmd->y += 8;
     }
 
-    sprite->x = GetBattlerSpriteCoord2(gBattleAnimAttacker, BATTLER_COORD_X) + gBattleAnimArgs[0];
-    sprite->y = GetBattlerSpriteCoord2(gBattleAnimAttacker, BATTLER_COORD_Y) + gBattleAnimArgs[1];
+    sprite->x = GetBattlerSpriteCoord2(gBattleAnimAttacker, BATTLER_COORD_X) + cmd->x;
+    sprite->y = GetBattlerSpriteCoord2(gBattleAnimAttacker, BATTLER_COORD_Y) + cmd->y;
     if (GetBattlerSide(gBattleAnimAttacker) == B_SIDE_PLAYER || IsContest())
         sprite->oam.priority = GetBattlerSpriteBGPriority(gBattleAnimAttacker) + 1;
     else
         sprite->oam.priority = GetBattlerSpriteBGPriority(gBattleAnimAttacker);
 
-    sprite->data[0] = gBattleAnimArgs[2];
+    sprite->data[0] = cmd->duration;
     sprite->data[2] = OBJ_PLTT_ID(IndexOfSpritePaletteTag(ANIM_TAG_PROTECT));
     sprite->data[7] = 16;
     REG_BLDCNT = BLDCNT_TGT2_ALL | BLDCNT_EFFECT_BLEND;
@@ -4285,67 +4305,73 @@ static void AnimMilkBottle_Step2(struct Sprite *sprite, int unused1, int unused2
 
 static void AnimGrantingStars(struct Sprite *sprite)
 {
-    if (!gBattleAnimArgs[2])
+    CMD_ARGS(x, y, useSpritePosition, xVelocity, yVelocity, duration);
+
+    if (!cmd->useSpritePosition)
         SetSpriteCoordsToAnimAttackerCoords(sprite);
 
-    SetAnimSpriteInitialXOffset(sprite, gBattleAnimArgs[0]);
-    sprite->y += gBattleAnimArgs[1];
-    sprite->data[0] = gBattleAnimArgs[5];
-    sprite->data[1] = gBattleAnimArgs[3];
-    sprite->data[2] = gBattleAnimArgs[4];
+    SetAnimSpriteInitialXOffset(sprite, cmd->x);
+    sprite->y += cmd->y;
+    sprite->data[0] = cmd->duration;
+    sprite->data[1] = cmd->xVelocity;
+    sprite->data[2] = cmd->yVelocity;
     StoreSpriteCallbackInData6(sprite, DestroyAnimSprite);
     sprite->callback = TranslateSpriteLinearFixedPoint;
 }
 
 static void AnimSparklingStars(struct Sprite *sprite)
 {
+    CMD_ARGS(x, y, battler, xVelocity, yVelocity, duration, usePicOffsets);
+
     u8 battler;
-    if (!gBattleAnimArgs[2])
+    if (!cmd->battler)
         battler = gBattleAnimAttacker;
     else
         battler = gBattleAnimTarget;
 
     if (IsDoubleBattle() && IsBattlerSpriteVisible(BATTLE_PARTNER(battler)))
     {
-        SetAverageBattlerPositions(battler, gBattleAnimArgs[6], &sprite->x, &sprite->y);
-        SetAnimSpriteInitialXOffset(sprite, gBattleAnimArgs[0]);
-        sprite->y += gBattleAnimArgs[1];
+        SetAverageBattlerPositions(battler, cmd->usePicOffsets, &sprite->x, &sprite->y);
+        SetAnimSpriteInitialXOffset(sprite, cmd->x);
+        sprite->y += cmd->y;
     }
     else
     {
-        if (!gBattleAnimArgs[6])
+        if (!cmd->usePicOffsets)
         {
             sprite->x = GetBattlerSpriteCoord(battler, BATTLER_COORD_X);
-            sprite->y = GetBattlerSpriteCoord(battler, BATTLER_COORD_Y) + gBattleAnimArgs[1];
+            sprite->y = GetBattlerSpriteCoord(battler, BATTLER_COORD_Y) + cmd->y;
         }
         else
         {
             sprite->x = GetBattlerSpriteCoord(battler, BATTLER_COORD_X_2);
-            sprite->y = GetBattlerSpriteCoord(battler, BATTLER_COORD_Y_PIC_OFFSET) + gBattleAnimArgs[1];
+            sprite->y = GetBattlerSpriteCoord(battler, BATTLER_COORD_Y_PIC_OFFSET) + cmd->y;
         }
 
-        SetAnimSpriteInitialXOffset(sprite, gBattleAnimArgs[0]);
+        SetAnimSpriteInitialXOffset(sprite, cmd->x);
     }
 
-    sprite->data[0] = gBattleAnimArgs[5];
-    sprite->data[1] = gBattleAnimArgs[3];
-    sprite->data[2] = gBattleAnimArgs[4];
+    sprite->data[0] = cmd->duration;
+    sprite->data[1] = cmd->xVelocity;
+    sprite->data[2] = cmd->yVelocity;
     StoreSpriteCallbackInData6(sprite, DestroyAnimSprite);
     sprite->callback = TranslateSpriteLinearFixedPoint;
 }
 
 static void AnimBubbleBurst(struct Sprite *sprite)
 {
+    CMD_ARGS(x, y);
+
     SetSpriteCoordsToAnimAttackerCoords(sprite);
     if (GetBattlerSide(gBattleAnimAttacker) == B_SIDE_PLAYER)
     {
-        sprite->x += gBattleAnimArgs[0];
-        sprite->y += gBattleAnimArgs[1];
+        sprite->x += cmd->x;
+        sprite->y += cmd->y;
     }
     else
     {
-        sprite->x -= gBattleAnimArgs[0];
-        sprite->y += gBattleAnimArgs[1];
+        sprite->x -= cmd->x;
+        sprite->y += cmd->y;
         StartSpriteAnim(sprite, 1);
     }
 
@@ -4367,17 +4393,19 @@ static void AnimBubbleBurst_Step(struct Sprite *sprite)
 
 static void AnimSleepLetterZ(struct Sprite *sprite)
 {
+    CMD_ARGS(x, y);
+
     SetSpriteCoordsToAnimAttackerCoords(sprite);
     if (GetBattlerSide(gBattleAnimAttacker) == B_SIDE_PLAYER)
     {
-        sprite->x += gBattleAnimArgs[0];
-        sprite->y += gBattleAnimArgs[1];
+        sprite->x += cmd->x;
+        sprite->y += cmd->y;
         sprite->data[3] = 1;
     }
     else
     {
-        sprite->x -= gBattleAnimArgs[0];
-        sprite->y += gBattleAnimArgs[1];
+        sprite->x -= cmd->x;
+        sprite->y += cmd->y;
         sprite->data[3] = 0xFFFF;
         StartSpriteAffineAnim(sprite, 1);
     }
@@ -4543,7 +4571,9 @@ static void AnimLockOnTarget_Step6(struct Sprite *sprite)
 
 static void AnimLockOnMoveTarget(struct Sprite *sprite)
 {
-    sprite->oam.affineParam = gBattleAnimArgs[0];
+    CMD_ARGS(corner);
+
+    sprite->oam.affineParam = cmd->corner;
     if ((s16)sprite->oam.affineParam == 1)
     {
         sprite->x -= 0x18;
@@ -4575,9 +4605,11 @@ static void AnimLockOnMoveTarget(struct Sprite *sprite)
 
 static void AnimBowMon(struct Sprite *sprite)
 {
+    CMD_ARGS(phase);
+
     sprite->invisible = TRUE;
     sprite->data[0] = 0;
-    switch (gBattleAnimArgs[0])
+    switch (cmd->phase)
     {
     case 0:
         sprite->callback = AnimBowMon_Step1;
@@ -4720,13 +4752,15 @@ static void AnimTipMon_Step(struct Sprite *sprite)
 
 void AnimTask_SkullBashPosition(u8 taskId)
 {
+    CMD_ARGS(phase);
+
     u8 side;
 
     gTasks[taskId].data[0] = gBattlerSpriteIds[gBattleAnimAttacker];
     side = GetBattlerSide(gBattleAnimAttacker);
     gTasks[taskId].data[1] = side;
     gTasks[taskId].data[2] = 0;
-    switch (gBattleAnimArgs[0])
+    switch (cmd->phase)
     {
     default:
         DestroyAnimVisualTask(taskId);
@@ -4866,15 +4900,17 @@ static void AnimTask_SkullBashPositionReset(u8 taskId)
 
 static void AnimSlashSlice(struct Sprite *sprite)
 {
-    if (gBattleAnimArgs[0] == ANIM_ATTACKER)
+    CMD_ARGS(battler, x, y);
+
+    if (cmd->battler == ANIM_ATTACKER)
     {
-        sprite->x = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_X_2) + gBattleAnimArgs[1];
-        sprite->y = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_Y_PIC_OFFSET) + gBattleAnimArgs[2];
+        sprite->x = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_X_2) + cmd->x;
+        sprite->y = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_Y_PIC_OFFSET) + cmd->y;
     }
     else
     {
-        sprite->x = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_X_2) + gBattleAnimArgs[1];
-        sprite->y = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_Y_PIC_OFFSET) + gBattleAnimArgs[2];
+        sprite->x = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_X_2) + cmd->x;
+        sprite->y = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_Y_PIC_OFFSET) + cmd->y;
     }
 
     sprite->data[0] = 0;
@@ -4893,7 +4929,9 @@ static void AnimFalseSwipeSlice(struct Sprite *sprite)
 
 static void AnimFalseSwipePositionedSlice(struct Sprite *sprite)
 {
-    sprite->x = sprite->x = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_X_2) - 48 + gBattleAnimArgs[0];
+    CMD_ARGS(xOffset);
+
+    sprite->x = sprite->x = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_X_2) - 48 + cmd->xOffset;
     sprite->y = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_Y_PIC_OFFSET);
     StartSpriteAnim(sprite, 1);
     sprite->data[0] = 0;
@@ -4933,19 +4971,21 @@ static void AnimFalseSwipeSlice_Step3(struct Sprite *sprite)
 
 static void AnimEndureEnergy(struct Sprite *sprite)
 {
-    if (gBattleAnimArgs[0] == ANIM_ATTACKER)
+    CMD_ARGS(battler, x, y, riseInterval);
+
+    if (cmd->battler == ANIM_ATTACKER)
     {
-        sprite->x = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_X) + gBattleAnimArgs[1];
-        sprite->y = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_Y) + gBattleAnimArgs[2];
+        sprite->x = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_X) + cmd->x;
+        sprite->y = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_Y) + cmd->y;
     }
     else
     {
-        sprite->x = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_X) + gBattleAnimArgs[1];
-        sprite->y = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_Y) + gBattleAnimArgs[2];
+        sprite->x = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_X) + cmd->x;
+        sprite->y = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_Y) + cmd->y;
     }
 
     sprite->data[0] = 0;
-    sprite->data[1] = gBattleAnimArgs[3];
+    sprite->data[1] = cmd->riseInterval;
     sprite->callback = AnimEndureEnergy_Step;
 }
 
@@ -5001,10 +5041,12 @@ static void AnimSharpenSphere_Step(struct Sprite *sprite)
 
 static void AnimConversion(struct Sprite *sprite)
 {
+    CMD_ARGS(x, y);
+
     if (sprite->data[0] == 0)
     {
-        sprite->x = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_X) + gBattleAnimArgs[0];
-        sprite->y = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_Y) + gBattleAnimArgs[1];
+        sprite->x = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_X) + cmd->x;
+        sprite->y = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_Y) + cmd->y;
         if (IsContest())
             sprite->y += 10;
         sprite->data[0]++;
@@ -5040,9 +5082,11 @@ void AnimTask_ConversionAlphaBlend(u8 taskId)
 
 static void AnimConversion2(struct Sprite *sprite)
 {
+    CMD_ARGS(initialX, initialY, delay);
+
     InitSpritePosToAnimTarget(sprite, FALSE);
     sprite->animPaused = TRUE;
-    sprite->data[0] = gBattleAnimArgs[2];
+    sprite->data[0] = cmd->delay;
     sprite->callback = AnimConversion2_Step;
 }
 
@@ -5077,13 +5121,15 @@ void AnimTask_Conversion2AlphaBlend(u8 taskId)
 
 static void UNUSED AnimTask_HideBattlersHealthbox(u8 taskId)
 {
+    CMD_ARGS(hidePlayer, hideOpponent);
+
     u8 i;
     for (i = 0; i < gBattlersCount; i++)
     {
-        if (gBattleAnimArgs[0] == TRUE && GetBattlerSide(i) == B_SIDE_PLAYER)
+        if (cmd->hidePlayer == TRUE && GetBattlerSide(i) == B_SIDE_PLAYER)
             SetHealthboxSpriteInvisible(gHealthboxSpriteIds[i]);
 
-        if (gBattleAnimArgs[1] == TRUE && GetBattlerSide(i) == B_SIDE_OPPONENT)
+        if (cmd->hideOpponent == TRUE && GetBattlerSide(i) == B_SIDE_OPPONENT)
             SetHealthboxSpriteInvisible(gHealthboxSpriteIds[i]);
     }
 
@@ -5103,6 +5149,8 @@ static void UNUSED AnimTask_ShowBattlersHealthbox(u8 taskId)
 
 static void AnimMoon(struct Sprite *sprite)
 {
+    CMD_ARGS(x, y);
+
     if (IsContest())
     {
         sprite->x = 0x30;
@@ -5110,8 +5158,8 @@ static void AnimMoon(struct Sprite *sprite)
     }
     else
     {
-        sprite->x = gBattleAnimArgs[0];
-        sprite->y = gBattleAnimArgs[1];
+        sprite->x = cmd->x;
+        sprite->y = cmd->y;
     }
 
     sprite->oam.shape = SPRITE_SHAPE(64x64);
@@ -5128,8 +5176,10 @@ static void AnimMoon_Step(struct Sprite *sprite)
 
 static void AnimMoonlightSparkle(struct Sprite *sprite)
 {
-    sprite->x = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_X_2) + gBattleAnimArgs[0];
-    sprite->y = gBattleAnimArgs[1];
+    CMD_ARGS(xOffset, y);
+
+    sprite->x = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_X_2) + cmd->xOffset;
+    sprite->y = cmd->y;
     sprite->data[0] = 0;
     sprite->data[1] = 0;
     sprite->data[2] = 0;
@@ -5264,16 +5314,18 @@ static void AnimTask_MoonlightEndFade_Step(u8 taskId)
 
 static void AnimHornHit(struct Sprite *sprite)
 {
-    if (gBattleAnimArgs[2] < 2)
-        gBattleAnimArgs[2] = 2;
+    CMD_ARGS(x, y, duration);
 
-    if (gBattleAnimArgs[2] > 0x7F)
-        gBattleAnimArgs[2] = 0x7F;
+    if (cmd->duration < 2)
+        cmd->duration = 2;
+
+    if (cmd->duration > 0x7F)
+        cmd->duration = 0x7F;
 
     sprite->data[0] = 0;
-    sprite->data[1] = gBattleAnimArgs[2];
-    sprite->x = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_X_2) + gBattleAnimArgs[0];
-    sprite->y = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_Y_PIC_OFFSET) + gBattleAnimArgs[1];
+    sprite->data[1] = cmd->duration;
+    sprite->x = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_X_2) + cmd->x;
+    sprite->y = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_Y_PIC_OFFSET) + cmd->y;
     sprite->data[6] = sprite->x;
     sprite->data[7] = sprite->y;
     if (IsContest())
@@ -5470,17 +5522,19 @@ void AnimTask_MusicNotesClearRainbowBlend(u8 taskId)
 
 static void AnimWavyMusicNotes(struct Sprite *sprite)
 {
+    CMD_ARGS(animation, blendTableIdx, blendCycleTime);
+
     u8 index;
     u8 x;
     u8 y;
     SetSpriteCoordsToAnimAttackerCoords(sprite);
-    StartSpriteAnim(sprite, gBattleAnimArgs[0]);
-    if ((index = IndexOfSpritePaletteTag(gParticlesColorBlendTable[gBattleAnimArgs[1]][0])) != 0xFF)
+    StartSpriteAnim(sprite, cmd->animation);
+    if ((index = IndexOfSpritePaletteTag(gParticlesColorBlendTable[cmd->blendTableIdx][0])) != 0xFF)
         sprite->oam.paletteNum = index;
 
-    sprite->sBlendTableIdx = gBattleAnimArgs[1];
+    sprite->sBlendTableIdx = cmd->blendTableIdx;
     sprite->sBlendTimer = 0;
-    sprite->sBlendCycleTime = gBattleAnimArgs[2];
+    sprite->sBlendCycleTime = cmd->blendCycleTime;
     if (IsContest())
     {
         x = 0x30;
@@ -5554,22 +5608,24 @@ static void AnimWavyMusicNotes_Step(struct Sprite *sprite)
 
 static void AnimFlyingMusicNotes(struct Sprite *sprite)
 {
+    CMD_ARGS(animation, xOffset, yOffset);
+
     int xOffset;
     if (GetBattlerSide(gBattleAnimAttacker) == B_SIDE_OPPONENT)
     {
-        xOffset = gBattleAnimArgs[1];
-        *(u16*)&gBattleAnimArgs[1] = -xOffset;
+        xOffset = cmd->xOffset;
+        *(u16*)&cmd->xOffset = -xOffset;
     }
 
-    sprite->x = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_X_2) + gBattleAnimArgs[1];
-    sprite->y = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_Y_PIC_OFFSET) + gBattleAnimArgs[2];
-    StartSpriteAnim(sprite, gBattleAnimArgs[0]);
+    sprite->x = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_X_2) + cmd->xOffset;
+    sprite->y = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_Y_PIC_OFFSET) + cmd->yOffset;
+    StartSpriteAnim(sprite, cmd->animation);
     sprite->data[2] = 0;
     sprite->data[3] = 0;
     sprite->data[4] = sprite->x << 4;
     sprite->data[5] = sprite->y << 4;
-    sprite->data[6] = (gBattleAnimArgs[1] << 4) / 5;
-    sprite->data[7] = (gBattleAnimArgs[2] << 7) / 5;
+    sprite->data[6] = (cmd->xOffset << 4) / 5;
+    sprite->data[7] = (cmd->yOffset << 7) / 5;
     sprite->callback = AnimFlyingMusicNotes_Step;
 }
 
@@ -5597,8 +5653,10 @@ static void AnimFlyingMusicNotes_Step(struct Sprite *sprite)
 
 static void AnimBellyDrumHand(struct Sprite *sprite)
 {
+    CMD_ARGS(side);
+
     s16 a;
-    if (gBattleAnimArgs[0] == 1)
+    if (cmd->side == 1)
     {
         sprite->oam.matrixNum = ST_OAM_HFLIP;
         a = 16;
@@ -5620,23 +5678,25 @@ static void AnimBellyDrumHand(struct Sprite *sprite)
 
 static void AnimSlowFlyingMusicNotes(struct Sprite *sprite)
 {
+    CMD_ARGS(direction, animation, blendTableIdx, initialAngle);
+
     s16 xDiff;
     u8 index;
     SetSpriteCoordsToAnimAttackerCoords(sprite);
     sprite->y += 8;
-    StartSpriteAnim(sprite, gBattleAnimArgs[1]);
-    index = IndexOfSpritePaletteTag(gParticlesColorBlendTable[gBattleAnimArgs[2]][0]);
+    StartSpriteAnim(sprite, cmd->animation);
+    index = IndexOfSpritePaletteTag(gParticlesColorBlendTable[cmd->blendTableIdx][0]);
     if (index != 0xFF)
         sprite->oam.paletteNum = index;
 
-    xDiff = (gBattleAnimArgs[0] == 0) ? -32 : 32;
+    xDiff = (cmd->direction == 0) ? -32 : 32;
     sprite->data[0] = 40;
     sprite->data[1] = sprite->x;
     sprite->data[2] = xDiff + sprite->data[1];
     sprite->data[3] = sprite->y;
     sprite->data[4] = sprite->data[3] - 40;
     InitAnimLinearTranslation(sprite);
-    sprite->data[5] = gBattleAnimArgs[3];
+    sprite->data[5] = cmd->initialAngle;
     sprite->callback = AnimSlowFlyingMusicNotes_Step;
 }
 
@@ -5671,16 +5731,18 @@ void SetSpriteNextToMonHead(u8 battler, struct Sprite *sprite)
 
 static void AnimThoughtBubble(struct Sprite *sprite)
 {
+    CMD_ARGS(battler, duration);
+
     u8 animNum;
     u8 battler;
-    if (gBattleAnimArgs[0] == ANIM_ATTACKER)
+    if (cmd->battler == ANIM_ATTACKER)
         battler = gBattleAnimAttacker;
     else
         battler = gBattleAnimTarget;
 
     SetSpriteNextToMonHead(battler, sprite);
     animNum = (GetBattlerSide(battler) == B_SIDE_PLAYER) ? 0 : 1;
-    sprite->data[0] = gBattleAnimArgs[1];
+    sprite->data[0] = cmd->duration;
     sprite->data[1] = animNum + 2;
     StartSpriteAnim(sprite, animNum);
     StoreSpriteCallbackInData6(sprite, AnimThoughtBubble_Step);
@@ -5699,8 +5761,10 @@ static void AnimThoughtBubble_Step(struct Sprite *sprite)
 
 static void AnimMetronomeFinger(struct Sprite *sprite)
 {
+    CMD_ARGS(battler);
+
     u8 battler;
-    if (gBattleAnimArgs[0] == ANIM_ATTACKER)
+    if (cmd->battler == ANIM_ATTACKER)
         battler = gBattleAnimAttacker;
     else
         battler = gBattleAnimTarget;
@@ -5723,8 +5787,10 @@ static void AnimMetronomeFinger_Step(struct Sprite *sprite)
 
 static void AnimFollowMeFinger(struct Sprite *sprite)
 {
+    CMD_ARGS(battler);
+
     u8 battler;
-    if (gBattleAnimArgs[0] == ANIM_ATTACKER)
+    if (cmd->battler == ANIM_ATTACKER)
         battler = gBattleAnimAttacker;
     else
         battler = gBattleAnimTarget;
@@ -5780,8 +5846,10 @@ static void AnimFollowMeFinger_Step2(struct Sprite *sprite)
 
 static void AnimTauntFinger(struct Sprite *sprite)
 {
+    CMD_ARGS(battler);
+
     u8 battler;
-    if (gBattleAnimArgs[0] == ANIM_ATTACKER)
+    if (cmd->battler == ANIM_ATTACKER)
         battler = gBattleAnimAttacker;
     else
         battler = gBattleAnimTarget;
