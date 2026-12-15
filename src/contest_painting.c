@@ -102,10 +102,10 @@ static void CreateContestPaintingPicture(u8 contestWinnerId, bool8 isForArtist);
 
 void SetContestWinnerForPainting(u32 contestWinnerId)
 {
-    // probably fakematching
+    // Possibly a fakematch. Assigning to gCurContestWinner directly as in Emerald changes the generated code.
     struct ContestWinner *curWinner = &gCurContestWinner;
-    u8 *saveIdx = (u8*)&gCurContestWinnerSaveIdx;
-    u8 *isForArtist = (u8*)&gCurContestWinnerIsForArtist;
+    u8 *saveIdx = &gCurContestWinnerSaveIdx;
+    u8 *isForArtist = &gCurContestWinnerIsForArtist;
     *curWinner = gSaveBlock1.contestWinners[contestWinnerId - 1];
 	*saveIdx = contestWinnerId - 1;
 	*isForArtist = FALSE;

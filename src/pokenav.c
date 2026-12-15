@@ -3537,8 +3537,7 @@ void BuildTrainerEyesNameSpriteGfx(u8 *dst, u8 *text)
     for (i = 0; i < 5; i++)
     {
         DmaCopy16(3, &tileBuffer[128 * i], &dst[i * 256], 128);
-        i++;i--; // fakematch
-        DmaCopy16(3, &tileBuffer[128 * i + 0x400], &dst[32 * ((i * 8) + 4)], 128);
+        DmaCopy16(3, &tileBuffer[(i * 4 + 32) * TILE_SIZE_4BPP], &dst[TILE_SIZE_4BPP * ((i * 8) + 4)], 128);
     }
 }
 
