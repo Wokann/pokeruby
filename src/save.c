@@ -34,7 +34,7 @@ static bool8 ReadFlashSector(u8 sectorId, struct SaveSector *sector);
 static u16 CalculateChecksum(void *data, u16 size);
 bool8 TryReadSpecialSaveSector(struct SpecialSaveSector *section);
 u8 SaveGameAndClearSpecialSaveSectors(void);
-u8 TryWriteSpecialSaveSector(u8 *data, u16 size);
+u8 TryWriteSpecialSaveSector(u8 *src, u16 size);
 u8 TryWriteFlashSector(u8 sector, u8 *data, u32 size);
 u8 ReadFlashSectorData(u8 sector, u8 *data);
 
@@ -864,7 +864,7 @@ u8 SaveGameAndClearSpecialSaveSectors(void)
     }
 }
 
-u8 TryWriteSpecialSaveSector(u8 *data, u16 size)
+u8 TryWriteSpecialSaveSector(u8 *src, u16 size)
 {
     u16 i;
     struct SpecialSaveSector *section = (struct SpecialSaveSector *)gSaveDataBuffer;
@@ -875,7 +875,7 @@ u8 TryWriteSpecialSaveSector(u8 *data, u16 size)
     section->signature = SECTOR_SIGNATURE;
 
     for (i = 0; i < size; i++)
-        section->data[i] = data[i];
+        section->data[i] = src[i];
 
     sSpecialSaveSectorWriteStatus = ProgramFlashSectorAndVerifyNBytes(gSpecialSaveSectors[0], section, sizeof(struct SaveSector));
 
