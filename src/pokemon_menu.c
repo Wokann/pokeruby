@@ -58,6 +58,20 @@ void CB2_BagMenuFromParty(void);
 
 #define sFieldMovesTerminator 0xFF // note: should be changed to 0xFFFF, because currently it makes it impossible to add a field move with 0xFF index
 
+enum {
+    MENU_SUMMARY,
+    MENU_SWITCH,
+    MENU_ITEM,
+    MENU_CANCEL1,
+    MENU_GIVE,
+    MENU_TAKE_ITEM,
+    MENU_TAKE_MAIL,
+    MENU_MAIL,
+    MENU_READ,
+    MENU_CANCEL2,
+    MENU_FIELD_MOVES
+};
+
 // In CursorCb_FieldMove, field moves <= FIELD_MOVE_WATERFALL are assumed to line up with the badge flags.
 enum {
     FIELD_MOVE_CUT,         // FLAG_BADGE01_GET
