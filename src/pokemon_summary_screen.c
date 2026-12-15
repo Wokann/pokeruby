@@ -527,7 +527,10 @@ static const u16 sMarkings_Pal[] = INCGFX_U16("graphics/summary_screen/markings.
 static const u16 gSummaryScreenTextTiles[] = INCBIN_U16("graphics/summary_screen/text.4bpp");
 #endif
 
-static const u16 sButtons_Gfx[] = INCBIN_U16("graphics/summary_screen/buttons.4bpp");
+static const u8 sButtons_Gfx[][4 * TILE_SIZE_4BPP] = {
+    INCGFX_U8("graphics/summary_screen/a_button.png", ".4bpp", "-mwidth 1 -mheight 2"),
+    INCGFX_U8("graphics/summary_screen/b_button.png", ".4bpp", "-mwidth 1 -mheight 2"),
+};
 
 static const u16 sMonPicBackgroundColor_Normal[] = { RGB(26, 26, 23) };
 static const u16 sMonPicBackgroundColor_Shiny[] = { RGB(30, 30, 27) };
@@ -746,7 +749,7 @@ static bool8 LoadGraphics(void)
         break;
     case 9:
         DmaCopy16Defvars(3, gSummaryScreenTextTiles, (void *)(VRAM + 0xD000), 320);
-        DmaCopy16Defvars(3, sButtons_Gfx, (void *)(VRAM + 0xD140), 256);
+        DmaCopy16Defvars(3, sButtons_Gfx, (void *)(VRAM + 0xD140), sizeof(sButtons_Gfx));
         sMonSummaryScreen.loadGfxState = 0;
         gMain.state++;
         break;
