@@ -812,280 +812,86 @@ static void Task_BuyHowManyDialogueInit(u8 taskId)
     gTasks[taskId].func = Task_BuyHowManyDialogueHandleInput;
 }
 
-#ifdef NONMATCHING
 static void Shop_MoveItemListUp(void)
 {
-    u16 *r1;
-    u16 *r2;
-    register u8 *r10 asm("r10");
-    s32 i;
-    s32 j;
-    struct Window *r8 = &gMenuWindow;
-    
-    r1 = r8->tilemap;
-    r1 += 0x1EF;
-    r2 = r1;
-    r2 += 64;
-    r10 = r8->tileData;
-    
-    for (i = 0; i < 14; i++)
-    {
-        for (j = 0; j < 15; j++)
-        {
-            if ((r1[j] & 0x3FF) <= r8->tileDataStartOffset + 1)
-                r2[j] = r8->tileDataStartOffset + 1;
-            else
-                r2[j] = r1[j] + 0x3C;
-        }
-        
-        r1 -= 32;
-        r2 -= 32;
-    }
-    
-    {
-        u8 *r1 = r10 + 0x3A20;
-        u8 *r2 = r1 + 0x780;
-        for (i = 0; i < 14; i++)
-        {
-            DmaCopy16(3, r1, r2, 0x1E0);
-            r2 -= 0x3C0;
-            r1 -= 0x3C0;
-        }
-    }
-}
-#else
-NAKED
-static void Shop_MoveItemListUp(void)
-{
-    asm(".syntax unified\n\
-    push {r4-r7,lr}\n\
-    mov r7, r10\n\
-    mov r6, r9\n\
-    mov r5, r8\n\
-    push {r5-r7}\n\
-    sub sp, 0x4\n\
-    ldr r0, _080B4020 @ =gMenuWindow\n\
-    mov r8, r0\n\
-    ldr r1, [r0, 0x28]\n\
-    ldr r3, _080B4024 @ =0x000003de\n\
-    adds r1, r3\n\
-    adds r2, r1, 0\n\
-    adds r2, 0x80\n\
-    ldr r7, [r0, 0x24]\n\
-    mov r10, r7\n\
-    ldr r0, _080B4028 @ =0x000003ff\n\
-    mov r9, r0\n\
-    movs r6, 0xD\n\
-_080B3FAC:\n\
-    adds r3, r2, 0\n\
-    subs r3, 0x40\n\
-    str r3, [sp]\n\
-    movs r7, 0x40\n\
-    negs r7, r7\n\
-    adds r7, r1\n\
-    mov r12, r7\n\
-    adds r3, r2, 0\n\
-    adds r4, r1, 0\n\
-    movs r5, 0xE\n\
-_080B3FC0:\n\
-    ldrh r2, [r4]\n\
-    mov r1, r9\n\
-    ands r1, r2\n\
-    mov r7, r8\n\
-    ldrh r0, [r7, 0x1A]\n\
-    adds r0, 0x1\n\
-    cmp r1, r0\n\
-    ble _080B3FD4\n\
-    adds r0, r2, 0\n\
-    adds r0, 0x3C\n\
-_080B3FD4:\n\
-    strh r0, [r3]\n\
-    adds r3, 0x2\n\
-    adds r4, 0x2\n\
-    subs r5, 0x1\n\
-    cmp r5, 0\n\
-    bge _080B3FC0\n\
-    ldr r2, [sp]\n\
-    mov r1, r12\n\
-    subs r6, 0x1\n\
-    cmp r6, 0\n\
-    bge _080B3FAC\n\
-    ldr r1, _080B402C @ =0x00003a20\n\
-    add r1, r10\n\
-    movs r0, 0xF0\n\
-    lsls r0, 3\n\
-    adds r2, r1, r0\n\
-    ldr r3, _080B4030 @ =0x040000d4\n\
-    ldr r5, _080B4034 @ =0x800000f0\n\
-    ldr r4, _080B4038 @ =0xfffffc40\n\
-    movs r6, 0xD\n\
-_080B3FFC:\n\
-    str r1, [r3]\n\
-    str r2, [r3, 0x4]\n\
-    str r5, [r3, 0x8]\n\
-    ldr r0, [r3, 0x8]\n\
-    adds r2, r4\n\
-    adds r1, r4\n\
-    subs r6, 0x1\n\
-    cmp r6, 0\n\
-    bge _080B3FFC\n\
-    add sp, 0x4\n\
-    pop {r3-r5}\n\
-    mov r8, r3\n\
-    mov r9, r4\n\
-    mov r10, r5\n\
-    pop {r4-r7}\n\
-    pop {r0}\n\
-    bx r0\n\
-    .align 2, 0\n\
-_080B4020: .4byte gMenuWindow\n\
-_080B4024: .4byte 0x000003de\n\
-_080B4028: .4byte 0x000003ff\n\
-_080B402C: .4byte 0x00003a20\n\
-_080B4030: .4byte 0x040000d4\n\
-_080B4034: .4byte 0x800000f0\n\
-_080B4038: .4byte 0xfffffc40\n\
-    .syntax divided");
-}
-#endif
+    u16 *dest;
+    u16 *src;
+    u8 *tileData;
+    s32 row;
+    s32 col;
+    struct Window *window = &gMenuWindow;
 
-#ifdef NONMATCHING
-static void Shop_MoveItemListDown(void)
-{
-    u16 *r1;
-    u16 *r2;
-    u8 *r10;
-    s32 i;
-    s32 j;
-    struct Window *r8 = &gMenuWindow;
-    
-    r1 = r8->tilemap;
-    r1 += 0x4F;
-    r2 = r1;
-    r2 += 64;
-    r10 = r8->tileData;
-    
-    for (i = 0; i < 14; i++)
+    src = window->tilemap;
+    src += 15 * 32 + 15;
+    dest = src;
+    dest += 64;
+    tileData = window->tileData;
+
+    for (row = 0; row < 14; row++)
     {
-        for (j = 0; j < 15; j++)
+        for (col = 0; col < 15; col++)
         {
-            if ((r1[j] & 0x3FF) <= r8->tileDataStartOffset + 1)
-                r2[j] = r8->tileDataStartOffset + 1;
+            if ((src[col] & 0x3FF) <= window->tileDataStartOffset + 1)
+                dest[col] = window->tileDataStartOffset + 1;
             else
-                r2[j] = r1[j] + 0x3C;
+                dest[col] = src[col] + 60;
         }
-        
-        r1 += 32;
-        r2 += 32;
+
+        dest -= 32;
+        src -= 32;
     }
 
+    src = (u16 *)tileData;
+    src += TILE_OFFSET_4BPP(15 * 30 + 15) / sizeof(u16);
+    dest = src + TILE_OFFSET_4BPP(60) / sizeof(u16);
+    for (row = 0; row < 14; row++)
     {
-        register u8 *r1 asm("r1") = r10 + 0x960;
-        register u8 *r2 asm("r2") = r1;
-       
-        r1 += 0x780;
-        for (i = 0; i < 14; i++)
-        {
-            DmaCopy16(3, r1, r2, 0x1E0);
-            r1 += 0x3C0;
-            r2 += 0x3C0;
-        }
+        DmaCopy16(3, src, dest, TILE_OFFSET_4BPP(15));
+        dest -= TILE_OFFSET_4BPP(30) / sizeof(u16);
+        src -= TILE_OFFSET_4BPP(30) / sizeof(u16);
     }
 }
-#else
-NAKED
+
 static void Shop_MoveItemListDown(void)
 {
-    asm(".syntax unified\n\
-    push {r4-r7,lr}\n\
-    mov r7, r10\n\
-    mov r6, r9\n\
-    mov r5, r8\n\
-    push {r5-r7}\n\
-    sub sp, 0x4\n\
-    ldr r0, _080B40D8 @ =gMenuWindow\n\
-    mov r8, r0\n\
-    ldr r2, [r0, 0x28]\n\
-    adds r1, r2, 0\n\
-    adds r1, 0x9E\n\
-    adds r2, r1, 0\n\
-    adds r1, 0x80\n\
-    ldr r3, [r0, 0x24]\n\
-    mov r10, r3\n\
-    ldr r7, _080B40DC @ =0x000003ff\n\
-    mov r9, r7\n\
-    movs r6, 0xD\n\
-_080B4060:\n\
-    adds r0, r2, 0\n\
-    adds r0, 0x40\n\
-    str r0, [sp]\n\
-    movs r3, 0x40\n\
-    adds r3, r1\n\
-    mov r12, r3\n\
-    adds r3, r2, 0\n\
-    adds r4, r1, 0\n\
-    movs r5, 0xE\n\
-_080B4072:\n\
-    ldrh r2, [r4]\n\
-    mov r1, r9\n\
-    ands r1, r2\n\
-    mov r7, r8\n\
-    ldrh r0, [r7, 0x1A]\n\
-    adds r0, 0x1\n\
-    cmp r1, r0\n\
-    ble _080B4086\n\
-    adds r0, r2, 0\n\
-    subs r0, 0x3C\n\
-_080B4086:\n\
-    strh r0, [r3]\n\
-    adds r3, 0x2\n\
-    adds r4, 0x2\n\
-    subs r5, 0x1\n\
-    cmp r5, 0\n\
-    bge _080B4072\n\
-    ldr r2, [sp]\n\
-    mov r1, r12\n\
-    subs r6, 0x1\n\
-    cmp r6, 0\n\
-    bge _080B4060\n\
-    movs r1, 0x96\n\
-    lsls r1, 4\n\
-    add r1, r10\n\
-    adds r2, r1, 0\n\
-    movs r0, 0xF0\n\
-    lsls r0, 3\n\
-    adds r1, r0\n\
-    ldr r3, _080B40E0 @ =0x040000d4\n\
-    ldr r5, _080B40E4 @ =0x800000f0\n\
-    movs r4, 0xF0\n\
-    lsls r4, 2\n\
-    movs r6, 0xD\n\
-_080B40B4:\n\
-    str r1, [r3]\n\
-    str r2, [r3, 0x4]\n\
-    str r5, [r3, 0x8]\n\
-    ldr r0, [r3, 0x8]\n\
-    adds r2, r4\n\
-    adds r1, r4\n\
-    subs r6, 0x1\n\
-    cmp r6, 0\n\
-    bge _080B40B4\n\
-    add sp, 0x4\n\
-    pop {r3-r5}\n\
-    mov r8, r3\n\
-    mov r9, r4\n\
-    mov r10, r5\n\
-    pop {r4-r7}\n\
-    pop {r0}\n\
-    bx r0\n\
-    .align 2, 0\n\
-_080B40D8: .4byte gMenuWindow\n\
-_080B40DC: .4byte 0x000003ff\n\
-_080B40E0: .4byte 0x040000d4\n\
-_080B40E4: .4byte 0x800000f0\n\
-    .syntax divided");
+    u16 *dest;
+    u16 *src;
+    u8 *tileData;
+    s32 row;
+    s32 col;
+    struct Window *window = &gMenuWindow;
+
+    dest = window->tilemap;
+    src = dest + 2 * 32 + 15;
+    dest = src;
+    src += 64;
+    tileData = window->tileData;
+
+    for (row = 0; row < 14; row++)
+    {
+        for (col = 0; col < 15; col++)
+        {
+            if ((src[col] & 0x3FF) <= window->tileDataStartOffset + 1)
+                dest[col] = window->tileDataStartOffset + 1;
+            else
+                dest[col] = src[col] - 60;
+        }
+
+        dest += 32;
+        src += 32;
+    }
+
+    src = (u16 *)tileData;
+    src += TILE_OFFSET_4BPP(2 * 30 + 15) / sizeof(u16);
+    dest = src;
+    src += TILE_OFFSET_4BPP(60) / sizeof(u16);
+    for (row = 0; row < 14; row++)
+    {
+        DmaCopy16(3, src, dest, TILE_OFFSET_4BPP(15));
+        dest += TILE_OFFSET_4BPP(30) / sizeof(u16);
+        src += TILE_OFFSET_4BPP(30) / sizeof(u16);
+    }
 }
-#endif
 
 static void Task_BuyMenu(u8 taskId)
 {
