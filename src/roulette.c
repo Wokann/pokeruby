@@ -395,9 +395,9 @@ static void CreateWheelBallSprites(void);
 static void HideWheelBalls(void);
 static void SpriteCB_RollBall_Start(struct Sprite *sprite);
 
-static const u16 sWheel_Pal[] = INCBIN_U16("graphics/roulette/wheel.gbapal");
-static const u32 sGrid_Tilemap[] = INCBIN_U32("graphics/roulette/grid.bin.lz");
-static const u32 sWheel_Tilemap[] = INCBIN_U32("graphics/roulette/wheel.bin.lz");
+static const u16 sWheel_Pal[] = INCGFX_U16("graphics/roulette/wheel.pal", ".gbapal");
+static const u32 sGrid_Tilemap[] = INCGFX_U32("graphics/roulette/grid.bin", ".lz");
+static const u32 sWheel_Tilemap[] = INCGFX_U32("graphics/roulette/wheel.bin", ".lz");
 
 static const struct GridSelection sGridSelections[NUM_GRID_SELECTIONS + 1] =
 {
@@ -2546,22 +2546,22 @@ static void SpriteCB_Taillow(struct Sprite *sprite);
 static void SpriteCB_RollBall_Slow(struct Sprite *sprite);
 
 #ifdef ENGLISH
-ALIGNED(4) const u16 gShadow_Pal[] = INCBIN_U16("graphics/roulette/shadow.gbapal");
-const u16 gBall_Pal[] = INCBIN_U16("graphics/roulette/ball.gbapal");
-const u16 gBallCounter_Pal[] = INCBIN_U16("graphics/roulette/ball_counter.gbapal");
-const u16 gCursor_Pal[] = INCBIN_U16("graphics/roulette/cursor.gbapal");
+ALIGNED(4) const u16 gShadow_Pal[] = INCGFX_U16("graphics/roulette/shadow.png", ".gbapal");
+const u16 gBall_Pal[] = INCGFX_U16("graphics/roulette/ball.png", ".gbapal");
+const u16 gBallCounter_Pal[] = INCGFX_U16("graphics/roulette/ball_counter.png", ".gbapal");
+const u16 gCursor_Pal[] = INCGFX_U16("graphics/roulette/cursor.png", ".gbapal");
 const u16 gCredit_Pal[] = INCBIN_U16("graphics/roulette/credit.gbapal");
-const u16 gShroomish_Pal[] = INCBIN_U16("graphics/roulette/shroomish.gbapal");
-const u16 gTaillow_Pal[] = INCBIN_U16("graphics/roulette/tailow.gbapal");
-const u16 gGridIcons_Pal[] = INCBIN_U16("graphics/roulette/grid_icons.gbapal");
-const u16 gWynaut_Pal[] = INCBIN_U16("graphics/roulette/wynaut.gbapal");
-const u16 gAzurill_Pal[] = INCBIN_U16("graphics/roulette/azurill.gbapal");
-const u16 gSkitty_Pal[] = INCBIN_U16("graphics/roulette/skitty.gbapal");
-const u16 gMakuhita_Pal[] = INCBIN_U16("graphics/roulette/makuhita.gbapal");
-const u16 gRouletteExtra1_Pal[] = INCBIN_U16("graphics/roulette/unused_1.gbapal");
-const u16 gRouletteExtra2_Pal[] = INCBIN_U16("graphics/roulette/unused_2.gbapal");
-const u16 gRouletteExtra3_Pal[] = INCBIN_U16("graphics/roulette/unused_3.gbapal");
-const u16 gRouletteExtra4_Pal[] = INCBIN_U16("graphics/roulette/unused_4.gbapal");
+const u16 gShroomish_Pal[] = INCGFX_U16("graphics/roulette/shroomish.png", ".gbapal");
+const u16 gTaillow_Pal[] = INCGFX_U16("graphics/roulette/tailow.png", ".gbapal");
+const u16 gGridIcons_Pal[] = INCGFX_U16("graphics/roulette/grid_icons.png", ".gbapal");
+const u16 gWynaut_Pal[] = INCGFX_U16("graphics/roulette/wynaut.png", ".gbapal");
+const u16 gAzurill_Pal[] = INCGFX_U16("graphics/roulette/azurill.png", ".gbapal");
+const u16 gSkitty_Pal[] = INCGFX_U16("graphics/roulette/skitty.png", ".gbapal");
+const u16 gMakuhita_Pal[] = INCGFX_U16("graphics/roulette/makuhita.png", ".gbapal");
+const u16 gRouletteExtra1_Pal[] = INCGFX_U16("graphics/roulette/unused_1.pal", ".gbapal");
+const u16 gRouletteExtra2_Pal[] = INCGFX_U16("graphics/roulette/unused_2.pal", ".gbapal");
+const u16 gRouletteExtra3_Pal[] = INCGFX_U16("graphics/roulette/unused_3.pal", ".gbapal");
+const u16 gRouletteExtra4_Pal[] = INCGFX_U16("graphics/roulette/unused_4.pal", ".gbapal");
 #else
 extern const u16 gShadow_Pal[];
 extern const u16 gBall_Pal[];
@@ -2581,13 +2581,13 @@ extern const u16 gRouletteExtra3_Pal[];
 extern const u16 gRouletteExtra4_Pal[];
 #endif //ENGLISH
 
-static const u32 sBall_Gfx[] = INCBIN_U32("graphics/roulette/ball.4bpp.lz");
-static const u32 sBallCounter_Gfx[] = INCBIN_U32("graphics/roulette/ball_counter.4bpp.lz");
+static const u32 sBall_Gfx[] = INCGFX_U32("graphics/roulette/ball.png", ".4bpp.lz");
+static const u32 sBallCounter_Gfx[] = INCGFX_U32("graphics/roulette/ball_counter.png", ".4bpp.lz");
 static const u32 sShroomishTaillow_Gfx[] = INCBIN_U32("graphics/roulette/roulette_tilt.4bpp.lz");
-static const u32 sGridIcons_Gfx[] = INCBIN_U32("graphics/roulette/grid_icons.4bpp.lz");
+static const u32 sGridIcons_Gfx[] = INCGFX_U32("graphics/roulette/grid_icons.png", ".4bpp.lz");
 static const u32 sWheelIcons_Gfx[] = INCBIN_U32("graphics/roulette/wheel_icons.4bpp.lz");
-static const u32 sShadow_Gfx[] = INCBIN_U32("graphics/roulette/shadow.4bpp.lz");
-static const u32 sCursor_Gfx[] = INCBIN_U32("graphics/roulette/cursor.4bpp.lz");
+static const u32 sShadow_Gfx[] = INCGFX_U32("graphics/roulette/shadow.png", ".4bpp.lz");
+static const u32 sCursor_Gfx[] = INCGFX_U32("graphics/roulette/cursor.png", ".4bpp.lz");
 
 static const struct SpritePalette sSpritePalettes[] =
 {
