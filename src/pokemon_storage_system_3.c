@@ -848,8 +848,26 @@ static const struct SpriteTemplate sSpriteTemplate_Arrow = {
     .callback = SpriteCB_Arrow
 };
 
-static const u16 sHandCursorNormal_Pal[] = INCBIN_U16("graphics/pokemon_storage/hand_cursor_pal.bin");
-static const u16 sHandCursorAutoAction_Pal[] = INCBIN_U16("graphics/pokemon_storage/hand_cursor_alt_pal.bin");
+static const u16 sHandCursorNormal_Pal[] = INCGFX_U16("graphics/pokemon_storage/hand_cursor.png", ".gbapal");
+static const u16 sHandCursorAutoAction_Pal[] =
+{
+    RGB(31, 24, 31),
+    RGB_WHITEALPHA,
+    RGB(31, 28, 11) | RGB_ALPHA,
+    RGB(31, 22, 13) | RGB_ALPHA,
+    RGB(31, 20, 0),
+    RGB(18, 18, 21),
+    RGB(14, 14, 15),
+    RGB(10, 10, 11),
+    RGB(8, 8, 8),
+    RGB(22, 28, 14),
+    RGB(23, 29, 12),
+    RGB(18, 25, 7),
+    RGB(31, 31, 0) | RGB_ALPHA,
+    RGB(11, 23, 29),
+    RGB_BLACK,
+    RGB_ALPHA,
+};
 static const u8 sHandCursor_Gfx[] = INCGFX_U8("graphics/pokemon_storage/hand_cursor.png", ".4bpp");
 static const u8 sHandCursorShadow_Gfx[] = INCGFX_U8("graphics/pokemon_storage/hand_cursor_shadow.png", ".4bpp");
 
