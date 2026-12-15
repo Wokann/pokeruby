@@ -2563,7 +2563,7 @@ void PlayerHandleChooseAction(void)
     Text_PrintWindowToEnd(&gSharedTextWindow);
 }
 
-void PlayerHandleYesNoBox()
+void PlayerHandleYesNoBox(void)
 {
 }
 

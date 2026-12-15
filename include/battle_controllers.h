@@ -287,6 +287,8 @@ void SpriteCB_FreePlayerSpriteLoadMonSprite(struct Sprite *sprite);
 void CB2_SetUpReshowBattleScreenAfterMenu(void);
 void CB2_SetUpReshowBattleScreenAfterMenu2(void);
 void Task_PlayerController_RestoreBgmAfterCry(u8 taskId);
+void ActionSelectionCreateCursorAt(u8 cursorPosition, int unused);
+void ActionSelectionDestroyCursorAtDummy(u8 unused);
 void InitMoveSelectionsVarsAndStrings(void);
 
 // opponent controller
@@ -301,7 +303,5 @@ void SetControllerToSafari(void);
 
 // wally controller
 void SetControllerToWally(void);
-
-void ActionSelectionCreateCursorAt(u8 cursorPosition, int unused);
 
 #endif // GUARD_BATTLE_CONTROLLERS_H
