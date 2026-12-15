@@ -129,7 +129,7 @@ ProfileMan_Text_EasyChatExplanation:: @ 81B1D3A
 	.string "Repeat for the remaining text choices,\n"
 	.string "and you'll have your very own profile.$"
 
-UnknownString_81B1F7A: @ 81B1F7A
+ProfileMan_Text_EmptyString: @ 81B1F7A
 	.string "$"
 
 ProfileMan_Text_LetsSeeItThen:: @ 81B1F7B
