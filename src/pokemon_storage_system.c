@@ -14,6 +14,7 @@
 #include "event_data.h"
 #include "script.h"
 #include "pokemon_storage_system.h"
+#include "pokemon_storage_system_internal.h"
 #include "fldeff_misc.h"
 #include "constants/rgb.h"
 #include "decompress.h"
@@ -836,81 +837,6 @@ struct StorageMessage {
 enum {
     SCREEN_CHANGE_SUMMARY_SCREEN,
     SCREEN_CHANGE_NAME_BOX,
-};
-
-enum {
-    MENU_CANCEL,
-    MENU_STORE,
-    MENU_WITHDRAW,
-    MENU_MOVE,
-    MENU_SHIFT,
-    MENU_PLACE,
-    MENU_SUMMARY,
-    MENU_RELEASE,
-    MENU_MARK,
-    MENU_JUMP,
-    MENU_WALLPAPER,
-    MENU_NAME,
-    MENU_SCENERY_1,
-    MENU_SCENERY_2,
-    MENU_SCENERY_3,
-    MENU_ETCETERA,
-    MENU_FOREST,
-    MENU_CITY,
-    MENU_DESERT,
-    MENU_SAVANNA,
-    MENU_CRAG,
-    MENU_VOLCANO,
-    MENU_SNOW,
-    MENU_CAVE,
-    MENU_BEACH,
-    MENU_SEAFLOOR,
-    MENU_RIVER,
-    MENU_SKY,
-    MENU_POLKADOT,
-    MENU_POKECENTER,
-    MENU_MACHINE,
-    MENU_SIMPLE,
-};
-
-enum {
-    INPUT_NONE = 0,
-    INPUT_MOVE_CURSOR = 1,
-    INPUT_CLOSE_BOX = 4,
-    INPUT_SHOW_PARTY = 5,
-    INPUT_HIDE_PARTY = 6,
-    INPUT_BOX_OPTIONS = 7,
-    INPUT_IN_MENU = 8,
-    INPUT_SCROLL_RIGHT = 9,
-    INPUT_SCROLL_LEFT = 10,
-    INPUT_DEPOSIT = 11,
-    INPUT_WITHDRAW = 12,
-    INPUT_MOVE_MON = 13,
-    INPUT_SHIFT_MON = 14,
-    INPUT_PLACE_MON = 15,
-    INPUT_PRESSED_B = 16,
-};
-
-enum {
-    CHANGE_GRAB,
-    CHANGE_PLACE,
-    CHANGE_SHIFT,
-};
-
-enum {
-    GFXTAG_DISPLAY_MON = 2,
-    GFXTAG_WAVEFORM = 5,
-    GFXTAG_CHOOSE_BOX_MENU = 7,
-    GFXTAG_MARKING_MENU = 10,
-    GFXTAG_MARKING_COMBO = 13,
-};
-
-enum {
-    PALTAG_DISPLAY_MON = 0xDAC7,
-    PALTAG_MISC_1 = 0xDACA,
-    PALTAG_MARKING_MENU = 0xDACB,
-    PALTAG_MISC_2 = 0xDACD,
-    PALTAG_MARKING_COMBO = 0xDACE,
 };
 
 #define MENU_WALLPAPER_SETS_START MENU_SCENERY_1
