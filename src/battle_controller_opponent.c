@@ -52,8 +52,8 @@ static void SetOpponentMonData(u8 monId);
 void StartSendOutAnim(u8 battler, bool8 dontClearSubstituteBit);
 static void DoSwitchOutAnimation(void);
 static void OpponentDoMoveAnimation(void);
-void SpriteCB_FreeOpponentSprite(struct Sprite *);
-void Task_StartSendOutAnim(u8);
+void SpriteCB_FreeOpponentSprite(struct Sprite *sprite);
+void Task_StartSendOutAnim(u8 taskId);
 static void EndDrawPartyStatusSummary(void);
 void SwitchIn_HandleSoundAndEnd(void);
 
@@ -486,7 +486,7 @@ static u32 GetOpponentMonData(u8 monId, u8 *dst)
 {
     struct BattlePokemon battleMon;
     struct MovePPInfo moveData;
-    u8 nickname[20];
+    u8 nickname[POKEMON_NAME_BUFFER_SIZE];
     u8 *src;
     s16 data16;
     u32 data32;

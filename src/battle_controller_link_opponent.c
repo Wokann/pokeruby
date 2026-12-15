@@ -32,7 +32,7 @@ static void CompleteOnInactiveTextPrinter(void);
 static void CompleteOnHealthbarDone(void);
 static void CompleteOnFinishedStatusAnimation(void);
 static void DoHitAnimBlinkSpriteEffect(void);
-static void SpriteCB_FreeOpponentSprite(struct Sprite *);
+static void SpriteCB_FreeOpponentSprite(struct Sprite *sprite);
 static void LinkOpponentDummy(void);
 static void Intro_TryShinyAnimShowHealthbox(void);
 static void CompleteOnFinishedBattleAnimation(void);
@@ -528,7 +528,7 @@ static u32 CopyLinkOpponentMonData(u8 monId, u8 *dst)
 {
     struct BattlePokemon battleMon;
     struct MovePPInfo moveData;
-    u8 nickname[20];
+    u8 nickname[POKEMON_NAME_BUFFER_SIZE];
     u8 *src;
     s16 data16;
     u32 data32;
