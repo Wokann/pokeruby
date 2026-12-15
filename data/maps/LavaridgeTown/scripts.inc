@@ -5,7 +5,7 @@ LavaridgeTown_MapScripts:: @ 814E4A3
 
 LavaridgeTown_OnTransition:: @ 814E4AE
 	setflag FLAG_VISITED_LAVARIDGE_TOWN
-	call_if_set FLAG_DEFEATED_EVIL_TEAM_MT_CHIMNEY, LavaridgeTown_EventScript_ShowMtChimneyTrainers
+	call_if_set FLAG_DEFEATED_EVIL_TEAM_MT_CHIMNEY, LavaridgeTown_EventScript_ShowMtChimneyPeople
 	call Common_EventScript_SetupRivalGfxId
 	call Common_EventScript_SetupRivalOnBikeGfxId
 	call_if_eq VAR_LAVARIDGE_RIVAL_STATE, 2, LavaridgeTown_EventScript_SetRivalPos
@@ -16,7 +16,7 @@ LavaridgeTown_EventScript_SetRivalPos:: @ 814E4D0
 	setobjectxyperm LOCALID_LAVARIDGE_RIVAL_ON_BIKE, 11, 9
 	return
 
-LavaridgeTown_EventScript_ShowMtChimneyTrainers:: @ 814E4DF
+LavaridgeTown_EventScript_ShowMtChimneyPeople:: @ 814E4DF
 	clearflag FLAG_HIDE_MT_CHIMNEY_PEOPLE
 	return
 
