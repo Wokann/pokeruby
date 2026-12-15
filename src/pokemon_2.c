@@ -24,8 +24,6 @@
 
 static void DecryptBoxMon(struct BoxPokemon *boxMon);
 
-extern u8 gXXX_CritRelated;
-
 EWRAM_DATA struct SpriteTemplate gMultiuseSpriteTemplate = {0};
 
 u8 CountAliveMonsInBattle(u8 caseId)
