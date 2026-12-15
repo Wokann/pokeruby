@@ -2805,36 +2805,36 @@ bool8 CanPhraseFitInXRowsYCols(u16 *easyChatWords, u16 numRows, u16 numColumns, 
     return FALSE;
 }
 
-void unref_sub_80EB684(u8 arg0, u16 arg1)
+void ClearTVShowEasyChatWords(u8 group, u16 showIndex)
 {
-    u16 *ptr;
-    u16 c;
+    u16 *words;
+    u16 wordCount;
 
     // FIXME: find actual tv shows used
-    switch (arg0)
+    switch (group)
     {
     case 5:
-        c = 6;
-        ptr = (u16*)((void *)&gSaveBlock1.tvShows[arg1] + 0x04);
+        wordCount = 6;
+        words = (u16*)((void *)&gSaveBlock1.tvShows[showIndex] + 0x04);
         break;
     case 7:
-        c = 2;
-        ptr = (u16*)((void *)&gSaveBlock1.tvShows[arg1] + 0x1C);
+        wordCount = 2;
+        words = (u16*)((void *)&gSaveBlock1.tvShows[showIndex] + 0x1C);
         break;
     case 8:
-        c = 1;
-        ptr = (u16*)((void *)&gSaveBlock1.tvShows[arg1] + 0x02);
+        wordCount = 1;
+        words = (u16*)((void *)&gSaveBlock1.tvShows[showIndex] + 0x02);
         break;
     default:
         return;
     }
 
-    c -= 1;
-    while (c != 0xFFFF)
+    wordCount -= 1;
+    while (wordCount != 0xFFFF)
     {
-        *ptr = EC_EMPTY_WORD;
-        ptr++;
-        c -= 1;
+        *words = EC_EMPTY_WORD;
+        words++;
+        wordCount -= 1;
     }
 }
 
