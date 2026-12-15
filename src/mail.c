@@ -784,10 +784,10 @@ static void CB2_MailRead(void)
 
 static void CB2_WaitForPaletteExitOnKeyPress(void)
 {
-    u8 local0;
+    u8 fadeStatus;
 
-    local0 = UpdatePaletteFade();
-    if (local0 == FALSE)
+    fadeStatus = UpdatePaletteFade();
+    if (fadeStatus == FALSE)
     {
         sMailRead->callback = CB2_ExitOnKeyPress;
     }
