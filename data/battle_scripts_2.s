@@ -6,7 +6,6 @@
 	.include "asm/macros.inc"
 	.include "asm/macros/battle_script.inc"
 	.include "constants/constants.inc"
-	.include "constants/battle_script_constants.inc"
 #include "constants/battle_string_ids.h"
 #include "constants/game_stat.h"
 
