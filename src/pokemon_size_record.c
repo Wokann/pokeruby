@@ -11,7 +11,7 @@
 
 #define DEFAULT_MAX_SIZE 0x8100
 
-const u16 gContestResultsPaletteBank10_Duplicate[] = INCBIN_U16("graphics/contest/results_screen/palette_bank10_duplicate.gbapal");
+const u16 gContestResultsPaletteBank10_Duplicate[] = INCGFX_U16("graphics/contest/results_screen/palette_bank10_duplicate.pal", ".gbapal");
 
 struct MonSizeRange
 {
@@ -91,11 +91,7 @@ static u32 GetMonSize(u16 species, u16 sizeHash)
 
 static void FormatMonSizeRecord(u8 *string, u32 size)
 {
-#if ENGLISH
-    u8 decimalPoint[] = _(".");
-#elif GERMAN
-    u8 decimalPoint[] = _(",");
-#endif
+    u8 decimalPoint[] = LANGUAGE_STRING(".", ",");
 
 #ifdef UNITS_IMPERIAL
     //Convert size from centimeters to inches
