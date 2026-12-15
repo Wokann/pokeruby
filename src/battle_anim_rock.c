@@ -394,7 +394,7 @@ static void AnimParticleInVortex_Step(struct Sprite *sprite)
 void AnimTask_LoadSandstormBackground(u8 taskId)
 {
     struct BattleAnimBgData animBg;
-    int var0 = 0;
+    int reverseScroll = 0;
 
     REG_BLDCNT = BLDCNT_TGT1_BG1 | BLDCNT_TGT2_ALL | BLDCNT_EFFECT_BLEND;
     REG_BLDALPHA = BLDALPHA_BLEND(0, 16);
@@ -419,9 +419,9 @@ void AnimTask_LoadSandstormBackground(u8 taskId)
         RelocateBattleBgPal(animBg.paletteId, (u16 *)animBg.bgTilemap, 0, 0);
 
     if (gBattleAnimArgs[0] != 0 && GetBattlerSide(gBattleAnimAttacker) != B_SIDE_PLAYER)
-        var0 = 1;
+        reverseScroll = 1;
 
-    gTasks[taskId].data[0] = var0;
+    gTasks[taskId].data[0] = reverseScroll;
     gTasks[taskId].func = AnimTask_LoadSandstormBackground_Step;
 }
 
@@ -582,7 +582,7 @@ static void AnimRaiseSprite(struct Sprite *sprite)
 
 void AnimTask_Rollout(u8 taskId)
 {
-    u16 var0, var1, var2, var3;
+    u16 startX, startY, targetX, targetY;
     u8 rolloutCounter;
     int adjustedTravelDuration;
     s16 pan1, pan2;
@@ -590,13 +590,13 @@ void AnimTask_Rollout(u8 taskId)
 
     task = &gTasks[taskId];
 
-    var0 = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_X_2);
-    var1 = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_Y) + 24;
-    var2 = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_X_2);
-    var3 = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_Y) + 24;
+    startX = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_X_2);
+    startY = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_Y) + 24;
+    targetX = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_X_2);
+    targetY = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_Y) + 24;
 
     if (BATTLE_PARTNER(gBattleAnimAttacker) == gBattleAnimTarget)
-        var3 = var1;
+        targetY = startY;
 
     rolloutCounter = GetRolloutCounter();
     if (rolloutCounter == 1)
@@ -615,10 +615,10 @@ void AnimTask_Rollout(u8 taskId)
 
     task->data[10] = (adjustedTravelDuration >> 3) - 1;
 
-    task->data[2] = var0 * 8;
-    task->data[3] = var1 * 8;
-    task->data[4] = ((var2 - var0) * 8) / task->data[8];
-    task->data[5] = ((var3 - var1) * 8) / task->data[8];
+    task->data[2] = startX * 8;
+    task->data[3] = startY * 8;
+    task->data[4] = ((targetX - startX) * 8) / task->data[8];
+    task->data[5] = ((targetY - startY) * 8) / task->data[8];
     task->data[6] = 0;
     task->data[7] = 0;
 
@@ -762,14 +762,14 @@ static void AnimRolloutParticle(struct Sprite *sprite)
 
 static u8 GetRolloutCounter(void)
 {
-    u8 retVal = gAnimDisableStructPtr->rolloutTimerStartValue - gAnimDisableStructPtr->rolloutTimer;
-    u8 var0 = retVal - 1;
-    if (var0 > 4)
+    u8 rolloutCount = gAnimDisableStructPtr->rolloutTimerStartValue - gAnimDisableStructPtr->rolloutTimer;
+    u8 rolloutIndex = rolloutCount - 1;
+    if (rolloutIndex > 4)
     {
-        retVal = 1;
+        rolloutCount = 1;
     }
 
-    return retVal;
+    return rolloutCount;
 }
 
 static void AnimRockTomb(struct Sprite *sprite)
