@@ -187,50 +187,218 @@ static const struct MailGraphics sMailGraphics[] =
 
 static const struct MailLineLayout sLineLayouts_Wide[] =
 {
-    {0, 3, 0},
-    {0, 3, 0},
-    {0, 3, 0},
+    { .extraYTiles = 0, .numEasyChatWords = 3, .xOffset = 0 },
+    { .extraYTiles = 0, .numEasyChatWords = 3, .xOffset = 0 },
+    { .extraYTiles = 0, .numEasyChatWords = 3, .xOffset = 0 },
 };
 
 static const struct MailLayout sMailLayouts_Wide[] =
 {
-    [ITEM_TO_MAIL(ITEM_ORANGE_MAIL)] = {ARRAY_COUNT(sLineLayouts_Wide), 15, 27, 4, 3, sLineLayouts_Wide},
-    [ITEM_TO_MAIL(ITEM_HARBOR_MAIL)] = {ARRAY_COUNT(sLineLayouts_Wide), 15, 27, 4, 3, sLineLayouts_Wide},
-    [ITEM_TO_MAIL(ITEM_GLITTER_MAIL)] = {ARRAY_COUNT(sLineLayouts_Wide), 15, 27, 4, 3, sLineLayouts_Wide},
-    [ITEM_TO_MAIL(ITEM_MECH_MAIL)] = {ARRAY_COUNT(sLineLayouts_Wide), 15, 27, 4, 3, sLineLayouts_Wide},
-    [ITEM_TO_MAIL(ITEM_WOOD_MAIL)] = {ARRAY_COUNT(sLineLayouts_Wide), 15, 27, 4, 3, sLineLayouts_Wide},
-    [ITEM_TO_MAIL(ITEM_WAVE_MAIL)] = {ARRAY_COUNT(sLineLayouts_Wide), 15, 27, 4, 3, sLineLayouts_Wide},
-    [ITEM_TO_MAIL(ITEM_BEAD_MAIL)] = {ARRAY_COUNT(sLineLayouts_Wide), 15, 27, 4, 3, sLineLayouts_Wide},
-    [ITEM_TO_MAIL(ITEM_SHADOW_MAIL)] = {ARRAY_COUNT(sLineLayouts_Wide), 15, 27, 4, 3, sLineLayouts_Wide},
-    [ITEM_TO_MAIL(ITEM_TROPIC_MAIL)] = {ARRAY_COUNT(sLineLayouts_Wide), 15, 27, 4, 3, sLineLayouts_Wide},
-    [ITEM_TO_MAIL(ITEM_DREAM_MAIL)] = {ARRAY_COUNT(sLineLayouts_Wide), 15, 27, 4, 3, sLineLayouts_Wide},
-    [ITEM_TO_MAIL(ITEM_FAB_MAIL)] = {ARRAY_COUNT(sLineLayouts_Wide), 16, 27, 4, 3, sLineLayouts_Wide},
-    [ITEM_TO_MAIL(ITEM_RETRO_MAIL)] = {ARRAY_COUNT(sLineLayouts_Wide), 15, 27, 4, 3, sLineLayouts_Wide},
+    [ITEM_TO_MAIL(ITEM_ORANGE_MAIL)] = {
+        .numLines = ARRAY_COUNT(sLineLayouts_Wide),
+        .signatureYPos = 15,
+        .signatureBaseX = 27,
+        .wordsYPos = 4,
+        .wordsXPos = 3,
+        .lines = sLineLayouts_Wide,
+    },
+    [ITEM_TO_MAIL(ITEM_HARBOR_MAIL)] = {
+        .numLines = ARRAY_COUNT(sLineLayouts_Wide),
+        .signatureYPos = 15,
+        .signatureBaseX = 27,
+        .wordsYPos = 4,
+        .wordsXPos = 3,
+        .lines = sLineLayouts_Wide,
+    },
+    [ITEM_TO_MAIL(ITEM_GLITTER_MAIL)] = {
+        .numLines = ARRAY_COUNT(sLineLayouts_Wide),
+        .signatureYPos = 15,
+        .signatureBaseX = 27,
+        .wordsYPos = 4,
+        .wordsXPos = 3,
+        .lines = sLineLayouts_Wide,
+    },
+    [ITEM_TO_MAIL(ITEM_MECH_MAIL)] = {
+        .numLines = ARRAY_COUNT(sLineLayouts_Wide),
+        .signatureYPos = 15,
+        .signatureBaseX = 27,
+        .wordsYPos = 4,
+        .wordsXPos = 3,
+        .lines = sLineLayouts_Wide,
+    },
+    [ITEM_TO_MAIL(ITEM_WOOD_MAIL)] = {
+        .numLines = ARRAY_COUNT(sLineLayouts_Wide),
+        .signatureYPos = 15,
+        .signatureBaseX = 27,
+        .wordsYPos = 4,
+        .wordsXPos = 3,
+        .lines = sLineLayouts_Wide,
+    },
+    [ITEM_TO_MAIL(ITEM_WAVE_MAIL)] = {
+        .numLines = ARRAY_COUNT(sLineLayouts_Wide),
+        .signatureYPos = 15,
+        .signatureBaseX = 27,
+        .wordsYPos = 4,
+        .wordsXPos = 3,
+        .lines = sLineLayouts_Wide,
+    },
+    [ITEM_TO_MAIL(ITEM_BEAD_MAIL)] = {
+        .numLines = ARRAY_COUNT(sLineLayouts_Wide),
+        .signatureYPos = 15,
+        .signatureBaseX = 27,
+        .wordsYPos = 4,
+        .wordsXPos = 3,
+        .lines = sLineLayouts_Wide,
+    },
+    [ITEM_TO_MAIL(ITEM_SHADOW_MAIL)] = {
+        .numLines = ARRAY_COUNT(sLineLayouts_Wide),
+        .signatureYPos = 15,
+        .signatureBaseX = 27,
+        .wordsYPos = 4,
+        .wordsXPos = 3,
+        .lines = sLineLayouts_Wide,
+    },
+    [ITEM_TO_MAIL(ITEM_TROPIC_MAIL)] = {
+        .numLines = ARRAY_COUNT(sLineLayouts_Wide),
+        .signatureYPos = 15,
+        .signatureBaseX = 27,
+        .wordsYPos = 4,
+        .wordsXPos = 3,
+        .lines = sLineLayouts_Wide,
+    },
+    [ITEM_TO_MAIL(ITEM_DREAM_MAIL)] = {
+        .numLines = ARRAY_COUNT(sLineLayouts_Wide),
+        .signatureYPos = 15,
+        .signatureBaseX = 27,
+        .wordsYPos = 4,
+        .wordsXPos = 3,
+        .lines = sLineLayouts_Wide,
+    },
+    [ITEM_TO_MAIL(ITEM_FAB_MAIL)] = {
+        .numLines = ARRAY_COUNT(sLineLayouts_Wide),
+        .signatureYPos = 16,
+        .signatureBaseX = 27,
+        .wordsYPos = 4,
+        .wordsXPos = 3,
+        .lines = sLineLayouts_Wide,
+    },
+    [ITEM_TO_MAIL(ITEM_RETRO_MAIL)] = {
+        .numLines = ARRAY_COUNT(sLineLayouts_Wide),
+        .signatureYPos = 15,
+        .signatureBaseX = 27,
+        .wordsYPos = 4,
+        .wordsXPos = 3,
+        .lines = sLineLayouts_Wide,
+    },
 };
 
 static const struct MailLineLayout sLineLayouts_Tall[] =
 {
-    {0, 2, 0},
-    {0, 2, 0},
-    {0, 2, 0},
-    {0, 2, 0},
-    {0, 1, 0},
+    { .extraYTiles = 0, .numEasyChatWords = 2, .xOffset = 0 },
+    { .extraYTiles = 0, .numEasyChatWords = 2, .xOffset = 0 },
+    { .extraYTiles = 0, .numEasyChatWords = 2, .xOffset = 0 },
+    { .extraYTiles = 0, .numEasyChatWords = 2, .xOffset = 0 },
+    { .extraYTiles = 0, .numEasyChatWords = 1, .xOffset = 0 },
 };
 
 static const struct MailLayout sMailLayouts_Tall[] =
 {
-    [ITEM_TO_MAIL(ITEM_ORANGE_MAIL)] = {ARRAY_COUNT(sLineLayouts_Tall), 15, 15, 4, 3, sLineLayouts_Tall},
-    [ITEM_TO_MAIL(ITEM_HARBOR_MAIL)] = {ARRAY_COUNT(sLineLayouts_Tall), 15, 15, 4, 3, sLineLayouts_Tall},
-    [ITEM_TO_MAIL(ITEM_GLITTER_MAIL)] = {ARRAY_COUNT(sLineLayouts_Tall), 15, 16, 4, 3, sLineLayouts_Tall},
-    [ITEM_TO_MAIL(ITEM_MECH_MAIL)] = {ARRAY_COUNT(sLineLayouts_Tall), 15, 15, 4, 3, sLineLayouts_Tall},
-    [ITEM_TO_MAIL(ITEM_WOOD_MAIL)] = {ARRAY_COUNT(sLineLayouts_Tall), 15, 15, 4, 3, sLineLayouts_Tall},
-    [ITEM_TO_MAIL(ITEM_WAVE_MAIL)] = {ARRAY_COUNT(sLineLayouts_Tall), 15, 16, 4, 3, sLineLayouts_Tall},
-    [ITEM_TO_MAIL(ITEM_BEAD_MAIL)] = {ARRAY_COUNT(sLineLayouts_Tall), 15, 16, 4, 3, sLineLayouts_Tall},
-    [ITEM_TO_MAIL(ITEM_SHADOW_MAIL)] = {ARRAY_COUNT(sLineLayouts_Tall), 15, 15, 4, 3, sLineLayouts_Tall},
-    [ITEM_TO_MAIL(ITEM_TROPIC_MAIL)] = {ARRAY_COUNT(sLineLayouts_Tall), 15, 15, 4, 3, sLineLayouts_Tall},
-    [ITEM_TO_MAIL(ITEM_DREAM_MAIL)] = {ARRAY_COUNT(sLineLayouts_Tall), 15, 15, 4, 3, sLineLayouts_Tall},
-    [ITEM_TO_MAIL(ITEM_FAB_MAIL)] = {ARRAY_COUNT(sLineLayouts_Tall), 16, 15, 4, 3, sLineLayouts_Tall},
-    [ITEM_TO_MAIL(ITEM_RETRO_MAIL)] = {ARRAY_COUNT(sLineLayouts_Tall), 15, 15, 4, 3, sLineLayouts_Tall},
+    [ITEM_TO_MAIL(ITEM_ORANGE_MAIL)] = {
+        .numLines = ARRAY_COUNT(sLineLayouts_Tall),
+        .signatureYPos = 15,
+        .signatureBaseX = 15,
+        .wordsYPos = 4,
+        .wordsXPos = 3,
+        .lines = sLineLayouts_Tall,
+    },
+    [ITEM_TO_MAIL(ITEM_HARBOR_MAIL)] = {
+        .numLines = ARRAY_COUNT(sLineLayouts_Tall),
+        .signatureYPos = 15,
+        .signatureBaseX = 15,
+        .wordsYPos = 4,
+        .wordsXPos = 3,
+        .lines = sLineLayouts_Tall,
+    },
+    [ITEM_TO_MAIL(ITEM_GLITTER_MAIL)] = {
+        .numLines = ARRAY_COUNT(sLineLayouts_Tall),
+        .signatureYPos = 15,
+        .signatureBaseX = 16,
+        .wordsYPos = 4,
+        .wordsXPos = 3,
+        .lines = sLineLayouts_Tall,
+    },
+    [ITEM_TO_MAIL(ITEM_MECH_MAIL)] = {
+        .numLines = ARRAY_COUNT(sLineLayouts_Tall),
+        .signatureYPos = 15,
+        .signatureBaseX = 15,
+        .wordsYPos = 4,
+        .wordsXPos = 3,
+        .lines = sLineLayouts_Tall,
+    },
+    [ITEM_TO_MAIL(ITEM_WOOD_MAIL)] = {
+        .numLines = ARRAY_COUNT(sLineLayouts_Tall),
+        .signatureYPos = 15,
+        .signatureBaseX = 15,
+        .wordsYPos = 4,
+        .wordsXPos = 3,
+        .lines = sLineLayouts_Tall,
+    },
+    [ITEM_TO_MAIL(ITEM_WAVE_MAIL)] = {
+        .numLines = ARRAY_COUNT(sLineLayouts_Tall),
+        .signatureYPos = 15,
+        .signatureBaseX = 16,
+        .wordsYPos = 4,
+        .wordsXPos = 3,
+        .lines = sLineLayouts_Tall,
+    },
+    [ITEM_TO_MAIL(ITEM_BEAD_MAIL)] = {
+        .numLines = ARRAY_COUNT(sLineLayouts_Tall),
+        .signatureYPos = 15,
+        .signatureBaseX = 16,
+        .wordsYPos = 4,
+        .wordsXPos = 3,
+        .lines = sLineLayouts_Tall,
+    },
+    [ITEM_TO_MAIL(ITEM_SHADOW_MAIL)] = {
+        .numLines = ARRAY_COUNT(sLineLayouts_Tall),
+        .signatureYPos = 15,
+        .signatureBaseX = 15,
+        .wordsYPos = 4,
+        .wordsXPos = 3,
+        .lines = sLineLayouts_Tall,
+    },
+    [ITEM_TO_MAIL(ITEM_TROPIC_MAIL)] = {
+        .numLines = ARRAY_COUNT(sLineLayouts_Tall),
+        .signatureYPos = 15,
+        .signatureBaseX = 15,
+        .wordsYPos = 4,
+        .wordsXPos = 3,
+        .lines = sLineLayouts_Tall,
+    },
+    [ITEM_TO_MAIL(ITEM_DREAM_MAIL)] = {
+        .numLines = ARRAY_COUNT(sLineLayouts_Tall),
+        .signatureYPos = 15,
+        .signatureBaseX = 15,
+        .wordsYPos = 4,
+        .wordsXPos = 3,
+        .lines = sLineLayouts_Tall,
+    },
+    [ITEM_TO_MAIL(ITEM_FAB_MAIL)] = {
+        .numLines = ARRAY_COUNT(sLineLayouts_Tall),
+        .signatureYPos = 16,
+        .signatureBaseX = 15,
+        .wordsYPos = 4,
+        .wordsXPos = 3,
+        .lines = sLineLayouts_Tall,
+    },
+    [ITEM_TO_MAIL(ITEM_RETRO_MAIL)] = {
+        .numLines = ARRAY_COUNT(sLineLayouts_Tall),
+        .signatureYPos = 15,
+        .signatureBaseX = 15,
+        .wordsYPos = 4,
+        .wordsXPos = 3,
+        .lines = sLineLayouts_Tall,
+    },
 };
 
 #if DEBUG
@@ -241,8 +409,8 @@ const u8 gDebugMailText_OverseasLayout[] = DTR("かいがい　", "OVERSEAS");
 
 const u8 *const gDebugMailLayoutNames[] =
 {
-    gDebugMailText_JapaneseLayout,
-    gDebugMailText_OverseasLayout,
+    [FALSE] = gDebugMailText_JapaneseLayout,
+    [TRUE] = gDebugMailText_OverseasLayout,
 };
 
 const u8 gDebugMailText_ChooseImageType[] = DTR("イメージ　タイプを　えらんでね", "Choose an image type");
@@ -262,18 +430,18 @@ const u8 gDebugMailText_Retro[] = DTR("レトロ　　", "RETRO  ");
 
 const u8 *const gDebugMailImageTypeNames[] =
 {
-    gDebugMailText_Orange,
-    gDebugMailText_Harbor,
-    gDebugMailText_Glitter,
-    gDebugMailText_Mech,
-    gDebugMailText_Wood,
-    gDebugMailText_Wave,
-    gDebugMailText_Bead,
-    gDebugMailText_Shadow,
-    gDebugMailText_Tropic,
-    gDebugMailText_Dream,
-    gDebugMailText_Fab,
-    gDebugMailText_Retro,
+    [ITEM_TO_MAIL(ITEM_ORANGE_MAIL)] = gDebugMailText_Orange,
+    [ITEM_TO_MAIL(ITEM_HARBOR_MAIL)] = gDebugMailText_Harbor,
+    [ITEM_TO_MAIL(ITEM_GLITTER_MAIL)] = gDebugMailText_Glitter,
+    [ITEM_TO_MAIL(ITEM_MECH_MAIL)] = gDebugMailText_Mech,
+    [ITEM_TO_MAIL(ITEM_WOOD_MAIL)] = gDebugMailText_Wood,
+    [ITEM_TO_MAIL(ITEM_WAVE_MAIL)] = gDebugMailText_Wave,
+    [ITEM_TO_MAIL(ITEM_BEAD_MAIL)] = gDebugMailText_Bead,
+    [ITEM_TO_MAIL(ITEM_SHADOW_MAIL)] = gDebugMailText_Shadow,
+    [ITEM_TO_MAIL(ITEM_TROPIC_MAIL)] = gDebugMailText_Tropic,
+    [ITEM_TO_MAIL(ITEM_DREAM_MAIL)] = gDebugMailText_Dream,
+    [ITEM_TO_MAIL(ITEM_FAB_MAIL)] = gDebugMailText_Fab,
+    [ITEM_TO_MAIL(ITEM_RETRO_MAIL)] = gDebugMailText_Retro,
 };
 
 const u8 gDebugMailText_ViewMail[] = DTR("メールをみる", "View MAIL");
@@ -730,6 +898,8 @@ void Task_DebugMailChooseLayout(u8 taskId)
     }
 }
 
+#define tSpecies data[0]
+
 void Task_DebugMailEditSpecies(u8 taskId)
 {
     u8 speciesFormat[] = _("{STR_VAR_1}　{STR_VAR_2}");
@@ -739,8 +909,8 @@ void Task_DebugMailEditSpecies(u8 taskId)
     if (JOY_NEW(A_BUTTON))
     {
         ConvertIntToDecimalStringN(gStringVar1, gSpecialVar_0x8005, STR_CONV_MODE_LEADING_ZEROS, 1);
-        StringCopy(gStringVar2, gSpeciesNames[gTasks[taskId].data[0]]);
-        gSaveBlock1.mail[gSpecialVar_0x8005].species = gTasks[taskId].data[0];
+        StringCopy(gStringVar2, gSpeciesNames[gTasks[taskId].tSpecies]);
+        gSaveBlock1.mail[gSpecialVar_0x8005].species = gTasks[taskId].tSpecies;
         StringExpandPlaceholders(gStringVar4, assignedMailFormat);
         Menu_DisplayDialogueFrame();
         Menu_PrintText(gStringVar4, 4, 15);
@@ -759,24 +929,26 @@ void Task_DebugMailEditSpecies(u8 taskId)
     }
     else if (JOY_NEW(DPAD_LEFT | DPAD_DOWN))
     {
-        gTasks[taskId].data[0] = (gTasks[taskId].data[0] + (NUM_SPECIES - 1)) % NUM_SPECIES;
+        gTasks[taskId].tSpecies = (gTasks[taskId].tSpecies + (NUM_SPECIES - 1)) % NUM_SPECIES;
         redrawSpecies = TRUE;
     }
     else if (JOY_NEW(DPAD_UP | DPAD_RIGHT))
     {
-        gTasks[taskId].data[0] = (gTasks[taskId].data[0] + 1) % NUM_SPECIES;
+        gTasks[taskId].tSpecies = (gTasks[taskId].tSpecies + 1) % NUM_SPECIES;
         redrawSpecies = TRUE;
     }
 
     if (redrawSpecies)
     {
-        ConvertIntToDecimalStringN(gStringVar1, gTasks[taskId].data[0], STR_CONV_MODE_LEADING_ZEROS, 3);
-        StringCopy(gStringVar2, gSpeciesNames[gTasks[taskId].data[0]]);
+        ConvertIntToDecimalStringN(gStringVar1, gTasks[taskId].tSpecies, STR_CONV_MODE_LEADING_ZEROS, 3);
+        StringCopy(gStringVar2, gSpeciesNames[gTasks[taskId].tSpecies]);
         StringExpandPlaceholders(gStringVar4, speciesFormat);
         Menu_DrawStdWindowFrame(0, 0, 12, 3);
         Menu_PrintText(gStringVar4, 1, 1);
     }
 }
+
+#undef tSpecies
 
 void Task_DebugMailPromptForSpecies(u8 taskId)
 {
@@ -863,6 +1035,8 @@ u8 DebugMailOpenEasyChatAfterFade(void)
     return 0;
 }
 
+#define DEBUG_MAIL_REGISTERED_ITEM 0xFFFF
+
 u8 DebugMailChooseRegistrationSlot(void)
 {
     u8 cannotRegisterMessage[] = DTR("せいきの　データが　とうろくずみ　です\n"
@@ -888,7 +1062,7 @@ u8 DebugMailChooseRegistrationSlot(void)
         }
         else
         {
-            gSaveBlock1.mail[gSpecialVar_0x8005].itemId = 0xFFFF;
+            gSaveBlock1.mail[gSpecialVar_0x8005].itemId = DEBUG_MAIL_REGISTERED_ITEM;
             StringCopy(gSaveBlock1.mail[gSpecialVar_0x8005].playerName, gSaveBlock2.playerName);
             *(u32 *)gSaveBlock1.mail[gSpecialVar_0x8005].trainerId = *(u32 *)gSaveBlock2.playerTrainerId;
             gMenuCallback = DebugMailOpenEasyChatAfterFade;
@@ -953,7 +1127,7 @@ u8 DebugMailChooseDeletionSlot(void)
         return 0;
     default:
         gSpecialVar_0x8005 = input;
-        if (gSaveBlock1.mail[gSpecialVar_0x8005].itemId != 0xFFFF
+        if (gSaveBlock1.mail[gSpecialVar_0x8005].itemId != DEBUG_MAIL_REGISTERED_ITEM
          && gSaveBlock1.mail[gSpecialVar_0x8005].itemId != ITEM_NONE)
         {
             Menu_EraseScreen();
@@ -983,6 +1157,13 @@ u8 DebugMailChooseDeletionSlot(void)
     }
 }
 
+enum {
+    DEBUG_MAIL_ACTION_VIEW,
+    DEBUG_MAIL_ACTION_REGISTER,
+    DEBUG_MAIL_ACTION_GIVE,
+    DEBUG_MAIL_ACTION_DELETE,
+};
+
 void DebugMailDrawSlotList(u8 action)
 {
     u8 mailStatusFormat[] = DTR("メール{STR_VAR_1}　{STR_VAR_2}　{STR_VAR_3}", "MAIL{STR_VAR_1} {STR_VAR_2} {STR_VAR_3}");
@@ -993,7 +1174,7 @@ void DebugMailDrawSlotList(u8 action)
     for (i = 0; i < (s32)ARRAY_COUNT(menuActions); i++)
     {
         ConvertIntToDecimalStringN(gStringVar1, i, STR_CONV_MODE_RIGHT_ALIGN, 1);
-        if (gSaveBlock1.mail[i].itemId == 0xFFFF)
+        if (gSaveBlock1.mail[i].itemId == DEBUG_MAIL_REGISTERED_ITEM)
         {
             ConvertIntToDecimalStringN(gStringVar2, 1, STR_CONV_MODE_RIGHT_ALIGN, 1);
         }
@@ -1016,16 +1197,16 @@ void DebugMailDrawSlotList(u8 action)
     InitMenu(0, 1, 1, ARRAY_COUNT(menuActions), 0, 15);
     switch (action)
     {
-    case 0:
+    case DEBUG_MAIL_ACTION_VIEW:
         gMenuCallback = DebugMailChoosePreviewSlot;
         break;
-    case 1:
+    case DEBUG_MAIL_ACTION_REGISTER:
         gMenuCallback = DebugMailChooseRegistrationSlot;
         break;
-    case 2:
+    case DEBUG_MAIL_ACTION_GIVE:
         gMenuCallback = DebugMailChooseSpeciesEditSlot;
         break;
-    case 3:
+    case DEBUG_MAIL_ACTION_DELETE:
         gMenuCallback = DebugMailChooseDeletionSlot;
         break;
     }
@@ -1046,16 +1227,16 @@ u8 DebugMailHandleActionInput(void)
 
     switch (input)
     {
-    case 0:
+    case DEBUG_MAIL_ACTION_VIEW:
         DebugMailDrawSlotList(input);
         return 0;
-    case 1:
+    case DEBUG_MAIL_ACTION_REGISTER:
         DebugMailDrawSlotList(input);
         return 0;
-    case 2:
+    case DEBUG_MAIL_ACTION_GIVE:
         DebugMailDrawSlotList(input);
         return 0;
-    case 3:
+    case DEBUG_MAIL_ACTION_DELETE:
         DebugMailDrawSlotList(input);
         return 0;
     }
@@ -1065,10 +1246,10 @@ u8 DebugMailHandleActionInput(void)
 
 const struct MenuAction gDebugMailMenuActions[] =
 {
-    {gDebugMailText_ViewMail, NULL},
-    {gDebugMailText_RegisterMail, NULL},
-    {gDebugMailText_GiveMail, NULL},
-    {gDebugMailText_DeleteMail, NULL},
+    [DEBUG_MAIL_ACTION_VIEW] = {gDebugMailText_ViewMail, NULL},
+    [DEBUG_MAIL_ACTION_REGISTER] = {gDebugMailText_RegisterMail, NULL},
+    [DEBUG_MAIL_ACTION_GIVE] = {gDebugMailText_GiveMail, NULL},
+    [DEBUG_MAIL_ACTION_DELETE] = {gDebugMailText_DeleteMail, NULL},
 };
 
 void DebugMailDrawActionMenu(void)
