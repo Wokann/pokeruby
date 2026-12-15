@@ -550,7 +550,7 @@ void ReturnFromLinkRoom(void)
 
 #if DEBUG
 
-void Debug_CycleWarpDestinationAndWarp()
+void Debug_CycleWarpDestinationAndWarp(void)
 {
     Debug_SetNextWarpDestination();
     DoWarp();
