@@ -139,7 +139,8 @@ static const u16 sHoennTrainerCardBadges_Pal[];
 static const u16 sTrainerCardStar_Pal[];
 static const u16 *const sHoennTrainerCardPals[];
 extern const u16 gTrainerCardBackStatValues_Pal[];
-extern const u16 gTrainerCardBadgesMap[][4];
+
+#define BADGE_TILE_START 164
 
 static const u8 sHoennTrainerCardBadges_Gfx[] = INCGFX_U8("graphics/trainer_card/badges.png", ".4bpp");
 
@@ -961,8 +962,8 @@ static void TrainerCard_CopyGraphics(void)
     TrainerCard_LoadPalettes();
     LoadPalette(gTrainerCardBackStatValues_Pal, BG_PLTT_ID(14), PLTT_SIZE_4BPP);
     // Preserve the Native 164-tile copy, including 4 tiles past the 160-tile gfx.
-    DmaCopyLarge16(3, gHoennTrainerCard_Gfx, (void *)VRAM, (164 * TILE_SIZE_4BPP), 0x1000);
-    DmaCopy16Defvars(3, sHoennTrainerCardBadges_Gfx, (void *)(VRAM + (164 * TILE_SIZE_4BPP)), sizeof(sHoennTrainerCardBadges_Gfx));
+    DmaCopyLarge16(3, gHoennTrainerCard_Gfx, (void *)VRAM, (BADGE_TILE_START * TILE_SIZE_4BPP), 0x1000);
+    DmaCopy16Defvars(3, sHoennTrainerCardBadges_Gfx, (void *)(VRAM + (BADGE_TILE_START * TILE_SIZE_4BPP)), sizeof(sHoennTrainerCardBadges_Gfx));
 }
 
 static void TrainerCard_LoadPalettes(void)
@@ -1002,8 +1003,22 @@ static const u16 *const sHoennTrainerCardPals[] =
 static const u16 sHoennTrainerCardFemaleBg_Pal[] = INCGFX_U16("graphics/trainer_card/female_bg.pal", ".gbapal");
 static const u16 sHoennTrainerCardBadges_Pal[] = INCGFX_U16("graphics/trainer_card/badges.png", ".gbapal");
 static const u16 sTrainerCardStar_Pal[] = INCGFX_U16("graphics/trainer_card/star.pal", ".gbapal");
-const u16 gTrainerCardBackStatValues_Pal[] = INCBIN_U16("graphics/trainer_card/back_stat_values.gbapal");
-const u16 gTrainerCardBadgesMap[][4] = INCBIN_U16("graphics/trainer_card/badges_map.bin");
+const u16 gTrainerCardBackStatValues_Pal[] = INCGFX_U16("graphics/trainer_card/back_stat_values.pal", ".gbapal");
+
+#define BADGE_TILES(offset) { BADGE_TILE_START + (offset), BADGE_TILE_START + (offset) + 1, \
+                              BADGE_TILE_START + (offset) + 16, BADGE_TILE_START + (offset) + 17 }
+const u16 gTrainerCardBadgesMap[NUM_BADGES][4] =
+{
+    BADGE_TILES(0),
+    BADGE_TILES(2),
+    BADGE_TILES(4),
+    BADGE_TILES(6),
+    BADGE_TILES(8),
+    BADGE_TILES(10),
+    BADGE_TILES(12),
+    BADGE_TILES(14),
+};
+#undef BADGE_TILES
 
 static void TrainerCard_LoadBackTilemap(void)
 {
