@@ -24,6 +24,15 @@ enum
     MENUITEM_CANCEL,
 };
 
+// Ruby draws choices in screen coordinates, starting at pixel 40.
+#define YPOS_TEXTSPEED     (MENUITEM_TEXTSPEED * 16 + 40)
+#define YPOS_BATTLESCENE   (MENUITEM_BATTLESCENE * 16 + 40)
+#define YPOS_BATTLESTYLE   (MENUITEM_BATTLESTYLE * 16 + 40)
+#define YPOS_SOUND         (MENUITEM_SOUND * 16 + 40)
+#define YPOS_BUTTONMODE    (MENUITEM_BUTTONMODE * 16 + 40)
+#define YPOS_FRAMETYPE     (MENUITEM_FRAMETYPE * 16 + 40)
+#define YPOS_CANCEL        (MENUITEM_CANCEL * 16 + 40)
+
 // Task data
 #define tMenuSelection data[0]
 #define tTextSpeed data[1]
@@ -162,13 +171,13 @@ void CB2_InitOptionMenu(void)
 
         Menu_PrintText(gText_Option,  4,  1);
 
-        Menu_PrintText(gText_TextSpeed,   4,  5);
-        Menu_PrintText(gText_BattleScene, 4,  7);
-        Menu_PrintText(gText_BattleStyle, 4,  9);
-        Menu_PrintText(gText_Sound,       4, 11);
-        Menu_PrintText(gText_ButtonMode,  4, 13);
-        Menu_PrintText(gText_Frame,       4, 15);
-        Menu_PrintText(gText_OptionMenuCancel,      4, 17);
+        Menu_PrintText(gText_TextSpeed, 4, YPOS_TEXTSPEED / TILE_HEIGHT);
+        Menu_PrintText(gText_BattleScene, 4, YPOS_BATTLESCENE / TILE_HEIGHT);
+        Menu_PrintText(gText_BattleStyle, 4, YPOS_BATTLESTYLE / TILE_HEIGHT);
+        Menu_PrintText(gText_Sound, 4, YPOS_SOUND / TILE_HEIGHT);
+        Menu_PrintText(gText_ButtonMode, 4, YPOS_BUTTONMODE / TILE_HEIGHT);
+        Menu_PrintText(gText_Frame, 4, YPOS_FRAMETYPE / TILE_HEIGHT);
+        Menu_PrintText(gText_OptionMenuCancel, 4, YPOS_CANCEL / TILE_HEIGHT);
 
         TextSpeed_DrawChoices(gTasks[taskId].tTextSpeed);
         BattleScene_DrawChoices(gTasks[taskId].tBattleSceneOff);
@@ -340,9 +349,9 @@ static void TextSpeed_DrawChoices(u8 selection)
     styles[OPTIONS_TEXT_SPEED_FAST] = 0xF;
     styles[selection] = 0x8;
 
-    DrawOptionMenuChoice(gText_TextSpeedSlow, TEXTSPEED_SLOW_LEFT, 40, styles[OPTIONS_TEXT_SPEED_SLOW]);
-    DrawOptionMenuChoice(gText_TextSpeedMid,  TEXTSPEED_MID_LEFT,  40, styles[OPTIONS_TEXT_SPEED_MID]);
-    DrawOptionMenuChoice(gText_TextSpeedFast, TEXTSPEED_FAST_LEFT, 40, styles[OPTIONS_TEXT_SPEED_FAST]);
+    DrawOptionMenuChoice(gText_TextSpeedSlow, TEXTSPEED_SLOW_LEFT, YPOS_TEXTSPEED, styles[OPTIONS_TEXT_SPEED_SLOW]);
+    DrawOptionMenuChoice(gText_TextSpeedMid,  TEXTSPEED_MID_LEFT, YPOS_TEXTSPEED, styles[OPTIONS_TEXT_SPEED_MID]);
+    DrawOptionMenuChoice(gText_TextSpeedFast, TEXTSPEED_FAST_LEFT, YPOS_TEXTSPEED, styles[OPTIONS_TEXT_SPEED_FAST]);
 }
 
 static u8 BattleScene_ProcessInput(u8 selection)
@@ -360,8 +369,8 @@ static void BattleScene_DrawChoices(u8 selection)
     styles[1] = 0xF;
     styles[selection] = 0x8;
 
-    DrawOptionMenuChoice(gText_BattleSceneOn,  120, 56, styles[0]);
-    DrawOptionMenuChoice(gText_BattleSceneOff, 190, 56, styles[1]);
+    DrawOptionMenuChoice(gText_BattleSceneOn,  120, YPOS_BATTLESCENE, styles[0]);
+    DrawOptionMenuChoice(gText_BattleSceneOff, 190, YPOS_BATTLESCENE, styles[1]);
 }
 
 static u8 BattleStyle_ProcessInput(u8 selection)
@@ -387,8 +396,8 @@ static void BattleStyle_DrawChoices(u8 selection)
     styles[OPTIONS_BATTLE_STYLE_SET] = 0xF;
     styles[selection] = 0x8;
 
-    DrawOptionMenuChoice(gText_BattleStyleShift, BATTLESTYLE_SHIFT, 72, styles[OPTIONS_BATTLE_STYLE_SHIFT]);
-    DrawOptionMenuChoice(gText_BattleStyleSet,   BATTLESTYLE_SET,   72, styles[OPTIONS_BATTLE_STYLE_SET]);
+    DrawOptionMenuChoice(gText_BattleStyleShift, BATTLESTYLE_SHIFT, YPOS_BATTLESTYLE, styles[OPTIONS_BATTLE_STYLE_SHIFT]);
+    DrawOptionMenuChoice(gText_BattleStyleSet,   BATTLESTYLE_SET, YPOS_BATTLESTYLE, styles[OPTIONS_BATTLE_STYLE_SET]);
 }
 
 static u8 Sound_ProcessInput(u8 selection)
@@ -409,8 +418,8 @@ static void Sound_DrawChoices(u8 selection)
     styles[OPTIONS_SOUND_STEREO] = 0xF;
     styles[selection] = 0x8;
 
-    DrawOptionMenuChoice(gText_SoundMono,   120, 88, styles[OPTIONS_SOUND_MONO]);
-    DrawOptionMenuChoice(gText_SoundStereo, 172, 88, styles[OPTIONS_SOUND_STEREO]);
+    DrawOptionMenuChoice(gText_SoundMono,   120, YPOS_SOUND, styles[OPTIONS_SOUND_MONO]);
+    DrawOptionMenuChoice(gText_SoundStereo, 172, YPOS_SOUND, styles[OPTIONS_SOUND_STEREO]);
 }
 
 static u8 FrameType_ProcessInput(u8 selection)
@@ -461,8 +470,8 @@ static void FrameType_DrawChoices(u8 selection)
     }
 
     text[i] = EOS;
-    Menu_PrintText(gText_FrameType, 15, 15);
-    Menu_PrintText(text, 18, 15);
+    Menu_PrintText(gText_FrameType, 15, YPOS_FRAMETYPE / TILE_HEIGHT);
+    Menu_PrintText(text, 18, YPOS_FRAMETYPE / TILE_HEIGHT);
 #elif GERMAN
     u8 text[16];
     u8 n = selection + 1;
@@ -482,7 +491,7 @@ static void FrameType_DrawChoices(u8 selection)
         *writePtr++ = CHAR_SPACE;
     }
     *writePtr = EOS;
-    Menu_PrintText(text, 15, 15);
+    Menu_PrintText(text, 15, YPOS_FRAMETYPE / TILE_HEIGHT);
 #endif
 }
 
@@ -514,7 +523,7 @@ static void ButtonMode_DrawChoices(u8 selection)
     styles[OPTIONS_BUTTON_MODE_L_EQUALS_A] = 0xF;
     styles[selection] = 0x8;
 
-    DrawOptionMenuChoice(gText_ButtonTypeNormal, 120, 104, styles[OPTIONS_BUTTON_MODE_NORMAL]);
-    DrawOptionMenuChoice(gText_ButtonTypeLR,     166, 104, styles[OPTIONS_BUTTON_MODE_LR]);
-    DrawOptionMenuChoice(gText_ButtonTypeLEqualsA,     188, 104, styles[OPTIONS_BUTTON_MODE_L_EQUALS_A]);
+    DrawOptionMenuChoice(gText_ButtonTypeNormal, 120, YPOS_BUTTONMODE, styles[OPTIONS_BUTTON_MODE_NORMAL]);
+    DrawOptionMenuChoice(gText_ButtonTypeLR,     166, YPOS_BUTTONMODE, styles[OPTIONS_BUTTON_MODE_LR]);
+    DrawOptionMenuChoice(gText_ButtonTypeLEqualsA,     188, YPOS_BUTTONMODE, styles[OPTIONS_BUTTON_MODE_L_EQUALS_A]);
 }
