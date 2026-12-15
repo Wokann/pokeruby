@@ -937,6 +937,7 @@ static const u16 sMusicNotePaletteTagsTable[] =
     0,
 };
 
+// Heal Bell sends the notes outward from the bell above the attacker.
 const struct SpriteTemplate gHealBellMusicNoteSpriteTemplate =
 {
     .tileTag = ANIM_TAG_MUSIC_NOTES_2,
