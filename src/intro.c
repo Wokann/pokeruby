@@ -1043,6 +1043,8 @@ static void Task_Scene1_FadeIn(u8 taskId)
 #define tBg2PosLo data[2]
 #define tBg1PosHi data[3]
 #define tBg1PosLo data[4]
+#define tBg0PosHi data[5]
+#define tBg0PosLo data[6]
 
 static void Task_Scene1_WaterDrops(u8 taskId)
 {
@@ -1068,8 +1070,8 @@ static void Task_Scene1_WaterDrops(u8 taskId)
         gTasks[taskId].tBg2PosLo = 0;
         gTasks[taskId].tBg1PosHi = 0x18;
         gTasks[taskId].tBg1PosLo = 0;
-        gTasks[taskId].data[5] = 0x28;
-        gTasks[taskId].data[6] = 0;
+        gTasks[taskId].tBg0PosHi = 0x28;
+        gTasks[taskId].tBg0PosLo = 0;
         gTasks[taskId].func = Task_Scene1_PanUp;
     }
 }
@@ -1091,10 +1093,10 @@ static void Task_Scene1_PanUp(u8 taskId)
         gTasks[taskId].tBg1PosHi = offset >> 16;
         gTasks[taskId].tBg1PosLo = offset;
         REG_BG1VOFS = gTasks[taskId].tBg1PosHi;
-        offset = (gTasks[taskId].data[5] << 16) + (u16)gTasks[taskId].data[6] - 0x18000;
-        gTasks[taskId].data[5] = offset >> 16;
-        gTasks[taskId].data[6] = offset;
-        REG_BG0VOFS = gTasks[taskId].data[5];
+        offset = (gTasks[taskId].tBg0PosHi << 16) + (u16)gTasks[taskId].tBg0PosLo - 0x18000;
+        gTasks[taskId].tBg0PosHi = offset >> 16;
+        gTasks[taskId].tBg0PosLo = offset;
+        REG_BG0VOFS = gTasks[taskId].tBg0PosHi;
 
         //show Lati@s sprite
         if (gIntroFrameCounter == 880)
@@ -1119,6 +1121,8 @@ static void Task_Scene1_PanUp(u8 taskId)
 #undef tBg2PosLo
 #undef tBg1PosHi
 #undef tBg1PosLo
+#undef tBg0PosHi
+#undef tBg0PosLo
 
 static void Task_Scene1_End(u8 taskId)
 {
@@ -1144,6 +1148,8 @@ static void Task_Scene2_Load(u8 taskId)
 
 #define tBgAnimTaskId data[0]
 #define tPlayerSpriteId data[1]
+#define tLatiSpriteId data[2]
+#define tLatiTimer data[3]
 
 static void Task_Scene2_CreateSprites(u8 taskId)
 {
@@ -1173,7 +1179,7 @@ static void Task_Scene2_CreateSprites(u8 taskId)
     spriteId = CreateIntroLatiosSprite(-0x40, 0x3C);
 #endif
     gSprites[spriteId].callback = SpriteCB_Lati;
-    gTasks[taskId].data[2] = spriteId;
+    gTasks[taskId].tLatiSpriteId = spriteId;
     BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_WHITEALPHA);
     SetVBlankCallback(VBlankCB_Intro);
 #ifdef SAPPHIRE
@@ -1200,7 +1206,7 @@ static void Task_Scene2_BikeRide(u8 taskId)
     if (gIntroFrameCounter == TIMER_PLAYER_MOVE_FORWARD)
         gSprites[gTasks[taskId].tPlayerSpriteId].sState = 0;
     if (gIntroFrameCounter == 1394)
-        gSprites[gTasks[taskId].data[2]].sState = 1;
+        gSprites[gTasks[taskId].tLatiSpriteId].sState = 1;
     if (gIntroFrameCounter == TIMER_PLAYER_MOVE_BACKWARD)
         gSprites[gTasks[taskId].tPlayerSpriteId].sState = 2;
     if (gIntroFrameCounter == 1586)
@@ -1208,10 +1214,10 @@ static void Task_Scene2_BikeRide(u8 taskId)
     if (gIntroFrameCounter == TIMER_PLAYER_EXIT)
         gSprites[gTasks[taskId].tPlayerSpriteId].sState = 4;
 
-    offset = Sin(gTasks[taskId].data[3] >> 2 & 0x7F, 48);
+    offset = Sin(gTasks[taskId].tLatiTimer >> 2 & 0x7F, 48);
     gIntroCredits_MovingSceneryVOffset = offset;
-    if (gTasks[taskId].data[3] < 512)
-        gTasks[taskId].data[3]++;
+    if (gTasks[taskId].tLatiTimer < 512)
+        gTasks[taskId].tLatiTimer++;
 #ifdef SAPPHIRE
     CycleSceneryPalette(0);
 #else
@@ -1230,6 +1236,8 @@ static void Task_Scene2_End(u8 taskId)
 
 #undef tBgAnimTaskId
 #undef tPlayerSpriteId
+#undef tLatiSpriteId
+#undef tLatiTimer
 
 #define tAlpha data[0]
 #define tZoomDiv data[1]
