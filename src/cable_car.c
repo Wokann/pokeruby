@@ -41,7 +41,6 @@ struct CableCar
     u8 bgTaskId;
     u8 state;
     u8 weather;
-    u8 unk_0003;
     u16 weatherDelay;
     u16 timer;
     u8 bg0HorizontalOffset;
@@ -52,8 +51,7 @@ struct CableCar
     u8 unused1[6];
     u8 bg3HorizontalOffset;
     u8 bg3VerticalOffset;
-    u8 unk_0016;
-    u8 unk_0017;
+    u8 unused2[2];
     u8 groundTileIdx;
     u8 groundSegmentXStart;
     u8 groundSegmentYStart;
