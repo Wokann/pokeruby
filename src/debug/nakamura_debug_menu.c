@@ -389,17 +389,29 @@ static bool8 BaseLocation(void)
 // MOVE YOUR BASE
 // =======================================================
 
+enum
+{
+    BASE_NAME_HIRAGANA,
+    BASE_NAME_KATAKANA,
+    BASE_NAME_LETTERS_UPPER,
+    BASE_NAME_LETTERS_LOWER,
+    BASE_NAME_DIGITS,
+    BASE_NAME_GROUP_COUNT,
+};
+
+#define BASE_NAME_TRUNCATE 100
+
 EWRAM_DATA u8 sMoveYourBase_CursorPos = 0;
 EWRAM_DATA u8 sMoveYourBase_XCursorPos = 0;
-EWRAM_DATA u8 sSecretBaseNameCharGroup = 0;
+EWRAM_DATA u8 sSecretBaseNameCharGroup = BASE_NAME_HIRAGANA;
 
 static const u8 sText_NameCursor[] = _("ー");
 static const u8 sText_SecretBaseNameCharGroups[][2] = {
-    _("あ"),
-    _("ア"),
-    _("A"),
-    _("a"),
-    _("0")
+    [BASE_NAME_HIRAGANA] = _("あ"),
+    [BASE_NAME_KATAKANA] = _("ア"),
+    [BASE_NAME_LETTERS_UPPER] = _("A"),
+    [BASE_NAME_LETTERS_LOWER] = _("a"),
+    [BASE_NAME_DIGITS] = _("0")
 };
 
 static void MoveYourBase_PrintSBOwnerID(void)
@@ -452,12 +464,12 @@ static void MoveYourBase_EditOwnerID(s8 direction)
     u8 * otIdPtr = gSaveBlock1.secretBases[sSecretBaseIdx].trainerId;
     u32 otId = (otIdPtr[3] << 24) | (otIdPtr[2] << 16) | (otIdPtr[1] << 8) | (otIdPtr[0] << 0);
     s8 digit;
-    int r1 = direction;
+    int idDelta = direction;
 
     for (digit = 9; digit > sMoveYourBase_XCursorPos; digit--)
-        r1 *= 10;
+        idDelta *= 10;
 
-    otId += r1;
+    otId += idDelta;
     otIdPtr[3] = (otId & 0xFF000000) >> 24;
     otIdPtr[2] = (otId & 0x00FF0000) >> 16;
     otIdPtr[1] = (otId & 0x0000FF00) >> 8;
@@ -468,11 +480,11 @@ static void MoveYourBase_EditOwnerID(s8 direction)
 static void MoveYourBase_EditOwnerNameChar(s8 charDelta)
 {
     u8 * namePtr = gSaveBlock1.secretBases[sSecretBaseIdx].trainerName;
-    u8 r2 = 0;
-    u8 r3 = 0;
+    u8 lastChar = 0;
+    u8 firstChar = 0;
     u8 i;
 
-    if (charDelta == 100)
+    if (charDelta == BASE_NAME_TRUNCATE)
     {
         for (i = sMoveYourBase_XCursorPos; i < PLAYER_NAME_LENGTH; i++)
         {
@@ -483,40 +495,40 @@ static void MoveYourBase_EditOwnerNameChar(s8 charDelta)
     {
         switch (sSecretBaseNameCharGroup)
         {
-            case 0: // HIRA
-                r3 = 1;
-                r2 = 80;
+            case BASE_NAME_HIRAGANA:
+                firstChar = 1;
+                lastChar = 80;
                 break;
-            case 1: // KATA
-                r3 = 81;
-                r2 = 160;
+            case BASE_NAME_KATAKANA:
+                firstChar = 81;
+                lastChar = 160;
                 break;
-            case 2: // A-Z
-                r3 = CHAR_A;
-                r2 = CHAR_Z;
+            case BASE_NAME_LETTERS_UPPER:
+                firstChar = CHAR_A;
+                lastChar = CHAR_Z;
                 break;
-            case 3: // a-z
-                r3 = CHAR_a;
-                r2 = CHAR_z;
+            case BASE_NAME_LETTERS_LOWER:
+                firstChar = CHAR_a;
+                lastChar = CHAR_z;
                 break;
-            case 4: // 0-9
-                r3 = CHAR_0;
-                r2 = CHAR_9;
+            case BASE_NAME_DIGITS:
+                firstChar = CHAR_0;
+                lastChar = CHAR_9;
                 break;
         }
 
         namePtr[sMoveYourBase_XCursorPos] += charDelta;
-        if (namePtr[sMoveYourBase_XCursorPos] < r3)
-            namePtr[sMoveYourBase_XCursorPos] = r2;
-        if (namePtr[sMoveYourBase_XCursorPos] > r2)
-            namePtr[sMoveYourBase_XCursorPos] = r3;
+        if (namePtr[sMoveYourBase_XCursorPos] < firstChar)
+            namePtr[sMoveYourBase_XCursorPos] = lastChar;
+        if (namePtr[sMoveYourBase_XCursorPos] > lastChar)
+            namePtr[sMoveYourBase_XCursorPos] = firstChar;
     }
     MoveYourBase_PrintSBOwnerName();
 }
 
 static bool8 MoveYourBase_EditJoypadAction(void)
 {
-    u32 r4 = sMoveYourBase_CursorPos == 0 ? PLAYER_NAME_LENGTH : 10;
+    u32 fieldLength = sMoveYourBase_CursorPos == 0 ? PLAYER_NAME_LENGTH : 10;
 
     if (JOY_REPEAT(DPAD_UP))
     {
@@ -539,7 +551,7 @@ static bool8 MoveYourBase_EditJoypadAction(void)
     if (JOY_REPEAT(DPAD_LEFT))
     {
         if (sMoveYourBase_XCursorPos == 0)
-            sMoveYourBase_XCursorPos = r4 - 1;
+            sMoveYourBase_XCursorPos = fieldLength - 1;
         else
             sMoveYourBase_XCursorPos--;
         MoveYourBase_UpdateXCursorPosition();
@@ -548,7 +560,7 @@ static bool8 MoveYourBase_EditJoypadAction(void)
 
     if (JOY_REPEAT(DPAD_RIGHT))
     {
-        if (sMoveYourBase_XCursorPos == r4 - 1)
+        if (sMoveYourBase_XCursorPos == fieldLength - 1)
             sMoveYourBase_XCursorPos = 0;
         else
             sMoveYourBase_XCursorPos++;
@@ -559,7 +571,7 @@ static bool8 MoveYourBase_EditJoypadAction(void)
     if (JOY_NEW(SELECT_BUTTON))
     {
         if (sMoveYourBase_CursorPos == 0)
-            sSecretBaseNameCharGroup = (sSecretBaseNameCharGroup + 1) % 5;
+            sSecretBaseNameCharGroup = (sSecretBaseNameCharGroup + 1) % BASE_NAME_GROUP_COUNT;
         MoveYourBase_PrintCharacterSetName();
         return FALSE;
     }
@@ -575,7 +587,7 @@ static bool8 MoveYourBase_EditJoypadAction(void)
     if (JOY_NEW(B_BUTTON))
     {
         if (sMoveYourBase_CursorPos == 0)
-            MoveYourBase_EditOwnerNameChar(100);
+            MoveYourBase_EditOwnerNameChar(BASE_NAME_TRUNCATE);
         return FALSE;
     }
 
@@ -641,7 +653,7 @@ static bool8 MoveYourBase_JoypadAction(void)
 static bool8 SwitchToMoveYourBaseSubmenu(void)
 {
     sSecretBaseIdx = 0;
-    sSecretBaseNameCharGroup = 0;
+    sSecretBaseNameCharGroup = BASE_NAME_HIRAGANA;
     gMenuCallback = MoveYourBase_JoypadAction;
     Menu_EraseWindowRect(0, 0, 29, 19);
     Menu_DrawStdWindowFrame(0, 0, 12, 11);
