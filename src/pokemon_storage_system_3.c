@@ -3045,7 +3045,7 @@ const u8 gText_DebugPokeStorageSet[] = _("セットする");
 
 static const u8 *const sMenuTexts[] =
 {
-    [MENU_CANCEL] = PCText_Cancel2,
+    [MENU_CANCEL] = gPCText_Cancel,
     [MENU_STORE] = gPCText_Store,
     [MENU_WITHDRAW] = gPCText_Withdraw,
     [MENU_MOVE] = gPCText_Move,

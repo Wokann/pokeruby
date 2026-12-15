@@ -800,7 +800,7 @@ extern const u8 gText_Rooftop[];
 
 extern const u8 gText_ElevatorNowOn[];
 
-extern const u8 gPCText_Cancel[];
+extern const u8 gText_StorytellerCancel[];
 
 extern const u8 gText_ExitFromBox[];
 extern const u8 gText_WhatDoYouWantToDo[];
@@ -825,7 +825,7 @@ extern const u8 gText_PkmnCameBack[];
 extern const u8 gText_WasItWorriedAboutYou[];
 extern const u8 gText_FourEllipsesExclamation[];
 extern const u8 gText_PleaseRemoveTheMail[];
-extern const u8 PCText_Cancel2[];
+extern const u8 gPCText_Cancel[];
 extern const u8 gPCText_Store[];
 extern const u8 gPCText_Withdraw[];
 extern const u8 gPCText_Shift[];

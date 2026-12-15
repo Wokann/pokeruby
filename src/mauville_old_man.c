@@ -961,7 +961,7 @@ static void PrintStoryList(void)
             break;
         Menu_PrintText(GetStoryTitleByStat(gameStatID), 1, 2 + i * 2);
     }
-    Menu_PrintText(gPCText_Cancel, 1, 2 + i * 2);
+    Menu_PrintText(gText_StorytellerCancel, 1, 2 + i * 2);
 }
 
 static u8 sSelectedStory;
