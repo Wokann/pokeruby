@@ -1,11 +1,5 @@
 .set NUM_OPPONENTS, VAR_0x8009
 
-.ifdef GERMAN
-	.include "data/text/german/berry_blender.inc"
-.else
-	.include "data/text/berry_blender.inc"
-.endif
-
 BerryBlender_EventScript_BerryBlender1:: @ 81B7604
 	setvar VAR_0x8008, LOCALID_FALLARBOR_CONTEST_LOBBY_BLENDER_1_LEADER
 	setvar NUM_OPPONENTS, 1

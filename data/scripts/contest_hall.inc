@@ -1199,9 +1199,3 @@ ContestHall_Movement_Player1ApproachForPrize:: @ 81A5DF6
 ContestHall_Movement_Player2ApproachForPrize:: @ 81A5DFA
 	walk_up
 	step_end
-
-.ifdef GERMAN
-	.include "data/text/german/contest_hall.inc"
-.else
-	.include "data/text/contest_hall.inc"
-.endif

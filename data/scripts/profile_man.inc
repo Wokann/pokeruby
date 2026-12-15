@@ -99,9 +99,3 @@ ProfileMan_EventScript_TryUnlockMysteryEvent:: @ 81B1C77
 
 ProfileMan_EventScript_Ret:: @ 81B1C96
 	return
-
-.ifdef GERMAN
-	.include "data/text/german/profile_man.inc"
-.else
-	.include "data/text/profile_man.inc"
-.endif

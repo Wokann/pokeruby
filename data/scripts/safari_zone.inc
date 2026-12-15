@@ -67,9 +67,3 @@ SafariZone_EventScript_PokeblockPresent:
 	waitbuttonpress
 	releaseall
 	end
-
-.ifdef GERMAN
-	.include "data/text/german/safari_zone.inc"
-.else
-	.include "data/text/safari_zone.inc"
-.endif

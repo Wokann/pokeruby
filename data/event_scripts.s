@@ -1251,7 +1251,21 @@ Common_EventScript_NopReturn:: @ 81A14DC
 
 	.include "data/scripts/debug.inc"
 	.include "data/scripts/berry_tree.inc"
+.ifdef GERMAN
+	.include "data/text/german/berry_tree.inc"
+	.include "data/text/german/secret_power.inc"
+	.include "data/text/german/secret_base_trainers.inc"
+.else
+	.include "data/text/berry_tree.inc"
+	.include "data/text/secret_power.inc"
+	.include "data/text/secret_base_trainers.inc"
+.endif
 	.include "data/scripts/secret_base.inc"
+.ifdef GERMAN
+	.include "data/text/german/secret_base.inc"
+.else
+	.include "data/text/secret_base.inc"
+.endif
 	.include "data/scripts/cable_club.inc"
 .ifdef GERMAN
 	.include "data/text/german/cable_club.inc"
@@ -1259,6 +1273,11 @@ Common_EventScript_NopReturn:: @ 81A14DC
 	.include "data/text/cable_club.inc"
 .endif
 	.include "data/scripts/contest_hall.inc"
+.ifdef GERMAN
+	.include "data/text/german/contest_hall.inc"
+.else
+	.include "data/text/contest_hall.inc"
+.endif
 	.include "data/scripts/tv.inc"
 .ifdef GERMAN
 	.include "data/text/german/tv.inc"
@@ -1278,6 +1297,11 @@ Common_EventScript_NopReturn:: @ 81A14DC
 	.include "data/scripts/item_ball_scripts.inc"
 
 	.include "data/scripts/profile_man.inc"
+.ifdef GERMAN
+	.include "data/text/german/profile_man.inc"
+.else
+	.include "data/text/profile_man.inc"
+.endif
 
 	.include "data/scripts/day_care.inc"
 
@@ -1299,6 +1323,11 @@ Common_EventScript_NopReturn:: @ 81A14DC
 
 	.include "data/scripts/players_house.inc"
 
+.ifdef GERMAN
+	.include "data/text/german/berry_blender.inc"
+.else
+	.include "data/text/berry_blender.inc"
+.endif
 	.include "data/scripts/berry_blender.inc"
 
 .ifdef GERMAN
@@ -1310,9 +1339,15 @@ Common_EventScript_NopReturn:: @ 81A14DC
 	.include "data/scripts/repel.inc"
 
 	.include "data/scripts/safari_zone.inc"
+.ifdef GERMAN
+	.include "data/text/german/safari_zone.inc"
+.else
+	.include "data/text/safari_zone.inc"
+.endif
 
 	.include "data/scripts/roulette.inc"
 .ifdef GERMAN
+	.include "data/text/german/roulette.inc"
 	.include "data/text/german/pokemon_size_record.inc"
 	.include "data/text/german/pokedex_rating.inc"
 	.include "data/text/german/lottery_corner.inc"
@@ -1322,6 +1357,7 @@ Common_EventScript_NopReturn:: @ 81A14DC
 	.include "data/text/german/shoal_cave.inc"
 	.include "data/text/german/check_furniture.inc"
 .else
+	.include "data/text/roulette.inc"
 	.include "data/text/pokemon_size_record.inc"
 	.include "data/text/pokedex_rating.inc"
 	.include "data/text/lottery_corner.inc"

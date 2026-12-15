@@ -1,15 +1,3 @@
-.ifdef GERMAN
-	.include "data/text/german/secret_power.inc"
-.else
-	.include "data/text/secret_power.inc"
-.endif
-
-.ifdef GERMAN
-	.include "data/text/german/secret_base_trainers.inc"
-.else
-	.include "data/text/secret_base_trainers.inc"
-.endif
-
 SecretBase_EventScript_CheckEntrance:: @ 81A2C51
 	special GetSecretBaseTypeInFrontOfPlayer
 	special CheckPlayerHasSecretBase
@@ -596,9 +584,3 @@ SecretBase_EventScript_BattleTrainer:: @ 81A350A
 	end
 
 	.include "data/scripts/secret_power_tm.inc"
-
-.ifdef GERMAN
-	.include "data/text/german/secret_base.inc"
-.else
-	.include "data/text/secret_base.inc"
-.endif

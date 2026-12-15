@@ -164,9 +164,3 @@ BerryTree_EventScript_PlantBerry:: @ 81A16A9
 	waitmessage
 	waitbuttonpress
 	return
-
-.ifdef GERMAN
-	.include "data/text/german/berry_tree.inc"
-.else
-	.include "data/text/berry_tree.inc"
-.endif

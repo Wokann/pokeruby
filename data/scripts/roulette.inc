@@ -21,9 +21,3 @@ Roulette_EventScript_Table2:: @ 81C40AC
 Roulette_EventScript_Play:: @ 81C40DA
 	special PlayRoulette
 	end
-
-.ifdef GERMAN
-	.include "data/text/german/roulette.inc"
-.else
-	.include "data/text/roulette.inc"
-.endif
