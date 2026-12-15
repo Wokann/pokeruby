@@ -53,6 +53,55 @@ struct WatanabeDebugMenuItem {
     } data;
 };
 
+enum
+{
+    WATANABE_FIELD_NATIONAL_DEX_NUM,
+    WATANABE_FIELD_LEVEL,
+    WATANABE_FIELD_EXP,
+    WATANABE_FIELD_OT_ID,
+    WATANABE_FIELD_PERSONALITY,
+    WATANABE_FIELD_GENDER,
+    WATANABE_FIELD_NATURE,
+    WATANABE_FIELD_MOVE1,
+    WATANABE_FIELD_MOVE2,
+    WATANABE_FIELD_MOVE3,
+    WATANABE_FIELD_MOVE4,
+    WATANABE_FIELD_HELD_ITEM,
+    WATANABE_FIELD_ABILITY_NUM,
+    WATANABE_FIELD_HP_IV,
+    WATANABE_FIELD_HP_EV,
+    WATANABE_FIELD_ATK_IV,
+    WATANABE_FIELD_ATK_EV,
+    WATANABE_FIELD_DEF_IV,
+    WATANABE_FIELD_DEF_EV,
+    WATANABE_FIELD_SPEED_IV,
+    WATANABE_FIELD_SPEED_EV,
+    WATANABE_FIELD_SPATK_IV,
+    WATANABE_FIELD_SPATK_EV,
+    WATANABE_FIELD_SPDEF_IV,
+    WATANABE_FIELD_SPDEF_EV,
+    WATANABE_FIELD_COOL,
+    WATANABE_FIELD_BEAUTY,
+    WATANABE_FIELD_CUTE,
+    WATANABE_FIELD_SMART,
+    WATANABE_FIELD_TOUGH,
+    WATANABE_FIELD_SHEEN,
+    WATANABE_FIELD_FRIENDSHIP,
+    WATANABE_FIELD_POKERUS,
+    WATANABE_FIELD_IS_EGG,
+    WATANABE_FIELD_STATUS,
+    // Calculated stats
+    WATANABE_FIELD_MAX_HP,
+    WATANABE_FIELD_ATK,
+    WATANABE_FIELD_DEF,
+    WATANABE_FIELD_SPEED,
+    WATANABE_FIELD_SPATK,
+    WATANABE_FIELD_SPDEF,
+    // Display rows for three stats each
+    WATANABE_FIELD_SPEED_SPATK_SPDEF = 0xFD,
+    WATANABE_FIELD_HP_ATK_DEF = 0xFE,
+};
+
 struct WatanabePokemonCreatorState {
     struct Pokemon pokemon;
     u32 values[0x40];
@@ -1623,11 +1672,11 @@ void WatanabeDebug_InitPokemonCreatorState(void)
         gWatanabePokemonCreatorState->values[i] = 0;
     }
 
-    gWatanabePokemonCreatorState->values[0] = NATIONAL_DEX_TREECKO;
-    gWatanabePokemonCreatorState->values[3] = gSaveBlock2.playerTrainerId[0] | (gSaveBlock2.playerTrainerId[1] << 8) | (gSaveBlock2.playerTrainerId[2] << 16) | (gSaveBlock2.playerTrainerId[3] << 24);
-    gWatanabePokemonCreatorState->values[4] = (Random() << 16) | Random();
-    gWatanabePokemonCreatorState->values[1] = 1;
-    gWatanabePokemonCreatorState->values[2] = 1;
+    gWatanabePokemonCreatorState->values[WATANABE_FIELD_NATIONAL_DEX_NUM] = NATIONAL_DEX_TREECKO;
+    gWatanabePokemonCreatorState->values[WATANABE_FIELD_OT_ID] = gSaveBlock2.playerTrainerId[0] | (gSaveBlock2.playerTrainerId[1] << 8) | (gSaveBlock2.playerTrainerId[2] << 16) | (gSaveBlock2.playerTrainerId[3] << 24);
+    gWatanabePokemonCreatorState->values[WATANABE_FIELD_PERSONALITY] = (Random() << 16) | Random();
+    gWatanabePokemonCreatorState->values[WATANABE_FIELD_LEVEL] = 1;
+    gWatanabePokemonCreatorState->values[WATANABE_FIELD_EXP] = 1;
     WatanabeDebug_RecreatePokemon();
 }
 
@@ -1767,65 +1816,101 @@ const u8 gText_WatanabePokemonEditorOn[] = _("ON");
 const u8 gText_WatanabePokemonEditorOff[] = _("OFF");
 
 const struct WatanabeDebugMenuItem gWatanabePokemonEditorFieldItems[] = {
-    {gText_WatanabePokemonEditorSpecies, {.editorField = &gWatanabePokemonEditorFieldSpecies}},
-    {gText_WatanabePokemonEditorLevel, {.editorField = &gWatanabePokemonEditorFieldLevel}},
-    {gText_WatanabePokemonEditorExperience, {.editorField = &gWatanabePokemonEditorFieldExperience}},
-    {gText_WatanabePokemonEditorOtId, {.editorField = &gWatanabePokemonEditorFieldOtId}},
-    {gText_WatanabePokemonEditorPersonality, {.editorField = &gWatanabePokemonEditorFieldPersonality}},
-    {gText_WatanabePokemonEditorGender, {.editorField = &gWatanabePokemonEditorFieldGender}},
-    {gText_WatanabePokemonEditorNature, {.editorField = &gWatanabePokemonEditorFieldNature}},
-    {gText_WatanabePokemonEditorMove1, {.editorField = &gWatanabePokemonEditorFieldMove1}},
-    {gText_WatanabePokemonEditorMove2, {.editorField = &gWatanabePokemonEditorFieldMove2}},
-    {gText_WatanabePokemonEditorMove3, {.editorField = &gWatanabePokemonEditorFieldMove3}},
-    {gText_WatanabePokemonEditorMove4, {.editorField = &gWatanabePokemonEditorFieldMove4}},
-    {gText_WatanabePokemonEditorHeldItem, {.editorField = &gWatanabePokemonEditorFieldHeldItem}},
-    {gText_WatanabePokemonEditorAbilitySlot, {.editorField = &gWatanabePokemonEditorFieldAbilitySlot}},
-    {gText_WatanabePokemonEditorHpIv, {.editorField = &gWatanabePokemonEditorFieldHpIv}},
-    {gText_WatanabePokemonEditorHpEv, {.editorField = &gWatanabePokemonEditorFieldHpEv}},
-    {gText_WatanabePokemonEditorAttackIv, {.editorField = &gWatanabePokemonEditorFieldAttackIv}},
-    {gText_WatanabePokemonEditorAttackEv, {.editorField = &gWatanabePokemonEditorFieldAttackEv}},
-    {gText_WatanabePokemonEditorDefenseIv, {.editorField = &gWatanabePokemonEditorFieldDefenseIv}},
-    {gText_WatanabePokemonEditorDefenseEv, {.editorField = &gWatanabePokemonEditorFieldDefenseEv}},
-    {gText_WatanabePokemonEditorSpeedIv, {.editorField = &gWatanabePokemonEditorFieldSpeedIv}},
-    {gText_WatanabePokemonEditorSpeedEv, {.editorField = &gWatanabePokemonEditorFieldSpeedEv}},
-    {gText_WatanabePokemonEditorSpAttackIv, {.editorField = &gWatanabePokemonEditorFieldSpAttackIv}},
-    {gText_WatanabePokemonEditorSpAttackEv, {.editorField = &gWatanabePokemonEditorFieldSpAttackEv}},
-    {gText_WatanabePokemonEditorSpDefenseIv, {.editorField = &gWatanabePokemonEditorFieldSpDefenseIv}},
-    {gText_WatanabePokemonEditorSpDefenseEv, {.editorField = &gWatanabePokemonEditorFieldSpDefenseEv}},
-    {gText_WatanabePokemonEditorCool, {.editorField = &gWatanabePokemonEditorFieldCool}},
-    {gText_WatanabePokemonEditorBeauty, {.editorField = &gWatanabePokemonEditorFieldBeauty}},
-    {gText_WatanabePokemonEditorCute, {.editorField = &gWatanabePokemonEditorFieldCute}},
-    {gText_WatanabePokemonEditorSmart, {.editorField = &gWatanabePokemonEditorFieldSmart}},
-    {gText_WatanabePokemonEditorTough, {.editorField = &gWatanabePokemonEditorFieldTough}},
-    {gText_WatanabePokemonEditorSheen, {.editorField = &gWatanabePokemonEditorFieldSheen}},
-    {gText_WatanabePokemonEditorFriendship, {.editorField = &gWatanabePokemonEditorFieldFriendship}},
-    {gText_WatanabePokemonEditorPokerus, {.editorField = &gWatanabePokemonEditorFieldPokerus}},
-    {gText_WatanabePokemonEditorIsEgg, {.editorField = &gWatanabePokemonEditorFieldIsEgg}},
-    {gText_WatanabePokemonEditorStatus, {.editorField = &gWatanabePokemonEditorFieldStatus}}
+    [WATANABE_FIELD_NATIONAL_DEX_NUM] = {gText_WatanabePokemonEditorSpecies, {.editorField = &gWatanabePokemonEditorFieldSpecies}},
+    [WATANABE_FIELD_LEVEL] = {gText_WatanabePokemonEditorLevel, {.editorField = &gWatanabePokemonEditorFieldLevel}},
+    [WATANABE_FIELD_EXP] = {gText_WatanabePokemonEditorExperience, {.editorField = &gWatanabePokemonEditorFieldExperience}},
+    [WATANABE_FIELD_OT_ID] = {gText_WatanabePokemonEditorOtId, {.editorField = &gWatanabePokemonEditorFieldOtId}},
+    [WATANABE_FIELD_PERSONALITY] = {gText_WatanabePokemonEditorPersonality, {.editorField = &gWatanabePokemonEditorFieldPersonality}},
+    [WATANABE_FIELD_GENDER] = {gText_WatanabePokemonEditorGender, {.editorField = &gWatanabePokemonEditorFieldGender}},
+    [WATANABE_FIELD_NATURE] = {gText_WatanabePokemonEditorNature, {.editorField = &gWatanabePokemonEditorFieldNature}},
+    [WATANABE_FIELD_MOVE1] = {gText_WatanabePokemonEditorMove1, {.editorField = &gWatanabePokemonEditorFieldMove1}},
+    [WATANABE_FIELD_MOVE2] = {gText_WatanabePokemonEditorMove2, {.editorField = &gWatanabePokemonEditorFieldMove2}},
+    [WATANABE_FIELD_MOVE3] = {gText_WatanabePokemonEditorMove3, {.editorField = &gWatanabePokemonEditorFieldMove3}},
+    [WATANABE_FIELD_MOVE4] = {gText_WatanabePokemonEditorMove4, {.editorField = &gWatanabePokemonEditorFieldMove4}},
+    [WATANABE_FIELD_HELD_ITEM] = {gText_WatanabePokemonEditorHeldItem, {.editorField = &gWatanabePokemonEditorFieldHeldItem}},
+    [WATANABE_FIELD_ABILITY_NUM] = {gText_WatanabePokemonEditorAbilitySlot, {.editorField = &gWatanabePokemonEditorFieldAbilitySlot}},
+    [WATANABE_FIELD_HP_IV] = {gText_WatanabePokemonEditorHpIv, {.editorField = &gWatanabePokemonEditorFieldHpIv}},
+    [WATANABE_FIELD_HP_EV] = {gText_WatanabePokemonEditorHpEv, {.editorField = &gWatanabePokemonEditorFieldHpEv}},
+    [WATANABE_FIELD_ATK_IV] = {gText_WatanabePokemonEditorAttackIv, {.editorField = &gWatanabePokemonEditorFieldAttackIv}},
+    [WATANABE_FIELD_ATK_EV] = {gText_WatanabePokemonEditorAttackEv, {.editorField = &gWatanabePokemonEditorFieldAttackEv}},
+    [WATANABE_FIELD_DEF_IV] = {gText_WatanabePokemonEditorDefenseIv, {.editorField = &gWatanabePokemonEditorFieldDefenseIv}},
+    [WATANABE_FIELD_DEF_EV] = {gText_WatanabePokemonEditorDefenseEv, {.editorField = &gWatanabePokemonEditorFieldDefenseEv}},
+    [WATANABE_FIELD_SPEED_IV] = {gText_WatanabePokemonEditorSpeedIv, {.editorField = &gWatanabePokemonEditorFieldSpeedIv}},
+    [WATANABE_FIELD_SPEED_EV] = {gText_WatanabePokemonEditorSpeedEv, {.editorField = &gWatanabePokemonEditorFieldSpeedEv}},
+    [WATANABE_FIELD_SPATK_IV] = {gText_WatanabePokemonEditorSpAttackIv, {.editorField = &gWatanabePokemonEditorFieldSpAttackIv}},
+    [WATANABE_FIELD_SPATK_EV] = {gText_WatanabePokemonEditorSpAttackEv, {.editorField = &gWatanabePokemonEditorFieldSpAttackEv}},
+    [WATANABE_FIELD_SPDEF_IV] = {gText_WatanabePokemonEditorSpDefenseIv, {.editorField = &gWatanabePokemonEditorFieldSpDefenseIv}},
+    [WATANABE_FIELD_SPDEF_EV] = {gText_WatanabePokemonEditorSpDefenseEv, {.editorField = &gWatanabePokemonEditorFieldSpDefenseEv}},
+    [WATANABE_FIELD_COOL] = {gText_WatanabePokemonEditorCool, {.editorField = &gWatanabePokemonEditorFieldCool}},
+    [WATANABE_FIELD_BEAUTY] = {gText_WatanabePokemonEditorBeauty, {.editorField = &gWatanabePokemonEditorFieldBeauty}},
+    [WATANABE_FIELD_CUTE] = {gText_WatanabePokemonEditorCute, {.editorField = &gWatanabePokemonEditorFieldCute}},
+    [WATANABE_FIELD_SMART] = {gText_WatanabePokemonEditorSmart, {.editorField = &gWatanabePokemonEditorFieldSmart}},
+    [WATANABE_FIELD_TOUGH] = {gText_WatanabePokemonEditorTough, {.editorField = &gWatanabePokemonEditorFieldTough}},
+    [WATANABE_FIELD_SHEEN] = {gText_WatanabePokemonEditorSheen, {.editorField = &gWatanabePokemonEditorFieldSheen}},
+    [WATANABE_FIELD_FRIENDSHIP] = {gText_WatanabePokemonEditorFriendship, {.editorField = &gWatanabePokemonEditorFieldFriendship}},
+    [WATANABE_FIELD_POKERUS] = {gText_WatanabePokemonEditorPokerus, {.editorField = &gWatanabePokemonEditorFieldPokerus}},
+    [WATANABE_FIELD_IS_EGG] = {gText_WatanabePokemonEditorIsEgg, {.editorField = &gWatanabePokemonEditorFieldIsEgg}},
+    [WATANABE_FIELD_STATUS] = {gText_WatanabePokemonEditorStatus, {.editorField = &gWatanabePokemonEditorFieldStatus}}
 };
 
 const u8 gWatanabePokemonEditorGeneralFields[] = {
-    0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, EOS
+    WATANABE_FIELD_NATIONAL_DEX_NUM,
+    WATANABE_FIELD_LEVEL,
+    WATANABE_FIELD_EXP,
+    WATANABE_FIELD_OT_ID,
+    WATANABE_FIELD_PERSONALITY,
+    WATANABE_FIELD_GENDER,
+    WATANABE_FIELD_NATURE,
+    EOS
 };
 
 const u8 gWatanabePokemonEditorMiscFields[] = {
-    0x22, 0x1F, 0x20, EOS
+    WATANABE_FIELD_STATUS,
+    WATANABE_FIELD_FRIENDSHIP,
+    WATANABE_FIELD_POKERUS,
+    EOS
 };
 
 const u8 gWatanabePokemonEditorMovesFields[] = {
-    0x07, 0x08, 0x09, 0x0A, 0x0B, 0x0C, EOS
+    WATANABE_FIELD_MOVE1,
+    WATANABE_FIELD_MOVE2,
+    WATANABE_FIELD_MOVE3,
+    WATANABE_FIELD_MOVE4,
+    WATANABE_FIELD_HELD_ITEM,
+    WATANABE_FIELD_ABILITY_NUM,
+    EOS
 };
 
 const u8 gWatanabePokemonEditorPhysicalStatsFields[] = {
-    0x0D, 0x0E, 0x0F, 0x10, 0x11, 0x12, 0xFE, EOS
+    WATANABE_FIELD_HP_IV,
+    WATANABE_FIELD_HP_EV,
+    WATANABE_FIELD_ATK_IV,
+    WATANABE_FIELD_ATK_EV,
+    WATANABE_FIELD_DEF_IV,
+    WATANABE_FIELD_DEF_EV,
+    WATANABE_FIELD_HP_ATK_DEF,
+    EOS
 };
 
 const u8 gWatanabePokemonEditorSpecialStatsFields[] = {
-    0x13, 0x14, 0x15, 0x16, 0x17, 0x18, 0xFD, EOS
+    WATANABE_FIELD_SPEED_IV,
+    WATANABE_FIELD_SPEED_EV,
+    WATANABE_FIELD_SPATK_IV,
+    WATANABE_FIELD_SPATK_EV,
+    WATANABE_FIELD_SPDEF_IV,
+    WATANABE_FIELD_SPDEF_EV,
+    WATANABE_FIELD_SPEED_SPATK_SPDEF,
+    EOS
 };
 
 const u8 gWatanabePokemonEditorContestStatsFields[] = {
-    0x19, 0x1A, 0x1B, 0x1C, 0x1D, 0x1E, EOS
+    WATANABE_FIELD_COOL,
+    WATANABE_FIELD_BEAUTY,
+    WATANABE_FIELD_CUTE,
+    WATANABE_FIELD_SMART,
+    WATANABE_FIELD_TOUGH,
+    WATANABE_FIELD_SHEEN,
+    EOS
 };
 
 const struct WatanabeDebugMenuItem gWatanabePokemonEditorCategories[] = {
@@ -1945,7 +2030,7 @@ void Task_WatanabeDebugHandlePokemonCreatorInput(u8 taskId)
     }
     else if (JOY_NEW(SELECT_BUTTON))
     {
-        u32 nationalDexNum = gWatanabePokemonCreatorState->values[0];
+        u32 nationalDexNum = gWatanabePokemonCreatorState->values[WATANABE_FIELD_NATIONAL_DEX_NUM];
         GetSetPokedexFlag(nationalDexNum, FLAG_SET_SEEN);
         GetSetPokedexFlag(nationalDexNum, FLAG_SET_CAUGHT);
         PlaySE(SE_SELECT);
@@ -2023,32 +2108,32 @@ u8 WatanabeDebug_FormatPokemonField(u8 * text, u8 fieldId, u8 colorMode)
     u8 numberTextLength;
     u8 digitCount;
 
-    if (fieldId == 0xfe)
+    if (fieldId == WATANABE_FIELD_HP_ATK_DEF)
     {
         WatanabeDebug_CopyTextPrefix(text, gText_WatanabePokemonEditorHp, 7);
-        WatanabeDebug_AppendColoredNumber(text + 7, gWatanabePokemonCreatorState->values[35], 3, 1);
+        WatanabeDebug_AppendColoredNumber(text + 7, gWatanabePokemonCreatorState->values[WATANABE_FIELD_MAX_HP], 3, 1);
         text[19] = CHAR_SPACE;
         text[20] = CHAR_SPACE;
         WatanabeDebug_CopyTextPrefix(text + 21, gText_WatanabePokemonEditorAttack, 7);
-        WatanabeDebug_AppendColoredNumber(text + 28, gWatanabePokemonCreatorState->values[36], 3, 1);
+        WatanabeDebug_AppendColoredNumber(text + 28, gWatanabePokemonCreatorState->values[WATANABE_FIELD_ATK], 3, 1);
         text[40] = CHAR_SPACE;
         text[41] = CHAR_SPACE;
         WatanabeDebug_CopyTextPrefix(text + 42, gText_WatanabePokemonEditorDefense, 9);
-        WatanabeDebug_AppendColoredNumber(text + 49, gWatanabePokemonCreatorState->values[37], 3, 1);
+        WatanabeDebug_AppendColoredNumber(text + 49, gWatanabePokemonCreatorState->values[WATANABE_FIELD_DEF], 3, 1);
         return 0;
     }
-    if (fieldId == 0xfd)
+    if (fieldId == WATANABE_FIELD_SPEED_SPATK_SPDEF)
     {
         WatanabeDebug_CopyTextPrefix(text, gText_WatanabePokemonEditorSpeed, 9);
-        WatanabeDebug_AppendColoredNumber(text + 9, gWatanabePokemonCreatorState->values[38], 3, 1);
+        WatanabeDebug_AppendColoredNumber(text + 9, gWatanabePokemonCreatorState->values[WATANABE_FIELD_SPEED], 3, 1);
         text[21] = CHAR_SPACE;
         text[22] = CHAR_SPACE;
         WatanabeDebug_CopyTextPrefix(text + 23, gText_WatanabePokemonEditorSpAttack, 9);
-        WatanabeDebug_AppendColoredNumber(text + 32, gWatanabePokemonCreatorState->values[39], 3, 1);
+        WatanabeDebug_AppendColoredNumber(text + 32, gWatanabePokemonCreatorState->values[WATANABE_FIELD_SPATK], 3, 1);
         text[44] = CHAR_SPACE;
         text[45] = CHAR_SPACE;
         WatanabeDebug_CopyTextPrefix(text + 46, gText_WatanabePokemonEditorSpDefense, 9);
-        WatanabeDebug_AppendColoredNumber(text + 55, gWatanabePokemonCreatorState->values[40], 3, 1);
+        WatanabeDebug_AppendColoredNumber(text + 55, gWatanabePokemonCreatorState->values[WATANABE_FIELD_SPDEF], 3, 1);
         return 0;
     }
     for (i = 0; i < 12; i++)
@@ -2063,7 +2148,7 @@ u8 WatanabeDebug_FormatPokemonField(u8 * text, u8 fieldId, u8 colorMode)
         default:
             text[0] = EOS;
             break;
-        case 0:
+        case WATANABE_FIELD_NATIONAL_DEX_NUM:
             WatanabeDebug_AppendColoredNumber(text + 10, gWatanabePokemonCreatorState->values[fieldId], digitCount, colorMode);
             text[10 + numberTextLength] = CHAR_SPACE;
             text[11 + numberTextLength] = EXT_CTRL_CODE_BEGIN;
@@ -2071,7 +2156,7 @@ u8 WatanabeDebug_FormatPokemonField(u8 * text, u8 fieldId, u8 colorMode)
             text[13 + numberTextLength] = colorMode;
             WatanabeDebug_CopyTextPrefix(text + 14 + numberTextLength, gSpeciesNames[NationalPokedexNumToSpecies(gWatanabePokemonCreatorState->values[fieldId])], POKEMON_NAME_LENGTH);
             break;
-        case 5:
+        case WATANABE_FIELD_GENDER:
             switch (gWatanabePokemonCreatorState->values[fieldId])
             {
                 case 0:
@@ -2085,7 +2170,7 @@ u8 WatanabeDebug_FormatPokemonField(u8 * text, u8 fieldId, u8 colorMode)
                     break;
             }
             break;
-        case 7 ... 10:
+        case WATANABE_FIELD_MOVE1 ... WATANABE_FIELD_MOVE4:
             WatanabeDebug_AppendColoredNumber(text + 10, gWatanabePokemonCreatorState->values[fieldId], digitCount, colorMode);
             text[10 + numberTextLength] = CHAR_SPACE;
             text[11 + numberTextLength] = EXT_CTRL_CODE_BEGIN;
@@ -2093,7 +2178,7 @@ u8 WatanabeDebug_FormatPokemonField(u8 * text, u8 fieldId, u8 colorMode)
             text[13 + numberTextLength] = colorMode;
             WatanabeDebug_CopyTextPrefix(text + 14 + numberTextLength, gMoveNames[gWatanabePokemonCreatorState->values[fieldId]], MOVE_NAME_LENGTH);
             break;
-        case 11:
+        case WATANABE_FIELD_HELD_ITEM:
             WatanabeDebug_AppendColoredNumber(text + 10, gWatanabePokemonCreatorState->values[fieldId], digitCount, colorMode);
             text[10 + numberTextLength] = CHAR_SPACE;
             text[11 + numberTextLength] = EXT_CTRL_CODE_BEGIN;
@@ -2104,24 +2189,24 @@ u8 WatanabeDebug_FormatPokemonField(u8 * text, u8 fieldId, u8 colorMode)
             else
                 WatanabeDebug_CopyTextPrefix(text + 14 + numberTextLength, gText_WatanabePokemonEditorNone, 9);
             break;
-        case 12:
+        case WATANABE_FIELD_ABILITY_NUM:
             text += 12;
-            WatanabeDebug_CopyTextPrefix(text, gAbilityNames[GetAbilityBySpecies(NationalPokedexNumToSpecies(gWatanabePokemonCreatorState->values[0]), gWatanabePokemonCreatorState->values[fieldId])], ABILITY_NAME_LENGTH);
+            WatanabeDebug_CopyTextPrefix(text, gAbilityNames[GetAbilityBySpecies(NationalPokedexNumToSpecies(gWatanabePokemonCreatorState->values[WATANABE_FIELD_NATIONAL_DEX_NUM]), gWatanabePokemonCreatorState->values[fieldId])], ABILITY_NAME_LENGTH);
             break;
-        case 34:
+        case WATANABE_FIELD_STATUS:
             WatanabeDebug_CopyTextPrefix(text + 10, gWatanabePokemonEditorStatusItems[gWatanabePokemonCreatorState->values[fieldId]].text, 4);
             break;
-        case 1 ... 4:
-        case 13 ... 32:
+        case WATANABE_FIELD_LEVEL ... WATANABE_FIELD_PERSONALITY:
+        case WATANABE_FIELD_HP_IV ... WATANABE_FIELD_POKERUS:
             WatanabeDebug_AppendColoredNumber(text + 12, gWatanabePokemonCreatorState->values[fieldId], digitCount, colorMode);
             break;
-        case 33:
+        case WATANABE_FIELD_IS_EGG:
             if (gWatanabePokemonCreatorState->values[fieldId])
                 WatanabeDebug_CopyTextPrefix(text + 10, gText_WatanabePokemonEditorOn, 4);
             else
                 WatanabeDebug_CopyTextPrefix(text + 10, gText_WatanabePokemonEditorOff, 4);
             break;
-        case 6:
+        case WATANABE_FIELD_NATURE:
             WatanabeDebug_CopyTextPrefix(text + 10, gNatureNamePointers[gWatanabePokemonCreatorState->values[fieldId]], 5);
             break;
     }
@@ -2140,22 +2225,22 @@ void WatanabeDebug_SetPokemonCreatorValue(u32 value, u8 fieldId)
         default:
             gWatanabePokemonCreatorState->values[fieldId] = value;
             break;
-        case 0:
-        case 3:
-        case 4:
+        case WATANABE_FIELD_NATIONAL_DEX_NUM:
+        case WATANABE_FIELD_OT_ID:
+        case WATANABE_FIELD_PERSONALITY:
             gWatanabePokemonCreatorState->values[fieldId] = value;
             WatanabeDebug_RecreatePokemon();
             break;
-        case 1:
+        case WATANABE_FIELD_LEVEL:
             gWatanabePokemonCreatorState->values[fieldId] = value;
-            gWatanabePokemonCreatorState->values[2] = gExperienceTables[gSpeciesInfo[NationalPokedexNumToSpecies(gWatanabePokemonCreatorState->values[0])].growthRate][value];
+            gWatanabePokemonCreatorState->values[WATANABE_FIELD_EXP] = gExperienceTables[gSpeciesInfo[NationalPokedexNumToSpecies(gWatanabePokemonCreatorState->values[WATANABE_FIELD_NATIONAL_DEX_NUM])].growthRate][value];
             WatanabeDebug_RecreatePokemon();
             break;
-        case 2:
+        case WATANABE_FIELD_EXP:
             gWatanabePokemonCreatorState->values[fieldId] = value;
             WatanabeDebug_RecalculatePokemonForExperience();
             break;
-        case 13 ... 24:
+        case WATANABE_FIELD_HP_IV ... WATANABE_FIELD_SPDEF_EV:
             gWatanabePokemonCreatorState->values[fieldId] = value;
             WatanabeDebug_RecalculatePokemonStats();
             break;
@@ -2164,72 +2249,72 @@ void WatanabeDebug_SetPokemonCreatorValue(u32 value, u8 fieldId)
 
 void WatanabeDebug_RecreatePokemon(void)
 {
-    u32 ivs = gWatanabePokemonCreatorState->values[13] & MAX_IV_MASK;
-    ivs |= (gWatanabePokemonCreatorState->values[15] & MAX_IV_MASK) << 5;
-    ivs |= (gWatanabePokemonCreatorState->values[17] & MAX_IV_MASK) << 10;
-    ivs |= (gWatanabePokemonCreatorState->values[19] & MAX_IV_MASK) << 15;
-    ivs |= (gWatanabePokemonCreatorState->values[21] & MAX_IV_MASK) << 20;
-    ivs |= (gWatanabePokemonCreatorState->values[23] & MAX_IV_MASK) << 25;
-    CreateMon(&gWatanabePokemonCreatorState->pokemon, NationalPokedexNumToSpecies(gWatanabePokemonCreatorState->values[0]), gWatanabePokemonCreatorState->values[1], ivs, TRUE, gWatanabePokemonCreatorState->values[4], OT_ID_PRESET, gWatanabePokemonCreatorState->values[3]);
-    gWatanabePokemonCreatorState->values[5] = (u8)(GetMonGender(&gWatanabePokemonCreatorState->pokemon) + 2);
-    gWatanabePokemonCreatorState->values[6] = GetNature(&gWatanabePokemonCreatorState->pokemon);
-    gWatanabePokemonCreatorState->values[7] = GetMonData(&gWatanabePokemonCreatorState->pokemon, MON_DATA_MOVE1);
-    gWatanabePokemonCreatorState->values[8] = GetMonData(&gWatanabePokemonCreatorState->pokemon, MON_DATA_MOVE2);
-    gWatanabePokemonCreatorState->values[9] = GetMonData(&gWatanabePokemonCreatorState->pokemon, MON_DATA_MOVE3);
-    gWatanabePokemonCreatorState->values[10] = GetMonData(&gWatanabePokemonCreatorState->pokemon, MON_DATA_MOVE4);
-    gWatanabePokemonCreatorState->values[2] = GetMonData(&gWatanabePokemonCreatorState->pokemon, MON_DATA_EXP);
-    gWatanabePokemonCreatorState->values[35] = GetMonData(&gWatanabePokemonCreatorState->pokemon, MON_DATA_MAX_HP);
-    gWatanabePokemonCreatorState->values[36] = GetMonData(&gWatanabePokemonCreatorState->pokemon, MON_DATA_ATK);
-    gWatanabePokemonCreatorState->values[37] = GetMonData(&gWatanabePokemonCreatorState->pokemon, MON_DATA_DEF);
-    gWatanabePokemonCreatorState->values[38] = GetMonData(&gWatanabePokemonCreatorState->pokemon, MON_DATA_SPEED);
-    gWatanabePokemonCreatorState->values[39] = GetMonData(&gWatanabePokemonCreatorState->pokemon, MON_DATA_SPATK);
-    gWatanabePokemonCreatorState->values[40] = GetMonData(&gWatanabePokemonCreatorState->pokemon, MON_DATA_SPDEF);
+    u32 ivs = gWatanabePokemonCreatorState->values[WATANABE_FIELD_HP_IV] & MAX_IV_MASK;
+    ivs |= (gWatanabePokemonCreatorState->values[WATANABE_FIELD_ATK_IV] & MAX_IV_MASK) << 5;
+    ivs |= (gWatanabePokemonCreatorState->values[WATANABE_FIELD_DEF_IV] & MAX_IV_MASK) << 10;
+    ivs |= (gWatanabePokemonCreatorState->values[WATANABE_FIELD_SPEED_IV] & MAX_IV_MASK) << 15;
+    ivs |= (gWatanabePokemonCreatorState->values[WATANABE_FIELD_SPATK_IV] & MAX_IV_MASK) << 20;
+    ivs |= (gWatanabePokemonCreatorState->values[WATANABE_FIELD_SPDEF_IV] & MAX_IV_MASK) << 25;
+    CreateMon(&gWatanabePokemonCreatorState->pokemon, NationalPokedexNumToSpecies(gWatanabePokemonCreatorState->values[WATANABE_FIELD_NATIONAL_DEX_NUM]), gWatanabePokemonCreatorState->values[WATANABE_FIELD_LEVEL], ivs, TRUE, gWatanabePokemonCreatorState->values[WATANABE_FIELD_PERSONALITY], OT_ID_PRESET, gWatanabePokemonCreatorState->values[WATANABE_FIELD_OT_ID]);
+    gWatanabePokemonCreatorState->values[WATANABE_FIELD_GENDER] = (u8)(GetMonGender(&gWatanabePokemonCreatorState->pokemon) + 2);
+    gWatanabePokemonCreatorState->values[WATANABE_FIELD_NATURE] = GetNature(&gWatanabePokemonCreatorState->pokemon);
+    gWatanabePokemonCreatorState->values[WATANABE_FIELD_MOVE1] = GetMonData(&gWatanabePokemonCreatorState->pokemon, MON_DATA_MOVE1);
+    gWatanabePokemonCreatorState->values[WATANABE_FIELD_MOVE2] = GetMonData(&gWatanabePokemonCreatorState->pokemon, MON_DATA_MOVE2);
+    gWatanabePokemonCreatorState->values[WATANABE_FIELD_MOVE3] = GetMonData(&gWatanabePokemonCreatorState->pokemon, MON_DATA_MOVE3);
+    gWatanabePokemonCreatorState->values[WATANABE_FIELD_MOVE4] = GetMonData(&gWatanabePokemonCreatorState->pokemon, MON_DATA_MOVE4);
+    gWatanabePokemonCreatorState->values[WATANABE_FIELD_EXP] = GetMonData(&gWatanabePokemonCreatorState->pokemon, MON_DATA_EXP);
+    gWatanabePokemonCreatorState->values[WATANABE_FIELD_MAX_HP] = GetMonData(&gWatanabePokemonCreatorState->pokemon, MON_DATA_MAX_HP);
+    gWatanabePokemonCreatorState->values[WATANABE_FIELD_ATK] = GetMonData(&gWatanabePokemonCreatorState->pokemon, MON_DATA_ATK);
+    gWatanabePokemonCreatorState->values[WATANABE_FIELD_DEF] = GetMonData(&gWatanabePokemonCreatorState->pokemon, MON_DATA_DEF);
+    gWatanabePokemonCreatorState->values[WATANABE_FIELD_SPEED] = GetMonData(&gWatanabePokemonCreatorState->pokemon, MON_DATA_SPEED);
+    gWatanabePokemonCreatorState->values[WATANABE_FIELD_SPATK] = GetMonData(&gWatanabePokemonCreatorState->pokemon, MON_DATA_SPATK);
+    gWatanabePokemonCreatorState->values[WATANABE_FIELD_SPDEF] = GetMonData(&gWatanabePokemonCreatorState->pokemon, MON_DATA_SPDEF);
 }
 
 void WatanabeDebug_RecalculatePokemonForExperience(void)
 {
     u32 zero = 0;
-    SetMonData(&gWatanabePokemonCreatorState->pokemon, MON_DATA_EXP, gWatanabePokemonCreatorState->values + 2);
+    SetMonData(&gWatanabePokemonCreatorState->pokemon, MON_DATA_EXP, gWatanabePokemonCreatorState->values + WATANABE_FIELD_EXP);
     SetMonData(&gWatanabePokemonCreatorState->pokemon, MON_DATA_MOVE1, &zero);
     SetMonData(&gWatanabePokemonCreatorState->pokemon, MON_DATA_MOVE2, &zero);
     SetMonData(&gWatanabePokemonCreatorState->pokemon, MON_DATA_MOVE3, &zero);
     SetMonData(&gWatanabePokemonCreatorState->pokemon, MON_DATA_MOVE4, &zero);
     CalculateMonStats(&gWatanabePokemonCreatorState->pokemon);
     GiveMonInitialMoveset(&gWatanabePokemonCreatorState->pokemon);
-    gWatanabePokemonCreatorState->values[1] = GetMonData(&gWatanabePokemonCreatorState->pokemon, MON_DATA_LEVEL);
-    gWatanabePokemonCreatorState->values[7] = GetMonData(&gWatanabePokemonCreatorState->pokemon, MON_DATA_MOVE1);
-    gWatanabePokemonCreatorState->values[8] = GetMonData(&gWatanabePokemonCreatorState->pokemon, MON_DATA_MOVE2);
-    gWatanabePokemonCreatorState->values[9] = GetMonData(&gWatanabePokemonCreatorState->pokemon, MON_DATA_MOVE3);
-    gWatanabePokemonCreatorState->values[10] = GetMonData(&gWatanabePokemonCreatorState->pokemon, MON_DATA_MOVE4);
-    gWatanabePokemonCreatorState->values[35] = GetMonData(&gWatanabePokemonCreatorState->pokemon, MON_DATA_MAX_HP);
-    gWatanabePokemonCreatorState->values[36] = GetMonData(&gWatanabePokemonCreatorState->pokemon, MON_DATA_ATK);
-    gWatanabePokemonCreatorState->values[37] = GetMonData(&gWatanabePokemonCreatorState->pokemon, MON_DATA_DEF);
-    gWatanabePokemonCreatorState->values[38] = GetMonData(&gWatanabePokemonCreatorState->pokemon, MON_DATA_SPEED);
-    gWatanabePokemonCreatorState->values[39] = GetMonData(&gWatanabePokemonCreatorState->pokemon, MON_DATA_SPATK);
-    gWatanabePokemonCreatorState->values[40] = GetMonData(&gWatanabePokemonCreatorState->pokemon, MON_DATA_SPDEF);
+    gWatanabePokemonCreatorState->values[WATANABE_FIELD_LEVEL] = GetMonData(&gWatanabePokemonCreatorState->pokemon, MON_DATA_LEVEL);
+    gWatanabePokemonCreatorState->values[WATANABE_FIELD_MOVE1] = GetMonData(&gWatanabePokemonCreatorState->pokemon, MON_DATA_MOVE1);
+    gWatanabePokemonCreatorState->values[WATANABE_FIELD_MOVE2] = GetMonData(&gWatanabePokemonCreatorState->pokemon, MON_DATA_MOVE2);
+    gWatanabePokemonCreatorState->values[WATANABE_FIELD_MOVE3] = GetMonData(&gWatanabePokemonCreatorState->pokemon, MON_DATA_MOVE3);
+    gWatanabePokemonCreatorState->values[WATANABE_FIELD_MOVE4] = GetMonData(&gWatanabePokemonCreatorState->pokemon, MON_DATA_MOVE4);
+    gWatanabePokemonCreatorState->values[WATANABE_FIELD_MAX_HP] = GetMonData(&gWatanabePokemonCreatorState->pokemon, MON_DATA_MAX_HP);
+    gWatanabePokemonCreatorState->values[WATANABE_FIELD_ATK] = GetMonData(&gWatanabePokemonCreatorState->pokemon, MON_DATA_ATK);
+    gWatanabePokemonCreatorState->values[WATANABE_FIELD_DEF] = GetMonData(&gWatanabePokemonCreatorState->pokemon, MON_DATA_DEF);
+    gWatanabePokemonCreatorState->values[WATANABE_FIELD_SPEED] = GetMonData(&gWatanabePokemonCreatorState->pokemon, MON_DATA_SPEED);
+    gWatanabePokemonCreatorState->values[WATANABE_FIELD_SPATK] = GetMonData(&gWatanabePokemonCreatorState->pokemon, MON_DATA_SPATK);
+    gWatanabePokemonCreatorState->values[WATANABE_FIELD_SPDEF] = GetMonData(&gWatanabePokemonCreatorState->pokemon, MON_DATA_SPDEF);
 }
 
 void WatanabeDebug_RecalculatePokemonStats(void)
 {
-    SetMonData(&gWatanabePokemonCreatorState->pokemon, MON_DATA_HP_IV, gWatanabePokemonCreatorState->values + 13);
-    SetMonData(&gWatanabePokemonCreatorState->pokemon, MON_DATA_HP_EV, gWatanabePokemonCreatorState->values + 14);
-    SetMonData(&gWatanabePokemonCreatorState->pokemon, MON_DATA_ATK_IV, gWatanabePokemonCreatorState->values + 15);
-    SetMonData(&gWatanabePokemonCreatorState->pokemon, MON_DATA_ATK_EV, gWatanabePokemonCreatorState->values + 16);
-    SetMonData(&gWatanabePokemonCreatorState->pokemon, MON_DATA_DEF_IV, gWatanabePokemonCreatorState->values + 17);
-    SetMonData(&gWatanabePokemonCreatorState->pokemon, MON_DATA_DEF_EV, gWatanabePokemonCreatorState->values + 18);
-    SetMonData(&gWatanabePokemonCreatorState->pokemon, MON_DATA_SPEED_IV, gWatanabePokemonCreatorState->values + 19);
-    SetMonData(&gWatanabePokemonCreatorState->pokemon, MON_DATA_SPEED_EV, gWatanabePokemonCreatorState->values + 20);
-    SetMonData(&gWatanabePokemonCreatorState->pokemon, MON_DATA_SPATK_IV, gWatanabePokemonCreatorState->values + 21);
-    SetMonData(&gWatanabePokemonCreatorState->pokemon, MON_DATA_SPATK_EV, gWatanabePokemonCreatorState->values + 22);
-    SetMonData(&gWatanabePokemonCreatorState->pokemon, MON_DATA_SPDEF_IV, gWatanabePokemonCreatorState->values + 23);
-    SetMonData(&gWatanabePokemonCreatorState->pokemon, MON_DATA_SPDEF_EV, gWatanabePokemonCreatorState->values + 24);
+    SetMonData(&gWatanabePokemonCreatorState->pokemon, MON_DATA_HP_IV, gWatanabePokemonCreatorState->values + WATANABE_FIELD_HP_IV);
+    SetMonData(&gWatanabePokemonCreatorState->pokemon, MON_DATA_HP_EV, gWatanabePokemonCreatorState->values + WATANABE_FIELD_HP_EV);
+    SetMonData(&gWatanabePokemonCreatorState->pokemon, MON_DATA_ATK_IV, gWatanabePokemonCreatorState->values + WATANABE_FIELD_ATK_IV);
+    SetMonData(&gWatanabePokemonCreatorState->pokemon, MON_DATA_ATK_EV, gWatanabePokemonCreatorState->values + WATANABE_FIELD_ATK_EV);
+    SetMonData(&gWatanabePokemonCreatorState->pokemon, MON_DATA_DEF_IV, gWatanabePokemonCreatorState->values + WATANABE_FIELD_DEF_IV);
+    SetMonData(&gWatanabePokemonCreatorState->pokemon, MON_DATA_DEF_EV, gWatanabePokemonCreatorState->values + WATANABE_FIELD_DEF_EV);
+    SetMonData(&gWatanabePokemonCreatorState->pokemon, MON_DATA_SPEED_IV, gWatanabePokemonCreatorState->values + WATANABE_FIELD_SPEED_IV);
+    SetMonData(&gWatanabePokemonCreatorState->pokemon, MON_DATA_SPEED_EV, gWatanabePokemonCreatorState->values + WATANABE_FIELD_SPEED_EV);
+    SetMonData(&gWatanabePokemonCreatorState->pokemon, MON_DATA_SPATK_IV, gWatanabePokemonCreatorState->values + WATANABE_FIELD_SPATK_IV);
+    SetMonData(&gWatanabePokemonCreatorState->pokemon, MON_DATA_SPATK_EV, gWatanabePokemonCreatorState->values + WATANABE_FIELD_SPATK_EV);
+    SetMonData(&gWatanabePokemonCreatorState->pokemon, MON_DATA_SPDEF_IV, gWatanabePokemonCreatorState->values + WATANABE_FIELD_SPDEF_IV);
+    SetMonData(&gWatanabePokemonCreatorState->pokemon, MON_DATA_SPDEF_EV, gWatanabePokemonCreatorState->values + WATANABE_FIELD_SPDEF_EV);
     CalculateMonStats(&gWatanabePokemonCreatorState->pokemon);
-    gWatanabePokemonCreatorState->values[35] = GetMonData(&gWatanabePokemonCreatorState->pokemon, MON_DATA_MAX_HP);
-    gWatanabePokemonCreatorState->values[36] = GetMonData(&gWatanabePokemonCreatorState->pokemon, MON_DATA_ATK);
-    gWatanabePokemonCreatorState->values[37] = GetMonData(&gWatanabePokemonCreatorState->pokemon, MON_DATA_DEF);
-    gWatanabePokemonCreatorState->values[38] = GetMonData(&gWatanabePokemonCreatorState->pokemon, MON_DATA_SPEED);
-    gWatanabePokemonCreatorState->values[39] = GetMonData(&gWatanabePokemonCreatorState->pokemon, MON_DATA_SPATK);
-    gWatanabePokemonCreatorState->values[40] = GetMonData(&gWatanabePokemonCreatorState->pokemon, MON_DATA_SPDEF);
+    gWatanabePokemonCreatorState->values[WATANABE_FIELD_MAX_HP] = GetMonData(&gWatanabePokemonCreatorState->pokemon, MON_DATA_MAX_HP);
+    gWatanabePokemonCreatorState->values[WATANABE_FIELD_ATK] = GetMonData(&gWatanabePokemonCreatorState->pokemon, MON_DATA_ATK);
+    gWatanabePokemonCreatorState->values[WATANABE_FIELD_DEF] = GetMonData(&gWatanabePokemonCreatorState->pokemon, MON_DATA_DEF);
+    gWatanabePokemonCreatorState->values[WATANABE_FIELD_SPEED] = GetMonData(&gWatanabePokemonCreatorState->pokemon, MON_DATA_SPEED);
+    gWatanabePokemonCreatorState->values[WATANABE_FIELD_SPATK] = GetMonData(&gWatanabePokemonCreatorState->pokemon, MON_DATA_SPATK);
+    gWatanabePokemonCreatorState->values[WATANABE_FIELD_SPDEF] = GetMonData(&gWatanabePokemonCreatorState->pokemon, MON_DATA_SPDEF);
 }
 
 void WatanabeDebug_CreatePokemon(void)
@@ -2244,54 +2329,54 @@ void WatanabeDebug_CreatePokemon(void)
     u8 language;
     u16 metLocation;
 
-    ivs = gWatanabePokemonCreatorState->values[13] & MAX_IV_MASK;
-    ivs |= (gWatanabePokemonCreatorState->values[15] & MAX_IV_MASK) << 5;
-    ivs |= (gWatanabePokemonCreatorState->values[17] & MAX_IV_MASK) << 10;
-    ivs |= (gWatanabePokemonCreatorState->values[19] & MAX_IV_MASK) << 15;
-    ivs |= (gWatanabePokemonCreatorState->values[21] & MAX_IV_MASK) << 20;
-    ivs |= (gWatanabePokemonCreatorState->values[23] & MAX_IV_MASK) << 25;
+    ivs = gWatanabePokemonCreatorState->values[WATANABE_FIELD_HP_IV] & MAX_IV_MASK;
+    ivs |= (gWatanabePokemonCreatorState->values[WATANABE_FIELD_ATK_IV] & MAX_IV_MASK) << 5;
+    ivs |= (gWatanabePokemonCreatorState->values[WATANABE_FIELD_DEF_IV] & MAX_IV_MASK) << 10;
+    ivs |= (gWatanabePokemonCreatorState->values[WATANABE_FIELD_SPEED_IV] & MAX_IV_MASK) << 15;
+    ivs |= (gWatanabePokemonCreatorState->values[WATANABE_FIELD_SPATK_IV] & MAX_IV_MASK) << 20;
+    ivs |= (gWatanabePokemonCreatorState->values[WATANABE_FIELD_SPDEF_IV] & MAX_IV_MASK) << 25;
 
-    CreateMon(&gWatanabePokemonCreatorState->pokemon, NationalPokedexNumToSpecies(gWatanabePokemonCreatorState->values[0]), gWatanabePokemonCreatorState->values[1], ivs, TRUE, gWatanabePokemonCreatorState->values[4], OT_ID_PRESET, gWatanabePokemonCreatorState->values[3]);
+    CreateMon(&gWatanabePokemonCreatorState->pokemon, NationalPokedexNumToSpecies(gWatanabePokemonCreatorState->values[WATANABE_FIELD_NATIONAL_DEX_NUM]), gWatanabePokemonCreatorState->values[WATANABE_FIELD_LEVEL], ivs, TRUE, gWatanabePokemonCreatorState->values[WATANABE_FIELD_PERSONALITY], OT_ID_PRESET, gWatanabePokemonCreatorState->values[WATANABE_FIELD_OT_ID]);
 
-    if (gWatanabePokemonCreatorState->values[7] != MOVE_NONE)
-        SetMonMoveSlot(&gWatanabePokemonCreatorState->pokemon, gWatanabePokemonCreatorState->values[7], 0);
-    if (gWatanabePokemonCreatorState->values[8] != MOVE_NONE)
-        SetMonMoveSlot(&gWatanabePokemonCreatorState->pokemon, gWatanabePokemonCreatorState->values[8], 1);
-    if (gWatanabePokemonCreatorState->values[9] != MOVE_NONE)
-        SetMonMoveSlot(&gWatanabePokemonCreatorState->pokemon, gWatanabePokemonCreatorState->values[9], 2);
-    if (gWatanabePokemonCreatorState->values[10] != MOVE_NONE)
-        SetMonMoveSlot(&gWatanabePokemonCreatorState->pokemon, gWatanabePokemonCreatorState->values[10], 3);
+    if (gWatanabePokemonCreatorState->values[WATANABE_FIELD_MOVE1] != MOVE_NONE)
+        SetMonMoveSlot(&gWatanabePokemonCreatorState->pokemon, gWatanabePokemonCreatorState->values[WATANABE_FIELD_MOVE1], 0);
+    if (gWatanabePokemonCreatorState->values[WATANABE_FIELD_MOVE2] != MOVE_NONE)
+        SetMonMoveSlot(&gWatanabePokemonCreatorState->pokemon, gWatanabePokemonCreatorState->values[WATANABE_FIELD_MOVE2], 1);
+    if (gWatanabePokemonCreatorState->values[WATANABE_FIELD_MOVE3] != MOVE_NONE)
+        SetMonMoveSlot(&gWatanabePokemonCreatorState->pokemon, gWatanabePokemonCreatorState->values[WATANABE_FIELD_MOVE3], 2);
+    if (gWatanabePokemonCreatorState->values[WATANABE_FIELD_MOVE4] != MOVE_NONE)
+        SetMonMoveSlot(&gWatanabePokemonCreatorState->pokemon, gWatanabePokemonCreatorState->values[WATANABE_FIELD_MOVE4], 3);
 
-    SetMonData(&gWatanabePokemonCreatorState->pokemon, MON_DATA_EXP, gWatanabePokemonCreatorState->values + 2);
-    SetMonData(&gWatanabePokemonCreatorState->pokemon, MON_DATA_HP_IV, gWatanabePokemonCreatorState->values + 13);
-    SetMonData(&gWatanabePokemonCreatorState->pokemon, MON_DATA_HP_EV, gWatanabePokemonCreatorState->values + 14);
-    SetMonData(&gWatanabePokemonCreatorState->pokemon, MON_DATA_ATK_IV, gWatanabePokemonCreatorState->values + 15);
-    SetMonData(&gWatanabePokemonCreatorState->pokemon, MON_DATA_ATK_EV, gWatanabePokemonCreatorState->values + 16);
-    SetMonData(&gWatanabePokemonCreatorState->pokemon, MON_DATA_DEF_IV, gWatanabePokemonCreatorState->values + 17);
-    SetMonData(&gWatanabePokemonCreatorState->pokemon, MON_DATA_DEF_EV, gWatanabePokemonCreatorState->values + 18);
-    SetMonData(&gWatanabePokemonCreatorState->pokemon, MON_DATA_SPEED_IV, gWatanabePokemonCreatorState->values + 19);
-    SetMonData(&gWatanabePokemonCreatorState->pokemon, MON_DATA_SPEED_EV, gWatanabePokemonCreatorState->values + 20);
-    SetMonData(&gWatanabePokemonCreatorState->pokemon, MON_DATA_SPATK_IV, gWatanabePokemonCreatorState->values + 21);
-    SetMonData(&gWatanabePokemonCreatorState->pokemon, MON_DATA_SPATK_EV, gWatanabePokemonCreatorState->values + 22);
-    SetMonData(&gWatanabePokemonCreatorState->pokemon, MON_DATA_SPDEF_IV, gWatanabePokemonCreatorState->values + 23);
-    SetMonData(&gWatanabePokemonCreatorState->pokemon, MON_DATA_SPDEF_EV, gWatanabePokemonCreatorState->values + 24);
+    SetMonData(&gWatanabePokemonCreatorState->pokemon, MON_DATA_EXP, gWatanabePokemonCreatorState->values + WATANABE_FIELD_EXP);
+    SetMonData(&gWatanabePokemonCreatorState->pokemon, MON_DATA_HP_IV, gWatanabePokemonCreatorState->values + WATANABE_FIELD_HP_IV);
+    SetMonData(&gWatanabePokemonCreatorState->pokemon, MON_DATA_HP_EV, gWatanabePokemonCreatorState->values + WATANABE_FIELD_HP_EV);
+    SetMonData(&gWatanabePokemonCreatorState->pokemon, MON_DATA_ATK_IV, gWatanabePokemonCreatorState->values + WATANABE_FIELD_ATK_IV);
+    SetMonData(&gWatanabePokemonCreatorState->pokemon, MON_DATA_ATK_EV, gWatanabePokemonCreatorState->values + WATANABE_FIELD_ATK_EV);
+    SetMonData(&gWatanabePokemonCreatorState->pokemon, MON_DATA_DEF_IV, gWatanabePokemonCreatorState->values + WATANABE_FIELD_DEF_IV);
+    SetMonData(&gWatanabePokemonCreatorState->pokemon, MON_DATA_DEF_EV, gWatanabePokemonCreatorState->values + WATANABE_FIELD_DEF_EV);
+    SetMonData(&gWatanabePokemonCreatorState->pokemon, MON_DATA_SPEED_IV, gWatanabePokemonCreatorState->values + WATANABE_FIELD_SPEED_IV);
+    SetMonData(&gWatanabePokemonCreatorState->pokemon, MON_DATA_SPEED_EV, gWatanabePokemonCreatorState->values + WATANABE_FIELD_SPEED_EV);
+    SetMonData(&gWatanabePokemonCreatorState->pokemon, MON_DATA_SPATK_IV, gWatanabePokemonCreatorState->values + WATANABE_FIELD_SPATK_IV);
+    SetMonData(&gWatanabePokemonCreatorState->pokemon, MON_DATA_SPATK_EV, gWatanabePokemonCreatorState->values + WATANABE_FIELD_SPATK_EV);
+    SetMonData(&gWatanabePokemonCreatorState->pokemon, MON_DATA_SPDEF_IV, gWatanabePokemonCreatorState->values + WATANABE_FIELD_SPDEF_IV);
+    SetMonData(&gWatanabePokemonCreatorState->pokemon, MON_DATA_SPDEF_EV, gWatanabePokemonCreatorState->values + WATANABE_FIELD_SPDEF_EV);
 
-    SetMonData(&gWatanabePokemonCreatorState->pokemon, MON_DATA_COOL, gWatanabePokemonCreatorState->values + 25);
-    SetMonData(&gWatanabePokemonCreatorState->pokemon, MON_DATA_BEAUTY, gWatanabePokemonCreatorState->values + 26);
-    SetMonData(&gWatanabePokemonCreatorState->pokemon, MON_DATA_CUTE, gWatanabePokemonCreatorState->values + 27);
-    SetMonData(&gWatanabePokemonCreatorState->pokemon, MON_DATA_SMART, gWatanabePokemonCreatorState->values + 28);
-    SetMonData(&gWatanabePokemonCreatorState->pokemon, MON_DATA_TOUGH, gWatanabePokemonCreatorState->values + 29);
-    SetMonData(&gWatanabePokemonCreatorState->pokemon, MON_DATA_SHEEN, gWatanabePokemonCreatorState->values + 30);
-    SetMonData(&gWatanabePokemonCreatorState->pokemon, MON_DATA_FRIENDSHIP, gWatanabePokemonCreatorState->values + 31);
-    SetMonData(&gWatanabePokemonCreatorState->pokemon, MON_DATA_POKERUS, gWatanabePokemonCreatorState->values + 32);
+    SetMonData(&gWatanabePokemonCreatorState->pokemon, MON_DATA_COOL, gWatanabePokemonCreatorState->values + WATANABE_FIELD_COOL);
+    SetMonData(&gWatanabePokemonCreatorState->pokemon, MON_DATA_BEAUTY, gWatanabePokemonCreatorState->values + WATANABE_FIELD_BEAUTY);
+    SetMonData(&gWatanabePokemonCreatorState->pokemon, MON_DATA_CUTE, gWatanabePokemonCreatorState->values + WATANABE_FIELD_CUTE);
+    SetMonData(&gWatanabePokemonCreatorState->pokemon, MON_DATA_SMART, gWatanabePokemonCreatorState->values + WATANABE_FIELD_SMART);
+    SetMonData(&gWatanabePokemonCreatorState->pokemon, MON_DATA_TOUGH, gWatanabePokemonCreatorState->values + WATANABE_FIELD_TOUGH);
+    SetMonData(&gWatanabePokemonCreatorState->pokemon, MON_DATA_SHEEN, gWatanabePokemonCreatorState->values + WATANABE_FIELD_SHEEN);
+    SetMonData(&gWatanabePokemonCreatorState->pokemon, MON_DATA_FRIENDSHIP, gWatanabePokemonCreatorState->values + WATANABE_FIELD_FRIENDSHIP);
+    SetMonData(&gWatanabePokemonCreatorState->pokemon, MON_DATA_POKERUS, gWatanabePokemonCreatorState->values + WATANABE_FIELD_POKERUS);
 
-    SetMonData(&gWatanabePokemonCreatorState->pokemon, MON_DATA_HELD_ITEM, gWatanabePokemonCreatorState->values + 11);
-    SetMonData(&gWatanabePokemonCreatorState->pokemon, MON_DATA_ABILITY_NUM, gWatanabePokemonCreatorState->values + 12);
+    SetMonData(&gWatanabePokemonCreatorState->pokemon, MON_DATA_HELD_ITEM, gWatanabePokemonCreatorState->values + WATANABE_FIELD_HELD_ITEM);
+    SetMonData(&gWatanabePokemonCreatorState->pokemon, MON_DATA_ABILITY_NUM, gWatanabePokemonCreatorState->values + WATANABE_FIELD_ABILITY_NUM);
 
-    SetMonData(&gWatanabePokemonCreatorState->pokemon, MON_DATA_STATUS, &gWatanabePokemonEditorStatusItems[gWatanabePokemonCreatorState->values[34]].data.byteValue);
+    SetMonData(&gWatanabePokemonCreatorState->pokemon, MON_DATA_STATUS, &gWatanabePokemonEditorStatusItems[gWatanabePokemonCreatorState->values[WATANABE_FIELD_STATUS]].data.byteValue);
 
-    SetMonData(&gWatanabePokemonCreatorState->pokemon, MON_DATA_IS_EGG, gWatanabePokemonCreatorState->values + 33);
-    if (gWatanabePokemonCreatorState->values[33])
+    SetMonData(&gWatanabePokemonCreatorState->pokemon, MON_DATA_IS_EGG, gWatanabePokemonCreatorState->values + WATANABE_FIELD_IS_EGG);
+    if (gWatanabePokemonCreatorState->values[WATANABE_FIELD_IS_EGG])
     {
         SetMonData(&gWatanabePokemonCreatorState->pokemon, MON_DATA_NICKNAME, eggName);
         language = LANGUAGE_JAPANESE;
