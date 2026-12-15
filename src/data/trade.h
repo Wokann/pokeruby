@@ -357,8 +357,8 @@ const u8 gText_MaleSymbol4[] = _("♂");
 const u8 gText_FemaleSymbol4[] = _("♀");
 const u8 gText_GenderlessSymbol[] = _("$");
 
-u8 *const unref_data_820C344 = gTileBuffer;
-const u8 unref_strings_820C348[][13] = {
+u8 *const gTradeTileBufferPtr = gTileBuffer;
+const u8 gText_TradeSetupMessagesJP[][13] = {
     _("かいめの そうしん"),
     _("かいめの じゅしん"),
     _("ポケモンアイコンセット"),
@@ -370,8 +370,8 @@ const u8 unref_strings_820C348[][13] = {
 };
 
 static const u8 sText_ShedinjaJP[] = _("ヌケニン");
-const u8 unref_string_0820C3B5[] = _("こうかんせいりつ     ");
-const u8 unref_string_0820C3C3[] = _("だめだたらしいよ     ");
+const u8 gText_TradeEstablishedJP[] = _("こうかんせいりつ     ");
+const u8 gText_TradeFailedJP[] = _("だめだたらしいよ     ");
 static const u8 sSelectedMonLevelGenderCoords[3][2] =
 {
     [TRADE_PLAYER]  = {4,  3},
