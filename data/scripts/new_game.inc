@@ -1,4 +1,4 @@
-EventScript_ResetAllBerryTrees: @ 19F940
+EventScript_ResetAllBerries: @ 19F940
 	setberrytree BERRY_TREE_ROUTE_102_ORAN, ITEM_TO_BERRY(ITEM_ORAN_BERRY), BERRY_STAGE_BERRIES
 	setberrytree BERRY_TREE_ROUTE_102_PECHA, ITEM_TO_BERRY(ITEM_PECHA_BERRY), BERRY_STAGE_BERRIES
 	setberrytree BERRY_TREE_ROUTE_104_ORAN_2, ITEM_TO_BERRY(ITEM_ORAN_BERRY), BERRY_STAGE_BERRIES
@@ -214,5 +214,5 @@ EventScript_ResetAllMapFlags:: @ 819FA81
 	setflag FLAG_HIDE_OLDALE_TOWN_RIVAL
 	setflag FLAG_HIDE_VICTORY_ROAD_EXIT_WALLY
 	setflag FLAG_HIDE_ROUTE_101_BOY
-	call EventScript_ResetAllBerryTrees
+	call EventScript_ResetAllBerries
 	end
