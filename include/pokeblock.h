@@ -22,6 +22,7 @@ enum
     PBLOCK_CLR_GOLD,
 };
 
+#ifndef __ASSEMBLER__
 enum
 {
     PBLOCK_COLOR,
@@ -70,5 +71,7 @@ bool8 AddPokeblock(const struct Pokeblock *pokeblock);
 
 void ChooseMonToGivePokeblock(struct Pokeblock *pokeblock, MainCallback callback);
 u8 GetPartyIdFromSelectionId_(u8 selectionId);
+
+#endif // __ASSEMBLER__
 
 #endif // GUARD_POKEBLOCK_H
