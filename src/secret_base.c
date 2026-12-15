@@ -19,6 +19,7 @@
 #include "constants/maps.h"
 #include "map_name_popup.h"
 #include "menu.h"
+#include "international_string_util.h"
 #include "item_menu.h"
 #include "menu_helpers.h"
 #include "metatile_behavior.h"

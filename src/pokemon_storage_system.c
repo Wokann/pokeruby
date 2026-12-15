@@ -1,4 +1,5 @@
 #include "global.h"
+#include "international_string_util.h"
 #include "load_save.h"
 #include "dma3.h"
 #include "palette.h"

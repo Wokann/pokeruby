@@ -12,6 +12,7 @@
 #include "m4a.h"
 #include "main.h"
 #include "menu.h"
+#include "international_string_util.h"
 #include "money.h"
 #include "overworld.h"
 #include "palette.h"
