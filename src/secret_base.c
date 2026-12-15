@@ -512,7 +512,7 @@ void InitSecretBaseAppearance(bool8 hidePC)
         for (x = 0; x < DECOR_MAX_SECRET_BASE; x++)
         {
             if (gSaveBlock1.secretBases[secretBaseIdx].decorations[x] > DECOR_NONE
-             && gSaveBlock1.secretBases[secretBaseIdx].decorations[x] <= DECOR_COUNT - 1
+             && gSaveBlock1.secretBases[secretBaseIdx].decorations[x] <= NUM_DECORATIONS
              && gDecorations[gSaveBlock1.secretBases[secretBaseIdx].decorations[x]].permission != DECORPERM_SPRITE)
             {
                 ShowDecorationOnMap(

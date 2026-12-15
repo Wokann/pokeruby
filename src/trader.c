@@ -83,6 +83,8 @@ void SetRecycledDecoration(u8 decorationId)
     VarSet(VAR_RECYCLE_GOODS, decorationId);
 }
 
+#define tNumDecorations data[1]
+
 void CreateAvailableDecorationsMenu(u8 taskId)
 {
     u8 i;
@@ -92,7 +94,7 @@ void CreateAvailableDecorationsMenu(u8 taskId)
 
     for (i = 0; i < NUM_TRADER_ITEMS; i++)
     {
-        if (trader->decorations[i])
+        if (trader->decorations[i] != DECOR_NONE)
         {
             numChoices++;
         }
@@ -102,9 +104,9 @@ void CreateAvailableDecorationsMenu(u8 taskId)
 
     for (i = 0; i < NUM_TRADER_ITEMS; i++)
     {
-        if (trader->decorations[i])
+        if (trader->decorations[i] != DECOR_NONE)
         {
-            if (trader->decorations[i] > DECOR_REGISTEEL_DOLL)
+            if (trader->decorations[i] > NUM_DECORATIONS)
             {
                 Menu_PrintText(gText_FiveMarks, 1, numDecorations * 2 + 2);
             }
@@ -119,12 +121,12 @@ void CreateAvailableDecorationsMenu(u8 taskId)
 
     Menu_PrintText(gText_Cancel2, 1, numDecorations * 2 + 2);
     InitMenu(0, 1, 2, numChoices, 0, 11);
-    gTasks[taskId].data[1] = numDecorations;
+    gTasks[taskId].tNumDecorations = numDecorations;
 }
 
 void Task_BufferDecorSelectionAndCloseWindow(u8 taskId, u8 decorationId)
 {
-    if (decorationId > DECOR_REGISTEEL_DOLL)
+    if (decorationId > NUM_DECORATIONS)
     {
         gSpecialVar_0x8004 = 0xFFFF;
     }
@@ -157,7 +159,7 @@ void Task_HandleGetDecorationMenuInput(u8 taskId)
     {
         PlaySE(SE_SELECT);
         gSpecialVar_0x8005 = Menu_GetCursorPos();
-        if (gTasks[taskId].data[1] == gSpecialVar_0x8005)
+        if (gTasks[taskId].tNumDecorations == gSpecialVar_0x8005)
         {
             Task_BufferDecorSelectionAndCloseWindow(taskId, DECOR_NONE);
         }
@@ -173,6 +175,8 @@ void Task_HandleGetDecorationMenuInput(u8 taskId)
         Task_BufferDecorSelectionAndCloseWindow(taskId, DECOR_NONE);
     }
 }
+
+#undef tNumDecorations
 
 void GetTraderTradedFlag(void)
 {
