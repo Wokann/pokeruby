@@ -411,7 +411,7 @@ void AnimTask_MoveAttackerMementoShadow(u8 taskId)
     struct BattleAnimBgData animBg;
     u16 i;
     u8 pos;
-    int var0;
+    int shadowBgMask;
     struct Task *task = &gTasks[taskId];
 
     task->data[7] = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_Y) + 31;
@@ -437,7 +437,7 @@ void AnimTask_MoveAttackerMementoShadow(u8 taskId)
         REG_BLDCNT = BLDCNT_TGT2_ALL | BLDCNT_EFFECT_BLEND | BLDCNT_TGT1_BG1;
         FillPalette(RGB_BLACK, BG_PLTT_ID(animBg.paletteId), PLTT_SIZE_4BPP);
         scanlineParams.dmaDest = &REG_BG1VOFS;
-        var0 = WINOUT_WIN01_BG1;
+        shadowBgMask = WINOUT_WIN01_BG1;
 
         if (!IsContest())
             gBattle_BG2_X += DISPLAY_WIDTH;
@@ -448,7 +448,7 @@ void AnimTask_MoveAttackerMementoShadow(u8 taskId)
         REG_BLDCNT = BLDCNT_TGT2_ALL | BLDCNT_EFFECT_BLEND | BLDCNT_TGT1_BG2;
         FillPalette(RGB_BLACK, BG_PLTT_ID(9), PLTT_SIZE_4BPP);
         scanlineParams.dmaDest = &REG_BG2VOFS;
-        var0 = WINOUT_WIN01_BG2;
+        shadowBgMask = WINOUT_WIN01_BG2;
 
         if (!IsContest())
             gBattle_BG1_X += DISPLAY_WIDTH;
@@ -474,7 +474,7 @@ void AnimTask_MoveAttackerMementoShadow(u8 taskId)
     ScanlineEffect_SetParams(scanlineParams);
 
     REG_WINOUT = WINOUT_WINOBJ_BG_ALL | WINOUT_WINOBJ_OBJ | WINOUT_WINOBJ_CLR
-        | (var0 ^ (WINOUT_WIN01_BG_ALL | WINOUT_WIN01_OBJ | WINOUT_WIN01_CLR));
+        | (shadowBgMask ^ (WINOUT_WIN01_BG_ALL | WINOUT_WIN01_OBJ | WINOUT_WIN01_CLR));
     REG_WININ = WININ_WIN0_BG_ALL | WININ_WIN0_OBJ | WININ_WIN0_CLR
         | WININ_WIN1_BG_ALL | WININ_WIN1_OBJ | WININ_WIN1_CLR;
     gBattle_WIN0H = WIN_RANGE(task->data[14], task->data[15]);
@@ -736,16 +736,16 @@ static void AnimTask_MoveTargetMementoShadow_Step(u8 taskId)
 
 static void DoMementoShadowEffect(struct Task *task)
 {
-    int var0, var1;
-    s16 var2;
+    int sourceYStep, sourceY;
+    s16 scanlineSpan;
     s16 i;
-    int var4;
+    int bgVOffset;
 
-    var2 = task->data[5] - task->data[4];
-    if (var2 != 0)
+    scanlineSpan = task->data[5] - task->data[4];
+    if (scanlineSpan != 0)
     {
-        var0 = task->data[13] / var2;
-        var1 = task->data[6] << 8;
+        sourceYStep = task->data[13] / scanlineSpan;
+        sourceY = task->data[6] << 8;
 
         for (i = 0; i < task->data[4]; i++)
         {
@@ -756,31 +756,31 @@ static void DoMementoShadowEffect(struct Task *task)
         {
             if (i >= 0)
             {
-                s16 var3 = (var1 >> 8) - i;
-                gScanlineEffectRegBuffers[gScanlineEffect.srcBuffer][i] = var3 + task->data[10];
+                s16 yOffset = (sourceY >> 8) - i;
+                gScanlineEffectRegBuffers[gScanlineEffect.srcBuffer][i] = yOffset + task->data[10];
             }
 
-            var1 += var0;
+            sourceY += sourceYStep;
         }
 
-        var4 = task->data[10] - (i - 159);
+        bgVOffset = task->data[10] - (i - 159);
         for (i = i; i < task->data[7]; i++)
         {
             if (i >= 0)
             {
-                gScanlineEffectRegBuffers[gScanlineEffect.srcBuffer][i] = var4;
-                var4--;
+                gScanlineEffectRegBuffers[gScanlineEffect.srcBuffer][i] = bgVOffset;
+                bgVOffset--;
             }
         }
     }
     else
     {
-        var4 = task->data[10] + 159;
+        bgVOffset = task->data[10] + 159;
         for (i = 0; i < 112; i++)
         {
-            gScanlineEffectRegBuffers[0][i] = var4;
-            gScanlineEffectRegBuffers[1][i] = var4;
-            var4--;
+            gScanlineEffectRegBuffers[0][i] = bgVOffset;
+            gScanlineEffectRegBuffers[1][i] = bgVOffset;
+            bgVOffset--;
         }
     }
 }
