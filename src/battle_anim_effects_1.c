@@ -13,6 +13,137 @@
 
 static void AnimMovePowderParticle(struct Sprite *sprite);
 static void AnimMovePowderParticle_Step(struct Sprite *sprite);
+static void AnimPowerAbsorptionOrb(struct Sprite *sprite);
+static void AnimSolarBeamBigOrb(struct Sprite *sprite);
+static void AnimSolarBeamSmallOrb(struct Sprite *sprite);
+static void AnimSolarBeamSmallOrb_Step(struct Sprite *sprite);
+static void AnimAbsorptionOrb(struct Sprite *sprite);
+static void AnimAbsorptionOrb_Step(struct Sprite *sprite);
+static void AnimHyperBeamOrb(struct Sprite *sprite);
+static void AnimHyperBeamOrb_Step(struct Sprite *sprite);
+static void AnimSporeParticle(struct Sprite *sprite);
+static void AnimSporeParticle_Step(struct Sprite *sprite);
+static void AnimPetalDanceBigFlower(struct Sprite *sprite);
+static void AnimPetalDanceBigFlower_Step(struct Sprite *sprite);
+static void AnimPetalDanceSmallFlower(struct Sprite *sprite);
+static void AnimPetalDanceSmallFlower_Step(struct Sprite *sprite);
+static void AnimRazorLeafParticle(struct Sprite *sprite);
+static void AnimRazorLeafParticle_Step1(struct Sprite *sprite);
+static void AnimRazorLeafParticle_Step2(struct Sprite *sprite);
+static void AnimLeechSeed(struct Sprite *sprite);
+static void AnimLeechSeed_Step(struct Sprite *sprite);
+static void AnimLeechSeedSprouts(struct Sprite *sprite);
+static void AnimTranslateLinearSingleSineWave(struct Sprite *sprite);
+static void AnimTranslateLinearSingleSineWave_Step(struct Sprite *sprite);
+static void AnimConstrictBinding(struct Sprite *sprite);
+static void AnimConstrictBinding_Step1(struct Sprite *sprite);
+static void AnimConstrictBinding_Step2(struct Sprite *sprite);
+static void AnimMimicOrb(struct Sprite *sprite);
+static void AnimIngrainRoot(struct Sprite *sprite);
+static void AnimFrenzyPlantRoot(struct Sprite *sprite);
+static void AnimRootFlickerOut(struct Sprite *sprite);
+static void AnimIngrainOrb(struct Sprite *sprite);
+static void AnimPresent(struct Sprite *sprite);
+static void AnimKnockOffItem(struct Sprite *sprite);
+static void AnimPresentHealParticle(struct Sprite *sprite);
+static void AnimItemSteal(struct Sprite *sprite);
+static void AnimItemSteal_Step1(struct Sprite *sprite);
+static void AnimItemSteal_Step2(struct Sprite *sprite);
+static void AnimItemSteal_Step3(struct Sprite *sprite);
+static void AnimTrickBag(struct Sprite *sprite);
+static void AnimTrickBag_Step1(struct Sprite *sprite);
+static void AnimTrickBag_Step2(struct Sprite *sprite);
+static void AnimTrickBag_Step3(struct Sprite *sprite);
+static void AnimFlyingParticle(struct Sprite *sprite);
+static void AnimFlyingParticle_Step(struct Sprite *sprite);
+static void AnimNeedleArmSpike(struct Sprite *sprite);
+static void AnimNeedleArmSpike_Step(struct Sprite *sprite);
+static void AnimSlidingHit(struct Sprite *sprite);
+static void AnimWhipHit(struct Sprite *sprite);
+static void AnimFlickeringPunch(struct Sprite *sprite);
+static void AnimCuttingSlice(struct Sprite *sprite);
+static void AnimAirCutterSlice(struct Sprite *sprite);
+static void AnimSlice_Step(struct Sprite *sprite);
+static void AnimCirclingMusicNote(struct Sprite *sprite);
+static void AnimCirclingMusicNote_Step(struct Sprite *sprite);
+static void AnimProtect(struct Sprite *sprite);
+static void AnimProtect_Step(struct Sprite *sprite);
+static void AnimMilkBottle(struct Sprite *sprite);
+static void AnimMilkBottle_Step1(struct Sprite *sprite);
+static void AnimMilkBottle_Step2(struct Sprite *sprite, int unk1, int unk2);
+static void AnimGrantingStars(struct Sprite *sprite);
+static void AnimSparklingStars(struct Sprite *sprite);
+static void AnimBubbleBurst(struct Sprite *sprite);
+static void AnimBubbleBurst_Step(struct Sprite *sprite);
+static void AnimSleepLetterZ(struct Sprite *sprite);
+static void AnimSleepLetterZ_Step(struct Sprite *sprite);
+static void AnimLockOnTarget(struct Sprite *sprite);
+static void AnimLockOnTarget_Step1(struct Sprite *sprite);
+static void AnimLockOnTarget_Step2(struct Sprite *sprite);
+static void AnimLockOnTarget_Step3(struct Sprite *sprite);
+static void AnimLockOnTarget_Step4(struct Sprite *sprite);
+static void AnimLockOnTarget_Step5(struct Sprite *sprite);
+static void AnimLockOnTarget_Step6(struct Sprite *sprite);
+static void AnimLockOnMoveTarget(struct Sprite *sprite);
+static void AnimBowMon(struct Sprite *sprite);
+static void AnimBowMon_Step1(struct Sprite *sprite);
+static void AnimBowMon_Step1_Callback(struct Sprite *sprite);
+static void AnimBowMon_Step2(struct Sprite *sprite);
+static void AnimBowMon_Step3(struct Sprite *sprite);
+static void AnimBowMon_Step4(struct Sprite *sprite);
+static void AnimBowMon_Step3_Callback(struct Sprite *sprite);
+static void AnimTipMon(struct Sprite *sprite);
+static void AnimTipMon_Step(struct Sprite *sprite);
+static void AnimSlashSlice(struct Sprite *sprite);
+static void AnimFalseSwipeSlice(struct Sprite *sprite);
+static void AnimFalseSwipeSlice_Step1(struct Sprite *sprite);
+static void AnimFalseSwipeSlice_Step2(struct Sprite *sprite);
+static void AnimFalseSwipeSlice_Step3(struct Sprite *sprite);
+static void AnimFalseSwipePositionedSlice(struct Sprite *sprite);
+static void AnimEndureEnergy(struct Sprite *sprite);
+static void AnimEndureEnergy_Step(struct Sprite *sprite);
+static void AnimSharpenSphere(struct Sprite *sprite);
+static void AnimSharpenSphere_Step(struct Sprite *sprite);
+static void AnimConversion(struct Sprite *sprite);
+static void AnimConversion2(struct Sprite *sprite);
+static void AnimConversion2_Step(struct Sprite *sprite);
+static void AnimMoon(struct Sprite *sprite);
+static void AnimMoon_Step(struct Sprite *sprite);
+static void AnimMoonlightSparkle(struct Sprite *sprite);
+static void AnimMoonlightSparkle_Step(struct Sprite *sprite);
+static void AnimHornHit(struct Sprite *sprite);
+static void AnimHornHit_Step(struct Sprite *sprite);
+static void AnimSuperFang(struct Sprite *sprite);
+static void AnimWavyMusicNotes(struct Sprite *sprite);
+static void AnimWavyMusicNotes_Step(struct Sprite *sprite);
+static void AnimWavyMusicNotes_CalcVelocity(s16 x, s16 y, s16 *velocX, s16 *velocY, s8 xSpeedFactor);
+static void AnimFlyingMusicNotes(struct Sprite *sprite);
+static void AnimFlyingMusicNotes_Step(struct Sprite *sprite);
+static void AnimBellyDrumHand(struct Sprite *sprite);
+static void AnimSlowFlyingMusicNotes(struct Sprite *sprite);
+static void AnimSlowFlyingMusicNotes_Step(struct Sprite *sprite);
+static void AnimThoughtBubble(struct Sprite *sprite);
+static void AnimThoughtBubble_Step(struct Sprite *sprite);
+static void AnimMetronomeFinger(struct Sprite *sprite);
+static void AnimMetronomeFinger_Step(struct Sprite *sprite);
+static void AnimFollowMeFinger(struct Sprite *sprite);
+static void AnimFollowMeFinger_Step1(struct Sprite *sprite);
+static void AnimFollowMeFinger_Step2(struct Sprite *sprite);
+static void AnimTauntFinger(struct Sprite *sprite);
+static void AnimTauntFinger_Step1(struct Sprite *sprite);
+static void AnimTauntFinger_Step2(struct Sprite *sprite);
+static void AnimMoveTwisterParticle_Step(struct Sprite *sprite);
+static void AnimTask_MoonlightEndFade_Step(u8 taskId);
+static void AnimTask_LeafBlade_Step(u8 taskId);
+static void AnimTask_DuplicateAndShrinkToPos_Step1(u8 taskId);
+static void AnimTask_DuplicateAndShrinkToPos_Step2(u8 taskId);
+static s16 LeafBladeGetPosFactor(struct Sprite *sprite);
+static void AnimTask_LeafBlade_Step2(struct Task *task, u8 taskId);
+static void AnimTask_LeafBlade_Step2_Callback(struct Sprite *sprite);
+static void AnimTask_SkullBashPositionSet(u8 taskId);
+static void AnimTask_SkullBashPositionReset(u8 taskId);
+static void AnimTask_DoubleTeam_Step(u8 taskId);
+static void AnimDoubleTeam(struct Sprite *sprite);
 
 const union AnimCmd gPowderParticlesAnimCmds[] =
 {
@@ -64,15 +195,6 @@ const struct SpriteTemplate gPoisonPowderParticleSpriteTemplate =
     .affineAnims = gDummySpriteAffineAnimTable,
     .callback = AnimMovePowderParticle,
 };
-
-static void AnimPowerAbsorptionOrb(struct Sprite *sprite);
-static void AnimSolarBeamBigOrb(struct Sprite *sprite);
-static void AnimSolarBeamSmallOrb(struct Sprite *sprite);
-static void AnimAbsorptionOrb(struct Sprite *sprite);
-static void AnimHyperBeamOrb(struct Sprite *sprite);
-static void AnimSolarBeamSmallOrb_Step(struct Sprite *sprite);
-static void AnimAbsorptionOrb_Step(struct Sprite *sprite);
-static void AnimHyperBeamOrb_Step(struct Sprite *sprite);
 
 const union AnimCmd gSolarBeamBigOrbAnimCmds1[] =
 {
@@ -243,10 +365,6 @@ const struct SpriteTemplate gHyperBeamOrbSpriteTemplate =
     .callback = AnimHyperBeamOrb,
 };
 
-static void AnimLeechSeed(struct Sprite *sprite);
-static void AnimLeechSeed_Step(struct Sprite *sprite);
-static void AnimLeechSeedSprouts(struct Sprite *sprite);
-
 const union AnimCmd gLeechSeedAnimCmds1[] =
 {
     ANIMCMD_FRAME(0, 1),
@@ -276,13 +394,6 @@ const struct SpriteTemplate gLeechSeedSpriteTemplate =
     .affineAnims = gDummySpriteAffineAnimTable,
     .callback = AnimLeechSeed,
 };
-
-static void AnimSporeParticle(struct Sprite *sprite);
-static void AnimPetalDanceBigFlower(struct Sprite *sprite);
-static void AnimPetalDanceSmallFlower(struct Sprite *sprite);
-static void AnimSporeParticle_Step(struct Sprite *sprite);
-static void AnimPetalDanceBigFlower_Step(struct Sprite *sprite);
-static void AnimPetalDanceSmallFlower_Step(struct Sprite *sprite);
 
 const union AnimCmd gSporeParticleAnimCmds1[] =
 {
@@ -356,13 +467,6 @@ const struct SpriteTemplate gPetalDanceSmallFlowerSpriteTemplate =
     .affineAnims = gDummySpriteAffineAnimTable,
     .callback = AnimPetalDanceSmallFlower,
 };
-
-static void AnimRazorLeafParticle(struct Sprite *sprite);
-static void AnimTranslateLinearSingleSineWave(struct Sprite *sprite);
-static void AnimRazorLeafParticle_Step1(struct Sprite *sprite);
-static void AnimRazorLeafParticle_Step2(struct Sprite *sprite);
-static void AnimTranslateLinearSingleSineWave_Step(struct Sprite *sprite);
-static void AnimMoveTwisterParticle_Step(struct Sprite *sprite);
 
 // leaf
 // Used by Razor Leaf and Twister.
@@ -463,10 +567,6 @@ const struct SpriteTemplate gSwiftStarSpriteTemplate =
     .callback = AnimTranslateLinearSingleSineWave,
 };
 
-static void AnimConstrictBinding(struct Sprite *sprite);
-static void AnimConstrictBinding_Step1(struct Sprite *sprite);
-static void AnimConstrictBinding_Step2(struct Sprite *sprite);
-
 // tendrils
 // Used by Constrict.
 
@@ -524,12 +624,7 @@ const struct SpriteTemplate gConstrictBindingSpriteTemplate =
     .callback = AnimConstrictBinding,
 };
 
-static void AnimTask_DuplicateAndShrinkToPos_Step1(u8 taskId);
-static void AnimTask_DuplicateAndShrinkToPos_Step2(u8 taskId);
-
 extern const union AnimCmd *const gPowerAbsorptionOrbAnimTable[];
-
-static void AnimMimicOrb(struct Sprite *sprite);
 
 // copy_orb
 // Used in Mimic.
@@ -570,10 +665,6 @@ BSS_DATA struct {
 } gFrenzyPlantRootData;
 BSS_DATA u16 gUnusedOverheatData[6];
 BSS_DATA u32 filler_0300073c;
-
-static void AnimIngrainRoot(struct Sprite *sprite);
-static void AnimFrenzyPlantRoot(struct Sprite *sprite);
-static void AnimRootFlickerOut(struct Sprite *sprite);
 
 // roots
 // Used by Ingrain and Frenzy Plant.
@@ -642,8 +733,6 @@ const struct SpriteTemplate gFrenzyPlantRootSpriteTemplate =
     .callback = AnimFrenzyPlantRoot,
 };
 
-static void AnimIngrainOrb(struct Sprite *sprite);
-
 // osmose
 // Used by Ingrain.
 
@@ -669,9 +758,6 @@ const struct SpriteTemplate gIngrainOrbSpriteTemplate =
     .affineAnims = gDummySpriteAffineAnimTable,
     .callback = AnimIngrainOrb,
 };
-
-static void AnimPresent(struct Sprite *sprite);
-static void AnimKnockOffItem(struct Sprite *sprite);
 
 // hop (where a sprite "hops" across the screen)
 // Used by Present, Trick, and the item knock off effect.
@@ -731,8 +817,6 @@ const struct SpriteTemplate gKnockOffItemSpriteTemplate =
     .callback = AnimKnockOffItem,
 };
 
-static void AnimPresentHealParticle(struct Sprite *sprite);
-
 // heal (healing sparkles on a Pokemon)
 // Used in Present, if the move heals instead of damages.
 
@@ -761,14 +845,8 @@ const struct SpriteTemplate gPresentHealParticleSpriteTemplate =
     .callback = AnimPresentHealParticle,
 };
 
-static void InitItemBagData(struct Sprite *sprite, s16 c);
-extern bool8 moveAlongLinearPath(struct Sprite *sprite);
-static void AnimItemSteal_Step2(struct Sprite *sprite);
 extern const union AnimCmd *const gFallingBagAnimTable[];
 extern const union AffineAnimCmd *const gFallingBagAffineAnimTable[];
-
-static void AnimItemSteal(struct Sprite *sprite);
-static void AnimItemSteal_Step3(struct Sprite *sprite);
 
 // hop_2
 // Used in item steal.
@@ -787,11 +865,6 @@ const struct SpriteTemplate gItemStealSpriteTemplate =
 extern const union AffineAnimCmd gFallingBagAffineAnimCmds1[];
 extern const union AffineAnimCmd gFallingBagAffineAnimCmds2[];
 extern const union AnimCmd *const gFallingBagAnimTable[];
-
-static void AnimTrickBag(struct Sprite *sprite);
-static void AnimTrickBag_Step1(struct Sprite *sprite);
-static void AnimTrickBag_Step2(struct Sprite *sprite);
-static void AnimTrickBag_Step3(struct Sprite *sprite);
 
 // switch (makes an item and circles it from side to side on the field.)
 // Used in Trick.
@@ -844,11 +917,6 @@ const s8 gTrickBagCoordinates[][3] =
     {0, 16,   0},
     {0,  0, 127},
 };
-
-static void AnimTask_LeafBlade_Step(u8 taskId);
-static s16 LeafBladeGetPosFactor(struct Sprite *sprite);
-static void AnimTask_LeafBlade_Step2(struct Task *task, u8 taskId);
-static void AnimTask_LeafBlade_Step2_Callback(struct Sprite *sprite);
 
 // flying_path (guides a sprite along a specific path.)
 // Used by Leaf Blade.
@@ -919,9 +987,6 @@ const struct SpriteTemplate gLeafBladeSpriteTemplate =
 
 extern const union AnimCmd *const gPetalDanceSmallFlowerAnimTable[];
 extern const union AnimCmd *const gPetalDanceBigFlowerAnimTable[];
-
-static void AnimFlyingParticle(struct Sprite *sprite);
-static void AnimFlyingParticle_Step(struct Sprite *sprite);
 
 // flying_petals (petals fly across the screen.)
 // Used by Aromatherapy.
@@ -1035,9 +1100,6 @@ const u16 gMagicalLeafBlendColors[] =
     RGB(22, 21, 31),
 };
 
-static void AnimNeedleArmSpike(struct Sprite *sprite);
-static void AnimNeedleArmSpike_Step(struct Sprite *sprite);
-
 // homing (the spinning effect of sprites going inward in a static rotation.)
 // Used by Needle Arm.
 
@@ -1051,9 +1113,6 @@ const struct SpriteTemplate gNeedleArmSpikeSpriteTemplate =
     .affineAnims = gDummySpriteAffineAnimTable,
     .callback = AnimNeedleArmSpike,
 };
-
-static void AnimSlidingHit(struct Sprite *sprite);
-static void AnimWhipHit(struct Sprite *sprite);
 
 // whip (does a hitting animation that uses a rotating sprite to invoke the sprite getting hit.)
 // Used by Slam and Vine Whip.
@@ -1141,8 +1200,6 @@ static const struct SpriteTemplate sSlidingHit2SpriteTemplate =
     .callback = AnimSlidingHit,
 };
 
-static void AnimFlickeringPunch(struct Sprite *sprite);
-
 // unused effect file.
 // Seems to be a beta effect for Beat Up, possibly.
 
@@ -1208,10 +1265,6 @@ static const struct SpriteTemplate sFlickeringPunchSpriteTemplate =
     .callback = AnimFlickeringPunch,
 };
 
-static void AnimCuttingSlice(struct Sprite *sprite);
-static void AnimAirCutterSlice(struct Sprite *sprite);
-static void AnimSlice_Step(struct Sprite *sprite);
-
 const union AnimCmd gCuttingSliceAnimCmds[] =
 {
     ANIMCMD_FRAME(0, 5),
@@ -1247,9 +1300,6 @@ const struct SpriteTemplate gAirCutterSliceSpriteTemplate =
     .affineAnims = gDummySpriteAffineAnimTable,
     .callback = AnimAirCutterSlice,
 };
-
-static void AnimCirclingMusicNote(struct Sprite *sprite);
-static void AnimCirclingMusicNote_Step(struct Sprite *sprite);
 
 // unused_2 (unknown effect with music notes.)
 // possibly another unused effect. Unknown usage.
@@ -1339,9 +1389,6 @@ static const struct SpriteTemplate sCirclingMusicNoteSpriteTemplate =
     .callback = AnimCirclingMusicNote,
 };
 
-static void AnimProtect(struct Sprite *sprite);
-static void AnimProtect_Step(struct Sprite *sprite);
-
 // shield
 // Used by Protect.
 
@@ -1355,10 +1402,6 @@ const struct SpriteTemplate gProtectSpriteTemplate =
     .affineAnims = gDummySpriteAffineAnimTable,
     .callback = AnimProtect,
 };
-
-static void AnimMilkBottle(struct Sprite *sprite);
-static void AnimMilkBottle_Step1(struct Sprite *sprite);
-static void AnimMilkBottle_Step2(struct Sprite *sprite, int unk1, int unk2);
 
 // bottle (shows a bottle swinging back and forth.)
 // Used by Milk Drink.
@@ -1395,9 +1438,6 @@ const struct SpriteTemplate gMilkBottleSpriteTemplate =
     .affineAnims = gMilkBottleAffineAnimTable,
     .callback = AnimMilkBottle,
 };
-
-static void AnimGrantingStars(struct Sprite *sprite);
-static void AnimSparklingStars(struct Sprite *sprite);
 
 // glitter (the sparkling effect seen on Pokemon, usually after healing or a beneficial effect.)
 // Used by Heal Bell, Cosmic Power, and Aromatherapy.
@@ -1441,9 +1481,6 @@ const struct SpriteTemplate gSparklingStarsSpriteTemplate =
     .affineAnims = gDummySpriteAffineAnimTable,
     .callback = AnimSparklingStars,
 };
-
-static void AnimBubbleBurst(struct Sprite *sprite);
-static void AnimBubbleBurst_Step(struct Sprite *sprite);
 
 // unused_3 (seems to be some sort of popping effect with a growing diamond shape)
 
@@ -1489,9 +1526,6 @@ static const struct SpriteTemplate sBubbleBurstSpriteTemplate =
     .affineAnims = gDummySpriteAffineAnimTable,
     .callback = AnimBubbleBurst,
 };
-
-static void AnimSleepLetterZ(struct Sprite *sprite);
-static void AnimSleepLetterZ_Step(struct Sprite *sprite);
 
 // sleep (the "ZZZ" graphical effect)
 // Used by Rest and the sleep turn when the Pokemon is still asleep.
@@ -1552,15 +1586,6 @@ const struct SpriteTemplate gSleepLetterZSpriteTemplate =
     .callback = AnimSleepLetterZ,
 };
 
-static void AnimLockOnTarget(struct Sprite *sprite);
-static void AnimLockOnMoveTarget(struct Sprite *sprite);
-static void AnimLockOnTarget_Step1(struct Sprite *sprite);
-static void AnimLockOnTarget_Step2(struct Sprite *sprite);
-static void AnimLockOnTarget_Step3(struct Sprite *sprite);
-static void AnimLockOnTarget_Step4(struct Sprite *sprite);
-static void AnimLockOnTarget_Step5(struct Sprite *sprite);
-static void AnimLockOnTarget_Step6(struct Sprite *sprite);
-
 // scan
 // Used by Lock-On.
 
@@ -1594,18 +1619,6 @@ const s8 gInclineMonCoordTable[][2] =
     { 32, -32},
 };
 
-static void AnimBowMon(struct Sprite *sprite);
-static void AnimTipMon(struct Sprite *sprite);
-static void AnimBowMon_Step1(struct Sprite *sprite);
-static void AnimBowMon_Step1_Callback(struct Sprite *sprite);
-static void AnimBowMon_Step2(struct Sprite *sprite);
-static void AnimBowMon_Step3(struct Sprite *sprite);
-static void AnimBowMon_Step3_Callback(struct Sprite *sprite);
-static void AnimBowMon_Step4(struct Sprite *sprite);
-static void AnimTipMon_Step(struct Sprite *sprite);
-static void AnimTask_SkullBashPositionSet(u8 taskId);
-static void AnimTask_SkullBashPositionReset(u8 taskId);
-
 // lunge_1 (makes the pokemon sprite do a "lunge" where it leans back to attack, usually with its head or horn.)
 // Used in Drill Peck, Headbutt, Horn Attack, and Horn Drill.
 
@@ -1630,13 +1643,6 @@ static const struct SpriteTemplate sTipMonSpriteTemplate =
     .affineAnims = gDummySpriteAffineAnimTable,
     .callback = AnimTipMon,
 };
-
-static void AnimSlashSlice(struct Sprite *sprite);
-static void AnimFalseSwipeSlice(struct Sprite *sprite);
-static void AnimFalseSwipePositionedSlice(struct Sprite *sprite);
-static void AnimFalseSwipeSlice_Step1(struct Sprite *sprite);
-static void AnimFalseSwipeSlice_Step2(struct Sprite *sprite);
-static void AnimFalseSwipeSlice_Step3(struct Sprite *sprite);
 
 // slash (a cutting animation)
 // Used in Slash and False Swipe.
@@ -1695,9 +1701,6 @@ const struct SpriteTemplate gFalseSwipePositionedSliceSpriteTemplate =
     .callback = AnimFalseSwipePositionedSlice,
 };
 
-static void AnimEndureEnergy(struct Sprite *sprite);
-static void AnimEndureEnergy_Step(struct Sprite *sprite);
-
 // brace (the Pokemon prepares to endure a hit)
 // Used in Endure.
 
@@ -1725,9 +1728,6 @@ const struct SpriteTemplate gEndureEnergySpriteTemplate =
     .affineAnims = gDummySpriteAffineAnimTable,
     .callback = AnimEndureEnergy,
 };
-
-static void AnimSharpenSphere(struct Sprite *sprite);
-static void AnimSharpenSphere_Step(struct Sprite *sprite);
 
 // cube (shows a sphere sharpening into a cube.)
 // Used in Sharpen.
@@ -1766,10 +1766,6 @@ const struct SpriteTemplate gSharpenSphereSpriteTemplate =
     .affineAnims = gDummySpriteAffineAnimTable,
     .callback = AnimSharpenSphere,
 };
-
-static void AnimConversion(struct Sprite *sprite);
-static void AnimConversion2(struct Sprite *sprite);
-static void AnimConversion2_Step(struct Sprite *sprite);
 
 // tile_in (flips a white tile from the scene into facing the player.)
 // Used in Conversion.
@@ -1872,9 +1868,6 @@ const struct SpriteTemplate gConversion2SpriteTemplate =
     .callback = AnimConversion2,
 };
 
-static void AnimMoon(struct Sprite *sprite);
-static void AnimMoon_Step(struct Sprite *sprite);
-
 // moon (shows a moon image.)
 // Used in Moonlight.
 
@@ -1888,9 +1881,6 @@ const struct SpriteTemplate gMoonSpriteTemplate =
     .affineAnims = gDummySpriteAffineAnimTable,
     .callback = AnimMoon,
 };
-
-static void AnimMoonlightSparkle(struct Sprite *sprite);
-static void AnimMoonlightSparkle_Step(struct Sprite *sprite);
 
 // twinkle (a tiny twinkling star appears above the Pokemon and descends toward the Pokemon.)
 // Used in Moonlight.
@@ -1922,11 +1912,6 @@ const struct SpriteTemplate gMoonlightSparkleSpriteTemplate =
 
 extern const struct SpriteTemplate gMoonSpriteTemplate;
 extern const struct SpriteTemplate gMoonlightSparkleSpriteTemplate;
-
-static void AnimTask_MoonlightEndFade_Step(u8 taskId);
-
-static void AnimHornHit(struct Sprite *sprite);
-static void AnimHornHit_Step(struct Sprite *sprite);
 
 // strike (A red strike towards the opponent.)
 // Used in Horn Attack, Fury Attack, and Horn Drill.
@@ -1971,11 +1956,6 @@ const struct SpriteTemplate gHornHitSpriteTemplate =
     .callback = AnimHornHit,
 };
 
-static void AnimTask_DoubleTeam_Step(u8 taskId);
-static void AnimDoubleTeam(struct Sprite *sprite);
-
-static void AnimSuperFang(struct Sprite *sprite);
-
 // fang
 // Used by Super Fang (and probably Hyper Fang, but the actual callbacks are not in this file.)
 // (Look into this one later.)
@@ -2004,15 +1984,6 @@ const struct SpriteTemplate gSuperFangSpriteTemplate =
     .affineAnims = gDummySpriteAffineAnimTable,
     .callback = AnimSuperFang,
 };
-
-static void AnimWavyMusicNotes(struct Sprite *sprite);
-static void AnimFlyingMusicNotes(struct Sprite *sprite);
-static void AnimBellyDrumHand(struct Sprite *sprite);
-static void AnimSlowFlyingMusicNotes(struct Sprite *sprite);
-static void AnimWavyMusicNotes_CalcVelocity(s16 x, s16 y, s16 *velocX, s16 *velocY, s8 xSpeedFactor);
-static void AnimWavyMusicNotes_Step(struct Sprite *sprite);
-static void AnimFlyingMusicNotes_Step(struct Sprite *sprite);
-static void AnimSlowFlyingMusicNotes_Step(struct Sprite *sprite);
 
 const union AnimCmd gWavyMusicNotesAnimCmds1[] =
 {
@@ -2150,9 +2121,6 @@ const struct SpriteTemplate gSlowFlyingMusicNotesSpriteTemplate =
     .callback = AnimSlowFlyingMusicNotes,
 };
 
-static void AnimThoughtBubble(struct Sprite *sprite);
-static void AnimThoughtBubble_Step(struct Sprite *sprite);
-
 // thought (thought bubble)
 // Used in Metronome and Taunt.
 
@@ -2210,15 +2178,6 @@ const struct SpriteTemplate gThoughtBubbleSpriteTemplate =
     .affineAnims = gDummySpriteAffineAnimTable,
     .callback = AnimThoughtBubble,
 };
-
-static void AnimMetronomeFinger(struct Sprite *sprite);
-static void AnimFollowMeFinger(struct Sprite *sprite);
-static void AnimTauntFinger(struct Sprite *sprite);
-static void AnimMetronomeFinger_Step(struct Sprite *sprite);
-static void AnimFollowMeFinger_Step1(struct Sprite *sprite);
-static void AnimFollowMeFinger_Step2(struct Sprite *sprite);
-static void AnimTauntFinger_Step1(struct Sprite *sprite);
-static void AnimTauntFinger_Step2(struct Sprite *sprite);
 
 // wave_finger
 // Used by Metronome, Follow Me, and Taunt.
