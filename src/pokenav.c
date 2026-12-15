@@ -48,22 +48,13 @@ static EWRAM_DATA u8 sRegionMapLinkLandmarkPrintState[4] = {};
 static EWRAM_DATA u16 sPokenavRibbonDescriptionId = 0;
 
 extern const u8 gTrainerEyesList_Pal[];
-extern const u16 gPokenavTrainerEyesListBg_Pal[];
 extern const u16 gMonRibbonListFramePal[];
-extern const u8 gPokenavListBackground_Tilemap[];
 extern const u8 gTrainerEyesMisc_Gfx[];
-extern const u8 gPokenavTrainerEyesListBottom_Tilemap[];
-extern const u8 gPokenavTrainerEyesListTop_Tilemap[];
-extern const u8 gPokenavListInfo_Tilemap[];
 extern const u16 gConditionSearchResultFramePal[];
 extern const u8 gTrainerEyesMisc_Pal[];
 extern const u16 gPokenavListBackground_Pal[];
-extern const u8 gPokenavConditionSearch2_Gfx[];
 extern const u16 gConditionGraphData_Pal[];
-extern const u8 gGraphData_Tilemap[];
 extern const u8 *const gPokenavCityMaps[][2];
-extern const u16 gRegionMapCityZoomTiles_Pal[];
-extern const u8 gRegionMapCityZoomTiles_Gfx[];
 extern const u16 gPokenavBgDotsPal[];
 extern const u8 *const gPokenavMainMenuDescriptions[];
 extern const u8 *const gPokenavConditionMenuDescriptions[];
@@ -77,40 +68,24 @@ extern const u8 gPokenavDeviceBgTiles[];
 extern const u16 gPokenavDeviceBgPal[];
 extern const u16 gPokenavMessageBox_Pal[];
 extern const u8 gPokenavMessageBox_Tilemap[];
-extern const u8 gPokenavHoennMapMisc_Gfx[];
-extern const u16 gPokenavHoennMap1_Pal[];
 extern void (*const gPokenavListRowPrinters[])(u16, u16);
 extern const u8 gTrainerEyesRematchIcon_Tilemap[];
 extern const u8 gTrainerEyesBlankRematchIcon_Tilemap[];
 extern const u8 *const gTrainerEyeDescriptions[];
 extern const u8 gRibbonIconsSmall_Gfx[];
-extern const u16 gPokenavRibbonsSummaryBg_Pal[];
 extern const u16 gPokenavRibbonsSummary_Pal[];
 extern const u16 gRibbonIconPalettes[][16];
 extern const u16 gRibbonGfxData[][2];
 extern const u8 *const gRibbonDescriptionPointers[][2];
 extern const u8 *const gGiftRibbonDescriptionPointers[][2];
-extern const u8 gPokenavMonInfoHeader_Tilemap[];
-extern const u8 gPokenavRibbonPokeView_Gfx[];
 extern const u16 gMonFrame_Pal[];
 extern const u16 gPokenavRibbonsMonFrame_Pal[];
-extern const u8 gPokenavMenuOptions_Gfx[];
-extern const u8 gPokenavConditionMenu_Gfx[];
-extern const u8 gPokenavConditionSearch_Gfx[];
 extern const struct SpriteTemplate gMenuOptionSpriteTemplate;
 extern const union AffineAnimCmd *const gAffineAnims_MenuOptionZoom[];
 extern const u16 gPokenavMenuOptionBlendAlphas[];
-extern const u16 gPokenavMenuOptions1_Pal[];
-extern const u16 gPokenavMenuOptions2_Pal[];
-extern const u16 gPokenavConditionMenu_Pal[];
-extern const u16 gPokenavCondition6_Pal[];
-extern const u16 gPokenavCondition7_Pal[];
 extern const struct SpriteSheet gSpriteSheet_PokenavBlueLight;
 extern const struct SpritePalette gSpritePalette_PokenavBlueLight;
 extern const struct SpriteTemplate gRematchBlueLightSpriteTemplate;
-extern const u8 gPokenavConditionMenuOptions_Gfx[];
-extern const u8 gPokenavConditionMenuOptions2_Gfx[];
-extern const u8 gPokenavTrainersEyesHeader_Gfx[];
 extern const struct SpritePalette gLeftHeaderSpritePalettes[];
 extern const struct SpriteTemplate gSubmenuLeftHeaderSpriteTemplate;
 extern const struct SpriteTemplate gSubmenuLeftHeaderAltPaletteSpriteTemplate;
@@ -186,7 +161,7 @@ bool8 LoadPokenavBackgroundStep(void)
         LZ77UnCompVram(gPokenavBackground_Tilemap, BG_SCREEN_ADDR(27));
         break;
     case 2:
-        LoadPalette(gPokenavHoennMap1_Pal, BG_PLTT_ID(1), PLTT_SIZE_4BPP);
+        LoadPalette(gPokenavHoennMap_Pal, BG_PLTT_ID(1), PLTT_SIZE_4BPP);
         break;
     case 3:
         InitPokenavPaletteGradient(0);
@@ -998,7 +973,7 @@ bool8 LoadPokenavListScreenStep(void)
         LZ77UnCompVram(gPokenavListBackground_Tilemap, BG_SCREEN_ADDR(29));
         break;
     case 6:
-        LZ77UnCompVram(gPokenavConditionSearch2_Gfx, BG_CHAR_ADDR(2));
+        LZ77UnCompVram(gConditionSearchResultTiles, BG_CHAR_ADDR(2));
         break;
     case 7:
         LoadPalette(gPokenavListBackground_Pal, BG_PLTT_ID(11), PLTT_SIZE_4BPP);
@@ -1868,7 +1843,7 @@ bool8 LoadPokenavMenuOptionGfxStep(void)
         gPokenavState->menuOptionBlendMode = 0;
         break;
     case 1:
-        LZ77UnCompWram(gPokenavMenuOptions_Gfx, gPokenavState->menuOptionsGfx);
+        LZ77UnCompWram(gPokenavOptions_Gfx, gPokenavState->menuOptionsGfx);
         break;
     case 2:
         LZ77UnCompWram(gPokenavConditionMenu_Gfx, gPokenavState->conditionMenuGfx);
@@ -2295,10 +2270,10 @@ void LoadPokenavOptionPalettes(u8 menuType)
     switch (menuType)
     {
     case 0:
-        spritePalette.data = gPokenavMenuOptions1_Pal;
+        spritePalette.data = gPokenavOptions_Pal;
         spritePalette.tag = 0;
         LoadSpritePalette(&spritePalette);
-        spritePalette.data = gPokenavMenuOptions2_Pal;
+        spritePalette.data = gPokenavOptionsAlt_Pal;
         spritePalette.tag = 0x1;
         break;
     case 1:
@@ -2306,10 +2281,10 @@ void LoadPokenavOptionPalettes(u8 menuType)
         spritePalette.tag = 0x0;
         break;
     case 2:
-        spritePalette.data = gPokenavCondition6_Pal;
+        spritePalette.data = gPokenavConditionSearch_Pal;
         spritePalette.tag = 0;
         LoadSpritePalette(&spritePalette);
-        spritePalette.data = gPokenavCondition7_Pal;
+        spritePalette.data = gPokenavConditionSearchAlt_Pal;
         spritePalette.tag = 0x1;
         break;
     default:
@@ -2385,13 +2360,13 @@ bool8 LoadPokenavMenuHeaderGfxStep(void)
         LZ77UnCompWram(gPokenavLeftHeaderHoennMap_Gfx, gPokenavState->hoennMapHeaderGfx);
         break;
     case 4:
-        LZ77UnCompWram(gPokenavConditionMenuOptions_Gfx, gPokenavState->searchHeaderGfx);
+        LZ77UnCompWram(gPokenavLeftHeadersSearchToCute_Gfx, gPokenavState->searchHeaderGfx);
         break;
     case 5:
-        LZ77UnCompWram(gPokenavConditionMenuOptions2_Gfx, gPokenavState->smartHeaderGfx);
+        LZ77UnCompWram(gPokenavLeftHeadersSmartToCool_Gfx, gPokenavState->smartHeaderGfx);
         break;
     case 6:
-        LZ77UnCompWram(gPokenavTrainersEyesHeader_Gfx, gPokenavState->trainerEyesHeaderGfx);
+        LZ77UnCompWram(gPokenavLeftHeaderTrainersEyes_Gfx, gPokenavState->trainerEyesHeaderGfx);
         break;
     case 7:
         LoadSpritePalettes(gLeftHeaderSpritePalettes);
