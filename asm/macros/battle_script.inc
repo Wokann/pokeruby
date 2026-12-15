@@ -1254,11 +1254,6 @@
 	.byte B_SCR_OP_FINISHTURN
 	.endm
 
-	.macro trainerslideout bank
-	.byte 0xf8
-	.byte \bank
-	.endm
-
 @ various command changed to more readable macros
 	.macro cancelmultiturnmoves battler:req
 	various \battler, VARIOUS_CANCEL_MULTI_TURN_MOVES
@@ -1286,86 +1281,6 @@
 
 	.macro updatechoicemoveonlvlup battler:req
 	various \battler, VARIOUS_UPDATE_CHOICE_MOVE_ON_LVL_UP
-	.endm
-
-	.macro various7 bank
-	various \bank, 7
-	.endm
-
-	.macro various8 bank
-	various \bank, 8
-	.endm
-
-	.macro various9 bank
-	various \bank, 9
-	.endm
-
-	.macro various10 bank
-	various \bank, 10
-	.endm
-
-	.macro various11 bank
-	various \bank, 11
-	.endm
-
-	.macro various12 bank
-	various \bank, 12
-	.endm
-
-	.macro forfeityesnobox battler:req
-	various \battler, VARIOUS_EMIT_YESNOBOX
-	.endm
-
-	.macro various14 bank
-	various \bank, 14
-	.endm
-
-	.macro various15 bank
-	various \bank, 15
-	.endm
-
-	.macro various16 bank
-	various \bank, 16
-	.endm
-
-	.macro various17 bank
-	various \bank, 17
-	.endm
-
-	.macro waitcry battler:req
-	various \battler, VARIOUS_WAIT_CRY
-	.endm
-
-	.macro returnopponentmon1toball battler:req
-	various \battler, VARIOUS_RETURN_OPPONENT_MON1
-	.endm
-
-	.macro returnopponentmon2toball battler:req
-	various \battler, VARIOUS_RETURN_OPPONENT_MON2
-	.endm
-
-	.macro various21 bank
-	various \bank, 21
-	.endm
-
-	.macro various22 bank
-	various \bank, 22
-	.endm
-
-	.macro various23 bank
-	various \bank, 23
-	.endm
-
-	.macro various24 bank
-	various \bank, 24
-	.endm
-
-	.macro setoutcomeonteleport battler:req
-	various \battler, VARIOUS_SET_TELEPORT_OUTCOME
-	.endm
-
-	.macro playtrainerdefeatbgm battler:req
-	various \battler, VARIOUS_PLAY_TRAINER_DEFEATED_MUSIC
 	.endm
 
 @ helpful macros
