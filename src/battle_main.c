@@ -1435,12 +1435,12 @@ void CB2_InitDebugBattlePartyEditor(void)
 	}
 }
 
-void FillDebugBattleTextBuffer(u8 value, u8 count)
+void FillDebugBattleTextBuffer(u8 fillByte, u8 count)
 {
     s32 i;
 
     for (i = 0; i < count; i++)
-        gBattleTextBuff1[i] = value;
+        gBattleTextBuff1[i] = fillByte;
     gBattleTextBuff1[i] = B_BUFF_EOS;
 }
 
@@ -1508,7 +1508,7 @@ void AdjustDebugBattleModeDigits(u8 adjustment)
 
 void CB2_DebugBattlePartyEditor(void)
 {
-    s32 r5;
+    s32 moveSlotOrOptions;
 
     if (gMain.heldKeysRaw == (L_BUTTON | SELECT_BUTTON))
         DoSoftReset();
@@ -1529,10 +1529,10 @@ void CB2_DebugBattlePartyEditor(void)
               gDebugBattlePartyData[0][0 * 5 + 1],
               USE_RANDOM_IVS,
               FALSE, 0, OT_ID_PLAYER_ID, 0);
-            for (r5 = 0; r5 < MAX_MON_MOVES; r5++)
+            for (moveSlotOrOptions = 0; moveSlotOrOptions < MAX_MON_MOVES; moveSlotOrOptions++)
             {
-                SetMonData(&gPlayerParty[0], MON_DATA_MOVE1 + r5, &gDebugBattlePartyMoves[0][0][r5]);
-                SetMonData(&gPlayerParty[0], MON_DATA_PP1 + r5, &gBattleMoves[gDebugBattlePartyMoves[0][0][r5]].pp);
+                SetMonData(&gPlayerParty[0], MON_DATA_MOVE1 + moveSlotOrOptions, &gDebugBattlePartyMoves[0][0][moveSlotOrOptions]);
+                SetMonData(&gPlayerParty[0], MON_DATA_PP1 + moveSlotOrOptions, &gBattleMoves[gDebugBattlePartyMoves[0][0][moveSlotOrOptions]].pp);
             }
             switch (gDebugBattlePartyData[0][DEBUG_BATTLE_FIELD_TYPE_AND_ENVIRONMENT])
             {
@@ -1548,12 +1548,12 @@ void CB2_DebugBattlePartyEditor(void)
         if (gDebugBattlePartyEditorColumn == 1 && gDebugBattlePartyEditorRow == 6)
         {
             // This is really weird
-            r5 = (gSaveBlock2.optionsBattleSceneOff | (gSaveBlock2.optionsSound << 1));
-            r5++;
-            if (r5 == 4)
-                r5 = 0;
-            gSaveBlock2.optionsBattleSceneOff = (r5 & 1);
-            gSaveBlock2.optionsSound = (r5 & 2) >> 1;
+            moveSlotOrOptions = (gSaveBlock2.optionsBattleSceneOff | (gSaveBlock2.optionsSound << 1));
+            moveSlotOrOptions++;
+            if (moveSlotOrOptions == 4)
+                moveSlotOrOptions = 0;
+            gSaveBlock2.optionsBattleSceneOff = (moveSlotOrOptions & 1);
+            gSaveBlock2.optionsSound = (moveSlotOrOptions & 2) >> 1;
             SetPokemonCryStereo(gSaveBlock2.optionsSound);
             debug_ShowCurrentAnimAudioOptions();
         }
@@ -1873,31 +1873,31 @@ extern void CB2_InitDebugBattleTransition(void);
 void StartDebugBattleFromPartyEditor(void)
 {
 	u8 unownLetter = 0;
-	u8 r6;
+	u8 playerNameIndexOrMonGender;
 	s32 i;
-	s32 spC;
+	s32 setupValue; // Battle environment, ability number, then party slot.
 	u16 ballItemIndex;
 
 	gIsDebugMode = TRUE;
-	r6 = Random() % 4;
-	StringCopy(gSaveBlock2.playerName, gDebugBattlePlayerNames[r6]);
-	gSaveBlock2.playerGender = r6 >> 1;
+	playerNameIndexOrMonGender = Random() % 4;
+	StringCopy(gSaveBlock2.playerName, gDebugBattlePlayerNames[playerNameIndexOrMonGender]);
+	gSaveBlock2.playerGender = playerNameIndexOrMonGender >> 1;
 	ZeroPlayerPartyMons();
 	ZeroEnemyPartyMons();
 	i = gDebugBattlePartyData[0][DEBUG_BATTLE_FIELD_TYPE_AND_ENVIRONMENT];
-	spC = 0;
+	setupValue = 0;
 	if (i >= 10)
 	{
-		spC = 0;
+		setupValue = 0;
 		while (i >= 10)
 		{
 			i -= 10;
-			spC++;
+			setupValue++;
 		}
 	}
 	gBattleTypeFlags = gDebugBattleTypeFlags[i - 1];
 	gDebugBattleFlags = BATTLE_DEBUG_USE_EDITOR_SETUP;
-	gBattleEnvironment = spC;
+	gBattleEnvironment = setupValue;
 	if (gBattleTypeFlags & BATTLE_TYPE_SAFARI)
 		EnterSafariMode();
 	if (gDebugBattlePartyData[0][DEBUG_BATTLE_FIELD_TYPE_AND_ENVIRONMENT] >= 2 && gDebugBattlePartyData[0][DEBUG_BATTLE_FIELD_TYPE_AND_ENVIRONMENT] <= 4)
@@ -1912,14 +1912,14 @@ void StartDebugBattleFromPartyEditor(void)
 			{
 			case 0:
 			case 2:
-				r6 = MON_MALE;
+				playerNameIndexOrMonGender = MON_MALE;
 				break;
 			case 1:
             case 3:
-				r6 = MON_FEMALE;
+				playerNameIndexOrMonGender = MON_FEMALE;
 				break;
 			default:
-				r6 = MON_GENDERLESS;
+				playerNameIndexOrMonGender = MON_GENDERLESS;
 				break;
 			}
 			if (gDebugBattlePartyData[0][i] == SPECIES_UNOWN && i + 5 < PARTY_SIZE * 5)
@@ -1931,7 +1931,7 @@ void StartDebugBattleFromPartyEditor(void)
 				gDebugBattlePartyData[0][i],
 				gDebugBattlePartyData[0][i + 1],
 				0,
-				r6,
+				playerNameIndexOrMonGender,
 				0,
 				unownLetter);
 		}
@@ -1942,10 +1942,10 @@ void StartDebugBattleFromPartyEditor(void)
 		if (gDebugBattlePartyData[0][i + 3] != 0 && gDebugBattlePartyData[0][i + 3] != 3)
 		{
 			if (gDebugBattlePartyData[0][i + 3] <= 2)
-				spC = gDebugBattlePartyData[0][i + 3] - 1;
+				setupValue = gDebugBattlePartyData[0][i + 3] - 1;
 			else
-				spC = gDebugBattlePartyData[0][i + 3] - 4;
-			SetMonData(&gEnemyParty[i / 5], MON_DATA_ABILITY_NUM, &spC);
+				setupValue = gDebugBattlePartyData[0][i + 3] - 4;
+			SetMonData(&gEnemyParty[i / 5], MON_DATA_ABILITY_NUM, &setupValue);
 		}
 
 		if (gDebugBattlePartyData[1][i] != 0)
@@ -1954,14 +1954,14 @@ void StartDebugBattleFromPartyEditor(void)
 			{
 			case 0:
 			case 2:
-				r6 = MON_MALE;
+				playerNameIndexOrMonGender = MON_MALE;
 				break;
 			case 1:
             case 3:
-				r6 = MON_FEMALE;
+				playerNameIndexOrMonGender = MON_FEMALE;
 				break;
 			default:
-				r6 = MON_GENDERLESS;
+				playerNameIndexOrMonGender = MON_GENDERLESS;
 				break;
 			}
 			if (gDebugBattlePartyData[1][i] == SPECIES_UNOWN && i + 5 < PARTY_SIZE * 5)
@@ -1973,7 +1973,7 @@ void StartDebugBattleFromPartyEditor(void)
 				gDebugBattlePartyData[1][i],
 				gDebugBattlePartyData[1][i + 1],
 				0,
-				r6,
+				playerNameIndexOrMonGender,
 				0,
 				unownLetter);
 			gPlayerPartyCount++;
@@ -1985,10 +1985,10 @@ void StartDebugBattleFromPartyEditor(void)
 		if (gDebugBattlePartyData[1][i + 3] != 0 && gDebugBattlePartyData[1][i + 3] != 3)
 		{
 			if (gDebugBattlePartyData[1][i + 3] <= 2)
-				spC = gDebugBattlePartyData[1][i + 3] - 1;
+				setupValue = gDebugBattlePartyData[1][i + 3] - 1;
 			else
-				spC = gDebugBattlePartyData[1][i + 3] - 4;
-			SetMonData(&gPlayerParty[i / 5], MON_DATA_ABILITY_NUM, &spC);
+				setupValue = gDebugBattlePartyData[1][i + 3] - 4;
+			SetMonData(&gPlayerParty[i / 5], MON_DATA_ABILITY_NUM, &setupValue);
 		}
 		if (gDebugBattlePartyData[1][i + 3] > 2)
 		{
@@ -1997,14 +1997,14 @@ void StartDebugBattleFromPartyEditor(void)
 		}
 	}
 
-    for (spC = 0; spC < PARTY_SIZE; spC++)
+    for (setupValue = 0; setupValue < PARTY_SIZE; setupValue++)
     {
         for (i = 0; i < MAX_MON_MOVES; i++)
         {
-            SetMonData(&gEnemyParty[spC], MON_DATA_MOVE1 + i, &gDebugBattlePartyMoves[0][spC][i]);
-            SetMonData(&gEnemyParty[spC], MON_DATA_PP1 + i, &gBattleMoves[gDebugBattlePartyMoves[0][spC][i]].pp);
-            SetMonData(&gPlayerParty[spC], MON_DATA_MOVE1 + i, &gDebugBattlePartyMoves[1][spC][i]);
-            SetMonData(&gPlayerParty[spC], MON_DATA_PP1 + i, &gBattleMoves[gDebugBattlePartyMoves[1][spC][i]].pp);
+            SetMonData(&gEnemyParty[setupValue], MON_DATA_MOVE1 + i, &gDebugBattlePartyMoves[0][setupValue][i]);
+            SetMonData(&gEnemyParty[setupValue], MON_DATA_PP1 + i, &gBattleMoves[gDebugBattlePartyMoves[0][setupValue][i]].pp);
+            SetMonData(&gPlayerParty[setupValue], MON_DATA_MOVE1 + i, &gDebugBattlePartyMoves[1][setupValue][i]);
+            SetMonData(&gPlayerParty[setupValue], MON_DATA_PP1 + i, &gBattleMoves[gDebugBattlePartyMoves[1][setupValue][i]].pp);
         }
     }
 
@@ -2960,37 +2960,37 @@ u8 IsDebugFlashUnavailable(void)
         return 1;
 }
 
-u32 ProgramDebugFlashSectors(u16 sectorNum, u8 *data, u32 size)
+u32 ProgramDebugFlashSectors(u16 sectorNum, u8 *src, u32 size)
 {
     while (1)
     {
-        if (ProgramFlashSectorAndVerify(sectorNum, data) != 0)
+        if (ProgramFlashSectorAndVerify(sectorNum, src) != 0)
             return 0;
         if (size <= SECTOR_SIZE)
             break;
         size -= SECTOR_SIZE;
-        data += SECTOR_SIZE;
+        src += SECTOR_SIZE;
         sectorNum++;
     }
     return 1;
 }
 
-u32 WriteDebugDataToFlash(u8 sectorNum, void *data, u32 size)
+u32 WriteDebugDataToFlash(u8 sectorNum, void *src, u32 size)
 {
     u32 result;
 
     if (IsDebugFlashUnavailable() != 0)
         return 0;
     m4aSoundVSyncOff();
-    result = ProgramDebugFlashSectors(sectorNum, data, size);
+    result = ProgramDebugFlashSectors(sectorNum, src, size);
     m4aSoundVSyncOn();
     return result;
 }
 
-void ReadDebugDataFromFlash(u8 sectorNum, void *data, u32 size)
+void ReadDebugDataFromFlash(u8 sectorNum, void *dest, u32 size)
 {
     if (IsDebugFlashUnavailable() == 0)
-        ReadFlash(sectorNum, 0, data, size);
+        ReadFlash(sectorNum, 0, dest, size);
 }
 #endif
 
