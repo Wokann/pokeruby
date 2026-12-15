@@ -135,8 +135,8 @@ extern const u8 gSpeciesNames[][POKEMON_NAME_LENGTH + 1];
 extern const u8 gMoveNames[][MOVE_NAME_LENGTH + 1];
 extern const struct ScanlineEffectParams sIntroScanlineParams16Bit;
 extern const u8 sText_ShedinjaJpnName[];
-extern u8 *const gMonSpriteGfx_Sprite_ptr[];
-//extern u8 (*const gMonSpriteGfx_Sprite_ptr[])[0x800];
+extern u8 *const gMonSpriteGfxPtrs[];
+//extern u8 (*const gMonSpriteGfxPtrs[])[0x800];
 
 
 

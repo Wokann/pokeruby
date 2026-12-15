@@ -595,7 +595,7 @@ static u8 CreatePokemonFrontSprite(u16 species, u8 x, u8 y)
     DecompressPicFromTable_2(
       &gMonFrontPicTable[species],
       gMonFrontPicCoords[species].size, gMonFrontPicCoords[species].y_offset,
-      gMonSpriteGfx_Sprite_ptr[0], gMonSpriteGfx_Sprite_ptr[1],
+      gMonSpriteGfxPtrs[0], gMonSpriteGfxPtrs[1],
       species);
     LoadCompressedSpritePalette(&gMonPaletteTable[species]);
     SetMultiuseSpriteTemplateToPokemon(species, B_POSITION_OPPONENT_LEFT);

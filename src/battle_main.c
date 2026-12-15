@@ -2562,7 +2562,7 @@ void InitDebugFlyingMonSpriteOffsetEditor(void)
 	  gMonFrontPicCoords[gCurrentMove].size,
 	  gMonFrontPicCoords[gCurrentMove].y_offset,
 	  (void *)EWRAM,
-	  gMonSpriteGfx_Sprite_ptr[1],
+	  gMonSpriteGfxPtrs[1],
 	  gCurrentMove);
 	LoadCompressedPalette(gMonPaletteTable[gCurrentMove].data, OBJ_PLTT_ID(1), PLTT_SIZE_4BPP);
 	SetMultiuseSpriteTemplateToPokemon(gCurrentMove, 1);
@@ -2622,7 +2622,7 @@ void ReloadDebugFlyingMonSprite(u8 taskId)
       gMonFrontPicCoords[gCurrentMove].size,
       gMonFrontPicCoords[gCurrentMove].y_offset,
       (void *)EWRAM,
-      gMonSpriteGfx_Sprite_ptr[1],
+      gMonSpriteGfxPtrs[1],
       gCurrentMove);
     LoadCompressedPalette(gMonPaletteTable[gCurrentMove].data, OBJ_PLTT_ID(1), PLTT_SIZE_4BPP);
     gSprites[gTasks[taskId].data[1]].y = gMonFrontPicCoords[gCurrentMove].y_offset + 40;
@@ -3127,7 +3127,7 @@ void SpriteCB_AnimFaintOpponent(struct Sprite *sprite)
         else
         {
             // this should use a MEMSET_ALT, but *(dst++) wont match with it.
-            dst = (u8 *)gMonSpriteGfx_Sprite_ptr[GetBattlerPosition(sprite->sBattler)] + (gBattleMonForms[sprite->sBattler] * MON_PIC_SIZE) + (sprite->data[3] * (MON_PIC_WIDTH / TILE_WIDTH * TILE_SIZE_4BPP));
+            dst = (u8 *)gMonSpriteGfxPtrs[GetBattlerPosition(sprite->sBattler)] + (gBattleMonForms[sprite->sBattler] * MON_PIC_SIZE) + (sprite->data[3] * (MON_PIC_WIDTH / TILE_WIDTH * TILE_SIZE_4BPP));
             for (i = 0; i < MON_PIC_WIDTH / TILE_WIDTH * TILE_SIZE_4BPP; i++)
                 *(dst++) = 0;
             StartSpriteAnim(sprite, gBattleMonForms[sprite->sBattler]);

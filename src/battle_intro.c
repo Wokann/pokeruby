@@ -462,7 +462,7 @@ void DrawBattlerOnBg(u8 left, u8 top, u8 battlerPosition, u8 paletteId, u16 vram
     s32 y;
     u8 battler = GetBattlerAtPosition(battlerPosition);
 
-    DmaCopy16(3, gMonSpriteGfx_Sprite_ptr[battlerPosition] + gBattleMonForms[battler] * MON_PIC_SIZE, (void *)(VRAM + vramOffset), MON_PIC_SIZE);
+    DmaCopy16(3, gMonSpriteGfxPtrs[battlerPosition] + gBattleMonForms[battler] * MON_PIC_SIZE, (void *)(VRAM + vramOffset), MON_PIC_SIZE);
     tileNum = vramOffset / TILE_SIZE_4BPP - charBaseBlock * 512;
     for (y = top; y < top + MON_PIC_HEIGHT / TILE_HEIGHT; y++)
     {
@@ -480,7 +480,7 @@ void DrawBattlerOnBgDMA(u8 left, u8 top, u8 battlerPosition, u8 form, u8 palette
     s32 x;
     s32 y;
 
-    DmaCopy16(3, gMonSpriteGfx_Sprite_ptr[battlerPosition] + form * MON_PIC_SIZE, (void *)(VRAM + f), MON_PIC_SIZE);
+    DmaCopy16(3, gMonSpriteGfxPtrs[battlerPosition] + form * MON_PIC_SIZE, (void *)(VRAM + f), MON_PIC_SIZE);
     tileNum = f / TILE_SIZE_4BPP - h * 512;
     for (y = top; y < top + MON_PIC_HEIGHT / TILE_HEIGHT; y++)
     {

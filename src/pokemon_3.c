@@ -508,7 +508,7 @@ u16 SpeciesToCryId(u16 species)
 
 static void UNUSED DrawSpindaSpotsUnused(u16 species, u32 personality, u8 *dest)
 {
-    if (species == SPECIES_SPINDA && dest != gMonSpriteGfx_Sprite_ptr[B_POSITION_PLAYER_LEFT] && dest != gMonSpriteGfx_Sprite_ptr[B_POSITION_PLAYER_RIGHT])
+    if (species == SPECIES_SPINDA && dest != gMonSpriteGfxPtrs[B_POSITION_PLAYER_LEFT] && dest != gMonSpriteGfxPtrs[B_POSITION_PLAYER_RIGHT])
         DRAW_SPINDA_SPOTS(personality, dest);
 }
 

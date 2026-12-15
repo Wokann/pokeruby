@@ -1875,7 +1875,7 @@ static u8 LoadMonGfxAndSprite(struct Pokemon *mon, u8 *state)
             gMonFrontPicCoords[species].size,
             gMonFrontPicCoords[species].y_offset,
             (void *)EWRAM,
-            gMonSpriteGfx_Sprite_ptr[B_POSITION_OPPONENT_LEFT],
+            gMonSpriteGfxPtrs[B_POSITION_OPPONENT_LEFT],
             species,
             personality);
         *state += 1;

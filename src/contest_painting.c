@@ -314,11 +314,11 @@ static void InitContestMonPixels(u16 species, bool8 backPic)
             gMonFrontPicCoords[species].size,
             gMonFrontPicCoords[species].y_offset,
             (void *)EWRAM,
-            gMonSpriteGfx_Sprite_ptr[B_POSITION_OPPONENT_LEFT],
+            gMonSpriteGfxPtrs[B_POSITION_OPPONENT_LEFT],
             species,
             (u32)gContestPaintingWinner->personality
         );
-        _InitContestMonPixels((u8*)gMonSpriteGfx_Sprite_ptr[B_POSITION_OPPONENT_LEFT], (u16*)gContestPaintingMonPalette, (void *)gContestMonPixels);
+        _InitContestMonPixels((u8*)gMonSpriteGfxPtrs[B_POSITION_OPPONENT_LEFT], (u16*)gContestPaintingMonPalette, (void *)gContestMonPixels);
     }
     else
     {
@@ -327,11 +327,11 @@ static void InitContestMonPixels(u16 species, bool8 backPic)
             gMonBackPicCoords[species].size,
             gMonBackPicCoords[species].y_offset,
             (void *)EWRAM,
-            gMonSpriteGfx_Sprite_ptr[B_POSITION_PLAYER_LEFT],
+            gMonSpriteGfxPtrs[B_POSITION_PLAYER_LEFT],
             species,
             (u32)gContestPaintingWinner->personality
         );
-        _InitContestMonPixels((u8*)gMonSpriteGfx_Sprite_ptr[B_POSITION_PLAYER_LEFT], (u16*)gContestPaintingMonPalette, (void *)gContestMonPixels);
+        _InitContestMonPixels((u8*)gMonSpriteGfxPtrs[B_POSITION_PLAYER_LEFT], (u16*)gContestPaintingMonPalette, (void *)gContestMonPixels);
     }
 }
 

@@ -215,7 +215,7 @@ void EvolutionScene(struct Pokemon* mon, u16 postEvoSpecies, bool8 canStopEvo, u
                              gMonFrontPicCoords[currSpecies].size,
                              gMonFrontPicCoords[currSpecies].y_offset,
                              (void*)EWRAM,
-                             gMonSpriteGfx_Sprite_ptr[B_POSITION_OPPONENT_LEFT], currSpecies);
+                             gMonSpriteGfxPtrs[B_POSITION_OPPONENT_LEFT], currSpecies);
     pokePal = GetMonSpritePalStructFromOtIdPersonality(currSpecies, trainerId, personality);
     LoadCompressedPalette(pokePal->data, OBJ_PLTT_ID(1), PLTT_SIZE_4BPP);
 
@@ -232,7 +232,7 @@ void EvolutionScene(struct Pokemon* mon, u16 postEvoSpecies, bool8 canStopEvo, u
                              gMonFrontPicCoords[postEvoSpecies].size,
                              gMonFrontPicCoords[postEvoSpecies].y_offset,
                              (void*)EWRAM,
-                             gMonSpriteGfx_Sprite_ptr[B_POSITION_OPPONENT_RIGHT], postEvoSpecies);
+                             gMonSpriteGfxPtrs[B_POSITION_OPPONENT_RIGHT], postEvoSpecies);
     pokePal = GetMonSpritePalStructFromOtIdPersonality(postEvoSpecies, trainerId, personality);
     LoadCompressedPalette(pokePal->data, OBJ_PLTT_ID(2), PLTT_SIZE_4BPP);
 
@@ -312,7 +312,7 @@ static void CB2_EvolutionSceneLoadGraphics(void)
                              gMonFrontPicCoords[postEvoSpecies].size,
                              gMonFrontPicCoords[postEvoSpecies].y_offset,
                              (void*)EWRAM,
-                             gMonSpriteGfx_Sprite_ptr[B_POSITION_OPPONENT_RIGHT], postEvoSpecies);
+                             gMonSpriteGfxPtrs[B_POSITION_OPPONENT_RIGHT], postEvoSpecies);
     pokePal = GetMonSpritePalStructFromOtIdPersonality(postEvoSpecies, trainerId, personality);
     LoadCompressedPalette(pokePal->data, OBJ_PLTT_ID(2), PLTT_SIZE_4BPP);
 
@@ -382,7 +382,7 @@ static void CB2_TradeEvolutionSceneLoadGraphics(void)
                                      gMonFrontPicCoords[postEvoSpecies].size,
                                      gMonFrontPicCoords[postEvoSpecies].y_offset,
                                      (void*)EWRAM,
-                                     gMonSpriteGfx_Sprite_ptr[B_POSITION_OPPONENT_RIGHT], postEvoSpecies);
+                                     gMonSpriteGfxPtrs[B_POSITION_OPPONENT_RIGHT], postEvoSpecies);
             pokePal = GetMonSpritePalStructFromOtIdPersonality(postEvoSpecies, trainerId, personality);
             LoadCompressedPalette(pokePal->data, OBJ_PLTT_ID(2), PLTT_SIZE_4BPP);
             gMain.state++;
@@ -432,7 +432,7 @@ void TradeEvolutionScene(struct Pokemon* mon, u16 postEvoSpecies, u8 preEvoSprit
                              gMonFrontPicCoords[postEvoSpecies].size,
                              gMonFrontPicCoords[postEvoSpecies].y_offset,
                              (void*)EWRAM,
-                             gMonSpriteGfx_Sprite_ptr[B_POSITION_OPPONENT_LEFT], postEvoSpecies);
+                             gMonSpriteGfxPtrs[B_POSITION_OPPONENT_LEFT], postEvoSpecies);
     pokePal = GetMonSpritePalStructFromOtIdPersonality(postEvoSpecies, trainerId, personality);
     LoadCompressedPalette(pokePal->data, OBJ_PLTT_ID(2), PLTT_SIZE_4BPP);
 
