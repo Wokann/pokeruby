@@ -696,4 +696,8 @@
 #define TRAINER_LISA_AND_RAY 692
 #define TRAINER_EUGENE 693
 
+// Includes TRAINER_NONE. Each trainer ID needs a flag before SYSTEM_FLAGS.
+#define TRAINERS_COUNT     694
+#define MAX_TRAINERS_COUNT 768
+
 #endif  // GUARD_CONSTANTS_OPPONENTS_H

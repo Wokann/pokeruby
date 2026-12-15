@@ -1,6 +1,8 @@
 #ifndef GUARD_CONSTANTS_FLAGS_H
 #define GUARD_CONSTANTS_FLAGS_H
 
+#include "constants/opponents.h"
+
 // temporary flags
 // These temporary flags are are cleared every time a map is loaded. They are used
 // for things like shortening an NPCs introduction text if the player already spoke
@@ -774,12 +776,12 @@
 
 
 #define TRAINER_FLAGS_START 0x500
+#define TRAINER_FLAGS_END   (TRAINER_FLAGS_START + MAX_TRAINERS_COUNT - 1) // 0x7FF
 
 
 // SYSTEM FLAGS
 
-#define NUMBER_OF_TRAINERS  693
-#define SYSTEM_FLAGS        (TRAINER_FLAGS_START + NUMBER_OF_TRAINERS + 0x4B) // 0x800
+#define SYSTEM_FLAGS        (TRAINER_FLAGS_END + 1) // 0x800
 
 #define FLAG_SYS_POKEMON_GET  (SYSTEM_FLAGS + 0x00)
 #define FLAG_SYS_POKEDEX_GET  (SYSTEM_FLAGS + 0x01)
