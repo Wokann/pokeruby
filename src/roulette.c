@@ -1005,12 +1005,6 @@ static const struct YesNoFuncTable sYesNoTable_KeepPlaying = {
     Task_StopPlaying
 };
 
-extern u8 gUnknown_02019000[];
-extern const u16 gUnknown_083F8ECE;
-const extern u8 gUnknown_083F8ECA[];
-extern const u32 gUnknown_083F8ED8[];
-extern const u32 gUnknown_083F8EE8[];
-extern const u8 gUnknown_083F8EF4[];
 #if DEBUG
 EWRAM_DATA u8 gRouletteDebugActive[4] = { 0 };
 EWRAM_DATA u8 gRouletteDebugForceBallStuck = 0;
@@ -2547,10 +2541,6 @@ static void SpriteCB_Taillow_FlyIn(struct Sprite *sprite);
 static void SpriteCB_TaillowShadow_FlyIn(struct Sprite *sprite);
 static void SpriteCB_Taillow(struct Sprite *sprite);
 static void SpriteCB_RollBall_Slow(struct Sprite *sprite);
-
-#if DEBUG
-extern u8 gRouletteDebugForceBallStuck;
-#endif //DEBUG
 
 #ifdef ENGLISH
 ALIGNED(4) const u16 gShadow_Pal[] = INCBIN_U16("graphics/roulette/shadow.gbapal");

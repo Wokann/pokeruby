@@ -8,6 +8,7 @@
 #include "random.h"
 #include "main.h"
 #include "menu.h"
+#include "roulette.h"
 #include "script.h"
 #include "task.h"
 #include "sound.h"
@@ -218,14 +219,12 @@ static const struct SpriteTemplate sSpriteTemplate_Cable =
 
 #if DEBUG
 
-extern u8 gRouletteDebugActive;
-
 extern const u8 Roulette_EventScript_Table1[];
 extern const u8 Roulette_EventScript_Table2[];
 
 u8 Debug_StartRouletteTable1(void)
 {
-    gRouletteDebugActive = 1;
+    gRouletteDebugActive[0] = 1;
     ScriptContext_SetupScript(Roulette_EventScript_Table1);
     CloseMenu();
     return 1;
@@ -233,7 +232,7 @@ u8 Debug_StartRouletteTable1(void)
 
 u8 Debug_StartRouletteTable2(void)
 {
-    gRouletteDebugActive = 1;
+    gRouletteDebugActive[0] = 1;
     ScriptContext_SetupScript(Roulette_EventScript_Table2);
     CloseMenu();
     return 1;
