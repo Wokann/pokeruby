@@ -245,9 +245,9 @@ EventScript_CantSurface: @ 81B12A7
 	goto EventScript_EndSurface
 
 @ not used
-SurfacingBlocked: @ 81B12B5
+EventScript_SurfacingBlocked: @ 81B12B5
 	lockall
-	msgbox SurfacingBlockedText, MSGBOX_DEFAULT
+	msgbox Text_SurfacingBlocked, MSGBOX_DEFAULT
 
 EventScript_EndSurface: @ 81B12BE
 	releaseall
@@ -272,7 +272,7 @@ Text_WantToSurface: @ 81B138E
 	.string "Light is filtering down from above.\n"
 	.string "Would you like to use DIVE?$"
 
-SurfacingBlockedText: @ 81B13CE
+Text_SurfacingBlocked: @ 81B13CE
 	.string "There is something in the way above.\n"
 	.string "DIVE can't be used here.$"
 

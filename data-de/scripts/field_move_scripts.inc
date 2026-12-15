@@ -248,9 +248,9 @@ EventScript_CantSurface: @ 81B12A7
 	goto EventScript_EndSurface
 
 @ not used
-SurfacingBlocked: @ 81B12B5
+EventScript_SurfacingBlocked: @ 81B12B5
 	lockall
-	msgbox SurfacingBlockedText, MSGBOX_DEFAULT
+	msgbox Text_SurfacingBlocked, MSGBOX_DEFAULT
 
 EventScript_EndSurface: @ 81B12BE
 	releaseall
@@ -275,7 +275,7 @@ Text_WantToSurface: @ 81B138E
 	.string "Licht schimmert von oben herab.\n"
 	.string "Möchtest du TAUCHER einsetzen?$"
 
-SurfacingBlockedText: @ 81B13CE
+Text_SurfacingBlocked: @ 81B13CE
 	.string "An der Oberfläche ist irgendetwas im\n"
 	.string "Weg. TAUCHER kann nicht\l"
 	.string "eingesetzt werden.$"
