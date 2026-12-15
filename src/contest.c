@@ -922,65 +922,65 @@ static const s8 sContestExcitementTable[CONTEST_CATEGORIES_COUNT][CONTEST_CATEGO
 #endif
 
 const struct ContestWinner gDefaultContestWinners[] = {
-    {
+    [CONTEST_WINNER_NORMAL - 1] = {
         .personality = 0,
-        .trainerId = 0xFFFF,
+        .trainerId = CONTEST_AI_TRAINER_ID,
         .species = SPECIES_TAILLOW,
         .contestCategory = CONTEST_CATEGORY_SMART,
         .monName = _(CONTEST_WINNER_1_NICKNAME),
         .trainerName = _(CONTEST_WINNER_1_OTNAME),
     },
-    {
+    [CONTEST_WINNER_SUPER - 1] = {
         .personality = 0,
-        .trainerId = 0xFFFF,
+        .trainerId = CONTEST_AI_TRAINER_ID,
         .species = SPECIES_BRELOOM,
         .contestCategory = CONTEST_CATEGORY_BEAUTY,
         .monName = _(CONTEST_WINNER_2_NICKNAME),
         .trainerName = _(CONTEST_WINNER_2_OTNAME),
     },
-    {
+    [CONTEST_WINNER_HYPER_1 - 1] = {
         .personality = 0,
-        .trainerId = 0xFFFF,
+        .trainerId = CONTEST_AI_TRAINER_ID,
         .species = SPECIES_PELIPPER,
         .contestCategory = CONTEST_CATEGORY_COOL,
         .monName = _(CONTEST_WINNER_3_NICKNAME),
         .trainerName = _(CONTEST_WINNER_3_OTNAME),
     },
-    {
+    [CONTEST_WINNER_HYPER_2 - 1] = {
         .personality = 0,
-        .trainerId = 0xFFFF,
+        .trainerId = CONTEST_AI_TRAINER_ID,
         .species = SPECIES_PELIPPER,
         .contestCategory = CONTEST_CATEGORY_COOL,
         .monName = _(CONTEST_WINNER_4_NICKNAME),
         .trainerName = _(CONTEST_WINNER_4_OTNAME),
     },
-    {
+    [CONTEST_WINNER_HYPER_3 - 1] = {
         .personality = 0,
-        .trainerId = 0xFFFF,
+        .trainerId = CONTEST_AI_TRAINER_ID,
         .species = SPECIES_PELIPPER,
         .contestCategory = CONTEST_CATEGORY_COOL,
         .monName = _(CONTEST_WINNER_5_NICKNAME),
         .trainerName = _(CONTEST_WINNER_5_OTNAME),
     },
-    {
+    [CONTEST_WINNER_MASTER_1 - 1] = {
         .personality = 0,
-        .trainerId = 0xFFFF,
+        .trainerId = CONTEST_AI_TRAINER_ID,
         .species = SPECIES_DELCATTY,
         .contestCategory = CONTEST_CATEGORY_SMART,
         .monName = _(CONTEST_WINNER_6_NICKNAME),
         .trainerName = _(CONTEST_WINNER_6_OTNAME),
     },
-    {
+    [CONTEST_WINNER_MASTER_2 - 1] = {
         .personality = 0,
-        .trainerId = 0xFFFF,
+        .trainerId = CONTEST_AI_TRAINER_ID,
         .species = SPECIES_GULPIN,
         .contestCategory = CONTEST_CATEGORY_CUTE,
         .monName = _(CONTEST_WINNER_7_NICKNAME),
         .trainerName = _(CONTEST_WINNER_7_OTNAME),
     },
-    {
+    [CONTEST_WINNER_MASTER_3 - 1] = {
         .personality = 0,
-        .trainerId = 0xFFFF,
+        .trainerId = CONTEST_AI_TRAINER_ID,
         .species = SPECIES_LOUDRED,
         .contestCategory = CONTEST_CATEGORY_TOUGH,
         .monName = _(CONTEST_WINNER_8_NICKNAME),

@@ -100,6 +100,9 @@
 #define CONTEST_AI_SET_20 (CONTEST_AI_COMMON | CONTEST_AI_DUMMY_12 | CONTEST_AI_DUMMY_25)
 #define CONTEST_AI_SET_21 (CONTEST_AI_COMMON | CONTEST_AI_DUMMY_7  | CONTEST_AI_DUMMY_25)
 
+// All AI contestants have the same trainer ID
+#define CONTEST_AI_TRAINER_ID 0xFFFF
+
 #if defined(ENGLISH)
 #define CONTEST_OPPONENT_NICKNAME_JIMMY          "POOCHY"
 #define CONTEST_OPPONENT_OTNAME_JIMMY            "JIMMY"
@@ -365,7 +368,7 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 4,
         .sheen = 50,
         .personality = 0,
-        .otId = 0xFFFF
+        .otId = CONTEST_AI_TRAINER_ID
     },
     [CONTEST_OPPONENT_EDITH] = {
         .species = SPECIES_ZIGZAGOON,
@@ -387,7 +390,7 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 2,
         .sheen = 60,
         .personality = 0,
-        .otId = 0xFFFF
+        .otId = CONTEST_AI_TRAINER_ID
     },
     [CONTEST_OPPONENT_EVAN] = {
         .species = SPECIES_DUSTOX,
@@ -409,7 +412,7 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 4,
         .sheen = 70,
         .personality = 0,
-        .otId = 0xFFFF
+        .otId = CONTEST_AI_TRAINER_ID
     },
     [CONTEST_OPPONENT_KELSEY] = {
         .species = SPECIES_SEEDOT,
@@ -431,7 +434,7 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 7,
         .sheen = 80,
         .personality = 0,
-        .otId = 0xFFFF
+        .otId = CONTEST_AI_TRAINER_ID
     },
     [CONTEST_OPPONENT_MADISON] = {
         .species = SPECIES_TAILLOW,
@@ -453,7 +456,7 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 4,
         .sheen = 90,
         .personality = 0,
-        .otId = 0xFFFF
+        .otId = CONTEST_AI_TRAINER_ID
     },
     [CONTEST_OPPONENT_RAYMOND] = {
         .species = SPECIES_NINCADA,
@@ -475,7 +478,7 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 8,
         .sheen = 100,
         .personality = 0,
-        .otId = 0xFFFF
+        .otId = CONTEST_AI_TRAINER_ID
     },
     [CONTEST_OPPONENT_GRANT] = {
         .species = SPECIES_SHROOMISH,
@@ -497,7 +500,7 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 2,
         .sheen = 50,
         .personality = 0,
-        .otId = 0xFFFF
+        .otId = CONTEST_AI_TRAINER_ID
     },
     [CONTEST_OPPONENT_PAIGE] = {
         .species = SPECIES_WINGULL,
@@ -519,7 +522,7 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 10,
         .sheen = 60,
         .personality = 0,
-        .otId = 0xFFFF
+        .otId = CONTEST_AI_TRAINER_ID
     },
     [CONTEST_OPPONENT_ALEC] = {
         .species = SPECIES_SLAKOTH,
@@ -541,7 +544,7 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 18,
         .sheen = 70,
         .personality = 0,
-        .otId = 0xFFFF
+        .otId = CONTEST_AI_TRAINER_ID
     },
     [CONTEST_OPPONENT_SYDNEY] = {
         .species = SPECIES_WHISMUR,
@@ -563,7 +566,7 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 7,
         .sheen = 80,
         .personality = 0,
-        .otId = 0xFFFF
+        .otId = CONTEST_AI_TRAINER_ID
     },
     [CONTEST_OPPONENT_MORRIS] = {
         .species = SPECIES_MAKUHITA,
@@ -585,7 +588,7 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 1,
         .sheen = 90,
         .personality = 0,
-        .otId = 0xFFFF
+        .otId = CONTEST_AI_TRAINER_ID
     },
     [CONTEST_OPPONENT_MARIAH] = {
         .species = SPECIES_ARON,
@@ -607,7 +610,7 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 2,
         .sheen = 100,
         .personality = 0,
-        .otId = 0xFFFF
+        .otId = CONTEST_AI_TRAINER_ID
     },
     [CONTEST_OPPONENT_RUSSELL] = {
         .species = SPECIES_ZUBAT,
@@ -629,7 +632,7 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 10,
         .sheen = 50,
         .personality = 0,
-        .otId = 0xFFFF
+        .otId = CONTEST_AI_TRAINER_ID
     },
     [CONTEST_OPPONENT_MELANIE] = {
         .species = SPECIES_GULPIN,
@@ -651,7 +654,7 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 5,
         .sheen = 60,
         .personality = 0,
-        .otId = 0xFFFF
+        .otId = CONTEST_AI_TRAINER_ID
     },
     [CONTEST_OPPONENT_CHANCE] = {
         .species = SPECIES_ELECTRIKE,
@@ -673,7 +676,7 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 1,
         .sheen = 70,
         .personality = 0,
-        .otId = 0xFFFF
+        .otId = CONTEST_AI_TRAINER_ID
     },
     [CONTEST_OPPONENT_KARINA] = {
         .species = SPECIES_ROSELIA,
@@ -695,7 +698,7 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 20,
         .sheen = 100,
         .personality = 0,
-        .otId = 0xFFFF
+        .otId = CONTEST_AI_TRAINER_ID
     },
     [CONTEST_OPPONENT_BOBBY] = {
         .species = SPECIES_DODUO,
@@ -717,7 +720,7 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 35,
         .sheen = 110,
         .personality = 0,
-        .otId = 0xFFFF
+        .otId = CONTEST_AI_TRAINER_ID
     },
     [CONTEST_OPPONENT_CLAIRE] = {
         .species = SPECIES_TRAPINCH,
@@ -739,7 +742,7 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 25,
         .sheen = 120,
         .personality = 0,
-        .otId = 0xFFFF
+        .otId = CONTEST_AI_TRAINER_ID
     },
     [CONTEST_OPPONENT_WILLIE] = {
         .species = SPECIES_CACNEA,
@@ -761,7 +764,7 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 25,
         .sheen = 130,
         .personality = 0,
-        .otId = 0xFFFF
+        .otId = CONTEST_AI_TRAINER_ID
     },
     [CONTEST_OPPONENT_CASSIDY] = {
         .species = SPECIES_SANDSHREW,
@@ -783,7 +786,7 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 100,
         .sheen = 140,
         .personality = 0,
-        .otId = 0xFFFF
+        .otId = CONTEST_AI_TRAINER_ID
     },
     [CONTEST_OPPONENT_MORGAN] = {
         .species = SPECIES_BALTOY,
@@ -805,7 +808,7 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 35,
         .sheen = 150,
         .personality = 0,
-        .otId = 0xFFFF
+        .otId = CONTEST_AI_TRAINER_ID
     },
     [CONTEST_OPPONENT_SUMMER] = {
         .species = SPECIES_NUMEL,
@@ -827,7 +830,7 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 40,
         .sheen = 100,
         .personality = 0,
-        .otId = 0xFFFF
+        .otId = CONTEST_AI_TRAINER_ID
     },
     [CONTEST_OPPONENT_MILES] = {
         .species = SPECIES_SPINDA,
@@ -849,7 +852,7 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 25,
         .sheen = 110,
         .personality = 0,
-        .otId = 0xFFFF
+        .otId = CONTEST_AI_TRAINER_ID
     },
     [CONTEST_OPPONENT_AUDREY] = {
         .species = SPECIES_SWABLU,
@@ -871,7 +874,7 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 25,
         .sheen = 120,
         .personality = 0,
-        .otId = 0xFFFF
+        .otId = CONTEST_AI_TRAINER_ID
     },
     [CONTEST_OPPONENT_AVERY] = {
         .species = SPECIES_LINOONE,
@@ -893,7 +896,7 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 30,
         .sheen = 130,
         .personality = 0,
-        .otId = 0xFFFF
+        .otId = CONTEST_AI_TRAINER_ID
     },
     [CONTEST_OPPONENT_ARIANA] = {
         .species = SPECIES_KECLEON,
@@ -915,7 +918,7 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 35,
         .sheen = 140,
         .personality = 0,
-        .otId = 0xFFFF
+        .otId = CONTEST_AI_TRAINER_ID
     },
     [CONTEST_OPPONENT_ASHTON] = {
         .species = SPECIES_GOLDEEN,
@@ -937,7 +940,7 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 25,
         .sheen = 150,
         .personality = 0,
-        .otId = 0xFFFF
+        .otId = CONTEST_AI_TRAINER_ID
     },
     [CONTEST_OPPONENT_SANDRA] = {
         .species = SPECIES_BARBOACH,
@@ -959,7 +962,7 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 15,
         .sheen = 100,
         .personality = 0,
-        .otId = 0xFFFF
+        .otId = CONTEST_AI_TRAINER_ID
     },
     [CONTEST_OPPONENT_CARSON] = {
         .species = SPECIES_SKARMORY,
@@ -981,7 +984,7 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 20,
         .sheen = 110,
         .personality = 0,
-        .otId = 0xFFFF
+        .otId = CONTEST_AI_TRAINER_ID
     },
     [CONTEST_OPPONENT_KATRINA] = {
         .species = SPECIES_LOTAD,
@@ -1003,7 +1006,7 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 75,
         .sheen = 120,
         .personality = 0,
-        .otId = 0xFFFF
+        .otId = CONTEST_AI_TRAINER_ID
     },
     [CONTEST_OPPONENT_RONNIE] = {
         .species = SPECIES_LAIRON,
@@ -1025,7 +1028,7 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 90,
         .sheen = 200,
         .personality = 0,
-        .otId = 0xFFFF
+        .otId = CONTEST_AI_TRAINER_ID
     },
     [CONTEST_OPPONENT_CLAUDIA] = {
         .species = SPECIES_NUZLEAF,
@@ -1047,7 +1050,7 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 70,
         .sheen = 210,
         .personality = 0,
-        .otId = 0xFFFF
+        .otId = CONTEST_AI_TRAINER_ID
     },
     [CONTEST_OPPONENT_ELIAS] = {
         .species = SPECIES_NINJASK,
@@ -1069,7 +1072,7 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 70,
         .sheen = 220,
         .personality = 0,
-        .otId = 0xFFFF
+        .otId = CONTEST_AI_TRAINER_ID
     },
     [CONTEST_OPPONENT_JADE] = {
         .species = SPECIES_SWELLOW,
@@ -1091,7 +1094,7 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 40,
         .sheen = 230,
         .personality = 0,
-        .otId = 0xFFFF
+        .otId = CONTEST_AI_TRAINER_ID
     },
     [CONTEST_OPPONENT_FRANCIS] = {
         .species = SPECIES_MIGHTYENA,
@@ -1113,7 +1116,7 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 70,
         .sheen = 240,
         .personality = 0,
-        .otId = 0xFFFF
+        .otId = CONTEST_AI_TRAINER_ID
     },
     [CONTEST_OPPONENT_ALISHA] = {
         .species = SPECIES_BEAUTIFLY,
@@ -1135,7 +1138,7 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 100,
         .sheen = 250,
         .personality = 0,
-        .otId = 0xFFFF
+        .otId = CONTEST_AI_TRAINER_ID
     },
     [CONTEST_OPPONENT_SAUL] = {
         .species = SPECIES_SEAKING,
@@ -1157,7 +1160,7 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 90,
         .sheen = 200,
         .personality = 0,
-        .otId = 0xFFFF
+        .otId = CONTEST_AI_TRAINER_ID
     },
     [CONTEST_OPPONENT_FELICIA] = {
         .species = SPECIES_CAMERUPT,
@@ -1179,7 +1182,7 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 65,
         .sheen = 210,
         .personality = 0,
-        .otId = 0xFFFF
+        .otId = CONTEST_AI_TRAINER_ID
     },
     [CONTEST_OPPONENT_EMILIO] = {
         .species = SPECIES_MACHOP,
@@ -1201,7 +1204,7 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 50,
         .sheen = 220,
         .personality = 0,
-        .otId = 0xFFFF
+        .otId = CONTEST_AI_TRAINER_ID
     },
     [CONTEST_OPPONENT_KARLA] = {
         .species = SPECIES_LOMBRE,
@@ -1223,7 +1226,7 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 70,
         .sheen = 230,
         .personality = 0,
-        .otId = 0xFFFF
+        .otId = CONTEST_AI_TRAINER_ID
     },
     [CONTEST_OPPONENT_DARRYL] = {
         .species = SPECIES_SEVIPER,
@@ -1245,7 +1248,7 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 100,
         .sheen = 240,
         .personality = 0,
-        .otId = 0xFFFF
+        .otId = CONTEST_AI_TRAINER_ID
     },
     [CONTEST_OPPONENT_SELENA] = {
         .species = SPECIES_WAILMER,
@@ -1267,7 +1270,7 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 30,
         .sheen = 250,
         .personality = 0,
-        .otId = 0xFFFF
+        .otId = CONTEST_AI_TRAINER_ID
     },
     [CONTEST_OPPONENT_NOEL] = {
         .species = SPECIES_MAGIKARP,
@@ -1289,7 +1292,7 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 160,
         .sheen = 255,
         .personality = 0,
-        .otId = 0xFFFF
+        .otId = CONTEST_AI_TRAINER_ID
     },
     [CONTEST_OPPONENT_LACEY] = {
         .species = SPECIES_LUNATONE,
@@ -1311,7 +1314,7 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 50,
         .sheen = 210,
         .personality = 0,
-        .otId = 0xFFFF
+        .otId = CONTEST_AI_TRAINER_ID
     },
     [CONTEST_OPPONENT_CORBIN] = {
         .species = SPECIES_PELIPPER,
@@ -1333,7 +1336,7 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 35,
         .sheen = 220,
         .personality = 0,
-        .otId = 0xFFFF
+        .otId = CONTEST_AI_TRAINER_ID
     },
     [CONTEST_OPPONENT_JUSTINA] = {
         .species = SPECIES_GYARADOS,
@@ -1355,7 +1358,7 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 160,
         .sheen = 255,
         .personality = 0,
-        .otId = 0xFFFF
+        .otId = CONTEST_AI_TRAINER_ID
     },
     [CONTEST_OPPONENT_RALPH] = {
         .species = SPECIES_LOUDRED,
@@ -1377,7 +1380,7 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 160,
         .sheen = 255,
         .personality = 0,
-        .otId = 0xFFFF
+        .otId = CONTEST_AI_TRAINER_ID
     },
     [CONTEST_OPPONENT_ROSA] = {
         .species = SPECIES_DELCATTY,
@@ -1399,7 +1402,7 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 60,
         .sheen = 255,
         .personality = 0,
-        .otId = 0xFFFF
+        .otId = CONTEST_AI_TRAINER_ID
     },
     [CONTEST_OPPONENT_KEATON] = {
         .species = SPECIES_SLAKING,
@@ -1421,7 +1424,7 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 150,
         .sheen = 255,
         .personality = 0,
-        .otId = 0xFFFF
+        .otId = CONTEST_AI_TRAINER_ID
     },
     [CONTEST_OPPONENT_MAYRA] = {
         .species = SPECIES_ALTARIA,
@@ -1443,7 +1446,7 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 90,
         .sheen = 255,
         .personality = 0,
-        .otId = 0xFFFF
+        .otId = CONTEST_AI_TRAINER_ID
     },
     [CONTEST_OPPONENT_LAMAR] = {
         .species = SPECIES_KIRLIA,
@@ -1465,7 +1468,7 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 80,
         .sheen = 255,
         .personality = 0,
-        .otId = 0xFFFF
+        .otId = CONTEST_AI_TRAINER_ID
     },
     [CONTEST_OPPONENT_AUBREY] = {
         .species = SPECIES_VILEPLUME,
@@ -1487,7 +1490,7 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 40,
         .sheen = 255,
         .personality = 0,
-        .otId = 0xFFFF
+        .otId = CONTEST_AI_TRAINER_ID
     },
     [CONTEST_OPPONENT_NIGEL] = {
         .species = SPECIES_DUSKULL,
@@ -1509,7 +1512,7 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 160,
         .sheen = 255,
         .personality = 0,
-        .otId = 0xFFFF
+        .otId = CONTEST_AI_TRAINER_ID
     },
     [CONTEST_OPPONENT_CAMILLE] = {
         .species = SPECIES_XATU,
@@ -1531,7 +1534,7 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 170,
         .sheen = 255,
         .personality = 0,
-        .otId = 0xFFFF
+        .otId = CONTEST_AI_TRAINER_ID
     },
     [CONTEST_OPPONENT_DEON] = {
         .species = SPECIES_SHARPEDO,
@@ -1553,7 +1556,7 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 100,
         .sheen = 255,
         .personality = 0,
-        .otId = 0xFFFF
+        .otId = CONTEST_AI_TRAINER_ID
     },
     [CONTEST_OPPONENT_JANELLE] = {
         .species = SPECIES_LUVDISC,
@@ -1575,7 +1578,7 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 190,
         .sheen = 255,
         .personality = 0,
-        .otId = 0xFFFF
+        .otId = CONTEST_AI_TRAINER_ID
     },
     [CONTEST_OPPONENT_HEATH] = {
         .species = SPECIES_HERACROSS,
@@ -1597,7 +1600,7 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 140,
         .sheen = 255,
         .personality = 0,
-        .otId = 0xFFFF
+        .otId = CONTEST_AI_TRAINER_ID
     },
     [CONTEST_OPPONENT_SASHA] = {
         .species = SPECIES_ELECTRODE,
@@ -1619,7 +1622,7 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 50,
         .sheen = 255,
         .personality = 0,
-        .otId = 0xFFFF
+        .otId = CONTEST_AI_TRAINER_ID
     },
     [CONTEST_OPPONENT_FRANKIE] = {
         .species = SPECIES_PICHU,
@@ -1641,7 +1644,7 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 120,
         .sheen = 255,
         .personality = 0,
-        .otId = 0xFFFF
+        .otId = CONTEST_AI_TRAINER_ID
     },
     [CONTEST_OPPONENT_HELEN] = {
         .species = SPECIES_WOBBUFFET,
@@ -1663,6 +1666,6 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 210,
         .sheen = 255,
         .personality = 0,
-        .otId = 0xFFFF
+        .otId = CONTEST_AI_TRAINER_ID
     },
 };
