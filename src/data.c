@@ -247,16 +247,16 @@ const union AnimCmd *const gAnims_MonPic[MAX_MON_PIC_FRAMES] =
 
 #include "data/trainer_parties.h"
 
-#if ENGLISH
+#if GERMAN
+#include "data/text/german/trainer_class_names.h"
+#include "data/trainers.h"
+#include "data/text/german/species_names.h"
+#include "data/text/german/move_names.h"
+#else
 #include "data/text/trainer_class_names.h"
 #include "data/trainers.h"
 #include "data/text/species_names.h"
 #include "data/text/move_names.h"
-#elif GERMAN
-#include "data/text/trainer_class_names_de.h"
-#include "data/trainers_de.h"
-#include "data/text/species_names_de.h"
-#include "data/text/move_names_de.h"
 #endif
 
 const u32 gUnknown_81F9528 = 0x101;
