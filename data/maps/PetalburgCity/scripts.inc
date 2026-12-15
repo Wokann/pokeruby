@@ -6,14 +6,14 @@ PetalburgCity_MapScripts:: @ 814B70C
 PetalburgCity_OnTransition:: @ 814B717
 	setflag FLAG_VISITED_PETALBURG_CITY
 	call_if_eq VAR_PETALBURG_CITY_STATE, 0, PetalburgCity_EventScript_MoveGymBoyToWestEntrance
-	call_if_eq VAR_PETALBURG_CITY_STATE, 2, PetalburgCity_EventScript_DisableMapMusic
+	call_if_eq VAR_PETALBURG_CITY_STATE, 2, PetalburgCity_EventScript_SaveFollowMeMusic
 	end
 
 PetalburgCity_EventScript_MoveGymBoyToWestEntrance:: @ 814B731
 	setobjectxyperm LOCALID_GYM_BOY, 5, 11
 	return
 
-PetalburgCity_EventScript_DisableMapMusic:: @ 814B739
+PetalburgCity_EventScript_SaveFollowMeMusic:: @ 814B739
 	savebgm MUS_FOLLOW_ME
 	return
 
