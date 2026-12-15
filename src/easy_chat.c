@@ -48,7 +48,23 @@ static const struct ScanlineEffectParams sEasyChatScanlineParams =
     1
 };
 
-static const u8 sEasyChatFrameIdsByType[] = {4, 0, 0, 0, 1, 5, 0, 2, 2, 3, 2, 2, 2, 3};
+static const u8 sEasyChatFrameIdsByType[] =
+{
+    [EASY_CHAT_TYPE_PROFILE]                 = FRAMEID_GENERAL_2x2,
+    [EASY_CHAT_TYPE_BATTLE_START]            = FRAMEID_GENERAL_2x3,
+    [EASY_CHAT_TYPE_BATTLE_WON]              = FRAMEID_GENERAL_2x3,
+    [EASY_CHAT_TYPE_BATTLE_LOST]             = FRAMEID_GENERAL_2x3,
+    [EASY_CHAT_TYPE_MAIL]                    = FRAMEID_MAIL,
+    [EASY_CHAT_TYPE_INTERVIEW]               = FRAMEID_INTERVIEW,
+    [EASY_CHAT_TYPE_BARD_SONG]               = FRAMEID_GENERAL_2x3,
+    [EASY_CHAT_TYPE_FAN_CLUB]                = FRAMEID_INTERVIEW_SHOW_PERSON,
+    [EASY_CHAT_TYPE_DUMMY_SHOW]              = FRAMEID_INTERVIEW_SHOW_PERSON,
+    [EASY_CHAT_TYPE_TRENDY_PHRASE]           = FRAMEID_COMBINE_TWO_WORDS,
+    [EASY_CHAT_TYPE_GABBY_AND_TY]            = FRAMEID_INTERVIEW_SHOW_PERSON,
+    [EASY_CHAT_TYPE_CONTEST_INTERVIEW]       = FRAMEID_INTERVIEW_SHOW_PERSON,
+    [EASY_CHAT_TYPE_BATTLE_TOWER_INTERVIEW]  = FRAMEID_INTERVIEW_SHOW_PERSON,
+    [EASY_CHAT_TYPE_GOOD_SAYING]             = FRAMEID_COMBINE_TWO_WORDS,
+};
 
 // choose by alphabet keyboard
 static const u8 sEasyChatKeyboardAlphabet[][16] =
@@ -89,20 +105,20 @@ static const struct EasyChatPrompt sEasyChatPrompts[] =
 
 static const u8 sEasyChatPromptPairsByType[][2] =
 {
-    { 0,  6},
-    { 1,  7},
-    { 1,  8},
-    { 1,  9},
-    { 2, 10},
-    {16, 13},
-    { 4, 12},
-    { 3, 13},
-    { 3, 13},
-    { 5, 14},
-    { 3, 13},
-    { 3, 13},
-    { 3, 13},
-    {15, 13},
+    [EASY_CHAT_TYPE_PROFILE]                 = { 0,  6},
+    [EASY_CHAT_TYPE_BATTLE_START]            = { 1,  7},
+    [EASY_CHAT_TYPE_BATTLE_WON]              = { 1,  8},
+    [EASY_CHAT_TYPE_BATTLE_LOST]             = { 1,  9},
+    [EASY_CHAT_TYPE_MAIL]                    = { 2, 10},
+    [EASY_CHAT_TYPE_INTERVIEW]               = {16, 13},
+    [EASY_CHAT_TYPE_BARD_SONG]               = { 4, 12},
+    [EASY_CHAT_TYPE_FAN_CLUB]                = { 3, 13},
+    [EASY_CHAT_TYPE_DUMMY_SHOW]              = { 3, 13},
+    [EASY_CHAT_TYPE_TRENDY_PHRASE]           = { 5, 14},
+    [EASY_CHAT_TYPE_GABBY_AND_TY]            = { 3, 13},
+    [EASY_CHAT_TYPE_CONTEST_INTERVIEW]       = { 3, 13},
+    [EASY_CHAT_TYPE_BATTLE_TOWER_INTERVIEW]  = { 3, 13},
+    [EASY_CHAT_TYPE_GOOD_SAYING]             = {15, 13},
 };
 
 void InitEasyChatScreen(void);
@@ -339,42 +355,42 @@ void InitEasyChatScreenStruct(void)
     gEasyChatScreen->frameId = sEasyChatFrameIdsByType[gEasyChatScreen->type];
     switch (gEasyChatScreen->frameId)
     {
-    case 4:
+    case FRAMEID_GENERAL_2x2:
         gEasyChatScreen->maxWords = 4;
         gEasyChatScreen->numColumns = 2;
         gEasyChatScreen->numRows = 2;
         gEasyChatScreen->phraseFrameLeft = 5;
         gEasyChatScreen->phraseFrameTop = 4;
         break;
-    case 5:
+    case FRAMEID_INTERVIEW:
         gEasyChatScreen->maxWords = 4;
         gEasyChatScreen->numColumns = 1;
         gEasyChatScreen->numRows = 4;
         gEasyChatScreen->phraseFrameLeft = 16;
         gEasyChatScreen->phraseFrameTop = 2;
         break;
-    case 0:
+    case FRAMEID_GENERAL_2x3:
         gEasyChatScreen->maxWords = 6;
         gEasyChatScreen->numColumns = 2;
         gEasyChatScreen->numRows = 3;
         gEasyChatScreen->phraseFrameLeft = 4;
         gEasyChatScreen->phraseFrameTop = 3;
         break;
-    case 1:
+    case FRAMEID_MAIL:
         gEasyChatScreen->maxWords = 9;
         gEasyChatScreen->numColumns = 2;
         gEasyChatScreen->numRows = 5;
         gEasyChatScreen->phraseFrameLeft = 4;
         gEasyChatScreen->phraseFrameTop = 0;
         break;
-    case 2:
+    case FRAMEID_INTERVIEW_SHOW_PERSON:
         gEasyChatScreen->maxWords = 1;
         gEasyChatScreen->numColumns = 1;
         gEasyChatScreen->numRows = 1;
         gEasyChatScreen->phraseFrameLeft = 16;
         gEasyChatScreen->phraseFrameTop = 4;
         break;
-    case 3:
+    case FRAMEID_COMBINE_TWO_WORDS:
         gEasyChatScreen->maxWords = 2;
         gEasyChatScreen->numColumns = 2;
         gEasyChatScreen->numRows = 1;
@@ -1272,7 +1288,7 @@ bool8 MoveMainCursor(void)
 
     if (pressedUpDown)
     {
-        if (gEasyChatScreen->frameId == 2)
+        if (gEasyChatScreen->frameId == FRAMEID_INTERVIEW_SHOW_PERSON)
         {
             if (gEasyChatScreen->mainCursorRow == gEasyChatScreen->numRows)
                 gEasyChatScreen->mainCursorColumn = 2;
