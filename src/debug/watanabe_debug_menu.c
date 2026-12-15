@@ -2320,8 +2320,8 @@ struct SpriteTemplate gSpriteTemplate_WatanabeDebugColorPicker = {
     SpriteCB_WatanabeDebugColorPicker
 };
 
-u16 gWatanabeGraphicsBrowserPalette[] = INCBIN_U16("graphics/debug/sprite_browser.gbapal");
-u8 gWatanabeGraphicsBrowserTiles[] = INCBIN_U8("graphics/debug/sprite_browser.4bpp");
+u16 gWatanabeGraphicsBrowserPalette[] = INCGFX_U16("graphics/debug/sprite_browser.pal", ".gbapal");
+u8 gWatanabeGraphicsBrowserTiles[] = INCGFX_U8("graphics/debug/sprite_browser.png", ".4bpp");
 
 #define sColorPickerChannel data[0]
 #define sColorPickerBlinkFrame data[1]
