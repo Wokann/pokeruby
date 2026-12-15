@@ -1789,7 +1789,7 @@ static void Task_DoAppeals(u8 taskId)
     u8 spriteId;
     s32 i;
     u8 contestant = eContest.currentContestant;
-    s8 r4;
+    s8 appealStateValue; // Opponent update flag, completed combo, or move excitement, depending on the state.
 
     switch (gTasks[taskId].tState)
     {
@@ -2038,23 +2038,23 @@ static void Task_DoAppeals(u8 taskId)
         {
             s32 j = 0;
 
-            r4 = 0;
+            appealStateValue = 0;
             for (i = gTasks[taskId].data[1]; i < CONTESTANT_COUNT; i++)
             {
-                r4 = 0;
+                appealStateValue = 0;
                 for (j = 0; j < CONTESTANT_COUNT; j++)
                 {
                     if (j != contestant && gContestantTurnOrder[j] == i
                      && eContestantStatus[j].effectStringId != CONTEST_STRING_NONE)
                     {
-                        r4 = 1;
+                        appealStateValue = 1;
                         break;
                     }
                 }
-                if (r4 != 0)
+                if (appealStateValue != 0)
                     break;
             }
-            if (r4)
+            if (appealStateValue)
             {
                 gTasks[taskId].data[1] = gContestantTurnOrder[j];
                 PrintAppealMoveResultText(j, eContestantStatus[j].effectStringId);
@@ -2150,13 +2150,13 @@ static void Task_DoAppeals(u8 taskId)
         }
         return;
     case APPEALSTATE_PRINT_COMBO_MSG:
-        r4 = eContestantStatus[contestant].completedCombo;
+        appealStateValue = eContestantStatus[contestant].completedCombo;
         if (eContestantStatus[contestant].completedCombo != 0)
         {
             ContestClearGeneralTextWindow();
-            if (r4 == 1)
+            if (appealStateValue == 1)
                 Text_StartPrinter(&gMenuWindow, gText_AppealComboWentOverWell, 776, 1, 15);
-            else if (r4 == 2)
+            else if (appealStateValue == 2)
                 Text_StartPrinter(&gMenuWindow, gText_AppealComboWentOverVeryWell, 776, 1, 15);
             else
                 Text_StartPrinter(&gMenuWindow, gText_AppealComboWentOverExcellently, 776, 1, 15);
@@ -2251,42 +2251,42 @@ static void Task_DoAppeals(u8 taskId)
         }
         else
         {
-            r4 = eContestExcitement.moveExcitement;
+            appealStateValue = eContestExcitement.moveExcitement;
             if (eContestantStatus[contestant].overrideCategoryExcitementMod)
             {
-                r4 = 1;
+                appealStateValue = 1;
                 StringCopy(gStringVar3, gMoveNames[eContestantStatus[contestant].currMove]);
             }
             else
             {
                 StringCopy(gStringVar3, sContestConditions[gContestMoves[eContestantStatus[contestant].currMove].contestCategory]);
             }
-            if (r4 > 0)
+            if (appealStateValue > 0)
             {
                 if (eContestantStatus[contestant].repeatedMove)
-                    r4 = 0;
+                    appealStateValue = 0;
             }
             ContestClearGeneralTextWindow();
             StringCopy(gStringVar1, gContestMons[contestant].nickname);
-            eContest.applauseLevel += r4;
+            eContest.applauseLevel += appealStateValue;
             if (eContest.applauseLevel < 0)
                 eContest.applauseLevel = 0;
-            if (r4 == 0)
+            if (appealStateValue == 0)
             {
                 gTasks[taskId].tState = APPEALSTATE_SLIDE_APPLAUSE_OUT;
             }
             else
             {
-                if (r4 < 0)
+                if (appealStateValue < 0)
                     StringExpandPlaceholders(gStringVar4, gText_MonsXDidntGoOverWell);
-                else if (r4 > 0 && eContest.applauseLevel <= APPLAUSE_METER_SIZE - 1)
+                else if (appealStateValue > 0 && eContest.applauseLevel <= APPLAUSE_METER_SIZE - 1)
                     StringExpandPlaceholders(gStringVar4, gText_MonsXWentOverGreat);
                 else
                     StringExpandPlaceholders(gStringVar4, gText_MonsXGotTheCrowdGoing);
                 Text_StartPrinter(&gMenuWindow, gStringVar4, 776, 1, 15);
                 gTasks[taskId].tCounter = 0;
                 gTasks[taskId].data[11] = 0;
-                if (r4 < 0)
+                if (appealStateValue < 0)
                     gTasks[taskId].tState = APPEALSTATE_DO_CROWD_UNEXCITED;
                 else
                     gTasks[taskId].tState = APPEALSTATE_DO_CROWD_EXCITED;
@@ -5195,7 +5195,7 @@ void SortContestants(bool8 useRanking)
     u16 randomOrdering[CONTESTANT_COUNT] = {0};
     s32 i;
     s32 j;
-    s32 r4;
+    s32 sortIndex;
 
     // Generate a unique random number for each contestant.
     for (i = 0; i < CONTESTANT_COUNT; i++)
@@ -5224,17 +5224,17 @@ void SortContestants(bool8 useRanking)
             gContestantTurnOrder[i] = i;
 
             // Determine where the contestant should be ordered.
-            for (r4 = 0; r4 < i; r4++)
+            for (sortIndex = 0; sortIndex < i; sortIndex++)
             {
-                if (gContestMonRound1Points[gContestantTurnOrder[r4]] < gContestMonRound1Points[i]
-                    || (gContestMonRound1Points[gContestantTurnOrder[r4]] == gContestMonRound1Points[i] && randomOrdering[gContestantTurnOrder[r4]] < randomOrdering[i]))
+                if (gContestMonRound1Points[gContestantTurnOrder[sortIndex]] < gContestMonRound1Points[i]
+                    || (gContestMonRound1Points[gContestantTurnOrder[sortIndex]] == gContestMonRound1Points[i] && randomOrdering[gContestantTurnOrder[sortIndex]] < randomOrdering[i]))
                 {
                     // Shift everything larger up to make room.
-                    for (j = i; j > r4; j--)
+                    for (j = i; j > sortIndex; j--)
                         gContestantTurnOrder[j] = gContestantTurnOrder[j - 1];
 
                     // Insert into the new spot.
-                    gContestantTurnOrder[r4] = i;
+                    gContestantTurnOrder[sortIndex] = i;
                     break;
                 }
             }
@@ -5242,7 +5242,7 @@ void SortContestants(bool8 useRanking)
             // This is redundant.
             // Perhaps GF switched from true insertion sort to in-place insertion sort, and forgot to
             // remove this check?
-            if (r4 == i)
+            if (sortIndex == i)
                 gContestantTurnOrder[i] = i;
         }
 
@@ -5288,15 +5288,15 @@ void SortContestants(bool8 useRanking)
         // uses an in-place slection sort, which involves a lot of extra swapping.
         for (i = 0; i < CONTESTANT_COUNT - 1; i++)
         {
-            for (r4 = CONTESTANT_COUNT - 1; r4 > i; r4--)
+            for (sortIndex = CONTESTANT_COUNT - 1; sortIndex > i; sortIndex--)
             {
-                if (eContestantStatus[r4 - 1].ranking == eContestantStatus[r4].ranking && gContestantTurnOrder[r4 - 1] < gContestantTurnOrder[r4]
-                    && randomOrdering[r4 - 1] < randomOrdering[r4])
+                if (eContestantStatus[sortIndex - 1].ranking == eContestantStatus[sortIndex].ranking && gContestantTurnOrder[sortIndex - 1] < gContestantTurnOrder[sortIndex]
+                    && randomOrdering[sortIndex - 1] < randomOrdering[sortIndex])
                 {
-                    u8 temp = gContestantTurnOrder[r4];
+                    u8 temp = gContestantTurnOrder[sortIndex];
 
-                    gContestantTurnOrder[r4] = gContestantTurnOrder[r4 - 1];
-                    gContestantTurnOrder[r4 - 1] = temp;
+                    gContestantTurnOrder[sortIndex] = gContestantTurnOrder[sortIndex - 1];
+                    gContestantTurnOrder[sortIndex - 1] = temp;
                 }
             }
         }
@@ -5779,7 +5779,7 @@ static void Task_AnimateAudience(u8 taskId)
     {
 #ifndef NONMATCHING
         register struct Task *task asm("r0");
-        register u32 r4 asm("r4") = taskId * 4;
+        register u32 taskIdTimes4 asm("r4") = taskId * 4;
 #endif
 
         gTasks[taskId].tDelay = 0;
@@ -5802,7 +5802,7 @@ static void Task_AnimateAudience(u8 taskId)
             "add %0, %3\n\t"
             "lsl %0, #3\n\t"
             "add %0, %2\n\t"
-        : "=r"(task):"r"(r4),"r"(gTasks),"r"(taskId));
+        : "=r"(task):"r"(taskIdTimes4),"r"(gTasks),"r"(taskId));
 
         task->tFrame ^= 1;
         if (task->tCycles == 9)
