@@ -107,7 +107,7 @@ MauvilleCity_PokemonCenter_1F_Text_WantToTradeDecor:: @ 81AE88F
 	.string "Hallo! Ich bin der HÄNDLER. Möchtest\n"
 	.string "du Dekorationen mit mir tauschen?$"
 
-gTextTrader_FeelUnwanted1:: @ 81AE8C6
+MauvilleCity_PokemonCenter_1F_Text_TraderFeelUnwanted:: @ 81AE8C6
 	.string "Oh...\n"
 	.string "Ich fühle mich überflüssig...$"
 
@@ -177,7 +177,7 @@ MauvilleCity_PokemonCenter_1F_EventScript_Trader:
 	end
 
 MauvilleCity_PokemonCenter_1F_EventScript_DeclineTrade:
-	msgbox gTextTrader_FeelUnwanted1, MSGBOX_NPC
+	msgbox MauvilleCity_PokemonCenter_1F_Text_TraderFeelUnwanted, MSGBOX_NPC
 	end
 
 MauvilleCity_PokemonCenter_1F_EventScript_AlreadyTraded:
@@ -252,7 +252,7 @@ MauvilleCity_PokemonCenter_1F_Text_WillYouHearMyTale:: @ 81AECC6
 	.string "legendären TRAINERN.\p"
 	.string "Soll ich dir etwas erzählen?$"
 
-gTextStoryteller_OhIFeelStifled:: @ 81AED1D
+MauvilleCity_PokemonCenter_1F_Text_StorytellerFeelStifled:: @ 81AED1D
 	.string "Oh...\n"
 	.string "Keiner mag mich...$"
 
@@ -864,7 +864,7 @@ MauvilleCity_PokemonCenter_1F_EventScript_TellPlayersTale:
 	end
 
 MauvilleCity_PokemonCenter_1F_EventScript_DeclineStoryteller:
-	msgbox gTextStoryteller_OhIFeelStifled, MSGBOX_DEFAULT
+	msgbox MauvilleCity_PokemonCenter_1F_Text_StorytellerFeelStifled, MSGBOX_DEFAULT
 	closemessage
 	release
 	end
@@ -885,7 +885,7 @@ MauvilleCity_PokemonCenter_1F_Text_HearMyStory:: @ 81B092A
 	.string "geistreiche Geschichte für dich!\p"
 	.string "Soll ich sie dir erzählen?$"
 
-gTextGiddy_YouveDeflatedMe:: @ 81B097C
+MauvilleCity_PokemonCenter_1F_Text_GiddyYouveDeflatedMe:: @ 81B097C
 	.string "Oh...\n"
 	.string "Du hast mir die Luft rausgelassen...$"
 
@@ -932,7 +932,7 @@ MauvilleCity_PokemonCenter_1F_EventScript_GiddyTellTale:
 	end
 
 MauvilleCity_PokemonCenter_1F_EventScript_DeclineGiddy:
-	msgbox gTextGiddy_YouveDeflatedMe, MSGBOX_DEFAULT
+	msgbox MauvilleCity_PokemonCenter_1F_Text_GiddyYouveDeflatedMe, MSGBOX_DEFAULT
 	release
 	end
 
