@@ -13,4 +13,21 @@
 // SaveBattleTowerProgress skips the status write when saving the win record.
 #define BATTLE_TOWER_SAVE_KEEP_STATUS 3
 
+// Shared selectors for SetBattleTowerProperty and BattleTowerUtil.
+#define BATTLE_TOWER_FUNC_CHALLENGE_STATUS         0
+#define BATTLE_TOWER_FUNC_LVL_MODE                 1
+#define BATTLE_TOWER_FUNC_BATTLE_NUM               2
+#define BATTLE_TOWER_FUNC_CHALLENGE_NUM            3
+#define BATTLE_TOWER_FUNC_TRAINER_ID               4
+#define BATTLE_TOWER_FUNC_SAVE_PARTY               5
+#define BATTLE_TOWER_FUNC_RECORD_WIN               6
+#define BATTLE_TOWER_FUNC_INCREMENT_CHALLENGE      7
+#define BATTLE_TOWER_FUNC_SKIP_PROGRESS_SAVE       8
+#define BATTLE_TOWER_FUNC_GET_WIN_STREAK           9
+#define BATTLE_TOWER_FUNC_UPDATE_BEST_STREAK_STAT  10
+#define BATTLE_TOWER_FUNC_RESET_STREAK             11
+#define BATTLE_TOWER_FUNC_RESTORE_CHALLENGE_STATUS 12
+#define BATTLE_TOWER_FUNC_SAVE_WIN_STREAK          13
+#define BATTLE_TOWER_FUNC_SAVE_LAST_LVL_MODE       14
+
 #endif // GUARD_CONSTANTS_BATTLE_TOWER_H

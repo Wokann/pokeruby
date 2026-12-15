@@ -1113,27 +1113,27 @@ void SetBattleTowerProperty(void)
 
     switch (gSpecialVar_0x8004)
     {
-    case 0:
+    case BATTLE_TOWER_FUNC_CHALLENGE_STATUS:
         gBattleStruct->battleTowerPreviousChallengeStatus = gSaveBlock2.battleTower.challengeStatus[battleTowerLevelType];
         gSaveBlock2.battleTower.challengeStatus[battleTowerLevelType] = gSpecialVar_0x8005;
         break;
-    case 1:
+    case BATTLE_TOWER_FUNC_LVL_MODE:
         gSaveBlock2.battleTower.battleTowerLevelType = gSpecialVar_0x8005;
         break;
-    case 2:
+    case BATTLE_TOWER_FUNC_BATTLE_NUM:
         gSaveBlock2.battleTower.curChallengeBattleNum[battleTowerLevelType] = gSpecialVar_0x8005;
         break;
-    case 3:
+    case BATTLE_TOWER_FUNC_CHALLENGE_NUM:
         gSaveBlock2.battleTower.curStreakChallengesNum[battleTowerLevelType] = gSpecialVar_0x8005;
         break;
-    case 4:
+    case BATTLE_TOWER_FUNC_TRAINER_ID:
         gSaveBlock2.battleTower.battleTowerTrainerId = gSpecialVar_0x8005;
         break;
-    case 5:
+    case BATTLE_TOWER_FUNC_SAVE_PARTY:
         for (i = 0; i < FRONTIER_PARTY_SIZE; i++)
             gSaveBlock2.battleTower.selectedPartyMons[i] = gSelectedOrderFromParty[i];
         break;
-    case 6:
+    case BATTLE_TOWER_FUNC_RECORD_WIN:
         if (gSaveBlock2.battleTower.battleTowerTrainerId == BATTLE_TOWER_EREADER_TRAINER_ID)
             ClearEReaderTrainer(&gSaveBlock2.battleTower.ereaderTrainer);
         if (gSaveBlock2.battleTower.totalBattleTowerWins < 9999)
@@ -1144,31 +1144,31 @@ void SetBattleTowerProperty(void)
         gStringVar1[0] = gSaveBlock2.battleTower.curChallengeBattleNum[battleTowerLevelType] + CHAR_0;
         gStringVar1[1] = EOS;
         break;
-    case 7:
+    case BATTLE_TOWER_FUNC_INCREMENT_CHALLENGE:
         if (gSaveBlock2.battleTower.curStreakChallengesNum[battleTowerLevelType] < 1430)
             gSaveBlock2.battleTower.curStreakChallengesNum[battleTowerLevelType]++;
         SaveCurrentWinStreak();
         gSpecialVar_Result = gSaveBlock2.battleTower.curStreakChallengesNum[battleTowerLevelType];
         break;
-    case 8:
+    case BATTLE_TOWER_FUNC_SKIP_PROGRESS_SAVE:
         gSaveBlock2.battleTower.skipProgressSave = gSpecialVar_0x8005;
         break;
-    case 9:
+    case BATTLE_TOWER_FUNC_GET_WIN_STREAK:
         break;
-    case 10:
+    case BATTLE_TOWER_FUNC_UPDATE_BEST_STREAK_STAT:
         SetGameStat(GAME_STAT_BATTLE_TOWER_BEST_STREAK, gSaveBlock2.battleTower.bestBattleTowerWinStreak);
         break;
-    case 11:
+    case BATTLE_TOWER_FUNC_RESET_STREAK:
         if (gSaveBlock2.battleTower.challengeStatus[battleTowerLevelType] != BATTLE_TOWER_CHALLENGE_STATUS_BETWEEN_CHALLENGES)
             ResetBattleTowerStreak(battleTowerLevelType);
         break;
-    case 12:
+    case BATTLE_TOWER_FUNC_RESTORE_CHALLENGE_STATUS:
         gSaveBlock2.battleTower.challengeStatus[battleTowerLevelType] = gBattleStruct->battleTowerPreviousChallengeStatus;
         break;
-    case 13:
+    case BATTLE_TOWER_FUNC_SAVE_WIN_STREAK:
         gSaveBlock2.battleTower.currentWinStreaks[battleTowerLevelType] = GetCurrentBattleTowerWinStreak(battleTowerLevelType);
         break;
-    case 14:
+    case BATTLE_TOWER_FUNC_SAVE_LAST_LVL_MODE:
         gSaveBlock2.battleTower.lastStreakLevelType = gSaveBlock2.battleTower.battleTowerLevelType;
         break;
     }
@@ -1180,44 +1180,44 @@ void BattleTowerUtil(void)
 
     switch (gSpecialVar_0x8004)
     {
-    case 0:
+    case BATTLE_TOWER_FUNC_CHALLENGE_STATUS:
         gSpecialVar_Result = gSaveBlock2.battleTower.challengeStatus[battleTowerLevelType];
         break;
-    case 1:
+    case BATTLE_TOWER_FUNC_LVL_MODE:
         gSpecialVar_Result = gSaveBlock2.battleTower.battleTowerLevelType;
         break;
-    case 2:
+    case BATTLE_TOWER_FUNC_BATTLE_NUM:
         gSpecialVar_Result = gSaveBlock2.battleTower.curChallengeBattleNum[battleTowerLevelType];
         break;
-    case 3:
+    case BATTLE_TOWER_FUNC_CHALLENGE_NUM:
         gSpecialVar_Result = gSaveBlock2.battleTower.curStreakChallengesNum[battleTowerLevelType];
         break;
-    case 4:
+    case BATTLE_TOWER_FUNC_TRAINER_ID:
         gSpecialVar_Result = gSaveBlock2.battleTower.battleTowerTrainerId;
         break;
-    case 5:
-    case 6:
-    case 7:
+    case BATTLE_TOWER_FUNC_SAVE_PARTY:
+    case BATTLE_TOWER_FUNC_RECORD_WIN:
+    case BATTLE_TOWER_FUNC_INCREMENT_CHALLENGE:
         break;
-    case 8:
+    case BATTLE_TOWER_FUNC_SKIP_PROGRESS_SAVE:
         gSpecialVar_Result = gSaveBlock2.battleTower.skipProgressSave;
         break;
-    case 9:
+    case BATTLE_TOWER_FUNC_GET_WIN_STREAK:
         gSpecialVar_Result = GetCurrentBattleTowerWinStreak(battleTowerLevelType);
         break;
-    case 10:
+    case BATTLE_TOWER_FUNC_UPDATE_BEST_STREAK_STAT:
         SetGameStat(GAME_STAT_BATTLE_TOWER_BEST_STREAK, gSaveBlock2.battleTower.bestBattleTowerWinStreak);
         break;
-    case 11:
+    case BATTLE_TOWER_FUNC_RESET_STREAK:
         ResetBattleTowerStreak(battleTowerLevelType);
         break;
-    case 12:
+    case BATTLE_TOWER_FUNC_RESTORE_CHALLENGE_STATUS:
         gSaveBlock2.battleTower.challengeStatus[battleTowerLevelType] = gBattleStruct->battleTowerPreviousChallengeStatus;
         break;
-    case 13:
+    case BATTLE_TOWER_FUNC_SAVE_WIN_STREAK:
         gSaveBlock2.battleTower.currentWinStreaks[battleTowerLevelType] = GetCurrentBattleTowerWinStreak(battleTowerLevelType);
         break;
-    case 14:
+    case BATTLE_TOWER_FUNC_SAVE_LAST_LVL_MODE:
         gSaveBlock2.battleTower.lastStreakLevelType = gSaveBlock2.battleTower.battleTowerLevelType;
         break;
     }
