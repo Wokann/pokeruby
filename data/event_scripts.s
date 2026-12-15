@@ -1295,13 +1295,11 @@ Common_EventScript_NopReturn:: @ 81A14DC
 
 .ifdef GERMAN
 	.include "data/maps/SeafloorCavern_Room9/text_de.inc"
-	.include "data/text/german/aqua_settled.inc"
-	.include "data/text/german/magma_settled.inc"
+	.include "data/maps/CaveOfOrigin_B4F/text_de.inc"
 	.include "data/maps/MtPyre_Summit/text_de.inc"
 .else
 	.include "data/maps/SeafloorCavern_Room9/text.inc"
-	.include "data/text/aqua_settled.inc"
-	.include "data/text/magma_settled.inc"
+	.include "data/maps/CaveOfOrigin_B4F/text.inc"
 	.include "data/maps/MtPyre_Summit/text.inc"
 .endif
 
