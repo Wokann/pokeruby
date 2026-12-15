@@ -5,7 +5,6 @@
 #include "ewram.h"
 #include "battle.h"
 #include "data.h"
-#include "de_string_util.h"
 #include "decompress.h"
 #include "event_data.h"
 #include "graphics.h"

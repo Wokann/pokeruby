@@ -1,7 +1,7 @@
 #include "global.h"
 #include "battle.h"
 #include "data.h"
-#include "de_string_util.h"
+#include "international_string_util.h"
 #include "pokemon.h"
 #include "battle_tower.h"
 #include "ewram.h"
