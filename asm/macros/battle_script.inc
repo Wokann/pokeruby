@@ -5,10 +5,10 @@
 @ 4 &=
 
 	.macro calculatedamage
-	critical
-	atk5
-	atk6
-	atk7
+	critcalc
+	damagecalc
+	typecalc
+	adjustnormaldamage
 	.endm
 
 

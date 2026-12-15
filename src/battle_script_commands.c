@@ -5004,7 +5004,7 @@ static void Cmd_handlelearnnewmove(void)
 
 void ShowBattleYesNoMenu(void)
 {
-    HandleBattleWindow(24, 8, 29, 13, FALSE);
+    HandleBattleWindow(YESNOBOX_X_Y, FALSE);
     Text_InitWindow(&gSharedTextWindow, gText_BattleYesNoChoice, 0x100, 25, 9);
     Text_PrintWindowToEnd(&gSharedTextWindow);
     CreateOutlineCursor(0, TAG_NONE, 0xC, RGB(31, 12, 11), 0x20);
@@ -5012,7 +5012,7 @@ void ShowBattleYesNoMenu(void)
 
 void HideBattleYesNoMenu(void)
 {
-    HandleBattleWindow(24, 8, 29, 13, TRUE);
+    HandleBattleWindow(YESNOBOX_X_Y, TRUE);
     DestroyMenuCursor();
 }
 
@@ -5031,14 +5031,14 @@ static void Cmd_yesnoboxlearnmove(void)
         if (JOY_NEW(DPAD_UP) && gBattleCommunication[CURSOR_POSITION] != 0)
         {
             PlaySE(SE_SELECT);
-            nullsub_6();
+            BattleDestroyYesNoCursorDummy();
             gBattleCommunication[CURSOR_POSITION] = 0;
             UpdateBattleYesNoCursor();
         }
         if (JOY_NEW(DPAD_DOWN) && gBattleCommunication[CURSOR_POSITION] == 0)
         {
             PlaySE(SE_SELECT);
-            nullsub_6();
+            BattleDestroyYesNoCursorDummy();
             gBattleCommunication[CURSOR_POSITION] = 1;
             UpdateBattleYesNoCursor();
         }
@@ -5133,14 +5133,14 @@ static void Cmd_yesnoboxstoplearningmove(void)
         if (JOY_NEW(DPAD_UP) && gBattleCommunication[CURSOR_POSITION] != 0)
         {
             PlaySE(SE_SELECT);
-            nullsub_6();
+            BattleDestroyYesNoCursorDummy();
             gBattleCommunication[CURSOR_POSITION] = 0;
             UpdateBattleYesNoCursor();
         }
         if (JOY_NEW(DPAD_DOWN) && gBattleCommunication[CURSOR_POSITION] == 0)
         {
             PlaySE(SE_SELECT);
-            nullsub_6();
+            BattleDestroyYesNoCursorDummy();
             gBattleCommunication[CURSOR_POSITION] = 1;
             UpdateBattleYesNoCursor();
         }
@@ -5391,14 +5391,14 @@ static void Cmd_yesnobox(void)
         if (JOY_NEW(DPAD_UP) && gBattleCommunication[CURSOR_POSITION] != 0)
         {
             PlaySE(SE_SELECT);
-            nullsub_6();
+            BattleDestroyYesNoCursorDummy();
             gBattleCommunication[CURSOR_POSITION] = 0;
             UpdateBattleYesNoCursor();
         }
         if (JOY_NEW(DPAD_DOWN) && gBattleCommunication[CURSOR_POSITION] == 0)
         {
             PlaySE(SE_SELECT);
-            nullsub_6();
+            BattleDestroyYesNoCursorDummy();
             gBattleCommunication[CURSOR_POSITION] = 1;
             UpdateBattleYesNoCursor();
         }
@@ -8947,7 +8947,7 @@ void UpdateBattleYesNoCursor(void)
     SetOutlineCursorPosition(25 * TILE_WIDTH, (9 + 2 * gBattleCommunication[CURSOR_POSITION]) * TILE_HEIGHT);
 }
 
-void nullsub_6(void)
+void BattleDestroyYesNoCursorDummy(void)
 {
     return;
 }
@@ -8966,14 +8966,14 @@ static void Cmd_trygivecaughtmonnick(void)
         if (JOY_NEW(DPAD_UP) && gBattleCommunication[CURSOR_POSITION] != 0)
         {
             PlaySE(SE_SELECT);
-            nullsub_6();
+            BattleDestroyYesNoCursorDummy();
             gBattleCommunication[CURSOR_POSITION] = 0;
             UpdateBattleYesNoCursor();
         }
         if (JOY_NEW(DPAD_DOWN) && gBattleCommunication[CURSOR_POSITION] == 0)
         {
             PlaySE(SE_SELECT);
-            nullsub_6();
+            BattleDestroyYesNoCursorDummy();
             gBattleCommunication[CURSOR_POSITION] = 1;
             UpdateBattleYesNoCursor();
         }
