@@ -104,46 +104,6 @@ enum
 #define COLOR_DARK_GREEN RGB(7, 11, 6)
 #define COLOR_LIGHT_GREEN RGB(13, 20, 12)
 
-enum
-{
-    TDA_0 = 0,
-    TDA_TASK_C_ID = 1,
-    TDA_TASK_E_ID = 2,
-    TDA_TASK_D_ID = 3,
-    TDA_4 = 4,
-    TDA_PLAYER_CYCLIST = 5,
-    TDA_RIVAL_CYCLIST = 6,
-    TDA_7 = 7, // Has something to do with the bike scene
-    TDA_11 = 11, // Gets set depending on whether the bike or the grass scene should be shown
-    TDA_12 = 12,
-    TDA_13 = 13,
-    TDA_14 = 14,
-    TDA_TASK_B_ID = 15,
-
-    // Appears to be responsible for text
-    TDB_0 = 0,
-    TDB_TASK_A_ID = 1,
-    TDB_CURRENT_PAGE = 2,
-    TDB_3 = 3,
-
-    TDC_0 = 0,
-    TDC_1 = 1,
-    TDC_2 = 2,
-    TDC_3 = 3,
-    TDC_4 = 4,
-    TDC_5 = 5,
-
-    TDD_STATE = 0,
-    TDD_TASK_A_ID = 1,
-    TDD_2 = 2,
-    TDD_3 = 3,
-
-    TDE_0 = 0,
-    TDE_1 = 1,
-    TDE_TASK_A_ID = 2,
-};
-
-
 enum {
     POS_LEFT,
     POS_CENTER,
@@ -436,6 +396,8 @@ static void ResetGpuAndVram(void);
 static void Task_UpdatePage(u8 taskId);
 static u8 CheckChangeScene(u8 page, u8 taskId);
 static void Task_ShowMons(u8 taskId);
+static void Task_CycleSceneryPalette(u8 taskId);
+static void Task_BikeScene(u8 taskId);
 static bool8 LoadBikeScene(u8 scene, u8 taskId);
 static void ResetCreditsTasks(u8 taskId);
 static void LoadTheEndScreen(u16 tileOffsetLoad, u16 tileOffsetWrite, u16 palOffset);
@@ -472,7 +434,8 @@ static void CB2_Credits(void)
     }
 }
 
-#define tMainTaskId data[1]
+#define tMainTaskId       data[1]
+#define tShowMonsSceneNum data[2]
 
 void CB2_StartCreditsSequence(void)
 {
@@ -661,7 +624,7 @@ static void Task_LoadShowMons(u8 taskId)
         gTasks[taskId].tTaskId_ShowMons = CreateTask(Task_ShowMons, 0);
         gTasks[gTasks[taskId].tTaskId_ShowMons].tState = 1;
         gTasks[gTasks[taskId].tTaskId_ShowMons].tMainTaskId = taskId;
-        gTasks[gTasks[taskId].tTaskId_ShowMons].data[TDD_2] = gTasks[taskId].tSceneNum;
+        gTasks[gTasks[taskId].tTaskId_ShowMons].tShowMonsSceneNum = gTasks[taskId].tSceneNum;
 
         BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
         REG_BG3HOFS = 0;
@@ -1017,11 +980,13 @@ static void Task_ShowMons(u8 taskId)
 
 #undef tDelay
 #undef tMainTaskId
+#undef tShowMonsSceneNum
 
-#define tPlayer data[2]
+#define tBikeMainTaskId data[1]
+#define tPlayer         data[2]
 #define tRival  data[3]
 #define tDelay  data[4]
-#define tSinIdx data[5]
+#define tSinIdx         data[5]
 #define sState  data[0]
 
 static void Task_BikeScene(u8 taskId)
@@ -1236,7 +1201,7 @@ static void SetBikeScene(u8 scene, u8 taskId)
 
     gTasks[taskId].tTaskId_BikeScene = CreateTask(Task_BikeScene, 0);
     gTasks[gTasks[taskId].tTaskId_BikeScene].tState = 0;
-    gTasks[gTasks[taskId].tTaskId_BikeScene].data[TDC_1] = taskId;
+    gTasks[gTasks[taskId].tTaskId_BikeScene].tBikeMainTaskId = taskId;
     gTasks[gTasks[taskId].tTaskId_BikeScene].tPlayer = gTasks[taskId].tPlayerSpriteId;
     gTasks[gTasks[taskId].tTaskId_BikeScene].tRival = gTasks[taskId].tRivalSpriteId;
     gTasks[gTasks[taskId].tTaskId_BikeScene].tDelay = 0;
@@ -1247,6 +1212,7 @@ static void SetBikeScene(u8 scene, u8 taskId)
 
 #undef tTimer
 #undef tMainTaskId
+#undef tBikeMainTaskId
 #undef tPlayer
 #undef tRival
 #undef tDelay
