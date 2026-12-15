@@ -31,16 +31,16 @@
 
 const u16 gBirchBagGrass_Pal[2][16] =
 {
-    INCBIN_U16("graphics/starter_choose/birch_bag.gbapal"),
-    INCBIN_U16("graphics/starter_choose/birch_grass.gbapal"),
+    INCGFX_U16("graphics/starter_choose/birch_bag.png", ".gbapal"),
+    INCGFX_U16("graphics/starter_choose/birch_grass.png", ".gbapal"),
 };
-static const u16 sPokeballSelection_Pal[] = INCBIN_U16("graphics/starter_choose/pokeball_selection.gbapal");
-static const u16 sStarterCircle_Pal[] = INCBIN_U16("graphics/starter_choose/starter_circle.gbapal");
-const u32 gBirchBagTilemap[] = INCBIN_U32("graphics/starter_choose/birch_bag.bin.lz");
-const u32 gBirchGrassTilemap[] = INCBIN_U32("graphics/starter_choose/birch_grass.bin.lz");
-const u32 gBirchBagGrass_Gfx[] = INCBIN_U32("graphics/starter_choose/tiles.4bpp.lz");
-static const u32 sPokeballSelection_Gfx[] = INCBIN_U32("graphics/starter_choose/pokeball_selection.4bpp.lz");
-static const u32 sStarterCircle_Gfx[] = INCBIN_U32("graphics/starter_choose/starter_circle.4bpp.lz");
+static const u16 sPokeballSelection_Pal[] = INCGFX_U16("graphics/starter_choose/pokeball_selection.png", ".gbapal");
+static const u16 sStarterCircle_Pal[] = INCGFX_U16("graphics/starter_choose/starter_circle.png", ".gbapal");
+const u32 gBirchBagTilemap[] = INCGFX_U32("graphics/starter_choose/birch_bag.bin", ".lz");
+const u32 gBirchGrassTilemap[] = INCGFX_U32("graphics/starter_choose/birch_grass.bin", ".lz");
+const u32 gBirchBagGrass_Gfx[] = INCGFX_U32("graphics/starter_choose/tiles.4bpp", ".lz");
+static const u32 sPokeballSelection_Gfx[] = INCGFX_U32("graphics/starter_choose/pokeball_selection.png", ".4bpp.lz");
+static const u32 sStarterCircle_Gfx[] = INCGFX_U32("graphics/starter_choose/starter_circle.png", ".4bpp.lz");
 static const u8 sPokeballCoords[STARTER_MON_COUNT][2] =
 {
     {60, 64},
@@ -566,11 +566,7 @@ static void CreateStarterPokemonLabel(u8 prevSelection, u8 selection)
     AddTextColorCtrlCode(labelText, TEXT_COLOR_TRANSPARENT, TEXT_COLOR_WHITE2, TEXT_COLOR_LIGHT_GRAY);
 
     //Copy Pokemon name to label
-#if ENGLISH
-    AlignStringInMenuWindow(labelText + 5, gSpeciesNames[species], 0x6B, 1);
-#elif GERMAN
-    AlignStringInMenuWindow(labelText + 5, gSpeciesNames[species], 0x70, 2);
-#endif
+    AlignStringInMenuWindow(labelText + 5, gSpeciesNames[species], LANG_VAL(0x6B, 0x70), LANG_VAL(1, 2));
     Menu_PrintText(
         labelText,
         sStarterLabelCoords[selection][0],

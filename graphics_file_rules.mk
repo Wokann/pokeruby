@@ -376,7 +376,7 @@ graphics/credits/german/the_end_copyright.4bpp: GFX_OPTS := -num_tiles 92
 STARTERCHOOSEGFXDIR := graphics/starter_choose
 
 $(STARTERCHOOSEGFXDIR)/tiles.4bpp: $(STARTERCHOOSEGFXDIR)/birch_bag.4bpp $(STARTERCHOOSEGFXDIR)/birch_grass.4bpp
-	@cat $(STARTERCHOOSEGFXDIR)/birch_bag.4bpp $(STARTERCHOOSEGFXDIR)/birch_grass.4bpp >$@
+	@cat $^ >$@
 
 WALLCLOCKGFXDIR := graphics/wallclock
 
