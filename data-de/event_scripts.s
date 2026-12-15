@@ -469,7 +469,6 @@ gStdScripts_End::
 	.include "data/maps/Route102/text.inc"
 	.include "data/maps/Route103/text.inc"
 	.include "data/maps/Route104/text.inc"
-	.include "data/maps/Route105/text.inc"
 	.include "data/maps/Route106/text.inc"
 	.include "data/maps/Route107/text.inc"
 	.include "data/maps/Route108/text.inc"
