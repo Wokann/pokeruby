@@ -4,7 +4,7 @@ Route110_SeasideCyclingRoadNorthEntrance_Text_GoAllOutOnCyclingRoad:: @ 819E406
 	.string "It feels great to go that fast, but try\n"
 	.string "not to crash into anyone!$"
 
-UnknownString_819E48D: @ 819E48D
+Route110_SeasideCyclingRoadNorthEntrance_Text_TooDangerousToWalk2: @ 819E48D
 	.string "Sorry, you can't walk on CYCLING\n"
 	.string "ROAD. It's too dangerous.\p"
 	.string "Please come back with a BIKE.$"
