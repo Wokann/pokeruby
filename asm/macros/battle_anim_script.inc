@@ -1,14 +1,14 @@
-	.macro loadspritegfx tag
+	.macro loadspritegfx tag:req
 	.byte 0x00
 	.2byte \tag
 	.endm
 
-	.macro unloadspritegfx tag
+	.macro unloadspritegfx tag:req
 	.byte 0x01
 	.2byte \tag
 	.endm
 
-	.macro createsprite template, anim_battler, subpriority_offset, argv:vararg
+	.macro createsprite template:req, anim_battler:req, subpriority_offset:req, argv:vararg
     .byte 0x02
     .4byte \template
     .if \anim_battler == ANIM_TARGET
@@ -22,7 +22,7 @@
 .Lsprite_\@_2:
 	.endm
 
-	.macro createvisualtask addr, priority, argv:vararg
+	.macro createvisualtask addr:req, priority:req, argv:vararg
 	.byte 0x03
 	.4byte \addr
 	.byte \priority
@@ -32,7 +32,7 @@
 .Lcreatetask_\@_2:
 	.endm
 
-	.macro delay frames
+	.macro delay frames:req
 	.byte 0x04
 	.byte \frames
 	.endm
@@ -53,22 +53,22 @@
 	.byte 0x08
 	.endm
 
-	.macro playse se
+	.macro playse se:req
 	.byte 0x09
 	.2byte \se
 	.endm
 
-	.macro monbg battler
+	.macro monbg battler:req
 	.byte 0x0A
 	.byte \battler
 	.endm
 
-	.macro clearmonbg battler
+	.macro clearmonbg battler:req
 	.byte 0x0B
 	.byte \battler
 	.endm
 
-	.macro setalpha eva, evb
+	.macro setalpha eva:req, evb:req
 	.byte 0x0C
 	.2byte ((\evb) << 8) | (\eva)
 	.endm
@@ -77,7 +77,7 @@
 	.byte 0x0D
 	.endm
 
-	.macro call ptr
+	.macro call ptr:req
 	.byte 0x0E
 	.4byte \ptr
 	.endm
@@ -86,30 +86,30 @@
 	.byte 0x0F
 	.endm
 
-	.macro setarg argId, value
+	.macro setarg argId:req, value:req
 	.byte 0x10
 	.byte \argId
 	.2byte \value
 	.endm
 
-	.macro choosetwoturnanim ptr1, ptr2
+	.macro choosetwoturnanim ptr1:req, ptr2:req
 	.byte 0x11
 	.4byte \ptr1
 	.4byte \ptr2
 	.endm
 
-	.macro jumpifmoveturn value, ptr
+	.macro jumpifmoveturn value:req, ptr:req
 	.byte 0x12
 	.byte \value
 	.4byte \ptr
 	.endm
 
-	.macro goto ptr
+	.macro goto ptr:req
 	.byte 0x13
 	.4byte \ptr
 	.endm
 
-	.macro fadetobg bg
+	.macro fadetobg bg:req
 	.byte 0x14
 	.byte \bg
 	.endm
@@ -126,23 +126,23 @@
 	.byte 0x17
 	.endm
 
-	.macro changebg bg
+	.macro changebg bg:req
 	.byte 0x18
 	.byte \bg
 	.endm
 
-	.macro playsewithpan se, pan
+	.macro playsewithpan se:req, pan:req
 	.byte 0x19
 	.2byte \se
 	.byte \pan
 	.endm
 
-	.macro setpan pan
+	.macro setpan pan:req
 	.byte 0x1A
 	.byte \pan
 	.endm
 
-	.macro panse se, currentPan, targetPan, incrementPan, delay
+	.macro panse se:req, currentPan:req, targetPan:req, incrementPan:req, delay:req
 	.byte 0x1B
 	.2byte \se
 	.byte \currentPan
@@ -151,7 +151,7 @@
 	.byte \delay
 	.endm
 
-	.macro loopsewithpan se, pan, wait, times
+	.macro loopsewithpan se:req, pan:req, wait:req, times:req
 	.byte 0x1C
 	.2byte \se
 	.byte \pan
@@ -159,19 +159,19 @@
 	.byte \times
 	.endm
 
-	.macro waitplaysewithpan se, pan, wait
+	.macro waitplaysewithpan se:req, pan:req, wait:req
 	.byte 0x1D
 	.2byte \se
 	.byte \pan
 	.byte \wait
 	.endm
 
-	.macro setbldcnt bldcnt
+	.macro setbldcnt bldcnt:req
 	.byte 0x1E
 	.2byte \bldcnt
 	.endm
 
-	.macro createsoundtask addr, argv:vararg
+	.macro createsoundtask addr:req, argv:vararg
 	.byte 0x1F
 	.4byte \addr
 	.byte (.Lcreatetask_1F_\@_2 - .Lcreatetask_1F_\@_1) / 2
@@ -184,36 +184,36 @@
 	.byte 0x20
 	.endm
 
-	.macro jumpargeq argId, value, ptr
+	.macro jumpargeq argId:req, value:req, ptr:req
 	.byte 0x21
 	.byte \argId
 	.2byte \value
 	.4byte \ptr
 	.endm
 
-	.macro monbg_static battler
+	.macro monbg_static battler:req
 	.byte 0x22
 	.byte \battler
 	.endm
 
-	.macro clearmonbg_static battler
+	.macro clearmonbg_static battler:req
 	.byte 0x23
 	.byte \battler
 	.endm
 
-	.macro jumpifcontest ptr
+	.macro jumpifcontest ptr:req
 	.byte 0x24
 	.4byte \ptr
 	.endm
 
-	.macro fadetobgfromset bgOpponent, bgPlayer, bgContest
+	.macro fadetobgfromset bgOpponent:req, bgPlayer:req, bgContest:req
 	.byte 0x25
 	.byte \bgOpponent
 	.byte \bgPlayer
 	.byte \bgContest
 	.endm
 
-	.macro panse_adjustnone se, currentPan, targetPan, incrementPan, delay
+	.macro panse_adjustnone se:req, currentPan:req, targetPan:req, incrementPan:req, delay:req
 	.byte 0x26
 	.2byte \se
 	.byte \currentPan
@@ -222,7 +222,7 @@
 	.byte \delay
 	.endm
 
-	.macro panse_adjustall se, currentPan, targetPan, incrementPan, delay
+	.macro panse_adjustall se:req, currentPan:req, targetPan:req, incrementPan:req, delay:req
 	.byte 0x27
 	.2byte \se
 	.byte \currentPan
@@ -231,7 +231,7 @@
 	.byte \delay
 	.endm
 
-	.macro splitbgprio battler
+	.macro splitbgprio battler:req
 	.byte 0x28
 	.byte \battler
 	.endm
@@ -240,27 +240,27 @@
 	.byte 0x29
 	.endm
 
-	.macro splitbgprio_foes battler
+	.macro splitbgprio_foes battler:req
 	.byte 0x2A
 	.byte \battler
 	.endm
 
-	.macro invisible battler
+	.macro invisible battler:req
 	.byte 0x2B
 	.byte \battler
 	.endm
 
-	.macro visible battler
+	.macro visible battler:req
 	.byte 0x2C
 	.byte \battler
 	.endm
 
-	.macro teamattack_moveback battler
+	.macro teamattack_moveback battler:req
 	.byte 0x2D
 	.byte \battler
 	.endm
 
-	.macro teamattack_movefwd battler
+	.macro teamattack_movefwd battler:req
 	.byte 0x2E
 	.byte \battler
 	.endm
@@ -576,6 +576,10 @@
 	.macro invert_screen_color priority=2, scenery:req, attacker:req, target:req
 	@ NOTE: These generate 0x000 or 0x101 to match, but the code checks for '& 0x100'.
 	createvisualtask AnimTask_InvertScreenColor, \priority, (\scenery << 8) | \scenery, (\attacker << 8) | \attacker, (\target << 8) | \target
+	.endm
+
+	.macro tint_palettes priority=2, scenery:req, attacker:req, target:req, duration:req, color:req
+	createvisualtask AnimTask_TintPalettes, \priority, \scenery << 8, \attacker << 8, \target << 8, \duration, \color & 0x1F, (\color >> 5) & 0x1F, (\color >> 10) & 0x1F
 	.endm
 
 	.macro shake_battle_platforms priority=2, x_offset:req, y_offset:req, shakes:req, delay:req
