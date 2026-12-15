@@ -30,7 +30,6 @@
 #include "berry.h"
 #include "pokedex.h"
 #include "mori_debug_menu.h"
-#include "cable_club.h"
 #include "field_screen_effect.h"
 #include "wild_encounter.h"
 #include "battle_setup.h"

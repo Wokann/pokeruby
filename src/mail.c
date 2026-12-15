@@ -1,6 +1,7 @@
 #include "global.h"
 #include "constants/rgb.h"
 #include "mail.h"
+#include "debug.h"
 #include "data.h"
 #include "easy_chat.h"
 #include "constants/easy_chat.h"
