@@ -3086,7 +3086,7 @@ static void PositionStatusSlidingWindow(s8 speed)
     gTasks[newTaskId].tFillTile = 1;
 }
 
-// void sub_80A1334(u8 taskId)
+// void Task_SlidePowerAccWindow(u8 taskId)
 // {
 //     u8 i;
 //     s16 var1;
@@ -3108,7 +3108,7 @@ static void PositionStatusSlidingWindow(s8 speed)
 //         u8 *vramAddr = (u8 *)(VRAM + 0x5B40);
 //         for (i = 0; i < 7; i++)
 //         {
-//             CpuSet(&gUnknown_08E73E88[(i + 13) * 64], vramAddr, var1 & 0x1FFFFF);
+//             CpuSet(&gSummaryPage_BattleMoves_Tilemap[(i + 13) * 64], vramAddr, var1 & 0x1FFFFF);
 //             vramAddr += 64;
 //         }
 //     }
@@ -3132,7 +3132,7 @@ static void PositionStatusSlidingWindow(s8 speed)
 //         if (sMonSummaryScreen.currPageIndex == PSS_PAGE_BATTLE_MOVES)
 //         {
 //             Menu_EraseWindowRect(0, 14, 9, 18);
-//             sub_80A0958(sMonSummaryScreen.currentMon);
+//             PrintMonSpeciesLevelAndGender(sMonSummaryScreen.currentMon);
 
 //             if (GetMonAilment(sMonSummaryScreen.currentMon))
 //             {
@@ -3147,10 +3147,10 @@ static void PositionStatusSlidingWindow(s8 speed)
 //     {
 //         if (sMonSummaryScreen.currPageIndex == PSS_PAGE_BATTLE_MOVES)
 //         {
-//             sub_80A00F4(gTasks[taskId].data[3]);
+//             PrintMoveDetailLabels(gTasks[taskId].data[3]);
 //         }
 
-//         sub_80A0428(sMonSummaryScreen.currentMon, &gTasks[taskId].data[3]);
+//         PrintMoveDetails(sMonSummaryScreen.currentMon, &gTasks[taskId].data[3]);
 //         DestroyTask(taskId);
 //     }
 // }
