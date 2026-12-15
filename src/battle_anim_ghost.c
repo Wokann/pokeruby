@@ -234,8 +234,8 @@ static void AnimConfuseRayBallBounce(struct Sprite *sprite)
 
 static void AnimConfuseRayBallBounce_Step1(struct Sprite *sprite)
 {
-    s16 r0;
-    s16 r2;
+    s16 angle;
+    s16 prevAngle;
     UpdateConfuseRayBallBlend(sprite);
     if (AnimTranslateLinear(sprite))
     {
@@ -245,32 +245,32 @@ static void AnimConfuseRayBallBounce_Step1(struct Sprite *sprite)
 
     sprite->x2 += Sin(sprite->data[5], 10);
     sprite->y2 += Cos(sprite->data[5], 15);
-    r2 = sprite->data[5];
+    prevAngle = sprite->data[5];
     sprite->data[5] = (sprite->data[5] + 5) & 0xFF;
-    r0 = sprite->data[5];
-    if (r2 != 0 && r2 <= 196)
+    angle = sprite->data[5];
+    if (prevAngle != 0 && prevAngle <= 196)
         return;
-    if (r0 <= 0)
+    if (angle <= 0)
         return;
     PlaySE12WithPanning(SE_M_CONFUSE_RAY, gAnimCustomPanning);
 }
 
 static void AnimConfuseRayBallBounce_Step2(struct Sprite *sprite)
 {
-    s16 r2;
-    s16 r0;
+    s16 prevAngle;
+    s16 angle;
     sprite->data[0] = 1;
     AnimTranslateLinear(sprite);
     sprite->x2 += Sin(sprite->data[5], 10);
     sprite->y2 += Cos(sprite->data[5], 15);
     
-    r2 = sprite->data[5];
+    prevAngle = sprite->data[5];
     sprite->data[5] = (sprite->data[5] + 5) & 0xFF;
-    r0 = sprite->data[5];
+    angle = sprite->data[5];
     
-    if (r2 == 0 || r2 > 196)
+    if (prevAngle == 0 || prevAngle > 196)
     {
-        if (r0 > 0)
+        if (angle > 0)
             PlaySE(SE_M_CONFUSE_RAY);
     }
     
@@ -322,11 +322,11 @@ static void AnimConfuseRayBallSpiral(struct Sprite *sprite)
 
 static void AnimConfuseRayBallSpiral_Step(struct Sprite *sprite)
 {
-    u16 temp1;
+    u16 angleFromBackStart;
     sprite->x2 = Sin(sprite->data[0], 32);
     sprite->y2 = Cos(sprite->data[0], 8);
-    temp1 = sprite->data[0] - 65;
-    if (temp1 <= 130)
+    angleFromBackStart = sprite->data[0] - 65;
+    if (angleFromBackStart <= 130)
         sprite->oam.priority = 2;
     else
         sprite->oam.priority = 1;
@@ -470,8 +470,8 @@ static void AnimLick(struct Sprite *sprite)
 
 static void AnimLick_Step(struct Sprite *sprite)
 {
-    bool8 r5 = FALSE;
-    bool8 r6 = FALSE;
+    bool8 showSprite = FALSE;
+    bool8 destroySprite = FALSE;
 
     if (sprite->animEnded)
     {
@@ -481,19 +481,19 @@ static void AnimLick_Step(struct Sprite *sprite)
         switch (sprite->data[0])
         {
         default:
-            r6 = TRUE;
+            destroySprite = TRUE;
             break;
         case 0:
             if (sprite->data[1] == 2)
-                r5 = TRUE;
+                showSprite = TRUE;
             break;
         case 1:
             if (sprite->data[1] == 4)
-                r5 = TRUE;
+                showSprite = TRUE;
             break;
         }
 
-        if (r5)
+        if (showSprite)
         {
             sprite->invisible ^= TRUE;
             sprite->data[2]++;
@@ -504,7 +504,7 @@ static void AnimLick_Step(struct Sprite *sprite)
                 sprite->data[0]++;
             }
         }
-        else if (r6)
+        else if (destroySprite)
         {
             DestroyAnimSprite(sprite);
         }
@@ -1051,7 +1051,7 @@ static void AnimCurseNail(struct Sprite *sprite)
 
 static void AnimCurseNail_Step1(struct Sprite *sprite)
 {
-    u16 var0;
+    u16 xFromLeftEdge;
 
     if (sprite->data[0] > 0)
     {
@@ -1060,8 +1060,8 @@ static void AnimCurseNail_Step1(struct Sprite *sprite)
     else
     {
         sprite->x2 += sprite->data[1];
-        var0 = sprite->x2 + 7;
-        if (var0 > 14)
+        xFromLeftEdge = sprite->x2 + 7;
+        if (xFromLeftEdge > 14)
         {
             sprite->x += sprite->x2;
             sprite->x2 = 0;
