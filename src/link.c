@@ -39,10 +39,6 @@ struct LinkTestBGInfo
     u32 unused;
 };
 
-extern u16 gBattleTypeFlags;
-
-
-
 static void InitLinkTestBG(u8, u8, u8, u8);
 void LinkTestScreen(void);
 static void InitLocalLinkPlayer(void);
