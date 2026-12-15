@@ -801,14 +801,14 @@ static void Task_EvolutionScene(u8 taskId)
             if (JOY_NEW(DPAD_UP) && sEvoCursorPos != 0)
             {
                 PlaySE(SE_SELECT);
-                nullsub_6();
+                BattleDestroyYesNoCursorDummy();
                 sEvoCursorPos = 0;
                 UpdateBattleYesNoCursor();
             }
             if (JOY_NEW(DPAD_DOWN) && sEvoCursorPos == 0)
             {
                 PlaySE(SE_SELECT);
-                nullsub_6();
+                BattleDestroyYesNoCursorDummy();
                 sEvoCursorPos = 1;
                 UpdateBattleYesNoCursor();
             }
