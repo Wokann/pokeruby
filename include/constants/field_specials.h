@@ -43,6 +43,8 @@
 #define DEPT_STORE_FLOORNUM_B4F       14
 #define DEPT_STORE_FLOORNUM_ROOFTOP  15
 
+#define MAX_SCROLL_MULTI_ON_SCREEN 5
+
 // Lilycove Pokemon Trainer Fan Club
 #define NUM_TRAINER_FAN_CLUB_MEMBERS  8
 #define FANCLUB_GOT_FIRST_FANS 7

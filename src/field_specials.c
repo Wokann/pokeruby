@@ -1039,6 +1039,10 @@ void SetDeptStoreFloor(void)
     VarSet(VAR_DEPT_STORE_FLOOR, deptStoreFloor);
 }
 
+#define SCROLL_ARROW_UP_SHIFT  1
+#define SCROLL_ARROW_FLAG_DOWN (1 << 0)
+#define SCROLL_ARROW_FLAG_UP   (1 << SCROLL_ARROW_UP_SHIFT)
+
 void ScriptAddElevatorMenuItem(u8 floorTextId, u8 mapGroup, u8 mapNum, u8 unused)
 {
     u8 i;
@@ -1074,10 +1078,10 @@ static void ShowElevatorMenu(void)
 {
     u8 i;
     LockPlayerFieldControls();
-    if (gScrollableMultichoice_NumItems > 5)
+    if (gScrollableMultichoice_NumItems > MAX_SCROLL_MULTI_ON_SCREEN)
     {
         Menu_DrawStdWindowFrame(0, 0, 8, 11);
-        InitMenu(0, 1, 1, 5, 0, 7);
+        InitMenu(0, 1, 1, MAX_SCROLL_MULTI_ON_SCREEN, 0, 7);
         gScrollableMultichoice_ScrollArrowFlags = 0;
         ResetScrollIndicatorState();
         LoadScrollIndicatorPalette();
@@ -1088,7 +1092,7 @@ static void ShowElevatorMenu(void)
         Menu_DrawStdWindowFrame(0, 0, 8, 2 * gScrollableMultichoice_NumItems + 1);
         InitMenu(0, 1, 1, gScrollableMultichoice_NumItems, 0, 7);
     }
-    for (i = 0; i < 5 && sElevatorMenuItems[i].floorTextId != (int)ARRAY_COUNT(gDeptStoreFloorNames); i ++)
+    for (i = 0; i < MAX_SCROLL_MULTI_ON_SCREEN && sElevatorMenuItems[i].floorTextId != (int)ARRAY_COUNT(gDeptStoreFloorNames); i ++)
     {
         Menu_PrintText(gDeptStoreFloorNames[sElevatorMenuItems[i].floorTextId], 1, 2 * i + 1);
     }
@@ -1159,7 +1163,7 @@ bool8 ScrollElevatorMenu(u8 prevMenuPos, u8 dpadInput)
     u8 i;
     bool8 flag = FALSE;
     u8 newPos = 0;
-    if (gScrollableMultichoice_NumItems < 5)
+    if (gScrollableMultichoice_NumItems < MAX_SCROLL_MULTI_ON_SCREEN)
     {
         return FALSE;
     }
@@ -1173,17 +1177,17 @@ bool8 ScrollElevatorMenu(u8 prevMenuPos, u8 dpadInput)
     }
     else if (dpadInput == DPAD_DOWN)
     {
-        if (prevMenuPos == 4)
+        if (prevMenuPos == (MAX_SCROLL_MULTI_ON_SCREEN - 1))
         {
-            newPos = gScrollableMultichoice_ItemIndex - 4;
+            newPos = gScrollableMultichoice_ItemIndex - (MAX_SCROLL_MULTI_ON_SCREEN - 1);
             flag = TRUE;
         }
     }
     if (flag)
     {
-        UpdateElevatorMenuScrollIndicators(newPos, 5);
+        UpdateElevatorMenuScrollIndicators(newPos, MAX_SCROLL_MULTI_ON_SCREEN);
         Menu_BlankWindowRect(2, 1, 7, 10);
-        for (i=0; i<5 && sElevatorMenuItems[newPos].floorTextId != (int)ARRAY_COUNT(gDeptStoreFloorNames); newPos++, i++)
+        for (i = 0; i < MAX_SCROLL_MULTI_ON_SCREEN && sElevatorMenuItems[newPos].floorTextId != (int)ARRAY_COUNT(gDeptStoreFloorNames); newPos++, i++)
         {
             Menu_PrintText(gDeptStoreFloorNames[sElevatorMenuItems[newPos].floorTextId], 1, i * 2 + 1);
 #ifndef NONMATCHING
@@ -1200,7 +1204,7 @@ void UpdateElevatorMenuScrollIndicators(u8 newPos, u8 maxItems)
 {
     if (newPos == 0)
     {
-        gScrollableMultichoice_ScrollArrowFlags ^= 0x02;
+        gScrollableMultichoice_ScrollArrowFlags ^= SCROLL_ARROW_FLAG_UP;
         DestroyScrollIndicatorArrow(SCROLL_ARROW_UP);
     }
     else
@@ -1213,15 +1217,17 @@ void UpdateElevatorMenuScrollIndicators(u8 newPos, u8 maxItems)
     }
     else if (newPos + maxItems == gScrollableMultichoice_NumItems)
     {
-        gScrollableMultichoice_ScrollArrowFlags ^= 0x01;
+        gScrollableMultichoice_ScrollArrowFlags ^= SCROLL_ARROW_FLAG_DOWN;
         DestroyScrollIndicatorArrow(SCROLL_ARROW_DOWN);
     }
 }
 
 // Ruby stores its fixed movement delay in slot 5, not a total-moves field.
-#define tTimer data[1]
-#define tMoveCounter data[2]
-#define tVerticalPan data[4]
+#define tTimer         data[1]
+#define tMoveCounter   data[2]
+#define tPanPaused     data[3]
+#define tVerticalPan   data[4]
+#define tDelay         data[5]
 
 void MoveElevator(void)
 {
@@ -1229,9 +1235,9 @@ void MoveElevator(void)
     gTasks[taskId].data[0] = 1;
     gTasks[taskId].tTimer = 0;
     gTasks[taskId].tMoveCounter = 0;
-    gTasks[taskId].data[3] = 0;
+    gTasks[taskId].tPanPaused = FALSE;
     gTasks[taskId].tVerticalPan = 1;
-    gTasks[taskId].data[5] = 3;
+    gTasks[taskId].tDelay = 3;
     SetCameraPanningCallback(NULL);
     MoveElevatorWindowLights();
     PlaySE(SE_ELEVATOR);
@@ -1241,11 +1247,11 @@ void Task_MoveElevator(u8 taskId)
 {
     struct Task *task = &gTasks[taskId];
     task->tTimer ++;
-    if (task->tTimer % task->data[5] == 0)
+    if (task->tTimer % task->tDelay == 0)
     {
         task->tTimer = 0;
         task->tMoveCounter ++;
-        if (task->data[3] == 0)
+        if (task->tPanPaused == FALSE)
         {
             task->tVerticalPan = -task->tVerticalPan;
             SetCameraPanning(0, task->tVerticalPan);
@@ -1261,7 +1267,9 @@ void Task_MoveElevator(u8 taskId)
 
 #undef tTimer
 #undef tMoveCounter
+#undef tPanPaused
 #undef tVerticalPan
+#undef tDelay
 
 void FinishScrollableMultichoiceTask(u8 taskId)
 {
@@ -1271,25 +1279,27 @@ void FinishScrollableMultichoiceTask(u8 taskId)
 
 void CreateElevatorMenuTopArrow(void)
 {
-    if (gScrollableMultichoice_ScrollArrowFlags >> 1 != 1)
+    if (gScrollableMultichoice_ScrollArrowFlags >> SCROLL_ARROW_UP_SHIFT != 1)
     {
-        gScrollableMultichoice_ScrollArrowFlags |= 0x2;
+        gScrollableMultichoice_ScrollArrowFlags |= SCROLL_ARROW_FLAG_UP;
         CreateScrollIndicatorArrow(SCROLL_ARROW_UP, 0x24, 0x08);
     }
 }
 
 void CreateElevatorMenuBottomArrow(void)
 {
-    if ((gScrollableMultichoice_ScrollArrowFlags & 1) == 0)
+    if ((gScrollableMultichoice_ScrollArrowFlags & SCROLL_ARROW_FLAG_DOWN) == 0)
     {
-        gScrollableMultichoice_ScrollArrowFlags |= 0x1;
+        gScrollableMultichoice_ScrollArrowFlags |= SCROLL_ARROW_FLAG_DOWN;
         CreateScrollIndicatorArrow(SCROLL_ARROW_DOWN, 0x24, 0x48);
     }
 }
 
 // Native light cycles and timer use different slots from Emerald.
-#define tMoveCounter data[2]
-#define tTimer data[3]
+#define tTaskId        data[1]
+#define tMoveCounter   data[2]
+#define tTimer         data[3]
+#define tLightFrame    data[4]
 
 void MoveElevatorWindowLights(void)
 {
@@ -1297,10 +1307,10 @@ void MoveElevatorWindowLights(void)
     {
         u8 taskId = CreateTask(Task_MoveElevatorWindowLights, 8);
         gTasks[taskId].data[0] = 0;
-        gTasks[taskId].data[1] = taskId;
+        gTasks[taskId].tTaskId = taskId;
         gTasks[taskId].tMoveCounter = 0;
         gTasks[taskId].tTimer = 0;
-        gTasks[taskId].data[4] = 0;
+        gTasks[taskId].tLightFrame = 0;
     }
 }
 
@@ -1314,7 +1324,7 @@ void UpdateElevatorWindowLights(struct Task *task)
     if (task->tTimer == 8)
     {
         task->tTimer = 0;
-        if (task->data[4] != 0)
+        if (task->tLightFrame != 0)
         {
             MapGridSetMetatileIdAt(MAP_OFFSET, MAP_OFFSET, METATILE_BattleTower_Elevator_Top0 | MAPGRID_COLLISION_MASK);
             MapGridSetMetatileIdAt(MAP_OFFSET + 1, MAP_OFFSET, METATILE_BattleTower_Elevator_Top1 | MAPGRID_COLLISION_MASK);
@@ -1345,26 +1355,28 @@ void UpdateElevatorWindowLights(struct Task *task)
             MapGridSetMetatileIdAt(MAP_OFFSET + 3, MAP_OFFSET + 2, (METATILE_BattleTower_Elevator_Bottom2 + 3) | MAPGRID_COLLISION_MASK);
         }
         DrawWholeMapView();
-        task->data[4] ^= 1;
+        task->tLightFrame ^= 1;
         task->tMoveCounter++;
         if (task->tMoveCounter == 8)
         {
-            DestroyTask(task->data[1]);
+            DestroyTask(task->tTaskId);
         }
     }
     task->tTimer++;
 }
 
+#undef tTaskId
 #undef tMoveCounter
 #undef tTimer
+#undef tLightFrame
 
 void ScrollableMultichoice_RemoveScrollArrows(void)
 {
-    if ((gScrollableMultichoice_ScrollArrowFlags & 1) != 0)
+    if ((gScrollableMultichoice_ScrollArrowFlags & SCROLL_ARROW_FLAG_DOWN) != 0)
     {
         DestroyScrollIndicatorArrow(SCROLL_ARROW_DOWN);
     }
-    if ((gScrollableMultichoice_ScrollArrowFlags >> 1) == 1)
+    if ((gScrollableMultichoice_ScrollArrowFlags >> SCROLL_ARROW_UP_SHIFT) == 1)
     {
         DestroyScrollIndicatorArrow(SCROLL_ARROW_UP);
     }
@@ -1474,12 +1486,12 @@ void ShowGlassWorkshopMenu(void)
     u8 i;
     LockPlayerFieldControls();
     Menu_DrawStdWindowFrame(0, 0, 10, 11);
-    InitMenu(0, 1, 1, 5, 0, 9);
+    InitMenu(0, 1, 1, MAX_SCROLL_MULTI_ON_SCREEN, 0, 9);
     gScrollableMultichoice_ScrollArrowFlags = 0;
     ResetScrollIndicatorState();
     LoadScrollIndicatorPalette();
     CreateGlassWorkshopBottomArrow();
-    for (i=0; i<5; i++)
+    for (i = 0; i < MAX_SCROLL_MULTI_ON_SCREEN; i++)
     {
         Menu_PrintText(gGlassWorkshopMenuOptions[i], 1, 2 * i + 1);
     }
@@ -1533,7 +1545,7 @@ bool8 ScrollGlassWorkshopMenu(u8 prevCursorPos, u8 dpadInput)
     u8 i;
     u8 flag = FALSE;
     u8 newPos = 0;
-    if (gScrollableMultichoice_NumItems < 5)
+    if (gScrollableMultichoice_NumItems < MAX_SCROLL_MULTI_ON_SCREEN)
     {
         return FALSE;
     }
@@ -1547,17 +1559,17 @@ bool8 ScrollGlassWorkshopMenu(u8 prevCursorPos, u8 dpadInput)
     }
     else if (dpadInput == DPAD_DOWN)
     {
-        if (prevCursorPos == 4)
+        if (prevCursorPos == (MAX_SCROLL_MULTI_ON_SCREEN - 1))
         {
-            newPos = gScrollableMultichoice_ItemIndex - 4;
+            newPos = gScrollableMultichoice_ItemIndex - (MAX_SCROLL_MULTI_ON_SCREEN - 1);
             flag = TRUE;
         }
     }
     if (flag)
     {
-        GlassWorkshopUpdateScrollIndicators(newPos, 5);
+        GlassWorkshopUpdateScrollIndicators(newPos, MAX_SCROLL_MULTI_ON_SCREEN);
         Menu_BlankWindowRect(2, 1, 9, 10);
-        for (i=0; i<5; newPos++, i++)
+        for (i = 0; i < MAX_SCROLL_MULTI_ON_SCREEN; newPos++, i++)
         {
             Menu_PrintText(gGlassWorkshopMenuOptions[newPos], 1, 2 * i + 1);
 #ifndef NONMATCHING
@@ -1572,18 +1584,18 @@ bool8 ScrollGlassWorkshopMenu(u8 prevCursorPos, u8 dpadInput)
 
 void CreateGlassWorkshopTopArrow(void)
 {
-    if (gScrollableMultichoice_ScrollArrowFlags >> 1 != 1)
+    if (gScrollableMultichoice_ScrollArrowFlags >> SCROLL_ARROW_UP_SHIFT != 1)
     {
-        gScrollableMultichoice_ScrollArrowFlags |= 0x02;
+        gScrollableMultichoice_ScrollArrowFlags |= SCROLL_ARROW_FLAG_UP;
         CreateScrollIndicatorArrow(SCROLL_ARROW_UP, 0x2c, 0x08);
     }
 }
 
 void CreateGlassWorkshopBottomArrow(void)
 {
-    if (!(gScrollableMultichoice_ScrollArrowFlags & 0x01))
+    if (!(gScrollableMultichoice_ScrollArrowFlags & SCROLL_ARROW_FLAG_DOWN))
     {
-        gScrollableMultichoice_ScrollArrowFlags |= 0x01;
+        gScrollableMultichoice_ScrollArrowFlags |= SCROLL_ARROW_FLAG_DOWN;
         CreateScrollIndicatorArrow(SCROLL_ARROW_DOWN, 0x2c, 0x58);
     }
 }
@@ -1592,7 +1604,7 @@ void GlassWorkshopUpdateScrollIndicators(u8 newPos, u8 maxItems)
 {
     if (newPos == 0)
     {
-        gScrollableMultichoice_ScrollArrowFlags ^= 0x02;
+        gScrollableMultichoice_ScrollArrowFlags ^= SCROLL_ARROW_FLAG_UP;
         DestroyScrollIndicatorArrow(SCROLL_ARROW_UP);
     }
     else
@@ -1605,7 +1617,7 @@ void GlassWorkshopUpdateScrollIndicators(u8 newPos, u8 maxItems)
     }
     else if (newPos + maxItems == gScrollableMultichoice_NumItems)
     {
-        gScrollableMultichoice_ScrollArrowFlags ^= 0x01;
+        gScrollableMultichoice_ScrollArrowFlags ^= SCROLL_ARROW_FLAG_DOWN;
         DestroyScrollIndicatorArrow(SCROLL_ARROW_DOWN);
     }
 }
@@ -1837,17 +1849,19 @@ static void StopCameraShake(u8 taskId);
 
 // Ruby stores its fixed delay in slot 5; slot 3 is a separate pause field.
 #define tHorizontalPan data[0]
-#define tDelayCounter data[1]
-#define tVerticalPan data[4]
-#define tDelay data[5]
+#define tDelayCounter  data[1]
+#define tNumShakes     data[2]
+#define tPanPaused     data[3]
+#define tVerticalPan   data[4]
+#define tDelay         data[5]
 
 void ShakeCamera(void)
 {
     u8 taskId = CreateTask(Task_ShakeCamera, 9);
     gTasks[taskId].tHorizontalPan = gSpecialVar_0x8005;
     gTasks[taskId].tDelayCounter = 0;
-    gTasks[taskId].data[2] = 0;
-    gTasks[taskId].data[3] = 0;
+    gTasks[taskId].tNumShakes = 0;
+    gTasks[taskId].tPanPaused = FALSE;
     gTasks[taskId].tVerticalPan = gSpecialVar_0x8004;
     gTasks[taskId].tDelay = 5;
     SetCameraPanningCallback(NULL);
@@ -1861,13 +1875,13 @@ static void Task_ShakeCamera(u8 taskId)
     if ((task->tDelayCounter % task->tDelay) == 0)
     {
         task->tDelayCounter = 0;
-        task->data[2]++;
-        if (task->data[3] == 0)
+        task->tNumShakes++;
+        if (task->tPanPaused == FALSE)
         {
             task->tHorizontalPan = -task->tHorizontalPan;
             task->tVerticalPan = -task->tVerticalPan;
             SetCameraPanning(task->tHorizontalPan, task->tVerticalPan);
-            if (task->data[2] == 8)
+            if (task->tNumShakes == 8)
             {
                 StopCameraShake(taskId);
                 InstallCameraPanAheadCallback();
@@ -1878,6 +1892,8 @@ static void Task_ShakeCamera(u8 taskId)
 
 #undef tHorizontalPan
 #undef tDelayCounter
+#undef tNumShakes
+#undef tPanPaused
 #undef tVerticalPan
 #undef tDelay
 
