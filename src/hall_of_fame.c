@@ -1047,7 +1047,7 @@ static void Task_HofPC_ExitOnButtonPress(u8 taskId)
 
 static void HallOfFame_PrintWelcomeText(u8 unusedPossiblyWindowId, u8 y)
 {
-    MenuPrint_Centered(gMenuText_WelcomeToHOFAndDexRating, 0, y + 1, DISPLAY_WIDTH);
+    MenuPrint_Centered(gText_WelcomeToHOF, 0, y + 1, DISPLAY_WIDTH);
 }
 
 static void HallOfFame_PrintMonInfo(struct HallofFameMon* currMon, u8 x, u8 y)

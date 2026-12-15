@@ -82,7 +82,7 @@ enum
 #define PARTY_MSG_CANT_USE_HERE           9
 #define PARTY_MSG_RESTORE_WHICH_MOVE      10
 #define PARTY_MSG_BOOST_PP_WHICH_MOVE     11
-#define PARTY_MSG_CANCEL_WITH_TERMINATOR  12
+#define PARTY_MSG_EMPTY                   12
 #define PARTY_MSG_DO_WHAT_WITH_ITEM       13
 #define PARTY_MSG_NO_MON_FOR_BATTLE       14
 #define PARTY_MSG_CHOOSE_MON_2            15

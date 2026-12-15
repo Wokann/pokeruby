@@ -174,7 +174,7 @@ static const struct MenuAction2 sItemMenuActions[] =
     [ACTION_BATTLE_CANCEL] = {gText_Cancel2,                   ItemMenu_CancelBattle},
     [ACTION_GIVE]          = {gMenuText_Give,                  ItemMenu_Give},
     [ACTION_CHECK_TAG]     = {gMenuText_CheckTag,              ItemMenu_CheckTag},
-    [ACTION_DUMMY]         = {gOtherText_CancelWithTerminator, NULL},
+    [ACTION_DUMMY]         = {gText_EmptyString2, NULL},
     [ACTION_CONFIRM]       = {gMenuText_Confirm,               HandlePopupMenuAction_Confirm},
 };
 

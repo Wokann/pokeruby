@@ -3763,7 +3763,7 @@ void DisplayLevelUpStatsPg1(u8 taskId)
         *ptr++ = EXT_CTRL_CODE_BEGIN;
         *ptr++ = EXT_CTRL_CODE_CLEAR_TO;
         *ptr++ = 0x2E;
-        ptr = StringCopy(ptr, gOtherText_TallPlusAndRightArrow);
+        ptr = StringCopy(ptr, gText_PlusSymbol);
         *ptr++ = EXT_CTRL_CODE_BEGIN;
         *ptr++ = EXT_CTRL_CODE_CLEAR_TO;
         *ptr++ = 0x34;
@@ -3772,9 +3772,9 @@ void DisplayLevelUpStatsPg1(u8 taskId)
 #else
         Menu_PrintTextPixelCoords(sStatNames[i], (x + 1) * TILE_WIDTH, y * TILE_HEIGHT, 1);
         if (i == 2)
-            Menu_PrintTextPixelCoords(gOtherText_TallPlusAndRightArrow, (x + 6) * TILE_WIDTH + 6, y * TILE_HEIGHT, 0);
+            Menu_PrintTextPixelCoords(gText_PlusSymbol, (x + 6) * TILE_WIDTH + 6, y * TILE_HEIGHT, 0);
         else
-            Menu_PrintTextPixelCoords(gOtherText_TallPlusAndRightArrow, (x + 6) * TILE_WIDTH + 6, y * TILE_HEIGHT, 1);
+            Menu_PrintTextPixelCoords(gText_PlusSymbol, (x + 6) * TILE_WIDTH + 6, y * TILE_HEIGHT, 1);
         gStringVar1[0] = EXT_CTRL_CODE_BEGIN;
         gStringVar1[1] = EXT_CTRL_CODE_MIN_LETTER_SPACING;
         gStringVar1[2] = 0x06;
