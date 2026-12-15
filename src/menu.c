@@ -473,12 +473,12 @@ static u8 DrawMenuActionGridWindow(u8 left, u8 top, u8 itemCount, const struct M
         u8 right;
         u8 bottom;
         u32 totalWidth;
-        register s32 val asm("r1");
+        register s32 bottomCoord asm("r1");
 
-        val = (s8)top + height;
-        val = val << 24;
+        bottomCoord = (s8)top + height;
+        bottomCoord = bottomCoord << 24;
         asm("" ::: "r3");
-        bottom = val >> 24;
+        bottom = bottomCoord >> 24;
 
         totalWidth = (sMenu.columnXCoords[columns] + 1);
         right = left + totalWidth;
