@@ -629,7 +629,7 @@ void SetContinueGameWarpToHealLocation(u8 healLocationId)
         SetWarpData(&gSaveBlock1.continueGameWarp, healLocation->mapGroup, healLocation->mapNum, WARP_ID_NONE, healLocation->x, healLocation->y);
 }
 
-void SetContinueGameWarpToDynamicWarp()
+void SetContinueGameWarpToDynamicWarp(int unused)
 {
     gSaveBlock1.continueGameWarp = gSaveBlock1.dynamicWarp;
 }
@@ -650,9 +650,9 @@ const struct MapConnection *GetMapConnection(u8 dir)
     return NULL;
 }
 
-static bool8 SetDiveWarp(u8 direction, u16 x, u16 y)
+static bool8 SetDiveWarp(u8 dir, u16 x, u16 y)
 {
-    const struct MapConnection *connection = GetMapConnection(direction);
+    const struct MapConnection *connection = GetMapConnection(dir);
 
     if (connection != NULL)
     {

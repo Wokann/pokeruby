@@ -48,7 +48,6 @@ extern void (*gFieldCallback)(void);
 extern u8 gFieldLinkPlayerCount;
 extern u8 gLocalLinkPlayerId;
 
-// sub_8052F5C
 void Overworld_ResetStateAfterFly(void);
 void Overworld_ResetStateAfterTeleport(void);
 void Overworld_ResetStateAfterDigEscRope(void);
@@ -57,16 +56,10 @@ void IncrementGameStat(u8 index);
 u32 GetGameStat(u8 index);
 void SetGameStat(u8 index, u32 value);
 void LoadObjEventTemplatesFromHeader(void);
-// LoadSaveblockObjEventScripts
 void SetObjEventTemplateCoords(u8 localId, s16 x, s16 y);
 void SetObjEventTemplateMovementType(u8 localId, u8 movementType);
-// InitMapView
-// ApplyCurrentWarp
-// SetWarpData
-// warp_data_is_not_neg_1
 struct MapHeader const *const Overworld_GetMapHeaderByGroupAndId(u16 mapGroup, u16 mapNum);
 struct MapHeader const *const GetDestinationWarpMapHeader(void);
-// LoadSaveblockMapHeader
 void WarpIntoMap(void);
 void SetWarpDestination(s8 mapGroup, s8 mapNum, s8 warpId, s8 x, s8 y);
 void SetWarpDestinationToMapWarp(s8 mapGroup, s8 mapNum, s8 warpId);
@@ -80,16 +73,15 @@ void UpdateEscapeWarp(s16 x, s16 y);
 void SetEscapeWarp(s8 mapGroup, s8 mapNum, s8 warpId, s8 x, s8 y);
 void SetWarpDestinationToEscapeWarp(void);
 void SetFixedDiveWarp(s8 mapGroup, s8 mapNum, s8 warpId, s8 x, s8 y);
-// warp1_set_to_warp2
 void SetFixedHoleWarp(s8 mapGroup, s8 mapNum, s8 warpId, s8 x, s8 y);
 void SetWarpDestinationToFixedHoleWarp(s16 x, s16 y);
 void SetContinueGameWarpToHealLocation(u8 healLocationId);
-void SetContinueGameWarpToDynamicWarp();
+void SetContinueGameWarp(s8 mapGroup, s8 mapNum, s8 warpId, s8 x, s8 y);
+void SetContinueGameWarpToDynamicWarp(int unused);
 const struct MapConnection *GetMapConnection(u8 dir);
 bool8 SetDiveWarpEmerge(u16 x, u16 y);
 bool8 SetDiveWarpDive(u16 x, u16 y);
 void LoadMapFromCameraTransition(u8 mapGroup, u8 mapNum);
-// LoadMapFromWarp
 void ResetInitialPlayerAvatarState(void);
 void StoreInitialPlayerAvatarState(void);
 bool32 Overworld_IsBikingAllowed(void);
@@ -97,9 +89,6 @@ void SetDefaultFlashLevel(void);
 void SetFlashLevel(s32 flashLevel);
 u8 GetFlashLevel(void);
 void SetCurrentMapLayout(u16 mapLayoutId);
-// sub_8053D30
-// sub_8053D6C
-// GetLocationMusic
 u16 GetCurrLocationDefaultMusic(void);
 u16 GetWarpDestinationMusic(void);
 void Overworld_ResetMapMusic(void);
@@ -113,7 +102,6 @@ u8 GetMapMusicFadeoutSpeed(void);
 void TryFadeOutOldMapMusic(void);
 bool8 BGMusicStopped(void);
 void Overworld_FadeOutMapMusic(void);
-// PlayAmbientCry
 void UpdateAmbientCry(s16 *state, u16 *delayCounter);
 u8 GetMapTypeByGroupAndId(s8 mapGroup, s8 mapNum);
 u8 GetMapTypeByWarpData(struct WarpData *warp);
@@ -124,26 +112,19 @@ bool8 Overworld_MapTypeAllowsTeleportAndFly(u8 mapType);
 bool8 IsMapTypeIndoors(u8 mapType);
 mapsec_u8_t GetCurrentRegionMapSectionId(void);
 u8 GetCurrentMapBattleScene(void);
-// ResetSafariZoneFlag_
 bool32 IsOverworldLinkActive(void);
-// c1_overworld_normal
-// c1_overworld
-// OverworldBasic
 void CB2_OverworldBasic(void);
 void SetMainCallback1(MainCallback cb);
-// sub_80543DC
 void CB2_NewGame(void);
 void CB2_WhiteOut(void);
 void CB2_LoadMap(void);
 void CB2_ReturnToFieldContestHall(void);
 void CB2_ReturnToFieldCableClub(void);
 void CB2_ReturnToField(void);
-// sub_805465C
 void CB2_ReturnToFieldWithOpenMenu(void);
-// CB2_ReturnToFieldContinueScript
+void CB2_ReturnToFieldContinueScript(void);
 void CB2_ReturnToFieldContinueScriptPlayMapMusic(void);
 void CB2_ReturnToFieldFadeFromBlack(void);
-// FieldCB_FadeTryShowMapPopup
 void CB2_ContinueSavedGame(void);
 bool32 LoadMapInStepsLocal(u8 *, bool32);
 bool32 ReturnToFieldLocal(u8 *);
@@ -154,12 +135,6 @@ void InitViewGraphics(void);
 void ResumeMap(bool32 a1);
 void InitObjectEventsLocal(void);
 void InitObjectEventsReturnToField(void);
-// sub_8055218
-// sub_8055280
-// sub_80553E0
-// sub_8055468
-// sub_805546C
-// sub_80554BC
 s32 GetCableClubPartnersReady(void);
 u16 SetInCableClubSeat(void);
 u16 SetLinkWaitingForScript(void);
@@ -169,14 +144,12 @@ bool32 Overworld_RecvKeysFromLinkIsRunning(void);
 bool32 Overworld_SendKeysToLinkIsRunning(void);
 bool32 IsSendingKeysOverCable(void);
 void ClearLinkPlayerObjectEvents(void);
-// ZeroObjectEvent
 void CB2_ReturnToFieldFromMultiplayer(void);
 
+#if DEBUG
 void CB2_InitTestMenu(void);
 void CB2_DebugFieldStart(void);
-void CB2_ReturnToFieldContinueScript(void);
-
-void SetContinueGameWarp(s8 mapGroup, s8 mapNum, s8 warpId, s8 x, s8 y);
+#endif
 
 mapsec_u8_t GetSavedWarpRegionMapSectionId(void);
 
