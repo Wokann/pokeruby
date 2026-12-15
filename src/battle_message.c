@@ -26,7 +26,7 @@
 #include "constants/battle_string_ids.h"
 
 #ifdef GERMAN
-#include "data/battle_strings_de.h" // TODO: German
+#include "data/battle_strings_de.h"
 #else
 #include "data/battle_strings_en.h"
 #endif
