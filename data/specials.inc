@@ -258,7 +258,7 @@ gSpecials::
 	def_special DetermineBattleTowerPrize
 	def_special GiveBattleTowerPrize
 	def_special AwardBattleTowerRibbons
-	def_special ChoosePartyForBattleTower
+	def_special ChoosePartyForBattleTower, waitstate=1
 	def_special ValidateEReaderTrainer
 	def_special GetBestBattleTowerStreak
 	def_special ReducePlayerPartyToSelectedMons
@@ -325,7 +325,7 @@ gSpecials::
 	def_special SetSootopolisGymCrackedIceMetatiles
 	def_special ShakeCamera
 	def_special StartGroudonKyogreBattle
-	def_special BattleSetup_StartRayquazaBattle
+	def_special BattleSetup_StartRayquazaBattle, waitstate=1
 	def_special StartRegiBattle, waitstate=1
 	def_special SetTrainerFacingDirection
 	def_special DoSealedChamberShakingEffect_Short, waitstate=1

@@ -213,7 +213,6 @@ BattleTower_Lobby_EventScript_TryEnterSinglesChallenge:: @ 81604FA
 	msgbox BattleTower_Lobby_Text_PleaseSelectMons, MSGBOX_DEFAULT
 	fadescreen FADE_TO_BLACK
 	special ChoosePartyForBattleTower
-	waitstate
 	goto_if_eq VAR_RESULT, FALSE, BattleTower_Lobby_EventScript_LoadPartyCancelChallenge
 	msgbox BattleTower_Lobby_Text_OkayToSaveBeforeEntering, MSGBOX_YESNO
 	switch VAR_RESULT
