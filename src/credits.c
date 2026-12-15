@@ -166,8 +166,8 @@ static EWRAM_DATA bool8 sUsedSpeedUp = FALSE;
 extern void *gHallOfFameGfxBufferPtrs[];
 
 // data/credits
-static const u16 sCredits_Pal[] = INCBIN_U16("graphics/credits/credits.gbapal");
-const u8 gCreditsAmpersand_Gfx[] = INCBIN_U8("graphics/credits/ampersand.4bpp");
+static const u16 sCredits_Pal[] = INCGFX_U16("graphics/credits/credits.pal", ".gbapal");
+const u8 gCreditsAmpersand_Gfx[] = INCGFX_U8("graphics/credits/ampersand.png", ".4bpp");
 
 static void SpriteCB_CreditsMonBg(struct Sprite *sprite);
 
