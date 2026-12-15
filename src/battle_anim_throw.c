@@ -356,14 +356,16 @@ const u16 gBallOpenFadeColors[] =
     [BALL_TIMER] = RGB(29, 30, 30),
     [BALL_LUXURY] = RGB(31, 17, 10),
     [BALL_PREMIER] = RGB(31, 9, 10),
-    0x0000,
-    0x0201,
-    0x0403,
-    0x0101,
-    0x0100,
-    0x0503,
-    0x0506,
-    0x0004,
+
+    // Trailing words after the 12 ball colors.
+    RGB_BLACK,
+    RGB(1, 16, 0),
+    RGB(3, 0, 1),
+    RGB(1, 8, 0),
+    RGB(0, 8, 0),
+    RGB(3, 8, 1),
+    RGB(6, 8, 1),
+    RGB(4, 0, 0),
 };
 
 static void SpriteCB_PokeBlock_Throw(struct Sprite *sprite);
