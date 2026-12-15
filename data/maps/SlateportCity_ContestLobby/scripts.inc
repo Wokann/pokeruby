@@ -14,7 +14,7 @@ SlateportCity_ContestLobby_EventScript_ContestReceptionist:: @ 815541D
 	special SetContestTrainerGfxIds
 	call SlateportCity_ContestLobby_EventScript_SetPlayerGfx
 	setvar VAR_CONTEST_TYPE, CONTEST_TYPE_NPC_HYPER
-	warp MAP_LINK_CONTEST_ROOM1, WARP_ID_NONE, 7, 5
+	warp MAP_CONTEST_HALL, WARP_ID_NONE, 7, 5
 	waitstate
 	end
 

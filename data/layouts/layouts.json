@@ -722,14 +722,14 @@
       "blockdata_filepath": "data/layouts/ContestLobby/map.bin"
     },
     {
-      "id": "LAYOUT_CONTEST_HALL",
-      "name": "ContestHall_Layout",
+      "id": "LAYOUT_RS_CONTEST_HALL",
+      "name": "RSContestHall_Layout",
       "width": 21,
       "height": 18,
       "primary_tileset": "gTileset_Building",
       "secondary_tileset": "gTileset_Contest",
-      "border_filepath": "data/layouts/ContestHall/border.bin",
-      "blockdata_filepath": "data/layouts/ContestHall/map.bin"
+      "border_filepath": "data/layouts/RSContestHall/border.bin",
+      "blockdata_filepath": "data/layouts/RSContestHall/map.bin"
     },
     {
       "id": "LAYOUT_LILYCOVE_CITY_HOUSE2",
@@ -2252,14 +2252,14 @@
       "blockdata_filepath": "data/layouts/BattleColosseum_4P/map.bin"
     },
     {
-      "id": "LAYOUT_LINK_CONTEST_ROOM1",
-      "name": "LinkContestRoom1_Layout",
+      "id": "LAYOUT_CONTEST_HALL",
+      "name": "ContestHall_Layout",
       "width": 15,
       "height": 11,
       "primary_tileset": "gTileset_General",
       "secondary_tileset": "gTileset_Contest",
-      "border_filepath": "data/layouts/LinkContestRoom1/border.bin",
-      "blockdata_filepath": "data/layouts/LinkContestRoom1/map.bin"
+      "border_filepath": "data/layouts/ContestHall/border.bin",
+      "blockdata_filepath": "data/layouts/ContestHall/map.bin"
     },
     {
       "id": "LAYOUT_UNUSED_CONTEST_HALL1",

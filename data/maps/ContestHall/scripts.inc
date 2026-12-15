@@ -1,4 +1,4 @@
-LinkContestRoom1_MapScripts:: @ 815F580
+ContestHall_MapScripts:: @ 815F580
 	map_script MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE, ContestHall_OnWarp
 	map_script MAP_SCRIPT_ON_FRAME_TABLE, ContestHall_OnFrame
 	map_script MAP_SCRIPT_ON_TRANSITION, ContestHall_OnTransition
