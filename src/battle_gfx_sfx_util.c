@@ -678,10 +678,8 @@ void HandleSpeciesGfxDataChange(u8 battlerAtk, u8 battlerDef, bool8 castform)
         LoadPalette(gSharedMem, paletteOffset, PLTT_SIZE_4BPP);
         if (targetSpecies == SPECIES_CASTFORM)
         {
-            u16 *paletteSrc = (u16 *)eCastformPalette; // TODO: avoid casting?
-
-            LZDecompressWram(lzPaletteData, paletteSrc);
-            LoadPalette(paletteSrc + PLTT_ID(gBattleMonForms[battlerDef]), paletteOffset, PLTT_SIZE_4BPP);
+            LZDecompressWram(lzPaletteData, eCastformPalette);
+            LoadPalette(eCastformPalette + gBattleMonForms[battlerDef] * PLTT_SIZE_4BPP, paletteOffset, PLTT_SIZE_4BPP);
         }
         BlendPalette(paletteOffset, 16, 6, RGB_WHITE);
         CpuCopy32(gPlttBufferFaded + paletteOffset, gPlttBufferUnfaded + paletteOffset, PLTT_SIZEOF(16));
