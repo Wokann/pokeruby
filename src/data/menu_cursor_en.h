@@ -245,7 +245,7 @@ const struct Subsprite gSubsprites_OutlineCursorWindow[] = {
     {  35, 0, SPRITE_SHAPE(8x16), SPRITE_SIZE(8x16), 4, 0 }
 };
 
-const struct Subsprite *const gUnknown_0842F570[] = {
+const struct Subsprite *const gBlendedOutlineCursorSubspritePointers[] = {
     gSubsprites_BlendedOutlineCursor_Width0Or1,
     gSubsprites_BlendedOutlineCursor_Width0Or1,
     gSubsprites_BlendedOutlineCursor_Width2,
@@ -332,19 +332,19 @@ const struct SubspriteTable gOutlineCursorWindowSubspriteTable[] = {
     {3, sMenuCursorSubsprites}
 };
 
-const struct Subsprite gUnknown_0842F760 = {
+const struct Subsprite gOutlineCursorSubspriteTemplate_Left = {
     .shape = SPRITE_SHAPE(8x16)
 };
 
-const struct Subsprite gUnknown_0842F768 = {
+const struct Subsprite gOutlineCursorSubspriteTemplate_Right = {
     .shape = SPRITE_SHAPE(8x16), .tileOffset = 4
 };
 
-const struct Subsprite gUnknown_0842F770 = {
+const struct Subsprite gOutlineCursorSubspriteTemplate_BodyLarge = {
     .shape = SPRITE_SHAPE(32x16), .size = SPRITE_SIZE(32x16), .tileOffset = 6
 };
 
-const struct Subsprite gUnknown_0842F778 = {
+const struct Subsprite gOutlineCursorSubspriteTemplate_BodySmall = {
     .shape = SPRITE_SHAPE(8x16), .tileOffset = 2
 };
 
