@@ -41,64 +41,64 @@ const union AnimCmd *const gSpriteAnimTable_OutlineCursor[] = {
 };
 
 const struct SpriteSheet gOutlineCursorSpriteSheets[] = {
-    { OutlineCursorTiles_00, 0x1C0, 0xFFF0 },
-    { OutlineCursorTiles_01, 0x1C0, 0xFFF0 },
-    { OutlineCursorTiles_02, 0x1C0, 0xFFF0 },
-    { OutlineCursorTiles_03, 0x1C0, 0xFFF0 },
-    { OutlineCursorTiles_04, 0x1C0, 0xFFF0 },
-    { OutlineCursorTiles_05, 0x1C0, 0xFFF0 },
-    { OutlineCursorTiles_06, 0x1C0, 0xFFF0 },
-    { OutlineCursorTiles_07, 0x1C0, 0xFFF0 },
-    { OutlineCursorTiles_08, 0x1C0, 0xFFF0 },
-    { OutlineCursorTiles_09, 0x1C0, 0xFFF0 },
-    { OutlineCursorTiles_10, 0x1C0, 0xFFF0 },
-    { OutlineCursorTiles_11, 0x1C0, 0xFFF0 },
-    { OutlineCursorTiles_12, 0x1C0, 0xFFF0 },
-    { OutlineCursorTiles_13, 0x1C0, 0xFFF0 },
-    { OutlineCursorTiles_14, 0x1C0, 0xFFF0 },
-    { OutlineCursorTiles_15, 0x1C0, 0xFFF0 }
+    { OutlineCursorTiles_00, 0x1C0, GFXTAG_OUTLINE_CURSOR },
+    { OutlineCursorTiles_01, 0x1C0, GFXTAG_OUTLINE_CURSOR },
+    { OutlineCursorTiles_02, 0x1C0, GFXTAG_OUTLINE_CURSOR },
+    { OutlineCursorTiles_03, 0x1C0, GFXTAG_OUTLINE_CURSOR },
+    { OutlineCursorTiles_04, 0x1C0, GFXTAG_OUTLINE_CURSOR },
+    { OutlineCursorTiles_05, 0x1C0, GFXTAG_OUTLINE_CURSOR },
+    { OutlineCursorTiles_06, 0x1C0, GFXTAG_OUTLINE_CURSOR },
+    { OutlineCursorTiles_07, 0x1C0, GFXTAG_OUTLINE_CURSOR },
+    { OutlineCursorTiles_08, 0x1C0, GFXTAG_OUTLINE_CURSOR },
+    { OutlineCursorTiles_09, 0x1C0, GFXTAG_OUTLINE_CURSOR },
+    { OutlineCursorTiles_10, 0x1C0, GFXTAG_OUTLINE_CURSOR },
+    { OutlineCursorTiles_11, 0x1C0, GFXTAG_OUTLINE_CURSOR },
+    { OutlineCursorTiles_12, 0x1C0, GFXTAG_OUTLINE_CURSOR },
+    { OutlineCursorTiles_13, 0x1C0, GFXTAG_OUTLINE_CURSOR },
+    { OutlineCursorTiles_14, 0x1C0, GFXTAG_OUTLINE_CURSOR },
+    { OutlineCursorTiles_15, 0x1C0, GFXTAG_OUTLINE_CURSOR }
 };
 
 const struct SpriteSheet gBlendedOutlineCursorSpriteSheets[] = {
-    { OutlineCursorTiles_00, 0x1C0, 0xFFF1 },
-    { OutlineCursorTiles_01, 0x1C0, 0xFFF1 },
-    { OutlineCursorTiles_02, 0x1C0, 0xFFF1 },
-    { OutlineCursorTiles_03, 0x1C0, 0xFFF1 },
-    { OutlineCursorTiles_04, 0x1C0, 0xFFF1 },
-    { OutlineCursorTiles_05, 0x1C0, 0xFFF1 },
-    { OutlineCursorTiles_06, 0x1C0, 0xFFF1 },
-    { OutlineCursorTiles_07, 0x1C0, 0xFFF1 },
-    { OutlineCursorTiles_08, 0x1C0, 0xFFF1 },
-    { OutlineCursorTiles_09, 0x1C0, 0xFFF1 },
-    { OutlineCursorTiles_10, 0x1C0, 0xFFF1 },
-    { OutlineCursorTiles_11, 0x1C0, 0xFFF1 },
-    { OutlineCursorTiles_12, 0x1C0, 0xFFF1 },
-    { OutlineCursorTiles_13, 0x1C0, 0xFFF1 },
-    { OutlineCursorTiles_14, 0x1C0, 0xFFF1 },
-    { OutlineCursorTiles_15, 0x1C0, 0xFFF1 }
+    { OutlineCursorTiles_00, 0x1C0, GFXTAG_BLENDED_OUTLINE_CURSOR },
+    { OutlineCursorTiles_01, 0x1C0, GFXTAG_BLENDED_OUTLINE_CURSOR },
+    { OutlineCursorTiles_02, 0x1C0, GFXTAG_BLENDED_OUTLINE_CURSOR },
+    { OutlineCursorTiles_03, 0x1C0, GFXTAG_BLENDED_OUTLINE_CURSOR },
+    { OutlineCursorTiles_04, 0x1C0, GFXTAG_BLENDED_OUTLINE_CURSOR },
+    { OutlineCursorTiles_05, 0x1C0, GFXTAG_BLENDED_OUTLINE_CURSOR },
+    { OutlineCursorTiles_06, 0x1C0, GFXTAG_BLENDED_OUTLINE_CURSOR },
+    { OutlineCursorTiles_07, 0x1C0, GFXTAG_BLENDED_OUTLINE_CURSOR },
+    { OutlineCursorTiles_08, 0x1C0, GFXTAG_BLENDED_OUTLINE_CURSOR },
+    { OutlineCursorTiles_09, 0x1C0, GFXTAG_BLENDED_OUTLINE_CURSOR },
+    { OutlineCursorTiles_10, 0x1C0, GFXTAG_BLENDED_OUTLINE_CURSOR },
+    { OutlineCursorTiles_11, 0x1C0, GFXTAG_BLENDED_OUTLINE_CURSOR },
+    { OutlineCursorTiles_12, 0x1C0, GFXTAG_BLENDED_OUTLINE_CURSOR },
+    { OutlineCursorTiles_13, 0x1C0, GFXTAG_BLENDED_OUTLINE_CURSOR },
+    { OutlineCursorTiles_14, 0x1C0, GFXTAG_BLENDED_OUTLINE_CURSOR },
+    { OutlineCursorTiles_15, 0x1C0, GFXTAG_BLENDED_OUTLINE_CURSOR }
 };
 
 const struct SpritePalette gOutlineCursorSpritePalette = {
-    sMenuCursorPalette, 0xfff0
+    sMenuCursorPalette, PALTAG_OUTLINE_CURSOR
 };
 const struct SpritePalette gBlendedOutlineCursorSpritePalette = {
-    sMenuCursorPalette, 0xfff1
+    sMenuCursorPalette, PALTAG_BLENDED_OUTLINE_CURSOR
 };
 
 const struct SpriteTemplate gOutlineCursorSpriteTemplates[] = {
     {
-        0xfff0, 0xfff0, &gOamData_OutlineCursor, gSpriteAnimTable_OutlineCursor, NULL, gDummySpriteAffineAnimTable, SpriteCallbackDummy
+        GFXTAG_OUTLINE_CURSOR, PALTAG_OUTLINE_CURSOR, &gOamData_OutlineCursor, gSpriteAnimTable_OutlineCursor, NULL, gDummySpriteAffineAnimTable, SpriteCallbackDummy
     }, {
-        0xfff0, TAG_NONE, &gOamData_OutlineCursor, gSpriteAnimTable_OutlineCursor, NULL, gDummySpriteAffineAnimTable, SpriteCallbackDummy
+        GFXTAG_OUTLINE_CURSOR, TAG_NONE, &gOamData_OutlineCursor, gSpriteAnimTable_OutlineCursor, NULL, gDummySpriteAffineAnimTable, SpriteCallbackDummy
     }, {
-        0xfff0, TAG_NONE, &gOamData_OutlineCursorWindow, gSpriteAnimTable_OutlineCursor, NULL, gDummySpriteAffineAnimTable, SpriteCallbackDummy
+        GFXTAG_OUTLINE_CURSOR, TAG_NONE, &gOamData_OutlineCursorWindow, gSpriteAnimTable_OutlineCursor, NULL, gDummySpriteAffineAnimTable, SpriteCallbackDummy
     }
 };
 const struct SpriteTemplate gBlendedOutlineCursorSpriteTemplates[] = {
     {
-        0xfff1, 0xfff1, &gOamData_BlendedOutlineCursor, gSpriteAnimTable_OutlineCursor, NULL, gDummySpriteAffineAnimTable, SpriteCallbackDummy
+        GFXTAG_BLENDED_OUTLINE_CURSOR, PALTAG_BLENDED_OUTLINE_CURSOR, &gOamData_BlendedOutlineCursor, gSpriteAnimTable_OutlineCursor, NULL, gDummySpriteAffineAnimTable, SpriteCallbackDummy
     }, {
-        0xfff1, TAG_NONE, &gOamData_BlendedOutlineCursor, gSpriteAnimTable_OutlineCursor, NULL, gDummySpriteAffineAnimTable, SpriteCallbackDummy
+        GFXTAG_BLENDED_OUTLINE_CURSOR, TAG_NONE, &gOamData_BlendedOutlineCursor, gSpriteAnimTable_OutlineCursor, NULL, gDummySpriteAffineAnimTable, SpriteCallbackDummy
     }
 };
 

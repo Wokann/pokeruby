@@ -3,6 +3,11 @@
 #include "palette.h"
 #include "sprite.h"
 
+#define GFXTAG_OUTLINE_CURSOR           0xFFF0
+#define GFXTAG_BLENDED_OUTLINE_CURSOR   0xFFF1
+#define PALTAG_OUTLINE_CURSOR           0xFFF0
+#define PALTAG_BLENDED_OUTLINE_CURSOR   0xFFF1
+
 EWRAM_DATA static u16 sMenuCursorPalette[PLTT_SIZE_4BPP / sizeof(u16)] = {};
 EWRAM_DATA static struct Subsprite sMenuCursorSubsprites[10] = {0};
 EWRAM_DATA static u8 sOutlineCursorSpriteId = 0;
@@ -40,7 +45,7 @@ u8 CreateOutlineCursor(u8 subpriority, u16 paletteTag, u8 colorIndex, u16 color,
         sMenuCursorPalette[colorIndex & 0xF] = color;
         if (LoadSpritePalette(&gOutlineCursorSpritePalette) != 0xFF)
         {
-            paletteTag = 0xFFF0;
+            paletteTag = PALTAG_OUTLINE_CURSOR;
             templateIndex = 0;
         }
     }
@@ -701,7 +706,7 @@ u8 CreateBlendedOutlineCursor(u8 subpriority, u16 paletteTag, u8 colorIndex, u16
         sMenuCursorPalette[colorIndex & 0xF] = color;
         if (LoadSpritePalette(&gBlendedOutlineCursorSpritePalette) != 0xFF )
         {
-            paletteTag = 0xFFF1;
+            paletteTag = PALTAG_BLENDED_OUTLINE_CURSOR;
             templateIndex = 0;
         }
     }
