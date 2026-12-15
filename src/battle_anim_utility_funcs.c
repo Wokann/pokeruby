@@ -271,10 +271,10 @@ void AnimTask_DrawFallingWhiteLinesOnAttacker(u8 taskId)
 {
     u16 species;
     int spriteId, newSpriteId;
-    u16 var0;
+    u16 restorePartnerPriority;
     struct BattleAnimBgData animBgData;
 
-    var0 = 0;
+    restorePartnerPriority = 0;
     gBattle_WIN0H = 0;
     gBattle_WIN0V = 0;
     REG_WININ = WININ_WIN0_BG_ALL | WININ_WIN0_OBJ | WININ_WIN0_CLR
@@ -300,7 +300,7 @@ void AnimTask_DrawFallingWhiteLinesOnAttacker(u8 taskId)
             {
                 gSprites[gBattlerSpriteIds[BATTLE_PARTNER(gBattleAnimAttacker)]].oam.priority -= 1;
                 REG_BG1CNT_BITFIELD.priority = 1;
-                var0 = 1;
+                restorePartnerPriority = 1;
             }
         }
     }
@@ -331,7 +331,7 @@ void AnimTask_DrawFallingWhiteLinesOnAttacker(u8 taskId)
     gBattle_BG1_X = -gSprites[spriteId].x + 32;
     gBattle_BG1_Y = -gSprites[spriteId].y + 32;
     gTasks[taskId].data[0] = newSpriteId;
-    gTasks[taskId].data[6] = var0;
+    gTasks[taskId].data[6] = restorePartnerPriority;
     gTasks[taskId].func = AnimTask_DrawFallingWhiteLinesOnAttacker_Step;
 }
 
