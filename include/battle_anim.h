@@ -186,7 +186,7 @@ struct TransformStatus
 };
 
 u8 GetBattlerSpriteCoord(u8 battler, u8 coordType);
-u8 GetBattlerSpriteFinal_Y(u8 battler, u16 species, bool8 a3);
+u8 GetBattlerSpriteFinal_Y(u8 battler, u16 species, bool8 applyPicOffset);
 u8 GetBattlerSpriteCoord2(u8 battler, u8 coordType);
 u8 GetBattlerSpriteDefault_Y(u8 battler);
 u8 GetSubstituteSpriteDefault_Y(u8 battler);
