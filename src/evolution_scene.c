@@ -39,27 +39,27 @@ struct EvoInfo
     u8 evoTaskId;
     u8 delayTimer;
 
-    u8 unk4[0x40];
-    u8 unk44[0x40];
-    u8 unk84[0x40];
+    u8 sourceRunCounts[0x40];
+    u8 targetRunCounts[0x40];
+    u8 transitionCounts[0x40];
 
-    u8 unkC4[0x40][0x20];    // 0x20148C4
-    u8 unk8C4[0x40][0x20];   // 0x20150C4
-    u8 unk10C4[0x40][0x20];  // 0x20158C4
-    u8 unk18C4[0x40][0x20];  // 0x20160C4
-    u8 unk20C4[0x40][0x20];  // 0x20168C4
-    u8 unk28C4[0x40][0x20];  // 0x20170C4
-    u8 unk30C4[0x40][0x20];  // 0x20178C4
-    u8 unk38C4[0x40][0x20];  // 0x20180C4
+    u8 leftActions[0x40][0x20];             // 0x20148C4
+    u8 rightActions[0x40][0x20];            // 0x20150C4
+    u8 sourceLeftX[0x40][0x20];             // 0x20158C4
+    u8 sourceRightX[0x40][0x20];            // 0x20160C4
+    u8 targetLeftX[0x40][0x20];             // 0x20168C4
+    u8 targetRightX[0x40][0x20];            // 0x20170C4
+    u8 currentLeftX[0x40][0x20];            // 0x20178C4
+    u8 currentRightX[0x40][0x20];           // 0x20180C4
 
-    u8 *unk40C4[0x40][0x20];  // 0x20188C4
+    u8 *pixelBytePtrs[0x40][0x20];          // 0x20188C4
 
-    u16 unk60C4[0x40][0x20];  // 0x201A8C4
-    u16 unk70C4[0x40][0x20];  // 0x201B8C4
-    u16 unk80C4[0x40][0x20];  // 0x201C8C4
-    u16 unk90C4[0x40][0x20];  // 0x201D8C4
+    u16 leftStepRemainders[0x40][0x20];     // 0x201A8C4
+    u16 rightStepRemainders[0x40][0x20];    // 0x201B8C4
+    u16 leftStepIncrements[0x40][0x20];     // 0x201C8C4
+    u16 rightStepIncrements[0x40][0x20];    // 0x201D8C4
 
-    u8 unkA0C4; // 0x201E8C4
+    u8 updatesLeft;                         // 0x201E8C4
 };
 
 void ShowBattleYesNoMenu(void);
@@ -85,10 +85,10 @@ MainCallback gCB2_AfterEvolution;
 
 // const data
 static const u8 sText_ShedinjaJapaneseName[] = _("ヌケニン");
-static const u8 sUnusedString0[] = _("{COLOR DARK_GRAY}{HIGHLIGHT WHITE2}{SHADOW LIGHT_GRAY}");
-static const u8 sUnusedString1[] = _("▶\n ");
-static const u8 sUnusedString2[] = _("       \n▶");
-static const u8 sUnusedString3[] = _("       \n ");
+static const u8 sText_DarkGrayOnWhite2[] = _("{COLOR DARK_GRAY}{HIGHLIGHT WHITE2}{SHADOW LIGHT_GRAY}");
+static const u8 sText_TopLeftArrow[] = _("▶\n ");
+static const u8 sText_BottomRightArrow[] = _("       \n▶");
+static const u8 sText_BlankArrowRows[] = _("       \n ");
 static const u8 sPadding[9] = {0};
 
 // code
@@ -1356,28 +1356,28 @@ void EvoScene_UnusedPrototypeLayout(u8 *a, u8 *b)
 
     for (sp8 = 0; sp8 < 64; sp8++)
     {
-        sEvoInfo.unk84[sp8] = 0;
-        sEvoInfo.round1Points[sp8] = 0;
-        sEvoInfo.unk44[sp8] = 0;
+        sEvoInfo.transitionCounts[sp8] = 0;
+        sEvoInfo.sourceRunCounts[sp8] = 0;
+        sEvoInfo.targetRunCounts[sp8] = 0;
         for (r6 = 0; r6 < 32; r6++)
         {
-            sEvoInfo.unk10C4[sp8][r6] = 0;
-            sEvoInfo.unk18C4[sp8][r6] = 0;
-            sEvoInfo.unk20C4[sp8][r6] = 0;
-            sEvoInfo.unk28C4[sp8][r6] = 0;
-            sEvoInfo.unkC4[sp8][r6] = 0;
-            sEvoInfo.unk8C4[sp8][r6] = 0;
-            sEvoInfo.unk30C4[sp8][r6] = 0;
-            sEvoInfo.unk38C4[sp8][r6] = 0;
+            sEvoInfo.sourceLeftX[sp8][r6] = 0;
+            sEvoInfo.sourceRightX[sp8][r6] = 0;
+            sEvoInfo.targetLeftX[sp8][r6] = 0;
+            sEvoInfo.targetRightX[sp8][r6] = 0;
+            sEvoInfo.leftActions[sp8][r6] = 0;
+            sEvoInfo.rightActions[sp8][r6] = 0;
+            sEvoInfo.currentLeftX[sp8][r6] = 0;
+            sEvoInfo.currentRightX[sp8][r6] = 0;
 
-            sEvoInfo.unk60C4[sp8][r6] = 0;
-            sEvoInfo.unk70C4[sp8][r6] = 0;
-            sEvoInfo.unk80C4[sp8][r6] = 0;
-            sEvoInfo.unk90C4[sp8][r6] = 0;
+            sEvoInfo.leftStepRemainders[sp8][r6] = 0;
+            sEvoInfo.rightStepRemainders[sp8][r6] = 0;
+            sEvoInfo.leftStepIncrements[sp8][r6] = 0;
+            sEvoInfo.rightStepIncrements[sp8][r6] = 0;
         }
     }
 
-    sEvoInfo.unkA0C4 = 64;
+    sEvoInfo.updatesLeft = 64;
     r8 = 0;
     for (sp8 = 0; sp8 < 64; sp8++)
     {
@@ -1387,7 +1387,7 @@ void EvoScene_UnusedPrototypeLayout(u8 *a, u8 *b)
 
         for (r6 = 0; r6 < 64; r6++)
         {
-            sEvoInfo.unk40C4[sp8][r6 >> 1] = r2;
+            sEvoInfo.pixelBytePtrs[sp8][r6 >> 1] = r2;
             switch (r3)
             {
             case 0:
@@ -1396,14 +1396,14 @@ void EvoScene_UnusedPrototypeLayout(u8 *a, u8 *b)
                 case 0:
                     if (*r2 & 0xF)
                     {
-                        sEvoInfo.unk10C4[sp8][sEvoInfo.round1Points[sp8]] = r6;
+                        sEvoInfo.sourceLeftX[sp8][sEvoInfo.sourceRunCounts[sp8]] = r6;
                         r3 = 1;
                     }
                     break;
                 case 1:
                     if (*r2 & 0xF0)
                     {
-                        sEvoInfo.unk10C4[sp8][sEvoInfo.round1Points[sp8]] = r6;
+                        sEvoInfo.sourceLeftX[sp8][sEvoInfo.sourceRunCounts[sp8]] = r6;
                         r3 = 1;
                     }
                     break;
@@ -1415,16 +1415,16 @@ void EvoScene_UnusedPrototypeLayout(u8 *a, u8 *b)
                  case 0:
                     if (*r2 & 0xF)
                     {
-                        sEvoInfo.unk18C4[sp8][sEvoInfo.round1Points[sp8]] = r6 - 1;
-                        sEvoInfo.round1Points[sp8]++;
+                        sEvoInfo.sourceRightX[sp8][sEvoInfo.sourceRunCounts[sp8]] = r6 - 1;
+                        sEvoInfo.sourceRunCounts[sp8]++;
                         r3 = 0;
                     }
                     break;
                 case 1:
                     if (*r2 & 0xF0)
                     {
-                        sEvoInfo.unk18C4[sp8][sEvoInfo.round1Points[sp8]] = r6 - 1;
-                        sEvoInfo.round1Points[sp8]++;
+                        sEvoInfo.sourceRightX[sp8][sEvoInfo.sourceRunCounts[sp8]] = r6 - 1;
+                        sEvoInfo.sourceRunCounts[sp8]++;
                         r3 = 0;
                     }
                     break;
@@ -1438,8 +1438,8 @@ void EvoScene_UnusedPrototypeLayout(u8 *a, u8 *b)
         }
         if (r3)
         {
-            sEvoInfo.unk18C4[sp8][sEvoInfo.round1Points[sp8]] = r6;
-            sEvoInfo.round1Points[sp8]++;
+            sEvoInfo.sourceRightX[sp8][sEvoInfo.sourceRunCounts[sp8]] = r6;
+            sEvoInfo.sourceRunCounts[sp8]++;
         }
         //_08113D26
         if (!((sp8 + 1) & 7))
@@ -1465,14 +1465,14 @@ void EvoScene_UnusedPrototypeLayout(u8 *a, u8 *b)
                 case 0:
                     if (*r2 & 0xF)
                     {
-                        sEvoInfo.unk20C4[sp8][sEvoInfo.unk44[sp8]] = r6;
+                        sEvoInfo.targetLeftX[sp8][sEvoInfo.targetRunCounts[sp8]] = r6;
                         r3 = 1;
                     }
                     break;
                 case 1:
                     if (*r2 & 0xF0)
                     {
-                        sEvoInfo.unk20C4[sp8][sEvoInfo.unk44[sp8]] = r6;
+                        sEvoInfo.targetLeftX[sp8][sEvoInfo.targetRunCounts[sp8]] = r6;
                         r3 = 1;
                     }
                     break;
@@ -1484,16 +1484,16 @@ void EvoScene_UnusedPrototypeLayout(u8 *a, u8 *b)
                  case 0:
                     if (*r2 & 0xF)
                     {
-                        sEvoInfo.unk28C4[sp8][sEvoInfo.unk44[sp8]] = r6 - 1;
-                        sEvoInfo.unk44[sp8]++;
+                        sEvoInfo.targetRightX[sp8][sEvoInfo.targetRunCounts[sp8]] = r6 - 1;
+                        sEvoInfo.targetRunCounts[sp8]++;
                         r3 = 0;
                     }
                     break;
                 case 1:
                     if (*r2 & 0xF0)
                     {
-                        sEvoInfo.unk28C4[sp8][sEvoInfo.unk44[sp8]] = r6 - 1;
-                        sEvoInfo.unk44[sp8]++;
+                        sEvoInfo.targetRightX[sp8][sEvoInfo.targetRunCounts[sp8]] = r6 - 1;
+                        sEvoInfo.targetRunCounts[sp8]++;
                         r3 = 0;
                     }
                     break;
@@ -1508,8 +1508,8 @@ void EvoScene_UnusedPrototypeLayout(u8 *a, u8 *b)
         }
         if (r3)
         {
-            sEvoInfo.unk28C4[sp8][sEvoInfo.unk44[sp8]] = r6;
-            sEvoInfo.unk44[sp8]++;
+            sEvoInfo.targetRightX[sp8][sEvoInfo.targetRunCounts[sp8]] = r6;
+            sEvoInfo.targetRunCounts[sp8]++;
         }
         //if (!((sp8 + 1) & 7))
         if ((sp8 + 1) % 8 == 0)
@@ -1520,28 +1520,28 @@ void EvoScene_UnusedPrototypeLayout(u8 *a, u8 *b)
 
     for (sp8 = 0; sp8 < 0x40; sp8++)  //_08113E3A
     {
-        if (sEvoInfo.round1Points[sp8] < sEvoInfo.unk44[sp8])
+        if (sEvoInfo.sourceRunCounts[sp8] < sEvoInfo.targetRunCounts[sp8])
         {
-            for (spC = 0; spC < sEvoInfo.round1Points[sp8]; spC++)
+            for (spC = 0; spC < sEvoInfo.sourceRunCounts[sp8]; spC++)
             {
                 sp14 = 0x100;
 
-                for (r6 = 0; r6 < sEvoInfo.unk44[sp8]; r6++)
+                for (r6 = 0; r6 < sEvoInfo.targetRunCounts[sp8]; r6++)
                 {
                     s32 r3;
 
                     //_08113EA4
-                    if (sEvoInfo.unk10C4[sp8][spC] > sEvoInfo.unk20C4[sp8][r6])
-                        r3 = sEvoInfo.unk10C4[sp8][spC] - sEvoInfo.unk20C4[sp8][r6];
+                    if (sEvoInfo.sourceLeftX[sp8][spC] > sEvoInfo.targetLeftX[sp8][r6])
+                        r3 = sEvoInfo.sourceLeftX[sp8][spC] - sEvoInfo.targetLeftX[sp8][r6];
                     else
-                        r3 = sEvoInfo.unk20C4[sp8][r6] - sEvoInfo.unk10C4[sp8][spC];
+                        r3 = sEvoInfo.targetLeftX[sp8][r6] - sEvoInfo.sourceLeftX[sp8][spC];
 
-                    if (sEvoInfo.unk18C4[sp8][spC] > sEvoInfo.unk28C4[sp8][spC])
-                        r3 += sEvoInfo.unk18C4[sp8][spC] - sEvoInfo.unk28C4[sp8][spC];
+                    if (sEvoInfo.sourceRightX[sp8][spC] > sEvoInfo.targetRightX[sp8][spC])
+                        r3 += sEvoInfo.sourceRightX[sp8][spC] - sEvoInfo.targetRightX[sp8][spC];
                     else
-                        r3 += sEvoInfo.unk28C4[sp8][spC] - sEvoInfo.unk18C4[sp8][spC];
+                        r3 += sEvoInfo.targetRightX[sp8][spC] - sEvoInfo.sourceRightX[sp8][spC];
 
-                    if (sp14 >= r3 && sEvoInfo.unkC4[sp8][r6] == 0 && sEvoInfo.unk8C4[sp8][r6] == 0)
+                    if (sp14 >= r3 && sEvoInfo.leftActions[sp8][r6] == 0 && sEvoInfo.rightActions[sp8][r6] == 0)
                     {
                         sp10 = r6;
                         sp14 = r3;
@@ -1552,79 +1552,79 @@ void EvoScene_UnusedPrototypeLayout(u8 *a, u8 *b)
             }
             //_08113F54
 
-            for (r6 = 0; r6 < sEvoInfo.unk44[sp8]; r6++)
+            for (r6 = 0; r6 < sEvoInfo.targetRunCounts[sp8]; r6++)
             {
-                if (sEvoInfo.unkC4[sp8][r6] == 0 && sEvoInfo.unk8C4[sp8][r6] == 0)
+                if (sEvoInfo.leftActions[sp8][r6] == 0 && sEvoInfo.rightActions[sp8][r6] == 0)
                     EvoScene_UnusedPrototypeCenterTransition(r6, sp8);
             }
         }
         //_08113F9E
-        if (sEvoInfo.round1Points[sp8] == sEvoInfo.unk44[sp8])
+        if (sEvoInfo.sourceRunCounts[sp8] == sEvoInfo.targetRunCounts[sp8])
         {
-            for (r6 = 0; r6 < sEvoInfo.round1Points[sp8]; r6++)
+            for (r6 = 0; r6 < sEvoInfo.sourceRunCounts[sp8]; r6++)
                 EvoScene_UnusedPrototypeSetTransition(r6, r6, sp8);
         }
         //_08113FCC
-        if (sEvoInfo.round1Points[sp8] > sEvoInfo.unk44[sp8])
+        if (sEvoInfo.sourceRunCounts[sp8] > sEvoInfo.targetRunCounts[sp8])
         {
-            for (sp10 = 0; sp10 < sEvoInfo.unk44[sp8]; sp10++)
+            for (sp10 = 0; sp10 < sEvoInfo.targetRunCounts[sp8]; sp10++)
             {
                 sp14 = 0x100;
 
-                for (r6 = 0; r6 < sEvoInfo.round1Points[sp8]; r6++)
+                for (r6 = 0; r6 < sEvoInfo.sourceRunCounts[sp8]; r6++)
                 {
                     s32 r3;
 
-                    if (sEvoInfo.unk10C4[sp8][r6] > sEvoInfo.unk20C4[sp8][sp10])
-                        r3 = sEvoInfo.unk10C4[sp8][r6] - sEvoInfo.unk20C4[sp8][sp10];
+                    if (sEvoInfo.sourceLeftX[sp8][r6] > sEvoInfo.targetLeftX[sp8][sp10])
+                        r3 = sEvoInfo.sourceLeftX[sp8][r6] - sEvoInfo.targetLeftX[sp8][sp10];
                     else
-                        r3 = sEvoInfo.unk20C4[sp8][sp10] - sEvoInfo.unk10C4[sp8][r6];
+                        r3 = sEvoInfo.targetLeftX[sp8][sp10] - sEvoInfo.sourceLeftX[sp8][r6];
 
-                    if (sEvoInfo.unk18C4[sp8][r6] > sEvoInfo.unk28C4[sp8][sp10])
-                        r3 += sEvoInfo.unk18C4[sp8][r6] - sEvoInfo.unk28C4[sp8][sp10];
+                    if (sEvoInfo.sourceRightX[sp8][r6] > sEvoInfo.targetRightX[sp8][sp10])
+                        r3 += sEvoInfo.sourceRightX[sp8][r6] - sEvoInfo.targetRightX[sp8][sp10];
                     else
-                        r3 += sEvoInfo.unk28C4[sp8][sp10] - sEvoInfo.unk18C4[sp8][r6];
+                        r3 += sEvoInfo.targetRightX[sp8][sp10] - sEvoInfo.sourceRightX[sp8][r6];
 
-                    //r3 = abs(sEvoInfo.unk10C4[sp8][r6] - sEvoInfo.unk20C4[sp8][sp10]);
-                    //r3 += abs(sEvoInfo.unk18C4[sp8][r6] - sEvoInfo.unk28C4[sp8][sp10]);
+                    //r3 = abs(sEvoInfo.sourceLeftX[sp8][r6] - sEvoInfo.targetLeftX[sp8][sp10]);
+                    //r3 += abs(sEvoInfo.sourceRightX[sp8][r6] - sEvoInfo.targetRightX[sp8][sp10]);
 
-                    if (sp14 > r3 && sEvoInfo.unkC4[sp8][r6] == 0)
+                    if (sp14 > r3 && sEvoInfo.leftActions[sp8][r6] == 0)
                     {
                         spC = r6;
                         sp14 = r3;
                     }
                 }
                 //_081140C4
-                sEvoInfo.unk30C4[sp8][spC] = sEvoInfo.unk20C4[sp8][sp10];
-                sEvoInfo.unk38C4[sp8][spC] = sEvoInfo.unk28C4[sp8][sp10];
-                sEvoInfo.unkC4[sp8][spC] = 1;
+                sEvoInfo.currentLeftX[sp8][spC] = sEvoInfo.targetLeftX[sp8][sp10];
+                sEvoInfo.currentRightX[sp8][spC] = sEvoInfo.targetRightX[sp8][sp10];
+                sEvoInfo.leftActions[sp8][spC] = 1;
             }
             //_08114104
-            for (r6 = 0; r6 < sEvoInfo.round1Points[sp8]; r6++)
+            for (r6 = 0; r6 < sEvoInfo.sourceRunCounts[sp8]; r6++)
             {
-                sEvoInfo.unk20C4[sp8][r6] = sEvoInfo.unk30C4[sp8][r6];
-                sEvoInfo.unk28C4[sp8][r6] = sEvoInfo.unk38C4[sp8][r6];
-                if (sEvoInfo.unkC4[sp8][r6] != 0)
+                sEvoInfo.targetLeftX[sp8][r6] = sEvoInfo.currentLeftX[sp8][r6];
+                sEvoInfo.targetRightX[sp8][r6] = sEvoInfo.currentRightX[sp8][r6];
+                if (sEvoInfo.leftActions[sp8][r6] != 0)
                 {
-                    sEvoInfo.unkC4[sp8][r6] = 0;
+                    sEvoInfo.leftActions[sp8][r6] = 0;
                     EvoScene_UnusedPrototypeSetTransition(r6, r6, sp8);
                 }
                 else
                 {
                     // Ugh, can't get this part right
-                    //u8 *ptr1 = &sEvoInfo.unk10C4[sp8][r6];
-                    //u8 *ptr2 = &sEvoInfo.unk18C4[sp8][r6];
+                    //u8 *ptr1 = &sEvoInfo.sourceLeftX[sp8][r6];
+                    //u8 *ptr2 = &sEvoInfo.sourceRightX[sp8][r6];
                     //s32 r2 = *ptr1 + (*ptr2 - *ptr1) / 2;
 
-                    //u8 r0_ = sEvoInfo.unk10C4[sp8][r6];
-                    //u8 r2_ = sEvoInfo.unk18C4[sp8][r6];
+                    //u8 r0_ = sEvoInfo.sourceLeftX[sp8][r6];
+                    //u8 r2_ = sEvoInfo.sourceRightX[sp8][r6];
                     //s32 r2 = (r0_ - r2_) / 2;
 
-                    s32 r2 = (sEvoInfo.unk18C4[sp8][r6] - sEvoInfo.unk10C4[sp8][r6]);
-                    s32 r2_ = sEvoInfo.unk10C4[sp8][r6];
+                    s32 r2 = (sEvoInfo.sourceRightX[sp8][r6] - sEvoInfo.sourceLeftX[sp8][r6]);
+                    s32 r2_ = sEvoInfo.sourceLeftX[sp8][r6];
 
-                    sEvoInfo.unk20C4[sp8][r6] = sEvoInfo.unk28C4[sp8][r6] = r2_ + r2 / 2;
-                    sEvoInfo.unk28C4[sp8][r6]++;
+                    sEvoInfo.targetLeftX[sp8][r6] = sEvoInfo.targetRightX[sp8][r6] = r2_ + r2 / 2;
+                    sEvoInfo.targetRightX[sp8][r6]++;
                     EvoScene_UnusedPrototypeSetTransition(r6, r6, sp8);
                 }
             }
@@ -2508,56 +2508,56 @@ _081141EC: .4byte gSharedMem + 0x14804\n\
         .syntax divided");
 }
 
-void EvoScene_UnusedPrototypeSetTransition(s32 a, s32 b, s32 c)
+void EvoScene_UnusedPrototypeSetTransition(s32 sourceRun, s32 targetRun, s32 row)
 {
-    u32 r7;
+    u32 distance;
 
-    sEvoInfo.unk30C4[c][b] = sEvoInfo.unk10C4[c][a];
-    sEvoInfo.unk38C4[c][b] = sEvoInfo.unk18C4[c][a];
+    sEvoInfo.currentLeftX[row][targetRun] = sEvoInfo.sourceLeftX[row][sourceRun];
+    sEvoInfo.currentRightX[row][targetRun] = sEvoInfo.sourceRightX[row][sourceRun];
 
-    r7 = 0;
-    if (sEvoInfo.unk10C4[c][a] < sEvoInfo.unk20C4[c][b])
+    distance = 0;
+    if (sEvoInfo.sourceLeftX[row][sourceRun] < sEvoInfo.targetLeftX[row][targetRun])
     {
-        sEvoInfo.unkC4[c][b] = 4;
-        r7 = sEvoInfo.unk20C4[c][b] - sEvoInfo.unk10C4[c][a];
+        sEvoInfo.leftActions[row][targetRun] = 4;
+        distance = sEvoInfo.targetLeftX[row][targetRun] - sEvoInfo.sourceLeftX[row][sourceRun];
     }
-    else if (sEvoInfo.unk10C4[c][a] > sEvoInfo.unk20C4[c][b])
+    else if (sEvoInfo.sourceLeftX[row][sourceRun] > sEvoInfo.targetLeftX[row][targetRun])
     {
-        sEvoInfo.unkC4[c][b] = 1;
-        r7 = sEvoInfo.unk10C4[c][a] - sEvoInfo.unk20C4[c][b];
+        sEvoInfo.leftActions[row][targetRun] = 1;
+        distance = sEvoInfo.sourceLeftX[row][sourceRun] - sEvoInfo.targetLeftX[row][targetRun];
     }
-    sEvoInfo.unk80C4[c][b] = r7 * 16;
+    sEvoInfo.leftStepIncrements[row][targetRun] = distance * 16;
 
-    r7 = 0;
-    if (sEvoInfo.unk18C4[c][a] < sEvoInfo.unk28C4[c][b])
+    distance = 0;
+    if (sEvoInfo.sourceRightX[row][sourceRun] < sEvoInfo.targetRightX[row][targetRun])
     {
-        sEvoInfo.unk8C4[c][b] = 3;
-        r7 = sEvoInfo.unk28C4[c][b] - sEvoInfo.unk18C4[c][a];
+        sEvoInfo.rightActions[row][targetRun] = 3;
+        distance = sEvoInfo.targetRightX[row][targetRun] - sEvoInfo.sourceRightX[row][sourceRun];
     }
-    else if (sEvoInfo.unk18C4[c][a] > sEvoInfo.unk28C4[c][b])
+    else if (sEvoInfo.sourceRightX[row][sourceRun] > sEvoInfo.targetRightX[row][targetRun])
     {
-        sEvoInfo.unk8C4[c][b] = 2;
-        r7 = sEvoInfo.unk18C4[c][a] - sEvoInfo.unk28C4[c][b];
+        sEvoInfo.rightActions[row][targetRun] = 2;
+        distance = sEvoInfo.sourceRightX[row][sourceRun] - sEvoInfo.targetRightX[row][targetRun];
     }
-    sEvoInfo.unk90C4[c][b] = r7 * 16;
+    sEvoInfo.rightStepIncrements[row][targetRun] = distance * 16;
 
-    sEvoInfo.unk84[c]++;
+    sEvoInfo.transitionCounts[row]++;
 }
 
-void EvoScene_UnusedPrototypeCenterTransition(u32 a, u32 b)
+void EvoScene_UnusedPrototypeCenterTransition(u32 run, u32 row)
 {
-    u8 r2 = sEvoInfo.unk28C4[b][a];
-    u8 r3 = sEvoInfo.unk20C4[b][a];
-    s32 r7 = r2 - r3;
+    u8 targetRight = sEvoInfo.targetRightX[row][run];
+    u8 targetLeft = sEvoInfo.targetLeftX[row][run];
+    s32 distance = targetRight - targetLeft;
 
-    sEvoInfo.unk30C4[b][a] = sEvoInfo.unk38C4[b][a] = r3 + r7 / 2;
-    sEvoInfo.unkC4[b][a] = 5;
-    sEvoInfo.unk8C4[b][a] = 7;
-    sEvoInfo.unk84[b]++;
-    r7 = sEvoInfo.unk30C4[b][a] - sEvoInfo.unk20C4[b][a];
-    sEvoInfo.unk80C4[b][a] = r7 * 16;
-    r7 = sEvoInfo.unk28C4[b][a] - sEvoInfo.unk38C4[b][a];
-    sEvoInfo.unk90C4[b][a] = r7 * 16;
+    sEvoInfo.currentLeftX[row][run] = sEvoInfo.currentRightX[row][run] = targetLeft + distance / 2;
+    sEvoInfo.leftActions[row][run] = 5;
+    sEvoInfo.rightActions[row][run] = 7;
+    sEvoInfo.transitionCounts[row]++;
+    distance = sEvoInfo.currentLeftX[row][run] - sEvoInfo.targetLeftX[row][run];
+    sEvoInfo.leftStepIncrements[row][run] = distance * 16;
+    distance = sEvoInfo.targetRightX[row][run] - sEvoInfo.currentRightX[row][run];
+    sEvoInfo.rightStepIncrements[row][run] = distance * 16;
 }
 
 NAKED
@@ -3785,30 +3785,30 @@ _08114DB0: .4byte gSharedMem + 0x14800\n\
         .syntax divided");
 }
 
-void EvoScene_UnusedPrototypeSetTileNibble(u32 a, u8 b)
+void EvoScene_UnusedPrototypeSetTileNibble(u32 row, u8 x)
 {
-    u8 *r2 = sEvoInfo.unk40C4[a][b / 2];
+    u8 *pixelByte = sEvoInfo.pixelBytePtrs[row][x / 2];
 
-    if (b % 2 != 0)
-        *r2 |= 0xF0;
+    if (x % 2 != 0)
+        *pixelByte |= 0xF0;
     else
-        *r2 |= 0x0F;
+        *pixelByte |= 0x0F;
 }
 
-void EvoScene_UnusedPrototypeClearTileNibble(u32 a, u8 b)
+void EvoScene_UnusedPrototypeClearTileNibble(u32 row, u8 x)
 {
-    u8 *r2 = sEvoInfo.unk40C4[a][b / 2];
-    u8 *r1 = r2 + 0x6000;
+    u8 *pixelByte = sEvoInfo.pixelBytePtrs[row][x / 2];
+    u8 *comparisonByte = pixelByte + 0x6000;
 
-    if (b % 2 != 0)
+    if (x % 2 != 0)
     {
-        if (!(*r1 & 0xF0))
-            *r2 &= 0x0F;
+        if (!(*comparisonByte & 0xF0))
+            *pixelByte &= 0x0F;
     }
     else
     {
-        if (!(*r1 & 0x0F))
-            *r2 &= 0xF0;
+        if (!(*comparisonByte & 0x0F))
+            *pixelByte &= 0xF0;
     }
 }
 
