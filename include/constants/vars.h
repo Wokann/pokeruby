@@ -130,7 +130,7 @@
 #define VAR_ROUTE133_STATE              0x4080
 #define VAR_ROUTE134_STATE              0x4081
 
-#define VAR_LITTLEROOT_HOUSES_STATE_MAY 0x4082 // TODO: needs more investigation
+#define VAR_LITTLEROOT_HOUSES_STATE_MAY 0x4082 // 1 on the truck as May, 2 after meeting Brendan's mom. Both house vars share states 3-5.
 
 #define VAR_BIRCH_LAB_STATE         0x4084
 #define VAR_PETALBURG_GYM_STATE     0x4085
@@ -140,7 +140,7 @@
 #define VAR_SECRET_BASE_INITIALIZED 0x4089
 #define VAR_CONTEST_PRIZE_PICKUP    0x408A
 
-#define VAR_LITTLEROOT_HOUSES_STATE_BRENDAN 0x408C // TODO: needs more investigation
+#define VAR_LITTLEROOT_HOUSES_STATE_BRENDAN 0x408C // 1 on the truck as Brendan, 2 after meeting May's mom. See VAR_LITTLEROOT_HOUSES_STATE_MAY.
 #define VAR_LITTLEROOT_RIVAL_STATE    0x408D
 #define VAR_BOARD_BRINEY_BOAT_ROUTE104_STATE 0x408E
 #define VAR_DEVON_CORP_3F_STATE       0x408F
@@ -179,7 +179,7 @@
 #define VAR_TRICK_HOUSE_PUZZLE_8_STATE    0x40B2
 #define VAR_WEATHER_INSTITUTE_STATE       0x40B3
 #define VAR_SS_TIDAL_STATE                0x40B4
-#define VAR_TRICK_HOUSE_ENTER_FROM_CORRIDOR             0x40B5 // TODO: needs some further investigation
+#define VAR_TRICK_HOUSE_ENTER_FROM_CORRIDOR             0x40B5 // Set in the corridor and cleared on return to the entrance.
 #define VAR_TRICK_HOUSE_PUZZLE_7_STATE_2  0x40B6
 #define VAR_SLATEPORT_FAN_CLUB_STATE      0x40B7
 
