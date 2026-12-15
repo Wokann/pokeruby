@@ -108,36 +108,12 @@ struct BerryBlender
     u8 mainState;
     u8 loadGfxState;
     struct Window menuWindow;
-    u8 field_35;
-    u8 field_36;
-    u8 field_37;
-    u8 field_38;
-    u8 field_39;
-    u8 field_3A;
-    u8 field_3B;
-    u8 field_3C;
-    u8 field_3D;
-    u8 field_3E;
-    u8 field_3F;
-    u8 field_40;
-    u8 field_41;
-    u8 field_42;
-    u8 field_43;
-    u8 field_44;
-    u8 field_45;
-    u8 field_46;
-    u8 field_47;
-    u8 field_48;
-    u8 field_49;
-    u8 field_4A;
-    u8 field_4B;
-    u8 field_4C;
-    u8 field_4D;
+    u8 reserved0[25];
     u16 field_4E;
     u8 scoreIconIds[NUM_SCORE_TYPES];
     u16 arrowPos;
     s16 speed;
-    s16 field_58;
+    s16 prevArrowPos;
     u16 maxRPM;
     u8 playerArrowSpriteIds[BLENDER_MAX_PLAYERS];
     u8 playerArrowSpriteIds2[BLENDER_MAX_PLAYERS];
@@ -151,22 +127,7 @@ struct BerryBlender
     u8 field_7F;
     u16 chosenItemId[BLENDER_MAX_PLAYERS];
     u8 numPlayers;
-    u8 field_89;
-    u8 field_8A;
-    u8 field_8B;
-    u8 field_8C;
-    u8 field_8D;
-    u8 field_8E;
-    u8 field_8F;
-    u8 field_90;
-    u8 field_91;
-    u8 field_92;
-    u8 field_93;
-    u16 field_94;
-    u8 field_96;
-    u8 field_97;
-    u8 field_98;
-    u8 field_99;
+    u8 reserved2[17];
     u16 arrowIdToPlayerId[BLENDER_MAX_PLAYERS];
     u16 playerIdToArrowId[BLENDER_MAX_PLAYERS];
     u8 yesNoAnswer;
@@ -1664,9 +1625,9 @@ static void Task_HandleOpponent1(u8 taskId)
 
 static void Task_HandleOpponent2(u8 taskId)
 {
-    u32 var1 = (gBerryBlender->arrowPos + 0x1800) & 0xFFFF;
+    u32 adjustedArrowPos = (gBerryBlender->arrowPos + 0x1800) & 0xFFFF;
     u32 arrowId = gBerryBlender->playerIdToArrowId[2] & 0xFF;
-    if ((var1 >> 8) > sArrowHitRangeStart[arrowId] + 20 && (var1 >> 8) < sArrowHitRangeStart[arrowId] + 40)
+    if ((adjustedArrowPos >> 8) > sArrowHitRangeStart[arrowId] + 20 && (adjustedArrowPos >> 8) < sArrowHitRangeStart[arrowId] + 40)
     {
         if (gTasks[taskId].tDidInput == 0)
         {
@@ -1705,11 +1666,11 @@ static void Task_HandleOpponent2(u8 taskId)
 
 static void Task_HandleOpponent3(u8 taskId)
 {
-    u32 var1, arrowId;
+    u32 adjustedArrowPos, arrowId;
 
-    var1 = (gBerryBlender->arrowPos + 0x1800) & 0xFFFF;
+    adjustedArrowPos = (gBerryBlender->arrowPos + 0x1800) & 0xFFFF;
     arrowId = gBerryBlender->playerIdToArrowId[3] & 0xFF;
-    if ((var1 >> 8) > sArrowHitRangeStart[arrowId] + 20 && (var1 >> 8) < sArrowHitRangeStart[arrowId] + 40)
+    if ((adjustedArrowPos >> 8) > sArrowHitRangeStart[arrowId] + 20 && (adjustedArrowPos >> 8) < sArrowHitRangeStart[arrowId] + 40)
     {
         if (gTasks[taskId].tDidInput == 0)
         {
@@ -1729,9 +1690,9 @@ static void Task_HandleOpponent3(u8 taskId)
                         gRecvCmds[BLENDER_COMM_SCORE][3] = LINKCMD_BLENDER_SCORE_BEST;
                     else
                     {
-                        s8 value = rand - 56; // makes me wonder what the original code was
-                        u8 value2 = value;
-                        if (value2 < 5)
+                        s8 goodRollOffset = rand - 56; // makes me wonder what the original code was
+                        u8 unsignedGoodRollOffset = goodRollOffset;
+                        if (unsignedGoodRollOffset < 5)
                             gRecvCmds[BLENDER_COMM_SCORE][3] = LINKCMD_BLENDER_SCORE_GOOD;
                     }
                     if (rand < 5)
@@ -2208,9 +2169,9 @@ static void Debug_SetStageVars(void)
     Debug_SetMaxRPMStage(stage);
 }
 
-static void SetBlenderContinueMenuCursor(u8 value)
+static void SetBlenderContinueMenuCursor(u8 yesNoAnswer)
 {
-    gBerryBlender->yesNoAnswer = value;
+    gBerryBlender->yesNoAnswer = yesNoAnswer;
     SetOutlineCursorPosition(24 * TILE_WIDTH, (9 + 2 * gBerryBlender->yesNoAnswer) * TILE_HEIGHT);
 }
 
@@ -2704,7 +2665,7 @@ static void DrawBlenderCenter(struct BgAffineDstData *dest)
 
 static void UpdateBlenderCenter(void)
 {
-    gBerryBlender->field_58 = gBerryBlender->arrowPos;
+    gBerryBlender->prevArrowPos = gBerryBlender->arrowPos;
     gBerryBlender->arrowPos += gBerryBlender->speed;
     DrawBlenderCenter(&gBerryBlender->bgAffineDst);
 }
