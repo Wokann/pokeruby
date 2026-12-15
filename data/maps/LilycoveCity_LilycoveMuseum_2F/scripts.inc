@@ -162,7 +162,7 @@ LilycoveCity_LilycoveMuseum_2F_EventScript_SmartPainting:: @ 81587E9
 	msgbox LilycoveCity_LilycoveMuseum_2F_Text_ItsGreenPictureFrame, MSGBOX_SIGN
 	end
 
-@ 81587FC
+LilycoveCity_LilycoveMuseum_2F_EventScript_PaintingSign: @ 81587FC
 	msgbox LilycoveCity_LilycoveMuseum_2F_Text_ItsPaintingOfPokemon, MSGBOX_SIGN
 	end
 
