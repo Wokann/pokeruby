@@ -17,7 +17,7 @@ DebugScript_EndIfHasCoinCase:: @ 81C1D1D
 DebugScript_FinishRoute103RivalEvent:: @ 81C1D1E
 	goto Route103_EventScript_RivalEnd
 
-DebugScript_081C1D23:: @ 81C1D23
+DebugScript_End1:: @ 81C1D23
 	end
 
 DebugScript_OpenNewMauville:: @ 81C1D24
@@ -28,7 +28,7 @@ DebugScript_GiveSSTicketAndSetGameClearFlags:: @ 81C1D2A
 	additem ITEM_SS_TICKET, 1
 	goto DebugScript_SetGameClearFlags
 
-DebugScript_081C1D34:: @ 81C1D34
+DebugScript_End2:: @ 81C1D34
 	end
 
 DebugScript_GiveKyogreEgg:: @ 81C1D35
