@@ -1655,7 +1655,7 @@ static void DrawSelectedMonScreen(u8 whichParty)
             nickname[5] = (64 - nameStringWidth) / 2;
             Text_InitWindowAndPrintText(&gTradeMenu->window, nickname, gTradeMenu->textWindowBaseTileNum + selectedMonParty * PARTY_SIZE * 32, gTradeSelectedMonTextCoords[selectedMonParty][0], gTradeSelectedMonTextCoords[selectedMonParty][1]);
             BufferMovesString(movesString, selectedMonParty, partyIdx);
-            Text_InitWindowAndPrintText(&gTradeMenu->window, gOtherText_Terminator2, gTradeMenu->textWindowBaseTileNum + selectedMonParty * PARTY_SIZE * 32 + 32, gTradeSelectedMonTextCoords[selectedMonParty + 1][0], gTradeSelectedMonTextCoords[selectedMonParty + 1][1] + 1);
+            Text_InitWindowAndPrintText(&gTradeMenu->window, gText_TradeMovesEmpty, gTradeMenu->textWindowBaseTileNum + selectedMonParty * PARTY_SIZE * 32 + 32, gTradeSelectedMonTextCoords[selectedMonParty + 1][0], gTradeSelectedMonTextCoords[selectedMonParty + 1][1] + 1);
             Text_InitWindowAndPrintText(&gTradeMenu->window, movesString, gTradeMenu->textWindowBaseTileNum + selectedMonParty * PARTY_SIZE * 32 + 38, gTradeSelectedMonTextCoords[selectedMonParty + 1][0], gTradeSelectedMonTextCoords[selectedMonParty + 1][1] + 1);
             gTradeMenu->drawSelectedMonState[whichParty] ++;
             break;
@@ -2056,7 +2056,7 @@ static void DrawSelectedMonScreen(u8 whichParty)
                     "\tldr r0, _0804A22C @ =gTradeMenu\n"
                     "\tldr r2, [r0]\n"
                     "\tadds r0, r2, 0x4\n"
-                    "\tldr r1, _0804A240 @ =gOtherText_Terminator2\n"
+                    "\tldr r1, _0804A240 @ =gText_TradeMovesEmpty\n"
                     "\tadds r2, 0x7A\n"
                     "\tldrb r2, [r2]\n"
                     "\tadd r2, r9\n"
@@ -2095,7 +2095,7 @@ static void DrawSelectedMonScreen(u8 whichParty)
                     "_0804A234: .4byte sTradeMonSpriteCoords\n"
                     "_0804A238: .4byte gTradeSelectedMonTextCoords\n"
                     "_0804A23C: .4byte gTradeSelectedMonTextCoords + 0x1\n"
-                    "_0804A240: .4byte gOtherText_Terminator2\n"
+                    "_0804A240: .4byte gText_TradeMovesEmpty\n"
                     "_0804A244:\n"
                     "\tldr r0, _0804A2A4 @ =sActionTexts\n"
                     "\tldr r0, [r0, 0x14]\n"
