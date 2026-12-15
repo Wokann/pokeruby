@@ -1,7 +1,7 @@
 #if GERMAN
-const u32 gBerryCheck_Gfx[] = INCGFX_U32("graphics/bag/german/check_berry.4bpp", ".lz");
+const u32 gBerryCheck_Gfx[] = INCGFX_U32("graphics/bag/german/check_berry.png", ".4bpp.lz", "-num_tiles 97");
 #else
-const u32 gBerryCheck_Gfx[] = INCGFX_U32("graphics/bag/check_berry.4bpp", ".lz");
+const u32 gBerryCheck_Gfx[] = INCGFX_U32("graphics/bag/check_berry.png", ".4bpp.lz");
 #endif
 const u32 gBerryCheck_Pal[] = INCGFX_U32("graphics/bag/check_berry.pal", ".gbapal.lz");
 #if GERMAN

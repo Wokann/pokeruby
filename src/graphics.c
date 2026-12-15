@@ -1158,10 +1158,10 @@ const u16 gHallOfFame_Pal[] = INCGFX_U16("graphics/misc/hof.png", ".gbapal");
 
 #if GERMAN
 const u32 gEasyChatMode_Gfx[] = INCGFX_U32("graphics/easy_chat/german/mode.png", ".4bpp.lz");
-const u8 gMenuWordGroupFrame_Gfx[] = INCGFX_U8("graphics/interface/german/wordgroup_frame.4bpp", ".lz");
+const u8 gMenuWordGroupFrame_Gfx[] = INCGFX_U8("graphics/interface/german/wordgroup_frame.png", ".4bpp.lz", "-num_tiles 76");
 #else
 const u32 gEasyChatMode_Gfx[] = INCGFX_U32("graphics/easy_chat/mode.png", ".4bpp.lz");
-const u8 gMenuWordGroupFrame_Gfx[] = INCGFX_U8("graphics/interface/wordgroup_frame.4bpp", ".lz");
+const u8 gMenuWordGroupFrame_Gfx[] = INCGFX_U8("graphics/interface/wordgroup_frame.png", ".4bpp.lz", "-num_tiles 65");
 #endif
 
 #if GERMAN
@@ -1356,11 +1356,11 @@ const u16 gTextWindowFrame20_Pal[] = INCGFX_U16("graphics/text_window/20.png", "
 const u32 gPokedexListUnderlay_Tilemap[] = INCGFX_U32("graphics/pokedex/list_underlay.bin", ".lz");
 
 #if GERMAN
-const u32 gIntroCopyright_Gfx[] = INCGFX_U32("graphics/intro/german/copyright.4bpp", ".lz");
+const u32 gIntroCopyright_Gfx[] = INCGFX_U32("graphics/intro/german/copyright.png", ".4bpp.lz", "-num_tiles 47");
 const u16 gIntroCopyright_Pal[] = INCGFX_U16("graphics/intro/german/copyright.png", ".gbapal");
 const u8 gIntroCopyright_Tilemap[] = INCBIN_U8("graphics/intro/german/copyright.bin");
 #else
-const u32 gIntroCopyright_Gfx[] = INCGFX_U32("graphics/intro/copyright.4bpp", ".lz");
+const u32 gIntroCopyright_Gfx[] = INCGFX_U32("graphics/intro/copyright.png", ".4bpp.lz", "-num_tiles 43");
 const u16 gIntroCopyright_Pal[] = INCGFX_U16("graphics/intro/copyright.png", ".gbapal");
 const u8 gIntroCopyright_Tilemap[] = INCBIN_U8("graphics/intro/copyright.bin");
 #endif

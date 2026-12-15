@@ -183,31 +183,6 @@ $(INTROGFXDIR)/scene_1/bg.4bpp: $(INTROGFXDIR)/scene_1/bg_base.4bpp $(INTROGFXDI
 $(INTROGFXDIR)/scene_3/battle_effects.4bpp: $(INTROGFXDIR)/scene_3/battle_star.4bpp $(INTROGFXDIR)/scene_3/battle_attack.4bpp $(INTROGFXDIR)/scene_3/battle_explosion.4bpp
 	@cat $^ >$@
 
-$(INTROGFXDIR)/copyright.4bpp: GFX_OPTS := -num_tiles 43
-$(INTROGFXDIR)/german/copyright.4bpp: GFX_OPTS := -num_tiles 47
-
-
-#### Title Screen ####
-
-TITLEGFXDIR := graphics/title_screen
-
-$(TITLEGFXDIR)/press_start.4bpp: GFX_OPTS := -num_tiles 41
-
-
-#### Interface ####
-
-MENUGFXDIR := graphics/interface
-
-$(MENUGFXDIR)/wordgroup_frame.4bpp: GFX_OPTS := -num_tiles 65
-$(MENUGFXDIR)/german/wordgroup_frame.4bpp: GFX_OPTS := -num_tiles 76
-
-$(MENUGFXDIR)/party_menu_misc.4bpp: GFX_OPTS := -num_tiles 116
-
-$(MENUGFXDIR)/mon_markings_menu.4bpp: GFX_OPTS := -num_tiles 41
-
-graphics/summary_screen/tiles.4bpp: GFX_OPTS := -num_tiles 217
-
-
 
 #### Battle Interface ####
 
@@ -255,7 +230,6 @@ $(ROULETTEGFXDIR)/wheel_icons.4bpp: $(ROULETTEGFXDIR)/wynaut.4bpp \
 #### Battle Animations ####
 
 BTLANMSPRGFXDIR := graphics/battle_anims/sprites
-MASKSGFXDIR := graphics/battle_anims/masks
 
 $(BTLANMSPRGFXDIR)/spark.4bpp: $(BTLANMSPRGFXDIR)/spark_0.4bpp $(BTLANMSPRGFXDIR)/spark_1.4bpp
 	@cat $(BTLANMSPRGFXDIR)/spark_0.4bpp $(BTLANMSPRGFXDIR)/spark_1.4bpp >$@
@@ -271,15 +245,6 @@ $(BTLANMSPRGFXDIR)/ice_crystals.4bpp: $(BTLANMSPRGFXDIR)/ice_crystals_0.4bpp $(B
 
 $(BTLANMSPRGFXDIR)/flower.4bpp: $(BTLANMSPRGFXDIR)/flower_0.4bpp $(BTLANMSPRGFXDIR)/flower_1.4bpp
 	@cat $(BTLANMSPRGFXDIR)/flower_0.4bpp $(BTLANMSPRGFXDIR)/flower_1.4bpp >$@
-
-$(MASKSGFXDIR)/unused_level_up.4bpp: GFX_OPTS := -num_tiles 14
-
-
-#### Contest ####
-
-CONTESTGFXDIR := graphics/contest
-
-$(CONTESTGFXDIR)/nextturn.4bpp: GFX_OPTS := -num_tiles 8
 
 
 #### Move Types ####
@@ -320,8 +285,6 @@ JPCONTESTGFXDIR := graphics/contest/japanese
 $(UNUSEDGFXDIR)/redyellowgreen_frame.bin: $(UNUSEDGFXDIR)/red_frame.bin $(UNUSEDGFXDIR)/yellow_frame.bin $(UNUSEDGFXDIR)/green_frame.bin $(UNUSEDGFXDIR)/blank_frame.bin
 	@cat $(UNUSEDGFXDIR)/red_frame.bin $(UNUSEDGFXDIR)/yellow_frame.bin $(UNUSEDGFXDIR)/green_frame.bin $(UNUSEDGFXDIR)/blank_frame.bin >$@
 
-$(UNUSEDGFXDIR)/color_frames.4bpp: GFX_OPTS := -num_tiles 353
-
 $(JPCONTESTGFXDIR)/composite_1.4bpp: $(JPCONTESTGFXDIR)/frame_1.4bpp $(JPCONTESTGFXDIR)/floor.4bpp $(JPCONTESTGFXDIR)/frame_2.4bpp $(JPCONTESTGFXDIR)/symbols.4bpp $(JPCONTESTGFXDIR)/meter.4bpp $(JPCONTESTGFXDIR)/letters.4bpp $(JPCONTESTGFXDIR)/numbers.4bpp
 	@cat $(JPCONTESTGFXDIR)/frame_1.4bpp $(JPCONTESTGFXDIR)/floor.4bpp $(JPCONTESTGFXDIR)/frame_2.4bpp $(JPCONTESTGFXDIR)/symbols.4bpp $(JPCONTESTGFXDIR)/meter.4bpp $(JPCONTESTGFXDIR)/letters.4bpp $(JPCONTESTGFXDIR)/numbers.4bpp >$@
 
@@ -339,5 +302,3 @@ $(UNUSEDGFXDIR)/obi1.4bpp: $(UNUSEDGFXDIR)/old_bulbasaur.4bpp $(UNUSEDGFXDIR)/ol
 
 $(UNUSEDGFXDIR)/obi2.4bpp: $(UNUSEDGFXDIR)/old_bulbasaur2.4bpp $(UNUSEDGFXDIR)/old_battle_interface_1.4bpp $(UNUSEDGFXDIR)/old_battle_interface_2.4bpp $(UNUSEDGFXDIR)/old_battle_interface_3.4bpp
 	@cat $(UNUSEDGFXDIR)/old_bulbasaur2.4bpp $(UNUSEDGFXDIR)/old_battle_interface_1.4bpp $(UNUSEDGFXDIR)/old_battle_interface_2.4bpp $(UNUSEDGFXDIR)/old_battle_interface_3.4bpp >$@
-
-graphics/bag/german/check_berry.4bpp: GFX_OPTS := -num_tiles 97
