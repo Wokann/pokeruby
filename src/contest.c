@@ -97,7 +97,7 @@ void SpriteCB_FinishUnusedContestantRankingSpriteAnim(struct Sprite *);
 void CreateJudgeAttentionEyeTask(void);
 void StopFlashJudgeAttentionEye(u8 contestant);
 void CreateUnusedBlendTask(void);
-void nullsub_19(int);
+void DummyAppealHeartUpdate(int);
 void Task_UnusedBrokenBlend(u8 taskId);
 void StartStopFlashJudgeAttentionEye(u8 contestant);
 u8 CreateContestantBoxBlinkSprites(u8 contestant);
@@ -3907,7 +3907,7 @@ u8 UpdateUnusedAppealHearts(s16 appealStart, s16 appealDelta, u8 tileOffset, u8 
     gTasks[taskId].tUnusedHeartTile = baseTileEntry + tileOffset;
     gTasks[taskId].tUnusedHeartContestant = contestant;
     if (appealDelta < 0)
-        nullsub_19(contestant);
+        DummyAppealHeartUpdate(contestant);
     return taskId;
 }
 
@@ -3918,7 +3918,7 @@ void Task_UpdateUnusedAppealHearts(u8 taskId)
 
     if (gTasks[taskId].tUnusedHeartDelta == 0)
     {
-        nullsub_19(contestant);
+        DummyAppealHeartUpdate(contestant);
         DestroyTask(taskId);
         eContestGfxState[contestant].updatingAppealHearts = FALSE;
     }
@@ -4062,7 +4062,7 @@ u8 UpdateAppealHearts(s16 startAppeal, s16 appealDelta, u8 contestant)
         gTasks[taskId].tHeartsSign = -1;
     gTasks[taskId].tContestant = contestant;
     if (appealDelta < 0)
-        nullsub_19(contestant);
+        DummyAppealHeartUpdate(contestant);
     return taskId;
 }
 
@@ -4081,7 +4081,7 @@ static void Task_UpdateAppealHearts(u8 taskId)
         gTasks[taskId].tDelayTimer = 0;
         if (gTasks[taskId].tHeartsDelta == 0)
         {
-            nullsub_19(contestant);
+            DummyAppealHeartUpdate(contestant);
             DestroyTask(taskId);
             eContestGfxState[contestant].updatingAppealHearts = FALSE;
             return;
@@ -4491,7 +4491,7 @@ static void UpdateBlendTaskContestantData(u8 contestant)
         PLTT_SIZEOF(1));
 }
 
-void nullsub_19(int unused)
+void DummyAppealHeartUpdate(int unused)
 {
 }
 
