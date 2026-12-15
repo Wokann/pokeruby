@@ -542,7 +542,7 @@ LilycoveCity_ContestLobby_EventScript_ContestReceptionist:: @ 8158EB0
 
 LilycoveCity_ContestLobby_EventScript_SetDebug:: @ 8158EE8
 	setflag FLAG_HIDE_LILYCOVE_MUSEUM_CURATOR
-	copyvar VAR_LILYCOVE_MUSEUM_2F_STATE, 0x1
+	copyvar VAR_LILYCOVE_MUSEUM_2F_STATE, 1, warn=FALSE
 	additem ITEM_CONTEST_PASS
 	setvar VAR_0x800B, STDSTRING_MASTER
 	setvar VAR_CONTEST_RANK, CONTEST_RANK_MASTER

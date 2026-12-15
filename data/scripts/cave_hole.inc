@@ -3,7 +3,7 @@ CaveHole_CheckFallDownHole:: @ 81C6BB5
 	.2byte 0
 
 CaveHole_FixCrackedGround:: @ 81C6BBF
-	copyvar VAR_ICE_STEP_COUNT, 1
+	copyvar VAR_ICE_STEP_COUNT, 1, warn=FALSE
 	end
 
 EventScript_FallDownHole:: @ 81C6BC5

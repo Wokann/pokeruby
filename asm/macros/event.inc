@@ -150,7 +150,10 @@
 	.endm
 
 	@ Changes the value of destination to value.
-	.macro setvar destination:req, value:req
+	.macro setvar destination:req, value:req, warn=TRUE
+	.if \warn && ((\value >= VARS_START && \value <= VARS_END) || (\value >= SPECIAL_VARS_START && \value <= SPECIAL_VARS_END))
+	.warning "setvar with a value that might be a VAR_ constant; did you mean copyvar instead?"
+	.endif
 	.byte SCR_OP_SETVAR
 	.2byte \destination
 	.2byte \value
@@ -171,7 +174,10 @@
 	.endm
 
 	@ Copies the value of source into destination.
-	.macro copyvar destination:req, source:req
+	.macro copyvar destination:req, source:req, warn=TRUE
+	.if \warn && !((\source >= VARS_START && \source <= VARS_END) || (\source >= SPECIAL_VARS_START && \source <= SPECIAL_VARS_END))
+	.warning "copyvar with a value that is not a VAR_ constant; did you mean setvar instead?"
+	.endif
 	.byte SCR_OP_COPYVAR
 	.2byte \destination
 	.2byte \source
@@ -926,13 +932,13 @@
 	.endm
 
 	@ Gives the player one of the specified (species) Pokemon at level level holding item. The trailing 0s are unused parameters
-	.macro givemon species:req, level:req, item:req
+	.macro givemon species:req, level:req, item=ITEM_NONE
 	.byte SCR_OP_GIVEMON
 	.2byte \species
 	.byte \level
 	.2byte \item
-	.4byte 0x0
-	.4byte 0x0
+	.4byte 0
+	.4byte 0
 	.byte 0
 	.endm
 
@@ -1098,21 +1104,21 @@
 	.endm
 
 	@ If check is 0x00, this command adds value to the player's money.
-	.macro addmoney value:req, disable:req
+	.macro addmoney value:req, disable=0
 	.byte SCR_OP_ADDMONEY
 	.4byte \value
 	.byte \disable
 	.endm
 
 	@ If check is 0x00, this command subtracts value from the player's money.
-	.macro removemoney value:req, disable:req
+	.macro removemoney value:req, disable=0
 	.byte SCR_OP_REMOVEMONEY
 	.4byte \value
 	.byte \disable
 	.endm
 
 	@ If check is 0x00, this command will check if the player has money >= value; VAR_RESULT is set to TRUE if the player has enough money, or FALSE if they do not.
-	.macro checkmoney value:req, disable:req
+	.macro checkmoney value:req, disable=0
 	.byte SCR_OP_CHECKMONEY
 	.4byte \value
 	.byte \disable
@@ -1344,7 +1350,7 @@
 	.endm
 
 	@ Prepares to start a wild battle against a species at Level level holding item. Running this command will not affect normal wild battles. You start the prepared battle with dowildbattle.
-	.macro setwildbattle species:req, level:req, item:req
+	.macro setwildbattle species:req, level:req, item=ITEM_NONE
 	.byte SCR_OP_SETWILDBATTLE
 	.2byte \species
 	.byte \level
@@ -1642,7 +1648,7 @@
 	callstd STD_FIND_ITEM
 	.endm
 
-	.macro givedecoration decoration
+	.macro givedecoration decoration:req
 	setorcopyvar VAR_0x8000, \decoration
 	callstd STD_OBTAIN_DECORATION
 	.endm
