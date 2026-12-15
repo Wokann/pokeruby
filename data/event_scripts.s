@@ -20,7 +20,7 @@
 #include "constants/event_object_movement.h"
 #include "constants/maps.h"
 #include "constants/moves.h"
-#include "constants/opponents.h"
+#include "constants/trainers.h"
 #include "constants/songs.h"
 #include "constants/sound.h"
 #include "constants/species.h"
