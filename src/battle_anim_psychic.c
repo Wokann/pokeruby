@@ -10,18 +10,18 @@
 
 
 static void AnimDefensiveWall(struct Sprite *sprite);
-static void AnimWallSparkle(struct Sprite *sprite);
-static void AnimBentSpoon(struct Sprite *sprite);
-static void AnimQuestionMark(struct Sprite *sprite);
-static void AnimRedX(struct Sprite *sprite);
-static void AnimSkillSwapOrb(struct Sprite *sprite);
-static void AnimPsychoBoost(struct Sprite *sprite);
 static void AnimDefensiveWall_Step2(struct Sprite *sprite);
 static void AnimDefensiveWall_Step3(struct Sprite *sprite);
 static void AnimDefensiveWall_Step4(struct Sprite *sprite);
 static void AnimDefensiveWall_Step5(struct Sprite *sprite);
+static void AnimWallSparkle(struct Sprite *sprite);
+static void AnimBentSpoon(struct Sprite *sprite);
+static void AnimQuestionMark(struct Sprite *sprite);
 static void AnimQuestionMark_Step1(struct Sprite *sprite);
 static void AnimQuestionMark_Step2(struct Sprite *sprite);
+static void AnimRedX(struct Sprite *sprite);
+static void AnimSkillSwapOrb(struct Sprite *sprite);
+static void AnimPsychoBoost(struct Sprite *sprite);
 static void AnimTask_MeditateStretchAttacker_Step(u8 taskId);
 static void AnimTask_Teleport_Step(u8 taskId);
 static void AnimTask_ImprisonOrbs_Step(u8 taskId);
