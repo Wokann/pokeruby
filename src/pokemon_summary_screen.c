@@ -628,7 +628,7 @@ void ShowPokemonSummaryScreen(struct Pokemon *mons, u8 monIndex, u8 maxMonIndex,
     sMonSummaryScreen.bgDisplayOrder = 0;
     sMonSummaryScreen.lockMovesFlag = FALSE;
 
-    if (mode >= PSS_MODE_PC_NORMAL)
+    if (mode >= SUMMARY_MODE_BOX)
         sMonSummaryScreen.isBoxMon = TRUE;
     else
         sMonSummaryScreen.isBoxMon = FALSE;
@@ -636,7 +636,7 @@ void ShowPokemonSummaryScreen(struct Pokemon *mons, u8 monIndex, u8 maxMonIndex,
     switch (mode)
     {
     case SUMMARY_MODE_NORMAL:
-    case PSS_MODE_PC_NORMAL:
+    case SUMMARY_MODE_BOX:
         sMonSummaryScreen.minPageIndex = PSS_PAGE_INFO;
         sMonSummaryScreen.maxPageIndex = PSS_PAGE_CONTEST_MOVES;
         sMonSummaryScreen.unk77 = 0;
@@ -662,8 +662,8 @@ void ShowPokemonSummaryScreen(struct Pokemon *mons, u8 monIndex, u8 maxMonIndex,
         sMonSummaryScreen.headerActionTextId = PSS_HEADER_TEXT_EMPTY;
         sMonSummaryScreen.firstMoveIndex = 0;
         break;
-    case PSS_MODE_MOVES_ONLY:
-    case PSS_MODE_PC_MOVES_ONLY:
+    case SUMMARY_MODE_MOVES_ONLY:
+    case SUMMARY_MODE_BOX_MOVES_ONLY:
         sMonSummaryScreen.minPageIndex = PSS_PAGE_BATTLE_MOVES;
         sMonSummaryScreen.maxPageIndex = PSS_PAGE_CONTEST_MOVES;
         sMonSummaryScreen.unk77 = 1;
@@ -686,18 +686,18 @@ void CreateSummaryScreenInputTask(void)
     switch (sMonSummaryScreen.mode)
     {
     case SUMMARY_MODE_NORMAL:
-    case PSS_MODE_PC_NORMAL:
+    case SUMMARY_MODE_BOX:
         sMonSummaryScreen.inputHandlingTaskId = CreateTask(Task_HandleInput, 0);
         break;
     case SUMMARY_MODE_LOCK_MOVES:
         sMonSummaryScreen.inputHandlingTaskId = CreateTask(Task_HandleInput, 0);
         break;
     case SUMMARY_MODE_SELECT_MOVE:
-    case PSS_MODE_MOVE_DELETER:
+    case SUMMARY_MODE_MOVE_DELETER:
         sMonSummaryScreen.inputHandlingTaskId = CreateTask(Task_SetHandleReplaceMoveInput, 0);
         break;
-    case PSS_MODE_MOVES_ONLY:
-    case PSS_MODE_PC_MOVES_ONLY:
+    case SUMMARY_MODE_MOVES_ONLY:
+    case SUMMARY_MODE_BOX_MOVES_ONLY:
         sMonSummaryScreen.inputHandlingTaskId = CreateTask(Task_HandleInput_MoveSelect, 0);
         break;
     }
@@ -1543,7 +1543,7 @@ static void PssScrollRight(u8 taskId)
         break;
     case 3:
         sMonSummaryScreen.headerTextId = sMonSummaryScreen.currPageIndex + PSS_HEADER_TEXT_POKEMON_INFO;
-        if (sMonSummaryScreen.mode == SUMMARY_MODE_SELECT_MOVE || sMonSummaryScreen.mode == PSS_MODE_MOVE_DELETER)
+        if (sMonSummaryScreen.mode == SUMMARY_MODE_SELECT_MOVE || sMonSummaryScreen.mode == SUMMARY_MODE_MOVE_DELETER)
         {
             sMonSummaryScreen.headerActionTextId = PSS_HEADER_TEXT_EMPTY;
             PrintNewMoveDetailsOrCancelText(&sMonSummaryScreen.currentMon);
@@ -1930,7 +1930,7 @@ static bool8 CanReplaceMove(u8 taskId)
 
     CopyMonToSummaryStruct(&mon);
     move = GetMonMove(&mon, sMonSummaryScreen.firstMoveIndex);
-    if (IsMoveHm(move) == TRUE && sMonSummaryScreen.mode != PSS_MODE_MOVE_DELETER)
+    if (IsMoveHm(move) == TRUE && sMonSummaryScreen.mode != SUMMARY_MODE_MOVE_DELETER)
         return FALSE;
     return TRUE;
 }

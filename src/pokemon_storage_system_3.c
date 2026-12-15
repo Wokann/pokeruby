@@ -2115,7 +2115,7 @@ void InitSummaryScreenData(void)
         gPokemonStorageSystemPtr->summaryMon.box = gPokemonStorage.boxes[gPokemonStorage.currentBox];
         gPokemonStorageSystemPtr->summaryStartPos = sCursorPosition;
         gPokemonStorageSystemPtr->summaryMaxPos = IN_BOX_COUNT - 1;
-        gPokemonStorageSystemPtr->summaryScreenMode = PSS_MODE_PC_NORMAL;
+        gPokemonStorageSystemPtr->summaryScreenMode = SUMMARY_MODE_BOX;
     }
 }
 

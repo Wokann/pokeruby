@@ -15,12 +15,12 @@ extern const u8 *const gNatureNamePointers[];
 enum PokemonSummaryScreenMode
 {
     SUMMARY_MODE_NORMAL,
-    PSS_MODE_MOVES_ONLY,
+    SUMMARY_MODE_MOVES_ONLY,
     SUMMARY_MODE_SELECT_MOVE,
-    PSS_MODE_MOVE_DELETER, // TODO: this mode might be used by pokemon_storage_system
+    SUMMARY_MODE_MOVE_DELETER,
     SUMMARY_MODE_LOCK_MOVES,
-    PSS_MODE_PC_NORMAL,
-    PSS_MODE_PC_MOVES_ONLY,
+    SUMMARY_MODE_BOX,
+    SUMMARY_MODE_BOX_MOVES_ONLY,
 };
 
 enum PokemonSummaryScreenPage
