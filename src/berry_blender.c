@@ -2219,7 +2219,7 @@ static void ShowBlenderContinueMenu(void)
     gBerryBlender->yesNoAnswer = 0;
     Menu_DrawStdWindowFrame(23, 8, 28, 13);
     CreateOutlineCursor(0, TAG_NONE, 12, RGB(31, 12, 11), 32);
-    Menu_PrintText(gOtherText_YesNoTerminating, 24, 9);
+    Menu_PrintText(gText_BerryBlenderYesNo, 24, 9);
     SetBlenderContinueMenuCursor(gBerryBlender->yesNoAnswer);
 }
 

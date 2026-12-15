@@ -1169,7 +1169,7 @@ extern const u8 gOtherText_BattleTowerResults[];
 extern const u8 gOtherText_Lv100[];
 
 // daycare
-extern const u8 gOtherText_CancelAndLv[];
+extern const u8 gText_DaycareCancel[];
 
 // pokemon_2
 extern const u8 gText_BoxMonEggNickname[];
@@ -1234,7 +1234,7 @@ extern const u8 gText_DexNational[];
 extern const u8 gText_PokedexDiploma[];
 
 // berry_blender
-extern const u8 gOtherText_YesNoTerminating[];
+extern const u8 gText_BerryBlenderYesNo[];
 extern const u8 gOtherText_LinkNotFound[];
 extern const u8 sText_BerryBlenderStart[];
 extern const u8 sText_WasMade[];

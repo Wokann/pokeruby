@@ -1002,7 +1002,7 @@ static void GetDaycareLevelMenuText(struct DayCare *daycare, u8 *dest)
     StringAppend(dest, gText_NewLine2);
     StringAppend(dest, monNames[1]);
     StringAppend(dest, gText_NewLine2);
-    StringAppend(dest, gOtherText_CancelAndLv);
+    StringAppend(dest, gText_DaycareCancel);
 }
 
 static void GetDaycareLevelMenuLevelText(struct DayCare *daycare, u8 *dest)
