@@ -65,10 +65,10 @@ static const struct SpriteTemplate sSpriteTemplate_HeldItem = {
 };
 
 // Texts that can be displayed in the bottom of the party menu.
-static const u8 *const PartyMenuPromptTexts[] = {
+static const u8 *const sActionStringTable[] = {
     [PARTY_MSG_CHOOSE_MON] = gText_ChoosePokemon,
     [PARTY_MSG_MOVE_TO_WHERE] = gText_MoveToWhere,
-    [2] = gText_TeachWhichPokemon2,
+    [PARTY_MSG_TEACH_WHICH_MON_2] = gText_TeachWhichPokemon2,
     [PARTY_MSG_USE_ON_WHICH_MON] = gText_UseOnWhichPokemon,
     [PARTY_MSG_GIVE_TO_WHICH_MON] = gText_GiveToWhichPokemon,
     [PARTY_MSG_DO_WHAT_WITH_MON] = gText_DoWhatWithPokemon,
@@ -78,12 +78,12 @@ static const u8 *const PartyMenuPromptTexts[] = {
     [PARTY_MSG_CANT_USE_HERE] = gText_CantUseHere,
     [PARTY_MSG_RESTORE_WHICH_MOVE] = gText_RestoreWhichMove,
     [PARTY_MSG_BOOST_PP_WHICH_MOVE] = gText_BoostPP,
-    [12] = gOtherText_CancelWithTerminator,
+    [PARTY_MSG_CANCEL_WITH_TERMINATOR] = gOtherText_CancelWithTerminator,
     [PARTY_MSG_DO_WHAT_WITH_ITEM] = gText_DoWhatWithItem,
     [PARTY_MSG_NO_MON_FOR_BATTLE] = gText_NoPokemonForBattle,
     [PARTY_MSG_CHOOSE_MON_2] = gText_ChoosePokemon2,
     [PARTY_MSG_NOT_ENOUGH_HP] = gText_NotEnoughHp,
-    [17] = OtherText_ThreePokeNeeded,
+    [PARTY_MSG_THREE_MONS_ARE_NEEDED] = gText_ThreePokemonAreNeeded,
     [PARTY_MSG_MONS_CANT_BE_SAME] = gText_PokemonCantBeSame,
     [PARTY_MSG_NO_SAME_HOLD_ITEMS] = gText_NoIdenticalHoldItems,
     [PARTY_MSG_TEACH_WHICH_MON] = gText_TeachWhichPokemon,
@@ -203,7 +203,7 @@ static const TaskFunc sPartyMenuPPItemMoveMenuCallbacks[] = {
     ((size)    << 14) | (x),                                                  \
     ((palette) << 12) | ((priority) << 10) | (tileOffset)
 
-static const u16 PartyMonOAMSettings_LeftColumn[] = {
+static const u16 sPartyMonOAMSettings_LeftColumn[] = {
     PartyMonOAMSettings(24,  0, 15, ST_OAM_H_RECTANGLE, SPRITE_SIZE(32x8), 1,  0),
     PartyMonOAMSettings(56,  0, 15, ST_OAM_H_RECTANGLE, SPRITE_SIZE(32x8), 1,  4),
     PartyMonOAMSettings(24,  8, 15, ST_OAM_H_RECTANGLE, SPRITE_SIZE(32x8), 1,  8),
@@ -214,7 +214,7 @@ static const u16 PartyMonOAMSettings_LeftColumn[] = {
     0xFFFF,
 };
 
-static const u16 PartyMonOAMSettings_RightColumn[] = {
+static const u16 sPartyMonOAMSettings_RightColumn[] = {
     PartyMonOAMSettings( 24,  0, 15, ST_OAM_H_RECTANGLE, SPRITE_SIZE(32x8), 1,  0),
     PartyMonOAMSettings( 56,  0, 15, ST_OAM_H_RECTANGLE, SPRITE_SIZE(32x8), 1,  4),
     PartyMonOAMSettings( 24,  8, 15, ST_OAM_H_RECTANGLE, SPRITE_SIZE(32x8), 1,  8),
@@ -229,47 +229,47 @@ static const u16 PartyMonOAMSettings_RightColumn[] = {
 static struct PartyMonTextSettingsStruct const sPartyMonTextSettings[PARTY_LAYOUT_COUNT][PARTY_SIZE] =
 {
     [PARTY_LAYOUT_SINGLE] = {
-        { 1,  4, PartyMonOAMSettings_LeftColumn},
-        {12,  1, PartyMonOAMSettings_RightColumn},
-        {12,  4, PartyMonOAMSettings_RightColumn},
-        {12,  7, PartyMonOAMSettings_RightColumn},
-        {12, 10, PartyMonOAMSettings_RightColumn},
-        {12, 13, PartyMonOAMSettings_RightColumn},
+        { 1,  4, sPartyMonOAMSettings_LeftColumn},
+        {12,  1, sPartyMonOAMSettings_RightColumn},
+        {12,  4, sPartyMonOAMSettings_RightColumn},
+        {12,  7, sPartyMonOAMSettings_RightColumn},
+        {12, 10, sPartyMonOAMSettings_RightColumn},
+        {12, 13, sPartyMonOAMSettings_RightColumn},
     },
     [PARTY_LAYOUT_DOUBLE] = {
-        { 1,  2, PartyMonOAMSettings_LeftColumn},
-        { 1,  9, PartyMonOAMSettings_LeftColumn},
-        {12,  1, PartyMonOAMSettings_RightColumn},
-        {12,  5, PartyMonOAMSettings_RightColumn},
-        {12,  9, PartyMonOAMSettings_RightColumn},
-        {12, 13, PartyMonOAMSettings_RightColumn},
+        { 1,  2, sPartyMonOAMSettings_LeftColumn},
+        { 1,  9, sPartyMonOAMSettings_LeftColumn},
+        {12,  1, sPartyMonOAMSettings_RightColumn},
+        {12,  5, sPartyMonOAMSettings_RightColumn},
+        {12,  9, sPartyMonOAMSettings_RightColumn},
+        {12, 13, sPartyMonOAMSettings_RightColumn},
     },
     [PARTY_LAYOUT_MULTI] = {
-        { 1,  2, PartyMonOAMSettings_LeftColumn},
-        { 1,  9, PartyMonOAMSettings_LeftColumn},
-        {12,  2, PartyMonOAMSettings_RightColumn},
-        {12,  5, PartyMonOAMSettings_RightColumn},
-        {12,  9, PartyMonOAMSettings_RightColumn},
-        {12, 12, PartyMonOAMSettings_RightColumn},
+        { 1,  2, sPartyMonOAMSettings_LeftColumn},
+        { 1,  9, sPartyMonOAMSettings_LeftColumn},
+        {12,  2, sPartyMonOAMSettings_RightColumn},
+        {12,  5, sPartyMonOAMSettings_RightColumn},
+        {12,  9, sPartyMonOAMSettings_RightColumn},
+        {12, 12, sPartyMonOAMSettings_RightColumn},
     },
     [PARTY_LAYOUT_MULTI_SHOWCASE] = {
-        { 1,  2, PartyMonOAMSettings_LeftColumn},
-        {12,  2, PartyMonOAMSettings_RightColumn},
-        {12,  5, PartyMonOAMSettings_RightColumn},
-        { 1,  9, PartyMonOAMSettings_LeftColumn},
-        {12,  9, PartyMonOAMSettings_RightColumn},
-        {12, 12, PartyMonOAMSettings_RightColumn},
+        { 1,  2, sPartyMonOAMSettings_LeftColumn},
+        {12,  2, sPartyMonOAMSettings_RightColumn},
+        {12,  5, sPartyMonOAMSettings_RightColumn},
+        { 1,  9, sPartyMonOAMSettings_LeftColumn},
+        {12,  9, sPartyMonOAMSettings_RightColumn},
+        {12, 12, sPartyMonOAMSettings_RightColumn},
     },
 };
 
-static const struct PartyMenuHandlersStruct PartyMenuHandlers[] =
+static const struct PartyMenuHandlersStruct sPartyMenuHandlers[] =
 {
-    {HandleDefaultPartyMenu,         SetupDefaultPartyMenu,            0}, // PARTY_MENU_TYPE_FIELD
-    {HandleBattlePartyMenu,          SetUpBattlePartyMenu,             0}, // PARTY_MENU_TYPE_IN_BATTLE
-    {HandleSelectPartyMenu,          SetupContestPartyMenu,            0}, // PARTY_MENU_TYPE_CONTEST
-    {HandleSelectPartyMenu,          SetupDefaultPartyMenu,            0}, // PARTY_MENU_TYPE_CHOOSE_MON
-    {HandleBattleTowerPartyMenu,     SetupBattleTowerPartyMenu,        0}, // PARTY_MENU_TYPE_BATTLE_TOWER
-    {Task_InitMultiPartnerPartySlideIn, SetupLinkMultiBattlePartyMenu, 0xFF}, // PARTY_MENU_TYPE_MULTI_SHOWCASE
-    {HandleDaycarePartyMenu,         SetupDefaultPartyMenu,         0x0F}, // PARTY_MENU_TYPE_DAYCARE
-    {HandleMoveRelearnerPartyMenu,       SetupMoveRelearnerPartyMenu,          0}, // PARTY_MENU_TYPE_MOVE_RELEARNER
+    [PARTY_MENU_TYPE_FIELD]            = {HandleDefaultPartyMenu,             SetupDefaultPartyMenu,          PARTY_MSG_CHOOSE_MON},
+    [PARTY_MENU_TYPE_IN_BATTLE]        = {HandleBattlePartyMenu,              SetUpBattlePartyMenu,           PARTY_MSG_CHOOSE_MON},
+    [PARTY_MENU_TYPE_CONTEST]          = {HandleSelectPartyMenu,              SetupContestPartyMenu,          PARTY_MSG_CHOOSE_MON},
+    [PARTY_MENU_TYPE_CHOOSE_MON]       = {HandleSelectPartyMenu,              SetupDefaultPartyMenu,          PARTY_MSG_CHOOSE_MON},
+    [PARTY_MENU_TYPE_BATTLE_TOWER]     = {HandleBattleTowerPartyMenu,         SetupBattleTowerPartyMenu,      PARTY_MSG_CHOOSE_MON},
+    [PARTY_MENU_TYPE_MULTI_SHOWCASE]   = {Task_InitMultiPartnerPartySlideIn,  SetupLinkMultiBattlePartyMenu,  PARTY_MSG_NONE},
+    [PARTY_MENU_TYPE_DAYCARE]          = {HandleDaycarePartyMenu,             SetupDefaultPartyMenu,          PARTY_MSG_CHOOSE_MON_2},
+    [PARTY_MENU_TYPE_MOVE_RELEARNER]   = {HandleMoveRelearnerPartyMenu,       SetupMoveRelearnerPartyMenu,    PARTY_MSG_CHOOSE_MON},
 };

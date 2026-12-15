@@ -190,9 +190,9 @@ static u8 CheckBattleEntriesAndGetMessage(void)
     u8 i;
 
     if (ePartyMenu2.battleTowerSelectionMode == 0)
-        return 0xFF;
+        return PARTY_MSG_NONE;
     if (gSelectedOrderFromParty[2] == 0)
-        return 0x11;
+        return PARTY_MSG_THREE_MONS_ARE_NEEDED;
     for (i = 0; i < ARRAY_COUNT(gSelectedOrderFromParty) - 1; i++)
     {
         u8 j;
@@ -208,7 +208,7 @@ static u8 CheckBattleEntriesAndGetMessage(void)
                 return PARTY_MSG_NO_SAME_HOLD_ITEMS;
         }
     }
-    return 0xFF;
+    return PARTY_MSG_NONE;
 }
 
 //------------------------------------------------------------------------------
@@ -371,7 +371,7 @@ static void Task_ValidateChosenHalfParty(u8 taskId)
 {
     u8 msgId = CheckBattleEntriesAndGetMessage();
 
-    if (msgId != 0xFF)
+    if (msgId != PARTY_MSG_NONE)
     {
         PrintPartyMenuPromptText(msgId, 0);
         gTasks[taskId].func = Task_ContinueChoosingHalfParty;
