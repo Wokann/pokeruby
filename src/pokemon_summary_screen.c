@@ -2592,12 +2592,12 @@ static void PokemonSummaryScreen_PrintTrainerMemo(struct Pokemon *mon, u8 left, 
 #if ENGLISH
     ptr = SummaryScreen_CopyColoredString(ptr, gNatureNamePointers[nature], PSS_TEXT_COLOR_RED);
     if (nature != NATURE_BOLD && nature != NATURE_GENTLE)
-        ptr = StringCopy(ptr, gOtherText_Terminator4);
-    ptr = StringCopy(ptr, gOtherText_Nature);
+        ptr = StringCopy(ptr, gText_TrainerMemo_NatureSeparator);
+    ptr = StringCopy(ptr, gText_TrainerMemo_Nature);
 #elif GERMAN
-    ptr = StringCopy(gStringVar4, gOtherText_Nature);
+    ptr = StringCopy(gStringVar4, gText_TrainerMemo_Nature);
     ptr = SummaryScreen_CopyColoredString(ptr, gNatureNamePointers[nature], PSS_TEXT_COLOR_RED);
-    ptr = StringCopy(ptr, gOtherText_Terminator4);
+    ptr = StringCopy(ptr, gText_TrainerMemo_NatureSeparator);
 #endif
 
     if (DoesMonOTMatchOwner(mon) == TRUE)
@@ -2612,14 +2612,14 @@ static void PokemonSummaryScreen_PrintTrainerMemo(struct Pokemon *mon, u8 left, 
 
             CopyLocationName(gStringVar1, locationMet);
             ptr = SummaryScreen_CopyColoredString(ptr, gStringVar1, PSS_TEXT_COLOR_RED);
-            StringCopy(ptr, gOtherText_Egg2);
+            StringCopy(ptr, gText_TrainerMemo_Hatched);
         }
         else if (locationMet >= 88)
         {
             *ptr = CHAR_NEWLINE;
             ptr++;
 
-            StringCopy(ptr, gOtherText_ObtainedInTrade);
+            StringCopy(ptr, gText_TrainerMemo_ObtainedInTrade);
         }
         else
         {
@@ -2631,7 +2631,7 @@ static void PokemonSummaryScreen_PrintTrainerMemo(struct Pokemon *mon, u8 left, 
 
             CopyLocationName(gStringVar1, locationMet);
             ptr = SummaryScreen_CopyColoredString(ptr, gStringVar1, PSS_TEXT_COLOR_RED);
-            StringCopy(ptr, gOtherText_Met);
+            StringCopy(ptr, gText_TrainerMemo_MetMatchingOT);
         }
     }
     else
@@ -2643,7 +2643,7 @@ static void PokemonSummaryScreen_PrintTrainerMemo(struct Pokemon *mon, u8 left, 
             *ptr = CHAR_NEWLINE;
             ptr++;
 
-            StringCopy(ptr, gOtherText_ObtainedInTrade);
+            StringCopy(ptr, gText_TrainerMemo_ObtainedInTrade);
         }
         else
         {
@@ -2656,14 +2656,14 @@ static void PokemonSummaryScreen_PrintTrainerMemo(struct Pokemon *mon, u8 left, 
                 *ptr = CHAR_NEWLINE;
                 ptr++;
 
-                StringCopy(ptr, gOtherText_FatefulEncounter);
+                StringCopy(ptr, gText_TrainerMemo_FatefulEncounter);
             }
             else if (locationMet >= MAPSEC_NONE)
             {
                 *ptr = CHAR_NEWLINE;
                 ptr++;
 
-                StringCopy(ptr, gOtherText_ObtainedInTrade);
+                StringCopy(ptr, gText_TrainerMemo_ObtainedInTrade);
             }
             else
             {
@@ -2675,7 +2675,7 @@ static void PokemonSummaryScreen_PrintTrainerMemo(struct Pokemon *mon, u8 left, 
 
                 CopyLocationName(gStringVar1, locationMet);
                 ptr = SummaryScreen_CopyColoredString(ptr, gStringVar1, PSS_TEXT_COLOR_RED);
-                StringCopy(ptr, gOtherText_Met2);
+                StringCopy(ptr, gText_TrainerMemo_MetDifferentOT);
             }
         }
     }
@@ -3729,7 +3729,7 @@ u8 *PokemonSummaryScreen_CopyPokemonLevel(u8 *dest, u8 level)
 
     ConvertIntToDecimalStringSimple(buffer, level);
     dest = SummaryScreen_CopyColoredString(dest, buffer, PSS_TEXT_COLOR_RED);
-    dest = StringCopy(dest, gOtherText_Comma);
+    dest = StringCopy(dest, gText_TrainerMemo_LevelComma);
 
     return dest;
 }

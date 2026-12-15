@@ -1148,7 +1148,7 @@ extern const u8 TradeText_NonTradablePoke[];
 extern const u8 sText_WaitingForYourFriend[];
 extern const u8 sText_YourFriendWantsToTrade[];
 extern const u8 sText_IsThisTradeOkay[];
-extern const u8 gOtherText_Terminator2[];
+extern const u8 gText_TradeMovesEmpty[];
 extern const u8 sText_FourQuestionMarks[];
 
 // trainer_card
@@ -1219,14 +1219,14 @@ extern const u8 LandmarkName_FossilManiacsHouse[];
 extern const u8 LandmarkName_HuntersHouse[];
 
 // pokemon_summary_screen
-extern const u8 gOtherText_Terminator4[];
-extern const u8 gOtherText_Nature[];
-extern const u8 gOtherText_Comma[];
-extern const u8 gOtherText_Met[];
-extern const u8 gOtherText_Egg2[];
-extern const u8 gOtherText_ObtainedInTrade[];
-extern const u8 gOtherText_FatefulEncounter[];
-extern const u8 gOtherText_Met2[];
+extern const u8 gText_TrainerMemo_NatureSeparator[];
+extern const u8 gText_TrainerMemo_Nature[];
+extern const u8 gText_TrainerMemo_LevelComma[];
+extern const u8 gText_TrainerMemo_MetMatchingOT[];
+extern const u8 gText_TrainerMemo_Hatched[];
+extern const u8 gText_TrainerMemo_ObtainedInTrade[];
+extern const u8 gText_TrainerMemo_FatefulEncounter[];
+extern const u8 gText_TrainerMemo_MetDifferentOT[];
 
 // diploma
 extern const u8 gText_DexHoenn[];
