@@ -6,6 +6,8 @@
 #define MENU_L_PRESSED 1
 #define MENU_R_PRESSED 2
 
+#define MENU_PAL_NO_CHANGE 0xFF
+
 struct YesNoFuncTable
 {
     TaskFunc yesFunc;
@@ -26,7 +28,6 @@ enum
 
 void ClearBGTilemapBuffers(void);
 void DoYesNoFuncWithChoice(u8 taskId, const struct YesNoFuncTable *funcTable);
-void sub_80F914C(u8, const struct YesNoFuncTable *);
 bool8 AdjustQuantityAccordingToDPadInput(u8 taskId, u16 max);
 u8 GetLRKeysPressed(void);
 u8 GetLRKeysPressedAndHeld(void);
@@ -36,22 +37,21 @@ bool8 MenuHelpers_IsLinkActive(void);
 void ResetVramOamAndBgCntRegs(void);
 void SetVBlankHBlankCallbacksToNull(void);
 void ResetScrollIndicatorState(void);
-void InitDecorationMarkerSpriteIds(u8 *, u8);
+void InitDecorationMarkerSpriteIds(u8 *data, u8 n);
 void CreateDecorationMarkerSprite(u8 marker, u8 *spriteId, s16 x, s16 y);
-void DestroyDecorationMarkerSprite(u8 *);
-void DestroyDecorationMarkerSprites(u8 *, u8);
-void CreateScrollIndicatorArrow(u8, u16, u16);
-void SetScrollIndicatorArrowInvisibility(u8, bool8);
-void DestroyScrollIndicatorArrow(u8);
+void DestroyDecorationMarkerSprite(u8 *spriteId);
+void DestroyDecorationMarkerSprites(u8 *data, u8 n);
+void CreateScrollIndicatorArrow(u8 id, u16 x, u16 y);
+void SetScrollIndicatorArrowInvisibility(u8 id, bool8 invisible);
+void DestroyScrollIndicatorArrow(u8 id);
 void LoadScrollIndicatorPalette(void);
 void FreeScrollIndicatorPalette(void);
-void StopScrollIndicatorArrow(u8);
-void StartScrollIndicatorArrow(u8);
-void sub_80F98DC(u8);
-void PauseScrollIndicatorArrow(u8);
-void SetScrollIndicatorArrowPriority(u8, u8);
+void StopScrollIndicatorArrow(u8 id);
+void StartScrollIndicatorArrow(u8 id);
+void PauseScrollIndicatorArrow(u8 id);
+void SetScrollIndicatorArrowPriority(u8 id, u8 priority);
 #if DEBUG
-void PrintTriangleCursorWithPalette(u8, u8, u8);
+void PrintTriangleCursorWithPalette(u8 left, u8 top, u8 paletteNum);
 #endif // DEBUG
 
 #endif // GUARD_MENU_HELPERS_H
