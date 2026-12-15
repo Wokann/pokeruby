@@ -1470,34 +1470,6 @@ static void DrawMachineBias(void)
     }
 }
 
-/*
-static void sub_8102484(void)
-{
-    u8 r3;
-
-    if (sSlotMachine->reelTimeSpinsLeft == 0 && !(sSlotMachine->machineBias & 0xc0))
-    {
-        if (sub_8102540())
-        {
-            r3 = sub_8102578();
-            if (r3 != 3)
-            {
-                sSlotMachine->machineBias |= gUnknown_083ECE42[r3];
-                if (r3 != 1)
-                {
-                    return;
-                }
-            }
-        }
-        r3 = sub_81025BC();
-        if (r3 != 5)
-        {
-            sSlotMachine->machineBias |= gUnknown_083ECE48[r3];
-        }
-    }
-}
-*/
-
 static void ResetBiasFailure(void)
 {
     sSlotMachine->didNotFailBias = FALSE;
@@ -3823,8 +3795,6 @@ static void CreateReelTimePikachuAuraSprites(void)
     gSprites[spriteId].hFlip = TRUE;
     sSlotMachine->reelTimePikachuAuraSpriteIds[1] = spriteId;
 }
-
-static const u8 gUnknown_083ECC58[2]; // don't remove this until decompiled through gUnknown_083ECCF8
 
 static void SpriteCB_ReelTimePikachuAura(struct Sprite *sprite)
 {
