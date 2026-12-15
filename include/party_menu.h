@@ -133,7 +133,7 @@ void PartyMenuDoDrawHPBar(u8 monIndex, u8 b, u16 currentHP, u16 maxHP);
 void PartyMenuDrawHPBar(u8 monIndex, u8 b, struct Pokemon *pokemon);
 void PartyMenuTryDrawHPBar(u8 monIndex, struct Pokemon *pokemon);
 void PartyMenuDrawHPBars(void);
-void SwapPartyPokemon(struct Pokemon *a, struct Pokemon *b);
+void SwapPartyPokemon(struct Pokemon *mon1, struct Pokemon *mon2);
 void SetPartyPopupMenuOffsets(u8 menuIndex, u8 *left, u8 *top, const struct PartyPopupMenu *menu);
 void ShowPartyPopupMenu(u8 menuIndex, const struct PartyPopupMenu *menu, const struct MenuAction2 *menuActions, u8 cursorPos);
 void ClosePartyPopupMenu(u8 index, const struct PartyPopupMenu *menu);

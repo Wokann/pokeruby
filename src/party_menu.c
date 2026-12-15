@@ -2492,11 +2492,11 @@ void PartyMenuDrawHPBars(void)
         PartyMenuTryDrawHPBar(i, &gPlayerParty[i]);
 }
 
-void SwapPartyPokemon(struct Pokemon *a, struct Pokemon *b)
+void SwapPartyPokemon(struct Pokemon *mon1, struct Pokemon *mon2)
 {
-    struct Pokemon temp = *a;
-    *a = *b;
-    *b = temp;
+    struct Pokemon temp = *mon1;
+    *mon1 = *mon2;
+    *mon2 = temp;
 }
 
 void SetPartyPopupMenuOffsets(u8 menuIndex, u8 *left, u8 *top, const struct PartyPopupMenu *menu)
