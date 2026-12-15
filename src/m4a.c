@@ -22,8 +22,8 @@ u8 gMPlayMemAccArea[0x10];
 
 u32 MidiKeyToFreq(struct WaveData *wav, u8 key, u8 fineAdjust)
 {
-    u32 val1;
-    u32 val2;
+    u32 keyFreq;
+    u32 nextKeyFreq;
     u32 fineAdjustShifted = fineAdjust << 24;
 
     if (key > 178)
@@ -32,13 +32,13 @@ u32 MidiKeyToFreq(struct WaveData *wav, u8 key, u8 fineAdjust)
         fineAdjustShifted = 255 << 24;
     }
 
-    val1 = gScaleTable[key];
-    val1 = gFreqTable[val1 & 0xF] >> (val1 >> 4);
+    keyFreq = gScaleTable[key];
+    keyFreq = gFreqTable[keyFreq & 0xF] >> (keyFreq >> 4);
 
-    val2 = gScaleTable[key + 1];
-    val2 = gFreqTable[val2 & 0xF] >> (val2 >> 4);
+    nextKeyFreq = gScaleTable[key + 1];
+    nextKeyFreq = gFreqTable[nextKeyFreq & 0xF] >> (nextKeyFreq >> 4);
 
-    return umul3232H32(wav->freq, val1 + umul3232H32(val2 - val1, fineAdjustShifted));
+    return umul3232H32(wav->freq, keyFreq + umul3232H32(nextKeyFreq - keyFreq, fineAdjustShifted));
 }
 
 static void UNUSED UnusedDummyFunc(void)
@@ -84,7 +84,7 @@ void m4aSoundInit(void)
     {
         struct MusicPlayerInfo *mplayInfo = gMPlayTable[i].info;
         MPlayOpen(mplayInfo, gMPlayTable[i].track, gMPlayTable[i].numTracks);
-        mplayInfo->unk_B = gMPlayTable[i].unk_A;
+        mplayInfo->checkPriority = gMPlayTable[i].checkPriority;
         mplayInfo->memAccArea = gMPlayMemAccArea;
     }
 
@@ -591,15 +591,15 @@ void MPlayOpen(struct MusicPlayerInfo *mplayInfo, struct MusicPlayerTrack *track
 void MPlayStart(struct MusicPlayerInfo *mplayInfo, struct SongHeader *songHeader)
 {
     s32 i;
-    u8 unk_B;
+    u8 checkPriority;
     struct MusicPlayerTrack *track;
 
     if (mplayInfo->ident != ID_NUMBER)
         return;
 
-    unk_B = mplayInfo->unk_B;
+    checkPriority = mplayInfo->checkPriority;
 
-    if (!unk_B
+    if (!checkPriority
         || ((!mplayInfo->songHeader || !(mplayInfo->tracks[0].flags & MPT_FLG_START))
             && ((mplayInfo->status & MUSICPLAYER_STATUS_TRACK) == 0
                 || (mplayInfo->status & MUSICPLAYER_STATUS_PAUSE)))
@@ -806,8 +806,8 @@ u32 MidiKeyToCgbFreq(u8 chanNum, u8 key, u8 fineAdjust)
     }
     else
     {
-        s32 val1;
-        s32 val2;
+        s32 keyFreq;
+        s32 nextKeyFreq;
 
         if (key <= 35)
         {
@@ -824,13 +824,13 @@ u32 MidiKeyToCgbFreq(u8 chanNum, u8 key, u8 fineAdjust)
             }
         }
 
-        val1 = gCgbScaleTable[key];
-        val1 = gCgbFreqTable[val1 & 0xF] >> (val1 >> 4);
+        keyFreq = gCgbScaleTable[key];
+        keyFreq = gCgbFreqTable[keyFreq & 0xF] >> (keyFreq >> 4);
 
-        val2 = gCgbScaleTable[key + 1];
-        val2 = gCgbFreqTable[val2 & 0xF] >> (val2 >> 4);
+        nextKeyFreq = gCgbScaleTable[key + 1];
+        nextKeyFreq = gCgbFreqTable[nextKeyFreq & 0xF] >> (nextKeyFreq >> 4);
 
-        return val1 + ((fineAdjust * (val2 - val1)) >> 8) + 2048;
+        return keyFreq + ((fineAdjust * (nextKeyFreq - keyFreq)) >> 8) + 2048;
     }
 }
 
@@ -1616,20 +1616,20 @@ void ply_xwait(struct MusicPlayerInfo *mplayInfo, struct MusicPlayerTrack *track
     }
 }
 
-void ply_xcmd_0D(struct MusicPlayerInfo *mplayInfo, struct MusicPlayerTrack *track)
+void ply_xoffset(struct MusicPlayerInfo *mplayInfo, struct MusicPlayerTrack *track)
 {
-    u32 unk;
+    u32 sampleOffset;
 
 #ifdef UBFIX
-    unk = 0;
+    sampleOffset = 0;
 #endif
 
-    READ_XCMD_BYTE(unk, 0) // UB: uninitialized variable
-    READ_XCMD_BYTE(unk, 1)
-    READ_XCMD_BYTE(unk, 2)
-    READ_XCMD_BYTE(unk, 3)
+    READ_XCMD_BYTE(sampleOffset, 0) // UB: uninitialized variable
+    READ_XCMD_BYTE(sampleOffset, 1)
+    READ_XCMD_BYTE(sampleOffset, 2)
+    READ_XCMD_BYTE(sampleOffset, 3)
 
-    track->unk_3C = unk;
+    track->sampleOffset = sampleOffset;
     track->cmdPtr += 4;
 }
 
@@ -1707,9 +1707,9 @@ void SetPokemonCryRelease(u8 val)
     gPokemonCrySong.releaseValue = val;
 }
 
-void SetPokemonCryProgress(u32 val)
+void SetPokemonCryProgress(u32 sampleOffset)
 {
-    gPokemonCrySong.unkCmd0DParam = val;
+    gPokemonCrySong.sampleOffset = sampleOffset;
 }
 
 bool32 IsPokemonCryPlaying(struct MusicPlayerInfo *mplayInfo)
