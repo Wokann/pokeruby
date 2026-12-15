@@ -253,8 +253,8 @@ bool8 PokemonUseItemEffects(struct Pokemon *mon, u16 item, u8 partyIndex, u8 mov
      
                     switch (temp1)
                     {
-                    case 0: // EV_HP
-                    case 1: // EV_ATK
+                    case 0: // ITEM4_EV_HP
+                    case 1: // ITEM4_EV_ATK
                         evCount = GetMonEVCount(mon);
                         if (evCount >= MAX_TOTAL_EVS)
                             return TRUE;
@@ -274,7 +274,7 @@ bool8 PokemonUseItemEffects(struct Pokemon *mon, u16 item, u8 partyIndex, u8 mov
                             retVal = FALSE;
                         }
                         break;
-                    case 2: // HEAL_HP
+                    case 2: // ITEM4_HEAL_HP
                         // revive?
                         if (effectFlags & (ITEM4_REVIVE >> 2))
                         {
@@ -355,7 +355,7 @@ bool8 PokemonUseItemEffects(struct Pokemon *mon, u16 item, u8 partyIndex, u8 mov
                         }
                         effectFlags &= ~(ITEM4_REVIVE >> 2);
                         break;
-                    case 3: // HEAL_PP
+                    case 3: // ITEM4_HEAL_PP
                         if (!(effectFlags & (ITEM4_HEAL_PP_ONE >> 3)))
                         {
                             for (temp2 = 0; temp2 < MAX_MON_MOVES; temp2++)
@@ -403,7 +403,7 @@ bool8 PokemonUseItemEffects(struct Pokemon *mon, u16 item, u8 partyIndex, u8 mov
                             }
                         }
                         break;
-                    case 7: // EVO_STONE
+                    case 7: // ITEM4_EVO_STONE
                         {
                             u16 targetSpecies = GetEvolutionTargetSpecies(mon, EVO_MODE_ITEM_USE, item);
 
@@ -431,10 +431,10 @@ bool8 PokemonUseItemEffects(struct Pokemon *mon, u16 item, u8 partyIndex, u8 mov
 
                     switch (temp1)
                     {
-                    case 0: // EV_DEF
-                    case 1: // EV_SPEED
-                    case 2: // EV_SPDEF
-                    case 3: // EV_SPATK
+                    case 0: // ITEM5_EV_DEF
+                    case 1: // ITEM5_EV_SPEED
+                    case 2: // ITEM5_EV_SPDEF
+                    case 3: // ITEM5_EV_SPATK
                         evCount = GetMonEVCount(mon);
                         if (evCount >= MAX_TOTAL_EVS)
                             return TRUE;
@@ -454,7 +454,7 @@ bool8 PokemonUseItemEffects(struct Pokemon *mon, u16 item, u8 partyIndex, u8 mov
                             itemEffectParam++;
                         }
                         break;
-                    case 4: // PP_MAX
+                    case 4: // ITEM5_PP_MAX
                         dataUnsigned = (GetMonData(mon, MON_DATA_PP_BONUSES, NULL) & gPPUpGetMask[moveIndex]) >> (moveIndex * 2);
                         if (dataUnsigned < 3)
                         {
@@ -471,20 +471,20 @@ bool8 PokemonUseItemEffects(struct Pokemon *mon, u16 item, u8 partyIndex, u8 mov
                             retVal = FALSE;
                         }
                         break;
-                    case 5: // FRIENDSHIP_LOW
+                    case 5: // ITEM5_FRIENDSHIP_LOW
                         if (GetMonData(mon, MON_DATA_FRIENDSHIP, NULL) < 100 && retVal == FALSE &&
                             friendshipChange == 0)
                             UPDATE_FRIENDSHIP_FROM_ITEM();
                         itemEffectParam++;
                         break;
-                    case 6: // FRIENDSHIP_MID
+                    case 6: // ITEM5_FRIENDSHIP_MID
                         if (GetMonData(mon, MON_DATA_FRIENDSHIP, NULL) >= 100 && GetMonData(mon, MON_DATA_FRIENDSHIP, NULL) < 200
                          && retVal == FALSE &&
                             friendshipChange == 0)
                             UPDATE_FRIENDSHIP_FROM_ITEM();
                         itemEffectParam++;
                         break;
-                    case 7: // FRIENDSHIP_HIGH
+                    case 7: // ITEM5_FRIENDSHIP_HIGH
                         if (GetMonData(mon, MON_DATA_FRIENDSHIP, NULL) >= 200 && retVal == FALSE &&
                             friendshipChange == 0)
                             UPDATE_FRIENDSHIP_FROM_ITEM();
