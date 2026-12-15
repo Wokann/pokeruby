@@ -237,13 +237,13 @@ $(PSSGFXDIR)/wallpapers/plain/tiles.4bpp: $(PSSGFXDIR)/wallpapers/plain/frame.4b
 INTROGFXDIR := graphics/intro
 
 $(INTROGFXDIR)/scene_1/drops_logo.4bpp: $(INTROGFXDIR)/scene_1/drops.4bpp $(INTROGFXDIR)/scene_1/logo.4bpp
-	@cat $(INTROGFXDIR)/scene_1/drops.4bpp $(INTROGFXDIR)/scene_1/logo.4bpp >$@
+	@cat $^ >$@
 
 $(INTROGFXDIR)/scene_1/bg.4bpp: $(INTROGFXDIR)/scene_1/bg_base.4bpp $(INTROGFXDIR)/scene_1/bg_leaves.4bpp
-	@cat $(INTROGFXDIR)/scene_1/bg_base.4bpp $(INTROGFXDIR)/scene_1/bg_leaves.4bpp >$@
+	@cat $^ >$@
 
 $(INTROGFXDIR)/scene_3/battle_effects.4bpp: $(INTROGFXDIR)/scene_3/battle_star.4bpp $(INTROGFXDIR)/scene_3/battle_attack.4bpp $(INTROGFXDIR)/scene_3/battle_explosion.4bpp
-	@cat $(INTROGFXDIR)/scene_3/battle_star.4bpp $(INTROGFXDIR)/scene_3/battle_attack.4bpp $(INTROGFXDIR)/scene_3/battle_explosion.4bpp >$@
+	@cat $^ >$@
 
 $(INTROGFXDIR)/copyright.4bpp: GFX_OPTS := -num_tiles 43
 $(INTROGFXDIR)/german/copyright.4bpp: GFX_OPTS := -num_tiles 47

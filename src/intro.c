@@ -90,48 +90,48 @@ struct GcmbStruct gMultibootProgramStruct;
 // Graphics Data
 //--------------------------------------------------
 
-static const u16 sIntroDrops_Pal[] = INCBIN_U16("graphics/intro/scene_1/drops.gbapal");
-static const u16 sIntroLogo_Pal[] = INCBIN_U16("graphics/intro/scene_1/logo.gbapal");
+static const u16 sIntroDrops_Pal[] = INCGFX_U16("graphics/intro/scene_1/drops.pal", ".gbapal");
+static const u16 sIntroLogo_Pal[] = INCGFX_U16("graphics/intro/scene_1/logo.pal", ".gbapal");
 #if ENGLISH
-static const u32 gIntroDropsLogo_Gfx[] = INCBIN_U32("graphics/intro/scene_1/drops_logo.4bpp.lz");
+static const u32 gIntroDropsLogo_Gfx[] = INCGFX_U32("graphics/intro/scene_1/drops_logo.4bpp", ".lz");
 #elif GERMAN
 extern const u32 gIntroDropsLogo_Gfx[];
 #endif
 static const u16 sIntro1Bg_Pal[][16] =
 {
-    INCBIN_U16("graphics/intro/scene_1/bg_pal1.gbapal"),
-    INCBIN_U16("graphics/intro/scene_1/bg_pal2.gbapal"),
-    INCBIN_U16("graphics/intro/scene_1/bg_pal3.gbapal"),
-    INCBIN_U16("graphics/intro/scene_1/bg_pal4.gbapal"),
-    INCBIN_U16("graphics/intro/scene_1/bg_pal5.gbapal"),
-    INCBIN_U16("graphics/intro/scene_1/bg_pal6.gbapal"),
-    INCBIN_U16("graphics/intro/scene_1/bg_pal7.gbapal"),
-    INCBIN_U16("graphics/intro/scene_1/bg_pal8.gbapal"),
-    INCBIN_U16("graphics/intro/scene_1/bg_pal9.gbapal"),
-    INCBIN_U16("graphics/intro/scene_1/bg_pal10.gbapal"),
-    INCBIN_U16("graphics/intro/scene_1/bg_pal11.gbapal"),
-    INCBIN_U16("graphics/intro/scene_1/bg_pal12.gbapal"),
-    INCBIN_U16("graphics/intro/scene_1/bg_pal13.gbapal"),
-    INCBIN_U16("graphics/intro/scene_1/bg_pal14.gbapal"),
-    INCBIN_U16("graphics/intro/scene_1/bg_pal15.gbapal"),
-    INCBIN_U16("graphics/intro/scene_1/bg_pal16.gbapal"),
+    INCGFX_U16("graphics/intro/scene_1/bg_pal1.pal", ".gbapal"),
+    INCGFX_U16("graphics/intro/scene_1/bg_pal2.pal", ".gbapal"),
+    INCGFX_U16("graphics/intro/scene_1/bg_pal3.pal", ".gbapal"),
+    INCGFX_U16("graphics/intro/scene_1/bg_pal4.pal", ".gbapal"),
+    INCGFX_U16("graphics/intro/scene_1/bg_pal5.pal", ".gbapal"),
+    INCGFX_U16("graphics/intro/scene_1/bg_pal6.pal", ".gbapal"),
+    INCGFX_U16("graphics/intro/scene_1/bg_pal7.pal", ".gbapal"),
+    INCGFX_U16("graphics/intro/scene_1/bg_pal8.pal", ".gbapal"),
+    INCGFX_U16("graphics/intro/scene_1/bg_pal9.pal", ".gbapal"),
+    INCGFX_U16("graphics/intro/scene_1/bg_pal10.pal", ".gbapal"),
+    INCGFX_U16("graphics/intro/scene_1/bg_pal11.pal", ".gbapal"),
+    INCGFX_U16("graphics/intro/scene_1/bg_pal12.pal", ".gbapal"),
+    INCGFX_U16("graphics/intro/scene_1/bg_pal13.pal", ".gbapal"),
+    INCGFX_U16("graphics/intro/scene_1/bg_pal14.pal", ".gbapal"),
+    INCGFX_U16("graphics/intro/scene_1/bg_pal15.pal", ".gbapal"),
+    INCGFX_U16("graphics/intro/scene_1/bg_pal16.pal", ".gbapal"),
 };
-static const u32 sIntro1Bg0_Tilemap[] = INCBIN_U32("graphics/intro/scene_1/bg0_map.bin.lz");
-static const u32 sIntro1Bg1_Tilemap[] = INCBIN_U32("graphics/intro/scene_1/bg1_map.bin.lz");
-static const u32 sIntro1Bg2_Tilemap[] = INCBIN_U32("graphics/intro/scene_1/bg2_map.bin.lz");
-static const u32 sIntro1Bg3_Tilemap[] = INCBIN_U32("graphics/intro/scene_1/bg3_map.bin.lz");
-static const u32 sIntro1Bg_Gfx[] = INCBIN_U32("graphics/intro/scene_1/bg.4bpp.lz");
-static const u16 sIntroPokeball_Pal[] = INCBIN_U16("graphics/intro/scene_3/pokeball.gbapal");
-static const u32 sIntroPokeball_Tilemap[] = INCBIN_U32("graphics/intro/scene_3/pokeball_map.bin.lz");
-static const u32 sIntroPokeball_Gfx[] = INCBIN_U32("graphics/intro/scene_3/pokeball.8bpp.lz");
-static const u16 sIntroStreaks_Pal[] = INCBIN_U16("graphics/intro/scene_3/streaks.gbapal");
-static const u32 sIntroStreaks_Gfx[] = INCBIN_U32("graphics/intro/scene_3/streaks.4bpp.lz");
-static const u32 sIntroStreaks_Tilemap[] = INCBIN_U32("graphics/intro/scene_3/streaks_map.bin.lz");
-static const u16 sIntroBattleBurst_Pal[] = INCBIN_U16("graphics/intro/scene_3/battle_burst.gbapal");
-static const u16 sIntroBattleAttack_Pal[] = INCBIN_U16("graphics/intro/scene_3/battle_attack.gbapal");
-static const u32 sIntroBattleEffects_Gfx[] = INCBIN_U32("graphics/intro/scene_3/battle_effects.4bpp.lz");
-static const u16 sIntroLatiSilhouette_Pal[] = INCBIN_U16("graphics/intro/scene_1/lati.gbapal");
-static const u32 sIntroLati_Gfx[] = INCBIN_U32("graphics/intro/scene_1/lati.4bpp.lz");
+static const u32 sIntro1Bg0_Tilemap[] = INCGFX_U32("graphics/intro/scene_1/bg0_map.bin", ".lz");
+static const u32 sIntro1Bg1_Tilemap[] = INCGFX_U32("graphics/intro/scene_1/bg1_map.bin", ".lz");
+static const u32 sIntro1Bg2_Tilemap[] = INCGFX_U32("graphics/intro/scene_1/bg2_map.bin", ".lz");
+static const u32 sIntro1Bg3_Tilemap[] = INCGFX_U32("graphics/intro/scene_1/bg3_map.bin", ".lz");
+static const u32 sIntro1Bg_Gfx[] = INCGFX_U32("graphics/intro/scene_1/bg.4bpp", ".lz");
+static const u16 sIntroPokeball_Pal[] = INCGFX_U16("graphics/intro/scene_3/pokeball.png", ".gbapal");
+static const u32 sIntroPokeball_Tilemap[] = INCGFX_U32("graphics/intro/scene_3/pokeball_map.bin", ".lz");
+static const u32 sIntroPokeball_Gfx[] = INCGFX_U32("graphics/intro/scene_3/pokeball.png", ".8bpp.lz");
+static const u16 sIntroStreaks_Pal[] = INCGFX_U16("graphics/intro/scene_3/streaks.png", ".gbapal");
+static const u32 sIntroStreaks_Gfx[] = INCGFX_U32("graphics/intro/scene_3/streaks.png", ".4bpp.lz");
+static const u32 sIntroStreaks_Tilemap[] = INCGFX_U32("graphics/intro/scene_3/streaks_map.bin", ".lz");
+static const u16 sIntroBattleBurst_Pal[] = INCGFX_U16("graphics/intro/scene_3/battle_burst.pal", ".gbapal");
+static const u16 sIntroBattleAttack_Pal[] = INCGFX_U16("graphics/intro/scene_3/battle_attack.pal", ".gbapal");
+static const u32 sIntroBattleEffects_Gfx[] = INCGFX_U32("graphics/intro/scene_3/battle_effects.4bpp", ".lz");
+static const u16 sIntroLatiSilhouette_Pal[] = INCGFX_U16("graphics/intro/scene_1/lati.png", ".gbapal");
+static const u32 sIntroLati_Gfx[] = INCGFX_U32("graphics/intro/scene_1/lati.png", ".4bpp.lz");
 static const struct OamData sOamData_WaterDrop =
 {
     .y = DISPLAY_HEIGHT,
