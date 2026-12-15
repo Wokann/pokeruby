@@ -577,7 +577,7 @@ static s32 DummiedOutFunction(s16 unused1, s16 unused2, s32 unused3)
     return 9;
 }
 
-static void Debug_DrawNumber(s16 number, u16 *dest, bool8 unk)
+static void Debug_DrawNumber(s16 number, u16 *dest, bool8 isRightNumber)
 {
     s8 i, j;
     u8 buff[4];
@@ -606,7 +606,7 @@ static void Debug_DrawNumber(s16 number, u16 *dest, bool8 unk)
         }
     }
 
-    if (!unk)
+    if (!isRightNumber)
     {
         for (i = 0, j = 0; i < 4; i++)
         {
@@ -2269,15 +2269,15 @@ static u8 CalcBarFilledPixels(s32 maxValue, s32 oldValue, s32 receivedValue, s32
 s16 UpdatePartyMenuHpBar(struct PartyMenuHpBarInfo *barInfo, int *currValue, u16 *dest, int unused)
 {
     u16 ret;
-    s16 value;
+    s16 currentHp;
 
     ret = CalcNewBarValue(barInfo->maxValue, barInfo->oldValue, barInfo->receivedValue, currValue, B_HEALTHBAR_PIXELS / TILE_WIDTH, 1);
     WritePartyMenuHpBarTiles(barInfo, currValue, dest);
     if (barInfo->maxValue < B_HEALTHBAR_PIXELS)
-        value = Q_24_8_TO_INT(*currValue);
+        currentHp = Q_24_8_TO_INT(*currValue);
     else
-        value = *currValue;
-    DummiedOutFunction(barInfo->maxValue, value, unused);
+        currentHp = *currValue;
+    DummiedOutFunction(barInfo->maxValue, currentHp, unused);
     return ret;
 }
 
