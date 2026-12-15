@@ -70,7 +70,7 @@ static void AnimProtect(struct Sprite *sprite);
 static void AnimProtect_Step(struct Sprite *sprite);
 static void AnimMilkBottle(struct Sprite *sprite);
 static void AnimMilkBottle_Step1(struct Sprite *sprite);
-static void AnimMilkBottle_Step2(struct Sprite *sprite, int unk1, int unk2);
+static void AnimMilkBottle_Step2(struct Sprite *sprite, int unused1, int unused2);
 static void AnimGrantingStars(struct Sprite *sprite);
 static void AnimSparklingStars(struct Sprite *sprite);
 static void AnimBubbleBurst(struct Sprite *sprite);
@@ -2791,15 +2791,15 @@ static void AnimTranslateLinearSingleSineWave(struct Sprite *sprite)
 static void AnimTranslateLinearSingleSineWave_Step(struct Sprite *sprite)
 {
     bool8 destroy = FALSE;
-    s16 a = sprite->data[0];
-    s16 b = sprite->data[7];
-    s16 r0;
+    s16 savedDuration = sprite->data[0];
+    s16 prevAngle = sprite->data[7];
+    s16 angle;
 
     sprite->data[0] = 1;
     TranslateAnimHorizontalArc(sprite);
-    r0 = sprite->data[7];
-    sprite->data[0] = a;
-    if (b > 0xC8 && r0 <= 0x37 && sprite->oam.affineParam == 0)
+    angle = sprite->data[7];
+    sprite->data[0] = savedDuration;
+    if (prevAngle > 0xC8 && angle <= 0x37 && sprite->oam.affineParam == 0)
         sprite->oam.affineParam++;
 
     if (sprite->oam.affineParam != 0 && sprite->data[0] != 0)
@@ -3111,14 +3111,14 @@ static void AnimIngrainOrb(struct Sprite *sprite)
         DestroyAnimSprite(sprite);
 }
 
-static void InitItemBagData(struct Sprite *sprite, s16 c)
+static void InitItemBagData(struct Sprite *sprite, s16 duration)
 {
-    s32 a = (sprite->x * 256) | sprite->y;
-    s32 b = (sprite->data[6] * 256) | sprite->data[7];
-    c *= 256;
-    sprite->data[5] = a;
-    sprite->data[6] = b;
-    sprite->data[7] = c;
+    s32 packedStart = (sprite->x * 256) | sprite->y;
+    s32 packedEnd = (sprite->data[6] * 256) | sprite->data[7];
+    duration *= 256;
+    sprite->data[5] = packedStart;
+    sprite->data[6] = packedEnd;
+    sprite->data[7] = duration;
 }
 
 bool8 moveAlongLinearPath(struct Sprite *sprite)
@@ -3129,10 +3129,10 @@ bool8 moveAlongLinearPath(struct Sprite *sprite)
     s32 yEndPos = (u8)sprite->data[6];
     s16 totalTime = sprite->data[7] >> 8;
     s16 currentTime = sprite->data[7] & 0xFF;
-    s16 yEndPos_2;
-    s16 r0;
-    s32 var1;
-    s32 vaxEndPos;
+    s16 yDelta;
+    s16 xDelta;
+    s32 xOffset;
+    s32 yOffset;
 
     if (xEndPos == 0)
     {
@@ -3143,12 +3143,12 @@ bool8 moveAlongLinearPath(struct Sprite *sprite)
         xEndPos = DISPLAY_WIDTH + 32;
     }
 
-    yEndPos_2 = yEndPos - yStartPos;
-    r0 = xEndPos - xStartPos;
-    var1 = r0 * currentTime / totalTime;
-    vaxEndPos = yEndPos_2 * currentTime / totalTime;
-    sprite->x = var1 + xStartPos;
-    sprite->y = vaxEndPos + yStartPos;
+    yDelta = yEndPos - yStartPos;
+    xDelta = xEndPos - xStartPos;
+    xOffset = xDelta * currentTime / totalTime;
+    yOffset = yDelta * currentTime / totalTime;
+    sprite->x = xOffset + xStartPos;
+    sprite->y = yOffset + yStartPos;
     if (++currentTime == totalTime)
         return TRUE;
 
@@ -4262,7 +4262,7 @@ static void AnimMilkBottle_Step1(struct Sprite *sprite)
     }
 }
 
-static void AnimMilkBottle_Step2(struct Sprite *sprite, int unk1, int unk2)
+static void AnimMilkBottle_Step2(struct Sprite *sprite, int unused1, int unused2)
 {
     if (sprite->data[3] <= 11)
         sprite->data[4] += 2;
@@ -5159,27 +5159,27 @@ static void AnimMoonlightSparkle_Step(struct Sprite *sprite)
 
 void AnimTask_MoonlightEndFade(u8 taskId)
 {
-    int a = GetBattlePalettesMask(TRUE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE) & PALETTES_BG;
-    int b;
-    int c;
-    int d;
+    int bgPalettes = GetBattlePalettesMask(TRUE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE) & PALETTES_BG;
+    int objPalettes;
+    int battlePalettes;
+    int sparklePaletteIndex;
 
     gTasks[taskId].data[0] = 0;
     gTasks[taskId].data[1] = 0;
     gTasks[taskId].data[2] = 0;
-    gTasks[taskId].data[3] = a;
+    gTasks[taskId].data[3] = bgPalettes;
     gTasks[taskId].data[4] = 0;
     gTasks[taskId].data[5] = 0;
     gTasks[taskId].data[6] = 0;
     gTasks[taskId].data[7] = 13;
     gTasks[taskId].data[8] = 14;
     gTasks[taskId].data[9] = 15;
-    b = GetBattleMonSpritePalettesMask(TRUE, TRUE, TRUE, TRUE);
-    c = a | b;
-    StorePointerInVars(&gTasks[taskId].data[14], &gTasks[taskId].data[15], (void*)c);
-    b = b | (0x10000 << IndexOfSpritePaletteTag(ANIM_TAG_MOON));
-    d = IndexOfSpritePaletteTag(ANIM_TAG_GREEN_SPARKLE);
-    BeginNormalPaletteFade((0x10000 << d) | b, 0, 0, 16, RGB(27, 29, 31));
+    objPalettes = GetBattleMonSpritePalettesMask(TRUE, TRUE, TRUE, TRUE);
+    battlePalettes = bgPalettes | objPalettes;
+    StorePointerInVars(&gTasks[taskId].data[14], &gTasks[taskId].data[15], (void*)battlePalettes);
+    objPalettes = objPalettes | (0x10000 << IndexOfSpritePaletteTag(ANIM_TAG_MOON));
+    sparklePaletteIndex = IndexOfSpritePaletteTag(ANIM_TAG_GREEN_SPARKLE);
+    BeginNormalPaletteFade((0x10000 << sparklePaletteIndex) | objPalettes, 0, 0, 16, RGB(27, 29, 31));
     gTasks[taskId].func = AnimTask_MoonlightEndFade_Step;
     AnimTask_MoonlightEndFade_Step(taskId);
 }
@@ -5194,7 +5194,7 @@ static void AnimTask_MoonlightEndFade_Step(u8 taskId)
         {
             u16 color;
             u16 bitmask;
-            u16 r3;
+            u16 paletteOffset;
             u16 i;
             u16 j;
             task->data[1] = 0;
@@ -5218,19 +5218,19 @@ static void AnimTask_MoonlightEndFade_Step(u8 taskId)
             }
 
             bitmask = 1;
-            r3 = 0;
+            paletteOffset = 0;
             for (i = 0; i <= 15; i++)
             {
                 if (task->data[3] & bitmask)
                 {
                     for (j = 1; j <= 15; j++)
                     {
-                        gPlttBufferFaded[r3 + j] = color;
+                        gPlttBufferFaded[paletteOffset + j] = color;
                     }
                 }
 
                 bitmask <<= 1;
-                r3 += 16;
+                paletteOffset += 16;
             }
         }
         break;
@@ -5332,19 +5332,19 @@ void AnimTask_DoubleTeam(u8 taskId)
 {
     u16 i;
     int obj;
-    u16 r3;
-    u16 r4;
+    u16 clonePaletteOffset;
+    u16 attackerPaletteOffset;
     struct Task *task = &gTasks[taskId];
     task->data[0] = GetAnimBattlerSpriteId(ANIM_ATTACKER);
     task->data[1] = AllocSpritePalette(ANIM_TAG_BENT_SPOON);
-    r3 = OBJ_PLTT_ID(task->data[1]);
-    r4 = OBJ_PLTT_ID2(gSprites[task->data[0]].oam.paletteNum);
+    clonePaletteOffset = OBJ_PLTT_ID(task->data[1]);
+    attackerPaletteOffset = OBJ_PLTT_ID2(gSprites[task->data[0]].oam.paletteNum);
     for (i = 1; i < 16; i++)
     {
-        gPlttBufferUnfaded[r3 + i] = gPlttBufferUnfaded[r4 + i];
+        gPlttBufferUnfaded[clonePaletteOffset + i] = gPlttBufferUnfaded[attackerPaletteOffset + i];
     }
 
-    BlendPalette(r3, 16, 11, RGB_BLACK);
+    BlendPalette(clonePaletteOffset, 16, 11, RGB_BLACK);
     task->data[3] = 0;
     i = 0;
     while (i < 2 && (obj = CloneBattlerSpriteWithBlend(ANIM_ATTACKER)) >= 0)
