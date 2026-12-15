@@ -305,7 +305,7 @@ static void InitMatsudaDebugContestEditorTextGraphics(void)
 const u8 gMatsudaDebugContestCursor_Gfx[] = INCBIN_U8("graphics/contest/matsuda_debug_cursor.4bpp");
 const u16 gMatsudaDebugContestCursor_Pal[] = INCBIN_U16("graphics/contest/matsuda_debug_cursor.gbapal");
 
-const u8 gMatsudaDebugContestantNameCoords[][2] =
+const u8 gMatsudaDebugContestantNameCoords[CONTESTANT_COUNT][2] =
     {
         {2,  0},
         {17, 0},
@@ -313,28 +313,38 @@ const u8 gMatsudaDebugContestantNameCoords[][2] =
         {17, 2},
     };
 
+// Display order in the contest editor, including Sheen.
+enum
+{
+    DEBUG_CONDITION_COOL,
+    DEBUG_CONDITION_CUTE,
+    DEBUG_CONDITION_BEAUTY,
+    DEBUG_CONDITION_SMART,
+    DEBUG_CONDITION_TOUGH,
+    DEBUG_CONDITION_SHEEN,
+};
+
 const u8 gMatsudaDebugMenuContestTopLeft[][2] =
-    {
-        {0,   6},
-        {15,  6},
-        {0,   8},
-        {15,  8},
-        {0,  10},
-        {15, 10},
-    };
+{
+    [DEBUG_CONDITION_COOL]   = {0, 6},
+    [DEBUG_CONDITION_CUTE]   = {15, 6},
+    [DEBUG_CONDITION_BEAUTY] = {0, 8},
+    [DEBUG_CONDITION_SMART]  = {15, 8},
+    [DEBUG_CONDITION_TOUGH]  = {0, 10},
+    [DEBUG_CONDITION_SHEEN]  = {15, 10},
+};
 
-const u8 gMatsudaDebugContestConditionValueCoords[] =
-    {
-        // TODO: 2d array?
-        7,   6,
-        22,  6,
-        7,   8,
-        22,  8,
-        7,  10,
-        22, 10,
-    };
+const u8 gMatsudaDebugContestConditionValueCoords[][2] =
+{
+    [DEBUG_CONDITION_COOL]   = {7, 6},
+    [DEBUG_CONDITION_CUTE]   = {22, 6},
+    [DEBUG_CONDITION_BEAUTY] = {7, 8},
+    [DEBUG_CONDITION_SMART]  = {22, 8},
+    [DEBUG_CONDITION_TOUGH]  = {7, 10},
+    [DEBUG_CONDITION_SHEEN]  = {22, 10},
+};
 
-const u8 gMatsudaDebugContestMoveCoords[][2] =
+const u8 gMatsudaDebugContestMoveCoords[MAX_MON_MOVES][2] =
     {
         {2,  14},
         {17, 14},
@@ -407,14 +417,14 @@ static const u8 sText_MatsudaDebugTough[] = DTR("たくましさ", "TOUGH");
 static const u8 sText_MatsudaDebugSheen[] = DTR("けづや", "SHEEN");
 
 static const u8 *const sMatsudaDebugContestConditionLabels[] =
-    {
-        sText_MatsudaDebugCool,
-        sText_MatsudaDebugCute,
-        sText_MatsudaDebugBeauty,
-        sText_MatsudaDebugSmart,
-        sText_MatsudaDebugTough,
-        sText_MatsudaDebugSheen,
-    };
+{
+    [DEBUG_CONDITION_COOL]   = sText_MatsudaDebugCool,
+    [DEBUG_CONDITION_CUTE]   = sText_MatsudaDebugCute,
+    [DEBUG_CONDITION_BEAUTY] = sText_MatsudaDebugBeauty,
+    [DEBUG_CONDITION_SMART]  = sText_MatsudaDebugSmart,
+    [DEBUG_CONDITION_TOUGH]  = sText_MatsudaDebugTough,
+    [DEBUG_CONDITION_SHEEN]  = sText_MatsudaDebugSheen,
+};
 
 static const u8 sText_MatsudaDebugCoolContest[] = DTR("かっこよさコンテスト", "COOL CONTEST");
 static const u8 sText_MatsudaDebugBeautyContest[] = DTR("うつくしさコンテスト", "BEAUTY CONTEST");
@@ -423,13 +433,13 @@ static const u8 sText_MatsudaDebugSmartContest[] = DTR("かしこさコンテス
 static const u8 sText_MatsudaDebugToughContest[] = DTR("たくましさコンテスト", "TOUGH CONTEST");
 
 static const u8 *const sMatsudaDebugContestCategoryTitles[] =
-    {
-        sText_MatsudaDebugCoolContest,
-        sText_MatsudaDebugBeautyContest,
-        sText_MatsudaDebugCuteContest,
-        sText_MatsudaDebugSmartContest,
-        sText_MatsudaDebugToughContest,
-    };
+{
+    [CONTEST_CATEGORY_COOL]   = sText_MatsudaDebugCoolContest,
+    [CONTEST_CATEGORY_BEAUTY] = sText_MatsudaDebugBeautyContest,
+    [CONTEST_CATEGORY_CUTE]   = sText_MatsudaDebugCuteContest,
+    [CONTEST_CATEGORY_SMART]  = sText_MatsudaDebugSmartContest,
+    [CONTEST_CATEGORY_TOUGH]  = sText_MatsudaDebugToughContest,
+};
 
 static const u8 sText_MatsudaDebugFallarbor[] = DTR("ハジツゲ/ノーマル", "FALLARBOR/NORMAL"); // Fallarbor / Normal
 static const u8 sText_MatsudaDebugVerdanturf[] = DTR("シダケ/スーパー　", "VERDANTURF/SUPER"); // Verdanturf / Super
@@ -437,12 +447,12 @@ static const u8 sText_MatsudaDebugSlateport[] = DTR("カイナ/ハイパー　",
 static const u8 sText_MatsudaDebugLilycove[] = DTR("ミナモ/マスター　", "LILYCOVE/MASTER"); // Lilycove / Master
 
 static const u8 *const sMatsudaDebugContestRankLabels[] =
-    {
-        sText_MatsudaDebugFallarbor,
-        sText_MatsudaDebugVerdanturf,
-        sText_MatsudaDebugSlateport,
-        sText_MatsudaDebugLilycove,
-    };
+{
+    [CONTEST_RANK_NORMAL] = sText_MatsudaDebugFallarbor,
+    [CONTEST_RANK_SUPER]  = sText_MatsudaDebugVerdanturf,
+    [CONTEST_RANK_HYPER]  = sText_MatsudaDebugSlateport,
+    [CONTEST_RANK_MASTER] = sText_MatsudaDebugLilycove,
+};
 
 static const struct OamData sMatsudaDebugTextSpriteOamData =
     {
@@ -562,37 +572,37 @@ void PrintMatsudaDebugContestantNames(u8 selectedContestantId) // no?
 static void PrintMatsudaDebugContestantCool(u8 contestantId)
 {
     ConvertIntToDecimalStringN(gSharedMem, gContestMons[contestantId].cool, STR_CONV_MODE_RIGHT_ALIGN, 3);
-    Text_InitWindowAndPrintText(&gMenuWindow, gSharedMem, 0x66, gMatsudaDebugContestConditionValueCoords[0], gMatsudaDebugContestConditionValueCoords[1]);
+    Text_InitWindowAndPrintText(&gMenuWindow, gSharedMem, 0x66, gMatsudaDebugContestConditionValueCoords[DEBUG_CONDITION_COOL][0], gMatsudaDebugContestConditionValueCoords[DEBUG_CONDITION_COOL][1]);
 }
 
 static void PrintMatsudaDebugContestantCute(u8 contestantId)
 {
     ConvertIntToDecimalStringN(gSharedMem, gContestMons[contestantId].cute, STR_CONV_MODE_RIGHT_ALIGN, 3);
-    Text_InitWindowAndPrintText(&gMenuWindow, gSharedMem, 0x6C, gMatsudaDebugContestConditionValueCoords[2], gMatsudaDebugContestConditionValueCoords[3]);
+    Text_InitWindowAndPrintText(&gMenuWindow, gSharedMem, 0x6C, gMatsudaDebugContestConditionValueCoords[DEBUG_CONDITION_CUTE][0], gMatsudaDebugContestConditionValueCoords[DEBUG_CONDITION_CUTE][1]);
 }
 
 static void PrintMatsudaDebugContestantBeauty(u8 contestantId)
 {
     ConvertIntToDecimalStringN(gSharedMem, gContestMons[contestantId].beauty, STR_CONV_MODE_RIGHT_ALIGN, 3);
-    Text_InitWindowAndPrintText(&gMenuWindow, gSharedMem, 0x72, gMatsudaDebugContestConditionValueCoords[4], gMatsudaDebugContestConditionValueCoords[5]);
+    Text_InitWindowAndPrintText(&gMenuWindow, gSharedMem, 0x72, gMatsudaDebugContestConditionValueCoords[DEBUG_CONDITION_BEAUTY][0], gMatsudaDebugContestConditionValueCoords[DEBUG_CONDITION_BEAUTY][1]);
 }
 
 static void PrintMatsudaDebugContestantSmart(u8 contestantId)
 {
     ConvertIntToDecimalStringN(gSharedMem, gContestMons[contestantId].smart, STR_CONV_MODE_RIGHT_ALIGN, 3);
-    Text_InitWindowAndPrintText(&gMenuWindow, gSharedMem, 0x78, gMatsudaDebugContestConditionValueCoords[6], gMatsudaDebugContestConditionValueCoords[7]);
+    Text_InitWindowAndPrintText(&gMenuWindow, gSharedMem, 0x78, gMatsudaDebugContestConditionValueCoords[DEBUG_CONDITION_SMART][0], gMatsudaDebugContestConditionValueCoords[DEBUG_CONDITION_SMART][1]);
 }
 
 static void PrintMatsudaDebugContestantTough(u8 contestantId)
 {
     ConvertIntToDecimalStringN(gSharedMem, gContestMons[contestantId].tough, STR_CONV_MODE_RIGHT_ALIGN, 3);
-    Text_InitWindowAndPrintText(&gMenuWindow, gSharedMem, 0x7E, gMatsudaDebugContestConditionValueCoords[8], gMatsudaDebugContestConditionValueCoords[9]);
+    Text_InitWindowAndPrintText(&gMenuWindow, gSharedMem, 0x7E, gMatsudaDebugContestConditionValueCoords[DEBUG_CONDITION_TOUGH][0], gMatsudaDebugContestConditionValueCoords[DEBUG_CONDITION_TOUGH][1]);
 }
 
 static void PrintMatsudaDebugContestantSheen(u8 contestantId)
 {
     ConvertIntToDecimalStringN(gSharedMem, gContestMons[contestantId].sheen, STR_CONV_MODE_RIGHT_ALIGN, 3);
-    Text_InitWindowAndPrintText(&gMenuWindow, gSharedMem, 0x84, gMatsudaDebugContestConditionValueCoords[10], gMatsudaDebugContestConditionValueCoords[11]);
+    Text_InitWindowAndPrintText(&gMenuWindow, gSharedMem, 0x84, gMatsudaDebugContestConditionValueCoords[DEBUG_CONDITION_SHEEN][0], gMatsudaDebugContestConditionValueCoords[DEBUG_CONDITION_SHEEN][1]);
 }
 
 static void PrintMatsudaDebugContestantMove(u8 contestantId, u8 moveSlot)
