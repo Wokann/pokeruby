@@ -164,11 +164,7 @@ EWRAM_DATA static u8 sCurDecorSelectedInRearrangement = 0;
 
 #include "data/decoration/tiles.h"
 
-#if ENGLISH
 #include "data/decoration/header.h"
-#elif GERMAN
-#include "data/decoration/header_de.h"
-#endif
 
 static const u8 *const sDecorationCategoryNames[] = {
     gText_Desk,
@@ -669,15 +665,15 @@ static const u8 sDecorationStandElevations[] = {4, 4, 4, 4, 0, 3, 3, 0};
 
 static const u8 sDecorationSlideElevation[] = {4, 4, 4, 4, 0, 4, 3, 0};
 
-static const u16 sBrendanPalette[] = INCBIN_U16("graphics/decorations/brendan.gbapal");
+static const u16 sBrendanPalette[] = INCGFX_U16("graphics/decorations/brendan.pal", ".gbapal");
 
-static const u16 sMayPalette[] = INCBIN_U16("graphics/decorations/may.gbapal");
+static const u16 sMayPalette[] = INCGFX_U16("graphics/decorations/may.pal", ".gbapal");
 
 static const struct YesNoFuncTable sReturnDecorationYesNoFunctions = {.yesFunc = PutAwayDecoration, .noFunc = ContinuePuttingAwayDecorations};
 
 static const struct YesNoFuncTable sStopPuttingAwayDecorationsYesNoFunctions = {.yesFunc = StopPuttingAwayDecorations, .noFunc = ContinuePuttingAwayDecorations};
 
-static const u32 sDecorationPuttingAwayCursor[] = INCBIN_U32("graphics/decorations/put_away_cursor.4bpp");
+static const u8 sDecorationPuttingAwayCursor[] = INCGFX_U8("graphics/decorations/put_away_cursor.png", ".4bpp");
 
 static const struct SpritePalette sSpritePal_PuttingAwayCursorBrendan = {.data = sBrendanPalette, .tag = PLACE_DECORATION_PLAYER_TAG};
 
