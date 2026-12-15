@@ -137,7 +137,7 @@ EWRAM_DATA static u8 sPokeballSpriteId ALIGNED(4) = 0;  // HACK: why is there a 
 // bss
 static u8 sPopupMenuSelection;
 static u8 sReturnLocation;
-static const u8 *sPopupMenuActionList;
+static const u8 *sContextMenuItemsPtr;
 
 // common
 TaskFunc gItemUseOnFieldCB = NULL;
@@ -178,7 +178,7 @@ static const struct MenuAction2 sItemMenuActions[] =
     [ACTION_CONFIRM]       = {gMenuText_Confirm,               HandlePopupMenuAction_Confirm},
 };
 
-static const u8 sItemPopupMenuChoicesTable[][6] =
+static const u8 sContextMenuItems_ByPocket[][6] =
 {
     [ITEMS_POCKET] =
     {
@@ -223,7 +223,7 @@ static const u8 sItemPopupMenuChoicesTable[][6] =
     },
 };
 
-const u8 gLinkBagContextActionsByPocket[][2] =
+static const u8 sContextMenuItems_LinkByPocket[][2] =
 {
     [ITEMS_POCKET]     = {ACTION_GIVE, ACTION_CANCEL},
     [BALLS_POCKET]     = {ACTION_GIVE, ACTION_CANCEL},
@@ -232,7 +232,7 @@ const u8 gLinkBagContextActionsByPocket[][2] =
     [KEYITEMS_POCKET]  = {ACTION_CANCEL, 0},
 };
 
-const u8 gBerryBlenderBagContextActions[] = {ACTION_CHECK_TAG, ACTION_CONFIRM, ACTION_DUMMY, ACTION_CANCEL};
+static const u8 sContextMenuItems_BerryBlender[] = {ACTION_CHECK_TAG, ACTION_CONFIRM, ACTION_DUMMY, ACTION_CANCEL};
 
 static void Task_ItemContext_Normal(u8);
 static void OnBagClose_Field(u8);
@@ -660,11 +660,11 @@ static void SetFieldBagContextActions(void)
 {
     if (sReturnLocation == ITEMMENULOCATION_FIELD)
     {
-        sPopupMenuActionList = sItemPopupMenuChoicesTable[sCurrentBagPocket];
+        sContextMenuItemsPtr = sContextMenuItems_ByPocket[sCurrentBagPocket];
         if (sCurrentBagPocket != BERRIES_POCKET)
             sContextMenuNumItems = 4;
         else
-            sContextMenuNumItems = 6;
+            sContextMenuNumItems = ARRAY_COUNT(sContextMenuItems_ByPocket[BERRIES_POCKET]);
     }
 }
 
@@ -1440,7 +1440,7 @@ static const u8 *GetFirstFieldBagContextActionText(u16 itemId)
     }
     if (ItemIsMail(itemId) == TRUE)
         return gMenuText_Check;
-    return sItemMenuActions[sPopupMenuActionList[0]].text;
+    return sItemMenuActions[sContextMenuItemsPtr[0]].text;
 }
 
 static void DrawFieldBagContextMenu(u16 *tilemap)
@@ -1464,7 +1464,7 @@ static void DrawFieldBagContextMenu(u16 *tilemap)
                 if (i == 0)
                     text = GetFirstFieldBagContextActionText(gSpecialVar_ItemId);
                 else
-                    text = sItemMenuActions[sPopupMenuActionList[i]].text;
+                    text = sItemMenuActions[sContextMenuItemsPtr[i]].text;
                 Menu_PrintText(text, 1 + (i / 2) * 6, 8 + (i % 2) * 2);
             }
         }
@@ -1479,7 +1479,7 @@ static void DrawFieldBagContextMenu(u16 *tilemap)
         Menu_DrawStdWindowFrame(0, 5, 13, 12);
         FillBagTilemapRectWithOne(tilemap, 1, 6, 12, 6);
         for (i = 0; i < sContextMenuNumItems; i++)
-            Menu_PrintText(sItemMenuActions[sPopupMenuActionList[i]].text, 1 + (i / 3) * 6, 6 + (i % 3) * 2);
+            Menu_PrintText(sItemMenuActions[sContextMenuItemsPtr[i]].text, 1 + (i / 3) * 6, 6 + (i % 3) * 2);
         InitMenu(0, 1, 6, sContextMenuNumItems, 0, 1);
         Menu_SetCursorWidthInPixels(0x2F);
     }
@@ -1784,7 +1784,7 @@ static void Task_HandleTwoRowBagContextMenu(u8 taskId)
         {
             if (JOY_REPEAT(DPAD_ANY) == DPAD_UP)
             {
-                if ((sPopupMenuSelection & 1) && sPopupMenuActionList[sPopupMenuSelection - 1] != ACTION_DUMMY)
+                if ((sPopupMenuSelection & 1) && sContextMenuItemsPtr[sPopupMenuSelection - 1] != ACTION_DUMMY)
                 {
                     PlaySE(SE_SELECT);
                     sPopupMenuSelection = MoveMenuCursorInTwoColumns(-1);
@@ -1793,7 +1793,7 @@ static void Task_HandleTwoRowBagContextMenu(u8 taskId)
             }
             if (JOY_REPEAT(DPAD_ANY) == DPAD_DOWN)
             {
-                if ((!(sPopupMenuSelection & 1)) && sPopupMenuActionList[sPopupMenuSelection + 1] != ACTION_DUMMY)
+                if ((!(sPopupMenuSelection & 1)) && sContextMenuItemsPtr[sPopupMenuSelection + 1] != ACTION_DUMMY)
                 {
                     PlaySE(SE_SELECT);
                     sPopupMenuSelection = MoveMenuCursorInTwoColumns(1);
@@ -1802,7 +1802,7 @@ static void Task_HandleTwoRowBagContextMenu(u8 taskId)
             }
             if (JOY_REPEAT(DPAD_ANY) == DPAD_LEFT)
             {
-                if ((sPopupMenuSelection >= 2) && sPopupMenuActionList[sPopupMenuSelection - 2] != ACTION_DUMMY)
+                if ((sPopupMenuSelection >= 2) && sContextMenuItemsPtr[sPopupMenuSelection - 2] != ACTION_DUMMY)
                 {
                     PlaySE(SE_SELECT);
                     sPopupMenuSelection = MoveMenuCursorInTwoColumns(-2);
@@ -1811,7 +1811,7 @@ static void Task_HandleTwoRowBagContextMenu(u8 taskId)
             }
             if (JOY_REPEAT(DPAD_ANY) == DPAD_RIGHT)
             {
-                if ((sPopupMenuSelection < 2) && sPopupMenuActionList[sPopupMenuSelection + 2] != ACTION_DUMMY)
+                if ((sPopupMenuSelection < 2) && sContextMenuItemsPtr[sPopupMenuSelection + 2] != ACTION_DUMMY)
                 {
                     PlaySE(SE_SELECT);
                     sPopupMenuSelection = MoveMenuCursorInTwoColumns(2);
@@ -1822,7 +1822,7 @@ static void Task_HandleTwoRowBagContextMenu(u8 taskId)
             {
                 gTasks[taskId].tBagHighlightedSlotPlusOne = 0;
                 CloseBagContextMenu(gBGTilemapBuffers[1]);
-                action = sItemMenuActions[sPopupMenuActionList[sPopupMenuSelection]].func;
+                action = sItemMenuActions[sContextMenuItemsPtr[sPopupMenuSelection]].func;
                 action(taskId);
                 break;
             }
@@ -1831,7 +1831,7 @@ static void Task_HandleTwoRowBagContextMenu(u8 taskId)
                 gTasks[taskId].tBagHighlightedSlotPlusOne = 0;
                 PrintBagItemRows(taskId, gBagPocketScrollStates[sCurrentBagPocket].cursorPosition, gBagPocketScrollStates[sCurrentBagPocket].cursorPosition);
                 CloseBagContextMenu(gBGTilemapBuffers[1]);
-                action = sItemMenuActions[sPopupMenuActionList[3]].func;
+                action = sItemMenuActions[sContextMenuItemsPtr[3]].func;
                 action(taskId);
                 break;
             }
@@ -1867,7 +1867,7 @@ static void Task_HandleThreeRowBagContextMenu(u8 taskId)
     {
         if (JOY_REPEAT(DPAD_ANY) == DPAD_UP)
         {
-            if (sPopupMenuSelection != 0 && sPopupMenuActionList[sPopupMenuSelection - 1] != ACTION_DUMMY)
+            if (sPopupMenuSelection != 0 && sContextMenuItemsPtr[sPopupMenuSelection - 1] != ACTION_DUMMY)
             {
                 PlaySE(SE_SELECT);
                 sPopupMenuSelection = MoveMenuCursorInTwoColumns(-1);
@@ -1876,7 +1876,7 @@ static void Task_HandleThreeRowBagContextMenu(u8 taskId)
         }
         if (JOY_REPEAT(DPAD_ANY) == DPAD_DOWN)
         {
-            if (sPopupMenuSelection != sContextMenuNumItems - 1 && sPopupMenuSelection != 2 && sPopupMenuActionList[sPopupMenuSelection + 1] != ACTION_DUMMY)
+            if (sPopupMenuSelection != sContextMenuNumItems - 1 && sPopupMenuSelection != 2 && sContextMenuItemsPtr[sPopupMenuSelection + 1] != ACTION_DUMMY)
             {
                 PlaySE(SE_SELECT);
                 sPopupMenuSelection = MoveMenuCursorInTwoColumns(1);
@@ -1885,7 +1885,7 @@ static void Task_HandleThreeRowBagContextMenu(u8 taskId)
         }
         if (JOY_REPEAT(DPAD_ANY) == DPAD_LEFT)
         {
-            if ((sPopupMenuSelection >= 3) && sPopupMenuActionList[sPopupMenuSelection - 3] != ACTION_DUMMY)
+            if ((sPopupMenuSelection >= 3) && sContextMenuItemsPtr[sPopupMenuSelection - 3] != ACTION_DUMMY)
             {
                 PlaySE(SE_SELECT);
                 sPopupMenuSelection = MoveMenuCursorInTwoColumns(-3);
@@ -1894,7 +1894,7 @@ static void Task_HandleThreeRowBagContextMenu(u8 taskId)
         }
         if (JOY_REPEAT(DPAD_ANY) == DPAD_RIGHT)
         {
-            if ((sPopupMenuSelection < 3) && sPopupMenuActionList[sPopupMenuSelection + 3] != ACTION_DUMMY)
+            if ((sPopupMenuSelection < 3) && sContextMenuItemsPtr[sPopupMenuSelection + 3] != ACTION_DUMMY)
             {
                 PlaySE(SE_SELECT);
                 sPopupMenuSelection = MoveMenuCursorInTwoColumns(3);
@@ -1905,7 +1905,7 @@ static void Task_HandleThreeRowBagContextMenu(u8 taskId)
         {
             gTasks[taskId].tBagHighlightedSlotPlusOne = 0;
             CloseBagContextMenu(gBGTilemapBuffers[1]);
-            action = sItemMenuActions[sPopupMenuActionList[sPopupMenuSelection]].func;
+            action = sItemMenuActions[sContextMenuItemsPtr[sPopupMenuSelection]].func;
             action(taskId);
             break;
         }
@@ -1914,7 +1914,7 @@ static void Task_HandleThreeRowBagContextMenu(u8 taskId)
             gTasks[taskId].tBagHighlightedSlotPlusOne = 0;
             PrintBagItemRows(taskId, gBagPocketScrollStates[sCurrentBagPocket].cursorPosition, gBagPocketScrollStates[sCurrentBagPocket].cursorPosition);
             CloseBagContextMenu(gBGTilemapBuffers[1]);
-            action = sItemMenuActions[sPopupMenuActionList[5]].func;
+            action = sItemMenuActions[sContextMenuItemsPtr[5]].func;
             action(taskId);
             break;
         }
@@ -1941,7 +1941,7 @@ static void DrawLinkBagContextMenu(void)
 {
     u8 topRow;
 
-    sPopupMenuActionList = gLinkBagContextActionsByPocket[sCurrentBagPocket];
+    sContextMenuItemsPtr = sContextMenuItems_LinkByPocket[sCurrentBagPocket];
     if (sCurrentBagPocket == KEYITEMS_POCKET)
     {
         sContextMenuNumItems = 1;
@@ -1949,13 +1949,13 @@ static void DrawLinkBagContextMenu(void)
     }
     else if (IsHoldingItemAllowed(gSpecialVar_ItemId) == FALSE)
     {
-        sPopupMenuActionList = gLinkBagContextActionsByPocket[KEYITEMS_POCKET];
+        sContextMenuItemsPtr = sContextMenuItems_LinkByPocket[KEYITEMS_POCKET];
         sContextMenuNumItems = 1;
         topRow = 9;
     }
     else
     {
-        sContextMenuNumItems = 2;
+        sContextMenuNumItems = ARRAY_COUNT(sContextMenuItems_LinkByPocket[sCurrentBagPocket]);
         topRow = 7;
     }
     FillBagTilemapRectWithOne(gBGTilemapBuffers[1], 7, topRow + 1, 6, sContextMenuNumItems * 2);
@@ -1989,7 +1989,7 @@ static void Task_HandleLinkBagContextMenu(u8 taskId)
             gTasks[taskId].tBagHighlightedSlotPlusOne = 0;
             PrintBagItemRows(taskId, gBagPocketScrollStates[sCurrentBagPocket].cursorPosition, gBagPocketScrollStates[sCurrentBagPocket].cursorPosition);
             CloseBagContextMenu(gBGTilemapBuffers[1]);
-            sItemMenuActions[sPopupMenuActionList[sPopupMenuSelection]].func(taskId);
+            sItemMenuActions[sContextMenuItemsPtr[sPopupMenuSelection]].func(taskId);
         }
         else if (JOY_NEW(B_BUTTON))
         {
@@ -2604,8 +2604,8 @@ void ChooseBerryForMachine(void)
 
 static void SetBerryBlenderBagContextActions(void)
 {
-    sPopupMenuActionList = gBerryBlenderBagContextActions;
-    sContextMenuNumItems = 4;
+    sContextMenuItemsPtr = sContextMenuItems_BerryBlender;
+    sContextMenuNumItems = ARRAY_COUNT(sContextMenuItems_BerryBlender);
 }
 
 static void OnBagClose_BerryBlender(u8 taskId)
@@ -2785,12 +2785,12 @@ static void DrawBattleBagContextMenu(u16 *tilemap)
     FillBagTilemapRectWithOne(tilemap, 8, 10 - rowOffset, 5, rowOffset + 2);
     if (sContextMenuNumItems == 1)
     {
-        Menu_PrintText(sItemMenuActions[sPopupMenuActionList[0]].text, 8, 10);
+        Menu_PrintText(sItemMenuActions[sContextMenuItemsPtr[0]].text, 8, 10);
     }
     else
     {
-        Menu_PrintText(sItemMenuActions[sPopupMenuActionList[0]].text, 8, 8);
-        Menu_PrintText(sItemMenuActions[sPopupMenuActionList[1]].text, 8, 10);
+        Menu_PrintText(sItemMenuActions[sContextMenuItemsPtr[0]].text, 8, 8);
+        Menu_PrintText(sItemMenuActions[sContextMenuItemsPtr[1]].text, 8, 10);
     }
     InitMenu(0, 8, 10 - rowOffset, sContextMenuNumItems, 0, 5);
     StartBagDescriptionPrinter(2);
@@ -2819,7 +2819,7 @@ static void Task_HandleBattleBagContextMenu(u8 taskId)
         gTasks[taskId].tBagHighlightedSlotPlusOne = 0;
         PrintBagItemRows(taskId, gBagPocketScrollStates[sCurrentBagPocket].cursorPosition, gBagPocketScrollStates[sCurrentBagPocket].cursorPosition);
         CloseBagContextMenu(gBGTilemapBuffers[1]);
-        sItemMenuActions[sPopupMenuActionList[sPopupMenuSelection]].func(taskId);
+        sItemMenuActions[sContextMenuItemsPtr[sPopupMenuSelection]].func(taskId);
     }
     else if (JOY_NEW(B_BUTTON))
     {
@@ -2837,12 +2837,12 @@ static void SetBattleBagContextActions(void)
 {
     if (GetItemBattleUsage(gSpecialVar_ItemId) != ITEM_B_USE_NONE)
     {
-        sPopupMenuActionList = sContextMenuItems_BattleUse;
-        sContextMenuNumItems = 2;
+        sContextMenuItemsPtr = sContextMenuItems_BattleUse;
+        sContextMenuNumItems = ARRAY_COUNT(sContextMenuItems_BattleUse);
     }
     else
     {
-        sPopupMenuActionList = sContextMenuItems_Cancel;
+        sContextMenuItemsPtr = sContextMenuItems_Cancel;
         sContextMenuNumItems = 1;
     }
 }
@@ -2948,8 +2948,8 @@ static void Task_WallyTutorialBagMenu(u8 taskId)
         StopScrollIndicatorArrow(SCROLL_ARROW_LEFT);
         StopScrollIndicatorArrow(SCROLL_ARROW_RIGHT);
         gSpecialVar_ItemId = ITEM_POKE_BALL;
-        sPopupMenuActionList = sContextMenuItems_BattleUse;
-        sContextMenuNumItems = 2;
+        sContextMenuItemsPtr = sContextMenuItems_BattleUse;
+        sContextMenuNumItems = ARRAY_COUNT(sContextMenuItems_BattleUse);
         gTasks[taskId].tBagHighlightedSlotPlusOne = gBagPocketScrollStates[sCurrentBagPocket].scrollPosition + gBagPocketScrollStates[sCurrentBagPocket].cursorPosition + 1;
         PrintBagItemRows(taskId, gBagPocketScrollStates[sCurrentBagPocket].cursorPosition, gBagPocketScrollStates[sCurrentBagPocket].cursorPosition);
         DestroyBagListCursor();
@@ -3247,7 +3247,7 @@ static void UpdateBagContextMenuPrinter(void)
         {
             if (printer->layout != 1)
             {
-                const u8 *text = sItemMenuActions[sPopupMenuActionList[printer->nextOption - 1]].text;
+                const u8 *text = sItemMenuActions[sContextMenuItemsPtr[printer->nextOption - 1]].text;
                 int optionIndex = printer->nextOption - 1;
 
                 Menu_PrintText(text, 7, optionIndex * 2 + 1 + printer->topRow);
@@ -3260,7 +3260,7 @@ static void UpdateBagContextMenuPrinter(void)
                 if (printer->nextOption == 1)
                     text = GetFirstFieldBagContextActionText(gSpecialVar_ItemId);
                 else
-                    text = sItemMenuActions[sPopupMenuActionList[printer->nextOption - 1]].text;
+                    text = sItemMenuActions[sContextMenuItemsPtr[printer->nextOption - 1]].text;
                 optionIndex = printer->nextOption - 1;
                 Menu_PrintText(text, (optionIndex >> 1) * 6 + 1, (optionIndex & 1) * 2 + 8);
             }
