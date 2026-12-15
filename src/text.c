@@ -3615,11 +3615,11 @@ u8 GetStringWidth(struct Window *win, const u8 *str)
         {
         case PLACEHOLDER_BEGIN:
         {
-            u8 temp;
+            u8 languageBeforePlaceholder;
             i++;
-            temp = win->language;
+            languageBeforePlaceholder = win->language;
             width += GetStringWidth(win, GetExpandedPlaceholder(str[i]));
-            win->language = temp;
+            win->language = languageBeforePlaceholder;
             i++;
             break;
         }
