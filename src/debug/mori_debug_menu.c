@@ -79,13 +79,13 @@ bool8 MoriDebugMenu_WaitForSearchChildDismissal(void)
         return FALSE;
 }
 
-u8 MoriDebugMenu_SearchChild(u8 a1, u8 a2, u8 *ptr)
+u8 MoriDebugMenu_SearchChild(u8 unused1, u8 unused2, u8 *monDataBuffer)
 {
     u8 text[52];
     u16 parentSpecies;
     u16 eggSpecies;
 
-    parentSpecies = GetMonData(gPlayerParty, MON_DATA_SPECIES, ptr);
+    parentSpecies = GetMonData(gPlayerParty, MON_DATA_SPECIES, monDataBuffer);
     eggSpecies = GetEggSpecies(parentSpecies);
     StringCopy(text, gSpeciesNames[parentSpecies]);
     StringAppend(text, gText_MoriDebugChildIs);

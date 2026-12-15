@@ -2,7 +2,7 @@
 #define GUARD_MORI_DEBUG_MENU_H
 
 bool8 MoriDebugMenu_WaitForSearchChildDismissal(void);
-u8 MoriDebugMenu_SearchChild(u8 a1, u8 a2, u8 *ptr);
+u8 MoriDebugMenu_SearchChild(u8 unused1, u8 unused2, u8 *monDataBuffer);
 u8 MoriDebugMenu_Egg(void);
 u8 MoriDebugMenu_MaleEgg(void);
 u8 MoriDebugMenu_1000Steps(void);
