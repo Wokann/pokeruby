@@ -24,22 +24,22 @@ static void AnimLick(struct Sprite *);
 static void AnimLick_Step(struct Sprite *);
 static void AnimTask_NightmareClone_Step(u8 taskId);
 static void AnimTask_SpiteTargetShadow_Step1(u8 taskId);
-static void AnimDestinyBondWhiteShadow(struct Sprite *);
-static void AnimCurseNail(struct Sprite *);
-static void AnimGhostStatusSprite(struct Sprite *);
-static void AnimGrudgeFlame(struct Sprite *);
-static void AnimMonMoveCircular(struct Sprite *);
 static void AnimTask_SpiteTargetShadow_Step2(u8 taskId);
 static void AnimTask_SpiteTargetShadow_Step3(u8 taskId);
+static void AnimDestinyBondWhiteShadow(struct Sprite *);
 static void AnimDestinyBondWhiteShadow_Step(struct Sprite *);
 static void AnimTask_DestinyBondWhiteShadow_Step(u8 taskId);
 static void AnimTask_CurseStretchingBlackBg_Step1(u8 taskId);
 static void AnimTask_CurseStretchingBlackBg_Step2(u8 taskId);
+static void AnimCurseNail(struct Sprite *);
 static void AnimCurseNail_Step1(struct Sprite *);
 static void AnimCurseNail_Step2(struct Sprite *);
 static void AnimCurseNail_End(struct Sprite *);
+static void AnimGhostStatusSprite(struct Sprite *);
 static void AnimGhostStatusSprite_Step(struct Sprite *);
 static void AnimTask_GrudgeFlames_Step(u8 taskId);
+static void AnimGrudgeFlame(struct Sprite *);
+static void AnimMonMoveCircular(struct Sprite *);
 static void AnimMonMoveCircular_Step(struct Sprite *);
 
 static const union AffineAnimCmd sAffineAnim_ConfuseRayBallBounce[] =
