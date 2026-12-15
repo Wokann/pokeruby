@@ -1329,6 +1329,16 @@ static void Task_Scene3_LoadBattleStreaks(u8 taskId)
     gTasks[taskId].func = Task_Scene3_InitBattleWindow;
 }
 
+#define tWinPos              data[0]
+#define tTrainerSpriteId     data[1]
+#define tSharpedoSpriteId    data[2]
+#define tDuskullSpriteId     data[3]
+#define tMudkipSpriteId      data[4]
+#define tTorchicSpriteId     data[5]
+#define tBgAnimTaskId        data[15]
+#define sMatrixNum           data[1]
+#define sFlipX               data[2]
+
 static void Task_Scene3_InitBattleWindow(u8 taskId)
 {
     REG_WIN0H = WIN_RANGE(0, DISPLAY_WIDTH);
@@ -1346,13 +1356,12 @@ static void Task_Scene3_InitBattleWindow(u8 taskId)
                | BGCNT_16COLOR
                | BGCNT_TXT256x256;
     REG_DISPCNT = DISPCNT_MODE_0 | DISPCNT_OBJ_1D_MAP | DISPCNT_BG0_ON | DISPCNT_BG3_ON | DISPCNT_OBJ_ON | DISPCNT_WIN0_ON;
-    gTasks[taskId].data[15] = CreateTask(Task_Scene3_AnimateBattleBackground, 0);
-    gTasks[gTasks[taskId].data[15]].data[0] = 0;
-    gTasks[taskId].data[0] = 0;
+    gTasks[taskId].tBgAnimTaskId = CreateTask(Task_Scene3_AnimateBattleBackground, 0);
+    gTasks[gTasks[taskId].tBgAnimTaskId].tState = 0;
+    gTasks[taskId].tWinPos = 0;
     gTasks[taskId].func = Task_Scene3_NarrowWindow;
 }
 
-#define tWinPos data[0]
 
 static void Task_Scene3_NarrowWindow(u8 taskId)
 {
@@ -1367,8 +1376,6 @@ static void Task_Scene3_NarrowWindow(u8 taskId)
         gTasks[taskId].func = Task_Scene3_EndNarrowWindow;
     }
 }
-
-#undef tWinPos
 
 static void Task_Scene3_EndNarrowWindow(u8 taskId)
 {
@@ -1389,32 +1396,32 @@ static void Task_Scene3_PokemonBattle(u8 taskId)
     {
         spriteId = CreateIntroBattleMonSprite(SPECIES_SHARPEDO, 0xF0, 0xA0, 5, 1);
         gSprites[spriteId].callback = SpriteCB_IntroOpposingPokemon;
-        gSprites[spriteId].data[1] = 1;
-        gSprites[spriteId].data[2] = 0;
+        gSprites[spriteId].sMatrixNum = 1;
+        gSprites[spriteId].sFlipX = 0;
     }
     if (gIntroFrameCounter == 152)
     {
         spriteId = CreateIntroBattleMonSprite(SPECIES_DUSKULL, 0, 0xA0, 4, 1);
         gSprites[spriteId].callback = SpriteCB_IntroOpposingPokemon;
-        gSprites[spriteId].data[1] = 2;
-        gSprites[spriteId].data[2] = 1;
+        gSprites[spriteId].sMatrixNum = 2;
+        gSprites[spriteId].sFlipX = 1;
     }
     if (gIntroFrameCounter == 219)
     {
         SetIntroBattleBackgroundColor(0);
         spriteId = CreateIntroTrainerSprite(sIntroCharacterGender, 0x110, 0x60, 6);
         gSprites[spriteId].callback = SpriteCB_IntroTrainer;
-        gTasks[taskId].data[1] = spriteId;
+        gTasks[taskId].tTrainerSpriteId = spriteId;
     }
     if (gIntroFrameCounter == 304)
     {
-        gTasks[gTasks[taskId].data[15]].data[0] = 4;
-        gSprites[gTasks[taskId].data[1]].data[0] = 2;
+        gTasks[gTasks[taskId].tBgAnimTaskId].tState = 4;
+        gSprites[gTasks[taskId].tTrainerSpriteId].sState = 2;
     }
     if (gIntroFrameCounter == 384)
     {
-        gTasks[gTasks[taskId].data[15]].data[0] = 0;
-        gSprites[gTasks[taskId].data[1]].data[0] = 4;
+        gTasks[gTasks[taskId].tBgAnimTaskId].tState = 0;
+        gSprites[gTasks[taskId].tTrainerSpriteId].sState = 4;
     }
     if (gIntroFrameCounter == 400)
     {
@@ -1422,63 +1429,63 @@ static void Task_Scene3_PokemonBattle(u8 taskId)
     }
     if (gIntroFrameCounter == 432)
     {
-        gSprites[gTasks[taskId].data[1]].data[0] = 5;
+        gSprites[gTasks[taskId].tTrainerSpriteId].sState = 5;
     }
     if (gIntroFrameCounter == 462)
     {
-        gSprites[gTasks[taskId].data[1]].data[0] = 6;
-        gTasks[gTasks[taskId].data[15]].data[0] = 2;
+        gSprites[gTasks[taskId].tTrainerSpriteId].sState = 6;
+        gTasks[gTasks[taskId].tBgAnimTaskId].tState = 2;
     }
     if (gIntroFrameCounter == 463)
     {
         SetIntroBattleBackgroundColor(1);
         spriteId = CreateIntroBattleMonSprite(SPECIES_SHARPEDO, 0xD0, 8, 5, 1);
         gSprites[spriteId].callback = SpriteCB_IntroOpposingPokemonBattle;
-        gTasks[taskId].data[2] = spriteId;
+        gTasks[taskId].tSharpedoSpriteId = spriteId;
         CreateIntroOpposingAttackEffect(spriteId);
     }
     if (gIntroFrameCounter == 539)
     {
         spriteId = CreateIntroBattleMonSprite(SPECIES_DUSKULL, 0xF8, 0x10, 4, 1);
         gSprites[spriteId].callback = SpriteCB_IntroOpposingPokemonBattle;
-        gTasks[taskId].data[3] = spriteId;
+        gTasks[taskId].tDuskullSpriteId = spriteId;
         CreateIntroOrbitingParticles(spriteId);
     }
     if (gIntroFrameCounter == 623)
     {
-        gSprites[gTasks[taskId].data[2]].data[0] = 2;
-        gSprites[gTasks[taskId].data[3]].data[0] = 2;
-        gTasks[gTasks[taskId].data[15]].data[0] = 3;
+        gSprites[gTasks[taskId].tSharpedoSpriteId].sState = 2;
+        gSprites[gTasks[taskId].tDuskullSpriteId].sState = 2;
+        gTasks[gTasks[taskId].tBgAnimTaskId].tState = 3;
     }
     if (gIntroFrameCounter == 624)
     {
         SetIntroBattleBackgroundColor(0);
         spriteId = CreateIntroBattleMonSprite(SPECIES_MUDKIP, 0x20, 0x98, 0, 0);
         gSprites[spriteId].callback = SpriteCB_IntroPartnerPokemonBattle;
-        gTasks[taskId].data[4] = spriteId;
+        gTasks[taskId].tMudkipSpriteId = spriteId;
         InitIntroMudkipAttackAnim(spriteId);
     }
     if (gIntroFrameCounter == 700)
     {
         spriteId = CreateIntroBattleMonSprite(SPECIES_TORCHIC, -8, 0x90, 1, 0);
         gSprites[spriteId].callback = SpriteCB_IntroPartnerPokemonBattle;
-        gTasks[taskId].data[5] = spriteId;
+        gTasks[taskId].tTorchicSpriteId = spriteId;
         InitIntroTorchicAttackAnim(spriteId);
     }
     if (gIntroFrameCounter == 776)
     {
         sIntroBattleAttackEffectsFinished = 1;
-        gSprites[gTasks[taskId].data[4]].data[0] = 2;
-        gSprites[gTasks[taskId].data[5]].data[0] = 2;
-        gTasks[gTasks[taskId].data[15]].data[0] = 0;
+        gSprites[gTasks[taskId].tMudkipSpriteId].sState = 2;
+        gSprites[gTasks[taskId].tTorchicSpriteId].sState = 2;
+        gTasks[gTasks[taskId].tBgAnimTaskId].tState = 0;
     }
     if (gIntroFrameCounter == 781)
     {
         SetIntroBattleBackgroundColor(2);
-        gSprites[gTasks[taskId].data[2]].data[0] = 3;
-        gSprites[gTasks[taskId].data[3]].data[0] = 3;
-        gSprites[gTasks[taskId].data[4]].data[0] = 3;
-        gSprites[gTasks[taskId].data[5]].data[0] = 3;
+        gSprites[gTasks[taskId].tSharpedoSpriteId].sState = 3;
+        gSprites[gTasks[taskId].tDuskullSpriteId].sState = 3;
+        gSprites[gTasks[taskId].tMudkipSpriteId].sState = 3;
+        gSprites[gTasks[taskId].tTorchicSpriteId].sState = 3;
         spriteId = CreateSprite(&sSpriteTemplate_IntroBattleFlash, 0x78, 0x50, 15);
         gSprites[spriteId].invisible = TRUE;
     }
@@ -1490,18 +1497,33 @@ static void Task_Scene3_PokemonBattle(u8 taskId)
         gTasks[taskId].func = Task_EndIntroMovie;
 }
 
+#undef tWinPos
+#undef tTrainerSpriteId
+#undef tSharpedoSpriteId
+#undef tDuskullSpriteId
+#undef tMudkipSpriteId
+#undef tTorchicSpriteId
+#undef tBgAnimTaskId
+#undef sMatrixNum
+#undef sFlipX
+
 static void Task_EndIntroMovie(u8 taskId)
 {
     DestroyTask(taskId);
     SetMainCallback2(MainCB2_EndIntro);
 }
 
+#define tBg2Y                data[1]
+#define tBg2X                data[2]
+#define tScrollSpeed         data[3]
+#define tTimer               data[15]
+
 static void Task_Scene3_AnimateBattleBackground(u8 taskId)
 {
 #define BG2_FLAGS (BGCNT_PRIORITY(3) | BGCNT_CHARBASE(1) | BGCNT_SCREENBASE(14) | BGCNT_16COLOR | BGCNT_TXT256x256)
 #define DISPCNT_FLAGS (DISPCNT_MODE_0 | DISPCNT_OBJ_1D_MAP | DISPCNT_BG0_ON | DISPCNT_BG2_ON | DISPCNT_BG3_ON | DISPCNT_OBJ_ON | DISPCNT_WIN0_ON)
 
-    gTasks[taskId].data[15]++;
+    gTasks[taskId].tTimer++;
     switch (gTasks[taskId].tState)
     {
     case 0:
@@ -1513,46 +1535,46 @@ static void Task_Scene3_AnimateBattleBackground(u8 taskId)
         BeginNormalPaletteFade(0x1, 0, 16, 0, RGB_WHITEALPHA);
         REG_BG2CNT = BG2_FLAGS;
         REG_DISPCNT = DISPCNT_FLAGS;
-        gTasks[taskId].data[1] = 0;
-        gTasks[taskId].data[2] = 0;
+        gTasks[taskId].tBg2Y = 0;
+        gTasks[taskId].tBg2X = 0;
         gTasks[taskId].tState = 20;
         //fall through
     case 20:
-        REG_BG2VOFS = gTasks[taskId].data[1];
-        REG_BG2HOFS = gTasks[taskId].data[2];
-        gTasks[taskId].data[1] += 6;
-        gTasks[taskId].data[2] -= 8;
+        REG_BG2VOFS = gTasks[taskId].tBg2Y;
+        REG_BG2HOFS = gTasks[taskId].tBg2X;
+        gTasks[taskId].tBg2Y += 6;
+        gTasks[taskId].tBg2X -= 8;
         break;
     case 3:
         BeginNormalPaletteFade(0x1, 0, 16, 0, RGB_WHITEALPHA);
         REG_BG2CNT = BG2_FLAGS;
         REG_DISPCNT = DISPCNT_FLAGS;
-        gTasks[taskId].data[1] = 0;
-        gTasks[taskId].data[2] = 0;
+        gTasks[taskId].tBg2Y = 0;
+        gTasks[taskId].tBg2X = 0;
         gTasks[taskId].tState = 0x1E;
         //fall through
     case 0x1E:
-        REG_BG2VOFS = gTasks[taskId].data[1];
-        REG_BG2HOFS = gTasks[taskId].data[2];
-        gTasks[taskId].data[1] -= 6;
-        gTasks[taskId].data[2] += 8;
+        REG_BG2VOFS = gTasks[taskId].tBg2Y;
+        REG_BG2HOFS = gTasks[taskId].tBg2X;
+        gTasks[taskId].tBg2Y -= 6;
+        gTasks[taskId].tBg2X += 8;
         break;
     case 4:
         BeginNormalPaletteFade(0x1, 5, 0, 16, RGB(23, 31, 13));
         REG_BG2CNT = BG2_FLAGS;
         REG_DISPCNT = DISPCNT_FLAGS;
-        gTasks[taskId].data[1] = 0;
-        gTasks[taskId].data[2] = 0;
-        gTasks[taskId].data[3] = 8;
+        gTasks[taskId].tBg2Y = 0;
+        gTasks[taskId].tBg2X = 0;
+        gTasks[taskId].tScrollSpeed = 8;
         gTasks[taskId].tState = 0x28;
         //fall through
     case 0x28:
-        REG_BG2VOFS = gTasks[taskId].data[1];
-        REG_BG2HOFS = gTasks[taskId].data[2];
-        gTasks[taskId].data[1] -= gTasks[taskId].data[3];
-        gTasks[taskId].data[2] += gTasks[taskId].data[3];
-        if (!(gTasks[taskId].data[15] & 7) && gTasks[taskId].data[3] != 0)
-            gTasks[taskId].data[3]--;
+        REG_BG2VOFS = gTasks[taskId].tBg2Y;
+        REG_BG2HOFS = gTasks[taskId].tBg2X;
+        gTasks[taskId].tBg2Y -= gTasks[taskId].tScrollSpeed;
+        gTasks[taskId].tBg2X += gTasks[taskId].tScrollSpeed;
+        if (!(gTasks[taskId].tTimer & 7) && gTasks[taskId].tScrollSpeed != 0)
+            gTasks[taskId].tScrollSpeed--;
         break;
     case 0xFF:  //needed to prevent jump table optimization
         break;
@@ -1561,6 +1583,11 @@ static void Task_Scene3_AnimateBattleBackground(u8 taskId)
 #undef BG2_FLAGS
 #undef DISPCNT_FLAGS
 }
+
+#undef tBg2Y
+#undef tBg2X
+#undef tScrollSpeed
+#undef tTimer
 
 static void IntroResetGpuRegs(void)
 {
@@ -1578,6 +1605,8 @@ static void IntroResetGpuRegs(void)
     REG_BLDY = 0;
 }
 
+#define tTimer               data[1]
+
 static void Task_AnimateGameFreakLogoBlend(u8 taskId)
 {
     switch (gTasks[taskId].tState)
@@ -1587,58 +1616,58 @@ static void Task_AnimateGameFreakLogoBlend(u8 taskId)
         REG_BLDCNT = BLDCNT_TGT1_OBJ | BLDCNT_EFFECT_BLEND | BLDCNT_TGT2_ALL;
         REG_BLDALPHA = BLDALPHA_BLEND(0, 16);
         REG_BLDY = 0;
-        gTasks[taskId].data[1] = 0x40;
+        gTasks[taskId].tTimer = 0x40;
         gTasks[taskId].tState = 1;
         break;
     case 1:
-        if (gTasks[taskId].data[1] != 0)
+        if (gTasks[taskId].tTimer != 0)
         {
             u8 tmp;
 
-            gTasks[taskId].data[1]--;
-            tmp = gTasks[taskId].data[1] / 2;
+            gTasks[taskId].tTimer--;
+            tmp = gTasks[taskId].tTimer / 2;
             REG_BLDALPHA = gTitleScreenAlphaBlend[tmp];
         }
         else
         {
             REG_BLDALPHA = gTitleScreenAlphaBlend[0];
-            gTasks[taskId].data[1] = 0x80;
+            gTasks[taskId].tTimer = 0x80;
             gTasks[taskId].tState++;
         }
         break;
     case 2:
-        if (gTasks[taskId].data[1] != 0)
+        if (gTasks[taskId].tTimer != 0)
         {
             //tail merge at _0813CE0E
-            gTasks[taskId].data[1]--;
+            gTasks[taskId].tTimer--;
         }
         else
         {
-            gTasks[taskId].data[1] = 0;  //redundant?
+            gTasks[taskId].tTimer = 0;  //redundant?
             gTasks[taskId].tState++;
         }
         break;
     case 3:
-        if (gTasks[taskId].data[1] <= 0x3D)
+        if (gTasks[taskId].tTimer <= 0x3D)
         {
             u8 tmp;
 
-            gTasks[taskId].data[1]++;
-            tmp = gTasks[taskId].data[1] / 2;
+            gTasks[taskId].tTimer++;
+            tmp = gTasks[taskId].tTimer / 2;
             REG_BLDALPHA = gTitleScreenAlphaBlend[tmp];
         }
         else
         {
             //_0813CDE0
             REG_BLDALPHA = gTitleScreenAlphaBlend[0x1F];
-            gTasks[taskId].data[1] = 0x10;
+            gTasks[taskId].tTimer = 0x10;
             gTasks[taskId].tState++;
         }
         break;
     case 4:
-        if (gTasks[taskId].data[1] != 0)
+        if (gTasks[taskId].tTimer != 0)
         {
-            gTasks[taskId].data[1]--;
+            gTasks[taskId].tTimer--;
         }
         else
         {
@@ -1650,6 +1679,8 @@ static void Task_AnimateGameFreakLogoBlend(u8 taskId)
         break;
     }
 }
+
+#undef tTimer
 
 void PanFadeAndZoomScreen(u16 screenX, u16 screenY, u16 zoom, u16 alpha)
 {
@@ -2044,13 +2075,15 @@ static void SpriteCB_Lati(struct Sprite *sprite)
 
 #undef sSinIdx
 
+#define sBlendTaskId         data[0]
+
 static void SpriteCB_LogoLetter(struct Sprite *sprite)
 {
-    if (gTasks[sprite->data[0]].data[0] == 0)
+    if (gTasks[sprite->sBlendTaskId].tState == 0)
     {
         sprite->invisible = TRUE;
     }
-    else if (gTasks[sprite->data[0]].data[0] != 4)
+    else if (gTasks[sprite->sBlendTaskId].tState != 4)
     {
         sprite->invisible = FALSE;
     }
@@ -2068,20 +2101,22 @@ static u8 CreateGameFreakLogoSprites(s16 x, s16 y, u8 blendTaskId)
     for (i = 0; i < NUM_GF_LETTERS; i++)
     {
         spriteId = CreateSprite(&sSpriteTemplate_GameFreakLetter, sGameFreakLetterData[i][1] + x, y - 4, 0);
-        gSprites[spriteId].data[0] = blendTaskId;
+        gSprites[spriteId].sBlendTaskId = blendTaskId;
         StartSpriteAnim(&gSprites[spriteId], sGameFreakLetterData[i][0]);
     }
     for (i = 0; i < ARRAY_COUNT(sPresentsLetterData); i++)
     {
         spriteId = CreateSprite(&sSpriteTemplate_PresentsLetter, sPresentsLetterData[i][1] + x, y + 12, 0);
-        gSprites[spriteId].data[0] = blendTaskId;
+        gSprites[spriteId].sBlendTaskId = blendTaskId;
         StartSpriteAnim(&gSprites[spriteId], sPresentsLetterData[i][0]);
     }
     spriteId = CreateSprite(&sSpriteTemplate_GameFreakLogo, 120, y - 4, 0);
-    gSprites[spriteId].data[0] = blendTaskId;
+    gSprites[spriteId].sBlendTaskId = blendTaskId;
 
     return spriteId;
 }
+
+#undef sBlendTaskId
 
 #define sScale data[1]
 #define sRot data[2]
@@ -2150,13 +2185,23 @@ static void SpriteCB_LatiSilhouette(struct Sprite *sprite)
 #undef sPos
 #undef sTimer
 
+#define sMatrixNum           data[1]
+#define sFlipX               data[2]
+#define sDelay               data[3]
+#define sScale               data[3] // Re-used after the delay
+#define sMoveTimer           data[4]
+#define sTorchicBallId       data[6]
+#define sMudkipBallId        data[7]
+#define sTorchicSpriteId     data[6]
+#define sMudkipSpriteId      data[7]
+
 static void SpriteCB_IntroOpposingPokemon(struct Sprite *sprite)
 {
     switch (sprite->sState)
     {
     case 0:
     default:
-        if (sprite->data[2] != 0)
+        if (sprite->sFlipX != 0)
             sprite->hFlip = TRUE;
         else
             sprite->hFlip = FALSE;
@@ -2166,7 +2211,7 @@ static void SpriteCB_IntroOpposingPokemon(struct Sprite *sprite)
         if (sprite->y > 96)
         {
             sprite->y -= 4;
-            if (sprite->data[2] != 0)
+            if (sprite->sFlipX != 0)
                 sprite->x += 2;
             else
                 sprite->x -= 2;
@@ -2174,50 +2219,50 @@ static void SpriteCB_IntroOpposingPokemon(struct Sprite *sprite)
         else
         {
             sprite->sState++;
-            sprite->data[3] = 8;
+            sprite->sDelay = 8;
         }
         break;
     case 2:
-        if (sprite->data[3] != 0)
+        if (sprite->sDelay != 0)
         {
-            sprite->data[3]--;
+            sprite->sDelay--;
         }
         else
         {
             sprite->sState++;
-            sprite->data[3] = 0;  //redundant?
+            sprite->sScale = 0;  //redundant?
         }
         break;
     case 3:
         sprite->oam.affineMode = ST_OAM_AFFINE_DOUBLE;
-        sprite->oam.matrixNum = sprite->data[1];
+        sprite->oam.matrixNum = sprite->sMatrixNum;
         CalcCenterToCornerVec(sprite, SPRITE_SHAPE(64x64), SPRITE_SIZE(64x64), ST_OAM_AFFINE_DOUBLE);
-        if (sprite->data[2] != 0)
-            SetOamMatrix(sprite->data[1], -256, 0, 0, 256);
+        if (sprite->sFlipX != 0)
+            SetOamMatrix(sprite->sMatrixNum, -256, 0, 0, 256);
         else
-            SetOamMatrix(sprite->data[1], 256, 0, 0, 256);
+            SetOamMatrix(sprite->sMatrixNum, 256, 0, 0, 256);
         sprite->sState++;
-        sprite->data[4] = 0;
+        sprite->sMoveTimer = 0;
         break;
     case 4:
-        sprite->data[4]++;
+        sprite->sMoveTimer++;
         if (sprite->y + sprite->y2 > -32
          && sprite->x + sprite->x2 > -64)
         {
             u16 scale;
 
-            sprite->y2 = -(sprite->data[4] * sprite->data[4]) / 8;
-            if (sprite->data[2] != 0)
-                sprite->x2 += sprite->data[4];
+            sprite->y2 = -(sprite->sMoveTimer * sprite->sMoveTimer) / 8;
+            if (sprite->sFlipX != 0)
+                sprite->x2 += sprite->sMoveTimer;
             else
-                sprite->x2 -= sprite->data[4];
-            if (sprite->data[3] < 128)
-                sprite->data[3] += 8;
-            scale = 256 - sprite->data[3];
-            if (sprite->data[2] != 0)
-                SetOamMatrix(sprite->data[1], -scale, 0, 0, scale);
+                sprite->x2 -= sprite->sMoveTimer;
+            if (sprite->sScale < 128)
+                sprite->sScale += 8;
+            scale = 256 - sprite->sScale;
+            if (sprite->sFlipX != 0)
+                SetOamMatrix(sprite->sMatrixNum, -scale, 0, 0, scale);
             else
-                SetOamMatrix(sprite->data[1], scale, 0, 0, scale);
+                SetOamMatrix(sprite->sMatrixNum, scale, 0, 0, scale);
         }
         else
         {
@@ -2234,37 +2279,37 @@ static void SpriteCB_IntroPartnerPokemon(struct Sprite *sprite)
     default:
         sprite->invisible = FALSE;
         sprite->oam.affineMode = ST_OAM_AFFINE_NORMAL;
-        sprite->oam.matrixNum = sprite->data[1];
-        sprite->data[3] = 2048;
+        sprite->oam.matrixNum = sprite->sMatrixNum;
+        sprite->sScale = 2048;
         sprite->sState = 1;
         //fall through
     case 1:
-        if (sprite->data[3] > 256)
+        if (sprite->sScale > 256)
         {
-            sprite->data[3] -= 128;
-            if (sprite->data[2] != 0)
-                SetOamMatrix(sprite->data[1], -sprite->data[3], 0, 0, sprite->data[3]);
+            sprite->sScale -= 128;
+            if (sprite->sFlipX != 0)
+                SetOamMatrix(sprite->sMatrixNum, -sprite->sScale, 0, 0, sprite->sScale);
             else
-                SetOamMatrix(sprite->data[1], sprite->data[3], 0, 0, sprite->data[3]);
+                SetOamMatrix(sprite->sMatrixNum, sprite->sScale, 0, 0, sprite->sScale);
         }
         else
         {
-            if (sprite->data[2] != 0)
-                SetOamMatrix(sprite->data[1], -256, 0, 0, 256);
+            if (sprite->sFlipX != 0)
+                SetOamMatrix(sprite->sMatrixNum, -256, 0, 0, 256);
             else
-                SetOamMatrix(sprite->data[1], 256, 0, 0, 256);
+                SetOamMatrix(sprite->sMatrixNum, 256, 0, 0, 256);
             sprite->sState++;
         }
         break;
     case 2:
         break;
     case 3:
-        sprite->data[4]++;
-        sprite->y2 = sprite->data[4] * sprite->data[4] / 32;
-        if (sprite->data[2] != 0)
-            sprite->x2 = sprite->data[4] / 4;
+        sprite->sMoveTimer++;
+        sprite->y2 = sprite->sMoveTimer * sprite->sMoveTimer / 32;
+        if (sprite->sFlipX != 0)
+            sprite->x2 = sprite->sMoveTimer / 4;
         else
-            sprite->x2 = -(sprite->data[4] / 4);
+            sprite->x2 = -(sprite->sMoveTimer / 4);
         break;
     }
 }
@@ -2282,8 +2327,8 @@ static void SpriteCB_IntroTrainer(struct Sprite *sprite)
         else
         {
             StartSpriteAnim(sprite, 1);
-            sprite->data[6] = CreateSprite(&sSpriteTemplate_IntroFlyingPokeball, 16, 104, 100);
-            sprite->data[7] = CreateSprite(&sSpriteTemplate_IntroFlyingPokeball, 12, 106, 101);
+            sprite->sTorchicBallId = CreateSprite(&sSpriteTemplate_IntroFlyingPokeball, 16, 104, 100);
+            sprite->sMudkipBallId = CreateSprite(&sSpriteTemplate_IntroFlyingPokeball, 12, 106, 101);
             sprite->sState = 1;
         }
         break;
@@ -2291,8 +2336,8 @@ static void SpriteCB_IntroTrainer(struct Sprite *sprite)
         break;
     case 2:
         StartSpriteAnim(sprite, 2);
-        gSprites[sprite->data[6]].data[0] = 1;
-        gSprites[sprite->data[7]].data[0] = 2;
+        gSprites[sprite->sTorchicBallId].sState = 1;
+        gSprites[sprite->sMudkipBallId].sState = 2;
         sprite->sState++;
         break;
     case 3:
@@ -2311,24 +2356,24 @@ static void SpriteCB_IntroTrainer(struct Sprite *sprite)
     {
         s16 ballY, ballX;
 
-        ballX = gSprites[sprite->data[6]].x + gSprites[sprite->data[6]].x2;
-        ballY = gSprites[sprite->data[6]].y + gSprites[sprite->data[6]].y2;
-        DestroySprite(&gSprites[sprite->data[6]]);
-        sprite->data[6] = CreateIntroBattleMonSprite(SPECIES_TORCHIC, ballX, ballY, 2, 1);
-        gSprites[sprite->data[6]].callback = SpriteCB_IntroPartnerPokemon;
-        gSprites[sprite->data[6]].invisible = TRUE;
-        gSprites[sprite->data[6]].data[1] = 1;
-        gSprites[sprite->data[6]].data[2] = 1;
+        ballX = gSprites[sprite->sTorchicBallId].x + gSprites[sprite->sTorchicBallId].x2;
+        ballY = gSprites[sprite->sTorchicBallId].y + gSprites[sprite->sTorchicBallId].y2;
+        DestroySprite(&gSprites[sprite->sTorchicBallId]);
+        sprite->sTorchicSpriteId = CreateIntroBattleMonSprite(SPECIES_TORCHIC, ballX, ballY, 2, 1);
+        gSprites[sprite->sTorchicSpriteId].callback = SpriteCB_IntroPartnerPokemon;
+        gSprites[sprite->sTorchicSpriteId].invisible = TRUE;
+        gSprites[sprite->sTorchicSpriteId].sMatrixNum = 1;
+        gSprites[sprite->sTorchicSpriteId].sFlipX = 1;
         CreateIntroBurstParticles(ballX, ballY);
 
-        ballX = gSprites[sprite->data[7]].x + gSprites[sprite->data[7]].x2;
-        ballY = gSprites[sprite->data[7]].y + gSprites[sprite->data[7]].y2;
-        DestroySprite(&gSprites[sprite->data[7]]);
-        sprite->data[7] = CreateIntroBattleMonSprite(SPECIES_MUDKIP, ballX, ballY, 3, 1);
-        gSprites[sprite->data[7]].callback = SpriteCB_IntroPartnerPokemon;
-        gSprites[sprite->data[7]].invisible = TRUE;
-        gSprites[sprite->data[7]].data[1] = 2;
-        gSprites[sprite->data[7]].data[2] = 0;
+        ballX = gSprites[sprite->sMudkipBallId].x + gSprites[sprite->sMudkipBallId].x2;
+        ballY = gSprites[sprite->sMudkipBallId].y + gSprites[sprite->sMudkipBallId].y2;
+        DestroySprite(&gSprites[sprite->sMudkipBallId]);
+        sprite->sMudkipSpriteId = CreateIntroBattleMonSprite(SPECIES_MUDKIP, ballX, ballY, 3, 1);
+        gSprites[sprite->sMudkipSpriteId].callback = SpriteCB_IntroPartnerPokemon;
+        gSprites[sprite->sMudkipSpriteId].invisible = TRUE;
+        gSprites[sprite->sMudkipSpriteId].sMatrixNum = 2;
+        gSprites[sprite->sMudkipSpriteId].sFlipX = 0;
         CreateIntroBurstParticles(ballX, ballY);
 
         BeginNormalPaletteFade(0xFF0000, 0, 16, 16, RGB(31, 23, 31));
@@ -2336,16 +2381,30 @@ static void SpriteCB_IntroTrainer(struct Sprite *sprite)
         break;
     }
     case 5:
-        gSprites[sprite->data[6]].data[0] = 3;
-        gSprites[sprite->data[7]].data[0] = 3;
+        gSprites[sprite->sTorchicSpriteId].sState = 3;
+        gSprites[sprite->sMudkipSpriteId].sState = 3;
         break;
     case 6:
-        DestroySprite(&gSprites[sprite->data[6]]);
-        DestroySprite(&gSprites[sprite->data[7]]);
+        DestroySprite(&gSprites[sprite->sTorchicSpriteId]);
+        DestroySprite(&gSprites[sprite->sMudkipSpriteId]);
         DestroySprite(sprite);
         break;
     }
 }
+
+#undef sMatrixNum
+#undef sFlipX
+#undef sDelay
+#undef sScale
+#undef sMoveTimer
+#undef sTorchicBallId
+#undef sMudkipBallId
+#undef sTorchicSpriteId
+#undef sMudkipSpriteId
+
+#define sTimer               data[1]
+#define sStartX              data[6]
+#define sStartY              data[7]
 
 static void SpriteCB_IntroOpposingPokemonBattle(struct Sprite *sprite)
 {
@@ -2360,20 +2419,20 @@ static void SpriteCB_IntroOpposingPokemonBattle(struct Sprite *sprite)
         }
         else
         {
-            sprite->data[6] = sprite->x;
-            sprite->data[7] = sprite->y;
+            sprite->sStartX = sprite->x;
+            sprite->sStartY = sprite->y;
             sprite->x += sprite->x2;
             sprite->y += sprite->y2;
             sprite->x2 = 0;
             sprite->y2 = 0;
             sprite->sState = 1;
-            sprite->data[1] = 0;
+            sprite->sTimer = 0;
         }
         break;
     case 1:
-        if (!(sprite->data[1] & 1))
+        if (!(sprite->sTimer & 1))
         {
-            if (sprite->data[1] & 2)
+            if (sprite->sTimer & 2)
             {
                 sprite->x2 = -1;
                 sprite->y2 = 1;
@@ -2384,18 +2443,18 @@ static void SpriteCB_IntroOpposingPokemonBattle(struct Sprite *sprite)
                 sprite->y2 = 0;
             }
         }
-        sprite->data[1]++;
+        sprite->sTimer++;
         break;
     case 2:
         sprite->invisible = TRUE;
-        sprite->x = sprite->data[6];
-        sprite->y = sprite->data[7];
+        sprite->x = sprite->sStartX;
+        sprite->y = sprite->sStartY;
         sprite->x2 = 0;
         sprite->y2 = 0;
         break;
     case 3:
         sprite->invisible = FALSE;
-        sprite->data[1]++;
+        sprite->sTimer++;
         //fall through
     case 4:
         if (sprite->x2 > -56)
@@ -2428,20 +2487,20 @@ static void SpriteCB_IntroPartnerPokemonBattle(struct Sprite *sprite)
         }
         else
         {
-            sprite->data[6] = sprite->x;
-            sprite->data[7] = sprite->y;
+            sprite->sStartX = sprite->x;
+            sprite->sStartY = sprite->y;
             sprite->x += sprite->x2;
             sprite->y += sprite->y2;
             sprite->x2 = 0;
             sprite->y2 = 0;
             sprite->sState = 1;
-            sprite->data[1] = 0;
+            sprite->sTimer = 0;
         }
         break;
     case 1:
-        if (!(sprite->data[1] & 1))
+        if (!(sprite->sTimer & 1))
         {
-            if (sprite->data[1] & 2)
+            if (sprite->sTimer & 2)
             {
                 sprite->x2 = 1;
                 sprite->y2 = -1;
@@ -2452,18 +2511,18 @@ static void SpriteCB_IntroPartnerPokemonBattle(struct Sprite *sprite)
                 sprite->y2 = 0;
             }
         }
-        sprite->data[1]++;
+        sprite->sTimer++;
         break;
     case 2:
         sprite->invisible = TRUE;
-        sprite->x = sprite->data[6];
-        sprite->y = sprite->data[7];
+        sprite->x = sprite->sStartX;
+        sprite->y = sprite->sStartY;
         sprite->x2 = 0;
         sprite->y2 = 0;
         break;
     case 3:
         sprite->invisible = FALSE;
-        sprite->data[1]++;
+        sprite->sTimer++;
         //fall through
     case 4:
         if (sprite->x2 < 56)
@@ -2483,11 +2542,20 @@ static void SpriteCB_IntroPartnerPokemonBattle(struct Sprite *sprite)
     }
 }
 
+#undef sTimer
+#undef sStartX
+#undef sStartY
+
+#define sSinIdx              data[2]
+#define sRot                 data[3]
+#define sRotSpeed            data[4]
+#define sTimer               data[7]
+
 static void SpriteCB_IntroFlyingPokeball(struct Sprite *sprite)
 {
     u16 sinVal, cosVal;
 
-    sprite->data[7]++;
+    sprite->sTimer++;
     switch (sprite->sState)
     {
     case 0:
@@ -2497,46 +2565,57 @@ static void SpriteCB_IntroFlyingPokeball(struct Sprite *sprite)
         sprite->oam.affineMode = ST_OAM_AFFINE_NORMAL;
         sprite->oam.matrixNum = 1;
         sprite->sState = 10;
-        sprite->data[4] = 36;
+        sprite->sRotSpeed = 36;
         //fall through
     case 10:
         if (sprite->x <= 144)
         {
             sprite->x += 4;
             sprite->y -= 1;
-            sprite->y2 = -Sin((u8)sprite->data[2], 24);
-            sprite->data[2] += 4;
+            sprite->y2 = -Sin((u8)sprite->sSinIdx, 24);
+            sprite->sSinIdx += 4;
         }
-        sprite->data[3] -= sprite->data[4];
-        if ((sprite->data[7] & 1) && sprite->data[4] != 0)
-            sprite->data[4]--;
-        sinVal = gSineTable[(u8)sprite->data[3]];
-        cosVal = gSineTable[(u8)(sprite->data[3] + 64)];
+        sprite->sRot -= sprite->sRotSpeed;
+        if ((sprite->sTimer & 1) && sprite->sRotSpeed != 0)
+            sprite->sRotSpeed--;
+        sinVal = gSineTable[(u8)sprite->sRot];
+        cosVal = gSineTable[(u8)(sprite->sRot + 64)];
         SetOamMatrix(1, cosVal, sinVal, -sinVal, cosVal);
         break;
     case 2:
         sprite->oam.affineMode = ST_OAM_AFFINE_NORMAL;
         sprite->oam.matrixNum = 2;
         sprite->sState = 20;
-        sprite->data[4] = 36;
+        sprite->sRotSpeed = 36;
         //fall through
     case 20:
         if (sprite->x <= 96)
         {
             sprite->x += 3;
             sprite->y -= 1;
-            sprite->y2 = -Sin((u8)sprite->data[2], 24);
-            sprite->data[2] += 4;
+            sprite->y2 = -Sin((u8)sprite->sSinIdx, 24);
+            sprite->sSinIdx += 4;
         }
-        sprite->data[3] -= sprite->data[4];
-        if ((sprite->data[7] & 1) && sprite->data[4] != 0)
-            sprite->data[4]--;
-        sinVal = gSineTable[(u8)sprite->data[3]];
-        cosVal = gSineTable[(u8)(sprite->data[3] + 64)];
+        sprite->sRot -= sprite->sRotSpeed;
+        if ((sprite->sTimer & 1) && sprite->sRotSpeed != 0)
+            sprite->sRotSpeed--;
+        sinVal = gSineTable[(u8)sprite->sRot];
+        cosVal = gSineTable[(u8)(sprite->sRot + 64)];
         SetOamMatrix(2, cosVal, sinVal, -sinVal, cosVal);
         break;
     }
 }
+
+#undef sSinIdx
+#undef sRot
+#undef sRotSpeed
+#undef sTimer
+
+#define sParticleId          data[0]
+#define sRotSpeed            data[1]
+#define sRadiusAngle         data[2]
+#define sRot                 data[3]
+#define sTimer               data[7]
 
 static void SpriteCB_IntroBurstParticle(struct Sprite *sprite)
 {
@@ -2544,27 +2623,27 @@ static void SpriteCB_IntroBurstParticle(struct Sprite *sprite)
     u16 sinVal;
     u16 cosVal;
 
-    sprite->data[7]++;
-    if (sprite->data[7] & 1)
+    sprite->sTimer++;
+    if (sprite->sTimer & 1)
         sprite->invisible = FALSE;
     else
         sprite->invisible = TRUE;
-    if (sprite->data[2] >= 64)
+    if (sprite->sRadiusAngle >= 64)
     {
         DestroySprite(sprite);
         return;
     }
-    sprite->data[2] += 2;
-    radius = Sin((u8)sprite->data[2], 40);
-    sprite->x2 = Cos((u8)(sprite->data[0] * 32), radius);
-    sprite->y2 = Sin((u8)(sprite->data[0] * 32), radius);
-    if (sprite->data[0] == 0)
+    sprite->sRadiusAngle += 2;
+    radius = Sin((u8)sprite->sRadiusAngle, 40);
+    sprite->x2 = Cos((u8)(sprite->sParticleId * 32), radius);
+    sprite->y2 = Sin((u8)(sprite->sParticleId * 32), radius);
+    if (sprite->sParticleId == 0)
     {
-        sprite->data[3] -= sprite->data[1];
-        if ((sprite->data[7] & 1) && sprite->data[1] != 0)
-            sprite->data[1]--;
-        sinVal = gSineTable[(u8)sprite->data[3]];
-        cosVal = gSineTable[(u8)(sprite->data[3] + 64)];
+        sprite->sRot -= sprite->sRotSpeed;
+        if ((sprite->sTimer & 1) && sprite->sRotSpeed != 0)
+            sprite->sRotSpeed--;
+        sinVal = gSineTable[(u8)sprite->sRot];
+        cosVal = gSineTable[(u8)(sprite->sRot + 64)];
         SetOamMatrix(16, cosVal, sinVal, -sinVal, cosVal);
     }
 }
@@ -2579,10 +2658,16 @@ static void CreateIntroBurstParticles(u16 x, u16 y)
         spriteId = CreateSprite(&sSpriteTemplate_IntroBurstParticle, x, y, 0);
         gSprites[spriteId].oam.affineMode = ST_OAM_AFFINE_NORMAL;
         gSprites[spriteId].oam.matrixNum = 16;
-        gSprites[spriteId].data[0] = i;
-        gSprites[spriteId].data[1] = 32;
+        gSprites[spriteId].sParticleId = i;
+        gSprites[spriteId].sRotSpeed = 32;
     }
 }
+
+#undef sParticleId
+#undef sRotSpeed
+#undef sRadiusAngle
+#undef sRot
+#undef sTimer
 
 #define sMonSpriteId     data[0]
 #define sTimer           data[7]
@@ -2900,9 +2985,12 @@ static void InitIntroMudkipAttackAnim(u8 monSpriteId)
 #undef sBobAngle
 #undef sScaleAngle
 
+#define sScaleAngle          data[1]
+#define sTimer               data[7]
+
 static void SpriteCB_IntroBattleFlash(struct Sprite *sprite)
 {
-    u16 foo;
+    u16 scale;
     switch (sprite->sState)
     {
     case 0:
@@ -2911,23 +2999,26 @@ static void SpriteCB_IntroBattleFlash(struct Sprite *sprite)
         sprite->oam.affineMode = ST_OAM_AFFINE_DOUBLE;
         sprite->oam.matrixNum = 18;
         CalcCenterToCornerVec(sprite, SPRITE_SHAPE(64x64), SPRITE_SIZE(64x64), ST_OAM_AFFINE_DOUBLE);
-        sprite->data[1] = 0;
+        sprite->sScaleAngle = 0;
         sprite->sState = 1;
         //fall through
     case 1:
-        sprite->data[7]++;
-        if (sprite->data[7] & 1)
+        sprite->sTimer++;
+        if (sprite->sTimer & 1)
         {
             sprite->invisible = TRUE;
         }
         else
         {
             sprite->invisible = FALSE;
-            if (sprite->data[1] < 64)
-                sprite->data[1]++;
+            if (sprite->sScaleAngle < 64)
+                sprite->sScaleAngle++;
         }
-        foo = 256 - gSineTable[(u8)sprite->data[1]] / 2;
-        SetOamMatrix(18, foo, 0, 0, foo);
+        scale = 256 - gSineTable[(u8)sprite->sScaleAngle] / 2;
+        SetOamMatrix(18, scale, 0, 0, scale);
         break;
     }
 }
+
+#undef sScaleAngle
+#undef sTimer
