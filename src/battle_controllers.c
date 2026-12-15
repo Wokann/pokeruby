@@ -500,7 +500,6 @@ void Task_HandleSendLinkBuffersData(u8 taskId)
     }
 }
 
-//fix me
 void TryReceiveLinkBattleData(void)
 {
     u8 i;  //r4
@@ -881,8 +880,7 @@ static void UNUSED BtlController_EmitStopLowHpSoundAndFade(u8 bufferId)
     PrepareBufferDataTransfer(bufferId, gBattleBuffersTransferData, 4);
 }
 
-// FIXME: I think this function is supposed to take s16 as its second argument,
-// but battle_4.c expects u16
+// Why is hpValue unsigned when the player controller reads it as s16?
 void BtlController_EmitHealthBarUpdate(u8 bufferId, u16 hpValue)
 {
     gBattleBuffersTransferData[0] = CONTROLLER_HEALTHBARUPDATE;
@@ -892,8 +890,7 @@ void BtlController_EmitHealthBarUpdate(u8 bufferId, u16 hpValue)
     PrepareBufferDataTransfer(bufferId, gBattleBuffersTransferData, 4);
 }
 
-// FIXME: I think this function is supposed to take s16 as its third argument,
-// but battle_4.c expects u16
+// Why is expPoints unsigned when the player controller reads it as s16?
 void BtlController_EmitExpUpdate(u8 bufferId, u8 partyId, u16 expPoints)
 {
     gBattleBuffersTransferData[0] = CONTROLLER_EXPUPDATE;
