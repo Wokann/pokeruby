@@ -17,10 +17,10 @@
 
 
 static void AnimUnusedBagSteal(struct Sprite *);
+static void AnimUnusedBagSteal_Step(struct Sprite *);
 static void AnimBite(struct Sprite *);
 static void AnimTearDrop(struct Sprite *);
 static void AnimClawSlash(struct Sprite *);
-static void AnimUnusedBagSteal_Step(struct Sprite *);
 static void AnimTask_AttackerFadeToInvisible_Step(u8 taskId);
 static void AnimTask_AttackerFadeFromInvisible_Step(u8 taskId);
 static void AnimBite_Step1(struct Sprite *);
@@ -28,8 +28,8 @@ static void AnimBite_Step2(struct Sprite *);
 static void AnimTearDrop_Step(struct Sprite *);
 static void AnimTask_MoveAttackerMementoShadow_Step(u8 taskId);
 static void AnimTask_MoveTargetMementoShadow_Step(u8 taskId);
-static void SetAllBattlersSpritePriority(u8);
 static void DoMementoShadowEffect(struct Task *);
+static void SetAllBattlersSpritePriority(u8);
 static void AnimTask_MetallicShine_Step(u8 taskId);
 
 // Unused
@@ -240,7 +240,7 @@ void AnimTask_AttackerFadeFromInvisible(u8 taskId)
     REG_BLDALPHA = BLDALPHA_BLEND(0, 16);
 }
 
-void AnimTask_AttackerFadeFromInvisible_Step(u8 taskId)
+static void AnimTask_AttackerFadeFromInvisible_Step(u8 taskId)
 {
     u8 blendA = gTasks[taskId].data[1] >> 8;
     u8 blendB = gTasks[taskId].data[1];
