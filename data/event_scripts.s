@@ -1289,19 +1289,16 @@ Common_EventScript_NopReturn:: @ 81A14DC
 
 	.include "data/scripts/day_care.inc"
 
-	.include "data/scripts/magma_chimney.inc"
+	MtChimney_LeaderScripts
 	.include "data/scripts/magma_summit.inc"
+	MtChimney_TeamText
 
 .ifdef GERMAN
-	.include "data/text/german/aqua_chimney.inc"
-	.include "data/text/german/magma_chimney.inc"
 	.include "data/maps/SeafloorCavern_Room9/text_de.inc"
 	.include "data/text/german/aqua_settled.inc"
 	.include "data/text/german/magma_settled.inc"
 	.include "data/maps/MtPyre_Summit/text_de.inc"
 .else
-	.include "data/text/aqua_chimney.inc"
-	.include "data/text/magma_chimney.inc"
 	.include "data/maps/SeafloorCavern_Room9/text.inc"
 	.include "data/text/aqua_settled.inc"
 	.include "data/text/magma_settled.inc"
