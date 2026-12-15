@@ -45,8 +45,8 @@ extern const u16 gDebugEnigmaBerry_Pal[];
 
 void RefreshCurrentBagItemSlot(void);
 void FillTilemapRectFixedWidth(u16 *tilemap, u8 left, u8 top, u8 width, u8 height, u16 tile);
-void ConvertIntToItemQuantityString(u8 *, u16, enum StringConvertMode, u8);
-void PrintItemQuantityAt(u16 value, enum StringConvertMode mode, u8 left, u8 top, u8 digits);
+void ConvertIntToItemQuantityString(u8 *dest, u16 quantity, enum StringConvertMode mode, u8 digits);
+void PrintItemQuantityAt(u16 quantity, enum StringConvertMode mode, u8 left, u8 top, u8 digits);
 void CB2_ReturnToBagMenuPocket(void);
 void CleanUpOverworldMessage(u8);
 void ExecuteItemUseFromBlackPalette(void);

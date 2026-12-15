@@ -1063,19 +1063,19 @@ static void AddSelectIconToRegisteredItem(void)
     MoveSelectIcon(gBagPocketScrollStates[sCurrentBagPocket].cursorPosition);
 }
 
-void ConvertIntToItemQuantityString(u8 *dest, u16 value, enum StringConvertMode mode, u8 digits)
+void ConvertIntToItemQuantityString(u8 *dest, u16 quantity, enum StringConvertMode mode, u8 digits)
 {
     *dest++ = CHAR_MULT_SIGN;
     dest[0] = EXT_CTRL_CODE_BEGIN;
     dest[1] = EXT_CTRL_CODE_MIN_LETTER_SPACING;
     dest[2] = 6;
     dest += 3;
-    ConvertIntToDecimalStringN(dest, value, mode, digits);
+    ConvertIntToDecimalStringN(dest, quantity, mode, digits);
 }
 
-void PrintItemQuantityAt(u16 value, enum StringConvertMode mode, u8 left, u8 top, u8 digits)
+void PrintItemQuantityAt(u16 quantity, enum StringConvertMode mode, u8 left, u8 top, u8 digits)
 {
-    ConvertIntToItemQuantityString(gStringVar1, value, mode, digits);
+    ConvertIntToItemQuantityString(gStringVar1, quantity, mode, digits);
     Menu_PrintText(gStringVar1, left, top);
 }
 
