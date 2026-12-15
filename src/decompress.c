@@ -71,8 +71,8 @@ void HandleLoadSpecialPokePic(const struct CompressedSpriteSheet *src, u32 picDi
 {
     bool8 isFrontPic;
 
-    // gMonSpriteGfx_Sprite_ptr appears to be a list of pointers to locations to store poke pics for back and front pic here. the first and third pointers are used for back while the others are used for front.
-    if (dest == gMonSpriteGfx_Sprite_ptr[0] || dest == gMonSpriteGfx_Sprite_ptr[2])
+    // gMonSpriteGfxPtrs appears to be a list of pointers to locations to store poke pics for back and front pic here. the first and third pointers are used for back while the others are used for front.
+    if (dest == gMonSpriteGfxPtrs[0] || dest == gMonSpriteGfxPtrs[2])
         isFrontPic = FALSE; // backPic
     else
         isFrontPic = TRUE; // frontPic

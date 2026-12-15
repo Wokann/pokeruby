@@ -284,7 +284,7 @@ void BattleLoadOpponentMonSpriteGfx(struct Pokemon *mon, u8 battler)
       gMonFrontPicCoords[species].size,
       gMonFrontPicCoords[species].y_offset,
       eBattleInterfaceGfxBuffer,
-      gMonSpriteGfx_Sprite_ptr[position],
+      gMonSpriteGfxPtrs[position],
       species,
       currentPersonality);
     paletteOffset = OBJ_PLTT_ID(battler);
@@ -336,7 +336,7 @@ void BattleLoadPlayerMonSpriteGfx(struct Pokemon *mon, u8 battler)
       gMonBackPicCoords[species].size,
       gMonBackPicCoords[species].y_offset,
       eBattleInterfaceGfxBuffer,
-      gMonSpriteGfx_Sprite_ptr[position],
+      gMonSpriteGfxPtrs[position],
       species,
       currentPersonality);
     paletteOffset = OBJ_PLTT_ID(battler);
@@ -379,9 +379,9 @@ void DecompressTrainerFrontPic(u16 frontPicId, u8 battler)
       gTrainerFrontPicCoords[frontPicId].size,
       gTrainerFrontPicCoords[frontPicId].y_offset,
       eBattleInterfaceGfxBuffer,
-      gMonSpriteGfx_Sprite_ptr[position],
+      gMonSpriteGfxPtrs[position],
       SPECIES_NONE);
-    spriteSheet.data = (const u32 *)(gMonSpriteGfx_Sprite_ptr[position]);
+    spriteSheet.data = (const u32 *)(gMonSpriteGfxPtrs[position]);
     spriteSheet.size = gTrainerFrontPicTable[frontPicId].size;
     spriteSheet.tag = gTrainerFrontPicTable[frontPicId].tag;
     LoadCompressedSpriteSheet(&spriteSheet);
@@ -398,7 +398,7 @@ void DecompressTrainerBackPic(u16 backPicId, u8 battler)
       gTrainerBackPicCoords[backPicId].size,
       gTrainerBackPicCoords[backPicId].y_offset,
       eBattleInterfaceGfxBuffer,
-      gMonSpriteGfx_Sprite_ptr[position],
+      gMonSpriteGfxPtrs[position],
       SPECIES_NONE);
     LoadCompressedPalette(gTrainerBackPicPaletteTable[backPicId].data, OBJ_PLTT_ID(battler), PLTT_SIZE_4BPP);
 }
@@ -633,7 +633,7 @@ void HandleSpeciesGfxDataChange(u8 battlerAtk, u8 battlerDef, bool8 castform)
               gMonBackPicCoords[targetSpecies].size,
               gMonBackPicCoords[targetSpecies].y_offset,
               eBattleInterfaceGfxBuffer,
-              gMonSpriteGfx_Sprite_ptr[B_POSITION_PLAYER_LEFT],
+              gMonSpriteGfxPtrs[B_POSITION_PLAYER_LEFT],
               targetSpecies,
                 gContestResources__moveAnim.targetPersonality);
         }
@@ -653,7 +653,7 @@ void HandleSpeciesGfxDataChange(u8 battlerAtk, u8 battlerDef, bool8 castform)
                   gMonBackPicCoords[targetSpecies].size,
                   gMonBackPicCoords[targetSpecies].y_offset,
                   eBattleInterfaceGfxBuffer,
-                  gMonSpriteGfx_Sprite_ptr[position],
+                  gMonSpriteGfxPtrs[position],
                   targetSpecies,
                   gTransformedPersonalities[battlerAtk]);
             }
@@ -666,12 +666,12 @@ void HandleSpeciesGfxDataChange(u8 battlerAtk, u8 battlerDef, bool8 castform)
                   gMonFrontPicCoords[targetSpecies].size,
                   gMonFrontPicCoords[targetSpecies].y_offset,
                   eBattleInterfaceGfxBuffer,
-                  gMonSpriteGfx_Sprite_ptr[position],
+                  gMonSpriteGfxPtrs[position],
                   targetSpecies,
                   gTransformedPersonalities[battlerAtk]);
             }
         }
-        DmaCopy32Defvars(3, gMonSpriteGfx_Sprite_ptr[position], (void *)(OBJ_VRAM0 + gSprites[gBattlerSpriteIds[battlerAtk]].oam.tileNum * TILE_SIZE_4BPP), MON_PIC_SIZE);
+        DmaCopy32Defvars(3, gMonSpriteGfxPtrs[position], (void *)(OBJ_VRAM0 + gSprites[gBattlerSpriteIds[battlerAtk]].oam.tileNum * TILE_SIZE_4BPP), MON_PIC_SIZE);
         paletteOffset = OBJ_PLTT_ID(battlerAtk);
         lzPaletteData = GetMonSpritePalFromSpeciesAndPersonality(targetSpecies, otId, personalityValue);
         LZDecompressWram(lzPaletteData, gSharedMem);
@@ -710,15 +710,15 @@ void BattleLoadSubstituteOrMonSpriteGfx(u8 battler, bool8 loadMonSprite)
         else
             position = GetBattlerPosition(battler);
         if (IsContest())
-            LZDecompressVram(gSubstituteDollBackGfx, gMonSpriteGfx_Sprite_ptr[position]);
+            LZDecompressVram(gSubstituteDollBackGfx, gMonSpriteGfxPtrs[position]);
         else if (GetBattlerSide(battler) != B_SIDE_PLAYER)
-            LZDecompressVram(gSubstituteDollFrontGfx, gMonSpriteGfx_Sprite_ptr[position]);
+            LZDecompressVram(gSubstituteDollFrontGfx, gMonSpriteGfxPtrs[position]);
         else
-            LZDecompressVram(gSubstituteDollBackGfx, gMonSpriteGfx_Sprite_ptr[position]);
+            LZDecompressVram(gSubstituteDollBackGfx, gMonSpriteGfxPtrs[position]);
         // There is probably a way to do this without all the temp variables, but I couldn't figure it out.
         palOffset = PLTT_ID(battler);
         substituteDollPal = gSubstituteDollPal;
-        firstFrame = gMonSpriteGfx_Sprite_ptr[position];
+        firstFrame = gMonSpriteGfxPtrs[position];
         for (i = 0; i < MAX_MON_PIC_FRAMES - 1; i++)
             DmaCopy32(3, firstFrame, firstFrame + i * MON_PIC_SIZE + MON_PIC_SIZE, MON_PIC_SIZE);
         LoadCompressedPalette(substituteDollPal, OBJ_PLTT_OFFSET + palOffset, PLTT_SIZE_4BPP);

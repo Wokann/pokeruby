@@ -3190,7 +3190,7 @@ u8 CreateUnusedContestantFrontSprite(void)
         gMonFrontPicCoords[species].size,
         gMonFrontPicCoords[species].y_offset,
         (void *)EWRAM,
-        gMonSpriteGfx_Sprite_ptr[1],
+        gMonSpriteGfxPtrs[1],
         species);
     LoadCompressedPalette(gMonPaletteTable[species].data, OBJ_PLTT_ID(1), PLTT_SIZE_4BPP);
     SetMultiuseSpriteTemplateToPokemon(gContestMons[gContestPlayerMonIndex].species, B_POSITION_OPPONENT_LEFT);
@@ -3216,7 +3216,7 @@ u8 CreateContestantSprite(u16 species, u32 otId, u32 personality)
         gMonBackPicCoords[species].size,
         gMonBackPicCoords[species].y_offset,
         (void *)EWRAM,
-        gMonSpriteGfx_Sprite_ptr[0],
+        gMonSpriteGfxPtrs[0],
         species,
         personality);
     lzPaletteData = GetMonSpritePalFromSpeciesAndPersonality(species, otId, personality);
