@@ -106,21 +106,21 @@ static void DrawWholeMapViewInternal(int x, int y, const struct MapLayout *mapLa
 {
     u8 i;
     u8 j;
-    u32 r6;
-    u8 temp;
+    u32 rowOffset;
+    u8 tileOffset;
 
     for (i = 0; i < 32; i += 2)
     {
-        temp = sFieldCameraOffset.yTileOffset + i;
-        if (temp >= 32)
-            temp -= 32;
-        r6 = temp * 32;
+        tileOffset = sFieldCameraOffset.yTileOffset + i;
+        if (tileOffset >= 32)
+            tileOffset -= 32;
+        rowOffset = tileOffset * 32;
         for (j = 0; j < 32; j += 2)
         {
-            temp = sFieldCameraOffset.xTileOffset + j;
-            if (temp >= 32)
-                temp -= 32;
-            DrawMetatileAt(mapLayout, r6 + temp, x + j / 2, y + i / 2);
+            tileOffset = sFieldCameraOffset.xTileOffset + j;
+            if (tileOffset >= 32)
+                tileOffset -= 32;
+            DrawMetatileAt(mapLayout, rowOffset + tileOffset, x + j / 2, y + i / 2);
         }
     }
 }
@@ -143,66 +143,66 @@ static void RedrawMapSlicesForCameraUpdate(struct FieldCameraOffset *cameraOffse
 static void RedrawMapSliceNorth(struct FieldCameraOffset *cameraOffset, const struct MapLayout *mapLayout)
 {
     u8 i;
-    u8 temp;
-    u32 r7;
+    u8 tileOffset;
+    u32 rowOffset;
 
-    temp = cameraOffset->yTileOffset + 28;
-    if (temp >= 32)
-        temp -= 32;
-    r7 = temp * 32;
+    tileOffset = cameraOffset->yTileOffset + 28;
+    if (tileOffset >= 32)
+        tileOffset -= 32;
+    rowOffset = tileOffset * 32;
     for (i = 0; i < 32; i += 2)
     {
-        temp = cameraOffset->xTileOffset + i;
-        if (temp >= 32)
-            temp -= 32;
-        DrawMetatileAt(mapLayout, r7 + temp, gSaveBlock1.pos.x + i / 2, gSaveBlock1.pos.y + 14);
+        tileOffset = cameraOffset->xTileOffset + i;
+        if (tileOffset >= 32)
+            tileOffset -= 32;
+        DrawMetatileAt(mapLayout, rowOffset + tileOffset, gSaveBlock1.pos.x + i / 2, gSaveBlock1.pos.y + 14);
     }
 }
 
 static void RedrawMapSliceSouth(struct FieldCameraOffset *cameraOffset, const struct MapLayout *mapLayout)
 {
     u8 i;
-    u8 temp;
-    u32 r7 = cameraOffset->yTileOffset * 32;
+    u8 tileOffset;
+    u32 rowOffset = cameraOffset->yTileOffset * 32;
 
     for (i = 0; i < 32; i += 2)
     {
-        temp = cameraOffset->xTileOffset + i;
-        if (temp >= 32)
-            temp -= 32;
-        DrawMetatileAt(mapLayout, r7 + temp, gSaveBlock1.pos.x + i / 2, gSaveBlock1.pos.y);
+        tileOffset = cameraOffset->xTileOffset + i;
+        if (tileOffset >= 32)
+            tileOffset -= 32;
+        DrawMetatileAt(mapLayout, rowOffset + tileOffset, gSaveBlock1.pos.x + i / 2, gSaveBlock1.pos.y);
     }
 }
 
 static void RedrawMapSliceEast(struct FieldCameraOffset *cameraOffset, const struct MapLayout *mapLayout)
 {
     u8 i;
-    u8 temp;
-    u32 r6 = cameraOffset->xTileOffset;
+    u8 tileOffset;
+    u32 columnOffset = cameraOffset->xTileOffset;
 
     for (i = 0; i < 32; i += 2)
     {
-        temp = cameraOffset->yTileOffset + i;
-        if (temp >= 32)
-            temp -= 32;
-        DrawMetatileAt(mapLayout, temp * 32 + r6, gSaveBlock1.pos.x, gSaveBlock1.pos.y + i / 2);
+        tileOffset = cameraOffset->yTileOffset + i;
+        if (tileOffset >= 32)
+            tileOffset -= 32;
+        DrawMetatileAt(mapLayout, tileOffset * 32 + columnOffset, gSaveBlock1.pos.x, gSaveBlock1.pos.y + i / 2);
     }
 }
 
 static void RedrawMapSliceWest(struct FieldCameraOffset *cameraOffset, const struct MapLayout *mapLayout)
 {
     u8 i;
-    u8 temp;
-    u8 r5 = cameraOffset->xTileOffset + 28;
+    u8 tileOffset;
+    u8 columnOffset = cameraOffset->xTileOffset + 28;
 
-    if (r5 >= 32)
-        r5 -= 32;
+    if (columnOffset >= 32)
+        columnOffset -= 32;
     for (i = 0; i < 32; i += 2)
     {
-        temp = cameraOffset->yTileOffset + i;
-        if (temp >= 32)
-            temp -= 32;
-        DrawMetatileAt(mapLayout, temp * 32 + r5, gSaveBlock1.pos.x + 14, gSaveBlock1.pos.y + i / 2);
+        tileOffset = cameraOffset->yTileOffset + i;
+        if (tileOffset >= 32)
+            tileOffset -= 32;
+        DrawMetatileAt(mapLayout, tileOffset * 32 + columnOffset, gSaveBlock1.pos.x + 14, gSaveBlock1.pos.y + i / 2);
     }
 }
 
