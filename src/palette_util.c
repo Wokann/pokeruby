@@ -240,7 +240,7 @@ void SetTilemapRect(u16 *dest, u16 *src, u8 left, u8 top, u8 width, u8 height)
 }
 
 
-void CableCarUtil_FillWrapped(void *dest, u16 value, u8 left, u8 top, u8 width, u8 height)
+void CableCarUtil_FillWrapped(void *dest, u16 tilemapEntry, u8 left, u8 top, u8 width, u8 height)
 {
     u8 i;
     u8 j;
@@ -251,7 +251,7 @@ void CableCarUtil_FillWrapped(void *dest, u16 value, u8 left, u8 top, u8 width, 
     {
         for (x = left, j = 0; j < width; j++)
         {
-            *(u16 *)&((u8 *)dest)[y * 64 + x * 2] = value;
+            *(u16 *)&((u8 *)dest)[y * 64 + x * 2] = tilemapEntry;
             x = (x + 1) % 32;
         }
         y = (y + 1) % 32;
