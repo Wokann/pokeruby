@@ -161,7 +161,7 @@ struct Contest
 {
     /*0x19204*/ u8 playerMoveChoice;
     /*0x19205*/ u8 appealNumber;
-    /*0x19206*/ u8 unk19206[CONTESTANT_COUNT];    // seems to only be used by an unref function
+    /*0x19206*/ u8 playerCodes[CONTESTANT_COUNT];
     /*0x1920A*/ bool16 unused1:1;
                 bool16 unused2:1;
                 bool16 unused3:1;

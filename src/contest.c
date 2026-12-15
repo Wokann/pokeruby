@@ -1073,7 +1073,7 @@ static void InitContestResources(void)
 
     memset(&eContest, 0, sizeof(eContest));
     for (i = 0; i < CONTESTANT_COUNT; i++)
-        eContest.unk19206[i] = 0xFF;
+        eContest.playerCodes[i] = 0xFF;
 
     for (i = 0; i < CONTESTANT_COUNT; i++)
         memset(&eContestantStatus[i], 0, sizeof(eContestantStatus[i]));
@@ -3744,29 +3744,29 @@ bool8 Contest_IsMonsTurnDisabled(u8 contestant)
 }
 
 UNUSED
-bool8 unref_sub_80AF5D0(u8 a, u8 b)
+bool8 TryRecordPlayerContestCode(u8 contestant, u8 code)
 {
     u8 i;
 
-    if (a != gContestPlayerMonIndex)
+    if (contestant != gContestPlayerMonIndex)
         return TRUE;
     for (i = 0; i < CONTESTANT_COUNT; i++)
     {
-        if (b == 3)
+        if (code == 3)
         {
             eContest.unused1 = TRUE;
             return TRUE;
         }
-        if (b == 4)
+        if (code == 4)
         {
             eContest.unused2 = TRUE;
             return TRUE;
         }
-        if (eContest.unk19206[i] == b)
+        if (eContest.playerCodes[i] == code)
             return TRUE;
-        if (eContest.unk19206[i] == 0xFF)
+        if (eContest.playerCodes[i] == 0xFF)
         {
-            eContest.unk19206[i] = b;
+            eContest.playerCodes[i] = code;
             return TRUE;
         }
     }
