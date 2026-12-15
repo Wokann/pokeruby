@@ -952,10 +952,10 @@ static void InterviewAfter_BravoTrainerBattleTowerProfile(void)
     bravoTrainerTower->defeatedSpecies = gSaveBlock2.battleTower.defeatedBySpecies;
     bravoTrainerTower->numFights = GetCurrentBattleTowerWinStreak(gSaveBlock2.battleTower.lastStreakLevelType);
     bravoTrainerTower->wonTheChallenge = gSaveBlock2.battleTower.battleOutcome;
-    if (gSaveBlock2.battleTower.lastStreakLevelType == 0)
+    if (gSaveBlock2.battleTower.lastStreakLevelType == FRONTIER_LVL_50)
         bravoTrainerTower->btLevel = FRONTIER_MAX_LEVEL_50;
     else
-        bravoTrainerTower->btLevel = 100;
+        bravoTrainerTower->btLevel = MAX_LEVEL;
     bravoTrainerTower->interviewResponse = gSpecialVar_0x8004;
     StorePlayerIdInNormalShow((TVShow *)bravoTrainerTower);
     bravoTrainerTower->playerLanguage = GAME_LANGUAGE;

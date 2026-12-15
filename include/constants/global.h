@@ -81,7 +81,9 @@
 #define PARTY_SIZE 6
 #define MULTI_PARTY_SIZE (PARTY_SIZE / 2)
 #define FRONTIER_PARTY_SIZE 3
-#define FRONTIER_LVL_50 0
+#define FRONTIER_LVL_50         0
+#define FRONTIER_LVL_100        1
+#define FRONTIER_LVL_MODE_COUNT 2
 
 #define MALE 0
 #define FEMALE 1

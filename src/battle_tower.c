@@ -280,7 +280,7 @@ void SetBattleTowerLobbyState(void)
     u8 numPendingChallenges = 0;
     s32 levelType;
 
-    for (levelType = 0; levelType < 2; levelType++)
+    for (levelType = FRONTIER_LVL_50; levelType < FRONTIER_LVL_MODE_COUNT; levelType++)
     {
         switch (gSaveBlock2.battleTower.challengeStatus[levelType])
         {
@@ -313,10 +313,10 @@ void SetBattleTowerLobbyState(void)
         }
     }
 
-    if ((gSaveBlock2.battleTower.challengeStatus[0] == BATTLE_TOWER_CHALLENGE_STATUS_BETWEEN_CHALLENGES
-      || gSaveBlock2.battleTower.challengeStatus[0] == BATTLE_TOWER_CHALLENGE_STATUS_PRIZE_BAG_FULL)
-     && (gSaveBlock2.battleTower.challengeStatus[1] == BATTLE_TOWER_CHALLENGE_STATUS_BETWEEN_CHALLENGES
-      || gSaveBlock2.battleTower.challengeStatus[1] == BATTLE_TOWER_CHALLENGE_STATUS_PRIZE_BAG_FULL))
+    if ((gSaveBlock2.battleTower.challengeStatus[FRONTIER_LVL_50] == BATTLE_TOWER_CHALLENGE_STATUS_BETWEEN_CHALLENGES
+      || gSaveBlock2.battleTower.challengeStatus[FRONTIER_LVL_50] == BATTLE_TOWER_CHALLENGE_STATUS_PRIZE_BAG_FULL)
+     && (gSaveBlock2.battleTower.challengeStatus[FRONTIER_LVL_100] == BATTLE_TOWER_CHALLENGE_STATUS_BETWEEN_CHALLENGES
+      || gSaveBlock2.battleTower.challengeStatus[FRONTIER_LVL_100] == BATTLE_TOWER_CHALLENGE_STATUS_PRIZE_BAG_FULL))
         VarSet(VAR_TEMP_CHALLENGE_STATUS, 5);
 
     ValidateBattleTowerRecordChecksums();
@@ -1241,9 +1241,9 @@ static void SaveCurrentWinStreak(void)
     if (gSaveBlock2.battleTower.recordWinStreaks[levelType] < winStreak)
         gSaveBlock2.battleTower.recordWinStreaks[levelType] = winStreak;
 
-    if (gSaveBlock2.battleTower.recordWinStreaks[0] > gSaveBlock2.battleTower.recordWinStreaks[1])
+    if (gSaveBlock2.battleTower.recordWinStreaks[FRONTIER_LVL_50] > gSaveBlock2.battleTower.recordWinStreaks[FRONTIER_LVL_100])
     {
-        winStreak = gSaveBlock2.battleTower.recordWinStreaks[0];
+        winStreak = gSaveBlock2.battleTower.recordWinStreaks[FRONTIER_LVL_50];
         SetGameStat(GAME_STAT_BATTLE_TOWER_BEST_STREAK, winStreak);
 
         if (winStreak > MAX_STREAK)
@@ -1253,7 +1253,7 @@ static void SaveCurrentWinStreak(void)
     }
     else
     {
-        winStreak = gSaveBlock2.battleTower.recordWinStreaks[1];
+        winStreak = gSaveBlock2.battleTower.recordWinStreaks[FRONTIER_LVL_100];
         SetGameStat(GAME_STAT_BATTLE_TOWER_BEST_STREAK, winStreak);
 
         if (winStreak > MAX_STREAK)

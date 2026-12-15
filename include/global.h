@@ -641,17 +641,17 @@ struct BattleTowerData
     /*0x04AC, 0x0554*/ u8 battleTowerLevelType:1; // 0 = level 50; 1 = level 100
     /*0x04AC, 0x0554*/ u8 skipProgressSave:1;
     /*0x04AD, 0x0555*/ u8 battleOutcome;
-    /*0x04AE, 0x0556*/ u8 challengeStatus[2];
-    /*0x04B0, 0x0558*/ u16 curChallengeBattleNum[2]; // 1-based index of battle in the current challenge. (challenges consist of 7 battles)
-    /*0x04B4, 0x055C*/ u16 curStreakChallengesNum[2]; // 1-based index of the current challenge in the current streak.
-    /*0x04B8, 0x0560*/ u16 recordWinStreaks[2];
+    /*0x04AE, 0x0556*/ u8 challengeStatus[FRONTIER_LVL_MODE_COUNT];
+    /*0x04B0, 0x0558*/ u16 curChallengeBattleNum[FRONTIER_LVL_MODE_COUNT]; // 1-based index of battle in the current challenge. (challenges consist of 7 battles)
+    /*0x04B4, 0x055C*/ u16 curStreakChallengesNum[FRONTIER_LVL_MODE_COUNT]; // 1-based index of the current challenge in the current streak.
+    /*0x04B8, 0x0560*/ u16 recordWinStreaks[FRONTIER_LVL_MODE_COUNT];
     /*0x04BC, 0x0564*/ u8 battleTowerTrainerId; // index for gBattleTowerTrainers table
     /*0x04BD, 0x0565*/ u8 selectedPartyMons[FRONTIER_PARTY_SIZE]; // indices of the 3 selected player party mons.
     /*0x04C0, 0x0568*/ u16 prizeItem;
     /*0x04C2, 0x056A*/ u8 battledTrainerIds[FRONTIER_STAGES_PER_CHALLENGE - 1];
     /*0x04C8, 0x0570*/ u16 totalBattleTowerWins;
     /*0x04CA, 0x0572*/ u16 bestBattleTowerWinStreak;
-    /*0x04CC, 0x0574*/ u16 currentWinStreaks[2];
+    /*0x04CC, 0x0574*/ u16 currentWinStreaks[FRONTIER_LVL_MODE_COUNT];
     /*0x04D0, 0x0578*/ u8 lastStreakLevelType; // 0 = level 50, 1 = level 100.  level type of the last streak. Used by tv to report the level mode.
     /*0x04D1, 0x0579*/ u8 filler_4D1[0x317];
 };
