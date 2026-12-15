@@ -1,18 +1,17 @@
 #include "constants/global.h"
-#include "constants/abilities.h"
 #include "constants/battle.h"
-#include "constants/battle_anim.h"
+#include "constants/pokemon.h"
 #include "constants/battle_script_commands.h"
+#include "constants/battle_anim.h"
+#include "constants/battle_string_ids.h"
+#include "constants/abilities.h"
 #include "constants/moves.h"
 #include "constants/songs.h"
-#include "constants/pokemon.h"
+#include "constants/game_stat.h"
 #include "constants/trainers.h"
 	.include "asm/macros.inc"
 	.include "asm/macros/battle_script.inc"
 	.include "constants/constants.inc"
-	.include "constants/battle_script_constants.inc"
-#include "constants/battle_string_ids.h"
-#include "constants/game_stat.h"
 
 	.section script_data, "aw", %progbits
 
