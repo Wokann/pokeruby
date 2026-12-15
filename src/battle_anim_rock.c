@@ -10,22 +10,22 @@
 #include "constants/songs.h"
 
 static void AnimFallingRock(struct Sprite *sprite);
+static void AnimFallingRock_Step(struct Sprite *sprite);
 static void AnimRockFragment(struct Sprite *sprite);
-static void AnimParticleInVortex(struct Sprite *sprite);
 static void AnimFlyingSandCrescent(struct Sprite *sprite);
 static void AnimRaiseSprite(struct Sprite *sprite);
+static void AnimTask_Rollout_Step(u8 taskId);
 static void AnimRolloutParticle(struct Sprite *sprite);
 static void AnimRockTomb(struct Sprite *sprite);
+static void AnimRockTomb_Step(struct Sprite *sprite);
 static void AnimRockBlastRock(struct Sprite *sprite);
 static void AnimRockScatter(struct Sprite *sprite);
-static void AnimFallingRock_Step(struct Sprite *sprite);
+static void AnimRockScatter_Step(struct Sprite *sprite);
+static void AnimParticleInVortex(struct Sprite *sprite);
 static void AnimParticleInVortex_Step(struct Sprite *sprite);
 static void AnimTask_LoadSandstormBackground_Step(u8 taskId);
-static void AnimTask_Rollout_Step(u8 taskId);
 static void CreateRolloutDirtSprite(struct Task *task);
 static u8 GetRolloutCounter(void);
-static void AnimRockTomb_Step(struct Sprite *sprite);
-static void AnimRockScatter_Step(struct Sprite *sprite);
 
 static const union AnimCmd sAnim_FlyingRock_0[] =
 {
