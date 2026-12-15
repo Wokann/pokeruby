@@ -65,8 +65,7 @@ const u32 gBattleAnimSpritePal_TiedBag[] = INCGFX_U32("graphics/battle_anims/spr
 const u32 gBattleAnimSpriteGfx_BlackSmoke[] = INCGFX_U32("graphics/battle_anims/sprites/black_smoke.png", ".4bpp.lz");
 const u32 gBattleAnimSpritePal_BlackSmoke[] = INCGFX_U32("graphics/battle_anims/sprites/black_smoke.png", ".gbapal.lz");
 const u32 gBattleAnimSpriteGfx_BlackBall[] = INCGFX_U32("graphics/battle_anims/sprites/black_ball.png", ".4bpp.lz");
-
-const u8 gUknown_08D04388[] = INCGFX_U8("graphics/unknown/unknown_D04388.png", ".4bpp.lz");
+const u8 gBattleAnimSpritePal_BlackBall[] = INCGFX_U8("graphics/battle_anims/sprites/black_ball.pal", ".gbapal.lz");
 
 const u32 gBattleAnimSpritePal_Glass[] = INCGFX_U32("graphics/battle_anims/sprites/glass.png", ".gbapal.lz");
 const u32 gBattleAnimSpriteGfx_Glass[] = INCGFX_U32("graphics/battle_anims/sprites/glass.png", ".4bpp.lz");
