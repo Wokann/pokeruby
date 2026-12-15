@@ -16,6 +16,43 @@
 
 static void AnimRainDrop(struct Sprite *sprite);
 static void AnimRainDrop_Step(struct Sprite *sprite);
+static void AnimWaterBubbleProjectile(struct Sprite *sprite);
+static void AnimWaterBubbleProjectile_Step1(struct Sprite *sprite);
+static void AnimWaterBubbleProjectile_Step2(struct Sprite *sprite);
+static void AnimWaterBubbleProjectile_Step3(struct Sprite *sprite);
+static void AnimAuroraBeamRings(struct Sprite *sprite);
+static void AnimAuroraBeamRings_Step(struct Sprite *sprite);
+static void AnimToTargetInSinWave(struct Sprite *sprite);
+static void AnimToTargetInSinWave_Step(struct Sprite *sprite);
+static void AnimHydroCannonCharge(struct Sprite *sprite);
+static void AnimHydroCannonCharge_Step(struct Sprite *sprite);
+static void AnimHydroCannonBeam(struct Sprite *sprite);
+static void AnimWaterGunDroplet(struct Sprite *sprite);
+static void AnimSmallBubblePair(struct Sprite *sprite);
+static void AnimSmallBubblePair_Step(struct Sprite *sprite);
+static void AnimSmallDriftingBubbles(struct Sprite *sprite);
+static void AnimSmallDriftingBubbles_Step(struct Sprite *sprite);
+static void AnimSmallWaterOrb(struct Sprite *sprite);
+static void AnimWaterSpoutRain(struct Sprite *sprite);
+static void AnimWaterSpoutRainHit(struct Sprite *sprite);
+static void AnimWaterSportDroplet(struct Sprite *sprite);
+static void AnimWaterSportDroplet_Step(struct Sprite *sprite);
+static void AnimWaterPulseBubble(struct Sprite *sprite);
+static void AnimWaterPulseBubble_Step(struct Sprite *sprite);
+static void AnimWaterPulseRingBubble(struct Sprite *sprite);
+static void AnimWaterPulseRing_Step(struct Sprite *sprite);
+static void AnimTask_RotateAuroraRingColors_Step(u8 taskId);
+static void AnimTask_RunSinAnimTimer(u8 taskId);
+static void AnimTask_CreateSurfWave_Step(u8 taskId);
+static void AnimTask_SurfWaveScanlineEffect(u8 taskId);
+static void AnimTask_WaterSpoutLaunch_Step(u8 taskId);
+static void AnimTask_WaterSpoutRain_Step(u8 taskId);
+static u8 GetWaterSpoutPowerForAnim(void);
+static void CreateWaterSpoutLaunchDroplets(struct Task *task, u8 taskId);
+static void CreateWaterSpoutRainDroplet(struct Task *task, u8 taskId);
+static void AnimTask_WaterSport_Step(u8 taskId);
+static void CreateWaterSportDroplet(struct Task *task);
+static void CreateWaterPulseRingBubbles(struct Sprite *sprite, s32 xDiff, s32 yDiff);
 
 // rain (spawns and animates raindrops)
 // Used in Rain Dance and general rain animation.
@@ -56,11 +93,6 @@ const struct SpriteTemplate gRainDropSpriteTemplate =
 #define tRaindropSpawnInterval data[2]
 #define tRaindropSpawnDuration data[3]
 
-static void AnimWaterBubbleProjectile(struct Sprite *sprite);
-static void AnimWaterBubbleProjectile_Step1(struct Sprite *sprite);
-static void AnimWaterBubbleProjectile_Step2(struct Sprite *sprite);
-static void AnimWaterBubbleProjectile_Step3(struct Sprite *sprite);
-
 // bubble (individual bubble that floats around)
 // Used in Bubble and Bubblebeam
 
@@ -99,10 +131,6 @@ const struct SpriteTemplate gWaterBubbleProjectileSpriteTemplate =
     .affineAnims = sAffineAnims_WaterBubbleProjectile,
     .callback = AnimWaterBubbleProjectile,
 };
-
-static void AnimAuroraBeamRings(struct Sprite *sprite);
-static void AnimAuroraBeamRings_Step(struct Sprite *);
-static void AnimTask_RotateAuroraRingColors_Step(u8);
 
 static const union AnimCmd sAnim_AuroraBeamRing_0[] =
 {
@@ -145,13 +173,6 @@ const struct SpriteTemplate gAuroraBeamRingSpriteTemplate =
     .affineAnims = sAffineAnims_AuroraBeamRing,
     .callback = AnimAuroraBeamRings,
 };
-
-static void AnimToTargetInSinWave(struct Sprite *sprite);
-static void AnimHydroCannonCharge(struct Sprite *sprite);
-static void AnimHydroCannonBeam(struct Sprite *sprite);
-static void AnimToTargetInSinWave_Step(struct Sprite *);
-static void AnimTask_RunSinAnimTimer(u8);
-static void AnimHydroCannonCharge_Step(struct Sprite *);
 
 // energy_wave (animates steady "waves" of energy)
 // Used in Hydro Pump, Mud Shot, Signal Beam, Flamethrower, Psywave, and
@@ -295,31 +316,6 @@ const struct SpriteTemplate gHydroCannonBeamSpriteTemplate =
     .affineAnims = sAffineAnims_HydroCannonBeam,
     .callback = AnimHydroCannonBeam,
 };
-
-static void AnimWaterGunDroplet(struct Sprite *sprite);
-static void AnimSmallBubblePair(struct Sprite *sprite);
-static void AnimTask_CreateSurfWave_Step(u8 taskId);
-static void AnimTask_SurfWaveScanlineEffect(u8 taskId);
-static void AnimSmallDriftingBubbles(struct Sprite *sprite);
-static void AnimSmallDriftingBubbles_Step(struct Sprite *);
-static void AnimTask_WaterSpoutLaunch_Step(u8);
-static u8 GetWaterSpoutPowerForAnim(void);
-static void CreateWaterSpoutLaunchDroplets(struct Task *, u8);
-static void AnimSmallWaterOrb(struct Sprite *sprite);
-static void AnimTask_WaterSpoutRain_Step(u8);
-static void CreateWaterSpoutRainDroplet(struct Task *, u8);
-static void AnimWaterSpoutRain(struct Sprite *);
-static void AnimWaterSpoutRainHit(struct Sprite *);
-static void AnimTask_WaterSport_Step(u8);
-static void CreateWaterSportDroplet(struct Task *);
-static void AnimWaterSportDroplet(struct Sprite *);
-static void AnimWaterSportDroplet_Step(struct Sprite *);
-static void AnimWaterPulseBubble(struct Sprite *sprite);
-static void AnimWaterPulseBubble_Step(struct Sprite *);
-static void AnimWaterPulseRing_Step(struct Sprite *);
-static void AnimWaterPulseRingBubble(struct Sprite *sprite);
-static void CreateWaterPulseRingBubbles(struct Sprite*, s32, s32);
-static void AnimSmallBubblePair_Step(struct Sprite *sprite);
 
 static const union AnimCmd sAnim_WaterBubble[] =
 {
