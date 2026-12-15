@@ -864,11 +864,8 @@ static void UnkUtil_DmaRun(struct UnkUtilData*);
 
 #include "data/wallpapers.h"
 
-const u16 PCPal_Arrow[] = INCBIN_U16("graphics/pokemon_storage/arrow.gbapal");
-static const u8 sArrow_Gfx[] = INCGFX_U8("graphics/pokemon_storage/arrow.png", ".4bpp");
-
 static const struct SpriteSheet sSpriteSheet_Arrow = {sArrow_Gfx, sizeof(sArrow_Gfx), GFXTAG_ARROW};
-const struct SpritePalette gSpritePalette_StorageArrow = {PCPal_Arrow, PALTAG_STORAGE_ARROW};
+static const struct SpritePalette sSpritePalette_Arrow = {sArrow_Pal, PALTAG_STORAGE_ARROW};
 
 static const struct OamData sOamData_BoxTitle = {
     .shape = SPRITE_SHAPE(32x16),
@@ -931,10 +928,10 @@ static const struct SpriteTemplate sSpriteTemplate_Arrow = {
     .callback = SpriteCB_Arrow
 };
 
-const u16 HandCursorPalette[] = INCBIN_U16("graphics/pokemon_storage/hand_cursor_pal.bin");
-const u16 HandCursorAltPalette[] = INCBIN_U16("graphics/pokemon_storage/hand_cursor_alt_pal.bin");
-const u8 gHandCursor_Gfx[] = INCGFX_U8("graphics/pokemon_storage/hand_cursor.png", ".4bpp");
-const u8 gHandCursorShadow_Gfx[] = INCGFX_U8("graphics/pokemon_storage/hand_cursor_shadow.png", ".4bpp");
+static const u16 sHandCursorNormal_Pal[] = INCBIN_U16("graphics/pokemon_storage/hand_cursor_pal.bin");
+static const u16 sHandCursorAutoAction_Pal[] = INCBIN_U16("graphics/pokemon_storage/hand_cursor_alt_pal.bin");
+static const u8 sHandCursor_Gfx[] = INCGFX_U8("graphics/pokemon_storage/hand_cursor.png", ".4bpp");
+static const u8 sHandCursorShadow_Gfx[] = INCGFX_U8("graphics/pokemon_storage/hand_cursor_shadow.png", ".4bpp");
 
 
 
@@ -1365,7 +1362,7 @@ static void CreateBoxScrollArrows(void)
     u16 i;
 
     LoadSpriteSheet(&sSpriteSheet_Arrow);
-    LoadSpritePalette(&gSpritePalette_StorageArrow);
+    LoadSpritePalette(&sSpritePalette_Arrow);
     for (i = 0; i < (int)ARRAY_COUNT(gPokemonStorageSystemPtr->arrowSprites); i++)
     {
         u8 spriteId = CreateSprite(&sSpriteTemplate_Arrow, 0x5c + i * 0x88, 0x1c, 21);
@@ -2981,15 +2978,15 @@ static void CreateCursorSprites(void)
     int priority, subpriority;
     struct SpriteSheet spriteSheets[3] =
     {
-        {gHandCursor_Gfx, 0x800, GFXTAG_CURSOR},
-        {gHandCursorShadow_Gfx, 0x80, GFXTAG_CURSOR_SHADOW},
+        {sHandCursor_Gfx, 0x800, GFXTAG_CURSOR},
+        {sHandCursorShadow_Gfx, 0x80, GFXTAG_CURSOR_SHADOW},
         {}
     };
 
     struct SpritePalette spritePalettes[3] =
     {
-        {HandCursorPalette, PALTAG_STORAGE_CURSOR_NORMAL},
-        {HandCursorAltPalette, PALTAG_STORAGE_CURSOR_AUTO_ACTION},
+        {sHandCursorNormal_Pal, PALTAG_STORAGE_CURSOR_NORMAL},
+        {sHandCursorAutoAction_Pal, PALTAG_STORAGE_CURSOR_AUTO_ACTION},
         {}
     };
 
