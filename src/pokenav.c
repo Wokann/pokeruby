@@ -761,7 +761,7 @@ void HideRegionMapCityBanner(void)
     gPokenavState->cityBannerVisible = 0;
 }
 
-void DrawRegionMapCityBannerFrame(u8 param0)
+void DrawRegionMapCityBannerFrame(u8 unused)
 {
     u16 visibleWidth = 60 - gPokenavState->cityBannerTileOffset;
 
