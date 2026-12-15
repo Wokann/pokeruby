@@ -26,6 +26,11 @@
 #include "c_file.h"
 #include "charmap.h"
 
+#ifdef _WIN32
+#include <io.h>
+#include <fcntl.h>
+#endif
+
 static void UsageAndExit(const char *program);
 
 Charmap* g_charmap;
@@ -92,6 +97,20 @@ void PreprocAsmFile(std::string filename, bool isStdin, bool doEnum)
             if (!stack.top().ParseEnum())
                 stack.top().OutputLine();
             break;
+        }
+        case Directive::Macro:
+        {
+            // GNU as misreports the filename (but not line!) when an
+            // error occurs in a macro, so we work around this bug by
+            // emitting an explicit location inside the macro
+            // definition.
+            // ... but only on the first pass, because on the second
+            // pass we have lost track of our location.
+            if (!isStdin)
+            {
+                stack.top().OutputLine();
+                stack.top().OutputLocation();
+            }
         }
         case Directive::Unknown:
         {
@@ -182,6 +201,11 @@ int main(int argc, char **argv)
     charmap = argv[optind + 1];
 
     g_charmap = new Charmap(charmap);
+
+#ifdef _WIN32
+	// On Windows, piping from stdout can break newlines. Treat stdout as binary stream to avoid this.
+	_setmode(_fileno(stdout), _O_BINARY);
+#endif
 
     const char* extension = GetFileExtension(source);
 

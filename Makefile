@@ -78,16 +78,16 @@ AUTO_GEN_TARGETS :=
 include make_tools.mk
 
 SHA1SUM   := $(shell { command -v sha1sum || command -v shasum; } 2>/dev/null) -c
-GBAGFX    := tools/gbagfx/gbagfx$(EXE)
-RSFONT    := tools/rsfont/rsfont$(EXE)
-WAV2AGB   := tools/wav2agb/wav2agb$(EXE)
-MID2AGB   := tools/mid2agb/mid2agb$(EXE)
-PREPROC   := tools/preproc/preproc$(EXE)
-SCANINC   := tools/scaninc/scaninc$(EXE)
-RAMSCRGEN := tools/ramscrgen/ramscrgen$(EXE)
-GBAFIX    := tools/gbafix/gbafix$(EXE)
-MAPJSON   := tools/mapjson/mapjson$(EXE)
-JSONPROC  := tools/jsonproc/jsonproc$(EXE)
+GBAGFX    := $(TOOLS_DIR)/gbagfx/gbagfx$(EXE)
+RSFONT    := $(TOOLS_DIR)/rsfont/rsfont$(EXE)
+WAV2AGB   := $(TOOLS_DIR)/wav2agb/wav2agb$(EXE)
+MID2AGB   := $(TOOLS_DIR)/mid2agb/mid2agb$(EXE)
+PREPROC   := $(TOOLS_DIR)/preproc/preproc$(EXE)
+SCANINC   := $(TOOLS_DIR)/scaninc/scaninc$(EXE)
+RAMSCRGEN := $(TOOLS_DIR)/ramscrgen/ramscrgen$(EXE)
+GBAFIX    := $(TOOLS_DIR)/gbafix/gbafix$(EXE)
+MAPJSON   := $(TOOLS_DIR)/mapjson/mapjson$(EXE)
+JSONPROC  := $(TOOLS_DIR)/jsonproc/jsonproc$(EXE)
 
 PERL := perl
 
@@ -113,7 +113,7 @@ ELF := $(ROM:%.gba=%.elf)
 SYM := $(ROM:%.gba=%.sym)
 
 BUILD_DIR := build/$(BUILD_NAME)
-GFX_BUILDDIR := $(BUILD_DIR)/assets
+ASSETS_DIR_NAME := $(BUILD_DIR)/assets
 DATA_ASM_SUBDIR = data
 MID_SUBDIR := sound/songs/midi
 MID_BUILDDIR := $(BUILD_DIR)/$(MID_SUBDIR)
@@ -123,6 +123,7 @@ MID_OBJS := $(patsubst $(MID_SUBDIR)/%.mid,$(MID_BUILDDIR)/%.o,$(MID_SRCS))
 
 C_SOURCES    := $(wildcard src/*.c src/*/*.c src/*/*/*.c)
 ASM_SOURCES  := $(wildcard src/*.s src/*/*.s asm/*.s data/*.s sound/*.s sound/*/*.s)
+REGULAR_ASM_SOURCES := $(filter-out data/maps.s data/map_events.s,$(ASM_SOURCES))
 
 C_OBJECTS    := $(addprefix $(BUILD_DIR)/, $(C_SOURCES:%.c=%.o))
 ASM_OBJECTS  := $(addprefix $(BUILD_DIR)/, $(ASM_SOURCES:%.s=%.o))
@@ -172,27 +173,30 @@ MODERN_BUILDS := $(ALL_BUILDS:%=%_modern)
 
 infoshell = $(foreach line, $(shell $1 | sed "s/ /__SPACE__/g"), $(info $(subst __SPACE__, ,$(line))))
 
-# Build tools when building the rom
-# Disable dependency scanning for clean/tidy/tools
-ifeq (,$(filter-out all modern compare syms,$(MAKECMDGOALS)))
-$(call infoshell, $(MAKE) -f make_tools.mk)
-$(call infoshell, $(MAKE) generated)
-else
-NODEP := 1
+# Wrapper targets delegate setup and dependency scanning to the selected build.
+RULES_NO_SCAN += clean tidy libagbsyscall generated $(ALL_BUILDS) $(MODERN_BUILDS) $(ALL_BUILDS:%=compare_%)
+NODEP ?= 0
+SETUP_PREREQS ?= 1
+ifneq (,$(MAKECMDGOALS))
+  ifeq (,$(filter-out $(RULES_NO_SCAN),$(MAKECMDGOALS)))
+    NODEP := 1
+    SETUP_PREREQS := 0
+  endif
 endif
 
-# Disable dependency scanning when NODEP is used for quick building
-ifeq ($(NODEP),)
-  C_DEPFILES := $(C_OBJECTS:.o=.d)
-  -include $(C_DEPFILES)
-  $(BUILD_DIR)/src/%.o:  C_DEP = $(@:.o=.d)
-  $(BUILD_DIR)/asm/%.o:  ASM_DEP = $(shell $(SCANINC) asm/$(*F).s)
-  $(BUILD_DIR)/data/%.o: ASM_DEP = $(shell $(SCANINC) data/$(*F).s)
+.SHELLSTATUS ?= 0
+ifeq ($(SETUP_PREREQS),1)
+  $(call infoshell, $(MAKE) -f make_tools.mk)
+  ifneq ($(.SHELLSTATUS),0)
+    $(error Failed to build tools)
+  endif
+  $(call infoshell, $(MAKE) generated)
+  ifneq ($(.SHELLSTATUS),0)
+    $(error Failed to generate source files)
+  endif
 endif
 
 MAKEFLAGS += --no-print-directory
-# Secondary expansion is required for dependency variables in object rules.
-.SECONDEXPANSION:
 # Clear the default suffixes
 .SUFFIXES:
 # Don't delete intermediate files
@@ -253,22 +257,30 @@ endif
 $(BUILD_DIR)/sym_%.ld: sym_%.txt
 	$(CPP) -P $(CPPFLAGS) $< | sed -e "s#tools/#../../tools/#g" > $@
 
-$(C_OBJECTS): $(BUILD_DIR)/%.o: %.c $$(C_DEP)
+$(C_OBJECTS): $(BUILD_DIR)/%.o: %.c
 	@echo "$(CC1) <flags> -o $@ $<"
 	@$(CPP) $(CPPFLAGS) $< -o $(BUILD_DIR)/$*.i
-	@$(PREPROC) -g $(GFX_BUILDDIR)/ $(BUILD_DIR)/$*.i charmap.txt | $(CC1) $(CC1FLAGS) -o $(BUILD_DIR)/$*.s
+	@$(PREPROC) -g $(ASSETS_DIR_NAME) $(BUILD_DIR)/$*.i charmap.txt | $(CC1) $(CC1FLAGS) -o $(BUILD_DIR)/$*.s
 	@printf ".text\n\t.align\t2, 0\n" >> $(BUILD_DIR)/$*.s
 	@$(AS) $(ASFLAGS) -W -o $@ $(BUILD_DIR)/$*.s
 
-$(BUILD_DIR)/%.d: %.c
-	@$(SCANINC) -M $@ -g $(GFX_BUILDDIR)/ -I include $<
+$(BUILD_DIR)/%.d: %.c $(SCANINC)
+	@$(SCANINC) -M $@ -g $(ASSETS_DIR_NAME) -I include -I tools/agbcc/include $<
+
+$(BUILD_DIR)/%.d: %.s $(SCANINC)
+	@$(SCANINC) -M $@ -g $(ASSETS_DIR_NAME) -I include -I "" $<
+
+ifneq ($(NODEP),1)
+include $(C_OBJECTS:.o=.d)
+include $(addprefix $(BUILD_DIR)/,$(REGULAR_ASM_SOURCES:.s=.d))
+endif
 
 # Only .s files in data need preproc
-$(BUILD_DIR)/data/%.o: data/%.s $$(ASM_DEP)
+$(BUILD_DIR)/data/%.o: data/%.s
 	@echo "$(AS) <flags> -o $@ $<"
 	@$(PREPROC) $< charmap.txt | $(CPP) -I include | $(PREPROC) -ie $< charmap.txt | $(AS) $(ASFLAGS) -o $@
 
-$(BUILD_DIR)/%.o: %.s $$(ASM_DEP)
+$(BUILD_DIR)/%.o: %.s
 	@echo "$(AS) <flags> -o $@ $<"
 	@$(AS) $(ASFLAGS) $< -o $@
 

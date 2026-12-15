@@ -46,6 +46,8 @@ CFile::CFile(const char * filenameCStr, bool isStdin, const char * graphicsRootC
     m_lineNum = 1;
     m_isStdin = isStdin;
     m_graphicsRoot = graphicsRootCStr;
+    if (m_graphicsRoot.empty()) m_graphicsRoot = "./";
+    if (m_graphicsRoot[m_graphicsRoot.length() - 1] != '/') m_graphicsRoot.push_back('/');
 }
 
 CFile::CFile(CFile&& other) : m_filename(std::move(other.m_filename))

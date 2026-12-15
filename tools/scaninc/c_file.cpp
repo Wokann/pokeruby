@@ -32,13 +32,15 @@ CFile::CFile(std::string path)
     std::fseek(fp, 0, SEEK_END);
 
     m_size = std::ftell(fp);
+    if (m_size < 0)
+        FATAL_ERROR("File size of \"%s\" is less than zero.\n", path.c_str());
 
     m_buffer = new char[m_size + 1];
     m_buffer[m_size] = 0;
 
     std::rewind(fp);
 
-    if (std::fread(m_buffer, m_size, 1, fp) != 1)
+    if (m_size > 0 && std::fread(m_buffer, m_size, 1, fp) != 1)
         FATAL_ERROR("Failed to read \"%s\".\n", path.c_str());
 
     std::fclose(fp);
