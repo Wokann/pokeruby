@@ -945,7 +945,7 @@ static u8 SetUpCopyrightScreen(void)
         break;
     case COPYRIGHT_START_FADE:
         GameCubeMultiBoot_Main(&gMultibootProgramStruct);
-        if (gMultibootProgramStruct.gcmb_field_2 != 1)
+        if (gMultibootProgramStruct.progress != 1)
         {
             BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
             gMain.state++;
@@ -956,7 +956,7 @@ static u8 SetUpCopyrightScreen(void)
             break;
         CreateTask(Task_Scene1_Load, 0);
         SetMainCallback2(MainCB2_Intro);
-        if (gMultibootProgramStruct.gcmb_field_2)
+        if (gMultibootProgramStruct.progress)
         {
             GameCubeMultiBoot_ExecuteProgram(&gMultibootProgramStruct);
         }
