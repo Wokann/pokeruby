@@ -163,7 +163,7 @@ const u8 gNoharaDebugTVShowKinds[] = {
     TVSHOW_BRAVO_TRAINER_BATTLE_TOWER_PROFILE
 };
 
-const u8 *const gNoharaDebugTVShowKindNames[] = {
+const u8 *const gNoharaDebugTVShowKindNames[ARRAY_COUNT(gNoharaDebugTVShowKinds)] = {
     gText_NoharaDebug_TV_Survey,
     gText_NoharaDebug_TV_RecentHappenings,
     gText_NoharaDebug_TV_PokemonFanClub,
@@ -178,14 +178,14 @@ const u8 *const gNoharaDebugTVShowKindNames[] = {
     gText_NoharaDebug_TV_BravoTrainer
 };
 
-const u8 gDebugText_BigSale[] = _("BIG SALE");
+const u8 gText_NoharaDebug_TV_BigSale[] = _("BIG SALE");
 
 const u8 gText_NoharaDebug_TV_ServiceDay[] = _("SERVICE DAY");
 const u8 gText_NoharaDebug_TV_ClearOutSale[] = _("CLEAR-OUT SALE");
-const u8 gNoharaDebugPokeNewsKinds[] = {POKENEWS_SLATEPORT, POKENEWS_GAME_CORNER, POKENEWS_LILYCOVE};
+const u8 gNoharaDebugPokeNewsKinds[NUM_POKENEWS_TYPES] = {POKENEWS_SLATEPORT, POKENEWS_GAME_CORNER, POKENEWS_LILYCOVE};
 
-const u8 *const gNoharaDebugPokeNewsKindNames[] = {
-    gDebugText_BigSale,
+const u8 *const gNoharaDebugPokeNewsKindNames[NUM_POKENEWS_TYPES] = {
+    gText_NoharaDebug_TV_BigSale,
     gText_NoharaDebug_TV_ServiceDay,
     gText_NoharaDebug_TV_ClearOutSale
 };
@@ -892,7 +892,7 @@ const u8 gText_NoharaDebug_Fan_Member6[] = DTR("6　ヤング", "6 YOUNG MAN"); 
 const u8 gText_NoharaDebug_Fan_Member7[] = DTR("7　ヲーカ", "7 MOM"); // お母さん? (probably typo)
 const u8 gText_NoharaDebug_Fan_Member8[] = DTR("8　オルド", "8 OLD LADY"); // old
 
-const u8 *const gNoharaDebugFanClubMemberNames[] = {
+const u8 *const gNoharaDebugFanClubMemberNames[NUM_TRAINER_FAN_CLUB_MEMBERS] = {
     gText_NoharaDebug_Fan_Member1,
     gText_NoharaDebug_Fan_Member2,
     gText_NoharaDebug_Fan_Member3,
