@@ -393,19 +393,19 @@ void AnimTask_AnimateGustTornadoPalette(u8 taskId)
 
 static void AnimTask_AnimateGustTornadoPalette_Step(u8 taskId)
 {
-    u8 data2;
-    u16 temp;
+    u8 paletteNum;
+    u16 lastColor;
     int i, base;
 
     if (gTasks[taskId].data[10]++ == gTasks[taskId].data[1])
     {
         gTasks[taskId].data[10] = 0;
 
-        data2 = gTasks[taskId].data[2];
-        temp = gPlttBufferFaded[OBJ_PLTT_ID(data2) + 8];
+        paletteNum = gTasks[taskId].data[2];
+        lastColor = gPlttBufferFaded[OBJ_PLTT_ID(paletteNum) + 8];
 
         i = 7;
-        base = PLTT_ID(data2);
+        base = PLTT_ID(paletteNum);
 
         do
         {
@@ -414,7 +414,7 @@ static void AnimTask_AnimateGustTornadoPalette_Step(u8 taskId)
         }
         while (i > 0);
 
-        gPlttBufferFaded[base + OBJ_PLTT_OFFSET + 1] = temp;
+        gPlttBufferFaded[base + OBJ_PLTT_OFFSET + 1] = lastColor;
     }
 
     if (--gTasks[taskId].data[0] == 0)
@@ -575,21 +575,21 @@ void DestroyAnimSpriteAfterTimer(struct Sprite *sprite)
 
 struct FeatherDanceData
 {
-    u16 unk0_0a : 1;
-    u16 unk0_0b : 1;
-    u16 unk0_0c : 1;
-    u16 unk0_0d : 1;
-    u16 unk0_1 : 4;
-    u16 unk1 : 8;
-    u16 unk2;
-    s16 unk4;
-    u16 unk6;
-    u16 unk8;
-    u16 unkA;
-    u8 unkC[2];
+    u16 waiting : 1;
+    u16 amplitudeIndex : 1;
+    u16 changePriority : 1;
+    u16 flipPending : 1;
+    u16 prevQuadrant : 4;
+    u16 delay : 8;
+    u16 angle;
+    s16 angleStepAndDirection;
+    u16 fallSpeed;
+    u16 yFixed;
+    u16 rotationOffset;
+    u8 amplitudes[2];
 
-    u16 unkE_0 : 1;
-    u16 unkE_1 : 15;
+    u16 inFront : 1;
+    u16 endY : 15;
 };
 #define ANIM_SWITCH(sprite)                                                                        \
     {                                                                                              \
@@ -601,32 +601,32 @@ struct FeatherDanceData
 
 #define CHANGE_PRIORITY(sprite, data)                                                              \
     {                                                                                              \
-        if ((data)->unk0_0c)                                                                       \
+        if ((data)->changePriority)                                                                \
         {                                                                                          \
             if (gMain.inBattle)                                                                    \
             {                                                                                      \
-                if ((data)->unkE_0 == 0)                                                           \
+                if ((data)->inFront == 0)                                                          \
                 {                                                                                  \
                     (sprite)->oam.priority--;                                                      \
-                    (data)->unkE_0 ^= 1;                                                           \
+                    (data)->inFront ^= 1;                                                          \
                 }                                                                                  \
                 else                                                                               \
                 {                                                                                  \
                     (sprite)->oam.priority++;                                                      \
-                    (data)->unkE_0 ^= 1;                                                           \
+                    (data)->inFront ^= 1;                                                          \
                 }                                                                                  \
             }                                                                                      \
             else                                                                                   \
             {                                                                                      \
-                if ((data)->unkE_0 == 0)                                                           \
+                if ((data)->inFront == 0)                                                          \
                 {                                                                                  \
                     (sprite)->subpriority -= 12;                                                   \
-                    (data)->unkE_0 ^= 1;                                                           \
+                    (data)->inFront ^= 1;                                                          \
                 }                                                                                  \
                 else                                                                               \
                 {                                                                                  \
                     (sprite)->subpriority += 12;                                                   \
-                    (data)->unkE_0 ^= 1;                                                           \
+                    (data)->inFront ^= 1;                                                          \
                 }                                                                                  \
             }                                                                                      \
         }                                                                                          \
@@ -649,17 +649,17 @@ static void AnimFallingFeather(struct Sprite *sprite)
     spriteCoord = GetBattlerSpriteCoord(battler, BATTLER_COORD_Y);
     sprite->y = spriteCoord + gBattleAnimArgs[1];
 
-    data->unk8 = (u16)sprite->y << 8;
-    data->unkE_1 = (u16)(spriteCoord + gBattleAnimArgs[6]);
+    data->yFixed = (u16)sprite->y << 8;
+    data->endY = (u16)(spriteCoord + gBattleAnimArgs[6]);
 
-    data->unk0_0c = 1;
-    data->unk2 = (u16)(gBattleAnimArgs[2] & 0xFF);
-    data->unkA = (u16)gBattleAnimArgs[2] >> 8;
-    data->unk4 = gBattleAnimArgs[3];
-    data->unk6 = (u16)gBattleAnimArgs[4];
-    *((u16 *)data->unkC) = (u16)gBattleAnimArgs[5];
+    data->changePriority = 1;
+    data->angle = (u16)(gBattleAnimArgs[2] & 0xFF);
+    data->rotationOffset = (u16)gBattleAnimArgs[2] >> 8;
+    data->angleStepAndDirection = gBattleAnimArgs[3];
+    data->fallSpeed = (u16)gBattleAnimArgs[4];
+    *((u16 *)data->amplitudes) = (u16)gBattleAnimArgs[5];
 
-    if (data->unk2 >= 64 && data->unk2 < 192)
+    if (data->angle >= 64 && data->angle < 192)
     {
         if (gMain.inBattle)
         {
@@ -670,9 +670,9 @@ static void AnimFallingFeather(struct Sprite *sprite)
             sprite->oam.priority = GetBattlerSpriteBGPriority(battler);
         }
 
-        data->unkE_0 = 0;
+        data->inFront = 0;
 
-        if (!(data->unk4 & 0x8000))
+        if (!(data->angleStepAndDirection & 0x8000))
         {
             ANIM_SWITCH(sprite);
         }
@@ -680,20 +680,20 @@ static void AnimFallingFeather(struct Sprite *sprite)
     else
     {
         sprite->oam.priority = GetBattlerSpriteBGPriority(battler);
-        data->unkE_0 = 1;
+        data->inFront = 1;
 
-        if (data->unk4 & 0x8000)
+        if (data->angleStepAndDirection & 0x8000)
         {
             ANIM_SWITCH(sprite);
         }
     }
 
-    data->unk0_1 = data->unk2/64;
+    data->prevQuadrant = data->angle/64;
     
-    sprite->x2 = (gSineTable[data->unk2] * (s32)data->unkC[0]) >> 8;
+    sprite->x2 = (gSineTable[data->angle] * (s32)data->amplitudes[0]) >> 8;
     matrixNum = sprite->oam.matrixNum;
 
-    sinIndex = ((-sprite->x2 >> 1) + data->unkA) & 0xFF;
+    sinIndex = ((-sprite->x2 >> 1) + data->rotationOffset) & 0xFF;
     spriteCoord = gSineTable[sinIndex];
 
     gOamMatrices[matrixNum].a = gOamMatrices[matrixNum].d = gSineTable[sinIndex + 64];
@@ -712,115 +712,115 @@ static void AnimFallingFeather_Step(struct Sprite *sprite)
     s16 sinVal = 0;
     struct FeatherDanceData *data = (struct FeatherDanceData *)sprite->data;
 
-    if (data->unk0_0a)
+    if (data->waiting)
     {
-        if (data->unk1-- > 0) return;
-        data->unk0_0a = 0;
-        data->unk1 = 0;
+        if (data->delay-- > 0) return;
+        data->waiting = 0;
+        data->delay = 0;
         return;
     }
-    switch (data->unk2 / 64)
+    switch (data->angle / 64)
     {
     case 0:
-        if ((u8)data->unk0_1 == 1) // this must be cast to u8
+        if ((u8)data->prevQuadrant == 1) // this must be cast to u8
         {
-            data->unk0_0d = 1;
-            data->unk0_0a = 1;
-            data->unk1 = 0;
+            data->flipPending = 1;
+            data->waiting = 1;
+            data->delay = 0;
         }
-        else if ((u8)data->unk0_1 == 3)
+        else if ((u8)data->prevQuadrant == 3)
         {
-            data->unk0_0b ^= 1;
-            data->unk0_0a = 1;
-            data->unk1 = 0;
+            data->amplitudeIndex ^= 1;
+            data->waiting = 1;
+            data->delay = 0;
         }
-        else if (data->unk0_0d)
+        else if (data->flipPending)
         {
             ANIM_SWITCH(sprite);
             CHANGE_PRIORITY(sprite, data);
-            data->unk0_0d = 0;
+            data->flipPending = 0;
         }
-        data->unk0_1 = 0;
+        data->prevQuadrant = 0;
         break;
     case 1:
-        if ((u8)data->unk0_1 == 0)
+        if ((u8)data->prevQuadrant == 0)
         {
-            data->unk0_0d = 1;
-            data->unk0_0a = 1;
-            data->unk1 = 0;
+            data->flipPending = 1;
+            data->waiting = 1;
+            data->delay = 0;
         }
-        else if ((u8)data->unk0_1 == 2)
+        else if ((u8)data->prevQuadrant == 2)
         {
-            data->unk0_0a = 1;
-            data->unk1 = 0;
+            data->waiting = 1;
+            data->delay = 0;
         }
-        else if (data->unk0_0d)
+        else if (data->flipPending)
         {
             ANIM_SWITCH(sprite);
             CHANGE_PRIORITY(sprite, data);
-            data->unk0_0d = 0;
+            data->flipPending = 0;
         }
-        data->unk0_1 = 1;
+        data->prevQuadrant = 1;
         break;
     case 2:
-        if ((u8)data->unk0_1 == 3)
+        if ((u8)data->prevQuadrant == 3)
         {
-            data->unk0_0d = 1;
-            data->unk0_0a = 1;
-            data->unk1 = 0;
+            data->flipPending = 1;
+            data->waiting = 1;
+            data->delay = 0;
         }
-        else if ((u8)data->unk0_1 == 1)
+        else if ((u8)data->prevQuadrant == 1)
         {
-            data->unk0_0a = 1;
-            data->unk1 = 0;
+            data->waiting = 1;
+            data->delay = 0;
         }
-        else if (data->unk0_0d)
+        else if (data->flipPending)
         {
             ANIM_SWITCH(sprite);
             CHANGE_PRIORITY(sprite, data)
-            data->unk0_0d = 0;
+            data->flipPending = 0;
         }
-        data->unk0_1 = 2;
+        data->prevQuadrant = 2;
         break;
     case 3:
-        if ((u8)data->unk0_1 == 2)
+        if ((u8)data->prevQuadrant == 2)
         {
-            data->unk0_0d = 1;
+            data->flipPending = 1;
         }
-        else if ((u8)data->unk0_1 == 0)
+        else if ((u8)data->prevQuadrant == 0)
         {
-            data->unk0_0b ^= 1;
-            data->unk0_0a = 1;
-            data->unk1 = 0;
+            data->amplitudeIndex ^= 1;
+            data->waiting = 1;
+            data->delay = 0;
         }
-        else if (data->unk0_0d)
+        else if (data->flipPending)
         {
             ANIM_SWITCH(sprite);
             CHANGE_PRIORITY(sprite, data);
-            data->unk0_0d = 0;
+            data->flipPending = 0;
         }
-        data->unk0_1 = 3;
+        data->prevQuadrant = 3;
         break;
     }
 
-    sprite->x2 = ((s32)(data->unkC[data->unk0_0b]) * gSineTable[data->unk2]) >> 8;
+    sprite->x2 = ((s32)(data->amplitudes[data->amplitudeIndex]) * gSineTable[data->angle]) >> 8;
     matrixNum = sprite->oam.matrixNum;
 
-    sinIndex = ((-sprite->x2 >> 1) + data->unkA) & 0xFF;
+    sinIndex = ((-sprite->x2 >> 1) + data->rotationOffset) & 0xFF;
     sinVal = gSineTable[sinIndex];
 
     gOamMatrices[matrixNum].a = gOamMatrices[matrixNum].d = gSineTable[sinIndex + 64];
     gOamMatrices[matrixNum].b = sinVal;
     gOamMatrices[matrixNum].c = -sinVal;
 
-    data->unk8 += data->unk6;
-    sprite->y = (s16)(data->unk8 >> 8);
-    if (data->unk4 & 0x8000)
-        data->unk2 = (data->unk2 - (data->unk4 & 0x7FFF)) & 0xFF;
+    data->yFixed += data->fallSpeed;
+    sprite->y = (s16)(data->yFixed >> 8);
+    if (data->angleStepAndDirection & 0x8000)
+        data->angle = (data->angle - (data->angleStepAndDirection & 0x7FFF)) & 0xFF;
     else
-        data->unk2 = (data->unk2 + (data->unk4 & 0x7FFF)) & 0xFF;
+        data->angle = (data->angle + (data->angleStepAndDirection & 0x7FFF)) & 0xFF;
     // 080dacfe
-    if (sprite->y + sprite->y2 >= data->unkE_1)
+    if (sprite->y + sprite->y2 >= data->endY)
     {
         sprite->data[0] = 0;
         sprite->callback = DestroyAnimSpriteAfterTimer;
@@ -926,37 +926,37 @@ static void AnimUnusedFallingFeatherBurst_Step(struct Sprite *sprite)
     memcpy(dataCpy, sprite->data, 16);
     memset(sprite->data, 0, 16);
 
-    data->unk8 = (u16)sprite->y << 8;
-    data->unk6 = dataCpy[3] >> 8;
-    data->unk2 = 0;
-    data->unkA = dataCpy[1];
+    data->yFixed = (u16)sprite->y << 8;
+    data->fallSpeed = dataCpy[3] >> 8;
+    data->angle = 0;
+    data->rotationOffset = dataCpy[1];
 
     if (sprite->animNum != 0)
     {
-        if (data->unk6 & 8)
+        if (data->fallSpeed & 8)
         {
-            data->unk4 = 0x8001;
+            data->angleStepAndDirection = 0x8001;
         }
         else
         {
-            data->unk4 = 0x8002;
+            data->angleStepAndDirection = 0x8002;
         }
     }
     else
     {
-        if (data->unk6 & 8)
+        if (data->fallSpeed & 8)
         {
-            data->unk4 = 1;
+            data->angleStepAndDirection = 1;
         }
         else
         {
-            data->unk4 = 2;
+            data->angleStepAndDirection = 2;
         }
     }
 
-    data->unkC[0] = (u8)(dataCpy[2] >> 8);
-    data->unkC[1] = data->unkC[0] - 2;
-    data->unkE_1 = dataCpy[7];
+    data->amplitudes[0] = (u8)(dataCpy[2] >> 8);
+    data->amplitudes[1] = data->amplitudes[0] - 2;
+    data->endY = dataCpy[7];
 
     sprite->callback = AnimFallingFeather_Step;
 }
@@ -1012,8 +1012,8 @@ static void AnimWhirlwindLine_Step(struct Sprite *sprite)
 
 void AnimTask_DrillPeckHitSplats(u8 task)
 {
-    u16 data = gTasks[task].data[0];
-    if ((data & 31) == 0)
+    u16 angle = gTasks[task].data[0];
+    if ((angle & 31) == 0)
     {
         ++gAnimVisualTaskCount;
 
@@ -1180,27 +1180,27 @@ static void AnimDiveWaterSplash(struct Sprite *sprite)
 
 static void AnimSprayWaterDroplet(struct Sprite *sprite)
 {
-    int v1, v2;
+    int xSpeedVariation, ySpeedVariation;
 
-    v1 = 0x1ff & Random();
-    v2 = 0x7f & Random();
+    xSpeedVariation = 0x1ff & Random();
+    ySpeedVariation = 0x7f & Random();
 
-    if (v1 & 1)
+    if (xSpeedVariation & 1)
     {
-        sprite->data[0] = 736 + v1;
+        sprite->data[0] = 736 + xSpeedVariation;
     }
     else
     {
-        sprite->data[0] = 736 - v1;
+        sprite->data[0] = 736 - xSpeedVariation;
     }
 
-    if (v2 & 1)
+    if (ySpeedVariation & 1)
     {
-        sprite->data[1] = 896 + v2;
+        sprite->data[1] = 896 + ySpeedVariation;
     }
     else
     {
-        sprite->data[1] = 896 - v2;
+        sprite->data[1] = 896 - ySpeedVariation;
     }
 
     sprite->data[2] = gBattleAnimArgs[0];
