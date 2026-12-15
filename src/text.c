@@ -228,7 +228,7 @@ static const u8 sFont1LatinGlyphs[] = INCBIN_U8("graphics/fonts/font1_lat.1bpp")
 static const u8 sFont0JapaneseGlyphs[] = INCBIN_U8("graphics/fonts/font0_jpn.1bpp");
 static const u8 sFont1JapaneseGlyphs[] = INCBIN_U8("graphics/fonts/font1_jpn.1bpp");
 static const u8 sBrailleGlyphs[] = INCBIN_U8("graphics/fonts/font6_braille.1bpp");
-static const u32 sDownArrowTiles[] = INCBIN_U32("graphics/fonts/down_arrow.4bpp");
+static const u32 sDownArrowTiles[] = INCGFX_U32("graphics/fonts/down_arrow.png", ".4bpp");
 
 // clang-format off
 #include "data/text/type1_map.h"
@@ -239,8 +239,8 @@ static const u32 sDownArrowTiles[] = INCBIN_U32("graphics/fonts/down_arrow.4bpp"
 #include "data/text/font3_widths.h"
 // clang-format on
 
-const u16 gSharedMenuPalette[] = INCBIN_U16("graphics/interface/shared_menu.gbapal");
-const u16 gFontDefaultPalette[] = INCBIN_U16("graphics/fonts/default.gbapal");
+const u16 gSharedMenuPalette[] = INCGFX_U16("graphics/interface/shared_menu.pal", ".gbapal");
+const u16 gFontDefaultPalette[] = INCGFX_U16("graphics/fonts/default.pal", ".gbapal");
 
 const u8 sBlankTile[TILE_SIZE_1BPP] = { 0, 0, 0, 0, 0, 0, 0, 0, };
 
