@@ -2077,7 +2077,7 @@ Move_LOCK_ON: @ 81CA2E4
 	createsprite gLockOnMoveTargetSpriteTemplate, ANIM_ATTACKER, 40, 3
 	createsprite gLockOnMoveTargetSpriteTemplate, ANIM_ATTACKER, 40, 4
 	delay 120
-	setarg ARG_RET_ID, -1
+	setarg ARG_RET_ID, ANIM_ARG_END  @ Signal target to flash/disappear
 	waitforvisualfinish
 	end
 
@@ -2917,7 +2917,7 @@ SkyAttackEnd:
 SkyAttackSetUp:
 	monbg ANIM_DEF_PARTNER
 	setalpha 12, 11
-	createvisualtask AnimTask_GetTargetIsAttackerPartner, 5, 7
+	createvisualtask AnimTask_GetTargetIsAttackerPartner, 5, ARG_RET_ID
 	jumpretfalse ptr=SkyAttackSetUpAgainstOpponent
 	goto SkyAttackSetUpAgainstPartner
 SkyAttackSetUpAgainstOpponent:
@@ -5020,7 +5020,7 @@ SnoreEffect:
 	playsewithpan SE_M_SNORE, SOUND_PAN_ATTACKER
 	createvisualtask AnimTask_ScaleMonAndRestore, 5, -7, -7, 7, ANIM_ATTACKER, 1
 	createvisualtask AnimTask_ShakeMon2, 2, ANIM_TARGET, 4, 0, 7, 1
-	shake_mon_or_platform velocity=6, shake_timer=1, shake_duration=14, type=SHAKE_BG_X, battler_selector=0
+	shake_mon_or_platform velocity=6, shake_timer=1, shake_duration=14, type=SHAKE_BG_X, battler_selector=SHAKE_MON_ATTACKER
 	createsprite gSnoreZSpriteTemplate, ANIM_ATTACKER, 2, 0, 0, -42, -38, 24, 0, 0
 	createsprite gSnoreZSpriteTemplate, ANIM_ATTACKER, 2, 0, 0, 0, -42, 24, 0, 0
 	createsprite gSnoreZSpriteTemplate, ANIM_ATTACKER, 2, 0, 0, 42, -38, 24, 0, 0
@@ -7583,7 +7583,7 @@ Move_MIMIC: @ 81D1FC9
 	delay 15
 	create_mimic_orb_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, initial_x=-12, initial_y=24
 	delay 10
-	setarg ARG_RET_ID, -1
+	setarg ARG_RET_ID, ANIM_ARG_END
 	waitforvisualfinish
 	playsewithpan SE_M_TAKE_DOWN, SOUND_PAN_ATTACKER
 	blend_color_cycle selector=F_PAL_ATTACKER, delay=0, num_blends=2, initial_blend_y=0, target_blend_y=11, color=RGB_WHITE
@@ -9729,7 +9729,7 @@ Move_MAGICAL_LEAF: @ 81D5699
 	create_basic_hitsplat_sprite anim_battler=ANIM_TARGET, subpriority_offset=4, x=10, y=4, relative_to=ANIM_TARGET, animation=2
 	createvisualtask AnimTask_ShakeMon2, 2, ANIM_TARGET, 2, 0, 8, 1
 	delay 20
-	setarg ARG_RET_ID, -1
+	setarg ARG_RET_ID, ANIM_ARG_END
 	waitforvisualfinish
 	clearmonbg ANIM_DEF_PARTNER
 	blendoff

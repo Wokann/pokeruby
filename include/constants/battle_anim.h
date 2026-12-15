@@ -399,6 +399,7 @@
 
 // Most tasks return a value to gBattleAnimArgs[7].
 #define ARG_RET_ID 0x7
+#define ANIM_ARG_END (-1) // Signals a running animation effect to finish.
 
 // For createsprite macro to use internally
 #define ANIMSPRITE_IS_TARGET (1 << 7)
