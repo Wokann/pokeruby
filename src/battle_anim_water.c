@@ -57,7 +57,7 @@ static void CreateWaterPulseRingBubbles(struct Sprite *sprite, s32 xDiff, s32 yD
 // rain (spawns and animates raindrops)
 // Used in Rain Dance and general rain animation.
 
-static const u8 sUnusedWater_Gfx[] = INCBIN_U8("graphics/battle_anims/unused/water_gfx.4bpp");
+static const u8 sUnusedWater_Gfx[] = INCGFX_U8("graphics/battle_anims/unused/water_gfx.png", ".4bpp");
 static const u8 sUnusedWater[] = INCBIN_U8("graphics/battle_anims/unused/water.bin");
 
 static const union AnimCmd sAnim_RainDrop[] =
