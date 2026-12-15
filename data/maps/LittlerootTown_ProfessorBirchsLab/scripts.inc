@@ -98,7 +98,7 @@ LittlerootTown_ProfessorBirchsLab_EventScript_AideReceivedStarter:: @ 8152D90
 LittlerootTown_ProfessorBirchsLab_EventScript_Birch:: @ 8152D9A
 	lock
 	faceplayer
-	goto_if_unset FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_UNKNOWN_0x380, ProfBirch_EventScript_AskRatePokedex
+	goto_if_unset FLAG_DISABLE_BIRCH_LAB_POKEDEX_RATING, ProfBirch_EventScript_AskRatePokedex
 	goto_if_eq VAR_BIRCH_LAB_STATE, 5, LittlerootTown_ProfessorBirchsLab_EventScript_PokemonAwait
 	msgbox LittlerootTown_ProfessorBirchsLab_Text_BirchRivalRoute103, MSGBOX_DEFAULT
 	release
