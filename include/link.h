@@ -134,7 +134,7 @@ enum
 struct LinkPlayer
 {
     /* 0x00 */ u16 version;
-    /* 0x02 */ u16 lp_field_2;
+    /* 0x02 */ u16 nationalDexUnlockCode;
     /* 0x04 */ u32 trainerId;
     /* 0x08 */ u8 name[11];
     /* 0x13 */ u8 gender;

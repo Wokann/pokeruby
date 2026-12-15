@@ -288,7 +288,7 @@ static void InitLocalLinkPlayer(void)
     gLocalLinkPlayer.linkType = gLinkType;
     gLocalLinkPlayer.language = gGameLanguage;
     gLocalLinkPlayer.version = gGameVersion + 0x4000;
-    gLocalLinkPlayer.lp_field_2 = 0;
+    gLocalLinkPlayer.nationalDexUnlockCode = 0;
 }
 
 static void VBlankCB_LinkError(void)
