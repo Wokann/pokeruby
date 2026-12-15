@@ -3132,6 +3132,7 @@ bool8 IsMoveHm(u16 move)
 
 #define tMaxHP   data[10]
 #define tStartHP data[11]
+#define tHPToAdd data[12]
 
 s16 UpdatePartyMenuHpBarAnimation(u8 taskId, struct PartyMenuHpBarInfo *barInfo, s8 hpChangeDirection)
 {
@@ -3143,7 +3144,7 @@ s16 UpdatePartyMenuHpBarAnimation(u8 taskId, struct PartyMenuHpBarInfo *barInfo,
 
     barInfo->maxValue = tMaxHP;
     barInfo->oldValue = tStartHP;
-    barInfo->receivedValue = data[12] * hpChangeDirection;
+    barInfo->receivedValue = tHPToAdd * hpChangeDirection;
     barInfo->baseTileNum = 0x100;
     hpBarLevel = GetHPBarLevel(ePartyMenu2.pmPartyMenuHpBarValue, barInfo->maxValue);
     if (hpBarLevel > HP_BAR_YELLOW)
@@ -3201,7 +3202,7 @@ void Task_SoftboiledReduceUserHp(u8 taskId)
     {
         PlaySE(SE_USE_ITEM);
         gPartyMenu.hpBarAnimationState = 0;
-        gTasks[taskId].tStartHP -= gTasks[taskId].data[12];
+        gTasks[taskId].tStartHP -= gTasks[taskId].tHPToAdd;
         SetMonData(gPartyMenu.pokemon, MON_DATA_HP, &gTasks[taskId].tStartHP);
         UpdatePartyMonHPBar(GetMonIconSpriteId(gPartyMenu.menuTaskId, ePartyMenu.slotId), gPartyMenu.pokemon);
         gPartyMenu.primarySelectedMonIndex = gSprites[ePartyMenu.slotId2].data[0];
@@ -3391,7 +3392,7 @@ void ItemUseCB_Medicine(u8 taskId, u16 itemId, TaskFunc task)
             PartyMenuUpdateLevelOrStatus(gPartyMenu.pokemon, gPartyMenu.primarySelectedMonIndex);
         if (canHeal == TRUE)
         {
-            gTasks[itemEffectTaskId].data[12] = GetMonData(gPartyMenu.pokemon, MON_DATA_HP) - gTasks[itemEffectTaskId].tStartHP;
+            gTasks[itemEffectTaskId].tHPToAdd = GetMonData(gPartyMenu.pokemon, MON_DATA_HP) - gTasks[itemEffectTaskId].tStartHP;
             gPartyMenu.hpBarAnimationState = -32768;
             if (gTasks[itemEffectTaskId].tStartHP == 0)
                 gTasks[itemEffectTaskId].data[14] = 1;
@@ -3467,7 +3468,7 @@ void UseSacredAsh(u8 taskId)
             PartyMenuUpdateLevelOrStatus(gPartyMenu.pokemon, gPartyMenu.primarySelectedMonIndex);
             DrawPartyMenuMonBackgroundAt(&sPartyMenuMonBackgroundCoords[IsDoubleBattle() * (PARTY_SIZE * 2) + gPartyMenu.primarySelectedMonIndex * 2], 9);
             ePartyMenu2.backgroundRedrawState = 2;
-            data[12] = GetMonData(gPartyMenu.pokemon, MON_DATA_HP) - tStartHP;
+            tHPToAdd = GetMonData(gPartyMenu.pokemon, MON_DATA_HP) - tStartHP;
             data[14] = 1;
             ePartyMenu2.pmSacredAshRestoreInProgress = 1;
             ePartyMenu2.pmSacredAshHadEffect = TRUE;
@@ -3515,6 +3516,7 @@ void Task_SacredAshLoop(u8 taskId)
 
 #undef tMaxHP
 #undef tStartHP
+#undef tHPToAdd
 
 void ShowMoveSelectWindow(u8 partyMonIndex)
 {

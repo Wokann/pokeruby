@@ -48,6 +48,10 @@ void ChooseMonForSoftboiled(u8 taskId) {
     DoPokemonMenu_Switch(taskId);
 }
 
+#define tMaxHP   data[10]
+#define tStartHP data[11]
+#define tHPToAdd data[12]
+
 static void Task_TryUseSoftboiledOnPartyMon(u8 taskId) {
     u8 userPartyId, recipientPartyId;
     u16 hp;
@@ -85,14 +89,18 @@ static void Task_TryUseSoftboiledOnPartyMon(u8 taskId) {
     gPartyMenu.followupCallback = Task_FinishSoftboiled;
 
 
-    gTasks[taskId].data[10] = GetMonData(gPartyMenu.pokemon, MON_DATA_MAX_HP);
-    gTasks[taskId].data[11] = GetMonData(gPartyMenu.pokemon, MON_DATA_HP);
-    gTasks[taskId].data[12] = gTasks[taskId].data[10] / 5;
+    gTasks[taskId].tMaxHP = GetMonData(gPartyMenu.pokemon, MON_DATA_MAX_HP);
+    gTasks[taskId].tStartHP = GetMonData(gPartyMenu.pokemon, MON_DATA_HP);
+    gTasks[taskId].tHPToAdd = gTasks[taskId].tMaxHP / 5;
 
     PartyMenuEraseMsgBoxAndFrame();
     gTasks[taskId].func = Task_SoftboiledReduceUserHp;
-    ePartyMenu2.pmPartyMenuHpBarValue = gTasks[taskId].data[11];
+    ePartyMenu2.pmPartyMenuHpBarValue = gTasks[taskId].tStartHP;
 }
+
+#undef tMaxHP
+#undef tStartHP
+#undef tHPToAdd
 
 static void Task_ChooseNewMonForSoftboiled(u8 taskId) {
     if (gPartyMenuMessage_IsPrinting)
