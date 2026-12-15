@@ -24,7 +24,7 @@ static void PrintRegionMapSecName(void);
 void FieldInitRegionMap(MainCallback callback)
 {
     SetVBlankCallback(NULL);
-    eRegionMapState.unk_888[0] = 0;
+    eRegionMapState.shared.fieldMapState = 0;
     eRegionMapState.callback = callback;
     SetMainCallback2(MCB2_InitRegionMapRegisters);
 }
@@ -75,15 +75,15 @@ static void MCB2_FieldUpdateRegionMap(void)
 
 static void FieldUpdateRegionMap(void)
 {
-    switch (eRegionMapState.unk_888[0])
+    switch (eRegionMapState.shared.fieldMapState)
     {
     case 0:
         REG_DISPCNT = DISPCNT_MODE_1 | DISPCNT_OBJ_1D_MAP | DISPCNT_BG0_ON | DISPCNT_BG2_ON | DISPCNT_OBJ_ON;
-        eRegionMapState.unk_888[0]++;
+        eRegionMapState.shared.fieldMapState++;
         break;
     case 1:
         if (!gPaletteFade.active)
-            eRegionMapState.unk_888[0]++;
+            eRegionMapState.shared.fieldMapState++;
         break;
     case 2:
         switch (DoRegionMapInputCallback())
@@ -93,12 +93,12 @@ static void FieldUpdateRegionMap(void)
             break;
         case MAP_INPUT_A_BUTTON:
         case MAP_INPUT_B_BUTTON:
-            eRegionMapState.unk_888[0]++;
+            eRegionMapState.shared.fieldMapState++;
         }
         break;
     case 3:
         BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
-        eRegionMapState.unk_888[0]++;
+        eRegionMapState.shared.fieldMapState++;
         break;
     case 4:
         if (!gPaletteFade.active)
