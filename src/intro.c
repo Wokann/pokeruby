@@ -1622,11 +1622,11 @@ static void Task_AnimateGameFreakLogoBlend(u8 taskId)
     case 1:
         if (gTasks[taskId].tTimer != 0)
         {
-            u8 tmp;
+            u8 blendIndex;
 
             gTasks[taskId].tTimer--;
-            tmp = gTasks[taskId].tTimer / 2;
-            REG_BLDALPHA = gTitleScreenAlphaBlend[tmp];
+            blendIndex = gTasks[taskId].tTimer / 2;
+            REG_BLDALPHA = gTitleScreenAlphaBlend[blendIndex];
         }
         else
         {
@@ -1650,11 +1650,11 @@ static void Task_AnimateGameFreakLogoBlend(u8 taskId)
     case 3:
         if (gTasks[taskId].tTimer <= 0x3D)
         {
-            u8 tmp;
+            u8 blendIndex;
 
             gTasks[taskId].tTimer++;
-            tmp = gTasks[taskId].tTimer / 2;
-            REG_BLDALPHA = gTitleScreenAlphaBlend[tmp];
+            blendIndex = gTasks[taskId].tTimer / 2;
+            REG_BLDALPHA = gTitleScreenAlphaBlend[blendIndex];
         }
         else
         {
@@ -1826,39 +1826,39 @@ static void SpriteCB_WaterDrop_Slide(struct Sprite *sprite)
     }
     else
     {
-        u16 data2;
-        u16 data3;
-        u16 data4;
-        s16 sin1;
-        s16 sin2;
-        s16 sin3;
-        s16 sin4;
-        s16 var1;
-        s16 var2;
-        s16 var3;
-        s16 var4;
-        s16 temp;
+        u16 scaleX;
+        u16 scaleY;
+        u16 slideAngle;
+        s16 slideSin;
+        s16 slideCos;
+        s16 rotationSin;
+        s16 rotationCos;
+        s16 matrixA;
+        s16 matrixC;
+        s16 matrixB;
+        s16 matrixD;
+        s16 rotationOffset;
 
-        data4 = sprite->data[4];
-        sin1 = gSineTable[(u8)data4];
-        sin2 = gSineTable[(u8)(data4 + 64)];
+        slideAngle = sprite->data[4];
+        slideSin = gSineTable[(u8)slideAngle];
+        slideCos = gSineTable[(u8)(slideAngle + 64)];
         sprite->data[4] += 2;
-        sprite->y2 = sin1 / 32;
+        sprite->y2 = slideSin / 32;
         sprite->x--;
         if (sprite->x & 1)
             sprite->y++;
-        temp = -sin2 / 16;
-        data2 = sprite->data[2];
-        data3 = sprite->data[3];
-        sin3 = gSineTable[(u8)(temp - 16)];
-        sin4 = gSineTable[(u8)(temp + 48)];
-        var1 = sin4 * data2 / 256;
-        var2 = -sin3 * data3 / 256;
-        var3 = sin3 * data2 / 256;
-        var4 = sin4 * data3 / 256;
-        SetOamMatrix(sprite->data[1], data2, 0, 0, data3);
-        SetOamMatrix(sprite->data[1] + 1, var1, var3, var2, var4);
-        SetOamMatrix(sprite->data[1] + 2, var1, var3, var2 * 2, var4 * 2);
+        rotationOffset = -slideCos / 16;
+        scaleX = sprite->data[2];
+        scaleY = sprite->data[3];
+        rotationSin = gSineTable[(u8)(rotationOffset - 16)];
+        rotationCos = gSineTable[(u8)(rotationOffset + 48)];
+        matrixA = rotationCos * scaleX / 256;
+        matrixC = -rotationSin * scaleY / 256;
+        matrixB = rotationSin * scaleX / 256;
+        matrixD = rotationCos * scaleY / 256;
+        SetOamMatrix(sprite->data[1], scaleX, 0, 0, scaleY);
+        SetOamMatrix(sprite->data[1] + 1, matrixA, matrixB, matrixC, matrixD);
+        SetOamMatrix(sprite->data[1] + 2, matrixA, matrixB, matrixC * 2, matrixD * 2);
     }
 }
 
@@ -1887,12 +1887,12 @@ static void SpriteCB_WaterDrop_DangleFromLeaf(struct Sprite *sprite)
 {
     if (sprite->sState != 2)
     {
-        s16 r2;
+        s16 swingAngle;
 
         sprite->data[4] += 8;
-        r2 = gSineTable[(u8)sprite->data[4]] / 16 + 64;
-        sprite->x2 = gSineTable[(u8)(r2 + 64)] / 64;
-        sprite->y2 = gSineTable[(u8)r2] / 64;
+        swingAngle = gSineTable[(u8)sprite->data[4]] / 16 + 64;
+        sprite->x2 = gSineTable[(u8)(swingAngle + 64)] / 64;
+        sprite->y2 = gSineTable[(u8)swingAngle] / 64;
     }
     else
     {
