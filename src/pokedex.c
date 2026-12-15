@@ -628,13 +628,12 @@ static const u8 sScrollMonIncrements[] = {2, 4, 8, 16, 32};
 static const u8 sScrollTimers[] = {16, 8, 4, 2, 1};
 const u8 gEmptySpacce_83A05F6[] = {0, 0};  // Padding, maybe?
 ALIGNED(4) static const u8 sExpandedPlaceholder_PokedexDescription[] = _("");
-#if ENGLISH
+#if GERMAN
+#include "data/pokemon/german/pokedex_text.h"
+#else
 #include "data/pokemon/pokedex_text.h"
-#include "data/pokemon/pokedex_entries.h"
-#elif GERMAN
-#include "data/pokemon/pokedex_text_de.h"
-#include "data/pokemon/pokedex_entries_de.h"
 #endif
+#include "data/pokemon/pokedex_entries.h"
 static const u16 sSizeScreenSilhouette_Pal[PLTT_SIZE_4BPP / sizeof(u16)] = {0};
 #include "data/pokemon_graphics/footprint_table.h"
 static const u8 sText_ClearTo0[] = _("{CLEAR_TO 0}");

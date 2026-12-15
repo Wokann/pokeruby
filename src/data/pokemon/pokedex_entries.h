@@ -3,7 +3,7 @@ const struct PokedexEntry gPokedexEntries[] =
 {
     [NATIONAL_DEX_NONE] =
     {  //Dummy
-        .categoryName = _("UNKNOWN"),
+        .categoryName = LANGUAGE_STRING("UNKNOWN", "UNBEKANNT"),
         .height = 0,
         .weight = 0,
         .descriptionPage1 = sDummyPokedexText_Page1,
@@ -15,7 +15,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_BULBASAUR] =
     {  //Bulbasaur
-        .categoryName = _("SEED"),
+        .categoryName = LANGUAGE_STRING("SEED", "SAMEN"),
         .height = 7,
         .weight = 69,
         .descriptionPage1 = sBulbasaurPokedexText_Page1,
@@ -27,7 +27,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_IVYSAUR] =
     {  //Ivysaur
-        .categoryName = _("SEED"),
+        .categoryName = LANGUAGE_STRING("SEED", "SAMEN"),
         .height = 10,
         .weight = 130,
         .descriptionPage1 = sIvysaurPokedexText_Page1,
@@ -39,7 +39,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_VENUSAUR] =
     {  //Venusaur
-        .categoryName = _("SEED"),
+        .categoryName = LANGUAGE_STRING("SEED", "SAMEN"),
         .height = 20,
         .weight = 1000,
         .descriptionPage1 = sVenusaurPokedexText_Page1,
@@ -51,7 +51,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_CHARMANDER] =
     {  //Charmander
-        .categoryName = _("LIZARD"),
+        .categoryName = LANGUAGE_STRING("LIZARD", "ECHSE"),
         .height = 6,
         .weight = 85,
         .descriptionPage1 = sCharmanderPokedexText_Page1,
@@ -63,7 +63,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_CHARMELEON] =
     {  //Charmeleon
-        .categoryName = _("FLAME"),
+        .categoryName = LANGUAGE_STRING("FLAME", "FLAMME"),
         .height = 11,
         .weight = 190,
         .descriptionPage1 = sCharmeleonPokedexText_Page1,
@@ -75,7 +75,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_CHARIZARD] =
     {  //Charizard
-        .categoryName = _("FLAME"),
+        .categoryName = LANGUAGE_STRING("FLAME", "FLAMME"),
         .height = 17,
         .weight = 905,
         .descriptionPage1 = sCharizardPokedexText_Page1,
@@ -87,7 +87,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_SQUIRTLE] =
     {  //Squirtle
-        .categoryName = _("TINY TURTLE"),
+        .categoryName = LANGUAGE_STRING("TINY TURTLE", "MINIKRÖTE"),
         .height = 5,
         .weight = 90,
         .descriptionPage1 = sSquirtlePokedexText_Page1,
@@ -99,7 +99,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_WARTORTLE] =
     {  //Wartortle
-        .categoryName = _("TURTLE"),
+        .categoryName = LANGUAGE_STRING("TURTLE", "KRÖTE"),
         .height = 10,
         .weight = 225,
         .descriptionPage1 = sWartortlePokedexText_Page1,
@@ -111,7 +111,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_BLASTOISE] =
     {  //Blastoise
-        .categoryName = _("SHELLFISH"),
+        .categoryName = LANGUAGE_STRING("SHELLFISH", "PANZERTIER"),
         .height = 16,
         .weight = 855,
         .descriptionPage1 = sBlastoisePokedexText_Page1,
@@ -123,7 +123,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_CATERPIE] =
     {  //Caterpie
-        .categoryName = _("WORM"),
+        .categoryName = LANGUAGE_STRING("WORM", "WURM"),
         .height = 3,
         .weight = 29,
         .descriptionPage1 = sCaterpiePokedexText_Page1,
@@ -135,7 +135,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_METAPOD] =
     {  //Metapod
-        .categoryName = _("COCOON"),
+        .categoryName = LANGUAGE_STRING("COCOON", "KOKON"),
         .height = 7,
         .weight = 99,
         .descriptionPage1 = sMetapodPokedexText_Page1,
@@ -147,7 +147,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_BUTTERFREE] =
     {  //Butterfree
-        .categoryName = _("BUTTERFLY"),
+        .categoryName = LANGUAGE_STRING("BUTTERFLY", "FALTER"),
         .height = 11,
         .weight = 320,
         .descriptionPage1 = sButterfreePokedexText_Page1,
@@ -159,7 +159,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_WEEDLE] =
     {  //Weedle
-        .categoryName = _("HAIRY BUG"),
+        .categoryName = LANGUAGE_STRING("HAIRY BUG", "RAUPE"),
         .height = 3,
         .weight = 32,
         .descriptionPage1 = sWeedlePokedexText_Page1,
@@ -171,7 +171,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_KAKUNA] =
     {  //Kakuna
-        .categoryName = _("COCOON"),
+        .categoryName = LANGUAGE_STRING("COCOON", "KOKON"),
         .height = 6,
         .weight = 100,
         .descriptionPage1 = sKakunaPokedexText_Page1,
@@ -183,7 +183,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_BEEDRILL] =
     {  //Beedrill
-        .categoryName = _("POISON BEE"),
+        .categoryName = LANGUAGE_STRING("POISON BEE", "GIFTBIENE"),
         .height = 10,
         .weight = 295,
         .descriptionPage1 = sBeedrillPokedexText_Page1,
@@ -195,7 +195,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_PIDGEY] =
     {  //Pidgey
-        .categoryName = _("TINY BIRD"),
+        .categoryName = LANGUAGE_STRING("TINY BIRD", "KLEINVOGEL"),
         .height = 3,
         .weight = 18,
         .descriptionPage1 = sPidgeyPokedexText_Page1,
@@ -207,7 +207,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_PIDGEOTTO] =
     {  //Pidgeotto
-        .categoryName = _("BIRD"),
+        .categoryName = LANGUAGE_STRING("BIRD", "VOGEL"),
         .height = 11,
         .weight = 300,
         .descriptionPage1 = sPidgeottoPokedexText_Page1,
@@ -219,7 +219,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_PIDGEOT] =
     {  //Pidgeot
-        .categoryName = _("BIRD"),
+        .categoryName = LANGUAGE_STRING("BIRD", "VOGEL"),
         .height = 15,
         .weight = 395,
         .descriptionPage1 = sPidgeotPokedexText_Page1,
@@ -231,7 +231,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_RATTATA] =
     {  //Rattata
-        .categoryName = _("MOUSE"),
+        .categoryName = LANGUAGE_STRING("MOUSE", "MAUS"),
         .height = 3,
         .weight = 35,
         .descriptionPage1 = sRattataPokedexText_Page1,
@@ -243,7 +243,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_RATICATE] =
     {  //Raticate
-        .categoryName = _("MOUSE"),
+        .categoryName = LANGUAGE_STRING("MOUSE", "MAUS"),
         .height = 7,
         .weight = 185,
         .descriptionPage1 = sRaticatePokedexText_Page1,
@@ -255,7 +255,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_SPEAROW] =
     {  //Spearow
-        .categoryName = _("TINY BIRD"),
+        .categoryName = LANGUAGE_STRING("TINY BIRD", "KLEINVOGEL"),
         .height = 3,
         .weight = 20,
         .descriptionPage1 = sSpearowPokedexText_Page1,
@@ -267,7 +267,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_FEAROW] =
     {  //Fearow
-        .categoryName = _("BEAK"),
+        .categoryName = LANGUAGE_STRING("BEAK", "PICKVOGEL"),
         .height = 12,
         .weight = 380,
         .descriptionPage1 = sFearowPokedexText_Page1,
@@ -279,7 +279,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_EKANS] =
     {  //Ekans
-        .categoryName = _("SNAKE"),
+        .categoryName = LANGUAGE_STRING("SNAKE", "SCHLANGE"),
         .height = 20,
         .weight = 69,
         .descriptionPage1 = sEkansPokedexText_Page1,
@@ -291,7 +291,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_ARBOK] =
     {  //Arbok
-        .categoryName = _("COBRA"),
+        .categoryName = LANGUAGE_STRING("COBRA", "KOBRA"),
         .height = 35,
         .weight = 650,
         .descriptionPage1 = sArbokPokedexText_Page1,
@@ -303,7 +303,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_PIKACHU] =
     {  //Pikachu
-        .categoryName = _("MOUSE"),
+        .categoryName = LANGUAGE_STRING("MOUSE", "MAUS"),
         .height = 4,
         .weight = 60,
         .descriptionPage1 = sPikachuPokedexText_Page1,
@@ -315,7 +315,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_RAICHU] =
     {  //Raichu
-        .categoryName = _("MOUSE"),
+        .categoryName = LANGUAGE_STRING("MOUSE", "MAUS"),
         .height = 8,
         .weight = 300,
         .descriptionPage1 = sRaichuPokedexText_Page1,
@@ -327,7 +327,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_SANDSHREW] =
     {  //Sandshrew
-        .categoryName = _("MOUSE"),
+        .categoryName = LANGUAGE_STRING("MOUSE", "MAUS"),
         .height = 6,
         .weight = 120,
         .descriptionPage1 = sSandshrewPokedexText_Page1,
@@ -339,7 +339,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_SANDSLASH] =
     {  //Sandslash
-        .categoryName = _("MOUSE"),
+        .categoryName = LANGUAGE_STRING("MOUSE", "MAUS"),
         .height = 10,
         .weight = 295,
         .descriptionPage1 = sSandslashPokedexText_Page1,
@@ -351,7 +351,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_NIDORAN_F] =
     {  //NidoranF
-        .categoryName = _("POISON PIN"),
+        .categoryName = LANGUAGE_STRING("POISON PIN", "GIFTDORN"),
         .height = 4,
         .weight = 70,
         .descriptionPage1 = sNidoranFPokedexText_Page1,
@@ -363,7 +363,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_NIDORINA] =
     {  //Nidorina
-        .categoryName = _("POISON PIN"),
+        .categoryName = LANGUAGE_STRING("POISON PIN", "GIFTDORN"),
         .height = 8,
         .weight = 200,
         .descriptionPage1 = sNidorinaPokedexText_Page1,
@@ -375,7 +375,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_NIDOQUEEN] =
     {  //Nidoqueen
-        .categoryName = _("DRILL"),
+        .categoryName = LANGUAGE_STRING("DRILL", "BOHRER"),
         .height = 13,
         .weight = 600,
         .descriptionPage1 = sNidoqueenPokedexText_Page1,
@@ -387,7 +387,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_NIDORAN_M] =
     {  //NidoranM
-        .categoryName = _("POISON PIN"),
+        .categoryName = LANGUAGE_STRING("POISON PIN", "GIFTDORN"),
         .height = 5,
         .weight = 90,
         .descriptionPage1 = sNidoranMPokedexText_Page1,
@@ -399,7 +399,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_NIDORINO] =
     {  //Nidorino
-        .categoryName = _("POISON PIN"),
+        .categoryName = LANGUAGE_STRING("POISON PIN", "GIFTDORN"),
         .height = 9,
         .weight = 195,
         .descriptionPage1 = sNidorinoPokedexText_Page1,
@@ -411,7 +411,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_NIDOKING] =
     {  //Nidoking
-        .categoryName = _("DRILL"),
+        .categoryName = LANGUAGE_STRING("DRILL", "BOHRER"),
         .height = 14,
         .weight = 620,
         .descriptionPage1 = sNidokingPokedexText_Page1,
@@ -423,7 +423,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_CLEFAIRY] =
     {  //Clefairy
-        .categoryName = _("FAIRY"),
+        .categoryName = LANGUAGE_STRING("FAIRY", "FEE"),
         .height = 6,
         .weight = 75,
         .descriptionPage1 = sClefairyPokedexText_Page1,
@@ -435,7 +435,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_CLEFABLE] =
     {  //Clefable
-        .categoryName = _("FAIRY"),
+        .categoryName = LANGUAGE_STRING("FAIRY", "FEE"),
         .height = 13,
         .weight = 400,
         .descriptionPage1 = sClefablePokedexText_Page1,
@@ -447,7 +447,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_VULPIX] =
     {  //Vulpix
-        .categoryName = _("FOX"),
+        .categoryName = LANGUAGE_STRING("FOX", "FUCHS"),
         .height = 6,
         .weight = 99,
         .descriptionPage1 = sVulpixPokedexText_Page1,
@@ -459,7 +459,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_NINETALES] =
     {  //Ninetales
-        .categoryName = _("FOX"),
+        .categoryName = LANGUAGE_STRING("FOX", "FUCHS"),
         .height = 11,
         .weight = 199,
         .descriptionPage1 = sNinetalesPokedexText_Page1,
@@ -471,7 +471,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_JIGGLYPUFF] =
     {  //Jigglypuff
-        .categoryName = _("BALLOON"),
+        .categoryName = LANGUAGE_STRING("BALLOON", "BALLON"),
         .height = 5,
         .weight = 55,
         .descriptionPage1 = sJigglypuffPokedexText_Page1,
@@ -483,7 +483,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_WIGGLYTUFF] =
     {  //Wigglytuff
-        .categoryName = _("BALLOON"),
+        .categoryName = LANGUAGE_STRING("BALLOON", "BALLON"),
         .height = 10,
         .weight = 120,
         .descriptionPage1 = sWigglytuffPokedexText_Page1,
@@ -495,7 +495,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_ZUBAT] =
     {  //Zubat
-        .categoryName = _("BAT"),
+        .categoryName = LANGUAGE_STRING("BAT", "FLEDERMAUS"),
         .height = 8,
         .weight = 75,
         .descriptionPage1 = sZubatPokedexText_Page1,
@@ -507,7 +507,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_GOLBAT] =
     {  //Golbat
-        .categoryName = _("BAT"),
+        .categoryName = LANGUAGE_STRING("BAT", "FLEDERMAUS"),
         .height = 16,
         .weight = 550,
         .descriptionPage1 = sGolbatPokedexText_Page1,
@@ -519,7 +519,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_ODDISH] =
     {  //Oddish
-        .categoryName = _("WEED"),
+        .categoryName = LANGUAGE_STRING("WEED", "UNKRAUT"),
         .height = 5,
         .weight = 54,
         .descriptionPage1 = sOddishPokedexText_Page1,
@@ -531,7 +531,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_GLOOM] =
     {  //Gloom
-        .categoryName = _("WEED"),
+        .categoryName = LANGUAGE_STRING("WEED", "UNKRAUT"),
         .height = 8,
         .weight = 86,
         .descriptionPage1 = sGloomPokedexText_Page1,
@@ -543,7 +543,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_VILEPLUME] =
     {  //Vileplume
-        .categoryName = _("FLOWER"),
+        .categoryName = LANGUAGE_STRING("FLOWER", "BLUME"),
         .height = 12,
         .weight = 186,
         .descriptionPage1 = sVileplumePokedexText_Page1,
@@ -555,7 +555,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_PARAS] =
     {  //Paras
-        .categoryName = _("MUSHROOM"),
+        .categoryName = LANGUAGE_STRING("MUSHROOM", "PILZ"),
         .height = 3,
         .weight = 54,
         .descriptionPage1 = sParasPokedexText_Page1,
@@ -567,7 +567,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_PARASECT] =
     {  //Parasect
-        .categoryName = _("MUSHROOM"),
+        .categoryName = LANGUAGE_STRING("MUSHROOM", "PILZ"),
         .height = 10,
         .weight = 295,
         .descriptionPage1 = sParasectPokedexText_Page1,
@@ -579,7 +579,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_VENONAT] =
     {  //Venonat
-        .categoryName = _("INSECT"),
+        .categoryName = LANGUAGE_STRING("INSECT", "INSEKT"),
         .height = 10,
         .weight = 300,
         .descriptionPage1 = sVenonatPokedexText_Page1,
@@ -591,7 +591,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_VENOMOTH] =
     {  //Venomoth
-        .categoryName = _("POISON MOTH"),
+        .categoryName = LANGUAGE_STRING("POISON MOTH", "GIFTMOTTE"),
         .height = 15,
         .weight = 125,
         .descriptionPage1 = sVenomothPokedexText_Page1,
@@ -603,7 +603,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_DIGLETT] =
     {  //Diglett
-        .categoryName = _("MOLE"),
+        .categoryName = LANGUAGE_STRING("MOLE", "MAULWURF"),
         .height = 2,
         .weight = 8,
         .descriptionPage1 = sDiglettPokedexText_Page1,
@@ -615,7 +615,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_DUGTRIO] =
     {  //Dugtrio
-        .categoryName = _("MOLE"),
+        .categoryName = LANGUAGE_STRING("MOLE", "MAULWURF"),
         .height = 7,
         .weight = 333,
         .descriptionPage1 = sDugtrioPokedexText_Page1,
@@ -627,7 +627,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_MEOWTH] =
     {  //Meowth
-        .categoryName = _("SCRATCH CAT"),
+        .categoryName = LANGUAGE_STRING("SCRATCH CAT", "KATZE"),
         .height = 4,
         .weight = 42,
         .descriptionPage1 = sMeowthPokedexText_Page1,
@@ -639,7 +639,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_PERSIAN] =
     {  //Persian
-        .categoryName = _("CLASSY CAT"),
+        .categoryName = LANGUAGE_STRING("CLASSY CAT", "RASSEKATZE"),
         .height = 10,
         .weight = 320,
         .descriptionPage1 = sPersianPokedexText_Page1,
@@ -651,7 +651,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_PSYDUCK] =
     {  //Psyduck
-        .categoryName = _("DUCK"),
+        .categoryName = LANGUAGE_STRING("DUCK", "ENTE"),
         .height = 8,
         .weight = 196,
         .descriptionPage1 = sPsyduckPokedexText_Page1,
@@ -663,7 +663,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_GOLDUCK] =
     {  //Golduck
-        .categoryName = _("DUCK"),
+        .categoryName = LANGUAGE_STRING("DUCK", "ENTE"),
         .height = 17,
         .weight = 766,
         .descriptionPage1 = sGolduckPokedexText_Page1,
@@ -675,7 +675,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_MANKEY] =
     {  //Mankey
-        .categoryName = _("PIG MONKEY"),
+        .categoryName = LANGUAGE_STRING("PIG MONKEY", "SCHW./ AFFE"),
         .height = 5,
         .weight = 280,
         .descriptionPage1 = sMankeyPokedexText_Page1,
@@ -687,7 +687,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_PRIMEAPE] =
     {  //Primeape
-        .categoryName = _("PIG MONKEY"),
+        .categoryName = LANGUAGE_STRING("PIG MONKEY", "SCHW./ AFFE"),
         .height = 10,
         .weight = 320,
         .descriptionPage1 = sPrimeapePokedexText_Page1,
@@ -699,7 +699,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_GROWLITHE] =
     {  //Growlithe
-        .categoryName = _("PUPPY"),
+        .categoryName = LANGUAGE_STRING("PUPPY", "HUND"),
         .height = 7,
         .weight = 190,
         .descriptionPage1 = sGrowlithePokedexText_Page1,
@@ -711,7 +711,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_ARCANINE] =
     {  //Arcanine
-        .categoryName = _("LEGENDARY"),
+        .categoryName = LANGUAGE_STRING("LEGENDARY", "LEGENDÄR"),
         .height = 19,
         .weight = 1550,
         .descriptionPage1 = sArcaninePokedexText_Page1,
@@ -723,7 +723,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_POLIWAG] =
     {  //Poliwag
-        .categoryName = _("TADPOLE"),
+        .categoryName = LANGUAGE_STRING("TADPOLE", "KAULQUAPPE"),
         .height = 6,
         .weight = 124,
         .descriptionPage1 = sPoliwagPokedexText_Page1,
@@ -735,7 +735,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_POLIWHIRL] =
     {  //Poliwhirl
-        .categoryName = _("TADPOLE"),
+        .categoryName = LANGUAGE_STRING("TADPOLE", "KAULQUAPPE"),
         .height = 10,
         .weight = 200,
         .descriptionPage1 = sPoliwhirlPokedexText_Page1,
@@ -747,7 +747,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_POLIWRATH] =
     {  //Poliwrath
-        .categoryName = _("TADPOLE"),
+        .categoryName = LANGUAGE_STRING("TADPOLE", "KAULQUAPPE"),
         .height = 13,
         .weight = 540,
         .descriptionPage1 = sPoliwrathPokedexText_Page1,
@@ -759,7 +759,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_ABRA] =
     {  //Abra
-        .categoryName = _("PSI"),
+        .categoryName = LANGUAGE_STRING("PSI", "PSI"),
         .height = 9,
         .weight = 195,
         .descriptionPage1 = sAbraPokedexText_Page1,
@@ -771,7 +771,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_KADABRA] =
     {  //Kadabra
-        .categoryName = _("PSI"),
+        .categoryName = LANGUAGE_STRING("PSI", "PSI"),
         .height = 13,
         .weight = 565,
         .descriptionPage1 = sKadabraPokedexText_Page1,
@@ -783,7 +783,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_ALAKAZAM] =
     {  //Alakazam
-        .categoryName = _("PSI"),
+        .categoryName = LANGUAGE_STRING("PSI", "PSI"),
         .height = 15,
         .weight = 480,
         .descriptionPage1 = sAlakazamPokedexText_Page1,
@@ -795,7 +795,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_MACHOP] =
     {  //Machop
-        .categoryName = _("SUPERPOWER"),
+        .categoryName = LANGUAGE_STRING("SUPERPOWER", "KRAFTPROTZ"),
         .height = 8,
         .weight = 195,
         .descriptionPage1 = sMachopPokedexText_Page1,
@@ -807,7 +807,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_MACHOKE] =
     {  //Machoke
-        .categoryName = _("SUPERPOWER"),
+        .categoryName = LANGUAGE_STRING("SUPERPOWER", "KRAFTPROTZ"),
         .height = 15,
         .weight = 705,
         .descriptionPage1 = sMachokePokedexText_Page1,
@@ -819,7 +819,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_MACHAMP] =
     {  //Machamp
-        .categoryName = _("SUPERPOWER"),
+        .categoryName = LANGUAGE_STRING("SUPERPOWER", "KRAFTPROTZ"),
         .height = 16,
         .weight = 1300,
         .descriptionPage1 = sMachampPokedexText_Page1,
@@ -831,7 +831,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_BELLSPROUT] =
     {  //Bellsprout
-        .categoryName = _("FLOWER"),
+        .categoryName = LANGUAGE_STRING("FLOWER", "BLUME"),
         .height = 7,
         .weight = 40,
         .descriptionPage1 = sBellsproutPokedexText_Page1,
@@ -843,7 +843,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_WEEPINBELL] =
     {  //Weepinbell
-        .categoryName = _("FLYCATCHER"),
+        .categoryName = LANGUAGE_STRING("FLYCATCHER", "FLIEGENTOT"),
         .height = 10,
         .weight = 64,
         .descriptionPage1 = sWeepinbellPokedexText_Page1,
@@ -855,7 +855,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_VICTREEBEL] =
     {  //Victreebel
-        .categoryName = _("FLYCATCHER"),
+        .categoryName = LANGUAGE_STRING("FLYCATCHER", "FLIEGENTOT"),
         .height = 17,
         .weight = 155,
         .descriptionPage1 = sVictreebelPokedexText_Page1,
@@ -867,7 +867,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_TENTACOOL] =
     {  //Tentacool
-        .categoryName = _("JELLYFISH"),
+        .categoryName = LANGUAGE_STRING("JELLYFISH", "QUALLE"),
         .height = 9,
         .weight = 455,
         .descriptionPage1 = sTentacoolPokedexText_Page1,
@@ -879,7 +879,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_TENTACRUEL] =
     {  //Tentacruel
-        .categoryName = _("JELLYFISH"),
+        .categoryName = LANGUAGE_STRING("JELLYFISH", "QUALLE"),
         .height = 16,
         .weight = 550,
         .descriptionPage1 = sTentacruelPokedexText_Page1,
@@ -891,7 +891,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_GEODUDE] =
     {  //Geodude
-        .categoryName = _("ROCK"),
+        .categoryName = LANGUAGE_STRING("ROCK", "GESTEIN"),
         .height = 4,
         .weight = 200,
         .descriptionPage1 = sGeodudePokedexText_Page1,
@@ -903,7 +903,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_GRAVELER] =
     {  //Graveler
-        .categoryName = _("ROCK"),
+        .categoryName = LANGUAGE_STRING("ROCK", "GESTEIN"),
         .height = 10,
         .weight = 1050,
         .descriptionPage1 = sGravelerPokedexText_Page1,
@@ -915,7 +915,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_GOLEM] =
     {  //Golem
-        .categoryName = _("MEGATON"),
+        .categoryName = LANGUAGE_STRING("MEGATON", "URGESTEIN"),
         .height = 14,
         .weight = 3000,
         .descriptionPage1 = sGolemPokedexText_Page1,
@@ -927,7 +927,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_PONYTA] =
     {  //Ponyta
-        .categoryName = _("FIRE HORSE"),
+        .categoryName = LANGUAGE_STRING("FIRE HORSE", "FEUERPFERD"),
         .height = 10,
         .weight = 300,
         .descriptionPage1 = sPonytaPokedexText_Page1,
@@ -939,7 +939,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_RAPIDASH] =
     {  //Rapidash
-        .categoryName = _("FIRE HORSE"),
+        .categoryName = LANGUAGE_STRING("FIRE HORSE", "FEUERPFERD"),
         .height = 17,
         .weight = 950,
         .descriptionPage1 = sRapidashPokedexText_Page1,
@@ -951,7 +951,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_SLOWPOKE] =
     {  //Slowpoke
-        .categoryName = _("DOPEY"),
+        .categoryName = LANGUAGE_STRING("DOPEY", "SCHNARCHER"),
         .height = 12,
         .weight = 360,
         .descriptionPage1 = sSlowpokePokedexText_Page1,
@@ -963,7 +963,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_SLOWBRO] =
     {  //Slowbro
-        .categoryName = _("HERMIT CRAB"),
+        .categoryName = LANGUAGE_STRING("HERMIT CRAB", "SYMBIOSE"),
         .height = 16,
         .weight = 785,
         .descriptionPage1 = sSlowbroPokedexText_Page1,
@@ -975,7 +975,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_MAGNEMITE] =
     {  //Magnemite
-        .categoryName = _("MAGNET"),
+        .categoryName = LANGUAGE_STRING("MAGNET", "MAGNET"),
         .height = 3,
         .weight = 60,
         .descriptionPage1 = sMagnemitePokedexText_Page1,
@@ -987,7 +987,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_MAGNETON] =
     {  //Magneton
-        .categoryName = _("MAGNET"),
+        .categoryName = LANGUAGE_STRING("MAGNET", "MAGNET"),
         .height = 10,
         .weight = 600,
         .descriptionPage1 = sMagnetonPokedexText_Page1,
@@ -999,7 +999,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_FARFETCHD] =
     {  //Farfetchd
-        .categoryName = _("WILD DUCK"),
+        .categoryName = LANGUAGE_STRING("WILD DUCK", "WILDENTE"),
         .height = 8,
         .weight = 150,
         .descriptionPage1 = sFarfetchdPokedexText_Page1,
@@ -1011,7 +1011,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_DODUO] =
     {  //Doduo
-        .categoryName = _("TWIN BIRD"),
+        .categoryName = LANGUAGE_STRING("TWIN BIRD", "DUOVOGEL"),
         .height = 14,
         .weight = 392,
         .descriptionPage1 = sDoduoPokedexText_Page1,
@@ -1023,7 +1023,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_DODRIO] =
     {  //Dodrio
-        .categoryName = _("TRIPLE BIRD"),
+        .categoryName = LANGUAGE_STRING("TRIPLE BIRD", "TRIVOGEL"),
         .height = 18,
         .weight = 852,
         .descriptionPage1 = sDodrioPokedexText_Page1,
@@ -1035,7 +1035,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_SEEL] =
     {  //Seel
-        .categoryName = _("SEA LION"),
+        .categoryName = LANGUAGE_STRING("SEA LION", "SEEHUND"),
         .height = 11,
         .weight = 900,
         .descriptionPage1 = sSeelPokedexText_Page1,
@@ -1047,7 +1047,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_DEWGONG] =
     {  //Dewgong
-        .categoryName = _("SEA LION"),
+        .categoryName = LANGUAGE_STRING("SEA LION", "SEEHUND"),
         .height = 17,
         .weight = 1200,
         .descriptionPage1 = sDewgongPokedexText_Page1,
@@ -1059,7 +1059,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_GRIMER] =
     {  //Grimer
-        .categoryName = _("SLUDGE"),
+        .categoryName = LANGUAGE_STRING("SLUDGE", "SCHLAMM"),
         .height = 9,
         .weight = 300,
         .descriptionPage1 = sGrimerPokedexText_Page1,
@@ -1071,7 +1071,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_MUK] =
     {  //Muk
-        .categoryName = _("SLUDGE"),
+        .categoryName = LANGUAGE_STRING("SLUDGE", "SCHLAMM"),
         .height = 12,
         .weight = 300,
         .descriptionPage1 = sMukPokedexText_Page1,
@@ -1083,7 +1083,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_SHELLDER] =
     {  //Shellder
-        .categoryName = _("BIVALVE"),
+        .categoryName = LANGUAGE_STRING("BIVALVE", "MUSCHEL"),
         .height = 3,
         .weight = 40,
         .descriptionPage1 = sShellderPokedexText_Page1,
@@ -1095,7 +1095,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_CLOYSTER] =
     {  //Cloyster
-        .categoryName = _("BIVALVE"),
+        .categoryName = LANGUAGE_STRING("BIVALVE", "MUSCHEL"),
         .height = 15,
         .weight = 1325,
         .descriptionPage1 = sCloysterPokedexText_Page1,
@@ -1107,7 +1107,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_GASTLY] =
     {  //Gastly
-        .categoryName = _("GAS"),
+        .categoryName = LANGUAGE_STRING("GAS", "GAS"),
         .height = 13,
         .weight = 1,
         .descriptionPage1 = sGastlyPokedexText_Page1,
@@ -1119,7 +1119,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_HAUNTER] =
     {  //Haunter
-        .categoryName = _("GAS"),
+        .categoryName = LANGUAGE_STRING("GAS", "GAS"),
         .height = 16,
         .weight = 1,
         .descriptionPage1 = sHaunterPokedexText_Page1,
@@ -1131,7 +1131,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_GENGAR] =
     {  //Gengar
-        .categoryName = _("SHADOW"),
+        .categoryName = LANGUAGE_STRING("SHADOW", "SCHATTEN"),
         .height = 15,
         .weight = 405,
         .descriptionPage1 = sGengarPokedexText_Page1,
@@ -1143,7 +1143,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_ONIX] =
     {  //Onix
-        .categoryName = _("ROCK SNAKE"),
+        .categoryName = LANGUAGE_STRING("ROCK SNAKE", "FELSNATTER"),
         .height = 88,
         .weight = 2100,
         .descriptionPage1 = sOnixPokedexText_Page1,
@@ -1155,7 +1155,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_DROWZEE] =
     {  //Drowzee
-        .categoryName = _("HYPNOSIS"),
+        .categoryName = LANGUAGE_STRING("HYPNOSIS", "HYPNOSE"),
         .height = 10,
         .weight = 324,
         .descriptionPage1 = sDrowzeePokedexText_Page1,
@@ -1167,7 +1167,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_HYPNO] =
     {  //Hypno
-        .categoryName = _("HYPNOSIS"),
+        .categoryName = LANGUAGE_STRING("HYPNOSIS", "HYPNOSE"),
         .height = 16,
         .weight = 756,
         .descriptionPage1 = sHypnoPokedexText_Page1,
@@ -1179,7 +1179,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_KRABBY] =
     {  //Krabby
-        .categoryName = _("RIVER CRAB"),
+        .categoryName = LANGUAGE_STRING("RIVER CRAB", "KRABBE"),
         .height = 4,
         .weight = 65,
         .descriptionPage1 = sKrabbyPokedexText_Page1,
@@ -1191,7 +1191,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_KINGLER] =
     {  //Kingler
-        .categoryName = _("PINCER"),
+        .categoryName = LANGUAGE_STRING("PINCER", "KNEIFER"),
         .height = 13,
         .weight = 600,
         .descriptionPage1 = sKinglerPokedexText_Page1,
@@ -1203,7 +1203,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_VOLTORB] =
     {  //Voltorb
-        .categoryName = _("BALL"),
+        .categoryName = LANGUAGE_STRING("BALL", "BALL"),
         .height = 5,
         .weight = 104,
         .descriptionPage1 = sVoltorbPokedexText_Page1,
@@ -1215,7 +1215,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_ELECTRODE] =
     {  //Electrode
-        .categoryName = _("BALL"),
+        .categoryName = LANGUAGE_STRING("BALL", "BALL"),
         .height = 12,
         .weight = 666,
         .descriptionPage1 = sElectrodePokedexText_Page1,
@@ -1227,7 +1227,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_EXEGGCUTE] =
     {  //Exeggcute
-        .categoryName = _("EGG"),
+        .categoryName = LANGUAGE_STRING("EGG", "EI"),
         .height = 4,
         .weight = 25,
         .descriptionPage1 = sExeggcutePokedexText_Page1,
@@ -1239,7 +1239,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_EXEGGUTOR] =
     {  //Exeggutor
-        .categoryName = _("COCONUT"),
+        .categoryName = LANGUAGE_STRING("COCONUT", "PALMFRUCHT"),
         .height = 20,
         .weight = 1200,
         .descriptionPage1 = sExeggutorPokedexText_Page1,
@@ -1251,7 +1251,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_CUBONE] =
     {  //Cubone
-        .categoryName = _("LONELY"),
+        .categoryName = LANGUAGE_STRING("LONELY", "EINSAM"),
         .height = 4,
         .weight = 65,
         .descriptionPage1 = sCubonePokedexText_Page1,
@@ -1263,7 +1263,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_MAROWAK] =
     {  //Marowak
-        .categoryName = _("BONE KEEPER"),
+        .categoryName = LANGUAGE_STRING("BONE KEEPER", "KNOCHENFAN"),
         .height = 10,
         .weight = 450,
         .descriptionPage1 = sMarowakPokedexText_Page1,
@@ -1275,7 +1275,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_HITMONLEE] =
     {  //Hitmonlee
-        .categoryName = _("KICKING"),
+        .categoryName = LANGUAGE_STRING("KICKING", "KICKER"),
         .height = 15,
         .weight = 498,
         .descriptionPage1 = sHitmonleePokedexText_Page1,
@@ -1287,7 +1287,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_HITMONCHAN] =
     {  //Hitmonchan
-        .categoryName = _("PUNCHING"),
+        .categoryName = LANGUAGE_STRING("PUNCHING", "PUNCHER"),
         .height = 14,
         .weight = 502,
         .descriptionPage1 = sHitmonchanPokedexText_Page1,
@@ -1299,7 +1299,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_LICKITUNG] =
     {  //Lickitung
-        .categoryName = _("LICKING"),
+        .categoryName = LANGUAGE_STRING("LICKING", "SCHLECKER"),
         .height = 12,
         .weight = 655,
         .descriptionPage1 = sLickitungPokedexText_Page1,
@@ -1311,7 +1311,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_KOFFING] =
     {  //Koffing
-        .categoryName = _("POISON GAS"),
+        .categoryName = LANGUAGE_STRING("POISON GAS", "GIFTWOLKE"),
         .height = 6,
         .weight = 10,
         .descriptionPage1 = sKoffingPokedexText_Page1,
@@ -1323,7 +1323,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_WEEZING] =
     {  //Weezing
-        .categoryName = _("POISON GAS"),
+        .categoryName = LANGUAGE_STRING("POISON GAS", "GIFTWOLKE"),
         .height = 12,
         .weight = 95,
         .descriptionPage1 = sWeezingPokedexText_Page1,
@@ -1335,7 +1335,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_RHYHORN] =
     {  //Rhyhorn
-        .categoryName = _("SPIKES"),
+        .categoryName = LANGUAGE_STRING("SPIKES", "STACHLER"),
         .height = 10,
         .weight = 1150,
         .descriptionPage1 = sRhyhornPokedexText_Page1,
@@ -1347,7 +1347,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_RHYDON] =
     {  //Rhydon
-        .categoryName = _("DRILL"),
+        .categoryName = LANGUAGE_STRING("DRILL", "BOHRER"),
         .height = 19,
         .weight = 1200,
         .descriptionPage1 = sRhydonPokedexText_Page1,
@@ -1359,7 +1359,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_CHANSEY] =
     {  //Chansey
-        .categoryName = _("EGG"),
+        .categoryName = LANGUAGE_STRING("EGG", "EI"),
         .height = 11,
         .weight = 346,
         .descriptionPage1 = sChanseyPokedexText_Page1,
@@ -1371,7 +1371,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_TANGELA] =
     {  //Tangela
-        .categoryName = _("VINE"),
+        .categoryName = LANGUAGE_STRING("VINE", "RANKE"),
         .height = 10,
         .weight = 350,
         .descriptionPage1 = sTangelaPokedexText_Page1,
@@ -1383,7 +1383,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_KANGASKHAN] =
     {  //Kangaskhan
-        .categoryName = _("PARENT"),
+        .categoryName = LANGUAGE_STRING("PARENT", "MUTTERTIER"),
         .height = 22,
         .weight = 800,
         .descriptionPage1 = sKangaskhanPokedexText_Page1,
@@ -1395,7 +1395,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_HORSEA] =
     {  //Horsea
-        .categoryName = _("DRAGON"),
+        .categoryName = LANGUAGE_STRING("DRAGON", "DRACHE"),
         .height = 4,
         .weight = 80,
         .descriptionPage1 = sHorseaPokedexText_Page1,
@@ -1407,7 +1407,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_SEADRA] =
     {  //Seadra
-        .categoryName = _("DRAGON"),
+        .categoryName = LANGUAGE_STRING("DRAGON", "DRACHE"),
         .height = 12,
         .weight = 250,
         .descriptionPage1 = sSeadraPokedexText_Page1,
@@ -1419,7 +1419,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_GOLDEEN] =
     {  //Goldeen
-        .categoryName = _("GOLDFISH"),
+        .categoryName = LANGUAGE_STRING("GOLDFISH", "GOLDFISCH"),
         .height = 6,
         .weight = 150,
         .descriptionPage1 = sGoldeenPokedexText_Page1,
@@ -1431,7 +1431,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_SEAKING] =
     {  //Seaking
-        .categoryName = _("GOLDFISH"),
+        .categoryName = LANGUAGE_STRING("GOLDFISH", "GOLDFISCH"),
         .height = 13,
         .weight = 390,
         .descriptionPage1 = sSeakingPokedexText_Page1,
@@ -1443,7 +1443,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_STARYU] =
     {  //Staryu
-        .categoryName = _("STAR SHAPE"),
+        .categoryName = LANGUAGE_STRING("STAR SHAPE", "STERNFORM"),
         .height = 8,
         .weight = 345,
         .descriptionPage1 = sStaryuPokedexText_Page1,
@@ -1455,7 +1455,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_STARMIE] =
     {  //Starmie
-        .categoryName = _("MYSTERIOUS"),
+        .categoryName = LANGUAGE_STRING("MYSTERIOUS", "MYSTERIÖS"),
         .height = 11,
         .weight = 800,
         .descriptionPage1 = sStarmiePokedexText_Page1,
@@ -1467,7 +1467,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_MR_MIME] =
     {  //Mrmime
-        .categoryName = _("BARRIER"),
+        .categoryName = LANGUAGE_STRING("BARRIER", "SPERRE"),
         .height = 13,
         .weight = 545,
         .descriptionPage1 = sMrMimePokedexText_Page1,
@@ -1479,7 +1479,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_SCYTHER] =
     {  //Scyther
-        .categoryName = _("MANTIS"),
+        .categoryName = LANGUAGE_STRING("MANTIS", "MANTIS"),
         .height = 15,
         .weight = 560,
         .descriptionPage1 = sScytherPokedexText_Page1,
@@ -1491,7 +1491,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_JYNX] =
     {  //Jynx
-        .categoryName = _("HUMAN SHAPE"),
+        .categoryName = LANGUAGE_STRING("HUMAN SHAPE", "HUMANOTYP"),
         .height = 14,
         .weight = 406,
         .descriptionPage1 = sJynxPokedexText_Page1,
@@ -1503,7 +1503,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_ELECTABUZZ] =
     {  //Electabuzz
-        .categoryName = _("ELECTRIC"),
+        .categoryName = LANGUAGE_STRING("ELECTRIC", "ELEKTRO"),
         .height = 11,
         .weight = 300,
         .descriptionPage1 = sElectabuzzPokedexText_Page1,
@@ -1515,7 +1515,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_MAGMAR] =
     {  //Magmar
-        .categoryName = _("SPITFIRE"),
+        .categoryName = LANGUAGE_STRING("SPITFIRE", "BRENNER"),
         .height = 13,
         .weight = 445,
         .descriptionPage1 = sMagmarPokedexText_Page1,
@@ -1527,7 +1527,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_PINSIR] =
     {  //Pinsir
-        .categoryName = _("STAG BEETLE"),
+        .categoryName = LANGUAGE_STRING("STAG BEETLE", "KNEIFKÄFER"),
         .height = 15,
         .weight = 550,
         .descriptionPage1 = sPinsirPokedexText_Page1,
@@ -1539,7 +1539,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_TAUROS] =
     {  //Tauros
-        .categoryName = _("WILD BULL"),
+        .categoryName = LANGUAGE_STRING("WILD BULL", "WILDBULLE"),
         .height = 14,
         .weight = 884,
         .descriptionPage1 = sTaurosPokedexText_Page1,
@@ -1551,7 +1551,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_MAGIKARP] =
     {  //Magikarp
-        .categoryName = _("FISH"),
+        .categoryName = LANGUAGE_STRING("FISH", "FISCH"),
         .height = 9,
         .weight = 100,
         .descriptionPage1 = sMagikarpPokedexText_Page1,
@@ -1563,7 +1563,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_GYARADOS] =
     {  //Gyarados
-        .categoryName = _("ATROCIOUS"),
+        .categoryName = LANGUAGE_STRING("ATROCIOUS", "GRAUSAM"),
         .height = 65,
         .weight = 2350,
         .descriptionPage1 = sGyaradosPokedexText_Page1,
@@ -1575,7 +1575,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_LAPRAS] =
     {  //Lapras
-        .categoryName = _("TRANSPORT"),
+        .categoryName = LANGUAGE_STRING("TRANSPORT", "TRANSPORT"),
         .height = 25,
         .weight = 2200,
         .descriptionPage1 = sLaprasPokedexText_Page1,
@@ -1587,7 +1587,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_DITTO] =
     {  //Ditto
-        .categoryName = _("TRANSFORM"),
+        .categoryName = LANGUAGE_STRING("TRANSFORM", "TRANSFORM"),
         .height = 3,
         .weight = 40,
         .descriptionPage1 = sDittoPokedexText_Page1,
@@ -1599,7 +1599,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_EEVEE] =
     {  //Eevee
-        .categoryName = _("EVOLUTION"),
+        .categoryName = LANGUAGE_STRING("EVOLUTION", "EVOLUTION"),
         .height = 3,
         .weight = 65,
         .descriptionPage1 = sEeveePokedexText_Page1,
@@ -1611,7 +1611,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_VAPOREON] =
     {  //Vaporeon
-        .categoryName = _("BUBBLE JET"),
+        .categoryName = LANGUAGE_STRING("BUBBLE JET", "BLUBBLASE"),
         .height = 10,
         .weight = 290,
         .descriptionPage1 = sVaporeonPokedexText_Page1,
@@ -1623,7 +1623,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_JOLTEON] =
     {  //Jolteon
-        .categoryName = _("LIGHTNING"),
+        .categoryName = LANGUAGE_STRING("LIGHTNING", "BLITZ"),
         .height = 8,
         .weight = 245,
         .descriptionPage1 = sJolteonPokedexText_Page1,
@@ -1635,7 +1635,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_FLAREON] =
     {  //Flareon
-        .categoryName = _("FLAME"),
+        .categoryName = LANGUAGE_STRING("FLAME", "FEUER"),
         .height = 9,
         .weight = 250,
         .descriptionPage1 = sFlareonPokedexText_Page1,
@@ -1647,7 +1647,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_PORYGON] =
     {  //Porygon
-        .categoryName = _("VIRTUAL"),
+        .categoryName = LANGUAGE_STRING("VIRTUAL", "VIRTUELL"),
         .height = 8,
         .weight = 365,
         .descriptionPage1 = sPorygonPokedexText_Page1,
@@ -1659,7 +1659,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_OMANYTE] =
     {  //Omanyte
-        .categoryName = _("SPIRAL"),
+        .categoryName = LANGUAGE_STRING("SPIRAL", "SPIRALE"),
         .height = 4,
         .weight = 75,
         .descriptionPage1 = sOmanytePokedexText_Page1,
@@ -1671,7 +1671,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_OMASTAR] =
     {  //Omastar
-        .categoryName = _("SPIRAL"),
+        .categoryName = LANGUAGE_STRING("SPIRAL", "SPIRALE"),
         .height = 10,
         .weight = 350,
         .descriptionPage1 = sOmastarPokedexText_Page1,
@@ -1683,7 +1683,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_KABUTO] =
     {  //Kabuto
-        .categoryName = _("SHELLFISH"),
+        .categoryName = LANGUAGE_STRING("SHELLFISH", "PANZERTIER"),
         .height = 5,
         .weight = 115,
         .descriptionPage1 = sKabutoPokedexText_Page1,
@@ -1695,7 +1695,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_KABUTOPS] =
     {  //Kabutops
-        .categoryName = _("SHELLFISH"),
+        .categoryName = LANGUAGE_STRING("SHELLFISH", "PANZERTIER"),
         .height = 13,
         .weight = 405,
         .descriptionPage1 = sKabutopsPokedexText_Page1,
@@ -1707,7 +1707,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_AERODACTYL] =
     {  //Aerodactyl
-        .categoryName = _("FOSSIL"),
+        .categoryName = LANGUAGE_STRING("FOSSIL", "FOSSIL"),
         .height = 18,
         .weight = 590,
         .descriptionPage1 = sAerodactylPokedexText_Page1,
@@ -1719,7 +1719,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_SNORLAX] =
     {  //Snorlax
-        .categoryName = _("SLEEPING"),
+        .categoryName = LANGUAGE_STRING("SLEEPING", "TAGTRÄUMER"),
         .height = 21,
         .weight = 4600,
         .descriptionPage1 = sSnorlaxPokedexText_Page1,
@@ -1731,7 +1731,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_ARTICUNO] =
     {  //Articuno
-        .categoryName = _("FREEZE"),
+        .categoryName = LANGUAGE_STRING("FREEZE", "EIS"),
         .height = 17,
         .weight = 554,
         .descriptionPage1 = sArticunoPokedexText_Page1,
@@ -1743,7 +1743,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_ZAPDOS] =
     {  //Zapdos
-        .categoryName = _("ELECTRIC"),
+        .categoryName = LANGUAGE_STRING("ELECTRIC", "ELEKTRO"),
         .height = 16,
         .weight = 526,
         .descriptionPage1 = sZapdosPokedexText_Page1,
@@ -1755,7 +1755,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_MOLTRES] =
     {  //Moltres
-        .categoryName = _("FLAME"),
+        .categoryName = LANGUAGE_STRING("FLAME", "FLAMME"),
         .height = 20,
         .weight = 600,
         .descriptionPage1 = sMoltresPokedexText_Page1,
@@ -1767,7 +1767,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_DRATINI] =
     {  //Dratini
-        .categoryName = _("DRAGON"),
+        .categoryName = LANGUAGE_STRING("DRAGON", "DRACHE"),
         .height = 18,
         .weight = 33,
         .descriptionPage1 = sDratiniPokedexText_Page1,
@@ -1779,7 +1779,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_DRAGONAIR] =
     {  //Dragonair
-        .categoryName = _("DRAGON"),
+        .categoryName = LANGUAGE_STRING("DRAGON", "DRACHE"),
         .height = 40,
         .weight = 165,
         .descriptionPage1 = sDragonairPokedexText_Page1,
@@ -1791,7 +1791,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_DRAGONITE] =
     {  //Dragonite
-        .categoryName = _("DRAGON"),
+        .categoryName = LANGUAGE_STRING("DRAGON", "DRACHE"),
         .height = 22,
         .weight = 2100,
         .descriptionPage1 = sDragonitePokedexText_Page1,
@@ -1803,7 +1803,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_MEWTWO] =
     {  //Mewtwo
-        .categoryName = _("GENETIC"),
+        .categoryName = LANGUAGE_STRING("GENETIC", "GENMUTANT"),
         .height = 20,
         .weight = 1220,
         .descriptionPage1 = sMewtwoPokedexText_Page1,
@@ -1815,7 +1815,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_MEW] =
     {  //Mew
-        .categoryName = _("NEW SPECIES"),
+        .categoryName = LANGUAGE_STRING("NEW SPECIES", "NEUE ART"),
         .height = 4,
         .weight = 40,
         .descriptionPage1 = sMewPokedexText_Page1,
@@ -1827,7 +1827,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_CHIKORITA] =
     {  //Chikorita
-        .categoryName = _("LEAF"),
+        .categoryName = LANGUAGE_STRING("LEAF", "LAUB"),
         .height = 9,
         .weight = 64,
         .descriptionPage1 = sChikoritaPokedexText_Page1,
@@ -1839,7 +1839,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_BAYLEEF] =
     {  //Bayleef
-        .categoryName = _("LEAF"),
+        .categoryName = LANGUAGE_STRING("LEAF", "LAUB"),
         .height = 12,
         .weight = 158,
         .descriptionPage1 = sBayleefPokedexText_Page1,
@@ -1851,7 +1851,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_MEGANIUM] =
     {  //Meganium
-        .categoryName = _("HERB"),
+        .categoryName = LANGUAGE_STRING("HERB", "KRÄUTER"),
         .height = 18,
         .weight = 1005,
         .descriptionPage1 = sMeganiumPokedexText_Page1,
@@ -1863,7 +1863,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_CYNDAQUIL] =
     {  //Cyndaquil
-        .categoryName = _("FIRE MOUSE"),
+        .categoryName = LANGUAGE_STRING("FIRE MOUSE", "FEUERMAUS"),
         .height = 5,
         .weight = 79,
         .descriptionPage1 = sCyndaquilPokedexText_Page1,
@@ -1875,7 +1875,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_QUILAVA] =
     {  //Quilava
-        .categoryName = _("VOLCANO"),
+        .categoryName = LANGUAGE_STRING("VOLCANO", "VULKAN"),
         .height = 9,
         .weight = 190,
         .descriptionPage1 = sQuilavaPokedexText_Page1,
@@ -1887,7 +1887,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_TYPHLOSION] =
     {  //Typhlosion
-        .categoryName = _("VOLCANO"),
+        .categoryName = LANGUAGE_STRING("VOLCANO", "VULKAN"),
         .height = 17,
         .weight = 795,
         .descriptionPage1 = sTyphlosionPokedexText_Page1,
@@ -1899,7 +1899,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_TOTODILE] =
     {  //Totodile
-        .categoryName = _("BIG JAW"),
+        .categoryName = LANGUAGE_STRING("BIG JAW", "GROSSMAUL"),
         .height = 6,
         .weight = 95,
         .descriptionPage1 = sTotodilePokedexText_Page1,
@@ -1911,7 +1911,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_CROCONAW] =
     {  //Croconaw
-        .categoryName = _("BIG JAW"),
+        .categoryName = LANGUAGE_STRING("BIG JAW", "GROSSMAUL"),
         .height = 11,
         .weight = 250,
         .descriptionPage1 = sCroconawPokedexText_Page1,
@@ -1923,7 +1923,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_FERALIGATR] =
     {  //Feraligatr
-        .categoryName = _("BIG JAW"),
+        .categoryName = LANGUAGE_STRING("BIG JAW", "GROSSMAUL"),
         .height = 23,
         .weight = 888,
         .descriptionPage1 = sFeraligatrPokedexText_Page1,
@@ -1935,7 +1935,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_SENTRET] =
     {  //Sentret
-        .categoryName = _("SCOUT"),
+        .categoryName = LANGUAGE_STRING("SCOUT", "SPÄHER"),
         .height = 8,
         .weight = 60,
         .descriptionPage1 = sSentretPokedexText_Page1,
@@ -1947,7 +1947,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_FURRET] =
     {  //Furret
-        .categoryName = _("LONG BODY"),
+        .categoryName = LANGUAGE_STRING("LONG BODY", "LANGLEIB"),
         .height = 18,
         .weight = 325,
         .descriptionPage1 = sFurretPokedexText_Page1,
@@ -1959,7 +1959,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_HOOTHOOT] =
     {  //Hoothoot
-        .categoryName = _("OWL"),
+        .categoryName = LANGUAGE_STRING("OWL", "EULE"),
         .height = 7,
         .weight = 212,
         .descriptionPage1 = sHoothootPokedexText_Page1,
@@ -1971,7 +1971,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_NOCTOWL] =
     {  //Noctowl
-        .categoryName = _("OWL"),
+        .categoryName = LANGUAGE_STRING("OWL", "EULE"),
         .height = 16,
         .weight = 408,
         .descriptionPage1 = sNoctowlPokedexText_Page1,
@@ -1983,7 +1983,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_LEDYBA] =
     {  //Ledyba
-        .categoryName = _("FIVE STAR"),
+        .categoryName = LANGUAGE_STRING("FIVE STAR", "FÜNF-PUNKT"),
         .height = 10,
         .weight = 108,
         .descriptionPage1 = sLedybaPokedexText_Page1,
@@ -1995,7 +1995,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_LEDIAN] =
     {  //Ledian
-        .categoryName = _("FIVE STAR"),
+        .categoryName = LANGUAGE_STRING("FIVE STAR", "FÜNF-PUNKT"),
         .height = 14,
         .weight = 356,
         .descriptionPage1 = sLedianPokedexText_Page1,
@@ -2007,7 +2007,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_SPINARAK] =
     {  //Spinarak
-        .categoryName = _("STRING SPIT"),
+        .categoryName = LANGUAGE_STRING("STRING SPIT", "FADENWURF"),
         .height = 5,
         .weight = 85,
         .descriptionPage1 = sSpinarakPokedexText_Page1,
@@ -2019,7 +2019,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_ARIADOS] =
     {  //Ariados
-        .categoryName = _("LONG LEG"),
+        .categoryName = LANGUAGE_STRING("LONG LEG", "LANGBEIN"),
         .height = 11,
         .weight = 335,
         .descriptionPage1 = sAriadosPokedexText_Page1,
@@ -2031,7 +2031,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_CROBAT] =
     {  //Crobat
-        .categoryName = _("BAT"),
+        .categoryName = LANGUAGE_STRING("BAT", "FLEDERMAUS"),
         .height = 18,
         .weight = 750,
         .descriptionPage1 = sCrobatPokedexText_Page1,
@@ -2043,7 +2043,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_CHINCHOU] =
     {  //Chinchou
-        .categoryName = _("ANGLER"),
+        .categoryName = LANGUAGE_STRING("ANGLER", "ANGLER"),
         .height = 5,
         .weight = 120,
         .descriptionPage1 = sChinchouPokedexText_Page1,
@@ -2055,7 +2055,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_LANTURN] =
     {  //Lanturn
-        .categoryName = _("LIGHT"),
+        .categoryName = LANGUAGE_STRING("LIGHT", "LEUCHTE"),
         .height = 12,
         .weight = 225,
         .descriptionPage1 = sLanturnPokedexText_Page1,
@@ -2067,7 +2067,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_PICHU] =
     {  //Pichu
-        .categoryName = _("TINY MOUSE"),
+        .categoryName = LANGUAGE_STRING("TINY MOUSE", "BABYMAUS"),
         .height = 3,
         .weight = 20,
         .descriptionPage1 = sPichuPokedexText_Page1,
@@ -2079,7 +2079,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_CLEFFA] =
     {  //Cleffa
-        .categoryName = _("STAR SHAPE"),
+        .categoryName = LANGUAGE_STRING("STAR SHAPE", "STERNFORM"),
         .height = 3,
         .weight = 30,
         .descriptionPage1 = sCleffaPokedexText_Page1,
@@ -2091,7 +2091,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_IGGLYBUFF] =
     {  //Igglybuff
-        .categoryName = _("BALLOON"),
+        .categoryName = LANGUAGE_STRING("BALLOON", "BALLON"),
         .height = 3,
         .weight = 10,
         .descriptionPage1 = sIgglybuffPokedexText_Page1,
@@ -2103,7 +2103,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_TOGEPI] =
     {  //Togepi
-        .categoryName = _("SPIKE BALL"),
+        .categoryName = LANGUAGE_STRING("SPIKE BALL", "ZACKENBALL"),
         .height = 3,
         .weight = 15,
         .descriptionPage1 = sTogepiPokedexText_Page1,
@@ -2115,7 +2115,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_TOGETIC] =
     {  //Togetic
-        .categoryName = _("HAPPINESS"),
+        .categoryName = LANGUAGE_STRING("HAPPINESS", "FREUDE"),
         .height = 6,
         .weight = 32,
         .descriptionPage1 = sTogeticPokedexText_Page1,
@@ -2127,7 +2127,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_NATU] =
     {  //Natu
-        .categoryName = _("TINY BIRD"),
+        .categoryName = LANGUAGE_STRING("TINY BIRD", "KLEINVOGEL"),
         .height = 2,
         .weight = 20,
         .descriptionPage1 = sNatuPokedexText_Page1,
@@ -2139,7 +2139,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_XATU] =
     {  //Xatu
-        .categoryName = _("MYSTIC"),
+        .categoryName = LANGUAGE_STRING("MYSTIC", "MYSTIK"),
         .height = 15,
         .weight = 150,
         .descriptionPage1 = sXatuPokedexText_Page1,
@@ -2151,7 +2151,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_MAREEP] =
     {  //Mareep
-        .categoryName = _("WOOL"),
+        .categoryName = LANGUAGE_STRING("WOOL", "WOLLE"),
         .height = 6,
         .weight = 78,
         .descriptionPage1 = sMareepPokedexText_Page1,
@@ -2163,7 +2163,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_FLAAFFY] =
     {  //Flaaffy
-        .categoryName = _("WOOL"),
+        .categoryName = LANGUAGE_STRING("WOOL", "WOLLE"),
         .height = 8,
         .weight = 133,
         .descriptionPage1 = sFlaaffyPokedexText_Page1,
@@ -2175,7 +2175,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_AMPHAROS] =
     {  //Ampharos
-        .categoryName = _("LIGHT"),
+        .categoryName = LANGUAGE_STRING("LIGHT", "LEUCHTE"),
         .height = 14,
         .weight = 615,
         .descriptionPage1 = sAmpharosPokedexText_Page1,
@@ -2187,7 +2187,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_BELLOSSOM] =
     {  //Bellossom
-        .categoryName = _("FLOWER"),
+        .categoryName = LANGUAGE_STRING("FLOWER", "BLUME"),
         .height = 4,
         .weight = 58,
         .descriptionPage1 = sBellossomPokedexText_Page1,
@@ -2199,7 +2199,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_MARILL] =
     {  //Marill
-        .categoryName = _("AQUA MOUSE"),
+        .categoryName = LANGUAGE_STRING("AQUA MOUSE", "AQUAMAUS"),
         .height = 4,
         .weight = 85,
         .descriptionPage1 = sMarillPokedexText_Page1,
@@ -2211,7 +2211,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_AZUMARILL] =
     {  //Azumarill
-        .categoryName = _("AQUA RABBIT"),
+        .categoryName = LANGUAGE_STRING("AQUA RABBIT", "AQUAHASE"),
         .height = 8,
         .weight = 285,
         .descriptionPage1 = sAzumarillPokedexText_Page1,
@@ -2223,7 +2223,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_SUDOWOODO] =
     {  //Sudowoodo
-        .categoryName = _("IMITATION"),
+        .categoryName = LANGUAGE_STRING("IMITATION", "IMITATION"),
         .height = 12,
         .weight = 380,
         .descriptionPage1 = sSudowoodoPokedexText_Page1,
@@ -2235,7 +2235,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_POLITOED] =
     {  //Politoed
-        .categoryName = _("FROG"),
+        .categoryName = LANGUAGE_STRING("FROG", "FROSCH"),
         .height = 11,
         .weight = 339,
         .descriptionPage1 = sPolitoedPokedexText_Page1,
@@ -2247,7 +2247,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_HOPPIP] =
     {  //Hoppip
-        .categoryName = _("COTTONWEED"),
+        .categoryName = LANGUAGE_STRING("COTTONWEED", "LÖWENZAHN"),
         .height = 4,
         .weight = 5,
         .descriptionPage1 = sHoppipPokedexText_Page1,
@@ -2259,7 +2259,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_SKIPLOOM] =
     {  //Skiploom
-        .categoryName = _("COTTONWEED"),
+        .categoryName = LANGUAGE_STRING("COTTONWEED", "LÖWENZAHN"),
         .height = 6,
         .weight = 10,
         .descriptionPage1 = sSkiploomPokedexText_Page1,
@@ -2271,7 +2271,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_JUMPLUFF] =
     {  //Jumpluff
-        .categoryName = _("COTTONWEED"),
+        .categoryName = LANGUAGE_STRING("COTTONWEED", "LÖWENZAHN"),
         .height = 8,
         .weight = 30,
         .descriptionPage1 = sJumpluffPokedexText_Page1,
@@ -2283,7 +2283,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_AIPOM] =
     {  //Aipom
-        .categoryName = _("LONG TAIL"),
+        .categoryName = LANGUAGE_STRING("LONG TAIL", "LANGSCHWEIF"),
         .height = 8,
         .weight = 115,
         .descriptionPage1 = sAipomPokedexText_Page1,
@@ -2295,7 +2295,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_SUNKERN] =
     {  //Sunkern
-        .categoryName = _("SEED"),
+        .categoryName = LANGUAGE_STRING("SEED", "SAMEN"),
         .height = 3,
         .weight = 18,
         .descriptionPage1 = sSunkernPokedexText_Page1,
@@ -2307,7 +2307,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_SUNFLORA] =
     {  //Sunflora
-        .categoryName = _("SUN"),
+        .categoryName = LANGUAGE_STRING("SUN", "SONNE"),
         .height = 8,
         .weight = 85,
         .descriptionPage1 = sSunfloraPokedexText_Page1,
@@ -2319,7 +2319,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_YANMA] =
     {  //Yanma
-        .categoryName = _("CLEAR WING"),
+        .categoryName = LANGUAGE_STRING("CLEAR WING", "LIBELLE"),
         .height = 12,
         .weight = 380,
         .descriptionPage1 = sYanmaPokedexText_Page1,
@@ -2331,7 +2331,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_WOOPER] =
     {  //Wooper
-        .categoryName = _("WATER FISH"),
+        .categoryName = LANGUAGE_STRING("WATER FISH", "FISCH"),
         .height = 4,
         .weight = 85,
         .descriptionPage1 = sWooperPokedexText_Page1,
@@ -2343,7 +2343,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_QUAGSIRE] =
     {  //Quagsire
-        .categoryName = _("WATER FISH"),
+        .categoryName = LANGUAGE_STRING("WATER FISH", "FISCH"),
         .height = 14,
         .weight = 750,
         .descriptionPage1 = sQuagsirePokedexText_Page1,
@@ -2355,7 +2355,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_ESPEON] =
     {  //Espeon
-        .categoryName = _("SUN"),
+        .categoryName = LANGUAGE_STRING("SUN", "SONNE"),
         .height = 9,
         .weight = 265,
         .descriptionPage1 = sEspeonPokedexText_Page1,
@@ -2367,7 +2367,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_UMBREON] =
     {  //Umbreon
-        .categoryName = _("MOONLIGHT"),
+        .categoryName = LANGUAGE_STRING("MOONLIGHT", "MONDSCHEIN"),
         .height = 10,
         .weight = 270,
         .descriptionPage1 = sUmbreonPokedexText_Page1,
@@ -2379,7 +2379,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_MURKROW] =
     {  //Murkrow
-        .categoryName = _("DARKNESS"),
+        .categoryName = LANGUAGE_STRING("DARKNESS", "FINSTERNIS"),
         .height = 5,
         .weight = 21,
         .descriptionPage1 = sMurkrowPokedexText_Page1,
@@ -2391,7 +2391,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_SLOWKING] =
     {  //Slowking
-        .categoryName = _("ROYAL"),
+        .categoryName = LANGUAGE_STRING("ROYAL", "MONARCH"),
         .height = 20,
         .weight = 795,
         .descriptionPage1 = sSlowkingPokedexText_Page1,
@@ -2403,7 +2403,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_MISDREAVUS] =
     {  //Misdreavus
-        .categoryName = _("SCREECH"),
+        .categoryName = LANGUAGE_STRING("SCREECH", "KREISCHER"),
         .height = 7,
         .weight = 10,
         .descriptionPage1 = sMisdreavusPokedexText_Page1,
@@ -2415,7 +2415,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_UNOWN] =
     {  //Unown
-        .categoryName = _("SYMBOL"),
+        .categoryName = LANGUAGE_STRING("SYMBOL", "SYMBOL"),
         .height = 5,
         .weight = 50,
         .descriptionPage1 = sUnownPokedexText_Page1,
@@ -2427,7 +2427,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_WOBBUFFET] =
     {  //Wobbuffet
-        .categoryName = _("PATIENT"),
+        .categoryName = LANGUAGE_STRING("PATIENT", "GEDULD"),
         .height = 13,
         .weight = 285,
         .descriptionPage1 = sWobbuffetPokedexText_Page1,
@@ -2439,7 +2439,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_GIRAFARIG] =
     {  //Girafarig
-        .categoryName = _("LONG NECK"),
+        .categoryName = LANGUAGE_STRING("LONG NECK", "LANGHALS"),
         .height = 15,
         .weight = 415,
         .descriptionPage1 = sGirafarigPokedexText_Page1,
@@ -2451,7 +2451,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_PINECO] =
     {  //Pineco
-        .categoryName = _("BAGWORM"),
+        .categoryName = LANGUAGE_STRING("BAGWORM", "BEUTELWURM"),
         .height = 6,
         .weight = 72,
         .descriptionPage1 = sPinecoPokedexText_Page1,
@@ -2463,7 +2463,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_FORRETRESS] =
     {  //Forretress
-        .categoryName = _("BAGWORM"),
+        .categoryName = LANGUAGE_STRING("BAGWORM", "BEUTELWURM"),
         .height = 12,
         .weight = 1258,
         .descriptionPage1 = sForretressPokedexText_Page1,
@@ -2475,7 +2475,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_DUNSPARCE] =
     {  //Dunsparce
-        .categoryName = _("LAND SNAKE"),
+        .categoryName = LANGUAGE_STRING("LAND SNAKE", "SCHLANGE"),
         .height = 15,
         .weight = 140,
         .descriptionPage1 = sDunsparcePokedexText_Page1,
@@ -2487,7 +2487,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_GLIGAR] =
     {  //Gligar
-        .categoryName = _("FLYSCORPION"),
+        .categoryName = LANGUAGE_STRING("FLYSCORPION", "FLUGSKORPI"),
         .height = 11,
         .weight = 648,
         .descriptionPage1 = sGligarPokedexText_Page1,
@@ -2499,7 +2499,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_STEELIX] =
     {  //Steelix
-        .categoryName = _("IRON SNAKE"),
+        .categoryName = LANGUAGE_STRING("IRON SNAKE", "STAHLBOA"),
         .height = 92,
         .weight = 4000,
         .descriptionPage1 = sSteelixPokedexText_Page1,
@@ -2511,7 +2511,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_SNUBBULL] =
     {  //Snubbull
-        .categoryName = _("FAIRY"),
+        .categoryName = LANGUAGE_STRING("FAIRY", "FEE"),
         .height = 6,
         .weight = 78,
         .descriptionPage1 = sSnubbullPokedexText_Page1,
@@ -2523,7 +2523,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_GRANBULL] =
     {  //Granbull
-        .categoryName = _("FAIRY"),
+        .categoryName = LANGUAGE_STRING("FAIRY", "FEE"),
         .height = 14,
         .weight = 487,
         .descriptionPage1 = sGranbullPokedexText_Page1,
@@ -2535,7 +2535,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_QWILFISH] =
     {  //Qwilfish
-        .categoryName = _("BALLOON"),
+        .categoryName = LANGUAGE_STRING("BALLOON", "BALLON"),
         .height = 5,
         .weight = 39,
         .descriptionPage1 = sQwilfishPokedexText_Page1,
@@ -2547,7 +2547,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_SCIZOR] =
     {  //Scizor
-        .categoryName = _("PINCER"),
+        .categoryName = LANGUAGE_STRING("PINCER", "KNEIFER"),
         .height = 18,
         .weight = 1180,
         .descriptionPage1 = sScizorPokedexText_Page1,
@@ -2559,7 +2559,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_SHUCKLE] =
     {  //Shuckle
-        .categoryName = _("MOLD"),
+        .categoryName = LANGUAGE_STRING("MOLD", "SCHIMMEL"),
         .height = 6,
         .weight = 205,
         .descriptionPage1 = sShucklePokedexText_Page1,
@@ -2571,7 +2571,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_HERACROSS] =
     {  //Heracross
-        .categoryName = _("SINGLE HORN"),
+        .categoryName = LANGUAGE_STRING("SINGLE HORN", "EINZELHORN"),
         .height = 15,
         .weight = 540,
         .descriptionPage1 = sHeracrossPokedexText_Page1,
@@ -2583,7 +2583,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_SNEASEL] =
     {  //Sneasel
-        .categoryName = _("SHARP CLAW"),
+        .categoryName = LANGUAGE_STRING("SHARP CLAW", "STICHKLAUE"),
         .height = 9,
         .weight = 280,
         .descriptionPage1 = sSneaselPokedexText_Page1,
@@ -2595,7 +2595,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_TEDDIURSA] =
     {  //Teddiursa
-        .categoryName = _("LITTLE BEAR"),
+        .categoryName = LANGUAGE_STRING("LITTLE BEAR", "KLEINBÄR"),
         .height = 6,
         .weight = 88,
         .descriptionPage1 = sTeddiursaPokedexText_Page1,
@@ -2607,7 +2607,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_URSARING] =
     {  //Ursaring
-        .categoryName = _("HIBERNATOR"),
+        .categoryName = LANGUAGE_STRING("HIBERNATOR", "SCHLÄFER"),
         .height = 18,
         .weight = 1258,
         .descriptionPage1 = sUrsaringPokedexText_Page1,
@@ -2619,7 +2619,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_SLUGMA] =
     {  //Slugma
-        .categoryName = _("LAVA"),
+        .categoryName = LANGUAGE_STRING("LAVA", "LAVA"),
         .height = 7,
         .weight = 350,
         .descriptionPage1 = sSlugmaPokedexText_Page1,
@@ -2631,7 +2631,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_MAGCARGO] =
     {  //Magcargo
-        .categoryName = _("LAVA"),
+        .categoryName = LANGUAGE_STRING("LAVA", "LAVA"),
         .height = 8,
         .weight = 550,
         .descriptionPage1 = sMagcargoPokedexText_Page1,
@@ -2643,7 +2643,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_SWINUB] =
     {  //Swinub
-        .categoryName = _("PIG"),
+        .categoryName = LANGUAGE_STRING("PIG", "FERKEL"),
         .height = 4,
         .weight = 65,
         .descriptionPage1 = sSwinubPokedexText_Page1,
@@ -2655,7 +2655,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_PILOSWINE] =
     {  //Piloswine
-        .categoryName = _("SWINE"),
+        .categoryName = LANGUAGE_STRING("SWINE", "SCHWEIN"),
         .height = 11,
         .weight = 558,
         .descriptionPage1 = sPiloswinePokedexText_Page1,
@@ -2667,7 +2667,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_CORSOLA] =
     {  //Corsola
-        .categoryName = _("CORAL"),
+        .categoryName = LANGUAGE_STRING("CORAL", "KORALLE"),
         .height = 6,
         .weight = 50,
         .descriptionPage1 = sCorsolaPokedexText_Page1,
@@ -2679,7 +2679,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_REMORAID] =
     {  //Remoraid
-        .categoryName = _("JET"),
+        .categoryName = LANGUAGE_STRING("JET", "HOCHDRUCK"),
         .height = 6,
         .weight = 120,
         .descriptionPage1 = sRemoraidPokedexText_Page1,
@@ -2691,7 +2691,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_OCTILLERY] =
     {  //Octillery
-        .categoryName = _("JET"),
+        .categoryName = LANGUAGE_STRING("JET", "HOCHDRUCK"),
         .height = 9,
         .weight = 285,
         .descriptionPage1 = sOctilleryPokedexText_Page1,
@@ -2703,7 +2703,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_DELIBIRD] =
     {  //Delibird
-        .categoryName = _("DELIVERY"),
+        .categoryName = LANGUAGE_STRING("DELIVERY", "LIEFERANT"),
         .height = 9,
         .weight = 160,
         .descriptionPage1 = sDelibirdPokedexText_Page1,
@@ -2715,7 +2715,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_MANTINE] =
     {  //Mantine
-        .categoryName = _("KITE"),
+        .categoryName = LANGUAGE_STRING("KITE", "FLUGROCHEN"),
         .height = 21,
         .weight = 2200,
         .descriptionPage1 = sMantinePokedexText_Page1,
@@ -2727,7 +2727,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_SKARMORY] =
     {  //Skarmory
-        .categoryName = _("ARMOR BIRD"),
+        .categoryName = LANGUAGE_STRING("ARMOR BIRD", "FLUGSTAHL"),
         .height = 17,
         .weight = 505,
         .descriptionPage1 = sSkarmoryPokedexText_Page1,
@@ -2739,7 +2739,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_HOUNDOUR] =
     {  //Houndour
-        .categoryName = _("DARK"),
+        .categoryName = LANGUAGE_STRING("DARK", "HADES"),
         .height = 6,
         .weight = 108,
         .descriptionPage1 = sHoundourPokedexText_Page1,
@@ -2751,7 +2751,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_HOUNDOOM] =
     {  //Houndoom
-        .categoryName = _("DARK"),
+        .categoryName = LANGUAGE_STRING("DARK", "HADES"),
         .height = 14,
         .weight = 350,
         .descriptionPage1 = sHoundoomPokedexText_Page1,
@@ -2763,7 +2763,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_KINGDRA] =
     {  //Kingdra
-        .categoryName = _("DRAGON"),
+        .categoryName = LANGUAGE_STRING("DRAGON", "DRACHE"),
         .height = 18,
         .weight = 1520,
         .descriptionPage1 = sKingdraPokedexText_Page1,
@@ -2775,7 +2775,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_PHANPY] =
     {  //Phanpy
-        .categoryName = _("LONG NOSE"),
+        .categoryName = LANGUAGE_STRING("LONG NOSE", "LANGRÜSSEL"),
         .height = 5,
         .weight = 335,
         .descriptionPage1 = sPhanpyPokedexText_Page1,
@@ -2787,7 +2787,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_DONPHAN] =
     {  //Donphan
-        .categoryName = _("ARMOR"),
+        .categoryName = LANGUAGE_STRING("ARMOR", "PANZERTIER"),
         .height = 11,
         .weight = 1200,
         .descriptionPage1 = sDonphanPokedexText_Page1,
@@ -2799,7 +2799,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_PORYGON2] =
     {  //Porygon2
-        .categoryName = _("VIRTUAL"),
+        .categoryName = LANGUAGE_STRING("VIRTUAL", "VIRTUELL"),
         .height = 6,
         .weight = 325,
         .descriptionPage1 = sPorygon2PokedexText_Page1,
@@ -2811,7 +2811,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_STANTLER] =
     {  //Stantler
-        .categoryName = _("BIG HORN"),
+        .categoryName = LANGUAGE_STRING("BIG HORN", "VIELENDER"),
         .height = 14,
         .weight = 712,
         .descriptionPage1 = sStantlerPokedexText_Page1,
@@ -2823,7 +2823,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_SMEARGLE] =
     {  //Smeargle
-        .categoryName = _("PAINTER"),
+        .categoryName = LANGUAGE_STRING("PAINTER", "MALER"),
         .height = 12,
         .weight = 580,
         .descriptionPage1 = sSmearglePokedexText_Page1,
@@ -2835,7 +2835,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_TYROGUE] =
     {  //Tyrogue
-        .categoryName = _("SCUFFLE"),
+        .categoryName = LANGUAGE_STRING("SCUFFLE", "RACKER"),
         .height = 7,
         .weight = 210,
         .descriptionPage1 = sTyroguePokedexText_Page1,
@@ -2847,7 +2847,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_HITMONTOP] =
     {  //Hitmontop
-        .categoryName = _("HANDSTAND"),
+        .categoryName = LANGUAGE_STRING("HANDSTAND", "KOPFSTAND"),
         .height = 14,
         .weight = 480,
         .descriptionPage1 = sHitmontopPokedexText_Page1,
@@ -2859,7 +2859,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_SMOOCHUM] =
     {  //Smoochum
-        .categoryName = _("KISS"),
+        .categoryName = LANGUAGE_STRING("KISS", "KUSS"),
         .height = 4,
         .weight = 60,
         .descriptionPage1 = sSmoochumPokedexText_Page1,
@@ -2871,7 +2871,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_ELEKID] =
     {  //Elekid
-        .categoryName = _("ELECTRIC"),
+        .categoryName = LANGUAGE_STRING("ELECTRIC", "ELEKTRO"),
         .height = 6,
         .weight = 235,
         .descriptionPage1 = sElekidPokedexText_Page1,
@@ -2883,7 +2883,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_MAGBY] =
     {  //Magby
-        .categoryName = _("LIVE COAL"),
+        .categoryName = LANGUAGE_STRING("LIVE COAL", "GLUTHERD"),
         .height = 7,
         .weight = 214,
         .descriptionPage1 = sMagbyPokedexText_Page1,
@@ -2895,7 +2895,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_MILTANK] =
     {  //Miltank
-        .categoryName = _("MILK COW"),
+        .categoryName = LANGUAGE_STRING("MILK COW", "MILCHKUH"),
         .height = 12,
         .weight = 755,
         .descriptionPage1 = sMiltankPokedexText_Page1,
@@ -2907,7 +2907,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_BLISSEY] =
     {  //Blissey
-        .categoryName = _("HAPPINESS"),
+        .categoryName = LANGUAGE_STRING("HAPPINESS", "FREUDE"),
         .height = 15,
         .weight = 468,
         .descriptionPage1 = sBlisseyPokedexText_Page1,
@@ -2919,7 +2919,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_RAIKOU] =
     {  //Raikou
-        .categoryName = _("THUNDER"),
+        .categoryName = LANGUAGE_STRING("THUNDER", "DONNER"),
         .height = 19,
         .weight = 1780,
         .descriptionPage1 = sRaikouPokedexText_Page1,
@@ -2931,7 +2931,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_ENTEI] =
     {  //Entei
-        .categoryName = _("VOLCANO"),
+        .categoryName = LANGUAGE_STRING("VOLCANO", "VULKAN"),
         .height = 21,
         .weight = 1980,
         .descriptionPage1 = sEnteiPokedexText_Page1,
@@ -2943,7 +2943,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_SUICUNE] =
     {  //Suicune
-        .categoryName = _("AURORA"),
+        .categoryName = LANGUAGE_STRING("AURORA", "POLARLICHT"),
         .height = 20,
         .weight = 1870,
         .descriptionPage1 = sSuicunePokedexText_Page1,
@@ -2955,7 +2955,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_LARVITAR] =
     {  //Larvitar
-        .categoryName = _("ROCK SKIN"),
+        .categoryName = LANGUAGE_STRING("ROCK SKIN", "FELSHAUT"),
         .height = 6,
         .weight = 720,
         .descriptionPage1 = sLarvitarPokedexText_Page1,
@@ -2967,7 +2967,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_PUPITAR] =
     {  //Pupitar
-        .categoryName = _("HARD SHELL"),
+        .categoryName = LANGUAGE_STRING("HARD SHELL", "HARTSCHALE"),
         .height = 12,
         .weight = 1520,
         .descriptionPage1 = sPupitarPokedexText_Page1,
@@ -2979,7 +2979,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_TYRANITAR] =
     {  //Tyranitar
-        .categoryName = _("ARMOR"),
+        .categoryName = LANGUAGE_STRING("ARMOR", "PANZERTIER"),
         .height = 20,
         .weight = 2020,
         .descriptionPage1 = sTyranitarPokedexText_Page1,
@@ -2991,7 +2991,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_LUGIA] =
     {  //Lugia
-        .categoryName = _("DIVING"),
+        .categoryName = LANGUAGE_STRING("DIVING", "TAUCHER"),
         .height = 52,
         .weight = 2160,
         .descriptionPage1 = sLugiaPokedexText_Page1,
@@ -3003,7 +3003,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_HO_OH] =
     {  //HoOh
-        .categoryName = _("RAINBOW"),
+        .categoryName = LANGUAGE_STRING("RAINBOW", "REGENBOGEN"),
         .height = 38,
         .weight = 1990,
         .descriptionPage1 = sHoOhPokedexText_Page1,
@@ -3015,7 +3015,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_CELEBI] =
     {  //Celebi
-        .categoryName = _("TIME TRAVEL"),
+        .categoryName = LANGUAGE_STRING("TIME TRAVEL", "ZEITREISE"),
         .height = 6,
         .weight = 50,
         .descriptionPage1 = sCelebiPokedexText_Page1,
@@ -3027,7 +3027,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_TREECKO] =
     {  //Treecko
-        .categoryName = _("WOOD GECKO"),
+        .categoryName = LANGUAGE_STRING("WOOD GECKO", "WALDGECKO"),
         .height = 5,
         .weight = 50,
         .descriptionPage1 = sTreeckoPokedexText_Page1,
@@ -3039,7 +3039,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_GROVYLE] =
     {  //Grovyle
-        .categoryName = _("WOOD GECKO"),
+        .categoryName = LANGUAGE_STRING("WOOD GECKO", "WALDGECKO"),
         .height = 9,
         .weight = 216,
         .descriptionPage1 = sGrovylePokedexText_Page1,
@@ -3051,7 +3051,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_SCEPTILE] =
     {  //Sceptile
-        .categoryName = _("FOREST"),
+        .categoryName = LANGUAGE_STRING("FOREST", "DSCHUNGEL"),
         .height = 17,
         .weight = 522,
         .descriptionPage1 = sSceptilePokedexText_Page1,
@@ -3063,7 +3063,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_TORCHIC] =
     {  //Torchic
-        .categoryName = _("CHICK"),
+        .categoryName = LANGUAGE_STRING("CHICK", "KÜKEN"),
         .height = 4,
         .weight = 25,
         .descriptionPage1 = sTorchicPokedexText_Page1,
@@ -3075,7 +3075,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_COMBUSKEN] =
     {  //Combusken
-        .categoryName = _("YOUNG FOWL"),
+        .categoryName = LANGUAGE_STRING("YOUNG FOWL", "KLEINHAHN"),
         .height = 9,
         .weight = 195,
         .descriptionPage1 = sCombuskenPokedexText_Page1,
@@ -3087,7 +3087,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_BLAZIKEN] =
     {  //Blaziken
-        .categoryName = _("BLAZE"),
+        .categoryName = LANGUAGE_STRING("BLAZE", "GROSSBRAND"),
         .height = 19,
         .weight = 520,
         .descriptionPage1 = sBlazikenPokedexText_Page1,
@@ -3099,7 +3099,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_MUDKIP] =
     {  //Mudkip
-        .categoryName = _("MUD FISH"),
+        .categoryName = LANGUAGE_STRING("MUD FISH", "LEHMHÜPFER"),
         .height = 4,
         .weight = 76,
         .descriptionPage1 = sMudkipPokedexText_Page1,
@@ -3111,7 +3111,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_MARSHTOMP] =
     {  //Marshtomp
-        .categoryName = _("MUD FISH"),
+        .categoryName = LANGUAGE_STRING("MUD FISH", "LEHMHÜPFER"),
         .height = 7,
         .weight = 280,
         .descriptionPage1 = sMarshtompPokedexText_Page1,
@@ -3123,7 +3123,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_SWAMPERT] =
     {  //Swampert
-        .categoryName = _("MUD FISH"),
+        .categoryName = LANGUAGE_STRING("MUD FISH", "LEHMHÜPFER"),
         .height = 15,
         .weight = 819,
         .descriptionPage1 = sSwampertPokedexText_Page1,
@@ -3135,7 +3135,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_POOCHYENA] =
     {  //Poochyena
-        .categoryName = _("BITE"),
+        .categoryName = LANGUAGE_STRING("BITE", "BISS"),
         .height = 5,
         .weight = 136,
         .descriptionPage1 = sPoochyenaPokedexText_Page1,
@@ -3147,7 +3147,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_MIGHTYENA] =
     {  //Mightyena
-        .categoryName = _("BITE"),
+        .categoryName = LANGUAGE_STRING("BITE", "BISS"),
         .height = 10,
         .weight = 370,
         .descriptionPage1 = sMightyenaPokedexText_Page1,
@@ -3159,7 +3159,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_ZIGZAGOON] =
     {  //Zigzagoon
-        .categoryName = _("TINYRACCOON"),
+        .categoryName = LANGUAGE_STRING("TINYRACCOON", "KLEINDACHS"),
         .height = 4,
         .weight = 175,
         .descriptionPage1 = sZigzagoonPokedexText_Page1,
@@ -3171,7 +3171,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_LINOONE] =
     {  //Linoone
-        .categoryName = _("RUSHING"),
+        .categoryName = LANGUAGE_STRING("RUSHING", "SPRINTER"),
         .height = 5,
         .weight = 325,
         .descriptionPage1 = sLinoonePokedexText_Page1,
@@ -3183,7 +3183,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_WURMPLE] =
     {  //Wurmple
-        .categoryName = _("WORM"),
+        .categoryName = LANGUAGE_STRING("WORM", "WURM"),
         .height = 3,
         .weight = 36,
         .descriptionPage1 = sWurmplePokedexText_Page1,
@@ -3195,7 +3195,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_SILCOON] =
     {  //Silcoon
-        .categoryName = _("COCOON"),
+        .categoryName = LANGUAGE_STRING("COCOON", "KOKON"),
         .height = 6,
         .weight = 100,
         .descriptionPage1 = sSilcoonPokedexText_Page1,
@@ -3207,7 +3207,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_BEAUTIFLY] =
     {  //Beautifly
-        .categoryName = _("BUTTERFLY"),
+        .categoryName = LANGUAGE_STRING("BUTTERFLY", "FALTER"),
         .height = 10,
         .weight = 284,
         .descriptionPage1 = sBeautiflyPokedexText_Page1,
@@ -3219,7 +3219,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_CASCOON] =
     {  //Cascoon
-        .categoryName = _("COCOON"),
+        .categoryName = LANGUAGE_STRING("COCOON", "KOKON"),
         .height = 7,
         .weight = 115,
         .descriptionPage1 = sCascoonPokedexText_Page1,
@@ -3231,7 +3231,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_DUSTOX] =
     {  //Dustox
-        .categoryName = _("POISON MOTH"),
+        .categoryName = LANGUAGE_STRING("POISON MOTH", "GIFTMOTTE"),
         .height = 12,
         .weight = 316,
         .descriptionPage1 = sDustoxPokedexText_Page1,
@@ -3243,7 +3243,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_LOTAD] =
     {  //Lotad
-        .categoryName = _("WATER WEED"),
+        .categoryName = LANGUAGE_STRING("WATER WEED", "WASSERLINSE"),
         .height = 5,
         .weight = 26,
         .descriptionPage1 = sLotadPokedexText_Page1,
@@ -3255,7 +3255,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_LOMBRE] =
     {  //Lombre
-        .categoryName = _("JOLLY"),
+        .categoryName = LANGUAGE_STRING("JOLLY", "FROHMUT"),
         .height = 12,
         .weight = 325,
         .descriptionPage1 = sLombrePokedexText_Page1,
@@ -3267,7 +3267,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_LUDICOLO] =
     {  //Ludicolo
-        .categoryName = _("CAREFREE"),
+        .categoryName = LANGUAGE_STRING("CAREFREE", "SORGLOS"),
         .height = 15,
         .weight = 550,
         .descriptionPage1 = sLudicoloPokedexText_Page1,
@@ -3279,7 +3279,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_SEEDOT] =
     {  //Seedot
-        .categoryName = _("ACORN"),
+        .categoryName = LANGUAGE_STRING("ACORN", "EICHELNUSS"),
         .height = 5,
         .weight = 40,
         .descriptionPage1 = sSeedotPokedexText_Page1,
@@ -3291,7 +3291,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_NUZLEAF] =
     {  //Nuzleaf
-        .categoryName = _("WILY"),
+        .categoryName = LANGUAGE_STRING("WILY", "HINTERLIST"),
         .height = 10,
         .weight = 280,
         .descriptionPage1 = sNuzleafPokedexText_Page1,
@@ -3303,7 +3303,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_SHIFTRY] =
     {  //Shiftry
-        .categoryName = _("WICKED"),
+        .categoryName = LANGUAGE_STRING("WICKED", "VERSCHLAGEN"),
         .height = 13,
         .weight = 596,
         .descriptionPage1 = sShiftryPokedexText_Page1,
@@ -3315,7 +3315,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_TAILLOW] =
     {  //Taillow
-        .categoryName = _("TINYSWALLOW"),
+        .categoryName = LANGUAGE_STRING("TINYSWALLOW", "SCHWÄLBLEIN"),
         .height = 3,
         .weight = 23,
         .descriptionPage1 = sTaillowPokedexText_Page1,
@@ -3327,7 +3327,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_SWELLOW] =
     {  //Swellow
-        .categoryName = _("SWALLOW"),
+        .categoryName = LANGUAGE_STRING("SWALLOW", "SCHWALBE"),
         .height = 7,
         .weight = 198,
         .descriptionPage1 = sSwellowPokedexText_Page1,
@@ -3339,7 +3339,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_WINGULL] =
     {  //Wingull
-        .categoryName = _("SEAGULL"),
+        .categoryName = LANGUAGE_STRING("SEAGULL", "SEEMÖWE"),
         .height = 6,
         .weight = 95,
         .descriptionPage1 = sWingullPokedexText_Page1,
@@ -3351,7 +3351,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_PELIPPER] =
     {  //Pelipper
-        .categoryName = _("WATER BIRD"),
+        .categoryName = LANGUAGE_STRING("WATER BIRD", "WASSERVOGEL"),
         .height = 12,
         .weight = 280,
         .descriptionPage1 = sPelipperPokedexText_Page1,
@@ -3363,7 +3363,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_RALTS] =
     {  //Ralts
-        .categoryName = _("FEELING"),
+        .categoryName = LANGUAGE_STRING("FEELING", "GEFÜHL"),
         .height = 4,
         .weight = 66,
         .descriptionPage1 = sRaltsPokedexText_Page1,
@@ -3375,7 +3375,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_KIRLIA] =
     {  //Kirlia
-        .categoryName = _("EMOTION"),
+        .categoryName = LANGUAGE_STRING("EMOTION", "EMOTION"),
         .height = 8,
         .weight = 202,
         .descriptionPage1 = sKirliaPokedexText_Page1,
@@ -3387,7 +3387,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_GARDEVOIR] =
     {  //Gardevoir
-        .categoryName = _("EMBRACE"),
+        .categoryName = LANGUAGE_STRING("EMBRACE", "UMARMUNG"),
         .height = 16,
         .weight = 484,
         .descriptionPage1 = sGardevoirPokedexText_Page1,
@@ -3399,7 +3399,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_SURSKIT] =
     {  //Surskit
-        .categoryName = _("POND SKATER"),
+        .categoryName = LANGUAGE_STRING("POND SKATER", "WASSERGEHER"),
         .height = 5,
         .weight = 17,
         .descriptionPage1 = sSurskitPokedexText_Page1,
@@ -3411,7 +3411,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_MASQUERAIN] =
     {  //Masquerain
-        .categoryName = _("EYEBALL"),
+        .categoryName = LANGUAGE_STRING("EYEBALL", "AUGE"),
         .height = 8,
         .weight = 36,
         .descriptionPage1 = sMasquerainPokedexText_Page1,
@@ -3423,7 +3423,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_SHROOMISH] =
     {  //Shroomish
-        .categoryName = _("MUSHROOM"),
+        .categoryName = LANGUAGE_STRING("MUSHROOM", "PILZ"),
         .height = 4,
         .weight = 45,
         .descriptionPage1 = sShroomishPokedexText_Page1,
@@ -3435,7 +3435,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_BRELOOM] =
     {  //Breloom
-        .categoryName = _("MUSHROOM"),
+        .categoryName = LANGUAGE_STRING("MUSHROOM", "PILZ"),
         .height = 12,
         .weight = 392,
         .descriptionPage1 = sBreloomPokedexText_Page1,
@@ -3447,7 +3447,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_SLAKOTH] =
     {  //Slakoth
-        .categoryName = _("SLACKER"),
+        .categoryName = LANGUAGE_STRING("SLACKER", "FAULPELZ"),
         .height = 8,
         .weight = 240,
         .descriptionPage1 = sSlakothPokedexText_Page1,
@@ -3459,7 +3459,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_VIGOROTH] =
     {  //Vigoroth
-        .categoryName = _("WILD MONKEY"),
+        .categoryName = LANGUAGE_STRING("WILD MONKEY", "WILDAFFE"),
         .height = 14,
         .weight = 465,
         .descriptionPage1 = sVigorothPokedexText_Page1,
@@ -3471,7 +3471,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_SLAKING] =
     {  //Slaking
-        .categoryName = _("LAZY"),
+        .categoryName = LANGUAGE_STRING("LAZY", "MÜSSIG"),
         .height = 20,
         .weight = 1305,
         .descriptionPage1 = sSlakingPokedexText_Page1,
@@ -3483,7 +3483,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_NINCADA] =
     {  //Nincada
-        .categoryName = _("TRAINEE"),
+        .categoryName = LANGUAGE_STRING("TRAINEE", "VORBEREITER"),
         .height = 5,
         .weight = 55,
         .descriptionPage1 = sNincadaPokedexText_Page1,
@@ -3495,7 +3495,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_NINJASK] =
     {  //Ninjask
-        .categoryName = _("NINJA"),
+        .categoryName = LANGUAGE_STRING("NINJA", "NINJA"),
         .height = 8,
         .weight = 120,
         .descriptionPage1 = sNinjaskPokedexText_Page1,
@@ -3507,7 +3507,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_SHEDINJA] =
     {  //Shedinja
-        .categoryName = _("SHED"),
+        .categoryName = LANGUAGE_STRING("SHED", "HÄUTUNG"),
         .height = 8,
         .weight = 12,
         .descriptionPage1 = sShedinjaPokedexText_Page1,
@@ -3519,7 +3519,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_WHISMUR] =
     {  //Whismur
-        .categoryName = _("WHISPER"),
+        .categoryName = LANGUAGE_STRING("WHISPER", "FLÜSTER"),
         .height = 6,
         .weight = 163,
         .descriptionPage1 = sWhismurPokedexText_Page1,
@@ -3531,7 +3531,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_LOUDRED] =
     {  //Loudred
-        .categoryName = _("BIG VOICE"),
+        .categoryName = LANGUAGE_STRING("BIG VOICE", "LAUTHALS"),
         .height = 10,
         .weight = 405,
         .descriptionPage1 = sLoudredPokedexText_Page1,
@@ -3543,7 +3543,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_EXPLOUD] =
     {  //Exploud
-        .categoryName = _("LOUD NOISE"),
+        .categoryName = LANGUAGE_STRING("LOUD NOISE", "KRACH"),
         .height = 15,
         .weight = 840,
         .descriptionPage1 = sExploudPokedexText_Page1,
@@ -3555,7 +3555,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_MAKUHITA] =
     {  //Makuhita
-        .categoryName = _("GUTS"),
+        .categoryName = LANGUAGE_STRING("GUTS", "COURAGE"),
         .height = 10,
         .weight = 864,
         .descriptionPage1 = sMakuhitaPokedexText_Page1,
@@ -3567,7 +3567,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_HARIYAMA] =
     {  //Hariyama
-        .categoryName = _("ARM THRUST"),
+        .categoryName = LANGUAGE_STRING("ARM THRUST", "ARMWURF"),
         .height = 23,
         .weight = 2538,
         .descriptionPage1 = sHariyamaPokedexText_Page1,
@@ -3579,7 +3579,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_AZURILL] =
     {  //Azurill
-        .categoryName = _("POLKA DOT"),
+        .categoryName = LANGUAGE_STRING("POLKA DOT", "GEPUNKTET"),
         .height = 2,
         .weight = 20,
         .descriptionPage1 = sAzurillPokedexText_Page1,
@@ -3591,7 +3591,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_NOSEPASS] =
     {  //Nosepass
-        .categoryName = _("COMPASS"),
+        .categoryName = LANGUAGE_STRING("COMPASS", "KOMPASS"),
         .height = 10,
         .weight = 970,
         .descriptionPage1 = sNosepassPokedexText_Page1,
@@ -3603,7 +3603,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_SKITTY] =
     {  //Skitty
-        .categoryName = _("KITTEN"),
+        .categoryName = LANGUAGE_STRING("KITTEN", "KÄTZCHEN"),
         .height = 6,
         .weight = 110,
         .descriptionPage1 = sSkittyPokedexText_Page1,
@@ -3615,7 +3615,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_DELCATTY] =
     {  //Delcatty
-        .categoryName = _("PRIM"),
+        .categoryName = LANGUAGE_STRING("PRIM", "EINGEBILDET"),
         .height = 11,
         .weight = 326,
         .descriptionPage1 = sDelcattyPokedexText_Page1,
@@ -3627,7 +3627,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_SABLEYE] =
     {  //Sableye
-        .categoryName = _("DARKNESS"),
+        .categoryName = LANGUAGE_STRING("DARKNESS", "FINSTERNIS"),
         .height = 5,
         .weight = 110,
         .descriptionPage1 = sSableyePokedexText_Page1,
@@ -3639,7 +3639,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_MAWILE] =
     {  //Mawile
-        .categoryName = _("DECEIVER"),
+        .categoryName = LANGUAGE_STRING("DECEIVER", "SCHWINDLER"),
         .height = 6,
         .weight = 115,
         .descriptionPage1 = sMawilePokedexText_Page1,
@@ -3651,7 +3651,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_ARON] =
     {  //Aron
-        .categoryName = _("IRON ARMOR"),
+        .categoryName = LANGUAGE_STRING("IRON ARMOR", "EISENPANZER"),
         .height = 4,
         .weight = 600,
         .descriptionPage1 = sAronPokedexText_Page1,
@@ -3663,7 +3663,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_LAIRON] =
     {  //Lairon
-        .categoryName = _("IRON ARMOR"),
+        .categoryName = LANGUAGE_STRING("IRON ARMOR", "EISENPANZER"),
         .height = 9,
         .weight = 1200,
         .descriptionPage1 = sLaironPokedexText_Page1,
@@ -3675,7 +3675,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_AGGRON] =
     {  //Aggron
-        .categoryName = _("IRON ARMOR"),
+        .categoryName = LANGUAGE_STRING("IRON ARMOR", "EISENPANZER"),
         .height = 21,
         .weight = 3600,
         .descriptionPage1 = sAggronPokedexText_Page1,
@@ -3687,7 +3687,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_MEDITITE] =
     {  //Meditite
-        .categoryName = _("MEDITATE"),
+        .categoryName = LANGUAGE_STRING("MEDITATE", "MEDITATION"),
         .height = 6,
         .weight = 112,
         .descriptionPage1 = sMedititePokedexText_Page1,
@@ -3699,7 +3699,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_MEDICHAM] =
     {  //Medicham
-        .categoryName = _("MEDITATE"),
+        .categoryName = LANGUAGE_STRING("MEDITATE", "MEDITATION"),
         .height = 13,
         .weight = 315,
         .descriptionPage1 = sMedichamPokedexText_Page1,
@@ -3711,7 +3711,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_ELECTRIKE] =
     {  //Electrike
-        .categoryName = _("LIGHTNING"),
+        .categoryName = LANGUAGE_STRING("LIGHTNING", "GEWITTER"),
         .height = 6,
         .weight = 152,
         .descriptionPage1 = sElectrikePokedexText_Page1,
@@ -3723,7 +3723,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_MANECTRIC] =
     {  //Manectric
-        .categoryName = _("DISCHARGE"),
+        .categoryName = LANGUAGE_STRING("DISCHARGE", "ENTLADUNG"),
         .height = 15,
         .weight = 402,
         .descriptionPage1 = sManectricPokedexText_Page1,
@@ -3735,7 +3735,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_PLUSLE] =
     {  //Plusle
-        .categoryName = _("CHEERING"),
+        .categoryName = LANGUAGE_STRING("CHEERING", "JUBEL"),
         .height = 4,
         .weight = 42,
         .descriptionPage1 = sPluslePokedexText_Page1,
@@ -3747,7 +3747,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_MINUN] =
     {  //Minun
-        .categoryName = _("CHEERING"),
+        .categoryName = LANGUAGE_STRING("CHEERING", "JUBEL"),
         .height = 4,
         .weight = 42,
         .descriptionPage1 = sMinunPokedexText_Page1,
@@ -3759,7 +3759,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_VOLBEAT] =
     {  //Volbeat
-        .categoryName = _("FIREFLY"),
+        .categoryName = LANGUAGE_STRING("FIREFLY", "LIBELLE"),
         .height = 7,
         .weight = 177,
         .descriptionPage1 = sVolbeatPokedexText_Page1,
@@ -3771,7 +3771,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_ILLUMISE] =
     {  //Illumise
-        .categoryName = _("FIREFLY"),
+        .categoryName = LANGUAGE_STRING("FIREFLY", "LIBELLE"),
         .height = 6,
         .weight = 177,
         .descriptionPage1 = sIllumisePokedexText_Page1,
@@ -3783,7 +3783,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_ROSELIA] =
     {  //Roselia
-        .categoryName = _("THORN"),
+        .categoryName = LANGUAGE_STRING("THORN", "DORN"),
         .height = 3,
         .weight = 20,
         .descriptionPage1 = sRoseliaPokedexText_Page1,
@@ -3795,7 +3795,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_GULPIN] =
     {  //Gulpin
-        .categoryName = _("STOMACH"),
+        .categoryName = LANGUAGE_STRING("STOMACH", "MAGEN"),
         .height = 4,
         .weight = 103,
         .descriptionPage1 = sGulpinPokedexText_Page1,
@@ -3807,7 +3807,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_SWALOT] =
     {  //Swalot
-        .categoryName = _("POISON BAG"),
+        .categoryName = LANGUAGE_STRING("POISON BAG", "GIFTBEUTEL"),
         .height = 17,
         .weight = 800,
         .descriptionPage1 = sSwalotPokedexText_Page1,
@@ -3819,7 +3819,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_CARVANHA] =
     {  //Carvanha
-        .categoryName = _("SAVAGE"),
+        .categoryName = LANGUAGE_STRING("SAVAGE", "GNADENLOS"),
         .height = 8,
         .weight = 208,
         .descriptionPage1 = sCarvanhaPokedexText_Page1,
@@ -3831,7 +3831,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_SHARPEDO] =
     {  //Sharpedo
-        .categoryName = _("BRUTAL"),
+        .categoryName = LANGUAGE_STRING("BRUTAL", "BRUTAL"),
         .height = 18,
         .weight = 888,
         .descriptionPage1 = sSharpedoPokedexText_Page1,
@@ -3843,7 +3843,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_WAILMER] =
     {  //Wailmer
-        .categoryName = _("BALL WHALE"),
+        .categoryName = LANGUAGE_STRING("BALL WHALE", "KUGELWAL"),
         .height = 20,
         .weight = 1300,
         .descriptionPage1 = sWailmerPokedexText_Page1,
@@ -3855,7 +3855,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_WAILORD] =
     {  //Wailord
-        .categoryName = _("FLOAT WHALE"),
+        .categoryName = LANGUAGE_STRING("FLOAT WHALE", "FLUTWAL"),
         .height = 145,
         .weight = 3980,
         .descriptionPage1 = sWailordPokedexText_Page1,
@@ -3867,7 +3867,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_NUMEL] =
     {  //Numel
-        .categoryName = _("NUMB"),
+        .categoryName = LANGUAGE_STRING("NUMB", "TAUBHEIT"),
         .height = 7,
         .weight = 240,
         .descriptionPage1 = sNumelPokedexText_Page1,
@@ -3879,7 +3879,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_CAMERUPT] =
     {  //Camerupt
-        .categoryName = _("ERUPTION"),
+        .categoryName = LANGUAGE_STRING("ERUPTION", "AUSBRUCH"),
         .height = 19,
         .weight = 2200,
         .descriptionPage1 = sCameruptPokedexText_Page1,
@@ -3891,7 +3891,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_TORKOAL] =
     {  //Torkoal
-        .categoryName = _("COAL"),
+        .categoryName = LANGUAGE_STRING("COAL", "KOHLE"),
         .height = 5,
         .weight = 804,
         .descriptionPage1 = sTorkoalPokedexText_Page1,
@@ -3903,7 +3903,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_SPOINK] =
     {  //Spoink
-        .categoryName = _("BOUNCE"),
+        .categoryName = LANGUAGE_STRING("BOUNCE", "SPRUNGFEDER"),
         .height = 7,
         .weight = 306,
         .descriptionPage1 = sSpoinkPokedexText_Page1,
@@ -3915,7 +3915,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_GRUMPIG] =
     {  //Grumpig
-        .categoryName = _("MANIPULATE"),
+        .categoryName = LANGUAGE_STRING("MANIPULATE", "MANIPULATOR"),
         .height = 9,
         .weight = 715,
         .descriptionPage1 = sGrumpigPokedexText_Page1,
@@ -3927,7 +3927,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_SPINDA] =
     {  //Spinda
-        .categoryName = _("SPOT PANDA"),
+        .categoryName = LANGUAGE_STRING("SPOT PANDA", "PUNKT-PANDA"),
         .height = 11,
         .weight = 50,
         .descriptionPage1 = sSpindaPokedexText_Page1,
@@ -3939,7 +3939,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_TRAPINCH] =
     {  //Trapinch
-        .categoryName = _("ANT PIT"),
+        .categoryName = LANGUAGE_STRING("ANT PIT", "AMEISENLÖWE"),
         .height = 7,
         .weight = 150,
         .descriptionPage1 = sTrapinchPokedexText_Page1,
@@ -3951,7 +3951,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_VIBRAVA] =
     {  //Vibrava
-        .categoryName = _("VIBRATION"),
+        .categoryName = LANGUAGE_STRING("VIBRATION", "VIBRATION"),
         .height = 11,
         .weight = 153,
         .descriptionPage1 = sVibravaPokedexText_Page1,
@@ -3963,7 +3963,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_FLYGON] =
     {  //Flygon
-        .categoryName = _("MYSTIC"),
+        .categoryName = LANGUAGE_STRING("MYSTIC", "MYSTIK"),
         .height = 20,
         .weight = 820,
         .descriptionPage1 = sFlygonPokedexText_Page1,
@@ -3975,7 +3975,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_CACNEA] =
     {  //Cacnea
-        .categoryName = _("CACTUS"),
+        .categoryName = LANGUAGE_STRING("CACTUS", "KAKTUS"),
         .height = 4,
         .weight = 513,
         .descriptionPage1 = sCacneaPokedexText_Page1,
@@ -3987,7 +3987,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_CACTURNE] =
     {  //Cacturne
-        .categoryName = _("SCARECROW"),
+        .categoryName = LANGUAGE_STRING("SCARECROW", "VOGELSCHOCK"),
         .height = 13,
         .weight = 774,
         .descriptionPage1 = sCacturnePokedexText_Page1,
@@ -3999,7 +3999,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_SWABLU] =
     {  //Swablu
-        .categoryName = _("COTTON BIRD"),
+        .categoryName = LANGUAGE_STRING("COTTON BIRD", "WOLLVOGEL"),
         .height = 4,
         .weight = 12,
         .descriptionPage1 = sSwabluPokedexText_Page1,
@@ -4011,7 +4011,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_ALTARIA] =
     {  //Altaria
-        .categoryName = _("HUMMING"),
+        .categoryName = LANGUAGE_STRING("HUMMING", "SUMMSEL"),
         .height = 11,
         .weight = 206,
         .descriptionPage1 = sAltariaPokedexText_Page1,
@@ -4023,7 +4023,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_ZANGOOSE] =
     {  //Zangoose
-        .categoryName = _("CAT FERRET"),
+        .categoryName = LANGUAGE_STRING("CAT FERRET", "FRETTKATZ"),
         .height = 13,
         .weight = 403,
         .descriptionPage1 = sZangoosePokedexText_Page1,
@@ -4035,7 +4035,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_SEVIPER] =
     {  //Seviper
-        .categoryName = _("FANG SNAKE"),
+        .categoryName = LANGUAGE_STRING("FANG SNAKE", "REISSZAHN"),
         .height = 27,
         .weight = 525,
         .descriptionPage1 = sSeviperPokedexText_Page1,
@@ -4047,7 +4047,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_LUNATONE] =
     {  //Lunatone
-        .categoryName = _("METEORITE"),
+        .categoryName = LANGUAGE_STRING("METEORITE", "METEORIT"),
         .height = 10,
         .weight = 1680,
         .descriptionPage1 = sLunatonePokedexText_Page1,
@@ -4059,7 +4059,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_SOLROCK] =
     {  //Solrock
-        .categoryName = _("METEORITE"),
+        .categoryName = LANGUAGE_STRING("METEORITE", "METEORIT"),
         .height = 12,
         .weight = 1540,
         .descriptionPage1 = sSolrockPokedexText_Page1,
@@ -4071,7 +4071,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_BARBOACH] =
     {  //Barboach
-        .categoryName = _("WHISKERS"),
+        .categoryName = LANGUAGE_STRING("WHISKERS", "BARTHAAR"),
         .height = 4,
         .weight = 19,
         .descriptionPage1 = sBarboachPokedexText_Page1,
@@ -4083,7 +4083,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_WHISCASH] =
     {  //Whiscash
-        .categoryName = _("WHISKERS"),
+        .categoryName = LANGUAGE_STRING("WHISKERS", "BARTHAAR"),
         .height = 9,
         .weight = 236,
         .descriptionPage1 = sWhiscashPokedexText_Page1,
@@ -4095,7 +4095,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_CORPHISH] =
     {  //Corphish
-        .categoryName = _("RUFFIAN"),
+        .categoryName = LANGUAGE_STRING("RUFFIAN", "GROBIAN"),
         .height = 6,
         .weight = 115,
         .descriptionPage1 = sCorphishPokedexText_Page1,
@@ -4107,7 +4107,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_CRAWDAUNT] =
     {  //Crawdaunt
-        .categoryName = _("ROGUE"),
+        .categoryName = LANGUAGE_STRING("ROGUE", "SCHLINGEL"),
         .height = 11,
         .weight = 328,
         .descriptionPage1 = sCrawdauntPokedexText_Page1,
@@ -4119,7 +4119,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_BALTOY] =
     {  //Baltoy
-        .categoryName = _("CLAY DOLL"),
+        .categoryName = LANGUAGE_STRING("CLAY DOLL", "LEHMPUPPE"),
         .height = 5,
         .weight = 215,
         .descriptionPage1 = sBaltoyPokedexText_Page1,
@@ -4131,7 +4131,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_CLAYDOL] =
     {  //Claydol
-        .categoryName = _("CLAY DOLL"),
+        .categoryName = LANGUAGE_STRING("CLAY DOLL", "LEHMPUPPE"),
         .height = 15,
         .weight = 1080,
         .descriptionPage1 = sClaydolPokedexText_Page1,
@@ -4143,7 +4143,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_LILEEP] =
     {  //Lileep
-        .categoryName = _("SEA LILY"),
+        .categoryName = LANGUAGE_STRING("SEA LILY", "SEEANEMONE"),
         .height = 10,
         .weight = 238,
         .descriptionPage1 = sLileepPokedexText_Page1,
@@ -4155,7 +4155,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_CRADILY] =
     {  //Cradily
-        .categoryName = _("BARNACLE"),
+        .categoryName = LANGUAGE_STRING("BARNACLE", "RANKFÜSSER"),
         .height = 15,
         .weight = 604,
         .descriptionPage1 = sCradilyPokedexText_Page1,
@@ -4167,7 +4167,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_ANORITH] =
     {  //Anorith
-        .categoryName = _("OLD SHRIMP"),
+        .categoryName = LANGUAGE_STRING("OLD SHRIMP", "KREBSSENIOR"),
         .height = 7,
         .weight = 125,
         .descriptionPage1 = sAnorithPokedexText_Page1,
@@ -4179,7 +4179,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_ARMALDO] =
     {  //Armaldo
-        .categoryName = _("PLATE"),
+        .categoryName = LANGUAGE_STRING("PLATE", "SCHILD"),
         .height = 15,
         .weight = 682,
         .descriptionPage1 = sArmaldoPokedexText_Page1,
@@ -4191,7 +4191,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_FEEBAS] =
     {  //Feebas
-        .categoryName = _("FISH"),
+        .categoryName = LANGUAGE_STRING("FISH", "FISCH"),
         .height = 6,
         .weight = 74,
         .descriptionPage1 = sFeebasPokedexText_Page1,
@@ -4203,7 +4203,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_MILOTIC] =
     {  //Milotic
-        .categoryName = _("TENDER"),
+        .categoryName = LANGUAGE_STRING("TENDER", "ZARTHEIT"),
         .height = 62,
         .weight = 1620,
         .descriptionPage1 = sMiloticPokedexText_Page1,
@@ -4215,7 +4215,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_CASTFORM] =
     {  //Castform
-        .categoryName = _("WEATHER"),
+        .categoryName = LANGUAGE_STRING("WEATHER", "WETTER"),
         .height = 3,
         .weight = 8,
         .descriptionPage1 = sCastformPokedexText_Page1,
@@ -4227,7 +4227,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_KECLEON] =
     {  //Kecleon
-        .categoryName = _("COLOR SWAP"),
+        .categoryName = LANGUAGE_STRING("COLOR SWAP", "FARBENSPIEL"),
         .height = 10,
         .weight = 220,
         .descriptionPage1 = sKecleonPokedexText_Page1,
@@ -4239,7 +4239,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_SHUPPET] =
     {  //Shuppet
-        .categoryName = _("PUPPET"),
+        .categoryName = LANGUAGE_STRING("PUPPET", "PUPPE"),
         .height = 6,
         .weight = 23,
         .descriptionPage1 = sShuppetPokedexText_Page1,
@@ -4251,7 +4251,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_BANETTE] =
     {  //Banette
-        .categoryName = _("MARIONETTE"),
+        .categoryName = LANGUAGE_STRING("MARIONETTE", "MARIONETTE"),
         .height = 11,
         .weight = 125,
         .descriptionPage1 = sBanettePokedexText_Page1,
@@ -4263,7 +4263,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_DUSKULL] =
     {  //Duskull
-        .categoryName = _("REQUIEM"),
+        .categoryName = LANGUAGE_STRING("REQUIEM", "REQUIEM"),
         .height = 8,
         .weight = 150,
         .descriptionPage1 = sDuskullPokedexText_Page1,
@@ -4275,7 +4275,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_DUSCLOPS] =
     {  //Dusclops
-        .categoryName = _("BECKON"),
+        .categoryName = LANGUAGE_STRING("BECKON", "WINK"),
         .height = 16,
         .weight = 306,
         .descriptionPage1 = sDusclopsPokedexText_Page1,
@@ -4287,7 +4287,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_TROPIUS] =
     {  //Tropius
-        .categoryName = _("FRUIT"),
+        .categoryName = LANGUAGE_STRING("FRUIT", "OBST"),
         .height = 20,
         .weight = 1000,
         .descriptionPage1 = sTropiusPokedexText_Page1,
@@ -4299,7 +4299,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_CHIMECHO] =
     {  //Chimecho
-        .categoryName = _("WIND CHIME"),
+        .categoryName = LANGUAGE_STRING("WIND CHIME", "WINDSPIEL"),
         .height = 6,
         .weight = 10,
         .descriptionPage1 = sChimechoPokedexText_Page1,
@@ -4311,7 +4311,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_ABSOL] =
     {  //Absol
-        .categoryName = _("DISASTER"),
+        .categoryName = LANGUAGE_STRING("DISASTER", "DESASTER"),
         .height = 12,
         .weight = 470,
         .descriptionPage1 = sAbsolPokedexText_Page1,
@@ -4323,7 +4323,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_WYNAUT] =
     {  //Wynaut
-        .categoryName = _("BRIGHT"),
+        .categoryName = LANGUAGE_STRING("BRIGHT", "STRAHLEKIND"),
         .height = 6,
         .weight = 140,
         .descriptionPage1 = sWynautPokedexText_Page1,
@@ -4335,7 +4335,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_SNORUNT] =
     {  //Snorunt
-        .categoryName = _("SNOW HAT"),
+        .categoryName = LANGUAGE_STRING("SNOW HAT", "SCHNEEHUT"),
         .height = 7,
         .weight = 168,
         .descriptionPage1 = sSnoruntPokedexText_Page1,
@@ -4347,7 +4347,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_GLALIE] =
     {  //Glalie
-        .categoryName = _("FACE"),
+        .categoryName = LANGUAGE_STRING("FACE", "ANTLITZ"),
         .height = 15,
         .weight = 2565,
         .descriptionPage1 = sGlaliePokedexText_Page1,
@@ -4359,7 +4359,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_SPHEAL] =
     {  //Spheal
-        .categoryName = _("CLAP"),
+        .categoryName = LANGUAGE_STRING("CLAP", "APPLAUS"),
         .height = 8,
         .weight = 395,
         .descriptionPage1 = sSphealPokedexText_Page1,
@@ -4371,7 +4371,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_SEALEO] =
     {  //Sealeo
-        .categoryName = _("BALL ROLL"),
+        .categoryName = LANGUAGE_STRING("BALL ROLL", "SPIELBALL"),
         .height = 11,
         .weight = 876,
         .descriptionPage1 = sSealeoPokedexText_Page1,
@@ -4383,7 +4383,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_WALREIN] =
     {  //Walrein
-        .categoryName = _("ICE BREAK"),
+        .categoryName = LANGUAGE_STRING("ICE BREAK", "EISBRECHER"),
         .height = 14,
         .weight = 1506,
         .descriptionPage1 = sWalreinPokedexText_Page1,
@@ -4395,7 +4395,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_CLAMPERL] =
     {  //Clamperl
-        .categoryName = _("BIVALVE"),
+        .categoryName = LANGUAGE_STRING("BIVALVE", "MUSCHEL"),
         .height = 4,
         .weight = 525,
         .descriptionPage1 = sClamperlPokedexText_Page1,
@@ -4407,7 +4407,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_HUNTAIL] =
     {  //Huntail
-        .categoryName = _("DEEP SEA"),
+        .categoryName = LANGUAGE_STRING("DEEP SEA", "TIEFSEE"),
         .height = 17,
         .weight = 270,
         .descriptionPage1 = sHuntailPokedexText_Page1,
@@ -4419,7 +4419,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_GOREBYSS] =
     {  //Gorebyss
-        .categoryName = _("SOUTH SEA"),
+        .categoryName = LANGUAGE_STRING("SOUTH SEA", "SÜDSEE"),
         .height = 18,
         .weight = 226,
         .descriptionPage1 = sGorebyssPokedexText_Page1,
@@ -4431,7 +4431,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_RELICANTH] =
     {  //Relicanth
-        .categoryName = _("LONGEVITY"),
+        .categoryName = LANGUAGE_STRING("LONGEVITY", "BESTAND"),
         .height = 10,
         .weight = 234,
         .descriptionPage1 = sRelicanthPokedexText_Page1,
@@ -4443,7 +4443,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_LUVDISC] =
     {  //Luvdisc
-        .categoryName = _("RENDEZVOUS"),
+        .categoryName = LANGUAGE_STRING("RENDEZVOUS", "RENDEZVOUS"),
         .height = 6,
         .weight = 87,
         .descriptionPage1 = sLuvdiscPokedexText_Page1,
@@ -4455,7 +4455,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_BAGON] =
     {  //Bagon
-        .categoryName = _("ROCK HEAD"),
+        .categoryName = LANGUAGE_STRING("ROCK HEAD", "STEINHAUPT"),
         .height = 6,
         .weight = 421,
         .descriptionPage1 = sBagonPokedexText_Page1,
@@ -4467,7 +4467,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_SHELGON] =
     {  //Shelgon
-        .categoryName = _("ENDURANCE"),
+        .categoryName = LANGUAGE_STRING("ENDURANCE", "DURCHSTEHER"),
         .height = 11,
         .weight = 1105,
         .descriptionPage1 = sShelgonPokedexText_Page1,
@@ -4479,7 +4479,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_SALAMENCE] =
     {  //Salamence
-        .categoryName = _("DRAGON"),
+        .categoryName = LANGUAGE_STRING("DRAGON", "DRACHE"),
         .height = 15,
         .weight = 1026,
         .descriptionPage1 = sSalamencePokedexText_Page1,
@@ -4491,7 +4491,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_BELDUM] =
     {  //Beldum
-        .categoryName = _("IRON BALL"),
+        .categoryName = LANGUAGE_STRING("IRON BALL", "EISENKUGEL"),
         .height = 6,
         .weight = 952,
         .descriptionPage1 = sBeldumPokedexText_Page1,
@@ -4503,7 +4503,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_METANG] =
     {  //Metang
-        .categoryName = _("IRON CLAW"),
+        .categoryName = LANGUAGE_STRING("IRON CLAW", "EISENKLAUE"),
         .height = 12,
         .weight = 2025,
         .descriptionPage1 = sMetangPokedexText_Page1,
@@ -4515,7 +4515,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_METAGROSS] =
     {  //Metagross
-        .categoryName = _("IRON LEG"),
+        .categoryName = LANGUAGE_STRING("IRON LEG", "EISENFUSS"),
         .height = 16,
         .weight = 5500,
         .descriptionPage1 = sMetagrossPokedexText_Page1,
@@ -4527,7 +4527,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_REGIROCK] =
     {  //Regirock
-        .categoryName = _("ROCK PEAK"),
+        .categoryName = LANGUAGE_STRING("ROCK PEAK", "STEINGIPFEL"),
         .height = 17,
         .weight = 2300,
         .descriptionPage1 = sRegirockPokedexText_Page1,
@@ -4539,7 +4539,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_REGICE] =
     {  //Regice
-        .categoryName = _("ICEBERG"),
+        .categoryName = LANGUAGE_STRING("ICEBERG", "EISBERG"),
         .height = 18,
         .weight = 1750,
         .descriptionPage1 = sRegicePokedexText_Page1,
@@ -4551,7 +4551,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_REGISTEEL] =
     {  //Registeel
-        .categoryName = _("IRON"),
+        .categoryName = LANGUAGE_STRING("IRON", "EISEN"),
         .height = 19,
         .weight = 2050,
         .descriptionPage1 = sRegisteelPokedexText_Page1,
@@ -4563,7 +4563,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_LATIAS] =
     {  //Latias
-        .categoryName = _("EON"),
+        .categoryName = LANGUAGE_STRING("EON", "ÄON"),
         .height = 14,
         .weight = 400,
         .descriptionPage1 = sLatiasPokedexText_Page1,
@@ -4575,7 +4575,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_LATIOS] =
     {  //Latios
-        .categoryName = _("EON"),
+        .categoryName = LANGUAGE_STRING("EON", "ÄON"),
         .height = 20,
         .weight = 600,
         .descriptionPage1 = sLatiosPokedexText_Page1,
@@ -4587,7 +4587,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_KYOGRE] =
     {  //Kyogre
-        .categoryName = _("SEA BASIN"),
+        .categoryName = LANGUAGE_STRING("SEA BASIN", "SEEGRÜNDLER"),
         .height = 45,
         .weight = 3520,
         .descriptionPage1 = sKyogrePokedexText_Page1,
@@ -4599,7 +4599,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_GROUDON] =
     {  //Groudon
-        .categoryName = _("CONTINENT"),
+        .categoryName = LANGUAGE_STRING("CONTINENT", "KONTINENT"),
         .height = 35,
         .weight = 9500,
         .descriptionPage1 = sGroudonPokedexText_Page1,
@@ -4611,7 +4611,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_RAYQUAZA] =
     {  //Rayquaza
-        .categoryName = _("SKY HIGH"),
+        .categoryName = LANGUAGE_STRING("SKY HIGH", "HIMMELHOCH"),
         .height = 70,
         .weight = 2065,
         .descriptionPage1 = sRayquazaPokedexText_Page1,
@@ -4623,7 +4623,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_JIRACHI] =
     {  //Jirachi
-        .categoryName = _("WISH"),
+        .categoryName = LANGUAGE_STRING("WISH", "WÜNSCHER"),
         .height = 3,
         .weight = 11,
         .descriptionPage1 = sJirachiPokedexText_Page1,
@@ -4635,7 +4635,7 @@ const struct PokedexEntry gPokedexEntries[] =
     },
     [NATIONAL_DEX_DEOXYS] =
     {  //Deoxys
-        .categoryName = _("DNA"),
+        .categoryName = LANGUAGE_STRING("DNA", "DNS"),
         .height = 17,
         .weight = 608,
         .descriptionPage1 = sDeoxysPokedexText_Page1,
