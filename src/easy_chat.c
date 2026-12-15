@@ -67,7 +67,7 @@ static const u8 sEasyChatFrameIdsByType[] =
 };
 
 // choose by alphabet keyboard
-static const u8 sEasyChatKeyboardAlphabet[][16] =
+static const u8 sAlphabetGroupIdMap[][16] =
 {
     _("ABCDEF "),
     _("GHIJKL"),
@@ -166,21 +166,21 @@ void BufferCurrentPhraseToStringVar2(void);
 void ClosePrompt(void);
 void LoadEasyChatGfx(void);
 
-void SetMainCursorState();
+void SetMainCursorState(u8);
 void CreateRectangleCursorSprites(void);
 void DestroyRectangleCursorSprites(void);
-void SetWordSelectCursorVisibility();
+void SetWordSelectCursorVisibility(u8);
 
 void HideScrollAndPageIndicators(void);
-void SetScrollAndPageIndicatorMode();
+void SetScrollAndPageIndicatorMode(u8);
 
-void CreateInterviewSceneSprites();
+void CreateInterviewSceneSprites(u8, u8);
 void CreateModeWindowSprite(void);
 void UpdateModeWindowAnim(void);
-void SetModeWindowAnimForVisibility();
+void SetModeWindowAnimForVisibility(u8);
 void InitEasyChatBgs(void);
-void PrintEasyChatStdMessage();
-void PrintTitle();
+void PrintEasyChatStdMessage(u8);
+void PrintTitle(u8);
 void PrintCurrentPhrase(void);
 void PrintCurrentPhraseAsText(void);
 void ClearPhraseWindow(void);
@@ -191,7 +191,7 @@ void ClearWordSelectWindow(void);
 void PrintInitialWordSelectText(void);
 void PrintWordSelectRowsDuringScroll(void);
 void PrintKeyboardRowsDuringScroll(void);
-void InitLowerWindowScroll();
+void InitLowerWindowScroll(u8);
 bool8 UpdateLowerWindowScroll(void);
 void ResetLowerWindowAnimState(void);
 u8 RunKeyboardOpenAnimation(void);
@@ -455,9 +455,9 @@ void InitAlphabetKeyboardGroupIds(void)
     u8 i;
     u8 column;
 
-    for (i = 0; i < ARRAY_COUNT(sEasyChatKeyboardAlphabet); i++)
+    for (i = 0; i < ARRAY_COUNT(sAlphabetGroupIdMap); i++)
     {
-        const u8 *row = sEasyChatKeyboardAlphabet[i];
+        const u8 *row = sAlphabetGroupIdMap[i];
 
         for (column = 0; row[column] != EOS; column++)
         {

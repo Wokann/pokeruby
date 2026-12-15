@@ -19,12 +19,32 @@
 #include "strings.h"
 #include "trig.h"
 #include "scanline_effect.h"
-#include "data/text/easy_chat/group_words.h"
-#include "data/easy_chat/easy_chat_words_by_letter.h"
-#include "data/text/easy_chat/group_sizes.h"
-#include "data/text/easy_chat/group_orders.h"
-#include "data/text/easy_chat/group_name_table.h"
+#include "data/easy_chat/easy_chat_groups.h"
 
+static const u8 * sEasyChatGroupNamePointers[EC_NUM_GROUPS] = {
+    [EC_GROUP_POKEMON]          = gEasyChatGroupName_Pokemon,
+    [EC_GROUP_TRAINER]          = gEasyChatGroupName_Trainer,
+    [EC_GROUP_STATUS]           = gEasyChatGroupName_Status,
+    [EC_GROUP_BATTLE]           = gEasyChatGroupName_Battle,
+    [EC_GROUP_GREETINGS]        = gEasyChatGroupName_Greetings,
+    [EC_GROUP_PEOPLE]           = gEasyChatGroupName_People,
+    [EC_GROUP_VOICES]           = gEasyChatGroupName_Voices,
+    [EC_GROUP_SPEECH]           = gEasyChatGroupName_Speech,
+    [EC_GROUP_ENDINGS]          = gEasyChatGroupName_Endings,
+    [EC_GROUP_FEELINGS]         = gEasyChatGroupName_Feelings,
+    [EC_GROUP_CONDITIONS]       = gEasyChatGroupName_Conditions,
+    [EC_GROUP_ACTIONS]          = gEasyChatGroupName_Actions,
+    [EC_GROUP_LIFESTYLE]        = gEasyChatGroupName_Lifestyle,
+    [EC_GROUP_HOBBIES]          = gEasyChatGroupName_Hobbies,
+    [EC_GROUP_TIME]             = gEasyChatGroupName_Time,
+    [EC_GROUP_MISC]             = gEasyChatGroupName_Misc,
+    [EC_GROUP_ADJECTIVES]       = gEasyChatGroupName_Adjectives,
+    [EC_GROUP_EVENTS]           = gEasyChatGroupName_Events,
+    [EC_GROUP_MOVE_1]           = gEasyChatGroupName_Move1,
+    [EC_GROUP_MOVE_2]           = gEasyChatGroupName_Move2,
+    [EC_GROUP_TRENDY_SAYING]    = gEasyChatGroupName_TrendySaying,
+    [EC_GROUP_POKEMON_NATIONAL] = gEasyChatGroupName_Pokemon2,
+};
 
 void CreateMainCursorSprite(void);
 void SpriteCB_Cursor(struct Sprite *);
@@ -86,11 +106,15 @@ enum {
     GFXTAG_RECTANGLE_CURSOR,
     GFXTAG_SCROLL_INDICATOR,
     GFXTAG_START_SELECT_BUTTONS,
+    GFXTAG_RS_INTERVIEW_FRAME = 6,
+    GFXTAG_MODE_WINDOW,
 };
 
 enum {
     PALTAG_TRIANGLE_CURSOR,
     PALTAG_RECTANGLE_CURSOR,
+    PALTAG_RS_INTERVIEW_FRAME = 4,
+    PALTAG_MODE_WINDOW,
 };
 
 enum {
@@ -104,17 +128,17 @@ EWRAM_DATA u8 gEasyChatRectangleCursorAnim = RECTCURSOR_ANIM_ON_GROUP;
 
 static u8 sEasyChatMessageId;
 
-static const u16 sTriangleCursor_Pal[] = INCBIN_U16("graphics/easy_chat/triangle_cursor.gbapal");
+static const u16 sTriangleCursor_Pal[] = INCGFX_U16("graphics/easy_chat/triangle_cursor.pal", ".gbapal");
 #if GERMAN
-const u16 gEasyChatRectangleCursor_Pal[] = INCBIN_U16("graphics/easy_chat/german/rectangle_cursor.gbapal");
+const u16 gEasyChatRectangleCursor_Pal[] = INCGFX_U16("graphics/easy_chat/german/rectangle_cursor.png", ".gbapal");
 #else
-const u16 gEasyChatRectangleCursor_Pal[] = INCBIN_U16("graphics/easy_chat/rectangle_cursor.gbapal");
+const u16 gEasyChatRectangleCursor_Pal[] = INCGFX_U16("graphics/easy_chat/rectangle_cursor.pal", ".gbapal");
 #endif
-static const u8 sScrollIndicator_Gfx[] = INCBIN_U8("graphics/easy_chat/scroll_indicator.4bpp");
-static const u8 sStartSelectButtons_Gfx[] = INCBIN_U8("graphics/easy_chat/start_select_buttons.4bpp");
-static const u16 sRSInterviewFrame_Pal[] = INCBIN_U16("graphics/easy_chat/interview_frame.gbapal");
-static const u32 sRSInterviewFrame_Gfx[] = INCBIN_U32("graphics/easy_chat/interview_frame.4bpp.lz");
-static const u8 sTriangleCursor_Gfx[] = INCBIN_U8("graphics/easy_chat/triangle_cursor.4bpp");
+static const u8 sScrollIndicator_Gfx[] = INCGFX_U8("graphics/easy_chat/scroll_indicator.png", ".4bpp");
+static const u8 sStartSelectButtons_Gfx[] = INCGFX_U8("graphics/easy_chat/start_select_buttons.png", ".4bpp");
+static const u16 sRSInterviewFrame_Pal[] = INCGFX_U16("graphics/easy_chat/interview_frame.png", ".gbapal");
+static const u32 sRSInterviewFrame_Gfx[] = INCGFX_U32("graphics/easy_chat/interview_frame.png", ".4bpp.lz");
+static const u8 sTriangleCursor_Gfx[] = INCGFX_U8("graphics/easy_chat/triangle_cursor.png", ".4bpp");
 
 void LoadEasyChatGfx(void)
 {
@@ -267,11 +291,7 @@ static const union AnimCmd sAnim_RectangleCursorPrimary_OnGroup[] =
 
 static const union AnimCmd sAnim_RectangleCursorPrimary_OnButton[] =
 {
-#if ENGLISH
-    ANIMCMD_FRAME(8, 5),
-#else
-    ANIMCMD_FRAME(0, 5),
-#endif
+    ANIMCMD_FRAME(LANG_VAL(8, 0), 5),
     ANIMCMD_END,
 };
 
@@ -319,11 +339,7 @@ static const union AnimCmd sAnim_RectangleCursorEnd_OnGroup[] =
 
 static const union AnimCmd sAnim_RectangleCursorEnd_OnButton[] =
 {
-#if ENGLISH
-    ANIMCMD_FRAME(40, 5),
-#else
-    ANIMCMD_FRAME(16, 5),
-#endif
+    ANIMCMD_FRAME(LANG_VAL(40, 16), 5),
     ANIMCMD_END,
 };
 
@@ -466,11 +482,7 @@ void SpriteCB_RectangleCursorPrimary(struct Sprite *sprite)
             sprite->y = (gEasyChatScreen->keyboardRow - gEasyChatScreen->keyboardScrollOffset) * 16 + 96;
             break;
         case RECTCURSOR_ANIM_ON_BUTTON:
-#if ENGLISH
-            sprite->x = 216;
-#else
-            sprite->x = 214;
-#endif
+            sprite->x = LANG_VAL(216, 214);
             sprite->y = gEasyChatScreen->keyboardRow * 16 + 96;
             break;
         case RECTCURSOR_ANIM_ON_OTHERS:
@@ -744,8 +756,8 @@ static const struct SpriteTemplate sSpriteTemplate_InterviewFrame;
 
 void CreateInterviewSceneSprites(u8 displayedPersonType, u8 frameId)
 {
-    struct CompressedSpriteSheet interviewFrameSheet = {sRSInterviewFrame_Gfx, 2048, 0x0006};
-    struct SpritePalette interviewFramePalette = {sRSInterviewFrame_Pal, 0x0004};
+    struct CompressedSpriteSheet interviewFrameSheet = {sRSInterviewFrame_Gfx, 2048, GFXTAG_RS_INTERVIEW_FRAME};
+    struct SpritePalette interviewFramePalette = {sRSInterviewFrame_Pal, PALTAG_RS_INTERVIEW_FRAME};
     s16 x;
     s16 y;
     u16 reporterGfxId;
@@ -815,8 +827,8 @@ static const struct OamData sOamData_InterviewFrame =
 
 static const struct SpriteTemplate sSpriteTemplate_InterviewFrame =
 {
-    .tileTag = 6,
-    .paletteTag = 4,
+    .tileTag = GFXTAG_RS_INTERVIEW_FRAME,
+    .paletteTag = PALTAG_RS_INTERVIEW_FRAME,
     .oam = &sOamData_InterviewFrame,
     .anims = gDummySpriteAnimTable,
     .images = NULL,
@@ -824,9 +836,9 @@ static const struct SpriteTemplate sSpriteTemplate_InterviewFrame =
     .callback = SpriteCallbackDummy,
 };
 
-static const struct CompressedSpriteSheet sEasyChatModeWindowSpriteSheet = {gEasyChatMode_Gfx, 4096, 0x0007};
+static const struct CompressedSpriteSheet sEasyChatModeWindowSpriteSheet = {gEasyChatMode_Gfx, 4096, GFXTAG_MODE_WINDOW};
 
-static const struct SpritePalette sEasyChatModeWindowSpritePalette = {gEasyChatMode_Pal, 0x0005};
+static const struct SpritePalette sEasyChatModeWindowSpritePalette = {gEasyChatMode_Pal, PALTAG_MODE_WINDOW};
 
 static const struct OamData sOamData_ModeWindow =
 {
@@ -902,8 +914,8 @@ static const union AnimCmd *const sAnims_ModeWindow[] =
 
 static const struct SpriteTemplate sSpriteTemplate_ModeWindow =
 {
-    .tileTag = 7,
-    .paletteTag = 5,
+    .tileTag = GFXTAG_MODE_WINDOW,
+    .paletteTag = PALTAG_MODE_WINDOW,
     .oam = &sOamData_ModeWindow,
     .anims = sAnims_ModeWindow,
     .images = NULL,
@@ -954,7 +966,7 @@ void SetModeWindowAnimForVisibility(u8 visible)
     }
 }
 
-static const u16 sTitleText_Pal[] = INCBIN_U16("graphics/easy_chat/title_text.gbapal");
+static const u16 sTitleText_Pal[] = INCGFX_U16("graphics/easy_chat/title_text.pal", ".gbapal");
 
 static const u16 sEasyChatEmptyWordTilemap[] =
 {
@@ -962,7 +974,7 @@ static const u16 sEasyChatEmptyWordTilemap[] =
     0x301, 0x301, 0x301, 0x301, 0x301, 0x300, 0x300, 0x300, 0x300,
 };
 
-static const u16 sText_Pal[] = INCBIN_U16("graphics/easy_chat/text.gbapal");
+static const u16 sText_Pal[] = INCGFX_U16("graphics/easy_chat/text.pal", ".gbapal");
 
 // unused tilemap?
 const u16 gUnused_083DBE60[] =
@@ -1029,10 +1041,6 @@ void InitEasyChatBgs(void)
 // The components are ORed in the reverse order from the normal RGB macro
 #define RGB_(r, g, b) ((((b) & 0x1F) << 10) | (((g) & 0x1F) << 5) | ((r) & 0x1F))
 
-#define R_VAL(color) ((color) & 0x1F)
-#define G_VAL(color) (((color) >> 5) & 0x1F)
-#define B_VAL(color) (((color) >> 10) & 0x1F)
-
 void InitEasyChatFramePaletteBlend(void)
 {
     u16 i;
@@ -1044,12 +1052,12 @@ void InitEasyChatFramePaletteBlend(void)
 
     for (i = 0; i < 3; i++)
     {
-        startColors[0] = R_VAL(*(gMenuWordGroupFrame2_Pal + i + 1)) << 8;
-        endColors[0] = R_VAL(*(gMenuWordGroupFrame2_Pal + i + 4)) << 8;
-        startColors[1] = G_VAL(*(gMenuWordGroupFrame2_Pal + i + 1)) << 8;
-        endColors[1] = G_VAL(*(gMenuWordGroupFrame2_Pal + i + 4)) << 8;
-        startColors[2] = B_VAL(*(gMenuWordGroupFrame2_Pal + i + 1)) << 8;
-        endColors[2] = B_VAL(*(gMenuWordGroupFrame2_Pal + i + 4)) << 8;
+        startColors[0] = GET_R(*(gMenuWordGroupFrame2_Pal + i + 1)) << 8;
+        endColors[0] = GET_R(*(gMenuWordGroupFrame2_Pal + i + 4)) << 8;
+        startColors[1] = GET_G(*(gMenuWordGroupFrame2_Pal + i + 1)) << 8;
+        endColors[1] = GET_G(*(gMenuWordGroupFrame2_Pal + i + 4)) << 8;
+        startColors[2] = GET_B(*(gMenuWordGroupFrame2_Pal + i + 1)) << 8;
+        endColors[2] = GET_B(*(gMenuWordGroupFrame2_Pal + i + 4)) << 8;
 
         for (colorComponent = 0; colorComponent < 3; colorComponent++)
             colorSteps[colorComponent] = (endColors[colorComponent] - startColors[colorComponent]) / 8;
