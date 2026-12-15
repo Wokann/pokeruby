@@ -130,8 +130,6 @@ bool8 CopyablePlayerMovement_JumpInPlace(struct ObjectEvent *objectEvent, struct
 bool8 CopyablePlayerMovement_Jump(struct ObjectEvent *objectEvent, struct Sprite *sprite, u8 playerDirection, bool8 tileCallback(u8));
 bool8 CopyablePlayerMovement_Jump2(struct ObjectEvent *objectEvent, struct Sprite *sprite, u8 playerDirection, bool8 tileCallback(u8));
 
-extern const struct Coords16 gDirectionToVector[];
-
 void MovementType_BerryTreeGrowth(struct Sprite *sprite);
 void MovementType_Buried(struct Sprite *sprite);
 void MovementType_MountainDisguise(struct Sprite *sprite);

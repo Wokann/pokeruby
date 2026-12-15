@@ -4861,7 +4861,7 @@ void UpdateObjectEventCurrentMovement(struct ObjectEvent *objectEvent, struct Sp
     ObjectEventUpdateSubpriority(objectEvent, sprite);
 }
 
-#define dirn_to_anim(name, table)\
+#define dirn_to_anim_u32(name, table)\
 u8 name(u32 direction)\
 {\
     u8 direction8;\
@@ -4872,138 +4872,48 @@ u8 name(u32 direction)\
     return animIds[direction8];\
 }
 
-dirn_to_anim(GetFaceDirectionMovementAction, gFaceDirectionMovementActions)
-dirn_to_anim(GetWalkSlowMovementAction, gWalkSlowMovementActions)
-dirn_to_anim(GetWalkNormalMovementAction, gWalkNormalMovementActions)
-dirn_to_anim(GetWalkFastMovementAction, gWalkFastMovementActions)
-dirn_to_anim(GetRideWaterCurrentMovementAction, gRideWaterCurrentMovementActions)
-dirn_to_anim(GetWalkFasterMovementAction, gWalkFasterMovementActions)
-dirn_to_anim(GetSlideMovementAction, gSlideMovementActions)
-dirn_to_anim(GetPlayerRunMovementAction, gPlayerRunMovementActions)
-dirn_to_anim(GetJump2MovementAction, gJump2MovementActions)
-dirn_to_anim(GetJumpInPlaceMovementAction, gJumpInPlaceMovementActions)
-dirn_to_anim(GetJumpInPlaceTurnAroundMovementAction, gJumpInPlaceTurnAroundMovementActions)
-dirn_to_anim(GetJumpMovementAction, gJumpMovementActions)
-dirn_to_anim(GetJumpSpecialMovementAction, gJumpSpecialMovementActions)
-dirn_to_anim(GetWalkInPlaceSlowMovementAction, gWalkInPlaceSlowMovementActions)
-dirn_to_anim(GetWalkInPlaceNormalMovementAction, gWalkInPlaceNormalMovementActions)
-dirn_to_anim(GetWalkInPlaceFastMovementAction, gWalkInPlaceFastMovementActions)
-dirn_to_anim(GetWalkInPlaceFasterMovementAction, gWalkInPlaceFasterMovementActions)
+dirn_to_anim_u32(GetFaceDirectionMovementAction, gFaceDirectionMovementActions)
+dirn_to_anim_u32(GetWalkSlowMovementAction, gWalkSlowMovementActions)
+dirn_to_anim_u32(GetWalkNormalMovementAction, gWalkNormalMovementActions)
+dirn_to_anim_u32(GetWalkFastMovementAction, gWalkFastMovementActions)
+dirn_to_anim_u32(GetRideWaterCurrentMovementAction, gRideWaterCurrentMovementActions)
+dirn_to_anim_u32(GetWalkFasterMovementAction, gWalkFasterMovementActions)
+dirn_to_anim_u32(GetSlideMovementAction, gSlideMovementActions)
+dirn_to_anim_u32(GetPlayerRunMovementAction, gPlayerRunMovementActions)
+dirn_to_anim_u32(GetJump2MovementAction, gJump2MovementActions)
+dirn_to_anim_u32(GetJumpInPlaceMovementAction, gJumpInPlaceMovementActions)
+dirn_to_anim_u32(GetJumpInPlaceTurnAroundMovementAction, gJumpInPlaceTurnAroundMovementActions)
+dirn_to_anim_u32(GetJumpMovementAction, gJumpMovementActions)
+dirn_to_anim_u32(GetJumpSpecialMovementAction, gJumpSpecialMovementActions)
+dirn_to_anim_u32(GetWalkInPlaceSlowMovementAction, gWalkInPlaceSlowMovementActions)
+dirn_to_anim_u32(GetWalkInPlaceNormalMovementAction, gWalkInPlaceNormalMovementActions)
+dirn_to_anim_u32(GetWalkInPlaceFastMovementAction, gWalkInPlaceFastMovementActions)
+dirn_to_anim_u32(GetWalkInPlaceFasterMovementAction, gWalkInPlaceFasterMovementActions)
 
 bool8 ObjectEventFaceOppositeDirection(struct ObjectEvent *objectEvent, u8 direction)
 {
     return ObjectEventSetHeldMovement(objectEvent, GetFaceDirectionMovementAction(GetOppositeDirection(direction)));
 }
 
-u8 GetAcroWheelieFaceDirectionMovementAction(u8 direction)
-{
-    u8 movementActions[5];
-    memcpy(movementActions, gAcroWheelieFaceDirectionMovementActions, 5);
-    if (direction >= 5)
-    {
-        direction = 0;
-    }
-    return movementActions[direction];
+#define dirn_to_anim(name, table)\
+u8 name(u8 direction)\
+{\
+    u8 animIds[sizeof(table)];\
+    memcpy(animIds, (table), sizeof(table));\
+    if (direction > DIR_EAST) direction = 0;\
+    return animIds[direction];\
 }
 
-u8 GetAcroPopWheelieFaceDirectionMovementAction(u8 direction)
-{
-    u8 movementActions[5];
-    memcpy(movementActions, gAcroPopWheelieFaceDirectionMovementActions, 5);
-    if (direction >= 5)
-    {
-        direction = 0;
-    }
-    return movementActions[direction];
-}
-
-u8 GetAcroEndWheelieFaceDirectionMovementAction(u8 direction)
-{
-    u8 movementActions[5];
-    memcpy(movementActions, gAcroEndWheelieFaceDirectionMovementActions, 5);
-    if (direction >= 5)
-    {
-        direction = 0;
-    }
-    return movementActions[direction];
-}
-
-u8 GetAcroWheelieHopFaceDirectionMovementAction(u8 direction)
-{
-    u8 movementActions[5];
-    memcpy(movementActions, gAcroWheelieHopFaceDirectionMovementActions, 5);
-    if (direction >= 5)
-    {
-        direction = 0;
-    }
-    return movementActions[direction];
-}
-
-u8 GetAcroWheelieHopDirectionMovementAction(u8 direction)
-{
-    u8 movementActions[5];
-    memcpy(movementActions, gAcroWheelieHopDirectionMovementActions, 5);
-    if (direction >= 5)
-    {
-        direction = 0;
-    }
-    return movementActions[direction];
-}
-
-u8 GetAcroWheelieJumpDirectionMovementAction(u8 direction)
-{
-    u8 movementActions[5];
-    memcpy(movementActions, gAcroWheelieJumpDirectionMovementActions, 5);
-    if (direction >= 5)
-    {
-        direction = 0;
-    }
-    return movementActions[direction];
-}
-
-u8 GetAcroWheelieInPlaceDirectionMovementAction(u8 direction)
-{
-    u8 movementActions[5];
-    memcpy(movementActions, gAcroWheelieInPlaceDirectionMovementActions, 5);
-    if (direction >= 5)
-    {
-        direction = 0;
-    }
-    return movementActions[direction];
-}
-
-u8 GetAcroPopWheelieMoveDirectionMovementAction(u8 direction)
-{
-    u8 movementActions[5];
-    memcpy(movementActions, gAcroPopWheelieMoveDirectionMovementActions, 5);
-    if (direction >= 5)
-    {
-        direction = 0;
-    }
-    return movementActions[direction];
-}
-
-u8 GetAcroWheelieMoveDirectionMovementAction(u8 direction)
-{
-    u8 movementActions[5];
-    memcpy(movementActions, gAcroWheelieMoveDirectionMovementActions, 5);
-    if (direction >= 5)
-    {
-        direction = 0;
-    }
-    return movementActions[direction];
-}
-
-u8 GetAcroEndWheelieMoveDirectionMovementAction(u8 direction)
-{
-    u8 movementActions[5];
-    memcpy(movementActions, gAcroEndWheelieMoveDirectionMovementActions, 5);
-    if (direction >= 5)
-    {
-        direction = 0;
-    }
-    return movementActions[direction];
-}
+dirn_to_anim(GetAcroWheelieFaceDirectionMovementAction, gAcroWheelieFaceDirectionMovementActions);
+dirn_to_anim(GetAcroPopWheelieFaceDirectionMovementAction, gAcroPopWheelieFaceDirectionMovementActions);
+dirn_to_anim(GetAcroEndWheelieFaceDirectionMovementAction, gAcroEndWheelieFaceDirectionMovementActions);
+dirn_to_anim(GetAcroWheelieHopFaceDirectionMovementAction, gAcroWheelieHopFaceDirectionMovementActions);
+dirn_to_anim(GetAcroWheelieHopDirectionMovementAction, gAcroWheelieHopDirectionMovementActions);
+dirn_to_anim(GetAcroWheelieJumpDirectionMovementAction, gAcroWheelieJumpDirectionMovementActions);
+dirn_to_anim(GetAcroWheelieInPlaceDirectionMovementAction, gAcroWheelieInPlaceDirectionMovementActions);
+dirn_to_anim(GetAcroPopWheelieMoveDirectionMovementAction, gAcroPopWheelieMoveDirectionMovementActions);
+dirn_to_anim(GetAcroWheelieMoveDirectionMovementAction, gAcroWheelieMoveDirectionMovementActions);
+dirn_to_anim(GetAcroEndWheelieMoveDirectionMovementAction, gAcroEndWheelieMoveDirectionMovementActions);
 
 u8 GetOppositeDirection(u8 direction)
 {
