@@ -172,22 +172,17 @@ static s16 GetWordPitch(int tableIndex, int pitchIndex)
     return sPitchTables[tableIndex][pitchIndex];
 }
 
-#if ENGLISH
 const struct BardSoundTemplate *GetWordSoundTemplates(u16 group, u16 word)
 {
     const struct BardSoundTemplate (*sounds)[MAX_BARD_SOUNDS_PER_WORD] = sBardSoundTemplatesTable[group];
-
-    return sounds[word];
-}
-#elif GERMAN
-const struct BardSoundTemplate *GetWordSoundTemplates(u16 group, u16 word)
-{
-    const struct BardSoundTemplate (*sounds)[MAX_BARD_SOUNDS_PER_WORD] = sBardSoundTemplatesTable[group];
+#if GERMAN
     u32 index = GetEasyChatWordIndexInGroup(group, word);
 
     return sounds[index];
-}
+#else
+    return sounds[word];
 #endif
+}
 
 s32 CalcWordSounds(struct BardSong *song, const struct BardSoundTemplate *soundTemplates, u16 pitchTableIndex)
 {
