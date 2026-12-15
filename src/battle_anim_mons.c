@@ -14,22 +14,13 @@
 #include "util.h"
 #include "ewram.h"
 
-static void UNUSED TranslateSpriteInLissajousCurve(struct Sprite *sprite);
-static void AnimPosToTranslateLinear(struct Sprite *sprite);
-static void TranslateSpriteLinearFixedPointIconFrame(struct Sprite *sprite);
-static void UNUSED TranslateSpriteToBattleTargetPos(struct Sprite *sprite);
-static void UNUSED TranslateSpriteToBattleAttackerPos(struct Sprite *sprite);
-static void UNUSED EndUnkPaletteAnim(struct Sprite *sprite);
-static void InitAnimFastLinearTranslation(struct Sprite *sprite);
 static void AnimFastTranslateLinearWaitEnd(struct Sprite *sprite);
 static bool8 ShouldRotScaleSpeciesBeFlipped(void);
-static u8 UNUSED GetSpritePalIdxByPosition(u8 position);
 static void AnimThrowProjectile_Step(struct Sprite *sprite);
 static void AnimTask_AlphaFadeIn_Step(u8 taskId);
 static void AnimTask_BlendPalInAndOutSetup(struct Task *task);
 static void AnimTask_BlendMonInAndOut_Step(u8 taskId);
 static u16 GetBattlerYDeltaFromSpriteId(u8 spriteId);
-static void UNUSED SetPriorityForVisibleBattlers(u8 priority);
 static void AnimTask_AttackerPunchWithTrace_Step(u8 taskId);
 static void CreateBattlerTrace(struct Task *task, u8 taskId);
 static void AnimBattlerTrace(struct Sprite *sprite);
