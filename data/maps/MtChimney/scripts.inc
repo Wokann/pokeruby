@@ -350,7 +350,7 @@ MtChimney_EventScript_BusyEvilGrunt1:: @ 815D13E
 	.endif
 	end
 
-@ 815D147
+MtChimney_EventScript_BusyEvilGrunt2: @ 815D147
 	.ifdef SAPPHIRE
 	msgbox MtChimney_Text_MeteoritesPackAmazingPowerSapphire, MSGBOX_SIGN
 	.else
