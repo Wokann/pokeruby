@@ -9,19 +9,28 @@
 
 // Multichoice Ids
 #define MULTI_BRINEY_ON_DEWFORD            0
+#define MULTI_EXIT_1                       1
 #define MULTI_ENTERINFO                    2
 #define MULTI_CONTEST_INFO                 3
 #define MULTI_CONTEST_TYPE                 4
 #define MULTI_BASE_PC_NO_REGISTRY          5
 #define MULTI_BASE_PC_WITH_REGISTRY        6
 #define MULTI_REGISTER_MENU                7
+#define MULTI_EXIT_8                       8
+#define MULTI_EXIT_9                       9
+#define MULTI_EXIT_10                      10
+#define MULTI_EXIT_11                      11
 #define MULTI_BIKE                         12
 #define MULTI_STATUS_INFO                  13
 #define MULTI_BRINEY_OFF_DEWFORD           14
+#define MULTI_EXIT_15                      15
 #define MULTI_VIEWED_PAINTINGS             16
 #define MULTI_YESNOINFO                    17
 #define MULTI_BATTLE_MODE                  18
+#define MULTI_LITTLEROOT_SLATEPORT_LILYCOVE 19
 #define MULTI_YESNOINFO_2                  20
+#define MULTI_EXIT_21                      21
+#define MULTI_EXIT_22                      22
 #define MULTI_CHALLENGEINFO                23
 #define MULTI_LEVEL_MODE                   24
 #define MULTI_MECHADOLL1_Q1                25
@@ -39,6 +48,8 @@
 #define MULTI_MECHADOLL5_Q1                37
 #define MULTI_MECHADOLL5_Q2                38
 #define MULTI_MECHADOLL5_Q3                39
+#define MULTI_EXIT_40                      40
+#define MULTI_EXIT_41                      41
 #define MULTI_VENDING_MACHINE              42
 #define MULTI_MACH_BIKE_INFO               43
 #define MULTI_ACRO_BIKE_INFO               44
@@ -48,6 +59,7 @@
 #define MULTI_GAME_CORNER_DOLLS            48
 #define MULTI_GAME_CORNER_COINS            49
 #define MULTI_HOWS_FISHING                 50
+#define MULTI_EXIT_51                      51
 #define MULTI_SSTIDAL_SLATEPORT_WITH_BATTLE_TOWER 52
 #define MULTI_SSTIDAL_BATTLE_TOWER          53
 #define MULTI_RIGHTLEFT                    54
