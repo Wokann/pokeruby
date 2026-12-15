@@ -14,7 +14,7 @@ VerdanturfTown_ContestLobby_EventScript_ContestReceptionist:: @ 8153D76
 	special SetContestTrainerGfxIds
 	call LilycoveCity_ContestLobby_EventScript_SetPlayerGfx
 	setvar VAR_CONTEST_TYPE, CONTEST_TYPE_NPC_NORMAL
-	warp MAP_LINK_CONTEST_ROOM1, WARP_ID_NONE, 7, 5
+	warp MAP_CONTEST_HALL, WARP_ID_NONE, 7, 5
 	waitstate
 	end
 
