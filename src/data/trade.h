@@ -160,7 +160,7 @@ static const u8 *const sActionTexts[] = {
     [TEXT_SUMMARY] = sText_Summary,
     [TEXT_TRADE] = sText_Trade,
     [TEXT_CANCEL_TRADE] = sText_CancelTrade,
-    TradeText_PressBToExit
+    [TEXT_PRESS_B_TO_EXIT] = gText_PressBToExit
 };
 
 // This is used to determine the next mon to select when the D-Pad is
@@ -272,37 +272,37 @@ static const u8 sTradeMonSpriteCoords[PARTY_SIZE * 2 + 1][2] = {
 };
 
 static const u8 sTradeMonLevelCoords[PARTY_SIZE * 2][2] = {
-    // Your party
-    {5, 4},
-    {12, 4},
-    {5, 9},
-    {12, 9},
-    {5, 14},
-    {12, 14},
-    // Friend's party
-    {20, 4},
-    {27, 4},
-    {20, 9},
-    {27, 9},
-    {20, 14},
-    {27, 14}
+    [TRADE_PLAYER] =
+        { 5,  4},
+        {12,  4},
+        { 5,  9},
+        {12,  9},
+        { 5, 14},
+        {12, 14},
+    [TRADE_PARTNER * PARTY_SIZE] =
+        {20,  4},
+        {27,  4},
+        {20,  9},
+        {27,  9},
+        {20, 14},
+        {27, 14},
 };
 
 static const u8 sTradeMonBoxCoords[PARTY_SIZE * 2][2] = {
-    // Your party
-    {1, 3},
-    {8, 3},
-    {1, 8},
-    {8, 8},
-    {1, 13},
-    {8, 13},
-    // Friend's party
-    {16, 3},
-    {23, 3},
-    {16, 8},
-    {23, 8},
-    {16, 13},
-    {23, 13}
+    [TRADE_PLAYER] =
+        { 1,  3},
+        { 8,  3},
+        { 1,  8},
+        { 8,  8},
+        { 1, 13},
+        { 8, 13},
+    [TRADE_PARTNER * PARTY_SIZE] =
+        {16,  3},
+        {23,  3},
+        {16,  8},
+        {23,  8},
+        {16, 13},
+        {23, 13},
 };
 
 const u8 gTradeMenuNameSpriteCoords[][2][2] = {
@@ -320,7 +320,7 @@ static const u8 *const sMessages[] = {
     [MSG_STANDBY] = sText_CommunicationStandby,
     [MSG_CANCELED] = sText_TheTradeHasBeenCanceled,
     [MSG_ONLY_MON1] = sText_OnlyPkmnForBattle,
-    TradeText_NonTradablePoke,
+    [MSG_FRIENDS_MON_CANT_BE_TRADED] = gText_OtherTrainersPkmnCantBeTraded,
     [MSG_WAITING_FOR_FRIEND] = sText_WaitingForYourFriend,
     [MSG_FRIEND_WANTS_TO_TRADE] = sText_YourFriendWantsToTrade
 };
@@ -329,7 +329,7 @@ const u8 gTradeMessageWindowRects[][4] = {
     [MSG_STANDBY] = {8, 7, 22, 12},
     [MSG_CANCELED] = {8, 7, 22, 12},
     [MSG_ONLY_MON1] = {6, 7, 24, 12},
-    {6, 7, 24, 12},
+    [MSG_FRIENDS_MON_CANT_BE_TRADED] = {6, 7, 24, 12},
     [MSG_WAITING_FOR_FRIEND] = {8, 7, 22, 12},
     [MSG_FRIEND_WANTS_TO_TRADE] = {7, 7, 23, 12}
 };
@@ -340,8 +340,8 @@ static const struct MenuAction2 sSelectTradeMonActions[] = {
 };
 
 const u8 gTradePartyWindowColumnBounds[][2] = {
-    { 0, 14},
-    {15, 29}
+    [TRADE_PLAYER]  = { 0, 14},
+    [TRADE_PARTNER] = {15, 29}
 };
 
 const u8 gTradeSelectedMonTextCoords[][2] = {
@@ -372,10 +372,10 @@ const u8 unref_strings_820C348[][13] = {
 static const u8 sText_ShedinjaJP[] = _("ヌケニン");
 const u8 unref_string_0820C3B5[] = _("こうかんせいりつ     ");
 const u8 unref_string_0820C3C3[] = _("だめだたらしいよ     ");
-static const u8 sSelectedMonLevelGenderCoords[][2] = {
-    { 4,  3},
-    {19,  3},
-    { 0,  0}
+static const u8 sSelectedMonLevelGenderCoords[3][2] =
+{
+    [TRADE_PLAYER]  = {4,  3},
+    [TRADE_PARTNER] = {19, 3}
 };
 
 static const u16 sPokeball_Pal[] = INCBIN_U16("graphics/trade/pokeball.gbapal");
