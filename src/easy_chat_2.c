@@ -1187,7 +1187,7 @@ void PrintTitle(u8 type)
         break;
     case EASY_CHAT_TYPE_INTERVIEW:
     case EASY_CHAT_TYPE_FAN_CLUB:
-    case 8:
+    case EASY_CHAT_TYPE_DUMMY_SHOW:
     case EASY_CHAT_TYPE_GABBY_AND_TY:
     case EASY_CHAT_TYPE_CONTEST_INTERVIEW:
     case EASY_CHAT_TYPE_BATTLE_TOWER_INTERVIEW:

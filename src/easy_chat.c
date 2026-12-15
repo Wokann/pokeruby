@@ -234,9 +234,8 @@ void ShowEasyChatScreen(void)
         words = &gSaveBlock1.tvShows[gSpecialVar_0x8005].fanclubOpinions.words[gSpecialVar_0x8006];
         displayedPersonType = EASY_CHAT_PERSON_REPORTER_FEMALE;
         break;
-    case 8:
-        // TODO: Is this the right TV show?
-        words = &gSaveBlock1.tvShows[gSpecialVar_0x8005].fanclubOpinions.species;
+    case EASY_CHAT_TYPE_DUMMY_SHOW:
+        words = gSaveBlock1.tvShows[gSpecialVar_0x8005].dummy.words;
         displayedPersonType = EASY_CHAT_PERSON_REPORTER_MALE;
         break;
     case EASY_CHAT_TYPE_TRENDY_PHRASE:
@@ -635,7 +634,7 @@ void ShowEasyChatTitleAndPortrait(void)
         break;
     case EASY_CHAT_TYPE_INTERVIEW:
     case EASY_CHAT_TYPE_FAN_CLUB:
-    case 8:
+    case EASY_CHAT_TYPE_DUMMY_SHOW:
     case EASY_CHAT_TYPE_GABBY_AND_TY:
     case EASY_CHAT_TYPE_CONTEST_INTERVIEW:
     case EASY_CHAT_TYPE_BATTLE_TOWER_INTERVIEW:
@@ -770,7 +769,7 @@ void StartConfirmExitPrompt(void)
         if (gEasyChatScreen->type == EASY_CHAT_TYPE_TRENDY_PHRASE
          || gEasyChatScreen->type == EASY_CHAT_TYPE_MAIL
          || gEasyChatScreen->type == EASY_CHAT_TYPE_FAN_CLUB
-         || gEasyChatScreen->type == 8
+         || gEasyChatScreen->type == EASY_CHAT_TYPE_DUMMY_SHOW
          || gEasyChatScreen->type == EASY_CHAT_TYPE_GABBY_AND_TY
          || gEasyChatScreen->type == EASY_CHAT_TYPE_CONTEST_INTERVIEW
          || gEasyChatScreen->type == EASY_CHAT_TYPE_BATTLE_TOWER_INTERVIEW

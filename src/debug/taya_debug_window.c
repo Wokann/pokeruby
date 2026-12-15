@@ -288,7 +288,7 @@ bool8 TayaDebugMenu_HandleEasyChatInput(void)
             {
                 case EASY_CHAT_TYPE_INTERVIEW:
                 case EASY_CHAT_TYPE_FAN_CLUB:
-                case 8:
+                case EASY_CHAT_TYPE_DUMMY_SHOW:
                 case EASY_CHAT_TYPE_CONTEST_INTERVIEW:
                 case EASY_CHAT_TYPE_BATTLE_TOWER_INTERVIEW:
                     gSpecialVar_0x8005 = 0;

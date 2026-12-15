@@ -56,11 +56,11 @@ struct TVShowFanclubOpinions
     /*0x1C*/ u16 words[4];
 };
 
-struct TVShowUnknownType04
+struct TVShowDummy
 {
     /*0x00*/ u8 kind;
     /*0x01*/ bool8 active;
-    /*0x02*/ u8 pad02[4];
+    /*0x02*/ u16 words[2];
     /*0x06*/ u16 species;
 };
 
@@ -211,7 +211,7 @@ typedef union TVShow
     struct TVShowFanClubLetter fanclubLetter;
     struct TVShowRecentHappenings recentHappenings;
     struct TVShowFanclubOpinions fanclubOpinions;
-    struct TVShowUnknownType04 dummy;
+    struct TVShowDummy dummy;
     struct TVShowNameRaterShow nameRaterShow;
     struct TVShowBravoTrainerPokemonProfiles bravoTrainer;
     struct TVShowBravoTrainerBattleTowerSpotlight bravoTrainerTower;
