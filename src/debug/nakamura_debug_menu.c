@@ -1008,7 +1008,7 @@ static void NakaGenderTest_AdjustLevel(u8 partySlot, s8 levelDelta)
 #if (ENGLISH && REVISION == 0)
         CalculateMonStats(gPlayerParty + partySlot);
 #else
-        // Same function, but without the Shedninja specific code.
+        // This helper still sets Shedinja's max HP to 1, but only clamps current HP to the new maximum.
         Nakamura_NakaGenderTest_RecalcStats(gPlayerParty + partySlot);
 #endif
     }
