@@ -30,6 +30,14 @@
 #define INCBIN_S32  INCBIN
 #endif // IDE support
 
+#if GERMAN
+#define LANG_VAL(_english, _german) (_german)
+#define LANGUAGE_STRING(_english, _german) _(_german)
+#else // ENGLISH
+#define LANG_VAL(_english, _german) (_english)
+#define LANGUAGE_STRING(_english, _german) _(_english)
+#endif
+
 // For debug menu translations.
 // DTR("こんにちは", "Hello") will expand to "Hello" with DEBUG_FIX,
 // or "こんにちは" if not.

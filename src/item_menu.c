@@ -1182,11 +1182,7 @@ static void PrintKeyItemRows(u16 taskId, int topItemOffset, int bottomItemOffset
         y = i * 2 + 2;
         text = gStringVar1;
         text = SetBagHighlightedItemTextColor(taskId, text, i);
-#if ENGLISH
-        AlignStringInMenuWindow(text, GetItemName(gCurrentBagPocketItemSlots[slot].itemId), 0x60, 0);
-#else
-        AlignStringInMenuWindow(text, GetItemName(gCurrentBagPocketItemSlots[slot].itemId), 0x63, 0);
-#endif
+        AlignStringInMenuWindow(text, GetItemName(gCurrentBagPocketItemSlots[slot].itemId), LANG_VAL(96, 99), 0);
         Menu_PrintText(gStringVar1, 14, y);
         if (sDrawRegisteredIconDuringPocketSwitch)
         {
