@@ -14,10 +14,6 @@
 #include "constants/map_types.h"
 #include "constants/songs.h"
 
-#if DEBUG
-u8 Debug_TryMovePlayerFaster(u8);
-#endif
-
 // this file's functions
 static void MovePlayerOnMachBike(u8, u16, u16);
 static u8 GetMachBikeTransition(u8 *);
