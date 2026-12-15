@@ -737,7 +737,7 @@ EWRAM_DATA static u8 sMovingMonOrigBoxId = 0;
 EWRAM_DATA static u8 sMovingMonOrigBoxPos = 0;
 EWRAM_DATA static bool8 sAutoActionOn = FALSE;
 EWRAM_DATA static u8 sSavedCursorPosition = 0;
-EWRAM_DATA static struct UnkUtil *sUnkUtil = NULL;
+EWRAM_DATA static struct TilemapRectQueue *sTilemapRectQueue = NULL;
 
 // Static ROM declarations
 
@@ -777,8 +777,8 @@ static void CreateCursorSprites(void);
 static void ToggleCursorAutoAction(void);
 static s8 GetMenuItemTextId(u8 menuIdx);
 static void AddBoxOptionsMenu(void);
-void UnkUtil_CpuRun(struct UnkUtilData*);
-static void UnkUtil_DmaRun(struct UnkUtilData*);
+void TilemapRectQueue_Copy(struct TilemapRectOp*);
+static void TilemapRectQueue_Clear(struct TilemapRectOp*);
 
 // .rodata
 
@@ -3177,47 +3177,47 @@ s16 HandleMenuInput(void)
     return input;
 }
 
-void UnkUtil_Init(struct UnkUtil *util, struct UnkUtilData *data, u8 max)
+void TilemapRectQueue_Init(struct TilemapRectQueue *queue, struct TilemapRectOp *data, u8 max)
 {
-    sUnkUtil = util;
-    util->data = data;
-    util->max = max;
-    util->numActive = 0;
+    sTilemapRectQueue = queue;
+    queue->data = data;
+    queue->max = max;
+    queue->numActive = 0;
 }
 
-void UnkUtil_Run(void)
+void TilemapRectQueue_Run(void)
 {
     u16 i;
 
-    if (sUnkUtil->numActive)
+    if (sTilemapRectQueue->numActive)
     {
-        for (i = 0; i < sUnkUtil->numActive; i++)
+        for (i = 0; i < sTilemapRectQueue->numActive; i++)
         {
-            struct UnkUtilData *data = &sUnkUtil->data[i];
+            struct TilemapRectOp *data = &sTilemapRectQueue->data[i];
             data->func(data);
         }
 
-        sUnkUtil->numActive = 0;
+        sTilemapRectQueue->numActive = 0;
     }
 }
 
-bool8 UnkUtil_CpuAdd(u8 *dest, u16 dLeft, u16 dTop, const u8 *src, u16 sLeft, u16 sTop, u16 width, u16 height)
+bool8 TilemapRectQueue_AddCopy(u8 *dest, u16 dLeft, u16 dTop, const u8 *src, u16 sLeft, u16 sTop, u16 width, u16 height)
 {
-    struct UnkUtilData *data;
+    struct TilemapRectOp *data;
 
-    if (sUnkUtil->numActive >= sUnkUtil->max)
+    if (sTilemapRectQueue->numActive >= sTilemapRectQueue->max)
         return FALSE;
 
-    data = &sUnkUtil->data[sUnkUtil->numActive++];
+    data = &sTilemapRectQueue->data[sTilemapRectQueue->numActive++];
     data->size = width * (int)sizeof(u16);
     data->dest = dest + (dTop * (32 * (int)sizeof(u16))) + (dLeft * (int)sizeof(u16));
     data->src = src + (sTop * (32 * (int)sizeof(u16))) + (sLeft * (int)sizeof(u16));
     data->height = height;
-    data->func = UnkUtil_CpuRun;
+    data->func = TilemapRectQueue_Copy;
     return TRUE;
 }
 
-void UnkUtil_CpuRun(struct UnkUtilData *data)
+void TilemapRectQueue_Copy(struct TilemapRectOp *data)
 {
     u32 i;
     const u8 *src = data->src;
@@ -3246,22 +3246,22 @@ void CopyTilemapRectFixedWidth(u8 *dest, u16 dLeft, u16 dTop, const u8 *src, u16
     }
 }
 
-bool8 UnkUtil_DmaAdd(void *dest, u16 dLeft, u16 dTop, u16 width, u16 height)
+bool8 TilemapRectQueue_AddClear(void *dest, u16 dLeft, u16 dTop, u16 width, u16 height)
 {
-    struct UnkUtilData *data;
+    struct TilemapRectOp *data;
 
-    if (sUnkUtil->numActive >= sUnkUtil->max)
+    if (sTilemapRectQueue->numActive >= sTilemapRectQueue->max)
         return FALSE;
 
-    data = &sUnkUtil->data[sUnkUtil->numActive++];
+    data = &sTilemapRectQueue->data[sTilemapRectQueue->numActive++];
     data->size = width * (int)sizeof(u16);
     data->dest = dest + ((dTop * 32) + dLeft) * (int)sizeof(u16);
     data->height = height;
-    data->func = UnkUtil_DmaRun;
+    data->func = TilemapRectQueue_Clear;
     return TRUE;
 }
 
-static void UnkUtil_DmaRun(struct UnkUtilData *data)
+static void TilemapRectQueue_Clear(struct TilemapRectOp *data)
 {
     u16 i;
 

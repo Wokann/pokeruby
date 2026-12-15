@@ -997,7 +997,7 @@ static void ResetForPokeStorage(void)
     FreeAllSpritePalettes();
     ResetTasks();
     gReservedSpriteTileCount = MAX_MON_ICONS * 16;
-    UnkUtil_Init(&gPokemonStorageSystemPtr->unkUtil, gPokemonStorageSystemPtr->unkUtilData, ARRAY_COUNT(gPokemonStorageSystemPtr->unkUtilData));
+    TilemapRectQueue_Init(&gPokemonStorageSystemPtr->tilemapRectQueue, gPokemonStorageSystemPtr->tilemapRectOps, ARRAY_COUNT(gPokemonStorageSystemPtr->tilemapRectOps));
     gKeyRepeatStartDelay = 20;
 }
 
@@ -1185,7 +1185,7 @@ static void VBlankCB_PokeStorage(void)
     REG_BG3VOFS = gPokemonStorageSystemPtr->bg3_Y;
     LoadOam();
     ProcessSpriteCopyRequests();
-    UnkUtil_Run();
+    TilemapRectQueue_Run();
     TransferPlttBuffer();
 }
 
@@ -2265,7 +2265,7 @@ static void InitPalettesAndSprites(void)
 {
     LZ77UnCompVram(gPSSMenuHeader_Gfx, BG_SCREEN_ADDR(10));
     LZ77UnCompWram(gPSSMenuHeader_Tilemap, gPSSMenuHeaderTilemapBuffer);
-    UnkUtil_CpuAdd(BG_SCREEN_ADDR(15), 0, 0, gPSSMenuHeaderTilemapBuffer, 0, 0, 10, 20);
+    TilemapRectQueue_AddCopy(BG_SCREEN_ADDR(15), 0, 0, gPSSMenuHeaderTilemapBuffer, 0, 0, 10, 20);
     LoadPalette(gPSSMenu1_Pal, BG_PLTT_ID(1), PLTT_SIZE_4BPP);
     LoadPalette(gPSSMenu2_Pal, BG_PLTT_ID(0), PLTT_SIZE_4BPP);
     LoadPalette(sExtraBgBlue_Pal, BG_PLTT_ID(11), PLTT_SIZE_4BPP);
@@ -2446,13 +2446,13 @@ static void UpdateWaveformAnimation(void)
 
     if (gPokemonStorageSystemPtr->displayMonSpecies)
     {
-        UnkUtil_CpuAdd(BG_SCREEN_ADDR(15), 1, 0, gPSSMenuHeaderTilemapBuffer, 1, 0, 8, 2);
+        TilemapRectQueue_AddCopy(BG_SCREEN_ADDR(15), 1, 0, gPSSMenuHeaderTilemapBuffer, 1, 0, 8, 2);
         for (i = 0; i < (int)ARRAY_COUNT(gPokemonStorageSystemPtr->waveformSprites); i++)
             StartSpriteAnimIfDifferent(gPokemonStorageSystemPtr->waveformSprites[i], i * 2 + 1);
     }
     else
     {
-        UnkUtil_CpuAdd(BG_SCREEN_ADDR(15), 1, 0, gPSSMenuHeaderTilemapBuffer, 10, 0, 8, 2);
+        TilemapRectQueue_AddCopy(BG_SCREEN_ADDR(15), 1, 0, gPSSMenuHeaderTilemapBuffer, 10, 0, 8, 2);
         for (i = 0; i < (int)ARRAY_COUNT(gPokemonStorageSystemPtr->waveformSprites); i++)
             StartSpriteAnim(gPokemonStorageSystemPtr->waveformSprites[i], i * 2);
     }
@@ -2471,11 +2471,11 @@ static void InitSupplementalTilemaps(void)
     {
         UpdateCloseBoxButtonTilemap(TRUE);
         CreatePartyMonsSprites(TRUE);
-        UnkUtil_CpuAdd(BG_SCREEN_ADDR(15), 10, 0, gPokemonStorageSystemPtr->partyMenuTilemapBuffer, 0, 0, 12, 22);
+        TilemapRectQueue_AddCopy(BG_SCREEN_ADDR(15), 10, 0, gPokemonStorageSystemPtr->partyMenuTilemapBuffer, 0, 0, 12, 22);
     }
     else
     {
-        UnkUtil_CpuAdd(BG_SCREEN_ADDR(15), 10, 0, gPokemonStorageSystemPtr->partyMenuTilemapBuffer, 0, 20, 12, 2);
+        TilemapRectQueue_AddCopy(BG_SCREEN_ADDR(15), 10, 0, gPokemonStorageSystemPtr->partyMenuTilemapBuffer, 0, 20, 12, 2);
         UpdateCloseBoxButtonTilemap(TRUE);
     }
     gPokemonStorageSystemPtr->closeBoxFlashing = FALSE;
@@ -2495,7 +2495,7 @@ static bool8 ShowPartyMenu(void)
         return FALSE;
     gPokemonStorageSystemPtr->partyMenuTilemapSourceY--;
     gPokemonStorageSystemPtr->partyMenuY++;
-    UnkUtil_CpuAdd(BG_SCREEN_ADDR(15), 10, 0, gPokemonStorageSystemPtr->partyMenuTilemapBuffer, 0, gPokemonStorageSystemPtr->partyMenuTilemapSourceY, 12, gPokemonStorageSystemPtr->partyMenuY);
+    TilemapRectQueue_AddCopy(BG_SCREEN_ADDR(15), 10, 0, gPokemonStorageSystemPtr->partyMenuTilemapBuffer, 0, gPokemonStorageSystemPtr->partyMenuTilemapSourceY, 12, gPokemonStorageSystemPtr->partyMenuY);
     MovePartySprites(TILE_HEIGHT);
     if (++gPokemonStorageSystemPtr->partyMenuMoveTimer == 20)
     {
@@ -2518,15 +2518,15 @@ static bool8 HidePartyMenu(void)
         return FALSE;
     gPokemonStorageSystemPtr->partyMenuTilemapSourceY++;
     gPokemonStorageSystemPtr->partyMenuY--;
-    UnkUtil_CpuAdd(BG_SCREEN_ADDR(15), 10, 0, gPokemonStorageSystemPtr->partyMenuTilemapBuffer, 0, gPokemonStorageSystemPtr->partyMenuTilemapSourceY, 12, gPokemonStorageSystemPtr->partyMenuY);
-    UnkUtil_DmaAdd(BG_SCREEN_ADDR(15), 10, gPokemonStorageSystemPtr->partyMenuY, 12, 1);
+    TilemapRectQueue_AddCopy(BG_SCREEN_ADDR(15), 10, 0, gPokemonStorageSystemPtr->partyMenuTilemapBuffer, 0, gPokemonStorageSystemPtr->partyMenuTilemapSourceY, 12, gPokemonStorageSystemPtr->partyMenuY);
+    TilemapRectQueue_AddClear(BG_SCREEN_ADDR(15), 10, gPokemonStorageSystemPtr->partyMenuY, 12, 1);
     MovePartySprites(-TILE_HEIGHT);
     if (++gPokemonStorageSystemPtr->partyMenuMoveTimer == 20)
     {
         sInPartyMenu = FALSE;
         DestroyAllPartyMonIcons();
         CompactPartySlots();
-        UnkUtil_CpuAdd(BG_SCREEN_ADDR(15), 21, 0, gPokemonStorageSystemPtr->partyMenuTilemapBuffer, 12, 0, 1, 2);
+        TilemapRectQueue_AddCopy(BG_SCREEN_ADDR(15), 21, 0, gPokemonStorageSystemPtr->partyMenuTilemapBuffer, 12, 0, 1, 2);
         return FALSE;
     }
     return TRUE;
@@ -2535,9 +2535,9 @@ static bool8 HidePartyMenu(void)
 static void UpdateCloseBoxButtonTilemap(bool8 normal)
 {
     if (normal)
-        UnkUtil_CpuAdd(BG_SCREEN_ADDR(15), 21, 0, gPokemonStorageSystemPtr->partyMenuTilemapBuffer, 12, 0, 9, 2);
+        TilemapRectQueue_AddCopy(BG_SCREEN_ADDR(15), 21, 0, gPokemonStorageSystemPtr->partyMenuTilemapBuffer, 12, 0, 9, 2);
     else
-        UnkUtil_CpuAdd(BG_SCREEN_ADDR(15), 21, 0, gPokemonStorageSystemPtr->partyMenuTilemapBuffer, 12, 2, 9, 2);
+        TilemapRectQueue_AddCopy(BG_SCREEN_ADDR(15), 21, 0, gPokemonStorageSystemPtr->partyMenuTilemapBuffer, 12, 2, 9, 2);
 }
 
 static void StartFlashingCloseBoxButton(void)
@@ -2584,7 +2584,7 @@ static void SetPartySlotTilemaps(void)
 static void UpdatePartySlotColors(void)
 {
     SetPartySlotTilemaps();
-    UnkUtil_CpuAdd(BG_SCREEN_ADDR(15), 10, 0, gPokemonStorageSystemPtr->partyMenuTilemapBuffer, 0, 0, 12, 22);
+    TilemapRectQueue_AddCopy(BG_SCREEN_ADDR(15), 10, 0, gPokemonStorageSystemPtr->partyMenuTilemapBuffer, 0, 0, 12, 22);
 }
 
 static void SetUpDoShowPartyMenu(void)
