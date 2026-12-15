@@ -19,54 +19,54 @@ void SoundTask_FireBlast(u8 taskId)
 {
     s8 sourcePan, targetPan, panIncrement;
     
-    TASK.data[0] = gBattleAnimArgs[0];
-    TASK.data[1] = gBattleAnimArgs[1];
+    gTasks[taskId].data[0] = gBattleAnimArgs[0];
+    gTasks[taskId].data[1] = gBattleAnimArgs[1];
 
     sourcePan = BattleAnimAdjustPanning(SOUND_PAN_ATTACKER);
     targetPan = BattleAnimAdjustPanning(SOUND_PAN_TARGET);
     panIncrement = CalculatePanIncrement(sourcePan, targetPan, 2);
 
-    TASK.data[2] = sourcePan;
-    TASK.data[3] = targetPan;
-    TASK.data[4] = panIncrement;
-    TASK.data[10] = 10;
+    gTasks[taskId].data[2] = sourcePan;
+    gTasks[taskId].data[3] = targetPan;
+    gTasks[taskId].data[4] = panIncrement;
+    gTasks[taskId].data[10] = 10;
 
-    TASK.func = SoundTask_FireBlast_Step1;
+    gTasks[taskId].func = SoundTask_FireBlast_Step1;
 }
 
 static void SoundTask_FireBlast_Step1(u8 taskId)
 {
-    s16 pan = TASK.data[2];
-    s8 panIncrement = TASK.data[4];
+    s16 pan = gTasks[taskId].data[2];
+    s8 panIncrement = gTasks[taskId].data[4];
 
-    if (++TASK.data[11] == 111)
+    if (++gTasks[taskId].data[11] == 111)
     {
-        TASK.data[10] = 5;
-        TASK.data[11] = 0;
-        TASK.func = SoundTask_FireBlast_Step2;
+        gTasks[taskId].data[10] = 5;
+        gTasks[taskId].data[11] = 0;
+        gTasks[taskId].func = SoundTask_FireBlast_Step2;
     } 
     else
     {
-        if (++TASK.data[10] == 11)
+        if (++gTasks[taskId].data[10] == 11)
         {
-            TASK.data[10] = 0;
-            PlaySE12WithPanning(TASK.data[0], pan);
+            gTasks[taskId].data[10] = 0;
+            PlaySE12WithPanning(gTasks[taskId].data[0], pan);
         }
         pan += panIncrement;
-        TASK.data[2] = KeepPanInRange(pan, panIncrement);
+        gTasks[taskId].data[2] = KeepPanInRange(pan, panIncrement);
     }
 }
 
 static void SoundTask_FireBlast_Step2(u8 taskId)
 {
-    if (++TASK.data[10] == 6)
+    if (++gTasks[taskId].data[10] == 6)
     {
         s8 pan;
 
-        TASK.data[10] = 0;
+        gTasks[taskId].data[10] = 0;
         pan = BattleAnimAdjustPanning(SOUND_PAN_TARGET);
-        PlaySE12WithPanning(TASK.data[1], pan);
-        if (++TASK.data[11] == 2)
+        PlaySE12WithPanning(gTasks[taskId].data[1], pan);
+        if (++gTasks[taskId].data[11] == 2)
             DestroyAnimSoundTask(taskId);
     }
 }
@@ -88,43 +88,43 @@ void SoundTask_LoopSEAdjustPanning(u8 taskId)
     targetPan = BattleAnimAdjustPanning(targetPan);
     panIncrement = CalculatePanIncrement(sourcePan, targetPan, panIncrement);
 
-    TASK.data[0] = songId;
-    TASK.data[1] = sourcePan;
-    TASK.data[2] = targetPan;
-    TASK.data[3] = panIncrement;
-    TASK.data[4] = r10;
-    TASK.data[5] = r7;
-    TASK.data[6] = r9;
-    TASK.data[10] = 0;
-    TASK.data[11] = sourcePan;
-    TASK.data[12] = r9;
+    gTasks[taskId].data[0] = songId;
+    gTasks[taskId].data[1] = sourcePan;
+    gTasks[taskId].data[2] = targetPan;
+    gTasks[taskId].data[3] = panIncrement;
+    gTasks[taskId].data[4] = r10;
+    gTasks[taskId].data[5] = r7;
+    gTasks[taskId].data[6] = r9;
+    gTasks[taskId].data[10] = 0;
+    gTasks[taskId].data[11] = sourcePan;
+    gTasks[taskId].data[12] = r9;
 
-    TASK.func = SoundTask_LoopSEAdjustPanning_Step;
-    TASK.func(taskId);
+    gTasks[taskId].func = SoundTask_LoopSEAdjustPanning_Step;
+    gTasks[taskId].func(taskId);
 }
 
 static void SoundTask_LoopSEAdjustPanning_Step(u8 taskId)
 {
-    if (TASK.data[12]++ == TASK.data[6])
+    if (gTasks[taskId].data[12]++ == gTasks[taskId].data[6])
     {
-        TASK.data[12] = 0;
-        PlaySE12WithPanning(TASK.data[0], TASK.data[11]);
+        gTasks[taskId].data[12] = 0;
+        PlaySE12WithPanning(gTasks[taskId].data[0], gTasks[taskId].data[11]);
 
-        if (--TASK.data[4] == 0)
+        if (--gTasks[taskId].data[4] == 0)
         {
             DestroyAnimSoundTask(taskId);
             return;
         }
     }
 
-    if (TASK.data[10]++ == TASK.data[5])
+    if (gTasks[taskId].data[10]++ == gTasks[taskId].data[5])
     {
         u16 dPan, oldPan;
-        TASK.data[10] = 0;
-        dPan = TASK.data[3];
-        oldPan = TASK.data[11];
-        TASK.data[11] = dPan + oldPan;
-        TASK.data[11] = KeepPanInRange(TASK.data[11], oldPan);
+        gTasks[taskId].data[10] = 0;
+        dPan = gTasks[taskId].data[3];
+        oldPan = gTasks[taskId].data[11];
+        gTasks[taskId].data[11] = dPan + oldPan;
+        gTasks[taskId].data[11] = KeepPanInRange(gTasks[taskId].data[11], oldPan);
     }
 }
 
@@ -234,33 +234,33 @@ void SoundTask_AdjustPanningVar(u8 taskId)
     targetPan = BattleAnimAdjustPanning(targetPan);
     panIncrement = CalculatePanIncrement(sourcePan, targetPan, panIncrement);
 
-    TASK.data[1] = sourcePan;
-    TASK.data[2] = targetPan;
-    TASK.data[3] = panIncrement;
-    TASK.data[5] = r9;
-    TASK.data[10] = 0;
-    TASK.data[11] = sourcePan;
+    gTasks[taskId].data[1] = sourcePan;
+    gTasks[taskId].data[2] = targetPan;
+    gTasks[taskId].data[3] = panIncrement;
+    gTasks[taskId].data[5] = r9;
+    gTasks[taskId].data[10] = 0;
+    gTasks[taskId].data[11] = sourcePan;
 
-    TASK.func = SoundTask_AdjustPanningVar_Step;
-    TASK.func(taskId);
+    gTasks[taskId].func = SoundTask_AdjustPanningVar_Step;
+    gTasks[taskId].func(taskId);
 }
 
 static void SoundTask_AdjustPanningVar_Step(u8 taskId)
 {
-    u16 panIncrement = TASK.data[3];
+    u16 panIncrement = gTasks[taskId].data[3];
 
-    if (TASK.data[10]++ == TASK.data[5])
+    if (gTasks[taskId].data[10]++ == gTasks[taskId].data[5])
     {
         u16 oldPan;
-        TASK.data[10] = 0;
-        oldPan = TASK.data[11];
-        TASK.data[11] = panIncrement + oldPan;
-        TASK.data[11] = KeepPanInRange(TASK.data[11], oldPan);
+        gTasks[taskId].data[10] = 0;
+        oldPan = gTasks[taskId].data[11];
+        gTasks[taskId].data[11] = panIncrement + oldPan;
+        gTasks[taskId].data[11] = KeepPanInRange(gTasks[taskId].data[11], oldPan);
     }
 
-    gAnimCustomPanning = TASK.data[11];
+    gAnimCustomPanning = gTasks[taskId].data[11];
 
-    if (TASK.data[11] == TASK.data[2])
+    if (gTasks[taskId].data[11] == gTasks[taskId].data[2])
     {
         DestroyAnimVisualTask(taskId);
     }

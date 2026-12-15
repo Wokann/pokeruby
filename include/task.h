@@ -8,10 +8,6 @@
 #define NUM_TASKS 16
 #define NUM_TASK_DATA 16
 
-// general task defines
-#define TASK gTasks[taskId]
-#define FUNC func
-
 typedef void (*TaskFunc)(u8 taskId);
 
 struct Task
