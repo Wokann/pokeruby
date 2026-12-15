@@ -20,13 +20,15 @@
 #include "text.h"
 #include "ewram.h"
 
+#define tMenuType data[0]
+
 void ChooseContestMon(void)
 {
     u8 taskId;
 
     LockPlayerFieldControls();
     taskId = CreateTask((void *)OpenPartyMenuFromScriptContext, 0xA);
-    gTasks[taskId].data[0] = PARTY_MENU_TYPE_CONTEST;
+    gTasks[taskId].tMenuType = PARTY_MENU_TYPE_CONTEST;
     BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
 }
 
@@ -36,7 +38,7 @@ void ChoosePartyMon(void)
 
     LockPlayerFieldControls();
     taskId = CreateTask((void *)OpenPartyMenuFromScriptContext, 0xA);
-    gTasks[taskId].data[0] = PARTY_MENU_TYPE_CHOOSE_MON;
+    gTasks[taskId].tMenuType = PARTY_MENU_TYPE_CHOOSE_MON;
     BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
 }
 
@@ -46,7 +48,7 @@ void ChooseMonForMoveRelearner(void)
 
     LockPlayerFieldControls();
     taskId = CreateTask((void *)OpenPartyMenuFromScriptContext, 0xA);
-    gTasks[taskId].data[0] = PARTY_MENU_TYPE_MOVE_RELEARNER;
+    gTasks[taskId].tMenuType = PARTY_MENU_TYPE_MOVE_RELEARNER;
     BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
 }
 
@@ -55,10 +57,12 @@ void OpenPartyMenuFromScriptContext(u8 taskId)
     if (!gPaletteFade.active)
     {
         gPaletteFade.bufferTransferDisabled = TRUE;
-        OpenPartyMenu((u8) gTasks[taskId].data[0], 0);
+        OpenPartyMenu((u8) gTasks[taskId].tMenuType, 0);
         DestroyTask(taskId);
     }
 }
+
+#undef tMenuType
 
 bool8 SetupContestPartyMenu(void)
 {
