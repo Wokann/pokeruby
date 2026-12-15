@@ -18,30 +18,30 @@
 
 static void AnimConfusionDuck(struct Sprite *);
 static void AnimSimplePaletteBlend(struct Sprite *);
+static void AnimSimplePaletteBlend_Step(struct Sprite *);
 static void AnimComplexPaletteBlend(struct Sprite *);
+static void AnimComplexPaletteBlend_Step1(struct Sprite *);
+static void AnimComplexPaletteBlend_Step2(struct Sprite *);
 static void AnimCirclingSparkle(struct Sprite *);
 static void AnimShakeMonOrBattlePlatforms(struct Sprite *);
+static void AnimShakeMonOrBattlePlatforms_Step(struct Sprite *);
+static void AnimShakeMonOrBattlePlatforms_UpdateCoordOffsetEnabled(void);
 static void AnimHitSplatBasic(struct Sprite *);
+static void AnimHitSplatPersistent(struct Sprite *);
 static void AnimHitSplatHandleInvert(struct Sprite *);
 static void AnimHitSplatRandom(struct Sprite *);
 static void AnimHitSplatOnMonEdge(struct Sprite *);
 static void AnimCrossImpact(struct Sprite *);
 static void AnimFlashingHitSplat(struct Sprite *);
-static void AnimHitSplatPersistent(struct Sprite *);
+static void AnimFlashingHitSplat_Step(struct Sprite *);
 static void AnimConfusionDuck_Step(struct Sprite *);
-static void AnimSimplePaletteBlend_Step(struct Sprite *);
-static void AnimComplexPaletteBlend_Step1(struct Sprite *);
-static void AnimComplexPaletteBlend_Step2(struct Sprite *);
 static void BlendColorCycle(u8, u8, u8);
 static void AnimTask_BlendColorCycleLoop(u8);
 static void BlendColorCycleByTag(u8, u8, u8);
 static void AnimTask_BlendColorCycleByTagLoop(u8);
 static void AnimTask_FlashAnimTagWithColor_Step1(u8);
 static void AnimTask_FlashAnimTagWithColor_Step2(u8);
-static void AnimShakeMonOrBattlePlatforms_UpdateCoordOffsetEnabled(void);
-static void AnimShakeMonOrBattlePlatforms_Step(struct Sprite *);
 static void AnimTask_ShakeBattlePlatforms_Step(u8);
-static void AnimFlashingHitSplat_Step(struct Sprite *);
 
 static const union AnimCmd sAnim_ConfusionDuck_0[] =
 {
