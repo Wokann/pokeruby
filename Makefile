@@ -123,7 +123,6 @@ MID_OBJS := $(patsubst $(MID_SUBDIR)/%.mid,$(MID_BUILDDIR)/%.o,$(MID_SRCS))
 
 C_SOURCES    := $(wildcard src/*.c src/*/*.c src/*/*/*.c)
 ASM_SOURCES  := $(wildcard src/*.s src/*/*.s asm/*.s data/*.s sound/*.s sound/*/*.s)
-REGULAR_ASM_SOURCES := $(filter-out data/maps.s data/map_events.s,$(ASM_SOURCES))
 
 C_OBJECTS    := $(addprefix $(BUILD_DIR)/, $(C_SOURCES:%.c=%.o))
 ASM_OBJECTS  := $(addprefix $(BUILD_DIR)/, $(ASM_SOURCES:%.s=%.o))
@@ -272,7 +271,7 @@ $(BUILD_DIR)/%.d: %.s $(SCANINC)
 
 ifneq ($(NODEP),1)
 include $(C_OBJECTS:.o=.d)
-include $(addprefix $(BUILD_DIR)/,$(REGULAR_ASM_SOURCES:.s=.d))
+include $(ASM_OBJECTS:.o=.d)
 endif
 
 # Only .s files in data need preproc
