@@ -518,11 +518,9 @@ void TryReceiveLinkBattleData(void)
             {
                 ResetBlockReceivedFlag(i);
                 recvBuffer = gBlockRecvBuffer[i];
-#ifndef NONMATCHING
-                asm("");
-                recvBuffer = gBlockRecvBuffer[i];
-#endif
-                dataSize = gBlockRecvBuffer[i][offsetof(struct LinkBattleCommunicationHeader, size) / sizeof(u16)];
+                {
+                    dataSize = gBlockRecvBuffer[i][offsetof(struct LinkBattleCommunicationHeader, size) / sizeof(u16)];
+                }
                 if (gTasks[sLinkReceiveTaskId].tCurrentBlock_End + LINK_BUFF_DATA + 1 + dataSize > BATTLE_BUFFER_LINK_SIZE)
                 {
                     gTasks[sLinkReceiveTaskId].tCurrentBlock_WrapFrom = gTasks[sLinkReceiveTaskId].tCurrentBlock_End;
