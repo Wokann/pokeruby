@@ -55,4 +55,8 @@ void PlayerUseAcroBikeOnBumpySlope(u8 direction);
 void SetPlayerAvatarWatering(u8 direction);
 void StartFishing(u8 rod);
 
+#if DEBUG
+bool8 Debug_TryMovePlayerFaster(u8 direction);
+#endif
+
 #endif

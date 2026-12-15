@@ -121,8 +121,9 @@ static bool8 Fishing_PutRodAway(struct Task *task);
 static bool8 Fishing_EndNoMon(struct Task *task);
 static void AlignFishingAnimationFrames(void);
 
-u8 Debug_TryMovePlayerFaster(u8);
-u8 Debug_MovePlayerFaster(u8);
+#if DEBUG
+bool8 Debug_MovePlayerFaster(u8 direction);
+#endif
 
 static bool8 (*const sForcedMovementTestFuncs[])(u8) =
 {
@@ -1848,7 +1849,7 @@ static void AlignFishingAnimationFrames(void)
 
 #if DEBUG
 
-u8 Debug_TryMovePlayerFaster(u8 direction)
+bool8 Debug_TryMovePlayerFaster(u8 direction)
 {
     if (JOY_HELD(R_BUTTON))
         return Debug_MovePlayerFaster(direction);
@@ -1856,7 +1857,7 @@ u8 Debug_TryMovePlayerFaster(u8 direction)
         return FALSE;
 }
 
-u8 Debug_MovePlayerFaster(u8 direction)
+bool8 Debug_MovePlayerFaster(u8 direction)
 {
     if (direction == DIR_NONE)
         PlayerFaceDirection(gObjectEvents[gPlayerAvatar.objectEventId].movementDirection);
