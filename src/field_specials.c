@@ -47,6 +47,42 @@
 #include "constants/slot_machine.h"
 #include "constants/tv.h"
 
+static void RecordCyclingRoadResults(u32 numFrames, u8 numBikeCollisions);
+static void Task_PetalburgGymSlideOpenRoomDoors(u8 taskId);
+static void PetalburgGymSetDoorMetatiles(u8 roomNumber, u16 metatileId);
+static void Task_PCTurnOnEffect(u8 taskId);
+static void PCTurnOnEffect(struct Task *task);
+static void PCTurnOnEffect_SetMetatile(s16 isScreenOn, s8 dx, s8 dy);
+static void PCTurnOffEffect(void);
+static void Task_LotteryCornerComputerEffect(u8 taskId);
+static void LotteryCornerComputerEffect(struct Task *task);
+static void ShowElevatorMenu(void);
+void ShowDeptStoreElevatorFloorSelect(void);
+void Task_HandleElevatorMenuInput(u8 taskId);
+bool8 ScrollElevatorMenu(u8 prevMenuPos, u8 dpadInput);
+void UpdateElevatorMenuScrollIndicators(u8 newPos, u8 maxItems);
+void MoveElevator(void);
+void Task_MoveElevator(u8 taskId);
+void FinishScrollableMultichoiceTask(u8 taskId);
+void CreateElevatorMenuTopArrow(void);
+void CreateElevatorMenuBottomArrow(void);
+void MoveElevatorWindowLights(void);
+void Task_MoveElevatorWindowLights(u8 taskId);
+void UpdateElevatorWindowLights(struct Task *task);
+void ScrollableMultichoice_RemoveScrollArrows(void);
+void Task_HandleGlassWorkshopMenuInput(u8 taskId);
+bool8 ScrollGlassWorkshopMenu(u8 prevCursorPos, u8 dpadInput);
+void CreateGlassWorkshopBottomArrow(void);
+void GlassWorkshopUpdateScrollIndicators(u8 newPos, u8 maxItems);
+static void Task_ShakeCamera(u8 taskId);
+static void StopCameraShake(u8 taskId);
+static bool8 DidPlayerGetFirstFans(void);
+void TryLoseFansFromPlayTime(void);
+void SetPlayerGotFirstFans(void);
+static void SetInitialFansOfPlayer(void);
+u16 GetNumFansOfPlayerInTrainerFanClub(void);
+void BufferFanClubTrainerName_(struct LinkBattleRecord *linkRecords, u8 whichLinkTrainer, u8 whichNPCTrainer);
+
 EWRAM_DATA bool8 gBikeCyclingChallenge = FALSE;
 EWRAM_DATA u8 gBikeCollisions = 0;
 static EWRAM_DATA u32 sBikeCyclingTimer = 0;
@@ -55,8 +91,6 @@ static EWRAM_DATA u8 sSlidingDoorFrame = 0;
 EWRAM_DATA u8 gScrollableMultichoice_NumItems = 0;
 EWRAM_DATA u8 gScrollableMultichoice_ItemIndex = 0;
 EWRAM_DATA u8 gScrollableMultichoice_ScrollArrowFlags = 0;
-
-static void RecordCyclingRoadResults(u32 numFrames, u8 numBikeCollisions);
 
 static struct ElevatorMenu sElevatorMenuItems[20];
 
@@ -544,8 +578,6 @@ void MauvilleGymDeactivatePuzzle(void)
     }
 }
 
-static void Task_PetalburgGymSlideOpenRoomDoors(u8 taskId);
-static void PetalburgGymSetDoorMetatiles(u8 roomNumber, u16 metatileId);
 static const bool8 sSlidingDoorNextFrameDelay[] = {0, 1, 1, 1, 1};
 
 static const u16 sPetalburgGymSlidingDoorMetatiles[] = {
@@ -766,11 +798,6 @@ void FieldShowRegionMap(void)
     SetMainCallback2(CB2_FieldShowRegionMap);
 }
 
-static void Task_PCTurnOnEffect(u8 taskId);
-static void PCTurnOnEffect(struct Task *task);
-static void PCTurnOnEffect_SetMetatile(s16 isScreenOn, s8 dx, s8 dy);
-static void PCTurnOffEffect(void);
-
 #define tPaused data[0]
 #define tTaskId data[1]
 #define tFlickerCount data[2]
@@ -912,9 +939,6 @@ static void PCTurnOffEffect(void)
     DrawWholeMapView();
 }
 
-static void Task_LotteryCornerComputerEffect(u8 taskId);
-static void LotteryCornerComputerEffect(struct Task *task);
-
 void DoLotteryCornerComputerEffect(void)
 {
     if (FuncIsActiveTask(Task_LotteryCornerComputerEffect) != TRUE)
@@ -974,21 +998,6 @@ void EndLotteryCornerComputerEffect(void)
 #undef tFlickerCount
 #undef tTimer
 #undef tIsScreenOn
-
-static void ShowElevatorMenu(void);
-void ShowDeptStoreElevatorFloorSelect(void);
-void Task_HandleElevatorMenuInput(u8);
-bool8 ScrollElevatorMenu(u8, u8);
-void UpdateElevatorMenuScrollIndicators(u8, u8);
-void MoveElevator(void);
-void Task_MoveElevator(u8);
-void FinishScrollableMultichoiceTask(u8);
-void CreateElevatorMenuTopArrow(void);
-void CreateElevatorMenuBottomArrow(void);
-void MoveElevatorWindowLights(void);
-void Task_MoveElevatorWindowLights(u8);
-void UpdateElevatorWindowLights(struct Task *);
-void ScrollableMultichoice_RemoveScrollArrows(void);
 
 const u8 *const gDeptStoreFloorNames[] = {
     [DEPT_STORE_FLOORNUM_1F] = gText_1F,
@@ -1476,11 +1485,6 @@ const u8 *const gGlassWorkshopMenuOptions[] = {
     gText_Cancel2
 };
 
-void Task_HandleGlassWorkshopMenuInput(u8);
-bool8 ScrollGlassWorkshopMenu(u8, u8);
-void CreateGlassWorkshopBottomArrow(void);
-void GlassWorkshopUpdateScrollIndicators(u8, u8);
-
 void ShowGlassWorkshopMenu(void)
 {
     u8 i;
@@ -1844,9 +1848,6 @@ bool8 IsPokerusInParty(void)
     return TRUE;
 }
 
-static void Task_ShakeCamera(u8 taskId);
-static void StopCameraShake(u8 taskId);
-
 // Ruby stores its fixed delay in slot 5; slot 3 is a separate pause field.
 #define tHorizontalPan data[0]
 #define tDelayCounter  data[1]
@@ -2033,13 +2034,6 @@ static const u8 sCounterIncrements[] =
 const u8 gFanClubMemberIds_Gain[NUM_TRAINER_FAN_CLUB_MEMBERS] = {FANCLUB_MEMBER1, FANCLUB_MEMBER2, FANCLUB_MEMBER3, FANCLUB_MEMBER4, FANCLUB_MEMBER5, FANCLUB_MEMBER6, FANCLUB_MEMBER7, FANCLUB_MEMBER8};
 const u8 gFanClubMemberIds_Lose[NUM_TRAINER_FAN_CLUB_MEMBERS] = {FANCLUB_MEMBER1, FANCLUB_MEMBER6, FANCLUB_MEMBER7, FANCLUB_MEMBER4, FANCLUB_MEMBER3, FANCLUB_MEMBER5, FANCLUB_MEMBER8, FANCLUB_MEMBER2};
 
-static bool8 DidPlayerGetFirstFans(void);
-void TryLoseFansFromPlayTime(void);
-void SetPlayerGotFirstFans(void);
-static void SetInitialFansOfPlayer(void);
-u16 GetNumFansOfPlayerInTrainerFanClub(void);
-int PlayerGainRandomTrainerFan(void);
-
 void ResetFanClub(void)
 {
     gSaveBlock1.vars[VAR_FANCLUB_FAN_COUNTER - VARS_START] = 0;
@@ -2194,8 +2188,6 @@ static void SetInitialFansOfPlayer(void)
     SET_TRAINER_FAN_CLUB_FLAG(FANCLUB_MEMBER1);
     SET_TRAINER_FAN_CLUB_FLAG(FANCLUB_MEMBER3);
 }
-
-void BufferFanClubTrainerName_(struct LinkBattleRecord *linkRecords, u8 whichLinkTrainer, u8 whichNPCTrainer);
 
 void BufferFanClubTrainerName(void)
 {
