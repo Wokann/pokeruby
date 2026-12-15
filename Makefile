@@ -168,12 +168,13 @@ ALL_BUILDS := ruby ruby_debug ruby_rev1 ruby_rev2 sapphire sapphire_debug sapphi
 MODERN_BUILDS := $(ALL_BUILDS:%=%_modern)
 
 # Available targets
-.PHONY: all clean tidy syms libagbsyscall $(ALL_BUILDS)
+.PHONY: all rom compare compare_all clean tidy syms libagbsyscall $(ALL_BUILDS)
+.PHONY: $(ALL_BUILDS:%=compare_%)
 
 infoshell = $(foreach line, $(shell $1 | sed "s/ /__SPACE__/g"), $(info $(subst __SPACE__, ,$(line))))
 
 # Wrapper targets delegate setup and dependency scanning to the selected build.
-RULES_NO_SCAN += clean tidy libagbsyscall generated $(ALL_BUILDS) $(MODERN_BUILDS) $(ALL_BUILDS:%=compare_%)
+RULES_NO_SCAN += clean tidy libagbsyscall generated compare_all $(ALL_BUILDS) $(MODERN_BUILDS) $(ALL_BUILDS:%=compare_%)
 NODEP ?= 0
 SETUP_PREREQS ?= 1
 ifneq (,$(MAKECMDGOALS))
@@ -210,6 +211,12 @@ $(shell mkdir -p $(SUBDIRS))
 modern: all
 compare: all
 
+# Build configurations in sequence because they share generated inputs.
+compare_all:
+	@set -e; for target in $(ALL_BUILDS); do \
+		$(MAKE) compare_$$target; \
+	done
+
 # Other rules
 rom: $(ROM)
 ifeq ($(COMPARE),1)
@@ -224,6 +231,7 @@ clean: tidy
 	$(RM) $(ALL_OBJECTS)
 	find . \( -iname '*.1bpp' -o -iname '*.4bpp' -o -iname '*.8bpp' -o -iname '*.gbapal' -o -iname '*.lz' -o -iname '*.rl' \) -exec rm {} +
 	rm -f $(MID_SUBDIR)/*.s
+	rm -f graphics/unused/redyellowgreen_frame.bin
 	rm -f data/layouts/layouts.inc data/layouts/layouts_table.inc
 	rm -f data/maps/connections.inc data/maps/events.inc data/maps/groups.inc data/maps/headers.inc
 	find data/maps \( -iname 'connections.inc' -o -iname 'events.inc' -o -iname 'header.inc' \) -exec rm {} +

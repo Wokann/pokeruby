@@ -47,94 +47,94 @@ jobs:
         working-directory: ./agbcc
 
       - name: Compare
-        run: make -j${nproc} all syms
+        run: make -j"$(nproc)" all syms
 
       - name: Compare Ruby Debug
         env:
           DEBUG: 1
-        run: make -j${nproc} all syms
+        run: make -j"$(nproc)" all syms
 
       - name: Compare rev1
         env:
           GAME_REVISION: 1
-        run: make -j${nproc} all syms
+        run: make -j"$(nproc)" all syms
 
       - name: Compare rev2
         env:
           GAME_REVISION: 2
-        run: make -j${nproc} all syms
+        run: make -j"$(nproc)" all syms
 
       - name: Compare Sapphire
         env:
           GAME_VERSION: SAPPHIRE
-        run: make -j${nproc} all syms
+        run: make -j"$(nproc)" all syms
 
       - name: Compare Sapphire Debug
         env:
           GAME_VERSION: SAPPHIRE
           DEBUG: 1
-        run: make -j${nproc} all syms
+        run: make -j"$(nproc)" all syms
 
       - name: Compare Sapphire rev1
         env:
           GAME_VERSION: SAPPHIRE
           GAME_REVISION: 1
-        run: make -j${nproc} all syms
+        run: make -j"$(nproc)" all syms
 
       - name: Compare Sapphire rev2
         env:
           GAME_VERSION: SAPPHIRE
           GAME_REVISION: 2
-        run: make -j${nproc} all syms
+        run: make -j"$(nproc)" all syms
 
       - name: Nonmatching
         env:
           NONMATCHING: 1
           COMPARE: 0
-        run: make -j${nproc} $(git grep -wl NONMATCHING src | sed -r 'i-W')
+        run: make -j"$(nproc)" $(git grep -wl NONMATCHING src | sed -r 'i-W')
 
       - name: German Ruby
         env:
           GAME_LANGUAGE: GERMAN
-        run: make -j${nproc} all syms
+        run: make -j"$(nproc)" all syms
 
       - name: German Ruby Debug
         env:
           GAME_LANGUAGE: GERMAN
           DEBUG: 1
-        run: make -j${nproc} all syms
+        run: make -j"$(nproc)" all syms
 
       - name: German Ruby rev1
         env:
           GAME_LANGUAGE: GERMAN
           GAME_REVISION: 1
-        run: make -j${nproc} all syms
+        run: make -j"$(nproc)" all syms
 
       - name: German Sapphire
         env:
           GAME_LANGUAGE: GERMAN
           GAME_VERSION: SAPPHIRE
-        run: make -j${nproc} all syms
+        run: make -j"$(nproc)" all syms
 
       - name: German Sapphire Debug
         env:
           GAME_LANGUAGE: GERMAN
           GAME_VERSION: SAPPHIRE
           DEBUG: 1
-        run: make -j${nproc} all syms
+        run: make -j"$(nproc)" all syms
 
       - name: German Sapphire rev1
         env:
           GAME_LANGUAGE: GERMAN
           GAME_VERSION: SAPPHIRE
           GAME_REVISION: 1
-        run: make -j${nproc} all syms
+        run: make -j"$(nproc)" all syms
 
       - name: Modern
         env:
           MODERN: 1
           COMPARE: 0
-        run: make -j${nproc} all
+        run: make -j"$(nproc)" all
 
       - name: Webhook
         if: ${{ github.event_name == 'push' && github.repository_owner == 'pret' }}

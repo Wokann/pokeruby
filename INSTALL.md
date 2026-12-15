@@ -55,9 +55,18 @@ To also build debug targets (only v1.0 is currently supported), run either of th
     make ruby_debug
     make sapphire_debug
 
-To compare between official ROM images for each target:
+To build one ROM and verify its SHA-1, prefix the target with `compare_`.
+For example, to check English Sapphire 1.2, run:
 
-    make (target) COMPARE=1
+    make -j16 compare_sapphire_rev2
+
+To check all 14 matching builds, run:
+
+    make -j16 compare_all
+
+The equivalent shell command is `./compare.sh -j16`. The configurations
+run in sequence and each build can use parallel jobs. The first failed
+build or checksum stops the check.
 
 ## Notes
 
@@ -115,8 +124,8 @@ The following is an example:
 
 To compile the `modern` target with this toolchain, the subdirectories `lib`, `include`, and `arm-none-eabi` must also be present.
 
-## Building with debug info
+## Debug information
 
-To build **pokeruby.elf** with enhanced debug info, use the `DINFO` variable.
-
-	make DINFO=1
+The default AGBCC build includes debugging information in the ELF file.
+For example, `make ruby` writes `pokeruby.elf`. The `_debug` targets select
+the debug version of the game and have their own ROM checksums.
