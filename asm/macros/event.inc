@@ -62,7 +62,6 @@
 	STD_OBTAIN_ITEM = 0
 	STD_FIND_ITEM = 1
 	STD_OBTAIN_DECORATION = 7
-	STD_REGISTER_MATCH_CALL = 8
 
 	@ Calls the standard function at index function.
 	.macro callstd function:req
@@ -1097,7 +1096,7 @@
 	.byte SCR_OP_CONTESTLINKTRANSFER
 	.endm
 
-	@ Stores a random integer between 0 and limit in VAR_RESULT.
+	@ Stores a random integer between 0 and limit (exclusive of limit) in VAR_RESULT.
 	.macro random limit:req
 	.byte SCR_OP_RANDOM
 	.2byte \limit
