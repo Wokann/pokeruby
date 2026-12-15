@@ -74,7 +74,7 @@ static void LinkOpponentHandleYesNoBox(void);
 static void LinkOpponentHandleChooseMove(void);
 static void LinkOpponentHandleChooseItem(void);
 static void LinkOpponentHandleChoosePokemon(void);
-static void LinkOpponentHandleCmd23(void);
+static void LinkOpponentHandleStopLowHpSoundAndFade(void);
 static void LinkOpponentHandleHealthBarUpdate(void);
 static void LinkOpponentHandleExpUpdate(void);
 static void LinkOpponentHandleStatusIconUpdate(void);
@@ -137,7 +137,7 @@ static const BattleBufferCmd sLinkOpponentBufferCommands[CONTROLLER_CMDS_COUNT] 
     [CONTROLLER_CHOOSEMOVE]               = LinkOpponentHandleChooseMove,
     [CONTROLLER_OPENBAG]                  = LinkOpponentHandleChooseItem,
     [CONTROLLER_CHOOSEPOKEMON]            = LinkOpponentHandleChoosePokemon,
-    [CONTROLLER_23]                       = LinkOpponentHandleCmd23,
+    [CONTROLLER_STOPLOWHPSOUNDANDFADE]    = LinkOpponentHandleStopLowHpSoundAndFade,
     [CONTROLLER_HEALTHBARUPDATE]          = LinkOpponentHandleHealthBarUpdate,
     [CONTROLLER_EXPUPDATE]                = LinkOpponentHandleExpUpdate,
     [CONTROLLER_STATUSICONUPDATE]         = LinkOpponentHandleStatusIconUpdate,
@@ -1389,7 +1389,7 @@ static void LinkOpponentHandleChoosePokemon(void)
     LinkOpponentBufferExecCompleted();
 }
 
-static void LinkOpponentHandleCmd23(void)
+static void LinkOpponentHandleStopLowHpSoundAndFade(void)
 {
     LinkOpponentBufferExecCompleted();
 }
