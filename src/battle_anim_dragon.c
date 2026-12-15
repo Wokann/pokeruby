@@ -271,19 +271,19 @@ static void AnimDragonFireToTarget(struct Sprite *sprite)
 static void AnimDragonDanceOrb(struct Sprite *sprite)
 {
     CMD_ARGS(angle);
-    u16 r5;
-    u16 r0;
+    u16 height;
+    u16 width;
     sprite->x = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_X_2);
     sprite->y = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_Y_PIC_OFFSET);
     sprite->data[4] = 0;
     sprite->data[5] = 1;
     sprite->data[6] = cmd->angle;
-    r5 = GetBattlerSpriteCoordAttr(gBattlerAttacker, BATTLER_COORD_ATTR_HEIGHT);
-    r0 = GetBattlerSpriteCoordAttr(gBattlerAttacker, BATTLER_COORD_ATTR_WIDTH);
-    if (r5 > r0)
-        sprite->data[7] = r5 / 2;
+    height = GetBattlerSpriteCoordAttr(gBattlerAttacker, BATTLER_COORD_ATTR_HEIGHT);
+    width = GetBattlerSpriteCoordAttr(gBattlerAttacker, BATTLER_COORD_ATTR_WIDTH);
+    if (height > width)
+        sprite->data[7] = height / 2;
     else
-        sprite->data[7] = r0 / 2;
+        sprite->data[7] = width / 2;
     sprite->x2 = Cos(sprite->data[6], sprite->data[7]);
     sprite->y2 = Sin(sprite->data[6], sprite->data[7]);
     sprite->callback = AnimDragonDanceOrb_Step;
@@ -416,13 +416,13 @@ static void UpdateDragonDanceScanlineEffect(struct Task *task)
 
 static void AnimOverheatFlame(struct Sprite *sprite)
 {
-    CMD_ARGS(speed, unk1, unk2, duration, y);
-    int yAmplitude = (cmd->unk2 * 3) / 5;
+    CMD_ARGS(speed, angle, xAmplitude, duration, y);
+    int yAmplitude = (cmd->xAmplitude * 3) / 5;
     int i;
     sprite->x = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_X_2);
     sprite->y = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_Y_PIC_OFFSET) + cmd->y;
-    sprite->data[1] = Cos(cmd->unk1, cmd->unk2);
-    sprite->data[2] = Sin(cmd->unk1, yAmplitude);
+    sprite->data[1] = Cos(cmd->angle, cmd->xAmplitude);
+    sprite->data[2] = Sin(cmd->angle, yAmplitude);
     sprite->x += sprite->data[1] * cmd->speed;
     sprite->y += sprite->data[2] * cmd->speed;
     sprite->data[3] = cmd->duration;
