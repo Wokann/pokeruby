@@ -53,7 +53,6 @@ extern u8 gBattleOutcome;
 extern u16 gTrainerBattleOpponent_A;
 extern u8 gBattlerAttacker;
 extern u8 gBattlerTarget;
-extern u8 gBattleCommunication[];
 extern s32 gHpDealt;
 extern u16 gExpShareExp;
 extern u8 gPlayerPartyCount;

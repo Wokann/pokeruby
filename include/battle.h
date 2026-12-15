@@ -3,6 +3,7 @@
 
 #include "sprite.h"
 #include "battle_main.h"
+#include "battle_message.h"
 #include "constants/battle.h"
 #include "constants/battle_script_commands.h"
 #include "battle_setup.h"
@@ -472,7 +473,7 @@ struct BattleAnimationInfo
 
 #define SET_STATCHANGER(statId, stage, goesDown) (gBattleStruct->statChanger = (statId) + (stage << 4) + (goesDown << 7))
 
-extern u8 gBattleCommunication[];
+extern u8 gBattleCommunication[BATTLE_COMMUNICATION_ENTRIES_COUNT];
 extern struct BattleHistory unk_2016A00;
 extern struct DisableStruct gDisableStructs[MAX_BATTLERS_COUNT];
 extern struct BattleResults gBattleResults;
@@ -510,9 +511,9 @@ extern struct AI_ThinkingStruct gAIThinkingSpace;
 
 typedef void (*BattleCmdFunc)(void);
 
-extern u8 gBattleTextBuff1[];
-extern u8 gBattleTextBuff2[];
-extern u8 gBattleTextBuff3[];
+extern u8 gBattleTextBuff1[TEXT_BUFF_ARRAY_COUNT];
+extern u8 gBattleTextBuff2[TEXT_BUFF_ARRAY_COUNT];
+extern u8 gBattleTextBuff3[TEXT_BUFF_ARRAY_COUNT];
 
 extern u16 gBattle_BG0_X;
 extern u16 gBattle_BG0_Y;
@@ -529,22 +530,22 @@ extern u16 gBattle_WIN1V;
 
 extern u8 gLastHitBy[MAX_BATTLERS_COUNT];
 
-extern u8 gDisplayedStringBattle[];
+extern u8 gDisplayedStringBattle[300];
 
-extern u8 gBattleBufferA[][0x200];
+extern u8 gBattleBufferA[MAX_BATTLERS_COUNT][0x200];
 extern u8 gActiveBattler;
 extern u32 gBattleControllerExecFlags;
-extern struct BattlePokemon gBattleMons[];
+extern struct BattlePokemon gBattleMons[MAX_BATTLERS_COUNT];
 extern u8 gAbsentBattlerFlags;
 extern u16 gIntroSlideFlags;
-extern u8 gMoveSelectionCursor[];
-extern u8 gBattlerStatusSummaryTaskId[];
+extern u8 gMoveSelectionCursor[MAX_BATTLERS_COUNT];
+extern u8 gBattlerStatusSummaryTaskId[MAX_BATTLERS_COUNT];
 extern bool8 gDoingBattleAnim;
 extern MainCallback gPreBattleCallback1;
-extern void (*gBattlerControllerFuncs[])(void);
+extern void (*gBattlerControllerFuncs[MAX_BATTLERS_COUNT])(void);
 extern u8 gMultiUsePlayerCursor;
 extern u8 gNumberOfMovesToChoose;
-extern u8 gBattleControllerData[];
+extern u8 gBattleControllerData[MAX_BATTLERS_COUNT];
 
 extern u16 gBattleTypeFlags;
 extern u8 gBattleEnvironment;
@@ -563,7 +564,7 @@ extern u8 gChosenMovePos;
 extern u16 gCalledMove;
 extern s32 gBattleMoveDamage;
 extern u8 gCritMultiplier;
-extern u16 gLastLandedMoves[];
+extern u16 gLastLandedMoves[MAX_BATTLERS_COUNT];
 extern u8 gMoveResultFlags;
 extern u32 gStatuses3[MAX_BATTLERS_COUNT];
 extern u8 gSentPokesToOpponent[2];
@@ -625,7 +626,6 @@ void HandleTurnActionSelectionState(void);
 void CB2_StartDebugBattlePartyEditor(void);
 
 // asm/battle_5.o
-void ActionSelectionDestroyCursorAtDummy(u8);
 
 int GameClear(void);
 
