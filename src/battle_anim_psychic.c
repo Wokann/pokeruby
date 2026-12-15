@@ -432,15 +432,15 @@ static void AnimDefensiveWall(struct Sprite *sprite)
         u8 battlerCopy;
         u8 battler = battlerCopy = GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT);
         u8 rank = GetBattlerSpriteBGPriorityRank(battler);
-        int var0 = 1;
-        u8 toBG_2 = (rank ^ var0) != 0;
+        int bgToggle = 1;
+        u8 toBG2 = (rank ^ bgToggle) != 0;
 
         if (IsBattlerSpriteVisible(battler))
-            MoveBattlerSpriteToBG(battler, toBG_2);
+            MoveBattlerSpriteToBG(battler, toBG2);
 
         battler = BATTLE_PARTNER(battlerCopy);
         if (IsBattlerSpriteVisible(battler))
-            MoveBattlerSpriteToBG(battler, toBG_2 ^ var0);
+            MoveBattlerSpriteToBG(battler, toBG2 ^ bgToggle);
     }
 
     if (!IsContest() && IsDoubleBattle())
@@ -536,15 +536,15 @@ static void AnimDefensiveWall_Step5(struct Sprite *sprite)
         u8 battlerCopy;
         u8 battler = battlerCopy = GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT);
         u8 rank = GetBattlerSpriteBGPriorityRank(battler);
-        int var0 = 1;
-        u8 toBG2 = (rank ^ var0) != 0;
+        int bgToggle = 1;
+        u8 toBG2 = (rank ^ bgToggle) != 0;
 
         if (IsBattlerSpriteVisible(battler))
             ResetBattleAnimBg(toBG2);
 
         battler = BATTLE_PARTNER(battlerCopy);
         if (IsBattlerSpriteVisible(battler))
-            ResetBattleAnimBg(toBG2 ^ var0);
+            ResetBattleAnimBg(toBG2 ^ bgToggle);
     }
 
     sprite->callback = DestroyAnimSprite;
@@ -725,7 +725,7 @@ static void AnimTask_Teleport_Step(u8 taskId)
 
 void AnimTask_ImprisonOrbs(u8 taskId)
 {
-    u16 var0, var1;
+    u16 widthThird, heightThird;
 
     struct Task *task = &gTasks[taskId];
 
@@ -734,9 +734,9 @@ void AnimTask_ImprisonOrbs(u8 taskId)
     task->data[13] = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_X_2);
     task->data[14] = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_Y_PIC_OFFSET);
 
-    var0 = GetBattlerSpriteCoordAttr(gBattleAnimAttacker, BATTLER_COORD_ATTR_WIDTH) / 3;
-    var1 = GetBattlerSpriteCoordAttr(gBattleAnimAttacker, BATTLER_COORD_ATTR_HEIGHT) / 3;
-    task->data[12] = var0 > var1 ? var0 : var1;
+    widthThird = GetBattlerSpriteCoordAttr(gBattleAnimAttacker, BATTLER_COORD_ATTR_WIDTH) / 3;
+    heightThird = GetBattlerSpriteCoordAttr(gBattleAnimAttacker, BATTLER_COORD_ATTR_HEIGHT) / 3;
+    task->data[12] = widthThird > heightThird ? widthThird : heightThird;
 
     REG_BLDCNT = BLDCNT_TGT2_ALL | BLDCNT_EFFECT_BLEND;
     REG_BLDALPHA = BLDALPHA_BLEND(16, 0);
@@ -1003,18 +1003,18 @@ static void AnimTask_ExtrasensoryDistortion_Step(u8 taskId)
         i = task->data[14];
         while (i <= task->data[15])
         {
-            s16 var2 = (gSineTable[sineIndex] >> task->data[12]);
-            if (var2 > 0)
+            s16 waveOffset = (gSineTable[sineIndex] >> task->data[12]);
+            if (waveOffset > 0)
             {
-                var2 += (task->data[1] & 3);
+                waveOffset += (task->data[1] & 3);
             }
-            else if (var2 < 0)
+            else if (waveOffset < 0)
             {
-                var2 -= (task->data[1] & 3);
+                waveOffset -= (task->data[1] & 3);
             }
 
-            gScanlineEffectRegBuffers[0][i] = task->data[10] + var2;
-            gScanlineEffectRegBuffers[1][i] = task->data[10] + var2;
+            gScanlineEffectRegBuffers[0][i] = task->data[10] + waveOffset;
+            gScanlineEffectRegBuffers[1][i] = task->data[10] + waveOffset;
 
             sineIndex += task->data[11];
             i++;
