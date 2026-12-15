@@ -36,13 +36,13 @@ static const struct CompressedSpriteSheet sSpriteSheet_SinglesPlayerHealthbox =
 static const struct CompressedSpriteSheet sSpriteSheet_SinglesOpponentHealthbox =
 { gHealthboxSinglesOpponentGfx, 4096, TAG_HEALTHBOX_OPPONENT1_TILE };
 
-static const struct CompressedSpriteSheet sSpriteSheets_DoublesPlayerHealthbox[] =
+static const struct CompressedSpriteSheet sSpriteSheets_DoublesPlayerHealthbox[2] =
 {
     [B_FLANK_LEFT] = { gHealthboxDoublesPlayerGfx, 2048, TAG_HEALTHBOX_PLAYER1_TILE },
     [B_FLANK_RIGHT] = { gHealthboxDoublesPlayerGfx, 2048, TAG_HEALTHBOX_PLAYER2_TILE },
 };
 
-static const struct CompressedSpriteSheet sSpriteSheets_DoublesOpponentHealthbox[] =
+static const struct CompressedSpriteSheet sSpriteSheets_DoublesOpponentHealthbox[2] =
 {
     [B_FLANK_LEFT] = { gHealthboxDoublesOpponentGfx, 2048, TAG_HEALTHBOX_OPPONENT1_TILE },
     [B_FLANK_RIGHT] = { gHealthboxDoublesOpponentGfx, 2048, TAG_HEALTHBOX_OPPONENT2_TILE },
@@ -59,17 +59,17 @@ static const struct CompressedSpriteSheet sSpriteSheets_HealthBar[MAX_BATTLERS_C
     [B_POSITION_OPPONENT_RIGHT] = { gBlankGfxCompressed, 288, TAG_HEALTHBAR_OPPONENT2_TILE },
 };
 
-static const struct SpritePalette sSpritePalettes_HealthBoxHealthBar[] =
+static const struct SpritePalette sSpritePalettes_HealthBoxHealthBar[2] =
 {
     { gBattleInterface_BallStatusBarPal, TAG_HEALTHBOX_PAL },
     { gBattleInterface_BallDisplayPal, TAG_HEALTHBAR_PAL },
 };
 
-static void Task_ClearBitWhenBattleTableAnimDone(u8);
+static void Task_ClearBitWhenBattleTableAnimDone(u8 taskId);
 static bool8 ShouldAnimBeDoneRegardlessOfSubstitute(u8 animId);
-static void Task_ClearBitWhenSpecialAnimDone(u8);
+static void Task_ClearBitWhenSpecialAnimDone(u8 taskId);
 static void ClearSpritesBattlerHealthboxAnimData(void);
-void SpriteCB_EnemyShadow(struct Sprite *);
+void SpriteCB_EnemyShadow(struct Sprite *shadowSprite);
 
 void SpriteCB_WaitForBattlerBallReleaseAnim(struct Sprite *sprite)
 {
