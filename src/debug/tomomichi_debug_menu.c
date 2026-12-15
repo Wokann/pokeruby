@@ -1468,7 +1468,7 @@ static const u8 sText_SaveWorkPart2_LittlerootIntroState[] = _("WKーSCENEーSP�
 static const u8 sText_SaveWorkPart2_SSTidalState[] = _("WKーSCENEーSPーSHIP01");
 static const u8 sText_SaveWorkPart2_SP_Empty1[] = _("");
 static const u8 sText_SaveWorkPart2_SP_Empty2[] = _("");
-static const u8 gUnknown_Debug_083C3826[] = _("");
+static const u8 sText_SaveWorkPart2_Empty[] = _("");
 
 static const u8 sText_SaveWorkPart2_TrickHouseFoundTrickMaster[] = _("WKーSCENEーR110ーR0101");
 static const u8 sText_SaveWorkPart2_TrickHousePrizePickup[] = _("WKーSCENEーR110ーR0102");
