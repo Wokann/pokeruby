@@ -31,11 +31,6 @@
 #include "constants/moves.h"
 #include "constants/party_menu.h"
 #include "constants/songs.h"
-#if ENGLISH
-#define PLAYER_ACTION_PROMPT_TILE_OFFSET 440
-#elif GERMAN
-#define PLAYER_ACTION_PROMPT_TILE_OFFSET 444
-#endif
 
 extern u32 gOamMatrixAllocBitmap;
 
@@ -2553,7 +2548,7 @@ void PlayerHandleChooseAction(void)
     ActionSelectionCreateCursorAt(gActionSelectionCursor[gActiveBattler], 0);
 
     BattleStringExpandPlaceholdersToDisplayedString(gText_WhatWillPkmnDo);
-    Text_InitWindow(&gSharedTextWindow, gDisplayedStringBattle, PLAYER_ACTION_PROMPT_TILE_OFFSET, 2, 35);
+    Text_InitWindow(&gSharedTextWindow, gDisplayedStringBattle, ACTION_PROMPT_TILE_OFFSET, 2, 35);
     Text_PrintWindowToEnd(&gSharedTextWindow);
 }
 
