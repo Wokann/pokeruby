@@ -1711,25 +1711,25 @@ u8 DidPlayerInputABerryMasterWifePhrase(void)
 
     for (i = 0; i < ARRAY_COUNT(sBerryMasterWifePhrases); i++)
     {
-        u8 *ptr;
+        u8 *phraseCursor;
         u8 *wifePhraseText;
 
-        ptr = CopyEasyChatWordPadded(gEasyChatScreen->phrasePrintBuffer, gEasyChatScreen->currentPhrase[0], 0);
-        *ptr++ = CHAR_SPACE;
-        CopyEasyChatWordPadded(ptr, gEasyChatScreen->currentPhrase[1], 0);
+        phraseCursor = CopyEasyChatWordPadded(gEasyChatScreen->phrasePrintBuffer, gEasyChatScreen->currentPhrase[0], 0);
+        *phraseCursor++ = CHAR_SPACE;
+        CopyEasyChatWordPadded(phraseCursor, gEasyChatScreen->currentPhrase[1], 0);
 
-        ptr = CopyEasyChatWordPadded(gEasyChatScreen->berryMasterWifePhraseBuffer, sBerryMasterWifePhrases[i][0], 0);
-        *ptr++ = CHAR_SPACE;
-        CopyEasyChatWordPadded(ptr, sBerryMasterWifePhrases[i][1], 0);
+        phraseCursor = CopyEasyChatWordPadded(gEasyChatScreen->berryMasterWifePhraseBuffer, sBerryMasterWifePhrases[i][0], 0);
+        *phraseCursor++ = CHAR_SPACE;
+        CopyEasyChatWordPadded(phraseCursor, sBerryMasterWifePhrases[i][1], 0);
 
-        ptr = gEasyChatScreen->phrasePrintBuffer;
+        phraseCursor = gEasyChatScreen->phrasePrintBuffer;
         wifePhraseText = gEasyChatScreen->berryMasterWifePhraseBuffer;
-        while (*ptr != EOS && *wifePhraseText != EOS)
+        while (*phraseCursor != EOS && *wifePhraseText != EOS)
         {
-            if (*ptr++ != *wifePhraseText++)
+            if (*phraseCursor++ != *wifePhraseText++)
                 break;
         }
-        if (*ptr == EOS && *wifePhraseText == EOS)
+        if (*phraseCursor == EOS && *wifePhraseText == EOS)
             return i + 1;
     }
     return 0;
