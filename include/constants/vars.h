@@ -78,31 +78,57 @@
 
 #define VAR_BARBOACH_SIZE_RECORD   0x404F
 #define VAR_LITTLEROOT_TOWN_STATE       0x4050
-#define VAR_ROUTE102_ACCESSIBLE    0x4051
-
-#define VAR_LAVARIDGE_RIVAL_STATE  0x4053
-#define VAR_CURRENT_SECRET_BASE    0x4054
+#define VAR_ROUTE102_ACCESSIBLE         0x4051
+#define VAR_DEWFORD_TOWN_STATE          0x4052
+#define VAR_LAVARIDGE_RIVAL_STATE       0x4053
+#define VAR_CURRENT_SECRET_BASE         0x4054
+#define VAR_VERDANTURF_TOWN_STATE       0x4055
+#define VAR_PACIFIDLOG_TOWN_STATE       0x4056
 
 #define VAR_PETALBURG_CITY_STATE        0x4057
 #define VAR_SLATEPORT_CITY_STATE        0x4058
-
+#define VAR_MAUVILLE_CITY_STATE         0x4059
 #define VAR_RUSTBORO_CITY_STATE         0x405A
-
+#define VAR_FORTREE_CITY_STATE          0x405B
+#define VAR_LILYCOVE_CITY_STATE         0x405C
+#define VAR_MOSSDEEP_CITY_STATE         0x405D
 #define VAR_SOOTOPOLIS_CITY_STATE       0x405E
+#define VAR_EVER_GRANDE_CITY_STATE      0x405F
 
-#define VAR_ROUTE101_STATE         0x4060
-
-#define VAR_ROUTE103_STATE         0x4062
-
-#define VAR_ROUTE110_STATE         0x4069
-
-#define VAR_ROUTE116_STATE         0x406F
-
-#define VAR_ROUTE118_STATE         0x4071
-#define VAR_ROUTE119_STATE         0x4072
-
-#define VAR_ROUTE121_STATE         0x4074
-#define VAR_ROUTE128_STATE         0x407B
+#define VAR_ROUTE101_STATE              0x4060
+#define VAR_ROUTE102_STATE              0x4061
+#define VAR_ROUTE103_STATE              0x4062
+#define VAR_ROUTE104_STATE              0x4063
+#define VAR_ROUTE105_STATE              0x4064
+#define VAR_ROUTE106_STATE              0x4065
+#define VAR_ROUTE107_STATE              0x4066
+#define VAR_ROUTE108_STATE              0x4067
+#define VAR_ROUTE109_STATE              0x4068
+#define VAR_ROUTE110_STATE              0x4069
+#define VAR_ROUTE111_STATE              0x406A
+#define VAR_ROUTE112_STATE              0x406B
+#define VAR_ROUTE113_STATE              0x406C
+#define VAR_ROUTE114_STATE              0x406D
+#define VAR_ROUTE115_STATE              0x406E
+#define VAR_ROUTE116_STATE              0x406F
+#define VAR_ROUTE117_STATE              0x4070
+#define VAR_ROUTE118_STATE              0x4071
+#define VAR_ROUTE119_STATE              0x4072
+#define VAR_ROUTE120_STATE              0x4073
+#define VAR_ROUTE121_STATE              0x4074
+#define VAR_ROUTE122_STATE              0x4075
+#define VAR_ROUTE123_STATE              0x4076
+#define VAR_ROUTE124_STATE              0x4077
+#define VAR_ROUTE125_STATE              0x4078
+#define VAR_ROUTE126_STATE              0x4079
+#define VAR_ROUTE127_STATE              0x407A
+#define VAR_ROUTE128_STATE              0x407B
+#define VAR_ROUTE129_STATE              0x407C
+#define VAR_ROUTE130_STATE              0x407D
+#define VAR_ROUTE131_STATE              0x407E
+#define VAR_ROUTE132_STATE              0x407F
+#define VAR_ROUTE133_STATE              0x4080
+#define VAR_ROUTE134_STATE              0x4081
 
 #define VAR_LITTLEROOT_HOUSES_STATE_MAY 0x4082 // TODO: needs more investigation
 
