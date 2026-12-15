@@ -120,6 +120,29 @@ static const int sPhonemeLengths[NUM_PHONEME_SONGS + 1] = {
 // Invalid sound, indicates the end of the sounds for the word.
 #define NULL_BARD_SOUND { .songId = PHONEME_ID_NONE }
 
+#if GERMAN
+#include "data/bard_music/german/pokemon.h"
+#include "data/bard_music/german/trainer.h"
+#include "data/bard_music/german/status.h"
+#include "data/bard_music/german/battle.h"
+#include "data/bard_music/german/greetings.h"
+#include "data/bard_music/german/people.h"
+#include "data/bard_music/german/voices.h"
+#include "data/bard_music/german/speech.h"
+#include "data/bard_music/german/endings.h"
+#include "data/bard_music/german/feelings.h"
+#include "data/bard_music/german/conditions.h"
+#include "data/bard_music/german/actions.h"
+#include "data/bard_music/german/lifestyle.h"
+#include "data/bard_music/german/hobbies.h"
+#include "data/bard_music/german/time.h"
+#include "data/bard_music/german/misc.h"
+#include "data/bard_music/german/adjectives.h"
+#include "data/bard_music/german/events.h"
+#include "data/bard_music/german/moves.h"
+#include "data/bard_music/german/trendysaying.h"
+#include "data/bard_music/german/pokemon_2.h"
+#else
 #include "data/bard_music/pokemon.h"
 #include "data/bard_music/trainer.h"
 #include "data/bard_music/status.h"
@@ -141,6 +164,7 @@ static const int sPhonemeLengths[NUM_PHONEME_SONGS + 1] = {
 #include "data/bard_music/moves.h"
 #include "data/bard_music/trendysaying.h"
 #include "data/bard_music/pokemon_2.h"
+#endif
 
 static const struct BardSoundTemplate (*const sBardSoundTemplatesTable[EC_NUM_GROUPS])[MAX_BARD_SOUNDS_PER_WORD] = {
     [EC_GROUP_POKEMON] = sBardSoundTemplates_Pokemon,
