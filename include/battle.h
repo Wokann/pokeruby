@@ -483,32 +483,6 @@ extern struct SideTimer gSideTimers[NUM_BATTLE_SIDES];
 extern struct WishFutureKnock gWishFutureKnock;
 extern struct AI_ThinkingStruct gAIThinkingSpace;
 
-// used in many battle files, it seems as though Hisashi Sogabe wrote
-// some sort of macro to replace the use of actually calling memset.
-// Perhaps it was thought calling memset was much slower?
-
-// The compiler wont allow us to locally declare ptr in this macro; some
-// functions that invoke this macro will not match without this egregeous
-// assumption about the variable names, so in order to avoid this assumption,
-// we opt to pass the variables themselves, even though it is likely that
-// Sogabe assumed the variables were named src and dest. Trust me: I tried to
-// avoid assuming variable names, but the ROM just will not match without the
-// assumptions. Therefore, these macros are bad practice, but I'm putting them
-// here anyway.
-#define MEMSET_ALT(data, c, size, var, dest)    \
-{    \
-    dest = (u8 *)data;    \
-    for(var = 0; var < (u32)size; var++)    \
-        dest[var] = c;    \
-}    \
-
-#define MEMCPY_ALT(data, dest, size, var, src)    \
-{    \
-    src = (u8 *)data;    \
-    for(var = 0; var < (u32)size; var++)    \
-        dest[var] = src[var];    \
-}    \
-
 typedef void (*BattleCmdFunc)(void);
 
 extern u8 gBattleTextBuff1[TEXT_BUFF_ARRAY_COUNT];
