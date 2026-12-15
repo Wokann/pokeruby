@@ -180,7 +180,7 @@ const struct SpriteTemplate gFallingFeatherSpriteTemplate =
     .callback = AnimFallingFeather,
 };
 
-static const u16 sUnusedFlyingPalette[] = INCBIN_U16("graphics/battle_anims/unused/flying.gbapal");
+static const u16 sUnusedFlyingPalette[] = INCGFX_U16("graphics/battle_anims/unused/flying.pal", ".gbapal");
 
 // Unused
 static const struct SpriteTemplate sUnusedBubbleThrowSpriteTemplate =
