@@ -5,11 +5,11 @@ SootopolisCity_MapScripts:: @ 814D07D
 	.byte 0
 
 SootopolisCity_OnLoad:: @ 814D08D
-	call_if_unset FLAG_LEGEND_ESCAPED_SEAFLOOR_CAVERN, SootopolisCity_EventScript_ExpertBlockCaveOfOrigin
+	call_if_unset FLAG_LEGEND_ESCAPED_SEAFLOOR_CAVERN, SootopolisCity_EventScript_SetExpertBlockCaveEntrance
 	call_if_set FLAG_LEGEND_ESCAPED_SEAFLOOR_CAVERN, SootopolisCity_EventScript_WeatherEventDoorsLocked
 	end
 
-SootopolisCity_EventScript_ExpertBlockCaveOfOrigin:: @ 814D0A0
+SootopolisCity_EventScript_SetExpertBlockCaveEntrance:: @ 814D0A0
 	setobjectxyperm LOCALID_SOOTOPOLIS_EXPERT, 31, 18
 	setmetatile 31, 32, METATILE_Sootopolis_GymDoor_Closed, TRUE
 	return
@@ -408,7 +408,7 @@ SootopolisCity_Movement_WallaceContinueLeadPlayerToCave:: @ 814D47C
 	walk_right
 	step_end
 
-SootopolisCity_EventScript_YouMustGoWithOrb:: @ 814D48F
+SootopolisCity_EventScript_Wallace:: @ 814D48F
 	.ifdef SAPPHIRE
 	msgbox SootopolisCity_Text_YouMustGoWithBlueOrb, MSGBOX_NPC
 	.else
@@ -416,7 +416,7 @@ SootopolisCity_EventScript_YouMustGoWithOrb:: @ 814D48F
 	.endif
 	end
 
-SootopolisCity_EventScript_YoullBeOkay:: @ 814D498
+SootopolisCity_EventScript_Steven:: @ 814D498
 	lock
 	faceplayer
 	goto_if_set FLAG_LEGENDARY_BATTLE_COMPLETED, SootopolisCity_EventScript_StevenLeaveAfterLegendary
