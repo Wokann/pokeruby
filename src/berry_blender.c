@@ -285,21 +285,21 @@ static const u16 sUnused_Pal[] = INCBIN_U16("graphics/berry_blender/unused.gbapa
 static const u16 sEmpty_Pal[16 * 14] = {0};
 
 // unreferenced Japanese strings
-static const u8 sUnknownJpnString0[] = _("▶");
-static const u8 sUnknownJpnString1[] = _(" ");
-static const u8 sUnknownJpnString2[] = _("カッコイ"); // "cool" (missing an イ at the end)
-static const u8 sUnknownJpnString3[] = _("カワイイ"); // "cute"
-static const u8 sUnknownJpnString4[] = _("ウツクシ"); // "beautiful" (missing an イ at the end)
-static const u8 sUnknownJpnString5[] = _("カシコイ"); // "smart"
-static const u8 sUnknownJpnString6[] = _("タクマシ"); // "tough" (missing an イ at the end)
+static const u8 sText_RightArrow[] = _("▶");
+static const u8 sText_Space2[] = _(" ");
+static const u8 sJPText_Cool[] = _("カッコイ"); // "cool" (missing an イ at the end)
+static const u8 sJPText_Cute[] = _("カワイイ"); // "cute"
+static const u8 sJPText_Beautiful[] = _("ウツクシ"); // "beautiful" (missing an イ at the end)
+static const u8 sJPText_Smart[] = _("カシコイ"); // "smart"
+static const u8 sJPText_Tough[] = _("タクマシ"); // "tough" (missing an イ at the end)
 
 static const u8 sText_NewParagraph[] = _("\p");
 
 // unreferenced; These appear to be the first names of four people who worked on the game.
-static const u8 sUnknownJpnString7[10] = _("てつじ"); // Tetsuji (Ohta)
-static const u8 sUnknownJpnString8[10] = _("あきと"); // Akito (Mori)
-static const u8 sUnknownJpnString9[10] = _("シゲル"); // Shigeru (Ohmori)
-static const u8 sUnknownJpnString10[10] = _("ヨシノリ"); // Yoshinori (Matsuda)
+static const u8 sJPText_Tetsuji[10] = _("てつじ"); // Tetsuji (Ohta)
+static const u8 sJPText_Akito[10] = _("あきと"); // Akito (Mori)
+static const u8 sJPText_Shigeru[10] = _("シゲル"); // Shigeru (Ohmori)
+static const u8 sJPText_Yoshinori[10] = _("ヨシノリ"); // Yoshinori (Matsuda)
 
 static const u8 sText_2Pok[] = _("2Pok");
 static const u8 sText_3Pok[] = _("3Pok");
@@ -310,10 +310,10 @@ static const u8* const sBlenderLinkPlayerCountTexts[] =
 };
 
 // unreferenced player strings
-static const u8 sUnknown1PString[4] = _("1P");
-static const u8 sUnknown2PString[4] = _("2P");
-static const u8 sUnknown3PString[4] = _("3P");
-static const u8 sUnknown4PString[4] = _("4P");
+static const u8 sText_1P[4] = _("1P");
+static const u8 sText_2P[4] = _("2P");
+static const u8 sText_3P[4] = _("3P");
+static const u8 sText_4P[4] = _("4P");
 
 #ifdef ENGLISH
 static const u8 sText_Mister[] = _("MISTER");
@@ -331,9 +331,9 @@ static const u8* const sBlenderOpponentsNames[] =
     [BLENDER_LASSIE] = sText_Lassie,
 };
 
-static const u8 sRedColorString[] = _("{COLOR RED}");
+static const u8 sText_ColorRed[] = _("{COLOR RED}");
 static const u8 sText_NewLine[] = _("\n");
-static const u8 sSpaceString_0[] = _(" ");
+static const u8 sText_Space3[] = _(" ");
 
 static const s8 sPlayerArrowQuadrant[BLENDER_MAX_PLAYERS][2] =
 {
@@ -810,8 +810,8 @@ static const u8 sRankingPlayerNameSpacingY[] = {3, 3, 3, 3, 2};
 static const u8 sText_Space[] = _(" ");
 static const u8 sText_BPM[] = _("BPM");
 static const u8 sText_Dash[] = _("-");
-static const u8 sNewLineString_1[] = _("\n");
-static const u8 sNewLineString_2[] = _("\n");
+static const u8 sText_NewLine2[] = _("\n");
+static const u8 sText_NewLine3[] = _("\n");
 
 static void UpdateHitPitch(void)
 {
@@ -1418,7 +1418,7 @@ static void PrintPlayerNames(void)
             gBerryBlender->playerArrowSpriteIds[gBerryBlender->arrowIdToPlayerId[i]] = gBerryBlender->playerArrowSpriteIds2[i];
             StartSpriteAnim(&gSprites[gBerryBlender->playerArrowSpriteIds[gBerryBlender->arrowIdToPlayerId[i]]], i);
             if (GetMultiplayerId() == gBerryBlender->arrowIdToPlayerId[i])
-                stringPtr = StringCopy(stringPtr, sRedColorString);
+                stringPtr = StringCopy(stringPtr, sText_ColorRed);
             StringCopy(stringPtr, gLinkPlayers[gBerryBlender->arrowIdToPlayerId[i]].name);
             Menu_PrintTextPixelCoords(gStringVar1, sPlayerNameTextCoords[i][0] * 8 + 1, sPlayerNameTextCoords[i][1] * 8, 1);
         }
@@ -3472,7 +3472,7 @@ static void UpdateBerryBlenderDebugRngTest(void)
 
     ConvertIntToHexStringN(buffer, sBlenderDebugRngRunLength, STR_CONV_MODE_LEADING_ZEROS, 8);
     StringAppend(text, buffer);
-    StringAppend(text, sNewLineString_1);
+    StringAppend(text, sText_NewLine2);
 
     if (sBlenderDebugRngTestState == 3)
     {
