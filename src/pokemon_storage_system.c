@@ -8,6 +8,7 @@
 #include "overworld.h"
 #include "field_screen_effect.h"
 #include "menu.h"
+#include "international_string_util.h"
 #include "main.h"
 #include "strings.h"
 #include "string_util.h"

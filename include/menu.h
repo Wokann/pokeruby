@@ -96,9 +96,4 @@ void Menu_SetCursorWidthInTiles(u8);
 void Menu_DestroyCursor(void);
 u8 MoveMenuCursorInTwoColumns(s8 delta);
 
-#if GERMAN
-void GermanStringReplaceNamePlaceholder(u8 *buffer, u8 *name);
-u8 *GermanStringFormatName(u8 *name, const u8 *format);
-#endif
-
 #endif // GUARD_MENU_H

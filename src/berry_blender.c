@@ -13,6 +13,7 @@
 #include "m4a.h"
 #include "main.h"
 #include "menu.h"
+#include "international_string_util.h"
 #include "menu_cursor.h"
 #include "new_game.h"
 #include "overworld.h"

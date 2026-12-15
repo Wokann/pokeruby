@@ -1,5 +1,6 @@
 #include "global.h"
 #include "menu.h"
+#include "international_string_util.h"
 #include "start_menu.h"
 #include "main.h"
 #include "event_object_lock.h"
