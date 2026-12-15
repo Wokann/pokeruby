@@ -8,6 +8,8 @@
 
 #define MENU_PAL_NO_CHANGE 0xFF
 
+#define SCROLL_INDICATOR_PAL_TAG 6
+
 struct YesNoFuncTable
 {
     TaskFunc yesFunc;

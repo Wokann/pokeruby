@@ -32,6 +32,7 @@
 #include "constants/maps.h"
 #include "constants/metatile_labels.h"
 
+#define PLACE_DECORATION_SELECTOR_TAG 0xbb8
 #define PLACE_DECORATION_PLAYER_TAG   0x008
 #define NUM_DECORATION_FLAGS (FLAG_DECORATION_14 - FLAG_DECORATION_1 + 1)
 #define DECOR_MENU_PLACE 0
@@ -290,7 +291,7 @@ void DecorationMenuAction_Cancel(u8 taskId)
     Menu_DestroyCursor();
     Menu_EraseWindowRect(0, 0, 10, 9);
     Menu_BlankWindowRect(2, 15, 27, 18);
-    FreeSpritePaletteByTag(6);
+    FreeSpritePaletteByTag(SCROLL_INDICATOR_PAL_TAG);
     if (sDecorationContext.isPlayerRoom == FALSE)
     {
         ScriptContext_SetupScript(SecretBase_EventScript_PCCancel);
@@ -645,7 +646,7 @@ static const struct SpriteFrameImage sDecorSelectorSpriteFrameImages =
 
 static const struct SpriteTemplate sDecorationSelectorSpriteTemplate = {
     .tileTag = TAG_NONE,
-    .paletteTag = 3000,
+    .paletteTag = PLACE_DECORATION_SELECTOR_TAG,
     .oam = &sDecorSelectorOam,
     .anims = sDecorSelectorAnimCmds,
     .images = &sDecorSelectorSpriteFrameImages,
@@ -653,7 +654,7 @@ static const struct SpriteTemplate sDecorationSelectorSpriteTemplate = {
     .callback = InitializePuttingAwayCursorSprite
 };
 
-static const struct SpritePalette sSpritePal_PlaceDecoration = {.data = (u16 *)&sPlaceDecorationGraphicsDataBuffer.palette, .tag = 3000};
+static const struct SpritePalette sSpritePal_PlaceDecoration = {.data = (u16 *)&sPlaceDecorationGraphicsDataBuffer.palette, .tag = PLACE_DECORATION_SELECTOR_TAG};
 
 static const struct YesNoFuncTable sPlaceDecorationYesNoFunctions = {.yesFunc = PlaceDecoration, .noFunc = ContinueDecorating};
 
@@ -1508,7 +1509,7 @@ void c1_overworld_prev_quest(u8 taskId)
             break;
         case 1:
             FreePlayerSpritePalette();
-            FreeSpritePaletteByTag(0xbb8);
+            FreeSpritePaletteByTag(PLACE_DECORATION_SELECTOR_TAG);
             gFieldCallback = &FieldCB_InitDecorationItemsWindow;
             SetMainCallback2(CB2_ReturnToField);
             DestroyTask(taskId);
