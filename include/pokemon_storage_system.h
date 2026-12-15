@@ -55,16 +55,16 @@ struct PSS_MenuStringPtrs {
     const u8 *desc;
 };
 
-struct UnkUtilData {
+struct TilemapRectOp {
     const u8 *src;
     u8 *dest;
     u16 size;
     u16 height;
-    void (*func)(struct UnkUtilData *data);
+    void (*func)(struct TilemapRectOp *data);
 };
 
-struct UnkUtil {
-    struct UnkUtilData *data;
+struct TilemapRectQueue {
+    struct TilemapRectOp *data;
     u8 numActive;
     u8 max;
 };
@@ -91,8 +91,8 @@ struct PokemonStorageSystemData {
     u16 bg3_Y;
     u16 bg3_X;
     struct PCScreenEffectStruct pcScreenEffect;
-    struct UnkUtil unkUtil;
-    struct UnkUtilData unkUtilData[8];
+    struct TilemapRectQueue tilemapRectQueue;
+    struct TilemapRectOp tilemapRectOps[8];
     u8 partyMenuTilemapBuffer[0x800];
     u16 partyMenuTilemapSourceY;
     u16 partyMenuY;
@@ -309,12 +309,12 @@ void InitPokeStorageMenu(void);
 void SetMenuText(u8 textId);
 void AddMenu(void);
 s16 HandleMenuInput(void);
-void UnkUtil_Init(struct UnkUtil *util, struct UnkUtilData *data, u8 max);
-void UnkUtil_Run(void);
-bool8 UnkUtil_CpuAdd(u8 *dest, u16 dLeft, u16 dTop, const u8 *src, u16 sLeft, u16 sTop, u16 width, u16 height);
+void TilemapRectQueue_Init(struct TilemapRectQueue *queue, struct TilemapRectOp *data, u8 max);
+void TilemapRectQueue_Run(void);
+bool8 TilemapRectQueue_AddCopy(u8 *dest, u16 dLeft, u16 dTop, const u8 *src, u16 sLeft, u16 sTop, u16 width, u16 height);
 void WriteRectCpu(u16 *dest, u16 dest_left, u16 dest_top, const u16 *src, u16 src_left, u16 src_top, u16 dest_width, u16 dest_height, u16 src_width);
 void CopyTilemapRectFixedWidth(u8 *dest, u16 dLeft, u16 dTop, const u8 *src, u16 sLeft, u16 sTop, u16 width, u16 height);
-bool8 UnkUtil_DmaAdd(void *dest, u16 dLeft, u16 dTop, u16 width, u16 height);
+bool8 TilemapRectQueue_AddClear(void *dest, u16 dLeft, u16 dTop, u16 width, u16 height);
 void ShowPokemonStorageSystemPC(void);
 
 void CopyStorageMonBoxDataAtCursor(struct Pokemon *mon);
