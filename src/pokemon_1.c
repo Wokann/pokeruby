@@ -1276,10 +1276,10 @@ const u16 gHoennToNationalOrder[NUM_SPECIES - 1] =
 
 const struct SpindaSpot gSpindaSpotGraphics[] =
 {
-    {.x = 16, .y = 14, .image = INCBIN_U16("graphics/pokemon/spinda/spots/spot_0.bin")},
-    {.x = 40, .y = 15, .image = INCBIN_U16("graphics/pokemon/spinda/spots/spot_1.bin")},
-    {.x = 22, .y = 32, .image = INCBIN_U16("graphics/pokemon/spinda/spots/spot_2.bin")},
-    {.x = 34, .y = 33, .image = INCBIN_U16("graphics/pokemon/spinda/spots/spot_3.bin")}
+    {.x = 16, .y = 14, .image = INCGFX_U16("graphics/pokemon/spinda/spots/spot_0.png", ".1bpp", "-plain -data_width 2")},
+    {.x = 40, .y = 15, .image = INCGFX_U16("graphics/pokemon/spinda/spots/spot_1.png", ".1bpp", "-plain -data_width 2")},
+    {.x = 22, .y = 32, .image = INCGFX_U16("graphics/pokemon/spinda/spots/spot_2.png", ".1bpp", "-plain -data_width 2")},
+    {.x = 34, .y = 33, .image = INCGFX_U16("graphics/pokemon/spinda/spots/spot_3.png", ".1bpp", "-plain -data_width 2")}
 };
 
 #include "data/pokemon/item_effects.h"
