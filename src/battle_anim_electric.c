@@ -7,7 +7,36 @@
 #include "constants/songs.h"
 
 static void AnimLightning(struct Sprite *sprite);
-static void AnimLightning_Step(struct Sprite *);
+static void AnimLightning_Step(struct Sprite *sprite);
+static void AnimUnusedSpinningFist(struct Sprite *sprite);
+static void AnimUnusedSpinningFist_Step(struct Sprite *sprite);
+static void AnimUnusedCirclingShock(struct Sprite *sprite);
+static void AnimSparkElectricity(struct Sprite *sprite);
+static void AnimZapCannonSpark(struct Sprite *sprite);
+static void AnimZapCannonSpark_Step(struct Sprite *sprite);
+static void AnimThunderboltOrb(struct Sprite *sprite);
+static void AnimThunderboltOrb_Step(struct Sprite *sprite);
+static void AnimSparkElectricityFlashing(struct Sprite *sprite);
+static void AnimSparkElectricityFlashing_Step(struct Sprite *sprite);
+static void AnimElectricity(struct Sprite *sprite);
+static void AnimTask_ElectricBolt_Step(u8 taskId);
+static void AnimElectricBoltSegment(struct Sprite *sprite);
+static void AnimThunderWave(struct Sprite *sprite);
+static void AnimThunderWave_Step(struct Sprite *sprite);
+static void AnimTask_ElectricChargingParticles_Step(u8 taskId);
+static void AnimElectricChargingParticles(struct Sprite *sprite);
+static void AnimElectricChargingParticles_Step(struct Sprite *sprite);
+static void AnimGrowingChargeOrb(struct Sprite *sprite);
+static void AnimElectricPuff(struct Sprite *sprite);
+static void AnimVoltTackleOrbSlide(struct Sprite *sprite);
+static void AnimVoltTackleOrbSlide_Step(struct Sprite *sprite);
+static bool8 CreateVoltTackleBolt(struct Task *task, u8 taskId);
+static void AnimVoltTackleBolt(struct Sprite *sprite);
+static void AnimGrowingShockWaveOrb(struct Sprite *sprite);
+static bool8 CreateShockWaveBoltSprite(struct Task *task, u8 taskId);
+static void AnimShockWaveProgressingBolt(struct Sprite *sprite);
+static bool8 CreateShockWaveLightningSprite(struct Task *task, u8 taskId);
+static void AnimShockWaveLightning(struct Sprite *sprite);
 
 // thunder (positions the lightning bolts)
 // Used in Thunder, Thunder Punch, and Tri Attack.
@@ -38,9 +67,6 @@ const struct SpriteTemplate gLightningSpriteTemplate =
     .callback = AnimLightning,
 };
 
-static void AnimUnusedSpinningFist(struct Sprite *sprite);
-static void AnimUnusedSpinningFist_Step(struct Sprite *);
-
 static const union AffineAnimCmd sAffineAnim_UnusedSpinningFist[] =
 {
     AFFINEANIMCMD_FRAME(0x100, 0x100, 0, 0),
@@ -65,9 +91,6 @@ static const struct SpriteTemplate sUnusedSpinningFistSpriteTemplate =
     .affineAnims = sAffineAnims_UnusedSpinningFist,
     .callback = AnimUnusedSpinningFist,
 };
-
-static void AnimUnusedCirclingShock(struct Sprite *sprite);
-static void AnimSparkElectricity(struct Sprite *sprite);
 
 static const union AnimCmd sAnim_UnusedCirclingShock[] =
 {
@@ -118,31 +141,6 @@ const struct SpriteTemplate gZapCannonBallSpriteTemplate =
     .affineAnims = gDummySpriteAffineAnimTable,
     .callback = TranslateAnimSpriteToTargetMonLocation,
 };
-
-
-static void AnimZapCannonSpark(struct Sprite *sprite);
-static void AnimThunderboltOrb(struct Sprite *sprite);
-static void AnimSparkElectricityFlashing(struct Sprite *sprite);
-static void AnimElectricity(struct Sprite *sprite);
-static void AnimElectricBoltSegment(struct Sprite *sprite);
-static void AnimThunderWave(struct Sprite *sprite);
-static void AnimGrowingChargeOrb(struct Sprite *sprite);
-static void AnimElectricPuff(struct Sprite *sprite);
-static void AnimVoltTackleOrbSlide(struct Sprite *sprite);
-static void AnimVoltTackleBolt(struct Sprite *sprite);
-static void AnimGrowingShockWaveOrb(struct Sprite *sprite);
-static void AnimShockWaveProgressingBolt(struct Sprite *sprite);
-static void AnimZapCannonSpark_Step(struct Sprite *sprite);
-static void AnimSparkElectricityFlashing_Step(struct Sprite *sprite);
-static void AnimTask_ElectricBolt_Step(u8 taskId);
-static void AnimThunderWave_Step(struct Sprite *sprite);
-static void AnimTask_ElectricChargingParticles_Step(u8 taskId);
-static void AnimElectricChargingParticles(struct Sprite *sprite);
-static void AnimVoltTackleOrbSlide_Step(struct Sprite *sprite);
-static bool8 CreateVoltTackleBolt(struct Task *task, u8 taskId);
-static bool8 CreateShockWaveBoltSprite(struct Task *task, u8 taskId);
-static bool8 CreateShockWaveLightningSprite(struct Task *task, u8 taskId);
-static void AnimShockWaveLightning(struct Sprite *sprite);
 
 static const union AffineAnimCmd sAffineAnim_FlashingSpark[] =
 {
