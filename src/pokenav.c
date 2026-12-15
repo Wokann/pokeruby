@@ -491,10 +491,10 @@ void Task_MoveBgDots(u8 taskId)
     }
     else
     {
-        u16 value = gPokenavState->bg3ScrollOffset & 0x7;
-        gPokenavState->bg3ScrollOffset = value;
-        gPokenavState->bg3ScrollFrameCounter = value;
-        REG_BG3HOFS = value;
+        u16 scrollRemainder = gPokenavState->bg3ScrollOffset & 0x7;
+        gPokenavState->bg3ScrollOffset = scrollRemainder;
+        gPokenavState->bg3ScrollFrameCounter = scrollRemainder;
+        REG_BG3HOFS = scrollRemainder;
     }
 }
 
