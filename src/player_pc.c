@@ -831,9 +831,9 @@ static void ItemStorage_FinishItemSwap(u8 taskId, bool8 canceled)
     }
 }
 
-static void ItemStorage_DrawItemQuantity(u16 value, enum StringConvertMode mode, u8 y, u8 n, int isSwapSelected)
+static void ItemStorage_DrawItemQuantity(u16 quantity, enum StringConvertMode mode, u8 y, u8 n, int isSwapSelected)
 {
-    ConvertIntToItemQuantityString(gStringVar1, value, mode, n);
+    ConvertIntToItemQuantityString(gStringVar1, quantity, mode, n);
 
     if(isSwapSelected != FALSE)
         Menu_PrintText(gSelectedItemQuantityFormatText, 0x1A, y);
