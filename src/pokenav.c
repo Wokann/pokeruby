@@ -588,8 +588,6 @@ bool8 LoadPokenavRegionMapGfxStep(void)
     return TRUE;
 }
 
-asm(".include \"constants/gba_constants.inc\"\n");
-
 void UpdateMapSecInfoWindow(void)
 {
     bool8 someBool = FALSE;
