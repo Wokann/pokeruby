@@ -133,16 +133,65 @@
 	.4byte \destination
 	.endm
 
-@ 15
-@ 16
-@ 17
-@ 18
-@ 19
-@ 1A
-@ 1B
-@ 1C
-@ 1D
-@ 1E
+@ appeal points
+
+	.macro get_point_total
+	.byte 0x15
+	.endm
+
+	.macro if_points_less_than num:req, destination:req
+	.byte 0x16
+	.2byte \num
+	.4byte \destination
+	.endm
+
+	.macro if_points_more_than num:req, destination:req
+	.byte 0x17
+	.2byte \num
+	.4byte \destination
+	.endm
+
+	.macro if_points_eq num:req, destination:req
+	.byte 0x18
+	.2byte \num
+	.4byte \destination
+	.endm
+
+	.macro if_points_not_eq num:req, destination:req
+	.byte 0x19
+	.2byte \num
+	.4byte \destination
+	.endm
+
+@ preliminary (pre-appeal) judging points
+
+	.macro get_preliminary_points
+	.byte 0x1A
+	.endm
+
+	.macro if_preliminary_points_less_than num:req, destination:req
+	.byte 0x1B
+	.2byte \num
+	.4byte \destination
+	.endm
+
+	.macro if_preliminary_points_more_than num:req, destination:req
+	.byte 0x1C
+	.2byte \num
+	.4byte \destination
+	.endm
+
+	.macro if_preliminary_points_eq num:req, destination:req
+	.byte 0x1D
+	.2byte \num
+	.4byte \destination
+	.endm
+
+	.macro if_preliminary_points_not_eq num:req, destination:req
+	.byte 0x1E
+	.2byte \num
+	.4byte \destination
+	.endm
 
 @ contest type
 
@@ -239,18 +288,77 @@
 	.4byte \destination
 	.endm
 
-@ 2F
-@ 30
-@ 31
-@ 32
-@ 33
-@ 34
-@ 35
-@ 36
-@ 37
-@ 38
-@ 39
-@ 3A
+@ whether the current move is the most jamming in the user's moveset
+
+	.macro check_most_jamming_move
+	.byte 0x2F
+	.endm
+
+	.macro if_most_jamming_move destination:req
+	.byte 0x30
+	.byte 0 @ The handler skips one byte before the destination.
+	.4byte \destination
+	.endm
+
+@ number of hearts the current move's appeal would provide
+
+	.macro get_num_move_hearts
+	.byte 0x31
+	.endm
+
+	.macro if_num_move_hearts_less_than num:req, destination:req
+	.byte 0x32
+	.byte \num
+	.4byte \destination
+	.endm
+
+	.macro if_num_move_hearts_more_than num:req, destination:req
+	.byte 0x33
+	.byte \num
+	.4byte \destination
+	.endm
+
+	.macro if_num_move_hearts_eq num:req, destination:req
+	.byte 0x34
+	.byte \num
+	.4byte \destination
+	.endm
+
+	.macro if_num_move_hearts_not_eq num:req, destination:req
+	.byte 0x35
+	.byte \num
+	.4byte \destination
+	.endm
+
+@ number of hearts the current move's jam would remove
+
+	.macro get_num_move_jam_hearts
+	.byte 0x36
+	.endm
+
+	.macro if_num_move_jam_hearts_less_than num:req, destination:req
+	.byte 0x37
+	.byte \num
+	.4byte \destination
+	.endm
+
+	.macro if_num_move_jam_hearts_more_than num:req, destination:req
+	.byte 0x38
+	.byte \num
+	.4byte \destination
+	.endm
+
+	.macro if_num_move_jam_hearts_eq num:req, destination:req
+	.byte 0x39
+	.byte \num
+	.4byte \destination
+	.endm
+
+	.macro if_num_move_jam_hearts_not_eq num:req, destination:req
+	.byte 0x3A
+	.byte \num
+	.4byte \destination
+	.endm
 
 @ number of times current move has been used
 
@@ -388,7 +496,6 @@
 	.4byte \destination
 	.endm
 
-
 	.macro if_used_combo_starter_eq mon:req, num:req, destination:req
 	.byte 0x51
 	.byte \mon
@@ -430,8 +537,18 @@
 	.4byte \destination
 	.endm
 
-@ 56
-@ 57
+@ whether the mon just completed a combo
+
+	.macro get_completed_combo mon:req
+	.byte 0x56
+	.byte \mon
+	.endm
+
+	.macro if_completed_combo mon:req, destination:req
+	.byte 0x57
+	.byte \mon
+	.4byte \destination
+	.endm
 
 	.macro if_not_completed_combo mon:req, destination:req
 	.byte 0x58
@@ -439,42 +556,260 @@
 	.4byte \destination
 	.endm
 
-@ 59
-@ 5A
-@ 5B
-@ 5C
-@ 5D
-@ 5E
-@ 5F
-@ 60
-@ 61
-@ 62
-@ 63
-@ 64
-@ 65
-@ 66
-@ 67
-@ 68
-@ 69
-@ 6A
-@ 6B
-@ 6C
-@ 6D
-@ 6E
-@ 6F
-@ 70
-@ 71
-@ 72
-@ 73
-@ 74
-@ 75
-@ 76
-@ 77
-@ 78
-@ 79
-@ 7A
-@ 7B
-@ 7C
+@ comparing appeal points to another mon
+
+	.macro get_points_diff mon:req
+	.byte 0x59
+	.byte \mon
+	.endm
+
+	.macro if_points_more_than_mon mon:req, destination:req
+	.byte 0x5A
+	.byte \mon
+	.4byte \destination
+	.endm
+
+	.macro if_points_less_than_mon mon:req, destination:req
+	.byte 0x5B
+	.byte \mon
+	.4byte \destination
+	.endm
+
+	.macro if_points_eq_mon mon:req, destination:req
+	.byte 0x5C
+	.byte \mon
+	.4byte \destination
+	.endm
+
+	.macro if_points_not_eq_mon mon:req, destination:req
+	.byte 0x5D
+	.byte \mon
+	.4byte \destination
+	.endm
+
+@ comparing preliminary judging points to another mon
+
+	.macro get_preliminary_points_diff mon:req
+	.byte 0x5E
+	.byte \mon
+	.endm
+
+	.macro if_preliminary_points_more_than_mon mon:req, destination:req
+	.byte 0x5F
+	.byte \mon
+	.4byte \destination
+	.endm
+
+	.macro if_preliminary_points_less_than_mon mon:req, destination:req
+	.byte 0x60
+	.byte \mon
+	.4byte \destination
+	.endm
+
+	.macro if_preliminary_points_eq_mon mon:req, destination:req
+	.byte 0x61
+	.byte \mon
+	.4byte \destination
+	.endm
+
+	.macro if_preliminary_points_not_eq_mon mon:req, destination:req
+	.byte 0x62
+	.byte \mon
+	.4byte \destination
+	.endm
+
+@ checking move history for move effect
+
+	.macro get_used_moves_effect mon:req, round:req
+	.byte 0x63
+	.byte \mon
+	.byte \round
+	.endm
+
+	.macro if_used_moves_effect_less_than mon:req, round:req, effect:req, destination:req
+	.byte 0x64
+	.byte \mon
+	.byte \round
+	.byte \effect
+	.4byte \destination
+	.endm
+
+	.macro if_used_moves_effect_more_than mon:req, round:req, effect:req, destination:req
+	.byte 0x65
+	.byte \mon
+	.byte \round
+	.byte \effect
+	.4byte \destination
+	.endm
+
+	.macro if_used_moves_effect_eq mon:req, round:req, effect:req, destination:req
+	.byte 0x66
+	.byte \mon
+	.byte \round
+	.byte \effect
+	.4byte \destination
+	.endm
+
+	.macro if_used_moves_effect_not_eq mon:req, round:req, effect:req, destination:req
+	.byte 0x67
+	.byte \mon
+	.byte \round
+	.byte \effect
+	.4byte \destination
+	.endm
+
+@ checking move history for excitement
+
+	.macro get_used_moves_excitement mon:req, round:req
+	.byte 0x68
+	.byte \mon
+	.byte \round
+	.endm
+
+	.macro if_used_moves_excitement_less_than mon:req, round:req, num:req, destination:req
+	.byte 0x69
+	.byte \mon
+	.byte \round
+	.byte \num
+	.4byte \destination
+	.endm
+
+	.macro if_used_moves_excitement_more_than mon:req, round:req, num:req, destination:req
+	.byte 0x6A
+	.byte \mon
+	.byte \round
+	.byte \num
+	.4byte \destination
+	.endm
+
+	.macro if_used_moves_excitement_eq mon:req, round:req, num:req, destination:req
+	.byte 0x6B
+	.byte \mon
+	.byte \round
+	.byte \num
+	.4byte \destination
+	.endm
+
+	.macro if_used_moves_excitement_not_eq mon:req, round:req, num:req, destination:req
+	.byte 0x6C
+	.byte \mon
+	.byte \round
+	.byte \num
+	.4byte \destination
+	.endm
+
+@ checking move history for effect type
+
+	.macro get_used_moves_effect_type mon:req, round:req
+	.byte 0x6D
+	.byte \mon
+	.byte \round
+	.endm
+
+	.macro if_used_moves_effect_type_eq mon:req, round:req, type:req, destination:req
+	.byte 0x6E
+	.byte \mon
+	.byte \round
+	.byte \type
+	.4byte \destination
+	.endm
+
+	.macro if_used_moves_effect_type_not_eq mon:req, round:req, type:req, destination:req
+	.byte 0x6F
+	.byte \mon
+	.byte \round
+	.byte \type
+	.4byte \destination
+	.endm
+
+@ generic commands
+
+	.macro save_result varId:req
+	.byte 0x70
+	.byte \varId
+	.endm
+
+	.macro setvar varId:req, num:req
+	.byte 0x71
+	.byte \varId
+	.2byte \num
+	.endm
+
+	.macro add varId:req, num:req
+	.byte 0x72
+	.byte \varId
+	.2byte \num
+	.endm
+
+	.macro addvar varId1:req, varId2:req
+	.byte 0x73
+	.byte \varId1
+	.byte \varId2
+	.endm
+
+@ Duplicate of above
+
+	.macro addvar_duplicate varId1:req, varId2:req
+	.byte 0x74
+	.byte \varId1
+	.byte \varId2
+	.endm
+
+	.macro if_less_than varId:req, num:req, destination:req
+	.byte 0x75
+	.byte \varId
+	.2byte \num
+	.4byte \destination
+	.endm
+
+	.macro if_greater_than varId:req, num:req, destination:req
+	.byte 0x76
+	.byte \varId
+	.2byte \num
+	.4byte \destination
+	.endm
+
+	.macro if_eq varId:req, num:req, destination:req
+	.byte 0x77
+	.byte \varId
+	.2byte \num
+	.4byte \destination
+	.endm
+
+	.macro if_not_eq varId:req, num:req, destination:req
+	.byte 0x78
+	.byte \varId
+	.2byte \num
+	.4byte \destination
+	.endm
+
+	.macro if_less_than_var varId1:req, varId2:req, destination:req
+	.byte 0x79
+	.byte \varId1
+	.byte \varId2
+	.4byte \destination
+	.endm
+
+	.macro if_greater_than_var varId1:req, varId2:req, destination:req
+	.byte 0x7A
+	.byte \varId1
+	.byte \varId2
+	.4byte \destination
+	.endm
+
+	.macro if_eq_var varId1:req, varId2:req, destination:req
+	.byte 0x7B
+	.byte \varId1
+	.byte \varId2
+	.4byte \destination
+	.endm
+
+	.macro if_not_eq_var varId1:req, varId2:req, destination:req
+	.byte 0x7C
+	.byte \varId1
+	.byte \varId2
+	.4byte \destination
+	.endm
 
 	.macro if_random_less_than num:req, destination:req
 	.byte 0x7D
@@ -482,7 +817,11 @@
 	.4byte \destination
 	.endm
 
-@ 7E
+	.macro if_random_greater_than num:req, destination:req
+	.byte 0x7E
+	.byte \num
+	.4byte \destination
+	.endm
 
 	.macro goto destination:req
 	.byte 0x7F
@@ -512,8 +851,16 @@
 	.4byte \destination
 	.endm
 
-@ 85
-@ 86
+	.macro check_user_has_move move:req
+	.byte 0x85
+	.2byte \move
+	.endm
+
+	.macro if_user_has_move move:req, destination:req
+	.byte 0x86
+	.2byte \move
+	.4byte \destination
+	.endm
 
 	.macro if_user_doesnt_have_move move:req, destination:req
 	.byte 0x87
