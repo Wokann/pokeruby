@@ -447,13 +447,13 @@ static void AnimJumpKick(struct Sprite *sprite)
 // arg 0: initial x pixel offset
 // arg 1: initial y pixel offset
 // arg 2: duration
-// arg 3: ? (todo: related to initial pixel offsets)
+// arg 3: position relative to the attacker (0) or target (nonzero)
 // arg 4: anim num
 static void AnimBasicFistOrFoot(struct Sprite *sprite)
 {
     StartSpriteAnim(sprite, gBattleAnimArgs[4]);
 
-    if (gBattleAnimArgs[3] == 0)
+    if (gBattleAnimArgs[3] == ANIM_ATTACKER)
         InitSpritePosToAnimAttacker(sprite, TRUE);
     else
         InitSpritePosToAnimTarget(sprite, TRUE);

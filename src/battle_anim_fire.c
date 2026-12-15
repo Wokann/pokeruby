@@ -621,8 +621,8 @@ static void AnimSunlight(struct Sprite *sprite)
 // arg 2: target x pixel offset
 // arg 3: target y pixel offset
 // arg 4: duration
-// arg 5: ? (todo: something related to which mon the pixel offsets are based on)
-// arg 6: ? (todo: something related to which mon the pixel offsets are based on)
+// arg 5: position relative to the attacker (0) or target (nonzero)
+// arg 6: apply the battler picture offset (0) or ignore it (nonzero)
 static void AnimEmberFlare(struct Sprite *sprite)
 {
     if (GetBattlerSide(gBattleAnimAttacker) == GetBattlerSide(gBattleAnimTarget)
