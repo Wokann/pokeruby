@@ -30,7 +30,7 @@ void CB2_StartSoundCheckMenu(void);
 // nakamura_debug_menu
 void NakaGenderTest(void);
 
-// unk debug menu 3
+// ereader_debug_menu
 extern const u8 gMysteryEventDebugDataSourceCount;
 extern const struct MysteryEventDebugDataSource gMysteryEventDebugDataSources[];
 
