@@ -100,255 +100,13 @@
 #define CONTEST_AI_SET_20 (CONTEST_AI_COMMON | CONTEST_AI_DUMMY_12 | CONTEST_AI_DUMMY_25)
 #define CONTEST_AI_SET_21 (CONTEST_AI_COMMON | CONTEST_AI_DUMMY_7  | CONTEST_AI_DUMMY_25)
 
-#if defined(ENGLISH)
-#define CONTEST_OPPONENT_NICKNAME_JIMMY          "POOCHY"
-#define CONTEST_OPPONENT_OTNAME_JIMMY            "JIMMY"
-#define CONTEST_OPPONENT_NICKNAME_EDITH          "ZIGOON"
-#define CONTEST_OPPONENT_OTNAME_EDITH            "EDITH"
-#define CONTEST_OPPONENT_NICKNAME_EVAN           "DUSTER"
-#define CONTEST_OPPONENT_OTNAME_EVAN             "EVAN"
-#define CONTEST_OPPONENT_NICKNAME_KELSEY         "DOTS"
-#define CONTEST_OPPONENT_OTNAME_KELSEY           "KELSEY"
-#define CONTEST_OPPONENT_NICKNAME_MADISON        "TATAY"
-#define CONTEST_OPPONENT_OTNAME_MADISON          "MADISON"
-#define CONTEST_OPPONENT_NICKNAME_RAYMOND        "NINDA"
-#define CONTEST_OPPONENT_OTNAME_RAYMOND          "RAYMOND"
-#define CONTEST_OPPONENT_NICKNAME_GRANT          "SMISH"
-#define CONTEST_OPPONENT_OTNAME_GRANT            "GRANT"
-#define CONTEST_OPPONENT_NICKNAME_PAIGE          "GULWEE"
-#define CONTEST_OPPONENT_OTNAME_PAIGE            "PAIGE"
-#define CONTEST_OPPONENT_NICKNAME_ALEC           "SLOKTH"
-#define CONTEST_OPPONENT_OTNAME_ALEC             "ALEC"
-#define CONTEST_OPPONENT_NICKNAME_SYDNEY         "WHIRIS"
-#define CONTEST_OPPONENT_OTNAME_SYDNEY           "SYDNEY"
-#define CONTEST_OPPONENT_NICKNAME_MORRIS         "MAHITA"
-#define CONTEST_OPPONENT_OTNAME_MORRIS           "MORRIS"
-#define CONTEST_OPPONENT_NICKNAME_MARIAH         "RONAR"
-#define CONTEST_OPPONENT_OTNAME_MARIAH           "MARIAH"
-#define CONTEST_OPPONENT_NICKNAME_RUSSELL        "ZUTZU"
-#define CONTEST_OPPONENT_OTNAME_RUSSELL          "RUSSELL"
-#define CONTEST_OPPONENT_NICKNAME_MELANIE        "GULIN"
-#define CONTEST_OPPONENT_OTNAME_MELANIE          "MELANIE"
-#define CONTEST_OPPONENT_NICKNAME_CHANCE         "RIKELEC"
-#define CONTEST_OPPONENT_OTNAME_CHANCE           "CHANCE"
-#define CONTEST_OPPONENT_NICKNAME_KARINA         "RELIA"
-#define CONTEST_OPPONENT_OTNAME_KARINA           "KARINA"
-#define CONTEST_OPPONENT_NICKNAME_BOBBY          "DUODO"
-#define CONTEST_OPPONENT_OTNAME_BOBBY            "BOBBY"
-#define CONTEST_OPPONENT_NICKNAME_CLAIRE         "PINCHIN"
-#define CONTEST_OPPONENT_OTNAME_CLAIRE           "CLAIRE"
-#define CONTEST_OPPONENT_NICKNAME_WILLIE         "NACAC"
-#define CONTEST_OPPONENT_OTNAME_WILLIE           "WILLIE"
-#define CONTEST_OPPONENT_NICKNAME_CASSIDY        "SHRAND"
-#define CONTEST_OPPONENT_OTNAME_CASSIDY          "CASSIDY"
-#define CONTEST_OPPONENT_NICKNAME_MORGAN         "TOYBAL"
-#define CONTEST_OPPONENT_OTNAME_MORGAN           "MORGAN"
-#define CONTEST_OPPONENT_NICKNAME_SUMMER         "LENUM"
-#define CONTEST_OPPONENT_OTNAME_SUMMER           "SUMMER"
-#define CONTEST_OPPONENT_NICKNAME_MILES          "SPININ"
-#define CONTEST_OPPONENT_OTNAME_MILES            "MILES"
-#define CONTEST_OPPONENT_NICKNAME_AUDREY         "SWABY"
-#define CONTEST_OPPONENT_OTNAME_AUDREY           "AUDREY"
-#define CONTEST_OPPONENT_NICKNAME_AVERY          "NOONE"
-#define CONTEST_OPPONENT_OTNAME_AVERY            "AVERY"
-#define CONTEST_OPPONENT_NICKNAME_ARIANA         "KECON"
-#define CONTEST_OPPONENT_OTNAME_ARIANA           "ARIANA"
-#define CONTEST_OPPONENT_NICKNAME_ASHTON         "GOLDEN"
-#define CONTEST_OPPONENT_OTNAME_ASHTON           "ASHTON"
-#define CONTEST_OPPONENT_NICKNAME_SANDRA         "BOBOACH"
-#define CONTEST_OPPONENT_OTNAME_SANDRA           "SANDRA"
-#define CONTEST_OPPONENT_NICKNAME_CARSON         "CORPY"
-#define CONTEST_OPPONENT_OTNAME_CARSON           "CARSON"
-#define CONTEST_OPPONENT_NICKNAME_KATRINA        "TADO"
-#define CONTEST_OPPONENT_OTNAME_KATRINA          "KATRINA"
-#define CONTEST_OPPONENT_NICKNAME_RONNIE         "LAIRN"
-#define CONTEST_OPPONENT_OTNAME_RONNIE           "RONNIE"
-#define CONTEST_OPPONENT_NICKNAME_CLAUDIA        "NUZLE"
-#define CONTEST_OPPONENT_OTNAME_CLAUDIA          "CLAUDIA"
-#define CONTEST_OPPONENT_NICKNAME_ELIAS          "NINAS"
-#define CONTEST_OPPONENT_OTNAME_ELIAS            "ELIAS"
-#define CONTEST_OPPONENT_NICKNAME_JADE           "WELOW"
-#define CONTEST_OPPONENT_OTNAME_JADE             "JADE"
-#define CONTEST_OPPONENT_NICKNAME_FRANCIS        "YENA"
-#define CONTEST_OPPONENT_OTNAME_FRANCIS          "FRANCIS"
-#define CONTEST_OPPONENT_NICKNAME_ALISHA         "TIFLY"
-#define CONTEST_OPPONENT_OTNAME_ALISHA           "ALISHA"
-#define CONTEST_OPPONENT_NICKNAME_SAUL           "KINGSEA"
-#define CONTEST_OPPONENT_OTNAME_SAUL             "SAUL"
-#define CONTEST_OPPONENT_NICKNAME_FELICIA        "ERUPAM"
-#define CONTEST_OPPONENT_OTNAME_FELICIA          "FELICIA"
-#define CONTEST_OPPONENT_NICKNAME_EMILIO         "CHOPAM"
-#define CONTEST_OPPONENT_OTNAME_EMILIO           "EMILIO"
-#define CONTEST_OPPONENT_NICKNAME_KARLA          "LOMBE"
-#define CONTEST_OPPONENT_OTNAME_KARLA            "KARLA"
-#define CONTEST_OPPONENT_NICKNAME_DARRYL         "VIPES"
-#define CONTEST_OPPONENT_OTNAME_DARRYL           "DARRYL"
-#define CONTEST_OPPONENT_NICKNAME_SELENA         "MERAIL"
-#define CONTEST_OPPONENT_OTNAME_SELENA           "SELENA"
-#define CONTEST_OPPONENT_NICKNAME_NOEL           "KARPAG"
-#define CONTEST_OPPONENT_OTNAME_NOEL             "NOEL"
-#define CONTEST_OPPONENT_NICKNAME_LACEY          "LUNONE"
-#define CONTEST_OPPONENT_OTNAME_LACEY            "LACEY"
-#define CONTEST_OPPONENT_NICKNAME_CORBIN         "PELIPE"
-#define CONTEST_OPPONENT_OTNAME_CORBIN           "CORBIN"
-#define CONTEST_OPPONENT_NICKNAME_JUSTINA        "RADOS"
-#define CONTEST_OPPONENT_OTNAME_JUSTINA          "JUSTINA"
-#define CONTEST_OPPONENT_NICKNAME_RALPH          "LOUDERD"
-#define CONTEST_OPPONENT_OTNAME_RALPH            "RALPH"
-#define CONTEST_OPPONENT_NICKNAME_ROSA           "CATTED"
-#define CONTEST_OPPONENT_OTNAME_ROSA             "ROSA"
-#define CONTEST_OPPONENT_NICKNAME_KEATON         "SLING"
-#define CONTEST_OPPONENT_OTNAME_KEATON           "KEATON"
-#define CONTEST_OPPONENT_NICKNAME_MAYRA          "TARIA"
-#define CONTEST_OPPONENT_OTNAME_MAYRA            "MAYRA"
-#define CONTEST_OPPONENT_NICKNAME_LAMAR          "SHEDJA"
-#define CONTEST_OPPONENT_OTNAME_LAMAR            "LAMAR"
-#define CONTEST_OPPONENT_NICKNAME_AUBREY         "PLUMILE"
-#define CONTEST_OPPONENT_OTNAME_AUBREY           "AUBREY"
-#define CONTEST_OPPONENT_NICKNAME_NIGEL          "KULLUSK"
-#define CONTEST_OPPONENT_OTNAME_NIGEL            "NIGEL"
-#define CONTEST_OPPONENT_NICKNAME_CAMILLE        "UTAN"
-#define CONTEST_OPPONENT_OTNAME_CAMILLE          "CAMILLE"
-#define CONTEST_OPPONENT_NICKNAME_DEON           "PEDOS"
-#define CONTEST_OPPONENT_OTNAME_DEON             "DEON"
-#define CONTEST_OPPONENT_NICKNAME_JANELLE        "LUVIS"
-#define CONTEST_OPPONENT_OTNAME_JANELLE          "JANELLE"
-#define CONTEST_OPPONENT_NICKNAME_HEATH          "HEROSS"
-#define CONTEST_OPPONENT_OTNAME_HEATH            "HEATH"
-#define CONTEST_OPPONENT_NICKNAME_SASHA          "RODLECT"
-#define CONTEST_OPPONENT_OTNAME_SASHA            "SASHA"
-#define CONTEST_OPPONENT_NICKNAME_FRANKIE        "CHUPY"
-#define CONTEST_OPPONENT_OTNAME_FRANKIE          "FRANKIE"
-#define CONTEST_OPPONENT_NICKNAME_HELEN          "WOBET"
-#define CONTEST_OPPONENT_OTNAME_HELEN            "HELEN"
-#elif defined(GERMAN)
-#define CONTEST_OPPONENT_NICKNAME_JIMMY        "FIFFI"
-#define CONTEST_OPPONENT_OTNAME_JIMMY          "JIMMY"
-#define CONTEST_OPPONENT_NICKNAME_EDITH        "ZIGGY"
-#define CONTEST_OPPONENT_OTNAME_EDITH          "KLARA"
-#define CONTEST_OPPONENT_NICKNAME_EVAN         "DOXU"
-#define CONTEST_OPPONENT_OTNAME_EVAN           "KARLO"
-#define CONTEST_OPPONENT_NICKNAME_KELSEY       "SAMINI"
-#define CONTEST_OPPONENT_OTNAME_KELSEY         "TRUDI"
-#define CONTEST_OPPONENT_NICKNAME_MADISON      "SCHWALBI"
-#define CONTEST_OPPONENT_OTNAME_MADISON        "HELENA"
-#define CONTEST_OPPONENT_NICKNAME_RAYMOND      "CADINJA"
-#define CONTEST_OPPONENT_OTNAME_RAYMOND        "WILLI"
-#define CONTEST_OPPONENT_NICKNAME_GRANT        "KNILZLI"
-#define CONTEST_OPPONENT_OTNAME_GRANT          "HARTMUT"
-#define CONTEST_OPPONENT_NICKNAME_PAIGE        "WINGI"
-#define CONTEST_OPPONENT_OTNAME_PAIGE          "CLAUDIA"
-#define CONTEST_OPPONENT_NICKNAME_ALEC         "BLUMPI"
-#define CONTEST_OPPONENT_OTNAME_ALEC           "ALEC"
-#define CONTEST_OPPONENT_NICKNAME_SYDNEY       "FLURMI"
-#define CONTEST_OPPONENT_OTNAME_SYDNEY         "SILKE"
-#define CONTEST_OPPONENT_NICKNAME_MORRIS       "MAHITA"
-#define CONTEST_OPPONENT_OTNAME_MORRIS         "PEER"
-#define CONTEST_OPPONENT_NICKNAME_MARIAH       "STOLLI"
-#define CONTEST_OPPONENT_OTNAME_MARIAH         "MARIA"
-#define CONTEST_OPPONENT_NICKNAME_RUSSELL      "BLUTBAT"
-#define CONTEST_OPPONENT_OTNAME_RUSSELL        "RUDOLF"
-#define CONTEST_OPPONENT_NICKNAME_MELANIE      "SCHLUPPI"
-#define CONTEST_OPPONENT_OTNAME_MELANIE        "MELANIE"
-#define CONTEST_OPPONENT_NICKNAME_CHANCE       "FRIZZZEL"
-#define CONTEST_OPPONENT_OTNAME_CHANCE         "BERTRAM"
-#define CONTEST_OPPONENT_NICKNAME_KARINA       "ROSALI"
-#define CONTEST_OPPONENT_OTNAME_KARINA         "KARINA"
-#define CONTEST_OPPONENT_NICKNAME_BOBBY        "DOLDI"
-#define CONTEST_OPPONENT_OTNAME_BOBBY          "BOBBY"
-#define CONTEST_OPPONENT_NICKNAME_CLAIRE       "KNACKI"
-#define CONTEST_OPPONENT_OTNAME_CLAIRE         "JUDITH"
-#define CONTEST_OPPONENT_NICKNAME_WILLIE       "KOTUS"
-#define CONTEST_OPPONENT_OTNAME_WILLIE         "HELMUT"
-#define CONTEST_OPPONENT_NICKNAME_CASSIDY      "SADAN"
-#define CONTEST_OPPONENT_OTNAME_CASSIDY        "BRITTA"
-#define CONTEST_OPPONENT_NICKNAME_MORGAN       "PUPPIBAL"
-#define CONTEST_OPPONENT_OTNAME_MORGAN         "TORBEN"
-#define CONTEST_OPPONENT_NICKNAME_SUMMER       "CLAMAUK"
-#define CONTEST_OPPONENT_OTNAME_SUMMER         "BIANKA"
-#define CONTEST_OPPONENT_NICKNAME_MILES        "SPIRRWIRR"
-#define CONTEST_OPPONENT_OTNAME_MILES          "ALEX"
-#define CONTEST_OPPONENT_NICKNAME_AUDREY       "BLUPPF"
-#define CONTEST_OPPONENT_OTNAME_AUDREY         "SABINE"
-#define CONTEST_OPPONENT_NICKNAME_AVERY        "DAKSIRAD"
-#define CONTEST_OPPONENT_OTNAME_AVERY          "AUGUST"
-#define CONTEST_OPPONENT_NICKNAME_ARIANA       "KECLI"
-#define CONTEST_OPPONENT_OTNAME_ARIANA         "ARIANA"
-#define CONTEST_OPPONENT_NICKNAME_ASHTON       "GOLDINCHEN"
-#define CONTEST_OPPONENT_OTNAME_ASHTON         "TONI"
-#define CONTEST_OPPONENT_NICKNAME_SANDRA       "SCHMERBSE"
-#define CONTEST_OPPONENT_OTNAME_SANDRA         "SUSI"
-#define CONTEST_OPPONENT_NICKNAME_CARSON       "KREBSILI"
-#define CONTEST_OPPONENT_OTNAME_CARSON         "CLEMENS"
-#define CONTEST_OPPONENT_NICKNAME_KATRINA      "URLOTZO"
-#define CONTEST_OPPONENT_OTNAME_KATRINA        "KATRIN"
-#define CONTEST_OPPONENT_NICKNAME_RONNIE       "STROLLAK"
-#define CONTEST_OPPONENT_OTNAME_RONNIE         "ACHIM"
-#define CONTEST_OPPONENT_NICKNAME_CLAUDIA      "BLASNI"
-#define CONTEST_OPPONENT_OTNAME_CLAUDIA        "GABI"
-#define CONTEST_OPPONENT_NICKNAME_ELIAS        "ASKINJA"
-#define CONTEST_OPPONENT_OTNAME_ELIAS          "ROLF"
-#define CONTEST_OPPONENT_NICKNAME_JADE         "SCHWALLO"
-#define CONTEST_OPPONENT_OTNAME_JADE           "ELSE"
-#define CONTEST_OPPONENT_NICKNAME_FRANCIS      "JÄNAGI"
-#define CONTEST_OPPONENT_OTNAME_FRANCIS        "FRANK"
-#define CONTEST_OPPONENT_NICKNAME_ALISHA       "PAPINILLI"
-#define CONTEST_OPPONENT_OTNAME_ALISHA         "ANNA"
-#define CONTEST_OPPONENT_NICKNAME_SAUL         "KINGOLA"
-#define CONTEST_OPPONENT_OTNAME_SAUL           "KONRAD"
-#define CONTEST_OPPONENT_NICKNAME_FELICIA      "ERUPTAM"
-#define CONTEST_OPPONENT_OTNAME_FELICIA        "LUISE"
-#define CONTEST_OPPONENT_NICKNAME_EMILIO       "OLLOMA"
-#define CONTEST_OPPONENT_OTNAME_EMILIO         "MICHAEL"
-#define CONTEST_OPPONENT_NICKNAME_KARLA        "OMBRE"
-#define CONTEST_OPPONENT_OTNAME_KARLA          "ANIKA"
-#define CONTEST_OPPONENT_NICKNAME_DARRYL       "PITISVI"
-#define CONTEST_OPPONENT_OTNAME_DARRYL         "DETLEF"
-#define CONTEST_OPPONENT_NICKNAME_SELENA       "WAILA"
-#define CONTEST_OPPONENT_OTNAME_SELENA         "XENIA"
-#define CONTEST_OPPONENT_NICKNAME_NOEL         "KARDORPA"
-#define CONTEST_OPPONENT_OTNAME_NOEL           "FLORIAN"
-#define CONTEST_OPPONENT_NICKNAME_LACEY        "LUNA"
-#define CONTEST_OPPONENT_OTNAME_LACEY          "DIANA"
-#define CONTEST_OPPONENT_NICKNAME_CORBIN       "PEPE"
-#define CONTEST_OPPONENT_OTNAME_CORBIN         "LUTZ"
-#define CONTEST_OPPONENT_NICKNAME_JUSTINA      "GARADI"
-#define CONTEST_OPPONENT_OTNAME_JUSTINA        "JASMIN"
-#define CONTEST_OPPONENT_NICKNAME_RALPH        "KRAKEEL"
-#define CONTEST_OPPONENT_OTNAME_RALPH          "GERT"
-#define CONTEST_OPPONENT_NICKNAME_ROSA         "ENEKOTO"
-#define CONTEST_OPPONENT_OTNAME_ROSA           "ROSA"
-#define CONTEST_OPPONENT_NICKNAME_KEATON       "ASSIMAX"
-#define CONTEST_OPPONENT_OTNAME_KEATON         "KURT"
-#define CONTEST_OPPONENT_NICKNAME_MAYRA        "RIA"
-#define CONTEST_OPPONENT_OTNAME_MAYRA          "SONJA"
-#define CONTEST_OPPONENT_NICKNAME_LAMAR        "EXUVINJA"
-#define CONTEST_OPPONENT_OTNAME_LAMAR          "SÖNKE"
-#define CONTEST_OPPONENT_NICKNAME_AUBREY       "BLUMIEFT"
-#define CONTEST_OPPONENT_OTNAME_AUBREY         "MAGDA"
-#define CONTEST_OPPONENT_NICKNAME_NIGEL        "WANDELBOLD"
-#define CONTEST_OPPONENT_OTNAME_NIGEL          "SASCHA"
-#define CONTEST_OPPONENT_NICKNAME_CAMILLE      "TUMANI"
-#define CONTEST_OPPONENT_OTNAME_CAMILLE        "MILA"
-#define CONTEST_OPPONENT_NICKNAME_DEON         "HAITODO"
-#define CONTEST_OPPONENT_OTNAME_DEON           "KNUT"
-#define CONTEST_OPPONENT_NICKNAME_JANELLE      "KUSSLIEB"
-#define CONTEST_OPPONENT_OTNAME_JANELLE        "INCA"
-#define CONTEST_OPPONENT_NICKNAME_HEATH        "SKARAB"
-#define CONTEST_OPPONENT_OTNAME_HEATH          "FELIX"
-#define CONTEST_OPPONENT_NICKNAME_SASHA        "LEKBAL"
-#define CONTEST_OPPONENT_OTNAME_SASHA          "DEBORA"
-#define CONTEST_OPPONENT_NICKNAME_FRANKIE      "DEIBEL"
-#define CONTEST_OPPONENT_OTNAME_FRANKIE        "BORIS"
-#define CONTEST_OPPONENT_NICKNAME_HELEN        "WOHINGENAU"
-#define CONTEST_OPPONENT_OTNAME_HELEN          "DELIA"
-#endif //ENGLISH
+#define CONTEST_AI_TRAINER_ID 0xFFFF
 
 const struct ContestPokemon gContestOpponents[] = {
     [CONTEST_OPPONENT_JIMMY] = {
         .species = SPECIES_POOCHYENA,
-        .nickname = _(CONTEST_OPPONENT_NICKNAME_JIMMY),
-        .trainerName = _(CONTEST_OPPONENT_OTNAME_JIMMY),
+        .nickname = LANGUAGE_STRING("POOCHY", "FIFFI"),
+        .trainerName = LANGUAGE_STRING("JIMMY", "JIMMY"),
         .trainerGfxId = OBJ_EVENT_GFX_BOY_1,
         .aiFlags = CONTEST_AI_SET_1,
         .whichRank = CONTEST_RANK_NORMAL,
@@ -365,12 +123,12 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 4,
         .sheen = 50,
         .personality = 0,
-        .otId = 0xFFFF
+        .otId = CONTEST_AI_TRAINER_ID
     },
     [CONTEST_OPPONENT_EDITH] = {
         .species = SPECIES_ZIGZAGOON,
-        .nickname = _(CONTEST_OPPONENT_NICKNAME_EDITH),
-        .trainerName = _(CONTEST_OPPONENT_OTNAME_EDITH),
+        .nickname = LANGUAGE_STRING("ZIGOON", "ZIGGY"),
+        .trainerName = LANGUAGE_STRING("EDITH", "KLARA"),
         .trainerGfxId = OBJ_EVENT_GFX_GIRL_1,
         .aiFlags = CONTEST_AI_SET_2,
         .whichRank = CONTEST_RANK_NORMAL,
@@ -387,12 +145,12 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 2,
         .sheen = 60,
         .personality = 0,
-        .otId = 0xFFFF
+        .otId = CONTEST_AI_TRAINER_ID
     },
     [CONTEST_OPPONENT_EVAN] = {
         .species = SPECIES_DUSTOX,
-        .nickname = _(CONTEST_OPPONENT_NICKNAME_EVAN),
-        .trainerName = _(CONTEST_OPPONENT_OTNAME_EVAN),
+        .nickname = LANGUAGE_STRING("DUSTER", "DOXU"),
+        .trainerName = LANGUAGE_STRING("EVAN", "KARLO"),
         .trainerGfxId = OBJ_EVENT_GFX_LITTLE_BOY,
         .aiFlags = CONTEST_AI_SET_3,
         .whichRank = CONTEST_RANK_NORMAL,
@@ -409,12 +167,12 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 4,
         .sheen = 70,
         .personality = 0,
-        .otId = 0xFFFF
+        .otId = CONTEST_AI_TRAINER_ID
     },
     [CONTEST_OPPONENT_KELSEY] = {
         .species = SPECIES_SEEDOT,
-        .nickname = _(CONTEST_OPPONENT_NICKNAME_KELSEY),
-        .trainerName = _(CONTEST_OPPONENT_OTNAME_KELSEY),
+        .nickname = LANGUAGE_STRING("DOTS", "SAMINI"),
+        .trainerName = LANGUAGE_STRING("KELSEY", "TRUDI"),
         .trainerGfxId = OBJ_EVENT_GFX_WOMAN_1,
         .aiFlags = CONTEST_AI_SET_4,
         .whichRank = CONTEST_RANK_NORMAL,
@@ -431,12 +189,12 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 7,
         .sheen = 80,
         .personality = 0,
-        .otId = 0xFFFF
+        .otId = CONTEST_AI_TRAINER_ID
     },
     [CONTEST_OPPONENT_MADISON] = {
         .species = SPECIES_TAILLOW,
-        .nickname = _(CONTEST_OPPONENT_NICKNAME_MADISON),
-        .trainerName = _(CONTEST_OPPONENT_OTNAME_MADISON),
+        .nickname = LANGUAGE_STRING("TATAY", "SCHWALBI"),
+        .trainerName = LANGUAGE_STRING("MADISON", "HELENA"),
         .trainerGfxId = OBJ_EVENT_GFX_POKEFAN_F,
         .aiFlags = CONTEST_AI_SET_5,
         .whichRank = CONTEST_RANK_NORMAL,
@@ -453,12 +211,12 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 4,
         .sheen = 90,
         .personality = 0,
-        .otId = 0xFFFF
+        .otId = CONTEST_AI_TRAINER_ID
     },
     [CONTEST_OPPONENT_RAYMOND] = {
         .species = SPECIES_NINCADA,
-        .nickname = _(CONTEST_OPPONENT_NICKNAME_RAYMOND),
-        .trainerName = _(CONTEST_OPPONENT_OTNAME_RAYMOND),
+        .nickname = LANGUAGE_STRING("NINDA", "CADINJA"),
+        .trainerName = LANGUAGE_STRING("RAYMOND", "WILLI"),
         .trainerGfxId = OBJ_EVENT_GFX_BLACK_BELT,
         .aiFlags = CONTEST_AI_SET_6,
         .whichRank = CONTEST_RANK_NORMAL,
@@ -475,12 +233,12 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 8,
         .sheen = 100,
         .personality = 0,
-        .otId = 0xFFFF
+        .otId = CONTEST_AI_TRAINER_ID
     },
     [CONTEST_OPPONENT_GRANT] = {
         .species = SPECIES_SHROOMISH,
-        .nickname = _(CONTEST_OPPONENT_NICKNAME_GRANT),
-        .trainerName = _(CONTEST_OPPONENT_OTNAME_GRANT),
+        .nickname = LANGUAGE_STRING("SMISH", "KNILZLI"),
+        .trainerName = LANGUAGE_STRING("GRANT", "HARTMUT"),
         .trainerGfxId = OBJ_EVENT_GFX_YOUNGSTER,
         .aiFlags = CONTEST_AI_SET_7,
         .whichRank = CONTEST_RANK_NORMAL,
@@ -497,12 +255,12 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 2,
         .sheen = 50,
         .personality = 0,
-        .otId = 0xFFFF
+        .otId = CONTEST_AI_TRAINER_ID
     },
     [CONTEST_OPPONENT_PAIGE] = {
         .species = SPECIES_WINGULL,
-        .nickname = _(CONTEST_OPPONENT_NICKNAME_PAIGE),
-        .trainerName = _(CONTEST_OPPONENT_OTNAME_PAIGE),
+        .nickname = LANGUAGE_STRING("GULWEE", "WINGI"),
+        .trainerName = LANGUAGE_STRING("PAIGE", "CLAUDIA"),
         .trainerGfxId = OBJ_EVENT_GFX_WOMAN_4,
         .aiFlags = CONTEST_AI_SET_8,
         .whichRank = CONTEST_RANK_NORMAL,
@@ -519,12 +277,12 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 10,
         .sheen = 60,
         .personality = 0,
-        .otId = 0xFFFF
+        .otId = CONTEST_AI_TRAINER_ID
     },
     [CONTEST_OPPONENT_ALEC] = {
         .species = SPECIES_SLAKOTH,
-        .nickname = _(CONTEST_OPPONENT_NICKNAME_ALEC),
-        .trainerName = _(CONTEST_OPPONENT_OTNAME_ALEC),
+        .nickname = LANGUAGE_STRING("SLOKTH", "BLUMPI"),
+        .trainerName = LANGUAGE_STRING("ALEC", "ALEC"),
         .trainerGfxId = OBJ_EVENT_GFX_CAMPER,
         .aiFlags = CONTEST_AI_SET_9,
         .whichRank = CONTEST_RANK_NORMAL,
@@ -541,12 +299,12 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 18,
         .sheen = 70,
         .personality = 0,
-        .otId = 0xFFFF
+        .otId = CONTEST_AI_TRAINER_ID
     },
     [CONTEST_OPPONENT_SYDNEY] = {
         .species = SPECIES_WHISMUR,
-        .nickname = _(CONTEST_OPPONENT_NICKNAME_SYDNEY),
-        .trainerName = _(CONTEST_OPPONENT_OTNAME_SYDNEY),
+        .nickname = LANGUAGE_STRING("WHIRIS", "FLURMI"),
+        .trainerName = LANGUAGE_STRING("SYDNEY", "SILKE"),
         .trainerGfxId = OBJ_EVENT_GFX_LASS,
         .aiFlags = CONTEST_AI_SET_A,
         .whichRank = CONTEST_RANK_NORMAL,
@@ -563,12 +321,12 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 7,
         .sheen = 80,
         .personality = 0,
-        .otId = 0xFFFF
+        .otId = CONTEST_AI_TRAINER_ID
     },
     [CONTEST_OPPONENT_MORRIS] = {
         .species = SPECIES_MAKUHITA,
-        .nickname = _(CONTEST_OPPONENT_NICKNAME_MORRIS),
-        .trainerName = _(CONTEST_OPPONENT_OTNAME_MORRIS),
+        .nickname = LANGUAGE_STRING("MAHITA", "MAHITA"),
+        .trainerName = LANGUAGE_STRING("MORRIS", "PEER"),
         .trainerGfxId = OBJ_EVENT_GFX_SCHOOL_KID_M,
         .aiFlags = CONTEST_AI_SET_B,
         .whichRank = CONTEST_RANK_NORMAL,
@@ -585,12 +343,12 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 1,
         .sheen = 90,
         .personality = 0,
-        .otId = 0xFFFF
+        .otId = CONTEST_AI_TRAINER_ID
     },
     [CONTEST_OPPONENT_MARIAH] = {
         .species = SPECIES_ARON,
-        .nickname = _(CONTEST_OPPONENT_NICKNAME_MARIAH),
-        .trainerName = _(CONTEST_OPPONENT_OTNAME_MARIAH),
+        .nickname = LANGUAGE_STRING("RONAR", "STOLLI"),
+        .trainerName = LANGUAGE_STRING("MARIAH", "MARIA"),
         .trainerGfxId = OBJ_EVENT_GFX_GIRL_2,
         .aiFlags = CONTEST_AI_SET_C,
         .whichRank = CONTEST_RANK_NORMAL,
@@ -607,12 +365,12 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 2,
         .sheen = 100,
         .personality = 0,
-        .otId = 0xFFFF
+        .otId = CONTEST_AI_TRAINER_ID
     },
     [CONTEST_OPPONENT_RUSSELL] = {
         .species = SPECIES_ZUBAT,
-        .nickname = _(CONTEST_OPPONENT_NICKNAME_RUSSELL),
-        .trainerName = _(CONTEST_OPPONENT_OTNAME_RUSSELL),
+        .nickname = LANGUAGE_STRING("ZUTZU", "BLUTBAT"),
+        .trainerName = LANGUAGE_STRING("RUSSELL", "RUDOLF"),
         .trainerGfxId = OBJ_EVENT_GFX_MAN_3,
         .aiFlags = CONTEST_AI_SET_D,
         .whichRank = CONTEST_RANK_NORMAL,
@@ -629,12 +387,12 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 10,
         .sheen = 50,
         .personality = 0,
-        .otId = 0xFFFF
+        .otId = CONTEST_AI_TRAINER_ID
     },
     [CONTEST_OPPONENT_MELANIE] = {
         .species = SPECIES_GULPIN,
-        .nickname = _(CONTEST_OPPONENT_NICKNAME_MELANIE),
-        .trainerName = _(CONTEST_OPPONENT_OTNAME_MELANIE),
+        .nickname = LANGUAGE_STRING("GULIN", "SCHLUPPI"),
+        .trainerName = LANGUAGE_STRING("MELANIE", "MELANIE"),
         .trainerGfxId = OBJ_EVENT_GFX_TWIN,
         .aiFlags = CONTEST_AI_SET_E,
         .whichRank = CONTEST_RANK_NORMAL,
@@ -651,12 +409,12 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 5,
         .sheen = 60,
         .personality = 0,
-        .otId = 0xFFFF
+        .otId = CONTEST_AI_TRAINER_ID
     },
     [CONTEST_OPPONENT_CHANCE] = {
         .species = SPECIES_ELECTRIKE,
-        .nickname = _(CONTEST_OPPONENT_NICKNAME_CHANCE),
-        .trainerName = _(CONTEST_OPPONENT_OTNAME_CHANCE),
+        .nickname = LANGUAGE_STRING("RIKELEC", "FRIZZZEL"),
+        .trainerName = LANGUAGE_STRING("CHANCE", "BERTRAM"),
         .trainerGfxId = OBJ_EVENT_GFX_RICH_BOY,
         .aiFlags = CONTEST_AI_SET_F,
         .whichRank = CONTEST_RANK_NORMAL,
@@ -673,12 +431,12 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 1,
         .sheen = 70,
         .personality = 0,
-        .otId = 0xFFFF
+        .otId = CONTEST_AI_TRAINER_ID
     },
     [CONTEST_OPPONENT_KARINA] = {
         .species = SPECIES_ROSELIA,
-        .nickname = _(CONTEST_OPPONENT_NICKNAME_KARINA),
-        .trainerName = _(CONTEST_OPPONENT_OTNAME_KARINA),
+        .nickname = LANGUAGE_STRING("RELIA", "ROSALI"),
+        .trainerName = LANGUAGE_STRING("KARINA", "KARINA"),
         .trainerGfxId = OBJ_EVENT_GFX_PICNICKER,
         .aiFlags = CONTEST_AI_SET_10,
         .whichRank = CONTEST_RANK_SUPER,
@@ -695,12 +453,12 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 20,
         .sheen = 100,
         .personality = 0,
-        .otId = 0xFFFF
+        .otId = CONTEST_AI_TRAINER_ID
     },
     [CONTEST_OPPONENT_BOBBY] = {
         .species = SPECIES_DODUO,
-        .nickname = _(CONTEST_OPPONENT_NICKNAME_BOBBY),
-        .trainerName = _(CONTEST_OPPONENT_OTNAME_BOBBY),
+        .nickname = LANGUAGE_STRING("DUODO", "DOLDI"),
+        .trainerName = LANGUAGE_STRING("BOBBY", "BOBBY"),
         .trainerGfxId = OBJ_EVENT_GFX_RUNNING_TRIATHLETE_M,
         .aiFlags = CONTEST_AI_SET_2,
         .whichRank = CONTEST_RANK_SUPER,
@@ -717,12 +475,12 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 35,
         .sheen = 110,
         .personality = 0,
-        .otId = 0xFFFF
+        .otId = CONTEST_AI_TRAINER_ID
     },
     [CONTEST_OPPONENT_CLAIRE] = {
         .species = SPECIES_TRAPINCH,
-        .nickname = _(CONTEST_OPPONENT_NICKNAME_CLAIRE),
-        .trainerName = _(CONTEST_OPPONENT_OTNAME_CLAIRE),
+        .nickname = LANGUAGE_STRING("PINCHIN", "KNACKI"),
+        .trainerName = LANGUAGE_STRING("CLAIRE", "JUDITH"),
         .trainerGfxId = OBJ_EVENT_GFX_GIRL_1,
         .aiFlags = CONTEST_AI_SET_11,
         .whichRank = CONTEST_RANK_SUPER,
@@ -739,12 +497,12 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 25,
         .sheen = 120,
         .personality = 0,
-        .otId = 0xFFFF
+        .otId = CONTEST_AI_TRAINER_ID
     },
     [CONTEST_OPPONENT_WILLIE] = {
         .species = SPECIES_CACNEA,
-        .nickname = _(CONTEST_OPPONENT_NICKNAME_WILLIE),
-        .trainerName = _(CONTEST_OPPONENT_OTNAME_WILLIE),
+        .nickname = LANGUAGE_STRING("NACAC", "KOTUS"),
+        .trainerName = LANGUAGE_STRING("WILLIE", "HELMUT"),
         .trainerGfxId = OBJ_EVENT_GFX_LITTLE_BOY,
         .aiFlags = CONTEST_AI_SET_12,
         .whichRank = CONTEST_RANK_SUPER,
@@ -761,12 +519,12 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 25,
         .sheen = 130,
         .personality = 0,
-        .otId = 0xFFFF
+        .otId = CONTEST_AI_TRAINER_ID
     },
     [CONTEST_OPPONENT_CASSIDY] = {
         .species = SPECIES_SANDSHREW,
-        .nickname = _(CONTEST_OPPONENT_NICKNAME_CASSIDY),
-        .trainerName = _(CONTEST_OPPONENT_OTNAME_CASSIDY),
+        .nickname = LANGUAGE_STRING("SHRAND", "SADAN"),
+        .trainerName = LANGUAGE_STRING("CASSIDY", "BRITTA"),
         .trainerGfxId = OBJ_EVENT_GFX_POKEFAN_F,
         .aiFlags = CONTEST_AI_SET_13,
         .whichRank = CONTEST_RANK_SUPER,
@@ -783,12 +541,12 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 100,
         .sheen = 140,
         .personality = 0,
-        .otId = 0xFFFF
+        .otId = CONTEST_AI_TRAINER_ID
     },
     [CONTEST_OPPONENT_MORGAN] = {
         .species = SPECIES_BALTOY,
-        .nickname = _(CONTEST_OPPONENT_NICKNAME_MORGAN),
-        .trainerName = _(CONTEST_OPPONENT_OTNAME_MORGAN),
+        .nickname = LANGUAGE_STRING("TOYBAL", "PUPPIBAL"),
+        .trainerName = LANGUAGE_STRING("MORGAN", "TORBEN"),
         .trainerGfxId = OBJ_EVENT_GFX_BLACK_BELT,
         .aiFlags = CONTEST_AI_SET_14,
         .whichRank = CONTEST_RANK_SUPER,
@@ -805,12 +563,12 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 35,
         .sheen = 150,
         .personality = 0,
-        .otId = 0xFFFF
+        .otId = CONTEST_AI_TRAINER_ID
     },
     [CONTEST_OPPONENT_SUMMER] = {
         .species = SPECIES_NUMEL,
-        .nickname = _(CONTEST_OPPONENT_NICKNAME_SUMMER),
-        .trainerName = _(CONTEST_OPPONENT_OTNAME_SUMMER),
+        .nickname = LANGUAGE_STRING("LENUM", "CLAMAUK"),
+        .trainerName = LANGUAGE_STRING("SUMMER", "BIANKA"),
         .trainerGfxId = OBJ_EVENT_GFX_WOMAN_4,
         .aiFlags = CONTEST_AI_SET_15,
         .whichRank = CONTEST_RANK_SUPER,
@@ -827,12 +585,12 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 40,
         .sheen = 100,
         .personality = 0,
-        .otId = 0xFFFF
+        .otId = CONTEST_AI_TRAINER_ID
     },
     [CONTEST_OPPONENT_MILES] = {
         .species = SPECIES_SPINDA,
-        .nickname = _(CONTEST_OPPONENT_NICKNAME_MILES),
-        .trainerName = _(CONTEST_OPPONENT_OTNAME_MILES),
+        .nickname = LANGUAGE_STRING("SPININ", "SPIRRWIRR"),
+        .trainerName = LANGUAGE_STRING("MILES", "ALEX"),
         .trainerGfxId = OBJ_EVENT_GFX_CAMPER,
         .aiFlags = CONTEST_AI_SET_16,
         .whichRank = CONTEST_RANK_SUPER,
@@ -849,12 +607,12 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 25,
         .sheen = 110,
         .personality = 0,
-        .otId = 0xFFFF
+        .otId = CONTEST_AI_TRAINER_ID
     },
     [CONTEST_OPPONENT_AUDREY] = {
         .species = SPECIES_SWABLU,
-        .nickname = _(CONTEST_OPPONENT_NICKNAME_AUDREY),
-        .trainerName = _(CONTEST_OPPONENT_OTNAME_AUDREY),
+        .nickname = LANGUAGE_STRING("SWABY", "BLUPPF"),
+        .trainerName = LANGUAGE_STRING("AUDREY", "SABINE"),
         .trainerGfxId = OBJ_EVENT_GFX_LASS,
         .aiFlags = CONTEST_AI_SET_17,
         .whichRank = CONTEST_RANK_SUPER,
@@ -871,12 +629,12 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 25,
         .sheen = 120,
         .personality = 0,
-        .otId = 0xFFFF
+        .otId = CONTEST_AI_TRAINER_ID
     },
     [CONTEST_OPPONENT_AVERY] = {
         .species = SPECIES_LINOONE,
-        .nickname = _(CONTEST_OPPONENT_NICKNAME_AVERY),
-        .trainerName = _(CONTEST_OPPONENT_OTNAME_AVERY),
+        .nickname = LANGUAGE_STRING("NOONE", "DAKSIRAD"),
+        .trainerName = LANGUAGE_STRING("AVERY", "AUGUST"),
         .trainerGfxId = OBJ_EVENT_GFX_SCHOOL_KID_M,
         .aiFlags = CONTEST_AI_SET_A,
         .whichRank = CONTEST_RANK_SUPER,
@@ -893,12 +651,12 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 30,
         .sheen = 130,
         .personality = 0,
-        .otId = 0xFFFF
+        .otId = CONTEST_AI_TRAINER_ID
     },
     [CONTEST_OPPONENT_ARIANA] = {
         .species = SPECIES_KECLEON,
-        .nickname = _(CONTEST_OPPONENT_NICKNAME_ARIANA),
-        .trainerName = _(CONTEST_OPPONENT_OTNAME_ARIANA),
+        .nickname = LANGUAGE_STRING("KECON", "KECLI"),
+        .trainerName = LANGUAGE_STRING("ARIANA", "ARIANA"),
         .trainerGfxId = OBJ_EVENT_GFX_GIRL_2,
         .aiFlags = CONTEST_AI_SET_18,
         .whichRank = CONTEST_RANK_SUPER,
@@ -915,12 +673,12 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 35,
         .sheen = 140,
         .personality = 0,
-        .otId = 0xFFFF
+        .otId = CONTEST_AI_TRAINER_ID
     },
     [CONTEST_OPPONENT_ASHTON] = {
         .species = SPECIES_GOLDEEN,
-        .nickname = _(CONTEST_OPPONENT_NICKNAME_ASHTON),
-        .trainerName = _(CONTEST_OPPONENT_OTNAME_ASHTON),
+        .nickname = LANGUAGE_STRING("GOLDEN", "GOLDINCHEN"),
+        .trainerName = LANGUAGE_STRING("ASHTON", "TONI"),
         .trainerGfxId = OBJ_EVENT_GFX_MAN_3,
         .aiFlags = CONTEST_AI_SET_19,
         .whichRank = CONTEST_RANK_SUPER,
@@ -937,12 +695,12 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 25,
         .sheen = 150,
         .personality = 0,
-        .otId = 0xFFFF
+        .otId = CONTEST_AI_TRAINER_ID
     },
     [CONTEST_OPPONENT_SANDRA] = {
         .species = SPECIES_BARBOACH,
-        .nickname = _(CONTEST_OPPONENT_NICKNAME_SANDRA),
-        .trainerName = _(CONTEST_OPPONENT_OTNAME_SANDRA),
+        .nickname = LANGUAGE_STRING("BOBOACH", "SCHMERBSE"),
+        .trainerName = LANGUAGE_STRING("SANDRA", "SUSI"),
         .trainerGfxId = OBJ_EVENT_GFX_TWIN,
         .aiFlags = CONTEST_AI_SET_1A,
         .whichRank = CONTEST_RANK_SUPER,
@@ -959,12 +717,12 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 15,
         .sheen = 100,
         .personality = 0,
-        .otId = 0xFFFF
+        .otId = CONTEST_AI_TRAINER_ID
     },
     [CONTEST_OPPONENT_CARSON] = {
         .species = SPECIES_SKARMORY,
-        .nickname = _(CONTEST_OPPONENT_NICKNAME_CARSON),
-        .trainerName = _(CONTEST_OPPONENT_OTNAME_CARSON),
+        .nickname = LANGUAGE_STRING("CORPY", "KREBSILI"),
+        .trainerName = LANGUAGE_STRING("CARSON", "CLEMENS"),
         .trainerGfxId = OBJ_EVENT_GFX_YOUNGSTER,
         .aiFlags = CONTEST_AI_SET_1B,
         .whichRank = CONTEST_RANK_SUPER,
@@ -981,12 +739,12 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 20,
         .sheen = 110,
         .personality = 0,
-        .otId = 0xFFFF
+        .otId = CONTEST_AI_TRAINER_ID
     },
     [CONTEST_OPPONENT_KATRINA] = {
         .species = SPECIES_LOTAD,
-        .nickname = _(CONTEST_OPPONENT_NICKNAME_KATRINA),
-        .trainerName = _(CONTEST_OPPONENT_OTNAME_KATRINA),
+        .nickname = LANGUAGE_STRING("TADO", "URLOTZO"),
+        .trainerName = LANGUAGE_STRING("KATRINA", "KATRIN"),
         .trainerGfxId = OBJ_EVENT_GFX_WOMAN_1,
         .aiFlags = CONTEST_AI_SET_1C,
         .whichRank = CONTEST_RANK_SUPER,
@@ -1003,12 +761,12 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 75,
         .sheen = 120,
         .personality = 0,
-        .otId = 0xFFFF
+        .otId = CONTEST_AI_TRAINER_ID
     },
     [CONTEST_OPPONENT_RONNIE] = {
         .species = SPECIES_LAIRON,
-        .nickname = _(CONTEST_OPPONENT_NICKNAME_RONNIE),
-        .trainerName = _(CONTEST_OPPONENT_OTNAME_RONNIE),
+        .nickname = LANGUAGE_STRING("LAIRN", "STROLLAK"),
+        .trainerName = LANGUAGE_STRING("RONNIE", "ACHIM"),
         .trainerGfxId = OBJ_EVENT_GFX_HIKER,
         .aiFlags = CONTEST_AI_SET_1D,
         .whichRank = CONTEST_RANK_HYPER,
@@ -1025,12 +783,12 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 90,
         .sheen = 200,
         .personality = 0,
-        .otId = 0xFFFF
+        .otId = CONTEST_AI_TRAINER_ID
     },
     [CONTEST_OPPONENT_CLAUDIA] = {
         .species = SPECIES_NUZLEAF,
-        .nickname = _(CONTEST_OPPONENT_NICKNAME_CLAUDIA),
-        .trainerName = _(CONTEST_OPPONENT_OTNAME_CLAUDIA),
+        .nickname = LANGUAGE_STRING("NUZLE", "BLASNI"),
+        .trainerName = LANGUAGE_STRING("CLAUDIA", "GABI"),
         .trainerGfxId = OBJ_EVENT_GFX_GIRL_1,
         .aiFlags = CONTEST_AI_SET_2,
         .whichRank = CONTEST_RANK_HYPER,
@@ -1047,12 +805,12 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 70,
         .sheen = 210,
         .personality = 0,
-        .otId = 0xFFFF
+        .otId = CONTEST_AI_TRAINER_ID
     },
     [CONTEST_OPPONENT_ELIAS] = {
         .species = SPECIES_NINJASK,
-        .nickname = _(CONTEST_OPPONENT_NICKNAME_ELIAS),
-        .trainerName = _(CONTEST_OPPONENT_OTNAME_ELIAS),
+        .nickname = LANGUAGE_STRING("NINAS", "ASKINJA"),
+        .trainerName = LANGUAGE_STRING("ELIAS", "ROLF"),
         .trainerGfxId = OBJ_EVENT_GFX_LITTLE_BOY,
         .aiFlags = CONTEST_AI_SET_11,
         .whichRank = CONTEST_RANK_HYPER,
@@ -1069,12 +827,12 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 70,
         .sheen = 220,
         .personality = 0,
-        .otId = 0xFFFF
+        .otId = CONTEST_AI_TRAINER_ID
     },
     [CONTEST_OPPONENT_JADE] = {
         .species = SPECIES_SWELLOW,
-        .nickname = _(CONTEST_OPPONENT_NICKNAME_JADE),
-        .trainerName = _(CONTEST_OPPONENT_OTNAME_JADE),
+        .nickname = LANGUAGE_STRING("WELOW", "SCHWALLO"),
+        .trainerName = LANGUAGE_STRING("JADE", "ELSE"),
         .trainerGfxId = OBJ_EVENT_GFX_POKEFAN_F,
         .aiFlags = CONTEST_AI_SET_12,
         .whichRank = CONTEST_RANK_HYPER,
@@ -1091,12 +849,12 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 40,
         .sheen = 230,
         .personality = 0,
-        .otId = 0xFFFF
+        .otId = CONTEST_AI_TRAINER_ID
     },
     [CONTEST_OPPONENT_FRANCIS] = {
         .species = SPECIES_MIGHTYENA,
-        .nickname = _(CONTEST_OPPONENT_NICKNAME_FRANCIS),
-        .trainerName = _(CONTEST_OPPONENT_OTNAME_FRANCIS),
+        .nickname = LANGUAGE_STRING("YENA", "JÄNAGI"),
+        .trainerName = LANGUAGE_STRING("FRANCIS", "FRANK"),
         .trainerGfxId = OBJ_EVENT_GFX_BLACK_BELT,
         .aiFlags = CONTEST_AI_SET_5,
         .whichRank = CONTEST_RANK_HYPER,
@@ -1113,12 +871,12 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 70,
         .sheen = 240,
         .personality = 0,
-        .otId = 0xFFFF
+        .otId = CONTEST_AI_TRAINER_ID
     },
     [CONTEST_OPPONENT_ALISHA] = {
         .species = SPECIES_BEAUTIFLY,
-        .nickname = _(CONTEST_OPPONENT_NICKNAME_ALISHA),
-        .trainerName = _(CONTEST_OPPONENT_OTNAME_ALISHA),
+        .nickname = LANGUAGE_STRING("TIFLY", "PAPINILLI"),
+        .trainerName = LANGUAGE_STRING("ALISHA", "ANNA"),
         .trainerGfxId = OBJ_EVENT_GFX_WOMAN_4,
         .aiFlags = CONTEST_AI_SET_1E,
         .whichRank = CONTEST_RANK_HYPER,
@@ -1135,12 +893,12 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 100,
         .sheen = 250,
         .personality = 0,
-        .otId = 0xFFFF
+        .otId = CONTEST_AI_TRAINER_ID
     },
     [CONTEST_OPPONENT_SAUL] = {
         .species = SPECIES_SEAKING,
-        .nickname = _(CONTEST_OPPONENT_NICKNAME_SAUL),
-        .trainerName = _(CONTEST_OPPONENT_OTNAME_SAUL),
+        .nickname = LANGUAGE_STRING("KINGSEA", "KINGOLA"),
+        .trainerName = LANGUAGE_STRING("SAUL", "KONRAD"),
         .trainerGfxId = OBJ_EVENT_GFX_CAMPER,
         .aiFlags = CONTEST_AI_SET_1F,
         .whichRank = CONTEST_RANK_HYPER,
@@ -1157,12 +915,12 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 90,
         .sheen = 200,
         .personality = 0,
-        .otId = 0xFFFF
+        .otId = CONTEST_AI_TRAINER_ID
     },
     [CONTEST_OPPONENT_FELICIA] = {
         .species = SPECIES_CAMERUPT,
-        .nickname = _(CONTEST_OPPONENT_NICKNAME_FELICIA),
-        .trainerName = _(CONTEST_OPPONENT_OTNAME_FELICIA),
+        .nickname = LANGUAGE_STRING("ERUPAM", "ERUPTAM"),
+        .trainerName = LANGUAGE_STRING("FELICIA", "LUISE"),
         .trainerGfxId = OBJ_EVENT_GFX_LASS,
         .aiFlags = CONTEST_AI_SET_16,
         .whichRank = CONTEST_RANK_HYPER,
@@ -1179,12 +937,12 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 65,
         .sheen = 210,
         .personality = 0,
-        .otId = 0xFFFF
+        .otId = CONTEST_AI_TRAINER_ID
     },
     [CONTEST_OPPONENT_EMILIO] = {
         .species = SPECIES_MACHOP,
-        .nickname = _(CONTEST_OPPONENT_NICKNAME_EMILIO),
-        .trainerName = _(CONTEST_OPPONENT_OTNAME_EMILIO),
+        .nickname = LANGUAGE_STRING("CHOPAM", "OLLOMA"),
+        .trainerName = LANGUAGE_STRING("EMILIO", "MICHAEL"),
         .trainerGfxId = OBJ_EVENT_GFX_SCHOOL_KID_M,
         .aiFlags = CONTEST_AI_SET_20,
         .whichRank = CONTEST_RANK_HYPER,
@@ -1201,12 +959,12 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 50,
         .sheen = 220,
         .personality = 0,
-        .otId = 0xFFFF
+        .otId = CONTEST_AI_TRAINER_ID
     },
     [CONTEST_OPPONENT_KARLA] = {
         .species = SPECIES_LOMBRE,
-        .nickname = _(CONTEST_OPPONENT_NICKNAME_KARLA),
-        .trainerName = _(CONTEST_OPPONENT_OTNAME_KARLA),
+        .nickname = LANGUAGE_STRING("LOMBE", "OMBRE"),
+        .trainerName = LANGUAGE_STRING("KARLA", "ANIKA"),
         .trainerGfxId = OBJ_EVENT_GFX_GIRL_2,
         .aiFlags = CONTEST_AI_SET_A,
         .whichRank = CONTEST_RANK_HYPER,
@@ -1223,12 +981,12 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 70,
         .sheen = 230,
         .personality = 0,
-        .otId = 0xFFFF
+        .otId = CONTEST_AI_TRAINER_ID
     },
     [CONTEST_OPPONENT_DARRYL] = {
         .species = SPECIES_SEVIPER,
-        .nickname = _(CONTEST_OPPONENT_NICKNAME_DARRYL),
-        .trainerName = _(CONTEST_OPPONENT_OTNAME_DARRYL),
+        .nickname = LANGUAGE_STRING("VIPES", "PITISVI"),
+        .trainerName = LANGUAGE_STRING("DARRYL", "DETLEF"),
         .trainerGfxId = OBJ_EVENT_GFX_MAN_3,
         .aiFlags = CONTEST_AI_SET_18,
         .whichRank = CONTEST_RANK_HYPER,
@@ -1245,12 +1003,12 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 100,
         .sheen = 240,
         .personality = 0,
-        .otId = 0xFFFF
+        .otId = CONTEST_AI_TRAINER_ID
     },
     [CONTEST_OPPONENT_SELENA] = {
         .species = SPECIES_WAILMER,
-        .nickname = _(CONTEST_OPPONENT_NICKNAME_SELENA),
-        .trainerName = _(CONTEST_OPPONENT_OTNAME_SELENA),
+        .nickname = LANGUAGE_STRING("MERAIL", "WAILA"),
+        .trainerName = LANGUAGE_STRING("SELENA", "XENIA"),
         .trainerGfxId = OBJ_EVENT_GFX_EXPERT_F,
         .aiFlags = CONTEST_AI_SET_19,
         .whichRank = CONTEST_RANK_HYPER,
@@ -1267,12 +1025,12 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 30,
         .sheen = 250,
         .personality = 0,
-        .otId = 0xFFFF
+        .otId = CONTEST_AI_TRAINER_ID
     },
     [CONTEST_OPPONENT_NOEL] = {
         .species = SPECIES_MAGIKARP,
-        .nickname = _(CONTEST_OPPONENT_NICKNAME_NOEL),
-        .trainerName = _(CONTEST_OPPONENT_OTNAME_NOEL),
+        .nickname = LANGUAGE_STRING("KARPAG", "KARDORPA"),
+        .trainerName = LANGUAGE_STRING("NOEL", "FLORIAN"),
         .trainerGfxId = OBJ_EVENT_GFX_YOUNGSTER,
         .aiFlags = CONTEST_AI_SET_1A,
         .whichRank = CONTEST_RANK_HYPER,
@@ -1289,12 +1047,12 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 160,
         .sheen = 255,
         .personality = 0,
-        .otId = 0xFFFF
+        .otId = CONTEST_AI_TRAINER_ID
     },
     [CONTEST_OPPONENT_LACEY] = {
         .species = SPECIES_LUNATONE,
-        .nickname = _(CONTEST_OPPONENT_NICKNAME_LACEY),
-        .trainerName = _(CONTEST_OPPONENT_OTNAME_LACEY),
+        .nickname = LANGUAGE_STRING("LUNONE", "LUNA"),
+        .trainerName = LANGUAGE_STRING("LACEY", "DIANA"),
         .trainerGfxId = OBJ_EVENT_GFX_WOMAN_1,
         .aiFlags = CONTEST_AI_SET_21,
         .whichRank = CONTEST_RANK_HYPER,
@@ -1311,12 +1069,12 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 50,
         .sheen = 210,
         .personality = 0,
-        .otId = 0xFFFF
+        .otId = CONTEST_AI_TRAINER_ID
     },
     [CONTEST_OPPONENT_CORBIN] = {
         .species = SPECIES_PELIPPER,
-        .nickname = _(CONTEST_OPPONENT_NICKNAME_CORBIN),
-        .trainerName = _(CONTEST_OPPONENT_OTNAME_CORBIN),
+        .nickname = LANGUAGE_STRING("PELIPE", "PEPE"),
+        .trainerName = LANGUAGE_STRING("CORBIN", "LUTZ"),
         .trainerGfxId = OBJ_EVENT_GFX_MANIAC,
         .aiFlags = CONTEST_AI_SET_F,
         .whichRank = CONTEST_RANK_HYPER,
@@ -1333,12 +1091,12 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 35,
         .sheen = 220,
         .personality = 0,
-        .otId = 0xFFFF
+        .otId = CONTEST_AI_TRAINER_ID
     },
     [CONTEST_OPPONENT_JUSTINA] = {
         .species = SPECIES_GYARADOS,
-        .nickname = _(CONTEST_OPPONENT_NICKNAME_JUSTINA),
-        .trainerName = _(CONTEST_OPPONENT_OTNAME_JUSTINA),
+        .nickname = LANGUAGE_STRING("RADOS", "GARADI"),
+        .trainerName = LANGUAGE_STRING("JUSTINA", "JASMIN"),
         .trainerGfxId = OBJ_EVENT_GFX_PICNICKER,
         .aiFlags = CONTEST_AI_SET_1D,
         .whichRank = CONTEST_RANK_MASTER,
@@ -1355,12 +1113,12 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 160,
         .sheen = 255,
         .personality = 0,
-        .otId = 0xFFFF
+        .otId = CONTEST_AI_TRAINER_ID
     },
     [CONTEST_OPPONENT_RALPH] = {
         .species = SPECIES_LOUDRED,
-        .nickname = _(CONTEST_OPPONENT_NICKNAME_RALPH),
-        .trainerName = _(CONTEST_OPPONENT_OTNAME_RALPH),
+        .nickname = LANGUAGE_STRING("LOUDERD", "KRAKEEL"),
+        .trainerName = LANGUAGE_STRING("RALPH", "GERT"),
         .trainerGfxId = OBJ_EVENT_GFX_EXPERT_M,
         .aiFlags = CONTEST_AI_SET_2,
         .whichRank = CONTEST_RANK_MASTER,
@@ -1377,12 +1135,12 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 160,
         .sheen = 255,
         .personality = 0,
-        .otId = 0xFFFF
+        .otId = CONTEST_AI_TRAINER_ID
     },
     [CONTEST_OPPONENT_ROSA] = {
         .species = SPECIES_DELCATTY,
-        .nickname = _(CONTEST_OPPONENT_NICKNAME_ROSA),
-        .trainerName = _(CONTEST_OPPONENT_OTNAME_ROSA),
+        .nickname = LANGUAGE_STRING("CATTED", "ENEKOTO"),
+        .trainerName = LANGUAGE_STRING("ROSA", "ROSA"),
         .trainerGfxId = OBJ_EVENT_GFX_GIRL_1,
         .aiFlags = CONTEST_AI_SET_11,
         .whichRank = CONTEST_RANK_MASTER,
@@ -1399,12 +1157,12 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 60,
         .sheen = 255,
         .personality = 0,
-        .otId = 0xFFFF
+        .otId = CONTEST_AI_TRAINER_ID
     },
     [CONTEST_OPPONENT_KEATON] = {
         .species = SPECIES_SLAKING,
-        .nickname = _(CONTEST_OPPONENT_NICKNAME_KEATON),
-        .trainerName = _(CONTEST_OPPONENT_OTNAME_KEATON),
+        .nickname = LANGUAGE_STRING("SLING", "ASSIMAX"),
+        .trainerName = LANGUAGE_STRING("KEATON", "KURT"),
         .trainerGfxId = OBJ_EVENT_GFX_LITTLE_BOY,
         .aiFlags = CONTEST_AI_SET_12,
         .whichRank = CONTEST_RANK_MASTER,
@@ -1421,12 +1179,12 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 150,
         .sheen = 255,
         .personality = 0,
-        .otId = 0xFFFF
+        .otId = CONTEST_AI_TRAINER_ID
     },
     [CONTEST_OPPONENT_MAYRA] = {
         .species = SPECIES_ALTARIA,
-        .nickname = _(CONTEST_OPPONENT_NICKNAME_MAYRA),
-        .trainerName = _(CONTEST_OPPONENT_OTNAME_MAYRA),
+        .nickname = LANGUAGE_STRING("TARIA", "RIA"),
+        .trainerName = LANGUAGE_STRING("MAYRA", "SONJA"),
         .trainerGfxId = OBJ_EVENT_GFX_POKEFAN_F,
         .aiFlags = CONTEST_AI_SET_5,
         .whichRank = CONTEST_RANK_MASTER,
@@ -1443,12 +1201,12 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 90,
         .sheen = 255,
         .personality = 0,
-        .otId = 0xFFFF
+        .otId = CONTEST_AI_TRAINER_ID
     },
     [CONTEST_OPPONENT_LAMAR] = {
         .species = SPECIES_KIRLIA,
-        .nickname = _(CONTEST_OPPONENT_NICKNAME_LAMAR),
-        .trainerName = _(CONTEST_OPPONENT_OTNAME_LAMAR),
+        .nickname = LANGUAGE_STRING("SHEDJA", "EXUVINJA"),
+        .trainerName = LANGUAGE_STRING("LAMAR", "SÖNKE"),
         .trainerGfxId = OBJ_EVENT_GFX_RICH_BOY,
         .aiFlags = CONTEST_AI_SET_1E,
         .whichRank = CONTEST_RANK_MASTER,
@@ -1465,12 +1223,12 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 80,
         .sheen = 255,
         .personality = 0,
-        .otId = 0xFFFF
+        .otId = CONTEST_AI_TRAINER_ID
     },
     [CONTEST_OPPONENT_AUBREY] = {
         .species = SPECIES_VILEPLUME,
-        .nickname = _(CONTEST_OPPONENT_NICKNAME_AUBREY),
-        .trainerName = _(CONTEST_OPPONENT_OTNAME_AUBREY),
+        .nickname = LANGUAGE_STRING("PLUMILE", "BLUMIEFT"),
+        .trainerName = LANGUAGE_STRING("AUBREY", "MAGDA"),
         .trainerGfxId = OBJ_EVENT_GFX_WOMAN_4,
         .aiFlags = CONTEST_AI_SET_1F,
         .whichRank = CONTEST_RANK_MASTER,
@@ -1487,12 +1245,12 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 40,
         .sheen = 255,
         .personality = 0,
-        .otId = 0xFFFF
+        .otId = CONTEST_AI_TRAINER_ID
     },
     [CONTEST_OPPONENT_NIGEL] = {
         .species = SPECIES_DUSKULL,
-        .nickname = _(CONTEST_OPPONENT_NICKNAME_NIGEL),
-        .trainerName = _(CONTEST_OPPONENT_OTNAME_NIGEL),
+        .nickname = LANGUAGE_STRING("KULLUSK", "WANDELBOLD"),
+        .trainerName = LANGUAGE_STRING("NIGEL", "SASCHA"),
         .trainerGfxId = OBJ_EVENT_GFX_CAMPER,
         .aiFlags = CONTEST_AI_SET_16,
         .whichRank = CONTEST_RANK_MASTER,
@@ -1509,12 +1267,12 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 160,
         .sheen = 255,
         .personality = 0,
-        .otId = 0xFFFF
+        .otId = CONTEST_AI_TRAINER_ID
     },
     [CONTEST_OPPONENT_CAMILLE] = {
         .species = SPECIES_XATU,
-        .nickname = _(CONTEST_OPPONENT_NICKNAME_CAMILLE),
-        .trainerName = _(CONTEST_OPPONENT_OTNAME_CAMILLE),
+        .nickname = LANGUAGE_STRING("UTAN", "TUMANI"),
+        .trainerName = LANGUAGE_STRING("CAMILLE", "MILA"),
         .trainerGfxId = OBJ_EVENT_GFX_LASS,
         .aiFlags = CONTEST_AI_SET_20,
         .whichRank = CONTEST_RANK_MASTER,
@@ -1531,12 +1289,12 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 170,
         .sheen = 255,
         .personality = 0,
-        .otId = 0xFFFF
+        .otId = CONTEST_AI_TRAINER_ID
     },
     [CONTEST_OPPONENT_DEON] = {
         .species = SPECIES_SHARPEDO,
-        .nickname = _(CONTEST_OPPONENT_NICKNAME_DEON),
-        .trainerName = _(CONTEST_OPPONENT_OTNAME_DEON),
+        .nickname = LANGUAGE_STRING("PEDOS", "HAITODO"),
+        .trainerName = LANGUAGE_STRING("DEON", "KNUT"),
         .trainerGfxId = OBJ_EVENT_GFX_SCHOOL_KID_M,
         .aiFlags = CONTEST_AI_SET_A,
         .whichRank = CONTEST_RANK_MASTER,
@@ -1553,12 +1311,12 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 100,
         .sheen = 255,
         .personality = 0,
-        .otId = 0xFFFF
+        .otId = CONTEST_AI_TRAINER_ID
     },
     [CONTEST_OPPONENT_JANELLE] = {
         .species = SPECIES_LUVDISC,
-        .nickname = _(CONTEST_OPPONENT_NICKNAME_JANELLE),
-        .trainerName = _(CONTEST_OPPONENT_OTNAME_JANELLE),
+        .nickname = LANGUAGE_STRING("LUVIS", "KUSSLIEB"),
+        .trainerName = LANGUAGE_STRING("JANELLE", "INCA"),
         .trainerGfxId = OBJ_EVENT_GFX_GIRL_2,
         .aiFlags = CONTEST_AI_SET_18,
         .whichRank = CONTEST_RANK_MASTER,
@@ -1575,12 +1333,12 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 190,
         .sheen = 255,
         .personality = 0,
-        .otId = 0xFFFF
+        .otId = CONTEST_AI_TRAINER_ID
     },
     [CONTEST_OPPONENT_HEATH] = {
         .species = SPECIES_HERACROSS,
-        .nickname = _(CONTEST_OPPONENT_NICKNAME_HEATH),
-        .trainerName = _(CONTEST_OPPONENT_OTNAME_HEATH),
+        .nickname = LANGUAGE_STRING("HEROSS", "SKARAB"),
+        .trainerName = LANGUAGE_STRING("HEATH", "FELIX"),
         .trainerGfxId = OBJ_EVENT_GFX_MAN_3,
         .aiFlags = CONTEST_AI_SET_19,
         .whichRank = CONTEST_RANK_MASTER,
@@ -1597,12 +1355,12 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 140,
         .sheen = 255,
         .personality = 0,
-        .otId = 0xFFFF
+        .otId = CONTEST_AI_TRAINER_ID
     },
     [CONTEST_OPPONENT_SASHA] = {
         .species = SPECIES_ELECTRODE,
-        .nickname = _(CONTEST_OPPONENT_NICKNAME_SASHA),
-        .trainerName = _(CONTEST_OPPONENT_OTNAME_SASHA),
+        .nickname = LANGUAGE_STRING("RODLECT", "LEKBAL"),
+        .trainerName = LANGUAGE_STRING("SASHA", "DEBORA"),
         .trainerGfxId = OBJ_EVENT_GFX_TWIN,
         .aiFlags = CONTEST_AI_SET_1A,
         .whichRank = CONTEST_RANK_MASTER,
@@ -1619,12 +1377,12 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 50,
         .sheen = 255,
         .personality = 0,
-        .otId = 0xFFFF
+        .otId = CONTEST_AI_TRAINER_ID
     },
     [CONTEST_OPPONENT_FRANKIE] = {
         .species = SPECIES_PICHU,
-        .nickname = _(CONTEST_OPPONENT_NICKNAME_FRANKIE),
-        .trainerName = _(CONTEST_OPPONENT_OTNAME_FRANKIE),
+        .nickname = LANGUAGE_STRING("CHUPY", "DEIBEL"),
+        .trainerName = LANGUAGE_STRING("FRANKIE", "BORIS"),
         .trainerGfxId = OBJ_EVENT_GFX_YOUNGSTER,
         .aiFlags = CONTEST_AI_SET_21,
         .whichRank = CONTEST_RANK_MASTER,
@@ -1641,12 +1399,12 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 120,
         .sheen = 255,
         .personality = 0,
-        .otId = 0xFFFF
+        .otId = CONTEST_AI_TRAINER_ID
     },
     [CONTEST_OPPONENT_HELEN] = {
         .species = SPECIES_WOBBUFFET,
-        .nickname = _(CONTEST_OPPONENT_NICKNAME_HELEN),
-        .trainerName = _(CONTEST_OPPONENT_OTNAME_HELEN),
+        .nickname = LANGUAGE_STRING("WOBET", "WOHINGENAU"),
+        .trainerName = LANGUAGE_STRING("HELEN", "DELIA"),
         .trainerGfxId = OBJ_EVENT_GFX_WOMAN_1,
         .aiFlags = CONTEST_AI_SET_F,
         .whichRank = CONTEST_RANK_MASTER,
@@ -1663,6 +1421,6 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 210,
         .sheen = 255,
         .personality = 0,
-        .otId = 0xFFFF
+        .otId = CONTEST_AI_TRAINER_ID
     },
 };
