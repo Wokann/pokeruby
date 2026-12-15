@@ -688,21 +688,21 @@ static void SetFlashScanlineEffectWindowBoundary(u16 *dest, u32 y, s32 left, s32
 
 static void SetFlashScanlineEffectWindowBoundaries(u16 *dest, s32 centerX, s32 centerY, s32 radius)
 {
-    s32 r = radius;
-    s32 v2 = radius;
-    s32 v3 = 0;
-    while (r >= v3)
+    s32 x = radius;
+    s32 error = radius;
+    s32 y = 0;
+    while (x >= y)
     {
-        SetFlashScanlineEffectWindowBoundary(dest, centerY - v3, centerX - r, centerX + r);
-        SetFlashScanlineEffectWindowBoundary(dest, centerY + v3, centerX - r, centerX + r);
-        SetFlashScanlineEffectWindowBoundary(dest, centerY - r, centerX - v3, centerX + v3);
-        SetFlashScanlineEffectWindowBoundary(dest, centerY + r, centerX - v3, centerX + v3);
-        v2 -= (v3 * 2) - 1;
-        v3++;
-        if (v2 < 0)
+        SetFlashScanlineEffectWindowBoundary(dest, centerY - y, centerX - x, centerX + x);
+        SetFlashScanlineEffectWindowBoundary(dest, centerY + y, centerX - x, centerX + x);
+        SetFlashScanlineEffectWindowBoundary(dest, centerY - x, centerX - y, centerX + y);
+        SetFlashScanlineEffectWindowBoundary(dest, centerY + x, centerX - y, centerX + y);
+        error -= (y * 2) - 1;
+        y++;
+        if (error < 0)
         {
-            v2 += 2 * (r - 1);
-            r--;
+            error += 2 * (x - 1);
+            x--;
         }
     }
 }
