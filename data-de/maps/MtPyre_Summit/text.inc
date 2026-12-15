@@ -96,7 +96,7 @@ MtPyre_Summit_Text_AskAgainToReturnBlueOrb: @ 81B56AB
 	.string "Du wirst die BLAUE KUGEL an ihren Platz\n"
 	.string "zurückbringen, ja?$"
 
-UnknownString_81B5739: @ 81B5739
+MtPyre_Summit_Text_PlayerHandedOverBlueOrb: @ 81B5739
 	.string "{PLAYER} gibt der alten Frau die\n"
 	.string "BLAUE KUGEL.$"
 
@@ -262,7 +262,7 @@ MtPyre_Summit_Text_AskAgainToReturnRedOrb:: @ 81B62E7
 	.string "Du wirst die ROTE KUGEL an ihren Platz\n"
 	.string "zurückbringen, ja?$"
 
-UnknownString_81B6374: @ 81B6374
+MtPyre_Summit_Text_PlayerHandedOverRedOrb: @ 81B6374
 	.string "{PLAYER} gibt der alten Frau die\n"
 	.string "ROTE KUGEL.$"
 

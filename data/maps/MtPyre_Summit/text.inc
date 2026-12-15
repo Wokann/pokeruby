@@ -90,7 +90,7 @@ MtPyre_Summit_Text_AskAgainToReturnBlueOrb: @ 81B56AB
 	.string "You will return the BLUE ORB to its\n"
 	.string "rightful place, yes?$"
 
-UnknownString_81B5739: @ 81B5739
+MtPyre_Summit_Text_PlayerHandedOverBlueOrb: @ 81B5739
 	.string "{PLAYER} handed the BLUE ORB to the\n"
 	.string "old woman.$"
 
@@ -247,7 +247,7 @@ MtPyre_Summit_Text_AskAgainToReturnRedOrb:: @ 81B62E7
 	.string "You will return the RED ORB to its\n"
 	.string "rightful place, yes?$"
 
-UnknownString_81B6374: @ 81B6374
+MtPyre_Summit_Text_PlayerHandedOverRedOrb: @ 81B6374
 	.string "{PLAYER} handed the RED ORB to the\n"
 	.string "old woman.$"
 
