@@ -52,13 +52,13 @@ u8 gDexCryScreenState;
 
 // data/pokedex_cry_screen.o
 
-static const u16 sCryMeterNeedle_Pal[] = INCBIN_U16("graphics/pokedex/cry_meter_needle.gbapal");
-static const u8 sCryMeterNeedle_Gfx[] = INCBIN_U8("graphics/pokedex/cry_meter_needle.4bpp");
+static const u16 sCryMeterNeedle_Pal[] = INCGFX_U16("graphics/pokedex/cry_meter_needle.png", ".gbapal");
+static const u8 sCryMeterNeedle_Gfx[] = INCGFX_U8("graphics/pokedex/cry_meter_needle.png", ".4bpp");
 
 #if ENGLISH
 const u16 gCryMeter_Tilemap[] = INCBIN_U16("graphics/pokedex/cry_meter_map.bin");
-const u16 gCryMeter_Pal[] = INCBIN_U16("graphics/pokedex/cry_meter.gbapal");
-const u8 gCryMeter_Gfx[] = INCBIN_U8("graphics/pokedex/cry_meter.4bpp.lz");
+const u16 gCryMeter_Pal[] = INCGFX_U16("graphics/pokedex/cry_meter.png", ".gbapal");
+const u8 gCryMeter_Gfx[] = INCGFX_U8("graphics/pokedex/cry_meter.png", ".4bpp.lz");
 #else
 extern const u16 gCryMeter_Tilemap[];
 extern const u16 gCryMeter_Pal[];
@@ -151,8 +151,8 @@ static const u16 sWaveformOffsets[][72] = {
 
 static struct PokedexCryScreen * const sDexCryScreen = &ePokedexCryScreen;
 
-static const u16 sCryScreenBg_Pal[] = INCBIN_U16("graphics/pokedex/cry_screen_bg.gbapal");
-static const u16 sCryScreenBg_Gfx[] = INCBIN_U16("graphics/pokedex/cry_screen_bg.4bpp");
+static const u16 sCryScreenBg_Pal[] = INCGFX_U16("graphics/pokedex/cry_screen_bg.pal", ".gbapal");
+static const u16 sCryScreenBg_Gfx[] = INCGFX_U16("graphics/pokedex/cry_screen_bg.png", ".4bpp");
 
 static const u8 sWaveformTileDataNybbleMasks[] = {0xF0, 0x0F};
 
