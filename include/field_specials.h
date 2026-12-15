@@ -1,6 +1,8 @@
 #ifndef GUARD_FIELD_SPECIALS_H
 #define GUARD_FIELD_SPECIALS_H
 
+#include "constants/field_specials.h"
+
 extern bool8 gBikeCyclingChallenge;
 extern u8 gBikeCollisions;
 
@@ -15,8 +17,8 @@ extern u8 gScrollableMultichoice_NumItems;
 extern u8 gScrollableMultichoice_ItemIndex;
 extern u8 gScrollableMultichoice_ScrollArrowFlags;
 
-extern const u8 gFanClubMemberIds_Gain[];
-extern const u8 gFanClubMemberIds_Lose[];
+extern const u8 gFanClubMemberIds_Gain[NUM_TRAINER_FAN_CLUB_MEMBERS];
+extern const u8 gFanClubMemberIds_Lose[NUM_TRAINER_FAN_CLUB_MEMBERS];
 
 void ResetCyclingRoadChallengeData(void);
 bool32 CountSSTidalStep(u16 delta);

@@ -201,7 +201,7 @@ static const struct OutbreakPokemon sPokeOutbreakSpeciesList[5] =
 };
 
 
-static const u8 *const sPokeNewsTextGroup_Upcoming[] =
+static const u8 *const sPokeNewsTextGroup_Upcoming[NUM_POKENEWS_TYPES + 1] =
 {
     [POKENEWS_NONE] = NULL,
     [POKENEWS_SLATEPORT] = gPokeNewsTextSlateport_Upcoming,
@@ -209,7 +209,7 @@ static const u8 *const sPokeNewsTextGroup_Upcoming[] =
     [POKENEWS_LILYCOVE] = gPokeNewsTextLilycove_Upcoming,
 };
 
-static const u8 *const sPokeNewsTextGroup_Ongoing[] =
+static const u8 *const sPokeNewsTextGroup_Ongoing[NUM_POKENEWS_TYPES + 1] =
 {
     [POKENEWS_NONE] = NULL,
     [POKENEWS_SLATEPORT] = gPokeNewsTextSlateport_Ongoing,
@@ -217,7 +217,7 @@ static const u8 *const sPokeNewsTextGroup_Ongoing[] =
     [POKENEWS_LILYCOVE] = gPokeNewsTextLilycove_Ongoing,
 };
 
-static const u8 *const sPokeNewsTextGroup_Ending[] =
+static const u8 *const sPokeNewsTextGroup_Ending[NUM_POKENEWS_TYPES + 1] =
 {
     [POKENEWS_NONE] = NULL,
     [POKENEWS_SLATEPORT] = gPokeNewsTextSlateport_Ending,
@@ -1283,7 +1283,7 @@ static void TryPutRandomPokeNewsOnAir(void)
         sCurTVShowSlot = GetFirstEmptyPokeNewsSlot(gSaveBlock1.pokeNews);
         if (sCurTVShowSlot != -1 && rbernoulli(1, 100) != TRUE)
         {
-            newsKind = (Random() % ((s32)ARRAY_COUNT(sPokeNewsTextGroup_Upcoming) - 1)) + 1;
+            newsKind = (Random() % NUM_POKENEWS_TYPES) + 1;
             if (IsAddingPokeNewsDisallowed(newsKind) != TRUE)
             {
                 gSaveBlock1.pokeNews[sCurTVShowSlot].kind = newsKind;
