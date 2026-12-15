@@ -485,12 +485,12 @@ static void ShufflePlayerIndices(u8 *data)
 static void ReceiveOldManData(u8 *records, size_t recordSize, u8 multiplayerId)
 {
     u8 mixIndices[MAX_LINK_PLAYERS];
-    u8 *ptr;
+    u8 *oldManSave;
 
     ShufflePlayerIndices(mixIndices);
     //Probably not how it was originally written, but this matches.
-    memcpy(records + multiplayerId * recordSize, (ptr = sOldManSave), sizeof(union OldMan));
-    memcpy(ptr, records + mixIndices[multiplayerId] * recordSize, sizeof(union OldMan));
+    memcpy(records + multiplayerId * recordSize, (oldManSave = sOldManSave), sizeof(union OldMan));
+    memcpy(oldManSave, records + mixIndices[multiplayerId] * recordSize, sizeof(union OldMan));
     ResetMauvilleOldManFlag();
 }
 
