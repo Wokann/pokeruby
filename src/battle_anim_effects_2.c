@@ -18,6 +18,96 @@
 #include "task.h"
 
 static void AnimCirclingFinger(struct Sprite *sprite);
+static void AnimBouncingMusicNote(struct Sprite *sprite);
+static void AnimBouncingMusicNote_Step(struct Sprite *sprite);
+static void AnimVibrateBattlerBack(struct Sprite *sprite);
+static void AnimMovingClamp(struct Sprite *sprite);
+static void AnimMovingClamp_Step(struct Sprite *sprite);
+static void AnimMovingClamp_End(struct Sprite *sprite);
+static void AnimKinesisZapEnergy(struct Sprite *sprite);
+static void AnimSwordsDanceBlade(struct Sprite *sprite);
+static void AnimSwordsDanceBlade_Step(struct Sprite *sprite);
+static void AnimSonicBoomProjectile(struct Sprite *sprite);
+static void AnimAirWaveProjectile(struct Sprite *sprite);
+static void AnimAirWaveProjectile_Step1(struct Sprite *sprite);
+static void AnimAirWaveProjectile_Step2(struct Sprite *sprite);
+static void AnimVoidLines(struct Sprite *sprite);
+static void AnimVoidLines_Step(struct Sprite *sprite);
+static void AnimCoinThrow(struct Sprite *sprite);
+static void AnimFallingCoin(struct Sprite *sprite);
+static void AnimFallingCoin_Step(struct Sprite *sprite);
+static void AnimBulletSeed(struct Sprite *sprite);
+static void AnimBulletSeed_Step1(struct Sprite *sprite);
+static void AnimBulletSeed_Step2(struct Sprite *sprite);
+static void AnimRazorWindTornado(struct Sprite *sprite);
+static void AnimViceGripPincer(struct Sprite *sprite);
+static void AnimViceGripPincer_Step(struct Sprite *sprite);
+static void AnimGuillotinePincer(struct Sprite *sprite);
+static void AnimGuillotinePincer_Step1(struct Sprite *sprite);
+static void AnimGuillotinePincer_Step2(struct Sprite *sprite);
+static void AnimGuillotinePincer_Step3(struct Sprite *sprite);
+static void AnimBreathPuff(struct Sprite *sprite);
+static void AnimAngerMark(struct Sprite *sprite);
+static void AnimPencil(struct Sprite *sprite);
+static void AnimPencil_Step(struct Sprite *sprite);
+static void AnimBlendThinRing(struct Sprite *sprite);
+static void AnimHyperVoiceRing(struct Sprite *sprite);
+static void AnimUproarRing(struct Sprite *sprite);
+static void AnimSoftBoiledEgg(struct Sprite *sprite);
+static void AnimSoftBoiledEgg_Step1(struct Sprite *sprite);
+static void AnimSoftBoiledEgg_Step2(struct Sprite *sprite);
+static void AnimSoftBoiledEgg_Step3(struct Sprite *sprite);
+static void AnimSoftBoiledEgg_Step3_Callback1(struct Sprite *sprite);
+static void AnimSoftBoiledEgg_Step3_Callback2(struct Sprite *sprite);
+static void AnimSoftBoiledEgg_Step4(struct Sprite *sprite);
+static void AnimSoftBoiledEgg_Step4_Callback(struct Sprite *sprite);
+static void AnimSpeedDust(struct Sprite *sprite);
+static void AnimHealBellMusicNote(struct Sprite *sprite);
+static void AnimMagentaHeart(struct Sprite *sprite);
+static void AnimRedHeartProjectile(struct Sprite *sprite);
+static void AnimRedHeartProjectile_Step(struct Sprite *sprite);
+static void AnimRedHeartRising(struct Sprite *sprite);
+static void AnimRedHeartRising_Step(struct Sprite *sprite);
+static void AnimOrbitFast(struct Sprite *sprite);
+static void AnimOrbitFast_Step(struct Sprite *sprite);
+static void AnimOrbitScatter(struct Sprite *sprite);
+static void AnimOrbitScatter_Step(struct Sprite *sprite);
+static void AnimSpitUpOrb(struct Sprite *sprite);
+static void AnimSpitUpOrb_Step(struct Sprite *sprite);
+static void AnimEyeSparkle(struct Sprite *sprite);
+static void AnimEyeSparkle_Step(struct Sprite *sprite);
+static void AnimAngel(struct Sprite *sprite);
+static void AnimPinkHeart(struct Sprite *sprite);
+static void AnimDevil(struct Sprite *sprite);
+static void AnimFurySwipes(struct Sprite *sprite);
+static void AnimMovementWaves(struct Sprite *sprite);
+static void AnimMovementWaves_Step(struct Sprite *sprite);
+static void AnimJaggedMusicNote(struct Sprite *sprite);
+static void AnimJaggedMusicNote_Step(struct Sprite *sprite);
+static void AnimPerishSongMusicNote2(struct Sprite *sprite);
+static void AnimPerishSongMusicNote(struct Sprite *sprite);
+static void AnimPerishSongMusicNote_Step1(struct Sprite *sprite);
+static void AnimPerishSongMusicNote_Step2(struct Sprite *sprite);
+static void AnimGuardRing(struct Sprite *sprite);
+static void AnimTask_Withdraw_Step(u8 taskId);
+static void AnimTask_GrowAndGrayscale_Step(u8 taskId);
+static void AnimTask_Minimize_Step(u8 taskId);
+static void CreateMinimizeSprite(struct Task *task, u8 taskId);
+static void ClonedMinimizeSprite_Step(struct Sprite *sprite);
+static void AnimTask_Splash_Step(u8 taskId);
+static void AnimTask_GrowAndShrink_Step(u8 taskId);
+static void AnimTask_ThrashMoveMonHorizontal_Step(u8 taskId);
+static void AnimTask_ThrashMoveMonVertical_Step(u8 taskId);
+static void AnimTask_SketchDrawMon_Step(u8 taskId);
+static void AnimTask_AttackerStretchAndDisappear_Step(u8 taskId);
+static void AnimTask_ExtremeSpeedImpact_Step(u8 taskId);
+static void AnimTask_ExtremeSpeedMonReappear_Step(u8 taskId);
+static void AnimTask_SpeedDust_Step(u8 taskId);
+static void AnimTask_FakeOut_Step1(u8 taskId);
+static void AnimTask_FakeOut_Step2(u8 taskId);
+static void AnimTask_HeartsBackground_Step(u8 taskId);
+static void AnimTask_ScaryFace_Step(u8 taskId);
+static void AnimTask_UproarDistortion_Step(u8 taskId);
 
 // unused_5
 
@@ -36,9 +126,6 @@ static const struct SpriteTemplate sCirclingFingerSpriteTemplate =
 #define sCircleSpeed data[2]
 #define sMoveSteps   data[3]
 #define sAmplitudeY  data[4]
-
-static void AnimBouncingMusicNote(struct Sprite *sprite);
-static void AnimBouncingMusicNote_Step(struct Sprite *sprite);
 
 // unused_6
 
@@ -64,8 +151,6 @@ static const struct SpriteTemplate sBouncingMusicNoteSpriteTemplate =
     .callback = AnimBouncingMusicNote,
 };
 
-static void AnimVibrateBattlerBack(struct Sprite *sprite);
-
 // unused_7
 
 static const struct SpriteTemplate sVibrateBattlerBackSpriteTemplate =
@@ -78,10 +163,6 @@ static const struct SpriteTemplate sVibrateBattlerBackSpriteTemplate =
     .affineAnims = gDummySpriteAffineAnimTable,
     .callback = AnimVibrateBattlerBack,
 };
-
-static void AnimMovingClamp(struct Sprite *sprite);
-static void AnimMovingClamp_Step(struct Sprite *sprite);
-static void AnimMovingClamp_End(struct Sprite *sprite);
 
 // unused_8
 
@@ -133,11 +214,6 @@ static const struct SpriteTemplate sSmallExplosionSpriteTemplate =
     .callback = AnimSpriteOnMonPos,
 };
 
-
-static void AnimTask_Withdraw_Step(u8 taskId);
-
-static void AnimKinesisZapEnergy(struct Sprite *sprite);
-
 // alert (red thunder from the sides of a Pokemon, simulating more alert behavior.)
 // Used in Kinesis.
 
@@ -170,9 +246,6 @@ const struct SpriteTemplate gKinesisZapEnergySpriteTemplate =
     .callback = AnimKinesisZapEnergy,
 };
 
-static void AnimSwordsDanceBlade(struct Sprite *sprite);
-static void AnimSwordsDanceBlade_Step(struct Sprite *sprite);
-
 // sword (sword appears and floats upward.)
 // Used in Swords Dance.
 
@@ -199,9 +272,6 @@ const struct SpriteTemplate gSwordsDanceBladeSpriteTemplate =
     .affineAnims = gSwordsDanceBladeAffineAnimTable,
     .callback = AnimSwordsDanceBlade,
 };
-
-static void AnimSonicBoomProjectile(struct Sprite *sprite);
-static void AnimAirWaveProjectile(struct Sprite *sprite);
 
 const struct SpriteTemplate gSonicBoomSpriteTemplate =
 {
@@ -309,9 +379,6 @@ const struct SpriteTemplate gEggThrowSpriteTemplate =
     .callback = AnimThrowProjectile,
 };
 
-static void AnimVoidLines(struct Sprite *sprite);
-static void AnimVoidLines_Step(struct Sprite *sprite);
-
 // unused_9? (Most likely an unused effect.)
 // I cannot find any reference to this sprite template used to call this.
 
@@ -325,10 +392,6 @@ static const struct SpriteTemplate sVoidLinesSpriteTemplate =
     .affineAnims = gDummySpriteAffineAnimTable,
     .callback = AnimVoidLines,
 };
-
-static void AnimCoinThrow(struct Sprite *sprite);
-static void AnimFallingCoin(struct Sprite *sprite);
-static void AnimFallingCoin_Step(struct Sprite *sprite);
 
 // money
 // Used by Pay Day.
@@ -377,10 +440,6 @@ const struct SpriteTemplate gFallingCoinSpriteTemplate =
     .callback = AnimFallingCoin,
 };
 
-static void AnimBulletSeed(struct Sprite *sprite);
-static void AnimBulletSeed_Step1(struct Sprite *sprite);
-static void AnimBulletSeed_Step2(struct Sprite *sprite);
-
 // bullet (shoot seeds as ammunition.)
 // Used by Bullet Seed.
 
@@ -405,8 +464,6 @@ const struct SpriteTemplate gBulletSeedSpriteTemplate =
     .affineAnims = gBulletSeedAffineAnimTable,
     .callback = AnimBulletSeed,
 };
-
-static void AnimRazorWindTornado(struct Sprite *sprite);
 
 // cyclone (creates a circling motion like a cyclone, usually a wind sprite.)
 // Used in Razor Wind.
@@ -433,9 +490,6 @@ const struct SpriteTemplate gRazorWindTornadoSpriteTemplate =
     .affineAnims = gRazorWindTornadoAffineAnimTable,
     .callback = AnimRazorWindTornado,
 };
-
-static void AnimViceGripPincer(struct Sprite *sprite);
-static void AnimViceGripPincer_Step(struct Sprite *sprite);
 
 // grip (does a slash which is capable of mirroring for the effect of "gripping".)
 // Used in Vice Grip.
@@ -473,11 +527,6 @@ const struct SpriteTemplate gViceGripSpriteTemplate =
     .callback = AnimViceGripPincer,
 };
 
-static void AnimGuillotinePincer(struct Sprite *sprite);
-static void AnimGuillotinePincer_Step1(struct Sprite *sprite);
-static void AnimGuillotinePincer_Step2(struct Sprite *sprite);
-static void AnimGuillotinePincer_Step3(struct Sprite *sprite);
-
 // guillotine (does a reverse grip where the slices can reverse at a given period.)
 // Used in Guillotine.
 
@@ -514,14 +563,6 @@ const struct SpriteTemplate gGuillotineSpriteTemplate =
     .callback = AnimGuillotinePincer,
 };
 
-static void AnimTask_GrowAndGrayscale_Step(u8 taskId);
-
-static void AnimTask_Minimize_Step(u8 taskId);
-static void CreateMinimizeSprite(struct Task *task, u8 taskId);
-static void ClonedMinimizeSprite_Step(struct Sprite *sprite);
-
-static void AnimTask_Splash_Step(u8 taskId);
-
 const union AffineAnimCmd gSplashEffectAffineAnimCmds[] =
 {
     AFFINEANIMCMD_FRAME(-6, 4, 0, 8),
@@ -530,8 +571,6 @@ const union AffineAnimCmd gSplashEffectAffineAnimCmds[] =
     AFFINEANIMCMD_END,
 };
 
-static void AnimTask_GrowAndShrink_Step(u8 taskId);
-
 const union AffineAnimCmd gGrowAndShrinkAffineAnimCmds[] =
 {
     AFFINEANIMCMD_FRAME(-4, -5, 0, 12),
@@ -539,8 +578,6 @@ const union AffineAnimCmd gGrowAndShrinkAffineAnimCmds[] =
     AFFINEANIMCMD_FRAME(4, 5, 0, 12),
     AFFINEANIMCMD_END,
 };
-
-static void AnimBreathPuff(struct Sprite *sprite);
 
 const union AnimCmd gBreathPuffAnimCmds1[] =
 {
@@ -577,8 +614,6 @@ const struct SpriteTemplate gBreathPuffSpriteTemplate =
     .callback = AnimBreathPuff,
 };
 
-static void AnimAngerMark(struct Sprite *sprite);
-
 const union AffineAnimCmd gAngerMarkAffineAnimCmds[] =
 {
     AFFINEANIMCMD_FRAME(0xB, 0xB, 0, 8),
@@ -602,9 +637,6 @@ const struct SpriteTemplate gAngerMarkSpriteTemplate =
     .callback = AnimAngerMark,
 };
 
-static void AnimTask_ThrashMoveMonHorizontal_Step(u8 taskId);
-static void AnimTask_ThrashMoveMonVertical_Step(u8 taskId);
-
 // thrashing (the movement of the Pokemon left/right repeatedly, with up/down movements below.)
 // Used by Thrash.
 
@@ -617,10 +649,6 @@ const union AffineAnimCmd gThrashMoveMonAffineAnimCmds[] =
     AFFINEANIMCMD_LOOP(2),
     AFFINEANIMCMD_END,
 };
-
-static void AnimPencil(struct Sprite *sprite);
-static void AnimTask_SketchDrawMon_Step(u8 taskId);
-static void AnimPencil_Step(struct Sprite *sprite);
 
 // draw (draws the Pokemon into the world using a pencil.)
 // Used in Sketch.
@@ -635,19 +663,6 @@ const struct SpriteTemplate gPencilSpriteTemplate =
     .affineAnims = gDummySpriteAffineAnimTable,
     .callback = AnimPencil,
 };
-
-static void AnimBlendThinRing(struct Sprite *sprite);
-static void AnimHyperVoiceRing(struct Sprite *sprite);
-static void AnimUproarRing(struct Sprite *sprite);
-static void AnimSoftBoiledEgg(struct Sprite *sprite);
-static void AnimHyperVoiceRing_WaitEnd(struct Sprite *sprite);
-static void AnimSoftBoiledEgg_Step1(struct Sprite *sprite);
-static void AnimSoftBoiledEgg_Step2(struct Sprite *sprite);
-static void AnimSoftBoiledEgg_Step3(struct Sprite *sprite);
-static void AnimSoftBoiledEgg_Step3_Callback1(struct Sprite *sprite);
-static void AnimSoftBoiledEgg_Step3_Callback2(struct Sprite *sprite);
-static void AnimSoftBoiledEgg_Step4(struct Sprite *sprite);
-static void AnimSoftBoiledEgg_Step4_Callback(struct Sprite *sprite);
 
 // ring (a ring that stretches outward from the Pokemon.)
 // Used in Aromatherapy and Heal Bell.
@@ -831,12 +846,6 @@ const struct SpriteTemplate gUproarRingSpriteTemplate =
     .callback = AnimUproarRing,
 };
 
-static void AnimSpeedDust(struct Sprite *sprite);
-static void AnimTask_AttackerStretchAndDisappear_Step(u8 taskId);
-static void AnimTask_ExtremeSpeedImpact_Step(u8 taskId);
-static void AnimTask_ExtremeSpeedMonReappear_Step(u8 taskId);
-static void AnimTask_SpeedDust_Step(u8 taskId);
-
 // espeed (the Pokemon's width decreases as the sprite becomes vertically compressed)
 // Used in Extremespeed.
 
@@ -879,8 +888,6 @@ const s8 gSpeedDustPosTable[][2] =
     {16, 26},
     {-10, 28},
 };
-
-static void AnimHealBellMusicNote(struct Sprite *sprite);
 
 // Used in Heal Bell.
 
@@ -941,8 +948,6 @@ const struct SpriteTemplate gHealBellMusicNoteSpriteTemplate =
     .callback = AnimHealBellMusicNote,
 };
 
-static void AnimMagentaHeart(struct Sprite *sprite);
-
 // heart_1 (a floating heart in a wave pattern upward.)
 // Used in Charm, Covet, and when a Pokemon is infatuated.
 
@@ -960,9 +965,6 @@ const struct SpriteTemplate gMagentaHeartSpriteTemplate =
 extern u16 gBattle_WIN0V;
 extern u16 gBattle_WIN0H;
 
-static void AnimTask_FakeOut_Step1(u8 taskId);
-static void AnimTask_FakeOut_Step2(u8 taskId);
-
 // startle (the pokemon sprite shrivels upward and restores after a brief time.)
 // Used in Fake Out, Trick, and Astonish.
 
@@ -972,9 +974,6 @@ static const union AffineAnimCmd sAffineAnims_StretchBattlerUp[] =
     AFFINEANIMCMD_FRAME(0xFFF6, 0x000D, 0x00, 0x0A),
     AFFINEANIMCMD_END,
 };
-
-static void AnimRedHeartProjectile(struct Sprite *sprite);
-static void AnimRedHeartProjectile_Step(struct Sprite *sprite);
 
 // blow_kiss (a heart floating across the screen.)
 // Used in Attract.
@@ -1004,9 +1003,6 @@ const struct SpriteTemplate gRedHeartBurstSpriteTemplate =
     .callback = AnimParticleBurst,
 };
 
-static void AnimRedHeartRising(struct Sprite *sprite);
-static void AnimRedHeartRising_Step(struct Sprite *sprite);
-
 // flying_hearts (hearts float upward from the bottom of the screen.)
 // Used in Attract.
 
@@ -1020,15 +1016,6 @@ const struct SpriteTemplate gRedHeartRisingSpriteTemplate =
     .affineAnims = gDummySpriteAffineAnimTable,
     .callback = AnimRedHeartRising,
 };
-
-static void AnimTask_HeartsBackground_Step(u8 taskId);
-
-static void AnimTask_ScaryFace_Step(u8 taskId);
-
-static void AnimOrbitFast(struct Sprite *sprite);
-static void AnimOrbitScatter(struct Sprite *sprite);
-static void AnimOrbitFast_Step(struct Sprite *sprite);
-static void AnimOrbitScatter_Step(struct Sprite *sprite);
 
 const union AffineAnimCmd gHiddenPowerOrbAffineAnimCmds[] =
 {
@@ -1064,9 +1051,6 @@ const struct SpriteTemplate gHiddenPowerOrbScatterSpriteTemplate =
     .callback = AnimOrbitScatter,
 };
 
-static void AnimSpitUpOrb(struct Sprite *sprite);
-static void AnimSpitUpOrb_Step(struct Sprite *sprite);
-
 // spit (hurls sprites outward from the pokemon. Similar to orbit_fast, but takes another argument.)
 // Used in Spit Up.
 
@@ -1092,9 +1076,6 @@ const struct SpriteTemplate gSpitUpOrbSpriteTemplate =
     .affineAnims = gSpitUpOrbAffineAnimTable,
     .callback = AnimSpitUpOrb,
 };
-
-static void AnimEyeSparkle(struct Sprite *sprite);
-static void AnimEyeSparkle_Step(struct Sprite *sprite);
 
 // perceive (shows a sparkle in a set of eyes, usually for heightened perception.)
 // Used in Glare, Tickle, and Scary Face.
@@ -1125,8 +1106,6 @@ const struct SpriteTemplate gEyeSparkleSpriteTemplate =
     .callback = AnimEyeSparkle,
 };
 
-static void AnimAngel(struct Sprite *sprite);
-
 // angel (a little angel descends from somewhere towards a position)
 // Used in Sweet Kiss.
 
@@ -1152,8 +1131,6 @@ const struct SpriteTemplate gAngelSpriteTemplate =
     .callback = AnimAngel,
 };
 
-static void AnimPinkHeart(struct Sprite *sprite);
-
 // angel_kiss (a different variation of kiss_fountain.)
 // Used in Lovely Kiss.
 
@@ -1167,8 +1144,6 @@ const struct SpriteTemplate gPinkHeartSpriteTemplate =
     .affineAnims = gDummySpriteAffineAnimTable,
     .callback = AnimPinkHeart,
 };
-
-static void AnimDevil(struct Sprite *sprite);
 
 const union AnimCmd gDevilAnimCmds1[] =
 {
@@ -1198,8 +1173,6 @@ const struct SpriteTemplate gDevilSpriteTemplate =
     .affineAnims = gDummySpriteAffineAnimTable,
     .callback = AnimDevil,
 };
-
-static void AnimFurySwipes(struct Sprite *sprite);
 
 static const union AnimCmd sAnim_FurySwipes[] =
 {
@@ -1236,9 +1209,6 @@ const struct SpriteTemplate gFurySwipesSpriteTemplate =
     .callback = AnimFurySwipes,
 };
 
-static void AnimMovementWaves(struct Sprite *sprite);
-static void AnimMovementWaves_Step(struct Sprite *);
-
 const union AnimCmd gMovementWavesAnimCmds1[] =
 {
     ANIMCMD_FRAME(0, 8),
@@ -1274,8 +1244,6 @@ const struct SpriteTemplate gMovementWavesSpriteTemplate =
     .callback = AnimMovementWaves,
 };
 
-static void AnimTask_UproarDistortion_Step(u8);
-
 static const union AffineAnimCmd sAffineAnims_UproarDistortion[] =
 {
     AFFINEANIMCMD_FRAME(-12, 8, 0, 4),
@@ -1283,9 +1251,6 @@ static const union AffineAnimCmd sAffineAnims_UproarDistortion[] =
     AFFINEANIMCMD_FRAME(-8, 12, 0, 4),
     AFFINEANIMCMD_END,
 };
-
-static void AnimJaggedMusicNote(struct Sprite *sprite);
-static void AnimJaggedMusicNote_Step(struct Sprite *);
 
 // noise (moving music note)
 // Used in Uproar.
@@ -1302,11 +1267,6 @@ const struct SpriteTemplate gJaggedMusicNoteSpriteTemplate =
 };
 
 extern const union AnimCmd *const gMusicNotesAnimTable[];
-
-static void AnimPerishSongMusicNote2(struct Sprite *sprite);
-static void AnimPerishSongMusicNote(struct Sprite *sprite);
-static void AnimPerishSongMusicNote_Step1(struct Sprite *);
-static void AnimPerishSongMusicNote_Step2(struct Sprite *);
 
 // note_spin (spins music notes around, and rotates them)
 // Used in Perish Song.
@@ -1358,8 +1318,6 @@ const struct SpriteTemplate gPerishSongMusicNote2SpriteTemplate =
     .callback = AnimPerishSongMusicNote2,
 };
 
-static void AnimGuardRing(struct Sprite *sprite);
-
 // guard (moves guard rings upwards)
 // Used in Safeguard.
 
@@ -1391,8 +1349,6 @@ const struct SpriteTemplate gGuardRingSpriteTemplate =
     .affineAnims = gGuardRingAffineAnimTable,
     .callback = AnimGuardRing,
 };
-
-
 
 static void AnimCirclingFinger(struct Sprite *sprite)
 {
