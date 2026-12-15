@@ -455,8 +455,8 @@ static void CheckForHiddenItemsInMapConnection(u8 taskId)
     s16 width = gMapHeader.mapLayout->width + MAP_OFFSET;
     s16 height = gMapHeader.mapLayout->height + MAP_OFFSET;
 
-    s16 var1 = MAP_OFFSET;
-    s16 var2 = MAP_OFFSET;
+    s16 mapLeft = MAP_OFFSET;
+    s16 mapTop = MAP_OFFSET;
 
     PlayerGetDestCoords(&playerX, &playerY);
 
@@ -464,9 +464,9 @@ static void CheckForHiddenItemsInMapConnection(u8 taskId)
     {
         for (y = playerY - 5; y <= playerY + 5; y++)
         {
-            if (var1 > x
+            if (mapLeft > x
              || x >= width
-             || var2 > y
+             || mapTop > y
              || y >= height)
             {
                 const struct MapConnection *conn = GetMapConnectionAtPos(x, y);
