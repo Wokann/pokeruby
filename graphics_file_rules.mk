@@ -363,13 +363,6 @@ $(TYPESGFXDIR)/move_types.gbapal: $(TYPESGFXDIR)/move_types_1.gbapal $(TYPESGFXD
 
 #### Miscellaneous ####
 
-MISCGFXDIR := graphics/misc
-
-$(MISCGFXDIR)/hof.4bpp: GFX_OPTS := -num_tiles 37
-
-graphics/credits/the_end_copyright.4bpp: GFX_OPTS := -num_tiles 90
-graphics/credits/german/the_end_copyright.4bpp: GFX_OPTS := -num_tiles 92
-
 STARTERCHOOSEGFXDIR := graphics/starter_choose
 
 $(STARTERCHOOSEGFXDIR)/tiles.4bpp: $(STARTERCHOOSEGFXDIR)/birch_bag.4bpp $(STARTERCHOOSEGFXDIR)/birch_grass.4bpp

@@ -1149,10 +1149,10 @@ const u16 gPSSMenu4_Pal[] = INCGFX_U16("graphics/pokemon_storage/menu4.pal", ".g
 const u8 gPSSMenuMisc_Tilemap[] = INCGFX_U8("graphics/pokemon_storage/misc1.bin", ".lz");
 
 #if GERMAN
-const u32 gHallOfFame_Gfx[] = INCGFX_U32("graphics/misc/german/hof.png", ".4bpp.lz", "-num_tiles 37");
+const u32 gHallOfFame_Gfx[] = INCGFX_U32("graphics/misc/german/hof.png", ".4bpp.lz", "-num_tiles 37 -Wnum_tiles");
 const u16 gHallOfFame_Pal[] = INCGFX_U16("graphics/misc/german/hof.png", ".gbapal");
 #else
-const u32 gHallOfFame_Gfx[] = INCGFX_U32("graphics/misc/hof.png", ".4bpp.lz", "-num_tiles 37");
+const u32 gHallOfFame_Gfx[] = INCGFX_U32("graphics/misc/hof.png", ".4bpp.lz", "-num_tiles 37 -Wnum_tiles");
 const u16 gHallOfFame_Pal[] = INCGFX_U16("graphics/misc/hof.png", ".gbapal");
 #endif
 
@@ -1434,9 +1434,9 @@ const u8 gTradeCursor_Gfx[] = INCGFX_U8("graphics/trade/cursor.png", ".4bpp");
 
 const u16 gTradeUnused_Tilemap[] = INCBIN_U16("graphics/trade/unused.bin");
 #if GERMAN
-const u32 gCreditsCopyrightEnd_Gfx[] = INCGFX_U32("graphics/credits/german/the_end_copyright.4bpp", ".lz");
+const u32 gCreditsCopyrightEnd_Gfx[] = INCGFX_U32("graphics/credits/german/the_end_copyright.png", ".4bpp.lz", "-num_tiles 92 -Wnum_tiles");
 #else
-const u32 gCreditsCopyrightEnd_Gfx[] = INCGFX_U32("graphics/credits/the_end_copyright.4bpp", ".lz");
+const u32 gCreditsCopyrightEnd_Gfx[] = INCGFX_U32("graphics/credits/the_end_copyright.png", ".4bpp.lz", "-num_tiles 90 -Wnum_tiles");
 #endif
 const u8 gDecoration10000_Gfx[] = INCGFX_U8("graphics/misc/decoration_10000.png", ".4bpp");
 
