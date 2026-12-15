@@ -19,19 +19,19 @@ static const union AnimCmd *const sAnimTable_Shadow[] = {
 };
 
 static const struct SpriteFrameImage sPicTable_ShadowSmall[] = {
-    overworld_frame(gFieldEffectObjectPic_ShadowSmall, 1, 1, 0)
+    obj_frame_tiles(gFieldEffectObjectPic_ShadowSmall)
 };
 
 static const struct SpriteFrameImage sPicTable_ShadowMedium[] = {
-    overworld_frame(gFieldEffectObjectPic_ShadowMedium, 2, 1, 0)
+    obj_frame_tiles(gFieldEffectObjectPic_ShadowMedium)
 };
 
 static const struct SpriteFrameImage sPicTable_ShadowLarge[] = {
-    overworld_frame(gFieldEffectObjectPic_ShadowLarge, 4, 1, 0)
+    obj_frame_tiles(gFieldEffectObjectPic_ShadowLarge)
 };
 
 static const struct SpriteFrameImage sPicTable_ShadowExtraLarge[] = {
-    overworld_frame(gFieldEffectObjectPic_ShadowExtraLarge, 8, 4, 0)
+    obj_frame_tiles(gFieldEffectObjectPic_ShadowExtraLarge)
 };
 
 const struct SpriteTemplate gFieldEffectObjectTemplate_ShadowSmall = {
@@ -983,7 +983,7 @@ const struct SpriteTemplate gFieldEffectObjectTemplate_SandDisguisePlaceholder =
 };
 
 static const struct SpriteFrameImage sPicTable_Bird[] = {
-    overworld_frame(gFieldEffectObjectPic_Bird, 4, 4, 0)
+    obj_frame_tiles(gFieldEffectObjectPic_Bird)
 };
 
 static const union AnimCmd sAnim_Bird[] = {
@@ -1031,7 +1031,7 @@ const struct SpriteTemplate gFieldEffectObjectTemplate_ShortGrass = {
 };
 
 static const struct SpriteFrameImage sPicTable_HotSpringsWater[] = {
-    overworld_frame(gFieldEffectObjectPic_HotSpringsWater, 2, 2, 0)
+    obj_frame_tiles(gFieldEffectObjectPic_HotSpringsWater)
 };
 
 static const union AnimCmd sAnim_HotSpringsWater[] = {
