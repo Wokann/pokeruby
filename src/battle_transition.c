@@ -2190,12 +2190,12 @@ static void SpriteCB_WhiteBarFade(struct Sprite* sprite)
     else
     {
         u16 i;
-        u16* ptr1 = &gScanlineEffectRegBuffers[0][sprite->y];
-        u16* ptr2 = &gScanlineEffectRegBuffers[0][sprite->y + DISPLAY_HEIGHT];
+        u16* brightness = &gScanlineEffectRegBuffers[0][sprite->y];
+        u16* windowBounds = &gScanlineEffectRegBuffers[0][sprite->y + DISPLAY_HEIGHT];
         for (i = 0; i < DISPLAY_HEIGHT / NUM_WHITE_BARS; i++)
         {
-            ptr1[i] = sprite->sFade >> 8;
-            ptr2[i] = (u8)(sprite->x);
+            brightness[i] = sprite->sFade >> 8;
+            windowBounds[i] = (u8)(sprite->x);
         }
         if (sprite->x == 0 && sprite->sFade == FADE_TARGET)
             sprite->sFinished = TRUE;
@@ -2337,23 +2337,23 @@ static bool8 AngledWipes_DoWipe(struct Task* task)
 
     for (i = 0, finished = FALSE; i < 16; i++)
     {
-        s16 r3 = gScanlineEffectRegBuffers[0][TRANSITION_STRUCT.tWipeCurrY] >> 8;
-        s16 r4 = gScanlineEffectRegBuffers[0][TRANSITION_STRUCT.tWipeCurrY] & 0xFF;
+        s16 left = gScanlineEffectRegBuffers[0][TRANSITION_STRUCT.tWipeCurrY] >> 8;
+        s16 right = gScanlineEffectRegBuffers[0][TRANSITION_STRUCT.tWipeCurrY] & 0xFF;
         if (task->tDir == 0)
         {
-            if (r3 < TRANSITION_STRUCT.tWipeCurrX)
-                r3 = TRANSITION_STRUCT.tWipeCurrX;
-            if (r3 > r4)
-                r3 = r4;
+            if (left < TRANSITION_STRUCT.tWipeCurrX)
+                left = TRANSITION_STRUCT.tWipeCurrX;
+            if (left > right)
+                left = right;
         }
         else
         {
-            if (r4 > TRANSITION_STRUCT.tWipeCurrX)
-                r4 = TRANSITION_STRUCT.tWipeCurrX;
-            if (r4 <= r3)
-                r4 = r3;
+            if (right > TRANSITION_STRUCT.tWipeCurrX)
+                right = TRANSITION_STRUCT.tWipeCurrX;
+            if (right <= left)
+                right = left;
         }
-        gScanlineEffectRegBuffers[0][TRANSITION_STRUCT.tWipeCurrY] = (r4) | (r3 << 8);
+        gScanlineEffectRegBuffers[0][TRANSITION_STRUCT.tWipeCurrY] = (right) | (left << 8);
         if (finished)
         {
             task->tState++;
