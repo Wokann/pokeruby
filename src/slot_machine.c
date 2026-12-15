@@ -6770,9 +6770,9 @@ static const struct SpriteSheet sReelBackgroundSpriteSheet = {
 static const u8 *const sReelBackground_Tilemap = gSlotMachineReelBackground_Tilemap;
 
 #ifdef SAPPHIRE
-static const u16 sLitMatchLines_Pal[] = INCBIN_U16("graphics/slot_machine/lit_match_lines_sapphire.gbapal");
+static const u16 sLitMatchLines_Pal[] = INCGFX_U16("graphics/slot_machine/lit_match_lines_sapphire.pal", ".gbapal");
 #elif defined(RUBY)
-static const u16 sLitMatchLines_Pal[] = INCBIN_U16("graphics/slot_machine/lit_match_lines_ruby.gbapal");
+static const u16 sLitMatchLines_Pal[] = INCGFX_U16("graphics/slot_machine/lit_match_lines_ruby.pal", ".gbapal");
 #endif // RS
 
 static const u16 *const sLitMatchLinePalTable[NUM_MATCH_LINES] = {
@@ -6809,13 +6809,13 @@ static const u8 sBetToMatchLineIds[MAX_BET][2] =
 static const u8 sMatchLinesPerBet[MAX_BET] = {1, 2, 2};
 
 #ifdef SAPPHIRE
-static const u16 sFlashingLightsInside_Pal[] = INCBIN_U16("graphics/slot_machine/flashing_lights_inside_sapphire.gbapal");
-static const u16 sFlashingLightsMiddle_Pal[] = INCBIN_U16("graphics/slot_machine/flashing_lights_middle_sapphire.gbapal");
-static const u16 sFlashingLightsOutside_Pal[] = INCBIN_U16("graphics/slot_machine/flashing_lights_outside_sapphire.gbapal");
+static const u16 sFlashingLightsInside_Pal[] = INCGFX_U16("graphics/slot_machine/flashing_lights_inside_sapphire.pal", ".gbapal");
+static const u16 sFlashingLightsMiddle_Pal[] = INCGFX_U16("graphics/slot_machine/flashing_lights_middle_sapphire.pal", ".gbapal");
+static const u16 sFlashingLightsOutside_Pal[] = INCGFX_U16("graphics/slot_machine/flashing_lights_outside_sapphire.pal", ".gbapal");
 #elif defined (RUBY)
-static const u16 sFlashingLightsInside_Pal[] = INCBIN_U16("graphics/slot_machine/flashing_lights_inside_ruby.gbapal");
-static const u16 sFlashingLightsMiddle_Pal[] = INCBIN_U16("graphics/slot_machine/flashing_lights_middle_ruby.gbapal");
-static const u16 sFlashingLightsOutside_Pal[] = INCBIN_U16("graphics/slot_machine/flashing_lights_outside_ruby.gbapal");
+static const u16 sFlashingLightsInside_Pal[] = INCGFX_U16("graphics/slot_machine/flashing_lights_inside_ruby.pal", ".gbapal");
+static const u16 sFlashingLightsMiddle_Pal[] = INCGFX_U16("graphics/slot_machine/flashing_lights_middle_ruby.pal", ".gbapal");
+static const u16 sFlashingLightsOutside_Pal[] = INCGFX_U16("graphics/slot_machine/flashing_lights_outside_ruby.pal", ".gbapal");
 #endif // RS
 
 static const u16 *const sFlashingLightsPalTable[] = {
@@ -6826,9 +6826,9 @@ static const u16 *const sFlashingLightsPalTable[] = {
 
 static const u16 *const sSlotMachineMenu_Pal = gSlotMachineMenu_Pal + 16;
 
-static const u16 sPokeballShining0_Pal[] = INCBIN_U16("graphics/slot_machine/pokeball_shining_0.gbapal");
-static const u16 sPokeballShining1_Pal[] = INCBIN_U16("graphics/slot_machine/pokeball_shining_1.gbapal");
-static const u16 sPokeballShining2_Pal[] = INCBIN_U16("graphics/slot_machine/pokeball_shining_2.gbapal");
+static const u16 sPokeballShining0_Pal[] = INCGFX_U16("graphics/slot_machine/pokeball_shining_0.pal", ".gbapal");
+static const u16 sPokeballShining1_Pal[] = INCGFX_U16("graphics/slot_machine/pokeball_shining_1.pal", ".gbapal");
+static const u16 sPokeballShining2_Pal[] = INCGFX_U16("graphics/slot_machine/pokeball_shining_2.pal", ".gbapal");
 
 static const u16 *const sPokeballShiningPalTable[] = {
     sPokeballShining0_Pal,
@@ -6856,7 +6856,7 @@ static const struct SpritePalette sSlotMachineSpritePalettes[] = {
     {}
 };
 
-static const u32 sReelTimeGfx[] = INCBIN_U32("graphics/slot_machine/reel_time_gfx.4bpp.lz");
+static const u32 sReelTimeGfx[] = INCGFX_U32("graphics/slot_machine/reel_time_gfx.4bpp", ".lz");
 
 static const u16 sReelTimeWindow_Tilemap[] = INCBIN_U16("graphics/slot_machine/reel_time_window.bin");
 
