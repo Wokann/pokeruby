@@ -262,35 +262,38 @@ static const u8 sText_EReaderEmulationCompleted[] = _("completed。");
 
 void CB2_EReaderEmulation();
 
+#define tPayloadLabelDrawn data[0]
+#define tPayloadIndex      data[1]
+
 void Task_DebugSelectEReaderPayload(u8 taskId)
 {
-    if (gTasks[taskId].data[0] == 0)
+    if (gTasks[taskId].tPayloadLabelDrawn == 0)
     {
         Menu_DrawStdWindowFrame(4, 4, 13, 7);
-        Menu_PrintText(gMysteryEventDebugDataSources[gTasks[taskId].data[1]].text, 5, 5);
-        gTasks[taskId].data[0]++;
+        Menu_PrintText(gMysteryEventDebugDataSources[gTasks[taskId].tPayloadIndex].text, 5, 5);
+        gTasks[taskId].tPayloadLabelDrawn++;
     }
 
     if (JOY_NEW(DPAD_LEFT))
     {
-        if (gTasks[taskId].data[1] == 0)
-            gTasks[taskId].data[1] = gMysteryEventDebugDataSourceCount - 1;
+        if (gTasks[taskId].tPayloadIndex == 0)
+            gTasks[taskId].tPayloadIndex = gMysteryEventDebugDataSourceCount - 1;
         else
-            gTasks[taskId].data[1]--;
-        gTasks[taskId].data[0] = 0;
+            gTasks[taskId].tPayloadIndex--;
+        gTasks[taskId].tPayloadLabelDrawn = 0;
     }
     if (JOY_NEW(DPAD_RIGHT))
     {
-        if (gTasks[taskId].data[1] == gMysteryEventDebugDataSourceCount - 1)
-            gTasks[taskId].data[1] = 0;
+        if (gTasks[taskId].tPayloadIndex == gMysteryEventDebugDataSourceCount - 1)
+            gTasks[taskId].tPayloadIndex = 0;
         else
-            gTasks[taskId].data[1]++;
-        gTasks[taskId].data[0] = 0;
+            gTasks[taskId].tPayloadIndex++;
+        gTasks[taskId].tPayloadLabelDrawn = 0;
     }
     if (JOY_NEW(A_BUTTON))
     {
         // TODO: fix this
-        s32 payloadIndex = gTasks[taskId].data[1];
+        s32 payloadIndex = gTasks[taskId].tPayloadIndex;
         asm(""::"r"(payloadIndex * 8));
         gMysteryEventDebugDataSources[payloadIndex].func(gSharedMem + 0x4000);
 
@@ -298,6 +301,9 @@ void Task_DebugSelectEReaderPayload(u8 taskId)
         DestroyTask(taskId);
     }
 }
+
+#undef tPayloadLabelDrawn
+#undef tPayloadIndex
 
 void CB2_InitEReaderEmulation(void)
 {
@@ -334,7 +340,7 @@ void CB2_EReaderEmulation(void)
         if (!gPaletteFade.active)
         {
             if (JOY_HELD(R_BUTTON))
-                gUnknown_Debug_30030E0++;
+                gDebugEReaderEmulationRHeldCount++;
             MenuPrintMessage(sText_EReaderEmulationTitle, 4, 15);
             gMain.state++;
         }

@@ -145,7 +145,7 @@ struct LinkPlayer sSavedLinkPlayers[MAX_LINK_PLAYERS];
 COMMON_DATA u8 gShouldAdvanceLinkState = 0;
 COMMON_DATA u16 gLinkTestBlockChecksums[MAX_LINK_PLAYERS] = {0};
 #if DEBUG
-u8 gUnknown_Debug_30030E0;
+u8 gDebugEReaderEmulationRHeldCount;
 #endif
 COMMON_DATA u8 gBlockRequestType = 0;
 COMMON_DATA u8 gLastSendQueueCount = 0;
