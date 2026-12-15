@@ -76,6 +76,9 @@ static void EvoDummyFunc2(void);
 static void VBlankCB_EvolutionScene(void);
 static void VBlankCB_TradeEvolutionScene(void);
 static void UpdateEvolutionMoveMenuCursor(void);
+void EvoScene_UnusedPrototypeSetTileNibble(u32 row, u8 x);
+void EvoScene_UnusedPrototypeClearTileNibble(u32 row, u8 x);
+bool8 EvoScene_UnusedPrototypeCanUpdatePixel(int row, u8 x);
 
 // iwram common
 MainCallback gCB2_AfterEvolution;
@@ -2505,6 +2508,24 @@ _081141EC: .4byte gSharedMem + 0x14804\n\
         .syntax divided");
 }
 
+// Actions for the two ends of each pixel run in the evolution prototype.
+enum
+{
+    EVO_ACTION_NONE,
+    EVO_ACTION_SET_LEFT,
+    EVO_ACTION_CLEAR_LEFT,
+    EVO_ACTION_SET_RIGHT,
+    EVO_ACTION_CLEAR_RIGHT,
+    EVO_ACTION_WAIT_TO_SET_LEFT,
+    EVO_ACTION_WAIT_TO_CLEAR_LEFT,
+    EVO_ACTION_WAIT_TO_SET_RIGHT,
+    EVO_ACTION_WAIT_TO_CLEAR_RIGHT,
+    EVO_ACTION_START_SET_LEFT,
+    EVO_ACTION_START_CLEAR_LEFT,
+    EVO_ACTION_START_SET_RIGHT,
+    EVO_ACTION_START_CLEAR_RIGHT,
+};
+
 void EvoScene_UnusedPrototypeSetTransition(s32 sourceRun, s32 targetRun, s32 row)
 {
     u32 distance;
@@ -2515,12 +2536,12 @@ void EvoScene_UnusedPrototypeSetTransition(s32 sourceRun, s32 targetRun, s32 row
     distance = 0;
     if (sEvoInfo.sourceLeftX[row][sourceRun] < sEvoInfo.targetLeftX[row][targetRun])
     {
-        sEvoInfo.leftActions[row][targetRun] = 4;
+        sEvoInfo.leftActions[row][targetRun] = EVO_ACTION_CLEAR_RIGHT;
         distance = sEvoInfo.targetLeftX[row][targetRun] - sEvoInfo.sourceLeftX[row][sourceRun];
     }
     else if (sEvoInfo.sourceLeftX[row][sourceRun] > sEvoInfo.targetLeftX[row][targetRun])
     {
-        sEvoInfo.leftActions[row][targetRun] = 1;
+        sEvoInfo.leftActions[row][targetRun] = EVO_ACTION_SET_LEFT;
         distance = sEvoInfo.sourceLeftX[row][sourceRun] - sEvoInfo.targetLeftX[row][targetRun];
     }
     sEvoInfo.leftStepIncrements[row][targetRun] = distance * 16;
@@ -2528,12 +2549,12 @@ void EvoScene_UnusedPrototypeSetTransition(s32 sourceRun, s32 targetRun, s32 row
     distance = 0;
     if (sEvoInfo.sourceRightX[row][sourceRun] < sEvoInfo.targetRightX[row][targetRun])
     {
-        sEvoInfo.rightActions[row][targetRun] = 3;
+        sEvoInfo.rightActions[row][targetRun] = EVO_ACTION_SET_RIGHT;
         distance = sEvoInfo.targetRightX[row][targetRun] - sEvoInfo.sourceRightX[row][sourceRun];
     }
     else if (sEvoInfo.sourceRightX[row][sourceRun] > sEvoInfo.targetRightX[row][targetRun])
     {
-        sEvoInfo.rightActions[row][targetRun] = 2;
+        sEvoInfo.rightActions[row][targetRun] = EVO_ACTION_CLEAR_LEFT;
         distance = sEvoInfo.sourceRightX[row][sourceRun] - sEvoInfo.targetRightX[row][targetRun];
     }
     sEvoInfo.rightStepIncrements[row][targetRun] = distance * 16;
@@ -2548,8 +2569,8 @@ void EvoScene_UnusedPrototypeCenterTransition(u32 run, u32 row)
     s32 distance = targetRight - targetLeft;
 
     sEvoInfo.currentLeftX[row][run] = sEvoInfo.currentRightX[row][run] = targetLeft + distance / 2;
-    sEvoInfo.leftActions[row][run] = 5;
-    sEvoInfo.rightActions[row][run] = 7;
+    sEvoInfo.leftActions[row][run] = EVO_ACTION_WAIT_TO_SET_LEFT;
+    sEvoInfo.rightActions[row][run] = EVO_ACTION_WAIT_TO_SET_RIGHT;
     sEvoInfo.transitionCounts[row]++;
     distance = sEvoInfo.currentLeftX[row][run] - sEvoInfo.targetLeftX[row][run];
     sEvoInfo.leftStepIncrements[row][run] = distance * 16;
@@ -2557,1229 +2578,266 @@ void EvoScene_UnusedPrototypeCenterTransition(u32 run, u32 row)
     sEvoInfo.rightStepIncrements[row][run] = distance * 16;
 }
 
-NAKED
-void EvoScene_UnusedPrototypeUpdate()
+bool32 EvoScene_UnusedPrototypeUpdate(void)
 {
-    asm(".syntax unified\n\
-            push {r4-r7,lr}\n\
-    mov r7, r10\n\
-    mov r6, r9\n\
-    mov r5, r8\n\
-    push {r5-r7}\n\
-    sub sp, 0x14\n\
-    movs r0, 0x1\n\
-    str r0, [sp, 0x4]\n\
-    ldr r0, _08114408 @ =gSharedMem + 0x14800\n\
-    ldr r2, _0811440C @ =0x0000a0c4\n\
-    adds r1, r0, r2\n\
-    ldrb r3, [r1]\n\
-    adds r4, r0, 0\n\
-    cmp r3, 0\n\
-    beq _081143EE\n\
-    subs r0, r3, 0x1\n\
-    strb r0, [r1]\n\
-_081143EE:\n\
-    movs r5, 0\n\
-    str r5, [sp]\n\
-_081143F2:\n\
-    movs r3, 0\n\
-    adds r2, r4, 0\n\
-    adds r0, r4, 0\n\
-    adds r0, 0x84\n\
-    ldr r1, [sp]\n\
-    adds r0, r1, r0\n\
-    adds r1, 0x1\n\
-    str r1, [sp, 0x8]\n\
-    bl _08114D84\n\
-    .align 2, 0\n\
-_08114408: .4byte gSharedMem + 0x14800\n\
-_0811440C: .4byte 0x0000a0c4\n\
-_08114410:\n\
-    ldr r5, [sp]\n\
-    lsls r0, r5, 5\n\
-    adds r1, r3, r0\n\
-    adds r2, 0xC4\n\
-    adds r1, r2\n\
-    ldrb r2, [r1]\n\
-    mov r8, r0\n\
-    adds r0, r3, 0x1\n\
-    mov r10, r0\n\
-    cmp r2, 0xC\n\
-    bls _08114428\n\
-    b _081148D2\n\
-_08114428:\n\
-    lsls r0, r2, 2\n\
-    ldr r1, _08114434 @ =_08114438\n\
-    adds r0, r1\n\
-    ldr r0, [r0]\n\
-    mov pc, r0\n\
-    .align 2, 0\n\
-_08114434: .4byte _08114438\n\
-    .align 2, 0\n\
-_08114438:\n\
-    .4byte _081148D2\n\
-    .4byte _0811446C\n\
-    .4byte _081144F0\n\
-    .4byte _0811457C\n\
-    .4byte _08114600\n\
-    .4byte _0811468C\n\
-    .4byte _081146C8\n\
-    .4byte _08114704\n\
-    .4byte _08114740\n\
-    .4byte _0811477C\n\
-    .4byte _081147D0\n\
-    .4byte _08114810\n\
-    .4byte _08114858\n\
-_0811446C:\n\
-    movs r1, 0\n\
-    str r1, [sp, 0x4]\n\
-    lsls r0, r3, 1\n\
-    ldr r2, [sp]\n\
-    lsls r1, r2, 6\n\
-    adds r0, r1\n\
-    ldr r5, _081144E0 @ =0x000060c4\n\
-    adds r2, r4, r5\n\
-    adds r2, r0, r2\n\
-    ldr r5, _081144E4 @ =0x000080c4\n\
-    adds r1, r4, r5\n\
-    adds r0, r1\n\
-    ldrh r1, [r0]\n\
-    ldrh r0, [r2]\n\
-    adds r1, r0\n\
-    movs r0, 0xFF\n\
-    lsls r0, 8\n\
-    ands r0, r1\n\
-    lsrs r5, r0, 8\n\
-    movs r0, 0xFF\n\
-    ands r1, r0\n\
-    strh r1, [r2]\n\
-    movs r6, 0\n\
-    adds r1, r3, 0x1\n\
-    mov r10, r1\n\
-    ldr r2, [sp, 0x4]\n\
-    cmp r2, r5\n\
-    blt _081144A6\n\
-    b _081148D2\n\
-_081144A6:\n\
-    mov r9, r4\n\
-    mov r4, r8\n\
-    adds r7, r3, r4\n\
-    ldr r0, _081144E8 @ =0x000030c4\n\
-    add r0, r9\n\
-    adds r4, r7, r0\n\
-    ldr r0, _081144EC @ =0x000020c4\n\
-    add r0, r9\n\
-    adds r2, r7, r0\n\
-_081144B8:\n\
-    ldrb r0, [r4]\n\
-    subs r0, 0x1\n\
-    strb r0, [r4]\n\
-    ldrb r1, [r4]\n\
-    ldr r0, [sp]\n\
-    str r2, [sp, 0xC]\n\
-    str r3, [sp, 0x10]\n\
-    bl EvoScene_UnusedPrototypeSetTileNibble\n\
-    ldrb r0, [r4]\n\
-    ldr r2, [sp, 0xC]\n\
-    ldr r3, [sp, 0x10]\n\
-    ldrb r1, [r2]\n\
-    cmp r0, r1\n\
-    bne _081144D8\n\
-    b _081148A0\n\
-_081144D8:\n\
-    adds r6, 0x1\n\
-    cmp r6, r5\n\
-    blt _081144B8\n\
-    b _081148D2\n\
-    .align 2, 0\n\
-_081144E0: .4byte 0x000060c4\n\
-_081144E4: .4byte 0x000080c4\n\
-_081144E8: .4byte 0x000030c4\n\
-_081144EC: .4byte 0x000020c4\n\
-_081144F0:\n\
-    movs r2, 0\n\
-    str r2, [sp, 0x4]\n\
-    ldr r4, _08114568 @ =gSharedMem + 0x14800\n\
-    lsls r0, r3, 1\n\
-    ldr r5, [sp]\n\
-    lsls r1, r5, 6\n\
-    adds r0, r1\n\
-    ldr r1, _0811456C @ =0x000060c4\n\
-    adds r2, r4, r1\n\
-    adds r2, r0, r2\n\
-    ldr r5, _08114570 @ =0x000080c4\n\
-    adds r1, r4, r5\n\
-    adds r0, r1\n\
-    ldrh r1, [r0]\n\
-    ldrh r0, [r2]\n\
-    adds r1, r0\n\
-    movs r0, 0xFF\n\
-    lsls r0, 8\n\
-    ands r0, r1\n\
-    lsrs r5, r0, 8\n\
-    movs r0, 0xFF\n\
-    ands r1, r0\n\
-    strh r1, [r2]\n\
-    movs r6, 0\n\
-    adds r1, r3, 0x1\n\
-    mov r10, r1\n\
-    ldr r2, [sp, 0x4]\n\
-    cmp r2, r5\n\
-    blt _0811452C\n\
-    b _081148D2\n\
-_0811452C:\n\
-    mov r9, r4\n\
-    mov r4, r8\n\
-    adds r7, r3, r4\n\
-    ldr r0, _08114574 @ =0x000030c4\n\
-    add r0, r9\n\
-    adds r4, r7, r0\n\
-    ldr r0, _08114578 @ =0x000020c4\n\
-    add r0, r9\n\
-    adds r2, r7, r0\n\
-_0811453E:\n\
-    ldrb r0, [r4]\n\
-    ldrb r1, [r2]\n\
-    cmp r0, r1\n\
-    bne _08114548\n\
-    b _081148B8\n\
-_08114548:\n\
-    adds r1, r0, 0\n\
-    ldr r0, [sp]\n\
-    str r2, [sp, 0xC]\n\
-    str r3, [sp, 0x10]\n\
-    bl EvoScene_UnusedPrototypeClearTileNibble\n\
-    ldrb r0, [r4]\n\
-    subs r0, 0x1\n\
-    strb r0, [r4]\n\
-    adds r6, 0x1\n\
-    ldr r2, [sp, 0xC]\n\
-    ldr r3, [sp, 0x10]\n\
-    cmp r6, r5\n\
-    blt _0811453E\n\
-    b _081148D2\n\
-    .align 2, 0\n\
-_08114568: .4byte gSharedMem + 0x14800\n\
-_0811456C: .4byte 0x000060c4\n\
-_08114570: .4byte 0x000080c4\n\
-_08114574: .4byte 0x000030c4\n\
-_08114578: .4byte 0x000020c4\n\
-_0811457C:\n\
-    movs r2, 0\n\
-    str r2, [sp, 0x4]\n\
-    lsls r0, r3, 1\n\
-    ldr r5, [sp]\n\
-    lsls r1, r5, 6\n\
-    adds r0, r1\n\
-    ldr r1, _081145F0 @ =0x000060c4\n\
-    adds r2, r4, r1\n\
-    adds r2, r0, r2\n\
-    ldr r5, _081145F4 @ =0x000080c4\n\
-    adds r1, r4, r5\n\
-    adds r0, r1\n\
-    ldrh r1, [r0]\n\
-    ldrh r0, [r2]\n\
-    adds r1, r0\n\
-    movs r0, 0xFF\n\
-    lsls r0, 8\n\
-    ands r0, r1\n\
-    lsrs r5, r0, 8\n\
-    movs r0, 0xFF\n\
-    ands r1, r0\n\
-    strh r1, [r2]\n\
-    movs r6, 0\n\
-    adds r1, r3, 0x1\n\
-    mov r10, r1\n\
-    ldr r2, [sp, 0x4]\n\
-    cmp r2, r5\n\
-    blt _081145B6\n\
-    b _081148D2\n\
-_081145B6:\n\
-    mov r9, r4\n\
-    mov r4, r8\n\
-    adds r7, r3, r4\n\
-    ldr r0, _081145F8 @ =0x000030c4\n\
-    add r0, r9\n\
-    adds r4, r7, r0\n\
-    ldr r0, _081145FC @ =0x000020c4\n\
-    add r0, r9\n\
-    adds r2, r7, r0\n\
-_081145C8:\n\
-    ldrb r0, [r4]\n\
-    adds r0, 0x1\n\
-    strb r0, [r4]\n\
-    ldrb r1, [r4]\n\
-    ldr r0, [sp]\n\
-    str r2, [sp, 0xC]\n\
-    str r3, [sp, 0x10]\n\
-    bl EvoScene_UnusedPrototypeSetTileNibble\n\
-    ldrb r0, [r4]\n\
-    ldr r2, [sp, 0xC]\n\
-    ldr r3, [sp, 0x10]\n\
-    ldrb r1, [r2]\n\
-    cmp r0, r1\n\
-    bne _081145E8\n\
-    b _081148AC\n\
-_081145E8:\n\
-    adds r6, 0x1\n\
-    cmp r6, r5\n\
-    blt _081145C8\n\
-    b _081148D2\n\
-    .align 2, 0\n\
-_081145F0: .4byte 0x000060c4\n\
-_081145F4: .4byte 0x000080c4\n\
-_081145F8: .4byte 0x000030c4\n\
-_081145FC: .4byte 0x000020c4\n\
-_08114600:\n\
-    movs r2, 0\n\
-    str r2, [sp, 0x4]\n\
-    ldr r4, _08114678 @ =gSharedMem + 0x14800\n\
-    lsls r0, r3, 1\n\
-    ldr r5, [sp]\n\
-    lsls r1, r5, 6\n\
-    adds r0, r1\n\
-    ldr r1, _0811467C @ =0x000060c4\n\
-    adds r2, r4, r1\n\
-    adds r2, r0, r2\n\
-    ldr r5, _08114680 @ =0x000080c4\n\
-    adds r1, r4, r5\n\
-    adds r0, r1\n\
-    ldrh r1, [r0]\n\
-    ldrh r0, [r2]\n\
-    adds r1, r0\n\
-    movs r0, 0xFF\n\
-    lsls r0, 8\n\
-    ands r0, r1\n\
-    lsrs r5, r0, 8\n\
-    movs r0, 0xFF\n\
-    ands r1, r0\n\
-    strh r1, [r2]\n\
-    movs r6, 0\n\
-    adds r1, r3, 0x1\n\
-    mov r10, r1\n\
-    ldr r2, [sp, 0x4]\n\
-    cmp r2, r5\n\
-    blt _0811463C\n\
-    b _081148D2\n\
-_0811463C:\n\
-    mov r9, r4\n\
-    mov r4, r8\n\
-    adds r7, r3, r4\n\
-    ldr r0, _08114684 @ =0x000030c4\n\
-    add r0, r9\n\
-    adds r4, r7, r0\n\
-    ldr r0, _08114688 @ =0x000020c4\n\
-    add r0, r9\n\
-    adds r2, r7, r0\n\
-_0811464E:\n\
-    ldrb r0, [r4]\n\
-    ldrb r1, [r2]\n\
-    cmp r0, r1\n\
-    bne _08114658\n\
-    b _081148B8\n\
-_08114658:\n\
-    adds r1, r0, 0\n\
-    ldr r0, [sp]\n\
-    str r2, [sp, 0xC]\n\
-    str r3, [sp, 0x10]\n\
-    bl EvoScene_UnusedPrototypeClearTileNibble\n\
-    ldrb r0, [r4]\n\
-    adds r0, 0x1\n\
-    strb r0, [r4]\n\
-    adds r6, 0x1\n\
-    ldr r2, [sp, 0xC]\n\
-    ldr r3, [sp, 0x10]\n\
-    cmp r6, r5\n\
-    blt _0811464E\n\
-    b _081148D2\n\
-    .align 2, 0\n\
-_08114678: .4byte gSharedMem + 0x14800\n\
-_0811467C: .4byte 0x000060c4\n\
-_08114680: .4byte 0x000080c4\n\
-_08114684: .4byte 0x000030c4\n\
-_08114688: .4byte 0x000020c4\n\
-_0811468C:\n\
-    movs r2, 0\n\
-    str r2, [sp, 0x4]\n\
-    ldr r5, _081146C0 @ =gSharedMem + 0x14800\n\
-    mov r0, r8\n\
-    adds r4, r3, r0\n\
-    ldr r1, _081146C4 @ =0x000030c4\n\
-    adds r0, r5, r1\n\
-    adds r0, r4, r0\n\
-    ldrb r1, [r0]\n\
-    ldr r0, [sp]\n\
-    str r3, [sp, 0x10]\n\
-    bl EvoScene_UnusedPrototypeCanUpdatePixel\n\
-    lsls r0, 24\n\
-    ldr r3, [sp, 0x10]\n\
-    adds r2, r3, 0x1\n\
-    mov r10, r2\n\
-    cmp r0, 0\n\
-    bne _081146B4\n\
-    b _081148D2\n\
-_081146B4:\n\
-    adds r0, r5, 0\n\
-    adds r0, 0xC4\n\
-    adds r0, r4, r0\n\
-    movs r1, 0x9\n\
-    strb r1, [r0]\n\
-    b _081148D2\n\
-    .align 2, 0\n\
-_081146C0: .4byte gSharedMem + 0x14800\n\
-_081146C4: .4byte 0x000030c4\n\
-_081146C8:\n\
-    movs r4, 0\n\
-    str r4, [sp, 0x4]\n\
-    ldr r5, _081146FC @ =gSharedMem + 0x14800\n\
-    mov r0, r8\n\
-    adds r4, r3, r0\n\
-    ldr r1, _08114700 @ =0x000030c4\n\
-    adds r0, r5, r1\n\
-    adds r0, r4, r0\n\
-    ldrb r1, [r0]\n\
-    ldr r0, [sp]\n\
-    str r3, [sp, 0x10]\n\
-    bl EvoScene_UnusedPrototypeCanUpdatePixel\n\
-    lsls r0, 24\n\
-    ldr r3, [sp, 0x10]\n\
-    adds r2, r3, 0x1\n\
-    mov r10, r2\n\
-    cmp r0, 0\n\
-    bne _081146F0\n\
-    b _081148D2\n\
-_081146F0:\n\
-    adds r0, r5, 0\n\
-    adds r0, 0xC4\n\
-    adds r0, r4, r0\n\
-    movs r1, 0xA\n\
-    strb r1, [r0]\n\
-    b _081148D2\n\
-    .align 2, 0\n\
-_081146FC: .4byte gSharedMem + 0x14800\n\
-_08114700: .4byte 0x000030c4\n\
-_08114704:\n\
-    movs r4, 0\n\
-    str r4, [sp, 0x4]\n\
-    ldr r5, _08114738 @ =gSharedMem + 0x14800\n\
-    mov r0, r8\n\
-    adds r4, r3, r0\n\
-    ldr r1, _0811473C @ =0x000030c4\n\
-    adds r0, r5, r1\n\
-    adds r0, r4, r0\n\
-    ldrb r1, [r0]\n\
-    ldr r0, [sp]\n\
-    str r3, [sp, 0x10]\n\
-    bl EvoScene_UnusedPrototypeCanUpdatePixel\n\
-    lsls r0, 24\n\
-    ldr r3, [sp, 0x10]\n\
-    adds r2, r3, 0x1\n\
-    mov r10, r2\n\
-    cmp r0, 0\n\
-    bne _0811472C\n\
-    b _081148D2\n\
-_0811472C:\n\
-    adds r0, r5, 0\n\
-    adds r0, 0xC4\n\
-    adds r0, r4, r0\n\
-    movs r1, 0xB\n\
-    strb r1, [r0]\n\
-    b _081148D2\n\
-    .align 2, 0\n\
-_08114738: .4byte gSharedMem + 0x14800\n\
-_0811473C: .4byte 0x000030c4\n\
-_08114740:\n\
-    movs r4, 0\n\
-    str r4, [sp, 0x4]\n\
-    ldr r5, _08114774 @ =gSharedMem + 0x14800\n\
-    mov r0, r8\n\
-    adds r4, r3, r0\n\
-    ldr r1, _08114778 @ =0x000030c4\n\
-    adds r0, r5, r1\n\
-    adds r0, r4, r0\n\
-    ldrb r1, [r0]\n\
-    ldr r0, [sp]\n\
-    str r3, [sp, 0x10]\n\
-    bl EvoScene_UnusedPrototypeCanUpdatePixel\n\
-    lsls r0, 24\n\
-    ldr r3, [sp, 0x10]\n\
-    adds r2, r3, 0x1\n\
-    mov r10, r2\n\
-    cmp r0, 0\n\
-    bne _08114768\n\
-    b _081148D2\n\
-_08114768:\n\
-    adds r0, r5, 0\n\
-    adds r0, 0xC4\n\
-    adds r0, r4, r0\n\
-    movs r1, 0xC\n\
-    strb r1, [r0]\n\
-    b _081148D2\n\
-    .align 2, 0\n\
-_08114774: .4byte gSharedMem + 0x14800\n\
-_08114778: .4byte 0x000030c4\n\
-_0811477C:\n\
-    movs r4, 0\n\
-    str r4, [sp, 0x4]\n\
-    ldr r6, _081147B4 @ =gSharedMem + 0x14800\n\
-    mov r0, r8\n\
-    adds r5, r3, r0\n\
-    ldr r1, _081147B8 @ =0x000030c4\n\
-    adds r4, r6, r1\n\
-    adds r4, r5, r4\n\
-    ldrb r1, [r4]\n\
-    ldr r0, [sp]\n\
-    str r3, [sp, 0x10]\n\
-    bl EvoScene_UnusedPrototypeSetTileNibble\n\
-    ldr r2, _081147BC @ =0x000020c4\n\
-    adds r0, r6, r2\n\
-    adds r0, r5, r0\n\
-    ldrb r1, [r4]\n\
-    ldr r3, [sp, 0x10]\n\
-    ldrb r0, [r0]\n\
-    cmp r1, r0\n\
-    bne _081147C0\n\
-    adds r0, r6, 0\n\
-    adds r0, 0xC4\n\
-    adds r0, r5, r0\n\
-    mov r4, sp\n\
-    ldrb r4, [r4, 0x4]\n\
-    strb r4, [r0]\n\
-    b _08114844\n\
-    .align 2, 0\n\
-_081147B4: .4byte gSharedMem + 0x14800\n\
-_081147B8: .4byte 0x000030c4\n\
-_081147BC: .4byte 0x000020c4\n\
-_081147C0:\n\
-    adds r0, r6, 0\n\
-    adds r0, 0xC4\n\
-    adds r0, r5, r0\n\
-    movs r1, 0x1\n\
-    strb r1, [r0]\n\
-    adds r0, r3, 0x1\n\
-    mov r10, r0\n\
-    b _081148D2\n\
-_081147D0:\n\
-    movs r1, 0\n\
-    str r1, [sp, 0x4]\n\
-    ldr r6, _08114804 @ =gSharedMem + 0x14800\n\
-    mov r2, r8\n\
-    adds r5, r3, r2\n\
-    ldr r0, _08114808 @ =0x000030c4\n\
-    adds r4, r6, r0\n\
-    adds r4, r5, r4\n\
-    ldrb r1, [r4]\n\
-    ldr r0, [sp]\n\
-    str r3, [sp, 0x10]\n\
-    bl EvoScene_UnusedPrototypeClearTileNibble\n\
-    ldr r1, _0811480C @ =0x000020c4\n\
-    adds r0, r6, r1\n\
-    adds r0, r5, r0\n\
-    ldrb r1, [r4]\n\
-    ldr r3, [sp, 0x10]\n\
-    ldrb r0, [r0]\n\
-    cmp r1, r0\n\
-    beq _08114882\n\
-    adds r0, r6, 0\n\
-    adds r0, 0xC4\n\
-    adds r0, r5, r0\n\
-    movs r1, 0x2\n\
-    b _08114842\n\
-    .align 2, 0\n\
-_08114804: .4byte gSharedMem + 0x14800\n\
-_08114808: .4byte 0x000030c4\n\
-_0811480C: .4byte 0x000020c4\n\
-_08114810:\n\
-    movs r0, 0\n\
-    str r0, [sp, 0x4]\n\
-    ldr r6, _0811484C @ =gSharedMem + 0x14800\n\
-    mov r1, r8\n\
-    adds r5, r3, r1\n\
-    ldr r2, _08114850 @ =0x000030c4\n\
-    adds r4, r6, r2\n\
-    adds r4, r5, r4\n\
-    ldrb r1, [r4]\n\
-    ldr r0, [sp]\n\
-    str r3, [sp, 0x10]\n\
-    bl EvoScene_UnusedPrototypeSetTileNibble\n\
-    ldr r1, _08114854 @ =0x000020c4\n\
-    adds r0, r6, r1\n\
-    adds r0, r5, r0\n\
-    ldrb r1, [r4]\n\
-    ldr r3, [sp, 0x10]\n\
-    ldrb r0, [r0]\n\
-    cmp r1, r0\n\
-    beq _08114882\n\
-    adds r0, r6, 0\n\
-    adds r0, 0xC4\n\
-    adds r0, r5, r0\n\
-    movs r1, 0x3\n\
-_08114842:\n\
-    strb r1, [r0]\n\
-_08114844:\n\
-    adds r5, r3, 0x1\n\
-    mov r10, r5\n\
-    b _081148D2\n\
-    .align 2, 0\n\
-_0811484C: .4byte gSharedMem + 0x14800\n\
-_08114850: .4byte 0x000030c4\n\
-_08114854: .4byte 0x000020c4\n\
-_08114858:\n\
-    movs r0, 0\n\
-    str r0, [sp, 0x4]\n\
-    ldr r6, _08114894 @ =gSharedMem + 0x14800\n\
-    mov r1, r8\n\
-    adds r5, r3, r1\n\
-    ldr r2, _08114898 @ =0x000030c4\n\
-    adds r4, r6, r2\n\
-    adds r4, r5, r4\n\
-    ldrb r1, [r4]\n\
-    ldr r0, [sp]\n\
-    str r3, [sp, 0x10]\n\
-    bl EvoScene_UnusedPrototypeClearTileNibble\n\
-    ldr r1, _0811489C @ =0x000020c4\n\
-    adds r0, r6, r1\n\
-    adds r0, r5, r0\n\
-    ldrb r1, [r4]\n\
-    ldr r3, [sp, 0x10]\n\
-    ldrb r0, [r0]\n\
-    cmp r1, r0\n\
-    bne _081148C4\n\
-_08114882:\n\
-    adds r0, r6, 0\n\
-    adds r0, 0xC4\n\
-    adds r0, r5, r0\n\
-    mov r2, sp\n\
-    ldrb r2, [r2, 0x4]\n\
-    strb r2, [r0]\n\
-    adds r4, r3, 0x1\n\
-    mov r10, r4\n\
-    b _081148D2\n\
-    .align 2, 0\n\
-_08114894: .4byte gSharedMem + 0x14800\n\
-_08114898: .4byte 0x000030c4\n\
-_0811489C: .4byte 0x000020c4\n\
-_081148A0:\n\
-    mov r0, r9\n\
-    adds r0, 0xC4\n\
-    adds r0, r7, r0\n\
-    movs r5, 0\n\
-    strb r5, [r0]\n\
-    b _081148D2\n\
-_081148AC:\n\
-    mov r0, r9\n\
-    adds r0, 0xC4\n\
-    adds r0, r7, r0\n\
-    movs r1, 0\n\
-    strb r1, [r0]\n\
-    b _081148D2\n\
-_081148B8:\n\
-    mov r0, r9\n\
-    adds r0, 0xC4\n\
-    adds r0, r7, r0\n\
-    movs r1, 0\n\
-    strb r1, [r0]\n\
-    b _081148D2\n\
-_081148C4:\n\
-    adds r0, r6, 0\n\
-    adds r0, 0xC4\n\
-    adds r0, r5, r0\n\
-    movs r1, 0x4\n\
-    strb r1, [r0]\n\
-    adds r2, r3, 0x1\n\
-    mov r10, r2\n\
-_081148D2:\n\
-    ldr r0, _081148F4 @ =gSharedMem + 0x14800\n\
-    mov r4, r8\n\
-    adds r1, r3, r4\n\
-    ldr r5, _081148F8 @ =0x000008c4\n\
-    adds r2, r0, r5\n\
-    adds r1, r2\n\
-    ldrb r1, [r1]\n\
-    adds r4, r0, 0\n\
-    cmp r1, 0xC\n\
-    bls _081148E8\n\
-    b _08114D76\n\
-_081148E8:\n\
-    lsls r0, r1, 2\n\
-    ldr r1, _081148FC @ =_08114900\n\
-    adds r0, r1\n\
-    ldr r0, [r0]\n\
-    mov pc, r0\n\
-    .align 2, 0\n\
-_081148F4: .4byte gSharedMem + 0x14800\n\
-_081148F8: .4byte 0x000008c4\n\
-_081148FC: .4byte _08114900\n\
-    .align 2, 0\n\
-_08114900:\n\
-    .4byte _08114D76\n\
-    .4byte _08114934\n\
-    .4byte _081149B8\n\
-    .4byte _08114A3C\n\
-    .4byte _08114AC0\n\
-    .4byte _08114B44\n\
-    .4byte _08114B7C\n\
-    .4byte _08114BB4\n\
-    .4byte _08114BEC\n\
-    .4byte _08114C24\n\
-    .4byte _08114C78\n\
-    .4byte _08114CB8\n\
-    .4byte _08114CF8\n\
-_08114934:\n\
-    movs r0, 0\n\
-    str r0, [sp, 0x4]\n\
-    lsls r0, r3, 1\n\
-    ldr r2, [sp]\n\
-    lsls r1, r2, 6\n\
-    adds r0, r1\n\
-    ldr r5, _081149A8 @ =0x000070c4\n\
-    adds r2, r4, r5\n\
-    adds r2, r0, r2\n\
-    ldr r5, _081149AC @ =0x000090c4\n\
-    adds r1, r4, r5\n\
-    adds r0, r1\n\
-    ldrh r1, [r0]\n\
-    ldrh r0, [r2]\n\
-    adds r1, r0\n\
-    movs r0, 0xFF\n\
-    lsls r0, 8\n\
-    ands r0, r1\n\
-    lsrs r5, r0, 8\n\
-    movs r0, 0xFF\n\
-    ands r1, r0\n\
-    strh r1, [r2]\n\
-    movs r6, 0\n\
-    ldr r1, [sp, 0x4]\n\
-    cmp r1, r5\n\
-    blt _0811496A\n\
-    b _08114D76\n\
-_0811496A:\n\
-    mov r9, r4\n\
-    mov r2, r8\n\
-    adds r7, r3, r2\n\
-    ldr r0, _081149B0 @ =0x000038c4\n\
-    add r0, r9\n\
-    adds r4, r7, r0\n\
-    movs r3, 0\n\
-    ldr r0, _081149B4 @ =0x000028c4\n\
-    add r0, r9\n\
-    adds r2, r7, r0\n\
-_0811497E:\n\
-    ldrb r0, [r4]\n\
-    subs r0, 0x1\n\
-    strb r0, [r4]\n\
-    ldrb r1, [r4]\n\
-    ldr r0, [sp]\n\
-    str r2, [sp, 0xC]\n\
-    str r3, [sp, 0x10]\n\
-    bl EvoScene_UnusedPrototypeSetTileNibble\n\
-    ldrb r0, [r4]\n\
-    ldr r2, [sp, 0xC]\n\
-    ldr r3, [sp, 0x10]\n\
-    ldrb r1, [r2]\n\
-    cmp r0, r1\n\
-    bne _0811499E\n\
-    b _08114D4C\n\
-_0811499E:\n\
-    adds r6, 0x1\n\
-    cmp r6, r5\n\
-    blt _0811497E\n\
-    b _08114D76\n\
-    .align 2, 0\n\
-_081149A8: .4byte 0x000070c4\n\
-_081149AC: .4byte 0x000090c4\n\
-_081149B0: .4byte 0x000038c4\n\
-_081149B4: .4byte 0x000028c4\n\
-_081149B8:\n\
-    movs r2, 0\n\
-    str r2, [sp, 0x4]\n\
-    ldr r4, _08114A28 @ =gSharedMem + 0x14800\n\
-    lsls r0, r3, 1\n\
-    ldr r5, [sp]\n\
-    lsls r1, r5, 6\n\
-    adds r0, r1\n\
-    ldr r1, _08114A2C @ =0x000070c4\n\
-    adds r2, r4, r1\n\
-    adds r2, r0, r2\n\
-    ldr r5, _08114A30 @ =0x000090c4\n\
-    adds r1, r4, r5\n\
-    adds r0, r1\n\
-    ldrh r1, [r0]\n\
-    ldrh r0, [r2]\n\
-    adds r1, r0\n\
-    movs r0, 0xFF\n\
-    lsls r0, 8\n\
-    ands r0, r1\n\
-    lsrs r5, r0, 8\n\
-    movs r0, 0xFF\n\
-    ands r1, r0\n\
-    strh r1, [r2]\n\
-    movs r6, 0\n\
-    ldr r1, [sp, 0x4]\n\
-    cmp r1, r5\n\
-    blt _081149F0\n\
-    b _08114D76\n\
-_081149F0:\n\
-    mov r9, r4\n\
-    mov r2, r8\n\
-    adds r7, r3, r2\n\
-    ldr r0, _08114A34 @ =0x000038c4\n\
-    add r0, r9\n\
-    adds r4, r7, r0\n\
-    ldr r0, _08114A38 @ =0x000028c4\n\
-    add r0, r9\n\
-    adds r2, r7, r0\n\
-_08114A02:\n\
-    ldrb r0, [r4]\n\
-    ldrb r1, [r2]\n\
-    cmp r0, r1\n\
-    bne _08114A0C\n\
-    b _08114D3C\n\
-_08114A0C:\n\
-    adds r1, r0, 0\n\
-    ldr r0, [sp]\n\
-    str r2, [sp, 0xC]\n\
-    bl EvoScene_UnusedPrototypeClearTileNibble\n\
-    ldrb r0, [r4]\n\
-    subs r0, 0x1\n\
-    strb r0, [r4]\n\
-    adds r6, 0x1\n\
-    ldr r2, [sp, 0xC]\n\
-    cmp r6, r5\n\
-    blt _08114A02\n\
-    b _08114D76\n\
-    .align 2, 0\n\
-_08114A28: .4byte gSharedMem + 0x14800\n\
-_08114A2C: .4byte 0x000070c4\n\
-_08114A30: .4byte 0x000090c4\n\
-_08114A34: .4byte 0x000038c4\n\
-_08114A38: .4byte 0x000028c4\n\
-_08114A3C:\n\
-    movs r2, 0\n\
-    str r2, [sp, 0x4]\n\
-    lsls r0, r3, 1\n\
-    ldr r5, [sp]\n\
-    lsls r1, r5, 6\n\
-    adds r0, r1\n\
-    ldr r1, _08114AB0 @ =0x000070c4\n\
-    adds r2, r4, r1\n\
-    adds r2, r0, r2\n\
-    ldr r5, _08114AB4 @ =0x000090c4\n\
-    adds r1, r4, r5\n\
-    adds r0, r1\n\
-    ldrh r1, [r0]\n\
-    ldrh r0, [r2]\n\
-    adds r1, r0\n\
-    movs r0, 0xFF\n\
-    lsls r0, 8\n\
-    ands r0, r1\n\
-    lsrs r5, r0, 8\n\
-    movs r0, 0xFF\n\
-    ands r1, r0\n\
-    strh r1, [r2]\n\
-    movs r6, 0\n\
-    ldr r1, [sp, 0x4]\n\
-    cmp r1, r5\n\
-    blt _08114A72\n\
-    b _08114D76\n\
-_08114A72:\n\
-    mov r9, r4\n\
-    mov r2, r8\n\
-    adds r7, r3, r2\n\
-    ldr r0, _08114AB8 @ =0x000038c4\n\
-    add r0, r9\n\
-    adds r4, r7, r0\n\
-    movs r3, 0\n\
-    ldr r0, _08114ABC @ =0x000028c4\n\
-    add r0, r9\n\
-    adds r2, r7, r0\n\
-_08114A86:\n\
-    ldrb r0, [r4]\n\
-    adds r0, 0x1\n\
-    strb r0, [r4]\n\
-    ldrb r1, [r4]\n\
-    ldr r0, [sp]\n\
-    str r2, [sp, 0xC]\n\
-    str r3, [sp, 0x10]\n\
-    bl EvoScene_UnusedPrototypeSetTileNibble\n\
-    ldrb r0, [r4]\n\
-    ldr r2, [sp, 0xC]\n\
-    ldr r3, [sp, 0x10]\n\
-    ldrb r1, [r2]\n\
-    cmp r0, r1\n\
-    bne _08114AA6\n\
-    b _08114D4C\n\
-_08114AA6:\n\
-    adds r6, 0x1\n\
-    cmp r6, r5\n\
-    blt _08114A86\n\
-    b _08114D76\n\
-    .align 2, 0\n\
-_08114AB0: .4byte 0x000070c4\n\
-_08114AB4: .4byte 0x000090c4\n\
-_08114AB8: .4byte 0x000038c4\n\
-_08114ABC: .4byte 0x000028c4\n\
-_08114AC0:\n\
-    movs r2, 0\n\
-    str r2, [sp, 0x4]\n\
-    ldr r4, _08114B30 @ =gSharedMem + 0x14800\n\
-    lsls r0, r3, 1\n\
-    ldr r5, [sp]\n\
-    lsls r1, r5, 6\n\
-    adds r0, r1\n\
-    ldr r1, _08114B34 @ =0x000070c4\n\
-    adds r2, r4, r1\n\
-    adds r2, r0, r2\n\
-    ldr r5, _08114B38 @ =0x000090c4\n\
-    adds r1, r4, r5\n\
-    adds r0, r1\n\
-    ldrh r1, [r0]\n\
-    ldrh r0, [r2]\n\
-    adds r1, r0\n\
-    movs r0, 0xFF\n\
-    lsls r0, 8\n\
-    ands r0, r1\n\
-    lsrs r5, r0, 8\n\
-    movs r0, 0xFF\n\
-    ands r1, r0\n\
-    strh r1, [r2]\n\
-    movs r6, 0\n\
-    ldr r1, [sp, 0x4]\n\
-    cmp r1, r5\n\
-    blt _08114AF8\n\
-    b _08114D76\n\
-_08114AF8:\n\
-    mov r9, r4\n\
-    mov r2, r8\n\
-    adds r7, r3, r2\n\
-    ldr r0, _08114B3C @ =0x000038c4\n\
-    add r0, r9\n\
-    adds r4, r7, r0\n\
-    ldr r0, _08114B40 @ =0x000028c4\n\
-    add r0, r9\n\
-    adds r2, r7, r0\n\
-_08114B0A:\n\
-    ldrb r0, [r4]\n\
-    ldrb r1, [r2]\n\
-    cmp r0, r1\n\
-    bne _08114B14\n\
-    b _08114D5C\n\
-_08114B14:\n\
-    adds r1, r0, 0\n\
-    ldr r0, [sp]\n\
-    str r2, [sp, 0xC]\n\
-    bl EvoScene_UnusedPrototypeClearTileNibble\n\
-    ldrb r0, [r4]\n\
-    adds r0, 0x1\n\
-    strb r0, [r4]\n\
-    adds r6, 0x1\n\
-    ldr r2, [sp, 0xC]\n\
-    cmp r6, r5\n\
-    blt _08114B0A\n\
-    b _08114D76\n\
-    .align 2, 0\n\
-_08114B30: .4byte gSharedMem + 0x14800\n\
-_08114B34: .4byte 0x000070c4\n\
-_08114B38: .4byte 0x000090c4\n\
-_08114B3C: .4byte 0x000038c4\n\
-_08114B40: .4byte 0x000028c4\n\
-_08114B44:\n\
-    movs r2, 0\n\
-    str r2, [sp, 0x4]\n\
-    ldr r5, _08114B70 @ =gSharedMem + 0x14800\n\
-    mov r0, r8\n\
-    adds r4, r3, r0\n\
-    ldr r1, _08114B74 @ =0x000038c4\n\
-    adds r0, r5, r1\n\
-    adds r0, r4, r0\n\
-    ldrb r1, [r0]\n\
-    ldr r0, [sp]\n\
-    bl EvoScene_UnusedPrototypeCanUpdatePixel\n\
-    lsls r0, 24\n\
-    cmp r0, 0\n\
-    bne _08114B64\n\
-    b _08114D76\n\
-_08114B64:\n\
-    ldr r2, _08114B78 @ =0x000008c4\n\
-    adds r0, r5, r2\n\
-    adds r0, r4, r0\n\
-    movs r1, 0x9\n\
-    b _08114D74\n\
-    .align 2, 0\n\
-_08114B70: .4byte gSharedMem + 0x14800\n\
-_08114B74: .4byte 0x000038c4\n\
-_08114B78: .4byte 0x000008c4\n\
-_08114B7C:\n\
-    movs r4, 0\n\
-    str r4, [sp, 0x4]\n\
-    ldr r5, _08114BA8 @ =gSharedMem + 0x14800\n\
-    mov r0, r8\n\
-    adds r4, r3, r0\n\
-    ldr r1, _08114BAC @ =0x000038c4\n\
-    adds r0, r5, r1\n\
-    adds r0, r4, r0\n\
-    ldrb r1, [r0]\n\
-    ldr r0, [sp]\n\
-    bl EvoScene_UnusedPrototypeCanUpdatePixel\n\
-    lsls r0, 24\n\
-    cmp r0, 0\n\
-    bne _08114B9C\n\
-    b _08114D76\n\
-_08114B9C:\n\
-    ldr r2, _08114BB0 @ =0x000008c4\n\
-    adds r0, r5, r2\n\
-    adds r0, r4, r0\n\
-    movs r1, 0xA\n\
-    b _08114D74\n\
-    .align 2, 0\n\
-_08114BA8: .4byte gSharedMem + 0x14800\n\
-_08114BAC: .4byte 0x000038c4\n\
-_08114BB0: .4byte 0x000008c4\n\
-_08114BB4:\n\
-    movs r4, 0\n\
-    str r4, [sp, 0x4]\n\
-    ldr r5, _08114BE0 @ =gSharedMem + 0x14800\n\
-    mov r0, r8\n\
-    adds r4, r3, r0\n\
-    ldr r1, _08114BE4 @ =0x000038c4\n\
-    adds r0, r5, r1\n\
-    adds r0, r4, r0\n\
-    ldrb r1, [r0]\n\
-    ldr r0, [sp]\n\
-    bl EvoScene_UnusedPrototypeCanUpdatePixel\n\
-    lsls r0, 24\n\
-    cmp r0, 0\n\
-    bne _08114BD4\n\
-    b _08114D76\n\
-_08114BD4:\n\
-    ldr r2, _08114BE8 @ =0x000008c4\n\
-    adds r0, r5, r2\n\
-    adds r0, r4, r0\n\
-    movs r1, 0xB\n\
-    b _08114D74\n\
-    .align 2, 0\n\
-_08114BE0: .4byte gSharedMem + 0x14800\n\
-_08114BE4: .4byte 0x000038c4\n\
-_08114BE8: .4byte 0x000008c4\n\
-_08114BEC:\n\
-    movs r4, 0\n\
-    str r4, [sp, 0x4]\n\
-    ldr r5, _08114C18 @ =gSharedMem + 0x14800\n\
-    mov r0, r8\n\
-    adds r4, r3, r0\n\
-    ldr r1, _08114C1C @ =0x000038c4\n\
-    adds r0, r5, r1\n\
-    adds r0, r4, r0\n\
-    ldrb r1, [r0]\n\
-    ldr r0, [sp]\n\
-    bl EvoScene_UnusedPrototypeCanUpdatePixel\n\
-    lsls r0, 24\n\
-    cmp r0, 0\n\
-    bne _08114C0C\n\
-    b _08114D76\n\
-_08114C0C:\n\
-    ldr r2, _08114C20 @ =0x000008c4\n\
-    adds r0, r5, r2\n\
-    adds r0, r4, r0\n\
-    movs r1, 0xC\n\
-    b _08114D74\n\
-    .align 2, 0\n\
-_08114C18: .4byte gSharedMem + 0x14800\n\
-_08114C1C: .4byte 0x000038c4\n\
-_08114C20: .4byte 0x000008c4\n\
-_08114C24:\n\
-    movs r4, 0\n\
-    str r4, [sp, 0x4]\n\
-    ldr r6, _08114C58 @ =gSharedMem + 0x14800\n\
-    mov r0, r8\n\
-    adds r5, r3, r0\n\
-    ldr r1, _08114C5C @ =0x000038c4\n\
-    adds r4, r6, r1\n\
-    adds r4, r5, r4\n\
-    ldrb r1, [r4]\n\
-    ldr r0, [sp]\n\
-    bl EvoScene_UnusedPrototypeSetTileNibble\n\
-    ldr r2, _08114C60 @ =0x000028c4\n\
-    adds r0, r6, r2\n\
-    adds r0, r5, r0\n\
-    ldrb r1, [r4]\n\
-    ldrb r0, [r0]\n\
-    cmp r1, r0\n\
-    bne _08114C68\n\
-    ldr r4, _08114C64 @ =0x000008c4\n\
-    adds r0, r6, r4\n\
-    adds r0, r5, r0\n\
-    mov r5, sp\n\
-    ldrb r5, [r5, 0x4]\n\
-    strb r5, [r0]\n\
-    b _08114D76\n\
-    .align 2, 0\n\
-_08114C58: .4byte gSharedMem + 0x14800\n\
-_08114C5C: .4byte 0x000038c4\n\
-_08114C60: .4byte 0x000028c4\n\
-_08114C64: .4byte 0x000008c4\n\
-_08114C68:\n\
-    ldr r1, _08114C74 @ =0x000008c4\n\
-    adds r0, r6, r1\n\
-    adds r0, r5, r0\n\
-    movs r1, 0x1\n\
-    b _08114D74\n\
-    .align 2, 0\n\
-_08114C74: .4byte 0x000008c4\n\
-_08114C78:\n\
-    movs r2, 0\n\
-    str r2, [sp, 0x4]\n\
-    ldr r6, _08114CA8 @ =gSharedMem + 0x14800\n\
-    mov r4, r8\n\
-    adds r5, r3, r4\n\
-    ldr r0, _08114CAC @ =0x000038c4\n\
-    adds r4, r6, r0\n\
-    adds r4, r5, r4\n\
-    ldrb r1, [r4]\n\
-    ldr r0, [sp]\n\
-    bl EvoScene_UnusedPrototypeClearTileNibble\n\
-    ldr r1, _08114CB0 @ =0x000028c4\n\
-    adds r0, r6, r1\n\
-    adds r0, r5, r0\n\
-    ldrb r1, [r4]\n\
-    ldrb r0, [r0]\n\
-    cmp r1, r0\n\
-    beq _08114D1E\n\
-    ldr r1, _08114CB4 @ =0x000008c4\n\
-    adds r0, r6, r1\n\
-    adds r0, r5, r0\n\
-    movs r1, 0x2\n\
-    b _08114D74\n\
-    .align 2, 0\n\
-_08114CA8: .4byte gSharedMem + 0x14800\n\
-_08114CAC: .4byte 0x000038c4\n\
-_08114CB0: .4byte 0x000028c4\n\
-_08114CB4: .4byte 0x000008c4\n\
-_08114CB8:\n\
-    movs r2, 0\n\
-    str r2, [sp, 0x4]\n\
-    ldr r6, _08114CE8 @ =gSharedMem + 0x14800\n\
-    mov r4, r8\n\
-    adds r5, r3, r4\n\
-    ldr r0, _08114CEC @ =0x000038c4\n\
-    adds r4, r6, r0\n\
-    adds r4, r5, r4\n\
-    ldrb r1, [r4]\n\
-    ldr r0, [sp]\n\
-    bl EvoScene_UnusedPrototypeSetTileNibble\n\
-    ldr r1, _08114CF0 @ =0x000028c4\n\
-    adds r0, r6, r1\n\
-    adds r0, r5, r0\n\
-    ldrb r1, [r4]\n\
-    ldrb r0, [r0]\n\
-    cmp r1, r0\n\
-    beq _08114D1E\n\
-    ldr r1, _08114CF4 @ =0x000008c4\n\
-    adds r0, r6, r1\n\
-    adds r0, r5, r0\n\
-    movs r1, 0x3\n\
-    b _08114D74\n\
-    .align 2, 0\n\
-_08114CE8: .4byte gSharedMem + 0x14800\n\
-_08114CEC: .4byte 0x000038c4\n\
-_08114CF0: .4byte 0x000028c4\n\
-_08114CF4: .4byte 0x000008c4\n\
-_08114CF8:\n\
-    movs r2, 0\n\
-    str r2, [sp, 0x4]\n\
-    ldr r6, _08114D2C @ =gSharedMem + 0x14800\n\
-    mov r4, r8\n\
-    adds r5, r3, r4\n\
-    ldr r0, _08114D30 @ =0x000038c4\n\
-    adds r4, r6, r0\n\
-    adds r4, r5, r4\n\
-    ldrb r1, [r4]\n\
-    ldr r0, [sp]\n\
-    bl EvoScene_UnusedPrototypeClearTileNibble\n\
-    ldr r1, _08114D34 @ =0x000028c4\n\
-    adds r0, r6, r1\n\
-    adds r0, r5, r0\n\
-    ldrb r1, [r4]\n\
-    ldrb r0, [r0]\n\
-    cmp r1, r0\n\
-    bne _08114D6C\n\
-_08114D1E:\n\
-    ldr r2, _08114D38 @ =0x000008c4\n\
-    adds r0, r6, r2\n\
-    adds r0, r5, r0\n\
-    mov r4, sp\n\
-    ldrb r4, [r4, 0x4]\n\
-    strb r4, [r0]\n\
-    b _08114D76\n\
-    .align 2, 0\n\
-_08114D2C: .4byte gSharedMem + 0x14800\n\
-_08114D30: .4byte 0x000038c4\n\
-_08114D34: .4byte 0x000028c4\n\
-_08114D38: .4byte 0x000008c4\n\
-_08114D3C:\n\
-    ldr r0, _08114D48 @ =0x000008c4\n\
-    add r0, r9\n\
-    adds r0, r7, r0\n\
-    movs r1, 0\n\
-    b _08114D74\n\
-    .align 2, 0\n\
-_08114D48: .4byte 0x000008c4\n\
-_08114D4C:\n\
-    ldr r0, _08114D58 @ =0x000008c4\n\
-    add r0, r9\n\
-    adds r0, r7, r0\n\
-    strb r3, [r0]\n\
-    b _08114D76\n\
-    .align 2, 0\n\
-_08114D58: .4byte 0x000008c4\n\
-_08114D5C:\n\
-    ldr r0, _08114D68 @ =0x000008c4\n\
-    add r0, r9\n\
-    adds r0, r7, r0\n\
-    movs r1, 0\n\
-    b _08114D74\n\
-    .align 2, 0\n\
-_08114D68: .4byte 0x000008c4\n\
-_08114D6C:\n\
-    ldr r1, _08114DAC @ =0x000008c4\n\
-    adds r0, r6, r1\n\
-    adds r0, r5, r0\n\
-    movs r1, 0x4\n\
-_08114D74:\n\
-    strb r1, [r0]\n\
-_08114D76:\n\
-    mov r3, r10\n\
-    ldr r2, _08114DB0 @ =gSharedMem + 0x14800\n\
-    adds r0, r2, 0\n\
-    adds r0, 0x84\n\
-    ldr r4, [sp]\n\
-    adds r0, r4, r0\n\
-    adds r4, r2, 0\n\
-_08114D84:\n\
-    ldrb r0, [r0]\n\
-    cmp r3, r0\n\
-    bge _08114D8E\n\
-    bl _08114410\n\
-_08114D8E:\n\
-    ldr r5, [sp, 0x8]\n\
-    str r5, [sp]\n\
-    cmp r5, 0x3F\n\
-    bgt _08114D9A\n\
-    bl _081143F2\n\
-_08114D9A:\n\
-    ldr r0, [sp, 0x4]\n\
-    add sp, 0x14\n\
-    pop {r3-r5}\n\
-    mov r8, r3\n\
-    mov r9, r4\n\
-    mov r10, r5\n\
-    pop {r4-r7}\n\
-    pop {r1}\n\
-    bx r1\n\
-    .align 2, 0\n\
-_08114DAC: .4byte 0x000008c4\n\
-_08114DB0: .4byte gSharedMem + 0x14800\n\
-        .syntax divided");
+    int row, run, step;
+    bool32 finished = TRUE;
+    int steps;
+
+    if (sEvoInfo.updatesLeft != 0)
+        sEvoInfo.updatesLeft--;
+
+    // Each edge accumulates fractional steps and moves by the whole pixels.
+    for (row = 0; row < MON_PIC_HEIGHT; row++)
+    {
+        for (run = 0; run < sEvoInfo.transitionCounts[row]; run++)
+        {
+            switch (sEvoInfo.leftActions[row][run])
+            {
+            case EVO_ACTION_NONE:
+                break;
+            case EVO_ACTION_SET_LEFT:
+                finished = FALSE;
+                sEvoInfo.leftStepRemainders[row][run] += sEvoInfo.leftStepIncrements[row][run];
+                steps = (sEvoInfo.leftStepRemainders[row][run] & 0xFF00) >> 8;
+                sEvoInfo.leftStepRemainders[row][run] &= 0xFF;
+                for (step = 0; step < steps; step++)
+                {
+                    sEvoInfo.currentLeftX[row][run]--;
+                    EvoScene_UnusedPrototypeSetTileNibble(row, sEvoInfo.currentLeftX[row][run]);
+                    if (sEvoInfo.currentLeftX[row][run] == sEvoInfo.targetLeftX[row][run])
+                    {
+                        sEvoInfo.leftActions[row][run] = EVO_ACTION_NONE;
+                        break;
+                    }
+                }
+                break;
+            case EVO_ACTION_CLEAR_LEFT:
+                finished = FALSE;
+                sEvoInfo.leftStepRemainders[row][run] += sEvoInfo.leftStepIncrements[row][run];
+                steps = (sEvoInfo.leftStepRemainders[row][run] & 0xFF00) >> 8;
+                sEvoInfo.leftStepRemainders[row][run] &= 0xFF;
+                for (step = 0; step < steps; step++)
+                {
+                    if (sEvoInfo.currentLeftX[row][run] == sEvoInfo.targetLeftX[row][run])
+                    {
+                        sEvoInfo.leftActions[row][run] = EVO_ACTION_NONE;
+                        break;
+                    }
+                    EvoScene_UnusedPrototypeClearTileNibble(row, sEvoInfo.currentLeftX[row][run]);
+                    sEvoInfo.currentLeftX[row][run]--;
+                }
+                break;
+            case EVO_ACTION_SET_RIGHT:
+                finished = FALSE;
+                sEvoInfo.leftStepRemainders[row][run] += sEvoInfo.leftStepIncrements[row][run];
+                steps = (sEvoInfo.leftStepRemainders[row][run] & 0xFF00) >> 8;
+                sEvoInfo.leftStepRemainders[row][run] &= 0xFF;
+                for (step = 0; step < steps; step++)
+                {
+                    sEvoInfo.currentLeftX[row][run]++;
+                    EvoScene_UnusedPrototypeSetTileNibble(row, sEvoInfo.currentLeftX[row][run]);
+                    if (sEvoInfo.currentLeftX[row][run] == sEvoInfo.targetLeftX[row][run])
+                    {
+                        sEvoInfo.leftActions[row][run] = EVO_ACTION_NONE;
+                        break;
+                    }
+                }
+                break;
+            case EVO_ACTION_CLEAR_RIGHT:
+                finished = FALSE;
+                sEvoInfo.leftStepRemainders[row][run] += sEvoInfo.leftStepIncrements[row][run];
+                steps = (sEvoInfo.leftStepRemainders[row][run] & 0xFF00) >> 8;
+                sEvoInfo.leftStepRemainders[row][run] &= 0xFF;
+                for (step = 0; step < steps; step++)
+                {
+                    if (sEvoInfo.currentLeftX[row][run] == sEvoInfo.targetLeftX[row][run])
+                    {
+                        sEvoInfo.leftActions[row][run] = EVO_ACTION_NONE;
+                        break;
+                    }
+                    EvoScene_UnusedPrototypeClearTileNibble(row, sEvoInfo.currentLeftX[row][run]);
+                    sEvoInfo.currentLeftX[row][run]++;
+                }
+                break;
+            case EVO_ACTION_WAIT_TO_SET_LEFT:
+                finished = FALSE;
+                if (EvoScene_UnusedPrototypeCanUpdatePixel(row, sEvoInfo.currentLeftX[row][run]))
+                    sEvoInfo.leftActions[row][run] = EVO_ACTION_START_SET_LEFT;
+                break;
+            case EVO_ACTION_WAIT_TO_CLEAR_LEFT:
+                finished = FALSE;
+                if (EvoScene_UnusedPrototypeCanUpdatePixel(row, sEvoInfo.currentLeftX[row][run]))
+                    sEvoInfo.leftActions[row][run] = EVO_ACTION_START_CLEAR_LEFT;
+                break;
+            case EVO_ACTION_WAIT_TO_SET_RIGHT:
+                finished = FALSE;
+                if (EvoScene_UnusedPrototypeCanUpdatePixel(row, sEvoInfo.currentLeftX[row][run]))
+                    sEvoInfo.leftActions[row][run] = EVO_ACTION_START_SET_RIGHT;
+                break;
+            case EVO_ACTION_WAIT_TO_CLEAR_RIGHT:
+                finished = FALSE;
+                if (EvoScene_UnusedPrototypeCanUpdatePixel(row, sEvoInfo.currentLeftX[row][run]))
+                    sEvoInfo.leftActions[row][run] = EVO_ACTION_START_CLEAR_RIGHT;
+                break;
+            case EVO_ACTION_START_SET_LEFT:
+                finished = FALSE;
+                EvoScene_UnusedPrototypeSetTileNibble(row, sEvoInfo.currentLeftX[row][run]);
+                if (sEvoInfo.currentLeftX[row][run] == sEvoInfo.targetLeftX[row][run])
+                    sEvoInfo.leftActions[row][run] = EVO_ACTION_NONE;
+                else
+                    sEvoInfo.leftActions[row][run] = EVO_ACTION_SET_LEFT;
+                break;
+            case EVO_ACTION_START_CLEAR_LEFT:
+                finished = FALSE;
+                EvoScene_UnusedPrototypeClearTileNibble(row, sEvoInfo.currentLeftX[row][run]);
+                if (sEvoInfo.currentLeftX[row][run] == sEvoInfo.targetLeftX[row][run])
+                    sEvoInfo.leftActions[row][run] = EVO_ACTION_NONE;
+                else
+                    sEvoInfo.leftActions[row][run] = EVO_ACTION_CLEAR_LEFT;
+                break;
+            case EVO_ACTION_START_SET_RIGHT:
+                finished = FALSE;
+                EvoScene_UnusedPrototypeSetTileNibble(row, sEvoInfo.currentLeftX[row][run]);
+                if (sEvoInfo.currentLeftX[row][run] == sEvoInfo.targetLeftX[row][run])
+                    sEvoInfo.leftActions[row][run] = EVO_ACTION_NONE;
+                else
+                    sEvoInfo.leftActions[row][run] = EVO_ACTION_SET_RIGHT;
+                break;
+            case EVO_ACTION_START_CLEAR_RIGHT:
+                finished = FALSE;
+                EvoScene_UnusedPrototypeClearTileNibble(row, sEvoInfo.currentLeftX[row][run]);
+                if (sEvoInfo.currentLeftX[row][run] == sEvoInfo.targetLeftX[row][run])
+                    sEvoInfo.leftActions[row][run] = EVO_ACTION_NONE;
+                else
+                    sEvoInfo.leftActions[row][run] = EVO_ACTION_CLEAR_RIGHT;
+                break;
+            }
+
+            switch (sEvoInfo.rightActions[row][run])
+            {
+            case EVO_ACTION_NONE:
+                break;
+            case EVO_ACTION_SET_LEFT:
+                finished = FALSE;
+                sEvoInfo.rightStepRemainders[row][run] += sEvoInfo.rightStepIncrements[row][run];
+                steps = (sEvoInfo.rightStepRemainders[row][run] & 0xFF00) >> 8;
+                sEvoInfo.rightStepRemainders[row][run] &= 0xFF;
+                for (step = 0; step < steps; step++)
+                {
+                    sEvoInfo.currentRightX[row][run]--;
+                    EvoScene_UnusedPrototypeSetTileNibble(row, sEvoInfo.currentRightX[row][run]);
+                    if (sEvoInfo.currentRightX[row][run] == sEvoInfo.targetRightX[row][run])
+                    {
+                        sEvoInfo.rightActions[row][run] = EVO_ACTION_NONE;
+                        break;
+                    }
+                }
+                break;
+            case EVO_ACTION_CLEAR_LEFT:
+                finished = FALSE;
+                sEvoInfo.rightStepRemainders[row][run] += sEvoInfo.rightStepIncrements[row][run];
+                steps = (sEvoInfo.rightStepRemainders[row][run] & 0xFF00) >> 8;
+                sEvoInfo.rightStepRemainders[row][run] &= 0xFF;
+                for (step = 0; step < steps; step++)
+                {
+                    if (sEvoInfo.currentRightX[row][run] == sEvoInfo.targetRightX[row][run])
+                    {
+                        sEvoInfo.rightActions[row][run] = EVO_ACTION_NONE;
+                        break;
+                    }
+                    EvoScene_UnusedPrototypeClearTileNibble(row, sEvoInfo.currentRightX[row][run]);
+                    sEvoInfo.currentRightX[row][run]--;
+                }
+                break;
+            case EVO_ACTION_SET_RIGHT:
+                finished = FALSE;
+                sEvoInfo.rightStepRemainders[row][run] += sEvoInfo.rightStepIncrements[row][run];
+                steps = (sEvoInfo.rightStepRemainders[row][run] & 0xFF00) >> 8;
+                sEvoInfo.rightStepRemainders[row][run] &= 0xFF;
+                for (step = 0; step < steps; step++)
+                {
+                    sEvoInfo.currentRightX[row][run]++;
+                    EvoScene_UnusedPrototypeSetTileNibble(row, sEvoInfo.currentRightX[row][run]);
+                    if (sEvoInfo.currentRightX[row][run] == sEvoInfo.targetRightX[row][run])
+                    {
+                        sEvoInfo.rightActions[row][run] = EVO_ACTION_NONE;
+                        break;
+                    }
+                }
+                break;
+            case EVO_ACTION_CLEAR_RIGHT:
+                finished = FALSE;
+                sEvoInfo.rightStepRemainders[row][run] += sEvoInfo.rightStepIncrements[row][run];
+                steps = (sEvoInfo.rightStepRemainders[row][run] & 0xFF00) >> 8;
+                sEvoInfo.rightStepRemainders[row][run] &= 0xFF;
+                for (step = 0; step < steps; step++)
+                {
+                    if (sEvoInfo.currentRightX[row][run] == sEvoInfo.targetRightX[row][run])
+                    {
+                        sEvoInfo.rightActions[row][run] = EVO_ACTION_NONE;
+                        break;
+                    }
+                    EvoScene_UnusedPrototypeClearTileNibble(row, sEvoInfo.currentRightX[row][run]);
+                    sEvoInfo.currentRightX[row][run]++;
+                }
+                break;
+            case EVO_ACTION_WAIT_TO_SET_LEFT:
+                finished = FALSE;
+                if (EvoScene_UnusedPrototypeCanUpdatePixel(row, sEvoInfo.currentRightX[row][run]))
+                    sEvoInfo.rightActions[row][run] = EVO_ACTION_START_SET_LEFT;
+                break;
+            case EVO_ACTION_WAIT_TO_CLEAR_LEFT:
+                finished = FALSE;
+                if (EvoScene_UnusedPrototypeCanUpdatePixel(row, sEvoInfo.currentRightX[row][run]))
+                    sEvoInfo.rightActions[row][run] = EVO_ACTION_START_CLEAR_LEFT;
+                break;
+            case EVO_ACTION_WAIT_TO_SET_RIGHT:
+                finished = FALSE;
+                if (EvoScene_UnusedPrototypeCanUpdatePixel(row, sEvoInfo.currentRightX[row][run]))
+                    sEvoInfo.rightActions[row][run] = EVO_ACTION_START_SET_RIGHT;
+                break;
+            case EVO_ACTION_WAIT_TO_CLEAR_RIGHT:
+                finished = FALSE;
+                if (EvoScene_UnusedPrototypeCanUpdatePixel(row, sEvoInfo.currentRightX[row][run]))
+                    sEvoInfo.rightActions[row][run] = EVO_ACTION_START_CLEAR_RIGHT;
+                break;
+            case EVO_ACTION_START_SET_LEFT:
+                finished = FALSE;
+                EvoScene_UnusedPrototypeSetTileNibble(row, sEvoInfo.currentRightX[row][run]);
+                if (sEvoInfo.currentRightX[row][run] == sEvoInfo.targetRightX[row][run])
+                    sEvoInfo.rightActions[row][run] = EVO_ACTION_NONE;
+                else
+                    sEvoInfo.rightActions[row][run] = EVO_ACTION_SET_LEFT;
+                break;
+            case EVO_ACTION_START_CLEAR_LEFT:
+                finished = FALSE;
+                EvoScene_UnusedPrototypeClearTileNibble(row, sEvoInfo.currentRightX[row][run]);
+                if (sEvoInfo.currentRightX[row][run] == sEvoInfo.targetRightX[row][run])
+                    sEvoInfo.rightActions[row][run] = EVO_ACTION_NONE;
+                else
+                    sEvoInfo.rightActions[row][run] = EVO_ACTION_CLEAR_LEFT;
+                break;
+            case EVO_ACTION_START_SET_RIGHT:
+                finished = FALSE;
+                EvoScene_UnusedPrototypeSetTileNibble(row, sEvoInfo.currentRightX[row][run]);
+                if (sEvoInfo.currentRightX[row][run] == sEvoInfo.targetRightX[row][run])
+                    sEvoInfo.rightActions[row][run] = EVO_ACTION_NONE;
+                else
+                    sEvoInfo.rightActions[row][run] = EVO_ACTION_SET_RIGHT;
+                break;
+            case EVO_ACTION_START_CLEAR_RIGHT:
+                finished = FALSE;
+                EvoScene_UnusedPrototypeClearTileNibble(row, sEvoInfo.currentRightX[row][run]);
+                if (sEvoInfo.currentRightX[row][run] == sEvoInfo.targetRightX[row][run])
+                    sEvoInfo.rightActions[row][run] = EVO_ACTION_NONE;
+                else
+                    sEvoInfo.rightActions[row][run] = EVO_ACTION_CLEAR_RIGHT;
+                break;
+            }
+        }
+    }
+    return finished;
 }
 
 void EvoScene_UnusedPrototypeSetTileNibble(u32 row, u8 x)
