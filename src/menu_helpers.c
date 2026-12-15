@@ -332,13 +332,13 @@ void ResetScrollIndicatorState(void)
     LoadSpritePalette(&sScrollIndicatorPalette);
 }
 
-void InitDecorationMarkerSpriteIds(u8 *data, u8 n)
+void InitDecorationMarkerSpriteIds(u8 *spriteIds, u8 count)
 {
     u8 i;
 
-    for (i = 0; i < n; i++)
+    for (i = 0; i < count; i++)
     {
-        data[i] = SPRITE_NONE;
+        spriteIds[i] = SPRITE_NONE;
     }
 }
 
@@ -364,13 +364,13 @@ void DestroyDecorationMarkerSprite(u8 *spriteId)
     }
 }
 
-void DestroyDecorationMarkerSprites(u8 *data, u8 n)
+void DestroyDecorationMarkerSprites(u8 *spriteIds, u8 count)
 {
     u8 i;
 
     for (i = 0; i < 8; i++)
     {
-        DestroyDecorationMarkerSprite(&data[i]);
+        DestroyDecorationMarkerSprite(&spriteIds[i]);
     }
 }
 
