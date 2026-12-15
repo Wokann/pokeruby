@@ -24,8 +24,6 @@
 #include "constants/flags.h"
 #include "ewram.h"
 #include "constants/battle_string_ids.h"
-#define BATTLESTRINGS_NO    351
-#define BATTLESTRINGS_MAX   BATTLESTRINGS_NO + BATTLESTRINGS_TABLE_START
 
 #ifdef GERMAN
 #include "data/battle_strings_de.h" // TODO: German
@@ -394,7 +392,7 @@ void BufferStringBattle(u16 stringID)
         }
         break;
     default: // load a string from the table
-        if (stringID >= BATTLESTRINGS_MAX)
+        if (stringID >= BATTLESTRINGS_COUNT)
         {
             gDisplayedStringBattle[0] = EOS;
             return;
@@ -702,16 +700,16 @@ u32 BattleStringExpandPlaceholders(const u8* src, u8* dst)
                 else
                     toCpy = gTrainers[gTrainerBattleOpponent_A].trainerName;
                 break;
-            case B_TXT_LINK_PLAYER_NAME: // link player name?
+            case B_TXT_LINK_PLAYER_NAME:
                 toCpy = gLinkPlayers[multiplayerId].name;
                 break;
-            case B_TXT_LINK_PARTNER_NAME: // link partner name?
+            case B_TXT_LINK_PARTNER_NAME:
                 toCpy = gLinkPlayers[GetBattlerMultiplayerId(BATTLE_PARTNER(gLinkPlayers[multiplayerId].id))].name;
                 break;
-            case B_TXT_LINK_OPPONENT1_NAME: // link opponent 1 name?
+            case B_TXT_LINK_OPPONENT1_NAME:
                 toCpy = gLinkPlayers[GetBattlerMultiplayerId(BATTLE_OPPOSITE(gLinkPlayers[multiplayerId].id))].name;
                 break;
-            case B_TXT_LINK_OPPONENT2_NAME: // link opponent 2 name?
+            case B_TXT_LINK_OPPONENT2_NAME:
                 toCpy = gLinkPlayers[GetBattlerMultiplayerId(BATTLE_PARTNER(BATTLE_OPPOSITE(gLinkPlayers[multiplayerId].id)))].name;
                 break;
             case B_TXT_LINK_SCR_TRAINER_NAME: // link scripting active name
@@ -720,10 +718,10 @@ u32 BattleStringExpandPlaceholders(const u8* src, u8* dst)
             case B_TXT_PLAYER_NAME: // player name
                 toCpy = gSaveBlock2.playerName;
                 break;
-            case B_TXT_TRAINER1_LOSE_TEXT: // ?
+            case B_TXT_TRAINER1_LOSE_TEXT:
                 toCpy = GetTrainerALoseText();
                 break;
-            case B_TXT_22: // ?
+            case B_TXT_SCR_PARTY_NAME_WITH_PREFIX:
                 HANDLE_NICKNAME_STRING_CASE(gBattleStruct->battler, gBattleStruct->scriptPartyIdx)
                 break;
             case B_TXT_PC_CREATOR_NAME: // lanette pc

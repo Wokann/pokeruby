@@ -507,7 +507,7 @@ const u8 *const gPokeblockWasTooXStringTable[FLAVOR_COUNT] =
     [FLAVOR_SOUR]   = sText_PokeblockWasTooSour,
 };
 
-const u8 *const gBattleStringsTable[BATTLESTRINGS_NO] =
+const u8 *const gBattleStringsTable[BATTLESTRINGS_COUNT - BATTLESTRINGS_TABLE_START] =
 {
     [STRINGID_TRAINER1LOSETEXT - BATTLESTRINGS_TABLE_START]           = sText_Trainer1LoseText,
     [STRINGID_PKMNGAINEDEXP - BATTLESTRINGS_TABLE_START]              = sText_PkmnGainedEXP,
@@ -1081,10 +1081,14 @@ const u16 gGotDefrostedStringIds[] =
 
 const u16 gKOFailedStringIds[] =
 {
-    STRINGID_ATTACKMISSED,
-    STRINGID_PKMNUNAFFECTED,
-    STRINGID_PKMNFELLINLOVE,
-    STRINGID_PKMNSXINFATUATEDY,
+    [B_MSG_KO_MISS]       = STRINGID_ATTACKMISSED,
+    [B_MSG_KO_UNAFFECTED] = STRINGID_PKMNUNAFFECTED
+};
+
+const u16 gAttractUsedStringIds[] =
+{
+    [B_MSG_STATUSED]            = STRINGID_PKMNFELLINLOVE,
+    [B_MSG_STATUSED_BY_ABILITY] = STRINGID_PKMNSXINFATUATEDY
 };
 
 const u16 gAbsorbDrainStringIds[] =
@@ -1224,7 +1228,7 @@ const u16 gTrappingMoves[NUM_TRAPPING_MOVES + 1] =
     0xFFFF,
 };
 
-const u8 *const gStatNamesTable2[] =
+const u8 *const gStatNamesTable2[NUM_STATS] =
 {
     sText_HP,
     sText_SpAtk,

@@ -5474,8 +5474,6 @@ static void Cmd_atknameinbuff1(void)
     gBattlescriptCurrInstr++;
 }
 
-extern const u8 *const gStatNamesTable2[];
-
 static void Cmd_drawlvlupbox(void)
 {
     s16 statValue = 0;

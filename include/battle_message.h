@@ -54,7 +54,7 @@ struct BattleMsgData
 #define B_TXT_LINK_SCR_TRAINER_NAME 0x1F
 #define B_TXT_PLAYER_NAME 0x20
 #define B_TXT_TRAINER1_LOSE_TEXT 0x21
-#define B_TXT_22 0x22
+#define B_TXT_SCR_PARTY_NAME_WITH_PREFIX 0x22
 #define B_TXT_PC_CREATOR_NAME 0x23
 #define B_TXT_ATK_PREFIX1 0x24
 #define B_TXT_DEF_PREFIX1 0x25
@@ -253,6 +253,7 @@ extern const u8 gText_PkmnStoppedEvolving[];
 
 extern const u8 *const gBattleStringsTable[];
 extern const u8 *const gStatNamesTable[];
+extern const u8 *const gStatNamesTable2[];
 extern const u8 *const gPokeblockWasTooXStringTable[];
 
 #endif // GUARD_BATTLE_MESSAGE_H
