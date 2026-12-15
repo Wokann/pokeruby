@@ -104,13 +104,13 @@ EWRAM_DATA u8 gEasyChatRectangleCursorAnim = RECTCURSOR_ANIM_ON_GROUP;
 
 static u8 sEasyChatMessageId;
 
-static const u16 sTriangleCursor_Pal[] = INCBIN_U16("graphics/easy_chat/triangle_cursor.gbapal");
-const u16 gEasyChatRectangleCursor_Pal[] = INCBIN_U16("graphics/easy_chat/rectangle_cursor.gbapal");
-static const u8 sScrollIndicator_Gfx[] = INCBIN_U8("graphics/easy_chat/scroll_indicator.4bpp");
-static const u8 sStartSelectButtons_Gfx[] = INCBIN_U8("graphics/easy_chat/start_select_buttons.4bpp");
-static const u16 sRSInterviewFrame_Pal[] = INCBIN_U16("graphics/easy_chat/interview_frame.gbapal");
-static const u32 sRSInterviewFrame_Gfx[] = INCBIN_U32("graphics/easy_chat/interview_frame.4bpp.lz");
-static const u8 sTriangleCursor_Gfx[] = INCBIN_U8("graphics/easy_chat/triangle_cursor.4bpp");
+static const u16 sTriangleCursor_Pal[] = INCGFX_U16("graphics/easy_chat/triangle_cursor.pal", ".gbapal");
+const u16 gEasyChatRectangleCursor_Pal[] = INCGFX_U16("graphics/easy_chat/rectangle_cursor.pal", ".gbapal");
+static const u8 sScrollIndicator_Gfx[] = INCGFX_U8("graphics/easy_chat/scroll_indicator.png", ".4bpp");
+static const u8 sStartSelectButtons_Gfx[] = INCGFX_U8("graphics/easy_chat/start_select_buttons.png", ".4bpp");
+static const u16 sRSInterviewFrame_Pal[] = INCGFX_U16("graphics/easy_chat/interview_frame.png", ".gbapal");
+static const u32 sRSInterviewFrame_Gfx[] = INCGFX_U32("graphics/easy_chat/interview_frame.png", ".4bpp.lz");
+static const u8 sTriangleCursor_Gfx[] = INCGFX_U8("graphics/easy_chat/triangle_cursor.png", ".4bpp");
 
 void LoadEasyChatGfx(void)
 {
@@ -950,7 +950,7 @@ void SetModeWindowAnimForVisibility(u8 visible)
     }
 }
 
-static const u16 sTitleText_Pal[] = INCBIN_U16("graphics/easy_chat/title_text.gbapal");
+static const u16 sTitleText_Pal[] = INCGFX_U16("graphics/easy_chat/title_text.pal", ".gbapal");
 
 static const u16 sEasyChatEmptyWordTilemap[] =
 {
@@ -958,7 +958,7 @@ static const u16 sEasyChatEmptyWordTilemap[] =
     0x301, 0x301, 0x301, 0x301, 0x301, 0x300, 0x300, 0x300, 0x300,
 };
 
-static const u16 sText_Pal[] = INCBIN_U16("graphics/easy_chat/text.gbapal");
+static const u16 sText_Pal[] = INCGFX_U16("graphics/easy_chat/text.pal", ".gbapal");
 
 // unused tilemap?
 const u16 gUnused_083DBE60[] =
