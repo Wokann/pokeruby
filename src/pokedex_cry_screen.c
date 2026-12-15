@@ -475,12 +475,12 @@ bool8 LoadCryMeter(struct CryScreenWindow *window, UNUSED u8 unused) {
     {
         void *vram;
         u8 row, col;
-        u32 r12;
+        u32 baseTile;
         int x, y;
 
         vram = BG_SCREEN_ADDR(window->screenBase);
 
-        r12 = (window->charBase >> 5) & 0x1FF;
+        baseTile = (window->charBase >> 5) & 0x1FF;
 
         for (row = 0; row < 8; row++)
         {
@@ -488,7 +488,7 @@ bool8 LoadCryMeter(struct CryScreenWindow *window, UNUSED u8 unused) {
             {
                 y = row + window->yPos;
                 x = col + window->xPos;
-                *(u16 *) (vram + (y * 64 + x * 2)) = (gCryMeter_Tilemap[row * CRY_METER_MAP_WIDTH + col] | (window->paletteNo << 12)) + r12;
+                *(u16 *) (vram + (y * 64 + x * 2)) = (gCryMeter_Tilemap[row * CRY_METER_MAP_WIDTH + col] | (window->paletteNo << 12)) + baseTile;
             }
         }
 
@@ -527,7 +527,7 @@ static void SpriteCB_CryMeterNeedle(struct Sprite * sprite)
     s16 y;
     struct ObjAffineSrcData affine;
     struct OamMatrix matrix;
-    u8 * r0;
+    u8 *amplitudePtr;
 
     gSprites[sCryMeterNeedle->spriteId].oam.affineMode = ST_OAM_AFFINE_NORMAL;
     gSprites[sCryMeterNeedle->spriteId].oam.affineParam = 0;
@@ -553,8 +553,8 @@ static void SpriteCB_CryMeterNeedle(struct Sprite * sprite)
             SetCryMeterNeedleTarget(peakAmplitude * 0xd0 / 0x100);
             break;
         case 6:
-            r0 = &sDexCryScreen->cryWaveformBuffer[10];
-            SetCryMeterNeedleTarget(*r0 * 0xd0 / 0x100);
+            amplitudePtr = &sDexCryScreen->cryWaveformBuffer[10];
+            SetCryMeterNeedleTarget(*amplitudePtr * 0xd0 / 0x100);
             break;
     }
     if (sCryMeterNeedle->rotation == sCryMeterNeedle->targetRotation)
