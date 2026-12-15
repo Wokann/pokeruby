@@ -9,7 +9,7 @@
 #include "constants/opponents.h"
 #include "constants/region_map_sections.h"
 #include "text.h"
-#include "de_string_util.h"
+#include "international_string_util.h"
 #include "string_util.h"
 
 struct TrainerEyesLeagueTrainer

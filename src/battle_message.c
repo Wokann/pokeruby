@@ -13,7 +13,7 @@
 #include "constants/items.h"
 #include "pokemon.h"
 #include "data.h"
-#include "de_string_util.h"
+#include "international_string_util.h"
 #include "battle_main.h"
 #include "text.h"
 #include "menu.h"
