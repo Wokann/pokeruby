@@ -2861,7 +2861,7 @@ void Task_SendMailToPCYesNo(u8 taskId)
 
 u16 ItemIdToBattleMoveId(u16 item)
 {
-    u16 machineNumber = item - ITEM_TM_FOCUS_PUNCH;
+    u16 machineNumber = item - ITEM_TM01;
     return sTMHMMoves[machineNumber];
 }
 
@@ -2903,7 +2903,7 @@ void Task_TryLearnTMMove(u8 taskId)
 #if DEBUG
          !gIsDebugMode &&
 #endif
-         !CanMonLearnTMHM(gPartyMenu.pokemon, gPartyMenu.secondarySelectedIndex - (u8)ITEM_TM_FOCUS_PUNCH))
+         !CanMonLearnTMHM(gPartyMenu.pokemon, gPartyMenu.secondarySelectedIndex - (u8)ITEM_TM01))
         {
             StringExpandPlaceholders(gStringVar4, gText_PkmnCantLearnMove);
             DisplayPartyMenuMessage(gStringVar4, TRUE);
@@ -2931,7 +2931,7 @@ void Task_LearnedMove(u8 taskId)
     StringExpandPlaceholders(gStringVar4, gText_PkmnLearnedMove3);
     DisplayPartyMenuMessage(gStringVar4, TRUE);
     AdjustFriendship(gPartyMenu.pokemon, FRIENDSHIP_EVENT_LEARN_TMHM);
-    if (ePartyMenu2.pmMoveLearningFromLevelUp == FALSE && gPartyMenu.secondarySelectedIndex < ITEM_HM_CUT)
+    if (ePartyMenu2.pmMoveLearningFromLevelUp == FALSE && gPartyMenu.secondarySelectedIndex < ITEM_HM01)
         RemoveBagItem(gPartyMenu.secondarySelectedIndex, 1);
     gTasks[taskId].func = Task_DoLearnedMoveFanfareAfterText;
 }

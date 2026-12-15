@@ -5496,7 +5496,7 @@ const struct Item gItems[] =
         .name = LANGUAGE_STRING(
             "TM01",
             "TM01"),
-        .itemId = ITEM_TM_FOCUS_PUNCH,
+        .itemId = ITEM_TM01,
         .price = 3000,
         .holdEffect = HOLD_EFFECT_NONE,
         .holdEffectParam = 0,
@@ -5515,7 +5515,7 @@ const struct Item gItems[] =
         .name = LANGUAGE_STRING(
             "TM02",
             "TM02"),
-        .itemId = ITEM_TM_DRAGON_CLAW,
+        .itemId = ITEM_TM02,
         .price = 3000,
         .holdEffect = HOLD_EFFECT_NONE,
         .holdEffectParam = 0,
@@ -5534,7 +5534,7 @@ const struct Item gItems[] =
         .name = LANGUAGE_STRING(
             "TM03",
             "TM03"),
-        .itemId = ITEM_TM_WATER_PULSE,
+        .itemId = ITEM_TM03,
         .price = 3000,
         .holdEffect = HOLD_EFFECT_NONE,
         .holdEffectParam = 0,
@@ -5553,7 +5553,7 @@ const struct Item gItems[] =
         .name = LANGUAGE_STRING(
             "TM04",
             "TM04"),
-        .itemId = ITEM_TM_CALM_MIND,
+        .itemId = ITEM_TM04,
         .price = 3000,
         .holdEffect = HOLD_EFFECT_NONE,
         .holdEffectParam = 0,
@@ -5572,7 +5572,7 @@ const struct Item gItems[] =
         .name = LANGUAGE_STRING(
             "TM05",
             "TM05"),
-        .itemId = ITEM_TM_ROAR,
+        .itemId = ITEM_TM05,
         .price = 1000,
         .holdEffect = HOLD_EFFECT_NONE,
         .holdEffectParam = 0,
@@ -5591,7 +5591,7 @@ const struct Item gItems[] =
         .name = LANGUAGE_STRING(
             "TM06",
             "TM06"),
-        .itemId = ITEM_TM_TOXIC,
+        .itemId = ITEM_TM06,
         .price = 3000,
         .holdEffect = HOLD_EFFECT_NONE,
         .holdEffectParam = 0,
@@ -5610,7 +5610,7 @@ const struct Item gItems[] =
         .name = LANGUAGE_STRING(
             "TM07",
             "TM07"),
-        .itemId = ITEM_TM_HAIL,
+        .itemId = ITEM_TM07,
         .price = 3000,
         .holdEffect = HOLD_EFFECT_NONE,
         .holdEffectParam = 0,
@@ -5629,7 +5629,7 @@ const struct Item gItems[] =
         .name = LANGUAGE_STRING(
             "TM08",
             "TM08"),
-        .itemId = ITEM_TM_BULK_UP,
+        .itemId = ITEM_TM08,
         .price = 3000,
         .holdEffect = HOLD_EFFECT_NONE,
         .holdEffectParam = 0,
@@ -5648,7 +5648,7 @@ const struct Item gItems[] =
         .name = LANGUAGE_STRING(
             "TM09",
             "TM09"),
-        .itemId = ITEM_TM_BULLET_SEED,
+        .itemId = ITEM_TM09,
         .price = 3000,
         .holdEffect = HOLD_EFFECT_NONE,
         .holdEffectParam = 0,
@@ -5667,7 +5667,7 @@ const struct Item gItems[] =
         .name = LANGUAGE_STRING(
             "TM10",
             "TM10"),
-        .itemId = ITEM_TM_HIDDEN_POWER,
+        .itemId = ITEM_TM10,
         .price = 3000,
         .holdEffect = HOLD_EFFECT_NONE,
         .holdEffectParam = 0,
@@ -5686,7 +5686,7 @@ const struct Item gItems[] =
         .name = LANGUAGE_STRING(
             "TM11",
             "TM11"),
-        .itemId = ITEM_TM_SUNNY_DAY,
+        .itemId = ITEM_TM11,
         .price = 2000,
         .holdEffect = HOLD_EFFECT_NONE,
         .holdEffectParam = 0,
@@ -5705,7 +5705,7 @@ const struct Item gItems[] =
         .name = LANGUAGE_STRING(
             "TM12",
             "TM12"),
-        .itemId = ITEM_TM_TAUNT,
+        .itemId = ITEM_TM12,
         .price = 3000,
         .holdEffect = HOLD_EFFECT_NONE,
         .holdEffectParam = 0,
@@ -5724,7 +5724,7 @@ const struct Item gItems[] =
         .name = LANGUAGE_STRING(
             "TM13",
             "TM13"),
-        .itemId = ITEM_TM_ICE_BEAM,
+        .itemId = ITEM_TM13,
         .price = 3000,
         .holdEffect = HOLD_EFFECT_NONE,
         .holdEffectParam = 0,
@@ -5743,7 +5743,7 @@ const struct Item gItems[] =
         .name = LANGUAGE_STRING(
             "TM14",
             "TM14"),
-        .itemId = ITEM_TM_BLIZZARD,
+        .itemId = ITEM_TM14,
         .price = 5500,
         .holdEffect = HOLD_EFFECT_NONE,
         .holdEffectParam = 0,
@@ -5762,7 +5762,7 @@ const struct Item gItems[] =
         .name = LANGUAGE_STRING(
             "TM15",
             "TM15"),
-        .itemId = ITEM_TM_HYPER_BEAM,
+        .itemId = ITEM_TM15,
         .price = 7500,
         .holdEffect = HOLD_EFFECT_NONE,
         .holdEffectParam = 0,
@@ -5781,7 +5781,7 @@ const struct Item gItems[] =
         .name = LANGUAGE_STRING(
             "TM16",
             "TM16"),
-        .itemId = ITEM_TM_LIGHT_SCREEN,
+        .itemId = ITEM_TM16,
         .price = 3000,
         .holdEffect = HOLD_EFFECT_NONE,
         .holdEffectParam = 0,
@@ -5800,7 +5800,7 @@ const struct Item gItems[] =
         .name = LANGUAGE_STRING(
             "TM17",
             "TM17"),
-        .itemId = ITEM_TM_PROTECT,
+        .itemId = ITEM_TM17,
         .price = 3000,
         .holdEffect = HOLD_EFFECT_NONE,
         .holdEffectParam = 0,
@@ -5819,7 +5819,7 @@ const struct Item gItems[] =
         .name = LANGUAGE_STRING(
             "TM18",
             "TM18"),
-        .itemId = ITEM_TM_RAIN_DANCE,
+        .itemId = ITEM_TM18,
         .price = 2000,
         .holdEffect = HOLD_EFFECT_NONE,
         .holdEffectParam = 0,
@@ -5838,7 +5838,7 @@ const struct Item gItems[] =
         .name = LANGUAGE_STRING(
             "TM19",
             "TM19"),
-        .itemId = ITEM_TM_GIGA_DRAIN,
+        .itemId = ITEM_TM19,
         .price = 3000,
         .holdEffect = HOLD_EFFECT_NONE,
         .holdEffectParam = 0,
@@ -5857,7 +5857,7 @@ const struct Item gItems[] =
         .name = LANGUAGE_STRING(
             "TM20",
             "TM20"),
-        .itemId = ITEM_TM_SAFEGUARD,
+        .itemId = ITEM_TM20,
         .price = 3000,
         .holdEffect = HOLD_EFFECT_NONE,
         .holdEffectParam = 0,
@@ -5876,7 +5876,7 @@ const struct Item gItems[] =
         .name = LANGUAGE_STRING(
             "TM21",
             "TM21"),
-        .itemId = ITEM_TM_FRUSTRATION,
+        .itemId = ITEM_TM21,
         .price = 1000,
         .holdEffect = HOLD_EFFECT_NONE,
         .holdEffectParam = 0,
@@ -5895,7 +5895,7 @@ const struct Item gItems[] =
         .name = LANGUAGE_STRING(
             "TM22",
             "TM22"),
-        .itemId = ITEM_TM_SOLAR_BEAM,
+        .itemId = ITEM_TM22,
         .price = 3000,
         .holdEffect = HOLD_EFFECT_NONE,
         .holdEffectParam = 0,
@@ -5914,7 +5914,7 @@ const struct Item gItems[] =
         .name = LANGUAGE_STRING(
             "TM23",
             "TM23"),
-        .itemId = ITEM_TM_IRON_TAIL,
+        .itemId = ITEM_TM23,
         .price = 3000,
         .holdEffect = HOLD_EFFECT_NONE,
         .holdEffectParam = 0,
@@ -5933,7 +5933,7 @@ const struct Item gItems[] =
         .name = LANGUAGE_STRING(
             "TM24",
             "TM24"),
-        .itemId = ITEM_TM_THUNDERBOLT,
+        .itemId = ITEM_TM24,
         .price = 3000,
         .holdEffect = HOLD_EFFECT_NONE,
         .holdEffectParam = 0,
@@ -5952,7 +5952,7 @@ const struct Item gItems[] =
         .name = LANGUAGE_STRING(
             "TM25",
             "TM25"),
-        .itemId = ITEM_TM_THUNDER,
+        .itemId = ITEM_TM25,
         .price = 5500,
         .holdEffect = HOLD_EFFECT_NONE,
         .holdEffectParam = 0,
@@ -5971,7 +5971,7 @@ const struct Item gItems[] =
         .name = LANGUAGE_STRING(
             "TM26",
             "TM26"),
-        .itemId = ITEM_TM_EARTHQUAKE,
+        .itemId = ITEM_TM26,
         .price = 3000,
         .holdEffect = HOLD_EFFECT_NONE,
         .holdEffectParam = 0,
@@ -5990,7 +5990,7 @@ const struct Item gItems[] =
         .name = LANGUAGE_STRING(
             "TM27",
             "TM27"),
-        .itemId = ITEM_TM_RETURN,
+        .itemId = ITEM_TM27,
         .price = 1000,
         .holdEffect = HOLD_EFFECT_NONE,
         .holdEffectParam = 0,
@@ -6009,7 +6009,7 @@ const struct Item gItems[] =
         .name = LANGUAGE_STRING(
             "TM28",
             "TM28"),
-        .itemId = ITEM_TM_DIG,
+        .itemId = ITEM_TM28,
         .price = 2000,
         .holdEffect = HOLD_EFFECT_NONE,
         .holdEffectParam = 0,
@@ -6028,7 +6028,7 @@ const struct Item gItems[] =
         .name = LANGUAGE_STRING(
             "TM29",
             "TM29"),
-        .itemId = ITEM_TM_PSYCHIC,
+        .itemId = ITEM_TM29,
         .price = 2000,
         .holdEffect = HOLD_EFFECT_NONE,
         .holdEffectParam = 0,
@@ -6047,7 +6047,7 @@ const struct Item gItems[] =
         .name = LANGUAGE_STRING(
             "TM30",
             "TM30"),
-        .itemId = ITEM_TM_SHADOW_BALL,
+        .itemId = ITEM_TM30,
         .price = 3000,
         .holdEffect = HOLD_EFFECT_NONE,
         .holdEffectParam = 0,
@@ -6066,7 +6066,7 @@ const struct Item gItems[] =
         .name = LANGUAGE_STRING(
             "TM31",
             "TM31"),
-        .itemId = ITEM_TM_BRICK_BREAK,
+        .itemId = ITEM_TM31,
         .price = 3000,
         .holdEffect = HOLD_EFFECT_NONE,
         .holdEffectParam = 0,
@@ -6085,7 +6085,7 @@ const struct Item gItems[] =
         .name = LANGUAGE_STRING(
             "TM32",
             "TM32"),
-        .itemId = ITEM_TM_DOUBLE_TEAM,
+        .itemId = ITEM_TM32,
         .price = 2000,
         .holdEffect = HOLD_EFFECT_NONE,
         .holdEffectParam = 0,
@@ -6104,7 +6104,7 @@ const struct Item gItems[] =
         .name = LANGUAGE_STRING(
             "TM33",
             "TM33"),
-        .itemId = ITEM_TM_REFLECT,
+        .itemId = ITEM_TM33,
         .price = 3000,
         .holdEffect = HOLD_EFFECT_NONE,
         .holdEffectParam = 0,
@@ -6123,7 +6123,7 @@ const struct Item gItems[] =
         .name = LANGUAGE_STRING(
             "TM34",
             "TM34"),
-        .itemId = ITEM_TM_SHOCK_WAVE,
+        .itemId = ITEM_TM34,
         .price = 3000,
         .holdEffect = HOLD_EFFECT_NONE,
         .holdEffectParam = 0,
@@ -6142,7 +6142,7 @@ const struct Item gItems[] =
         .name = LANGUAGE_STRING(
             "TM35",
             "TM35"),
-        .itemId = ITEM_TM_FLAMETHROWER,
+        .itemId = ITEM_TM35,
         .price = 3000,
         .holdEffect = HOLD_EFFECT_NONE,
         .holdEffectParam = 0,
@@ -6161,7 +6161,7 @@ const struct Item gItems[] =
         .name = LANGUAGE_STRING(
             "TM36",
             "TM36"),
-        .itemId = ITEM_TM_SLUDGE_BOMB,
+        .itemId = ITEM_TM36,
         .price = 1000,
         .holdEffect = HOLD_EFFECT_NONE,
         .holdEffectParam = 0,
@@ -6180,7 +6180,7 @@ const struct Item gItems[] =
         .name = LANGUAGE_STRING(
             "TM37",
             "TM37"),
-        .itemId = ITEM_TM_SANDSTORM,
+        .itemId = ITEM_TM37,
         .price = 2000,
         .holdEffect = HOLD_EFFECT_NONE,
         .holdEffectParam = 0,
@@ -6199,7 +6199,7 @@ const struct Item gItems[] =
         .name = LANGUAGE_STRING(
             "TM38",
             "TM38"),
-        .itemId = ITEM_TM_FIRE_BLAST,
+        .itemId = ITEM_TM38,
         .price = 5500,
         .holdEffect = HOLD_EFFECT_NONE,
         .holdEffectParam = 0,
@@ -6218,7 +6218,7 @@ const struct Item gItems[] =
         .name = LANGUAGE_STRING(
             "TM39",
             "TM39"),
-        .itemId = ITEM_TM_ROCK_TOMB,
+        .itemId = ITEM_TM39,
         .price = 3000,
         .holdEffect = HOLD_EFFECT_NONE,
         .holdEffectParam = 0,
@@ -6237,7 +6237,7 @@ const struct Item gItems[] =
         .name = LANGUAGE_STRING(
             "TM40",
             "TM40"),
-        .itemId = ITEM_TM_AERIAL_ACE,
+        .itemId = ITEM_TM40,
         .price = 3000,
         .holdEffect = HOLD_EFFECT_NONE,
         .holdEffectParam = 0,
@@ -6256,7 +6256,7 @@ const struct Item gItems[] =
         .name = LANGUAGE_STRING(
             "TM41",
             "TM41"),
-        .itemId = ITEM_TM_TORMENT,
+        .itemId = ITEM_TM41,
         .price = 3000,
         .holdEffect = HOLD_EFFECT_NONE,
         .holdEffectParam = 0,
@@ -6275,7 +6275,7 @@ const struct Item gItems[] =
         .name = LANGUAGE_STRING(
             "TM42",
             "TM42"),
-        .itemId = ITEM_TM_FACADE,
+        .itemId = ITEM_TM42,
         .price = 3000,
         .holdEffect = HOLD_EFFECT_NONE,
         .holdEffectParam = 0,
@@ -6294,7 +6294,7 @@ const struct Item gItems[] =
         .name = LANGUAGE_STRING(
             "TM43",
             "TM43"),
-        .itemId = ITEM_TM_SECRET_POWER,
+        .itemId = ITEM_TM43,
         .price = 3000,
         .holdEffect = HOLD_EFFECT_NONE,
         .holdEffectParam = 0,
@@ -6313,7 +6313,7 @@ const struct Item gItems[] =
         .name = LANGUAGE_STRING(
             "TM44",
             "TM44"),
-        .itemId = ITEM_TM_REST,
+        .itemId = ITEM_TM44,
         .price = 3000,
         .holdEffect = HOLD_EFFECT_NONE,
         .holdEffectParam = 0,
@@ -6332,7 +6332,7 @@ const struct Item gItems[] =
         .name = LANGUAGE_STRING(
             "TM45",
             "TM45"),
-        .itemId = ITEM_TM_ATTRACT,
+        .itemId = ITEM_TM45,
         .price = 3000,
         .holdEffect = HOLD_EFFECT_NONE,
         .holdEffectParam = 0,
@@ -6351,7 +6351,7 @@ const struct Item gItems[] =
         .name = LANGUAGE_STRING(
             "TM46",
             "TM46"),
-        .itemId = ITEM_TM_THIEF,
+        .itemId = ITEM_TM46,
         .price = 3000,
         .holdEffect = HOLD_EFFECT_NONE,
         .holdEffectParam = 0,
@@ -6370,7 +6370,7 @@ const struct Item gItems[] =
         .name = LANGUAGE_STRING(
             "TM47",
             "TM47"),
-        .itemId = ITEM_TM_STEEL_WING,
+        .itemId = ITEM_TM47,
         .price = 3000,
         .holdEffect = HOLD_EFFECT_NONE,
         .holdEffectParam = 0,
@@ -6389,7 +6389,7 @@ const struct Item gItems[] =
         .name = LANGUAGE_STRING(
             "TM48",
             "TM48"),
-        .itemId = ITEM_TM_SKILL_SWAP,
+        .itemId = ITEM_TM48,
         .price = 3000,
         .holdEffect = HOLD_EFFECT_NONE,
         .holdEffectParam = 0,
@@ -6408,7 +6408,7 @@ const struct Item gItems[] =
         .name = LANGUAGE_STRING(
             "TM49",
             "TM49"),
-        .itemId = ITEM_TM_SNATCH,
+        .itemId = ITEM_TM49,
         .price = 3000,
         .holdEffect = HOLD_EFFECT_NONE,
         .holdEffectParam = 0,
@@ -6427,7 +6427,7 @@ const struct Item gItems[] =
         .name = LANGUAGE_STRING(
             "TM50",
             "TM50"),
-        .itemId = ITEM_TM_OVERHEAT,
+        .itemId = ITEM_TM50,
         .price = 3000,
         .holdEffect = HOLD_EFFECT_NONE,
         .holdEffectParam = 0,
@@ -6446,7 +6446,7 @@ const struct Item gItems[] =
         .name = LANGUAGE_STRING(
             "HM01",
             "VM01"),
-        .itemId = ITEM_HM_CUT,
+        .itemId = ITEM_HM01,
         .price = 0,
         .holdEffect = HOLD_EFFECT_NONE,
         .holdEffectParam = 0,
@@ -6465,7 +6465,7 @@ const struct Item gItems[] =
         .name = LANGUAGE_STRING(
             "HM02",
             "VM02"),
-        .itemId = ITEM_HM_FLY,
+        .itemId = ITEM_HM02,
         .price = 0,
         .holdEffect = HOLD_EFFECT_NONE,
         .holdEffectParam = 0,
@@ -6484,7 +6484,7 @@ const struct Item gItems[] =
         .name = LANGUAGE_STRING(
             "HM03",
             "VM03"),
-        .itemId = ITEM_HM_SURF,
+        .itemId = ITEM_HM03,
         .price = 0,
         .holdEffect = HOLD_EFFECT_NONE,
         .holdEffectParam = 0,
@@ -6503,7 +6503,7 @@ const struct Item gItems[] =
         .name = LANGUAGE_STRING(
             "HM04",
             "VM04"),
-        .itemId = ITEM_HM_STRENGTH,
+        .itemId = ITEM_HM04,
         .price = 0,
         .holdEffect = HOLD_EFFECT_NONE,
         .holdEffectParam = 0,
@@ -6522,7 +6522,7 @@ const struct Item gItems[] =
         .name = LANGUAGE_STRING(
             "HM05",
             "VM05"),
-        .itemId = ITEM_HM_FLASH,
+        .itemId = ITEM_HM05,
         .price = 0,
         .holdEffect = HOLD_EFFECT_NONE,
         .holdEffectParam = 0,
@@ -6541,7 +6541,7 @@ const struct Item gItems[] =
         .name = LANGUAGE_STRING(
             "HM06",
             "VM06"),
-        .itemId = ITEM_HM_ROCK_SMASH,
+        .itemId = ITEM_HM06,
         .price = 0,
         .holdEffect = HOLD_EFFECT_NONE,
         .holdEffectParam = 0,
@@ -6560,7 +6560,7 @@ const struct Item gItems[] =
         .name = LANGUAGE_STRING(
             "HM07",
             "VM07"),
-        .itemId = ITEM_HM_WATERFALL,
+        .itemId = ITEM_HM07,
         .price = 0,
         .holdEffect = HOLD_EFFECT_NONE,
         .holdEffectParam = 0,
@@ -6579,7 +6579,7 @@ const struct Item gItems[] =
         .name = LANGUAGE_STRING(
             "HM08",
             "VM08"),
-        .itemId = ITEM_HM_DIVE,
+        .itemId = ITEM_HM08,
         .price = 0,
         .holdEffect = HOLD_EFFECT_NONE,
         .holdEffectParam = 0,

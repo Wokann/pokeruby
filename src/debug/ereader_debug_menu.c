@@ -1,7 +1,7 @@
 #include "global.h"
 #include "debug.h"
 #include "constants/species.h"
-#include "constants/items.h"
+#include "item.h"
 #include "constants/region_map_sections.h"
 #include "string_util.h"
 #include "new_game.h"

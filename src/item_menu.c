@@ -1219,7 +1219,7 @@ static void PrintTMHMItemRows(u16 taskId, int topItemOffset, int bottomItemOffse
         text = gStringVar1;
         text = SetBagHighlightedItemTextColor(taskId, text, i);
 
-        if (gCurrentBagPocketItemSlots[slot].itemId < ITEM_HM_CUT)
+        if (gCurrentBagPocketItemSlots[slot].itemId < ITEM_HM01)
         {
             const u8 *moveName;
             gBGTilemapBuffers[2][tilemapOffset + 0] = 0x59;
@@ -1227,7 +1227,7 @@ static void PrintTMHMItemRows(u16 taskId, int topItemOffset, int bottomItemOffse
             gBGTilemapBuffers[2][tilemapOffset + 32] = 0x69;
             gBGTilemapBuffers[2][tilemapOffset + 33] = 0x4F;
             moveName = gMoveNames[ItemIdToBattleMoveId(gCurrentBagPocketItemSlots[slot].itemId)];
-            FormatNumberedBagItem(text, gCurrentBagPocketItemSlots[slot].itemId - (ITEM_TM_FOCUS_PUNCH - 1), moveName, gCurrentBagPocketItemSlots[slot].quantity, 2);
+            FormatNumberedBagItem(text, gCurrentBagPocketItemSlots[slot].itemId - (ITEM_TM01 - 1), moveName, gCurrentBagPocketItemSlots[slot].quantity, 2);
         }
         else
         {
@@ -1240,7 +1240,7 @@ static void PrintTMHMItemRows(u16 taskId, int topItemOffset, int bottomItemOffse
             text[1] = EXT_CTRL_CODE_CLEAR_TO;
             text[2] = 0x11;
             text += 3;
-            text = ConvertIntToDecimalStringSimple(text, gCurrentBagPocketItemSlots[slot].itemId - (ITEM_HM_CUT - 1));
+            text = ConvertIntToDecimalStringSimple(text, gCurrentBagPocketItemSlots[slot].itemId - (ITEM_HM01 - 1));
             text[0] = EXT_CTRL_CODE_BEGIN;
             text[1] = EXT_CTRL_CODE_CLEAR_TO;
             text[2] = 0x18;

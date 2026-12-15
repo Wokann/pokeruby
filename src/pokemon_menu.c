@@ -959,7 +959,7 @@ void Debug_TryUseWaterfall(void)
 static void UpdatePartyMenuForTMHM(void)
 {
     u8 i;
-    u8 tmHmIndex = gSpecialVar_ItemId - ITEM_TM_FOCUS_PUNCH;
+    u8 tmHmIndex = gSpecialVar_ItemId - ITEM_TM01;
     for (i = 0; i < PARTY_SIZE; i++)
     {
         if (GetMonData(&gPlayerParty[i], MON_DATA_SPECIES))
