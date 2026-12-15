@@ -42,7 +42,7 @@ struct UnknownPokenav0
     /* 0x6dad */ u8 cursorPos;
     /* 0x6dae */ u8 menuItemCount;
     /* 0x6daf */ u8 fill6daf[0x3];
-    /* 0x6db2 */ u8 mainMenuItemIds[5];
+    /* 0x6db2 */ u8 mainMenuItemIds[POKENAV_MENUITEM_MAIN_COUNT];
     /* 0x6db7 */ u8 fill6db7[0x25];
     /* 0x6ddc */ s8 mainMenuCursorPos;
     /* 0x6ddd */ u8 fill6ddd[0x13];
@@ -168,30 +168,30 @@ const u8 gPokenavDeviceBgTilemap[] = INCBIN_U8("graphics/pokenav/device_outline_
 
 const u8 *const gPokenavMainMenuDescriptions[] =
 {
-    gText_CheckMapOfHoenn,
-    gText_CheckPokemonInDetail,
-    PCText_CheckTrainer,
-    gText_CheckObtainedRibbons,
-    gText_PutAwayPokenav,
-    gText_NoRibbonWinners,
-    gText_NoTrainersRegistered,
+    [POKENAV_MENUITEM_MAP]            = gText_CheckMapOfHoenn,
+    [POKENAV_MENUITEM_CONDITION]      = gText_CheckPokemonInDetail,
+    [POKENAV_MENUITEM_TRAINER_EYES]   = PCText_CheckTrainer,
+    [POKENAV_MENUITEM_RIBBONS]        = gText_CheckObtainedRibbons,
+    [POKENAV_MENUITEM_SWITCH_OFF]     = gText_PutAwayPokenav,
+    [POKENAV_DESCRIPTION_NO_RIBBONS]  = gText_NoRibbonWinners,
+    [POKENAV_DESCRIPTION_NO_TRAINERS] = gText_NoTrainersRegistered,
 };
 
 const u8 *const gPokenavConditionMenuDescriptions[] =
 {
-    gText_CheckPartyPokemonInDetail,
-    gText_CheckAllPokemonInDetail,
-    gText_ReturnToPokenavMenu,
+    [POKENAV_MENUITEM_CONDITION_PARTY]  = gText_CheckPartyPokemonInDetail,
+    [POKENAV_MENUITEM_CONDITION_SEARCH] = gText_CheckAllPokemonInDetail,
+    [POKENAV_MENUITEM_CONDITION_CANCEL] = gText_ReturnToPokenavMenu,
 };
 
 const u8 *const gPokenavConditionSearchDescriptions[] =
 {
-    gText_FindCoolPokemon,
-    gText_FindBeautifulPokemon,
-    gText_FindCutePokemon,
-    gText_FindSmartPokemon,
-    gText_FindToughPokemon,
-    gText_ReturnToConditionMenu,
+    [POKENAV_MENUITEM_CONDITION_SEARCH_COOL]   = gText_FindCoolPokemon,
+    [POKENAV_MENUITEM_CONDITION_SEARCH_BEAUTY] = gText_FindBeautifulPokemon,
+    [POKENAV_MENUITEM_CONDITION_SEARCH_CUTE]   = gText_FindCutePokemon,
+    [POKENAV_MENUITEM_CONDITION_SEARCH_SMART]  = gText_FindSmartPokemon,
+    [POKENAV_MENUITEM_CONDITION_SEARCH_TOUGH]  = gText_FindToughPokemon,
+    [POKENAV_MENUITEM_CONDITION_SEARCH_CANCEL] = gText_ReturnToConditionMenu,
 };
 
 #include "data/region_map/city_map_entries.h"
@@ -201,9 +201,9 @@ void PrintTrainerEyesListRow(u16, u16);
 
 void (*const gPokenavListRowPrinters[])(u16, u16) =
 {
-    PrintPokenavMonListRow,
-    PrintPokenavMonListRow,
-    PrintTrainerEyesListRow,
+    [POKENAV_LIST_CONDITION_SEARCH] = PrintPokenavMonListRow,
+    [POKENAV_LIST_RIBBONS]          = PrintPokenavMonListRow,
+    [POKENAV_LIST_TRAINER_EYES]     = PrintTrainerEyesListRow,
 };
 
 static const u16 sSpinningPokenav_Pal[] = INCBIN_U16("graphics/pokenav/nav_icon.gbapal");
@@ -1200,7 +1200,7 @@ void InitPokenavResources()
 
     gKeyRepeatStartDelay = 0x14;
     gPokenavState->playerPartyCount = CalculatePlayerPartyCount();
-    gPokenavState->mainMenuCursorPos = 0;
+    gPokenavState->mainMenuCursorPos = POKENAV_MENUITEM_MAP;
     gPokenavState->needsDraw = FALSE;
     gPokenavState->portraitSprite = 0;
     gPokenavState->trainerEyesPortraitSprite = 0;
@@ -1218,16 +1218,16 @@ void InitPokenavResources()
 
 void InitPokenavMenuOptions()
 {
-    gPokenavState->mainMenuItemIds[0] = 1;
-    gPokenavState->mainMenuItemIds[1] = 2;
-    gPokenavState->mainMenuItemIds[2] = 3;
+    gPokenavState->mainMenuItemIds[POKENAV_MENUITEM_MAP] = POKENAV_MENUITEM_MAP + 1;
+    gPokenavState->mainMenuItemIds[POKENAV_MENUITEM_CONDITION] = POKENAV_MENUITEM_CONDITION + 1;
+    gPokenavState->mainMenuItemIds[POKENAV_MENUITEM_TRAINER_EYES] = POKENAV_MENUITEM_TRAINER_EYES + 1;
 
     if (FlagGet(FLAG_SYS_RIBBON_GET))
-        gPokenavState->mainMenuItemIds[3] = 4;
+        gPokenavState->mainMenuItemIds[POKENAV_MENUITEM_RIBBONS] = POKENAV_MENUITEM_RIBBONS + 1;
     else
-        gPokenavState->mainMenuItemIds[3] = 0;
+        gPokenavState->mainMenuItemIds[POKENAV_MENUITEM_RIBBONS] = 0;
 
-    gPokenavState->mainMenuItemIds[4] = 5;
+    gPokenavState->mainMenuItemIds[POKENAV_MENUITEM_SWITCH_OFF] = POKENAV_MENUITEM_SWITCH_OFF + 1;
 }
 
 void VBlankCB_Pokenav()
@@ -1294,7 +1294,7 @@ void OpenPokenavMenuInitial()
         SetVBlankCallback(NULL);
         REG_DISPCNT = DISPCNT_MODE_0;
         gPokenavState->cursorPos = gPokenavState->mainMenuCursorPos;
-        gPokenavState->menuItemCount = 5;
+        gPokenavState->menuItemCount = POKENAV_MENUITEM_MAIN_COUNT;
         gPokenavState->callbackStep++;
         break;
     case 1:
@@ -1321,19 +1321,19 @@ void OpenPokenavMenuInitial()
 		}
         break;
     case 6:
-        InitPokenavMenuGfx(0);
+        InitPokenavMenuGfx(POKENAV_MENU_TYPE_MAIN);
         gPokenavState->callbackStep++;
         // fall through
     case 7:
-        if (!LoadPokenavMenuGfxStep(0))
+        if (!LoadPokenavMenuGfxStep(POKENAV_MENU_TYPE_MAIN))
 			gPokenavState->callbackStep++;
         break;
     case 8:
-        InitPokenavMenuOptionSprites(0);
+        InitPokenavMenuOptionSprites(POKENAV_MENU_TYPE_MAIN);
         gPokenavState->callbackStep++;
 		// fall through
     case 9:
-        if (!CreateMenuOptionSprites(0))
+        if (!CreateMenuOptionSprites(POKENAV_MENU_TYPE_MAIN))
 			gPokenavState->callbackStep++;
         break;
     case 10:
@@ -1367,7 +1367,7 @@ void OpenPokenavMenuInitial()
     case 17:
         if (!UpdateMenuOptionEntryHighlight())
         {
-            PrintCurrentOptionDescription(0, 0);
+            PrintCurrentOptionDescription(POKENAV_MENU_TYPE_MAIN, POKENAV_MENUITEM_MAP);
             SetPokenavCallback(&HandleMainMenuInput);
 #if DEBUG
 			if (gLinkOpen == TRUE)
@@ -1388,25 +1388,25 @@ void OpenPokenavMenuNotInitial()
             SetVBlankCallback(&VBlankCB_PokenavSpritesOnly);
             SetPokenavDisplayForMenu();
             gPokenavState->cursorPos = gPokenavState->mainMenuCursorPos;
-            gPokenavState->menuItemCount = 5;
+            gPokenavState->menuItemCount = POKENAV_MENUITEM_MAIN_COUNT;
             ResetPokenavSetupStep();
             gPokenavState->callbackStep++;
         }
         break;
     case 1:
-        InitPokenavMenuGfx(0);
+        InitPokenavMenuGfx(POKENAV_MENU_TYPE_MAIN);
         gPokenavState->callbackStep++;
         // fall through
     case 2:
-        if (!LoadPokenavMenuGfxStep(0))
+        if (!LoadPokenavMenuGfxStep(POKENAV_MENU_TYPE_MAIN))
 			gPokenavState->callbackStep++;
         break;
     case 3:
-        InitPokenavMenuOptionSprites(0);
+        InitPokenavMenuOptionSprites(POKENAV_MENU_TYPE_MAIN);
         gPokenavState->callbackStep++;
         // fall through
     case 4:
-        if (!CreateMenuOptionSprites(0))
+        if (!CreateMenuOptionSprites(POKENAV_MENU_TYPE_MAIN))
 			gPokenavState->callbackStep++;
         break;
     case 5:
@@ -1445,7 +1445,7 @@ void OpenPokenavMenuNotInitial()
     case 13:
         if (!UpdateMenuOptionEntryHighlight())
         {
-            PrintCurrentOptionDescription(0, gPokenavState->cursorPos);
+            PrintCurrentOptionDescription(POKENAV_MENU_TYPE_MAIN, gPokenavState->cursorPos);
 			SetPokenavCallback(&HandleMainMenuInput);
 #if DEBUG
 			if (gLinkOpen == TRUE)
@@ -1462,7 +1462,7 @@ void ReturnToMainMenu()
     {
     case 0:
         HideMainOrSubMenuLeftHeader(POKENAV_GFX_CONDITION_MENU);
-        StartPokenavMenuTransition(0, gPokenavState->mainMenuCursorPos, POKENAV_GFX_MAIN_MENU);
+        StartPokenavMenuTransition(POKENAV_MENU_TYPE_MAIN, gPokenavState->mainMenuCursorPos, POKENAV_GFX_MAIN_MENU);
         gPokenavState->callbackStep++;
         break;
     case 1:
@@ -1482,7 +1482,7 @@ void HandleMainMenuInput()
         if (UpdateMainMenuCursorPos() != 0)
         {
             PlaySE(SE_SELECT);
-            PrintCurrentOptionDescription(0, gPokenavState->cursorPos);
+            PrintCurrentOptionDescription(POKENAV_MENU_TYPE_MAIN, gPokenavState->cursorPos);
             PausePokenavCallbackForLink();
         }
         else
@@ -1492,21 +1492,21 @@ void HandleMainMenuInput()
                 gPokenavState->mainMenuCursorPos = gPokenavState->cursorPos;
                 switch (gPokenavState->mainMenuItemIds[gPokenavState->mainMenuCursorPos] - 1)
                 {
-                case 0:
+                case POKENAV_MENUITEM_MAP:
                     PlaySE(SE_SELECT);
                     SetPokenavCallback(&OpenPokenavRegionMap);
                     break;
-                case 1:
+                case POKENAV_MENUITEM_CONDITION:
                     PlaySE(SE_SELECT);
                     SetPokenavCallback(&OpenPokenavConditionMenu);
                     break;
-                case 4:
+                case POKENAV_MENUITEM_SWITCH_OFF:
                     gPokenavState->callbackStep = 1;
                     break;
-                case 3:
+                case POKENAV_MENUITEM_RIBBONS:
                     gPokenavState->callbackStep = 2;
                     break;
-                case 2:
+                case POKENAV_MENUITEM_TRAINER_EYES:
                     gPokenavState->callbackStep = 6;
                     break;
                 }
@@ -1540,7 +1540,7 @@ void HandleMainMenuInput()
 			else
 			{
 				PlaySE(SE_FAILURE);
-				PrintCurrentOptionDescription(0, 5);
+				PrintCurrentOptionDescription(POKENAV_MENU_TYPE_MAIN, POKENAV_DESCRIPTION_NO_RIBBONS);
 				gPokenavState->callbackStep = 0xFF;
 			}
 		}
@@ -1555,7 +1555,7 @@ void HandleMainMenuInput()
         else
         {
             PlaySE(SE_FAILURE);
-            PrintCurrentOptionDescription(0, 6);
+            PrintCurrentOptionDescription(POKENAV_MENU_TYPE_MAIN, POKENAV_DESCRIPTION_NO_TRAINERS);
             gPokenavState->callbackStep = 0xFF;
         }
         break;
@@ -1563,13 +1563,13 @@ void HandleMainMenuInput()
         if ((cursorMoved = UpdateMainMenuCursorPos()) != 0)
         {
             PlaySE(SE_SELECT);
-            PrintCurrentOptionDescription(0, gPokenavState->cursorPos);
+            PrintCurrentOptionDescription(POKENAV_MENU_TYPE_MAIN, gPokenavState->cursorPos);
             gPokenavState->callbackStep = 0;
             PausePokenavCallbackForLink();
         }
         else if (JOY_NEW(A_BUTTON | B_BUTTON))
 		{
-			PrintCurrentOptionDescription(0, gPokenavState->cursorPos);
+			PrintCurrentOptionDescription(POKENAV_MENU_TYPE_MAIN, gPokenavState->cursorPos);
 			gPokenavState->callbackStep = cursorMoved;
 		}
         break;
@@ -1747,7 +1747,7 @@ void OpenPokenavConditionMenu()
     {
     case 0:
         HideMainOrSubMenuLeftHeader(POKENAV_GFX_MAIN_MENU);
-        StartPokenavMenuTransition(1, 0, POKENAV_GFX_CONDITION_MENU);
+        StartPokenavMenuTransition(POKENAV_MENU_TYPE_CONDITION, POKENAV_MENUITEM_CONDITION_PARTY, POKENAV_GFX_CONDITION_MENU);
         gPokenavState->callbackStep++;
         break;
     case 1:
@@ -1765,7 +1765,7 @@ void HandleConditionMenuInput()
         if (UpdateMenuCursorPos())
         {
             PlaySE(SE_SELECT);
-            PrintCurrentOptionDescription(1, gPokenavState->cursorPos);
+            PrintCurrentOptionDescription(POKENAV_MENU_TYPE_CONDITION, gPokenavState->cursorPos);
             PausePokenavCallbackForLink();
         }
         else if (JOY_NEW(A_BUTTON))
@@ -1774,13 +1774,13 @@ void HandleConditionMenuInput()
             gPokenavState->conditionMenuCursorPos = gPokenavState->cursorPos;
             switch (gPokenavState->conditionMenuCursorPos)
             {
-            case 0:
+            case POKENAV_MENUITEM_CONDITION_PARTY:
                 SetPokenavCallback(&PokenavCallback_Init_ConditionGraph_Party);
                 break;
-            case 1:
+            case POKENAV_MENUITEM_CONDITION_SEARCH:
                 SetPokenavCallback(&OpenPokenavConditionSearchMenu);
                 break;
-            case 2:
+            case POKENAV_MENUITEM_CONDITION_CANCEL:
                 SetPokenavCallback(&ReturnToMainMenu);
                 break;
             }
@@ -1788,8 +1788,8 @@ void HandleConditionMenuInput()
         else if (JOY_NEW(B_BUTTON))
         {
             PlaySE(SE_SELECT);
-            gPokenavState->conditionMenuCursorPos = 0x2;
-            gPokenavState->cursorPos = 0x2;
+            gPokenavState->conditionMenuCursorPos = POKENAV_MENUITEM_CONDITION_CANCEL;
+            gPokenavState->cursorPos = POKENAV_MENUITEM_CONDITION_CANCEL;
             gPokenavState->callbackStep++;
         }
         break;
@@ -1805,7 +1805,7 @@ void OpenPokenavConditionSearchMenu()
     switch (gPokenavState->callbackStep)
     {
     case 0:
-        StartPokenavMenuTransition(2, 0, POKENAV_GFX_SEARCH_MENU);
+        StartPokenavMenuTransition(POKENAV_MENU_TYPE_CONDITION_SEARCH, POKENAV_MENUITEM_CONDITION_SEARCH_COOL, POKENAV_GFX_SEARCH_MENU);
         gPokenavState->callbackStep++;
         break;
     case 1:
@@ -1821,14 +1821,14 @@ void ReturnToConditionMenu()
     {
     case 0:
         HideMainOrSubMenuLeftHeader(POKENAV_GFX_SEARCH_MENU);
-        StartPokenavMenuTransition(1, gPokenavState->conditionMenuCursorPos, POKENAV_GFX_MENUS_END);
+        StartPokenavMenuTransition(POKENAV_MENU_TYPE_CONDITION, gPokenavState->conditionMenuCursorPos, POKENAV_GFX_MENUS_END);
         gPokenavState->callbackStep++;
         break;
     case 1:
         if (!UpdatePokenavMenuTransition())
         {
 			SetPokenavCallback(&HandleConditionMenuInput);
-			PrintCurrentOptionDescription(1, gPokenavState->cursorPos);
+			PrintCurrentOptionDescription(POKENAV_MENU_TYPE_CONDITION, gPokenavState->cursorPos);
 		}
 		break;
     }
@@ -1844,23 +1844,23 @@ void RestorePokenavConditionMenu()
 			SetVBlankCallback(&VBlankCB_PokenavSpritesOnly);
 			SetPokenavDisplayForMenu();
 			gPokenavState->cursorPos = gPokenavState->conditionMenuCursorPos;
-			gPokenavState->menuItemCount = 3;
+			gPokenavState->menuItemCount = POKENAV_MENUITEM_CONDITION_COUNT;
 			ResetPokenavSetupStep();
 			gPokenavState->callbackStep++;
 		}
         break;
     case 1:
-        InitPokenavMenuGfx(1);
+        InitPokenavMenuGfx(POKENAV_MENU_TYPE_CONDITION);
         gPokenavState->callbackStep++;
     case 2:
-        if (!LoadPokenavMenuGfxStep(1))
+        if (!LoadPokenavMenuGfxStep(POKENAV_MENU_TYPE_CONDITION))
 			gPokenavState->callbackStep++;
         break;
     case 3:
-        InitPokenavMenuOptionSprites(1);
+        InitPokenavMenuOptionSprites(POKENAV_MENU_TYPE_CONDITION);
         gPokenavState->callbackStep++;
     case 4:
-        if (!CreateMenuOptionSprites(1))
+        if (!CreateMenuOptionSprites(POKENAV_MENU_TYPE_CONDITION))
 			gPokenavState->callbackStep++;
         break;
     case 5:
@@ -1899,7 +1899,7 @@ void RestorePokenavConditionMenu()
     case 13:
         if (!UpdateMenuOptionEntryHighlight())
         {
-			PrintCurrentOptionDescription(1, gPokenavState->cursorPos);
+			PrintCurrentOptionDescription(POKENAV_MENU_TYPE_CONDITION, gPokenavState->cursorPos);
 			SetPokenavCallback(&HandleConditionMenuInput);
 #if DEBUG
 			if (gLinkOpen == TRUE)
@@ -1918,7 +1918,7 @@ void HandleConditionSearchMenuInput()
         if (UpdateMenuCursorPos())
         {
             PlaySE(SE_SELECT);
-            PrintCurrentOptionDescription(2, gPokenavState->cursorPos);
+            PrintCurrentOptionDescription(POKENAV_MENU_TYPE_CONDITION_SEARCH, gPokenavState->cursorPos);
             PausePokenavCallbackForLink();
         }
         else if (JOY_NEW(A_BUTTON))
@@ -1926,22 +1926,22 @@ void HandleConditionSearchMenuInput()
             PlaySE(SE_SELECT);
             switch ((s8)gPokenavState->cursorPos)
             {
-            case 0:
+            case POKENAV_MENUITEM_CONDITION_SEARCH_COOL:
                 gPokenavState->conditionDataId = MON_DATA_COOL;
                 break;
-            case 1:
+            case POKENAV_MENUITEM_CONDITION_SEARCH_BEAUTY:
                 gPokenavState->conditionDataId = MON_DATA_BEAUTY;
                 break;
-            case 2:
+            case POKENAV_MENUITEM_CONDITION_SEARCH_CUTE:
                 gPokenavState->conditionDataId = MON_DATA_CUTE;
                 break;
-            case 3:
+            case POKENAV_MENUITEM_CONDITION_SEARCH_SMART:
                 gPokenavState->conditionDataId = MON_DATA_SMART;
                 break;
-            case 4:
+            case POKENAV_MENUITEM_CONDITION_SEARCH_TOUGH:
                 gPokenavState->conditionDataId = MON_DATA_TOUGH;
                 break;
-            case 5:
+            case POKENAV_MENUITEM_CONDITION_SEARCH_CANCEL:
                 SetPokenavCallback(&ReturnToConditionMenu);
                 return;
             }
@@ -1953,7 +1953,7 @@ void HandleConditionSearchMenuInput()
         else if (JOY_NEW(B_BUTTON))
         {
             PlaySE(SE_SELECT);
-            gPokenavState->cursorPos = 0x5;
+            gPokenavState->cursorPos = POKENAV_MENUITEM_CONDITION_SEARCH_CANCEL;
             gPokenavState->callbackStep++;
         }
         break;
@@ -1998,24 +1998,24 @@ void ReturnToConditionSearchMenu()
         break;
     case 6:
         gPokenavState->cursorPos = gPokenavState->conditionSearchCursorPos;
-        gPokenavState->menuItemCount = 0x6;
+        gPokenavState->menuItemCount = POKENAV_MENUITEM_CONDITION_SEARCH_COUNT;
         ResetPokenavSetupStep();
         gPokenavState->callbackStep++;
         break;
     case 7:
-        InitPokenavMenuGfx(0x2);
+        InitPokenavMenuGfx(POKENAV_MENU_TYPE_CONDITION_SEARCH);
         gPokenavState->callbackStep++;
         // fall through
     case 8:
-        if (!LoadPokenavMenuGfxStep(0x2))
+        if (!LoadPokenavMenuGfxStep(POKENAV_MENU_TYPE_CONDITION_SEARCH))
 			gPokenavState->callbackStep++;
         break;
     case 9:
-        InitPokenavMenuOptionSprites(2);
+        InitPokenavMenuOptionSprites(POKENAV_MENU_TYPE_CONDITION_SEARCH);
         gPokenavState->callbackStep++;
         // fall through
     case 10:
-        if (!CreateMenuOptionSprites(2))
+        if (!CreateMenuOptionSprites(POKENAV_MENU_TYPE_CONDITION_SEARCH))
 			gPokenavState->callbackStep++;
         break;
     case 11:
@@ -2064,7 +2064,7 @@ void ReturnToConditionSearchMenu()
     case 20:
         if (!UpdateMenuOptionEntryHighlight())
 		{
-			PrintCurrentOptionDescription(2, gPokenavState->cursorPos);
+			PrintCurrentOptionDescription(POKENAV_MENU_TYPE_CONDITION_SEARCH, gPokenavState->cursorPos);
 			SetPokenavCallback(&HandleConditionSearchMenuInput);
 #if DEBUG
 			if (gLinkOpen == TRUE)
@@ -2131,7 +2131,7 @@ void OpenConditionSearchResults()
 			gPokenavState->callbackStep++;
         break;
     case 9:
-        InitPokenavListScreen(0);
+        InitPokenavListScreen(POKENAV_LIST_CONDITION_SEARCH);
         gPokenavState->callbackStep++;
         // fall through
     case 10:
@@ -2258,7 +2258,7 @@ void OpenConditionSearchListFromGraph()
         gPokenavState->callbackStep++;
         break;
     case 3:
-        InitPokenavListScreen(0);
+        InitPokenavListScreen(POKENAV_LIST_CONDITION_SEARCH);
         gPokenavState->callbackStep++;
         // fall through
     case 4:
@@ -2649,7 +2649,7 @@ void OpenRibbonsMonList()
 			gPokenavState->callbackStep++;
         break;
     case 9:
-        InitPokenavListScreen(0x1);
+        InitPokenavListScreen(POKENAV_LIST_RIBBONS);
         gPokenavState->callbackStep++;
     case 10:
         if (!LoadPokenavListScreenStep())
@@ -2935,7 +2935,7 @@ void OpenRibbonsMonListFromRibbonsSummary()
         break;
     case 2:
         RestorePokenavListSelection();
-        InitPokenavListScreen(0x1);
+        InitPokenavListScreen(POKENAV_LIST_RIBBONS);
         gPokenavState->callbackStep++;
     case 3:
         if (!LoadPokenavListScreenStep())
@@ -3008,7 +3008,7 @@ void OpenTrainerEyesList()
         gPokenavState->callbackStep++;
         break;
     case 5:
-        InitPokenavListScreen(0x2);
+        InitPokenavListScreen(POKENAV_LIST_TRAINER_EYES);
         gPokenavState->callbackStep++;
     case 6:
         if (!LoadPokenavListScreenStep())
@@ -3285,14 +3285,14 @@ bool8 UpdatePokenavMenuTransition(void)
         gPokenavState->cursorPos = gPokenavState->transitionCursorPos;
         switch (gPokenavState->transitionMenuType)
         {
-        case 0:
-            gPokenavState->menuItemCount = 5;
+        case POKENAV_MENU_TYPE_MAIN:
+            gPokenavState->menuItemCount = POKENAV_MENUITEM_MAIN_COUNT;
             break;
-        case 1:
-            gPokenavState->menuItemCount = 3;
+        case POKENAV_MENU_TYPE_CONDITION:
+            gPokenavState->menuItemCount = POKENAV_MENUITEM_CONDITION_COUNT;
             break;
-        case 2:
-            gPokenavState->menuItemCount = 6;
+        case POKENAV_MENU_TYPE_CONDITION_SEARCH:
+            gPokenavState->menuItemCount = POKENAV_MENUITEM_CONDITION_SEARCH_COUNT;
             break;
         }
         InitPokenavMenuOptionSprites(gPokenavState->transitionMenuType);

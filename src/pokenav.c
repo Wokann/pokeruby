@@ -346,13 +346,13 @@ void PrintCurrentOptionDescription(u8 menuType, u8 cursorPos)
 
     switch (menuType)
     {
-    case 0:
+    case POKENAV_MENU_TYPE_MAIN:
         pcText = gPokenavMainMenuDescriptions[cursorPos];
         break;
-    case 1:
+    case POKENAV_MENU_TYPE_CONDITION:
         pcText = gPokenavConditionMenuDescriptions[cursorPos];
         break;
-    case 2:
+    case POKENAV_MENU_TYPE_CONDITION_SEARCH:
         pcText = gPokenavConditionSearchDescriptions[cursorPos];
         break;
     }
@@ -366,8 +366,8 @@ void StartPokenavPaletteTransition(u8 menuType)
 {
     u16 currentIndex, targetIndex;
 
-    if (menuType == 2)
-        menuType = 1;
+    if (menuType == POKENAV_MENU_TYPE_CONDITION_SEARCH)
+        menuType = POKENAV_MENU_TYPE_CONDITION;
 
     gPokenavState->paletteGradientTarget = menuType * 30;
     currentIndex = gPokenavState->paletteGradientIndex;
@@ -401,8 +401,8 @@ bool8 UpdatePokenavPaletteTransition(void)
 
 void SetPokenavMenuPalette(u8 menuType)
 {
-    if (menuType == 2)
-        menuType = 1;
+    if (menuType == POKENAV_MENU_TYPE_CONDITION_SEARCH)
+        menuType = POKENAV_MENU_TYPE_CONDITION;
 
     gPokenavState->paletteGradientIndex = menuType * 30;
     LoadPalette(&gPokenavState->palettesCE52[gPokenavState->paletteGradientIndex], BG_PLTT_ID(3) + 1, PLTT_SIZEOF(2));
@@ -951,7 +951,7 @@ bool8 LoadPokenavListScreenStep(void)
     case 0:
         ResetPokenavBgOffsets();
 
-        gPokenavState->isRibbonsList = gPokenavState->listMode == 1;
+        gPokenavState->isRibbonsList = gPokenavState->listMode == POKENAV_LIST_RIBBONS;
         gPokenavState->unkD162 = 11;
         break;
     case 1:
@@ -980,7 +980,7 @@ bool8 LoadPokenavListScreenStep(void)
         LoadPalette(gPokenavListBackground_Pal, BG_PLTT_ID(15), PLTT_SIZE_4BPP);
         LoadPalette(gTrainerEyesMisc_Pal, BG_PLTT_ID(4), PLTT_SIZE_4BPP);
 
-        if (gPokenavState->listMode == 0)
+        if (gPokenavState->listMode == POKENAV_LIST_CONDITION_SEARCH)
         {
             LoadPalette(gConditionSearchResultFramePal, BG_PLTT_ID(3), PLTT_SIZE_4BPP);
             gPlttBufferUnfaded[0] = gConditionSearchResultFramePal[5];
@@ -989,7 +989,7 @@ bool8 LoadPokenavListScreenStep(void)
             LoadPalette(&gPokenavListBackground_Pal[8], BG_PLTT_ID(11) + 5, PLTT_SIZEOF(1));
             LoadPalette(&gConditionSearchResultFramePal[5], BG_PLTT_ID(11) + 15, PLTT_SIZEOF(1));
         }
-        else if (gPokenavState->listMode == 1)
+        else if (gPokenavState->listMode == POKENAV_LIST_RIBBONS)
         {
             LoadPalette(gMonRibbonListFramePal, BG_PLTT_ID(3), PLTT_SIZE_4BPP);
             gPlttBufferUnfaded[0] = gMonRibbonListFramePal[5];
@@ -1010,7 +1010,7 @@ bool8 LoadPokenavListScreenStep(void)
         }
         break;
     case 8:
-        if (gPokenavState->listMode != 2)
+        if (gPokenavState->listMode != POKENAV_LIST_TRAINER_EYES)
         {
             WriteRectCpu(BG_SCREEN_ADDR(29), 0, 5, gPokenavListInfo_Tilemap, 0, 0, 9, 4, 9);
         }
@@ -1036,7 +1036,7 @@ bool8 LoadPokenavListScreenStep(void)
         }
         break;
     case 13:
-        if (gPokenavState->listMode != 2)
+        if (gPokenavState->listMode != POKENAV_LIST_TRAINER_EYES)
         {
             PrintPokenavListIndexOrRank();
         }
@@ -1122,10 +1122,10 @@ void PrintPokenavListIndexOrRank(void)
 {
     switch (gPokenavState->listMode)
     {
-    case 0:
+    case POKENAV_LIST_CONDITION_SEARCH:
         BufferConditionSearchRankText(gPokenavState->pokenavTextBuffer, gPokenavState->monData[gPokenavState->listSelectedIndex].rank);
         break;
-    case 1:
+    case POKENAV_LIST_RIBBONS:
         BufferRibbonsMonListIndexText(gPokenavState->pokenavTextBuffer, gPokenavState->listSelectedIndex + 1);
         break;
     default:
@@ -1890,20 +1890,20 @@ bool8 CreateMenuOptionSprites(u8 menuType)
 
         switch (menuType)
         {
-        case 0:
+        case POKENAV_MENU_TYPE_MAIN:
             topOffset = 42;
             deltaY = 20;
-            gPokenavState->menuOptionRowCount = 5;
+            gPokenavState->menuOptionRowCount = POKENAV_MENUITEM_MAIN_COUNT;
             break;
-        case 1:
+        case POKENAV_MENU_TYPE_CONDITION:
             topOffset = 56;
             deltaY = 20;
-            gPokenavState->menuOptionRowCount = 3;
+            gPokenavState->menuOptionRowCount = POKENAV_MENUITEM_CONDITION_COUNT;
             break;
-        case 2:
+        case POKENAV_MENU_TYPE_CONDITION_SEARCH:
             topOffset = 40;
             deltaY = 16;
-            gPokenavState->menuOptionRowCount = 6;
+            gPokenavState->menuOptionRowCount = POKENAV_MENUITEM_CONDITION_SEARCH_COUNT;
             break;
         default:
             return FALSE;
@@ -1914,7 +1914,7 @@ bool8 CreateMenuOptionSprites(u8 menuType)
         {
             middle = (deltaY * i) + topOffset - 8;
             gPokenavState->menuOptionWin0V[i] = WIN_RANGE(middle, middle + 0x11);
-            if (!menuType)
+            if (menuType == POKENAV_MENU_TYPE_MAIN)
             {
                 if (gPokenavState->mainMenuItemIds[i] == 0)
                 {
@@ -1940,7 +1940,7 @@ bool8 CreateMenuOptionSprites(u8 menuType)
                 gPokenavState->iconSprites[i][j]->data[3] = j * 32 + 256;
                 StartSpriteAnim(gPokenavState->iconSprites[i][j], animNum++);
 
-                if ((menuType == 2 || menuType == 0) && i > 2)
+                if ((menuType == POKENAV_MENU_TYPE_CONDITION_SEARCH || menuType == POKENAV_MENU_TYPE_MAIN) && i > 2)
                 {
                     gPokenavState->iconSprites[i][j]->oam.paletteNum = IndexOfSpritePaletteTag(0x1);
                 }
@@ -2241,17 +2241,17 @@ void LoadMenuOptionSpriteSheet(u8 menuType)
 {
     switch (menuType)
     {
-    case 0:
+    case POKENAV_MENU_TYPE_MAIN:
         gPokenavState->menuOptionSpriteSheet.data = gPokenavState->menuOptionsGfx;
         gPokenavState->menuOptionSpriteSheet.size = sizeof(gPokenavState->menuOptionsGfx);
         gPokenavState->menuOptionSpriteSheet.tag = 0x0;
         break;
-    case 1:
+    case POKENAV_MENU_TYPE_CONDITION:
         gPokenavState->menuOptionSpriteSheet.data = gPokenavState->conditionMenuGfx;
         gPokenavState->menuOptionSpriteSheet.size = sizeof(gPokenavState->conditionMenuGfx);
         gPokenavState->menuOptionSpriteSheet.tag = 0x0;
         break;
-    case 2:
+    case POKENAV_MENU_TYPE_CONDITION_SEARCH:
         gPokenavState->menuOptionSpriteSheet.data = gPokenavState->conditionSearchGfx;
         gPokenavState->menuOptionSpriteSheet.size = sizeof(gPokenavState->conditionSearchGfx);
         gPokenavState->menuOptionSpriteSheet.tag = 0x0;
@@ -2269,18 +2269,18 @@ void LoadPokenavOptionPalettes(u8 menuType)
 
     switch (menuType)
     {
-    case 0:
+    case POKENAV_MENU_TYPE_MAIN:
         spritePalette.data = gPokenavOptions_Pal;
         spritePalette.tag = 0;
         LoadSpritePalette(&spritePalette);
         spritePalette.data = gPokenavOptionsAlt_Pal;
         spritePalette.tag = 0x1;
         break;
-    case 1:
+    case POKENAV_MENU_TYPE_CONDITION:
         spritePalette.data = gPokenavConditionMenu_Pal;
         spritePalette.tag = 0x0;
         break;
-    case 2:
+    case POKENAV_MENU_TYPE_CONDITION_SEARCH:
         spritePalette.data = gPokenavConditionSearch_Pal;
         spritePalette.tag = 0;
         LoadSpritePalette(&spritePalette);
