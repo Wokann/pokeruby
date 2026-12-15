@@ -1416,13 +1416,8 @@ const u8 gPokenavMonInfoHeader_Tilemap[] = INCGFX_U8("graphics/pokenav/mon_info/
 const u8 gPokenavRibbonPokeView_Gfx[] = INCGFX_U8("graphics/pokenav/ribbon_pokeview.png", ".4bpp");
 const u8 gMessageBox_Gfx[] = INCGFX_U8("graphics/text_window/message_box.png", ".4bpp");
 
-#if GERMAN
-const u16 gTradeMenu_Pal[] = INCBIN_U16("graphics/trade/german/menu.gbapal", "graphics/trade/stripes.gbapal", "graphics/trade/stripes.gbapal");
-#else
-const u16 gTradeMenu_Pal[] = INCBIN_U16("graphics/trade/menu.gbapal", "graphics/trade/stripes.gbapal", "graphics/trade/stripes.gbapal");
-#endif
-
-const u16 gTradeCursor_Pal[] = INCGFX_U16("graphics/trade/cursor.png", ".gbapal");
+const u16 gTradeMenu_Pal[] = INCGFX_U16("graphics/trade/menu.pal", ".gbapal");
+const u16 gTradeCursor_Pal[] = INCGFX_U16("graphics/trade/cursor.pal", ".gbapal");
 #if GERMAN
 const u8 gTradeMenu_Gfx[] = INCGFX_U8("graphics/trade/german/menu.png", ".4bpp", "-num_tiles 148");
 #else
