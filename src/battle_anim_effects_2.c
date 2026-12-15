@@ -1856,23 +1856,23 @@ static void AnimVoidLines_Step(struct Sprite *sprite)
 
 static void AnimCoinThrow(struct Sprite *sprite)
 {
-    s16 r6;
-    s16 r7;
-    u16 var;
+    s16 targetX;
+    s16 targetY;
+    u16 rotation;
 
     InitSpritePosToAnimAttacker(sprite, TRUE);
-    r6 = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_X_2);
-    r7 = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_Y_PIC_OFFSET) + gBattleAnimArgs[3];
+    targetX = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_X_2);
+    targetY = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_Y_PIC_OFFSET) + gBattleAnimArgs[3];
     if (GetBattlerSide(gBattleAnimAttacker) != B_SIDE_PLAYER)
         gBattleAnimArgs[2] = -gBattleAnimArgs[2];
 
-    r6 += gBattleAnimArgs[2];
-    var = ArcTan2Neg(r6 - sprite->x, r7 - sprite->y);
-    var += 0xC000;
-    TrySetSpriteRotScale(sprite, FALSE, 0x100, 0x100, var);
+    targetX += gBattleAnimArgs[2];
+    rotation = ArcTan2Neg(targetX - sprite->x, targetY - sprite->y);
+    rotation += 0xC000;
+    TrySetSpriteRotScale(sprite, FALSE, 0x100, 0x100, rotation);
     sprite->data[0] = gBattleAnimArgs[4];
-    sprite->data[2] = r6;
-    sprite->data[4] = r7;
+    sprite->data[2] = targetX;
+    sprite->data[4] = targetY;
     sprite->callback = InitAnimLinearTranslationWithSpeedAndPos;
     StoreSpriteCallbackInData6(sprite, DestroyAnimSprite);
 }
@@ -2634,26 +2634,27 @@ static void AnimBlendThinRing(struct Sprite *sprite)
     u8 battler = 0;
     u16 x = 0;
     u16 y = 0;
-    u8 r4;
+    u8 respectMonPicOffsets;
+    u8 battlerX;
 
     if (gBattleAnimArgs[2] == 0)
         battler = gBattleAnimAttacker;
     else
         battler = gBattleAnimTarget;
 
-    r4 = gBattleAnimArgs[3] ^ 1;
+    respectMonPicOffsets = gBattleAnimArgs[3] ^ 1;
     if (IsDoubleBattle() && IsBattlerSpriteVisible(BATTLE_PARTNER(battler)))
     {
-        SetAverageBattlerPositions(battler, r4, &x, &y);
-        if (r4 == 0)
-            r4 = GetBattlerSpriteCoord(battler, BATTLER_COORD_X);
+        SetAverageBattlerPositions(battler, respectMonPicOffsets, &x, &y);
+        if (respectMonPicOffsets == 0)
+            battlerX = GetBattlerSpriteCoord(battler, BATTLER_COORD_X);
         else
-            r4 = GetBattlerSpriteCoord(battler, BATTLER_COORD_X_2);
+            battlerX = GetBattlerSpriteCoord(battler, BATTLER_COORD_X_2);
 
         if (GetBattlerSide(battler) != B_SIDE_PLAYER)
-            gBattleAnimArgs[0] -= (x - r4) - gBattleAnimArgs[0];  // This is weird.
+            gBattleAnimArgs[0] -= (x - battlerX) - gBattleAnimArgs[0];  // This is weird.
         else
-            gBattleAnimArgs[0] = x - r4;
+            gBattleAnimArgs[0] = x - battlerX;
     }
 
     sprite->callback = AnimSpriteOnMonPos;
@@ -2769,23 +2770,23 @@ static void AnimUproarRing(struct Sprite *sprite)
 
 static void AnimSoftBoiledEgg(struct Sprite *sprite)
 {
-    s16 r1;
+    s16 xSpeed;
     InitSpritePosToAnimAttacker(sprite, FALSE);
-    r1 = GetBattlerSide(gBattleAnimAttacker) != B_SIDE_PLAYER ? -0xA0 : 0xA0;
+    xSpeed = GetBattlerSide(gBattleAnimAttacker) != B_SIDE_PLAYER ? -0xA0 : 0xA0;
     sprite->data[0] = 0x380;
-    sprite->data[1] = r1;
+    sprite->data[1] = xSpeed;
     sprite->data[7] = gBattleAnimArgs[2];
     sprite->callback = AnimSoftBoiledEgg_Step1;
 }
 
 static void AnimSoftBoiledEgg_Step1(struct Sprite *sprite)
 {
-    s16 add;
+    s16 xSpeed;
     sprite->y2 -= (sprite->data[0] >> 8);
     sprite->x2 = sprite->data[1] >> 8;
     sprite->data[0] -= 32;
-    add = GetBattlerSide(gBattleAnimAttacker) != B_SIDE_PLAYER ? -0xA0 : 0xA0;
-    sprite->data[1] += add;
+    xSpeed = GetBattlerSide(gBattleAnimAttacker) != B_SIDE_PLAYER ? -0xA0 : 0xA0;
+    sprite->data[1] += xSpeed;
     if (sprite->y2 > 0)
     {
         sprite->y += sprite->y2;
@@ -3637,7 +3638,7 @@ static void AnimEyeSparkle(struct Sprite *sprite)
 
 static void AnimAngel(struct Sprite *sprite)
 {
-    s16 r5;
+    s16 angle;
     if (sprite->data[0] == 0)
     {
         sprite->x += gBattleAnimArgs[0];
@@ -3645,10 +3646,10 @@ static void AnimAngel(struct Sprite *sprite)
     }
 
     sprite->data[0]++;
-    r5 = (sprite->data[0] * 10) & 0xFF;
-    sprite->x2 = Sin(r5, 0x50) >> 8;
+    angle = (sprite->data[0] * 10) & 0xFF;
+    sprite->x2 = Sin(angle, 0x50) >> 8;
     if (sprite->data[0] <= 0x4F)
-        sprite->y2 = (sprite->data[0] / 2) + (Cos(r5, 0x50) >> 8);
+        sprite->y2 = (sprite->data[0] / 2) + (Cos(angle, 0x50) >> 8);
 
     if (sprite->data[0] > 0x5A)
     {
