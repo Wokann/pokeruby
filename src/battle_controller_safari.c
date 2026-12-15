@@ -21,12 +21,6 @@
 #include "util.h"
 #include "constants/songs.h"
 
-#if ENGLISH
-#define SAFARI_ACTION_PROMPT_TILE_OFFSET 440
-#elif GERMAN
-#define SAFARI_ACTION_PROMPT_TILE_OFFSET 444
-#endif
-
 // this file's functions
 static void SafariHandleGetMonData(void);
 static void SafariHandleGetRawMonData(void);
@@ -472,7 +466,7 @@ static void SafariHandleChooseAction(void)
     ActionSelectionCreateCursorAt(gActionSelectionCursor[gActiveBattler], 0);
     BattleStringExpandPlaceholdersToDisplayedString(gText_WhatWillPkmnDo2);
 
-    Text_InitWindow(&gSharedTextWindow, gDisplayedStringBattle, SAFARI_ACTION_PROMPT_TILE_OFFSET, 2, 35);
+    Text_InitWindow(&gSharedTextWindow, gDisplayedStringBattle, ACTION_PROMPT_TILE_OFFSET, 2, 35);
     Text_PrintWindowToEnd(&gSharedTextWindow);
 }
 

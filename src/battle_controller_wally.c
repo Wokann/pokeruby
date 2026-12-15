@@ -1215,11 +1215,7 @@ static void WallyHandleChooseAction(void)
         ActionSelectionDestroyCursorAtDummy(i);
     ActionSelectionCreateCursorAt(0, 0);
     BattleStringExpandPlaceholdersToDisplayedString(gText_WhatWillWallyDo);
-#ifdef ENGLISH
-    Text_InitWindow(&gSharedTextWindow, gDisplayedStringBattle, 440, 2, 35);
-#else
-    Text_InitWindow(&gSharedTextWindow, gDisplayedStringBattle, 444, 2, 35);
-#endif
+    Text_InitWindow(&gSharedTextWindow, gDisplayedStringBattle, ACTION_PROMPT_TILE_OFFSET, 2, 35);
     Text_PrintWindowToEnd(&gSharedTextWindow);
 }
 
