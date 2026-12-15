@@ -19,11 +19,9 @@
 #include "task.h"
 #include "trader.h"
 
-#define WORD_TO_PITCH_TABLE_INDEX(a) (((a) % (NUM_BARD_PITCH_TABLES_PER_SIZE - 1)) + (((a) / 8) & 1))
-
 struct BardSong gBardSong;
 
-EWRAM_DATA static u16 sUnusedPitchTableIndex = 0;  // set but not used?
+EWRAM_DATA static u16 sUnusedPitchTableIndex = 0;  // Written by Task_BardSong but never read.
 
 static const u16 sDefaultBardSongLyrics[NUM_BARD_SONG_WORDS] =
 {
@@ -464,12 +462,17 @@ enum {
 #define BARD_SONG_BASE_VOLUME 0x100
 #define BARD_SONG_BASE_PITCH  0x200
 
-#define tState data[0]
+#define tState              data[0]
 #define tWordState          data[1]
 #define tDelay              data[2]
-#define tCharIndex data[3]
-#define tLyricsIndex data[4]
-#define tUseNewSongLyrics data[5]
+#define tCharIndex          data[3]
+#define tLyricsIndex        data[4]
+#define tUseNewSongLyrics   data[5]
+
+// Takes a 16-bit easy chat word value and returns a value 0-4 (i.e. a value less than NUM_BARD_PITCH_TABLES_PER_SIZE).
+// The relationship between the easy chat word and the chosen pitch table is essentially arbitrary.
+// This value will be used twice; once for an unused variable, and again to select a pitch table in CalcWordSounds.
+#define WORD_TO_PITCH_TABLE_INDEX(a) ( MOD(a, (NUM_BARD_PITCH_TABLES_PER_SIZE-1)) + (((a) >> 3) & 1) )
 
 static void StartBardSong(bool8 useNewSongLyrics)
 {
