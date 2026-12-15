@@ -5,6 +5,7 @@
 #include "pokedex.h"
 #include "reshow_battle_screen.h"
 #include "battle.h"
+#include "battle_setup.h"
 #include "battle_ai_script_commands.h"
 #include "battle_main.h"
 #include "battle_gfx_sfx_util.h"
@@ -44,23 +45,8 @@
 #include "naming_screen.h"
 #include "ewram.h"
 #include "util.h"
-//extern needed variables
-extern s32 gBattleMoveDamage;
-extern u16 gBattleTypeFlags;
-extern u8 gBattlersCount;
-extern u16 gBattlerPartyIndexes[MAX_BATTLERS_COUNT];
-extern u8 gBattleOutcome;
-extern u16 gTrainerBattleOpponent_A;
-extern u8 gBattlerAttacker;
-extern u8 gBattlerTarget;
-extern s32 gHpDealt;
-extern u16 gExpShareExp;
-extern u16 gMoveToLearn; //move to learn
 extern const u8 *const gBattleScriptsForMoveEffects[];
-extern u8 gBattlerInMenuId;
 
-
-//extern functions
 static bool8 IsTwoTurnsMove(u16 move);
 static void TrySetDestinyBondToHappen(void);
 static void CheckWonderGuardAndLevitate(void);

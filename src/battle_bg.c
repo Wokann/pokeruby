@@ -1,5 +1,6 @@
 #include "global.h"
 #include "battle.h"
+#include "battle_setup.h"
 #include "battle_bg.h"
 #include "battle_message.h"
 #include "data.h"
@@ -21,19 +22,6 @@
 #include "constants/songs.h"
 #include "constants/trainers.h"
 #include "constants/rgb.h"
-
-extern u16 gBattleTypeFlags;
-extern u8 gBattleOutcome;
-
-extern const u8 gGameVersion;
-extern u16 gBattleTypeFlags;
-extern u16 gTrainerBattleOpponent_A;
-
-extern u16 gBattle_BG1_X;
-extern u16 gBattle_BG1_Y;
-extern u16 gBattle_BG2_X;
-extern u16 gBattle_BG2_Y;
-
 
 struct LinkResultWindow {
     struct Window *window;

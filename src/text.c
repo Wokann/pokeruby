@@ -193,7 +193,6 @@ static struct GlyphBuffer sGlyphBuffer;
 
 EWRAM_DATA u16 gBGTilemapBuffers[NUM_BACKGROUNDS][BG_SCREEN_SIZE / sizeof(u16)] = {0};
 
-extern u16 gBattleTypeFlags;
 extern u8 gTileBuffer[];
 
 vu16 *const gBGControlRegs[] =

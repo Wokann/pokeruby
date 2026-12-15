@@ -1,5 +1,6 @@
 #include "global.h"
 #include "safari_zone.h"
+#include "battle.h"
 #include "event_data.h"
 #include "field_screen_effect.h"
 #include "field_player_avatar.h"
@@ -24,8 +25,6 @@ struct PokeblockFeeder
 
 static void ClearAllPokeblockFeeders(void);
 static void DecrementFeederStepCounters(void);
-
-extern u8 gBattleOutcome;
 
 EWRAM_DATA u8 gNumSafariBalls = 0;
 EWRAM_DATA u16 gSafariZoneStepCounter = 0;
