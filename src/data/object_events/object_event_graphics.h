@@ -1,7 +1,8 @@
 #ifndef POKERUBY_OBJECT_EVENT_GFX_H
 #define POKERUBY_OBJECT_EVENT_GFX_H
 
-const u32 gObjectEventPic_BrendanNormal[] = INCGFX_U32("graphics/object_events/pics/people/brendan/normal.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u32 gObjectEventPic_BrendanNormal[] = INCGFX_U32("graphics/object_events/pics/people/brendan/walking.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u32 gObjectEventPic_BrendanRunning[] = INCGFX_U32("graphics/object_events/pics/people/brendan/running.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPal_Brendan[] = INCBIN_U16("graphics/object_events/palettes/brendan.gbapal");
 const u16 gObjectEventPal_Null1[16] = {};
 const u16 gObjectEventPal_Null2[16] = {};
@@ -31,7 +32,8 @@ const u32 gObjectEventPic_MayDecorating[] = INCBIN_U32("graphics/object_events/p
 const u32 gObjectEventPic_BrendanUnderwater[] = INCGFX_U32("graphics/object_events/pics/people/brendan/underwater.png", ".4bpp", "-mwidth 4 -mheight 4");
 const u32 gObjectEventPic_MayUnderwater[] = INCGFX_U32("graphics/object_events/pics/people/may/underwater.png", ".4bpp", "-mwidth 4 -mheight 4");
 const u16 gObjectEventPal_PlayerUnderwater[] = INCBIN_U16("graphics/object_events/palettes/player_underwater.gbapal");
-const u32 gObjectEventPic_MayNormal[] = INCGFX_U32("graphics/object_events/pics/people/may/normal.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u32 gObjectEventPic_MayNormal[] = INCGFX_U32("graphics/object_events/pics/people/may/walking.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u32 gObjectEventPic_MayRunning[] = INCGFX_U32("graphics/object_events/pics/people/may/running.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPal_May[] = INCBIN_U16("graphics/object_events/palettes/may.gbapal");
 const u16 gUnusedObjectEventPalette[] = INCBIN_U16("graphics/object_events/palettes/unused_palette.gbapal");
 const u16 gObjectEventPal_Null16[16] = {};
