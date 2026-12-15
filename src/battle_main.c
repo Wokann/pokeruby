@@ -2660,7 +2660,7 @@ void SetDebugFlyingMonEditorMenuState(u8 taskId, u8 returnToHeightEditor)
 {
     if (returnToHeightEditor != 0)
     {
-        HandleBattleWindow(24, 28, 29, 33, 1);
+        HandleBattleWindow(24, 28, 29, 33, WINDOW_CLEAR);
         DrawDebugFlyingMonSpecies();
         DrawDebugFlyingMonSpriteOffset(taskId);
         ReloadDebugFlyingMonSprite(taskId);
@@ -2668,7 +2668,7 @@ void SetDebugFlyingMonEditorMenuState(u8 taskId, u8 returnToHeightEditor)
     }
     else
     {
-        HandleBattleWindow(24, 28, 29, 33, 0);
+        HandleBattleWindow(24, 28, 29, 33, FALSE);
         gTasks[taskId].data[0] = 2;
         Text_InitWindow(&gSharedTextWindow, gText_DebugFlyingMonLoadSaveMenu, 656, 26, 29);
         Text_PrintWindowToEnd(&gSharedTextWindow);
@@ -2685,7 +2685,7 @@ void ShowDebugFlyingMonFlashConfirmation(u8 taskId, u8 save)
     FillDebugBattleTextBuffer(0, 7);
     Text_InitWindow(&gSharedTextWindow, gBattleTextBuff1, 162, 2, 37);
     Text_PrintWindowToEnd(&gSharedTextWindow);
-    HandleBattleWindow(24, 28, 29, 33, 0);
+    HandleBattleWindow(24, 28, 29, 33, FALSE);
     if (save != 0)
     {
         gTasks[taskId].data[0] = 4;

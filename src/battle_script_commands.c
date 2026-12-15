@@ -4996,7 +4996,7 @@ void ShowBattleYesNoMenu(void)
 
 void HideBattleYesNoMenu(void)
 {
-    HandleBattleWindow(YESNOBOX_X_Y, TRUE);
+    HandleBattleWindow(YESNOBOX_X_Y, WINDOW_CLEAR);
     DestroyMenuCursor();
 }
 
@@ -5602,7 +5602,7 @@ static void Cmd_drawlvlupbox(void)
         if (gMain.newKeys != 0)
         {
             PlaySE(SE_SELECT);
-            HandleBattleWindow(11, 0, 29, 7, TRUE);
+            HandleBattleWindow(11, 0, 29, 7, WINDOW_CLEAR);
             gBattleStruct->drawlvlupboxState++;
         }
         break;

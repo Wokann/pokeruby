@@ -62,10 +62,7 @@ struct EvoInfo
     u8 updatesLeft;                         // 0x201E8C4
 };
 
-void ShowBattleYesNoMenu(void);
-void HideBattleYesNoMenu(void);
-
-#define sEvoCursorPos        gBattleCommunication[1] // when learning a new move
+#define sEvoCursorPos        gBattleCommunication[CURSOR_POSITION] // when learning a new move
 #define sEvoGraphicsTaskId   gBattleCommunication[2]
 
 
