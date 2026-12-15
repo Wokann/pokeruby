@@ -29,8 +29,8 @@
 #define BOX3_X_OFFSET -3
 #define BOX3_Y_OFFSET  0
 
-const u32 gObjectEventPic_MovingBox[] = INCBIN_U32("graphics/object_events/pics/misc/moving_box.4bpp");
-const u16 gObjectEventPal_MovingBox[] = INCBIN_U16("graphics/object_events/palettes/moving_box.gbapal");
+const u32 gObjectEventPic_MovingBox[] = INCGFX_U32("graphics/object_events/pics/misc/moving_box.png", ".4bpp");
+const u16 gObjectEventPal_MovingBox[] = INCGFX_U16("graphics/object_events/palettes/moving_box.pal", ".gbapal");
 
 static const s8 sTruckCamera_HorizontalTable[] =
 {
