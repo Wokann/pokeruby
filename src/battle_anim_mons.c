@@ -274,7 +274,7 @@ u8 GetBattlerElevation(u8 battler, u16 species)
     return ret;
 }
 
-u8 GetBattlerSpriteFinal_Y(u8 battler, u16 species, bool8 a3)
+u8 GetBattlerSpriteFinal_Y(u8 battler, u16 species, bool8 applyPicOffset)
 {
     u16 offset;
     u8 y;
@@ -289,7 +289,7 @@ u8 GetBattlerSpriteFinal_Y(u8 battler, u16 species, bool8 a3)
         offset -= GetBattlerElevation(battler, species);
     }
     y = offset + sBattlerCoords[IS_DOUBLE_BATTLE()][GetBattlerPosition(battler)].y;
-    if (a3)
+    if (applyPicOffset)
     {
         if (GetBattlerSide(battler) == B_SIDE_PLAYER)
             y += 8;
@@ -716,7 +716,7 @@ static void UNUSED TranslateSpriteToBattleAttackerPos(struct Sprite *sprite)
 #undef sSpeedX
 #undef sSpeedY
 
-static void UNUSED EndUnkPaletteAnim(struct Sprite *sprite)
+static void UNUSED EndPaletteStructAnim(struct Sprite *sprite)
 {
     PaletteStruct_ResetById(sprite->data[5]);
     DestroySpriteAndMatrix(sprite);
@@ -1010,24 +1010,24 @@ void StartAnimLinearTranslation(struct Sprite *sprite)
 
 bool8 AnimTranslateLinear(struct Sprite *sprite)
 {
-    u16 v1, v2, x, y;
+    u16 xDelta, yDelta, x, y;
 
     if (!sprite->data[0])
         return TRUE;
 
-    v1 = sprite->data[1];
-    v2 = sprite->data[2];
+    xDelta = sprite->data[1];
+    yDelta = sprite->data[2];
     x = sprite->data[3];
     y = sprite->data[4];
-    x += v1;
-    y += v2;
+    x += xDelta;
+    y += yDelta;
 
-    if (v1 & 1)
+    if (xDelta & 1)
         sprite->x2 = -(x >> 8);
     else
         sprite->x2 = x >> 8;
 
-    if (v2 & 1)
+    if (yDelta & 1)
         sprite->y2 = -(y >> 8);
     else
         sprite->y2 = y >> 8;
@@ -1046,8 +1046,8 @@ void AnimTranslateLinear_WithFollowup(struct Sprite *sprite)
 
 void InitAnimLinearTranslationWithSpeed(struct Sprite *sprite)
 {
-    int v1 = abs(sprite->data[2] - sprite->data[1]) << 8;
-    sprite->data[0] = v1 / sprite->data[0];
+    int xDistance = abs(sprite->data[2] - sprite->data[1]) << 8;
+    sprite->data[0] = xDistance / sprite->data[0];
     InitAnimLinearTranslation(sprite);
 }
 
@@ -1099,24 +1099,24 @@ void InitAndRunAnimFastLinearTranslation(struct Sprite *sprite)
 
 bool8 AnimFastTranslateLinear(struct Sprite *sprite)
 {
-    u16 v1, v2, x, y;
+    u16 xDelta, yDelta, x, y;
 
     if (!sprite->data[0])
         return TRUE;
 
-    v1 = sprite->data[1];
-    v2 = sprite->data[2];
+    xDelta = sprite->data[1];
+    yDelta = sprite->data[2];
     x = sprite->data[3];
     y = sprite->data[4];
-    x += v1;
-    y += v2;
+    x += xDelta;
+    y += yDelta;
 
-    if (v1 & 1)
+    if (xDelta & 1)
         sprite->x2 = -(x >> 4);
     else
         sprite->x2 = x >> 4;
 
-    if (v2 & 1)
+    if (yDelta & 1)
         sprite->y2 = -(y >> 4);
     else
         sprite->y2 = y >> 4;
@@ -1526,25 +1526,25 @@ void DestroySpriteWithActiveSheet(struct Sprite *sprite)
 
 void AnimTask_AlphaFadeIn(u8 taskId)
 {
-    s16 v1 = 0;
-    s16 v2 = 0;
+    s16 evbStep = 0;
+    s16 evaStep = 0;
 
     if (gBattleAnimArgs[2] > gBattleAnimArgs[0])
-        v2 = 1;
+        evaStep = 1;
     if (gBattleAnimArgs[2] < gBattleAnimArgs[0])
-        v2 = -1;
+        evaStep = -1;
     if (gBattleAnimArgs[3] > gBattleAnimArgs[1])
-        v1 = 1;
+        evbStep = 1;
     if (gBattleAnimArgs[3] < gBattleAnimArgs[1])
-        v1 = -1;
+        evbStep = -1;
 
     gTasks[taskId].data[0] = 0;
     gTasks[taskId].data[1] = gBattleAnimArgs[4];
     gTasks[taskId].data[2] = 0;
     gTasks[taskId].data[3] = gBattleAnimArgs[0];
     gTasks[taskId].data[4] = gBattleAnimArgs[1];
-    gTasks[taskId].data[5] = v2;
-    gTasks[taskId].data[6] = v1;
+    gTasks[taskId].data[5] = evaStep;
+    gTasks[taskId].data[6] = evbStep;
     gTasks[taskId].data[7] = gBattleAnimArgs[2];
     gTasks[taskId].data[8] = gBattleAnimArgs[3];
     REG_BLDALPHA = BLDALPHA_BLEND(gBattleAnimArgs[0], gBattleAnimArgs[1]);
@@ -1742,24 +1742,24 @@ bool8 RunAffineAnimFromTaskData(struct Task *task)
 
 void SetBattlerSpriteYOffsetFromYScale(u8 spriteId)
 {
-    int var = MON_PIC_HEIGHT - GetBattlerYDeltaFromSpriteId(spriteId) * 2;
+    int height = MON_PIC_HEIGHT - GetBattlerYDeltaFromSpriteId(spriteId) * 2;
     u16 matrix = gSprites[spriteId].oam.matrixNum;
-    int var2 = (var << 8) / gOamMatrices[matrix].d;
+    int scaledHeight = (height << 8) / gOamMatrices[matrix].d;
 
-    if (var2 > MON_PIC_HEIGHT * 2)
-        var2 = MON_PIC_HEIGHT * 2;
-    gSprites[spriteId].y2 = (var - var2) / 2;
+    if (scaledHeight > MON_PIC_HEIGHT * 2)
+        scaledHeight = MON_PIC_HEIGHT * 2;
+    gSprites[spriteId].y2 = (height - scaledHeight) / 2;
 }
 
 void SetBattlerSpriteYOffsetFromOtherYScale(u8 spriteId, u8 otherSpriteId)
 {
-    int var = MON_PIC_HEIGHT - GetBattlerYDeltaFromSpriteId(otherSpriteId) * 2;
+    int height = MON_PIC_HEIGHT - GetBattlerYDeltaFromSpriteId(otherSpriteId) * 2;
     u16 matrix = gSprites[spriteId].oam.matrixNum;
-    int var2 = (var << 8) / gOamMatrices[matrix].d;
+    int scaledHeight = (height << 8) / gOamMatrices[matrix].d;
 
-    if (var2 > MON_PIC_HEIGHT * 2)
-        var2 = MON_PIC_HEIGHT * 2;
-    gSprites[spriteId].y2 = (var - var2) / 2;
+    if (scaledHeight > MON_PIC_HEIGHT * 2)
+        scaledHeight = MON_PIC_HEIGHT * 2;
+    gSprites[spriteId].y2 = (height - scaledHeight) / 2;
 }
 
 static u16 GetBattlerYDeltaFromSpriteId(u8 spriteId)
