@@ -113,9 +113,9 @@ struct MoveTutorMenu
 
 static struct MoveTutorMenu *sMoveRelearnerStruct;
 
-static const u16 sUI_Pal[] = INCBIN_U16("graphics/interface/ui_learn_move.gbapal");
+static const u16 sUI_Pal[] = INCGFX_U16("graphics/interface/ui_learn_move.png", ".gbapal");
 
-static const u8 sUI_Tiles[] = INCBIN_U8("graphics/interface/ui_learn_move.4bpp");
+static const u8 sUI_Tiles[] = INCGFX_U8("graphics/interface/ui_learn_move.png", ".4bpp");
 
 const u8 gMoveTutorMenuWindowFrameDimensions[][4] =
 {
