@@ -26,8 +26,8 @@ const union AnimCmd *gPCScreenEffectAnimTable[] = {
     gPCScreenEffectAnim
 };
 
-u16 gPCScreenEffectPal[] = INCBIN_U16("graphics/pc_screen_effect/palette.gbapal");
-u8 gPCScreenEffectGfx[] = INCBIN_U8("graphics/pc_screen_effect/tiles.4bpp");
+u16 gPCScreenEffectPal[] = INCGFX_U16("graphics/pc_screen_effect/palette.pal", ".gbapal");
+u8 gPCScreenEffectGfx[] = INCGFX_U8("graphics/pc_screen_effect/tiles.png", ".4bpp");
 
 EWRAM_DATA struct PCScreenEffectStruct *gPCScreenEffect = NULL;
 
