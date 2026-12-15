@@ -90,7 +90,7 @@ struct PokedexAreaScreenEwramStruct
 
 // Static ROM declarations
 
-static void CB2_UnusedPokedexAreaScreen(void);
+static void CB2_InitPokedexAreaScreen(void);
 static void VBlankCB_PokedexAreaScreen(void);
 static void MainCB_PokedexAreaScreen(void);
 static void SetPokedexAreaScreenCallback(void (*func)(void));
@@ -104,10 +104,10 @@ static bool8 MonListHasSpecies(const struct WildPokemonInfo *info, u16 species, 
 static void BuildAreaGlowTilemap(void);
 static void StartAreaGlow(void);
 static void DoAreaGlow(void);
-static void DebugCB_WaitFade(void);
-static void DebugCB_WaitButton(void);
-static void DebugCB_GoBack(void);
-static void DebugCB_GoNext(void);
+static void PokedexAreaScreen_WaitFade(void);
+static void PokedexAreaScreen_WaitButton(void);
+static void PokedexAreaScreen_GoBack(void);
+static void PokedexAreaScreen_GoNext(void);
 
 // .rodata
 
@@ -132,15 +132,15 @@ static struct PokedexAreaScreenEwramStruct *const sPokedexAreaScreen = &ePokedex
 
 // .text
 
-void UnusedPokedexAreaScreen(u16 species, MainCallback prev, MainCallback next)
+void ShowPokedexAreaScreenWithCallbacks(u16 species, MainCallback prev, MainCallback next)
 {
     sPokedexAreaScreen->prev = prev;
     sPokedexAreaScreen->next = next;
     sPokedexAreaScreen->species = species;
-    SetMainCallback2(CB2_UnusedPokedexAreaScreen);
+    SetMainCallback2(CB2_InitPokedexAreaScreen);
 }
 
-static void CB2_UnusedPokedexAreaScreen(void)
+static void CB2_InitPokedexAreaScreen(void)
 {
     switch (gMain.state)
     {
@@ -184,7 +184,7 @@ static void CB2_UnusedPokedexAreaScreen(void)
             REG_DISPCNT = DISPCNT_MODE_1 | DISPCNT_OBJ_1D_MAP | DISPCNT_BG0_ON | DISPCNT_BG1_ON | DISPCNT_BG2_ON | DISPCNT_OBJ_ON | DISPCNT_WIN0_ON | DISPCNT_WIN1_ON;
             break;
         case 7:
-            SetPokedexAreaScreenCallback(DebugCB_WaitFade);
+            SetPokedexAreaScreenCallback(PokedexAreaScreen_WaitFade);
             SetMainCallback2(MainCB_PokedexAreaScreen);
             return;
     }
@@ -1148,7 +1148,7 @@ static void DoAreaGlow(void)
     }
 }
 
-static void DebugCB_WaitFade(void)
+static void PokedexAreaScreen_WaitFade(void)
 {
     switch (sPokedexAreaScreen->state)
     {
@@ -1158,30 +1158,30 @@ static void DebugCB_WaitFade(void)
         case 1:
             if (!UpdatePaletteFade())
             {
-                SetPokedexAreaScreenCallback(DebugCB_WaitButton);
+                SetPokedexAreaScreenCallback(PokedexAreaScreen_WaitButton);
             }
             break;
     }
 }
 
-static void DebugCB_WaitButton(void)
+static void PokedexAreaScreen_WaitButton(void)
 {
     switch (sPokedexAreaScreen->state)
     {
         case 0:
             if (JOY_NEW(B_BUTTON))
             {
-                SetPokedexAreaScreenCallback(DebugCB_GoBack);
+                SetPokedexAreaScreenCallback(PokedexAreaScreen_GoBack);
             }
             else if (JOY_NEW(DPAD_RIGHT) || (JOY_NEW(R_BUTTON) && gSaveBlock2.optionsButtonMode == OPTIONS_BUTTON_MODE_LR))
             {
-                SetPokedexAreaScreenCallback(DebugCB_GoNext);
+                SetPokedexAreaScreenCallback(PokedexAreaScreen_GoNext);
             }
             break;
     }
 }
 
-static void DebugCB_GoBack(void)
+static void PokedexAreaScreen_GoBack(void)
 {
     switch (sPokedexAreaScreen->state)
     {
@@ -1199,7 +1199,7 @@ static void DebugCB_GoBack(void)
     }
 }
 
-static void DebugCB_GoNext(void)
+static void PokedexAreaScreen_GoNext(void)
 {
     switch (sPokedexAreaScreen->state)
     {
