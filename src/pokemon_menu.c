@@ -970,11 +970,11 @@ static void UpdatePartyMenuForTMHM(void)
              gIsDebugMode == 0 &&
 #endif
              (GetMonData(&gPlayerParty[i], MON_DATA_IS_EGG) || !CanMonLearnTMHM(&gPlayerParty[i], tmHmIndex)))
-                DrawMonDescriptorStatus(i, 0x9A);
+                DrawMonDescriptorStatus(i, PARTYBOX_DESC_NOT_ABLE_2);
             else if (MonKnowsMove(&gPlayerParty[i], ItemIdToBattleMoveId(gSpecialVar_ItemId)))
-                DrawMonDescriptorStatus(i, 0xA8);
+                DrawMonDescriptorStatus(i, PARTYBOX_DESC_LEARNED);
             else
-                DrawMonDescriptorStatus(i, 0x8C);
+                DrawMonDescriptorStatus(i, PARTYBOX_DESC_ABLE_2);
         }
     }
 }
@@ -989,7 +989,7 @@ static void UpdatePartyMenuForEvolutionItem(void)
             if (GetMonData(&gPlayerParty[i], MON_DATA_IS_EGG) || !GetEvolutionTargetSpecies(&gPlayerParty[i], EVO_MODE_ITEM_CHECK, gSpecialVar_ItemId))
             {
                 ClearPartyMonDescriptorStatus(i);
-                DrawMonDescriptorStatus(i, 0);
+                DrawMonDescriptorStatus(i, PARTYBOX_DESC_NO_USE);
             }
         }
     }

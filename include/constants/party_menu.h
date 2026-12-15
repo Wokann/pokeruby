@@ -54,6 +54,21 @@ enum
     PARTY_MENU_RESULT_WRITE_MAIL,
 };
 
+// Each party box description occupies two rows of seven tiles.
+#define PARTYBOX_DESC_SIZE (7 * 2)
+#define PARTYBOX_DESC_NO_USE     (0 * PARTYBOX_DESC_SIZE)
+#define PARTYBOX_DESC_FIRST      (2 * PARTYBOX_DESC_SIZE)
+#define PARTYBOX_DESC_SECOND     (3 * PARTYBOX_DESC_SIZE)
+#define PARTYBOX_DESC_THIRD      (4 * PARTYBOX_DESC_SIZE)
+#define PARTYBOX_DESC_GENDERLESS (5 * PARTYBOX_DESC_SIZE)
+#define PARTYBOX_DESC_MALE       (6 * PARTYBOX_DESC_SIZE)
+#define PARTYBOX_DESC_FEMALE     (7 * PARTYBOX_DESC_SIZE)
+#define PARTYBOX_DESC_ABLE       (8 * PARTYBOX_DESC_SIZE)
+#define PARTYBOX_DESC_NOT_ABLE   (9 * PARTYBOX_DESC_SIZE)
+#define PARTYBOX_DESC_ABLE_2     (10 * PARTYBOX_DESC_SIZE)
+#define PARTYBOX_DESC_NOT_ABLE_2 (11 * PARTYBOX_DESC_SIZE)
+#define PARTYBOX_DESC_LEARNED    (12 * PARTYBOX_DESC_SIZE)
+
 // Ruby/Sapphire party message IDs differ from Emerald's table positions.
 #define PARTY_MSG_CHOOSE_MON              0
 #define PARTY_MSG_MOVE_TO_WHERE           1

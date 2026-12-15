@@ -97,6 +97,7 @@ struct FacilityMon
     /*0x0D*/u8 nature;
 };
 
+extern const u16 gBattleTowerBannedSpecies[];
 extern const u8 gTowerMaleFacilityClasses[30];
 extern const u8 gTowerMaleTrainerGfxIds[30];
 extern const u8 gTowerFemaleFacilityClasses[20];

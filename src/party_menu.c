@@ -828,19 +828,19 @@ void DrawPartyMonGenderDescriptorStatuses()
             switch (GetMonGender(&gPlayerParty[i]))
             {
             case MON_MALE:
-                DrawMonDescriptorStatus(i, 0x54);
+                DrawMonDescriptorStatus(i, PARTYBOX_DESC_MALE);
                 break;
             case MON_FEMALE:
-                DrawMonDescriptorStatus(i, 0x62);
+                DrawMonDescriptorStatus(i, PARTYBOX_DESC_FEMALE);
                 break;
             default:
-                DrawMonDescriptorStatus(i, 0x46);
+                DrawMonDescriptorStatus(i, PARTYBOX_DESC_GENDERLESS);
                 break;
             }
         }
         else
         {
-            DrawMonDescriptorStatus(i, 0x46);
+            DrawMonDescriptorStatus(i, PARTYBOX_DESC_GENDERLESS);
         }
     }
 }
