@@ -21,7 +21,7 @@
 #define LINK_STAT_RECEIVED_NOTHING_SHIFT 8
 #define LINK_STAT_ERRORS                 0x0007F000
 
-#define LINK_STAT_UNK_FLAG_9_SHIFT       9
+#define LINK_STAT_HANDSHAKE_CODE_SHIFT   9
 #define LINK_STAT_ERROR_HARDWARE_SHIFT   12
 #define LINK_STAT_ERROR_CHECKSUM_SHIFT   13
 #define LINK_STAT_ERROR_QUEUE_FULL_SHIFT 14
@@ -176,7 +176,7 @@ struct Link
     bool8 receivedNothing;
     s8 serialIntrCounter;
     bool8 handshakeAsMaster;
-    u8 link_field_F;
+    u8 handshakeCode;
 
     // error conditions
     bool8 hardwareError; // hardware reported an error

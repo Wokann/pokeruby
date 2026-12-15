@@ -1471,7 +1471,7 @@ u32 LinkMain1(u8 *shouldAdvanceLinkState, u16 *sendCmd, u16 recvCmds[CMD_LENGTH]
 
     {
         u32 receivedNothing = gLink.receivedNothing << LINK_STAT_RECEIVED_NOTHING_SHIFT;
-        u32 link_field_F = gLink.link_field_F << LINK_STAT_UNK_FLAG_9_SHIFT;
+        u32 handshakeCode = gLink.handshakeCode << LINK_STAT_HANDSHAKE_CODE_SHIFT;
         u32 hardwareError = gLink.hardwareError << LINK_STAT_ERROR_HARDWARE_SHIFT;
         u32 badChecksum = gLink.badChecksum << LINK_STAT_ERROR_CHECKSUM_SHIFT;
         u32 queueFull = gLink.queueFull << LINK_STAT_ERROR_QUEUE_FULL_SHIFT;
@@ -1482,7 +1482,7 @@ u32 LinkMain1(u8 *shouldAdvanceLinkState, u16 *sendCmd, u16 recvCmds[CMD_LENGTH]
             val = LINK_STAT_CONN_ESTABLISHED;
             val |= receivedNothing;
             val |= retVal;
-            val |= link_field_F;
+            val |= handshakeCode;
             val |= hardwareError;
             val |= badChecksum;
             val |= queueFull;
@@ -1491,7 +1491,7 @@ u32 LinkMain1(u8 *shouldAdvanceLinkState, u16 *sendCmd, u16 recvCmds[CMD_LENGTH]
         {
             val = retVal;
             val |= receivedNothing;
-            val |= link_field_F;
+            val |= handshakeCode;
             val |= hardwareError;
             val |= badChecksum;
             val |= queueFull;
@@ -1645,7 +1645,7 @@ void LinkVSync(void)
             if (gLink.state == LINK_STATE_HANDSHAKE)
             {
                 gLink.playerCount = 0;
-                gLink.link_field_F = 0;
+                gLink.handshakeCode = 0;
             }
         }
     }
@@ -1743,9 +1743,9 @@ static bool8 DoHandshake(void)
         return TRUE;
 
     if (gLink.playerCount > 1)
-        gLink.link_field_F = (minRecv & 3) + 1;
+        gLink.handshakeCode = (minRecv & 3) + 1;
     else
-        gLink.link_field_F = 0;
+        gLink.handshakeCode = 0;
 
     sHandshakePlayerCount = gLink.playerCount;
 
