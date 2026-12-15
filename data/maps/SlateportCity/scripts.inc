@@ -267,20 +267,20 @@ SlateportCity_EventScript_Man2:: @ 814BCFD
 	msgbox SlateportCity_Text_ContestHallBuiltRecently, MSGBOX_NPC
 	end
 
-SlateportCity_EventScript_SchoolKid:: @ 814BD06
+SlateportCity_EventScript_SchoolKidM:: @ 814BD06
 	lock
 	faceplayer
 	msgbox SlateportCity_Text_DoYouKnowAboutBerryBlender, MSGBOX_YESNO
-	call_if_eq VAR_RESULT, YES, SlateportCity_EventScript_ExplainBerryBlender
-	call_if_eq VAR_RESULT, NO, SlateportCity_EventScript_ExplainPokeblock
+	call_if_eq VAR_RESULT, YES, SlateportCity_EventScript_KnowAboutBerryBlender
+	call_if_eq VAR_RESULT, NO, SlateportCity_EventScript_DontKnowAboutBerryBlender
 	release
 	end
 
-SlateportCity_EventScript_ExplainBerryBlender:: @ 814BD28
+SlateportCity_EventScript_KnowAboutBerryBlender:: @ 814BD28
 	msgbox SlateportCity_Text_FasterSpinBetterPokeblocks, MSGBOX_DEFAULT
 	return
 
-SlateportCity_EventScript_ExplainPokeblock:: @ 814BD31
+SlateportCity_EventScript_DontKnowAboutBerryBlender:: @ 814BD31
 	msgbox SlateportCity_Text_ExplainBerryBlender, MSGBOX_DEFAULT
 	return
 
