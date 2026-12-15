@@ -198,7 +198,7 @@ struct BlockRequest {
     u32 size;
 };
 
-extern const struct BlockRequest sBlockRequests[5];
+extern const struct BlockRequest gBlockRequests[5];
 
 extern struct Link gLink;
 extern u32 gLinkDebugSeed;
@@ -229,6 +229,14 @@ extern u32 gLinkStatus;
 extern u16 gSendCmd[CMD_LENGTH];
 extern u8 gShouldAdvanceLinkState;
 #if GERMAN
+enum
+{
+    GERMAN_BLOCK_REQ_INACTIVE,
+    GERMAN_BLOCK_REQ_ARMED,
+    GERMAN_BLOCK_REQ_PENDING,
+    GERMAN_BLOCK_REQ_CATEGORY_READY,
+};
+
 extern u8 gGermanDeferredBlockRequestType;
 extern u8 gGermanBlockRequestState;
 #endif

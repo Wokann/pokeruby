@@ -645,31 +645,31 @@ void Task_LinkContest_CommunicateTurnOrder(u8 taskId)
 
 static void LinkContest_UpdateGermanHostBlockRequestState(bool32 isCategoryExchange)
 {
-    if (gGermanBlockRequestState == 1)
+    if (gGermanBlockRequestState == GERMAN_BLOCK_REQ_ARMED)
     {
         if (isCategoryExchange)
-            gGermanBlockRequestState = 3;
+            gGermanBlockRequestState = GERMAN_BLOCK_REQ_CATEGORY_READY;
         else
-            gGermanBlockRequestState = 2;
+            gGermanBlockRequestState = GERMAN_BLOCK_REQ_PENDING;
     }
 }
 
 static void LinkContest_HandleGermanNonHostBlockRequest(bool32 isCategoryExchange)
 {
-    if (gGermanBlockRequestState == 1)
+    if (gGermanBlockRequestState == GERMAN_BLOCK_REQ_ARMED)
     {
         if (isCategoryExchange)
-            gGermanBlockRequestState = 3;
+            gGermanBlockRequestState = GERMAN_BLOCK_REQ_CATEGORY_READY;
         else
-            gGermanBlockRequestState = 2;
+            gGermanBlockRequestState = GERMAN_BLOCK_REQ_PENDING;
     }
-    else if (gGermanBlockRequestState == 2)
+    else if (gGermanBlockRequestState == GERMAN_BLOCK_REQ_PENDING)
     {
-        SendBlock(0, sBlockRequests[gGermanDeferredBlockRequestType].address, sBlockRequests[gGermanDeferredBlockRequestType].size);
+        SendBlock(0, gBlockRequests[gGermanDeferredBlockRequestType].address, gBlockRequests[gGermanDeferredBlockRequestType].size);
         if (isCategoryExchange)
-            gGermanBlockRequestState = 0;
+            gGermanBlockRequestState = GERMAN_BLOCK_REQ_INACTIVE;
         else
-            gGermanBlockRequestState = 1;
+            gGermanBlockRequestState = GERMAN_BLOCK_REQ_ARMED;
     }
 }
 
