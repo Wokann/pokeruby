@@ -188,8 +188,6 @@ static void StartFlyBirdSwoopDown(u8 spriteId);
 static void SetFlyBirdPlayerSpriteId(u8 birdSpriteId, u8 playerSpriteId);
 static void SpriteCB_FlyBirdLeaveBall(struct Sprite *sprite);
 static void SpriteCB_FlyBirdSwoopDown(struct Sprite *sprite);
-static void SpriteCB_FlyBirdReturnToBall(struct Sprite *sprite);
-static void StartFlyBirdReturnToBall(u8 spriteId);
 static void Task_FlyIn(u8 taskId);
 static void FlyInFieldEffect_BirdSwoopDown(struct Task *task);
 static void FlyInFieldEffect_FlyInWithBird(struct Task *task);
