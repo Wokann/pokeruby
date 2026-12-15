@@ -327,7 +327,7 @@ Route119_EventScript_Eugene:: @ 81515AE
 	msgbox Route119_Text_EugenePostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route119_EventScript_BridgeGrunt1:: @ 81515C5
+Route119_EventScript_BridgeEvilTeamGrunt1:: @ 81515C5
 	lock
 	faceplayer
 	msgbox Route119_Text_StayAwayFromWeatherInstitute, MSGBOX_DEFAULT
@@ -336,7 +336,7 @@ Route119_EventScript_BridgeGrunt1:: @ 81515C5
 	release
 	end
 
-Route119_EventScript_BridgeGrunt2:: @ 81515DC
+Route119_EventScript_BridgeEvilTeamGrunt2:: @ 81515DC
 	lock
 	faceplayer
 	msgbox Route119_Text_DontGoNearWeatherInstitute, MSGBOX_DEFAULT
