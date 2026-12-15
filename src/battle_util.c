@@ -1195,8 +1195,6 @@ enum
     CANCELER_END,
 };
 
-#define ATKCANCELLER_MAX_CASE CANCELER_END
-
 u8 AtkCanceler_UnableToUseMove(void)
 {
     u8 effect = 0;
@@ -1453,7 +1451,7 @@ u8 AtkCanceler_UnableToUseMove(void)
             break;
         }
 
-    } while (gBattleStruct->atkCancelerTracker != ATKCANCELLER_MAX_CASE && effect == 0);
+    } while (gBattleStruct->atkCancelerTracker != CANCELER_END && effect == 0);
 
     if (effect == 2)
     {
@@ -1516,11 +1514,11 @@ bool8 HasNoMonsToSwitch(u8 battler, u8 partyIdBattlerOn1, u8 partyIdBattlerOn2)
 
 enum
 {
-    CASTFORM_NO_CHANGE, //0
-    CASTFORM_TO_NORMAL, //1
-    CASTFORM_TO_FIRE,   //2
-    CASTFORM_TO_WATER,  //3
-    CASTFORM_TO_ICE,    //4
+    CASTFORM_NO_CHANGE,
+    CASTFORM_TO_NORMAL = CASTFORM_NORMAL + 1,
+    CASTFORM_TO_FIRE = CASTFORM_FIRE + 1,
+    CASTFORM_TO_WATER = CASTFORM_WATER + 1,
+    CASTFORM_TO_ICE = CASTFORM_ICE + 1,
 };
 
 u8 CastformDataTypeChange(u8 battler)
