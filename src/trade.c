@@ -80,13 +80,15 @@ enum {
     TEXT_SUMMARY,
     TEXT_TRADE,
     TEXT_CANCEL_TRADE,
+    TEXT_PRESS_B_TO_EXIT,
 };
 
-// Indexes for sMessages; native message 3 is the partner-cannot-trade text.
+// Indexes for sMessages
 enum {
     MSG_STANDBY = 0,
     MSG_CANCELED = 1,
     MSG_ONLY_MON1 = 2,
+    MSG_FRIENDS_MON_CANT_BE_TRADED = 3,
     MSG_WAITING_FOR_FRIEND = 4,
     MSG_FRIEND_WANTS_TO_TRADE = 5,
 };
@@ -96,6 +98,9 @@ enum {
     QUEUE_SEND_DATA,
     QUEUE_STANDBY,
     QUEUE_ONLY_MON1,
+    QUEUE_FRIENDS_MON_CANT_BE_TRADED_1,
+    QUEUE_FRIENDS_MON_CANT_BE_TRADED_2,
+    QUEUE_FRIENDS_MON_CANT_BE_TRADED_3,
 };
 
 #define QUEUE_DELAY_MSG   3
@@ -390,7 +395,7 @@ static void CreateTradeMenuNameSprites(void)
     {
         spriteTemplate = sSpriteTemplate_MenuText;
         spriteTemplate.tileTag += i + GFXTAG_PLAYER_NAME_L;
-        CreateSprite(&spriteTemplate, gTradeMenuNameSpriteCoords[nameLengthLayout][0][0] + 32 * i, gTradeMenuNameSpriteCoords[nameLengthLayout][0][1], 1);
+        CreateSprite(&spriteTemplate, gTradeMenuNameSpriteCoords[nameLengthLayout][TRADE_PLAYER][0] + 32 * i, gTradeMenuNameSpriteCoords[nameLengthLayout][TRADE_PLAYER][1], 1);
     }
 
     mpId = GetMultiplayerId();
@@ -400,7 +405,7 @@ static void CreateTradeMenuNameSprites(void)
     {
         spriteTemplate = sSpriteTemplate_MenuText;
         spriteTemplate.tileTag += i + GFXTAG_PARTNER_NAME_L;
-        CreateSprite(&spriteTemplate, gTradeMenuNameSpriteCoords[nameLengthLayout][1][0] + 32 * i, gTradeMenuNameSpriteCoords[nameLengthLayout][1][1], 1);
+        CreateSprite(&spriteTemplate, gTradeMenuNameSpriteCoords[nameLengthLayout][TRADE_PARTNER][0] + 32 * i, gTradeMenuNameSpriteCoords[nameLengthLayout][TRADE_PARTNER][1], 1);
     }
     nullsub_5(5, 0);
 }
@@ -1660,7 +1665,7 @@ static void DrawSelectedMonScreen(u8 whichParty)
             gTradeMenu->drawSelectedMonState[whichParty] ++;
             break;
         case 4:
-            DrawBottomRowText(sActionTexts[5], OBJ_VRAM0 + TILE_SIZE_4BPP * gTradeMenu->bottomTextTileStart, 20);
+            DrawBottomRowText(sActionTexts[TEXT_PRESS_B_TO_EXIT], OBJ_VRAM0 + TILE_SIZE_4BPP * gTradeMenu->bottomTextTileStart, 20);
             PrintLevelAndGender(whichParty, partyIdx, sSelectedMonLevelGenderCoords[whichParty][0] + 4, sSelectedMonLevelGenderCoords[whichParty][1] + 1, sSelectedMonLevelGenderCoords[whichParty][0], sSelectedMonLevelGenderCoords[whichParty][1]);
             gTradeMenu->drawSelectedMonState[whichParty] ++;
             break;
@@ -2451,7 +2456,7 @@ static void ShowTradePartyMonIcons(u8 whichParty)
 
 static void PrintTradePartnerPartyNicknames(void)
 {
-    Text_FillWindowRectDefPalette(&gTradeMenu->window, 0, gTradePartyWindowColumnBounds[1][0], 0, gTradePartyWindowColumnBounds[1][1], 19);
+    Text_FillWindowRectDefPalette(&gTradeMenu->window, 0, gTradePartyWindowColumnBounds[TRADE_PARTNER][0], 0, gTradePartyWindowColumnBounds[TRADE_PARTNER][1], 19);
     PrintPartyNicknames(TRADE_PARTNER);
 }
 
@@ -2459,7 +2464,7 @@ static void RedrawPartyWindow(u8 whichParty)
 {
     if (whichParty == TRADE_PLAYER)
     {
-        Text_FillWindowRectDefPalette(&gTradeMenu->window, 0, gTradePartyWindowColumnBounds[0][0], 0, gTradePartyWindowColumnBounds[0][1], 19);
+        Text_FillWindowRectDefPalette(&gTradeMenu->window, 0, gTradePartyWindowColumnBounds[TRADE_PLAYER][0], 0, gTradePartyWindowColumnBounds[TRADE_PLAYER][1], 19);
         CopyTradeTilemapToBufferAndRequestUpload(&gTradeMenu->tilemapState, 0, 0, sTradePartyBoxTilemap, 15, 17, 0);
         PrintPartyLevelsAndGenders(TRADE_PLAYER);
         PrintPartyNicknames(TRADE_PLAYER);
@@ -2469,7 +2474,7 @@ static void RedrawPartyWindow(u8 whichParty)
     else
     {
         Menu_DestroyCursor();
-        Text_FillWindowRectDefPalette(&gTradeMenu->window, 0, gTradePartyWindowColumnBounds[1][0], 0, gTradePartyWindowColumnBounds[1][1], 19);
+        Text_FillWindowRectDefPalette(&gTradeMenu->window, 0, gTradePartyWindowColumnBounds[TRADE_PARTNER][0], 0, gTradePartyWindowColumnBounds[TRADE_PARTNER][1], 19);
         CopyTradeTilemapToBufferAndRequestUpload(&gTradeMenu->tilemapState, 15, 0, sTradePartyBoxTilemap, 15, 17, 0);
         PrintPartyLevelsAndGenders(TRADE_PARTNER);
         PrintPartyNicknames(TRADE_PARTNER);
@@ -2590,14 +2595,14 @@ static void DoQueuedActions(void)
                 case QUEUE_ONLY_MON1:
                     PrintTradeMessage(MSG_ONLY_MON1);
                     break;
-                case 3:
-                    PrintTradeMessage(3);
+                case QUEUE_FRIENDS_MON_CANT_BE_TRADED_1:
+                    PrintTradeMessage(MSG_FRIENDS_MON_CANT_BE_TRADED);
                     break;
-                case 4:
-                    PrintTradeMessage(3);
+                case QUEUE_FRIENDS_MON_CANT_BE_TRADED_2:
+                    PrintTradeMessage(MSG_FRIENDS_MON_CANT_BE_TRADED);
                     break;
-                case 5:
-                    PrintTradeMessage(3);
+                case QUEUE_FRIENDS_MON_CANT_BE_TRADED_3:
+                    PrintTradeMessage(MSG_FRIENDS_MON_CANT_BE_TRADED);
                     break;
             }
             gTradeMenu->queuedActions[i].active = FALSE;
