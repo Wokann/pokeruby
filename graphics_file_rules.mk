@@ -337,13 +337,6 @@ $(BTLANMSPRGFXDIR)/flower.4bpp: $(BTLANMSPRGFXDIR)/flower_0.4bpp $(BTLANMSPRGFXD
 $(MASKSGFXDIR)/unused_level_up.4bpp: GFX_OPTS := -num_tiles 14
 
 
-#### Battle Transition
-
-BATTRANSGFXDIR := graphics/battle_transitions
-
-$(BATTRANSGFXDIR)/vs_frame.4bpp: GFX_OPTS := -num_tiles 16
-
-
 #### Contest ####
 
 CONTESTGFXDIR := graphics/contest
