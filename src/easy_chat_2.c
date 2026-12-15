@@ -1624,7 +1624,7 @@ bool8 UpdateLowerWindowScroll(void)
     return (gEasyChatScreen->scrollOffset == gEasyChatScreen->scrollDest);
 }
 
-void nullsub_23(void)
+void DummyBeforeKeyboardCollapse(void)
 {
 }
 
@@ -1673,7 +1673,7 @@ bool8 RunKeyboardCloseAnimation(void)
     switch (gEasyChatScreen->lowerWindowAnimState)
     {
     case 0:
-        nullsub_23();
+        DummyBeforeKeyboardCollapse();
         InitKeyboardRightPanelCollapseAnim();
         gEasyChatScreen->lowerWindowAnimState++;
         // fall through
@@ -1708,7 +1708,7 @@ bool8 RunKeyboardModeSwitchCloseAnimation(void)
     switch (gEasyChatScreen->lowerWindowAnimState)
     {
     case 0:
-        nullsub_23();
+        DummyBeforeKeyboardCollapse();
         InitKeyboardCollapseVerticalAnim();
         gEasyChatScreen->lowerWindowAnimState++;
         // fall through
@@ -1741,7 +1741,7 @@ bool8 RunWordSelectOpenAnimation(void)
     switch (gEasyChatScreen->lowerWindowAnimState)
     {
     case 0:
-        nullsub_23();
+        DummyBeforeKeyboardCollapse();
         InitKeyboardRightPanelCollapseAnim();
         gEasyChatScreen->lowerWindowAnimState++;
         break;
