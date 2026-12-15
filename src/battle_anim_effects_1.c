@@ -624,8 +624,6 @@ const struct SpriteTemplate gConstrictBindingSpriteTemplate =
     .callback = AnimConstrictBinding,
 };
 
-extern const union AnimCmd *const gPowerAbsorptionOrbAnimTable[];
-
 // copy_orb
 // Used in Mimic.
 
@@ -845,9 +843,6 @@ const struct SpriteTemplate gPresentHealParticleSpriteTemplate =
     .callback = AnimPresentHealParticle,
 };
 
-extern const union AnimCmd *const gFallingBagAnimTable[];
-extern const union AffineAnimCmd *const gFallingBagAffineAnimTable[];
-
 // hop_2
 // Used in item steal.
 
@@ -861,10 +856,6 @@ const struct SpriteTemplate gItemStealSpriteTemplate =
     .affineAnims = gFallingBagAffineAnimTable,
     .callback = AnimItemSteal,
 };
-
-extern const union AffineAnimCmd gFallingBagAffineAnimCmds1[];
-extern const union AffineAnimCmd gFallingBagAffineAnimCmds2[];
-extern const union AnimCmd *const gFallingBagAnimTable[];
 
 // switch (makes an item and circles it from side to side on the field.)
 // Used in Trick.
@@ -984,9 +975,6 @@ const struct SpriteTemplate gLeafBladeSpriteTemplate =
     .affineAnims = gDummySpriteAffineAnimTable,
     .callback = SpriteCallbackDummy,
 };
-
-extern const union AnimCmd *const gPetalDanceSmallFlowerAnimTable[];
-extern const union AnimCmd *const gPetalDanceBigFlowerAnimTable[];
 
 // flying_petals (petals fly across the screen.)
 // Used by Aromatherapy.
@@ -1909,9 +1897,6 @@ const struct SpriteTemplate gMoonlightSparkleSpriteTemplate =
     .affineAnims = gDummySpriteAffineAnimTable,
     .callback = AnimMoonlightSparkle,
 };
-
-extern const struct SpriteTemplate gMoonSpriteTemplate;
-extern const struct SpriteTemplate gMoonlightSparkleSpriteTemplate;
 
 // strike (A red strike towards the opponent.)
 // Used in Horn Attack, Fury Attack, and Horn Drill.
