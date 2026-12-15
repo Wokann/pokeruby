@@ -8,21 +8,21 @@
 
 
 static void AnimBonemerangProjectile(struct Sprite *);
-static void AnimBonemerangProjectile_Step(struct Sprite *);
-static void AnimBonemerangProjectile_End(struct Sprite *);
 static void AnimBoneHitProjectile(struct Sprite *);
 static void AnimDirtScatter(struct Sprite *);
 static void AnimMudSportDirt(struct Sprite *);
-static void AnimMudSportDirtRising(struct Sprite *);
-static void AnimMudSportDirtFalling(struct Sprite *);
-static void AnimTask_DigBounceMovement(u8);
-static void SetDigScanlineEffect(u8, s16, s16);
-static void AnimTask_DigEndBounceMovementSetInvisible(u8);
-static void AnimTask_DigSetVisibleUnderground(u8);
-static void AnimTask_DigRiseUpFromHole(u8);
 static void AnimDirtPlumeParticle(struct Sprite *);
 static void AnimDirtPlumeParticle_Step(struct Sprite *);
 static void AnimDigDirtMound(struct Sprite *);
+static void AnimBonemerangProjectile_Step(struct Sprite *);
+static void AnimBonemerangProjectile_End(struct Sprite *);
+static void AnimMudSportDirtRising(struct Sprite *);
+static void AnimMudSportDirtFalling(struct Sprite *);
+static void AnimTask_DigBounceMovement(u8);
+static void AnimTask_DigEndBounceMovementSetInvisible(u8);
+static void AnimTask_DigSetVisibleUnderground(u8);
+static void AnimTask_DigRiseUpFromHole(u8);
+static void SetDigScanlineEffect(u8, s16, s16);
 static void AnimTask_ShakePlatforms(u8);
 static void AnimTask_ShakeBattlers(u8);
 static void SetBattlersXOffsetForShake(struct Task *);
