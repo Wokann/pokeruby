@@ -40,7 +40,7 @@ BerryTree_EventScript_ChooseBerryToPlant:: @ 81A1577
 	closemessage
 	special Bag_ChooseBerry
 	goto_if_eq VAR_ITEM_ID, ITEM_NONE, BerryTree_EventScript_CancelPlanting
-	removeitem VAR_ITEM_ID, 1
+	removeitem VAR_ITEM_ID
 	call BerryTree_EventScript_PlantBerry
 BerryTree_EventScript_CancelPlanting:: @ 81A1593
 	release

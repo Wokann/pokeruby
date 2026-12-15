@@ -8,7 +8,7 @@ DebugScript_SetGameClearFlags:: @ 81C1CFE
 DebugScript_GiveCoinCaseIfMissing:: @ 81C1D07
 	checkitem ITEM_COIN_CASE
 	goto_if_eq VAR_RESULT, TRUE, DebugScript_EndIfHasCoinCase
-	additem ITEM_COIN_CASE, 1
+	additem ITEM_COIN_CASE
 	end
 
 DebugScript_EndIfHasCoinCase:: @ 81C1D1D
@@ -25,7 +25,7 @@ DebugScript_OpenNewMauville:: @ 81C1D24
 	end
 
 DebugScript_GiveSSTicketAndSetGameClearFlags:: @ 81C1D2A
-	additem ITEM_SS_TICKET, 1
+	additem ITEM_SS_TICKET
 	goto DebugScript_SetGameClearFlags
 
 DebugScript_End2:: @ 81C1D34

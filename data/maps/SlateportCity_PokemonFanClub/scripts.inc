@@ -72,7 +72,7 @@ SlateportCity_PokemonFanClub_EventScript_NoHighConditions:: @ 8155899
 	end
 
 SlateportCity_PokemonFanClub_EventScript_GiveRedScarf:: @ 81558A3
-	checkitemspace ITEM_RED_SCARF, 1
+	checkitemspace ITEM_RED_SCARF
 	goto_if_eq VAR_RESULT, FALSE, SlateportCity_PokemonFanClub_EventScript_NoRoomForScarf
 	msgbox SlateportCity_PokemonFanClub_Text_MonMostImpressiveGiveItThis, MSGBOX_DEFAULT
 	setflag FLAG_RECEIVED_RED_SCARF
@@ -82,7 +82,7 @@ SlateportCity_PokemonFanClub_EventScript_GiveRedScarf:: @ 81558A3
 	end
 
 SlateportCity_PokemonFanClub_EventScript_GiveBlueScarf:: @ 81558D4
-	checkitemspace ITEM_BLUE_SCARF, 1
+	checkitemspace ITEM_BLUE_SCARF
 	goto_if_eq VAR_RESULT, FALSE, SlateportCity_PokemonFanClub_EventScript_NoRoomForScarf
 	msgbox SlateportCity_PokemonFanClub_Text_MonMostImpressiveGiveItThis, MSGBOX_DEFAULT
 	setflag FLAG_RECEIVED_BLUE_SCARF
@@ -92,7 +92,7 @@ SlateportCity_PokemonFanClub_EventScript_GiveBlueScarf:: @ 81558D4
 	end
 
 SlateportCity_PokemonFanClub_EventScript_GivePinkScarf:: @ 8155905
-	checkitemspace ITEM_PINK_SCARF, 1
+	checkitemspace ITEM_PINK_SCARF
 	goto_if_eq VAR_RESULT, FALSE, SlateportCity_PokemonFanClub_EventScript_NoRoomForScarf
 	msgbox SlateportCity_PokemonFanClub_Text_MonMostImpressiveGiveItThis, MSGBOX_DEFAULT
 	setflag FLAG_RECEIVED_PINK_SCARF
@@ -102,7 +102,7 @@ SlateportCity_PokemonFanClub_EventScript_GivePinkScarf:: @ 8155905
 	end
 
 SlateportCity_PokemonFanClub_EventScript_GiveGreenScarf:: @ 8155936
-	checkitemspace ITEM_GREEN_SCARF, 1
+	checkitemspace ITEM_GREEN_SCARF
 	goto_if_eq VAR_RESULT, FALSE, SlateportCity_PokemonFanClub_EventScript_NoRoomForScarf
 	msgbox SlateportCity_PokemonFanClub_Text_MonMostImpressiveGiveItThis, MSGBOX_DEFAULT
 	setflag FLAG_RECEIVED_GREEN_SCARF
@@ -112,7 +112,7 @@ SlateportCity_PokemonFanClub_EventScript_GiveGreenScarf:: @ 8155936
 	end
 
 SlateportCity_PokemonFanClub_EventScript_GiveYellowScarf:: @ 8155967
-	checkitemspace ITEM_YELLOW_SCARF, 1
+	checkitemspace ITEM_YELLOW_SCARF
 	goto_if_eq VAR_RESULT, FALSE, SlateportCity_PokemonFanClub_EventScript_NoRoomForScarf
 	msgbox SlateportCity_PokemonFanClub_Text_MonMostImpressiveGiveItThis, MSGBOX_DEFAULT
 	setflag FLAG_RECEIVED_YELLOW_SCARF

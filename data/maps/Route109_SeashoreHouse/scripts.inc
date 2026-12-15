@@ -47,7 +47,7 @@ Route109_SeashoreHouse_EventScript_AlreadyReceivedSodaPop:: @ 8160E36
 Route109_SeashoreHouse_EventScript_BuySodaPop:: @ 8160E5A
 	checkmoney 300, FALSE
 	goto_if_eq VAR_RESULT, FALSE, Route109_SeashoreHouse_EventScript_NotEnoughMoney
-	checkitemspace ITEM_SODA_POP, 1
+	checkitemspace ITEM_SODA_POP
 	goto_if_eq VAR_RESULT, FALSE, Route109_SeashoreHouse_EventScript_NotEnoughSpace
 	msgbox Route109_SeashoreHouse_Text_HereYouGo, MSGBOX_DEFAULT
 	removemoney 300, FALSE
