@@ -172,7 +172,14 @@ MODERN_BUILDS := $(ALL_BUILDS:%=%_modern)
 .PHONY: $(ALL_BUILDS:%=compare_%)
 
 # Wrapper targets delegate setup and dependency scanning to the selected build.
-RULES_NO_SCAN += clean tidy libagbsyscall generated compare_all $(ALL_BUILDS) $(MODERN_BUILDS) $(ALL_BUILDS:%=compare_%)
+BUILD_WRAPPERS := compare_all $(ALL_BUILDS) $(MODERN_BUILDS) $(ALL_BUILDS:%=compare_%)
+RULES_NO_SCAN += clean tidy libagbsyscall generated $(BUILD_WRAPPERS)
+
+# Shared assets must have one writer. Each recursive build still uses -j.
+ifneq (,$(filter $(BUILD_WRAPPERS),$(MAKECMDGOALS)))
+.NOTPARALLEL:
+endif
+
 NODEP ?= 0
 SETUP_PREREQS ?= 1
 ifneq (,$(MAKECMDGOALS))
