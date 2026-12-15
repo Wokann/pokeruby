@@ -273,13 +273,13 @@ void BlendPalette(u16 palOffset, u16 numEntries, u8 coeff, u16 blendColor)
     for (i = 0; i < numEntries; i++)
     {
         u16 index = i + palOffset;
-        struct PlttData *data1 = (struct PlttData *)&gPlttBufferUnfaded[index];
-        s8 r = data1->r;
-        s8 g = data1->g;
-        s8 b = data1->b;
-        struct PlttData *data2 = (struct PlttData *)&blendColor;
-        gPlttBufferFaded[index] = RGB(r + (((data2->r - r) * coeff) >> 4),
-                                      g + (((data2->g - g) * coeff) >> 4),
-                                      b + (((data2->b - b) * coeff) >> 4));
+        struct PlttData *srcColor = (struct PlttData *)&gPlttBufferUnfaded[index];
+        s8 r = srcColor->r;
+        s8 g = srcColor->g;
+        s8 b = srcColor->b;
+        struct PlttData *targetColor = (struct PlttData *)&blendColor;
+        gPlttBufferFaded[index] = RGB(r + (((targetColor->r - r) * coeff) >> 4),
+                                      g + (((targetColor->g - g) * coeff) >> 4),
+                                      b + (((targetColor->b - b) * coeff) >> 4));
     }
 }
