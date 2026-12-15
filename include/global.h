@@ -392,7 +392,7 @@ struct LinkBattleRecord
 
 struct RecordMixingGiftData
 {
-    u8 unk0;
+    u8 giftMarker;
     u8 quantity;
     u16 itemId;
     u8 filler4[8];

@@ -43,7 +43,7 @@ extern ScrCmdFunc gMysteryEventScriptCmdTableEnd[];
 
 static EWRAM_DATA struct ScriptContext sMysteryEventScriptContext = {0};
 
-static bool32 CheckCompatibility(u16 languageMask16, u32 languageMask32, u16 unk2, u32 version)
+static bool32 CheckCompatibility(u16 languageMask16, u32 languageMask32, u16 compatibilityMask, u32 version)
 {
     if (!(languageMask16 & LANGUAGE_MASK))
         return FALSE;
@@ -52,7 +52,7 @@ static bool32 CheckCompatibility(u16 languageMask16, u32 languageMask32, u16 unk
         return FALSE;
 
     // 0x1 in FRLG, 0x4 in Emerald
-    if (!(unk2 & 0x4))
+    if (!(compatibilityMask & 0x4))
         return FALSE;
 
     if (!(version & VERSION_MASK))
@@ -167,7 +167,7 @@ static bool32 IsRecordMixingGiftValid(void)
     struct RecordMixingGiftData *data = &gSaveBlock1.recordMixingGift.data;
     int checksum = CalcRecordMixingGiftChecksum();
 
-    if (data->unk0 == 0
+    if (data->giftMarker == 0
         || data->quantity == 0
         || data->itemId == ITEM_NONE
         || checksum == 0
@@ -182,15 +182,15 @@ static void ClearRecordMixingGift(void)
     CpuFill16(0, &gSaveBlock1.recordMixingGift, sizeof(gSaveBlock1.recordMixingGift));
 }
 
-static void SetRecordMixingGift(u8 unk, u8 quantity, u16 itemId)
+static void SetRecordMixingGift(u8 giftMarker, u8 quantity, u16 itemId)
 {
-    if (!unk || !quantity || !itemId)
+    if (!giftMarker || !quantity || !itemId)
     {
         ClearRecordMixingGift();
     }
     else
     {
-        gSaveBlock1.recordMixingGift.data.unk0 = unk;
+        gSaveBlock1.recordMixingGift.data.giftMarker = giftMarker;
         gSaveBlock1.recordMixingGift.data.quantity = quantity;
         gSaveBlock1.recordMixingGift.data.itemId = itemId;
         gSaveBlock1.recordMixingGift.checksum = CalcRecordMixingGiftChecksum();
@@ -229,16 +229,16 @@ bool8 MEScrCmd_checkcompat(struct ScriptContext *ctx)
 {
     u16 languageMask16;
     u32 languageMask32;
-    u16 unk2;
+    u16 compatibilityMask;
     u32 version;
 
     ctx->mOffset = ScriptReadWord(ctx);
     languageMask16 = ScriptReadHalfword(ctx);
     languageMask32 = ScriptReadWord(ctx);
-    unk2 = ScriptReadHalfword(ctx);
+    compatibilityMask = ScriptReadHalfword(ctx);
     version = ScriptReadWord(ctx);
 
-    if (CheckCompatibility(languageMask16, languageMask32, unk2, version) == TRUE)
+    if (CheckCompatibility(languageMask16, languageMask32, compatibilityMask, version) == TRUE)
         ctx->mValid = TRUE;
     else
         SetIncompatible();
@@ -351,10 +351,10 @@ bool8 MEScrCmd_addrareword(struct ScriptContext *ctx)
 
 bool8 MEScrCmd_setrecordmixinggift(struct ScriptContext *ctx)
 {
-    u8 unk = ScriptReadByte(ctx);
+    u8 giftMarker = ScriptReadByte(ctx);
     u8 quantity = ScriptReadByte(ctx);
     u16 itemId = ScriptReadHalfword(ctx);
-    SetRecordMixingGift(unk, quantity, itemId);
+    SetRecordMixingGift(giftMarker, quantity, itemId);
     return FALSE;
 }
 
