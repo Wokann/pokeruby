@@ -9,6 +9,11 @@ enum {
     MEVENT_STATUS_FF = 0xFF
 };
 
+#define MEVENT_LANGUAGE_ENGLISH  (1 << 1)
+#define MEVENT_LANGUAGE_GERMAN   (1 << 2)
+#define MEVENT_VERSION_RUBY      (1 << 7)
+#define MEVENT_VERSION_SAPPHIRE  (1 << 8)
+
 #ifndef __ASSEMBLER__
 u32 RunMysteryEventScript(u8 *script);
 void SetMysteryEventScriptStatus(u32 status);
