@@ -748,9 +748,9 @@ void MonGainEVs(struct Pokemon *mon, u16 defeatedSpecies)
 
         if (evs[i] + (s16)evIncrease > MAX_PER_STAT_EVS)
         {
-            int val1 = (s16)evIncrease + MAX_PER_STAT_EVS;
-            int val2 = evs[i] + evIncrease;
-            evIncrease = val1 - val2;
+            int statLimitPlusGain = (s16)evIncrease + MAX_PER_STAT_EVS;
+            int evsAfterGain = evs[i] + evIncrease;
+            evIncrease = statLimitPlusGain - evsAfterGain;
         }
 
         evs[i] += evIncrease;
