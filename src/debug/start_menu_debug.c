@@ -218,78 +218,204 @@ const u8 gDebugText_Murakawa[] = _("MURAKAWA");
 const u8 gDebugText_KiwaFont[] = _("KINA(FONT)");
 #endif
 
-const struct MenuAction gDebugMenuActions[] =
+enum
 {
-    { gDebugText_Exit, DebugMenu_Exit },
-    { gDebugText_Watanabe, DebugMenu_OpenWatanabe },
-    { gDebugText_Sogabe, DebugMenu_OpenSogabe },
-    { gDebugText_Tamada, DebugMenu_OpenTamada },
-    { gDebugText_Kagaya, DebugMenu_OpenKagaya },
-    { gDebugText_Matsuda, DebugMenu_OpenMatsuda },
-    { gDebugText_Nohara, DebugMenu_OpenNohara },
-    { gDebugText_Nakamura, DebugMenu_OpenNakamura },
-    { gDebugText_Teleport, DebugMenu_Teleport },
-    { gDebugText_EditPokemon, DebugMenu_EditPKMN },
-    { gDebugText_SwitchBg, DebugMenu_SwitchBG },
-    { gDebugText_Mori, DebugMenu_OpenMori },
-    { gDebugText_Tomomichi, DebugMenu_OpenTomomichi },
-    { gDebugText_Aoki, DebugMenu_OpenAoki },
-    { gDebugText_Taya, DebugMenu_OpenTaya },
-    { gDebugText_ToggleClearFlag, DebugMenu_ToggleClearFlag },
-    { gDebugText_ControlEncounter, DebugMenu_ControlEncounter },
-    { gDebugText_PlayTime, DebugMenu_OpenPlayTimeEditor },
-    { gDebugText_MakeItems, DebugMenu_MakeItems },
-    { gDebugText_Transport, TayaDebugMenu_OpenFlyMap },
-    { gDebugText_ViewPortraits, DebugMenu_ViewPortraits },
-    { gDebugText_TimeRecords, DebugMenu_TimeRecords },
-    { gDebugText_SetTime, DebugMenu_SetTime },
-    { gDebugText_NationalDex, DebugMenu_NationalDex },
-    { gDebugText_CreatePokemon, DebugMenu_CreatePKMN },
-    { gDebugText_ViewPokemonGraphics, DebugMenu_ViewPokemonGraphics },
-    { gDebugText_BattleForDebug, DebugMenu_BattleForDebug },
-    { gDebugText_AllBadges, DebugMenu_AllBadges },
-    { gDebugText_HoennNationalDex, DebugMenu_ToggleNationalDex },
-    { gDebugText_SetRamBerry, DebugMenu_SetRamBerry },
-    { gDebugText_UseHm, DebugMenu_UseHM },
-    { gDebugText_Iwasawa, DebugMenu_OpenIwasawa },
-    { gDebugText_ToggleBgm, DebugMenu_ToggleBGM },
-    { gDebugText_SizeComparison, DebugMenu_OpenSizeComparison },
-    { gDebugText_Safari, DebugMenu_Safari },
-    { gDebugText_TrainerRematches, DebugMenu_RematchTrainers },
-    { gDebugText_MirageIslandRandom, DebugMenu_OpenMirageIslandRandomNumberEditor },
-    { gDebugText_HallOfFame, DebugMenu_HallOfFame },
-    { gDebugText_MysteryEvent, DebugMenu_OpenMysteryEvent },
-    { gDebugText_LegendsRecords, DebugMenu_OpenGameStatMenu },
-    { gDebugText_WeatherEvents, DebugMenu_OpenWeatherEvents },
-    { gDebugText_OpenCellInfo, DebugMenu_CellInfo },
-    { gDebugText_CheckPokeblock, DebugMenu_OpenPokeblockCaseTest },
-    { gDebugText_EffortValues, DebugMenu_EffortValues },
-    { gDebugText_HoennDex, DebugMenu_HoennDex },
-    { gDebugText_SeeTrainers, DebugMenu_OpenSeeTrainers },
-    { gDebugText_BerryInfo, DebugMenu_OpenBerryInfo },
-    { gDebugText_BattleTowerStages, DebugMenu_BattleTowerStages },
-    { gDebugText_EndSequenceDemo, DebugMenu_EndSequenceDemo },
-    { gDebugText_RandomNumberTest, DebugMenu_RandomNumberTest },
-    { gDebugText_MeTooBackupMan, DebugMenu_MeTooBackupMan },
-    { gDebugText_Murakawa, DebugMenu_OpenMurakawa },
+    DEBUG_MENU_ACTION_EXIT,
+    DEBUG_MENU_ACTION_WATANABE,
+    DEBUG_MENU_ACTION_SOGABE,
+    DEBUG_MENU_ACTION_TAMADA,
+    DEBUG_MENU_ACTION_KAGAYA,
+    DEBUG_MENU_ACTION_MATSUDA,
+    DEBUG_MENU_ACTION_NOHARA,
+    DEBUG_MENU_ACTION_NAKAMURA,
+    DEBUG_MENU_ACTION_TELEPORT,
+    DEBUG_MENU_ACTION_EDIT_POKEMON,
+    DEBUG_MENU_ACTION_SWITCH_BG,
+    DEBUG_MENU_ACTION_MORI,
+    DEBUG_MENU_ACTION_TOMOMICHI,
+    DEBUG_MENU_ACTION_AOKI,
+    DEBUG_MENU_ACTION_TAYA,
+    DEBUG_MENU_ACTION_TOGGLE_CLEAR_FLAG,
+    DEBUG_MENU_ACTION_CONTROL_ENCOUNTER,
+    DEBUG_MENU_ACTION_PLAY_TIME,
+    DEBUG_MENU_ACTION_MAKE_ITEMS,
+    DEBUG_MENU_ACTION_TRANSPORT,
+    DEBUG_MENU_ACTION_VIEW_PORTRAITS,
+    DEBUG_MENU_ACTION_TIME_RECORDS,
+    DEBUG_MENU_ACTION_SET_TIME,
+    DEBUG_MENU_ACTION_NATIONAL_DEX,
+    DEBUG_MENU_ACTION_CREATE_POKEMON,
+    DEBUG_MENU_ACTION_VIEW_POKEMON_GRAPHICS,
+    DEBUG_MENU_ACTION_BATTLE_FOR_DEBUG,
+    DEBUG_MENU_ACTION_ALL_BADGES,
+    DEBUG_MENU_ACTION_HOENN_NATIONAL_DEX,
+    DEBUG_MENU_ACTION_SET_RAM_BERRY,
+    DEBUG_MENU_ACTION_USE_HM,
+    DEBUG_MENU_ACTION_IWASAWA,
+    DEBUG_MENU_ACTION_TOGGLE_BGM,
+    DEBUG_MENU_ACTION_SIZE_COMPARISON,
+    DEBUG_MENU_ACTION_SAFARI,
+    DEBUG_MENU_ACTION_TRAINER_REMATCHES,
+    DEBUG_MENU_ACTION_MIRAGE_ISLAND_RANDOM,
+    DEBUG_MENU_ACTION_HALL_OF_FAME,
+    DEBUG_MENU_ACTION_MYSTERY_EVENT,
+    DEBUG_MENU_ACTION_LEGENDS_RECORDS,
+    DEBUG_MENU_ACTION_WEATHER_EVENTS,
+    DEBUG_MENU_ACTION_OPEN_CELL_INFO,
+    DEBUG_MENU_ACTION_CHECK_POKEBLOCK,
+    DEBUG_MENU_ACTION_EFFORT_VALUES,
+    DEBUG_MENU_ACTION_HOENN_DEX,
+    DEBUG_MENU_ACTION_SEE_TRAINERS,
+    DEBUG_MENU_ACTION_BERRY_INFO,
+    DEBUG_MENU_ACTION_BATTLE_TOWER_STAGES,
+    DEBUG_MENU_ACTION_END_SEQUENCE_DEMO,
+    DEBUG_MENU_ACTION_RANDOM_NUMBER_TEST,
+    DEBUG_MENU_ACTION_ME_TOO_BACKUP_MAN,
+    DEBUG_MENU_ACTION_MURAKAWA,
 #if !(ENGLISH && REVISION == 0)
-    { gDebugText_KiwaFont, DebugMenu_OpenKiwa },
+    DEBUG_MENU_ACTION_KIWA_FONT,
 #endif
 };
 
-#if (ENGLISH && REVISION == 0)
-const u8 gDebugMenuPageActionOrders[] =
+const struct MenuAction gDebugMenuActions[] =
 {
-    0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x00, 0x0b, 0x0c, 0x0d, 0x0e, 0x1f, 0x12, 0x13, 0x00, 0x08, 0x09, 0x0a, 0x1e, 0x10, 0x24, 0x0f, 0x00, 0x15, 0x16, 0x17, 0x18, 0x19, 0x1a, 0x1b, 0x00,
-    0x1c, 0x1d, 0x14, 0x20, 0x21, 0x22, 0x23, 0x00, 0x25, 0x26, 0x27, 0x28, 0x29, 0x2a, 0x2b, 0x00, 0x2c, 0x2d, 0x2e, 0x2f, 0x30, 0x31, 0x32, 0x00, 0x11, 0x33, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-};
-#else
-const u8 gDebugMenuPageActionOrders[] =
-{
-    0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x00, 0x0b, 0x0c, 0x0d, 0x0e, 0x1f, 0x12, 0x13, 0x00, 0x08, 0x09, 0x0a, 0x1e, 0x10, 0x24, 0x0f, 0x00, 0x15, 0x16, 0x17, 0x18, 0x19, 0x1a, 0x1b, 0x00,
-    0x1c, 0x1d, 0x14, 0x20, 0x21, 0x22, 0x23, 0x00, 0x25, 0x26, 0x27, 0x28, 0x29, 0x2a, 0x2b, 0x00, 0x2c, 0x2d, 0x2e, 0x2f, 0x30, 0x31, 0x32, 0x00, 0x11, 0x33, 0x34, 0x00, 0x00, 0x00, 0x00, 0x00,
-};
+    [DEBUG_MENU_ACTION_EXIT]                  = { gDebugText_Exit, DebugMenu_Exit },
+    [DEBUG_MENU_ACTION_WATANABE]              = { gDebugText_Watanabe, DebugMenu_OpenWatanabe },
+    [DEBUG_MENU_ACTION_SOGABE]                = { gDebugText_Sogabe, DebugMenu_OpenSogabe },
+    [DEBUG_MENU_ACTION_TAMADA]                = { gDebugText_Tamada, DebugMenu_OpenTamada },
+    [DEBUG_MENU_ACTION_KAGAYA]                = { gDebugText_Kagaya, DebugMenu_OpenKagaya },
+    [DEBUG_MENU_ACTION_MATSUDA]               = { gDebugText_Matsuda, DebugMenu_OpenMatsuda },
+    [DEBUG_MENU_ACTION_NOHARA]                = { gDebugText_Nohara, DebugMenu_OpenNohara },
+    [DEBUG_MENU_ACTION_NAKAMURA]              = { gDebugText_Nakamura, DebugMenu_OpenNakamura },
+    [DEBUG_MENU_ACTION_TELEPORT]              = { gDebugText_Teleport, DebugMenu_Teleport },
+    [DEBUG_MENU_ACTION_EDIT_POKEMON]          = { gDebugText_EditPokemon, DebugMenu_EditPKMN },
+    [DEBUG_MENU_ACTION_SWITCH_BG]             = { gDebugText_SwitchBg, DebugMenu_SwitchBG },
+    [DEBUG_MENU_ACTION_MORI]                  = { gDebugText_Mori, DebugMenu_OpenMori },
+    [DEBUG_MENU_ACTION_TOMOMICHI]             = { gDebugText_Tomomichi, DebugMenu_OpenTomomichi },
+    [DEBUG_MENU_ACTION_AOKI]                  = { gDebugText_Aoki, DebugMenu_OpenAoki },
+    [DEBUG_MENU_ACTION_TAYA]                  = { gDebugText_Taya, DebugMenu_OpenTaya },
+    [DEBUG_MENU_ACTION_TOGGLE_CLEAR_FLAG]     = { gDebugText_ToggleClearFlag, DebugMenu_ToggleClearFlag },
+    [DEBUG_MENU_ACTION_CONTROL_ENCOUNTER]     = { gDebugText_ControlEncounter, DebugMenu_ControlEncounter },
+    [DEBUG_MENU_ACTION_PLAY_TIME]             = { gDebugText_PlayTime, DebugMenu_OpenPlayTimeEditor },
+    [DEBUG_MENU_ACTION_MAKE_ITEMS]            = { gDebugText_MakeItems, DebugMenu_MakeItems },
+    [DEBUG_MENU_ACTION_TRANSPORT]             = { gDebugText_Transport, TayaDebugMenu_OpenFlyMap },
+    [DEBUG_MENU_ACTION_VIEW_PORTRAITS]        = { gDebugText_ViewPortraits, DebugMenu_ViewPortraits },
+    [DEBUG_MENU_ACTION_TIME_RECORDS]          = { gDebugText_TimeRecords, DebugMenu_TimeRecords },
+    [DEBUG_MENU_ACTION_SET_TIME]              = { gDebugText_SetTime, DebugMenu_SetTime },
+    [DEBUG_MENU_ACTION_NATIONAL_DEX]          = { gDebugText_NationalDex, DebugMenu_NationalDex },
+    [DEBUG_MENU_ACTION_CREATE_POKEMON]        = { gDebugText_CreatePokemon, DebugMenu_CreatePKMN },
+    [DEBUG_MENU_ACTION_VIEW_POKEMON_GRAPHICS] = { gDebugText_ViewPokemonGraphics, DebugMenu_ViewPokemonGraphics },
+    [DEBUG_MENU_ACTION_BATTLE_FOR_DEBUG]      = { gDebugText_BattleForDebug, DebugMenu_BattleForDebug },
+    [DEBUG_MENU_ACTION_ALL_BADGES]            = { gDebugText_AllBadges, DebugMenu_AllBadges },
+    [DEBUG_MENU_ACTION_HOENN_NATIONAL_DEX]    = { gDebugText_HoennNationalDex, DebugMenu_ToggleNationalDex },
+    [DEBUG_MENU_ACTION_SET_RAM_BERRY]         = { gDebugText_SetRamBerry, DebugMenu_SetRamBerry },
+    [DEBUG_MENU_ACTION_USE_HM]                = { gDebugText_UseHm, DebugMenu_UseHM },
+    [DEBUG_MENU_ACTION_IWASAWA]               = { gDebugText_Iwasawa, DebugMenu_OpenIwasawa },
+    [DEBUG_MENU_ACTION_TOGGLE_BGM]            = { gDebugText_ToggleBgm, DebugMenu_ToggleBGM },
+    [DEBUG_MENU_ACTION_SIZE_COMPARISON]       = { gDebugText_SizeComparison, DebugMenu_OpenSizeComparison },
+    [DEBUG_MENU_ACTION_SAFARI]                = { gDebugText_Safari, DebugMenu_Safari },
+    [DEBUG_MENU_ACTION_TRAINER_REMATCHES]     = { gDebugText_TrainerRematches, DebugMenu_RematchTrainers },
+    [DEBUG_MENU_ACTION_MIRAGE_ISLAND_RANDOM]  = { gDebugText_MirageIslandRandom, DebugMenu_OpenMirageIslandRandomNumberEditor },
+    [DEBUG_MENU_ACTION_HALL_OF_FAME]          = { gDebugText_HallOfFame, DebugMenu_HallOfFame },
+    [DEBUG_MENU_ACTION_MYSTERY_EVENT]         = { gDebugText_MysteryEvent, DebugMenu_OpenMysteryEvent },
+    [DEBUG_MENU_ACTION_LEGENDS_RECORDS]       = { gDebugText_LegendsRecords, DebugMenu_OpenGameStatMenu },
+    [DEBUG_MENU_ACTION_WEATHER_EVENTS]        = { gDebugText_WeatherEvents, DebugMenu_OpenWeatherEvents },
+    [DEBUG_MENU_ACTION_OPEN_CELL_INFO]        = { gDebugText_OpenCellInfo, DebugMenu_CellInfo },
+    [DEBUG_MENU_ACTION_CHECK_POKEBLOCK]       = { gDebugText_CheckPokeblock, DebugMenu_OpenPokeblockCaseTest },
+    [DEBUG_MENU_ACTION_EFFORT_VALUES]         = { gDebugText_EffortValues, DebugMenu_EffortValues },
+    [DEBUG_MENU_ACTION_HOENN_DEX]             = { gDebugText_HoennDex, DebugMenu_HoennDex },
+    [DEBUG_MENU_ACTION_SEE_TRAINERS]          = { gDebugText_SeeTrainers, DebugMenu_OpenSeeTrainers },
+    [DEBUG_MENU_ACTION_BERRY_INFO]            = { gDebugText_BerryInfo, DebugMenu_OpenBerryInfo },
+    [DEBUG_MENU_ACTION_BATTLE_TOWER_STAGES]   = { gDebugText_BattleTowerStages, DebugMenu_BattleTowerStages },
+    [DEBUG_MENU_ACTION_END_SEQUENCE_DEMO]     = { gDebugText_EndSequenceDemo, DebugMenu_EndSequenceDemo },
+    [DEBUG_MENU_ACTION_RANDOM_NUMBER_TEST]    = { gDebugText_RandomNumberTest, DebugMenu_RandomNumberTest },
+    [DEBUG_MENU_ACTION_ME_TOO_BACKUP_MAN]     = { gDebugText_MeTooBackupMan, DebugMenu_MeTooBackupMan },
+    [DEBUG_MENU_ACTION_MURAKAWA]              = { gDebugText_Murakawa, DebugMenu_OpenMurakawa },
+#if !(ENGLISH && REVISION == 0)
+    [DEBUG_MENU_ACTION_KIWA_FONT]             = { gDebugText_KiwaFont, DebugMenu_OpenKiwa },
 #endif
+};
+
+#define DEBUG_MENU_PAGE_SIZE 8
+
+const u8 gDebugMenuPageActionOrders[] =
+{
+    DEBUG_MENU_ACTION_WATANABE,
+    DEBUG_MENU_ACTION_SOGABE,
+    DEBUG_MENU_ACTION_TAMADA,
+    DEBUG_MENU_ACTION_KAGAYA,
+    DEBUG_MENU_ACTION_MATSUDA,
+    DEBUG_MENU_ACTION_NOHARA,
+    DEBUG_MENU_ACTION_NAKAMURA,
+    DEBUG_MENU_ACTION_EXIT,
+
+    DEBUG_MENU_ACTION_MORI,
+    DEBUG_MENU_ACTION_TOMOMICHI,
+    DEBUG_MENU_ACTION_AOKI,
+    DEBUG_MENU_ACTION_TAYA,
+    DEBUG_MENU_ACTION_IWASAWA,
+    DEBUG_MENU_ACTION_MAKE_ITEMS,
+    DEBUG_MENU_ACTION_TRANSPORT,
+    DEBUG_MENU_ACTION_EXIT,
+
+    DEBUG_MENU_ACTION_TELEPORT,
+    DEBUG_MENU_ACTION_EDIT_POKEMON,
+    DEBUG_MENU_ACTION_SWITCH_BG,
+    DEBUG_MENU_ACTION_USE_HM,
+    DEBUG_MENU_ACTION_CONTROL_ENCOUNTER,
+    DEBUG_MENU_ACTION_MIRAGE_ISLAND_RANDOM,
+    DEBUG_MENU_ACTION_TOGGLE_CLEAR_FLAG,
+    DEBUG_MENU_ACTION_EXIT,
+
+    DEBUG_MENU_ACTION_TIME_RECORDS,
+    DEBUG_MENU_ACTION_SET_TIME,
+    DEBUG_MENU_ACTION_NATIONAL_DEX,
+    DEBUG_MENU_ACTION_CREATE_POKEMON,
+    DEBUG_MENU_ACTION_VIEW_POKEMON_GRAPHICS,
+    DEBUG_MENU_ACTION_BATTLE_FOR_DEBUG,
+    DEBUG_MENU_ACTION_ALL_BADGES,
+    DEBUG_MENU_ACTION_EXIT,
+
+    DEBUG_MENU_ACTION_HOENN_NATIONAL_DEX,
+    DEBUG_MENU_ACTION_SET_RAM_BERRY,
+    DEBUG_MENU_ACTION_VIEW_PORTRAITS,
+    DEBUG_MENU_ACTION_TOGGLE_BGM,
+    DEBUG_MENU_ACTION_SIZE_COMPARISON,
+    DEBUG_MENU_ACTION_SAFARI,
+    DEBUG_MENU_ACTION_TRAINER_REMATCHES,
+    DEBUG_MENU_ACTION_EXIT,
+
+    DEBUG_MENU_ACTION_HALL_OF_FAME,
+    DEBUG_MENU_ACTION_MYSTERY_EVENT,
+    DEBUG_MENU_ACTION_LEGENDS_RECORDS,
+    DEBUG_MENU_ACTION_WEATHER_EVENTS,
+    DEBUG_MENU_ACTION_OPEN_CELL_INFO,
+    DEBUG_MENU_ACTION_CHECK_POKEBLOCK,
+    DEBUG_MENU_ACTION_EFFORT_VALUES,
+    DEBUG_MENU_ACTION_EXIT,
+
+    DEBUG_MENU_ACTION_HOENN_DEX,
+    DEBUG_MENU_ACTION_SEE_TRAINERS,
+    DEBUG_MENU_ACTION_BERRY_INFO,
+    DEBUG_MENU_ACTION_BATTLE_TOWER_STAGES,
+    DEBUG_MENU_ACTION_END_SEQUENCE_DEMO,
+    DEBUG_MENU_ACTION_RANDOM_NUMBER_TEST,
+    DEBUG_MENU_ACTION_ME_TOO_BACKUP_MAN,
+    DEBUG_MENU_ACTION_EXIT,
+
+    DEBUG_MENU_ACTION_PLAY_TIME,
+    DEBUG_MENU_ACTION_MURAKAWA,
+#if (ENGLISH && REVISION == 0)
+    DEBUG_MENU_ACTION_EXIT,
+#else
+    DEBUG_MENU_ACTION_KIWA_FONT,
+#endif
+    DEBUG_MENU_ACTION_EXIT,
+    DEBUG_MENU_ACTION_EXIT,
+    DEBUG_MENU_ACTION_EXIT,
+    DEBUG_MENU_ACTION_EXIT,
+    DEBUG_MENU_ACTION_EXIT,
+};
 
 #if ENGLISH
 const u8 gDebugCreatedString[] = _("Created");
@@ -305,7 +431,7 @@ const u8 gTestMenu_TestMenuHeaderText[] = DTR("か　の　じっけん", "TEST 
 const u8 gTestMenu_Test2Text[] = DTR("じっけん2", "Test2");
 const u8 gTestMenu_BGTestText[] = DTR("BGじっけん", "BG Test");
 const u8 gTestMenu_BattleText[] = _("Battle");
-const u8 gTestMenu_UnusedLinkTestText[] = DTR("つうしん　じっけん", "LINK Test"); // unused
+const u8 gTestMenu_LinkTestText[] = DTR("つうしん　じっけん", "LINK Test");
 const u8 gTestMenu_LinkTest2Text[] = _("LINK Test2");
 const u8 gTestMenu_FieldStartText[] = DTR("フィールド　はじめる", "New game"); // "Field start"
 const u8 gTestMenu_FieldContinueText[] = DTR("フィールド　つづき", "Continue game"); // "Field continue"
@@ -315,40 +441,75 @@ const u8 gTestMenu_CrashBackupDataText[] = _("Crash backup data");
 const u8 gTestMenu_eCardTestText[] = _("e-Card test");
 const u8 gTestMenu_TradeDemoText[] = DTR("こうかんデモ　　　", "Trade demo");
 const u8 gTestMenu_TimeInGameText[] = _("Time in game");
-const u8 gTestMenu_UnusedFestaModeText[] = DTR("フェスタ　モード", "Festa mode"); // unused
+const u8 gTestMenu_FestaModeText[] = DTR("フェスタ　モード", "Festa mode");
 const u8 gTestMenu_MimicECardText[] = _("Mimic e-Card");
 const u8 gTestMenu_RTCResetText[] = _("RTC reset");
 const u8 gTestMenu_ConverterText[] = _("Converter");
 
-const struct MenuAction gDebug_TestMenuItems[] =
+enum
 {
-    { gTestMenu_TestMenuHeaderText,  DebugMenu_TestMenuHeaderNoOp }, // Disabled
-    { gTestMenu_Test2Text,           DebugMenu_OpenDisabledTest2 }, // Disabled
-    { gTestMenu_BGTestText,          DebugMenu_BgTestNoOp }, // Disabled
-    { gTestMenu_BattleText,          DebugMenu_OpenBattlePartyEditor },
-    { gTestMenu_PokeblockTestText,   DebugMenu_OpenBerryBlender },
-    { gTestMenu_LinkTest2Text,       DebugMenu_OpenLinkTest },
-    { gTestMenu_SoundTestText,       DebugMenu_OpenSoundTest },
-    { gTestMenu_FieldStartText,      DebugMenu_OpenFieldStartNameMenu }, // Disabled - starts new game w/o intro with preset name
-    { gTestMenu_FieldContinueText,   DebugMenu_ContinueSavedGame }, // Disabled - continues game
-    { gTestMenu_CrashBackupDataText, DebugMenu_ClearSaveData },
-    { gTestMenu_eCardTestText,       DebugMenu_OpenMysteryEventMenu },
-    { gTestMenu_TradeDemoText,       DebugMenu_StartInGameTradeDemo }, // Disabled - starts a trade then crashes
-    { gTestMenu_MimicECardText,      DebugMenu_OpenMysteryEventDebugMenu },
-    { gTestMenu_TimeInGameText,      DebugMenu_OpenResetRtcScreen },
-    { gTestMenu_RTCResetText,        DebugMenu_OpenRtcReset },
-    { gTestMenu_ConverterText,       DebugMenu_OpenSaveConverter },
+    TEST_MENU_ACTION_HEADER,
+    TEST_MENU_ACTION_TEST2,
+    TEST_MENU_ACTION_BG_TEST,
+    TEST_MENU_ACTION_BATTLE,
+    TEST_MENU_ACTION_POKEBLOCK_TEST,
+    TEST_MENU_ACTION_LINK_TEST2,
+    TEST_MENU_ACTION_SOUND_TEST,
+    TEST_MENU_ACTION_FIELD_START,
+    TEST_MENU_ACTION_FIELD_CONTINUE,
+    TEST_MENU_ACTION_CRASH_BACKUP_DATA,
+    TEST_MENU_ACTION_ECARD_TEST,
+    TEST_MENU_ACTION_TRADE_DEMO,
+    TEST_MENU_ACTION_MIMIC_ECARD,
+    TEST_MENU_ACTION_TIME_IN_GAME,
+    TEST_MENU_ACTION_RTC_RESET,
+    TEST_MENU_ACTION_CONVERTER,
+    TEST_MENU_ACTION_END = 0xFF,
+};
+
+const struct MenuAction gDebugTestMenuActions[] =
+{
+    [TEST_MENU_ACTION_HEADER]            = { gTestMenu_TestMenuHeaderText,  DebugMenu_TestMenuHeaderNoOp }, // Disabled
+    [TEST_MENU_ACTION_TEST2]             = { gTestMenu_Test2Text,           DebugMenu_OpenDisabledTest2 }, // Disabled
+    [TEST_MENU_ACTION_BG_TEST]            = { gTestMenu_BGTestText,          DebugMenu_BgTestNoOp }, // Disabled
+    [TEST_MENU_ACTION_BATTLE]            = { gTestMenu_BattleText,          DebugMenu_OpenBattlePartyEditor },
+    [TEST_MENU_ACTION_POKEBLOCK_TEST]    = { gTestMenu_PokeblockTestText,   DebugMenu_OpenBerryBlender },
+    [TEST_MENU_ACTION_LINK_TEST2]        = { gTestMenu_LinkTest2Text,       DebugMenu_OpenLinkTest },
+    [TEST_MENU_ACTION_SOUND_TEST]        = { gTestMenu_SoundTestText,       DebugMenu_OpenSoundTest },
+    [TEST_MENU_ACTION_FIELD_START]       = { gTestMenu_FieldStartText,      DebugMenu_OpenFieldStartNameMenu }, // Disabled - starts new game w/o intro with preset name
+    [TEST_MENU_ACTION_FIELD_CONTINUE]    = { gTestMenu_FieldContinueText,   DebugMenu_ContinueSavedGame }, // Disabled - continues game
+    [TEST_MENU_ACTION_CRASH_BACKUP_DATA] = { gTestMenu_CrashBackupDataText, DebugMenu_ClearSaveData },
+    [TEST_MENU_ACTION_ECARD_TEST]        = { gTestMenu_eCardTestText,       DebugMenu_OpenMysteryEventMenu },
+    [TEST_MENU_ACTION_TRADE_DEMO]        = { gTestMenu_TradeDemoText,       DebugMenu_StartInGameTradeDemo }, // Disabled - starts a trade then crashes
+    [TEST_MENU_ACTION_MIMIC_ECARD]       = { gTestMenu_MimicECardText,      DebugMenu_OpenMysteryEventDebugMenu },
+    [TEST_MENU_ACTION_TIME_IN_GAME]      = { gTestMenu_TimeInGameText,      DebugMenu_OpenResetRtcScreen },
+    [TEST_MENU_ACTION_RTC_RESET]          = { gTestMenu_RTCResetText,        DebugMenu_OpenRtcReset },
+    [TEST_MENU_ACTION_CONVERTER]         = { gTestMenu_ConverterText,       DebugMenu_OpenSaveConverter },
 };
 
 // NOTE: When decompiling this file, I found out that having an extraneous extern
 // in a C file can affect the generated asm. If this extern is commented out,
 // Task_DebugMenuTestMenuInput will access the array differently and no longer match.
-//extern const struct MenuAction gDebug_TestMenuItems[];
+//extern const struct MenuAction gDebugTestMenuActions[];
 
 const u8 gDebugTestMenuPageActionOrders[][10] =
 {
-    { 3, 6, 4, 0xFF },
-    { 5, 9, 10, 12, 13, 14, 15, 0xFF },
+    {
+        TEST_MENU_ACTION_BATTLE,
+        TEST_MENU_ACTION_SOUND_TEST,
+        TEST_MENU_ACTION_POKEBLOCK_TEST,
+        TEST_MENU_ACTION_END,
+    },
+    {
+        TEST_MENU_ACTION_LINK_TEST2,
+        TEST_MENU_ACTION_CRASH_BACKUP_DATA,
+        TEST_MENU_ACTION_ECARD_TEST,
+        TEST_MENU_ACTION_MIMIC_ECARD,
+        TEST_MENU_ACTION_TIME_IN_GAME,
+        TEST_MENU_ACTION_RTC_RESET,
+        TEST_MENU_ACTION_CONVERTER,
+        TEST_MENU_ACTION_END,
+    },
 };
 
 const u8 Str_839BD26[] = {2, 0, 0, 0};  // doesn't appear to be referenced
@@ -368,9 +529,6 @@ const u8 gDebugText_SaveConversionPrompt[] = DTR("セーブデータを　コン
 const u8 gDebugText_SaveConversionSuccess[] = DTR("へんかんが　しゅうりょう　しました！",
                              "Conversion finished!");
 
-extern const u8 gDebugText_RtcResetPrompt[];
-extern const u8 gDebugText_RtcResetSuccess[];
-
 static u8 sDebugBgLayerCursorPos;
 
 #ifndef ENGLISH
@@ -381,7 +539,7 @@ struct DebugBuildDateInfo {
     s32 offset;
 };
 
-static const struct DebugBuildDateInfo *gDebugBuildDate;
+static const struct DebugBuildDateInfo *sDebugBuildDate;
 #endif
 static u8 sDebugMenuCursorPos;
 static u8 sDebugMenuPageIndex;
@@ -393,11 +551,11 @@ void DebugMenu_DrawTestMenuPage(u8 pageIndex)
     s32 itemCount;
 
     sDebugMenuPageActionOrder = gDebugTestMenuPageActionOrders[pageIndex];
-    for (itemCount = 0; sDebugMenuPageActionOrder[itemCount] != 0xFF; itemCount++)
+    for (itemCount = 0; sDebugMenuPageActionOrder[itemCount] != TEST_MENU_ACTION_END; itemCount++)
         ;
     Menu_EraseWindowRect(16, 0, DISPLAY_TILE_WIDTH - 1, DISPLAY_TILE_HEIGHT - 1);
     Menu_DrawStdWindowFrame(16, 0, DISPLAY_TILE_WIDTH - 1, itemCount * 2 + 1);
-    PrintMenuActionTexts(17, 1, itemCount, (struct MenuAction2 *)gDebug_TestMenuItems, sDebugMenuPageActionOrder);
+    PrintMenuActionTexts(17, 1, itemCount, (struct MenuAction2 *)gDebugTestMenuActions, sDebugMenuPageActionOrder);
     InitMenu(0, 17, 1, itemCount, 0, 12);
 }
 
@@ -437,7 +595,7 @@ void Task_DebugMenuTestMenuInput(u8 taskId)
     switch (input)
     {
     default:
-        gDebug_TestMenuItems[sDebugMenuPageActionOrder[cursorPos]].func();
+        gDebugTestMenuActions[sDebugMenuPageActionOrder[cursorPos]].func();
         break;
     case MENU_NOTHING_CHOSEN:
         if (JOY_NEW(DPAD_LEFT))
@@ -643,6 +801,9 @@ u8 DebugMenu_OpenSaveConverter(void)
     return FALSE;
 }
 
+#define FIELD_START_GENDER_MASK        1
+#define FIELD_START_SET_KROTE_NICKNAME (1 << 7)
+
 // A list of preset player names
 const u8 gTestMenuStr_Junichi[] = DTR("ジュンイチ", "JUNICHI");
 const u8 gTestMenuStr_Daigoro[] = DTR("ダイゴロウ", "DAIGORO");
@@ -657,14 +818,14 @@ const struct {
     const u8 * text;
     u32 flags;
 } gTestMenu_FieldStartNames[] = {
-    {gTestMenuStr_Junichi, 0x0},
-    {gTestMenuStr_Daigoro, 0x0},
-    {gTestMenuStr_Valencia, 0x1},
-    {gTestMenuStr_Harukomachi, 0x1},
-    {gTestMenuStr_Raymond, 0x80},
-    {gTestMenuStr_Tiffany, 0x81},
-    {gTestMenuStr_Tetsuji, 0x0},
-    {gTestMenuStr_KumaXChie, 0x1}
+    {gTestMenuStr_Junichi, MALE},
+    {gTestMenuStr_Daigoro, MALE},
+    {gTestMenuStr_Valencia, FEMALE},
+    {gTestMenuStr_Harukomachi, FEMALE},
+    {gTestMenuStr_Raymond, MALE | FIELD_START_SET_KROTE_NICKNAME},
+    {gTestMenuStr_Tiffany, FEMALE | FIELD_START_SET_KROTE_NICKNAME},
+    {gTestMenuStr_Tetsuji, MALE},
+    {gTestMenuStr_KumaXChie, FEMALE}
 };
 
 void DebugMenu_DrawFieldStartNameMenu(void)
@@ -675,7 +836,7 @@ void DebugMenu_DrawFieldStartNameMenu(void)
     PrintMenuActionTextsAtPos(2, 1, ARRAY_COUNT(gTestMenu_FieldStartNames), gTestMenu_FieldStartNames);
     for (i = 0; i < ARRAY_COUNT(gTestMenu_FieldStartNames); i++)
     {
-        Menu_PrintChar((gTestMenu_FieldStartNames[i].flags & 1) == MALE ? CHAR_MALE : CHAR_FEMALE, 10, 2 * i + 1);
+        Menu_PrintChar((gTestMenu_FieldStartNames[i].flags & FIELD_START_GENDER_MASK) == MALE ? CHAR_MALE : CHAR_FEMALE, 10, 2 * i + 1);
     }
     InitMenu(0, 1, 1, ARRAY_COUNT(gTestMenu_FieldStartNames), 0, 9);
 }
@@ -697,9 +858,9 @@ void Task_DebugMenuHandleFieldStartNameMenu(u8 taskId)
         default:
         {
             u8 flags = gTestMenu_FieldStartNames[cursorPos].flags;
-            gSaveBlock2.playerGender = flags & 1;
+            gSaveBlock2.playerGender = flags & FIELD_START_GENDER_MASK;
             StringCopy(gSaveBlock2.playerName, gTestMenu_FieldStartNames[cursorPos].text);
-            if ((flags & 0x80) == 0)
+            if ((flags & FIELD_START_SET_KROTE_NICKNAME) == 0)
                 Debug_NewGameInit(FALSE);
             else
                 Debug_NewGameInit(TRUE);
@@ -718,7 +879,7 @@ void DebugMenu_ShowFieldStartNameMenu(void)
 
 void DebugMenu_SetMainMenuPageActionOrder(void)
 {
-    sDebugMenuPageActionOrder = gDebugMenuPageActionOrders + sDebugMenuPageIndex * 8;
+    sDebugMenuPageActionOrder = gDebugMenuPageActionOrders + sDebugMenuPageIndex * DEBUG_MENU_PAGE_SIZE;
 }
 
 void Task_DebugMenuWaitForClose(u8 taskId)
@@ -766,7 +927,7 @@ u8 DebugMenu_HandleMainMenuInput(void)
     {
         PlaySE(SE_SELECT);
         if (sDebugMenuPageIndex == 0)
-            sDebugMenuPageIndex = (s32)ARRAY_COUNT(gDebugMenuPageActionOrders) / 8 - 1;
+            sDebugMenuPageIndex = (s32)ARRAY_COUNT(gDebugMenuPageActionOrders) / DEBUG_MENU_PAGE_SIZE - 1;
         else
             sDebugMenuPageIndex--;
         DebugMenu_SetMainMenuPageActionOrder();
@@ -775,7 +936,7 @@ u8 DebugMenu_HandleMainMenuInput(void)
     if (JOY_NEW(DPAD_RIGHT))
     {
         PlaySE(SE_SELECT);
-        if (sDebugMenuPageIndex == (s32)ARRAY_COUNT(gDebugMenuPageActionOrders) / 8 - 1)
+        if (sDebugMenuPageIndex == (s32)ARRAY_COUNT(gDebugMenuPageActionOrders) / DEBUG_MENU_PAGE_SIZE - 1)
             sDebugMenuPageIndex = 0;
         else
             sDebugMenuPageIndex++;
@@ -808,8 +969,8 @@ u8 DebugMenu_HandleMainMenuInput(void)
 void DebugMenu_DrawMainMenuPage(void)
 {
     Menu_DrawStdWindowFrame(0, 0, 14, 17);
-    PrintMenuActionTexts(1, 1, 8, gDebugMenuActions, sDebugMenuPageActionOrder);
-    sDebugMenuCursorPos = InitMenu(0, 1, 1, 8, sDebugMenuCursorPos, 13);
+    PrintMenuActionTexts(1, 1, DEBUG_MENU_PAGE_SIZE, gDebugMenuActions, sDebugMenuPageActionOrder);
+    sDebugMenuCursorPos = InitMenu(0, 1, 1, DEBUG_MENU_PAGE_SIZE, sDebugMenuCursorPos, 13);
 }
 
 const u8 gDebugText_MapId[] = _("ID");
@@ -1444,7 +1605,7 @@ const u8 gDebugText_PlayTimeHeader[] = DTR("　じかん　ふん　びょう", 
 #if ENGLISH
 const u8 gDebugContinuousDateTime[] = "2002 08 01 20:25";
 #else
-static const struct DebugBuildDateInfo gDebugBuildDateInfo[] = {
+static const struct DebugBuildDateInfo sDebugBuildDateInfo[] = {
     { 99, 10, 2, 23 },
     { 99, 10, 2, 26 }
 };
@@ -1483,23 +1644,23 @@ void DebugMenu_ConvertBuildDate(const u8 *buildDateStr, u8 *out)
     out = ConvertIntToDecimalStringN(out, minutes, STR_CONV_MODE_LEADING_ZEROS, 2);
 #else
     // Prevents register allocation swap
-    // Intended: r7 = out, r6 = gDebugBuildDate->numDigits
-    // Observed: r6 = out, r7 = gDebugBuildDate->numDigits
+    // Intended: r7 = out, r6 = sDebugBuildDate->numDigits
+    // Observed: r6 = out, r7 = sDebugBuildDate->numDigits
     ++out; --out;
 
-    gDebugBuildDate = gDebugBuildDateInfo;
+    sDebugBuildDate = sDebugBuildDateInfo;
     *out++ = CHAR_SPACE;
     *out++ = CHAR_SPACE;
-    for (i = 0; i < (s32)ARRAY_COUNT(gDebugBuildDateInfo); i++, gDebugBuildDate++)
+    for (i = 0; i < (s32)ARRAY_COUNT(sDebugBuildDateInfo); i++, sDebugBuildDate++)
     {
         s32 j;
         s32 mul;
         u32 date = 0;
-        for (mul = gDebugBuildDate->digitMultiplier, j = 0; j < gDebugBuildDate->numDigits; j++, mul /= 10)
-            date += (buildDateStr[gDebugBuildDate->offset + j] - '0') * mul;
-        if (gDebugBuildDate->max < date)
-            date = gDebugBuildDate->max;
-        out = ConvertIntToDecimalStringN(out, date, STR_CONV_MODE_LEADING_ZEROS, gDebugBuildDate->numDigits);
+        for (mul = sDebugBuildDate->digitMultiplier, j = 0; j < sDebugBuildDate->numDigits; j++, mul /= 10)
+            date += (buildDateStr[sDebugBuildDate->offset + j] - '0') * mul;
+        if (sDebugBuildDate->max < date)
+            date = sDebugBuildDate->max;
+        out = ConvertIntToDecimalStringN(out, date, STR_CONV_MODE_LEADING_ZEROS, sDebugBuildDate->numDigits);
     }
     out[0] = buildDateStr[29] - 'A' + CHAR_A;
     if (out[0] > 0xf6) // prevent special characters
@@ -2495,7 +2656,7 @@ bool8 DebugMenu_HandleFlashWritePrompt(void)
 const u8 gDebugText_FlashWriteSuccess[] = DTR("かきこみ　せいこう", "Write successful");
 const u8 gDebugText_FlashReadSuccess[] = DTR("よみこみせいこう", "Read successful");
 const u8 gDebugText_FlashWriteFailure[] = DTR("かきこみ　しっぱい", "Writing failed");
-const u8 gDebugText_UnusedFlashReadFailure[] = DTR("よみこみ　しっぱい", "Reading failed");
+const u8 gDebugText_FlashReadFailure[] = DTR("よみこみ　しっぱい", "Reading failed");
 
 bool8 DebugMenu_WriteSharedMemToFlash(void)
 {
