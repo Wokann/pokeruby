@@ -2,11 +2,11 @@
 #include "strings.h"
 #include "load_save.h"
 #include "constants/species.h"
-#include "constants/pokemon_icon.h"
 #include "sprite.h"
 #include "trig.h"
 #include "pokemon_icon.h"
 #include "pokemon_storage_system.h"
+#include "pokemon_storage_system_internal.h"
 #include "constants/rgb.h"
 #include "dma3.h"
 #include "ewram.h"
@@ -22,10 +22,6 @@
 #include "sound.h"
 #include "constants/songs.h"
 
-
-#define GFXTAG_CURSOR 0
-#define GFXTAG_CURSOR_SHADOW 1
-
 enum {
     MODE_PARTY,
     MODE_BOX,
@@ -35,11 +31,6 @@ enum {
 enum {
     RELEASE_ANIM_RELEASE,
     RELEASE_ANIM_CAME_BACK,
-};
-
-enum {
-    GFXTAG_MON_ICON = 15,
-    PALTAG_MON_ICON_0 = POKE_ICON_BASE_PAL_TAG,
 };
 
 // Static type declarations
@@ -720,77 +711,6 @@ enum {
     CURSOR_ANIM_STILL,
     CURSOR_ANIM_OPEN,
     CURSOR_ANIM_FIST,
-};
-
-
-
-enum {
-    CHANGE_GRAB,
-    CHANGE_PLACE,
-    CHANGE_SHIFT,
-};
-
-enum {
-    MENU_CANCEL,
-    MENU_STORE,
-    MENU_WITHDRAW,
-    MENU_MOVE,
-    MENU_SHIFT,
-    MENU_PLACE,
-    MENU_SUMMARY,
-    MENU_RELEASE,
-    MENU_MARK,
-    MENU_JUMP,
-    MENU_WALLPAPER,
-    MENU_NAME,
-    MENU_SCENERY_1,
-    MENU_SCENERY_2,
-    MENU_SCENERY_3,
-    MENU_ETCETERA,
-    MENU_FOREST,
-    MENU_CITY,
-    MENU_DESERT,
-    MENU_SAVANNA,
-    MENU_CRAG,
-    MENU_VOLCANO,
-    MENU_SNOW,
-    MENU_CAVE,
-    MENU_BEACH,
-    MENU_SEAFLOOR,
-    MENU_RIVER,
-    MENU_SKY,
-    MENU_POLKADOT,
-    MENU_POKECENTER,
-    MENU_MACHINE,
-    MENU_SIMPLE,
-};
-
-enum {
-    INPUT_NONE = 0,
-    INPUT_MOVE_CURSOR = 1,
-    INPUT_CLOSE_BOX = 4,
-    INPUT_SHOW_PARTY = 5,
-    INPUT_HIDE_PARTY = 6,
-    INPUT_BOX_OPTIONS = 7,
-    INPUT_IN_MENU = 8,
-    INPUT_SCROLL_RIGHT = 9,
-    INPUT_SCROLL_LEFT = 10,
-    INPUT_DEPOSIT = 11,
-    INPUT_WITHDRAW = 12,
-    INPUT_MOVE_MON = 13,
-    INPUT_SHIFT_MON = 14,
-    INPUT_PLACE_MON = 15,
-    INPUT_PRESSED_B = 16,
-};
-
-enum {
-    GFXTAG_BOX_TITLE = 3,
-    GFXTAG_BOX_TITLE_ALT = 4,
-    GFXTAG_ARROW = 6,
-    PALTAG_BOX_TITLE = 0xDAC8,
-    PALTAG_STORAGE_ARROW = 0xDACF,
-    PALTAG_STORAGE_CURSOR_NORMAL = 0xDAC6,
-    PALTAG_STORAGE_CURSOR_AUTO_ACTION = 0xDAD1,
 };
 
 // Static type declarations

@@ -18,10 +18,6 @@ enum {
 #define IN_BOX_COUNT            (IN_BOX_ROWS * IN_BOX_COLUMNS)
 #define BOX_NAME_LENGTH         8
 
-#if DEBUG
-#define MENU_DEBUG_SET 32
-#endif
-
 enum {
     OPTION_WITHDRAW,
     OPTION_DEPOSIT,
