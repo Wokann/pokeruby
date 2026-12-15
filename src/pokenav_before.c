@@ -115,14 +115,14 @@ struct PokenavState *const gPokenavState = (struct PokenavState *)gSharedMem;
 
 u8 *const gPokenavTileBuffer = gTileBuffer;
 
-const u16 gPokenavMessageBox_Pal[] = INCBIN_U16("graphics/pokenav/message.gbapal");
+const u16 gPokenavMessageBox_Pal[] = INCGFX_U16("graphics/pokenav/message.pal", ".gbapal");
 
-const u8 gPokenavMessageBox_Gfx[] = INCBIN_U8("graphics/pokenav/message.4bpp");
-const u8 gPokenavMessageBox_Tilemap[] = INCBIN_U8("graphics/pokenav/message.bin.lz");
-const u16 gPokenavBgDotsPal[] = INCBIN_U16("graphics/pokenav/bg_dots.gbapal");
+const u8 gPokenavMessageBox_Gfx[] = INCGFX_U8("graphics/pokenav/message.png", ".4bpp");
+const u8 gPokenavMessageBox_Tilemap[] = INCGFX_U8("graphics/pokenav/message.bin", ".lz");
+const u16 gPokenavBgDotsPal[] = INCGFX_U16("graphics/pokenav/bg_dots.pal", ".gbapal");
 
-const u8 gPokenavBgDotsTiles[] = INCBIN_U8("graphics/pokenav/bg_dots.4bpp");
-const u8 gPokenavBgDotsTilemap[] = INCBIN_U8("graphics/pokenav/bg_dots.bin.lz");
+const u8 gPokenavBgDotsTiles[] = INCGFX_U8("graphics/pokenav/bg_dots.png", ".4bpp");
+const u8 gPokenavBgDotsTilemap[] = INCGFX_U8("graphics/pokenav/bg_dots.bin", ".lz");
 const u16 gMonFrame_Pal[] = INCBIN_U16("graphics/pokeblock/use_screen/mon_frame_pal.bin");
 
 const u16 gPokenavRibbonsMonFrame_Pal[] = INCBIN_U16("graphics/pokenav/ribbons/mon_frame_pal.bin");
@@ -131,19 +131,19 @@ const u16 gUnknown_083E0164[] = INCBIN_U16("graphics/pokenav/83E0164.bin");//?
 
 const u8 gPokenavOptions_Tilemap[] = INCBIN_U8("graphics/pokenav/options/options.bin");
 const u8 gUsePokeblockNatureWin_Tilemap[] = INCBIN_U8("graphics/pokeblock/use_screen/nature.bin");
-const u16 gConditionGraphData_Pal[] = INCBIN_U16("graphics/pokenav/condition/graph_data.gbapal");
-const u16 gMonRibbonListFramePal[] = INCBIN_U16("graphics/pokenav/ribbons/list_bg.gbapal");
+const u16 gConditionGraphData_Pal[] = INCGFX_U16("graphics/pokenav/condition/graph_data.pal", ".gbapal");
+const u16 gMonRibbonListFramePal[] = INCGFX_U16("graphics/pokenav/ribbons/list_bg.pal", ".gbapal");
 
-const u16 gConditionSearchResultFramePal[] = INCBIN_U16("graphics/pokenav/condition/search_results.gbapal");
+const u16 gConditionSearchResultFramePal[] = INCGFX_U16("graphics/pokenav/condition/search_results.png", ".gbapal");
 
-const u16 gPokenavListBackground_Pal[] = INCBIN_U16("graphics/pokenav/list_background.gbapal");
+const u16 gPokenavListBackground_Pal[] = INCGFX_U16("graphics/pokenav/list_background.pal", ".gbapal");
 
 const u16 gUnknown_083E02D4[] =  INCBIN_U16("graphics/pokenav/83E02D4.bin");//?
 
-const u8 gTrainerEyesList_Pal[] = INCBIN_U8("graphics/pokenav/trainereyes_list.gbapal");
+const u8 gTrainerEyesList_Pal[] = INCGFX_U8("graphics/pokenav/trainereyes_list.pal", ".gbapal");
 const u8 gTrainerEyesMisc_Pal[] = INCBIN_U8("graphics/pokenav/trainereyes_misc_pal.bin");
 
-const u8 gTrainerEyesMisc_Gfx[] = INCBIN_U8("graphics/pokenav/trainereyes_misc.4bpp.lz");
+const u8 gTrainerEyesMisc_Gfx[] = INCGFX_U8("graphics/pokenav/trainereyes_misc.png", ".4bpp.lz");
 
 const u8 gTrainerEyesRematchIcon_Tilemap[][4] =
 {
@@ -155,12 +155,12 @@ const u8 gTrainerEyesBlankRematchIcon_Tilemap[][8] =
     {0x00, 0x40, 0x00, 0x40, 0x81, 0x42, 0x83, 0x42},
 };
 
-const u16 gPokenavRibbonsSummary_Pal[] = INCBIN_U16("graphics/pokenav/ribbons/summary.gbapal");
+const u16 gPokenavRibbonsSummary_Pal[] = INCGFX_U16("graphics/pokenav/ribbons/summary.pal", ".gbapal");
 const u16 gUnknown_083E03C8[] = INCBIN_U16("graphics/pokenav/83E03C8.bin");
-const u8 gRibbonIconsSmall_Gfx[] = INCBIN_U8("graphics/pokenav/ribbons/icons.4bpp.lz");
-const u16 gPokenavDeviceBgPal[] = INCBIN_U16("graphics/pokenav/device_outline.gbapal");
-const u8 gPokenavDeviceBgTiles[] = INCBIN_U8("graphics/pokenav/device_outline.4bpp.lz");
-const u8 gPokenavDeviceBgTilemap[] = INCBIN_U8("graphics/pokenav/device_outline_map.bin.lz");
+const u8 gRibbonIconsSmall_Gfx[] = INCGFX_U8("graphics/pokenav/ribbons/icons.png", ".4bpp.lz");
+const u16 gPokenavDeviceBgPal[] = INCGFX_U16("graphics/pokenav/device_outline.png", ".gbapal");
+const u8 gPokenavDeviceBgTiles[] = INCGFX_U8("graphics/pokenav/device_outline.png", ".4bpp.lz", "-num_tiles 43");
+const u8 gPokenavDeviceBgTilemap[] = INCGFX_U8("graphics/pokenav/device_outline_map.bin", ".lz");
 
 #include "data/region_map/city_map_tilemaps.h"
 
@@ -211,29 +211,29 @@ void (*const gPokenavListRowPrinters[])(u16, u16) =
     [POKENAV_LIST_TRAINER_EYES]     = PrintTrainerEyesListRow,
 };
 
-static const u16 sSpinningPokenav_Pal[] = INCBIN_U16("graphics/pokenav/nav_icon.gbapal");
-const u8 gSpinningPokenav_Gfx[] = INCBIN_U8("graphics/pokenav/nav_icon.4bpp.lz");
-static const u8 sConditionPokeball_Gfx[] = INCBIN_U8("graphics/pokenav/condition/pokeball.4bpp");
-static const u8 sConditionPokeballPlaceholder_Gfx[] = INCBIN_U8("graphics/pokenav/condition/pokeball_placeholder.4bpp");
-static const u16 sPokenavSparkle_Pal[] = INCBIN_U16("graphics/pokenav/condition/sparkle.gbapal");
-static const u8 sPokenavSparkle_Gfx[] = INCBIN_U8("graphics/pokenav/condition/sparkle.4bpp");
-static const u8 sListArrow_Gfx[] = INCBIN_U8("graphics/pokenav/list_arrows.4bpp");
+static const u16 sSpinningPokenav_Pal[] = INCGFX_U16("graphics/pokenav/nav_icon.png", ".gbapal");
+const u8 gSpinningPokenav_Gfx[] = INCGFX_U8("graphics/pokenav/nav_icon.png", ".4bpp.lz");
+static const u8 sConditionPokeball_Gfx[] = INCGFX_U8("graphics/pokenav/condition/pokeball.png", ".4bpp");
+static const u8 sConditionPokeballPlaceholder_Gfx[] = INCGFX_U8("graphics/pokenav/condition/pokeball_placeholder.png", ".4bpp");
+static const u16 sPokenavSparkle_Pal[] = INCGFX_U16("graphics/pokenav/condition/sparkle.png", ".gbapal");
+static const u8 sPokenavSparkle_Gfx[] = INCGFX_U8("graphics/pokenav/condition/sparkle.png", ".4bpp");
+static const u8 sListArrow_Gfx[] = INCGFX_U8("graphics/pokenav/list_arrows.png", ".4bpp");
 const u8 gUnknown_083E3BC0[] =  INCBIN_U8("graphics/pokenav/83E3BC0.bin");
-const u8 gTiles_083E3BE0[] = INCBIN_U8("graphics/unknown/unknown_3E3BE0.4bpp");
+const u8 gTiles_083E3BE0[] = INCGFX_U8("graphics/unknown/unknown_3E3BE0.png", ".4bpp");
 
 const u16 gRibbonIconPalettes[][16] =
 {
-    INCBIN_U16("graphics/pokenav/ribbons/icons1.gbapal"),
-    INCBIN_U16("graphics/pokenav/ribbons/icons2.gbapal"),
-    INCBIN_U16("graphics/pokenav/ribbons/icons3.gbapal"),
-    INCBIN_U16("graphics/pokenav/ribbons/icons4.gbapal"),
-    INCBIN_U16("graphics/pokenav/ribbons/icons5.gbapal"),
+    INCGFX_U16("graphics/pokenav/ribbons/icons1.pal", ".gbapal"),
+    INCGFX_U16("graphics/pokenav/ribbons/icons2.pal", ".gbapal"),
+    INCGFX_U16("graphics/pokenav/ribbons/icons3.pal", ".gbapal"),
+    INCGFX_U16("graphics/pokenav/ribbons/icons4.pal", ".gbapal"),
+    INCGFX_U16("graphics/pokenav/ribbons/icons5.pal", ".gbapal"),
 };
 
-const u8 gRibbonIconsBig_Gfx[] = INCBIN_U8("graphics/pokenav/ribbons/icons_big.4bpp.lz");
-static const u16 sRematchBlueLightPal[] = INCBIN_U16("graphics/pokenav/blue_light.gbapal");
-static const u8 sRematchBlueLightTiles[] = INCBIN_U8("graphics/pokenav/blue_light.4bpp");
-static const u16 sTrainerEyesName_Pal[] = INCBIN_U16("graphics/pokenav/trainereyes_name.gbapal");
+const u8 gRibbonIconsBig_Gfx[] = INCGFX_U8("graphics/pokenav/ribbons/icons_big.png", ".4bpp.lz");
+static const u16 sRematchBlueLightPal[] = INCGFX_U16("graphics/pokenav/blue_light.png", ".gbapal");
+static const u8 sRematchBlueLightTiles[] = INCGFX_U8("graphics/pokenav/blue_light.png", ".4bpp");
+static const u16 sTrainerEyesName_Pal[] = INCGFX_U16("graphics/pokenav/trainereyes_name.pal", ".gbapal");
 
 const u16 gPokenavMenuOptionBlendAlphas[] =
 {
@@ -802,7 +802,7 @@ const struct SpriteTemplate gSpriteTemplate_ConditionSelectionIcon =
     .callback = SpriteCB_PartyPokeball,
 };
 
-const u16 gMonMarkings_Pal[] = INCBIN_U16("graphics/pokenav/condition/mon_markings.gbapal");
+const u16 gMonMarkings_Pal[] = INCGFX_U16("graphics/pokenav/condition/mon_markings.pal", ".gbapal");
 
 enum {
     RIBBONGFX_CHAMPION,
