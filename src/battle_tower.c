@@ -1319,7 +1319,7 @@ void SaveBattleTowerProgress(void)
 
     VarSet(VAR_TEMP_0, 0);
     gSaveBlock2.battleTower.skipProgressSave = 1;
-    TrySavingData(SAVE_EREADER);
+    TrySavingData(SAVE_BATTLE_TOWER);
 }
 
 void BattleTower_SoftReset(void)

@@ -9,7 +9,7 @@
 #include "pokemon.h"
 #include "ewram.h"
 
-// headless save section?
+// Layout used by TryReadSpecialSaveSector and TryWriteSpecialSaveSector.
 struct SpecialSaveSector
 {
     u8 data[0xFF4];
@@ -49,7 +49,7 @@ u16 gIncrementalSectorId;
 u16 gSaveFileStatus;
 MainCallback gGameContinueCallback;
 
-static EWRAM_DATA u32 sSpecialSaveSectorWriteStatus = 0; // used but in an unferenced function, so unused
+static EWRAM_DATA u32 sSpecialSaveSectorWriteStatus = 0;
 
 /*
  * Sector Layout:
@@ -57,7 +57,7 @@ static EWRAM_DATA u32 sSpecialSaveSectorWriteStatus = 0; // used but in an unfer
  * Sectors 0 - 13:      Save Slot 1
  * Sectors 14 - 27:     Save Slot 2
  * Sectors 28 - 29:     Hall of Fame
- * Sectors 30 - 31:     e-Reader battle tower data, maybe?
+ * Sectors 30 - 31:     Special save sectors
  * 
  * There are two save slots for saving the player's game data. We alternate between
  * them each time the game is saved, so that if the current save slot is corrupt,
@@ -695,7 +695,7 @@ u8 HandleSavingData(u8 saveType)
         for (i = SECTOR_ID_SAVEBLOCK2; i < SECTOR_ID_PKMN_STORAGE_START; i++)
             WriteSaveSectorOrSlot(i, sSaveBlockChunks);
         break;
-    case SAVE_EREADER: // used in mossdeep "game corner" before/after battling old man e-reader trainer
+    case SAVE_BATTLE_TOWER: // SaveBattleTowerProgress only writes SaveBlock2.
         CopyPartyAndObjectsToSave();
         WriteSaveSectorOrSlot(SECTOR_ID_SAVEBLOCK2, sSaveBlockChunks);
         break;
@@ -823,7 +823,7 @@ u8 LoadGameSave(u8 saveType)
     return status;
 }
 
-const u8 gSpecialSaveSectors[] = { 30, 31 };
+const u8 gSpecialSaveSectors[] = { SECTOR_ID_SPECIAL_1, SECTOR_ID_SPECIAL_2 };
 
 bool8 TryReadSpecialSaveSector(struct SpecialSaveSector *section)
 {
