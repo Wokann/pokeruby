@@ -1003,7 +1003,7 @@ static const u16 *const sHoennTrainerCardPals[] =
 static const u16 sHoennTrainerCardFemaleBg_Pal[] = INCGFX_U16("graphics/trainer_card/female_bg.pal", ".gbapal");
 static const u16 sHoennTrainerCardBadges_Pal[] = INCGFX_U16("graphics/trainer_card/badges.png", ".gbapal");
 static const u16 sTrainerCardStar_Pal[] = INCGFX_U16("graphics/trainer_card/star.pal", ".gbapal");
-const u16 gTrainerCardBackStatValues_Pal[] = INCBIN_U16("graphics/trainer_card/back_stat_values.gbapal");
+const u16 gTrainerCardBackStatValues_Pal[] = INCGFX_U16("graphics/trainer_card/back_stat_values.pal", ".gbapal");
 #define BADGE_TILES(offset) { BADGE_TILE_START + (offset), BADGE_TILE_START + (offset) + 1, \
                               BADGE_TILE_START + (offset) + 16, BADGE_TILE_START + (offset) + 17 }
 const u16 gTrainerCardBadgesMap[NUM_BADGES][4] =
