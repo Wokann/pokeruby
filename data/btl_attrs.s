@@ -363,16 +363,9 @@ sAffineAnims_Unused:: @ 81F971C
 
 @ 81F99CC
 .ifdef GERMAN
-	.include "data/text/german/ability_descriptions.inc"
+	.include "data/text/german/abilities.inc"
 .else
-	.include "data/text/ability_descriptions.inc"
-.endif
-
-@ 81FA248
-.ifdef GERMAN
-	.include "data/text/german/ability_names.inc"
-.else
-	.include "data/text/ability_names.inc"
+	.include "data/text/abilities.inc"
 .endif
 
 	.align 2
