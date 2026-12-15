@@ -407,19 +407,19 @@ SlateportCity_PokemartDecor:: @ 814BE40
 	.2byte DECOR_C_HIGH_NOTE_MAT
 	pokemartlistend
 
-@ 814BE60
+SlateportCity_EventScript_OrnamentClerk:: @ 814BE60
 	lock
 	faceplayer
 	goto_if_unset FLAG_RECEIVED_SECRET_POWER, SlateportCity_EventScript_ComeBackWithSecretPower
 	message gText_HowMayIServeYou
 	waitmessage
-	pokemartdecoration SlateportCity_PokemartDecor2
+	pokemartdecoration SlateportCity_PokemartDecor_Ornaments
 	msgbox gText_PleaseComeAgain, MSGBOX_DEFAULT
 	release
 	end
 
 	.align 2
-SlateportCity_PokemartDecor2:: @ 814BE80
+SlateportCity_PokemartDecor_Ornaments:: @ 814BE80
 	.2byte DECOR_MUD_BALL
 	.2byte DECOR_SLIDE
 	.2byte DECOR_FENCE_LENGTH
