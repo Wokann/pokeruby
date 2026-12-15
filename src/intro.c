@@ -2576,6 +2576,25 @@ static void CreateIntroBurstParticles(u16 x, u16 y)
     }
 }
 
+#define sMonSpriteId     data[0]
+#define sTimer           data[7]
+
+#define sSpawnOffsetX    data[1]
+#define sSpawnOffsetY    data[2]
+#define sParticleEndY    data[3]
+#define sScaleAngle      data[6]
+
+#define sWaveAngle       data[1]
+#define sEndY            data[2]
+#define sTravelAngle     data[3]
+#define sStartX          data[4]
+#define sStartY          data[5]
+#define sDistance        data[6]
+
+#define sOrbitAngle      data[1]
+#define sBobAngle        data[2]
+#define sOrbitRadius     data[3]
+
 static void SpriteCB_IntroAttackParticle(struct Sprite *sprite)
 {
     if (sIntroBattleAttackEffectsFinished != 0)
@@ -2584,16 +2603,16 @@ static void SpriteCB_IntroAttackParticle(struct Sprite *sprite)
     }
     else
     {
-        sprite->invisible = gSprites[sprite->data[0]].invisible;
-        if (sprite->data[7] < 12)
-            sprite->data[7]++;
-        sprite->data[6] += 4;
-        sprite->x = sprite->data[4] + gSineTable[(u8)(sprite->data[3] + 64)] * sprite->data[6] / 256;
+        sprite->invisible = gSprites[sprite->sMonSpriteId].invisible;
+        if (sprite->sTimer < 12)
+            sprite->sTimer++;
+        sprite->sDistance += 4;
+        sprite->x = sprite->sStartX + gSineTable[(u8)(sprite->sTravelAngle + 64)] * sprite->sDistance / 256;
         //This useless '+ 0' is needed to make the asm match
-        sprite->y = sprite->data[5] + gSineTable[(u8)(sprite->data[3] + 0)] * sprite->data[6] / 256;
-        sprite->y2 = gSineTable[(u8)(sprite->data[1] + 0)] * sprite->data[7] / 256;
-        sprite->data[1] += 16;
-        if (sprite->y > sprite->data[2])
+        sprite->y = sprite->sStartY + gSineTable[(u8)(sprite->sTravelAngle + 0)] * sprite->sDistance / 256;
+        sprite->y2 = gSineTable[(u8)(sprite->sWaveAngle + 0)] * sprite->sTimer / 256;
+        sprite->sWaveAngle += 16;
+        if (sprite->y > sprite->sEndY)
             DestroySprite(sprite);
     }
 }
@@ -2611,15 +2630,15 @@ static void SpriteCB_IntroAttackParticleSpawner(struct Sprite *sprite)
     }
     else
     {
-        sprite->data[7]++;
+        sprite->sTimer++;
         sprite->invisible = TRUE;
-        if (gSprites[sprite->data[0]].data[0] == 1 && !(sprite->data[7] & 3))
+        if (gSprites[sprite->sMonSpriteId].sState == 1 && !(sprite->sTimer & 3))
         {
-            particleX = sprite->data[1] + gSprites[sprite->data[0]].x;
-            particleY = sprite->data[2] + gSprites[sprite->data[0]].y;
+            particleX = sprite->sSpawnOffsetX + gSprites[sprite->sMonSpriteId].x;
+            particleY = sprite->sSpawnOffsetY + gSprites[sprite->sMonSpriteId].y;
             for (i = 0; i < 3; i++)
             {
-                u8 subpriority = gSprites[sprite->data[0]].subpriority - 1;
+                u8 subpriority = gSprites[sprite->sMonSpriteId].subpriority - 1;
                 //Make redundant copies of these variables to get the asm to match
                 s16 spriteX = particleX;
                 s16 spriteY = particleY;
@@ -2627,13 +2646,13 @@ static void SpriteCB_IntroAttackParticleSpawner(struct Sprite *sprite)
                 spriteId = CreateSprite(&sSpriteTemplate_IntroAttackParticle, spriteX, spriteY, subpriority);
                 if (spriteId != MAX_SPRITES)
                 {
-                    gSprites[spriteId].data[0] = sprite->data[0];
-                    gSprites[spriteId].data[1] = (((sprite->data[7] >> 2) & 7) << 5) + i * 85;
-                    gSprites[spriteId].data[2] = sprite->data[3];
-                    gSprites[spriteId].data[3] = 104;
-                    gSprites[spriteId].data[4] = particleX;
-                    gSprites[spriteId].data[5] = particleY;
-                    gSprites[spriteId].data[6] = 0;
+                    gSprites[spriteId].sMonSpriteId = sprite->sMonSpriteId;
+                    gSprites[spriteId].sWaveAngle = (((sprite->sTimer >> 2) & 7) << 5) + i * 85;
+                    gSprites[spriteId].sEndY = sprite->sParticleEndY;
+                    gSprites[spriteId].sTravelAngle = 104;
+                    gSprites[spriteId].sStartX = particleX;
+                    gSprites[spriteId].sStartY = particleY;
+                    gSprites[spriteId].sDistance = 0;
                 }
             }
         }
@@ -2647,10 +2666,10 @@ static void CreateIntroOpposingAttackEffect(u8 monSpriteId)
     spriteId = CreateSprite(&sSpriteTemplate_IntroAttackParticleSpawner, 0, 0, 0);
     if (spriteId != MAX_SPRITES)
     {
-        gSprites[spriteId].data[0] = monSpriteId;
-        gSprites[spriteId].data[1] = -12;
-        gSprites[spriteId].data[2] = 0;
-        gSprites[spriteId].data[3] = 136;
+        gSprites[spriteId].sMonSpriteId = monSpriteId;
+        gSprites[spriteId].sSpawnOffsetX = -12;
+        gSprites[spriteId].sSpawnOffsetY = 0;
+        gSprites[spriteId].sParticleEndY = 136;
     }
 }
 
@@ -2662,20 +2681,20 @@ static void SpriteCB_IntroOrbitingParticle(struct Sprite *sprite)
     }
     else
     {
-        sprite->invisible = gSprites[sprite->data[0]].invisible;
-        sprite->data[7]++;
-        if (sprite->data[3] < 40)
-            sprite->data[3] += 2;
+        sprite->invisible = gSprites[sprite->sMonSpriteId].invisible;
+        sprite->sTimer++;
+        if (sprite->sOrbitRadius < 40)
+            sprite->sOrbitRadius += 2;
         //This useless '+ 0' is needed to make the asm match
-        sprite->x = gSprites[sprite->data[0]].x + gSprites[sprite->data[0]].x2 + gSineTable[(u8)(sprite->data[1] + 64)] * sprite->data[3] / 256;
-        sprite->y = gSprites[sprite->data[0]].y + gSprites[sprite->data[0]].y2 + gSineTable[(u8)(sprite->data[1] + 0)] * sprite->data[3] / 512;
-        sprite->data[1] += 2;
-        sprite->y2 = gSineTable[(u8)(sprite->data[2] + 0)] / 32;
-        sprite->data[2] += 8;
-        if ((sprite->data[1] & 0xFF) < 128)
-            sprite->subpriority = gSprites[sprite->data[0]].subpriority - 1;
+        sprite->x = gSprites[sprite->sMonSpriteId].x + gSprites[sprite->sMonSpriteId].x2 + gSineTable[(u8)(sprite->sOrbitAngle + 64)] * sprite->sOrbitRadius / 256;
+        sprite->y = gSprites[sprite->sMonSpriteId].y + gSprites[sprite->sMonSpriteId].y2 + gSineTable[(u8)(sprite->sOrbitAngle + 0)] * sprite->sOrbitRadius / 512;
+        sprite->sOrbitAngle += 2;
+        sprite->y2 = gSineTable[(u8)(sprite->sBobAngle + 0)] / 32;
+        sprite->sBobAngle += 8;
+        if ((sprite->sOrbitAngle & 0xFF) < 128)
+            sprite->subpriority = gSprites[sprite->sMonSpriteId].subpriority - 1;
         else
-            sprite->subpriority = gSprites[sprite->data[0]].subpriority + 1;
+            sprite->subpriority = gSprites[sprite->sMonSpriteId].subpriority + 1;
     }
 }
 
@@ -2689,8 +2708,8 @@ static void CreateIntroOrbitingParticles(u8 monSpriteId)
         spriteId = CreateSprite(&sSpriteTemplate_IntroOrbitingParticle, gSprites[monSpriteId].x, gSprites[monSpriteId].y, 0);
         if (spriteId != MAX_SPRITES)
         {
-            gSprites[spriteId].data[0] = monSpriteId;
-            gSprites[spriteId].data[1] = i * 32;
+            gSprites[spriteId].sMonSpriteId = monSpriteId;
+            gSprites[spriteId].sOrbitAngle = i * 32;
         }
     }
 }
@@ -2706,24 +2725,24 @@ static void SpriteCB_IntroTorchicAttackParticle(struct Sprite *sprite)
         u8 scaleIndex;
         u16 matrixNum;
 
-        sprite->invisible = gSprites[sprite->data[0]].invisible;
-        sprite->data[7]++;
-        sprite->data[6] += 8;
-        sprite->x = sprite->data[4] + gSineTable[(u8)(sprite->data[3] + 64)] * sprite->data[6] / 256;
-        sprite->y = sprite->data[5] + gSineTable[(u8)(sprite->data[3] + 0)] * sprite->data[6] / 256;
-        scaleIndex = sprite->data[6] / 16;
+        sprite->invisible = gSprites[sprite->sMonSpriteId].invisible;
+        sprite->sTimer++;
+        sprite->sDistance += 8;
+        sprite->x = sprite->sStartX + gSineTable[(u8)(sprite->sTravelAngle + 64)] * sprite->sDistance / 256;
+        sprite->y = sprite->sStartY + gSineTable[(u8)(sprite->sTravelAngle + 0)] * sprite->sDistance / 256;
+        scaleIndex = sprite->sDistance / 16;
         if (scaleIndex > 9)
             scaleIndex = 9;
         matrixNum = (scaleIndex + 18) & 31;
         sprite->oam.matrixNum = matrixNum;
-        if (sprite->data[6] > 160)
+        if (sprite->sDistance > 160)
             DestroySprite(sprite);
     }
 }
 
 static void SpriteCB_IntroTorchicAttackSpawner(struct Sprite *sprite)
 {
-    bool32 r6;
+    bool32 isOddFrame;
     s16 particleX, particleY;
     u8 spriteId;
 
@@ -2733,26 +2752,26 @@ static void SpriteCB_IntroTorchicAttackSpawner(struct Sprite *sprite)
     }
     else
     {
-        sprite->data[7]++;
+        sprite->sTimer++;
         sprite->invisible = TRUE;
-        if (gSprites[sprite->data[0]].data[0] == 1)
+        if (gSprites[sprite->sMonSpriteId].sState == 1)
         {
-            r6 = (sprite->data[7] & 1);
-            if (!r6)
+            isOddFrame = (sprite->sTimer & 1);
+            if (!isOddFrame)
             {
-                particleX = sprite->data[1] + gSprites[sprite->data[0]].x;
-                particleY = sprite->data[2] + gSprites[sprite->data[0]].y;
-                spriteId = CreateSprite(&sSpriteTemplate_IntroTorchicAttackParticle, particleX, particleY, gSprites[sprite->data[0]].subpriority + 1);
+                particleX = sprite->sSpawnOffsetX + gSprites[sprite->sMonSpriteId].x;
+                particleY = sprite->sSpawnOffsetY + gSprites[sprite->sMonSpriteId].y;
+                spriteId = CreateSprite(&sSpriteTemplate_IntroTorchicAttackParticle, particleX, particleY, gSprites[sprite->sMonSpriteId].subpriority + 1);
                 if (spriteId != MAX_SPRITES)
                 {
                     gSprites[spriteId].oam.affineMode = ST_OAM_AFFINE_DOUBLE;
                     gSprites[spriteId].oam.matrixNum = 18;
                     CalcCenterToCornerVec(&gSprites[spriteId], SPRITE_SHAPE(16x16), SPRITE_SIZE(16x16), ST_OAM_AFFINE_DOUBLE);
-                    gSprites[spriteId].data[0] = sprite->data[0];
-                    gSprites[spriteId].data[3] = sTorchicAttackParticleAngles[(sprite->data[7] >> 1) & 7];
-                    gSprites[spriteId].data[4] = particleX;
-                    gSprites[spriteId].data[5] = particleY;
-                    gSprites[spriteId].data[6] = r6;
+                    gSprites[spriteId].sMonSpriteId = sprite->sMonSpriteId;
+                    gSprites[spriteId].sTravelAngle = sTorchicAttackParticleAngles[(sprite->sTimer >> 1) & 7];
+                    gSprites[spriteId].sStartX = particleX;
+                    gSprites[spriteId].sStartY = particleY;
+                    gSprites[spriteId].sDistance = isOddFrame;
                 }
             }
         }
@@ -2767,10 +2786,10 @@ static void InitIntroTorchicAttackAnim(u8 monSpriteId)
     spriteId = CreateSprite(&sSpriteTemplate_IntroTorchicAttackSpawner, 0, 0, 0);
     if (spriteId != MAX_SPRITES)
     {
-        gSprites[spriteId].data[0] = monSpriteId;
-        gSprites[spriteId].data[1] = 0;
-        gSprites[spriteId].data[2] = 8;
-        gSprites[spriteId].data[3] = 24;
+        gSprites[spriteId].sMonSpriteId = monSpriteId;
+        gSprites[spriteId].sSpawnOffsetX = 0;
+        gSprites[spriteId].sSpawnOffsetY = 8;
+        gSprites[spriteId].sParticleEndY = 24;
     }
     for (i = 0; i < 10; i++)
     {
@@ -2786,24 +2805,24 @@ static void SpriteCB_IntroMudkipAttackParticle(struct Sprite *sprite)
     }
     else
     {
-        sprite->invisible = gSprites[sprite->data[0]].invisible;
-        sprite->data[7] += 1;
-        sprite->data[6] += 8;
-        sprite->x = sprite->data[4] + gSineTable[(u8)(sprite->data[3] + 64)] * sprite->data[6] / 256;
-        sprite->y = sprite->data[5] + gSineTable[(u8)(sprite->data[3] + 0)] * sprite->data[6] / 256;
-        sprite->y2 = gSineTable[(u8)(sprite->data[1] + 0)] / 64;
-        sprite->data[1] += 16;
-        if (sprite->y < sprite->data[2])
+        sprite->invisible = gSprites[sprite->sMonSpriteId].invisible;
+        sprite->sTimer += 1;
+        sprite->sDistance += 8;
+        sprite->x = sprite->sStartX + gSineTable[(u8)(sprite->sTravelAngle + 64)] * sprite->sDistance / 256;
+        sprite->y = sprite->sStartY + gSineTable[(u8)(sprite->sTravelAngle + 0)] * sprite->sDistance / 256;
+        sprite->y2 = gSineTable[(u8)(sprite->sWaveAngle + 0)] / 64;
+        sprite->sWaveAngle += 16;
+        if (sprite->y < sprite->sEndY)
             DestroySprite(sprite);
     }
 }
 
 static void SpriteCB_IntroMudkipAttackSpawner(struct Sprite *sprite)
 {
-    bool32 r6;
+    bool32 isOddFrame;
     s16 particleX, particleY;
     u8 spriteId;
-    u16 foo;
+    u16 scale;
 
     if (sIntroBattleAttackEffectsFinished != 0)
     {
@@ -2811,35 +2830,35 @@ static void SpriteCB_IntroMudkipAttackSpawner(struct Sprite *sprite)
     }
     else
     {
-        sprite->data[7]++;
+        sprite->sTimer++;
         sprite->invisible = TRUE;
-        if (gSprites[sprite->data[0]].data[0] == 1)
+        if (gSprites[sprite->sMonSpriteId].sState == 1)
         {
-            r6 = sprite->data[7] & 1;
-            if (!r6)
+            isOddFrame = sprite->sTimer & 1;
+            if (!isOddFrame)
             {
-                particleX = sprite->data[1] + gSprites[sprite->data[0]].x;
-                particleY = sprite->data[2] + gSprites[sprite->data[0]].y;
-                spriteId = CreateSprite(&sSpriteTemplate_IntroMudkipAttackParticle, particleX, particleY, gSprites[sprite->data[0]].subpriority + 1);
+                particleX = sprite->sSpawnOffsetX + gSprites[sprite->sMonSpriteId].x;
+                particleY = sprite->sSpawnOffsetY + gSprites[sprite->sMonSpriteId].y;
+                spriteId = CreateSprite(&sSpriteTemplate_IntroMudkipAttackParticle, particleX, particleY, gSprites[sprite->sMonSpriteId].subpriority + 1);
                 if (spriteId != MAX_SPRITES)
                 {
                     gSprites[spriteId].oam.affineMode = ST_OAM_AFFINE_DOUBLE;
                     gSprites[spriteId].oam.matrixNum = 17;
                     CalcCenterToCornerVec(&gSprites[spriteId], SPRITE_SHAPE(16x16), SPRITE_SIZE(16x16), ST_OAM_AFFINE_DOUBLE);
-                    gSprites[spriteId].data[0] = sprite->data[0];
-                    gSprites[spriteId].data[1] = ((sprite->data[7] >> 2) & 7) << 5;
-                    gSprites[spriteId].data[2] = sprite->data[3];
-                    gSprites[spriteId].data[3] = 232;
-                    gSprites[spriteId].data[4] = particleX;
-                    gSprites[spriteId].data[5] = particleY;
-                    gSprites[spriteId].data[6] = r6;
+                    gSprites[spriteId].sMonSpriteId = sprite->sMonSpriteId;
+                    gSprites[spriteId].sWaveAngle = ((sprite->sTimer >> 2) & 7) << 5;
+                    gSprites[spriteId].sEndY = sprite->sParticleEndY;
+                    gSprites[spriteId].sTravelAngle = 232;
+                    gSprites[spriteId].sStartX = particleX;
+                    gSprites[spriteId].sStartY = particleY;
+                    gSprites[spriteId].sDistance = isOddFrame;
                 }
             }
-            if (sprite->data[6] < 112)
-                sprite->data[6] += 4;
+            if (sprite->sScaleAngle < 112)
+                sprite->sScaleAngle += 4;
         }
-        foo = 256 - gSineTable[(u8)sprite->data[6]] / 2;
-        SetOamMatrix(17, foo, 0, 0, foo);
+        scale = 256 - gSineTable[(u8)sprite->sScaleAngle] / 2;
+        SetOamMatrix(17, scale, 0, 0, scale);
     }
 }
 
@@ -2850,12 +2869,28 @@ static void InitIntroMudkipAttackAnim(u8 monSpriteId)
     spriteId = CreateSprite(&sSpriteTemplate_IntroMudkipAttackSpawner, 0, 0, 0);
     if (spriteId != MAX_SPRITES)
     {
-        gSprites[spriteId].data[0] = monSpriteId;
-        gSprites[spriteId].data[1] = 0;
-        gSprites[spriteId].data[2] = 12;
-        gSprites[spriteId].data[3] = 24;
+        gSprites[spriteId].sMonSpriteId = monSpriteId;
+        gSprites[spriteId].sSpawnOffsetX = 0;
+        gSprites[spriteId].sSpawnOffsetY = 12;
+        gSprites[spriteId].sParticleEndY = 24;
     }
 }
+
+#undef sMonSpriteId
+#undef sTimer
+#undef sDistance
+#undef sStartX
+#undef sTravelAngle
+#undef sStartY
+#undef sWaveAngle
+#undef sEndY
+#undef sSpawnOffsetX
+#undef sSpawnOffsetY
+#undef sParticleEndY
+#undef sOrbitRadius
+#undef sOrbitAngle
+#undef sBobAngle
+#undef sScaleAngle
 
 static void SpriteCB_IntroBattleFlash(struct Sprite *sprite)
 {
