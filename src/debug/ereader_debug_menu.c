@@ -105,13 +105,13 @@ size_t BuildDebugMysteryEventRegisteelDollScript(u8 * dest)
 
 size_t BuildDebugMysteryEventRecordMixingGiftScript(u8 * dest, u16 itemId)
 {
-    u8 * ptr;
+    u8 * giftData;
     size_t size = gDebugMysteryEventRecordMixingGiftScriptEnd - gDebugMysteryEventRecordMixingGiftScript;
     memcpy(dest, gDebugMysteryEventRecordMixingGiftScript, size);
-    ptr = gDebugMysteryEventRecordMixingGiftData - gDebugMysteryEventRecordMixingGiftScript + dest;
-    ptr += 3;
-    ptr[0] = itemId;
-    ptr[1] = itemId >> 8;
+    giftData = gDebugMysteryEventRecordMixingGiftData - gDebugMysteryEventRecordMixingGiftScript + dest;
+    giftData += 3;
+    giftData[0] = itemId;
+    giftData[1] = itemId >> 8;
     TrySetMysteryEventScriptCRC(dest, gDebugMysteryEventRecordMixingGiftScript);
     return size;
 }
