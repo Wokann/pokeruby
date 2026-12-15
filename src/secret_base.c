@@ -921,9 +921,7 @@ static void BuildRegistryMenuItems(u8 taskId)
         DestroyScrollIndicatorArrow(SCROLL_ARROW_DOWN);
         if (displayRow != 7)
         {
-            displayRow++;
-            displayRow--;
-            Menu_BlankWindowRect(18, displayRow * 2 + 4, 28, 18);
+            Menu_BlankWindowRect(18, (displayRow + 1) * 2 + 2, 28, 18);
         }
     }
     else
