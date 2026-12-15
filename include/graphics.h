@@ -3684,7 +3684,6 @@ extern const u32 gBattleInterface_BallStatusBarGfx[];
 extern const u16 gBattleInterface_BallStatusBarPal[];
 extern const u16 gBattleInterface_BallDisplayPal[];
 extern const u8 gHealthboxElementsGfxTable[][TILE_SIZE_4BPP];
-extern const u8 Tiles_D129AC[];
 
 extern const u32 gPokedexAreaScreenAreaUnknown_Gfx[];
 extern const u16 gPokedexAreaScreenAreaUnknown_Pal[];

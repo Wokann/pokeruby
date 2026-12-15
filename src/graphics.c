@@ -273,17 +273,23 @@ const u32 gUnusedTilemap_BasicFrame[] = INCGFX_U32("graphics/unused/basic_frame.
 const u16 gBattleInterface_BallStatusBarPal[] = INCGFX_U16("graphics/battle_interface/ball_status_bar.png", ".gbapal");
 const u16 gBattleInterface_BallDisplayPal[] = INCGFX_U16("graphics/battle_interface/ball_display.png", ".gbapal");
 
-const u8 gHealthboxElementsGfxTable[][TILE_SIZE_4BPP] = INCBIN_U8("graphics/battle_interface/healthbox_elements.4bpp");
-
-const u8 Tiles_D129AC[] = INCGFX_U8("graphics/battle_interface/ball_display.png", ".4bpp");
-
-// extra stuff
-const u8 unused_gfx_ball_display_unused_extra[] = INCGFX_U8("graphics/battle_interface/ball_caught_indicator.png", ".4bpp");
-const u8 unused_gfx_status2[] = INCGFX_U8("graphics/battle_interface/status2.png", ".4bpp");// these three duplicate sets of graphics are for the opponent pokemon and are also for use in double battles. they use dynamic palettes so coloring them is an extreme headache and wont be done for now.
-const u8 unused_gfx_status3[] = INCGFX_U8("graphics/battle_interface/status3.png", ".4bpp");
-const u8 unused_gfx_status4[] = INCGFX_U8("graphics/battle_interface/status4.png", ".4bpp");
-const u8 unused_gfx_unknown_D12FEC[] = INCGFX_U8("graphics/battle_interface/healthbox_doubles_frameend.png", ".4bpp");
-const u8 unused_gfx_unknown_D1300C[] = INCGFX_U8("graphics/battle_interface/healthbox_doubles_frameend_bar.png", ".4bpp");
+const u8 gHealthboxElementsGfxTable[][TILE_SIZE_4BPP] = INCBIN_U8("graphics/battle_interface/hpbar.4bpp",
+                                                                  "graphics/battle_interface/expbar.4bpp",
+                                                                  "graphics/battle_interface/status_psn.4bpp",
+                                                                  "graphics/battle_interface/status_par.4bpp",
+                                                                  "graphics/battle_interface/status_slp.4bpp",
+                                                                  "graphics/battle_interface/status_frz.4bpp",
+                                                                  "graphics/battle_interface/status_brn.4bpp",
+                                                                  "graphics/battle_interface/misc.4bpp",
+                                                                  "graphics/battle_interface/hpbar_anim.4bpp",
+                                                                  "graphics/battle_interface/misc_frameend.4bpp",
+                                                                  "graphics/battle_interface/ball_display.4bpp",
+                                                                  "graphics/battle_interface/ball_caught_indicator.4bpp",
+                                                                  "graphics/battle_interface/status2.4bpp",
+                                                                  "graphics/battle_interface/status3.4bpp",
+                                                                  "graphics/battle_interface/status4.4bpp",
+                                                                  "graphics/battle_interface/healthbox_doubles_frameend.4bpp",
+                                                                  "graphics/battle_interface/healthbox_doubles_frameend_bar.4bpp");
 
 const u32 gBattleAnimSpriteGfx_FurySwipes[] = INCGFX_U32("graphics/battle_anims/sprites/fury_swipes.png", ".4bpp.lz");
 const u32 gBattleAnimSpritePal_FurySwipes[] = INCGFX_U32("graphics/battle_anims/sprites/fury_swipes.png", ".gbapal.lz");
