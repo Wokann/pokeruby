@@ -169,7 +169,7 @@ static void Task_LinkContest_Disconnect(u8 taskId);
 static void Task_LinkContest_WaitDisconnect(u8 taskId);
 
 static const u16 sResultsTextWindow_Gfx[] = INCGFX_U16("graphics/contest/results_screen/text_window.png", ".4bpp");
-static const u16 sMiscBlank_Pal[] = INCBIN_U16("graphics/interface/blank.gbapal");
+static const u16 sMiscBlank_Pal[] = INCGFX_U16("graphics/interface/blank.pal", ".gbapal");
 
 static const struct OamData sOamData_ResultsTextWindow =
 {

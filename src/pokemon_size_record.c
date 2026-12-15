@@ -11,7 +11,7 @@
 
 #define DEFAULT_MAX_SIZE 0x8100
 
-const u16 gContestResultsPaletteBank10_Duplicate[] = INCBIN_U16("graphics/contest/results_screen/palette_bank10_duplicate.gbapal");
+const u16 gContestResultsPaletteBank10_Duplicate[] = INCGFX_U16("graphics/contest/results_screen/palette_bank10_duplicate.pal", ".gbapal");
 
 struct MonSizeRange
 {
