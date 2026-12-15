@@ -1343,13 +1343,11 @@ void PrintCurrentPhraseAsTextAt(u16 top, u16 left)
     u8 i;
     u8 phraseWordIndex = 0;
 
-    asm("":::"r9");
-
     for (i = 0; i < gEasyChatScreen->numRows; i++)
     {
         u8 column;
         u8 *text = gEasyChatScreen->phrasePrintBuffer;
-        u32 textWidth;
+        u8 textWidth;
 
         for (column = 0; column < gEasyChatScreen->numColumns; column++)
         {

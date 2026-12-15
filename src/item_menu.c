@@ -1266,7 +1266,7 @@ static void PrintBerryItemRows(u16 taskId, int topItemOffset, int bottomItemOffs
         u8 slot;
         u8 y;
         u8 *text;
-        register int tilemapOffset asm("r0");
+        u16 tilemapOffset;
 
         if (TryPrintCloseBagListEntry(i, drawMode) == TRUE)
             break;

@@ -2208,7 +2208,7 @@ void SetHeldItemIconVisibility(u8 taskId, u8 monIndex)
     {
         register struct Sprite *sprite asm("r4");
 // sprite2 is required to mimic a failed optimization where r0 would have been loaded at the end of the if statement
-        register struct Sprite *sprite2 asm("r0");
+        struct Sprite *sprite2;
         u8 animNum;
         heldItem = GetMonData(&gPlayerParty[monIndex], MON_DATA_HELD_ITEM);
         if (ItemIsMail(heldItem))
@@ -2393,8 +2393,8 @@ void PartyMenuPrintGenderIcon(u8 monIndex, u8 menuLayout, struct Pokemon *pokemo
 
 void PartyMenuDoPrintHP(u8 monIndex, u8 unusedMenuLayout, u16 currentHP, u16 maxHP)
 {
-    register u8 *stringVar1 asm("r2") = gStringVar1;
-    register u8 *textPtr asm("r2") = AlignInt1InMenuWindow(stringVar1, currentHP, 15, 1);
+    u8 *textPtr = gStringVar1;
+    textPtr = AlignInt1InMenuWindow(textPtr, currentHP, 15, 1);
     textPtr[0] = CHAR_SLASH;
 
     AlignInt1InMenuWindow(++textPtr, maxHP, 35, 1);
