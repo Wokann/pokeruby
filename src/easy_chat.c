@@ -17,10 +17,9 @@
 #include "string_util.h"
 #include "strings.h"
 #include "scanline_effect.h"
-extern const struct WindowTemplate gEasyChatInputSelectWindowTemplate;
-extern const struct WindowTemplate gEasyChatMessageWindowTemplate;
+#include "text.h"
 
-const u16 gMysteryEventPhrase[] = {EC_WORD_MYSTERY, EC_WORD_EVENT, EC_WORD_IS, EC_WORD_EXCITING};
+static const u16 sMysteryEventPhrase[] = {EC_WORD_MYSTERY, EC_WORD_EVENT, EC_WORD_IS, EC_WORD_EXCITING};
 
 static const u16 sBerryMasterWifePhrases[][2] =
 {
@@ -42,17 +41,17 @@ static const u16 sBerryMasterWifePhrases[][2] =
 // Ruby keeps the screen, control and word data together in shared memory.
 struct EasyChatScreen *const gEasyChatScreen = (struct EasyChatScreen *)(gSharedMem + 0x1000);
 
-const struct ScanlineEffectParams gEasyChatScanlineParams =
+static const struct ScanlineEffectParams sEasyChatScanlineParams =
 {
     &REG_BG3VOFS,
     SCANLINE_EFFECT_DMACNT_16BIT,
     1
 };
 
-const u8 gEasyChatFrameIdsByType[] = {4, 0, 0, 0, 1, 5, 0, 2, 2, 3, 2, 2, 2, 3};
+static const u8 sEasyChatFrameIdsByType[] = {4, 0, 0, 0, 1, 5, 0, 2, 2, 3, 2, 2, 2, 3};
 
 // choose by alphabet keyboard
-const u8 gEasyChatAlphabetKeyboardRows[][16] =
+static const u8 sEasyChatKeyboardAlphabet[][16] =
 {
     _("ABCDEF "),
     _("GHIJKL"),
@@ -67,7 +66,7 @@ struct EasyChatPrompt
     bool8 separateLines;
 };
 
-const struct EasyChatPrompt gEasyChatPrompts[] =
+static const struct EasyChatPrompt sEasyChatPrompts[] =
 {
     {OtherText_MakeProfilePage1, OtherText_MakeProfilePage2, TRUE},
     {gText_CombineSixWordsOrPhrases, OtherText_MakeMessagePage2, TRUE},
@@ -88,7 +87,7 @@ const struct EasyChatPrompt gEasyChatPrompts[] =
     {gText_WithFourPhrases, gText_AndMakeAMessage2, TRUE},
 };
 
-const u8 gEasyChatPromptPairsByType[][2] =
+static const u8 sEasyChatPromptPairsByType[][2] =
 {
     { 0,  6},
     { 1,  7},
@@ -145,7 +144,7 @@ void ResetCurrentPhraseToSaved(void);
 void SetCurrentPhraseWord(u16, u16);
 u8 DidPhraseChange(void);
 static bool8 IsCurrentPhraseEmpty(void);
-u8 DidPlayerInputMysteryEventPhrase(void);
+bool8 DidPlayerInputMysteryEventPhrase(void);
 u8 DidPlayerInputABerryMasterWifePhrase(void);
 void BufferCurrentPhraseToStringVar2(void);
 void ClosePrompt(void);
@@ -297,7 +296,7 @@ void InitEasyChatScreen(void)
         ScanlineEffect_Clear();
         ScanlineEffect_Stop();
         UpdateEasyChatScanlineEffect();
-        ScanlineEffect_SetParams(gEasyChatScanlineParams);
+        ScanlineEffect_SetParams(sEasyChatScanlineParams);
         FreeSpriteTileRanges();
         FreeAllSpritePalettes();
         break;
@@ -338,7 +337,7 @@ void InitEasyChatScreen(void)
 
 void InitEasyChatScreenStruct(void)
 {
-    gEasyChatScreen->frameId = gEasyChatFrameIdsByType[gEasyChatScreen->type];
+    gEasyChatScreen->frameId = sEasyChatFrameIdsByType[gEasyChatScreen->type];
     switch (gEasyChatScreen->frameId)
     {
     case 4:
@@ -444,9 +443,9 @@ void InitAlphabetKeyboardGroupIds(void)
     u8 i;
     u8 column;
 
-    for (i = 0; i < 4; i++)
+    for (i = 0; i < ARRAY_COUNT(sEasyChatKeyboardAlphabet); i++)
     {
-        const u8 *row = gEasyChatAlphabetKeyboardRows[i];
+        const u8 *row = sEasyChatKeyboardAlphabet[i];
 
         for (column = 0; row[column] != EOS; column++)
         {
@@ -470,7 +469,7 @@ void InitEasyChatPromptText(void)
 
     for (i = 0; i < 2; i++)
     {
-        const struct EasyChatPrompt *prompt = &gEasyChatPrompts[gEasyChatPromptPairsByType[gEasyChatScreen->type][i]];
+        const struct EasyChatPrompt *prompt = &sEasyChatPrompts[sEasyChatPromptPairsByType[gEasyChatScreen->type][i]];
 
         text = StringCopy(pointers[i * 2 + 0], prompt->text1);
         if (prompt->separateLines)
@@ -1668,17 +1667,16 @@ static bool8 IsCurrentPhraseEmpty(void)
     return TRUE;
 }
 
-// CheckMysteryEventPhrase
 bool8 DidPlayerInputMysteryEventPhrase(void)
 {
     u16 i;
     u8 *inputWordText;
     u8 *expectedWordText;
 
-    for (i = 0; i < 4; i++)
+    for (i = 0; i < ARRAY_COUNT(sMysteryEventPhrase); i++)
     {
         CopyEasyChatWordPadded(gEasyChatScreen->wordPrintBuffer, gEasyChatScreen->currentPhrase[i], 0);
-        CopyEasyChatWordPadded(gEasyChatScreen->wordCompareBuffer, gMysteryEventPhrase[i], 0);
+        CopyEasyChatWordPadded(gEasyChatScreen->wordCompareBuffer, sMysteryEventPhrase[i], 0);
         inputWordText = gEasyChatScreen->wordPrintBuffer;
         expectedWordText = gEasyChatScreen->wordCompareBuffer;
         while (*inputWordText != EOS && *expectedWordText != EOS)
@@ -1696,7 +1694,7 @@ u8 DidPlayerInputABerryMasterWifePhrase(void)
 {
     u16 i;
 
-    for (i = 0; i < 5; i++)
+    for (i = 0; i < ARRAY_COUNT(sBerryMasterWifePhrases); i++)
     {
         u8 *ptr;
         u8 *wifePhraseText;
