@@ -2025,8 +2025,8 @@ void Text_StartPrinter(struct Window *win, const u8 *text, u16 tileDataStartOffs
     win->clipRightAfterGlyph = -1;
     if (win->textMode == TEXT_MODE_SEQUENTIAL_TILE_PAIRS)
     {
-        u16 val = GetCursorTileNum(win, 0, 0);
-        u8 *buffer = win->tileData + TILE_SIZE_4BPP * val;
+        u16 cursorTileNum = GetCursorTileNum(win, 0, 0);
+        u8 *buffer = win->tileData + TILE_SIZE_4BPP * cursorTileNum;
         ApplyColors_UnshadowedFont(sBlankTile, (u32 *)buffer, win->bgColor, win->bgColor);
         ApplyColors_UnshadowedFont(&sFont1LatinGlyphs[TILE_SIZE_1BPP * 0x6E], (u32 *)(buffer + TILE_SIZE_4BPP), win->fgColor, win->bgColor);
         win->tileDataOffset = 2;
@@ -2237,27 +2237,27 @@ static void DrawSpace(struct Window *win)
     }
     else
     {
-        u32 val = sGlyphBuffer.background;
+        u32 background = sGlyphBuffer.background;
         u16 index = GetCursorTileNum(win, 0, 0);
         u32 *buffer = (u32 *)(win->tileData + TILE_SIZE_4BPP * index);
-        buffer[0] = val;
-        buffer[1] = val;
-        buffer[2] = val;
-        buffer[3] = val;
-        buffer[4] = val;
-        buffer[5] = val;
-        buffer[6] = val;
-        buffer[7] = val;
+        buffer[0] = background;
+        buffer[1] = background;
+        buffer[2] = background;
+        buffer[3] = background;
+        buffer[4] = background;
+        buffer[5] = background;
+        buffer[6] = background;
+        buffer[7] = background;
         index = GetCursorTileNum(win, 0, 1);
         buffer = (u32 *)(win->tileData + TILE_SIZE_4BPP * index);
-        buffer[0] = val;
-        buffer[1] = val;
-        buffer[2] = val;
-        buffer[3] = val;
-        buffer[4] = val;
-        buffer[5] = val;
-        buffer[6] = val;
-        buffer[7] = val;
+        buffer[0] = background;
+        buffer[1] = background;
+        buffer[2] = background;
+        buffer[3] = background;
+        buffer[4] = background;
+        buffer[5] = background;
+        buffer[6] = background;
+        buffer[7] = background;
         UpdateTilemap(win, 1);
         AddToCursorX(win, TILE_WIDTH);
     }
@@ -2585,17 +2585,17 @@ static void PrintGlyph_TextMode1(struct Window *win, u32 glyphId)
 
 static void WriteGlyphTilemap_Font0_Font3(struct Window *win, u32 glyphId)
 {
-    s16 val = win->tileDataStartOffset + 2 * glyphId;
-    WriteGlyphTilemap(win, val, val + 1);
+    s16 tileNum = win->tileDataStartOffset + 2 * glyphId;
+    WriteGlyphTilemap(win, tileNum, tileNum + 1);
 }
 
 static void WriteGlyphTilemap_Font1_Font4(struct Window *win, u32 glyphId)
 {
-    u32 val = glyphId * 2;
+    u32 mapIndex = glyphId * 2;
     WriteGlyphTilemap(
         win,
-        win->tileDataStartOffset + sFontType1Map[val],
-        win->tileDataStartOffset + sFontType1Map[val + 1]);
+        win->tileDataStartOffset + sFontType1Map[mapIndex],
+        win->tileDataStartOffset + sFontType1Map[mapIndex + 1]);
 }
 
 static void WriteGlyphTilemap_Font2_Font5(struct Window *win, u32 glyphId)
@@ -2608,11 +2608,11 @@ static void WriteGlyphTilemap_Font2_Font5(struct Window *win, u32 glyphId)
 
 static void WriteGlyphTilemap_Font6(struct Window *win, u32 glyphId)
 {
-    u32 val = glyphId * 2;
+    u32 mapIndex = glyphId * 2;
     WriteGlyphTilemap(
         win,
-        win->tileDataStartOffset + sFontType3Map[val],
-        win->tileDataStartOffset + sFontType3Map[val + 1]);
+        win->tileDataStartOffset + sFontType3Map[mapIndex],
+        win->tileDataStartOffset + sFontType3Map[mapIndex + 1]);
 }
 
 static void PrintGlyph_TextMode2(struct Window *win, u32 glyphId)
@@ -2722,51 +2722,51 @@ static u16 *GetCursorTilemapPointer(struct Window *win)
 
 static void ApplyColors_UnshadowedFont(const u8 *src, u32 *dest, u8 fgColor, u8 bgColor)
 {
-    u32 a[2];
+    u32 colors[2];
     s32 i;
     const u8 *srcRows = src;
 
-    a[0] = bgColor;
-    a[1] = fgColor;
+    colors[0] = bgColor;
+    colors[1] = fgColor;
 
     for (i = 0; i < TILE_HEIGHT; i++)
     {
-        u32 destRow = a[srcRows[i] & 1]
-                    | (a[(srcRows[i] >> 1) & 1] << 4)
-                    | (a[(srcRows[i] >> 2) & 1] << 8)
-                    | (a[(srcRows[i] >> 3) & 1] << 12)
-                    | (a[(srcRows[i] >> 4) & 1] << 16)
-                    | (a[(srcRows[i] >> 5) & 1] << 20)
-                    | (a[(srcRows[i] >> 6) & 1] << 24)
-                    | (a[(srcRows[i] >> 7)    ] << 28);
+        u32 destRow = colors[srcRows[i] & 1]
+                    | (colors[(srcRows[i] >> 1) & 1] << 4)
+                    | (colors[(srcRows[i] >> 2) & 1] << 8)
+                    | (colors[(srcRows[i] >> 3) & 1] << 12)
+                    | (colors[(srcRows[i] >> 4) & 1] << 16)
+                    | (colors[(srcRows[i] >> 5) & 1] << 20)
+                    | (colors[(srcRows[i] >> 6) & 1] << 24)
+                    | (colors[(srcRows[i] >> 7)    ] << 28);
         dest[i] = destRow;
     }
 }
 
 static void ApplyColors_ShadowedFont(const void *src, void *dest, u8 fgColor, u8 shadowColor, u8 bgColor)
 {
-    u32 a[0x10];
+    u32 colors[0x10];
     s32 i;
     const u32 *curSrc;
     u32 *curDest;
     u32 colorMask;
 
-    a[0x1] = 0x1;
-    a[0x2] = 0x2;
-    a[0x3] = 0x3;
-    a[0x4] = 0x4;
-    a[0x5] = 0x5;
-    a[0x6] = 0x6;
-    a[0x7] = 0x7;
-    a[0x8] = 0x8;
-    a[0x9] = 0x9;
-    a[0xA] = 0xA;
-    a[0xB] = 0xB;
-    a[0xC] = 0xC;
-    a[0xD] = 0xD;
-    a[0x0] = bgColor;
-    a[0xE] = shadowColor;
-    a[0xF] = fgColor;
+    colors[0x1] = 0x1;
+    colors[0x2] = 0x2;
+    colors[0x3] = 0x3;
+    colors[0x4] = 0x4;
+    colors[0x5] = 0x5;
+    colors[0x6] = 0x6;
+    colors[0x7] = 0x7;
+    colors[0x8] = 0x8;
+    colors[0x9] = 0x9;
+    colors[0xA] = 0xA;
+    colors[0xB] = 0xB;
+    colors[0xC] = 0xC;
+    colors[0xD] = 0xD;
+    colors[0x0] = bgColor;
+    colors[0xE] = shadowColor;
+    colors[0xF] = fgColor;
 
     colorMask = 0xF;
 
@@ -2776,14 +2776,14 @@ static void ApplyColors_ShadowedFont(const void *src, void *dest, u8 fgColor, u8
     for (i = TILE_HEIGHT - 1; i >= 0; i--)
     {
         u32 row = *curSrc++;
-        u32 recoloredRow = a[row & colorMask]
-                         | (a[(row >> 4) & colorMask] << 4)
-                         | (a[(row >> 8) & colorMask] << 8)
-                         | (a[(row >> 12) & colorMask] << 12)
-                         | (a[(row >> 16) & colorMask] << 16)
-                         | (a[(row >> 20) & colorMask] << 20)
-                         | (a[(row >> 24) & colorMask] << 24)
-                         | (a[(row >> 28)            ] << 28);
+        u32 recoloredRow = colors[row & colorMask]
+                         | (colors[(row >> 4) & colorMask] << 4)
+                         | (colors[(row >> 8) & colorMask] << 8)
+                         | (colors[(row >> 12) & colorMask] << 12)
+                         | (colors[(row >> 16) & colorMask] << 16)
+                         | (colors[(row >> 20) & colorMask] << 20)
+                         | (colors[(row >> 24) & colorMask] << 24)
+                         | (colors[(row >> 28)            ] << 28);
         *curDest++ = recoloredRow;
     }
 }
@@ -2920,15 +2920,15 @@ static void SetWindowDefaultColors(struct Window *win)
 
 static void SetWindowBackgroundColor(struct Window *win, u8 bgColor)
 {
-    u32 val1;
-    u32 val2;
-    u32 val3;
+    u32 pixelPair;
+    u32 fourPixels;
+    u32 pixelRow;
     win->bgColor = bgColor;
     sGlyphBuffer.colors[0] = bgColor;
-    val1 = bgColor | (bgColor << 4);
-    val2 = val1 | (val1 << 8);
-    val3 = val2 | (val2 << 16);
-    sGlyphBuffer.background = val3;
+    pixelPair = bgColor | (bgColor << 4);
+    fourPixels = pixelPair | (pixelPair << 8);
+    pixelRow = fourPixels | (fourPixels << 16);
+    sGlyphBuffer.background = pixelRow;
 }
 
 static void SetWindowShadowColor(struct Window *win, u8 shadowColor)
@@ -3011,10 +3011,10 @@ static void ScrollWindowTextLines_TextMode0(struct Window *win)
 static void DoScroll_TextMode0(struct Window *win, u16 lineLength)
 {
     u16 *buffer = win->tilemap;
-    u32 val1 = 32 * (win->top >> 3);
-    u32 val2 = (win->left >> 3);
+    u32 rowOffset = 32 * (win->top >> 3);
+    u32 columnOffset = (win->left >> 3);
     u16 fill;
-    buffer += val1 + val2;
+    buffer += rowOffset + columnOffset;
     fill = (win->paletteNum << 12) | GetBlankTileNum(win);
     
     // Move the bottom line up
@@ -3076,35 +3076,35 @@ static void ScrollWindowTextLines_TextMode2(struct Window *win)
 static void DoScroll_TextMode2(struct Window *win, u8 lineLength)
 {
     u8 i;
-    u8 *buf1 = win->tileData + TILE_SIZE_4BPP * GetCursorTileNum(win, 0, -2);
-    u8 *buf2 = win->tileData + TILE_SIZE_4BPP * GetCursorTileNum(win, 0, 0);
-    u8 *buf4;
-    u16 *buf3;
-    u16 a[4];
+    u8 *destTiles = win->tileData + TILE_SIZE_4BPP * GetCursorTileNum(win, 0, -2);
+    u8 *srcTiles = win->tileData + TILE_SIZE_4BPP * GetCursorTileNum(win, 0, 0);
+    u8 *lowerSrcTiles;
+    u16 *tilemap;
+    u16 tilemapEntries[4];
 
-    CpuFastCopy(buf2, buf1, TILE_SIZE_4BPP * lineLength);
-    CpuFastFill(sGlyphBuffer.background, buf2, TILE_SIZE_4BPP * lineLength);
-    buf4 = buf2 + TILE_SIZE_4BPP * win->width;
-    CpuFastCopy(buf4, buf1 + TILE_SIZE_4BPP * win->width, TILE_SIZE_4BPP * lineLength);
-    CpuFastFill(sGlyphBuffer.background, buf4, TILE_SIZE_4BPP * lineLength);
+    CpuFastCopy(srcTiles, destTiles, TILE_SIZE_4BPP * lineLength);
+    CpuFastFill(sGlyphBuffer.background, srcTiles, TILE_SIZE_4BPP * lineLength);
+    lowerSrcTiles = srcTiles + TILE_SIZE_4BPP * win->width;
+    CpuFastCopy(lowerSrcTiles, destTiles + TILE_SIZE_4BPP * win->width, TILE_SIZE_4BPP * lineLength);
+    CpuFastFill(sGlyphBuffer.background, lowerSrcTiles, TILE_SIZE_4BPP * lineLength);
 
-    buf3 = GetCursorTilemapPointer(win) - 64;
+    tilemap = GetCursorTilemapPointer(win) - 64;
 
-    a[0] = (win->tileDataStartOffset + win->tileDataOffset
+    tilemapEntries[0] = (win->tileDataStartOffset + win->tileDataOffset
           + ((win->top >> 3) * win->width)
           + (win->left >> 3))
          | (win->paletteNum << 12);
-    a[1] = a[0] + win->width;
-    a[2] = a[1] + win->width;
-    a[3] = a[2] + win->width;
+    tilemapEntries[1] = tilemapEntries[0] + win->width;
+    tilemapEntries[2] = tilemapEntries[1] + win->width;
+    tilemapEntries[3] = tilemapEntries[2] + win->width;
 
     for (i = 0; i < lineLength; i++)
     {
-        buf3[0] = a[0]++;
-        buf3[32] = a[1]++;
-        buf3[64] = a[2]++;
-        buf3[96] = a[3]++;
-        buf3++;
+        tilemap[0] = tilemapEntries[0]++;
+        tilemap[32] = tilemapEntries[1]++;
+        tilemap[64] = tilemapEntries[2]++;
+        tilemap[96] = tilemapEntries[3]++;
+        tilemap++;
     }
 }
 
@@ -3452,13 +3452,13 @@ u8 GetExtCtrlCodeLength(u8 code)
 
 u8 *AlignIntWithClearTo(struct Window *win, u8 *dest, s32 value, u8 alignAmount, u8 alignType)
 {
-    u8 temp[16];
+    u8 numberString[16];
     u8 width;
     switch (alignType)
     {
     case 0:
-        ConvertIntToDecimalStringSimple(temp, value);
-        dest = StringCopy(dest, temp);
+        ConvertIntToDecimalStringSimple(numberString, value);
+        dest = StringCopy(dest, numberString);
         dest[0] = EXT_CTRL_CODE_BEGIN;
         dest[1] = EXT_CTRL_CODE_CLEAR_TO;
         dest[2] = alignAmount;
@@ -3466,8 +3466,8 @@ u8 *AlignIntWithClearTo(struct Window *win, u8 *dest, s32 value, u8 alignAmount,
         *dest = EOS;
         break;
     case 1:
-        ConvertIntToDecimalStringSimple(temp, value);
-        width = GetStringWidth(win, temp);
+        ConvertIntToDecimalStringSimple(numberString, value);
+        width = GetStringWidth(win, numberString);
         if (alignAmount > width)
         {
             dest[0] = EXT_CTRL_CODE_BEGIN;
@@ -3475,11 +3475,11 @@ u8 *AlignIntWithClearTo(struct Window *win, u8 *dest, s32 value, u8 alignAmount,
             dest[2] = alignAmount - width;
             dest += 3;
         }
-        dest = StringCopy(dest, temp);
+        dest = StringCopy(dest, numberString);
         break;
     case 2:
-        ConvertIntToDecimalStringSimple(temp, value);
-        width = GetStringWidth(win, temp);
+        ConvertIntToDecimalStringSimple(numberString, value);
+        width = GetStringWidth(win, numberString);
         if (alignAmount > width)
         {
             dest[0] = EXT_CTRL_CODE_BEGIN;
@@ -3487,7 +3487,7 @@ u8 *AlignIntWithClearTo(struct Window *win, u8 *dest, s32 value, u8 alignAmount,
             dest[2] = (alignAmount - width) / 2;
             dest += 3;
         }
-        dest = StringCopy(dest, temp);
+        dest = StringCopy(dest, numberString);
         if (alignAmount > width)
         {
             dest[0] = EXT_CTRL_CODE_BEGIN;
@@ -3503,14 +3503,14 @@ u8 *AlignIntWithClearTo(struct Window *win, u8 *dest, s32 value, u8 alignAmount,
 
 u8 *AlignIntWithClear(struct Window *win, u8 *dest, s32 value, u8 alignAmount, u8 alignType)
 {
-    u8 temp[16];
+    u8 numberString[16];
     u8 width;
     switch (alignType)
     {
     case 0:
-        ConvertIntToDecimalStringSimple(temp, value);
-        width = GetStringWidth(win, temp);
-        dest = StringCopy(dest, temp);
+        ConvertIntToDecimalStringSimple(numberString, value);
+        width = GetStringWidth(win, numberString);
+        dest = StringCopy(dest, numberString);
         dest[0] = EXT_CTRL_CODE_BEGIN;
         dest[1] = EXT_CTRL_CODE_CLEAR;
         dest[2] = alignAmount - width;
@@ -3518,8 +3518,8 @@ u8 *AlignIntWithClear(struct Window *win, u8 *dest, s32 value, u8 alignAmount, u
         *dest = EOS;
         break;
     case 1:
-        ConvertIntToDecimalStringSimple(temp, value);
-        width = GetStringWidth(win, temp);
+        ConvertIntToDecimalStringSimple(numberString, value);
+        width = GetStringWidth(win, numberString);
         if (alignAmount > width)
         {
             dest[0] = EXT_CTRL_CODE_BEGIN;
@@ -3527,11 +3527,11 @@ u8 *AlignIntWithClear(struct Window *win, u8 *dest, s32 value, u8 alignAmount, u
             dest[2] = alignAmount - width;
             dest += 3;
         }
-        dest = StringCopy(dest, temp);
+        dest = StringCopy(dest, numberString);
         break;
     case 2:
-        ConvertIntToDecimalStringSimple(temp, value);
-        width = GetStringWidth(win, temp);
+        ConvertIntToDecimalStringSimple(numberString, value);
+        width = GetStringWidth(win, numberString);
         if (alignAmount > width)
         {
             dest[0] = EXT_CTRL_CODE_BEGIN;
@@ -3539,7 +3539,7 @@ u8 *AlignIntWithClear(struct Window *win, u8 *dest, s32 value, u8 alignAmount, u
             dest[2] = (alignAmount - width) / 2;
             dest += 3;
         }
-        dest = StringCopy(dest, temp);
+        dest = StringCopy(dest, numberString);
         if (alignAmount > width)
         {
             dest[0] = EXT_CTRL_CODE_BEGIN;
@@ -3943,7 +3943,7 @@ static s32 DrawGlyphTile_UnshadowedFont(struct GlyphTileInfo *glyphTileInfo)
     return (glyphTileInfo->startPixel + glyphTileInfo->width) / TILE_WIDTH;
 }
 
-static void ShiftGlyphTile_UnshadowedFont_Width0(struct GlyphBuffer *glyphBuffer, u8 *src, u32 *a3, u8 startPixel)
+static void ShiftGlyphTile_UnshadowedFont_Width0(struct GlyphBuffer *glyphBuffer, u8 *src, u32 *colors, u8 startPixel)
 {
 }
 
@@ -3953,10 +3953,10 @@ static void ShiftGlyphTile_UnshadowedFont_Width1(struct GlyphBuffer *glyphBuffer
     u8 i;
     for (i = 0; i < TILE_HEIGHT; i++)
     {
-        u32 val = colors[src[i] >> 7];
+        u32 row = colors[src[i] >> 7];
         u32 *dest = &glyphBuffer->pixelRows[i];
-        dest[0] |= val << shiftAmount->left;
-        dest[8] |= val >> shiftAmount->right;
+        dest[0] |= row << shiftAmount->left;
+        dest[8] |= row >> shiftAmount->right;
     }
 }
 
@@ -3966,11 +3966,11 @@ static void ShiftGlyphTile_UnshadowedFont_Width2(struct GlyphBuffer *glyphBuffer
     u8 i;
     for (i = 0; i < TILE_HEIGHT; i++)
     {
-        u32 val = (colors[(src[i] >> 7) & 1] << 0)
+        u32 row = (colors[(src[i] >> 7) & 1] << 0)
                 | (colors[(src[i] >> 6) & 1] << 4);
         u32 *dest = &glyphBuffer->pixelRows[i];
-        dest[0] |= val << shiftAmount->left;
-        dest[8] |= val >> shiftAmount->right;
+        dest[0] |= row << shiftAmount->left;
+        dest[8] |= row >> shiftAmount->right;
     }
 }
 
@@ -3981,13 +3981,13 @@ static void ShiftGlyphTile_UnshadowedFont_Width3(struct GlyphBuffer *glyphBuffer
     for (i = 0; i < TILE_HEIGHT; i++)
     {
         // XXX: why 4?
-        u32 val = (colors[(src[i] >> 7) & 1] <<  0)
+        u32 row = (colors[(src[i] >> 7) & 1] <<  0)
                 | (colors[(src[i] >> 6) & 1] <<  4)
                 | (colors[(src[i] >> 5) & 1] <<  8)
                 | (colors[(src[i] >> 4) & 1] << 12);
         u32 *dest = &glyphBuffer->pixelRows[i];
-        dest[0] |= val << shiftAmount->left;
-        dest[8] |= val >> shiftAmount->right;
+        dest[0] |= row << shiftAmount->left;
+        dest[8] |= row >> shiftAmount->right;
     }
 }
 
@@ -3997,13 +3997,13 @@ static void ShiftGlyphTile_UnshadowedFont_Width4(struct GlyphBuffer *glyphBuffer
     u8 i;
     for (i = 0; i < TILE_HEIGHT; i++)
     {
-        u32 val = (colors[(src[i] >> 7) & 1] <<  0)
+        u32 row = (colors[(src[i] >> 7) & 1] <<  0)
                 | (colors[(src[i] >> 6) & 1] <<  4)
                 | (colors[(src[i] >> 5) & 1] <<  8)
                 | (colors[(src[i] >> 4) & 1] << 12);
         u32 *dest = &glyphBuffer->pixelRows[i];
-        dest[0] |= val << shiftAmount->left;
-        dest[8] |= val >> shiftAmount->right;
+        dest[0] |= row << shiftAmount->left;
+        dest[8] |= row >> shiftAmount->right;
     }
 }
 
@@ -4013,14 +4013,14 @@ static void ShiftGlyphTile_UnshadowedFont_Width5(struct GlyphBuffer *glyphBuffer
     u8 i;
     for (i = 0; i < TILE_HEIGHT; i++)
     {
-        u32 val = (colors[(src[i] >> 7) & 1] <<  0)
+        u32 row = (colors[(src[i] >> 7) & 1] <<  0)
                 | (colors[(src[i] >> 6) & 1] <<  4)
                 | (colors[(src[i] >> 5) & 1] <<  8)
                 | (colors[(src[i] >> 4) & 1] << 12)
                 | (colors[(src[i] >> 3) & 1] << 16);
         u32 *dest = &glyphBuffer->pixelRows[i];
-        dest[0] |= val << shiftAmount->left;
-        dest[8] |= val >> shiftAmount->right;
+        dest[0] |= row << shiftAmount->left;
+        dest[8] |= row >> shiftAmount->right;
     }
 }
 
@@ -4030,15 +4030,15 @@ static void ShiftGlyphTile_UnshadowedFont_Width6(struct GlyphBuffer *glyphBuffer
     u8 i;
     for (i = 0; i < TILE_HEIGHT; i++)
     {
-        u32 val = (colors[(src[i] >> 7) & 1] <<  0)
+        u32 row = (colors[(src[i] >> 7) & 1] <<  0)
                 | (colors[(src[i] >> 6) & 1] <<  4)
                 | (colors[(src[i] >> 5) & 1] <<  8)
                 | (colors[(src[i] >> 4) & 1] << 12)
                 | (colors[(src[i] >> 3) & 1] << 16)
                 | (colors[(src[i] >> 2) & 1] << 20);
         u32 *dest = &glyphBuffer->pixelRows[i];
-        dest[0] |= val << shiftAmount->left;
-        dest[8] |= val >> shiftAmount->right;
+        dest[0] |= row << shiftAmount->left;
+        dest[8] |= row >> shiftAmount->right;
     }
 }
 
@@ -4048,7 +4048,7 @@ static void ShiftGlyphTile_UnshadowedFont_Width7(struct GlyphBuffer *glyphBuffer
     u8 i;
     for (i = 0; i < TILE_HEIGHT; i++)
     {
-        u32 val = (colors[(src[i] >> 7) & 1] <<  0)
+        u32 row = (colors[(src[i] >> 7) & 1] <<  0)
                 | (colors[(src[i] >> 6) & 1] <<  4)
                 | (colors[(src[i] >> 5) & 1] <<  8)
                 | (colors[(src[i] >> 4) & 1] << 12)
@@ -4056,8 +4056,8 @@ static void ShiftGlyphTile_UnshadowedFont_Width7(struct GlyphBuffer *glyphBuffer
                 | (colors[(src[i] >> 2) & 1] << 20)
                 | (colors[(src[i] >> 1) & 1] << 24);
         u32 *dest = &glyphBuffer->pixelRows[i];
-        dest[0] |= val << shiftAmount->left;
-        dest[8] |= val >> shiftAmount->right;
+        dest[0] |= row << shiftAmount->left;
+        dest[8] |= row >> shiftAmount->right;
     }
 }
 
@@ -4067,7 +4067,7 @@ static void ShiftGlyphTile_UnshadowedFont_Width8(struct GlyphBuffer *glyphBuffer
     u8 i;
     for (i = 0; i < TILE_HEIGHT; i++)
     {
-        u32 val = (colors[(src[i] >> 7) & 1] <<  0)
+        u32 row = (colors[(src[i] >> 7) & 1] <<  0)
                 | (colors[(src[i] >> 6) & 1] <<  4)
                 | (colors[(src[i] >> 5) & 1] <<  8)
                 | (colors[(src[i] >> 4) & 1] << 12)
@@ -4076,8 +4076,8 @@ static void ShiftGlyphTile_UnshadowedFont_Width8(struct GlyphBuffer *glyphBuffer
                 | (colors[(src[i] >> 1) & 1] << 24)
                 | (colors[(src[i] >> 0) & 1] << 28);
         u32 *dest = &glyphBuffer->pixelRows[i];
-        dest[0] |= val << shiftAmount->left;
-        dest[8] |= val >> shiftAmount->right;
+        dest[0] |= row << shiftAmount->left;
+        dest[8] |= row >> shiftAmount->right;
     }
 }
 
@@ -4162,10 +4162,10 @@ static void ShiftGlyphTile_ShadowedFont_Width1(struct GlyphBuffer *glyphBuffer, 
     u8 i;
     for (i = 0; i < TILE_HEIGHT; i++)
     {
-        u32 val = colors[src[i] & 0xF];
+        u32 row = colors[src[i] & 0xF];
         u32 *dest = &glyphBuffer->pixelRows[i];
-        dest[0] |= val << shiftAmount->left;
-        dest[8] |= val >> shiftAmount->right;
+        dest[0] |= row << shiftAmount->left;
+        dest[8] |= row >> shiftAmount->right;
     }
 }
 
@@ -4175,11 +4175,11 @@ static void ShiftGlyphTile_ShadowedFont_Width2(struct GlyphBuffer *glyphBuffer, 
     u8 i;
     for (i = 0; i < TILE_HEIGHT; i++)
     {
-        u32 val = (colors[(src[i] >> 0) & 0xF] << 0)
+        u32 row = (colors[(src[i] >> 0) & 0xF] << 0)
                 | (colors[(src[i] >> 4) & 0xF] << 4);
         u32 *dest = &glyphBuffer->pixelRows[i];
-        dest[0] |= val << shiftAmount->left;
-        dest[8] |= val >> shiftAmount->right;
+        dest[0] |= row << shiftAmount->left;
+        dest[8] |= row >> shiftAmount->right;
     }
 }
 
@@ -4189,12 +4189,12 @@ static void ShiftGlyphTile_ShadowedFont_Width3(struct GlyphBuffer *glyphBuffer, 
     u8 i;
     for (i = 0; i < TILE_HEIGHT; i++)
     {
-        u32 val = (colors[(src[i] >> 0) & 0xF] << 0)
+        u32 row = (colors[(src[i] >> 0) & 0xF] << 0)
                 | (colors[(src[i] >> 4) & 0xF] << 4)
                 | (colors[(src[i] >> 8) & 0xF] << 8);
         u32 *dest = &glyphBuffer->pixelRows[i];
-        dest[0] |= val << shiftAmount->left;
-        dest[8] |= val >> shiftAmount->right;
+        dest[0] |= row << shiftAmount->left;
+        dest[8] |= row >> shiftAmount->right;
     }
 }
 
@@ -4204,29 +4204,29 @@ static void ShiftGlyphTile_ShadowedFont_Width4(struct GlyphBuffer *glyphBuffer, 
     u8 i;
     for (i = 0; i < TILE_HEIGHT; i++)
     {
-        u32 val = (colors[(src[i] >>  0) & 0xF] <<  0)
+        u32 row = (colors[(src[i] >>  0) & 0xF] <<  0)
                 | (colors[(src[i] >>  4) & 0xF] <<  4)
                 | (colors[(src[i] >>  8) & 0xF] <<  8)
                 | (colors[(src[i] >> 12) & 0xF] << 12);
         u32 *dest = &glyphBuffer->pixelRows[i];
-        dest[0] |= val << shiftAmount->left;
-        dest[8] |= val >> shiftAmount->right;
+        dest[0] |= row << shiftAmount->left;
+        dest[8] |= row >> shiftAmount->right;
     }
 }
 
 #define SHIFT_GLYPH_WIDTH5_STEP(i)                          \
-val = (colors[(src[i] >>  0) & 0xF] <<  0)                  \
+row = (colors[(src[i] >>  0) & 0xF] <<  0)                  \
     | (colors[(src[i] >>  4) & 0xF] <<  4)                  \
     | (colors[(src[i] >>  8) & 0xF] <<  8)                  \
     | (colors[(src[i] >> 12) & 0xF] << 12)                  \
     | (colors[(src[i] >> 16) & 0xF] << 16);                 \
-glyphBuffer->pixelRows[i]     |= val << shiftAmount->left;  \
-glyphBuffer->pixelRows[i + 8] |= val >> shiftAmount->right; \
+glyphBuffer->pixelRows[i]     |= row << shiftAmount->left;  \
+glyphBuffer->pixelRows[i + 8] |= row >> shiftAmount->right; \
 
 static void ShiftGlyphTile_ShadowedFont_Width5(struct GlyphBuffer *glyphBuffer, u32 *src, u32 *colors, u8 startPixel)
 {
     const struct ShiftAmount *shiftAmount = &sGlyphShiftAmounts[startPixel];
-    u32 val;
+    u32 row;
     SHIFT_GLYPH_WIDTH5_STEP(0)
     SHIFT_GLYPH_WIDTH5_STEP(1)
     SHIFT_GLYPH_WIDTH5_STEP(2)
@@ -4238,19 +4238,19 @@ static void ShiftGlyphTile_ShadowedFont_Width5(struct GlyphBuffer *glyphBuffer, 
 }
 
 #define SHIFT_GLYPH_WIDTH6_STEP(i)                          \
-val = (colors[(src[i] >>  0) & 0xF] <<  0)                  \
+row = (colors[(src[i] >>  0) & 0xF] <<  0)                  \
     | (colors[(src[i] >>  4) & 0xF] <<  4)                  \
     | (colors[(src[i] >>  8) & 0xF] <<  8)                  \
     | (colors[(src[i] >> 12) & 0xF] << 12)                  \
     | (colors[(src[i] >> 16) & 0xF] << 16)                  \
     | (colors[(src[i] >> 20) & 0xF] << 20);                 \
-glyphBuffer->pixelRows[i]     |= val << shiftAmount->left;  \
-glyphBuffer->pixelRows[i + 8] |= val >> shiftAmount->right; \
+glyphBuffer->pixelRows[i]     |= row << shiftAmount->left;  \
+glyphBuffer->pixelRows[i + 8] |= row >> shiftAmount->right; \
 
 static void ShiftGlyphTile_ShadowedFont_Width6(struct GlyphBuffer *glyphBuffer, u32 *src, u32 *colors, u8 startPixel)
 {
     const struct ShiftAmount *shiftAmount = &sGlyphShiftAmounts[startPixel];
-    u32 val;
+    u32 row;
     SHIFT_GLYPH_WIDTH6_STEP(0)
     SHIFT_GLYPH_WIDTH6_STEP(1)
     SHIFT_GLYPH_WIDTH6_STEP(2)
@@ -4262,20 +4262,20 @@ static void ShiftGlyphTile_ShadowedFont_Width6(struct GlyphBuffer *glyphBuffer, 
 }
 
 #define SHIFT_GLYPH_WIDTH7_STEP(i)                          \
-val = (colors[(src[i] >>  0) & 0xF] <<  0)                  \
+row = (colors[(src[i] >>  0) & 0xF] <<  0)                  \
     | (colors[(src[i] >>  4) & 0xF] <<  4)                  \
     | (colors[(src[i] >>  8) & 0xF] <<  8)                  \
     | (colors[(src[i] >> 12) & 0xF] << 12)                  \
     | (colors[(src[i] >> 16) & 0xF] << 16)                  \
     | (colors[(src[i] >> 20) & 0xF] << 20)                  \
     | (colors[(src[i] >> 24) & 0xF] << 24);                 \
-glyphBuffer->pixelRows[i]     |= val << shiftAmount->left;  \
-glyphBuffer->pixelRows[i + 8] |= val >> shiftAmount->right; \
+glyphBuffer->pixelRows[i]     |= row << shiftAmount->left;  \
+glyphBuffer->pixelRows[i + 8] |= row >> shiftAmount->right; \
 
 static void ShiftGlyphTile_ShadowedFont_Width7(struct GlyphBuffer *glyphBuffer, u32 *src, u32 *colors, u8 startPixel)
 {
     const struct ShiftAmount *shiftAmount = &sGlyphShiftAmounts[startPixel];
-    u32 val;
+    u32 row;
     SHIFT_GLYPH_WIDTH7_STEP(0)
     SHIFT_GLYPH_WIDTH7_STEP(1)
     SHIFT_GLYPH_WIDTH7_STEP(2)
@@ -4287,7 +4287,7 @@ static void ShiftGlyphTile_ShadowedFont_Width7(struct GlyphBuffer *glyphBuffer, 
 }
 
 #define SHIFT_GLYPH_WIDTH8_STEP(i)                          \
-val = (colors[(src[i] >>  0) & 0xF] <<  0)                  \
+row = (colors[(src[i] >>  0) & 0xF] <<  0)                  \
     | (colors[(src[i] >>  4) & 0xF] <<  4)                  \
     | (colors[(src[i] >>  8) & 0xF] <<  8)                  \
     | (colors[(src[i] >> 12) & 0xF] << 12)                  \
@@ -4295,13 +4295,13 @@ val = (colors[(src[i] >>  0) & 0xF] <<  0)                  \
     | (colors[(src[i] >> 20) & 0xF] << 20)                  \
     | (colors[(src[i] >> 24) & 0xF] << 24)                  \
     | (colors[(src[i] >> 28)      ] << 28);                 \
-glyphBuffer->pixelRows[i]     |= val << shiftAmount->left;  \
-glyphBuffer->pixelRows[i + 8] |= val >> shiftAmount->right; \
+glyphBuffer->pixelRows[i]     |= row << shiftAmount->left;  \
+glyphBuffer->pixelRows[i + 8] |= row >> shiftAmount->right; \
 
 static void ShiftGlyphTile_ShadowedFont_Width8(struct GlyphBuffer *glyphBuffer, u32 *src, u32 *colors, u8 startPixel)
 {
     const struct ShiftAmount *shiftAmount = &sGlyphShiftAmounts[startPixel];
-    u32 val;
+    u32 row;
     SHIFT_GLYPH_WIDTH8_STEP(0)
     SHIFT_GLYPH_WIDTH8_STEP(1)
     SHIFT_GLYPH_WIDTH8_STEP(2)
