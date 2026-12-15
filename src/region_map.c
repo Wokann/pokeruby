@@ -1465,9 +1465,9 @@ static void LoadFlyDestIcons(void)
 {
     struct SpriteSheet spriteSheet;
 
-    LZ77UnCompWram(sFlyTargetIcons_Gfx, gRegionMapState->unk_888);
-    spriteSheet.data = (u8 *)gRegionMapState->unk_888;
-    spriteSheet.size = sizeof(gRegionMapState->unk_888);
+    LZ77UnCompWram(sFlyTargetIcons_Gfx, gRegionMapState->shared.tileBuffer);
+    spriteSheet.data = (u8 *)gRegionMapState->shared.tileBuffer;
+    spriteSheet.size = sizeof(gRegionMapState->shared.tileBuffer);
     spriteSheet.tag = TAG_FLY_ICON;
     LoadSpriteSheet(&spriteSheet);
     LoadSpritePalette(&sFlyTargetIconsSpritePalette);

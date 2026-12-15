@@ -86,7 +86,10 @@ struct RegionMapState
     u16 state;
     mapsec_u16_t mapSecId;
     struct RegionMap regionMap;
-    u16 unk_888[0xE0];
+    union {
+        u16 tileBuffer[0xE0];
+        u16 fieldMapState;
+    } shared;
     u8 blankMapName[0x26];
     bool8 choseFlyLocation;
 };
