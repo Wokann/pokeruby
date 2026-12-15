@@ -20,7 +20,7 @@
 
 static void SpriteCallback_ScrollIndicatorArrow(struct Sprite *sprite);
 
-static EWRAM_DATA u8 sScrollIndicatorArrowSpriteIds[4] = {0};
+static EWRAM_DATA u8 sScrollIndicatorArrowSpriteIds[SCROLL_ARROW_COUNT] = {0};
 static EWRAM_DATA struct YesNoFuncTable sYesNo = {0};
 
 static TaskFunc sMessageNextTask;
@@ -185,7 +185,7 @@ static void PrintStringWithPalette(const u8 *str, u8 paletteNum, u8 left, u8 top
 {
     u8 paletteStr[] = _("{PALETTE 0}");
 
-    if (paletteNum != 0xFF)
+    if (paletteNum != MENU_PAL_NO_CHANGE)
     {
         paletteStr[2] = paletteNum;
         StringCopy(gStringVar4, paletteStr);
@@ -205,7 +205,7 @@ static void PrintStringWithPalette(const u8 *str, u8 paletteNum, u8 left, u8 top
 void PrintNumberWithPalette(s32 value, u8 paletteNum, u8 n, u8 mode, u8 left, u8 top)
 {
     ConvertIntToDecimalStringN(gStringVar1, value, mode, n);
-    if (paletteNum != 0xFF)
+    if (paletteNum != MENU_PAL_NO_CHANGE)
     {
         PrintStringWithPalette(gStringVar1, paletteNum, left, top);
     }
@@ -215,7 +215,6 @@ void PrintNumberWithPalette(s32 value, u8 paletteNum, u8 n, u8 mode, u8 left, u8
     }
 }
 
-// unused
 void PrintTriangleCursorWithPalette(u8 left, u8 top, u8 paletteNum)
 {
     u8 cursorStr[] = _("▶");

@@ -934,7 +934,7 @@ void NakaGenderTest(void)
     }
 
     sNakaGenderTest_CursorPosition = 0;
-    PrintTriangleCursorWithPalette(15, 1, 0xFF);
+    PrintTriangleCursorWithPalette(15, 1, MENU_PAL_NO_CHANGE);
     gMenuCallback = NakaGenderTest_HandleJoypad;
 }
 
@@ -1083,7 +1083,7 @@ static void NakaGenderTest_MoveCursor(u8 direction)
 
     column = sNakaGenderTest_CursorPosition / PARTY_SIZE;
     row = sNakaGenderTest_CursorPosition % PARTY_SIZE;
-    PrintTriangleCursorWithPalette(sGenderTestCursorXPositions[column], row * 2 + 1, 0xFF);
+    PrintTriangleCursorWithPalette(sGenderTestCursorXPositions[column], row * 2 + 1, MENU_PAL_NO_CHANGE);
 }
 
 static bool8 NakaGenderTest_HandleJoypad(void)
