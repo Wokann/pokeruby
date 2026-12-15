@@ -1597,14 +1597,8 @@ void ClearRibbonsSummaryDescription(void)
     Menu_EraseWindowRect(12, 13, 27, 16);
 }
 
-// This is a fakematching function, due to a hardcoded access of gSaveBlock1.
-// Due to this hardcoded address access, gift ribbons do not properly display
-// their descriptions, since the hardcoded access is inside of the LinkBattleRecords
-// save data, rather than the giftRibbons array, which is almost certainly what the
-// intended access is.
 void PrintRibbonNameAndDescription(void)
 {
-    u8 *arr;
     u8 *tileBuffer1 = &gPokenavTileBuffer[0x800];
     u8 *tileBuffer2 = &gPokenavTileBuffer[0xA98];
 
@@ -1620,13 +1614,7 @@ void PrintRibbonNameAndDescription(void)
         sPokenavRibbonDescriptionId = gPokenavState->ribbonCount - gPokenavState->numGiftRibbons;
         sPokenavRibbonDescriptionId = gPokenavState->ribbonIds[sPokenavRibbonDescriptionId + gPokenavState->ribbonCursorCol];
 
-        // FIXME!
-        arr = ((u8*)&gSaveBlock1);
-        asm("ldrh r1, [r5]\n\
-            add r0, r0, r1");
-        sPokenavRibbonDescriptionId = arr[0x30F7];
-        // The bug fix for this code is the following:
-        // sPokenavRibbonDescriptionId = gSaveBlock1.giftRibbons[sPokenavRibbonDescriptionId];
+        sPokenavRibbonDescriptionId = gSaveBlock1.giftRibbons[sPokenavRibbonDescriptionId - FIRST_GIFT_RIBBON];
         if (sPokenavRibbonDescriptionId)
         {
             sPokenavRibbonDescriptionId--;
