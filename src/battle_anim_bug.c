@@ -255,12 +255,12 @@ static void AnimLeechLifeNeedle(struct Sprite *sprite)
 //         Move_STRING_SHOT, Move_SPIDER_WEB
 static void AnimTranslateWebThread(struct Sprite *sprite)
 {
-    CMD_ARGS(x, y, unk2, amplitude, targetsBoth);
+    CMD_ARGS(x, y, speed, amplitude, targetsBoth);
     if (IsContest())
-        cmd->unk2 /= 2;
+        cmd->speed /= 2;
 
     InitSpritePosToAnimAttacker(sprite, TRUE);
-    sprite->data[0] = cmd->unk2;
+    sprite->data[0] = cmd->speed;
     sprite->data[1] = sprite->x;
     sprite->data[3] = sprite->y;
 
