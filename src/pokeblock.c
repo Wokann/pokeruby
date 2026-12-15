@@ -142,10 +142,10 @@ const s8 gPokeblockFlavorCompatibilityTable[NUM_NATURES * FLAVOR_COUNT] =
 
 void (*const gPokeblockCaseExitCallbacks[])(void) =
 {
-    CB2_ReturnToBagMenuPocket,
-    CB2_ReturnToField,
-    CB2_SetUpReshowBattleScreenAfterMenu2,
-    CB2_ReturnToField
+    [PBLOCK_CASE_BAG]    = CB2_ReturnToBagMenuPocket,
+    [PBLOCK_CASE_FIELD]  = CB2_ReturnToField,
+    [PBLOCK_CASE_BATTLE] = CB2_SetUpReshowBattleScreenAfterMenu2,
+    [PBLOCK_CASE_FEEDER] = CB2_ReturnToField,
 };
 
 const u8 *const gPokeblockNames[] =
@@ -584,11 +584,11 @@ static void UpdatePokeblockMenuItemBounds(void)
 static void DrawPokeblockMenuHighlight(u16 tileNum, u16 unusedTileNum)
 {
     u8 i;
-    int y;
+    int tileColumn;
     for (i=0; i<14; i++)
     {
-        gBGTilemapBuffers[2][(2 * sPokeblockMenu.selectedRow + 1) * 32 + (y = i + 15)] = tileNum;
-        gBGTilemapBuffers[2][(2 * sPokeblockMenu.selectedRow + 2) * 32 + y] = tileNum;
+        gBGTilemapBuffers[2][(2 * sPokeblockMenu.selectedRow + 1) * 32 + (tileColumn = i + 15)] = tileNum;
+        gBGTilemapBuffers[2][(2 * sPokeblockMenu.selectedRow + 2) * 32 + tileColumn] = tileNum;
     }
 }
 
@@ -661,6 +661,8 @@ static void MovePokeblockMenuCursor(bool8 isSwapping)
     DrawPokeblockInfo(isSwapping);
 }
 
+#define tToSwapId data[0]
+
 static void Task_HandlePokeblockMenuInput(u8 taskId)
 {
     if (!gPaletteFade.active)
@@ -701,7 +703,7 @@ static void Task_HandlePokeblockMenuInput(u8 taskId)
             {
                 PlaySE(SE_SELECT);
                 DrawPokeblockInfo(TRUE);
-                gTasks[taskId].data[0] = sPokeblockMenu.scrollOffset + sPokeblockMenu.selectedRow;
+                gTasks[taskId].tToSwapId = sPokeblockMenu.scrollOffset + sPokeblockMenu.selectedRow;
                 gTasks[taskId].func = Task_HandlePokeblocksSwapInput;
             }
         }
@@ -791,7 +793,7 @@ static void DrawPokeblockSwapSourceHighlight(u8 taskId, u8 isHighlighted)
     {
         tileNum = TILE_HIGHLIGHT_NONE;
     }
-    sourceRow = gTasks[taskId].data[0] - sPokeblockMenu.scrollOffset;
+    sourceRow = gTasks[taskId].tToSwapId - sPokeblockMenu.scrollOffset;
     if ((u16)sourceRow <= MAX_MENU_ITEMS - 1 && sourceRow != sPokeblockMenu.selectedRow)
     {
         for (i=0; i<14; i++)
@@ -805,20 +807,22 @@ static void DrawPokeblockSwapSourceHighlight(u8 taskId, u8 isHighlighted)
 static void SwapPokeblockMenuItems(u8 taskId)
 {
     struct Pokeblock buf;
-    u8 selidx = sPokeblockMenu.scrollOffset + sPokeblockMenu.selectedRow;
-    if (selidx == sPokeblockMenu.numPokeblocks)
+    u8 swappedFromId = sPokeblockMenu.scrollOffset + sPokeblockMenu.selectedRow;
+    if (swappedFromId == sPokeblockMenu.numPokeblocks)
     {
         DrawPokeblockInfo(FALSE);
     }
     else
     {
-        buf = gSaveBlock1.pokeblocks[selidx];
-        gSaveBlock1.pokeblocks[selidx] = gSaveBlock1.pokeblocks[gTasks[taskId].data[0]];
-        gSaveBlock1.pokeblocks[gTasks[taskId].data[0]] = buf;
+        buf = gSaveBlock1.pokeblocks[swappedFromId];
+        gSaveBlock1.pokeblocks[swappedFromId] = gSaveBlock1.pokeblocks[gTasks[taskId].tToSwapId];
+        gSaveBlock1.pokeblocks[gTasks[taskId].tToSwapId] = buf;
         UpdatePokeblockList(sPokeblockMenu.scrollOffset);
         DrawPokeblockInfo(FALSE);
     }
 }
+
+#undef tToSwapId
 
 static void FreePokeblockMenuScrollIndicators(void)
 {
