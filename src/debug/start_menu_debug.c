@@ -2225,21 +2225,21 @@ const struct {
 
 void DebugMenu_PrintGameStat(u16 gameStat)
 {
-    u32 value = GetGameStat(gameStat);
+    u32 statValue = GetGameStat(gameStat);
 
     ConvertIntToDecimalStringN(gStringVar1, gameStat, STR_CONV_MODE_LEADING_ZEROS, 2);
     StringCopy(gStringVar2, gDebugGameStatInfo[gameStat].name);
     if (gDebugGameStatInfo[gameStat].maxVal == 0)
         StringCopy(gStringVar3, gDebugText_UnusedGameStat);
     else if (gameStat != GAME_STAT_FIRST_HOF_PLAY_TIME)
-        ConvertIntToDecimalStringN(gStringVar3, value, STR_CONV_MODE_RIGHT_ALIGN, 10);
+        ConvertIntToDecimalStringN(gStringVar3, statValue, STR_CONV_MODE_RIGHT_ALIGN, 10);
     else
     {
-        ConvertIntToDecimalStringN(gStringVar3, HIHALF(value), STR_CONV_MODE_RIGHT_ALIGN, 3);
+        ConvertIntToDecimalStringN(gStringVar3, HIHALF(statValue), STR_CONV_MODE_RIGHT_ALIGN, 3);
         gStringVar3[3] = CHAR_COLON;
-        ConvertIntToDecimalStringN(gStringVar3 + 4, (value >> 8) & 0xff, STR_CONV_MODE_LEADING_ZEROS, 2);
+        ConvertIntToDecimalStringN(gStringVar3 + 4, (statValue >> 8) & 0xff, STR_CONV_MODE_LEADING_ZEROS, 2);
         gStringVar3[6] = CHAR_COLON;
-        ConvertIntToDecimalStringN(gStringVar3 + 7, value & 0xff, STR_CONV_MODE_LEADING_ZEROS, 2);
+        ConvertIntToDecimalStringN(gStringVar3 + 7, statValue & 0xff, STR_CONV_MODE_LEADING_ZEROS, 2);
     }
     Menu_DisplayDialogueFrame();
     Menu_PrintText(gDebugText_GameStatValue, 2, 15);
@@ -2669,13 +2669,13 @@ bool8 DebugMenu_WriteSharedMemToFlash(void)
 
 bool8 DebugMenu_ReadFlashToSharedMem(void)
 {
-    u8 * data = gSharedMem;
+    u8 * dest = gSharedMem;
     u8 i;
 
     for (i = 0; i < SECTORS_COUNT; i++)
     {
-        DebugMenu_ReadFlashSector(i, data, SECTOR_SIZE);
-        data += SECTOR_SIZE;
+        DebugMenu_ReadFlashSector(i, dest, SECTOR_SIZE);
+        dest += SECTOR_SIZE;
     }
     StringCopy(gStringVar4, gDebugText_FlashReadSuccess);
     gMenuCallback = DebugMenu_ShowFlashOperationResult;
