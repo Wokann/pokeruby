@@ -8,7 +8,7 @@ static const u8 sCreditsText_BattleSystemPgrms[] = _("{PALETTE 9}Battle System P
 static const u8 sCreditsText_FieldSystemPgrms[] = _("{PALETTE 9}Field System Programmer");
 static const u8 sCreditsText_Programmers[] = _("{PALETTE 9}Programmers");
 static const u8 sCreditsText_MainGraphicDesigner[] = _("{PALETTE 9}Main Graphic Designer");
-const u8 Category_POKeMONGraphicDesigners[] = _("{PALETTE 9}POKéMON & Graphic Designers");
+static const u8 sCreditsText_PkmnGraphicDesigners[] = _("{PALETTE 9}POKéMON & Graphic Designers");
 static const u8 sCreditsText_PkmnDesigners[] = _("{PALETTE 9}POKéMON Designers");
 static const u8 sCreditsText_MusicComposition[] = _("{PALETTE 9}Music Composition");
 static const u8 sCreditsText_SoundEffectsAndPkmnVoices[] = _("{PALETTE 9}Sound Effects & POKéMON Voices");
@@ -31,7 +31,7 @@ static const u8 sCreditsText_TaskManagers[] = _("{PALETTE 9}Task Managers");
 static const u8 sCreditsText_BrailleCodeCheck[] = _("{PALETTE 9}Braille Code Check");
 static const u8 sCreditsText_EnglishVersion[] = _("{PALETTE 9}English Version Coordinators");
 static const u8 sCreditsText_Translator[] = _("{PALETTE 9}Translator");
-const u8 Category_ProductSupport[] = _("{PALETTE 9}Product Support");
+static const u8 sCreditsText_ProductSupport[] = _("{PALETTE 9}Product Support");
 static const u8 sCreditsText_Artwork[] = _("{PALETTE 9}Artwork");
 static const u8 sCreditsText_TextEditor[] = _("{PALETTE 9}Text Editor");
 static const u8 sCreditsText_NOAProductTesting[] = _("{PALETTE 9}NOA Product Testing");
@@ -42,7 +42,7 @@ static const u8 sCreditsText_KenSugimori[] = _("Ken Sugimori");
 static const u8 sCreditsText_ShigekiMorimoto[] = _("Shigeki Morimoto");
 static const u8 sCreditsText_TetsuyaWatanabe[] = _("Tetsuya Watanabe");
 static const u8 sCreditsText_HisashiSogabe[] = _("Hisashi Sogabe");
-const u8 Text_Tamada[] = _("Sousuke Tamada");
+static const u8 sCreditsText_SousukeTamada[] = _("Sousuke Tamada");
 static const u8 sCreditsText_AkitoMori[] = _("Akito Mori");
 static const u8 sCreditsText_KeitaKagaya[] = _("Keita Kagaya");
 static const u8 sCreditsText_YoshinoriMatsuda[] = _("Yoshinori Matsuda");
@@ -85,7 +85,7 @@ static const u8 sCreditsText_TeikoSasaki[] = _("Teiko Sasaki");
 static const u8 sCreditsText_SachikoHamano[] = _("Sachiko Hamano");
 static const u8 sCreditsText_ChieMatsumiya[] = _("Chie Matsumiya");
 static const u8 sCreditsText_AkikoShinozaki[] = _("Akiko Shinozaki");
-const u8 Text_Fujii[] = _("Atsuko Fujii");
+static const u8 sCreditsText_AtsukoFujii[] = _("Atsuko Fujii");
 static const u8 sCreditsText_NCLSuperMarioClub[] = _("NCL Super Mario Club");
 static const u8 sCreditsText_AtsushiTada[] = _("Atsushi Tada");
 static const u8 sCreditsText_TakahiroOhnishi[] = _("Takahiro Ohnishi");
@@ -111,543 +111,543 @@ static const u8 sCreditsText_KazuyaSuyama[] = _("Kazuya Suyama");
 static const u8 sCreditsText_SatoshiMitsuhara[] = _("Satoshi Mitsuhara");
 static const u8 sCreditsText_JapanBrailleLibrary[] = _("Japan Braille Library");
 static const u8 sCreditsText_TomotakaKomura[] = _("Tomotaka Komura");
-const u8 Text_Ohashi[] = _("Mikiko Ohashi");
+static const u8 sCreditsText_MikikoOhashi[] = _("Mikiko Ohashi");
 static const u8 sCreditsText_SethMcMahill[] = _("Seth McMahill");
 static const u8 sCreditsText_NobOgasawara[] = _("Nob Ogasawara");
 static const u8 sCreditsText_SouichiYamamoto[] = _("Souichi Yamamoto");
-const u8 Text_Funakoshi[] = _("Masanori Funakoshi");
-const u8 Text_Fujihara[] = _("Kazuhiro Fujihara");
+static const u8 sCreditsText_MasanoriFunakoshi[] = _("Masanori Funakoshi");
+static const u8 sCreditsText_KazuhiroFujihara[] = _("Kazuhiro Fujihara");
 static const u8 sCreditsText_KimikoNakamichi[] = _("Kimiko Nakamichi");
-const u8 Text_Hara[] = _("Daisuke Hara");
-const u8 Text_Okada[] = _("Atsushi Okada");
+static const u8 sCreditsText_DaisukeHara[] = _("Daisuke Hara");
+static const u8 sCreditsText_AtsushiOkada[] = _("Atsushi Okada");
 static const u8 sCreditsText_TeresaLillygren[] = _("Teresa Lillygren");
 static const u8 sCreditsText_ThomasHertzog[] = _("Thomas Hertzog");
-const u8 Text_Ridgeway[] = _("Ed Ridgeway");
+static const u8 sCreditsText_EdRidgeway[] = _("Ed Ridgeway");
 static const u8 sCreditsText_NationalFederationBlind[] = _("National Federation of the Blind");
 static const u8 sCreditsText_PatriciaAMaurer[] = _("Patricia A. Maurer");
-const u8 Text_Ford[] = _("Sayoko Blodgett-Ford");
+static const u8 sCreditsText_SayokoBlodgettFord[] = _("Sayoko Blodgett-Ford");
 static const u8 sCreditsText_NicolaPrattBarlow[] = _("Nicola Pratt-Barlow");
-const u8 Text_Uyama[] = _("Koji Uyama");
-const u8 Text_Howitt[] = _("Anthony Howitt");
-const u8 Text_Tilden[] = _("Gail Tilden");
+static const u8 sCreditsText_KojiUyama[] = _("Koji Uyama");
+static const u8 sCreditsText_AnthonyHowitt[] = _("Anthony Howitt");
+static const u8 sCreditsText_GailTilden[] = _("Gail Tilden");
 static const u8 sCreditsText_EuropeanBlindUnion[] = _("European Blind Union");
 static const u8 sCreditsText_AustralianBrailleAuthority[] = _("Australian Braille Authority");
 static const u8 sCreditsText_RoyalNewZealandFederationBlind[] = _("Royal New Zealand Federation for the Blind");
 static const u8 sCreditsText_EmptyString[] = _("");
 #ifdef SAPPHIRE
-const u8 Text_Version[] = _("{PALETTE 9}POKéMON SAPPHIRE VERSION");
+static const u8 sCreditsText_PkmnVersion[] = _("{PALETTE 9}POKéMON SAPPHIRE VERSION");
 #else
-const u8 Text_Version[] = _("{PALETTE 9}POKéMON RUBY VERSION");
+static const u8 sCreditsText_PkmnVersion[] = _("{PALETTE 9}POKéMON RUBY VERSION");
 #endif
 
-static const struct CreditsEntry sCreditsEntry_EmptyString[] = {0, sCreditsText_EmptyString};
+static const struct CreditsEntry sCreditsEntry_EmptyString = {0, sCreditsText_EmptyString};
 #ifdef SAPPHIRE
-const struct CreditsEntry CreditsVersion[] = {7, Text_Version};
+static const struct CreditsEntry sCreditsEntry_PkmnVersion = {7, sCreditsText_PkmnVersion};
 #else
-const struct CreditsEntry CreditsVersion[] = {8, Text_Version};
+static const struct CreditsEntry sCreditsEntry_PkmnVersion = {8, sCreditsText_PkmnVersion};
 #endif
-static const struct CreditsEntry sCreditsEntry_Credits[] = {11, sCreditsText_Credits};
-static const struct CreditsEntry sCreditsEntry_ExecutiveDirector[] = {8, sCreditsText_ExecutiveDirector};
-static const struct CreditsEntry sCreditsEntry_Director[] = {12,  sCreditsText_Director};
-static const struct CreditsEntry sCreditsEntry_ArtDirector[] = {10,  sCreditsText_ArtDirector};
-static const struct CreditsEntry sCreditsEntry_BattleDirector[] = {10,  sCreditsText_BattleDirector};
-static const struct CreditsEntry sCreditsEntry_MainProgrammer[] = {10,  sCreditsText_MainProgrammer};
-static const struct CreditsEntry sCreditsEntry_BattleSystemPgrms[] = {8, sCreditsText_BattleSystemPgrms};
-static const struct CreditsEntry sCreditsEntry_FieldSystemPgrms[] = {7, sCreditsText_FieldSystemPgrms};
-static const struct CreditsEntry sCreditsEntry_Programmers[] = {12,  sCreditsText_Programmers};
-static const struct CreditsEntry sCreditsEntry_MainGraphicDesigner[] = {7,  sCreditsText_MainGraphicDesigner};
-const struct CreditsEntry CreditsPOKeMONGraphicDesigners[] = {6, Category_POKeMONGraphicDesigners};
-static const struct CreditsEntry sCreditsEntry_PkmnDesigners[] = {10,  sCreditsText_PkmnDesigners};
-static const struct CreditsEntry sCreditsEntry_MusicComposition[] = {13,  sCreditsText_MusicComposition};
-static const struct CreditsEntry sCreditsEntry_SoundEffectsAndPkmnVoices[] = {4, sCreditsText_SoundEffectsAndPkmnVoices};
-static const struct CreditsEntry sCreditsEntry_GameDesigners[] = {11, sCreditsText_GameDesigners};
-static const struct CreditsEntry sCreditsEntry_ScenarioPlot[] = {11, sCreditsText_ScenarioPlot};
-static const struct CreditsEntry sCreditsEntry_Scenario[] = {13, sCreditsText_Scenario};
-static const struct CreditsEntry sCreditsEntry_ScriptDesigners[] = {10, sCreditsText_ScriptDesigners};
-static const struct CreditsEntry sCreditsEntry_MapDesigners[] = {11, sCreditsText_MapDesigners};
-static const struct CreditsEntry sCreditsEntry_MapDataDesigners[] = {9, sCreditsText_MapDataDesigners};
-static const struct CreditsEntry sCreditsEntry_ParametricDesigners[] = {9, sCreditsText_ParametricDesigners};
-static const struct CreditsEntry sCreditsEntry_PokedexText[] = {11, sCreditsText_PokedexText};
-static const struct CreditsEntry sCreditsEntry_EnvAndToolPgrms[] = {6, sCreditsText_EnvAndToolPgrms};
-static const struct CreditsEntry sCreditsEntry_NCLProductTesting[] = {11, sCreditsText_NCLProductTesting};
-static const struct CreditsEntry sCreditsEntry_SpecialThanks[] = {10, sCreditsText_SpecialThanks};
-static const struct CreditsEntry sCreditsEntry_Coordinators[] = {11, sCreditsText_Coordinators};
-static const struct CreditsEntry sCreditsEntry_Producers[] = {11, sCreditsText_Producers};
-static const struct CreditsEntry sCreditsEntry_ExecProducers[] = {7, sCreditsText_ExecProducers};
-static const struct CreditsEntry sCreditsEntry_InfoSupervisors[] = {10, sCreditsText_InfoSupervisors};
-static const struct CreditsEntry sCreditsEntry_TaskManagers[] = {8, sCreditsText_TaskManagers};
-static const struct CreditsEntry sCreditsEntry_BrailleCodeCheck[] = {10, sCreditsText_BrailleCodeCheck};
-static const struct CreditsEntry sCreditsEntry_SatoshiTajiri[] = {11, sCreditsText_SatoshiTajiri};
-static const struct CreditsEntry sCreditsEntry_JunichiMasuda[] = {11, sCreditsText_JunichiMasuda};
-static const struct CreditsEntry sCreditsEntry_KenSugimori[] = {11, sCreditsText_KenSugimori};
-static const struct CreditsEntry sCreditsEntry_ShigekiMorimoto[] = {11, sCreditsText_ShigekiMorimoto};
-static const struct CreditsEntry sCreditsEntry_TetsuyaWatanabe[] = {11, sCreditsText_TetsuyaWatanabe};
-static const struct CreditsEntry sCreditsEntry_HisashiSogabe[] = {11, sCreditsText_HisashiSogabe};
-const struct CreditsEntry CreditsTamada[] = {11, Text_Tamada};
-static const struct CreditsEntry sCreditsEntry_AkitoMori[] = {11, sCreditsText_AkitoMori};
-static const struct CreditsEntry sCreditsEntry_KeitaKagaya[] = {11, sCreditsText_KeitaKagaya};
-static const struct CreditsEntry sCreditsEntry_YoshinoriMatsuda[] = {11, sCreditsText_YoshinoriMatsuda};
-static const struct CreditsEntry sCreditsEntry_HiroyukiNakamura[] = {11, sCreditsText_HiroyukiNakamura};
-static const struct CreditsEntry sCreditsEntry_MasaoTaya[] = {11, sCreditsText_MasaoTaya};
-static const struct CreditsEntry sCreditsEntry_SatoshiNohara[] = {11, sCreditsText_SatoshiNohara};
-static const struct CreditsEntry sCreditsEntry_TomomichiOhta[] = {11, sCreditsText_TomomichiOhta};
-static const struct CreditsEntry sCreditsEntry_MiyukiIwasawa[] = {11, sCreditsText_MiyukiIwasawa};
-static const struct CreditsEntry sCreditsEntry_TakenoriOhta[] = {11, sCreditsText_TakenoriOhta};
-static const struct CreditsEntry sCreditsEntry_HironobuYoshida[] = {11, sCreditsText_HironobuYoshida};
-static const struct CreditsEntry sCreditsEntry_MotofumiFujiwara[] = {11, sCreditsText_MotofumiFujiwara};
-static const struct CreditsEntry sCreditsEntry_SatoshiOhta[] = {11, sCreditsText_SatoshiOhta};
-static const struct CreditsEntry sCreditsEntry_AsukaIwashita[] = {11, sCreditsText_AsukaIwashita};
-static const struct CreditsEntry sCreditsEntry_AimiTomita[] = {11, sCreditsText_AimiTomita};
-static const struct CreditsEntry sCreditsEntry_TakaoUnno[] = {11, sCreditsText_TakaoUnno};
-static const struct CreditsEntry sCreditsEntry_KanakoEo[] = {11, sCreditsText_KanakoEo};
-static const struct CreditsEntry sCreditsEntry_JunOkutani[] = {11, sCreditsText_JunOkutani};
-static const struct CreditsEntry sCreditsEntry_AtsukoNishida[] = {11, sCreditsText_AtsukoNishida};
-static const struct CreditsEntry sCreditsEntry_MuneoSaito[] = {11, sCreditsText_MuneoSaito};
-static const struct CreditsEntry sCreditsEntry_RenaYoshikawa[] = {11, sCreditsText_RenaYoshikawa};
-static const struct CreditsEntry sCreditsEntry_GoIchinose[] = {11, sCreditsText_GoIchinose};
-static const struct CreditsEntry sCreditsEntry_MorikazuAoki[] = {11, sCreditsText_MorikazuAoki};
-static const struct CreditsEntry sCreditsEntry_KojiNishino[] = {11, sCreditsText_KojiNishino};
-static const struct CreditsEntry sCreditsEntry_KenjiMatsushima[] = {11, sCreditsText_KenjiMatsushima};
-static const struct CreditsEntry sCreditsEntry_TetsujiOhta[] = {11, sCreditsText_TetsujiOhta};
-static const struct CreditsEntry sCreditsEntry_HitomiSato[] = {11, sCreditsText_HitomiSato};
-static const struct CreditsEntry sCreditsEntry_TakeshiKawachimaru[] = {11, sCreditsText_TakeshiKawachimaru};
-static const struct CreditsEntry sCreditsEntry_TeruyukiShimoyamada[] = {11, sCreditsText_TeruyukiShimoyamada};
-static const struct CreditsEntry sCreditsEntry_ShigeruOhmori[] = {11, sCreditsText_ShigeruOhmori};
-static const struct CreditsEntry sCreditsEntry_TadashiTakahashi[] = {11, sCreditsText_TadashiTakahashi};
-static const struct CreditsEntry sCreditsEntry_ToshinobuMatsumiya[] = {11, sCreditsText_ToshinobuMatsumiya};
-static const struct CreditsEntry sCreditsEntry_AkihitoTomisawa[] = {11, sCreditsText_AkihitoTomisawa};
-static const struct CreditsEntry sCreditsEntry_HirokiEnomoto[] = {11, sCreditsText_HirokiEnomoto};
-static const struct CreditsEntry sCreditsEntry_KazuyukiTerada[] = {11, sCreditsText_KazuyukiTerada};
-static const struct CreditsEntry sCreditsEntry_YuriSakurai[] = {11, sCreditsText_YuriSakurai};
-static const struct CreditsEntry sCreditsEntry_HiromiSagawa[] = {11, sCreditsText_HiromiSagawa};
-static const struct CreditsEntry sCreditsEntry_KenjiTominaga[] = {11, sCreditsText_KenjiTominaga};
-static const struct CreditsEntry sCreditsEntry_YoshioTajiri[] = {11, sCreditsText_YoshioTajiri};
-static const struct CreditsEntry sCreditsEntry_TeikoSasaki[] = {11, sCreditsText_TeikoSasaki};
-static const struct CreditsEntry sCreditsEntry_SachikoHamano[] = {11, sCreditsText_SachikoHamano};
-static const struct CreditsEntry sCreditsEntry_ChieMatsumiya[] = {11, sCreditsText_ChieMatsumiya};
-static const struct CreditsEntry sCreditsEntry_AkikoShinozaki[] = {11, sCreditsText_AkikoShinozaki};
-const struct CreditsEntry CreditsFujii[] = {11, Text_Fujii};
-static const struct CreditsEntry sCreditsEntry_NCLSuperMarioClub[] = {11, sCreditsText_NCLSuperMarioClub};
-static const struct CreditsEntry sCreditsEntry_AtsushiTada[] = {11, sCreditsText_AtsushiTada};
-static const struct CreditsEntry sCreditsEntry_TakahiroOhnishi[] = {11, sCreditsText_TakahiroOhnishi};
-static const struct CreditsEntry sCreditsEntry_NorihideOkamura[] = {11, sCreditsText_NorihideOkamura};
-static const struct CreditsEntry sCreditsEntry_HiroNakamura[] = {11, sCreditsText_HiroNakamura};
-static const struct CreditsEntry sCreditsEntry_HiroyukiUesugi[] = {11, sCreditsText_HiroyukiUesugi};
-static const struct CreditsEntry sCreditsEntry_TerukiMurakawa[] = {11, sCreditsText_TerukiMurakawa};
-static const struct CreditsEntry sCreditsEntry_AkiraKinashi[] = {11, sCreditsText_AkiraKinashi};
-static const struct CreditsEntry sCreditsEntry_MichikoTakizawa[] = {11, sCreditsText_MichikoTakizawa};
-static const struct CreditsEntry sCreditsEntry_MakikoTakada[] = {11, sCreditsText_MakikoTakada};
-static const struct CreditsEntry sCreditsEntry_TakanaoKondo[] = {11, sCreditsText_TakanaoKondo};
-static const struct CreditsEntry sCreditsEntry_AiMashima[] = {11, sCreditsText_AiMashima};
-static const struct CreditsEntry sCreditsEntry_GakujiNomoto[] = {11, sCreditsText_GakujiNomoto};
-static const struct CreditsEntry sCreditsEntry_TakehiroIzushi[] = {11, sCreditsText_TakehiroIzushi};
-static const struct CreditsEntry sCreditsEntry_HitoshiYamagami[] = {11, sCreditsText_HitoshiYamagami};
-static const struct CreditsEntry sCreditsEntry_KyokoWatanabe[] = {11, sCreditsText_KyokoWatanabe};
-static const struct CreditsEntry sCreditsEntry_TakaoNakano[] = {11, sCreditsText_TakaoNakano};
-static const struct CreditsEntry sCreditsEntry_HiroyukiJinnai[] = {11, sCreditsText_HiroyukiJinnai};
-static const struct CreditsEntry sCreditsEntry_HiroakiTsuru[] = {11, sCreditsText_HiroakiTsuru};
-static const struct CreditsEntry sCreditsEntry_TsunekazIshihara[] = {11, sCreditsText_TsunekazIshihara};
-static const struct CreditsEntry sCreditsEntry_SatoruIwata[] = {11, sCreditsText_SatoruIwata};
-static const struct CreditsEntry sCreditsEntry_KazuyaSuyama[] = {11, sCreditsText_KazuyaSuyama};
-static const struct CreditsEntry sCreditsEntry_SatoshiMitsuhara[] = {11, sCreditsText_SatoshiMitsuhara};
-static const struct CreditsEntry sCreditsEntry_JapanBrailleLibrary[] = {9, sCreditsText_JapanBrailleLibrary};
-static const struct CreditsEntry sCreditsEntry_TomotakaKomura[] = {11, sCreditsText_TomotakaKomura};
-const struct CreditsEntry CreditsOhashi[] = {11, Text_Ohashi};
-static const struct CreditsEntry sCreditsEntry_EnglishVersion[] = {0, sCreditsText_EnglishVersion};
-static const struct CreditsEntry sCreditsEntry_Translator[] = {0, sCreditsText_Translator};
-const struct CreditsEntry CreditsProductSupport[] = {0, Category_ProductSupport};
-static const struct CreditsEntry sCreditsEntry_Artwork[] = {0, sCreditsText_Artwork};
-static const struct CreditsEntry sCreditsEntry_TextEditor[] = {0, sCreditsText_TextEditor};
-static const struct CreditsEntry sCreditsEntry_NOAProductTesting[] = {0, sCreditsText_NOAProductTesting};
-static const struct CreditsEntry sCreditsEntry_GraphicDesigners[] = {0, sCreditsText_GraphicDesigners};
-static const struct CreditsEntry sCreditsEntry_SethMcMahill[] = {0, sCreditsText_SethMcMahill};
-static const struct CreditsEntry sCreditsEntry_NobOgasawara[] = {0, sCreditsText_NobOgasawara};
-static const struct CreditsEntry sCreditsEntry_SouichiYamamoto[] = {0, sCreditsText_SouichiYamamoto};
-const struct CreditsEntry CreditsFunakoshi[] = {0, Text_Funakoshi};
-const struct CreditsEntry CreditsFujihara[] = {0, Text_Fujihara};
-static const struct CreditsEntry sCreditsEntry_KimikoNakamichi[] = {0, sCreditsText_KimikoNakamichi};
-const struct CreditsEntry CreditsHara[] = {0, Text_Hara};
-const struct CreditsEntry CreditsOkada[] = {0, Text_Okada};
-static const struct CreditsEntry sCreditsEntry_TeresaLillygren[] = {0, sCreditsText_TeresaLillygren};
-static const struct CreditsEntry sCreditsEntry_ThomasHertzog[] = {0, sCreditsText_ThomasHertzog};
-const struct CreditsEntry CreditsRidgeway[] = {0, Text_Ridgeway};
-static const struct CreditsEntry sCreditsEntry_NationalFederationBlind[] = {0, sCreditsText_NationalFederationBlind};
-static const struct CreditsEntry sCreditsEntry_PatriciaAMaurer[] = {0, sCreditsText_PatriciaAMaurer};
-const struct CreditsEntry CreditsFord[] = {0, Text_Ford};
-static const struct CreditsEntry sCreditsEntry_NicolaPrattBarlow[] = {0, sCreditsText_NicolaPrattBarlow};
-const struct CreditsEntry CreditsUyama[] = {0, Text_Uyama};
-const struct CreditsEntry CreditsHowitt[] = {0, Text_Howitt};
-const struct CreditsEntry CreditsTilden[] = {0, Text_Tilden};
-static const struct CreditsEntry sCreditsEntry_EuropeanBlindUnion[] = {0, sCreditsText_EuropeanBlindUnion};
-static const struct CreditsEntry sCreditsEntry_AustralianBrailleAuthority[] = {0, sCreditsText_AustralianBrailleAuthority};
-static const struct CreditsEntry sCreditsEntry_RoyalNewZealandFederationBlind[] = {0, sCreditsText_RoyalNewZealandFederationBlind};
+static const struct CreditsEntry sCreditsEntry_Credits = {11, sCreditsText_Credits};
+static const struct CreditsEntry sCreditsEntry_ExecutiveDirector = {8, sCreditsText_ExecutiveDirector};
+static const struct CreditsEntry sCreditsEntry_Director = {12,  sCreditsText_Director};
+static const struct CreditsEntry sCreditsEntry_ArtDirector = {10,  sCreditsText_ArtDirector};
+static const struct CreditsEntry sCreditsEntry_BattleDirector = {10,  sCreditsText_BattleDirector};
+static const struct CreditsEntry sCreditsEntry_MainProgrammer = {10,  sCreditsText_MainProgrammer};
+static const struct CreditsEntry sCreditsEntry_BattleSystemPgrms = {8, sCreditsText_BattleSystemPgrms};
+static const struct CreditsEntry sCreditsEntry_FieldSystemPgrms = {7, sCreditsText_FieldSystemPgrms};
+static const struct CreditsEntry sCreditsEntry_Programmers = {12,  sCreditsText_Programmers};
+static const struct CreditsEntry sCreditsEntry_MainGraphicDesigner = {7,  sCreditsText_MainGraphicDesigner};
+static const struct CreditsEntry sCreditsEntry_PkmnGraphicDesigners = {6, sCreditsText_PkmnGraphicDesigners};
+static const struct CreditsEntry sCreditsEntry_PkmnDesigners = {10,  sCreditsText_PkmnDesigners};
+static const struct CreditsEntry sCreditsEntry_MusicComposition = {13,  sCreditsText_MusicComposition};
+static const struct CreditsEntry sCreditsEntry_SoundEffectsAndPkmnVoices = {4, sCreditsText_SoundEffectsAndPkmnVoices};
+static const struct CreditsEntry sCreditsEntry_GameDesigners = {11, sCreditsText_GameDesigners};
+static const struct CreditsEntry sCreditsEntry_ScenarioPlot = {11, sCreditsText_ScenarioPlot};
+static const struct CreditsEntry sCreditsEntry_Scenario = {13, sCreditsText_Scenario};
+static const struct CreditsEntry sCreditsEntry_ScriptDesigners = {10, sCreditsText_ScriptDesigners};
+static const struct CreditsEntry sCreditsEntry_MapDesigners = {11, sCreditsText_MapDesigners};
+static const struct CreditsEntry sCreditsEntry_MapDataDesigners = {9, sCreditsText_MapDataDesigners};
+static const struct CreditsEntry sCreditsEntry_ParametricDesigners = {9, sCreditsText_ParametricDesigners};
+static const struct CreditsEntry sCreditsEntry_PokedexText = {11, sCreditsText_PokedexText};
+static const struct CreditsEntry sCreditsEntry_EnvAndToolPgrms = {6, sCreditsText_EnvAndToolPgrms};
+static const struct CreditsEntry sCreditsEntry_NCLProductTesting = {11, sCreditsText_NCLProductTesting};
+static const struct CreditsEntry sCreditsEntry_SpecialThanks = {10, sCreditsText_SpecialThanks};
+static const struct CreditsEntry sCreditsEntry_Coordinators = {11, sCreditsText_Coordinators};
+static const struct CreditsEntry sCreditsEntry_Producers = {11, sCreditsText_Producers};
+static const struct CreditsEntry sCreditsEntry_ExecProducers = {7, sCreditsText_ExecProducers};
+static const struct CreditsEntry sCreditsEntry_InfoSupervisors = {10, sCreditsText_InfoSupervisors};
+static const struct CreditsEntry sCreditsEntry_TaskManagers = {8, sCreditsText_TaskManagers};
+static const struct CreditsEntry sCreditsEntry_BrailleCodeCheck = {10, sCreditsText_BrailleCodeCheck};
+static const struct CreditsEntry sCreditsEntry_SatoshiTajiri = {11, sCreditsText_SatoshiTajiri};
+static const struct CreditsEntry sCreditsEntry_JunichiMasuda = {11, sCreditsText_JunichiMasuda};
+static const struct CreditsEntry sCreditsEntry_KenSugimori = {11, sCreditsText_KenSugimori};
+static const struct CreditsEntry sCreditsEntry_ShigekiMorimoto = {11, sCreditsText_ShigekiMorimoto};
+static const struct CreditsEntry sCreditsEntry_TetsuyaWatanabe = {11, sCreditsText_TetsuyaWatanabe};
+static const struct CreditsEntry sCreditsEntry_HisashiSogabe = {11, sCreditsText_HisashiSogabe};
+static const struct CreditsEntry sCreditsEntry_SousukeTamada = {11, sCreditsText_SousukeTamada};
+static const struct CreditsEntry sCreditsEntry_AkitoMori = {11, sCreditsText_AkitoMori};
+static const struct CreditsEntry sCreditsEntry_KeitaKagaya = {11, sCreditsText_KeitaKagaya};
+static const struct CreditsEntry sCreditsEntry_YoshinoriMatsuda = {11, sCreditsText_YoshinoriMatsuda};
+static const struct CreditsEntry sCreditsEntry_HiroyukiNakamura = {11, sCreditsText_HiroyukiNakamura};
+static const struct CreditsEntry sCreditsEntry_MasaoTaya = {11, sCreditsText_MasaoTaya};
+static const struct CreditsEntry sCreditsEntry_SatoshiNohara = {11, sCreditsText_SatoshiNohara};
+static const struct CreditsEntry sCreditsEntry_TomomichiOhta = {11, sCreditsText_TomomichiOhta};
+static const struct CreditsEntry sCreditsEntry_MiyukiIwasawa = {11, sCreditsText_MiyukiIwasawa};
+static const struct CreditsEntry sCreditsEntry_TakenoriOhta = {11, sCreditsText_TakenoriOhta};
+static const struct CreditsEntry sCreditsEntry_HironobuYoshida = {11, sCreditsText_HironobuYoshida};
+static const struct CreditsEntry sCreditsEntry_MotofumiFujiwara = {11, sCreditsText_MotofumiFujiwara};
+static const struct CreditsEntry sCreditsEntry_SatoshiOhta = {11, sCreditsText_SatoshiOhta};
+static const struct CreditsEntry sCreditsEntry_AsukaIwashita = {11, sCreditsText_AsukaIwashita};
+static const struct CreditsEntry sCreditsEntry_AimiTomita = {11, sCreditsText_AimiTomita};
+static const struct CreditsEntry sCreditsEntry_TakaoUnno = {11, sCreditsText_TakaoUnno};
+static const struct CreditsEntry sCreditsEntry_KanakoEo = {11, sCreditsText_KanakoEo};
+static const struct CreditsEntry sCreditsEntry_JunOkutani = {11, sCreditsText_JunOkutani};
+static const struct CreditsEntry sCreditsEntry_AtsukoNishida = {11, sCreditsText_AtsukoNishida};
+static const struct CreditsEntry sCreditsEntry_MuneoSaito = {11, sCreditsText_MuneoSaito};
+static const struct CreditsEntry sCreditsEntry_RenaYoshikawa = {11, sCreditsText_RenaYoshikawa};
+static const struct CreditsEntry sCreditsEntry_GoIchinose = {11, sCreditsText_GoIchinose};
+static const struct CreditsEntry sCreditsEntry_MorikazuAoki = {11, sCreditsText_MorikazuAoki};
+static const struct CreditsEntry sCreditsEntry_KojiNishino = {11, sCreditsText_KojiNishino};
+static const struct CreditsEntry sCreditsEntry_KenjiMatsushima = {11, sCreditsText_KenjiMatsushima};
+static const struct CreditsEntry sCreditsEntry_TetsujiOhta = {11, sCreditsText_TetsujiOhta};
+static const struct CreditsEntry sCreditsEntry_HitomiSato = {11, sCreditsText_HitomiSato};
+static const struct CreditsEntry sCreditsEntry_TakeshiKawachimaru = {11, sCreditsText_TakeshiKawachimaru};
+static const struct CreditsEntry sCreditsEntry_TeruyukiShimoyamada = {11, sCreditsText_TeruyukiShimoyamada};
+static const struct CreditsEntry sCreditsEntry_ShigeruOhmori = {11, sCreditsText_ShigeruOhmori};
+static const struct CreditsEntry sCreditsEntry_TadashiTakahashi = {11, sCreditsText_TadashiTakahashi};
+static const struct CreditsEntry sCreditsEntry_ToshinobuMatsumiya = {11, sCreditsText_ToshinobuMatsumiya};
+static const struct CreditsEntry sCreditsEntry_AkihitoTomisawa = {11, sCreditsText_AkihitoTomisawa};
+static const struct CreditsEntry sCreditsEntry_HirokiEnomoto = {11, sCreditsText_HirokiEnomoto};
+static const struct CreditsEntry sCreditsEntry_KazuyukiTerada = {11, sCreditsText_KazuyukiTerada};
+static const struct CreditsEntry sCreditsEntry_YuriSakurai = {11, sCreditsText_YuriSakurai};
+static const struct CreditsEntry sCreditsEntry_HiromiSagawa = {11, sCreditsText_HiromiSagawa};
+static const struct CreditsEntry sCreditsEntry_KenjiTominaga = {11, sCreditsText_KenjiTominaga};
+static const struct CreditsEntry sCreditsEntry_YoshioTajiri = {11, sCreditsText_YoshioTajiri};
+static const struct CreditsEntry sCreditsEntry_TeikoSasaki = {11, sCreditsText_TeikoSasaki};
+static const struct CreditsEntry sCreditsEntry_SachikoHamano = {11, sCreditsText_SachikoHamano};
+static const struct CreditsEntry sCreditsEntry_ChieMatsumiya = {11, sCreditsText_ChieMatsumiya};
+static const struct CreditsEntry sCreditsEntry_AkikoShinozaki = {11, sCreditsText_AkikoShinozaki};
+static const struct CreditsEntry sCreditsEntry_AtsukoFujii = {11, sCreditsText_AtsukoFujii};
+static const struct CreditsEntry sCreditsEntry_NCLSuperMarioClub = {11, sCreditsText_NCLSuperMarioClub};
+static const struct CreditsEntry sCreditsEntry_AtsushiTada = {11, sCreditsText_AtsushiTada};
+static const struct CreditsEntry sCreditsEntry_TakahiroOhnishi = {11, sCreditsText_TakahiroOhnishi};
+static const struct CreditsEntry sCreditsEntry_NorihideOkamura = {11, sCreditsText_NorihideOkamura};
+static const struct CreditsEntry sCreditsEntry_HiroNakamura = {11, sCreditsText_HiroNakamura};
+static const struct CreditsEntry sCreditsEntry_HiroyukiUesugi = {11, sCreditsText_HiroyukiUesugi};
+static const struct CreditsEntry sCreditsEntry_TerukiMurakawa = {11, sCreditsText_TerukiMurakawa};
+static const struct CreditsEntry sCreditsEntry_AkiraKinashi = {11, sCreditsText_AkiraKinashi};
+static const struct CreditsEntry sCreditsEntry_MichikoTakizawa = {11, sCreditsText_MichikoTakizawa};
+static const struct CreditsEntry sCreditsEntry_MakikoTakada = {11, sCreditsText_MakikoTakada};
+static const struct CreditsEntry sCreditsEntry_TakanaoKondo = {11, sCreditsText_TakanaoKondo};
+static const struct CreditsEntry sCreditsEntry_AiMashima = {11, sCreditsText_AiMashima};
+static const struct CreditsEntry sCreditsEntry_GakujiNomoto = {11, sCreditsText_GakujiNomoto};
+static const struct CreditsEntry sCreditsEntry_TakehiroIzushi = {11, sCreditsText_TakehiroIzushi};
+static const struct CreditsEntry sCreditsEntry_HitoshiYamagami = {11, sCreditsText_HitoshiYamagami};
+static const struct CreditsEntry sCreditsEntry_KyokoWatanabe = {11, sCreditsText_KyokoWatanabe};
+static const struct CreditsEntry sCreditsEntry_TakaoNakano = {11, sCreditsText_TakaoNakano};
+static const struct CreditsEntry sCreditsEntry_HiroyukiJinnai = {11, sCreditsText_HiroyukiJinnai};
+static const struct CreditsEntry sCreditsEntry_HiroakiTsuru = {11, sCreditsText_HiroakiTsuru};
+static const struct CreditsEntry sCreditsEntry_TsunekazIshihara = {11, sCreditsText_TsunekazIshihara};
+static const struct CreditsEntry sCreditsEntry_SatoruIwata = {11, sCreditsText_SatoruIwata};
+static const struct CreditsEntry sCreditsEntry_KazuyaSuyama = {11, sCreditsText_KazuyaSuyama};
+static const struct CreditsEntry sCreditsEntry_SatoshiMitsuhara = {11, sCreditsText_SatoshiMitsuhara};
+static const struct CreditsEntry sCreditsEntry_JapanBrailleLibrary = {9, sCreditsText_JapanBrailleLibrary};
+static const struct CreditsEntry sCreditsEntry_TomotakaKomura = {11, sCreditsText_TomotakaKomura};
+static const struct CreditsEntry sCreditsEntry_MikikoOhashi = {11, sCreditsText_MikikoOhashi};
+static const struct CreditsEntry sCreditsEntry_EnglishVersion = {0, sCreditsText_EnglishVersion};
+static const struct CreditsEntry sCreditsEntry_Translator = {0, sCreditsText_Translator};
+static const struct CreditsEntry sCreditsEntry_ProductSupport = {0, sCreditsText_ProductSupport};
+static const struct CreditsEntry sCreditsEntry_Artwork = {0, sCreditsText_Artwork};
+static const struct CreditsEntry sCreditsEntry_TextEditor = {0, sCreditsText_TextEditor};
+static const struct CreditsEntry sCreditsEntry_NOAProductTesting = {0, sCreditsText_NOAProductTesting};
+static const struct CreditsEntry sCreditsEntry_GraphicDesigners = {0, sCreditsText_GraphicDesigners};
+static const struct CreditsEntry sCreditsEntry_SethMcMahill = {0, sCreditsText_SethMcMahill};
+static const struct CreditsEntry sCreditsEntry_NobOgasawara = {0, sCreditsText_NobOgasawara};
+static const struct CreditsEntry sCreditsEntry_SouichiYamamoto = {0, sCreditsText_SouichiYamamoto};
+static const struct CreditsEntry sCreditsEntry_MasanoriFunakoshi = {0, sCreditsText_MasanoriFunakoshi};
+static const struct CreditsEntry sCreditsEntry_KazuhiroFujihara = {0, sCreditsText_KazuhiroFujihara};
+static const struct CreditsEntry sCreditsEntry_KimikoNakamichi = {0, sCreditsText_KimikoNakamichi};
+static const struct CreditsEntry sCreditsEntry_DaisukeHara = {0, sCreditsText_DaisukeHara};
+static const struct CreditsEntry sCreditsEntry_AtsushiOkada = {0, sCreditsText_AtsushiOkada};
+static const struct CreditsEntry sCreditsEntry_TeresaLillygren = {0, sCreditsText_TeresaLillygren};
+static const struct CreditsEntry sCreditsEntry_ThomasHertzog = {0, sCreditsText_ThomasHertzog};
+static const struct CreditsEntry sCreditsEntry_EdRidgeway = {0, sCreditsText_EdRidgeway};
+static const struct CreditsEntry sCreditsEntry_NationalFederationBlind = {0, sCreditsText_NationalFederationBlind};
+static const struct CreditsEntry sCreditsEntry_PatriciaAMaurer = {0, sCreditsText_PatriciaAMaurer};
+static const struct CreditsEntry sCreditsEntry_SayokoBlodgettFord = {0, sCreditsText_SayokoBlodgettFord};
+static const struct CreditsEntry sCreditsEntry_NicolaPrattBarlow = {0, sCreditsText_NicolaPrattBarlow};
+static const struct CreditsEntry sCreditsEntry_KojiUyama = {0, sCreditsText_KojiUyama};
+static const struct CreditsEntry sCreditsEntry_AnthonyHowitt = {0, sCreditsText_AnthonyHowitt};
+static const struct CreditsEntry sCreditsEntry_GailTilden = {0, sCreditsText_GailTilden};
+static const struct CreditsEntry sCreditsEntry_EuropeanBlindUnion = {0, sCreditsText_EuropeanBlindUnion};
+static const struct CreditsEntry sCreditsEntry_AustralianBrailleAuthority = {0, sCreditsText_AustralianBrailleAuthority};
+static const struct CreditsEntry sCreditsEntry_RoyalNewZealandFederationBlind = {0, sCreditsText_RoyalNewZealandFederationBlind};
 
 #define ENTRIES_PER_PAGE 5
-#define _ sCreditsEntry_EmptyString
-static const struct CreditsEntry *const sCreditsEntryPointerTable[][ENTRIES_PER_PAGE] =
+#define _ &sCreditsEntry_EmptyString
+static const struct CreditsEntry *const sCreditsEntryPointerTable[PAGE_COUNT][ENTRIES_PER_PAGE] =
 {
-    {
+    [PAGE_TITLE] = {
         _,
-        CreditsVersion,
-        sCreditsEntry_Credits,
+        &sCreditsEntry_PkmnVersion,
+        &sCreditsEntry_Credits,
         _,
         _
     },
-    {
+    [PAGE_DIRECTOR] = {
         _,
-        sCreditsEntry_Director,
-        sCreditsEntry_JunichiMasuda,
-        _,
-        _,
-    },
-    {
-        _,
-        sCreditsEntry_ArtDirector,
-        sCreditsEntry_KenSugimori,
+        &sCreditsEntry_Director,
+        &sCreditsEntry_JunichiMasuda,
         _,
         _,
     },
-    {
+    [PAGE_ART_DIRECTOR] = {
         _,
-        sCreditsEntry_BattleDirector,
-        sCreditsEntry_ShigekiMorimoto,
-        _,
-        _,
-    },
-    {
-        _,
-        sCreditsEntry_MainProgrammer,
-        sCreditsEntry_TetsuyaWatanabe,
+        &sCreditsEntry_ArtDirector,
+        &sCreditsEntry_KenSugimori,
         _,
         _,
     },
-    {
-        sCreditsEntry_BattleSystemPgrms,
-        sCreditsEntry_HisashiSogabe,
-        sCreditsEntry_FieldSystemPgrms,
-        CreditsTamada,
+    [PAGE_BATTLE_DIRECTOR] = {
         _,
-    },
-    {
-        sCreditsEntry_Programmers,
-        sCreditsEntry_AkitoMori,
-        sCreditsEntry_KeitaKagaya,
-        sCreditsEntry_YoshinoriMatsuda,
-        _,
-    },
-    {
-        sCreditsEntry_Programmers,
-        sCreditsEntry_HiroyukiNakamura,
-        sCreditsEntry_MasaoTaya,
-        sCreditsEntry_SatoshiNohara,
-        _,
-    },
-    {
-        sCreditsEntry_Programmers,
-        sCreditsEntry_TomomichiOhta,
-        sCreditsEntry_MiyukiIwasawa,
-        sCreditsEntry_TakenoriOhta,
-        _,
-    },
-    {
-        _,
-        sCreditsEntry_MainGraphicDesigner,
-        sCreditsEntry_HironobuYoshida,
+        &sCreditsEntry_BattleDirector,
+        &sCreditsEntry_ShigekiMorimoto,
         _,
         _,
     },
-    {
-        CreditsPOKeMONGraphicDesigners,
-        sCreditsEntry_KenSugimori,
-        sCreditsEntry_HironobuYoshida,
+    [PAGE_MAIN_PROGRAMMER] = {
+        _,
+        &sCreditsEntry_MainProgrammer,
+        &sCreditsEntry_TetsuyaWatanabe,
         _,
         _,
     },
-    {
-        CreditsPOKeMONGraphicDesigners,
-        sCreditsEntry_MotofumiFujiwara,
-        sCreditsEntry_SatoshiOhta,
-        sCreditsEntry_AsukaIwashita,
+    [PAGE_BATTLE_SYSTEM_PROGRAMMER] = {
+        &sCreditsEntry_BattleSystemPgrms,
+        &sCreditsEntry_HisashiSogabe,
+        &sCreditsEntry_FieldSystemPgrms,
+        &sCreditsEntry_SousukeTamada,
         _,
     },
-    {
-        CreditsPOKeMONGraphicDesigners,
-        sCreditsEntry_AimiTomita,
-        sCreditsEntry_TakaoUnno,
-        sCreditsEntry_KanakoEo,
+    [PAGE_PROGRAMMERS_1] = {
+        &sCreditsEntry_Programmers,
+        &sCreditsEntry_AkitoMori,
+        &sCreditsEntry_KeitaKagaya,
+        &sCreditsEntry_YoshinoriMatsuda,
         _,
     },
-    {
-        sCreditsEntry_PkmnDesigners,
-        sCreditsEntry_ShigekiMorimoto,
-        sCreditsEntry_JunOkutani,
-        sCreditsEntry_AtsukoNishida,
+    [PAGE_PROGRAMMERS_2] = {
+        &sCreditsEntry_Programmers,
+        &sCreditsEntry_HiroyukiNakamura,
+        &sCreditsEntry_MasaoTaya,
+        &sCreditsEntry_SatoshiNohara,
         _,
     },
-    {
-        sCreditsEntry_PkmnDesigners,
-        sCreditsEntry_MuneoSaito,
-        sCreditsEntry_RenaYoshikawa,
-        _,
-        _,
-    },
-    {
-        sCreditsEntry_MusicComposition,
-        sCreditsEntry_GoIchinose,
-        sCreditsEntry_MorikazuAoki,
-        sCreditsEntry_JunichiMasuda,
+    [PAGE_PROGRAMMERS_3] = {
+        &sCreditsEntry_Programmers,
+        &sCreditsEntry_TomomichiOhta,
+        &sCreditsEntry_MiyukiIwasawa,
+        &sCreditsEntry_TakenoriOhta,
         _,
     },
-    {
+    [PAGE_MAIN_GRAPHICS_DESIGNER] = {
         _,
-        sCreditsEntry_SoundEffectsAndPkmnVoices,
-        sCreditsEntry_MorikazuAoki,
+        &sCreditsEntry_MainGraphicDesigner,
+        &sCreditsEntry_HironobuYoshida,
         _,
         _,
     },
-    {
-        sCreditsEntry_GameDesigners,
-        sCreditsEntry_JunichiMasuda,
-        sCreditsEntry_ShigekiMorimoto,
-        sCreditsEntry_KojiNishino,
-        _,
-    },
-    {
-        sCreditsEntry_GameDesigners,
-        sCreditsEntry_KenjiMatsushima,
-        sCreditsEntry_TetsujiOhta,
-        sCreditsEntry_HitomiSato,
-        sCreditsEntry_TakeshiKawachimaru,
-    },
-    {
-        sCreditsEntry_GameDesigners,
-        sCreditsEntry_TeruyukiShimoyamada,
-        sCreditsEntry_ShigeruOhmori,
-        sCreditsEntry_TadashiTakahashi,
-        _,
-    },
-    {
-        sCreditsEntry_ScenarioPlot,
-        sCreditsEntry_JunichiMasuda,
-        sCreditsEntry_AkihitoTomisawa,
-        sCreditsEntry_KojiNishino,
-        _,
-    },
-    {
-        sCreditsEntry_Scenario,
-        sCreditsEntry_ToshinobuMatsumiya,
-        sCreditsEntry_AkihitoTomisawa,
+    [PAGE_POKEMON_GRAPHIC_DESIGNERS_1] = {
+        &sCreditsEntry_PkmnGraphicDesigners,
+        &sCreditsEntry_KenSugimori,
+        &sCreditsEntry_HironobuYoshida,
         _,
         _,
     },
-    {
-        sCreditsEntry_ScriptDesigners,
-        sCreditsEntry_SatoshiNohara,
-        sCreditsEntry_TetsujiOhta,
-        sCreditsEntry_TomomichiOhta,
+    [PAGE_POKEMON_GRAPHIC_DESIGNERS_2] = {
+        &sCreditsEntry_PkmnGraphicDesigners,
+        &sCreditsEntry_MotofumiFujiwara,
+        &sCreditsEntry_SatoshiOhta,
+        &sCreditsEntry_AsukaIwashita,
         _,
     },
-    {
-        sCreditsEntry_MapDesigners,
-        sCreditsEntry_ShigeruOhmori,
-        sCreditsEntry_TetsujiOhta,
-        sCreditsEntry_KojiNishino,
+    [PAGE_POKEMON_GRAPHIC_DESIGNERS_3] = {
+        &sCreditsEntry_PkmnGraphicDesigners,
+        &sCreditsEntry_AimiTomita,
+        &sCreditsEntry_TakaoUnno,
+        &sCreditsEntry_KanakoEo,
         _,
     },
-    {
-        sCreditsEntry_MapDataDesigners,
-        sCreditsEntry_TetsujiOhta,
-        sCreditsEntry_TadashiTakahashi,
-        _,
+    [PAGE_POKEMON_DESIGNERS_1] = {
+        &sCreditsEntry_PkmnDesigners,
+        &sCreditsEntry_ShigekiMorimoto,
+        &sCreditsEntry_JunOkutani,
+        &sCreditsEntry_AtsukoNishida,
         _,
     },
-    {
-        sCreditsEntry_ParametricDesigners,
-        sCreditsEntry_KojiNishino,
-        sCreditsEntry_ShigekiMorimoto,
-        sCreditsEntry_TetsujiOhta,
-        sCreditsEntry_TeruyukiShimoyamada,
-    },
-    {
-        _,
-        sCreditsEntry_PokedexText,
-        sCreditsEntry_KenjiMatsushima,
+    [PAGE_POKEMON_DESIGNERS_2] = {
+        &sCreditsEntry_PkmnDesigners,
+        &sCreditsEntry_MuneoSaito,
+        &sCreditsEntry_RenaYoshikawa,
         _,
         _,
     },
-    {
-        sCreditsEntry_EnvAndToolPgrms,
-        sCreditsEntry_HisashiSogabe,
-        CreditsTamada,
-        sCreditsEntry_HiroyukiNakamura,
-        sCreditsEntry_AkitoMori,
-    },
-    {
-        sCreditsEntry_NCLProductTesting,
-        sCreditsEntry_NCLSuperMarioClub,
-        sCreditsEntry_AtsushiTada,
-        sCreditsEntry_TakahiroOhnishi,
-        sCreditsEntry_NorihideOkamura,
-    },
-    {
-        sCreditsEntry_SpecialThanks,
-        sCreditsEntry_KenjiTominaga,
-        sCreditsEntry_YoshioTajiri,
-        sCreditsEntry_TeikoSasaki,
+    [PAGE_MUSIC_COMPOSITION] = {
+        &sCreditsEntry_MusicComposition,
+        &sCreditsEntry_GoIchinose,
+        &sCreditsEntry_MorikazuAoki,
+        &sCreditsEntry_JunichiMasuda,
         _,
     },
-    {
-        sCreditsEntry_SpecialThanks,
-        sCreditsEntry_SachikoHamano,
-        sCreditsEntry_ChieMatsumiya,
-        sCreditsEntry_AkikoShinozaki,
-        CreditsFujii,
-    },
-    {
-        sCreditsEntry_SpecialThanks,
-        sCreditsEntry_KazuyaSuyama,
-        sCreditsEntry_SatoshiMitsuhara,
-        sCreditsEntry_TomotakaKomura,
-        CreditsOhashi,
-    },
-    {
-        sCreditsEntry_SpecialThanks,
-        sCreditsEntry_MichikoTakizawa,
-        sCreditsEntry_MakikoTakada,
-        sCreditsEntry_TakanaoKondo,
-        sCreditsEntry_AiMashima,
-    },
-    {
-        sCreditsEntry_InfoSupervisors,
-        sCreditsEntry_HirokiEnomoto,
-        sCreditsEntry_KazuyukiTerada,
-        sCreditsEntry_YuriSakurai,
-        sCreditsEntry_HiromiSagawa,
-    },
-    {
-        sCreditsEntry_Coordinators,
-        sCreditsEntry_KyokoWatanabe,
-        sCreditsEntry_TakaoNakano,
+    [PAGE_SOUND_EFFECTS] = {
+        _,
+        &sCreditsEntry_SoundEffectsAndPkmnVoices,
+        &sCreditsEntry_MorikazuAoki,
         _,
         _,
     },
-    {
-        sCreditsEntry_TaskManagers,
-        sCreditsEntry_HitoshiYamagami,
-        sCreditsEntry_GakujiNomoto,
+    [PAGE_GAME_DESIGNERS_1] = {
+        &sCreditsEntry_GameDesigners,
+        &sCreditsEntry_JunichiMasuda,
+        &sCreditsEntry_ShigekiMorimoto,
+        &sCreditsEntry_KojiNishino,
+        _,
+    },
+    [PAGE_GAME_DESIGNERS_2] = {
+        &sCreditsEntry_GameDesigners,
+        &sCreditsEntry_KenjiMatsushima,
+        &sCreditsEntry_TetsujiOhta,
+        &sCreditsEntry_HitomiSato,
+        &sCreditsEntry_TakeshiKawachimaru,
+    },
+    [PAGE_GAME_DESIGNERS_3] = {
+        &sCreditsEntry_GameDesigners,
+        &sCreditsEntry_TeruyukiShimoyamada,
+        &sCreditsEntry_ShigeruOhmori,
+        &sCreditsEntry_TadashiTakahashi,
+        _,
+    },
+    [PAGE_SCENARIO_PLOT] = {
+        &sCreditsEntry_ScenarioPlot,
+        &sCreditsEntry_JunichiMasuda,
+        &sCreditsEntry_AkihitoTomisawa,
+        &sCreditsEntry_KojiNishino,
+        _,
+    },
+    [PAGE_SCENARIO] = {
+        &sCreditsEntry_Scenario,
+        &sCreditsEntry_ToshinobuMatsumiya,
+        &sCreditsEntry_AkihitoTomisawa,
         _,
         _,
     },
-    {
-        sCreditsEntry_Producers,
-        sCreditsEntry_HiroyukiJinnai,
-        sCreditsEntry_TakehiroIzushi,
-        sCreditsEntry_HiroakiTsuru,
+    [PAGE_SCRIPT_DESIGNERS] = {
+        &sCreditsEntry_ScriptDesigners,
+        &sCreditsEntry_SatoshiNohara,
+        &sCreditsEntry_TetsujiOhta,
+        &sCreditsEntry_TomomichiOhta,
         _,
     },
-    {
-        _,
-        sCreditsEntry_ExecutiveDirector,
-        sCreditsEntry_SatoshiTajiri,
-        _,
-        _,
-    },
-    {
-        _,
-        sCreditsEntry_ExecProducers,
-        sCreditsEntry_SatoruIwata,
-        _,
+    [PAGE_MAP_DESIGNERS] = {
+        &sCreditsEntry_MapDesigners,
+        &sCreditsEntry_ShigeruOhmori,
+        &sCreditsEntry_TetsujiOhta,
+        &sCreditsEntry_KojiNishino,
         _,
     },
-    {
-        _,
-        sCreditsEntry_ExecProducers,
-        sCreditsEntry_TsunekazIshihara,
+    [PAGE_MAP_DATA_DESIGNERS] = {
+        &sCreditsEntry_MapDataDesigners,
+        &sCreditsEntry_TetsujiOhta,
+        &sCreditsEntry_TadashiTakahashi,
         _,
         _,
     },
-    {
-        sCreditsEntry_EnglishVersion,
-        sCreditsEntry_HiroNakamura,
-        sCreditsEntry_SethMcMahill,
+    [PAGE_PARAMETRIC_DESIGNERS] = {
+        &sCreditsEntry_ParametricDesigners,
+        &sCreditsEntry_KojiNishino,
+        &sCreditsEntry_ShigekiMorimoto,
+        &sCreditsEntry_TetsujiOhta,
+        &sCreditsEntry_TeruyukiShimoyamada,
+    },
+    [PAGE_POKEDEX_TEXT] = {
+        _,
+        &sCreditsEntry_PokedexText,
+        &sCreditsEntry_KenjiMatsushima,
         _,
         _,
     },
-    {
+    [PAGE_ENVIRONMENT_TOOLS] = {
+        &sCreditsEntry_EnvAndToolPgrms,
+        &sCreditsEntry_HisashiSogabe,
+        &sCreditsEntry_SousukeTamada,
+        &sCreditsEntry_HiroyukiNakamura,
+        &sCreditsEntry_AkitoMori,
+    },
+    [PAGE_PRODUCT_TESTING] = {
+        &sCreditsEntry_NCLProductTesting,
+        &sCreditsEntry_NCLSuperMarioClub,
+        &sCreditsEntry_AtsushiTada,
+        &sCreditsEntry_TakahiroOhnishi,
+        &sCreditsEntry_NorihideOkamura,
+    },
+    [PAGE_SPECIAL_THANKS] = {
+        &sCreditsEntry_SpecialThanks,
+        &sCreditsEntry_KenjiTominaga,
+        &sCreditsEntry_YoshioTajiri,
+        &sCreditsEntry_TeikoSasaki,
         _,
-        sCreditsEntry_Translator,
-        sCreditsEntry_NobOgasawara,
+    },
+    [PAGE_SPECIAL_THANKS_1] = {
+        &sCreditsEntry_SpecialThanks,
+        &sCreditsEntry_SachikoHamano,
+        &sCreditsEntry_ChieMatsumiya,
+        &sCreditsEntry_AkikoShinozaki,
+        &sCreditsEntry_AtsukoFujii,
+    },
+    [PAGE_SPECIAL_THANKS_2] = {
+        &sCreditsEntry_SpecialThanks,
+        &sCreditsEntry_KazuyaSuyama,
+        &sCreditsEntry_SatoshiMitsuhara,
+        &sCreditsEntry_TomotakaKomura,
+        &sCreditsEntry_MikikoOhashi,
+    },
+    [PAGE_SPECIAL_THANKS_3] = {
+        &sCreditsEntry_SpecialThanks,
+        &sCreditsEntry_MichikoTakizawa,
+        &sCreditsEntry_MakikoTakada,
+        &sCreditsEntry_TakanaoKondo,
+        &sCreditsEntry_AiMashima,
+    },
+    [PAGE_INFORMATION_SUPERVISORS] = {
+        &sCreditsEntry_InfoSupervisors,
+        &sCreditsEntry_HirokiEnomoto,
+        &sCreditsEntry_KazuyukiTerada,
+        &sCreditsEntry_YuriSakurai,
+        &sCreditsEntry_HiromiSagawa,
+    },
+    [PAGE_COORDINATORS] = {
+        &sCreditsEntry_Coordinators,
+        &sCreditsEntry_KyokoWatanabe,
+        &sCreditsEntry_TakaoNakano,
         _,
         _,
     },
-    {
-        sCreditsEntry_Programmers,
-        sCreditsEntry_TerukiMurakawa,
-        sCreditsEntry_SouichiYamamoto,
-        CreditsFunakoshi,
-        sCreditsEntry_AkiraKinashi,
-    },
-    {
-        sCreditsEntry_GraphicDesigners,
-        sCreditsEntry_SouichiYamamoto,
-        sCreditsEntry_AkiraKinashi,
+    [PAGE_TASK_MANAGERS] = {
+        &sCreditsEntry_TaskManagers,
+        &sCreditsEntry_HitoshiYamagami,
+        &sCreditsEntry_GakujiNomoto,
         _,
         _,
     },
-    {
-        CreditsProductSupport,
-        sCreditsEntry_KimikoNakamichi,
-        CreditsHara,
+    [PAGE_PRODUCERS] = {
+        &sCreditsEntry_Producers,
+        &sCreditsEntry_HiroyukiJinnai,
+        &sCreditsEntry_TakehiroIzushi,
+        &sCreditsEntry_HiroakiTsuru,
+        _,
+    },
+    [PAGE_EXECUTIVE_DIRECTOR] = {
+        _,
+        &sCreditsEntry_ExecutiveDirector,
+        &sCreditsEntry_SatoshiTajiri,
         _,
         _,
     },
-    {
+    [PAGE_EXECUTIVE_PRODUCERS_1] = {
         _,
-        sCreditsEntry_Artwork,
-        CreditsOkada,
-        _,
-        _,
-    },
-    {
-        _,
-        sCreditsEntry_TextEditor,
-        sCreditsEntry_TeresaLillygren,
+        &sCreditsEntry_ExecProducers,
+        &sCreditsEntry_SatoruIwata,
         _,
         _,
     },
-    {
-        sCreditsEntry_NOAProductTesting,
-        sCreditsEntry_ThomasHertzog,
-        CreditsRidgeway,
+    [PAGE_EXECUTIVE_PRODUCERS_2] = {
+        _,
+        &sCreditsEntry_ExecProducers,
+        &sCreditsEntry_TsunekazIshihara,
         _,
         _,
     },
-    {
-        sCreditsEntry_BrailleCodeCheck,
-        sCreditsEntry_NationalFederationBlind,
-        sCreditsEntry_PatriciaAMaurer,
-        sCreditsEntry_JapanBrailleLibrary,
-        sCreditsEntry_EuropeanBlindUnion,
-    },
-    {
-        sCreditsEntry_BrailleCodeCheck,
-        sCreditsEntry_AustralianBrailleAuthority,
-        sCreditsEntry_RoyalNewZealandFederationBlind,
+    [PAGE_TRANSLATION_COORDINATOR] = {
+        &sCreditsEntry_EnglishVersion,
+        &sCreditsEntry_HiroNakamura,
+        &sCreditsEntry_SethMcMahill,
         _,
         _,
     },
-    {
-        sCreditsEntry_SpecialThanks,
-        CreditsFord,
-        sCreditsEntry_NicolaPrattBarlow,
-        sCreditsEntry_HiroyukiUesugi,
-        CreditsUyama,
+    [PAGE_TRANSLATORS] = {
+        _,
+        &sCreditsEntry_Translator,
+        &sCreditsEntry_NobOgasawara,
+        _,
+        _,
     },
-    {
-        sCreditsEntry_SpecialThanks,
-        CreditsHowitt,
-        CreditsTilden,
-        CreditsFujihara,
+    [PAGE_PROGRAMMERS] = {
+        &sCreditsEntry_Programmers,
+        &sCreditsEntry_TerukiMurakawa,
+        &sCreditsEntry_SouichiYamamoto,
+        &sCreditsEntry_MasanoriFunakoshi,
+        &sCreditsEntry_AkiraKinashi,
+    },
+    [PAGE_GRAPHIC_DESIGNERS] = {
+        &sCreditsEntry_GraphicDesigners,
+        &sCreditsEntry_SouichiYamamoto,
+        &sCreditsEntry_AkiraKinashi,
+        _,
+        _,
+    },
+    [PAGE_PRODUCT_SUPPORT] = {
+        &sCreditsEntry_ProductSupport,
+        &sCreditsEntry_KimikoNakamichi,
+        &sCreditsEntry_DaisukeHara,
+        _,
+        _,
+    },
+    [PAGE_ARTWORK] = {
+        _,
+        &sCreditsEntry_Artwork,
+        &sCreditsEntry_AtsushiOkada,
+        _,
+        _,
+    },
+    [PAGE_TEXT_EDITOR] = {
+        _,
+        &sCreditsEntry_TextEditor,
+        &sCreditsEntry_TeresaLillygren,
+        _,
+        _,
+    },
+    [PAGE_NOA_TESTING] = {
+        &sCreditsEntry_NOAProductTesting,
+        &sCreditsEntry_ThomasHertzog,
+        &sCreditsEntry_EdRidgeway,
+        _,
+        _,
+    },
+    [PAGE_BRAILLE_CODE_CHECK_1] = {
+        &sCreditsEntry_BrailleCodeCheck,
+        &sCreditsEntry_NationalFederationBlind,
+        &sCreditsEntry_PatriciaAMaurer,
+        &sCreditsEntry_JapanBrailleLibrary,
+        &sCreditsEntry_EuropeanBlindUnion,
+    },
+    [PAGE_BRAILLE_CODE_CHECK_2] = {
+        &sCreditsEntry_BrailleCodeCheck,
+        &sCreditsEntry_AustralianBrailleAuthority,
+        &sCreditsEntry_RoyalNewZealandFederationBlind,
+        _,
+        _,
+    },
+    [PAGE_SPECIAL_THANKS_4] = {
+        &sCreditsEntry_SpecialThanks,
+        &sCreditsEntry_SayokoBlodgettFord,
+        &sCreditsEntry_NicolaPrattBarlow,
+        &sCreditsEntry_HiroyukiUesugi,
+        &sCreditsEntry_KojiUyama,
+    },
+    [PAGE_SPECIAL_THANKS_5] = {
+        &sCreditsEntry_SpecialThanks,
+        &sCreditsEntry_AnthonyHowitt,
+        &sCreditsEntry_GailTilden,
+        &sCreditsEntry_KazuhiroFujihara,
         _,
     },
 };
