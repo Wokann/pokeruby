@@ -7,10 +7,10 @@ CaveOfOrigin_B4F_Text_GroudonSettlesIntoSleep:: @ 81B5009
 	.string "GROUDON wurde offensichtlich\n"
 	.string "wieder in Schlaf versetzt...$"
 
-UnknownString_81B503D: @ 81B503D
+Text_MaxieThis: @ 81B503D
 	.string "MARC: Das...$"
 
-UnknownString_81B504C: @ 81B504C
+Text_MaxieThisIsGoodbye: @ 81B504C
 	.string "MARC: ... ... ... ... ... ...\n"
 	.string "... ... ... ... ... ... ... ...\p"
 	.string "Das heißt wohl Goodbye. Das ist das\n"
