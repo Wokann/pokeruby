@@ -2502,13 +2502,13 @@ static void SetMixedPokeNews(struct PokeNews player1[POKE_NEWS_COUNT], struct Po
 
 static void InitTryMixPokeNewsShow(struct PokeNews *dest[POKE_NEWS_COUNT], struct PokeNews *src[POKE_NEWS_COUNT])
 {
-    struct PokeNews *ptr1;
-    struct PokeNews *ptr2;
+    struct PokeNews *destNews;
+    struct PokeNews *srcNews;
 
-    ptr1 = dest[0];
-    ptr2 = src[0];
-    ptr2 += sTVShowMixingCurSlot;
-    TryMixPokeNewsShow(ptr1, ptr2, sCurTVShowSlot);
+    destNews = dest[0];
+    srcNews = src[0];
+    srcNews += sTVShowMixingCurSlot;
+    TryMixPokeNewsShow(destNews, srcNews, sCurTVShowSlot);
 }
 
 static bool8 TryMixPokeNewsShow(struct PokeNews *dest, struct PokeNews *src, s8 slot)

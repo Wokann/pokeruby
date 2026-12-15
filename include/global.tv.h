@@ -7,8 +7,7 @@ struct TVShowCommon
 {
     /*0x00*/ u8 kind;
     /*0x01*/ bool8 active;
-    /*0x02*/ u8 pad02[20];
-    /*0x16*/ u16 var16[3];
+    /*0x02*/ u8 data[26];
     /*0x1C*/ u8 srcTrainerId3Lo;
     /*0x1D*/ u8 srcTrainerId3Hi;
     /*0x1E*/ u8 srcTrainerId2Lo;
@@ -88,7 +87,7 @@ struct TVShowBravoTrainerPokemonProfiles
     /*0x13*/ u8 contestCategory:3;
     /*0x13*/ u8 contestRank:2;
     /*0x13*/ u8 contestResult:2;
-    /*0x13*/ u8 var13_7:1;
+    /*0x13*/ u8 padding:1;
     /*0x14*/ u16 move;
     /*0x16*/ u8 playerName[PLAYER_NAME_LENGTH + 1];
     /*0x1E*/ u8 language;
