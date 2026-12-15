@@ -137,10 +137,6 @@ struct UsePokeblockSession {
     /*0x66*/ s16 pokeblockStatBoosts[CONDITION_COUNT];
 };
 
-struct UnkPokenavStruct_Sub3 {
-    /*0x00*/s16 unk0;
-};
-
 struct PokenavMonListItem {
     /*0x0*/ u8 data;
     /*0x1*/ u8 boxId;
@@ -154,7 +150,7 @@ struct PokenavState {
     /*0x0300*/ void (*currentMenuCb1)(void);
     /*0x0304*/ u16 callbackStep;
     /*0x0306*/ u16 loadState;
-    /*0x0306*/ int palettes;
+    /*0x0308*/ int palettes;
     /*0x030C*/ s16 menuHeaderYOffset;
     /*0x030E*/ s8 menuOptionRowCount;
     /*0x030F*/ u8 menuOptionExitStep;
@@ -319,7 +315,120 @@ struct PokenavState {
     /*0x131E4*/ u8 spriteGfxScratchBuffer[0x1000];
 };
 
+enum {
+    GFXTAG_OPTIONS,
+    GFXTAG_LEFT_HEADER,
+    GFXTAG_SUBMENU_LEFT_HEADER,
+    GFXTAG_CONDITION_BALL,
+    GFXTAG_CONDITION_BALL_PLACEHOLDER,
+    GFXTAG_CONDITION_CANCEL,
+    GFXTAG_CONDITION_MON,
+    GFXTAG_RIGHT_ARROW = 9,
+    GFXTAG_LIST_ARROW,
+    GFXTAG_RIBBON_ICONS_BIG,
+    GFXTAG_CONDITION_SPARKLE = 23,
+    GFXTAG_SPINNING_POKENAV,
+    GFXTAG_BLUE_LIGHT,
+    GFXTAG_TRAINER_EYES_NAME,
+    GFXTAG_CONDITION_MON_MARKINGS,
+    GFXTAG_CONDITION_MARKINGS_MENU,
+};
+
+enum {
+    PALTAG_OPTIONS_DEFAULT,
+    PALTAG_OPTIONS_ALT,
+    PALTAG_LEFT_HEADER,
+    PALTAG_LEFT_HEADER_ALT,
+    PALTAG_CONDITION_BALL,
+    PALTAG_CONDITION_CANCEL,
+    PALTAG_CONDITION_MON,
+    PALTAG_LIST_ARROW = 9,
+    PALTAG_RIBBON_ICONS_1,
+    PALTAG_RIBBON_ICONS_2,
+    PALTAG_RIBBON_ICONS_3,
+    PALTAG_RIBBON_ICONS_4,
+    PALTAG_RIBBON_ICONS_5,
+    PALTAG_CONDITION_SPARKLE,
+    PALTAG_SPINNING_POKENAV,
+    PALTAG_BLUE_LIGHT,
+    PALTAG_TRAINER_EYES_NAME,
+    PALTAG_CONDITION_MARKINGS_MENU,
+    PALTAG_CONDITION_MON_MARKINGS = 21,
+};
+
+enum {
+    RIBBON_TILE_NUM_OFFSET,
+    RIBBON_PAL_NUM_OFFSET,
+};
+
 extern struct PokenavState *const gPokenavState;
+extern const u8 gTrainerEyesList_Pal[];
+extern const u16 gMonRibbonListFramePal[];
+extern const u8 gTrainerEyesMisc_Gfx[];
+extern const u16 gConditionSearchResultFramePal[];
+extern const u8 gTrainerEyesMisc_Pal[];
+extern const u16 gPokenavListBackground_Pal[];
+extern const u16 gConditionGraphData_Pal[];
+extern const u32 *const gPokenavCityMaps[][2];
+extern const u16 gPokenavBgDotsPal[];
+extern const u8 *const gPokenavMainMenuDescriptions[];
+extern const u8 *const gPokenavConditionMenuDescriptions[];
+extern const u8 *const gPokenavConditionSearchDescriptions[];
+extern u8 *const gPokenavTileBuffer;
+extern const u8 gPokenavMessageBox_Gfx[];
+extern const u8 gPokenavBgDotsTiles[];
+extern const u8 gPokenavBgDotsTilemap[];
+extern const u8 gPokenavDeviceBgTilemap[];
+extern const u8 gPokenavDeviceBgTiles[];
+extern const u16 gPokenavDeviceBgPal[];
+extern const u16 gPokenavMessageBox_Pal[];
+extern const u8 gPokenavMessageBox_Tilemap[];
+extern void (*const gPokenavListRowPrinters[])(u16, u16);
+extern const u8 gTrainerEyesRematchIcon_Tilemap[][4];
+extern const u8 gTrainerEyesBlankRematchIcon_Tilemap[][8];
+extern const u8 *const gTrainerEyeDescriptions[TRAINER_EYES_COUNT];
+extern const u8 gRibbonIconsSmall_Gfx[];
+extern const u16 gPokenavRibbonsSummary_Pal[];
+extern const u16 gRibbonIconPalettes[][16];
+extern const u16 gRibbonGfxData[][2];
+extern const u8 *const gRibbonDescriptionPointers[][2];
+extern const u8 *const gGiftRibbonDescriptionPointers[][2];
+extern const u16 gMonFrame_Pal[];
+extern const u16 gPokenavRibbonsMonFrame_Pal[];
+extern const struct SpriteTemplate gMenuOptionSpriteTemplate;
+extern const union AffineAnimCmd *const gAffineAnims_MenuOptionZoom[];
+extern const u16 gPokenavMenuOptionBlendAlphas[];
+extern const struct SpriteSheet gSpriteSheet_PokenavBlueLight;
+extern const struct SpritePalette gSpritePalette_PokenavBlueLight;
+extern const struct SpriteTemplate gRematchBlueLightSpriteTemplate;
+extern const struct SpritePalette gLeftHeaderSpritePalettes[];
+extern const struct SpriteTemplate gSubmenuLeftHeaderSpriteTemplate;
+extern const struct SpriteTemplate gSubmenuLeftHeaderAltPaletteSpriteTemplate;
+extern const struct SpriteTemplate gLeftHeaderSpriteTemplate;
+extern const struct SpriteTemplate gTrainerEyesLeftHeaderSpriteTemplate;
+extern const struct SpriteSheet gSpriteSheet_ConditionMonPic;
+extern const struct SpriteTemplate gSpriteTemplate_ConditionMonPic;
+extern const struct SpritePalette gSpritePalette_ConditionMonPic;
+extern const struct SpriteSheet gListArrowSpriteSheets[3];
+extern const struct SpritePalette gListArrowSpritePalette;
+extern const struct SpriteTemplate gSpriteTemplate_RightArrow;
+extern const struct SpriteTemplate gSpriteTemplate_UpDownArrow;
+extern const struct SpriteSheet gSpriteSheets_ConditionSelectionIcon[4];
+extern const struct SpritePalette gSpritePalettes_ConditionSelectionIcon[3];
+extern const struct SpriteTemplate gSpriteTemplate_ConditionSelectionIcon;
+extern const u16 gMonMarkings_Pal[];
+extern const u8 gRibbonIconsBig_Gfx[];
+extern const struct SpriteTemplate gSpriteTemplate_RibbonIconBig;
+extern const struct SpriteSheet gSpriteSheet_ConditionSparkle;
+extern const struct SpritePalette gSpritePalette_ConditionSparkle;
+extern const struct SpriteTemplate gSpriteTemplate_ConditionSparkle;
+extern const s16 gConditionSparkleCoords[MAX_CONDITION_SPARKLES][2];
+extern const u8 gSpinningPokenav_Gfx[];
+extern const struct SpritePalette gSpinningPokenavSpritePalette;
+extern const struct SpriteTemplate gSpinningPokenavSpriteTemplate;
+extern const struct SpritePalette gSpritePalette_TrainerEyesName;
+extern const struct SpriteTemplate gSpriteTemplate_TrainerEyesName;
+extern const u8 gConditionToLineLength[];
 
 bool8 LoadUsePokeblockMenuGfx(void);
 void PrintPokeblockMonNature(void);

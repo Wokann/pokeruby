@@ -282,12 +282,7 @@ $(BATTLEINTERFACEDIR)/battle_bar.4bpp: $(BATTLEINTERFACEDIR)/hpbar_anim_unused.4
 
 PKNAVGFXDIR := graphics/pokenav
 
-$(PKNAVGFXDIR)/condition/search_results.gbapal: $(PKNAVGFXDIR)/condition/search_results.png
-	$(GBAGFX) $< $@ $(GFX_OPTS)
-
 $(PKNAVGFXDIR)/region_map/map.8bpp: GFX_OPTS := -num_tiles 233
-
-$(PKNAVGFXDIR)/device_outline.4bpp: GFX_OPTS := -num_tiles 43
 
 $(PKNAVGFXDIR)/options/options.4bpp: $(PKNAVGFXDIR)/options/hoenn_map.4bpp $(PKNAVGFXDIR)/options/condition.4bpp $(PKNAVGFXDIR)/options/trainers_eyes.4bpp $(PKNAVGFXDIR)/options/ribbons.4bpp $(PKNAVGFXDIR)/options/switch_off.4bpp
 	@cat $(PKNAVGFXDIR)/options/hoenn_map.4bpp $(PKNAVGFXDIR)/options/condition.4bpp $(PKNAVGFXDIR)/options/trainers_eyes.4bpp $(PKNAVGFXDIR)/options/ribbons.4bpp $(PKNAVGFXDIR)/options/switch_off.4bpp >$@

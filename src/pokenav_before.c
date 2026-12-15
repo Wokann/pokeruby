@@ -28,76 +28,6 @@
 #include "pokemon_summary_screen.h"
 #include "constants/game_stat.h"
 #include "pokemon.h"
-struct UnknownPokenav0
-{
-    /* 0x0000 */ u8 var0[0x0300];
-    /* 0x0300 */ void (*currentMenuCb1)(void);
-    /* 0x0304 */ u16 callbackStep;
-    /* 0x0306 */ u16 loadState;
-    /* 0x0308 */ u32 palettes;
-    /* 0x030C */ u8 fill030C[0x6a9f];
-    /* 0x6dab */ u8 isPokenavInitialized;
-    /* 0x6dac */ u8 isLinkActive;
-    /* 0x6dad */ u8 cursorPos;
-    /* 0x6dae */ u8 menuItemCount;
-    /* 0x6daf */ u8 fill6daf[0x3];
-    /* 0x6db2 */ u8 mainMenuItemIds[POKENAV_MENUITEM_MAIN_COUNT];
-    /* 0x6db7 */ u8 fill6db7[0x25];
-    /* 0x6ddc */ s8 mainMenuCursorPos;
-    /* 0x6ddd */ u8 fill6ddd[0x13];
-    /* 0x6df0 */ s8 conditionMenuCursorPos;
-    /* 0x6df1 */ u8 fill6df1[0xB];
-    /* 0x6dfc */ u8 conditionSearchCursorPos;
-    /* 0x6dfd */ u8 fill6dfd[0x17];
-    /* 0x6e14 */ u8 transitionMenuType;
-    /* 0x6e15 */ u8 transitionCursorPos;
-    /* 0x6e16 */ u8 transitionStep;
-    /* 0x6e17 */ u8 transitionGfxId;
-    /* 0x6e18 */ u8 fill6e18[0x78];
-    /* 0x6e90 */ u8 var6e90;
-    /* 0x6e91 */ u8 fill6e91[0x4];
-    /* 0x6e95 */ u8 var6e95;
-    /* 0x6e96 */ u8 var6e96[0x814];
-    /* 0x76AA */ u8 inSearchMode;
-    /* 0x76AB */ u8 fill76AB[0x10BD];
-    /* 0x8768 */ u32 var8768;
-    /* 0x876C */ u8 fill876C[0x2];
-    /* 0x876E */ u8 var876E;
-    /* 0x876F */ u8 fill876F[0x5];
-    /* 0x8774 */ s16 lastListIndex;
-    /* 0x8776 */ u8 fill8776[0x55];
-    /* 0x87CB */ u8 canScrollConditionGraph;
-    /* 0x87CC */ u8 fill87CC[0xC];
-    /* 0x87D8 */ u8 conditionDataId;
-    /* 0x87D9 */ u8 fill87D9[0x1];
-    /* 0x87DA */ s16 conditionListCount;
-    /* 0x87DC */ s16 currIndex;
-    /* 0x87DE */ u8 fill87DE[0x4a];
-    /* 0x8828 */ u8 playerPartyCount;
-    /* 0x8829 */ u8 fill8829[0x07bf];
-    /* 0x8FE8 */ s8 hasAnyRibbons;
-    /* 0x8FE9 */ u8 fill8FE9[0x16];
-    /* 0x8FFF */ u8 var8fff[5];
-    /* 0x9004 */ u8 fill9004[0x340];
-    /* 0x9344 */ u8 needsDraw;
-    /* 0x9345 */ u8 fill9345[0x3b8b];
-    /* 0xced0 */ u32 varCED0;
-    /* 0xced4 */ u8 fillCED4[0x284];
-    /* 0xD158 */ u16 numRegistered;
-    /* 0xD15A */ u8 fillD15A[0x8];
-    /* 0xD162 */ u8 varD162;
-};
-
-struct UnknownPokenav0_1 {
-    u8 fill6dad[0x6dad];
-    s8 cursorPos;
-    s8 menuItemCount;
-};
-
-struct PokenavRibbonIconGfx {
-    u16 baseTile;
-    u8 paletteNum;
-};
 
 enum {
     POKENAV_SCREEN_MENU,
@@ -114,14 +44,14 @@ struct PokenavState *const gPokenavState = (struct PokenavState *)gSharedMem;
 
 u8 *const gPokenavTileBuffer = gTileBuffer;
 
-const u16 gPokenavMessageBox_Pal[] = INCBIN_U16("graphics/pokenav/message.gbapal");
+const u16 gPokenavMessageBox_Pal[] = INCGFX_U16("graphics/pokenav/message.pal", ".gbapal");
 
-const u8 gPokenavMessageBox_Gfx[] = INCBIN_U8("graphics/pokenav/message.4bpp");
-const u8 gPokenavMessageBox_Tilemap[] = INCBIN_U8("graphics/pokenav/message.bin.lz");
-const u16 gPokenavBgDotsPal[] = INCBIN_U16("graphics/pokenav/bg_dots.gbapal");
+const u8 gPokenavMessageBox_Gfx[] = INCGFX_U8("graphics/pokenav/message.png", ".4bpp");
+const u8 gPokenavMessageBox_Tilemap[] = INCGFX_U8("graphics/pokenav/message.bin", ".lz");
+const u16 gPokenavBgDotsPal[] = INCGFX_U16("graphics/pokenav/bg_dots.pal", ".gbapal");
 
-const u8 gPokenavBgDotsTiles[] = INCBIN_U8("graphics/pokenav/bg_dots.4bpp");
-const u8 gPokenavBgDotsTilemap[] = INCBIN_U8("graphics/pokenav/bg_dots.bin.lz");
+const u8 gPokenavBgDotsTiles[] = INCGFX_U8("graphics/pokenav/bg_dots.png", ".4bpp");
+const u8 gPokenavBgDotsTilemap[] = INCGFX_U8("graphics/pokenav/bg_dots.bin", ".lz");
 const u16 gMonFrame_Pal[] = INCBIN_U16("graphics/pokeblock/use_screen/mon_frame_pal.bin");
 
 const u16 gPokenavRibbonsMonFrame_Pal[] = INCBIN_U16("graphics/pokenav/ribbons/mon_frame_pal.bin");
@@ -130,19 +60,19 @@ const u16 gUnknown_083E0164[] = INCBIN_U16("graphics/pokenav/83E0164.bin");//?
 
 const u8 gPokenavOptions_Tilemap[] = INCBIN_U8("graphics/pokenav/options/options.bin");
 const u8 gUsePokeblockNatureWin_Tilemap[] = INCBIN_U8("graphics/pokeblock/use_screen/nature.bin");
-const u16 gConditionGraphData_Pal[] = INCBIN_U16("graphics/pokenav/condition/graph_data.gbapal");
-const u16 gMonRibbonListFramePal[] = INCBIN_U16("graphics/pokenav/ribbons/list_bg.gbapal");
+const u16 gConditionGraphData_Pal[] = INCGFX_U16("graphics/pokenav/condition/graph_data.pal", ".gbapal");
+const u16 gMonRibbonListFramePal[] = INCGFX_U16("graphics/pokenav/ribbons/list_bg.pal", ".gbapal");
 
-const u16 gConditionSearchResultFramePal[] = INCBIN_U16("graphics/pokenav/condition/search_results.gbapal");
+const u16 gConditionSearchResultFramePal[] = INCGFX_U16("graphics/pokenav/condition/search_results.png", ".gbapal");
 
-const u16 gPokenavListBackground_Pal[] = INCBIN_U16("graphics/pokenav/list_background.gbapal");
+const u16 gPokenavListBackground_Pal[] = INCGFX_U16("graphics/pokenav/list_background.pal", ".gbapal");
 
 const u16 gUnknown_083E02D4[] =  INCBIN_U16("graphics/pokenav/83E02D4.bin");//?
 
-const u8 gTrainerEyesList_Pal[] = INCBIN_U8("graphics/pokenav/trainereyes_list.gbapal");
+const u8 gTrainerEyesList_Pal[] = INCGFX_U8("graphics/pokenav/trainereyes_list.pal", ".gbapal");
 const u8 gTrainerEyesMisc_Pal[] = INCBIN_U8("graphics/pokenav/trainereyes_misc_pal.bin");
 
-const u8 gTrainerEyesMisc_Gfx[] = INCBIN_U8("graphics/pokenav/trainereyes_misc.4bpp.lz");
+const u8 gTrainerEyesMisc_Gfx[] = INCGFX_U8("graphics/pokenav/trainereyes_misc.png", ".4bpp.lz");
 
 const u8 gTrainerEyesRematchIcon_Tilemap[][4] =
 {
@@ -154,24 +84,202 @@ const u8 gTrainerEyesBlankRematchIcon_Tilemap[][8] =
     {0x00, 0x40, 0x00, 0x40, 0x81, 0x42, 0x83, 0x42},
 };
 
-const u16 gPokenavRibbonsSummary_Pal[] = INCBIN_U16("graphics/pokenav/ribbons/summary.gbapal");
+const u16 gPokenavRibbonsSummary_Pal[] = INCGFX_U16("graphics/pokenav/ribbons/summary.pal", ".gbapal");
 const u16 gUnknown_083E03C8[] = INCBIN_U16("graphics/pokenav/83E03C8.bin");
-const u8 gRibbonIconsSmall_Gfx[] = INCBIN_U8("graphics/pokenav/ribbons/icons.4bpp.lz");
-const u16 gPokenavDeviceBgPal[] = INCBIN_U16("graphics/pokenav/device_outline.gbapal");
-const u8 gPokenavDeviceBgTiles[] = INCBIN_U8("graphics/pokenav/device_outline.4bpp.lz");
-const u8 gPokenavDeviceBgTilemap[] = INCBIN_U8("graphics/pokenav/device_outline_map.bin.lz");
+const u8 gRibbonIconsSmall_Gfx[] = INCGFX_U8("graphics/pokenav/ribbons/icons.png", ".4bpp.lz");
+const u16 gPokenavDeviceBgPal[] = INCGFX_U16("graphics/pokenav/device_outline.png", ".gbapal");
+const u8 gPokenavDeviceBgTiles[] = INCGFX_U8("graphics/pokenav/device_outline.png", ".4bpp.lz", "-num_tiles 43");
+const u8 gPokenavDeviceBgTilemap[] = INCGFX_U8("graphics/pokenav/device_outline_map.bin", ".lz");
 
 #include "data/region_map/city_map_tilemaps.h"
 
-#ifdef ENGLISH
+#if GERMAN
+#include "data/text/german/ribbon_descriptions.h"
+#else
 #include "data/text/ribbon_descriptions.h"
-#include "data/text/gift_ribbon_descriptions.h"
-#include "data/text/trainer_eye_descriptions_en.h"
-#elif GERMAN
-#include "data/text/ribbon_descriptions_de.h"
-#include "data/text/gift_ribbon_descriptions_de.h"
-#include "data/text/trainer_eye_descriptions_de.h"
 #endif
+
+const u8 *const gRibbonDescriptionPointers[][2] =
+{
+    {gRibbonDescriptionPart1_Champion,      gRibbonDescriptionPart2_Champion},
+    {gRibbonDescriptionPart1_CoolContest,   gRibbonDescriptionPart2_NormalRank},
+    {gRibbonDescriptionPart1_CoolContest,   gRibbonDescriptionPart2_SuperRank},
+    {gRibbonDescriptionPart1_CoolContest,   gRibbonDescriptionPart2_HyperRank},
+    {gRibbonDescriptionPart1_CoolContest,   gRibbonDescriptionPart2_MasterRank},
+    {gRibbonDescriptionPart1_BeautyContest, gRibbonDescriptionPart2_NormalRank},
+    {gRibbonDescriptionPart1_BeautyContest, gRibbonDescriptionPart2_SuperRank},
+    {gRibbonDescriptionPart1_BeautyContest, gRibbonDescriptionPart2_HyperRank},
+    {gRibbonDescriptionPart1_BeautyContest, gRibbonDescriptionPart2_MasterRank},
+    {gRibbonDescriptionPart1_CuteContest,   gRibbonDescriptionPart2_NormalRank},
+    {gRibbonDescriptionPart1_CuteContest,   gRibbonDescriptionPart2_SuperRank},
+    {gRibbonDescriptionPart1_CuteContest,   gRibbonDescriptionPart2_HyperRank},
+    {gRibbonDescriptionPart1_CuteContest,   gRibbonDescriptionPart2_MasterRank},
+    {gRibbonDescriptionPart1_SmartContest,  gRibbonDescriptionPart2_NormalRank},
+    {gRibbonDescriptionPart1_SmartContest,  gRibbonDescriptionPart2_SuperRank},
+    {gRibbonDescriptionPart1_SmartContest,  gRibbonDescriptionPart2_HyperRank},
+    {gRibbonDescriptionPart1_SmartContest,  gRibbonDescriptionPart2_MasterRank},
+    {gRibbonDescriptionPart1_ToughContest,  gRibbonDescriptionPart2_NormalRank},
+    {gRibbonDescriptionPart1_ToughContest,  gRibbonDescriptionPart2_SuperRank},
+    {gRibbonDescriptionPart1_ToughContest,  gRibbonDescriptionPart2_HyperRank},
+    {gRibbonDescriptionPart1_ToughContest,  gRibbonDescriptionPart2_MasterRank},
+    {gRibbonDescriptionPart1_Winning,       gRibbonDescriptionPart2_Winning},
+    {gRibbonDescriptionPart1_Victory,       gRibbonDescriptionPart2_Victory},
+    {gRibbonDescriptionPart1_Artist,        gRibbonDescriptionPart2_Artist},
+    {gRibbonDescriptionPart1_Effort,        gRibbonDescriptionPart2_Effort},
+};
+
+#if GERMAN
+#include "data/text/german/gift_ribbon_descriptions.h"
+#else
+#include "data/text/gift_ribbon_descriptions.h"
+#endif
+
+const u8 *const gGiftRibbonDescriptionPointers[][2] =
+{
+    {gGiftRibbonDescriptionPart1_2003RegionalTourney,   gGiftRibbonDescriptionPart2_Champion},
+    {gGiftRibbonDescriptionPart1_2003NationalTourney,   gGiftRibbonDescriptionPart2_Champion},
+    {gGiftRibbonDescriptionPart1_2003GlobalCup,         gGiftRibbonDescriptionPart2_Champion},
+    {gGiftRibbonDescriptionPart1_2003RegionalTourney,   gGiftRibbonDescriptionPart2_RunnerUp},
+    {gGiftRibbonDescriptionPart1_2003NationalTourney,   gGiftRibbonDescriptionPart2_RunnerUp},
+    {gGiftRibbonDescriptionPart1_2003GlobalCup,         gGiftRibbonDescriptionPart2_RunnerUp},
+    {gGiftRibbonDescriptionPart1_2003RegionalTourney,   gGiftRibbonDescriptionPart2_Semifinalist},
+    {gGiftRibbonDescriptionPart1_2003NationalTourney,   gGiftRibbonDescriptionPart2_Semifinalist},
+    {gGiftRibbonDescriptionPart1_2003GlobalCup,         gGiftRibbonDescriptionPart2_Semifinalist},
+    {gGiftRibbonDescriptionPart1_2004RegionalTourney,   gGiftRibbonDescriptionPart2_Champion},
+    {gGiftRibbonDescriptionPart1_2004NationalTourney,   gGiftRibbonDescriptionPart2_Champion},
+    {gGiftRibbonDescriptionPart1_2004GlobalCup,         gGiftRibbonDescriptionPart2_Champion},
+    {gGiftRibbonDescriptionPart1_2004RegionalTourney,   gGiftRibbonDescriptionPart2_RunnerUp},
+    {gGiftRibbonDescriptionPart1_2004NationalTourney,   gGiftRibbonDescriptionPart2_RunnerUp},
+    {gGiftRibbonDescriptionPart1_2004GlobalCup,         gGiftRibbonDescriptionPart2_RunnerUp},
+    {gGiftRibbonDescriptionPart1_2004RegionalTourney,   gGiftRibbonDescriptionPart2_Semifinalist},
+    {gGiftRibbonDescriptionPart1_2004NationalTourney,   gGiftRibbonDescriptionPart2_Semifinalist},
+    {gGiftRibbonDescriptionPart1_2004GlobalCup,         gGiftRibbonDescriptionPart2_Semifinalist},
+    {gGiftRibbonDescriptionPart1_2005RegionalTourney,   gGiftRibbonDescriptionPart2_Champion},
+    {gGiftRibbonDescriptionPart1_2005NationalTourney,   gGiftRibbonDescriptionPart2_Champion},
+    {gGiftRibbonDescriptionPart1_2005GlobalCup,         gGiftRibbonDescriptionPart2_Champion},
+    {gGiftRibbonDescriptionPart1_2005RegionalTourney,   gGiftRibbonDescriptionPart2_RunnerUp},
+    {gGiftRibbonDescriptionPart1_2005NationalTourney,   gGiftRibbonDescriptionPart2_RunnerUp},
+    {gGiftRibbonDescriptionPart1_2005GlobalCup,         gGiftRibbonDescriptionPart2_RunnerUp},
+    {gGiftRibbonDescriptionPart1_2005RegionalTourney,   gGiftRibbonDescriptionPart2_Semifinalist},
+    {gGiftRibbonDescriptionPart1_2005NationalTourney,   gGiftRibbonDescriptionPart2_Semifinalist},
+    {gGiftRibbonDescriptionPart1_2005GlobalCup,         gGiftRibbonDescriptionPart2_Semifinalist},
+    {gGiftRibbonDescriptionPart1_PokemonBattleCup,      gGiftRibbonDescriptionPart2_Champion},
+    {gGiftRibbonDescriptionPart1_PokemonBattleCup,      gGiftRibbonDescriptionPart2_RunnerUp},
+    {gGiftRibbonDescriptionPart1_PokemonBattleCup,      gGiftRibbonDescriptionPart2_Semifinalist},
+    {gGiftRibbonDescriptionPart1_PokemonBattleCup,      gGiftRibbonDescriptionPart2_Participation},
+    {gGiftRibbonDescriptionPart1_PokemonLeague,         gGiftRibbonDescriptionPart2_Champion},
+    {gGiftRibbonDescriptionPart1_PokemonLeague,         gGiftRibbonDescriptionPart2_RunnerUp},
+    {gGiftRibbonDescriptionPart1_PokemonLeague,         gGiftRibbonDescriptionPart2_Semifinalist},
+    {gGiftRibbonDescriptionPart1_PokemonLeague,         gGiftRibbonDescriptionPart2_Participation},
+    {gGiftRibbonDescriptionPart1_AdvanceCup,            gGiftRibbonDescriptionPart2_Champion},
+    {gGiftRibbonDescriptionPart1_AdvanceCup,            gGiftRibbonDescriptionPart2_RunnerUp},
+    {gGiftRibbonDescriptionPart1_AdvanceCup,            gGiftRibbonDescriptionPart2_Semifinalist},
+    {gGiftRibbonDescriptionPart1_AdvanceCup,            gGiftRibbonDescriptionPart2_Participation},
+    {gGiftRibbonDescriptionPart1_PokemonTournament,     gGiftRibbonDescriptionPart2_Participation2},
+    {gGiftRibbonDescriptionPart1_PokemonEvent,          gGiftRibbonDescriptionPart2_Participation2},
+    {gGiftRibbonDescriptionPart1_PokemonFestival,       gGiftRibbonDescriptionPart2_Participation2},
+    {gGiftRibbonDescriptionPart1_DifficultyClearing,    gGiftRibbonDescriptionPart2_Commemorative},
+    {gGiftRibbonDescriptionPart1_ClearingAllDifficulties, gGiftRibbonDescriptionPart2_ClearingAllDifficulties},
+    {gGiftRibbonDescriptionPart1_100StraightWin,        gGiftRibbonDescriptionPart2_Commemorative},
+    {gGiftRibbonDescriptionPart1_DarknessTower,         gGiftRibbonDescriptionPart2_Commemorative},
+    {gGiftRibbonDescriptionPart1_RedTower,              gGiftRibbonDescriptionPart2_Commemorative},
+    {gGiftRibbonDescriptionPart1_BlackironTower,        gGiftRibbonDescriptionPart2_Commemorative},
+    {gGiftRibbonDescriptionPart1_FinalTower,            gGiftRibbonDescriptionPart2_Commemorative},
+    {gGiftRibbonDescriptionPart1_LegendMaking,          gGiftRibbonDescriptionPart2_Commemorative},
+    {gGiftRibbonDescriptionPart1_PokemonCenterTokyo,    gGiftRibbonDescriptionPart2_Commemorative},
+    {gGiftRibbonDescriptionPart1_PokemonCenterOsaka,    gGiftRibbonDescriptionPart2_Commemorative},
+    {gGiftRibbonDescriptionPart1_PokemonCenterNagoya,   gGiftRibbonDescriptionPart2_Commemorative},
+    {gGiftRibbonDescriptionPart1_PokemonCenterNY,       gGiftRibbonDescriptionPart2_Commemorative},
+    {gGiftRibbonDescriptionPart1_SummerHolidays,        gGiftRibbonDescriptionPart2_EmptyString},
+    {gGiftRibbonDescriptionPart1_WinterHolidays,        gGiftRibbonDescriptionPart2_EmptyString},
+    {gGiftRibbonDescriptionPart1_SpringHolidays,        gGiftRibbonDescriptionPart2_EmptyString},
+    {gGiftRibbonDescriptionPart1_Evergreen,             gGiftRibbonDescriptionPart2_EmptyString},
+    {gGiftRibbonDescriptionPart1_SpecialHoliday,        gGiftRibbonDescriptionPart2_EmptyString},
+    {gGiftRibbonDescriptionPart1_HardWorker,            gGiftRibbonDescriptionPart2_EmptyString},
+    {gGiftRibbonDescriptionPart1_LotsOfFriends,         gGiftRibbonDescriptionPart2_EmptyString},
+    {gGiftRibbonDescriptionPart1_FullOfEnergy,          gGiftRibbonDescriptionPart2_EmptyString},
+    {gGiftRibbonDescriptionPart1_LovedPokemon,          gGiftRibbonDescriptionPart2_LovedPokemon},
+    {gGiftRibbonDescriptionPart1_LoveForPokemon,        gGiftRibbonDescriptionPart2_LoveForPokemon},
+};
+
+#if GERMAN
+#include "data/text/german/trainer_eye_descriptions.h"
+#else
+#include "data/text/trainer_eye_descriptions.h"
+#endif
+
+const u8 *const gTrainerEyeDescriptions[TRAINER_EYES_COUNT] =
+{
+    [REMATCH_ROSE] = TrainerEyeDescription_AromaLady_Rose,
+    [REMATCH_DUSTY] = TrainerEyeDescription_RuinManiac_Dusty,
+    [REMATCH_LOLA] = TrainerEyeDescription_Tuber_Lola,
+    [REMATCH_RICKY] = TrainerEyeDescription_Tuber_Ricky,
+    [REMATCH_RITA_AND_SAM] = TrainerEyeDescription_SisAndBro_RitaAndSam,
+    [REMATCH_BROOKE] = TrainerEyeDescription_Cooltrainer_Brooke,
+    [REMATCH_WILTON] = TrainerEyeDescription_Cooltrainer_Wilton,
+    [REMATCH_VALERIE] = TrainerEyeDescription_HexManiac_Valerie,
+    [REMATCH_CINDY] = TrainerEyeDescription_Lady_Cindy,
+    [REMATCH_JESSICA] = TrainerEyeDescription_Beauty_Jessica,
+    [REMATCH_WINSTON] = TrainerEyeDescription_RichBoy_Winston,
+    [REMATCH_STEVE] = TrainerEyeDescription_PokeManiac_Steve,
+    [REMATCH_TONY] = TrainerEyeDescription_Swimmer_Tony,
+    [REMATCH_NOB] = TrainerEyeDescription_BlackBelt_Nob,
+    [REMATCH_DALTON] = TrainerEyeDescription_Guitarist_Dalton,
+    [REMATCH_BERNIE] = TrainerEyeDescription_Kindler_Bernie,
+    [REMATCH_ETHAN] = TrainerEyeDescription_Camper_Ethan,
+    [REMATCH_JOHN_AND_JAY] = TrainerEyeDescription_OldCouple_JohnAndJay,
+    [REMATCH_BRANDON] = TrainerEyeDescription_BugManiac_Brandon,
+    [REMATCH_CAMERON] = TrainerEyeDescription_Psychic_Cameron,
+    [REMATCH_JACKI] = TrainerEyeDescription_Psychic_Jacki,
+    [REMATCH_WALTER] = TrainerEyeDescription_Gentleman_Walter,
+    [REMATCH_KAREN] = TrainerEyeDescription_SchoolKid_Karen,
+    [REMATCH_JERRY] = TrainerEyeDescription_SchoolKid_Jerry,
+    [REMATCH_ANNA_AND_MEG] = TrainerEyeDescription_SrAndJr_AnnaAndMeg,
+    [REMATCH_ISABEL] = TrainerEyeDescription_Pokefan_Isabel,
+    [REMATCH_MIGUEL] = TrainerEyeDescription_Pokefan_Miguel,
+    [REMATCH_TIMOTHY] = TrainerEyeDescription_Expert_Timothy,
+    [REMATCH_SHELBY] = TrainerEyeDescription_Expert_Shelby,
+    [REMATCH_CALVIN] = TrainerEyeDescription_Youngster_Calvin,
+    [REMATCH_ELLIOT] = TrainerEyeDescription_Fisherman_Elliot,
+    [REMATCH_ABIGAIL] = TrainerEyeDescription_Triathlete_Abigail,
+    [REMATCH_BENJAMIN] = TrainerEyeDescription_Triathlete_Benjamin,
+    [REMATCH_ISAIAH] = TrainerEyeDescription_Triathlete_Isaiah,
+    [REMATCH_KATELYN] = TrainerEyeDescription_Triathlete_Katelyn,
+    [REMATCH_MARIA] = TrainerEyeDescription_Triathlete_Maria,
+    [REMATCH_DYLAN] = TrainerEyeDescription_Triathlete_Dylan,
+    [REMATCH_NICOLAS] = TrainerEyeDescription_DragonTamer_Nicolas,
+    [REMATCH_ROBERT] = TrainerEyeDescription_BirdKeeper_Robert,
+    [REMATCH_LAO] = TrainerEyeDescription_NinjaBoy_Lao,
+    [REMATCH_CYNDY] = TrainerEyeDescription_BattleGirl_Cyndy,
+    [REMATCH_MADELINE] = TrainerEyeDescription_ParasolLady_Madeline,
+    [REMATCH_JENNY] = TrainerEyeDescription_Swimmer_Jenny,
+    [REMATCH_DIANA] = TrainerEyeDescription_Picnicker_Diana,
+    [REMATCH_AMY_AND_LIV] = TrainerEyeDescription_Twins_AmyAndLiv,
+    [REMATCH_ERNEST] = TrainerEyeDescription_Sailor_Ernest,
+    [REMATCH_EDWIN] = TrainerEyeDescription_Collector_Edwin,
+    [REMATCH_LYDIA] = TrainerEyeDescription_PkmnBreeder_Lydia,
+    [REMATCH_ISAAC] = TrainerEyeDescription_PkmnBreeder_Isaac,
+    [REMATCH_CATHERINE] = TrainerEyeDescription_PkmnRanger_Catherine,
+    [REMATCH_JACKSON] = TrainerEyeDescription_PkmnRanger_Jackson,
+    [REMATCH_HALEY] = TrainerEyeDescription_Lass_Haley,
+    [REMATCH_JAMES] = TrainerEyeDescription_BugCatcher_James,
+    [REMATCH_TRENT] = TrainerEyeDescription_Hiker_Trent,
+    [REMATCH_LOIS_AND_HAL] = TrainerEyeDescription_YoungCouple_LoisAndHal,
+    [REMATCH_WALLY_VR] = TrainerEyeDescription_PkmnTrainer_Wally,
+    [REMATCH_TABLE_ENTRIES + TRAINER_EYES_ROXANNE] = TrainerEyeDescription_Leader_Roxanne,
+    [REMATCH_TABLE_ENTRIES + TRAINER_EYES_BRAWLY] = TrainerEyeDescription_Leader_Brawly,
+    [REMATCH_TABLE_ENTRIES + TRAINER_EYES_WATTSON] = TrainerEyeDescription_Leader_Wattson,
+    [REMATCH_TABLE_ENTRIES + TRAINER_EYES_FLANNERY] = TrainerEyeDescription_Leader_Flannery,
+    [REMATCH_TABLE_ENTRIES + TRAINER_EYES_NORMAN] = TrainerEyeDescription_Leader_Norman,
+    [REMATCH_TABLE_ENTRIES + TRAINER_EYES_WINONA] = TrainerEyeDescription_Leader_Winona,
+    [REMATCH_TABLE_ENTRIES + TRAINER_EYES_TATE_AND_LIZA] = TrainerEyeDescription_Leader_TateAndLiza,
+    [REMATCH_TABLE_ENTRIES + TRAINER_EYES_WALLACE] = TrainerEyeDescription_Leader_Wallace,
+    [REMATCH_TABLE_ENTRIES + TRAINER_EYES_SIDNEY] = TrainerEyeDescription_EliteFour_Sidney,
+    [REMATCH_TABLE_ENTRIES + TRAINER_EYES_PHOEBE] = TrainerEyeDescription_EliteFour_Phoebe,
+    [REMATCH_TABLE_ENTRIES + TRAINER_EYES_GLACIA] = TrainerEyeDescription_EliteFour_Glacia,
+    [REMATCH_TABLE_ENTRIES + TRAINER_EYES_DRAKE] = TrainerEyeDescription_EliteFour_Drake,
+    [REMATCH_TABLE_ENTRIES + TRAINER_EYES_STEVEN] = TrainerEyeDescription_Champion_Steven,
+};
 
 const u8 *const gPokenavMainMenuDescriptions[] =
 {
@@ -210,29 +318,29 @@ void (*const gPokenavListRowPrinters[])(u16, u16) =
     [POKENAV_LIST_TRAINER_EYES]     = PrintTrainerEyesListRow,
 };
 
-static const u16 sSpinningPokenav_Pal[] = INCBIN_U16("graphics/pokenav/nav_icon.gbapal");
-const u8 gSpinningPokenav_Gfx[] = INCBIN_U8("graphics/pokenav/nav_icon.4bpp.lz");
-static const u8 sConditionPokeball_Gfx[] = INCBIN_U8("graphics/pokenav/condition/pokeball.4bpp");
-static const u8 sConditionPokeballPlaceholder_Gfx[] = INCBIN_U8("graphics/pokenav/condition/pokeball_placeholder.4bpp");
-static const u16 sPokenavSparkle_Pal[] = INCBIN_U16("graphics/pokenav/condition/sparkle.gbapal");
-static const u8 sPokenavSparkle_Gfx[] = INCBIN_U8("graphics/pokenav/condition/sparkle.4bpp");
-static const u8 sListArrow_Gfx[] = INCBIN_U8("graphics/pokenav/list_arrows.4bpp");
+static const u16 sSpinningPokenav_Pal[] = INCGFX_U16("graphics/pokenav/nav_icon.png", ".gbapal");
+const u8 gSpinningPokenav_Gfx[] = INCGFX_U8("graphics/pokenav/nav_icon.png", ".4bpp.lz");
+static const u8 sConditionPokeball_Gfx[] = INCGFX_U8("graphics/pokenav/condition/pokeball.png", ".4bpp");
+static const u8 sConditionPokeballPlaceholder_Gfx[] = INCGFX_U8("graphics/pokenav/condition/pokeball_placeholder.png", ".4bpp");
+static const u16 sPokenavSparkle_Pal[] = INCGFX_U16("graphics/pokenav/condition/sparkle.png", ".gbapal");
+static const u8 sPokenavSparkle_Gfx[] = INCGFX_U8("graphics/pokenav/condition/sparkle.png", ".4bpp");
+static const u8 sListArrow_Gfx[] = INCGFX_U8("graphics/pokenav/list_arrows.png", ".4bpp");
 const u8 gUnknown_083E3BC0[] =  INCBIN_U8("graphics/pokenav/83E3BC0.bin");
-const u8 gTiles_083E3BE0[] = INCBIN_U8("graphics/unknown/unknown_3E3BE0.4bpp");
+const u8 gTiles_083E3BE0[] = INCGFX_U8("graphics/unknown/unknown_3E3BE0.png", ".4bpp");
 
 const u16 gRibbonIconPalettes[][16] =
 {
-    INCBIN_U16("graphics/pokenav/ribbons/icons1.gbapal"),
-    INCBIN_U16("graphics/pokenav/ribbons/icons2.gbapal"),
-    INCBIN_U16("graphics/pokenav/ribbons/icons3.gbapal"),
-    INCBIN_U16("graphics/pokenav/ribbons/icons4.gbapal"),
-    INCBIN_U16("graphics/pokenav/ribbons/icons5.gbapal"),
+    INCGFX_U16("graphics/pokenav/ribbons/icons1.pal", ".gbapal"),
+    INCGFX_U16("graphics/pokenav/ribbons/icons2.pal", ".gbapal"),
+    INCGFX_U16("graphics/pokenav/ribbons/icons3.pal", ".gbapal"),
+    INCGFX_U16("graphics/pokenav/ribbons/icons4.pal", ".gbapal"),
+    INCGFX_U16("graphics/pokenav/ribbons/icons5.pal", ".gbapal"),
 };
 
-const u8 gRibbonIconsBig_Gfx[] = INCBIN_U8("graphics/pokenav/ribbons/icons_big.4bpp.lz");
-static const u16 sRematchBlueLightPal[] = INCBIN_U16("graphics/pokenav/blue_light.gbapal");
-static const u8 sRematchBlueLightTiles[] = INCBIN_U8("graphics/pokenav/blue_light.4bpp");
-static const u16 sTrainerEyesName_Pal[] = INCBIN_U16("graphics/pokenav/trainereyes_name.gbapal");
+const u8 gRibbonIconsBig_Gfx[] = INCGFX_U8("graphics/pokenav/ribbons/icons_big.png", ".4bpp.lz");
+static const u16 sRematchBlueLightPal[] = INCGFX_U16("graphics/pokenav/blue_light.png", ".gbapal");
+static const u8 sRematchBlueLightTiles[] = INCGFX_U8("graphics/pokenav/blue_light.png", ".4bpp");
+static const u16 sTrainerEyesName_Pal[] = INCGFX_U16("graphics/pokenav/trainereyes_name.pal", ".gbapal");
 
 const u16 gPokenavMenuOptionBlendAlphas[] =
 {
@@ -456,8 +564,8 @@ const union AffineAnimCmd *const gAffineAnims_MenuOptionZoom[] =
 
 const struct SpriteTemplate gMenuOptionSpriteTemplate =
 {
-    .tileTag = 0,
-    .paletteTag = 0,
+    .tileTag = GFXTAG_OPTIONS,
+    .paletteTag = PALTAG_OPTIONS_DEFAULT,
     .oam = &sOamData_MenuOption,
     .anims = sAnims_MenuOption,
     .images = NULL,
@@ -465,9 +573,9 @@ const struct SpriteTemplate gMenuOptionSpriteTemplate =
     .callback = SpriteCallbackDummy,
 };
 
-const struct SpriteSheet gSpriteSheet_PokenavBlueLight = {sRematchBlueLightTiles, sizeof(sRematchBlueLightTiles), 25};
+const struct SpriteSheet gSpriteSheet_PokenavBlueLight = {sRematchBlueLightTiles, sizeof(sRematchBlueLightTiles), GFXTAG_BLUE_LIGHT};
 
-const struct SpritePalette gSpritePalette_PokenavBlueLight = {sRematchBlueLightPal, 17};
+const struct SpritePalette gSpritePalette_PokenavBlueLight = {sRematchBlueLightPal, PALTAG_BLUE_LIGHT};
 
 static const struct OamData sBlueLightOamData =
 {
@@ -488,8 +596,8 @@ static const struct OamData sBlueLightOamData =
 
 const struct SpriteTemplate gRematchBlueLightSpriteTemplate =
 {
-    .tileTag = 25,
-    .paletteTag = 17,
+    .tileTag = GFXTAG_BLUE_LIGHT,
+    .paletteTag = PALTAG_BLUE_LIGHT,
     .oam = &sBlueLightOamData,
     .anims = gDummySpriteAnimTable,
     .images = NULL,
@@ -499,8 +607,8 @@ const struct SpriteTemplate gRematchBlueLightSpriteTemplate =
 
 const struct SpritePalette gLeftHeaderSpritePalettes[] =
 {
-    {gPokenavLeftHeader_Pal, 2},
-    {gPokenavLeftHeaderAlt_Pal, 3},
+    {gPokenavLeftHeader_Pal, PALTAG_LEFT_HEADER},
+    {gPokenavLeftHeaderAlt_Pal, PALTAG_LEFT_HEADER_ALT},
     {NULL, 0},
 };
 
@@ -548,8 +656,8 @@ static const union AnimCmd *const sAnims_LeftHeader[] =
 
 const struct SpriteTemplate gLeftHeaderSpriteTemplate =
 {
-    .tileTag = 1,
-    .paletteTag = 2,
+    .tileTag = GFXTAG_LEFT_HEADER,
+    .paletteTag = PALTAG_LEFT_HEADER,
     .oam = &sOamData_LeftHeader,
     .anims = sAnims_LeftHeader,
     .images = NULL,
@@ -559,8 +667,8 @@ const struct SpriteTemplate gLeftHeaderSpriteTemplate =
 
 const struct SpriteTemplate gTrainerEyesLeftHeaderSpriteTemplate =
 {
-    .tileTag = 1,
-    .paletteTag = 3,
+    .tileTag = GFXTAG_LEFT_HEADER,
+    .paletteTag = PALTAG_LEFT_HEADER_ALT,
     .oam = &sOamData_LeftHeader,
     .anims = sAnims_LeftHeader,
     .images = NULL,
@@ -605,8 +713,8 @@ static const union AnimCmd *const sAnims_SubmenuLeftHeader[] =
 
 const struct SpriteTemplate gSubmenuLeftHeaderSpriteTemplate =
 {
-    .tileTag = 2,
-    .paletteTag = 2,
+    .tileTag = GFXTAG_SUBMENU_LEFT_HEADER,
+    .paletteTag = PALTAG_LEFT_HEADER,
     .oam = &sOamData_SubmenuLeftHeader,
     .anims = sAnims_SubmenuLeftHeader,
     .images = NULL,
@@ -616,8 +724,8 @@ const struct SpriteTemplate gSubmenuLeftHeaderSpriteTemplate =
 
 const struct SpriteTemplate gSubmenuLeftHeaderAltPaletteSpriteTemplate =
 {
-    .tileTag = 2,
-    .paletteTag = 3,
+    .tileTag = GFXTAG_SUBMENU_LEFT_HEADER,
+    .paletteTag = PALTAG_LEFT_HEADER_ALT,
     .oam = &sOamData_SubmenuLeftHeader,
     .anims = sAnims_SubmenuLeftHeader,
     .images = NULL,
@@ -642,12 +750,12 @@ static const struct OamData sOam_ConditionMonPic =
     .affineParam = 0,
 };
 
-const struct SpriteSheet gSpriteSheet_ConditionMonPic = {NULL, MON_PIC_SIZE, 6};
+const struct SpriteSheet gSpriteSheet_ConditionMonPic = {NULL, MON_PIC_SIZE, GFXTAG_CONDITION_MON};
 
 const struct SpriteTemplate gSpriteTemplate_ConditionMonPic =
 {
-    .tileTag = 6,
-    .paletteTag = 6,
+    .tileTag = GFXTAG_CONDITION_MON,
+    .paletteTag = PALTAG_CONDITION_MON,
     .oam = &sOam_ConditionMonPic,
     .anims = gDummySpriteAnimTable,
     .images = NULL,
@@ -655,16 +763,16 @@ const struct SpriteTemplate gSpriteTemplate_ConditionMonPic =
     .callback = MonPicGfxSpriteCallback,
 };
 
-const struct SpritePalette gSpritePalette_ConditionMonPic = {NULL, 6};
+const struct SpritePalette gSpritePalette_ConditionMonPic = {NULL, PALTAG_CONDITION_MON};
 
 const struct SpriteSheet gListArrowSpriteSheets[] =
 {
-    {gPokenavRightArrow_Gfx, 0x40, 9},
-    {sListArrow_Gfx, sizeof(sListArrow_Gfx), 10},
+    {gPokenavRightArrow_Gfx, 0x40, GFXTAG_RIGHT_ARROW},
+    {sListArrow_Gfx, sizeof(sListArrow_Gfx), GFXTAG_LIST_ARROW},
     {},
 };
 
-const struct SpritePalette gListArrowSpritePalette = {gPokenavListArrows_Pal, 9};
+const struct SpritePalette gListArrowSpritePalette = {gPokenavListArrows_Pal, PALTAG_LIST_ARROW};
 
 static const struct OamData sOamData_RightArrow =
 {
@@ -685,8 +793,8 @@ static const struct OamData sOamData_RightArrow =
 
 const struct SpriteTemplate gSpriteTemplate_RightArrow =
 {
-    .tileTag = 9,
-    .paletteTag = 9,
+    .tileTag = GFXTAG_RIGHT_ARROW,
+    .paletteTag = PALTAG_LIST_ARROW,
     .oam = &sOamData_RightArrow,
     .anims = gDummySpriteAnimTable,
     .images = NULL,
@@ -731,8 +839,8 @@ static const struct OamData sOamData_UpDownArrow =
 
 const struct SpriteTemplate gSpriteTemplate_UpDownArrow =
 {
-    .tileTag = 10,
-    .paletteTag = 9,
+    .tileTag = GFXTAG_LIST_ARROW,
+    .paletteTag = PALTAG_LIST_ARROW,
     .oam = &sOamData_UpDownArrow,
     .anims = sAnims_UpDownArrow,
     .images = NULL,
@@ -777,23 +885,23 @@ static const union AnimCmd *const sAnims_ConditionSelectionIcon[] =
 
 const struct SpriteSheet gSpriteSheets_ConditionSelectionIcon[] =
 {
-    {sConditionPokeball_Gfx, sizeof(sConditionPokeball_Gfx), 3},
-    {sConditionPokeballPlaceholder_Gfx, sizeof(sConditionPokeballPlaceholder_Gfx), 4},
-    {gPokenavConditionCancel_Gfx, 0x100, 5},
+    {sConditionPokeball_Gfx, sizeof(sConditionPokeball_Gfx), GFXTAG_CONDITION_BALL},
+    {sConditionPokeballPlaceholder_Gfx, sizeof(sConditionPokeballPlaceholder_Gfx), GFXTAG_CONDITION_BALL_PLACEHOLDER},
+    {gPokenavConditionCancel_Gfx, 0x100, GFXTAG_CONDITION_CANCEL},
     {},
 };
 
 const struct SpritePalette gSpritePalettes_ConditionSelectionIcon[] =
 {
-    {gPokenavConditionPokeball_Pal, 4},
-    {gPokenavConditionCancelUnselected_Pal, 5},
+    {gPokenavConditionPokeball_Pal, PALTAG_CONDITION_BALL},
+    {gPokenavConditionCancelUnselected_Pal, PALTAG_CONDITION_CANCEL},
     {NULL, 0},
 };
 
 const struct SpriteTemplate gSpriteTemplate_ConditionSelectionIcon =
 {
-    .tileTag = 3,
-    .paletteTag = 4,
+    .tileTag = GFXTAG_CONDITION_BALL,
+    .paletteTag = PALTAG_CONDITION_BALL,
     .oam = &sOam_ConditionSelectionIcon,
     .anims = sAnims_ConditionSelectionIcon,
     .images = NULL,
@@ -801,7 +909,7 @@ const struct SpriteTemplate gSpriteTemplate_ConditionSelectionIcon =
     .callback = SpriteCB_PartyPokeball,
 };
 
-const u16 gMonMarkings_Pal[] = INCBIN_U16("graphics/pokenav/condition/mon_markings.gbapal");
+const u16 gMonMarkings_Pal[] = INCGFX_U16("graphics/pokenav/condition/mon_markings.pal", ".gbapal");
 
 enum {
     RIBBONGFX_CHAMPION,
@@ -818,40 +926,42 @@ enum {
     RIBBONGFX_GIFT_3,
 };
 
+#define TO_PAL_OFFSET(palNum) ((palNum) - PALTAG_RIBBON_ICONS_1)
+
 const u16 gRibbonGfxData[][2] =
 {
-    [CHAMPION_RIBBON] = {RIBBONGFX_CHAMPION, 0},
-    [COOL_RIBBON_NORMAL] = {RIBBONGFX_CONTEST_NORMAL, 0},
-    [COOL_RIBBON_SUPER] = {RIBBONGFX_CONTEST_SUPER, 0},
-    [COOL_RIBBON_HYPER] = {RIBBONGFX_CONTEST_HYPER, 0},
-    [COOL_RIBBON_MASTER] = {RIBBONGFX_CONTEST_MASTER, 0},
-    [BEAUTY_RIBBON_NORMAL] = {RIBBONGFX_CONTEST_NORMAL, 1},
-    [BEAUTY_RIBBON_SUPER] = {RIBBONGFX_CONTEST_SUPER, 1},
-    [BEAUTY_RIBBON_HYPER] = {RIBBONGFX_CONTEST_HYPER, 1},
-    [BEAUTY_RIBBON_MASTER] = {RIBBONGFX_CONTEST_MASTER, 1},
-    [CUTE_RIBBON_NORMAL] = {RIBBONGFX_CONTEST_NORMAL, 2},
-    [CUTE_RIBBON_SUPER] = {RIBBONGFX_CONTEST_SUPER, 2},
-    [CUTE_RIBBON_HYPER] = {RIBBONGFX_CONTEST_HYPER, 2},
-    [CUTE_RIBBON_MASTER] = {RIBBONGFX_CONTEST_MASTER, 2},
-    [SMART_RIBBON_NORMAL] = {RIBBONGFX_CONTEST_NORMAL, 3},
-    [SMART_RIBBON_SUPER] = {RIBBONGFX_CONTEST_SUPER, 3},
-    [SMART_RIBBON_HYPER] = {RIBBONGFX_CONTEST_HYPER, 3},
-    [SMART_RIBBON_MASTER] = {RIBBONGFX_CONTEST_MASTER, 3},
-    [TOUGH_RIBBON_NORMAL] = {RIBBONGFX_CONTEST_NORMAL, 4},
-    [TOUGH_RIBBON_SUPER] = {RIBBONGFX_CONTEST_SUPER, 4},
-    [TOUGH_RIBBON_HYPER] = {RIBBONGFX_CONTEST_HYPER, 4},
-    [TOUGH_RIBBON_MASTER] = {RIBBONGFX_CONTEST_MASTER, 4},
-    [WINNING_RIBBON] = {RIBBONGFX_WINNING, 0},
-    [VICTORY_RIBBON] = {RIBBONGFX_VICTORY, 0},
-    [ARTIST_RIBBON] = {RIBBONGFX_ARTIST, 1},
-    [EFFORT_RIBBON] = {RIBBONGFX_EFFORT, 2},
-    [MARINE_RIBBON] = {RIBBONGFX_GIFT_1, 1},
-    [LAND_RIBBON] = {RIBBONGFX_GIFT_1, 3},
-    [SKY_RIBBON] = {RIBBONGFX_GIFT_1, 4},
-    [COUNTRY_RIBBON] = {RIBBONGFX_GIFT_2, 3},
-    [NATIONAL_RIBBON] = {RIBBONGFX_GIFT_2, 4},
-    [EARTH_RIBBON] = {RIBBONGFX_GIFT_3, 0},
-    [WORLD_RIBBON] = {RIBBONGFX_GIFT_3, 1},
+    [CHAMPION_RIBBON] = {RIBBONGFX_CHAMPION, TO_PAL_OFFSET(PALTAG_RIBBON_ICONS_1)},
+    [COOL_RIBBON_NORMAL] = {RIBBONGFX_CONTEST_NORMAL, TO_PAL_OFFSET(PALTAG_RIBBON_ICONS_1)},
+    [COOL_RIBBON_SUPER] = {RIBBONGFX_CONTEST_SUPER, TO_PAL_OFFSET(PALTAG_RIBBON_ICONS_1)},
+    [COOL_RIBBON_HYPER] = {RIBBONGFX_CONTEST_HYPER, TO_PAL_OFFSET(PALTAG_RIBBON_ICONS_1)},
+    [COOL_RIBBON_MASTER] = {RIBBONGFX_CONTEST_MASTER, TO_PAL_OFFSET(PALTAG_RIBBON_ICONS_1)},
+    [BEAUTY_RIBBON_NORMAL] = {RIBBONGFX_CONTEST_NORMAL, TO_PAL_OFFSET(PALTAG_RIBBON_ICONS_2)},
+    [BEAUTY_RIBBON_SUPER] = {RIBBONGFX_CONTEST_SUPER, TO_PAL_OFFSET(PALTAG_RIBBON_ICONS_2)},
+    [BEAUTY_RIBBON_HYPER] = {RIBBONGFX_CONTEST_HYPER, TO_PAL_OFFSET(PALTAG_RIBBON_ICONS_2)},
+    [BEAUTY_RIBBON_MASTER] = {RIBBONGFX_CONTEST_MASTER, TO_PAL_OFFSET(PALTAG_RIBBON_ICONS_2)},
+    [CUTE_RIBBON_NORMAL] = {RIBBONGFX_CONTEST_NORMAL, TO_PAL_OFFSET(PALTAG_RIBBON_ICONS_3)},
+    [CUTE_RIBBON_SUPER] = {RIBBONGFX_CONTEST_SUPER, TO_PAL_OFFSET(PALTAG_RIBBON_ICONS_3)},
+    [CUTE_RIBBON_HYPER] = {RIBBONGFX_CONTEST_HYPER, TO_PAL_OFFSET(PALTAG_RIBBON_ICONS_3)},
+    [CUTE_RIBBON_MASTER] = {RIBBONGFX_CONTEST_MASTER, TO_PAL_OFFSET(PALTAG_RIBBON_ICONS_3)},
+    [SMART_RIBBON_NORMAL] = {RIBBONGFX_CONTEST_NORMAL, TO_PAL_OFFSET(PALTAG_RIBBON_ICONS_4)},
+    [SMART_RIBBON_SUPER] = {RIBBONGFX_CONTEST_SUPER, TO_PAL_OFFSET(PALTAG_RIBBON_ICONS_4)},
+    [SMART_RIBBON_HYPER] = {RIBBONGFX_CONTEST_HYPER, TO_PAL_OFFSET(PALTAG_RIBBON_ICONS_4)},
+    [SMART_RIBBON_MASTER] = {RIBBONGFX_CONTEST_MASTER, TO_PAL_OFFSET(PALTAG_RIBBON_ICONS_4)},
+    [TOUGH_RIBBON_NORMAL] = {RIBBONGFX_CONTEST_NORMAL, TO_PAL_OFFSET(PALTAG_RIBBON_ICONS_5)},
+    [TOUGH_RIBBON_SUPER] = {RIBBONGFX_CONTEST_SUPER, TO_PAL_OFFSET(PALTAG_RIBBON_ICONS_5)},
+    [TOUGH_RIBBON_HYPER] = {RIBBONGFX_CONTEST_HYPER, TO_PAL_OFFSET(PALTAG_RIBBON_ICONS_5)},
+    [TOUGH_RIBBON_MASTER] = {RIBBONGFX_CONTEST_MASTER, TO_PAL_OFFSET(PALTAG_RIBBON_ICONS_5)},
+    [WINNING_RIBBON] = {RIBBONGFX_WINNING, TO_PAL_OFFSET(PALTAG_RIBBON_ICONS_1)},
+    [VICTORY_RIBBON] = {RIBBONGFX_VICTORY, TO_PAL_OFFSET(PALTAG_RIBBON_ICONS_1)},
+    [ARTIST_RIBBON] = {RIBBONGFX_ARTIST, TO_PAL_OFFSET(PALTAG_RIBBON_ICONS_2)},
+    [EFFORT_RIBBON] = {RIBBONGFX_EFFORT, TO_PAL_OFFSET(PALTAG_RIBBON_ICONS_3)},
+    [MARINE_RIBBON] = {RIBBONGFX_GIFT_1, TO_PAL_OFFSET(PALTAG_RIBBON_ICONS_2)},
+    [LAND_RIBBON] = {RIBBONGFX_GIFT_1, TO_PAL_OFFSET(PALTAG_RIBBON_ICONS_4)},
+    [SKY_RIBBON] = {RIBBONGFX_GIFT_1, TO_PAL_OFFSET(PALTAG_RIBBON_ICONS_5)},
+    [COUNTRY_RIBBON] = {RIBBONGFX_GIFT_2, TO_PAL_OFFSET(PALTAG_RIBBON_ICONS_4)},
+    [NATIONAL_RIBBON] = {RIBBONGFX_GIFT_2, TO_PAL_OFFSET(PALTAG_RIBBON_ICONS_5)},
+    [EARTH_RIBBON] = {RIBBONGFX_GIFT_3, TO_PAL_OFFSET(PALTAG_RIBBON_ICONS_1)},
+    [WORLD_RIBBON] = {RIBBONGFX_GIFT_3, TO_PAL_OFFSET(PALTAG_RIBBON_ICONS_2)},
 };
 
 static const struct OamData sOamData_RibbonIconBig =
@@ -900,8 +1010,8 @@ static const union AffineAnimCmd *const sAffineAnims_RibbonIconBig[] =
 
 const struct SpriteTemplate gSpriteTemplate_RibbonIconBig =
 {
-    .tileTag = 11,
-    .paletteTag = 10,
+    .tileTag = GFXTAG_RIBBON_ICONS_BIG,
+    .paletteTag = PALTAG_RIBBON_ICONS_1,
     .oam = &sOamData_RibbonIconBig,
     .anims = gDummySpriteAnimTable,
     .images = NULL,
@@ -909,8 +1019,8 @@ const struct SpriteTemplate gSpriteTemplate_RibbonIconBig =
     .callback = SpriteCallbackDummy,
 };
 
-const struct SpriteSheet gSpriteSheet_ConditionSparkle = {sPokenavSparkle_Gfx, sizeof(sPokenavSparkle_Gfx), 0x0017};
-const struct SpritePalette gSpritePalette_ConditionSparkle = {sPokenavSparkle_Pal, 0x000f};
+const struct SpriteSheet gSpriteSheet_ConditionSparkle = {sPokenavSparkle_Gfx, sizeof(sPokenavSparkle_Gfx), GFXTAG_CONDITION_SPARKLE};
+const struct SpritePalette gSpritePalette_ConditionSparkle = {sPokenavSparkle_Pal, PALTAG_CONDITION_SPARKLE};
 
 const s16 gConditionSparkleCoords[MAX_CONDITION_SPARKLES][2] =
 {
@@ -969,8 +1079,8 @@ static const union AnimCmd *const sAnims_ConditionSparkle[] =
 
 const struct SpriteTemplate gSpriteTemplate_ConditionSparkle =
 {
-    .tileTag = 23,
-    .paletteTag = 15,
+    .tileTag = GFXTAG_CONDITION_SPARKLE,
+    .paletteTag = PALTAG_CONDITION_SPARKLE,
     .oam = &sOam_ConditionSparkle,
     .anims = sAnims_ConditionSparkle,
     .images = NULL,
@@ -978,7 +1088,7 @@ const struct SpriteTemplate gSpriteTemplate_ConditionSparkle =
     .callback = SpriteCB_ConditionSparkle,
 };
 
-const struct SpritePalette gSpinningPokenavSpritePalette = {sSpinningPokenav_Pal, 16};
+const struct SpritePalette gSpinningPokenavSpritePalette = {sSpinningPokenav_Pal, PALTAG_SPINNING_POKENAV};
 
 static const union AnimCmd sSpinningPokenavAnims[] =
 {
@@ -1017,8 +1127,8 @@ static const struct OamData sSpinningPokenavSpriteOam =
 
 const struct SpriteTemplate gSpinningPokenavSpriteTemplate =
 {
-    .tileTag = 24,
-    .paletteTag = 16,
+    .tileTag = GFXTAG_SPINNING_POKENAV,
+    .paletteTag = PALTAG_SPINNING_POKENAV,
     .oam = &sSpinningPokenavSpriteOam,
     .anims = sSpinningPokenavAnimTable,
     .images = NULL,
@@ -1026,7 +1136,7 @@ const struct SpriteTemplate gSpinningPokenavSpriteTemplate =
     .callback = SpriteCB_SpinningPokenav,
 };
 
-const struct SpritePalette gSpritePalette_TrainerEyesName = {sTrainerEyesName_Pal, 18};
+const struct SpritePalette gSpritePalette_TrainerEyesName = {sTrainerEyesName_Pal, PALTAG_TRAINER_EYES_NAME};
 
 static const struct OamData sOamData_TrainerEyesName =
 {
@@ -1047,8 +1157,8 @@ static const struct OamData sOamData_TrainerEyesName =
 
 const struct SpriteTemplate gSpriteTemplate_TrainerEyesName =
 {
-    .tileTag = 26,
-    .paletteTag = 18,
+    .tileTag = GFXTAG_TRAINER_EYES_NAME,
+    .paletteTag = PALTAG_TRAINER_EYES_NAME,
     .oam = &sOamData_TrainerEyesName,
     .anims = gDummySpriteAnimTable,
     .images = NULL,
