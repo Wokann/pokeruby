@@ -2,9 +2,6 @@
 #include "palette.h"
 #include "palette_util.h"
 
-static u8 RouletteFlash_FadePalette(struct RouletteFlashPalette *);
-static u8 RouletteFlash_FlashPalette(struct RouletteFlashPalette *);
-
 void RouletteFlash_Reset(struct RouletteFlashUtil *flash)
 {
     flash->enabled = 0;
