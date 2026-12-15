@@ -347,13 +347,6 @@ CONTESTGFXDIR := graphics/contest
 $(CONTESTGFXDIR)/nextturn.4bpp: GFX_OPTS := -num_tiles 8
 
 
-#### Picture Frame ####
-
-PICFRAMEGFXDIR := graphics/picture_frame
-
-$(PICFRAMEGFXDIR)/lobby.4bpp: GFX_OPTS := -num_tiles 86
-
-
 #### Move Types ####
 
 TYPESGFXDIR := graphics/types
