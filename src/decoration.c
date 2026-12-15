@@ -2177,18 +2177,18 @@ static void AttemptMarkDecorUnderCursorForRemoval(u8 taskId)
     u8 i;
     u8 xOff;
     u8 yOff;
-    u8 var1;
-    u32 var2;
+    u8 decorIdOrTop;
+    u32 right;
 
     sCurDecorSelectedInRearrangement = 0;
     if (AttemptMarkSpriteDecorUnderCursorForRemoval(taskId) != TRUE)
     {
         for (i = 0; i < sDecorationContext.size; i++)
         {
-            var1 = sDecorationContext.items[i];
-            if (var1 != DECOR_NONE)
+            decorIdOrTop = sDecorationContext.items[i];
+            if (decorIdOrTop != DECOR_NONE)
             {
-                SetDecorRearrangementShape(var1, sDecorRearrangementDataBuffer);
+                SetDecorRearrangementShape(decorIdOrTop, sDecorRearrangementDataBuffer);
                 if (DecorationIsUnderCursor(taskId, i, sDecorRearrangementDataBuffer) == TRUE)
                 {
                     sDecorRearrangementDataBuffer[0].idx = i;
@@ -2201,10 +2201,10 @@ static void AttemptMarkDecorUnderCursorForRemoval(u8 taskId)
         {
             xOff = sDecorationContext.pos[sDecorRearrangementDataBuffer[0].idx] >> 4;
             yOff = sDecorationContext.pos[sDecorRearrangementDataBuffer[0].idx] & 0xf;
-            var1 = yOff - sDecorRearrangementDataBuffer[0].height + 1;
-            var2 = sDecorRearrangementDataBuffer[0].width + xOff - 1;
+            decorIdOrTop = yOff - sDecorRearrangementDataBuffer[0].height + 1;
+            right = sDecorRearrangementDataBuffer[0].width + xOff - 1;
 
-            MarkSpriteDecorsInBoundsForRemoval(xOff, var1, var2, yOff);
+            MarkSpriteDecorsInBoundsForRemoval(xOff, decorIdOrTop, right, yOff);
         }
     }
 }
