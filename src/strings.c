@@ -726,7 +726,7 @@ const u8 gText_Rooftop[] = _("ROOFTOP");
 
 const u8 gText_ElevatorNowOn[] = _("Now on:");
 
-const u8 gPCText_Cancel[] = _("CANCEL");
+const u8 gText_StorytellerCancel[] = _("CANCEL");
 
 const u8 gText_ExitFromBox[] = _("Exit from the BOX.");
 const u8 gText_WhatDoYouWantToDo[] = _("What would you like to do?");
@@ -751,7 +751,7 @@ const u8 gText_PkmnCameBack[] = _(" came back!");
 const u8 gText_WasItWorriedAboutYou[] = _("Was it worried about you?");
 const u8 gText_FourEllipsesExclamation[] = _("... ... ... ... ...!");
 const u8 gText_PleaseRemoveTheMail[] = _("Please remove the MAIL.");
-const u8 PCText_Cancel2[] = _("CANCEL");
+const u8 gPCText_Cancel[] = _("CANCEL");
 const u8 gPCText_Store[] = _("DEPOSIT");
 const u8 gPCText_Withdraw[] = _("WITHDRAW");
 const u8 gPCText_Shift[] = _("SWITCH");
@@ -1651,7 +1651,7 @@ const u8 gText_Rooftop[] = _("DACH");
 
 const u8 gText_ElevatorNowOn[] = _("Momentan im");
 
-const u8 gPCText_Cancel[] = _("ZURÜCK");
+const u8 gText_StorytellerCancel[] = _("ZURÜCK");
 
 const u8 gText_ExitFromBox[] = _("Die BOX verlassen?");
 const u8 gText_WhatDoYouWantToDo[] = _("Was möchtest du tun?");
@@ -1676,7 +1676,7 @@ const u8 gText_PkmnCameBack[] = _(" kam zurück!");
 const u8 gText_WasItWorriedAboutYou[] = _("War es in Sorge um dich?");
 const u8 gText_FourEllipsesExclamation[] = _("... ... ... ... ...!");
 const u8 gText_PleaseRemoveTheMail[] = _("BRIEF bitte entfernen.");
-const u8 PCText_Cancel2[] = _("ZURÜCK");
+const u8 gPCText_Cancel[] = _("ZURÜCK");
 const u8 gPCText_Store[] = _("ABLEGEN");
 const u8 gPCText_Withdraw[] = _("NEHMEN");
 const u8 gPCText_Shift[] = _("TAUSCHEN");
