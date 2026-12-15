@@ -4,7 +4,7 @@ CXXFLAGS := -Wall -std=c++11 -O2
 
 SRCS := json11.cpp mapjson.cpp
 
-HEADERS := mapjson.h
+HEADERS := mapjson.h json11.h
 
 ifeq ($(OS),Windows_NT)
 EXE := .exe

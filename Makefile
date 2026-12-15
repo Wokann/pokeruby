@@ -354,6 +354,10 @@ include audio_rules.mk
 # Both C and data assembly pass through preproc, including the map rules.
 $(C_OBJECTS) $(filter $(BUILD_DIR)/data/%.o,$(ASM_OBJECTS)): charmap.txt $(PREPROC)
 
+# Standalone generation needs the same two host tools as normal setup.
+$(MAPJSON): $(TOOLS_DIR)/mapjson ;
+$(JSONPROC): $(TOOLS_DIR)/jsonproc ;
+
 generated: $(AUTO_GEN_TARGETS)
 
 %.1bpp:   %.png ; $(GBAGFX) $< $@ $(GFX_OPTS)
