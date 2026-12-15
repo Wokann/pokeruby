@@ -13,16 +13,16 @@
 
 const u16 gContestResultsPaletteBank10_Duplicate[] = INCBIN_U16("graphics/contest/results_screen/palette_bank10_duplicate.gbapal");
 
-struct UnknownStruct
+struct MonSizeRange
 {
-    u16 unk0;
-    u8 unk2;
-    u16 unk4;
+    u16 baseScale;
+    u8 divisor;
+    u16 minHash;
 };
 
 extern const u8 gText_Marco[];
 
-static const struct UnknownStruct sBigMonSizeTable[] =
+static const struct MonSizeRange sBigMonSizeTable[] =
 {
     {  290,   1,      0 },
     {  300,   1,     10 },
@@ -60,33 +60,33 @@ static u32 GetMonSizeHash(struct Pokemon *pkmn)
     return (hibyte << 8) + lobyte;
 }
 
-static u8 TranslateBigMonSizeTableIndex(u16 a)
+static u8 TranslateBigMonSizeTableIndex(u16 sizeHash)
 {
     u8 i;
 
     for (i = 1; i < (int)ARRAY_COUNT(sBigMonSizeTable) - 1; i++)
     {
-        if (a < sBigMonSizeTable[i].unk4)
+        if (sizeHash < sBigMonSizeTable[i].minHash)
             return i - 1;
     }
     return i;
 }
 
-static u32 GetMonSize(u16 species, u16 b)
+static u32 GetMonSize(u16 species, u16 sizeHash)
 {
-    u64 unk2;
-    u64 unk4;
-    u64 unk0;
+    u64 divisor;
+    u64 minHash;
+    u64 scale;
     u32 height;
-    u32 var;
+    u32 rangeIndex;
 
     height = GetPokedexHeightWeight(SpeciesToNationalPokedexNum(species), 0);
-    var = TranslateBigMonSizeTableIndex(b);
-    unk0 = sBigMonSizeTable[var].unk0;
-    unk2 = sBigMonSizeTable[var].unk2;
-    unk4 = sBigMonSizeTable[var].unk4;
-    unk0 += (b - unk4) / unk2;
-    return height * unk0 / 10;
+    rangeIndex = TranslateBigMonSizeTableIndex(sizeHash);
+    scale = sBigMonSizeTable[rangeIndex].baseScale;
+    divisor = sBigMonSizeTable[rangeIndex].divisor;
+    minHash = sBigMonSizeTable[rangeIndex].minHash;
+    scale += (sizeHash - minHash) / divisor;
+    return height * scale / 10;
 }
 
 static void FormatMonSizeRecord(u8 *string, u32 size)
