@@ -17,7 +17,7 @@ enum {
     CONTEXT_SHUTDOWN,
 };
 
-EWRAM_DATA const u8 *gRamScriptRetAddr = NULL;
+extern const u8 *gRamScriptRetAddr;
 
 static u8 sGlobalScriptContextStatus;
 static struct ScriptContext sGlobalScriptContext;
