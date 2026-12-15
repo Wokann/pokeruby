@@ -3798,7 +3798,7 @@ extern const u32 gPokeblock_Gfx[];
 extern const u32 gPokeblockFeedBg_Tilemap[];
 
 extern const u8 gPokenavConditionCancel_Gfx[];
-extern const u8 gUsePokeblockUpDown_Gfx[];
+extern const u8 gUsePokeblockUpDown_Gfx[0x200];
 extern const u16 gUsePokeblockUpDown_Pal[];
 
 extern const u32 gIntroCopyright_Gfx[];
