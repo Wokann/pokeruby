@@ -18,6 +18,12 @@ enum
     INVISIBLE
 };
 
+enum
+{
+    DECOR_MARKER_SECRET_BASE = 4,
+    DECOR_MARKER_PLAYER_ROOM
+};
+
 void ClearBGTilemapBuffers(void);
 void DoYesNoFuncWithChoice(u8 taskId, const struct YesNoFuncTable *funcTable);
 void sub_80F914C(u8, const struct YesNoFuncTable *);
@@ -31,7 +37,7 @@ void ResetVramOamAndBgCntRegs(void);
 void SetVBlankHBlankCallbacksToNull(void);
 void ResetScrollIndicatorState(void);
 void InitDecorationMarkerSpriteIds(u8 *, u8);
-void CreateDecorationMarkerSprite(u8, u8 *, s16, s16);
+void CreateDecorationMarkerSprite(u8 marker, u8 *spriteId, s16 x, s16 y);
 void DestroyDecorationMarkerSprite(u8 *);
 void DestroyDecorationMarkerSprites(u8 *, u8);
 void CreateScrollIndicatorArrow(u8, u16, u16);
