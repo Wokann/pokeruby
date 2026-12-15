@@ -54,7 +54,7 @@ static bool8 SetPokeblock(void);
 static const u8 sText_Berries[] = _("Berries");
 static const u8 sText_Goods[] = _("Goods");
 static const u8 sText_PokemonList[] = _("{PKMN} list");
-static const u8 Str_843E382[] = DTR("トラップ", "Trap");
+static const u8 sText_Trap[] = DTR("トラップ", "Trap");
 static const u8 sText_MoveYourBase[] = _("Move your base");
 static const u8 sText_MovingPokemon[] = _("Moving {PKMN}");
 static const u8 sText_FishingPoints[] = _("Fishing points");
@@ -231,7 +231,7 @@ static const u8 sSecretBaseTemplates[] = {
 static const u8 sText_RouteLabel[] = _("R");
 static const u8 sText_XCoordinateLabel[] = _("X");
 static const u8 sText_YCoordinateLabel[] = _("Y");
-static const u8 Str_843E556[] = _(
+static const u8 sText_GenderNumberLabels[] = _(
                                     "♂1\n"
                                     "♂2\n"
                                     "♂3\n"
