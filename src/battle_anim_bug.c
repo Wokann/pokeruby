@@ -7,16 +7,16 @@
 static void AnimMegahornHorn(struct Sprite *sprite);
 static void AnimLeechLifeNeedle(struct Sprite *sprite);
 static void AnimTranslateWebThread(struct Sprite *sprite);
-static void AnimStringWrap(struct Sprite *sprite);
-static void AnimSpiderWeb(struct Sprite *sprite);
-static void AnimTranslateStinger(struct Sprite *sprite);
-static void AnimMissileArc(struct Sprite *sprite);
-static void AnimTailGlowOrb(struct Sprite *sprite);
 static void AnimTranslateWebThread_Step(struct Sprite *sprite);
+static void AnimStringWrap(struct Sprite *sprite);
 static void AnimStringWrap_Step(struct Sprite *sprite);
+static void AnimSpiderWeb(struct Sprite *sprite);
 static void AnimSpiderWeb_Step(struct Sprite *sprite);
 static void AnimSpiderWeb_End(struct Sprite *sprite);
+static void AnimTranslateStinger(struct Sprite *sprite);
+static void AnimMissileArc(struct Sprite *sprite);
 static void AnimMissileArc_Step(struct Sprite *sprite);
+static void AnimTailGlowOrb(struct Sprite *sprite);
 
 static const union AffineAnimCmd sAffineAnim_MegahornHorn_0[] =
 {
