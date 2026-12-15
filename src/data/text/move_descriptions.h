@@ -1,3 +1,6 @@
+#if GERMAN
+#include "german/move_descriptions.h"
+#else // ENGLISH
 static const u8 sPoundDescription[] = _(
     "Pounds the foe with\n"
     "forelegs or tail.");
@@ -1413,6 +1416,7 @@ static const u8 sDoomDesireDescription[] = _(
 static const u8 sPsychoBoostDescription[] = _(
     "Allows a full-power attack,\n"
     "but sharply lowers SP. ATK.");
+#endif
 
 const u8 *const gMoveDescriptionPointers[MOVES_COUNT - 1] =
 {
