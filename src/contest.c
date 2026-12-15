@@ -5456,7 +5456,7 @@ static void Task_AnimateAudience(u8 taskId)
     {
 #ifndef NONMATCHING
         register struct Task *task asm("r0");
-        register u32 taskIdTimes4 asm("r4") = taskId * 4;
+        u32 taskIdTimes4 = taskId * 4;
 #endif
 
         gTasks[taskId].tDelay = 0;
