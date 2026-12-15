@@ -80,9 +80,9 @@ void SoundTask_LoopSEAdjustPanning(u8 taskId)
     u16 songId = gBattleAnimArgs[0];
     s8 targetPan = gBattleAnimArgs[2];
     s8 panIncrement = gBattleAnimArgs[3];
-    u8 r10 = gBattleAnimArgs[4];
-    u8 r7 = gBattleAnimArgs[5];
-    u8 r9 = gBattleAnimArgs[6];
+    u8 playCount = gBattleAnimArgs[4];
+    u8 panDelay = gBattleAnimArgs[5];
+    u8 playDelay = gBattleAnimArgs[6];
     s8 sourcePan = BattleAnimAdjustPanning(gBattleAnimArgs[1]);
 
     targetPan = BattleAnimAdjustPanning(targetPan);
@@ -92,12 +92,12 @@ void SoundTask_LoopSEAdjustPanning(u8 taskId)
     gTasks[taskId].data[1] = sourcePan;
     gTasks[taskId].data[2] = targetPan;
     gTasks[taskId].data[3] = panIncrement;
-    gTasks[taskId].data[4] = r10;
-    gTasks[taskId].data[5] = r7;
-    gTasks[taskId].data[6] = r9;
+    gTasks[taskId].data[4] = playCount;
+    gTasks[taskId].data[5] = panDelay;
+    gTasks[taskId].data[6] = playDelay;
     gTasks[taskId].data[10] = 0;
     gTasks[taskId].data[11] = sourcePan;
-    gTasks[taskId].data[12] = r9;
+    gTasks[taskId].data[12] = playDelay;
 
     gTasks[taskId].func = SoundTask_LoopSEAdjustPanning_Step;
     gTasks[taskId].func(taskId);
@@ -228,7 +228,7 @@ void SoundTask_AdjustPanningVar(u8 taskId)
 {
     s8 targetPan = gBattleAnimArgs[1];
     s8 panIncrement = gBattleAnimArgs[2];
-    u16 r9 = gBattleAnimArgs[3];
+    u16 panDelay = gBattleAnimArgs[3];
     s8 sourcePan = BattleAnimAdjustPanning(gBattleAnimArgs[0]);
 
     targetPan = BattleAnimAdjustPanning(targetPan);
@@ -237,7 +237,7 @@ void SoundTask_AdjustPanningVar(u8 taskId)
     gTasks[taskId].data[1] = sourcePan;
     gTasks[taskId].data[2] = targetPan;
     gTasks[taskId].data[3] = panIncrement;
-    gTasks[taskId].data[5] = r9;
+    gTasks[taskId].data[5] = panDelay;
     gTasks[taskId].data[10] = 0;
     gTasks[taskId].data[11] = sourcePan;
 
