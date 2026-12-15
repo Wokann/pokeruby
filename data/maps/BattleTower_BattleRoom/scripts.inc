@@ -25,10 +25,10 @@ BattleTower_BattleRoom_EventScript_OpponentEnter:: @ 81608FA
 	switch VAR_RESULT
 	case B_OUTCOME_WON, BattleTower_BattleRoom_EventScript_DefeatedOpponent
 	special LoadPlayerParty
-	setvar VAR_0x8004, 0
+	setvar VAR_0x8004, BATTLE_TOWER_FUNC_CHALLENGE_STATUS
 	setvar VAR_0x8005, BATTLE_TOWER_CHALLENGE_STATUS_LOST
 	special SetBattleTowerProperty
-	setvar VAR_0x8004, 14
+	setvar VAR_0x8004, BATTLE_TOWER_FUNC_SAVE_LAST_LVL_MODE
 	special SetBattleTowerProperty
 	setvar VAR_0x8004, FANCOUNTER_USED_BATTLE_TOWER
 	special Script_TryGainNewFanFromCounter
@@ -36,7 +36,7 @@ BattleTower_BattleRoom_EventScript_OpponentEnter:: @ 81608FA
 	waitstate
 
 BattleTower_BattleRoom_EventScript_DefeatedOpponent:: @ 8160961
-	setvar VAR_0x8004, 6
+	setvar VAR_0x8004, BATTLE_TOWER_FUNC_RECORD_WIN
 	special SetBattleTowerProperty
 	switch VAR_RESULT
 	case FRONTIER_STAGES_PER_CHALLENGE + 1, BattleTower_BattleRoom_EventScript_WarpToLobbyWon
@@ -81,15 +81,15 @@ BattleTower_BattleRoom_EventScript_ContinueChallenge:: @ 8160A3C
 
 BattleTower_BattleRoom_EventScript_WarpToLobbyWon:: @ 8160A56
 	special LoadPlayerParty
-	setvar VAR_0x8004, 0
+	setvar VAR_0x8004, BATTLE_TOWER_FUNC_CHALLENGE_STATUS
 	setvar VAR_0x8005, BATTLE_TOWER_CHALLENGE_STATUS_WON
 	special SetBattleTowerProperty
-	setvar VAR_0x8004, 2
+	setvar VAR_0x8004, BATTLE_TOWER_FUNC_BATTLE_NUM
 	setvar VAR_0x8005, 1
 	special SetBattleTowerProperty
-	setvar VAR_0x8004, 7
+	setvar VAR_0x8004, BATTLE_TOWER_FUNC_INCREMENT_CHALLENGE
 	special SetBattleTowerProperty
-	setvar VAR_0x8004, 14
+	setvar VAR_0x8004, BATTLE_TOWER_FUNC_SAVE_LAST_LVL_MODE
 	special SetBattleTowerProperty
 	setvar VAR_0x8004, FANCOUNTER_USED_BATTLE_TOWER
 	special Script_TryGainNewFanFromCounter
