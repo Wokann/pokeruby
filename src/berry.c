@@ -21,6 +21,16 @@
 #include "constants/event_object_movement.h"
 #include "constants/items.h"
 
+static u32 GetEnigmaBerryChecksum(struct EnigmaBerry *enigmaBerry);
+static bool32 BerryTreeGrow(struct BerryTree *tree);
+static u16 BerryTypeToItemId(u16 berry);
+static u8 BerryTreeGetNumStagesWatered(struct BerryTree *tree);
+static u8 GetNumStagesWateredByBerryTreeId(u8 id);
+static u8 CalcBerryYieldInternal(u16 max, u16 min, u8 water);
+static u8 CalcBerryYield(struct BerryTree *tree);
+static u8 GetBerryCountByBerryTreeId(u8 id);
+static u16 GetStageDurationByBerryType(u8 berry);
+
 #ifdef ENGLISH
 #define NAME_CHERI_BERRY   _("CHERI")
 #define NAME_CHESTO_BERRY  _("CHESTO")
@@ -1032,9 +1042,6 @@ const struct BerryTree gBlankBerryTree = {0};
     which were intended to deliver these custom
     berries.
 */
-
-static u8 CalcBerryYield(struct BerryTree *tree);
-static u16 GetStageDurationByBerryType(u8 berry);
 
 #if DEBUG
 
