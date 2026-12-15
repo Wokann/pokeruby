@@ -534,6 +534,6 @@ VictoryRoad_B2F_EventScript_ItemFullHeal:: @ 81B1AFA
 	finditem ITEM_FULL_HEAL
 	end
 
-@ 81B1B07
+EventScript_ItemHMDive: @ 81B1B07
 	finditem ITEM_HM_DIVE
 	end
