@@ -77,19 +77,20 @@ OBJCOPY   := $(PREFIX)objcopy
 AUTO_GEN_TARGETS :=
 include make_tools.mk
 
-SHA1SUM   := $(shell { command -v sha1sum || command -v shasum; } 2>/dev/null) -c
-GBAGFX    := $(TOOLS_DIR)/gbagfx/gbagfx$(EXE)
+# Tool executables
+GFX       := $(TOOLS_DIR)/gbagfx/gbagfx$(EXE)
 RSFONT    := $(TOOLS_DIR)/rsfont/rsfont$(EXE)
 WAV2AGB   := $(TOOLS_DIR)/wav2agb/wav2agb$(EXE)
-MID2AGB   := $(TOOLS_DIR)/mid2agb/mid2agb$(EXE)
-PREPROC   := $(TOOLS_DIR)/preproc/preproc$(EXE)
+MID       := $(TOOLS_DIR)/mid2agb/mid2agb$(EXE)
 SCANINC   := $(TOOLS_DIR)/scaninc/scaninc$(EXE)
+PREPROC   := $(TOOLS_DIR)/preproc/preproc$(EXE)
 RAMSCRGEN := $(TOOLS_DIR)/ramscrgen/ramscrgen$(EXE)
-GBAFIX    := $(TOOLS_DIR)/gbafix/gbafix$(EXE)
+FIX       := $(TOOLS_DIR)/gbafix/gbafix$(EXE)
 MAPJSON   := $(TOOLS_DIR)/mapjson/mapjson$(EXE)
 JSONPROC  := $(TOOLS_DIR)/jsonproc/jsonproc$(EXE)
 
 PERL := perl
+SHA1 := $(shell { command -v sha1sum || command -v shasum; } 2>/dev/null) -c
 
 ASFLAGS  := -mcpu=arm7tdmi -I include --defsym $(GAME_VERSION)=1 --defsym REVISION=$(GAME_REVISION) --defsym DEBUG_FIX=$(DEBUG_FIX) --defsym $(GAME_LANGUAGE)=1 --defsym DEBUG=$(DEBUG) --defsym MODERN=$(MODERN)
 CPPFLAGS := -iquote include -Werror -Wno-trigraphs -D $(GAME_VERSION) -D REVISION=$(GAME_REVISION) -D $(GAME_LANGUAGE) -D=DEBUG_FIX$(DEBUG_FIX) -D STORAGE_DEBUG_FIX=$(DEBUG_FIX) -D DEBUG=$(DEBUG) -D MODERN=$(MODERN)
@@ -227,7 +228,7 @@ compare_all:
 # Other rules
 rom: $(ROM)
 ifeq ($(COMPARE),1)
-	@$(SHA1SUM) $(BUILD_NAME).sha1
+	@$(SHA1) $(BUILD_NAME).sha1
 endif
 
 syms: $(SYM)
@@ -262,7 +263,7 @@ tidymodern:
 
 $(ROM): %.gba: %.elf
 	$(OBJCOPY) -O binary --gap-fill 0xFF --pad-to 0x9000000 $< $@
-	$(GBAFIX) $@ -p --silent
+	$(FIX) $@ -p --silent
 
 libagbsyscall:
 	@$(MAKE) -C libagbsyscall TOOLCHAIN=$(TOOLCHAIN) MODERN=$(MODERN)
@@ -270,7 +271,7 @@ libagbsyscall:
 %.elf: $(LD_SCRIPT) $(LD_SCRIPT_DEPS) $(ALL_OBJECTS) libagbsyscall
 	@echo "cd $(BUILD_DIR) && $(LD) -T ../../$(LD_SCRIPT) --print-memory-usage -Map ../../$(MAP) -o ../../$@ <objects> <lib>"
 	@cd $(BUILD_DIR) && $(LD) -T ../../$(LD_SCRIPT) --print-memory-usage -Map ../../$(MAP) -o ../../$@ $(OBJS_REL) $(LDFLAGS)
-	$(GBAFIX) $@ -t"$(TITLE)" -c$(GAME_CODE) -m$(MAKER_CODE) -r$(GAME_REVISION) --silent
+	$(FIX) $@ -t"$(TITLE)" -c$(GAME_CODE) -m$(MAKER_CODE) -r$(GAME_REVISION) --silent
 
 $(BUILD_DIR)/memory.ld: memory.txt tools/cpp-toplevel-only.awk
 	$(CPP) $(CPPFLAGS) -C -MMD -MP -MQ $@ -MF $(BUILD_DIR)/memory.d -x c-header $< | awk -f tools/cpp-toplevel-only.awk > $@
@@ -376,13 +377,13 @@ generated: $(AUTO_GEN_TARGETS)
 clean-generated:
 	$(RM) $(AUTO_GEN_TARGETS)
 
-%.1bpp:   %.png ; $(GBAGFX) $< $@ $(GFX_OPTS)
-%.4bpp:   %.png ; $(GBAGFX) $< $@ $(GFX_OPTS)
-%.8bpp:   %.png ; $(GBAGFX) $< $@ $(GFX_OPTS)
-%.gbapal: %.pal ; $(GBAGFX) $< $@ $(GFX_OPTS)
-%.gbapal: %.png ; $(GBAGFX) $< $@ $(GFX_OPTS)
-%.lz:     %     ; $(GBAGFX) $< $@ $(GFX_OPTS)
-%.rl:     %     ; $(GBAGFX) $< $@ $(GFX_OPTS)
+%.1bpp:   %.png $(GFX) ; $(GFX) $< $@ $(GFX_OPTS)
+%.4bpp:   %.png $(GFX) ; $(GFX) $< $@ $(GFX_OPTS)
+%.8bpp:   %.png $(GFX) ; $(GFX) $< $@ $(GFX_OPTS)
+%.gbapal: %.pal $(GFX) ; $(GFX) $< $@ $(GFX_OPTS)
+%.gbapal: %.png $(GFX) ; $(GFX) $< $@ $(GFX_OPTS)
+%.lz:     % $(GFX) ; $(GFX) $< $@ $(GFX_OPTS)
+%.rl:     % $(GFX) ; $(GFX) $< $@ $(GFX_OPTS)
 
 ###################
 ### Symbol file ###

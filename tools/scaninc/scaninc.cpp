@@ -141,7 +141,7 @@ int main(int argc, char **argv)
             auto mk_target_basedir = target_slash_pos == std::string::npos
                 ? ""
                 : "\t@mkdir -p '" + target.substr(0, target_slash_pos) + "'\n";
-            auto rule = mk_target_basedir + "\t$(GBAGFX) $< $@ " + incgfx.arguments + "\n";
+            auto rule = mk_target_basedir + "\t$(GFX) $< $@ " + incgfx.arguments + "\n";
 
             dependencies.insert(target);
 
@@ -243,7 +243,7 @@ int main(int argc, char **argv)
             output
                 << "ifndef " << gfx_var_name << "\n"
                 << gfx_var_name << " := defined\n"
-                << gfx_rule.first << ": " << gfx_rule.second.first << "\n" << gfx_rule.second.second
+                << gfx_rule.first << ": " << gfx_rule.second.first << " $(GFX)\n" << gfx_rule.second.second
                 << "endif\n";
         }
 
