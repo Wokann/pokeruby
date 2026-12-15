@@ -32,20 +32,10 @@
 #include "scanline_effect.h"
 
 static void FillPalBufferWhite(void);
-static void FillPalBufferBlack(void);
-static void SetPlayerVisibility(bool8 visible);
-static void Task_WaitForFadeAndEnableScriptCtx(u8 taskID);
-static void Task_ReturnToFieldCableLink(u8 taskId);
-static void SetUpWarpExitTask(void);
 static void Task_ExitDoor(u8 taskId);
 static void Task_ExitNonAnimDoor(u8 taskId);
 static void Task_ExitNonDoor(u8 taskId);
-static void Task_WaitForFadeShowStartMenu(u8 taskId);
-static void Task_ReturnToFieldNoScript(u8 taskId);
-static bool32 PaletteFadeActive(void);
 static bool32 WaitForWeatherFadeIn(void);
-static void Task_DoCableClubWarp(u8 taskId);
-static void Task_ReturnToWorldFromLinkRoom(u8 taskId);
 static void Task_WarpAndLoadMap(u8 taskId);
 static void Task_DoDoorWarp(u8 taskId);
 static void Task_DoContestHallWarp(u8 taskId);
