@@ -16,8 +16,6 @@
 #include "string_util.h"
 #include "text.h"
 
-#define SCROLL_INDICATOR_PAL_TAG 6
-
 static void SpriteCallback_ScrollIndicatorArrow(struct Sprite *sprite);
 
 static EWRAM_DATA u8 sScrollIndicatorArrowSpriteIds[SCROLL_ARROW_COUNT] = {0};
