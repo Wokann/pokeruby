@@ -1208,10 +1208,10 @@ const u16 gWynaut_Pal[] = INCGFX_U16("graphics/roulette/wynaut.png", ".gbapal");
 const u16 gAzurill_Pal[] = INCGFX_U16("graphics/roulette/azurill.png", ".gbapal");
 const u16 gSkitty_Pal[] = INCGFX_U16("graphics/roulette/skitty.png", ".gbapal");
 const u16 gMakuhita_Pal[] = INCGFX_U16("graphics/roulette/makuhita.png", ".gbapal");
-const u16 gUnused1_Pal[] = INCGFX_U16("graphics/roulette/unused_1.pal", ".gbapal");
-const u16 gUnused2_Pal[] = INCGFX_U16("graphics/roulette/unused_2.pal", ".gbapal");
-const u16 gUnused3_Pal[] = INCGFX_U16("graphics/roulette/unused_3.pal", ".gbapal");
-const u16 gUnused4_Pal[] = INCGFX_U16("graphics/roulette/unused_4.pal", ".gbapal");
+const u16 gRouletteExtra1_Pal[] = INCGFX_U16("graphics/roulette/unused_1.pal", ".gbapal");
+const u16 gRouletteExtra2_Pal[] = INCGFX_U16("graphics/roulette/unused_2.pal", ".gbapal");
+const u16 gRouletteExtra3_Pal[] = INCGFX_U16("graphics/roulette/unused_3.pal", ".gbapal");
+const u16 gRouletteExtra4_Pal[] = INCGFX_U16("graphics/roulette/unused_4.pal", ".gbapal");
 
 const u16 gTilesetPalettes_Shop[][PLTT_SIZE_4BPP / sizeof(u16)] =
 {

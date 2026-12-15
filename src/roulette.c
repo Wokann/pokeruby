@@ -2487,6 +2487,10 @@ void PlayRoulette(void)
 #define PALTAG_AZURILL   10
 #define PALTAG_SKITTY    11
 #define PALTAG_MAKUHITA  12
+#define PALTAG_EXTRA_1   13
+#define PALTAG_EXTRA_2   14
+#define PALTAG_EXTRA_3   15
+#define PALTAG_EXTRA_4   16
 
 #define GFXTAG_WHEEL_ICONS 0
 #define GFXTAG_HEADERS 4
@@ -2555,10 +2559,10 @@ const u16 gWynaut_Pal[] = INCBIN_U16("graphics/roulette/wynaut.gbapal");
 const u16 gAzurill_Pal[] = INCBIN_U16("graphics/roulette/azurill.gbapal");
 const u16 gSkitty_Pal[] = INCBIN_U16("graphics/roulette/skitty.gbapal");
 const u16 gMakuhita_Pal[] = INCBIN_U16("graphics/roulette/makuhita.gbapal");
-const u16 gUnused1_Pal[] = INCBIN_U16("graphics/roulette/unused_1.gbapal");
-const u16 gUnused2_Pal[] = INCBIN_U16("graphics/roulette/unused_2.gbapal");
-const u16 gUnused3_Pal[] = INCBIN_U16("graphics/roulette/unused_3.gbapal");
-const u16 gUnused4_Pal[] = INCBIN_U16("graphics/roulette/unused_4.gbapal");
+const u16 gRouletteExtra1_Pal[] = INCBIN_U16("graphics/roulette/unused_1.gbapal");
+const u16 gRouletteExtra2_Pal[] = INCBIN_U16("graphics/roulette/unused_2.gbapal");
+const u16 gRouletteExtra3_Pal[] = INCBIN_U16("graphics/roulette/unused_3.gbapal");
+const u16 gRouletteExtra4_Pal[] = INCBIN_U16("graphics/roulette/unused_4.gbapal");
 #else
 extern const u16 gShadow_Pal[];
 extern const u16 gBall_Pal[];
@@ -2572,10 +2576,10 @@ extern const u16 gWynaut_Pal[];
 extern const u16 gAzurill_Pal[];
 extern const u16 gSkitty_Pal[];
 extern const u16 gMakuhita_Pal[];
-extern const u16 gUnused1_Pal[];
-extern const u16 gUnused2_Pal[];
-extern const u16 gUnused3_Pal[];
-extern const u16 gUnused4_Pal[];
+extern const u16 gRouletteExtra1_Pal[];
+extern const u16 gRouletteExtra2_Pal[];
+extern const u16 gRouletteExtra3_Pal[];
+extern const u16 gRouletteExtra4_Pal[];
 #endif //ENGLISH
 
 static const u32 sBall_Gfx[] = INCBIN_U32("graphics/roulette/ball.4bpp.lz");
@@ -2637,20 +2641,20 @@ static const struct SpritePalette sSpritePalettes[] =
         .tag = PALTAG_MAKUHITA,
     },
     {
-        .data = gUnused1_Pal,
-        .tag = 13,
+        .data = gRouletteExtra1_Pal,
+        .tag = PALTAG_EXTRA_1,
     },
     {
-        .data = gUnused2_Pal,
-        .tag = 14,
+        .data = gRouletteExtra2_Pal,
+        .tag = PALTAG_EXTRA_2,
     },
     {
-        .data = gUnused3_Pal,
-        .tag = 15,
+        .data = gRouletteExtra3_Pal,
+        .tag = PALTAG_EXTRA_3,
     },
     {
-        .data = gUnused4_Pal,
-        .tag = 16,
+        .data = gRouletteExtra4_Pal,
+        .tag = PALTAG_EXTRA_4,
     },
     {}
 };
