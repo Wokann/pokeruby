@@ -4,11 +4,11 @@ PacifidlogTown_PokemonCenter_2F_MapScripts:: @ 8154132
 	map_script MAP_SCRIPT_ON_LOAD, CableClub_OnLoad
 	.byte 0
 
-@ 8154142
+PacifidlogTown_PokemonCenter_2F_EventScript_Colosseum:: @ 8154142
 	call CableClub_EventScript_Colosseum
 	end
 
-@ 8154148
+PacifidlogTown_PokemonCenter_2F_EventScript_TradeCenter:: @ 8154148
 	call CableClub_EventScript_TradeCenter
 	end
 
