@@ -1056,19 +1056,19 @@ static void VBlankCB_Roulette(void)
 static void InitRouletteTableData(void)
 {
     u8 i;
-    u32 temp;
-    const struct RouletteTable *s0;
+    u32 minBet;
+    const struct RouletteTable *tables;
     u16 bgColors[] = {RGB(24, 4, 10), RGB(10, 19, 6), RGB(24, 4, 10)};
     memset(sRoulette, 0, sizeof(*sRoulette));
     sRoulette->tableId = (gSpecialVar_0x8004 & 1);
     if (gSpecialVar_0x8004 & ROULETTE_SPECIAL_RATE)
         sRoulette->isSpecialRate = TRUE;
-    s0 = sRouletteTables;
-    sRoulette->wheelSpeed   = s0[sRoulette->tableId].wheelSpeed;
-    sRoulette->wheelDelay   = s0[sRoulette->tableId].wheelDelay;
-    sRoulette->minBet = temp = sTableMinBets[sRoulette->tableId + sRoulette->isSpecialRate * 2];
+    tables = sRouletteTables;
+    sRoulette->wheelSpeed   = tables[sRoulette->tableId].wheelSpeed;
+    sRoulette->wheelDelay   = tables[sRoulette->tableId].wheelDelay;
+    sRoulette->minBet = minBet = sTableMinBets[sRoulette->tableId + sRoulette->isSpecialRate * 2];
     sRoulette->unk1 = 1;
-    if (temp == 1)
+    if (minBet == 1)
         gPlttBufferUnfaded[BG_PLTT_ID(0)] = gPlttBufferUnfaded[BG_PLTT_ID(5) + 1] = gPlttBufferFaded[BG_PLTT_ID(0)] = gPlttBufferFaded[BG_PLTT_ID(5) + 1] = bgColors[0];
     else
         gPlttBufferUnfaded[BG_PLTT_ID(0)] = gPlttBufferUnfaded[BG_PLTT_ID(5) + 1] = gPlttBufferFaded[BG_PLTT_ID(0)] = gPlttBufferFaded[BG_PLTT_ID(5) + 1] = bgColors[1];
@@ -1256,7 +1256,7 @@ static void Task_StopPlaying(u8 taskId)
 
 static void UpdateGridSelectionRect(u8 selectionId)
 {
-    u8 temp0, temp1;
+    u8 tileX, tileY;
     switch (selectionId)
     {
     case SELECTION_NONE:
@@ -1266,22 +1266,22 @@ static void UpdateGridSelectionRect(u8 selectionId)
     case COL_AZURILL:
     case COL_SKITTY:
     case COL_MAKUHITA:
-        temp0 = (selectionId * 3 + 14);
+        tileX = (selectionId * 3 + 14);
         FillTilemapRect(&gBGTilemapBuffers[2][0], 0, 14, 7, 16, 13);
-        SetTilemapRect(&gBGTilemapBuffers[2][0], ewram18800 + 0x119, temp0, 7, 3, 13);
+        SetTilemapRect(&gBGTilemapBuffers[2][0], ewram18800 + 0x119, tileX, 7, 3, 13);
         break;
     case ROW_ORANGE:
     case ROW_GREEN:
     case ROW_PURPLE:
-        temp1 = ((selectionId - 1) / 5 * 3 + 10);
+        tileY = ((selectionId - 1) / 5 * 3 + 10);
         FillTilemapRect(&gBGTilemapBuffers[2][0], 0, 14, 7, 16, 13);
-        SetTilemapRect(&gBGTilemapBuffers[2][0], ewram18800 + 0x140, 14, temp1, 16, 3);
+        SetTilemapRect(&gBGTilemapBuffers[2][0], ewram18800 + 0x140, 14, tileY, 16, 3);
         break;
     default:
-        temp0 = (GET_COL(selectionId) * 3 + 14);
-        temp1 = ((selectionId - 1) / 5 * 3 + 7);
+        tileX = (GET_COL(selectionId) * 3 + 14);
+        tileY = ((selectionId - 1) / 5 * 3 + 7);
         FillTilemapRect(&gBGTilemapBuffers[2][0], 0, 14, 7, 16, 13);
-        SetTilemapRect(&gBGTilemapBuffers[2][0], ewram18800 + 0x110, temp0, temp1, 3, 3);
+        SetTilemapRect(&gBGTilemapBuffers[2][0], ewram18800 + 0x110, tileX, tileY, 3, 3);
         break;
     }
 }
@@ -1331,8 +1331,8 @@ static void Task_SelectFirstEmptySquare(u8 taskId)
 
 static bool8 CanMoveSelectionInDir(s16 *selectionId, u8 dir)
 {
-    s8 temp1 = 0;
-    s8 temp = 0;
+    s8 minSelection = 0;
+    s8 maxSelection = 0;
     s8 moveOffsets[4] = {-5, 5, -1, 1};
     s8 originalSelection;
     originalSelection = (u8)*selectionId;
@@ -1340,24 +1340,24 @@ static bool8 CanMoveSelectionInDir(s16 *selectionId, u8 dir)
     {
     case 0:
     case 1:
-        temp1 = GET_COL(*selectionId);
-        temp = temp1 + ROW_PURPLE;
-        if (temp1 == SELECTION_NONE)
-            temp1 = 5;
+        minSelection = GET_COL(*selectionId);
+        maxSelection = minSelection + ROW_PURPLE;
+        if (minSelection == SELECTION_NONE)
+            minSelection = 5;
         break;
     case 2:
     case 3:
-        temp1 = GET_ROW(*selectionId);
-        temp = temp1 + COL_MAKUHITA;
-        if (temp1 == SELECTION_NONE)
-            temp1 = 1;
+        minSelection = GET_ROW(*selectionId);
+        maxSelection = minSelection + COL_MAKUHITA;
+        if (minSelection == SELECTION_NONE)
+            minSelection = 1;
         break;
     }
     *selectionId += moveOffsets[dir];
-    if (*selectionId < temp1)
-        *selectionId = temp;
-    if (*selectionId > temp)
-        *selectionId = temp1;
+    if (*selectionId < minSelection)
+        *selectionId = maxSelection;
+    if (*selectionId > maxSelection)
+        *selectionId = minSelection;
     if (*selectionId != originalSelection)
         return TRUE;
     return FALSE;
@@ -2511,7 +2511,7 @@ void PlayRoulette(void)
 #define SPR_COLOR_HEADERS SPR_COLOR_HEADER_1
 #define SPR_GRID_BALLS SPR_GRID_BALL_1
 
-static u8 CreateWheelIconSprite(const struct SpriteTemplate *template, u8 r1, u16 *angle);
+static u8 CreateWheelIconSprite(const struct SpriteTemplate *template, u8 radius, u16 *angle);
 static void UNUSED DestroyGridSprites(void);
 static void SpriteCB_WheelIcon(struct Sprite *sprite);
 static u8 GetMultiplierAnimId(u8 selectionId);
@@ -3639,19 +3639,19 @@ void LoadOrFreeRouletteSpritePalettesAndLoadGfx(bool8 free)
     }
 }
 
-static u8 CreateWheelIconSprite(const struct SpriteTemplate *template, u8 r1, u16 *angle)
+static u8 CreateWheelIconSprite(const struct SpriteTemplate *template, u8 radius, u16 *angle)
 {
-    u16 temp;
+    u16 prevAngle;
     u8 spriteId = CreateSprite(template, 116, 80, template->oam->y);
     gSprites[spriteId].data[0]            = *angle;
-    gSprites[spriteId].data[1]            = r1;
+    gSprites[spriteId].data[1]            = radius;
     gSprites[spriteId].coordOffsetEnabled = TRUE;
     gSprites[spriteId].animPaused         = TRUE;
     gSprites[spriteId].affineAnimPaused   = TRUE;
-    temp = *angle;
+    prevAngle = *angle;
     *angle += DEGREES_PER_SLOT;
     if (*angle >= 360)
-        *angle = temp - (360 - DEGREES_PER_SLOT);
+        *angle = prevAngle - (360 - DEGREES_PER_SLOT);
     return spriteId;
 }
 
