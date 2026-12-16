@@ -132,7 +132,7 @@ MauvilleCity_PokemonCenter_1F_EventScript_AlreadyTraded::
 MauvilleCity_PokemonCenter_1F_EventScript_PickDecorToReceive::
 	special TraderMenuGetDecoration
 	goto_if_eq VAR_0x8004, DECOR_NONE, MauvilleCity_PokemonCenter_1F_EventScript_CancelPickDecor
-	goto_if_eq VAR_0x8004, -1, MauvilleCity_PokemonCenter_1F_EventScript_InvalidDecor
+	goto_if_eq VAR_0x8004, 0xFFFF, MauvilleCity_PokemonCenter_1F_EventScript_InvalidDecor
 	msgbox MauvilleCity_PokemonCenter_1F_Text_OnceBelongedToPlayerDoYouWantIt, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, MauvilleCity_PokemonCenter_1F_EventScript_PickDifferentDecor
 	special DoesPlayerHaveNoDecorations
@@ -164,7 +164,7 @@ MauvilleCity_PokemonCenter_1F_EventScript_PickDecorToGive::
 	msgbox MauvilleCity_PokemonCenter_1F_Text_PickTheDecorToTrade, MSGBOX_DEFAULT
 	special TraderShowDecorationMenu
 	goto_if_eq VAR_0x8006, DECOR_NONE, MauvilleCity_PokemonCenter_1F_EventScript_CancelGiveDecor
-	goto_if_eq VAR_0x8006, -1, MauvilleCity_PokemonCenter_1F_EventScript_DecorInUse
+	goto_if_eq VAR_0x8006, 0xFFFF, MauvilleCity_PokemonCenter_1F_EventScript_DecorInUse
 	special IsDecorationCategoryFull
 	goto_if_eq VAR_RESULT, TRUE, MauvilleCity_PokemonCenter_1F_EventScript_NoRoomForDecor
 	msgbox MauvilleCity_PokemonCenter_1F_Text_SoWellTradeTheseDecor, MSGBOX_YESNO
