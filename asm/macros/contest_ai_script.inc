@@ -7,8 +7,6 @@
 	.byte \score
 	.endm
 
-@ turn (AKA "Appeal No.")
-
 	.macro get_appeal_num
 	.byte 0x01
 	.endm
@@ -75,7 +73,7 @@
 	.4byte \destination
 	.endm
 
-@ the order that the user goes in the current turn
+@ the order that the user goes in the current appeal
 
 	.macro get_user_order
 	.byte 0x0B
@@ -447,7 +445,7 @@
 	.byte \mon
 	.endm
 
-	.macro if_condition_less_than mon:req, num:req, destination:req
+	.macro if_condition_less_than mon:req, num:req destination:req
 	.byte 0x4A
 	.byte \mon
 	.byte \num
@@ -553,7 +551,7 @@
 	.4byte \destination
 	.endm
 
-	.macro if_not_completed_combo mon:req, destination:req
+	.macro if_not_completed_combo mon:req destination:req
 	.byte 0x58
 	.byte \mon
 	.4byte \destination

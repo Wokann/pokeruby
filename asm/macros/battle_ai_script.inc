@@ -4,21 +4,18 @@
 	.4byte \address
 	.endm
 
-	@ unused
 	.macro if_random_greater_than threshold:req, address:req
 	.byte 0x1
 	.byte \threshold
 	.4byte \address
 	.endm
 
-	@ unused
 	.macro if_random_equal threshold:req, address:req
 	.byte 0x2
 	.byte \threshold
 	.4byte \address
 	.endm
 
-	@ unused
 	.macro if_random_not_equal threshold:req, address:req
 	.byte 0x3
 	.byte \threshold
@@ -217,7 +214,6 @@
 	.byte \typeId
 	.endm
 
-	@ unused
 	.macro get_considered_move_power
 	.byte 0x23
 	.endm
@@ -237,7 +233,6 @@
 	.4byte \address
 	.endm
 
-	@ unused
 	.macro if_not_equal_ type:req, address:req
 	.byte 0x27
 	.byte \type
@@ -256,12 +251,10 @@
 	.4byte \address
 	.endm
 
-	@ nullsub
 	.macro nop_2A
 	.byte 0x2a
 	.endm
 
-	@ nullsub
 	.macro nop_2B
 	.byte 0x2b
 	.endm
@@ -271,7 +264,6 @@
 	.byte \battler
 	.endm
 
-	@ unused
 	.macro get_considered_move
 	.byte 0x2d
 	.endm
@@ -285,7 +277,6 @@
 	.byte \battler
 	.endm
 
-	@ unused
 	.macro get_highest_type_effectiveness
 	.byte 0x30
 	.endm
@@ -296,12 +287,10 @@
 	.4byte \address
 	.endm
 
-	@ nullsub
 	.macro nop_32
 	.byte 0x32
 	.endm
 
-	@ nullsub
 	.macro nop_33
 	.byte 0x33
 	.endm
@@ -379,7 +368,6 @@
 	.4byte \address
 	.endm
 
-	@ unused
 	.macro if_has_move battler:req, move:req, address:req
 	.byte 0x3f
 	.byte \battler
@@ -387,7 +375,6 @@
 	.4byte \address
 	.endm
 
-	@ unused
 	.macro if_doesnt_have_move battler:req, move:req, address:req
 	.byte 0x40
 	.byte \battler
@@ -481,37 +468,30 @@
 	.byte \battler
 	.endm
 
-	@ nullsub
 	.macro nop_52
 	.byte 0x52
 	.endm
 
-	@ nullsub
 	.macro nop_53
 	.byte 0x53
 	.endm
 
-	@ nullsub
 	.macro nop_54
 	.byte 0x54
 	.endm
 
-	@ nullsub
 	.macro nop_55
 	.byte 0x55
 	.endm
 
-	@ nullsub
 	.macro nop_56
 	.byte 0x56
 	.endm
 
-	@ nullsub
 	.macro nop_57
 	.byte 0x57
 	.endm
 
-	@ unused
 	.macro call address:req
 	.byte 0x58
 	.4byte \address
@@ -544,7 +524,6 @@
 	if_level_cond 2, \address
 	.endm
 
-	@ unused
 	.macro if_target_taunted address:req
 	.byte 0x5c
 	.4byte \address
@@ -582,6 +561,11 @@
 
 	.macro if_user_faster ptr:req
 	if_user_goes 0, \ptr
+	.endm
+
+	.macro if_double_battle ptr:req
+	is_double_battle
+	if_equal 1, \ptr
 	.endm
 
 	.macro if_not_double_battle ptr:req

@@ -82,14 +82,14 @@
 	.2byte \time
 	.endm
 
-	.macro printfromtable table:req
+	.macro printfromtable ptr:req
 	.byte B_SCR_OP_PRINTFROMTABLE
-	.4byte \table
+	.4byte \ptr
 	.endm
 
-	.macro printselectionstringfromtable table:req
+	.macro printselectionstringfromtable ptr:req
 	.byte B_SCR_OP_PRINTSELECTIONSTRINGFROMTABLE
-	.4byte \table
+	.4byte \ptr
 	.endm
 
 	.macro seteffectwithchance
@@ -204,9 +204,9 @@
 	.byte \value
 	.endm
 
-	.macro decrementmultihit address:req
+	.macro decrementmultihit value:req
 	.byte B_SCR_OP_DECREMENTMULTIHIT
-	.4byte \address
+	.4byte \value
 	.endm
 
 	.macro goto ptr:req
@@ -214,42 +214,42 @@
 	.4byte \ptr
 	.endm
 
-	.macro jumpifbyte ifflag:req, checkaddr:req, byte:req, ptr:req
+	.macro jumpifbyte ifflag:req, val:req, byte:req, ptr:req
 	.byte B_SCR_OP_JUMPIFBYTE
 	.byte \ifflag
-	.4byte \checkaddr
+	.4byte \val
 	.byte \byte
 	.4byte \ptr
 	.endm
 
-	.macro jumpifhalfword ifflag:req, checkaddr:req, hword:req, ptr:req
+	.macro jumpifhalfword ifflag:req, val:req, hword:req, ptr:req
 	.byte B_SCR_OP_JUMPIFHALFWORD
 	.byte \ifflag
-	.4byte \checkaddr
+	.4byte \val
 	.2byte \hword
 	.4byte \ptr
 	.endm
 
-	.macro jumpifword ifflag:req, checkaddr:req, word:req, ptr:req
+	.macro jumpifword ifflag:req, val:req, word:req, ptr:req
 	.byte B_SCR_OP_JUMPIFWORD
 	.byte \ifflag
-	.4byte \checkaddr
+	.4byte \val
 	.4byte \word
 	.4byte \ptr
 	.endm
 
-	.macro jumpifarrayequal mem1:req, mem2:req, size:req, ptr:req
+	.macro jumpifarrayequal val1:req, val2:req, size:req, ptr:req
 	.byte B_SCR_OP_JUMPIFARRAYEQUAL
-	.4byte \mem1
-	.4byte \mem2
+	.4byte \val1
+	.4byte \val2
 	.byte \size
 	.4byte \ptr
 	.endm
 
-	.macro jumpifarraynotequal mem1:req, mem2:req, size:req, ptr:req
+	.macro jumpifarraynotequal val1:req, val2:req, size:req, ptr:req
 	.byte B_SCR_OP_JUMPIFARRAYNOTEQUAL
-	.4byte \mem1
-	.4byte \mem2
+	.4byte \val1
+	.4byte \val2
 	.byte \size
 	.4byte \ptr
 	.endm
@@ -763,9 +763,9 @@
 	.byte B_SCR_OP_CONFUSEIFREPEATINGATTACKENDS
 	.endm
 
-	.macro setmultihitcounter count:req
+	.macro setmultihitcounter val:req
 	.byte B_SCR_OP_SETMULTIHITCOUNTER
-	.byte \count
+	.byte \val
 	.endm
 
 	.macro initmultihitstring

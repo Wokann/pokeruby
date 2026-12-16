@@ -83,12 +83,12 @@
 	.byte \function
 	.endm
 
-	@ Returns to the saved script address after a RAM script.
+	@ Equivalent to the 'return' command for a RAM script.
 	.macro returnram
 	.byte SCR_OP_RETURNRAM
 	.endm
 
-	@ Clears the RAM script and ends script execution.
+	@ Equivalent to the 'end' command for a RAM script.
 	.macro endram
 	.byte SCR_OP_ENDRAM
 	.endm
@@ -448,6 +448,7 @@
 	.endif
 	.endm
 
+
 	@ Warps the player to the specified map.
 	@ Warp commands can be given either the id of which warp location to go to on the destination map
 	@ or a pair of x/y coordinates to go to directly on the destination map.
@@ -766,6 +767,8 @@
 	.endif
 	.endm
 
+	NO_MUSIC = FALSE
+
 	@ Starts a single trainer battle. Takes a trainer, intro text, loss text, and an optional event script.
 	@ When used with an event script, you can also pass in an optional flag to disable music
 	.macro trainerbattle_single trainer:req, intro_text:req, lose_text:req, event_script=FALSE, music=TRUE
@@ -804,6 +807,7 @@
 	.macro trainerbattle_no_intro trainer:req, lose_text:req
 	trainerbattle TRAINER_BATTLE_SINGLE_NO_INTRO_TEXT, \trainer, LOCALID_NONE, \lose_text
 	.endm
+
 
 	@ Starts a trainer battle using the battle information stored in RAM (usually by the scripts in trainer_battle.inc, which
 	@ are run by trainerbattle), and blocks script execution until the battle finishes.
@@ -1363,7 +1367,8 @@
 	.2byte \index
 	.endm
 
-	@ Sets the specified object's sprite's subpriority to 83 plus the given value, and sets fixedPriority to TRUE.
+	@ Sets the specified object's sprite's subpriority, and sets fixedPriority to TRUE.
+	@ Only used to hide the player and Briney behind the boat.
 	.macro setobjectsubpriority localId:req, map:req, subpriority:req
 	.byte SCR_OP_SETOBJECTSUBPRIORITY
 	.2byte \localId
