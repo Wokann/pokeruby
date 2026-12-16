@@ -121,7 +121,7 @@ static const struct MenuAction MultichoiceList_ChallengeInfo[] =
 static const struct MenuAction MultichoiceList_LevelMode[] =
 {
     [FRONTIER_LVL_50]  = {gText_Lv50, NULL},
-    [FRONTIER_LVL_100] = {OtherText_Lv100_2, NULL},
+    [FRONTIER_LVL_100] = {gText_Lv100, NULL},
     {gText_Cancel2, NULL},
 };
 
@@ -313,7 +313,7 @@ static const struct MenuAction MultichoiceList_HowsFishing[] =
 static const struct MenuAction MultichoiceList_SSTidalSlateportWithBattleTower[] =
 {
     {gText_Lilycove, NULL},
-    {OtherText_BattleTower, NULL},
+    {gText_BattleTower2, NULL},
     {gText_Cancel2, NULL},
 };
 
@@ -333,17 +333,17 @@ static const struct MenuAction MultichoiceList_RightLeft[] =
 static const struct MenuAction MultichoiceList_SSTidalLilycove[] =
 {
     {gText_Slateport, NULL},
-    {OtherText_BattleTower, NULL},
+    {gText_BattleTower2, NULL},
     {gText_Cancel2, NULL},
 };
 
 static const struct MenuAction MultichoiceList_Floors[] =
 {
-    {OtherText_1F_2, NULL},
-    {OtherText_2F_2, NULL},
-    {OtherText_3F_2, NULL},
-    {OtherText_4F_2, NULL},
-    {OtherText_5F_2, NULL},
+    {gText_1F_2, NULL},
+    {gText_2F_2, NULL},
+    {gText_3F_2, NULL},
+    {gText_4F_2, NULL},
+    {gText_5F_2, NULL},
 };
 
 static const struct MenuAction MultichoiceList_ShardsR[] =
