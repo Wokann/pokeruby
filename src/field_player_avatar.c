@@ -36,6 +36,7 @@ EWRAM_DATA struct PlayerAvatar gPlayerAvatar = {0};
 
 // Static declarations
 
+static u8 ObjectEventCB2_NoMovement2(struct ObjectEvent *, struct Sprite *);
 static bool8 TryInterruptObjectEventSpecialAnim(struct ObjectEvent *playerObjEvent, u8 direction);
 static void npc_clear_strange_bits(struct ObjectEvent *objEvent);
 static void MovePlayerAvatarUsingKeypadInput(u8 direction, u16 newKeys, u16 heldKeys);
@@ -279,7 +280,15 @@ static bool8 (*const sPlayerAvatarSecretBaseMatSpin[])(struct Task *, struct Obj
     PlayerAvatar_SecretBaseMatSpinStep3,
 };
 
-movement_type_empty_callback(MovementType_Player);
+void MovementType_Player(struct Sprite *sprite)
+{
+    UpdateObjectEventCurrentMovement(&gObjectEvents[sprite->data[0]], sprite, ObjectEventCB2_NoMovement2);
+}
+
+static u8 ObjectEventCB2_NoMovement2(struct ObjectEvent *objectEvent, struct Sprite *sprite)
+{
+    return 0;
+}
 
 void PlayerStep(u8 direction, u16 newKeys, u16 heldKeys)
 {

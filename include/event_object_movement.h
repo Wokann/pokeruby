@@ -79,17 +79,6 @@ extern const u8 *const gBerryTreeObjectEventGraphicsIdTablePointers[];
 extern const struct SpriteFrameImage *const gBerryTreePicTablePointers[];
 extern const u8 *const gBerryTreePaletteSlotTablePointers[];
 
-#define movement_type_empty_callback(setup) \
-static u8 setup##_callback(struct ObjectEvent *, struct Sprite *);\
-void setup(struct Sprite *sprite)\
-{\
-    UpdateObjectEventCurrentMovement(&gObjectEvents[sprite->data[0]], sprite, setup##_callback);\
-}\
-static u8 setup##_callback(struct ObjectEvent *objectEvent, struct Sprite *sprite)\
-{\
-    return 0;\
-}
-
 struct ReflectionPaletteSet
 {
     u16 mainPaletteTag;
@@ -337,7 +326,7 @@ u8 TrySpawnObjectEvent(u8 localId, u8 mapNum, u8 mapGroup);
 u8 CreateObjectGraphicsSprite(u16 graphicsId, void (*callback)(struct Sprite *), s16 x, s16 y, u8 subpriority);
 u8 CreateVirtualObject(u8 graphicsId, u8 virtualObjId, s16 x, s16 y, u8 elevation, u8 direction);
 void TrySpawnObjectEvents(s16 cameraDeltaX, s16 cameraDeltaY);
-void SpawnObjectEventsOnReturnToField(u16 x, u16 y);
+void SpawnObjectEventsOnReturnToField(s16 x, s16 y);
 void ObjectEventSetGraphicsId(struct ObjectEvent *objectEvent, u8 graphicsId);
 void ObjectEventTurn(struct ObjectEvent *objectEvent, u8 direction);
 void ObjectEventTurnByLocalIdAndMap(u8 localId, u8 mapNum, u8 mapGroup, u8 direction);
@@ -363,7 +352,7 @@ void CameraObjectFreeze(void);
 const u8 *GetObjectEventScriptPointerByObjectEventId(u8 objectEventId);
 u8 GetObjectEventBerryTreeId(u8 objectEventId);
 void OverrideTemplateCoordsForObjectEvent(const struct ObjectEvent *objectEvent);
-void OverrideMovementTypeForObjectEvent(const struct ObjectEvent *, u8);
+void OverrideMovementTypeForObjectEvent(const struct ObjectEvent *objectEvent, u8 movementType);
 void TryOverrideObjectEventTemplateCoords(u8 localId, u8 mapNum, u8 mapGroup);
 void InitObjectEventPalettes(u8 reflectionType);
 u8 GetFaceDirectionAnimNum(u8 direction);
@@ -420,7 +409,7 @@ u8 GetAcroEndWheelieMoveDirectionMovementAction(u8);
 u8 GetOppositeDirection(u8 direction);
 u8 SpawnSpecialObjectEventParameterized(u8 graphicsId, u8 movementType, u8 localId, s16 x, s16 y, u8 elevation);
 void CameraObjectSetFollowedSpriteId(u8 spriteId);
-u8 TryInitLocalObjectEvent(u8);
+u8 TryInitLocalObjectEvent(u8 localId);
 u8 CreateCopySpriteAt(struct Sprite *src, s16 x, s16 y, u8 subpriority);
 u16 GetObjectPaletteTag(u8 palSlot);
 void SetSpritePosToOffsetMapCoords(s16 *x, s16 *y, s16 dx, s16 dy);

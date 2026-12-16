@@ -1655,7 +1655,7 @@ static void RemoveObjectEventIfOutsideView(struct ObjectEvent *objectEvent)
 
 void SpawnObjectEventOnReturnToField(u8, s16, s16);
 
-void SpawnObjectEventsOnReturnToField(u16 x, u16 y)
+void SpawnObjectEventsOnReturnToField(s16 x, s16 y)
 {
     u8 i;
 
@@ -2449,6 +2449,17 @@ u16 GetObjectPaletteTag(u8 palSlot)
     }
 
     return OBJ_EVENT_PAL_TAG_NONE;
+}
+
+#define movement_type_empty_callback(setup) \
+static u8 setup##_callback(struct ObjectEvent *, struct Sprite *);\
+void setup(struct Sprite *sprite)\
+{\
+    UpdateObjectEventCurrentMovement(&gObjectEvents[sprite->data[0]], sprite, setup##_callback);\
+}\
+static u8 setup##_callback(struct ObjectEvent *objectEvent, struct Sprite *sprite)\
+{\
+    return 0;\
 }
 
 movement_type_empty_callback(MovementType_None);
