@@ -187,7 +187,9 @@ Directive SymFile::GetDirective()
 {
     SkipWhitespace();
 
-    if (CheckForDirective(".include"))
+    if (CheckForDirective(".include_unaligned"))
+        return Directive::IncludeUnaligned;
+    else if (CheckForDirective(".include"))
         return Directive::Include;
     else if (CheckForDirective(".space"))
         return Directive::Space;

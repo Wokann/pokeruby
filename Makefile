@@ -280,7 +280,15 @@ ifneq ($(NODEP),1)
 -include $(BUILD_DIR)/memory.d
 endif
 
-$(BUILD_DIR)/sym_%.ld: sym_%.txt
+$(BUILD_DIR)/sym_bss.ld: sym_bss.txt $(RAMSCRGEN)
+	$(CPP) -P $(CPPFLAGS) $< -o $(@:.ld=.txt)
+	$(RAMSCRGEN) .bss $(@:.ld=.txt) $(GAME_LANGUAGE) > $@
+
+$(BUILD_DIR)/sym_ewram.ld: sym_ewram.txt $(RAMSCRGEN)
+	$(CPP) -P $(CPPFLAGS) $< -o $(@:.ld=.txt)
+	$(RAMSCRGEN) ewram_data $(@:.ld=.txt) $(GAME_LANGUAGE) > $@
+
+$(BUILD_DIR)/sym_common.ld: sym_common.txt
 	$(CPP) -P $(CPPFLAGS) $< | sed -e "s#tools/#../../tools/#g" > $@
 
 $(C_OBJECTS): $(BUILD_DIR)/%.o: %.c

@@ -92,10 +92,12 @@ void ConvertSymFile(std::string filename, std::string sectionName, std::string l
         switch (directive)
         {
         case Directive::Include:
+        case Directive::IncludeUnaligned:
         {
             std::string incFilename = symFile.ReadPath();
             symFile.ExpectEmptyRestOfLine();
-            printf(". = ALIGN(4);\n");
+            if (directive == Directive::Include)
+                printf(". = ALIGN(4);\n");
             if (common)
                 HandleCommonInclude(incFilename, incFilename[0] == '*' ? libSourcePath : sourcePath, commonSymPath, lang);
             else

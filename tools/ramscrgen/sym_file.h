@@ -29,6 +29,7 @@
 enum class Directive
 {
     Include,
+    IncludeUnaligned,
     Space,
     Align,
     Unknown
