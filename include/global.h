@@ -9,6 +9,8 @@
 #include "gametypes.h"
 #include "constants/global.h"
 #include "constants/vars.h"
+#include "constants/flags.h"
+#include "constants/easy_chat.h"
 #include "constants/species.h"
 #include "constants/pokedex.h"
 #include "constants/berry.h"
@@ -461,8 +463,10 @@ struct ExternalEventFlags
 // there should be enough flags for all 412 slots
 // each slot takes up 8 flags
 // if the value is not divisible by 8, we need to account for the reminder as well
-#define NUM_FLAG_BYTES 288
-#define NUM_DEX_FLAG_BYTES ((NUM_SPECIES / 8) + ((NUM_SPECIES % 8) ? 1 : 0))
+#define ROUND_BITS_TO_BYTES(numBits) DIV_ROUND_UP(numBits, 8)
+#define NUM_DEX_FLAG_BYTES ROUND_BITS_TO_BYTES(NUM_SPECIES)
+#define NUM_FLAG_BYTES ROUND_BITS_TO_BYTES(FLAGS_COUNT)
+#define NUM_TRENDY_SAYING_BYTES ROUND_BITS_TO_BYTES(NUM_TRENDY_SAYINGS)
 
 struct SaveBlock1 /* 0x02025734 */
 {
@@ -533,8 +537,8 @@ struct SaveBlock1 /* 0x02025734 */
         /*0x2B40*/ u16 easyChatBattleLost[6];
     } easyChats;
     /*0x2B4C*/ struct Mail mail[MAIL_COUNT];
-    /*0x2D8C*/ u8 unlockedTrendySayings[4]; // Bitfield for unlockable Easy Chat words in EC_GROUP_TRENDY_SAYING
-    /*0x2D90*/ u8 filler_2D90[0x4];
+    /*0x2D8C*/ u8 unlockedTrendySayings[NUM_TRENDY_SAYING_BYTES]; // Bitfield for unlockable Easy Chat words in EC_GROUP_TRENDY_SAYING
+    /*0x2D91*/ u8 filler_2D91[3];
     /*0x2D94*/ union OldMan oldMan;
     /*0x2DD4*/ struct DewfordTrend dewfordTrends[SAVED_TRENDS_COUNT]; //Dewford trend [0] and some other stuff
     /*0x2DFC*/ struct ContestWinner contestWinners[NUM_CONTEST_WINNERS];

@@ -904,6 +904,7 @@
 #define FLAG_DAILY_SOOTOPOLIS_RECEIVED_BERRY         (DAILY_FLAGS_START + 0x12)
 #define DAILY_FLAGS_END (SYSTEM_FLAGS + 0xFF)
 #define NUM_DAILY_FLAGS (DAILY_FLAGS_END - DAILY_FLAGS_START + 1)
+#define FLAGS_COUNT (DAILY_FLAGS_END + 1)
 
 // Special Flags (Stored in EWRAM (sSpecialFlags), not in the SaveBlock)
 #define SPECIAL_FLAGS_START                     0x4000
