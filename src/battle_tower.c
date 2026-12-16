@@ -6,6 +6,8 @@
 #include "battle_setup.h"
 #include "battle_transition.h"
 #include "constants/battle_frontier.h"
+#include "constants/battle_frontier_mons.h"
+#include "constants/battle_frontier_trainers.h"
 #include "constants/battle_tower.h"
 #include "constants/characters.h"
 #include "constants/easy_chat.h"
