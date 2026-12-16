@@ -332,7 +332,7 @@ static u16 GetBattlerPokeballItemId(u8);
 #define tBattler         data[3]
 #define tOpponentBattler data[4]
 
-u8 DoPokeballSendOutAnimation(u16 pan, u8 kindOfThrow)
+u8 DoPokeballSendOutAnimation(s16 pan, u8 kindOfThrow)
 {
     u8 taskId;
 
