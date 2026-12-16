@@ -19,15 +19,22 @@
 #define LINK_STAT_CONN_ESTABLISHED_SHIFT 6
 #define LINK_STAT_RECEIVED_NOTHING       0x00000100
 #define LINK_STAT_RECEIVED_NOTHING_SHIFT 8
-#define LINK_STAT_ERRORS                 0x0007F000
-
 #define LINK_STAT_HANDSHAKE_CODE_SHIFT   9
+#define LINK_STAT_ERRORS                 0x0007F000
+#define LINK_STAT_ERRORS_SHIFT           12
+
+#define LINK_STAT_ERROR_HARDWARE         0x00001000
 #define LINK_STAT_ERROR_HARDWARE_SHIFT   12
+#define LINK_STAT_ERROR_CHECKSUM         0x00002000
 #define LINK_STAT_ERROR_CHECKSUM_SHIFT   13
+#define LINK_STAT_ERROR_QUEUE_FULL       0x00004000
 #define LINK_STAT_ERROR_QUEUE_FULL_SHIFT 14
 #define LINK_STAT_ERROR_LAG_MASTER       0x00010000
+#define LINK_STAT_ERROR_LAG_MASTER_SHIFT 16
 #define LINK_STAT_ERROR_INVALID_ID       0x00020000
+#define LINK_STAT_ERROR_INVALID_ID_SHIFT 17
 #define LINK_STAT_ERROR_LAG_SLAVE        0x00040000
+#define LINK_STAT_ERROR_LAG_SLAVE_SHIFT  18
 
 #define EXTRACT_PLAYER_COUNT(status) \
 (((status) & LINK_STAT_PLAYER_COUNT) >> LINK_STAT_PLAYER_COUNT_SHIFT)
@@ -37,6 +44,8 @@
 (((status) >> LINK_STAT_CONN_ESTABLISHED_SHIFT) & 1)
 #define EXTRACT_RECEIVED_NOTHING(status) \
 (((status) >> LINK_STAT_RECEIVED_NOTHING_SHIFT) & 1)
+#define EXTRACT_LINK_ERRORS(status) \
+(((status) & LINK_STAT_ERRORS) >> LINK_STAT_ERRORS_SHIFT)
 
 #define LINKCMD_BLENDER_STOP            0x1111
 #define LINKCMD_SEND_LINK_TYPE          0x2222
@@ -86,8 +95,7 @@
 #define LINKTYPE_MYSTERY_EVENT         0x5501
 #define LINKTYPE_CONTEST_GMODE         0x6601
 
-enum
-{
+enum {
     BLOCK_REQ_SIZE_NONE, // Identical to 200
     BLOCK_REQ_SIZE_200,
     BLOCK_REQ_SIZE_100,
@@ -139,24 +147,24 @@ struct LinkPlayer
     /* 0x08 */ u8 name[11];
     /* 0x13 */ u8 gender;
     /* 0x14 */ u32 linkType;
-    /* 0x18 */ u16 id;
+    /* 0x18 */ u16 id; // battler id in battles
     /* 0x1A */ u16 language;
 };
 
 struct LinkPlayerBlock
 {
-    u8 magic1[16];
+    char magic1[16];
     struct LinkPlayer linkPlayer;
-    u8 magic2[16];
+    char magic2[16];
 };
 
 // circular queues
 
 struct SendQueue
 {
-    u16 data[CMD_LENGTH][QUEUE_CAPACITY];
-    u8 pos;
-    u8 count;
+    /* 0x000 */ u16 data[CMD_LENGTH][QUEUE_CAPACITY];
+    /* 0x320 */ u8 pos;
+    /* 0x321 */ u8 count;
 };
 
 struct RecvQueue
@@ -168,33 +176,34 @@ struct RecvQueue
 
 struct Link
 {
-    u8 isMaster; // 0: slave, 8: master
-    u8 state;
-    u8 localId; // local multi-player ID
-    u8 playerCount;
-    u16 handshakeBuffer[MAX_LINK_PLAYERS];
-    bool8 receivedNothing;
-    s8 serialIntrCounter;
-    bool8 handshakeAsMaster;
-    u8 handshakeCode;
+    /* 0x000 */ u8 isMaster; // 0: slave, 8: master
+    /* 0x001 */ u8 state;
+    /* 0x002 */ u8 localId; // local multi-player ID
+    /* 0x003 */ u8 playerCount;
+    /* 0x004 */ u16 handshakeBuffer[MAX_LINK_PLAYERS];
+    /* 0x00c */ bool8 receivedNothing;
+    /* 0x00d */ s8 serialIntrCounter;
+    /* 0x00e */ bool8 handshakeAsMaster;
+    /* 0x00f */ u8 handshakeCode;
 
     // error conditions
-    bool8 hardwareError; // hardware reported an error
-    bool8 badChecksum; // checksum didn't match between devices
-    u8 queueFull; // send or recv queue out of space
-    u8 lag; // connection is lagging
+    /* 0x010 */ bool8 hardwareError; // hardware reported an error
+    /* 0x011 */ bool8 badChecksum; // checksum didn't match between devices
+    /* 0x012 */ u8 queueFull; // send or recv queue out of space
+    /* 0x013 */ u8 lag; // connection is lagging
 
-    u16 checksum;
+    /* 0x014 */ u16 checksum;
 
-    u8 sendCmdIndex;
-    u8 recvCmdIndex;
+    /* 0x016 */ u8 sendCmdIndex;
+    /* 0x017 */ u8 recvCmdIndex;
 
-    struct SendQueue sendQueue;
-    struct RecvQueue recvQueue;
+    /* 0x018 */ struct SendQueue sendQueue;
+    /* 0x33c */ struct RecvQueue recvQueue;
 };
 
-struct BlockRequest {
-    void * address;
+struct BlockRequest
+{
+    void *address;
     u32 size;
 };
 
@@ -202,15 +211,16 @@ extern const struct BlockRequest gBlockRequests[5];
 
 extern struct Link gLink;
 extern u16 gRecvCmds[CMD_LENGTH][MAX_LINK_PLAYERS];
-// TODO: Why is gBlockSendBuffer a u8 array, while gBlockRecvBuffer is a u16 array?
+// LinkCB_BlockSend packs pairs of bytes. LINKCMD_CONT_BLOCK receives whole u16 words.
 extern u8 gBlockSendBuffer[BLOCK_BUFFER_SIZE];
 extern u16 gLinkType;
 extern u16 gBlockRecvBuffer[MAX_LINK_PLAYERS][BLOCK_BUFFER_SIZE / sizeof(u16)];
 extern u16 gSendCmd[CMD_LENGTH];
-extern struct LinkPlayer gLinkPlayers[];
+extern struct LinkPlayer gLinkPlayers[MAX_LINK_PLAYERS];
 extern bool8 gReceivedRemoteLinkPlayers;
 extern bool8 gLinkOpen;
 extern u32 gBerryBlenderKeySendAttempts;
+extern bool8 gLinkVSyncDisabled;
 
 #if GERMAN
 enum
@@ -228,7 +238,7 @@ extern u8 gGermanBlockRequestState;
 void Task_DestroySelf(u8 taskId);
 void OpenLink(void);
 void CloseLink(void);
-u16 LinkMain2(u16 *heldKeys);
+u16 LinkMain2(const u16 *heldKeys);
 void ClearLinkCallback(void);
 void ClearLinkCallback_2(void);
 u8 GetLinkPlayerCount(void);
@@ -239,7 +249,7 @@ u32 GetLinkPlayerTrainerId(u8 multiplayerId);
 void ResetLinkPlayers(void);
 u8 GetMultiplayerId(void);
 u8 BitmaskAllOtherLinkPlayers(void);
-bool8 SendBlock(u8 unused, void *src, u16 size);
+bool8 SendBlock(u8 unused, const void *src, u16 size);
 u8 GetBlockReceivedStatus(void);
 void ResetBlockReceivedFlags(void);
 void ResetBlockReceivedFlag(u8 multiplayerId);
@@ -270,7 +280,8 @@ void SendBerryBlenderNoSpaceForPokeblocks(void);
 void SetSuppressLinkErrorMessage(bool8 flag);
 void ResetLinkPlayerCount(void);
 void SaveLinkPlayers(u8 playerCount);
-extern u16 gLinkPartnersHeldKeys[];
+
+extern u16 gLinkPartnersHeldKeys[MAX_LINK_PLAYERS];
 extern u32 gLinkDebugSeed;
 extern struct LinkPlayerBlock gLocalLinkPlayerBlock;
 extern bool8 gLinkErrorOccurred;

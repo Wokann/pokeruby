@@ -26,7 +26,7 @@ struct BlockTransfer
 {
     u16 pos;
     u16 size;
-    void *src;
+    const u8 *src;
     bool8 active;
     u8 multiplayerId;
 };
@@ -53,7 +53,7 @@ static void ProcessRecvCmds(u8);
 static void BuildSendCmd(u16);
 static void LinkCB_SendHeldKeys(void);
 static void ResetBlockSend(void);
-static bool8 InitBlockSend(void *, u32);
+static bool8 InitBlockSend(const void *, u32);
 static void LinkCB_BlockSendBegin(void);
 static void LinkCB_BlockSend(void);
 static void LinkCB_BlockSendEnd(void);
@@ -187,7 +187,7 @@ const struct BlockRequest gBlockRequests[5] =
 
 static const u8 sTestString[] = _("テストな");
 
-static const u8 sASCIIGameFreakInc[] = "GameFreak inc.";
+static const char sASCIIGameFreakInc[] = "GameFreak inc.";
 
 const u8 sEmptyString[] = _(" ");
 
@@ -430,7 +430,7 @@ static void CB2_LinkTest(void)
     UpdatePaletteFade();
 }
 
-u16 LinkMain2(u16 *heldKeys)
+u16 LinkMain2(const u16 *heldKeys)
 {
     u8 i;
 
@@ -646,7 +646,7 @@ static void BuildSendCmd(u16 command)
         gSendCmd[0] = LINKCMD_READY_CLOSE_LINK;
         break;
     case LINKCMD_SEND_HELD_KEYS:
-        if (!gHeldKeyCodeToSend || gLinkTransferringData)
+        if (gHeldKeyCodeToSend == LINK_KEY_CODE_NULL || gLinkTransferringData)
             break;
         gSendCmd[0] = LINKCMD_SEND_HELD_KEYS;
         gSendCmd[1] = gHeldKeyCodeToSend;
@@ -782,7 +782,7 @@ static void ResetBlockSend(void)
     sBlockSend.src = NULL;
 }
 
-static bool8 InitBlockSend(void *src, u32 size)
+static bool8 InitBlockSend(const void *src, u32 size)
 {
     if (sBlockSend.active)
     {
@@ -823,7 +823,7 @@ static void LinkCB_BlockSendBegin(void)
 static void LinkCB_BlockSend(void)
 {
     s32 i;
-    u8 *src = sBlockSend.src;
+    const u8 *src = sBlockSend.src;
 
     gSendCmd[0] = LINKCMD_CONT_BLOCK;
 
@@ -880,7 +880,7 @@ u8 BitmaskAllOtherLinkPlayers(void)
     return ((1 << GetMultiplayerId()) ^ ((1 << MAX_LINK_PLAYERS) - 1));
 }
 
-bool8 SendBlock(u8 unused, void *src, u16 size)
+bool8 SendBlock(u8 unused, const void *src, u16 size)
 {
     return InitBlockSend(src, size);
 }
