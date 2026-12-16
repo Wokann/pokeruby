@@ -14,57 +14,65 @@
 
 static const u32 UNUSED sUnusedStructSizes[] =
 {
-    0x00000890,
-    0x00003AC0,
-    0x0000001C,
+    sizeof(struct SaveBlock2),
+    sizeof(struct SaveBlock1),
+    sizeof(struct MapHeader),
     0x00000530,
-    0x00000024,
-    0x00000064,
+    sizeof(struct Mail),        //or ObjectEvent / ObjectEventGraphicsInfo
+    sizeof(struct Pokemon),     //or TrainerCard
     0x000004D8
 };
 
-static const u16 UNUSED sTradeMovesBoxTilemap[] = INCBIN_U16("graphics/trade/moves_box_map.bin");
+static const u16 sTradeMovesBoxTilemap[] = INCBIN_U16("graphics/trade/moves_box_map.bin");
 static const u16 sTradePartyBoxTilemap[] = INCBIN_U16("graphics/trade/party_box_map.bin");
-static const u16 sTradeStripesBG2Tilemap[] = INCBIN_U16("graphics/trade/stripes_bg2_map.bin");
-static const u16 sTradeStripesBG3Tilemap[] = INCBIN_U16("graphics/trade/stripes_bg3_map.bin");
+static const u8 sTradeStripesBG2Tilemap[] = INCBIN_U8("graphics/trade/stripes_bg2_map.bin");
+static const u8 sTradeStripesBG3Tilemap[] = INCBIN_U8("graphics/trade/stripes_bg3_map.bin");
 
-static const struct OamData sOamData_MenuText = {
+static const struct OamData sOamData_MenuText =
+{
     .shape = SPRITE_SHAPE(32x16),
     .size = SPRITE_SIZE(32x16),
     .priority = 1
 };
 
-static const union AnimCmd sAnim_MenuText_0[] = {
+static const union AnimCmd sAnim_MenuText_0[] =
+{
     ANIMCMD_FRAME(0, 5),
     ANIMCMD_END
 };
 
-static const union AnimCmd sAnim_MenuText_1[] = {
+static const union AnimCmd sAnim_MenuText_1[] =
+{
     ANIMCMD_FRAME(8, 5),
     ANIMCMD_END
 };
 
-static const union AnimCmd sAnim_MenuText_2[] = {
+static const union AnimCmd sAnim_MenuText_2[] =
+{
     ANIMCMD_FRAME(16, 5),
     ANIMCMD_END
 };
 
-static const union AnimCmd sAnim_MenuText_3[] = {
+static const union AnimCmd sAnim_MenuText_3[] =
+{
     ANIMCMD_FRAME(24, 5),
     ANIMCMD_END
 };
 
-static const union AnimCmd sAnim_MenuText_4[] = {
+static const union AnimCmd sAnim_MenuText_4[] =
+{
     ANIMCMD_FRAME(32, 5),
     ANIMCMD_END
 };
 
-static const union AnimCmd sAnim_MenuText_5[] = {
+static const union AnimCmd sAnim_MenuText_5[] =
+{
     ANIMCMD_FRAME(40, 5),
     ANIMCMD_END
 };
 
-static const union AnimCmd *const sAnims_MenuText[] = {
+static const union AnimCmd *const sAnims_MenuText[] =
+{
     sAnim_MenuText_0,
     sAnim_MenuText_1,
     sAnim_MenuText_2,
@@ -76,7 +84,8 @@ static const union AnimCmd *const sAnims_MenuText[] = {
 static const u16 sMenuText_Pal[] = INCGFX_U16("graphics/trade/text.pal", ".gbapal");
 const u16 UnrefTradeScreenTextPalette[] = INCGFX_U16("graphics/trade/text2.pal", ".gbapal");
 
-const struct SpriteSheet gTradeMenuTextSpriteSheets[] = {
+static const struct SpriteSheet sTradeMenuTextSpriteSheets[] =
+{
     {eTradeSharedMem.tileBuffers[ GFXTAG_PLAYER_NAME_L], 256, GFXTAG_MENU_TEXT + GFXTAG_PLAYER_NAME_L},
     {eTradeSharedMem.tileBuffers[ GFXTAG_PLAYER_NAME_M], 256, GFXTAG_MENU_TEXT + GFXTAG_PLAYER_NAME_M},
     {eTradeSharedMem.tileBuffers[ GFXTAG_PLAYER_NAME_R], 256, GFXTAG_MENU_TEXT + GFXTAG_PLAYER_NAME_R},
@@ -92,12 +101,14 @@ const struct SpriteSheet gTradeMenuTextSpriteSheets[] = {
     {eTradeSharedMem.tileBuffers[GFXTAG_CHOOSE_PKMN_EMPTY_2], 256, GFXTAG_MENU_TEXT + GFXTAG_CHOOSE_PKMN_EMPTY_2},
 };
 
-static const struct SpritePalette sSpritePalette_MenuText = {
+static const struct SpritePalette sSpritePalette_MenuText =
+{
     .data = sMenuText_Pal,
-    .tag = PALTAG_MENU_TEXT,
+    .tag = PALTAG_MENU_TEXT
 };
 
-static const struct SpriteTemplate sSpriteTemplate_MenuText = {
+static const struct SpriteTemplate sSpriteTemplate_MenuText =
+{
     .tileTag = GFXTAG_MENU_TEXT,
     .paletteTag = PALTAG_MENU_TEXT,
     .oam = &sOamData_MenuText,
@@ -107,18 +118,21 @@ static const struct SpriteTemplate sSpriteTemplate_MenuText = {
     .callback = SpriteCallbackDummy,
 };
 
-static const struct OamData sOamData_Cursor = {
+static const struct OamData sOamData_Cursor =
+{
     .shape = SPRITE_SHAPE(64x32),
     .size = SPRITE_SIZE(64x32),
     .priority = 1
 };
 
-static const union AnimCmd sAnim_Cursor_Normal[] = {
+static const union AnimCmd sAnim_Cursor_Normal[] =
+{
     ANIMCMD_FRAME(0, 5),
     ANIMCMD_END
 };
 
-static const union AnimCmd sAnim_Cursor_OnCancel[] = {
+static const union AnimCmd sAnim_Cursor_OnCancel[] =
+{
     ANIMCMD_FRAME(32, 5),
     ANIMCMD_END
 };
@@ -128,23 +142,27 @@ enum {
     CURSOR_ANIM_ON_CANCEL,
 };
 
-static const union AnimCmd *const sAnims_Cursor[] = {
-    [CURSOR_ANIM_NORMAL] = sAnim_Cursor_Normal,
+static const union AnimCmd *const sAnims_Cursor[] =
+{
+    [CURSOR_ANIM_NORMAL]    = sAnim_Cursor_Normal,
     [CURSOR_ANIM_ON_CANCEL] = sAnim_Cursor_OnCancel
 };
 
-static const struct SpriteSheet sCursor_SpriteSheet = {
+static const struct SpriteSheet sCursor_SpriteSheet =
+{
     .data = gTradeCursor_Gfx,
     .size = 0x800,
-    .tag = GFXTAG_CURSOR,
+    .tag = GFXTAG_CURSOR
 };
 
-static const struct SpritePalette sCursor_SpritePalette = {
+static const struct SpritePalette sCursor_SpritePalette =
+{
     .data = gTradeCursor_Pal,
-    .tag = PALTAG_CURSOR,
+    .tag = PALTAG_CURSOR
 };
 
-static const struct SpriteTemplate sSpriteTemplate_Cursor = {
+static const struct SpriteTemplate sSpriteTemplate_Cursor =
+{
     .tileTag = GFXTAG_CURSOR,
     .paletteTag = PALTAG_CURSOR,
     .oam = &sOamData_Cursor,
@@ -154,11 +172,12 @@ static const struct SpriteTemplate sSpriteTemplate_Cursor = {
     .callback = SpriteCallbackDummy,
 };
 
-static const u8 *const sActionTexts[] = {
-    [TEXT_CANCEL] = sText_Cancel,
-    [TEXT_CHOOSE_MON] = sText_ChooseAPkmn,
-    [TEXT_SUMMARY] = sText_Summary,
-    [TEXT_TRADE] = sText_Trade,
+static const u8 *const sActionTexts[] =
+{
+    [TEXT_CANCEL]       = sText_Cancel,
+    [TEXT_CHOOSE_MON]   = sText_ChooseAPkmn,
+    [TEXT_SUMMARY]      = sText_Summary,
+    [TEXT_TRADE]        = sText_Trade,
     [TEXT_CANCEL_TRADE] = sText_CancelTrade,
     [TEXT_PRESS_B_TO_EXIT] = gText_PressBToExit
 };
@@ -173,72 +192,85 @@ static const u8 *const sActionTexts[] = {
 //  4  5 10 11
 //          12
 
-static const u8 sCursorMoveDestinations[PARTY_SIZE * 2 + 1][4][PARTY_SIZE] = {
+static const u8 sCursorMoveDestinations[(PARTY_SIZE * 2) + 1][4][PARTY_SIZE] =
+{
     {
-        { 4,  2, 12, 12,  0,  0},
-        { 2,  4, 12, 12,  0,  0},
-        { 7,  6,  1,  0,  0,  0},
-        { 1,  6,  7,  0,  0,  0}
-    }, {
-        { 5,  3, 12, 12,  0,  0},
-        { 3,  5, 12, 12,  0,  0},
-        { 0,  7,  6,  1,  0,  0},
-        { 6,  7,  0,  1,  0,  0}
-    }, {
-        { 0,  0,  0,  0,  0,  0},
-        { 4,  0,  0,  0,  0,  0},
-        { 9,  8,  7,  6,  0,  0},
-        { 3,  1,  0,  0,  0,  0}
-    }, {
-        { 1,  1,  1,  1,  0,  0},
-        { 5,  1,  1,  1,  0,  0},
-        { 2,  9,  8,  7,  0,  0},
-        { 8,  9,  6,  6,  0,  0}
-    }, {
-        { 2,  2,  2,  2,  0,  0},
-        { 0,  0,  0,  0,  0,  0},
-        {11, 10,  9,  8,  7,  6},
-        { 5,  3,  1,  0,  0,  0}
-    }, {
-        { 3,  3,  3,  3,  0,  0},
-        { 1,  1,  1,  1,  0,  0},
-        { 4,  4,  4,  4,  0,  0},
-        {10,  8,  6,  0,  0,  0}
-    }, {
-        {10,  8, 12,  0,  0,  0},
-        { 8, 10, 12,  0,  0,  0},
-        { 1,  0,  0,  0,  0,  0},
-        { 7,  0,  1,  0,  0,  0}
-    }, {
-        {12,  0,  0,  0,  0,  0},
-        { 9, 12,  0,  0,  0,  0},
-        { 6,  0,  0,  0,  0,  0},
-        { 0,  0,  0,  0,  0,  0}
-    }, {
-        { 6,  0,  0,  0,  0,  0},
-        {10,  6,  0,  0,  0,  0},
-        { 3,  2,  1,  0,  0,  0},
-        { 9,  7,  0,  0,  0,  0}
-    }, {
-        { 7,  0,  0,  0,  0,  0},
-        {11, 12,  0,  0,  0,  0},
-        { 8,  0,  0,  0,  0,  0},
-        { 2,  1,  0,  0,  0,  0}
-    }, {
-        { 8,  0,  0,  0,  0,  0},
-        { 6,  0,  0,  0,  0,  0},
-        { 5,  4,  3,  2,  1,  0},
-        {11,  9,  7,  0,  0,  0}
-    }, {
-        { 9,  0,  0,  0,  0,  0},
-        {12,  0,  0,  0,  0,  0},
-        {10,  0,  0,  0,  0,  0},
-        { 4,  2,  0,  0,  0,  0}
-    }, {
-        {11,  9,  7,  6,  0,  0},
-        { 7,  6,  0,  0,  0,  0},
-        {12,  0,  0,  0,  0,  0},
-        {12,  0,  0,  0,  0,  0}
+        {4,  2,  12, 12, 0,  0}, // UP
+        {2,  4,  12, 12, 0,  0}, // DOWN
+        {7,  6,  1,  0,  0,  0}, // LEFT
+        {1,  6,  7,  0,  0,  0}  // RIGHT
+    },
+    {
+        {5,  3,  12, 12, 0,  0},
+        {3,  5,  12, 12, 0,  0},
+        {0,  7,  6,  1,  0,  0},
+        {6,  7,  0,  1,  0,  0}
+    },
+    {
+        {0,  0,  0,  0,  0,  0},
+        {4,  0,  0,  0,  0,  0},
+        {9,  8,  7,  6,  0,  0},
+        {3,  1,  0,  0,  0,  0}
+    },
+    {
+        {1,  1,  1,  1,  0,  0},
+        {5,  1,  1,  1,  0,  0},
+        {2,  9,  8,  7,  0,  0},
+        {8,  9,  6,  6,  0,  0}
+    },
+    {
+        {2,  2,  2,  2,  0,  0},
+        {0,  0,  0,  0,  0,  0},
+        {11, 10, 9,  8,  7,  6},
+        {5,  3,  1,  0,  0,  0}
+    },
+    {
+        {3,  3,  3,  3,  0,  0},
+        {1,  1,  1,  1,  0,  0},
+        {4,  4,  4,  4,  0,  0},
+        {10, 8,  6,  0,  0,  0}
+    },
+    {
+        {10, 8,  12, 0,  0,  0},
+        {8,  10, 12, 0,  0,  0},
+        {1,  0,  0,  0,  0,  0},
+        {7,  0,  1,  0,  0,  0}
+    },
+    {
+        {12, 0,  0,  0,  0,  0},
+        {9,  12, 0,  0,  0,  0},
+        {6,  0,  0,  0,  0,  0},
+        {0,  0,  0,  0,  0,  0}
+    },
+    {
+        {6,  0,  0,  0,  0,  0},
+        {10, 6,  0,  0,  0,  0},
+        {3,  2,  1,  0,  0,  0},
+        {9,  7,  0,  0,  0,  0}
+    },
+    {
+        {7,  0,  0,  0,  0,  0},
+        {11, 12, 0,  0,  0,  0},
+        {8,  0,  0,  0,  0,  0},
+        {2,  1,  0,  0,  0,  0}
+    },
+    {
+        {8,  0,  0,  0,  0,  0},
+        {6,  0,  0,  0,  0,  0},
+        {5,  4,  3,  2,  1,  0},
+        {11, 9,  7,  0,  0,  0}
+    },
+    {
+        {9,  0,  0,  0,  0,  0},
+        {12, 0,  0,  0,  0,  0},
+        {10, 0,  0,  0,  0,  0},
+        {4,  2,  0,  0,  0,  0}
+    },
+    {
+        {11, 9,  7,  6,  0,  0},
+        {7,  6,  0,  0,  0,  0},
+        {12, 0,  0,  0,  0,  0},
+        {12, 0,  0,  0,  0,  0}
     }
 };
 
@@ -251,24 +283,24 @@ static const u8 sCursorMoveDestinations[PARTY_SIZE * 2 + 1][4][PARTY_SIZE] = {
 #define ROW2_Y 15
 #define ROW3_Y 18
 
-static const u8 sTradeMonSpriteCoords[PARTY_SIZE * 2 + 1][2] = {
-    // Your party
+static const u8 sTradeMonSpriteCoords[(PARTY_SIZE * 2) + 1][2] =
+{
+    // Player's party
     {COL0_X, ROW0_Y},
     {COL1_X, ROW0_Y},
     {COL0_X, ROW1_Y},
     {COL1_X, ROW1_Y},
     {COL0_X, ROW2_Y},
     {COL1_X, ROW2_Y},
-
-    // Friend's party
+    // Partners's party
     {COL2_X, ROW0_Y},
     {COL3_X, ROW0_Y},
     {COL2_X, ROW1_Y},
     {COL3_X, ROW1_Y},
     {COL2_X, ROW2_Y},
     {COL3_X, ROW2_Y},
-
-    {COL3_X, ROW3_Y} // CANCEL
+    // Cancel
+    {COL3_X, ROW3_Y}
 };
 
 static const u8 sTradeMonLevelCoords[PARTY_SIZE * 2][2] = {
@@ -305,7 +337,8 @@ static const u8 sTradeMonBoxCoords[PARTY_SIZE * 2][2] = {
         {23, 13},
 };
 
-const u8 gTradeMenuNameSpriteCoords[][2][2] = {
+static const u8 sTradeMenuNameSpriteCoords[][2][2] =
+{
     {
         { 59, 10},
         {179, 10},
@@ -316,16 +349,18 @@ const u8 gTradeMenuNameSpriteCoords[][2][2] = {
     }
 };
 
-static const u8 *const sMessages[] = {
-    [MSG_STANDBY] = sText_CommunicationStandby,
-    [MSG_CANCELED] = sText_TheTradeHasBeenCanceled,
-    [MSG_ONLY_MON1] = sText_OnlyPkmnForBattle,
+static const u8 *const sMessages[] =
+{
+    [MSG_STANDBY]                    = sText_CommunicationStandby,
+    [MSG_CANCELED]                   = sText_TheTradeHasBeenCanceled,
+    [MSG_ONLY_MON1]                  = sText_OnlyPkmnForBattle,
     [MSG_FRIENDS_MON_CANT_BE_TRADED] = gText_OtherTrainersPkmnCantBeTraded,
-    [MSG_WAITING_FOR_FRIEND] = sText_WaitingForYourFriend,
-    [MSG_FRIEND_WANTS_TO_TRADE] = sText_YourFriendWantsToTrade
+    [MSG_WAITING_FOR_FRIEND]         = sText_WaitingForYourFriend,
+    [MSG_FRIEND_WANTS_TO_TRADE]      = sText_YourFriendWantsToTrade
 };
 
-const u8 gTradeMessageWindowRects[][4] = {
+static const u8 sTradeMessageWindowRects[][4] =
+{
     [MSG_STANDBY] = {8, 7, 22, 12},
     [MSG_CANCELED] = {8, 7, 22, 12},
     [MSG_ONLY_MON1] = {6, 7, 24, 12},
@@ -334,17 +369,20 @@ const u8 gTradeMessageWindowRects[][4] = {
     [MSG_FRIEND_WANTS_TO_TRADE] = {7, 7, 23, 12}
 };
 
-static const struct MenuAction2 sSelectTradeMonActions[] = {
+static const struct MenuAction2 sSelectTradeMonActions[] =
+{
     {sText_Summary2, Task_DrawSelectionSummary},
-    {sText_Trade2, Task_DrawSelectionTrade}
+    {sText_Trade2,   Task_DrawSelectionTrade}
 };
 
-const u8 gTradePartyWindowColumnBounds[][2] = {
+static const u8 sTradePartyWindowColumnBounds[][2] =
+{
     [TRADE_PLAYER]  = { 0, 14},
     [TRADE_PARTNER] = {15, 29}
 };
 
-const u8 gTradeSelectedMonTextCoords[][2] = {
+static const u8 sTradeSelectedMonTextCoords[][2] =
+{
     { 3,  5},
     { 3,  7},
     {18,  5},
@@ -379,32 +417,35 @@ static const u8 sSelectedMonLevelGenderCoords[3][2] =
 };
 
 static const u16 sPokeball_Pal[] = INCGFX_U16("graphics/trade/pokeball.png", ".gbapal");
-static const u32 sPokeball_Gfx[] = INCGFX_U32("graphics/trade/pokeball.png", ".4bpp");
+static const u8 sPokeball_Gfx[] = INCGFX_U8("graphics/trade/pokeball.png", ".4bpp");
 const u16 gTradeGba2_Pal[] = INCGFX_U16("graphics/trade/gba_pal2.pal", ".gbapal");
 const u8 gTradeGba_Gfx[] = INCGFX_U8("graphics/trade/gba.png", ".4bpp", "-num_tiles 152");
-static const u32 sPokeballSymbol_Gfx[] = INCGFX_U32("graphics/trade/pokeball_symbol.png", ".8bpp");
+static const u8 sPokeballSymbol_Gfx[] = INCGFX_U8("graphics/trade/pokeball_symbol.png", ".8bpp");
 const u16 gTradePlatform_Tilemap[] = INCBIN_U16("graphics/trade/platform.bin");
 static const u16 sGbaMapCable[] = INCBIN_U16("graphics/trade/gba_map_cable.bin");
 static const u16 sCableCloseup_Map[] = INCBIN_U16("graphics/trade/crossing_highlight_cable.bin");
 static const u16 sPokeballSymbol_Map[] = INCBIN_U16("graphics/trade/pokeball_symbol_map.bin");
-const u16 gTradeUnusedPal1[] = INCGFX_U16("graphics/trade/unused1.pal", ".gbapal");
+static const u16 UNUSED sUnusedPal1[] = INCGFX_U16("graphics/trade/unused1.pal", ".gbapal");
 static const u16 sGba_Pal[] = INCGFX_U16("graphics/trade/gba.pal", ".gbapal");
-const u16 gTradeUnusedPal2[] = INCGFX_U16("graphics/trade/unused2.pal", ".gbapal");
+static const u16 UNUSED sUnusedPal2[] = INCGFX_U16("graphics/trade/unused2.pal", ".gbapal");
 const u16 gTradeBlankPalette[16] = {};
 static const u16 sLinkMon_Pal[] = INCGFX_U16("graphics/trade/link_mon.pal", ".gbapal");
-static const u32 sLinkMonGlow_Gfx[] = INCGFX_U32("graphics/trade/link_mon_glow.png", ".4bpp");
-static const u32 sLinkMonShadow_Gfx[] = INCGFX_U32("graphics/trade/link_mon_shadow.png", ".4bpp");
-static const u32 sCableEnd_Gfx[] = INCGFX_U32("graphics/trade/cable_end.png", ".4bpp");
-static const u32 sGbaScreen_Gfx[] = INCGFX_U32("graphics/trade/gba_screen.png", ".4bpp");
-static const u32 sGbaAffine_Gfx[] = INCGFX_U32("graphics/trade/gba_affine.png", ".8bpp", "-num_tiles 129");
-static const u16 sGbaAffineMapCable[] = INCBIN_U16("graphics/trade/gba_affine_map_cable.bin");
+static const u8 sLinkMonGlow_Gfx[] = INCGFX_U8("graphics/trade/link_mon_glow.png", ".4bpp");
+static const u8 sLinkMonShadow_Gfx[] = INCGFX_U8("graphics/trade/link_mon_shadow.png", ".4bpp");
+static const u8 sCableEnd_Gfx[] = INCGFX_U8("graphics/trade/cable_end.png", ".4bpp");
+static const u8 sGbaScreen_Gfx[] = INCGFX_U8("graphics/trade/gba_screen.png", ".4bpp");
+static const u8 sGbaAffine_Gfx[] = INCGFX_U8("graphics/trade/gba_affine.png", ".8bpp", "-num_tiles 129");
+static const u8 sGbaAffineMapCable[] = INCBIN_U8("graphics/trade/gba_affine_map_cable.bin");
 
-static const struct OamData sOamData_Pokeball = {
+static const struct OamData sOamData_Pokeball =
+{
     .affineMode = ST_OAM_AFFINE_NORMAL,
+    .shape = SPRITE_SHAPE(16x16),
     .size = SPRITE_SIZE(16x16)
 };
 
-static const union AnimCmd sAnim_Pokeball_SpinOnce[] = {
+static const union AnimCmd sAnim_Pokeball_SpinOnce[] =
+{
     ANIMCMD_FRAME( 0, 3),
     ANIMCMD_FRAME( 4, 3),
     ANIMCMD_FRAME( 8, 3),
@@ -422,7 +463,8 @@ static const union AnimCmd sAnim_Pokeball_SpinOnce[] = {
     ANIMCMD_END
 };
 
-static const union AnimCmd sAnim_Pokeball_SpinTwice[] = {
+static const union AnimCmd sAnim_Pokeball_SpinTwice[] =
+{
     ANIMCMD_FRAME( 0, 3),
     ANIMCMD_FRAME( 4, 3),
     ANIMCMD_FRAME( 8, 3),
@@ -440,119 +482,140 @@ static const union AnimCmd sAnim_Pokeball_SpinTwice[] = {
     ANIMCMD_END
 };
 
-static const union AnimCmd *const sAnims_Pokeball[] = {
+static const union AnimCmd *const sAnims_Pokeball[] =
+{
     sAnim_Pokeball_SpinOnce,
     sAnim_Pokeball_SpinTwice
 };
 
-static const union AffineAnimCmd sAffineAnim_Pokeball_Normal[] = {
+static const union AffineAnimCmd sAffineAnim_Pokeball_Normal[] =
+{
     AFFINEANIMCMD_FRAME(0, 0, 0, 1),
     AFFINEANIMCMD_END
 };
 
-static const union AffineAnimCmd sAffineAnim_Pokeball_Squish[] = {
+static const union AffineAnimCmd sAffineAnim_Pokeball_Squish[] =
+{
     AFFINEANIMCMD_FRAME(-8, 0, 0, 20),
     AFFINEANIMCMD_END
 };
 
-static const union AffineAnimCmd sAffineAnim_Pokeball_Unsquish[] = {
+static const union AffineAnimCmd sAffineAnim_Pokeball_Unsquish[] =
+{
     AFFINEANIMCMD_FRAME(Q_8_8(0.375), Q_8_8(1), 0,  0),
     AFFINEANIMCMD_FRAME(   0,     0, 0,  5),
     AFFINEANIMCMD_FRAME(   8,     0, 0, 20),
     AFFINEANIMCMD_END
 };
 
-static const union AffineAnimCmd *const sAffineAnims_Pokeball[] = {
+static const union AffineAnimCmd *const sAffineAnims_Pokeball[] =
+{
     sAffineAnim_Pokeball_Normal,
     sAffineAnim_Pokeball_Squish,
     sAffineAnim_Pokeball_Unsquish
 };
 
-static const struct SpriteSheet sPokeBallSpriteSheet = {
-    .data = (const u8 *)sPokeball_Gfx,
+static const struct SpriteSheet sPokeBallSpriteSheet =
+{
+    .data = sPokeball_Gfx,
     .size = sizeof(sPokeball_Gfx),
-    .tag = GFXTAG_POKEBALL,
+    .tag = GFXTAG_POKEBALL
 };
 
-static const struct SpritePalette sPokeBallSpritePalette = {
+static const struct SpritePalette sPokeBallSpritePalette =
+{
     .data = sPokeball_Pal,
-    .tag = PALTAG_POKEBALL,
+    .tag = PALTAG_POKEBALL
 };
 
-static const struct SpriteTemplate sSpriteTemplate_Pokeball = {
+static const struct SpriteTemplate sSpriteTemplate_Pokeball =
+{
     .tileTag = GFXTAG_POKEBALL,
     .paletteTag = PALTAG_POKEBALL,
     .oam = &sOamData_Pokeball,
     .anims = sAnims_Pokeball,
     .images = NULL,
     .affineAnims = sAffineAnims_Pokeball,
-    .callback = SpriteCB_BouncingPokeball,
+    .callback = SpriteCB_BouncingPokeball
 };
 
-static const struct OamData sOamData_LinkMonGlow = {
+static const struct OamData sOamData_LinkMonGlow =
+{
     .affineMode = ST_OAM_AFFINE_NORMAL,
     .objMode = ST_OAM_OBJ_BLEND,
+    .shape = SPRITE_SHAPE(32x32),
     .size = SPRITE_SIZE(32x32),
     .priority = 1
 };
 
-static const union AnimCmd sAnim_LinkMonGlow[] = {
-    ANIMCMD_FRAME(0, 5, .hFlip = TRUE, .vFlip = TRUE),
+static const union AnimCmd sAnim_LinkMonGlow[] =
+{
+    ANIMCMD_FRAME(0, 5, .hFlip = TRUE, .vFlip = TRUE), // ? The graphic is a perfect circle, no need to flip
     ANIMCMD_END
 };
 
-static const union AnimCmd *const sAnims_LinkMonGlow[] = {
+static const union AnimCmd *const sAnims_LinkMonGlow[] =
+{
     sAnim_LinkMonGlow
 };
 
-static const union AffineAnimCmd sAffineAnim_LinkMonGlow[] = {
+static const union AffineAnimCmd sAffineAnim_LinkMonGlow[] =
+{
     AFFINEANIMCMD_FRAME(-10, -10, 0, 5),
     AFFINEANIMCMD_FRAME(10, 10, 0, 5),
     AFFINEANIMCMD_JUMP(0)
 };
 
-static const union AffineAnimCmd *const sAffineAnims_LinkMonGlow[] = {
+static const union AffineAnimCmd *const sAffineAnims_LinkMonGlow[] =
+{
     sAffineAnim_LinkMonGlow
 };
 
-static const struct SpriteSheet sSpriteSheet_LinkMonGlow = {
-    .data = (const u8 *)sLinkMonGlow_Gfx,
+static const struct SpriteSheet sSpriteSheet_LinkMonGlow =
+{
+    .data = sLinkMonGlow_Gfx,
     .size = sizeof(sLinkMonGlow_Gfx),
-    .tag = GFXTAG_LINK_MON_GLOW,
+    .tag = GFXTAG_LINK_MON_GLOW
 };
 
-static const struct SpritePalette sSpritePalette_LinkMon = {
+static const struct SpritePalette sSpritePalette_LinkMon =
+{
     .data = sLinkMon_Pal,
-    .tag = PALTAG_LINK_MON,
+    .tag = PALTAG_LINK_MON
 };
 
-static const struct SpritePalette sSpritePalette_Gba = {
+static const struct SpritePalette sSpritePalette_Gba =
+{
     .data = sGba_Pal,
-    .tag = PALTAG_GBA,
+    .tag = PALTAG_GBA
 };
 
-static const struct SpriteTemplate sSpriteTemplate_LinkMonGlow = {
+static const struct SpriteTemplate sSpriteTemplate_LinkMonGlow =
+{
     .tileTag = GFXTAG_LINK_MON_GLOW,
     .paletteTag = PALTAG_LINK_MON,
     .oam = &sOamData_LinkMonGlow,
     .anims = sAnims_LinkMonGlow,
     .images = NULL,
     .affineAnims = sAffineAnims_LinkMonGlow,
-    .callback = SpriteCB_LinkMonGlow,
+    .callback = SpriteCB_LinkMonGlow
 };
 
-static const struct OamData sOamData_LinkMonShadow = {
+static const struct OamData sOamData_LinkMonShadow =
+{
     .shape = SPRITE_SHAPE(16x32),
     .size = SPRITE_SIZE(16x32),
     .priority = 1
 };
 
-static const union AnimCmd sAnim_LinkMonShadow_Big[] = {
+static const union AnimCmd sAnim_LinkMonShadow_Big[] =
+{
     ANIMCMD_FRAME(0, 5, .vFlip = TRUE, .hFlip = TRUE),
     ANIMCMD_END
 };
 
-static const union AnimCmd sAnim_LinkMonShadow_Small[] = {
+static const union AnimCmd sAnim_LinkMonShadow_Small[] =
+{
     ANIMCMD_FRAME(8, 5, .vFlip = TRUE, .hFlip = TRUE),
     ANIMCMD_END
 };
@@ -562,65 +625,75 @@ enum {
     ANIM_LINKMON_SMALL,
 };
 
-static const union AnimCmd *const sAnims_LinkMonShadow[] = {
-    [ANIM_LINKMON_BIG] = sAnim_LinkMonShadow_Big,
+static const union AnimCmd *const sAnims_LinkMonShadow[] =
+{
+    [ANIM_LINKMON_BIG]   = sAnim_LinkMonShadow_Big,
     [ANIM_LINKMON_SMALL] = sAnim_LinkMonShadow_Small
 };
 
-static const struct SpriteSheet sSpriteSheet_LinkMonShadow = {
-    .data = (const u8 *)sLinkMonShadow_Gfx,
+static const struct SpriteSheet sSpriteSheet_LinkMonShadow =
+{
+    .data = sLinkMonShadow_Gfx,
     .size = 0x300,
-    .tag = GFXTAG_LINK_MON_SHADOW,
+    .tag = GFXTAG_LINK_MON_SHADOW
 };
 
-static const struct SpriteTemplate sSpriteTemplate_LinkMonShadow = {
+static const struct SpriteTemplate sSpriteTemplate_LinkMonShadow =
+{
     .tileTag = GFXTAG_LINK_MON_SHADOW,
     .paletteTag = PALTAG_LINK_MON,
     .oam = &sOamData_LinkMonShadow,
     .anims = sAnims_LinkMonShadow,
     .images = NULL,
     .affineAnims = gDummySpriteAffineAnimTable,
-    .callback = SpriteCB_LinkMonShadow,
+    .callback = SpriteCB_LinkMonShadow
 };
 
-static const struct OamData sOamData_CableEnd = {
+static const struct OamData sOamData_CableEnd =
+{
     .shape = SPRITE_SHAPE(16x32),
     .size = SPRITE_SIZE(16x32),
     .priority = 1
 };
 
-static const union AnimCmd sAnim_CableEnd[] = {
+static const union AnimCmd sAnim_CableEnd[] =
+{
     ANIMCMD_FRAME(0, 10),
     ANIMCMD_END
 };
 
-static const union AnimCmd *const sAnims_CableEnd[] = {
+static const union AnimCmd *const sAnims_CableEnd[] =
+{
     sAnim_CableEnd
 };
 
-static const struct SpriteSheet sSpriteSheet_CableEnd = {
-    .data = (const u8 *)sCableEnd_Gfx,
+static const struct SpriteSheet sSpriteSheet_CableEnd =
+{
+    .data = sCableEnd_Gfx,
     .size = 0x100,
-    .tag = GFXTAG_CABLE_END,
+    .tag = GFXTAG_CABLE_END
 };
 
-static const struct SpriteTemplate sSpriteTemplate_CableEnd = {
+static const struct SpriteTemplate sSpriteTemplate_CableEnd =
+{
     .tileTag = GFXTAG_CABLE_END,
     .paletteTag = PALTAG_GBA,
     .oam = &sOamData_CableEnd,
     .anims = sAnims_CableEnd,
     .images = NULL,
     .affineAnims = gDummySpriteAffineAnimTable,
-    .callback = SpriteCB_CableEndSending,
+    .callback = SpriteCB_CableEndSending
 };
 
-static const struct OamData sOamData_GbaScreen = {
+static const struct OamData sOamData_GbaScreen =
+{
     .shape = SPRITE_SHAPE(64x32),
     .size = SPRITE_SIZE(64x32),
     .priority = 1
 };
 
-static const union AnimCmd sAnim_GbaScreen_Long[] = {
+static const union AnimCmd sAnim_GbaScreen_Long[] =
+{
     ANIMCMD_FRAME( 0, 2, .vFlip = TRUE, .hFlip = TRUE),
     ANIMCMD_FRAME(32, 2, .vFlip = TRUE, .hFlip = TRUE),
     ANIMCMD_FRAME(64, 2, .vFlip = TRUE, .hFlip = TRUE),
@@ -632,38 +705,44 @@ static const union AnimCmd sAnim_GbaScreen_Long[] = {
     ANIMCMD_END
 };
 
-static const union AnimCmd *const sAnims_GbaScreen_Long[] = {
+static const union AnimCmd *const sAnims_GbaScreen_Long[] =
+{
     sAnim_GbaScreen_Long
 };
 
-static const struct SpriteSheet sSpriteSheet_GbaScreen = {
-    .data = (const u8 *)sGbaScreen_Gfx,
+static const struct SpriteSheet sSpriteSheet_GbaScreen =
+{
+    .data = sGbaScreen_Gfx,
     .size = sizeof(sGbaScreen_Gfx),
-    .tag = GFXTAG_GBA_SCREEN,
+    .tag = GFXTAG_GBA_SCREEN
 };
 
-static const struct SpriteTemplate sSpriteTemplate_GbaScreenFlash_Long = {
+static const struct SpriteTemplate sSpriteTemplate_GbaScreenFlash_Long =
+{
     .tileTag = GFXTAG_GBA_SCREEN,
     .paletteTag = PALTAG_GBA,
     .oam = &sOamData_GbaScreen,
     .anims = sAnims_GbaScreen_Long,
     .images = NULL,
     .affineAnims = gDummySpriteAffineAnimTable,
-    .callback = SpriteCB_GbaScreen,
+    .callback = SpriteCB_GbaScreen
 };
 
 static const u16 sLinkMonShadow_Pal[] = INCGFX_U16("graphics/trade/link_mon_shadow.pal", ".gbapal");
 
-static const union AffineAnimCmd sAffineAnim_CrossingMonPic[] = {
+static const union AffineAnimCmd sAffineAnim_CrossingMonPic[] =
+{
     AFFINEANIMCMD_FRAME(Q_8_8(-1), Q_8_8(1), 0, 0),
     AFFINEANIMCMD_JUMP(0)
 };
 
-static const union AffineAnimCmd *const sAffineAnims_CrossingMonPics[] = {
+static const union AffineAnimCmd *const sAffineAnims_CrossingMonPics[] =
+{
     sAffineAnim_CrossingMonPic
 };
 
-static const struct InGameTrade sIngameTrades[] = {
+static const struct InGameTrade sIngameTrades[] =
+{
 #if ENGLISH
     [INGAME_TRADE_MAKUHITA] =
     {
@@ -765,7 +844,8 @@ static const struct InGameTrade sIngameTrades[] = {
 #endif
 };
 
-static const u16 sIngameTradeMail[][MAIL_WORDS_COUNT + 1] = {
+static const u16 sIngameTradeMail[][MAIL_WORDS_COUNT + 1] =
+{
 #if ENGLISH
     {
         EC_POKEMON(PIKACHU),
@@ -817,32 +897,18 @@ static const u16 sIngameTradeMail[][MAIL_WORDS_COUNT + 1] = {
 #endif
 };
 
-static const s8 sTradeBallVerticalVelocityTable[] = {
-    0,  0,  1,  0,
-    1,  0,  1,  1,
-    1,  1,  2,  2,
-    2,  2,  3,  3,
-    3,  3,  4,  4,
-    4,  4, -4, -4,
-    -4, -3, -3, -3,
-    -3, -2, -2, -2,
-    -2, -1, -1, -1,
-    -1,  0, -1,  0,
-    -1,  0,  0,  0,
-    0,  0,  1,  0,
-    1,  0,  1,  1,
-    1,  1,  2,  2,
-    2,  2,  3,  3,
-    3,  3,  4,  4,
-    4,  4, -4, -3,
-    -3, -2, -2, -1,
-    -1, -1,  0, -1,
-    0,  0,  0,  0,
-    0,  0,  1,  0,
-    1,  1,  1,  2,
-    2,  3,  3,  4,
-    -4, -3, -2, -1,
-    -1, -1,  0,  0,
-    0,  0,  1,  0,
-    1,  1,  2,  3
+static const s8 sTradeBallVerticalVelocityTable[] =
+{
+     0,  0,  1,  0,  1,  0,  1,  1,  1,
+     1,  2,  2,  2,  2,  3,  3,  3,  3,
+     4,  4,  4,  4, -4, -4, -4, -3, -3,
+    -3, -3, -2, -2, -2, -2, -1, -1, -1,
+    -1,  0, -1,  0, -1,  0,  0,  0,  0,
+     0,  1,  0,  1,  0,  1,  1,  1,  1,
+     2,  2,  2,  2,  3,  3,  3,  3,  4,
+     4,  4,  4, -4, -3, -3, -2, -2, -1,
+    -1, -1,  0, -1,  0,  0,  0,  0,  0,
+     0,  1,  0,  1,  1,  1,  2,  2,  3,
+     3,  4, -4, -3, -2, -1, -1, -1,  0,
+     0,  0,  0,  1,  0,  1,  1,  2,  3
 };
