@@ -100,7 +100,7 @@ MossdeepCity_MysteryEventsHouse_1F_EventScript_TrainerVisiting:: @ 815AD59
 	call_if_eq VAR_FACING, DIR_NORTH, MossdeepCity_MysteryEventsHouse_1F_EventScript_EnterBasementNorth
 	call_if_eq VAR_FACING, DIR_EAST, MossdeepCity_MysteryEventsHouse_1F_EventScript_EnterBasementEast
 	call_if_eq VAR_FACING, DIR_WEST, MossdeepCity_MysteryEventsHouse_1F_EventScript_EnterBasementWest
-	warp MAP_MOSSDEEP_CITY_MYSTERY_EVENTS_HOUSE_B1F, WARP_ID_NONE, 3, 1
+	warp MAP_MOSSDEEP_CITY_MYSTERY_EVENTS_HOUSE_B1F, 3, 1
 	waitstate
 	release
 	end

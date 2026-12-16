@@ -28,7 +28,7 @@ MossdeepCity_MysteryEventsHouse_B1F_EventScript_BattleVisitingTrainer:: @ 815AE6
 	applywaitmovement LOCALID_PLAYER, MossdeepCity_MysteryEventsHouse_B1F_Movement_PlayerExitBasement
 	special LoadPlayerParty
 	setvar VAR_TEMP_1, 1
-	warp MAP_MOSSDEEP_CITY_MYSTERY_EVENTS_HOUSE_1F, WARP_ID_NONE, 3, 1
+	warp MAP_MOSSDEEP_CITY_MYSTERY_EVENTS_HOUSE_1F, 3, 1
 	waitstate
 	releaseall
 	end

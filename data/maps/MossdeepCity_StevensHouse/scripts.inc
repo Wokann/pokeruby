@@ -74,7 +74,7 @@ MossdeepCity_StevensHouse_EventScript_BeldumPokeball:: @ 815AA7C
 	message MossdeepCity_StevensHouse_Text_ObtainedBeldum
 	waitfanfare
 	waitmessage
-	givemon SPECIES_BELDUM, 5, ITEM_NONE
+	givemon SPECIES_BELDUM, 5
 	bufferspeciesname STR_VAR_2, SPECIES_BELDUM
 	msgbox gText_NicknameReceivedPokemon, MSGBOX_YESNO
 	call_if_eq VAR_RESULT, YES, Common_EventScript_NameReceivedPartyMon
