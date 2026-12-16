@@ -3,7 +3,7 @@ SlateportCity_Harbor_MapScripts:: @ 8155F5D
 	.byte 0
 
 SlateportCity_Harbor_OnTransition:: @ 8155F63
-	setescapewarp MAP_SLATEPORT_CITY, WARP_ID_NONE, 28, 13
+	setescapewarp MAP_SLATEPORT_CITY, 28, 13
 	setvar VAR_TEMP_1, 0
 	call_if_eq VAR_SLATEPORT_HARBOR_STATE, 1, SlateportCity_Harbor_EventScript_ReadyEvilTeamEscapeScene
 	call_if_set FLAG_SYS_GAME_CLEAR, SlateportCity_Harbor_EventScript_ShowSSTidal
@@ -177,7 +177,7 @@ SlateportCity_Harbor_EventScript_Lilycove:: @ 815613F
 	goto_if_eq VAR_RESULT, NO, SlateportCity_Harbor_EventScript_ChooseNewDestination
 	setvar VAR_SS_TIDAL_STATE, SS_TIDAL_BOARD_SLATEPORT
 	call SlateportCity_Harbor_EventScript_BoardFerry
-	warp MAP_SS_TIDAL_CORRIDOR, WARP_ID_NONE, 1, 10
+	warp MAP_SS_TIDAL_CORRIDOR, 1, 10
 	waitstate
 	release
 	end
@@ -186,7 +186,7 @@ SlateportCity_Harbor_EventScript_BattleTower:: @ 8156167
 	msgbox SlateportCity_Harbor_Text_BattleTowerItIs, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, SlateportCity_Harbor_EventScript_ChooseNewDestination
 	call SlateportCity_Harbor_EventScript_BoardFerry
-	warp MAP_BATTLE_TOWER_OUTSIDE, WARP_ID_NONE, 19, 23
+	warp MAP_BATTLE_TOWER_OUTSIDE, 19, 23
 	waitstate
 	release
 	end
@@ -206,7 +206,7 @@ SlateportCity_Harbor_EventScript_BoardFerry:: @ 8156196
 	call_if_eq VAR_FACING, DIR_NORTH, SlateportCity_Harbor_EventScript_BoardFerryNorth
 	call_if_eq VAR_FACING, DIR_EAST, SlateportCity_Harbor_EventScript_BoardFerryEast
 	delay 30
-	hideobjectat LOCALID_PLAYER, MAP_PETALBURG_CITY
+	hideplayer
 	setvar VAR_0x8004, LOCALID_SLATEPORT_HARBOR_SS_TIDAL
 	call Common_EventScript_FerryDepart
 	return
