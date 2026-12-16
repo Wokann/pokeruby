@@ -1,78 +1,171 @@
 CASTFORMGFXDIR := graphics/pokemon/castform
+BTLANMSPRGFXDIR := graphics/battle_anims/sprites
+UNUSEDGFXDIR := graphics/unused
+BATINTGFXDIR := graphics/battle_interface
+TYPESGFXDIR := graphics/types
+ROULETTEGFXDIR := graphics/roulette
+SLOTMACHINEGFXDIR := graphics/slot_machine
+PKNAVOPTIONSGFXDIR := graphics/pokenav/options
+WALLPAPERGFXDIR := graphics/pokemon_storage/wallpapers
+JPCONTESTGFXDIR := graphics/contest/japanese
+TILESETDIR := data/tilesets
+INTROGFXDIR := graphics/intro
+STARTERCHOOSEGFXDIR := graphics/starter_choose
+WALLCLOCKGFXDIR := graphics/wallclock
 
-$(CASTFORMGFXDIR)/back.4bpp: $(CASTFORMGFXDIR)/normal/back.4bpp \
-                             $(CASTFORMGFXDIR)/sunny/back.4bpp \
-                             $(CASTFORMGFXDIR)/rainy/back.4bpp \
-                             $(CASTFORMGFXDIR)/snowy/back.4bpp
-	@cat $(CASTFORMGFXDIR)/normal/back.4bpp $(CASTFORMGFXDIR)/sunny/back.4bpp $(CASTFORMGFXDIR)/rainy/back.4bpp $(CASTFORMGFXDIR)/snowy/back.4bpp >$@
+types := normal fight flying poison ground rock bug ghost steel mystery fire water grass electric psychic ice dragon dark
+contest_types := cool beauty cute smart tough
+
+
+
+### Castform ###
 
 $(CASTFORMGFXDIR)/front.4bpp: $(CASTFORMGFXDIR)/normal/front.4bpp \
                               $(CASTFORMGFXDIR)/sunny/front.4bpp \
                               $(CASTFORMGFXDIR)/rainy/front.4bpp \
                               $(CASTFORMGFXDIR)/snowy/front.4bpp
-	@cat $(CASTFORMGFXDIR)/normal/front.4bpp $(CASTFORMGFXDIR)/sunny/front.4bpp $(CASTFORMGFXDIR)/rainy/front.4bpp $(CASTFORMGFXDIR)/snowy/front.4bpp >$@
+	@cat $^ >$@
+
+$(CASTFORMGFXDIR)/back.4bpp: $(CASTFORMGFXDIR)/normal/back.4bpp \
+                             $(CASTFORMGFXDIR)/sunny/back.4bpp \
+                             $(CASTFORMGFXDIR)/rainy/back.4bpp \
+                             $(CASTFORMGFXDIR)/snowy/back.4bpp
+	@cat $^ >$@
 
 $(CASTFORMGFXDIR)/normal.gbapal: $(CASTFORMGFXDIR)/normal/normal.gbapal \
                                  $(CASTFORMGFXDIR)/sunny/normal.gbapal \
                                  $(CASTFORMGFXDIR)/rainy/normal.gbapal \
                                  $(CASTFORMGFXDIR)/snowy/normal.gbapal
-	@cat $(CASTFORMGFXDIR)/normal/normal.gbapal $(CASTFORMGFXDIR)/sunny/normal.gbapal $(CASTFORMGFXDIR)/rainy/normal.gbapal $(CASTFORMGFXDIR)/snowy/normal.gbapal >$@
+	@cat $^ >$@
 
 $(CASTFORMGFXDIR)/shiny.gbapal: $(CASTFORMGFXDIR)/normal/shiny.gbapal \
                                 $(CASTFORMGFXDIR)/sunny/shiny.gbapal \
                                 $(CASTFORMGFXDIR)/rainy/shiny.gbapal \
                                 $(CASTFORMGFXDIR)/snowy/shiny.gbapal
-	@cat $(CASTFORMGFXDIR)/normal/shiny.gbapal $(CASTFORMGFXDIR)/sunny/shiny.gbapal $(CASTFORMGFXDIR)/rainy/shiny.gbapal $(CASTFORMGFXDIR)/snowy/shiny.gbapal >$@
+	@cat $^ >$@
 
-TILESETDIR := data/tilesets
 
-# Preserve the native compression overflow for cached INCGFX outputs.
-$(ASSETS_DIR_NAME)/$(TILESETDIR)/secondary/pokemon_school/tiles.png%.lz: GFX_OPTS := -overflow 10
-$(ASSETS_DIR_NAME)/$(TILESETDIR)/secondary/pokemon_fan_club/tiles.png%.lz: GFX_OPTS := -overflow 12
-$(ASSETS_DIR_NAME)/$(TILESETDIR)/secondary/pretty_petal_flower_shop/tiles.png%.lz: GFX_OPTS := -overflow 8
-$(ASSETS_DIR_NAME)/$(TILESETDIR)/secondary/pokemon_day_care/tiles.png%.lz: GFX_OPTS := -overflow 14
-$(ASSETS_DIR_NAME)/$(TILESETDIR)/secondary/inside_of_truck/tiles.png%.lz: GFX_OPTS := -overflow 10
-$(ASSETS_DIR_NAME)/$(TILESETDIR)/secondary/battle_tower/tiles.png%.lz: GFX_OPTS := -overflow 16
 
-graphics/fonts/font0_jpn.1bpp: graphics/fonts/font0_jpn.png $(RSFONT)
-	$(RSFONT) $< $@ 240 1
+### Miscellaneous ###
 
-graphics/fonts/font1_jpn.1bpp: graphics/fonts/font1_jpn.png $(RSFONT)
-	$(RSFONT) $< $@ 256 0
+$(BTLANMSPRGFXDIR)/ice_cube.4bpp: $(BTLANMSPRGFXDIR)/ice_cube_0.4bpp \
+                                  $(BTLANMSPRGFXDIR)/ice_cube_1.4bpp \
+                                  $(BTLANMSPRGFXDIR)/ice_cube_2.4bpp \
+                                  $(BTLANMSPRGFXDIR)/ice_cube_3.4bpp
+	@cat $^ >$@
 
-graphics/fonts/font3_jpn.4bpp: graphics/fonts/font3_jpn.png $(RSFONT)
-	$(RSFONT) $< $@ 252 2
+$(UNUSEDGFXDIR)/obi_palpak1.gbapal: $(UNUSEDGFXDIR)/old_pal1.gbapal \
+                                    $(UNUSEDGFXDIR)/old_pal2.gbapal \
+                                    $(UNUSEDGFXDIR)/old_pal3.gbapal
+	@cat $^ >$@
 
-graphics/fonts/font4_jpn.4bpp: graphics/fonts/font4_jpn.png $(RSFONT)
-	$(RSFONT) $< $@ 220 0
+$(UNUSEDGFXDIR)/obi_palpak3.gbapal: $(UNUSEDGFXDIR)/old_pal5.gbapal \
+                                    $(UNUSEDGFXDIR)/old_pal6.gbapal \
+                                    $(UNUSEDGFXDIR)/old_pal7.gbapal
+	@cat $^ >$@
 
-graphics/fonts/font0_lat.1bpp: graphics/fonts/font0_lat.png $(RSFONT)
-	$(RSFONT) $< $@ 256 1
+$(UNUSEDGFXDIR)/obi1.4bpp: $(UNUSEDGFXDIR)/old_bulbasaur.4bpp \
+                           $(UNUSEDGFXDIR)/old_charizard.4bpp
+	@cat $^ >$@
 
-graphics/fonts/font1_lat.1bpp: graphics/fonts/font1_lat.png $(RSFONT)
-	$(RSFONT) $< $@ 256 0
+$(UNUSEDGFXDIR)/obi2.4bpp: $(UNUSEDGFXDIR)/old_bulbasaur2.4bpp \
+                           $(UNUSEDGFXDIR)/old_battle_interface_1.4bpp \
+                           $(UNUSEDGFXDIR)/old_battle_interface_2.4bpp \
+                           $(UNUSEDGFXDIR)/old_battle_interface_3.4bpp
+	@cat $^ >$@
 
-graphics/fonts/font3_lat.4bpp: graphics/fonts/font3_lat.png $(RSFONT)
-	$(RSFONT) $< $@ 254 1
+$(BATINTGFXDIR)/battle_bar.4bpp: $(BATINTGFXDIR)/hpbar_anim_unused.4bpp \
+                                 $(BATINTGFXDIR)/numbers1.4bpp \
+                                 $(BATINTGFXDIR)/numbers2.4bpp
+	@cat $^ >$@
 
-graphics/fonts/german/font3_lat.4bpp: graphics/fonts/german/font3_lat.png $(RSFONT)
-	$(RSFONT) $< $@ 254 1
+$(UNUSEDGFXDIR)/redyellowgreen_frame.bin: $(UNUSEDGFXDIR)/red_frame.bin \
+                                          $(UNUSEDGFXDIR)/yellow_frame.bin \
+                                          $(UNUSEDGFXDIR)/green_frame.bin \
+                                          $(UNUSEDGFXDIR)/blank_frame.bin
+	@cat $^ >$@
 
-graphics/fonts/font3_lat_rev1.4bpp: graphics/fonts/font3_lat_rev1.png $(RSFONT)
-	$(RSFONT) $< $@ 254 1
+$(JPCONTESTGFXDIR)/composite_1.4bpp: $(JPCONTESTGFXDIR)/frame_1.4bpp \
+                                     $(JPCONTESTGFXDIR)/floor.4bpp \
+                                     $(JPCONTESTGFXDIR)/frame_2.4bpp \
+                                     $(JPCONTESTGFXDIR)/symbols.4bpp \
+                                     $(JPCONTESTGFXDIR)/meter.4bpp \
+                                     $(JPCONTESTGFXDIR)/letters.4bpp \
+                                     $(JPCONTESTGFXDIR)/numbers.4bpp
+	@cat $^ >$@
 
-graphics/fonts/font4_lat.4bpp: graphics/fonts/font4_lat.png $(RSFONT)
-	$(RSFONT) $< $@ 220 0
+$(JPCONTESTGFXDIR)/composite_2.4bpp: $(JPCONTESTGFXDIR)/interface.4bpp \
+                                     $(JPCONTESTGFXDIR)/audience.4bpp
+	@cat $^ >$@
 
-graphics/fonts/font4_lat_rev1.4bpp: graphics/fonts/font4_lat_rev1.png $(RSFONT)
-	$(RSFONT) $< $@ 220 0
+$(BTLANMSPRGFXDIR)/ice_crystals.4bpp: $(BTLANMSPRGFXDIR)/ice_crystals_0.4bpp \
+                                      $(BTLANMSPRGFXDIR)/ice_crystals_1.4bpp \
+                                      $(BTLANMSPRGFXDIR)/ice_crystals_2.4bpp \
+                                      $(BTLANMSPRGFXDIR)/ice_crystals_3.4bpp \
+                                      $(BTLANMSPRGFXDIR)/ice_crystals_4.4bpp
+	@cat $^ >$@
 
-graphics/fonts/braille.1bpp: graphics/fonts/braille.png $(RSFONT)
-	$(RSFONT) $< $@ 192 0
+$(BTLANMSPRGFXDIR)/mud_sand.4bpp: $(BTLANMSPRGFXDIR)/mud_sand_0.4bpp \
+                                  $(BTLANMSPRGFXDIR)/mud_sand_1.4bpp
+	@cat $^ >$@
 
-#### Pokemon Storage System ####
+$(BTLANMSPRGFXDIR)/flower.4bpp: $(BTLANMSPRGFXDIR)/flower_0.4bpp \
+                                $(BTLANMSPRGFXDIR)/flower_1.4bpp
+	@cat $^ >$@
 
-WALLPAPERGFXDIR := graphics/pokemon_storage/wallpapers
+$(BTLANMSPRGFXDIR)/spark.4bpp: $(BTLANMSPRGFXDIR)/spark_0.4bpp \
+                               $(BTLANMSPRGFXDIR)/spark_1.4bpp
+	@cat $^ >$@
+
+$(TYPESGFXDIR)/move_types.4bpp: $(types:%=$(TYPESGFXDIR)/%.4bpp) $(contest_types:%=$(TYPESGFXDIR)/contest_%.4bpp)
+	@cat $^ >$@
+
+$(TYPESGFXDIR)/move_types.gbapal: $(TYPESGFXDIR)/move_types_1.gbapal \
+                                  $(TYPESGFXDIR)/move_types_2.gbapal \
+                                  $(TYPESGFXDIR)/move_types_3.gbapal
+	@cat $^ >$@
+
+$(ROULETTEGFXDIR)/roulette_tilt.4bpp: $(ROULETTEGFXDIR)/shroomish.4bpp \
+                                      $(ROULETTEGFXDIR)/tailow.4bpp
+	@cat $^ >$@
+
+$(ROULETTEGFXDIR)/wheel_icons.4bpp: $(ROULETTEGFXDIR)/wynaut.4bpp \
+                                    $(ROULETTEGFXDIR)/azurill.4bpp \
+                                    $(ROULETTEGFXDIR)/skitty.4bpp \
+                                    $(ROULETTEGFXDIR)/makuhita.4bpp
+	@cat $^ >$@
+
+$(SLOTMACHINEGFXDIR)/reel_time_gfx.4bpp: $(SLOTMACHINEGFXDIR)/reel_time_pikachu.4bpp \
+                                         $(SLOTMACHINEGFXDIR)/reel_time_machine.4bpp
+	@cat $^ >$@
+
+$(INTROGFXDIR)/scene_1/drops_logo.4bpp: $(INTROGFXDIR)/scene_1/drops.4bpp \
+                                        $(INTROGFXDIR)/scene_1/logo.4bpp
+	@cat $^ >$@
+
+$(INTROGFXDIR)/scene_1/bg.4bpp: $(INTROGFXDIR)/scene_1/bg_base.4bpp \
+                                $(INTROGFXDIR)/scene_1/bg_leaves.4bpp
+	@cat $^ >$@
+
+$(INTROGFXDIR)/scene_3/battle_effects.4bpp: $(INTROGFXDIR)/scene_3/battle_star.4bpp \
+                                            $(INTROGFXDIR)/scene_3/battle_attack.4bpp \
+                                            $(INTROGFXDIR)/scene_3/battle_explosion.4bpp
+	@cat $^ >$@
+
+$(TYPESGFXDIR)/german/move_types.4bpp: $(foreach type,$(types),$(TYPESGFXDIR)/$(if $(filter normal mystery,$(type)),,german/)$(type).4bpp) $(contest_types:%=$(TYPESGFXDIR)/german/contest_%.4bpp)
+	@cat $^ >$@
+
+$(STARTERCHOOSEGFXDIR)/tiles.4bpp: $(STARTERCHOOSEGFXDIR)/birch_bag.4bpp \
+                                   $(STARTERCHOOSEGFXDIR)/birch_grass.4bpp
+	@cat $^ >$@
+
+$(WALLCLOCKGFXDIR)/hand.4bpp: $(WALLCLOCKGFXDIR)/hands.4bpp \
+                              $(WALLCLOCKGFXDIR)/am_pm.4bpp
+	@cat $^ >$@
+
+
+
+### Pokémon Storage System ###
 
 $(WALLPAPERGFXDIR)/forest/frame.4bpp: %.4bpp: %.png $(GFX)
 	$(GFX) $< $@ -num_tiles 49 -Wnum_tiles
@@ -85,9 +178,6 @@ $(WALLPAPERGFXDIR)/city/frame.4bpp: %.4bpp: %.png $(GFX)
 
 $(WALLPAPERGFXDIR)/city/tiles.4bpp: $(WALLPAPERGFXDIR)/city/frame.4bpp $(WALLPAPERGFXDIR)/city/bg.4bpp
 	@cat $^ >$@
-
-$(WALLPAPERGFXDIR)/desert/frame.4bpp: %.4bpp: %.png $(GFX)
-	$(GFX) $< $@ -num_tiles 48 -Wnum_tiles
 
 $(WALLPAPERGFXDIR)/desert/tiles.4bpp: $(WALLPAPERGFXDIR)/desert/frame.4bpp $(WALLPAPERGFXDIR)/desert/bg.4bpp
 	@cat $^ >$@
@@ -152,9 +242,6 @@ $(WALLPAPERGFXDIR)/polkadot/frame.4bpp: %.4bpp: %.png $(GFX)
 $(WALLPAPERGFXDIR)/polkadot/tiles.4bpp: $(WALLPAPERGFXDIR)/polkadot/frame.4bpp $(WALLPAPERGFXDIR)/polkadot/bg.4bpp
 	@cat $^ >$@
 
-$(WALLPAPERGFXDIR)/pokecenter/bg.4bpp: %.4bpp: %.png $(GFX)
-	$(GFX) $< $@ -num_tiles 38 -Wnum_tiles
-
 $(WALLPAPERGFXDIR)/pokecenter/tiles.4bpp: $(WALLPAPERGFXDIR)/pokecenter/frame.4bpp $(WALLPAPERGFXDIR)/pokecenter/bg.4bpp
 	@cat $^ >$@
 
@@ -170,135 +257,94 @@ $(WALLPAPERGFXDIR)/plain/frame.4bpp: %.4bpp: %.png $(GFX)
 $(WALLPAPERGFXDIR)/plain/tiles.4bpp: $(WALLPAPERGFXDIR)/plain/frame.4bpp $(WALLPAPERGFXDIR)/plain/bg.4bpp
 	@cat $^ >$@
 
-#### Intro ####
+$(WALLPAPERGFXDIR)/desert/frame.4bpp: %.4bpp: %.png $(GFX)
+	$(GFX) $< $@ -num_tiles 48 -Wnum_tiles
 
-INTROGFXDIR := graphics/intro
+$(WALLPAPERGFXDIR)/pokecenter/bg.4bpp: %.4bpp: %.png $(GFX)
+	$(GFX) $< $@ -num_tiles 38 -Wnum_tiles
 
-$(INTROGFXDIR)/scene_1/drops_logo.4bpp: $(INTROGFXDIR)/scene_1/drops.4bpp $(INTROGFXDIR)/scene_1/logo.4bpp
+
+
+### Pokenav ###
+
+$(PKNAVOPTIONSGFXDIR)/options.4bpp: $(PKNAVOPTIONSGFXDIR)/hoenn_map.4bpp \
+                                    $(PKNAVOPTIONSGFXDIR)/condition.4bpp \
+                                    $(PKNAVOPTIONSGFXDIR)/trainers_eyes.4bpp \
+                                    $(PKNAVOPTIONSGFXDIR)/ribbons.4bpp \
+                                    $(PKNAVOPTIONSGFXDIR)/switch_off.4bpp
 	@cat $^ >$@
 
-$(INTROGFXDIR)/scene_1/bg.4bpp: $(INTROGFXDIR)/scene_1/bg_base.4bpp $(INTROGFXDIR)/scene_1/bg_leaves.4bpp
+$(PKNAVOPTIONSGFXDIR)/german/options.4bpp: $(PKNAVOPTIONSGFXDIR)/german/hoenn_map.4bpp \
+                                           $(PKNAVOPTIONSGFXDIR)/german/condition.4bpp \
+                                           $(PKNAVOPTIONSGFXDIR)/german/trainers_eyes.4bpp \
+                                           $(PKNAVOPTIONSGFXDIR)/german/ribbons.4bpp \
+                                           $(PKNAVOPTIONSGFXDIR)/german/switch_off.4bpp
 	@cat $^ >$@
 
-$(INTROGFXDIR)/scene_3/battle_effects.4bpp: $(INTROGFXDIR)/scene_3/battle_star.4bpp $(INTROGFXDIR)/scene_3/battle_attack.4bpp $(INTROGFXDIR)/scene_3/battle_explosion.4bpp
+$(PKNAVOPTIONSGFXDIR)/condition_search.4bpp: $(PKNAVOPTIONSGFXDIR)/cool.4bpp \
+                                             $(PKNAVOPTIONSGFXDIR)/beauty.4bpp \
+                                             $(PKNAVOPTIONSGFXDIR)/cute.4bpp \
+                                             $(PKNAVOPTIONSGFXDIR)/smart.4bpp \
+                                             $(PKNAVOPTIONSGFXDIR)/tough.4bpp \
+                                             $(PKNAVOPTIONSGFXDIR)/cancel.4bpp
 	@cat $^ >$@
 
-
-#### Battle Interface ####
-
-BATTLEINTERFACEDIR := graphics/battle_interface
-
-$(BATTLEINTERFACEDIR)/battle_bar.4bpp: $(BATTLEINTERFACEDIR)/hpbar_anim_unused.4bpp $(BATTLEINTERFACEDIR)/numbers1.4bpp $(BATTLEINTERFACEDIR)/numbers2.4bpp
-	@cat $(BATTLEINTERFACEDIR)/hpbar_anim_unused.4bpp $(BATTLEINTERFACEDIR)/numbers1.4bpp $(BATTLEINTERFACEDIR)/numbers2.4bpp >$@
-
-#### PokeNav ####
-
-PKNAVGFXDIR := graphics/pokenav
-
-$(PKNAVGFXDIR)/options/options.4bpp: $(PKNAVGFXDIR)/options/hoenn_map.4bpp $(PKNAVGFXDIR)/options/condition.4bpp $(PKNAVGFXDIR)/options/trainers_eyes.4bpp $(PKNAVGFXDIR)/options/ribbons.4bpp $(PKNAVGFXDIR)/options/switch_off.4bpp
-	@cat $(PKNAVGFXDIR)/options/hoenn_map.4bpp $(PKNAVGFXDIR)/options/condition.4bpp $(PKNAVGFXDIR)/options/trainers_eyes.4bpp $(PKNAVGFXDIR)/options/ribbons.4bpp $(PKNAVGFXDIR)/options/switch_off.4bpp >$@
-
-$(PKNAVGFXDIR)/options/german/options.4bpp: $(PKNAVGFXDIR)/options/german/hoenn_map.4bpp $(PKNAVGFXDIR)/options/german/condition.4bpp $(PKNAVGFXDIR)/options/german/trainers_eyes.4bpp $(PKNAVGFXDIR)/options/german/ribbons.4bpp $(PKNAVGFXDIR)/options/german/switch_off.4bpp
-	@cat $^ >$@
-
-$(PKNAVGFXDIR)/options/condition_search.4bpp: $(PKNAVGFXDIR)/options/cool.4bpp $(PKNAVGFXDIR)/options/beauty.4bpp $(PKNAVGFXDIR)/options/cute.4bpp $(PKNAVGFXDIR)/options/smart.4bpp $(PKNAVGFXDIR)/options/tough.4bpp $(PKNAVGFXDIR)/options/cancel.4bpp
-	@cat $(PKNAVGFXDIR)/options/cool.4bpp $(PKNAVGFXDIR)/options/beauty.4bpp $(PKNAVGFXDIR)/options/cute.4bpp $(PKNAVGFXDIR)/options/smart.4bpp $(PKNAVGFXDIR)/options/tough.4bpp $(PKNAVGFXDIR)/options/cancel.4bpp >$@
-
-$(PKNAVGFXDIR)/options/german/condition_search.4bpp: $(PKNAVGFXDIR)/options/german/cool.4bpp $(PKNAVGFXDIR)/options/german/beauty.4bpp $(PKNAVGFXDIR)/options/german/cute.4bpp $(PKNAVGFXDIR)/options/german/smart.4bpp $(PKNAVGFXDIR)/options/german/tough.4bpp $(PKNAVGFXDIR)/options/german/cancel.4bpp
-	@cat $^ >$@
-
-
-#### Casino ####
-
-SLOTMACHINEGFXDIR := graphics/slot_machine
-ROULETTEGFXDIR := graphics/roulette
-
-$(SLOTMACHINEGFXDIR)/reel_time_gfx.4bpp: $(SLOTMACHINEGFXDIR)/reel_time_pikachu.4bpp $(SLOTMACHINEGFXDIR)/reel_time_machine.4bpp
-	@cat $^ >$@
-
-$(ROULETTEGFXDIR)/roulette_tilt.4bpp: $(ROULETTEGFXDIR)/shroomish.4bpp \
-                                      $(ROULETTEGFXDIR)/tailow.4bpp
-	@cat $^ >$@
-
-$(ROULETTEGFXDIR)/wheel_icons.4bpp: $(ROULETTEGFXDIR)/wynaut.4bpp \
-                                    $(ROULETTEGFXDIR)/azurill.4bpp \
-                                    $(ROULETTEGFXDIR)/skitty.4bpp \
-                                    $(ROULETTEGFXDIR)/makuhita.4bpp
+$(PKNAVOPTIONSGFXDIR)/german/condition_search.4bpp: $(PKNAVOPTIONSGFXDIR)/german/cool.4bpp \
+                                                    $(PKNAVOPTIONSGFXDIR)/german/beauty.4bpp \
+                                                    $(PKNAVOPTIONSGFXDIR)/german/cute.4bpp \
+                                                    $(PKNAVOPTIONSGFXDIR)/german/smart.4bpp \
+                                                    $(PKNAVOPTIONSGFXDIR)/german/tough.4bpp \
+                                                    $(PKNAVOPTIONSGFXDIR)/german/cancel.4bpp
 	@cat $^ >$@
 
 
-#### Battle Animations ####
 
-BTLANMSPRGFXDIR := graphics/battle_anims/sprites
+### Fonts ###
 
-$(BTLANMSPRGFXDIR)/spark.4bpp: $(BTLANMSPRGFXDIR)/spark_0.4bpp $(BTLANMSPRGFXDIR)/spark_1.4bpp
-	@cat $(BTLANMSPRGFXDIR)/spark_0.4bpp $(BTLANMSPRGFXDIR)/spark_1.4bpp >$@
+graphics/fonts/font0_jpn.1bpp: graphics/fonts/font0_jpn.png $(RSFONT)
+	$(RSFONT) $< $@ 240 1
 
-$(BTLANMSPRGFXDIR)/ice_cube.4bpp: $(BTLANMSPRGFXDIR)/ice_cube_0.4bpp $(BTLANMSPRGFXDIR)/ice_cube_1.4bpp $(BTLANMSPRGFXDIR)/ice_cube_2.4bpp $(BTLANMSPRGFXDIR)/ice_cube_3.4bpp
-	@cat $(BTLANMSPRGFXDIR)/ice_cube_0.4bpp $(BTLANMSPRGFXDIR)/ice_cube_1.4bpp $(BTLANMSPRGFXDIR)/ice_cube_2.4bpp $(BTLANMSPRGFXDIR)/ice_cube_3.4bpp >$@
+graphics/fonts/font1_jpn.1bpp: graphics/fonts/font1_jpn.png $(RSFONT)
+	$(RSFONT) $< $@ 256 0
 
-$(BTLANMSPRGFXDIR)/mud_sand.4bpp: $(BTLANMSPRGFXDIR)/mud_sand_0.4bpp $(BTLANMSPRGFXDIR)/mud_sand_1.4bpp
-	@cat $(BTLANMSPRGFXDIR)/mud_sand_0.4bpp $(BTLANMSPRGFXDIR)/mud_sand_1.4bpp >$@
+graphics/fonts/font3_jpn.4bpp: graphics/fonts/font3_jpn.png $(RSFONT)
+	$(RSFONT) $< $@ 252 2
 
-$(BTLANMSPRGFXDIR)/ice_crystals.4bpp: $(BTLANMSPRGFXDIR)/ice_crystals_0.4bpp $(BTLANMSPRGFXDIR)/ice_crystals_1.4bpp $(BTLANMSPRGFXDIR)/ice_crystals_2.4bpp $(BTLANMSPRGFXDIR)/ice_crystals_3.4bpp $(BTLANMSPRGFXDIR)/ice_crystals_4.4bpp
-	@cat $(BTLANMSPRGFXDIR)/ice_crystals_0.4bpp $(BTLANMSPRGFXDIR)/ice_crystals_1.4bpp $(BTLANMSPRGFXDIR)/ice_crystals_2.4bpp $(BTLANMSPRGFXDIR)/ice_crystals_3.4bpp $(BTLANMSPRGFXDIR)/ice_crystals_4.4bpp >$@
+graphics/fonts/font4_jpn.4bpp: graphics/fonts/font4_jpn.png $(RSFONT)
+	$(RSFONT) $< $@ 220 0
 
-$(BTLANMSPRGFXDIR)/flower.4bpp: $(BTLANMSPRGFXDIR)/flower_0.4bpp $(BTLANMSPRGFXDIR)/flower_1.4bpp
-	@cat $(BTLANMSPRGFXDIR)/flower_0.4bpp $(BTLANMSPRGFXDIR)/flower_1.4bpp >$@
+graphics/fonts/font0_lat.1bpp: graphics/fonts/font0_lat.png $(RSFONT)
+	$(RSFONT) $< $@ 256 1
 
+graphics/fonts/font1_lat.1bpp: graphics/fonts/font1_lat.png $(RSFONT)
+	$(RSFONT) $< $@ 256 0
 
-#### Move Types ####
+graphics/fonts/font3_lat.4bpp: graphics/fonts/font3_lat.png $(RSFONT)
+	$(RSFONT) $< $@ 254 1
 
-TYPESGFXDIR := graphics/types
+graphics/fonts/german/font3_lat.4bpp: graphics/fonts/german/font3_lat.png $(RSFONT)
+	$(RSFONT) $< $@ 254 1
 
-types := normal fight flying poison ground rock bug ghost steel mystery fire water grass electric psychic ice dragon dark
-contest_types := cool beauty cute smart tough
+graphics/fonts/font3_lat_rev1.4bpp: graphics/fonts/font3_lat_rev1.png $(RSFONT)
+	$(RSFONT) $< $@ 254 1
 
-$(TYPESGFXDIR)/move_types.4bpp: $(types:%=$(TYPESGFXDIR)/%.4bpp) $(contest_types:%=$(TYPESGFXDIR)/contest_%.4bpp)
-	@cat $^ >$@
+graphics/fonts/font4_lat.4bpp: graphics/fonts/font4_lat.png $(RSFONT)
+	$(RSFONT) $< $@ 220 0
 
-$(TYPESGFXDIR)/german/move_types.4bpp: $(foreach type,$(types),$(TYPESGFXDIR)/$(if $(filter normal mystery,$(type)),,german/)$(type).4bpp) $(contest_types:%=$(TYPESGFXDIR)/german/contest_%.4bpp)
-	@cat $^ >$@
+graphics/fonts/font4_lat_rev1.4bpp: graphics/fonts/font4_lat_rev1.png $(RSFONT)
+	$(RSFONT) $< $@ 220 0
 
-$(TYPESGFXDIR)/move_types.gbapal: $(TYPESGFXDIR)/move_types_1.gbapal $(TYPESGFXDIR)/move_types_2.gbapal $(TYPESGFXDIR)/move_types_3.gbapal
-	@cat $(TYPESGFXDIR)/move_types_1.gbapal $(TYPESGFXDIR)/move_types_2.gbapal $(TYPESGFXDIR)/move_types_3.gbapal >$@
-
-
-#### Miscellaneous ####
-
-STARTERCHOOSEGFXDIR := graphics/starter_choose
-
-$(STARTERCHOOSEGFXDIR)/tiles.4bpp: $(STARTERCHOOSEGFXDIR)/birch_bag.4bpp $(STARTERCHOOSEGFXDIR)/birch_grass.4bpp
-	@cat $^ >$@
-
-WALLCLOCKGFXDIR := graphics/wallclock
-
-$(WALLCLOCKGFXDIR)/hand.4bpp: $(WALLCLOCKGFXDIR)/hands.4bpp $(WALLCLOCKGFXDIR)/am_pm.4bpp
-	@cat $^ >$@
+graphics/fonts/braille.1bpp: graphics/fonts/braille.png $(RSFONT)
+	$(RSFONT) $< $@ 192 0
 
 
-#### Unused ####
 
-UNUSEDGFXDIR := graphics/unused
-JPCONTESTGFXDIR := graphics/contest/japanese
+### Tilesets ###
 
-$(UNUSEDGFXDIR)/redyellowgreen_frame.bin: $(UNUSEDGFXDIR)/red_frame.bin $(UNUSEDGFXDIR)/yellow_frame.bin $(UNUSEDGFXDIR)/green_frame.bin $(UNUSEDGFXDIR)/blank_frame.bin
-	@cat $(UNUSEDGFXDIR)/red_frame.bin $(UNUSEDGFXDIR)/yellow_frame.bin $(UNUSEDGFXDIR)/green_frame.bin $(UNUSEDGFXDIR)/blank_frame.bin >$@
-
-$(JPCONTESTGFXDIR)/composite_1.4bpp: $(JPCONTESTGFXDIR)/frame_1.4bpp $(JPCONTESTGFXDIR)/floor.4bpp $(JPCONTESTGFXDIR)/frame_2.4bpp $(JPCONTESTGFXDIR)/symbols.4bpp $(JPCONTESTGFXDIR)/meter.4bpp $(JPCONTESTGFXDIR)/letters.4bpp $(JPCONTESTGFXDIR)/numbers.4bpp
-	@cat $(JPCONTESTGFXDIR)/frame_1.4bpp $(JPCONTESTGFXDIR)/floor.4bpp $(JPCONTESTGFXDIR)/frame_2.4bpp $(JPCONTESTGFXDIR)/symbols.4bpp $(JPCONTESTGFXDIR)/meter.4bpp $(JPCONTESTGFXDIR)/letters.4bpp $(JPCONTESTGFXDIR)/numbers.4bpp >$@
-
-$(JPCONTESTGFXDIR)/composite_2.4bpp: $(JPCONTESTGFXDIR)/interface.4bpp $(JPCONTESTGFXDIR)/audience.4bpp
-	@cat $(JPCONTESTGFXDIR)/interface.4bpp $(JPCONTESTGFXDIR)/audience.4bpp >$@
-
-$(UNUSEDGFXDIR)/obi_palpak1.gbapal: $(UNUSEDGFXDIR)/old_pal1.gbapal $(UNUSEDGFXDIR)/old_pal2.gbapal $(UNUSEDGFXDIR)/old_pal3.gbapal
-	@cat $(UNUSEDGFXDIR)/old_pal1.gbapal $(UNUSEDGFXDIR)/old_pal2.gbapal $(UNUSEDGFXDIR)/old_pal3.gbapal >$@
-
-$(UNUSEDGFXDIR)/obi_palpak3.gbapal: $(UNUSEDGFXDIR)/old_pal5.gbapal $(UNUSEDGFXDIR)/old_pal6.gbapal $(UNUSEDGFXDIR)/old_pal7.gbapal
-	@cat $(UNUSEDGFXDIR)/old_pal5.gbapal $(UNUSEDGFXDIR)/old_pal6.gbapal $(UNUSEDGFXDIR)/old_pal7.gbapal >$@
-
-$(UNUSEDGFXDIR)/obi1.4bpp: $(UNUSEDGFXDIR)/old_bulbasaur.4bpp $(UNUSEDGFXDIR)/old_charizard.4bpp
-	@cat $(UNUSEDGFXDIR)/old_bulbasaur.4bpp $(UNUSEDGFXDIR)/old_charizard.4bpp >$@
-
-$(UNUSEDGFXDIR)/obi2.4bpp: $(UNUSEDGFXDIR)/old_bulbasaur2.4bpp $(UNUSEDGFXDIR)/old_battle_interface_1.4bpp $(UNUSEDGFXDIR)/old_battle_interface_2.4bpp $(UNUSEDGFXDIR)/old_battle_interface_3.4bpp
-	@cat $(UNUSEDGFXDIR)/old_bulbasaur2.4bpp $(UNUSEDGFXDIR)/old_battle_interface_1.4bpp $(UNUSEDGFXDIR)/old_battle_interface_2.4bpp $(UNUSEDGFXDIR)/old_battle_interface_3.4bpp >$@
+# Preserve the native compression overflow for cached INCGFX outputs.
+$(ASSETS_DIR_NAME)/$(TILESETDIR)/secondary/pokemon_school/tiles.png%.lz: GFX_OPTS := -overflow 10
+$(ASSETS_DIR_NAME)/$(TILESETDIR)/secondary/pokemon_fan_club/tiles.png%.lz: GFX_OPTS := -overflow 12
+$(ASSETS_DIR_NAME)/$(TILESETDIR)/secondary/pretty_petal_flower_shop/tiles.png%.lz: GFX_OPTS := -overflow 8
+$(ASSETS_DIR_NAME)/$(TILESETDIR)/secondary/pokemon_day_care/tiles.png%.lz: GFX_OPTS := -overflow 14
+$(ASSETS_DIR_NAME)/$(TILESETDIR)/secondary/inside_of_truck/tiles.png%.lz: GFX_OPTS := -overflow 10
+$(ASSETS_DIR_NAME)/$(TILESETDIR)/secondary/battle_tower/tiles.png%.lz: GFX_OPTS := -overflow 16
