@@ -214,7 +214,7 @@ enum
 static u8 sDebugTrainerCardMode;
 #endif
 
-void ShowPlayerTrainerCard(MainCallback callback)
+void ShowPlayerTrainerCard(void (*callback)(void))
 {
 #if DEBUG
     sDebugTrainerCardMode = FALSE;
@@ -224,14 +224,14 @@ void ShowPlayerTrainerCard(MainCallback callback)
     sData->language = GAME_LANGUAGE;
 }
 
-void ShowTrainerCardInLink(u8 playerIndex, MainCallback callback)
+void ShowTrainerCardInLink(u8 cardId, void (*callback)(void))
 {
 #if DEBUG
     sDebugTrainerCardMode = FALSE;
 #endif
-    TrainerCard_InitScreenForLinkPlayer(playerIndex, callback);
+    TrainerCard_InitScreenForLinkPlayer(cardId, callback);
     SetMainCallback2(CB2_InitTrainerCard);
-    sData->language = gLinkPlayers[gLinkPlayerObjectEvents[playerIndex].linkPlayerId].language;
+    sData->language = gLinkPlayers[gLinkPlayerObjectEvents[cardId].linkPlayerId].language;
 }
 
 #if DEBUG

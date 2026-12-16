@@ -3,13 +3,13 @@
 
 #define TRAINER_CARD_PROFILE_LENGTH  4
 
-struct TrainerCard {
+struct TrainerCard
+{
     /*0x00*/ u8 gender;
     /*0x01*/ u8 stars;
     /*0x02*/ bool8 hasPokedex;
     /*0x03*/ bool8 caughtAllHoenn;
     /*0x04*/ bool8 hasAllPaintings;
-    /*0x05*/ u8 var_5;
     /*0x06*/ u16 hofDebutHours;
     /*0x08*/ u16 hofDebutMinutes;
     /*0x0A*/ u16 hofDebutSeconds;
@@ -24,18 +24,21 @@ struct TrainerCard {
     /*0x1C*/ u16 contestsWithFriends;
     /*0x1E*/ u16 pokeblocksWithFriends;
     /*0x20*/ u16 pokemonTrades;
-    /*0x22*/ u16 var_22;
     /*0x24*/ u32 money;
     /*0x28*/ u16 easyChatProfile[TRAINER_CARD_PROFILE_LENGTH];
     /*0x30*/ u8 playerName[PLAYER_NAME_LENGTH + 1];
 };
 
 extern struct TrainerCard gTrainerCards[4];
+
 u8 GetTrainerCardStars(u8 cardId);
-void Debug_ShowPlayerTrainerCard(void (*)(void));
-void Debug_ShowTestLinkTrainerCard(void (*)(void));
 void ShowPlayerTrainerCard(void (*callback)(void));
-void ShowTrainerCardInLink(u8 playerIndex, void (*callback)(void));
-void TrainerCard_GenerateCardForPlayer(struct TrainerCard *);
+void ShowTrainerCardInLink(u8 cardId, void (*callback)(void));
+void TrainerCard_GenerateCardForPlayer(struct TrainerCard *trainerCard);
+
+#if DEBUG
+void Debug_ShowPlayerTrainerCard(void (*callback)(void));
+void Debug_ShowTestLinkTrainerCard(void (*callback)(void));
+#endif
 
 #endif // GUARD_TRAINER_CARD_H
