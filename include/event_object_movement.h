@@ -75,10 +75,10 @@ enum ReflectionTypes
 #define sCamera_MoveX          data[2]
 #define sCamera_MoveY          data[3]
 
-struct ReflectionPaletteSet
+struct PairedPalettes
 {
-    u16 mainPaletteTag;
-    const u16 *reflectionPaletteTags;
+    u16 tag;
+    const u16 *data;
 };
 
 extern const struct OamData gObjectEventBaseOam_32x8;
