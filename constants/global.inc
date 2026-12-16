@@ -1,9 +1,10 @@
+#ifndef GUARD_CONSTANTS_GLOBAL_INC
+#define GUARD_CONSTANTS_GLOBAL_INC
+
 	.set TRUE, 1
 	.set FALSE, 0
 
 	.set NULL, 0
-
-	.set MOVE_NAME_BUFFER_SIZE,    13
 
 	.set SPRITE_SIZE_8x8,   (OAM_SIZE_0 >> 28) | (OAM_SQUARE >> 14)
 	.set SPRITE_SIZE_16x16, (OAM_SIZE_1 >> 28) | (OAM_SQUARE >> 14)
@@ -23,23 +24,4 @@
 	.set OBJ_IMAGE_ANIM_H_FLIP, 1 << 6
 	.set OBJ_IMAGE_ANIM_V_FLIP, 1 << 7
 
-	.ifndef DIR_SOUTH
-	.equiv DIR_SOUTH, 1
-	.equiv DIR_NORTH, 2
-	.equiv DIR_WEST,  3
-	.equiv DIR_EAST,  4
-	.endif
-
-	.ifdef ENGLISH
-	.equiv GAME_LANGUAGE, 2
-	.else
-	.ifdef GERMAN
-	.equiv GAME_LANGUAGE, 5
-	.endif
-	.endif
-
-	.equiv "AI_TYPE1_TARGET",  0
-	.equiv "AI_TYPE1_USER",  1
-	.equiv "AI_TYPE2_TARGET",  2
-	.equiv "AI_TYPE2_USER",  3
-	.equiv "AI_TYPE_MOVE",  4
+#endif @ GUARD_CONSTANTS_GLOBAL_INC

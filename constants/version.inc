@@ -4,6 +4,14 @@
 	.equiv GAME_VERSION, 2
 	.endif
 
+	.ifdef ENGLISH
+	.equiv GAME_LANGUAGE, 2
+	.else
+	.ifdef GERMAN
+	.equiv GAME_LANGUAGE, 5
+	.endif
+	.endif
+
 	.ifdef SAPPHIRE
 	.set MUS_EVIL_TEAM, MUS_ENCOUNTER_AQUA
 	.set MUS_GOOD_TEAM, MUS_ENCOUNTER_MAGMA
