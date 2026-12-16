@@ -7,6 +7,7 @@ GAME_LANGUAGE ?= ENGLISH
 DEBUG         ?= 0
 MODERN        ?= 0
 DEBUG_FIX     ?= 0
+NONMATCHING   ?= 0
 COMPARE       ?= 0
 
 # For gbafix
@@ -66,6 +67,11 @@ ifeq ($(DEBUG), 1)
 ifeq ($(DEBUG_FIX), 1)
   BUILD_NAME := $(BUILD_NAME)_fixed
 endif
+endif
+
+# Nonmatching code paths
+ifeq ($(NONMATCHING), 1)
+  BUILD_NAME := $(BUILD_NAME)_nonmatching
 endif
 
 # Modern GCC

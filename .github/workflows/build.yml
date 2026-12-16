@@ -19,23 +19,23 @@ jobs:
       - name: Checkout
         uses: actions/checkout@master
 
-      - name: Checkout Symbols
+      - name: Checkout syms
         if: ${{ github.event_name == 'push' }}
         uses: actions/checkout@master
         with:
-          path: 'symbols'
+          path: symbols
           ref: symbols
 
       - name: Checkout agbcc
         uses: actions/checkout@master
         with:
-          repository: 'pret/agbcc'
-          path: 'agbcc'
+          path: agbcc
+          repository: pret/agbcc
 
       - name: Install binutils
         run: |
-          sudo apt-get update
-          sudo apt-get install gcc-arm-none-eabi binutils-arm-none-eabi libpng-dev
+          sudo apt update
+          sudo apt install gcc-arm-none-eabi binutils-arm-none-eabi libpng-dev
         # build-essential and git are already installed
         # gcc-arm-none-eabi is only needed for the modern build
         # as an alternative to dkP
@@ -44,7 +44,7 @@ jobs:
         run: |
           ./build.sh
           ./install.sh ../
-        working-directory: ./agbcc
+        working-directory: agbcc
 
       - name: Compare
         run: make -j"$(nproc)" all syms
@@ -91,7 +91,7 @@ jobs:
         env:
           NONMATCHING: 1
           COMPARE: 0
-        run: make -j"$(nproc)" $(git grep -wl NONMATCHING src | sed -r 'i-W')
+        run: make -j"$(nproc)" all
 
       - name: German Ruby
         env:
@@ -139,7 +139,7 @@ jobs:
       - name: Move symfiles
         if: ${{ github.event_name == 'push' }}
         run: |
-          cp *.sym symbols/
+          cp -v *.sym symbols/
           echo "SYMBOLS_COMMIT_MSG=$( git log --format=%s -n1 ${GITHUB_SHA} )" >> $GITHUB_ENV
 
       - name: Update symfiles

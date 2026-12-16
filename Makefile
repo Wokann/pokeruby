@@ -9,9 +9,9 @@ include config.mk
 ifeq (compare,$(MAKECMDGOALS))
   COMPARE := 1
 endif
-ifeq ($(DEBUG_FIX),1)
+ifneq (,$(filter 1,$(DEBUG_FIX) $(NONMATCHING)))
   ifneq (,$(filter compare compare_%,$(MAKECMDGOALS)))
-    $(error DEBUG_FIX builds have no matching ROM checksum)
+    $(error DEBUG_FIX and NONMATCHING builds have no matching ROM checksum)
   endif
   override COMPARE := 0
 endif
@@ -107,7 +107,7 @@ else
   LIB := $(LIBPATH) -lc -lnosys -lgcc -L../../libagbsyscall -lagbsyscall
 endif
 
-ifneq (,$(NONMATCHING))
+ifeq ($(NONMATCHING),1)
 CPPFLAGS += -DNONMATCHING
 ASFLAGS  += --defsym NONMATCHING=1
 endif
@@ -234,9 +234,10 @@ clean-assets:
 
 tidy: tidynonmodern tidymodern
 
-# Include translated Debug builds even when cleaning from a release target.
+# Include translated Debug and nonmatching builds when cleaning from a release target.
 FIXED_BUILDS := $(addsuffix _fixed,$(filter %_debug,$(ALL_BUILDS)))
 CLEAN_BUILDS := $(sort $(ALL_BUILDS) $(FIXED_BUILDS) $(patsubst %_modern,%,$(BUILD_NAME)))
+CLEAN_BUILDS += $(addsuffix _nonmatching,$(ALL_BUILDS) $(FIXED_BUILDS))
 ALL_BUILDS_DIRS := $(CLEAN_BUILDS:%=$(BUILD_DIR)/%)
 MODERN_BUILDS_DIRS := $(CLEAN_BUILDS:%=$(BUILD_DIR)/%_modern)
 

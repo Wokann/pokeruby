@@ -203,3 +203,9 @@ make -j16 DEBUG_FIX=1 ruby_debug
 This produces `pokeruby_debug_fixed.gba`. The option selects Debug mode
 and uses a separate build directory. These modified ROMs have no reference
 checksum. Omit `DEBUG_FIX=1` when running a comparison.
+
+### Nonmatching code
+
+To compile the alternative C implementations, run `make -j16 NONMATCHING=1 ruby`.
+This writes to `build/ruby_nonmatching/` and produces `pokeruby_nonmatching.gba`.
+Omit `NONMATCHING=1` to return to the matching build without cleaning.
