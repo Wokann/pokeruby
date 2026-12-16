@@ -147,4 +147,7 @@ extern u8 gSharedMem[];
 #define ePokeblockCaseSpriteId          (gSharedMem[0x1FFFE])
 #define ePokeblockGfxState              (gSharedMem[0x1FFFF])
 
+// berry_tag_screen.c
+#define eBerryTagScreen                 (*(struct BerryTagScreenStruct *)gSharedMem)
+
 #endif

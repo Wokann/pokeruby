@@ -6,6 +6,7 @@
 #include "berry.h"
 #include "decompress.h"
 #include "event_object_movement.h"
+#include "ewram.h"
 #include "graphics.h"
 #include "item_menu.h"
 #include "constants/items.h"
@@ -30,7 +31,6 @@ struct BerryTagScreenStruct
     /*0x1FFFF*/ u8 gfxState;
 };
 
-extern struct BerryTagScreenStruct gSharedMem;
 
 static EWRAM_DATA u8 sBerrySpriteId = 0;
 static EWRAM_DATA s16 sFlavorCircleIds[FLAVOR_COUNT] = {0};
@@ -112,13 +112,13 @@ static bool8 InitBerryTagScreen(void)
     case 5:
         if (!MultistepInitMenuWindowContinue())
             break;
-        gSharedMem.gfxState = 0;
+        eBerryTagScreen.gfxState = 0;
         gMain.state++;
         break;
     case 6:
         if (!LoadBerryTagGfx())
             break;
-        gSharedMem.gfxState = 0;
+        eBerryTagScreen.gfxState = 0;
         gMain.state++;
         break;
     case 7:
@@ -185,19 +185,19 @@ static bool8 LoadBerryTagGfx(void)
 {
     u16 i;
 
-    switch (gSharedMem.gfxState)
+    switch (eBerryTagScreen.gfxState)
     {
     case 0:
         LZDecompressVram(gBerryCheck_Gfx, (void *)VRAM);
-        gSharedMem.gfxState++;
+        eBerryTagScreen.gfxState++;
         break;
     case 1:
         LZDecompressVram(gBerryTag_Gfx, BG_SCREEN_ADDR(5));
-        gSharedMem.gfxState++;
+        eBerryTagScreen.gfxState++;
         break;
     case 2:
         LZDecompressVram(gBerryTag_Tilemap, BG_SCREEN_ADDR(6));
-        gSharedMem.gfxState++;
+        eBerryTagScreen.gfxState++;
         break;
     case 3:
         for (i = 0; i < ARRAY_COUNT(gBGTilemapBuffers[2]); i++)
@@ -208,19 +208,19 @@ static bool8 LoadBerryTagGfx(void)
                 gBGTilemapBuffers[2][i] = (5 << 12) | BG_TILE;
         }
         DmaCopy16Defvars(3, gBGTilemapBuffers[2], BG_SCREEN_ADDR(7), sizeof(gBGTilemapBuffers[2]));
-        gSharedMem.gfxState++;
+        eBerryTagScreen.gfxState++;
         break;
     case 4:
         LoadCompressedPalette(gBerryCheck_Pal, BG_PLTT_ID(0), 6 * PLTT_SIZE_4BPP);
-        gSharedMem.gfxState++;
+        eBerryTagScreen.gfxState++;
         break;
     case 5:
         LoadCompressedSpriteSheet(&gBerryCheckCircleSpriteSheet);
-        gSharedMem.gfxState++;
+        eBerryTagScreen.gfxState++;
         break;
     case 6:
         LoadCompressedSpritePalette(&gBerryCheckCirclePaletteTable);
-        gSharedMem.gfxState = 0;
+        eBerryTagScreen.gfxState = 0;
         return TRUE;
     }
 
