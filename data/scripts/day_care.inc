@@ -203,7 +203,7 @@ Route117_PokemonDayCare_EventScript_NoRoom:: @ 81B2539
 	release
 	end
 
-Route117_PokemonDayCare_Movement_RetrieveDaycareMon:: @ 81B2543
+Route117_PokemonDayCare_Movement_RetrieveDaycareMon: @ 81B2543
 	delay_16
 	delay_16
 	face_left

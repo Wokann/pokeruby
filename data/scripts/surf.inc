@@ -8,7 +8,7 @@ EventScript_UseSurf:: @ 81A0117
 	goto_if_eq VAR_RESULT, NO, EventScript_ReleaseUseSurf
 	msgbox gText_PlayerUsedSurf, MSGBOX_DEFAULT
 	dofieldeffect FLDEFF_USE_SURF
-EventScript_ReleaseUseSurf: @ 81A014C
+EventScript_ReleaseUseSurf:: @ 81A014C
 	releaseall
-EventScript_EndUseSurf: @ 81A014D
+EventScript_EndUseSurf:: @ 81A014D
 	end

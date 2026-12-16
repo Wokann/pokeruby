@@ -1,46 +1,46 @@
-Common_Movement_QuestionMark:: @ 81A0831
+Common_Movement_QuestionMark: @ 81A0831
 	emote_question_mark
 	step_end
 
-Common_Movement_ExclamationMark:: @ 81A0833
+Common_Movement_ExclamationMark: @ 81A0833
 	emote_exclamation_mark
 	step_end
 
-Common_Movement_Delay48:: @ 81A0835
+Common_Movement_Delay48: @ 81A0835
 	delay_16
 	delay_16
 	delay_16
 	step_end
 
-Common_Movement_FacePlayer:: @ 81A0839
+Common_Movement_FacePlayer: @ 81A0839
 	face_player
 	step_end
 
-Common_Movement_FaceAwayPlayer:: @ 81A083B
+Common_Movement_FaceAwayPlayer: @ 81A083B
 	face_away_player
 	step_end
 
-Common_Movement_FaceOriginalDirection:: @ 81A083D
+Common_Movement_FaceOriginalDirection: @ 81A083D
 	face_original_direction
 	step_end
 
-Common_Movement_WalkInPlaceFasterLeft:: @ 81A083F
+Common_Movement_WalkInPlaceFasterLeft: @ 81A083F
 	walk_in_place_faster_left
 	step_end
 
-Common_Movement_WalkInPlaceFasterUp:: @ 81A0841
+Common_Movement_WalkInPlaceFasterUp: @ 81A0841
 	walk_in_place_faster_up
 	step_end
 
-Common_Movement_WalkInPlaceFasterRight:: @ 81A0843
+Common_Movement_WalkInPlaceFasterRight: @ 81A0843
 	walk_in_place_faster_right
 	step_end
 
-Common_Movement_WalkInPlaceFasterDown:: @ 81A0845
+Common_Movement_WalkInPlaceFasterDown: @ 81A0845
 	walk_in_place_faster_down
 	step_end
 
-Common_Movement_WalkUp6:: @ 81A0847
+Common_Movement_WalkUp6: @ 81A0847
 	walk_up
 	walk_up
 	walk_up
@@ -49,19 +49,19 @@ Common_Movement_WalkUp6:: @ 81A0847
 	walk_up
 	step_end
 
-Common_Movement_WalkUp4:: @ 81A084E
+Common_Movement_WalkUp4: @ 81A084E
 	walk_up
 	walk_up
 	walk_up
 	walk_up
 	step_end
 
-Common_Movement_Delay32:: @ 81A0853
+Common_Movement_Delay32: @ 81A0853
 	delay_16
 	delay_16
 	step_end
 
-Common_Movement_WalkUp:: @ 81A0856
+Common_Movement_WalkUp: @ 81A0856
 	walk_up
 	step_end
 

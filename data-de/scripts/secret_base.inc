@@ -47,7 +47,7 @@ SecretBase_EventScript_CheckEntrance:: @ 81A2C51
 	goto_if_eq VAR_0x8007, SECRET_BASE_SHRUB, SecretBase_EventScript_Shrub
 	end
 
-SecretBase_EventScript_Cave:
+SecretBase_EventScript_Cave::
 	lockall
 	goto_if_eq VAR_RESULT, PARTY_SIZE, SecretBase_EventScript_CaveNoSecretPower
 	bufferpartymonnick STR_VAR_1, VAR_RESULT
@@ -67,16 +67,16 @@ SecretBase_EventScript_CaveUseSecretPower:: @ 81A2CE6
 	goto SecretBase_EventScript_CaveEnter
 	end
 
-SecretBase_EventScript_CaveNoSecretPower:
+SecretBase_EventScript_CaveNoSecretPower::
 	msgbox SecretBase_Text_SmallIndentInWall, MSGBOX_SIGN
 	end
 
-SecretBase_EventScript_CaveEnter:
+SecretBase_EventScript_CaveEnter::
 	msgbox SecretBase_Text_DiscoveredSmallCavern, MSGBOX_DEFAULT
 	goto SecretBase_EventScript_InitSecretBase
 	end
 
-SecretBase_EventScript_Tree:
+SecretBase_EventScript_Tree::
 	lockall
 	goto_if_eq VAR_RESULT, PARTY_SIZE, SecretBase_EventScript_TreeNoSecretPower
 	bufferpartymonnick STR_VAR_1, VAR_RESULT
@@ -96,16 +96,16 @@ SecretBase_EventScript_TreeUseSecretPower:: @ 81A2D3E
 	goto SecretBase_EventScript_TreeEnter
 	end
 
-SecretBase_EventScript_TreeNoSecretPower:
+SecretBase_EventScript_TreeNoSecretPower::
 	msgbox SecretBase_Text_TreeCanBeClimbed, MSGBOX_SIGN
 	end
 
-SecretBase_EventScript_TreeEnter:
+SecretBase_EventScript_TreeEnter::
 	msgbox SecretBase_Text_VineDroppedDown, MSGBOX_DEFAULT
 	goto SecretBase_EventScript_InitSecretBase
 	end
 
-SecretBase_EventScript_Shrub:
+SecretBase_EventScript_Shrub::
 	lockall
 	goto_if_eq VAR_RESULT, PARTY_SIZE, SecretBase_EventScript_ShrubNoSecretPower
 	bufferpartymonnick STR_VAR_1, VAR_RESULT
@@ -125,16 +125,16 @@ SecretBase_EventScript_ShrubUseSecretPower:: @ 81A2D96
 	goto SecretBase_EventScript_ShrubEnter
 	end
 
-SecretBase_EventScript_ShrubNoSecretPower:
+SecretBase_EventScript_ShrubNoSecretPower::
 	msgbox SecretBase_Text_ClumpOfGrass, MSGBOX_SIGN
 	end
 
-SecretBase_EventScript_ShrubEnter:
+SecretBase_EventScript_ShrubEnter::
 	msgbox SecretBase_Text_DiscoveredSmallEntrance, MSGBOX_DEFAULT
 	goto SecretBase_EventScript_InitSecretBase
 	end
 
-SecretBase_EventScript_InitSecretBase:
+SecretBase_EventScript_InitSecretBase::
 	closemessage
 	playse SE_EXIT
 	setvar VAR_INIT_SECRET_BASE, 0
@@ -164,7 +164,7 @@ SecretBase_EventScript_SetAsBase:: @ 81A2E08
 	special EnterNewlyCreatedSecretBase
 	end
 
-SecretBase_Movement_EnterBase:: @ 81A2E11
+SecretBase_Movement_EnterBase: @ 81A2E11
 	walk_up
 	walk_up
 	step_end
@@ -181,14 +181,14 @@ SecretBase_EventScript_Enter:: @ 81A2E14
 	waitstate
 	end
 
-SecretBase_EventScript_EnterPlayersBase:
+SecretBase_EventScript_EnterPlayersBase::
 	setflag FLAG_HIDE_SECRET_BASE_TRAINER
 	special EnterSecretBase
 	setvar VAR_SECRET_BASE_INITIALIZED, 0
 	waitstate
 	end
 
-SecretBase_EventScript_AlreadyHasSecretBase:
+SecretBase_EventScript_AlreadyHasSecretBase::
 	checkpartymove MOVE_SECRET_POWER
 	goto_if_eq VAR_RESULT, PARTY_SIZE, SecretBase_EventScript_NoSecretPower
 	setfieldeffectargument 0, VAR_RESULT
@@ -262,7 +262,7 @@ SecretBase_EventScript_SetDecoration:: @ 81A2F7B
 	goto SecretBase_EventScript_SetDecoration2
 	end
 
-SecretBase_EventScript_SetDecoration2:
+SecretBase_EventScript_SetDecoration2::
 	special SetDecoration
 	end
 
@@ -271,7 +271,7 @@ SecretBase_EventScript_PutAwayDecoration:: @ 81A2F8A
 	goto SecretBase_EventScript_PutAwayDecorationLoop
 	end
 
-SecretBase_EventScript_PutAwayDecorationLoop:
+SecretBase_EventScript_PutAwayDecorationLoop::
 	special PutAwayDecorationIteration
 	goto_if_eq VAR_RESULT, TRUE, SecretBase_EventScript_PutAwayDecorationEnd
 	addvar VAR_0x8004, 1
@@ -281,7 +281,7 @@ SecretBase_EventScript_PutAwayDecorationLoop:
 	goto SecretBase_EventScript_PutAwayDecorationLoop
 	end
 
-SecretBase_EventScript_PutAwayDecorationEnd:
+SecretBase_EventScript_PutAwayDecorationEnd::
 	end
 
 SecretBase_EventScript_RecordMixTrainer:: @ 81A2FC0

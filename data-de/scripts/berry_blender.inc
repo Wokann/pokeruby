@@ -211,7 +211,7 @@ BerryBlender_EventScript_StartBlender:: @ 81B7734
 	goto BerryBlender_EventScript_DoBerryBlending
 	end
 
-BerryBlender_EventScript_DoBerryBlending:: @ 81B7742
+BerryBlender_EventScript_DoBerryBlending: @ 81B7742
 	copyvar VAR_0x8004, NUM_OPPONENTS
 	fadescreen FADE_TO_BLACK
 	special DoBerryBlending
@@ -260,7 +260,7 @@ BerryBlender_EventScript_Blender3ExpertM:: @ 81B77AB
 	goto BerryBlender_EventScript_ExpertMCheckGiveBerry
 	end
 
-BerryBlender_EventScript_ExpertMCheckGiveBerry:: @ 81B77B6
+BerryBlender_EventScript_ExpertMCheckGiveBerry: @ 81B77B6
 	lock
 	faceplayer
 	msgbox BerryBlender_Text_LoveMakingPokeblocks, MSGBOX_DEFAULT
@@ -269,23 +269,23 @@ BerryBlender_EventScript_ExpertMCheckGiveBerry:: @ 81B77B6
 	goto_if_eq VAR_RESULT, FALSE, BerryBlender_EventScript_ExpertMNoBerries
 	end
 
-BerryBlender_EventScript_ExpertMPlayerHasBerries:: @ 81B77DC
+BerryBlender_EventScript_ExpertMPlayerHasBerries: @ 81B77DC
 	msgbox BerryBlender_Text_MakePokeblocksUsingBerryBlender, MSGBOX_DEFAULT
 	release
 	end
 
-BerryBlender_EventScript_ExpertMNoBerries:: @ 81B77E6
+BerryBlender_EventScript_ExpertMNoBerries: @ 81B77E6
 	dotimebasedevents
 	goto_if_set FLAG_DAILY_CONTEST_LOBBY_RECEIVED_BERRY, BerryBlender_EventScript_ExpertMNoSpareBerries
 	goto BerryBlender_EventScript_ExpertMGiveBerry
 	end
 
-BerryBlender_EventScript_ExpertMNoSpareBerries:: @ 81B77F6
+BerryBlender_EventScript_ExpertMNoSpareBerries: @ 81B77F6
 	msgbox BerryBlender_Text_DontHaveAnyBerriesNoneToSpare, MSGBOX_DEFAULT
 	release
 	end
 
-BerryBlender_EventScript_ExpertMGiveBerry:: @ 81B7800
+BerryBlender_EventScript_ExpertMGiveBerry: @ 81B7800
 	msgbox BerryBlender_Text_DontHaveAnyBerriesHaveOne, MSGBOX_DEFAULT
 	giveitem ITEM_PECHA_BERRY
 	setflag FLAG_DAILY_CONTEST_LOBBY_RECEIVED_BERRY
@@ -293,7 +293,7 @@ BerryBlender_EventScript_ExpertMGiveBerry:: @ 81B7800
 	release
 	end
 
-BerryBlender_Movement_BlendLeaderWalkInPlace:: @ 81B7821
+BerryBlender_Movement_BlendLeaderWalkInPlace: @ 81B7821
 	walk_in_place_faster_right
 	step_end
 
@@ -324,18 +324,18 @@ BerryBlender_EventScript_BerryBlenderLink:: @ 81B783B
 	goto_if_eq VAR_RESULT, -1, BerryBlender_EventScript_LinkBlenderCaseFull
 	end
 
-BerryBlender_EventScript_LinkBlenderSaveGame:: @ 81B7878
+BerryBlender_EventScript_LinkBlenderSaveGame: @ 81B7878
 	msgbox BerryBlender_Text_SaveGameBeforeBerryBlenderLink, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, YES, BerryBlender_EventScript_TryDoLinkBlender
 	goto_if_eq VAR_RESULT, NO, BerryBlender_EventScript_CancelLinkBlender
 	end
 
-BerryBlender_EventScript_LinkBlenderNoBerries:: @ 81B7897
+BerryBlender_EventScript_LinkBlenderNoBerries: @ 81B7897
 	msgbox BerryBlender_Text_NoBerriesLink, MSGBOX_DEFAULT
 	releaseall
 	end
 
-BerryBlender_EventScript_TryDoLinkBlender:: @ 81B78A1
+BerryBlender_EventScript_TryDoLinkBlender: @ 81B78A1
 	call Common_EventScript_SaveGame
 	goto_if_eq VAR_RESULT, FALSE, BerryBlender_EventScript_CancelLinkBlender
 	message BerryBlender_Text_SearchingForFriends
@@ -348,22 +348,22 @@ BerryBlender_EventScript_TryDoLinkBlender:: @ 81B78A1
 	goto_if_eq VAR_RESULT, LINKUP_CONNECTION_ERROR, BerryBlender_EventScript_LinkError
 	end
 
-BerryBlender_EventScript_TwoPlayerLink:: @ 81B78F3
+BerryBlender_EventScript_TwoPlayerLink: @ 81B78F3
 	msgbox BerryBlender_Text_Player1Arrived, MSGBOX_DEFAULT
 	goto BerryBlender_EventScript_DoLinkBerryBlending
 	end
 
-BerryBlender_EventScript_ThreePlayerLink:: @ 81B7901
+BerryBlender_EventScript_ThreePlayerLink: @ 81B7901
 	msgbox BerryBlender_Text_Player1And2Arrived, MSGBOX_DEFAULT
 	goto BerryBlender_EventScript_DoLinkBerryBlending
 	end
 
-BerryBlender_EventScript_FourPlayerLink:: @ 81B790F
+BerryBlender_EventScript_FourPlayerLink: @ 81B790F
 	msgbox BerryBlender_Text_AllPlayersArrived, MSGBOX_DEFAULT
 	goto BerryBlender_EventScript_DoLinkBerryBlending
 	end
 
-BerryBlender_EventScript_DoLinkBerryBlending:: @ 81B791D
+BerryBlender_EventScript_DoLinkBerryBlending: @ 81B791D
 	setvar VAR_0x8004, 0
 	fadescreen FADE_TO_BLACK
 	removeobject LOCALID_BERRY_BLENDER_PLAYER_END
@@ -374,45 +374,45 @@ BerryBlender_EventScript_DoLinkBerryBlending:: @ 81B791D
 	releaseall
 	end
 
-BerryBlender_EventScript_CancelLinkBlender:: @ 81B7936
+BerryBlender_EventScript_CancelLinkBlender: @ 81B7936
 	releaseall
 	end
 
-BerryBlender_EventScript_LinkBlenderCaseFull:: @ 81B7938
+BerryBlender_EventScript_LinkBlenderCaseFull: @ 81B7938
 	msgbox BerryBlender_Text_PokeblockCaseIsFullLink, MSGBOX_DEFAULT
 	releaseall
 	end
 
-BerryBlender_EventScript_LinkBlenderNoCase:: @ 81B7942
+BerryBlender_EventScript_LinkBlenderNoCase: @ 81B7942
 	msgbox BerryBlender_Text_DontHavePokeblockCaseLink, MSGBOX_DEFAULT
 	releaseall
 	end
 
-BerryBlender_EventScript_CloseLinkNotReady:: @ 81B794C
+BerryBlender_EventScript_CloseLinkNotReady: @ 81B794C
 	special CloseLink
 	msgbox Text_SomeoneIsNotReadyToLink, MSGBOX_DEFAULT
 	releaseall
 	end
 
-BerryBlender_EventScript_CloseLinkDifferentSelections:: @ 81B7959
+BerryBlender_EventScript_CloseLinkDifferentSelections: @ 81B7959
 	special CloseLink
 	msgbox Text_PlayersMadeDifferentSelections, MSGBOX_DEFAULT
 	releaseall
 	end
 
-BerryBlender_EventScript_CloseLink:: @ 81B7966
+BerryBlender_EventScript_CloseLink: @ 81B7966
 	special CloseLink
 	msgbox gText_PokeblockLinkCanceled, MSGBOX_DEFAULT
 	releaseall
 	end
 
-BerryBlender_EventScript_LinkError:: @ 81B7973
+BerryBlender_EventScript_LinkError: @ 81B7973
 	special CloseLink
 	msgbox Text_LinkErrorPleaseReset, MSGBOX_DEFAULT
 	releaseall
 	end
 
-BerryBlender_EventScript_SpawnLinkPartners:: @ 81B7980
+BerryBlender_EventScript_SpawnLinkPartners: @ 81B7980
 	fadescreen FADE_TO_BLACK
 	specialvar VAR_RESULT, GetLinkPartnerNames
 	copyvar VAR_0x8008, VAR_RESULT
@@ -421,7 +421,7 @@ BerryBlender_EventScript_SpawnLinkPartners:: @ 81B7980
 	goto BerryBlender_EventScript_LinkPlayersArrived
 	end
 
-BerryBlender_EventScript_LinkPlayersArrived:: @ 81B799A
+BerryBlender_EventScript_LinkPlayersArrived: @ 81B799A
 	fadescreen FADE_FROM_BLACK
 	switch VAR_0x8008
 	case 2, BerryBlender_EventScript_TwoPlayerLink

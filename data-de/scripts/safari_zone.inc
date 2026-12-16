@@ -4,7 +4,7 @@ SafariZone_EventScript_OutOfBallsMidBattle:: @ 81C340A
 	setwarp MAP_ROUTE121_SAFARI_ZONE_ENTRANCE, WARP_ID_NONE, 2, 5
 	end
 
-SafariZone_EventScript_Exit: @ 81C341B
+SafariZone_EventScript_Exit:: @ 81C341B
 	setvar VAR_SAFARI_ZONE_STATE, 1
 	special ExitSafariMode
 	warp MAP_ROUTE121_SAFARI_ZONE_ENTRANCE, WARP_ID_NONE, 2, 5
@@ -18,7 +18,7 @@ SafariZone_EventScript_RetirePrompt:: @ 81C342D
 	releaseall
 	end
 
-SafariZone_EventScript_Retire:
+SafariZone_EventScript_Retire::
 	goto SafariZone_EventScript_Exit
 
 SafariZone_EventScript_TimesUp:: @ 81C3448
@@ -48,20 +48,20 @@ EventScript_PokeBlockFeeder:: @ 81C346A
 	releaseall
 	end
 
-SafariZone_EventScript_ChoosePokeblock:
+SafariZone_EventScript_ChoosePokeblock::
 	fadescreen FADE_TO_BLACK
 	special OpenPokeblockCaseOnFeeder
 	goto_if_ne VAR_RESULT, 0xFFFF, SafariZone_EventScript_PokeblockPlaced
 	end
 
-SafariZone_EventScript_PokeblockPlaced:
+SafariZone_EventScript_PokeblockPlaced::
 	message SafariZone_Text_PokeblockWasPlaced
 	waitmessage
 	waitbuttonpress
 	releaseall
 	end
 
-SafariZone_EventScript_PokeblockPresent:
+SafariZone_EventScript_PokeblockPresent::
 	message SafariZone_Text_PokeblockStillHere
 	waitmessage
 	waitbuttonpress

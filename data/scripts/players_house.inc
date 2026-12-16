@@ -24,7 +24,7 @@ PlayersHouse_1F_EventScript_MomFacePlayerMovingInFemale:: @ 81B69AA
 	applywaitmovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterLeft
 	return
 
-PlayersHouse_1F_Movement_PlayerWalkIn:: @ 81B69B5
+PlayersHouse_1F_Movement_PlayerWalkIn: @ 81B69B5
 	walk_up
 	step_end
 
@@ -98,7 +98,7 @@ PlayersHouse_2F_EventScript_SetWallClock:: @ 81B6A9B
 	special StartWallClock
 	return
 
-PlayersHouse_2F_Movement_MomEntersMale:: @ 81B6AA2
+PlayersHouse_2F_Movement_MomEntersMale: @ 81B6AA2
 	delay_8
 	walk_down
 	walk_in_place_faster_left
@@ -107,13 +107,13 @@ PlayersHouse_2F_Movement_MomEntersMale:: @ 81B6AA2
 	walk_left
 	step_end
 
-PlayersHouse_2F_Movement_MomExitsMale:: @ 81B6AA9
+PlayersHouse_2F_Movement_MomExitsMale: @ 81B6AA9
 	walk_right
 	walk_up
 	delay_8
 	step_end
 
-PlayersHouse_2F_Movement_MomEntersFemale:: @ 81B6AAD
+PlayersHouse_2F_Movement_MomEntersFemale: @ 81B6AAD
 	delay_8
 	walk_down
 	walk_in_place_faster_right
@@ -122,7 +122,7 @@ PlayersHouse_2F_Movement_MomEntersFemale:: @ 81B6AAD
 	walk_right
 	step_end
 
-PlayersHouse_2F_Movement_MomExitsFemale:: @ 81B6AB4
+PlayersHouse_2F_Movement_MomExitsFemale: @ 81B6AB4
 	walk_left
 	walk_up
 	delay_8
@@ -188,23 +188,23 @@ PlayersHouse_1F_EventScript_WatchGymBroadcast:: @ 81B6BBE
 	delay 35
 	return
 
-PlayersHouse_1F_Movement_MomMakeRoomToSeeTVMale:: @ 81B6BDB
+PlayersHouse_1F_Movement_MomMakeRoomToSeeTVMale: @ 81B6BDB
 	walk_left
 	walk_in_place_faster_right
 	step_end
 
-PlayersHouse_1F_Movement_MomMakeRoomToSeeTVFemale:: @ 81B6BDE
+PlayersHouse_1F_Movement_MomMakeRoomToSeeTVFemale: @ 81B6BDE
 	walk_right
 	walk_in_place_faster_left
 	step_end
 
-PlayersHouse_1F_Movement_MomReturnToSeatMale:: @ 81B6BE1
+PlayersHouse_1F_Movement_MomReturnToSeatMale: @ 81B6BE1
 	walk_left
 	walk_down
 	walk_in_place_faster_right
 	step_end
 
-PlayersHouse_1F_Movement_MomReturnToSeatFemale:: @ 81B6BE5
+PlayersHouse_1F_Movement_MomReturnToSeatFemale: @ 81B6BE5
 	walk_right
 	walk_down
 	walk_in_place_faster_left
@@ -283,7 +283,7 @@ LittlerootTown_MaysHouse_1F_EventScript_Machoke2:: @ 81B6CB9
 	release
 	end
 
-PlayersHouse_1F_Movement_PlayerApproachTVForGymMale:: @ 81B6CCC
+PlayersHouse_1F_Movement_PlayerApproachTVForGymMale: @ 81B6CCC
 	walk_down
 	walk_down
 	walk_left
@@ -291,11 +291,11 @@ PlayersHouse_1F_Movement_PlayerApproachTVForGymMale:: @ 81B6CCC
 	walk_left
 	step_end
 
-PlayersHouse_1F_Movement_PlayerMoveToTVMale:: @ 81B6CD2
+PlayersHouse_1F_Movement_PlayerMoveToTVMale: @ 81B6CD2
 	walk_left
 	step_end
 
-PlayersHouse_1F_Movement_PlayerApproachTVForGymFemale:: @ 81B6CD4
+PlayersHouse_1F_Movement_PlayerApproachTVForGymFemale: @ 81B6CD4
 	walk_down
 	walk_down
 	walk_right
@@ -303,11 +303,11 @@ PlayersHouse_1F_Movement_PlayerApproachTVForGymFemale:: @ 81B6CD4
 	walk_right
 	step_end
 
-PlayersHouse_1F_Movement_PlayerMoveToTVFemale:: @ 81B6CDA
+PlayersHouse_1F_Movement_PlayerMoveToTVFemale: @ 81B6CDA
 	walk_right
 	step_end
 
-PlayersHouse_1F_Movement_MovePlayerAwayFromDoor:: @ 81B6CDC
+PlayersHouse_1F_Movement_MovePlayerAwayFromDoor: @ 81B6CDC
 	walk_up
 	step_end
 
@@ -391,12 +391,12 @@ PlayersHouse_1F_EventScript_PlayerEnterRoomFemale:: @ 81B6E28
 	applywaitmovement LOCALID_PLAYER, PlayersHouse_1F_Movement_PlayerEnterRoomFemale
 	return
 
-PlayersHouse_1F_Movement_DadApproachPlayerMale:: @ 81B6E33
+PlayersHouse_1F_Movement_DadApproachPlayerMale: @ 81B6E33
 	walk_right
 	walk_right
 	step_end
 
-PlayersHouse_1F_Movement_DadApproachPlayerFemale:: @ 81B6E36
+PlayersHouse_1F_Movement_DadApproachPlayerFemale: @ 81B6E36
 	walk_left
 	walk_left
 	step_end
@@ -409,7 +409,7 @@ PlayersHouse_1F_Movement_DadStepBackFemale:: @ 81B6E3B
 	walk_right
 	step_end
 
-PlayersHouse_1F_Movement_DadExitsMale:: @ 81B6E3D
+PlayersHouse_1F_Movement_DadExitsMale: @ 81B6E3D
 	walk_down
 	walk_right
 	walk_right
@@ -417,7 +417,7 @@ PlayersHouse_1F_Movement_DadExitsMale:: @ 81B6E3D
 	delay_8
 	step_end
 
-PlayersHouse_1F_Movement_DadExitsFemale:: @ 81B6E43
+PlayersHouse_1F_Movement_DadExitsFemale: @ 81B6E43
 	walk_down
 	walk_left
 	walk_left
@@ -425,7 +425,7 @@ PlayersHouse_1F_Movement_DadExitsFemale:: @ 81B6E43
 	delay_8
 	step_end
 
-PlayersHouse_1F_Movement_PlayerEnterRoomMale:: @ 81B6E49
+PlayersHouse_1F_Movement_PlayerEnterRoomMale: @ 81B6E49
 	delay_16
 	walk_down
 	walk_down
@@ -440,7 +440,7 @@ PlayersHouse_1F_Movement_PlayerWatchDadExit:: @ 81B6E4F
 	walk_in_place_faster_down
 	step_end
 
-PlayersHouse_1F_Movement_PlayerEnterRoomFemale:: @ 81B6E54
+PlayersHouse_1F_Movement_PlayerEnterRoomFemale: @ 81B6E54
 	delay_16
 	walk_down
 	walk_down
