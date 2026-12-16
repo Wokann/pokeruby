@@ -5183,25 +5183,25 @@ static void Cmd_getmoneyreward(void)
         case 0:
         {
             party1 = gTrainers[gTrainerBattleOpponent_A].party.NoItemDefaultMoves;
-            lastMonLevel = party1[gTrainers[gTrainerBattleOpponent_A].partySize - 1].level;
+            lastMonLevel = party1[gTrainers[gTrainerBattleOpponent_A].partySize - 1].lvl;
         }
             break;
         case F_TRAINER_PARTY_CUSTOM_MOVESET:
         {
             party2 = gTrainers[gTrainerBattleOpponent_A].party.NoItemCustomMoves;
-            lastMonLevel = party2[gTrainers[gTrainerBattleOpponent_A].partySize - 1].level;
+            lastMonLevel = party2[gTrainers[gTrainerBattleOpponent_A].partySize - 1].lvl;
         }
             break;
         case F_TRAINER_PARTY_HELD_ITEM:
         {
             party3 = gTrainers[gTrainerBattleOpponent_A].party.ItemDefaultMoves;
-            lastMonLevel = party3[gTrainers[gTrainerBattleOpponent_A].partySize - 1].level;
+            lastMonLevel = party3[gTrainers[gTrainerBattleOpponent_A].partySize - 1].lvl;
         }
             break;
         case F_TRAINER_PARTY_CUSTOM_MOVESET | F_TRAINER_PARTY_HELD_ITEM:
         {
             party4 = gTrainers[gTrainerBattleOpponent_A].party.ItemCustomMoves;
-            lastMonLevel = party4[gTrainers[gTrainerBattleOpponent_A].partySize - 1].level;
+            lastMonLevel = party4[gTrainers[gTrainerBattleOpponent_A].partySize - 1].lvl;
         }
             break;
         }

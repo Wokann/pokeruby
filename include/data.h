@@ -44,7 +44,7 @@ struct MonCoords
 struct TrainerMonNoItemDefaultMoves
 {
     u16 iv;
-    u8 level;
+    u8 lvl;
     u16 species;
 };
 
@@ -52,7 +52,7 @@ struct TrainerMonNoItemDefaultMoves
 struct TrainerMonNoItemCustomMoves
 {
     u16 iv;
-    u8 level;
+    u8 lvl;
     u16 species;
     u16 moves[MAX_MON_MOVES];
 };
@@ -61,7 +61,7 @@ struct TrainerMonNoItemCustomMoves
 struct TrainerMonItemDefaultMoves
 {
     u16 iv;
-    u8 level;
+    u8 lvl;
     u16 species;
     u16 heldItem;
 };
@@ -70,7 +70,7 @@ struct TrainerMonItemDefaultMoves
 struct TrainerMonItemCustomMoves
 {
     u16 iv;
-    u8 level;
+    u8 lvl;
     u16 species;
     u16 heldItem;
     u16 moves[MAX_MON_MOVES];
