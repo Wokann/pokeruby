@@ -4,8 +4,6 @@
 extern u8 gUnusedPokedexU8;
 extern void (*gPokedexVBlankCB)(void);
 
-#include "sprite.h"
-
 enum
 {
     DEX_MODE_HOENN,
@@ -45,7 +43,7 @@ const u8 *GetPokedexCategoryName(u16 dexNum);
 s8 GetSetPokedexFlag(u16 nationalDexNo, u8 caseID);
 u16 CreateMonSpriteFromNationalDexNumber(u16 nationalNum, s16 x, s16 y, u16 paletteSlot);
 void DrawFootprint(u16 dexNum, u16 charBase, u16 tileNum);
-bool8 HasAllHoennMons(void);
+bool16 HasAllHoennMons(void);
 void ResetPokedexScrollPositions(void);
 bool16 HasAllMons(void);
 void CB2_OpenPokedex(void);
