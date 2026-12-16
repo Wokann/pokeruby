@@ -1,21 +1,18 @@
 #include "constants/battle.h"
 #include "constants/battle_anim.h"
-#include "constants/moves.h"
 #include "constants/rgb.h"
 #include "constants/songs.h"
 #include "constants/sound.h"
+#include "constants/moves.h"
 	.include "asm/macros.inc"
 	.include "asm/macros/battle_anim_script.inc"
 	.include "constants/constants.inc"
 
-
 	.section script_data, "aw", %progbits
 
-gMovesWithQuietBGM:: @ 81C7160
-	.2byte MOVE_SING
-	.2byte MOVE_PERISH_SONG
-	.2byte MOVE_GRASS_WHISTLE
-	.2byte 0xFFFF
+	.align 2
+gMovesWithQuietBGM::
+	.2byte MOVE_SING, MOVE_PERISH_SONG, MOVE_GRASS_WHISTLE, 0xFFFF
 
 	.align 2
 gBattleAnims_Moves:: @ 81C7168
@@ -461,72 +458,72 @@ Move_POISON_POWDER: @ 81C7818
 	loadspritegfx ANIM_TAG_POISON_POWDER
 	loadspritegfx ANIM_TAG_POISON_BUBBLE
 	loopsewithpan SE_M_POISON_POWDER, SOUND_PAN_TARGET, 10, 6
-	create_poison_powder_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=-30, y=-22, duration=117, y_velocity=5 / 16, wave_amplitude=5, wave_speed=1
-	create_poison_powder_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=10, y=-22, duration=117, y_velocity=5 / 16, wave_amplitude=-5, wave_speed=1
-	create_poison_powder_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=-25, y=-22, duration=117, y_velocity=7 / 16, wave_amplitude=5, wave_speed=3
+	create_poison_powder_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=-30, y=-22, duration=117, y_velocity=80/256, wave_amplitude=5, wave_speed=1
+	create_poison_powder_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=10, y=-22, duration=117, y_velocity=80/256, wave_amplitude=-5, wave_speed=1
+	create_poison_powder_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=-25, y=-22, duration=117, y_velocity=112/256, wave_amplitude=5, wave_speed=3
 	delay 15
-	create_poison_powder_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=-5, y=-22, duration=117, y_velocity=5 / 16, wave_amplitude=-5, wave_speed=1
-	create_poison_powder_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=5, y=-22, duration=117, y_velocity=3 / 8, wave_amplitude=5, wave_speed=1
-	create_poison_powder_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=0, y=-22, duration=117, y_velocity=69 / 256, wave_amplitude=-5, wave_speed=1
-	create_poison_powder_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=-15, y=-22, duration=117, y_velocity=7 / 16, wave_amplitude=5, wave_speed=2
+	create_poison_powder_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=-5, y=-22, duration=117, y_velocity=80/256, wave_amplitude=-5, wave_speed=1
+	create_poison_powder_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=5, y=-22, duration=117, y_velocity=96/256, wave_amplitude=5, wave_speed=1
+	create_poison_powder_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=0, y=-22, duration=117, y_velocity=69/256, wave_amplitude=-5, wave_speed=1
+	create_poison_powder_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=-15, y=-22, duration=117, y_velocity=112/256, wave_amplitude=5, wave_speed=2
 	delay 30
-	create_poison_powder_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=-15, y=-22, duration=117, y_velocity=7 / 16, wave_amplitude=5, wave_speed=2
-	create_poison_powder_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=15, y=-22, duration=117, y_velocity=5 / 16, wave_amplitude=-5, wave_speed=1
-	create_poison_powder_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=-10, y=-22, duration=117, y_velocity=3 / 8, wave_amplitude=7, wave_speed=2
-	create_poison_powder_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=-5, y=-22, duration=117, y_velocity=45 / 128, wave_amplitude=-8, wave_speed=0
+	create_poison_powder_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=-15, y=-22, duration=117, y_velocity=112/256, wave_amplitude=5, wave_speed=2
+	create_poison_powder_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=15, y=-22, duration=117, y_velocity=80/256, wave_amplitude=-5, wave_speed=1
+	create_poison_powder_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=-10, y=-22, duration=117, y_velocity=96/256, wave_amplitude=7, wave_speed=2
+	create_poison_powder_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=-5, y=-22, duration=117, y_velocity=90/256, wave_amplitude=-8, wave_speed=0
 	delay 20
-	create_poison_powder_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=-10, y=-22, duration=117, y_velocity=5 / 16, wave_amplitude=-5, wave_speed=1
-	create_poison_powder_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=0, y=-22, duration=117, y_velocity=89 / 256, wave_amplitude=5, wave_speed=2
-	create_poison_powder_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=20, y=-22, duration=117, y_velocity=7 / 16, wave_amplitude=-8, wave_speed=2
-	create_poison_powder_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=5, y=-22, duration=117, y_velocity=5 / 16, wave_amplitude=5, wave_speed=1
+	create_poison_powder_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=-10, y=-22, duration=117, y_velocity=80/256, wave_amplitude=-5, wave_speed=1
+	create_poison_powder_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=0, y=-22, duration=117, y_velocity=89/256, wave_amplitude=5, wave_speed=2
+	create_poison_powder_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=20, y=-22, duration=117, y_velocity=112/256, wave_amplitude=-8, wave_speed=2
+	create_poison_powder_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=5, y=-22, duration=117, y_velocity=80/256, wave_amplitude=5, wave_speed=1
 	waitforvisualfinish
 	end
 
 Move_STUN_SPORE: @ 81C7949
 	loadspritegfx ANIM_TAG_STUN_SPORE
 	loopsewithpan SE_M_POISON_POWDER, SOUND_PAN_TARGET, 10, 6
-	create_stun_spore_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=-30, y=-22, duration=117, y_velocity=5 / 16, wave_amplitude=5, wave_speed=1
-	create_stun_spore_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=10, y=-22, duration=117, y_velocity=5 / 16, wave_amplitude=-5, wave_speed=1
-	create_stun_spore_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=-25, y=-22, duration=117, y_velocity=7 / 16, wave_amplitude=5, wave_speed=3
+	create_stun_spore_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=-30, y=-22, duration=117, y_velocity=80/256, wave_amplitude=5, wave_speed=1
+	create_stun_spore_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=10, y=-22, duration=117, y_velocity=80/256, wave_amplitude=-5, wave_speed=1
+	create_stun_spore_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=-25, y=-22, duration=117, y_velocity=112/256, wave_amplitude=5, wave_speed=3
 	delay 15
-	create_stun_spore_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=-5, y=-22, duration=117, y_velocity=5 / 16, wave_amplitude=-5, wave_speed=1
-	create_stun_spore_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=5, y=-22, duration=117, y_velocity=3 / 8, wave_amplitude=5, wave_speed=1
-	create_stun_spore_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=0, y=-22, duration=117, y_velocity=69 / 256, wave_amplitude=-5, wave_speed=1
-	create_stun_spore_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=-15, y=-22, duration=117, y_velocity=7 / 16, wave_amplitude=5, wave_speed=2
+	create_stun_spore_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=-5, y=-22, duration=117, y_velocity=80/256, wave_amplitude=-5, wave_speed=1
+	create_stun_spore_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=5, y=-22, duration=117, y_velocity=96/256, wave_amplitude=5, wave_speed=1
+	create_stun_spore_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=0, y=-22, duration=117, y_velocity=69/256, wave_amplitude=-5, wave_speed=1
+	create_stun_spore_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=-15, y=-22, duration=117, y_velocity=112/256, wave_amplitude=5, wave_speed=2
 	delay 30
-	create_stun_spore_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=-15, y=-22, duration=117, y_velocity=7 / 16, wave_amplitude=5, wave_speed=2
-	create_stun_spore_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=15, y=-22, duration=117, y_velocity=5 / 16, wave_amplitude=-5, wave_speed=1
-	create_stun_spore_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=-10, y=-22, duration=117, y_velocity=3 / 8, wave_amplitude=7, wave_speed=2
-	create_stun_spore_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=-5, y=-22, duration=117, y_velocity=45 / 128, wave_amplitude=-8, wave_speed=0
+	create_stun_spore_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=-15, y=-22, duration=117, y_velocity=112/256, wave_amplitude=5, wave_speed=2
+	create_stun_spore_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=15, y=-22, duration=117, y_velocity=80/256, wave_amplitude=-5, wave_speed=1
+	create_stun_spore_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=-10, y=-22, duration=117, y_velocity=96/256, wave_amplitude=7, wave_speed=2
+	create_stun_spore_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=-5, y=-22, duration=117, y_velocity=90/256, wave_amplitude=-8, wave_speed=0
 	delay 20
-	create_stun_spore_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=-10, y=-22, duration=117, y_velocity=5 / 16, wave_amplitude=-5, wave_speed=1
-	create_stun_spore_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=0, y=-22, duration=117, y_velocity=89 / 256, wave_amplitude=5, wave_speed=2
-	create_stun_spore_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=20, y=-22, duration=117, y_velocity=7 / 16, wave_amplitude=-8, wave_speed=2
-	create_stun_spore_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=5, y=-22, duration=117, y_velocity=5 / 16, wave_amplitude=5, wave_speed=1
+	create_stun_spore_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=-10, y=-22, duration=117, y_velocity=80/256, wave_amplitude=-5, wave_speed=1
+	create_stun_spore_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=0, y=-22, duration=117, y_velocity=89/256, wave_amplitude=5, wave_speed=2
+	create_stun_spore_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=20, y=-22, duration=117, y_velocity=112/256, wave_amplitude=-8, wave_speed=2
+	create_stun_spore_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=5, y=-22, duration=117, y_velocity=80/256, wave_amplitude=5, wave_speed=1
 	waitforvisualfinish
 	end
 
 Move_SLEEP_POWDER: @ 81C7A77
 	loadspritegfx ANIM_TAG_SLEEP_POWDER
 	loopsewithpan SE_M_POISON_POWDER, SOUND_PAN_TARGET, 10, 6
-	create_sleep_powder_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=-30, y=-22, duration=117, y_velocity=5 / 16, wave_amplitude=5, wave_speed=1
-	create_sleep_powder_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=10, y=-22, duration=117, y_velocity=5 / 16, wave_amplitude=-5, wave_speed=1
-	create_sleep_powder_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=-25, y=-22, duration=117, y_velocity=7 / 16, wave_amplitude=5, wave_speed=3
+	create_sleep_powder_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=-30, y=-22, duration=117, y_velocity=80/256, wave_amplitude=5, wave_speed=1
+	create_sleep_powder_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=10, y=-22, duration=117, y_velocity=80/256, wave_amplitude=-5, wave_speed=1
+	create_sleep_powder_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=-25, y=-22, duration=117, y_velocity=112/256, wave_amplitude=5, wave_speed=3
 	delay 15
-	create_sleep_powder_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=-5, y=-22, duration=117, y_velocity=5 / 16, wave_amplitude=-5, wave_speed=1
-	create_sleep_powder_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=5, y=-22, duration=117, y_velocity=3 / 8, wave_amplitude=5, wave_speed=1
-	create_sleep_powder_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=0, y=-22, duration=117, y_velocity=69 / 256, wave_amplitude=-5, wave_speed=1
-	create_sleep_powder_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=-15, y=-22, duration=117, y_velocity=7 / 16, wave_amplitude=5, wave_speed=2
+	create_sleep_powder_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=-5, y=-22, duration=117, y_velocity=80/256, wave_amplitude=-5, wave_speed=1
+	create_sleep_powder_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=5, y=-22, duration=117, y_velocity=96/256, wave_amplitude=5, wave_speed=1
+	create_sleep_powder_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=0, y=-22, duration=117, y_velocity=69/256, wave_amplitude=-5, wave_speed=1
+	create_sleep_powder_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=-15, y=-22, duration=117, y_velocity=112/256, wave_amplitude=5, wave_speed=2
 	delay 30
-	create_sleep_powder_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=-15, y=-22, duration=117, y_velocity=7 / 16, wave_amplitude=5, wave_speed=2
-	create_sleep_powder_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=15, y=-22, duration=117, y_velocity=5 / 16, wave_amplitude=-5, wave_speed=1
-	create_sleep_powder_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=-10, y=-22, duration=117, y_velocity=3 / 8, wave_amplitude=7, wave_speed=2
-	create_sleep_powder_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=-5, y=-22, duration=117, y_velocity=45 / 128, wave_amplitude=-8, wave_speed=0
+	create_sleep_powder_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=-15, y=-22, duration=117, y_velocity=112/256, wave_amplitude=5, wave_speed=2
+	create_sleep_powder_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=15, y=-22, duration=117, y_velocity=80/256, wave_amplitude=-5, wave_speed=1
+	create_sleep_powder_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=-10, y=-22, duration=117, y_velocity=96/256, wave_amplitude=7, wave_speed=2
+	create_sleep_powder_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=-5, y=-22, duration=117, y_velocity=90/256, wave_amplitude=-8, wave_speed=0
 	delay 20
-	create_sleep_powder_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=-10, y=-22, duration=117, y_velocity=5 / 16, wave_amplitude=-5, wave_speed=1
-	create_sleep_powder_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=0, y=-22, duration=117, y_velocity=89 / 256, wave_amplitude=5, wave_speed=2
-	create_sleep_powder_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=20, y=-22, duration=117, y_velocity=7 / 16, wave_amplitude=-8, wave_speed=2
-	create_sleep_powder_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=5, y=-22, duration=117, y_velocity=5 / 16, wave_amplitude=5, wave_speed=1
+	create_sleep_powder_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=-10, y=-22, duration=117, y_velocity=80/256, wave_amplitude=-5, wave_speed=1
+	create_sleep_powder_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=0, y=-22, duration=117, y_velocity=89/256, wave_amplitude=5, wave_speed=2
+	create_sleep_powder_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=20, y=-22, duration=117, y_velocity=112/256, wave_amplitude=-8, wave_speed=2
+	create_sleep_powder_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=5, y=-22, duration=117, y_velocity=80/256, wave_amplitude=5, wave_speed=1
 	waitforvisualfinish
 	end
 
@@ -2235,7 +2232,7 @@ Move_ICY_WIND: @ 81CA650
 	playsewithpan SE_M_ICY_WIND, 0
 	waitbgfadein
 	waitforvisualfinish
-	panse SE_M_GUST, SOUND_PAN_ATTACKER, SOUND_PAN_TARGET, 2, 0
+	panse SE_M_GUST, SOUND_PAN_ATTACKER, SOUND_PAN_TARGET, +2, 0
 	call IcyWindSwirlingSnowballs
 	delay 5
 	call IcyWindSwirlingSnowballs
@@ -2549,7 +2546,7 @@ Move_SING: @ 81CAE00
 	monbg ANIM_DEF_PARTNER
 	createvisualtask AnimTask_MusicNotesRainbowBlend, 2
 	waitforvisualfinish
-	panse SE_M_SING, SOUND_PAN_ATTACKER, SOUND_PAN_TARGET, 2, 0
+	panse SE_M_SING, SOUND_PAN_ATTACKER, SOUND_PAN_TARGET, +2, 0
 	createsprite gWavyMusicNotesSpriteTemplate, ANIM_TARGET, 2, 7, 0, 12
 	delay 5
 	createsprite gWavyMusicNotesSpriteTemplate, ANIM_TARGET, 2, 6, 1, 12
@@ -3456,7 +3453,7 @@ Move_HEAT_WAVE: @ 81CBFC6
 	createvisualtask AnimTask_BlendParticle, 5, ANIM_TAG_FLYING_DIRT, 0, 6, 6, RGB_RED
 	createvisualtask AnimTask_LoadSandstormBackground, 5, TRUE
 	createvisualtask AnimTask_BlendBackground, 6, 6, RGB_RED
-	panse SE_M_HEAT_WAVE, SOUND_PAN_ATTACKER, SOUND_PAN_TARGET, 2, 0
+	panse SE_M_HEAT_WAVE, SOUND_PAN_ATTACKER, SOUND_PAN_TARGET, +2, 0
 	delay 4
 	createvisualtask AnimTask_MoveHeatWaveTargets, 5
 	delay 12
@@ -4232,7 +4229,7 @@ Move_GRASS_WHISTLE: @ 81CD249
 	waitforvisualfinish
 	createvisualtask AnimTask_MusicNotesRainbowBlend, 2
 	waitforvisualfinish
-	panse SE_M_GRASSWHISTLE, SOUND_PAN_ATTACKER, SOUND_PAN_TARGET, 2, 0
+	panse SE_M_GRASSWHISTLE, SOUND_PAN_ATTACKER, SOUND_PAN_TARGET, +2, 0
 	createsprite gWavyMusicNotesSpriteTemplate, ANIM_TARGET, 2, 7, 1, 0
 	delay 5
 	createsprite gWavyMusicNotesSpriteTemplate, ANIM_TARGET, 2, 6, 1, 0
@@ -4464,7 +4461,7 @@ Move_WATER_SPORT: @ 81CD6D1
 	delay 44
 	playsewithpan SE_M_SURF, SOUND_PAN_ATTACKER
 	delay 44
-	panse SE_M_SURF, SOUND_PAN_ATTACKER, SOUND_PAN_TARGET, 2, 0
+	panse SE_M_SURF, SOUND_PAN_ATTACKER, SOUND_PAN_TARGET, +2, 0
 	end
 
 Move_CALM_MIND: @ 81CD6F7
@@ -4524,7 +4521,7 @@ Move_DRAGON_DANCE: @ 81CD7F8
 	playsewithpan SE_M_TELEPORT, SOUND_PAN_ATTACKER
 	delay 8
 	createvisualtask AnimTask_BlendPalInAndOutByTag, 5, ANIM_TAG_HOLLOW_ORB, RGB(0, 0, 19), 14, 0, 3
-	create_dragon_dance_orb_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, angle=0
+	create_dragon_dance_orb_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, angle=0/360
 	create_dragon_dance_orb_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, angle=61/360
 	create_dragon_dance_orb_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, angle=120/360
 	create_dragon_dance_orb_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, angle=180/360
@@ -5484,7 +5481,7 @@ SolarBeamAbsorbEffect:
 	return
 SolarBeamUnleash:
 	call SetSolarBeamBg
-	panse SE_M_SOLAR_BEAM, SOUND_PAN_ATTACKER, SOUND_PAN_TARGET, 2, 0
+	panse SE_M_SOLAR_BEAM, SOUND_PAN_ATTACKER, SOUND_PAN_TARGET, +2, 0
 	createvisualtask AnimTask_CreateSmallSolarBeamOrbs, 5
 	create_solar_beam_big_orb_sprite anim_battler=ANIM_TARGET, subpriority_offset=3, x=15, y=0, duration=20, animation=0
 	delay 4
@@ -5536,7 +5533,7 @@ BlizzardContinue:
 	createvisualtask AnimTask_StartSlidingBg, 5, -2304, 0, 1, -1
 	waitbgfadein
 	waitforvisualfinish
-	panse SE_M_BLIZZARD, SOUND_PAN_ATTACKER, SOUND_PAN_TARGET, 2, 0
+	panse SE_M_BLIZZARD, SOUND_PAN_ATTACKER, SOUND_PAN_TARGET, +2, 0
 	call BlizzardIceCrystals
 	call BlizzardIceCrystals
 	playsewithpan SE_M_BLIZZARD2, SOUND_PAN_TARGET
@@ -5582,7 +5579,7 @@ Move_POWDER_SNOW: @ 81CF146
 	monbg ANIM_DEF_PARTNER
 	simple_palette_blend selector=F_PAL_BG | F_PAL_BATTLERS, delay=1, initial_blend_y=0, target_blend_y=3, color=RGB_BLACK
 	waitforvisualfinish
-	panse SE_M_GUST, SOUND_PAN_ATTACKER, SOUND_PAN_TARGET, 2, 0
+	panse SE_M_GUST, SOUND_PAN_ATTACKER, SOUND_PAN_TARGET, +2, 0
 	call PowderSnowSnowballs
 	call PowderSnowSnowballs
 	playsewithpan SE_M_GUST2, SOUND_PAN_TARGET
@@ -5619,7 +5616,7 @@ Move_HYDRO_PUMP: @ 81CF240
 	setalpha 12, 8
 	createvisualtask AnimTask_ShakeMon, 5, ANIM_ATTACKER, 0, 2, 40, 1
 	delay 6
-	panse SE_M_HYDRO_PUMP, SOUND_PAN_ATTACKER, SOUND_PAN_TARGET, 2, 0
+	panse SE_M_HYDRO_PUMP, SOUND_PAN_ATTACKER, SOUND_PAN_TARGET, +2, 0
 	createvisualtask AnimTask_StartSinAnimTimer, 5, 100
 	call HydroPumpBeams
 	call HydroPumpBeams
@@ -5664,7 +5661,7 @@ Move_SIGNAL_BEAM: @ 81CF33F
 	loadspritegfx ANIM_TAG_DUCK
 	createvisualtask AnimTask_ShakeMon, 5, ANIM_ATTACKER, 0, 2, 25, 1
 	delay 6
-	panse SE_M_BUBBLE_BEAM, SOUND_PAN_ATTACKER, SOUND_PAN_TARGET, 1, 0
+	panse SE_M_BUBBLE_BEAM, SOUND_PAN_ATTACKER, SOUND_PAN_TARGET, +1, 0
 	createvisualtask AnimTask_StartSinAnimTimer, 5, 100
 	call SignalBeamOrbs
 	call SignalBeamOrbs
@@ -6302,7 +6299,7 @@ Move_CRABHAMMER: @ 81D0159
 Move_SURF: @ 81D0253
 	create_surf_wave palette=ANIM_SURF_PAL_SURF
 	delay 24
-	panse SE_M_SURF, SOUND_PAN_ATTACKER, SOUND_PAN_TARGET, 2, 0
+	panse SE_M_SURF, SOUND_PAN_ATTACKER, SOUND_PAN_TARGET, +2, 0
 	waitforvisualfinish
 	end
 
@@ -6314,7 +6311,7 @@ Move_FLAMETHROWER: @ 81D0267
 	createvisualtask AnimTask_ShakeMon, 5, ANIM_ATTACKER, 0, 2, 46, 1
 	delay 6
 	createvisualtask AnimTask_StartSinAnimTimer, 5, 100
-	panse SE_M_FLAMETHROWER, SOUND_PAN_ATTACKER, SOUND_PAN_TARGET, 2, 0
+	panse SE_M_FLAMETHROWER, SOUND_PAN_ATTACKER, SOUND_PAN_TARGET, +2, 0
 	call FlamethrowerCreateFlames
 	call FlamethrowerCreateFlames
 	call FlamethrowerCreateFlames
@@ -6716,7 +6713,7 @@ Move_SUNNY_DAY: @ 81D0B91
 	setalpha 13, 3
 	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BG | F_PAL_BATTLERS_2, 1, 0, 6, RGB_WHITE
 	waitforvisualfinish
-	panse_adjustnone SE_M_PETAL_DANCE, SOUND_PAN_ATTACKER, SOUND_PAN_TARGET, 1, 0
+	panse_adjustnone SE_M_PETAL_DANCE, SOUND_PAN_ATTACKER, SOUND_PAN_TARGET, +1, 0
 	call SunnyDayLightRay
 	call SunnyDayLightRay
 	call SunnyDayLightRay
@@ -7915,7 +7912,7 @@ Move_PERISH_SONG: @ 81D2784
 	createsprite gPerishSongMusicNoteSpriteTemplate, ANIM_ATTACKER, 4, 15, 0, 240
 	createsprite gPerishSongMusicNote2SpriteTemplate, ANIM_ATTACKER, 4, 15, 0, 0
 	delay 20
-	panse SE_M_PERISH_SONG, SOUND_PAN_ATTACKER, SOUND_PAN_TARGET, 2, 0
+	panse SE_M_PERISH_SONG, SOUND_PAN_ATTACKER, SOUND_PAN_TARGET, +2, 0
 	delay 80
 	simple_palette_blend selector=F_PAL_BG, delay=3, initial_blend_y=0, target_blend_y=16, color=RGB_BLACK
 	set_grayscale_pal battler=ANIM_PLAYER_LEFT
@@ -8560,7 +8557,7 @@ ArmThrustLeft:
 	goto ArmThrustContinue
 
 Move_MUDDY_WATER: @ 81D3764
-	panse SE_M_WHIRLPOOL, SOUND_PAN_ATTACKER, SOUND_PAN_TARGET, 2, 0
+	panse SE_M_WHIRLPOOL, SOUND_PAN_ATTACKER, SOUND_PAN_TARGET, +2, 0
 	create_surf_wave palette=ANIM_SURF_PAL_MUDDY_WATER
 	waitforvisualfinish
 	end
@@ -8648,8 +8645,6 @@ DragonClawFireSpiral:
 	createsprite gFireSpinSpriteTemplate, ANIM_ATTACKER, 2, 0, 33, 464, 30, 15, -50, ANIM_ATTACKER
 	delay 2
 	return
-
-Unknown_81D3A74: @ 81D3A74
 	end
 
 Move_MUD_SHOT: @ 81D3A75
@@ -8660,7 +8655,7 @@ Move_MUD_SHOT: @ 81D3A75
 	createvisualtask AnimTask_ShakeMon, 5, ANIM_ATTACKER, 0, 2, 46, 1
 	delay 6
 	createvisualtask AnimTask_StartSinAnimTimer, 5, 100
-	panse SE_M_WHIRLPOOL, SOUND_PAN_ATTACKER, SOUND_PAN_TARGET, 1, 0
+	panse SE_M_WHIRLPOOL, SOUND_PAN_ATTACKER, SOUND_PAN_TARGET, +1, 0
 	call MudShotOrbs
 	call MudShotOrbs
 	call MudShotOrbs
@@ -8688,7 +8683,7 @@ Move_METEOR_MASH: @ 81D3B12
 	loadspritegfx ANIM_TAG_GOLD_STARS
 	loadspritegfx ANIM_TAG_IMPACT
 	loadspritegfx ANIM_TAG_HANDS_AND_FEET
-	panse SE_M_BARRIER, SOUND_PAN_ATTACKER, SOUND_PAN_TARGET, 3, 0
+	panse SE_M_BARRIER, SOUND_PAN_ATTACKER, SOUND_PAN_TARGET, +3, 0
 	fadetobg BG_COSMIC
 	waitbgfadein
 	waitforvisualfinish
@@ -8777,10 +8772,10 @@ Move_FRENZY_PLANT: @ 81D3C7B
 	playsewithpan SE_M_SCRATCH, 0
 	delay 5
 	create_frenzy_plant_root_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, interpolate_percent=50, offset_x=8, offset_y=0, subpriority=30, animation=0, duration=85
-	playsewithpan SE_M_SCRATCH, 21
+	playsewithpan SE_M_SCRATCH, +21
 	delay 5
 	create_frenzy_plant_root_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, interpolate_percent=60, offset_x=-8, offset_y=-2, subpriority=30, animation=1, duration=85
-	playsewithpan SE_M_SCRATCH, 42
+	playsewithpan SE_M_SCRATCH, +42
 	delay 5
 	create_frenzy_plant_root_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, interpolate_percent=75, offset_x=8, offset_y=0, subpriority=30, animation=0, duration=85
 	playsewithpan SE_M_SCRATCH, SOUND_PAN_TARGET
@@ -8831,7 +8826,7 @@ Move_METAL_SOUND: @ 81D3E1F
 	waitforvisualfinish
 	end
 MetalSoundRings:
-	panse SE_M_SCREECH, SOUND_PAN_ATTACKER, SOUND_PAN_TARGET, 2, 0
+	panse SE_M_SCREECH, SOUND_PAN_ATTACKER, SOUND_PAN_TARGET, +2, 0
 	createsprite gMetalSoundSpriteTemplate, ANIM_TARGET, 2, 16, 0, 0, 0, 30, 0
 	delay 2
 	return
@@ -9125,7 +9120,7 @@ Move_ROCK_TOMB: @ 81D468C
 
 Move_SILVER_WIND: @ 81D4773
 	loadspritegfx ANIM_TAG_SPARKLE_6
-	panse SE_M_GUST, SOUND_PAN_ATTACKER, SOUND_PAN_TARGET, 2, 0
+	panse SE_M_GUST, SOUND_PAN_ATTACKER, SOUND_PAN_TARGET, +2, 0
 	playsewithpan SE_M_MORNING_SUN, 0
 	delay 0
 	monbg ANIM_DEF_PARTNER
@@ -9335,7 +9330,7 @@ Move_HYDRO_CANNON: @ 81D4DDE
 	delay 10
 	invert_screen_color scenery=TRUE, attacker=TRUE, target=TRUE
 	delay 30
-	panse SE_M_HYDRO_PUMP, SOUND_PAN_ATTACKER, SOUND_PAN_TARGET, 2, 0
+	panse SE_M_HYDRO_PUMP, SOUND_PAN_ATTACKER, SOUND_PAN_TARGET, +2, 0
 	call HydroCannonBeam
 	createvisualtask AnimTask_ShakeMon, 5, ANIM_TARGET, 10, 0, 40, 1
 	createsprite gWaterHitSplatSpriteTemplate, ANIM_TARGET, 2, 0, 0, ANIM_TARGET, 0
