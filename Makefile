@@ -251,6 +251,10 @@ endif
 
 $(LD_SCRIPT): $(LD_SCRIPT:$(BUILD_DIR)/%.ld=%.txt) $(BUILD_DIR)/memory.ld $(BUILD_DIR)/sym_common.ld $(BUILD_DIR)/sym_ewram.ld $(BUILD_DIR)/sym_bss.ld
 	sed -e "s#tools/#../../tools/#g" $< >$@
+$(BUILD_DIR)/sym_common.ld: sym_common.txt $(C_OBJECTS) $(RAMSCRGEN)
+	$(CPP) -P $(CPPFLAGS) -x c $< -o $(@:.ld=.txt)
+	$(RAMSCRGEN) COMMON $(@:.ld=.txt) $(GAME_LANGUAGE) -c $(BUILD_DIR)/src,common_syms > $@
+
 $(BUILD_DIR)/sym_%.ld: sym_%.txt
 	$(CPP) -P $(CPPFLAGS) $< | sed -e "s#tools/#../../tools/#g" > $@
 

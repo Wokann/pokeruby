@@ -41,9 +41,9 @@ EWRAM_DATA u8 gBattleAnimTarget = 0;
 EWRAM_DATA u16 gAnimBattlerSpecies[MAX_BATTLERS_COUNT] = {0};
 EWRAM_DATA u8 gAnimCustomPanning = 0; // some global pan variable
 
-u16 gSoundAnimFramesToWait;
-s16 gBattleAnimArgs[ANIM_ARGS_COUNT];
-u16 gAnimSpriteIndexArray[ANIM_SPRITE_INDEX_COUNT];
+COMMON_DATA u16 gSoundAnimFramesToWait = 0;
+COMMON_DATA s16 gBattleAnimArgs[ANIM_ARGS_COUNT] = {0};
+COMMON_DATA u16 gAnimSpriteIndexArray[ANIM_SPRITE_INDEX_COUNT] = {0};
 
 
 extern const u16 gMovesWithQuietBGM[];

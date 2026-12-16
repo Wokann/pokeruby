@@ -20,10 +20,10 @@
 
 static EWRAM_DATA u8 sLearningMoveTableID = 0;
 
-u8 gPlayerPartyCount;
-struct Pokemon gPlayerParty[PARTY_SIZE];
-u8 gEnemyPartyCount;
-struct Pokemon gEnemyParty[PARTY_SIZE];
+COMMON_DATA u8 gPlayerPartyCount = 0;
+COMMON_DATA struct Pokemon gPlayerParty[PARTY_SIZE] = {0};
+COMMON_DATA u8 gEnemyPartyCount = 0;
+COMMON_DATA struct Pokemon gEnemyParty[PARTY_SIZE] = {0};
 
 #define SPECIES_TO_HOENN(name)      [SPECIES_##name - 1] = HOENN_DEX_##name
 #define SPECIES_TO_NATIONAL(name)   [SPECIES_##name - 1] = NATIONAL_DEX_##name

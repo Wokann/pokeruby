@@ -1,387 +1,373 @@
-#define SYMBOL(name, size)                   \
-    . = ALIGN (((size) > 16) ? 16 : (size)); \
-    . = ALIGN(4);                            \
-    name = .;                                \
-    . += size;
-
-
 // main.c
 #if (DEBUG && ENGLISH && REVISION == 0)
-. += 0x8;
+	.space 0x8
 #endif
-SYMBOL(gKeyRepeatStartDelay, 4)
-SYMBOL(gLinkTransferringData, 4)
-#if (DEBUG && !(ENGLISH && REVISION == 0))
-. += 0x8;
+#if DEBUG && !(ENGLISH && REVISION == 0)
+	.align 2
+gKeyRepeatStartDelay:
+	.space 0x4
+	.align 2
+gLinkTransferringData:
+	.space 0x4
+	.space 0x8
+	.align 4
+gMain:
+	.space 0x440
+	.align 2
+gKeyRepeatContinueDelay:
+	.space 0x4
+	.align 2
+gSoftResetDisabled:
+	.space 0x4
+	.align 4
+gIntrTable:
+	.space 0x38
+	.align 2
+gLinkVSyncDisabled:
+	.space 0x4
+	.align 4
+IntrMain_Buffer:
+	.space 0x800
+	.align 2
+gPcmDmaCounter:
+	.space 0x4
+#else
+	.include "main.o"
 #endif
-SYMBOL(gMain, 1088)
-SYMBOL(gKeyRepeatContinueDelay, 4)
-SYMBOL(gSoftResetDisabled, 4)
-SYMBOL(gIntrTable, 56)
-SYMBOL(gLinkVSyncDisabled, 4)
-SYMBOL(IntrMain_Buffer, 2048)
-SYMBOL(gPcmDmaCounter, 4)
 
-// sprite.c
-SYMBOL(sSpriteOrder, 64)
-SYMBOL(sSpriteTileAllocBitmap, 128)
-SYMBOL(gSpriteCoordOffsetX, 4)
-SYMBOL(gOamLimit, 4)
-SYMBOL(gReservedSpriteTileCount, 4)
-SYMBOL(sSpriteCopyRequestCount, 4)
-SYMBOL(sSpriteCopyRequests, 768)
-SYMBOL(gSpriteCoordOffsetY, 4)
-SYMBOL(gOamMatrices, 256)
-SYMBOL(sShouldProcessSpriteCopyRequests, 4)
-SYMBOL(gOamMatrixAllocBitmap, 4)
-SYMBOL(gReservedSpritePaletteCount, 4)
-
-// string_util.c
-SYMBOL(sUnknownStringVar, 16)
+	.include "sprite.o"
+	.include "string_util.o"
 
 // link.c
-SYMBOL(gLinkPartnersHeldKeys, 8)
-SYMBOL(gLinkDebugSeed, 4)
-SYMBOL(gLocalLinkPlayerBlock, 60)
-SYMBOL(gLinkErrorOccurred, 4)
-. += 0x4;
-SYMBOL(gLinkDebugFlags, 4)
-. += 0x4;
+	.align 3
+gLinkPartnersHeldKeys:
+	.space 0x8
+	.align 2
+gLinkDebugSeed:
+	.space 0x4
+	.align 4
+gLocalLinkPlayerBlock:
+	.space 0x3C
+	.align 2
+gLinkErrorOccurred:
+	.space 0x4
+	.space 0x4
+	.align 2
+gLinkDebugFlags:
+	.space 0x4
+	.space 0x4
 #ifdef GERMAN
-SYMBOL(gGermanDeferredBlockRequestType, 4)
-SYMBOL(gGermanBlockRequestState, 4)
+	.align 2
+gGermanDeferredBlockRequestType:
+	.space 0x4
+	.align 2
+gGermanBlockRequestState:
+	.space 0x4
 #endif
-SYMBOL(gRemoteLinkPlayersNotReceived, 4)
-SYMBOL(gLinkPlayers, 112)
-SYMBOL(gBlockReceivedStatus, 4)
-. += 0x4;
-SYMBOL(gLinkHeldKeys, 4)
-SYMBOL(sTimeOutCounter, 4)
-. += 0x4;
-SYMBOL(gLocalLinkPlayer, 28)
-SYMBOL(gRecvCmds, 64)
-SYMBOL(gLinkStatus, 4)
-SYMBOL(gLinkDummy1, 4)
-SYMBOL(gLinkDummy2, 4)
-SYMBOL(gBlockSendBuffer, 256)
-SYMBOL(gReadyToExitStandby, 4)
-SYMBOL(gLinkType, 4)
-SYMBOL(gReadyToCloseLink, 4)
-SYMBOL(gBlockRecvBuffer, 1024)
-SYMBOL(gSuppressLinkErrorMessage, 4)
-SYMBOL(gSavedLinkPlayerCount, 4)
-SYMBOL(gSendCmd, 16)
-SYMBOL(gSavedMultiplayerId, 4)
-SYMBOL(gReceivedRemoteLinkPlayers, 4)
-SYMBOL(gLinkTestBGInfo, 16)
-SYMBOL(gLinkCallback, 4)
-SYMBOL(sSavedLinkPlayers, 112)
-SYMBOL(gShouldAdvanceLinkState, 4)
-SYMBOL(gLinkTestBlockChecksums, 8)
-SYMBOL(gDebugEReaderEmulationRHeldCount, 4)
-SYMBOL(gBlockRequestType, 4)
-. += 0x8;
-SYMBOL(gLastSendQueueCount, 4)
-SYMBOL(gLink, 4032)
-SYMBOL(gLastRecvQueueCount, 4)
-SYMBOL(gLinkSavedIme, 4)
+	.align 2
+gRemoteLinkPlayersNotReceived:
+	.space 0x4
+	.align 4
+gLinkPlayers:
+	.space 0x70
+	.align 2
+gBlockReceivedStatus:
+	.space 0x4
+	.space 0x4
+	.align 2
+gLinkHeldKeys:
+	.space 0x4
+	.align 2
+sTimeOutCounter:
+	.space 0x4
+	.space 0x4
+	.align 4
+gLocalLinkPlayer:
+	.space 0x1C
+	.align 4
+gRecvCmds:
+	.space 0x40
+	.align 2
+gLinkStatus:
+	.space 0x4
+	.align 2
+gLinkDummy1:
+	.space 0x4
+	.align 2
+gLinkDummy2:
+	.space 0x4
+	.align 4
+gBlockSendBuffer:
+	.space 0x100
+	.align 2
+gReadyToExitStandby:
+	.space 0x4
+	.align 2
+gLinkType:
+	.space 0x4
+	.align 2
+gReadyToCloseLink:
+	.space 0x4
+	.align 4
+gBlockRecvBuffer:
+	.space 0x400
+	.align 2
+gSuppressLinkErrorMessage:
+	.space 0x4
+	.align 2
+gSavedLinkPlayerCount:
+	.space 0x4
+	.align 4
+gSendCmd:
+	.space 0x10
+	.align 2
+gSavedMultiplayerId:
+	.space 0x4
+	.align 2
+gReceivedRemoteLinkPlayers:
+	.space 0x4
+	.align 4
+gLinkTestBGInfo:
+	.space 0x10
+	.align 2
+gLinkCallback:
+	.space 0x4
+	.align 4
+sSavedLinkPlayers:
+	.space 0x70
+	.align 2
+gShouldAdvanceLinkState:
+	.space 0x4
+	.align 3
+gLinkTestBlockChecksums:
+	.space 0x8
+	.align 2
+gDebugEReaderEmulationRHeldCount:
+	.space 0x4
+	.align 2
+gBlockRequestType:
+	.space 0x4
+	.space 0x8
+	.align 2
+gLastSendQueueCount:
+	.space 0x4
+	.align 4
+gLink:
+	.space 0xFC0
+	.align 2
+gLastRecvQueueCount:
+	.space 0x4
+	.align 2
+gLinkSavedIme:
+	.space 0x4
 
-// rtc.c
-SYMBOL(gLocalTime, 8)
+	.include "rtc.o"
 
 // battle
-SYMBOL(gBattleBuffersTransferData, 368)
-SYMBOL(gBattle_BG3_X, 4)
-SYMBOL(gBattle_BG1_Y, 4)
-SYMBOL(gBattle_BG3_Y, 4)
-SYMBOL(gBattleTextBuff1, 16)
-SYMBOL(gBattleWindowBg1, 48)
-SYMBOL(gBattle_WIN1H, 4)
-SYMBOL(gSharedTextWindow, 48)
-SYMBOL(gBattle_WIN0V, 4)
-SYMBOL(gBattle_WIN1V, 4)
-SYMBOL(gBattleWindowBg2, 48)
-SYMBOL(gBattle_BG2_Y, 4)
-SYMBOL(gUnknown_03004284, 4)
-SYMBOL(gBattle_BG2_X, 4)
-SYMBOL(gBattleEnvironment, 4)
-SYMBOL(gBattleTextBuff2, 16)
-SYMBOL(gBattle_BG0_Y, 4)
-SYMBOL(gBattle_BG0_X, 4)
-SYMBOL(gBattleTextBuff3, 16)
-SYMBOL(gBattle_BG1_X, 4)
-SYMBOL(gBattle_WIN0H, 4)
-. += 0x8;
+	.include "battle_controllers.o"
+	.align 2
+gBattle_BG3_X:
+	.space 0x4
+	.align 2
+gBattle_BG1_Y:
+	.space 0x4
+	.align 2
+gBattle_BG3_Y:
+	.space 0x4
+	.align 4
+gBattleTextBuff1:
+	.space 0x10
+	.align 4
+gBattleWindowBg1:
+	.space 0x30
+	.align 2
+gBattle_WIN1H:
+	.space 0x4
+	.align 4
+gSharedTextWindow:
+	.space 0x30
+	.align 2
+gBattle_WIN0V:
+	.space 0x4
+	.align 2
+gBattle_WIN1V:
+	.space 0x4
+	.align 4
+gBattleWindowBg2:
+	.space 0x30
+	.align 2
+gBattle_BG2_Y:
+	.space 0x4
+	.align 2
+gUnknown_03004284:
+	.space 0x4
+	.align 2
+gBattle_BG2_X:
+	.space 0x4
+	.align 2
+gBattleEnvironment:
+	.space 0x4
+	.align 4
+gBattleTextBuff2:
+	.space 0x10
+	.align 2
+gBattle_BG0_Y:
+	.space 0x4
+	.align 2
+gBattle_BG0_X:
+	.space 0x4
+	.align 4
+gBattleTextBuff3:
+	.space 0x10
+	.align 2
+gBattle_BG1_X:
+	.space 0x4
+	.align 2
+gBattle_WIN0H:
+	.space 0x4
+	.space 0x8
 
 #if DEBUG
-gDebugBattlePartyEditorSide = .;
-    . += 0x10;
-gDebugBattlePartyEditorWindow = .;
-    . += 0x30;
-gDebugBattlePartyEditorColumn = .;
-    . += 0x4;
-gDebugBattlePartyEditorRow = .;
-    . += 0x4;
-gDebugBattlePartyEditorMoveSlot = .;
-    . += 0x8;
+gDebugBattlePartyEditorSide:
+	.space 0x10
+gDebugBattlePartyEditorWindow:
+	.space 0x30
+gDebugBattlePartyEditorColumn:
+	.space 0x4
+gDebugBattlePartyEditorRow:
+	.space 0x4
+gDebugBattlePartyEditorMoveSlot:
+	.space 0x8
 #endif
 
-SYMBOL(gPreBattleCallback1, 4)
-SYMBOL(gBattleMainFunc, 4)
-SYMBOL(gBattleResults, 68)
-SYMBOL(gLeveledUpInBattle, 4)
-SYMBOL(gBattlerControllerFuncs, 16)
-SYMBOL(gHealthboxSpriteIds, 4)
-SYMBOL(gMultiUsePlayerCursor, 4)
-SYMBOL(gNumberOfMovesToChoose, 4)
-SYMBOL(gBattleControllerData, 4)
+	.include "battle_main.o"
+	.include "pokemon.o"
+	.include "random.o"
+	.include "egg_hatch.o"
+	.include "load_save.o"
 
-// pokemon.c
-SYMBOL(gPlayerPartyCount, 4)
-SYMBOL(gPlayerParty, 600)
-SYMBOL(gEnemyPartyCount, 4)
-SYMBOL(gEnemyParty, 600)
+	.include "trade.o"
+	.space 0x4
 
-// random.c
-SYMBOL(gRngValue, 4)
-
-// egg_hatch.c
-SYMBOL(gEggHatchData, 4)
-
-// load_save.c
-SYMBOL(gFlashMemoryPresent, 4)
-
-// trade.c
-SYMBOL(gTradeMenu, 4)
-SYMBOL(gTradeAnim, 4)
-. += 0x4;
-
-// berry_blender.c
-SYMBOL(gBlenderDebugRngFirstSample, 4)
-SYMBOL(gInGameOpponentsNo, 4)
-SYMBOL(gUnknown_03004840, 20)
-SYMBOL(gBerryBlender, 4)
-
-// overworld.c
-SYMBOL(gHeldKeyCodeToSend, 4)
-SYMBOL(gFieldCallback, 4)
-SYMBOL(gLocalLinkPlayerId, 4)
-SYMBOL(gFieldLinkPlayerCount, 4)
-
-// fieldmap.c
-. = ALIGN(16);
-gBackupMapLayout = .;
-. += 0xC;
-
-// field_camera.c
-SYMBOL(gFieldCamera, 24)
-SYMBOL(gTotalCameraPixelOffsetY, 4)
-SYMBOL(gTotalCameraPixelOffsetX, 4)
-
-// event_object_movement.c
-SYMBOL(gObjectEvents, 576)
+	.include "berry_blender.o"
+	.include "overworld.o"
+	.include "fieldmap.o"
+	.include "field_camera.o"
+	.include "event_object_movement.o"
 
 #if DEBUG
-gDebugActiveObjectEventCount = .;
-. += 0x4;
+gDebugActiveObjectEventCount:
+	.space 0x4
 #endif
 
-// field_control_avatar.c
-SYMBOL(gSelectedObjectEvent, 4)
-
-// party_menu.c
-SYMBOL(gPokemonItemUseCallback, 4)
-
-// start_menu.c
-SYMBOL(gMenuCallback, 4)
+	.include "field_control_avatar.o"
+	.include "party_menu.o"
+	.include "start_menu.o"
 
 #if DEBUG
 #if (ENGLISH && REVISION == 0)
-SYMBOL(gDebugTextModeDisplayEnabled, 4)
-SYMBOL(gDebugTextModeDisplaySuspended, 4)
+	.align 2
+gDebugTextModeDisplayEnabled:
+	.space 0x4
+	.align 2
+gDebugTextModeDisplaySuspended:
+	.space 0x4
 #else
-SYMBOL(gDebugForceFlashError, 4)
+	.align 2
+gDebugForceFlashError:
+	.space 0x4
 #endif
 #endif
 
-// sound.c
-SYMBOL(gDisableMusic, 4)
+	.include "sound.o"
+	.align 2
 
 #if DEBUG
-unk_debug_common_2 = .;
+unk_debug_common_2:
 #if (ENGLISH && REVISION == 0)
-. += 0x4;
+	.space 0x4
 #else
-. += 0x8;
+	.space 0x8
 #endif
 #endif
 
-// battle_anim.c
-SYMBOL(gSoundAnimFramesToWait, 4)
-SYMBOL(gBattleAnimArgs, 16)
-SYMBOL(gAnimSpriteIndexArray, 16)
-
-// task.c
-SYMBOL(gTasks, 640)
+	.include "battle_anim.o"
+	.include "task.o"
 
 #if DEBUG
-unk_debug_common_1 = .;
-. += 0x4;
-gDebugLinkTimerFlags = .;
-. += 0x4;
-gDebugLinkTimerStartCount = .;
-. += 0x8;
+unk_debug_common_1:
+	.space 0x4
+gDebugLinkTimerFlags:
+	.space 0x4
+gDebugLinkTimerStartCount:
+	.space 0x8
 #endif
 
-// mori_debug_menu.c
-SYMBOL(gMoriDebugLinkPartnerKeysText, 32)
+	.include "debug/mori_debug_menu.o"
 
-// scanline_effect.c
-SYMBOL(gScanlineEffect, 32)
-SYMBOL(gScanlineEffectRegBuffers, 3840)
-
-// pokemon_menu.c
-SYMBOL(gMonMenuSelection, 4)
-SYMBOL(gPostMenuFieldCallback, 4)
-
-// pokedex.c
-SYMBOL(gUnusedPokedexU8, 4)
-SYMBOL(gPokedexVBlankCB, 4)
-
-// pokemon_summary_screen.o
-SYMBOL(gSavedTaskFuncForLinkRecvQueueSpace, 4)
+	.include "scanline_effect.o"
+	.include "pokemon_menu.o"
+	.include "pokedex.o"
+	.include "pokemon_summary_screen.o"
 
 // huh?
-. = ALIGN(16);
+	.align 4
 
 // item_menu.c
-gItemUseOnFieldCB = .;
-. += 0x10;
-gBagPocketScrollStates = .;
-. += 0x14;
-SYMBOL(gCurrentBagPocketItemSlots, 4)
+gItemUseOnFieldCB:
+	.space 0x10
+gBagPocketScrollStates:
+	.space 0x14
+	.align 2
+gCurrentBagPocketItemSlots:
+	.space 0x4
 
-// contest.c
-SYMBOL(gContestRngValue, 4)
+	.include "contest.o"
 
 #if DEBUG
-unk_debug_common_0 = .;
-. += 0x4;
+unk_debug_common_0:
+	.space 0x4
 
 // watanabe_debug_menu.c
-gWatanabeDebugTrainerAISelectionFlags = .;
-. += 0x20;
+gWatanabeDebugTrainerAISelectionFlags:
+	.space 0x20
 
 #endif
 
-// record_mixing.c
-SYMBOL(gRecordStructSize, 4)
-
-// sound_check_menu.c
-SYMBOL(gSoundCheckCryPlayer, 4)
-SYMBOL(gSoundTestCryNum, 4)
-
-// tv.c
-SYMBOL(sCurTVShowSlot, 4)
+	.include "record_mixing.o"
+	.include "debug/sound_check_menu.o"
+	.include "tv.o"
+	.align 2
 #if DEBUG
-. += 0x54;
+	.space 0x54
 #else
-. += 0x64;  // huge gap?
+	.space 0x64  // huge gap?
 #endif
 
-// mauville_old_man.c
-SYMBOL(gBardSong, 0x48)
-
-// contest_painting_effects.c
-SYMBOL(gCanvasColumnStart, 4)
-SYMBOL(gCanvasPixels, 4)
-SYMBOL(gCanvasRowEnd, 4)
-SYMBOL(gCanvasHeight, 4)
-SYMBOL(gCanvasColumnEnd, 4)
-SYMBOL(gCanvasRowStart, 4)
-SYMBOL(gCanvasMonPersonality, 4)
-SYMBOL(gCanvasWidth, 4)
-SYMBOL(gCanvasPalette, 4)
-SYMBOL(gCanvasPaletteStart, 4)
-
-// contest_painting.c
-SYMBOL(gContestMonPixels, 4)
-SYMBOL(gImageProcessingContext, 32)
-SYMBOL(sCaptionBuffer, 76)
-SYMBOL(gContestPaintingWinner, 4)
-SYMBOL(gContestPaintingMonPalette, 4)
-
-// evolution_scene.c
-SYMBOL(gCB2_AfterEvolution, 4)
+	.include "mauville_old_man.o"
+	.include "image_processing_effects.o"
+	.include "contest_painting.o"
+	.include "evolution_scene.o"
 
 #if DEBUG
-gRouletteDebugState = .;
-. += 0x4;
+gRouletteDebugState:
+	.space 0x4
 #endif
 
-// pokedex_cry_screen.c
-SYMBOL(gDexCryScreenState, 4)
-
-// save.c
-SYMBOL(gLastWrittenSector, 4)
-SYMBOL(gLastSaveCounter, 4)
-SYMBOL(gLastKnownGoodSector, 4)
-SYMBOL(gDamagedSaveSectors, 4)
-SYMBOL(gSaveCounter, 4)
-SYMBOL(gReadWriteSector, 4)
-SYMBOL(gIncrementalSectorId, 4)
-SYMBOL(gSaveFileStatus, 4)
-SYMBOL(gGameContinueCallback, 4)
+	.include "pokedex_cry_screen.o"
+	.include "save.o"
 #if DEBUG
-. += 0xC;
+	.space 0xC
 #else
-. += 0x10;
+	.space 0x10
 #endif
 
-// intro.c
-SYMBOL(gIntroFrameCounter, 4)
-SYMBOL(gMultibootProgramStruct, 44)
-
-// battle_anim_throw.c
-SYMBOL(gMonShrinkDuration, 4)
-SYMBOL(gMonShrinkDelta, 4)
-gMonShrinkDistance = .;
-. += 0xC;
-
-// pokeblock_feed.c
-SYMBOL(gPokeblockFeedMonSpritePtr, 4)
-SYMBOL(gPokeblockFeedMonSpecies, 4)
-SYMBOL(gPokeblockMonNotFlipped, 4)
-SYMBOL(gPokeblockFeedMonSpriteId, 4)
-SYMBOL(gPokeblockFeedMonNature, 4)
-SYMBOL(gPokeblockFeedMonAnimLength, 4)
-SYMBOL(gPokeblockFeedUnused0, 4)
-SYMBOL(gPokeblockFeedMonAnimRunState, 4)
-SYMBOL(gPokeblockFeedMonAnimId, 4)
-SYMBOL(gPokeblockFeedSavedMonSprite, 68)
-SYMBOL(gPokeblockFeedTimer, 4)
-#if DEBUG
-SYMBOL(gPokeblockFeedAnimData, 32)
-#else
-SYMBOL(gPokeblockFeedAnimData, 48)
-#endif
-
-// m4a_2.c
-#if DEBUG
-. += 0x10;
-#endif
-SYMBOL(gSoundInfo, 4016)
-SYMBOL(gPokemonCrySongs, 104)
-SYMBOL(gPokemonCryMusicPlayers, 128)
-SYMBOL(gMPlayJumpTable, 144)
-SYMBOL(gCgbChans, 256)
-SYMBOL(gPokemonCryTracks, 320)
-SYMBOL(gPokemonCrySong, 52)
-SYMBOL(gMPlayInfo_BGM, 64)
-SYMBOL(gMPlayInfo_SE1, 64)
-SYMBOL(gMPlayInfo_SE2, 64)
-SYMBOL(gMPlayMemAccArea, 16)
-SYMBOL(gMPlayInfo_SE3, 64)
-
-// agb_flash.c
-src/agb_flash.o(common_data);
+	.include "intro.o"
+	.include "battle_anim_throw.o"
+	.align 2
+	.space 0x8
+	.include "pokeblock_feed.o"
+	.align 4
+	.space 0x10
+	.include "m4a.o"
+	.include "agb_flash.o"

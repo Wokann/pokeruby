@@ -289,21 +289,21 @@ static u16 sSpriteTileRanges[MAX_SPRITES][2];
 static struct AffineAnimState sAffineAnimStates[OAM_MATRIX_COUNT];
 static u16 sSpritePaletteTags[16];
 
+COMMON_DATA u8 sSpriteOrder[MAX_SPRITES] = {0};
+COMMON_DATA u8 sSpriteTileAllocBitmap[128] = {0};
+COMMON_DATA s16 gSpriteCoordOffsetX = 0;
+COMMON_DATA u8 gOamLimit = 0;
+COMMON_DATA u16 gReservedSpriteTileCount = 0;
+COMMON_DATA u8 sSpriteCopyRequestCount = 0;
+COMMON_DATA struct SpriteCopyRequest sSpriteCopyRequests[MAX_SPRITE_COPY_REQUESTS] = {0};
+COMMON_DATA s16 gSpriteCoordOffsetY = 0;
+COMMON_DATA struct OamMatrix gOamMatrices[OAM_MATRIX_COUNT] = {0};
+COMMON_DATA bool8 sShouldProcessSpriteCopyRequests = 0;
 COMMON_DATA u32 gOamMatrixAllocBitmap = 0;
 COMMON_DATA u8 gReservedSpritePaletteCount = 0;
 
 EWRAM_DATA struct Sprite gSprites[MAX_SPRITES + 1] = {0};
 EWRAM_DATA static u16 sSpritePriorities[MAX_SPRITES] = {0};
-u8 sSpriteOrder[MAX_SPRITES];
-bool8 sShouldProcessSpriteCopyRequests;
-u8 sSpriteCopyRequestCount;
-struct SpriteCopyRequest sSpriteCopyRequests[MAX_SPRITE_COPY_REQUESTS];
-u8 gOamLimit;
-u16 gReservedSpriteTileCount;
-u8 sSpriteTileAllocBitmap[128];
-s16 gSpriteCoordOffsetX;
-s16 gSpriteCoordOffsetY;
-struct OamMatrix gOamMatrices[OAM_MATRIX_COUNT];
 EWRAM_DATA bool8 gAffineAnimsDisabled = FALSE;
 
 void ResetSpriteData(void)

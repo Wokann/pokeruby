@@ -10,7 +10,7 @@
 #include "start_menu.h"
 #include "string_util.h"
 
-u8 gMoriDebugLinkPartnerKeysText[0x20];
+COMMON_DATA u8 gMoriDebugLinkPartnerKeysText[0x20] = {0};
 
 const u8 gMoriDebugLinkKeyNames[][3] =
 {

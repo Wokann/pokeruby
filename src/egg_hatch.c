@@ -49,7 +49,7 @@ struct EggHatchData
     u8 eggShardVelocityId;
 };
 
-struct EggHatchData* gEggHatchData;
+COMMON_DATA struct EggHatchData* gEggHatchData = NULL;
 
 extern const u8 gText_HatchedFromEgg[];
 extern const u8 gText_NicknameHatchPrompt[];

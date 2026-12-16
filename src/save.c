@@ -46,15 +46,15 @@ __attribute__((section(".pseudo.save_block_2"))) const struct SaveBlock2 _saveBl
 __attribute__((section(".pseudo.pokemon_storage"))) const struct PokemonStorage _pokemonStorage = {0};
 
 // Sector num to begin writing save data. Sectors are rotated each time the game is saved. (possibly to avoid wear on flash memory?)
-u16 gLastWrittenSector;
-u32 gLastSaveCounter;
-u16 gLastKnownGoodSector;
-u32 gDamagedSaveSectors;
-u32 gSaveCounter;
-struct SaveSector *gReadWriteSector; // the pointer is in fast IWRAM but may sometimes point to the slower EWRAM.
-u16 gIncrementalSectorId;
-u16 gSaveFileStatus;
-MainCallback gGameContinueCallback;
+COMMON_DATA u16 gLastWrittenSector = 0;
+COMMON_DATA u32 gLastSaveCounter = 0;
+COMMON_DATA u16 gLastKnownGoodSector = 0;
+COMMON_DATA u32 gDamagedSaveSectors = 0;
+COMMON_DATA u32 gSaveCounter = 0;
+COMMON_DATA struct SaveSector *gReadWriteSector = NULL; // the pointer is in fast IWRAM but may sometimes point to the slower EWRAM.
+COMMON_DATA u16 gIncrementalSectorId = 0;
+COMMON_DATA u16 gSaveFileStatus = 0;
+COMMON_DATA MainCallback gGameContinueCallback = NULL;
 
 static EWRAM_DATA u32 sSpecialSaveSectorWriteStatus = 0;
 

@@ -33,7 +33,7 @@ static EWRAM_DATA u8 sLinkSendTaskId = 0;
 static EWRAM_DATA u8 sLinkReceiveTaskId = 0;
 static EWRAM_DATA u8 sUnused = 0;
 
-u8 gBattleBuffersTransferData[0x170];
+COMMON_DATA u8 gBattleBuffersTransferData[0x170] = {0};
 
 // this file's funcionts
 static void CreateTasksForSendRecvLinkBuffers(void);

@@ -101,19 +101,11 @@ extern const u8 gText_DebugFlyingMonSaveConfirm[];
 extern u8 sUnusedBattlersArray[];
 //extern u8 gDisableStructs[][0x1C];
 extern u8 gBattleCommunicationTail[]; // gBattleCommunication[1] through [7]
-COMMON_DATA MainCallback gPreBattleCallback1 = NULL;
-COMMON_DATA u8 gMultiUsePlayerCursor = 0;
-COMMON_DATA u8 gNumberOfMovesToChoose = 0;
-COMMON_DATA u8 gLeveledUpInBattle = 0;
-COMMON_DATA void (*gBattlerControllerFuncs[MAX_BATTLERS_COUNT])(void) = {0};
-COMMON_DATA u8 gHealthboxSpriteIds[MAX_BATTLERS_COUNT] = {0};
-COMMON_DATA u8 gBattleControllerData[MAX_BATTLERS_COUNT] = {0}; // Used by the battle controllers to store misc sprite/task IDs for each battler
 extern const u8 *const gBattleScriptsForMoveEffects[];
 extern const u8 *const gBattlescriptsForBallThrow[];
 extern const u8 *const gBattlescriptsForRunningByItem[];
 extern const u8 *const gBattlescriptsForUsingItem[];
 extern const u8 *const gBattlescriptsForSafariActions[];
-COMMON_DATA struct BattleResults gBattleResults = {0};
 
 static void BattleMainCB1(void);
 static void SpriteCB_BlinkVisible(struct Sprite *sprite);
@@ -128,6 +120,16 @@ static void FreeResetData_ReturnToOvOrDoEvolutions(void);
 static void TryEvolvePokemon(void);
 static void ReturnFromBattleToOverworld(void);
 static void WaitForEvoSceneToFinish(void);
+
+COMMON_DATA MainCallback gPreBattleCallback1 = NULL;
+COMMON_DATA void (*gBattleMainFunc)(void) = NULL;
+COMMON_DATA struct BattleResults gBattleResults = {0};
+COMMON_DATA u8 gLeveledUpInBattle = 0;
+COMMON_DATA void (*gBattlerControllerFuncs[MAX_BATTLERS_COUNT])(void) = {0};
+COMMON_DATA u8 gHealthboxSpriteIds[MAX_BATTLERS_COUNT] = {0};
+COMMON_DATA u8 gMultiUsePlayerCursor = 0;
+COMMON_DATA u8 gNumberOfMovesToChoose = 0;
+COMMON_DATA u8 gBattleControllerData[MAX_BATTLERS_COUNT] = {0}; // Used by the battle controllers to store misc sprite/task IDs for each battler
 
 u16 gBattle_BG0_X;
 u16 gBattle_BG0_Y;
@@ -147,8 +149,6 @@ u8 gBattleTextBuff2[TEXT_BUFF_ARRAY_COUNT];
 u8 gBattleTextBuff3[TEXT_BUFF_ARRAY_COUNT];
 
 u8 gBattleEnvironment;
-
-COMMON_DATA void (*gBattleMainFunc)(void) = NULL;
 
 u32 gUnknown_03004284;
 struct Window gSharedTextWindow;

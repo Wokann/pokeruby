@@ -243,7 +243,7 @@ static void Task_EndCommunicateFinalStandings(u8 taskId);
 static void Task_ContestReturnToField(u8 taskId);
 static void FieldCB_ContestReturnToField(void);
 
-u32 gContestRngValue;
+COMMON_DATA u32 gContestRngValue = 0;
 
 extern const u8 gContestMoveSelectTextRects[][4];
 extern const u8 gText_AppealNumWhichMoveWillBePlayed[];

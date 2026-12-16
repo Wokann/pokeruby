@@ -48,7 +48,7 @@ static void ShiftWaveformOver(u8 bgId, s16 offset, bool8 rsVertical);
 static void SpriteCB_CryMeterNeedle(struct Sprite * sprite);
 static void SetCryMeterNeedleTarget(s8 offset);
 
-u8 gDexCryScreenState;
+COMMON_DATA u8 gDexCryScreenState = 0;
 
 // data/pokedex_cry_screen.o
 

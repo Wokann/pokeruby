@@ -20,9 +20,10 @@
 #include "constants/items.h"
 #include "constants/moves.h"
 #include "constants/songs.h"
-u32 gMonShrinkDuration;
-u16 gMonShrinkDelta;
-u16 gMonShrinkDistance;
+
+COMMON_DATA u32 gMonShrinkDuration = 0;
+COMMON_DATA u16 gMonShrinkDelta = 0;
+COMMON_DATA u16 gMonShrinkDistance = 0;
 
 
 extern const struct SpriteTemplate gMiniTwinklingStarSpriteTemplate;

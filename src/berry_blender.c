@@ -183,10 +183,10 @@ static EWRAM_DATA u32 sBlenderDebugRngRunIndex = 0;
 static EWRAM_DATA u8 sBlenderDebugRngBit = 0;
 
 // iwram common
-u16 gBlenderDebugRngFirstSample;
+COMMON_DATA u16 gBlenderDebugRngFirstSample = 0;
 COMMON_DATA u8 gInGameOpponentsNo = 0;
-u16 gUnknown_03004840[10];
-struct BerryBlender* gBerryBlender;
+COMMON_DATA u16 gUnknown_03004840[10] = {0};
+COMMON_DATA struct BerryBlender* gBerryBlender = NULL;
 
 // iwram bss
 static s16 sPokeblockFlavors[8];

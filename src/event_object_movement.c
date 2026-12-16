@@ -1132,7 +1132,7 @@ static u8 sCurrentReflectionType;
 
 static u16 sCurrentSpecialObjectPaletteTag;
 
-struct ObjectEvent gObjectEvents[OBJECT_EVENTS_COUNT];
+COMMON_DATA struct ObjectEvent gObjectEvents[OBJECT_EVENTS_COUNT] = {0};
 #if DEBUG
 u8 gDebugActiveObjectEventCount;
 #endif
