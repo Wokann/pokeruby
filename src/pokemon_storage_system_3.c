@@ -1,26 +1,27 @@
 #include "global.h"
-#include "strings.h"
-#include "load_save.h"
-#include "constants/species.h"
-#include "sprite.h"
-#include "trig.h"
-#include "pokemon_icon.h"
-#include "pokemon_storage_system.h"
-#include "pokemon_storage_system_internal.h"
-#include "constants/rgb.h"
+#include "data.h"
 #include "dma3.h"
 #include "ewram.h"
-#include "data.h"
-#include "constants/moves.h"
-#include "constants/items.h"
-#include "palette.h"
-#include "string_util.h"
-#include "text.h"
-#include "menu.h"
 #include "item.h"
+#include "load_save.h"
+#include "menu.h"
+#include "palette.h"
+#include "pokemon.h"
+#include "pokemon_icon.h"
 #include "pokemon_summary_screen.h"
+#include "pokemon_storage_system.h"
+#include "pokemon_storage_system_internal.h"
 #include "sound.h"
+#include "sprite.h"
+#include "string_util.h"
+#include "strings.h"
+#include "text.h"
+#include "trig.h"
+#include "constants/items.h"
+#include "constants/moves.h"
+#include "constants/rgb.h"
 #include "constants/songs.h"
+#include "constants/species.h"
 
 enum {
     MODE_PARTY,
@@ -29,15 +30,39 @@ enum {
 };
 
 enum {
+    CURSOR_AREA_IN_BOX,
+    CURSOR_AREA_IN_PARTY,
+    CURSOR_AREA_BOX_TITLE,
+    CURSOR_AREA_BUTTONS, // Party Pokémon and Close Box
+};
+
+enum {
+    CURSOR_ANIM_BOUNCE,
+    CURSOR_ANIM_STILL,
+    CURSOR_ANIM_OPEN,
+    CURSOR_ANIM_FIST,
+};
+
+enum {
     RELEASE_ANIM_RELEASE,
     RELEASE_ANIM_CAME_BACK,
 };
 
-// Static type declarations
+struct Wallpaper
+{
+    const u8 *tiles;
+    u32 size;
+    const u8 *tilemap;
+    const u16 *palettes;
+};
 
-// Static RAM declarations
-
-// Static ROM declarations
+//------------------------------------------------------------------------------
+//  SECTION: Pokémon sprites
+//
+//  The below functions generally handle the Pokémon icon sprites, including
+//  moving them with a scrolling box, shifting the party sprites, and
+//  animating released Pokémon.
+//------------------------------------------------------------------------------
 
 static void SpriteCB_BoxMonIconScrollOut(struct Sprite *sprite);
 static void MovePartySpriteToNextSlot(struct Sprite *sprite, u16 partyId);
@@ -705,22 +730,6 @@ static void DestroyBoxMonIcon(struct Sprite *sprite)
     DestroySprite(sprite);
 }
 
-
-enum {
-    CURSOR_ANIM_BOUNCE,
-    CURSOR_ANIM_STILL,
-    CURSOR_ANIM_OPEN,
-    CURSOR_ANIM_FIST,
-};
-
-// Static type declarations
-
-struct Wallpaper {
-    const u8 *tiles;
-    u32 size;
-    const u8 *tilemap;
-    const u16 *palettes;
-};
 
 // Static RAM declarations
 

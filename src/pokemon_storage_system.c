@@ -1,33 +1,86 @@
 #include "global.h"
-#include "load_save.h"
+#include "data.h"
+#include "decompress.h"
 #include "dma3.h"
-#include "palette.h"
-#include "constants/songs.h"
-#include "sound.h"
-#include "field_weather.h"
-#include "overworld.h"
-#include "field_screen_effect.h"
-#include "menu.h"
-#include "international_string_util.h"
-#include "main.h"
-#include "strings.h"
-#include "string_util.h"
 #include "event_data.h"
-#include "script.h"
+#include "ewram.h"
+#include "field_screen_effect.h"
+#include "field_weather.h"
+#include "fldeff_misc.h"
+#include "graphics.h"
+#include "international_string_util.h"
+#include "load_save.h"
+#include "mail.h"
+#include "main.h"
+#include "menu.h"
+#include "naming_screen.h"
+#include "overworld.h"
+#include "palette.h"
+#include "pokemon.h"
+#include "pokemon_summary_screen.h"
 #include "pokemon_storage_system.h"
 #include "pokemon_storage_system_internal.h"
-#include "fldeff_misc.h"
-#include "constants/rgb.h"
-#include "decompress.h"
 #include "random.h"
-#include "constants/species.h"
-#include "data.h"
-#include "ewram.h"
+#include "script.h"
+#include "sound.h"
+#include "string_util.h"
+#include "strings.h"
 #include "task.h"
-#include "graphics.h"
-#include "pokemon_summary_screen.h"
-#include "mail.h"
-#include "naming_screen.h"
+#include "constants/rgb.h"
+#include "constants/songs.h"
+#include "constants/species.h"
+
+// IDs for messages to print with PrintMessage
+enum {
+    MSG_EXIT_BOX,
+    MSG_WHAT_YOU_DO,
+    MSG_PICK_A_THEME,
+    MSG_PICK_A_WALLPAPER,
+    MSG_IS_SELECTED,
+    MSG_JUMP_TO_WHICH_BOX,
+    MSG_DEPOSIT_IN_WHICH_BOX,
+    MSG_WAS_DEPOSITED,
+    MSG_BOX_IS_FULL,
+    MSG_RELEASE_POKE,
+    MSG_WAS_RELEASED,
+    MSG_BYE_BYE,
+    MSG_MARK_POKE,
+    MSG_LAST_POKE,
+    MSG_PARTY_FULL,
+    MSG_HOLDING_POKE,
+    MSG_WHICH_ONE_WILL_TAKE,
+    MSG_CANT_RELEASE_EGG,
+    MSG_CONTINUE_BOX,
+    MSG_CAME_BACK,
+    MSG_WORRIED,
+    MSG_SURPRISE,
+    MSG_PLEASE_REMOVE_MAIL
+};
+
+enum {
+    MSG_VAR_NONE,
+    MSG_VAR_MON_NAME_1,
+    MSG_VAR_MON_NAME_2,
+    MSG_VAR_MON_NAME_3,
+    MSG_VAR_RELEASE_MON_1,
+    MSG_VAR_RELEASE_MON_2,
+    MSG_VAR_RELEASE_MON_3
+};
+
+enum {
+    SCREEN_CHANGE_SUMMARY_SCREEN,
+    SCREEN_CHANGE_NAME_BOX,
+};
+
+// Special box ids for the choose box menu
+#define BOXID_NONE_CHOSEN 200
+#define BOXID_CANCELED    201
+
+struct StorageMessage
+{
+    const u8 *text;
+    u8 format;
+};
 
 static void CreateMainMenu(u8 whichMenu);
 static void ChooseBoxMenu_CreateSprites(u8 curBox);
@@ -49,11 +102,15 @@ enum {
 static EWRAM_DATA u8 sPreviousBoxOption = OPTION_WITHDRAW;
 static EWRAM_DATA struct ChooseBoxMenu *sChooseBoxMenu = NULL;
 
-static const struct PSS_MenuStringPtrs sMainMenuTexts[OPTIONS_COUNT] = {
-    [OPTION_WITHDRAW] = {gText_WithdrawPokemon, gText_WithdrawMonDescription},
-    [OPTION_DEPOSIT] = {gText_DepositPokemon,  gText_DepositMonDescription},
-    [OPTION_MOVE_MONS] = {gText_MovePokemon,     gText_MoveMonDescription},
-    [OPTION_EXIT] = {gText_SeeYa,        gText_SeeYaDescription}
+struct {
+    const u8 *text;
+    const u8 *desc;
+} static const sMainMenuTexts[OPTIONS_COUNT] =
+{
+    [OPTION_WITHDRAW]   = {gText_WithdrawPokemon, gText_WithdrawMonDescription},
+    [OPTION_DEPOSIT]    = {gText_DepositPokemon,  gText_DepositMonDescription},
+    [OPTION_MOVE_MONS]  = {gText_MovePokemon,     gText_MoveMonDescription},
+    [OPTION_EXIT]       = {gText_SeeYa,           gText_SeeYaDescription}
 };
 
 #if DEBUG
@@ -679,57 +736,6 @@ static void SpriteCB_ChooseBoxArrow(struct Sprite *sprite)
         }
     }
 }
-
-// Static type declarations
-
-enum {
-    MSG_EXIT_BOX,
-    MSG_WHAT_YOU_DO,
-    MSG_PICK_A_THEME,
-    MSG_PICK_A_WALLPAPER,
-    MSG_IS_SELECTED,
-    MSG_JUMP_TO_WHICH_BOX,
-    MSG_DEPOSIT_IN_WHICH_BOX,
-    MSG_WAS_DEPOSITED,
-    MSG_BOX_IS_FULL,
-    MSG_RELEASE_POKE,
-    MSG_WAS_RELEASED,
-    MSG_BYE_BYE,
-    MSG_MARK_POKE,
-    MSG_LAST_POKE,
-    MSG_PARTY_FULL,
-    MSG_HOLDING_POKE,
-    MSG_WHICH_ONE_WILL_TAKE,
-    MSG_CANT_RELEASE_EGG,
-    MSG_CONTINUE_BOX,
-    MSG_CAME_BACK,
-    MSG_WORRIED,
-    MSG_SURPRISE,
-    MSG_PLEASE_REMOVE_MAIL
-};
-
-enum {
-    MSG_VAR_NONE,
-    MSG_VAR_MON_NAME_1,
-    MSG_VAR_MON_NAME_2,
-    MSG_VAR_MON_NAME_3,
-    MSG_VAR_RELEASE_MON_1,
-    MSG_VAR_RELEASE_MON_2,
-    MSG_VAR_RELEASE_MON_3
-};
-
-struct StorageMessage {
-    const u8 *text;
-    u8 format;
-};
-
-enum {
-    SCREEN_CHANGE_SUMMARY_SCREEN,
-    SCREEN_CHANGE_NAME_BOX,
-};
-
-#define MENU_WALLPAPER_SETS_START MENU_SCENERY_1
-#define MENU_WALLPAPERS_START MENU_FOREST
 
 // Static RAM declarations
 
