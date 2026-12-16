@@ -1,14 +1,14 @@
 #include "constants/battle.h"
 #include "constants/battle_ai.h"
 #include "constants/abilities.h"
-#include "constants/battle_move_effects.h"
-#include "constants/hold_effects.h"
 #include "constants/items.h"
 #include "constants/moves.h"
+#include "constants/battle_move_effects.h"
+#include "constants/hold_effects.h"
 #include "constants/pokemon.h"
 	.include "asm/macros.inc"
-	.include "constants/constants.inc"
 	.include "asm/macros/battle_ai_script.inc"
+	.include "constants/constants.inc"
 
 	.section script_data, "aw", %progbits
 
@@ -616,18 +616,22 @@ Score_Minus12: @ 81DA85E
 	end
 
 @ unreferenced
+Score_Plus1:
 	score +1
 	end
 
 @ unreferenced
+Score_Plus2:
 	score +2
 	end
 
 @ unreferenced
+Score_Plus3:
 	score +3
 	end
 
 @ unreferenced
+Score_Plus5:
 	score +5
 	end
 
