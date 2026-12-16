@@ -372,7 +372,7 @@ void SetPlayerSecretBase(void)
     VarSet(VAR_SECRET_BASE_MAP, gMapHeader.regionMapSectionId);
 }
 
-void SetOccupiedSecretBaseEntranceMetatiles(const struct MapEvents *events)
+void SetOccupiedSecretBaseEntranceMetatiles(struct MapEvents const *events)
 {
     u16 bgId, i, j;
     s16 tile_id;
@@ -1588,7 +1588,7 @@ static void SaveRecordMixBases(struct SecretBase *basesA, struct SecretBase *bas
     TrySaveFriendsSecretBases(basesC, UNREGISTERED);
 } 
 
-void ReceiveSecretBasesData(void *secretBases, u32 recordSize, u8 linkIdx)
+void ReceiveSecretBasesData(void *secretBases, size_t recordSize, u8 linkIdx)
 {
     if (
 #if DEBUG

@@ -12,8 +12,8 @@
 // The secret base's map is determined by (id / 10). The ones
 // digit is used to differentiate secret bases using the same map.
 // Therefore, each secret base map can be used by up to 10 different
-// secret bases in the game. These ids are 1-based, but there is no
-// apparent reason for that.
+// secret bases in the game.
+// Location IDs start at 1. A secretBaseId of 0 marks an empty record.
 
 // * 4 is for each byte of data per secret base group in sSecretBaseEntrancePositions
 // They are the map number, the entrance warp id, and the x/y position in front of the computer
