@@ -6,7 +6,7 @@ AquaHideout_B2F_OnTransition:: @ 815D8B7
 	call Common_EventScript_SetupEvilTeamGfxIds
 	end
 
-AquaHideout_B2F_EventScript_AdminNoticePlayer:: @ 815D8BD
+AquaHideout_B2F_EventScript_MattNoticePlayer:: @ 815D8BD
 MagmaHideout_B2F_EventScript_TabithaNoticePlayer:: @ 815D8BD
 	lockall
 	.ifdef SAPPHIRE
@@ -26,7 +26,7 @@ MagmaHideout_B2F_EventScript_TabithaNoticePlayer:: @ 815D8BD
 	releaseall
 	end
 
-AquaHideout_B2F_EventScript_Admin:: @ 815D8E1
+AquaHideout_B2F_EventScript_Matt:: @ 815D8E1
 MagmaHideout_B2F_EventScript_Tabitha:: @ 815D8E1
 	trainerbattle_single TRAINER_HIDEOUT_B2F_ADMIN, AquaHideout_B2F_Text_AdminIntro, AquaHideout_B2F_Text_AdminDefeat, AquaHideout_B2F_EventScript_SubmarineEscape
 	msgbox AquaHideout_B2F_Text_AdminPostBattle, MSGBOX_DEFAULT
