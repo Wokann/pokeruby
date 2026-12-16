@@ -1,6 +1,3 @@
-#ifndef GUARD_ITEM_EFFECTS_H
-#define GUARD_ITEM_EFFECTS_H
-
 const u8 gItemEffect_Potion[7] = {
     [4] = ITEM4_HEAL_HP,
     [6] = 20, // Amount of HP to recover
@@ -409,5 +406,3 @@ const u8 *const gItemEffectTable[] =
     [ITEM_SITRUS_BERRY - ITEM_POTION]  = gItemEffect_SitrusBerry,
     [LAST_BERRY_INDEX - ITEM_POTION]   = NULL
 };
-
-#endif //GUARD_ITEM_EFFECTS_H

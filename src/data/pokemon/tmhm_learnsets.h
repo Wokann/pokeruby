@@ -1,6 +1,3 @@
-#ifndef GUARD_TMHM_LEARNSETS_H
-#define GUARD_TMHM_LEARNSETS_H
-
 const union TMHMLearnsetData gTMHMLearnsets[NUM_SPECIES] =
 {
     [SPECIES_NONE] = {},
@@ -241,9 +238,11 @@ const union TMHMLearnsetData gTMHMLearnsets[NUM_SPECIES] =
         .DIVE = TRUE,
     } },
 
-    [SPECIES_CATERPIE] = {},
+    [SPECIES_CATERPIE] = { .learnset = {
+    } },
 
-    [SPECIES_METAPOD] = {},
+    [SPECIES_METAPOD] = { .learnset = {
+    } },
 
     [SPECIES_BUTTERFREE] = { .learnset = {
         .TOXIC = TRUE,
@@ -270,9 +269,11 @@ const union TMHMLearnsetData gTMHMLearnsets[NUM_SPECIES] =
         .FLASH = TRUE,
     } },
 
-    [SPECIES_WEEDLE] = {},
+    [SPECIES_WEEDLE] = { .learnset = {
+    } },
 
-    [SPECIES_KAKUNA] = {},
+    [SPECIES_KAKUNA] = { .learnset = {
+    } },
 
     [SPECIES_BEEDRILL] = { .learnset = {
         .TOXIC = TRUE,
@@ -3286,7 +3287,8 @@ const union TMHMLearnsetData gTMHMLearnsets[NUM_SPECIES] =
         .ROCK_SMASH = TRUE,
     } },
 
-    [SPECIES_MAGIKARP] = {},
+    [SPECIES_MAGIKARP] = { .learnset = {
+    } },
 
     [SPECIES_GYARADOS] = { .learnset = {
         .WATER_PULSE = TRUE,
@@ -3352,7 +3354,8 @@ const union TMHMLearnsetData gTMHMLearnsets[NUM_SPECIES] =
         .DIVE = TRUE,
     } },
 
-    [SPECIES_DITTO] = {},
+    [SPECIES_DITTO] = { .learnset = {
+    } },
 
     [SPECIES_EEVEE] = { .learnset = {
         .TOXIC = TRUE,
@@ -5201,9 +5204,11 @@ const union TMHMLearnsetData gTMHMLearnsets[NUM_SPECIES] =
         .FLASH = TRUE,
     } },
 
-    [SPECIES_UNOWN] = {},
+    [SPECIES_UNOWN] = { .learnset = {
+    } },
 
-    [SPECIES_WOBBUFFET] = {},
+    [SPECIES_WOBBUFFET] = { .learnset = {
+    } },
 
     [SPECIES_GIRAFARIG] = { .learnset = {
         .CALM_MIND = TRUE,
@@ -6061,7 +6066,8 @@ const union TMHMLearnsetData gTMHMLearnsets[NUM_SPECIES] =
         .FLASH = TRUE,
     } },
 
-    [SPECIES_SMEARGLE] = {},
+    [SPECIES_SMEARGLE] = { .learnset = {
+    } },
 
     [SPECIES_TYROGUE] = { .learnset = {
         .TOXIC = TRUE,
@@ -6536,55 +6542,80 @@ const union TMHMLearnsetData gTMHMLearnsets[NUM_SPECIES] =
         .FLASH = TRUE,
     } },
 
-    [SPECIES_OLD_UNOWN_B] = {},
+    [SPECIES_OLD_UNOWN_B] = { .learnset = {
+    } },
 
-    [SPECIES_OLD_UNOWN_C] = {},
+    [SPECIES_OLD_UNOWN_C] = { .learnset = {
+    } },
 
-    [SPECIES_OLD_UNOWN_D] = {},
+    [SPECIES_OLD_UNOWN_D] = { .learnset = {
+    } },
 
-    [SPECIES_OLD_UNOWN_E] = {},
+    [SPECIES_OLD_UNOWN_E] = { .learnset = {
+    } },
 
-    [SPECIES_OLD_UNOWN_F] = {},
+    [SPECIES_OLD_UNOWN_F] = { .learnset = {
+    } },
 
-    [SPECIES_OLD_UNOWN_G] = {},
+    [SPECIES_OLD_UNOWN_G] = { .learnset = {
+    } },
 
-    [SPECIES_OLD_UNOWN_H] = {},
+    [SPECIES_OLD_UNOWN_H] = { .learnset = {
+    } },
 
-    [SPECIES_OLD_UNOWN_I] = {},
+    [SPECIES_OLD_UNOWN_I] = { .learnset = {
+    } },
 
-    [SPECIES_OLD_UNOWN_J] = {},
+    [SPECIES_OLD_UNOWN_J] = { .learnset = {
+    } },
 
-    [SPECIES_OLD_UNOWN_K] = {},
+    [SPECIES_OLD_UNOWN_K] = { .learnset = {
+    } },
 
-    [SPECIES_OLD_UNOWN_L] = {},
+    [SPECIES_OLD_UNOWN_L] = { .learnset = {
+    } },
 
-    [SPECIES_OLD_UNOWN_M] = {},
+    [SPECIES_OLD_UNOWN_M] = { .learnset = {
+    } },
 
-    [SPECIES_OLD_UNOWN_N] = {},
+    [SPECIES_OLD_UNOWN_N] = { .learnset = {
+    } },
 
-    [SPECIES_OLD_UNOWN_O] = {},
+    [SPECIES_OLD_UNOWN_O] = { .learnset = {
+    } },
 
-    [SPECIES_OLD_UNOWN_P] = {},
+    [SPECIES_OLD_UNOWN_P] = { .learnset = {
+    } },
 
-    [SPECIES_OLD_UNOWN_Q] = {},
+    [SPECIES_OLD_UNOWN_Q] = { .learnset = {
+    } },
 
-    [SPECIES_OLD_UNOWN_R] = {},
+    [SPECIES_OLD_UNOWN_R] = { .learnset = {
+    } },
 
-    [SPECIES_OLD_UNOWN_S] = {},
+    [SPECIES_OLD_UNOWN_S] = { .learnset = {
+    } },
 
-    [SPECIES_OLD_UNOWN_T] = {},
+    [SPECIES_OLD_UNOWN_T] = { .learnset = {
+    } },
 
-    [SPECIES_OLD_UNOWN_U] = {},
+    [SPECIES_OLD_UNOWN_U] = { .learnset = {
+    } },
 
-    [SPECIES_OLD_UNOWN_V] = {},
+    [SPECIES_OLD_UNOWN_V] = { .learnset = {
+    } },
 
-    [SPECIES_OLD_UNOWN_W] = {},
+    [SPECIES_OLD_UNOWN_W] = { .learnset = {
+    } },
 
-    [SPECIES_OLD_UNOWN_X] = {},
+    [SPECIES_OLD_UNOWN_X] = { .learnset = {
+    } },
 
-    [SPECIES_OLD_UNOWN_Y] = {},
+    [SPECIES_OLD_UNOWN_Y] = { .learnset = {
+    } },
 
-    [SPECIES_OLD_UNOWN_Z] = {},
+    [SPECIES_OLD_UNOWN_Z] = { .learnset = {
+    } },
 
     [SPECIES_TREECKO] = { .learnset = {
         .FOCUS_PUNCH = TRUE,
@@ -6945,9 +6976,11 @@ const union TMHMLearnsetData gTMHMLearnsets[NUM_SPECIES] =
         .ROCK_SMASH = TRUE,
     } },
 
-    [SPECIES_WURMPLE] = {},
+    [SPECIES_WURMPLE] = { .learnset = {
+    } },
 
-    [SPECIES_SILCOON] = {},
+    [SPECIES_SILCOON] = { .learnset = {
+    } },
 
     [SPECIES_BEAUTIFLY] = { .learnset = {
         .TOXIC = TRUE,
@@ -6972,7 +7005,8 @@ const union TMHMLearnsetData gTMHMLearnsets[NUM_SPECIES] =
         .FLASH = TRUE,
     } },
 
-    [SPECIES_CASCOON] = {},
+    [SPECIES_CASCOON] = { .learnset = {
+    } },
 
     [SPECIES_DUSTOX] = { .learnset = {
         .TOXIC = TRUE,
@@ -8663,7 +8697,8 @@ const union TMHMLearnsetData gTMHMLearnsets[NUM_SPECIES] =
         .ROCK_SMASH = TRUE,
     } },
 
-    [SPECIES_WYNAUT] = {},
+    [SPECIES_WYNAUT] = { .learnset = {
+    } },
 
     [SPECIES_DUSKULL] = { .learnset = {
         .CALM_MIND = TRUE,
@@ -9706,7 +9741,8 @@ const union TMHMLearnsetData gTMHMLearnsets[NUM_SPECIES] =
         .ROCK_SMASH = TRUE,
     } },
 
-    [SPECIES_BELDUM] = {},
+    [SPECIES_BELDUM] = { .learnset = {
+    } },
 
     [SPECIES_METANG] = { .learnset = {
         .TOXIC = TRUE,
@@ -10125,6 +10161,5 @@ const union TMHMLearnsetData gTMHMLearnsets[NUM_SPECIES] =
         .SNATCH = TRUE,
         .FLASH = TRUE,
     } },
-};
 
-#endif // GUARD_TMHM_LEARNSETS_H
+};

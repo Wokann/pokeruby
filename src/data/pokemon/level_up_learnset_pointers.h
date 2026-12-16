@@ -1,10 +1,3 @@
-//
-
-//
-
-#ifndef POKERUBY_LEVEL_UP_LEARNSET_POINTERS_H
-#define POKERUBY_LEVEL_UP_LEARNSET_POINTERS_H
-
 const u16 *gLevelUpLearnsets[NUM_SPECIES] =
 {
     [SPECIES_NONE] = sBulbasaurLevelUpLearnset,
@@ -420,5 +413,3 @@ const u16 *gLevelUpLearnsets[NUM_SPECIES] =
     [SPECIES_DEOXYS] = sDeoxysLevelUpLearnset,
     [SPECIES_CHIMECHO] = sChimechoLevelUpLearnset,
 };
-
-#endif //POKERUBY_LEVEL_UP_LEARNSET_POINTERS_H
