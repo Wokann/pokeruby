@@ -264,10 +264,6 @@ include map_data_rules.mk
 include json_data_rules.mk
 include audio_rules.mk
 
-# Standalone generation needs the same two host tools as normal setup.
-$(MAPJSON): $(TOOLS_DIR)/mapjson ;
-$(JSONPROC): $(TOOLS_DIR)/jsonproc ;
-
 generated: $(AUTO_GEN_TARGETS)
 	@: # Silence the "Nothing to be done for `generated'" message, which some people were confusing for an error.
 
@@ -277,13 +273,13 @@ generated: $(AUTO_GEN_TARGETS)
 %.pal: ;
 %.wav: ;
 
-%.1bpp:   %.png $(GFX) ; $(GFX) $< $@
-%.4bpp:   %.png $(GFX) ; $(GFX) $< $@
-%.8bpp:   %.png $(GFX) ; $(GFX) $< $@
-%.gbapal: %.pal $(GFX) ; $(GFX) $< $@
-%.gbapal: %.png $(GFX) ; $(GFX) $< $@
-%.lz:     % $(GFX) ; $(GFX) $< $@ $(GFX_OPTS)
-%.rl:     % $(GFX) ; $(GFX) $< $@
+%.1bpp:   %.png  ; $(GFX) $< $@
+%.4bpp:   %.png  ; $(GFX) $< $@
+%.8bpp:   %.png  ; $(GFX) $< $@
+%.gbapal: %.pal  ; $(GFX) $< $@
+%.gbapal: %.png  ; $(GFX) $< $@
+%.lz:     %      ; $(GFX) $< $@ $(GFX_OPTS)
+%.rl:     %      ; $(GFX) $< $@
 
 clean-generated:
 	@rm -f $(AUTO_GEN_TARGETS)
@@ -299,9 +295,6 @@ $(C_BUILDDIR)/libisagbprn.o: CC1 := tools/agbcc/bin/old_agbcc$(EXE)
 $(C_BUILDDIR)/libisagbprn.o: CFLAGS := -mthumb-interwork
 endif
 
-# C and assembly in src/ and data/ pass through preproc.
-$(C_OBJS) $(C_ASM_OBJS) $(DATA_ASM_OBJS): charmap.txt $(PREPROC)
-
 # Dependency rules (for the *.c & *.s sources to .o files)
 # Have to be explicit or else missing files won't be reported.
 
@@ -314,10 +307,6 @@ else
 	@$(PREPROC) -g $(ASSETS_DIR_NAME) $(C_BUILDDIR)/$*.i charmap.txt | $(CC1) $(CFLAGS) -o $(C_BUILDDIR)/$*.s
 	@echo -e ".text\n\t.align\t2, 0\n" >> $(C_BUILDDIR)/$*.s
 	$(AS) $(ASFLAGS) -W -o $@ $(C_BUILDDIR)/$*.s
-endif
-
-ifneq ($(NODEP),1)
-$(C_OBJS:.o=.d) $(C_ASM_OBJS:.o=.d) $(ASM_OBJS:.o=.d) $(DATA_ASM_OBJS:.o=.d): $(SCANINC)
 endif
 
 $(C_BUILDDIR)/%.d: $(C_SUBDIR)/%.c
