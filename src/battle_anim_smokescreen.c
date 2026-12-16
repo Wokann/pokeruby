@@ -20,12 +20,12 @@ static void SpriteCB_SmokescreenImpact(struct Sprite *);
 
 static const struct CompressedSpriteSheet sSmokescreenImpactSpriteSheet =
 {
-    .data = (const void *)gSmokescreenImpactTiles, .size = 0x180, .tag = TAG_SMOKESCREEN
+    .data = gSmokescreenImpactTiles, .size = 0x180, .tag = TAG_SMOKESCREEN
 };
 
 static const struct CompressedSpritePalette sSmokescreenImpactSpritePalette =
 {
-    .data = (const void *)gSmokescreenImpactPalette, .tag = TAG_SMOKESCREEN
+    .data = gSmokescreenImpactPalette, .tag = TAG_SMOKESCREEN
 };
 
 static const struct OamData sOamData_SmokescreenImpact =
@@ -96,10 +96,9 @@ static const struct SpriteTemplate sSmokescreenImpactSpriteTemplate =
     .callback = SpriteCB_SmokescreenImpact
 };
 
-
 const struct CompressedSpriteSheet gSpriteSheet_EnemyShadow =
 {
-    .data = (const void *)gEnemyMonShadow_Gfx, .size = 0x80, .tag = GFXTAG_SHADOW
+    .data = gEnemyMonShadow_Gfx, .size = 0x80, .tag = GFXTAG_SHADOW
 };
 
 static const struct OamData sOamData_EnemyShadow =
