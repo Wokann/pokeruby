@@ -840,7 +840,7 @@ static bool32 InitSaveWindowAfterLinkBattle(u8 *state)
         SetVBlankCallback(NULL);
         ScanlineEffect_Stop();
         DmaClear16(3, PLTT, PLTT_SIZE);
-        DmaFill16Large(3, 0, (void *)(VRAM + 0x0), VRAM_SIZE, 0x1000);
+        DmaFillLarge16(3, 0, (void *)(VRAM + 0x0), VRAM_SIZE, 0x1000);
         break;
     case 1:
         ResetSpriteData();

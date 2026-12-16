@@ -492,7 +492,7 @@ static void EnableTrainerCardDisplay(void)
 
 void TrainerCard_ClearBgVram(void)
 {
-    DmaFill16Large(3, 0, (void *)VRAM, BG_VRAM_SIZE, 0x1000);
+    DmaFillLarge16(3, 0, (void *)VRAM, BG_VRAM_SIZE, 0x1000);
 }
 
 void TrainerCard_ClearOam(void)

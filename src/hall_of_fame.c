@@ -1227,7 +1227,7 @@ static void ClearVramOamPltt_LoadHofPal(void)
         *((u16*)(VRAM + 0x3000) + i) = 2;
     }
 
-    DmaFill16Large(3, 0, gSharedMem, 0x4000, 0x1000);
+    DmaFillLarge16(3, 0, gSharedMem, 0x4000, 0x1000);
     ResetPaletteFade();
     LoadPalette(gHallOfFame_Pal, BG_PLTT_ID(0), PLTT_SIZE_4BPP);
 }

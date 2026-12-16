@@ -296,7 +296,7 @@ static void InitMatsudaDebugContestEditorDisplay(void)
 static void InitMatsudaDebugContestEditorTextGraphics(void)
 {
     u8 highlightedBlankText[] = _("{HIGHLIGHT WHITE2} ");
-    DmaFill32Large(3, 0, (void *)VRAM, VRAM_SIZE, 0x1000);
+    DmaFillLarge32(3, 0, (void *)VRAM, VRAM_SIZE, 0x1000);
     RenderTextHandleBold((void *)VRAM, highlightedBlankText);
     LoadFontDefaultPalette(&gDefaultMenuWindowTemplate);
 }
