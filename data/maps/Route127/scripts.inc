@@ -32,7 +32,7 @@ Route127_EventScript_Roger:: @ 81520D6
 	end
 
 Route127_EventScript_Koji:: @ 81520ED
-	trainerbattle_single TRAINER_KOJI_1, Route127_Text_KojiIntro, Route127_Text_KojiDefeat
+	trainerbattle_single TRAINER_KOJI, Route127_Text_KojiIntro, Route127_Text_KojiDefeat
 	msgbox Route127_Text_KojiPostBattle, MSGBOX_AUTOCLOSE
 	end
 

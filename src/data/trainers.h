@@ -8065,7 +8065,7 @@ const struct Trainer gTrainers[] = {
         .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Ruben),
     },
 
-    [TRAINER_KOJI_1] =
+    [TRAINER_KOJI] =
     {
         .trainerClass = TRAINER_CLASS_BLACK_BELT,
         .encounterMusic_gender = TRAINER_ENCOUNTER_MUSIC_INTENSE,
