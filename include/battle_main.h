@@ -51,8 +51,6 @@ struct Sprite;
 #define TYPE_MUL_NORMAL             10
 #define TYPE_MUL_SUPER_EFFECTIVE    20
 
-#define SOUND_MOVES_END 0xFFFF
-
 // special type table Ids
 #define TYPE_FORESIGHT  0xFE
 #define TYPE_ENDTABLE   0xFF
@@ -115,10 +113,6 @@ extern const u8 *const gAbilityDescriptionPointers[];
 
 extern void (* const gTurnActionsFuncsTable[])(void);
 extern void (* const gEndTurnFuncsTable[])(void);
-extern const u8 gPkblToEscapeFactor[][3];
-extern const u8 gGoNearCounterToCatchFactor[];
-extern const u8 gGoNearCounterToEscapeFactor[];
-extern const u16 gSoundMovesTable[];
 extern const struct StatusFlagString gStatusConditionStringsTable[7]; // status flag/text
 
 extern const u8 gStatusConditionString_PoisonJpn[];
