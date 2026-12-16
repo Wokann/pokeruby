@@ -50,19 +50,49 @@ endif
 ASFLAGS := -mcpu=arm7tdmi
 ARFLAGS := rc
 
-SYSCALLS := ArcTan2 \
+SYSCALLS := IntrWait \
+            RegisterRamReset \
+            Sqrt \
+            MusicPlayerOpen \
+            SoundBiasReset \
+            SoundDriverVSyncOn \
+            Mod \
+            VBlankIntrWait \
+            MusicPlayerStart \
+            SoundDriverVSyncOff \
+            HuffUnComp \
+            SoftResetExram \
+            MusicPlayerFadeOut \
+            LZ77UnCompWram \
+            SoundDriverMain \
+            SoundBiasChange \
+            LZ77UnCompVram \
+            ArcTan2 \
+            MusicPlayerStop \
+            DivArm \
+            ModArm \
+            SoundDriverVSync \
+            SoundDriverInit \
             BgAffineSet \
+            Diff8bitUnFilterWram \
+            MultiBoot \
+            MidiKey2Freq \
+            Div \
+            Diff8bitUnFilterVram \
+            ArcTan \
+            ObjAffineSet \
+            SoftResetRom \
+            SoundDriverMode \
+            RLUnCompWram \
+            BitUnPack \
+            SoundChannelClear \
             CpuFastSet \
             CpuSet \
-            LZ77UnCompVram \
-            LZ77UnCompWram \
-            ObjAffineSet \
-            RLUnCompVram \
-            RLUnCompWram \
-            RegisterRamReset \
+            Diff16bitUnFilter \
+            SoundBiasSet \
+            MusicPlayerContinue \
             SoftReset \
-            Sqrt \
-            VBlankIntrWait
+            RLUnCompVram
 
 ASM_SRCS := libagbsyscall.s
 ASM_OBJS := $(foreach syscall, $(SYSCALLS), $(syscall).o)
