@@ -111,7 +111,7 @@ void GetBattleTowerTrainerName(u8 *dest);
 void BattleTowerSpeechToString(u16 *words);
 void CopyEReaderTrainerGreeting(void);
 void TryHideBattleTowerReporter(void);
-u16 GetCurrentBattleTowerWinStreak(u8 battleTowerLevelType);
+u16 GetCurrentBattleTowerWinStreak(u8 lvlMode);
 void PutNewBattleTowerRecord(struct RSBattleTowerRecord *record);
 void CalcRubyBattleTowerChecksum(struct RSBattleTowerRecord *record);
 void GetEreaderTrainerName(u8 *trainerName);

@@ -1384,10 +1384,10 @@ void SetTowerInterviewData(void)
         gSaveBlock2.battleTower.firstMonNickname[i] = gBattleMons[0].nickname[i];
 }
 
-u16 GetCurrentBattleTowerWinStreak(u8 battleTowerLevelType)
+u16 GetCurrentBattleTowerWinStreak(u8 lvlMode)
 {
-    u16 winStreak = ((gSaveBlock2.battleTower.curStreakChallengesNum[battleTowerLevelType] - 1) * FRONTIER_STAGES_PER_CHALLENGE - 1)
-                    + gSaveBlock2.battleTower.curChallengeBattleNum[battleTowerLevelType];
+    u16 winStreak = ((gSaveBlock2.battleTower.curStreakChallengesNum[lvlMode] - 1) * FRONTIER_STAGES_PER_CHALLENGE - 1)
+                    + gSaveBlock2.battleTower.curChallengeBattleNum[lvlMode];
 
     if (winStreak > MAX_STREAK)
         return MAX_STREAK;
