@@ -33,7 +33,7 @@ Underwater_SeafloorCavern_EventScript_SetSubmarineGoneMetatiles:: @ 815D9C9
 	return
 
 Underwater_SeafloorCavern_OnResume:: @ 815DA36
-	setdivewarp MAP_SEAFLOOR_CAVERN_ENTRANCE, WARP_ID_NONE, 10, 17
+	setdivewarp MAP_SEAFLOOR_CAVERN_ENTRANCE, 10, 17
 	end
 
 Underwater_SeafloorCavern_EventScript_CheckStolenSub:: @ 815DA3F

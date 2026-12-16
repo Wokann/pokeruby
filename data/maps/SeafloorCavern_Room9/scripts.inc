@@ -190,7 +190,7 @@ SeafloorCavern_Room9_EventScript_AwakenLegendary:: @ 815DAFA
 	setflag FLAG_HIDE_OTHER_TEAM_GRUNTS_SEAFLOOR_CAVERN
 	setflag FLAG_HIDE_AWAKENED_MON_SEAFLOOR_CAVERN
 	setflag FLAG_HIDE_EVIL_TEAM_GRUNTS_SEAFLOOR_CAVERN
-	warp MAP_ROUTE128, WARP_ID_NONE, 38, 22
+	warp MAP_ROUTE128, 38, 22
 	waitstate
 	releaseall
 	end
