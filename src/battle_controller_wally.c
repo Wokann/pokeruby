@@ -96,8 +96,7 @@ static void SetWallyMonData(u8 monId);
 static void WallyDoMoveAnimation(void);
 static void Task_StartSendOutAnim(u8 taskId);
 
-typedef void (*BattleBufferCmd) (void);
-static const BattleBufferCmd sWallyBufferCommands[CONTROLLER_CMDS_COUNT] =
+static void (*const sWallyBufferCommands[CONTROLLER_CMDS_COUNT])(void) =
 {
     [CONTROLLER_GETMONDATA]               = WallyHandleGetMonData,
     [CONTROLLER_GETRAWMONDATA]            = WallyHandleGetRawMonData,
@@ -155,7 +154,7 @@ static const BattleBufferCmd sWallyBufferCommands[CONTROLLER_CMDS_COUNT] =
     [CONTROLLER_LINKSTANDBYMSG]           = WallyHandleLinkStandbyMsg,
     [CONTROLLER_RESETACTIONMOVESELECTION] = WallyHandleResetActionMoveSelection,
     [CONTROLLER_ENDLINKBATTLE]            = WallyHandleEndLinkBattle,
-    [CONTROLLER_TERMINATOR_NOP]           = WallyCmdEnd,
+    [CONTROLLER_TERMINATOR_NOP]           = WallyCmdEnd
 };
 
 static void UNUSED SpriteCB_Null7(void)

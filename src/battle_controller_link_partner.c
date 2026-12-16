@@ -95,8 +95,7 @@ static void LinkPartnerHandleEndLinkBattle(void);
 static void LinkPartnerCmdEnd(void);
 
 // const data
-typedef void (*BattleBufferCmd) (void);
-static const BattleBufferCmd sLinkPartnerBufferCommands[CONTROLLER_CMDS_COUNT] =
+static void (*const sLinkPartnerBufferCommands[CONTROLLER_CMDS_COUNT])(void) =
 {
     [CONTROLLER_GETMONDATA]               = LinkPartnerHandleGetMonData,
     [CONTROLLER_GETRAWMONDATA]            = LinkPartnerHandleGetRawMonData,
@@ -154,7 +153,7 @@ static const BattleBufferCmd sLinkPartnerBufferCommands[CONTROLLER_CMDS_COUNT] =
     [CONTROLLER_LINKSTANDBYMSG]           = LinkPartnerHandleLinkStandbyMsg,
     [CONTROLLER_RESETACTIONMOVESELECTION] = LinkPartnerHandleResetActionMoveSelection,
     [CONTROLLER_ENDLINKBATTLE]            = LinkPartnerHandleEndLinkBattle,
-    [CONTROLLER_TERMINATOR_NOP]           = LinkPartnerCmdEnd,
+    [CONTROLLER_TERMINATOR_NOP]           = LinkPartnerCmdEnd
 };
 // code starts here
 

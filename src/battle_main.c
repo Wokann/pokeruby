@@ -1363,7 +1363,6 @@ struct Window gDebugBattlePartyEditorWindow;
 u8 gDebugBattlePartyEditorColumn;
 u8 gDebugBattlePartyEditorRow;
 u8 gDebugBattlePartyEditorMoveSlot;
-extern u8 gBattleBuffersTransferData[];
 
 extern const u16 gDebugBattlePartyFieldData[][5];
 extern const u16 gDebugBattleFirstMoveFieldInitialValue[][5];

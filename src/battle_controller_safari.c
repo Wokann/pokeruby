@@ -81,8 +81,7 @@ static void SafariHandleEndLinkBattle(void);
 static void SafariCmdEnd(void);
 
 // const data
-typedef void (*BattleBufferCmd) (void);
-static const BattleBufferCmd sSafariBufferCommands[CONTROLLER_CMDS_COUNT] =
+static void (*const sSafariBufferCommands[CONTROLLER_CMDS_COUNT])(void) =
 {
     [CONTROLLER_GETMONDATA]               = SafariHandleGetMonData,
     [CONTROLLER_GETRAWMONDATA]            = SafariHandleGetRawMonData,
@@ -140,7 +139,7 @@ static const BattleBufferCmd sSafariBufferCommands[CONTROLLER_CMDS_COUNT] =
     [CONTROLLER_LINKSTANDBYMSG]           = SafariHandleLinkStandbyMsg,
     [CONTROLLER_RESETACTIONMOVESELECTION] = SafariHandleResetActionMoveSelection,
     [CONTROLLER_ENDLINKBATTLE]            = SafariHandleEndLinkBattle,
-    [CONTROLLER_TERMINATOR_NOP]           = SafariCmdEnd,
+    [CONTROLLER_TERMINATOR_NOP]           = SafariCmdEnd
 };
 // code
 

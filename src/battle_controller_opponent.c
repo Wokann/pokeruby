@@ -116,8 +116,7 @@ static void OpponentHandleEndLinkBattle(void);
 static void OpponentCmdEnd(void);
 
 // const data
-typedef void (*BattleBufferCmd) (void);
-static const BattleBufferCmd sOpponentBufferCommands[CONTROLLER_CMDS_COUNT] =
+static void (*const sOpponentBufferCommands[CONTROLLER_CMDS_COUNT])(void) =
 {
     [CONTROLLER_GETMONDATA]               = OpponentHandleGetMonData,
     [CONTROLLER_GETRAWMONDATA]            = OpponentHandleGetRawMonData,
@@ -175,7 +174,7 @@ static const BattleBufferCmd sOpponentBufferCommands[CONTROLLER_CMDS_COUNT] =
     [CONTROLLER_LINKSTANDBYMSG]           = OpponentHandleLinkStandbyMsg,
     [CONTROLLER_RESETACTIONMOVESELECTION] = OpponentHandleResetActionMoveSelection,
     [CONTROLLER_ENDLINKBATTLE]            = OpponentHandleEndLinkBattle,
-    [CONTROLLER_TERMINATOR_NOP]           = OpponentCmdEnd,
+    [CONTROLLER_TERMINATOR_NOP]           = OpponentCmdEnd
 };
 
 static const u8 sUnused[] = {0xB0, 0xB0, 0xC8, 0x98, 0x28, 0x28, 0x28, 0x20};

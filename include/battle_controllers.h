@@ -66,8 +66,19 @@ enum {
     REQUEST_TOUGH_RIBBON_BATTLE,
 };
 
+// Accessors for gBattleControllerExecFlags.
+//
+// These are provided for documentation purposes, to make the battle
+// controller internals and the link communication internals more
+// legible. Several of these have functions that you should call
+// (e.g. MarkBattlerForControllerExec) instead of using these macros
+// directly.
+
 #define MARK_BATTLE_CONTROLLER_ACTIVE_ON_LOCAL(battler) \
    gBattleControllerExecFlags |= gBitTable[battler]
+
+#define MARK_BATTLE_CONTROLLER_IDLE_ON_LOCAL(battler) \
+   gBattleControllerExecFlags &= ~gBitTable[battler]
 
 #define IS_BATTLE_CONTROLLER_ACTIVE_ON_LOCAL(battler) \
    (gBattleControllerExecFlags & gBitTable[battler])
@@ -84,6 +95,12 @@ enum {
 #define MARK_BATTLE_CONTROLLER_IDLE_FOR_PLAYER(battler, playerId) \
    gBattleControllerExecFlags &= ~(gBitTable[battler] << ((playerId) * 4))
 
+#define IS_BATTLE_CONTROLLER_ACTIVE_FOR_PLAYER(battler, playerId) \
+   (gBattleControllerExecFlags & (gBitTable[battler] << ((playerId) * 4)))
+
+// This actually checks if a specific controller is active on any player or if
+// *any* controller is pending sync over link communications, but the macro name
+// can only be so specific before it just gets ridiculous.
 #define IS_BATTLE_CONTROLLER_ACTIVE_OR_PENDING_SYNC_ANYWHERE(battler) \
    (gBattleControllerExecFlags & ( \
       (gBitTable[battler])       \
@@ -92,6 +109,8 @@ enum {
     | (gBitTable[battler] << 8)  \
     | (gBitTable[battler] << 12) \
    ))
+
+// Special arguments for Battle Controller functions.
 
 enum {
    // For commands sent from the core battle engine to a controller.
@@ -231,6 +250,7 @@ struct DisableStruct;
 struct Sprite;
 
 extern struct UnusedControllerStruct gUnusedControllerStruct;
+extern u8 gBattleBuffersTransferData[0x170];
 
 // general functions
 void HandleLinkBattleSetup(void);
@@ -274,7 +294,7 @@ void BtlController_EmitPlayFanfare(u8 bufferId, u16 songId);
 void BtlController_EmitFaintingCry(u8 bufferId);
 void BtlController_EmitIntroSlide(u8 bufferId, u8 environmentId);
 void BtlController_EmitIntroTrainerBallThrow(u8 bufferId);
-void BtlController_EmitDrawPartyStatusSummary(u8 bufferId, struct HpAndStatus *hpAndStatus, u8 flags); //0x30
+void BtlController_EmitDrawPartyStatusSummary(u8 bufferId, struct HpAndStatus *hpAndStatus, u8 flags);
 void BtlController_EmitHidePartyStatusSummary(u8 bufferId);
 void BtlController_EmitEndBounceEffect(u8 bufferId);
 void BtlController_EmitSpriteInvisibility(u8 bufferId, bool8 isInvisible);
