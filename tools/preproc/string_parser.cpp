@@ -204,8 +204,10 @@ void StringParser::RaiseError(const char* format, ...)
 
     std::va_list args;
     va_start(args, format);
-    std::vsnprintf(buffer, bufferSize, format, args);
+    int n = std::vsnprintf(buffer, bufferSize, format, args);
     va_end(args);
+    if (n >= 0 && n < bufferSize && m_pos < m_size && m_buffer[m_pos] != '\0')
+        std::snprintf(buffer + n, bufferSize - n, " before '%.10s'", &m_buffer[m_pos]);
 
     throw std::runtime_error(buffer);
 }
