@@ -83,7 +83,7 @@ void EvoScene_UnusedPrototypeClearTileNibble(u32 row, u8 x);
 bool8 EvoScene_UnusedPrototypeCanUpdatePixel(int row, u8 x);
 
 // iwram common
-MainCallback gCB2_AfterEvolution;
+COMMON_DATA MainCallback gCB2_AfterEvolution = NULL;
 
 // const data
 static const u8 sText_ShedinjaJapaneseName[] = _("ヌケニン");

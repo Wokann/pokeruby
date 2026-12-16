@@ -272,8 +272,6 @@ struct TradeMenuState {
     /*0x08fc*/ u8 filler_08fc[0x704];
 };
 
-struct TradeAnimState *gTradeAnim;
-
 static u8 gUnknown_03000508[8];
 
 struct TradeSummaryCursorState {
@@ -356,7 +354,8 @@ static EWRAM_DATA u8 *sMenuTextTileBuffers[NUM_MENU_TEXT_SPRITES] = {0};
 EWRAM_DATA struct Mail gTradeMail[PARTY_SIZE] = {0};
 EWRAM_DATA u8 gSelectedTradeMonPositions[2] = {0};
 
-struct TradeMenuState *gTradeMenu;
+COMMON_DATA struct TradeMenuState *gTradeMenu = NULL;
+COMMON_DATA struct TradeAnimState *gTradeAnim = NULL;
 
 #include "data/trade.h"
 

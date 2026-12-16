@@ -288,8 +288,9 @@ $(BUILD_DIR)/sym_ewram.ld: sym_ewram.txt $(RAMSCRGEN)
 	$(CPP) -P $(CPPFLAGS) $< -o $(@:.ld=.txt)
 	$(RAMSCRGEN) ewram_data $(@:.ld=.txt) $(GAME_LANGUAGE) > $@
 
-$(BUILD_DIR)/sym_common.ld: sym_common.txt
-	$(CPP) -P $(CPPFLAGS) $< -o $@
+$(BUILD_DIR)/sym_common.ld: sym_common.txt $(C_OBJECTS) $(RAMSCRGEN)
+	$(CPP) -P $(CPPFLAGS) $< -o $(@:.ld=.txt)
+	$(RAMSCRGEN) COMMON $(@:.ld=.txt) $(GAME_LANGUAGE) -c $(BUILD_DIR)/src,common_syms > $@
 
 $(C_OBJECTS): $(BUILD_DIR)/%.o: %.c
 	@echo "$(CC1) <flags> -o $@ $<"

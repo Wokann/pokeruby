@@ -118,18 +118,18 @@ static void CalculateMonAnimMovementEnd(void);
 EWRAM_DATA static struct CompressedSpritePalette sPokeblockSpritePal = {0};
 
 // IWRAM common
-struct Sprite* gPokeblockFeedMonSpritePtr;
-u16 gPokeblockFeedMonSpecies;
-bool8 gPokeblockMonNotFlipped;
-u8 gPokeblockFeedMonSpriteId;
-u8 gPokeblockFeedMonNature;
-u16 gPokeblockFeedMonAnimLength;
-u8 gPokeblockFeedUnused0;
-u8 gPokeblockFeedMonAnimRunState;
-u8 gPokeblockFeedMonAnimId;
-struct Sprite gPokeblockFeedSavedMonSprite;
-u16 gPokeblockFeedTimer;
-struct PokeblockFeedAnim gPokeblockFeedAnimData;
+COMMON_DATA struct Sprite *gPokeblockFeedMonSpritePtr = NULL;
+COMMON_DATA u16 gPokeblockFeedMonSpecies = 0;
+COMMON_DATA bool8 gPokeblockMonNotFlipped = 0;
+COMMON_DATA u8 gPokeblockFeedMonSpriteId = 0;
+COMMON_DATA u8 gPokeblockFeedMonNature = 0;
+COMMON_DATA u16 gPokeblockFeedMonAnimLength = 0;
+COMMON_DATA u8 gPokeblockFeedUnused0 = 0;
+COMMON_DATA u8 gPokeblockFeedMonAnimRunState = 0;
+COMMON_DATA u8 gPokeblockFeedMonAnimId = 0;
+COMMON_DATA struct Sprite gPokeblockFeedSavedMonSprite = {0};
+COMMON_DATA u16 gPokeblockFeedTimer = 0;
+COMMON_DATA struct PokeblockFeedAnim gPokeblockFeedAnimData = {0};
 
 // rodata
 

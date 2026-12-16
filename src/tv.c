@@ -153,7 +153,7 @@ struct OutbreakPokemon
 };
 
 
-s8 sCurTVShowSlot;
+COMMON_DATA s8 sCurTVShowSlot = 0;
 
 
 

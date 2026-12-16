@@ -23,6 +23,7 @@ SECTIONS {
 
         src/m4a.o(.bss.code);
 
+        src/*.o(common_data);
         *(COMMON);
         end = .;
         . = 0x8000;

@@ -19,7 +19,7 @@
 #include "task.h"
 #include "trader.h"
 
-struct BardSong gBardSong;
+COMMON_DATA struct BardSong gBardSong = {0};
 
 EWRAM_DATA static u16 sUnusedPitchTableIndex = 0;  // Written by Task_BardSong but never read.
 

@@ -192,8 +192,8 @@ static EWRAM_DATA u16 sLastSelectedPokemon = 0;
 static EWRAM_DATA u8 sPokeBallRotation = 0;
 static EWRAM_DATA struct PokedexListItem *sPokedexListItem = NULL;
 
-u8 gUnusedPokedexU8;
-IntrCallback gPokedexVBlankCB;
+COMMON_DATA u8 gUnusedPokedexU8 = 0;
+COMMON_DATA IntrCallback gPokedexVBlankCB = NULL;
 
 static u8 LoadSearchMenu(void);
 static void EraseAndPrintSearchTextBox(const u8 *str);

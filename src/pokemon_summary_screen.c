@@ -147,7 +147,7 @@ static u8 *SummaryScreen_CopyColoredString(u8 *, const u8 *, u8);
 static void PrintGenderSymbol(struct Pokemon *, u8, u8);
 static void SummaryScreen_PrintColoredText(const u8 *, u8, u8, u8);
 
-TaskFunc gSavedTaskFuncForLinkRecvQueueSpace;
+COMMON_DATA TaskFunc gSavedTaskFuncForLinkRecvQueueSpace = NULL;
 
 #define sSpriteIds (&gSharedMem[0x1A000])
 

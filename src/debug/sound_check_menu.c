@@ -56,9 +56,9 @@ static EWRAM_DATA int sSoundTestParams[CRY_TEST_COUNT] = {0};
 static EWRAM_DATA bool8 sDriverTestReverseCry = FALSE;
 static EWRAM_DATA bool8 sDriverTestStereo = FALSE;
 
-u16 gSoundTestCryNum;
+COMMON_DATA struct MusicPlayerInfo *gSoundCheckCryPlayer = NULL;
 
-struct MusicPlayerInfo *gSoundCheckCryPlayer;
+COMMON_DATA u16 gSoundTestCryNum = 0;
 
 void Task_InitSoundCheckMenu(u8);
 void Task_DrawSoundCheckMenuValues(u8);

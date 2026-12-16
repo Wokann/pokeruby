@@ -8,7 +8,7 @@ EWRAM_DATA u8 gStringVar2[0x100] = {0};
 EWRAM_DATA u8 gStringVar3[0x100] = {0};
 EWRAM_DATA u8 gStringVar4[0x100] = {0};
 
-u8 sUnknownStringVar[16];
+COMMON_DATA u8 sUnknownStringVar[16] = {0};
 
 const u8 gText_EmptyString[] = _("");
 const u8 gRightPointingTriangleString[] = _("▶");

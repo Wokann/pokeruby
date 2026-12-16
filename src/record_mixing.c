@@ -29,7 +29,7 @@
 
 static EWRAM_DATA struct RecordMixingDaycareMail sRecordMixMail = {0};
 
-u32 gRecordStructSize;
+COMMON_DATA u32 gRecordStructSize = 0;
 
 static bool8 sReadyToReceive;
 static u8 sBattleTowerPlayerIndices[MAX_LINK_PLAYERS];

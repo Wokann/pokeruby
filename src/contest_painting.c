@@ -22,11 +22,11 @@ static u16 sMosaicVal;
 static u16 sFadeCounter;
 static bool8 sVarsInitialized;
 
-u16 (*gContestMonPixels)[][32];
-struct ImageProcessingContext gImageProcessingContext;
-u8 sCaptionBuffer[76];
-struct ContestWinner *gContestPaintingWinner;
-u16 *gContestPaintingMonPalette;
+COMMON_DATA u16 (*gContestMonPixels)[][32] = NULL;
+COMMON_DATA struct ImageProcessingContext gImageProcessingContext = {0};
+COMMON_DATA u8 sCaptionBuffer[76] = {0};
+COMMON_DATA struct ContestWinner *gContestPaintingWinner = NULL;
+COMMON_DATA u16 *gContestPaintingMonPalette = NULL;
 
 static const u16 sPictureFramePalettes[] = INCGFX_U16("graphics/picture_frame/bg.pal", ".gbapal");
 static const u32 sPictureFrameTiles_Cool[] = INCGFX_U32("graphics/picture_frame/cool.png", ".4bpp.rl");

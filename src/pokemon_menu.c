@@ -136,8 +136,8 @@ EWRAM_DATA static u8 sPokeMenuOptionsNo = 0;
 EWRAM_DATA static u8 sPokeMenuOptionsOrder[8] = {0}; // 4 possible field moves and 4 default options
 
 // iwram common
-u8 gMonMenuSelection;
-MainCallback gPostMenuFieldCallback;
+COMMON_DATA u8 gMonMenuSelection = 0;
+COMMON_DATA MainCallback gPostMenuFieldCallback = NULL;
 
 // const data
 
