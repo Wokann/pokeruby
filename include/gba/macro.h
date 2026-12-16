@@ -213,7 +213,7 @@
 #define DmaFillDefvars(dmaNum, value, dest, size, bit) \
 {                                                      \
     void *_dest = (void *)(dest);                      \
-    u32 _size = (u##bit)(size);                        \
+    u32 _size = size;                                  \
     DmaFill##bit(dmaNum, value, _dest, _size);         \
 }
 
