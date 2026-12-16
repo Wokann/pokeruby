@@ -3824,6 +3824,12 @@ extern const u8 gTrainerPalette_MagmaAdminM[];
 extern const u8 gTrainerPalette_UnusedAqua[];
 extern const u8 gTrainerPalette_Wallace[];
 
+#if DEBUG
+extern const u8 gDebugBattleCharmap_Gfx_lz[];
+extern const u8 gDebugBattleCharmap_Tilemap_lz[];
+extern const u8 gDebugBattleCharmap_Pal_lz[];
+#endif
+
 extern const u16 gBattleInterfaceStatusIcons_DynPal[];
 extern const u8 gIntroCopyright_Tilemap[];
 

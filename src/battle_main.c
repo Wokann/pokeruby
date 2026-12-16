@@ -1368,10 +1368,6 @@ extern const u16 gDebugBattlePartyFieldData[][5];
 extern const u16 gDebugBattleFirstMoveFieldInitialValue[][5];
 extern const u32 gDebugBattleMoveCursorTilemapOffsets[][4];
 
-extern const u8 gDebugBattleCharmap_Gfx_lz[];
-extern const u8 gDebugBattleCharmap_Tilemap_lz[];
-extern const u8 gDebugBattleCharmap_Pal_lz[];
-
 void CB2_StartDebugBattlePartyEditor(void)
 {
     ResetDebugBattlePartyData();

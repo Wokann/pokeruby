@@ -397,7 +397,7 @@ void CreateOrUpdatePokenavPortraitSprite(u8);
 void CreateConditionPartyPokeballIndicators(void);
 void LoadConditionSparkles(void);
 void InitPartyConditionListParameters(void);
-void ConditionGraph_Update(struct UCoords16*);
+void ConditionGraph_Update(struct UCoords16 *positions);
 void CalcPokeblockConditionGraphPositions(u8 *, struct UCoords16 *);
 void ConditionGraph_DrawAtYOffset(u8);
 void CB2_InitPokeNav(void);
