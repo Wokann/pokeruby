@@ -80,10 +80,12 @@ SUPER_RE    = A0
 '?'         = AC
 '.'         = AD
 '-'         = AE
+'·'         = AF
 '…'         = B0
 '“'         = B1
 '”'         = B2
 '‘'         = B3
+'’'         = B4
 '\''         = B4
 '♂'         = B5
 '♀'         = B6
@@ -151,7 +153,8 @@ SUPER_RE    = A0
 'ä'         = F4
 'ö'         = F5
 'ü'         = F6
-@ Arrows at F7-FA are duplicates of 79-7C. Unused?
+@ In Latin font 3, the glyphs at F7-FA duplicate the arrows at 79-7C.
+@ FA is a scroll prompt in text.
 TALL_PLUS   = FC 0C FB
 '$'         = FF
 
@@ -325,7 +328,7 @@ TALL_PLUS   = FC 0C FB
 '？' = AC
 '。' = AD
 'ー' = AE
-'·' = AF
+'⋯' = B0
 '‥' = B0
 
 STRING = FD
