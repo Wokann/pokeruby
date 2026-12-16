@@ -6,7 +6,6 @@
 #include "overworld.h"
 #include "party_menu.h"
 #include "pokemon.h"
-#include "pokemon_menu.h"
 #include "fldeff.h"
 #include "script.h"
 #include "task.h"

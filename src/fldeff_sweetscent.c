@@ -6,7 +6,6 @@
 #include "field_player_avatar.h"
 #include "palette.h"
 #include "party_menu.h"
-#include "pokemon_menu.h"
 #include "fldeff.h"
 #include "script.h"
 #include "sound.h"

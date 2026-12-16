@@ -200,6 +200,7 @@ extern MainCallback gPostMenuFieldCallback;
 extern void (*gPokemonItemUseCallback)(u8 taskId, u16 itemId, TaskFunc task);
 extern u8 gPartyMenuActionResult;
 extern u8 gSelectedMonPartyId;
+extern u8 gMonMenuSelection;
 extern u8 gPartyMenuMessage_IsPrinting;
 extern u16 gPartyMenuItemId;
 extern u8 gSelectedOrderFromParty[FRONTIER_PARTY_SIZE];
@@ -208,7 +209,18 @@ extern u8 gBattlePartyCurrentOrder[PARTY_SIZE / 2];
 #if DEBUG
 extern const u8 gDebugEnigmaBerryItemEffect[];
 extern const u8 gDebugText_ExecutionCountAndTime[];
+void Debug_TryUseWaterfall(void);
+void Debug_CopyLastThreePartyMonsToMultiPartnerParty(void);
 #endif
+
+void HandleDefaultPartyMenu(u8 taskId);
+void SetTaskToWaitForLinkRecvQueueSpace(u32 taskId);
+void DrawPartyPopupMenu(u8 left, u8 top, u8 width, u8 noOfOptions, const struct MenuAction2 *menuActions, const u8 *order);
+void DoPokemonMenu_Switch(u8 taskId);
+void Task_HandlePartyMenuItemUseInput(u8 taskId);
+void Task_ExitPartyMenuToBag(u8 taskId);
+void CB2_ReturnToPartyMenuWhileLearningMove(void);
+void CB2_GiveHoldItem(void);
 
 void HandleBattlePartyMenu(u8 taskId);
 bool8 SetUpBattlePartyMenu(void);
@@ -233,5 +245,14 @@ void MoveDeleterChooseMoveToForget(void);
 void GetNumMovesSelectedMonHas(void);
 void BufferMoveDeleterNicknameAndMove(void);
 void MoveDeleterForgetMove(void);
+
+void InitChooseHalfPartyForBattle(void);
+void InitChooseBattleTowerParty(void);
+bool8 SetupBattleTowerPartyMenu(void);
+void HandleBattleTowerPartyMenu(u8 taskId);
+bool8 SetupLinkMultiBattlePartyMenu(void);
+void Task_InitMultiPartnerPartySlideIn(u8 taskId);
+void HandleDaycarePartyMenu(u8 taskId);
+void StartPartyMenuExitToField(u8 taskId);
 
 #endif // GUARD_PARTY_MENU_H

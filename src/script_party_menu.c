@@ -1,7 +1,6 @@
 #include "global.h"
 #include "constants/rgb.h"
 #include "constants/moves.h"
-#include "choose_party.h"
 #include "contest.h"
 #include "data.h"
 #include "event_data.h"
