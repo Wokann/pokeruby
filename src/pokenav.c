@@ -29,6 +29,22 @@
 #include "graphics.h"
 #include "constants/rgb.h"
 
+static u8 * CopyConditionMonNameGender(u8 * str, u16 listId, u8 sp4);
+static void CreateMovingBgDotsTask(void);
+static void InitConditionSparkles(u8 count, bool8 allowFirstShowAll);
+static void InitListItems(void);
+static void InitMenuOptionGlow(void);
+static bool8 LoadNewSelection_CancelToMon(void);
+static bool8 LoadNewSelection_MonToCancel(void);
+static bool8 LoadNewSelection_MonToMon(void);
+static void LoadPokenavOptionPalettes(u8 menuType);
+static void MoveListWindow(s16 delta);
+static void PrintListItems(u16 topIndex, u16 printStart, u16 numItems);
+static void ResetBldCnt(void);
+static void ShowAllConditionSparkles(void);
+static void SpriteCB_OptionSlide(struct Sprite *sprite);
+static void UpdateConditionGraphMenuWindows(u16 bufferIndex);
+
 // Static type declarations
 
 #define RIBBONS_PER_ROW 9
@@ -498,7 +514,7 @@ void Task_MoveBgDots(u8 taskId)
     }
 }
 
-void CreateMovingBgDotsTask(void)
+static void CreateMovingBgDotsTask(void)
 {
     gPokenavState->bg3ScrollOffset = 0;
     gPokenavState->bg3ScrollFrameCounter = 0;
@@ -916,7 +932,7 @@ void ConditionGraph_InitWindow(void)
     REG_WINOUT = (WINOUT_WIN01_BG_ALL | WINOUT_WIN01_OBJ) & ~WINOUT_WIN01_BG2;
 }
 
-void UpdateConditionGraphMenuWindows(u16 bufferIndex)
+static void UpdateConditionGraphMenuWindows(u16 bufferIndex)
 {
     Menu_PrintText(gPokenavState->nameText[bufferIndex], 13, 1);
 
@@ -1064,7 +1080,7 @@ bool8 LoadPokenavListScreenStep(void)
     return TRUE;
 }
 
-void MoveListWindow(s16 delta)
+static void MoveListWindow(s16 delta)
 {
     s16 tilemapRow;
     s16 listIndex;
@@ -1183,7 +1199,7 @@ void ClearTrainerEyesListStats(void)
     Menu_EraseWindowRect(0, 9, 11, 16);
 }
 
-void InitListItems(void)
+static void InitListItems(void)
 {
     s16 visibleRowCount = (gPokenavState->lastVisibleListIndex - gPokenavState->windowTopIndex) + 1;
     if (visibleRowCount < POKENAV_LIST_ROWS)
@@ -1197,7 +1213,7 @@ bool8 LoadPokenavListRowsStep(void)
     return PrintPokenavListRowStep();
 }
 
-void PrintListItems(u16 topIndex, u16 printStart, u16 numItems)
+static void PrintListItems(u16 topIndex, u16 printStart, u16 numItems)
 {
     gPokenavState->printIndex = topIndex;
     gPokenavState->listTilemapRowToDraw = printStart;
@@ -2081,7 +2097,7 @@ void DisableMenuOptionHighlightWindow(void)
     REG_DISPCNT &= ~DISPCNT_WIN0_ON;
 }
 
-void InitMenuOptionGlow(void)
+static void InitMenuOptionGlow(void)
 {
     if (!gPokenavState->menuOptionBlendMode)
     {
@@ -2120,13 +2136,13 @@ void StartSelectedMenuOptionFadeOut(void)
     }
 }
 
-void ResetBldCnt(void)
+static void ResetBldCnt(void)
 {
     gPokenavState->menuOptionBlendMode = 0;
     REG_BLDCNT = BLDCNT_EFFECT_NONE;
 }
 
-void SpriteCB_OptionSlide(struct Sprite *sprite)
+static void SpriteCB_OptionSlide(struct Sprite *sprite)
 {
     sprite->x -= 8;
     if (sprite->x <= sprite->data[2])
@@ -2260,7 +2276,7 @@ void LoadMenuOptionSpriteSheet(u8 menuType)
     LoadSpriteSheet(&gPokenavState->menuOptionSpriteSheet);
 }
 
-void LoadPokenavOptionPalettes(u8 menuType)
+static void LoadPokenavOptionPalettes(u8 menuType)
 {
     struct SpritePalette spritePalette;
 
@@ -3381,7 +3397,7 @@ void SpriteCB_ConditionSparkle(struct Sprite *sprite)
     }
 }
 
-void InitConditionSparkles(u8 count, bool8 allowFirstShowAll)
+static void InitConditionSparkles(u8 count, bool8 allowFirstShowAll)
 {
     u16 i;
 
@@ -3409,7 +3425,7 @@ void InitConditionSparkles(u8 count, bool8 allowFirstShowAll)
     }
 }
 
-void ShowAllConditionSparkles(void)
+static void ShowAllConditionSparkles(void)
 {
     u16 i;
 
@@ -4018,7 +4034,7 @@ bool8 UpdateConditionGraphMonScroll(void)
     return gPokenavState->loadNewSelection();
 }
 
-bool8 LoadNewSelection_CancelToMon(void)
+static bool8 LoadNewSelection_CancelToMon(void)
 {
     switch (gPokenavState->helperState)
     {
@@ -4041,7 +4057,7 @@ bool8 LoadNewSelection_CancelToMon(void)
     return TRUE;
 }
 
-bool8 LoadNewSelection_MonToCancel(void)
+static bool8 LoadNewSelection_MonToCancel(void)
 {
     switch (gPokenavState->helperState)
     {
@@ -4060,7 +4076,7 @@ bool8 LoadNewSelection_MonToCancel(void)
     return TRUE;
 }
 
-bool8 LoadNewSelection_MonToMon(void)
+static bool8 LoadNewSelection_MonToMon(void)
 {
     switch (gPokenavState->helperState)
     {
@@ -4741,7 +4757,7 @@ bool8 BuildRibbonsMonListStep(void)
     return TRUE;
 }
 
-u8 * CopyConditionMonNameGender(u8 * str, u16 listId, u8 sp4)
+static u8 * CopyConditionMonNameGender(u8 * str, u16 listId, u8 sp4)
 {
     u8 * dest = str;
     u8 boxId = gPokenavState->monData[listId].boxId;

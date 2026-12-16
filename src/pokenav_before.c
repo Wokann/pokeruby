@@ -109,6 +109,18 @@ enum {
     POKENAV_SCREEN_TRAINER_EYES,
 };
 
+static void CB2_Pokenav(void);
+static void HandleConditionMenuInput(void);
+static void HandleConditionSearchInput(void);
+static void HandleConditionSearchMenuInput(void);
+static void HandleRegionMapInput(void);
+static void HandleRibbonsMonListInput(void);
+static void InitPokenavResources(void);
+static void RibbonsMonMenu_ReturnToMainMenu(void);
+static void RibbonsSummaryHandleInput(void);
+static bool8 UpdateMenuCursorPos(void);
+static void VBlankCB_Pokenav(void);
+
 static void (*sPokenavCallbackBeforeLinkWait)(void);
 
 struct PokenavState *const gPokenavState = (struct PokenavState *)gSharedMem;
@@ -1185,7 +1197,7 @@ void CB2_ContinueInitPokeNav(void)
         CB2_InitPokeNav();
 }
 
-void InitPokenavResources(void)
+static void InitPokenavResources(void)
 {
     u16 i;
 
@@ -1221,7 +1233,7 @@ void InitPokenavMenuOptions(void)
     gPokenavState->mainMenuItemIds[POKENAV_MENUITEM_SWITCH_OFF] = POKENAV_MENUITEM_SWITCH_OFF + 1;
 }
 
-void VBlankCB_Pokenav(void)
+static void VBlankCB_Pokenav(void)
 {
     LoadOam();
     ProcessSpriteCopyRequests();
@@ -1261,7 +1273,7 @@ void VBlankCB_PokenavSpritesOnly(void)
     ProcessSpriteCopyRequests();
 }
 
-void CB2_Pokenav(void)
+static void CB2_Pokenav(void)
 {
     gPokenavState->currentMenuCb1();
     AnimateSprites();
@@ -1656,7 +1668,7 @@ void OpenPokenavRegionMap(void)
     }
 }
 
-void HandleRegionMapInput(void)
+static void HandleRegionMapInput(void)
 {
     switch (gPokenavState->callbackStep)
     {
@@ -1748,7 +1760,7 @@ void OpenPokenavConditionMenu(void)
     }
 }
 
-void HandleConditionMenuInput(void)
+static void HandleConditionMenuInput(void)
 {
     switch (gPokenavState->callbackStep)
     {
@@ -1901,7 +1913,7 @@ void RestorePokenavConditionMenu(void)
     }
 }
 
-void HandleConditionSearchMenuInput(void)
+static void HandleConditionSearchMenuInput(void)
 {
     switch (gPokenavState->callbackStep)
     {
@@ -2181,7 +2193,7 @@ void OpenConditionSearchResults(void)
     }
 }
 
-void HandleConditionSearchInput(void)
+static void HandleConditionSearchInput(void)
 {
     switch (gPokenavState->callbackStep)
     {
@@ -2672,7 +2684,7 @@ void OpenRibbonsMonList(void)
     }
 }
 
-void HandleRibbonsMonListInput(void)
+static void HandleRibbonsMonListInput(void)
 {
     switch (gPokenavState->callbackStep)
     {
@@ -2722,7 +2734,7 @@ void HandleRibbonsMonListInput(void)
 #endif
 }
 
-void RibbonsMonMenu_ReturnToMainMenu(void)
+static void RibbonsMonMenu_ReturnToMainMenu(void)
 {
     switch (gPokenavState->callbackStep)
     {
@@ -2807,7 +2819,7 @@ void OpenRibbonsSummaryMenu(void)
     }
 }
 
-void RibbonsSummaryHandleInput(void)
+static void RibbonsSummaryHandleInput(void)
 {
     switch (gPokenavState->callbackStep)
     {
@@ -3339,7 +3351,7 @@ bool8 UpdateMainMenuCursorPos(void)
     return FALSE;
 }
 
-bool8 UpdateMenuCursorPos(void)
+static bool8 UpdateMenuCursorPos(void)
 {
     if (JOY_NEW(DPAD_UP))
     {
