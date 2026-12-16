@@ -69,7 +69,7 @@ static void CB2_InitTrainerCard(void);
 static void CB2_TrainerCard(void);
 static void VblankCb_TrainerCard(void);
 static void TrainerCard_InitScreenForPlayer(MainCallback callback);
-static void TrainerCard_InitScreenForLinkPlayer(u8 playerIndex, MainCallback callback);
+static void TrainerCard_InitScreenForLinkPlayer(u8 cardId, MainCallback callback);
 void TrainerCard_FillTrainerCardStruct(void);
 static void Task_TrainerCardData(u8);
 static u32 GetCappedGameStat(u8 statId, u32 maxValue);
@@ -224,14 +224,14 @@ void ShowPlayerTrainerCard(MainCallback callback)
     sData->language = GAME_LANGUAGE;
 }
 
-void ShowTrainerCardInLink(u8 playerIndex, MainCallback callback)
+void ShowTrainerCardInLink(u8 cardId, MainCallback callback)
 {
 #if DEBUG
     sDebugTrainerCardMode = FALSE;
 #endif
-    TrainerCard_InitScreenForLinkPlayer(playerIndex, callback);
+    TrainerCard_InitScreenForLinkPlayer(cardId, callback);
     SetMainCallback2(CB2_InitTrainerCard);
-    sData->language = gLinkPlayers[gLinkPlayerObjectEvents[playerIndex].linkPlayerId].language;
+    sData->language = gLinkPlayers[gLinkPlayerObjectEvents[cardId].linkPlayerId].language;
 }
 
 #if DEBUG
@@ -338,13 +338,13 @@ static void TrainerCard_InitScreenForPlayer(MainCallback callback)
     StoreWordInTwoHalfwords(&task->data[TD_CALLBACK], (u32)callback);
 }
 
-static void TrainerCard_InitScreenForLinkPlayer(u8 playerIndex, MainCallback callback)
+static void TrainerCard_InitScreenForLinkPlayer(u8 cardId, MainCallback callback)
 {
     u8 taskId = CreateTask(Task_TrainerCardData, 0xFF);
 
     struct Task *task = &gTasks[taskId];
     task->data[TD_SHOWING_LINK_CARD] = TRUE;
-    task->data[TD_CARD_INDEX] = playerIndex;
+    task->data[TD_CARD_INDEX] = cardId;
     StoreWordInTwoHalfwords(&task->data[TD_CALLBACK], (u32)callback);
 }
 

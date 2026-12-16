@@ -31,7 +31,7 @@ struct TrainerCard {
 };
 
 void ShowPlayerTrainerCard(void (*callback)(void));
-void ShowTrainerCardInLink(u8 playerIndex, void (*callback)(void));
+void ShowTrainerCardInLink(u8 cardId, void (*callback)(void));
 void TrainerCard_GenerateCardForPlayer(struct TrainerCard *);
 u8 GetTrainerCardStars(u8 cardId);
 void Debug_ShowPlayerTrainerCard(void (*)(void));
