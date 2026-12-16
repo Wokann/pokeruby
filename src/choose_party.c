@@ -31,7 +31,7 @@ enum {
 
 #define tActionType data[4]
 
-EWRAM_DATA u8 gSelectedOrderFromParty[FRONTIER_PARTY_SIZE] = {0};
+EWRAM_DATA union BattleMessageOrPartyOrder gBattleMessageOrPartyOrder = {0};
 
 static void ClearSelectedPartyOrder(void);
 static bool8 GetBattleEntryEligibility(struct Pokemon *mon);

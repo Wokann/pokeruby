@@ -135,6 +135,9 @@ extern u8 gSharedMem[];
 #define gReshowHelperState              (gSharedMem[0x1FFFE])
 #define gReshowMainState                (gSharedMem[0x1FFFF])
 
+// berry_tag_screen.c
+#define eBerryTagScreen                 (*(struct BerryTagScreenStruct *)gSharedMem)
+
 // item_menu.c
 #define ewramBagSetupStep               (gSharedMem[0x1FFFF])
 
