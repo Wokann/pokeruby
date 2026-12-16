@@ -86,7 +86,7 @@ VerdanturfTown_ContestLobby_Movement_ReceptionistFacePlayer:: @ 8153E35
 VerdanturfTown_ContestLobby_EventScript_ContestWinner1:: @ 8153E37
 	lockall
 	fadescreen FADE_TO_BLACK
-	showcontestpainting 1
+	showcontestpainting CONTEST_WINNER_NORMAL
 	releaseall
 	end
 
