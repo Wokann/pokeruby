@@ -50,4 +50,4 @@ void ApplyImageProcessingEffects(struct ImageProcessingContext *context);
 void ApplyImageProcessingQuantization(struct ImageProcessingContext *context);
 void ConvertImageProcessingToGBA(struct ImageProcessingContext *context);
 
-#endif // GUARD_IMAGE_PROCESSING_EFFECTS_H
+#endif
