@@ -20,6 +20,7 @@
 #include "constants/field_weather.h"
 #include "constants/flags.h"
 #include "constants/game_stat.h"
+#include "constants/item.h"
 #include "constants/items.h"
 #include "constants/heal_locations.h"
 #include "constants/layouts.h"
