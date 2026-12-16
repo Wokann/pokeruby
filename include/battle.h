@@ -188,7 +188,7 @@ struct AI_ThinkingStruct /* 0x2016800 */
 
 struct BattleHistory
 {
-    /*0x00*/ u16 usedMoves[2][8]; // 0xFFFF means move not used (confuse self hit, etc)
+    /*0x00*/ u16 usedMoves[MAX_BATTLERS_COUNT / 2][8]; // 0xFFFF means move not used (confuse self hit, etc)
     /*0x20*/ u8 abilities[MAX_BATTLERS_COUNT / 2];
     /*0x22*/ u8 itemEffects[MAX_BATTLERS_COUNT / 2];
     /*0x24*/ u16 trainerItems[MAX_BATTLERS_COUNT];
@@ -260,7 +260,7 @@ struct LinkBattlerHeader
 union MultiBuffers
 {
     struct LinkBattlerHeader linkBattlerHeader;
-    struct MultiPartnerMenuPokemon multiBattleMons[3];
+    struct MultiPartnerMenuPokemon multiBattleMons[MULTI_PARTY_SIZE];
 };
 
 #define BATTLE_BUFFER_LINK_SIZE 0x1000
@@ -386,7 +386,7 @@ struct BattleStruct /* 0x2000000 */
     /*0x160FD*/ u8 debugAutoActionState;
     /*0x160FE*/ u8 debugAutoActionDelay;
     /*0x160FF*/ u8 unk160FF;
-	/*0x16100*/ u16 lastTakenMoveFrom[2 * 4];
+	/*0x16100*/ u16 lastTakenMoveFrom[MAX_BATTLERS_COUNT * (MAX_BATTLERS_COUNT / 2)]; // [target][attacker flank]
     /*0x16110*/ u8 wishPerishSongState;
     /*0x16111*/ u8 wishPerishSongBattlerId;
     /*0x16112*/ u8 multihitMoveEffect;
