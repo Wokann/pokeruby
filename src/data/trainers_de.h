@@ -8,9 +8,9 @@ const struct Trainer gTrainers[] = {
         .trainerName = _(""),
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
-        .aiFlags = 0x0,
+        .aiFlags = 0,
         .partySize = 0,
-        .party = {.NoItemDefaultMoves = NULL }
+        .party = {.NoItemDefaultMoves = NULL},
     },
 
     [TRAINER_ARCHIE_1] =
@@ -22,7 +22,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_SUPER_POTION, ITEM_SUPER_POTION, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY | AI_SCRIPT_TRY_TO_FAINT,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Archie1),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Archie1),
     },
 
     [TRAINER_GRUNT_AQUA_HIDEOUT_1] =
@@ -34,7 +34,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_GruntAquaHideout1),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_GruntAquaHideout1),
     },
 
     [TRAINER_GRUNT_AQUA_HIDEOUT_2] =
@@ -46,7 +46,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_GruntAquaHideout2),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_GruntAquaHideout2),
     },
 
     [TRAINER_GRUNT_AQUA_HIDEOUT_3] =
@@ -58,7 +58,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_GruntAquaHideout3),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_GruntAquaHideout3),
     },
 
     [TRAINER_GRUNT_AQUA_HIDEOUT_4] =
@@ -70,7 +70,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_GruntAquaHideout4),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_GruntAquaHideout4),
     },
 
     [TRAINER_AQUA_GRUNT_SEAFLOOR_CAVERN_1] =
@@ -82,7 +82,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_GruntSeafloorCavern1),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_GruntSeafloorCavern1),
     },
 
     [TRAINER_AQUA_GRUNT_SEAFLOOR_CAVERN_2] =
@@ -94,7 +94,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_GruntSeafloorCavern2),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_GruntSeafloorCavern2),
     },
 
     [TRAINER_AQUA_GRUNT_SEAFLOOR_CAVERN_3] =
@@ -106,7 +106,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_GruntSeafloorCavern3),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_GruntSeafloorCavern3),
     },
 
     [TRAINER_GRUNT_8] =
@@ -118,7 +118,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Grunt8),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Grunt8),
     },
 
     [TRAINER_AQUA_GRUNT_PETALBURG_WOODS] =
@@ -130,7 +130,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_GruntPetalburgWoods),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_GruntPetalburgWoods),
     },
 
     [TRAINER_GRUNT_10] =
@@ -142,7 +142,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Grunt10),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Grunt10),
     },
 
     [TRAINER_GRUNT_11] =
@@ -154,7 +154,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Grunt11),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Grunt11),
     },
 
     [TRAINER_GRUNT_12] =
@@ -166,7 +166,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Grunt12),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Grunt12),
     },
 
     [TRAINER_AQUA_GRUNT_MT_CHIMNEY_2] =
@@ -178,7 +178,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_AquaGruntMtChimney2),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_AquaGruntMtChimney2),
     },
 
     [TRAINER_GRUNT_14] =
@@ -190,7 +190,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Grunt14),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Grunt14),
     },
 
     [TRAINER_AQUA_GRUNT_RUSTURF_TUNNEL] =
@@ -202,7 +202,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_GruntRusturfTunnel),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_GruntRusturfTunnel),
     },
 
     [TRAINER_AQUA_GRUNT_WEATHER_INST_1] =
@@ -214,7 +214,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_GruntWeatherInst1),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_GruntWeatherInst1),
     },
 
     [TRAINER_AQUA_GRUNT_WEATHER_INST_2] =
@@ -226,7 +226,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_GruntWeatherInst2),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_GruntWeatherInst2),
     },
 
     [TRAINER_AQUA_GRUNT_WEATHER_INST_3] =
@@ -238,7 +238,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_GruntWeatherInst3),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_GruntWeatherInst3),
     },
 
     [TRAINER_AQUA_GRUNT_MUSEUM_1] =
@@ -250,7 +250,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_GruntMuseum1),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_GruntMuseum1),
     },
 
     [TRAINER_AQUA_GRUNT_MUSEUM_2] =
@@ -262,7 +262,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_GruntMuseum2),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_GruntMuseum2),
     },
 
     [TRAINER_GRUNT_21] =
@@ -274,7 +274,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Grunt21),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Grunt21),
     },
 
     [TRAINER_GRUNT_MT_PYRE_1] =
@@ -286,7 +286,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_GruntMtPyre1),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_GruntMtPyre1),
     },
 
     [TRAINER_GRUNT_MT_PYRE_2] =
@@ -298,7 +298,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_GruntMtPyre2),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_GruntMtPyre2),
     },
 
     [TRAINER_GRUNT_MT_PYRE_3] =
@@ -310,7 +310,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_GruntMtPyre3),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_GruntMtPyre3),
     },
 
     [TRAINER_AQUA_GRUNT_WEATHER_INST_4] =
@@ -322,7 +322,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_GruntWeatherInst4),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_GruntWeatherInst4),
     },
 
     [TRAINER_GRUNT_AQUA_HIDEOUT_5] =
@@ -334,7 +334,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_GruntAquaHideout5),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_GruntAquaHideout5),
     },
 
     [TRAINER_GRUNT_AQUA_HIDEOUT_6] =
@@ -346,7 +346,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_GruntAquaHideout6),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_GruntAquaHideout6),
     },
 
     [TRAINER_ANONYMOUS_1] =
@@ -358,7 +358,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY | AI_SCRIPT_TRY_TO_FAINT,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Anonymous1),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Anonymous1),
     },
 
     [TRAINER_MATT] =
@@ -370,7 +370,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_SUPER_POTION, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY | AI_SCRIPT_TRY_TO_FAINT,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Matt),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Matt),
     },
 
     [TRAINER_MATT_MT_CHIMNEY] =
@@ -382,7 +382,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY | AI_SCRIPT_SETUP_FIRST_TURN,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_MattMtChimney),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_MattMtChimney),
     },
 
     [TRAINER_SHELLY_WEATHER_INSTITUTE] =
@@ -394,7 +394,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY | AI_SCRIPT_TRY_TO_FAINT,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_ShellyWeatherInstitute),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_ShellyWeatherInstitute),
     },
 
     [TRAINER_SHELLY_SEAFLOOR_CAVERN] =
@@ -406,7 +406,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY | AI_SCRIPT_TRY_TO_FAINT,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_ShellySeafloorCavern),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_ShellySeafloorCavern),
     },
 
     [TRAINER_ARCHIE] =
@@ -418,7 +418,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_SUPER_POTION, ITEM_SUPER_POTION, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY | AI_SCRIPT_TRY_TO_FAINT,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Archie),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Archie),
     },
 
     [TRAINER_ARCHIE_MT_CHIMNEY] =
@@ -430,7 +430,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_SUPER_POTION, ITEM_SUPER_POTION, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY | AI_SCRIPT_TRY_TO_FAINT,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_ArchieMtChimney),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_ArchieMtChimney),
     },
 
     [TRAINER_DAISY] =
@@ -442,7 +442,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Daisy),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Daisy),
     },
 
     [TRAINER_ROSE_1] =
@@ -454,7 +454,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Rose1),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Rose1),
     },
 
     [TRAINER_LILY] =
@@ -466,7 +466,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Lily),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Lily),
     },
 
     [TRAINER_VIOLET] =
@@ -478,7 +478,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Violet),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Violet),
     },
 
     [TRAINER_ROSE_2] =
@@ -490,7 +490,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Rose2),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Rose2),
     },
 
     [TRAINER_ROSE_3] =
@@ -502,7 +502,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Rose3),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Rose3),
     },
 
     [TRAINER_ROSE_4] =
@@ -514,7 +514,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Rose4),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Rose4),
     },
 
     [TRAINER_ROSE_5] =
@@ -526,7 +526,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Rose5),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Rose5),
     },
 
     [TRAINER_DUSTY_1] =
@@ -538,7 +538,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_CUSTOM_MOVES(gTrainerParty_Dusty1),
+        .party = NO_ITEM_CUSTOM_MOVES(sParty_Dusty1),
     },
 
     [TRAINER_CHIP] =
@@ -550,7 +550,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_CUSTOM_MOVES(gTrainerParty_Chip),
+        .party = NO_ITEM_CUSTOM_MOVES(sParty_Chip),
     },
 
     [TRAINER_FOSTER] =
@@ -562,7 +562,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_CUSTOM_MOVES(gTrainerParty_Foster),
+        .party = NO_ITEM_CUSTOM_MOVES(sParty_Foster),
     },
 
     [TRAINER_DUSTY_2] =
@@ -574,7 +574,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_CUSTOM_MOVES(gTrainerParty_Dusty2),
+        .party = NO_ITEM_CUSTOM_MOVES(sParty_Dusty2),
     },
 
     [TRAINER_DUSTY_3] =
@@ -586,7 +586,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_CUSTOM_MOVES(gTrainerParty_Dusty3),
+        .party = NO_ITEM_CUSTOM_MOVES(sParty_Dusty3),
     },
 
     [TRAINER_DUSTY_4] =
@@ -598,7 +598,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_CUSTOM_MOVES(gTrainerParty_Dusty4),
+        .party = NO_ITEM_CUSTOM_MOVES(sParty_Dusty4),
     },
 
     [TRAINER_DUSTY_5] =
@@ -610,7 +610,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_CUSTOM_MOVES(gTrainerParty_Dusty5),
+        .party = NO_ITEM_CUSTOM_MOVES(sParty_Dusty5),
     },
 
     [TRAINER_GABBY_AND_TY_1] =
@@ -622,7 +622,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = TRUE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_GabbyAndTy1),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_GabbyAndTy1),
     },
 
     [TRAINER_GABBY_AND_TY_2] =
@@ -634,7 +634,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = TRUE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_GabbyAndTy2),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_GabbyAndTy2),
     },
 
     [TRAINER_GABBY_AND_TY_3] =
@@ -646,7 +646,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = TRUE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_GabbyAndTy3),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_GabbyAndTy3),
     },
 
     [TRAINER_GABBY_AND_TY_4] =
@@ -658,7 +658,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = TRUE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_GabbyAndTy4),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_GabbyAndTy4),
     },
 
     [TRAINER_GABBY_AND_TY_5] =
@@ -670,7 +670,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = TRUE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_GabbyAndTy5),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_GabbyAndTy5),
     },
 
     [TRAINER_GABBY_AND_TY_6] =
@@ -682,7 +682,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = TRUE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_CUSTOM_MOVES(gTrainerParty_GabbyAndTy6),
+        .party = NO_ITEM_CUSTOM_MOVES(sParty_GabbyAndTy6),
     },
 
     [TRAINER_LOLA_1] =
@@ -694,7 +694,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Lola1),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Lola1),
     },
 
     [TRAINER_CARMEN] =
@@ -706,7 +706,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Carmen),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Carmen),
     },
 
     [TRAINER_GWEN] =
@@ -718,7 +718,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Gwen),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Gwen),
     },
 
     [TRAINER_LOLA_2] =
@@ -730,7 +730,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Lola2),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Lola2),
     },
 
     [TRAINER_LOLA_3] =
@@ -742,7 +742,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Lola3),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Lola3),
     },
 
     [TRAINER_LOLA_4] =
@@ -754,7 +754,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Lola4),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Lola4),
     },
 
     [TRAINER_LOLA_5] =
@@ -766,7 +766,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Lola5),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Lola5),
     },
 
     [TRAINER_RICKY_1] =
@@ -778,7 +778,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_CUSTOM_MOVES(gTrainerParty_Ricky1),
+        .party = NO_ITEM_CUSTOM_MOVES(sParty_Ricky1),
     },
 
     [TRAINER_SIMON] =
@@ -790,7 +790,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Simon),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Simon),
     },
 
     [TRAINER_CHARLIE] =
@@ -802,7 +802,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Charlie),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Charlie),
     },
 
     [TRAINER_RICKY_2] =
@@ -814,7 +814,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_CUSTOM_MOVES(gTrainerParty_Ricky2),
+        .party = NO_ITEM_CUSTOM_MOVES(sParty_Ricky2),
     },
 
     [TRAINER_RICKY_3] =
@@ -826,7 +826,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_CUSTOM_MOVES(gTrainerParty_Ricky3),
+        .party = NO_ITEM_CUSTOM_MOVES(sParty_Ricky3),
     },
 
     [TRAINER_RICKY_4] =
@@ -838,7 +838,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_CUSTOM_MOVES(gTrainerParty_Ricky4),
+        .party = NO_ITEM_CUSTOM_MOVES(sParty_Ricky4),
     },
 
     [TRAINER_RICKY_5] =
@@ -850,7 +850,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_CUSTOM_MOVES(gTrainerParty_Ricky5),
+        .party = NO_ITEM_CUSTOM_MOVES(sParty_Ricky5),
     },
 
     [TRAINER_RANDALL] =
@@ -862,7 +862,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_X_SPEED, ITEM_X_SPEED, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY | AI_SCRIPT_TRY_TO_FAINT,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Randall),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Randall),
     },
 
     [TRAINER_PARKER] =
@@ -874,7 +874,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_GUARD_SPEC, ITEM_GUARD_SPEC, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY | AI_SCRIPT_TRY_TO_FAINT,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Parker),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Parker),
     },
 
     [TRAINER_GEORGE] =
@@ -886,7 +886,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_SUPER_POTION, ITEM_SUPER_POTION, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY | AI_SCRIPT_TRY_TO_FAINT,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_George),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_George),
     },
 
     [TRAINER_BERKE] =
@@ -898,7 +898,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_DIRE_HIT, ITEM_DIRE_HIT, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY | AI_SCRIPT_TRY_TO_FAINT,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Berke),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Berke),
     },
 
     [TRAINER_CLYDE] =
@@ -910,7 +910,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_HYPER_POTION, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY | AI_SCRIPT_TRY_TO_FAINT,
-        .party = NO_ITEM_CUSTOM_MOVES(gTrainerParty_Clyde),
+        .party = NO_ITEM_CUSTOM_MOVES(sParty_Clyde),
     },
 
     [TRAINER_VINCENT] =
@@ -922,7 +922,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_FULL_RESTORE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY | AI_SCRIPT_TRY_TO_FAINT,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Vincent),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Vincent),
     },
 
     [TRAINER_LEROY] =
@@ -934,7 +934,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_FULL_RESTORE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY | AI_SCRIPT_TRY_TO_FAINT,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Leroy),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Leroy),
     },
 
     [TRAINER_WILTON_1] =
@@ -946,7 +946,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_SUPER_POTION, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY | AI_SCRIPT_TRY_TO_FAINT,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Wilton1),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Wilton1),
     },
 
     [TRAINER_EDGAR] =
@@ -958,7 +958,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_FULL_RESTORE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY | AI_SCRIPT_TRY_TO_FAINT,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Edgar),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Edgar),
     },
 
     [TRAINER_ALBERT] =
@@ -970,7 +970,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_FULL_RESTORE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY | AI_SCRIPT_TRY_TO_FAINT,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Albert),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Albert),
     },
 
     [TRAINER_SAMUEL] =
@@ -982,7 +982,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_FULL_RESTORE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY | AI_SCRIPT_TRY_TO_FAINT,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Samuel),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Samuel),
     },
 
     [TRAINER_VITO] =
@@ -994,7 +994,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_FULL_RESTORE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY | AI_SCRIPT_TRY_TO_FAINT,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Vito),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Vito),
     },
 
     [TRAINER_OWEN] =
@@ -1006,7 +1006,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_FULL_RESTORE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY | AI_SCRIPT_TRY_TO_FAINT,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Owen),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Owen),
     },
 
     [TRAINER_WILTON_2] =
@@ -1018,7 +1018,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_HYPER_POTION, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY | AI_SCRIPT_TRY_TO_FAINT,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Wilton2),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Wilton2),
     },
 
     [TRAINER_WILTON_3] =
@@ -1030,7 +1030,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_HYPER_POTION, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY | AI_SCRIPT_TRY_TO_FAINT,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Wilton3),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Wilton3),
     },
 
     [TRAINER_WILTON_4] =
@@ -1042,7 +1042,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_FULL_RESTORE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY | AI_SCRIPT_TRY_TO_FAINT,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Wilton4),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Wilton4),
     },
 
     [TRAINER_WILTON_5] =
@@ -1054,7 +1054,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_FULL_RESTORE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY | AI_SCRIPT_TRY_TO_FAINT,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Wilton5),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Wilton5),
     },
 
     [TRAINER_WARREN] =
@@ -1066,7 +1066,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_FULL_RESTORE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY | AI_SCRIPT_TRY_TO_FAINT,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Warren),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Warren),
     },
 
     [TRAINER_MARY] =
@@ -1078,7 +1078,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_X_ACCURACY, ITEM_X_ACCURACY, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY | AI_SCRIPT_TRY_TO_FAINT,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Mary),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Mary),
     },
 
     [TRAINER_LORI] =
@@ -1090,7 +1090,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_X_DEFEND, ITEM_X_DEFEND, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY | AI_SCRIPT_TRY_TO_FAINT,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Lori),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Lori),
     },
 
     [TRAINER_JODY] =
@@ -1102,7 +1102,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_X_ATTACK, ITEM_X_ATTACK, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY | AI_SCRIPT_SETUP_FIRST_TURN,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Jody),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Jody),
     },
 
     [TRAINER_WENDY] =
@@ -1114,7 +1114,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_FULL_RESTORE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY | AI_SCRIPT_SETUP_FIRST_TURN,
-        .party = NO_ITEM_CUSTOM_MOVES(gTrainerParty_Wendy),
+        .party = NO_ITEM_CUSTOM_MOVES(sParty_Wendy),
     },
 
     [TRAINER_ELAINE] =
@@ -1126,7 +1126,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_FULL_RESTORE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY | AI_SCRIPT_SETUP_FIRST_TURN,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Elaine),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Elaine),
     },
 
     [TRAINER_BROOKE_1] =
@@ -1138,7 +1138,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_SUPER_POTION, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY | AI_SCRIPT_TRY_TO_FAINT,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Brooke1),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Brooke1),
     },
 
     [TRAINER_JENNIFER] =
@@ -1150,7 +1150,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_FULL_RESTORE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY | AI_SCRIPT_TRY_TO_FAINT,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Jennifer),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Jennifer),
     },
 
     [TRAINER_HOPE] =
@@ -1162,7 +1162,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_FULL_RESTORE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY | AI_SCRIPT_TRY_TO_FAINT,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Hope),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Hope),
     },
 
     [TRAINER_SHANNON] =
@@ -1174,7 +1174,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_FULL_RESTORE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY | AI_SCRIPT_TRY_TO_FAINT,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Shannon),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Shannon),
     },
 
     [TRAINER_MICHELLE] =
@@ -1186,7 +1186,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_FULL_RESTORE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY | AI_SCRIPT_TRY_TO_FAINT,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Michelle),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Michelle),
     },
 
     [TRAINER_CAROLINE] =
@@ -1198,7 +1198,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_FULL_RESTORE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY | AI_SCRIPT_TRY_TO_FAINT,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Caroline),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Caroline),
     },
 
     [TRAINER_JULIE] =
@@ -1210,7 +1210,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_FULL_RESTORE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY | AI_SCRIPT_TRY_TO_FAINT,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Julie),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Julie),
     },
 
     [TRAINER_BROOKE_2] =
@@ -1222,7 +1222,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_HYPER_POTION, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY | AI_SCRIPT_TRY_TO_FAINT,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Brooke2),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Brooke2),
     },
 
     [TRAINER_BROOKE_3] =
@@ -1234,7 +1234,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_HYPER_POTION, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY | AI_SCRIPT_TRY_TO_FAINT,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Brooke3),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Brooke3),
     },
 
     [TRAINER_BROOKE_4] =
@@ -1246,7 +1246,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_FULL_RESTORE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY | AI_SCRIPT_TRY_TO_FAINT,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Brooke4),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Brooke4),
     },
 
     [TRAINER_BROOKE_5] =
@@ -1258,7 +1258,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_FULL_RESTORE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY | AI_SCRIPT_TRY_TO_FAINT,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Brooke5),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Brooke5),
     },
 
     [TRAINER_PATRICIA] =
@@ -1270,7 +1270,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Patricia),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Patricia),
     },
 
     [TRAINER_KINDRA] =
@@ -1282,7 +1282,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Kindra),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Kindra),
     },
 
     [TRAINER_TAMMY] =
@@ -1294,7 +1294,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Tammy),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Tammy),
     },
 
     [TRAINER_VALERIE_1] =
@@ -1306,7 +1306,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Valerie1),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Valerie1),
     },
 
     [TRAINER_TASHA] =
@@ -1318,7 +1318,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Tasha),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Tasha),
     },
 
     [TRAINER_VALERIE_2] =
@@ -1330,7 +1330,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Valerie2),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Valerie2),
     },
 
     [TRAINER_VALERIE_3] =
@@ -1342,7 +1342,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Valerie3),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Valerie3),
     },
 
     [TRAINER_VALERIE_4] =
@@ -1354,7 +1354,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Valerie4),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Valerie4),
     },
 
     [TRAINER_VALERIE_5] =
@@ -1366,7 +1366,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Valerie5),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Valerie5),
     },
 
     [TRAINER_CINDY_1] =
@@ -1378,7 +1378,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_FULL_RESTORE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = ITEM_DEFAULT_MOVES(gTrainerParty_Cindy1),
+        .party = ITEM_DEFAULT_MOVES(sParty_Cindy1),
     },
 
     [TRAINER_ANONYMOUS_2] =
@@ -1390,7 +1390,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_FULL_RESTORE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Anonymous2),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Anonymous2),
     },
 
     [TRAINER_BRIANNA_1] =
@@ -1402,7 +1402,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_FULL_RESTORE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_CUSTOM_MOVES(gTrainerParty_Brianna1),
+        .party = NO_ITEM_CUSTOM_MOVES(sParty_Brianna1),
     },
 
     [TRAINER_CINDY_2] =
@@ -1414,7 +1414,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_FULL_RESTORE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_CUSTOM_MOVES(gTrainerParty_Cindy2),
+        .party = NO_ITEM_CUSTOM_MOVES(sParty_Cindy2),
     },
 
     [TRAINER_BRIANNA] =
@@ -1426,7 +1426,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_FULL_RESTORE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = ITEM_DEFAULT_MOVES(gTrainerParty_Brianna),
+        .party = ITEM_DEFAULT_MOVES(sParty_Brianna),
     },
 
     [TRAINER_ANETTE] =
@@ -1438,7 +1438,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_FULL_RESTORE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = ITEM_DEFAULT_MOVES(gTrainerParty_Anette),
+        .party = ITEM_DEFAULT_MOVES(sParty_Anette),
     },
 
     [TRAINER_CINDY_3] =
@@ -1450,7 +1450,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_FULL_RESTORE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = ITEM_DEFAULT_MOVES(gTrainerParty_Cindy3),
+        .party = ITEM_DEFAULT_MOVES(sParty_Cindy3),
     },
 
     [TRAINER_CINDY_4] =
@@ -1462,7 +1462,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_FULL_RESTORE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = ITEM_DEFAULT_MOVES(gTrainerParty_Cindy4),
+        .party = ITEM_DEFAULT_MOVES(sParty_Cindy4),
     },
 
     [TRAINER_CINDY_5] =
@@ -1474,7 +1474,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_FULL_RESTORE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = ITEM_DEFAULT_MOVES(gTrainerParty_Cindy5),
+        .party = ITEM_DEFAULT_MOVES(sParty_Cindy5),
     },
 
     [TRAINER_CINDY_6] =
@@ -1486,7 +1486,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_FULL_RESTORE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = ITEM_CUSTOM_MOVES(gTrainerParty_Cindy6),
+        .party = ITEM_CUSTOM_MOVES(sParty_Cindy6),
     },
 
     [TRAINER_MELISSA] =
@@ -1498,7 +1498,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Melissa),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Melissa),
     },
 
     [TRAINER_SHEILA] =
@@ -1510,7 +1510,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Sheila),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Sheila),
     },
 
     [TRAINER_SHIRLEY] =
@@ -1522,7 +1522,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Shirley),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Shirley),
     },
 
     [TRAINER_JESSICA_1] =
@@ -1534,7 +1534,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_CUSTOM_MOVES(gTrainerParty_Jessica1),
+        .party = NO_ITEM_CUSTOM_MOVES(sParty_Jessica1),
     },
 
     [TRAINER_CONNIE] =
@@ -1546,7 +1546,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Connie),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Connie),
     },
 
     [TRAINER_BRIDGET] =
@@ -1558,7 +1558,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Bridget),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Bridget),
     },
 
     [TRAINER_OLIVIA] =
@@ -1570,7 +1570,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_CUSTOM_MOVES(gTrainerParty_Olivia),
+        .party = NO_ITEM_CUSTOM_MOVES(sParty_Olivia),
     },
 
     [TRAINER_TIFFANY] =
@@ -1582,7 +1582,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Tiffany),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Tiffany),
     },
 
     [TRAINER_JESSICA_2] =
@@ -1594,7 +1594,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_CUSTOM_MOVES(gTrainerParty_Jessica2),
+        .party = NO_ITEM_CUSTOM_MOVES(sParty_Jessica2),
     },
 
     [TRAINER_JESSICA_3] =
@@ -1606,7 +1606,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_CUSTOM_MOVES(gTrainerParty_Jessica3),
+        .party = NO_ITEM_CUSTOM_MOVES(sParty_Jessica3),
     },
 
     [TRAINER_JESSICA_4] =
@@ -1618,7 +1618,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_CUSTOM_MOVES(gTrainerParty_Jessica4),
+        .party = NO_ITEM_CUSTOM_MOVES(sParty_Jessica4),
     },
 
     [TRAINER_JESSICA_5] =
@@ -1630,7 +1630,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_CUSTOM_MOVES(gTrainerParty_Jessica5),
+        .party = NO_ITEM_CUSTOM_MOVES(sParty_Jessica5),
     },
 
     [TRAINER_WINSTON_1] =
@@ -1642,7 +1642,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_FULL_RESTORE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = ITEM_DEFAULT_MOVES(gTrainerParty_Winston1),
+        .party = ITEM_DEFAULT_MOVES(sParty_Winston1),
     },
 
     [TRAINER_ANONYMOUS_3] =
@@ -1654,7 +1654,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_FULL_RESTORE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Anonymous3),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Anonymous3),
     },
 
     [TRAINER_GARRET] =
@@ -1666,7 +1666,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_FULL_RESTORE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = ITEM_DEFAULT_MOVES(gTrainerParty_Garret),
+        .party = ITEM_DEFAULT_MOVES(sParty_Garret),
     },
 
     [TRAINER_WINSTON_2] =
@@ -1678,7 +1678,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_FULL_RESTORE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = ITEM_DEFAULT_MOVES(gTrainerParty_Winston2),
+        .party = ITEM_DEFAULT_MOVES(sParty_Winston2),
     },
 
     [TRAINER_WINSTON_3] =
@@ -1690,7 +1690,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_FULL_RESTORE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = ITEM_DEFAULT_MOVES(gTrainerParty_Winston3),
+        .party = ITEM_DEFAULT_MOVES(sParty_Winston3),
     },
 
     [TRAINER_WINSTON_4] =
@@ -1702,7 +1702,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_FULL_RESTORE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = ITEM_DEFAULT_MOVES(gTrainerParty_Winston4),
+        .party = ITEM_DEFAULT_MOVES(sParty_Winston4),
     },
 
     [TRAINER_WINSTON_5] =
@@ -1714,7 +1714,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_FULL_RESTORE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = ITEM_CUSTOM_MOVES(gTrainerParty_Winston5),
+        .party = ITEM_CUSTOM_MOVES(sParty_Winston5),
     },
 
     [TRAINER_STEVE_1] =
@@ -1726,7 +1726,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Steve1),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Steve1),
     },
 
     [TRAINER_CHRIS] =
@@ -1738,7 +1738,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Chris),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Chris),
     },
 
     [TRAINER_MARK] =
@@ -1750,7 +1750,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Mark),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Mark),
     },
 
     [TRAINER_KENN] =
@@ -1762,7 +1762,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Kenn),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Kenn),
     },
 
     [TRAINER_STEVE_2] =
@@ -1774,7 +1774,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Steve2),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Steve2),
     },
 
     [TRAINER_STEVE_3] =
@@ -1786,7 +1786,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Steve3),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Steve3),
     },
 
     [TRAINER_STEVE_4] =
@@ -1798,7 +1798,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Steve4),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Steve4),
     },
 
     [TRAINER_STEVE_5] =
@@ -1810,7 +1810,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Steve5),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Steve5),
     },
 
     [TRAINER_LUIS] =
@@ -1822,7 +1822,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Luis),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Luis),
     },
 
     [TRAINER_AUSTIN] =
@@ -1834,7 +1834,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Austin),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Austin),
     },
 
     [TRAINER_DOUGLAS] =
@@ -1846,7 +1846,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Douglas),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Douglas),
     },
 
     [TRAINER_DARRIN] =
@@ -1858,7 +1858,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Darrin),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Darrin),
     },
 
     [TRAINER_TONY_1] =
@@ -1870,7 +1870,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Tony1),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Tony1),
     },
 
     [TRAINER_JEROME] =
@@ -1882,7 +1882,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Jerome),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Jerome),
     },
 
     [TRAINER_MATTHEW] =
@@ -1894,7 +1894,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Matthew),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Matthew),
     },
 
     [TRAINER_DAVID] =
@@ -1906,7 +1906,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_David),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_David),
     },
 
     [TRAINER_SPENCER] =
@@ -1918,7 +1918,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Spencer),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Spencer),
     },
 
     [TRAINER_ROLAND] =
@@ -1930,7 +1930,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Roland),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Roland),
     },
 
     [TRAINER_CODY] =
@@ -1942,7 +1942,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Cody),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Cody),
     },
 
     [TRAINER_STAN] =
@@ -1954,7 +1954,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Stan),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Stan),
     },
 
     [TRAINER_BARRY] =
@@ -1966,7 +1966,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Barry),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Barry),
     },
 
     [TRAINER_DEAN] =
@@ -1978,7 +1978,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Dean),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Dean),
     },
 
     [TRAINER_RODNEY] =
@@ -1990,7 +1990,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Rodney),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Rodney),
     },
 
     [TRAINER_RICHARD] =
@@ -2002,7 +2002,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Richard),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Richard),
     },
 
     [TRAINER_HERMAN] =
@@ -2014,7 +2014,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Herman),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Herman),
     },
 
     [TRAINER_ANONYMOUS_4] =
@@ -2026,7 +2026,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Anonymous4),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Anonymous4),
     },
 
     [TRAINER_GILBERT] =
@@ -2038,7 +2038,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Gilbert),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Gilbert),
     },
 
     [TRAINER_FRANKLIN] =
@@ -2050,7 +2050,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Franklin),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Franklin),
     },
 
     [TRAINER_DANNY] =
@@ -2062,7 +2062,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Danny),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Danny),
     },
 
     [TRAINER_JACK] =
@@ -2074,7 +2074,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Jack),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Jack),
     },
 
     [TRAINER_DUDLEY] =
@@ -2086,7 +2086,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Dudley),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Dudley),
     },
 
     [TRAINER_CHAD] =
@@ -2098,7 +2098,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Chad),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Chad),
     },
 
     [TRAINER_TONY_2] =
@@ -2110,7 +2110,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Tony2),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Tony2),
     },
 
     [TRAINER_TONY_3] =
@@ -2122,7 +2122,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Tony3),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Tony3),
     },
 
     [TRAINER_TONY_4] =
@@ -2134,7 +2134,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Tony4),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Tony4),
     },
 
     [TRAINER_TONY_5] =
@@ -2146,7 +2146,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Tony5),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Tony5),
     },
 
     [TRAINER_HIDEKI] =
@@ -2158,7 +2158,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Hideki),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Hideki),
     },
 
     [TRAINER_HITOSHI] =
@@ -2170,7 +2170,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Hitoshi),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Hitoshi),
     },
 
     [TRAINER_KIYO] =
@@ -2182,7 +2182,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Kiyo),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Kiyo),
     },
 
     [TRAINER_KOICHI] =
@@ -2194,7 +2194,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Koichi),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Koichi),
     },
 
     [TRAINER_NOB_1] =
@@ -2206,7 +2206,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Nob1),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Nob1),
     },
 
     [TRAINER_NOB_2] =
@@ -2218,7 +2218,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Nob2),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Nob2),
     },
 
     [TRAINER_NOB_3] =
@@ -2230,7 +2230,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Nob3),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Nob3),
     },
 
     [TRAINER_NOB_4] =
@@ -2242,7 +2242,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Nob4),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Nob4),
     },
 
     [TRAINER_NOB_5] =
@@ -2254,7 +2254,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = ITEM_DEFAULT_MOVES(gTrainerParty_Nob5),
+        .party = ITEM_DEFAULT_MOVES(sParty_Nob5),
     },
 
     [TRAINER_YUJI] =
@@ -2266,7 +2266,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Yuji),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Yuji),
     },
 
     [TRAINER_DAISUKE] =
@@ -2278,7 +2278,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Daisuke),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Daisuke),
     },
 
     [TRAINER_ATSUSHI] =
@@ -2290,7 +2290,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Atsushi),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Atsushi),
     },
 
     [TRAINER_KIRK] =
@@ -2302,7 +2302,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Kirk),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Kirk),
     },
 
     [TRAINER_SCOTT] =
@@ -2314,7 +2314,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Scott),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Scott),
     },
 
     [TRAINER_HARVEY] =
@@ -2326,7 +2326,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Harvey),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Harvey),
     },
 
     [TRAINER_SHAWN] =
@@ -2338,7 +2338,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Shawn),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Shawn),
     },
 
     [TRAINER_RANDY] =
@@ -2350,7 +2350,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Randy),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Randy),
     },
 
     [TRAINER_DALTON_1] =
@@ -2362,7 +2362,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Dalton1),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Dalton1),
     },
 
     [TRAINER_DALTON_2] =
@@ -2374,7 +2374,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Dalton2),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Dalton2),
     },
 
     [TRAINER_DALTON_3] =
@@ -2386,7 +2386,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Dalton3),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Dalton3),
     },
 
     [TRAINER_DALTON_4] =
@@ -2398,7 +2398,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Dalton4),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Dalton4),
     },
 
     [TRAINER_DALTON_5] =
@@ -2410,7 +2410,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Dalton5),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Dalton5),
     },
 
     [TRAINER_COLE] =
@@ -2422,7 +2422,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Cole),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Cole),
     },
 
     [TRAINER_FLINT] =
@@ -2434,7 +2434,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Flint),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Flint),
     },
 
     [TRAINER_AXLE] =
@@ -2446,7 +2446,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Axle),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Axle),
     },
 
     [TRAINER_JAKE] =
@@ -2458,7 +2458,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Jake),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Jake),
     },
 
     [TRAINER_ANDY] =
@@ -2470,7 +2470,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Andy),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Andy),
     },
 
     [TRAINER_BERNIE_1] =
@@ -2482,7 +2482,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Bernie1),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Bernie1),
     },
 
     [TRAINER_BERNIE_2] =
@@ -2494,7 +2494,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Bernie2),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Bernie2),
     },
 
     [TRAINER_BERNIE_3] =
@@ -2506,7 +2506,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Bernie3),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Bernie3),
     },
 
     [TRAINER_BERNIE_4] =
@@ -2518,7 +2518,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Bernie4),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Bernie4),
     },
 
     [TRAINER_BERNIE_5] =
@@ -2530,7 +2530,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Bernie5),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Bernie5),
     },
 
     [TRAINER_DREW] =
@@ -2542,7 +2542,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_CUSTOM_MOVES(gTrainerParty_Drew),
+        .party = NO_ITEM_CUSTOM_MOVES(sParty_Drew),
     },
 
     [TRAINER_CLIFF] =
@@ -2554,7 +2554,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_CUSTOM_MOVES(gTrainerParty_Cliff),
+        .party = NO_ITEM_CUSTOM_MOVES(sParty_Cliff),
     },
 
     [TRAINER_LARRY] =
@@ -2566,7 +2566,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Larry),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Larry),
     },
 
     [TRAINER_SHANE] =
@@ -2578,7 +2578,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Shane),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Shane),
     },
 
     [TRAINER_JUSTIN] =
@@ -2590,7 +2590,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Justin),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Justin),
     },
 
     [TRAINER_ETHAN_1] =
@@ -2602,7 +2602,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Ethan1),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Ethan1),
     },
 
     [TRAINER_JEFF] =
@@ -2614,7 +2614,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Jeff),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Jeff),
     },
 
     [TRAINER_TRAVIS] =
@@ -2626,7 +2626,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Travis),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Travis),
     },
 
     [TRAINER_ETHAN_2] =
@@ -2638,7 +2638,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Ethan2),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Ethan2),
     },
 
     [TRAINER_ETHAN_3] =
@@ -2650,7 +2650,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Ethan3),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Ethan3),
     },
 
     [TRAINER_ETHAN_4] =
@@ -2662,7 +2662,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Ethan4),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Ethan4),
     },
 
     [TRAINER_ETHAN_5] =
@@ -2674,7 +2674,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Ethan5),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Ethan5),
     },
 
     [TRAINER_BRENT] =
@@ -2686,7 +2686,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Brent),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Brent),
     },
 
     [TRAINER_DONALD] =
@@ -2698,7 +2698,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Donald),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Donald),
     },
 
     [TRAINER_TAYLOR] =
@@ -2710,7 +2710,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Taylor),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Taylor),
     },
 
     [TRAINER_BRANDON_1] =
@@ -2722,7 +2722,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Brandon1),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Brandon1),
     },
 
     [TRAINER_DEREK] =
@@ -2734,7 +2734,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Derek),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Derek),
     },
 
     [TRAINER_BRANDON_2] =
@@ -2746,7 +2746,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Brandon2),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Brandon2),
     },
 
     [TRAINER_BRANDON_3] =
@@ -2758,7 +2758,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Brandon3),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Brandon3),
     },
 
     [TRAINER_BRANDON_4] =
@@ -2770,7 +2770,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Brandon4),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Brandon4),
     },
 
     [TRAINER_BRANDON_5] =
@@ -2782,7 +2782,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = ITEM_DEFAULT_MOVES(gTrainerParty_Brandon5),
+        .party = ITEM_DEFAULT_MOVES(sParty_Brandon5),
     },
 
     [TRAINER_EDWARD] =
@@ -2794,7 +2794,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_CUSTOM_MOVES(gTrainerParty_Edward),
+        .party = NO_ITEM_CUSTOM_MOVES(sParty_Edward),
     },
 
     [TRAINER_PRESTON] =
@@ -2806,7 +2806,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Preston),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Preston),
     },
 
     [TRAINER_VIRGIL] =
@@ -2818,7 +2818,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Virgil),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Virgil),
     },
 
     [TRAINER_FRITZ] =
@@ -2830,7 +2830,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Fritz),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Fritz),
     },
 
     [TRAINER_WILLIAM] =
@@ -2842,7 +2842,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_William),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_William),
     },
 
     [TRAINER_JOSHUA] =
@@ -2854,7 +2854,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Joshua),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Joshua),
     },
 
     [TRAINER_CAMERON_1] =
@@ -2866,7 +2866,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Cameron1),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Cameron1),
     },
 
     [TRAINER_CAMERON_2] =
@@ -2878,7 +2878,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Cameron2),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Cameron2),
     },
 
     [TRAINER_CAMERON_3] =
@@ -2890,7 +2890,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Cameron3),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Cameron3),
     },
 
     [TRAINER_CAMERON_4] =
@@ -2902,7 +2902,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Cameron4),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Cameron4),
     },
 
     [TRAINER_CAMERON_5] =
@@ -2914,7 +2914,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Cameron5),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Cameron5),
     },
 
     [TRAINER_JACLYN] =
@@ -2926,7 +2926,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_CUSTOM_MOVES(gTrainerParty_Jaclyn),
+        .party = NO_ITEM_CUSTOM_MOVES(sParty_Jaclyn),
     },
 
     [TRAINER_HANNAH] =
@@ -2938,7 +2938,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Hannah),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Hannah),
     },
 
     [TRAINER_SAMANTHA] =
@@ -2950,7 +2950,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Samantha),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Samantha),
     },
 
     [TRAINER_MAURA] =
@@ -2962,7 +2962,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Maura),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Maura),
     },
 
     [TRAINER_KAYLA] =
@@ -2974,7 +2974,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Kayla),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Kayla),
     },
 
     [TRAINER_ALEXIS] =
@@ -2986,7 +2986,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Alexis),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Alexis),
     },
 
     [TRAINER_JACKI_1] =
@@ -2998,7 +2998,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Jacki1),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Jacki1),
     },
 
     [TRAINER_JACKI_2] =
@@ -3010,7 +3010,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Jacki2),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Jacki2),
     },
 
     [TRAINER_JACKI_3] =
@@ -3022,7 +3022,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Jacki3),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Jacki3),
     },
 
     [TRAINER_JACKI_4] =
@@ -3034,7 +3034,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Jacki4),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Jacki4),
     },
 
     [TRAINER_JACKI_5] =
@@ -3046,7 +3046,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Jacki5),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Jacki5),
     },
 
     [TRAINER_WALTER_1] =
@@ -3058,7 +3058,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Walter1),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Walter1),
     },
 
     [TRAINER_TUCKER] =
@@ -3070,7 +3070,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Tucker),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Tucker),
     },
 
     [TRAINER_THOMAS] =
@@ -3082,7 +3082,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Thomas),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Thomas),
     },
 
     [TRAINER_WALTER_2] =
@@ -3094,7 +3094,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Walter2),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Walter2),
     },
 
     [TRAINER_WALTER_3] =
@@ -3106,7 +3106,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_CUSTOM_MOVES(gTrainerParty_Walter3),
+        .party = NO_ITEM_CUSTOM_MOVES(sParty_Walter3),
     },
 
     [TRAINER_WALTER_4] =
@@ -3118,7 +3118,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_CUSTOM_MOVES(gTrainerParty_Walter4),
+        .party = NO_ITEM_CUSTOM_MOVES(sParty_Walter4),
     },
 
     [TRAINER_WALTER_5] =
@@ -3130,7 +3130,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_CUSTOM_MOVES(gTrainerParty_Walter5),
+        .party = NO_ITEM_CUSTOM_MOVES(sParty_Walter5),
     },
 
     [TRAINER_SIDNEY] =
@@ -3142,7 +3142,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_FULL_RESTORE, ITEM_FULL_RESTORE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY | AI_SCRIPT_TRY_TO_FAINT,
-        .party = ITEM_CUSTOM_MOVES(gTrainerParty_Sidney),
+        .party = ITEM_CUSTOM_MOVES(sParty_Sidney),
     },
 
     [TRAINER_PHOEBE] =
@@ -3154,7 +3154,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_FULL_RESTORE, ITEM_FULL_RESTORE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY | AI_SCRIPT_TRY_TO_FAINT,
-        .party = ITEM_CUSTOM_MOVES(gTrainerParty_Phoebe),
+        .party = ITEM_CUSTOM_MOVES(sParty_Phoebe),
     },
 
     [TRAINER_GLACIA] =
@@ -3166,7 +3166,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_FULL_RESTORE, ITEM_FULL_RESTORE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY | AI_SCRIPT_TRY_TO_FAINT,
-        .party = ITEM_CUSTOM_MOVES(gTrainerParty_Glacia),
+        .party = ITEM_CUSTOM_MOVES(sParty_Glacia),
     },
 
     [TRAINER_DRAKE] =
@@ -3178,7 +3178,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_FULL_RESTORE, ITEM_FULL_RESTORE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY | AI_SCRIPT_TRY_TO_FAINT,
-        .party = ITEM_CUSTOM_MOVES(gTrainerParty_Drake),
+        .party = ITEM_CUSTOM_MOVES(sParty_Drake),
     },
 
     [TRAINER_ROXANNE] =
@@ -3190,7 +3190,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_POTION, ITEM_POTION, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY | AI_SCRIPT_TRY_TO_FAINT,
-        .party = NO_ITEM_CUSTOM_MOVES(gTrainerParty_Roxanne),
+        .party = NO_ITEM_CUSTOM_MOVES(sParty_Roxanne),
     },
 
     [TRAINER_BRAWLY] =
@@ -3202,7 +3202,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_SUPER_POTION, ITEM_SUPER_POTION, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY | AI_SCRIPT_TRY_TO_FAINT,
-        .party = NO_ITEM_CUSTOM_MOVES(gTrainerParty_Brawly),
+        .party = NO_ITEM_CUSTOM_MOVES(sParty_Brawly),
     },
 
     [TRAINER_WATTSON] =
@@ -3214,7 +3214,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_SUPER_POTION, ITEM_SUPER_POTION, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY | AI_SCRIPT_TRY_TO_FAINT,
-        .party = NO_ITEM_CUSTOM_MOVES(gTrainerParty_Wattson),
+        .party = NO_ITEM_CUSTOM_MOVES(sParty_Wattson),
     },
 
     [TRAINER_FLANNERY] =
@@ -3226,7 +3226,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_HYPER_POTION, ITEM_HYPER_POTION, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY | AI_SCRIPT_TRY_TO_FAINT,
-        .party = NO_ITEM_CUSTOM_MOVES(gTrainerParty_Flannery),
+        .party = NO_ITEM_CUSTOM_MOVES(sParty_Flannery),
     },
 
     [TRAINER_NORMAN] =
@@ -3238,7 +3238,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_HYPER_POTION, ITEM_HYPER_POTION, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY | AI_SCRIPT_TRY_TO_FAINT,
-        .party = NO_ITEM_CUSTOM_MOVES(gTrainerParty_Norman),
+        .party = NO_ITEM_CUSTOM_MOVES(sParty_Norman),
     },
 
     [TRAINER_WINONA] =
@@ -3250,7 +3250,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_HYPER_POTION, ITEM_HYPER_POTION, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY | AI_SCRIPT_TRY_TO_FAINT,
-        .party = NO_ITEM_CUSTOM_MOVES(gTrainerParty_Winona),
+        .party = NO_ITEM_CUSTOM_MOVES(sParty_Winona),
     },
 
     [TRAINER_TATE_AND_LIZA] =
@@ -3262,7 +3262,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_HYPER_POTION, ITEM_HYPER_POTION, ITEM_HYPER_POTION, ITEM_HYPER_POTION},
         .doubleBattle = TRUE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY | AI_SCRIPT_TRY_TO_FAINT,
-        .party = ITEM_CUSTOM_MOVES(gTrainerParty_TateAndLiza),
+        .party = ITEM_CUSTOM_MOVES(sParty_TateAndLiza),
     },
 
     [TRAINER_WALLACE] =
@@ -3274,7 +3274,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_HYPER_POTION, ITEM_HYPER_POTION, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY | AI_SCRIPT_TRY_TO_FAINT,
-        .party = NO_ITEM_CUSTOM_MOVES(gTrainerParty_Wallace),
+        .party = NO_ITEM_CUSTOM_MOVES(sParty_Wallace),
     },
 
     [TRAINER_JERRY_1] =
@@ -3286,7 +3286,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Jerry1),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Jerry1),
     },
 
     [TRAINER_TED] =
@@ -3298,7 +3298,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Ted),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Ted),
     },
 
     [TRAINER_PAUL] =
@@ -3310,7 +3310,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Paul),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Paul),
     },
 
     [TRAINER_JERRY_2] =
@@ -3322,7 +3322,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Jerry2),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Jerry2),
     },
 
     [TRAINER_JERRY_3] =
@@ -3334,7 +3334,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Jerry3),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Jerry3),
     },
 
     [TRAINER_JERRY_4] =
@@ -3346,7 +3346,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Jerry4),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Jerry4),
     },
 
     [TRAINER_JERRY_5] =
@@ -3358,7 +3358,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Jerry5),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Jerry5),
     },
 
     [TRAINER_KAREN_1] =
@@ -3370,7 +3370,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Karen1),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Karen1),
     },
 
     [TRAINER_GEORGIA] =
@@ -3382,7 +3382,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Georgia),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Georgia),
     },
 
     [TRAINER_KAREN_2] =
@@ -3394,7 +3394,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Karen2),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Karen2),
     },
 
     [TRAINER_KAREN_3] =
@@ -3406,7 +3406,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Karen3),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Karen3),
     },
 
     [TRAINER_KAREN_4] =
@@ -3418,7 +3418,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Karen4),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Karen4),
     },
 
     [TRAINER_KAREN_5] =
@@ -3430,7 +3430,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Karen5),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Karen5),
     },
 
     [TRAINER_KATE_AND_JOY] =
@@ -3442,7 +3442,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = TRUE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_CUSTOM_MOVES(gTrainerParty_KateAndJoy),
+        .party = NO_ITEM_CUSTOM_MOVES(sParty_KateAndJoy),
     },
 
     [TRAINER_ANNA_AND_MEG_1] =
@@ -3454,7 +3454,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = TRUE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_CUSTOM_MOVES(gTrainerParty_AnnaAndMeg1),
+        .party = NO_ITEM_CUSTOM_MOVES(sParty_AnnaAndMeg1),
     },
 
     [TRAINER_ANNA_AND_MEG_2] =
@@ -3466,7 +3466,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = TRUE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_CUSTOM_MOVES(gTrainerParty_AnnaAndMeg2),
+        .party = NO_ITEM_CUSTOM_MOVES(sParty_AnnaAndMeg2),
     },
 
     [TRAINER_ANNA_AND_MEG_3] =
@@ -3478,7 +3478,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = TRUE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_CUSTOM_MOVES(gTrainerParty_AnnaAndMeg3),
+        .party = NO_ITEM_CUSTOM_MOVES(sParty_AnnaAndMeg3),
     },
 
     [TRAINER_ANNA_AND_MEG_4] =
@@ -3490,7 +3490,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = TRUE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_CUSTOM_MOVES(gTrainerParty_AnnaAndMeg4),
+        .party = NO_ITEM_CUSTOM_MOVES(sParty_AnnaAndMeg4),
     },
 
     [TRAINER_ANNA_AND_MEG_5] =
@@ -3502,7 +3502,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = TRUE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_CUSTOM_MOVES(gTrainerParty_AnnaAndMeg5),
+        .party = NO_ITEM_CUSTOM_MOVES(sParty_AnnaAndMeg5),
     },
 
     [TRAINER_VICTOR] =
@@ -3514,7 +3514,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = ITEM_DEFAULT_MOVES(gTrainerParty_Victor),
+        .party = ITEM_DEFAULT_MOVES(sParty_Victor),
     },
 
     [TRAINER_MIGUEL_1] =
@@ -3526,7 +3526,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = ITEM_DEFAULT_MOVES(gTrainerParty_Miguel1),
+        .party = ITEM_DEFAULT_MOVES(sParty_Miguel1),
     },
 
     [TRAINER_COLTON] =
@@ -3538,7 +3538,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = ITEM_CUSTOM_MOVES(gTrainerParty_Colton),
+        .party = ITEM_CUSTOM_MOVES(sParty_Colton),
     },
 
     [TRAINER_MIGUEL_2] =
@@ -3550,7 +3550,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = ITEM_DEFAULT_MOVES(gTrainerParty_Miguel2),
+        .party = ITEM_DEFAULT_MOVES(sParty_Miguel2),
     },
 
     [TRAINER_MIGUEL_3] =
@@ -3562,7 +3562,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = ITEM_DEFAULT_MOVES(gTrainerParty_Miguel3),
+        .party = ITEM_DEFAULT_MOVES(sParty_Miguel3),
     },
 
     [TRAINER_MIGUEL_4] =
@@ -3574,7 +3574,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = ITEM_DEFAULT_MOVES(gTrainerParty_Miguel4),
+        .party = ITEM_DEFAULT_MOVES(sParty_Miguel4),
     },
 
     [TRAINER_MIGUEL_5] =
@@ -3586,7 +3586,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = ITEM_DEFAULT_MOVES(gTrainerParty_Miguel5),
+        .party = ITEM_DEFAULT_MOVES(sParty_Miguel5),
     },
 
     [TRAINER_VICTORIA] =
@@ -3598,7 +3598,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY,
-        .party = ITEM_DEFAULT_MOVES(gTrainerParty_Victoria),
+        .party = ITEM_DEFAULT_MOVES(sParty_Victoria),
     },
 
     [TRAINER_VANESSA] =
@@ -3610,7 +3610,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = ITEM_DEFAULT_MOVES(gTrainerParty_Vanessa),
+        .party = ITEM_DEFAULT_MOVES(sParty_Vanessa),
     },
 
     [TRAINER_MARISSA] =
@@ -3622,7 +3622,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = ITEM_DEFAULT_MOVES(gTrainerParty_Marissa),
+        .party = ITEM_DEFAULT_MOVES(sParty_Marissa),
     },
 
     [TRAINER_ISABEL_1] =
@@ -3634,7 +3634,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = ITEM_DEFAULT_MOVES(gTrainerParty_Isabel1),
+        .party = ITEM_DEFAULT_MOVES(sParty_Isabel1),
     },
 
     [TRAINER_ISABEL_2] =
@@ -3646,7 +3646,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = ITEM_DEFAULT_MOVES(gTrainerParty_Isabel2),
+        .party = ITEM_DEFAULT_MOVES(sParty_Isabel2),
     },
 
     [TRAINER_ISABEL_3] =
@@ -3658,7 +3658,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = ITEM_DEFAULT_MOVES(gTrainerParty_Isabel3),
+        .party = ITEM_DEFAULT_MOVES(sParty_Isabel3),
     },
 
     [TRAINER_ISABEL_4] =
@@ -3670,7 +3670,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = ITEM_DEFAULT_MOVES(gTrainerParty_Isabel4),
+        .party = ITEM_DEFAULT_MOVES(sParty_Isabel4),
     },
 
     [TRAINER_ISABEL_5] =
@@ -3682,7 +3682,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = ITEM_DEFAULT_MOVES(gTrainerParty_Isabel5),
+        .party = ITEM_DEFAULT_MOVES(sParty_Isabel5),
     },
 
     [TRAINER_TIMOTHY_1] =
@@ -3694,7 +3694,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY | AI_SCRIPT_TRY_TO_FAINT,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Timothy1),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Timothy1),
     },
 
     [TRAINER_TIMOTHY_2] =
@@ -3706,7 +3706,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY | AI_SCRIPT_TRY_TO_FAINT,
-        .party = NO_ITEM_CUSTOM_MOVES(gTrainerParty_Timothy2),
+        .party = NO_ITEM_CUSTOM_MOVES(sParty_Timothy2),
     },
 
     [TRAINER_TIMOTHY_3] =
@@ -3718,7 +3718,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY | AI_SCRIPT_TRY_TO_FAINT,
-        .party = NO_ITEM_CUSTOM_MOVES(gTrainerParty_Timothy3),
+        .party = NO_ITEM_CUSTOM_MOVES(sParty_Timothy3),
     },
 
     [TRAINER_TIMOTHY_4] =
@@ -3730,7 +3730,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY | AI_SCRIPT_TRY_TO_FAINT,
-        .party = NO_ITEM_CUSTOM_MOVES(gTrainerParty_Timothy4),
+        .party = NO_ITEM_CUSTOM_MOVES(sParty_Timothy4),
     },
 
     [TRAINER_TIMOTHY_5] =
@@ -3742,7 +3742,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY | AI_SCRIPT_TRY_TO_FAINT,
-        .party = NO_ITEM_CUSTOM_MOVES(gTrainerParty_Timothy5),
+        .party = NO_ITEM_CUSTOM_MOVES(sParty_Timothy5),
     },
 
     [TRAINER_VICKY] =
@@ -3754,7 +3754,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY | AI_SCRIPT_TRY_TO_FAINT,
-        .party = NO_ITEM_CUSTOM_MOVES(gTrainerParty_Vicky),
+        .party = NO_ITEM_CUSTOM_MOVES(sParty_Vicky),
     },
 
     [TRAINER_SHELBY_1] =
@@ -3766,7 +3766,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY | AI_SCRIPT_TRY_TO_FAINT,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Shelby1),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Shelby1),
     },
 
     [TRAINER_SHELBY_2] =
@@ -3778,7 +3778,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY | AI_SCRIPT_TRY_TO_FAINT,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Shelby2),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Shelby2),
     },
 
     [TRAINER_SHELBY_3] =
@@ -3790,7 +3790,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY | AI_SCRIPT_TRY_TO_FAINT,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Shelby3),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Shelby3),
     },
 
     [TRAINER_SHELBY_4] =
@@ -3802,7 +3802,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY | AI_SCRIPT_TRY_TO_FAINT,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Shelby4),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Shelby4),
     },
 
     [TRAINER_SHELBY_5] =
@@ -3814,7 +3814,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY | AI_SCRIPT_TRY_TO_FAINT,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Shelby5),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Shelby5),
     },
 
     [TRAINER_CALVIN_1] =
@@ -3826,7 +3826,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Calvin1),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Calvin1),
     },
 
     [TRAINER_BILLY] =
@@ -3838,7 +3838,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Billy),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Billy),
     },
 
     [TRAINER_JOSH] =
@@ -3850,7 +3850,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_CUSTOM_MOVES(gTrainerParty_Josh),
+        .party = NO_ITEM_CUSTOM_MOVES(sParty_Josh),
     },
 
     [TRAINER_TOMMY] =
@@ -3862,7 +3862,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Tommy),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Tommy),
     },
 
     [TRAINER_JOEY] =
@@ -3874,7 +3874,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Joey),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Joey),
     },
 
     [TRAINER_BEN] =
@@ -3886,7 +3886,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_CUSTOM_MOVES(gTrainerParty_Ben),
+        .party = NO_ITEM_CUSTOM_MOVES(sParty_Ben),
     },
 
     [TRAINER_ANONYMOUS_5] =
@@ -3898,7 +3898,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Anonymous5),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Anonymous5),
     },
 
     [TRAINER_KEVIN] =
@@ -3910,7 +3910,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Kevin),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Kevin),
     },
 
     [TRAINER_NEAL] =
@@ -3922,7 +3922,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Neal),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Neal),
     },
 
     [TRAINER_DILLON] =
@@ -3934,7 +3934,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Dillon),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Dillon),
     },
 
     [TRAINER_CALVIN_2] =
@@ -3946,7 +3946,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Calvin2),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Calvin2),
     },
 
     [TRAINER_CALVIN_3] =
@@ -3958,7 +3958,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Calvin3),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Calvin3),
     },
 
     [TRAINER_CALVIN_4] =
@@ -3970,7 +3970,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Calvin4),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Calvin4),
     },
 
     [TRAINER_CALVIN_5] =
@@ -3982,7 +3982,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Calvin5),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Calvin5),
     },
 
     [TRAINER_EDDIE] =
@@ -3994,7 +3994,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Eddie),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Eddie),
     },
 
     [TRAINER_ALLEN] =
@@ -4006,7 +4006,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Allen),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Allen),
     },
 
     [TRAINER_TIMMY] =
@@ -4018,7 +4018,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Timmy),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Timmy),
     },
 
     [TRAINER_STEVEN] =
@@ -4030,7 +4030,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_FULL_RESTORE, ITEM_FULL_RESTORE, ITEM_FULL_RESTORE, ITEM_FULL_RESTORE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY | AI_SCRIPT_TRY_TO_FAINT,
-        .party = ITEM_CUSTOM_MOVES(gTrainerParty_Steven),
+        .party = ITEM_CUSTOM_MOVES(sParty_Steven),
     },
 
     [TRAINER_ANDREW] =
@@ -4042,7 +4042,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Andrew),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Andrew),
     },
 
     [TRAINER_IVAN] =
@@ -4054,7 +4054,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Ivan),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Ivan),
     },
 
     [TRAINER_CLAUDE] =
@@ -4066,7 +4066,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Claude),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Claude),
     },
 
     [TRAINER_ELLIOT_1] =
@@ -4078,7 +4078,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Elliot1),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Elliot1),
     },
 
     [TRAINER_NED] =
@@ -4090,7 +4090,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Ned),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Ned),
     },
 
     [TRAINER_DALE] =
@@ -4102,7 +4102,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Dale),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Dale),
     },
 
     [TRAINER_NOLAN] =
@@ -4114,7 +4114,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Nolan),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Nolan),
     },
 
     [TRAINER_BARNY] =
@@ -4126,7 +4126,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Barny),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Barny),
     },
 
     [TRAINER_WADE] =
@@ -4138,7 +4138,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Wade),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Wade),
     },
 
     [TRAINER_CARTER] =
@@ -4150,7 +4150,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Carter),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Carter),
     },
 
     [TRAINER_ELLIOT_2] =
@@ -4162,7 +4162,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Elliot2),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Elliot2),
     },
 
     [TRAINER_ELLIOT_3] =
@@ -4174,7 +4174,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Elliot3),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Elliot3),
     },
 
     [TRAINER_ELLIOT_4] =
@@ -4186,7 +4186,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Elliot4),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Elliot4),
     },
 
     [TRAINER_ELLIOT_5] =
@@ -4198,7 +4198,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Elliot5),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Elliot5),
     },
 
     [TRAINER_RONALD] =
@@ -4210,7 +4210,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Ronald),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Ronald),
     },
 
     [TRAINER_JACOB] =
@@ -4222,7 +4222,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Jacob),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Jacob),
     },
 
     [TRAINER_ANTHONY] =
@@ -4234,7 +4234,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Anthony),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Anthony),
     },
 
     [TRAINER_BENJAMIN_1] =
@@ -4246,7 +4246,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Benjamin1),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Benjamin1),
     },
 
     [TRAINER_BENJAMIN_2] =
@@ -4258,7 +4258,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Benjamin2),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Benjamin2),
     },
 
     [TRAINER_BENJAMIN_3] =
@@ -4270,7 +4270,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Benjamin3),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Benjamin3),
     },
 
     [TRAINER_BENJAMIN_4] =
@@ -4282,7 +4282,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Benjamin4),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Benjamin4),
     },
 
     [TRAINER_BENJAMIN_5] =
@@ -4294,7 +4294,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Benjamin5),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Benjamin5),
     },
 
     [TRAINER_ABIGAIL_1] =
@@ -4306,7 +4306,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Abigail1),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Abigail1),
     },
 
     [TRAINER_JASMINE] =
@@ -4318,7 +4318,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Jasmine),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Jasmine),
     },
 
     [TRAINER_ABIGAIL_2] =
@@ -4330,7 +4330,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Abigail2),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Abigail2),
     },
 
     [TRAINER_ABIGAIL_3] =
@@ -4342,7 +4342,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Abigail3),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Abigail3),
     },
 
     [TRAINER_ABIGAIL_4] =
@@ -4354,7 +4354,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Abigail4),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Abigail4),
     },
 
     [TRAINER_ABIGAIL_5] =
@@ -4366,7 +4366,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Abigail5),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Abigail5),
     },
 
     [TRAINER_DYLAN_1] =
@@ -4378,7 +4378,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Dylan1),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Dylan1),
     },
 
     [TRAINER_DYLAN_2] =
@@ -4390,7 +4390,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Dylan2),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Dylan2),
     },
 
     [TRAINER_DYLAN_3] =
@@ -4402,7 +4402,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Dylan3),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Dylan3),
     },
 
     [TRAINER_DYLAN_4] =
@@ -4414,7 +4414,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Dylan4),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Dylan4),
     },
 
     [TRAINER_DYLAN_5] =
@@ -4426,7 +4426,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Dylan5),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Dylan5),
     },
 
     [TRAINER_MARIA_1] =
@@ -4438,7 +4438,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Maria1),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Maria1),
     },
 
     [TRAINER_MARIA_2] =
@@ -4450,7 +4450,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Maria2),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Maria2),
     },
 
     [TRAINER_MARIA_3] =
@@ -4462,7 +4462,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Maria3),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Maria3),
     },
 
     [TRAINER_MARIA_4] =
@@ -4474,7 +4474,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Maria4),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Maria4),
     },
 
     [TRAINER_MARIA_5] =
@@ -4486,7 +4486,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Maria5),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Maria5),
     },
 
     [TRAINER_CALEB] =
@@ -4498,7 +4498,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Caleb),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Caleb),
     },
 
     [TRAINER_ANONYMOUS_6] =
@@ -4510,7 +4510,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Anonymous6),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Anonymous6),
     },
 
     [TRAINER_ISAIAH_1] =
@@ -4522,7 +4522,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Isaiah1),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Isaiah1),
     },
 
     [TRAINER_ANONYMOUS_7] =
@@ -4534,7 +4534,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Anonymous7),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Anonymous7),
     },
 
     [TRAINER_CHASE] =
@@ -4546,7 +4546,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Chase),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Chase),
     },
 
     [TRAINER_ISAIAH_2] =
@@ -4558,7 +4558,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Isaiah2),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Isaiah2),
     },
 
     [TRAINER_ISAIAH_3] =
@@ -4570,7 +4570,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Isaiah3),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Isaiah3),
     },
 
     [TRAINER_ISAIAH_4] =
@@ -4582,7 +4582,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Isaiah4),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Isaiah4),
     },
 
     [TRAINER_ISAIAH_5] =
@@ -4594,7 +4594,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Isaiah5),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Isaiah5),
     },
 
     [TRAINER_ANONYMOUS_8] =
@@ -4606,7 +4606,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Anonymous8),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Anonymous8),
     },
 
     [TRAINER_CONNOR] =
@@ -4618,7 +4618,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Connor),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Connor),
     },
 
     [TRAINER_ANONYMOUS_9] =
@@ -4630,7 +4630,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Anonymous9),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Anonymous9),
     },
 
     [TRAINER_KATELYN_1] =
@@ -4642,7 +4642,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Katelyn1),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Katelyn1),
     },
 
     [TRAINER_ALLISON] =
@@ -4654,7 +4654,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Allison),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Allison),
     },
 
     [TRAINER_KATELYN_2] =
@@ -4666,7 +4666,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Katelyn2),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Katelyn2),
     },
 
     [TRAINER_KATELYN_3] =
@@ -4678,7 +4678,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Katelyn3),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Katelyn3),
     },
 
     [TRAINER_KATELYN_4] =
@@ -4690,7 +4690,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Katelyn4),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Katelyn4),
     },
 
     [TRAINER_KATELYN_5] =
@@ -4702,7 +4702,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Katelyn5),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Katelyn5),
     },
 
     [TRAINER_NICOLAS_1] =
@@ -4714,7 +4714,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Nicolas1),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Nicolas1),
     },
 
     [TRAINER_NICOLAS_2] =
@@ -4726,7 +4726,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Nicolas2),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Nicolas2),
     },
 
     [TRAINER_NICOLAS_3] =
@@ -4738,7 +4738,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Nicolas3),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Nicolas3),
     },
 
     [TRAINER_NICOLAS_4] =
@@ -4750,7 +4750,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Nicolas4),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Nicolas4),
     },
 
     [TRAINER_NICOLAS_5] =
@@ -4762,7 +4762,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = ITEM_DEFAULT_MOVES(gTrainerParty_Nicolas5),
+        .party = ITEM_DEFAULT_MOVES(sParty_Nicolas5),
     },
 
     [TRAINER_AARON] =
@@ -4774,7 +4774,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Aaron),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Aaron),
     },
 
     [TRAINER_PERRY] =
@@ -4786,7 +4786,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Perry),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Perry),
     },
 
     [TRAINER_HUGH] =
@@ -4798,7 +4798,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Hugh),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Hugh),
     },
 
     [TRAINER_PHIL] =
@@ -4810,7 +4810,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Phil),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Phil),
     },
 
     [TRAINER_JARED] =
@@ -4822,7 +4822,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Jared),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Jared),
     },
 
     [TRAINER_ANONYMOUS_10] =
@@ -4834,7 +4834,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Anonymous10),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Anonymous10),
     },
 
     [TRAINER_TANNER] =
@@ -4846,7 +4846,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Tanner),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Tanner),
     },
 
     [TRAINER_WILL] =
@@ -4858,7 +4858,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Will),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Will),
     },
 
     [TRAINER_COLIN] =
@@ -4870,7 +4870,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Colin),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Colin),
     },
 
     [TRAINER_ROBERT_1] =
@@ -4882,7 +4882,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Robert1),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Robert1),
     },
 
     [TRAINER_BENNY] =
@@ -4894,7 +4894,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Benny),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Benny),
     },
 
     [TRAINER_CHESTER] =
@@ -4906,7 +4906,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Chester),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Chester),
     },
 
     [TRAINER_ROBERT_2] =
@@ -4918,7 +4918,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Robert2),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Robert2),
     },
 
     [TRAINER_ROBERT_3] =
@@ -4930,7 +4930,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Robert3),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Robert3),
     },
 
     [TRAINER_ROBERT_4] =
@@ -4942,7 +4942,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Robert4),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Robert4),
     },
 
     [TRAINER_ROBERT_5] =
@@ -4954,7 +4954,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Robert5),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Robert5),
     },
 
     [TRAINER_ALEX] =
@@ -4966,7 +4966,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Alex),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Alex),
     },
 
     [TRAINER_BECK] =
@@ -4978,7 +4978,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Beck),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Beck),
     },
 
     [TRAINER_YASU] =
@@ -4990,7 +4990,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Yasu),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Yasu),
     },
 
     [TRAINER_TAKASHI] =
@@ -5002,7 +5002,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Takashi),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Takashi),
     },
 
     [TRAINER_MAKOTO] =
@@ -5013,8 +5013,8 @@ const struct Trainer gTrainers[] = {
         .trainerName = _("HERIBERT"),
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
-        .aiFlags = 0x0,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Makoto),
+        .aiFlags = 0,
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Makoto),
     },
 
     [TRAINER_HIDEO_1] =
@@ -5025,8 +5025,8 @@ const struct Trainer gTrainers[] = {
         .trainerName = _("SAUL"),
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
-        .aiFlags = 0x0,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Hideo1),
+        .aiFlags = 0,
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Hideo1),
     },
 
     [TRAINER_LAO_1] =
@@ -5037,8 +5037,8 @@ const struct Trainer gTrainers[] = {
         .trainerName = _("EDUARD"),
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
-        .aiFlags = 0x0,
-        .party = NO_ITEM_CUSTOM_MOVES(gTrainerParty_Lao1),
+        .aiFlags = 0,
+        .party = NO_ITEM_CUSTOM_MOVES(sParty_Lao1),
     },
 
     [TRAINER_LUNG] =
@@ -5049,8 +5049,8 @@ const struct Trainer gTrainers[] = {
         .trainerName = _("ARND"),
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
-        .aiFlags = 0x0,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Lung),
+        .aiFlags = 0,
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Lung),
     },
 
     [TRAINER_LAO_2] =
@@ -5061,8 +5061,8 @@ const struct Trainer gTrainers[] = {
         .trainerName = _("EDUARD"),
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
-        .aiFlags = 0x0,
-        .party = NO_ITEM_CUSTOM_MOVES(gTrainerParty_Lao2),
+        .aiFlags = 0,
+        .party = NO_ITEM_CUSTOM_MOVES(sParty_Lao2),
     },
 
     [TRAINER_LAO_3] =
@@ -5073,8 +5073,8 @@ const struct Trainer gTrainers[] = {
         .trainerName = _("EDUARD"),
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
-        .aiFlags = 0x0,
-        .party = NO_ITEM_CUSTOM_MOVES(gTrainerParty_Lao3),
+        .aiFlags = 0,
+        .party = NO_ITEM_CUSTOM_MOVES(sParty_Lao3),
     },
 
     [TRAINER_LAO_4] =
@@ -5085,8 +5085,8 @@ const struct Trainer gTrainers[] = {
         .trainerName = _("EDUARD"),
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
-        .aiFlags = 0x0,
-        .party = NO_ITEM_CUSTOM_MOVES(gTrainerParty_Lao4),
+        .aiFlags = 0,
+        .party = NO_ITEM_CUSTOM_MOVES(sParty_Lao4),
     },
 
     [TRAINER_LAO_5] =
@@ -5097,8 +5097,8 @@ const struct Trainer gTrainers[] = {
         .trainerName = _("EDUARD"),
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
-        .aiFlags = 0x0,
-        .party = ITEM_CUSTOM_MOVES(gTrainerParty_Lao5),
+        .aiFlags = 0,
+        .party = ITEM_CUSTOM_MOVES(sParty_Lao5),
     },
 
     [TRAINER_TESSA] =
@@ -5110,7 +5110,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Tessa),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Tessa),
     },
 
     [TRAINER_LAURA] =
@@ -5122,7 +5122,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Laura),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Laura),
     },
 
     [TRAINER_CYNDY_1] =
@@ -5134,7 +5134,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Cyndy1),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Cyndy1),
     },
 
     [TRAINER_CORA] =
@@ -5146,7 +5146,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Cora),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Cora),
     },
 
     [TRAINER_JILL] =
@@ -5158,7 +5158,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Jill),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Jill),
     },
 
     [TRAINER_CYNDY_2] =
@@ -5170,7 +5170,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Cyndy2),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Cyndy2),
     },
 
     [TRAINER_CYNDY_3] =
@@ -5182,7 +5182,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Cyndy3),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Cyndy3),
     },
 
     [TRAINER_CYNDY_4] =
@@ -5194,7 +5194,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Cyndy4),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Cyndy4),
     },
 
     [TRAINER_CYNDY_5] =
@@ -5206,7 +5206,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Cyndy5),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Cyndy5),
     },
 
     [TRAINER_MADELINE_1] =
@@ -5218,7 +5218,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_CUSTOM_MOVES(gTrainerParty_Madeline1),
+        .party = NO_ITEM_CUSTOM_MOVES(sParty_Madeline1),
     },
 
     [TRAINER_CLARISSA] =
@@ -5230,7 +5230,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Clarissa),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Clarissa),
     },
 
     [TRAINER_ANGELICA] =
@@ -5242,7 +5242,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Angelica),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Angelica),
     },
 
     [TRAINER_MADELINE_2] =
@@ -5254,7 +5254,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_CUSTOM_MOVES(gTrainerParty_Madeline2),
+        .party = NO_ITEM_CUSTOM_MOVES(sParty_Madeline2),
     },
 
     [TRAINER_MADELINE_3] =
@@ -5266,7 +5266,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_CUSTOM_MOVES(gTrainerParty_Madeline3),
+        .party = NO_ITEM_CUSTOM_MOVES(sParty_Madeline3),
     },
 
     [TRAINER_MADELINE_4] =
@@ -5278,7 +5278,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_CUSTOM_MOVES(gTrainerParty_Madeline4),
+        .party = NO_ITEM_CUSTOM_MOVES(sParty_Madeline4),
     },
 
     [TRAINER_MADELINE_5] =
@@ -5290,7 +5290,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_CUSTOM_MOVES(gTrainerParty_Madeline5),
+        .party = NO_ITEM_CUSTOM_MOVES(sParty_Madeline5),
     },
 
     [TRAINER_BEVERLY] =
@@ -5302,7 +5302,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Beverly),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Beverly),
     },
 
     [TRAINER_DAWN] =
@@ -5314,7 +5314,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Dawn),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Dawn),
     },
 
     [TRAINER_NICOLE] =
@@ -5326,7 +5326,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Nicole),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Nicole),
     },
 
     [TRAINER_DENISE] =
@@ -5338,7 +5338,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Denise),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Denise),
     },
 
     [TRAINER_BETH] =
@@ -5350,7 +5350,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Beth),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Beth),
     },
 
     [TRAINER_TARA] =
@@ -5362,7 +5362,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Tara),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Tara),
     },
 
     [TRAINER_MISSY] =
@@ -5374,7 +5374,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Missy),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Missy),
     },
 
     [TRAINER_ALICE] =
@@ -5386,7 +5386,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Alice),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Alice),
     },
 
     [TRAINER_JENNY_1] =
@@ -5398,7 +5398,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Jenny1),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Jenny1),
     },
 
     [TRAINER_GRACE] =
@@ -5410,7 +5410,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Grace),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Grace),
     },
 
     [TRAINER_TANYA] =
@@ -5422,7 +5422,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Tanya),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Tanya),
     },
 
     [TRAINER_SHARON] =
@@ -5434,7 +5434,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Sharon),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Sharon),
     },
 
     [TRAINER_NIKKI] =
@@ -5446,7 +5446,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Nikki),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Nikki),
     },
 
     [TRAINER_BRENDA] =
@@ -5458,7 +5458,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Brenda),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Brenda),
     },
 
     [TRAINER_KATIE] =
@@ -5470,7 +5470,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Katie),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Katie),
     },
 
     [TRAINER_SUSIE] =
@@ -5482,7 +5482,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Susie),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Susie),
     },
 
     [TRAINER_KARA] =
@@ -5494,7 +5494,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Kara),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Kara),
     },
 
     [TRAINER_DANA] =
@@ -5506,7 +5506,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Dana),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Dana),
     },
 
     [TRAINER_ERIN] =
@@ -5518,7 +5518,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Erin),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Erin),
     },
 
     [TRAINER_DEBRA] =
@@ -5530,7 +5530,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Debra),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Debra),
     },
 
     [TRAINER_LINDA] =
@@ -5542,7 +5542,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Linda),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Linda),
     },
 
     [TRAINER_KAYLEE] =
@@ -5554,7 +5554,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Kaylee),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Kaylee),
     },
 
     [TRAINER_LAUREL] =
@@ -5566,7 +5566,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Laurel),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Laurel),
     },
 
     [TRAINER_DARCY] =
@@ -5578,7 +5578,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Darcy),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Darcy),
     },
 
     [TRAINER_JENNY_2] =
@@ -5590,7 +5590,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Jenny2),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Jenny2),
     },
 
     [TRAINER_JENNY_3] =
@@ -5602,7 +5602,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Jenny3),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Jenny3),
     },
 
     [TRAINER_JENNY_4] =
@@ -5614,7 +5614,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Jenny4),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Jenny4),
     },
 
     [TRAINER_JENNY_5] =
@@ -5626,7 +5626,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Jenny5),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Jenny5),
     },
 
     [TRAINER_HEIDI] =
@@ -5638,7 +5638,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_CUSTOM_MOVES(gTrainerParty_Heidi),
+        .party = NO_ITEM_CUSTOM_MOVES(sParty_Heidi),
     },
 
     [TRAINER_BECKY] =
@@ -5650,7 +5650,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_CUSTOM_MOVES(gTrainerParty_Becky),
+        .party = NO_ITEM_CUSTOM_MOVES(sParty_Becky),
     },
 
     [TRAINER_CAROL] =
@@ -5662,7 +5662,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Carol),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Carol),
     },
 
     [TRAINER_NANCY] =
@@ -5674,7 +5674,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Nancy),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Nancy),
     },
 
     [TRAINER_MARTHA] =
@@ -5686,7 +5686,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Martha),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Martha),
     },
 
     [TRAINER_DIANA_1] =
@@ -5698,7 +5698,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Diana1),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Diana1),
     },
 
     [TRAINER_NINA] =
@@ -5710,7 +5710,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Nina),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Nina),
     },
 
     [TRAINER_IRENE] =
@@ -5722,7 +5722,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Irene),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Irene),
     },
 
     [TRAINER_DIANA_2] =
@@ -5734,7 +5734,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Diana2),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Diana2),
     },
 
     [TRAINER_DIANA_3] =
@@ -5746,7 +5746,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Diana3),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Diana3),
     },
 
     [TRAINER_DIANA_4] =
@@ -5758,7 +5758,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Diana4),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Diana4),
     },
 
     [TRAINER_DIANA_5] =
@@ -5770,7 +5770,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Diana5),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Diana5),
     },
 
     [TRAINER_AMY_AND_LIV_1] =
@@ -5782,7 +5782,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = TRUE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_AmyAndLiv1),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_AmyAndLiv1),
     },
 
     [TRAINER_AMY_AND_LIV_2] =
@@ -5794,7 +5794,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = TRUE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_AmyAndLiv2),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_AmyAndLiv2),
     },
 
     [TRAINER_GINA_AND_MIA_1] =
@@ -5806,7 +5806,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = TRUE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_GinaAndMia1),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_GinaAndMia1),
     },
 
     [TRAINER_MIU_AND_YUKI] =
@@ -5818,7 +5818,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = TRUE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_MiuAndYuki),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_MiuAndYuki),
     },
 
     [TRAINER_AMY_AND_LIV_3] =
@@ -5830,7 +5830,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = TRUE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_AmyAndLiv3),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_AmyAndLiv3),
     },
 
     [TRAINER_GINA_AND_MIA_2] =
@@ -5842,7 +5842,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = TRUE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_CUSTOM_MOVES(gTrainerParty_GinaAndMia2),
+        .party = NO_ITEM_CUSTOM_MOVES(sParty_GinaAndMia2),
     },
 
     [TRAINER_AMY_AND_LIV_4] =
@@ -5854,7 +5854,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = TRUE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_AmyAndLiv4),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_AmyAndLiv4),
     },
 
     [TRAINER_AMY_AND_LIV_5] =
@@ -5866,7 +5866,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = TRUE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_CUSTOM_MOVES(gTrainerParty_AmyAndLiv5),
+        .party = NO_ITEM_CUSTOM_MOVES(sParty_AmyAndLiv5),
     },
 
     [TRAINER_AMY_AND_LIV_6] =
@@ -5878,7 +5878,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = TRUE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_CUSTOM_MOVES(gTrainerParty_AmyAndLiv6),
+        .party = NO_ITEM_CUSTOM_MOVES(sParty_AmyAndLiv6),
     },
 
     [TRAINER_HUEY] =
@@ -5890,7 +5890,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Huey),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Huey),
     },
 
     [TRAINER_EDMOND] =
@@ -5902,7 +5902,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Edmond),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Edmond),
     },
 
     [TRAINER_ERNEST_1] =
@@ -5914,7 +5914,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Ernest1),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Ernest1),
     },
 
     [TRAINER_DWAYNE] =
@@ -5926,7 +5926,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Dwayne),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Dwayne),
     },
 
     [TRAINER_PHILLIP] =
@@ -5938,7 +5938,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Phillip),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Phillip),
     },
 
     [TRAINER_LEONARD] =
@@ -5950,7 +5950,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Leonard),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Leonard),
     },
 
     [TRAINER_DUNCAN] =
@@ -5962,7 +5962,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Duncan),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Duncan),
     },
 
     [TRAINER_ERNEST_2] =
@@ -5974,7 +5974,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Ernest2),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Ernest2),
     },
 
     [TRAINER_ERNEST_3] =
@@ -5986,7 +5986,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Ernest3),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Ernest3),
     },
 
     [TRAINER_ERNEST_4] =
@@ -5998,7 +5998,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Ernest4),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Ernest4),
     },
 
     [TRAINER_ERNEST_5] =
@@ -6010,7 +6010,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Ernest5),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Ernest5),
     },
 
     [TRAINER_ANONYMOUS_11] =
@@ -6022,7 +6022,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Anonymous11),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Anonymous11),
     },
 
     [TRAINER_ANONYMOUS_12] =
@@ -6034,7 +6034,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Anonymous12),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Anonymous12),
     },
 
     [TRAINER_ANONYMOUS_13] =
@@ -6046,7 +6046,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Anonymous13),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Anonymous13),
     },
 
     [TRAINER_SONNY] =
@@ -6058,7 +6058,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Sonny),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Sonny),
     },
 
     [TRAINER_DONOVAN] =
@@ -6070,7 +6070,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Donovan),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Donovan),
     },
 
     [TRAINER_GERALD] =
@@ -6082,7 +6082,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Gerald),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Gerald),
     },
 
     [TRAINER_KELVIN] =
@@ -6094,7 +6094,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Kelvin),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Kelvin),
     },
 
     [TRAINER_KODY] =
@@ -6106,7 +6106,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Kody),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Kody),
     },
 
     [TRAINER_TEVIN] =
@@ -6118,7 +6118,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Tevin),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Tevin),
     },
 
     [TRAINER_DAMON] =
@@ -6130,7 +6130,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Damon),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Damon),
     },
 
     [TRAINER_PABLO] =
@@ -6142,7 +6142,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Pablo),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Pablo),
     },
 
     [TRAINER_EDWIN_1] =
@@ -6154,7 +6154,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Edwin1),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Edwin1),
     },
 
     [TRAINER_HECTOR_1] =
@@ -6166,7 +6166,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Hector1),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Hector1),
     },
 
     [TRAINER_HECTOR_2] =
@@ -6178,7 +6178,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Hector2),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Hector2),
     },
 
     [TRAINER_EDWIN_2] =
@@ -6190,7 +6190,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Edwin2),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Edwin2),
     },
 
     [TRAINER_EDWIN_3] =
@@ -6202,7 +6202,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Edwin3),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Edwin3),
     },
 
     [TRAINER_EDWIN_4] =
@@ -6214,7 +6214,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Edwin4),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Edwin4),
     },
 
     [TRAINER_EDWIN_5] =
@@ -6226,7 +6226,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Edwin5),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Edwin5),
     },
 
     [TRAINER_WALLY_VR_1] =
@@ -6238,7 +6238,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_SUPER_POTION, ITEM_SUPER_POTION, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY | AI_SCRIPT_TRY_TO_FAINT,
-        .party = NO_ITEM_CUSTOM_MOVES(gTrainerParty_WallyVR1),
+        .party = NO_ITEM_CUSTOM_MOVES(sParty_WallyVR1),
     },
 
     [TRAINER_BRENDAN_ROUTE_103_MUDKIP] =
@@ -6250,7 +6250,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY | AI_SCRIPT_TRY_TO_FAINT,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_BrendanRoute103Mudkip),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_BrendanRoute103Mudkip),
     },
 
     [TRAINER_BRENDAN_ROUTE_110_MUDKIP] =
@@ -6262,7 +6262,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY | AI_SCRIPT_TRY_TO_FAINT,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_BrendanRoute110Mudkip),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_BrendanRoute110Mudkip),
     },
 
     [TRAINER_BRENDAN_ROUTE_119_MUDKIP] =
@@ -6274,7 +6274,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY | AI_SCRIPT_TRY_TO_FAINT,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_BrendanRoute119Mudkip),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_BrendanRoute119Mudkip),
     },
 
     [TRAINER_BRENDAN_ROUTE_103_TREECKO] =
@@ -6286,7 +6286,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY | AI_SCRIPT_SETUP_FIRST_TURN,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_BrendanRoute103Treecko),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_BrendanRoute103Treecko),
     },
 
     [TRAINER_BRENDAN_ROUTE_110_TREECKO] =
@@ -6298,7 +6298,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY | AI_SCRIPT_TRY_TO_FAINT,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_BrendanRoute110Treecko),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_BrendanRoute110Treecko),
     },
 
     [TRAINER_BRENDAN_ROUTE_119_TREECKO] =
@@ -6310,7 +6310,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY | AI_SCRIPT_TRY_TO_FAINT,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_BrendanRoute119Treecko),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_BrendanRoute119Treecko),
     },
 
     [TRAINER_BRENDAN_ROUTE_103_TORCHIC] =
@@ -6322,7 +6322,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY | AI_SCRIPT_TRY_TO_FAINT,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_BrendanRoute103Torchic),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_BrendanRoute103Torchic),
     },
 
     [TRAINER_BRENDAN_ROUTE_110_TORCHIC] =
@@ -6334,7 +6334,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY | AI_SCRIPT_TRY_TO_FAINT,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_BrendanRoute110Torchic),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_BrendanRoute110Torchic),
     },
 
     [TRAINER_BRENDAN_ROUTE_119_TORCHIC] =
@@ -6346,7 +6346,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY | AI_SCRIPT_TRY_TO_FAINT,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_BrendanRoute119Torchic),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_BrendanRoute119Torchic),
     },
 
     [TRAINER_MAY_ROUTE_103_MUDKIP] =
@@ -6358,7 +6358,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY | AI_SCRIPT_TRY_TO_FAINT,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_MayRoute103Mudkip),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_MayRoute103Mudkip),
     },
 
     [TRAINER_MAY_ROUTE_110_MUDKIP] =
@@ -6370,7 +6370,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY | AI_SCRIPT_TRY_TO_FAINT,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_MayRoute110Mudkip),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_MayRoute110Mudkip),
     },
 
     [TRAINER_MAY_ROUTE_119_MUDKIP] =
@@ -6382,7 +6382,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY | AI_SCRIPT_TRY_TO_FAINT,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_MayRoute119Mudkip),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_MayRoute119Mudkip),
     },
 
     [TRAINER_MAY_ROUTE_103_TREECKO] =
@@ -6394,7 +6394,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY | AI_SCRIPT_TRY_TO_FAINT,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_MayRoute103Treecko),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_MayRoute103Treecko),
     },
 
     [TRAINER_MAY_ROUTE_110_TREECKO] =
@@ -6406,7 +6406,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY | AI_SCRIPT_TRY_TO_FAINT,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_MayRoute110Treecko),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_MayRoute110Treecko),
     },
 
     [TRAINER_MAY_ROUTE_119_TREECKO] =
@@ -6418,7 +6418,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY | AI_SCRIPT_TRY_TO_FAINT,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_MayRoute119Treecko),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_MayRoute119Treecko),
     },
 
     [TRAINER_MAY_ROUTE_103_TORCHIC] =
@@ -6430,7 +6430,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY | AI_SCRIPT_TRY_TO_FAINT,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_MayRoute103Torchic),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_MayRoute103Torchic),
     },
 
     [TRAINER_MAY_ROUTE_110_TORCHIC] =
@@ -6442,7 +6442,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY | AI_SCRIPT_TRY_TO_FAINT,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_MayRoute110Torchic),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_MayRoute110Torchic),
     },
 
     [TRAINER_MAY_ROUTE_119_TORCHIC] =
@@ -6454,7 +6454,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY | AI_SCRIPT_TRY_TO_FAINT,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_MayRoute119Torchic),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_MayRoute119Torchic),
     },
 
     [TRAINER_ISAAC_1] =
@@ -6466,7 +6466,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Isaac1),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Isaac1),
     },
 
     [TRAINER_RILEY] =
@@ -6478,7 +6478,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Riley),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Riley),
     },
 
     [TRAINER_AIDAN] =
@@ -6490,7 +6490,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Aidan),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Aidan),
     },
 
     [TRAINER_ISAAC_2] =
@@ -6502,7 +6502,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Isaac2),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Isaac2),
     },
 
     [TRAINER_ISAAC_3] =
@@ -6514,7 +6514,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Isaac3),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Isaac3),
     },
 
     [TRAINER_ISAAC_4] =
@@ -6526,7 +6526,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Isaac4),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Isaac4),
     },
 
     [TRAINER_ISAAC_5] =
@@ -6538,7 +6538,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Isaac5),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Isaac5),
     },
 
     [TRAINER_LYDIA_1] =
@@ -6550,7 +6550,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Lydia1),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Lydia1),
     },
 
     [TRAINER_ALEXIA] =
@@ -6562,7 +6562,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Alexia),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Alexia),
     },
 
     [TRAINER_DANIELLE] =
@@ -6574,7 +6574,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Danielle),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Danielle),
     },
 
     [TRAINER_LYDIA_2] =
@@ -6586,7 +6586,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Lydia2),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Lydia2),
     },
 
     [TRAINER_LYDIA_3] =
@@ -6598,7 +6598,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Lydia3),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Lydia3),
     },
 
     [TRAINER_LYDIA_4] =
@@ -6610,7 +6610,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Lydia4),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Lydia4),
     },
 
     [TRAINER_LYDIA_5] =
@@ -6622,7 +6622,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Lydia5),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Lydia5),
     },
 
     [TRAINER_JACKSON_1] =
@@ -6634,7 +6634,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_FULL_RESTORE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY | AI_SCRIPT_TRY_TO_FAINT,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Jackson1),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Jackson1),
     },
 
     [TRAINER_CARLOS] =
@@ -6646,7 +6646,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_FULL_RESTORE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY | AI_SCRIPT_TRY_TO_FAINT,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Carlos),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Carlos),
     },
 
     [TRAINER_SEBASTIAN] =
@@ -6658,7 +6658,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_FULL_RESTORE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY | AI_SCRIPT_TRY_TO_FAINT,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Sebastian),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Sebastian),
     },
 
     [TRAINER_JACKSON_2] =
@@ -6670,7 +6670,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_FULL_RESTORE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY | AI_SCRIPT_SETUP_FIRST_TURN,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Jackson2),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Jackson2),
     },
 
     [TRAINER_JACKSON_3] =
@@ -6682,7 +6682,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_FULL_RESTORE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY | AI_SCRIPT_TRY_TO_FAINT,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Jackson3),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Jackson3),
     },
 
     [TRAINER_JACKSON_4] =
@@ -6694,7 +6694,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_FULL_RESTORE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY | AI_SCRIPT_SETUP_FIRST_TURN,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Jackson4),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Jackson4),
     },
 
     [TRAINER_JACKSON_5] =
@@ -6706,7 +6706,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_FULL_RESTORE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY | AI_SCRIPT_TRY_TO_FAINT,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Jackson5),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Jackson5),
     },
 
     [TRAINER_CATHERINE_1] =
@@ -6718,7 +6718,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_FULL_RESTORE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY | AI_SCRIPT_SETUP_FIRST_TURN,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Catherine1),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Catherine1),
     },
 
     [TRAINER_JENNA] =
@@ -6730,7 +6730,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_FULL_RESTORE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY | AI_SCRIPT_SETUP_FIRST_TURN,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Jenna),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Jenna),
     },
 
     [TRAINER_SOPHIA] =
@@ -6742,7 +6742,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_FULL_RESTORE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY | AI_SCRIPT_TRY_TO_FAINT,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Sophia),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Sophia),
     },
 
     [TRAINER_CATHERINE_2] =
@@ -6754,7 +6754,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_FULL_RESTORE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY | AI_SCRIPT_SETUP_FIRST_TURN,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Catherine2),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Catherine2),
     },
 
     [TRAINER_CATHERINE_3] =
@@ -6766,7 +6766,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_FULL_RESTORE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY | AI_SCRIPT_TRY_TO_FAINT,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Catherine3),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Catherine3),
     },
 
     [TRAINER_CATHERINE_4] =
@@ -6778,7 +6778,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_FULL_RESTORE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY | AI_SCRIPT_SETUP_FIRST_TURN,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Catherine4),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Catherine4),
     },
 
     [TRAINER_CATHERINE_5] =
@@ -6790,7 +6790,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_FULL_RESTORE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY | AI_SCRIPT_TRY_TO_FAINT,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Catherine5),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Catherine5),
     },
 
     [TRAINER_MAXIE_1] =
@@ -6802,7 +6802,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_SUPER_POTION, ITEM_SUPER_POTION, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY | AI_SCRIPT_TRY_TO_FAINT,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Maxie1),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Maxie1),
     },
 
     [TRAINER_GRUNT_MAGMA_HIDEOUT_1] =
@@ -6814,7 +6814,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_GruntMagmaHideout1),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_GruntMagmaHideout1),
     },
 
     [TRAINER_GRUNT_MAGMA_HIDEOUT_2] =
@@ -6826,7 +6826,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_GruntMagmaHideout2),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_GruntMagmaHideout2),
     },
 
     [TRAINER_GRUNT_MAGMA_HIDEOUT_3] =
@@ -6838,7 +6838,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_GruntMagmaHideout3),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_GruntMagmaHideout3),
     },
 
     [TRAINER_GRUNT_MAGMA_HIDEOUT_4] =
@@ -6850,7 +6850,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_GruntMagmaHideout4),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_GruntMagmaHideout4),
     },
 
     [TRAINER_MAGMA_GRUNT_SEAFLOOR_CAVERN_1] =
@@ -6862,7 +6862,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_MagmaGruntSeafloorCavern1),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_MagmaGruntSeafloorCavern1),
     },
 
     [TRAINER_MAGMA_GRUNT_SEAFLOOR_CAVERN_2] =
@@ -6874,7 +6874,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_MagmaGruntSeafloorCavern2),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_MagmaGruntSeafloorCavern2),
     },
 
     [TRAINER_MAGMA_GRUNT_SEAFLOOR_CAVERN_3] =
@@ -6886,7 +6886,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_MagmaGruntSeafloorCavern3),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_MagmaGruntSeafloorCavern3),
     },
 
     [TRAINER_GRUNT_35] =
@@ -6898,7 +6898,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Grunt35),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Grunt35),
     },
 
     [TRAINER_MAGMA_GRUNT_PETALBURG_WOODS] =
@@ -6910,7 +6910,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_MagmaGruntPetalburgWoods),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_MagmaGruntPetalburgWoods),
     },
 
     [TRAINER_GRUNT_37] =
@@ -6922,7 +6922,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Grunt37),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Grunt37),
     },
 
     [TRAINER_GRUNT_38] =
@@ -6934,7 +6934,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Grunt38),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Grunt38),
     },
 
     [TRAINER_GRUNT_39] =
@@ -6946,7 +6946,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Grunt39),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Grunt39),
     },
 
     [TRAINER_GRUNT_MT_CHIMNEY_2] =
@@ -6958,7 +6958,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_GruntMtChimney2),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_GruntMtChimney2),
     },
 
     [TRAINER_GRUNT_41] =
@@ -6970,7 +6970,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Grunt41),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Grunt41),
     },
 
     [TRAINER_MAGMA_GRUNT_RUSTURF_TUNNEL] =
@@ -6982,7 +6982,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_MagmaGruntRusturfTunnel),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_MagmaGruntRusturfTunnel),
     },
 
     [TRAINER_MAGMA_GRUNT_WEATHER_INST_1] =
@@ -6994,7 +6994,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_MagmaGruntWeatherInst1),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_MagmaGruntWeatherInst1),
     },
 
     [TRAINER_MAGMA_GRUNT_WEATHER_INST_2] =
@@ -7006,7 +7006,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_MagmaGruntWeatherInst2),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_MagmaGruntWeatherInst2),
     },
 
     [TRAINER_MAGMA_GRUNT_WEATHER_INST_3] =
@@ -7018,7 +7018,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_MagmaGruntWeatherInst3),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_MagmaGruntWeatherInst3),
     },
 
     [TRAINER_MAGMA_GRUNT_MUSEUM_1] =
@@ -7030,7 +7030,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_MagmaGruntMuseum1),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_MagmaGruntMuseum1),
     },
 
     [TRAINER_MAGMA_GRUNT_MUSEUM_2] =
@@ -7042,7 +7042,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_MagmaGruntMuseum2),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_MagmaGruntMuseum2),
     },
 
     [TRAINER_GRUNT_48] =
@@ -7054,7 +7054,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Grunt48),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Grunt48),
     },
 
     [TRAINER_MAGMA_GRUNT_MT_PYRE_1] =
@@ -7066,7 +7066,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_MagmaGruntMtPyre1),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_MagmaGruntMtPyre1),
     },
 
     [TRAINER_MAGMA_GRUNT_MT_PYRE_2] =
@@ -7078,7 +7078,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_MagmaGruntMtPyre2),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_MagmaGruntMtPyre2),
     },
 
     [TRAINER_MAGMA_GRUNT_MT_PYRE_3] =
@@ -7090,7 +7090,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_MagmaGruntMtPyre3),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_MagmaGruntMtPyre3),
     },
 
     [TRAINER_MAGMA_GRUNT_WEATHER_INST_4] =
@@ -7102,7 +7102,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_MagmaGruntWeatherInst4),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_MagmaGruntWeatherInst4),
     },
 
     [TRAINER_GRUNT_MAGMA_HIDEOUT_5] =
@@ -7114,7 +7114,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_GruntMagmaHideout5),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_GruntMagmaHideout5),
     },
 
     [TRAINER_GRUNT_MAGMA_HIDEOUT_6] =
@@ -7126,7 +7126,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_GruntMagmaHideout6),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_GruntMagmaHideout6),
     },
 
     [TRAINER_ANONYMOUS_14] =
@@ -7138,7 +7138,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY | AI_SCRIPT_TRY_TO_FAINT,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Anonymous14),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Anonymous14),
     },
 
     [TRAINER_ANONYMOUS_15] =
@@ -7150,7 +7150,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY | AI_SCRIPT_TRY_TO_FAINT,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Anonymous15),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Anonymous15),
     },
 
     [TRAINER_TABITHA_MAGMA_HIDEOUT] =
@@ -7162,7 +7162,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_SUPER_POTION, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY | AI_SCRIPT_SETUP_FIRST_TURN,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_TabithaMagmaHideout),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_TabithaMagmaHideout),
     },
 
     [TRAINER_TABITHA_MT_CHIMNEY] =
@@ -7174,7 +7174,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY | AI_SCRIPT_TRY_TO_FAINT,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_TabithaMtChimney),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_TabithaMtChimney),
     },
 
     [TRAINER_ANONYMOUS_16] =
@@ -7186,7 +7186,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY | AI_SCRIPT_SETUP_FIRST_TURN,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Anonymous16),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Anonymous16),
     },
 
     [TRAINER_COURTNEY_WEATHER_INSTITUTE] =
@@ -7198,7 +7198,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY | AI_SCRIPT_TRY_TO_FAINT,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_CourtneyWeatherInstitute),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_CourtneyWeatherInstitute),
     },
 
     [TRAINER_COURTNEY_SEAFLOOR_CAVERN] =
@@ -7210,7 +7210,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY | AI_SCRIPT_SETUP_FIRST_TURN,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_CourtneySeafloorCavern),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_CourtneySeafloorCavern),
     },
 
     [TRAINER_MAXIE_SEAFLOOR_CAVERN] =
@@ -7222,7 +7222,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_SUPER_POTION, ITEM_SUPER_POTION, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY | AI_SCRIPT_TRY_TO_FAINT,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_MaxieSeafloorCavern),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_MaxieSeafloorCavern),
     },
 
     [TRAINER_MAXIE_MT_CHIMNEY] =
@@ -7234,7 +7234,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_SUPER_POTION, ITEM_SUPER_POTION, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY | AI_SCRIPT_TRY_TO_FAINT,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_MaxieMtChimney),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_MaxieMtChimney),
     },
 
     [TRAINER_TIANA] =
@@ -7246,7 +7246,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Tiana),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Tiana),
     },
 
     [TRAINER_HALEY_1] =
@@ -7258,7 +7258,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Haley1),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Haley1),
     },
 
     [TRAINER_JANICE] =
@@ -7270,7 +7270,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Janice),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Janice),
     },
 
     [TRAINER_VIVI] =
@@ -7282,7 +7282,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY | AI_SCRIPT_TRY_TO_FAINT,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Vivi),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Vivi),
     },
 
     [TRAINER_HALEY_2] =
@@ -7294,7 +7294,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Haley2),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Haley2),
     },
 
     [TRAINER_HALEY_3] =
@@ -7306,7 +7306,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Haley3),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Haley3),
     },
 
     [TRAINER_HALEY_4] =
@@ -7318,7 +7318,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Haley4),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Haley4),
     },
 
     [TRAINER_HALEY_5] =
@@ -7330,7 +7330,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Haley5),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Haley5),
     },
 
     [TRAINER_SALLY] =
@@ -7342,7 +7342,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Sally),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Sally),
     },
 
     [TRAINER_ROBIN] =
@@ -7354,7 +7354,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Robin),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Robin),
     },
 
     [TRAINER_ANDREA] =
@@ -7366,7 +7366,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Andrea),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Andrea),
     },
 
     [TRAINER_CRISSY] =
@@ -7378,7 +7378,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Crissy),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Crissy),
     },
 
     [TRAINER_RICK] =
@@ -7390,7 +7390,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Rick),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Rick),
     },
 
     [TRAINER_LYLE] =
@@ -7402,7 +7402,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Lyle),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Lyle),
     },
 
     [TRAINER_JOSE] =
@@ -7414,7 +7414,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Jose),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Jose),
     },
 
     [TRAINER_DOUG] =
@@ -7426,7 +7426,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Doug),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Doug),
     },
 
     [TRAINER_GREG] =
@@ -7438,7 +7438,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Greg),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Greg),
     },
 
     [TRAINER_KENT] =
@@ -7450,7 +7450,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Kent),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Kent),
     },
 
     [TRAINER_JAMES_1] =
@@ -7462,7 +7462,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_James1),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_James1),
     },
 
     [TRAINER_JAMES_2] =
@@ -7474,7 +7474,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_James2),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_James2),
     },
 
     [TRAINER_JAMES_3] =
@@ -7486,7 +7486,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_James3),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_James3),
     },
 
     [TRAINER_JAMES_4] =
@@ -7498,7 +7498,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_James4),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_James4),
     },
 
     [TRAINER_JAMES_5] =
@@ -7510,7 +7510,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_James5),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_James5),
     },
 
     [TRAINER_BRICE] =
@@ -7522,7 +7522,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Brice),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Brice),
     },
 
     [TRAINER_TRENT_1] =
@@ -7534,7 +7534,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Trent1),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Trent1),
     },
 
     [TRAINER_LENNY] =
@@ -7546,7 +7546,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Lenny),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Lenny),
     },
 
     [TRAINER_LUCAS_1] =
@@ -7558,7 +7558,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Lucas1),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Lucas1),
     },
 
     [TRAINER_ALAN] =
@@ -7570,7 +7570,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Alan),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Alan),
     },
 
     [TRAINER_CLARK] =
@@ -7582,7 +7582,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Clark),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Clark),
     },
 
     [TRAINER_ERIC] =
@@ -7594,7 +7594,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Eric),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Eric),
     },
 
     [TRAINER_LUCAS_2] =
@@ -7606,7 +7606,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_CUSTOM_MOVES(gTrainerParty_Lucas2),
+        .party = NO_ITEM_CUSTOM_MOVES(sParty_Lucas2),
     },
 
     [TRAINER_MIKE_1] =
@@ -7618,7 +7618,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_CUSTOM_MOVES(gTrainerParty_Mike1),
+        .party = NO_ITEM_CUSTOM_MOVES(sParty_Mike1),
     },
 
     [TRAINER_MIKE_2] =
@@ -7630,7 +7630,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Mike2),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Mike2),
     },
 
     [TRAINER_TRENT_2] =
@@ -7642,7 +7642,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Trent2),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Trent2),
     },
 
     [TRAINER_TRENT_3] =
@@ -7654,7 +7654,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Trent3),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Trent3),
     },
 
     [TRAINER_TRENT_4] =
@@ -7666,7 +7666,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Trent4),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Trent4),
     },
 
     [TRAINER_TRENT_5] =
@@ -7678,7 +7678,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Trent5),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Trent5),
     },
 
     [TRAINER_DEZ_AND_LUKE] =
@@ -7690,7 +7690,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = TRUE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_DezAndLuke),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_DezAndLuke),
     },
 
     [TRAINER_LEA_AND_JED] =
@@ -7702,7 +7702,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = TRUE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_LeaAndJed),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_LeaAndJed),
     },
 
     [TRAINER_LOIS_AND_HAL_1] =
@@ -7714,7 +7714,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = TRUE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_LoisAndHal1),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_LoisAndHal1),
     },
 
     [TRAINER_LOIS_AND_HAL_2] =
@@ -7726,7 +7726,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = TRUE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_LoisAndHal2),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_LoisAndHal2),
     },
 
     [TRAINER_LOIS_AND_HAL_3] =
@@ -7738,7 +7738,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = TRUE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_LoisAndHal3),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_LoisAndHal3),
     },
 
     [TRAINER_LOIS_AND_HAL_4] =
@@ -7750,7 +7750,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = TRUE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_LoisAndHal4),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_LoisAndHal4),
     },
 
     [TRAINER_LOIS_AND_HAL_5] =
@@ -7762,7 +7762,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = TRUE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_LoisAndHal5),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_LoisAndHal5),
     },
 
     [TRAINER_JOHANNA] =
@@ -7774,7 +7774,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Johanna),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Johanna),
     },
 
     [TRAINER_ZANE] =
@@ -7786,7 +7786,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_HYPER_POTION, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY | AI_SCRIPT_TRY_TO_FAINT,
-        .party = NO_ITEM_CUSTOM_MOVES(gTrainerParty_Zane),
+        .party = NO_ITEM_CUSTOM_MOVES(sParty_Zane),
     },
 
     [TRAINER_VIVIAN] =
@@ -7798,7 +7798,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_CUSTOM_MOVES(gTrainerParty_Vivian),
+        .party = NO_ITEM_CUSTOM_MOVES(sParty_Vivian),
     },
 
     [TRAINER_SADIE] =
@@ -7810,7 +7810,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_CUSTOM_MOVES(gTrainerParty_Sadie),
+        .party = NO_ITEM_CUSTOM_MOVES(sParty_Sadie),
     },
 
     [TRAINER_HIDEO] =
@@ -7822,7 +7822,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY,
-        .party = NO_ITEM_CUSTOM_MOVES(gTrainerParty_Hideo),
+        .party = NO_ITEM_CUSTOM_MOVES(sParty_Hideo),
     },
 
     [TRAINER_KEIGO] =
@@ -7834,7 +7834,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY,
-        .party = NO_ITEM_CUSTOM_MOVES(gTrainerParty_Keigo),
+        .party = NO_ITEM_CUSTOM_MOVES(sParty_Keigo),
     },
 
     [TRAINER_TSUNAO] =
@@ -7846,7 +7846,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY,
-        .party = NO_ITEM_CUSTOM_MOVES(gTrainerParty_Tsunao),
+        .party = NO_ITEM_CUSTOM_MOVES(sParty_Tsunao),
     },
 
     [TRAINER_TERRELL] =
@@ -7858,7 +7858,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Terrell),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Terrell),
     },
 
     [TRAINER_KYLEE] =
@@ -7870,7 +7870,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Kylee),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Kylee),
     },
 
     [TRAINER_WALLY_MAUVILLE] =
@@ -7882,7 +7882,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY | AI_SCRIPT_TRY_TO_FAINT,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_WallyMauville),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_WallyMauville),
     },
 
     [TRAINER_WALLY_VR_2] =
@@ -7894,7 +7894,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_SUPER_POTION, ITEM_SUPER_POTION, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY | AI_SCRIPT_TRY_TO_FAINT,
-        .party = NO_ITEM_CUSTOM_MOVES(gTrainerParty_WallyVR2),
+        .party = NO_ITEM_CUSTOM_MOVES(sParty_WallyVR2),
     },
 
     [TRAINER_WALLY_VR_3] =
@@ -7906,7 +7906,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_SUPER_POTION, ITEM_SUPER_POTION, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY | AI_SCRIPT_TRY_TO_FAINT,
-        .party = NO_ITEM_CUSTOM_MOVES(gTrainerParty_WallyVR3),
+        .party = NO_ITEM_CUSTOM_MOVES(sParty_WallyVR3),
     },
 
     [TRAINER_WALLY_VR_4] =
@@ -7918,7 +7918,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_SUPER_POTION, ITEM_SUPER_POTION, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY | AI_SCRIPT_TRY_TO_FAINT,
-        .party = NO_ITEM_CUSTOM_MOVES(gTrainerParty_WallyVR4),
+        .party = NO_ITEM_CUSTOM_MOVES(sParty_WallyVR4),
     },
 
     [TRAINER_WALLY_VR_5] =
@@ -7930,7 +7930,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_SUPER_POTION, ITEM_SUPER_POTION, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY | AI_SCRIPT_TRY_TO_FAINT,
-        .party = NO_ITEM_CUSTOM_MOVES(gTrainerParty_WallyVR5),
+        .party = NO_ITEM_CUSTOM_MOVES(sParty_WallyVR5),
     },
 
     [TRAINER_BRENDAN_LILYCOVE_MUDKIP] =
@@ -7942,7 +7942,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY | AI_SCRIPT_TRY_TO_FAINT,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_BrendanLilycoveMudkip),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_BrendanLilycoveMudkip),
     },
 
     [TRAINER_BRENDAN_LILYCOVE_TREECKO] =
@@ -7954,7 +7954,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY | AI_SCRIPT_TRY_TO_FAINT,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_BrendanLilycoveTreecko),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_BrendanLilycoveTreecko),
     },
 
     [TRAINER_BRENDAN_LILYCOVE_TORCHIC] =
@@ -7966,7 +7966,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY | AI_SCRIPT_TRY_TO_FAINT,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_BrendanLilycoveTorchic),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_BrendanLilycoveTorchic),
     },
 
     [TRAINER_MAY_LILYCOVE_MUDKIP] =
@@ -7978,7 +7978,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY | AI_SCRIPT_TRY_TO_FAINT,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_MayLilycoveMudkip),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_MayLilycoveMudkip),
     },
 
     [TRAINER_MAY_LILYCOVE_TREECKO] =
@@ -7990,7 +7990,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY | AI_SCRIPT_TRY_TO_FAINT,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_MayLilycoveTreecko),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_MayLilycoveTreecko),
     },
 
     [TRAINER_MAY_LILYCOVE_TORCHIC] =
@@ -8002,7 +8002,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY | AI_SCRIPT_TRY_TO_FAINT,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_MayLilycoveTorchic),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_MayLilycoveTorchic),
     },
 
     [TRAINER_JONAH] =
@@ -8014,7 +8014,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Jonah),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Jonah),
     },
 
     [TRAINER_HENRY] =
@@ -8026,7 +8026,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Henry),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Henry),
     },
 
     [TRAINER_ROGER] =
@@ -8038,7 +8038,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Roger),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Roger),
     },
 
     [TRAINER_ALEXA] =
@@ -8050,7 +8050,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_FULL_RESTORE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY | AI_SCRIPT_TRY_TO_FAINT,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Alexa),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Alexa),
     },
 
     [TRAINER_RUBEN] =
@@ -8062,7 +8062,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_HYPER_POTION, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY | AI_SCRIPT_TRY_TO_FAINT,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Ruben),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Ruben),
     },
 
     [TRAINER_KOJI] =
@@ -8074,7 +8074,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Koji),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Koji),
     },
 
     [TRAINER_WAYNE] =
@@ -8086,7 +8086,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Wayne),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Wayne),
     },
 
     [TRAINER_BYRON] =
@@ -8098,7 +8098,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Byron),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Byron),
     },
 
     [TRAINER_REED] =
@@ -8110,7 +8110,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Reed),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Reed),
     },
 
     [TRAINER_TISHA] =
@@ -8122,7 +8122,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Tisha),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Tisha),
     },
 
     [TRAINER_TORI_AND_TIA] =
@@ -8134,7 +8134,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = TRUE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_ToriAndTia),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_ToriAndTia),
     },
 
     [TRAINER_KIM_AND_IRIS] =
@@ -8146,7 +8146,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = TRUE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_CUSTOM_MOVES(gTrainerParty_KimAndIris),
+        .party = NO_ITEM_CUSTOM_MOVES(sParty_KimAndIris),
     },
 
     [TRAINER_TYRA_AND_IVY] =
@@ -8158,7 +8158,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = TRUE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_CUSTOM_MOVES(gTrainerParty_TyraAndIvy),
+        .party = NO_ITEM_CUSTOM_MOVES(sParty_TyraAndIvy),
     },
 
     [TRAINER_MEL_AND_PAUL] =
@@ -8170,7 +8170,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = TRUE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_CUSTOM_MOVES(gTrainerParty_MelAndPaul),
+        .party = NO_ITEM_CUSTOM_MOVES(sParty_MelAndPaul),
     },
 
     [TRAINER_JOHN_AND_JAY_1] =
@@ -8182,7 +8182,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = TRUE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY | AI_SCRIPT_TRY_TO_FAINT,
-        .party = NO_ITEM_CUSTOM_MOVES(gTrainerParty_JohnAndJay1),
+        .party = NO_ITEM_CUSTOM_MOVES(sParty_JohnAndJay1),
     },
 
     [TRAINER_JOHN_AND_JAY_2] =
@@ -8194,7 +8194,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = TRUE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY | AI_SCRIPT_TRY_TO_FAINT,
-        .party = NO_ITEM_CUSTOM_MOVES(gTrainerParty_JohnAndJay2),
+        .party = NO_ITEM_CUSTOM_MOVES(sParty_JohnAndJay2),
     },
 
     [TRAINER_JOHN_AND_JAY_3] =
@@ -8206,7 +8206,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = TRUE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY | AI_SCRIPT_TRY_TO_FAINT,
-        .party = NO_ITEM_CUSTOM_MOVES(gTrainerParty_JohnAndJay3),
+        .party = NO_ITEM_CUSTOM_MOVES(sParty_JohnAndJay3),
     },
 
     [TRAINER_JOHN_AND_JAY_4] =
@@ -8218,7 +8218,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = TRUE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY | AI_SCRIPT_SETUP_FIRST_TURN,
-        .party = NO_ITEM_CUSTOM_MOVES(gTrainerParty_JohnAndJay4),
+        .party = NO_ITEM_CUSTOM_MOVES(sParty_JohnAndJay4),
     },
 
     [TRAINER_JOHN_AND_JAY_5] =
@@ -8230,7 +8230,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = TRUE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY | AI_SCRIPT_TRY_TO_FAINT,
-        .party = NO_ITEM_CUSTOM_MOVES(gTrainerParty_JohnAndJay5),
+        .party = NO_ITEM_CUSTOM_MOVES(sParty_JohnAndJay5),
     },
 
     [TRAINER_RELI_AND_IAN] =
@@ -8242,7 +8242,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = TRUE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_ReliAndIan),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_ReliAndIan),
     },
 
     [TRAINER_RITA_AND_SAM_1] =
@@ -8254,7 +8254,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = TRUE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_RitaAndSam1),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_RitaAndSam1),
     },
 
     [TRAINER_RITA_AND_SAM_2] =
@@ -8266,7 +8266,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = TRUE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_RitaAndSam2),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_RitaAndSam2),
     },
 
     [TRAINER_RITA_AND_SAM_3] =
@@ -8278,7 +8278,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = TRUE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_RitaAndSam3),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_RitaAndSam3),
     },
 
     [TRAINER_RITA_AND_SAM_4] =
@@ -8290,7 +8290,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = TRUE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_RitaAndSam4),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_RitaAndSam4),
     },
 
     [TRAINER_RITA_AND_SAM_5] =
@@ -8302,7 +8302,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = TRUE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_RitaAndSam5),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_RitaAndSam5),
     },
 
     [TRAINER_LISA_AND_RAY] =
@@ -8314,7 +8314,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = TRUE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_LisaAndRay),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_LisaAndRay),
     },
 
     [TRAINER_EUGENE] =
@@ -8326,6 +8326,6 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Eugene),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_Eugene),
     },
 };
