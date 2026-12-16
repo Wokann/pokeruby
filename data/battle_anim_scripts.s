@@ -1,21 +1,18 @@
 #include "constants/battle.h"
 #include "constants/battle_anim.h"
-#include "constants/moves.h"
 #include "constants/rgb.h"
 #include "constants/songs.h"
 #include "constants/sound.h"
+#include "constants/moves.h"
 	.include "asm/macros.inc"
 	.include "asm/macros/battle_anim_script.inc"
 	.include "constants/constants.inc"
 
-
 	.section script_data, "aw", %progbits
 
-gMovesWithQuietBGM:: @ 81C7160
-	.2byte MOVE_SING
-	.2byte MOVE_PERISH_SONG
-	.2byte MOVE_GRASS_WHISTLE
-	.2byte 0xFFFF
+	.align 2
+gMovesWithQuietBGM::
+	.2byte MOVE_SING, MOVE_PERISH_SONG, MOVE_GRASS_WHISTLE, 0xFFFF
 
 	.align 2
 gBattleAnims_Moves:: @ 81C7168
@@ -431,7 +428,7 @@ Move_POUND: @ 81C7794
 	monbg ANIM_TARGET
 	setalpha 12, 8
 	playsewithpan SE_M_DOUBLE_SLAP, SOUND_PAN_TARGET
-	create_basic_hitsplat_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, x=0, y=0, relative_to=ANIM_TARGET, animation=2
+	create_basic_hitsplat_sprite ANIM_ATTACKER, 2, x=0, y=0, relative_to=ANIM_TARGET, animation=2
 	createvisualtask AnimTask_ShakeMon, 2, ANIM_TARGET, 3, 0, 6, 1
 	waitforvisualfinish
 	clearmonbg ANIM_TARGET
@@ -451,82 +448,82 @@ DoubleSlapContinue:
 	blendoff
 	end
 DoubleSlapLeft:
-	create_basic_hitsplat_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, x=-8, y=0, relative_to=ANIM_TARGET, animation=2
+	create_basic_hitsplat_sprite ANIM_ATTACKER, 2, x=-8, y=0, relative_to=ANIM_TARGET, animation=2
 	goto DoubleSlapContinue
 DoubleSlapRight:
-	create_basic_hitsplat_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, x=8, y=0, relative_to=ANIM_TARGET, animation=2
+	create_basic_hitsplat_sprite ANIM_ATTACKER, 2, x=8, y=0, relative_to=ANIM_TARGET, animation=2
 	goto DoubleSlapContinue
 
 Move_POISON_POWDER: @ 81C7818
 	loadspritegfx ANIM_TAG_POISON_POWDER
 	loadspritegfx ANIM_TAG_POISON_BUBBLE
 	loopsewithpan SE_M_POISON_POWDER, SOUND_PAN_TARGET, 10, 6
-	create_poison_powder_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=-30, y=-22, duration=117, y_velocity=5 / 16, wave_amplitude=5, wave_speed=1
-	create_poison_powder_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=10, y=-22, duration=117, y_velocity=5 / 16, wave_amplitude=-5, wave_speed=1
-	create_poison_powder_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=-25, y=-22, duration=117, y_velocity=7 / 16, wave_amplitude=5, wave_speed=3
+	create_poison_powder_particle_sprite ANIM_TARGET, 2, x=-30, y=-22, duration=117, y_velocity=80/256, wave_amplitude=5, wave_speed=1
+	create_poison_powder_particle_sprite ANIM_TARGET, 2, x=10, y=-22, duration=117, y_velocity=80/256, wave_amplitude=-5, wave_speed=1
+	create_poison_powder_particle_sprite ANIM_TARGET, 2, x=-25, y=-22, duration=117, y_velocity=112/256, wave_amplitude=5, wave_speed=3
 	delay 15
-	create_poison_powder_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=-5, y=-22, duration=117, y_velocity=5 / 16, wave_amplitude=-5, wave_speed=1
-	create_poison_powder_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=5, y=-22, duration=117, y_velocity=3 / 8, wave_amplitude=5, wave_speed=1
-	create_poison_powder_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=0, y=-22, duration=117, y_velocity=69 / 256, wave_amplitude=-5, wave_speed=1
-	create_poison_powder_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=-15, y=-22, duration=117, y_velocity=7 / 16, wave_amplitude=5, wave_speed=2
+	create_poison_powder_particle_sprite ANIM_TARGET, 2, x=-5, y=-22, duration=117, y_velocity=80/256, wave_amplitude=-5, wave_speed=1
+	create_poison_powder_particle_sprite ANIM_TARGET, 2, x=5, y=-22, duration=117, y_velocity=96/256, wave_amplitude=5, wave_speed=1
+	create_poison_powder_particle_sprite ANIM_TARGET, 2, x=0, y=-22, duration=117, y_velocity=69/256, wave_amplitude=-5, wave_speed=1
+	create_poison_powder_particle_sprite ANIM_TARGET, 2, x=-15, y=-22, duration=117, y_velocity=112/256, wave_amplitude=5, wave_speed=2
 	delay 30
-	create_poison_powder_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=-15, y=-22, duration=117, y_velocity=7 / 16, wave_amplitude=5, wave_speed=2
-	create_poison_powder_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=15, y=-22, duration=117, y_velocity=5 / 16, wave_amplitude=-5, wave_speed=1
-	create_poison_powder_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=-10, y=-22, duration=117, y_velocity=3 / 8, wave_amplitude=7, wave_speed=2
-	create_poison_powder_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=-5, y=-22, duration=117, y_velocity=45 / 128, wave_amplitude=-8, wave_speed=0
+	create_poison_powder_particle_sprite ANIM_TARGET, 2, x=-15, y=-22, duration=117, y_velocity=112/256, wave_amplitude=5, wave_speed=2
+	create_poison_powder_particle_sprite ANIM_TARGET, 2, x=15, y=-22, duration=117, y_velocity=80/256, wave_amplitude=-5, wave_speed=1
+	create_poison_powder_particle_sprite ANIM_TARGET, 2, x=-10, y=-22, duration=117, y_velocity=96/256, wave_amplitude=7, wave_speed=2
+	create_poison_powder_particle_sprite ANIM_TARGET, 2, x=-5, y=-22, duration=117, y_velocity=90/256, wave_amplitude=-8, wave_speed=0
 	delay 20
-	create_poison_powder_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=-10, y=-22, duration=117, y_velocity=5 / 16, wave_amplitude=-5, wave_speed=1
-	create_poison_powder_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=0, y=-22, duration=117, y_velocity=89 / 256, wave_amplitude=5, wave_speed=2
-	create_poison_powder_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=20, y=-22, duration=117, y_velocity=7 / 16, wave_amplitude=-8, wave_speed=2
-	create_poison_powder_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=5, y=-22, duration=117, y_velocity=5 / 16, wave_amplitude=5, wave_speed=1
+	create_poison_powder_particle_sprite ANIM_TARGET, 2, x=-10, y=-22, duration=117, y_velocity=80/256, wave_amplitude=-5, wave_speed=1
+	create_poison_powder_particle_sprite ANIM_TARGET, 2, x=0, y=-22, duration=117, y_velocity=89/256, wave_amplitude=5, wave_speed=2
+	create_poison_powder_particle_sprite ANIM_TARGET, 2, x=20, y=-22, duration=117, y_velocity=112/256, wave_amplitude=-8, wave_speed=2
+	create_poison_powder_particle_sprite ANIM_TARGET, 2, x=5, y=-22, duration=117, y_velocity=80/256, wave_amplitude=5, wave_speed=1
 	waitforvisualfinish
 	end
 
 Move_STUN_SPORE: @ 81C7949
 	loadspritegfx ANIM_TAG_STUN_SPORE
 	loopsewithpan SE_M_POISON_POWDER, SOUND_PAN_TARGET, 10, 6
-	create_stun_spore_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=-30, y=-22, duration=117, y_velocity=5 / 16, wave_amplitude=5, wave_speed=1
-	create_stun_spore_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=10, y=-22, duration=117, y_velocity=5 / 16, wave_amplitude=-5, wave_speed=1
-	create_stun_spore_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=-25, y=-22, duration=117, y_velocity=7 / 16, wave_amplitude=5, wave_speed=3
+	create_stun_spore_particle_sprite ANIM_TARGET, 2, x=-30, y=-22, duration=117, y_velocity=80/256, wave_amplitude=5, wave_speed=1
+	create_stun_spore_particle_sprite ANIM_TARGET, 2, x=10, y=-22, duration=117, y_velocity=80/256, wave_amplitude=-5, wave_speed=1
+	create_stun_spore_particle_sprite ANIM_TARGET, 2, x=-25, y=-22, duration=117, y_velocity=112/256, wave_amplitude=5, wave_speed=3
 	delay 15
-	create_stun_spore_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=-5, y=-22, duration=117, y_velocity=5 / 16, wave_amplitude=-5, wave_speed=1
-	create_stun_spore_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=5, y=-22, duration=117, y_velocity=3 / 8, wave_amplitude=5, wave_speed=1
-	create_stun_spore_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=0, y=-22, duration=117, y_velocity=69 / 256, wave_amplitude=-5, wave_speed=1
-	create_stun_spore_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=-15, y=-22, duration=117, y_velocity=7 / 16, wave_amplitude=5, wave_speed=2
+	create_stun_spore_particle_sprite ANIM_TARGET, 2, x=-5, y=-22, duration=117, y_velocity=80/256, wave_amplitude=-5, wave_speed=1
+	create_stun_spore_particle_sprite ANIM_TARGET, 2, x=5, y=-22, duration=117, y_velocity=96/256, wave_amplitude=5, wave_speed=1
+	create_stun_spore_particle_sprite ANIM_TARGET, 2, x=0, y=-22, duration=117, y_velocity=69/256, wave_amplitude=-5, wave_speed=1
+	create_stun_spore_particle_sprite ANIM_TARGET, 2, x=-15, y=-22, duration=117, y_velocity=112/256, wave_amplitude=5, wave_speed=2
 	delay 30
-	create_stun_spore_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=-15, y=-22, duration=117, y_velocity=7 / 16, wave_amplitude=5, wave_speed=2
-	create_stun_spore_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=15, y=-22, duration=117, y_velocity=5 / 16, wave_amplitude=-5, wave_speed=1
-	create_stun_spore_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=-10, y=-22, duration=117, y_velocity=3 / 8, wave_amplitude=7, wave_speed=2
-	create_stun_spore_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=-5, y=-22, duration=117, y_velocity=45 / 128, wave_amplitude=-8, wave_speed=0
+	create_stun_spore_particle_sprite ANIM_TARGET, 2, x=-15, y=-22, duration=117, y_velocity=112/256, wave_amplitude=5, wave_speed=2
+	create_stun_spore_particle_sprite ANIM_TARGET, 2, x=15, y=-22, duration=117, y_velocity=80/256, wave_amplitude=-5, wave_speed=1
+	create_stun_spore_particle_sprite ANIM_TARGET, 2, x=-10, y=-22, duration=117, y_velocity=96/256, wave_amplitude=7, wave_speed=2
+	create_stun_spore_particle_sprite ANIM_TARGET, 2, x=-5, y=-22, duration=117, y_velocity=90/256, wave_amplitude=-8, wave_speed=0
 	delay 20
-	create_stun_spore_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=-10, y=-22, duration=117, y_velocity=5 / 16, wave_amplitude=-5, wave_speed=1
-	create_stun_spore_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=0, y=-22, duration=117, y_velocity=89 / 256, wave_amplitude=5, wave_speed=2
-	create_stun_spore_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=20, y=-22, duration=117, y_velocity=7 / 16, wave_amplitude=-8, wave_speed=2
-	create_stun_spore_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=5, y=-22, duration=117, y_velocity=5 / 16, wave_amplitude=5, wave_speed=1
+	create_stun_spore_particle_sprite ANIM_TARGET, 2, x=-10, y=-22, duration=117, y_velocity=80/256, wave_amplitude=-5, wave_speed=1
+	create_stun_spore_particle_sprite ANIM_TARGET, 2, x=0, y=-22, duration=117, y_velocity=89/256, wave_amplitude=5, wave_speed=2
+	create_stun_spore_particle_sprite ANIM_TARGET, 2, x=20, y=-22, duration=117, y_velocity=112/256, wave_amplitude=-8, wave_speed=2
+	create_stun_spore_particle_sprite ANIM_TARGET, 2, x=5, y=-22, duration=117, y_velocity=80/256, wave_amplitude=5, wave_speed=1
 	waitforvisualfinish
 	end
 
 Move_SLEEP_POWDER: @ 81C7A77
 	loadspritegfx ANIM_TAG_SLEEP_POWDER
 	loopsewithpan SE_M_POISON_POWDER, SOUND_PAN_TARGET, 10, 6
-	create_sleep_powder_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=-30, y=-22, duration=117, y_velocity=5 / 16, wave_amplitude=5, wave_speed=1
-	create_sleep_powder_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=10, y=-22, duration=117, y_velocity=5 / 16, wave_amplitude=-5, wave_speed=1
-	create_sleep_powder_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=-25, y=-22, duration=117, y_velocity=7 / 16, wave_amplitude=5, wave_speed=3
+	create_sleep_powder_particle_sprite ANIM_TARGET, 2, x=-30, y=-22, duration=117, y_velocity=80/256, wave_amplitude=5, wave_speed=1
+	create_sleep_powder_particle_sprite ANIM_TARGET, 2, x=10, y=-22, duration=117, y_velocity=80/256, wave_amplitude=-5, wave_speed=1
+	create_sleep_powder_particle_sprite ANIM_TARGET, 2, x=-25, y=-22, duration=117, y_velocity=112/256, wave_amplitude=5, wave_speed=3
 	delay 15
-	create_sleep_powder_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=-5, y=-22, duration=117, y_velocity=5 / 16, wave_amplitude=-5, wave_speed=1
-	create_sleep_powder_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=5, y=-22, duration=117, y_velocity=3 / 8, wave_amplitude=5, wave_speed=1
-	create_sleep_powder_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=0, y=-22, duration=117, y_velocity=69 / 256, wave_amplitude=-5, wave_speed=1
-	create_sleep_powder_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=-15, y=-22, duration=117, y_velocity=7 / 16, wave_amplitude=5, wave_speed=2
+	create_sleep_powder_particle_sprite ANIM_TARGET, 2, x=-5, y=-22, duration=117, y_velocity=80/256, wave_amplitude=-5, wave_speed=1
+	create_sleep_powder_particle_sprite ANIM_TARGET, 2, x=5, y=-22, duration=117, y_velocity=96/256, wave_amplitude=5, wave_speed=1
+	create_sleep_powder_particle_sprite ANIM_TARGET, 2, x=0, y=-22, duration=117, y_velocity=69/256, wave_amplitude=-5, wave_speed=1
+	create_sleep_powder_particle_sprite ANIM_TARGET, 2, x=-15, y=-22, duration=117, y_velocity=112/256, wave_amplitude=5, wave_speed=2
 	delay 30
-	create_sleep_powder_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=-15, y=-22, duration=117, y_velocity=7 / 16, wave_amplitude=5, wave_speed=2
-	create_sleep_powder_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=15, y=-22, duration=117, y_velocity=5 / 16, wave_amplitude=-5, wave_speed=1
-	create_sleep_powder_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=-10, y=-22, duration=117, y_velocity=3 / 8, wave_amplitude=7, wave_speed=2
-	create_sleep_powder_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=-5, y=-22, duration=117, y_velocity=45 / 128, wave_amplitude=-8, wave_speed=0
+	create_sleep_powder_particle_sprite ANIM_TARGET, 2, x=-15, y=-22, duration=117, y_velocity=112/256, wave_amplitude=5, wave_speed=2
+	create_sleep_powder_particle_sprite ANIM_TARGET, 2, x=15, y=-22, duration=117, y_velocity=80/256, wave_amplitude=-5, wave_speed=1
+	create_sleep_powder_particle_sprite ANIM_TARGET, 2, x=-10, y=-22, duration=117, y_velocity=96/256, wave_amplitude=7, wave_speed=2
+	create_sleep_powder_particle_sprite ANIM_TARGET, 2, x=-5, y=-22, duration=117, y_velocity=90/256, wave_amplitude=-8, wave_speed=0
 	delay 20
-	create_sleep_powder_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=-10, y=-22, duration=117, y_velocity=5 / 16, wave_amplitude=-5, wave_speed=1
-	create_sleep_powder_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=0, y=-22, duration=117, y_velocity=89 / 256, wave_amplitude=5, wave_speed=2
-	create_sleep_powder_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=20, y=-22, duration=117, y_velocity=7 / 16, wave_amplitude=-8, wave_speed=2
-	create_sleep_powder_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=5, y=-22, duration=117, y_velocity=5 / 16, wave_amplitude=5, wave_speed=1
+	create_sleep_powder_particle_sprite ANIM_TARGET, 2, x=-10, y=-22, duration=117, y_velocity=80/256, wave_amplitude=-5, wave_speed=1
+	create_sleep_powder_particle_sprite ANIM_TARGET, 2, x=0, y=-22, duration=117, y_velocity=89/256, wave_amplitude=5, wave_speed=2
+	create_sleep_powder_particle_sprite ANIM_TARGET, 2, x=20, y=-22, duration=117, y_velocity=112/256, wave_amplitude=-8, wave_speed=2
+	create_sleep_powder_particle_sprite ANIM_TARGET, 2, x=5, y=-22, duration=117, y_velocity=80/256, wave_amplitude=5, wave_speed=1
 	waitforvisualfinish
 	end
 
@@ -536,21 +533,21 @@ Move_SWIFT: @ 81C7BA5
 	monbg ANIM_DEF_PARTNER
 	setalpha 12, 8
 	playsewithpan SE_M_SWIFT, SOUND_PAN_ATTACKER
-	create_swift_star_sprite anim_battler=ANIM_TARGET, subpriority_offset=3, initial_x=20, initial_y=-10, target_x=20, target_y=0, duration=22, wave_amplitude=20, target_both=TRUE
+	create_swift_star_sprite ANIM_TARGET, 3, initial_x=20, initial_y=-10, target_x=20, target_y=0, duration=22, wave_amplitude=20, target_both=TRUE
 	delay 5
 	playsewithpan SE_M_SWIFT, SOUND_PAN_ATTACKER
-	create_swift_star_sprite anim_battler=ANIM_TARGET, subpriority_offset=3, initial_x=20, initial_y=-10, target_x=20, target_y=5, duration=22, wave_amplitude=-18, target_both=TRUE
+	create_swift_star_sprite ANIM_TARGET, 3, initial_x=20, initial_y=-10, target_x=20, target_y=5, duration=22, wave_amplitude=-18, target_both=TRUE
 	delay 5
 	playsewithpan SE_M_SWIFT, SOUND_PAN_ATTACKER
-	create_swift_star_sprite anim_battler=ANIM_TARGET, subpriority_offset=3, initial_x=20, initial_y=-10, target_x=20, target_y=-10, duration=22, wave_amplitude=15, target_both=TRUE
+	create_swift_star_sprite ANIM_TARGET, 3, initial_x=20, initial_y=-10, target_x=20, target_y=-10, duration=22, wave_amplitude=15, target_both=TRUE
 	createvisualtask AnimTask_ShakeMon2, 2, ANIM_TARGET, 2, 0, 18, 1
 	createvisualtask AnimTask_ShakeMon2, 2, ANIM_DEF_PARTNER, 2, 0, 18, 1
 	delay 5
 	playsewithpan SE_M_SWIFT, SOUND_PAN_ATTACKER
-	create_swift_star_sprite anim_battler=ANIM_TARGET, subpriority_offset=3, initial_x=20, initial_y=-10, target_x=20, target_y=0, duration=22, wave_amplitude=-20, target_both=TRUE
+	create_swift_star_sprite ANIM_TARGET, 3, initial_x=20, initial_y=-10, target_x=20, target_y=0, duration=22, wave_amplitude=-20, target_both=TRUE
 	delay 5
 	playsewithpan SE_M_SWIFT, SOUND_PAN_ATTACKER
-	create_swift_star_sprite anim_battler=ANIM_TARGET, subpriority_offset=3, initial_x=20, initial_y=-10, target_x=20, target_y=0, duration=22, wave_amplitude=12, target_both=TRUE
+	create_swift_star_sprite ANIM_TARGET, 3, initial_x=20, initial_y=-10, target_x=20, target_y=0, duration=22, wave_amplitude=12, target_both=TRUE
 	delay 5
 	waitforvisualfinish
 	clearmonbg ANIM_DEF_PARTNER
@@ -569,13 +566,13 @@ Move_STRENGTH: @ 81C7C5E
 	createvisualtask AnimTask_TranslateMonEllipticalRespectSide, 2, ANIM_TARGET, 18, 6, 2, 4
 	delay 4
 	playsewithpan SE_M_MEGA_KICK2, SOUND_PAN_TARGET
-	create_basic_hitsplat_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=3, x=16, y=12, relative_to=ANIM_TARGET, animation=1
+	create_basic_hitsplat_sprite ANIM_ATTACKER, 3, x=16, y=12, relative_to=ANIM_TARGET, animation=1
 	delay 4
 	playsewithpan SE_M_MEGA_KICK2, SOUND_PAN_TARGET
-	create_basic_hitsplat_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=3, x=-16, y=-12, relative_to=ANIM_TARGET, animation=1
+	create_basic_hitsplat_sprite ANIM_ATTACKER, 3, x=-16, y=-12, relative_to=ANIM_TARGET, animation=1
 	delay 4
 	playsewithpan SE_M_MEGA_KICK2, SOUND_PAN_TARGET
-	create_basic_hitsplat_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=3, x=3, y=4, relative_to=ANIM_TARGET, animation=1
+	create_basic_hitsplat_sprite ANIM_ATTACKER, 3, x=3, y=4, relative_to=ANIM_TARGET, animation=1
 	waitforvisualfinish
 	createvisualtask AnimTask_ShakeMon2, 2, ANIM_TARGET, 2, 0, 8, 1
 	waitforvisualfinish
@@ -589,7 +586,7 @@ Move_TACKLE: @ 81C7CF2
 	setalpha 12, 8
 	createsprite gHorizontalLungeSpriteTemplate, ANIM_ATTACKER, 2, 4, 4
 	delay 6
-	create_basic_hitsplat_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, x=0, y=0, relative_to=ANIM_TARGET, animation=2
+	create_basic_hitsplat_sprite ANIM_ATTACKER, 2, x=0, y=0, relative_to=ANIM_TARGET, animation=2
 	createvisualtask AnimTask_ShakeMon, 2, ANIM_TARGET, 3, 0, 6, 1
 	playsewithpan SE_M_COMET_PUNCH, SOUND_PAN_TARGET
 	waitforvisualfinish
@@ -607,7 +604,7 @@ Move_BODY_SLAM: @ 81C7D30
 	delay 11
 	createsprite gSlideMonToOffsetSpriteTemplate, ANIM_ATTACKER, 2, 0, 26, 0, 0, 5
 	delay 6
-	create_basic_hitsplat_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=4, x=-10, y=0, relative_to=ANIM_TARGET, animation=0
+	create_basic_hitsplat_sprite ANIM_ATTACKER, 4, x=-10, y=0, relative_to=ANIM_TARGET, animation=0
 	loopsewithpan SE_M_MEGA_KICK2, SOUND_PAN_TARGET, 10, 2
 	delay 1
 	createsprite gSlideMonToOffsetSpriteTemplate, ANIM_ATTACKER, 2, 1, -28, 0, 0, 3
@@ -709,22 +706,22 @@ Move_PIN_MISSILE: @ 81C7F5C
 	splitbgprio ANIM_TARGET
 	setalpha 12, 8
 	playsewithpan SE_M_JUMP_KICK, SOUND_PAN_ATTACKER
-	create_pin_missile_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, initial_x=20, initial_y=-8, target_x=-8, target_y=-8, duration=20, wave_amplitude=-32
+	create_pin_missile_sprite ANIM_ATTACKER, 2, initial_x=20, initial_y=-8, target_x=-8, target_y=-8, duration=20, wave_amplitude=-32
 	delay 15
-	create_pin_missile_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, initial_x=20, initial_y=-8, target_x=8, target_y=8, duration=20, wave_amplitude=-40
+	create_pin_missile_sprite ANIM_ATTACKER, 2, initial_x=20, initial_y=-8, target_x=8, target_y=8, duration=20, wave_amplitude=-40
 	delay 4
 	playsewithpan SE_M_HORN_ATTACK, SOUND_PAN_TARGET
-	create_basic_hitsplat_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=3, x=-8, y=-8, relative_to=ANIM_TARGET, animation=2
+	create_basic_hitsplat_sprite ANIM_ATTACKER, 3, x=-8, y=-8, relative_to=ANIM_TARGET, animation=2
 	createvisualtask AnimTask_ShakeMon2, 2, ANIM_TARGET, 3, 0, 2, 1
 	delay 9
-	create_pin_missile_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, initial_x=20, initial_y=-8, target_x=0, target_y=0, duration=20, wave_amplitude=-32
+	create_pin_missile_sprite ANIM_ATTACKER, 2, initial_x=20, initial_y=-8, target_x=0, target_y=0, duration=20, wave_amplitude=-32
 	delay 4
 	playsewithpan SE_M_HORN_ATTACK, SOUND_PAN_TARGET
-	create_basic_hitsplat_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=3, x=8, y=8, relative_to=ANIM_TARGET, animation=2
+	create_basic_hitsplat_sprite ANIM_ATTACKER, 3, x=8, y=8, relative_to=ANIM_TARGET, animation=2
 	createvisualtask AnimTask_ShakeMon2, 2, ANIM_TARGET, 3, 0, 2, 1
 	delay 14
 	playsewithpan SE_M_HORN_ATTACK, SOUND_PAN_TARGET
-	create_basic_hitsplat_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=3, x=0, y=0, relative_to=ANIM_TARGET, animation=2
+	create_basic_hitsplat_sprite ANIM_ATTACKER, 3, x=0, y=0, relative_to=ANIM_TARGET, animation=2
 	createvisualtask AnimTask_ShakeMon2, 2, ANIM_TARGET, 3, 0, 2, 1
 	waitforvisualfinish
 	clearmonbg ANIM_TARGET
@@ -743,17 +740,17 @@ Move_ICICLE_SPEAR: @ 81C8021
 	createsprite gIcicleSpearSpriteTemplate, ANIM_ATTACKER, 2, 20, -8, 8, 8, 20, -40
 	delay 4
 	playsewithpan SE_M_HORN_ATTACK, SOUND_PAN_TARGET
-	create_basic_hitsplat_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=3, x=-8, y=-8, relative_to=ANIM_TARGET, animation=2
+	create_basic_hitsplat_sprite ANIM_ATTACKER, 3, x=-8, y=-8, relative_to=ANIM_TARGET, animation=2
 	createvisualtask AnimTask_ShakeMon2, 2, ANIM_TARGET, 3, 0, 2, 1
 	delay 9
 	createsprite gIcicleSpearSpriteTemplate, ANIM_ATTACKER, 2, 20, -8, 0, 0, 20, -32
 	delay 4
 	playsewithpan SE_M_HORN_ATTACK, SOUND_PAN_TARGET
-	create_basic_hitsplat_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=3, x=8, y=8, relative_to=ANIM_TARGET, animation=2
+	create_basic_hitsplat_sprite ANIM_ATTACKER, 3, x=8, y=8, relative_to=ANIM_TARGET, animation=2
 	createvisualtask AnimTask_ShakeMon2, 2, ANIM_TARGET, 3, 0, 2, 1
 	delay 14
 	playsewithpan SE_M_HORN_ATTACK, SOUND_PAN_TARGET
-	create_basic_hitsplat_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=3, x=0, y=0, relative_to=ANIM_TARGET, animation=2
+	create_basic_hitsplat_sprite ANIM_ATTACKER, 3, x=0, y=0, relative_to=ANIM_TARGET, animation=2
 	createvisualtask AnimTask_ShakeMon2, 2, ANIM_TARGET, 3, 0, 2, 1
 	waitforvisualfinish
 	clearmonbg ANIM_TARGET
@@ -767,8 +764,8 @@ Move_TAKE_DOWN: @ 81C80E6
 	playsewithpan SE_M_TAKE_DOWN, SOUND_PAN_ATTACKER
 	createvisualtask AnimTask_WindUpLunge, 5, ANIM_ATTACKER, -24, 8, 23, 10, 40, 10
 	delay 35
-	complex_palette_blend selector=F_PAL_BG | F_PAL_BATTLERS, delay=3, num_blends=1, color1=RGB_BLACK, blend_y1=10, color2=RGB_BLACK, blend_y2=0
-	create_basic_hitsplat_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=4, x=-10, y=0, relative_to=ANIM_TARGET, animation=0
+	complex_palette_blend unused_anim_battler=ANIM_ATTACKER, unused_subpriority_offset=2, selector=F_PAL_BG | F_PAL_BATTLERS, delay=3, num_blends=1, color1=RGB_BLACK, blend_y1=10, color2=RGB_BLACK, blend_y2=0
+	create_basic_hitsplat_sprite ANIM_ATTACKER, 4, x=-10, y=0, relative_to=ANIM_TARGET, animation=0
 	playsewithpan SE_M_MEGA_KICK2, SOUND_PAN_TARGET
 	delay 1
 	createsprite gSlideMonToOffsetSpriteTemplate, ANIM_ATTACKER, 2, 1, -16, 0, 0, 4
@@ -787,7 +784,7 @@ Move_TAKE_DOWN: @ 81C80E6
 Move_DOUBLE_EDGE: @ 81C817A
 	loadspritegfx ANIM_TAG_IMPACT
 	playsewithpan SE_M_SWIFT, SOUND_PAN_ATTACKER
-	complex_palette_blend selector=F_PAL_ATTACKER, delay=4, num_blends=2, color1=RGB_WHITE, blend_y1=10, color2=RGB_BLACK, blend_y2=0
+	complex_palette_blend unused_anim_battler=ANIM_ATTACKER, unused_subpriority_offset=2, selector=F_PAL_ATTACKER, delay=4, num_blends=2, color1=RGB_WHITE, blend_y1=10, color2=RGB_BLACK, blend_y2=0
 	waitforvisualfinish
 	delay 10
 	playsewithpan SE_M_SWAGGER, SOUND_PAN_ATTACKER
@@ -799,7 +796,7 @@ Move_DOUBLE_EDGE: @ 81C817A
 	delay 3
 	waitforvisualfinish
 	playsewithpan SE_M_MEGA_KICK2, SOUND_PAN_TARGET
-	create_basic_hitsplat_sprite anim_battler=ANIM_TARGET, subpriority_offset=4, x=-10, y=0, relative_to=ANIM_TARGET, animation=0
+	create_basic_hitsplat_sprite ANIM_TARGET, 4, x=-10, y=0, relative_to=ANIM_TARGET, animation=0
 	createsprite gSlideMonToOffsetSpriteTemplate, ANIM_ATTACKER, 2, 1, -32, 0, 0, 3
 	waitforvisualfinish
 	createvisualtask AnimTask_RotateMonSpriteToSide, 2, 8, -256, ANIM_ATTACKER, 0
@@ -825,9 +822,9 @@ Move_POISON_STING: @ 81C828D
 	splitbgprio ANIM_TARGET
 	setalpha 12, 8
 	playsewithpan SE_M_RAZOR_WIND2, SOUND_PAN_ATTACKER
-	create_linear_stinger_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, initial_x=20, initial_y=0, target_x=-8, target_y=0, duration=20
+	create_linear_stinger_sprite ANIM_TARGET, 2, initial_x=20, initial_y=0, target_x=-8, target_y=0, duration=20
 	waitforvisualfinish
-	create_basic_hitsplat_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=3, x=0, y=0, relative_to=ANIM_TARGET, animation=2
+	create_basic_hitsplat_sprite ANIM_ATTACKER, 3, x=0, y=0, relative_to=ANIM_TARGET, animation=2
 	createvisualtask AnimTask_ShakeMon2, 2, ANIM_TARGET, 2, 0, 5, 1
 	playsewithpan SE_M_HORN_ATTACK, SOUND_PAN_TARGET
 	waitforvisualfinish
@@ -844,14 +841,14 @@ Move_TWINEEDLE: @ 81C82E2
 	splitbgprio ANIM_TARGET
 	setalpha 12, 8
 	loopsewithpan SE_M_RAZOR_WIND2, SOUND_PAN_ATTACKER, 6, 2
-	create_linear_stinger_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, initial_x=10, initial_y=-4, target_x=0, target_y=-4, duration=20
-	create_linear_stinger_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, initial_x=20, initial_y=12, target_x=10, target_y=12, duration=20
+	create_linear_stinger_sprite ANIM_TARGET, 2, initial_x=10, initial_y=-4, target_x=0, target_y=-4, duration=20
+	create_linear_stinger_sprite ANIM_TARGET, 2, initial_x=20, initial_y=12, target_x=10, target_y=12, duration=20
 	delay 20
 	createvisualtask AnimTask_ShakeMon2, 2, ANIM_TARGET, 2, 0, 5, 1
-	create_handle_invert_hitsplat_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=3, x=0, y=-4, relative_to=ANIM_TARGET, animation=3
+	create_handle_invert_hitsplat_sprite ANIM_ATTACKER, 3, x=0, y=-4, relative_to=ANIM_TARGET, animation=3
 	loopsewithpan SE_M_HORN_ATTACK, SOUND_PAN_TARGET, 5, 2
 	delay 1
-	create_handle_invert_hitsplat_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=3, x=10, y=12, relative_to=ANIM_TARGET, animation=3
+	create_handle_invert_hitsplat_sprite ANIM_ATTACKER, 3, x=10, y=12, relative_to=ANIM_TARGET, animation=3
 	waitforvisualfinish
 	clearmonbg ANIM_TARGET
 	blendoff
@@ -951,10 +948,10 @@ Move_MEGA_PUNCH: @ 81C854D
 	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_TARGET, 2, 0, 7, RGB_WHITE
 	delay 50
 	call SetImpactBackground
-	create_basic_hitsplat_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, x=0, y=0, relative_to=ANIM_TARGET, animation=0
+	create_basic_hitsplat_sprite ANIM_ATTACKER, 2, x=0, y=0, relative_to=ANIM_TARGET, animation=0
 	createvisualtask AnimTask_ShakeMon2, 2, ANIM_TARGET, 4, 0, 22, 1
 	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_TARGET, 2, 0, 0, RGB_WHITE
-	complex_palette_blend selector=F_PAL_BG | F_PAL_BATTLERS, delay=3, num_blends=1, color1=RGB_BLACK, blend_y1=8, color2=RGB_BLACK, blend_y2=0
+	complex_palette_blend unused_anim_battler=ANIM_ATTACKER, unused_subpriority_offset=2, selector=F_PAL_BG | F_PAL_BATTLERS, delay=3, num_blends=1, color1=RGB_BLACK, blend_y1=8, color2=RGB_BLACK, blend_y2=0
 	playsewithpan SE_M_VITAL_THROW2, SOUND_PAN_TARGET
 	waitforvisualfinish
 	clearmonbg ANIM_TARGET
@@ -995,10 +992,10 @@ Move_MEGA_KICK: @ 81C8627
 	delay 50
 	playsewithpan SE_M_MEGA_KICK2, SOUND_PAN_TARGET
 	call SetImpactBackground
-	create_basic_hitsplat_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, x=0, y=0, relative_to=ANIM_TARGET, animation=0
+	create_basic_hitsplat_sprite ANIM_ATTACKER, 2, x=0, y=0, relative_to=ANIM_TARGET, animation=0
 	createvisualtask AnimTask_ShakeMon2, 2, ANIM_TARGET, 4, 0, 22, 1
 	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_TARGET, 2, 0, 0, RGB_WHITE
-	complex_palette_blend selector=F_PAL_BG | F_PAL_BATTLERS, delay=3, num_blends=1, color1=RGB_BLACK, blend_y1=8, color2=RGB_BLACK, blend_y2=0
+	complex_palette_blend unused_anim_battler=ANIM_ATTACKER, unused_subpriority_offset=2, selector=F_PAL_BG | F_PAL_BATTLERS, delay=3, num_blends=1, color1=RGB_BLACK, blend_y1=8, color2=RGB_BLACK, blend_y2=0
 	waitforvisualfinish
 	clearmonbg ANIM_TARGET
 	blendoff
@@ -1021,12 +1018,12 @@ CometPunchContinue:
 	blendoff
 	end
 CometPunchLeft:
-	create_basic_hitsplat_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, x=-8, y=-8, relative_to=ANIM_TARGET, animation=2
-	create_fist_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=3, x=-8, y=0, duration=8
+	create_basic_hitsplat_sprite ANIM_ATTACKER, 2, x=-8, y=-8, relative_to=ANIM_TARGET, animation=2
+	create_fist_sprite ANIM_ATTACKER, 3, x=-8, y=0, duration=8
 	goto CometPunchContinue
 CometPunchRight:
-	create_basic_hitsplat_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, x=8, y=-8, relative_to=ANIM_TARGET, animation=2
-	create_fist_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=3, x=8, y=0, duration=8
+	create_basic_hitsplat_sprite ANIM_ATTACKER, 2, x=8, y=-8, relative_to=ANIM_TARGET, animation=2
+	create_fist_sprite ANIM_ATTACKER, 3, x=8, y=0, duration=8
 	goto CometPunchContinue
 
 Move_SONIC_BOOM: @ 81C873B
@@ -1050,7 +1047,7 @@ SonicBoomProjectile:
 	delay 4
 	return
 SonicBoomHit:
-	create_basic_hitsplat_sprite anim_battler=ANIM_TARGET, subpriority_offset=3, x=0, y=0, relative_to=ANIM_TARGET, animation=2
+	create_basic_hitsplat_sprite ANIM_TARGET, 3, x=0, y=0, relative_to=ANIM_TARGET, animation=2
 	delay 4
 	return
 
@@ -1157,24 +1154,24 @@ BeatUpContinue:
 	blendoff
 	end
 BeatUpLeft:
-	create_basic_hitsplat_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=-20, y=-20, relative_to=ANIM_TARGET, animation=2
-	create_fist_sprite anim_battler=ANIM_TARGET, subpriority_offset=3, x=-20, y=-12, duration=8
+	create_basic_hitsplat_sprite ANIM_TARGET, 2, x=-20, y=-20, relative_to=ANIM_TARGET, animation=2
+	create_fist_sprite ANIM_TARGET, 3, x=-20, y=-12, duration=8
 	createvisualtask AnimTask_ShakeMon, 2, ANIM_TARGET, 3, 0, 6, 1
 	playsewithpan SE_M_VITAL_THROW2, SOUND_PAN_TARGET
 	delay 8
-	create_basic_hitsplat_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=8, y=0, relative_to=ANIM_TARGET, animation=2
-	create_fist_sprite anim_battler=ANIM_TARGET, subpriority_offset=3, x=8, y=8, duration=8
+	create_basic_hitsplat_sprite ANIM_TARGET, 2, x=8, y=0, relative_to=ANIM_TARGET, animation=2
+	create_fist_sprite ANIM_TARGET, 3, x=8, y=8, duration=8
 	createvisualtask AnimTask_ShakeMon, 2, ANIM_TARGET, 3, 0, 6, 1
 	playsewithpan SE_M_VITAL_THROW2, SOUND_PAN_TARGET
 	goto BeatUpContinue
 BeatUpRight:
-	create_basic_hitsplat_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=12, y=-20, relative_to=ANIM_TARGET, animation=2
-	create_fist_sprite anim_battler=ANIM_TARGET, subpriority_offset=3, x=12, y=-12, duration=8
+	create_basic_hitsplat_sprite ANIM_TARGET, 2, x=12, y=-20, relative_to=ANIM_TARGET, animation=2
+	create_fist_sprite ANIM_TARGET, 3, x=12, y=-12, duration=8
 	createvisualtask AnimTask_ShakeMon, 2, ANIM_TARGET, 3, 0, 6, 1
 	playsewithpan SE_M_VITAL_THROW2, SOUND_PAN_TARGET
 	delay 8
-	create_basic_hitsplat_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=-12, y=0, relative_to=ANIM_TARGET, animation=2
-	create_fist_sprite anim_battler=ANIM_TARGET, subpriority_offset=3, x=-12, y=8, duration=8
+	create_basic_hitsplat_sprite ANIM_TARGET, 2, x=-12, y=0, relative_to=ANIM_TARGET, animation=2
+	create_fist_sprite ANIM_TARGET, 3, x=-12, y=8, duration=8
 	createvisualtask AnimTask_ShakeMon, 2, ANIM_TARGET, 3, 0, 6, 1
 	playsewithpan SE_M_VITAL_THROW2, SOUND_PAN_TARGET
 	goto BeatUpContinue
@@ -1187,7 +1184,7 @@ Move_STOMP: @ 81C8B2A
 	playsewithpan SE_M_DOUBLE_TEAM, SOUND_PAN_TARGET
 	createsprite gStompFootSpriteTemplate, ANIM_ATTACKER, 3, 0, -32, 15
 	delay 19
-	create_basic_hitsplat_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, x=0, y=-8, relative_to=ANIM_TARGET, animation=1
+	create_basic_hitsplat_sprite ANIM_ATTACKER, 2, x=0, y=-8, relative_to=ANIM_TARGET, animation=1
 	createvisualtask AnimTask_ShakeMon, 2, ANIM_TARGET, 0, 4, 9, 1
 	playsewithpan SE_M_MEGA_KICK2, SOUND_PAN_TARGET
 	waitforvisualfinish
@@ -1250,10 +1247,10 @@ Move_REVERSAL: @ 81C8CA5
 	loadspritegfx ANIM_TAG_HANDS_AND_FEET
 	loadspritegfx ANIM_TAG_IMPACT
 	playsewithpan SE_M_DETECT, SOUND_PAN_ATTACKER
-	complex_palette_blend selector=F_PAL_BG | F_PAL_BATTLERS, delay=3, num_blends=3, color1=RGB_WHITE, blend_y1=8, color2=RGB_BLACK, blend_y2=0
+	complex_palette_blend unused_anim_battler=ANIM_ATTACKER, unused_subpriority_offset=2, selector=F_PAL_BG | F_PAL_BATTLERS, delay=3, num_blends=3, color1=RGB_WHITE, blend_y1=8, color2=RGB_BLACK, blend_y2=0
 	waitforvisualfinish
 	delay 30
-	blend_color_cycle selector=F_PAL_BG | F_PAL_BATTLERS, delay=3, num_blends=2, initial_blend_y=0, target_blend_y=10, color=RGB_WHITE
+	blend_color_cycle priority=2, selector=F_PAL_BG | F_PAL_BATTLERS, delay=3, num_blends=2, initial_blend_y=0, target_blend_y=10, color=RGB_WHITE
 	delay 10
 	playsewithpan SE_M_REVERSAL, SOUND_PAN_ATTACKER
 	createsprite gReversalOrbSpriteTemplate, ANIM_ATTACKER, 2, 26, 0
@@ -1267,9 +1264,9 @@ Move_REVERSAL: @ 81C8CA5
 	createsprite gHorizontalLungeSpriteTemplate, ANIM_ATTACKER, 2, 6, 4
 	delay 8
 	playsewithpan SE_M_VITAL_THROW2, SOUND_PAN_TARGET
-	complex_palette_blend selector=F_PAL_BG | F_PAL_BATTLERS, delay=3, num_blends=1, color1=RGB_WHITE, blend_y1=8, color2=RGB_BLACK, blend_y2=0
-	create_fist_sprite anim_battler=ANIM_TARGET, subpriority_offset=4, x=0, y=0, duration=10
-	create_basic_hitsplat_sprite anim_battler=ANIM_TARGET, subpriority_offset=3, x=0, y=0, relative_to=ANIM_TARGET, animation=1
+	complex_palette_blend unused_anim_battler=ANIM_ATTACKER, unused_subpriority_offset=2, selector=F_PAL_BG | F_PAL_BATTLERS, delay=3, num_blends=1, color1=RGB_WHITE, blend_y1=8, color2=RGB_BLACK, blend_y2=0
+	create_fist_sprite ANIM_TARGET, 4, x=0, y=0, duration=10
+	create_basic_hitsplat_sprite ANIM_TARGET, 3, x=0, y=0, relative_to=ANIM_TARGET, animation=1
 	createvisualtask AnimTask_ShakeTargetBasedOnMovePowerOrDmg, 5, FALSE, 1, 8, 1, 0
 	end
 
@@ -1291,12 +1288,12 @@ PursuitContinue:
 	end
 PursuitNormal:
 	playsewithpan SE_M_COMET_PUNCH, SOUND_PAN_TARGET
-	create_basic_hitsplat_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=3, x=0, y=0, relative_to=ANIM_TARGET, animation=2
+	create_basic_hitsplat_sprite ANIM_ATTACKER, 3, x=0, y=0, relative_to=ANIM_TARGET, animation=2
 	createvisualtask AnimTask_ShakeTargetBasedOnMovePowerOrDmg, 5, FALSE, 1, 6, 1, 0
 	goto PursuitContinue
 PursuitOnSwitchout:
 	playsewithpan SE_M_COMET_PUNCH, SOUND_PAN_TARGET
-	create_basic_hitsplat_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=3, x=0, y=0, relative_to=ANIM_TARGET, animation=1
+	create_basic_hitsplat_sprite ANIM_ATTACKER, 3, x=0, y=0, relative_to=ANIM_TARGET, animation=1
 	createvisualtask AnimTask_ShakeTargetBasedOnMovePowerOrDmg, 5, FALSE, 1, 6, 1, 0
 	goto PursuitContinue
 
@@ -1310,13 +1307,13 @@ Move_SPIKE_CANNON: @ 81C8DF1
 	waitforvisualfinish
 	loopsewithpan SE_M_RAZOR_WIND2, SOUND_PAN_ATTACKER, 5, 3
 	createsprite gSlideMonToOriginalPosSpriteTemplate, ANIM_ATTACKER, 2, 0, 0, 5
-	create_linear_stinger_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, initial_x=10, initial_y=-8, target_x=-8, target_y=-8, duration=20
-	create_linear_stinger_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, initial_x=18, initial_y=0, target_x=0, target_y=0, duration=20
-	create_linear_stinger_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, initial_x=26, initial_y=8, target_x=8, target_y=8, duration=20
+	create_linear_stinger_sprite ANIM_ATTACKER, 2, initial_x=10, initial_y=-8, target_x=-8, target_y=-8, duration=20
+	create_linear_stinger_sprite ANIM_ATTACKER, 2, initial_x=18, initial_y=0, target_x=0, target_y=0, duration=20
+	create_linear_stinger_sprite ANIM_ATTACKER, 2, initial_x=26, initial_y=8, target_x=8, target_y=8, duration=20
 	waitforvisualfinish
-	create_handle_invert_hitsplat_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=3, x=-8, y=-8, relative_to=ANIM_TARGET, animation=2
-	create_handle_invert_hitsplat_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=3, x=0, y=0, relative_to=ANIM_TARGET, animation=2
-	create_handle_invert_hitsplat_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=3, x=8, y=8, relative_to=ANIM_TARGET, animation=2
+	create_handle_invert_hitsplat_sprite ANIM_ATTACKER, 3, x=-8, y=-8, relative_to=ANIM_TARGET, animation=2
+	create_handle_invert_hitsplat_sprite ANIM_ATTACKER, 3, x=0, y=0, relative_to=ANIM_TARGET, animation=2
+	create_handle_invert_hitsplat_sprite ANIM_ATTACKER, 3, x=8, y=8, relative_to=ANIM_TARGET, animation=2
 	createvisualtask AnimTask_ShakeMon2, 2, ANIM_TARGET, 3, 0, 7, 1
 	loopsewithpan SE_M_HORN_ATTACK, SOUND_PAN_TARGET, 5, 3
 	waitforvisualfinish
@@ -1365,8 +1362,8 @@ Move_DIZZY_PUNCH: @ 81C8F5C
 	monbg ANIM_TARGET
 	setalpha 12, 8
 	call DizzyPunchLunge
-	create_fist_sprite anim_battler=ANIM_TARGET, subpriority_offset=5, x=16, y=8, duration=20
-	create_basic_hitsplat_sprite anim_battler=ANIM_TARGET, subpriority_offset=4, x=16, y=0, relative_to=ANIM_TARGET, animation=1
+	create_fist_sprite ANIM_TARGET, 5, x=16, y=8, duration=20
+	create_basic_hitsplat_sprite ANIM_TARGET, 4, x=16, y=0, relative_to=ANIM_TARGET, animation=1
 	playsewithpan SE_M_COMET_PUNCH, SOUND_PAN_TARGET
 	createsprite gDizzyPunchDuckSpriteTemplate, ANIM_TARGET, 3, 16, 8, 160, -32
 	createsprite gDizzyPunchDuckSpriteTemplate, ANIM_TARGET, 3, 16, 8, -256, -40
@@ -1376,8 +1373,8 @@ Move_DIZZY_PUNCH: @ 81C8F5C
 	createsprite gDizzyPunchDuckSpriteTemplate, ANIM_TARGET, 3, 16, 8, -384, -31
 	delay 10
 	call DizzyPunchLunge
-	create_fist_sprite anim_battler=ANIM_TARGET, subpriority_offset=5, x=-16, y=-8, duration=20
-	create_basic_hitsplat_sprite anim_battler=ANIM_TARGET, subpriority_offset=4, x=-16, y=-16, relative_to=ANIM_TARGET, animation=1
+	create_fist_sprite ANIM_TARGET, 5, x=-16, y=-8, duration=20
+	create_basic_hitsplat_sprite ANIM_TARGET, 4, x=-16, y=-16, relative_to=ANIM_TARGET, animation=1
 	playsewithpan SE_M_VITAL_THROW2, SOUND_PAN_TARGET
 	createsprite gDizzyPunchDuckSpriteTemplate, ANIM_TARGET, 3, -16, -8, 160, -32
 	createsprite gDizzyPunchDuckSpriteTemplate, ANIM_TARGET, 3, -16, -8, -256, -40
@@ -1429,9 +1426,9 @@ Move_FURY_CUTTER: @ 81C914A
 	goto FuryCutterRight
 FuryCutterContinue:
 	createvisualtask AnimTask_GetFuryCutterHitCount, 2
-	jumpreteq value=1, ptr=FuryCutterContinue2
-	jumpreteq value=2, ptr=FuryCutterMedium
-	jumpreteq value=3, ptr=FuryCutterStrong
+	jumpreteq 1, FuryCutterContinue2
+	jumpreteq 2, FuryCutterMedium
+	jumpreteq 3, FuryCutterStrong
 	goto FuryCutterStrongest
 FuryCutterContinue2:
 	delay 5
@@ -1448,13 +1445,13 @@ FuryCutterRight:
 	createsprite gCuttingSliceSpriteTemplate, ANIM_ATTACKER, 2, 40, -32, 1
 	goto FuryCutterContinue
 FuryCutterMedium:
-	complex_palette_blend selector=F_PAL_BG | F_PAL_BATTLERS, delay=3, num_blends=1, color1=RGB(9, 8, 10), blend_y1=4, color2=RGB_BLACK, blend_y2=0
+	complex_palette_blend unused_anim_battler=ANIM_ATTACKER, unused_subpriority_offset=2, selector=F_PAL_BG | F_PAL_BATTLERS, delay=3, num_blends=1, color1=RGB(9, 8, 10), blend_y1=4, color2=RGB_BLACK, blend_y2=0
 	goto FuryCutterContinue2
 FuryCutterStrong:
-	complex_palette_blend selector=F_PAL_BG | F_PAL_BATTLERS, delay=3, num_blends=3, color1=RGB(9, 8, 10), blend_y1=4, color2=RGB_BLACK, blend_y2=0
+	complex_palette_blend unused_anim_battler=ANIM_ATTACKER, unused_subpriority_offset=2, selector=F_PAL_BG | F_PAL_BATTLERS, delay=3, num_blends=3, color1=RGB(9, 8, 10), blend_y1=4, color2=RGB_BLACK, blend_y2=0
 	goto FuryCutterContinue2
 FuryCutterStrongest:
-	complex_palette_blend selector=F_PAL_BG | F_PAL_BATTLERS, delay=3, num_blends=3, color1=RGB(9, 8, 10), blend_y1=4, color2=RGB_BLACK, blend_y2=0
+	complex_palette_blend unused_anim_battler=ANIM_ATTACKER, unused_subpriority_offset=2, selector=F_PAL_BG | F_PAL_BATTLERS, delay=3, num_blends=3, color1=RGB(9, 8, 10), blend_y1=4, color2=RGB_BLACK, blend_y2=0
 	goto FuryCutterContinue2
 
 Move_SELF_DESTRUCT: @ 81C9219
@@ -1499,7 +1496,7 @@ Move_SLAM: @ 81C9309
 	createsprite gSlamHitSpriteTemplate, ANIM_ATTACKER, 2, 0, 0
 	delay 3
 	playsewithpan SE_M_MEGA_KICK2, SOUND_PAN_TARGET
-	create_basic_hitsplat_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=3, x=0, y=0, relative_to=ANIM_TARGET, animation=1
+	create_basic_hitsplat_sprite ANIM_ATTACKER, 3, x=0, y=0, relative_to=ANIM_TARGET, animation=1
 	createsprite gSlideMonToOffsetSpriteTemplate, ANIM_ATTACKER, 2, 1, -12, 10, 0, 3
 	createsprite gSlideMonToOriginalPosSpriteTemplate, ANIM_ATTACKER, 2, 0, 0, 5
 	delay 3
@@ -1624,7 +1621,7 @@ RisingWaterHitEffect:
 
 Move_EXPLOSION: @ 81C9675
 	loadspritegfx ANIM_TAG_EXPLOSION
-	complex_palette_blend selector=F_PAL_BG, delay=8, num_blends=9, color1=RGB(26, 8, 8), blend_y1=8, color2=RGB_BLACK, blend_y2=8
+	complex_palette_blend unused_anim_battler=ANIM_ATTACKER, unused_subpriority_offset=2, selector=F_PAL_BG, delay=8, num_blends=9, color1=RGB(26, 8, 8), blend_y1=8, color2=RGB_BLACK, blend_y2=8
 	createvisualtask AnimTask_ShakeMon2, 5, ANIM_PLAYER_LEFT, 8, 0, 40, 1
 	createvisualtask AnimTask_ShakeMon2, 5, ANIM_PLAYER_RIGHT, 8, 0, 40, 1
 	createvisualtask AnimTask_ShakeMon2, 5, ANIM_OPPONENT_LEFT, 8, 0, 40, 1
@@ -1698,9 +1695,9 @@ Move_FRUSTRATION: @ 81C9830
 	monbg ANIM_DEF_PARTNER
 	setalpha 12, 8
 	createvisualtask AnimTask_GetFrustrationPowerLevel, 1
-	jumpreteq value=0, ptr=Frustration_Strongest
-	jumpreteq value=1, ptr=Frustration_Strong
-	jumpreteq value=2, ptr=Frustration_Medium
+	jumpreteq 0, Frustration_Strongest
+	jumpreteq 1, Frustration_Strong
+	jumpreteq 2, Frustration_Medium
 	goto Frustration_Weak
 Frustration_Continue:
 	waitforvisualfinish
@@ -1723,22 +1720,22 @@ Frustration_Strongest:
 	createvisualtask AnimTask_SwayMon, 5, 0, 16, 6144, 8, ANIM_ATTACKER
 	delay 5
 	createvisualtask AnimTask_ShakeMon2, 5, ANIM_TARGET, 4, 0, 30, 1
-	create_basic_hitsplat_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=3, x=0, y=0, relative_to=ANIM_TARGET, animation=0
+	create_basic_hitsplat_sprite ANIM_ATTACKER, 3, x=0, y=0, relative_to=ANIM_TARGET, animation=0
 	playsewithpan SE_M_COMET_PUNCH, SOUND_PAN_TARGET
 	delay 5
-	create_basic_hitsplat_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=3, x=24, y=8, relative_to=ANIM_TARGET, animation=0
+	create_basic_hitsplat_sprite ANIM_ATTACKER, 3, x=24, y=8, relative_to=ANIM_TARGET, animation=0
 	playsewithpan SE_M_COMET_PUNCH, SOUND_PAN_TARGET
 	delay 5
-	create_basic_hitsplat_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=3, x=-24, y=-16, relative_to=ANIM_TARGET, animation=0
+	create_basic_hitsplat_sprite ANIM_ATTACKER, 3, x=-24, y=-16, relative_to=ANIM_TARGET, animation=0
 	playsewithpan SE_M_COMET_PUNCH, SOUND_PAN_TARGET
 	delay 5
-	create_basic_hitsplat_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=3, x=8, y=4, relative_to=ANIM_TARGET, animation=0
+	create_basic_hitsplat_sprite ANIM_ATTACKER, 3, x=8, y=4, relative_to=ANIM_TARGET, animation=0
 	playsewithpan SE_M_COMET_PUNCH, SOUND_PAN_TARGET
 	delay 5
-	create_basic_hitsplat_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=3, x=-16, y=19, relative_to=ANIM_TARGET, animation=0
+	create_basic_hitsplat_sprite ANIM_ATTACKER, 3, x=-16, y=19, relative_to=ANIM_TARGET, animation=0
 	playsewithpan SE_M_COMET_PUNCH, SOUND_PAN_TARGET
 	delay 5
-	create_basic_hitsplat_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=3, x=18, y=-18, relative_to=ANIM_TARGET, animation=0
+	create_basic_hitsplat_sprite ANIM_ATTACKER, 3, x=18, y=-18, relative_to=ANIM_TARGET, animation=0
 	playsewithpan SE_M_COMET_PUNCH, SOUND_PAN_TARGET
 	waitforvisualfinish
 	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_ATTACKER, 3, 9, 0, RGB_RED
@@ -1756,15 +1753,15 @@ Frustration_Strong:
 	createvisualtask AnimTask_StrongFrustrationGrowAndShrink, 5
 	delay 7
 	playsewithpan SE_M_COMET_PUNCH, SOUND_PAN_TARGET
-	create_basic_hitsplat_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=3, x=0, y=8, relative_to=ANIM_TARGET, animation=1
+	create_basic_hitsplat_sprite ANIM_ATTACKER, 3, x=0, y=8, relative_to=ANIM_TARGET, animation=1
 	createvisualtask AnimTask_ShakeMon2, 5, ANIM_TARGET, 4, 0, 6, 1
 	delay 14
 	playsewithpan SE_M_COMET_PUNCH, SOUND_PAN_TARGET
-	create_basic_hitsplat_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=3, x=12, y=-6, relative_to=ANIM_TARGET, animation=1
+	create_basic_hitsplat_sprite ANIM_ATTACKER, 3, x=12, y=-6, relative_to=ANIM_TARGET, animation=1
 	createvisualtask AnimTask_ShakeMon2, 5, ANIM_TARGET, 4, 0, 6, 1
 	delay 14
 	playsewithpan SE_M_COMET_PUNCH, SOUND_PAN_TARGET
-	create_basic_hitsplat_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=3, x=-12, y=-6, relative_to=ANIM_TARGET, animation=1
+	create_basic_hitsplat_sprite ANIM_ATTACKER, 3, x=-12, y=-6, relative_to=ANIM_TARGET, animation=1
 	createvisualtask AnimTask_ShakeMon2, 5, ANIM_TARGET, 4, 0, 6, 1
 	waitforvisualfinish
 	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_ATTACKER, 3, 9, 0, RGB_RED
@@ -1777,13 +1774,13 @@ Frustration_Medium:
 	createsprite gHorizontalLungeSpriteTemplate, ANIM_ATTACKER, 2, 4, 4
 	delay 6
 	playsewithpan SE_M_COMET_PUNCH, SOUND_PAN_TARGET
-	create_basic_hitsplat_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, x=10, y=4, relative_to=ANIM_TARGET, animation=1
+	create_basic_hitsplat_sprite ANIM_ATTACKER, 2, x=10, y=4, relative_to=ANIM_TARGET, animation=1
 	createvisualtask AnimTask_ShakeMon2, 2, ANIM_TARGET, 3, 0, 6, 1
 	waitforvisualfinish
 	createsprite gHorizontalLungeSpriteTemplate, ANIM_ATTACKER, 2, 4, 4
 	delay 6
 	playsewithpan SE_M_COMET_PUNCH, SOUND_PAN_TARGET
-	create_basic_hitsplat_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, x=-10, y=-4, relative_to=ANIM_TARGET, animation=2
+	create_basic_hitsplat_sprite ANIM_ATTACKER, 2, x=-10, y=-4, relative_to=ANIM_TARGET, animation=2
 	createvisualtask AnimTask_ShakeMon2, 2, ANIM_TARGET, 3, 0, 6, 1
 	goto Frustration_Continue
 Frustration_Weak:
@@ -1793,7 +1790,7 @@ Frustration_Weak:
 	createsprite gHorizontalLungeSpriteTemplate, ANIM_ATTACKER, 2, 10, 2
 	delay 12
 	playsewithpan SE_M_COMET_PUNCH, SOUND_PAN_TARGET
-	create_basic_hitsplat_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, x=0, y=0, relative_to=ANIM_TARGET, animation=2
+	create_basic_hitsplat_sprite ANIM_ATTACKER, 2, x=0, y=0, relative_to=ANIM_TARGET, animation=2
 	createvisualtask AnimTask_ShakeMon2, 2, ANIM_TARGET, 1, 0, 6, 1
 	goto Frustration_Continue
 
@@ -1809,7 +1806,7 @@ Move_SAFEGUARD: @ 81C9AF7
 	createsprite gGuardRingSpriteTemplate, ANIM_ATTACKER, 2
 	waitforvisualfinish
 	playsewithpan SE_SHINY, SOUND_PAN_ATTACKER
-	blend_color_cycle selector=F_PAL_ATK_SIDE, delay=0, num_blends=2, initial_blend_y=0, target_blend_y=10, color=RGB_WHITE
+	blend_color_cycle priority=2, selector=F_PAL_ATK_SIDE, delay=0, num_blends=2, initial_blend_y=0, target_blend_y=10, color=RGB_WHITE
 	waitforvisualfinish
 	clearmonbg ANIM_ATK_PARTNER
 	blendoff
@@ -1848,7 +1845,7 @@ Move_VICE_GRIP: @ 81C9BE1
 	createsprite gViceGripSpriteTemplate, ANIM_ATTACKER, 2, 0
 	createsprite gViceGripSpriteTemplate, ANIM_ATTACKER, 2, 1
 	delay 9
-	create_basic_hitsplat_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=1, x=0, y=0, relative_to=ANIM_TARGET, animation=2
+	create_basic_hitsplat_sprite ANIM_ATTACKER, 1, x=0, y=0, relative_to=ANIM_TARGET, animation=2
 	createvisualtask AnimTask_ShakeMon2, 5, ANIM_TARGET, 2, 0, 5, 1
 	waitforvisualfinish
 	clearmonbg ANIM_DEF_PARTNER
@@ -1870,8 +1867,8 @@ Move_GUILLOTINE: @ 81C9C29
 	createvisualtask AnimTask_ShakeMon2, 5, ANIM_TARGET, 2, 0, 23, 1
 	delay 46
 	createvisualtask AnimTask_ShakeMon2, 5, ANIM_TARGET, 4, 0, 8, 1
-	create_basic_hitsplat_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=3, x=0, y=0, relative_to=ANIM_TARGET, animation=0
-	complex_palette_blend selector=F_PAL_BG | F_PAL_BATTLERS, delay=3, num_blends=1, color1=RGB_BLACK, blend_y1=8, color2=RGB_BLACK, blend_y2=0
+	create_basic_hitsplat_sprite ANIM_ATTACKER, 3, x=0, y=0, relative_to=ANIM_TARGET, animation=0
+	complex_palette_blend unused_anim_battler=ANIM_ATTACKER, unused_subpriority_offset=2, selector=F_PAL_BG | F_PAL_BATTLERS, delay=3, num_blends=1, color1=RGB_BLACK, blend_y1=8, color2=RGB_BLACK, blend_y2=0
 	playsewithpan SE_M_RAZOR_WIND, SOUND_PAN_TARGET
 	waitforvisualfinish
 	clearmonbg ANIM_DEF_PARTNER
@@ -1890,7 +1887,7 @@ Move_PAY_DAY: @ 81C9CB5
 	createsprite gCoinThrowSpriteTemplate, ANIM_ATTACKER, 2, 20, 0, 0, 0, 1152
 	waitforvisualfinish
 	playsewithpan SE_M_PAY_DAY, SOUND_PAN_TARGET
-	create_basic_hitsplat_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=1, x=0, y=0, relative_to=ANIM_TARGET, animation=2
+	create_basic_hitsplat_sprite ANIM_ATTACKER, 1, x=0, y=0, relative_to=ANIM_TARGET, animation=2
 	createsprite gFallingCoinSpriteTemplate, ANIM_ATTACKER, 2
 	createvisualtask AnimTask_ShakeMon2, 2, ANIM_TARGET, 1, 0, 6, 1
 	waitforvisualfinish
@@ -1901,71 +1898,71 @@ Move_PAY_DAY: @ 81C9CB5
 Move_OUTRAGE: @ 81C9D08
 	loadspritegfx ANIM_TAG_SMALL_EMBER
 	loopsewithpan SE_M_DRAGON_RAGE, SOUND_PAN_ATTACKER, 8, 3
-	blend_color_cycle selector=F_PAL_BG | F_PAL_ATTACKER | F_PAL_TARGET, delay=2, num_blends=5, initial_blend_y=3, target_blend_y=8, color=RGB(14, 13, 0)
+	blend_color_cycle priority=2, selector=F_PAL_BG | F_PAL_ATTACKER | F_PAL_TARGET, delay=2, num_blends=5, initial_blend_y=3, target_blend_y=8, color=RGB(14, 13, 0)
 	createvisualtask AnimTask_TranslateMonEllipticalRespectSide, 2, ANIM_ATTACKER, 12, 6, 5, 4
 	delay 0
-	create_outrage_flame_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=0, y=0, duration=30, x_velocity=5, y_velocity=0, flicker_duration=3
+	create_outrage_flame_sprite ANIM_TARGET, 2, x=0, y=0, duration=30, x_velocity=5, y_velocity=0, flicker_duration=3
 	delay 0
-	create_outrage_flame_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=0, y=0, duration=30, x_velocity=-5, y_velocity=0, flicker_duration=3
+	create_outrage_flame_sprite ANIM_TARGET, 2, x=0, y=0, duration=30, x_velocity=-5, y_velocity=0, flicker_duration=3
 	delay 0
-	create_outrage_flame_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=0, y=0, duration=30, x_velocity=0, y_velocity=5, flicker_duration=3
+	create_outrage_flame_sprite ANIM_TARGET, 2, x=0, y=0, duration=30, x_velocity=0, y_velocity=5, flicker_duration=3
 	delay 0
-	create_outrage_flame_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=0, y=0, duration=30, x_velocity=0, y_velocity=-5, flicker_duration=3
+	create_outrage_flame_sprite ANIM_TARGET, 2, x=0, y=0, duration=30, x_velocity=0, y_velocity=-5, flicker_duration=3
 	delay 0
 	createvisualtask AnimTask_ShakeMon2, 2, ANIM_TARGET, 2, 0, 40, 1
-	create_outrage_flame_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=0, y=0, duration=30, x_velocity=5, y_velocity=3, flicker_duration=3
+	create_outrage_flame_sprite ANIM_TARGET, 2, x=0, y=0, duration=30, x_velocity=5, y_velocity=3, flicker_duration=3
 	delay 0
-	create_outrage_flame_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=0, y=0, duration=30, x_velocity=-5, y_velocity=3, flicker_duration=3
+	create_outrage_flame_sprite ANIM_TARGET, 2, x=0, y=0, duration=30, x_velocity=-5, y_velocity=3, flicker_duration=3
 	delay 0
-	create_outrage_flame_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=0, y=0, duration=30, x_velocity=5, y_velocity=-3, flicker_duration=3
+	create_outrage_flame_sprite ANIM_TARGET, 2, x=0, y=0, duration=30, x_velocity=5, y_velocity=-3, flicker_duration=3
 	delay 0
-	create_outrage_flame_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=0, y=0, duration=30, x_velocity=-5, y_velocity=-3, flicker_duration=3
+	create_outrage_flame_sprite ANIM_TARGET, 2, x=0, y=0, duration=30, x_velocity=-5, y_velocity=-3, flicker_duration=3
 	delay 0
-	create_outrage_flame_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=0, y=0, duration=30, x_velocity=5, y_velocity=0, flicker_duration=3
+	create_outrage_flame_sprite ANIM_TARGET, 2, x=0, y=0, duration=30, x_velocity=5, y_velocity=0, flicker_duration=3
 	call OutrageFlames
 	call OutrageFlames
 	waitforvisualfinish
 	end
 OutrageFlames:
 	delay 3
-	create_outrage_flame_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=0, y=0, duration=30, x_velocity=-5, y_velocity=0, flicker_duration=3
+	create_outrage_flame_sprite ANIM_TARGET, 2, x=0, y=0, duration=30, x_velocity=-5, y_velocity=0, flicker_duration=3
 	delay 0
-	create_outrage_flame_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=0, y=0, duration=30, x_velocity=0, y_velocity=5, flicker_duration=3
+	create_outrage_flame_sprite ANIM_TARGET, 2, x=0, y=0, duration=30, x_velocity=0, y_velocity=5, flicker_duration=3
 	delay 0
-	create_outrage_flame_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=0, y=0, duration=30, x_velocity=0, y_velocity=-5, flicker_duration=3
+	create_outrage_flame_sprite ANIM_TARGET, 2, x=0, y=0, duration=30, x_velocity=0, y_velocity=-5, flicker_duration=3
 	delay 0
-	create_outrage_flame_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=0, y=0, duration=30, x_velocity=5, y_velocity=3, flicker_duration=3
+	create_outrage_flame_sprite ANIM_TARGET, 2, x=0, y=0, duration=30, x_velocity=5, y_velocity=3, flicker_duration=3
 	delay 0
-	create_outrage_flame_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=0, y=0, duration=30, x_velocity=-5, y_velocity=3, flicker_duration=3
+	create_outrage_flame_sprite ANIM_TARGET, 2, x=0, y=0, duration=30, x_velocity=-5, y_velocity=3, flicker_duration=3
 	delay 0
-	create_outrage_flame_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=0, y=0, duration=30, x_velocity=5, y_velocity=-3, flicker_duration=3
+	create_outrage_flame_sprite ANIM_TARGET, 2, x=0, y=0, duration=30, x_velocity=5, y_velocity=-3, flicker_duration=3
 	delay 0
-	create_outrage_flame_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=0, y=0, duration=30, x_velocity=-5, y_velocity=-3, flicker_duration=3
+	create_outrage_flame_sprite ANIM_TARGET, 2, x=0, y=0, duration=30, x_velocity=-5, y_velocity=-3, flicker_duration=3
 	return
 
 Move_SPARK: @ 81C9EA3
 	loadspritegfx ANIM_TAG_IMPACT
 	loadspritegfx ANIM_TAG_SPARK_2
 	delay 0
-	blend_color_cycle selector=F_PAL_BG | F_PAL_ATTACKER, delay=-31, num_blends=1, initial_blend_y=5, target_blend_y=5, color=RGB(31, 31, 22)
+	blend_color_cycle priority=2, selector=F_PAL_BG | F_PAL_ATTACKER, delay=-31, num_blends=1, initial_blend_y=5, target_blend_y=5, color=RGB(31, 31, 22)
 	playsewithpan SE_M_THUNDERBOLT2, SOUND_PAN_ATTACKER
 	createsprite gSparkElectricitySpriteTemplate, ANIM_ATTACKER, 0, 32, 24, 190, 12, ANIM_ATTACKER, 1, 0
 	delay 0
 	createsprite gSparkElectricitySpriteTemplate, ANIM_ATTACKER, 0, 80, 24, 22, 12, ANIM_ATTACKER, 1, 0
 	createsprite gSparkElectricitySpriteTemplate, ANIM_ATTACKER, 0, 156, 24, 121, 13, ANIM_ATTACKER, 1, 1
 	delay 0
-	blend_color_cycle selector=F_PAL_BG | F_PAL_ATTACKER, delay=-31, num_blends=1, initial_blend_y=0, target_blend_y=0, color=RGB(31, 31, 22)
+	blend_color_cycle priority=2, selector=F_PAL_BG | F_PAL_ATTACKER, delay=-31, num_blends=1, initial_blend_y=0, target_blend_y=0, color=RGB(31, 31, 22)
 	delay 10
-	blend_color_cycle selector=F_PAL_BG | F_PAL_ATTACKER, delay=-31, num_blends=1, initial_blend_y=5, target_blend_y=5, color=RGB(31, 31, 22)
+	blend_color_cycle priority=2, selector=F_PAL_BG | F_PAL_ATTACKER, delay=-31, num_blends=1, initial_blend_y=5, target_blend_y=5, color=RGB(31, 31, 22)
 	playsewithpan SE_M_THUNDERBOLT2, SOUND_PAN_ATTACKER
 	createsprite gSparkElectricitySpriteTemplate, ANIM_ATTACKER, 0, 100, 24, 60, 10, ANIM_ATTACKER, 1, 0
 	createsprite gSparkElectricitySpriteTemplate, ANIM_ATTACKER, 0, 170, 24, 42, 11, ANIM_ATTACKER, 1, 1
 	delay 0
 	createsprite gSparkElectricitySpriteTemplate, ANIM_ATTACKER, 0, 238, 24, 165, 10, ANIM_ATTACKER, 1, 1
 	delay 0
-	blend_color_cycle selector=F_PAL_BG | F_PAL_ATTACKER, delay=-31, num_blends=1, initial_blend_y=0, target_blend_y=0, color=RGB(31, 31, 22)
+	blend_color_cycle priority=2, selector=F_PAL_BG | F_PAL_ATTACKER, delay=-31, num_blends=1, initial_blend_y=0, target_blend_y=0, color=RGB(31, 31, 22)
 	delay 20
-	blend_color_cycle selector=F_PAL_BG | F_PAL_ATTACKER, delay=-31, num_blends=1, initial_blend_y=7, target_blend_y=7, color=RGB(31, 31, 22)
+	blend_color_cycle priority=2, selector=F_PAL_BG | F_PAL_ATTACKER, delay=-31, num_blends=1, initial_blend_y=7, target_blend_y=7, color=RGB(31, 31, 22)
 	playsewithpan SE_M_THUNDERBOLT2, SOUND_PAN_ATTACKER
 	createsprite gSparkElectricityFlashingSpriteTemplate, ANIM_ATTACKER, 4, 0, 0, 32, 12, 0, 20, 0, 0
 	createsprite gSparkElectricityFlashingSpriteTemplate, ANIM_ATTACKER, 4, 0, 0, 32, 12, 64, 20, 1, 0
@@ -1977,14 +1974,14 @@ Move_SPARK: @ 81C9EA3
 	createsprite gSparkElectricityFlashingSpriteTemplate, ANIM_ATTACKER, 4, 0, 0, 16, 12, 224, 20, 2, 0
 	delay 4
 	waitforvisualfinish
-	blend_color_cycle selector=F_PAL_BG | F_PAL_ATTACKER, delay=-31, num_blends=1, initial_blend_y=0, target_blend_y=0, color=RGB(31, 31, 22)
+	blend_color_cycle priority=2, selector=F_PAL_BG | F_PAL_ATTACKER, delay=-31, num_blends=1, initial_blend_y=0, target_blend_y=0, color=RGB(31, 31, 22)
 	createsprite gHorizontalLungeSpriteTemplate, ANIM_ATTACKER, 2, 4, 4
 	delay 4
 	playsewithpan SE_M_HYPER_BEAM, SOUND_PAN_TARGET
-	create_basic_hitsplat_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=0, y=0, relative_to=ANIM_TARGET, animation=2
+	create_basic_hitsplat_sprite ANIM_TARGET, 2, x=0, y=0, relative_to=ANIM_TARGET, animation=2
 	createvisualtask AnimTask_ShakeMon, 2, ANIM_TARGET, 3, 0, 6, 1
 	waitforvisualfinish
-	blend_color_cycle selector=F_PAL_TARGET, delay=-31, num_blends=2, initial_blend_y=0, target_blend_y=6, color=RGB(31, 31, 22)
+	blend_color_cycle priority=2, selector=F_PAL_TARGET, delay=-31, num_blends=2, initial_blend_y=0, target_blend_y=6, color=RGB(31, 31, 22)
 	call ElectricityEffect
 	waitforvisualfinish
 	end
@@ -2015,7 +2012,7 @@ Move_ATTRACT: @ 81CA0BA
 	createsprite gRedHeartRisingSpriteTemplate, ANIM_ATTACKER, 40, 112, 256, 90
 	createsprite gRedHeartRisingSpriteTemplate, ANIM_ATTACKER, 40, 200, 272, 90
 	delay 75
-	blend_color_cycle selector=F_PAL_TARGET, delay=4, num_blends=4, initial_blend_y=0, target_blend_y=10, color=RGB(31, 25, 27)
+	blend_color_cycle priority=2, selector=F_PAL_TARGET, delay=4, num_blends=4, initial_blend_y=0, target_blend_y=10, color=RGB(31, 25, 27)
 	end
 
 Move_GROWTH: @ 81CA1B3
@@ -2025,7 +2022,7 @@ Move_GROWTH: @ 81CA1B3
 	waitforvisualfinish
 	end
 GrowthEffect:
-	blend_color_cycle selector=F_PAL_ATTACKER, delay=0, num_blends=2, initial_blend_y=0, target_blend_y=8, color=RGB_WHITE
+	blend_color_cycle priority=2, selector=F_PAL_ATTACKER, delay=0, num_blends=2, initial_blend_y=0, target_blend_y=8, color=RGB_WHITE
 	playsewithpan SE_M_TAKE_DOWN, SOUND_PAN_ATTACKER
 	createvisualtask AnimTask_ScaleMonAndRestore, 5, -3, -3, 16, ANIM_ATTACKER, 0
 	return
@@ -2177,7 +2174,7 @@ Move_THIEF: @ 81CA52C
 	createsprite gHorizontalLungeSpriteTemplate, ANIM_ATTACKER, 2, 6, 4
 	delay 6
 	playsewithpan SE_M_VITAL_THROW, SOUND_PAN_TARGET
-	create_basic_hitsplat_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, x=0, y=0, relative_to=ANIM_TARGET, animation=2
+	create_basic_hitsplat_sprite ANIM_ATTACKER, 2, x=0, y=0, relative_to=ANIM_TARGET, animation=2
 	createvisualtask AnimTask_ShakeMon2, 2, ANIM_TARGET, 1, 0, 8, 1
 	waitforvisualfinish
 	delay 20
@@ -2235,7 +2232,7 @@ Move_ICY_WIND: @ 81CA650
 	playsewithpan SE_M_ICY_WIND, 0
 	waitbgfadein
 	waitforvisualfinish
-	panse SE_M_GUST, SOUND_PAN_ATTACKER, SOUND_PAN_TARGET, 2, 0
+	panse SE_M_GUST, SOUND_PAN_ATTACKER, SOUND_PAN_TARGET, +2, 0
 	call IcyWindSwirlingSnowballs
 	delay 5
 	call IcyWindSwirlingSnowballs
@@ -2396,7 +2393,7 @@ Move_ROLLING_KICK: @ 81CAA3A
 	createsprite gSlidingKickSpriteTemplate, ANIM_ATTACKER, 2, -24, 0, 48, 10, 160, 0
 	delay 5
 	playsewithpan SE_M_VITAL_THROW2, SOUND_PAN_TARGET
-	create_basic_hitsplat_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, x=-8, y=0, relative_to=ANIM_TARGET, animation=2
+	create_basic_hitsplat_sprite ANIM_ATTACKER, 2, x=-8, y=0, relative_to=ANIM_TARGET, animation=2
 	createvisualtask AnimTask_ShakeMon, 2, ANIM_TARGET, 5, 0, 6, 1
 	waitforvisualfinish
 	createsprite gSlideMonToOriginalPosSpriteTemplate, ANIM_ATTACKER, 2, 0, 1, 8
@@ -2415,7 +2412,7 @@ Move_HEADBUTT: @ 81CAABD
 	createvisualtask AnimTask_ShakeMonInPlace, 2, ANIM_ATTACKER, 2, 0, 4, 1
 	createvisualtask AnimTask_ShakeMon, 2, ANIM_TARGET, 5, 0, 6, 1
 	createsprite gBowMonSpriteTemplate, ANIM_ATTACKER, 2, 2
-	create_flashing_hitsplat_sprite anim_battler=ANIM_TARGET, subpriority_offset=3, x=0, y=0, relative_to=ANIM_TARGET, animation=1
+	create_flashing_hitsplat_sprite ANIM_TARGET, 3, x=0, y=0, relative_to=ANIM_TARGET, animation=1
 	playsewithpan SE_M_VITAL_THROW2, SOUND_PAN_TARGET
 	waitforvisualfinish
 	end
@@ -2433,7 +2430,7 @@ Move_HORN_ATTACK: @ 81CAB1A
 	createvisualtask AnimTask_ShakeMonInPlace, 2, ANIM_ATTACKER, 2, 0, 4, 1
 	createvisualtask AnimTask_ShakeMon, 2, ANIM_TARGET, 5, 0, 6, 1
 	createsprite gBowMonSpriteTemplate, ANIM_ATTACKER, 2, 2
-	create_flashing_hitsplat_sprite anim_battler=ANIM_TARGET, subpriority_offset=3, x=0, y=0, relative_to=ANIM_TARGET, animation=1
+	create_flashing_hitsplat_sprite ANIM_TARGET, 3, x=0, y=0, relative_to=ANIM_TARGET, animation=1
 	playsewithpan SE_M_HORN_ATTACK, SOUND_PAN_TARGET
 	waitforvisualfinish
 	end
@@ -2450,13 +2447,13 @@ FuryAttackContinue:
 FuryAttackRight:
 	createsprite gHornHitSpriteTemplate, ANIM_TARGET, 4, 8, 8, 10
 	waitforvisualfinish
-	create_flashing_hitsplat_sprite anim_battler=ANIM_TARGET, subpriority_offset=3, x=0, y=0, relative_to=ANIM_TARGET, animation=1
+	create_flashing_hitsplat_sprite ANIM_TARGET, 3, x=0, y=0, relative_to=ANIM_TARGET, animation=1
 	playsewithpan SE_M_HORN_ATTACK, SOUND_PAN_TARGET
 	goto FuryAttackContinue
 FuryAttackLeft:
 	createsprite gHornHitSpriteTemplate, ANIM_TARGET, 4, -8, -8, 10
 	waitforvisualfinish
-	create_flashing_hitsplat_sprite anim_battler=ANIM_TARGET, subpriority_offset=3, x=0, y=0, relative_to=ANIM_TARGET, animation=1
+	create_flashing_hitsplat_sprite ANIM_TARGET, 3, x=0, y=0, relative_to=ANIM_TARGET, animation=1
 	playsewithpan SE_M_HORN_ATTACK, SOUND_PAN_TARGET
 	goto FuryAttackContinue
 
@@ -2480,37 +2477,37 @@ HornDrillContinue:
 	playse SE_BANG
 	createvisualtask AnimTask_ShakeMonInPlace, 2, ANIM_ATTACKER, 2, 0, 40, 1
 	createvisualtask AnimTask_ShakeMonInPlace, 2, ANIM_TARGET, 10, 0, 40, 1
-	create_flashing_hitsplat_sprite anim_battler=ANIM_TARGET, subpriority_offset=3, x=0, y=0, relative_to=ANIM_TARGET, animation=3
+	create_flashing_hitsplat_sprite ANIM_TARGET, 3, x=0, y=0, relative_to=ANIM_TARGET, animation=3
 	playsewithpan SE_M_HORN_ATTACK, SOUND_PAN_TARGET
 	delay 4
-	create_flashing_hitsplat_sprite anim_battler=ANIM_TARGET, subpriority_offset=3, x=0, y=2, relative_to=ANIM_TARGET, animation=3
+	create_flashing_hitsplat_sprite ANIM_TARGET, 3, x=0, y=2, relative_to=ANIM_TARGET, animation=3
 	playsewithpan SE_M_HORN_ATTACK, SOUND_PAN_TARGET
 	delay 4
-	create_flashing_hitsplat_sprite anim_battler=ANIM_TARGET, subpriority_offset=3, x=-4, y=3, relative_to=ANIM_TARGET, animation=3
+	create_flashing_hitsplat_sprite ANIM_TARGET, 3, x=-4, y=3, relative_to=ANIM_TARGET, animation=3
 	playsewithpan SE_M_HORN_ATTACK, SOUND_PAN_TARGET
 	delay 4
-	create_flashing_hitsplat_sprite anim_battler=ANIM_TARGET, subpriority_offset=3, x=-8, y=-5, relative_to=ANIM_TARGET, animation=3
+	create_flashing_hitsplat_sprite ANIM_TARGET, 3, x=-8, y=-5, relative_to=ANIM_TARGET, animation=3
 	playsewithpan SE_M_HORN_ATTACK, SOUND_PAN_TARGET
 	delay 4
-	create_flashing_hitsplat_sprite anim_battler=ANIM_TARGET, subpriority_offset=3, x=4, y=-12, relative_to=ANIM_TARGET, animation=3
+	create_flashing_hitsplat_sprite ANIM_TARGET, 3, x=4, y=-12, relative_to=ANIM_TARGET, animation=3
 	playsewithpan SE_M_HORN_ATTACK, SOUND_PAN_TARGET
 	delay 4
-	create_flashing_hitsplat_sprite anim_battler=ANIM_TARGET, subpriority_offset=3, x=16, y=0, relative_to=ANIM_TARGET, animation=3
+	create_flashing_hitsplat_sprite ANIM_TARGET, 3, x=16, y=0, relative_to=ANIM_TARGET, animation=3
 	playsewithpan SE_M_HORN_ATTACK, SOUND_PAN_TARGET
 	delay 4
-	create_flashing_hitsplat_sprite anim_battler=ANIM_TARGET, subpriority_offset=3, x=5, y=18, relative_to=ANIM_TARGET, animation=3
+	create_flashing_hitsplat_sprite ANIM_TARGET, 3, x=5, y=18, relative_to=ANIM_TARGET, animation=3
 	playsewithpan SE_M_HORN_ATTACK, SOUND_PAN_TARGET
 	delay 4
-	create_flashing_hitsplat_sprite anim_battler=ANIM_TARGET, subpriority_offset=3, x=-17, y=12, relative_to=ANIM_TARGET, animation=2
+	create_flashing_hitsplat_sprite ANIM_TARGET, 3, x=-17, y=12, relative_to=ANIM_TARGET, animation=2
 	playsewithpan SE_M_HORN_ATTACK, SOUND_PAN_TARGET
 	delay 4
-	create_flashing_hitsplat_sprite anim_battler=ANIM_TARGET, subpriority_offset=3, x=-21, y=-15, relative_to=ANIM_TARGET, animation=2
+	create_flashing_hitsplat_sprite ANIM_TARGET, 3, x=-21, y=-15, relative_to=ANIM_TARGET, animation=2
 	playsewithpan SE_M_HORN_ATTACK, SOUND_PAN_TARGET
 	delay 4
-	create_flashing_hitsplat_sprite anim_battler=ANIM_TARGET, subpriority_offset=3, x=8, y=-27, relative_to=ANIM_TARGET, animation=2
+	create_flashing_hitsplat_sprite ANIM_TARGET, 3, x=8, y=-27, relative_to=ANIM_TARGET, animation=2
 	playsewithpan SE_M_HORN_ATTACK, SOUND_PAN_TARGET
 	delay 4
-	create_flashing_hitsplat_sprite anim_battler=ANIM_TARGET, subpriority_offset=3, x=32, y=0, relative_to=ANIM_TARGET, animation=2
+	create_flashing_hitsplat_sprite ANIM_TARGET, 3, x=32, y=0, relative_to=ANIM_TARGET, animation=2
 	playsewithpan SE_M_HORN_ATTACK, SOUND_PAN_TARGET
 	delay 4
 	createsprite gBowMonSpriteTemplate, ANIM_ATTACKER, 2, 2
@@ -2549,7 +2546,7 @@ Move_SING: @ 81CAE00
 	monbg ANIM_DEF_PARTNER
 	createvisualtask AnimTask_MusicNotesRainbowBlend, 2
 	waitforvisualfinish
-	panse SE_M_SING, SOUND_PAN_ATTACKER, SOUND_PAN_TARGET, 2, 0
+	panse SE_M_SING, SOUND_PAN_ATTACKER, SOUND_PAN_TARGET, +2, 0
 	createsprite gWavyMusicNotesSpriteTemplate, ANIM_TARGET, 2, 7, 0, 12
 	delay 5
 	createsprite gWavyMusicNotesSpriteTemplate, ANIM_TARGET, 2, 6, 1, 12
@@ -2586,7 +2583,7 @@ Move_LOW_KICK: @ 81CAED4
 	createsprite gSlideMonToOffsetSpriteTemplate, ANIM_ATTACKER, 2, 0, 20, 0, 0, 4
 	createsprite gSlidingKickSpriteTemplate, ANIM_TARGET, 2, -24, 28, 40, 8, 160, 0
 	delay 4
-	create_basic_hitsplat_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=-8, y=8, relative_to=ANIM_TARGET, animation=2
+	create_basic_hitsplat_sprite ANIM_TARGET, 2, x=-8, y=8, relative_to=ANIM_TARGET, animation=2
 	createvisualtask AnimTask_RotateMonSpriteToSide, 2, 6, 384, ANIM_TARGET, 2
 	playsewithpan SE_M_VITAL_THROW2, SOUND_PAN_TARGET
 	waitforvisualfinish
@@ -2598,9 +2595,9 @@ Move_EARTHQUAKE: @ 81CAF31
 	createvisualtask AnimTask_HorizontalShake, 5, MAX_BATTLERS_COUNT, 10, 50
 	playsewithpan SE_M_EARTHQUAKE, 0
 	delay 10
-	complex_palette_blend selector=F_PAL_BG, delay=3, num_blends=1, color1=RGB_BLACK, blend_y1=14, color2=RGB_WHITE, blend_y2=14
+	complex_palette_blend unused_anim_battler=ANIM_ATTACKER, unused_subpriority_offset=2, selector=F_PAL_BG, delay=3, num_blends=1, color1=RGB_BLACK, blend_y1=14, color2=RGB_WHITE, blend_y2=14
 	delay 16
-	complex_palette_blend selector=F_PAL_BG, delay=3, num_blends=1, color1=RGB_BLACK, blend_y1=14, color2=RGB_WHITE, blend_y2=14
+	complex_palette_blend unused_anim_battler=ANIM_ATTACKER, unused_subpriority_offset=2, selector=F_PAL_BG, delay=3, num_blends=1, color1=RGB_BLACK, blend_y1=14, color2=RGB_WHITE, blend_y2=14
 	end
 
 Move_FISSURE: @ 81CAF7E
@@ -2611,11 +2608,11 @@ Move_FISSURE: @ 81CAF7E
 	delay 8
 	call FissureDirtPlumeFar
 	delay 15
-	complex_palette_blend selector=F_PAL_BG, delay=3, num_blends=1, color1=RGB_BLACK, blend_y1=14, color2=RGB_WHITE, blend_y2=14
+	complex_palette_blend unused_anim_battler=ANIM_ATTACKER, unused_subpriority_offset=2, selector=F_PAL_BG, delay=3, num_blends=1, color1=RGB_BLACK, blend_y1=14, color2=RGB_WHITE, blend_y2=14
 	delay 15
 	call FissureDirtPlumeClose
 	delay 15
-	complex_palette_blend selector=F_PAL_BG, delay=3, num_blends=1, color1=RGB_BLACK, blend_y1=14, color2=RGB_WHITE, blend_y2=14
+	complex_palette_blend unused_anim_battler=ANIM_ATTACKER, unused_subpriority_offset=2, selector=F_PAL_BG, delay=3, num_blends=1, color1=RGB_BLACK, blend_y1=14, color2=RGB_WHITE, blend_y2=14
 	delay 15
 	call FissureDirtPlumeFar
 	delay 50
@@ -2678,7 +2675,7 @@ DigUnleash:
 	delay 1
 	createvisualtask AnimTask_DigUpMovement, 2, TRUE
 	delay 16
-	create_basic_hitsplat_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, x=-8, y=0, relative_to=ANIM_TARGET, animation=2
+	create_basic_hitsplat_sprite ANIM_ATTACKER, 2, x=-8, y=0, relative_to=ANIM_TARGET, animation=2
 	createvisualtask AnimTask_ShakeMon, 2, ANIM_TARGET, 5, 0, 6, 1
 	playsewithpan SE_M_MEGA_KICK2, SOUND_PAN_ATTACKER
 	clearmonbg ANIM_ATTACKER
@@ -2732,7 +2729,7 @@ Move_QUICK_ATTACK: @ 81CB224
 	playsewithpan SE_M_JUMP_KICK, SOUND_PAN_ATTACKER
 	delay 4
 	createvisualtask AnimTask_ShakeMon, 2, ANIM_TARGET, 5, 0, 6, 1
-	create_basic_hitsplat_sprite anim_battler=ANIM_TARGET, subpriority_offset=4, x=0, y=0, relative_to=ANIM_TARGET, animation=1
+	create_basic_hitsplat_sprite ANIM_TARGET, 4, x=0, y=0, relative_to=ANIM_TARGET, animation=1
 	playsewithpan SE_M_VITAL_THROW2, SOUND_PAN_TARGET
 	waitforvisualfinish
 	clearmonbg ANIM_ATK_PARTNER
@@ -2754,7 +2751,7 @@ Move_RAGE: @ 81CB27C
 	waitforvisualfinish
 	createsprite gHorizontalLungeSpriteTemplate, ANIM_ATTACKER, 2, 4, 6
 	delay 4
-	create_basic_hitsplat_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, x=0, y=0, relative_to=ANIM_TARGET, animation=2
+	create_basic_hitsplat_sprite ANIM_ATTACKER, 2, x=0, y=0, relative_to=ANIM_TARGET, animation=2
 	createvisualtask AnimTask_ShakeTargetBasedOnMovePowerOrDmg, 2, TRUE, 1, 10, 1, 0
 	playsewithpan SE_M_VITAL_THROW2, SOUND_PAN_TARGET
 	waitforvisualfinish
@@ -2841,10 +2838,10 @@ SkullBashAttack:
 	playsewithpan SE_M_TAKE_DOWN, SOUND_PAN_ATTACKER
 	waitforvisualfinish
 	playse SE_BANG
-	complex_palette_blend selector=F_PAL_BG, delay=3, num_blends=1, color1=RGB_BLACK, blend_y1=14, color2=RGB_WHITE, blend_y2=14
+	complex_palette_blend unused_anim_battler=ANIM_ATTACKER, unused_subpriority_offset=2, selector=F_PAL_BG, delay=3, num_blends=1, color1=RGB_BLACK, blend_y1=14, color2=RGB_WHITE, blend_y2=14
 	createvisualtask AnimTask_ShakeMonInPlace, 2, ANIM_ATTACKER, 2, 0, 40, 1
 	createvisualtask AnimTask_ShakeMonInPlace, 2, ANIM_TARGET, 10, 0, 40, 1
-	create_flashing_hitsplat_sprite anim_battler=ANIM_TARGET, subpriority_offset=4, x=0, y=0, relative_to=ANIM_TARGET, animation=0
+	create_flashing_hitsplat_sprite ANIM_TARGET, 4, x=0, y=0, relative_to=ANIM_TARGET, animation=0
 	loopsewithpan SE_M_MEGA_KICK2, SOUND_PAN_TARGET, 8, 3
 	waitforvisualfinish
 	createvisualtask AnimTask_SkullBashPosition, 2, 1
@@ -3020,7 +3017,7 @@ Move_SUPER_FANG: @ 81CB75A
 	createsprite gSuperFangSpriteTemplate, ANIM_TARGET, 2
 	playsewithpan SE_M_BITE, SOUND_PAN_TARGET
 	delay 8
-	complex_palette_blend selector=F_PAL_BG, delay=3, num_blends=1, color1=RGB(31, 2, 2), blend_y1=14, color2=RGB_WHITE, blend_y2=14
+	complex_palette_blend unused_anim_battler=ANIM_ATTACKER, unused_subpriority_offset=2, selector=F_PAL_BG, delay=3, num_blends=1, color1=RGB(31, 2, 2), blend_y1=14, color2=RGB_WHITE, blend_y2=14
 	createvisualtask AnimTask_ShakeMon, 2, ANIM_TARGET, 0, 7, 12, 1
 	waitforvisualfinish
 	blendoff
@@ -3047,7 +3044,7 @@ Move_STRUGGLE: @ 81CB815
 	createsprite gMovementWavesSpriteTemplate, ANIM_ATTACKER, 2, 0, 1, 2
 	loopsewithpan SE_M_HEADBUTT, SOUND_PAN_ATTACKER, 12, 4
 	waitforvisualfinish
-	create_basic_hitsplat_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=3, x=0, y=0, relative_to=ANIM_TARGET, animation=2
+	create_basic_hitsplat_sprite ANIM_ATTACKER, 3, x=0, y=0, relative_to=ANIM_TARGET, animation=2
 	createvisualtask AnimTask_ShakeMonInPlace, 2, ANIM_TARGET, 3, 0, 6, 1
 	playsewithpan SE_M_MEGA_KICK2, SOUND_PAN_TARGET
 	waitforvisualfinish
@@ -3095,7 +3092,7 @@ Move_FLAIL: @ 81CB8F9
 	createvisualtask AnimTask_FlailMovement, 2, ANIM_ATTACKER
 	loopsewithpan SE_M_HEADBUTT, SOUND_PAN_ATTACKER, 8, 2
 	waitforvisualfinish
-	create_random_pos_hitsplat_sprite anim_battler=ANIM_TARGET, subpriority_offset=3, relative_to=ANIM_TARGET, animation=3
+	create_random_pos_hitsplat_sprite ANIM_TARGET, 3, relative_to=ANIM_TARGET, animation=3
 	createvisualtask AnimTask_ShakeTargetBasedOnMovePowerOrDmg, 2, FALSE, 1, 30, 1, 0
 	playsewithpan SE_M_MEGA_KICK2, SOUND_PAN_TARGET
 	waitforvisualfinish
@@ -3108,7 +3105,7 @@ Move_SPITE: @ 81CB936
 	playsewithpan SE_M_PSYBEAM, SOUND_PAN_ATTACKER
 	waitbgfadein
 	monbg ANIM_DEF_PARTNER
-	blend_color_cycle selector=F_PAL_ATTACKER, delay=2, num_blends=6, initial_blend_y=0, target_blend_y=8, color=RGB_WHITE
+	blend_color_cycle priority=2, selector=F_PAL_ATTACKER, delay=2, num_blends=6, initial_blend_y=0, target_blend_y=8, color=RGB_WHITE
 	createvisualtask AnimTask_SpiteTargetShadow, 2
 	loopsewithpan SE_M_PSYBEAM, SOUND_PAN_TARGET, 20, 3
 	waitforvisualfinish
@@ -3122,7 +3119,7 @@ Move_MACH_PUNCH: @ 81CB965
 	loadspritegfx ANIM_TAG_HANDS_AND_FEET
 	monbg ANIM_ATK_PARTNER
 	createvisualtask AnimTask_GetAttackerSide, 2
-	jumpreteq value=B_SIDE_OPPONENT, ptr=MachPunchAgainstPlayer
+	jumpreteq B_SIDE_OPPONENT, MachPunchAgainstPlayer
 	fadetobg BG_HIGHSPEED_OPPONENT
 MachPunchContinue:
 	waitbgfadeout
@@ -3133,8 +3130,8 @@ MachPunchContinue:
 	createvisualtask AnimTask_AttackerPunchWithTrace, 2, RGB(8, 9, 28), 10
 	playsewithpan SE_M_JUMP_KICK, SOUND_PAN_ATTACKER
 	delay 6
-	create_basic_hitsplat_sprite anim_battler=ANIM_TARGET, subpriority_offset=3, x=0, y=0, relative_to=ANIM_TARGET, animation=1
-	create_fist_sprite anim_battler=ANIM_TARGET, subpriority_offset=4, x=0, y=0, duration=8
+	create_basic_hitsplat_sprite ANIM_TARGET, 3, x=0, y=0, relative_to=ANIM_TARGET, animation=1
+	create_fist_sprite ANIM_TARGET, 4, x=0, y=0, duration=8
 	playsewithpan SE_M_COMET_PUNCH, SOUND_PAN_TARGET
 	createvisualtask AnimTask_ShakeMon, 2, ANIM_TARGET, 3, 0, 6, 1
 	waitforvisualfinish
@@ -3193,7 +3190,7 @@ Move_ENDURE: @ 81CBA87
 	playsewithpan SE_M_DRAGON_RAGE, SOUND_PAN_ATTACKER
 	call EndureEffect
 	delay 8
-	blend_color_cycle selector=F_PAL_ATTACKER, delay=2, num_blends=2, initial_blend_y=0, target_blend_y=11, color=RGB_RED
+	blend_color_cycle priority=2, selector=F_PAL_ATTACKER, delay=2, num_blends=2, initial_blend_y=0, target_blend_y=11, color=RGB_RED
 	createvisualtask AnimTask_ShakeMon2, 2, ANIM_ATTACKER, 1, 0, 32, 1
 	call EndureEffect
 	delay 8
@@ -3237,7 +3234,7 @@ Move_ROLLOUT: @ 81CBB5E
 	createvisualtask AnimTask_Rollout, 2
 	waitforvisualfinish
 	createvisualtask AnimTask_ShakeTargetBasedOnMovePowerOrDmg, 2, FALSE, 1, 30, 1, 0
-	create_basic_hitsplat_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=4, x=0, y=0, relative_to=ANIM_TARGET, animation=2
+	create_basic_hitsplat_sprite ANIM_ATTACKER, 4, x=0, y=0, relative_to=ANIM_TARGET, animation=2
 	playsewithpan SE_M_MEGA_KICK2, SOUND_PAN_TARGET
 	waitforvisualfinish
 	clearmonbg ANIM_DEF_PARTNER
@@ -3267,7 +3264,7 @@ Move_FALSE_SWIPE: @ 81CBB9F
 	delay 2
 	waitforvisualfinish
 	createvisualtask AnimTask_ShakeMon, 2, ANIM_TARGET, 5, 0, 6, 1
-	create_basic_hitsplat_sprite anim_battler=ANIM_TARGET, subpriority_offset=4, x=0, y=0, relative_to=ANIM_TARGET, animation=3
+	create_basic_hitsplat_sprite ANIM_TARGET, 4, x=0, y=0, relative_to=ANIM_TARGET, animation=3
 	playsewithpan SE_M_COMET_PUNCH, SOUND_PAN_TARGET
 	end
 
@@ -3327,9 +3324,9 @@ MagnitudeIntense:
 	createvisualtask AnimTask_HorizontalShake, 5, MAX_BATTLERS_COUNT, 0, 50
 	loopsewithpan SE_M_STRENGTH, SOUND_PAN_TARGET, 8, 10
 	delay 10
-	complex_palette_blend selector=F_PAL_BG, delay=3, num_blends=1, color1=RGB_BLACK, blend_y1=14, color2=RGB_WHITE, blend_y2=14
+	complex_palette_blend unused_anim_battler=ANIM_ATTACKER, unused_subpriority_offset=2, selector=F_PAL_BG, delay=3, num_blends=1, color1=RGB_BLACK, blend_y1=14, color2=RGB_WHITE, blend_y2=14
 	delay 16
-	complex_palette_blend selector=F_PAL_BG, delay=3, num_blends=1, color1=RGB_BLACK, blend_y1=14, color2=RGB_WHITE, blend_y2=14
+	complex_palette_blend unused_anim_battler=ANIM_ATTACKER, unused_subpriority_offset=2, selector=F_PAL_BG, delay=3, num_blends=1, color1=RGB_BLACK, blend_y1=14, color2=RGB_WHITE, blend_y2=14
 	goto MagnitudeEnd
 
 Move_RAPID_SPIN: @ 81CBD41
@@ -3340,7 +3337,7 @@ Move_RAPID_SPIN: @ 81CBD41
 	createvisualtask AnimTask_RapinSpinMonElevation, 2, 0, 2, 0
 	loopsewithpan SE_M_RAZOR_WIND2, SOUND_PAN_ATTACKER, 8, 4
 	waitforvisualfinish
-	create_basic_hitsplat_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=0, y=0, relative_to=ANIM_TARGET, animation=2
+	create_basic_hitsplat_sprite ANIM_TARGET, 2, x=0, y=0, relative_to=ANIM_TARGET, animation=2
 	createvisualtask AnimTask_ShakeTargetBasedOnMovePowerOrDmg, 2, FALSE, 1, 10, 1, 0
 	playsewithpan SE_M_DOUBLE_SLAP, SOUND_PAN_TARGET
 	waitforvisualfinish
@@ -3382,7 +3379,7 @@ Move_EXTREME_SPEED: @ 81CBE3E
 	loadspritegfx ANIM_TAG_SPEED_DUST
 	loadspritegfx ANIM_TAG_IMPACT
 	createvisualtask AnimTask_GetAttackerSide, 2
-	jumpreteq value=B_SIDE_OPPONENT, ptr=ExtremeSpeedAgainstPlayer
+	jumpreteq B_SIDE_OPPONENT, ExtremeSpeedAgainstPlayer
 	fadetobg BG_HIGHSPEED_OPPONENT
 ExtremeSpeedContinue:
 	waitbgfadeout
@@ -3399,13 +3396,13 @@ ExtremeSpeedContinue:
 	createvisualtask AnimTask_ExtremeSpeedImpact, 2
 	delay 2
 	playsewithpan SE_M_COMET_PUNCH, SOUND_PAN_TARGET
-	create_mon_edge_hitsplat_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, relative_to=ANIM_TARGET, x=0, y=-12, animation=3
+	create_mon_edge_hitsplat_sprite ANIM_TARGET, 2, relative_to=ANIM_TARGET, x=0, y=-12, animation=3
 	delay 10
 	playsewithpan SE_M_COMET_PUNCH, SOUND_PAN_TARGET
-	create_mon_edge_hitsplat_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, relative_to=ANIM_TARGET, x=0, y=12, animation=3
+	create_mon_edge_hitsplat_sprite ANIM_TARGET, 2, relative_to=ANIM_TARGET, x=0, y=12, animation=3
 	delay 10
 	playsewithpan SE_M_VITAL_THROW2, SOUND_PAN_TARGET
-	create_mon_edge_hitsplat_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, relative_to=ANIM_TARGET, x=0, y=0, animation=3
+	create_mon_edge_hitsplat_sprite ANIM_TARGET, 2, relative_to=ANIM_TARGET, x=0, y=0, animation=3
 	waitforvisualfinish
 	createvisualtask AnimTask_SpeedDust, 2
 	delay 10
@@ -3456,7 +3453,7 @@ Move_HEAT_WAVE: @ 81CBFC6
 	createvisualtask AnimTask_BlendParticle, 5, ANIM_TAG_FLYING_DIRT, 0, 6, 6, RGB_RED
 	createvisualtask AnimTask_LoadSandstormBackground, 5, TRUE
 	createvisualtask AnimTask_BlendBackground, 6, 6, RGB_RED
-	panse SE_M_HEAT_WAVE, SOUND_PAN_ATTACKER, SOUND_PAN_TARGET, 2, 0
+	panse SE_M_HEAT_WAVE, SOUND_PAN_ATTACKER, SOUND_PAN_TARGET, +2, 0
 	delay 4
 	createvisualtask AnimTask_MoveHeatWaveTargets, 5
 	delay 12
@@ -3580,9 +3577,9 @@ Move_CHARGE: @ 81CC1D0
 	delay 6
 	loopsewithpan SE_M_CHARGE, SOUND_PAN_ATTACKER, 6, 5
 	waitforvisualfinish
-	create_electric_puff_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, relative_to=0, x=16, y=16
+	create_electric_puff_sprite ANIM_ATTACKER, 2, relative_to=0, x=16, y=16
 	delay 2
-	create_electric_puff_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, relative_to=0, x=-16, y=-16
+	create_electric_puff_sprite ANIM_ATTACKER, 2, relative_to=0, x=-16, y=-16
 	playsewithpan SE_M_THUNDERBOLT2, SOUND_PAN_ATTACKER
 	waitforvisualfinish
 	simple_palette_blend selector=F_PAL_BG, delay=4, initial_blend_y=4, target_blend_y=0, color=RGB_BLACK
@@ -3706,21 +3703,21 @@ BrickBreakNormal:
 	createsprite gHorizontalLungeSpriteTemplate, ANIM_ATTACKER, 2, 3, 8
 	delay 4
 	delay 1
-	create_basic_hitsplat_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=3, x=-18, y=-18, relative_to=ANIM_TARGET, animation=1
-	create_fist_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, x=-18, y=-18, duration=10
+	create_basic_hitsplat_sprite ANIM_ATTACKER, 3, x=-18, y=-18, relative_to=ANIM_TARGET, animation=1
+	create_fist_sprite ANIM_ATTACKER, 2, x=-18, y=-18, duration=10
 	playsewithpan SE_M_VITAL_THROW, SOUND_PAN_TARGET
 	delay 20
 	createsprite gHorizontalLungeSpriteTemplate, ANIM_ATTACKER, 2, 3, 8
 	delay 5
-	create_basic_hitsplat_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=3, x=18, y=18, relative_to=ANIM_TARGET, animation=1
-	create_fist_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, x=18, y=18, duration=10
+	create_basic_hitsplat_sprite ANIM_ATTACKER, 3, x=18, y=18, relative_to=ANIM_TARGET, animation=1
+	create_fist_sprite ANIM_ATTACKER, 2, x=18, y=18, duration=10
 	playsewithpan SE_M_VITAL_THROW, SOUND_PAN_TARGET
 	delay 20
 	createvisualtask AnimTask_WindUpLunge, 2, ANIM_ATTACKER, -24, 0, 24, 10, 24, 3
 	simple_palette_blend selector=F_PAL_BG, delay=2, initial_blend_y=0, target_blend_y=6, color=RGB_BLACK
 	delay 37
-	create_basic_hitsplat_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=3, x=0, y=0, relative_to=ANIM_TARGET, animation=1
-	create_fist_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, x=0, y=0, duration=10
+	create_basic_hitsplat_sprite ANIM_ATTACKER, 3, x=0, y=0, relative_to=ANIM_TARGET, animation=1
+	create_fist_sprite ANIM_ATTACKER, 2, x=0, y=0, duration=10
 	playsewithpan SE_M_VITAL_THROW2, SOUND_PAN_TARGET
 	waitforvisualfinish
 	simple_palette_blend selector=F_PAL_BG, delay=2, initial_blend_y=6, target_blend_y=0, color=RGB_BLACK
@@ -3734,21 +3731,21 @@ BrickBreakShatteredWall:
 	delay 4
 	createsprite gBrickBreakWallSpriteTemplate, ANIM_ATTACKER, 3, ANIM_TARGET, 0, 0, 90, 10
 	delay 1
-	create_basic_hitsplat_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=3, x=-18, y=-18, relative_to=ANIM_TARGET, animation=1
-	create_fist_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, x=-18, y=-18, duration=10
+	create_basic_hitsplat_sprite ANIM_ATTACKER, 3, x=-18, y=-18, relative_to=ANIM_TARGET, animation=1
+	create_fist_sprite ANIM_ATTACKER, 2, x=-18, y=-18, duration=10
 	playsewithpan SE_M_VITAL_THROW, SOUND_PAN_TARGET
 	delay 20
 	createsprite gHorizontalLungeSpriteTemplate, ANIM_ATTACKER, 2, 3, 8
 	delay 5
-	create_basic_hitsplat_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=3, x=18, y=18, relative_to=ANIM_TARGET, animation=1
-	create_fist_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, x=18, y=18, duration=10
+	create_basic_hitsplat_sprite ANIM_ATTACKER, 3, x=18, y=18, relative_to=ANIM_TARGET, animation=1
+	create_fist_sprite ANIM_ATTACKER, 2, x=18, y=18, duration=10
 	playsewithpan SE_M_VITAL_THROW, SOUND_PAN_TARGET
 	delay 20
 	createvisualtask AnimTask_WindUpLunge, 2, ANIM_ATTACKER, -24, 0, 24, 10, 24, 3
 	simple_palette_blend selector=F_PAL_BG, delay=2, initial_blend_y=0, target_blend_y=6, color=RGB_BLACK
 	delay 37
-	create_basic_hitsplat_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=3, x=0, y=0, relative_to=ANIM_TARGET, animation=1
-	create_fist_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, x=0, y=0, duration=10
+	create_basic_hitsplat_sprite ANIM_ATTACKER, 3, x=0, y=0, relative_to=ANIM_TARGET, animation=1
+	create_fist_sprite ANIM_ATTACKER, 2, x=0, y=0, duration=10
 	playsewithpan SE_M_VITAL_THROW2, SOUND_PAN_TARGET
 	waitforvisualfinish
 	createsprite gBrickBreakWallShardSpriteTemplate, ANIM_ATTACKER, 2, ANIM_TARGET, 0, -8, -12
@@ -3786,11 +3783,11 @@ Move_ENDEAVOR: @ 81CC6DA
 	createvisualtask AnimTask_BlendMonInAndOut, 5, ANIM_ATTACKER, RGB(31, 21, 0), 12, 1, 2
 	delay 6
 	createvisualtask AnimTask_ShakeTargetBasedOnMovePowerOrDmg, 5, FALSE, 1, 8, 1, 0
-	create_basic_hitsplat_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=12, y=-12, relative_to=ANIM_TARGET, animation=2
+	create_basic_hitsplat_sprite ANIM_TARGET, 2, x=12, y=-12, relative_to=ANIM_TARGET, animation=2
 	playsewithpan SE_M_DOUBLE_SLAP, SOUND_PAN_TARGET
 	delay 24
 	createvisualtask AnimTask_ShakeTargetBasedOnMovePowerOrDmg, 5, FALSE, 1, 8, 1, 0
-	create_basic_hitsplat_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=-12, y=12, relative_to=ANIM_TARGET, animation=2
+	create_basic_hitsplat_sprite ANIM_TARGET, 2, x=-12, y=12, relative_to=ANIM_TARGET, animation=2
 	playsewithpan SE_M_COMET_PUNCH, SOUND_PAN_TARGET
 	end
 
@@ -3891,7 +3888,7 @@ Move_TAIL_GLOW: @ 81CC918
 	setalpha 12, 8
 	simple_palette_blend selector=F_PAL_BG, delay=2, initial_blend_y=0, target_blend_y=4, color=RGB_BLACK
 	waitforvisualfinish
-	create_tail_glow_orb_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=66, relative_to=ANIM_ATTACKER
+	create_tail_glow_orb_sprite ANIM_ATTACKER, 66, relative_to=ANIM_ATTACKER
 	delay 18
 	loopsewithpan SE_M_MORNING_SUN, SOUND_PAN_ATTACKER, 16, 6
 	waitforvisualfinish
@@ -3918,22 +3915,22 @@ Move_LUSTER_PURGE: @ 81CC95B
 	waitforvisualfinish
 	createvisualtask AnimTask_BlendParticle, 5, ANIM_TAG_IMPACT, 0, 12, 12, RGB(0, 0, 23)
 	waitforvisualfinish
-	create_random_pos_hitsplat_sprite anim_battler=ANIM_TARGET, subpriority_offset=3, relative_to=ANIM_TARGET, animation=2
+	create_random_pos_hitsplat_sprite ANIM_TARGET, 3, relative_to=ANIM_TARGET, animation=2
 	createvisualtask SoundTask_PlaySE1WithPanning, 5, SE_M_HYPER_BEAM, SOUND_PAN_TARGET
 	delay 3
-	create_random_pos_hitsplat_sprite anim_battler=ANIM_TARGET, subpriority_offset=3, relative_to=ANIM_TARGET, animation=2
+	create_random_pos_hitsplat_sprite ANIM_TARGET, 3, relative_to=ANIM_TARGET, animation=2
 	createvisualtask SoundTask_PlaySE1WithPanning, 5, SE_M_HYPER_BEAM, SOUND_PAN_TARGET
 	delay 3
-	create_random_pos_hitsplat_sprite anim_battler=ANIM_TARGET, subpriority_offset=3, relative_to=ANIM_TARGET, animation=2
+	create_random_pos_hitsplat_sprite ANIM_TARGET, 3, relative_to=ANIM_TARGET, animation=2
 	createvisualtask SoundTask_PlaySE1WithPanning, 5, SE_M_HYPER_BEAM, SOUND_PAN_TARGET
 	delay 3
-	create_random_pos_hitsplat_sprite anim_battler=ANIM_TARGET, subpriority_offset=3, relative_to=ANIM_TARGET, animation=2
+	create_random_pos_hitsplat_sprite ANIM_TARGET, 3, relative_to=ANIM_TARGET, animation=2
 	createvisualtask SoundTask_PlaySE1WithPanning, 5, SE_M_HYPER_BEAM, SOUND_PAN_TARGET
 	delay 3
-	create_random_pos_hitsplat_sprite anim_battler=ANIM_TARGET, subpriority_offset=3, relative_to=ANIM_TARGET, animation=2
+	create_random_pos_hitsplat_sprite ANIM_TARGET, 3, relative_to=ANIM_TARGET, animation=2
 	createvisualtask SoundTask_PlaySE1WithPanning, 5, SE_M_HYPER_BEAM, SOUND_PAN_TARGET
 	delay 3
-	create_random_pos_hitsplat_sprite anim_battler=ANIM_TARGET, subpriority_offset=3, relative_to=ANIM_TARGET, animation=2
+	create_random_pos_hitsplat_sprite ANIM_TARGET, 3, relative_to=ANIM_TARGET, animation=2
 	createvisualtask SoundTask_PlaySE1WithPanning, 5, SE_M_HYPER_BEAM, SOUND_PAN_TARGET
 	waitforvisualfinish
 	createvisualtask AnimTask_BlendBattleAnimPalExclude, 5, 5, 2, 16, 0, RGB_WHITEALPHA
@@ -3953,7 +3950,7 @@ Move_MIST_BALL: @ 81CCA72
 	waitforvisualfinish
 	playsewithpan SE_M_SAND_ATTACK, SOUND_PAN_TARGET
 	createvisualtask AnimTask_ShakeMon, 2, ANIM_TARGET, 5, 0, 10, 0
-	complex_palette_blend unused_subpriority_offset=0, selector=F_PAL_BG, delay=1, num_blends=1, color1=RGB(23, 16, 31), blend_y1=16, color2=RGB_WHITE, blend_y2=16
+	complex_palette_blend unused_anim_battler=ANIM_ATTACKER, unused_subpriority_offset=0, selector=F_PAL_BG, delay=1, num_blends=1, color1=RGB(23, 16, 31), blend_y1=16, color2=RGB_WHITE, blend_y2=16
 	delay 0
 	playsewithpan SE_M_HAZE, 0
 	createvisualtask AnimTask_MistBallFog, 5
@@ -4083,8 +4080,8 @@ Move_NEEDLE_ARM: @ 81CCD73
 	createsprite gNeedleArmSpikeSpriteTemplate, ANIM_TARGET, 2, 1, 0, 16, 16, 16
 	waitforvisualfinish
 	createvisualtask AnimTask_ShakeMon2, 2, ANIM_TARGET, 4, 0, 18, 1
-	create_basic_hitsplat_sprite anim_battler=ANIM_TARGET, subpriority_offset=3, x=0, y=0, relative_to=ANIM_TARGET, animation=1
-	create_fist_sprite anim_battler=ANIM_TARGET, subpriority_offset=4, x=0, y=0, duration=8
+	create_basic_hitsplat_sprite ANIM_TARGET, 3, x=0, y=0, relative_to=ANIM_TARGET, animation=1
+	create_fist_sprite ANIM_TARGET, 4, x=0, y=0, duration=8
 	playsewithpan SE_M_VITAL_THROW2, SOUND_PAN_TARGET
 	createsprite gNeedleArmSpikeSpriteTemplate, ANIM_TARGET, 2, 1, 1, 0, -24, 10
 	createsprite gNeedleArmSpikeSpriteTemplate, ANIM_TARGET, 2, 1, 1, 17, -17, 10
@@ -4114,12 +4111,12 @@ Move_CRUSH_CLAW: @ 81CCF3B
 	createsprite gHorizontalLungeSpriteTemplate, ANIM_ATTACKER, 2, 6, 4
 	delay 4
 	createvisualtask AnimTask_ShakeMon2, 2, ANIM_TARGET, 2, 0, 18, 1
-	create_claw_slash_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=-10, y=-10, animation=0
-	create_claw_slash_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=-10, y=10, animation=0
+	create_claw_slash_sprite ANIM_TARGET, 2, x=-10, y=-10, animation=0
+	create_claw_slash_sprite ANIM_TARGET, 2, x=-10, y=10, animation=0
 	playsewithpan SE_M_RAZOR_WIND, SOUND_PAN_TARGET
 	delay 12
-	create_claw_slash_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=10, y=-10, animation=1
-	create_claw_slash_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=10, y=10, animation=1
+	create_claw_slash_sprite ANIM_TARGET, 2, x=10, y=-10, animation=1
+	create_claw_slash_sprite ANIM_TARGET, 2, x=10, y=10, animation=1
 	playsewithpan SE_M_RAZOR_WIND, SOUND_PAN_TARGET
 	waitforvisualfinish
 	waitforvisualfinish
@@ -4175,17 +4172,17 @@ Move_FAKE_TEARS: @ 81CD10D
 	createvisualtask AnimTask_RockMonBackAndForth, 5, ANIM_ATTACKER, 2, 1
 	loopsewithpan SE_M_TAIL_WHIP, SOUND_PAN_ATTACKER, 12, 4
 	delay 8
-	create_tear_drop_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, relative_to=ANIM_ATTACKER, type=0
-	create_tear_drop_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, relative_to=ANIM_ATTACKER, type=1
+	create_tear_drop_sprite ANIM_ATTACKER, 2, relative_to=ANIM_ATTACKER, type=0
+	create_tear_drop_sprite ANIM_ATTACKER, 2, relative_to=ANIM_ATTACKER, type=1
 	delay 8
-	create_tear_drop_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, relative_to=ANIM_ATTACKER, type=2
-	create_tear_drop_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, relative_to=ANIM_ATTACKER, type=3
+	create_tear_drop_sprite ANIM_ATTACKER, 2, relative_to=ANIM_ATTACKER, type=2
+	create_tear_drop_sprite ANIM_ATTACKER, 2, relative_to=ANIM_ATTACKER, type=3
 	delay 8
-	create_tear_drop_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, relative_to=ANIM_ATTACKER, type=0
-	create_tear_drop_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, relative_to=ANIM_ATTACKER, type=1
+	create_tear_drop_sprite ANIM_ATTACKER, 2, relative_to=ANIM_ATTACKER, type=0
+	create_tear_drop_sprite ANIM_ATTACKER, 2, relative_to=ANIM_ATTACKER, type=1
 	delay 8
-	create_tear_drop_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, relative_to=ANIM_ATTACKER, type=2
-	create_tear_drop_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, relative_to=ANIM_ATTACKER, type=3
+	create_tear_drop_sprite ANIM_ATTACKER, 2, relative_to=ANIM_ATTACKER, type=2
+	create_tear_drop_sprite ANIM_ATTACKER, 2, relative_to=ANIM_ATTACKER, type=3
 	waitforvisualfinish
 	end
 
@@ -4222,7 +4219,7 @@ Move_ODOR_SLEUTH: @ 81CD1FF
 	waitforvisualfinish
 	clearmonbg ANIM_TARGET
 	delay 1
-	complex_palette_blend selector=F_PAL_BG, delay=3, num_blends=1, color1=RGB_WHITEALPHA, blend_y1=16, color2=RGB_WHITEALPHA, blend_y2=0
+	complex_palette_blend unused_anim_battler=ANIM_ATTACKER, unused_subpriority_offset=2, selector=F_PAL_BG, delay=3, num_blends=1, color1=RGB_WHITEALPHA, blend_y1=16, color2=RGB_WHITEALPHA, blend_y2=0
 	playsewithpan SE_M_LEER, SOUND_PAN_ATTACKER
 	end
 
@@ -4232,7 +4229,7 @@ Move_GRASS_WHISTLE: @ 81CD249
 	waitforvisualfinish
 	createvisualtask AnimTask_MusicNotesRainbowBlend, 2
 	waitforvisualfinish
-	panse SE_M_GRASSWHISTLE, SOUND_PAN_ATTACKER, SOUND_PAN_TARGET, 2, 0
+	panse SE_M_GRASSWHISTLE, SOUND_PAN_ATTACKER, SOUND_PAN_TARGET, +2, 0
 	createsprite gWavyMusicNotesSpriteTemplate, ANIM_TARGET, 2, 7, 1, 0
 	delay 5
 	createsprite gWavyMusicNotesSpriteTemplate, ANIM_TARGET, 2, 6, 1, 0
@@ -4308,8 +4305,8 @@ Move_SHADOW_PUNCH: @ 81CD3D6
 	createvisualtask AnimTask_AttackerPunchWithTrace, 2, RGB_BLACK, 13
 	playsewithpan SE_M_JUMP_KICK, SOUND_PAN_ATTACKER
 	delay 6
-	create_basic_hitsplat_sprite anim_battler=ANIM_TARGET, subpriority_offset=3, x=0, y=0, relative_to=ANIM_TARGET, animation=1
-	create_fist_sprite anim_battler=ANIM_TARGET, subpriority_offset=4, x=0, y=0, duration=8
+	create_basic_hitsplat_sprite ANIM_TARGET, 3, x=0, y=0, relative_to=ANIM_TARGET, animation=1
+	create_fist_sprite ANIM_TARGET, 4, x=0, y=0, duration=8
 	playsewithpan SE_M_COMET_PUNCH, SOUND_PAN_TARGET
 	createvisualtask AnimTask_ShakeMon, 2, ANIM_TARGET, 3, 0, 6, 1
 	waitforvisualfinish
@@ -4350,7 +4347,7 @@ Move_AERIAL_ACE: @ 81CD499
 	playsewithpan SE_M_RAZOR_WIND2, SOUND_PAN_ATTACKER
 	delay 5
 	createvisualtask AnimTask_ShakeMon, 2, ANIM_TARGET, 0, 3, 10, 1
-	complex_palette_blend selector=F_PAL_BG | F_PAL_BATTLERS, delay=3, num_blends=1, color1=RGB_BLACK, blend_y1=10, color2=RGB_BLACK, blend_y2=0
+	complex_palette_blend unused_anim_battler=ANIM_ATTACKER, unused_subpriority_offset=2, selector=F_PAL_BG | F_PAL_BATTLERS, delay=3, num_blends=1, color1=RGB_BLACK, blend_y1=10, color2=RGB_BLACK, blend_y2=0
 	playsewithpan SE_M_RAZOR_WIND, SOUND_PAN_TARGET
 	waitforvisualfinish
 	clearmonbg ANIM_TARGET
@@ -4360,7 +4357,7 @@ Move_AERIAL_ACE: @ 81CD499
 Move_IRON_DEFENSE: @ 81CD503
 	loopsewithpan SE_SHINY, SOUND_PAN_ATTACKER, 28, 2
 	metallic_shine permanent=FALSE
-	complex_palette_blend selector=F_PAL_BG, delay=8, num_blends=2, color1=RGB_WHITEALPHA, blend_y1=14, color2=RGB_WHITEALPHA, blend_y2=0
+	complex_palette_blend unused_anim_battler=ANIM_ATTACKER, unused_subpriority_offset=2, selector=F_PAL_BG, delay=8, num_blends=2, color1=RGB_WHITEALPHA, blend_y1=14, color2=RGB_WHITEALPHA, blend_y2=0
 	waitforvisualfinish
 	end
 
@@ -4438,17 +4435,17 @@ Move_VOLT_TACKLE: @ 81CD5D9
 	delay 8
 	createvisualtask AnimTask_ShakeMon2, 2, ANIM_TARGET, 10, 0, 18, 1
 	playsewithpan SE_M_SELF_DESTRUCT, SOUND_PAN_TARGET
-	create_electric_puff_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, relative_to=1, x=16, y=16
+	create_electric_puff_sprite ANIM_ATTACKER, 2, relative_to=1, x=16, y=16
 	delay 2
-	create_electric_puff_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, relative_to=1, x=-16, y=-16
+	create_electric_puff_sprite ANIM_ATTACKER, 2, relative_to=1, x=-16, y=-16
 	delay 8
 	createvisualtask AnimTask_VoltTackleAttackerReappear, 5
 	waitforvisualfinish
 	createvisualtask AnimTask_ShakeMon2, 2, ANIM_ATTACKER, 3, 0, 9, 1
 	playsewithpan SE_M_THUNDERBOLT2, SOUND_PAN_ATTACKER
-	create_electric_puff_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, relative_to=0, x=16, y=16
+	create_electric_puff_sprite ANIM_ATTACKER, 2, relative_to=0, x=16, y=16
 	delay 2
-	create_electric_puff_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, relative_to=0, x=-16, y=-16
+	create_electric_puff_sprite ANIM_ATTACKER, 2, relative_to=0, x=-16, y=-16
 	waitforvisualfinish
 	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BG, 0, 8, 0, RGB_BLACK
 	waitforvisualfinish
@@ -4464,7 +4461,7 @@ Move_WATER_SPORT: @ 81CD6D1
 	delay 44
 	playsewithpan SE_M_SURF, SOUND_PAN_ATTACKER
 	delay 44
-	panse SE_M_SURF, SOUND_PAN_ATTACKER, SOUND_PAN_TARGET, 2, 0
+	panse SE_M_SURF, SOUND_PAN_ATTACKER, SOUND_PAN_TARGET, +2, 0
 	end
 
 Move_CALM_MIND: @ 81CD6F7
@@ -4508,7 +4505,7 @@ Move_LEAF_BLADE: @ 81CD775
 	setalpha 12, 8
 	delay 12
 	createvisualtask AnimTask_ShakeMon2, 2, ANIM_TARGET, 8, 0, 18, 1
-	create_cross_impact_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=0, y=0, relative_to=ANIM_TARGET, duration=36
+	create_cross_impact_sprite ANIM_TARGET, 2, x=0, y=0, relative_to=ANIM_TARGET, duration=36
 	playsewithpan SE_M_LEER, SOUND_PAN_TARGET
 	waitforvisualfinish
 	clearmonbg ANIM_TARGET
@@ -4524,12 +4521,12 @@ Move_DRAGON_DANCE: @ 81CD7F8
 	playsewithpan SE_M_TELEPORT, SOUND_PAN_ATTACKER
 	delay 8
 	createvisualtask AnimTask_BlendPalInAndOutByTag, 5, ANIM_TAG_HOLLOW_ORB, RGB(0, 0, 19), 14, 0, 3
-	create_dragon_dance_orb_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, angle=0
-	create_dragon_dance_orb_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, angle=61/360
-	create_dragon_dance_orb_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, angle=120/360
-	create_dragon_dance_orb_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, angle=180/360
-	create_dragon_dance_orb_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, angle=240/360
-	create_dragon_dance_orb_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, angle=300/360
+	create_dragon_dance_orb_sprite ANIM_ATTACKER, 2, angle=0/360
+	create_dragon_dance_orb_sprite ANIM_ATTACKER, 2, angle=61/360
+	create_dragon_dance_orb_sprite ANIM_ATTACKER, 2, angle=120/360
+	create_dragon_dance_orb_sprite ANIM_ATTACKER, 2, angle=180/360
+	create_dragon_dance_orb_sprite ANIM_ATTACKER, 2, angle=240/360
+	create_dragon_dance_orb_sprite ANIM_ATTACKER, 2, angle=300/360
 	delay 30
 	playsewithpan SE_M_TELEPORT, SOUND_PAN_ATTACKER
 	delay 30
@@ -4626,7 +4623,7 @@ Move_MIND_READER: @ 81CDA06
 	createsprite gWhiteHaloSpriteTemplate, ANIM_ATTACKER, 5
 	delay 40
 	playsewithpan SE_M_LEER, SOUND_PAN_TARGET
-	blend_color_cycle selector=F_PAL_BG, delay=1, num_blends=2, initial_blend_y=0, target_blend_y=10, color=RGB_BLACK
+	blend_color_cycle priority=2, selector=F_PAL_BG, delay=1, num_blends=2, initial_blend_y=0, target_blend_y=10, color=RGB_BLACK
 	call MindReaderEyeSpikeEffect
 	waitforvisualfinish
 	clearmonbg 4
@@ -4675,8 +4672,8 @@ Move_ICE_PUNCH: @ 81CDB3E
 	createsprite gIceCrystalSpiralInwardLarge, ANIM_ATTACKER, 2, 160
 	createsprite gIceCrystalSpiralInwardLarge, ANIM_ATTACKER, 2, 224
 	delay 17
-	create_fist_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=4, x=0, y=-10, duration=8
-	create_basic_hitsplat_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=3, x=0, y=-10, relative_to=ANIM_TARGET, animation=1
+	create_fist_sprite ANIM_ATTACKER, 4, x=0, y=-10, duration=8
+	create_basic_hitsplat_sprite ANIM_ATTACKER, 3, x=0, y=-10, relative_to=ANIM_TARGET, animation=1
 	playsewithpan SE_M_COMET_PUNCH, SOUND_PAN_TARGET
 	delay 2
 	createvisualtask AnimTask_ShakeMon, 5, ANIM_TARGET, 0, 5, 3, 1
@@ -4708,7 +4705,7 @@ Move_CONFUSION: @ 81CDC69
 	call SetPsychicBackground
 	setalpha 8, 8
 	createvisualtask AnimTask_ShakeMon2, 2, ANIM_ATTACKER, 1, 0, 10, 1
-	blend_color_cycle selector=F_PAL_ATTACKER, delay=0, num_blends=2, initial_blend_y=0, target_blend_y=8, color=RGB_WHITE
+	blend_color_cycle priority=2, selector=F_PAL_ATTACKER, delay=0, num_blends=2, initial_blend_y=0, target_blend_y=8, color=RGB_WHITE
 	waitforvisualfinish
 	playsewithpan SE_M_SUPERSONIC, SOUND_PAN_TARGET
 	createvisualtask AnimTask_ShakeMon, 2, ANIM_TARGET, 3, 0, 15, 1
@@ -4725,7 +4722,7 @@ Move_PSYCHIC: @ 81CDCCA
 	call SetPsychicBackground
 	setalpha 8, 8
 	createvisualtask AnimTask_ShakeMon2, 2, ANIM_ATTACKER, 1, 0, 10, 1
-	blend_color_cycle selector=F_PAL_ATTACKER, delay=0, num_blends=2, initial_blend_y=0, target_blend_y=8, color=RGB(31, 23, 0)
+	blend_color_cycle priority=2, selector=F_PAL_ATTACKER, delay=0, num_blends=2, initial_blend_y=0, target_blend_y=8, color=RGB(31, 23, 0)
 	waitforvisualfinish
 	loopsewithpan SE_M_SUPERSONIC, SOUND_PAN_TARGET, 10, 3
 	createvisualtask AnimTask_ShakeMon, 2, ANIM_TARGET, 5, 0, 15, 1
@@ -4750,7 +4747,7 @@ FutureSight:
 	call SetPsychicBackground
 	setalpha 8, 8
 	playsewithpan SE_M_SUPERSONIC, SOUND_PAN_ATTACKER
-	blend_color_cycle selector=F_PAL_ATTACKER, delay=0, num_blends=2, initial_blend_y=0, target_blend_y=8, color=RGB_WHITE
+	blend_color_cycle priority=2, selector=F_PAL_ATTACKER, delay=0, num_blends=2, initial_blend_y=0, target_blend_y=8, color=RGB_WHITE
 	createvisualtask AnimTask_ScaleMonAndRestore, 5, -4, -4, 15, ANIM_ATTACKER, 1
 	waitforvisualfinish
 	clearmonbg ANIM_ATK_PARTNER
@@ -4840,8 +4837,8 @@ Move_THUNDER_PUNCH: @ 81CDF28
 	simple_palette_blend selector=F_PAL_BG, delay=2, initial_blend_y=0, target_blend_y=16, color=RGB_BLACK
 	waitforvisualfinish
 	playsewithpan SE_M_COMET_PUNCH, SOUND_PAN_TARGET
-	create_fist_sprite anim_battler=ANIM_TARGET, subpriority_offset=4, x=0, y=0, duration=8
-	create_basic_hitsplat_sprite anim_battler=ANIM_TARGET, subpriority_offset=3, x=0, y=0, relative_to=ANIM_TARGET, animation=1
+	create_fist_sprite ANIM_TARGET, 4, x=0, y=0, duration=8
+	create_basic_hitsplat_sprite ANIM_TARGET, 3, x=0, y=0, relative_to=ANIM_TARGET, animation=1
 	delay 1
 	invert_screen_color scenery=TRUE, attacker=TRUE, target=TRUE
 	delay 1
@@ -4855,7 +4852,7 @@ Move_THUNDER_PUNCH: @ 81CDF28
 	invert_screen_color scenery=TRUE, attacker=TRUE, target=TRUE
 	delay 2
 	createvisualtask AnimTask_ShakeMon, 2, ANIM_TARGET, 0, 3, 15, 1
-	create_basic_hitsplat_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=3, x=0, y=0, relative_to=ANIM_TARGET, animation=2
+	create_basic_hitsplat_sprite ANIM_ATTACKER, 3, x=0, y=0, relative_to=ANIM_TARGET, animation=2
 	delay 1
 	simple_palette_blend selector=F_PAL_BG, delay=2, initial_blend_y=16, target_blend_y=0, color=RGB_BLACK
 	delay 20
@@ -4939,29 +4936,29 @@ Move_DRAGON_BREATH: @ 81CE20A
 	monbg ANIM_DEF_PARTNER
 	splitbgprio ANIM_TARGET
 	loopsewithpan SE_M_FLAME_WHEEL, SOUND_PAN_ATTACKER, 7, 7
-	create_dragon_breath_fire_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, initial_x=0, initial_y=0, target_x=0, target_y=0, duration=20
+	create_dragon_breath_fire_sprite ANIM_TARGET, 2, initial_x=0, initial_y=0, target_x=0, target_y=0, duration=20
 	delay 2
-	create_dragon_breath_fire_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, initial_x=0, initial_y=0, target_x=0, target_y=0, duration=20
+	create_dragon_breath_fire_sprite ANIM_TARGET, 2, initial_x=0, initial_y=0, target_x=0, target_y=0, duration=20
 	delay 2
 	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_TARGET, 1, 0, 9, RGB_RED
-	create_dragon_breath_fire_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, initial_x=0, initial_y=0, target_x=0, target_y=0, duration=20
+	create_dragon_breath_fire_sprite ANIM_TARGET, 2, initial_x=0, initial_y=0, target_x=0, target_y=0, duration=20
 	delay 2
 	createvisualtask AnimTask_ShakeMon2, 2, ANIM_TARGET, 2, 0, 21, 1
-	create_dragon_breath_fire_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, initial_x=0, initial_y=0, target_x=0, target_y=0, duration=20
+	create_dragon_breath_fire_sprite ANIM_TARGET, 2, initial_x=0, initial_y=0, target_x=0, target_y=0, duration=20
 	delay 2
-	create_dragon_breath_fire_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, initial_x=0, initial_y=0, target_x=0, target_y=0, duration=20
+	create_dragon_breath_fire_sprite ANIM_TARGET, 2, initial_x=0, initial_y=0, target_x=0, target_y=0, duration=20
 	delay 2
-	create_dragon_breath_fire_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, initial_x=0, initial_y=0, target_x=0, target_y=0, duration=20
+	create_dragon_breath_fire_sprite ANIM_TARGET, 2, initial_x=0, initial_y=0, target_x=0, target_y=0, duration=20
 	delay 2
-	create_dragon_breath_fire_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, initial_x=0, initial_y=0, target_x=0, target_y=0, duration=20
+	create_dragon_breath_fire_sprite ANIM_TARGET, 2, initial_x=0, initial_y=0, target_x=0, target_y=0, duration=20
 	delay 2
-	create_dragon_breath_fire_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, initial_x=0, initial_y=0, target_x=0, target_y=0, duration=20
+	create_dragon_breath_fire_sprite ANIM_TARGET, 2, initial_x=0, initial_y=0, target_x=0, target_y=0, duration=20
 	delay 2
-	create_dragon_breath_fire_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, initial_x=0, initial_y=0, target_x=0, target_y=0, duration=20
+	create_dragon_breath_fire_sprite ANIM_TARGET, 2, initial_x=0, initial_y=0, target_x=0, target_y=0, duration=20
 	delay 2
-	create_dragon_breath_fire_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, initial_x=0, initial_y=0, target_x=0, target_y=0, duration=20
+	create_dragon_breath_fire_sprite ANIM_TARGET, 2, initial_x=0, initial_y=0, target_x=0, target_y=0, duration=20
 	delay 2
-	create_dragon_breath_fire_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, initial_x=0, initial_y=0, target_x=0, target_y=0, duration=20
+	create_dragon_breath_fire_sprite ANIM_TARGET, 2, initial_x=0, initial_y=0, target_x=0, target_y=0, duration=20
 	waitforvisualfinish
 	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_TARGET, 1, 9, 0, RGB_RED
 	waitforvisualfinish
@@ -5143,7 +5140,7 @@ Move_SMOG: @ 81CE672
 	call SmogCloud
 	delay 120
 	loopsewithpan SE_M_TOXIC, SOUND_PAN_TARGET, 18, 2
-	blend_color_cycle selector=F_PAL_TARGET, delay=2, num_blends=2, initial_blend_y=0, target_blend_y=12, color=RGB(26, 0, 26)
+	blend_color_cycle priority=2, selector=F_PAL_TARGET, delay=2, num_blends=2, initial_blend_y=0, target_blend_y=12, color=RGB(26, 0, 26)
 	delay 10
 	createvisualtask AnimTask_ShakeMon2, 2, ANIM_TARGET, 2, 0, 15, 1
 	waitforvisualfinish
@@ -5173,7 +5170,7 @@ Move_FAINT_ATTACK: @ 81CE6ED
 	setalpha 12, 8
 	delay 1
 	playsewithpan SE_M_VITAL_THROW2, SOUND_PAN_TARGET
-	create_basic_hitsplat_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, x=0, y=0, relative_to=ANIM_TARGET, animation=1
+	create_basic_hitsplat_sprite ANIM_ATTACKER, 2, x=0, y=0, relative_to=ANIM_TARGET, animation=1
 	createvisualtask AnimTask_ShakeMon2, 2, ANIM_TARGET, 2, 0, 9, 1
 	waitforvisualfinish
 	clearmonbg ANIM_TARGET
@@ -5250,25 +5247,25 @@ Move_DRAGON_RAGE: @ 81CE8BA
 	waitforvisualfinish
 	createsprite gSlideMonToOffsetSpriteTemplate, ANIM_TARGET, 2, 0, 15, 0, 0, 4
 	waitforvisualfinish
-	create_dragon_rage_fire_spit_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, initial_x=30, initial_y=15, target_x=0, target_y=10, duration=10
+	create_dragon_rage_fire_spit_sprite ANIM_TARGET, 2, initial_x=30, initial_y=15, target_x=0, target_y=10, duration=10
 	waitforvisualfinish
 	loopsewithpan SE_M_FLAME_WHEEL2, SOUND_PAN_TARGET, 11, 3
 	createvisualtask AnimTask_ShakeMon, 5, ANIM_TARGET, 0, 3, 25, 1
-	create_dragon_rage_fire_plume_sprite anim_battler=ANIM_TARGET, subpriority_offset=66, relative_to=ANIM_TARGET, x=5, y=0
+	create_dragon_rage_fire_plume_sprite ANIM_TARGET, 66, relative_to=ANIM_TARGET, x=5, y=0
 	delay 1
-	create_dragon_rage_fire_plume_sprite anim_battler=ANIM_TARGET, subpriority_offset=66, relative_to=ANIM_TARGET, x=-10, y=-15
+	create_dragon_rage_fire_plume_sprite ANIM_TARGET, 66, relative_to=ANIM_TARGET, x=-10, y=-15
 	delay 1
-	create_dragon_rage_fire_plume_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, relative_to=ANIM_TARGET, x=0, y=25
+	create_dragon_rage_fire_plume_sprite ANIM_TARGET, 2, relative_to=ANIM_TARGET, x=0, y=25
 	delay 1
-	create_dragon_rage_fire_plume_sprite anim_battler=ANIM_TARGET, subpriority_offset=66, relative_to=ANIM_TARGET, x=15, y=5
+	create_dragon_rage_fire_plume_sprite ANIM_TARGET, 66, relative_to=ANIM_TARGET, x=15, y=5
 	delay 1
-	create_dragon_rage_fire_plume_sprite anim_battler=ANIM_TARGET, subpriority_offset=66, relative_to=ANIM_TARGET, x=-25, y=0
+	create_dragon_rage_fire_plume_sprite ANIM_TARGET, 66, relative_to=ANIM_TARGET, x=-25, y=0
 	delay 1
-	create_dragon_rage_fire_plume_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, relative_to=ANIM_TARGET, x=30, y=30
+	create_dragon_rage_fire_plume_sprite ANIM_TARGET, 2, relative_to=ANIM_TARGET, x=30, y=30
 	delay 1
-	create_dragon_rage_fire_plume_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, relative_to=ANIM_TARGET, x=-27, y=25
+	create_dragon_rage_fire_plume_sprite ANIM_TARGET, 2, relative_to=ANIM_TARGET, x=-27, y=25
 	delay 1
-	create_dragon_rage_fire_plume_sprite anim_battler=ANIM_TARGET, subpriority_offset=66, relative_to=ANIM_TARGET, x=0, y=8
+	create_dragon_rage_fire_plume_sprite ANIM_TARGET, 66, relative_to=ANIM_TARGET, x=0, y=8
 	waitforvisualfinish
 	createsprite gSlideMonToOriginalPosSpriteTemplate, ANIM_TARGET, 66, 0, 0, 4
 	waitforvisualfinish
@@ -5294,10 +5291,10 @@ Move_BITE: @ 81CE9E2
 	monbg ANIM_TARGET
 	setalpha 12, 8
 	playsewithpan SE_M_BITE, SOUND_PAN_TARGET
-	create_sharp_teeth_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, x=0, y=-32, animation=0, x_velocity=0, y_velocity=32/10, half_duration=10
-	create_sharp_teeth_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, x=0, y=32, animation=4, x_velocity=0, y_velocity=-32/10, half_duration=10
+	create_sharp_teeth_sprite ANIM_ATTACKER, 2, x=0, y=-32, animation=0, x_velocity=0, y_velocity=32/10, half_duration=10
+	create_sharp_teeth_sprite ANIM_ATTACKER, 2, x=0, y=32, animation=4, x_velocity=0, y_velocity=-32/10, half_duration=10
 	delay 10
-	create_basic_hitsplat_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, x=0, y=0, relative_to=ANIM_TARGET, animation=2
+	create_basic_hitsplat_sprite ANIM_ATTACKER, 2, x=0, y=0, relative_to=ANIM_TARGET, animation=2
 	createvisualtask AnimTask_ShakeMon, 5, ANIM_TARGET, 0, 4, 7, 1
 	waitforvisualfinish
 	clearmonbg ANIM_TARGET
@@ -5313,17 +5310,17 @@ Move_CRUNCH: @ 81CEA40
 	waitbgfadein
 	setalpha 12, 8
 	playsewithpan SE_M_BITE, SOUND_PAN_TARGET
-	create_sharp_teeth_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, x=-32, y=-32, animation=1, x_velocity=32/10, y_velocity=32/10, half_duration=10
-	create_sharp_teeth_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, x=32, y=32, animation=5, x_velocity=-32/10, y_velocity=-32/10, half_duration=10
+	create_sharp_teeth_sprite ANIM_ATTACKER, 2, x=-32, y=-32, animation=1, x_velocity=32/10, y_velocity=32/10, half_duration=10
+	create_sharp_teeth_sprite ANIM_ATTACKER, 2, x=32, y=32, animation=5, x_velocity=-32/10, y_velocity=-32/10, half_duration=10
 	delay 10
-	create_basic_hitsplat_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, x=-8, y=0, relative_to=ANIM_TARGET, animation=1
+	create_basic_hitsplat_sprite ANIM_ATTACKER, 2, x=-8, y=0, relative_to=ANIM_TARGET, animation=1
 	createvisualtask AnimTask_ShakeMon, 5, ANIM_TARGET, 0, 7, 5, 2
 	waitforvisualfinish
 	playsewithpan SE_M_BITE, SOUND_PAN_TARGET
-	create_sharp_teeth_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, x=32, y=-32, animation=7, x_velocity=-32/10, y_velocity=32/10, half_duration=10
-	create_sharp_teeth_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, x=-32, y=32, animation=3, x_velocity=32/10, y_velocity=-32/10, half_duration=10
+	create_sharp_teeth_sprite ANIM_ATTACKER, 2, x=32, y=-32, animation=7, x_velocity=-32/10, y_velocity=32/10, half_duration=10
+	create_sharp_teeth_sprite ANIM_ATTACKER, 2, x=-32, y=32, animation=3, x_velocity=32/10, y_velocity=-32/10, half_duration=10
 	delay 10
-	create_basic_hitsplat_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, x=8, y=0, relative_to=ANIM_TARGET, animation=1
+	create_basic_hitsplat_sprite ANIM_ATTACKER, 2, x=8, y=0, relative_to=ANIM_TARGET, animation=1
 	createvisualtask AnimTask_ShakeMon, 5, ANIM_TARGET, 0, 8, 4, 2
 	waitforvisualfinish
 	clearmonbg ANIM_TARGET
@@ -5339,10 +5336,10 @@ Move_CLAMP: @ 81CEAF0
 	monbg ANIM_TARGET
 	setalpha 12, 8
 	playsewithpan SE_M_VICEGRIP, SOUND_PAN_TARGET
-	create_clamp_jaw_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, x=-32, y=0, animation=2, x_velocity=32/10, y_velocity=0, half_duration=10
-	create_clamp_jaw_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, x=32, y=0, animation=6, x_velocity=-32/10, y_velocity=0, half_duration=10
+	create_clamp_jaw_sprite ANIM_ATTACKER, 2, x=-32, y=0, animation=2, x_velocity=32/10, y_velocity=0, half_duration=10
+	create_clamp_jaw_sprite ANIM_ATTACKER, 2, x=32, y=0, animation=6, x_velocity=-32/10, y_velocity=0, half_duration=10
 	delay 10
-	create_basic_hitsplat_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, x=0, y=0, relative_to=ANIM_TARGET, animation=2
+	create_basic_hitsplat_sprite ANIM_ATTACKER, 2, x=0, y=0, relative_to=ANIM_TARGET, animation=2
 	createvisualtask AnimTask_ShakeMon, 5, ANIM_TARGET, 3, 0, 5, 1
 	waitforvisualfinish
 	clearmonbg ANIM_TARGET
@@ -5445,7 +5442,7 @@ SolarBeamEnd:
 SolarBeamSetUp:
 	monbg ANIM_ATK_PARTNER
 	setalpha 12, 8
-	blend_color_cycle selector=F_PAL_ATTACKER, delay=1, num_blends=4, initial_blend_y=0, target_blend_y=11, color=RGB(31, 31, 11)
+	blend_color_cycle priority=2, selector=F_PAL_ATTACKER, delay=1, num_blends=4, initial_blend_y=0, target_blend_y=11, color=RGB(31, 31, 11)
 	playsewithpan SE_M_MEGA_KICK, SOUND_PAN_ATTACKER
 	call SolarBeamAbsorbEffect
 	waitforvisualfinish
@@ -5453,54 +5450,54 @@ SolarBeamSetUp:
 	blendoff
 	goto SolarBeamEnd
 SolarBeamAbsorbEffect:
-	create_power_absorption_orb_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, x=40, y=40, duration=16
+	create_power_absorption_orb_sprite ANIM_ATTACKER, 2, x=40, y=40, duration=16
 	delay 2
-	create_power_absorption_orb_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, x=-40, y=-40, duration=16
+	create_power_absorption_orb_sprite ANIM_ATTACKER, 2, x=-40, y=-40, duration=16
 	delay 2
-	create_power_absorption_orb_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, x=0, y=40, duration=16
+	create_power_absorption_orb_sprite ANIM_ATTACKER, 2, x=0, y=40, duration=16
 	delay 2
-	create_power_absorption_orb_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, x=0, y=-40, duration=16
+	create_power_absorption_orb_sprite ANIM_ATTACKER, 2, x=0, y=-40, duration=16
 	delay 2
-	create_power_absorption_orb_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, x=40, y=-20, duration=16
+	create_power_absorption_orb_sprite ANIM_ATTACKER, 2, x=40, y=-20, duration=16
 	delay 2
-	create_power_absorption_orb_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, x=40, y=20, duration=16
+	create_power_absorption_orb_sprite ANIM_ATTACKER, 2, x=40, y=20, duration=16
 	delay 2
-	create_power_absorption_orb_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, x=-40, y=-20, duration=16
+	create_power_absorption_orb_sprite ANIM_ATTACKER, 2, x=-40, y=-20, duration=16
 	delay 2
-	create_power_absorption_orb_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, x=-40, y=20, duration=16
+	create_power_absorption_orb_sprite ANIM_ATTACKER, 2, x=-40, y=20, duration=16
 	delay 2
-	create_power_absorption_orb_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, x=-20, y=30, duration=16
+	create_power_absorption_orb_sprite ANIM_ATTACKER, 2, x=-20, y=30, duration=16
 	delay 2
-	create_power_absorption_orb_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, x=20, y=-30, duration=16
+	create_power_absorption_orb_sprite ANIM_ATTACKER, 2, x=20, y=-30, duration=16
 	delay 2
-	create_power_absorption_orb_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, x=-20, y=-30, duration=16
+	create_power_absorption_orb_sprite ANIM_ATTACKER, 2, x=-20, y=-30, duration=16
 	delay 2
-	create_power_absorption_orb_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, x=20, y=30, duration=16
+	create_power_absorption_orb_sprite ANIM_ATTACKER, 2, x=20, y=30, duration=16
 	delay 2
-	create_power_absorption_orb_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, x=-40, y=0, duration=16
+	create_power_absorption_orb_sprite ANIM_ATTACKER, 2, x=-40, y=0, duration=16
 	delay 2
-	create_power_absorption_orb_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, x=40, y=0, duration=16
+	create_power_absorption_orb_sprite ANIM_ATTACKER, 2, x=40, y=0, duration=16
 	delay 2
 	return
 SolarBeamUnleash:
 	call SetSolarBeamBg
-	panse SE_M_SOLAR_BEAM, SOUND_PAN_ATTACKER, SOUND_PAN_TARGET, 2, 0
+	panse SE_M_SOLAR_BEAM, SOUND_PAN_ATTACKER, SOUND_PAN_TARGET, +2, 0
 	createvisualtask AnimTask_CreateSmallSolarBeamOrbs, 5
-	create_solar_beam_big_orb_sprite anim_battler=ANIM_TARGET, subpriority_offset=3, x=15, y=0, duration=20, animation=0
+	create_solar_beam_big_orb_sprite ANIM_TARGET, 3, x=15, y=0, duration=20, animation=0
 	delay 4
-	create_solar_beam_big_orb_sprite anim_battler=ANIM_TARGET, subpriority_offset=3, x=15, y=0, duration=20, animation=1
+	create_solar_beam_big_orb_sprite ANIM_TARGET, 3, x=15, y=0, duration=20, animation=1
 	delay 4
 	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_TARGET, 1, 0, 10, RGB(25, 31, 0)
-	create_solar_beam_big_orb_sprite anim_battler=ANIM_TARGET, subpriority_offset=3, x=15, y=0, duration=20, animation=2
+	create_solar_beam_big_orb_sprite ANIM_TARGET, 3, x=15, y=0, duration=20, animation=2
 	delay 4
 	createvisualtask AnimTask_ShakeMon2, 5, ANIM_TARGET, 2, 0, 65, 1
-	create_solar_beam_big_orb_sprite anim_battler=ANIM_TARGET, subpriority_offset=3, x=15, y=0, duration=20, animation=3
+	create_solar_beam_big_orb_sprite ANIM_TARGET, 3, x=15, y=0, duration=20, animation=3
 	delay 4
-	create_solar_beam_big_orb_sprite anim_battler=ANIM_TARGET, subpriority_offset=3, x=15, y=0, duration=20, animation=4
+	create_solar_beam_big_orb_sprite ANIM_TARGET, 3, x=15, y=0, duration=20, animation=4
 	delay 4
-	create_solar_beam_big_orb_sprite anim_battler=ANIM_TARGET, subpriority_offset=3, x=15, y=0, duration=20, animation=5
+	create_solar_beam_big_orb_sprite ANIM_TARGET, 3, x=15, y=0, duration=20, animation=5
 	delay 4
-	create_solar_beam_big_orb_sprite anim_battler=ANIM_TARGET, subpriority_offset=3, x=15, y=0, duration=20, animation=6
+	create_solar_beam_big_orb_sprite ANIM_TARGET, 3, x=15, y=0, duration=20, animation=6
 	delay 4
 	call SolarBeamUnleash1
 	call SolarBeamUnleash1
@@ -5509,19 +5506,19 @@ SolarBeamUnleash:
 	call UnsetSolarBeamBg
 	goto SolarBeamEnd
 SolarBeamUnleash1:
-	create_solar_beam_big_orb_sprite anim_battler=ANIM_TARGET, subpriority_offset=3, x=15, y=0, duration=20, animation=0
+	create_solar_beam_big_orb_sprite ANIM_TARGET, 3, x=15, y=0, duration=20, animation=0
 	delay 4
-	create_solar_beam_big_orb_sprite anim_battler=ANIM_TARGET, subpriority_offset=3, x=15, y=0, duration=20, animation=1
+	create_solar_beam_big_orb_sprite ANIM_TARGET, 3, x=15, y=0, duration=20, animation=1
 	delay 4
-	create_solar_beam_big_orb_sprite anim_battler=ANIM_TARGET, subpriority_offset=3, x=15, y=0, duration=20, animation=2
+	create_solar_beam_big_orb_sprite ANIM_TARGET, 3, x=15, y=0, duration=20, animation=2
 	delay 4
-	create_solar_beam_big_orb_sprite anim_battler=ANIM_TARGET, subpriority_offset=3, x=15, y=0, duration=20, animation=3
+	create_solar_beam_big_orb_sprite ANIM_TARGET, 3, x=15, y=0, duration=20, animation=3
 	delay 4
-	create_solar_beam_big_orb_sprite anim_battler=ANIM_TARGET, subpriority_offset=3, x=15, y=0, duration=20, animation=4
+	create_solar_beam_big_orb_sprite ANIM_TARGET, 3, x=15, y=0, duration=20, animation=4
 	delay 4
-	create_solar_beam_big_orb_sprite anim_battler=ANIM_TARGET, subpriority_offset=3, x=15, y=0, duration=20, animation=5
+	create_solar_beam_big_orb_sprite ANIM_TARGET, 3, x=15, y=0, duration=20, animation=5
 	delay 4
-	create_solar_beam_big_orb_sprite anim_battler=ANIM_TARGET, subpriority_offset=3, x=15, y=0, duration=20, animation=6
+	create_solar_beam_big_orb_sprite ANIM_TARGET, 3, x=15, y=0, duration=20, animation=6
 	delay 4
 	return
 
@@ -5529,14 +5526,14 @@ Move_BLIZZARD: @ 81CEFBA
 	loadspritegfx ANIM_TAG_ICE_CRYSTALS
 	monbg ANIM_DEF_PARTNER
 	createvisualtask AnimTask_GetAttackerSide, 2
-	jumpreteq value=B_SIDE_OPPONENT, ptr=BlizzardAgainstPlayer
+	jumpreteq B_SIDE_OPPONENT, BlizzardAgainstPlayer
 	fadetobg BG_HIGHSPEED_OPPONENT
 BlizzardContinue:
 	waitbgfadeout
 	createvisualtask AnimTask_StartSlidingBg, 5, -2304, 0, 1, -1
 	waitbgfadein
 	waitforvisualfinish
-	panse SE_M_BLIZZARD, SOUND_PAN_ATTACKER, SOUND_PAN_TARGET, 2, 0
+	panse SE_M_BLIZZARD, SOUND_PAN_ATTACKER, SOUND_PAN_TARGET, +2, 0
 	call BlizzardIceCrystals
 	call BlizzardIceCrystals
 	playsewithpan SE_M_BLIZZARD2, SOUND_PAN_TARGET
@@ -5582,7 +5579,7 @@ Move_POWDER_SNOW: @ 81CF146
 	monbg ANIM_DEF_PARTNER
 	simple_palette_blend selector=F_PAL_BG | F_PAL_BATTLERS, delay=1, initial_blend_y=0, target_blend_y=3, color=RGB_BLACK
 	waitforvisualfinish
-	panse SE_M_GUST, SOUND_PAN_ATTACKER, SOUND_PAN_TARGET, 2, 0
+	panse SE_M_GUST, SOUND_PAN_ATTACKER, SOUND_PAN_TARGET, +2, 0
 	call PowderSnowSnowballs
 	call PowderSnowSnowballs
 	playsewithpan SE_M_GUST2, SOUND_PAN_TARGET
@@ -5619,7 +5616,7 @@ Move_HYDRO_PUMP: @ 81CF240
 	setalpha 12, 8
 	createvisualtask AnimTask_ShakeMon, 5, ANIM_ATTACKER, 0, 2, 40, 1
 	delay 6
-	panse SE_M_HYDRO_PUMP, SOUND_PAN_ATTACKER, SOUND_PAN_TARGET, 2, 0
+	panse SE_M_HYDRO_PUMP, SOUND_PAN_ATTACKER, SOUND_PAN_TARGET, +2, 0
 	createvisualtask AnimTask_StartSinAnimTimer, 5, 100
 	call HydroPumpBeams
 	call HydroPumpBeams
@@ -5664,7 +5661,7 @@ Move_SIGNAL_BEAM: @ 81CF33F
 	loadspritegfx ANIM_TAG_DUCK
 	createvisualtask AnimTask_ShakeMon, 5, ANIM_ATTACKER, 0, 2, 25, 1
 	delay 6
-	panse SE_M_BUBBLE_BEAM, SOUND_PAN_ATTACKER, SOUND_PAN_TARGET, 1, 0
+	panse SE_M_BUBBLE_BEAM, SOUND_PAN_ATTACKER, SOUND_PAN_TARGET, +1, 0
 	createvisualtask AnimTask_StartSinAnimTimer, 5, 100
 	call SignalBeamOrbs
 	call SignalBeamOrbs
@@ -5673,7 +5670,7 @@ Move_SIGNAL_BEAM: @ 81CF33F
 	call SignalBeamOrbs
 	call SignalBeamOrbs
 	createvisualtask AnimTask_ShakeMon, 5, ANIM_TARGET, 3, 0, 25, 1
-	complex_palette_blend selector=F_PAL_TARGET, delay=8, num_blends=5, color1=RGB_RED, blend_y1=8, color2=RGB(1, 30, 0), blend_y2=8
+	complex_palette_blend unused_anim_battler=ANIM_ATTACKER, unused_subpriority_offset=2, selector=F_PAL_TARGET, delay=8, num_blends=5, color1=RGB_RED, blend_y1=8, color2=RGB(1, 30, 0), blend_y2=8
 	call SignalBeamOrbs
 	call SignalBeamOrbs
 	call SignalBeamOrbs
@@ -5709,7 +5706,7 @@ Move_ABSORB: @ 81CF427
 	simple_palette_blend selector=F_PAL_BG, delay=1, initial_blend_y=0, target_blend_y=4, color=RGB(13, 31, 12)
 	waitforvisualfinish
 	playsewithpan SE_M_ABSORB, SOUND_PAN_TARGET
-	create_basic_hitsplat_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, x=0, y=0, relative_to=ANIM_TARGET, animation=2
+	create_basic_hitsplat_sprite ANIM_ATTACKER, 2, x=0, y=0, relative_to=ANIM_TARGET, animation=2
 	delay 2
 	createvisualtask AnimTask_ShakeMon, 5, ANIM_TARGET, 0, 5, 5, 1
 	waitforvisualfinish
@@ -5726,28 +5723,28 @@ Move_ABSORB: @ 81CF427
 	end
 AbsorbEffect:
 	playsewithpan SE_M_CRABHAMMER, SOUND_PAN_TARGET
-	create_absorption_orb_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=3, x=0, y=5, wave_amplitude=8, wave_period=26
+	create_absorption_orb_sprite ANIM_ATTACKER, 3, x=0, y=5, wave_amplitude=8, wave_period=26
 	delay 4
 	playsewithpan SE_M_CRABHAMMER, SOUND_PAN_TARGET
-	create_absorption_orb_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=3, x=10, y=-5, wave_amplitude=-8, wave_period=26
+	create_absorption_orb_sprite ANIM_ATTACKER, 3, x=10, y=-5, wave_amplitude=-8, wave_period=26
 	delay 4
 	playsewithpan SE_M_CRABHAMMER, SOUND_PAN_TARGET
-	create_absorption_orb_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=3, x=-5, y=15, wave_amplitude=16, wave_period=33
+	create_absorption_orb_sprite ANIM_ATTACKER, 3, x=-5, y=15, wave_amplitude=16, wave_period=33
 	delay 4
 	playsewithpan SE_M_CRABHAMMER, SOUND_PAN_TARGET
-	create_absorption_orb_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=3, x=0, y=-15, wave_amplitude=-16, wave_period=36
+	create_absorption_orb_sprite ANIM_ATTACKER, 3, x=0, y=-15, wave_amplitude=-16, wave_period=36
 	delay 4
 	playsewithpan SE_M_CRABHAMMER, SOUND_PAN_TARGET
-	create_absorption_orb_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=3, x=0, y=5, wave_amplitude=8, wave_period=26
+	create_absorption_orb_sprite ANIM_ATTACKER, 3, x=0, y=5, wave_amplitude=8, wave_period=26
 	delay 4
 	playsewithpan SE_M_CRABHAMMER, SOUND_PAN_TARGET
-	create_absorption_orb_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=3, x=10, y=-5, wave_amplitude=-8, wave_period=26
+	create_absorption_orb_sprite ANIM_ATTACKER, 3, x=10, y=-5, wave_amplitude=-8, wave_period=26
 	delay 4
 	playsewithpan SE_M_CRABHAMMER, SOUND_PAN_TARGET
-	create_absorption_orb_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=3, x=-10, y=20, wave_amplitude=20, wave_period=39
+	create_absorption_orb_sprite ANIM_ATTACKER, 3, x=-10, y=20, wave_amplitude=20, wave_period=39
 	delay 4
 	playsewithpan SE_M_CRABHAMMER, SOUND_PAN_TARGET
-	create_absorption_orb_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=3, x=5, y=-18, wave_amplitude=-20, wave_period=35
+	create_absorption_orb_sprite ANIM_ATTACKER, 3, x=5, y=-18, wave_amplitude=-20, wave_period=35
 	delay 4
 	return
 
@@ -5761,7 +5758,7 @@ Move_MEGA_DRAIN: @ 81CF53F
 	simple_palette_blend selector=F_PAL_BG, delay=1, initial_blend_y=0, target_blend_y=8, color=RGB(13, 31, 12)
 	waitforvisualfinish
 	playsewithpan SE_M_ABSORB, SOUND_PAN_TARGET
-	create_basic_hitsplat_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, x=0, y=0, relative_to=ANIM_TARGET, animation=1
+	create_basic_hitsplat_sprite ANIM_ATTACKER, 2, x=0, y=0, relative_to=ANIM_TARGET, animation=1
 	delay 2
 	createvisualtask AnimTask_ShakeMon, 5, ANIM_TARGET, 0, 5, 5, 1
 	waitforvisualfinish
@@ -5778,36 +5775,36 @@ Move_MEGA_DRAIN: @ 81CF53F
 	end
 MegaDrainAbsorbEffect:
 	playsewithpan SE_M_BUBBLE3, SOUND_PAN_TARGET
-	create_absorption_orb_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=3, x=0, y=5, wave_amplitude=8, wave_period=26
-	create_absorption_orb_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=3, x=5, y=-18, wave_amplitude=-20, wave_period=35
+	create_absorption_orb_sprite ANIM_ATTACKER, 3, x=0, y=5, wave_amplitude=8, wave_period=26
+	create_absorption_orb_sprite ANIM_ATTACKER, 3, x=5, y=-18, wave_amplitude=-20, wave_period=35
 	delay 4
 	playsewithpan SE_M_BUBBLE3, SOUND_PAN_TARGET
-	create_absorption_orb_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=3, x=10, y=-5, wave_amplitude=-8, wave_period=26
-	create_absorption_orb_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=3, x=-10, y=20, wave_amplitude=20, wave_period=39
+	create_absorption_orb_sprite ANIM_ATTACKER, 3, x=10, y=-5, wave_amplitude=-8, wave_period=26
+	create_absorption_orb_sprite ANIM_ATTACKER, 3, x=-10, y=20, wave_amplitude=20, wave_period=39
 	delay 4
 	playsewithpan SE_M_BUBBLE3, SOUND_PAN_TARGET
-	create_absorption_orb_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=3, x=-5, y=15, wave_amplitude=16, wave_period=33
-	create_absorption_orb_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=3, x=10, y=-5, wave_amplitude=-8, wave_period=26
+	create_absorption_orb_sprite ANIM_ATTACKER, 3, x=-5, y=15, wave_amplitude=16, wave_period=33
+	create_absorption_orb_sprite ANIM_ATTACKER, 3, x=10, y=-5, wave_amplitude=-8, wave_period=26
 	delay 4
 	playsewithpan SE_M_BUBBLE3, SOUND_PAN_TARGET
-	create_absorption_orb_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=3, x=0, y=-15, wave_amplitude=-16, wave_period=36
-	create_absorption_orb_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=3, x=0, y=5, wave_amplitude=8, wave_period=26
+	create_absorption_orb_sprite ANIM_ATTACKER, 3, x=0, y=-15, wave_amplitude=-16, wave_period=36
+	create_absorption_orb_sprite ANIM_ATTACKER, 3, x=0, y=5, wave_amplitude=8, wave_period=26
 	delay 4
 	playsewithpan SE_M_BUBBLE3, SOUND_PAN_TARGET
-	create_absorption_orb_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=3, x=0, y=5, wave_amplitude=8, wave_period=26
-	create_absorption_orb_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=3, x=0, y=-15, wave_amplitude=-16, wave_period=36
+	create_absorption_orb_sprite ANIM_ATTACKER, 3, x=0, y=5, wave_amplitude=8, wave_period=26
+	create_absorption_orb_sprite ANIM_ATTACKER, 3, x=0, y=-15, wave_amplitude=-16, wave_period=36
 	delay 4
 	playsewithpan SE_M_BUBBLE3, SOUND_PAN_TARGET
-	create_absorption_orb_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=3, x=10, y=-5, wave_amplitude=-8, wave_period=26
-	create_absorption_orb_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=3, x=-5, y=15, wave_amplitude=16, wave_period=33
+	create_absorption_orb_sprite ANIM_ATTACKER, 3, x=10, y=-5, wave_amplitude=-8, wave_period=26
+	create_absorption_orb_sprite ANIM_ATTACKER, 3, x=-5, y=15, wave_amplitude=16, wave_period=33
 	delay 4
 	playsewithpan SE_M_BUBBLE3, SOUND_PAN_TARGET
-	create_absorption_orb_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=3, x=-10, y=20, wave_amplitude=20, wave_period=39
-	create_absorption_orb_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=3, x=10, y=-5, wave_amplitude=-8, wave_period=26
+	create_absorption_orb_sprite ANIM_ATTACKER, 3, x=-10, y=20, wave_amplitude=20, wave_period=39
+	create_absorption_orb_sprite ANIM_ATTACKER, 3, x=10, y=-5, wave_amplitude=-8, wave_period=26
 	delay 4
 	playsewithpan SE_M_BUBBLE3, SOUND_PAN_TARGET
-	create_absorption_orb_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=3, x=0, y=5, wave_amplitude=8, wave_period=26
-	create_absorption_orb_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=3, x=5, y=-18, wave_amplitude=-20, wave_period=35
+	create_absorption_orb_sprite ANIM_ATTACKER, 3, x=0, y=5, wave_amplitude=8, wave_period=26
+	create_absorption_orb_sprite ANIM_ATTACKER, 3, x=5, y=-18, wave_amplitude=-20, wave_period=35
 	delay 4
 	return
 
@@ -5821,7 +5818,7 @@ Move_GIGA_DRAIN: @ 81CF6CF
 	simple_palette_blend selector=F_PAL_BG, delay=1, initial_blend_y=0, target_blend_y=12, color=RGB(13, 31, 12)
 	waitforvisualfinish
 	playsewithpan SE_M_ABSORB, SOUND_PAN_TARGET
-	create_basic_hitsplat_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, x=0, y=0, relative_to=ANIM_TARGET, animation=0
+	create_basic_hitsplat_sprite ANIM_ATTACKER, 2, x=0, y=0, relative_to=ANIM_TARGET, animation=0
 	delay 2
 	createvisualtask AnimTask_ShakeMon, 5, ANIM_TARGET, 0, 5, 5, 1
 	waitforvisualfinish
@@ -5838,44 +5835,44 @@ Move_GIGA_DRAIN: @ 81CF6CF
 	end
 GigaDrainAbsorbEffect:
 	playsewithpan SE_M_GIGA_DRAIN, SOUND_PAN_TARGET
-	create_absorption_orb_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=3, x=0, y=5, wave_amplitude=8, wave_period=26
-	create_absorption_orb_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=3, x=5, y=-18, wave_amplitude=-40, wave_period=35
-	create_absorption_orb_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=3, x=-10, y=20, wave_amplitude=20, wave_period=39
+	create_absorption_orb_sprite ANIM_ATTACKER, 3, x=0, y=5, wave_amplitude=8, wave_period=26
+	create_absorption_orb_sprite ANIM_ATTACKER, 3, x=5, y=-18, wave_amplitude=-40, wave_period=35
+	create_absorption_orb_sprite ANIM_ATTACKER, 3, x=-10, y=20, wave_amplitude=20, wave_period=39
 	delay 4
 	playsewithpan SE_M_GIGA_DRAIN, SOUND_PAN_TARGET
-	create_absorption_orb_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=3, x=0, y=5, wave_amplitude=28, wave_period=26
-	create_absorption_orb_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=3, x=10, y=-5, wave_amplitude=-8, wave_period=26
-	create_absorption_orb_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=3, x=-10, y=20, wave_amplitude=40, wave_period=39
+	create_absorption_orb_sprite ANIM_ATTACKER, 3, x=0, y=5, wave_amplitude=28, wave_period=26
+	create_absorption_orb_sprite ANIM_ATTACKER, 3, x=10, y=-5, wave_amplitude=-8, wave_period=26
+	create_absorption_orb_sprite ANIM_ATTACKER, 3, x=-10, y=20, wave_amplitude=40, wave_period=39
 	delay 4
 	playsewithpan SE_M_GIGA_DRAIN, SOUND_PAN_TARGET
-	create_absorption_orb_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=3, x=10, y=-5, wave_amplitude=-8, wave_period=26
-	create_absorption_orb_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=3, x=-5, y=15, wave_amplitude=16, wave_period=33
-	create_absorption_orb_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=3, x=10, y=-5, wave_amplitude=-32, wave_period=26
+	create_absorption_orb_sprite ANIM_ATTACKER, 3, x=10, y=-5, wave_amplitude=-8, wave_period=26
+	create_absorption_orb_sprite ANIM_ATTACKER, 3, x=-5, y=15, wave_amplitude=16, wave_period=33
+	create_absorption_orb_sprite ANIM_ATTACKER, 3, x=10, y=-5, wave_amplitude=-32, wave_period=26
 	delay 4
 	playsewithpan SE_M_GIGA_DRAIN, SOUND_PAN_TARGET
-	create_absorption_orb_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=3, x=0, y=-15, wave_amplitude=-16, wave_period=36
-	create_absorption_orb_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=3, x=0, y=5, wave_amplitude=8, wave_period=26
-	create_absorption_orb_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=3, x=10, y=-5, wave_amplitude=-8, wave_period=26
+	create_absorption_orb_sprite ANIM_ATTACKER, 3, x=0, y=-15, wave_amplitude=-16, wave_period=36
+	create_absorption_orb_sprite ANIM_ATTACKER, 3, x=0, y=5, wave_amplitude=8, wave_period=26
+	create_absorption_orb_sprite ANIM_ATTACKER, 3, x=10, y=-5, wave_amplitude=-8, wave_period=26
 	delay 4
 	playsewithpan SE_M_GIGA_DRAIN, SOUND_PAN_TARGET
-	create_absorption_orb_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=3, x=-5, y=15, wave_amplitude=16, wave_period=33
-	create_absorption_orb_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=3, x=0, y=-15, wave_amplitude=-16, wave_period=36
-	create_absorption_orb_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=3, x=0, y=5, wave_amplitude=8, wave_period=26
+	create_absorption_orb_sprite ANIM_ATTACKER, 3, x=-5, y=15, wave_amplitude=16, wave_period=33
+	create_absorption_orb_sprite ANIM_ATTACKER, 3, x=0, y=-15, wave_amplitude=-16, wave_period=36
+	create_absorption_orb_sprite ANIM_ATTACKER, 3, x=0, y=5, wave_amplitude=8, wave_period=26
 	delay 4
 	playsewithpan SE_M_GIGA_DRAIN, SOUND_PAN_TARGET
-	create_absorption_orb_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=3, x=0, y=5, wave_amplitude=8, wave_period=26
-	create_absorption_orb_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=3, x=-5, y=15, wave_amplitude=16, wave_period=33
-	create_absorption_orb_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=3, x=10, y=-5, wave_amplitude=-40, wave_period=26
+	create_absorption_orb_sprite ANIM_ATTACKER, 3, x=0, y=5, wave_amplitude=8, wave_period=26
+	create_absorption_orb_sprite ANIM_ATTACKER, 3, x=-5, y=15, wave_amplitude=16, wave_period=33
+	create_absorption_orb_sprite ANIM_ATTACKER, 3, x=10, y=-5, wave_amplitude=-40, wave_period=26
 	delay 4
 	playsewithpan SE_M_GIGA_DRAIN, SOUND_PAN_TARGET
-	create_absorption_orb_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=3, x=-5, y=15, wave_amplitude=36, wave_period=33
-	create_absorption_orb_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=3, x=10, y=-5, wave_amplitude=-8, wave_period=26
-	create_absorption_orb_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=3, x=-10, y=20, wave_amplitude=20, wave_period=39
+	create_absorption_orb_sprite ANIM_ATTACKER, 3, x=-5, y=15, wave_amplitude=36, wave_period=33
+	create_absorption_orb_sprite ANIM_ATTACKER, 3, x=10, y=-5, wave_amplitude=-8, wave_period=26
+	create_absorption_orb_sprite ANIM_ATTACKER, 3, x=-10, y=20, wave_amplitude=20, wave_period=39
 	delay 4
 	playsewithpan SE_M_GIGA_DRAIN, SOUND_PAN_TARGET
-	create_absorption_orb_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=3, x=0, y=5, wave_amplitude=8, wave_period=26
-	create_absorption_orb_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=3, x=0, y=5, wave_amplitude=8, wave_period=26
-	create_absorption_orb_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=3, x=5, y=-18, wave_amplitude=-20, wave_period=35
+	create_absorption_orb_sprite ANIM_ATTACKER, 3, x=0, y=5, wave_amplitude=8, wave_period=26
+	create_absorption_orb_sprite ANIM_ATTACKER, 3, x=0, y=5, wave_amplitude=8, wave_period=26
+	create_absorption_orb_sprite ANIM_ATTACKER, 3, x=5, y=-18, wave_amplitude=-20, wave_period=35
 	delay 4
 	return
 
@@ -5889,9 +5886,9 @@ Move_LEECH_LIFE: @ 81CF8D7
 	splitbgprio_foes ANIM_TARGET
 	setalpha 12, 8
 	delay 1
-	create_leech_life_needle_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, x=-20, y=15, duration=12
+	create_leech_life_needle_sprite ANIM_ATTACKER, 2, x=-20, y=15, duration=12
 	waitforvisualfinish
-	create_basic_hitsplat_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, x=0, y=0, relative_to=ANIM_TARGET, animation=2
+	create_basic_hitsplat_sprite ANIM_ATTACKER, 2, x=0, y=0, relative_to=ANIM_TARGET, animation=2
 	playsewithpan SE_M_ABSORB, SOUND_PAN_TARGET
 	delay 2
 	createvisualtask AnimTask_ShakeMon, 5, ANIM_TARGET, 0, 5, 5, 1
@@ -5912,7 +5909,7 @@ Move_LEECH_LIFE: @ 81CF8D7
 Move_SYNTHESIS: @ 81CF959
 	loadspritegfx ANIM_TAG_BLUE_STAR
 	loadspritegfx ANIM_TAG_SPARKLE_2
-	blend_color_cycle selector=F_PAL_ATTACKER, delay=2, num_blends=2, initial_blend_y=0, target_blend_y=16, color=RGB(27, 31, 18)
+	blend_color_cycle priority=2, selector=F_PAL_ATTACKER, delay=2, num_blends=2, initial_blend_y=0, target_blend_y=16, color=RGB(27, 31, 18)
 	playsewithpan SE_M_MEGA_KICK, SOUND_PAN_ATTACKER
 	call GrantingStarsEffect
 	waitforvisualfinish
@@ -5951,7 +5948,7 @@ Move_SLUDGE: @ 81CF9F2
 	createsprite gSludgeProjectileSpriteTemplate, ANIM_TARGET, 2, 20, 0, 40, 0
 	waitforvisualfinish
 	createvisualtask AnimTask_ShakeMon, 5, ANIM_TARGET, 3, 0, 5, 1
-	blend_color_cycle selector=F_PAL_TARGET, delay=1, num_blends=2, initial_blend_y=0, target_blend_y=12, color=RGB(30, 0, 31)
+	blend_color_cycle priority=2, selector=F_PAL_TARGET, delay=1, num_blends=2, initial_blend_y=0, target_blend_y=12, color=RGB(30, 0, 31)
 	call PoisonBubblesEffect
 	waitforvisualfinish
 	end
@@ -5969,7 +5966,7 @@ Move_SLUDGE_BOMB: @ 81CFA34
 	call SludgeBombProjectile
 	call SludgeBombProjectile
 	createvisualtask AnimTask_ShakeMon2, 5, ANIM_TARGET, 3, 0, 15, 1
-	blend_color_cycle selector=F_PAL_TARGET, delay=1, num_blends=2, initial_blend_y=0, target_blend_y=12, color=RGB(30, 0, 31)
+	blend_color_cycle priority=2, selector=F_PAL_TARGET, delay=1, num_blends=2, initial_blend_y=0, target_blend_y=12, color=RGB(30, 0, 31)
 	createsprite gSludgeBombHitParticleSpriteTemplate, ANIM_TARGET, 2, 42, 27, 20
 	createsprite gSludgeBombHitParticleSpriteTemplate, ANIM_TARGET, 2, -27, 44, 20
 	createsprite gSludgeBombHitParticleSpriteTemplate, ANIM_TARGET, 2, 39, -28, 20
@@ -6013,7 +6010,7 @@ Move_ACID: @ 81CFB5A
 	delay 15
 	createvisualtask AnimTask_ShakeMon2, 5, ANIM_TARGET, 2, 0, 10, 1
 	createvisualtask AnimTask_ShakeMon2, 5, ANIM_DEF_PARTNER, 2, 0, 10, 1
-	blend_color_cycle selector=F_PAL_DEF_SIDE, delay=2, num_blends=2, initial_blend_y=0, target_blend_y=12, color=RGB(30, 0, 31)
+	blend_color_cycle priority=2, selector=F_PAL_DEF_SIDE, delay=2, num_blends=2, initial_blend_y=0, target_blend_y=12, color=RGB(30, 0, 31)
 	createsprite gAcidPoisonDropletSpriteTemplate, ANIM_TARGET, 2, 0, -22, 0, 15, 55
 	playsewithpan SE_M_BUBBLE, SOUND_PAN_TARGET
 	delay 10
@@ -6042,7 +6039,7 @@ Move_BONEMERANG: @ 81CFC54
 	createsprite gBonemerangSpriteTemplate, ANIM_ATTACKER, 2
 	delay 20
 	playsewithpan SE_M_HORN_ATTACK, SOUND_PAN_TARGET
-	create_basic_hitsplat_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, x=0, y=0, relative_to=ANIM_TARGET, animation=1
+	create_basic_hitsplat_sprite ANIM_ATTACKER, 2, x=0, y=0, relative_to=ANIM_TARGET, animation=1
 	createvisualtask AnimTask_ShakeMon, 5, ANIM_TARGET, 5, 0, 5, 1
 	delay 17
 	playsewithpan SE_M_VITAL_THROW, SOUND_PAN_ATTACKER
@@ -6061,9 +6058,9 @@ Move_BONE_CLUB: @ 81CFCA8
 	playsewithpan SE_M_BONEMERANG, SOUND_PAN_TARGET
 	createsprite gSpinningBoneSpriteTemplate, ANIM_ATTACKER, 2, -42, -25, 0, 0, 15
 	delay 12
-	create_basic_hitsplat_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, x=0, y=0, relative_to=ANIM_TARGET, animation=1
+	create_basic_hitsplat_sprite ANIM_ATTACKER, 2, x=0, y=0, relative_to=ANIM_TARGET, animation=1
 	createvisualtask AnimTask_ShakeMon, 5, ANIM_TARGET, 0, 5, 5, 1
-	complex_palette_blend selector=F_PAL_BG | F_PAL_ATTACKER | F_PAL_TARGET, delay=5, num_blends=1, color1=RGB_BLACK, blend_y1=10, color2=RGB_BLACK, blend_y2=0
+	complex_palette_blend unused_anim_battler=ANIM_ATTACKER, unused_subpriority_offset=2, selector=F_PAL_BG | F_PAL_ATTACKER | F_PAL_TARGET, delay=5, num_blends=1, color1=RGB_BLACK, blend_y1=10, color2=RGB_BLACK, blend_y2=0
 	playsewithpan SE_M_VITAL_THROW2, SOUND_PAN_TARGET
 	waitforvisualfinish
 	clearmonbg ANIM_DEF_PARTNER
@@ -6078,7 +6075,7 @@ Move_BONE_RUSH: @ 81CFD0A
 	playsewithpan SE_M_BONEMERANG, SOUND_PAN_TARGET
 	createsprite gSpinningBoneSpriteTemplate, ANIM_ATTACKER, 2, -42, -25, 0, 0, 15
 	delay 12
-	create_basic_hitsplat_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, x=0, y=0, relative_to=ANIM_TARGET, animation=2
+	create_basic_hitsplat_sprite ANIM_ATTACKER, 2, x=0, y=0, relative_to=ANIM_TARGET, animation=2
 	createvisualtask AnimTask_ShakeMon, 5, ANIM_TARGET, 0, 3, 5, 1
 	playsewithpan SE_M_HORN_ATTACK, SOUND_PAN_TARGET
 	waitforvisualfinish
@@ -6120,14 +6117,14 @@ MegahornContinue:
 	delay 10
 	createsprite gSlideMonToOffsetSpriteTemplate, ANIM_ATTACKER, 2, 0, 24, 0, 0, 6
 	delay 3
-	create_megahorn_horn_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=3, x1=-42, y1=25, x2=0, y2=0, duration=6
+	create_megahorn_horn_sprite ANIM_ATTACKER, 3, x1=-42, y1=25, x2=0, y2=0, duration=6
 	delay 4
 	playsewithpan SE_M_VICEGRIP, SOUND_PAN_TARGET
-	create_basic_hitsplat_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, x=0, y=0, relative_to=ANIM_TARGET, animation=0
+	create_basic_hitsplat_sprite ANIM_ATTACKER, 2, x=0, y=0, relative_to=ANIM_TARGET, animation=0
 	createsprite gSlideMonToOffsetSpriteTemplate, ANIM_ATTACKER, 2, 1, -16, 4, 1, 4
 	waitforvisualfinish
 	createvisualtask AnimTask_ShakeMonInPlace, 2, ANIM_TARGET, -4, 1, 12, 1
-	complex_palette_blend selector=F_PAL_BG | F_PAL_ATTACKER | F_PAL_TARGET, delay=5, num_blends=1, color1=RGB_WHITE, blend_y1=10, color2=RGB_BLACK, blend_y2=0
+	complex_palette_blend unused_anim_battler=ANIM_ATTACKER, unused_subpriority_offset=2, selector=F_PAL_BG | F_PAL_ATTACKER | F_PAL_TARGET, delay=5, num_blends=1, color1=RGB_WHITE, blend_y1=10, color2=RGB_BLACK, blend_y2=0
 	delay 10
 	createsprite gSlideMonToOriginalPosSpriteTemplate, ANIM_ATTACKER, 2, 0, 0, 11
 	delay 3
@@ -6158,7 +6155,7 @@ Move_GUST: @ 81CFE9A
 	createvisualtask AnimTask_AnimateGustTornadoPalette, 5, 1, 70
 	waitforvisualfinish
 	createvisualtask AnimTask_ShakeMon2, 5, ANIM_TARGET, 1, 0, 7, 1
-	create_basic_hitsplat_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, x=0, y=0, relative_to=ANIM_TARGET, animation=2
+	create_basic_hitsplat_sprite ANIM_ATTACKER, 2, x=0, y=0, relative_to=ANIM_TARGET, animation=2
 	playsewithpan SE_M_GUST2, SOUND_PAN_TARGET
 	waitforvisualfinish
 	clearmonbg ANIM_DEF_PARTNER
@@ -6179,8 +6176,8 @@ Move_WING_ATTACK: @ 81CFEEB
 	delay 24
 	createsprite gSlideMonToOffsetSpriteTemplate, ANIM_ATTACKER, 2, 0, 24, 0, 0, 9
 	delay 17
-	create_basic_hitsplat_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, x=16, y=0, relative_to=ANIM_TARGET, animation=1
-	create_basic_hitsplat_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, x=-16, y=0, relative_to=ANIM_TARGET, animation=1
+	create_basic_hitsplat_sprite ANIM_ATTACKER, 2, x=16, y=0, relative_to=ANIM_TARGET, animation=1
+	create_basic_hitsplat_sprite ANIM_ATTACKER, 2, x=-16, y=0, relative_to=ANIM_TARGET, animation=1
 	loopsewithpan SE_M_DOUBLE_SLAP, SOUND_PAN_TARGET, 5, 2
 	waitforvisualfinish
 	createsprite gSlideMonToOriginalPosSpriteTemplate, ANIM_ATTACKER, 2, 0, 0, 11
@@ -6193,7 +6190,7 @@ Move_PECK: @ 81CFF88
 	loadspritegfx ANIM_TAG_IMPACT
 	playsewithpan SE_M_HORN_ATTACK, SOUND_PAN_TARGET
 	createvisualtask AnimTask_RotateMonToSideAndRestore, 2, 3, -768, ANIM_TARGET, 2
-	create_flashing_hitsplat_sprite anim_battler=ANIM_TARGET, subpriority_offset=3, x=-12, y=0, relative_to=ANIM_TARGET, animation=3
+	create_flashing_hitsplat_sprite ANIM_TARGET, 3, x=-12, y=0, relative_to=ANIM_TARGET, animation=3
 	waitforvisualfinish
 	end
 
@@ -6211,7 +6208,7 @@ Move_AEROBLAST: @ 81CFFAF
 	call AeroblastBeam
 	call AeroblastBeam
 	waitforvisualfinish
-	create_basic_hitsplat_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, x=0, y=0, relative_to=ANIM_TARGET, animation=0
+	create_basic_hitsplat_sprite ANIM_ATTACKER, 2, x=0, y=0, relative_to=ANIM_TARGET, animation=0
 	playsewithpan SE_M_RAZOR_WIND, SOUND_PAN_TARGET
 	waitforvisualfinish
 	clearmonbg ANIM_DEF_PARTNER
@@ -6270,7 +6267,7 @@ Move_CRABHAMMER: @ 81D0159
 	createsprite gWaterHitSplatSpriteTemplate, ANIM_ATTACKER, 4, 0, 0, ANIM_TARGET, 0
 	playsewithpan SE_M_VITAL_THROW2, SOUND_PAN_TARGET
 	delay 1
-	complex_palette_blend selector=F_PAL_BG | F_PAL_BATTLERS, delay=3, num_blends=1, color1=RGB(13, 21, 31), blend_y1=10, color2=RGB_BLACK, blend_y2=0
+	complex_palette_blend unused_anim_battler=ANIM_ATTACKER, unused_subpriority_offset=2, selector=F_PAL_BG | F_PAL_BATTLERS, delay=3, num_blends=1, color1=RGB(13, 21, 31), blend_y1=10, color2=RGB_BLACK, blend_y2=0
 	createsprite gSlideMonToOffsetSpriteTemplate, ANIM_ATTACKER, 2, 1, -24, 0, 0, 4
 	waitforvisualfinish
 	delay 8
@@ -6302,7 +6299,7 @@ Move_CRABHAMMER: @ 81D0159
 Move_SURF: @ 81D0253
 	create_surf_wave palette=ANIM_SURF_PAL_SURF
 	delay 24
-	panse SE_M_SURF, SOUND_PAN_ATTACKER, SOUND_PAN_TARGET, 2, 0
+	panse SE_M_SURF, SOUND_PAN_ATTACKER, SOUND_PAN_TARGET, +2, 0
 	waitforvisualfinish
 	end
 
@@ -6314,7 +6311,7 @@ Move_FLAMETHROWER: @ 81D0267
 	createvisualtask AnimTask_ShakeMon, 5, ANIM_ATTACKER, 0, 2, 46, 1
 	delay 6
 	createvisualtask AnimTask_StartSinAnimTimer, 5, 100
-	panse SE_M_FLAMETHROWER, SOUND_PAN_ATTACKER, SOUND_PAN_TARGET, 2, 0
+	panse SE_M_FLAMETHROWER, SOUND_PAN_ATTACKER, SOUND_PAN_TARGET, +2, 0
 	call FlamethrowerCreateFlames
 	call FlamethrowerCreateFlames
 	call FlamethrowerCreateFlames
@@ -6407,7 +6404,7 @@ FlyUnleash:
 	playsewithpan SE_M_DOUBLE_TEAM, SOUND_PAN_ATTACKER
 	createsprite gFlyBallAttackSpriteTemplate, ANIM_ATTACKER, 2, 20
 	delay 20
-	create_basic_hitsplat_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, x=0, y=0, relative_to=ANIM_TARGET, animation=0
+	create_basic_hitsplat_sprite ANIM_ATTACKER, 2, x=0, y=0, relative_to=ANIM_TARGET, animation=0
 	createvisualtask AnimTask_ShakeMon, 5, ANIM_TARGET, 6, 0, 8, 1
 	playsewithpan SE_M_RAZOR_WIND, SOUND_PAN_TARGET
 	waitforvisualfinish
@@ -6432,7 +6429,7 @@ BounceUnleash:
 	createsprite gBounceBallLandSpriteTemplate, ANIM_TARGET, 3
 	delay 7
 	playsewithpan SE_M_MEGA_KICK2, SOUND_PAN_TARGET
-	create_basic_hitsplat_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=0, y=0, relative_to=ANIM_TARGET, animation=0
+	create_basic_hitsplat_sprite ANIM_TARGET, 2, x=0, y=0, relative_to=ANIM_TARGET, animation=0
 	createvisualtask AnimTask_ShakeMon, 5, ANIM_TARGET, 0, 5, 11, 1
 	waitforvisualfinish
 	clearmonbg ANIM_DEF_PARTNER
@@ -6449,7 +6446,7 @@ Move_KARATE_CHOP: @ 81D053C
 	createsprite gKarateChopSpriteTemplate, ANIM_ATTACKER, 2, -16, 0, 0, 0, 10, 1, 3, 0
 	waitforvisualfinish
 	playsewithpan SE_M_COMET_PUNCH, SOUND_PAN_TARGET
-	create_basic_hitsplat_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=3, x=0, y=0, relative_to=ANIM_TARGET, animation=2
+	create_basic_hitsplat_sprite ANIM_ATTACKER, 3, x=0, y=0, relative_to=ANIM_TARGET, animation=2
 	createvisualtask AnimTask_ShakeMon, 5, ANIM_TARGET, 4, 0, 6, 1
 	waitforvisualfinish
 	clearmonbg ANIM_DEF_PARTNER
@@ -6466,8 +6463,8 @@ Move_CROSS_CHOP: @ 81D058E
 	createsprite gCrossChopHandSpriteTemplate, ANIM_ATTACKER, 2, 0, 0, 1
 	delay 40
 	playsewithpan SE_M_RAZOR_WIND, SOUND_PAN_TARGET
-	complex_palette_blend selector=F_PAL_BG | F_PAL_BATTLERS, delay=3, num_blends=1, color1=RGB_WHITE, blend_y1=10, color2=RGB_BLACK, blend_y2=10
-	create_cross_impact_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=3, x=0, y=0, relative_to=ANIM_TARGET, duration=20
+	complex_palette_blend unused_anim_battler=ANIM_ATTACKER, unused_subpriority_offset=2, selector=F_PAL_BG | F_PAL_BATTLERS, delay=3, num_blends=1, color1=RGB_WHITE, blend_y1=10, color2=RGB_BLACK, blend_y2=10
+	create_cross_impact_sprite ANIM_ATTACKER, 3, x=0, y=0, relative_to=ANIM_TARGET, duration=20
 	createvisualtask AnimTask_ShakeMon, 5, ANIM_TARGET, 7, 0, 9, 1
 	waitforvisualfinish
 	clearmonbg ANIM_DEF_PARTNER
@@ -6484,7 +6481,7 @@ Move_JUMP_KICK: @ 81D05F7
 	createsprite gJumpKickSpriteTemplate, ANIM_ATTACKER, 2, -16, 8, 0, 0, 10, ANIM_TARGET, 1, 1
 	playsewithpan SE_M_JUMP_KICK, SOUND_PAN_TARGET
 	waitforvisualfinish
-	create_basic_hitsplat_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=1, x=0, y=0, relative_to=ANIM_TARGET, animation=1
+	create_basic_hitsplat_sprite ANIM_ATTACKER, 1, x=0, y=0, relative_to=ANIM_TARGET, animation=1
 	createvisualtask AnimTask_ShakeMon, 5, ANIM_TARGET, 5, 0, 7, 1
 	playsewithpan SE_M_COMET_PUNCH, SOUND_PAN_TARGET
 	waitforvisualfinish
@@ -6505,7 +6502,7 @@ Move_HI_JUMP_KICK: @ 81D0654
 	createsprite gJumpKickSpriteTemplate, ANIM_ATTACKER, 2, -16, 8, 0, 0, 10, ANIM_TARGET, 1, 1
 	playsewithpan SE_M_JUMP_KICK, SOUND_PAN_TARGET
 	waitforvisualfinish
-	create_basic_hitsplat_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, x=0, y=0, relative_to=ANIM_TARGET, animation=1
+	create_basic_hitsplat_sprite ANIM_ATTACKER, 2, x=0, y=0, relative_to=ANIM_TARGET, animation=1
 	playsewithpan SE_M_VITAL_THROW2, SOUND_PAN_TARGET
 	createsprite gSlideMonToOffsetSpriteTemplate, ANIM_ATTACKER, 2, 1, -28, 0, 0, 3
 	delay 3
@@ -6547,18 +6544,18 @@ TripleKickContinue:
 	blendoff
 	end
 TripleKickLeft:
-	create_wide_foot_sprite anim_battler=ANIM_TARGET, subpriority_offset=4, x=-16, y=-8, duration=20
-	create_basic_hitsplat_sprite anim_battler=ANIM_TARGET, subpriority_offset=3, x=-16, y=-16, relative_to=ANIM_TARGET, animation=2
+	create_wide_foot_sprite ANIM_TARGET, 4, x=-16, y=-8, duration=20
+	create_basic_hitsplat_sprite ANIM_TARGET, 3, x=-16, y=-16, relative_to=ANIM_TARGET, animation=2
 	createvisualtask AnimTask_ShakeMon, 5, ANIM_TARGET, 4, 0, 6, 1
 	goto TripleKickContinue
 TripleKickRight:
-	create_wide_foot_sprite anim_battler=ANIM_TARGET, subpriority_offset=4, x=8, y=8, duration=20
-	create_basic_hitsplat_sprite anim_battler=ANIM_TARGET, subpriority_offset=3, x=8, y=0, relative_to=ANIM_TARGET, animation=2
+	create_wide_foot_sprite ANIM_TARGET, 4, x=8, y=8, duration=20
+	create_basic_hitsplat_sprite ANIM_TARGET, 3, x=8, y=0, relative_to=ANIM_TARGET, animation=2
 	createvisualtask AnimTask_ShakeMon, 5, ANIM_TARGET, 4, 0, 6, 1
 	goto TripleKickContinue
 TripleKickCenter:
-	create_wide_foot_sprite anim_battler=ANIM_TARGET, subpriority_offset=4, x=0, y=0, duration=20
-	create_basic_hitsplat_sprite anim_battler=ANIM_TARGET, subpriority_offset=3, x=0, y=-8, relative_to=ANIM_TARGET, animation=1
+	create_wide_foot_sprite ANIM_TARGET, 4, x=0, y=0, duration=20
+	create_basic_hitsplat_sprite ANIM_TARGET, 3, x=0, y=-8, relative_to=ANIM_TARGET, animation=1
 	createvisualtask AnimTask_ShakeMon, 5, ANIM_TARGET, 6, 0, 8, 1
 	goto TripleKickContinue
 
@@ -6571,8 +6568,8 @@ Move_DYNAMIC_PUNCH: @ 81D07E4
 	monbg ANIM_DEF_PARTNER
 	setalpha 12, 8
 	playsewithpan SE_M_VITAL_THROW2, SOUND_PAN_TARGET
-	create_fist_sprite anim_battler=ANIM_TARGET, subpriority_offset=3, x=0, y=0, duration=20
-	create_basic_hitsplat_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=0, y=0, relative_to=ANIM_TARGET, animation=0
+	create_fist_sprite ANIM_TARGET, 3, x=0, y=0, duration=20
+	create_basic_hitsplat_sprite ANIM_TARGET, 2, x=0, y=0, relative_to=ANIM_TARGET, animation=0
 	createvisualtask AnimTask_ShakeMon, 5, ANIM_TARGET, 5, 0, 7, 1
 	delay 1
 	waitsound
@@ -6606,21 +6603,21 @@ Move_COUNTER: @ 81D08AC
 	waitforvisualfinish
 	createsprite gSlideMonToOffsetSpriteTemplate, ANIM_ATTACKER, 2, 0, 20, 0, 0, 4
 	delay 4
-	create_basic_hitsplat_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, x=-15, y=18, relative_to=ANIM_TARGET, animation=0
+	create_basic_hitsplat_sprite ANIM_ATTACKER, 2, x=-15, y=18, relative_to=ANIM_TARGET, animation=0
 	playsewithpan SE_M_VITAL_THROW2, SOUND_PAN_TARGET
 	delay 1
 	createvisualtask AnimTask_ShakeMon, 2, ANIM_TARGET, 5, 0, 25, 1
-	create_fist_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=3, x=-15, y=18, duration=8
+	create_fist_sprite ANIM_ATTACKER, 3, x=-15, y=18, duration=8
 	delay 3
-	create_basic_hitsplat_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, x=0, y=-4, relative_to=ANIM_TARGET, animation=0
+	create_basic_hitsplat_sprite ANIM_ATTACKER, 2, x=0, y=-4, relative_to=ANIM_TARGET, animation=0
 	playsewithpan SE_M_VITAL_THROW2, SOUND_PAN_TARGET
 	delay 1
-	create_fist_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=3, x=0, y=-4, duration=8
+	create_fist_sprite ANIM_ATTACKER, 3, x=0, y=-4, duration=8
 	delay 3
-	create_basic_hitsplat_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, x=15, y=9, relative_to=ANIM_TARGET, animation=0
+	create_basic_hitsplat_sprite ANIM_ATTACKER, 2, x=15, y=9, relative_to=ANIM_TARGET, animation=0
 	playsewithpan SE_M_VITAL_THROW2, SOUND_PAN_TARGET
 	delay 1
-	create_fist_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=3, x=15, y=9, duration=8
+	create_fist_sprite ANIM_ATTACKER, 3, x=15, y=9, duration=8
 	delay 5
 	createsprite gSlideMonToOriginalPosSpriteTemplate, ANIM_ATTACKER, 2, 0, 0, 5
 	waitforvisualfinish
@@ -6637,7 +6634,7 @@ Move_VITAL_THROW: @ 81D097B
 	waitforvisualfinish
 	createsprite gSlideMonToOffsetSpriteTemplate, ANIM_ATTACKER, 2, 0, 20, 0, 0, 4
 	delay 2
-	create_basic_hitsplat_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=3, x=0, y=0, relative_to=ANIM_TARGET, animation=1
+	create_basic_hitsplat_sprite ANIM_ATTACKER, 3, x=0, y=0, relative_to=ANIM_TARGET, animation=1
 	playsewithpan SE_M_VITAL_THROW2, SOUND_PAN_TARGET
 	delay 1
 	createsprite gSlideMonToOffsetSpriteTemplate, ANIM_ATTACKER, 2, 1, -24, 0, 0, 4
@@ -6658,8 +6655,8 @@ Move_ROCK_SMASH: @ 81D09F6
 	monbg ANIM_DEF_PARTNER
 	setalpha 12, 8
 	delay 1
-	create_basic_hitsplat_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=3, x=0, y=0, relative_to=ANIM_TARGET, animation=1
-	create_fist_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, x=0, y=0, duration=8
+	create_basic_hitsplat_sprite ANIM_ATTACKER, 3, x=0, y=0, relative_to=ANIM_TARGET, animation=1
+	create_fist_sprite ANIM_ATTACKER, 2, x=0, y=0, duration=8
 	playsewithpan SE_M_VITAL_THROW2, SOUND_PAN_TARGET
 	createvisualtask AnimTask_ShakeMon, 2, ANIM_TARGET, 3, 0, 5, 1
 	waitforvisualfinish
@@ -6702,11 +6699,11 @@ Move_SUBMISSION: @ 81D0AEE
 	blendoff
 	end
 SubmissionHit:
-	create_basic_hitsplat_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=3, x=0, y=-12, relative_to=ANIM_TARGET, animation=1
+	create_basic_hitsplat_sprite ANIM_ATTACKER, 3, x=0, y=-12, relative_to=ANIM_TARGET, animation=1
 	delay 8
-	create_basic_hitsplat_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=3, x=-12, y=8, relative_to=ANIM_TARGET, animation=1
+	create_basic_hitsplat_sprite ANIM_ATTACKER, 3, x=-12, y=8, relative_to=ANIM_TARGET, animation=1
 	delay 8
-	create_basic_hitsplat_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=3, x=12, y=0, relative_to=ANIM_TARGET, animation=1
+	create_basic_hitsplat_sprite ANIM_ATTACKER, 3, x=12, y=0, relative_to=ANIM_TARGET, animation=1
 	delay 8
 	return
 
@@ -6716,7 +6713,7 @@ Move_SUNNY_DAY: @ 81D0B91
 	setalpha 13, 3
 	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BG | F_PAL_BATTLERS_2, 1, 0, 6, RGB_WHITE
 	waitforvisualfinish
-	panse_adjustnone SE_M_PETAL_DANCE, SOUND_PAN_ATTACKER, SOUND_PAN_TARGET, 1, 0
+	panse_adjustnone SE_M_PETAL_DANCE, SOUND_PAN_ATTACKER, SOUND_PAN_TARGET, +1, 0
 	call SunnyDayLightRay
 	call SunnyDayLightRay
 	call SunnyDayLightRay
@@ -6744,11 +6741,11 @@ Move_COTTON_SPORE: @ 81D0BE7
 	clearmonbg ANIM_DEF_PARTNER
 	end
 CreateCottonSpores:
-	create_spore_particle_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, x=0, y=-20, wave_offset=85, duration=80, blend=FALSE
+	create_spore_particle_sprite ANIM_ATTACKER, 2, x=0, y=-20, wave_offset=85, duration=80, blend=FALSE
 	delay 12
-	create_spore_particle_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, x=0, y=-10, wave_offset=170, duration=80, blend=FALSE
+	create_spore_particle_sprite ANIM_ATTACKER, 2, x=0, y=-10, wave_offset=170, duration=80, blend=FALSE
 	delay 12
-	create_spore_particle_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, x=0, y=-15, wave_offset=0, duration=80, blend=FALSE
+	create_spore_particle_sprite ANIM_ATTACKER, 2, x=0, y=-15, wave_offset=0, duration=80, blend=FALSE
 	delay 12
 	return
 
@@ -6767,11 +6764,11 @@ Move_SPORE: @ 81D0C41
 	blendoff
 	end
 CreateSpore:
-	create_spore_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=0, y=-20, wave_offset=85, duration=80, blend=TRUE
+	create_spore_particle_sprite ANIM_TARGET, 2, x=0, y=-20, wave_offset=85, duration=80, blend=TRUE
 	delay 12
-	create_spore_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=0, y=-10, wave_offset=170, duration=80, blend=TRUE
+	create_spore_particle_sprite ANIM_TARGET, 2, x=0, y=-10, wave_offset=170, duration=80, blend=TRUE
 	delay 12
-	create_spore_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=0, y=-15, wave_offset=0, duration=80, blend=TRUE
+	create_spore_particle_sprite ANIM_TARGET, 2, x=0, y=-15, wave_offset=0, duration=80, blend=TRUE
 	delay 12
 	return
 
@@ -6782,28 +6779,28 @@ Move_PETAL_DANCE: @ 81D0CA6
 	setalpha 12, 8
 	playsewithpan SE_M_PETAL_DANCE, SOUND_PAN_ATTACKER
 	createvisualtask AnimTask_TranslateMonEllipticalRespectSide, 2, ANIM_ATTACKER, 12, 6, 6, 3
-	create_petal_dance_big_flower_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, initial_x=0, initial_y=-24, target_y=8, duration=140
-	create_petal_dance_small_flower_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, initial_x=16, initial_y=-24, target_y=8, duration=100
-	create_petal_dance_small_flower_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, initial_x=-16, initial_y=-24, target_y=8, duration=100
+	create_petal_dance_big_flower_sprite ANIM_ATTACKER, 2, initial_x=0, initial_y=-24, target_y=8, duration=140
+	create_petal_dance_small_flower_sprite ANIM_ATTACKER, 2, initial_x=16, initial_y=-24, target_y=8, duration=100
+	create_petal_dance_small_flower_sprite ANIM_ATTACKER, 2, initial_x=-16, initial_y=-24, target_y=8, duration=100
 	delay 15
-	create_petal_dance_big_flower_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, initial_x=0, initial_y=-24, target_y=8, duration=140
-	create_petal_dance_small_flower_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, initial_x=32, initial_y=-24, target_y=8, duration=100
-	create_petal_dance_small_flower_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, initial_x=-32, initial_y=-24, target_y=8, duration=100
+	create_petal_dance_big_flower_sprite ANIM_ATTACKER, 2, initial_x=0, initial_y=-24, target_y=8, duration=140
+	create_petal_dance_small_flower_sprite ANIM_ATTACKER, 2, initial_x=32, initial_y=-24, target_y=8, duration=100
+	create_petal_dance_small_flower_sprite ANIM_ATTACKER, 2, initial_x=-32, initial_y=-24, target_y=8, duration=100
 	delay 15
-	create_petal_dance_big_flower_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, initial_x=0, initial_y=-24, target_y=8, duration=140
-	create_petal_dance_small_flower_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, initial_x=24, initial_y=-24, target_y=8, duration=100
-	create_petal_dance_small_flower_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, initial_x=-24, initial_y=-24, target_y=8, duration=100
+	create_petal_dance_big_flower_sprite ANIM_ATTACKER, 2, initial_x=0, initial_y=-24, target_y=8, duration=140
+	create_petal_dance_small_flower_sprite ANIM_ATTACKER, 2, initial_x=24, initial_y=-24, target_y=8, duration=100
+	create_petal_dance_small_flower_sprite ANIM_ATTACKER, 2, initial_x=-24, initial_y=-24, target_y=8, duration=100
 	delay 30
-	create_petal_dance_small_flower_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, initial_x=16, initial_y=-24, target_y=0, duration=100
-	create_petal_dance_small_flower_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, initial_x=-16, initial_y=-24, target_y=0, duration=100
+	create_petal_dance_small_flower_sprite ANIM_ATTACKER, 2, initial_x=16, initial_y=-24, target_y=0, duration=100
+	create_petal_dance_small_flower_sprite ANIM_ATTACKER, 2, initial_x=-16, initial_y=-24, target_y=0, duration=100
 	delay 30
-	create_petal_dance_small_flower_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, initial_x=20, initial_y=-16, target_y=14, duration=80
-	create_petal_dance_small_flower_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, initial_x=-20, initial_y=-14, target_y=16, duration=80
+	create_petal_dance_small_flower_sprite ANIM_ATTACKER, 2, initial_x=20, initial_y=-16, target_y=14, duration=80
+	create_petal_dance_small_flower_sprite ANIM_ATTACKER, 2, initial_x=-20, initial_y=-14, target_y=16, duration=80
 	waitforvisualfinish
 	createsprite gSlideMonToOffsetSpriteTemplate, ANIM_ATTACKER, 2, 0, 24, 0, 0, 5
 	delay 3
 	playsewithpan SE_M_MEGA_KICK2, SOUND_PAN_TARGET
-	create_basic_hitsplat_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=3, x=0, y=0, relative_to=ANIM_TARGET, animation=0
+	create_basic_hitsplat_sprite ANIM_ATTACKER, 3, x=0, y=0, relative_to=ANIM_TARGET, animation=0
 	createvisualtask AnimTask_ShakeMon, 2, ANIM_TARGET, 6, 0, 8, 1
 	waitforvisualfinish
 	delay 8
@@ -6821,29 +6818,29 @@ Move_RAZOR_LEAF: @ 81D0DDE
 	setalpha 12, 8
 	delay 1
 	loopsewithpan SE_M_POISON_POWDER, SOUND_PAN_ATTACKER, 10, 5
-	create_razor_leaf_particle_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, upward_delta_x=-3, upward_delta_y=-2, upward_duration=10
+	create_razor_leaf_particle_sprite ANIM_ATTACKER, 2, upward_delta_x=-3, upward_delta_y=-2, upward_duration=10
 	delay 2
-	create_razor_leaf_particle_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, upward_delta_x=-1, upward_delta_y=-1, upward_duration=15
+	create_razor_leaf_particle_sprite ANIM_ATTACKER, 2, upward_delta_x=-1, upward_delta_y=-1, upward_duration=15
 	delay 2
-	create_razor_leaf_particle_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, upward_delta_x=-4, upward_delta_y=-4, upward_duration=7
+	create_razor_leaf_particle_sprite ANIM_ATTACKER, 2, upward_delta_x=-4, upward_delta_y=-4, upward_duration=7
 	delay 2
-	create_razor_leaf_particle_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, upward_delta_x=3, upward_delta_y=-3, upward_duration=11
+	create_razor_leaf_particle_sprite ANIM_ATTACKER, 2, upward_delta_x=3, upward_delta_y=-3, upward_duration=11
 	delay 2
-	create_razor_leaf_particle_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, upward_delta_x=-1, upward_delta_y=-6, upward_duration=8
+	create_razor_leaf_particle_sprite ANIM_ATTACKER, 2, upward_delta_x=-1, upward_delta_y=-6, upward_duration=8
 	delay 2
-	create_razor_leaf_particle_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, upward_delta_x=2, upward_delta_y=-1, upward_duration=12
+	create_razor_leaf_particle_sprite ANIM_ATTACKER, 2, upward_delta_x=2, upward_delta_y=-1, upward_duration=12
 	delay 2
-	create_razor_leaf_particle_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, upward_delta_x=-3, upward_delta_y=-4, upward_duration=13
+	create_razor_leaf_particle_sprite ANIM_ATTACKER, 2, upward_delta_x=-3, upward_delta_y=-4, upward_duration=13
 	delay 2
-	create_razor_leaf_particle_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, upward_delta_x=4, upward_delta_y=-5, upward_duration=7
+	create_razor_leaf_particle_sprite ANIM_ATTACKER, 2, upward_delta_x=4, upward_delta_y=-5, upward_duration=7
 	delay 2
-	create_razor_leaf_particle_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, upward_delta_x=2, upward_delta_y=-6, upward_duration=11
+	create_razor_leaf_particle_sprite ANIM_ATTACKER, 2, upward_delta_x=2, upward_delta_y=-6, upward_duration=11
 	delay 2
-	create_razor_leaf_particle_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, upward_delta_x=-3, upward_delta_y=-5, upward_duration=8
+	create_razor_leaf_particle_sprite ANIM_ATTACKER, 2, upward_delta_x=-3, upward_delta_y=-5, upward_duration=8
 	delay 60
 	playsewithpan SE_M_RAZOR_WIND2, SOUND_PAN_ATTACKER
-	create_razor_leaf_cutter_sprite anim_battler=ANIM_TARGET, subpriority_offset=3, initial_x=20, initial_y=-10, target_x=20, target_y=0, duration=22, wave_amplitude=20, target_both=TRUE
-	create_razor_leaf_cutter_sprite anim_battler=ANIM_TARGET, subpriority_offset=3, initial_x=20, initial_y=-10, target_x=20, target_y=0, duration=22, wave_amplitude=-20, target_both=TRUE
+	create_razor_leaf_cutter_sprite ANIM_TARGET, 3, initial_x=20, initial_y=-10, target_x=20, target_y=0, duration=22, wave_amplitude=20, target_both=TRUE
+	create_razor_leaf_cutter_sprite ANIM_TARGET, 3, initial_x=20, initial_y=-10, target_x=20, target_y=0, duration=22, wave_amplitude=-20, target_both=TRUE
 	delay 20
 	playsewithpan SE_M_RAZOR_WIND, SOUND_PAN_TARGET
 	createvisualtask AnimTask_ShakeMon2, 2, ANIM_TARGET, 2, 0, 8, 1
@@ -6878,7 +6875,7 @@ Move_ANCIENT_POWER: @ 81D0EE5
 	createsprite gSlideMonToOffsetSpriteTemplate, ANIM_ATTACKER, 2, 0, 16, 0, 0, 4
 	delay 3
 	playsewithpan SE_M_SELF_DESTRUCT, SOUND_PAN_TARGET
-	create_basic_hitsplat_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=3, x=0, y=0, relative_to=ANIM_TARGET, animation=1
+	create_basic_hitsplat_sprite ANIM_ATTACKER, 3, x=0, y=0, relative_to=ANIM_TARGET, animation=1
 	createvisualtask AnimTask_ShakeMon2, 2, ANIM_TARGET, 3, 0, 6, 1
 	waitforvisualfinish
 	createsprite gSlideMonToOriginalPosSpriteTemplate, ANIM_ATTACKER, 2, 0, 0, 7
@@ -6917,7 +6914,7 @@ Move_MIST: @ 81D1073
 	call MistCloud
 	call MistCloud
 	delay 32
-	blend_color_cycle selector=F_PAL_ATK_SIDE, delay=8, num_blends=2, initial_blend_y=0, target_blend_y=14, color=RGB_WHITE
+	blend_color_cycle priority=2, selector=F_PAL_ATK_SIDE, delay=8, num_blends=2, initial_blend_y=0, target_blend_y=14, color=RGB_WHITE
 	waitforvisualfinish
 	clearmonbg ANIM_ATK_PARTNER
 	blendoff
@@ -6950,8 +6947,8 @@ Move_FIRE_PUNCH: @ 81D1107
 	createsprite gFireSpiralInwardSpriteTemplate, ANIM_TARGET, 1, 196
 	playsewithpan SE_M_FLAME_WHEEL, SOUND_PAN_TARGET
 	waitforvisualfinish
-	create_fist_sprite anim_battler=ANIM_TARGET, subpriority_offset=3, x=0, y=0, duration=8
-	create_basic_hitsplat_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=0, y=0, relative_to=ANIM_TARGET, animation=1
+	create_fist_sprite ANIM_TARGET, 3, x=0, y=0, duration=8
+	create_basic_hitsplat_sprite ANIM_TARGET, 2, x=0, y=0, relative_to=ANIM_TARGET, animation=1
 	createvisualtask AnimTask_ShakeMon, 2, ANIM_TARGET, 0, 3, 15, 1
 	call FireSpreadEffect
 	delay 4
@@ -7017,44 +7014,44 @@ Move_DREAM_EATER: @ 81D1271
 	end
 DreamEaterAbsorb:
 	playsewithpan SE_M_SWAGGER, SOUND_PAN_TARGET
-	create_absorption_orb_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=3, x=0, y=5, wave_amplitude=8, wave_period=26
-	create_absorption_orb_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=3, x=5, y=-18, wave_amplitude=-40, wave_period=35
-	create_absorption_orb_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=3, x=-10, y=20, wave_amplitude=20, wave_period=39
+	create_absorption_orb_sprite ANIM_ATTACKER, 3, x=0, y=5, wave_amplitude=8, wave_period=26
+	create_absorption_orb_sprite ANIM_ATTACKER, 3, x=5, y=-18, wave_amplitude=-40, wave_period=35
+	create_absorption_orb_sprite ANIM_ATTACKER, 3, x=-10, y=20, wave_amplitude=20, wave_period=39
 	delay 4
 	playsewithpan SE_M_SWAGGER, SOUND_PAN_TARGET
-	create_absorption_orb_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=3, x=0, y=5, wave_amplitude=28, wave_period=26
-	create_absorption_orb_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=3, x=10, y=-5, wave_amplitude=-8, wave_period=26
-	create_absorption_orb_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=3, x=-10, y=20, wave_amplitude=40, wave_period=39
+	create_absorption_orb_sprite ANIM_ATTACKER, 3, x=0, y=5, wave_amplitude=28, wave_period=26
+	create_absorption_orb_sprite ANIM_ATTACKER, 3, x=10, y=-5, wave_amplitude=-8, wave_period=26
+	create_absorption_orb_sprite ANIM_ATTACKER, 3, x=-10, y=20, wave_amplitude=40, wave_period=39
 	delay 4
 	playsewithpan SE_M_SWAGGER, SOUND_PAN_TARGET
-	create_absorption_orb_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=3, x=10, y=-5, wave_amplitude=-8, wave_period=26
-	create_absorption_orb_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=3, x=-5, y=15, wave_amplitude=16, wave_period=33
-	create_absorption_orb_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=3, x=10, y=-5, wave_amplitude=-32, wave_period=26
+	create_absorption_orb_sprite ANIM_ATTACKER, 3, x=10, y=-5, wave_amplitude=-8, wave_period=26
+	create_absorption_orb_sprite ANIM_ATTACKER, 3, x=-5, y=15, wave_amplitude=16, wave_period=33
+	create_absorption_orb_sprite ANIM_ATTACKER, 3, x=10, y=-5, wave_amplitude=-32, wave_period=26
 	delay 4
 	playsewithpan SE_M_SWAGGER, SOUND_PAN_TARGET
-	create_absorption_orb_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=3, x=0, y=-15, wave_amplitude=-16, wave_period=36
-	create_absorption_orb_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=3, x=0, y=5, wave_amplitude=8, wave_period=26
-	create_absorption_orb_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=3, x=10, y=-5, wave_amplitude=-8, wave_period=26
+	create_absorption_orb_sprite ANIM_ATTACKER, 3, x=0, y=-15, wave_amplitude=-16, wave_period=36
+	create_absorption_orb_sprite ANIM_ATTACKER, 3, x=0, y=5, wave_amplitude=8, wave_period=26
+	create_absorption_orb_sprite ANIM_ATTACKER, 3, x=10, y=-5, wave_amplitude=-8, wave_period=26
 	delay 4
 	playsewithpan SE_M_SWAGGER, SOUND_PAN_TARGET
-	create_absorption_orb_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=3, x=-5, y=15, wave_amplitude=16, wave_period=33
-	create_absorption_orb_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=3, x=0, y=-15, wave_amplitude=-16, wave_period=36
-	create_absorption_orb_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=3, x=0, y=5, wave_amplitude=8, wave_period=26
+	create_absorption_orb_sprite ANIM_ATTACKER, 3, x=-5, y=15, wave_amplitude=16, wave_period=33
+	create_absorption_orb_sprite ANIM_ATTACKER, 3, x=0, y=-15, wave_amplitude=-16, wave_period=36
+	create_absorption_orb_sprite ANIM_ATTACKER, 3, x=0, y=5, wave_amplitude=8, wave_period=26
 	delay 4
 	playsewithpan SE_M_SWAGGER, SOUND_PAN_TARGET
-	create_absorption_orb_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=3, x=0, y=5, wave_amplitude=8, wave_period=26
-	create_absorption_orb_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=3, x=-5, y=15, wave_amplitude=16, wave_period=33
-	create_absorption_orb_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=3, x=10, y=-5, wave_amplitude=-40, wave_period=26
+	create_absorption_orb_sprite ANIM_ATTACKER, 3, x=0, y=5, wave_amplitude=8, wave_period=26
+	create_absorption_orb_sprite ANIM_ATTACKER, 3, x=-5, y=15, wave_amplitude=16, wave_period=33
+	create_absorption_orb_sprite ANIM_ATTACKER, 3, x=10, y=-5, wave_amplitude=-40, wave_period=26
 	delay 4
 	playsewithpan SE_M_SWAGGER, SOUND_PAN_TARGET
-	create_absorption_orb_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=3, x=-5, y=15, wave_amplitude=36, wave_period=33
-	create_absorption_orb_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=3, x=10, y=-5, wave_amplitude=-8, wave_period=26
-	create_absorption_orb_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=3, x=-10, y=20, wave_amplitude=20, wave_period=39
+	create_absorption_orb_sprite ANIM_ATTACKER, 3, x=-5, y=15, wave_amplitude=36, wave_period=33
+	create_absorption_orb_sprite ANIM_ATTACKER, 3, x=10, y=-5, wave_amplitude=-8, wave_period=26
+	create_absorption_orb_sprite ANIM_ATTACKER, 3, x=-10, y=20, wave_amplitude=20, wave_period=39
 	delay 4
 	playsewithpan SE_M_SWAGGER, SOUND_PAN_TARGET
-	create_absorption_orb_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=3, x=0, y=5, wave_amplitude=8, wave_period=26
-	create_absorption_orb_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=3, x=0, y=5, wave_amplitude=8, wave_period=26
-	create_absorption_orb_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=3, x=5, y=-18, wave_amplitude=-20, wave_period=35
+	create_absorption_orb_sprite ANIM_ATTACKER, 3, x=0, y=5, wave_amplitude=8, wave_period=26
+	create_absorption_orb_sprite ANIM_ATTACKER, 3, x=0, y=5, wave_amplitude=8, wave_period=26
+	create_absorption_orb_sprite ANIM_ATTACKER, 3, x=5, y=-18, wave_amplitude=-20, wave_period=35
 	delay 4
 	return
 
@@ -7085,7 +7082,7 @@ Move_POISON_GAS: @ 81D1474
 	createsprite gPoisonGasCloudSpriteTemplate, ANIM_TARGET, 0, 64, 0, 0, -32, -6, 4192, 1072, 0
 	delay 40
 	loopsewithpan SE_M_MIST, SOUND_PAN_TARGET, 28, 6
-	blend_color_cycle selector=F_PAL_TARGET, delay=6, num_blends=2, initial_blend_y=0, target_blend_y=12, color=RGB(26, 0, 26)
+	blend_color_cycle priority=2, selector=F_PAL_TARGET, delay=6, num_blends=2, initial_blend_y=0, target_blend_y=12, color=RGB(26, 0, 26)
 	waitforvisualfinish
 	blendoff
 	clearmonbg ANIM_DEF_PARTNER
@@ -7118,7 +7115,7 @@ Move_PSYBEAM: @ 81D15A2
 	call PsybeamRings
 	call PsybeamRings
 	createvisualtask AnimTask_SwayMon, 5, 0, 6, 2048, 4, ANIM_TARGET
-	blend_color_cycle selector=F_PAL_TARGET, delay=2, num_blends=2, initial_blend_y=0, target_blend_y=12, color=RGB(31, 18, 31)
+	blend_color_cycle priority=2, selector=F_PAL_TARGET, delay=2, num_blends=2, initial_blend_y=0, target_blend_y=12, color=RGB(31, 18, 31)
 	call PsybeamRings
 	call PsybeamRings
 	call PsybeamRings
@@ -7143,7 +7140,7 @@ Move_HYPNOSIS: @ 81D163C
 	call HypnosisRings
 	call HypnosisRings
 	call HypnosisRings
-	blend_color_cycle selector=F_PAL_TARGET, delay=2, num_blends=2, initial_blend_y=0, target_blend_y=12, color=RGB(31, 18, 31)
+	blend_color_cycle priority=2, selector=F_PAL_TARGET, delay=2, num_blends=2, initial_blend_y=0, target_blend_y=12, color=RGB(31, 18, 31)
 	waitforvisualfinish
 	delay 1
 	call UnsetPsychicBackground
@@ -7163,7 +7160,7 @@ Move_PSYWAVE: @ 81D169C
 	createsoundtask SoundTask_LoopSEAdjustPanning, SE_M_TELEPORT, SOUND_PAN_ATTACKER, SOUND_PAN_TARGET, 2, 9, 0, 10
 	call PsywaveRings
 	call PsywaveRings
-	blend_color_cycle selector=F_PAL_TARGET, delay=1, num_blends=4, initial_blend_y=0, target_blend_y=12, color=RGB(31, 18, 31)
+	blend_color_cycle priority=2, selector=F_PAL_TARGET, delay=1, num_blends=4, initial_blend_y=0, target_blend_y=12, color=RGB(31, 18, 31)
 	call PsywaveRings
 	call PsywaveRings
 	call PsywaveRings
@@ -7217,8 +7214,8 @@ Move_STEEL_WING: @ 81D1807
 	delay 24
 	createsprite gSlideMonToOffsetSpriteTemplate, ANIM_ATTACKER, 2, 0, 24, 0, 0, 9
 	delay 17
-	create_basic_hitsplat_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, x=16, y=0, relative_to=ANIM_TARGET, animation=1
-	create_basic_hitsplat_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, x=-16, y=0, relative_to=ANIM_TARGET, animation=1
+	create_basic_hitsplat_sprite ANIM_ATTACKER, 2, x=16, y=0, relative_to=ANIM_TARGET, animation=1
+	create_basic_hitsplat_sprite ANIM_ATTACKER, 2, x=-16, y=0, relative_to=ANIM_TARGET, animation=1
 	playsewithpan SE_M_RAZOR_WIND, SOUND_PAN_TARGET
 	waitforvisualfinish
 	createsprite gSlideMonToOriginalPosSpriteTemplate, ANIM_ATTACKER, 2, 0, 0, 11
@@ -7236,7 +7233,7 @@ Move_IRON_TAIL: @ 81D18B6
 	setalpha 12, 8
 	createsprite gHorizontalLungeSpriteTemplate, ANIM_ATTACKER, 2, 4, 4
 	delay 6
-	create_basic_hitsplat_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=0, y=0, relative_to=ANIM_TARGET, animation=2
+	create_basic_hitsplat_sprite ANIM_TARGET, 2, x=0, y=0, relative_to=ANIM_TARGET, animation=2
 	createvisualtask AnimTask_ShakeMon, 2, ANIM_TARGET, 3, 0, 6, 1
 	playsewithpan SE_M_VITAL_THROW2, SOUND_PAN_TARGET
 	waitforvisualfinish
@@ -7256,7 +7253,7 @@ Move_POISON_TAIL: @ 81D1914
 	setalpha 12, 8
 	createsprite gHorizontalLungeSpriteTemplate, ANIM_ATTACKER, 2, 4, 4
 	delay 6
-	create_basic_hitsplat_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=0, y=0, relative_to=ANIM_TARGET, animation=2
+	create_basic_hitsplat_sprite ANIM_TARGET, 2, x=0, y=0, relative_to=ANIM_TARGET, animation=2
 	createvisualtask AnimTask_ShakeMon, 2, ANIM_TARGET, 3, 0, 6, 1
 	playsewithpan SE_M_VITAL_THROW2, SOUND_PAN_TARGET
 	waitforvisualfinish
@@ -7275,15 +7272,15 @@ Move_METAL_CLAW: @ 81D197A
 	createsprite gHorizontalLungeSpriteTemplate, ANIM_ATTACKER, 2, 6, 4
 	delay 2
 	playsewithpan SE_M_RAZOR_WIND, SOUND_PAN_TARGET
-	create_claw_slash_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=-10, y=-10, animation=0
-	create_claw_slash_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=-10, y=10, animation=0
+	create_claw_slash_sprite ANIM_TARGET, 2, x=-10, y=-10, animation=0
+	create_claw_slash_sprite ANIM_TARGET, 2, x=-10, y=10, animation=0
 	shake_mon_or_platform velocity=-4, shake_timer=1, shake_duration=10, type=SHAKE_MON_Y, battler_selector=SHAKE_MON_TARGET
 	delay 8
 	createsprite gHorizontalLungeSpriteTemplate, ANIM_ATTACKER, 2, 6, 4
 	delay 2
 	playsewithpan SE_M_RAZOR_WIND, SOUND_PAN_TARGET
-	create_claw_slash_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=10, y=-10, animation=1
-	create_claw_slash_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=10, y=10, animation=1
+	create_claw_slash_sprite ANIM_TARGET, 2, x=10, y=-10, animation=1
+	create_claw_slash_sprite ANIM_TARGET, 2, x=10, y=10, animation=1
 	shake_mon_or_platform velocity=-4, shake_timer=1, shake_duration=10, type=SHAKE_MON_Y, battler_selector=SHAKE_MON_TARGET
 	waitforvisualfinish
 	end
@@ -7299,7 +7296,7 @@ Move_NIGHT_SHADE: @ 81D1A0D
 	createvisualtask AnimTask_NightShadeClone, 5, 85
 	delay 70
 	createvisualtask AnimTask_ShakeMon2, 2, ANIM_TARGET, 2, 0, 12, 1
-	blend_color_cycle selector=F_PAL_TARGET, delay=0, num_blends=2, initial_blend_y=0, target_blend_y=13, color=RGB_BLACK
+	blend_color_cycle priority=2, selector=F_PAL_TARGET, delay=0, num_blends=2, initial_blend_y=0, target_blend_y=13, color=RGB_BLACK
 	waitforvisualfinish
 	clearmonbg ANIM_ATTACKER
 	delay 1
@@ -7361,7 +7358,7 @@ Move_FOCUS_ENERGY: @ 81D1B59
 	playsewithpan SE_M_DRAGON_RAGE, SOUND_PAN_ATTACKER
 	call EndureEffect
 	delay 8
-	blend_color_cycle selector=F_PAL_ATTACKER, delay=2, num_blends=2, initial_blend_y=0, target_blend_y=11, color=RGB_WHITE
+	blend_color_cycle priority=2, selector=F_PAL_ATTACKER, delay=2, num_blends=2, initial_blend_y=0, target_blend_y=11, color=RGB_WHITE
 	createvisualtask AnimTask_ShakeMon2, 2, ANIM_ATTACKER, 1, 0, 32, 1
 	call EndureEffect
 	delay 8
@@ -7374,7 +7371,7 @@ Move_BIDE: @ 81D1B99
 	end
 BideSetUp:
 	loopsewithpan SE_M_TAKE_DOWN, SOUND_PAN_ATTACKER, 9, 2
-	blend_color_cycle selector=F_PAL_ATTACKER, delay=2, num_blends=2, initial_blend_y=0, target_blend_y=11, color=RGB_RED
+	blend_color_cycle priority=2, selector=F_PAL_ATTACKER, delay=2, num_blends=2, initial_blend_y=0, target_blend_y=11, color=RGB_RED
 	createvisualtask AnimTask_ShakeMon2, 2, ANIM_ATTACKER, 1, 0, 32, 1
 	waitforvisualfinish
 	end
@@ -7391,13 +7388,13 @@ BideUnleash:
 	createvisualtask AnimTask_ShakeMonInPlace, 2, ANIM_ATTACKER, 2, 0, 12, 1
 	createvisualtask AnimTask_ShakeMon2, 2, ANIM_TARGET, 3, 0, 16, 1
 	playsewithpan SE_M_COMET_PUNCH, SOUND_PAN_TARGET
-	create_basic_hitsplat_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=1, x=18, y=-8, relative_to=ANIM_TARGET, animation=1
+	create_basic_hitsplat_sprite ANIM_ATTACKER, 1, x=18, y=-8, relative_to=ANIM_TARGET, animation=1
 	delay 5
 	playsewithpan SE_M_COMET_PUNCH, SOUND_PAN_TARGET
-	create_basic_hitsplat_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=1, x=-18, y=8, relative_to=ANIM_TARGET, animation=1
+	create_basic_hitsplat_sprite ANIM_ATTACKER, 1, x=-18, y=8, relative_to=ANIM_TARGET, animation=1
 	delay 5
 	playsewithpan SE_M_COMET_PUNCH, SOUND_PAN_TARGET
-	create_basic_hitsplat_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=1, x=-8, y=-5, relative_to=ANIM_TARGET, animation=1
+	create_basic_hitsplat_sprite ANIM_ATTACKER, 1, x=-8, y=-5, relative_to=ANIM_TARGET, animation=1
 	waitforvisualfinish
 	delay 5
 	createsprite gSlideMonToOriginalPosSpriteTemplate, ANIM_ATTACKER, 2, 0, 0, 7
@@ -7436,11 +7433,11 @@ Move_STRING_SHOT: @ 81D1C98
 	call StringShotThread
 	waitforvisualfinish
 	playsewithpan SE_M_STRING_SHOT2, SOUND_PAN_TARGET
-	create_string_wrap_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=0, y=10
+	create_string_wrap_sprite ANIM_TARGET, 2, x=0, y=10
 	delay 4
-	create_string_wrap_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=0, y=-2
+	create_string_wrap_sprite ANIM_TARGET, 2, x=0, y=-2
 	delay 4
-	create_string_wrap_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=0, y=22
+	create_string_wrap_sprite ANIM_TARGET, 2, x=0, y=22
 	waitforvisualfinish
 	clearmonbg ANIM_DEF_PARTNER
 	delay 1
@@ -7448,7 +7445,7 @@ Move_STRING_SHOT: @ 81D1C98
 	simple_palette_blend unused_subpriority_offset=5, selector=F_PAL_BG, delay=2, initial_blend_y=9, target_blend_y=0, color=RGB_BLACK
 	end
 StringShotThread:
-	create_web_thread_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=20, y=0, unk2=512, amplitude=20, targets_both=TRUE
+	create_web_thread_sprite ANIM_TARGET, 2, x=20, y=0, unk2=512, amplitude=20, targets_both=TRUE
 	delay 1
 	return
 
@@ -7484,7 +7481,7 @@ Move_SPIDER_WEB: @ 81D1D6A
 	simple_palette_blend unused_subpriority_offset=5, selector=F_PAL_BG, delay=2, initial_blend_y=9, target_blend_y=0, color=RGB_BLACK
 	end
 SpiderWebThread:
-	create_web_thread_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=20, y=0, unk2=512, amplitude=20, targets_both=FALSE
+	create_web_thread_sprite ANIM_TARGET, 2, x=20, y=0, unk2=512, amplitude=20, targets_both=FALSE
 	delay 1
 	return
 
@@ -7546,7 +7543,7 @@ Move_RECOVER: @ 81D1F1F
 	monbg ANIM_ATK_PARTNER
 	setalpha 12, 8
 	loopsewithpan SE_M_MEGA_KICK, SOUND_PAN_ATTACKER, 13, 3
-	blend_color_cycle selector=F_PAL_ATTACKER, delay=0, num_blends=6, initial_blend_y=0, target_blend_y=11, color=RGB(31, 31, 11)
+	blend_color_cycle priority=2, selector=F_PAL_ATTACKER, delay=0, num_blends=6, initial_blend_y=0, target_blend_y=11, color=RGB(31, 31, 11)
 	call RecoverAbsorbEffect
 	call RecoverAbsorbEffect
 	call RecoverAbsorbEffect
@@ -7558,19 +7555,19 @@ Move_RECOVER: @ 81D1F1F
 	waitforvisualfinish
 	end
 RecoverAbsorbEffect:
-	create_power_absorption_orb_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, x=40, y=-10, duration=13
+	create_power_absorption_orb_sprite ANIM_ATTACKER, 2, x=40, y=-10, duration=13
 	delay 3
-	create_power_absorption_orb_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, x=-35, y=-10, duration=13
+	create_power_absorption_orb_sprite ANIM_ATTACKER, 2, x=-35, y=-10, duration=13
 	delay 3
-	create_power_absorption_orb_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, x=15, y=-40, duration=13
+	create_power_absorption_orb_sprite ANIM_ATTACKER, 2, x=15, y=-40, duration=13
 	delay 3
-	create_power_absorption_orb_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, x=-10, y=-32, duration=13
+	create_power_absorption_orb_sprite ANIM_ATTACKER, 2, x=-10, y=-32, duration=13
 	delay 3
-	create_power_absorption_orb_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, x=25, y=-20, duration=13
+	create_power_absorption_orb_sprite ANIM_ATTACKER, 2, x=25, y=-20, duration=13
 	delay 3
-	create_power_absorption_orb_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, x=-40, y=-20, duration=13
+	create_power_absorption_orb_sprite ANIM_ATTACKER, 2, x=-40, y=-20, duration=13
 	delay 3
-	create_power_absorption_orb_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, x=5, y=-40, duration=13
+	create_power_absorption_orb_sprite ANIM_ATTACKER, 2, x=5, y=-40, duration=13
 	delay 3
 	return
 
@@ -7581,12 +7578,12 @@ Move_MIMIC: @ 81D1FC9
 	panse SE_M_MINIMIZE, SOUND_PAN_TARGET, SOUND_PAN_ATTACKER, -3, 0
 	shrink_target_copy unk0=128, unk1=24
 	delay 15
-	create_mimic_orb_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, initial_x=-12, initial_y=24
+	create_mimic_orb_sprite ANIM_TARGET, 2, initial_x=-12, initial_y=24
 	delay 10
 	setarg ARG_RET_ID, ANIM_ARG_END
 	waitforvisualfinish
 	playsewithpan SE_M_TAKE_DOWN, SOUND_PAN_ATTACKER
-	blend_color_cycle selector=F_PAL_ATTACKER, delay=0, num_blends=2, initial_blend_y=0, target_blend_y=11, color=RGB_WHITE
+	blend_color_cycle priority=2, selector=F_PAL_ATTACKER, delay=0, num_blends=2, initial_blend_y=0, target_blend_y=11, color=RGB_WHITE
 	waitforvisualfinish
 	clearmonbg_static ANIM_DEF_PARTNER
 	blendoff
@@ -7595,12 +7592,12 @@ Move_MIMIC: @ 81D1FC9
 Move_CONSTRICT: @ 81D2013
 	loadspritegfx ANIM_TAG_TENDRILS
 	loopsewithpan SE_M_SCRATCH, SOUND_PAN_TARGET, 6, 4
-	create_constrict_binding_sprite anim_battler=ANIM_TARGET, subpriority_offset=4, initial_x=0, initial_y=16, affine_animation=0, squeezes=2
+	create_constrict_binding_sprite ANIM_TARGET, 4, initial_x=0, initial_y=16, affine_animation=0, squeezes=2
 	delay 7
-	create_constrict_binding_sprite anim_battler=ANIM_TARGET, subpriority_offset=3, initial_x=0, initial_y=0, affine_animation=0, squeezes=2
-	create_constrict_binding_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, initial_x=0, initial_y=8, affine_animation=1, squeezes=2
+	create_constrict_binding_sprite ANIM_TARGET, 3, initial_x=0, initial_y=0, affine_animation=0, squeezes=2
+	create_constrict_binding_sprite ANIM_TARGET, 2, initial_x=0, initial_y=8, affine_animation=1, squeezes=2
 	delay 7
-	create_constrict_binding_sprite anim_battler=ANIM_TARGET, subpriority_offset=3, initial_x=0, initial_y=-8, affine_animation=1, squeezes=2
+	create_constrict_binding_sprite ANIM_TARGET, 3, initial_x=0, initial_y=-8, affine_animation=1, squeezes=2
 	delay 8
 	createvisualtask AnimTask_ShakeMon2, 2, ANIM_TARGET, 3, 0, 6, 1
 	delay 20
@@ -7803,28 +7800,28 @@ Move_FURY_SWIPES: @ 81D24F6
 Move_INGRAIN: @ 81D255A
 	loadspritegfx ANIM_TAG_ROOTS
 	loadspritegfx ANIM_TAG_ORBS
-	create_ingrain_root_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, offset_x=16, offset_y=26, subpriority=29, animation=2, duration=150
+	create_ingrain_root_sprite ANIM_ATTACKER, 2, offset_x=16, offset_y=26, subpriority=29, animation=2, duration=150
 	playsewithpan SE_M_SCRATCH, SOUND_PAN_ATTACKER
 	delay 10
-	create_ingrain_root_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, offset_x=-32, offset_y=20, subpriority=31, animation=1, duration=140
+	create_ingrain_root_sprite ANIM_ATTACKER, 2, offset_x=-32, offset_y=20, subpriority=31, animation=1, duration=140
 	playsewithpan SE_M_SCRATCH, SOUND_PAN_ATTACKER
 	delay 10
-	create_ingrain_root_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, offset_x=32, offset_y=22, subpriority=31, animation=0, duration=130
+	create_ingrain_root_sprite ANIM_ATTACKER, 2, offset_x=32, offset_y=22, subpriority=31, animation=0, duration=130
 	playsewithpan SE_M_SCRATCH, SOUND_PAN_ATTACKER
 	delay 10
-	create_ingrain_root_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, offset_x=-16, offset_y=25, subpriority=29, animation=3, duration=120
+	create_ingrain_root_sprite ANIM_ATTACKER, 2, offset_x=-16, offset_y=25, subpriority=29, animation=3, duration=120
 	playsewithpan SE_M_SCRATCH, SOUND_PAN_ATTACKER
 	delay 40
-	create_ingrain_orb_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=3, initial_x=32, initial_y=26, velocity_x=-1, wave_amplitude=3, duration=30
+	create_ingrain_orb_sprite ANIM_ATTACKER, 3, initial_x=32, initial_y=26, velocity_x=-1, wave_amplitude=3, duration=30
 	delay 5
 	playsewithpan SE_M_BUBBLE3, SOUND_PAN_ATTACKER
 	delay 5
-	create_ingrain_orb_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=3, initial_x=-48, initial_y=20, velocity_x=1, wave_amplitude=2, duration=30
+	create_ingrain_orb_sprite ANIM_ATTACKER, 3, initial_x=-48, initial_y=20, velocity_x=1, wave_amplitude=2, duration=30
 	playsewithpan SE_M_BUBBLE3, SOUND_PAN_ATTACKER
 	delay 5
 	playsewithpan SE_M_BUBBLE3, SOUND_PAN_ATTACKER
 	delay 5
-	create_ingrain_orb_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=3, initial_x=48, initial_y=26, velocity_x=-2, wave_amplitude=3, duration=18
+	create_ingrain_orb_sprite ANIM_ATTACKER, 3, initial_x=48, initial_y=26, velocity_x=-2, wave_amplitude=3, duration=18
 	playsewithpan SE_M_BUBBLE3, SOUND_PAN_ATTACKER
 	delay 10
 	waitforvisualfinish
@@ -7833,7 +7830,7 @@ Move_INGRAIN: @ 81D255A
 Move_PRESENT: @ 81D260B
 	loadspritegfx ANIM_TAG_ITEM_BAG
 	createvisualtask AnimTask_IsHealingMove, 2
-	create_present_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, initial_x=0, initial_y=-5, unk2=10, unk3=2, unk4=-1
+	create_present_sprite ANIM_TARGET, 2, initial_x=0, initial_y=-5, unk2=10, unk3=2, unk4=-1
 	playsewithpan SE_M_TAIL_WHIP, SOUND_PAN_ATTACKER
 	delay 14
 	playsewithpan SE_M_BUBBLE2, SOUND_PAN_ATTACKER
@@ -7866,23 +7863,23 @@ PresentHeal:
 	loadspritegfx ANIM_TAG_GREEN_SPARKLE
 	loadspritegfx ANIM_TAG_BLUE_STAR
 	playsewithpan SE_M_MORNING_SUN, SOUND_PAN_TARGET
-	create_present_heal_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=4, initial_x=-16, initial_y=32, velocity_y=-3
+	create_present_heal_particle_sprite ANIM_TARGET, 4, initial_x=-16, initial_y=32, velocity_y=-3
 	delay 3
-	create_present_heal_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=4, initial_x=16, initial_y=32, velocity_y=-3, unused3=-1
+	create_present_heal_particle_sprite ANIM_TARGET, 4, initial_x=16, initial_y=32, velocity_y=-3, unused3=-1
 	delay 3
-	create_present_heal_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=4, initial_x=32, initial_y=32, velocity_y=-3
+	create_present_heal_particle_sprite ANIM_TARGET, 4, initial_x=32, initial_y=32, velocity_y=-3
 	delay 3
-	create_present_heal_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=4, initial_x=-32, initial_y=32, velocity_y=-3
+	create_present_heal_particle_sprite ANIM_TARGET, 4, initial_x=-32, initial_y=32, velocity_y=-3
 	delay 3
-	create_present_heal_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=4, initial_x=0, initial_y=32, velocity_y=-3
+	create_present_heal_particle_sprite ANIM_TARGET, 4, initial_x=0, initial_y=32, velocity_y=-3
 	delay 3
-	create_present_heal_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=4, initial_x=-8, initial_y=32, velocity_y=-3
+	create_present_heal_particle_sprite ANIM_TARGET, 4, initial_x=-8, initial_y=32, velocity_y=-3
 	delay 3
-	create_present_heal_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=4, initial_x=-8, initial_y=32, velocity_y=-3
+	create_present_heal_particle_sprite ANIM_TARGET, 4, initial_x=-8, initial_y=32, velocity_y=-3
 	delay 3
-	create_present_heal_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=4, initial_x=24, initial_y=32, velocity_y=-3
+	create_present_heal_particle_sprite ANIM_TARGET, 4, initial_x=24, initial_y=32, velocity_y=-3
 	delay 3
-	create_present_heal_particle_sprite anim_battler=ANIM_TARGET, subpriority_offset=4, initial_x=-24, initial_y=32, velocity_y=-3
+	create_present_heal_particle_sprite ANIM_TARGET, 4, initial_x=-24, initial_y=32, velocity_y=-3
 	waitforvisualfinish
 	waitsound
 	call HealingEffect2
@@ -7891,7 +7888,7 @@ PresentHeal:
 Move_BATON_PASS: @ 81D2762
 	loadspritegfx ANIM_TAG_POKEBALL
 	playsewithpan SE_M_BATON_PASS, SOUND_PAN_ATTACKER
-	blend_color_cycle selector=F_PAL_BG | F_PAL_BATTLERS, delay=1, num_blends=2, initial_blend_y=0, target_blend_y=11, color=RGB(31, 22, 30)
+	blend_color_cycle priority=2, selector=F_PAL_BG | F_PAL_BATTLERS, delay=1, num_blends=2, initial_blend_y=0, target_blend_y=11, color=RGB(31, 22, 30)
 	createsprite gBatonPassPokeballSpriteTemplate, ANIM_ATTACKER, 2
 	end
 
@@ -7915,7 +7912,7 @@ Move_PERISH_SONG: @ 81D2784
 	createsprite gPerishSongMusicNoteSpriteTemplate, ANIM_ATTACKER, 4, 15, 0, 240
 	createsprite gPerishSongMusicNote2SpriteTemplate, ANIM_ATTACKER, 4, 15, 0, 0
 	delay 20
-	panse SE_M_PERISH_SONG, SOUND_PAN_ATTACKER, SOUND_PAN_TARGET, 2, 0
+	panse SE_M_PERISH_SONG, SOUND_PAN_ATTACKER, SOUND_PAN_TARGET, +2, 0
 	delay 80
 	simple_palette_blend selector=F_PAL_BG, delay=3, initial_blend_y=0, target_blend_y=16, color=RGB_BLACK
 	set_grayscale_pal battler=ANIM_PLAYER_LEFT
@@ -8092,8 +8089,8 @@ Move_ENCORE: @ 81D2C41
 Move_TRICK: @ 81D2CE8
 	loadspritegfx ANIM_TAG_ITEM_BAG
 	loadspritegfx ANIM_TAG_SPEED_DUST
-	create_trick_bag_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, initial_y=-40, wave_offset=80
-	create_trick_bag_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, initial_y=-40, wave_offset=208
+	create_trick_bag_sprite ANIM_ATTACKER, 2, initial_y=-40, wave_offset=80
+	create_trick_bag_sprite ANIM_ATTACKER, 2, initial_y=-40, wave_offset=208
 	delay 16
 	playsewithpan SE_M_SKETCH, 0
 	createvisualtask AnimTask_StretchTargetUp, 3
@@ -8136,7 +8133,7 @@ Move_WISH: @ 81D2D66
 Move_STOCKPILE: @ 81D2DAE
 	loadspritegfx ANIM_TAG_GRAY_ORB
 	playsewithpan SE_M_MEGA_KICK, SOUND_PAN_ATTACKER
-	blend_color_cycle selector=F_PAL_ATTACKER, delay=8, num_blends=1, initial_blend_y=0, target_blend_y=12, color=RGB_WHITE
+	blend_color_cycle priority=2, selector=F_PAL_ATTACKER, delay=8, num_blends=1, initial_blend_y=0, target_blend_y=12, color=RGB_WHITE
 	createvisualtask AnimTask_StockpileDeformMon, 5
 	call StockpileAbsorb
 	call StockpileAbsorb
@@ -8144,21 +8141,21 @@ Move_STOCKPILE: @ 81D2DAE
 	simple_palette_blend selector=F_PAL_ATTACKER, delay=0, initial_blend_y=12, target_blend_y=0, color=RGB_WHITE
 	end
 StockpileAbsorb:
-	create_stockpile_absorption_orb_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, x=55, y=55, duration=13
+	create_stockpile_absorption_orb_sprite ANIM_ATTACKER, 2, x=55, y=55, duration=13
 	delay 1
-	create_stockpile_absorption_orb_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, x=-55, y=-55, duration=13
+	create_stockpile_absorption_orb_sprite ANIM_ATTACKER, 2, x=-55, y=-55, duration=13
 	delay 1
-	create_stockpile_absorption_orb_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, x=0, y=55, duration=13
+	create_stockpile_absorption_orb_sprite ANIM_ATTACKER, 2, x=0, y=55, duration=13
 	delay 1
-	create_stockpile_absorption_orb_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, x=0, y=-55, duration=13
+	create_stockpile_absorption_orb_sprite ANIM_ATTACKER, 2, x=0, y=-55, duration=13
 	delay 1
-	create_stockpile_absorption_orb_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, x=55, y=-34, duration=13
+	create_stockpile_absorption_orb_sprite ANIM_ATTACKER, 2, x=55, y=-34, duration=13
 	delay 1
-	create_stockpile_absorption_orb_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, x=55, y=34, duration=13
+	create_stockpile_absorption_orb_sprite ANIM_ATTACKER, 2, x=55, y=34, duration=13
 	delay 1
-	create_stockpile_absorption_orb_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, x=-55, y=-34, duration=13
+	create_stockpile_absorption_orb_sprite ANIM_ATTACKER, 2, x=-55, y=-34, duration=13
 	delay 1
-	create_stockpile_absorption_orb_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, x=-55, y=34, duration=13
+	create_stockpile_absorption_orb_sprite ANIM_ATTACKER, 2, x=-55, y=34, duration=13
 	delay 1
 	return
 
@@ -8186,10 +8183,10 @@ SpitUpContinue:
 	delay 5
 	createvisualtask AnimTask_ShakeTargetBasedOnMovePowerOrDmg, 2, FALSE, 1, 8, 1, 0
 	playsewithpan SE_M_DOUBLE_SLAP, SOUND_PAN_TARGET
-	create_flashing_hitsplat_sprite anim_battler=ANIM_TARGET, subpriority_offset=3, x=-12, y=10, relative_to=ANIM_TARGET, animation=1
+	create_flashing_hitsplat_sprite ANIM_TARGET, 3, x=-12, y=10, relative_to=ANIM_TARGET, animation=1
 	delay 5
 	playsewithpan SE_M_DOUBLE_SLAP, SOUND_PAN_TARGET
-	create_flashing_hitsplat_sprite anim_battler=ANIM_TARGET, subpriority_offset=3, x=12, y=-10, relative_to=ANIM_TARGET, animation=1
+	create_flashing_hitsplat_sprite ANIM_TARGET, 3, x=12, y=-10, relative_to=ANIM_TARGET, animation=1
 	waitforvisualfinish
 	end
 SpitUpStrong:
@@ -8295,7 +8292,7 @@ Move_SWEET_SCENT: @ 81D3100
 	call SweetScentEffect
 	createsprite gSweetScentPetalSpriteTemplate, ANIM_ATTACKER, 2, 55, 0
 	setpan SOUND_PAN_TARGET
-	blend_color_cycle selector=F_PAL_DEF_SIDE, delay=1, num_blends=5, initial_blend_y=5, target_blend_y=13, color=RGB(31, 21, 21)
+	blend_color_cycle priority=2, selector=F_PAL_DEF_SIDE, delay=1, num_blends=5, initial_blend_y=5, target_blend_y=13, color=RGB(31, 21, 21)
 	call SweetScentEffect
 	waitforvisualfinish
 	end
@@ -8369,8 +8366,8 @@ Move_HYPER_BEAM: @ 81D31EA
 	simple_palette_blend selector=F_PAL_BG, delay=4, initial_blend_y=16, target_blend_y=0, color=RGB_BLACK
 	end
 HyperBeamOrbs:
-	create_hyper_beam_orb_sprite anim_battler=ANIM_TARGET, subpriority_offset=2
-	create_hyper_beam_orb_sprite anim_battler=ANIM_TARGET, subpriority_offset=2
+	create_hyper_beam_orb_sprite ANIM_TARGET, 2
+	create_hyper_beam_orb_sprite ANIM_TARGET, 2
 	delay 1
 	return
 
@@ -8459,10 +8456,10 @@ Move_BLAZE_KICK: @ 81D34C8
 	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_TARGET, 2, 0, 7, RGB_WHITE
 	delay 30
 	playsewithpan SE_M_FIRE_PUNCH, SOUND_PAN_TARGET
-	create_basic_hitsplat_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=0, y=0, relative_to=ANIM_TARGET, animation=0
+	create_basic_hitsplat_sprite ANIM_TARGET, 2, x=0, y=0, relative_to=ANIM_TARGET, animation=0
 	createvisualtask AnimTask_ShakeMon2, 2, ANIM_TARGET, 3, 0, 14, 1
 	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_TARGET, 2, 0, 0, RGB_WHITE
-	complex_palette_blend selector=F_PAL_BG | F_PAL_BATTLERS, delay=3, num_blends=1, color1=RGB_BLACK, blend_y1=8, color2=RGB_BLACK, blend_y2=0
+	complex_palette_blend unused_anim_battler=ANIM_ATTACKER, unused_subpriority_offset=2, selector=F_PAL_BG | F_PAL_BATTLERS, delay=3, num_blends=1, color1=RGB_BLACK, blend_y1=8, color2=RGB_BLACK, blend_y2=0
 	call FireSpreadEffect
 	waitforvisualfinish
 	clearmonbg ANIM_TARGET
@@ -8553,14 +8550,14 @@ ArmThrustContinue:
 	blendoff
 	end
 ArmThrustRight:
-	create_basic_hitsplat_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=8, y=0, relative_to=ANIM_TARGET, animation=2
+	create_basic_hitsplat_sprite ANIM_TARGET, 2, x=8, y=0, relative_to=ANIM_TARGET, animation=2
 	goto ArmThrustContinue
 ArmThrustLeft:
-	create_basic_hitsplat_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=-8, y=0, relative_to=ANIM_TARGET, animation=2
+	create_basic_hitsplat_sprite ANIM_TARGET, 2, x=-8, y=0, relative_to=ANIM_TARGET, animation=2
 	goto ArmThrustContinue
 
 Move_MUDDY_WATER: @ 81D3764
-	panse SE_M_WHIRLPOOL, SOUND_PAN_ATTACKER, SOUND_PAN_TARGET, 2, 0
+	panse SE_M_WHIRLPOOL, SOUND_PAN_ATTACKER, SOUND_PAN_TARGET, +2, 0
 	create_surf_wave palette=ANIM_SURF_PAL_MUDDY_WATER
 	waitforvisualfinish
 	end
@@ -8602,8 +8599,8 @@ Move_DRAGON_CLAW: @ 81D380C
 	createsprite gFireSpinSpriteTemplate, ANIM_ATTACKER, 2, 0, 28, 528, 30, 13, 50, ANIM_ATTACKER
 	delay 2
 	createvisualtask SoundTask_PlaySE1WithPanning, 5, SE_M_RAZOR_WIND, SOUND_PAN_TARGET
-	create_claw_slash_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=-10, y=-10, animation=0
-	create_claw_slash_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=-10, y=10, animation=0
+	create_claw_slash_sprite ANIM_TARGET, 2, x=-10, y=-10, animation=0
+	create_claw_slash_sprite ANIM_TARGET, 2, x=-10, y=10, animation=0
 	shake_mon_or_platform velocity=-4, shake_timer=1, shake_duration=10, type=SHAKE_MON_Y, battler_selector=SHAKE_MON_TARGET
 	createsprite gFireSpinSpriteTemplate, ANIM_ATTACKER, 2, 0, 32, 480, 20, 16, -46, ANIM_ATTACKER
 	delay 2
@@ -8615,8 +8612,8 @@ Move_DRAGON_CLAW: @ 81D380C
 	createsprite gFireSpinSpriteTemplate, ANIM_ATTACKER, 2, 0, 28, 512, 25, 16, 46, ANIM_ATTACKER
 	delay 2
 	createvisualtask SoundTask_PlaySE1WithPanning, 5, SE_M_RAZOR_WIND, SOUND_PAN_TARGET
-	create_claw_slash_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=10, y=-10, animation=1
-	create_claw_slash_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=10, y=10, animation=1
+	create_claw_slash_sprite ANIM_TARGET, 2, x=10, y=-10, animation=1
+	create_claw_slash_sprite ANIM_TARGET, 2, x=10, y=10, animation=1
 	shake_mon_or_platform velocity=-4, shake_timer=1, shake_duration=10, type=SHAKE_MON_Y, battler_selector=SHAKE_MON_TARGET
 	createsprite gFireSpinSpriteTemplate, ANIM_ATTACKER, 2, 0, 33, 464, 30, 15, -50, ANIM_ATTACKER
 	delay 2
@@ -8648,8 +8645,6 @@ DragonClawFireSpiral:
 	createsprite gFireSpinSpriteTemplate, ANIM_ATTACKER, 2, 0, 33, 464, 30, 15, -50, ANIM_ATTACKER
 	delay 2
 	return
-
-Unknown_81D3A74: @ 81D3A74
 	end
 
 Move_MUD_SHOT: @ 81D3A75
@@ -8660,7 +8655,7 @@ Move_MUD_SHOT: @ 81D3A75
 	createvisualtask AnimTask_ShakeMon, 5, ANIM_ATTACKER, 0, 2, 46, 1
 	delay 6
 	createvisualtask AnimTask_StartSinAnimTimer, 5, 100
-	panse SE_M_WHIRLPOOL, SOUND_PAN_ATTACKER, SOUND_PAN_TARGET, 1, 0
+	panse SE_M_WHIRLPOOL, SOUND_PAN_ATTACKER, SOUND_PAN_TARGET, +1, 0
 	call MudShotOrbs
 	call MudShotOrbs
 	call MudShotOrbs
@@ -8688,7 +8683,7 @@ Move_METEOR_MASH: @ 81D3B12
 	loadspritegfx ANIM_TAG_GOLD_STARS
 	loadspritegfx ANIM_TAG_IMPACT
 	loadspritegfx ANIM_TAG_HANDS_AND_FEET
-	panse SE_M_BARRIER, SOUND_PAN_ATTACKER, SOUND_PAN_TARGET, 3, 0
+	panse SE_M_BARRIER, SOUND_PAN_ATTACKER, SOUND_PAN_TARGET, +3, 0
 	fadetobg BG_COSMIC
 	waitbgfadein
 	waitforvisualfinish
@@ -8700,7 +8695,7 @@ Move_METEOR_MASH: @ 81D3B12
 	createsprite gMeteorMashStarSpriteTemplate, ANIM_TARGET, 3, -80, -64, 40, 32, 30
 	delay 20
 	playsewithpan SE_M_VITAL_THROW2, SOUND_PAN_TARGET
-	create_basic_hitsplat_sprite anim_battler=ANIM_TARGET, subpriority_offset=3, x=0, y=0, relative_to=ANIM_TARGET, animation=1
+	create_basic_hitsplat_sprite ANIM_TARGET, 3, x=0, y=0, relative_to=ANIM_TARGET, animation=1
 	createvisualtask AnimTask_ShakeMon2, 2, ANIM_TARGET, 5, 0, 20, 1
 	waitforvisualfinish
 	delay 10
@@ -8716,7 +8711,7 @@ Move_REVENGE: @ 81D3B99
 	playsewithpan SE_M_TAKE_DOWN, SOUND_PAN_ATTACKER
 	createsprite gRevengeSmallScratchSpriteTemplate, ANIM_ATTACKER, 2, 10, -10
 	waitforvisualfinish
-	blend_color_cycle selector=F_PAL_ATTACKER, delay=0, num_blends=4, initial_blend_y=2, target_blend_y=8, color=RGB_RED
+	blend_color_cycle priority=2, selector=F_PAL_ATTACKER, delay=0, num_blends=4, initial_blend_y=2, target_blend_y=8, color=RGB_RED
 	waitforvisualfinish
 	unloadspritegfx ANIM_TAG_PURPLE_SCRATCH
 	loadspritegfx ANIM_TAG_PURPLE_SWIPE
@@ -8728,10 +8723,10 @@ Move_REVENGE: @ 81D3B99
 	unloadspritegfx ANIM_TAG_PURPLE_SWIPE
 	loadspritegfx ANIM_TAG_IMPACT
 	createvisualtask AnimTask_ShakeMon2, 2, ANIM_TARGET, 3, 0, 10, 1
-	create_persist_hitsplat_sprite anim_battler=ANIM_TARGET, subpriority_offset=3, x=-10, y=-8, relative_to=ANIM_TARGET, animation=1, duration=8
+	create_persist_hitsplat_sprite ANIM_TARGET, 3, x=-10, y=-8, relative_to=ANIM_TARGET, animation=1, duration=8
 	playsewithpan SE_M_VITAL_THROW2, SOUND_PAN_TARGET
 	delay 8
-	create_persist_hitsplat_sprite anim_battler=ANIM_TARGET, subpriority_offset=3, x=10, y=8, relative_to=ANIM_TARGET, animation=1, duration=8
+	create_persist_hitsplat_sprite ANIM_TARGET, 3, x=10, y=8, relative_to=ANIM_TARGET, animation=1, duration=8
 	playsewithpan SE_M_MEGA_KICK2, SOUND_PAN_TARGET
 	waitforvisualfinish
 	clearmonbg ANIM_TARGET
@@ -8746,7 +8741,7 @@ Move_POISON_FANG: @ 81D3C30
 	delay 10
 	createvisualtask AnimTask_ShakeMon, 3, ANIM_TARGET, 3, 0, 10, 1
 	waitforvisualfinish
-	blend_color_cycle selector=F_PAL_TARGET, delay=0, num_blends=4, initial_blend_y=0, target_blend_y=12, color=RGB(26, 0, 26)
+	blend_color_cycle priority=2, selector=F_PAL_TARGET, delay=0, num_blends=4, initial_blend_y=0, target_blend_y=12, color=RGB(26, 0, 26)
 	call PoisonBubblesEffect
 	waitforvisualfinish
 	end
@@ -8764,50 +8759,50 @@ Move_FRENZY_PLANT: @ 81D3C7B
 	setalpha 12, 8
 	simple_palette_blend unused_subpriority_offset=0, selector=F_PAL_BG, delay=2, initial_blend_y=0, target_blend_y=5, color=RGB_BLACK
 	waitforvisualfinish
-	create_frenzy_plant_root_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, interpolate_percent=10, offset_x=8, offset_y=2, subpriority=30, animation=0, duration=100
+	create_frenzy_plant_root_sprite ANIM_ATTACKER, 2, interpolate_percent=10, offset_x=8, offset_y=2, subpriority=30, animation=0, duration=100
 	playsewithpan SE_M_SCRATCH, SOUND_PAN_ATTACKER
 	delay 5
-	create_frenzy_plant_root_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, interpolate_percent=20, offset_x=-8, offset_y=-2, subpriority=30, animation=1, duration=95
+	create_frenzy_plant_root_sprite ANIM_ATTACKER, 2, interpolate_percent=20, offset_x=-8, offset_y=-2, subpriority=30, animation=1, duration=95
 	playsewithpan SE_M_SCRATCH, -43
 	delay 5
-	create_frenzy_plant_root_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, interpolate_percent=30, offset_x=8, offset_y=-4, subpriority=30, animation=0, duration=90
+	create_frenzy_plant_root_sprite ANIM_ATTACKER, 2, interpolate_percent=30, offset_x=8, offset_y=-4, subpriority=30, animation=0, duration=90
 	playsewithpan SE_M_SCRATCH, -22
 	delay 5
-	create_frenzy_plant_root_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, interpolate_percent=40, offset_x=-8, offset_y=4, subpriority=30, animation=1, duration=85
+	create_frenzy_plant_root_sprite ANIM_ATTACKER, 2, interpolate_percent=40, offset_x=-8, offset_y=4, subpriority=30, animation=1, duration=85
 	playsewithpan SE_M_SCRATCH, 0
 	delay 5
-	create_frenzy_plant_root_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, interpolate_percent=50, offset_x=8, offset_y=0, subpriority=30, animation=0, duration=85
-	playsewithpan SE_M_SCRATCH, 21
+	create_frenzy_plant_root_sprite ANIM_ATTACKER, 2, interpolate_percent=50, offset_x=8, offset_y=0, subpriority=30, animation=0, duration=85
+	playsewithpan SE_M_SCRATCH, +21
 	delay 5
-	create_frenzy_plant_root_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, interpolate_percent=60, offset_x=-8, offset_y=-2, subpriority=30, animation=1, duration=85
-	playsewithpan SE_M_SCRATCH, 42
+	create_frenzy_plant_root_sprite ANIM_ATTACKER, 2, interpolate_percent=60, offset_x=-8, offset_y=-2, subpriority=30, animation=1, duration=85
+	playsewithpan SE_M_SCRATCH, +42
 	delay 5
-	create_frenzy_plant_root_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, interpolate_percent=75, offset_x=8, offset_y=0, subpriority=30, animation=0, duration=85
+	create_frenzy_plant_root_sprite ANIM_ATTACKER, 2, interpolate_percent=75, offset_x=8, offset_y=0, subpriority=30, animation=0, duration=85
 	playsewithpan SE_M_SCRATCH, SOUND_PAN_TARGET
 	delay 5
-	create_frenzy_plant_root_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, interpolate_percent=85, offset_x=16, offset_y=6, subpriority=30, animation=3, duration=80
+	create_frenzy_plant_root_sprite ANIM_ATTACKER, 2, interpolate_percent=85, offset_x=16, offset_y=6, subpriority=30, animation=3, duration=80
 	playsewithpan SE_M_SCRATCH, SOUND_PAN_TARGET
 	delay 5
-	create_frenzy_plant_root_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, interpolate_percent=85, offset_x=-16, offset_y=-6, subpriority=30, animation=2, duration=75
+	create_frenzy_plant_root_sprite ANIM_ATTACKER, 2, interpolate_percent=85, offset_x=-16, offset_y=-6, subpriority=30, animation=2, duration=75
 	playsewithpan SE_M_SCRATCH, SOUND_PAN_TARGET
 	delay 5
-	create_basic_hitsplat_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, x=-10, y=-10, relative_to=ANIM_TARGET, animation=3
+	create_basic_hitsplat_sprite ANIM_ATTACKER, 2, x=-10, y=-10, relative_to=ANIM_TARGET, animation=3
 	playsewithpan SE_M_DOUBLE_SLAP, SOUND_PAN_TARGET
 	createvisualtask AnimTask_ShakeMon, 3, ANIM_TARGET, 8, 0, 20, 1
 	delay 3
-	create_basic_hitsplat_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, x=10, y=8, relative_to=ANIM_TARGET, animation=3
+	create_basic_hitsplat_sprite ANIM_ATTACKER, 2, x=10, y=8, relative_to=ANIM_TARGET, animation=3
 	playsewithpan SE_M_DOUBLE_SLAP, SOUND_PAN_TARGET
 	delay 3
-	create_basic_hitsplat_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, x=10, y=-3, relative_to=ANIM_TARGET, animation=2
+	create_basic_hitsplat_sprite ANIM_ATTACKER, 2, x=10, y=-3, relative_to=ANIM_TARGET, animation=2
 	playsewithpan SE_M_DOUBLE_SLAP, SOUND_PAN_TARGET
 	delay 3
-	create_basic_hitsplat_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, x=-3, y=1, relative_to=ANIM_TARGET, animation=2
+	create_basic_hitsplat_sprite ANIM_ATTACKER, 2, x=-3, y=1, relative_to=ANIM_TARGET, animation=2
 	playsewithpan SE_M_DOUBLE_SLAP, SOUND_PAN_TARGET
 	delay 2
-	create_basic_hitsplat_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, x=-10, y=1, relative_to=ANIM_TARGET, animation=1
+	create_basic_hitsplat_sprite ANIM_ATTACKER, 2, x=-10, y=1, relative_to=ANIM_TARGET, animation=1
 	playsewithpan SE_M_DOUBLE_SLAP, SOUND_PAN_TARGET
 	delay 2
-	create_basic_hitsplat_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, x=0, y=10, relative_to=ANIM_TARGET, animation=1
+	create_basic_hitsplat_sprite ANIM_ATTACKER, 2, x=0, y=10, relative_to=ANIM_TARGET, animation=1
 	playsewithpan SE_M_DOUBLE_SLAP, SOUND_PAN_TARGET
 	waitforvisualfinish
 	simple_palette_blend unused_subpriority_offset=0, selector=F_PAL_BG, delay=2, initial_blend_y=5, target_blend_y=0, color=RGB_BLACK
@@ -8831,7 +8826,7 @@ Move_METAL_SOUND: @ 81D3E1F
 	waitforvisualfinish
 	end
 MetalSoundRings:
-	panse SE_M_SCREECH, SOUND_PAN_ATTACKER, SOUND_PAN_TARGET, 2, 0
+	panse SE_M_SCREECH, SOUND_PAN_ATTACKER, SOUND_PAN_TARGET, +2, 0
 	createsprite gMetalSoundSpriteTemplate, ANIM_TARGET, 2, 16, 0, 0, 0, 30, 0
 	delay 2
 	return
@@ -8857,16 +8852,16 @@ FocusPunchContinue:
 	playsewithpan SE_M_SWAGGER, SOUND_PAN_TARGET
 	createsprite gFocusPunchFistSpriteTemplate, ANIM_TARGET, 2
 	delay 10
-	create_basic_hitsplat_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, x=-10, y=-8, relative_to=ANIM_TARGET, animation=0
+	create_basic_hitsplat_sprite ANIM_ATTACKER, 2, x=-10, y=-8, relative_to=ANIM_TARGET, animation=0
 	createvisualtask AnimTask_ShakeMon, 5, ANIM_TARGET, 8, 0, 24, 1
 	delay 8
-	create_basic_hitsplat_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, x=10, y=2, relative_to=ANIM_TARGET, animation=0
+	create_basic_hitsplat_sprite ANIM_ATTACKER, 2, x=10, y=2, relative_to=ANIM_TARGET, animation=0
 	playsewithpan SE_M_VITAL_THROW2, SOUND_PAN_TARGET
 	delay 8
-	create_basic_hitsplat_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, x=10, y=-6, relative_to=ANIM_TARGET, animation=0
+	create_basic_hitsplat_sprite ANIM_ATTACKER, 2, x=10, y=-6, relative_to=ANIM_TARGET, animation=0
 	playsewithpan SE_M_VITAL_THROW2, SOUND_PAN_TARGET
 	delay 8
-	create_basic_hitsplat_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, x=0, y=8, relative_to=ANIM_TARGET, animation=0
+	create_basic_hitsplat_sprite ANIM_ATTACKER, 2, x=0, y=8, relative_to=ANIM_TARGET, animation=0
 	playsewithpan SE_M_MEGA_KICK2, SOUND_PAN_TARGET
 	waitforvisualfinish
 	restorebg
@@ -8890,10 +8885,10 @@ Move_RETURN: @ 81D3F36
 	setalpha 12, 8
 	createvisualtask AnimTask_GetReturnPowerLevel, 2
 	delay 2
-	jumpreteq value=0, ptr=ReturnWeak
-	jumpreteq value=1, ptr=ReturnMedium
-	jumpreteq value=2, ptr=ReturnStrong
-	jumpreteq value=3, ptr=ReturnStrongest
+	jumpreteq 0, ReturnWeak
+	jumpreteq 1, ReturnMedium
+	jumpreteq 2, ReturnStrong
+	jumpreteq 3, ReturnStrongest
 ReturnContinue:
 	waitforvisualfinish
 	clearmonbg ANIM_DEF_PARTNER
@@ -8906,7 +8901,7 @@ ReturnWeak:
 	createsprite gVerticalDipSpriteTemplate, ANIM_ATTACKER, 2, 16, 1, ANIM_ATTACKER
 	createvisualtask SoundTask_PlaySE2WithPanning, 5, SE_M_TAIL_WHIP, SOUND_PAN_ATTACKER
 	delay 5
-	create_basic_hitsplat_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, x=-10, y=-8, relative_to=ANIM_TARGET, animation=2
+	create_basic_hitsplat_sprite ANIM_ATTACKER, 2, x=-10, y=-8, relative_to=ANIM_TARGET, animation=2
 	createvisualtask SoundTask_PlaySE1WithPanning, 5, SE_M_COMET_PUNCH, SOUND_PAN_TARGET
 	goto ReturnContinue
 ReturnMedium:
@@ -8919,7 +8914,7 @@ ReturnMedium:
 	delay 11
 	createsprite gHorizontalLungeSpriteTemplate, ANIM_ATTACKER, 2, 5, 4
 	delay 6
-	create_basic_hitsplat_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=3, x=0, y=0, relative_to=ANIM_TARGET, animation=2
+	create_basic_hitsplat_sprite ANIM_ATTACKER, 3, x=0, y=0, relative_to=ANIM_TARGET, animation=2
 	createvisualtask SoundTask_PlaySE1WithPanning, 5, SE_M_MEGA_KICK2, SOUND_PAN_TARGET
 	goto ReturnContinue
 ReturnStrong:
@@ -8935,19 +8930,19 @@ ReturnStrong:
 	createsprite gVerticalDipSpriteTemplate, ANIM_ATTACKER, 2, 6, 1, ANIM_ATTACKER
 	createvisualtask SoundTask_PlaySE2WithPanning, 5, SE_M_TAIL_WHIP, SOUND_PAN_ATTACKER
 	waitforvisualfinish
-	create_basic_hitsplat_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, x=-10, y=-8, relative_to=ANIM_TARGET, animation=2
+	create_basic_hitsplat_sprite ANIM_ATTACKER, 2, x=-10, y=-8, relative_to=ANIM_TARGET, animation=2
 	createvisualtask SoundTask_PlaySE1WithPanning, 5, SE_M_VITAL_THROW2, SOUND_PAN_TARGET
 	createvisualtask AnimTask_ShakeMon, 5, ANIM_TARGET, 6, 0, 8, 1
 	delay 8
-	create_basic_hitsplat_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, x=10, y=10, relative_to=ANIM_TARGET, animation=2
+	create_basic_hitsplat_sprite ANIM_ATTACKER, 2, x=10, y=10, relative_to=ANIM_TARGET, animation=2
 	createvisualtask SoundTask_PlaySE1WithPanning, 5, SE_M_VITAL_THROW2, SOUND_PAN_TARGET
 	createvisualtask AnimTask_ShakeMon, 5, ANIM_TARGET, 6, 0, 8, 1
 	delay 8
-	create_basic_hitsplat_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, x=3, y=-5, relative_to=ANIM_TARGET, animation=2
+	create_basic_hitsplat_sprite ANIM_ATTACKER, 2, x=3, y=-5, relative_to=ANIM_TARGET, animation=2
 	createvisualtask SoundTask_PlaySE1WithPanning, 5, SE_M_VITAL_THROW2, SOUND_PAN_TARGET
 	createvisualtask AnimTask_ShakeMon, 5, ANIM_TARGET, 6, 0, 8, 1
 	delay 8
-	create_basic_hitsplat_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, x=-5, y=3, relative_to=ANIM_TARGET, animation=2
+	create_basic_hitsplat_sprite ANIM_ATTACKER, 2, x=-5, y=3, relative_to=ANIM_TARGET, animation=2
 	createvisualtask SoundTask_PlaySE1WithPanning, 5, SE_M_VITAL_THROW2, SOUND_PAN_TARGET
 	createvisualtask AnimTask_ShakeMon, 5, ANIM_TARGET, 6, 0, 8, 1
 	goto ReturnContinue
@@ -8957,13 +8952,13 @@ ReturnStrongest:
 	createsprite gVerticalDipSpriteTemplate, ANIM_ATTACKER, 2, 16, 1, ANIM_ATTACKER
 	createvisualtask SoundTask_PlaySE2WithPanning, 5, SE_M_TAIL_WHIP, SOUND_PAN_ATTACKER
 	delay 8
-	create_basic_hitsplat_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, x=3, y=-5, relative_to=ANIM_TARGET, animation=2
+	create_basic_hitsplat_sprite ANIM_ATTACKER, 2, x=3, y=-5, relative_to=ANIM_TARGET, animation=2
 	createvisualtask SoundTask_PlaySE1WithPanning, 5, SE_M_VITAL_THROW2, SOUND_PAN_TARGET
 	waitforvisualfinish
 	createsprite gVerticalDipSpriteTemplate, ANIM_ATTACKER, 2, 12, 1, ANIM_ATTACKER
 	createvisualtask SoundTask_PlaySE2WithPanning, 5, SE_M_TAIL_WHIP, SOUND_PAN_ATTACKER
 	delay 5
-	create_basic_hitsplat_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, x=-10, y=-8, relative_to=ANIM_TARGET, animation=2
+	create_basic_hitsplat_sprite ANIM_ATTACKER, 2, x=-10, y=-8, relative_to=ANIM_TARGET, animation=2
 	createvisualtask SoundTask_PlaySE1WithPanning, 5, SE_M_VITAL_THROW2, SOUND_PAN_TARGET
 	createvisualtask AnimTask_ShakeMon, 5, ANIM_TARGET, 6, 0, 8, 1
 	waitforvisualfinish
@@ -8971,7 +8966,7 @@ ReturnStrongest:
 	createsprite gVerticalDipSpriteTemplate, ANIM_ATTACKER, 2, 8, 1, ANIM_ATTACKER
 	createvisualtask SoundTask_PlaySE2WithPanning, 5, SE_M_TAIL_WHIP, SOUND_PAN_ATTACKER
 	delay 5
-	create_basic_hitsplat_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, x=-10, y=-8, relative_to=ANIM_TARGET, animation=2
+	create_basic_hitsplat_sprite ANIM_ATTACKER, 2, x=-10, y=-8, relative_to=ANIM_TARGET, animation=2
 	createvisualtask SoundTask_PlaySE1WithPanning, 5, SE_M_VITAL_THROW2, SOUND_PAN_TARGET
 	createvisualtask AnimTask_ShakeMon, 5, ANIM_TARGET, 6, 0, 8, 1
 	waitforvisualfinish
@@ -8979,7 +8974,7 @@ ReturnStrongest:
 	createvisualtask AnimTask_TraceMonBlended, 2, 0, 4, 5, 1
 	createsprite gVerticalDipSpriteTemplate, ANIM_ATTACKER, 2, 4, 1, ANIM_ATTACKER
 	createvisualtask SoundTask_PlaySE2WithPanning, 5, SE_M_TAIL_WHIP, SOUND_PAN_ATTACKER
-	create_basic_hitsplat_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, x=-10, y=-8, relative_to=ANIM_TARGET, animation=2
+	create_basic_hitsplat_sprite ANIM_ATTACKER, 2, x=-10, y=-8, relative_to=ANIM_TARGET, animation=2
 	createvisualtask SoundTask_PlaySE1WithPanning, 5, SE_M_VITAL_THROW2, SOUND_PAN_TARGET
 	createvisualtask AnimTask_ShakeMon, 5, ANIM_TARGET, 6, 0, 8, 1
 	createvisualtask AnimTask_TraceMonBlended, 2, 0, 4, 5, 1
@@ -8987,7 +8982,7 @@ ReturnStrongest:
 	createsprite gVerticalDipSpriteTemplate, ANIM_ATTACKER, 2, 4, 2, ANIM_ATTACKER
 	createvisualtask SoundTask_PlaySE2WithPanning, 5, SE_M_TAIL_WHIP, SOUND_PAN_ATTACKER
 	delay 5
-	create_basic_hitsplat_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, x=-10, y=-8, relative_to=ANIM_TARGET, animation=2
+	create_basic_hitsplat_sprite ANIM_ATTACKER, 2, x=-10, y=-8, relative_to=ANIM_TARGET, animation=2
 	createvisualtask SoundTask_PlaySE1WithPanning, 5, SE_M_VITAL_THROW2, SOUND_PAN_TARGET
 	createvisualtask AnimTask_ShakeMon, 5, ANIM_TARGET, 6, 0, 8, 1
 	createvisualtask AnimTask_TraceMonBlended, 2, 0, 4, 5, 1
@@ -8996,17 +8991,17 @@ ReturnStrongest:
 	call ReturnStrongestHit
 	call ReturnStrongestHit
 	call ReturnStrongestHit
-	create_basic_hitsplat_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, x=-10, y=-8, relative_to=ANIM_TARGET, animation=0
+	create_basic_hitsplat_sprite ANIM_ATTACKER, 2, x=-10, y=-8, relative_to=ANIM_TARGET, animation=0
 	createvisualtask SoundTask_PlaySE1WithPanning, 5, SE_M_MEGA_KICK2, SOUND_PAN_TARGET
 	createvisualtask AnimTask_ShakeMon, 5, ANIM_TARGET, 8, 0, 24, 1
 	delay 6
-	create_basic_hitsplat_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, x=10, y=10, relative_to=ANIM_TARGET, animation=0
+	create_basic_hitsplat_sprite ANIM_ATTACKER, 2, x=10, y=10, relative_to=ANIM_TARGET, animation=0
 	createvisualtask SoundTask_PlaySE1WithPanning, 5, SE_M_MEGA_KICK2, SOUND_PAN_TARGET
 	delay 6
-	create_basic_hitsplat_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, x=3, y=-5, relative_to=ANIM_TARGET, animation=0
+	create_basic_hitsplat_sprite ANIM_ATTACKER, 2, x=3, y=-5, relative_to=ANIM_TARGET, animation=0
 	createvisualtask SoundTask_PlaySE1WithPanning, 5, SE_M_MEGA_KICK2, SOUND_PAN_TARGET
 	delay 6
-	create_basic_hitsplat_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, x=-5, y=3, relative_to=ANIM_TARGET, animation=0
+	create_basic_hitsplat_sprite ANIM_ATTACKER, 2, x=-5, y=3, relative_to=ANIM_TARGET, animation=0
 	createvisualtask SoundTask_PlaySE1WithPanning, 5, SE_M_MEGA_KICK2, SOUND_PAN_TARGET
 	waitforvisualfinish
 	simple_palette_blend selector=F_PAL_BG, delay=0, initial_blend_y=6, target_blend_y=0, color=RGB_BLACK
@@ -9014,7 +9009,7 @@ ReturnStrongest:
 ReturnStrongestHit:
 	createsprite gVerticalDipSpriteTemplate, ANIM_ATTACKER, 2, 4, 3, ANIM_ATTACKER
 	createvisualtask SoundTask_PlaySE2WithPanning, 5, SE_M_TAIL_WHIP, SOUND_PAN_ATTACKER
-	create_basic_hitsplat_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, x=0, y=0, relative_to=ANIM_TARGET, animation=2
+	create_basic_hitsplat_sprite ANIM_ATTACKER, 2, x=0, y=0, relative_to=ANIM_TARGET, animation=2
 	createvisualtask SoundTask_PlaySE1WithPanning, 5, SE_M_VITAL_THROW2, SOUND_PAN_TARGET
 	createvisualtask AnimTask_ShakeMon, 5, ANIM_TARGET, 6, 0, 8, 1
 	createvisualtask AnimTask_TraceMonBlended, 2, 0, 4, 5, 1
@@ -9078,7 +9073,7 @@ Move_BLAST_BURN: @ 81D444A
 	createsprite gFirePlumeSpriteTemplate, ANIM_ATTACKER, 6, -60, -30, 24, 0, 0, 0
 	createsprite gFirePlumeSpriteTemplate, ANIM_ATTACKER, 70, 0, -48, 24, 0, 0, 0
 	createsprite gFirePlumeSpriteTemplate, ANIM_ATTACKER, 70, 60, -30, 24, 0, 0, 0
-	create_basic_hitsplat_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=-4, y=3, relative_to=ANIM_TARGET, animation=0
+	create_basic_hitsplat_sprite ANIM_TARGET, 2, x=-4, y=3, relative_to=ANIM_TARGET, animation=0
 	createvisualtask AnimTask_ShakeMon, 5, ANIM_TARGET, 12, 0, 20, 1
 	shake_battle_platforms x_offset=2, y_offset=0, shakes=10, delay=1
 	createsprite gFirePlumeSpriteTemplate, ANIM_ATTACKER, 66, 96, 0, 24, 0, 0, 0
@@ -9125,7 +9120,7 @@ Move_ROCK_TOMB: @ 81D468C
 
 Move_SILVER_WIND: @ 81D4773
 	loadspritegfx ANIM_TAG_SPARKLE_6
-	panse SE_M_GUST, SOUND_PAN_ATTACKER, SOUND_PAN_TARGET, 2, 0
+	panse SE_M_GUST, SOUND_PAN_ATTACKER, SOUND_PAN_TARGET, +2, 0
 	playsewithpan SE_M_MORNING_SUN, 0
 	delay 0
 	monbg ANIM_DEF_PARTNER
@@ -9133,7 +9128,7 @@ Move_SILVER_WIND: @ 81D4773
 	delay 0
 	createvisualtask AnimTask_BlendBattleAnimPalExclude, 10, ANIM_TARGET, 0, 0, 4, RGB_BLACK
 	createvisualtask AnimTask_GetTargetSide, 2
-	jumpreteq value=B_SIDE_OPPONENT, ptr=SilverWindOnPlayer
+	jumpreteq B_SIDE_OPPONENT, SilverWindOnPlayer
 	fadetobg BG_BUG_OPPONENT
 	waitbgfadeout
 	createvisualtask AnimTask_StartSlidingBg, 5, 1536, 0, 0, -1
@@ -9238,7 +9233,7 @@ Move_ROCK_BLAST: @ 81D4A5F
 	playsewithpan SE_M_SWAGGER, SOUND_PAN_ATTACKER
 	createsprite gRockBlastRockSpriteTemplate, ANIM_TARGET, 2, 16, 0, 0, 0, 25, 257
 	waitforvisualfinish
-	create_basic_hitsplat_sprite anim_battler=ANIM_TARGET, subpriority_offset=3, x=0, y=0, relative_to=ANIM_TARGET, animation=1
+	create_basic_hitsplat_sprite ANIM_TARGET, 3, x=0, y=0, relative_to=ANIM_TARGET, animation=1
 	playsewithpan SE_M_ROCK_THROW, SOUND_PAN_TARGET
 	createsprite gRockFragmentSpriteTemplate, ANIM_TARGET, 2, 0, 0, 20, 24, 14, 2
 	createvisualtask AnimTask_ShakeMon, 2, ANIM_TARGET, 3, 0, 5, 1
@@ -9266,45 +9261,45 @@ Move_OVERHEAT: @ 81D4AFC
 	createvisualtask AnimTask_ShakeMon, 5, ANIM_ATTACKER, 2, 0, 15, 1
 	waitforvisualfinish
 	playsewithpan SE_M_FLAME_WHEEL2, SOUND_PAN_ATTACKER
-	create_overheat_flame_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, speed=1, unk1=0, unk2=30, duration=25, y=-20
-	create_overheat_flame_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, speed=1, unk1=32, unk2=30, duration=25, y=-20
-	create_overheat_flame_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, speed=1, unk1=64, unk2=30, duration=25, y=-20
-	create_overheat_flame_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, speed=1, unk1=96, unk2=30, duration=25, y=-20
-	create_overheat_flame_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, speed=1, unk1=128, unk2=30, duration=25, y=-20
-	create_overheat_flame_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=66, speed=1, unk1=160, unk2=30, duration=25, y=-20
-	create_overheat_flame_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=66, speed=1, unk1=192, unk2=30, duration=25, y=-20
-	create_overheat_flame_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=66, speed=1, unk1=224, unk2=30, duration=25, y=-20
+	create_overheat_flame_sprite ANIM_ATTACKER, 2, speed=1, unk1=0, unk2=30, duration=25, y=-20
+	create_overheat_flame_sprite ANIM_ATTACKER, 2, speed=1, unk1=32, unk2=30, duration=25, y=-20
+	create_overheat_flame_sprite ANIM_ATTACKER, 2, speed=1, unk1=64, unk2=30, duration=25, y=-20
+	create_overheat_flame_sprite ANIM_ATTACKER, 2, speed=1, unk1=96, unk2=30, duration=25, y=-20
+	create_overheat_flame_sprite ANIM_ATTACKER, 2, speed=1, unk1=128, unk2=30, duration=25, y=-20
+	create_overheat_flame_sprite ANIM_ATTACKER, 66, speed=1, unk1=160, unk2=30, duration=25, y=-20
+	create_overheat_flame_sprite ANIM_ATTACKER, 66, speed=1, unk1=192, unk2=30, duration=25, y=-20
+	create_overheat_flame_sprite ANIM_ATTACKER, 66, speed=1, unk1=224, unk2=30, duration=25, y=-20
 	delay 5
-	create_overheat_flame_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, speed=1, unk1=0, unk2=30, duration=25, y=0
-	create_overheat_flame_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, speed=1, unk1=32, unk2=30, duration=25, y=0
-	create_overheat_flame_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, speed=1, unk1=64, unk2=30, duration=25, y=0
-	create_overheat_flame_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, speed=1, unk1=96, unk2=30, duration=25, y=0
-	create_overheat_flame_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, speed=1, unk1=128, unk2=30, duration=25, y=0
-	create_overheat_flame_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=66, speed=1, unk1=160, unk2=30, duration=25, y=0
-	create_overheat_flame_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=66, speed=1, unk1=192, unk2=30, duration=25, y=0
-	create_overheat_flame_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=66, speed=1, unk1=224, unk2=30, duration=25, y=0
+	create_overheat_flame_sprite ANIM_ATTACKER, 2, speed=1, unk1=0, unk2=30, duration=25, y=0
+	create_overheat_flame_sprite ANIM_ATTACKER, 2, speed=1, unk1=32, unk2=30, duration=25, y=0
+	create_overheat_flame_sprite ANIM_ATTACKER, 2, speed=1, unk1=64, unk2=30, duration=25, y=0
+	create_overheat_flame_sprite ANIM_ATTACKER, 2, speed=1, unk1=96, unk2=30, duration=25, y=0
+	create_overheat_flame_sprite ANIM_ATTACKER, 2, speed=1, unk1=128, unk2=30, duration=25, y=0
+	create_overheat_flame_sprite ANIM_ATTACKER, 66, speed=1, unk1=160, unk2=30, duration=25, y=0
+	create_overheat_flame_sprite ANIM_ATTACKER, 66, speed=1, unk1=192, unk2=30, duration=25, y=0
+	create_overheat_flame_sprite ANIM_ATTACKER, 66, speed=1, unk1=224, unk2=30, duration=25, y=0
 	delay 5
-	create_overheat_flame_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, speed=1, unk1=0, unk2=30, duration=25, y=10
-	create_overheat_flame_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, speed=1, unk1=32, unk2=30, duration=25, y=10
-	create_overheat_flame_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, speed=1, unk1=64, unk2=30, duration=25, y=10
-	create_overheat_flame_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, speed=1, unk1=96, unk2=30, duration=25, y=10
-	create_overheat_flame_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, speed=1, unk1=128, unk2=30, duration=25, y=10
-	create_overheat_flame_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=66, speed=1, unk1=160, unk2=30, duration=25, y=10
-	create_overheat_flame_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=66, speed=1, unk1=192, unk2=30, duration=25, y=10
-	create_overheat_flame_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=66, speed=1, unk1=224, unk2=30, duration=25, y=10
+	create_overheat_flame_sprite ANIM_ATTACKER, 2, speed=1, unk1=0, unk2=30, duration=25, y=10
+	create_overheat_flame_sprite ANIM_ATTACKER, 2, speed=1, unk1=32, unk2=30, duration=25, y=10
+	create_overheat_flame_sprite ANIM_ATTACKER, 2, speed=1, unk1=64, unk2=30, duration=25, y=10
+	create_overheat_flame_sprite ANIM_ATTACKER, 2, speed=1, unk1=96, unk2=30, duration=25, y=10
+	create_overheat_flame_sprite ANIM_ATTACKER, 2, speed=1, unk1=128, unk2=30, duration=25, y=10
+	create_overheat_flame_sprite ANIM_ATTACKER, 66, speed=1, unk1=160, unk2=30, duration=25, y=10
+	create_overheat_flame_sprite ANIM_ATTACKER, 66, speed=1, unk1=192, unk2=30, duration=25, y=10
+	create_overheat_flame_sprite ANIM_ATTACKER, 66, speed=1, unk1=224, unk2=30, duration=25, y=10
 	delay 5
 	waitforvisualfinish
-	create_basic_hitsplat_sprite anim_battler=ANIM_TARGET, subpriority_offset=3, x=-5, y=3, relative_to=ANIM_TARGET, animation=0
+	create_basic_hitsplat_sprite ANIM_TARGET, 3, x=-5, y=3, relative_to=ANIM_TARGET, animation=0
 	playsewithpan SE_M_FIRE_PUNCH, SOUND_PAN_TARGET
 	createvisualtask AnimTask_ShakeMon, 2, ANIM_TARGET, 10, 0, 25, 1
 	delay 6
-	create_basic_hitsplat_sprite anim_battler=ANIM_TARGET, subpriority_offset=3, x=8, y=-5, relative_to=ANIM_TARGET, animation=0
+	create_basic_hitsplat_sprite ANIM_TARGET, 3, x=8, y=-5, relative_to=ANIM_TARGET, animation=0
 	playsewithpan SE_M_FIRE_PUNCH, SOUND_PAN_TARGET
 	delay 8
-	create_basic_hitsplat_sprite anim_battler=ANIM_TARGET, subpriority_offset=3, x=10, y=10, relative_to=ANIM_TARGET, animation=0
+	create_basic_hitsplat_sprite ANIM_TARGET, 3, x=10, y=10, relative_to=ANIM_TARGET, animation=0
 	playsewithpan SE_M_FIRE_PUNCH, SOUND_PAN_TARGET
 	delay 8
-	create_basic_hitsplat_sprite anim_battler=ANIM_TARGET, subpriority_offset=3, x=0, y=0, relative_to=ANIM_TARGET, animation=0
+	create_basic_hitsplat_sprite ANIM_TARGET, 3, x=0, y=0, relative_to=ANIM_TARGET, animation=0
 	playsewithpan SE_M_FIRE_PUNCH, SOUND_PAN_TARGET
 	createvisualtask AnimTask_CopyPalFadedToUnfaded, 5, 1
 	delay 1
@@ -9335,7 +9330,7 @@ Move_HYDRO_CANNON: @ 81D4DDE
 	delay 10
 	invert_screen_color scenery=TRUE, attacker=TRUE, target=TRUE
 	delay 30
-	panse SE_M_HYDRO_PUMP, SOUND_PAN_ATTACKER, SOUND_PAN_TARGET, 2, 0
+	panse SE_M_HYDRO_PUMP, SOUND_PAN_ATTACKER, SOUND_PAN_TARGET, +2, 0
 	call HydroCannonBeam
 	createvisualtask AnimTask_ShakeMon, 5, ANIM_TARGET, 10, 0, 40, 1
 	createsprite gWaterHitSplatSpriteTemplate, ANIM_TARGET, 2, 0, 0, ANIM_TARGET, 0
@@ -9396,9 +9391,9 @@ Move_SEISMIC_TOSS: @ 81D4F58
 	waitbgfadein
 	waitforvisualfinish
 	createvisualtask AnimTask_SeismicTossBgAccelerateDownAtEnd, 3
-	jumpreteq value=0, ptr=SeismicTossWeak
-	jumpreteq value=1, ptr=SeismicTossMedium
-	jumpreteq value=2, ptr=SeismicTossStrong
+	jumpreteq 0, SeismicTossWeak
+	jumpreteq 1, SeismicTossMedium
+	jumpreteq 2, SeismicTossStrong
 SeismicTossContinue:
 	restorebg
 	waitbgfadeout
@@ -9429,7 +9424,7 @@ SeismicTossStrong:
 	call SeismicTossRockScatter1
 	goto SeismicTossContinue
 SeismicTossRockScatter1:
-	create_basic_hitsplat_sprite anim_battler=ANIM_TARGET, subpriority_offset=3, x=-10, y=-8, relative_to=ANIM_TARGET, animation=1
+	create_basic_hitsplat_sprite ANIM_TARGET, 3, x=-10, y=-8, relative_to=ANIM_TARGET, animation=1
 	playsewithpan SE_M_STRENGTH, SOUND_PAN_TARGET
 	createvisualtask AnimTask_ShakeMon, 2, ANIM_TARGET, 0, 3, 5, 1
 	createsprite gRockScatterSpriteTemplate, ANIM_TARGET, 2, -12, 27, 2, 3
@@ -9438,7 +9433,7 @@ SeismicTossRockScatter1:
 	createsprite gRockScatterSpriteTemplate, ANIM_TARGET, 2, 12, 25, 4, 4
 	return
 SeismicTossRockScatter2:
-	create_basic_hitsplat_sprite anim_battler=ANIM_TARGET, subpriority_offset=3, x=10, y=-8, relative_to=ANIM_TARGET, animation=1
+	create_basic_hitsplat_sprite ANIM_TARGET, 3, x=10, y=-8, relative_to=ANIM_TARGET, animation=1
 	playsewithpan SE_M_ROCK_THROW, SOUND_PAN_TARGET
 	createvisualtask AnimTask_ShakeMon, 2, ANIM_TARGET, 0, 3, 5, 1
 	createsprite gRockScatterSpriteTemplate, ANIM_TARGET, 2, -12, 32, 3, 4
@@ -9496,7 +9491,7 @@ Move_PSYCHO_BOOST: @ 81D51C7
 	createvisualtask AnimTask_FadeScreenToWhite, 5
 	waitbgfadein
 	delay 6
-	blend_color_cycle selector=F_PAL_BG, delay=2, num_blends=8, initial_blend_y=0, target_blend_y=10, color=RGB_BLACK
+	blend_color_cycle priority=2, selector=F_PAL_BG, delay=2, num_blends=8, initial_blend_y=0, target_blend_y=10, color=RGB_BLACK
 	delay 0
 	splitbgprio ANIM_ATTACKER
 	setalpha 8, 8
@@ -9523,8 +9518,8 @@ Move_KNOCK_OFF: @ 81D523B
 	playsewithpan SE_M_VITAL_THROW, SOUND_PAN_TARGET
 	createsprite gKnockOffStrikeSpriteTemplate, ANIM_TARGET, 2, -16, -16
 	delay 8
-	complex_palette_blend selector=F_PAL_BG | F_PAL_BATTLERS, delay=5, num_blends=1, color1=RGB_WHITE, blend_y1=10, color2=RGB_BLACK, blend_y2=0
-	create_basic_hitsplat_sprite anim_battler=ANIM_TARGET, subpriority_offset=3, x=0, y=0, relative_to=ANIM_TARGET, animation=2
+	complex_palette_blend unused_anim_battler=ANIM_ATTACKER, unused_subpriority_offset=2, selector=F_PAL_BG | F_PAL_BATTLERS, delay=5, num_blends=1, color1=RGB_WHITE, blend_y1=10, color2=RGB_BLACK, blend_y2=0
+	create_basic_hitsplat_sprite ANIM_TARGET, 3, x=0, y=0, relative_to=ANIM_TARGET, animation=2
 	playsewithpan SE_M_COMET_PUNCH, SOUND_PAN_TARGET
 	createsprite gSlideMonToOffsetSpriteTemplate, ANIM_ATTACKER, 2, 1, -12, 10, 0, 3
 	createsprite gSlideMonToOriginalPosSpriteTemplate, ANIM_ATTACKER, 2, 0, 0, 5
@@ -9603,20 +9598,20 @@ Move_SKY_UPPERCUT: @ 81D53ED
 	delay 4
 	createvisualtask AnimTask_ShakeMon2, 2, ANIM_TARGET, 4, 0, 6, 1
 	playsewithpan SE_M_VITAL_THROW2, SOUND_PAN_TARGET
-	create_basic_hitsplat_sprite anim_battler=ANIM_TARGET, subpriority_offset=3, x=-28, y=28, relative_to=ANIM_TARGET, animation=1
+	create_basic_hitsplat_sprite ANIM_TARGET, 3, x=-28, y=28, relative_to=ANIM_TARGET, animation=1
 	delay 1
 	playsewithpan SE_M_VITAL_THROW2, SOUND_PAN_TARGET
-	create_basic_hitsplat_sprite anim_battler=ANIM_TARGET, subpriority_offset=3, x=-15, y=8, relative_to=ANIM_TARGET, animation=1
+	create_basic_hitsplat_sprite ANIM_TARGET, 3, x=-15, y=8, relative_to=ANIM_TARGET, animation=1
 	playsewithpan SE_M_VITAL_THROW2, SOUND_PAN_TARGET
 	delay 1
 	playsewithpan SE_M_VITAL_THROW2, SOUND_PAN_TARGET
-	create_basic_hitsplat_sprite anim_battler=ANIM_TARGET, subpriority_offset=3, x=-5, y=-12, relative_to=ANIM_TARGET, animation=1
+	create_basic_hitsplat_sprite ANIM_TARGET, 3, x=-5, y=-12, relative_to=ANIM_TARGET, animation=1
 	delay 1
 	playsewithpan SE_M_VITAL_THROW2, SOUND_PAN_TARGET
-	create_basic_hitsplat_sprite anim_battler=ANIM_TARGET, subpriority_offset=3, x=0, y=-32, relative_to=ANIM_TARGET, animation=1
+	create_basic_hitsplat_sprite ANIM_TARGET, 3, x=0, y=-32, relative_to=ANIM_TARGET, animation=1
 	delay 1
 	playsewithpan SE_M_VITAL_THROW2, SOUND_PAN_TARGET
-	create_basic_hitsplat_sprite anim_battler=ANIM_TARGET, subpriority_offset=3, x=5, y=-52, relative_to=ANIM_TARGET, animation=1
+	create_basic_hitsplat_sprite ANIM_TARGET, 3, x=5, y=-52, relative_to=ANIM_TARGET, animation=1
 	createsprite gSlideMonToOffsetSpriteTemplate, ANIM_ATTACKER, 2, 1, -26, 16, 1, 4
 	delay 4
 	createvisualtask AnimTask_ShakeMonInPlace, 2, ANIM_TARGET, 0, 3, 6, 1
@@ -9652,39 +9647,39 @@ Move_TWISTER: @ 81D553A
 	monbg ANIM_DEF_PARTNER
 	splitbgprio ANIM_TARGET
 	playsewithpan SE_M_TWISTER, SOUND_PAN_TARGET
-	create_twister_leaf_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, duration=120, distance_y=70, wave_period=5, wave_amplitude=70, speed_up_on_frame=30
+	create_twister_leaf_sprite ANIM_TARGET, 2, duration=120, distance_y=70, wave_period=5, wave_amplitude=70, speed_up_on_frame=30
 	delay 1
-	create_twister_leaf_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, duration=115, distance_y=55, wave_period=6, wave_amplitude=60, speed_up_on_frame=25
+	create_twister_leaf_sprite ANIM_TARGET, 2, duration=115, distance_y=55, wave_period=6, wave_amplitude=60, speed_up_on_frame=25
 	delay 1
-	create_twister_leaf_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, duration=115, distance_y=60, wave_period=7, wave_amplitude=60, speed_up_on_frame=30
-	create_twister_leaf_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, duration=115, distance_y=55, wave_period=10, wave_amplitude=60, speed_up_on_frame=30
+	create_twister_leaf_sprite ANIM_TARGET, 2, duration=115, distance_y=60, wave_period=7, wave_amplitude=60, speed_up_on_frame=30
+	create_twister_leaf_sprite ANIM_TARGET, 2, duration=115, distance_y=55, wave_period=10, wave_amplitude=60, speed_up_on_frame=30
 	delay 3
 	createsprite gTwisterRockSpriteTemplate, ANIM_TARGET, 2, 100, 50, 4, 50, 26
 	delay 1
-	create_twister_leaf_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, duration=105, distance_y=25, wave_period=8, wave_amplitude=60, speed_up_on_frame=20
+	create_twister_leaf_sprite ANIM_TARGET, 2, duration=105, distance_y=25, wave_period=8, wave_amplitude=60, speed_up_on_frame=20
 	delay 1
-	create_twister_leaf_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, duration=115, distance_y=40, wave_period=10, wave_amplitude=48, speed_up_on_frame=30
+	create_twister_leaf_sprite ANIM_TARGET, 2, duration=115, distance_y=40, wave_period=10, wave_amplitude=48, speed_up_on_frame=30
 	delay 3
 	createsprite gTwisterRockSpriteTemplate, ANIM_TARGET, 2, 120, 30, 6, 45, 25
-	create_twister_leaf_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, duration=115, distance_y=35, wave_period=10, wave_amplitude=60, speed_up_on_frame=30
+	create_twister_leaf_sprite ANIM_TARGET, 2, duration=115, distance_y=35, wave_period=10, wave_amplitude=60, speed_up_on_frame=30
 	delay 3
 	createsprite gTwisterRockSpriteTemplate, ANIM_TARGET, 2, 105, 20, 8, 40, 0
 	delay 3
-	create_twister_leaf_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, duration=20, distance_y=255, wave_period=15, wave_amplitude=32, speed_up_on_frame=0
-	create_twister_leaf_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, duration=110, distance_y=10, wave_period=8, wave_amplitude=32, speed_up_on_frame=20
+	create_twister_leaf_sprite ANIM_TARGET, 2, duration=20, distance_y=255, wave_period=15, wave_amplitude=32, speed_up_on_frame=0
+	create_twister_leaf_sprite ANIM_TARGET, 2, duration=110, distance_y=10, wave_period=8, wave_amplitude=32, speed_up_on_frame=20
 	waitforvisualfinish
-	create_basic_hitsplat_sprite anim_battler=ANIM_TARGET, subpriority_offset=3, x=-32, y=-16, relative_to=ANIM_TARGET, animation=3
+	create_basic_hitsplat_sprite ANIM_TARGET, 3, x=-32, y=-16, relative_to=ANIM_TARGET, animation=3
 	playsewithpan SE_M_COMET_PUNCH, SOUND_PAN_TARGET
 	createvisualtask AnimTask_ShakeMonInPlace, 2, ANIM_TARGET, 3, 0, 12, 1
 	createvisualtask AnimTask_ShakeMonInPlace, 2, ANIM_DEF_PARTNER, 3, 0, 12, 1
 	delay 4
-	create_random_pos_hitsplat_sprite anim_battler=ANIM_TARGET, subpriority_offset=3, relative_to=ANIM_TARGET, animation=3
+	create_random_pos_hitsplat_sprite ANIM_TARGET, 3, relative_to=ANIM_TARGET, animation=3
 	playsewithpan SE_M_COMET_PUNCH, SOUND_PAN_TARGET
 	delay 4
-	create_random_pos_hitsplat_sprite anim_battler=ANIM_TARGET, subpriority_offset=3, relative_to=ANIM_TARGET, animation=3
+	create_random_pos_hitsplat_sprite ANIM_TARGET, 3, relative_to=ANIM_TARGET, animation=3
 	playsewithpan SE_M_COMET_PUNCH, SOUND_PAN_TARGET
 	delay 4
-	create_basic_hitsplat_sprite anim_battler=ANIM_TARGET, subpriority_offset=3, x=32, y=20, relative_to=ANIM_TARGET, animation=3
+	create_basic_hitsplat_sprite ANIM_TARGET, 3, x=32, y=20, relative_to=ANIM_TARGET, animation=3
 	playsewithpan SE_M_COMET_PUNCH, SOUND_PAN_TARGET
 	waitforvisualfinish
 	clearmonbg ANIM_DEF_PARTNER
@@ -9700,33 +9695,33 @@ Move_MAGICAL_LEAF: @ 81D5699
 	delay 1
 	loopsewithpan SE_M_POISON_POWDER, SOUND_PAN_ATTACKER, 10, 5
 	createvisualtask AnimTask_CycleMagicalLeafPal, 5
-	create_razor_leaf_particle_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, upward_delta_x=-3, upward_delta_y=-2, upward_duration=10
+	create_razor_leaf_particle_sprite ANIM_ATTACKER, 2, upward_delta_x=-3, upward_delta_y=-2, upward_duration=10
 	delay 2
-	create_razor_leaf_particle_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, upward_delta_x=-1, upward_delta_y=-1, upward_duration=15
+	create_razor_leaf_particle_sprite ANIM_ATTACKER, 2, upward_delta_x=-1, upward_delta_y=-1, upward_duration=15
 	delay 2
-	create_razor_leaf_particle_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, upward_delta_x=-4, upward_delta_y=-4, upward_duration=7
+	create_razor_leaf_particle_sprite ANIM_ATTACKER, 2, upward_delta_x=-4, upward_delta_y=-4, upward_duration=7
 	delay 2
-	create_razor_leaf_particle_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, upward_delta_x=3, upward_delta_y=-3, upward_duration=11
+	create_razor_leaf_particle_sprite ANIM_ATTACKER, 2, upward_delta_x=3, upward_delta_y=-3, upward_duration=11
 	delay 2
-	create_razor_leaf_particle_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, upward_delta_x=-1, upward_delta_y=-6, upward_duration=8
+	create_razor_leaf_particle_sprite ANIM_ATTACKER, 2, upward_delta_x=-1, upward_delta_y=-6, upward_duration=8
 	delay 2
-	create_razor_leaf_particle_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, upward_delta_x=2, upward_delta_y=-1, upward_duration=12
+	create_razor_leaf_particle_sprite ANIM_ATTACKER, 2, upward_delta_x=2, upward_delta_y=-1, upward_duration=12
 	delay 2
-	create_razor_leaf_particle_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, upward_delta_x=-3, upward_delta_y=-4, upward_duration=13
+	create_razor_leaf_particle_sprite ANIM_ATTACKER, 2, upward_delta_x=-3, upward_delta_y=-4, upward_duration=13
 	delay 2
-	create_razor_leaf_particle_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, upward_delta_x=4, upward_delta_y=-5, upward_duration=7
+	create_razor_leaf_particle_sprite ANIM_ATTACKER, 2, upward_delta_x=4, upward_delta_y=-5, upward_duration=7
 	delay 2
-	create_razor_leaf_particle_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, upward_delta_x=2, upward_delta_y=-6, upward_duration=11
+	create_razor_leaf_particle_sprite ANIM_ATTACKER, 2, upward_delta_x=2, upward_delta_y=-6, upward_duration=11
 	delay 2
-	create_razor_leaf_particle_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, upward_delta_x=-3, upward_delta_y=-5, upward_duration=8
+	create_razor_leaf_particle_sprite ANIM_ATTACKER, 2, upward_delta_x=-3, upward_delta_y=-5, upward_duration=8
 	delay 60
 	playsewithpan SE_M_RAZOR_WIND2, SOUND_PAN_ATTACKER
-	create_razor_leaf_cutter_sprite anim_battler=ANIM_TARGET, subpriority_offset=3, initial_x=20, initial_y=-10, target_x=20, target_y=0, duration=32, wave_amplitude=20, target_both=FALSE
-	create_razor_leaf_cutter_sprite anim_battler=ANIM_TARGET, subpriority_offset=3, initial_x=20, initial_y=-10, target_x=20, target_y=0, duration=32, wave_amplitude=-20, target_both=FALSE
+	create_razor_leaf_cutter_sprite ANIM_TARGET, 3, initial_x=20, initial_y=-10, target_x=20, target_y=0, duration=32, wave_amplitude=20, target_both=FALSE
+	create_razor_leaf_cutter_sprite ANIM_TARGET, 3, initial_x=20, initial_y=-10, target_x=20, target_y=0, duration=32, wave_amplitude=-20, target_both=FALSE
 	delay 30
 	playsewithpan SE_M_RAZOR_WIND, SOUND_PAN_TARGET
-	create_basic_hitsplat_sprite anim_battler=ANIM_TARGET, subpriority_offset=4, x=-10, y=-4, relative_to=ANIM_TARGET, animation=2
-	create_basic_hitsplat_sprite anim_battler=ANIM_TARGET, subpriority_offset=4, x=10, y=4, relative_to=ANIM_TARGET, animation=2
+	create_basic_hitsplat_sprite ANIM_TARGET, 4, x=-10, y=-4, relative_to=ANIM_TARGET, animation=2
+	create_basic_hitsplat_sprite ANIM_TARGET, 4, x=10, y=4, relative_to=ANIM_TARGET, animation=2
 	createvisualtask AnimTask_ShakeMon2, 2, ANIM_TARGET, 2, 0, 8, 1
 	delay 20
 	setarg ARG_RET_ID, ANIM_ARG_END
@@ -9834,21 +9829,21 @@ Move_WEATHER_BALL: @ 81D5989
 	waitforvisualfinish
 	delay 15
 	playsewithpan SE_M_DETECT, 0
-	complex_palette_blend selector=F_PAL_BG | F_PAL_BATTLERS, delay=5, num_blends=1, color1=RGB_WHITE, blend_y1=10, color2=RGB_BLACK, blend_y2=0
+	complex_palette_blend unused_anim_battler=ANIM_ATTACKER, unused_subpriority_offset=2, selector=F_PAL_BG | F_PAL_BATTLERS, delay=5, num_blends=1, color1=RGB_WHITE, blend_y1=10, color2=RGB_BLACK, blend_y2=0
 	waitforvisualfinish
 	createvisualtask AnimTask_GetWeather, 2
 	delay 1
-	jumpreteq value=ANIM_WEATHER_NONE, ptr=WeatherBallNormal
-	jumpreteq value=ANIM_WEATHER_SUN, ptr=WeatherBallFire
-	jumpreteq value=ANIM_WEATHER_RAIN, ptr=WeatherBallWater
-	jumpreteq value=ANIM_WEATHER_SANDSTORM, ptr=WeatherBallSandstorm
-	jumpreteq value=ANIM_WEATHER_HAIL, ptr=WeatherBallIce
+	jumpreteq ANIM_WEATHER_NONE, WeatherBallNormal
+	jumpreteq ANIM_WEATHER_SUN, WeatherBallFire
+	jumpreteq ANIM_WEATHER_RAIN, WeatherBallWater
+	jumpreteq ANIM_WEATHER_SANDSTORM, WeatherBallSandstorm
+	jumpreteq ANIM_WEATHER_HAIL, WeatherBallIce
 WeatherBallNormal:
 	loadspritegfx ANIM_TAG_IMPACT
 	createsprite gWeatherBallNormalDownSpriteTemplate, ANIM_TARGET, 2, -30, -100, 25, 1, 0, 0
 	waitforvisualfinish
 	playsewithpan SE_M_MEGA_KICK2, SOUND_PAN_TARGET
-	create_basic_hitsplat_sprite anim_battler=ANIM_TARGET, subpriority_offset=4, x=-10, y=0, relative_to=ANIM_TARGET, animation=2
+	create_basic_hitsplat_sprite ANIM_TARGET, 4, x=-10, y=0, relative_to=ANIM_TARGET, animation=2
 	createvisualtask AnimTask_ShakeMon, 2, ANIM_TARGET, 0, 3, 8, 1
 	waitforvisualfinish
 	end
@@ -9924,7 +9919,7 @@ Move_COUNT: @ 81D5C05
 	monbg ANIM_TARGET
 	setalpha 12, 8
 	playsewithpan SE_M_DOUBLE_SLAP, SOUND_PAN_TARGET
-	create_basic_hitsplat_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, x=0, y=0, relative_to=ANIM_TARGET, animation=2
+	create_basic_hitsplat_sprite ANIM_ATTACKER, 2, x=0, y=0, relative_to=ANIM_TARGET, animation=2
 	createvisualtask AnimTask_ShakeMon, 2, ANIM_TARGET, 3, 0, 6, 1
 	waitforvisualfinish
 	clearmonbg ANIM_TARGET
@@ -10147,11 +10142,11 @@ ElectricityEffect: @ 81D6100
 
 ConfusionEffect: @ 81D618B
 	loopsewithpan SE_M_DIZZY_PUNCH, SOUND_PAN_TARGET, 13, 6
-	create_confusion_duck_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=0, y=-15, wave_offset=0, wave_period=3, duration=90
-	create_confusion_duck_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=0, y=-15, wave_offset=51, wave_period=3, duration=90
-	create_confusion_duck_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=0, y=-15, wave_offset=102, wave_period=3, duration=90
-	create_confusion_duck_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=0, y=-15, wave_offset=153, wave_period=3, duration=90
-	create_confusion_duck_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=0, y=-15, wave_offset=204, wave_period=3, duration=90
+	create_confusion_duck_sprite ANIM_TARGET, 2, x=0, y=-15, wave_offset=0, wave_period=3, duration=90
+	create_confusion_duck_sprite ANIM_TARGET, 2, x=0, y=-15, wave_offset=51, wave_period=3, duration=90
+	create_confusion_duck_sprite ANIM_TARGET, 2, x=0, y=-15, wave_offset=102, wave_period=3, duration=90
+	create_confusion_duck_sprite ANIM_TARGET, 2, x=0, y=-15, wave_offset=153, wave_period=3, duration=90
+	create_confusion_duck_sprite ANIM_TARGET, 2, x=0, y=-15, wave_offset=204, wave_period=3, duration=90
 	return
 
 SetPsychicBackground: @ 81D61E7
@@ -10220,7 +10215,7 @@ UnsetSolarBeamBg: @ 81D626D
 Status_Poison: @ 81D6270
 	loopsewithpan SE_M_TOXIC, SOUND_PAN_TARGET, 13, 6
 	createvisualtask AnimTask_ShakeMon2, 2, ANIM_ATTACKER, 1, 0, 18, 2
-	blend_color_cycle selector=F_PAL_ATTACKER, delay=2, num_blends=2, initial_blend_y=0, target_blend_y=12, color=RGB(30, 0, 31)
+	blend_color_cycle priority=2, selector=F_PAL_ATTACKER, delay=2, num_blends=2, initial_blend_y=0, target_blend_y=12, color=RGB(30, 0, 31)
 	end
 
 Status_Confusion: @ 81D629B
@@ -10364,9 +10359,9 @@ General_TurnTrap: @ 81D6489
 Status_BindWrap:
 	loadspritegfx ANIM_TAG_TENDRILS
 	loopsewithpan SE_M_SCRATCH, SOUND_PAN_TARGET, 6, 2
-	create_constrict_binding_sprite anim_battler=ANIM_TARGET, subpriority_offset=4, initial_x=0, initial_y=16, affine_animation=0, squeezes=1
+	create_constrict_binding_sprite ANIM_TARGET, 4, initial_x=0, initial_y=16, affine_animation=0, squeezes=1
 	delay 7
-	create_constrict_binding_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, initial_x=0, initial_y=8, affine_animation=1, squeezes=1
+	create_constrict_binding_sprite ANIM_TARGET, 2, initial_x=0, initial_y=8, affine_animation=1, squeezes=1
 	delay 3
 	createvisualtask AnimTask_ShakeMon2, 2, ANIM_TARGET, 2, 0, 8, 1
 	delay 20
@@ -10406,10 +10401,10 @@ Status_Clamp:
 	monbg ANIM_TARGET
 	setalpha 12, 8
 	playsewithpan SE_M_VICEGRIP, SOUND_PAN_TARGET
-	create_clamp_jaw_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, x=-32, y=0, animation=2, x_velocity=32/10, y_velocity=0, half_duration=10
-	create_clamp_jaw_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, x=32, y=0, animation=6, x_velocity=-32/10, y_velocity=0, half_duration=10
+	create_clamp_jaw_sprite ANIM_ATTACKER, 2, x=-32, y=0, animation=2, x_velocity=32/10, y_velocity=0, half_duration=10
+	create_clamp_jaw_sprite ANIM_ATTACKER, 2, x=32, y=0, animation=6, x_velocity=-32/10, y_velocity=0, half_duration=10
 	delay 10
-	create_basic_hitsplat_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, x=0, y=0, relative_to=ANIM_TARGET, animation=2
+	create_basic_hitsplat_sprite ANIM_ATTACKER, 2, x=0, y=0, relative_to=ANIM_TARGET, animation=2
 	createvisualtask AnimTask_ShakeMon, 5, ANIM_TARGET, 3, 0, 5, 1
 	waitforvisualfinish
 	clearmonbg ANIM_TARGET
@@ -10533,7 +10528,7 @@ General_MonHit: @ 81D6821
 	monbg ANIM_TARGET
 	setalpha 12, 8
 	playsewithpan SE_M_DOUBLE_SLAP, SOUND_PAN_TARGET
-	create_basic_hitsplat_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, x=0, y=0, relative_to=ANIM_TARGET, animation=2
+	create_basic_hitsplat_sprite ANIM_ATTACKER, 2, x=0, y=0, relative_to=ANIM_TARGET, animation=2
 	createvisualtask AnimTask_ShakeMon, 2, ANIM_TARGET, 3, 0, 6, 1
 	waitforvisualfinish
 	clearmonbg ANIM_TARGET
@@ -10545,7 +10540,7 @@ General_ItemSteal: @ 81D6852
 	createvisualtask AnimTask_SetAnimAttackerAndTargetForEffectAtk, 2
 	createvisualtask AnimTask_SetTargetToEffectBattler, 2
 	delay 1
-	create_item_steal_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, initial_x=0, initial_y=-5, unk2=10, unk3=2, unk4=-1
+	create_item_steal_sprite ANIM_ATTACKER, 2, initial_x=0, initial_y=-5, unk2=10, unk3=2, unk4=-1
 	end
 
 General_SnatchMove: @ 81D6877
@@ -10630,7 +10625,7 @@ General_FocusPunchSetUp: @ 81D69F9
 	playsewithpan SE_M_DRAGON_RAGE, SOUND_PAN_ATTACKER
 	call EndureEffect
 	delay 8
-	blend_color_cycle selector=F_PAL_ATTACKER, delay=2, num_blends=2, initial_blend_y=0, target_blend_y=11, color=RGB_RED
+	blend_color_cycle priority=2, selector=F_PAL_ATTACKER, delay=2, num_blends=2, initial_blend_y=0, target_blend_y=11, color=RGB_RED
 	createvisualtask AnimTask_ShakeMon2, 2, ANIM_ATTACKER, 1, 0, 32, 1
 	call EndureEffect
 	delay 8
@@ -10719,7 +10714,7 @@ Special_BallThrow: @ 81D6B39
 	playsewithpan SE_BALL_THROW, 0
 	createvisualtask AnimTask_ThrowBall, 2
 	createvisualtask AnimTask_IsBallBlockedByTrainer, 2
-	jumpreteq value=-1, ptr=BallThrowTrainerBlock
+	jumpreteq -1, BallThrowTrainerBlock
 BallThrowEnd:
 	waitforvisualfinish
 	createvisualtask AnimTask_FreeBallGfx, 2
@@ -10731,7 +10726,7 @@ BallThrowTrainerBlock:
 	setalpha 12, 8
 	delay 0
 	playsewithpan SE_M_DOUBLE_SLAP, SOUND_PAN_TARGET
-	create_basic_hitsplat_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=-4, y=-20, relative_to=ANIM_TARGET, animation=2
+	create_basic_hitsplat_sprite ANIM_TARGET, 2, x=-4, y=-20, relative_to=ANIM_TARGET, animation=2
 	waitforvisualfinish
 	clearmonbg ANIM_DEF_PARTNER
 	blendoff
