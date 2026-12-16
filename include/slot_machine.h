@@ -2,6 +2,9 @@
 #define GUARD_SLOT_MACHINE_H
 
 void PlaySlotMachine(u8 machineId, MainCallback exitCallback);
-void Debug_PlaySlotMachine(u8, void (*)(void));
+
+#if DEBUG
+void Debug_PlaySlotMachine(u8 machineId, MainCallback exitCallback);
+#endif // DEBUG
 
 #endif // GUARD_SLOT_MACHINE_H

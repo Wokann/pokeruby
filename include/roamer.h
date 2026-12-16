@@ -15,7 +15,7 @@ void SetRoamerInactive(void);
 
 #if DEBUG
 void Debug_CreateRoamer(void);
-void Debug_GetRoamerLocation(u8 *);
+void Debug_GetRoamerLocation(u8 *str);
 #endif // DEBUG
 
 void GetRoamerLocation(u8 *mapGroup, u8 *mapNum);

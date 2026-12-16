@@ -1,11 +1,9 @@
-#ifndef GUARD_MATSUDADEBUG_H
-#define GUARD_MATSUDADEBUG_H
+#ifndef GUARD_MATSUDA_DEBUG_MENU_H
+#define GUARD_MATSUDA_DEBUG_MENU_H
 
-#define BIT(n) (1 << (n))
-
-void PrintMatsudaDebugContestantNames(u8);
-void PrintMatsudaDebugContestRank(u8);
-void PrintMatsudaDebugContestantData(u8);
+void PrintMatsudaDebugContestantNames(u8 selectedContestantId);
+void PrintMatsudaDebugContestRank(u8 rank);
+void PrintMatsudaDebugContestantData(u8 contestantId);
 bool8 MatsudaDebugMenu_Contest(void);
 bool8 MatsudaDebugMenu_ContestResults(void);
 bool8 MatsudaDebugMenu_ContestComm(void);
@@ -14,23 +12,22 @@ bool8 MatsudaDebugMenu_SetHighScore(void);
 bool8 MatsudaDebugMenu_ResetHighScore(void);
 bool8 MatsudaDebugMenu_SetArtMuseumItems(void);
 void SpriteCB_MatsudaDebugContestCursor(struct Sprite *sprite);
-void SelectMatsudaDebugContestant0(struct Sprite *, s8);
-void SelectMatsudaDebugContestant1(struct Sprite *, s8);
-void SelectMatsudaDebugContestant2(struct Sprite *, s8);
-void SelectMatsudaDebugContestant3(struct Sprite *, s8);
-void AdjustMatsudaDebugContestRank(struct Sprite *, s8);
-void AdjustMatsudaDebugContestRank(struct Sprite *, s8);
-void AdjustMatsudaDebugContestantCool(struct Sprite *, s8);
-void AdjustMatsudaDebugContestantCute(struct Sprite *, s8);
-void AdjustMatsudaDebugContestantBeauty(struct Sprite *, s8);
-void AdjustMatsudaDebugContestantSmart(struct Sprite *, s8);
-void AdjustMatsudaDebugContestantTough(struct Sprite *, s8);
-void AdjustMatsudaDebugContestantSheen(struct Sprite *, s8);
-void AdjustMatsudaDebugContestantMove1(struct Sprite *, s8);
-void AdjustMatsudaDebugContestantMove2(struct Sprite *, s8);
-void AdjustMatsudaDebugContestantMove3(struct Sprite *, s8);
-void AdjustMatsudaDebugContestantMove4(struct Sprite *, s8);
-void AdjustMatsudaDebugContestCategory(struct Sprite *, s8);
-void ReturnToFieldWithMatsudaDebugContestScores(struct Sprite *, s8);
+void SelectMatsudaDebugContestant0(struct Sprite *sprite, s8 delta);
+void SelectMatsudaDebugContestant1(struct Sprite *sprite, s8 delta);
+void SelectMatsudaDebugContestant2(struct Sprite *sprite, s8 delta);
+void SelectMatsudaDebugContestant3(struct Sprite *sprite, s8 delta);
+void AdjustMatsudaDebugContestRank(struct Sprite *sprite, s8 delta);
+void AdjustMatsudaDebugContestantCool(struct Sprite *sprite, s8 delta);
+void AdjustMatsudaDebugContestantCute(struct Sprite *sprite, s8 delta);
+void AdjustMatsudaDebugContestantBeauty(struct Sprite *sprite, s8 delta);
+void AdjustMatsudaDebugContestantSmart(struct Sprite *sprite, s8 delta);
+void AdjustMatsudaDebugContestantTough(struct Sprite *sprite, s8 delta);
+void AdjustMatsudaDebugContestantSheen(struct Sprite *sprite, s8 delta);
+void AdjustMatsudaDebugContestantMove1(struct Sprite *sprite, s8 delta);
+void AdjustMatsudaDebugContestantMove2(struct Sprite *sprite, s8 delta);
+void AdjustMatsudaDebugContestantMove3(struct Sprite *sprite, s8 delta);
+void AdjustMatsudaDebugContestantMove4(struct Sprite *sprite, s8 delta);
+void AdjustMatsudaDebugContestCategory(struct Sprite *sprite, s8 delta);
+void ReturnToFieldWithMatsudaDebugContestScores(struct Sprite *sprite, s8 delta);
 
-#endif
+#endif // GUARD_MATSUDA_DEBUG_MENU_H

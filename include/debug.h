@@ -1,9 +1,10 @@
 #ifndef GUARD_DEBUG_H
 #define GUARD_DEBUG_H
 
-struct MysteryEventDebugDataSource {
-    const u8 * text;
-    size_t (*func)(u8 * dest);
+struct MysteryEventDebugDataSource
+{
+    const u8 *text;
+    size_t (*func)(u8 *dest);
 };
 
 // start_menu_debug
@@ -17,8 +18,10 @@ u8 DebugOpenMailMenu(void);
 
 // matsuda_debug_menu
 void PrepareContestArtistDebugResult(void);
-void Crash(const u8 *text);
 bool8 InitMatsudaDebugMenu(void);
+
+// crash
+void Crash(const u8 *text);
 
 // tomomichi_debug_menu
 void CB2_DebugMenuTest2NoOp(void);
@@ -28,13 +31,14 @@ bool8 InitTomomichiDebugWindow(void);
 void CB2_StartSoundCheckMenu(void);
 
 // nakamura_debug_menu
+bool8 InitNakamuraDebugMenu(void);
 void NakaGenderTest(void);
 
 // ereader_debug_menu
 extern const u8 gMysteryEventDebugDataSourceCount;
 extern const struct MysteryEventDebugDataSource gMysteryEventDebugDataSources[];
 
-// unknown debug menu
+// sogabe_debug_menu
 int InitSogabeDebugMenu(void);
 
 // kagaya_debug_menu
@@ -54,10 +58,7 @@ void InitCreatePokemon(void);
 void InitSeePokemonGraphics(void);
 void InitSeeTrainers(void);
 
-// taya_debug_menu
+// taya_debug_window
 bool8 InitTayaDebugWindow(void);
-
-// nakamura_debug_menu
-bool8 InitNakamuraDebugMenu(void);
 
 #endif // GUARD_DEBUG_H

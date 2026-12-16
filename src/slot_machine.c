@@ -584,7 +584,7 @@ void PlaySlotMachine(u8 machineId, MainCallback exitCallback)
 }
 
 #if DEBUG
-void Debug_PlaySlotMachine(u8 machineId, void (*exitCallback)(void))
+void Debug_PlaySlotMachine(u8 machineId, MainCallback exitCallback)
 {
     sDebugSlotEnabled = 1;
     PlaySlotMachine_Internal(machineId, exitCallback);
