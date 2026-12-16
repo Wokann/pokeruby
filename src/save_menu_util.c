@@ -97,7 +97,7 @@ void PrintSavePokedexCount(s16 x, s16 y)
 
 void PrintSavePlayTime(s16 x, s16 y)
 {
-    char playtime[16];
+    u8 playtime[16];
 
     Menu_PrintText(gText_SavingTime, x, y);
     FormatPlayTime(playtime, gSaveBlock2.playTimeHours, gSaveBlock2.playTimeMinutes, TRUE);
@@ -130,15 +130,11 @@ u16 GetCaughtMonsCount(void)
     return caughtMonsCount;
 }
 
-void FormatPlayTime(char *playtime, u16 hours, u16 minutes, u16 colon)
+void FormatPlayTime(u8 *playtime, u16 hours, u16 minutes, s16 showColon)
 {
-    s16 showColon = colon;
     playtime = ConvertIntToDecimalStringSimple(playtime, hours);
 
-    // playtime[0] is hours.
-    // playtime[1] is the character to render between hours and minutes.
-    // playtime[2] is minutes.
-
+    // The separator after the hours stays three characters wide while the colon blinks.
     playtime[0] = CHAR_SPACE;
 
     if (showColon)
