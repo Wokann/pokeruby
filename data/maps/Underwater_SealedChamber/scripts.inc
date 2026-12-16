@@ -18,8 +18,6 @@ Underwater_SealedChamber_EventScript_SurfaceSealedChamber:: @ 815F0AF
 
 Underwater_SealedChamber_EventScript_Braille:: @ 815F0B8
 	lockall
-	braillemessage Underwater_SealedChamber_Braille_GoUpHere
-	waitbuttonpress
-	erasebox 0, 0, 29, 19
+	braillemsgbox Underwater_SealedChamber_Braille_GoUpHere
 	releaseall
 	end

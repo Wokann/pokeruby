@@ -32,9 +32,7 @@ AncientTomb_EventScript_HideRegiEntrance:: @ 815EFEA
 AncientTomb_EventScript_CaveEntranceMiddle:: @ 815F021
 	lockall
 	goto_if_set FLAG_SYS_REGISTEEL_PUZZLE_COMPLETED, AncientTomb_EventScript_BigHoleInWall
-	braillemessage AncientTomb_Braille_AimToTheSkyInTheMiddle
-	waitbuttonpress
-	erasebox 0, 0, 29, 19
+	braillemsgbox AncientTomb_Braille_AimToTheSkyInTheMiddle
 	releaseall
 	end
 
@@ -45,9 +43,7 @@ AncientTomb_EventScript_BigHoleInWall:: @ 815F038
 
 AncientTomb_EventScript_CaveEntranceSide:: @ 815F042
 	lockall
-	braillemessage AncientTomb_Braille_AimToTheSkyInTheMiddle
-	waitbuttonpress
-	erasebox 0, 0, 29, 19
+	braillemsgbox AncientTomb_Braille_AimToTheSkyInTheMiddle
 	releaseall
 	end
 
