@@ -2805,8 +2805,8 @@ extern const u8 gHoennTrainerCardBack_Tilemap[];
 extern const u8 gHoennTrainerCardFrontLink_Tilemap[];
 extern const u8 gHoennTrainerCardBg_Tilemap[];
 
-extern const u16 gTradeGba2_Pal[][16];
-extern const u32 gTradeGba_Gfx[];
+extern const u16 gTradeGba2_Pal[];
+extern const u8 gTradeGba_Gfx[];
 extern const u8 gTradeCursor_Gfx[];
 extern const u16 gTradeCursor_Pal[];
 extern const u16 gTradeMenu_Pal[];

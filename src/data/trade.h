@@ -380,16 +380,8 @@ static const u8 sSelectedMonLevelGenderCoords[3][2] =
 
 static const u16 sPokeball_Pal[] = INCGFX_U16("graphics/trade/pokeball.png", ".gbapal");
 static const u32 sPokeball_Gfx[] = INCGFX_U32("graphics/trade/pokeball.png", ".4bpp");
-const u16 gTradeGba2_Pal[][16] = {
-    INCBIN_U16("graphics/trade/unknown.gbapal"),
-    INCBIN_U16("graphics/trade/gba.gbapal"),
-    INCBIN_U16("graphics/trade/shadow.gbapal"),
-    {},
-    INCBIN_U16("graphics/trade/misc.gbapal")
-};
-
-const u32 gTradeGba_Gfx[] = INCBIN_U32("graphics/trade/gba.4bpp");
-const u32 gTradeGbaShadow_Gfx[] = INCBIN_U32("graphics/trade/shadow.4bpp");
+const u16 gTradeGba2_Pal[] = INCGFX_U16("graphics/trade/gba_pal2.pal", ".gbapal");
+const u8 gTradeGba_Gfx[] = INCGFX_U8("graphics/trade/gba.png", ".4bpp", "-num_tiles 152");
 static const u32 sPokeballSymbol_Gfx[] = INCGFX_U32("graphics/trade/pokeball_symbol.png", ".8bpp");
 const u16 gTradePlatform_Tilemap[] = INCBIN_U16("graphics/trade/platform.bin");
 static const u16 sGbaMapCable[] = INCBIN_U16("graphics/trade/gba_map_cable.bin");
@@ -660,20 +652,7 @@ static const struct SpriteTemplate sSpriteTemplate_GbaScreenFlash_Long = {
     .callback = SpriteCB_GbaScreen,
 };
 
-static const u16 sLinkMonShadow_Pal[] = {
-    RGB(18, 24, 31),
-    RGB(18, 24, 31),
-    RGB(18, 24, 31),
-    RGB(31, 31, 31),
-    RGB(31, 31, 31),
-    RGB(31, 31, 31),
-    RGB(18, 24, 31),
-    RGB(18, 24, 31),
-    RGB(18, 24, 31),
-    RGB(31, 31, 31),
-    RGB(31, 31, 31),
-    RGB(31, 31, 31),
-};
+static const u16 sLinkMonShadow_Pal[] = INCGFX_U16("graphics/trade/link_mon_shadow.pal", ".gbapal");
 
 static const union AffineAnimCmd sAffineAnim_CrossingMonPic[] = {
     AFFINEANIMCMD_FRAME(Q_8_8(-1), Q_8_8(1), 0, 0),
