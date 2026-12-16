@@ -1191,7 +1191,7 @@ void DebugMailDrawSlotList(u8 action)
         StringCopy(gStringVar3, gSpeciesNames[gSaveBlock1.mail[i].species]);
         StringExpandPlaceholders(mailStatusStrings[i], mailStatusFormat);
         menuActions[i].text = mailStatusStrings[i];
-        menuActions[i].func = NULL;
+        menuActions[i].func.u8_void = NULL;
     }
     Menu_DrawStdWindowFrame(0, 0, 16, 19);
     PrintMenuActionTextsAtPos(2, 1, ARRAY_COUNT(menuActions), menuActions);
@@ -1247,10 +1247,10 @@ u8 DebugMailHandleActionInput(void)
 
 const struct MenuAction gDebugMailMenuActions[] =
 {
-    [DEBUG_MAIL_ACTION_VIEW] = {gDebugMailText_ViewMail, NULL},
-    [DEBUG_MAIL_ACTION_REGISTER] = {gDebugMailText_RegisterMail, NULL},
-    [DEBUG_MAIL_ACTION_GIVE] = {gDebugMailText_GiveMail, NULL},
-    [DEBUG_MAIL_ACTION_DELETE] = {gDebugMailText_DeleteMail, NULL},
+    [DEBUG_MAIL_ACTION_VIEW] = {gDebugMailText_ViewMail},
+    [DEBUG_MAIL_ACTION_REGISTER] = {gDebugMailText_RegisterMail},
+    [DEBUG_MAIL_ACTION_GIVE] = {gDebugMailText_GiveMail},
+    [DEBUG_MAIL_ACTION_DELETE] = {gDebugMailText_DeleteMail},
 };
 
 void DebugMailDrawActionMenu(void)

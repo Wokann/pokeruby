@@ -110,11 +110,11 @@ EWRAM_DATA struct ItemSlot gMartPurchaseHistory[SMARTSHOPPER_NUM_ITEMS] = {0};
 static EWRAM_DATA u8 sPurchaseHistoryId = 0;
 
 // rodata
-static const struct MenuAction2 sShopMenuActions_BuySellQuit[] =
+static const struct MenuAction sShopMenuActions_BuySellQuit[] =
 {
-    { gText_ShopBuy, Task_HandleShopMenuBuy },
-    { gText_ShopSell, Task_HandleShopMenuSell },
-    { gText_ShopQuit, Task_HandleShopMenuQuit },
+    { gText_ShopBuy, {.void_u8=Task_HandleShopMenuBuy} },
+    { gText_ShopSell, {.void_u8=Task_HandleShopMenuSell} },
+    { gText_ShopQuit, {.void_u8=Task_HandleShopMenuQuit} }
 };
 
 static const u8 sMartBuySellOptionList[] = {SHOP_BUY, SHOP_SELL, SHOP_EXIT};
@@ -209,9 +209,9 @@ static void Task_ShopMenu(u8 taskId)
     {
         PlaySE(SE_SELECT);
         if (sMartInfo.martType == MART_TYPE_NORMAL)
-            sShopMenuActions_BuySellQuit[sMartBuySellOptionList[sMartInfo.selectedRow]].func(taskIdConst);
+            sShopMenuActions_BuySellQuit[sMartBuySellOptionList[sMartInfo.selectedRow]].func.void_u8(taskIdConst);
         else
-            sShopMenuActions_BuySellQuit[sMartBuyNoSellOptionList[sMartInfo.selectedRow]].func(taskIdConst);
+            sShopMenuActions_BuySellQuit[sMartBuyNoSellOptionList[sMartInfo.selectedRow]].func.void_u8(taskIdConst);
     }
     else if (JOY_NEW(B_BUTTON))
     {

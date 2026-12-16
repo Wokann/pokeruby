@@ -140,12 +140,12 @@ static const u8 *const sItemStorage_OptionDescriptions[] =
     [MENU_EXIT]     = gText_GoBackPrevMenu
 };
 
-static const struct MenuAction2 sPlayerPCMenuActions[] =
+static const struct MenuAction sPlayerPCMenuActions[] =
 {
-    [MENU_ITEMSTORAGE] = { gText_ItemStorage, PlayerPC_ItemStorage },
-    [MENU_MAILBOX]     = { gText_Mailbox, PlayerPC_Mailbox },
-    [MENU_DECORATION]  = { gText_Decoration, PlayerPC_Decoration },
-    [MENU_TURNOFF]     = { gText_TurnOff, PlayerPC_TurnOff }
+    [MENU_ITEMSTORAGE] = { gText_ItemStorage, {PlayerPC_ItemStorage} },
+    [MENU_MAILBOX]     = { gText_Mailbox,     {PlayerPC_Mailbox} },
+    [MENU_DECORATION]  = { gText_Decoration,  {PlayerPC_Decoration} },
+    [MENU_TURNOFF]     = { gText_TurnOff,     {PlayerPC_TurnOff} }
 };
 
 static const u8 sBedroomPC_OptionOrder[] =
@@ -165,12 +165,12 @@ static const u8 sPlayerPC_OptionOrder[] =
 };
 #define NUM_PLAYER_PC_OPTIONS ARRAY_COUNT(sPlayerPC_OptionOrder)
 
-static const struct MenuAction2 sItemStorage_MenuActions[] =
+static const struct MenuAction sItemStorage_MenuActions[] =
 {
-    [MENU_WITHDRAW] = { gText_WithdrawItem, ItemStorage_Withdraw },
-    [MENU_DEPOSIT]  = { gText_DepositItem, ItemStorage_Deposit },
-    [MENU_TOSS]     = { gText_TossItem, ItemStorage_Toss },
-    [MENU_EXIT]     = { gText_Exit, ItemStorage_Exit }
+    [MENU_WITHDRAW] = { gText_WithdrawItem, {ItemStorage_Withdraw} },
+    [MENU_DEPOSIT]  = { gText_DepositItem, {ItemStorage_Deposit} },
+    [MENU_TOSS]     = { gText_TossItem, {ItemStorage_Toss} },
+    [MENU_EXIT]     = { gText_Exit, {ItemStorage_Exit} }
 };
 
 static const struct YesNoFuncTable ItemTossYesNoFuncs = // ItemTossYesNoFuncs
@@ -191,12 +191,12 @@ static const struct ItemSlot sNewGamePCItems[] =
     { ITEM_NONE, 0 }
 };
 
-static const struct MenuAction2 gMailboxMailOptions[] =
+static const struct MenuAction gMailboxMailOptions[] =
 {
-    [MAILBOX_READ]        = { gText_Read, Mailbox_DoMailRead },
-    [MAILBOX_MOVE_TO_BAG] = { gText_MoveToBag, Mailbox_MoveToBag },
-    [MAILBOX_GIVE]        = { gText_Give2, Mailbox_Give },
-    [MAILBOX_CANCEL]      = { gText_Cancel2, Mailbox_Cancel }
+    [MAILBOX_READ]        = { gText_Read, {Mailbox_DoMailRead} },
+    [MAILBOX_MOVE_TO_BAG] = { gText_MoveToBag, {Mailbox_MoveToBag} },
+    [MAILBOX_GIVE]        = { gText_Give2, {Mailbox_Give} },
+    [MAILBOX_CANCEL]      = { gText_Cancel2, {Mailbox_Cancel} }
 };
 
 static const u8 gNonSelectedItemFormattedText[] = _("{STR_VAR_1}{CLEAR_TO 80}");
@@ -258,13 +258,13 @@ static void PlayerPCProcessMenuInput(u8 taskId)
     {
         Menu_DestroyCursor();
         PlaySE(SE_SELECT);
-        sPlayerPCMenuActions[sTopMenuOptionOrder[Menu_GetCursorPos()]].func(taskId);
+        sPlayerPCMenuActions[sTopMenuOptionOrder[Menu_GetCursorPos()]].func.void_u8(taskId);
     }
     else if (JOY_NEW(B_BUTTON))
     {
         Menu_DestroyCursor();
         PlaySE(SE_SELECT);
-        sPlayerPCMenuActions[sTopMenuOptionOrder[sTopMenuNumOptions - 1]].func(taskId); // run EXIT.
+        sPlayerPCMenuActions[sTopMenuOptionOrder[sTopMenuNumOptions - 1]].func.void_u8(taskId); // run EXIT.
     }
 }
 
@@ -354,13 +354,13 @@ static void ItemStorageMenuProcessInput(u8 taskId)
     else if (JOY_NEW(A_BUTTON))
     {
         PlaySE(SE_SELECT);
-        sItemStorage_MenuActions[Menu_GetCursorPos()].func(taskId);
+        sItemStorage_MenuActions[Menu_GetCursorPos()].func.void_u8(taskId);
     }
     else if (JOY_NEW(B_BUTTON))
     {
         Menu_DestroyCursor();
         PlaySE(SE_SELECT);
-        sItemStorage_MenuActions[MENU_EXIT].func(taskId);
+        sItemStorage_MenuActions[MENU_EXIT].func.void_u8(taskId);
     }
 }
 
@@ -1200,7 +1200,7 @@ static void Mailbox_MailOptionsProcessInput(u8 taskId)
     else if (JOY_NEW(A_BUTTON))
     {
         PlaySE(SE_SELECT);
-        gMailboxMailOptions[Menu_GetCursorPos()].func(taskId);
+        gMailboxMailOptions[Menu_GetCursorPos()].func.void_u8(taskId);
     }
     else if (JOY_NEW(B_BUTTON))
     {

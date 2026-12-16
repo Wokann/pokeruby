@@ -51,12 +51,12 @@ enum {
     ACTIONS_SUMMARY_ONLY,
 };
 
-static const struct MenuAction2 sBattlePartyMenuActions[] =
+static const struct MenuAction sBattlePartyMenuActions[] =
 {
-    [MENU_SUMMARY] = {gText_Summary5, Task_BattlePartyMenuSummary},
-    [MENU_CANCEL1] = {gText_Cancel2, Task_BattlePartyMenuCancel},
-    [MENU_SHIFT] = {gText_Shift, Task_BattlePartyMenuShift},
-    [MENU_SEND_OUT] = {gText_SendOut, Task_BattlePartyMenuShift},
+    [MENU_SUMMARY] = {gText_Summary5, {Task_BattlePartyMenuSummary}},
+    [MENU_CANCEL1] = {gText_Cancel2, {Task_BattlePartyMenuCancel}},
+    [MENU_SHIFT] = {gText_Shift, {Task_BattlePartyMenuShift}},
+    [MENU_SEND_OUT] = {gText_SendOut, {Task_BattlePartyMenuShift}},
 };
 static const u8 sPartyMenuAction_ShiftSummaryCancel[] = {MENU_SHIFT, MENU_SUMMARY, MENU_CANCEL1};
 static const u8 sPartyMenuAction_SendOutSummaryCancel[] = {MENU_SEND_OUT, MENU_SUMMARY, MENU_CANCEL1};

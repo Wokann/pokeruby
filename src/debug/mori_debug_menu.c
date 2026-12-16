@@ -46,15 +46,15 @@ const u8 gText_MoriDebugDeletePokeblocks[] = _("Delete {POKEBLOCK}");
 
 const struct MenuAction gMoriDebugMenuActions[] =
 {
-    {gText_MoriDebugSearchChild, (u8 (*) (void))MoriDebugMenu_SearchChild}, // ugly cast needed to stop complaints of u8 (*func)() not being compatible with this declaration (TODO: Make MenuAction a Callback union to allow a new definition.)
-    {gText_MoriDebugEgg, MoriDebugMenu_Egg},
-    {gText_MoriDebugMaleEgg, MoriDebugMenu_MaleEgg},
-    {gText_MoriDebug1000Steps, MoriDebugMenu_1000Steps},
-    {gText_MoriDebug10000Steps, MoriDebugMenu_10000Steps},
-    {gText_MoriDebugMoveTutor, MoriDebugMenu_MoveRelearner},
-    {gText_MoriDebugBreedEgg, MoriDebugMenu_PreparePartyEggsToHatch},
-    {gText_MoriDebugLongName, MoriDebugMenu_LongName},
-    {gText_MoriDebugDeletePokeblocks, MoriDebugMenu_ClearPokeblocks},
+    {gText_MoriDebugSearchChild, {.u8_void = (u8 (*) (void))MoriDebugMenu_SearchChild}}, // SearchChild takes three arguments, but this menu calls it without arguments.
+    {gText_MoriDebugEgg, {.u8_void = MoriDebugMenu_Egg}},
+    {gText_MoriDebugMaleEgg, {.u8_void = MoriDebugMenu_MaleEgg}},
+    {gText_MoriDebug1000Steps, {.u8_void = MoriDebugMenu_1000Steps}},
+    {gText_MoriDebug10000Steps, {.u8_void = MoriDebugMenu_10000Steps}},
+    {gText_MoriDebugMoveTutor, {.u8_void = MoriDebugMenu_MoveRelearner}},
+    {gText_MoriDebugBreedEgg, {.u8_void = MoriDebugMenu_PreparePartyEggsToHatch}},
+    {gText_MoriDebugLongName, {.u8_void = MoriDebugMenu_LongName}},
+    {gText_MoriDebugDeletePokeblocks, {.u8_void = MoriDebugMenu_ClearPokeblocks}},
 };
 
 void MoriDebugMenu_BuildLinkPartnerKeysText(void)
@@ -180,7 +180,7 @@ bool8 MoriDebugMenuProcessInput(void)
     switch (choice)
     {
     default:
-        gMenuCallback = gMoriDebugMenuActions[choice].func;
+        gMenuCallback = gMoriDebugMenuActions[choice].func.u8_void;
         return FALSE;
     case MENU_NOTHING_CHOSEN:
         return FALSE;

@@ -233,11 +233,24 @@ static const u8 *const sDecorationCategoryNames[] = {
     gText_Cushion
 };
 
-static const struct MenuAction2 sDecorationMainMenuActions[] = {
-    {gText_Decorate, DecorationMenuAction_Decorate},
-    {gText_PutAway, DecorationMenuAction_PutAway},
-    {gText_Toss2, DecorationMenuAction_Toss},
-    {gText_Exit, DecorationMenuAction_Cancel}
+static const struct MenuAction sDecorationMainMenuActions[] =
+{
+    {
+        .text = gText_Decorate,
+        .func = { .void_u8 = DecorationMenuAction_Decorate },
+    },
+    {
+        .text = gText_PutAway,
+        .func = { .void_u8 = DecorationMenuAction_PutAway },
+    },
+    {
+        .text = gText_Toss2,
+        .func = { .void_u8 = DecorationMenuAction_Toss },
+    },
+    {
+        .text = gText_Exit,
+        .func = { .void_u8 = DecorationMenuAction_Cancel },
+    },
 };
 
 static const u8 *const sSecretBasePCMenuItemDescriptions[] = {
@@ -258,7 +271,7 @@ void AddDecorationActionsWindow(void)
 {
     LoadDecorationMenuPalette();
     Menu_DrawStdWindowFrame(0, 0, 10, 9);
-    PrintMenuActionTextsAtPos(1, 1, ARRAY_COUNT(sDecorationMainMenuActions), (const struct MenuAction *)sDecorationMainMenuActions);
+    PrintMenuActionTextsAtPos(1, 1, ARRAY_COUNT(sDecorationMainMenuActions), sDecorationMainMenuActions);
     InitMenu(0, 1, 1, ARRAY_COUNT(sDecorationMainMenuActions), sDecorationActionsCursorPos, 9);
 }
 
@@ -323,7 +336,7 @@ static void HandleDecorationActionsMenuInput(u8 taskId)
         if (JOY_NEW(A_BUTTON))
         {
             PlaySE(SE_SELECT);
-            sDecorationMainMenuActions[sDecorationActionsCursorPos].func(taskId);
+            sDecorationMainMenuActions[sDecorationActionsCursorPos].func.void_u8(taskId);
         } else if (JOY_NEW(B_BUTTON))
         {
             PlaySE(SE_SELECT);

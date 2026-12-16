@@ -124,11 +124,11 @@ const u8 gDebugText_ViewMail[] = _("View a MAIL");
 
 const struct MenuAction gDebugMiscMenuActions[] =
 {
-    {gDebugText_CableCarUp, (u8 (*)(void))Debug_StartCableCarUp},
-    {gDebugText_CableCarDown, (u8 (*)(void))Debug_StartCableCarDown},
-    {gDebugText_Roulette1, Debug_StartRouletteTable1},
-    {gDebugText_Roulette3, Debug_StartRouletteTable2},
-    {gDebugText_ViewMail, DebugOpenMailMenu},
+    {gDebugText_CableCarUp, {.u8_void = (u8 (*)(void))Debug_StartCableCarUp}},
+    {gDebugText_CableCarDown, {.u8_void = (u8 (*)(void))Debug_StartCableCarDown}},
+    {gDebugText_Roulette1, {.u8_void = Debug_StartRouletteTable1}},
+    {gDebugText_Roulette3, {.u8_void = Debug_StartRouletteTable2}},
+    {gDebugText_ViewMail, {.u8_void = DebugOpenMailMenu}},
 };
 
 #endif
@@ -243,11 +243,11 @@ u8 Debug_HandleMiscMenuInput(void)
     if (gMain.newKeys == DPAD_DOWN)
         Menu_MoveCursor(1);
     if (gMain.newKeys == A_BUTTON)
-        return gDebugMiscMenuActions[Menu_GetCursorPos()].func();
+        return gDebugMiscMenuActions[Menu_GetCursorPos()].func.u8_void();
     if (gMain.newKeys == (R_BUTTON | A_BUTTON))
     {
         gSpecialVar_0x8004 = 1;
-        return gDebugMiscMenuActions[Menu_GetCursorPos()].func();
+        return gDebugMiscMenuActions[Menu_GetCursorPos()].func.u8_void();
     }
     if (gMain.newKeys == B_BUTTON)
     {

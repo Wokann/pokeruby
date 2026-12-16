@@ -62,15 +62,15 @@ static const u8 sText_MakeBasesToMax[] = _("Make bases(to max)");
 static const u8 sText_BaseLocation[] = _("Base location");
 
 static const struct MenuAction sNakamuraTopMenuActions[] = {
-	{ sText_Berries, Give999OfAllBerries },
-	{ sText_PokemonList, SwitchToPkmnListMenu },
-	{ sText_Goods, GiveAllDecorations },
-	{ sText_MoveYourBase, SwitchToMoveYourBaseSubmenu },
-	{ sText_MakeBasesToMax, MakeBasesToMax },
-	{ sText_BaseLocation, BaseLocation },
-	{ sText_MovingPokemon, MovingPKMN },
-	{ sText_FishingPoints, FishingPoints },
-	{ sText_SetPokeblock, SetPokeblock },
+	{ sText_Berries, {.u8_void = Give999OfAllBerries}},
+	{ sText_PokemonList, {.u8_void = SwitchToPkmnListMenu}},
+	{ sText_Goods, {.u8_void = GiveAllDecorations}},
+	{ sText_MoveYourBase, {.u8_void = SwitchToMoveYourBaseSubmenu}},
+	{ sText_MakeBasesToMax, {.u8_void = MakeBasesToMax}},
+	{ sText_BaseLocation, {.u8_void = BaseLocation}},
+	{ sText_MovingPokemon, {.u8_void = MovingPKMN}},
+	{ sText_FishingPoints, {.u8_void = FishingPoints}},
+	{ sText_SetPokeblock, {.u8_void = SetPokeblock}},
 };
 
 static void DrawNakamuraDebugMenu(void)
@@ -102,7 +102,7 @@ static bool8 TopMenu_HandleJoypad(void)
 
     if (JOY_NEW(A_BUTTON))
     {
-        MenuFunc func = sNakamuraTopMenuActions[Menu_GetCursorPos()].func;
+        MenuFunc func = sNakamuraTopMenuActions[Menu_GetCursorPos()].func.u8_void;
 #if !(ENGLISH && REVISION == 0)
         Menu_DestroyCursor();
 #endif

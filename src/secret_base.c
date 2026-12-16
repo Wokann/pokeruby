@@ -155,10 +155,16 @@ static const u8 sSecretBaseEntrancePositions[NUM_SECRET_BASE_GROUPS * 4] =
 #define GET_BASE_COMPUTER_X(group) (sSecretBaseEntrancePositions[(group) + 2])
 #define GET_BASE_COMPUTER_Y(group) (sSecretBaseEntrancePositions[(group) + 3])
 
-static const struct MenuAction2 sRegistryMenuActions[] =
+static const struct MenuAction sRegistryMenuActions[] =
 {
-    {.text = gText_DelRegist, .func = ShowRegistryMenuDeleteConfirmation},
-    {.text = gText_Exit, .func = ReturnToMainRegistryMenu},
+    {
+        .text = gText_DelRegist,
+        .func = { .void_u8 = ShowRegistryMenuDeleteConfirmation },
+    },
+    {
+        .text = gText_Exit,
+        .func = { .void_u8 = ReturnToMainRegistryMenu },
+    },
 };
 
 static const struct YesNoFuncTable sDeleteRegistryYesNoFuncs =
@@ -1030,7 +1036,7 @@ static void ShowRegistryMenuActions(u8 taskId)
     PauseScrollIndicatorArrow(SCROLL_ARROW_UP);
     PauseScrollIndicatorArrow(SCROLL_ARROW_DOWN);
     Menu_DrawStdWindowFrame(1, 0, 12, 5);
-    PrintMenuActionTextsAtPos(2, 1, ARRAY_COUNT(sRegistryMenuActions), (const struct MenuAction *)sRegistryMenuActions);
+    PrintMenuActionTextsAtPos(2, 1, ARRAY_COUNT(sRegistryMenuActions), sRegistryMenuActions);
     InitMenu(0, 2, 1, ARRAY_COUNT(sRegistryMenuActions), 0, 10);
     gTasks[taskId].func = HandleRegistryMenuActionsInput;
 }
@@ -1056,7 +1062,7 @@ static void HandleRegistryMenuActionsInput(u8 taskId)
     else if (JOY_NEW(A_BUTTON))
     {
         PlaySE(SE_SELECT);
-        sRegistryMenuActions[Menu_GetCursorPos()].func(taskId);
+        sRegistryMenuActions[Menu_GetCursorPos()].func.void_u8(taskId);
     }
     else if (JOY_NEW(B_BUTTON))
     {

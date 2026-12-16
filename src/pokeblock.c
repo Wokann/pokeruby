@@ -167,13 +167,13 @@ const u8 *const gPokeblockNames[] =
     [PBLOCK_CLR_GOLD] = gText_GoldPokeblock
 };
 
-static const struct MenuAction2 sPokeblockMenuActions[] =
+static const struct MenuAction sPokeblockMenuActions[] =
 {
-    [PKBL_USE_ON_FIELD] = {gMenuText_Use,     PokeblockAction_UseOnField},
-    [PKBL_TOSS] = {gMenuText_Toss,    PokeblockAction_Toss},
-    [PKBL_CANCEL] = {gText_Cancel2, PokeblockAction_Cancel},
-    [PKBL_USE_IN_BATTLE] = {gMenuText_Use,     PokeblockAction_UseInBattle},
-    [PKBL_USE_ON_FEEDER] = {gMenuText_Use,     PokeblockAction_UseOnPokeblockFeeder},
+    [PKBL_USE_ON_FIELD] = {gMenuText_Use,     {PokeblockAction_UseOnField}},
+    [PKBL_TOSS] = {gMenuText_Toss,    {PokeblockAction_Toss}},
+    [PKBL_CANCEL] = {gText_Cancel2, {PokeblockAction_Cancel}},
+    [PKBL_USE_IN_BATTLE] = {gMenuText_Use,     {PokeblockAction_UseInBattle}},
+    [PKBL_USE_ON_FEEDER] = {gMenuText_Use,     {PokeblockAction_UseOnPokeblockFeeder}},
 };
 
 static const u8 sActionsOnField[] = {PKBL_USE_ON_FIELD, PKBL_TOSS, PKBL_CANCEL};
@@ -891,7 +891,7 @@ static void Task_HandlePokeblockActionsInput(u8 taskId)
     else if (JOY_NEW(A_BUTTON))
     {
         PlaySE(SE_SELECT);
-        sPokeblockMenuActions[sPokeblockActionIds[Menu_GetCursorPos()]].func(taskId);
+        sPokeblockMenuActions[sPokeblockActionIds[Menu_GetCursorPos()]].func.void_u8(taskId);
     }
     else if (JOY_NEW(B_BUTTON))
     {

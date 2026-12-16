@@ -151,26 +151,26 @@ static const union AffineAnimCmd *const sSpriteAffineAnimTable_PlayerShrink[] =
 };
 
 static const struct MenuAction sMenuActions_Gender[] = {
-    {gText_BirchBoy, NULL},
-    {gText_BirchGirl, NULL}
+    {gText_BirchBoy},
+    {gText_BirchGirl}
 };
 
 static const struct MenuAction sMalePresetNames[] =
 {
-    {gBirchText_NewName, NULL},
-    {gDefaultBoyName1, NULL},
-    {gDefaultBoyName2, NULL},
-    {gDefaultBoyName3, NULL},
-    {gDefaultBoyName4, NULL},
+    {gBirchText_NewName},
+    {gDefaultBoyName1},
+    {gDefaultBoyName2},
+    {gDefaultBoyName3},
+    {gDefaultBoyName4},
 };
 
 static const struct MenuAction sFemalePresetNames[] =
 {
-    {gBirchText_NewName, NULL},
-    {gDefaultGirlName1, NULL},
-    {gDefaultGirlName2, NULL},
-    {gDefaultGirlName3, NULL},
-    {gDefaultGirlName4, NULL},
+    {gBirchText_NewName},
+    {gDefaultGirlName1},
+    {gDefaultGirlName2},
+    {gDefaultGirlName3},
+    {gDefaultGirlName4},
 };
 
 static void CB2_MainMenu(void)

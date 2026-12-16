@@ -56,13 +56,13 @@ const u8 gMatsudaDebugMenu_ActionSetAllArtMuseumText[] = _("Set all art museum i
 
 const struct MenuAction gMatsudaDebugMenuActions[] =
 {
-    {gMatsudaDebugMenu_ActionContestText, MatsudaDebugMenu_Contest},
-    {gMatsudaDebugMenu_ActionContestResultsText, MatsudaDebugMenu_ContestResults},
-    {gMatsudaDebugMenu_ActionContestCommText, MatsudaDebugMenu_ContestComm},
-    {gMatsudaDebugMenu_ActionCommTestText, MatsudaDebugMenu_CommTest},
-    {gMatsudaDebugMenu_ActionSetHighScoreText, MatsudaDebugMenu_SetHighScore},
-    {gMatsudaDebugMenu_ActionResetHighScoreText, MatsudaDebugMenu_ResetHighScore},
-    {gMatsudaDebugMenu_ActionSetAllArtMuseumText, MatsudaDebugMenu_SetArtMuseumItems},
+    {gMatsudaDebugMenu_ActionContestText, {.u8_void = MatsudaDebugMenu_Contest}},
+    {gMatsudaDebugMenu_ActionContestResultsText, {.u8_void = MatsudaDebugMenu_ContestResults}},
+    {gMatsudaDebugMenu_ActionContestCommText, {.u8_void = MatsudaDebugMenu_ContestComm}},
+    {gMatsudaDebugMenu_ActionCommTestText, {.u8_void = MatsudaDebugMenu_CommTest}},
+    {gMatsudaDebugMenu_ActionSetHighScoreText, {.u8_void = MatsudaDebugMenu_SetHighScore}},
+    {gMatsudaDebugMenu_ActionResetHighScoreText, {.u8_void = MatsudaDebugMenu_ResetHighScore}},
+    {gMatsudaDebugMenu_ActionSetAllArtMuseumText, {.u8_void = MatsudaDebugMenu_SetArtMuseumItems}},
 };
 
 bool8 InitMatsudaDebugMenu(void)
@@ -84,7 +84,7 @@ static bool8 MatsudaDebugMenu_ProcessInput(void)
     case MENU_NOTHING_CHOSEN:
         return FALSE;
     default:
-        gMenuCallback = gMatsudaDebugMenuActions[choice].func;
+        gMenuCallback = gMatsudaDebugMenuActions[choice].func.u8_void;
         return FALSE;
     case MENU_B_PRESSED:
         CloseMenu();

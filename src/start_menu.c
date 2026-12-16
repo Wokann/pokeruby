@@ -73,16 +73,16 @@ static bool8 StartMenuLinkModePlayerNameCallback(void);
 
 static const struct MenuAction sStartMenuItems[] =
 {
-    [MENU_ACTION_POKEDEX]          = { gText_MenuPokedex, StartMenuPokedexCallback },
-    [MENU_ACTION_POKEMON]          = { gText_MenuPokemon, StartMenuPokemonCallback },
-    [MENU_ACTION_BAG]              = { gText_MenuBag, StartMenuBagCallback },
-    [MENU_ACTION_POKENAV]          = { gText_MenuPokenav, StartMenuPokeNavCallback },
-    [MENU_ACTION_PLAYER]           = { gText_MenuPlayer, StartMenuPlayerNameCallback },
-    [MENU_ACTION_SAVE]             = { gText_MenuSave, StartMenuSaveCallback },
-    [MENU_ACTION_OPTION]           = { gText_MenuOption, StartMenuOptionCallback },
-    [MENU_ACTION_EXIT]             = { gText_MenuExit, StartMenuExitCallback },
-    [MENU_ACTION_RETIRE_SAFARI]    = { gText_MenuRetire, StartMenuSafariZoneRetireCallback },
-    [MENU_ACTION_PLAYER_LINK]      = { gText_MenuPlayer, StartMenuLinkModePlayerNameCallback },
+    [MENU_ACTION_POKEDEX]         = {gText_MenuPokedex, {.u8_void = StartMenuPokedexCallback}},
+    [MENU_ACTION_POKEMON]         = {gText_MenuPokemon, {.u8_void = StartMenuPokemonCallback}},
+    [MENU_ACTION_BAG]             = {gText_MenuBag,     {.u8_void = StartMenuBagCallback}},
+    [MENU_ACTION_POKENAV]         = {gText_MenuPokenav, {.u8_void = StartMenuPokeNavCallback}},
+    [MENU_ACTION_PLAYER]          = {gText_MenuPlayer,  {.u8_void = StartMenuPlayerNameCallback}},
+    [MENU_ACTION_SAVE]            = {gText_MenuSave,    {.u8_void = StartMenuSaveCallback}},
+    [MENU_ACTION_OPTION]          = {gText_MenuOption,  {.u8_void = StartMenuOptionCallback}},
+    [MENU_ACTION_EXIT]            = {gText_MenuExit,    {.u8_void = StartMenuExitCallback}},
+    [MENU_ACTION_RETIRE_SAFARI]   = {gText_MenuRetire,  {.u8_void = StartMenuSafariZoneRetireCallback}},
+    [MENU_ACTION_PLAYER_LINK]     = {gText_MenuPlayer,  {.u8_void = StartMenuLinkModePlayerNameCallback}},
 };
 
 //Private functions
@@ -412,12 +412,12 @@ static bool8 HandleStartMenuInput(void)
     if (JOY_NEW(A_BUTTON))
     {
         PlaySE(SE_SELECT);
-        if (sStartMenuItems[sCurrentStartMenuActions[sStartMenuCursorPos]].func == StartMenuPokedexCallback)
+        if (sStartMenuItems[sCurrentStartMenuActions[sStartMenuCursorPos]].func.u8_void == StartMenuPokedexCallback)
         {
             if (GetNationalPokedexCount(FLAG_GET_SEEN) == 0)
                 return FALSE;
         }
-        gMenuCallback = sStartMenuItems[sCurrentStartMenuActions[sStartMenuCursorPos]].func;
+        gMenuCallback = sStartMenuItems[sCurrentStartMenuActions[sStartMenuCursorPos]].func.u8_void;
         if (gMenuCallback != StartMenuSaveCallback &&
            gMenuCallback != StartMenuExitCallback &&
            gMenuCallback != StartMenuSafariZoneRetireCallback)

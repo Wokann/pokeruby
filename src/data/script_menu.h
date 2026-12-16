@@ -1,461 +1,461 @@
 // multichoice lists
 static const struct MenuAction MultichoiceList_BrineyOnDewford[] =
 {
-    {gText_Petalburg, NULL},
-    {gText_Slateport, NULL},
-    {gText_Cancel2, NULL},
+    {gText_Petalburg},
+    {gText_Slateport},
+    {gText_Cancel2},
 };
 
 static const struct MenuAction MultichoiceList_EnterInfo[] =
 {
-    {gText_Enter2, NULL},
-    {gText_Info2, NULL},
-    {gText_Cancel2, NULL},
+    {gText_Enter2},
+    {gText_Info2},
+    {gText_Cancel2},
 };
 
 static const struct MenuAction MultichoiceList_ContestInfo[] =
 {
-    {gText_WhatsAContest, NULL},
-    {gText_TypesOfContests, NULL},
-    {gText_Ranks, NULL},
-    {gText_Cancel2, NULL},
+    {gText_WhatsAContest},
+    {gText_TypesOfContests},
+    {gText_Ranks},
+    {gText_Cancel2},
 };
 
 static const struct MenuAction MultichoiceList_ContestType[] =
 {
-    {gText_CoolnessContest, NULL},
-    {gText_BeautyContest, NULL},
-    {gText_CutenessContest, NULL},
-    {gText_SmartnessContest, NULL},
-    {gText_ToughnessContest, NULL},
-    {gText_Cancel2, NULL},
+    {gText_CoolnessContest},
+    {gText_BeautyContest},
+    {gText_CutenessContest},
+    {gText_SmartnessContest},
+    {gText_ToughnessContest},
+    {gText_Cancel2},
 };
 
 static const struct MenuAction MultichoiceList_BasePCWithRegistry[] =
 {
-    {gText_Decoration2, NULL},
-    {gText_PackUp, NULL},
-    {gText_Registry, NULL},
-    {gText_Cancel2, NULL},
+    {gText_Decoration2},
+    {gText_PackUp},
+    {gText_Registry},
+    {gText_Cancel2},
 };
 
 static const struct MenuAction MultichoiceList_BasePCNoRegistry[] =
 {
-    {gText_Decoration2, NULL},
-    {gText_PackUp, NULL},
-    {gText_Cancel2, NULL},
+    {gText_Decoration2},
+    {gText_PackUp},
+    {gText_Cancel2},
 };
 
 static const struct MenuAction MultichoiceList_RegisterMenu[] =
 {
-    {gMenuText_Register, NULL},
-    {gText_Registry, NULL},
-    {gText_Information, NULL},
-    {gText_Cancel2, NULL},
+    {gMenuText_Register},
+    {gText_Registry},
+    {gText_Information},
+    {gText_Cancel2},
 };
 
 static const struct MenuAction MultichoiceList_Bike[] =
 {
-    {gText_Mach, NULL},
-    {gText_Acro, NULL},
+    {gText_Mach},
+    {gText_Acro},
 };
 
 static const struct MenuAction MultichoiceList_StatusInfo[] =
 {
-    {gText_Psn, NULL},
-    {gText_Par, NULL},
-    {gText_Slp, NULL},
-    {gText_Brn, NULL},
-    {gText_Frz, NULL},
-    {gText_Cancel2, NULL},
+    {gText_Psn},
+    {gText_Par},
+    {gText_Slp},
+    {gText_Brn},
+    {gText_Frz},
+    {gText_Cancel2},
 };
 
 static const struct MenuAction MultichoiceList_BrineyOffDewford[] =
 {
-    {gText_Dewford, NULL},
-    {gText_Cancel2, NULL},
+    {gText_Dewford},
+    {gText_Cancel2},
 };
 
 static const struct MenuAction MultichoiceList_ViewedPaintings[] =
 {
-    {gText_SawIt, NULL},
-    {gText_NotYet, NULL},
+    {gText_SawIt},
+    {gText_NotYet},
 };
 
 static const struct MenuAction MultichoiceList_YesNoInfo[] =
 {
-    {gText_Yes, NULL},
-    {gText_No, NULL},
-    {gText_Info2, NULL},
+    {gText_Yes},
+    {gText_No},
+    {gText_Info2},
 };
 
 static const struct MenuAction MultichoiceList_BattleMode[] =
 {
-    {gText_SingleBattle, NULL},
-    {gText_DoubleBattle, NULL},
-    {gText_MultiBattle, NULL},
-    {gText_Cancel2, NULL},
+    {gText_SingleBattle},
+    {gText_DoubleBattle},
+    {gText_MultiBattle},
+    {gText_Cancel2},
 };
 
 static const struct MenuAction MultichoiceList_LittlerootSlateportLilycove[] =
 {
-    {gText_Littleroot, NULL},
-    {gText_Slateport, NULL},
-    {gText_Lilycove, NULL},
+    {gText_Littleroot},
+    {gText_Slateport},
+    {gText_Lilycove},
 };
 
 static const struct MenuAction MultichoiceList_YesNoInfo2[] =
 {
-    {gText_Yes, NULL},
-    {gText_No, NULL},
-    {gText_Info2, NULL},
+    {gText_Yes},
+    {gText_No},
+    {gText_Info2},
 };
 
 static const struct MenuAction MultichoiceList_ChallengeInfo[] =
 {
-    {gText_Challenge, NULL},
-    {gText_Info3, NULL},
-    {gText_Cancel2, NULL},
+    {gText_Challenge},
+    {gText_Info3},
+    {gText_Cancel2},
 };
 
 static const struct MenuAction MultichoiceList_LevelMode[] =
 {
-    [FRONTIER_LVL_50]  = {gText_Lv50, NULL},
-    [FRONTIER_LVL_100] = {gText_Lv100, NULL},
-    {gText_Cancel2, NULL},
+    [FRONTIER_LVL_50]  = {gText_Lv50},
+    [FRONTIER_LVL_100] = {gText_Lv100},
+    {gText_Cancel2},
 };
 
 static const struct MenuAction MultichoiceList_Mechadoll1_Q1[] =
 {
-    {gTrickHouse_Mechadoll_Zigzagoon, NULL},
-    {gTrickHouse_Mechadoll_Nincada, NULL},
-    {gTrickHouse_Mechadoll_Poochyena, NULL},
+    {gTrickHouse_Mechadoll_Zigzagoon},
+    {gTrickHouse_Mechadoll_Nincada},
+    {gTrickHouse_Mechadoll_Poochyena},
 };
 
 static const struct MenuAction MultichoiceList_Mechadoll1_Q2[] =
 {
-    {gTrickHouse_Mechadoll_Nincada2, NULL},
-    {gTrickHouse_Mechadoll_Lotad, NULL},
-    {gTrickHouse_Mechadoll_Roselia, NULL},
+    {gTrickHouse_Mechadoll_Nincada2},
+    {gTrickHouse_Mechadoll_Lotad},
+    {gTrickHouse_Mechadoll_Roselia},
 };
 
 static const struct MenuAction MultichoiceList_Mechadoll1_Q3[] =
 {
-    {gTrickHouse_Mechadoll_Shroomish, NULL},
-    {gTrickHouse_Mechadoll_Nincada3, NULL},
-    {gTrickHouse_Mechadoll_Surskit, NULL},
+    {gTrickHouse_Mechadoll_Shroomish},
+    {gTrickHouse_Mechadoll_Nincada3},
+    {gTrickHouse_Mechadoll_Surskit},
 };
 
 static const struct MenuAction MultichoiceList_Mechadoll2_Q1[] =
 {
-    {gTrickHouse_Mechadoll_Treecko, NULL},
-    {gTrickHouse_Mechadoll_Torchic, NULL},
-    {gTrickHouse_Mechadoll_Mudkip, NULL},
+    {gTrickHouse_Mechadoll_Treecko},
+    {gTrickHouse_Mechadoll_Torchic},
+    {gTrickHouse_Mechadoll_Mudkip},
 };
 
 static const struct MenuAction MultichoiceList_Mechadoll2_Q2[] =
 {
-    {gTrickHouse_Mechadoll_Seedot, NULL},
-    {gTrickHouse_Mechadoll_Shroomish2, NULL},
-    {gTrickHouse_Mechadoll_Spinda, NULL},
+    {gTrickHouse_Mechadoll_Seedot},
+    {gTrickHouse_Mechadoll_Shroomish2},
+    {gTrickHouse_Mechadoll_Spinda},
 };
 
 static const struct MenuAction MultichoiceList_Mechadoll2_Q3[] =
 {
-    {gTrickHouse_Mechadoll_Shroomish3, NULL},
-    {gTrickHouse_Mechadoll_Zigzagoon2, NULL},
-    {gTrickHouse_Mechadoll_Wurmple, NULL},
+    {gTrickHouse_Mechadoll_Shroomish3},
+    {gTrickHouse_Mechadoll_Zigzagoon2},
+    {gTrickHouse_Mechadoll_Wurmple},
 };
 
 static const struct MenuAction MultichoiceList_Mechadoll3_Q1[] =
 {
-    {gTrickHouse_Mechadoll_PokeBall, NULL},
-    {gTrickHouse_Mechadoll_SuperPotion, NULL},
-    {gTrickHouse_Mechadoll_SamePrice, NULL},
+    {gTrickHouse_Mechadoll_PokeBall},
+    {gTrickHouse_Mechadoll_SuperPotion},
+    {gTrickHouse_Mechadoll_SamePrice},
 };
 
 static const struct MenuAction MultichoiceList_Mechadoll3_Q2[] =
 {
-    {gTrickHouse_Mechadoll_135Yen, NULL},
-    {gTrickHouse_Mechadoll_155Yen, NULL},
-    {gTrickHouse_Mechadoll_175Yen, NULL},
+    {gTrickHouse_Mechadoll_135Yen},
+    {gTrickHouse_Mechadoll_155Yen},
+    {gTrickHouse_Mechadoll_175Yen},
 };
 
 static const struct MenuAction MultichoiceList_Mechadoll3_Q3[] =
 {
-    {gTrickHouse_Mechadoll_CostMore, NULL},
-    {gTrickHouse_Mechadoll_CostLess, NULL},
-    {gTrickHouse_Mechadoll_SamePrice2, NULL},
+    {gTrickHouse_Mechadoll_CostMore},
+    {gTrickHouse_Mechadoll_CostLess},
+    {gTrickHouse_Mechadoll_SamePrice2},
 };
 
 static const struct MenuAction MultichoiceList_Mechadoll4_Q1[] =
 {
-    {gTrickHouse_Mechadoll_Male, NULL},
-    {gTrickHouse_Mechadoll_Female, NULL},
-    {gTrickHouse_Mechadoll_Neither, NULL},
+    {gTrickHouse_Mechadoll_Male},
+    {gTrickHouse_Mechadoll_Female},
+    {gTrickHouse_Mechadoll_Neither},
 };
 
 static const struct MenuAction MultichoiceList_Mechadoll4_Q2[] =
 {
-    {gTrickHouse_Mechadoll_Males, NULL},
-    {gTrickHouse_Mechadoll_Females, NULL},
-    {gTrickHouse_Mechadoll_SameNumber, NULL},
+    {gTrickHouse_Mechadoll_Males},
+    {gTrickHouse_Mechadoll_Females},
+    {gTrickHouse_Mechadoll_SameNumber},
 };
 
 static const struct MenuAction MultichoiceList_Mechadoll4_Q3[] =
 {
-    {gTrickHouse_Mechadoll_MaleText, NULL},
-    {gTrickHouse_Mechadoll_FemaleText, NULL},
-    {gTrickHouse_Mechadoll_ItDepends, NULL},
+    {gTrickHouse_Mechadoll_MaleText},
+    {gTrickHouse_Mechadoll_FemaleText},
+    {gTrickHouse_Mechadoll_ItDepends},
 };
 
 static const struct MenuAction MultichoiceList_Mechadoll5_Q1[] =
 {
-    {gTrickHouse_Mechadoll_Six, NULL},
-    {gTrickHouse_Mechadoll_Eight, NULL},
-    {gTrickHouse_Mechadoll_Ten, NULL},
+    {gTrickHouse_Mechadoll_Six},
+    {gTrickHouse_Mechadoll_Eight},
+    {gTrickHouse_Mechadoll_Ten},
 };
 
 static const struct MenuAction MultichoiceList_Mechadoll5_Q2[] =
 {
-    {gTrickHouse_Mechadoll_One, NULL},
-    {gTrickHouse_Mechadoll_Two, NULL},
-    {gTrickHouse_Mechadoll_Three, NULL},
+    {gTrickHouse_Mechadoll_One},
+    {gTrickHouse_Mechadoll_Two},
+    {gTrickHouse_Mechadoll_Three},
 };
 
 static const struct MenuAction MultichoiceList_Mechadoll5_Q3[] =
 {
-    {gTrickHouse_Mechadoll_Six2, NULL},
-    {gTrickHouse_Mechadoll_Seven2, NULL},
-    {gTrickHouse_Mechadoll_Eight2, NULL},
+    {gTrickHouse_Mechadoll_Six2},
+    {gTrickHouse_Mechadoll_Seven2},
+    {gTrickHouse_Mechadoll_Eight2},
 };
 
 static const struct MenuAction MultichoiceList_VendingMachine[] =
 {
-    {gText_FreshWaterAndPrice, NULL},
-    {gText_SodaPopAndPrice, NULL},
-    {gText_LemonadeAndPrice, NULL},
-    {gText_Cancel2, NULL},
+    {gText_FreshWaterAndPrice},
+    {gText_SodaPopAndPrice},
+    {gText_LemonadeAndPrice},
+    {gText_Cancel2},
 };
 
 static const struct MenuAction MultichoiceList_MachBikeInfo[] =
 {
-    {gText_HowToRide, NULL},
-    {gText_HowToTurn, NULL},
-    {gText_SandySlopes, NULL},
-    {gText_Cancel2, NULL},
+    {gText_HowToRide},
+    {gText_HowToTurn},
+    {gText_SandySlopes},
+    {gText_Cancel2},
 };
 
 static const struct MenuAction MultichoiceList_AcroBikeInfo[] =
 {
-    {gText_Wheelies, NULL},
-    {gText_BunnyHops, NULL},
-    {gText_Jump, NULL},
-    {gText_Cancel2, NULL},
+    {gText_Wheelies},
+    {gText_BunnyHops},
+    {gText_Jump},
+    {gText_Cancel2},
 };
 
 static const struct MenuAction MultichoiceList_Satisfaction[] =
 {
-    {gText_Satisfied, NULL},
-    {gText_Dissatisfied, NULL},
+    {gText_Satisfied},
+    {gText_Dissatisfied},
 };
 
 static const struct MenuAction MultichoiceList_SternDeepSea[] =
 {
-    {gText_DeepSeaTooth, NULL},
-    {gText_DeepSeaScale, NULL},
-    {gText_Cancel2, NULL},
+    {gText_DeepSeaTooth},
+    {gText_DeepSeaScale},
+    {gText_Cancel2},
 };
 
 static const struct MenuAction MultichoiceList_UnusedAshVendor[] =
 {
-    {gText_BlueFlute2, NULL},
-    {gText_YellowFlute2, NULL},
-    {gText_RedFlute2, NULL},
-    {gText_WhiteFlute2, NULL},
-    {gText_BlackFlute2, NULL},
-    {gText_GlassChair, NULL},
-    {gText_GlassDesk, NULL},
-    {gText_Cancel2, NULL},
+    {gText_BlueFlute2},
+    {gText_YellowFlute2},
+    {gText_RedFlute2},
+    {gText_WhiteFlute2},
+    {gText_BlackFlute2},
+    {gText_GlassChair},
+    {gText_GlassDesk},
+    {gText_Cancel2},
 };
 
 static const struct MenuAction MultichoiceList_GameCornerDolls[] =
 {
-    {gText_TreeckoDollAndPrice, NULL},
-    {gText_TorchicDollAndPrice, NULL},
-    {gText_MudkipDollAndPrice, NULL},
-    {gText_Cancel2, NULL},
+    {gText_TreeckoDollAndPrice},
+    {gText_TorchicDollAndPrice},
+    {gText_MudkipDollAndPrice},
+    {gText_Cancel2},
 };
 
 static const struct MenuAction MultichoiceList_GameCornerTMs[] =
 {
-    {gText_TM32AndPrice, NULL},
-    {gText_TM29AndPrice, NULL},
-    {gText_TM35AndPrice, NULL},
-    {gText_TM24AndPrice, NULL},
-    {gText_TM13AndPrice, NULL},
-    {gText_Cancel2, NULL},
+    {gText_TM32AndPrice},
+    {gText_TM29AndPrice},
+    {gText_TM35AndPrice},
+    {gText_TM24AndPrice},
+    {gText_TM13AndPrice},
+    {gText_Cancel2},
 };
 
 static const struct MenuAction MultichoiceList_GameCornerCoins[] =
 {
-    {gText_50CoinsAndPrice, NULL},
-    {gText_500CoinsAndPrice, NULL},
-    {gText_Cancel2, NULL},
+    {gText_50CoinsAndPrice},
+    {gText_500CoinsAndPrice},
+    {gText_Cancel2},
 };
 
 static const struct MenuAction MultichoiceList_HowsFishing[] =
 {
-    {gText_Excellent2, NULL},
-    {gText_NotSoGood, NULL},
+    {gText_Excellent2},
+    {gText_NotSoGood},
 };
 
 static const struct MenuAction MultichoiceList_SSTidalSlateportWithBattleTower[] =
 {
-    {gText_Lilycove, NULL},
-    {gText_BattleTower2, NULL},
-    {gText_Cancel2, NULL},
+    {gText_Lilycove},
+    {gText_BattleTower2},
+    {gText_Cancel2},
 };
 
 static const struct MenuAction MultichoiceList_SSTidalBattleTower[] =
 {
-    {gText_Slateport, NULL},
-    {gText_Lilycove, NULL},
-    {gText_Cancel2, NULL},
+    {gText_Slateport},
+    {gText_Lilycove},
+    {gText_Cancel2},
 };
 
 static const struct MenuAction MultichoiceList_RightLeft[] =
 {
-    {gText_Right, NULL},
-    {gText_Left, NULL},
+    {gText_Right},
+    {gText_Left},
 };
 
 static const struct MenuAction MultichoiceList_SSTidalLilycove[] =
 {
-    {gText_Slateport, NULL},
-    {gText_BattleTower2, NULL},
-    {gText_Cancel2, NULL},
+    {gText_Slateport},
+    {gText_BattleTower2},
+    {gText_Cancel2},
 };
 
 static const struct MenuAction MultichoiceList_Floors[] =
 {
-    {gText_1F_2, NULL},
-    {gText_2F_2, NULL},
-    {gText_3F_2, NULL},
-    {gText_4F_2, NULL},
-    {gText_5F_2, NULL},
+    {gText_1F_2},
+    {gText_2F_2},
+    {gText_3F_2},
+    {gText_4F_2},
+    {gText_5F_2},
 };
 
 static const struct MenuAction MultichoiceList_ShardsR[] =
 {
-    {gText_RedShard, NULL},
-    {gText_Cancel2, NULL},
+    {gText_RedShard},
+    {gText_Cancel2},
 };
 
 static const struct MenuAction MultichoiceList_ShardsY[] =
 {
-    {gText_YellowShard, NULL},
-    {gText_Cancel2, NULL},
+    {gText_YellowShard},
+    {gText_Cancel2},
 };
 
 static const struct MenuAction MultichoiceList_ShardsRY[] =
 {
-    {gText_RedShard, NULL},
-    {gText_YellowShard, NULL},
-    {gText_Cancel2, NULL},
+    {gText_RedShard},
+    {gText_YellowShard},
+    {gText_Cancel2},
 };
 
 static const struct MenuAction MultichoiceList_ShardsB[] =
 {
-    {gText_BlueShard, NULL},
-    {gText_Cancel2, NULL},
+    {gText_BlueShard},
+    {gText_Cancel2},
 };
 
 static const struct MenuAction MultichoiceList_ShardsRB[] =
 {
-    {gText_RedShard, NULL},
-    {gText_BlueShard, NULL},
-    {gText_Cancel2, NULL},
+    {gText_RedShard},
+    {gText_BlueShard},
+    {gText_Cancel2},
 };
 
 static const struct MenuAction MultichoiceList_ShardsYB[] =
 {
-    {gText_YellowShard, NULL},
-    {gText_BlueShard, NULL},
-    {gText_Cancel2, NULL},
+    {gText_YellowShard},
+    {gText_BlueShard},
+    {gText_Cancel2},
 };
 
 static const struct MenuAction MultichoiceList_ShardsRYB[] =
 {
-    {gText_RedShard, NULL},
-    {gText_YellowShard, NULL},
-    {gText_BlueShard, NULL},
-    {gText_Cancel2, NULL},
+    {gText_RedShard},
+    {gText_YellowShard},
+    {gText_BlueShard},
+    {gText_Cancel2},
 };
 
 static const struct MenuAction MultichoiceList_ShardsG[] =
 {
-    {gText_GreenShard, NULL},
-    {gText_Cancel2, NULL},
+    {gText_GreenShard},
+    {gText_Cancel2},
 };
 
 static const struct MenuAction MultichoiceList_ShardsRG[] =
 {
-    {gText_RedShard, NULL},
-    {gText_GreenShard, NULL},
-    {gText_Cancel2, NULL},
+    {gText_RedShard},
+    {gText_GreenShard},
+    {gText_Cancel2},
 };
 
 static const struct MenuAction MultichoiceList_ShardsYG[] =
 {
-    {gText_YellowShard, NULL},
-    {gText_GreenShard, NULL},
-    {gText_Cancel2, NULL},
+    {gText_YellowShard},
+    {gText_GreenShard},
+    {gText_Cancel2},
 };
 
 static const struct MenuAction MultichoiceList_ShardsRYG[] =
 {
-    {gText_RedShard, NULL},
-    {gText_YellowShard, NULL},
-    {gText_GreenShard, NULL},
-    {gText_Cancel2, NULL},
+    {gText_RedShard},
+    {gText_YellowShard},
+    {gText_GreenShard},
+    {gText_Cancel2},
 };
 
 static const struct MenuAction MultichoiceList_ShardsBG[] =
 {
-    {gText_BlueShard, NULL},
-    {gText_GreenShard, NULL},
-    {gText_Cancel2, NULL},
+    {gText_BlueShard},
+    {gText_GreenShard},
+    {gText_Cancel2},
 };
 
 static const struct MenuAction MultichoiceList_ShardsRBG[] =
 {
-    {gText_RedShard, NULL},
-    {gText_BlueShard, NULL},
-    {gText_GreenShard, NULL},
-    {gText_Cancel2, NULL},
+    {gText_RedShard},
+    {gText_BlueShard},
+    {gText_GreenShard},
+    {gText_Cancel2},
 };
 
 static const struct MenuAction MultichoiceList_ShardsYBG[] =
 {
-    {gText_YellowShard, NULL},
-    {gText_BlueShard, NULL},
-    {gText_GreenShard, NULL},
-    {gText_Cancel2, NULL},
+    {gText_YellowShard},
+    {gText_BlueShard},
+    {gText_GreenShard},
+    {gText_Cancel2},
 };
 
 static const struct MenuAction MultichoiceList_ShardsRYBG[] =
 {
-    {gText_RedShard, NULL},
-    {gText_YellowShard, NULL},
-    {gText_BlueShard, NULL},
-    {gText_GreenShard, NULL},
-    {gText_Cancel2, NULL},
+    {gText_RedShard},
+    {gText_YellowShard},
+    {gText_BlueShard},
+    {gText_GreenShard},
+    {gText_Cancel2},
 };
 
 static const struct MenuAction MultichoiceList_Exit[] =
 {
-    {gText_Cancel2, NULL},
+    {gText_Cancel2},
 };
 
 struct MultichoiceListStruct

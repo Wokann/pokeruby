@@ -49,8 +49,8 @@ EWRAM_DATA u16 gMenuMessageBoxContentTileOffset = 0;
 
 const struct MenuAction gMenuYesNoItems[] =
 {
-    { gText_Yes, NULL },
-    { gText_No, NULL },
+    {gText_Yes},
+    {gText_No},
 };
 
 void CloseMenu(void)
