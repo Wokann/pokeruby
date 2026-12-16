@@ -184,6 +184,10 @@
 
 #define TEXT_DYNAMIC_COLOR_1    0x0A
 #define TEXT_DYNAMIC_COLOR_2    0x0B
+#define TEXT_DYNAMIC_COLOR_3    0x0C
+#define TEXT_DYNAMIC_COLOR_4    0x0D
+#define TEXT_DYNAMIC_COLOR_5    0x0E
+#define TEXT_DYNAMIC_COLOR_6    0x0F
 
 #define EXT_CTRL_CODE_COLOR                  0x01
 #define EXT_CTRL_CODE_HIGHLIGHT              0x02
@@ -289,5 +293,8 @@
 #define BRAILLE_CHAR_8 BRAILLE_CHAR_H
 #define BRAILLE_CHAR_9 BRAILLE_CHAR_I
 #define BRAILLE_CHAR_0 BRAILLE_CHAR_J
+
+// Hiragana and Katakana, excluding punctuation.
+#define JAPANESE_CHAR_END 0xA0
 
 #endif // GUARD_CHARACTERS_H
