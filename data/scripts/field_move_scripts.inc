@@ -22,7 +22,7 @@ EventScript_UseCut:: @ 81B0E16
 	goto EventScript_CutTreeDown
 	end
 
-EventScript_CutTreeDown: @ 81B0E21
+EventScript_CutTreeDown:: @ 81B0E21
 	applywaitmovement VAR_LAST_TALKED, Movement_CutTreeDown @ tree cut animation
 	removeobject VAR_LAST_TALKED @ tree disappears
 	releaseall
@@ -32,12 +32,12 @@ Movement_CutTreeDown: @ 81B0E30
 	cut_tree
 	step_end
 
-EventScript_CheckTreeCantCut: @ 81B0E32
+EventScript_CheckTreeCantCut:: @ 81B0E32
 	msgbox Text_CantCut, MSGBOX_SIGN
 	releaseall
 	end
 
-EventScript_CancelCut: @ 81B0E3C
+EventScript_CancelCut:: @ 81B0E3C
 	closemessage
 	releaseall
 	end
@@ -72,7 +72,7 @@ EventScript_UseRockSmash:: @ 81B0F01
 	goto EventScript_SmashRock
 	end
 
-EventScript_SmashRock: @ 81B0F0C
+EventScript_SmashRock:: @ 81B0F0C
 	applywaitmovement VAR_LAST_TALKED, Movement_SmashRock
 	removeobject VAR_LAST_TALKED
 	specialvar VAR_RESULT, TryUpdateRusturfTunnelState
@@ -83,7 +83,7 @@ EventScript_SmashRock: @ 81B0F0C
 	releaseall
 	end
 
-EventScript_EndSmash: @ 81B0F3A
+EventScript_EndSmash:: @ 81B0F3A
 	releaseall
 	end
 
@@ -91,12 +91,12 @@ Movement_SmashRock: @ 81B0F3C
 	rock_smash_break
 	step_end
 
-EventScript_CantSmashRock: @ 81B0F3E
+EventScript_CantSmashRock:: @ 81B0F3E
 	msgbox Text_CantSmash, MSGBOX_SIGN
 	releaseall
 	end
 
-EventScript_CancelSmash: @ 81B0F48
+EventScript_CancelSmash:: @ 81B0F48
 	closemessage
 	releaseall
 	end
@@ -129,23 +129,23 @@ EventScript_UseStrength:: @ 81B100E
 	goto EventScript_ActivateStrength
 	end
 
-EventScript_ActivateStrength: @ 81B1019
+EventScript_ActivateStrength:: @ 81B1019
 	setflag FLAG_SYS_USE_STRENGTH
 	msgbox Text_MonUsedStrength, MSGBOX_SIGN
 	releaseall
 	end
 
-EventScript_CantStrength: @ 81B1026
+EventScript_CantStrength:: @ 81B1026
 	msgbox Text_CantStrength, MSGBOX_SIGN
 	releaseall
 	end
 
-EventScript_CheckActivatedBoulder: @ 81B1030
+EventScript_CheckActivatedBoulder:: @ 81B1030
 	msgbox Text_StrengthActivated, MSGBOX_SIGN
 	releaseall
 	end
 
-EventScript_CancelStrength: @ 81B103A
+EventScript_CancelStrength:: @ 81B103A
 	closemessage
 	releaseall
 	end
@@ -170,9 +170,9 @@ EventScript_UseWaterfall:: @ 81B115A
 
 EventScript_CannotUseWaterfall:: @ 81B1194
 	lockall
-EventScript_CantWaterfall: @ 81B1195
+EventScript_CantWaterfall:: @ 81B1195
 	msgbox Text_CantWaterfall, MSGBOX_DEFAULT
-EventScript_EndWaterfall:  @ 81B119D
+EventScript_EndWaterfall::  @ 81B119D
 	releaseall
 	end
 
@@ -196,10 +196,10 @@ EventScript_UseDive:: @ 81B1220
 	goto EventScript_EndDive
 	lockall
 
-EventScript_CantDive: @ 81B125F
+EventScript_CantDive:: @ 81B125F
 	msgbox Text_CantDive, MSGBOX_DEFAULT
 
-EventScript_EndDive: @ 81B1267
+EventScript_EndDive:: @ 81B1267
 	releaseall
 	end
 
@@ -216,7 +216,7 @@ EventScript_UseDiveUnderwater:: @ 81B1269
 	dofieldeffect FLDEFF_USE_DIVE
 	goto EventScript_EndSurface
 
-EventScript_CantSurface: @ 81B12A7
+EventScript_CantSurface:: @ 81B12A7
 	lockall
 	msgbox Text_CantSurface, MSGBOX_DEFAULT
 	goto EventScript_EndSurface
@@ -226,7 +226,7 @@ EventScript_SurfacingBlocked: @ 81B12B5
 	lockall
 	msgbox Text_SurfacingBlocked, MSGBOX_DEFAULT
 
-EventScript_EndSurface: @ 81B12BE
+EventScript_EndSurface:: @ 81B12BE
 	releaseall
 	end
 

@@ -1,8 +1,8 @@
-CaveHole_CheckFallDownHole:: @ 81C6BB5
+CaveHole_CheckFallDownHole: @ 81C6BB5
 	map_script_2 VAR_ICE_STEP_COUNT, 0, EventScript_FallDownHole
 	.2byte 0
 
-CaveHole_FixCrackedGround:: @ 81C6BBF
+CaveHole_FixCrackedGround: @ 81C6BBF
 	copyvar VAR_ICE_STEP_COUNT, 1, warn=FALSE
 	end
 
@@ -25,6 +25,6 @@ EventScript_FallDownHoleMtPyre:: @ 81C6BDE
 	special DoFallWarp
 	end
 
-Movement_SetInvisible:: @ 81C6BF7
+Movement_SetInvisible: @ 81C6BF7
 	set_invisible
 	step_end

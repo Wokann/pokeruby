@@ -31,7 +31,7 @@ Text_TestWelcomeToPokemonWorld: @ 81C6C2B
 	.string "テストよう　メッセージです！\n"
 	.string "ポケモンの　せかいへ　ようこそ！$"
 
-Text_ThisIsATestSignpostMsg: @ 81C6C4B
+Text_ThisIsATestSignpostMsg:: @ 81C6C4B
 	@ This is a test message!
 	@ This is a sign.
 	.string "テストよう　メッセージです！\n"

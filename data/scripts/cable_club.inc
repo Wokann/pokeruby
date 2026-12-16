@@ -1,4 +1,4 @@
-CableClub_OnWarp:: @ 81A3D03
+CableClub_OnWarp: @ 81A3D03
 	map_script_2 VAR_CABLE_CLUB_STATE, USING_SINGLE_BATTLE, CableClub_EventScript_TurnAttendant
 	map_script_2 VAR_CABLE_CLUB_STATE, USING_DOUBLE_BATTLE, CableClub_EventScript_TurnAttendant
 	map_script_2 VAR_CABLE_CLUB_STATE, USING_MULTI_BATTLE, CableClub_EventScript_TurnAttendant
@@ -10,7 +10,7 @@ CableClub_EventScript_TurnAttendant:: @ 81A3D2D
 	turnobject VAR_0x8007, DIR_EAST
 	end
 
-CableClub_OnLoad:: @ 81A3D32
+CableClub_OnLoad: @ 81A3D32
 	goto_if_eq VAR_CABLE_CLUB_STATE, USING_SINGLE_BATTLE, CableClub_EventScript_OnLoadFromColosseum
 	goto_if_eq VAR_CABLE_CLUB_STATE, USING_DOUBLE_BATTLE, CableClub_EventScript_OnLoadFromColosseum
 	goto_if_eq VAR_CABLE_CLUB_STATE, USING_MULTI_BATTLE, CableClub_EventScript_OnLoadFromColosseum
@@ -30,7 +30,7 @@ CableClub_EventScript_OnLoadFromRecordCorner:: @ 81A3D7E
 	setmetatile 11, 3, METATILE_PokemonCenter_Floor_Plain_Alt, FALSE
 	end
 
-CableClub_OnFrame:: @ 81A3D88
+CableClub_OnFrame: @ 81A3D88
 	map_script_2 VAR_CABLE_CLUB_STATE, USING_SINGLE_BATTLE, CableClub_EventScript_ExitLinkRoom
 	map_script_2 VAR_CABLE_CLUB_STATE, USING_DOUBLE_BATTLE, CableClub_EventScript_ExitLinkRoom
 	map_script_2 VAR_CABLE_CLUB_STATE, USING_MULTI_BATTLE, CableClub_EventScript_ExitLinkRoom
@@ -417,30 +417,30 @@ CableClub_EventScript_RecordCornerPreparation:: @ 81A434B
 	msgbox gText_SorryRecordCornerPreparation, MSGBOX_NPC
 	end
 
-Movement_AttendantFaceDown:: @ 81A4354
+Movement_AttendantFaceDown: @ 81A4354
 	face_down
 	step_end
 
-Movement_AttendantFaceRight:: @ 81A4356
+Movement_AttendantFaceRight: @ 81A4356
 	face_right
 	step_end
 
-Movement_PlayerExitLinkRoom:: @ 81A4358
+Movement_PlayerExitLinkRoom: @ 81A4358
 	walk_down
 	walk_down
 	step_end
 
-Movement_PlayerApproachLinkRoomRight:: @ 81A435B
+Movement_PlayerApproachLinkRoomRight: @ 81A435B
 	walk_right
 	walk_up
 	walk_up
 	step_end
 
-Movement_PlayerEnterLinkRoom:: @ 81A435F
+Movement_PlayerEnterLinkRoom: @ 81A435F
 	walk_up
 	step_end
 
-Movement_PlayerFaceAttendantLeft:: @ 81A4361
+Movement_PlayerFaceAttendantLeft: @ 81A4361
 	face_left
 	step_end
 

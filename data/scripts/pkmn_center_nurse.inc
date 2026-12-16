@@ -44,7 +44,7 @@ EventScript_PkmnCenterNurse_ExplainPokerus:: @ 819FDEA
 	setflag FLAG_POKERUS_EXPLAINED
 	return
 
-Movement_PkmnCenterNurse_Bow:: @ 819FDF4
+Movement_PkmnCenterNurse_Bow: @ 819FDF4
 	nurse_joy_bow
 	delay_4
 	step_end

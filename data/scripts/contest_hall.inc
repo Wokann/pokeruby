@@ -1017,69 +1017,69 @@ ContestHall_EventScript_ReceiveContestRibbon:: @ 81A5D5B
 	releaseall
 	return
 
-ContestHall_Movement_MCWalkDown:: @ 81A5D85
+ContestHall_Movement_MCWalkDown: @ 81A5D85
 	walk_down
 	step_end
 
-ContestHall_Movement_MCBackUp:: @ 81A5D87
+ContestHall_Movement_MCBackUp: @ 81A5D87
 	lock_facing_direction
 	walk_up
 	unlock_facing_direction
 	step_end
 
-ContestHall_Movement_MCFaceJudge:: @ 81A5D8B
+ContestHall_Movement_MCFaceJudge: @ 81A5D8B
 	walk_in_place_faster_right
 	step_end
 
-ContestHall_Movement_Heart:: @ 81A5D8D
+ContestHall_Movement_Heart: @ 81A5D8D
 	emote_heart
 	step_end
 
-ContestHall_Movement_FaceContestants:: @ 81A5D8F
+ContestHall_Movement_FaceContestants: @ 81A5D8F
 	walk_in_place_faster_down
 	step_end
 
-ContestHall_Movement_WalkStageLeft:: @ 81A5D91
+ContestHall_Movement_WalkStageLeft: @ 81A5D91
 	walk_left
 	walk_left
 	walk_in_place_faster_down
 	step_end
 
-ContestHall_Movement_WalkStageRight:: @ 81A5D95
+ContestHall_Movement_WalkStageRight: @ 81A5D95
 	walk_right
 	walk_right
 	walk_in_place_faster_down
 	step_end
 
-ContestHall_Movement_WinningPlayerWalkUp:: @ 81A5D99
+ContestHall_Movement_WinningPlayerWalkUp: @ 81A5D99
 	walk_up
 	walk_in_place_faster_down
 	step_end
 
-ContestHall_Movement_ContestantDelay32:: @ 81A5D9C
+ContestHall_Movement_ContestantDelay32: @ 81A5D9C
 	delay_16
 	delay_16
 	step_end
 
-ContestHall_Movement_MCFaceJudge2:: @ 81A5D9F
+ContestHall_Movement_MCFaceJudge2: @ 81A5D9F
 	walk_in_place_faster_right
 	step_end
 
-ContestHall_Movement_JudgeFaceMC:: @ 81A5DA1
+ContestHall_Movement_JudgeFaceMC: @ 81A5DA1
 	walk_in_place_faster_left
 	step_end
 
-ContestHall_Movement_FaceContestants2:: @ 81A5DA3
+ContestHall_Movement_FaceContestants2: @ 81A5DA3
 	walk_in_place_faster_down
 	step_end
 
-ContestHall_Movement_Player3ApproachForPrize:: @ 81A5DA5
+ContestHall_Movement_Player3ApproachForPrize: @ 81A5DA5
 	walk_left
 	walk_left
 	walk_up
 	step_end
 
-ContestHall_Movement_Player4ApproachForPrize:: @ 81A5DA9
+ContestHall_Movement_Player4ApproachForPrize: @ 81A5DA9
 	walk_left
 	walk_left
 	walk_left
@@ -1087,54 +1087,54 @@ ContestHall_Movement_Player4ApproachForPrize:: @ 81A5DA9
 	walk_up
 	step_end
 
-ContestHall_Movement_AudienceMemberLookLeft:: @ 81A5DAF
+ContestHall_Movement_AudienceMemberLookLeft: @ 81A5DAF
 	face_left
 	delay_16
 	face_original_direction
 	step_end
 
-ContestHall_Movement_AudienceMemberLookUp:: @ 81A5DB3
+ContestHall_Movement_AudienceMemberLookUp: @ 81A5DB3
 	face_up
 	delay_16
 	face_original_direction
 	step_end
 
-ContestHall_Movement_AudienceMemberLookRight:: @ 81A5DB7
+ContestHall_Movement_AudienceMemberLookRight: @ 81A5DB7
 	face_right
 	delay_16
 	face_original_direction
 	step_end
 
-ContestHall_Movement_AudienceMemberLookDown:: @ 81A5DBB
+ContestHall_Movement_AudienceMemberLookDown: @ 81A5DBB
 	face_down
 	delay_16
 	face_original_direction
 	step_end
 
-ContestHall_Movement_Player4FaceUp:: @ 81A5DBF
+ContestHall_Movement_Player4FaceUp: @ 81A5DBF
 	face_up
 	step_end
 
-ContestHall_Movement_MCLookAtJudge:: @ 81A5DC1
+ContestHall_Movement_MCLookAtJudge: @ 81A5DC1
 	face_up
 	delay_16
 	walk_in_place_faster_right
 	step_end
 
-ContestHall_Movement_JudgeLookAtMC:: @ 81A5DC5
+ContestHall_Movement_JudgeLookAtMC: @ 81A5DC5
 	walk_in_place_faster_left
 	delay_16
 	delay_16
 	walk_in_place_faster_down
 	step_end
 
-ContestHall_Movement_MCWalkInPlaceDown:: @ 81A5DCA
+ContestHall_Movement_MCWalkInPlaceDown: @ 81A5DCA
 	delay_16
 	delay_16
 	walk_in_place_faster_down
 	step_end
 
-ContestHall_Movement_Player1WalkToCenter:: @ 81A5DCE
+ContestHall_Movement_Player1WalkToCenter: @ 81A5DCE
 	walk_up
 	walk_right
 	walk_right
@@ -1142,7 +1142,7 @@ ContestHall_Movement_Player1WalkToCenter:: @ 81A5DCE
 	walk_in_place_faster_up
 	step_end
 
-ContestHall_Movement_Player1WalkBack:: @ 81A5DD4
+ContestHall_Movement_Player1WalkBack: @ 81A5DD4
 	walk_fast_left
 	walk_fast_left
 	walk_fast_left
@@ -1150,31 +1150,31 @@ ContestHall_Movement_Player1WalkBack:: @ 81A5DD4
 	walk_in_place_faster_up
 	step_end
 
-ContestHall_Movement_Player2WalkToCenter:: @ 81A5DDA
+ContestHall_Movement_Player2WalkToCenter: @ 81A5DDA
 	walk_up
 	walk_right
 	walk_in_place_faster_up
 	step_end
 
-ContestHall_Movement_Player2WalkBack:: @ 81A5DDE
+ContestHall_Movement_Player2WalkBack: @ 81A5DDE
 	walk_fast_left
 	walk_fast_down
 	walk_in_place_faster_up
 	step_end
 
-ContestHall_Movement_Player3WalkToCenter:: @ 81A5DE2
+ContestHall_Movement_Player3WalkToCenter: @ 81A5DE2
 	walk_up
 	walk_left
 	walk_in_place_faster_up
 	step_end
 
-ContestHall_Movement_Player3WalkBack:: @ 81A5DE6
+ContestHall_Movement_Player3WalkBack: @ 81A5DE6
 	walk_fast_right
 	walk_fast_down
 	walk_in_place_faster_up
 	step_end
 
-ContestHall_Movement_Player4WalkToCenter:: @ 81A5DEA
+ContestHall_Movement_Player4WalkToCenter: @ 81A5DEA
 	walk_up
 	walk_left
 	walk_left
@@ -1182,7 +1182,7 @@ ContestHall_Movement_Player4WalkToCenter:: @ 81A5DEA
 	walk_in_place_faster_up
 	step_end
 
-ContestHall_Movement_Player4WalkBack:: @ 81A5DF0
+ContestHall_Movement_Player4WalkBack: @ 81A5DF0
 	walk_fast_right
 	walk_fast_right
 	walk_fast_right
@@ -1190,12 +1190,12 @@ ContestHall_Movement_Player4WalkBack:: @ 81A5DF0
 	walk_in_place_faster_up
 	step_end
 
-ContestHall_Movement_Player1ApproachForPrize:: @ 81A5DF6
+ContestHall_Movement_Player1ApproachForPrize: @ 81A5DF6
 	walk_right
 	walk_right
 	walk_up
 	step_end
 
-ContestHall_Movement_Player2ApproachForPrize:: @ 81A5DFA
+ContestHall_Movement_Player2ApproachForPrize: @ 81A5DFA
 	walk_up
 	step_end

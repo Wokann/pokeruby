@@ -40,7 +40,7 @@ Route111_EventScript_NoRoomForSecretPower:: @ 81A38D9
 	release
 	end
 
-Route111_Movement_SecretPowerManExit:: @ 81A38E3
+Route111_Movement_SecretPowerManExit: @ 81A38E3
 	walk_down
 	walk_down
 	walk_down
@@ -54,7 +54,7 @@ Route111_Movement_SecretPowerManExit:: @ 81A38E3
 	walk_down
 	step_end
 
-Route111_Movement_SecretPowerManExitNorth:: @ 81A38EF
+Route111_Movement_SecretPowerManExitNorth: @ 81A38EF
 	walk_left
 	walk_down
 	walk_down

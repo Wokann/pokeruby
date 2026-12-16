@@ -14,7 +14,7 @@ EventScript_TryDoNormalTrainerBattle:: @ 819F818
 	special SetTrainerFacingDirection
 	goto EventScript_ShowTrainerIntroMsg
 
-EventScript_NoNormalTrainerBattle:
+EventScript_NoNormalTrainerBattle::
 	gotopostbattlescript
 
 EventScript_TryDoDoubleTrainerBattle:: @ 819F840
@@ -29,14 +29,14 @@ EventScript_TryDoDoubleTrainerBattle:: @ 819F840
 	special SetTrainerFacingDirection
 	goto EventScript_ShowTrainerIntroMsg
 
-EventScript_NotEnoughMonsForDoubleBattle:
+EventScript_NotEnoughMonsForDoubleBattle::
 	special ShowTrainerCantBattleSpeech
 	waitmessage
 	waitbuttonpress
 	release
 	end
 
-EventScript_NoDoubleTrainerBattle:
+EventScript_NoDoubleTrainerBattle::
 	gotopostbattlescript
 
 EventScript_DoNoIntroTrainerBattle:: @ 819F878
@@ -58,7 +58,7 @@ EventScript_TryDoRematchBattle:: @ 819F887
 	releaseall
 	end
 
-EventScript_NoRematchTrainerBattle:
+EventScript_NoRematchTrainerBattle::
 	gotopostbattlescript
 
 EventScript_TryDoDoubleRematchBattle:: @ 819F8AE
@@ -75,30 +75,30 @@ EventScript_TryDoDoubleRematchBattle:: @ 819F8AE
 	releaseall
 	end
 
-EventScript_NoDoubleRematchTrainerBattle:
+EventScript_NoDoubleRematchTrainerBattle::
 	gotopostbattlescript
 
-EventScript_NotEnoughMonsForDoubleRematchBattle:
+EventScript_NotEnoughMonsForDoubleRematchBattle::
 	special ShowTrainerCantBattleSpeech
 	waitmessage
 	waitbuttonpress
 	release
 	end
 
-EventScript_RevealTrainer:
+EventScript_RevealTrainer::
 	applywaitmovement VAR_LAST_TALKED, Movement_RevealTrainer
 	return
 
-Movement_RevealTrainer::
+Movement_RevealTrainer:
 	reveal_trainer
 	step_end
 
-EventScript_ShowTrainerIntroMsg:
+EventScript_ShowTrainerIntroMsg::
 	special ShowTrainerIntroSpeech
 	waitmessage
 	waitbuttonpress
 
-EventScript_DoTrainerBattle:
+EventScript_DoTrainerBattle::
 	dotrainerbattle
 	specialvar VAR_RESULT, GetTrainerBattleMode
 	goto_if_eq VAR_RESULT, TRAINER_BATTLE_SINGLE, EventScript_EndTrainerBattle
@@ -106,7 +106,7 @@ EventScript_DoTrainerBattle:
 	goto_if_eq VAR_RESULT, TRAINER_BATTLE_CONTINUE_SCRIPT_NO_MUSIC, EventScript_GoToBeatenScript
 	goto_if_eq VAR_RESULT, TRAINER_BATTLE_CONTINUE_SCRIPT_DOUBLE, EventScript_GoToBeatenScript
 	goto_if_eq VAR_RESULT, TRAINER_BATTLE_CONTINUE_SCRIPT_DOUBLE_NO_MUSIC, EventScript_GoToBeatenScript
-EventScript_EndTrainerBattle:
+EventScript_EndTrainerBattle::
 	releaseall
 	end
 

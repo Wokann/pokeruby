@@ -112,7 +112,7 @@ Route119_EventScript_HideKecleon2:: @ 81A065E
 	setflag FLAG_HIDE_ROUTE_119_KECLEON_2
 	return
 
-Movement_KecleonAppears:: @ 81A0662
+Movement_KecleonAppears: @ 81A0662
 	set_visible
 	delay_4
 	set_invisible
