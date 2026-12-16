@@ -42,35 +42,39 @@ enum
     PBLOCK_CASE_FEEDER,
 };
 
+#include "main.h"
+
+// use pokeblock
 extern u8 gPokeblockMonId;
 extern s16 gPokeblockGain;
 
+void ChooseMonToGivePokeblock(struct Pokeblock *pokeblock, MainCallback callback);
+u8 GetPartyIdFromSelectionId_(u8 selectionId);
+
+// pokeblock feed
+void PreparePokeblockFeedScene(void);
+
+// pokeblock
 extern const s8 gPokeblockFlavorCompatibilityTable[NUM_NATURES * FLAVOR_COUNT];
 extern const u8 *const gPokeblockNames[];
 extern const struct CompressedSpriteSheet gPokeblockCase_SpriteSheet;
 extern const struct CompressedSpritePalette gPokeblockCase_SpritePal;
 
 void CB2_InitPokeblockMenu(void);
-u8 CreatePokeblockCaseSprite(s16 x, s16 y, u8 subpriority);
-u8 GetHighestPokeblocksFlavorLevel(const struct Pokeblock *pokeblock);
-s16 GetPokeblockData(const struct Pokeblock *pokeblock, u8 field);
-u8 GetPokeblocksFeel(const struct Pokeblock *pokeblock);
-void SetPokeblockCaseContext(u8 caseId);
 void OpenPokeblockCaseInBattle(void);
 void OpenPokeblockCaseOnFeeder(void);
+u8 CreatePokeblockCaseSprite(s16 x, s16 y, u8 subpriority);
 void ClearPokeblocks(void);
+u8 GetHighestPokeblocksFlavorLevel(const struct Pokeblock *pokeblock);
+u8 GetPokeblocksFeel(const struct Pokeblock *pokeblock);
+void SetPokeblockCaseContext(u8 caseId);
 s8 GetFirstFreePokeblockSlot(void);
-bool8 TryClearPokeblock(u8 pokeblockIdx);
-s16 PokeblockGetGain(u8 nature, const struct Pokeblock *pokeblock);
-bool8 CopyMonFavoritePokeblockName(u8 nature, u8 *dest);
-void PokeblockCopyName(const struct Pokeblock *pokeblock, u8 *dest);
-void PreparePokeblockFeedScene(void);
 bool8 AddPokeblock(const struct Pokeblock *pokeblock);
-
-#include "main.h"
-
-void ChooseMonToGivePokeblock(struct Pokeblock *pokeblock, MainCallback callback);
-u8 GetPartyIdFromSelectionId_(u8 selectionId);
+bool8 TryClearPokeblock(u8 pokeblockIdx);
+s16 GetPokeblockData(const struct Pokeblock *pokeblock, u8 field);
+s16 PokeblockGetGain(u8 nature, const struct Pokeblock *pokeblock);
+void PokeblockCopyName(const struct Pokeblock *pokeblock, u8 *dest);
+bool8 CopyMonFavoritePokeblockName(u8 nature, u8 *dest);
 
 #if DEBUG
 void Debug_FillPokeblockCase(void);

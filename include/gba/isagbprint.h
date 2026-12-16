@@ -1,50 +1,49 @@
 #ifndef GUARD_GBA_ISAGBPRINT_H
 #define GUARD_GBA_ISAGBPRINT_H
 
+#include "gba/types.h"
+
 #ifdef NDEBUG
+#define DebugPrintf(pBuf, ...)
+#define DebugPrintfLevel(level, pBuf, ...)
 #define AGBPrintInit()
+#define DebugAssert(pFile, nLine, pExpression, nStopProgram)
 #define AGBPutc(cChr)
 #define AGBPrint(pBuf)
-#define	AGBPrintf(pBuf, ...)
+#define AGBPrintf(pBuf, ...)
 #define AGBPrintFlush1Block()
 #define AGBPrintFlush()
 #define AGBAssert(pFile, nLine, pExpression, nStopProgram)
 #else
+
+void AGBPrintf(const char *pBuf, ...);
+void AGBAssert(const char *pFile, int nLine, const char *pExpression, int nStopProgram);
 void AGBPrintInit(void);
 void AGBPutc(const char cChr);
 void AGBPrint(const char *pBuf);
-void AGBPrintf(const char *pBuf, ...);
 void AGBPrintFlush1Block(void);
 void AGBPrintFlush(void);
-void AGBAssert(const char *pFile, int nLine, const char *pExpression, int nStopProgram);
-#endif
 
-#undef AGB_ASSERT
-#ifdef NDEBUG
-#define	AGB_ASSERT(exp)
-#else
-#define	AGB_ASSERT(exp) (exp) ? ((void*)0) : AGBAssert(__FILE__, __LINE__, #exp, 1);
-#endif
+#define DebugPrintf(pBuf, ...) AGBPrintf(pBuf, ## __VA_ARGS__)
+#define DebugAssert(pFile, nLine, pExpression, nStopProgram) AGBAssert(pFile, nLine, pExpression, nStopProgram)
+#define DebugPrintfLevel(level, pBuf, ...) AGBPrintf(pBuf, ## __VA_ARGS__)
 
-#undef AGB_WARNING
-#ifdef NDEBUG
-#define	AGB_WARNING(exp)
-#else
-#define	AGB_WARNING(exp) (exp) ? ((void*)0) : AGBAssert(__FILE__, __LINE__, #exp, 0);
-#endif
-
-// for matching purposes
-
-#ifdef NDEBUG
-#define	AGB_ASSERT_EX(exp, file, line)
-#else
-#define	AGB_ASSERT_EX(exp, file, line) (exp) ? ((void*)0) : AGBAssert(file, line, #exp, 1);
 #endif
 
 #ifdef NDEBUG
-#define	AGB_WARNING_EX(exp, file, line)
+
+#define AGB_ASSERT(exp)
+#define AGB_WARNING(exp)
+#define AGB_ASSERT_EX(exp, file, line)
+#define AGB_WARNING_EX(exp, file, line)
+
 #else
-#define	AGB_WARNING_EX(exp, file, line) (exp) ? ((void*)0) : AGBAssert(file, line, #exp, 0);
+
+#define AGB_ASSERT(exp) (exp) ? ((void*)0) : DebugAssert(__FILE__, __LINE__, #exp, TRUE)
+#define AGB_WARNING(exp) (exp) ? ((void*)0) : DebugAssert(__FILE__, __LINE__, #exp, FALSE)
+
+#define AGB_WARNING_EX(exp, file, line) (exp) ? ((void *)0) : DebugAssert(file, line, #exp, FALSE);
+#define AGB_ASSERT_EX(exp, file, line) (exp) ? ((void *)0) : DebugAssert(file, line, #exp, TRUE);
 #endif
 
 #endif // GUARD_GBA_ISAGBPRINT_H

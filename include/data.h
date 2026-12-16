@@ -11,15 +11,6 @@
 
 #define MAX_TRAINER_PIC_FRAMES 4
 
-// Assembly operands are nonnegative pixel dimensions.
-#ifdef __ASSEMBLER__
-#define MON_COORDS_SIZE(width, height) ((((width) + 7) / 8) << 4 | (((height) + 7) / 8))
-#else
-#define MON_COORDS_SIZE(width, height) (DIV_ROUND_UP(width, 8) << 4 | DIV_ROUND_UP(height, 8))
-#endif
-#define GET_MON_COORDS_WIDTH(size) ((size >> 4) * 8)
-#define GET_MON_COORDS_HEIGHT(size) ((size & 0xF) * 8)
-
 #ifndef __ASSEMBLER__
 #include "sprite.h"
 #include "battle.h"
@@ -40,21 +31,24 @@ struct MonCoords
     u8 y_offset;
 };
 
+#endif // !__ASSEMBLER__
+
+// Assembly operands are nonnegative pixel dimensions.
+#ifdef __ASSEMBLER__
+#define MON_COORDS_SIZE(width, height) ((((width) + 7) / 8) << 4 | (((height) + 7) / 8))
+#else
+#define MON_COORDS_SIZE(width, height) (DIV_ROUND_UP(width, 8) << 4 | DIV_ROUND_UP(height, 8))
+#endif
+#define GET_MON_COORDS_WIDTH(size) ((size >> 4) * 8)
+#define GET_MON_COORDS_HEIGHT(size) ((size & 0xF) * 8)
+
+#ifndef __ASSEMBLER__
 // IV + LEVEL + SPECIES
 struct TrainerMonNoItemDefaultMoves
 {
     u16 iv;
     u8 level;
     u16 species;
-};
-
-// IV + LEVEL + SPECIES + MOVES
-struct TrainerMonNoItemCustomMoves
-{
-    u16 iv;
-    u8 level;
-    u16 species;
-    u16 moves[MAX_MON_MOVES];
 };
 
 // IV + LEVEL + SPECIES + ITEMS
@@ -64,6 +58,15 @@ struct TrainerMonItemDefaultMoves
     u8 level;
     u16 species;
     u16 heldItem;
+};
+
+// IV + LEVEL + SPECIES + MOVES
+struct TrainerMonNoItemCustomMoves
+{
+    u16 iv;
+    u8 level;
+    u16 species;
+    u16 moves[MAX_MON_MOVES];
 };
 
 // IV + LEVEL + SPECIES + ITEMS + MOVES
@@ -116,7 +119,6 @@ extern const union AffineAnimCmd *const gAffineAnims_BattleSpriteContest[];
 extern const union AnimCmd *const gAnims_MonPic[];
 extern const struct MonCoords gMonFrontPicCoords[];
 extern const struct MonCoords gMonBackPicCoords[];
-extern const struct CompressedSpriteSheet gMonFrontPicTable[];
 extern const struct CompressedSpriteSheet gMonBackPicTable[];
 extern const struct CompressedSpritePalette gMonPaletteTable[];
 extern const struct CompressedSpritePalette gMonShinyPaletteTable[];
@@ -129,8 +131,10 @@ extern const struct MonCoords gTrainerBackPicCoords[];
 extern const struct CompressedSpriteSheet gTrainerBackPicTable[];
 extern const struct CompressedSpritePalette gTrainerBackPicPaletteTable[];
 extern const u8 gEnemyMonElevation[];
-extern const u8 gTrainerClassNames[][13];
+extern const struct CompressedSpriteSheet gMonFrontPicTable[];
+
 extern const struct Trainer gTrainers[];
+extern const u8 gTrainerClassNames[][13];
 extern const u8 gSpeciesNames[][POKEMON_NAME_LENGTH + 1];
 extern const u8 gMoveNames[][MOVE_NAME_LENGTH + 1];
 extern u8 *const gMonSpriteGfxPtrs[MAX_BATTLERS_COUNT];

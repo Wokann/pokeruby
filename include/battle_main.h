@@ -64,10 +64,23 @@ struct Sprite;
 #ifndef __ASSEMBLER__
 void CB2_InitBattle(void);
 void BattleMainCB2(void);
+void VBlankCB_Battle(void);
+void SpriteCB_VsLetterDummy(struct Sprite *sprite);
+void SpriteCB_VsLetterInit(struct Sprite *sprite);
 void CB2_InitEndLinkBattle(void);
+void SpriteCB_WildMon(struct Sprite *sprite);
+void SpriteCallbackDummy_2(struct Sprite *sprite);
 void SpriteCB_FaintOpponentMon(struct Sprite *sprite);
+void SpriteCB_ShowAsMoveTarget(struct Sprite *sprite);
+void SpriteCB_HideAsMoveTarget(struct Sprite *sprite);
+void SpriteCB_BattleSpriteStartSlideLeft(struct Sprite *sprite);
+void SetIdleSpriteCallback(struct Sprite *sprite);
+void SpriteCB_FaintSlideAnim(struct Sprite *sprite);
 void DoBounceEffect(u8 battler, u8 which, s8 delta, s8 amplitude);
 void EndBounceEffect(u8 battler, u8 which);
+void BeginBattleIntroDummy(void);
+void BeginBattleIntro(void);
+void HBlankCB_Battle(void);
 void SwitchInClearSetData(void);
 void FaintClearSetData(void);
 void BattleTurnPassed(void);
@@ -86,27 +99,12 @@ void RunBattleScriptCommands(void);
 bool8 TryRunFromBattle(u8 battler);
 void SpecialStatusesClear(void);
 
-void SpriteCB_VsLetterDummy(struct Sprite *sprite);
-void SpriteCB_VsLetterInit(struct Sprite *sprite);
-void SpriteCB_WildMon(struct Sprite *sprite);
-void SpriteCallbackDummy_2(struct Sprite *sprite);
-void SpriteCB_ShowAsMoveTarget(struct Sprite *sprite);
-void SpriteCB_HideAsMoveTarget(struct Sprite *sprite);
-void SpriteCB_FaintSlideAnim(struct Sprite *sprite);
-void SpriteCB_BattleSpriteStartSlideLeft(struct Sprite *sprite);
-void SetIdleSpriteCallback(struct Sprite *sprite);
-void BeginBattleIntroDummy(void);
-void BeginBattleIntro(void);
-
-void HBlankCB_Battle(void);
-void VBlankCB_Battle(void);
-
 extern struct MultiPartnerMenuPokemon gMultiPartnerParty[MULTI_PARTY_SIZE];
 
 extern const struct LinkResultWindow gLinkResultWindows[];
 extern const struct SpriteTemplate gDebugBattleTransitionSprite;
-extern const struct OamData gOamData_BattleSpritePlayerSide;
 extern const struct OamData gOamData_BattleSpriteOpponentSide;
+extern const struct OamData gOamData_BattleSpritePlayerSide;
 extern const u8 gTypeEffectiveness[336];
 extern const u8 gTypeNames[][TYPE_NAME_LENGTH + 1];
 extern const struct TrainerMoney gTrainerMoneyTable[];

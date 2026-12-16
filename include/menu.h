@@ -59,15 +59,10 @@ void Menu_SetText(const u8 *);
 u8 Menu_UpdateWindowText(void);
 u8 Menu_PrintWindowSimple(void);
 void Menu_ClearWindowText(void);
-u8 Menu_MoveCursor(s8 cursorDelta);
-u8 Menu_MoveCursorNoWrapAround(s8 cursorDelta);
 u8 Menu_GetCursorPos(void);
 s8 Menu_ProcessInput(void);
 s8 Menu_ProcessInputNoWrap(void);
 void DrawMenuActionGrid(u8 left, u8 top, u8 itemCount, u8 initialCursorPos, const struct MenuAction menuActions[], u8 columns, u32 destroyCursorOnExit);
-s8 Menu_ProcessGridInput(void);
-u8 Menu_GetColumnXCoord(u8);
-void PrintMenuActionTextsAtPos(u8 left, u8 top, u8 itemCount, const void *menuActions);
 void PrintMenuActionTexts(u8 left, u8 top, u8 itemCount, const void *menuActions, const u8 *actionIds);
 void InitYesNoMenu(u8, u8, u8);
 void DisplayYesNoMenu(u8, u8, u32);
@@ -77,6 +72,11 @@ u8 Menu_PrintTextWithLineClearing(const u8 *text, u8 left, u16 top, u8 width, u3
 u8 Menu_PrintTextWithLineClearingToBuffer(u8 *dest, u8 *src, u8 left, u16 top, u8 width, u32 clipLeftAtLineStart);
 int Menu_PrintTextAndClearRemainingRows(const u8 *str, u8 left, u16 top, u8 width, u8 height, u32 clipLeftAtLineStart);
 void MenuPrint_RightAligned(const u8 *, u8, u8);
+u8 Menu_MoveCursor(s8 cursorDelta);
+u8 Menu_MoveCursorNoWrapAround(s8 cursorDelta);
+s8 Menu_ProcessGridInput(void);
+u8 Menu_GetColumnXCoord(u8);
+void PrintMenuActionTextsAtPos(u8 left, u8 top, u8 itemCount, const void *menuActions);
 
 // Prints src aligned to right edge of widthRefStr in window defined by left and top
 void MenuPrint_AlignedToRightOfReferenceString(const u8 *src, u8 left, u8 top, const u8 *widthRefStr);

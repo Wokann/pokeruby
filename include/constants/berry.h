@@ -1,8 +1,6 @@
 #ifndef GUARD_CONSTANTS_BERRY_H
 #define GUARD_CONSTANTS_BERRY_H
 
-#define BERRY_TREES_COUNT 128
-
 #define BERRY_REGROW_LIMIT 10
 
 #define BERRY_NONE 0
@@ -41,7 +39,7 @@ enum
 #define NUM_WATER_STAGES 4
 
 // IDs for berry tree objects, indexes into berryTrees in SaveBlock1
-// Named for the berry initially planted there on a new game
+// Named for whatever berry is initially planted there on a new game
 // Those with no initial berry are named "soil"
 #define BERRY_TREE_ROUTE_102_PECHA    1
 #define BERRY_TREE_ROUTE_102_ORAN     2
@@ -131,5 +129,9 @@ enum
 #define BERRY_TREE_ROUTE_123_PECHA    87
 #define BERRY_TREE_ROUTE_123_SITRUS   88
 #define BERRY_TREE_ROUTE_123_RAWST    89
+
+// Remainder are unused
+
+#define BERRY_TREES_COUNT 128
 
 #endif // GUARD_CONSTANTS_BERRY_H

@@ -9,14 +9,14 @@ enum
     FIELD_MESSAGE_BOX_AUTO_SCROLL,
 };
 
-void InitFieldMessageBox(void);
 bool8 ShowFieldMessage(const u8 *message);
+bool8 ShowFieldMessageFromBuffer(const u8 *unused);
 bool8 ShowFieldAutoScrollMessage(const u8 *message);
 bool8 ForceShowFieldAutoScrollMessage(const u8 *message);
-bool8 ShowFieldMessageFromBuffer(const u8 *unused);
 void HideFieldMessageBox(void);
-u8 GetFieldMessageBoxMode(void);
 bool8 IsFieldMessageBoxHidden(void);
 void ReplaceFieldMessageWithDialogueFrame(void);
+u8 GetFieldMessageBoxMode(void);
+void InitFieldMessageBox(void);
 
 #endif // GUARD_FIELD_MESSAGE_BOX_H

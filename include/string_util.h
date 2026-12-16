@@ -1,17 +1,17 @@
 #ifndef GUARD_STRING_UTIL_H
 #define GUARD_STRING_UTIL_H
 
+extern u8 gStringVar1[0x100];
+extern u8 gStringVar2[0x100];
+extern u8 gStringVar3[0x100];
+extern u8 gStringVar4[0x100];
+
 enum StringConvertMode
 {
     STR_CONV_MODE_LEFT_ALIGN,
     STR_CONV_MODE_RIGHT_ALIGN,
     STR_CONV_MODE_LEADING_ZEROS
 };
-
-extern u8 gStringVar1[0x100];
-extern u8 gStringVar2[0x100];
-extern u8 gStringVar3[0x100];
-extern u8 gStringVar4[0x100];
 
 extern const u8 gText_EmptyString[];
 

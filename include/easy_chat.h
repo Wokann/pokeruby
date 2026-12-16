@@ -127,20 +127,20 @@ struct EasyChatScreen
 // The phrase editor and its display and word routines share this pointer.
 extern struct EasyChatScreen *const gEasyChatScreen;
 
-void ShowEasyChatScreen(void);
-void DoEasyChatScreen(u8 type, u16 *words, void (*exitCallback)(void), u8 displayedPersonType);
-u16 GetRandomEasyChatWordFromGroup(u16 groupId);
-void InitializeEasyChatWordArray(u16 *words, u16 length);
 void InitEasyChatPhrases(void);
 bool8 IsEasyChatGroupUnlocked(u8 groupId);
-u16 EasyChat_GetNumWordsInGroup(u8 groupId);
+void ShowEasyChatScreen(void);
 u8 *CopyEasyChatWord(u8 *dest, u16 easyChatWord);
 u16 GetEasyChatWordStringLength(u16 easyChatWord);
+void InitializeEasyChatWordArray(u16 *words, u16 length);
 u8 *ConvertEasyChatWordsToString(u8 *dest, u16 *src, u16 columns, u16 rows);
-u16 GetRandomEasyChatWordFromUnlockedGroup(u16 groupId);
-void UnlockTrendySaying(u8 wordIndex);
+u16 GetRandomEasyChatWordFromGroup(u16 groupId);
 u16 UnlockRandomTrendySaying(void);
 u8 *ConvertEasyChatWordsToStringWithScroll(u8 *dest, u16 *src, u16 columns, u16 rows);
+u16 EasyChat_GetNumWordsInGroup(u8 groupId);
+u16 GetRandomEasyChatWordFromUnlockedGroup(u16 groupId);
+void DoEasyChatScreen(u8 type, u16 *words, void (*exitCallback)(void), u8 displayedPersonType);
+void UnlockTrendySaying(u8 wordIndex);
 
 #if GERMAN
 u32 GetEasyChatWordIndexInGroup(s32, s32);

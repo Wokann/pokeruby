@@ -10,7 +10,12 @@ extern TaskFunc gSavedTaskFuncForLinkRecvQueueSpace;
 extern const u8 *const gMoveDescriptionPointers[];
 extern const u8 *const gNatureNamePointers[];
 
-// The Pokemon Summary Screen can operate in different modes. Certain features,
+void ShowPokemonSummaryScreen(struct Pokemon *mons, u8 monIndex, u8 maxMonIndex, MainCallback callback, u8 mode);
+void ShowSelectMovePokemonSummaryScreen(struct Pokemon *mons, u8 monIndex, u8 maxMonIndex, MainCallback callback, u16 newMove);
+u8 GetMoveSlotToReplace(void);
+u8 *PokemonSummaryScreen_CopyPokemonLevel(u8 *dest, u8 level);
+
+// The Pokémon Summary Screen can operate in different modes. Certain features,
 // such as move re-ordering, are available in the different modes.
 enum PokemonSummaryScreenMode
 {
@@ -62,11 +67,5 @@ struct PokemonSummaryScreenData
     /*0x80*/ u8 bgDisplayOrder;
     /*0x84*/ TaskFunc savedChangeMonTaskFunc;
 };
-
-void ShowPokemonSummaryScreen(struct Pokemon *mons, u8 monIndex, u8 maxMonIndex, MainCallback callback, u8 mode);
-void ShowSelectMovePokemonSummaryScreen(struct Pokemon *mons, u8 monIndex, u8 maxMonIndex, MainCallback callback, u16 newMove);
-u8 GetMoveSlotToReplace(void);
-u8 *PokemonSummaryScreen_CopyPokemonLevel(u8 *dest, u8 level);
-
 
 #endif // GUARD_POKEMON_SUMMARY_SCREEN_H

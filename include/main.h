@@ -1,8 +1,6 @@
 #ifndef GUARD_MAIN_H
 #define GUARD_MAIN_H
 
-#include "global.h"
-
 typedef void (*MainCallback)(void);
 typedef void (*IntrCallback)(void);
 typedef void (*IntrFunc)(void);
@@ -46,6 +44,7 @@ struct Main
 #define GAME_CODE_LENGTH 4
 extern const u8 gGameVersion;
 extern const u8 gGameLanguage;
+extern const u8 BuildDateTime[];
 extern const u8 RomHeaderGameCode[GAME_CODE_LENGTH];
 extern const u8 RomHeaderSoftwareVersion;
 
@@ -57,6 +56,7 @@ extern bool8 gSoftResetDisabled;
 extern IntrFunc gIntrTable[];
 extern bool8 gLinkVSyncDisabled;
 extern u32 IntrMain_Buffer[];
+extern s8 gPcmDmaCounter;
 
 void AgbMain(void);
 void SetMainCallback2(MainCallback callback);
@@ -68,8 +68,5 @@ void SetSerialCallback(IntrCallback callback);
 void InitFlashTimer(void);
 void DoSoftReset(void);
 void ClearPokemonCrySongs(void);
-
-extern const u8 BuildDateTime[];
-extern s8 gPcmDmaCounter;
 
 #endif // GUARD_MAIN_H
