@@ -244,13 +244,12 @@ const union AnimCmd *const gAnims_MonPic[MAX_MON_PIC_FRAMES] =
 #include "data/pokemon_graphics/enemy_mon_elevation.h"
 
 #include "data/trainer_parties.h"
-
 #if GERMAN
 #include "data/text/german/trainer_class_names.h"
 #include "data/trainers.h"
 #include "data/text/german/species_names.h"
 #include "data/text/german/move_names.h"
-#else
+#else //ENGLISH
 #include "data/text/trainer_class_names.h"
 #include "data/trainers.h"
 #include "data/text/species_names.h"

@@ -1,6 +1,3 @@
-#ifndef GUARD_TRAINER_CLASS_NAMES_H
-#define GUARD_TRAINER_CLASS_NAMES_H
-
 const u8 gTrainerClassNames[][13] = {
     [TRAINER_CLASS_PKMN_TRAINER_1] = _("{PKMN} TRAINER"),
     [TRAINER_CLASS_PKMN_TRAINER_2] = _("{PKMN} TRAINER"),
@@ -59,7 +56,5 @@ const u8 gTrainerClassNames[][13] = {
     [TRAINER_CLASS_HIKER] = _("HIKER"),
     [TRAINER_CLASS_YOUNG_COUPLE] = _("YOUNG COUPLE"),
     [TRAINER_CLASS_OLD_COUPLE] = _("OLD COUPLE"),
-    [TRAINER_CLASS_SIS_AND_BRO] = _("SIS AND BRO")
+    [TRAINER_CLASS_SIS_AND_BRO] = _("SIS AND BRO"),
 };
-
-#endif
