@@ -1,5 +1,4 @@
 #include "global.h"
-#include "constants/rgb.h"
 #include "reset_rtc_screen.h"
 #include "event_data.h"
 #include "main.h"
@@ -13,10 +12,10 @@
 #include "sound.h"
 #include "string_util.h"
 #include "strings.h"
-
 #include "task.h"
 #include "text.h"
 #include "scanline_effect.h"
+#include "constants/rgb.h"
 
 #define PALTAG_ARROW 0x1000
 
@@ -68,38 +67,38 @@ static const struct ResetRtcInputMap sInputMap[] =
         .minVal = 1,
         .maxVal = 9999,
         .left = 0,
-        .right = SELECTION_HOURS,
+        .right = 2,
         .unk = 0,
     },
     [SELECTION_HOURS - 1] = {
         .dataIndex = DATAIDX_HOURS,
         .minVal = 0,
-        .maxVal = HOURS_PER_DAY - 1,
-        .left = SELECTION_DAYS,
-        .right = SELECTION_MINS,
+        .maxVal = 23,
+        .left = 1,
+        .right = 3,
         .unk = 0,
     },
     [SELECTION_MINS - 1] = {
         .dataIndex = DATAIDX_MINS,
         .minVal = 0,
-        .maxVal = MINUTES_PER_HOUR - 1,
-        .left = SELECTION_HOURS,
-        .right = SELECTION_SECS,
+        .maxVal = 59,
+        .left = 2,
+        .right = 4,
         .unk = 0,
     },
     [SELECTION_SECS - 1] = {
         .dataIndex = DATAIDX_SECS,
         .minVal = 0,
-        .maxVal = SECONDS_PER_MINUTE - 1,
-        .left = SELECTION_MINS,
-        .right = SELECTION_CONFIRM,
+        .maxVal = 59,
+        .left = 3,
+        .right = 5,
         .unk = 0,
     },
     [SELECTION_CONFIRM - 1] = {
         .dataIndex = DATAIDX_CONFIRM,
         .minVal = 0,
         .maxVal = 0,
-        .left = SELECTION_SECS,
+        .left = 4,
         .right = 0,
         .unk = 6,
     },
@@ -130,13 +129,12 @@ static const u16 sArrow_Pal[] = INCGFX_U16("graphics/reset_rtc_screen/arrow.pal"
 static const struct SpriteFrameImage sPicTable_Arrow[] =
 {
     obj_frame_tiles(sArrowDown_Gfx),
-    obj_frame_tiles(sArrowRight_Gfx),
+    obj_frame_tiles(sArrowRight_Gfx)
 };
 
 static const struct SpritePalette sSpritePalette_Arrow =
 {
-    .data = sArrow_Pal,
-    .tag = PALTAG_ARROW,
+    sArrow_Pal, PALTAG_ARROW
 };
 
 static const union AnimCmd sAnim_Arrow_Down[] =
