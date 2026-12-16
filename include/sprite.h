@@ -211,7 +211,7 @@ struct Sprite
 
     /*0x3E*/ bool16 inUse:1;               //1
              bool16 coordOffsetEnabled:1;  //2
-             bool16 invisible:1;        //4
+             bool16 invisible:1;           //4
              bool16 flags_3:1;             //8
              bool16 flags_4:1;             //0x10
              bool16 flags_5:1;             //0x20
@@ -245,15 +245,14 @@ struct OamMatrix
 extern const struct OamData gDummyOamData;
 extern const union AnimCmd *const gDummySpriteAnimTable[];
 extern const union AffineAnimCmd *const gDummySpriteAffineAnimTable[];
+extern const struct SpriteTemplate gDummySpriteTemplate;
 
+extern u8 gReservedSpritePaletteCount;
+extern struct Sprite gSprites[MAX_SPRITES + 1];
+extern u8 gOamLimit;
+extern u16 gReservedSpriteTileCount;
 extern s16 gSpriteCoordOffsetX;
 extern s16 gSpriteCoordOffsetY;
-extern u8 gReservedSpritePaletteCount;
-extern u16 gReservedSpriteTileCount;
-
-extern u8 gOamLimit;
-
-extern struct Sprite gSprites[MAX_SPRITES + 1];
 extern struct OamMatrix gOamMatrices[OAM_MATRIX_COUNT];
 extern bool8 gAffineAnimsDisabled;
 
@@ -315,7 +314,5 @@ bool8 AddSubspritesToOamBuffer(struct Sprite *sprite, struct OamData *destOam, u
 void CopyToSprites(u8 *src);
 void CopyFromSprites(u8 *dest);
 u8 SpriteTileAllocBitmapOp(u16 bit, u8 op);
-
-extern const struct SpriteTemplate gDummySpriteTemplate;
 
 #endif //GUARD_SPRITE_H
