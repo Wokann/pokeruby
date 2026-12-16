@@ -385,7 +385,7 @@ const u8 gWatanabeDebugFlashDataPrefix[] = {0x25, 0x20, 0x01, 0x08};
 
 void WatanabeDebug_ProgramFlashSector30(void)
 {
-    ProgramFlashSectorAndVerify(30, (void *)gWatanabeDebugFlashDataPrefix);
+    ProgramFlashSectorAndVerify(SECTOR_ID_SPECIAL_1, (void *)gWatanabeDebugFlashDataPrefix);
 }
 
 void CB2_WatanabeDebugSaveGame(void)
