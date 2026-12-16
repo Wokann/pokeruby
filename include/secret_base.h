@@ -17,7 +17,7 @@ void CopyCurSecretBaseOwnerName_StrVar1(void);
 void SetPlayerSecretBaseParty(void);
 const u8 *GetSecretBaseTrainerLoseText(void);
 void SecretBasePerStepCallback(u8 taskId);
-void ReceiveSecretBasesData(void *secretBases, u32 recordSize, u8 linkIdx);
+void ReceiveSecretBasesData(void *secretBases, size_t recordSize, u8 linkIdx);
 #if DEBUG
 void Debug_SetSecretBaseTestMon(u8 secretBaseIndex);
 u8 *GetSecretBaseName(u8 *dest, u8 secretBaseIdx);

@@ -1587,7 +1587,7 @@ static void SaveRecordMixBases(struct SecretBase *basesA, struct SecretBase *bas
     TrySaveFriendsSecretBases(basesC, UNREGISTERED);
 } 
 
-void ReceiveSecretBasesData(void *secretBases, u32 recordSize, u8 linkIdx)
+void ReceiveSecretBasesData(void *secretBases, size_t recordSize, u8 linkIdx)
 {
     if (
 #if DEBUG
