@@ -2,6 +2,7 @@
 #include "list_menu.h"
 #include "player_pc.h"
 #include "decoration.h"
+#include "event_scripts.h"
 #include "field_screen_effect.h"
 #include "field_weather.h"
 #include "item.h"
@@ -73,10 +74,6 @@ enum
 static EWRAM_DATA const u8 *sTopMenuOptionOrder = NULL;
 
 static u8 sTopMenuNumOptions;
-
-// event scripts
-extern u8 LittlerootTown_BrendansHouse_2F_EventScript_TurnOffPlayerPC[];
-extern u8 LittlerootTown_MaysHouse_2F_EventScript_TurnOffPlayerPC[];
 
 static void InitPlayerPCMenu(u8 taskId);
 static void PlayerPCProcessMenuInput(u8 taskId);
