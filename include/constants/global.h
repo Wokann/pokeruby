@@ -42,7 +42,7 @@
 #define DAYCARE_MON_COUNT   2
 #define POKEBLOCKS_COUNT    40
 #define OBJECT_EVENTS_COUNT 16
-#define MAIL_COUNT          16
+#define MAIL_COUNT          (10 + PARTY_SIZE)
 #define GIFT_RIBBONS_COUNT   11
 #define MAIL_WORDS_COUNT     9
 #define EASY_CHAT_BATTLE_WORDS_COUNT 6
