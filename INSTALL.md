@@ -153,6 +153,19 @@ To verify all 14 matching ROMs, run `make -j16 compare_all` or
 `./compare.sh -j16`. The configurations run in sequence and each build can
 use parallel jobs. The first failure stops the check.
 
+## Keeping intermediate files
+
+The default C build pipes each stage into the next. To keep the preprocessed
+C and assembly files for inspection, run:
+
+```bash
+make clean
+make -j16 KEEP_TEMPS=1 compare_ruby
+```
+
+For example, the intermediate files for `src/main.c` are
+`build/ruby/src/main.i` and `build/ruby/src/main.s`.
+
 ## Building without dependency scanning
 
 Use `make NODEP=1` only when changes are confined to existing C or assembly

@@ -1,5 +1,10 @@
-TOOLCHAIN := $(DEVKITARM)
-COMPARE ?= 0
+KEEP_TEMPS ?= 0
+BUILD_DIR := build
+
+ifeq (modern,$(MAKECMDGOALS))
+  MODERN := 1
+endif
+include config.mk
 
 ifeq (compare,$(MAKECMDGOALS))
   COMPARE := 1
@@ -8,41 +13,29 @@ endif
 # Default make rule
 all: rom
 
+# Toolchain selection
+TOOLCHAIN := $(DEVKITARM)
 # don't use dkP's base_tools anymore
 # because the redefinition of $(CC) conflicts
 # with when we want to use $(CC) to preprocess files
 # thus, manually create the variables for the bin
 # files, or use arm-none-eabi binaries on the system
 # if dkP is not installed on this system
-
 ifneq (,$(TOOLCHAIN))
-ifneq ($(wildcard $(TOOLCHAIN)/bin),)
-export PATH := $(TOOLCHAIN)/bin:$(PATH)
-endif
+  ifneq ($(wildcard $(TOOLCHAIN)/bin),)
+    export PATH := $(TOOLCHAIN)/bin:$(PATH)
+  endif
 endif
 
 PREFIX := arm-none-eabi-
 OBJCOPY := $(PREFIX)objcopy
-AS := $(PREFIX)as
-
-LD := $(PREFIX)ld
-NM := $(PREFIX)nm
 OBJDUMP := $(PREFIX)objdump
+AS := $(PREFIX)as
+LD := $(PREFIX)ld
 
-# note: the makefile must be set up so MODERNCC is never called
-# if MODERN=0
-MODERNCC := $(PREFIX)gcc
-
-include config.mk
-
-ifeq ($(OS),Windows_NT)
-EXE := .exe
-else
 EXE :=
-endif
-
-ifeq (modern,$(MAKECMDGOALS))
-  MODERN := 1
+ifeq ($(OS),Windows_NT)
+  EXE := .exe
 endif
 
 # use arm-none-eabi-cpp for macOS
@@ -61,17 +54,57 @@ ifneq ($(MODERN),1)
 else
   CPP := $(PREFIX)cpp
 endif
-#### Tools ####
 
-SHELL     := /bin/bash -o pipefail
+ROM := poke$(BUILD_NAME).gba
+OBJ_DIR := $(BUILD_DIR)/$(BUILD_NAME)
+ASSETS_DIR_NAME := $(OBJ_DIR)/assets
+ELF := $(ROM:.gba=.elf)
+MAP := $(ROM:.gba=.map)
+SYM := $(ROM:.gba=.sym)
+
+# Commonly used directories
+C_SUBDIR = src
+ASM_SUBDIR = asm
+DATA_SRC_SUBDIR = src/data
+DATA_ASM_SUBDIR = data
+MID_SUBDIR = sound/songs/midi
+
+C_BUILDDIR = $(OBJ_DIR)/$(C_SUBDIR)
+ASM_BUILDDIR = $(OBJ_DIR)/$(ASM_SUBDIR)
+DATA_ASM_BUILDDIR = $(OBJ_DIR)/$(DATA_ASM_SUBDIR)
+MID_BUILDDIR = $(OBJ_DIR)/$(MID_SUBDIR)
+
+SHELL := bash -o pipefail
+
+# Set flags for tools
+ASFLAGS := -mcpu=arm7tdmi -I include --defsym $(GAME_VERSION)=1 --defsym REVISION=$(GAME_REVISION) --defsym DEBUG_FIX=$(DEBUG_FIX) --defsym $(GAME_LANGUAGE)=1 --defsym DEBUG=$(DEBUG) --defsym MODERN=$(MODERN)
+
+INCLUDE_DIRS := include
+INCLUDE_CPP_ARGS := $(INCLUDE_DIRS:%=-iquote %)
+INCLUDE_SCANINC_ARGS := $(INCLUDE_DIRS:%=-I %)
+
+O_LEVEL ?= 2
+CPPFLAGS := $(INCLUDE_CPP_ARGS) -Werror -Wno-trigraphs -D $(GAME_VERSION) -D REVISION=$(GAME_REVISION) -D $(GAME_LANGUAGE) -D=DEBUG_FIX$(DEBUG_FIX) -D STORAGE_DEBUG_FIX=$(DEBUG_FIX) -D DEBUG=$(DEBUG) -D MODERN=$(MODERN)
 ifeq ($(MODERN),0)
-CC1       := tools/agbcc/bin/agbcc$(EXE)
+  CPPFLAGS += -I tools/agbcc/include -I tools/agbcc -nostdinc -undef -std=gnu89
+  CC1 := tools/agbcc/bin/agbcc$(EXE)
+  override CFLAGS += -mthumb-interwork -Wimplicit -Wparentheses -Wunused -Werror -O$(O_LEVEL) -fhex-asm -g
+  LIBPATH := -L ../../tools/agbcc/lib
+  LIB := $(LIBPATH) -lgcc -lc -L../../libagbsyscall -lagbsyscall
 else
-CC1        = $(shell $(MODERNCC) --print-prog-name=cc1) -quiet
+  # Note: The makefile must be set up to not call these if modern == 0
+  MODERNCC := $(PREFIX)gcc
+  PATH_MODERNCC := PATH="$(PATH)" $(MODERNCC)
+  CC1 := $(shell $(PATH_MODERNCC) --print-prog-name=cc1) -quiet
+  override CFLAGS += -g -mthumb -mthumb-interwork -mabi=apcs-gnu -mcpu=arm7tdmi -O$(O_LEVEL) -fno-toplevel-reorder -fno-aggressive-loop-optimizations -Wno-pointer-to-int-cast -Wno-stringop-overflow
+  LIBPATH := -L "$(dir $(shell $(PATH_MODERNCC) -mthumb -print-file-name=libgcc.a))" -L "$(dir $(shell $(PATH_MODERNCC) -mthumb -print-file-name=libnosys.a))" -L "$(dir $(shell $(PATH_MODERNCC) -mthumb -print-file-name=libc.a))"
+  LIB := $(LIBPATH) -lc -lnosys -lgcc -L../../libagbsyscall -lagbsyscall
 endif
-CPP       := $(PREFIX)cpp
-LD        := $(PREFIX)ld
-OBJCOPY   := $(PREFIX)objcopy
+
+ifneq (,$(NONMATCHING))
+CPPFLAGS += -DNONMATCHING
+ASFLAGS  += --defsym NONMATCHING=1
+endif
 
 # Variable filled out in other make files
 AUTO_GEN_TARGETS :=
@@ -92,84 +125,11 @@ JSONPROC  := $(TOOLS_DIR)/jsonproc/jsonproc$(EXE)
 PERL := perl
 SHA1 := $(shell { command -v sha1sum || command -v shasum; } 2>/dev/null) -c
 
-ASFLAGS  := -mcpu=arm7tdmi -I include --defsym $(GAME_VERSION)=1 --defsym REVISION=$(GAME_REVISION) --defsym DEBUG_FIX=$(DEBUG_FIX) --defsym $(GAME_LANGUAGE)=1 --defsym DEBUG=$(DEBUG) --defsym MODERN=$(MODERN)
-CPPFLAGS := -iquote include -Werror -Wno-trigraphs -D $(GAME_VERSION) -D REVISION=$(GAME_REVISION) -D $(GAME_LANGUAGE) -D=DEBUG_FIX$(DEBUG_FIX) -D STORAGE_DEBUG_FIX=$(DEBUG_FIX) -D DEBUG=$(DEBUG) -D MODERN=$(MODERN)
-ifeq ($(MODERN),0)
-CPPFLAGS += -I tools/agbcc/include -nostdinc -undef
-CC1FLAGS := -g -mthumb-interwork -Wimplicit -Wparentheses -Wunused -Werror -O2 -fhex-asm
-else
-CC1FLAGS := -g -mthumb -mthumb-interwork -mabi=apcs-gnu -mcpu=arm7tdmi -O2 -fno-toplevel-reorder -fno-aggressive-loop-optimizations -Wno-pointer-to-int-cast -Wno-stringop-overflow
-endif
-
-ifneq (,$(NONMATCHING))
-CPPFLAGS += -DNONMATCHING
-ASFLAGS  += --defsym NONMATCHING=1
-endif
-
-#### Files ####
-
-ROM := poke$(BUILD_NAME).gba
-MAP := $(ROM:%.gba=%.map)
-ELF := $(ROM:%.gba=%.elf)
-SYM := $(ROM:%.gba=%.sym)
-
-BUILD_DIR := build/$(BUILD_NAME)
-ASSETS_DIR_NAME := $(BUILD_DIR)/assets
-DATA_ASM_SUBDIR = data
-MID_SUBDIR := sound/songs/midi
-MID_BUILDDIR := $(BUILD_DIR)/$(MID_SUBDIR)
-
-MID_SRCS := $(wildcard $(MID_SUBDIR)/*.mid)
-MID_OBJS := $(patsubst $(MID_SUBDIR)/%.mid,$(MID_BUILDDIR)/%.o,$(MID_SRCS))
-
-C_SOURCES    := $(wildcard src/*.c src/*/*.c src/*/*/*.c)
-ASM_SOURCES  := $(wildcard src/*.s src/*/*.s asm/*.s data/*.s sound/*/*.s)
-
-C_OBJECTS    := $(addprefix $(BUILD_DIR)/, $(C_SOURCES:%.c=%.o))
-ASM_OBJECTS  := $(addprefix $(BUILD_DIR)/, $(ASM_SOURCES:%.s=%.o))
-ALL_OBJECTS  := $(C_OBJECTS) $(ASM_OBJECTS) $(MID_OBJS)
-
-OBJS_REL     := $(ALL_OBJECTS:$(BUILD_DIR)/%=%)
-
-SUBDIRS        := $(sort $(dir $(ALL_OBJECTS)))
-DATA_SRC_SUBDIR = src/data
-
-GCC_VER = $(shell $(MODERNCC) -dumpversion)
-
-ifeq ($(MODERN),0)
-LIBDIRS := ../../tools/agbcc/lib
-else
-LIBDIRS := -L $(shell dirname $(shell $(MODERNCC) --print-file-name=libgcc.a)) -L $(shell dirname $(shell $(MODERNCC) --print-file-name=libc.a))
-endif
-LDFLAGS := $(LIBDIRS:%=-L %) -lgcc -lc -L../../libagbsyscall -lagbsyscall
-
-ifeq ($(MODERN),0)
-LD_SCRIPT := ld_script.ld
-LD_SCRIPT_DEPS := $(BUILD_DIR)/sym_bss.ld $(BUILD_DIR)/sym_common.ld $(BUILD_DIR)/sym_ewram.ld $(BUILD_DIR)/memory.ld
-else
-LD_SCRIPT := ld_script_modern.ld
-LD_SCRIPT_DEPS := $(BUILD_DIR)/sym_ewram.ld $(BUILD_DIR)/memory.ld
-endif
-
-# Special configurations required for lib files
-ifeq ($(MODERN),0)
-%src/siirtc.o:            CC1FLAGS := -mthumb-interwork
-%src/agb_flash.o:         CC1FLAGS := -O1 -mthumb-interwork
-%src/agb_flash_1m.o:      CC1FLAGS := -O1 -mthumb-interwork
-%src/agb_flash_mx.o:      CC1FLAGS := -O1 -mthumb-interwork
-%src/m4a.o:               CC1 := tools/agbcc/bin/old_agbcc$(EXE)
-%src/libisagbprn.o:       CC1 := tools/agbcc/bin/old_agbcc$(EXE)
-%src/libisagbprn.o:       CC1FLAGS := -mthumb-interwork
-endif
-
-
-#### Main Rules ####
-
 ALL_BUILDS := ruby ruby_debug ruby_rev1 ruby_rev2 sapphire sapphire_debug sapphire_rev1 sapphire_rev2 ruby_de ruby_de_debug ruby_de_rev1 sapphire_de sapphire_de_debug sapphire_de_rev1
 MODERN_BUILDS := $(ALL_BUILDS:%=%_modern)
 
 # Available targets
-.PHONY: all rom compare compare_all clean tidy syms libagbsyscall $(ALL_BUILDS)
+.PHONY: all rom modern $(MODERN_BUILDS) compare compare_all clean tidy syms libagbsyscall $(ALL_BUILDS)
 .PHONY: $(ALL_BUILDS:%=compare_%)
 
 # Wrapper targets delegate setup and dependency scanning to the selected build.
@@ -212,7 +172,27 @@ MAKEFLAGS += --no-print-directory
 # Delete files that weren't built properly
 .DELETE_ON_ERROR:
 
-# Create build subdirectories
+# Collect sources
+C_SRCS_IN := $(wildcard $(C_SUBDIR)/*.c $(C_SUBDIR)/*/*.c $(C_SUBDIR)/*/*/*.c)
+C_SRCS := $(foreach src,$(C_SRCS_IN),$(if $(findstring .inc.c,$(src)),,$(src)))
+C_OBJS := $(patsubst $(C_SUBDIR)/%.c,$(C_BUILDDIR)/%.o,$(C_SRCS))
+
+C_ASM_SRCS := $(wildcard $(C_SUBDIR)/*.s $(C_SUBDIR)/*/*.s $(C_SUBDIR)/*/*/*.s)
+C_ASM_OBJS := $(patsubst $(C_SUBDIR)/%.s,$(C_BUILDDIR)/%.o,$(C_ASM_SRCS))
+
+ASM_SRCS := $(wildcard $(ASM_SUBDIR)/*.s)
+ASM_OBJS := $(patsubst $(ASM_SUBDIR)/%.s,$(ASM_BUILDDIR)/%.o,$(ASM_SRCS))
+
+DATA_ASM_SRCS := $(wildcard $(DATA_ASM_SUBDIR)/*.s)
+DATA_ASM_OBJS := $(patsubst $(DATA_ASM_SUBDIR)/%.s,$(DATA_ASM_BUILDDIR)/%.o,$(DATA_ASM_SRCS))
+
+MID_SRCS := $(wildcard $(MID_SUBDIR)/*.mid)
+MID_OBJS := $(patsubst $(MID_SUBDIR)/%.mid,$(MID_BUILDDIR)/%.o,$(MID_SRCS))
+
+OBJS     := $(C_OBJS) $(C_ASM_OBJS) $(ASM_OBJS) $(DATA_ASM_OBJS) $(MID_OBJS)
+OBJS_REL := $(patsubst $(OBJ_DIR)/%,%,$(OBJS))
+
+SUBDIRS  := $(sort $(dir $(OBJS)))
 $(shell mkdir -p $(SUBDIRS))
 
 # Pretend rules that are actually flags defer to `make all`
@@ -250,8 +230,8 @@ tidy: tidynonmodern tidymodern
 
 # Include the selected configuration even for nonmatching DEBUG_FIX builds.
 CLEAN_BUILDS := $(sort $(ALL_BUILDS) $(patsubst %_modern,%,$(BUILD_NAME)))
-ALL_BUILDS_DIRS := $(CLEAN_BUILDS:%=build/%)
-MODERN_BUILDS_DIRS := $(CLEAN_BUILDS:%=build/%_modern)
+ALL_BUILDS_DIRS := $(CLEAN_BUILDS:%=$(BUILD_DIR)/%)
+MODERN_BUILDS_DIRS := $(CLEAN_BUILDS:%=$(BUILD_DIR)/%_modern)
 
 tidynonmodern:
 	$(RM) $(CLEAN_BUILDS:%=poke%{.gba,.elf,.map})
@@ -261,63 +241,88 @@ tidymodern:
 	$(RM) $(CLEAN_BUILDS:%=poke%_modern{.gba,.elf,.map})
 	$(RM) -r $(MODERN_BUILDS_DIRS)
 
-$(ROM): %.gba: %.elf
-	$(OBJCOPY) -O binary --gap-fill 0xFF --pad-to 0x9000000 $< $@
-	$(FIX) $@ -p --silent
-
 libagbsyscall:
 	@$(MAKE) -C libagbsyscall TOOLCHAIN=$(TOOLCHAIN) MODERN=$(MODERN)
 
-%.elf: $(LD_SCRIPT) $(LD_SCRIPT_DEPS) $(ALL_OBJECTS) libagbsyscall
-	@echo "cd $(BUILD_DIR) && $(LD) -T ../../$(LD_SCRIPT) --print-memory-usage -Map ../../$(MAP) -o ../../$@ <objects> <lib>"
-	@cd $(BUILD_DIR) && $(LD) -T ../../$(LD_SCRIPT) --print-memory-usage -Map ../../$(MAP) -o ../../$@ $(OBJS_REL) $(LDFLAGS)
-	$(FIX) $@ -t"$(TITLE)" -c$(GAME_CODE) -m$(MAKER_CODE) -r$(GAME_REVISION) --silent
-
-$(BUILD_DIR)/memory.ld: memory.txt tools/cpp-toplevel-only.awk
-	$(CPP) $(CPPFLAGS) -C -MMD -MP -MQ $@ -MF $(BUILD_DIR)/memory.d -x c-header $< | awk -f tools/cpp-toplevel-only.awk > $@
-
-ifneq ($(NODEP),1)
--include $(BUILD_DIR)/memory.d
+# Special configurations required for lib files
+ifeq ($(MODERN),0)
+$(C_BUILDDIR)/siirtc.o:            CFLAGS := -mthumb-interwork
+$(C_BUILDDIR)/agb_flash.o:         CFLAGS := -O1 -mthumb-interwork
+$(C_BUILDDIR)/agb_flash_1m.o:      CFLAGS := -O1 -mthumb-interwork
+$(C_BUILDDIR)/agb_flash_mx.o:      CFLAGS := -O1 -mthumb-interwork
+$(C_BUILDDIR)/m4a.o:               CC1 := tools/agbcc/bin/old_agbcc$(EXE)
+$(C_BUILDDIR)/libisagbprn.o:       CC1 := tools/agbcc/bin/old_agbcc$(EXE)
+$(C_BUILDDIR)/libisagbprn.o:       CFLAGS := -mthumb-interwork
 endif
 
-$(BUILD_DIR)/sym_bss.ld: sym_bss.txt $(RAMSCRGEN)
-	$(CPP) -P $(CPPFLAGS) $< -o $(@:.ld=.txt)
-	$(RAMSCRGEN) .bss $(@:.ld=.txt) $(GAME_LANGUAGE) > $@
+# Dependency rules (for the *.c & *.s sources to .o files)
+# Have to be explicit or else missing files won't be reported.
 
-$(BUILD_DIR)/sym_ewram.ld: sym_ewram.txt $(RAMSCRGEN)
-	$(CPP) -P $(CPPFLAGS) $< -o $(@:.ld=.txt)
-	$(RAMSCRGEN) ewram_data $(@:.ld=.txt) $(GAME_LANGUAGE) > $@
-
-$(BUILD_DIR)/sym_common.ld: sym_common.txt $(C_OBJECTS) $(RAMSCRGEN)
-	$(CPP) -P $(CPPFLAGS) $< -o $(@:.ld=.txt)
-	$(RAMSCRGEN) COMMON $(@:.ld=.txt) $(GAME_LANGUAGE) -c $(BUILD_DIR)/src,common_syms > $@
-
-$(C_OBJECTS): $(BUILD_DIR)/%.o: %.c
+$(C_BUILDDIR)/%.o: $(C_SUBDIR)/%.c
+ifneq ($(KEEP_TEMPS),1)
 	@echo "$(CC1) <flags> -o $@ $<"
-	@$(CPP) $(CPPFLAGS) $< -o $(BUILD_DIR)/$*.i
-	@$(PREPROC) -g $(ASSETS_DIR_NAME) $(BUILD_DIR)/$*.i charmap.txt | $(CC1) $(CC1FLAGS) -o $(BUILD_DIR)/$*.s
-	@printf ".text\n\t.align\t2, 0\n" >> $(BUILD_DIR)/$*.s
-	@$(AS) $(ASFLAGS) -W -o $@ $(BUILD_DIR)/$*.s
+	@$(CPP) $(CPPFLAGS) $< | $(PREPROC) -i -g $(ASSETS_DIR_NAME) $< charmap.txt | $(CC1) $(CFLAGS) -o - - | cat - <(echo -e ".text\n\t.align\t2, 0") | $(AS) $(ASFLAGS) -W -o $@ -
+else
+	@$(CPP) $(CPPFLAGS) $< -o $(C_BUILDDIR)/$*.i
+	@$(PREPROC) -g $(ASSETS_DIR_NAME) $(C_BUILDDIR)/$*.i charmap.txt | $(CC1) $(CFLAGS) -o $(C_BUILDDIR)/$*.s
+	@echo -e ".text\n\t.align\t2, 0\n" >> $(C_BUILDDIR)/$*.s
+	$(AS) $(ASFLAGS) -W -o $@ $(C_BUILDDIR)/$*.s
+endif
 
-$(BUILD_DIR)/%.d: %.c $(SCANINC)
-	@$(SCANINC) -M $@ -g $(ASSETS_DIR_NAME) -I include -I tools/agbcc/include $<
+$(C_BUILDDIR)/%.d: $(C_SUBDIR)/%.c $(SCANINC)
+	@$(SCANINC) -M $@ -g $(ASSETS_DIR_NAME) $(INCLUDE_SCANINC_ARGS) -I tools/agbcc/include $<
 
-$(BUILD_DIR)/%.d: %.s $(SCANINC)
-	@$(SCANINC) -M $@ -g $(ASSETS_DIR_NAME) -I include -I "" $<
+$(OBJ_DIR)/%.d: %.s $(SCANINC)
+	@$(SCANINC) -M $@ -g $(ASSETS_DIR_NAME) $(INCLUDE_SCANINC_ARGS) -I "" $<
 
 ifneq ($(NODEP),1)
-include $(C_OBJECTS:.o=.d)
-include $(ASM_OBJECTS:.o=.d)
+include $(C_OBJS:.o=.d) $(C_ASM_OBJS:.o=.d) $(ASM_OBJS:.o=.d) $(DATA_ASM_OBJS:.o=.d)
 endif
 
 # Only .s files in data need preproc
-$(BUILD_DIR)/data/%.o: data/%.s
+$(DATA_ASM_BUILDDIR)/%.o: $(DATA_ASM_SUBDIR)/%.s
 	@echo "$(AS) <flags> -o $@ $<"
-	@$(PREPROC) $< charmap.txt | $(CPP) -I include | $(PREPROC) -ie $< charmap.txt | $(AS) $(ASFLAGS) -o $@
+	@$(PREPROC) $< charmap.txt | $(CPP) $(INCLUDE_SCANINC_ARGS) - | $(PREPROC) -ie $< charmap.txt | $(AS) $(ASFLAGS) -o $@
 
-$(BUILD_DIR)/%.o: %.s
+$(OBJ_DIR)/%.o: %.s
 	@echo "$(AS) <flags> -o $@ $<"
-	@$(AS) $(ASFLAGS) $< -o $@
+	@$(AS) $(ASFLAGS) -o $@ $<
+
+$(OBJ_DIR)/memory.ld: memory.txt tools/cpp-toplevel-only.awk
+	$(CPP) $(CPPFLAGS) -C -MMD -MP -MQ $@ -MF $(OBJ_DIR)/memory.d -x c-header $< | awk -f tools/cpp-toplevel-only.awk > $@
+
+ifneq ($(NODEP),1)
+-include $(OBJ_DIR)/memory.d
+endif
+
+$(OBJ_DIR)/sym_bss.ld: sym_bss.txt $(RAMSCRGEN)
+	$(CPP) -P $(CPPFLAGS) -x c $< -o $(@:.ld=.txt)
+	$(RAMSCRGEN) .bss $(@:.ld=.txt) $(GAME_LANGUAGE) > $@
+
+$(OBJ_DIR)/sym_ewram.ld: sym_ewram.txt $(RAMSCRGEN)
+	$(CPP) -P $(CPPFLAGS) -x c $< -o $(@:.ld=.txt)
+	$(RAMSCRGEN) ewram_data $(@:.ld=.txt) $(GAME_LANGUAGE) > $@
+
+$(OBJ_DIR)/sym_common.ld: sym_common.txt $(C_OBJS) $(RAMSCRGEN)
+	$(CPP) -P $(CPPFLAGS) -x c $< -o $(@:.ld=.txt)
+	$(RAMSCRGEN) COMMON $(@:.ld=.txt) $(GAME_LANGUAGE) -c $(C_BUILDDIR),common_syms > $@
+
+ifeq ($(MODERN),0)
+LD_SCRIPT := ld_script.ld
+LD_SCRIPT_DEPS := $(OBJ_DIR)/sym_bss.ld $(OBJ_DIR)/sym_common.ld $(OBJ_DIR)/sym_ewram.ld $(OBJ_DIR)/memory.ld
+else
+LD_SCRIPT := ld_script_modern.ld
+LD_SCRIPT_DEPS := $(OBJ_DIR)/sym_ewram.ld $(OBJ_DIR)/memory.ld
+endif
+
+$(ELF): $(LD_SCRIPT) $(LD_SCRIPT_DEPS) $(OBJS) libagbsyscall
+	@echo "cd $(OBJ_DIR) && $(LD) -T ../../$(LD_SCRIPT) --print-memory-usage -Map ../../$(MAP) -o ../../$@ <objects> <lib>"
+	@cd $(OBJ_DIR) && $(LD) -T ../../$(LD_SCRIPT) --print-memory-usage -Map ../../$(MAP) -o ../../$@ $(OBJS_REL) $(LIB)
+	$(FIX) $@ -t"$(TITLE)" -c$(GAME_CODE) -m$(MAKER_CODE) -r$(GAME_REVISION) --silent
+
+$(ROM): $(ELF)
+	$(OBJCOPY) -O binary --gap-fill 0xFF --pad-to 0x9000000 $< $@
+	$(FIX) $@ -p --silent
 
 # "friendly" target names for convenience sake
 ruby:              ; @$(MAKE) GAME_VERSION=RUBY
@@ -335,7 +340,6 @@ sapphire_de:       ; @$(MAKE) GAME_VERSION=SAPPHIRE GAME_LANGUAGE=GERMAN
 sapphire_de_debug: ; @$(MAKE) GAME_VERSION=SAPPHIRE GAME_LANGUAGE=GERMAN DEBUG=1
 sapphire_de_rev1:  ; @$(MAKE) GAME_VERSION=SAPPHIRE GAME_LANGUAGE=GERMAN GAME_REVISION=1
 
-modern:                   ; @$(MAKE) GAME_VERSION=RUBY MODERN=1
 ruby_modern:              ; @$(MAKE) GAME_VERSION=RUBY MODERN=1
 ruby_debug_modern:        ; @$(MAKE) GAME_VERSION=RUBY DEBUG=1 MODERN=1
 ruby_rev1_modern:         ; @$(MAKE) GAME_VERSION=RUBY GAME_REVISION=1 MODERN=1
@@ -366,7 +370,6 @@ compare_sapphire_de:       ; @$(MAKE) GAME_VERSION=SAPPHIRE GAME_LANGUAGE=GERMAN
 compare_sapphire_de_debug: ; @$(MAKE) GAME_VERSION=SAPPHIRE GAME_LANGUAGE=GERMAN DEBUG=1 COMPARE=1
 compare_sapphire_de_rev1:  ; @$(MAKE) GAME_VERSION=SAPPHIRE GAME_LANGUAGE=GERMAN GAME_REVISION=1 COMPARE=1
 
-
 GFX_OPTS :=
 
 include graphics_file_rules.mk
@@ -375,7 +378,7 @@ include json_data_rules.mk
 include audio_rules.mk
 
 # Both C and data assembly pass through preproc, including the map rules.
-$(C_OBJECTS) $(filter $(BUILD_DIR)/data/%.o,$(ASM_OBJECTS)): charmap.txt $(PREPROC)
+$(C_OBJS) $(DATA_ASM_OBJS): charmap.txt $(PREPROC)
 
 # Standalone generation needs the same two host tools as normal setup.
 $(MAPJSON): $(TOOLS_DIR)/mapjson ;

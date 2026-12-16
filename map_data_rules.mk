@@ -22,12 +22,12 @@ MAP_JSONS := $(patsubst $(MAPS_DIR)/%/,$(MAPS_DIR)/%/map.json,$(MAP_DIRS))
 LAYOUT_BINARIES := $(wildcard $(LAYOUTS_DIR)/*/*.bin)
 
 # Generate map includes before scaninc follows them on a clean build.
-$(BUILD_DIR)/data/maps.o $(BUILD_DIR)/data/maps.d: $(INCLUDECONSTS_OUTDIR)/map_groups.h $(LAYOUT_BINARIES) $(LAYOUTS_DIR)/layouts.inc $(LAYOUTS_DIR)/layouts_table.inc $(MAPS_DIR)/headers.inc $(MAPS_DIR)/groups.inc $(MAPS_DIR)/connections.inc $(MAP_CONNECTIONS) $(MAP_HEADERS)
-$(BUILD_DIR)/data/maps.o: data/maps.s
-	$(PREPROC) $< charmap.txt | $(CPP) -I include -nostdinc -undef -Wno-unicode - | $(PREPROC) -ie $< charmap.txt | $(AS) $(ASFLAGS) -o $@
-$(BUILD_DIR)/data/map_events.o $(BUILD_DIR)/data/map_events.d: $(INCLUDECONSTS_OUTDIR)/map_groups.h $(MAPS_DIR)/events.inc $(MAP_EVENTS)
-$(BUILD_DIR)/data/map_events.o: data/map_events.s
-	$(PREPROC) $< charmap.txt | $(CPP) -I include -nostdinc -undef -Wno-unicode - | $(PREPROC) -ie $< charmap.txt | $(AS) $(ASFLAGS) -o $@
+$(DATA_ASM_BUILDDIR)/maps.o $(DATA_ASM_BUILDDIR)/maps.d: $(INCLUDECONSTS_OUTDIR)/map_groups.h $(LAYOUT_BINARIES) $(LAYOUTS_DIR)/layouts.inc $(LAYOUTS_DIR)/layouts_table.inc $(MAPS_DIR)/headers.inc $(MAPS_DIR)/groups.inc $(MAPS_DIR)/connections.inc $(MAP_CONNECTIONS) $(MAP_HEADERS)
+$(DATA_ASM_BUILDDIR)/maps.o: $(DATA_ASM_SUBDIR)/maps.s
+	$(PREPROC) $< charmap.txt | $(CPP) $(INCLUDE_SCANINC_ARGS) -nostdinc -undef -Wno-unicode - | $(PREPROC) -ie $< charmap.txt | $(AS) $(ASFLAGS) -o $@
+$(DATA_ASM_BUILDDIR)/map_events.o $(DATA_ASM_BUILDDIR)/map_events.d: $(INCLUDECONSTS_OUTDIR)/map_groups.h $(MAPS_DIR)/events.inc $(MAP_EVENTS)
+$(DATA_ASM_BUILDDIR)/map_events.o: $(DATA_ASM_SUBDIR)/map_events.s
+	$(PREPROC) $< charmap.txt | $(CPP) $(INCLUDE_SCANINC_ARGS) -nostdinc -undef -Wno-unicode - | $(PREPROC) -ie $< charmap.txt | $(AS) $(ASFLAGS) -o $@
 
 $(MAPS_OUTDIR)/%/header.inc $(MAPS_OUTDIR)/%/events.inc $(MAPS_OUTDIR)/%/connections.inc: $(MAPS_DIR)/%/map.json $(LAYOUTS_DIR)/layouts.json $(MAPJSON)
 	$(MAPJSON) map ruby $< $(LAYOUTS_DIR)/layouts.json $(@D)
