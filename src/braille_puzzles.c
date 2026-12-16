@@ -22,6 +22,10 @@
 #include "constants/species.h"
 #include "constants/metatile_labels.h"
 
+void UseRegisteelHm_Callback(void);
+static void DoBrailleRegisteelEffect(void);
+static void Task_BrailleWait(u8 taskId);
+static bool32 BrailleWait_CheckButtonPress(void);
 static void Task_SealedChamberShakingEffect(u8 taskId);
 
 bool8 ShouldDoBrailleDigEffect(void)
@@ -68,7 +72,7 @@ bool8 CheckRelicanthWailord(void)
     return FALSE;
 }
 
-bool8 ShouldDoBrailleStrengthEffect(void)
+bool8 ShouldDoBrailleRegirockEffect(void)
 {
     if (!FlagGet(FLAG_SYS_REGIROCK_PUZZLE_COMPLETED) && (gSaveBlock1.location.mapGroup == MAP_GROUP(MAP_DESERT_RUINS) && gSaveBlock1.location.mapNum == MAP_NUM(MAP_DESERT_RUINS)))
     {
@@ -83,7 +87,7 @@ bool8 ShouldDoBrailleStrengthEffect(void)
     return FALSE;
 }
 
-void DoBrailleStrengthEffect(void)
+void DoBrailleRegirockEffect(void)
 {
     FieldEffectActiveListRemove(FLDEFF_USE_STRENGTH);
     MapGridSetMetatileIdAt(7 + MAP_OFFSET, 19 + MAP_OFFSET, METATILE_ID(Cave, SealedChamberEntrance_TopLeft));
@@ -98,7 +102,7 @@ void DoBrailleStrengthEffect(void)
     UnlockPlayerFieldControls();
 }
 
-bool8 ShouldDoBrailleFlyEffect(void)
+bool8 ShouldDoBrailleRegisteelEffect(void)
 {
     if (!FlagGet(FLAG_SYS_REGISTEEL_PUZZLE_COMPLETED) && (gSaveBlock1.location.mapGroup == MAP_GROUP(MAP_ANCIENT_TOMB) && gSaveBlock1.location.mapNum == MAP_NUM(MAP_ANCIENT_TOMB)))
     {
@@ -109,7 +113,7 @@ bool8 ShouldDoBrailleFlyEffect(void)
     return FALSE;
 }
 
-void DoBrailleFlyEffect(void)
+void SetUpPuzzleEffectRegisteel(void)
 {
     gFieldEffectArguments[0] = gMonMenuSelection;
     FieldEffectStart(FLDEFF_USE_FLY_ANCIENT_TOMB);
@@ -119,18 +123,18 @@ bool8 FldEff_UseFlyAncientTomb(void)
 {
     u8 taskId = CreateFieldMoveTask();
 
-    gTasks[taskId].data[8] = (u32)UseFlyAncientTomb_Callback >> 16;
-    gTasks[taskId].data[9] = (u32)UseFlyAncientTomb_Callback;
+    gTasks[taskId].data[8] = (u32)UseRegisteelHm_Callback >> 16;
+    gTasks[taskId].data[9] = (u32)UseRegisteelHm_Callback;
     return FALSE;
 }
 
-void UseFlyAncientTomb_Callback(void)
+void UseRegisteelHm_Callback(void)
 {
     FieldEffectActiveListRemove(FLDEFF_USE_FLY_ANCIENT_TOMB);
-    UseFlyAncientTomb_Finish();
+    DoBrailleRegisteelEffect();
 }
 
-void UseFlyAncientTomb_Finish(void)
+static void DoBrailleRegisteelEffect(void)
 {
     MapGridSetMetatileIdAt(7 + MAP_OFFSET, 19 + MAP_OFFSET, METATILE_ID(Cave, SealedChamberEntrance_TopLeft));
     MapGridSetMetatileIdAt(8 + MAP_OFFSET, 19 + MAP_OFFSET, METATILE_ID(Cave, SealedChamberEntrance_TopMid));
@@ -168,7 +172,7 @@ void DoBrailleWait(void)
         CreateTask(Task_BrailleWait, 0x50);
 }
 
-void Task_BrailleWait(u8 taskId)
+static void Task_BrailleWait(u8 taskId)
 {
     s16 *data = gTasks[taskId].data;
 
@@ -221,7 +225,7 @@ void Task_BrailleWait(u8 taskId)
     }
 }
 
-bool32 BrailleWait_CheckButtonPress(void)
+static bool32 BrailleWait_CheckButtonPress(void)
 {
     u16 keyMask = A_BUTTON | B_BUTTON | START_BUTTON | SELECT_BUTTON | DPAD_ANY;
 

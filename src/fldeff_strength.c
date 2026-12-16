@@ -21,7 +21,7 @@ static void StartStrengthFieldEffect(void);
 #if DEBUG
 void Debug_UseStrength(void)
 {
-    if (ShouldDoBrailleStrengthEffect())
+    if (ShouldDoBrailleRegirockEffect())
     {
         gMonMenuSelection = 0;
         gSpecialVar_Result = 0;
@@ -42,7 +42,7 @@ void Debug_UseStrength(void)
 
 bool8 SetUpFieldMove_Strength(void)
 {
-    if (ShouldDoBrailleStrengthEffect())
+    if (ShouldDoBrailleRegirockEffect())
     {
         gSpecialVar_Result = gMonMenuSelection;
         gFieldCallback = FieldCallback_PrepareFadeInFromMenu;
@@ -84,9 +84,9 @@ bool8 FldEff_UseStrength(void)
 
 static void StartStrengthFieldEffect(void)
 {
-    if (ShouldDoBrailleStrengthEffect())
+    if (ShouldDoBrailleRegirockEffect())
     {
-        DoBrailleStrengthEffect();
+        DoBrailleRegirockEffect();
     }
     else
     {
