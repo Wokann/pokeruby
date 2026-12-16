@@ -47,6 +47,8 @@ enum
     AIState_DoNotProcess
 };
 
+static void RecordLastUsedMoveByTarget(void);
+
 static void BattleAI_DoAIProcessing(void);
 static void AIStackPushVar(const u8 *var);
 static bool8 AIStackPop(void);
@@ -441,7 +443,7 @@ static void BattleAI_DoAIProcessing(void)
     }
 }
 
-void RecordLastUsedMoveByTarget(void)
+static void RecordLastUsedMoveByTarget(void)
 {
     s32 i;
 

@@ -8,7 +8,6 @@
 // battle_ai
 void BattleAI_SetupAIData(void);
 u8 BattleAI_ChooseMoveOrAction(void);
-void RecordLastUsedMoveByTarget(void);
 void BattleAI_HandleItemUseBeforeAISetup(void);
 void RecordAbilityBattle(u8 battler, u8 abilityId);
 void RecordItemEffectBattle(u8 battler, u8 itemEffect);
