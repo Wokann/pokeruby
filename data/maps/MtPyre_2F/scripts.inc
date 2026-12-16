@@ -6,7 +6,7 @@ MtPyre_2F_MapScripts:: @ 815D36E
 
 MtPyre_2F_SetHoleWarp:: @ 815D37E
 	setstepcallback STEP_CB_CRACKED_FLOOR
-	setholewarp MAP_MT_PYRE_1F, WARP_ID_NONE, 0, 0
+	setholewarp MAP_MT_PYRE_1F
 	end
 
 MtPyre_2F_EventScript_Woman:: @ 815D389
