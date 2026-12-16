@@ -64,7 +64,7 @@ extern u8 gSharedMem[];
 #define ePartyMenu2                     (*(struct PartyMenuWorkState *)(gSharedMem + 0x1B000))
 
 // player_pc.c, party_menu.c
-#define eMailboxInfo                    (*(struct MailboxStruct *)(gSharedMem + 0x1FE00))
+#define gPlayerPCItemPageInfo           (*(struct PlayerPCItemPageStruct *)(gSharedMem + 0x1FE00))
 
 // item_menu.c
 #define ewramBerryPic                   (gSharedMem + 0x0)

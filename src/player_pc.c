@@ -1,52 +1,57 @@
 #include "global.h"
-#include "list_menu.h"
-#include "player_pc.h"
+#include "constants/songs.h"
 #include "decoration.h"
 #include "event_scripts.h"
+#include "ewram.h"
 #include "field_screen_effect.h"
 #include "field_weather.h"
+#include "international_string_util.h"
 #include "item.h"
 #include "item_menu.h"
 #include "constants/items.h"
 #include "constants/item.h"
 #include "constants/rgb.h"
+#include "list_menu.h"
+#include "mail.h"
 #include "main.h"
 #include "menu.h"
 #include "menu_helpers.h"
+#include "overworld.h"
 #include "palette.h"
 #include "party_menu.h"
+#include "player_pc.h"
 #include "script.h"
 #include "sound.h"
 #include "string_util.h"
 #include "strings.h"
 #include "task.h"
-#include "constants/songs.h"
-#include "international_string_util.h"
-#include "mail.h"
-#include "overworld.h"
-#include "ewram.h"
 
-// player PC menu options
-enum
-{
+// Top level PC menu options
+enum {
     MENU_ITEMSTORAGE,
     MENU_MAILBOX,
     MENU_DECORATION,
     MENU_TURNOFF
 };
 
-// item storage menus
-enum
-{
+// Item storage menu options
+enum {
     MENU_WITHDRAW,
     MENU_DEPOSIT,
     MENU_TOSS,
     MENU_EXIT
 };
 
-// special item description handlers
-enum
-{
+// Mailbox mail options
+enum {
+    MAILBOX_READ,
+    MAILBOX_MOVE_TO_BAG,
+    MAILBOX_GIVE,
+    MAILBOX_CANCEL,
+};
+
+// Message IDs for Item Storage
+enum {
     MSG_SWITCH_WHICH_ITEM = 0xFFF7,
     MSG_OKAY_TO_THROW_AWAY,
     MSG_TOO_IMPORTANT,
@@ -58,8 +63,14 @@ enum
     MSG_GO_BACK_TO_PREV
 };
 
-#define tUsedSlots data[2]
-#define tQuantity data[3]
+#define tCursorPos        data[0]
+#define tItemsAbove       data[1]
+#define tUsedSlots        data[2]
+#define tQuantity         data[3]
+#define tPageItems        data[4]
+#define tStorageMenu      data[6]
+#define tSwapItemIndex    data[8]
+#define tSwitchModeActive data[9]
 
 // Read the ROM item table as pairs of halfwords to match the original indexing.
 #define NEW_GAME_PC_ITEMS(i, type) ((u16)((u16 *)sNewGamePCItems + type)[i * 2])
@@ -279,14 +290,14 @@ static void PlayerPC_ItemStorage(u8 taskId)
 static void PlayerPC_Mailbox(u8 taskId)
 {
     Menu_EraseWindowRect(0, 0, 10, 9);
-    eMailboxInfo.count = GetMailboxMailCount();
+    gPlayerPCItemPageInfo.count = GetMailboxMailCount();
 
-    if (eMailboxInfo.count == 0)
+    if (gPlayerPCItemPageInfo.count == 0)
         DisplayItemMessageOnField(taskId, gText_NoMailHere, ReshowPlayerPC, 0);
     else
     {
-        eMailboxInfo.cursorPos = 0;
-        eMailboxInfo.itemsAbove = 0;
+        gPlayerPCItemPageInfo.cursorPos = 0;
+        gPlayerPCItemPageInfo.itemsAbove = 0;
         Mailbox_CompactMailList();
         SetPlayerPCListCount(taskId);
         Mailbox_DrawMailboxMenu(taskId);
@@ -401,9 +412,9 @@ static void ItemStorage_Withdraw(u8 taskId)
     if (tUsedSlots != 0)
     {
         Menu_EraseWindowRect(0, 14, 29, 19);
-        CURRENT_ITEM_STORAGE_MENU = MENU_WITHDRAW;
-        PAGE_INDEX = 0;
-        ITEMS_ABOVE_TOP = 0;
+        tStorageMenu = MENU_WITHDRAW;
+        tCursorPos = 0;
+        tItemsAbove = 0;
         SetPlayerPCListCount(taskId);
         ItemStorage_CreateListMenu(taskId, MENU_WITHDRAW);
         gTasks[taskId].func = ItemStorage_ProcessInput;
@@ -423,9 +434,9 @@ static void ItemStorage_Toss(u8 taskId)
     if (tUsedSlots != 0)
     {
         Menu_EraseWindowRect(0, 14, 29, 19);
-        CURRENT_ITEM_STORAGE_MENU = MENU_TOSS;
-        PAGE_INDEX = 0;
-        ITEMS_ABOVE_TOP = 0;
+        tStorageMenu = MENU_TOSS;
+        tCursorPos = 0;
+        tItemsAbove = 0;
         SetPlayerPCListCount(taskId);
         ItemStorage_CreateListMenu(taskId, MENU_TOSS);
         gTasks[taskId].func = ItemStorage_ProcessInput;
@@ -446,14 +457,14 @@ static void SetPlayerPCListCount(u8 taskId)
     s16 *data = gTasks[taskId].data;
 
     if (tUsedSlots > 7) // we have a full page, so set the num of page items appropriately.
-        NUM_PAGE_ITEMS = 8;
+        tPageItems = 8;
     else
-        NUM_PAGE_ITEMS = tUsedSlots + 1; // there are not enough items to fill a full page; take the # of items and add 1 for the cancel button.
+        tPageItems = tUsedSlots + 1; // there are not enough items to fill a full page; take the # of items and add 1 for the cancel button.
 
-    if (eMailboxInfo.count > 7)
-        eMailboxInfo.pageItems = 8;
+    if (gPlayerPCItemPageInfo.count > 7)
+        gPlayerPCItemPageInfo.pageItems = 8;
     else
-        eMailboxInfo.pageItems = eMailboxInfo.count + 1;
+        gPlayerPCItemPageInfo.pageItems = gPlayerPCItemPageInfo.count + 1;
 }
 
 static void ItemStorage_ProcessInput(u8 taskId)
@@ -463,12 +474,12 @@ static void ItemStorage_ProcessInput(u8 taskId)
 
     if (JOY_REPEAT(DPAD_UP))
     {
-        if(PAGE_INDEX != 0) // did the cursor move physically upwards?
+        if(tCursorPos != 0) // did the cursor move physically upwards?
         {
             PlaySE(SE_SELECT);
-            PAGE_INDEX = Menu_MoveCursor(-1);
-            trueIndex = ITEMS_ABOVE_TOP + PAGE_INDEX;
-            if (SWITCH_MODE_ACTIVE == FALSE) // are we not currently switching items?
+            tCursorPos = Menu_MoveCursor(-1);
+            trueIndex = tItemsAbove + tCursorPos;
+            if (tSwitchModeActive == FALSE) // are we not currently switching items?
             {
                 if (trueIndex == tUsedSlots) // if the cursor is on top of cancel, print the go back to prev description.
                 {
@@ -482,26 +493,26 @@ static void ItemStorage_ProcessInput(u8 taskId)
         }
         else // the page cursor is at the top. but we may not be at the top of the true index list, so do another check.
         {
-            if (ITEMS_ABOVE_TOP == 0) // did the cursor not move due to being at the top of the list?
+            if (tItemsAbove == 0) // did the cursor not move due to being at the top of the list?
                 return;
 
             PlaySE(SE_SELECT);
-            ITEMS_ABOVE_TOP--;
+            tItemsAbove--;
             ItemStorage_DrawBothListAndDescription(taskId);
 
-            if (SWITCH_MODE_ACTIVE != FALSE)
+            if (tSwitchModeActive != FALSE)
                 Menu_MoveCursor(0); // don't move the cursor. it's at the top of the page index, but not the true index.
         }
     }
     else if (JOY_REPEAT(DPAD_DOWN)) // _0813A306
     {
-        if(PAGE_INDEX != NUM_PAGE_ITEMS - 1)
+        if(tCursorPos != tPageItems - 1)
         {
             PlaySE(SE_SELECT);
-            PAGE_INDEX = Menu_MoveCursor(1);
-            trueIndex = ITEMS_ABOVE_TOP + PAGE_INDEX;
+            tCursorPos = Menu_MoveCursor(1);
+            trueIndex = tItemsAbove + tCursorPos;
 
-            if(SWITCH_MODE_ACTIVE != FALSE)
+            if(tSwitchModeActive != FALSE)
                 return;
 
             if (trueIndex == tUsedSlots)
@@ -509,25 +520,25 @@ static void ItemStorage_ProcessInput(u8 taskId)
             else
                 ItemStorage_PrintItemPcResponse(gSaveBlock1.pcItems[trueIndex].itemId);
         }
-        else if(ITEMS_ABOVE_TOP + PAGE_INDEX != tUsedSlots)
+        else if(tItemsAbove + tCursorPos != tUsedSlots)
         {
             PlaySE(SE_SELECT);
-            ITEMS_ABOVE_TOP++;
+            tItemsAbove++;
             ItemStorage_DrawBothListAndDescription(taskId);
 
-            if (SWITCH_MODE_ACTIVE != FALSE)
+            if (tSwitchModeActive != FALSE)
                 Menu_MoveCursor(0);
         }
     }
     else if (JOY_NEW(SELECT_BUTTON)) // _0813A3A0
     {
-        if (SWITCH_MODE_ACTIVE == FALSE)
+        if (tSwitchModeActive == FALSE)
         {
-            if (PAGE_INDEX + ITEMS_ABOVE_TOP != tUsedSlots) // you cannot swap the Cancel button.
+            if (tCursorPos + tItemsAbove != tUsedSlots) // you cannot swap the Cancel button.
             {
                 PlaySE(SE_SELECT);
-                SWITCH_MODE_ACTIVE = TRUE;
-                SWAP_ITEM_INDEX = ITEMS_ABOVE_TOP + PAGE_INDEX;
+                tSwitchModeActive = TRUE;
+                tSwapItemIndex = tItemsAbove + tCursorPos;
                 ItemStorage_PrintItemPcResponse(MSG_SWITCH_WHICH_ITEM);
             }
             // _0813A3DC
@@ -543,9 +554,9 @@ static void ItemStorage_ProcessInput(u8 taskId)
     else if (JOY_NEW(A_BUTTON))
     {
         PlaySE(SE_SELECT);
-        if(SWITCH_MODE_ACTIVE == FALSE)
+        if(tSwitchModeActive == FALSE)
         {
-            if(ITEMS_ABOVE_TOP + PAGE_INDEX != tUsedSlots)
+            if(tItemsAbove + tCursorPos != tUsedSlots)
             {
                 ItemStorage_DoItemAction(taskId);
             }
@@ -563,7 +574,7 @@ static void ItemStorage_ProcessInput(u8 taskId)
     else if (JOY_NEW(B_BUTTON))
     {
         PlaySE(SE_SELECT);
-        if(SWITCH_MODE_ACTIVE == FALSE)
+        if(tSwitchModeActive == FALSE)
         {
             Menu_DestroyCursor();
             ItemStorage_ExitItemList(taskId);
@@ -583,19 +594,19 @@ static void ItemStorage_ExitItemList(u8 taskId)
     DestroyScrollIndicatorArrow(SCROLL_ARROW_DOWN);
     Menu_EraseWindowRect(0, 0, 29, 19);
     Menu_DisplayDialogueFrame();
-    InitItemStorageMenu(gTasks[taskId].CURRENT_ITEM_STORAGE_MENU);
+    InitItemStorageMenu(gTasks[taskId].tStorageMenu);
     gTasks[taskId].func = ItemStorageMenuProcessInput;
 }
 
 static void ItemStorage_DoItemAction(u8 taskId)
 {
     s16 *data = gTasks[taskId].data;
-    u8 trueIndex = PAGE_INDEX + ITEMS_ABOVE_TOP;
+    u8 trueIndex = tCursorPos + tItemsAbove;
 
     PauseScrollIndicatorArrow(SCROLL_ARROW_UP);
     PauseScrollIndicatorArrow(SCROLL_ARROW_DOWN);
 
-    if(CURRENT_ITEM_STORAGE_MENU == MENU_WITHDRAW)
+    if(tStorageMenu == MENU_WITHDRAW)
     {
         if(gSaveBlock1.pcItems[trueIndex].quantity == 1)
         {
@@ -627,7 +638,7 @@ static void ItemStorage_DoItemAction(u8 taskId)
 static void ItemStorage_HandleQuantityRolling(u8 taskId)
 {
     s16 *data = gTasks[taskId].data;
-    u8 trueIndex = PAGE_INDEX + ITEMS_ABOVE_TOP;
+    u8 trueIndex = tCursorPos + tItemsAbove;
 
     if (JOY_REPEAT(DPAD_UP))
     {
@@ -670,7 +681,7 @@ static void ItemStorage_HandleQuantityRolling(u8 taskId)
         PlaySE(SE_SELECT);
         Menu_EraseWindowRect(6, 6, 0xD, 0xB);
 
-        if(CURRENT_ITEM_STORAGE_MENU == MENU_WITHDRAW)
+        if(tStorageMenu == MENU_WITHDRAW)
             ItemStorage_DoItemWithdraw(taskId);
         else
             ItemStorage_DoItemToss(taskId);
@@ -681,7 +692,7 @@ static void ItemStorage_HandleQuantityRolling(u8 taskId)
         Menu_EraseWindowRect(6, 6, 0xD, 0xB);
         StartScrollIndicatorArrow(SCROLL_ARROW_UP);
         StartScrollIndicatorArrow(SCROLL_ARROW_DOWN);
-        ItemStorage_PrintItemPcResponse(gSaveBlock1.pcItems[ITEMS_ABOVE_TOP + PAGE_INDEX].itemId); // why not use trueIndex?
+        ItemStorage_PrintItemPcResponse(gSaveBlock1.pcItems[tItemsAbove + tCursorPos].itemId); // why not use trueIndex?
         gTasks[taskId].func = ItemStorage_ProcessInput;
     }
 }
@@ -689,7 +700,7 @@ static void ItemStorage_HandleQuantityRolling(u8 taskId)
 static void ItemStorage_DoItemWithdraw(u8 taskId)
 {
     s16 *data = gTasks[taskId].data;
-    u8 trueIndex = PAGE_INDEX + ITEMS_ABOVE_TOP;
+    u8 trueIndex = tCursorPos + tItemsAbove;
 
     if(AddBagItem(gSaveBlock1.pcItems[trueIndex].itemId, tQuantity) == TRUE) // add item works.
     {
@@ -709,7 +720,7 @@ static void ItemStorage_DoItemWithdraw(u8 taskId)
 static void ItemStorage_DoItemToss(u8 taskId)
 {
     s16 *data = gTasks[taskId].data;
-    u8 pos = PAGE_INDEX + ITEMS_ABOVE_TOP;
+    u8 pos = tCursorPos + tItemsAbove;
 
     if (!GetItemImportance(gSaveBlock1.pcItems[pos].itemId))
     {
@@ -739,10 +750,10 @@ static void ItemStorage_TossItemNo(u8 taskId)
     s16 *data = gTasks[taskId].data;
 
     Menu_EraseWindowRect(0x6, 0x6, 0xD, 0xB);
-    InitMenu(0, 16, 2, NUM_PAGE_ITEMS, PAGE_INDEX, 0xD);
+    InitMenu(0, 16, 2, tPageItems, tCursorPos, 0xD);
     StartScrollIndicatorArrow(SCROLL_ARROW_UP);
     StartScrollIndicatorArrow(SCROLL_ARROW_DOWN);
-    ItemStorage_PrintItemPcResponse(gSaveBlock1.pcItems[ITEMS_ABOVE_TOP + PAGE_INDEX].itemId);
+    ItemStorage_PrintItemPcResponse(gSaveBlock1.pcItems[tItemsAbove + tCursorPos].itemId);
     gTasks[taskId].func = ItemStorage_ProcessInput;
 }
 
@@ -753,16 +764,16 @@ static void ItemStorage_HandleRemoveItem(u8 taskId)
 
     if (JOY_NEW(A_BUTTON) || gMain.newKeys == B_BUTTON)
     {
-        RemovePCItem(PAGE_INDEX + ITEMS_ABOVE_TOP, tQuantity);
+        RemovePCItem(tCursorPos + tItemsAbove, tQuantity);
         oldNumItems = tUsedSlots;
         tUsedSlots = CountUsedPCItemSlots();
 
-        if(oldNumItems != tUsedSlots && oldNumItems < NUM_PAGE_ITEMS + ITEMS_ABOVE_TOP && ITEMS_ABOVE_TOP != 0)
-            ITEMS_ABOVE_TOP--;
+        if(oldNumItems != tUsedSlots && oldNumItems < tPageItems + tItemsAbove && tItemsAbove != 0)
+            tItemsAbove--;
 
         SetPlayerPCListCount(taskId);
         ItemStorage_ReturnToListInput(taskId);
-        InitMenu(0, 16, 2, NUM_PAGE_ITEMS, PAGE_INDEX, 0xD);
+        InitMenu(0, 16, 2, tPageItems, tCursorPos, 0xD);
     }
 }
 
@@ -772,7 +783,7 @@ static void ItemStorage_HandleErrorMessageInput(u8 taskId)
 
     if (JOY_NEW(A_BUTTON) || gMain.newKeys == B_BUTTON)
     {
-        ItemStorage_PrintItemPcResponse(gSaveBlock1.pcItems[ITEMS_ABOVE_TOP + PAGE_INDEX].itemId);
+        ItemStorage_PrintItemPcResponse(gSaveBlock1.pcItems[tItemsAbove + tCursorPos].itemId);
         StartScrollIndicatorArrow(SCROLL_ARROW_UP);
         StartScrollIndicatorArrow(SCROLL_ARROW_DOWN);
         gTasks[taskId].func = ItemStorage_ProcessInput;
@@ -791,14 +802,14 @@ static void ItemStorage_ReturnToListInput(u8 taskId)
 static void ItemStorage_FinishItemSwap(u8 taskId, bool8 canceled)
 {
     s16 *data = gTasks[taskId].data;
-    u8 trueIndex = ITEMS_ABOVE_TOP + PAGE_INDEX;
+    u8 trueIndex = tItemsAbove + tCursorPos;
 
-    SWITCH_MODE_ACTIVE = FALSE;
+    tSwitchModeActive = FALSE;
 
-    if((u8)tUsedSlots > trueIndex && (u8)SWAP_ITEM_INDEX != trueIndex && canceled == FALSE)
+    if((u8)tUsedSlots > trueIndex && (u8)tSwapItemIndex != trueIndex && canceled == FALSE)
     {
         struct ItemSlot itemSlot;
-        SWAP(gSaveBlock1.pcItems[SWAP_ITEM_INDEX], gSaveBlock1.pcItems[trueIndex], itemSlot);
+        SWAP(gSaveBlock1.pcItems[tSwapItemIndex], gSaveBlock1.pcItems[trueIndex], itemSlot);
         return;
     }
     else if(trueIndex == tUsedSlots)
@@ -820,9 +831,9 @@ static void ItemStorage_FinishItemSwap(u8 taskId, bool8 canceled)
     without bringing the relevent debug menus back. The commented out line is intentionally left in below to show
     what it may have looked like.
     */
-    if(SWAP_ITEM_INDEX - ITEMS_ABOVE_TOP <= 0) { // this check is arbitrary and used to generate the correct assembly using the subtraction, which is what matters. the 0 check doesn't.
-        //gSaveBlock1.pcItems[SWAP_ITEM_INDEX].quantity += 100;
-        gSaveBlock1.pcItems[SWAP_ITEM_INDEX].quantity += 0; // do not enforce item cap.
+    if(tSwapItemIndex - tItemsAbove <= 0) { // this check is arbitrary and used to generate the correct assembly using the subtraction, which is what matters. the 0 check doesn't.
+        //gSaveBlock1.pcItems[tSwapItemIndex].quantity += 100;
+        gSaveBlock1.pcItems[tSwapItemIndex].quantity += 0; // do not enforce item cap.
     }
 }
 
@@ -880,9 +891,9 @@ static void ItemStorage_DrawItemList(u8 taskId)
     u16 i;
     u16 yCoord = 0;
 
-    for (i = ITEMS_ABOVE_TOP; i < ITEMS_ABOVE_TOP + NUM_PAGE_ITEMS; i++)
+    for (i = tItemsAbove; i < tItemsAbove + tPageItems; i++)
     {
-        yCoord = (i - ITEMS_ABOVE_TOP) * 2;
+        yCoord = (i - tItemsAbove) * 2;
 
         if (i == tUsedSlots)
         {
@@ -893,7 +904,7 @@ static void ItemStorage_DrawItemList(u8 taskId)
         {
             isSwapSelected = 0;
 
-            if (SWITCH_MODE_ACTIVE != FALSE && i == SWAP_ITEM_INDEX)
+            if (tSwitchModeActive != FALSE && i == tSwapItemIndex)
                 isSwapSelected = 1;
 
             switch (GetPocketByItemId(gSaveBlock1.pcItems[i].itemId) - 1)
@@ -913,15 +924,15 @@ static void ItemStorage_DrawItemList(u8 taskId)
         }
     }
 
-    if (i - ITEMS_ABOVE_TOP < 8)
+    if (i - tItemsAbove < 8)
         Menu_BlankWindowRect(16, yCoord + 4, 0x1C, 0x12);
 
-    if (ITEMS_ABOVE_TOP != 0)
+    if (tItemsAbove != 0)
         CreateScrollIndicatorArrow(SCROLL_ARROW_UP, 0xB8, 8);
     else
         DestroyScrollIndicatorArrow(SCROLL_ARROW_UP);
 
-    if (ITEMS_ABOVE_TOP + NUM_PAGE_ITEMS <= tUsedSlots)
+    if (tItemsAbove + tPageItems <= tUsedSlots)
         CreateScrollIndicatorArrow(SCROLL_ARROW_DOWN, 0xB8, 0x98);
     else
         DestroyScrollIndicatorArrow(SCROLL_ARROW_DOWN);
@@ -971,11 +982,11 @@ static void ItemStorage_PrintItemPcResponse(u16 itemId)
 static void ItemStorage_DrawBothListAndDescription(u8 taskId)
 {
     s16 *data = gTasks[taskId].data;
-    s16 trueIndex = ITEMS_ABOVE_TOP + PAGE_INDEX;
+    s16 trueIndex = tItemsAbove + tCursorPos;
 
     ItemStorage_DrawItemList(taskId);
 
-    if(SWITCH_MODE_ACTIVE == FALSE)
+    if(tSwitchModeActive == FALSE)
     {
         if(trueIndex == tUsedSlots)
             ItemStorage_PrintItemPcResponse(MSG_GO_BACK_TO_PREV);
@@ -997,7 +1008,7 @@ static void ItemStorage_CreateListMenu(u8 taskId, u8 var)
     ItemStorage_PrintItemPcResponse(gSaveBlock1.pcItems[0].itemId);
     Menu_PrintText(sItemStorage_MenuActions[var].text, 1, 1);
     ItemStorage_DrawItemList(taskId);
-    InitMenu(0, 0x10, 2, NUM_PAGE_ITEMS, PAGE_INDEX, 0xD);
+    InitMenu(0, 0x10, 2, tPageItems, tCursorPos, 0xD);
 }
 
 static void ItemStorage_LoadPalette(void)
@@ -1046,11 +1057,11 @@ static void Mailbox_DrawMailList(u8 taskId) // taskId is unused
     u16 yCoord = 0;
     u16 i;
 
-    for (i = eMailboxInfo.itemsAbove; i < eMailboxInfo.itemsAbove + eMailboxInfo.pageItems; i++)
+    for (i = gPlayerPCItemPageInfo.itemsAbove; i < gPlayerPCItemPageInfo.itemsAbove + gPlayerPCItemPageInfo.pageItems; i++)
     {
-        yCoord = (i - eMailboxInfo.itemsAbove) * 2;
+        yCoord = (i - gPlayerPCItemPageInfo.itemsAbove) * 2;
         Menu_BlankWindowRect(0x15, yCoord + 2, 0x1C, yCoord + 3);
-        if (i == eMailboxInfo.count)
+        if (i == gPlayerPCItemPageInfo.count)
         {
             Menu_PrintText(gText_Cancel2, 0x15, yCoord + 2);
             break;
@@ -1063,15 +1074,15 @@ static void Mailbox_DrawMailList(u8 taskId) // taskId is unused
         }
     }
 
-    if (i - eMailboxInfo.itemsAbove != 8)
+    if (i - gPlayerPCItemPageInfo.itemsAbove != 8)
         Menu_BlankWindowRect(0x15, yCoord + 4, 0x1C, 0x12);
 
-    if (eMailboxInfo.itemsAbove != 0)
+    if (gPlayerPCItemPageInfo.itemsAbove != 0)
         CreateScrollIndicatorArrow(SCROLL_ARROW_UP, 0xC8, 8);
     else
         DestroyScrollIndicatorArrow(SCROLL_ARROW_UP);
 
-    if (eMailboxInfo.itemsAbove + eMailboxInfo.pageItems <= eMailboxInfo.count)
+    if (gPlayerPCItemPageInfo.itemsAbove + gPlayerPCItemPageInfo.pageItems <= gPlayerPCItemPageInfo.count)
         CreateScrollIndicatorArrow(SCROLL_ARROW_DOWN, 0xC8, 0x98);
     else
         DestroyScrollIndicatorArrow(SCROLL_ARROW_DOWN);
@@ -1086,7 +1097,7 @@ static void Mailbox_DrawMailboxMenu(u8 taskId)
     Menu_PrintText(gText_Mailbox, 1, 1);
     Menu_DrawStdWindowFrame(0x14, 0, 0x1D, 0x13);
     Mailbox_DrawMailList(taskId);
-    InitMenu(0, 0x15, 2, eMailboxInfo.pageItems, eMailboxInfo.cursorPos, 8);
+    InitMenu(0, 0x15, 2, gPlayerPCItemPageInfo.pageItems, gPlayerPCItemPageInfo.cursorPos, 8);
 }
 
 // Mailbox_ProcessInput
@@ -1096,29 +1107,29 @@ static void Mailbox_ProcessInput(u8 taskId)
     {
         if (JOY_REPEAT(DPAD_UP))
         {
-            if(eMailboxInfo.cursorPos != 0)
+            if(gPlayerPCItemPageInfo.cursorPos != 0)
             {
                 PlaySE(SE_SELECT);
-                eMailboxInfo.cursorPos = Menu_MoveCursor(-1);
+                gPlayerPCItemPageInfo.cursorPos = Menu_MoveCursor(-1);
             }
-            else if(eMailboxInfo.itemsAbove != 0)
+            else if(gPlayerPCItemPageInfo.itemsAbove != 0)
             {
                 PlaySE(SE_SELECT);
-                eMailboxInfo.itemsAbove--;
+                gPlayerPCItemPageInfo.itemsAbove--;
                 Mailbox_DrawMailList(taskId);
             }
         }
         else if (JOY_REPEAT(DPAD_DOWN))
         {
-            if(eMailboxInfo.cursorPos != eMailboxInfo.pageItems - 1)
+            if(gPlayerPCItemPageInfo.cursorPos != gPlayerPCItemPageInfo.pageItems - 1)
             {
                 PlaySE(SE_SELECT);
-                eMailboxInfo.cursorPos = Menu_MoveCursor(1);
+                gPlayerPCItemPageInfo.cursorPos = Menu_MoveCursor(1);
             }
-            else if(eMailboxInfo.itemsAbove + eMailboxInfo.cursorPos != eMailboxInfo.count)
+            else if(gPlayerPCItemPageInfo.itemsAbove + gPlayerPCItemPageInfo.cursorPos != gPlayerPCItemPageInfo.count)
             {
                 PlaySE(SE_SELECT);
-                eMailboxInfo.itemsAbove++;
+                gPlayerPCItemPageInfo.itemsAbove++;
                 Mailbox_DrawMailList(taskId);
             }
         }
@@ -1127,7 +1138,7 @@ static void Mailbox_ProcessInput(u8 taskId)
             Menu_DestroyCursor();
             PlaySE(SE_SELECT);
 
-            if(eMailboxInfo.itemsAbove + eMailboxInfo.cursorPos == eMailboxInfo.count)
+            if(gPlayerPCItemPageInfo.itemsAbove + gPlayerPCItemPageInfo.cursorPos == gPlayerPCItemPageInfo.count)
             {
                 Mailbox_TurnOff(taskId);
             }
@@ -1156,7 +1167,7 @@ static void Mailbox_CloseScrollIndicators(void)
 static void Mailbox_PrintWhatToDoWithPlayerMailText(u8 taskId)
 {
     Menu_EraseWindowRect(0, 0, 0x1D, 0x13);
-    StringCopy(gStringVar1, gSaveBlock1.mail[eMailboxInfo.itemsAbove + PARTY_SIZE + eMailboxInfo.cursorPos].playerName);
+    StringCopy(gStringVar1, gSaveBlock1.mail[gPlayerPCItemPageInfo.itemsAbove + PARTY_SIZE + gPlayerPCItemPageInfo.cursorPos].playerName);
     ConvertInternationalPlayerName(gStringVar1);
     StringExpandPlaceholders(gStringVar4, gText_WhatToDoWithVar1sMail);
     DisplayItemMessageOnField(taskId, gStringVar4, Mailbox_PrintMailOptions, 0);
@@ -1216,7 +1227,7 @@ static void Mailbox_FadeAndReadMail(u8 taskId)
 {
     if(!gPaletteFade.active)
     {
-        ReadMail(&gSaveBlock1.mail[eMailboxInfo.itemsAbove + PARTY_SIZE + eMailboxInfo.cursorPos], Mailbox_ReturnToFieldFromReadMail, TRUE);
+        ReadMail(&gSaveBlock1.mail[gPlayerPCItemPageInfo.itemsAbove + PARTY_SIZE + gPlayerPCItemPageInfo.cursorPos], Mailbox_ReturnToFieldFromReadMail, TRUE);
         DestroyTask(taskId);
     }
 }
@@ -1257,7 +1268,7 @@ static void Mailbox_AskConfirmMoveToBag(u8 taskId)
 
 static void Mailbox_DoMailMoveToBag(u8 taskId)
 {
-    struct Mail *mail = &gSaveBlock1.mail[eMailboxInfo.itemsAbove + PARTY_SIZE + eMailboxInfo.cursorPos];
+    struct Mail *mail = &gSaveBlock1.mail[gPlayerPCItemPageInfo.itemsAbove + PARTY_SIZE + gPlayerPCItemPageInfo.cursorPos];
 
     Menu_EraseWindowRect(0x14, 8, 0x1A, 0xD);
 
@@ -1271,10 +1282,10 @@ static void Mailbox_DoMailMoveToBag(u8 taskId)
         ClearMail(mail);
         Mailbox_CompactMailList();
 
-        eMailboxInfo.count--;
+        gPlayerPCItemPageInfo.count--;
 
-        if(eMailboxInfo.count < eMailboxInfo.pageItems + eMailboxInfo.itemsAbove && eMailboxInfo.itemsAbove != 0)
-            eMailboxInfo.itemsAbove--;
+        if(gPlayerPCItemPageInfo.count < gPlayerPCItemPageInfo.pageItems + gPlayerPCItemPageInfo.itemsAbove && gPlayerPCItemPageInfo.itemsAbove != 0)
+            gPlayerPCItemPageInfo.itemsAbove--;
 
         SetPlayerPCListCount(taskId);
     }
@@ -1310,13 +1321,13 @@ static void Mailbox_DoGiveMailPokeMenu(u8 taskId) // Mailbox_DoGiveMailPokeMenu
 static void Mailbox_UpdateMailListAfterDeposit(void)
 {
     u8 taskId = CreateTask(Mailbox_HandleReturnToProcessInput, 0);
-    u8 prevCount = eMailboxInfo.count;
+    u8 prevCount = gPlayerPCItemPageInfo.count;
 
-    eMailboxInfo.count = GetMailboxMailCount();
+    gPlayerPCItemPageInfo.count = GetMailboxMailCount();
     Mailbox_CompactMailList();
 
-    if(prevCount != eMailboxInfo.count && eMailboxInfo.count < eMailboxInfo.pageItems + eMailboxInfo.itemsAbove && eMailboxInfo.itemsAbove != 0) // did the count update?
-        eMailboxInfo.itemsAbove--;
+    if(prevCount != gPlayerPCItemPageInfo.count && gPlayerPCItemPageInfo.count < gPlayerPCItemPageInfo.pageItems + gPlayerPCItemPageInfo.itemsAbove && gPlayerPCItemPageInfo.itemsAbove != 0) // did the count update?
+        gPlayerPCItemPageInfo.itemsAbove--;
 
     SetPlayerPCListCount(taskId);
     Mailbox_DrawMailboxMenu(taskId);
