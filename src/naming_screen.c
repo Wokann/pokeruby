@@ -1776,7 +1776,7 @@ static void SaveInputText(void)
 static void DisplaySentToPCMessage(void)
 {
     StringCopy(gStringVar1, sNamingScreen->destBuffer);
-    StringExpandPlaceholders(gStringVar4, gOtherText_SentToPC);
+    StringExpandPlaceholders(gStringVar4, gText_PkmnSentToPC);
     BasicInitMenuWindow(&gNamingScreenWindowTemplate);
     Menu_DisplayDialogueFrame();
     MenuPrintMessageDefaultCoords(gStringVar4);

@@ -3165,7 +3165,7 @@ void Task_AnimatePartyMenuHpRestore(u8 taskId)
         if (gTasks[taskId].data[14] == 0)
             StringExpandPlaceholders(gStringVar4, gText_PkmnHPRestoredByVar2);
         else
-            StringExpandPlaceholders(gStringVar4, gOtherText_RegainedHealth);
+            StringExpandPlaceholders(gStringVar4, gText_PkmnRegainhedHealth);
         UpdatePartyMonHPBar(GetMonIconSpriteId(gPartyMenu.menuTaskId, gPartyMenu.primarySelectedMonIndex), gPartyMenu.pokemon);
         DrawPartyMenuMonBackgroundAt(&sPartyMenuMonBackgroundCoords[IsDoubleBattle() * (PARTY_SIZE * 2) + gPartyMenu.primarySelectedMonIndex * 2], 7);
         ePartyMenu2.backgroundRedrawState = 2;

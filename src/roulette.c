@@ -2305,7 +2305,7 @@ static void Task_PrintRouletteEntryMsg(u8 taskId)
 {
     s32 minBet;
     ConvertIntToDecimalStringN(gStringVar1, gTasks[taskId].tCoins, STR_CONV_MODE_RIGHT_ALIGN, 4);
-    StringExpandPlaceholders(gStringVar4, gOtherText_Coins);
+    StringExpandPlaceholders(gStringVar4, gText_RouletteCoins);
     Menu_DrawStdWindowFrame(0, 0, 9, 3);
     MenuPrint_RightAligned(gStringVar4, 9, 1);
     minBet = sTableMinBets[GET_MIN_BET_ID(gSpecialVar_0x8004)];
@@ -2361,7 +2361,7 @@ void Task_RouletteDebugSetCoins(u8 taskId)
         StringExpandPlaceholders(gStringVar4, coinText);
         Menu_PrintText(gStringVar4, 2, 1);
 #else
-        StringExpandPlaceholders(gStringVar4, gOtherText_Coins);
+        StringExpandPlaceholders(gStringVar4, gText_RouletteCoins);
         MenuPrint_RightAligned(gStringVar4, 9, 1);
 #endif
     }
@@ -2375,7 +2375,7 @@ void Task_RouletteDebugSetCoins(u8 taskId)
         StringExpandPlaceholders(gStringVar4, coinText);
         Menu_PrintText(gStringVar4, 2, 1);
 #else
-        StringExpandPlaceholders(gStringVar4, gOtherText_Coins);
+        StringExpandPlaceholders(gStringVar4, gText_RouletteCoins);
         MenuPrint_RightAligned(gStringVar4, 9, 1);
 #endif
     }
@@ -2389,7 +2389,7 @@ void Task_RouletteDebugSetCoins(u8 taskId)
         StringExpandPlaceholders(gStringVar4, coinText);
         Menu_PrintText(gStringVar4, 2, 1);
 #else
-        StringExpandPlaceholders(gStringVar4, gOtherText_Coins);
+        StringExpandPlaceholders(gStringVar4, gText_RouletteCoins);
         MenuPrint_RightAligned(gStringVar4, 9, 1);
 #endif
     }
@@ -2403,7 +2403,7 @@ void Task_RouletteDebugSetCoins(u8 taskId)
         StringExpandPlaceholders(gStringVar4, coinText);
         Menu_PrintText(gStringVar4, 2, 1);
 #else
-        StringExpandPlaceholders(gStringVar4, gOtherText_Coins);
+        StringExpandPlaceholders(gStringVar4, gText_RouletteCoins);
         MenuPrint_RightAligned(gStringVar4, 9, 1);
 #endif
     }
@@ -2416,7 +2416,7 @@ void Task_RouletteDebugSetCoins(u8 taskId)
         StringExpandPlaceholders(gStringVar4, coinText);
         Menu_PrintText(gStringVar4, 2, 1);
 #else
-        StringExpandPlaceholders(gStringVar4, gOtherText_Coins);
+        StringExpandPlaceholders(gStringVar4, gText_RouletteCoins);
         MenuPrint_RightAligned(gStringVar4, 9, 1);
 #endif
         gRouletteDebugForceBallStuck = 0;
@@ -2430,7 +2430,7 @@ void Task_RouletteDebugSetCoins(u8 taskId)
         StringExpandPlaceholders(gStringVar4, coinText);
         Menu_PrintText(gStringVar4, 2, 1);
 #else
-        StringExpandPlaceholders(gStringVar4, gOtherText_Coins);
+        StringExpandPlaceholders(gStringVar4, gText_RouletteCoins);
         MenuPrint_RightAligned(gStringVar4, 9, 1);
 #endif
         gRouletteDebugForceBallStuck = 1;
@@ -2443,7 +2443,7 @@ void Task_RouletteDebugInit(u8 taskId)
     if (Random() & 1)
         gSpecialVar_0x8004 |= 128;
     ConvertIntToDecimalStringN(gStringVar1, gTasks[taskId].data[13], 1, 4);
-    StringExpandPlaceholders(gStringVar4, gOtherText_Coins);
+    StringExpandPlaceholders(gStringVar4, gText_RouletteCoins);
     Menu_DrawStdWindowFrame(0, 0, 9, 3);
 #if (ENGLISH && REVISION == 0)
     Menu_PrintText(gStringVar4, 2, 1);

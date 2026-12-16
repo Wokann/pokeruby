@@ -263,7 +263,7 @@ extern const u8 gText_TwoDashes[];
 extern const u8 gText_ThreeDashes[];
 extern const u8 gText_MaleSymbol[];
 extern const u8 gText_FemaleSymbol[];
-extern const u8 gOtherText_Lv[];
+extern const u8 gText_Lv[];
 extern const u8 gText_PlusSymbol[];
 extern const u8 gText_GoBackPrevMenu[];
 extern const u8 gText_WhatWouldYouLike[];
@@ -277,8 +277,8 @@ extern const u8 gText_TheField[];
 extern const u8 gText_TheBattle[];
 extern const u8 gText_ThePokemonList[];
 extern const u8 gText_TheShop[];
-extern const u8 OtherText_TheField[];
-extern const u8 OtherText_TheField2[];
+extern const u8 gText_TheField2[];
+extern const u8 gText_TheField3[];
 extern const u8 gText_ThePC[];
 
 extern const u8 *const gBagMenu_ReturnToStrings[7];
@@ -409,7 +409,7 @@ extern const u8 gText_PkmnHasNoEnergy[];
 extern const u8 gText_CantSwitchWithAlly[];
 extern const u8 gText_EggCantBattle[];
 extern const u8 gText_CantUseUntilNewBadge[];
-extern const u8 gOtherText_NoMoreThreePoke[];
+extern const u8 gText_NoMoreThanThreePkmnMayEnter[];
 extern const u8 gText_SendMailToPC[];
 extern const u8 gText_MailSentToPC[];
 extern const u8 gText_PCMailboxFull[];
@@ -439,7 +439,7 @@ extern const u8 gText_PkmnWokeUp2[];
 extern const u8 gText_PkmnBurnHealed[];
 extern const u8 gText_PkmnThawedOut[];
 extern const u8 gText_PPWasRestored[];
-extern const u8 gOtherText_RegainedHealth[];
+extern const u8 gText_PkmnRegainhedHealth[];
 extern const u8 gText_PkmnBecameHealthy[];
 extern const u8 gText_MovesPPIncreased[];
 extern const u8 gText_PkmnElevatedToLvVar2[];
@@ -484,7 +484,7 @@ extern const u8 gText_ExpPoints[];
 extern const u8 gText_NextLv[];
 extern const u8 gText_Ribbons00[];
 
-extern const u8 OtherText_Event[];
+extern const u8 gText_Event[];
 extern const u8 gText_Switch[];
 extern const u8 gText_PkmnInfo[];
 extern const u8 gText_PkmnSkills[];
@@ -597,7 +597,7 @@ extern const u8 gContestPaintingCute2Suffix[];
 extern const u8 gContestPaintingCute3Prefix[];
 extern const u8 gContestPaintingCute3Suffix[];
 extern const u8 gContestPaintingSmart1Prefix[];
-extern const u8 OtherText_Terminator14[];
+extern const u8 gText_EmptyString14[];
 extern const u8 gContestPaintingSmart2Prefix[];
 extern const u8 gContestPaintingSmartSharedSuffix[];
 extern const u8 gContestPaintingSmart3Prefix[];
@@ -898,10 +898,10 @@ extern const u8 gText_NatureSlash[];
 extern const u8 gText_InParty[];
 extern const u8 gText_Number2[];
 extern const u8 gText_Ribbons[];
-extern const u8 OtherText_MakeProfilePage1[];
-extern const u8 OtherText_MakeProfilePage2[];
+extern const u8 gText_MakeYourProfileByCombining[];
+extern const u8 gText_FourWordsOrPhrases[];
 extern const u8 gText_CombineSixWordsOrPhrases[];
-extern const u8 OtherText_MakeMessagePage2[];
+extern const u8 gText_MaxTwo12LetterPhrasesPerLine[];
 extern const u8 gText_FindWordsThatDescribeYour[];
 extern const u8 gText_FeelingsRightNow[];
 extern const u8 gText_WithFourPhrases[];
@@ -922,7 +922,7 @@ extern const u8 gText_AndMakeATrendySaying[];
 extern const u8 gText_TheTrendySaying[];
 extern const u8 gText_IsAsShownOkay[];
 extern const u8 gText_CombineTwoWordsOrPhrases2[];
-extern const u8 OtherText_HipsterPage2[];
+extern const u8 gText_ToTeachHerAGoodSaying[];
 
 extern const u8 gText_AllTextBeingEditedWill[];
 extern const u8 gText_BeDeletedThatOkay[];
@@ -932,7 +932,7 @@ extern const u8 gText_IsThatOkay[];
 extern const u8 gText_PleaseEnterPhraseOrWord[];
 extern const u8 gText_EntireTextCantBeDeleted[];
 extern const u8 gText_OnlyOnePhrase[];
-extern const u8 gOtherText_OriginalSongRestored[];
+extern const u8 gText_OriginalSongWillBeUsed[];
 extern const u8 gText_ThatsTrendyAlready[];
 extern const u8 gText_CombineTwoWordsOrPhrases3[];
 extern const u8 gText_QuitGivingInfo[];
@@ -1130,7 +1130,7 @@ extern const u8 gText_PeculiarEggTrade[];
 extern const u8 gText_EggFromHotSprings[];
 
 // ???
-extern const u8 gOtherText_TopSpeed[];
+extern const u8 gText_TopSpeed[];
 
 // trade
 extern const u8 sText_Cancel[];
@@ -1152,15 +1152,15 @@ extern const u8 gText_TradeMovesEmpty[];
 extern const u8 sText_FourQuestionMarks[];
 
 // trainer_card
-extern const u8 gOtherText_TrainersTrainerCard[];
-extern const u8 gOtherText_Boy[];
-extern const u8 gOtherText_Girl[];
+extern const u8 gText_PlayersTrainerCard[];
+extern const u8 gText_TrainerCardBoy[];
+extern const u8 gText_TrainerCardGirl[];
 
 // naming_screen
-extern const u8 gOtherText_SentToPC[];
+extern const u8 gText_PkmnSentToPC[];
 
 // roulette
-extern const u8 gOtherText_Coins[];
+extern const u8 gText_RouletteCoins[];
 
 // battle_records
 extern const u8 sText_DashesNoPlayer[];
@@ -1235,12 +1235,12 @@ extern const u8 gText_PokedexDiploma[];
 
 // berry_blender
 extern const u8 gText_BerryBlenderYesNo[];
-extern const u8 gOtherText_LinkNotFound[];
+extern const u8 gText_LinkPartnerNotFound[];
 extern const u8 sText_BerryBlenderStart[];
 extern const u8 sText_WasMade[];
 extern const u8 sText_PressAToStart[];
 extern const u8 sText_PleaseWaitAWhile[];
-extern const u8 gOtherText_LinkStandby3[];
+extern const u8 gText_BerryBlenderLinkStandby[];
 extern const u8 sText_WouldLikeToBlendAnotherBerry[];
 extern const u8 sText_RunOutOfBerriesForBlending[];
 extern const u8 sText_YourPokeblockCaseIsFull[];

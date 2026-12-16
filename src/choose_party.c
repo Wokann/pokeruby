@@ -474,7 +474,7 @@ static void CursorCb_Enter(u8 taskId)
     Menu_EraseWindowRect(20, 10, 29, 19);
     Menu_DestroyCursor();
     PartyMenuEraseMsgBoxAndFrame();
-    DisplayPartyMenuMessage(gOtherText_NoMoreThreePoke, TRUE);
+    DisplayPartyMenuMessage(gText_NoMoreThanThreePkmnMayEnter, TRUE);
     gTasks[taskId].func = Task_WaitBattleTowerPartyFullMessage;
 }
 
