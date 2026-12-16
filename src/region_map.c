@@ -12,7 +12,6 @@
 #include "menu.h"
 #include "palette.h"
 #include "party_menu.h"
-#include "pokemon_menu.h"
 #include "region_map.h"
 #include "overworld.h"
 #include "secret_base.h"

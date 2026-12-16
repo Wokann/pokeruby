@@ -5,7 +5,6 @@
 #include "main.h"
 #include "palette.h"
 #include "party_menu.h"
-#include "pokemon_menu.h"
 #include "overworld.h"
 #include "fldeff.h"
 #include "script.h"

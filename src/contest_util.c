@@ -34,7 +34,6 @@
 #include "util.h"
 #include "script_pokemon_util.h"
 #include "berry.h"
-#include "choose_party.h"
 #include "constants/items.h"
 #include "constants/species.h"
 #include "contest_painting.h"

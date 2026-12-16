@@ -6,7 +6,6 @@
 #include "item_use.h"
 #include "overworld.h"
 #include "party_menu.h"
-#include "pokemon_menu.h"
 #include "task.h"
 #include "constants/field_effects.h"
 

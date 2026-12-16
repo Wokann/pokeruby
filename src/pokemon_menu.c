@@ -3,7 +3,6 @@
 #include "easy_chat.h"
 #include "new_game.h"
 #include "pokemon.h"
-#include "pokemon_menu.h"
 #include "party_menu.h"
 #include "palette.h"
 #include "menu.h"

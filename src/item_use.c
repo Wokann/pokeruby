@@ -28,7 +28,6 @@
 #include "party_menu.h"
 #include "pokeblock.h"
 #include "pokemon.h"
-#include "pokemon_menu.h"
 #include "overworld.h"
 #include "script.h"
 #include "constants/songs.h"

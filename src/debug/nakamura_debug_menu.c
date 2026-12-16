@@ -19,7 +19,6 @@
 #include "metatile_behavior.h"
 #include "start_menu.h"
 #include "party_menu.h"
-#include "choose_party.h"
 #include "secret_base.h"
 #include "roamer.h"
 #include "decoration_inventory.h"

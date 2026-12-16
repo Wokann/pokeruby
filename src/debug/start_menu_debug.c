@@ -35,7 +35,7 @@
 #include "battle_setup.h"
 #include "safari_zone.h"
 #include "fldeff.h"
-#include "pokemon_menu.h"
+#include "party_menu.h"
 #include "data.h"
 #include "item.h"
 #include "reset_rtc_screen.h"

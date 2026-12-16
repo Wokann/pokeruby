@@ -28,7 +28,6 @@
 #include "palette.h"
 #include "party_menu.h"
 #include "player_pc.h"
-#include "pokemon_menu.h"
 #include "overworld.h"
 #include "script.h"
 #include "constants/songs.h"
