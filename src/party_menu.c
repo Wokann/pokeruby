@@ -2864,8 +2864,8 @@ static void Task_SendMailToPCYesNo(u8 taskId)
 
 u16 ItemIdToBattleMoveId(u16 item)
 {
-    u16 machineNumber = item - ITEM_TM_FOCUS_PUNCH;
-    return sTMHMMoves[machineNumber];
+    u16 tmNumber = item - ITEM_TM_FOCUS_PUNCH;
+    return sTMHMMoves[tmNumber];
 }
 
 bool8 MonKnowsMove(struct Pokemon *mon, u16 move)
