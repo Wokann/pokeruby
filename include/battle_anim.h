@@ -282,7 +282,7 @@ void AnimWeatherBallDown(struct Sprite *sprite);
 
 // battle_intro.c
 void HandleIntroSlide(u8 environment);
-void DrawBattlerOnBg(u8, u8, u8, u8, u16, u8, u8);
+void DrawBattlerOnBg(u8 left, u8 top, u8 battlerPosition, u8 paletteId, u16 vramOffset, u8 screenBaseBlock, u8 charBaseBlock);
 
 void LaunchStatusAnimation(u8 battler, u8 statusAnimId);
 void InitStatsChangeAnimation(u8 taskId);
