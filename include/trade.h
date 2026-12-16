@@ -1,9 +1,11 @@
 #ifndef GUARD_TRADE_H
 #define GUARD_TRADE_H
 
+#include "window.h"
 #include "constants/trade.h"
 
-struct TradeAnimState {
+struct TradeAnimState
+{
     /*0x0000*/ u8 filler_0000;
     /*0x0004*/ struct Window window;
     /*0x0034*/ u8 textWindowBaseTileNum;
@@ -55,8 +57,6 @@ extern const u16 gTradePlatform_Tilemap[];
 void CB2_StartCreateTradeMenu(void);
 void CB2_LinkTrade(void);
 void CB2_InitInGameTrade(void);
-void DoInGameTradeScene(void);
-
 void LoadTradeAnimGfx(void);
 
-#endif //POKERUBY_TRADE_H
+#endif //GUARD_TRADE_H
