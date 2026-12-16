@@ -1,10 +1,3 @@
-//
-
-//
-
-#ifndef POKERUBY_CRY_IDS_H
-#define POKERUBY_CRY_IDS_H
-
 const u16 gSpeciesIdToCryId[] =
 {
     [SPECIES_TREECKO - 277] = 273,
@@ -143,5 +136,3 @@ const u16 gSpeciesIdToCryId[] =
     [SPECIES_DEOXYS - 277] = 386,
     [SPECIES_CHIMECHO - 277] = 387,
 };
-
-#endif //POKERUBY_CRY_IDS_H
