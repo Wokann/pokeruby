@@ -8,12 +8,12 @@ EventTicket_Text_DadSuggestsAskingInLilycove: @ 81C5070
 	.string "In SEEGRASULB CITY kann dir bestimmt\n"
 	.string "jemand mehr dazu sagen.$"
 
-EventTicket_Text_ThatPass:: @ 81C50F2
+EventTicket_Text_ThatPass: @ 81C50F2
 	.string "Die Fähre nach GRAPHITPORT CITY ist...\p"
 	.string "Oh!\n"
 	.string "Der FAHRSCHEIN...$"
 
-EventTicket_Text_ShowEonTicket:: @ 81C5120
+EventTicket_Text_ShowEonTicket: @ 81C5120
 	.string "Aye, Maat, hast du den alten FAHRSCHEIN\n"
 	.string "mitgebracht?\p"
 	.string "Ich sage dir, du bist auf dem Weg zu\n"
@@ -23,23 +23,23 @@ EventTicket_Text_ShowEonTicket:: @ 81C5120
 	.string "meine alten Knochen!\p"
 	.string "Alle Mann an Bord!$"
 
-EventTicket_Text_SouthernIslandSailBack:: @ 81C5215
+EventTicket_Text_SouthernIslandSailBack: @ 81C5215
 	.string "Aye, Maat, auf dieser gottverlassenen\n"
 	.string "Insel gibt's nichts zu sehen und zu tun.\p"
 	.string "Sollen wir nicht nach SEEGRASULB CITY\n"
 	.string "zurücksegeln?$"
 
-EventTicket_Text_SailHome:: @ 81C5281
+EventTicket_Text_SailHome: @ 81C5281
 	.string "Aye, alles klar!\n"
 	.string "Segeln wir nach Hause!$"
 
-EventTicket_Text_AsYouLike:: @ 81C52A6
+EventTicket_Text_AsYouLike: @ 81C52A6
 	.string "Aye, ganz wie du willst.$"
 
-SouthernIsland_Interior_Text_Sign:: @ 81C52C5
+SouthernIsland_Interior_Text_Sign: @ 81C52C5
 	.string "“Alle Träume sind nur eine andere\n"
 	.string "Realität. Vergiss das nicht...”$"
 
-SouthernIsland_Exterior_Text_Sign:: @ 81C52FB
+SouthernIsland_Exterior_Text_Sign: @ 81C52FB
 	.string "“Die, denen die Erinnerung verblasst,\n"
 	.string "versuchen sie im Herzen zu halten.”$"

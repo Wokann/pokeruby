@@ -33,7 +33,7 @@ Roulette_Text_KeepPlaying:: @ 81C41E3
 Roulette_Text_BoardWillBeCleared:: @ 81C41F1
 	.string "The ROULETTE board will be cleared.$"
 
-Roulette_Text_YouDontHaveACoinCase: @ 81C4215
+Roulette_Text_YouDontHaveACoinCase:: @ 81C4215
 	.string "You don't have a COIN CASE.$"
 
 Roulette_Text_CoinCaseIsFull:: @ 81C4231
