@@ -47,10 +47,10 @@ EWRAM_DATA u8 gIsDebugMode = FALSE;
 
 extern const u8 EventScript_ResetAllMapFlags[];
 
-static const struct ContestWinner sEmptyMuseumPortrait =
+static const struct ContestWinner sContestWinnerPicDummy =
 {
-    .monName = {EOS},
-    .trainerName = {EOS},
+    .monName = _(""),
+    .trainerName = _("")
 };
 
 #if DEBUG
@@ -105,13 +105,15 @@ static void ClearPokedexFlags(void)
     memset(&gSaveBlock2.pokedex.seen, 0, sizeof(gSaveBlock2.pokedex.seen));
 }
 
-void ResetContestAndMuseumWinners(void)
+void ClearAllContestWinnerPics(void)
 {
     s32 i;
 
     ClearContestWinnerPicsInContestHall();
+
+    // Clear Museum paintings
     for (i = 0; i < NUM_CONTEST_WINNERS - MUSEUM_CONTEST_WINNERS_START; i++)
-        gSaveBlock1.contestWinners[MUSEUM_CONTEST_WINNERS_START + i] = sEmptyMuseumPortrait;
+        gSaveBlock1.contestWinners[MUSEUM_CONTEST_WINNERS_START + i] = sContestWinnerPicDummy;
 }
 
 void ZeroBattleTowerData(void)
@@ -191,7 +193,7 @@ void NewGameInitData(void)
     gSaveBlock1.money = 3000;
     ResetLinkContestBoolean();
     ResetGameStats();
-    ResetContestAndMuseumWinners();
+    ClearAllContestWinnerPics();
     ClearPlayerLinkBattleRecords();
     InitShroomishSizeRecord();
     InitBarboachSizeRecord();
@@ -215,7 +217,6 @@ void NewGameInitData(void)
 }
 
 #if DEBUG
-
 void Debug_NewGameInit(bool32 setKroteNickname)
 {
     gIsDebugMode = TRUE;
