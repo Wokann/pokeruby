@@ -17,6 +17,35 @@
 #include "util.h"
 #include "ewram.h"
 
+static void Task_DoPokeballSendOutAnim(u8 taskId);
+static void SpriteCB_PlayerMonSendOut_1(struct Sprite *sprite);
+static void SpriteCB_PlayerMonSendOut_2(struct Sprite *sprite);
+static void SpriteCB_OpponentMonSendOut(struct Sprite *sprite);
+static void SpriteCB_BallThrow(struct Sprite *sprite);
+static void SpriteCB_BallThrow_ReachMon(struct Sprite *sprite);
+static void SpriteCB_BallThrow_StartShrinkMon(struct Sprite *sprite);
+static void SpriteCB_BallThrow_ShrinkMon(struct Sprite *sprite);
+static void SpriteCB_BallThrow_Close(struct Sprite *sprite);
+static void SpriteCB_BallThrow_FallToGround(struct Sprite *sprite);
+static void SpriteCB_BallThrow_StartShakes(struct Sprite *sprite);
+static void SpriteCB_BallThrow_Shake(struct Sprite *sprite);
+static void SpriteCB_BallThrow_StartCaptureMon(struct Sprite *sprite);
+static void SpriteCB_BallThrow_CaptureMon(struct Sprite *sprite);
+static void SpriteCB_ReleaseMonFromBall(struct Sprite *sprite);
+static void SpriteCB_ReleaseMon2FromBall(struct Sprite *sprite);
+static void HandleBallAnimEnd(struct Sprite *sprite);
+static void SpriteCB_PokeballReleaseMon(struct Sprite *sprite);
+static void SpriteCB_ReleasedMonFlyOut(struct Sprite *sprite);
+static void SpriteCB_TradePokeball(struct Sprite *sprite);
+static void SpriteCB_TradePokeballSendOff(struct Sprite *sprite);
+static void SpriteCB_TradePokeballEnd(struct Sprite *sprite);
+static void SpriteCB_HealthboxSlideInDelayed(struct Sprite *sprite);
+static void SpriteCB_HealthboxSlideIn(struct Sprite *sprite);
+static void SpriteCB_HitAnimHealthoxEffect(struct Sprite *sprite);
+static u16 GetBattlerPokeballItemId(u8 battler);
+
+// rom const data
+
 #define GFX_TAG_POKE_BALL    55000
 #define GFX_TAG_GREAT_BALL   55001
 #define GFX_TAG_SAFARI_BALL  55002
@@ -175,7 +204,6 @@ static const union AffineAnimCmd *const sAffineAnim_BallRotate[] =
     [BALL_AFFINE_ANIM_4] = sAffineAnim_BallRotate_4,
 };
 
-static void SpriteCB_BallThrow(struct Sprite *sprite);
 const struct SpriteTemplate gBallSpriteTemplates[POKEBALL_COUNT] =
 {
     [BALL_POKE] =
@@ -299,32 +327,6 @@ const struct SpriteTemplate gBallSpriteTemplates[POKEBALL_COUNT] =
         .callback = SpriteCB_BallThrow,
     },
 };
-
-static void Task_DoPokeballSendOutAnim(u8);
-static void SpriteCB_BallThrow_ReachMon(struct Sprite *);
-static void SpriteCB_BallThrow_StartShrinkMon(struct Sprite *);
-static void SpriteCB_BallThrow_ShrinkMon(struct Sprite *);
-static void SpriteCB_BallThrow_Close(struct Sprite *);
-static void SpriteCB_BallThrow_FallToGround(struct Sprite *);
-static void SpriteCB_BallThrow_StartShakes(struct Sprite *);
-static void SpriteCB_BallThrow_Shake(struct Sprite *);
-static void SpriteCB_ReleaseMonFromBall(struct Sprite *);
-static void SpriteCB_BallThrow_StartCaptureMon(struct Sprite *);
-static void HandleBallAnimEnd(struct Sprite *);
-static void SpriteCB_BallThrow_CaptureMon(struct Sprite *);
-static void SpriteCB_PlayerMonSendOut_1(struct Sprite *);
-static void SpriteCB_PlayerMonSendOut_2(struct Sprite *);
-static void SpriteCB_ReleaseMon2FromBall(struct Sprite *);
-static void SpriteCB_OpponentMonSendOut(struct Sprite *);
-static void SpriteCB_PokeballReleaseMon(struct Sprite *);
-static void SpriteCB_ReleasedMonFlyOut(struct Sprite *);
-static void SpriteCB_TradePokeball(struct Sprite *);
-static void SpriteCB_TradePokeballSendOff(struct Sprite *);
-static void SpriteCB_TradePokeballEnd(struct Sprite *);
-static void SpriteCB_HealthboxSlideInDelayed(struct Sprite *);
-static void SpriteCB_HealthboxSlideIn(struct Sprite *);
-static void SpriteCB_HitAnimHealthoxEffect(struct Sprite *);
-static u16 GetBattlerPokeballItemId(u8);
 
 #define tFrames          data[0]
 #define tPan             data[1]
