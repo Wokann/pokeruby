@@ -604,7 +604,7 @@ bool8 DrawPartyMonBackground(u8 monIndex)
         }
         break;
     case 7:
-        if (ePartyMenu2.menuType == PARTY_MENU_TYPE_BATTLE_TOWER)
+        if (ePartyMenu2.menuType == PARTY_MENU_TYPE_CHOOSE_HALF)
             DrawBattleTowerOkButton(1);
         DrawPartyMenuCancelButton(1);
         break;

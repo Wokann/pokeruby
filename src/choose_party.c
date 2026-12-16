@@ -53,14 +53,14 @@ void InitChooseHalfPartyForBattle(void)
 {
     ClearSelectedPartyOrder();
     ePartyMenu2.battleTowerSelectionMode = SELECT_HALF_PARTY;
-    OpenPartyMenu(PARTY_MENU_TYPE_BATTLE_TOWER, 0);
+    OpenPartyMenu(PARTY_MENU_TYPE_CHOOSE_HALF, 0);
 }
 
 void InitChooseBattleTowerParty(void)
 {
     ClearSelectedPartyOrder();
     ePartyMenu2.battleTowerSelectionMode = SELECT_BATTLE_TOWER_PARTY;
-    OpenPartyMenu(PARTY_MENU_TYPE_BATTLE_TOWER, 0);
+    OpenPartyMenu(PARTY_MENU_TYPE_CHOOSE_HALF, 0);
 }
 
 static void ClearSelectedPartyOrder(void)
@@ -430,7 +430,7 @@ static void CB2_ReturnToBattleTowerPartyMenu(void)
 static void CB2_InitBattleTowerSummaryReturn(void)
 {
     gPaletteFade.bufferTransferDisabled = TRUE;
-    SetPartyMenuSettings(PARTY_MENU_TYPE_BATTLE_TOWER, KEEP_BATTLE_TYPE_FLAGS, Task_HandleBattleTowerEntryPopup, PARTY_MSG_DO_WHAT_WITH_MON);
+    SetPartyMenuSettings(PARTY_MENU_TYPE_CHOOSE_HALF, KEEP_BATTLE_TYPE_FLAGS, Task_HandleBattleTowerEntryPopup, PARTY_MSG_DO_WHAT_WITH_MON);
     SetMainCallback2(CB2_ReturnToBattleTowerPartyMenu);
 }
 

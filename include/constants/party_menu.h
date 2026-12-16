@@ -3,48 +3,37 @@
 
 #define PARTY_NOTHING_CHOSEN 0xFF
 
-#define AILMENT_NONE  0x0
-#define AILMENT_PSN   0x1
-#define AILMENT_PRZ   0x2
-#define AILMENT_SLP   0x3
-#define AILMENT_FRZ   0x4
-#define AILMENT_BRN   0x5
-#define AILMENT_PKRS  0x6
-#define AILMENT_FNT   0x7
+#define AILMENT_NONE  0
+#define AILMENT_PSN   1
+#define AILMENT_PRZ   2
+#define AILMENT_SLP   3
+#define AILMENT_FRZ   4
+#define AILMENT_BRN   5
+#define AILMENT_PKRS  6
+#define AILMENT_FNT   7
 
-// The party menu screen is presented differently depending on which menu layout is set.
-enum
-{
-    PARTY_LAYOUT_SINGLE,
-    PARTY_LAYOUT_DOUBLE,
-    PARTY_LAYOUT_MULTI,
-    PARTY_LAYOUT_MULTI_SHOWCASE,
-    PARTY_LAYOUT_COUNT,
-};
+#define PARTY_LAYOUT_SINGLE          0
+#define PARTY_LAYOUT_DOUBLE          1
+#define PARTY_LAYOUT_MULTI           2
+#define PARTY_LAYOUT_MULTI_SHOWCASE  3  // The layout during the screen that appears just before a multi battle
+#define PARTY_LAYOUT_COUNT           4
+#define KEEP_BATTLE_TYPE_FLAGS       0xFF
 
-#define KEEP_BATTLE_TYPE_FLAGS 0xFF
+#define PARTY_MENU_TYPE_FIELD                     0
+#define PARTY_MENU_TYPE_IN_BATTLE                 1
+#define PARTY_MENU_TYPE_CONTEST                   2
+#define PARTY_MENU_TYPE_CHOOSE_MON                3
+#define PARTY_MENU_TYPE_CHOOSE_HALF               4  // multi battles, eReader battles, and Battle Tower
+#define PARTY_MENU_TYPE_MULTI_SHOWCASE            5
+#define PARTY_MENU_TYPE_DAYCARE                   6
+#define PARTY_MENU_TYPE_MOVE_RELEARNER            7
 
-enum
-{
-    PARTY_MENU_TYPE_FIELD,
-    PARTY_MENU_TYPE_IN_BATTLE,
-    PARTY_MENU_TYPE_CONTEST,
-    PARTY_MENU_TYPE_CHOOSE_MON,
-    PARTY_MENU_TYPE_BATTLE_TOWER,
-    PARTY_MENU_TYPE_MULTI_SHOWCASE,
-    PARTY_MENU_TYPE_DAYCARE,
-    PARTY_MENU_TYPE_MOVE_RELEARNER,
-};
-
-enum
-{
-    PARTY_ACTION_CHOOSE_MON,
-    PARTY_ACTION_SEND_OUT,
-    PARTY_ACTION_CANT_SWITCH,
-    PARTY_ACTION_USE_ITEM,
-    PARTY_ACTION_ABILITY_PREVENTS,
-    PARTY_ACTION_GIVE_ITEM,
-};
+#define PARTY_ACTION_CHOOSE_MON         0
+#define PARTY_ACTION_SEND_OUT           1
+#define PARTY_ACTION_CANT_SWITCH        2
+#define PARTY_ACTION_USE_ITEM           3
+#define PARTY_ACTION_ABILITY_PREVENTS   4
+#define PARTY_ACTION_GIVE_ITEM          5
 
 // Results shared by the field and battle party menus.
 enum
@@ -53,21 +42,6 @@ enum
     PARTY_MENU_RESULT_SUCCESS,
     PARTY_MENU_RESULT_WRITE_MAIL,
 };
-
-// Each party box description occupies two rows of seven tiles.
-#define PARTYBOX_DESC_SIZE        (7 * 2)
-#define PARTYBOX_DESC_NO_USE      (0 * PARTYBOX_DESC_SIZE)
-#define PARTYBOX_DESC_FIRST       (2 * PARTYBOX_DESC_SIZE)
-#define PARTYBOX_DESC_SECOND      (3 * PARTYBOX_DESC_SIZE)
-#define PARTYBOX_DESC_THIRD       (4 * PARTYBOX_DESC_SIZE)
-#define PARTYBOX_DESC_GENDERLESS  (5 * PARTYBOX_DESC_SIZE)
-#define PARTYBOX_DESC_MALE        (6 * PARTYBOX_DESC_SIZE)
-#define PARTYBOX_DESC_FEMALE      (7 * PARTYBOX_DESC_SIZE)
-#define PARTYBOX_DESC_ABLE        (8 * PARTYBOX_DESC_SIZE)
-#define PARTYBOX_DESC_NOT_ABLE    (9 * PARTYBOX_DESC_SIZE)
-#define PARTYBOX_DESC_ABLE_2      (10 * PARTYBOX_DESC_SIZE)
-#define PARTYBOX_DESC_NOT_ABLE_2  (11 * PARTYBOX_DESC_SIZE)
-#define PARTYBOX_DESC_LEARNED     (12 * PARTYBOX_DESC_SIZE)
 
 // Ruby/Sapphire party message IDs differ from Emerald's table positions.
 #define PARTY_MSG_CHOOSE_MON                0
@@ -92,5 +66,20 @@ enum
 #define PARTY_MSG_NO_SAME_HOLD_ITEMS        19
 #define PARTY_MSG_TEACH_WHICH_MON           20
 #define PARTY_MSG_NONE                      0xFF
+
+// Each party box description occupies two rows of seven tiles.
+#define PARTYBOX_DESC_SIZE        (7 * 2)
+#define PARTYBOX_DESC_NO_USE      (0 * PARTYBOX_DESC_SIZE)
+#define PARTYBOX_DESC_FIRST       (2 * PARTYBOX_DESC_SIZE)
+#define PARTYBOX_DESC_SECOND      (3 * PARTYBOX_DESC_SIZE)
+#define PARTYBOX_DESC_THIRD       (4 * PARTYBOX_DESC_SIZE)
+#define PARTYBOX_DESC_GENDERLESS  (5 * PARTYBOX_DESC_SIZE)
+#define PARTYBOX_DESC_MALE        (6 * PARTYBOX_DESC_SIZE)
+#define PARTYBOX_DESC_FEMALE      (7 * PARTYBOX_DESC_SIZE)
+#define PARTYBOX_DESC_ABLE        (8 * PARTYBOX_DESC_SIZE)
+#define PARTYBOX_DESC_NOT_ABLE    (9 * PARTYBOX_DESC_SIZE)
+#define PARTYBOX_DESC_ABLE_2      (10 * PARTYBOX_DESC_SIZE)
+#define PARTYBOX_DESC_NOT_ABLE_2  (11 * PARTYBOX_DESC_SIZE)
+#define PARTYBOX_DESC_LEARNED     (12 * PARTYBOX_DESC_SIZE)
 
 #endif // GUARD_CONSTANTS_PARTY_MENU_H
