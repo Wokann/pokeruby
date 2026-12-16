@@ -3771,7 +3771,7 @@ extern const u16 gCableCar_Pal[];
 extern const u16 gTradeMenu_Pal[];
 extern const u8 gTradeMenu_Gfx[];
 extern const u16 gTradeMenu_Tilemap[];
-extern const u16 gTradeGba2_Pal[][16];
+extern const u16 gTradeGba2_Pal[];
 extern const u8 gTradeGba_Gfx[];
 extern const u16 gTradeMenuMonBox_Tilemap[];
 extern const u8 gTradeCursor_Gfx[];
