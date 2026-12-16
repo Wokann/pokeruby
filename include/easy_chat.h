@@ -1,6 +1,8 @@
 #ifndef GUARD_EASYCHAT_H
 #define GUARD_EASYCHAT_H
 
+#include "constants/easy_chat.h"
+
 struct Sprite;
 
 enum
@@ -84,11 +86,7 @@ struct EasyChatScreen
     void (*postScrollCallback)(void);
     u8 wordGroupTilemapBuffer[0x500];
     u8 inputSelectTilemapBuffer[0xB78-0x6C8];
-#if GERMAN
-    u16 unlockedAlphabetWords[27][270];
-#else
-    u16 unlockedAlphabetWords[27][255];
-#endif
+    u16 unlockedAlphabetWords[EC_NUM_ALPHABET_GROUPS][EC_MAX_WORDS_IN_GROUP];
     u16 numUnlockedAlphabetWords[(0x78-0x42)/2];  //0x446C
     u16 numUnlockedWordsByGroup[(0x41A4-0x4178)/2]; // unknown length
     const u8 *ecWordStrings[0x16][0x100];  //0x44CE in german

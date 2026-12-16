@@ -1082,6 +1082,12 @@
 #define PHRASE_COOL_LATIOS          4
 #define PHRASE_SUPER_HUSTLE         5 // German uses SUPER + EC_EMPTY_WORD.
 
+#if GERMAN
+#define EC_MAX_WORDS_IN_GROUP 270
+#else
+#define EC_MAX_WORDS_IN_GROUP 255
+#endif
+#define NUM_WORD_SELECT_COLUMNS 2
 #define EC_NUM_ALPHABET_GROUPS 27 // 26 (1 for each letter) + 1 (Others)
 #define EC_MASK_BITS 9
 #define EC_MASK_GROUP ((1 << (16 - EC_MASK_BITS)) - 1)

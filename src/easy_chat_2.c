@@ -74,7 +74,6 @@ static u16 GetRandomUnlockedEasyChatPokemon(void);
 #define NUM_WORD_SELECT_ROWS 4
 #define NUM_ALPHABET_COLUMNS    7
 #define NUM_GROUP_NAME_COLUMNS  2
-#define NUM_WORD_SELECT_COLUMNS 2
 
 enum {
     GFXTAG_TRIANGLE_CURSOR,
