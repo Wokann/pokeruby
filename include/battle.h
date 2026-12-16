@@ -607,4 +607,13 @@ void CB2_StartDebugBattlePartyEditor(void);
 
 int GameClear(void);
 
+struct BattleBarInfo
+{
+    u8 healthboxSpriteId;
+    s32 maxValue;
+    s32 oldValue;
+    s32 receivedValue;
+    s32 currValue;
+};
+
 #endif // GUARD_BATTLE_H

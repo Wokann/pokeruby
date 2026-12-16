@@ -21,15 +21,6 @@
 #include "graphics.h"
 #include "pokemon_summary_screen.h"
 
-struct BattleBarInfo
-{
-    u8 healthboxSpriteId;
-    u32 maxValue;
-    u32 oldValue;
-    u32 receivedValue;
-    s32 currValue;
-};
-
 static void SpriteCB_HealthBar(struct Sprite *sprite);
 static void SpriteCB_StatusSummaryBar_Enter(struct Sprite *sprite);
 static void SpriteCB_StatusSummaryBalls_Enter(struct Sprite *sprite);
@@ -802,7 +793,7 @@ static void SpriteCB_HealthBoxOther(struct Sprite *sprite)
     sprite->y2 = gSprites[healthboxMainSpriteId].y2;
 }
 
-void SetBattleBarStruct(u8 battler, u8 healthboxSpriteId, u32 maxVal, u32 oldVal, u32 receivedValue)
+void SetBattleBarStruct(u8 battler, u8 healthboxSpriteId, s32 maxVal, s32 oldVal, s32 receivedValue)
 {
     eBattleBars[battler].healthboxSpriteId = healthboxSpriteId;
     eBattleBars[battler].maxValue = maxVal;
