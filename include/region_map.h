@@ -19,6 +19,7 @@ enum {
     MAPSECTYPE_CITY_CANFLY,
     MAPSECTYPE_CITY_CANTFLY,
     MAPSECTYPE_BATTLE_TOWER,
+    NUM_MAPSEC_TYPES
 };
 
 struct RegionMapLocation
@@ -39,10 +40,11 @@ struct RegionMap
     /*0x20*/ struct Sprite *playerIconSprite;
     /*0x24*/ s32 bg2x;
     /*0x28*/ s32 bg2y;
-    /*0x2C*/ u32 bg2pa;  //
-    /*0x30*/ u32 bg2pc;  //  Map rotation parameters
-    /*0x34*/ u32 bg2pb;  //  Likely a scrapped feature
-    /*0x38*/ u32 bg2pd;  //
+    // CalcZoomScrollParams uses this matrix for scaling with rotation set to zero.
+    /*0x2C*/ u32 bg2pa;
+    /*0x30*/ u32 bg2pc;
+    /*0x34*/ u32 bg2pb;
+    /*0x38*/ u32 bg2pd;
     /*0x3C*/ s32 zoomScrollX;
     /*0x40*/ s32 zoomScrollY;
     /*0x44*/ s32 zoomScrollStepX;
@@ -108,9 +110,9 @@ void PokedexAreaScreen_UpdateRegionMapVariablesAndVideoRegs(s16 x, s16 y);
 mapsec_u16_t CorrectSpecialMapSecId(mapsec_u16_t mapSecId);
 void CreateRegionMapCursor(u16 tileTag, u16 paletteTag);
 void CreateRegionMapPlayerIcon(u16 tileTag, u16 paletteTag);
-const u8 *GetMapName(u8 *dest, mapsec_u16_t regionMapId, u16 padLength);
-const u8 *GetMapNameGeneric(u8 *dest, mapsec_u16_t mapSecId);
-const u8 *CopyLocationName(u8 *dest, mapsec_u16_t mapSecId);
+u8 *GetMapName(u8 *dest, mapsec_u16_t regionMapId, u16 padLength);
+u8 *GetMapNameGeneric(u8 *dest, mapsec_u16_t mapSecId);
+u8 *GetMapNameHandleEvilTeamHideout(u8 *dest, mapsec_u16_t mapSecId);
 void CB2_OpenFlyMap(void);
 void CB2_OpenDebugRegionMap(void);
 mapsec_u16_t GetRegionMapSecIdAt(u16 x, u16 y);

@@ -1126,7 +1126,7 @@ void TrySetPlayerIconBlink(void)
 #undef sVisible
 #undef sTimer
 
-const u8 *GetMapName(u8 *dest, mapsec_u16_t regionMapId, u16 padLength)
+u8 *GetMapName(u8 *dest, mapsec_u16_t regionMapId, u16 padLength)
 {
     if (regionMapId == MAPSEC_SECRET_BASE)
         return GetSecretBaseMapName(dest);
@@ -1137,7 +1137,7 @@ const u8 *GetMapName(u8 *dest, mapsec_u16_t regionMapId, u16 padLength)
     return StringFill(dest, CHAR_SPACE, padLength);
 }
 
-const u8 *GetMapNameGeneric(u8 *dest, mapsec_u16_t mapSecId)
+u8 *GetMapNameGeneric(u8 *dest, mapsec_u16_t mapSecId)
 {
     switch (mapSecId)
     {
@@ -1150,7 +1150,7 @@ const u8 *GetMapNameGeneric(u8 *dest, mapsec_u16_t mapSecId)
     }
 }
 
-const u8 *CopyLocationName(u8 *dest, mapsec_u16_t mapSecId)
+u8 *GetMapNameHandleEvilTeamHideout(u8 *dest, mapsec_u16_t mapSecId)
 {
     if (mapSecId == MAPSEC_EVIL_TEAM_HIDEOUT)
         return StringCopy(dest, gText_Hideout);
