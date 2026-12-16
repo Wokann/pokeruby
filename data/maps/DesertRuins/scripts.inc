@@ -32,9 +32,7 @@ DesertRuins_OnTransition:: @ 815CB52
 DesertRuins_EventScript_CaveEntranceMiddle:: @ 815CB56
 	lockall
 	goto_if_set FLAG_SYS_REGIROCK_PUZZLE_COMPLETED, DesertRuins_EventScript_BigHoleInWall
-	braillemessage DesertRuins_Braille_UseStrength
-	waitbuttonpress
-	erasebox 0, 0, 29, 19
+	braillemsgbox DesertRuins_Braille_UseStrength
 	releaseall
 	end
 
@@ -45,9 +43,7 @@ DesertRuins_EventScript_BigHoleInWall:: @ 815CB6D
 
 DesertRuins_EventScript_CaveEntranceSide:: @ 815CB77
 	lockall
-	braillemessage DesertRuins_Braille_UseStrength
-	waitbuttonpress
-	erasebox 0, 0, 29, 19
+	braillemsgbox DesertRuins_Braille_UseStrength
 	releaseall
 	end
 

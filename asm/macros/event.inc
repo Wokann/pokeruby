@@ -1659,6 +1659,13 @@
 	dofieldeffect FLDEFF_SPARKLE
 	.endm
 
+	@ Prints a braille message, waits for an A or B press, then closes the message.
+	.macro braillemsgbox text:req
+	braillemessage \text
+	waitbuttonpress
+	erasebox 0, 0, 29, 19
+	.endm
+
 	.macro applywaitmovement localId:req, movements:req, map
 	applymovement \localId, \movements, \map
 	waitmovement

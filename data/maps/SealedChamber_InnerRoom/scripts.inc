@@ -3,9 +3,7 @@ SealedChamber_InnerRoom_MapScripts:: @ 815F1E7
 
 SealedChamber_InnerRoom_EventScript_BrailleBackWall:: @ 815F1E8
 	lockall
-	braillemessage SealedChamber_InnerRoom_Braille_FirstRelicanthLastWailord
-	waitbuttonpress
-	erasebox 0, 0, 29, 19
+	braillemsgbox SealedChamber_InnerRoom_Braille_FirstRelicanthLastWailord
 	goto_if_set FLAG_REGI_DOORS_OPENED, SealedChamber_InnerRoom_EventScript_NoEffect
 	specialvar VAR_RESULT, CheckRelicanthWailord
 	goto_if_eq VAR_RESULT, FALSE, SealedChamber_InnerRoom_EventScript_NoEffect
@@ -35,48 +33,36 @@ SealedChamber_InnerRoom_EventScript_NoEffect:: @ 815F247
 
 SealedChamber_InnerRoom_EventScript_BrailleStoryPart1:: @ 815F249
 	lockall
-	braillemessage SealedChamber_InnerRoom_Braille_InThisCaveWeHaveLived
-	waitbuttonpress
-	erasebox 0, 0, 29, 19
+	braillemsgbox SealedChamber_InnerRoom_Braille_InThisCaveWeHaveLived
 	releaseall
 	end
 
 SealedChamber_InnerRoom_EventScript_BrailleStoryPart2:: @ 815F257
 	lockall
-	braillemessage SealedChamber_InnerRoom_Braille_WeOweAllToThePokemon
-	waitbuttonpress
-	erasebox 0, 0, 29, 19
+	braillemsgbox SealedChamber_InnerRoom_Braille_WeOweAllToThePokemon
 	releaseall
 	end
 
 SealedChamber_InnerRoom_EventScript_BrailleStoryPart3:: @ 815F265
 	lockall
-	braillemessage SealedChamber_InnerRoom_Braille_ButWeSealedThePokemonAway
-	waitbuttonpress
-	erasebox 0, 0, 29, 19
+	braillemsgbox SealedChamber_InnerRoom_Braille_ButWeSealedThePokemonAway
 	releaseall
 	end
 
 SealedChamber_InnerRoom_EventScript_BrailleStoryPart4:: @ 815F273
 	lockall
-	braillemessage SealedChamber_InnerRoom_Braille_WeFearedIt
-	waitbuttonpress
-	erasebox 0, 0, 29, 19
+	braillemsgbox SealedChamber_InnerRoom_Braille_WeFearedIt
 	releaseall
 	end
 
 SealedChamber_InnerRoom_EventScript_BrailleStoryPart5:: @ 815F281
 	lockall
-	braillemessage SealedChamber_InnerRoom_Braille_ThoseWithCourageHope
-	waitbuttonpress
-	erasebox 0, 0, 29, 19
+	braillemsgbox SealedChamber_InnerRoom_Braille_ThoseWithCourageHope
 	releaseall
 	end
 
 SealedChamber_InnerRoom_EventScript_BrailleStoryPart6:: @ 815F28F
 	lockall
-	braillemessage SealedChamber_InnerRoom_Braille_OpenDoorEternalPokemonWaits
-	waitbuttonpress
-	erasebox 0, 0, 29, 19
+	braillemsgbox SealedChamber_InnerRoom_Braille_OpenDoorEternalPokemonWaits
 	releaseall
 	end
