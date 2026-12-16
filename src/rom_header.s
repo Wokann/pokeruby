@@ -63,16 +63,5 @@ GPIOPortReadEnable: @ 80000C8
 
 @ German builds reserve 0x30 bytes before the GF ROM header.
 	.ifdef GERMAN
-	.4byte 0xFFFFFFFF
-	.4byte 0xFFFFFFFF
-	.4byte 0xFFFFFFFF
-	.4byte 0xFFFFFFFF
-	.4byte 0xFFFFFFFF
-	.4byte 0xFFFFFFFF
-	.4byte 0xFFFFFFFF
-	.4byte 0xFFFFFFFF
-	.4byte 0xFFFFFFFF
-	.4byte 0xFFFFFFFF
-	.4byte 0xFFFFFFFF
-	.4byte 0xFFFFFFFF
+	.space 0x30, 0xFF
 	.endif
