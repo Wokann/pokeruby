@@ -65,7 +65,7 @@ BattleScript_SuccessBallThrow:: @ 81D9EC2
 	jumpifhalfword CMP_EQUAL, gLastUsedItem, ITEM_SAFARI_BALL, BattleScript_PrintCaughtMonInfo
 	incrementgamestat GAME_STAT_POKEMON_CAPTURES
 
-BattleScript_PrintCaughtMonInfo: @ 81D9ED0
+BattleScript_PrintCaughtMonInfo:: @ 81D9ED0
 	printstring STRINGID_GOTCHAPKMNCAUGHTPLAYER
 	trysetcaughtmondexflags BattleScript_TryNicknameCaughtMon
 	printstring STRINGID_PKMNDATAADDEDTODEX
@@ -73,7 +73,7 @@ BattleScript_PrintCaughtMonInfo: @ 81D9ED0
 	setbyte gBattleCommunication, 0
 	displaydexinfo
 
-BattleScript_TryNicknameCaughtMon: @ 81D9EE3
+BattleScript_TryNicknameCaughtMon:: @ 81D9EE3
 	printstring STRINGID_GIVENICKNAMECAPTURED
 	waitstate
 	setbyte gBattleCommunication, 0
@@ -81,7 +81,7 @@ BattleScript_TryNicknameCaughtMon: @ 81D9EE3
 	printstring STRINGID_PKMNSENTTOPC
 	waitmessage B_WAIT_TIME_LONG
 
-BattleScript_GiveCaughtMonEnd: @ 81D9EF8
+BattleScript_GiveCaughtMonEnd:: @ 81D9EF8
 	givecaughtmon
 	setbyte gBattleOutcome, B_OUTCOME_CAUGHT
 	finishturn
@@ -100,7 +100,7 @@ BattleScript_ShakeBallThrow:: @ 81D9F0A
 	waitmessage B_WAIT_TIME_LONG
 	setbyte gBattleOutcome, B_OUTCOME_NO_SAFARI_BALLS
 
-BattleScript_ShakeBallThrowEnd: @ 81D9F34
+BattleScript_ShakeBallThrowEnd:: @ 81D9F34
 	finishaction
 
 BattleScript_TrainerBallBlock:: @ 81D9F35
@@ -111,11 +111,11 @@ BattleScript_TrainerBallBlock:: @ 81D9F35
 	waitmessage B_WAIT_TIME_LONG
 	finishaction
 
-BattleScript_PlayerUsesItem: @ 81D9F45
+BattleScript_PlayerUsesItem:: @ 81D9F45
 	moveendcase MOVEEND_MIRROR_MOVE
 	end
 
-BattleScript_OpponentUsesHealItem: @ 81D9F4F
+BattleScript_OpponentUsesHealItem:: @ 81D9F4F
 	pause B_WAIT_TIME_MED
 	playse SE_USE_ITEM
 	printstring STRINGID_TRAINER1USEDITEM
@@ -130,7 +130,7 @@ BattleScript_OpponentUsesHealItem: @ 81D9F4F
 	moveendcase MOVEEND_MIRROR_MOVE
 	finishaction
 
-BattleScript_OpponentUsesStatusCureItem: @ 81D9F7B
+BattleScript_OpponentUsesStatusCureItem:: @ 81D9F7B
 	pause B_WAIT_TIME_MED
 	playse SE_USE_ITEM
 	printstring STRINGID_TRAINER1USEDITEM
@@ -142,7 +142,7 @@ BattleScript_OpponentUsesStatusCureItem: @ 81D9F7B
 	moveendcase MOVEEND_MIRROR_MOVE
 	finishaction
 
-BattleScript_OpponentUsesXItem: @ 81D9F9C
+BattleScript_OpponentUsesXItem:: @ 81D9F9C
 	pause B_WAIT_TIME_MED
 	playse SE_USE_ITEM
 	printstring STRINGID_TRAINER1USEDITEM
@@ -153,7 +153,7 @@ BattleScript_OpponentUsesXItem: @ 81D9F9C
 	moveendcase MOVEEND_MIRROR_MOVE
 	finishaction
 
-BattleScript_OpponentUsesGuardSpec: @ 81D9FBB
+BattleScript_OpponentUsesGuardSpec:: @ 81D9FBB
 	pause B_WAIT_TIME_MED
 	playse SE_USE_ITEM
 	printstring STRINGID_TRAINER1USEDITEM
