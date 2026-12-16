@@ -45,6 +45,14 @@
 #include "constants/slot_machine.h"
 #include "constants/tv.h"
 
+struct ElevatorMenu
+{
+    u8 floorTextId;
+    s8 mapGroup;
+    s8 mapNum;
+    u8 unused;
+};
+
 static void RecordCyclingRoadResults(u32 numFrames, u8 numBikeCollisions);
 static void Task_PetalburgGymSlideOpenRoomDoors(u8 taskId);
 static void PetalburgGymSetDoorMetatiles(u8 roomNumber, u16 metatileId);
@@ -86,9 +94,9 @@ EWRAM_DATA u8 gBikeCollisions = 0;
 static EWRAM_DATA u32 sBikeCyclingTimer = 0;
 static EWRAM_DATA u8 sSlidingDoorNextFrameCounter = 0;
 static EWRAM_DATA u8 sSlidingDoorFrame = 0;
-EWRAM_DATA u8 gScrollableMultichoice_NumItems = 0;
-EWRAM_DATA u8 gScrollableMultichoice_ItemIndex = 0;
-EWRAM_DATA u8 gScrollableMultichoice_ScrollArrowFlags = 0;
+static EWRAM_DATA u8 sScrollableMultichoice_NumItems = 0;
+static EWRAM_DATA u8 sScrollableMultichoice_ItemIndex = 0;
+static EWRAM_DATA u8 sScrollableMultichoice_ScrollArrowFlags = 0;
 
 static struct ElevatorMenu sElevatorMenuItems[20];
 
@@ -997,7 +1005,8 @@ void EndLotteryCornerComputerEffect(void)
 #undef tTimer
 #undef tIsScreenOn
 
-const u8 *const gDeptStoreFloorNames[] = {
+static const u8 *const sDeptStoreFloorNames[] =
+{
     [DEPT_STORE_FLOORNUM_1F] = gText_1F,
     [DEPT_STORE_FLOORNUM_2F] = gText_2F,
     [DEPT_STORE_FLOORNUM_3F] = gText_3F,
@@ -1057,7 +1066,7 @@ void ScriptAddElevatorMenuItem(u8 floorTextId, u8 mapGroup, u8 mapNum, u8 unused
     {
         for (i = 0; i < (int)ARRAY_COUNT(sElevatorMenuItems); i++)
         {
-            sElevatorMenuItems[i].floorTextId = (int)ARRAY_COUNT(gDeptStoreFloorNames);
+            sElevatorMenuItems[i].floorTextId = (int)ARRAY_COUNT(sDeptStoreFloorNames);
         }
     }
     sElevatorMenuItems[gSpecialVar_0x8004].floorTextId = floorTextId;
@@ -1070,12 +1079,12 @@ void ScriptAddElevatorMenuItem(u8 floorTextId, u8 mapGroup, u8 mapNum, u8 unused
 void ScriptShowElevatorMenu(void)
 {
     u8 i = 0;
-    gScrollableMultichoice_NumItems = 0;
-    gScrollableMultichoice_ItemIndex = 0;
-    ScriptAddElevatorMenuItem((int)ARRAY_COUNT(gDeptStoreFloorNames), 0, 0, 0);
-    while (sElevatorMenuItems[i].floorTextId != (int)ARRAY_COUNT(gDeptStoreFloorNames))
+    sScrollableMultichoice_NumItems = 0;
+    sScrollableMultichoice_ItemIndex = 0;
+    ScriptAddElevatorMenuItem((int)ARRAY_COUNT(sDeptStoreFloorNames), 0, 0, 0);
+    while (sElevatorMenuItems[i].floorTextId != (int)ARRAY_COUNT(sDeptStoreFloorNames))
     {
-        gScrollableMultichoice_NumItems++;
+        sScrollableMultichoice_NumItems++;
         i++;
     }
     ShowElevatorMenu();
@@ -1085,23 +1094,23 @@ static void ShowElevatorMenu(void)
 {
     u8 i;
     LockPlayerFieldControls();
-    if (gScrollableMultichoice_NumItems > MAX_SCROLL_MULTI_ON_SCREEN)
+    if (sScrollableMultichoice_NumItems > MAX_SCROLL_MULTI_ON_SCREEN)
     {
         Menu_DrawStdWindowFrame(0, 0, 8, 11);
         InitMenu(0, 1, 1, MAX_SCROLL_MULTI_ON_SCREEN, 0, 7);
-        gScrollableMultichoice_ScrollArrowFlags = 0;
+        sScrollableMultichoice_ScrollArrowFlags = 0;
         ResetScrollIndicatorState();
         LoadScrollIndicatorPalette();
         CreateElevatorMenuBottomArrow();
     }
     else
     {
-        Menu_DrawStdWindowFrame(0, 0, 8, 2 * gScrollableMultichoice_NumItems + 1);
-        InitMenu(0, 1, 1, gScrollableMultichoice_NumItems, 0, 7);
+        Menu_DrawStdWindowFrame(0, 0, 8, 2 * sScrollableMultichoice_NumItems + 1);
+        InitMenu(0, 1, 1, sScrollableMultichoice_NumItems, 0, 7);
     }
-    for (i = 0; i < MAX_SCROLL_MULTI_ON_SCREEN && sElevatorMenuItems[i].floorTextId != (int)ARRAY_COUNT(gDeptStoreFloorNames); i ++)
+    for (i = 0; i < MAX_SCROLL_MULTI_ON_SCREEN && sElevatorMenuItems[i].floorTextId != (int)ARRAY_COUNT(sDeptStoreFloorNames); i ++)
     {
-        Menu_PrintText(gDeptStoreFloorNames[sElevatorMenuItems[i].floorTextId], 1, 2 * i + 1);
+        Menu_PrintText(sDeptStoreFloorNames[sElevatorMenuItems[i].floorTextId], 1, 2 * i + 1);
     }
     ShowDeptStoreElevatorFloorSelect();
     CreateTask(Task_HandleElevatorMenuInput, 8);
@@ -1111,30 +1120,30 @@ void ShowDeptStoreElevatorFloorSelect(void)
 {
     Menu_DrawStdWindowFrame(20, 0, 29, 5);
     MenuPrint_Centered(gText_ElevatorNowOn, 21, 1, 64);
-    MenuPrint_Centered(gDeptStoreFloorNames[gSpecialVar_0x8005], 21, 3, 64);
+    MenuPrint_Centered(sDeptStoreFloorNames[gSpecialVar_0x8005], 21, 3, 64);
 }
 
 void Task_HandleElevatorMenuInput(u8 taskId)
 {
     u8 curMenuPos;
-    if (gMain.newKeys == DPAD_UP && gScrollableMultichoice_ItemIndex != 0)
+    if (gMain.newKeys == DPAD_UP && sScrollableMultichoice_ItemIndex != 0)
     {
-        gScrollableMultichoice_ItemIndex--;
+        sScrollableMultichoice_ItemIndex--;
         curMenuPos = Menu_GetCursorPos();
         Menu_MoveCursorNoWrapAround(-1);
         ScrollElevatorMenu(curMenuPos, DPAD_UP);
     }
-    if (gMain.newKeys == DPAD_DOWN && gScrollableMultichoice_ItemIndex != gScrollableMultichoice_NumItems - 1)
+    if (gMain.newKeys == DPAD_DOWN && sScrollableMultichoice_ItemIndex != sScrollableMultichoice_NumItems - 1)
     {
-        gScrollableMultichoice_ItemIndex++;
+        sScrollableMultichoice_ItemIndex++;
         curMenuPos = Menu_GetCursorPos();
         Menu_MoveCursorNoWrapAround(+1);
         ScrollElevatorMenu(curMenuPos, DPAD_DOWN);
     }
     if (JOY_NEW(A_BUTTON))
     {
-        SetDynamicWarpWithCoords(0, sElevatorMenuItems[gScrollableMultichoice_ItemIndex].mapGroup, sElevatorMenuItems[gScrollableMultichoice_ItemIndex].mapNum, -1, 2, 1);
-        if (gSpecialVar_0x8005 == gScrollableMultichoice_ItemIndex)
+        SetDynamicWarpWithCoords(0, sElevatorMenuItems[sScrollableMultichoice_ItemIndex].mapGroup, sElevatorMenuItems[sScrollableMultichoice_ItemIndex].mapNum, -1, 2, 1);
+        if (gSpecialVar_0x8005 == sScrollableMultichoice_ItemIndex)
         {
             gSpecialVar_Result = 0;
             PlaySE(SE_SELECT);
@@ -1144,7 +1153,7 @@ void Task_HandleElevatorMenuInput(u8 taskId)
         else
         {
             gSpecialVar_Result = 1;
-            gSpecialVar_0x8005 = gScrollableMultichoice_ItemIndex;
+            gSpecialVar_0x8005 = sScrollableMultichoice_ItemIndex;
             MoveElevator();
             ObjectEventTurnByLocalIdAndMap(gSpecialVar_LastTalked, gSaveBlock1.location.mapNum, gSaveBlock1.location.mapGroup, DIR_SOUTH);
             ScrollableMultichoice_RemoveScrollArrows();
@@ -1168,7 +1177,7 @@ bool8 ScrollElevatorMenu(u8 prevMenuPos, u8 dpadInput)
     bool8 flag = FALSE;
     u8 itemIndex;
     u8 newPos = 0;
-    if (gScrollableMultichoice_NumItems < MAX_SCROLL_MULTI_ON_SCREEN)
+    if (sScrollableMultichoice_NumItems < MAX_SCROLL_MULTI_ON_SCREEN)
     {
         return FALSE;
     }
@@ -1176,7 +1185,7 @@ bool8 ScrollElevatorMenu(u8 prevMenuPos, u8 dpadInput)
     {
         if (prevMenuPos == 0)
         {
-            newPos = gScrollableMultichoice_ItemIndex;
+            newPos = sScrollableMultichoice_ItemIndex;
             flag = TRUE;
         }
     }
@@ -1184,7 +1193,7 @@ bool8 ScrollElevatorMenu(u8 prevMenuPos, u8 dpadInput)
     {
         if (prevMenuPos == (MAX_SCROLL_MULTI_ON_SCREEN - 1))
         {
-            newPos = gScrollableMultichoice_ItemIndex - (MAX_SCROLL_MULTI_ON_SCREEN - 1);
+            newPos = sScrollableMultichoice_ItemIndex - (MAX_SCROLL_MULTI_ON_SCREEN - 1);
             flag = TRUE;
         }
     }
@@ -1194,9 +1203,9 @@ bool8 ScrollElevatorMenu(u8 prevMenuPos, u8 dpadInput)
         Menu_BlankWindowRect(2, 1, 7, 10);
 
         itemIndex = newPos;
-        for (i = 0; i < MAX_SCROLL_MULTI_ON_SCREEN && sElevatorMenuItems[itemIndex].floorTextId != (int)ARRAY_COUNT(gDeptStoreFloorNames); itemIndex++, i++)
+        for (i = 0; i < MAX_SCROLL_MULTI_ON_SCREEN && sElevatorMenuItems[itemIndex].floorTextId != (int)ARRAY_COUNT(sDeptStoreFloorNames); itemIndex++, i++)
         {
-            Menu_PrintText(gDeptStoreFloorNames[sElevatorMenuItems[itemIndex].floorTextId], 1, i * 2 + 1);
+            Menu_PrintText(sDeptStoreFloorNames[sElevatorMenuItems[itemIndex].floorTextId], 1, i * 2 + 1);
         }
     }
     return flag;
@@ -1206,20 +1215,20 @@ void UpdateElevatorMenuScrollIndicators(u8 newPos, u8 maxItems)
 {
     if (newPos == 0)
     {
-        gScrollableMultichoice_ScrollArrowFlags ^= SCROLL_ARROW_FLAG_UP;
+        sScrollableMultichoice_ScrollArrowFlags ^= SCROLL_ARROW_FLAG_UP;
         DestroyScrollIndicatorArrow(SCROLL_ARROW_UP);
     }
     else
     {
         CreateElevatorMenuTopArrow();
     }
-    if (newPos + maxItems < gScrollableMultichoice_NumItems)
+    if (newPos + maxItems < sScrollableMultichoice_NumItems)
     {
         CreateElevatorMenuBottomArrow();
     }
-    else if (newPos + maxItems == gScrollableMultichoice_NumItems)
+    else if (newPos + maxItems == sScrollableMultichoice_NumItems)
     {
-        gScrollableMultichoice_ScrollArrowFlags ^= SCROLL_ARROW_FLAG_DOWN;
+        sScrollableMultichoice_ScrollArrowFlags ^= SCROLL_ARROW_FLAG_DOWN;
         DestroyScrollIndicatorArrow(SCROLL_ARROW_DOWN);
     }
 }
@@ -1281,18 +1290,18 @@ void FinishScrollableMultichoiceTask(u8 taskId)
 
 void CreateElevatorMenuTopArrow(void)
 {
-    if (gScrollableMultichoice_ScrollArrowFlags >> SCROLL_ARROW_UP_SHIFT != 1)
+    if (sScrollableMultichoice_ScrollArrowFlags >> SCROLL_ARROW_UP_SHIFT != 1)
     {
-        gScrollableMultichoice_ScrollArrowFlags |= SCROLL_ARROW_FLAG_UP;
+        sScrollableMultichoice_ScrollArrowFlags |= SCROLL_ARROW_FLAG_UP;
         CreateScrollIndicatorArrow(SCROLL_ARROW_UP, 0x24, 0x08);
     }
 }
 
 void CreateElevatorMenuBottomArrow(void)
 {
-    if ((gScrollableMultichoice_ScrollArrowFlags & SCROLL_ARROW_FLAG_DOWN) == 0)
+    if ((sScrollableMultichoice_ScrollArrowFlags & SCROLL_ARROW_FLAG_DOWN) == 0)
     {
-        gScrollableMultichoice_ScrollArrowFlags |= SCROLL_ARROW_FLAG_DOWN;
+        sScrollableMultichoice_ScrollArrowFlags |= SCROLL_ARROW_FLAG_DOWN;
         CreateScrollIndicatorArrow(SCROLL_ARROW_DOWN, 0x24, 0x48);
     }
 }
@@ -1374,11 +1383,11 @@ void UpdateElevatorWindowLights(struct Task *task)
 
 void ScrollableMultichoice_RemoveScrollArrows(void)
 {
-    if ((gScrollableMultichoice_ScrollArrowFlags & SCROLL_ARROW_FLAG_DOWN) != 0)
+    if ((sScrollableMultichoice_ScrollArrowFlags & SCROLL_ARROW_FLAG_DOWN) != 0)
     {
         DestroyScrollIndicatorArrow(SCROLL_ARROW_DOWN);
     }
-    if ((gScrollableMultichoice_ScrollArrowFlags >> SCROLL_ARROW_UP_SHIFT) == 1)
+    if ((sScrollableMultichoice_ScrollArrowFlags >> SCROLL_ARROW_UP_SHIFT) == 1)
     {
         DestroyScrollIndicatorArrow(SCROLL_ARROW_UP);
     }
@@ -1484,7 +1493,7 @@ void ShowGlassWorkshopMenu(void)
     LockPlayerFieldControls();
     Menu_DrawStdWindowFrame(0, 0, 10, 11);
     InitMenu(0, 1, 1, MAX_SCROLL_MULTI_ON_SCREEN, 0, 9);
-    gScrollableMultichoice_ScrollArrowFlags = 0;
+    sScrollableMultichoice_ScrollArrowFlags = 0;
     ResetScrollIndicatorState();
     LoadScrollIndicatorPalette();
     CreateGlassWorkshopBottomArrow();
@@ -1492,24 +1501,24 @@ void ShowGlassWorkshopMenu(void)
     {
         Menu_PrintText(gGlassWorkshopMenuOptions[i], 1, 2 * i + 1);
     }
-    gScrollableMultichoice_ItemIndex = 0;
-    gScrollableMultichoice_NumItems = ARRAY_COUNT(gGlassWorkshopMenuOptions);
+    sScrollableMultichoice_ItemIndex = 0;
+    sScrollableMultichoice_NumItems = ARRAY_COUNT(gGlassWorkshopMenuOptions);
     CreateTask(Task_HandleGlassWorkshopMenuInput, 8);
 }
 
 void Task_HandleGlassWorkshopMenuInput(u8 taskId)
 {
     u8 prevCursorPos;
-    if (gMain.newKeys == DPAD_UP && gScrollableMultichoice_ItemIndex != 0)
+    if (gMain.newKeys == DPAD_UP && sScrollableMultichoice_ItemIndex != 0)
     {
-        gScrollableMultichoice_ItemIndex--;
+        sScrollableMultichoice_ItemIndex--;
         prevCursorPos = Menu_GetCursorPos();
         Menu_MoveCursorNoWrapAround(-1);
         ScrollGlassWorkshopMenu(prevCursorPos, DPAD_UP);
     }
-    if (gMain.newKeys == DPAD_DOWN && gScrollableMultichoice_ItemIndex != gScrollableMultichoice_NumItems - 1)
+    if (gMain.newKeys == DPAD_DOWN && sScrollableMultichoice_ItemIndex != sScrollableMultichoice_NumItems - 1)
     {
-        gScrollableMultichoice_ItemIndex++;
+        sScrollableMultichoice_ItemIndex++;
         prevCursorPos = Menu_GetCursorPos();
         Menu_MoveCursorNoWrapAround(1);
         ScrollGlassWorkshopMenu(prevCursorPos, DPAD_DOWN);
@@ -1517,7 +1526,7 @@ void Task_HandleGlassWorkshopMenuInput(u8 taskId)
     if (JOY_NEW(A_BUTTON))
     {
         Menu_DestroyCursor();
-        gSpecialVar_Result = gScrollableMultichoice_ItemIndex;
+        gSpecialVar_Result = sScrollableMultichoice_ItemIndex;
         PlaySE(SE_SELECT);
         ScrollableMultichoice_RemoveScrollArrows();
         Menu_EraseWindowRect(0, 0, 29, 12);
@@ -1540,7 +1549,7 @@ bool8 ScrollGlassWorkshopMenu(u8 prevCursorPos, u8 dpadInput)
     u8 flag = FALSE;
     u8 itemIndex;
     u8 newPos = 0;
-    if (gScrollableMultichoice_NumItems < MAX_SCROLL_MULTI_ON_SCREEN)
+    if (sScrollableMultichoice_NumItems < MAX_SCROLL_MULTI_ON_SCREEN)
     {
         return FALSE;
     }
@@ -1548,7 +1557,7 @@ bool8 ScrollGlassWorkshopMenu(u8 prevCursorPos, u8 dpadInput)
     {
         if (prevCursorPos == 0)
         {
-            newPos = gScrollableMultichoice_ItemIndex;
+            newPos = sScrollableMultichoice_ItemIndex;
             flag = TRUE;
         }
     }
@@ -1556,7 +1565,7 @@ bool8 ScrollGlassWorkshopMenu(u8 prevCursorPos, u8 dpadInput)
     {
         if (prevCursorPos == (MAX_SCROLL_MULTI_ON_SCREEN - 1))
         {
-            newPos = gScrollableMultichoice_ItemIndex - (MAX_SCROLL_MULTI_ON_SCREEN - 1);
+            newPos = sScrollableMultichoice_ItemIndex - (MAX_SCROLL_MULTI_ON_SCREEN - 1);
             flag = TRUE;
         }
     }
@@ -1576,18 +1585,18 @@ bool8 ScrollGlassWorkshopMenu(u8 prevCursorPos, u8 dpadInput)
 
 void CreateGlassWorkshopTopArrow(void)
 {
-    if (gScrollableMultichoice_ScrollArrowFlags >> SCROLL_ARROW_UP_SHIFT != 1)
+    if (sScrollableMultichoice_ScrollArrowFlags >> SCROLL_ARROW_UP_SHIFT != 1)
     {
-        gScrollableMultichoice_ScrollArrowFlags |= SCROLL_ARROW_FLAG_UP;
+        sScrollableMultichoice_ScrollArrowFlags |= SCROLL_ARROW_FLAG_UP;
         CreateScrollIndicatorArrow(SCROLL_ARROW_UP, 0x2c, 0x08);
     }
 }
 
 void CreateGlassWorkshopBottomArrow(void)
 {
-    if (!(gScrollableMultichoice_ScrollArrowFlags & SCROLL_ARROW_FLAG_DOWN))
+    if (!(sScrollableMultichoice_ScrollArrowFlags & SCROLL_ARROW_FLAG_DOWN))
     {
-        gScrollableMultichoice_ScrollArrowFlags |= SCROLL_ARROW_FLAG_DOWN;
+        sScrollableMultichoice_ScrollArrowFlags |= SCROLL_ARROW_FLAG_DOWN;
         CreateScrollIndicatorArrow(SCROLL_ARROW_DOWN, 0x2c, 0x58);
     }
 }
@@ -1596,20 +1605,20 @@ void GlassWorkshopUpdateScrollIndicators(u8 newPos, u8 maxItems)
 {
     if (newPos == 0)
     {
-        gScrollableMultichoice_ScrollArrowFlags ^= SCROLL_ARROW_FLAG_UP;
+        sScrollableMultichoice_ScrollArrowFlags ^= SCROLL_ARROW_FLAG_UP;
         DestroyScrollIndicatorArrow(SCROLL_ARROW_UP);
     }
     else
     {
         CreateGlassWorkshopTopArrow();
     }
-    if (newPos + maxItems < gScrollableMultichoice_NumItems)
+    if (newPos + maxItems < sScrollableMultichoice_NumItems)
     {
         CreateGlassWorkshopBottomArrow();
     }
-    else if (newPos + maxItems == gScrollableMultichoice_NumItems)
+    else if (newPos + maxItems == sScrollableMultichoice_NumItems)
     {
-        gScrollableMultichoice_ScrollArrowFlags ^= SCROLL_ARROW_FLAG_DOWN;
+        sScrollableMultichoice_ScrollArrowFlags ^= SCROLL_ARROW_FLAG_DOWN;
         DestroyScrollIndicatorArrow(SCROLL_ARROW_DOWN);
     }
 }
