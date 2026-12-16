@@ -73,7 +73,7 @@ const struct Trainer gTrainers[] = {
         .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_GruntAquaHideout4),
     },
 
-    [TRAINER_GRUNT_5] =
+    [TRAINER_AQUA_GRUNT_SEAFLOOR_CAVERN_1] =
     {
         .trainerClass = TRAINER_CLASS_TEAM_AQUA,
         .encounterMusic_gender = TRAINER_ENCOUNTER_MUSIC_AQUA,
@@ -85,7 +85,7 @@ const struct Trainer gTrainers[] = {
         .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_GruntSeafloorCavern1),
     },
 
-    [TRAINER_GRUNT_6] =
+    [TRAINER_AQUA_GRUNT_SEAFLOOR_CAVERN_2] =
     {
         .trainerClass = TRAINER_CLASS_TEAM_AQUA,
         .encounterMusic_gender = TRAINER_ENCOUNTER_MUSIC_AQUA,
@@ -97,7 +97,7 @@ const struct Trainer gTrainers[] = {
         .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_GruntSeafloorCavern2),
     },
 
-    [TRAINER_GRUNT_7] =
+    [TRAINER_AQUA_GRUNT_SEAFLOOR_CAVERN_3] =
     {
         .trainerClass = TRAINER_CLASS_TEAM_AQUA,
         .encounterMusic_gender = TRAINER_ENCOUNTER_MUSIC_AQUA,
@@ -121,7 +121,7 @@ const struct Trainer gTrainers[] = {
         .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Grunt8),
     },
 
-    [TRAINER_GRUNT_9] =
+    [TRAINER_AQUA_GRUNT_PETALBURG_WOODS] =
     {
         .trainerClass = TRAINER_CLASS_TEAM_AQUA,
         .encounterMusic_gender = TRAINER_ENCOUNTER_MUSIC_AQUA,
@@ -169,7 +169,7 @@ const struct Trainer gTrainers[] = {
         .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Grunt12),
     },
 
-    [TRAINER_GRUNT_13] =
+    [TRAINER_AQUA_GRUNT_MT_CHIMNEY_2] =
     {
         .trainerClass = TRAINER_CLASS_TEAM_AQUA,
         .encounterMusic_gender = TRAINER_ENCOUNTER_MUSIC_AQUA,
@@ -178,7 +178,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Grunt13),
+        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_AquaGruntMtChimney2),
     },
 
     [TRAINER_GRUNT_14] =
@@ -193,7 +193,7 @@ const struct Trainer gTrainers[] = {
         .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Grunt14),
     },
 
-    [TRAINER_GRUNT_15] =
+    [TRAINER_AQUA_GRUNT_RUSTURF_TUNNEL] =
     {
         .trainerClass = TRAINER_CLASS_TEAM_AQUA,
         .encounterMusic_gender = TRAINER_ENCOUNTER_MUSIC_AQUA,
@@ -205,7 +205,7 @@ const struct Trainer gTrainers[] = {
         .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_GruntRusturfTunnel),
     },
 
-    [TRAINER_GRUNT_16] =
+    [TRAINER_AQUA_GRUNT_WEATHER_INST_1] =
     {
         .trainerClass = TRAINER_CLASS_TEAM_AQUA,
         .encounterMusic_gender = TRAINER_ENCOUNTER_MUSIC_AQUA,
@@ -217,7 +217,7 @@ const struct Trainer gTrainers[] = {
         .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_GruntWeatherInst1),
     },
 
-    [TRAINER_GRUNT_17] =
+    [TRAINER_AQUA_GRUNT_WEATHER_INST_2] =
     {
         .trainerClass = TRAINER_CLASS_TEAM_AQUA,
         .encounterMusic_gender = TRAINER_ENCOUNTER_MUSIC_AQUA,
@@ -229,7 +229,7 @@ const struct Trainer gTrainers[] = {
         .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_GruntWeatherInst2),
     },
 
-    [TRAINER_GRUNT_18] =
+    [TRAINER_AQUA_GRUNT_WEATHER_INST_3] =
     {
         .trainerClass = TRAINER_CLASS_TEAM_AQUA,
         .encounterMusic_gender = TRAINER_ENCOUNTER_MUSIC_AQUA,
@@ -241,7 +241,7 @@ const struct Trainer gTrainers[] = {
         .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_GruntWeatherInst3),
     },
 
-    [TRAINER_GRUNT_19] =
+    [TRAINER_AQUA_GRUNT_MUSEUM_1] =
     {
         .trainerClass = TRAINER_CLASS_TEAM_AQUA,
         .encounterMusic_gender = TRAINER_ENCOUNTER_MUSIC_AQUA,
@@ -253,7 +253,7 @@ const struct Trainer gTrainers[] = {
         .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_GruntMuseum1),
     },
 
-    [TRAINER_GRUNT_20] =
+    [TRAINER_AQUA_GRUNT_MUSEUM_2] =
     {
         .trainerClass = TRAINER_CLASS_TEAM_AQUA,
         .encounterMusic_gender = TRAINER_ENCOUNTER_MUSIC_AQUA,
@@ -313,7 +313,7 @@ const struct Trainer gTrainers[] = {
         .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_GruntMtPyre3),
     },
 
-    [TRAINER_GRUNT_25] =
+    [TRAINER_AQUA_GRUNT_WEATHER_INST_4] =
     {
         .trainerClass = TRAINER_CLASS_TEAM_AQUA,
         .encounterMusic_gender = F_TRAINER_FEMALE | TRAINER_ENCOUNTER_MUSIC_AQUA,
@@ -373,7 +373,7 @@ const struct Trainer gTrainers[] = {
         .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Matt),
     },
 
-    [TRAINER_MATT_2] =
+    [TRAINER_MATT_MT_CHIMNEY] =
     {
         .trainerClass = TRAINER_CLASS_AQUA_ADMIN,
         .encounterMusic_gender = TRAINER_ENCOUNTER_MUSIC_AQUA,
@@ -382,7 +382,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY | AI_SCRIPT_SETUP_FIRST_TURN,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Matt2),
+        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_MattMtChimney),
     },
 
     [TRAINER_SHELLY_WEATHER_INSTITUTE] =
@@ -421,7 +421,7 @@ const struct Trainer gTrainers[] = {
         .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Archie),
     },
 
-    [TRAINER_ARCHIE_3] =
+    [TRAINER_ARCHIE_MT_CHIMNEY] =
     {
         .trainerClass = TRAINER_CLASS_AQUA_LEADER,
         .encounterMusic_gender = TRAINER_ENCOUNTER_MUSIC_AQUA,
@@ -430,7 +430,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_SUPER_POTION, ITEM_SUPER_POTION, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY | AI_SCRIPT_TRY_TO_FAINT,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Archie3),
+        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_ArchieMtChimney),
     },
 
     [TRAINER_DAISY] =
@@ -6805,7 +6805,7 @@ const struct Trainer gTrainers[] = {
         .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Maxie1),
     },
 
-    [TRAINER_GRUNT_28] =
+    [TRAINER_GRUNT_MAGMA_HIDEOUT_1] =
     {
         .trainerClass = TRAINER_CLASS_TEAM_MAGMA,
         .encounterMusic_gender = TRAINER_ENCOUNTER_MUSIC_MAGMA,
@@ -6814,10 +6814,10 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Grunt28),
+        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_GruntMagmaHideout1),
     },
 
-    [TRAINER_GRUNT_29] =
+    [TRAINER_GRUNT_MAGMA_HIDEOUT_2] =
     {
         .trainerClass = TRAINER_CLASS_TEAM_MAGMA,
         .encounterMusic_gender = TRAINER_ENCOUNTER_MUSIC_MAGMA,
@@ -6826,10 +6826,10 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Grunt29),
+        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_GruntMagmaHideout2),
     },
 
-    [TRAINER_GRUNT_30] =
+    [TRAINER_GRUNT_MAGMA_HIDEOUT_3] =
     {
         .trainerClass = TRAINER_CLASS_TEAM_MAGMA,
         .encounterMusic_gender = TRAINER_ENCOUNTER_MUSIC_MAGMA,
@@ -6838,10 +6838,10 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Grunt30),
+        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_GruntMagmaHideout3),
     },
 
-    [TRAINER_GRUNT_31] =
+    [TRAINER_GRUNT_MAGMA_HIDEOUT_4] =
     {
         .trainerClass = TRAINER_CLASS_TEAM_MAGMA,
         .encounterMusic_gender = TRAINER_ENCOUNTER_MUSIC_MAGMA,
@@ -6850,10 +6850,10 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Grunt31),
+        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_GruntMagmaHideout4),
     },
 
-    [TRAINER_GRUNT_32] =
+    [TRAINER_MAGMA_GRUNT_SEAFLOOR_CAVERN_1] =
     {
         .trainerClass = TRAINER_CLASS_TEAM_MAGMA,
         .encounterMusic_gender = TRAINER_ENCOUNTER_MUSIC_MAGMA,
@@ -6862,10 +6862,10 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Grunt32),
+        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_MagmaGruntSeafloorCavern1),
     },
 
-    [TRAINER_GRUNT_33] =
+    [TRAINER_MAGMA_GRUNT_SEAFLOOR_CAVERN_2] =
     {
         .trainerClass = TRAINER_CLASS_TEAM_MAGMA,
         .encounterMusic_gender = TRAINER_ENCOUNTER_MUSIC_MAGMA,
@@ -6874,10 +6874,10 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Grunt33),
+        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_MagmaGruntSeafloorCavern2),
     },
 
-    [TRAINER_GRUNT_34] =
+    [TRAINER_MAGMA_GRUNT_SEAFLOOR_CAVERN_3] =
     {
         .trainerClass = TRAINER_CLASS_TEAM_MAGMA,
         .encounterMusic_gender = TRAINER_ENCOUNTER_MUSIC_MAGMA,
@@ -6886,7 +6886,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Grunt34),
+        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_MagmaGruntSeafloorCavern3),
     },
 
     [TRAINER_GRUNT_35] =
@@ -6901,7 +6901,7 @@ const struct Trainer gTrainers[] = {
         .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Grunt35),
     },
 
-    [TRAINER_GRUNT_36] =
+    [TRAINER_MAGMA_GRUNT_PETALBURG_WOODS] =
     {
         .trainerClass = TRAINER_CLASS_TEAM_MAGMA,
         .encounterMusic_gender = TRAINER_ENCOUNTER_MUSIC_MAGMA,
@@ -6910,7 +6910,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Grunt36),
+        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_MagmaGruntPetalburgWoods),
     },
 
     [TRAINER_GRUNT_37] =
@@ -6973,7 +6973,7 @@ const struct Trainer gTrainers[] = {
         .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Grunt41),
     },
 
-    [TRAINER_GRUNT_42] =
+    [TRAINER_MAGMA_GRUNT_RUSTURF_TUNNEL] =
     {
         .trainerClass = TRAINER_CLASS_TEAM_MAGMA,
         .encounterMusic_gender = TRAINER_ENCOUNTER_MUSIC_MAGMA,
@@ -6982,10 +6982,10 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Grunt42),
+        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_MagmaGruntRusturfTunnel),
     },
 
-    [TRAINER_GRUNT_43] =
+    [TRAINER_MAGMA_GRUNT_WEATHER_INST_1] =
     {
         .trainerClass = TRAINER_CLASS_TEAM_MAGMA,
         .encounterMusic_gender = TRAINER_ENCOUNTER_MUSIC_MAGMA,
@@ -6994,10 +6994,10 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Grunt43),
+        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_MagmaGruntWeatherInst1),
     },
 
-    [TRAINER_GRUNT_44] =
+    [TRAINER_MAGMA_GRUNT_WEATHER_INST_2] =
     {
         .trainerClass = TRAINER_CLASS_TEAM_MAGMA,
         .encounterMusic_gender = TRAINER_ENCOUNTER_MUSIC_MAGMA,
@@ -7006,10 +7006,10 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Grunt44),
+        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_MagmaGruntWeatherInst2),
     },
 
-    [TRAINER_GRUNT_45] =
+    [TRAINER_MAGMA_GRUNT_WEATHER_INST_3] =
     {
         .trainerClass = TRAINER_CLASS_TEAM_MAGMA,
         .encounterMusic_gender = TRAINER_ENCOUNTER_MUSIC_MAGMA,
@@ -7018,10 +7018,10 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Grunt45),
+        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_MagmaGruntWeatherInst3),
     },
 
-    [TRAINER_GRUNT_46] =
+    [TRAINER_MAGMA_GRUNT_MUSEUM_1] =
     {
         .trainerClass = TRAINER_CLASS_TEAM_MAGMA,
         .encounterMusic_gender = TRAINER_ENCOUNTER_MUSIC_MAGMA,
@@ -7030,10 +7030,10 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Grunt46),
+        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_MagmaGruntMuseum1),
     },
 
-    [TRAINER_GRUNT_47] =
+    [TRAINER_MAGMA_GRUNT_MUSEUM_2] =
     {
         .trainerClass = TRAINER_CLASS_TEAM_MAGMA,
         .encounterMusic_gender = TRAINER_ENCOUNTER_MUSIC_MAGMA,
@@ -7042,7 +7042,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Grunt47),
+        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_MagmaGruntMuseum2),
     },
 
     [TRAINER_GRUNT_48] =
@@ -7057,7 +7057,7 @@ const struct Trainer gTrainers[] = {
         .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Grunt48),
     },
 
-    [TRAINER_GRUNT_49] =
+    [TRAINER_MAGMA_GRUNT_MT_PYRE_1] =
     {
         .trainerClass = TRAINER_CLASS_TEAM_MAGMA,
         .encounterMusic_gender = TRAINER_ENCOUNTER_MUSIC_MAGMA,
@@ -7066,10 +7066,10 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Grunt49),
+        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_MagmaGruntMtPyre1),
     },
 
-    [TRAINER_GRUNT_50] =
+    [TRAINER_MAGMA_GRUNT_MT_PYRE_2] =
     {
         .trainerClass = TRAINER_CLASS_TEAM_MAGMA,
         .encounterMusic_gender = TRAINER_ENCOUNTER_MUSIC_MAGMA,
@@ -7078,10 +7078,10 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Grunt50),
+        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_MagmaGruntMtPyre2),
     },
 
-    [TRAINER_GRUNT_51] =
+    [TRAINER_MAGMA_GRUNT_MT_PYRE_3] =
     {
         .trainerClass = TRAINER_CLASS_TEAM_MAGMA,
         .encounterMusic_gender = TRAINER_ENCOUNTER_MUSIC_MAGMA,
@@ -7090,10 +7090,10 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Grunt51),
+        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_MagmaGruntMtPyre3),
     },
 
-    [TRAINER_GRUNT_52] =
+    [TRAINER_MAGMA_GRUNT_WEATHER_INST_4] =
     {
         .trainerClass = TRAINER_CLASS_TEAM_MAGMA,
         .encounterMusic_gender = F_TRAINER_FEMALE | TRAINER_ENCOUNTER_MUSIC_MAGMA,
@@ -7102,10 +7102,10 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Grunt52),
+        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_MagmaGruntWeatherInst4),
     },
 
-    [TRAINER_GRUNT_53] =
+    [TRAINER_GRUNT_MAGMA_HIDEOUT_5] =
     {
         .trainerClass = TRAINER_CLASS_TEAM_MAGMA,
         .encounterMusic_gender = F_TRAINER_FEMALE | TRAINER_ENCOUNTER_MUSIC_MAGMA,
@@ -7114,10 +7114,10 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Grunt53),
+        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_GruntMagmaHideout5),
     },
 
-    [TRAINER_GRUNT_54] =
+    [TRAINER_GRUNT_MAGMA_HIDEOUT_6] =
     {
         .trainerClass = TRAINER_CLASS_TEAM_MAGMA,
         .encounterMusic_gender = F_TRAINER_FEMALE | TRAINER_ENCOUNTER_MUSIC_MAGMA,
@@ -7126,7 +7126,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Grunt54),
+        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_GruntMagmaHideout6),
     },
 
     [TRAINER_ANONYMOUS_14] =
@@ -7153,7 +7153,7 @@ const struct Trainer gTrainers[] = {
         .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Anonymous15),
     },
 
-    [TRAINER_TABITHA_1] =
+    [TRAINER_TABITHA_MAGMA_HIDEOUT] =
     {
         .trainerClass = TRAINER_CLASS_MAGMA_ADMIN,
         .encounterMusic_gender = TRAINER_ENCOUNTER_MUSIC_MAGMA,
@@ -7162,7 +7162,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_SUPER_POTION, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY | AI_SCRIPT_SETUP_FIRST_TURN,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Tabitha1),
+        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_TabithaMagmaHideout),
     },
 
     [TRAINER_TABITHA_MT_CHIMNEY] =
@@ -7189,7 +7189,7 @@ const struct Trainer gTrainers[] = {
         .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Anonymous16),
     },
 
-    [TRAINER_COURTNEY_1] =
+    [TRAINER_COURTNEY_WEATHER_INSTITUTE] =
     {
         .trainerClass = TRAINER_CLASS_MAGMA_ADMIN,
         .encounterMusic_gender = F_TRAINER_FEMALE | TRAINER_ENCOUNTER_MUSIC_MAGMA,
@@ -7198,10 +7198,10 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY | AI_SCRIPT_TRY_TO_FAINT,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Courtney1),
+        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_CourtneyWeatherInstitute),
     },
 
-    [TRAINER_COURTNEY_2] =
+    [TRAINER_COURTNEY_SEAFLOOR_CAVERN] =
     {
         .trainerClass = TRAINER_CLASS_MAGMA_ADMIN,
         .encounterMusic_gender = F_TRAINER_FEMALE | TRAINER_ENCOUNTER_MUSIC_MAGMA,
@@ -7210,10 +7210,10 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY | AI_SCRIPT_SETUP_FIRST_TURN,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Courtney2),
+        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_CourtneySeafloorCavern),
     },
 
-    [TRAINER_MAXIE_2] =
+    [TRAINER_MAXIE_SEAFLOOR_CAVERN] =
     {
         .trainerClass = TRAINER_CLASS_MAGMA_LEADER,
         .encounterMusic_gender = TRAINER_ENCOUNTER_MUSIC_MAGMA,
@@ -7222,7 +7222,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_SUPER_POTION, ITEM_SUPER_POTION, ITEM_NONE, ITEM_NONE},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY | AI_SCRIPT_TRY_TO_FAINT,
-        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_Maxie2),
+        .party = NO_ITEM_DEFAULT_MOVES(gTrainerParty_MaxieSeafloorCavern),
     },
 
     [TRAINER_MAXIE_MT_CHIMNEY] =
