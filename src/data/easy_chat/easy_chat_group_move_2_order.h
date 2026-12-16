@@ -2,7 +2,7 @@
 #define DATA_TEXT_EASY_CHAT_GROUPS_MOVE_2_ORDER
 
 #if ENGLISH
-u16 gEasyChatGroupOrder_Move2[] = {
+const u16 gEasyChatGroupOrder_Move2[] = {
     MOVE_ACID,
     MOVE_ACID_ARMOR,
     MOVE_AERIAL_ACE,
@@ -199,7 +199,7 @@ u16 gEasyChatGroupOrder_Move2[] = {
     MOVE_ZAP_CANNON,
 };
 #elif GERMAN
-u16 gEasyChatGroupOrder_Move2[] = {
+const u16 gEasyChatGroupOrder_Move2[] = {
     MOVE_DESTINY_BOND,
     MOVE_PERISH_SONG,
     MOVE_KNOCK_OFF,

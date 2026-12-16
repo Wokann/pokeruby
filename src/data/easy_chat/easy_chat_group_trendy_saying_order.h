@@ -2,7 +2,7 @@
 #define DATA_TEXT_EASY_CHAT_GROUPS_TRENDY_SAYING_ORDER
 
 #if ENGLISH
-u16 gEasyChatGroupOrder_TrendySaying[] = {
+const u16 gEasyChatGroupOrder_TrendySaying[] = {
     EC_INDEX(EC_WORD_1_HIT_KO_EXCL),
     EC_INDEX(EC_WORD_AVANT_GARDE),
     EC_INDEX(EC_WORD_BABY),
@@ -38,7 +38,7 @@ u16 gEasyChatGroupOrder_TrendySaying[] = {
     EC_INDEX(EC_WORD_YOUNG),
 };
 #elif GERMAN
-u16 gEasyChatGroupOrder_TrendySaying[] = {
+const u16 gEasyChatGroupOrder_TrendySaying[] = {
     EC_INDEX(EC_WORD_UGLY),
     EC_INDEX(EC_WORD_HASSLE),
     EC_INDEX(EC_WORD_AVANT_GARDE),

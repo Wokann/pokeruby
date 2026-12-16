@@ -2,7 +2,7 @@
 #define DATA_TEXT_EASY_CHAT_GROUPS_SPEECH_ORDER
 
 #if ENGLISH
-u16 gEasyChatGroupOrder_Speech[] = {
+const u16 gEasyChatGroupOrder_Speech[] = {
     EC_INDEX(EC_WORD_A_LITTLE),
     EC_INDEX(EC_WORD_A_LOT),
     EC_INDEX(EC_WORD_A_TINY_BIT),
@@ -65,7 +65,7 @@ u16 gEasyChatGroupOrder_Speech[] = {
     EC_INDEX(EC_WORD_WILD),
 };
 #elif GERMAN
-u16 gEasyChatGroupOrder_Speech[] = {
+const u16 gEasyChatGroupOrder_Speech[] = {
     EC_INDEX(EC_WORD_BUT),
     EC_INDEX(EC_WORD_AS_IF),
     EC_INDEX(EC_WORD_ALSO),

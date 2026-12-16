@@ -2,7 +2,7 @@
 #define DATA_TEXT_EASY_CHAT_GROUPS_ENDINGS_ORDER
 
 #if ENGLISH
-u16 gEasyChatGroupOrder_Endings[] = {
+const u16 gEasyChatGroupOrder_Endings[] = {
     EC_INDEX(EC_WORD_A),
     EC_INDEX(EC_WORD_ABOUT),
     EC_INDEX(EC_WORD_AFTER),
@@ -74,7 +74,7 @@ u16 gEasyChatGroupOrder_Endings[] = {
     EC_INDEX(EC_WORD_WOULD),
 };
 #elif GERMAN
-u16 gEasyChatGroupOrder_Endings[] = {
+const u16 gEasyChatGroupOrder_Endings[] = {
     EC_INDEX(EC_WORD_LIKE),
     EC_INDEX(EC_WORD_ALL),
     EC_INDEX(EC_WORD_THAN),

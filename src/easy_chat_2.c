@@ -19,7 +19,6 @@
 #include "strings.h"
 #include "trig.h"
 #include "scanline_effect.h"
-#include "data/easy_chat/easy_chat_groups.h"
 
 
 void CreateMainCursorSprite(void);
@@ -2095,6 +2094,8 @@ void UpdateEasyChatScanlineEffect(void)
     }
 }
 
+#include "data/easy_chat/easy_chat_groups.h"
+
 u8 *CopyEasyChatGroupName(u8 *dest, u8 groupId, int unused)
 {
     return StringCopy(dest, sEasyChatGroupNamePointers[groupId]);
@@ -2395,7 +2396,7 @@ static bool8 IsEasyChatWordInvalid(u16 easyChatWord)
             case EC_GROUP_POKEMON_NATIONAL:
             case EC_GROUP_MOVE_1:
             case EC_GROUP_MOVE_2:
-                list = (u16 *)gEasyChatGroupWords[groupId];
+                list = (const u16 *)gEasyChatGroupWords[groupId];
                 for (i = 0; i < gEasyChatGroupSizes[groupId]; i++)
                 {
                     if (index == list[i])
@@ -2416,7 +2417,7 @@ static bool8 IsEasyChatWordInvalid(u16 easyChatWord)
 u32 GetEasyChatWordIndexInGroup(s32 group, s32 wordId)
 {
     s32 i;
-    u16 *words;
+    const u16 *words;
     u32 wordIndex = 0;
 
     switch (group)
@@ -2425,7 +2426,7 @@ u32 GetEasyChatWordIndexInGroup(s32 group, s32 wordId)
     case EC_GROUP_POKEMON_NATIONAL:
     case EC_GROUP_MOVE_1:
     case EC_GROUP_MOVE_2:
-        words = (u16 *)gEasyChatGroupWords[group];
+        words = (const u16 *)gEasyChatGroupWords[group];
         for (i = 0; i < gEasyChatGroupSizes[group]; i++)
         {
             if (wordId == words[i])
@@ -2668,7 +2669,7 @@ u16 GetRandomEasyChatWordFromGroup(u16 groupId)
      || groupId == EC_GROUP_MOVE_1
      || groupId == EC_GROUP_MOVE_2)
     {
-        index = ((u16 *) gEasyChatGroupWords[groupId])[index];
+        index = ((const u16 *)gEasyChatGroupWords[groupId])[index];
     }
 
     return EC_WORD(groupId, index);
@@ -2838,7 +2839,7 @@ static bool8 EasyChatIsNationalPokedexEnabled(void)
 
 static u16 GetRandomUnlockedEasyChatPokemon(void)
 {
-    u16 *species;
+    const u16 *species;
     u16 index;
     u16 i;
     u8 numWords;
@@ -2849,7 +2850,7 @@ static u16 GetRandomUnlockedEasyChatPokemon(void)
         return EC_EMPTY_WORD;
 
     index = Random() % index;
-    species = (u16 *)gEasyChatGroupWords[EC_GROUP_POKEMON];
+    species = (const u16 *)gEasyChatGroupWords[EC_GROUP_POKEMON];
     for (i = 0, numWords = gEasyChatGroupSizes[EC_GROUP_POKEMON]; i < numWords; i++)
     {
         const u16 dexNum = SpeciesToNationalPokedexNum(*species);

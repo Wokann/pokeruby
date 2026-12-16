@@ -2,7 +2,7 @@
 #define DATA_TEXT_EASY_CHAT_GROUPS_FEELINGS_ORDER
 
 #if ENGLISH
-u16 gEasyChatGroupOrder_Feelings[] = {
+const u16 gEasyChatGroupOrder_Feelings[] = {
     EC_INDEX(EC_WORD_ADORE),
     EC_INDEX(EC_WORD_ALL_RIGHT),
     EC_INDEX(EC_WORD_ANGER),
@@ -74,7 +74,7 @@ u16 gEasyChatGroupOrder_Feelings[] = {
     EC_INDEX(EC_WORD_WANTS),
 };
 #elif GERMAN
-u16 gEasyChatGroupOrder_Feelings[] = {
+const u16 gEasyChatGroupOrder_Feelings[] = {
     EC_INDEX(EC_WORD_DISLIKES),
     EC_INDEX(EC_WORD_EXCITE),
     EC_INDEX(EC_WORD_GETS),

@@ -2,7 +2,7 @@
 #define DATA_TEXT_EASY_CHAT_GROUPS_MISC_ORDER
 
 #if ENGLISH
-u16 gEasyChatGroupOrder_Misc[] = {
+const u16 gEasyChatGroupOrder_Misc[] = {
     EC_INDEX(EC_WORD_ABOVE),
     EC_INDEX(EC_WORD_AM),
     EC_INDEX(EC_WORD_AWAY),
@@ -47,7 +47,7 @@ u16 gEasyChatGroupOrder_Misc[] = {
     EC_INDEX(EC_WORD_WHY),
 };
 #elif GERMAN
-u16 gEasyChatGroupOrder_Misc[] = {
+const u16 gEasyChatGroupOrder_Misc[] = {
     EC_INDEX(EC_WORD_UM),
     EC_INDEX(EC_WORD_EVERY),
     EC_INDEX(EC_WORD_OUTSIDE),

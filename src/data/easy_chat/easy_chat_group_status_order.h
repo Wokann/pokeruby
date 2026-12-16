@@ -2,7 +2,7 @@
 #define DATA_TEXT_EASY_CHAT_GROUPS_STATUS_ORDER
 
 #if ENGLISH
-u16 gEasyChatGroupOrder_Status[] = {
+const u16 gEasyChatGroupOrder_Status[] = {
     EC_INDEX(EC_WORD_AIR_LOCK),
     EC_INDEX(EC_WORD_ALT_COLOR),
     EC_INDEX(EC_WORD_ARENA_TRAP),
@@ -114,7 +114,7 @@ u16 gEasyChatGroupOrder_Status[] = {
     EC_INDEX(EC_WORD_WONDER_GUARD),
 };
 #elif GERMAN
-u16 gEasyChatGroupOrder_Status[] = {
+const u16 gEasyChatGroupOrder_Status[] = {
     EC_INDEX(EC_WORD_KEEN_EYE),
     EC_INDEX(EC_WORD_GUTS),
     EC_INDEX(EC_WORD_ALT_COLOR),

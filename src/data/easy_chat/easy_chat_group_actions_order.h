@@ -2,7 +2,7 @@
 #define DATA_TEXT_EASY_CHAT_GROUPS_ACTIONS_ORDER
 
 #if ENGLISH
-u16 gEasyChatGroupOrder_Actions[] = {
+const u16 gEasyChatGroupOrder_Actions[] = {
     EC_INDEX(EC_WORD_ALLOW),
     EC_INDEX(EC_WORD_ANGERS),
     EC_INDEX(EC_WORD_APPEAR),
@@ -83,7 +83,7 @@ u16 gEasyChatGroupOrder_Actions[] = {
     EC_INDEX(EC_WORD_WORRY),
 };
 #elif GERMAN
-u16 gEasyChatGroupOrder_Actions[] = {
+const u16 gEasyChatGroupOrder_Actions[] = {
     EC_INDEX(EC_WORD_BRAG),
     EC_INDEX(EC_WORD_WORKING),
     EC_INDEX(EC_WORD_ANGERS),

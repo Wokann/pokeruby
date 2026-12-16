@@ -2,7 +2,7 @@
 #define DATA_TEXT_EASY_CHAT_GROUPS_TRAINER_ORDER
 
 #if ENGLISH
-u16 gEasyChatGroupOrder_Trainer[] = {
+const u16 gEasyChatGroupOrder_Trainer[] = {
     EC_INDEX(EC_WORD_CENTER),
     EC_INDEX(EC_WORD_EGG),
     EC_INDEX(EC_WORD_ENCYCLOPEDIA),
@@ -24,7 +24,7 @@ u16 gEasyChatGroupOrder_Trainer[] = {
     EC_INDEX(EC_WORD_VERSION),
 };
 #elif GERMAN
-u16 gEasyChatGroupOrder_Trainer[] = {
+const u16 gEasyChatGroupOrder_Trainer[] = {
     EC_INDEX(EC_WORD_GET),
     EC_INDEX(EC_WORD_CENTER),
     EC_INDEX(EC_WORD_I_CHOOSE_YOU),

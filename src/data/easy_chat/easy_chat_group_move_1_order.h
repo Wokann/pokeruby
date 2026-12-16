@@ -2,7 +2,7 @@
 #define DATA_TEXT_EASY_CHAT_GROUPS_MOVE_1_ORDER
 
 #if ENGLISH
-u16 gEasyChatGroupOrder_Move1[] = {
+const u16 gEasyChatGroupOrder_Move1[] = {
     MOVE_ABSORB,
     MOVE_AEROBLAST,
     MOVE_AGILITY,
@@ -158,7 +158,7 @@ u16 gEasyChatGroupOrder_Move1[] = {
     MOVE_YAWN,
 };
 #elif GERMAN
-u16 gEasyChatGroupOrder_Move1[] = {
+const u16 gEasyChatGroupOrder_Move1[] = {
     MOVE_ABSORB,
     MOVE_AGILITY,
     MOVE_SIGNAL_BEAM,

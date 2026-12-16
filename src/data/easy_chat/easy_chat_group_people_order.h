@@ -2,7 +2,7 @@
 #define DATA_TEXT_EASY_CHAT_GROUPS_PEOPLE_ORDER
 
 #if ENGLISH
-u16 gEasyChatGroupOrder_People[] = {
+const u16 gEasyChatGroupOrder_People[] = {
     EC_INDEX(EC_WORD_ADULT),
     EC_INDEX(EC_WORD_ALLY),
     EC_INDEX(EC_WORD_AREN_T),
@@ -80,7 +80,7 @@ u16 gEasyChatGroupOrder_People[] = {
     EC_INDEX(EC_WORD_YOURS),
 };
 #elif GERMAN
-u16 gEasyChatGroupOrder_People[] = {
+const u16 gEasyChatGroupOrder_People[] = {
     EC_INDEX(EC_WORD_BROTHER),
     EC_INDEX(EC_WORD_LADY),
     EC_INDEX(EC_WORD_IT_S),

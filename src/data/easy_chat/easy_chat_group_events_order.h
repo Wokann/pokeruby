@@ -2,7 +2,7 @@
 #define DATA_TEXT_EASY_CHAT_GROUPS_EVENTS_ORDER
 
 #if ENGLISH
-u16 gEasyChatGroupOrder_Events[] = {
+const u16 gEasyChatGroupOrder_Events[] = {
     EC_INDEX(EC_WORD_APPEAL),
     EC_INDEX(EC_WORD_BATTLE_ROOM),
     EC_INDEX(EC_WORD_BATTLE_TOWER),
@@ -27,7 +27,7 @@ u16 gEasyChatGroupOrder_Events[] = {
     EC_INDEX(EC_WORD_SUPER),
 };
 #elif GERMAN
-u16 gEasyChatGroupOrder_Events[] = {
+const u16 gEasyChatGroupOrder_Events[] = {
     EC_INDEX(EC_WORD_APPEAL),
     EC_INDEX(EC_WORD_STAY_AT_HOME),
     EC_INDEX(EC_WORD_RIBBON),

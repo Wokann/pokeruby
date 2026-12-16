@@ -2,7 +2,7 @@
 #define DATA_TEXT_EASY_CHAT_GROUPS_CONDITIONS_ORDER
 
 #if ENGLISH
-u16 gEasyChatGroupOrder_Conditions[] = {
+const u16 gEasyChatGroupOrder_Conditions[] = {
     EC_INDEX(EC_WORD_ABSENT),
     EC_INDEX(EC_WORD_ALONE),
     EC_INDEX(EC_WORD_AMUSING),
@@ -74,7 +74,7 @@ u16 gEasyChatGroupOrder_Conditions[] = {
     EC_INDEX(EC_WORD_WELL),
 };
 #elif GERMAN
-u16 gEasyChatGroupOrder_Conditions[] = {
+const u16 gEasyChatGroupOrder_Conditions[] = {
     EC_INDEX(EC_WORD_PREPOSTEROUS),
     EC_INDEX(EC_WORD_ABSENT),
     EC_INDEX(EC_WORD_ALONE),

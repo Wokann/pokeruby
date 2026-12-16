@@ -517,7 +517,6 @@ SECTIONS {
         src/bike.o(.rodata);
         src/easy_chat.o(.rodata);
         src/easy_chat_2.o(.rodata);
-        src/easy_chat_2.o(.data);
         src/pokenav_before.o(.rodata);
         src/pokenav.o(.rodata);
         src/trainers_eye.o(.rodata);

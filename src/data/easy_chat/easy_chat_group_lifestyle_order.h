@@ -2,7 +2,7 @@
 #define DATA_TEXT_EASY_CHAT_GROUPS_LIFESTYLE_ORDER
 
 #if ENGLISH
-u16 gEasyChatGroupOrder_Lifestyle[] = {
+const u16 gEasyChatGroupOrder_Lifestyle[] = {
     EC_INDEX(EC_WORD_ALLOWANCE),
     EC_INDEX(EC_WORD_BATH),
     EC_INDEX(EC_WORD_CHORES),
@@ -50,7 +50,7 @@ u16 gEasyChatGroupOrder_Lifestyle[] = {
     EC_INDEX(EC_WORD_WORLD),
 };
 #elif GERMAN
-u16 gEasyChatGroupOrder_Lifestyle[] = {
+const u16 gEasyChatGroupOrder_Lifestyle[] = {
     EC_INDEX(EC_WORD_WORK),
     EC_INDEX(EC_WORD_BATH),
     EC_INDEX(EC_WORD_LETTER),

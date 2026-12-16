@@ -2,7 +2,7 @@
 #define DATA_TEXT_EASY_CHAT_GROUPS_POKEMON_ORDER
 
 #if ENGLISH
-u16 gEasyChatGroupOrder_Pokemon[] = {
+const u16 gEasyChatGroupOrder_Pokemon[] = {
     SPECIES_ABRA,
     SPECIES_ABSOL,
     SPECIES_AGGRON,
@@ -207,7 +207,7 @@ u16 gEasyChatGroupOrder_Pokemon[] = {
     SPECIES_ZUBAT,
 };
 #elif GERMAN
-u16 gEasyChatGroupOrder_Pokemon[] = {
+const u16 gEasyChatGroupOrder_Pokemon[] = {
     SPECIES_HUNTAIL,
     SPECIES_ABRA,
     SPECIES_ABSOL,

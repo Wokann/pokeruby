@@ -2,7 +2,7 @@
 #define DATA_TEXT_EASY_CHAT_GROUPS_TIME_ORDER
 
 #if ENGLISH
-u16 gEasyChatGroupOrder_Time[] = {
+const u16 gEasyChatGroupOrder_Time[] = {
     EC_INDEX(EC_WORD_AGE),
     EC_INDEX(EC_WORD_ALMOST),
     EC_INDEX(EC_WORD_ALWAYS),
@@ -50,7 +50,7 @@ u16 gEasyChatGroupOrder_Time[] = {
     EC_INDEX(EC_WORD_YESTERDAY),
 };
 #elif GERMAN
-u16 gEasyChatGroupOrder_Time[] = {
+const u16 gEasyChatGroupOrder_Time[] = {
     EC_INDEX(EC_WORD_AGE),
     EC_INDEX(EC_WORD_ANOTHER),
     EC_INDEX(EC_WORD_BEGINNING),

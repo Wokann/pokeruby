@@ -2,7 +2,7 @@
 #define DATA_TEXT_EASY_CHAT_GROUPS_HOBBIES_ORDER
 
 #if ENGLISH
-u16 gEasyChatGroupOrder_Hobbies[] = {
+const u16 gEasyChatGroupOrder_Hobbies[] = {
     EC_INDEX(EC_WORD_ADVENTURE),
     EC_INDEX(EC_WORD_ANIME),
     EC_INDEX(EC_WORD_BALL),
@@ -59,7 +59,7 @@ u16 gEasyChatGroupOrder_Hobbies[] = {
     EC_INDEX(EC_WORD_WALK),
 };
 #elif GERMAN
-u16 gEasyChatGroupOrder_Hobbies[] = {
+const u16 gEasyChatGroupOrder_Hobbies[] = {
     EC_INDEX(EC_WORD_ADVENTURE),
     EC_INDEX(EC_WORD_FISHING),
     EC_INDEX(EC_WORD_ANIME),

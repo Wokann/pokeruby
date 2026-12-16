@@ -2,7 +2,7 @@
 #define DATA_TEXT_EASY_CHAT_GROUPS_BATTLE_ORDER
 
 #if ENGLISH
-u16 gEasyChatGroupOrder_Battle[] = {
+const u16 gEasyChatGroupOrder_Battle[] = {
     EC_INDEX(EC_WORD_ACCEPT),
     EC_INDEX(EC_WORD_AIM),
     EC_INDEX(EC_WORD_ATTACK),
@@ -68,7 +68,7 @@ u16 gEasyChatGroupOrder_Battle[] = {
     EC_INDEX(EC_WORD_WON),
 };
 #elif GERMAN
-u16 gEasyChatGroupOrder_Battle[] = {
+const u16 gEasyChatGroupOrder_Battle[] = {
     EC_INDEX(EC_WORD_REJECT),
     EC_INDEX(EC_WORD_ACCEPT),
     EC_INDEX(EC_WORD_ATTACK),

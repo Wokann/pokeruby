@@ -2,7 +2,7 @@
 #define DATA_TEXT_EASY_CHAT_GROUPS_ADJECTIVES_ORDER
 
 #if ENGLISH
-u16 gEasyChatGroupOrder_Adjectives[] = {
+const u16 gEasyChatGroupOrder_Adjectives[] = {
     EC_INDEX(EC_WORD_ANTICIPATION),
     EC_INDEX(EC_WORD_AWESOME),
     EC_INDEX(EC_WORD_BREAK),
@@ -41,7 +41,7 @@ u16 gEasyChatGroupOrder_Adjectives[] = {
     EC_INDEX(EC_WORD_YET),
 };
 #elif GERMAN
-u16 gEasyChatGroupOrder_Adjectives[] = {
+const u16 gEasyChatGroupOrder_Adjectives[] = {
     EC_INDEX(EC_WORD_WIMPY),
     EC_INDEX(EC_WORD_SHREDDED),
     EC_INDEX(EC_WORD_SMOOTH),

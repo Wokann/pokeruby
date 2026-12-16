@@ -2,7 +2,7 @@
 #define DATA_TEXT_EASY_CHAT_GROUPS_GREETINGS_ORDER
 
 #if ENGLISH
-u16 gEasyChatGroupOrder_Greetings[] = {
+const u16 gEasyChatGroupOrder_Greetings[] = {
     EC_INDEX(EC_WORD_APOLOGIZE),
     EC_INDEX(EC_WORD_APPRECIATE),
     EC_INDEX(EC_WORD_BYE_BYE),
@@ -47,7 +47,7 @@ u16 gEasyChatGroupOrder_Greetings[] = {
     EC_INDEX(EC_WORD_YO),
 };
 #elif GERMAN
-u16 gEasyChatGroupOrder_Greetings[] = {
+const u16 gEasyChatGroupOrder_Greetings[] = {
     EC_INDEX(EC_WORD_COME_OVER),
     EC_INDEX(EC_WORD_OI),
     EC_INDEX(EC_WORD_MEET_YOU),
