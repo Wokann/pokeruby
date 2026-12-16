@@ -1,7 +1,6 @@
 . = ALIGN(4); src/main.o(.bss);
 . = ALIGN(4); src/sprite.o(.bss);
 . = ALIGN(4); src/text.o(.bss);
-. = ALIGN(4); src/string_util.o(.bss);
 . = ALIGN(4); src/link.o(.bss);
 . = ALIGN(4); src/rtc.o(.bss);
 . = ALIGN(4); src/daycare.o(.bss);

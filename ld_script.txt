@@ -427,7 +427,6 @@ SECTIONS {
         src/reset_rtc_screen.o(.rodata);
         src/party_menu.o(.rodata);
         src/start_menu.o(.rodata);
-        src/debug/start_menu_debug.o(.data);
         src/debug/start_menu_debug.o(.rodata);
         src/menu.o(.rodata);
         src/tileset_anims.o(.rodata);
@@ -526,7 +525,6 @@ SECTIONS {
         src/mauville_old_man.o(.rodata);
         src/mail.o(.rodata);
         src/menu_helpers.o(.rodata);
-        src/script_party_menu.o(.rodata);
         src/heal_location.o(.rodata);
         src/region_map.o(.rodata);
         src/image_processing_effects.o(.rodata);
