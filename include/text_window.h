@@ -3,7 +3,7 @@
 
 #define WINDOW_FRAMES_COUNT 20
 
-#include "text.h"
+#include "window.h"
 
 struct TilesPal
 {

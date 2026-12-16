@@ -2,6 +2,7 @@
 #ifndef GUARD_TRADE_H
 #define GUARD_TRADE_H
 
+#include "window.h"
 #include "constants/trade.h"
 
 struct TradeAnimState {
