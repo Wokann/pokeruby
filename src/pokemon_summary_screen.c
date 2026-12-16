@@ -41,6 +41,15 @@
 #include "constants/songs.h"
 #include "constants/species.h"
 #include "constants/region_map_sections.h"
+
+enum {
+    PSS_PAGE_INFO,
+    PSS_PAGE_SKILLS,
+    PSS_PAGE_BATTLE_MOVES,
+    PSS_PAGE_CONTEST_MOVES,
+    PSS_PAGE_COUNT,
+};
+
 #define MOVE_SELECTOR_SPRITES_COUNT 10
 #define TYPE_ICON_SPRITE_COUNT (MAX_MON_MOVES + 1)
 
@@ -611,7 +620,7 @@ static void VBlank(void)
     TransferPlttBuffer();
 }
 
-void ShowPokemonSummaryScreen(struct Pokemon *mons, u8 monIndex, u8 maxMonIndex, MainCallback callback, u8 mode)
+void ShowPokemonSummaryScreen(struct Pokemon *mons, u8 monIndex, u8 maxMonIndex, void (*callback)(void), u8 mode)
 {
     gPaletteFade.bufferTransferDisabled = TRUE;
 
@@ -673,7 +682,7 @@ void ShowPokemonSummaryScreen(struct Pokemon *mons, u8 monIndex, u8 maxMonIndex,
     SetMainCallback2(CB2_InitSummaryScreen);
 }
 
-void ShowSelectMovePokemonSummaryScreen(struct Pokemon *mons, u8 monIndex, u8 maxMonIndex, MainCallback callback, u16 newMove)
+void ShowSelectMovePokemonSummaryScreen(struct Pokemon *mons, u8 monIndex, u8 maxMonIndex, void (*callback)(void), u16 newMove)
 {
     ShowPokemonSummaryScreen(mons, monIndex, maxMonIndex, callback, SUMMARY_MODE_SELECT_MOVE);
     sMonSummaryScreen.newMove = newMove;
@@ -2608,7 +2617,7 @@ static void PokemonSummaryScreen_PrintTrainerMemo(struct Pokemon *mon, u8 left, 
             *ptr = CHAR_NEWLINE;
             ptr++;
 
-            CopyLocationName(gStringVar1, locationMet);
+            GetMapNameHandleEvilTeamHideout(gStringVar1, locationMet);
             ptr = SummaryScreen_CopyColoredString(ptr, gStringVar1, PSS_TEXT_COLOR_RED);
             StringCopy(ptr, gText_TrainerMemo_Hatched);
         }
@@ -2627,7 +2636,7 @@ static void PokemonSummaryScreen_PrintTrainerMemo(struct Pokemon *mon, u8 left, 
             *ptr = CHAR_NEWLINE;
             ptr++;
 
-            CopyLocationName(gStringVar1, locationMet);
+            GetMapNameHandleEvilTeamHideout(gStringVar1, locationMet);
             ptr = SummaryScreen_CopyColoredString(ptr, gStringVar1, PSS_TEXT_COLOR_RED);
             StringCopy(ptr, gText_TrainerMemo_MetMatchingOT);
         }
@@ -2671,7 +2680,7 @@ static void PokemonSummaryScreen_PrintTrainerMemo(struct Pokemon *mon, u8 left, 
                 *ptr = CHAR_NEWLINE;
                 ptr++;
 
-                CopyLocationName(gStringVar1, locationMet);
+                GetMapNameHandleEvilTeamHideout(gStringVar1, locationMet);
                 ptr = SummaryScreen_CopyColoredString(ptr, gStringVar1, PSS_TEXT_COLOR_RED);
                 StringCopy(ptr, gText_TrainerMemo_MetDifferentOT);
             }

@@ -10,8 +10,8 @@ extern TaskFunc gSavedTaskFuncForLinkRecvQueueSpace;
 extern const u8 *const gMoveDescriptionPointers[];
 extern const u8 *const gNatureNamePointers[];
 
-void ShowPokemonSummaryScreen(struct Pokemon *mons, u8 monIndex, u8 maxMonIndex, MainCallback callback, u8 mode);
-void ShowSelectMovePokemonSummaryScreen(struct Pokemon *mons, u8 monIndex, u8 maxMonIndex, MainCallback callback, u16 newMove);
+void ShowPokemonSummaryScreen(struct Pokemon *mons, u8 monIndex, u8 maxMonIndex, void (*callback)(void), u8 mode);
+void ShowSelectMovePokemonSummaryScreen(struct Pokemon *mons, u8 monIndex, u8 maxMonIndex, void (*callback)(void), u16 newMove);
 u8 GetMoveSlotToReplace(void);
 u8 *PokemonSummaryScreen_CopyPokemonLevel(u8 *dest, u8 level);
 
@@ -28,15 +28,6 @@ enum PokemonSummaryScreenMode
     SUMMARY_MODE_BOX_MOVES_ONLY,
 };
 
-enum PokemonSummaryScreenPage
-{
-	PSS_PAGE_INFO,
-	PSS_PAGE_SKILLS,
-	PSS_PAGE_BATTLE_MOVES,
-	PSS_PAGE_CONTEST_MOVES,
-	PSS_PAGE_COUNT,
-};
-
 struct PokemonSummaryScreenData
 {
     /*0x00*/ union {
@@ -47,7 +38,7 @@ struct PokemonSummaryScreenData
     /*0x08*/ u8 mode; // see enum PokemonSummaryScreenMode
     /*0x09*/ u8 curMonIndex;
     /*0x0A*/ u8 maxMonIndex;
-    /*0x0B*/ u8 currPageIndex; // enum PokemonSummaryScreenPage
+    /*0x0B*/ u8 currPageIndex;
     /*0x0C*/ u8 monSpriteId;
     /*0x0D*/ u8 ballSpriteId;
     /*0x0E*/ bool8 isBoxMon;
