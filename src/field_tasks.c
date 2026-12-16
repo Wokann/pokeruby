@@ -828,7 +828,7 @@ enum {
 };
 #define tSlopeAnimTime(i) data[(i) * SLOPE_DATA_SIZE + SLOPE_DATA_START + SLOPE_TIME]
 
-static const u16 sMuddySlopeAnimationMetatiles[] = {
+static const u16 sMuddySlopeMetatiles[] = {
     METATILE_ID(General, MuddySlope_Frame0),
     METATILE_ID(General, MuddySlope_Frame3),
     METATILE_ID(General, MuddySlope_Frame2),
@@ -836,15 +836,15 @@ static const u16 sMuddySlopeAnimationMetatiles[] = {
 };
 
 #define SLOPE_ANIM_TIME 32
-#define SLOPE_ANIM_STEP_TIME (SLOPE_ANIM_TIME / (int)ARRAY_COUNT(sMuddySlopeAnimationMetatiles))
+#define SLOPE_ANIM_STEP_TIME (SLOPE_ANIM_TIME / (int)ARRAY_COUNT(sMuddySlopeMetatiles))
 
-static void SetMuddySlopeAnimatedMetatile(s16 *counter, s16 x, s16 y)
+static void SetMuddySlopeMetatile(s16 *data, s16 x, s16 y)
 {
     u16 metatileId;
-    if (--(counter[SLOPE_TIME]) == 0)
+    if ((--data[SLOPE_TIME]) == 0)
         metatileId = METATILE_ID(General, MuddySlope_Frame0);
     else
-        metatileId = sMuddySlopeAnimationMetatiles[counter[SLOPE_TIME] / SLOPE_ANIM_STEP_TIME];
+        metatileId = sMuddySlopeMetatiles[data[SLOPE_TIME] / SLOPE_ANIM_STEP_TIME];
 
     MapGridSetMetatileIdAt(x, y, metatileId);
     CurrentMapDrawMetatileAt(x, y);
@@ -920,7 +920,7 @@ static void Task_MuddySlope(u8 taskId)
         {
             data[i + SLOPE_X] -= cameraOffsetX;
             data[i + SLOPE_Y] -= cameraOffsetY;
-            SetMuddySlopeAnimatedMetatile(&data[i + SLOPE_TIME], data[i + SLOPE_X], data[i + SLOPE_Y]);
+            SetMuddySlopeMetatile(&data[i + SLOPE_TIME], data[i + SLOPE_X], data[i + SLOPE_Y]);
         }
     }
 }
