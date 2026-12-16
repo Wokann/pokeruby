@@ -1,5 +1,4 @@
 #include "global.h"
-#include "constants/rgb.h"
 #include "reset_rtc_screen.h"
 #include "event_data.h"
 #include "main.h"
@@ -13,10 +12,10 @@
 #include "sound.h"
 #include "string_util.h"
 #include "strings.h"
-
 #include "task.h"
 #include "text.h"
 #include "scanline_effect.h"
+#include "constants/rgb.h"
 
 #define PALTAG_ARROW 0x1000
 
@@ -130,7 +129,7 @@ static const u16 sArrow_Pal[] = INCGFX_U16("graphics/reset_rtc_screen/arrow.pal"
 static const struct SpriteFrameImage sPicTable_Arrow[] =
 {
     obj_frame_tiles(sArrowDown_Gfx),
-    obj_frame_tiles(sArrowRight_Gfx),
+    obj_frame_tiles(sArrowRight_Gfx)
 };
 
 static const struct SpritePalette sSpritePalette_Arrow =
