@@ -62,7 +62,7 @@ static u16 *GetPlayerRecvBuffer(u8 player);
 void SetRecordStructSize(void);
 static void ShufflePlayerIndices(u8 *data);
 static void ReceiveOldManData(u8 *records, size_t recordSize, u8 multiplayerId);
-static void ReceiveBattleTowerData(void *records, u32 recordSize, u8 multiplayerId);
+static void ReceiveBattleTowerData(void *records, size_t recordSize, u8 multiplayerId);
 static u8 GetDaycareMailItemId(struct DaycareMail *mail);
 static void SwapDaycareMail(u8 *records, size_t recordSize, u8 idxs[][2], u8 playerSlot1, u8 playerSlot2);
 static u8 CalculateDaycareMailRandSum(const u8 *src);
@@ -80,7 +80,7 @@ struct PlayerRecordRS
     struct SecretBase secretBases[SECRET_BASES_COUNT];
     TVShow tvShows[TV_SHOWS_COUNT];
     PokeNews pokeNews[POKE_NEWS_COUNT];
-    union OldMan oldMan;
+    OldMan oldMan;
     struct DewfordTrend dewfordTrends[SAVED_TRENDS_COUNT];
     struct RecordMixingDaycareMail daycareMail;
     struct RSBattleTowerRecord battleTowerRecord;
@@ -489,12 +489,12 @@ static void ReceiveOldManData(u8 *records, size_t recordSize, u8 multiplayerId)
 
     ShufflePlayerIndices(mixIndices);
     //Probably not how it was originally written, but this matches.
-    memcpy(records + multiplayerId * recordSize, (oldManSave = sOldManSave), sizeof(union OldMan));
-    memcpy(oldManSave, records + mixIndices[multiplayerId] * recordSize, sizeof(union OldMan));
+    memcpy(records + multiplayerId * recordSize, (oldManSave = sOldManSave), sizeof(OldMan));
+    memcpy(oldManSave, records + mixIndices[multiplayerId] * recordSize, sizeof(OldMan));
     ResetMauvilleOldManFlag();
 }
 
-static void ReceiveBattleTowerData(void *records, u32 recordSize, u8 multiplayerId)
+static void ReceiveBattleTowerData(void *records, size_t recordSize, u8 multiplayerId)
 {
     ShufflePlayerIndices(sBattleTowerPlayerIndices);
     memcpy(records + recordSize * multiplayerId, records + recordSize * sBattleTowerPlayerIndices[multiplayerId], sizeof(struct RSBattleTowerRecord));

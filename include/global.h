@@ -252,29 +252,29 @@ struct Pokedex
 
 struct BattleTowerPokemon
 {
-    /*0x00*/u16 species;
-    /*0x02*/u16 heldItem;
-    /*0x04*/u16 moves[MAX_MON_MOVES];
-    /*0x0C*/u8 level;
-    /*0x0D*/u8 ppBonuses;
-    /*0x0E*/u8 hpEV;
-    /*0x0F*/u8 attackEV;
-    /*0x10*/u8 defenseEV;
-    /*0x11*/u8 speedEV;
-    /*0x12*/u8 spAttackEV;
-    /*0x13*/u8 spDefenseEV;
-    /*0x14*/u32 otId;
-    /*0x18*/u32 hpIV:5;
-    /*0x18*/u32 attackIV:5;
-    /*0x19*/u32 defenseIV:5;
-    /*0x19*/u32 speedIV:5;
-    /*0x1A*/u32 spAttackIV:5;
-    /*0x1A*/u32 spDefenseIV:5;
-    /*0x1B*/u32 gap:1;
-    /*0x1B*/u32 abilityNum:1;
-    /*0x1C*/u32 personality;
-    /*0x20*/u8 nickname[POKEMON_NAME_LENGTH + 1];
-    /*0x2B*/u8 friendship;
+    u16 species;
+    u16 heldItem;
+    u16 moves[MAX_MON_MOVES];
+    u8 level;
+    u8 ppBonuses;
+    u8 hpEV;
+    u8 attackEV;
+    u8 defenseEV;
+    u8 speedEV;
+    u8 spAttackEV;
+    u8 spDefenseEV;
+    u32 otId;
+    u32 hpIV:5;
+    u32 attackIV:5;
+    u32 defenseIV:5;
+    u32 speedIV:5;
+    u32 spAttackIV:5;
+    u32 spDefenseIV:5;
+    u32 gap:1;
+    u32 abilityNum:1;
+    u32 personality;
+    u8 nickname[POKEMON_NAME_LENGTH + 1];
+    u8 friendship;
 };
 
 struct BattleTowerTrainer
@@ -331,12 +331,12 @@ struct BattleTowerData
     /*0x04D1, 0x0579*/ u8 filler_4D1[0x317];
 };
 
-struct SaveBlock2 /* 0x02024EA4 */
+struct SaveBlock2
 {
-    /*0x00*/ u8 playerName[8];
+    /*0x00*/ u8 playerName[PLAYER_NAME_LENGTH + 1];
     /*0x08*/ u8 playerGender; // MALE, FEMALE
     /*0x09*/ u8 specialSaveWarp;
-    /*0x0A*/ u8 playerTrainerId[4];
+    /*0x0A*/ u8 playerTrainerId[TRAINER_ID_LENGTH];
     /*0x0E*/ u16 playTimeHours;
     /*0x10*/ u8 playTimeMinutes;
     /*0x11*/ u8 playTimeSeconds;
@@ -348,6 +348,8 @@ struct SaveBlock2 /* 0x02024EA4 */
              u16 optionsBattleStyle:1; // OPTIONS_BATTLE_STYLE_[SHIFT/SET]
              u16 optionsBattleSceneOff:1; // whether battle animations are disabled
              u16 regionMapZoom:1; // whether the map is zoomed in
+             //u16 padding1:4;
+             //u16 padding2;
     /*0x18*/ struct Pokedex pokedex;
     /*0x90*/ u8 filler_90[0x8];
     /*0x98*/ struct Time localTimeOffset;
@@ -359,12 +361,12 @@ extern struct SaveBlock2 gSaveBlock2;
 
 struct SecretBaseParty
 {
-    /*0x1A3C*/ u32 personality[PARTY_SIZE];
-    /*0x1A54*/ u16 moves[PARTY_SIZE * MAX_MON_MOVES];
-    /*0x1A84*/ u16 species[PARTY_SIZE];
-    /*0x1A90*/ u16 heldItems[PARTY_SIZE];
-    /*0x1A9C*/ u8 levels[PARTY_SIZE];
-    /*0x1AA2*/ u8 EVs[PARTY_SIZE];
+    u32 personality[PARTY_SIZE];
+    u16 moves[PARTY_SIZE * MAX_MON_MOVES];
+    u16 species[PARTY_SIZE];
+    u16 heldItems[PARTY_SIZE];
+    u8 levels[PARTY_SIZE];
+    u8 EVs[PARTY_SIZE];
 };
 
 struct SecretBase
@@ -381,6 +383,7 @@ struct SecretBase
     /*0x1A19*/ u8 unused;
     /*0x1A1A*/ u8 decorations[DECOR_MAX_SECRET_BASE];
     /*0x1A2A*/ u8 decorationPositions[DECOR_MAX_SECRET_BASE];
+    /*0x1A3A*/ //u8 padding[2];
     /*0x1A3C*/ struct SecretBaseParty party;
 };
 
@@ -395,6 +398,7 @@ struct WarpData
     s8 mapGroup;
     s8 mapNum;
     s8 warpId;
+    //u8 padding;
     s16 x, y;
 };
 
@@ -439,6 +443,7 @@ struct RamScriptData
     u8 mapNum;
     u8 localId;
     u8 script[995];
+    //u8 padding;
 };
 
 struct RamScript
@@ -447,11 +452,13 @@ struct RamScript
     struct RamScriptData data;
 };
 
+// See dewford_trend.c
 struct DewfordTrend
 {
     u16 trendiness:7;
     u16 maxTrendiness:7;
     u16 gainingTrendiness:1;
+    //u16 padding:1;
     u16 rand;
     u16 words[2];
 }; /*size = 0x8*/
@@ -466,12 +473,14 @@ struct MauvilleManCommon
 struct MauvilleManBard
 {
     /*0x00*/ u8 id;
+    /*0x01*/ //u8 padding1;
     /*0x02*/ u16 songLyrics[NUM_BARD_SONG_WORDS];
     /*0x0E*/ u16 newSongLyrics[NUM_BARD_SONG_WORDS];
     /*0x1A*/ u8 playerName[PLAYER_NAME_LENGTH + 1];
     /*0x22*/ u8 filler_2DB6[0x3];
     /*0x25*/ u8 playerTrainerId[TRAINER_ID_LENGTH];
     /*0x29*/ bool8 hasChangedSong;
+    /*0x2A*/ //u8 padding2[2];
 }; /*size = 0x2C*/
 
 struct MauvilleManStoryteller
@@ -489,9 +498,11 @@ struct MauvilleManGiddy
     /*0x00*/ u8 id;
     /*0x01*/ u8 taleCounter;
     /*0x02*/ u8 questionNum;
+    /*0x03*/ //u8 padding1;
     /*0x04*/ u16 randomWords[GIDDY_MAX_TALES];
-    /*0x18*/ u8 questionList[12];
-}; /*size = 0x2C*/
+    /*0x18*/ u8 questionList[GIDDY_MAX_QUESTIONS];
+    /*0x20*/ u8 filler_20[4];
+}; /*size = 0x24*/
 
 struct MauvilleManHipster
 {
@@ -507,7 +518,7 @@ struct MauvilleOldManTrader
     bool8 alreadyTraded;
 };
 
-union OldMan
+typedef union OldMan
 {
     struct MauvilleManCommon common;
     struct MauvilleManBard bard;
@@ -516,8 +527,7 @@ union OldMan
     struct MauvilleOldManTrader trader;
     struct MauvilleManStoryteller storyteller;
     u8 filler[0x40];  // needed to pad out the struct
-};
-
+} OldMan;
 
 #define LINK_B_RECORDS_COUNT 5
 
@@ -546,12 +556,12 @@ struct RecordMixingGift
 
 struct ContestWinner
 {
-    /*0x00*/ u32 personality;  // personality
-    /*0x04*/ u32 trainerId;  // otId
-    /*0x08*/ u16 species;  // species
-    /*0x0A*/ u8 contestCategory;
-    /*0x0B*/ u8 monName[11];
-    /*0x16*/ u8 trainerName[8];
+    u32 personality;
+    u32 trainerId;
+    u16 species;
+    u8 contestCategory;
+    u8 monName[POKEMON_NAME_LENGTH + 1];
+    u8 trainerName[PLAYER_NAME_LENGTH + 1];
 };
 
 struct Mail
@@ -595,7 +605,7 @@ struct ExternalEventData
     u8 unknownExternalDataFields1[7]; // if actually used, may be broken up into different fields.
     u32 unknownExternalDataFields2:8;
     u32 currentPokeCoupons:24; // PokéCoupons stored by Pokémon Colosseum and XD from Mt. Battle runs. Earned PokéCoupons are also added to totalEarnedPokeCoupons. Colosseum/XD caps this at 9,999,999, but will read up to 16,777,215.
-    u32 gotGoldPokeCouponTitleReward:1; // Master Ball from Jp Colosseum Bonus Disc; for reaching 30,000 totalEarnedPokeCoupons
+    u32 gotGoldPokeCouponTitleReward:1; // Master Ball from JP Colosseum Bonus Disc; for reaching 30,000 totalEarnedPokeCoupons
     u32 gotSilverPokeCouponTitleReward:1; // Light Ball Pikachu from JP Colosseum Bonus Disc; for reaching 5000 totalEarnedPokeCoupons
     u32 gotBronzePokeCouponTitleReward:1; // PP Max from JP Colosseum Bonus Disc; for reaching 2500 totalEarnedPokeCoupons
     u32 receivedAgetoCelebi:1; // from JP Colosseum Bonus Disc
@@ -608,7 +618,7 @@ struct ExternalEventData
 struct ExternalEventFlags
 {
     u8 usedBoxRS:1; // Set by Pokémon Box: Ruby & Sapphire; denotes whether this save has connected to it and triggered the free False Swipe Swablu Egg giveaway.
-    u8 boxRSEggsUnlocked:2; // Set by Pokémon Box: Ruby & Sapphire; denotes the number of Eggs unlocked from deposits; 1 for ExtremeSpeed Zigzagoon (at 100 deposited), 2 for Pay Day Skitty (at 500 deposited), 3 for Surf Pichu (at 1500 deposited)
+    u8 boxRSEggsUnlocked:2; // Set by Pokémon Box: Ruby & Sapphire; denotes the number of Eggs unlocked from deposits; 1 for ExtremeSpeed Zigzagoon (at 100 deposited), 2 for Pay Day Skitty (at 500 deposited), 3 for Surf Pichu (at 1499 deposited)
     u8 padding:5;
     u8 unknownFlag1;
     u8 receivedGCNJirachi; // Both the US Colosseum Bonus Disc and PAL/AUS Pokémon Channel use this field. One cannot receive a WISHMKR Jirachi and CHANNEL Jirachi with the same savefile.
@@ -633,22 +643,24 @@ struct ExternalEventFlags
 
 } __attribute__((packed));/*size = 0x15*/
 
-struct SaveBlock1 /* 0x02025734 */
+struct SaveBlock1
 {
     /*0x00*/ struct Coords16 pos;
     /*0x04*/ struct WarpData location;
     /*0x0C*/ struct WarpData continueGameWarp;
     /*0x14*/ struct WarpData dynamicWarp;
-    /*0x1C*/ struct WarpData lastHealLocation;
-    /*0x24*/ struct WarpData escapeWarp;
+    /*0x1C*/ struct WarpData lastHealLocation; // used by white-out and teleport
+    /*0x24*/ struct WarpData escapeWarp; // used by Dig and Escape Rope
     /*0x2C*/ u16 savedMusic;
     /*0x2E*/ u8 weather;
     /*0x2F*/ u8 weatherCycleStage;
     /*0x30*/ u8 flashLevel;  // flash level on current map, 0 being normal and 4 being the darkest
+    /*0x31*/ //u8 padding1;
     /*0x32*/ u16 mapLayoutId;
     /*0x34*/ u16 mapView[0x100];
     /*0x234*/ u8 playerPartyCount;
-    /*0x238*/ struct Pokemon playerParty[6];
+    /*0x235*/ //u8 padding2[3];
+    /*0x238*/ struct Pokemon playerParty[PARTY_SIZE];
     /*0x490*/ u32 money;
     /*0x494*/ u16 coins;
     /*0x496*/ u16 registeredItem; // registered for use with SELECT button
@@ -664,6 +676,7 @@ struct SaveBlock1 /* 0x02025734 */
     /*0x972*/ u8 filler_972[0x6];
     /*0x978*/ u16 trainerRematchStepCounter;
     /*0x97A*/ u8 trainerRematches[MAX_REMATCH_ENTRIES];
+    /*0x9DE*/ //u8 padding3[2];
     /*0x9E0*/ struct ObjectEvent objectEvents[OBJECT_EVENTS_COUNT];
     /*0xC20*/ struct ObjectEventTemplate objectEventTemplates[OBJECT_EVENT_TEMPLATES_COUNT];
     /*0x1220*/ u8 flags[NUM_FLAG_BYTES];
@@ -695,17 +708,15 @@ struct SaveBlock1 /* 0x02025734 */
     /*0x2B0D*/ u8 outbreakPokemonProbability;
     /*0x2B0E*/ u16 outbreakDaysLeft;
     /*0x2B10*/ struct GabbyAndTyData gabbyAndTyData;
-    /*0x2B1C*/ struct {
-        /*0x2B1C*/ u16 easyChatProfile[6];
-        /*0x2B28*/ u16 easyChatBattleStart[6];
-        /*0x2B34*/ u16 easyChatBattleWon[6];
-        /*0x2B40*/ u16 easyChatBattleLost[6];
-    } easyChats;
+    /*0x2B1C*/ u16 easyChatProfile[EASY_CHAT_BATTLE_WORDS_COUNT];
+    /*0x2B28*/ u16 easyChatBattleStart[EASY_CHAT_BATTLE_WORDS_COUNT];
+    /*0x2B34*/ u16 easyChatBattleWon[EASY_CHAT_BATTLE_WORDS_COUNT];
+    /*0x2B40*/ u16 easyChatBattleLost[EASY_CHAT_BATTLE_WORDS_COUNT];
     /*0x2B4C*/ struct Mail mail[MAIL_COUNT];
     /*0x2D8C*/ u8 unlockedTrendySayings[NUM_TRENDY_SAYING_BYTES]; // Bitfield for unlockable Easy Chat words in EC_GROUP_TRENDY_SAYING
     /*0x2D91*/ //u8 padding5[3];
-    /*0x2D94*/ union OldMan oldMan;
-    /*0x2DD4*/ struct DewfordTrend dewfordTrends[SAVED_TRENDS_COUNT]; //Dewford trend [0] and some other stuff
+    /*0x2D94*/ OldMan oldMan;
+    /*0x2DD4*/ struct DewfordTrend dewfordTrends[SAVED_TRENDS_COUNT];
     /*0x2DFC*/ struct ContestWinner contestWinners[NUM_CONTEST_WINNERS]; // see CONTEST_WINNER_*
     /*0x2F9C*/ struct DayCare daycare;
     /*0x30B8*/ struct LinkBattleRecord linkBattleRecords[LINK_B_RECORDS_COUNT];

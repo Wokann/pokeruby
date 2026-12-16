@@ -1290,7 +1290,7 @@ static void SaveBattleTowerRecord(void)
     playerRecord->winStreak = GetCurrentBattleTowerWinStreak(battleTowerLevelType);
 
     for (i = 0; i < EASY_CHAT_BATTLE_WORDS_COUNT; i++)
-        playerRecord->greeting[i] = gSaveBlock1.easyChats.easyChatBattleStart[i];
+        playerRecord->greeting[i] = gSaveBlock1.easyChatBattleStart[i];
 
     for (i = 0; i < FRONTIER_PARTY_SIZE; i++)
         ConvertPokemonToBattleTowerPokemon(&gPlayerParty[gSaveBlock2.battleTower.selectedPartyMons[i] - 1], &playerRecord->party[i]);
@@ -1479,7 +1479,7 @@ void FillEReaderTrainerWithPlayerData(void)
     j = 7;
     for (i = 0; i < EASY_CHAT_BATTLE_WORDS_COUNT; i++)
     {
-        ereaderTrainer->greeting[i] = gSaveBlock1.easyChats.easyChatBattleStart[i];
+        ereaderTrainer->greeting[i] = gSaveBlock1.easyChatBattleStart[i];
         ereaderTrainer->farewellPlayerLost[i] = j;
         ereaderTrainer->farewellPlayerWon[i] = j + 6;
         j++;
