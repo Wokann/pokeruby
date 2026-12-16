@@ -1204,15 +1204,15 @@ static void InitPokenavResources(void)
     gKeyRepeatStartDelay = 0x14;
     gPokenavState->playerPartyCount = CalculatePlayerPartyCount();
     gPokenavState->mainMenuCursorPos = POKENAV_MENUITEM_MAP;
-    gPokenavState->needsDraw = FALSE;
+    gPokenavState->graph.needsDraw = FALSE;
     gPokenavState->portraitSprite = 0;
     gPokenavState->trainerEyesPortraitSprite = 0;
 
-    for (i = 0; i < ARRAY_COUNT(gPokenavState->conditions[3]); ++i)
+    for (i = 0; i < ARRAY_COUNT(gPokenavState->graph.conditions[3]); ++i)
     {
-        gPokenavState->conditions[3][i] = 0;
-        gPokenavState->savedPositions[3][i].x = CONDITION_GRAPH_CENTER_X;
-        gPokenavState->savedPositions[3][i].y = CONDITION_GRAPH_CENTER_Y;
+        gPokenavState->graph.conditions[3][i] = 0;
+        gPokenavState->graph.savedPositions[3][i].x = CONDITION_GRAPH_CENTER_X;
+        gPokenavState->graph.savedPositions[3][i].y = CONDITION_GRAPH_CENTER_Y;
     }
 
     gPokenavState->regionMap.needUpdateVideoRegs = FALSE;

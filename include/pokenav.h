@@ -3,6 +3,7 @@
 
 #include "constants/rematches.h"
 #include "main.h"
+#include "pokemon_storage_system.h"
 #include "menu_specialized.h"
 #include "region_map.h"
 #include "mon_markings.h"
@@ -250,7 +251,7 @@ struct PokenavState {
     /*0x8931*/ u8 numSparkles[3];
     /*0x8934*/ u8 monMarks[3];
     /*0x8937*/ u8 conditionMonIsValid[5];
-    /*0x893C*/ struct PokenavMonListItem monData[0x1AA];
+    /*0x893C*/ struct PokenavMonListItem monData[TOTAL_BOXES_COUNT * IN_BOX_COUNT + PARTY_SIZE];
     /*0x8FE4*/ u16 listCount;
     /*0x8FE6*/ u8 boxId;
     /*0x8FE7*/ u8 monId;
@@ -261,17 +262,7 @@ struct PokenavState {
     /*0x8fec*/ s8 toLoadId;
     /*0x8fee*/ u16 toLoadListIndex;
 
-    // ConditionGraph
-    /*0x8ff0*/ u8 conditions[CONDITION_GRAPH_LOAD_MAX][CONDITION_COUNT];
-    /*0x9004*/ struct UCoords16 savedPositions[CONDITION_GRAPH_LOAD_MAX][CONDITION_COUNT];
-    /*0x9054*/ struct UCoords16 newPositions[CONDITION_GRAPH_UPDATE_STEPS][CONDITION_COUNT];
-    /*0x911C*/ struct UCoords16 curPositions[CONDITION_COUNT];
-    /*0x9130*/ u16 scanlineRight[CONDITION_GRAPH_HEIGHT][2];
-    /*0x9238*/ u16 scanlineLeft[CONDITION_GRAPH_HEIGHT][2];
-    /*0x9340*/ u16 bottom;
-    /*0x9342*/ u16 updateCounter;
-    /*0x9344*/ bool8 needsDraw;
-    /*0x9345*/ u8 scanlineResetState;
+    /*0x8FF0*/ struct ConditionGraph graph;
 
     /*0x9348*/ struct Sprite *bigRibbonSprite;
     /*0x934C*/ u16 ribbonsSummaryTilemap[0x280];
