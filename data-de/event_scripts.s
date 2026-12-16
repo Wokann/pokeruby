@@ -42,6 +42,7 @@
 #include "constants/trade.h"
 #include "constants/tv.h"
 	.include "asm/macros.inc"
+#include "asm/macros/movement.inc"
 	.include "asm/macros/event.inc"
 	.include "constants/constants.inc"
 

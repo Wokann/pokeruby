@@ -1,6 +1,5 @@
 	.include "asm/macros/asm.inc"
 	.include "asm/macros/function.inc"
-	.include "asm/macros/movement.inc"
 	.include "include/macros/pokemon_data.inc"
 	.include "asm/macros/map.inc"
 	.include "asm/macros/field_effect_script.inc"
