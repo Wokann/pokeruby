@@ -127,58 +127,58 @@ static const struct MenuAction MultichoiceList_LevelMode[] =
 
 static const struct MenuAction MultichoiceList_Mechadoll1_Q1[] =
 {
-    {OtherText_Zigzagoon, NULL},
-    {OtherText_Nincada, NULL},
+    {gTrickHouse_Mechadoll_Zigzagoon, NULL},
+    {gTrickHouse_Mechadoll_Nincada, NULL},
     {gTrickHouse_Mechadoll_Poochyena, NULL},
 };
 
 static const struct MenuAction MultichoiceList_Mechadoll1_Q2[] =
 {
-    {OtherText_Nincada2, NULL},
+    {gTrickHouse_Mechadoll_Nincada2, NULL},
     {gTrickHouse_Mechadoll_Lotad, NULL},
-    {OtherText_Roselia, NULL},
+    {gTrickHouse_Mechadoll_Roselia, NULL},
 };
 
 static const struct MenuAction MultichoiceList_Mechadoll1_Q3[] =
 {
-    {OtherText_Shroomish, NULL},
-    {gTrickHouse_Mechadoll_Nincada, NULL},
-    {OtherText_Surskit, NULL},
+    {gTrickHouse_Mechadoll_Shroomish, NULL},
+    {gTrickHouse_Mechadoll_Nincada3, NULL},
+    {gTrickHouse_Mechadoll_Surskit, NULL},
 };
 
 static const struct MenuAction MultichoiceList_Mechadoll2_Q1[] =
 {
-    {OtherText_Treecko, NULL},
-    {OtherText_Torchic, NULL},
-    {OtherText_Mudkip, NULL},
+    {gTrickHouse_Mechadoll_Treecko, NULL},
+    {gTrickHouse_Mechadoll_Torchic, NULL},
+    {gTrickHouse_Mechadoll_Mudkip, NULL},
 };
 
 static const struct MenuAction MultichoiceList_Mechadoll2_Q2[] =
 {
-    {OtherText_Seedot, NULL},
-    {gTrickHouse_Mechadoll_Shroomish, NULL},
-    {OtherText_Spinda, NULL},
+    {gTrickHouse_Mechadoll_Seedot, NULL},
+    {gTrickHouse_Mechadoll_Shroomish2, NULL},
+    {gTrickHouse_Mechadoll_Spinda, NULL},
 };
 
 static const struct MenuAction MultichoiceList_Mechadoll2_Q3[] =
 {
-    {OtherText_Shroomish3, NULL},
-    {OtherText_Zigzagoon2, NULL},
-    {OtherText_Wurmple, NULL},
+    {gTrickHouse_Mechadoll_Shroomish3, NULL},
+    {gTrickHouse_Mechadoll_Zigzagoon2, NULL},
+    {gTrickHouse_Mechadoll_Wurmple, NULL},
 };
 
 static const struct MenuAction MultichoiceList_Mechadoll3_Q1[] =
 {
-    {OtherText_PokeBall, NULL},
-    {OtherText_SuperPotion, NULL},
+    {gTrickHouse_Mechadoll_PokeBall, NULL},
+    {gTrickHouse_Mechadoll_SuperPotion, NULL},
     {gTrickHouse_Mechadoll_SamePrice, NULL},
 };
 
 static const struct MenuAction MultichoiceList_Mechadoll3_Q2[] =
 {
-    {OtherText_Yen135, NULL},
-    {OtherText_Yen155, NULL},
-    {OtherText_Yen175, NULL},
+    {gTrickHouse_Mechadoll_135Yen, NULL},
+    {gTrickHouse_Mechadoll_155Yen, NULL},
+    {gTrickHouse_Mechadoll_175Yen, NULL},
 };
 
 static const struct MenuAction MultichoiceList_Mechadoll3_Q3[] =
@@ -197,30 +197,30 @@ static const struct MenuAction MultichoiceList_Mechadoll4_Q1[] =
 
 static const struct MenuAction MultichoiceList_Mechadoll4_Q2[] =
 {
-    {OtherText_Males, NULL},
-    {OtherText_Females, NULL},
+    {gTrickHouse_Mechadoll_Males, NULL},
+    {gTrickHouse_Mechadoll_Females, NULL},
     {gTrickHouse_Mechadoll_SameNumber, NULL},
 };
 
 static const struct MenuAction MultichoiceList_Mechadoll4_Q3[] =
 {
-    {OtherText_Male, NULL},
-    {OtherText_Female, NULL},
-    {OtherText_ItDepends, NULL},
+    {gTrickHouse_Mechadoll_MaleText, NULL},
+    {gTrickHouse_Mechadoll_FemaleText, NULL},
+    {gTrickHouse_Mechadoll_ItDepends, NULL},
 };
 
 static const struct MenuAction MultichoiceList_Mechadoll5_Q1[] =
 {
-    {OtherText_Six2, NULL},
-    {OtherText_Eight2, NULL},
-    {OtherText_Ten, NULL},
+    {gTrickHouse_Mechadoll_Six, NULL},
+    {gTrickHouse_Mechadoll_Eight, NULL},
+    {gTrickHouse_Mechadoll_Ten, NULL},
 };
 
 static const struct MenuAction MultichoiceList_Mechadoll5_Q2[] =
 {
-    {OtherText_One, NULL},
-    {OtherText_Two, NULL},
-    {OtherText_Three, NULL},
+    {gTrickHouse_Mechadoll_One, NULL},
+    {gTrickHouse_Mechadoll_Two, NULL},
+    {gTrickHouse_Mechadoll_Three, NULL},
 };
 
 static const struct MenuAction MultichoiceList_Mechadoll5_Q3[] =
