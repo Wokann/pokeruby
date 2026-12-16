@@ -214,6 +214,7 @@ struct SecretBase
     /*0x1A19*/ u8 unused;
     /*0x1A1A*/ u8 decorations[DECOR_MAX_SECRET_BASE];
     /*0x1A2A*/ u8 decorationPositions[DECOR_MAX_SECRET_BASE];
+    /*0x1A3A*/ //u8 padding[2];
     /*0x1A3C*/ struct SecretBaseParty party;
 };
 
@@ -316,6 +317,7 @@ struct MauvilleManBard
     /*0x22*/ u8 filler_2DB6[0x3];
     /*0x25*/ u8 playerTrainerId[TRAINER_ID_LENGTH];
     /*0x29*/ bool8 hasChangedSong;
+    /*0x2A*/ //u8 padding2[2];
 }; /*size = 0x2C*/
 
 struct MauvilleManHipster
@@ -348,8 +350,9 @@ struct MauvilleManGiddy
     /*0x01*/ u8 taleCounter;
     /*0x02*/ u8 questionNum;
     /*0x04*/ u16 randomWords[GIDDY_MAX_TALES];
-    /*0x18*/ u8 questionList[12];
-}; /*size = 0x2C*/
+    /*0x18*/ u8 questionList[GIDDY_MAX_QUESTIONS];
+    /*0x20*/ u8 filler_20[4];
+}; /*size = 0x24*/
 
 
 union OldMan
@@ -506,6 +509,7 @@ struct SaveBlock1 /* 0x02025734 */
     /*0x972*/ u8 filler_972[0x6];
     /*0x978*/ u16 trainerRematchStepCounter;
     /*0x97A*/ u8 trainerRematches[MAX_REMATCH_ENTRIES];
+    /*0x9DE*/ //u8 padding3[2];
     /*0x9E0*/ struct ObjectEvent objectEvents[OBJECT_EVENTS_COUNT];
     /*0xC20*/ struct ObjectEventTemplate objectEventTemplates[OBJECT_EVENT_TEMPLATES_COUNT];
     /*0x1220*/ u8 flags[NUM_FLAG_BYTES];
@@ -537,12 +541,10 @@ struct SaveBlock1 /* 0x02025734 */
     /*0x2B0D*/ u8 outbreakPokemonProbability;
     /*0x2B0E*/ u16 outbreakDaysLeft;
     /*0x2B10*/ struct GabbyAndTyData gabbyAndTyData;
-    /*0x2B1C*/ struct {
-        /*0x2B1C*/ u16 easyChatProfile[6];
-        /*0x2B28*/ u16 easyChatBattleStart[6];
-        /*0x2B34*/ u16 easyChatBattleWon[6];
-        /*0x2B40*/ u16 easyChatBattleLost[6];
-    } easyChats;
+    /*0x2B1C*/ u16 easyChatProfile[EASY_CHAT_BATTLE_WORDS_COUNT];
+    /*0x2B28*/ u16 easyChatBattleStart[EASY_CHAT_BATTLE_WORDS_COUNT];
+    /*0x2B34*/ u16 easyChatBattleWon[EASY_CHAT_BATTLE_WORDS_COUNT];
+    /*0x2B40*/ u16 easyChatBattleLost[EASY_CHAT_BATTLE_WORDS_COUNT];
     /*0x2B4C*/ struct Mail mail[MAIL_COUNT];
     /*0x2D8C*/ u8 unlockedTrendySayings[NUM_TRENDY_SAYING_BYTES]; // Bitfield for unlockable Easy Chat words in EC_GROUP_TRENDY_SAYING
     /*0x2D91*/ u8 filler_2D91[3];

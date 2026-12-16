@@ -2701,13 +2701,13 @@ void ShowEasyChatProfile(void)
     switch (gSpecialVar_0x8004)
     {
     case EASY_CHAT_TYPE_PROFILE:
-        easyChatWords = gSaveBlock1.easyChats.easyChatProfile;
+        easyChatWords = gSaveBlock1.easyChatProfile;
         columns = 2;
         rows = 2;
         break;
     case EASY_CHAT_TYPE_BATTLE_START:
-        easyChatWords = gSaveBlock1.easyChats.easyChatBattleStart;
-        if (CanPhraseFitInXRowsYCols(gSaveBlock1.easyChats.easyChatBattleStart, 3, 2, 20))
+        easyChatWords = gSaveBlock1.easyChatBattleStart;
+        if (CanPhraseFitInXRowsYCols(gSaveBlock1.easyChatBattleStart, 3, 2, 20))
         {
             columns = 2;
             rows = 3;
@@ -2719,12 +2719,12 @@ void ShowEasyChatProfile(void)
         }
         break;
     case EASY_CHAT_TYPE_BATTLE_WON:
-        easyChatWords = gSaveBlock1.easyChats.easyChatBattleWon;
+        easyChatWords = gSaveBlock1.easyChatBattleWon;
         columns = 3;
         rows = 2;
         break;
     case EASY_CHAT_TYPE_BATTLE_LOST:
-        easyChatWords = gSaveBlock1.easyChats.easyChatBattleLost;
+        easyChatWords = gSaveBlock1.easyChatBattleLost;
         columns = 3;
         rows = 2;
         break;

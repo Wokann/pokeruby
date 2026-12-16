@@ -217,16 +217,16 @@ void ShowEasyChatScreen(void)
     switch (gSpecialVar_0x8004)
     {
     case EASY_CHAT_TYPE_PROFILE:
-        words = gSaveBlock1.easyChats.easyChatProfile;
+        words = gSaveBlock1.easyChatProfile;
         break;
     case EASY_CHAT_TYPE_BATTLE_START:
-        words = gSaveBlock1.easyChats.easyChatBattleStart;
+        words = gSaveBlock1.easyChatBattleStart;
         break;
     case EASY_CHAT_TYPE_BATTLE_WON:
-        words = gSaveBlock1.easyChats.easyChatBattleWon;
+        words = gSaveBlock1.easyChatBattleWon;
         break;
     case EASY_CHAT_TYPE_BATTLE_LOST:
-        words = gSaveBlock1.easyChats.easyChatBattleLost;
+        words = gSaveBlock1.easyChatBattleLost;
         break;
     case EASY_CHAT_TYPE_MAIL:
         words = gSaveBlock1.mail[gSpecialVar_0x8005].words;
@@ -540,15 +540,15 @@ void InitEasyChatPhrases(void)
     u16 j;
 
     for (i = 0; i < ARRAY_COUNT(sDefaultProfileWords); i++)
-        gSaveBlock1.easyChats.easyChatProfile[i] = sDefaultProfileWords[i];
+        gSaveBlock1.easyChatProfile[i] = sDefaultProfileWords[i];
 
     for (i = 0; i < EASY_CHAT_BATTLE_WORDS_COUNT; i++)
-        gSaveBlock1.easyChats.easyChatBattleStart[i] = sDefaultBattleStartWords[i];
+        gSaveBlock1.easyChatBattleStart[i] = sDefaultBattleStartWords[i];
 
     for (i = 0; i < EASY_CHAT_BATTLE_WORDS_COUNT; i++)
     {
-        gSaveBlock1.easyChats.easyChatBattleWon[i] = EC_EMPTY_WORD;
-        gSaveBlock1.easyChats.easyChatBattleLost[i] = EC_EMPTY_WORD;
+        gSaveBlock1.easyChatBattleWon[i] = EC_EMPTY_WORD;
+        gSaveBlock1.easyChatBattleLost[i] = EC_EMPTY_WORD;
     }
 
     for (i = 0; i < MAIL_COUNT; i++)

@@ -205,7 +205,7 @@ void Debug_CreateEReaderTrainer(struct BattleTowerEReaderTrainer *ereaderTrainer
     farewellWordId = 7;
     for (i = 0; i < (s32)ARRAY_COUNT(ereaderTrainer->greeting); i++)
     {
-        ereaderTrainer->greeting[i] = gSaveBlock1.easyChats.easyChatBattleStart[i];
+        ereaderTrainer->greeting[i] = gSaveBlock1.easyChatBattleStart[i];
         ereaderTrainer->farewellPlayerLost[i] = farewellWordId;
         ereaderTrainer->farewellPlayerWon[i] = farewellWordId + 6;
         farewellWordId++;

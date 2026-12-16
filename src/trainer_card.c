@@ -429,7 +429,7 @@ void TrainerCard_GenerateCardForPlayer(struct TrainerCard *trainerCard)
 
     for (i = 0; i < TRAINER_CARD_PROFILE_LENGTH; i++)
     {
-        trainerCard->easyChatProfile[i] = gSaveBlock1.easyChats.easyChatProfile[i];
+        trainerCard->easyChatProfile[i] = gSaveBlock1.easyChatProfile[i];
     }
 
     for (i = 0; i < (PLAYER_NAME_LENGTH + 1); i++)

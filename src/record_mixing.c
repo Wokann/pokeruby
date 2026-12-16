@@ -62,7 +62,7 @@ static u16 *GetPlayerRecvBuffer(u8 player);
 void SetRecordStructSize(void);
 static void ShufflePlayerIndices(u8 *data);
 static void ReceiveOldManData(u8 *records, size_t recordSize, u8 multiplayerId);
-static void ReceiveBattleTowerData(void *records, u32 recordSize, u8 multiplayerId);
+static void ReceiveBattleTowerData(void *records, size_t recordSize, u8 multiplayerId);
 static u8 GetDaycareMailItemId(struct DaycareMail *mail);
 static void SwapDaycareMail(u8 *records, size_t recordSize, u8 idxs[][2], u8 playerSlot1, u8 playerSlot2);
 static u8 CalculateDaycareMailRandSum(const u8 *src);
@@ -494,7 +494,7 @@ static void ReceiveOldManData(u8 *records, size_t recordSize, u8 multiplayerId)
     ResetMauvilleOldManFlag();
 }
 
-static void ReceiveBattleTowerData(void *records, u32 recordSize, u8 multiplayerId)
+static void ReceiveBattleTowerData(void *records, size_t recordSize, u8 multiplayerId)
 {
     ShufflePlayerIndices(sBattleTowerPlayerIndices);
     memcpy(records + recordSize * multiplayerId, records + recordSize * sBattleTowerPlayerIndices[multiplayerId], sizeof(struct RSBattleTowerRecord));

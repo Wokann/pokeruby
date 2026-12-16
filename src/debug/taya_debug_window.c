@@ -345,7 +345,7 @@ bool8 TayaDebugMenu_HandleOldManInput(void)
             union OldMan *mauvilleMan = &gSaveBlock1.oldMan;
             mauvilleMan->bard.songLyrics[i] = gTayaDebugBardTestWords[i];
             mauvilleMan->bard.newSongLyrics[i] = gTayaDebugBardTestWords[i];
-            gSaveBlock1.easyChats.easyChatBattleStart[i] = gTayaDebugBardTestWords[i];
+            gSaveBlock1.easyChatBattleStart[i] = gTayaDebugBardTestWords[i];
         }
     }
     else if (input == 7)
