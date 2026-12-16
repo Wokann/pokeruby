@@ -470,15 +470,15 @@ DebugScript_FillPartyWithBarboach:: @ 81C23FD
 	end
 
 DebugScript_GiveFiveBarboach:: @ 81C2436
-	givemon SPECIES_BARBOACH, 99, ITEM_NONE
+	givemon SPECIES_BARBOACH, 99
 DebugScript_GiveFourBarboach:
-	givemon SPECIES_BARBOACH, 99, ITEM_NONE
+	givemon SPECIES_BARBOACH, 99
 DebugScript_GiveThreeBarboach:
-	givemon SPECIES_BARBOACH, 99, ITEM_NONE
+	givemon SPECIES_BARBOACH, 99
 DebugScript_GiveTwoBarboach:
-	givemon SPECIES_BARBOACH, 99, ITEM_NONE
+	givemon SPECIES_BARBOACH, 99
 DebugScript_GiveOneBarboach:
-	givemon SPECIES_BARBOACH, 99, ITEM_NONE
+	givemon SPECIES_BARBOACH, 99
 	end
 
 DebugScript_FillPartyWithShroomish:: @ 81C2482
@@ -491,15 +491,15 @@ DebugScript_FillPartyWithShroomish:: @ 81C2482
 	end
 
 DebugScript_GiveFiveShroomish:: @ 81C24BB
-	givemon SPECIES_SHROOMISH, 99, ITEM_NONE
+	givemon SPECIES_SHROOMISH, 99
 DebugScript_GiveFourShroomish:
-	givemon SPECIES_SHROOMISH, 99, ITEM_NONE
+	givemon SPECIES_SHROOMISH, 99
 DebugScript_GiveThreeShroomish:
-	givemon SPECIES_SHROOMISH, 99, ITEM_NONE
+	givemon SPECIES_SHROOMISH, 99
 DebugScript_GiveTwoShroomish:
-	givemon SPECIES_SHROOMISH, 99, ITEM_NONE
+	givemon SPECIES_SHROOMISH, 99
 DebugScript_GiveOneShroomish:
-	givemon SPECIES_SHROOMISH, 99, ITEM_NONE
+	givemon SPECIES_SHROOMISH, 99
 	end
 
 DebugScript_GiveBarboachEgg:: @ 81C2507
