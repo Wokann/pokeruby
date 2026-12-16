@@ -82,8 +82,7 @@ BattleTower_Lobby_EventScript_WonChallenge:: @ 8160342
 
 BattleTower_Lobby_EventScript_HandleChallengeRecordAndPrize:: @ 816037D
 	tower_get BATTLE_TOWER_FUNC_SKIP_PROGRESS_SAVE
-	compare VAR_RESULT, 1
-	goto_if_eq BattleTower_Lobby_EventScript_GiveChallengePrize
+	goto_if_eq VAR_RESULT, TRUE, BattleTower_Lobby_EventScript_GiveChallengePrize
 	message BattleTower_Lobby_Text_RecordWillBeSaved
 	waitmessage
 	tower_set BATTLE_TOWER_FUNC_SAVE_WIN_STREAK
