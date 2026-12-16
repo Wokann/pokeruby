@@ -49,6 +49,7 @@ enum
 // Slot 7 runs AI_Nothing in Ruby and Sapphire.
 #define AI_SCRIPT_HP_AWARE              (1 << 8)
 #define AI_SCRIPT_TRY_SUNNY_DAY_START   (1 << 9)
+// Slots 10 - 28 run AI_Ret.
 #define AI_SCRIPT_ROAMING               (1 << 29)
 #define AI_SCRIPT_SAFARI                (1 << 30)
 #define AI_SCRIPT_FIRST_BATTLE          (1 << 31)
