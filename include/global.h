@@ -361,7 +361,8 @@ union OldMan
 struct DaycareMail
 {
     /*0x00*/ struct Mail message;
-    /*0x24*/ u8 names[PLAYER_NAME_LENGTH + POKEMON_NAME_LENGTH + 2];
+    /*0x24*/ u8 otName[PLAYER_NAME_LENGTH + 1];
+    /*0x2C*/ u8 monName[POKEMON_NAME_LENGTH + 1];
 };
 
 struct DayCareProgress {

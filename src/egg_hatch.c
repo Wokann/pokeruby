@@ -326,12 +326,12 @@ static bool8 _CheckDaycareMonReceivedMail(struct DayCare *daycare, u8 daycareId)
     GetBoxMonNickname(&daycare->mons[daycareId], monNickname);
     if (daycare->misc.mail[daycareId].message.itemId != ITEM_NONE)
     {
-        if (StringCompareWithoutExtCtrlCodes(monNickname, daycare->misc.mail[daycareId].names + PLAYER_NAME_LENGTH + 1) != 0
-         || StringCompareWithoutExtCtrlCodes(gSaveBlock2.playerName, daycare->misc.mail[daycareId].names) != 0)
+        if (StringCompareWithoutExtCtrlCodes(monNickname, daycare->misc.mail[daycareId].monName) != 0
+         || StringCompareWithoutExtCtrlCodes(gSaveBlock2.playerName, daycare->misc.mail[daycareId].otName) != 0)
         {
             StringCopy(gStringVar1, monNickname);
-            StringCopy(gStringVar2, daycare->misc.mail[daycareId].names);
-            StringCopy(gStringVar3, daycare->misc.mail[daycareId].names + PLAYER_NAME_LENGTH + 1);
+            StringCopy(gStringVar2, daycare->misc.mail[daycareId].otName);
+            StringCopy(gStringVar3, daycare->misc.mail[daycareId].monName);
             ConvertInternationalPlayerName(gStringVar2);
             return TRUE;
         }
