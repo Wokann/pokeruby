@@ -3,7 +3,7 @@ LilycoveCity_Harbor_MapScripts:: @ 8159893
 	.byte 0
 
 LilycoveCity_Harbor_OnTransition:: @ 8159899
-	setescapewarp MAP_LILYCOVE_CITY, WARP_ID_NONE, 12, 33
+	setescapewarp MAP_LILYCOVE_CITY, 12, 33
 	end
 
 LilycoveCity_Harbor_EventScript_FerryAttendant:: @ 81598A2
@@ -48,7 +48,7 @@ LilycoveCity_Harbor_EventScript_GoToSlateport:: @ 8159933
 	goto_if_eq VAR_RESULT, NO, LilycoveCity_Harbor_EventScript_FerryDestinationChangeMind
 	setvar VAR_SS_TIDAL_STATE, SS_TIDAL_BOARD_LILYCOVE
 	call LilycoveCity_Harbor_EventScript_BoardFerry
-	warp MAP_SS_TIDAL_CORRIDOR, WARP_ID_NONE, 1, 10
+	warp MAP_SS_TIDAL_CORRIDOR, 1, 10
 	waitstate
 	release
 	end
@@ -57,7 +57,7 @@ LilycoveCity_Harbor_EventScript_GoToBattleTower:: @ 815995B
 	msgbox LilycoveCity_Harbor_Text_BattleTowerItIs, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, LilycoveCity_Harbor_EventScript_FerryDestinationChangeMind
 	call LilycoveCity_Harbor_EventScript_BoardFerry
-	warp MAP_BATTLE_TOWER_OUTSIDE, WARP_ID_NONE, 19, 23
+	warp MAP_BATTLE_TOWER_OUTSIDE, 19, 23
 	waitstate
 	release
 	end
@@ -120,7 +120,7 @@ LilycoveCity_Harbor_EventScript_EonTicket:: @ 81599EE
 	special HealPlayerParty
 	setvar VAR_0x8004, LOCALID_LILYCOVE_HARBOR_SS_TIDAL
 	call Common_EventScript_FerryDepart
-	warp MAP_SOUTHERN_ISLAND_EXTERIOR, WARP_ID_NONE, 13, 22
+	warp MAP_SOUTHERN_ISLAND_EXTERIOR, 13, 22
 	waitstate
 	release
 	end

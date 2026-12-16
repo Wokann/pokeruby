@@ -560,27 +560,27 @@ LilycoveCity_ContestLobby_EventScript_WarpToContestHall:: @ 8158F08
 	return
 
 LilycoveCity_ContestLobby_EventScript_WarpToCoolContestHall:: @ 8158F45
-	setwarp MAP_CONTEST_HALL_COOL, WARP_ID_NONE, 7, 5
+	setwarp MAP_CONTEST_HALL_COOL, 7, 5
 	special DoContestHallWarp
 	return
 
 LilycoveCity_ContestLobby_EventScript_WarpToBeautyContestHall:: @ 8158F52
-	setwarp MAP_CONTEST_HALL_BEAUTY, WARP_ID_NONE, 7, 5
+	setwarp MAP_CONTEST_HALL_BEAUTY, 7, 5
 	special DoContestHallWarp
 	return
 
 LilycoveCity_ContestLobby_EventScript_WarpToCuteContestHall:: @ 8158F5F
-	setwarp MAP_CONTEST_HALL_CUTE, WARP_ID_NONE, 7, 5
+	setwarp MAP_CONTEST_HALL_CUTE, 7, 5
 	special DoContestHallWarp
 	return
 
 LilycoveCity_ContestLobby_EventScript_WarpToSmartContestHall:: @ 8158F6C
-	setwarp MAP_CONTEST_HALL_SMART, WARP_ID_NONE, 7, 5
+	setwarp MAP_CONTEST_HALL_SMART, 7, 5
 	special DoContestHallWarp
 	return
 
 LilycoveCity_ContestLobby_EventScript_WarpToToughContestHall:: @ 8158F79
-	setwarp MAP_CONTEST_HALL_TOUGH, WARP_ID_NONE, 7, 5
+	setwarp MAP_CONTEST_HALL_TOUGH, 7, 5
 	special DoContestHallWarp
 	return
 
