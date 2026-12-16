@@ -1,4 +1,5 @@
 #include "global.h"
+#include "main.h"
 #include "bike.h"
 #include "event_data.h"
 #include "event_object_movement.h"
@@ -6,7 +7,6 @@
 #include "field_effect_helpers.h"
 #include "field_player_avatar.h"
 #include "fieldmap.h"
-#include "main.h"
 #include "menu.h"
 #include "metatile_behavior.h"
 #include "new_game.h"
@@ -16,12 +16,13 @@
 #include "rotating_gate.h"
 #include "script.h"
 #include "sound.h"
+#include "sprite.h"
 #include "strings.h"
 #include "task.h"
 #include "tv.h"
 #include "wild_encounter.h"
-#include "constants/event_object_movement.h"
 #include "constants/event_objects.h"
+#include "constants/event_object_movement.h"
 #include "constants/field_effects.h"
 #include "constants/items.h"
 #include "constants/moves.h"
@@ -32,17 +33,17 @@
 #define NUM_FORCED_MOVEMENTS 18
 #define NUM_ACRO_BIKE_COLLISIONS 5
 
-EWRAM_DATA struct PlayerAvatar gPlayerAvatar = {0};
+EWRAM_DATA struct PlayerAvatar gPlayerAvatar = {};
 
-// Static declarations
-
+// static declarations
 static u8 ObjectEventCB2_NoMovement2(struct ObjectEvent *, struct Sprite *);
-static bool8 TryInterruptObjectEventSpecialAnim(struct ObjectEvent *playerObjEvent, u8 direction);
-static void npc_clear_strange_bits(struct ObjectEvent *objEvent);
-static void MovePlayerAvatarUsingKeypadInput(u8 direction, u16 newKeys, u16 heldKeys);
+static bool8 TryInterruptObjectEventSpecialAnim(struct ObjectEvent *, u8);
+static void npc_clear_strange_bits(struct ObjectEvent *);
+static void MovePlayerAvatarUsingKeypadInput(u8, u16, u16);
 static void PlayerAllowForcedMovementIfMovingSameDirection(void);
 static bool8 TryDoMetatileBehaviorForcedMovement(void);
 static u8 GetForcedMovementByMetatileBehavior(void);
+
 static bool8 ForcedMovement_None(void);
 static bool8 ForcedMovement_Slip(void);
 static bool8 ForcedMovement_WalkSouth(void);
@@ -60,66 +61,77 @@ static bool8 ForcedMovement_SlideEast(void);
 static bool8 ForcedMovement_MatJump(void);
 static bool8 ForcedMovement_MatSpin(void);
 static bool8 ForcedMovement_MuddySlope(void);
-static void MovePlayerNotOnBike(u8 direction, u16 heldKeys);
-static u8 CheckMovementInputNotOnBike(u8 direction);
-static void PlayerNotOnBikeNotMoving(u8 direction, u16 heldKeys);
-static void PlayerNotOnBikeTurningInPlace(u8 direction, u16 heldKeys);
-static void PlayerNotOnBikeMoving(u8 direction, u16 heldKeys);
-static u8 CheckForPlayerAvatarCollision(u8 direction);
-static bool8 CanStopSurfing(s16 x, s16 y, u8 direction);
-static bool8 ShouldJumpLedge(s16 x, s16 y, u8 direction);
-static bool8 TryPushBoulder(s16 x, s16 y, u8 direction);
-static void CheckAcroBikeCollision(s16 x, s16 y, u8 metatileBehavior, u8 *collision);
+
+static void MovePlayerNotOnBike(u8, u16);
+static u8 CheckMovementInputNotOnBike(u8);
+static void PlayerNotOnBikeNotMoving(u8, u16);
+static void PlayerNotOnBikeTurningInPlace(u8, u16);
+static void PlayerNotOnBikeMoving(u8, u16);
+static u8 CheckForPlayerAvatarCollision(u8);
+static bool8 CanStopSurfing(s16, s16, u8);
+static bool8 ShouldJumpLedge(s16, s16, u8);
+static bool8 TryPushBoulder(s16, s16, u8);
+static void CheckAcroBikeCollision(s16, s16, u8, u8 *);
+
 static void DoPlayerAvatarTransition(void);
-static void PlayerAvatarTransition_Dummy(struct ObjectEvent *objEvent);
-static void PlayerAvatarTransition_Normal(struct ObjectEvent *objEvent);
-static void PlayerAvatarTransition_MachBike(struct ObjectEvent *objEvent);
-static void PlayerAvatarTransition_AcroBike(struct ObjectEvent *objEvent);
-static void PlayerAvatarTransition_Surfing(struct ObjectEvent *objEvent);
-static void PlayerAvatarTransition_Underwater(struct ObjectEvent *objEvent);
-static void PlayerAvatarTransition_ReturnToField(struct ObjectEvent *objEvent);
+static void PlayerAvatarTransition_Dummy(struct ObjectEvent *);
+static void PlayerAvatarTransition_Normal(struct ObjectEvent *);
+static void PlayerAvatarTransition_MachBike(struct ObjectEvent *);
+static void PlayerAvatarTransition_AcroBike(struct ObjectEvent *);
+static void PlayerAvatarTransition_Surfing(struct ObjectEvent *);
+static void PlayerAvatarTransition_Underwater(struct ObjectEvent *);
+static void PlayerAvatarTransition_ReturnToField(struct ObjectEvent *);
+
 static bool8 PlayerAnimIsMultiFrameStationary(void);
 static bool8 PlayerAnimIsMultiFrameStationaryAndStateNotTurning(void);
 static bool8 PlayerIsAnimActive(void);
 static bool8 PlayerCheckIfAnimFinishedOrInactive(void);
-static void PlayerRun(u8 direction);
-static void PlayerNotOnBikeCollide(u8 direction);
-static void PlayCollisionSoundIfNotFacingWarp(u8 direction);
-static void HideShowWarpArrow(struct ObjectEvent *objectEvent);
-static void StartStrengthAnim(u8 objectEventId, u8 direction);
-static void Task_PushBoulder(u8 taskId);
-static bool8 PushBoulder_Start(struct Task *task, struct ObjectEvent *player, struct ObjectEvent *boulder);
-static bool8 PushBoulder_Move(struct Task *task, struct ObjectEvent *player, struct ObjectEvent *boulder);
-static bool8 PushBoulder_End(struct Task *task, struct ObjectEvent *player, struct ObjectEvent *boulder);
+
+static void PlayerRun(u8);
+static void PlayerNotOnBikeCollide(u8);
+
+static void PlayCollisionSoundIfNotFacingWarp(u8);
+
+static void HideShowWarpArrow(struct ObjectEvent *);
+
+static void StartStrengthAnim(u8, u8);
+static void Task_PushBoulder(u8);
+static bool8 PushBoulder_Start(struct Task *, struct ObjectEvent *, struct ObjectEvent *);
+static bool8 PushBoulder_Move(struct Task *, struct ObjectEvent *, struct ObjectEvent *);
+static bool8 PushBoulder_End(struct Task *, struct ObjectEvent *, struct ObjectEvent *);
+
 static void DoPlayerMatJump(void);
-static void DoPlayerAvatarSecretBaseMatJump(u8 taskId);
-static u8 PlayerAvatar_DoSecretBaseMatJump(struct Task *task, struct ObjectEvent *objectEvent);
+static void DoPlayerAvatarSecretBaseMatJump(u8);
+static u8 PlayerAvatar_DoSecretBaseMatJump(struct Task *, struct ObjectEvent *);
+
 static void DoPlayerMatSpin(void);
-static void PlayerAvatar_DoSecretBaseMatSpin(u8 taskId);
-static bool8 PlayerAvatar_SecretBaseMatSpinStep0(struct Task *task, struct ObjectEvent *objectEvent);
-static bool8 PlayerAvatar_SecretBaseMatSpinStep1(struct Task *task, struct ObjectEvent *objectEvent);
-static bool8 PlayerAvatar_SecretBaseMatSpinStep2(struct Task *task, struct ObjectEvent *objectEvent);
-static bool8 PlayerAvatar_SecretBaseMatSpinStep3(struct Task *task, struct ObjectEvent *objectEvent);
-static void CreateStopSurfingTask(u8 direction);
-static void Task_StopSurfingInit(u8 taskId);
-static void Task_WaitStopSurfing(u8 taskId);
-static void Task_Fishing(u8 taskId);
-static bool8 Fishing_Init(struct Task *task);
-static bool8 Fishing_GetRodOut(struct Task *task);
-static bool8 Fishing_WaitBeforeDots(struct Task *task);
-static bool8 Fishing_InitDots(struct Task *task);
-static bool8 Fishing_ShowDots(struct Task *task);
-static bool8 Fishing_CheckForBite(struct Task *task);
-static bool8 Fishing_GotBite(struct Task *task);
-static bool8 Fishing_WaitForA(struct Task *task);
-static bool8 Fishing_CheckMoreDots(struct Task *task);
-static bool8 Fishing_MonOnHook(struct Task *task);
-static bool8 Fishing_StartEncounter(struct Task *task);
-static bool8 Fishing_NotEvenNibble(struct Task *task);
-static bool8 Fishing_GotAway(struct Task *task);
-static bool8 Fishing_NoMon(struct Task *task);
-static bool8 Fishing_PutRodAway(struct Task *task);
-static bool8 Fishing_EndNoMon(struct Task *task);
+static void PlayerAvatar_DoSecretBaseMatSpin(u8);
+static bool8 PlayerAvatar_SecretBaseMatSpinStep0(struct Task *, struct ObjectEvent *);
+static bool8 PlayerAvatar_SecretBaseMatSpinStep1(struct Task *, struct ObjectEvent *);
+static bool8 PlayerAvatar_SecretBaseMatSpinStep2(struct Task *, struct ObjectEvent *);
+static bool8 PlayerAvatar_SecretBaseMatSpinStep3(struct Task *, struct ObjectEvent *);
+
+static void CreateStopSurfingTask(u8);
+static void Task_StopSurfingInit(u8);
+static void Task_WaitStopSurfing(u8);
+
+static void Task_Fishing(u8);
+static u8 Fishing_Init(struct Task *);
+static u8 Fishing_GetRodOut(struct Task *);
+static u8 Fishing_WaitBeforeDots(struct Task *);
+static u8 Fishing_InitDots(struct Task *);
+static u8 Fishing_ShowDots(struct Task *);
+static u8 Fishing_CheckForBite(struct Task *);
+static u8 Fishing_GotBite(struct Task *);
+static u8 Fishing_WaitForA(struct Task *);
+static u8 Fishing_CheckMoreDots(struct Task *);
+static u8 Fishing_MonOnHook(struct Task *);
+static u8 Fishing_StartEncounter(struct Task *);
+static u8 Fishing_NotEvenNibble(struct Task *);
+static u8 Fishing_GotAway(struct Task *);
+static u8 Fishing_NoMon(struct Task *);
+static u8 Fishing_PutRodAway(struct Task *);
+static u8 Fishing_EndNoMon(struct Task *);
 static void AlignFishingAnimationFrames(void);
 
 #if DEBUG
@@ -148,7 +160,7 @@ static bool8 (*const sForcedMovementTestFuncs[NUM_FORCED_MOVEMENTS])(u8) =
     MetatileBehavior_IsMuddySlope,
 };
 
-// The first entry handles ForcedMovement_None.
+// + 1 for ForcedMovement_None, which is excluded above
 static bool8 (*const sForcedMovementFuncs[NUM_FORCED_MOVEMENTS + 1])(void) =
 {
     ForcedMovement_None,
@@ -171,12 +183,14 @@ static bool8 (*const sForcedMovementFuncs[NUM_FORCED_MOVEMENTS + 1])(void) =
     ForcedMovement_MatSpin,
     ForcedMovement_MuddySlope,
 };
+
 static void (*const sPlayerNotOnBikeFuncs[])(u8, u16) =
 {
     [NOT_MOVING]     = PlayerNotOnBikeNotMoving,
     [TURN_DIRECTION] = PlayerNotOnBikeTurningInPlace,
     [MOVING]         = PlayerNotOnBikeMoving,
 };
+
 static bool8 (*const sAcroBikeTrickMetatiles[NUM_ACRO_BIKE_COLLISIONS])(u8) =
 {
     MetatileBehavior_IsBumpySlope,
@@ -185,6 +199,7 @@ static bool8 (*const sAcroBikeTrickMetatiles[NUM_ACRO_BIKE_COLLISIONS])(u8) =
     MetatileBehavior_IsVerticalRail,
     MetatileBehavior_IsHorizontalRail,
 };
+
 static const u8 sAcroBikeTrickCollisionTypes[NUM_ACRO_BIKE_COLLISIONS] = {
     COLLISION_WHEELIE_HOP,
     COLLISION_ISOLATED_VERTICAL_RAIL,
@@ -192,6 +207,7 @@ static const u8 sAcroBikeTrickCollisionTypes[NUM_ACRO_BIKE_COLLISIONS] = {
     COLLISION_VERTICAL_RAIL,
     COLLISION_HORIZONTAL_RAIL,
 };
+
 static void (*const sPlayerAvatarTransitionFuncs[])(struct ObjectEvent *) =
 {
     [PLAYER_AVATAR_STATE_NORMAL]     = PlayerAvatarTransition_Normal,
@@ -203,6 +219,7 @@ static void (*const sPlayerAvatarTransitionFuncs[])(struct ObjectEvent *) =
     [PLAYER_AVATAR_STATE_FISHING]    = PlayerAvatarTransition_Dummy,
     [PLAYER_AVATAR_STATE_WATERING]   = PlayerAvatarTransition_Dummy,
 };
+
 static bool8 (*const sArrowWarpMetatileBehaviorChecks[])(u8) =
 {
     [DIR_SOUTH - 1] = MetatileBehavior_IsSouthArrowWarp,
@@ -210,6 +227,7 @@ static bool8 (*const sArrowWarpMetatileBehaviorChecks[])(u8) =
     [DIR_WEST - 1]  = MetatileBehavior_IsWestArrowWarp,
     [DIR_EAST - 1]  = MetatileBehavior_IsEastArrowWarp,
 };
+
 static const u8 sRivalAvatarGfxIds[][GENDER_COUNT] =
 {
     [PLAYER_AVATAR_STATE_NORMAL]     = {OBJ_EVENT_GFX_RIVAL_BRENDAN_NORMAL,     OBJ_EVENT_GFX_RIVAL_MAY_NORMAL},
@@ -221,6 +239,7 @@ static const u8 sRivalAvatarGfxIds[][GENDER_COUNT] =
     [PLAYER_AVATAR_STATE_FISHING]    = {OBJ_EVENT_GFX_BRENDAN_FISHING,          OBJ_EVENT_GFX_MAY_FISHING},
     [PLAYER_AVATAR_STATE_WATERING]   = {OBJ_EVENT_GFX_BRENDAN_WATERING,         OBJ_EVENT_GFX_MAY_WATERING}
 };
+
 static const u8 sPlayerAvatarGfxIds[][GENDER_COUNT] =
 {
     [PLAYER_AVATAR_STATE_NORMAL]     = {OBJ_EVENT_GFX_BRENDAN_NORMAL,     OBJ_EVENT_GFX_MAY_NORMAL},
@@ -232,6 +251,7 @@ static const u8 sPlayerAvatarGfxIds[][GENDER_COUNT] =
     [PLAYER_AVATAR_STATE_FISHING]    = {OBJ_EVENT_GFX_BRENDAN_FISHING,    OBJ_EVENT_GFX_MAY_FISHING},
     [PLAYER_AVATAR_STATE_WATERING]   = {OBJ_EVENT_GFX_BRENDAN_WATERING,   OBJ_EVENT_GFX_MAY_WATERING},
 };
+
 static const struct __attribute__((packed))
 {
     u8 graphicsId;
@@ -240,21 +260,22 @@ static const struct __attribute__((packed))
 {
     [MALE] =
     {
-        {OBJ_EVENT_GFX_BRENDAN_NORMAL, PLAYER_AVATAR_FLAG_ON_FOOT},
-        {OBJ_EVENT_GFX_BRENDAN_MACH_BIKE, PLAYER_AVATAR_FLAG_MACH_BIKE},
-        {OBJ_EVENT_GFX_BRENDAN_ACRO_BIKE, PLAYER_AVATAR_FLAG_ACRO_BIKE},
-        {OBJ_EVENT_GFX_BRENDAN_SURFING, PLAYER_AVATAR_FLAG_SURFING},
+        {OBJ_EVENT_GFX_BRENDAN_NORMAL,     PLAYER_AVATAR_FLAG_ON_FOOT},
+        {OBJ_EVENT_GFX_BRENDAN_MACH_BIKE,  PLAYER_AVATAR_FLAG_MACH_BIKE},
+        {OBJ_EVENT_GFX_BRENDAN_ACRO_BIKE,  PLAYER_AVATAR_FLAG_ACRO_BIKE},
+        {OBJ_EVENT_GFX_BRENDAN_SURFING,    PLAYER_AVATAR_FLAG_SURFING},
         {OBJ_EVENT_GFX_BRENDAN_UNDERWATER, PLAYER_AVATAR_FLAG_UNDERWATER},
     },
     [FEMALE] =
     {
-        {OBJ_EVENT_GFX_MAY_NORMAL, PLAYER_AVATAR_FLAG_ON_FOOT},
-        {OBJ_EVENT_GFX_MAY_MACH_BIKE, PLAYER_AVATAR_FLAG_MACH_BIKE},
-        {OBJ_EVENT_GFX_MAY_ACRO_BIKE, PLAYER_AVATAR_FLAG_ACRO_BIKE},
-        {OBJ_EVENT_GFX_MAY_SURFING, PLAYER_AVATAR_FLAG_SURFING},
-        {OBJ_EVENT_GFX_MAY_UNDERWATER, PLAYER_AVATAR_FLAG_UNDERWATER},
+        {OBJ_EVENT_GFX_MAY_NORMAL,         PLAYER_AVATAR_FLAG_ON_FOOT},
+        {OBJ_EVENT_GFX_MAY_MACH_BIKE,      PLAYER_AVATAR_FLAG_MACH_BIKE},
+        {OBJ_EVENT_GFX_MAY_ACRO_BIKE,      PLAYER_AVATAR_FLAG_ACRO_BIKE},
+        {OBJ_EVENT_GFX_MAY_SURFING,        PLAYER_AVATAR_FLAG_SURFING},
+        {OBJ_EVENT_GFX_MAY_UNDERWATER,     PLAYER_AVATAR_FLAG_UNDERWATER},
     }
 };
+
 static bool8 (*const sArrowWarpMetatileBehaviorChecks2[])(u8) =  //Duplicate of sArrowWarpMetatileBehaviorChecks
 {
     [DIR_SOUTH - 1] = MetatileBehavior_IsSouthArrowWarp,
@@ -262,16 +283,19 @@ static bool8 (*const sArrowWarpMetatileBehaviorChecks2[])(u8) =  //Duplicate of 
     [DIR_WEST - 1]  = MetatileBehavior_IsWestArrowWarp,
     [DIR_EAST - 1]  = MetatileBehavior_IsEastArrowWarp,
 };
+
 static bool8 (*const sPushBoulderFuncs[])(struct Task *, struct ObjectEvent *, struct ObjectEvent *) =
 {
     PushBoulder_Start,
     PushBoulder_Move,
     PushBoulder_End,
 };
+
 static bool8 (*const sPlayerAvatarSecretBaseMatJump[])(struct Task *, struct ObjectEvent *) =
 {
     PlayerAvatar_DoSecretBaseMatJump,
 };
+
 static bool8 (*const sPlayerAvatarSecretBaseMatSpin[])(struct Task *, struct ObjectEvent *) =
 {
     PlayerAvatar_SecretBaseMatSpinStep0,
@@ -1499,26 +1523,6 @@ static void Task_WaitStopSurfing(u8 taskId)
 
 /* Fishing */
 
-static bool8 (*const sFishingStateFuncs[])(struct Task *) =
-{
-    Fishing_Init,
-    Fishing_GetRodOut,
-    Fishing_WaitBeforeDots,
-    Fishing_InitDots,
-    Fishing_ShowDots,
-    Fishing_CheckForBite,
-    Fishing_GotBite,
-    Fishing_WaitForA,
-    Fishing_CheckMoreDots,
-    Fishing_MonOnHook,
-    Fishing_StartEncounter,
-    Fishing_NotEvenNibble,
-    Fishing_GotAway,
-    Fishing_NoMon,
-    Fishing_PutRodAway,
-    Fishing_EndNoMon,
-};
-
 #define tStep              data[0]
 #define tFrameCounter      data[1]
 #define tNumDots           data[2]
@@ -1528,12 +1532,33 @@ static bool8 (*const sFishingStateFuncs[])(struct Task *) =
 #define tPlayerGfxId       data[14]
 #define tFishingRod        data[15]
 
+// Some states are jumped to directly, labeled below
 #define FISHING_START_ROUND 3
 #define FISHING_GOT_BITE 6
 #define FISHING_ON_HOOK 9
 #define FISHING_NO_BITE 11
 #define FISHING_GOT_AWAY 12
 #define FISHING_SHOW_RESULT 13
+
+static bool8 (*const sFishingStateFuncs[])(struct Task *) =
+{
+    Fishing_Init,
+    Fishing_GetRodOut,
+    Fishing_WaitBeforeDots,
+    Fishing_InitDots,       // FISHING_START_ROUND
+    Fishing_ShowDots,
+    Fishing_CheckForBite,
+    Fishing_GotBite,        // FISHING_GOT_BITE
+    Fishing_WaitForA,
+    Fishing_CheckMoreDots,
+    Fishing_MonOnHook,      // FISHING_ON_HOOK
+    Fishing_StartEncounter,
+    Fishing_NotEvenNibble,  // FISHING_NO_BITE
+    Fishing_GotAway,        // FISHING_GOT_AWAY
+    Fishing_NoMon,          // FISHING_SHOW_RESULT
+    Fishing_PutRodAway,
+    Fishing_EndNoMon,
+};
 
 void StartFishing(u8 rod)
 {
