@@ -9,11 +9,11 @@ struct RouletteFlashSettings
     u16 paletteOffset;
     u8 numColors;
     u8 delay;
-    u8 unk6;
+    s8 unk6;      // Set but never used
     s8 numFadeCycles:5;
-    s8 unk7_5:2;
+    s8 unk7_5:2;  // Set but never used
     s8 colorDeltaDir:1;
-}; // size: 8
+};
 
 struct RouletteFlashPalette
 {
@@ -23,7 +23,7 @@ struct RouletteFlashPalette
     s8 fadeCycleCounter;
     s8 colorDelta;
     struct RouletteFlashSettings settings;
-}; // size: 12
+};
 
 struct RouletteFlashUtil
 {
@@ -31,7 +31,7 @@ struct RouletteFlashUtil
     u8 unused;
     u16 flags;
     struct RouletteFlashPalette palettes[16];
-}; // size: 196
+};
 
 void FillTilemapRect(u16 *dest, u16 value, u8 left, u8 top, u8 width, u8 height);
 void SetTilemapRect(u16 *dest, u16 *src, u8 left, u8 top, u8 width, u8 height);
