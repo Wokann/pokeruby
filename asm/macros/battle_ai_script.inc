@@ -1,107 +1,107 @@
-	.macro if_random_less_than percent:req, address:req
-	.byte 0x00
-	.byte \percent
+	.macro if_random_less_than threshold:req, address:req
+	.byte 0x0
+	.byte \threshold
 	.4byte \address
 	.endm
 
 	@ unused
-	.macro if_random_greater_than percent:req, address:req
-	.byte 0x01
-	.byte \percent
+	.macro if_random_greater_than threshold:req, address:req
+	.byte 0x1
+	.byte \threshold
 	.4byte \address
 	.endm
 
 	@ unused
-	.macro if_random_equal percent:req, address:req
-	.byte 0x02
-	.byte \percent
+	.macro if_random_equal threshold:req, address:req
+	.byte 0x2
+	.byte \threshold
 	.4byte \address
 	.endm
 
 	@ unused
-	.macro if_random_not_equal percent:req, address:req
-	.byte 0x03
-	.byte \percent
+	.macro if_random_not_equal threshold:req, address:req
+	.byte 0x3
+	.byte \threshold
 	.4byte \address
 	.endm
 
 	.macro score score:req
-	.byte 0x04
+	.byte 0x4
 	.byte \score
 	.endm
 
 	.macro if_hp_less_than battler:req, percent:req, address:req
-	.byte 0x05
+	.byte 0x5
 	.byte \battler
 	.byte \percent
 	.4byte \address
 	.endm
 
 	.macro if_hp_more_than battler:req, percent:req, address:req
-	.byte 0x06
+	.byte 0x6
 	.byte \battler
 	.byte \percent
 	.4byte \address
 	.endm
 
 	.macro if_hp_equal battler:req, percent:req, address:req
-	.byte 0x07
+	.byte 0x7
 	.byte \battler
 	.byte \percent
 	.4byte \address
 	.endm
 
 	.macro if_hp_not_equal battler:req, percent:req, address:req
-	.byte 0x08
+	.byte 0x8
 	.byte \battler
 	.byte \percent
 	.4byte \address
 	.endm
 
 	.macro if_status battler:req, status1:req, address:req
-	.byte 0x09
+	.byte 0x9
 	.byte \battler
 	.4byte \status1
 	.4byte \address
 	.endm
 
 	.macro if_not_status battler:req, status1:req, address:req
-	.byte 0x0a
+	.byte 0xa
 	.byte \battler
 	.4byte \status1
 	.4byte \address
 	.endm
 
 	.macro if_status2 battler:req, status2:req, address:req
-	.byte 0x0b
+	.byte 0xb
 	.byte \battler
 	.4byte \status2
 	.4byte \address
 	.endm
 
 	.macro if_not_status2 battler:req, status2:req, address:req
-	.byte 0x0c
+	.byte 0xc
 	.byte \battler
 	.4byte \status2
 	.4byte \address
 	.endm
 
 	.macro if_status3 battler:req, status3:req, address:req
-	.byte 0x0d
+	.byte 0xd
 	.byte \battler
 	.4byte \status3
 	.4byte \address
 	.endm
 
 	.macro if_not_status3 battler:req, status3:req, address:req
-	.byte 0x0e
+	.byte 0xe
 	.byte \battler
 	.4byte \status3
 	.4byte \address
 	.endm
 
 	.macro if_side_affecting battler:req, sidestatus:req, address:req
-	.byte 0x0f
+	.byte 0xf
 	.byte \battler
 	.4byte \sidestatus
 	.4byte \address
@@ -212,9 +212,9 @@
 	.byte 0x21
 	.endm
 
-	.macro get_type byte:req
+	.macro get_type typeId:req
 	.byte 0x22
-	.byte \byte
+	.byte \typeId
 	.endm
 
 	@ unused
@@ -313,7 +313,7 @@
 	.4byte \address
 	.endm
 
-	@ bugged
+	@ BUG: Each matching party member advances the script pointer before the jump is read.
 	.macro if_status_not_in_party battler:req, status1:req, address:req
 	.byte 0x35
 	.byte \battler
@@ -325,15 +325,15 @@
 	.byte 0x36
 	.endm
 
-	.macro if_effect byte:req, address:req
+	.macro if_effect effect:req, address:req
 	.byte 0x37
-	.byte \byte
+	.byte \effect
 	.4byte \address
 	.endm
 
-	.macro if_not_effect byte:req, address:req
+	.macro if_not_effect effect:req, address:req
 	.byte 0x38
-	.byte \byte
+	.byte \effect
 	.4byte \address
 	.endm
 
@@ -409,16 +409,16 @@
 	.4byte \address
 	.endm
 
-	.macro if_any_move_disabled_or_encored battler:req, byte:req, address:req
+	.macro if_any_move_disabled_or_encored battler:req, condition:req, address:req
 	.byte 0x43
 	.byte \battler
-	.byte \byte
+	.byte \condition
 	.4byte \address
 	.endm
 
-	.macro if_curr_move_disabled_or_encored target:req, address:req
+	.macro if_curr_move_disabled_or_encored condition:req, address:req
 	.byte 0x44
-	.byte \target
+	.byte \condition
 	.4byte \address
 	.endm
 
@@ -556,7 +556,6 @@
 	.endm
 
 @ useful script macros
-
 	.macro get_curr_move_type
 	get_type AI_TYPE_MOVE
 	.endm

@@ -2,20 +2,8 @@
 #define GUARD_CONSTANTS_BATTLE_AI_H
 
 // battlers
-enum
-{
-    AI_TARGET,
-    AI_USER
-};
-
-// ai weather
-enum
-{
-    AI_WEATHER_SUN,
-    AI_WEATHER_RAIN,
-    AI_WEATHER_SANDSTORM,
-    AI_WEATHER_HAIL,
-};
+#define AI_TARGET 0
+#define AI_USER 1
 
 // get_type command
 #define AI_TYPE1_TARGET 0
@@ -32,6 +20,12 @@ enum
 #define AI_EFFECTIVENESS_x0_25  10
 #define AI_EFFECTIVENESS_x0     0
 
+// ai weather
+#define AI_WEATHER_SUN 0
+#define AI_WEATHER_RAIN 1
+#define AI_WEATHER_SANDSTORM 2
+#define AI_WEATHER_HAIL 3
+
 // get_how_powerful_move_is
 #define MOVE_POWER_OTHER        0
 #define MOVE_NOT_MOST_POWERFUL  1
@@ -39,16 +33,17 @@ enum
 
 // script's table id to bit
 // Ruby/Sapphire list CheckViability before TryToFaint in gBattleAI_ScriptsTable.
-#define AI_SCRIPT_CHECK_BAD_MOVE      (1 << 0)
-#define AI_SCRIPT_CHECK_VIABILITY     (1 << 1)
-#define AI_SCRIPT_TRY_TO_FAINT        (1 << 2)
-#define AI_SCRIPT_SETUP_FIRST_TURN    (1 << 3)
+#define AI_SCRIPT_CHECK_BAD_MOVE        (1 << 0)
+#define AI_SCRIPT_CHECK_VIABILITY       (1 << 1)
+#define AI_SCRIPT_TRY_TO_FAINT          (1 << 2)
+#define AI_SCRIPT_SETUP_FIRST_TURN      (1 << 3)
 #define AI_SCRIPT_RISKY                 (1 << 4)
 #define AI_SCRIPT_PREFER_POWER_EXTREMES (1 << 5)
 #define AI_SCRIPT_PREFER_BATON_PASS     (1 << 6)
 // Slot 7 runs AI_Nothing in Ruby and Sapphire.
 #define AI_SCRIPT_HP_AWARE              (1 << 8)
 #define AI_SCRIPT_TRY_SUNNY_DAY_START   (1 << 9)
+// Slots 10 - 28 run AI_Ret.
 #define AI_SCRIPT_ROAMING               (1 << 29)
 #define AI_SCRIPT_SAFARI                (1 << 30)
 #define AI_SCRIPT_FIRST_BATTLE          (1 << 31)
