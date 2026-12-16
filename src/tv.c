@@ -476,7 +476,7 @@ void UpdateTVScreensOnMap(int width, int height)
     switch (CheckForPlayersHouseNews())
     {
     case PLAYERS_HOUSE_TV_LATI:
-        SetTVMetatilesOnMap(width, height, METATILE_ID(Building, TV_On));
+        SetTVMetatilesOnMap(width, height, METATILE_Building_TV_On);
         break;
     case PLAYERS_HOUSE_TV_MOVIE:
         break;
@@ -484,12 +484,12 @@ void UpdateTVScreensOnMap(int width, int height)
         if (gSaveBlock1.location.mapGroup == MAP_GROUP(MAP_LILYCOVE_CITY_COVE_LILY_MOTEL_1F)
          && gSaveBlock1.location.mapNum == MAP_NUM(MAP_LILYCOVE_CITY_COVE_LILY_MOTEL_1F))
         {
-            SetTVMetatilesOnMap(width, height, METATILE_ID(Building, TV_On));
+            SetTVMetatilesOnMap(width, height, METATILE_Building_TV_On);
         }
         else if (FlagGet(FLAG_SYS_TV_START) && (FindAnyTVShowOnTheAir() != 0xff || FindAnyPokeNewsOnTheAir() != 0xff || IsGabbyAndTyShowOnTheAir()))
         {
             FlagClear(FLAG_SYS_TV_WATCH);
-            SetTVMetatilesOnMap(width, height, METATILE_ID(Building, TV_On));
+            SetTVMetatilesOnMap(width, height, METATILE_Building_TV_On);
         }
         break;
     }
@@ -512,7 +512,7 @@ static void SetTVMetatilesOnMap(int width, int height, u16 metatileId)
 
 void TurnOffTVScreen(void)
 {
-    SetTVMetatilesOnMap(gBackupMapLayout.width, gBackupMapLayout.height, METATILE_ID(Building, TV_Off));
+    SetTVMetatilesOnMap(gBackupMapLayout.width, gBackupMapLayout.height, METATILE_Building_TV_Off);
     DrawWholeMapView();
 }
 
