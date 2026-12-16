@@ -2721,7 +2721,7 @@ void PartyMenuTryGiveMonMail(u8 taskId, TaskFunc func)
     SetPartyMenuItemUseContext(taskId, 0, func);
     currentItem = GetMonData(gPartyMenu.pokemon, MON_DATA_HELD_ITEM);
     gPartyMenuActionResult = PARTY_MENU_RESULT_NONE;
-    mailboxCursorSlot = eMailboxInfo.cursorPos + 6;
+    mailboxCursorSlot = eMailboxInfo.cursorPos + PARTY_SIZE;
     mail = &gSaveBlock1.mail[mailboxCursorSlot + eMailboxInfo.itemsAbove];
 
     if (currentItem != ITEM_NONE)
