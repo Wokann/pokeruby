@@ -42,6 +42,7 @@ types_*.taghl
 Thumbs.db
 build/
 .idea/
+*.sublime-workspace
 *.DS_Store
 *.pl
 .vs/
