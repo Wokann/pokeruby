@@ -1349,10 +1349,10 @@ _081DD9A4:
 _081DD9B6:
 	str r4, [r7, o_MusicPlayerInfo_status]
 	ldrh r0, [r7, o_MusicPlayerInfo_tempoC]
-	subs r0, 0x96
+	subs r0, 150
 _081DD9BC:
 	strh r0, [r7, o_MusicPlayerInfo_tempoC]
-	cmp r0, 0x96
+	cmp r0, 150
 	bcc _081DD9C4
 	b _081DD874
 _081DD9C4:
