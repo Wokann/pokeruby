@@ -224,7 +224,7 @@
 #define VAR_CONTEST_RANK              0x8010
 #define VAR_CONTEST_CATEGORY          0x8011
 
-#define SPECIAL_VARS_END              0x8015
+#define SPECIAL_VARS_END              0x8011
 
 // If an overworld trigger uses this pseudo-variable as the trigger check,
 // then the script will be run using RunScriptImmediately instead of in the
