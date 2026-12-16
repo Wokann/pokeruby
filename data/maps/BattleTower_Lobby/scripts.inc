@@ -15,16 +15,14 @@ BattleTower_Lobby_EventScript_RefreshShieldAwardMan:: @ 816029C
 	goto_if_set FLAG_RECEIVED_GOLD_SHIELD, BattleTower_Lobby_EventScript_HideShieldAwardMan
 	goto_if_set FLAG_RECEIVED_SILVER_SHIELD, BattleTower_Lobby_EventScript_TryShowGoldShieldAwardMan
 	specialvar VAR_0x8007, GetBestBattleTowerStreak
-	compare VAR_0x8007, 50
-	goto_if_lt BattleTower_Lobby_EventScript_HideShieldAwardMan
+	goto_if_lt VAR_0x8007, 50, BattleTower_Lobby_EventScript_HideShieldAwardMan
 	clearflag FLAG_HIDE_AWARD_MAN_BATTLE_TOWER
 	special TryInitBattleTowerAwardManObjectEvent
 	return
 
 BattleTower_Lobby_EventScript_TryShowGoldShieldAwardMan:: @ 81602CD
 	specialvar VAR_0x8007, GetBestBattleTowerStreak
-	compare VAR_0x8007, 100
-	goto_if_lt BattleTower_Lobby_EventScript_HideShieldAwardMan
+	goto_if_lt VAR_0x8007, 100, BattleTower_Lobby_EventScript_HideShieldAwardMan
 	clearflag FLAG_HIDE_AWARD_MAN_BATTLE_TOWER
 	special TryInitBattleTowerAwardManObjectEvent
 	return
@@ -73,8 +71,7 @@ BattleTower_Lobby_EventScript_WonChallenge:: @ 8160342
 	message BattleTower_Lobby_Text_CongratsBeatenSeven
 	waitmessage
 	tower_get BATTLE_TOWER_FUNC_CHALLENGE_STATUS
-	compare VAR_RESULT, BATTLE_TOWER_CHALLENGE_STATUS_PRIZE_BAG_FULL
-	goto_if_eq BattleTower_Lobby_EventScript_HandleChallengeRecordAndPrize
+	goto_if_eq VAR_RESULT, BATTLE_TOWER_CHALLENGE_STATUS_PRIZE_BAG_FULL, BattleTower_Lobby_EventScript_HandleChallengeRecordAndPrize
 	special AwardBattleTowerRibbons
 	goto_if_eq VAR_RESULT, FALSE, BattleTower_Lobby_EventScript_HandleChallengeRecordAndPrize
 	message BattleTower_Lobby_Text_HereAreSomeRibbons
@@ -171,8 +168,7 @@ BattleTower_Lobby_EventScript_SinglesAttendant:: @ 816049E
 	lock
 	faceplayer
 	tower_get BATTLE_TOWER_FUNC_CHALLENGE_STATUS
-	compare VAR_RESULT, BATTLE_TOWER_CHALLENGE_STATUS_PRIZE_BAG_FULL
-	goto_if_eq BattleTower_Lobby_EventScript_WonChallenge
+	goto_if_eq VAR_RESULT, BATTLE_TOWER_CHALLENGE_STATUS_PRIZE_BAG_FULL, BattleTower_Lobby_EventScript_WonChallenge
 	special SavePlayerParty
 	msgbox BattleTower_Lobby_Text_WelcomSingleBattle, MSGBOX_DEFAULT
 
@@ -363,8 +359,7 @@ BattleTower_Lobby_EventScript_AwardMan:: @ 8160733
 	msgbox BattleTower_Lobby_Text_OfferSilverShield, MSGBOX_DEFAULT
 	setvar VAR_0x8008, DECOR_SILVER_SHIELD
 	givedecoration DECOR_SILVER_SHIELD
-	compare VAR_RESULT, FALSE
-	goto_if_eq BattleTower_Lobby_EventScript_ShieldDecorationStorageFull
+	goto_if_eq VAR_RESULT, FALSE, BattleTower_Lobby_EventScript_ShieldDecorationStorageFull
 	setflag FLAG_RECEIVED_SILVER_SHIELD
 	msgbox BattleTower_Lobby_Text_DisplayShield, MSGBOX_DEFAULT
 	release
@@ -372,13 +367,11 @@ BattleTower_Lobby_EventScript_AwardMan:: @ 8160733
 
 BattleTower_Lobby_EventScript_TryAwardGoldShield:: @ 8160773
 	specialvar VAR_RESULT, GetBestBattleTowerStreak
-	compare VAR_RESULT, 100
-	goto_if_lt BattleTower_Lobby_EventScript_AwardManSatisfied
+	goto_if_lt VAR_RESULT, 100, BattleTower_Lobby_EventScript_AwardManSatisfied
 	msgbox BattleTower_Lobby_Text_OfferGoldShield, MSGBOX_DEFAULT
 	setvar VAR_0x8008, DECOR_GOLD_SHIELD
 	givedecoration DECOR_GOLD_SHIELD
-	compare VAR_RESULT, FALSE
-	goto_if_eq BattleTower_Lobby_EventScript_ShieldDecorationStorageFull
+	goto_if_eq VAR_RESULT, FALSE, BattleTower_Lobby_EventScript_ShieldDecorationStorageFull
 	setflag FLAG_RECEIVED_GOLD_SHIELD
 	msgbox BattleTower_Lobby_Text_DisplayShield, MSGBOX_DEFAULT
 	release
