@@ -88,6 +88,18 @@ To restore the repository (**MUST BE DONE BEFORE ATTEMPTING TO BUILD ANY ENGLISH
     make clean
     sh de_after.sh
 
+## Additional Debug menu translations
+
+To use the additional Debug menu translations, run:
+
+```bash
+make -j16 DEBUG_FIX=1 ruby_debug
+```
+
+This produces `pokeruby_debug_fixed.gba`. The option selects Debug mode
+and uses a separate build directory. These modified ROMs have no reference
+checksum. Omit `DEBUG_FIX=1` when running a comparison.
+
 ## Parallel builds
 
 See [the GNU docs](https://www.gnu.org/software/make/manual/html_node/Parallel.html) and [this Stack Exchange thread](https://unix.stackexchange.com/questions/208568) for more information.

@@ -5,6 +5,13 @@ ifeq (compare,$(MAKECMDGOALS))
   COMPARE := 1
 endif
 
+ifeq ($(DEBUG_FIX),1)
+  ifneq (,$(filter compare compare_%,$(MAKECMDGOALS)))
+    $(error DEBUG_FIX builds have no matching ROM checksum)
+  endif
+  override COMPARE := 0
+endif
+
 # Default make rule
 all: rom
 
@@ -92,7 +99,7 @@ JSONPROC  := tools/jsonproc/jsonproc$(EXE)
 PERL := perl
 
 ASFLAGS  := -mcpu=arm7tdmi -I include --defsym $(GAME_VERSION)=1 --defsym REVISION=$(GAME_REVISION) --defsym DEBUG_FIX=$(DEBUG_FIX) --defsym $(GAME_LANGUAGE)=1 --defsym DEBUG=$(DEBUG) --defsym MODERN=$(MODERN)
-CPPFLAGS := -iquote include -Werror -Wno-trigraphs -D $(GAME_VERSION) -D REVISION=$(GAME_REVISION) -D $(GAME_LANGUAGE) -D=DEBUG_FIX$(DEBUG_FIX) -D STORAGE_DEBUG_FIX=$(DEBUG_FIX) -D DEBUG=$(DEBUG) -D MODERN=$(MODERN)
+CPPFLAGS := -iquote include -Werror -Wno-trigraphs -D $(GAME_VERSION) -D REVISION=$(GAME_REVISION) -D $(GAME_LANGUAGE) -D DEBUG_FIX=$(DEBUG_FIX) -D DEBUG=$(DEBUG) -D MODERN=$(MODERN)
 ifeq ($(MODERN),0)
 CPPFLAGS += -I tools/agbcc/include -nostdinc -undef
 CC1FLAGS := -g -mthumb-interwork -Wimplicit -Wparentheses -Wunused -Werror -O2 -fhex-asm
@@ -164,6 +171,8 @@ endif
 
 ALL_BUILDS := ruby ruby_debug ruby_rev1 ruby_rev2 sapphire sapphire_debug sapphire_rev1 sapphire_rev2 ruby_de ruby_de_debug ruby_de_rev1 sapphire_de sapphire_de_debug sapphire_de_rev1
 MODERN_BUILDS := $(ALL_BUILDS:%=%_modern)
+FIXED_BUILDS := $(addsuffix _fixed,$(filter %_debug,$(ALL_BUILDS)))
+CLEAN_BUILDS := $(ALL_BUILDS) $(FIXED_BUILDS)
 
 # Available targets
 .PHONY: all rom compare clean tidy syms libagbsyscall $(ALL_BUILDS)
@@ -226,7 +235,7 @@ clean: tidy
 	rm -f $(AUTO_GEN_TARGETS)
 
 tidy:
-	$(RM) $(ALL_BUILDS:%=poke%{.gba,.elf,.map})
+	$(RM) $(CLEAN_BUILDS:%=poke%{.gba,.elf,.map})
 	$(RM) $(MODERN_BUILDS:%=poke%{.gba,.elf,.map})
 	$(RM) -r build
 

@@ -61,8 +61,7 @@
 #define CHAR_DEC_SEPARATOR CHAR_COMMA
 #endif
 
-// An option to use fuller translations for debug ROMs.
-// #define DEBUG_FIX 1 // Unsupported languages default to English text.
+// Set DEBUG_FIX=1 when invoking make to enable additional Debug menu translations.
 
 // Fixed in Emerald.
 // #define BUGFIX_SETMONIVS
