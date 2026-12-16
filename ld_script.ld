@@ -13,6 +13,7 @@ SECTIONS {
     ALIGN(4)
     {
         INCLUDE "sym_ewram.ld"
+        src/*.o(ewram_data);
 
         . = 0x40000;
     } > EWRAM
@@ -22,15 +23,16 @@ SECTIONS {
     {
         /* .bss starts at 0x3000000 */
         INCLUDE "sym_bss.ld"
-        *(.bss);
+        src/*.o(.bss);
+        data/*.o(.bss);
 
         /* .bss.code follows the version-specific .bss layout. */
         src/m4a.o(.bss.code);
 
         /* COMMON follows the sound driver buffer. */
         INCLUDE "sym_common.ld"
+        src/*.o(COMMON);
         *libc.a:sbrkr.o(COMMON);
-        *(COMMON);
         end = .;
         . = 0x8000;
     } > IWRAM
@@ -299,6 +301,7 @@ SECTIONS {
         src/agb_flash_1m.o(.text);
         src/agb_flash_mx.o(.text);
         src/siirtc.o(.text);
+        src/libisagbprn.o(.text);
         *libagbsyscall.a:ArcTan2.o(.text);
         *libagbsyscall.a:BgAffineSet.o(.text);
         *libagbsyscall.a:CpuFastSet.o(.text);
@@ -369,7 +372,6 @@ SECTIONS {
         *libc.a:*libcfunc*.o(.text);
         *libc.a:*syscalls*.o(.text);
         *libc.a:*errno*.o(.text);
-        src/libisagbprn.o(.text);
     } > ROM =0
 
     .rodata :
@@ -1011,7 +1013,7 @@ SECTIONS {
     } > ROM =0
 
     lib_rodata :
-    ALIGN(4)
+    SUBALIGN(4)
     {
         src/m4a.o(.rodata);
         src/agb_flash.o(.rodata);
@@ -1030,6 +1032,14 @@ SECTIONS {
     {
         src/graphics.o(.rodata);
     } > ROM =0
+
+    extra :
+    ALIGN(4)
+    {
+        src/*.o(.text);
+        src/*.o(.rodata);
+        data/*.o(.rodata);
+    } > ROM = 0
 
     /* DWARF debug sections.
        Symbols in the DWARF debugging sections are relative to the beginning
