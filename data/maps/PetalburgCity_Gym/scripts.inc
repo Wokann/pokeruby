@@ -175,7 +175,7 @@ PetalburgCity_Gym_EventScript_BeginWallyTutorial:: @ 8154669
 	clearflag FLAG_HIDE_PETALBURG_GYM_WALLY
 	setflag FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_RIVAL
 	special InitBirchState
-	warp MAP_PETALBURG_CITY, WARP_ID_NONE, 15, 8
+	warp MAP_PETALBURG_CITY, 15, 8
 	waitstate
 	release
 	end
@@ -532,7 +532,7 @@ PetalburgCity_Gym_EventScript_SpeedRoomDoor:: @ 8154B73
 PetalburgCity_Gym_EventScript_EnterRoom:: @ 8154BA8
 	closemessage
 	delay 30
-	warpdoor MAP_PETALBURG_CITY_GYM, WARP_ID_NONE, VAR_0x8008, VAR_0x8009
+	warpdoor MAP_PETALBURG_CITY_GYM, VAR_0x8008, VAR_0x8009
 	waitstate
 	releaseall
 	end
