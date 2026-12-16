@@ -64,7 +64,7 @@ bool8 ConditionMenu_UpdateMonEnter(void);
 bool8 ConditionMenu_UpdateMonExit(void);
 bool8 MoveConditionMonOnscreen(void);
 bool8 MoveConditionMonOffscreen(void);
-u32 GetBoxOrPartyMonData(u16 boxId, u16 monId, int request, u8 *dst);
+u32 GetBoxOrPartyMonData(u16 boxId, u16 monId, s32 request, u8 *dst);
 
 // Condition sparkles
 void CreateConditionSparkleSprites(void);
