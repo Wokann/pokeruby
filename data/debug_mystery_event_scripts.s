@@ -21,6 +21,7 @@
 	.include "asm/macros.inc"
 	.include "constants/constants.inc"
 	.include "asm/macros/event.inc"
+	.include "asm/macros/mystery_event_script.inc"
 
 	.section .rodata
 
