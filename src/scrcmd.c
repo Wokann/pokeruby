@@ -60,10 +60,6 @@ extern const SpecialFunc gSpecials[];
 extern const u8 *gStdScripts[];
 extern const u8 *gStdScripts_End[];
 
-// This is defined in here so the optimizer can't see its value when compiling
-// script.c.
-void * const gNullScriptPtr = NULL;
-
 static const u8 sScriptConditionTable[COMPARISON_OPERATORS_COUNT][3] =
 {
 //                              <  =  >
