@@ -92,7 +92,7 @@ COMMON_DATA struct GcmbStruct gMultibootProgramStruct = {0};
 static const u16 sIntroDrops_Pal[] = INCGFX_U16("graphics/intro/scene_1/drops.pal", ".gbapal");
 static const u16 sIntroLogo_Pal[] = INCGFX_U16("graphics/intro/scene_1/logo.pal", ".gbapal");
 #if ENGLISH
-static const u32 gIntroDropsLogo_Gfx[] = INCGFX_U32("graphics/intro/scene_1/drops_logo.4bpp", ".lz");
+static const u32 gIntroDropsLogo_Gfx[] = INCGFX_U32("graphics/intro/scene_1/drops_logo.png", ".4bpp.lz");
 #elif GERMAN
 extern const u32 gIntroDropsLogo_Gfx[];
 #endif
@@ -119,7 +119,7 @@ static const u32 sIntro1Bg0_Tilemap[] = INCGFX_U32("graphics/intro/scene_1/bg0_m
 static const u32 sIntro1Bg1_Tilemap[] = INCGFX_U32("graphics/intro/scene_1/bg1_map.bin", ".lz");
 static const u32 sIntro1Bg2_Tilemap[] = INCGFX_U32("graphics/intro/scene_1/bg2_map.bin", ".lz");
 static const u32 sIntro1Bg3_Tilemap[] = INCGFX_U32("graphics/intro/scene_1/bg3_map.bin", ".lz");
-static const u32 sIntro1Bg_Gfx[] = INCGFX_U32("graphics/intro/scene_1/bg.4bpp", ".lz");
+static const u32 sIntro1Bg_Gfx[]              = INCGFX_U32("graphics/intro/scene_1/bg.png", ".4bpp.lz");
 static const u16 sIntroPokeball_Pal[] = INCGFX_U16("graphics/intro/scene_3/pokeball.png", ".gbapal");
 static const u32 sIntroPokeball_Tilemap[] = INCGFX_U32("graphics/intro/scene_3/pokeball_map.bin", ".lz");
 static const u32 sIntroPokeball_Gfx[] = INCGFX_U32("graphics/intro/scene_3/pokeball.png", ".8bpp.lz");

@@ -10,8 +10,6 @@ WALLPAPERGFXDIR := graphics/pokemon_storage/wallpapers
 JPCONTESTGFXDIR := graphics/contest/japanese
 TILESETDIR := data/tilesets
 INTROGFXDIR := graphics/intro
-STARTERCHOOSEGFXDIR := graphics/starter_choose
-WALLCLOCKGFXDIR := graphics/wallclock
 
 types := normal fight flying poison ground rock bug ghost steel mystery fire water grass electric psychic ice dragon dark
 contest_types := cool beauty cute smart tough
@@ -142,25 +140,9 @@ $(SLOTMACHINEGFXDIR)/reel_time_gfx.4bpp: $(SLOTMACHINEGFXDIR)/reel_time_pikachu.
                                          $(SLOTMACHINEGFXDIR)/reel_time_machine.4bpp
 	@cat $^ >$@
 
-$(INTROGFXDIR)/scene_1/drops_logo.4bpp: $(INTROGFXDIR)/scene_1/drops.4bpp \
-                                        $(INTROGFXDIR)/scene_1/logo.4bpp
-	@cat $^ >$@
-
-$(INTROGFXDIR)/scene_1/bg.4bpp: $(INTROGFXDIR)/scene_1/bg_base.4bpp \
-                                $(INTROGFXDIR)/scene_1/bg_leaves.4bpp
-	@cat $^ >$@
-
 $(INTROGFXDIR)/scene_3/battle_effects.4bpp: $(INTROGFXDIR)/scene_3/battle_star.4bpp \
                                             $(INTROGFXDIR)/scene_3/battle_attack.4bpp \
                                             $(INTROGFXDIR)/scene_3/battle_explosion.4bpp
-	@cat $^ >$@
-
-$(STARTERCHOOSEGFXDIR)/tiles.4bpp: $(STARTERCHOOSEGFXDIR)/birch_bag.4bpp \
-                                   $(STARTERCHOOSEGFXDIR)/birch_grass.4bpp
-	@cat $^ >$@
-
-$(WALLCLOCKGFXDIR)/hand.4bpp: $(WALLCLOCKGFXDIR)/hands.4bpp \
-                              $(WALLCLOCKGFXDIR)/am_pm.4bpp
 	@cat $^ >$@
 
 

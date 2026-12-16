@@ -1461,7 +1461,7 @@ const u8 gFont4JapaneseGlyphs[] = INCBIN_U8("graphics/fonts/font4_jpn.4bpp");
 #ifdef GERMAN
 const u8 gSummaryScreenTextTiles[] = INCGFX_U8("graphics/summary_screen/german/text.png", ".4bpp");
 const u8 sCaughtBall_Gfx[] = INCGFX_U8("graphics/pokedex/german/caught_ball.png", ".4bpp.lz");
-const u32 gIntroDropsLogo_Gfx[] = INCGFX_U32("graphics/intro/scene_1/drops_logo.4bpp", ".lz");
+const u32 gIntroDropsLogo_Gfx[] = INCGFX_U32("graphics/intro/scene_1/drops_logo.png", ".4bpp.lz");
 
 const u8 gUsePokeblockUpDown_Gfx[] = INCGFX_U8("graphics/pokeblock/use_screen/german/updown.png", ".4bpp");
 const u16 gUsePokeblockUpDown_Pal[] = INCGFX_U16("graphics/pokeblock/use_screen/german/updown.png", ".gbapal");

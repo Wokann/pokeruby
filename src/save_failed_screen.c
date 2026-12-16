@@ -121,7 +121,7 @@ static void CB2_SaveFailedScreen(void)
         ResetSpriteData();
         ResetTasks();
         ResetPaletteFade();
-        LoadPalette(gBirchBagGrass_Pal, BG_PLTT_ID(0), sizeof(gBirchBagGrass_Pal));
+        LoadPalette(gBirchBagGrass_Pal, BG_PLTT_ID(0), 2 * PLTT_SIZE_4BPP);
         LoadPalette(sSaveFailedClockPal, OBJ_PLTT_ID(0), sizeof(sSaveFailedClockPal));
         Text_LoadWindowTemplate(&gDefaultMenuWindowTemplate);
         InitMenuWindow(&gMenuTextWindowTemplate);
