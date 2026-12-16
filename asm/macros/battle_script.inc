@@ -1,9 +1,3 @@
-@ 0 ==
-@ 1 !=
-@ 2 <
-@ 3 >
-@ 4 &=
-
 	.macro calculatedamage
 	critcalc
 	damagecalc

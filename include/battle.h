@@ -371,8 +371,7 @@ struct BattleStruct /* 0x2000000 */
     /*0x160DA*/ u8 AI_itemFlags[2];
     /*0x160DC*/ bool8 statAnimPlayed;
     /*0x160DD*/ u8 intimidateBattler;
-    /*0x160DE*/ u8 unk160DE;
-    /*0x160DF*/ u8 unk160DF;
+    /*0x160DE*/ u16 tripleKickPower;
     /*0x160E0*/ u8 multihitString[6];
     /*0x160E6*/ bool8 overworldWeatherDone;
     /*0x160E7*/ u8 atkCancelerTracker;
