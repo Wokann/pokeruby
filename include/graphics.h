@@ -3830,7 +3830,7 @@ extern const u8 gDebugBattleCharmap_Tilemap_lz[];
 extern const u8 gDebugBattleCharmap_Pal_lz[];
 #endif
 
-extern const u16 gBattleInterfaceStatusIcons_DynPal[];
+extern const u16 gStatusIconColors[];
 extern const u8 gIntroCopyright_Tilemap[];
 
 #endif  // GUARD_GRAPHICS_H

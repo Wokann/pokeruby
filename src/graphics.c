@@ -274,11 +274,7 @@ const u16 gBattleInterface_BallDisplayPal[] = INCGFX_U16("graphics/battle_interf
 
 const u8 gHealthboxElementsGfxTable[][TILE_SIZE_4BPP] = INCBIN_U8("graphics/battle_interface/hpbar.4bpp",
                                                                   "graphics/battle_interface/expbar.4bpp",
-                                                                  "graphics/battle_interface/status_psn.4bpp",
-                                                                  "graphics/battle_interface/status_par.4bpp",
-                                                                  "graphics/battle_interface/status_slp.4bpp",
-                                                                  "graphics/battle_interface/status_frz.4bpp",
-                                                                  "graphics/battle_interface/status_brn.4bpp",
+                                                                  "graphics/battle_interface/status.4bpp",
                                                                   "graphics/battle_interface/misc.4bpp",
                                                                   "graphics/battle_interface/hpbar_anim.4bpp",
                                                                   "graphics/battle_interface/misc_frameend.4bpp",
@@ -984,7 +980,7 @@ const u16 gWallClockMale_Pal[] = INCGFX_U16("graphics/wallclock/male.pal", ".gba
 const u16 gWallClockFemale_Pal[] = INCGFX_U16("graphics/wallclock/female.pal", ".gbapal"); // girl
 
 const u32 gSlotMachineMenu_Gfx[] = INCGFX_U32("graphics/slot_machine/menu.png", ".4bpp.lz");
-const u16 gBattleInterfaceStatusIcons_DynPal[] = INCGFX_U16("graphics/battle_interface/status.pal", ".gbapal");
+const u16 gStatusIconColors[] = INCGFX_U16("graphics/battle_interface/status.pal", ".gbapal");
 const u8 gBerryBlenderBetaArrow_Gfx[] = INCGFX_U8("graphics/berry_blender/arrow_old.png", ".4bpp"); // unused
 const u8 gBerryBlenderScoreSymbols_Gfx[] = INCGFX_U8("graphics/berry_blender/score_symbols.png", ".4bpp");
 const u8 gBerryBlenderParticles_Gfx[] = INCGFX_U8("graphics/berry_blender/particles.png", ".4bpp");
