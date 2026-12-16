@@ -6,7 +6,6 @@ extern u8 gIsDebugMode;
 
 void SetTrainerId(u32 trainerId, u8 *dst);
 void CopyTrainerId(u8 *dst, u8 *src);
-void ResetContestAndMuseumWinners(void);
 void ZeroBattleTowerData(void);
 void NewGameInitData(void);
 void ResetMenuAndMonGlobals(void);
