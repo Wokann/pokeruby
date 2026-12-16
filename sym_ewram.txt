@@ -293,7 +293,6 @@ gBattleMonForms = .; /* 2024E84 */
 . = ALIGN(4); src/field_camera.o(ewram_data);
 . = ALIGN(4); src/field_player_avatar.o(ewram_data);
 . = ALIGN(4); src/field_message_box.o(ewram_data);
-. = ALIGN(4); src/script.o(ewram_data);
 . = ALIGN(4); src/scrcmd.o(ewram_data);
 . = ALIGN(4); src/field_control_avatar.o(ewram_data);
 . = ALIGN(4); src/event_data.o(ewram_data);
