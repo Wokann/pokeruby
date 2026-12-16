@@ -247,8 +247,8 @@ static const u16 sUnused_Pal[] = INCGFX_U16("graphics/berry_blender/unused.pal",
 static const u16 sEmpty_Pal[16 * 14] = {0};
 
 // unreferenced Japanese strings
-static const u8 sText_RightArrow[] = _("▶");
-static const u8 sText_Space2[] = _(" ");
+static const u8 sUnusedText_RightArrow[] = _("▶");
+static const u8 sUnusedText_Space[] = _(" ");
 static const u8 sJPText_Cool[] = _("カッコイ"); // "cool" (missing an イ at the end)
 static const u8 sJPText_Cute[] = _("カワイイ"); // "cute"
 static const u8 sJPText_Beautiful[] = _("ウツクシ"); // "beautiful" (missing an イ at the end)
@@ -266,9 +266,9 @@ static const u8 sJPText_Yoshinori[10] = _("ヨシノリ"); // Yoshinori (Matsuda
 static const u8 sText_2Pok[] = _("2Pok");
 static const u8 sText_3Pok[] = _("3Pok");
 static const u8 sText_4Pok[] = _("4Pok");
-static const u8* const sBlenderLinkPlayerCountTexts[] =
+static const u8 *const sBlenderLinkPlayerCountTexts[] =
 {
-      sText_2Pok, sText_3Pok, sText_4Pok
+    sText_2Pok, sText_3Pok, sText_4Pok
 };
 
 // unreferenced player strings
@@ -286,7 +286,7 @@ static const u8 sText_Mister[] = _("OPI");
 static const u8 sText_Laddie[] = _("KUMPEL");
 static const u8 sText_Lassie[] = _("TUSSI");
 #endif // ENGLISH
-static const u8* const sBlenderOpponentsNames[] =
+static const u8 *const sBlenderOpponentsNames[] =
 {
     [BLENDER_MISTER] = sText_Mister,
     [BLENDER_LADDIE] = sText_Laddie,
@@ -299,7 +299,10 @@ static const u8 sText_Space3[] = _(" ");
 
 static const s8 sPlayerArrowQuadrant[BLENDER_MAX_PLAYERS][2] =
 {
-    {-1, -1}, {1, -1}, {-1, 1}, {1, 1}
+    {-1, -1},
+    { 1, -1},
+    {-1,  1},
+    { 1,  1}
 };
 
 static const u8 sPlayerNameTextCoords[][2] =
@@ -309,21 +312,44 @@ static const u8 sPlayerNameTextCoords[][2] =
 
 static const u8 sPlayerArrowPos[BLENDER_MAX_PLAYERS][2] =
 {
-    {72, 32}, {168, 32}, {72, 128}, {168, 128}
+    { 72,  32},
+    {168,  32},
+    { 72, 128},
+    {168, 128}
 };
 
 static const u8 sPlayerIdMap[BLENDER_MAX_PLAYERS - 1][BLENDER_MAX_PLAYERS] =
 {
-    {NO_PLAYER, 0, 1, NO_PLAYER}, {NO_PLAYER, 0, 1, 2}, {0, 1, 2, 3}
+    {NO_PLAYER, 0, 1, NO_PLAYER}, // 2 Players
+    {NO_PLAYER, 0, 1,         2}, // 3 Players
+    {        0, 1, 2,         3}  // 4 Players
 };
 
-static const u16 sArrowStartPos[] = {0, MAX_ARROW_POS / 4 * 3, MAX_ARROW_POS / 4, MAX_ARROW_POS / 4 * 2};
+// Blender arrow positions:
+//
+//           0x0000 (limit 0x10000)
+//            .  .
+//         .        .
+// 0x4000 .          . 0xC000
+//        .          .
+//         .        .
+//            .  .
+//           0x8000
+//
+static const u16 sArrowStartPos[] = {
+    0,
+    MAX_ARROW_POS / 4 * 3, // 0xC000
+    MAX_ARROW_POS / 4,     // 0x4000
+    MAX_ARROW_POS / 4 * 2  // 0x8000
+};
 static const u8 sArrowStartPosIds[BLENDER_MAX_PLAYERS - 1] = {1, 1, 0};
 static const u8 sArrowHitRangeStart[] = {32, 224, 96, 160, 0};
 
 static const TaskFunc sLocalOpponentTasks[] =
 {
-    Task_HandleOpponent1, Task_HandleOpponent2, Task_HandleOpponent3
+    Task_HandleOpponent1,
+    Task_HandleOpponent2,
+    Task_HandleOpponent3
 };
 
 static const struct OamData sOam_PlayerArrow =
@@ -345,7 +371,7 @@ static const struct OamData sOam_PlayerArrow =
 
 static const union AnimCmd sAnim_PlayerArrow_TopLeft[] =
 {
-    ANIMCMD_FRAME(16, 5, 1, 1),
+    ANIMCMD_FRAME(16, 5, .vFlip = TRUE, .hFlip = TRUE),
     ANIMCMD_END
 };
 
@@ -369,10 +395,10 @@ static const union AnimCmd sAnim_PlayerArrow_BottomRight[] =
 
 static const union AnimCmd sAnim_PlayerArrow_TopLeft_Flash[] =
 {
-    ANIMCMD_FRAME(48, 2, 1, 1),
-    ANIMCMD_FRAME(32, 5, 1, 1),
-    ANIMCMD_FRAME(48, 3, 1, 1),
-    ANIMCMD_FRAME(16, 5, 1, 1),
+    ANIMCMD_FRAME(48, 2, .vFlip = TRUE, .hFlip = TRUE),
+    ANIMCMD_FRAME(32, 5, .vFlip = TRUE, .hFlip = TRUE),
+    ANIMCMD_FRAME(48, 3, .vFlip = TRUE, .hFlip = TRUE),
+    ANIMCMD_FRAME(16, 5, .vFlip = TRUE, .hFlip = TRUE),
     ANIMCMD_END
 };
 
@@ -405,7 +431,7 @@ static const union AnimCmd sAnim_PlayerArrow_BottomRight_Flash[] =
 
 static const union AnimCmd sAnim_PlayerArrow_TopLeft_Off[] =
 {
-    ANIMCMD_FRAME(0, 5, 1, 1),
+    ANIMCMD_FRAME(0, 5, .vFlip = TRUE, .hFlip = TRUE),
     ANIMCMD_END
 };
 
@@ -516,9 +542,9 @@ static const union AnimCmd sAnim_ScoreSymbols_BestStatic[] =
 
 static const union AnimCmd *const sAnims_ScoreSymbols[] =
 {
-    [SCOREANIM_GOOD] = sAnim_ScoreSymbols_Good,
-    [SCOREANIM_MISS] = sAnim_ScoreSymbols_Miss,
-    [SCOREANIM_BEST_FLASH] = sAnim_ScoreSymbols_BestFlash,
+    [SCOREANIM_GOOD]        = sAnim_ScoreSymbols_Good,
+    [SCOREANIM_MISS]        = sAnim_ScoreSymbols_Miss,
+    [SCOREANIM_BEST_FLASH]  = sAnim_ScoreSymbols_BestFlash,
     [SCOREANIM_BEST_STATIC] = sAnim_ScoreSymbols_BestStatic,
 };
 
@@ -602,7 +628,7 @@ static const union AnimCmd sAnim_GreenDot[] =
 
 static const union AnimCmd *const sAnims_Particles[] =
 {
-    sAnim_SparkleCrossToX,
+    sAnim_SparkleCrossToX, // Only this effect is ever used, rest go unused
     sAnim_SparkleXToCross,
     sAnim_SparkleFull,
     sAnim_GreenArrow,
