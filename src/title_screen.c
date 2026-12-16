@@ -79,7 +79,7 @@ static const u8 sLegendaryMonTilemap[] = INCGFX_U8("graphics/title_screen/groudo
 static const u8 sBackdropTilemap[] = INCGFX_U8("graphics/title_screen/lava_map.bin", ".lz");
 #endif
 static const u32 sTitleScreenLogoShineGfx[] = INCGFX_U32("graphics/title_screen/logo_shine.png", ".4bpp.lz");
-const u16 gTitleScreenAlphaBlend[] =
+const u16 gTitleScreenAlphaBlend[32] =
 {
     BLDALPHA_BLEND(16, 0),
     BLDALPHA_BLEND(16, 1),
