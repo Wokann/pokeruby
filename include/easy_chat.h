@@ -87,15 +87,15 @@ struct EasyChatScreen
     u8 wordGroupTilemapBuffer[0x500];
     u8 inputSelectTilemapBuffer[0xB78-0x6C8];
     u16 unlockedAlphabetWords[EC_NUM_ALPHABET_GROUPS][EC_MAX_WORDS_IN_GROUP];
-    u16 numUnlockedAlphabetWords[(0x78-0x42)/2];  //0x446C
-    u16 numUnlockedWordsByGroup[(0x41A4-0x4178)/2]; // unknown length
-    const u8 *ecWordStrings[0x16][0x100];  //0x44CE in german
+    u16 numUnlockedAlphabetWords[EC_NUM_ALPHABET_GROUPS];  //0x446C
+    u16 numUnlockedWordsByGroup[EC_NUM_GROUPS];
+    const u8 *ecWordStrings[EC_NUM_GROUPS][0x100];  //0x44CE in german
     s8 wordSelectRow;
     s8 wordSelectColumn;
     s8 wordSelectRowLengths[130];
     s8 numWordSelectRows;
     s8 wordSelectScrollOffset;
-    u16 selectedGroupWords[(0x9C32-0x9A2A)/4][2];  // unknown length
+    u16 selectedGroupWords[130][NUM_WORD_SELECT_COLUMNS];
     u8 framePaletteBlendIndex;
     u8 filler9C33;
     u16 framePaletteBlendColors[3][9];
