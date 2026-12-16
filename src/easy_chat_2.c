@@ -1135,7 +1135,7 @@ void PrintEasyChatStdMessage(u8 msgId)
         break;
     case 7:
         PrintEasyChatText(gText_OnlyOnePhrase, 4, 15, 2);
-        PrintEasyChatText(gOtherText_OriginalSongRestored, 4, 17, 2);
+        PrintEasyChatText(gText_OriginalSongWillBeUsed, 4, 17, 2);
         break;
     case 8:
         PrintEasyChatText(gText_ThatsTrendyAlready, 4, 15, 4);

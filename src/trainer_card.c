@@ -1219,9 +1219,9 @@ static void PrintNameOnCardBack(void)
     ConvertInternationalString(str, sData->language);
 
 #if ENGLISH
-    StringAppend(str, gOtherText_TrainersTrainerCard);
+    StringAppend(str, gText_PlayersTrainerCard);
 #elif GERMAN
-    GermanStringFormatName(str, gOtherText_TrainersTrainerCard);
+    GermanStringFormatName(str, gText_PlayersTrainerCard);
 #endif
 
     MenuPrint_RightAligned(gStringVar1, 28, 2);
@@ -1342,9 +1342,9 @@ static void PrintTradesStringOnCard(void)
 
 void TrainerCard_PrintPlayerGender(u16 left, u16 top)
 {
-    const u8 *text = gOtherText_Boy;
+    const u8 *text = gText_TrainerCardBoy;
 
     if (gSaveBlock2.playerGender == FEMALE)
-        text = gOtherText_Girl;
+        text = gText_TrainerCardGirl;
     Menu_PrintText(text, left, top);
 }

@@ -1143,7 +1143,7 @@ static void CB2_StartBlenderLink(void)
         break;
     case 5:
         Menu_DrawStdWindowFrame(0, 13, 29, 19);
-        Menu_PrintText(gOtherText_LinkStandby3, 1, 14);
+        Menu_PrintText(gText_BerryBlenderLinkStandby, 1, 14);
         gBerryBlender->mainState = 8;
         gBerryBlender->framesToWait = 0;
         break;
@@ -1268,7 +1268,7 @@ static void CB2_StartBlenderLink(void)
         break;
     case 100:
         Menu_DrawStdWindowFrame(0, 13, 29, 19);
-        MenuPrintMessage(gOtherText_LinkNotFound, 1, 15);
+        MenuPrintMessage(gText_LinkPartnerNotFound, 1, 15);
         gBerryBlender->mainState++;
         break;
     case 101:
@@ -2330,7 +2330,7 @@ static void CB2_EndBlenderGame(void)
         }
         else
         {
-            MenuPrintMessage(gOtherText_LinkStandby3, 1, 15);
+            MenuPrintMessage(gText_BerryBlenderLinkStandby, 1, 15);
             gBerryBlender->gameEndState++;
         }
         break;

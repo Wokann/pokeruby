@@ -84,8 +84,8 @@ struct EasyChatPrompt
 
 static const struct EasyChatPrompt sEasyChatPrompts[] =
 {
-    {OtherText_MakeProfilePage1, OtherText_MakeProfilePage2, TRUE},
-    {gText_CombineSixWordsOrPhrases, OtherText_MakeMessagePage2, TRUE},
+    {gText_MakeYourProfileByCombining, gText_FourWordsOrPhrases, TRUE},
+    {gText_CombineSixWordsOrPhrases, gText_MaxTwo12LetterPhrasesPerLine, TRUE},
     {gText_CombineNineWordsOrPhrases, gText_AndMakeAMessage2, TRUE},
     {gText_FindWordsThatDescribeYour, gText_FeelingsRightNow, TRUE},
     {gText_ChangeJustOneWordOrPhrase, gText_AndImproveTheBardsSong, TRUE},
@@ -99,7 +99,7 @@ static const struct EasyChatPrompt sEasyChatPrompts[] =
     {gText_TheBardsSong2, gText_IsAsShownOkay, FALSE},
     {gText_TheAnswer, gText_IsAsShownOkay, FALSE},
     {gText_TheTrendySaying, gText_IsAsShownOkay, TRUE},
-    {gText_CombineTwoWordsOrPhrases2, OtherText_HipsterPage2, TRUE},
+    {gText_CombineTwoWordsOrPhrases2, gText_ToTeachHerAGoodSaying, TRUE},
     {gText_WithFourPhrases, gText_AndMakeAMessage2, TRUE},
 };
 
