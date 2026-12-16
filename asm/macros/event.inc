@@ -871,6 +871,7 @@
 	.byte \ignoreBPress
 	.endm
 
+	@ Draws a standard window frame at the specified coordinates.
 	.macro drawbox left:req, top:req, right:req, bottom:req
 	.byte SCR_OP_DRAWBOX
 	.byte \left
@@ -879,6 +880,7 @@
 	.byte \bottom
 	.endm
 
+	@ Erases the window rectangle at the specified coordinates.
 	.macro erasebox left:req, top:req, right:req, bottom:req
 	.byte SCR_OP_ERASEBOX
 	.byte \left
@@ -887,6 +889,7 @@
 	.byte \bottom
 	.endm
 
+	@ Opens a multichoice menu without a frame.
 	.macro drawboxtext left:req, top:req, multichoiceId:req, ignoreBPress:req
 	.byte SCR_OP_DRAWBOXTEXT
 	.byte \left
@@ -1139,7 +1142,7 @@
 	.byte \y
 	.endm
 
-	@ Updates the window created by showmoneybox using x and y.
+	@ Updates the window created by showmoneybox at the specified coordinates.
 	@ If 'disable' is set to anything but 0 then this command does nothing.
 	.macro updatemoneybox x:req, y:req, disable=0
 	.byte SCR_OP_UPDATEMONEYBOX
@@ -1440,47 +1443,6 @@
 	@ Blocks script execution until cry finishes.
 	.macro waitmoncry
 	.byte SCR_OP_WAITMONCRY
-	.endm
-
-	@ Writes the name of the specified (box) PC box to the specified buffer.
-	.macro bufferboxname stringVarId:req, box:req
-	.byte 0xc6
-	.byte \stringVarId
-	.2byte \box
-	.endm
-
-	@ Sets the color of the text in standard message boxes. 0x00 produces blue (male) text, 0x01 produces red (female) text, 0xFF resets the color to the default for the current OW's gender, and all other values produce black text.
-	.macro textcolor color:req
-	.byte 0xc7
-	.byte \color
-	.endm
-
-	@ The exact purpose of this command is unknown, but it is related to the blue help-text box that appears on the bottom of the screen when the Main Menu is opened.
-	.macro loadhelp text:req
-	.byte 0xc8
-	.4byte \text
-	.endm
-
-	@ The exact purpose of this command is unknown, but it is related to the blue help-text box that appears on the bottom of the screen when the Main Menu is opened.
-	.macro unloadhelp
-	.byte 0xc9
-	.endm
-
-	@ After using this command, all standard message boxes will use the signpost frame.
-	.macro signmsg
-	.byte 0xca
-	.endm
-
-	@ Ends the effects of signmsg, returning message box frames to normal.
-	.macro normalmsg
-	.byte 0xcb
-	.endm
-
-	@ Compares the value of a hidden variable to a dword.
-	.macro comparehiddenvar a:req, value:req
-	.byte 0xcc
-	.byte \a
-	.4byte \value
 	.endm
 
 @ Supplementary
