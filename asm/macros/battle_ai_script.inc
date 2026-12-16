@@ -585,6 +585,11 @@
 	if_user_goes 0, \ptr
 	.endm
 
+	.macro if_double_battle ptr:req
+	is_double_battle
+	if_equal 1, \ptr
+	.endm
+
 	.macro if_not_double_battle ptr:req
 	is_double_battle
 	if_equal 0, \ptr
