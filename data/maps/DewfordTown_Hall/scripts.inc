@@ -28,7 +28,7 @@ DewfordTown_Hall_EventScript_Man:: @ 81532CD
 	lock
 	faceplayer
 	call Common_EventScript_BufferTrendyPhrase
-	special BufferRandomHobbyOrLifestyleString
+	special BufferDeepLinkPhrase
 	msgbox DewfordTown_Hall_Text_DeepLinkBetweenXAndY, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, YES, DewfordTown_Hall_EventScript_ConfirmTrendLink
 	goto_if_eq VAR_RESULT, NO, DewfordTown_Hall_EventScript_RejectTrendLink

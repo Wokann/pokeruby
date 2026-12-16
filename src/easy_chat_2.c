@@ -2735,7 +2735,7 @@ void ShowEasyChatProfile(void)
     ShowFieldAutoScrollMessage(gStringVar4);
 }
 
-void BufferRandomHobbyOrLifestyleString(void)
+void BufferDeepLinkPhrase(void)
 {
     u16 groupId, easyChatWord;
 
