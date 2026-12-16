@@ -49,8 +49,7 @@ SafariZone_South_EventScript_Youngster:: @ 816009E
 SafariZone_South_EventScript_ExitAttendant:: @ 81600A7
 	lock
 	faceplayer
-	compare VAR_TEMP_1, FALSE
-	goto_if_eq SafariZone_South_EventScript_GoodLuck
+	goto_if_eq VAR_TEMP_1, FALSE, SafariZone_South_EventScript_GoodLuck
 	msgbox SafariZone_South_Text_StillHaveTimeExit, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, YES, SafariZone_South_EventScript_ExitEarly
 	msgbox SafariZone_South_Text_EnjoyTheRestOfYourAdventure, MSGBOX_DEFAULT
