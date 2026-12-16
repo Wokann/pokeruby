@@ -13,7 +13,7 @@ static u8 sFieldMessageBoxMode;
 static void Task_DrawFieldMessage(u8 taskId);
 static void CreateTask_DrawFieldMessage(void);
 static void DestroyTask_DrawFieldMessage(void);
-static void ExpandStringAndStartDrawFieldMessage(const u8 *message);
+static void ExpandStringAndStartDrawFieldMessage(const u8 *str);
 static void PrintFieldMessageFromStringVar4(void);
 
 void InitFieldMessageBox(void)
@@ -104,7 +104,7 @@ bool8 ForceShowFieldAutoScrollMessage(const u8 *message)
     return TRUE;
 }
 
-bool8 ShowFieldMessageFromBuffer(const u8 *unused)
+bool8 ShowFieldMessageFromBuffer(void)
 {
     if (sFieldMessageBoxMode != FIELD_MESSAGE_BOX_HIDDEN)
     {
@@ -118,9 +118,9 @@ bool8 ShowFieldMessageFromBuffer(const u8 *unused)
     }
 }
 
-static void ExpandStringAndStartDrawFieldMessage(const u8 *message)
+static void ExpandStringAndStartDrawFieldMessage(const u8 *str)
 {
-    StringExpandPlaceholders(gStringVar4, message);
+    StringExpandPlaceholders(gStringVar4, str);
     Text_StartPrinter(&sFieldMessageBoxWindow, gStringVar4, gMenuTextTileOffset, 2, 15);
     CreateTask_DrawFieldMessage();
 }
