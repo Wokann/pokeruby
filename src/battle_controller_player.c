@@ -118,7 +118,7 @@ static void PlayerDoMoveAnimation(void);
 static void Task_StartSendOutAnim(u8);
 static void EndDrawPartyStatusSummary(void);
 
-const u8 gText_DebugMoveTestTurnJpn[] = _("ターン");
+static const u8 sText_DebugMoveTestTurnJpn[] = _("ターン");
 
 static void (*const sPlayerBufferCommands[CONTROLLER_CMDS_COUNT])(void) =
 {
@@ -451,7 +451,7 @@ static void HandleInputChooseTarget(void)
     }
 }
 
-const u8 gText_MoveSelectionHighlightFormat[] = _("{PALETTE 5}{COLOR_HIGHLIGHT_SHADOW WHITE LIGHT_BLUE WHITE2}");
+static const u8 sText_MoveSelectionHighlightFormat[] = _("{PALETTE 5}{COLOR_HIGHLIGHT_SHADOW WHITE LIGHT_BLUE WHITE2}");
 
 void Debug_HandleMoveTestInput(void);
 
@@ -589,7 +589,7 @@ static void HandleInputChooseMove(void)
     {
         if (gNumberOfMovesToChoose > 1 && !(gBattleTypeFlags & BATTLE_TYPE_LINK))
         {
-            MoveSelectionDisplayMoveName(gMoveSelectionCursor[gActiveBattler], gText_MoveSelectionHighlightFormat);
+            MoveSelectionDisplayMoveName(gMoveSelectionCursor[gActiveBattler], sText_MoveSelectionHighlightFormat);
 
             if (gMoveSelectionCursor[gActiveBattler] != 0)
                 gMultiUsePlayerCursor = 0;
@@ -617,7 +617,7 @@ static void HandleInputChooseMove(void)
             GetMonData(&gPlayerParty[gBattlerPartyIndexes[gActiveBattler]], MON_DATA_MOVE1),
             STR_CONV_MODE_LEADING_ZEROS, 3);
         Text_InitWindowAndPrintText(&gSharedTextWindow, gDisplayedStringBattle, 0x110, 10, 0x37);
-        Text_InitWindowAndPrintText(&gSharedTextWindow, gText_DebugMoveTestTurnJpn, 0x116, 1, 0x39);
+        Text_InitWindowAndPrintText(&gSharedTextWindow, sText_DebugMoveTestTurnJpn, 0x116, 1, 0x39);
         ConvertIntToDecimalStringN(gDisplayedStringBattle, gAnimMoveTurn, STR_CONV_MODE_LEADING_ZEROS, 3);
         Text_InitWindowAndPrintText(&gSharedTextWindow, gDisplayedStringBattle, 0x11C, 4, 0x39);
         for (i = 0; i < MAX_SPRITES; i++)
@@ -1558,7 +1558,7 @@ static void MoveSelectionDisplayMoveType(void)
     Text_PrintWindowToEnd(&gSharedTextWindow);
 }
 
-const u8 gMoveSelectionCursorCoords[][2] =
+static const u8 sMoveSelectionCursorCoords[][2] =
 {
     { 8, 120},
     {88, 120},
@@ -1566,7 +1566,7 @@ const u8 gMoveSelectionCursorCoords[][2] =
     {88, 136},
 };
 
-const u8 gActionSelectionCursorCoords[][2] =
+static const u8 sActionSelectionCursorCoords[][2] =
 {
     {144, 120},
     {190, 120},
@@ -1581,7 +1581,7 @@ const u8 gActionSelectionCursorCoords[][2] =
 static void MoveSelectionCreateCursorAt(u8 cursorPosition, int unused)
 {
     SetOutlineCursorWidth(0x48);
-    SetOutlineCursorPosition(gMoveSelectionCursorCoords[cursorPosition][0], gMoveSelectionCursorCoords[cursorPosition][1]);
+    SetOutlineCursorPosition(sMoveSelectionCursorCoords[cursorPosition][0], sMoveSelectionCursorCoords[cursorPosition][1]);
 }
 
 void MoveSelectionDestroyCursorAtDummy(u8 unused)
@@ -1591,7 +1591,7 @@ void MoveSelectionDestroyCursorAtDummy(u8 unused)
 void ActionSelectionCreateCursorAt(u8 cursorPosition, int unused)
 {
     SetOutlineCursorWidth(0x2A);
-    SetOutlineCursorPosition(gActionSelectionCursorCoords[cursorPosition][0], gActionSelectionCursorCoords[cursorPosition][1]);
+    SetOutlineCursorPosition(sActionSelectionCursorCoords[cursorPosition][0], sActionSelectionCursorCoords[cursorPosition][1]);
 }
 
 void ActionSelectionDestroyCursorAtDummy(u8 unused)
