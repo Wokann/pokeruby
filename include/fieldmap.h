@@ -23,8 +23,8 @@
 
 extern struct BackupMapLayout gBackupMapLayout;
 
-u32 MapGridGetMetatileIdAt(s32 x, s32 y);
-u32 MapGridGetMetatileBehaviorAt(s32 x, s32 y);
+s32 MapGridGetMetatileIdAt(s32 x, s32 y);
+s32 MapGridGetMetatileBehaviorAt(s32 x, s32 y);
 void MapGridSetMetatileIdAt(s32 x, s32 y, u16 metatile);
 void MapGridSetMetatileEntryAt(s32 x, s32 y, u16 metatile);
 void GetCameraCoords(u16 * x, u16 * y);

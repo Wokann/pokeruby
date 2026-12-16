@@ -329,7 +329,7 @@ u8 MapGridGetCollisionAt(s32 x, s32 y)
     return UNPACK_COLLISION(block);
 }
 
-u32 MapGridGetMetatileIdAt(s32 x, s32 y)
+s32 MapGridGetMetatileIdAt(s32 x, s32 y)
 {
     u16 block = GetMapGridBlockAt(x, y);
 
@@ -339,7 +339,7 @@ u32 MapGridGetMetatileIdAt(s32 x, s32 y)
     return UNPACK_METATILE(block);
 }
 
-u32 MapGridGetMetatileBehaviorAt(s32 x, s32 y)
+s32 MapGridGetMetatileBehaviorAt(s32 x, s32 y)
 {
     u16 metatile = MapGridGetMetatileIdAt(x, y);
     return UNPACK_BEHAVIOR(GetMetatileAttributesById(metatile));
