@@ -2,7 +2,7 @@ const struct Tileset gTileset_General =
 {
     .isCompressed = TRUE,
     .isSecondary = FALSE,
-    .tiles = (const void *)gTilesetTiles_General,
+    .tiles = gTilesetTiles_General,
     .palettes = gTilesetPalettes_General,
     .metatiles = gMetatiles_General,
     .metatileAttributes = gMetatileAttributes_General,
@@ -167,7 +167,7 @@ const struct Tileset gTileset_Shop =
 {
     .isCompressed = TRUE,
     .isSecondary = TRUE,
-    .tiles = (const void *)gTilesetTiles_Shop,
+    .tiles = gTilesetTiles_Shop,
     .palettes = gTilesetPalettes_Shop,
     .metatiles = gMetatiles_Shop,
     .metatileAttributes = gMetatileAttributes_Shop,
