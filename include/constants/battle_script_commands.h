@@ -251,27 +251,32 @@
 #define B_SCR_OP_FINISHACTION                       0xF6
 #define B_SCR_OP_FINISHTURN                         0xF7
 
-// Ruby battle scripting state in gSharedMem
-#define sB_ANIM_TURN                (gSharedMem + 0x16002)
-#define sBATTLER                    (gSharedMem + 0x16003)
-#define sMOVEEND_STATE              (gSharedMem + 0x1600C)
-#define sGIVEEXP_STATE              (gSharedMem + 0x1600F)
-#define sPAINSPLIT_HP               (gSharedMem + 0x16014)
-#define sLEARNMOVE_STATE            (gSharedMem + 0x1601A)
-#define sSTATCHANGER                (gSharedMem + 0x1601E)
-#define sDMG_MULTIPLIER             (gSharedMem + 0x1601F)
-#define sTWOTURN_STRINGID           (gSharedMem + 0x16055)
-#define sBATTLE_STYLE               (gSharedMem + 0x16084)
-#define sBIDE_DMG                   (gSharedMem + 0x16090)
-#define sLVLBOX_STATE               (gSharedMem + 0x1609C)
-#define sB_ANIM_TARGETS_HIT         (gSharedMem + 0x160A1)
-#define sB_ANIM_ARG1                (gSharedMem + 0x160A4)
-#define sB_ANIM_ARG2                (gSharedMem + 0x160A5)
-#define sSTAT_ANIM_PLAYED           (gSharedMem + 0x160DC)
-#define sTRIPLE_KICK_POWER          (gSharedMem + 0x160DE)
-#define sMULTIHIT_STRING            (gSharedMem + 0x160E0)
-#define sBATTLER_WITH_ABILITY       (gSharedMem + 0x160F8)
-#define sMULTIHIT_EFFECT            (gSharedMem + 0x16112)
+// Offsets in gSharedMem refer to BattleStruct members except for the two reshow states in ewram.h.
+#define sB_ANIM_TURN                 (gSharedMem + 0x16002) // animTurn
+#define sBATTLER                     (gSharedMem + 0x16003) // battler
+#define sMOVEEND_STATE               (gSharedMem + 0x1600C) // moveendState
+#define sGIVEEXP_STATE               (gSharedMem + 0x1600F) // getexpState
+#define sPAINSPLIT_HP                (gSharedMem + 0x16014) // painSplitHp
+#define sLEARNMOVE_STATE             (gSharedMem + 0x1601A) // learnMoveState
+#define sSTATCHANGER                 (gSharedMem + 0x1601E) // statChanger
+#define sDMG_MULTIPLIER              (gSharedMem + 0x1601F) // dmgMultiplier
+#define sTWOTURN_STRINGID            (gSharedMem + 0x16055) // twoTurnsMoveStringId
+#define sBATTLE_STYLE                (gSharedMem + 0x16084) // battleStyle
+#define sBIDE_DMG                    (gSharedMem + 0x16090) // bideDmg
+#define sLVLBOX_STATE                (gSharedMem + 0x1609C) // drawlvlupboxState
+#define sB_ANIM_TARGETS_HIT          (gSharedMem + 0x160A1) // animTargetsHit
+#define sB_ANIM_ARG1                 (gSharedMem + 0x160A4) // animArg1
+#define sB_ANIM_ARG2                 (gSharedMem + 0x160A5) // animArg2
+#define sPURSUIT_DOUBLES_ATTACKER    (gSharedMem + 0x160A7) // pursuitDoublesAttacker
+#define sMULTIPLAYER_ID              (gSharedMem + 0x160CB) // multiplayerId
+#define sSTAT_ANIM_PLAYED            (gSharedMem + 0x160DC) // statAnimPlayed
+#define sTRIPLE_KICK_POWER           (gSharedMem + 0x160DE) // tripleKickPower
+#define sMULTIHIT_STRING             (gSharedMem + 0x160E0) // multihitString
+#define sBATTLER_WITH_ABILITY        (gSharedMem + 0x160F8) // battlerWithAbility
+#define sLVLUP_HP                    (gSharedMem + 0x160FA) // levelUpHP
+#define sMULTIHIT_EFFECT             (gSharedMem + 0x16112) // multihitMoveEffect
+#define sRESHOW_HELPER_STATE         (gSharedMem + 0x1FFFE) // gReshowHelperState
+#define sRESHOW_MAIN_STATE           (gSharedMem + 0x1FFFF) // gReshowMainState
 
 // array entries for battle communication
 #define MULTIUSE_STATE          0x0
