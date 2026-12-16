@@ -2649,7 +2649,7 @@ extern const u32 gBagPalette[];
 extern const u32 gBagScreen_Gfx[];
 extern const u32 gBagScreenMale_Pal[];
 extern const u32 gBagScreenFemale_Pal[];
-extern const u16 gBagScreen_GfxTileMap[];
+extern const u8 gBagScreen_GfxTileMap[];
 extern const u32 gShopMenu_Gfx[];
 extern const u32 gShopMenu_Pal[];
 extern const u32 gShopMenu_Tilemap[];
@@ -2810,7 +2810,7 @@ extern const u32 gTradeGba_Gfx[];
 extern const u8 gTradeCursor_Gfx[];
 extern const u16 gTradeCursor_Pal[];
 extern const u16 gTradeMenu_Pal[];
-extern const u16 gTradeMenu_Gfx[];
+extern const u8 gTradeMenu_Gfx[];
 extern const u16 gTradeMenu_Tilemap[];
 extern const u16 gTradeMenuMonBox_Tilemap[];
 extern const u32 gBattleTextboxTiles[];
@@ -2903,7 +2903,7 @@ extern const u8 gSlotMachineReelTimeNumberGap_Gfx[];
 extern const u32 gSlotMachineDigitalDisplay_Gfx[];
 extern const u8 gPokenavBackground_Tilemap[];
 extern const u8 gPokenavBottomToolbar_Tilemap[];
-extern const u8 gPartyMenuDescriptorStatus_Tilemap[];
+extern const u16 gPartyMenuDescriptorStatus_Tilemap[];
 extern const u8 gEasyChatBg2_Gfx[];
 extern const u8 gEasyChatBg2_Pal[];
 extern const u8 gEasyChatBg2_Tilemap[];
@@ -3823,5 +3823,8 @@ extern const u8 gTrainerPalette_MagmaAdminF[];
 extern const u8 gTrainerPalette_MagmaAdminM[];
 extern const u8 gTrainerPalette_UnusedAqua[];
 extern const u8 gTrainerPalette_Wallace[];
+
+extern const u16 gBattleInterfaceStatusIcons_DynPal[];
+extern const u8 gIntroCopyright_Tilemap[];
 
 #endif  // GUARD_GRAPHICS_H

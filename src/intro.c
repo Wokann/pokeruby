@@ -23,7 +23,6 @@
 #include "trig.h"
 #include "scanline_effect.h"
 #include "ewram.h"
-extern const u16 gIntroCopyright_Tilemap[];
 extern void *const gHallOfFameGfxBufferPtrs[];
 
 enum {

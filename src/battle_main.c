@@ -24,6 +24,7 @@
 #include "decompress.h"
 #include "event_data.h"
 #include "evolution_scene.h"
+#include "graphics.h"
 #include "item.h"
 #include "item_menu.h"
 #include "link.h"
@@ -94,7 +95,6 @@ extern void HandleInputChooseAction(void);
 #endif
 
 extern const u8 gText_DebugFlyingMonHeight[];
-extern const u32 gBattleTextboxPalette[];
 extern const struct MonCoords gCastformFrontSpriteCoords[];
 extern const u8 gText_DebugFlyingMonLoadConfirm[];
 extern const u8 gText_DebugFlyingMonSaveConfirm[];

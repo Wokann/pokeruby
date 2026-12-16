@@ -552,7 +552,6 @@ u8 *const gPlayerDoubleHealthboxNicknameTextVram[10] =
 };
 
 extern const u8 BattleText_HighlightRed[];
-extern const u16 gBattleInterfaceStatusIcons_DynPal[];
 
 
 static void SpriteCB_HealthBoxOther(struct Sprite *sprite);
