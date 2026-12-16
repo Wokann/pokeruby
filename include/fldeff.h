@@ -22,6 +22,7 @@ void ChooseMonForSoftboiled(u8 taskId);
 
 // flash
 bool8 SetUpFieldMove_Flash(void);
+void CB2_DoChangeMap(void);
 bool8 GetMapPairFadeToType(u8 _fromType, u8 _toType);
 bool8 GetMapPairFadeFromType(u8 _fromType, u8 _toType);
 
@@ -47,8 +48,12 @@ u8 CreateFieldMoveTask(void);
 bool8 SetUpFieldMove_RockSmash(void);
 bool8 FldEff_UseRockSmash(void);
 
+#if DEBUG
 // Ruby debug field moves
 void Debug_SetUpFieldMove_Cut(void);
+void Debug_UseFlashInCave(void);
 void Debug_UseRockSmashInFrontOfPlayer(void);
+void Debug_UseStrength(void);
+#endif
 
 #endif // GUARD_FLDEFF_H

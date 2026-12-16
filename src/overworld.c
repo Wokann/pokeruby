@@ -25,7 +25,7 @@
 #include "field_tasks.h"
 #include "field_weather.h"
 #include "fieldmap.h"
-#include "fldeff_flash.h"
+#include "fldeff.h"
 #include "heal_location.h"
 #include "io_reg.h"
 #include "link.h"
