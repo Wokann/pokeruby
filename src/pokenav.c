@@ -47,11 +47,6 @@ enum {
 static EWRAM_DATA u8 sRegionMapLinkLandmarkPrintState[4] = {};
 static EWRAM_DATA u16 sPokenavRibbonDescriptionId = 0;
 
-// Static ROM declarations
-
-u8 PokenavList_PageUp(void);
-u8 PokenavList_PageDown(void);
-
 // .text
 
 void ResetPokenavBgOffsets(void)
@@ -3553,7 +3548,7 @@ u8 *BufferRibbonsMonListIndexText(u8 *dst, u16 index)
     return buffer;
 }
 
-u32 GetBoxOrPartyMonData(u16 boxId, u16 monId, int request, u8 *dst)
+u32 GetBoxOrPartyMonData(u16 boxId, u16 monId, s32 request, u8 *dst)
 {
     if (boxId == TOTAL_BOXES_COUNT)
     {
