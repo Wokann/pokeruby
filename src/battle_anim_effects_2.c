@@ -963,9 +963,6 @@ const struct SpriteTemplate gMagentaHeartSpriteTemplate =
     .callback = AnimMagentaHeart,
 };
 
-extern u16 gBattle_WIN0V;
-extern u16 gBattle_WIN0H;
-
 // startle (the pokemon sprite shrivels upward and restores after a brief time.)
 // Used in Fake Out, Trick, and Astonish.
 

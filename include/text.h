@@ -126,7 +126,7 @@ extern const struct WindowTemplate gBattleWindowTemplateBg1;
 extern const struct WindowTemplate gBattleWindowTemplateBg2;
 extern const struct WindowTemplate gCreditsWindowTemplate;
 extern const struct WindowTemplate gPokenavAndRegionMapWindowTemplate;
-extern const struct WindowTemplate gMenuTextWindowTemplate;
+extern const struct WindowTemplate gMoveTutorMenuFramesWindowTemplate;
 extern const struct WindowTemplate gTradeMenuTextWindowTemplate;
 extern const struct WindowTemplate gContestResultsTextWindowTemplate;
 extern const struct WindowTemplate gTradeNicknameWindowTemplate;

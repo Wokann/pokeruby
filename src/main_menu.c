@@ -28,8 +28,6 @@
 #include "ewram.h"
 #define BirchSpeechUpdateWindowText() ((u8)Menu_UpdateWindowTextOverrideLineLength(24))
 
-extern struct PaletteFadeControl gPaletteFade;
-
 //Menu layouts
 enum
 {

@@ -72,6 +72,10 @@ bool8 AddPokeblock(const struct Pokeblock *pokeblock);
 void ChooseMonToGivePokeblock(struct Pokeblock *pokeblock, MainCallback callback);
 u8 GetPartyIdFromSelectionId_(u8 selectionId);
 
+#if DEBUG
+void Debug_FillPokeblockCase(void);
+#endif
+
 #endif // __ASSEMBLER__
 
 #endif // GUARD_POKEBLOCK_H

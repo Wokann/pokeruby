@@ -279,7 +279,6 @@ extern bool8 gContestArtistDebugActive;
 extern u8 gContestPlayerMonIndex;
 extern u8 gLinkContestFlags;
 extern u32 gContestRngValue;
-extern u8 gContestantTurnOrder[CONTESTANT_COUNT];
 extern s16 gContestMonRound1Points[CONTESTANT_COUNT];
 extern s16 gContestMonTotalPoints[CONTESTANT_COUNT];
 extern s16 gContestMonAppealPointTotals[CONTESTANT_COUNT];

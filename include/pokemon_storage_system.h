@@ -324,6 +324,7 @@ extern bool8 gDebugStorageMonSelectionActive;
 extern void (*gDebugStorageMonSelectionCallback)(void);
 extern struct Pokemon *gDebugStorageMonSelectionDest;
 
+void Debug_InitFirstStorageBoxMon(void);
 void Debug_OpenPokeStorageForMon(struct Pokemon *mon, void (*returnCallback)(void));
 #endif
 
