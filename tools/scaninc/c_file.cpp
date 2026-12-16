@@ -18,6 +18,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 // THE SOFTWARE.
 
+#include <cstring>
 #include "c_file.h"
 
 CFile::CFile(std::string path)
@@ -32,6 +33,7 @@ CFile::CFile(std::string path)
     std::fseek(fp, 0, SEEK_END);
 
     m_size = std::ftell(fp);
+
     if (m_size < 0)
         FATAL_ERROR("File size of \"%s\" is less than zero.\n", path.c_str());
 
@@ -213,7 +215,7 @@ void CFile::CheckIncbin()
        && m_buffer[m_pos+5] == 'N'
        && m_buffer[m_pos+6] == '_'))
     {
-            return;
+        return;
     }
 
     std::string idents[6] = { "INCBIN_S8", "INCBIN_U8", "INCBIN_S16", "INCBIN_U16", "INCBIN_S32", "INCBIN_U32" };
@@ -268,45 +270,6 @@ void CFile::CheckIncbin()
 
     m_pos++;
 
-}
-
-std::string CFile::ReadPath()
-{
-    if (m_buffer[m_pos] != '"')
-    {
-        if (m_buffer[m_pos] == '<')
-        {
-            return std::string();
-        }
-        FATAL_INPUT_ERROR("expected '\"' or '<'");
-    }
-
-    m_pos++;
-
-    int startPos = m_pos;
-
-    while (m_buffer[m_pos] != '"')
-    {
-        if (m_buffer[m_pos] == 0)
-        {
-            if (m_pos >= m_size)
-                FATAL_INPUT_ERROR("unexpected EOF in path string");
-            else
-                FATAL_INPUT_ERROR("unexpected null character in path string");
-        }
-
-        if (m_buffer[m_pos] == '\r' || m_buffer[m_pos] == '\n')
-            FATAL_INPUT_ERROR("unexpected end of line character in path string");
-
-        if (m_buffer[m_pos] == '\\')
-            FATAL_INPUT_ERROR("unexpected escape in path string");
-
-        m_pos++;
-    }
-
-    m_pos++;
-
-    return std::string(m_buffer + startPos, m_pos - 1 - startPos);
 }
 
 void CFile::CheckIncgfx()
@@ -387,6 +350,45 @@ void CFile::CheckIncgfx()
 
     Incgfx incgfx = { path, extensions, arguments };
     m_incgfxs.emplace(incgfx);
+}
+
+std::string CFile::ReadPath()
+{
+    if (m_buffer[m_pos] != '"')
+    {
+        if (m_buffer[m_pos] == '<')
+        {
+            return std::string();
+        }
+        FATAL_INPUT_ERROR("expected '\"' or '<'");
+    }
+
+    m_pos++;
+
+    long startPos = m_pos;
+
+    while (m_buffer[m_pos] != '"')
+    {
+        if (m_buffer[m_pos] == 0)
+        {
+            if (m_pos >= m_size)
+                FATAL_INPUT_ERROR("unexpected EOF in path string");
+            else
+                FATAL_INPUT_ERROR("unexpected null character in path string");
+        }
+
+        if (m_buffer[m_pos] == '\r' || m_buffer[m_pos] == '\n')
+            FATAL_INPUT_ERROR("unexpected end of line character in path string");
+
+        if (m_buffer[m_pos] == '\\')
+            FATAL_INPUT_ERROR("unexpected escape in path string");
+
+        m_pos++;
+    }
+
+    m_pos++;
+
+    return std::string(m_buffer + startPos, m_pos - 1 - startPos);
 }
 
 std::string CFile::ReadString()

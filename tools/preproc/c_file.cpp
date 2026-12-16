@@ -18,6 +18,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 // THE SOFTWARE.
 
+#include <cctype>
 #include <cstdio>
 #include <cstdarg>
 #include <stdexcept>
@@ -25,7 +26,6 @@
 #include <memory>
 #include <cstring>
 #include <cerrno>
-#include <cctype>
 #include "preproc.h"
 #include "c_file.h"
 #include "char_util.h"
@@ -36,26 +36,26 @@
 CFile::CFile(const char * filenameCStr, bool isStdin, const char * graphicsRootCStr)
 {
     if (isStdin)
-        m_filename = std::string{"<stdin>/"}.append(filenameCStr);
+        m_location.filename = std::string{"<stdin>/"}.append(filenameCStr);
     else
-        m_filename = std::string(filenameCStr);
+        m_location.filename = std::string(filenameCStr);
+    m_location.lineNum = 1;
+    m_location.acceptLineMarker = isStdin;
 
     m_buffer = ReadFileToBuffer(filenameCStr, isStdin, &m_size);
 
     m_pos = 0;
-    m_lineNum = 1;
     m_isStdin = isStdin;
     m_graphicsRoot = graphicsRootCStr;
     if (m_graphicsRoot.empty()) m_graphicsRoot = "./";
     if (m_graphicsRoot[m_graphicsRoot.length() - 1] != '/') m_graphicsRoot.push_back('/');
 }
 
-CFile::CFile(CFile&& other) : m_filename(std::move(other.m_filename))
+CFile::CFile(CFile&& other) : m_location(std::move(other.m_location))
 {
     m_buffer = other.m_buffer;
     m_pos = other.m_pos;
     m_size = other.m_size;
-    m_lineNum = other.m_lineNum;
     m_isStdin = other.m_isStdin;
     m_graphicsRoot = std::move(other.m_graphicsRoot);
 
@@ -73,6 +73,66 @@ void CFile::Preproc()
 
     while (m_pos < m_size)
     {
+        if (m_location.acceptLineMarker)
+        {
+            if (m_buffer[m_pos] == '#')
+            {
+                long hashPos = m_pos;
+
+                long startPos;
+                long lineNum;
+                std::string filename;
+
+                m_pos++;
+
+                if (m_buffer[m_pos] != ' ')
+                    goto linemarker_error;
+                m_pos++;
+
+                startPos = m_pos;
+                if (!IsAsciiDigit(m_buffer[m_pos]))
+                    goto linemarker_error;
+                do
+                    m_pos++;
+                while (IsAsciiDigit(m_buffer[m_pos]));
+                lineNum = atol(&m_buffer[startPos]);
+
+                if (m_buffer[m_pos] != ' ')
+                    goto linemarker_error;
+                m_pos++;
+
+                if (m_buffer[m_pos] != '"')
+                    goto linemarker_error;
+                m_pos++;
+
+                startPos = m_pos;
+                while (m_pos < m_size && m_buffer[m_pos] != '"')
+                    m_pos++;
+                filename = std::string(&m_buffer[startPos], m_pos - startPos);
+
+                if (m_buffer[m_pos] != '"')
+                    goto linemarker_error;
+                m_pos++;
+
+                while (m_pos < m_size && m_buffer[m_pos] != '\n')
+                    m_pos++;
+                if (m_buffer[m_pos] != '\n')
+                    goto linemarker_error;
+                m_pos++;
+
+                m_location.lineNum = lineNum - 1;
+                m_location.filename = std::move(filename);
+linemarker_error:
+                m_location.acceptLineMarker = false;
+                // Re-parse this line so that it's available to cc1.
+                m_pos = hashPos;
+            }
+            else if (!IsAsciiWhitespace(m_buffer[m_pos]))
+            {
+                m_location.acceptLineMarker = false;
+            }
+        }
+
         if (stringChar)
         {
             if (m_buffer[m_pos] == stringChar)
@@ -90,7 +150,7 @@ void CFile::Preproc()
             else
             {
                 if (m_buffer[m_pos] == '\n')
-                    m_lineNum++;
+                    Newline();
                 std::putchar(m_buffer[m_pos]);
                 m_pos++;
             }
@@ -109,7 +169,7 @@ void CFile::Preproc()
             std::putchar(c);
 
             if (c == '\n')
-                m_lineNum++;
+                Newline();
             else if (c == '"')
                 stringChar = '"';
             else if (c == '\'')
@@ -134,7 +194,7 @@ bool CFile::ConsumeNewline()
     if (m_buffer[m_pos] == '\r' && m_buffer[m_pos + 1] == '\n')
     {
         m_pos += 2;
-        m_lineNum++;
+        Newline();
         std::putchar('\n');
         return true;
     }
@@ -142,12 +202,18 @@ bool CFile::ConsumeNewline()
     if (m_buffer[m_pos] == '\n')
     {
         m_pos++;
-        m_lineNum++;
+        Newline();
         std::putchar('\n');
         return true;
     }
 
     return false;
+}
+
+void CFile::Newline()
+{
+    m_location.lineNum++;
+    m_location.acceptLineMarker = m_isStdin;
 }
 
 void CFile::SkipWhitespace()
@@ -159,7 +225,7 @@ void CFile::SkipWhitespace()
 void CFile::TryConvertString()
 {
     long oldPos = m_pos;
-    long oldLineNum = m_lineNum;
+    auto oldLocation = m_location;
     bool noTerminator = false;
 
     if (m_buffer[m_pos] != '_' || (m_pos > 0 && IsIdentifierChar(m_buffer[m_pos - 1])))
@@ -178,7 +244,7 @@ void CFile::TryConvertString()
     if (m_buffer[m_pos] != '(')
     {
         m_pos = oldPos;
-        m_lineNum = oldLineNum;
+        m_location = oldLocation;
         return;
     }
 
@@ -337,7 +403,7 @@ void CFile::TryConvertIncbin()
     bool isSigned = ((incbinType % 2) == 0);
 
     long oldPos = m_pos;
-    long oldLineNum = m_lineNum;
+    auto oldLocation = m_location;
 
     m_pos += idents[incbinType].length();
 
@@ -346,7 +412,7 @@ void CFile::TryConvertIncbin()
     if (m_buffer[m_pos] != '(')
     {
         m_pos = oldPos;
-        m_lineNum = oldLineNum;
+        m_location = oldLocation;
         return;
     }
 
@@ -357,36 +423,7 @@ void CFile::TryConvertIncbin()
     while (true)
     {
         SkipWhitespace();
-
-        if (m_buffer[m_pos] != '"')
-            RaiseError("expected double quote");
-
-        m_pos++;
-
-        int startPos = m_pos;
-
-        while (m_buffer[m_pos] != '"')
-        {
-            if (m_buffer[m_pos] == 0)
-            {
-                if (m_pos >= m_size)
-                    RaiseError("unexpected EOF in path string");
-                else
-                    RaiseError("unexpected null character in path string");
-            }
-
-            if (m_buffer[m_pos] == '\r' || m_buffer[m_pos] == '\n')
-                RaiseError("unexpected end of line character in path string");
-
-            if (m_buffer[m_pos] == '\\')
-                RaiseError("unexpected escape in path string");
-
-            m_pos++;
-        }
-
-        std::string path(&m_buffer[startPos], m_pos - startPos);
-
-        m_pos++;
+        auto path = ReadString();
 
         int fileSize;
         std::unique_ptr<unsigned char[]> buffer = ReadWholeFile(path, fileSize);
@@ -401,7 +438,6 @@ void CFile::TryConvertIncbin()
         {
             int data = ExtractData(buffer, offset, size);
             offset += size;
-
             if (isSigned)
                 std::printf("%d,", data);
             else
@@ -447,7 +483,7 @@ void CFile::TryConvertIncgfx()
     int size = 1 << incgfxType;
 
     long oldPos = m_pos;
-    long oldLineNum = m_lineNum;
+    auto oldLocation = m_location;
 
     m_pos += idents[incgfxType].length();
 
@@ -455,7 +491,7 @@ void CFile::TryConvertIncgfx()
     if (m_buffer[m_pos] != '(')
     {
         m_pos = oldPos;
-        m_lineNum = oldLineNum;
+        m_location = oldLocation;
         return;
     }
     m_pos++;
@@ -532,7 +568,7 @@ void CFile::ReportDiagnostic(const char* type, const char* format, std::va_list 
     const int bufferSize = 1024;
     char buffer[bufferSize];
     std::vsnprintf(buffer, bufferSize, format, args);
-    std::fprintf(stderr, "%s:%ld: %s: %s\n", m_filename.c_str(), m_lineNum, type, buffer);
+    std::fprintf(stderr, "%s:%ld: %s: %s\n", m_location.filename.c_str(), m_location.lineNum, type, buffer);
 }
 
 #define DO_REPORT(type)                   \
