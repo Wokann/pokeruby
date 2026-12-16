@@ -24,10 +24,10 @@ SECTIONS {
         INCLUDE "sym_bss.ld"
         *(.bss);
 
-        /* .bss.code starts at 0x3000F60 */
+        /* .bss.code follows the version-specific .bss layout. */
         src/m4a.o(.bss.code);
 
-        /* COMMON starts at 0x3001760 */
+        /* COMMON follows the sound driver buffer. */
         INCLUDE "sym_common.ld"
         *libc.a:sbrkr.o(COMMON);
         *(COMMON);
