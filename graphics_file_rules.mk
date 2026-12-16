@@ -179,6 +179,9 @@ $(WALLPAPERGFXDIR)/city/frame.4bpp: %.4bpp: %.png $(GFX)
 $(WALLPAPERGFXDIR)/city/tiles.4bpp: $(WALLPAPERGFXDIR)/city/frame.4bpp $(WALLPAPERGFXDIR)/city/bg.4bpp
 	@cat $^ >$@
 
+$(WALLPAPERGFXDIR)/desert/frame.4bpp: %.4bpp: %.png $(GFX)
+	$(GFX) $< $@ -num_tiles 48 -Wnum_tiles
+
 $(WALLPAPERGFXDIR)/desert/tiles.4bpp: $(WALLPAPERGFXDIR)/desert/frame.4bpp $(WALLPAPERGFXDIR)/desert/bg.4bpp
 	@cat $^ >$@
 
@@ -242,6 +245,9 @@ $(WALLPAPERGFXDIR)/polkadot/frame.4bpp: %.4bpp: %.png $(GFX)
 $(WALLPAPERGFXDIR)/polkadot/tiles.4bpp: $(WALLPAPERGFXDIR)/polkadot/frame.4bpp $(WALLPAPERGFXDIR)/polkadot/bg.4bpp
 	@cat $^ >$@
 
+$(WALLPAPERGFXDIR)/pokecenter/bg.4bpp: %.4bpp: %.png $(GFX)
+	$(GFX) $< $@ -num_tiles 38 -Wnum_tiles
+
 $(WALLPAPERGFXDIR)/pokecenter/tiles.4bpp: $(WALLPAPERGFXDIR)/pokecenter/frame.4bpp $(WALLPAPERGFXDIR)/pokecenter/bg.4bpp
 	@cat $^ >$@
 
@@ -256,12 +262,6 @@ $(WALLPAPERGFXDIR)/plain/frame.4bpp: %.4bpp: %.png $(GFX)
 
 $(WALLPAPERGFXDIR)/plain/tiles.4bpp: $(WALLPAPERGFXDIR)/plain/frame.4bpp $(WALLPAPERGFXDIR)/plain/bg.4bpp
 	@cat $^ >$@
-
-$(WALLPAPERGFXDIR)/desert/frame.4bpp: %.4bpp: %.png $(GFX)
-	$(GFX) $< $@ -num_tiles 48 -Wnum_tiles
-
-$(WALLPAPERGFXDIR)/pokecenter/bg.4bpp: %.4bpp: %.png $(GFX)
-	$(GFX) $< $@ -num_tiles 38 -Wnum_tiles
 
 
 
