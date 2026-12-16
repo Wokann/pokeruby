@@ -496,7 +496,7 @@ AI_CBM_FutureSight: @ 81DA742
 
 AI_CBM_FakeOut: @ 81DA74D
 	is_first_turn_for AI_USER
-	if_equal 0, Score_Minus10
+	if_equal FALSE, Score_Minus10
 	end
 
 AI_CBM_Stockpile: @ 81DA756
@@ -2478,7 +2478,7 @@ AI_CV_MagicCoat: @ 81DBC78
 
 AI_CV_MagicCoat2: @ 81DBC87
 	is_first_turn_for AI_USER
-	if_equal 0, AI_CV_MagicCoat4
+	if_equal FALSE, AI_CV_MagicCoat4
 	if_random_less_than 150, AI_CV_MagicCoat_End
 	score +1
 	goto AI_CV_MagicCoat_End
@@ -2601,7 +2601,7 @@ AI_CV_Refresh_End: @ 81DBD95
 
 AI_CV_Snatch: @ 81DBD96
 	is_first_turn_for AI_USER
-	if_equal 1, AI_CV_Snatch3
+	if_equal TRUE, AI_CV_Snatch3
 	if_random_less_than 30, AI_CV_Snatch_End
 	if_target_faster AI_CV_Snatch2
 	if_hp_not_equal AI_USER, 100, AI_CV_Snatch5
@@ -3107,9 +3107,10 @@ AI_HPAware_DiscouragedEffectsWhenTargetLowHP: @ 81DC07D
 
 AI_TrySunnyDayStart: @ 81DC0B9
 	if_not_effect EFFECT_SUNNY_DAY, AI_TrySunnyDayStart_End
-	if_equal 0, AI_TrySunnyDayStart_End
+	@ if_not_effect leaves funcResult unchanged until is_first_turn_for runs.
+	if_equal FALSE, AI_TrySunnyDayStart_End
 	is_first_turn_for AI_USER
-	if_equal 0, AI_TrySunnyDayStart_End
+	if_equal FALSE, AI_TrySunnyDayStart_End
 	score +5
 
 AI_TrySunnyDayStart_End: @ 81DC0CF
