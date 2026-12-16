@@ -3,3 +3,4 @@
 	.include "asm/macros/movement.inc"
 	.include "asm/macros/map.inc"
 	.include "asm/macros/field_effect_script.inc"
+	.include "asm/macros/battle_frontier/battle_tower.inc"

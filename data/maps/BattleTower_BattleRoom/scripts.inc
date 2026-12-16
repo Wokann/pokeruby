@@ -25,19 +25,15 @@ BattleTower_BattleRoom_EventScript_OpponentEnter:: @ 81608FA
 	switch VAR_RESULT
 	case B_OUTCOME_WON, BattleTower_BattleRoom_EventScript_DefeatedOpponent
 	special LoadPlayerParty
-	setvar VAR_0x8004, BATTLE_TOWER_FUNC_CHALLENGE_STATUS
-	setvar VAR_0x8005, BATTLE_TOWER_CHALLENGE_STATUS_LOST
-	special SetBattleTowerProperty
-	setvar VAR_0x8004, BATTLE_TOWER_FUNC_SAVE_LAST_LVL_MODE
-	special SetBattleTowerProperty
+	tower_set BATTLE_TOWER_FUNC_CHALLENGE_STATUS, BATTLE_TOWER_CHALLENGE_STATUS_LOST
+	tower_set BATTLE_TOWER_FUNC_SAVE_LAST_LVL_MODE
 	setvar VAR_0x8004, FANCOUNTER_USED_BATTLE_TOWER
 	special Script_TryGainNewFanFromCounter
 	warp MAP_BATTLE_TOWER_LOBBY, WARP_ID_NONE, 6, 6
 	waitstate
 
 BattleTower_BattleRoom_EventScript_DefeatedOpponent:: @ 8160961
-	setvar VAR_0x8004, BATTLE_TOWER_FUNC_RECORD_WIN
-	special SetBattleTowerProperty
+	tower_set BATTLE_TOWER_FUNC_RECORD_WIN
 	switch VAR_RESULT
 	case FRONTIER_STAGES_PER_CHALLENGE + 1, BattleTower_BattleRoom_EventScript_WarpToLobbyWon
 	applywaitmovement LOCALID_TOWER_BATTLE_OPPONENT, BattleTower_BattleRoom_Movement_OpponentExit
@@ -81,16 +77,10 @@ BattleTower_BattleRoom_EventScript_ContinueChallenge:: @ 8160A3C
 
 BattleTower_BattleRoom_EventScript_WarpToLobbyWon:: @ 8160A56
 	special LoadPlayerParty
-	setvar VAR_0x8004, BATTLE_TOWER_FUNC_CHALLENGE_STATUS
-	setvar VAR_0x8005, BATTLE_TOWER_CHALLENGE_STATUS_WON
-	special SetBattleTowerProperty
-	setvar VAR_0x8004, BATTLE_TOWER_FUNC_BATTLE_NUM
-	setvar VAR_0x8005, 1
-	special SetBattleTowerProperty
-	setvar VAR_0x8004, BATTLE_TOWER_FUNC_INCREMENT_CHALLENGE
-	special SetBattleTowerProperty
-	setvar VAR_0x8004, BATTLE_TOWER_FUNC_SAVE_LAST_LVL_MODE
-	special SetBattleTowerProperty
+	tower_set BATTLE_TOWER_FUNC_CHALLENGE_STATUS, BATTLE_TOWER_CHALLENGE_STATUS_WON
+	tower_set BATTLE_TOWER_FUNC_BATTLE_NUM, 1
+	tower_set BATTLE_TOWER_FUNC_INCREMENT_CHALLENGE
+	tower_set BATTLE_TOWER_FUNC_SAVE_LAST_LVL_MODE
 	setvar VAR_0x8004, FANCOUNTER_USED_BATTLE_TOWER
 	special Script_TryGainNewFanFromCounter
 	warp MAP_BATTLE_TOWER_LOBBY, WARP_ID_NONE, 6, 6
