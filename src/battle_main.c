@@ -108,16 +108,11 @@ COMMON_DATA u8 gLeveledUpInBattle = 0;
 COMMON_DATA void (*gBattlerControllerFuncs[MAX_BATTLERS_COUNT])(void) = {0};
 COMMON_DATA u8 gHealthboxSpriteIds[MAX_BATTLERS_COUNT] = {0};
 COMMON_DATA u8 gBattleControllerData[MAX_BATTLERS_COUNT] = {0}; // Used by the battle controllers to store misc sprite/task IDs for each battler
-extern void (* const sTurnActionsFuncsTable[])(void);
-extern void (* const sEndTurnFuncsTable[])(void);
 extern const u8 *const gBattleScriptsForMoveEffects[];
 extern const u8 *const gBattlescriptsForBallThrow[];
 extern const u8 *const gBattlescriptsForRunningByItem[];
 extern const u8 *const gBattlescriptsForUsingItem[];
 extern const u8 *const gBattlescriptsForSafariActions[];
-extern const u8 sPkblToEscapeFactor[][3];
-extern const u8 sGoNearCounterToCatchFactor[];
-extern const u8 sGoNearCounterToEscapeFactor[];
 COMMON_DATA struct BattleResults gBattleResults = {0};
 
 static void BattleMainCB1(void);
@@ -129,12 +124,10 @@ static void CheckFocusPunch_ClearVarsBeforeTurnStarts(void);
 void SetActionsAndBattlersTurnOrder(void);
 static void TurnValuesCleanUp(bool8);
 static void RunTurnActionsFunctions(void);
-void HandleEndTurn_FinishBattle();
 static void FreeResetData_ReturnToOvOrDoEvolutions(void);
 static void TryEvolvePokemon(void);
 static void ReturnFromBattleToOverworld(void);
 static void WaitForEvoSceneToFinish(void);
-
 
 u16 gBattle_BG0_X;
 u16 gBattle_BG0_Y;
@@ -4880,12 +4873,12 @@ static void RunTurnActionsFunctions(void)
         gCurrentActionFuncId = B_ACTION_FINISHED;
 
     gBattleStruct->savedTurnActionNumber = gCurrentTurnActionNumber;
-    sTurnActionsFuncsTable[gCurrentActionFuncId]();
+    gTurnActionsFuncsTable[gCurrentActionFuncId]();
 
     if (gCurrentTurnActionNumber >= gBattlersCount) // everyone did their actions, turn finished
     {
         gHitMarker &= ~(HITMARKER_PASSIVE_HP_UPDATE);
-        gBattleMainFunc = sEndTurnFuncsTable[gBattleOutcome & (u8)~B_OUTCOME_LINK_BATTLE_RAN];
+        gBattleMainFunc = gEndTurnFuncsTable[gBattleOutcome & (u8)~B_OUTCOME_LINK_BATTLE_RAN];
     }
     else
     {
@@ -5558,10 +5551,10 @@ void HandleAction_ThrowPokeblock(void)
         gBattleStruct->safariPkblThrowCounter++;
     if (gBattleStruct->safariEscapeFactor > 1)
     {
-        if (gBattleStruct->safariEscapeFactor < sPkblToEscapeFactor[gBattleStruct->safariPkblThrowCounter][gBattleCommunication[MULTISTRING_CHOOSER]])
+        if (gBattleStruct->safariEscapeFactor < gPkblToEscapeFactor[gBattleStruct->safariPkblThrowCounter][gBattleCommunication[MULTISTRING_CHOOSER]])
             gBattleStruct->safariEscapeFactor = 1;
         else
-            gBattleStruct->safariEscapeFactor -= sPkblToEscapeFactor[gBattleStruct->safariPkblThrowCounter][gBattleCommunication[MULTISTRING_CHOOSER]];
+            gBattleStruct->safariEscapeFactor -= gPkblToEscapeFactor[gBattleStruct->safariPkblThrowCounter][gBattleCommunication[MULTISTRING_CHOOSER]];
     }
 
     gBattlescriptCurrInstr = gBattlescriptsForSafariActions[2];
@@ -5574,11 +5567,11 @@ void HandleAction_GoNear(void)
     gBattle_BG0_X = 0;
     gBattle_BG0_Y = 0;
 
-    gBattleStruct->safariCatchFactor += sGoNearCounterToCatchFactor[gBattleStruct->safariGoNearCounter];
+    gBattleStruct->safariCatchFactor += gGoNearCounterToCatchFactor[gBattleStruct->safariGoNearCounter];
     if (gBattleStruct->safariCatchFactor > 20)
         gBattleStruct->safariCatchFactor = 20;
 
-    gBattleStruct->safariEscapeFactor += sGoNearCounterToEscapeFactor[gBattleStruct->safariGoNearCounter];
+    gBattleStruct->safariEscapeFactor += gGoNearCounterToEscapeFactor[gBattleStruct->safariGoNearCounter];
     if (gBattleStruct->safariEscapeFactor > 20)
         gBattleStruct->safariEscapeFactor = 20;
 

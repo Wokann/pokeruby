@@ -31,11 +31,6 @@
 #include "constants/species.h"
 #include "constants/weather.h"
 
-extern const u16 sSoundMovesTable[];
-
-#define SOUND_MOVES_END 0xFFFF
-
-
 u8 GetBattlerForBattleScript(u8 caseId)
 {
     u8 ret = 0;
@@ -1791,12 +1786,12 @@ u8 AbilityBattleEffects(u8 caseID, u8 battler, u8 ability, u8 special, u16 moveA
         case ABILITYEFFECT_MOVES_BLOCK: // 2
             if (gLastUsedAbility == ABILITY_SOUNDPROOF)
             {
-                for (i = 0; sSoundMovesTable[i] != SOUND_MOVES_END; i++)
+                for (i = 0; gSoundMovesTable[i] != SOUND_MOVES_END; i++)
                 {
-                    if (sSoundMovesTable[i] == move)
+                    if (gSoundMovesTable[i] == move)
                         break;
                 }
-                if (sSoundMovesTable[i] != SOUND_MOVES_END)
+                if (gSoundMovesTable[i] != SOUND_MOVES_END)
                 {
                     if (gBattleMons[gBattlerAttacker].status2 & STATUS2_MULTIPLETURNS)
                         gHitMarker |= HITMARKER_NO_PPDEDUCT;
