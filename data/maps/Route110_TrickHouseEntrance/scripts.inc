@@ -231,7 +231,7 @@ Route110_TrickHouseEntrance_EventScript_FoundTrickMaster:: @ 816124D
 	call_if_eq VAR_TRICK_HOUSE_ROOMS_COMPLETED, 7, Route110_TrickHouseEntrance_EventScript_FoundBeneathCushion
 	closemessage
 	setvar VAR_TRICK_HOUSE_FOUND_TRICK_MASTER, 1
-	warp MAP_ROUTE110_TRICK_HOUSE_ENTRANCE, WARP_ID_NONE, 6, 2
+	warp MAP_ROUTE110_TRICK_HOUSE_ENTRANCE, 6, 2
 	waitstate
 	releaseall
 	end
@@ -451,49 +451,49 @@ Route110_TrickHouseEntrance_Movement_EnterRoom:: @ 816165E
 	step_end
 
 Route110_TrickHouseEntrance_EventScript_EnterPuzzleRoom1:: @ 8161660
-	warp MAP_ROUTE110_TRICK_HOUSE_PUZZLE1, WARP_ID_NONE, 0, 21
+	warp MAP_ROUTE110_TRICK_HOUSE_PUZZLE1, 0, 21
 	waitstate
 	releaseall
 	end
 
 Route110_TrickHouseEntrance_EventScript_EnterPuzzleRoom2:: @ 816166B
-	warp MAP_ROUTE110_TRICK_HOUSE_PUZZLE2, WARP_ID_NONE, 0, 21
+	warp MAP_ROUTE110_TRICK_HOUSE_PUZZLE2, 0, 21
 	waitstate
 	releaseall
 	end
 
 Route110_TrickHouseEntrance_EventScript_EnterPuzzleRoom3:: @ 8161676
-	warp MAP_ROUTE110_TRICK_HOUSE_PUZZLE3, WARP_ID_NONE, 0, 21
+	warp MAP_ROUTE110_TRICK_HOUSE_PUZZLE3, 0, 21
 	waitstate
 	releaseall
 	end
 
 Route110_TrickHouseEntrance_EventScript_EnterPuzzleRoom4:: @ 8161681
-	warp MAP_ROUTE110_TRICK_HOUSE_PUZZLE4, WARP_ID_NONE, 0, 21
+	warp MAP_ROUTE110_TRICK_HOUSE_PUZZLE4, 0, 21
 	waitstate
 	releaseall
 	end
 
 Route110_TrickHouseEntrance_EventScript_EnterPuzzleRoom5:: @ 816168C
-	warp MAP_ROUTE110_TRICK_HOUSE_PUZZLE5, WARP_ID_NONE, 0, 21
+	warp MAP_ROUTE110_TRICK_HOUSE_PUZZLE5, 0, 21
 	waitstate
 	releaseall
 	end
 
 Route110_TrickHouseEntrance_EventScript_EnterPuzzleRoom6:: @ 8161697
-	warp MAP_ROUTE110_TRICK_HOUSE_PUZZLE6, WARP_ID_NONE, 0, 21
+	warp MAP_ROUTE110_TRICK_HOUSE_PUZZLE6, 0, 21
 	waitstate
 	releaseall
 	end
 
 Route110_TrickHouseEntrance_EventScript_EnterPuzzleRoom7:: @ 81616A2
-	warp MAP_ROUTE110_TRICK_HOUSE_PUZZLE7, WARP_ID_NONE, 0, 21
+	warp MAP_ROUTE110_TRICK_HOUSE_PUZZLE7, 0, 21
 	waitstate
 	releaseall
 	end
 
 Route110_TrickHouseEntrance_EventScript_EnterPuzzleRoom8:: @ 81616AD
-	warp MAP_ROUTE110_TRICK_HOUSE_PUZZLE8, WARP_ID_NONE, 0, 21
+	warp MAP_ROUTE110_TRICK_HOUSE_PUZZLE8, 0, 21
 	waitstate
 	releaseall
 	end
