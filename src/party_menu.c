@@ -47,12 +47,6 @@
 #define MENU_DIR_RIGHT    2
 #define MENU_DIR_LEFT    -2
 
-struct Coords8
-{
-    u8 x;
-    u8 y;
-};
-
 struct PartyMenuWindowCoords
 {
     u8 left;

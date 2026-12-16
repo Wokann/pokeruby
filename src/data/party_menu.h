@@ -89,7 +89,7 @@ static const u8 *const sActionStringTable[] = {
     [PARTY_MSG_TEACH_WHICH_MON] = gText_TeachWhichPokemon,
 };
 
-static const struct Coords8 sPartyMenuMonIconCoords[8][PARTY_SIZE] = {
+static const struct UCoords8 sPartyMenuMonIconCoords[8][PARTY_SIZE] = {
     {{16, 40}, {104, 18}, {104, 42}, {104, 66}, {104, 90}, {104, 114}}, // PARTY_LAYOUT_SINGLE
     {{16, 24}, { 16, 80}, {104, 18}, {104, 50}, {104, 82}, {104, 114}}, // PARTY_LAYOUT_DOUBLE
     {{16, 24}, { 16, 80}, {104, 26}, {104, 50}, {104, 82}, {104, 106}}, // PARTY_LAYOUT_MULTI
@@ -100,7 +100,7 @@ static const struct Coords8 sPartyMenuMonIconCoords[8][PARTY_SIZE] = {
     {{ 5,  2}, { 16,  2}, { 16,  5}, {  5,  9}, { 16,  9}, { 16,  12}},
 };
 
-static const struct Coords8 sPartyMenuMonTextTileCoords[12][PARTY_SIZE] = {
+static const struct UCoords8 sPartyMenuMonTextTileCoords[12][PARTY_SIZE] = {
     {{6,  5}, {17,  2}, {17,  5}, {17,  8}, {17, 11}, {17, 14}},
     {{6,  3}, { 6, 10}, {17,  2}, {17,  6}, {17, 10}, {17, 14}},
     {{6,  3}, { 6, 10}, {17,  3}, {17,  6}, {17, 10}, {17, 13}},
@@ -122,7 +122,7 @@ static u16 *const sPartyMenuHpBarTilemapPtrs[PARTY_LAYOUT_COUNT][PARTY_SIZE] = {
     {(u16*)(BG_VRAM + 0xF148), (u16*)(BG_VRAM + 0xF0EE), (u16*)(BG_VRAM + 0xF1AE), (u16*)(BG_VRAM + 0xF308), (u16*)(BG_VRAM + 0xF2AE), (u16*)(BG_VRAM + 0xF36E)}, // PARTY_LAYOUT_MULTI_SHOWCASE
 };
 
-static const struct Coords8 sPartyMenuCursorCoords[3][PARTY_SIZE + 2] = {
+static const struct UCoords8 sPartyMenuCursorCoords[3][PARTY_SIZE + 2] = {
     {{8,  44}, {92,  22}, {92,  46}, {92,  70}, {92,  94}, {92, 118}, {196, 136}, {196, 152}}, // PARTY_LAYOUT_SINGLE
     {{8,  28}, { 8,  84}, {92,  22}, {92,  54}, {92,  86}, {92, 118}, {196, 136}, {196, 152}}, // PARTY_LAYOUT_DOUBLE
     {{8,  28}, { 8,  84}, {92,  30}, {92,  54}, {92,  86}, {92, 110}, {196, 136}, {196, 152}}, // PARTY_LAYOUT_MULTI
@@ -268,7 +268,7 @@ static const struct PartyMenuHandlersStruct sPartyMenuHandlers[] =
     [PARTY_MENU_TYPE_IN_BATTLE]        = {HandleBattlePartyMenu,              SetUpBattlePartyMenu,           PARTY_MSG_CHOOSE_MON},
     [PARTY_MENU_TYPE_CONTEST]          = {HandleSelectPartyMenu,              SetupContestPartyMenu,          PARTY_MSG_CHOOSE_MON},
     [PARTY_MENU_TYPE_CHOOSE_MON]       = {HandleSelectPartyMenu,              SetupDefaultPartyMenu,          PARTY_MSG_CHOOSE_MON},
-    [PARTY_MENU_TYPE_CHOOSE_HALF]     = {HandleBattleTowerPartyMenu,         SetupBattleTowerPartyMenu,      PARTY_MSG_CHOOSE_MON},
+    [PARTY_MENU_TYPE_CHOOSE_HALF]      = {HandleBattleTowerPartyMenu,         SetupBattleTowerPartyMenu,      PARTY_MSG_CHOOSE_MON},
     [PARTY_MENU_TYPE_MULTI_SHOWCASE]   = {Task_InitMultiPartnerPartySlideIn,  SetupLinkMultiBattlePartyMenu,  PARTY_MSG_NONE},
     [PARTY_MENU_TYPE_DAYCARE]          = {HandleDaycarePartyMenu,             SetupDefaultPartyMenu,          PARTY_MSG_CHOOSE_MON_2},
     [PARTY_MENU_TYPE_MOVE_RELEARNER]   = {HandleMoveRelearnerPartyMenu,       SetupMoveRelearnerPartyMenu,    PARTY_MSG_CHOOSE_MON},
