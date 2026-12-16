@@ -47,6 +47,12 @@
 #define KANA(txt) _(txt)
 #endif
 
+struct Coords8
+{
+    s8 x;
+    s8 y;
+};
+
 #define SWAP(a, b, temp) {\
     temp = a;             \
     a = b;                \

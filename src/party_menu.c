@@ -47,12 +47,6 @@
 #define MENU_DIR_RIGHT    2
 #define MENU_DIR_LEFT    -2
 
-struct Coords8
-{
-    u8 x;
-    u8 y;
-};
-
 struct PartyMenuWindowCoords
 {
     u8 left;
@@ -122,8 +116,6 @@ static EWRAM_DATA u8 sPartyMenuLayout = PARTY_LAYOUT_SINGLE;
 #include "data/party_menu.h"
 
 static void GetMedicineItemEffectMessage(u16);
-
-extern struct Coords8 const sPartyMenuMonTextTileCoords[12][PARTY_SIZE];
 
 extern const u8 gPartyMenuMisc_Gfx[];
 extern const u8 gPartyMenuMisc_Tilemap[];
