@@ -3,7 +3,7 @@
 
 #include "sprite.h"
 
-extern const u16 gBirchBagGrass_Pal[2][16];
+extern const u16 gBirchBagGrass_Pal[32];
 extern const u32 gBirchBagTilemap[];
 extern const u32 gBirchGrassTilemap[];
 extern const u32 gBirchBagGrass_Gfx[];

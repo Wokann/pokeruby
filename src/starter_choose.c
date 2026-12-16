@@ -29,11 +29,7 @@
 // Graphics Data
 //--------------------------------------------------
 
-const u16 gBirchBagGrass_Pal[2][16] =
-{
-    INCBIN_U16("graphics/starter_choose/birch_bag.gbapal"),
-    INCBIN_U16("graphics/starter_choose/birch_grass.gbapal"),
-};
+const u16 gBirchBagGrass_Pal[32] = INCBIN_U16("graphics/starter_choose/tiles.gbapal");
 static const u16 sPokeballSelection_Pal[] = INCGFX_U16("graphics/starter_choose/pokeball_selection.png", ".gbapal");
 static const u16 sStarterCircle_Pal[] = INCGFX_U16("graphics/starter_choose/starter_circle.png", ".gbapal");
 const u32 gBirchBagTilemap[] = INCGFX_U32("graphics/starter_choose/birch_bag.bin", ".lz");
