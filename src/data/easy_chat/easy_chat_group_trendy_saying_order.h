@@ -1,4 +1,4 @@
-u16 gEasyChatGroupOrder_TrendySaying[] = {
+const u16 gEasyChatGroupOrder_TrendySaying[] = {
     EC_INDEX(EC_WORD_1_HIT_KO_EXCL),
     EC_INDEX(EC_WORD_AVANT_GARDE),
     EC_INDEX(EC_WORD_BABY),

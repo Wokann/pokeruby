@@ -1,4 +1,4 @@
-u16 gEasyChatGroupOrder_Actions[] = {
+const u16 gEasyChatGroupOrder_Actions[] = {
     EC_INDEX(EC_WORD_BRAG),
     EC_INDEX(EC_WORD_WORKING),
     EC_INDEX(EC_WORD_ANGERS),

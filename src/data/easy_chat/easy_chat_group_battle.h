@@ -1,4 +1,4 @@
-u8 gEasyChatGroupWords_Battle[] = _(
+const u8 gEasyChatGroupWords_Battle[] = _(
                                     "MATCH UP$"
                                     "GO$"
                                     "NO. 1$"

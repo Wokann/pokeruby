@@ -1,4 +1,4 @@
-u16 gEasyChatGroupOrder_Pokemon2[] = {
+const u16 gEasyChatGroupOrder_Pokemon2[] = {
     SPECIES_ABRA,
     SPECIES_AERODACTYL,
     SPECIES_HAUNTER,

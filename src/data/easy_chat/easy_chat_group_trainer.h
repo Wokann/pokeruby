@@ -1,4 +1,4 @@
-u8 gEasyChatGroupWords_Trainer[] = _(
+const u8 gEasyChatGroupWords_Trainer[] = _(
                                      "I CHOOSE YOU$"
                                      "GOTCHA$"
                                      "TRADE$"

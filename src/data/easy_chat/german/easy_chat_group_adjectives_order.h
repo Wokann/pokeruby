@@ -1,4 +1,4 @@
-u16 gEasyChatGroupOrder_Adjectives[] = {
+const u16 gEasyChatGroupOrder_Adjectives[] = {
     EC_INDEX(EC_WORD_WIMPY),
     EC_INDEX(EC_WORD_SHREDDED),
     EC_INDEX(EC_WORD_SMOOTH),

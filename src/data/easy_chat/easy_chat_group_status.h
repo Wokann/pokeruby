@@ -1,4 +1,4 @@
-u8 gEasyChatGroupWords_Status[] = _(
+const u8 gEasyChatGroupWords_Status[] = _(
                                     "DARK$"
                                     "STENCH$"
                                     "THICK FAT$"

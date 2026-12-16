@@ -48,7 +48,7 @@
 #include "easy_chat_group_pokemon2.h"
 #endif
 
-const u8 * gEasyChatGroupWords[EC_NUM_GROUPS] = {
+const u8 *const gEasyChatGroupWords[EC_NUM_GROUPS] = {
     [EC_GROUP_POKEMON]          = (const u8 *)gEasyChatGroup_Pokemon,
     [EC_GROUP_TRAINER]          = gEasyChatGroupWords_Trainer,
     [EC_GROUP_STATUS]           = gEasyChatGroupWords_Status,
@@ -79,7 +79,7 @@ const u8 * gEasyChatGroupWords[EC_NUM_GROUPS] = {
 #include "easy_chat_words_by_letter.h"
 #endif
 
-u8 gEasyChatGroupSizes[EC_NUM_GROUPS] = {
+const u8 gEasyChatGroupSizes[EC_NUM_GROUPS] = {
     [EC_GROUP_POKEMON]          = ARRAY_COUNT(gEasyChatGroup_Pokemon),
     [EC_GROUP_TRAINER]          = 19,
     [EC_GROUP_STATUS]           = 109,
@@ -152,7 +152,7 @@ u8 gEasyChatGroupSizes[EC_NUM_GROUPS] = {
 #include "easy_chat_group_pokemon2_order.h"
 #endif
 
-const u16 * gEasyChatGroupOrders[EC_NUM_GROUPS] = {
+const u16 *const gEasyChatGroupOrders[EC_NUM_GROUPS] = {
     [EC_GROUP_POKEMON]          = gEasyChatGroupOrder_Pokemon,
     [EC_GROUP_TRAINER]          = gEasyChatGroupOrder_Trainer,
     [EC_GROUP_STATUS]           = gEasyChatGroupOrder_Status,

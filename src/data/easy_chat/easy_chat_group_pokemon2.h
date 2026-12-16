@@ -1,6 +1,6 @@
 #include "constants/species.h"
 
-u16 gEasyChatGroup_Pokemon2[] = {
+const u16 gEasyChatGroup_Pokemon2[] = {
     SPECIES_EKANS,
     SPECIES_ARBOK,
     SPECIES_SEAKING,

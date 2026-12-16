@@ -1,4 +1,4 @@
-u16 gEasyChatGroupOrder_Conditions[] = {
+const u16 gEasyChatGroupOrder_Conditions[] = {
     EC_INDEX(EC_WORD_ABSENT),
     EC_INDEX(EC_WORD_ALONE),
     EC_INDEX(EC_WORD_AMUSING),

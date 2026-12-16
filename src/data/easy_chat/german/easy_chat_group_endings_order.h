@@ -1,4 +1,4 @@
-u16 gEasyChatGroupOrder_Endings[] = {
+const u16 gEasyChatGroupOrder_Endings[] = {
     EC_INDEX(EC_WORD_LIKE),
     EC_INDEX(EC_WORD_ALL),
     EC_INDEX(EC_WORD_THAN),

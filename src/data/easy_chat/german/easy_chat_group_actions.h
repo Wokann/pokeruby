@@ -1,4 +1,4 @@
-u8 gEasyChatGroupWords_Actions[] = _(
+const u8 gEasyChatGroupWords_Actions[] = _(
                                      "TRIFFT$"
                                      "RESIGNIEREN$"
                                      "GEBEN$"

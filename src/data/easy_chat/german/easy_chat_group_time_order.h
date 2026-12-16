@@ -1,4 +1,4 @@
-u16 gEasyChatGroupOrder_Time[] = {
+const u16 gEasyChatGroupOrder_Time[] = {
     EC_INDEX(EC_WORD_AGE),
     EC_INDEX(EC_WORD_ANOTHER),
     EC_INDEX(EC_WORD_BEGINNING),

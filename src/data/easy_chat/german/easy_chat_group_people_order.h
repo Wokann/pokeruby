@@ -1,4 +1,4 @@
-u16 gEasyChatGroupOrder_People[] = {
+const u16 gEasyChatGroupOrder_People[] = {
     EC_INDEX(EC_WORD_BROTHER),
     EC_INDEX(EC_WORD_LADY),
     EC_INDEX(EC_WORD_IT_S),

@@ -1,4 +1,4 @@
-u16 gEasyChatGroupOrder_Move1[] = {
+const u16 gEasyChatGroupOrder_Move1[] = {
     MOVE_ABSORB,
     MOVE_AEROBLAST,
     MOVE_AGILITY,

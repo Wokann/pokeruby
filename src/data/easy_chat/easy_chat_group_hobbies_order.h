@@ -1,4 +1,4 @@
-u16 gEasyChatGroupOrder_Hobbies[] = {
+const u16 gEasyChatGroupOrder_Hobbies[] = {
     EC_INDEX(EC_WORD_ADVENTURE),
     EC_INDEX(EC_WORD_ANIME),
     EC_INDEX(EC_WORD_BALL),

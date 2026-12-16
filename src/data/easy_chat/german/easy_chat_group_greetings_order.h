@@ -1,4 +1,4 @@
-u16 gEasyChatGroupOrder_Greetings[] = {
+const u16 gEasyChatGroupOrder_Greetings[] = {
     EC_INDEX(EC_WORD_COME_OVER),
     EC_INDEX(EC_WORD_OI),
     EC_INDEX(EC_WORD_MEET_YOU),

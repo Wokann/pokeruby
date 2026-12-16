@@ -1,4 +1,4 @@
-u16 gEasyChatGroupOrder_Voices[] = {
+const u16 gEasyChatGroupOrder_Voices[] = {
     EC_INDEX(EC_WORD_EXCL),
     EC_INDEX(EC_WORD_EXCL_EXCL),
     EC_INDEX(EC_WORD_DASH),

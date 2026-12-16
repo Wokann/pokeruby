@@ -1,4 +1,4 @@
-u8 gEasyChatGroupWords_People[] = _(
+const u8 gEasyChatGroupWords_People[] = _(
                                     "FEIND$"
                                     "ICH$"
                                     "DU$"

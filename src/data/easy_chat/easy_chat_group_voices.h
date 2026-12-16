@@ -1,4 +1,4 @@
-u8 gEasyChatGroupWords_Voices[] = _(
+const u8 gEasyChatGroupWords_Voices[] = _(
                                     "!$"
                                     "!!$"
                                     "?!$"

@@ -1,6 +1,6 @@
 #include "constants/moves.h"
 
-u16 gEasyChatGroup_Move1[] = {
+const u16 gEasyChatGroup_Move1[] = {
     MOVE_THUNDERBOLT,
     MOVE_IRON_TAIL,
     MOVE_ICE_BALL,

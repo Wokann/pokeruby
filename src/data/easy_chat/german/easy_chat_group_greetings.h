@@ -1,4 +1,4 @@
-u8 gEasyChatGroupWords_Greetings[] = _(
+const u8 gEasyChatGroupWords_Greetings[] = _(
                                        "DANK$"
                                        "JA$"
                                        "HIER KOMMT$"

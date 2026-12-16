@@ -1,4 +1,4 @@
-u8 gEasyChatGroupWords_Time[] = _(
+const u8 gEasyChatGroupWords_Time[] = _(
                                   "HERBST$"
                                   "MORGEN$"
                                   "ÜBERMORGEN$"

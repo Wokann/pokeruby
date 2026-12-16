@@ -1,4 +1,4 @@
-u8 gEasyChatGroupWords_Misc[] = _(
+const u8 gEasyChatGroupWords_Misc[] = _(
                                   "HIGHS$"
                                   "LOWS$"
                                   "UM$"

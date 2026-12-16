@@ -1,4 +1,4 @@
-u16 gEasyChatGroupOrder_Lifestyle[] = {
+const u16 gEasyChatGroupOrder_Lifestyle[] = {
     EC_INDEX(EC_WORD_ALLOWANCE),
     EC_INDEX(EC_WORD_BATH),
     EC_INDEX(EC_WORD_CHORES),

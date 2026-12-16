@@ -1,4 +1,4 @@
-u16 gEasyChatGroupOrder_Misc[] = {
+const u16 gEasyChatGroupOrder_Misc[] = {
     EC_INDEX(EC_WORD_UM),
     EC_INDEX(EC_WORD_EVERY),
     EC_INDEX(EC_WORD_OUTSIDE),

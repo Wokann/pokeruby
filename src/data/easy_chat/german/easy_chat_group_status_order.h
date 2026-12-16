@@ -1,4 +1,4 @@
-u16 gEasyChatGroupOrder_Status[] = {
+const u16 gEasyChatGroupOrder_Status[] = {
     EC_INDEX(EC_WORD_KEEN_EYE),
     EC_INDEX(EC_WORD_GUTS),
     EC_INDEX(EC_WORD_ALT_COLOR),

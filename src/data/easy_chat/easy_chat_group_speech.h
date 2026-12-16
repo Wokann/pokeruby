@@ -1,4 +1,4 @@
-u8 gEasyChatGroupWords_Speech[] = _(
+const u8 gEasyChatGroupWords_Speech[] = _(
                                     "LISTEN$"
                                     "NOT VERY$"
                                     "MEAN$"

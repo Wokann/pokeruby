@@ -1,4 +1,4 @@
-u8 gEasyChatGroupWords_Hobbies[] = _(
+const u8 gEasyChatGroupWords_Hobbies[] = _(
                                      "IDOL$"
                                      "ANIME$"
                                      "SONG$"

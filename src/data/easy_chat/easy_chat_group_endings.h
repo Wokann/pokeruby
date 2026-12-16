@@ -1,4 +1,4 @@
-u8 gEasyChatGroupWords_Endings[] = _(
+const u8 gEasyChatGroupWords_Endings[] = _(
                                      "WILL$"
                                      "WILL BE HERE$"
                                      "OR$"

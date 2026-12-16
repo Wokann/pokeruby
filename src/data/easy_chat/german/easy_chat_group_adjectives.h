@@ -1,4 +1,4 @@
-u8 gEasyChatGroupWords_Adjectives[] = _(
+const u8 gEasyChatGroupWords_Adjectives[] = _(
                                         "LATSCH$"
                                         "WACKEL$"
                                         "STEINHART$"

@@ -1,4 +1,4 @@
-u8 gEasyChatGroupWords_TrendySaying[] = _(
+const u8 gEasyChatGroupWords_TrendySaying[] = _(
                                           "VOKUHILA$"
                                           "AYE, AYE!$"
                                           "AVANTGARDE$"

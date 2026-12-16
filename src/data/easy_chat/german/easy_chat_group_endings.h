@@ -1,4 +1,4 @@
-u8 gEasyChatGroupWords_Endings[] = _(
+const u8 gEasyChatGroupWords_Endings[] = _(
                                      "WERDEN$"
                                      "WIRD DA SEIN$"
                                      "ODER$"

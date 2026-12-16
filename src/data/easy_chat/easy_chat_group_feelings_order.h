@@ -1,4 +1,4 @@
-u16 gEasyChatGroupOrder_Feelings[] = {
+const u16 gEasyChatGroupOrder_Feelings[] = {
     EC_INDEX(EC_WORD_ADORE),
     EC_INDEX(EC_WORD_ALL_RIGHT),
     EC_INDEX(EC_WORD_ANGER),

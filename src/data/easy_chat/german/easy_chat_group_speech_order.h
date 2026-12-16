@@ -1,4 +1,4 @@
-u16 gEasyChatGroupOrder_Speech[] = {
+const u16 gEasyChatGroupOrder_Speech[] = {
     EC_INDEX(EC_WORD_BUT),
     EC_INDEX(EC_WORD_AS_IF),
     EC_INDEX(EC_WORD_ALSO),

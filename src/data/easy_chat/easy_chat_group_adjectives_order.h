@@ -1,4 +1,4 @@
-u16 gEasyChatGroupOrder_Adjectives[] = {
+const u16 gEasyChatGroupOrder_Adjectives[] = {
     EC_INDEX(EC_WORD_ANTICIPATION),
     EC_INDEX(EC_WORD_AWESOME),
     EC_INDEX(EC_WORD_BREAK),

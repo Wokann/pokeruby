@@ -1,4 +1,4 @@
-u16 gEasyChatGroupOrder_Move2[] = {
+const u16 gEasyChatGroupOrder_Move2[] = {
     MOVE_DESTINY_BOND,
     MOVE_PERISH_SONG,
     MOVE_KNOCK_OFF,

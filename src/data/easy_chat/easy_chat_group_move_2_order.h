@@ -1,4 +1,4 @@
-u16 gEasyChatGroupOrder_Move2[] = {
+const u16 gEasyChatGroupOrder_Move2[] = {
     MOVE_ACID,
     MOVE_ACID_ARMOR,
     MOVE_AERIAL_ACE,

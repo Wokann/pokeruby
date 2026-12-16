@@ -1,4 +1,4 @@
-u8 gEasyChatGroupWords_Events[] = _(
+const u8 gEasyChatGroupWords_Events[] = _(
                                     "APPEAL$"
                                     "EVENTS$"
                                     "STAY-AT-HOME$"

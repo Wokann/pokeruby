@@ -1,4 +1,4 @@
-u8 gEasyChatGroupWords_Conditions[] = _(
+const u8 gEasyChatGroupWords_Conditions[] = _(
                                         "HOT$"
                                         "EXISTS$"
                                         "EXCESS$"

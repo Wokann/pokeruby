@@ -19,32 +19,6 @@
 #include "strings.h"
 #include "trig.h"
 #include "scanline_effect.h"
-#include "data/easy_chat/easy_chat_groups.h"
-
-static const u8 * sEasyChatGroupNamePointers[EC_NUM_GROUPS] = {
-    [EC_GROUP_POKEMON]          = gEasyChatGroupName_Pokemon,
-    [EC_GROUP_TRAINER]          = gEasyChatGroupName_Trainer,
-    [EC_GROUP_STATUS]           = gEasyChatGroupName_Status,
-    [EC_GROUP_BATTLE]           = gEasyChatGroupName_Battle,
-    [EC_GROUP_GREETINGS]        = gEasyChatGroupName_Greetings,
-    [EC_GROUP_PEOPLE]           = gEasyChatGroupName_People,
-    [EC_GROUP_VOICES]           = gEasyChatGroupName_Voices,
-    [EC_GROUP_SPEECH]           = gEasyChatGroupName_Speech,
-    [EC_GROUP_ENDINGS]          = gEasyChatGroupName_Endings,
-    [EC_GROUP_FEELINGS]         = gEasyChatGroupName_Feelings,
-    [EC_GROUP_CONDITIONS]       = gEasyChatGroupName_Conditions,
-    [EC_GROUP_ACTIONS]          = gEasyChatGroupName_Actions,
-    [EC_GROUP_LIFESTYLE]        = gEasyChatGroupName_Lifestyle,
-    [EC_GROUP_HOBBIES]          = gEasyChatGroupName_Hobbies,
-    [EC_GROUP_TIME]             = gEasyChatGroupName_Time,
-    [EC_GROUP_MISC]             = gEasyChatGroupName_Misc,
-    [EC_GROUP_ADJECTIVES]       = gEasyChatGroupName_Adjectives,
-    [EC_GROUP_EVENTS]           = gEasyChatGroupName_Events,
-    [EC_GROUP_MOVE_1]           = gEasyChatGroupName_Move1,
-    [EC_GROUP_MOVE_2]           = gEasyChatGroupName_Move2,
-    [EC_GROUP_TRENDY_SAYING]    = gEasyChatGroupName_TrendySaying,
-    [EC_GROUP_POKEMON_NATIONAL] = gEasyChatGroupName_Pokemon2,
-};
 
 void CreateMainCursorSprite(void);
 void SpriteCB_Cursor(struct Sprite *);
@@ -2107,6 +2081,33 @@ void UpdateEasyChatScanlineEffect(void)
     }
 }
 
+#include "data/easy_chat/easy_chat_groups.h"
+
+static const u8 *const sEasyChatGroupNamePointers[EC_NUM_GROUPS] = {
+    [EC_GROUP_POKEMON]          = gEasyChatGroupName_Pokemon,
+    [EC_GROUP_TRAINER]          = gEasyChatGroupName_Trainer,
+    [EC_GROUP_STATUS]           = gEasyChatGroupName_Status,
+    [EC_GROUP_BATTLE]           = gEasyChatGroupName_Battle,
+    [EC_GROUP_GREETINGS]        = gEasyChatGroupName_Greetings,
+    [EC_GROUP_PEOPLE]           = gEasyChatGroupName_People,
+    [EC_GROUP_VOICES]           = gEasyChatGroupName_Voices,
+    [EC_GROUP_SPEECH]           = gEasyChatGroupName_Speech,
+    [EC_GROUP_ENDINGS]          = gEasyChatGroupName_Endings,
+    [EC_GROUP_FEELINGS]         = gEasyChatGroupName_Feelings,
+    [EC_GROUP_CONDITIONS]       = gEasyChatGroupName_Conditions,
+    [EC_GROUP_ACTIONS]          = gEasyChatGroupName_Actions,
+    [EC_GROUP_LIFESTYLE]        = gEasyChatGroupName_Lifestyle,
+    [EC_GROUP_HOBBIES]          = gEasyChatGroupName_Hobbies,
+    [EC_GROUP_TIME]             = gEasyChatGroupName_Time,
+    [EC_GROUP_MISC]             = gEasyChatGroupName_Misc,
+    [EC_GROUP_ADJECTIVES]       = gEasyChatGroupName_Adjectives,
+    [EC_GROUP_EVENTS]           = gEasyChatGroupName_Events,
+    [EC_GROUP_MOVE_1]           = gEasyChatGroupName_Move1,
+    [EC_GROUP_MOVE_2]           = gEasyChatGroupName_Move2,
+    [EC_GROUP_TRENDY_SAYING]    = gEasyChatGroupName_TrendySaying,
+    [EC_GROUP_POKEMON_NATIONAL] = gEasyChatGroupName_Pokemon2,
+};
+
 u8 *CopyEasyChatGroupName(u8 *dest, u8 groupId, int unused)
 {
     return StringCopy(dest, sEasyChatGroupNamePointers[groupId]);
@@ -2407,7 +2408,7 @@ static bool8 IsEasyChatWordInvalid(u16 easyChatWord)
             case EC_GROUP_POKEMON_NATIONAL:
             case EC_GROUP_MOVE_1:
             case EC_GROUP_MOVE_2:
-                list = (u16 *)gEasyChatGroupWords[groupId];
+                list = (const u16 *)gEasyChatGroupWords[groupId];
                 for (i = 0; i < gEasyChatGroupSizes[groupId]; i++)
                 {
                     if (index == list[i])
@@ -2428,7 +2429,7 @@ static bool8 IsEasyChatWordInvalid(u16 easyChatWord)
 u32 GetEasyChatWordIndexInGroup(s32 group, s32 wordId)
 {
     s32 i;
-    u16 *words;
+    const u16 *words;
     u32 wordIndex = 0;
 
     switch (group)
@@ -2437,7 +2438,7 @@ u32 GetEasyChatWordIndexInGroup(s32 group, s32 wordId)
     case EC_GROUP_POKEMON_NATIONAL:
     case EC_GROUP_MOVE_1:
     case EC_GROUP_MOVE_2:
-        words = (u16 *)gEasyChatGroupWords[group];
+        words = (const u16 *)gEasyChatGroupWords[group];
         for (i = 0; i < gEasyChatGroupSizes[group]; i++)
         {
             if (wordId == words[i])
@@ -2680,7 +2681,7 @@ u16 GetRandomEasyChatWordFromGroup(u16 groupId)
      || groupId == EC_GROUP_MOVE_1
      || groupId == EC_GROUP_MOVE_2)
     {
-        index = ((u16 *) gEasyChatGroupWords[groupId])[index];
+        index = ((const u16 *)gEasyChatGroupWords[groupId])[index];
     }
 
     return EC_WORD(groupId, index);
@@ -2850,7 +2851,7 @@ static bool8 EasyChatIsNationalPokedexEnabled(void)
 
 static u16 GetRandomUnlockedEasyChatPokemon(void)
 {
-    u16 *species;
+    const u16 *species;
     u16 index;
     u16 i;
     u8 numWords;
@@ -2861,7 +2862,7 @@ static u16 GetRandomUnlockedEasyChatPokemon(void)
         return EC_EMPTY_WORD;
 
     index = Random() % index;
-    species = (u16 *)gEasyChatGroupWords[EC_GROUP_POKEMON];
+    species = (const u16 *)gEasyChatGroupWords[EC_GROUP_POKEMON];
     for (i = 0, numWords = gEasyChatGroupSizes[EC_GROUP_POKEMON]; i < numWords; i++)
     {
         const u16 dexNum = SpeciesToNationalPokedexNum(*species);

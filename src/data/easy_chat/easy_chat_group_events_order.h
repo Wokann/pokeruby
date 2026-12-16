@@ -1,4 +1,4 @@
-u16 gEasyChatGroupOrder_Events[] = {
+const u16 gEasyChatGroupOrder_Events[] = {
     EC_INDEX(EC_WORD_APPEAL),
     EC_INDEX(EC_WORD_BATTLE_ROOM),
     EC_INDEX(EC_WORD_BATTLE_TOWER),

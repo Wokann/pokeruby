@@ -1,4 +1,4 @@
-u16 gEasyChatGroupOrder_Trainer[] = {
+const u16 gEasyChatGroupOrder_Trainer[] = {
     EC_INDEX(EC_WORD_GET),
     EC_INDEX(EC_WORD_CENTER),
     EC_INDEX(EC_WORD_I_CHOOSE_YOU),

@@ -1,4 +1,4 @@
-u8 gEasyChatGroupWords_Feelings[] = _(
+const u8 gEasyChatGroupWords_Feelings[] = _(
                                       "MEET$"
                                       "PLAY$"
                                       "HURRIED$"
