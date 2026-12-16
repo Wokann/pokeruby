@@ -296,6 +296,7 @@
 #define ANIM_HOOKED_POKEMON_EAST  11
 
 // IDs for how NPCs that copy player movement should respond.
+// Most go unused.
 #define COPY_MOVE_NONE           0
 #define COPY_MOVE_FACE           1
 #define COPY_MOVE_WALK           2

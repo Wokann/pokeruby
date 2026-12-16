@@ -1,8 +1,13 @@
 #ifndef GUARD_EVENT_OBJECT_MOVEMENT_H
 #define GUARD_EVENT_OBJECT_MOVEMENT_H
 
-#include "sprite.h"
+#include "constants/event_object_movement.h"
 
+// Palette slots for overworld NPCs.
+// The same standard set of palettes for overworld objects are normally always loaded at the same
+// time while walking around the overworld. The only exceptions are the palettes for the player and
+// the "special" NPC, which can be swapped out. This also means that e.g. two "special" NPCs
+// with competing palettes cannot be properly loaded at the same time.
 enum {
     PALSLOT_PLAYER,
     PALSLOT_PLAYER_REFLECTION,
@@ -70,6 +75,12 @@ enum ReflectionTypes
 #define sCamera_MoveX          data[2]
 #define sCamera_MoveY          data[3]
 
+struct ReflectionPaletteSet
+{
+    u16 mainPaletteTag;
+    const u16 *reflectionPaletteTags;
+};
+
 extern const struct OamData gObjectEventBaseOam_32x8;
 extern const struct OamData gObjectEventBaseOam_32x32;
 extern const struct SpriteTemplate *const gFieldEffectObjectTemplatePointers[];
@@ -79,29 +90,12 @@ extern const u8 *const gBerryTreeObjectEventGraphicsIdTablePointers[];
 extern const struct SpriteFrameImage *const gBerryTreePicTablePointers[];
 extern const u8 *const gBerryTreePaletteSlotTablePointers[];
 
-#define movement_type_empty_callback(setup) \
-static u8 setup##_callback(struct ObjectEvent *, struct Sprite *);\
-void setup(struct Sprite *sprite)\
-{\
-    UpdateObjectEventCurrentMovement(&gObjectEvents[sprite->data[0]], sprite, setup##_callback);\
-}\
-static u8 setup##_callback(struct ObjectEvent *objectEvent, struct Sprite *sprite)\
-{\
-    return 0;\
-}
-
-struct ReflectionPaletteSet
-{
-    u16 mainPaletteTag;
-    const u16 *reflectionPaletteTags;
-};
-
 extern const u16 gObjectEventPal_MovingBox[];
 extern const u32 gObjectEventPic_MovingBox[32];
 extern const u8 gFieldEffectPic_CutGrass[];
 extern const u16 gFieldEffectPal_CutGrass[];
+
 void ResetObjectEvents(void);
-u8 GetMoveDirectionAnimNum(u8);
 u8 GetMoveDirectionAnimNum(u8 direction);
 u8 GetObjectEventIdByLocalIdAndMap(u8 localId, u8 mapNum, u8 mapGroupId);
 bool8 TryGetObjectEventIdByLocalIdAndMap(u8 localId, u8 mapNum, u8 mapGroupId, u8 *objectEventId);
@@ -109,11 +103,11 @@ u8 GetObjectEventIdByXY(s16 x, s16 y);
 void SetObjectEventDirection(struct ObjectEvent *objectEvent, u8 direction);
 u8 GetFirstInactiveObjectEventId(void);
 void RemoveObjectEventByLocalIdAndMap(u8 localId, u8 mapNum, u8 mapGroup);
-void LoadPlayerObjectReflectionPalette(u16 paletteTag, u8 slot);
-void LoadSpecialObjectReflectionPalette(u16 paletteTag, u8 slot);
+void LoadPlayerObjectReflectionPalette(u16 tag, u8 slot);
+void LoadSpecialObjectReflectionPalette(u16 tag, u8 slot);
 void TryMoveObjectEventToMapCoords(u8 localId, u8 mapNum, u8 mapGroup, s16 x, s16 y);
 void PatchObjectPalette(u16 paletteTag, u8 paletteSlot);
-void SpawnObjectEventsOnReturnToField(u16 x, u16 y);
+void SpawnObjectEventsOnReturnToField(s16 x, s16 y);
 void GetMapCoordsFromSpritePos(s16 x, s16 y, s16 *destX, s16 *destY);
 u8 GetFaceDirectionAnimNum(u8 direction);
 void SetSpritePosToOffsetMapCoords(s16 *x, s16 *y, s16 dx, s16 dy);
@@ -185,10 +179,10 @@ bool8 ObjectEventIsMovementOverridden(struct ObjectEvent *objectEvent);
 u8 ObjectEventCheckHeldMovementStatus(struct ObjectEvent *objectEvent);
 u8 ObjectEventGetHeldMovementActionId(struct ObjectEvent *objectEvent);
 void OverrideTemplateCoordsForObjectEvent(const struct ObjectEvent *objectEvent);
-void OverrideMovementTypeForObjectEvent(const struct ObjectEvent *, u8);
-void ShiftStillObjectEventCoords(struct ObjectEvent *objectEvent);
-void ObjectEventMoveDestCoords(struct ObjectEvent *objectEvent, u32 direction, s16 *x, s16 *y);
-u8 AddCameraObject(u8 followSpriteId);
+void OverrideMovementTypeForObjectEvent(const struct ObjectEvent *objectEvent, u8 movementType);
+void ShiftStillObjectEventCoords(struct ObjectEvent *objEvent);
+void ObjectEventMoveDestCoords(struct ObjectEvent *objEvent, u32 direction, s16 *x, s16 *y);
+u8 AddCameraObject(u8 linkedSpriteId);
 void UpdateObjectEventsForCameraUpdate(s16 cameraDeltaX, s16 cameraDeltaY);
 u8 GetWalkSlowMovementAction(u32);
 u8 ElevationToPriority(u8 elevation);
@@ -206,7 +200,7 @@ u8 GetMoveDirectionFasterAnimNum(u8 direction);
 u8 GetMoveDirectionFastestAnimNum(u8 direction);
 u8 GetLedgeJumpDirection(s16 x, s16 y, u8 direction);
 void CameraObjectSetFollowedSpriteId(u8 spriteId);
-u8 TryInitLocalObjectEvent(u8);
+u8 TryInitLocalObjectEvent(u8 localId);
 u16 GetObjectPaletteTag(u8 palSlot);
 void UpdateObjectEventSpriteInvisibility(struct Sprite *sprite, bool8 invisible);
 void CameraObjectFreeze(void);
@@ -271,7 +265,8 @@ void MovementType_Invisible(struct Sprite *sprite);
 u8 GetSlideMovementAction(u32);
 u8 GetJumpMovementAction(u32);
 u8 GetJump2MovementAction(u32);
-u8 CreateCopySpriteAt(struct Sprite *src, s16 x, s16 y, u8 subpriority);
+u8 CreateCopySpriteAt(struct Sprite *sprite, s16 x, s16 y, u8 subpriority);
+
 bool8 MovementType_WanderAround_Step0(struct ObjectEvent *objectEvent, struct Sprite *sprite);
 bool8 MovementType_WanderAround_Step1(struct ObjectEvent *objectEvent, struct Sprite *sprite);
 bool8 MovementType_WanderAround_Step2(struct ObjectEvent *objectEvent, struct Sprite *sprite);

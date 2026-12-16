@@ -85,6 +85,17 @@ static u8 setup##_callback(struct ObjectEvent *objectEvent, struct Sprite *sprit
     return table[sprite->sTypeFuncId](objectEvent, sprite);\
 }
 
+#define movement_type_empty_callback(setup) \
+static u8 setup##_callback(struct ObjectEvent *, struct Sprite *);\
+void setup(struct Sprite *sprite)\
+{\
+    UpdateObjectEventCurrentMovement(&gObjectEvents[sprite->sObjEventId], sprite, setup##_callback);\
+}\
+static u8 setup##_callback(struct ObjectEvent *objectEvent, struct Sprite *sprite)\
+{\
+    return 0;\
+}
+
 static bool8 ObjectEventCB2_BerryTree(struct ObjectEvent*, struct Sprite*);
 static bool8 MovementType_Disguise_Callback(struct ObjectEvent*, struct Sprite*);
 static bool8 MovementType_Buried_Callback(struct ObjectEvent*, struct Sprite*);
@@ -1655,7 +1666,7 @@ static void RemoveObjectEventIfOutsideView(struct ObjectEvent *objectEvent)
 
 void SpawnObjectEventOnReturnToField(u8, s16, s16);
 
-void SpawnObjectEventsOnReturnToField(u16 x, u16 y)
+void SpawnObjectEventsOnReturnToField(s16 x, s16 y)
 {
     u8 i;
 
@@ -2014,14 +2025,14 @@ static u8 FindObjectEventPaletteIndexByTag(u16 tag)
     return 0xFF;
 }
 
-void LoadPlayerObjectReflectionPalette(u16 paletteTag, u8 slot)
+void LoadPlayerObjectReflectionPalette(u16 tag, u8 slot)
 {
     u8 i;
 
-    PatchObjectPalette(paletteTag, slot);
+    PatchObjectPalette(tag, slot);
     for (i = 0; sPlayerReflectionPaletteSets[i].mainPaletteTag != OBJ_EVENT_PAL_TAG_NONE; i++)
     {
-        if (sPlayerReflectionPaletteSets[i].mainPaletteTag == paletteTag)
+        if (sPlayerReflectionPaletteSets[i].mainPaletteTag == tag)
         {
             PatchObjectPalette(sPlayerReflectionPaletteSets[i].reflectionPaletteTags[sCurrentReflectionType], gReflectionEffectPaletteMap[slot]);
             return;
@@ -2029,15 +2040,15 @@ void LoadPlayerObjectReflectionPalette(u16 paletteTag, u8 slot)
     }
 }
 
-void LoadSpecialObjectReflectionPalette(u16 paletteTag, u8 slot)
+void LoadSpecialObjectReflectionPalette(u16 tag, u8 slot)
 {
     u8 i;
 
-    sCurrentSpecialObjectPaletteTag = paletteTag;
-    PatchObjectPalette(paletteTag, slot);
+    sCurrentSpecialObjectPaletteTag = tag;
+    PatchObjectPalette(tag, slot);
     for (i = 0; sSpecialObjectReflectionPaletteSets[i].mainPaletteTag != OBJ_EVENT_PAL_TAG_NONE; i++)
     {
-        if (sSpecialObjectReflectionPaletteSets[i].mainPaletteTag == paletteTag)
+        if (sSpecialObjectReflectionPaletteSets[i].mainPaletteTag == tag)
         {
             PatchObjectPalette(sSpecialObjectReflectionPaletteSets[i].reflectionPaletteTags[sCurrentReflectionType], gReflectionEffectPaletteMap[slot]);
             return;
@@ -2275,7 +2286,7 @@ u8 CopySprite(struct Sprite *src, s16 x, s16 y, u8 subpriority)
     return i;
 }
 
-u8 CreateCopySpriteAt(struct Sprite *src, s16 x, s16 y, u8 subpriority)
+u8 CreateCopySpriteAt(struct Sprite *sprite, s16 x, s16 y, u8 subpriority)
 {
     s16 i;
 
@@ -2283,7 +2294,7 @@ u8 CreateCopySpriteAt(struct Sprite *src, s16 x, s16 y, u8 subpriority)
     {
         if (!gSprites[i].inUse)
         {
-            gSprites[i] = *src;
+            gSprites[i] = *sprite;
             gSprites[i].x = x;
             gSprites[i].y = y;
             gSprites[i].subpriority = subpriority;
@@ -2451,7 +2462,7 @@ u16 GetObjectPaletteTag(u8 palSlot)
     return OBJ_EVENT_PAL_TAG_NONE;
 }
 
-movement_type_empty_callback(MovementType_None);
+movement_type_empty_callback(MovementType_None)
 movement_type_def(MovementType_WanderAround, gMovementTypeFuncs_WanderAround);
 
 bool8 MovementType_WanderAround_Step0(struct ObjectEvent *objectEvent, struct Sprite *sprite)
