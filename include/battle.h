@@ -2,6 +2,7 @@
 #define GUARD_BATTLE_H
 
 #include "sprite.h"
+#include "pokeball.h"
 #include "battle_main.h"
 #include "battle_message.h"
 #include "constants/battle.h"
@@ -238,7 +239,7 @@ struct BattleResults
     u16 caughtMonSpecies;           // 0x28
     u8 caughtMonNick[POKEMON_NAME_LENGTH];        // 0x2A
     u8 filler34[2];
-    u8 catchAttempts[11];
+    u8 catchAttempts[POKEBALL_COUNT - 1]; // Master Ball has its own flag.
 };
 
 struct AI_Stack
@@ -446,7 +447,7 @@ struct BattleAnimationInfo
 #define GET_MOVE_TYPE(move, typeArg)                        \
 {                                                           \
     if (gBattleStruct->dynamicMoveType)                     \
-        typeArg = gBattleStruct->dynamicMoveType & 0x3F;    \
+        typeArg = gBattleStruct->dynamicMoveType & DYNAMIC_TYPE_MASK;    \
     else                                                    \
         typeArg = gBattleMoves[move].type;                  \
 }
