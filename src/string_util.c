@@ -63,7 +63,7 @@ u8 *StringCopy_TrainerRecordName(u8 *dest, const u8 *src)
 {
     s32 i;
 
-    for (i = 0; i < 8; i++)
+    for (i = 0; i < PLAYER_NAME_LENGTH + 1; i++)
     {
         dest[i] = src[i];
 
