@@ -18,6 +18,7 @@
 #include "overworld.h"
 #include "palette.h"
 #include "pokedex.h"
+#include "save_menu_util.h"
 #include "scanline_effect.h"
 #include "sound.h"
 #include "sprite.h"
@@ -64,9 +65,6 @@ static bool8 Task_AnimateCardFlipDown(struct Task *);
 static bool8 Task_DrawFlippedCardSide(struct Task *);
 static bool8 Task_AnimateCardFlipUp(struct Task *);
 static bool8 Task_EndCardFlip(struct Task *);
-// FIXME: Other signature than on save_menu_util.h
-void FormatPlayTime(u8 *playtime, u16 hours, u16 minutes, s16 colon);
-u16 GetCaughtMonsCount(void);
 static void CB2_InitTrainerCard(void);
 static void CB2_TrainerCard(void);
 static void VblankCb_TrainerCard(void);
