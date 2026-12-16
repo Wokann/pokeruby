@@ -140,21 +140,19 @@ static const u16 sMainMenuBgPal[] = INCGFX_U16("graphics/interface/main_menu_bg.
 #define MENU_WIN_HCOORDS WIN_RANGE(((MENU_LEFT - 1) * 8) + MENU_SHADOW_PADDING, (MENU_LEFT + MENU_WIDTH + 1) * 8 - MENU_SHADOW_PADDING)
 #define MENU_WIN_VCOORDS(n) WIN_RANGE(((MENU_TOP_WIN##n - 1) * 8) + MENU_SHADOW_PADDING, (MENU_TOP_WIN##n + MENU_HEIGHT_WIN##n + 1) * 8 - MENU_SHADOW_PADDING)
 
-static const union AffineAnimCmd sSpriteAffineAnim_PlayerShrink[] =
-{
-    AFFINEANIMCMD_FRAME(-2, -2, 0, 48),
-    AFFINEANIMCMD_END,
+static const union AffineAnimCmd sSpriteAffineAnim_PlayerShrink[] = {
+    AFFINEANIMCMD_FRAME(-2, -2, 0, 0x30),
+    AFFINEANIMCMD_END
 };
 
 static const union AffineAnimCmd *const sSpriteAffineAnimTable_PlayerShrink[] =
 {
-    sSpriteAffineAnim_PlayerShrink,
+    sSpriteAffineAnim_PlayerShrink
 };
 
-static const struct MenuAction sMenuActions_Gender[] =
-{
+static const struct MenuAction sMenuActions_Gender[] = {
     {gText_BirchBoy, NULL},
-    {gText_BirchGirl, NULL},
+    {gText_BirchGirl, NULL}
 };
 
 static const struct MenuAction sMalePresetNames[] =
