@@ -8,12 +8,14 @@
 #include "gba/gba.h"
 #include "gametypes.h"
 #include "constants/global.h"
+#include "constants/flags.h"
 #include "constants/vars.h"
 #include "constants/species.h"
 #include "constants/pokedex.h"
 #include "constants/berry.h"
 #include "constants/maps.h"
 #include "constants/pokemon.h"
+#include "constants/easy_chat.h"
 
 // Prevent cross-jump optimization.
 #define BLOCK_CROSS_JUMP asm("");
@@ -128,11 +130,13 @@
 
 #define DIV_ROUND_UP(val, roundBy) (((val) / (roundBy)) + (((val) % (roundBy)) ? 1 : 0))
 
-// there should be enough flags for all 412 slots
-// each slot takes up 8 flags
-// if the value is not divisible by 8, we need to account for the reminder as well
-#define NUM_FLAG_BYTES 288
-#define NUM_DEX_FLAG_BYTES ((NUM_SPECIES / 8) + ((NUM_SPECIES % 8) ? 1 : 0))
+#define ROUND_BITS_TO_BYTES(numBits) DIV_ROUND_UP(numBits, 8)
+
+// NUM_DEX_FLAG_BYTES allocates more flags than it needs to, as NUM_SPECIES includes the "old unown"
+// values that don't appear in the Pokédex. NATIONAL_DEX_COUNT does not include these values.
+#define NUM_DEX_FLAG_BYTES ROUND_BITS_TO_BYTES(NUM_SPECIES)
+#define NUM_FLAG_BYTES ROUND_BITS_TO_BYTES(FLAGS_COUNT)
+#define NUM_TRENDY_SAYING_BYTES ROUND_BITS_TO_BYTES(NUM_TRENDY_SAYINGS)
 
 // This returns the number of arguments passed to it (up to 8).
 #define NARG_8(...) NARG_8_(_, ##__VA_ARGS__, 8, 7, 6, 5, 4, 3, 2, 1, 0)
@@ -364,7 +368,6 @@ struct SecretBase
 #include "global.fieldmap.h"
 #include "global.berry.h"
 #include "global.tv.h"
-
 #include "pokemon.h"
 
 struct WarpData
@@ -469,7 +472,6 @@ struct MauvilleManGiddy
     /*0x04*/ u16 randomWords[GIDDY_MAX_TALES];
     /*0x18*/ u8 questionList[12];
 }; /*size = 0x2C*/
-
 
 struct MauvilleManHipster
 {
@@ -677,8 +679,8 @@ struct SaveBlock1 /* 0x02025734 */
         /*0x2B40*/ u16 easyChatBattleLost[6];
     } easyChats;
     /*0x2B4C*/ struct Mail mail[MAIL_COUNT];
-    /*0x2D8C*/ u8 unlockedTrendySayings[4]; // Bitfield for unlockable Easy Chat words in EC_GROUP_TRENDY_SAYING
-    /*0x2D90*/ u8 filler_2D90[0x4];
+    /*0x2D8C*/ u8 unlockedTrendySayings[NUM_TRENDY_SAYING_BYTES]; // Bitfield for unlockable Easy Chat words in EC_GROUP_TRENDY_SAYING
+    /*0x2D91*/ //u8 padding5[3];
     /*0x2D94*/ union OldMan oldMan;
     /*0x2DD4*/ struct DewfordTrend dewfordTrends[SAVED_TRENDS_COUNT]; //Dewford trend [0] and some other stuff
     /*0x2DFC*/ struct ContestWinner contestWinners[NUM_CONTEST_WINNERS]; // see CONTEST_WINNER_*
