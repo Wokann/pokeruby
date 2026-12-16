@@ -310,4 +310,6 @@ void SetControllerToSafari(void);
 // wally controller
 void SetControllerToWally(void);
 
+extern u8 gBattleBuffersTransferData[0x170];
+
 #endif // GUARD_BATTLE_CONTROLLERS_H
