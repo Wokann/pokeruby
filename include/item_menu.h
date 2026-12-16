@@ -66,4 +66,8 @@ void Task_CloseBagMenu(u8 taskId);
 void DisplayItemMessageOnField(u8 taskId, const u8 *string, TaskFunc taskFunc, u16 tile);
 void CloseItemMessage(u8 taskId);
 
+#if DEBUG
+void Debug_InitBagItems(void);
+#endif
+
 #endif // GUARD_ITEM_MENU_H

@@ -35,6 +35,7 @@
 #include "battle_setup.h"
 #include "safari_zone.h"
 #include "fldeff.h"
+#include "fldeff_misc.h"
 #include "party_menu.h"
 #include "data.h"
 #include "item.h"
@@ -45,7 +46,6 @@
 #include "gba/m4a_internal.h"
 #include "berry_blender.h"
 
-extern void Debug_SetUpFieldMove_SecretPower(void);
 
 #if (ENGLISH && REVISION == 0)
 u8 gDebugTextModeDisplayEnabled;

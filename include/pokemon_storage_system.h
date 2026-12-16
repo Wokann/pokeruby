@@ -329,4 +329,8 @@ void Debug_OpenPokeStorageForMon(struct Pokemon *mon, void (*returnCallback)(voi
 
 #endif // !__ASSEMBLER__
 
+#if DEBUG
+void Debug_InitFirstStorageBoxMon(void);
+#endif
+
 #endif // GUARD_POKEMON_STORAGE_SYSTEM_H

@@ -36,4 +36,8 @@ extern const struct SpritePalette gSpritePalette_SecretPower_Plant;
 extern const struct SpritePalette gSpritePalette_SandPillar;
 extern const u16 gTilesetPalettes_SecretBase[][16];
 
+#if DEBUG
+void Debug_SetUpFieldMove_SecretPower(void);
+#endif
+
 #endif //GUARD_FLDEFF_MISC_H

@@ -74,4 +74,8 @@ u8 GetPartyIdFromSelectionId_(u8 selectionId);
 
 #endif // __ASSEMBLER__
 
+#if DEBUG
+void Debug_FillPokeblockCase(void);
+#endif
+
 #endif // GUARD_POKEBLOCK_H

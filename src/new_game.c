@@ -215,9 +215,6 @@ void NewGameInitData(void)
 }
 
 #if DEBUG
-extern void Debug_InitFirstStorageBoxMon(void);
-extern void Debug_InitBagItems(void);
-extern void Debug_FillPokeblockCase(void);
 
 void Debug_NewGameInit(bool32 setKroteNickname)
 {
