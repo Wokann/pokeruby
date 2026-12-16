@@ -46,55 +46,55 @@ s8 GetFirstEmptyDecorSlot(u8 category)
     return -1;
 }
 
-bool8 CheckHasDecoration(u8 decorationId)
+bool8 CheckHasDecoration(u8 decor)
 {
     u8 i;
-    u8 category = gDecorations[decorationId].category;
+    u8 category = gDecorations[decor].category;
     for (i = 0; i < gDecorationInventories[category].size; i++)
     {
-        if (gDecorationInventories[category].items[i] == decorationId)
+        if (gDecorationInventories[category].items[i] == decor)
             return TRUE;
     }
 
     return FALSE;
 }
 
-bool8 DecorationAdd(u8 decorationId)
+bool8 DecorationAdd(u8 decor)
 {
     u8 category;
     s8 slot;
-    if (decorationId == DECOR_NONE)
+    if (decor == DECOR_NONE)
         return FALSE;
 
-    category = gDecorations[decorationId].category;
+    category = gDecorations[decor].category;
     slot = GetFirstEmptyDecorSlot(category);
     if (slot == -1)
         return FALSE;
 
-    gDecorationInventories[category].items[slot] = decorationId;
+    gDecorationInventories[category].items[slot] = decor;
     return TRUE;
 }
 
-bool8 DecorationCheckSpace(u8 decorationId)
+bool8 DecorationCheckSpace(u8 decor)
 {
-    if (decorationId == DECOR_NONE)
+    if (decor == DECOR_NONE)
         return FALSE;
-    if (GetFirstEmptyDecorSlot(gDecorations[decorationId].category) == -1)
+    if (GetFirstEmptyDecorSlot(gDecorations[decor].category) == -1)
         return FALSE;
     return TRUE;
 }
 
-s8 DecorationRemove(u8 decorationId)
+s8 DecorationRemove(u8 decor)
 {
     u8 category;
     u8 i = 0;
-    if (decorationId == DECOR_NONE)
+    if (decor == DECOR_NONE)
         return FALSE;
 
-    for (i = 0; i < gDecorationInventories[gDecorations[decorationId].category].size; i++)
+    for (i = 0; i < gDecorationInventories[gDecorations[decor].category].size; i++)
     {
-        category = gDecorations[decorationId].category;
-        if (gDecorationInventories[category].items[i] == decorationId)
+        category = gDecorations[decor].category;
+        if (gDecorationInventories[category].items[i] == decor)
         {
             gDecorationInventories[category].items[i] = DECOR_NONE;
             CondenseDecorationsInCategory(category);
