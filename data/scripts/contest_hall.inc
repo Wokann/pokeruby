@@ -1,16 +1,16 @@
-LilycoveCity_ContestLobby_EventScript_SpeakToContestReceptionist:: @ 81A4E92
+ContestLobby_EventScript_SpeakToContestReceptionist:: @ 81A4E92
 	lock
 	faceplayer
 	checkitem ITEM_CONTEST_PASS
 	call_if_eq VAR_RESULT, FALSE, ContestLobby_EventScript_ClearGreetingFlag
-	goto_if_ne VAR_CONTEST_PRIZE_PICKUP, 0, LilycoveCity_ContestLobby_EventScript_PickUpPrize
-	goto_if_set FLAG_TEMP_1, LilycoveCity_ContestLobby_EventScript_AskEnterContest
+	goto_if_ne VAR_CONTEST_PRIZE_PICKUP, 0, ContestLobby_EventScript_PickUpPrize
+	goto_if_set FLAG_TEMP_1, ContestLobby_EventScript_AskEnterContest
 	bufferstdstring STR_VAR_1, VAR_0x800B
 	msgbox ContestLobby_Text_ContestReception, MSGBOX_DEFAULT
 	checkitem ITEM_CONTEST_PASS
 	goto_if_eq VAR_RESULT, FALSE, ContestLobby_EventScript_HandleMissingContestPass
 	setflag FLAG_TEMP_1
-	goto LilycoveCity_ContestLobby_EventScript_AskEnterContest
+	goto ContestLobby_EventScript_AskEnterContest
 	end
 
 ContestLobby_EventScript_ClearGreetingFlag:: @ 81A4EDD
@@ -36,8 +36,8 @@ ContestLobby_EventScript_IssueContestPass:: @ 81A4F13
 	giveitem ITEM_CONTEST_PASS
 	setflag FLAG_RECEIVED_CONTEST_PASS
 	setflag FLAG_TEMP_1
-	msgbox LilycoveCity_ContestLobby_Text_ExplainContests, MSGBOX_DEFAULT
-	goto LilycoveCity_ContestLobby_EventScript_AskEnterContest
+	msgbox ContestLobby_Text_ExplainContests, MSGBOX_DEFAULT
+	goto ContestLobby_EventScript_AskEnterContest
 	end
 
 ContestLobby_EventScript_AlreadyIssuedContestPass:: @ 81A4F44
@@ -45,124 +45,124 @@ ContestLobby_EventScript_AlreadyIssuedContestPass:: @ 81A4F44
 	releaseall
 	end
 
-LilycoveCity_ContestLobby_EventScript_PickUpPrize:: @ 81A4F4E
-	msgbox LilycoveCity_ContestLobby_Text_PokemonWonWeHavePrize, MSGBOX_DEFAULT
+ContestLobby_EventScript_PickUpPrize:: @ 81A4F4E
+	msgbox ContestLobby_Text_PokemonWonWeHavePrize, MSGBOX_DEFAULT
 	switch VAR_CONTEST_PRIZE_PICKUP
-	case 4, LilycoveCity_ContestLobby_EventScript_GiveLuxuryBallAtCounter
+	case 4, ContestLobby_EventScript_GiveLuxuryBallAtCounter
 	end
 
-LilycoveCity_ContestLobby_EventScript_GiveLuxuryBallAtCounter:: @ 81A4F67
+ContestLobby_EventScript_GiveLuxuryBallAtCounter:: @ 81A4F67
 	giveitem ITEM_LUXURY_BALL
-	goto_if_eq VAR_RESULT, FALSE, LilycoveCity_ContestLobby_EventScript_NoRoomForLuxuryBallAtCounter
+	goto_if_eq VAR_RESULT, FALSE, ContestLobby_EventScript_NoRoomForLuxuryBallAtCounter
 	setvar VAR_CONTEST_PRIZE_PICKUP, 0
 	closemessage
 	release
 	end
 
-LilycoveCity_ContestLobby_EventScript_NoRoomForLuxuryBallAtCounter:: @ 81A4F86
-	msgbox LilycoveCity_ContestLobby_Text_ComeBackForPrizeLater, MSGBOX_NPC
+ContestLobby_EventScript_NoRoomForLuxuryBallAtCounter:: @ 81A4F86
+	msgbox ContestLobby_Text_ComeBackForPrizeLater, MSGBOX_NPC
 	end
 
-LilycoveCity_ContestLobby_EventScript_AskEnterContest:: @ 81A4F8F
-	message LilycoveCity_ContestLobby_Text_EnterContest1
+ContestLobby_EventScript_AskEnterContest:: @ 81A4F8F
+	message ContestLobby_Text_EnterContest1
 	waitmessage
 	multichoice 0, 0, MULTI_ENTERINFO, FALSE
 	switch VAR_RESULT
-	case 0, LilycoveCity_ContestLobby_EventScript_ChooseContestType
-	case 1, LilycoveCity_ContestLobby_EventScript_ContestInfo
-	case 2, LilycoveCity_ContestLobby_EventScript_CancelEnterContest
-	case MULTI_B_PRESSED, LilycoveCity_ContestLobby_EventScript_CancelEnterContest
+	case 0, ContestLobby_EventScript_ChooseContestType
+	case 1, ContestLobby_EventScript_ContestInfo
+	case 2, ContestLobby_EventScript_CancelEnterContest
+	case MULTI_B_PRESSED, ContestLobby_EventScript_CancelEnterContest
 	end
 
-LilycoveCity_ContestLobby_EventScript_ContestInfo:: @ 81A4FCC
-	message LilycoveCity_ContestLobby_Text_WhichTopic1
+ContestLobby_EventScript_ContestInfo:: @ 81A4FCC
+	message ContestLobby_Text_WhichTopic1
 	waitmessage
 	multichoice 0, 0, MULTI_CONTEST_INFO, FALSE
 	switch VAR_RESULT
-	case 0, LilycoveCity_ContestLobby_EventScript_ExplainContests
-	case 1, LilycoveCity_ContestLobby_EventScript_ExplainContestTypes
-	case 2, LilycoveCity_ContestLobby_EventScript_ExplainContestRanks
-	case 3, LilycoveCity_ContestLobby_EventScript_AskEnterContest
-	case MULTI_B_PRESSED, LilycoveCity_ContestLobby_EventScript_AskEnterContest
+	case 0, ContestLobby_EventScript_ExplainContests
+	case 1, ContestLobby_EventScript_ExplainContestTypes
+	case 2, ContestLobby_EventScript_ExplainContestRanks
+	case 3, ContestLobby_EventScript_AskEnterContest
+	case MULTI_B_PRESSED, ContestLobby_EventScript_AskEnterContest
 	end
 
-LilycoveCity_ContestLobby_EventScript_ExplainContests:: @ 81A5014
-	msgbox LilycoveCity_ContestLobby_Text_ExplainContests, MSGBOX_DEFAULT
-	goto LilycoveCity_ContestLobby_EventScript_ContestInfo
+ContestLobby_EventScript_ExplainContests:: @ 81A5014
+	msgbox ContestLobby_Text_ExplainContests, MSGBOX_DEFAULT
+	goto ContestLobby_EventScript_ContestInfo
 	end
 
-LilycoveCity_ContestLobby_EventScript_ExplainContestTypes:: @ 81A5022
-	msgbox LilycoveCity_ContestLobby_Text_ExplainContestTypes, MSGBOX_DEFAULT
-	goto LilycoveCity_ContestLobby_EventScript_ContestInfo
+ContestLobby_EventScript_ExplainContestTypes:: @ 81A5022
+	msgbox ContestLobby_Text_ExplainContestTypes, MSGBOX_DEFAULT
+	goto ContestLobby_EventScript_ContestInfo
 	end
 
-LilycoveCity_ContestLobby_EventScript_ExplainContestRanks:: @ 81A5030
-	msgbox LilycoveCity_ContestLobby_Text_ExplainContestRanks, MSGBOX_DEFAULT
-	goto LilycoveCity_ContestLobby_EventScript_ContestInfo
+ContestLobby_EventScript_ExplainContestRanks:: @ 81A5030
+	msgbox ContestLobby_Text_ExplainContestRanks, MSGBOX_DEFAULT
+	goto ContestLobby_EventScript_ContestInfo
 	end
 
-LilycoveCity_ContestLobby_EventScript_CancelEnterContest:: @ 81A503E
-	msgbox LilycoveCity_ContestLobby_Text_ParticipateAnotherTime, MSGBOX_DEFAULT
+ContestLobby_EventScript_CancelEnterContest:: @ 81A503E
+	msgbox ContestLobby_Text_ParticipateAnotherTime, MSGBOX_DEFAULT
 	release
 	end
 
-LilycoveCity_ContestLobby_EventScript_ChooseContestMon:: @ 81A5048
-	msgbox LilycoveCity_ContestLobby_Text_EnterWhichPokemon1, MSGBOX_DEFAULT
+ContestLobby_EventScript_ChooseContestMon:: @ 81A5048
+	msgbox ContestLobby_Text_EnterWhichPokemon1, MSGBOX_DEFAULT
 	choosecontestmon
-	goto_if_eq VAR_0x8004, PARTY_NOTHING_CHOSEN, LilycoveCity_ContestLobby_EventScript_ChooseContestType
+	goto_if_eq VAR_0x8004, PARTY_NOTHING_CHOSEN, ContestLobby_EventScript_ChooseContestType
 	special TryEnterContestMon
-	goto_if_eq VAR_RESULT, CANT_ENTER_CONTEST, LilycoveCity_ContestLobby_EventScript_CantEnterLowRank
-	goto_if_eq VAR_RESULT, CAN_ENTER_CONTEST_EQUAL_RANK, LilycoveCity_ContestLobby_EventScript_ConfirmEntry
-	goto_if_eq VAR_RESULT, CAN_ENTER_CONTEST_HIGH_RANK, LilycoveCity_ContestLobby_EventScript_ConfirmEntryAlreadyWon
-	goto_if_eq VAR_RESULT, CANT_ENTER_CONTEST_EGG, LilycoveCity_ContestLobby_EventScript_CantEnterEgg
-	goto_if_eq VAR_RESULT, CANT_ENTER_CONTEST_FAINTED, LilycoveCity_ContestLobby_EventScript_CantEnterFainted
+	goto_if_eq VAR_RESULT, CANT_ENTER_CONTEST, ContestLobby_EventScript_CantEnterLowRank
+	goto_if_eq VAR_RESULT, CAN_ENTER_CONTEST_EQUAL_RANK, ContestLobby_EventScript_ConfirmEntry
+	goto_if_eq VAR_RESULT, CAN_ENTER_CONTEST_HIGH_RANK, ContestLobby_EventScript_ConfirmEntryAlreadyWon
+	goto_if_eq VAR_RESULT, CANT_ENTER_CONTEST_EGG, ContestLobby_EventScript_CantEnterEgg
+	goto_if_eq VAR_RESULT, CANT_ENTER_CONTEST_FAINTED, ContestLobby_EventScript_CantEnterFainted
 	end
 
-LilycoveCity_ContestLobby_EventScript_ChooseContestType:: @ 81A5097
-	message LilycoveCity_ContestLobby_Text_EnterWhichContest1
+ContestLobby_EventScript_ChooseContestType:: @ 81A5097
+	message ContestLobby_Text_EnterWhichContest1
 	waitmessage
 	multichoice 0, 0, MULTI_CONTEST_TYPE, FALSE
 	switch VAR_RESULT
-	case 5, LilycoveCity_ContestLobby_EventScript_CancelEnterContest
-	case MULTI_B_PRESSED, LilycoveCity_ContestLobby_EventScript_CancelEnterContest
+	case 5, ContestLobby_EventScript_CancelEnterContest
+	case MULTI_B_PRESSED, ContestLobby_EventScript_CancelEnterContest
 	copyvar VAR_CONTEST_CATEGORY, VAR_RESULT
-	goto LilycoveCity_ContestLobby_EventScript_ChooseContestMon
+	goto ContestLobby_EventScript_ChooseContestMon
 	end
 
-LilycoveCity_ContestLobby_EventScript_CantEnterLowRank:: @ 81A50C8
-	msgbox LilycoveCity_ContestLobby_Text_MonNotQualifiedForRank, MSGBOX_DEFAULT
-	goto LilycoveCity_ContestLobby_EventScript_ChooseContestMon
+ContestLobby_EventScript_CantEnterLowRank:: @ 81A50C8
+	msgbox ContestLobby_Text_MonNotQualifiedForRank, MSGBOX_DEFAULT
+	goto ContestLobby_EventScript_ChooseContestMon
 	release
 	end
 
-LilycoveCity_ContestLobby_EventScript_ConfirmEntry:: @ 81A50D7
-	msgbox LilycoveCity_ContestLobby_Text_ConfirmContestMon, MSGBOX_YESNO
+ContestLobby_EventScript_ConfirmEntry:: @ 81A50D7
+	msgbox ContestLobby_Text_ConfirmContestMon, MSGBOX_YESNO
 	switch VAR_RESULT
-	case NO, LilycoveCity_ContestLobby_EventScript_ChooseContestMon
-	case YES, LilycoveCity_ContestLobby_EventScript_EnterMon
+	case NO, ContestLobby_EventScript_ChooseContestMon
+	case YES, ContestLobby_EventScript_EnterMon
 	end
 
-LilycoveCity_ContestLobby_EventScript_ConfirmEntryAlreadyWon:: @ 81A50FB
-	msgbox LilycoveCity_ContestLobby_Text_AlreadyWonEnterAnyway, MSGBOX_YESNO
+ContestLobby_EventScript_ConfirmEntryAlreadyWon:: @ 81A50FB
+	msgbox ContestLobby_Text_AlreadyWonEnterAnyway, MSGBOX_YESNO
 	switch VAR_RESULT
-	case NO, LilycoveCity_ContestLobby_EventScript_ChooseContestMon
-	case YES, LilycoveCity_ContestLobby_EventScript_EnterMon
+	case NO, ContestLobby_EventScript_ChooseContestMon
+	case YES, ContestLobby_EventScript_EnterMon
 	end
 
-LilycoveCity_ContestLobby_EventScript_CantEnterEgg:: @ 81A511F
-	msgbox LilycoveCity_ContestLobby_Text_EggCannotTakePart, MSGBOX_DEFAULT
-	goto LilycoveCity_ContestLobby_EventScript_ChooseContestMon
+ContestLobby_EventScript_CantEnterEgg:: @ 81A511F
+	msgbox ContestLobby_Text_EggCannotTakePart, MSGBOX_DEFAULT
+	goto ContestLobby_EventScript_ChooseContestMon
 	release
 	end
 
-LilycoveCity_ContestLobby_EventScript_CantEnterFainted:: @ 81A512E
-	msgbox LilycoveCity_ContestLobby_Text_MonInNoConditionForContest, MSGBOX_DEFAULT
-	goto LilycoveCity_ContestLobby_EventScript_ChooseContestMon
+ContestLobby_EventScript_CantEnterFainted:: @ 81A512E
+	msgbox ContestLobby_Text_MonInNoConditionForContest, MSGBOX_DEFAULT
+	goto ContestLobby_EventScript_ChooseContestMon
 	release
 	end
 
-LilycoveCity_ContestLobby_EventScript_EnterMon:: @ 81A513D
-	msgbox LilycoveCity_ContestLobby_Text_YourMonIsEntryNum4, MSGBOX_DEFAULT
+ContestLobby_EventScript_EnterMon:: @ 81A513D
+	msgbox ContestLobby_Text_YourMonIsEntryNum4, MSGBOX_DEFAULT
 	closemessage
 	releaseall
 	setvar VAR_CONTEST_HALL_STATE, 1

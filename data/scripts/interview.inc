@@ -214,18 +214,18 @@ ContestLobby_EventScript_AlreadyInterviewed:: @ 81AE17E
 	release
 	end
 
-LilycoveCity_ContestLobby_EventScript_TryShowContestReporter:: @ 81AE188
-	goto_if_ne VAR_CONTEST_HALL_STATE, 2, LilycoveCity_ContestLobby_EventScript_DontShowContestReporter
+ContestLobby_EventScript_TryShowContestReporter:: @ 81AE188
+	goto_if_ne VAR_CONTEST_HALL_STATE, 2, ContestLobby_EventScript_DontShowContestReporter
 	setvar VAR_0x8005, TVSHOW_BRAVO_TRAINER_POKEMON_PROFILE
 	special InterviewBefore
-	goto_if_eq VAR_RESULT, TRUE, LilycoveCity_ContestLobby_EventScript_DontShowContestReporter
+	goto_if_eq VAR_RESULT, TRUE, ContestLobby_EventScript_DontShowContestReporter
 	switch VAR_CONTEST_TYPE
-	case 0, LilycoveCity_ContestLobby_EventScript_DontShowContestReporter
+	case 0, ContestLobby_EventScript_DontShowContestReporter
 	case CONTEST_TYPE_NPC_SUPER, ContestLobby_EventScript_ShowFallarborContestReporter
 	case CONTEST_TYPE_NPC_NORMAL, ContestLobby_EventScript_ShowVerdanturfContestReporter
 	case CONTEST_TYPE_NPC_HYPER, ContestLobby_EventScript_ShowSlateportContestReporter
 	case CONTEST_TYPE_NPC_MASTER, ContestLobby_EventScript_ShowLilycoveContestReporter
-	case CONTEST_TYPE_LINK, LilycoveCity_ContestLobby_EventScript_DontShowContestReporter
+	case CONTEST_TYPE_LINK, ContestLobby_EventScript_DontShowContestReporter
 	end
 
 ContestLobby_EventScript_ShowFallarborContestReporter:: @ 81AE1EE
@@ -244,7 +244,7 @@ ContestLobby_EventScript_ShowLilycoveContestReporter:: @ 81AE1FA
 	clearflag FLAG_HIDE_LILYCOVE_CONTEST_HALL_REPORTER
 	return
 
-LilycoveCity_ContestLobby_EventScript_DontShowContestReporter:: @ 81AE1FE
+ContestLobby_EventScript_DontShowContestReporter:: @ 81AE1FE
 	return
 
 BattleTower_Lobby_EventScript_Reporter:: @ 81AE1FF

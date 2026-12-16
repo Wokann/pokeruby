@@ -3,16 +3,16 @@ FallarborTown_ContestLobby_MapScripts:: @ 81539C1
 	.byte 0
 
 FallarborTown_ContestLobby_OnTransition:: @ 81539C7
-	call LilycoveCity_ContestLobby_EventScript_TryShowContestReporter
+	call ContestLobby_EventScript_TryShowContestReporter
 	end
 
 FallarborTown_ContestLobby_EventScript_ContestReceptionist:: @ 81539CD
 	setvar VAR_0x800B, STDSTRING_SUPER
 	setvar VAR_CONTEST_RANK, CONTEST_RANK_SUPER
-	call LilycoveCity_ContestLobby_EventScript_SpeakToContestReceptionist
+	call ContestLobby_EventScript_SpeakToContestReceptionist
 	call FallarborTown_ContestLobby_EventScript_LeadToContestHall
 	special SetContestTrainerGfxIds
-	call LilycoveCity_ContestLobby_EventScript_SetPlayerGfx
+	call ContestLobby_EventScript_SetPlayerGfx
 	setvar VAR_CONTEST_TYPE, CONTEST_TYPE_NPC_SUPER
 	warp MAP_CONTEST_HALL, 7, 5
 	waitstate
@@ -33,7 +33,7 @@ FallarborTown_ContestLobby_EventScript_LeadToContestHall:: @ 81539F8
 	delay 20
 	applywaitmovement LOCALID_CONTEST_LOBBY_RECEPTIONIST, FallarborTown_ContestLobby_Movement_ReceptionistFacePlayer
 	applywaitmovement LOCALID_PLAYER, FallarborTown_ContestLobby_Movement_PlayerApproachReceptionist
-	msgbox LilycoveCity_ContestLobby_Text_ComeThroughHere, MSGBOX_DEFAULT
+	msgbox ContestLobby_Text_ComeThroughHere, MSGBOX_DEFAULT
 	closemessage
 	applymovement LOCALID_CONTEST_LOBBY_RECEPTIONIST, FallarborTown_ContestLobby_Movement_ReceptionistWalkToContestHall
 	applymovement LOCALID_PLAYER, FallarborTown_ContestLobby_Movement_PlayerWalkToContestHall

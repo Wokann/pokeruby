@@ -3,16 +3,16 @@ SlateportCity_ContestLobby_MapScripts:: @ 8155411
 	.byte 0
 
 SlateportCity_ContestLobby_OnTransition:: @ 8155417
-	call LilycoveCity_ContestLobby_EventScript_TryShowContestReporter
+	call ContestLobby_EventScript_TryShowContestReporter
 	end
 
 SlateportCity_ContestLobby_EventScript_ContestReceptionist:: @ 815541D
 	setvar VAR_0x800B, STDSTRING_HYPER
 	setvar VAR_CONTEST_RANK, CONTEST_RANK_HYPER
-	call LilycoveCity_ContestLobby_EventScript_SpeakToContestReceptionist
+	call ContestLobby_EventScript_SpeakToContestReceptionist
 	call SlateportCity_ContestLobby_EventScript_LeadToContestHall
 	special SetContestTrainerGfxIds
-	call LilycoveCity_ContestLobby_EventScript_SetPlayerGfx
+	call ContestLobby_EventScript_SetPlayerGfx
 	setvar VAR_CONTEST_TYPE, CONTEST_TYPE_NPC_HYPER
 	warp MAP_CONTEST_HALL, 7, 5
 	waitstate
@@ -33,7 +33,7 @@ SlateportCity_ContestLobby_EventScript_LeadToContestHall:: @ 8155448
 	delay 20
 	applywaitmovement LOCALID_CONTEST_LOBBY_RECEPTIONIST, SlateportCity_ContestLobby_Movement_ReceptionistFacePlayer
 	applywaitmovement LOCALID_PLAYER, SlateportCity_ContestLobby_Movement_PlayerApproachReceptionist
-	msgbox LilycoveCity_ContestLobby_Text_ComeThroughHere, MSGBOX_DEFAULT
+	msgbox ContestLobby_Text_ComeThroughHere, MSGBOX_DEFAULT
 	closemessage
 	applymovement LOCALID_CONTEST_LOBBY_RECEPTIONIST, SlateportCity_ContestLobby_Movement_ReceptionistWalkToContestHall
 	applymovement LOCALID_PLAYER, SlateportCity_ContestLobby_Movement_PlayerWalkToContestHall

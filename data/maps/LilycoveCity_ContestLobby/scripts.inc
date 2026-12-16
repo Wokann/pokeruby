@@ -4,7 +4,7 @@ LilycoveCity_ContestLobby_MapScripts:: @ 8158866
 	.byte 0
 
 LilycoveCity_ContestLobby_OnTransition:: @ 8158871
-	call LilycoveCity_ContestLobby_EventScript_TryShowContestReporter
+	call ContestLobby_EventScript_TryShowContestReporter
 	end
 
 LilycoveCity_ContestLobby_OnFrame:: @ 8158877
@@ -326,7 +326,7 @@ LilycoveCity_ContestLobby_EventScript_ExplainLinkContest:: @ 8158C27
 	end
 
 LilycoveCity_ContestLobby_EventScript_CancelEnterLinkContest:: @ 8158C35
-	msgbox LilycoveCity_ContestLobby_Text_ParticipateAnotherTime, MSGBOX_DEFAULT
+	msgbox ContestLobby_Text_ParticipateAnotherTime, MSGBOX_DEFAULT
 	releaseall
 	clearflag FLAG_TEMP_3
 	end
@@ -345,23 +345,23 @@ LilycoveCity_ContestLobby_EventScript_ChooseLinkContestMon:: @ 8158C42
 	end
 
 LilycoveCity_ContestLobby_EventScript_LinkCantEnterLowRank:: @ 8158C96
-	msgbox LilycoveCity_ContestLobby_Text_MonNotQualifiedForRank, MSGBOX_DEFAULT
+	msgbox ContestLobby_Text_MonNotQualifiedForRank, MSGBOX_DEFAULT
 	goto LilycoveCity_ContestLobby_EventScript_ChooseLinkContestMon
 	end
 
 LilycoveCity_ContestLobby_EventScript_LinkCantEnterEgg:: @ 8158CA4
-	msgbox LilycoveCity_ContestLobby_Text_EggCannotTakePart, MSGBOX_DEFAULT
+	msgbox ContestLobby_Text_EggCannotTakePart, MSGBOX_DEFAULT
 	goto LilycoveCity_ContestLobby_EventScript_ChooseLinkContestMon
 	end
 
 LilycoveCity_ContestLobby_EventScript_LinkCantEnterFainted:: @ 8158CB2
-	msgbox LilycoveCity_ContestLobby_Text_MonInNoConditionForContest, MSGBOX_DEFAULT
+	msgbox ContestLobby_Text_MonInNoConditionForContest, MSGBOX_DEFAULT
 	goto LilycoveCity_ContestLobby_EventScript_ChooseLinkContestMon
 	end
 
 LilycoveCity_ContestLobby_EventScript_EnterMonForLinkContest:: @ 8158CC0
 	copyvar VAR_0x8008, VAR_0x8004
-	message LilycoveCity_ContestLobby_Text_ConfirmContestMon
+	message ContestLobby_Text_ConfirmContestMon
 	waitmessage
 	yesnobox 20, 8
 	switch VAR_RESULT
@@ -470,7 +470,7 @@ LilycoveCity_ContestLobby_EventScript_LeadToLinkContestHall:: @ 8158E0B
 	delay 20
 	applywaitmovement LOCALID_CONTEST_LOBBY_LINK_RECEPTIONIST, LilycoveCity_ContestLobby_Movement_LinkReceptionistFacePlayer
 	applywaitmovement LOCALID_PLAYER, LilycoveCity_ContestLobby_Movement_PlayerApproachLinkReceptionist
-	messageautoscroll LilycoveCity_ContestLobby_Text_ComeThroughHere
+	messageautoscroll ContestLobby_Text_ComeThroughHere
 	waitmessage
 	delay 20
 	closemessage
@@ -531,10 +531,10 @@ LilycoveCity_ContestLobby_EventScript_ContestReceptionist:: @ 8158EB0
 	goto_if_eq VAR_RESULT, TRUE, LilycoveCity_ContestLobby_EventScript_SetDebug
 	setvar VAR_0x800B, STDSTRING_MASTER
 	setvar VAR_CONTEST_RANK, CONTEST_RANK_MASTER
-	call LilycoveCity_ContestLobby_EventScript_SpeakToContestReceptionist
+	call ContestLobby_EventScript_SpeakToContestReceptionist
 	call LilycoveCity_ContestLobby_EventScript_LeadToContestHall
 	special SetContestTrainerGfxIds
-	call LilycoveCity_ContestLobby_EventScript_SetPlayerGfx
+	call ContestLobby_EventScript_SetPlayerGfx
 	setvar VAR_CONTEST_TYPE, CONTEST_TYPE_NPC_MASTER
 	call LilycoveCity_ContestLobby_EventScript_WarpToContestHall
 	waitstate
@@ -599,7 +599,7 @@ LilycoveCity_ContestLobby_EventScript_LeadToContestHall:: @ 8158F86
 	delay 20
 	applywaitmovement LOCALID_CONTEST_LOBBY_RECEPTIONIST, LilycoveCity_ContestLobby_Movement_ReceptionistFacePlayer
 	applywaitmovement LOCALID_PLAYER, LilycoveCity_ContestLobby_Movement_PlayerApproachReceptionist
-	msgbox LilycoveCity_ContestLobby_Text_ComeThroughHere, MSGBOX_DEFAULT
+	msgbox ContestLobby_Text_ComeThroughHere, MSGBOX_DEFAULT
 	closemessage
 	applymovement LOCALID_CONTEST_LOBBY_RECEPTIONIST, LilycoveCity_ContestLobby_Movement_ReceptionistWalkToContestHall
 	applymovement LOCALID_PLAYER, LilycoveCity_ContestLobby_Movement_PlayerWalkToContestHall

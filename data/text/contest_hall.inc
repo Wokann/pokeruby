@@ -3,14 +3,14 @@ ContestLobby_Text_ContestReception:: @ 81A5DFC
 	.string "We're accepting registrations for\n"
 	.string "{STR_VAR_1} Rank POKéMON CONTESTS.$"
 
-LilycoveCity_ContestLobby_Text_EnterContest1: @ 81A5E46
+ContestLobby_Text_EnterContest1: @ 81A5E46
 	.string "Would you like to enter your POKéMON\n"
 	.string "in our CONTESTS?$"
 
-LilycoveCity_ContestLobby_Text_WhichTopic1: @ 81A5E7C
+ContestLobby_Text_WhichTopic1: @ 81A5E7C
 	.string "Which topic would you like?$"
 
-LilycoveCity_ContestLobby_Text_ExplainContests: @ 81A5E98
+ContestLobby_Text_ExplainContests: @ 81A5E98
 	.string "A POKéMON CONTEST involves four\n"
 	.string "TRAINERS entering one POKéMON each\l"
 	.string "in competitive judging.\p"
@@ -29,14 +29,14 @@ LilycoveCity_ContestLobby_Text_ExplainContests: @ 81A5E98
 	.string "The POKéMON garnering the highest\n"
 	.string "score is declared the winner.$"
 
-LilycoveCity_ContestLobby_Text_ExplainContestTypes: @ 81A609B
+ContestLobby_Text_ExplainContestTypes: @ 81A609B
 	.string "There are five kinds of CONTESTS.\p"
 	.string "COOL, BEAUTY, CUTE, SMART, and\n"
 	.string "TOUGH are the five categories.\p"
 	.string "Choose the CONTEST that is right for\n"
 	.string "the POKéMON you plan to enter.$"
 
-LilycoveCity_ContestLobby_Text_ExplainContestRanks: @ 81A613F
+ContestLobby_Text_ExplainContestRanks: @ 81A613F
 	.string "There are four ranks of POKéMON\n"
 	.string "CONTESTS.\p"
 	.string "NORMAL, SUPER, HYPER and MASTER\n"
@@ -54,7 +54,7 @@ LilycoveCity_ContestLobby_Text_ExplainContestRanks: @ 81A613F
 	.string "may compete in the MASTER Rank as\l"
 	.string "often as its TRAINER wants.$"
 
-LilycoveCity_ContestLobby_Text_EnterWhichPokemon1: @ 81A6319
+ContestLobby_Text_EnterWhichPokemon1: @ 81A6319
 	.string "Which POKéMON would you like to enter?$"
 
 ContestLobby_Text_GetContestPassInVerdanturf:: @ 81A6340
@@ -96,49 +96,49 @@ ContestLobby_Text_ComeBackToEnterContest:: @ 81A65EA
 	.string "Please visit whenever you would like\n"
 	.string "to enter a CONTEST.$"
 
-LilycoveCity_ContestLobby_Text_EnterWhichContest1: @ 81A6623
+ContestLobby_Text_EnterWhichContest1: @ 81A6623
 	.string "Which CONTEST would you like to enter?$"
 
-LilycoveCity_ContestLobby_Text_MonNotQualifiedForRank: @ 81A664A
+ContestLobby_Text_MonNotQualifiedForRank: @ 81A664A
 	.string "I'm terribly sorry, but your POKéMON\n"
 	.string "is not qualified to compete at this\l"
 	.string "Rank yet...$"
 
-LilycoveCity_ContestLobby_Text_EggCannotTakePart: @ 81A669F
+ContestLobby_Text_EggCannotTakePart: @ 81A669F
 	.string "I'm sorry, but an EGG cannot take part\n"
 	.string "in a POKéMON CONTEST.$"
 
-LilycoveCity_ContestLobby_Text_MonInNoConditionForContest: @ 81A66DC
+ContestLobby_Text_MonInNoConditionForContest: @ 81A66DC
 	.string "Your POKéMON appears to be in no\n"
 	.string "condition to take part in a CONTEST...$"
 
-LilycoveCity_ContestLobby_Text_AlreadyWonEnterAnyway: @ 81A6724
+ContestLobby_Text_AlreadyWonEnterAnyway: @ 81A6724
 	.string "Oh, but that RIBBON...\p"
 	.string "Your POKéMON has won this CONTEST\n"
 	.string "before, hasn't it?\p"
 	.string "Would you like to enter it in this\n"
 	.string "CONTEST anyway?$"
 
-LilycoveCity_ContestLobby_Text_ConfirmContestMon: @ 81A67A3
+ContestLobby_Text_ConfirmContestMon: @ 81A67A3
 	.string "Is that your CONTEST POKéMON?$"
 
-LilycoveCity_ContestLobby_Text_YourMonIsEntryNum4: @ 81A67C1
+ContestLobby_Text_YourMonIsEntryNum4: @ 81A67C1
 	.string "Okay, your POKéMON will be entered\n"
 	.string "in this CONTEST.\p"
 	.string "Your POKéMON is Entry No. 4.\n"
 	.string "The CONTEST will begin shortly.$"
 
-LilycoveCity_ContestLobby_Text_ComeThroughHere: @ 81A6832
+ContestLobby_Text_ComeThroughHere: @ 81A6832
 	.string "Please come in through here.\n"
 	.string "Good luck!$"
 
-LilycoveCity_ContestLobby_Text_PokemonWonWeHavePrize: @ 81A685A
+ContestLobby_Text_PokemonWonWeHavePrize: @ 81A685A
 	.string "Congratulations! Your POKéMON is the\n"
 	.string "CONTEST winner!\p"
 	.string "We have your prize right here.\n"
 	.string "Please, right this way!$"
 
-LilycoveCity_ContestLobby_Text_ComeBackForPrizeLater: @ 81A68C6
+ContestLobby_Text_ComeBackForPrizeLater: @ 81A68C6
 	.string "Please come back for your prize\n"
 	.string "later on.$"
 
