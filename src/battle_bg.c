@@ -23,35 +23,72 @@
 #include "constants/trainers.h"
 #include "constants/rgb.h"
 
-static const struct OamData sVsLetter_V_OamData = {
-    .affineMode = ST_OAM_AFFINE_DOUBLE,
-    .size = SPRITE_SIZE(64x64)
+struct BattleBackground
+{
+    const void *tileset;
+    const void *tilemap;
+    const void *entryTileset;
+    const void *entryTilemap;
+    const void *palette;
 };
 
-static const struct OamData sVsLetter_S_OamData = {
+// .rodata
+static const struct OamData sVsLetter_V_OamData =
+{
+    .y = 0,
     .affineMode = ST_OAM_AFFINE_DOUBLE,
+    .objMode = ST_OAM_OBJ_NORMAL,
+    .mosaic = FALSE,
+    .bpp = ST_OAM_4BPP,
+    .shape = SPRITE_SHAPE(64x64),
+    .x = 0,
+    .matrixNum = 0,
     .size = SPRITE_SIZE(64x64),
-    .tileNum = 64
+    .tileNum = 0,
+    .priority = 0,
+    .paletteNum = 0,
+    .affineParam = 0,
 };
 
-static const union AffineAnimCmd sVsLetterAffineAnimCmds0[] = {
-    AFFINEANIMCMD_FRAME(0x80, 0x80, 0, 0),
-    AFFINEANIMCMD_END
+static const struct OamData sVsLetter_S_OamData =
+{
+    .y = 0,
+    .affineMode = ST_OAM_AFFINE_DOUBLE,
+    .objMode = ST_OAM_OBJ_NORMAL,
+    .mosaic = FALSE,
+    .bpp = ST_OAM_4BPP,
+    .shape = SPRITE_SHAPE(64x64),
+    .x = 0,
+    .matrixNum = 0,
+    .size = SPRITE_SIZE(64x64),
+    .tileNum = 64,
+    .priority = 0,
+    .paletteNum = 0,
+    .affineParam = 0,
 };
 
-static const union AffineAnimCmd sVsLetterAffineAnimCmds1[] = {
-    AFFINEANIMCMD_FRAME(0x80, 0x80, 0, 0),
-    AFFINEANIMCMD_FRAME(0x18, 0x18, 0, -128),
-    AFFINEANIMCMD_FRAME(0x18, 0x18, 0, -128),
-    AFFINEANIMCMD_END
+static const union AffineAnimCmd sVsLetterAffineAnimCmds0[] =
+{
+    AFFINEANIMCMD_FRAME(0x0080, 0x0080, 0x00, 0x00),
+    AFFINEANIMCMD_END,
 };
 
-static const union AffineAnimCmd *const sVsLetterAffineAnimTable[] = {
+static const union AffineAnimCmd sVsLetterAffineAnimCmds1[] =
+{
+    AFFINEANIMCMD_FRAME(0x0080, 0x0080, 0x00, 0x00),
+    AFFINEANIMCMD_FRAME(0x0018, 0x0018, 0x00, 0x80),
+    AFFINEANIMCMD_FRAME(0x0018, 0x0018, 0x00, 0x80),
+    AFFINEANIMCMD_END,
+};
+
+static const union AffineAnimCmd *const sVsLetterAffineAnimTable[] =
+{
     sVsLetterAffineAnimCmds0,
-    sVsLetterAffineAnimCmds1
+    sVsLetterAffineAnimCmds1,
 };
 
-static const struct SpriteTemplate sVsLetter_V_SpriteTemplate = {
+static const struct SpriteTemplate sVsLetter_V_SpriteTemplate =
+{
     .tileTag = TAG_VS_LETTERS,
     .paletteTag = TAG_VS_LETTERS,
     .oam = &sVsLetter_V_OamData,
@@ -61,7 +98,8 @@ static const struct SpriteTemplate sVsLetter_V_SpriteTemplate = {
     .callback = SpriteCB_VsLetterDummy
 };
 
-static const struct SpriteTemplate sVsLetter_S_SpriteTemplate = {
+static const struct SpriteTemplate sVsLetter_S_SpriteTemplate =
+{
     .tileTag = TAG_VS_LETTERS,
     .paletteTag = TAG_VS_LETTERS,
     .oam = &sVsLetter_S_OamData,
@@ -71,18 +109,9 @@ static const struct SpriteTemplate sVsLetter_S_SpriteTemplate = {
     .callback = SpriteCB_VsLetterDummy
 };
 
-
-static const struct CompressedSpriteSheet sVsLettersSpriteSheet = {
-    gVsLettersGfx, 4096, TAG_VS_LETTERS
-};
-
-struct BattleBackground
+static const struct CompressedSpriteSheet sVsLettersSpriteSheet =
 {
-    const void *tileset;
-    const void *tilemap;
-    const void *entryTileset;
-    const void *entryTilemap;
-    const void *palette;
+    gVsLettersGfx, 0x1000, TAG_VS_LETTERS
 };
 
 static const struct BattleBackground sBattleEnvironmentTable[] =
