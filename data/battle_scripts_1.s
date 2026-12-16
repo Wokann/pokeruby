@@ -295,17 +295,17 @@ BattleScript_MoveEnd:: @ 81D6F62
 	moveendall
 	end
 
-BattleScript_MakeMoveMissed: @ 81D6F6C
+BattleScript_MakeMoveMissed:: @ 81D6F6C
 	orbyte gMoveResultFlags, MOVE_RESULT_MISSED
 
-BattleScript_PrintMoveMissed: @ 81D6F72
+BattleScript_PrintMoveMissed:: @ 81D6F72
 	attackstring
 	ppreduce
 
 BattleScript_MoveMissedPause:: @ 81D6F74
 	pause B_WAIT_TIME_SHORT
 
-BattleScript_MoveMissed: @ 81D6F77
+BattleScript_MoveMissed:: @ 81D6F77
 	effectivenesssound
 	resultmessage
 	waitmessage B_WAIT_TIME_LONG
@@ -3038,6 +3038,8 @@ BattleScript_LocalTrainerBattleWon:: @ 81D8DBE
 	trainerslidein B_SIDE_OPPONENT
 	waitstate
 	printstring STRINGID_TRAINER1LOSETEXT
+
+BattleScript_LocalBattleWonReward::
 	getmoneyreward
 	printstring STRINGID_PLAYERGOTMONEY
 	waitmessage B_WAIT_TIME_LONG
@@ -3051,12 +3053,14 @@ BattleScript_LocalBattleLost:: @ 81D8DD1
 	jumpifbattletype BATTLE_TYPE_BATTLE_TOWER, BattleScript_LocalBattleLostEnd
 	jumpifbattletype BATTLE_TYPE_EREADER_TRAINER, BattleScript_LocalBattleLostEnd
 	jumpifhalfword CMP_EQUAL, gTrainerBattleOpponent_A, TRAINER_SECRET_BASE, BattleScript_LocalBattleLostEnd
+
+BattleScript_LocalBattleLostPrintWhiteOut::
 	printstring STRINGID_PLAYERWHITEOUT
 	waitmessage B_WAIT_TIME_LONG
 	printstring STRINGID_PLAYERWHITEOUT2
 	waitmessage B_WAIT_TIME_LONG
 
-BattleScript_LocalBattleLostEnd: @ 81D8E01
+BattleScript_LocalBattleLostEnd:: @ 81D8E01
 	end2
 
 BattleScript_LinkBattleWonOrLost:: @ 81D8E02
@@ -3288,7 +3292,7 @@ BattleScript_SideStatusWoreOff:: @ 81D9030
 	waitmessage B_WAIT_TIME_LONG
 	end2
 
-BattleScript_SafeguardProtected: @ 81D9037
+BattleScript_SafeguardProtected:: @ 81D9037
 	pause B_WAIT_TIME_SHORT
 	printstring STRINGID_PKMNUSEDSAFEGUARD
 	waitmessage B_WAIT_TIME_LONG
@@ -4027,10 +4031,10 @@ BattleScript_ShedSkinActivates:: @ 81D9758
 	updatestatusicon BS_ATTACKER
 	end3
 
-BattleScript_WeatherFormChanges: @ 81D9761
+BattleScript_WeatherFormChanges:: @ 81D9761
 	setbyte sBATTLER, 0
 
-BattleScript_WeatherFormChangesLoop: @ 81D9767
+BattleScript_WeatherFormChangesLoop:: @ 81D9767
 	trycastformdatachange
 	addbyte sBATTLER, 1
 	jumpifbytenotequal sBATTLER, gBattlersCount, BattleScript_WeatherFormChangesLoop
@@ -4189,7 +4193,7 @@ BattleScript_FlinchPrevention:: @ 81D98D7
 	waitmessage B_WAIT_TIME_LONG
 	goto BattleScript_MoveEnd
 
-BattleScript_OwnTempoPrevents: @ 81D98E5
+BattleScript_OwnTempoPrevents:: @ 81D98E5
 	pause B_WAIT_TIME_SHORT
 	printstring STRINGID_PKMNPREVENTSCONFUSIONWITH
 	waitmessage B_WAIT_TIME_LONG

@@ -47,16 +47,16 @@ gBattlescriptsForSafariActions:: @ 81D9E98
 	.4byte BattleScript_ActionThrowPokeblock
 	.4byte BattleScript_ActionWallyThrow
 
-BattleScript_BallThrow: @ 81D9EA8
+BattleScript_BallThrow:: @ 81D9EA8
 	jumpifhalfword CMP_COMMON_BITS, gBattleTypeFlags, BATTLE_TYPE_WALLY_TUTORIAL, BattleScript_BallThrowByWally
 	printstring STRINGID_PLAYERUSEDITEM
 	handleballthrow
 
-BattleScript_BallThrowByWally: @ 81D9EB8
+BattleScript_BallThrowByWally:: @ 81D9EB8
 	printstring STRINGID_WALLYUSEDITEM
 	handleballthrow
 
-BattleScript_SafariBallThrow: @ 81D9EBC
+BattleScript_SafariBallThrow:: @ 81D9EBC
 	printstring STRINGID_PLAYERUSEDITEM
 	updatestatusicon BS_ATTACKER
 	handleballthrow
@@ -164,7 +164,7 @@ BattleScript_OpponentUsesGuardSpec: @ 81D9FBB
 	moveendcase MOVEEND_MIRROR_MOVE
 	finishaction
 
-BattleScript_RunByUsingItem: @ 81D9FDA
+BattleScript_RunByUsingItem:: @ 81D9FDA
 	playse SE_FLEE
 	setbyte gBattleOutcome, B_OUTCOME_RAN
 	finishturn
