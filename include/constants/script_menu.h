@@ -61,10 +61,10 @@
 #define MULTI_HOWS_FISHING                 50
 #define MULTI_EXIT_51                      51
 #define MULTI_SSTIDAL_SLATEPORT_WITH_BATTLE_TOWER 52
-#define MULTI_SSTIDAL_BATTLE_TOWER          53
+#define MULTI_SSTIDAL_BATTLE_TOWER         53
 #define MULTI_RIGHTLEFT                    54
 #define MULTI_GAME_CORNER_TMS              55
-#define MULTI_SSTIDAL_LILYCOVE              56
+#define MULTI_SSTIDAL_LILYCOVE             56
 #define MULTI_FLOORS                       57
 #define MULTI_SHARDS_R                     58
 #define MULTI_SHARDS_Y                     59
