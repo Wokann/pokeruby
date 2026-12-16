@@ -297,40 +297,39 @@ void AnimTask_StatsChange(u8 taskId)
     s16 animStatId = 0;
     bool16 sharply = FALSE;
 
-    // Ruby's single-stat bases already include the first stat (STAT_ATK).
     switch (gBattleAnimationInfo->animArg)
     {
-    case STAT_ANIM_PLUS1:                             goesDown = FALSE;  animStatId = STAT_ANIM_PAL_ATK;        break;
-    case STAT_ANIM_PLUS1 + STAT_DEF - STAT_ATK:       goesDown = FALSE;  animStatId = STAT_ANIM_PAL_DEF;        break;
-    case STAT_ANIM_PLUS1 + STAT_SPEED - STAT_ATK:     goesDown = FALSE;  animStatId = STAT_ANIM_PAL_SPEED;      break;
-    case STAT_ANIM_PLUS1 + STAT_SPATK - STAT_ATK:     goesDown = FALSE;  animStatId = STAT_ANIM_PAL_SPATK;      break;
-    case STAT_ANIM_PLUS1 + STAT_SPDEF - STAT_ATK:     goesDown = FALSE;  animStatId = STAT_ANIM_PAL_SPDEF;      break;
-    case STAT_ANIM_PLUS1 + STAT_ACC - STAT_ATK:       goesDown = FALSE;  animStatId = STAT_ANIM_PAL_ACC;        break;
-    case STAT_ANIM_PLUS1 + STAT_EVASION - STAT_ATK:   goesDown = FALSE;  animStatId = STAT_ANIM_PAL_EVASION;    break;
+    case STAT_ANIM_PLUS1 + STAT_ATK:     goesDown = FALSE;  animStatId = STAT_ANIM_PAL_ATK;      break;
+    case STAT_ANIM_PLUS1 + STAT_DEF:     goesDown = FALSE;  animStatId = STAT_ANIM_PAL_DEF;      break;
+    case STAT_ANIM_PLUS1 + STAT_SPEED:   goesDown = FALSE;  animStatId = STAT_ANIM_PAL_SPEED;    break;
+    case STAT_ANIM_PLUS1 + STAT_SPATK:   goesDown = FALSE;  animStatId = STAT_ANIM_PAL_SPATK;    break;
+    case STAT_ANIM_PLUS1 + STAT_SPDEF:   goesDown = FALSE;  animStatId = STAT_ANIM_PAL_SPDEF;    break;
+    case STAT_ANIM_PLUS1 + STAT_ACC:     goesDown = FALSE;  animStatId = STAT_ANIM_PAL_ACC;      break;
+    case STAT_ANIM_PLUS1 + STAT_EVASION: goesDown = FALSE;  animStatId = STAT_ANIM_PAL_EVASION;  break;
 
-    case STAT_ANIM_MINUS1:                            goesDown = TRUE;   animStatId = STAT_ANIM_PAL_ATK;        break;
-    case STAT_ANIM_MINUS1 + STAT_DEF - STAT_ATK:      goesDown = TRUE;   animStatId = STAT_ANIM_PAL_DEF;        break;
-    case STAT_ANIM_MINUS1 + STAT_SPEED - STAT_ATK:    goesDown = TRUE;   animStatId = STAT_ANIM_PAL_SPEED;      break;
-    case STAT_ANIM_MINUS1 + STAT_SPATK - STAT_ATK:    goesDown = TRUE;   animStatId = STAT_ANIM_PAL_SPATK;      break;
-    case STAT_ANIM_MINUS1 + STAT_SPDEF - STAT_ATK:    goesDown = TRUE;   animStatId = STAT_ANIM_PAL_SPDEF;      break;
-    case STAT_ANIM_MINUS1 + STAT_ACC - STAT_ATK:      goesDown = TRUE;   animStatId = STAT_ANIM_PAL_ACC;        break;
-    case STAT_ANIM_MINUS1 + STAT_EVASION - STAT_ATK:  goesDown = TRUE;   animStatId = STAT_ANIM_PAL_EVASION;    break;
+    case STAT_ANIM_MINUS1 + STAT_ATK:     goesDown = TRUE;  animStatId = STAT_ANIM_PAL_ATK;      break;
+    case STAT_ANIM_MINUS1 + STAT_DEF:     goesDown = TRUE;  animStatId = STAT_ANIM_PAL_DEF;      break;
+    case STAT_ANIM_MINUS1 + STAT_SPEED:   goesDown = TRUE;  animStatId = STAT_ANIM_PAL_SPEED;    break;
+    case STAT_ANIM_MINUS1 + STAT_SPATK:   goesDown = TRUE;  animStatId = STAT_ANIM_PAL_SPATK;    break;
+    case STAT_ANIM_MINUS1 + STAT_SPDEF:   goesDown = TRUE;  animStatId = STAT_ANIM_PAL_SPDEF;    break;
+    case STAT_ANIM_MINUS1 + STAT_ACC:     goesDown = TRUE;  animStatId = STAT_ANIM_PAL_ACC;      break;
+    case STAT_ANIM_MINUS1 + STAT_EVASION: goesDown = TRUE;  animStatId = STAT_ANIM_PAL_EVASION;  break;
 
-    case STAT_ANIM_PLUS2:                             goesDown = FALSE;  animStatId = STAT_ANIM_PAL_ATK;        sharply = TRUE;  break;
-    case STAT_ANIM_PLUS2 + STAT_DEF - STAT_ATK:       goesDown = FALSE;  animStatId = STAT_ANIM_PAL_DEF;        sharply = TRUE;  break;
-    case STAT_ANIM_PLUS2 + STAT_SPEED - STAT_ATK:     goesDown = FALSE;  animStatId = STAT_ANIM_PAL_SPEED;      sharply = TRUE;  break;
-    case STAT_ANIM_PLUS2 + STAT_SPATK - STAT_ATK:     goesDown = FALSE;  animStatId = STAT_ANIM_PAL_SPATK;      sharply = TRUE;  break;
-    case STAT_ANIM_PLUS2 + STAT_SPDEF - STAT_ATK:     goesDown = FALSE;  animStatId = STAT_ANIM_PAL_SPDEF;      sharply = TRUE;  break;
-    case STAT_ANIM_PLUS2 + STAT_ACC - STAT_ATK:       goesDown = FALSE;  animStatId = STAT_ANIM_PAL_ACC;        sharply = TRUE;  break;
-    case STAT_ANIM_PLUS2 + STAT_EVASION - STAT_ATK:   goesDown = FALSE;  animStatId = STAT_ANIM_PAL_EVASION;    sharply = TRUE;  break;
+    case STAT_ANIM_PLUS2 + STAT_ATK:     goesDown = FALSE;  animStatId = STAT_ANIM_PAL_ATK;      sharply = TRUE;  break;
+    case STAT_ANIM_PLUS2 + STAT_DEF:     goesDown = FALSE;  animStatId = STAT_ANIM_PAL_DEF;      sharply = TRUE;  break;
+    case STAT_ANIM_PLUS2 + STAT_SPEED:   goesDown = FALSE;  animStatId = STAT_ANIM_PAL_SPEED;    sharply = TRUE;  break;
+    case STAT_ANIM_PLUS2 + STAT_SPATK:   goesDown = FALSE;  animStatId = STAT_ANIM_PAL_SPATK;    sharply = TRUE;  break;
+    case STAT_ANIM_PLUS2 + STAT_SPDEF:   goesDown = FALSE;  animStatId = STAT_ANIM_PAL_SPDEF;    sharply = TRUE;  break;
+    case STAT_ANIM_PLUS2 + STAT_ACC:     goesDown = FALSE;  animStatId = STAT_ANIM_PAL_ACC;      sharply = TRUE;  break;
+    case STAT_ANIM_PLUS2 + STAT_EVASION: goesDown = FALSE;  animStatId = STAT_ANIM_PAL_EVASION;  sharply = TRUE;  break;
 
-    case STAT_ANIM_MINUS2:                            goesDown = TRUE;   animStatId = STAT_ANIM_PAL_ATK;        sharply = TRUE;  break;
-    case STAT_ANIM_MINUS2 + STAT_DEF - STAT_ATK:      goesDown = TRUE;   animStatId = STAT_ANIM_PAL_DEF;        sharply = TRUE;  break;
-    case STAT_ANIM_MINUS2 + STAT_SPEED - STAT_ATK:    goesDown = TRUE;   animStatId = STAT_ANIM_PAL_SPEED;      sharply = TRUE;  break;
-    case STAT_ANIM_MINUS2 + STAT_SPATK - STAT_ATK:    goesDown = TRUE;   animStatId = STAT_ANIM_PAL_SPATK;      sharply = TRUE;  break;
-    case STAT_ANIM_MINUS2 + STAT_SPDEF - STAT_ATK:    goesDown = TRUE;   animStatId = STAT_ANIM_PAL_SPDEF;      sharply = TRUE;  break;
-    case STAT_ANIM_MINUS2 + STAT_ACC - STAT_ATK:      goesDown = TRUE;   animStatId = STAT_ANIM_PAL_ACC;        sharply = TRUE;  break;
-    case STAT_ANIM_MINUS2 + STAT_EVASION - STAT_ATK:  goesDown = TRUE;   animStatId = STAT_ANIM_PAL_EVASION;    sharply = TRUE;  break;
+    case STAT_ANIM_MINUS2 + STAT_ATK:     goesDown = TRUE;  animStatId = STAT_ANIM_PAL_ATK;      sharply = TRUE;  break;
+    case STAT_ANIM_MINUS2 + STAT_DEF:     goesDown = TRUE;  animStatId = STAT_ANIM_PAL_DEF;      sharply = TRUE;  break;
+    case STAT_ANIM_MINUS2 + STAT_SPEED:   goesDown = TRUE;  animStatId = STAT_ANIM_PAL_SPEED;    sharply = TRUE;  break;
+    case STAT_ANIM_MINUS2 + STAT_SPATK:   goesDown = TRUE;  animStatId = STAT_ANIM_PAL_SPATK;    sharply = TRUE;  break;
+    case STAT_ANIM_MINUS2 + STAT_SPDEF:   goesDown = TRUE;  animStatId = STAT_ANIM_PAL_SPDEF;    sharply = TRUE;  break;
+    case STAT_ANIM_MINUS2 + STAT_ACC:     goesDown = TRUE;  animStatId = STAT_ANIM_PAL_ACC;      sharply = TRUE;  break;
+    case STAT_ANIM_MINUS2 + STAT_EVASION: goesDown = TRUE;  animStatId = STAT_ANIM_PAL_EVASION;  sharply = TRUE;  break;
 
     case STAT_ANIM_MULTIPLE_PLUS1:                    goesDown = FALSE;  animStatId = STAT_ANIM_PAL_MULTIPLE;   sharply = FALSE;  break;
     case STAT_ANIM_MULTIPLE_PLUS2:                    goesDown = FALSE;  animStatId = STAT_ANIM_PAL_MULTIPLE;   sharply = TRUE;  break;

@@ -5420,7 +5420,7 @@ void HandleAction_UseItem(void)
                     gBattleTextBuff1[2]++;
                 }
 
-                gBattleStruct->animArg1 = gBattleTextBuff1[2] + 14;
+                gBattleStruct->animArg1 = gBattleTextBuff1[2] + STAT_ANIM_PLUS1;
                 gBattleStruct->animArg2 = 0;
             }
             break;
