@@ -253,7 +253,7 @@ enum BattleScriptOpcode
     B_SCR_OP_FINISHTURN,
 };
 
-// The following correspond to the struct members of BattleStruct by adding their offset in gSharedMem
+// Offsets in gSharedMem refer to BattleStruct members except for the two reshow states in ewram.h.
 #define sB_ANIM_TURN                 (gSharedMem + 0x16002) // animTurn
 #define sBATTLER                     (gSharedMem + 0x16003) // battler
 #define sMOVEEND_STATE               (gSharedMem + 0x1600C) // moveendState
@@ -269,11 +269,16 @@ enum BattleScriptOpcode
 #define sB_ANIM_TARGETS_HIT          (gSharedMem + 0x160A1) // animTargetsHit
 #define sB_ANIM_ARG1                 (gSharedMem + 0x160A4) // animArg1
 #define sB_ANIM_ARG2                 (gSharedMem + 0x160A5) // animArg2
+#define sPURSUIT_DOUBLES_ATTACKER    (gSharedMem + 0x160A7) // pursuitDoublesAttacker
+#define sMULTIPLAYER_ID              (gSharedMem + 0x160CB) // multiplayerId
 #define sSTAT_ANIM_PLAYED            (gSharedMem + 0x160DC) // statAnimPlayed
 #define sTRIPLE_KICK_POWER           (gSharedMem + 0x160DE) // tripleKickPower
 #define sMULTIHIT_STRING             (gSharedMem + 0x160E0) // multihitString
 #define sBATTLER_WITH_ABILITY        (gSharedMem + 0x160F8) // battlerWithAbility
+#define sLVLUP_HP                    (gSharedMem + 0x160FA) // levelUpHP
 #define sMULTIHIT_EFFECT             (gSharedMem + 0x16112) // multihitMoveEffect
+#define sRESHOW_HELPER_STATE         (gSharedMem + 0x1FFFE) // gReshowHelperState
+#define sRESHOW_MAIN_STATE           (gSharedMem + 0x1FFFF) // gReshowMainState
 
 // Array entries for battle communication
 #define MULTIUSE_STATE          0
