@@ -375,30 +375,30 @@ ContestHall_EventScript_SetExitWarp:: @ 815FB64
 
 ContestHall_EventScript_SetExitWarpNormalContest:: @ 815FBA1
 	incrementgamestat GAME_STAT_ENTERED_CONTEST
-	warp MAP_VERDANTURF_TOWN_CONTEST_LOBBY, WARP_ID_NONE, 5, 4
+	warp MAP_VERDANTURF_TOWN_CONTEST_LOBBY, 5, 4
 	waitstate
 	end
 
 ContestHall_EventScript_SetExitWarpSuperContest:: @ 815FBAD
 	incrementgamestat GAME_STAT_ENTERED_CONTEST
-	warp MAP_FALLARBOR_TOWN_CONTEST_LOBBY, WARP_ID_NONE, 5, 4
+	warp MAP_FALLARBOR_TOWN_CONTEST_LOBBY, 5, 4
 	waitstate
 	end
 
 ContestHall_EventScript_SetExitWarpHyperContest:: @ 815FBB9
 	incrementgamestat GAME_STAT_ENTERED_CONTEST
-	warp MAP_SLATEPORT_CITY_CONTEST_LOBBY, WARP_ID_NONE, 5, 4
+	warp MAP_SLATEPORT_CITY_CONTEST_LOBBY, 5, 4
 	waitstate
 	end
 
 ContestHall_EventScript_SetExitWarpMasterContest:: @ 815FBC5
 	incrementgamestat GAME_STAT_ENTERED_CONTEST
-	warp MAP_LILYCOVE_CITY_CONTEST_LOBBY, WARP_ID_NONE, 6, 4
+	warp MAP_LILYCOVE_CITY_CONTEST_LOBBY, 6, 4
 	waitstate
 	end
 
 ContestHall_EventScript_SetExitWarpLinkContest:: @ 815FBD1
-	warp MAP_LILYCOVE_CITY_CONTEST_LOBBY, WARP_ID_NONE, 7, 4
+	warp MAP_LILYCOVE_CITY_CONTEST_LOBBY, 7, 4
 	waitstate
 	end
 
