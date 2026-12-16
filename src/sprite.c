@@ -4,7 +4,6 @@
 #include "main.h"
 #include "menu_cursor.h"
 #include "palette.h"
-#include "sprite.h"
 
 #define MAX_SPRITE_COPY_REQUESTS 64
 

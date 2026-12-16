@@ -5,7 +5,6 @@
 #include "field_effect.h"
 #include "menu.h"
 #include "palette.h"
-#include "script.h"
 #include "constants/songs.h"
 #include "sound.h"
 #include "sprite.h"

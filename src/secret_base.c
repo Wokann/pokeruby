@@ -28,7 +28,6 @@
 #include "pokemon.h"
 #include "overworld.h"
 #include "script.h"
-#include "sound.h"
 #include "string_util.h"
 #include "strings.h"
 #include "task.h"
