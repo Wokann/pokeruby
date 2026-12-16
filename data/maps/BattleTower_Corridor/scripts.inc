@@ -33,7 +33,7 @@ BattleTower_Corridor_EventScript_WalkToFarDoor:: @ 81608B1
 
 BattleTower_Corridor_EventScript_WarpToBattleRoom:: @ 81608C2
 	setvar VAR_TEMP_0, 0
-	warp MAP_BATTLE_TOWER_BATTLE_ROOM, WARP_ID_NONE, 4, 8
+	warp MAP_BATTLE_TOWER_BATTLE_ROOM, 4, 8
 	waitstate
 	end
 

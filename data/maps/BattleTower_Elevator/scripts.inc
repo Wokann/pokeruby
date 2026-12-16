@@ -18,7 +18,7 @@ BattleTower_Elevator_EventScript_EnterElevator:: @ 81607E4
 	applymovement LOCALID_PLAYER, BattleTower_Elevator_Movement_PlayerExit
 	waitmovement LOCALID_NONE
 	setvar VAR_TEMP_0, 0
-	warp MAP_BATTLE_TOWER_CORRIDOR, WARP_ID_NONE, 8, 1
+	warp MAP_BATTLE_TOWER_CORRIDOR, 8, 1
 	waitstate
 	end
 

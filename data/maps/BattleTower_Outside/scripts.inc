@@ -38,7 +38,7 @@ BattleTower_Outside_EventScript_FerryToSlateport:: @ 81601D0
 	goto_if_eq VAR_RESULT, NO, BattleTower_Outside_EventScript_ChooseNewFerryDestination
 	msgbox BattleTower_Outside_Text_PleaseBoardFerry, MSGBOX_DEFAULT
 	call BattleTower_Outside_EventScript_BoardFerry
-	warp MAP_SLATEPORT_CITY_HARBOR, WARP_ID_NONE, 8, 11
+	warp MAP_SLATEPORT_CITY_HARBOR, 8, 11
 	waitstate
 	release
 	end
@@ -48,7 +48,7 @@ BattleTower_Outside_EventScript_FerryToLilycove:: @ 81601FB
 	goto_if_eq VAR_RESULT, NO, BattleTower_Outside_EventScript_ChooseNewFerryDestination
 	msgbox BattleTower_Outside_Text_PleaseBoardFerry, MSGBOX_DEFAULT
 	call BattleTower_Outside_EventScript_BoardFerry
-	warp MAP_LILYCOVE_CITY_HARBOR, WARP_ID_NONE, 8, 11
+	warp MAP_LILYCOVE_CITY_HARBOR, 8, 11
 	waitstate
 	release
 	end

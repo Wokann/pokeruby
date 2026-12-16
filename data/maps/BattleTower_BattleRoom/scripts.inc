@@ -29,7 +29,7 @@ BattleTower_BattleRoom_EventScript_OpponentEnter:: @ 81608FA
 	tower_set BATTLE_TOWER_FUNC_SAVE_LAST_LVL_MODE
 	setvar VAR_0x8004, FANCOUNTER_USED_BATTLE_TOWER
 	special Script_TryGainNewFanFromCounter
-	warp MAP_BATTLE_TOWER_LOBBY, WARP_ID_NONE, 6, 6
+	warp MAP_BATTLE_TOWER_LOBBY, 6, 6
 	waitstate
 
 BattleTower_BattleRoom_EventScript_DefeatedOpponent:: @ 8160961
@@ -83,7 +83,7 @@ BattleTower_BattleRoom_EventScript_WarpToLobbyWon:: @ 8160A56
 	tower_set BATTLE_TOWER_FUNC_SAVE_LAST_LVL_MODE
 	setvar VAR_0x8004, FANCOUNTER_USED_BATTLE_TOWER
 	special Script_TryGainNewFanFromCounter
-	warp MAP_BATTLE_TOWER_LOBBY, WARP_ID_NONE, 6, 6
+	warp MAP_BATTLE_TOWER_LOBBY, 6, 6
 	waitstate
 
 BattleTower_BattleRoom_EventScript_PauseChallenge:: @ 8160A94
