@@ -356,8 +356,8 @@ static const u8 UNUSED sUnusedStatusSummary[] = INCGFX_U8("graphics/battle_inter
 
 static const struct CompressedSpriteSheet sStatusSummaryBarSpriteSheets[2] =
 {
-    { gBattleInterface_BallStatusBarGfx, 512, TAG_STATUS_SUMMARY_BAR_TILE },
-    { gBattleInterface_BallStatusBarGfx, 512, TAG_STATUS_SUMMARY_BAR_TILE + 1 },
+    { gBattleInterface_BallStatusBarGfx, 0x200, TAG_STATUS_SUMMARY_BAR_TILE },
+    { gBattleInterface_BallStatusBarGfx, 0x200, TAG_STATUS_SUMMARY_BAR_TILE + 1 },
 };
 
 static const struct SpritePalette sStatusSummaryBarSpritePals[2] =
@@ -394,26 +394,28 @@ static const struct OamData sOamData_StatusSummaryBalls =
 
 static const struct SpriteTemplate sStatusSummaryBarSpriteTemplates[2] =
 {
-    {
+    { // Player
         .tileTag = TAG_STATUS_SUMMARY_BAR_TILE,
         .paletteTag = TAG_STATUS_SUMMARY_BAR_PAL,
         .oam = &sOamData_64x32,
         .anims = gDummySpriteAnimTable,
         .images = NULL,
         .affineAnims = gDummySpriteAffineAnimTable,
-        .callback = SpriteCB_StatusSummaryBar_Enter,
-    }, {
+        .callback = SpriteCB_StatusSummaryBar_Enter
+    },
+    { // Opponent
         .tileTag = TAG_STATUS_SUMMARY_BAR_TILE + 1,
         .paletteTag = TAG_STATUS_SUMMARY_BAR_PAL + 1,
         .oam = &sOamData_64x32,
         .anims = gDummySpriteAnimTable,
         .images = NULL,
         .affineAnims = gDummySpriteAffineAnimTable,
-        .callback = SpriteCB_StatusSummaryBar_Enter,
+        .callback = SpriteCB_StatusSummaryBar_Enter
     }
 };
 
-static const struct SpriteTemplate sStatusSummaryBallsSpriteTemplates[2] = {
+static const struct SpriteTemplate sStatusSummaryBallsSpriteTemplates[2] =
+{
     {
         .tileTag = TAG_STATUS_SUMMARY_BALLS_TILE,
         .paletteTag = TAG_STATUS_SUMMARY_BALLS_PAL,
@@ -421,59 +423,60 @@ static const struct SpriteTemplate sStatusSummaryBallsSpriteTemplates[2] = {
         .anims = gDummySpriteAnimTable,
         .images = NULL,
         .affineAnims = gDummySpriteAffineAnimTable,
-        .callback = SpriteCB_StatusSummaryBalls_Enter,
-    }, {
+        .callback = SpriteCB_StatusSummaryBalls_Enter
+    },
+    {
         .tileTag = TAG_STATUS_SUMMARY_BALLS_TILE + 1,
         .paletteTag = TAG_STATUS_SUMMARY_BALLS_PAL + 1,
         .oam = &sOamData_StatusSummaryBalls,
         .anims = gDummySpriteAnimTable,
         .images = NULL,
         .affineAnims = gDummySpriteAffineAnimTable,
-        .callback = SpriteCB_StatusSummaryBalls_Enter,
+        .callback = SpriteCB_StatusSummaryBalls_Enter
     }
 };
 
-u8 *const gPlayerSingleHealthboxLevelTextVram[2] =
+static u8 *const sPlayerSingleHealthboxLevelTextVram[2] =
 {
     OBJ_VRAM0 + TILE_SIZE_4BPP * 74,
     OBJ_VRAM0 + TILE_SIZE_4BPP * 75,
 };
 
-u8 *const gOpponentHealthboxLevelTextVram[2] =
+static u8 *const sOpponentHealthboxLevelTextVram[2] =
 {
     OBJ_VRAM0 + TILE_SIZE_4BPP * 41,
     OBJ_VRAM0 + TILE_SIZE_4BPP * 42,
 };
 
-u8 *const gPlayerDoubleHealthboxLevelTextVram[2] =
+static u8 *const sPlayerDoubleHealthboxLevelTextVram[2] =
 {
     OBJ_VRAM0 + TILE_SIZE_4BPP * 42,
     OBJ_VRAM0 + TILE_SIZE_4BPP * 43,
 };
 
-const u8 gText_HealthboxLevelFill[] = __("{COLOR DARK_GRAY}{HIGHLIGHT RED}                        ");
+static const u8 sText_HealthboxLevelFill[] = __("{COLOR DARK_GRAY}{HIGHLIGHT RED}                        ");
 
-u8 *const gPlayerSingleHealthboxCurrentHpTextVram[3] =
+static u8 *const sPlayerSingleHealthboxCurrentHpTextVram[3] =
 {
     OBJ_VRAM0 + TILE_SIZE_4BPP * 31,
     OBJ_VRAM0 + TILE_SIZE_4BPP * 88,
     OBJ_VRAM0 + TILE_SIZE_4BPP * 89,
 };
 
-u8 *const gOpponentSingleHealthboxCurrentHpTextVram[3] =
+static u8 *const sOpponentSingleHealthboxCurrentHpTextVram[3] =
 {
     OBJ_VRAM0 + TILE_SIZE_4BPP * 22,
     OBJ_VRAM0 + TILE_SIZE_4BPP * 23,
     OBJ_VRAM0 + TILE_SIZE_4BPP * 48,
 };
 
-u8 *const gPlayerSingleHealthboxMaxHpTextVram[2] =
+static u8 *const sPlayerSingleHealthboxMaxHpTextVram[2] =
 {
     OBJ_VRAM0 + TILE_SIZE_4BPP * 90,
     OBJ_VRAM0 + TILE_SIZE_4BPP * 91,
 };
 
-u8 *const gOpponentSingleHealthboxMaxHpTextVram[2] =
+static u8 *const sOpponentSingleHealthboxMaxHpTextVram[2] =
 {
     OBJ_VRAM0 + TILE_SIZE_4BPP * 49,
     OBJ_VRAM0 + TILE_SIZE_4BPP * 50,
@@ -481,7 +484,7 @@ u8 *const gOpponentSingleHealthboxMaxHpTextVram[2] =
 
 static const u8 sDarkGrayText_RedHighlight[] = _("{COLOR DARK_GRAY}{HIGHLIGHT RED}              /");
 
-u8 *const gHealthboxCurrentHpTextVram[6] =
+static u8 *const sHealthboxCurrentHpTextVram[6] =
 {
     OBJ_VRAM0 + TILE_SIZE_4BPP * 0,
     OBJ_VRAM0 + TILE_SIZE_4BPP * 1,
@@ -491,16 +494,16 @@ u8 *const gHealthboxCurrentHpTextVram[6] =
     OBJ_VRAM0 + TILE_SIZE_4BPP * 5,
 };
 
-u8 *const gHealthboxMaxHpTextVram[2] =
+static u8 *const sHealthboxMaxHpTextVram[2] =
 {
     OBJ_VRAM0 + TILE_SIZE_4BPP * 6,
     OBJ_VRAM0 + TILE_SIZE_4BPP * 7,
 };
 
-const u8 gEmptyDarkGrayText_TransparentHighlight[] = __("{COLOR DARK_GRAY}{HIGHLIGHT TRANSPARENT}              ");
-const u8 gText_HealthboxNickname[] = _("{HIGHLIGHT RED}");
+static const u8 sEmptyDarkGrayText_TransparentHighlight[] = __("{COLOR DARK_GRAY}{HIGHLIGHT TRANSPARENT}              ");
+static const u8 sText_HealthboxNickname[] = _("{HIGHLIGHT RED}");
 
-u8 *const gPlayerSingleHealthboxNicknameTextVram[10] =
+static u8 *const sPlayerSingleHealthboxNicknameTextVram[10] =
 {
     OBJ_VRAM0 + TILE_SIZE_4BPP *  2,
     OBJ_VRAM0 + TILE_SIZE_4BPP *  3,
@@ -514,7 +517,7 @@ u8 *const gPlayerSingleHealthboxNicknameTextVram[10] =
     OBJ_VRAM0 + TILE_SIZE_4BPP * 67,
 };
 
-u8 *const gOpponentHealthboxNicknameTextVram[10] =
+static u8 *const sOpponentHealthboxNicknameTextVram[10] =
 {
     OBJ_VRAM0 + TILE_SIZE_4BPP *  1,
     OBJ_VRAM0 + TILE_SIZE_4BPP *  2,
@@ -528,7 +531,7 @@ u8 *const gOpponentHealthboxNicknameTextVram[10] =
     OBJ_VRAM0 + TILE_SIZE_4BPP * 34,
 };
 
-u8 *const gPlayerDoubleHealthboxNicknameTextVram[10] =
+static u8 *const sPlayerDoubleHealthboxNicknameTextVram[10] =
 {
     OBJ_VRAM0 + TILE_SIZE_4BPP *  2,
     OBJ_VRAM0 + TILE_SIZE_4BPP *  3,
@@ -543,7 +546,6 @@ u8 *const gPlayerDoubleHealthboxNicknameTextVram[10] =
 };
 
 extern const u8 BattleText_HighlightRed[];
-
 
 static void SpriteCB_HealthBoxOther(struct Sprite *sprite);
 static const u8 *GetHealthboxElementGfxPtr(u8 elementId);
@@ -910,20 +912,20 @@ void InitBattlerHealthboxCoords(u8 battler)
     s32 numTiles;
 
     // TODO: Make this a local variable
-    memcpy(text, gText_HealthboxLevelFill, sizeof(text));
+    memcpy(text, sText_HealthboxLevelFill, sizeof(text));
     if (!IsDoubleBattle())
     {
         if (GetBattlerSide(gSprites[healthboxSpriteId].hMain_Battler) == B_SIDE_PLAYER)
-            levelTextVram = gPlayerSingleHealthboxLevelTextVram;
+            levelTextVram = sPlayerSingleHealthboxLevelTextVram;
         else
-            levelTextVram = gOpponentHealthboxLevelTextVram;
+            levelTextVram = sOpponentHealthboxLevelTextVram;
     }
     else
     {
         if (GetBattlerSide(gSprites[healthboxSpriteId].hMain_Battler) == B_SIDE_PLAYER)
-            levelTextVram = gPlayerDoubleHealthboxLevelTextVram;
+            levelTextVram = sPlayerDoubleHealthboxLevelTextVram;
         else
-            levelTextVram = gOpponentHealthboxLevelTextVram;
+            levelTextVram = sOpponentHealthboxLevelTextVram;
     }
 
     txtPtr = text + 6;
@@ -982,9 +984,9 @@ void UpdateHpTextInHealthbox(u8 healthboxSpriteId, s16 value, u8 maxOrCurrent)
         if (maxOrCurrent == HP_CURRENT)
         {
             if (GetBattlerSide(gSprites[healthboxSpriteId].hMain_Battler) == B_SIDE_PLAYER)
-                hpTextVram = gPlayerSingleHealthboxCurrentHpTextVram;
+                hpTextVram = sPlayerSingleHealthboxCurrentHpTextVram;
             else
-                hpTextVram = gOpponentSingleHealthboxCurrentHpTextVram;
+                hpTextVram = sOpponentSingleHealthboxCurrentHpTextVram;
             numTiles = 3;
             txtPtr = AlignBoldTextInteger(txtPtr, value, 19, 1);
             *(txtPtr++) = CHAR_SLASH;
@@ -993,9 +995,9 @@ void UpdateHpTextInHealthbox(u8 healthboxSpriteId, s16 value, u8 maxOrCurrent)
         else
         {
             if (GetBattlerSide(gSprites[healthboxSpriteId].hMain_Battler) == B_SIDE_PLAYER)
-                hpTextVram = gPlayerSingleHealthboxMaxHpTextVram;
+                hpTextVram = sPlayerSingleHealthboxMaxHpTextVram;
             else
-                hpTextVram = gOpponentSingleHealthboxMaxHpTextVram;
+                hpTextVram = sOpponentSingleHealthboxMaxHpTextVram;
             numTiles = 2;
             txtPtr = AlignBoldTextInteger(txtPtr, value, 15, 1);
         }
@@ -1023,14 +1025,14 @@ static void UpdateHpTextInHealthboxInDoubles(u8 healthboxSpriteId, s16 value, u8
     int i;
 
     // TODO: make this a local variable
-    memcpy(text, gEmptyDarkGrayText_TransparentHighlight, sizeof(text));
+    memcpy(text, sEmptyDarkGrayText_TransparentHighlight, sizeof(text));
     battler = gSprites[healthboxSpriteId].hMain_Battler;
     if ((gBattleSpriteInfo[battler].hpNumbersNoBars) == FALSE)
         return;
     txtPtr = text + 6;
     if (maxOrCurrent == HP_CURRENT)
     {
-        hpTextVram = gHealthboxCurrentHpTextVram;
+        hpTextVram = sHealthboxCurrentHpTextVram;
         numTiles = 6;
         txtPtr = AlignBoldTextInteger(txtPtr, value, 0x2B, 1);
         *(txtPtr++) = CHAR_SLASH;
@@ -1038,7 +1040,7 @@ static void UpdateHpTextInHealthboxInDoubles(u8 healthboxSpriteId, s16 value, u8
     }
     else
     {
-        hpTextVram = gHealthboxMaxHpTextVram;
+        hpTextVram = sHealthboxMaxHpTextVram;
         numTiles = 2;
         AlignBoldTextInteger(txtPtr, value, 0xF, 1);
         if (GetBattlerSide(battler) == B_SIDE_PLAYER)
@@ -1637,7 +1639,7 @@ static void SpriteCB_StatusSummaryBalls_OnSwitchout(struct Sprite *sprite)
     s32 numTiles;
     u8 *const *nicknameTextVram;
 
-    StringCopy(gDisplayedStringBattle, gText_HealthboxNickname);
+    StringCopy(gDisplayedStringBattle, sText_HealthboxNickname);
     GetMonData(mon, MON_DATA_NICKNAME, nickname);
     StringGet_Nickname(nickname);
     ptr = StringCopy(gDisplayedStringBattle + 3, nickname);
@@ -1715,7 +1717,7 @@ static void SpriteCB_StatusSummaryBalls_OnSwitchout(struct Sprite *sprite)
 
     if (GetBattlerSide(gSprites[healthboxSpriteId].hMain_Battler) == B_SIDE_PLAYER && !IsDoubleBattle())
     {
-        nicknameTextVram = (u8 *const *)gPlayerSingleHealthboxNicknameTextVram;
+        nicknameTextVram = (u8 *const *)sPlayerSingleHealthboxNicknameTextVram;
         for (i = 0; i < numTiles; i++)
         {
             u8 *objVram = nicknameTextVram[i];
@@ -1732,9 +1734,9 @@ static void SpriteCB_StatusSummaryBalls_OnSwitchout(struct Sprite *sprite)
     else
     {
         if (GetBattlerSide(gSprites[healthboxSpriteId].hMain_Battler) == B_SIDE_PLAYER)
-            nicknameTextVram = (u8 *const *)gPlayerDoubleHealthboxNicknameTextVram;
+            nicknameTextVram = (u8 *const *)sPlayerDoubleHealthboxNicknameTextVram;
         else
-            nicknameTextVram = (u8 *const *)gOpponentHealthboxNicknameTextVram;
+            nicknameTextVram = (u8 *const *)sOpponentHealthboxNicknameTextVram;
         for (i = 0; i < numTiles; i++)
         {
             u8 *objVram = nicknameTextVram[i];
