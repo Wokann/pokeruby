@@ -354,25 +354,25 @@ static const struct SubspriteTable sStatusSummaryBar_SubspriteTable_Exit[] =
 // unused dakuten/handakuten tiles
 const u8 gUnusedDakuten[] = INCBIN_U8("graphics/unused/dakuten.4bpp");
 
-const struct CompressedSpriteSheet gStatusSummaryBarSpriteSheets[2] =
+static const struct CompressedSpriteSheet sStatusSummaryBarSpriteSheets[2] =
 {
     { gBattleInterface_BallStatusBarGfx, 512, TAG_STATUS_SUMMARY_BAR_TILE },
     { gBattleInterface_BallStatusBarGfx, 512, TAG_STATUS_SUMMARY_BAR_TILE + 1 },
 };
 
-const struct SpritePalette gStatusSummaryBarSpritePals[2] =
+static const struct SpritePalette sStatusSummaryBarSpritePals[2] =
 {
     { gBattleInterface_BallStatusBarPal, TAG_STATUS_SUMMARY_BAR_PAL },
     { gBattleInterface_BallStatusBarPal, TAG_STATUS_SUMMARY_BAR_PAL + 1 },
 };
 
-const struct SpritePalette gStatusSummaryBallsSpritePals[2] =
+static const struct SpritePalette sStatusSummaryBallsSpritePals[2] =
 {
     { gBattleInterface_BallDisplayPal, TAG_STATUS_SUMMARY_BALLS_PAL },
     { gBattleInterface_BallDisplayPal, TAG_STATUS_SUMMARY_BALLS_PAL + 1 },
 };
 
-const struct SpriteSheet gStatusSummaryBallsSpriteSheets[2] =
+static const struct SpriteSheet sStatusSummaryBallsSpriteSheets[2] =
 {
     { gHealthboxElementsGfxTable[HEALTHBOX_GFX_STATUS_BALL], 0x80, TAG_STATUS_SUMMARY_BALLS_TILE },
     { gHealthboxElementsGfxTable[HEALTHBOX_GFX_STATUS_BALL], 0x80, TAG_STATUS_SUMMARY_BALLS_TILE + 1 },
@@ -392,7 +392,7 @@ static const struct OamData sOamData_StatusSummaryBalls =
     .priority = 1,
 };
 
-const struct SpriteTemplate gStatusSummaryBarSpriteTemplates[2] =
+static const struct SpriteTemplate sStatusSummaryBarSpriteTemplates[2] =
 {
     {
         .tileTag = TAG_STATUS_SUMMARY_BAR_TILE,
@@ -413,7 +413,7 @@ const struct SpriteTemplate gStatusSummaryBarSpriteTemplates[2] =
     }
 };
 
-const struct SpriteTemplate gStatusSummaryBallsSpriteTemplates[2] = {
+static const struct SpriteTemplate sStatusSummaryBallsSpriteTemplates[2] = {
     {
         .tileTag = TAG_STATUS_SUMMARY_BALLS_TILE,
         .paletteTag = TAG_STATUS_SUMMARY_BALLS_PAL,
@@ -1258,12 +1258,12 @@ u8 CreatePartyStatusSummarySprites(u8 battler, const struct HpAndStatus *partyIn
             partyCount++;
     }
 
-    LoadCompressedSpriteSheet(&gStatusSummaryBarSpriteSheets[isOpponent]);
-    LoadSpriteSheet(&gStatusSummaryBallsSpriteSheets[isOpponent]);
-    LoadSpritePalette(&gStatusSummaryBarSpritePals[isOpponent]);
-    LoadSpritePalette(&gStatusSummaryBallsSpritePals[isOpponent]);
+    LoadCompressedSpriteSheet(&sStatusSummaryBarSpriteSheets[isOpponent]);
+    LoadSpriteSheet(&sStatusSummaryBallsSpriteSheets[isOpponent]);
+    LoadSpritePalette(&sStatusSummaryBarSpritePals[isOpponent]);
+    LoadSpritePalette(&sStatusSummaryBallsSpritePals[isOpponent]);
 
-    summaryBarSpriteId = CreateSprite(&gStatusSummaryBarSpriteTemplates[isOpponent], bar_X, bar_Y, 10);
+    summaryBarSpriteId = CreateSprite(&sStatusSummaryBarSpriteTemplates[isOpponent], bar_X, bar_Y, 10);
     SetSubspriteTables(&gSprites[summaryBarSpriteId], sStatusSummaryBar_SubspriteTable_Enter);
     gSprites[summaryBarSpriteId].x2 = bar_pos2_X;
     gSprites[summaryBarSpriteId].data[0] = bar_data0;
@@ -1279,7 +1279,7 @@ u8 CreatePartyStatusSummarySprites(u8 battler, const struct HpAndStatus *partyIn
     //_0804495A
     for (i = 0; i < PARTY_SIZE; i++)  //_08044970
     {
-        ballIconSpritesIds[i] = CreateSpriteAtEnd(&gStatusSummaryBallsSpriteTemplates[isOpponent], bar_X, bar_Y - 4, 9);
+        ballIconSpritesIds[i] = CreateSpriteAtEnd(&sStatusSummaryBallsSpriteTemplates[isOpponent], bar_X, bar_Y - 4, 9);
         if (isBattleStart == FALSE)
         {
             gSprites[ballIconSpritesIds[i]].callback = SpriteCB_StatusSummaryBalls_OnSwitchout;
