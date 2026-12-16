@@ -1,3 +1,11 @@
+/* Expands to:
+ * static const u16 sTMHMMoves[] =
+ * {
+ *     MOVE_FOCUS_PUNCH,
+ *     ...
+ *     MOVE_CUT,
+ *     ...
+ * }; */
 #define TMHM_MOVE(id) CAT(MOVE_, id),
 static const u16 sTMHMMoves[] =
 {
@@ -14,7 +22,7 @@ static const u16 sHeldItemPalette[] = INCGFX_U16("graphics/party_menu/hold_icons
 
 static const struct SpriteSheet sSpriteSheet_HeldItem =
 {
-    .data = (const u8 *)sHeldItemGfx, .size = sizeof(sHeldItemGfx), .tag = TAG_HELD_ITEM
+    .data = sHeldItemGfx, .size = sizeof(sHeldItemGfx), .tag = TAG_HELD_ITEM
 };
 
 static const struct SpritePalette sSpritePalette_HeldItem =
@@ -39,22 +47,26 @@ static const struct OamData sOamData_HeldItem =
     .affineParam = 0,
 };
 
-static const union AnimCmd sSpriteAnim_HeldItem[] = {
+static const union AnimCmd sSpriteAnim_HeldItem[] =
+{
     ANIMCMD_FRAME(0, 1),
     ANIMCMD_END
 };
 
-static const union AnimCmd sSpriteAnim_HeldMail[] = {
+static const union AnimCmd sSpriteAnim_HeldMail[] =
+{
     ANIMCMD_FRAME(1, 1),
     ANIMCMD_END
 };
 
-static const union AnimCmd *const sSpriteAnimTable_HeldItem[] = {
+static const union AnimCmd *const sSpriteAnimTable_HeldItem[] =
+{
     sSpriteAnim_HeldItem,
     sSpriteAnim_HeldMail,
 };
 
-static const struct SpriteTemplate sSpriteTemplate_HeldItem = {
+static const struct SpriteTemplate sSpriteTemplate_HeldItem =
+{
     .tileTag = TAG_HELD_ITEM,
     .paletteTag = TAG_HELD_ITEM,
     .oam = &sOamData_HeldItem,
@@ -65,28 +77,29 @@ static const struct SpriteTemplate sSpriteTemplate_HeldItem = {
 };
 
 // Texts that can be displayed in the bottom of the party menu.
-static const u8 *const sActionStringTable[] = {
-    [PARTY_MSG_CHOOSE_MON] = gText_ChoosePokemon,
-    [PARTY_MSG_MOVE_TO_WHERE] = gText_MoveToWhere,
-    [PARTY_MSG_TEACH_WHICH_MON_2] = gText_TeachWhichPokemon2,
-    [PARTY_MSG_USE_ON_WHICH_MON] = gText_UseOnWhichPokemon,
-    [PARTY_MSG_GIVE_TO_WHICH_MON] = gText_GiveToWhichPokemon,
-    [PARTY_MSG_DO_WHAT_WITH_MON] = gText_DoWhatWithPokemon,
-    [PARTY_MSG_NOTHING_TO_CUT] = gText_NothingToCut,
-    [PARTY_MSG_CANT_SURF_HERE] = gText_CantSurfHere,
-    [PARTY_MSG_ALREADY_SURFING] = gText_AlreadySurfing,
-    [PARTY_MSG_CANT_USE_HERE] = gText_CantUseHere,
-    [PARTY_MSG_RESTORE_WHICH_MOVE] = gText_RestoreWhichMove,
-    [PARTY_MSG_BOOST_PP_WHICH_MOVE] = gText_BoostPP,
-    [PARTY_MSG_EMPTY] = gText_EmptyString2,
-    [PARTY_MSG_DO_WHAT_WITH_ITEM] = gText_DoWhatWithItem,
-    [PARTY_MSG_NO_MON_FOR_BATTLE] = gText_NoPokemonForBattle,
-    [PARTY_MSG_CHOOSE_MON_2] = gText_ChoosePokemon2,
-    [PARTY_MSG_NOT_ENOUGH_HP] = gText_NotEnoughHp,
-    [PARTY_MSG_THREE_MONS_ARE_NEEDED] = gText_ThreePokemonAreNeeded,
-    [PARTY_MSG_MONS_CANT_BE_SAME] = gText_PokemonCantBeSame,
-    [PARTY_MSG_NO_SAME_HOLD_ITEMS] = gText_NoIdenticalHoldItems,
-    [PARTY_MSG_TEACH_WHICH_MON] = gText_TeachWhichPokemon,
+static const u8 *const sActionStringTable[] =
+{
+    [PARTY_MSG_CHOOSE_MON]             = gText_ChoosePokemon,
+    [PARTY_MSG_MOVE_TO_WHERE]          = gText_MoveToWhere,
+    [PARTY_MSG_TEACH_WHICH_MON_2]      = gText_TeachWhichPokemon2,
+    [PARTY_MSG_USE_ON_WHICH_MON]       = gText_UseOnWhichPokemon,
+    [PARTY_MSG_GIVE_TO_WHICH_MON]      = gText_GiveToWhichPokemon,
+    [PARTY_MSG_DO_WHAT_WITH_MON]       = gText_DoWhatWithPokemon,
+    [PARTY_MSG_NOTHING_TO_CUT]         = gText_NothingToCut,
+    [PARTY_MSG_CANT_SURF_HERE]         = gText_CantSurfHere,
+    [PARTY_MSG_ALREADY_SURFING]        = gText_AlreadySurfing,
+    [PARTY_MSG_CANT_USE_HERE]          = gText_CantUseHere,
+    [PARTY_MSG_RESTORE_WHICH_MOVE]     = gText_RestoreWhichMove,
+    [PARTY_MSG_BOOST_PP_WHICH_MOVE]    = gText_BoostPP,
+    [PARTY_MSG_EMPTY]                  = gText_EmptyString2,
+    [PARTY_MSG_DO_WHAT_WITH_ITEM]      = gText_DoWhatWithItem,
+    [PARTY_MSG_NO_MON_FOR_BATTLE]      = gText_NoPokemonForBattle,
+    [PARTY_MSG_CHOOSE_MON_2]           = gText_ChoosePokemon2,
+    [PARTY_MSG_NOT_ENOUGH_HP]          = gText_NotEnoughHp,
+    [PARTY_MSG_THREE_MONS_ARE_NEEDED]  = gText_ThreePokemonAreNeeded,
+    [PARTY_MSG_MONS_CANT_BE_SAME]      = gText_PokemonCantBeSame,
+    [PARTY_MSG_NO_SAME_HOLD_ITEMS]     = gText_NoIdenticalHoldItems,
+    [PARTY_MSG_TEACH_WHICH_MON]        = gText_TeachWhichPokemon,
 };
 
 static const struct UCoords8 sPartyMenuMonIconCoords[8][PARTY_SIZE] = {
@@ -151,27 +164,10 @@ static const u8 sPartyMenuMonBackgroundCoords[PARTY_LAYOUT_COUNT * PARTY_SIZE * 
     [PARTY_LAYOUT_MULTI_SHOWCASE * PARTY_SIZE * 2] = 0, 1,    0, 8,   11, 2,    11, 5,    11, 9,    11, 12,
 };
 
-static const u8 sSlotTilemap_Main[] = {
-    0x24,0x25,0x25,0x25,0x25,0x25,0x25,0x25,0x25,0x25,0x27,
-    0x34,0x35,0x35,0x35,0x35,0x35,0x35,0x35,0x35,0x35,0x37,
-    0x34,0x35,0x35,0x35,0x35,0x35,0x35,0x35,0x35,0x35,0x37,
-    0x34,0x35,0x35,0x35,0x35,0x35,0x35,0x35,0x35,0x35,0x37,
-    0x44,0x45,0x45,0x45,0x45,0x45,0x45,0x45,0x45,0x45,0x47,
-    0x44,0x45,0x45,0x45,0x45,0x45,0x45,0x45,0x45,0x45,0x47,
-    0x54,0x55,0x55,0x55,0x55,0x55,0x55,0x55,0x55,0x55,0x57,
-};
-
-static const u8 sSlotTilemap_Wide[] = {
-    0x50,0x51,0x51,0x51,0x51,0x51,0x51,0x51,0x51,0x51,0x51,0x51,0x51,0x51,0x51,0x51,0x51,0x51,0x53,
-    0x60,0x61,0x61,0x61,0x61,0x61,0x61,0x61,0x61,0x61,0x61,0x61,0x61,0x61,0x61,0x61,0x61,0x61,0x63,
-    0x70,0x71,0x71,0x71,0x71,0x71,0x71,0x71,0x71,0x71,0x71,0x71,0x71,0x71,0x71,0x71,0x71,0x71,0x73,
-};
-
-static const u8 sSlotTilemap_WideEmpty[] = {
-    0x20,0x21,0x21,0x21,0x21,0x21,0x21,0x21,0x21,0x21,0x21,0x21,0x21,0x21,0x21,0x21,0x21,0x21,0x23,
-    0x30,0x31,0x31,0x31,0x31,0x31,0x31,0x31,0x31,0x31,0x31,0x31,0x31,0x31,0x31,0x31,0x31,0x31,0x33,
-    0x40,0x41,0x41,0x41,0x41,0x41,0x41,0x41,0x41,0x41,0x41,0x41,0x41,0x41,0x41,0x41,0x41,0x41,0x43,
-};
+// Plain tilemaps for party menu slots.
+static const u8 sSlotTilemap_Main[]      = INCBIN_U8("graphics/party_menu/slot_main.bin");
+static const u8 sSlotTilemap_Wide[]      = INCBIN_U8("graphics/party_menu/slot_wide.bin");
+static const u8 sSlotTilemap_WideEmpty[] = INCBIN_U8("graphics/party_menu/slot_wide_empty.bin");
 
 static const u8 gUnusedData_08376A97[] = {
     0x0C,0x0D,0x0E,0x0F,0x00,0x01,0x02,0x03,0x04,0x05,0x0F,
