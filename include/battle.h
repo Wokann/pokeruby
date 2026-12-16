@@ -1,14 +1,13 @@
 #ifndef GUARD_BATTLE_H
 #define GUARD_BATTLE_H
 
-#include "sprite.h"
+#include "constants/battle.h"
 #include "battle_main.h"
 #include "battle_message.h"
-#include "constants/battle.h"
 #include "constants/battle_script_commands.h"
 #include "battle_setup.h"
-#include "battle_bg.h"
 #include "battle_script_commands.h"
+#include "battle_bg.h"
 #include "pokeball.h"
 #include "main.h"
 
@@ -16,6 +15,7 @@
 #define GET_BATTLER_SIDE(battler)         (GetBattlerPosition(battler) & BIT_SIDE)
 #define GET_BATTLER_SIDE2(battler)        (GET_BATTLER_POSITION(battler) & BIT_SIDE)
 
+// Used to exclude moves learned temporarily by Transform or Mimic
 #define MOVE_IS_PERMANENT(battler, moveSlot)                        \
    (!(gBattleMons[battler].status2 & STATUS2_TRANSFORMED)           \
  && !(gDisableStructs[battler].mimickedMoves & gBitTable[moveSlot]))
@@ -31,29 +31,38 @@
 #define B_ACTION_SAFARI_POKEBLOCK       6
 #define B_ACTION_SAFARI_GO_NEAR         7
 #define B_ACTION_SAFARI_RUN             8
-// The exact purposes of these are unclear
 #define B_ACTION_WALLY_THROW            9
-#define B_ACTION_EXEC_SCRIPT            10 // when executing an action
+#define B_ACTION_EXEC_SCRIPT            10
 #define B_ACTION_TRY_FINISH             11
-#define B_ACTION_FINISHED               12 // when executing an action
-
+#define B_ACTION_FINISHED               12
 #define B_ACTION_CANCEL_PARTNER         12 // when choosing an action
 #define B_ACTION_NOTHING_FAINTED        13 // when choosing an action
 #define B_ACTION_NONE                   0xFF
 
-#define MOVE_TARGET_SELECTED            0x0
-#define MOVE_TARGET_DEPENDS             0x1
-#define MOVE_TARGET_USER_OR_SELECTED    0x2
-#define MOVE_TARGET_RANDOM              0x4
-#define MOVE_TARGET_BOTH                0x8
-#define MOVE_TARGET_USER                0x10
-#define MOVE_TARGET_FOES_AND_ALLY       0x20
-#define MOVE_TARGET_OPPONENTS_FIELD     0x40
+#define MOVE_TARGET_SELECTED            0
+#define MOVE_TARGET_DEPENDS             (1 << 0)
+#define MOVE_TARGET_USER_OR_SELECTED    (1 << 1)
+#define MOVE_TARGET_RANDOM              (1 << 2)
+#define MOVE_TARGET_BOTH                (1 << 3)
+#define MOVE_TARGET_USER                (1 << 4)
+#define MOVE_TARGET_FOES_AND_ALLY       (1 << 5)
+#define MOVE_TARGET_OPPONENTS_FIELD     (1 << 6)
 
+// For the second argument of GetMoveTarget, when no target override is needed
 #define NO_TARGET_OVERRIDE 0
 
+#define BATTLE_BUFFER_LINK_SIZE 0x1000
+
+// Special indicator value for shellBellDmg in SpecialStatus
 #define IGNORE_SHELL_BELL 0xFFFF
+
+struct ResourceFlags
+{
+    u32 flags[MAX_BATTLERS_COUNT];
+};
+
 #define RESOURCE_FLAG_FLASH_FIRE 1
+
 struct DisableStruct
 {
     /*0x00*/ u32 transformedMonPersonality;
@@ -259,8 +268,6 @@ union MultiBuffers
     struct MultiPartnerMenuPokemon multiBattleMons[3];
 };
 
-#define BATTLE_BUFFER_LINK_SIZE 0x1000
-
 // Used internally
 struct LinkBattleCommunicationHeader
 {
@@ -391,55 +398,6 @@ struct BattleStruct /* 0x2000000 */
 
 #define gBattleStruct                   ((struct BattleStruct *)     (gSharedMem + 0x0))
 
-struct ResourceFlags
-{
-    u32 flags[4];
-};
-
-struct BattleSpriteInfo
-{
-    u8 invisible:1;
-    u8 lowHpSong:1;
-    u8 behindSubstitute:1;
-    u8 flag_x8:1;
-    u8 hpNumbersNoBars:1;
-    u16 transformSpecies;
-};
-
-struct BattleHealthboxInfo
-{
- /*0x00*/ u8 partyStatusSummaryShown:1;
- /*0x00*/ u8 healthboxIsBouncing:1;
- /*0x00*/ u8 battlerIsBouncing:1;
- /*0x00*/ u8 ballAnimActive:1;
- /*0x00*/ u8 statusAnimActive:1;
- /*0x00*/ u8 animFromTableActive:1;
- /*0x00*/ u8 specialAnimActive:1;
- /*0x00*/ u8 triedShinyMonAnim:1;
- /*0x01*/ u8 finishedShinyMonAnim:1;
- /*0x01*/ u8 opponentDrawPartyStatusSummaryDelay:5;
- /*0x02*/ u8 healthboxBounceSpriteId;
- /*0x03*/ u8 battlerBounceSpriteId;
- /*0x04*/ u8 animationState;
- /*0x05*/ u8 partyStatusDelayTimer;
- /*0x06*/ u8 matrixNum;
- /*0x07*/ u8 shadowSpriteId;
- /*0x08*/ u8 soundTimer;
- /*0x09*/ u8 introEndDelay;
- /*0x0A*/ u8 fillerA[2];
-};
-
-struct BattleAnimationInfo
-{
-    u16 animArg;
-    u8 filler2[6];
-    u8 ballThrowCaseId;
-    u8 introAnimActive:1;
-    u8 wildMonInvisible:1;
-    u8 numBallParticleAnims;
-    s16 ballSubpx;
-};
-
 #define DYNAMIC_TYPE_MASK                 ((1 << 6) - 1)
 #define F_DYNAMIC_TYPE_IGNORE_PHYSICALITY  (1 << 6) // If set, the dynamic type's physicality won't be used for certain move effects.
 #define F_DYNAMIC_TYPE_SET                 (1 << 7) // Set for all dynamic types to distinguish a dynamic type of Normal (0) from no dynamic type.
@@ -473,21 +431,53 @@ struct BattleAnimationInfo
 
 #define SET_STATCHANGER(statId, stage, goesDown) (gBattleStruct->statChanger = (statId) + (stage << 4) + (goesDown << 7))
 
-extern u8 gBattleCommunication[BATTLE_COMMUNICATION_ENTRIES_COUNT];
-extern struct BattleHistory unk_2016A00;
-extern struct DisableStruct gDisableStructs[MAX_BATTLERS_COUNT];
-extern struct BattleResults gBattleResults;
-extern struct ProtectStruct gProtectStructs[MAX_BATTLERS_COUNT];
-extern struct SpecialStatus gSpecialStatuses[MAX_BATTLERS_COUNT];
-extern struct SideTimer gSideTimers[NUM_BATTLE_SIDES];
-extern struct WishFutureKnock gWishFutureKnock;
-extern struct AI_ThinkingStruct gAIThinkingSpace;
+struct BattleSpriteInfo
+{
+    u8 invisible:1;
+    u8 lowHpSong:1;
+    u8 behindSubstitute:1;
+    u8 flag_x8:1;
+    u8 hpNumbersNoBars:1;
+    u16 transformSpecies;
+};
+
+struct BattleAnimationInfo
+{
+    u16 animArg;
+    u8 filler2[6];
+    u8 ballThrowCaseId;
+    u8 introAnimActive:1;
+    u8 wildMonInvisible:1;
+    u8 numBallParticleAnims;
+    s16 ballSubpx;
+};
+
+struct BattleHealthboxInfo
+{
+ /*0x00*/ u8 partyStatusSummaryShown:1;
+ /*0x00*/ u8 healthboxIsBouncing:1;
+ /*0x00*/ u8 battlerIsBouncing:1;
+ /*0x00*/ u8 ballAnimActive:1;
+ /*0x00*/ u8 statusAnimActive:1;
+ /*0x00*/ u8 animFromTableActive:1;
+ /*0x00*/ u8 specialAnimActive:1;
+ /*0x00*/ u8 triedShinyMonAnim:1;
+ /*0x01*/ u8 finishedShinyMonAnim:1;
+ /*0x01*/ u8 opponentDrawPartyStatusSummaryDelay:5;
+ /*0x02*/ u8 healthboxBounceSpriteId;
+ /*0x03*/ u8 battlerBounceSpriteId;
+ /*0x04*/ u8 animationState;
+ /*0x05*/ u8 partyStatusDelayTimer;
+ /*0x06*/ u8 matrixNum;
+ /*0x07*/ u8 shadowSpriteId;
+ /*0x08*/ u8 soundTimer;
+ /*0x09*/ u8 introEndDelay;
+ /*0x0A*/ u8 fillerA[2];
+};
+
+#include "sprite.h"
 
 typedef void (*BattleCmdFunc)(void);
-
-extern u8 gBattleTextBuff1[TEXT_BUFF_ARRAY_COUNT];
-extern u8 gBattleTextBuff2[TEXT_BUFF_ARRAY_COUNT];
-extern u8 gBattleTextBuff3[TEXT_BUFF_ARRAY_COUNT];
 
 extern u16 gBattle_BG0_X;
 extern u16 gBattle_BG0_Y;
@@ -501,91 +491,99 @@ extern u16 gBattle_WIN0H;
 extern u16 gBattle_WIN0V;
 extern u16 gBattle_WIN1H;
 extern u16 gBattle_WIN1V;
-
-extern u8 gLastHitBy[MAX_BATTLERS_COUNT];
-
 extern u8 gDisplayedStringBattle[300];
-
+extern u8 gBattleTextBuff1[TEXT_BUFF_ARRAY_COUNT];
+extern u8 gBattleTextBuff2[TEXT_BUFF_ARRAY_COUNT];
+extern u8 gBattleTextBuff3[TEXT_BUFF_ARRAY_COUNT];
+extern u16 gBattleTypeFlags;
+extern u8 gBattleEnvironment;
+extern u32 gUnusedFirstBattleVar1;
 extern u8 gBattleBufferA[MAX_BATTLERS_COUNT][0x200];
+extern u8 gBattleBufferB[MAX_BATTLERS_COUNT][0x200];
 extern u8 gActiveBattler;
 extern u32 gBattleControllerExecFlags;
-extern struct BattlePokemon gBattleMons[MAX_BATTLERS_COUNT];
-extern u8 gAbsentBattlerFlags;
-extern u16 gIntroSlideFlags;
-extern u8 gMoveSelectionCursor[MAX_BATTLERS_COUNT];
-extern u8 gBattlerStatusSummaryTaskId[MAX_BATTLERS_COUNT];
-extern bool8 gDoingBattleAnim;
-extern MainCallback gPreBattleCallback1;
-extern void (*gBattlerControllerFuncs[MAX_BATTLERS_COUNT])(void);
-extern u8 gMultiUsePlayerCursor;
-extern u8 gNumberOfMovesToChoose;
-extern u8 gBattleControllerData[MAX_BATTLERS_COUNT];
-
-extern u16 gBattleTypeFlags;
-extern u32 gUnusedFirstBattleVar1;
-extern u8 gBattleEnvironment;
-extern u8 gBattleOutcome;
 extern u8 gBattlersCount;
 extern u16 gBattlerPartyIndexes[MAX_BATTLERS_COUNT];
 extern u8 gBattlerPositions[MAX_BATTLERS_COUNT];
-extern u8 gBattlerSpriteIds[MAX_BATTLERS_COUNT];
-extern u32 gTransformedPersonalities[MAX_BATTLERS_COUNT];
-extern u8 gBattleMonForms[MAX_BATTLERS_COUNT];
-extern u8 gActionSelectionCursor[MAX_BATTLERS_COUNT];
-extern u8 gBattlerInMenuId;
-extern u8 gHealthboxSpriteIds[MAX_BATTLERS_COUNT];
-extern u8 gDebugBattleFlags;
-extern u8 gChosenMovePos;
-extern u16 gCalledMove;
-extern s32 gBattleMoveDamage;
-extern s32 gHpDealt;
-extern u8 gCritMultiplier;
-extern u16 gLastLandedMoves[MAX_BATTLERS_COUNT];
-extern u8 gMoveResultFlags;
-extern u32 gStatuses3[MAX_BATTLERS_COUNT];
-extern u8 gSentPokesToOpponent[2];
-extern u16 gDynamicBasePower;
-extern u16 gExpShareExp;
-extern u16 gBattleMovePower;
-extern u16 gMoveToLearn;
-extern s32 gBideDmg[MAX_BATTLERS_COUNT];
-extern u8 gBideTarget[MAX_BATTLERS_COUNT];
-extern u8 gUnusedFirstBattleVar2;
-extern u8 gBattlerAttacker;
-extern u8 gBattlerTarget;
-extern u8 gBattlerFainted;
-extern u8 gEffectBattler;
-extern u8 gChosenActionByBattler[MAX_BATTLERS_COUNT];
-extern u16 gChosenMoveByBattler[MAX_BATTLERS_COUNT];
-
-extern u8 gBattleBufferB[MAX_BATTLERS_COUNT][0x200];
 extern u8 gActionsByTurnOrder[MAX_BATTLERS_COUNT];
 extern u8 gBattlerByTurnOrder[MAX_BATTLERS_COUNT];
 extern u8 gCurrentTurnActionNumber;
 extern u8 gCurrentActionFuncId;
+extern struct BattlePokemon gBattleMons[MAX_BATTLERS_COUNT];
+extern u8 gBattlerSpriteIds[MAX_BATTLERS_COUNT];
 extern u8 gCurrMovePos;
+extern u8 gChosenMovePos;
 extern u16 gCurrentMove;
 extern u16 gChosenMove;
+extern u16 gCalledMove;
+extern s32 gBattleMoveDamage;
+extern s32 gHpDealt;
+extern s32 gBideDmg[MAX_BATTLERS_COUNT];
 extern u16 gLastUsedItem;
 extern u8 gLastUsedAbility;
+extern u8 gBattlerAttacker;
+extern u8 gBattlerTarget;
+extern u8 gBattlerFainted;
+extern u8 gEffectBattler;
 extern u8 gPotentialItemEffectBattler;
+extern u8 gAbsentBattlerFlags;
+extern u8 gCritMultiplier;
 extern u8 gMultiHitCounter;
 extern const u8 *gBattlescriptCurrInstr;
+extern u8 gChosenActionByBattler[MAX_BATTLERS_COUNT];
 extern const u8 *gSelectionBattleScripts[MAX_BATTLERS_COUNT];
 extern u16 gLastPrintedMoves[MAX_BATTLERS_COUNT];
 extern u16 gLastMoves[MAX_BATTLERS_COUNT];
+extern u16 gLastLandedMoves[MAX_BATTLERS_COUNT];
 extern u16 gLastHitByType[MAX_BATTLERS_COUNT];
 extern u16 gLastResultingMoves[MAX_BATTLERS_COUNT];
 extern u16 gLockedMoves[MAX_BATTLERS_COUNT];
+extern u8 gLastHitBy[MAX_BATTLERS_COUNT];
+extern u16 gChosenMoveByBattler[MAX_BATTLERS_COUNT];
+extern u8 gMoveResultFlags;
 extern u32 gHitMarker;
+extern u8 gBideTarget[MAX_BATTLERS_COUNT];
+extern u8 gUnusedFirstBattleVar2;
 extern u16 gSideStatuses[NUM_BATTLE_SIDES];
+extern struct SideTimer gSideTimers[NUM_BATTLE_SIDES];
+extern u32 gStatuses3[MAX_BATTLERS_COUNT];
+extern struct DisableStruct gDisableStructs[MAX_BATTLERS_COUNT];
 extern u16 gPauseCounterBattle;
 extern u16 gPaydayMoney;
 extern u16 gRandomTurnNumber;
+extern u8 gBattleCommunication[BATTLE_COMMUNICATION_ENTRIES_COUNT];
+extern struct BattleHistory unk_2016A00;
+extern u8 gBattleOutcome;
+extern struct ProtectStruct gProtectStructs[MAX_BATTLERS_COUNT];
+extern struct SpecialStatus gSpecialStatuses[MAX_BATTLERS_COUNT];
 extern u16 gBattleWeather;
+extern struct WishFutureKnock gWishFutureKnock;
+extern struct AI_ThinkingStruct gAIThinkingSpace;
+extern u16 gIntroSlideFlags;
+extern u8 gSentPokesToOpponent[2];
+extern u16 gDynamicBasePower;
+extern u16 gExpShareExp;
 extern struct BattleEnigmaBerry gEnigmaBerries[MAX_BATTLERS_COUNT];
+extern u8 gActionSelectionCursor[MAX_BATTLERS_COUNT];
+extern u8 gMoveSelectionCursor[MAX_BATTLERS_COUNT];
+extern u8 gBattlerStatusSummaryTaskId[MAX_BATTLERS_COUNT];
+extern u8 gBattlerInMenuId;
+extern bool8 gDoingBattleAnim;
+extern u32 gTransformedPersonalities[MAX_BATTLERS_COUNT];
+extern u16 gBattleMovePower;
+extern u16 gMoveToLearn;
+extern u8 gBattleMonForms[MAX_BATTLERS_COUNT];
+
+extern MainCallback gPreBattleCallback1;
 extern void (*gBattleMainFunc)(void);
+extern struct BattleResults gBattleResults;
 extern u8 gLeveledUpInBattle;
+extern void (*gBattlerControllerFuncs[MAX_BATTLERS_COUNT])(void);
+extern u8 gHealthboxSpriteIds[MAX_BATTLERS_COUNT];
+extern u8 gDebugBattleFlags;
+extern u8 gMultiUsePlayerCursor;
+extern u8 gNumberOfMovesToChoose;
+extern u8 gBattleControllerData[MAX_BATTLERS_COUNT];
 
 // src/battle_2.o
 void CB2_PreInitMultiBattle(void);
