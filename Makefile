@@ -1,4 +1,4 @@
-KEEP_TEMPS ?= 0
+KEEP_TEMPS  ?= 0
 BUILD_DIR := build
 
 ifeq (modern,$(MAKECMDGOALS))
@@ -90,7 +90,7 @@ INCLUDE_CPP_ARGS := $(INCLUDE_DIRS:%=-iquote %)
 INCLUDE_SCANINC_ARGS := $(INCLUDE_DIRS:%=-I %)
 
 O_LEVEL ?= 2
-CPPFLAGS := $(INCLUDE_CPP_ARGS) -Werror -Wno-trigraphs -D $(GAME_VERSION) -D REVISION=$(GAME_REVISION) -D $(GAME_LANGUAGE) -D DEBUG_FIX=$(DEBUG_FIX) -D DEBUG=$(DEBUG) -D MODERN=$(MODERN)
+CPPFLAGS := $(INCLUDE_CPP_ARGS) -Werror -Wno-trigraphs -DMODERN=$(MODERN) -D $(GAME_VERSION) -D REVISION=$(GAME_REVISION) -D $(GAME_LANGUAGE) -D DEBUG_FIX=$(DEBUG_FIX) -D DEBUG=$(DEBUG)
 ifeq ($(MODERN),0)
   CPPFLAGS += -I tools/agbcc/include -I tools/agbcc -nostdinc -undef -std=gnu89
   CC1 := tools/agbcc/bin/agbcc$(EXE)
@@ -102,7 +102,7 @@ else
   MODERNCC := $(PREFIX)gcc
   PATH_MODERNCC := PATH="$(PATH)" $(MODERNCC)
   CC1 := $(shell $(PATH_MODERNCC) --print-prog-name=cc1) -quiet
-  override CFLAGS += -g -mthumb -mthumb-interwork -mabi=apcs-gnu -mcpu=arm7tdmi -O$(O_LEVEL) -fno-toplevel-reorder -fno-aggressive-loop-optimizations -Wno-pointer-to-int-cast -Wno-stringop-overflow
+  override CFLAGS += -g -mthumb -mthumb-interwork -O$(O_LEVEL) -mabi=apcs-gnu -mcpu=arm7tdmi -fno-toplevel-reorder -fno-aggressive-loop-optimizations -Wno-pointer-to-int-cast -Wno-stringop-overflow
   LIBPATH := -L "$(dir $(shell $(PATH_MODERNCC) -mthumb -print-file-name=libgcc.a))" -L "$(dir $(shell $(PATH_MODERNCC) -mthumb -print-file-name=libnosys.a))" -L "$(dir $(shell $(PATH_MODERNCC) -mthumb -print-file-name=libc.a))"
   LIB := $(LIBPATH) -lc -lnosys -lgcc -L../../libagbsyscall -lagbsyscall
 endif
@@ -115,7 +115,6 @@ endif
 # Variable filled out in other make files
 AUTO_GEN_TARGETS :=
 include make_tools.mk
-
 # Tool executables
 GFX       := $(TOOLS_DIR)/gbagfx/gbagfx$(EXE)
 RSFONT    := $(TOOLS_DIR)/rsfont/rsfont$(EXE)
@@ -131,26 +130,38 @@ JSONPROC  := $(TOOLS_DIR)/jsonproc/jsonproc$(EXE)
 PERL := perl
 SHA1 := $(shell { command -v sha1sum || command -v shasum; } 2>/dev/null) -c
 
+MAKEFLAGS += --no-print-directory
+
+# Clear the default suffixes
+.SUFFIXES:
+# Don't delete intermediate files
+.SECONDARY:
+# Delete files that weren't built properly
+.DELETE_ON_ERROR:
+
 ALL_BUILDS := ruby ruby_debug ruby_rev1 ruby_rev2 sapphire sapphire_debug sapphire_rev1 sapphire_rev2 ruby_de ruby_de_debug ruby_de_rev1 sapphire_de sapphire_de_debug sapphire_de_rev1
 MODERN_BUILDS := $(ALL_BUILDS:%=%_modern)
 
-# Available targets
-.PHONY: all rom modern $(MODERN_BUILDS) compare compare_all clean tidy syms libagbsyscall $(ALL_BUILDS)
-.PHONY: $(ALL_BUILDS:%=compare_%)
-
 # Wrapper targets delegate setup and dependency scanning to the selected build.
 BUILD_WRAPPERS := compare_all $(ALL_BUILDS) $(MODERN_BUILDS) $(ALL_BUILDS:%=compare_%)
-RULES_NO_SCAN += clean clean-assets tidy tidymodern tidynonmodern generated clean-generated
-RULES_NO_SCAN += libagbsyscall $(BUILD_WRAPPERS)
-.PHONY: clean-assets tidymodern tidynonmodern generated clean-generated
-
 # Shared assets must have one writer. Each recursive build still uses -j.
 ifneq (,$(filter $(BUILD_WRAPPERS),$(MAKECMDGOALS)))
 .NOTPARALLEL:
 endif
 
+RULES_NO_SCAN += libagbsyscall clean clean-assets tidy tidymodern tidynonmodern generated clean-generated
+RULES_NO_SCAN += $(BUILD_WRAPPERS)
+.PHONY: all rom modern compare
+.PHONY: syms
+.PHONY: $(RULES_NO_SCAN)
+
+infoshell = $(foreach line, $(shell $1 | sed "s/ /__SPACE__/g"), $(info $(subst __SPACE__, ,$(line))))
+
+# Check if we need to scan dependencies based on the chosen rule OR user preference
 NODEP ?= 0
+# Check if we need to pre-build tools and generate assets based on the chosen rule.
 SETUP_PREREQS ?= 1
+# Disable dependency scanning for rules that don't need it.
 ifneq (,$(MAKECMDGOALS))
   ifeq (,$(filter-out $(RULES_NO_SCAN),$(MAKECMDGOALS)))
     NODEP := 1
@@ -159,24 +170,20 @@ ifneq (,$(MAKECMDGOALS))
 endif
 
 .SHELLSTATUS ?= 0
+
 ifeq ($(SETUP_PREREQS),1)
+  # If set on: Default target or a rule requiring a scan
+  # Forcibly execute `make tools` since we need them for what we are doing.
   $(foreach line, $(shell $(MAKE) -f make_tools.mk | sed "s/ /__SPACE__/g"), $(info $(subst __SPACE__, ,$(line))))
   ifneq ($(.SHELLSTATUS),0)
-    $(error Failed to build tools)
+    $(error Errors occurred while building tools. See error messages above for more details)
   endif
+  # Oh and also generate mapjson sources before we use `SCANINC`.
   $(foreach line, $(shell $(MAKE) generated | sed "s/ /__SPACE__/g"), $(info $(subst __SPACE__, ,$(line))))
   ifneq ($(.SHELLSTATUS),0)
-    $(error Failed to generate source files)
+    $(error Errors occurred while generating map-related sources. See error messages above for more details)
   endif
 endif
-
-MAKEFLAGS += --no-print-directory
-# Clear the default suffixes
-.SUFFIXES:
-# Don't delete intermediate files
-.SECONDARY:
-# Delete files that weren't built properly
-.DELETE_ON_ERROR:
 
 # Collect sources
 C_SRCS_IN := $(wildcard $(C_SUBDIR)/*.c $(C_SUBDIR)/*/*.c $(C_SUBDIR)/*/*/*.c)
@@ -249,19 +256,51 @@ tidymodern:
 	$(RM) $(CLEAN_BUILDS:%=poke%_modern{.gba,.elf,.map})
 	$(RM) -r $(MODERN_BUILDS_DIRS)
 
-libagbsyscall:
-	@$(MAKE) -C libagbsyscall TOOLCHAIN=$(TOOLCHAIN) MODERN=$(MODERN)
+GFX_OPTS :=
 
-# Special configurations required for lib files
+# Other rules
+include graphics_file_rules.mk
+include map_data_rules.mk
+include json_data_rules.mk
+include audio_rules.mk
+
+# Standalone generation needs the same two host tools as normal setup.
+$(MAPJSON): $(TOOLS_DIR)/mapjson ;
+$(JSONPROC): $(TOOLS_DIR)/jsonproc ;
+
+generated: $(AUTO_GEN_TARGETS)
+	@: # Silence the "Nothing to be done for `generated'" message, which some people were confusing for an error.
+
+
+%.s:   ;
+%.png: ;
+%.pal: ;
+%.wav: ;
+
+%.1bpp:   %.png $(GFX) ; $(GFX) $< $@
+%.4bpp:   %.png $(GFX) ; $(GFX) $< $@
+%.8bpp:   %.png $(GFX) ; $(GFX) $< $@
+%.gbapal: %.pal $(GFX) ; $(GFX) $< $@
+%.gbapal: %.png $(GFX) ; $(GFX) $< $@
+%.lz:     % $(GFX) ; $(GFX) $< $@ $(GFX_OPTS)
+%.rl:     % $(GFX) ; $(GFX) $< $@
+
+clean-generated:
+	@rm -f $(AUTO_GEN_TARGETS)
+	@echo "rm -f <AUTO_GEN_TARGETS>"
+
 ifeq ($(MODERN),0)
-$(C_BUILDDIR)/siirtc.o:            CFLAGS := -mthumb-interwork
-$(C_BUILDDIR)/agb_flash.o:         CFLAGS := -O1 -mthumb-interwork
-$(C_BUILDDIR)/agb_flash_1m.o:      CFLAGS := -O1 -mthumb-interwork
-$(C_BUILDDIR)/agb_flash_mx.o:      CFLAGS := -O1 -mthumb-interwork
-$(C_BUILDDIR)/m4a.o:               CC1 := tools/agbcc/bin/old_agbcc$(EXE)
-$(C_BUILDDIR)/libisagbprn.o:       CC1 := tools/agbcc/bin/old_agbcc$(EXE)
-$(C_BUILDDIR)/libisagbprn.o:       CFLAGS := -mthumb-interwork
+$(C_BUILDDIR)/siirtc.o: CFLAGS := -mthumb-interwork
+$(C_BUILDDIR)/agb_flash.o: CFLAGS := -O -mthumb-interwork
+$(C_BUILDDIR)/agb_flash_1m.o: CFLAGS := -O -mthumb-interwork
+$(C_BUILDDIR)/agb_flash_mx.o: CFLAGS := -O -mthumb-interwork
+$(C_BUILDDIR)/m4a.o: CC1 := tools/agbcc/bin/old_agbcc$(EXE)
+$(C_BUILDDIR)/libisagbprn.o: CC1 := tools/agbcc/bin/old_agbcc$(EXE)
+$(C_BUILDDIR)/libisagbprn.o: CFLAGS := -mthumb-interwork
 endif
+
+# C and assembly in src/ and data/ pass through preproc.
+$(C_OBJS) $(C_ASM_OBJS) $(DATA_ASM_OBJS): charmap.txt $(PREPROC)
 
 # Dependency rules (for the *.c & *.s sources to .o files)
 # Have to be explicit or else missing files won't be reported.
@@ -318,6 +357,20 @@ ifneq ($(NODEP),1)
 -include $(addprefix $(OBJ_DIR)/,$(DATA_ASM_SRCS:.s=.d))
 endif
 
+$(OBJ_DIR)/sym_bss.ld: sym_bss.txt $(RAMSCRGEN)
+	$(CPP) -P $(CPPFLAGS) -x c $< -o $(@:.ld=.txt)
+	$(RAMSCRGEN) .bss $(@:.ld=.txt) $(GAME_LANGUAGE) > $@
+
+$(OBJ_DIR)/sym_common.ld: sym_common.txt $(C_OBJS) $(RAMSCRGEN)
+	$(CPP) -P $(CPPFLAGS) -x c $< -o $(@:.ld=.txt)
+	$(RAMSCRGEN) COMMON $(@:.ld=.txt) $(GAME_LANGUAGE) -c $(C_BUILDDIR),common_syms > $@
+
+$(OBJ_DIR)/sym_ewram.ld: sym_ewram.txt $(RAMSCRGEN)
+	$(CPP) -P $(CPPFLAGS) -x c $< -o $(@:.ld=.txt)
+	$(RAMSCRGEN) ewram_data $(@:.ld=.txt) $(GAME_LANGUAGE) > $@
+
+# HINT: The '-x' prevents GCC from erroring on '-E' being used with a
+# linker script.
 $(OBJ_DIR)/memory.ld: memory.txt tools/cpp-toplevel-only.awk
 	$(CPP) $(CPPFLAGS) -C -MMD -MP -MQ $@ -MF $(OBJ_DIR)/memory.d -x c-header $< | awk -f tools/cpp-toplevel-only.awk > $@
 
@@ -325,18 +378,7 @@ ifneq ($(NODEP),1)
 -include $(OBJ_DIR)/memory.d
 endif
 
-$(OBJ_DIR)/sym_bss.ld: sym_bss.txt $(RAMSCRGEN)
-	$(CPP) -P $(CPPFLAGS) -x c $< -o $(@:.ld=.txt)
-	$(RAMSCRGEN) .bss $(@:.ld=.txt) $(GAME_LANGUAGE) > $@
-
-$(OBJ_DIR)/sym_ewram.ld: sym_ewram.txt $(RAMSCRGEN)
-	$(CPP) -P $(CPPFLAGS) -x c $< -o $(@:.ld=.txt)
-	$(RAMSCRGEN) ewram_data $(@:.ld=.txt) $(GAME_LANGUAGE) > $@
-
-$(OBJ_DIR)/sym_common.ld: sym_common.txt $(C_OBJS) $(RAMSCRGEN)
-	$(CPP) -P $(CPPFLAGS) -x c $< -o $(@:.ld=.txt)
-	$(RAMSCRGEN) COMMON $(@:.ld=.txt) $(GAME_LANGUAGE) -c $(C_BUILDDIR),common_syms > $@
-
+# Linker script
 ifeq ($(MODERN),0)
 LD_SCRIPT := ld_script.ld
 LD_SCRIPT_DEPS := $(OBJ_DIR)/sym_bss.ld $(OBJ_DIR)/sym_common.ld $(OBJ_DIR)/sym_ewram.ld $(OBJ_DIR)/memory.ld
@@ -345,14 +387,26 @@ LD_SCRIPT := ld_script_modern.ld
 LD_SCRIPT_DEPS := $(OBJ_DIR)/sym_ewram.ld $(OBJ_DIR)/memory.ld
 endif
 
+# Final rules
+
+libagbsyscall:
+	@$(MAKE) -C libagbsyscall TOOLCHAIN=$(TOOLCHAIN) MODERN=$(MODERN)
+
+# Elf from object files
+LDFLAGS = -Map ../../$(MAP)
 $(ELF): $(LD_SCRIPT) $(LD_SCRIPT_DEPS) $(OBJS) libagbsyscall
-	@echo "cd $(OBJ_DIR) && $(LD) -T ../../$(LD_SCRIPT) --print-memory-usage -Map ../../$(MAP) -o ../../$@ <objects> <lib>"
-	@cd $(OBJ_DIR) && $(LD) -T ../../$(LD_SCRIPT) --print-memory-usage -Map ../../$(MAP) -o ../../$@ $(OBJS_REL) $(LIB)
+	@cd $(OBJ_DIR) && $(LD) $(LDFLAGS) -T ../../$< --print-memory-usage -o ../../$@ $(OBJS_REL) $(LIB) | grep -v '^ *_'
+	@echo "cd $(OBJ_DIR) && $(LD) $(LDFLAGS) -T ../../$< --print-memory-usage -o ../../$@ <objs> <libs>"
 	$(FIX) $@ -t"$(TITLE)" -c$(GAME_CODE) -m$(MAKER_CODE) -r$(GAME_REVISION) --silent
 
+# Builds the rom from the elf file
 $(ROM): $(ELF)
 	$(OBJCOPY) -O binary --gap-fill 0xFF --pad-to 0x9000000 $< $@
 	$(FIX) $@ -p --silent
+
+# Symbol file (`make syms`)
+$(SYM): $(ELF)
+	$(OBJDUMP) -t $< | sort -u | grep -E "^0[2389]" | $(PERL) -p -e 's/^(\w{8}) (\w).{6} \S+\t(\w{8}) (\S+)$$/\1 \2 \3 \4/g' > $@
 
 # "friendly" target names for convenience sake
 ruby:              ; @$(MAKE) GAME_VERSION=RUBY
@@ -399,37 +453,3 @@ compare_ruby_de_rev1:      ; @$(MAKE) GAME_VERSION=RUBY GAME_LANGUAGE=GERMAN GAM
 compare_sapphire_de:       ; @$(MAKE) GAME_VERSION=SAPPHIRE GAME_LANGUAGE=GERMAN COMPARE=1
 compare_sapphire_de_debug: ; @$(MAKE) GAME_VERSION=SAPPHIRE GAME_LANGUAGE=GERMAN DEBUG=1 COMPARE=1
 compare_sapphire_de_rev1:  ; @$(MAKE) GAME_VERSION=SAPPHIRE GAME_LANGUAGE=GERMAN GAME_REVISION=1 COMPARE=1
-
-GFX_OPTS :=
-
-include graphics_file_rules.mk
-include map_data_rules.mk
-include json_data_rules.mk
-include audio_rules.mk
-
-# C and assembly in src/ and data/ pass through preproc.
-$(C_OBJS) $(C_ASM_OBJS) $(DATA_ASM_OBJS): charmap.txt $(PREPROC)
-
-# Standalone generation needs the same two host tools as normal setup.
-$(MAPJSON): $(TOOLS_DIR)/mapjson ;
-$(JSONPROC): $(TOOLS_DIR)/jsonproc ;
-
-generated: $(AUTO_GEN_TARGETS)
-
-clean-generated:
-	$(RM) $(AUTO_GEN_TARGETS)
-
-%.1bpp:   %.png $(GFX) ; $(GFX) $< $@ $(GFX_OPTS)
-%.4bpp:   %.png $(GFX) ; $(GFX) $< $@ $(GFX_OPTS)
-%.8bpp:   %.png $(GFX) ; $(GFX) $< $@ $(GFX_OPTS)
-%.gbapal: %.pal $(GFX) ; $(GFX) $< $@ $(GFX_OPTS)
-%.gbapal: %.png $(GFX) ; $(GFX) $< $@ $(GFX_OPTS)
-%.lz:     % $(GFX) ; $(GFX) $< $@ $(GFX_OPTS)
-%.rl:     % $(GFX) ; $(GFX) $< $@ $(GFX_OPTS)
-
-###################
-### Symbol file ###
-###################
-
-$(SYM): $(ELF)
-	$(OBJDUMP) -t $< | sort -u | grep -E "^0[2389]" | $(PERL) -p -e 's/^(\w{8}) (\w).{6} \S+\t(\w{8}) (\S+)$$/\1 \2 \3 \4/g' > $@
