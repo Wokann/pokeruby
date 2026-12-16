@@ -3107,6 +3107,7 @@ AI_HPAware_DiscouragedEffectsWhenTargetLowHP: @ 81DC07D
 
 AI_TrySunnyDayStart: @ 81DC0B9
 	if_not_effect EFFECT_SUNNY_DAY, AI_TrySunnyDayStart_End
+	@ if_not_effect leaves funcResult unchanged until is_first_turn_for runs.
 	if_equal 0, AI_TrySunnyDayStart_End
 	is_first_turn_for AI_USER
 	if_equal 0, AI_TrySunnyDayStart_End
