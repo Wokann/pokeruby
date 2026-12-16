@@ -63,12 +63,11 @@ const u16 gTilesetAnims_General_Flower_Frame0[] = INCGFX_U16("data/tilesets/prim
 const u16 gTilesetAnims_General_Flower_Frame2[] = INCGFX_U16("data/tilesets/primary/general/anim/flower/2.png", ".4bpp");
 const u16 tileset_anims_space_0[16] = {};
 
-const u16 *const gTilesetAnims_General_Flower[] =
-{
+const u16 *const gTilesetAnims_General_Flower[] = {
     gTilesetAnims_General_Flower_Frame0,
     gTilesetAnims_General_Flower_Frame1,
     gTilesetAnims_General_Flower_Frame0,
-    gTilesetAnims_General_Flower_Frame2,
+    gTilesetAnims_General_Flower_Frame2
 };
 
 const u16 gTilesetAnims_General_Water_Frame0[] = INCGFX_U16("data/tilesets/primary/general/anim/water/0.png", ".4bpp");
@@ -80,8 +79,7 @@ const u16 gTilesetAnims_General_Water_Frame5[] = INCGFX_U16("data/tilesets/prima
 const u16 gTilesetAnims_General_Water_Frame6[] = INCGFX_U16("data/tilesets/primary/general/anim/water/6.png", ".4bpp");
 const u16 gTilesetAnims_General_Water_Frame7[] = INCGFX_U16("data/tilesets/primary/general/anim/water/7.png", ".4bpp");
 
-const u16 *const gTilesetAnims_General_Water[] =
-{
+const u16 *const gTilesetAnims_General_Water[] = {
     gTilesetAnims_General_Water_Frame0,
     gTilesetAnims_General_Water_Frame1,
     gTilesetAnims_General_Water_Frame2,
@@ -89,7 +87,7 @@ const u16 *const gTilesetAnims_General_Water[] =
     gTilesetAnims_General_Water_Frame4,
     gTilesetAnims_General_Water_Frame5,
     gTilesetAnims_General_Water_Frame6,
-    gTilesetAnims_General_Water_Frame7,
+    gTilesetAnims_General_Water_Frame7
 };
 
 const u16 gTilesetAnims_General_SandWaterEdge_Frame0[] = INCGFX_U16("data/tilesets/primary/general/anim/sand_water_edge/0.png", ".4bpp");
@@ -100,8 +98,7 @@ const u16 gTilesetAnims_General_SandWaterEdge_Frame4[] = INCGFX_U16("data/tilese
 const u16 gTilesetAnims_General_SandWaterEdge_Frame5[] = INCGFX_U16("data/tilesets/primary/general/anim/sand_water_edge/5.png", ".4bpp");
 const u16 gTilesetAnims_General_SandWaterEdge_Frame6[] = INCGFX_U16("data/tilesets/primary/general/anim/sand_water_edge/6.png", ".4bpp");
 
-const u16 *const gTilesetAnims_General_SandWaterEdge[] =
-{
+const u16 *const gTilesetAnims_General_SandWaterEdge[] = {
     gTilesetAnims_General_SandWaterEdge_Frame0,
     gTilesetAnims_General_SandWaterEdge_Frame1,
     gTilesetAnims_General_SandWaterEdge_Frame2,
@@ -109,7 +106,7 @@ const u16 *const gTilesetAnims_General_SandWaterEdge[] =
     gTilesetAnims_General_SandWaterEdge_Frame4,
     gTilesetAnims_General_SandWaterEdge_Frame5,
     gTilesetAnims_General_SandWaterEdge_Frame6,
-    gTilesetAnims_General_SandWaterEdge_Frame0,
+    gTilesetAnims_General_SandWaterEdge_Frame0
 };
 
 const u16 gTilesetAnims_General_Waterfall_Frame0[] = INCGFX_U16("data/tilesets/primary/general/anim/waterfall/0.png", ".4bpp");
@@ -117,12 +114,11 @@ const u16 gTilesetAnims_General_Waterfall_Frame1[] = INCGFX_U16("data/tilesets/p
 const u16 gTilesetAnims_General_Waterfall_Frame2[] = INCGFX_U16("data/tilesets/primary/general/anim/waterfall/2.png", ".4bpp");
 const u16 gTilesetAnims_General_Waterfall_Frame3[] = INCGFX_U16("data/tilesets/primary/general/anim/waterfall/3.png", ".4bpp");
 
-const u16 *const gTilesetAnims_General_Waterfall[] =
-{
+const u16 *const gTilesetAnims_General_Waterfall[] = {
     gTilesetAnims_General_Waterfall_Frame0,
     gTilesetAnims_General_Waterfall_Frame1,
     gTilesetAnims_General_Waterfall_Frame2,
-    gTilesetAnims_General_Waterfall_Frame3,
+    gTilesetAnims_General_Waterfall_Frame3
 };
 
 const u16 gTilesetAnims_General_LandWaterEdge_Frame0[] = INCGFX_U16("data/tilesets/primary/general/anim/land_water_edge/0.png", ".4bpp");
@@ -130,12 +126,11 @@ const u16 gTilesetAnims_General_LandWaterEdge_Frame1[] = INCGFX_U16("data/tilese
 const u16 gTilesetAnims_General_LandWaterEdge_Frame2[] = INCGFX_U16("data/tilesets/primary/general/anim/land_water_edge/2.png", ".4bpp");
 const u16 gTilesetAnims_General_LandWaterEdge_Frame3[] = INCGFX_U16("data/tilesets/primary/general/anim/land_water_edge/3.png", ".4bpp");
 
-const u16 *const gTilesetAnims_General_LandWaterEdge[] =
-{
+const u16 *const gTilesetAnims_General_LandWaterEdge[] = {
     gTilesetAnims_General_LandWaterEdge_Frame0,
     gTilesetAnims_General_LandWaterEdge_Frame1,
     gTilesetAnims_General_LandWaterEdge_Frame2,
-    gTilesetAnims_General_LandWaterEdge_Frame3,
+    gTilesetAnims_General_LandWaterEdge_Frame3
 };
 
 const u16 gTilesetAnims_Lavaridge_Steam_Frame0[] = INCGFX_U16("data/tilesets/secondary/lavaridge/anim/steam/0.png", ".4bpp");
@@ -143,24 +138,22 @@ const u16 gTilesetAnims_Lavaridge_Steam_Frame1[] = INCGFX_U16("data/tilesets/sec
 const u16 gTilesetAnims_Lavaridge_Steam_Frame2[] = INCGFX_U16("data/tilesets/secondary/lavaridge/anim/steam/2.png", ".4bpp");
 const u16 gTilesetAnims_Lavaridge_Steam_Frame3[] = INCGFX_U16("data/tilesets/secondary/lavaridge/anim/steam/3.png", ".4bpp");
 
-const u16 *const gTilesetAnims_Lavaridge_Steam[] =
-{
+const u16 *const gTilesetAnims_Lavaridge_Steam[] = {
     gTilesetAnims_Lavaridge_Steam_Frame0,
     gTilesetAnims_Lavaridge_Steam_Frame1,
     gTilesetAnims_Lavaridge_Steam_Frame2,
-    gTilesetAnims_Lavaridge_Steam_Frame3,
+    gTilesetAnims_Lavaridge_Steam_Frame3
 };
 
 const u16 gTilesetAnims_Pacifidlog_LogBridges_Frame0[] = INCGFX_U16("data/tilesets/secondary/pacifidlog/anim/log_bridges/0.png", ".4bpp");
 const u16 gTilesetAnims_Pacifidlog_LogBridges_Frame1[] = INCGFX_U16("data/tilesets/secondary/pacifidlog/anim/log_bridges/1.png", ".4bpp");
 const u16 gTilesetAnims_Pacifidlog_LogBridges_Frame2[] = INCGFX_U16("data/tilesets/secondary/pacifidlog/anim/log_bridges/2.png", ".4bpp");
 
-const u16 *const gTilesetAnims_Pacifidlog_LogBridges[] =
-{
+const u16 *const gTilesetAnims_Pacifidlog_LogBridges[] = {
     gTilesetAnims_Pacifidlog_LogBridges_Frame0,
     gTilesetAnims_Pacifidlog_LogBridges_Frame1,
     gTilesetAnims_Pacifidlog_LogBridges_Frame2,
-    gTilesetAnims_Pacifidlog_LogBridges_Frame1,
+    gTilesetAnims_Pacifidlog_LogBridges_Frame1
 };
 
 const u16 gTilesetAnims_Underwater_Seaweed_Frame0[] = INCGFX_U16("data/tilesets/secondary/underwater/anim/seaweed/0.png", ".4bpp");
@@ -168,8 +161,7 @@ const u16 gTilesetAnims_Underwater_Seaweed_Frame1[] = INCGFX_U16("data/tilesets/
 const u16 gTilesetAnims_Underwater_Seaweed_Frame2[] = INCGFX_U16("data/tilesets/secondary/underwater/anim/seaweed/2.png", ".4bpp");
 const u16 gTilesetAnims_Underwater_Seaweed_Frame3[] = INCGFX_U16("data/tilesets/secondary/underwater/anim/seaweed/3.png", ".4bpp");
 
-const u16 *const gTilesetAnims_Underwater_Seaweed[] =
-{
+const u16 *const gTilesetAnims_Underwater_Seaweed[] = {
     gTilesetAnims_Underwater_Seaweed_Frame0,
     gTilesetAnims_Underwater_Seaweed_Frame1,
     gTilesetAnims_Underwater_Seaweed_Frame2,
@@ -185,8 +177,7 @@ const u16 gTilesetAnims_Pacifidlog_WaterCurrents_Frame5[] = INCGFX_U16("data/til
 const u16 gTilesetAnims_Pacifidlog_WaterCurrents_Frame6[] = INCGFX_U16("data/tilesets/secondary/pacifidlog/anim/water_currents/6.png", ".4bpp");
 const u16 gTilesetAnims_Pacifidlog_WaterCurrents_Frame7[] = INCGFX_U16("data/tilesets/secondary/pacifidlog/anim/water_currents/7.png", ".4bpp");
 
-const u16 *const gTilesetAnims_Pacifidlog_WaterCurrents[] =
-{
+const u16 *const gTilesetAnims_Pacifidlog_WaterCurrents[] = {
     gTilesetAnims_Pacifidlog_WaterCurrents_Frame0,
     gTilesetAnims_Pacifidlog_WaterCurrents_Frame1,
     gTilesetAnims_Pacifidlog_WaterCurrents_Frame2,
@@ -202,15 +193,13 @@ const u16 gTilesetAnims_Mauville_Flower1_Frame1[] = INCGFX_U16("data/tilesets/se
 const u16 gTilesetAnims_Mauville_Flower1_Frame2[] = INCGFX_U16("data/tilesets/secondary/mauville/anim/flower_1/2.png", ".4bpp");
 const u16 gTilesetAnims_Mauville_Flower1_Frame3[] = INCGFX_U16("data/tilesets/secondary/mauville/anim/flower_1/3.png", ".4bpp");
 const u16 gTilesetAnims_Mauville_Flower1_Frame4[] = INCGFX_U16("data/tilesets/secondary/mauville/anim/flower_1/4.png", ".4bpp");
-
 const u16 gTilesetAnims_Mauville_Flower2_Frame0[] = INCGFX_U16("data/tilesets/secondary/mauville/anim/flower_2/0.png", ".4bpp");
 const u16 gTilesetAnims_Mauville_Flower2_Frame1[] = INCGFX_U16("data/tilesets/secondary/mauville/anim/flower_2/1.png", ".4bpp");
 const u16 gTilesetAnims_Mauville_Flower2_Frame2[] = INCGFX_U16("data/tilesets/secondary/mauville/anim/flower_2/2.png", ".4bpp");
 const u16 gTilesetAnims_Mauville_Flower2_Frame3[] = INCGFX_U16("data/tilesets/secondary/mauville/anim/flower_2/3.png", ".4bpp");
 const u16 gTilesetAnims_Mauville_Flower2_Frame4[] = INCGFX_U16("data/tilesets/secondary/mauville/anim/flower_2/4.png", ".4bpp");
 
-u16 *const gTilesetAnims_Mauville_Flower1_VDests[] =
-{
+u16 *const gTilesetAnims_Mauville_Flower1_VDests[] = {
     (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(NUM_TILES_IN_PRIMARY + 96)),
     (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(NUM_TILES_IN_PRIMARY + 100)),
     (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(NUM_TILES_IN_PRIMARY + 104)),
@@ -218,11 +207,10 @@ u16 *const gTilesetAnims_Mauville_Flower1_VDests[] =
     (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(NUM_TILES_IN_PRIMARY + 112)),
     (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(NUM_TILES_IN_PRIMARY + 116)),
     (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(NUM_TILES_IN_PRIMARY + 120)),
-    (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(NUM_TILES_IN_PRIMARY + 124)),
+    (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(NUM_TILES_IN_PRIMARY + 124))
 };
 
-u16 *const gTilesetAnims_Mauville_Flower2_VDests[] =
-{
+u16 *const gTilesetAnims_Mauville_Flower2_VDests[] = {
     (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(NUM_TILES_IN_PRIMARY + 128)),
     (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(NUM_TILES_IN_PRIMARY + 132)),
     (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(NUM_TILES_IN_PRIMARY + 136)),
@@ -230,11 +218,10 @@ u16 *const gTilesetAnims_Mauville_Flower2_VDests[] =
     (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(NUM_TILES_IN_PRIMARY + 144)),
     (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(NUM_TILES_IN_PRIMARY + 148)),
     (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(NUM_TILES_IN_PRIMARY + 152)),
-    (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(NUM_TILES_IN_PRIMARY + 156)),
+    (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(NUM_TILES_IN_PRIMARY + 156))
 };
 
-const u16 *const gTilesetAnims_Mauville_Flower1[] =
-{
+const u16 *const gTilesetAnims_Mauville_Flower1[] = {
     gTilesetAnims_Mauville_Flower1_Frame0,
     gTilesetAnims_Mauville_Flower1_Frame0,
     gTilesetAnims_Mauville_Flower1_Frame1,
@@ -246,11 +233,10 @@ const u16 *const gTilesetAnims_Mauville_Flower1[] =
     gTilesetAnims_Mauville_Flower1_Frame3,
     gTilesetAnims_Mauville_Flower1_Frame3,
     gTilesetAnims_Mauville_Flower1_Frame2,
-    gTilesetAnims_Mauville_Flower1_Frame1,
+    gTilesetAnims_Mauville_Flower1_Frame1
 };
 
-const u16 *const gTilesetAnims_Mauville_Flower2[] =
-{
+const u16 *const gTilesetAnims_Mauville_Flower2[] = {
     gTilesetAnims_Mauville_Flower2_Frame0,
     gTilesetAnims_Mauville_Flower2_Frame0,
     gTilesetAnims_Mauville_Flower2_Frame1,
@@ -262,23 +248,21 @@ const u16 *const gTilesetAnims_Mauville_Flower2[] =
     gTilesetAnims_Mauville_Flower2_Frame3,
     gTilesetAnims_Mauville_Flower2_Frame3,
     gTilesetAnims_Mauville_Flower2_Frame2,
-    gTilesetAnims_Mauville_Flower2_Frame1,
+    gTilesetAnims_Mauville_Flower2_Frame1
 };
 
-const u16 *const gTilesetAnims_Mauville_Flower1_B[] =
-{
+const u16 *const gTilesetAnims_Mauville_Flower1_B[] = {
     gTilesetAnims_Mauville_Flower1_Frame0,
     gTilesetAnims_Mauville_Flower1_Frame0,
     gTilesetAnims_Mauville_Flower1_Frame4,
-    gTilesetAnims_Mauville_Flower1_Frame4,
+    gTilesetAnims_Mauville_Flower1_Frame4
 };
 
-const u16 *const gTilesetAnims_Mauville_Flower2_B[] =
-{
+const u16 *const gTilesetAnims_Mauville_Flower2_B[] = {
     gTilesetAnims_Mauville_Flower2_Frame0,
     gTilesetAnims_Mauville_Flower2_Frame0,
     gTilesetAnims_Mauville_Flower2_Frame4,
-    gTilesetAnims_Mauville_Flower2_Frame4,
+    gTilesetAnims_Mauville_Flower2_Frame4
 };
 
 const u16 gTilesetAnims_Rustboro_WindyWater_Frame0[] = INCGFX_U16("data/tilesets/secondary/rustboro/anim/windy_water/0.png", ".4bpp");
@@ -290,8 +274,7 @@ const u16 gTilesetAnims_Rustboro_WindyWater_Frame5[] = INCGFX_U16("data/tilesets
 const u16 gTilesetAnims_Rustboro_WindyWater_Frame6[] = INCGFX_U16("data/tilesets/secondary/rustboro/anim/windy_water/6.png", ".4bpp");
 const u16 gTilesetAnims_Rustboro_WindyWater_Frame7[] = INCGFX_U16("data/tilesets/secondary/rustboro/anim/windy_water/7.png", ".4bpp");
 
-u16 *const gTilesetAnims_Rustboro_WindyWater_VDests[] =
-{
+u16 *const gTilesetAnims_Rustboro_WindyWater_VDests[] = {
     (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(NUM_TILES_IN_PRIMARY + 128)),
     (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(NUM_TILES_IN_PRIMARY + 132)),
     (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(NUM_TILES_IN_PRIMARY + 136)),
@@ -299,11 +282,10 @@ u16 *const gTilesetAnims_Rustboro_WindyWater_VDests[] =
     (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(NUM_TILES_IN_PRIMARY + 144)),
     (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(NUM_TILES_IN_PRIMARY + 148)),
     (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(NUM_TILES_IN_PRIMARY + 152)),
-    (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(NUM_TILES_IN_PRIMARY + 156)),
+    (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(NUM_TILES_IN_PRIMARY + 156))
 };
 
-const u16 *const gTilesetAnims_Rustboro_WindyWater[] =
-{
+const u16 *const gTilesetAnims_Rustboro_WindyWater[] = {
     gTilesetAnims_Rustboro_WindyWater_Frame0,
     gTilesetAnims_Rustboro_WindyWater_Frame1,
     gTilesetAnims_Rustboro_WindyWater_Frame2,
@@ -311,16 +293,15 @@ const u16 *const gTilesetAnims_Rustboro_WindyWater[] =
     gTilesetAnims_Rustboro_WindyWater_Frame4,
     gTilesetAnims_Rustboro_WindyWater_Frame5,
     gTilesetAnims_Rustboro_WindyWater_Frame6,
-    gTilesetAnims_Rustboro_WindyWater_Frame7,
+    gTilesetAnims_Rustboro_WindyWater_Frame7
 };
 
 const u16 gTilesetAnims_Rustboro_Fountain_Frame0[] = INCGFX_U16("data/tilesets/secondary/rustboro/anim/fountain/0.png", ".4bpp");
 const u16 gTilesetAnims_Rustboro_Fountain_Frame1[] = INCGFX_U16("data/tilesets/secondary/rustboro/anim/fountain/1.png", ".4bpp");
 
-const u16 *const gTilesetAnims_Rustboro_Fountain[] =
-{
+const u16 *const gTilesetAnims_Rustboro_Fountain[] = {
     gTilesetAnims_Rustboro_Fountain_Frame0,
-    gTilesetAnims_Rustboro_Fountain_Frame1,
+    gTilesetAnims_Rustboro_Fountain_Frame1
 };
 
 const u16 gTilesetAnims_Lavaridge_Cave_Lava_Frame0[] = INCGFX_U16("data/tilesets/secondary/cave/anim/lava/0.png", ".4bpp");
@@ -334,12 +315,11 @@ const u16 gTilesetAnims_Lavaridge_Cave_Lava_Frame6[] = INCGFX_U16("data/tilesets
 const u16 gTilesetAnims_Lavaridge_Cave_Lava_Frame7[] = INCGFX_U16("data/tilesets/secondary/cave/anim/lava/7.png", ".4bpp");
 const u16 tileset_anims_space_3[16] = {};
 
-const u16 *const gTilesetAnims_Lavaridge_Cave_Lava[] =
-{
+const u16 *const gTilesetAnims_Lavaridge_Cave_Lava[] = {
     gTilesetAnims_Lavaridge_Cave_Lava_Frame0,
     gTilesetAnims_Lavaridge_Cave_Lava_Frame1,
     gTilesetAnims_Lavaridge_Cave_Lava_Frame2,
-    gTilesetAnims_Lavaridge_Cave_Lava_Frame3,
+    gTilesetAnims_Lavaridge_Cave_Lava_Frame3
 };
 
 const u16 gTilesetAnims_EverGrande_Flowers_Frame0[] = INCGFX_U16("data/tilesets/secondary/ever_grande/anim/flowers/0.png", ".4bpp");
@@ -352,8 +332,7 @@ const u16 gTilesetAnims_EverGrande_Flowers_Frame6[] = INCGFX_U16("data/tilesets/
 const u16 gTilesetAnims_EverGrande_Flowers_Frame7[] = INCGFX_U16("data/tilesets/secondary/ever_grande/anim/flowers/7.png", ".4bpp");
 const u16 tileset_anims_space_4[16] = {};
 
-u16 *const gTilesetAnims_EverGrande_VDests[] =
-{
+u16 *const gTilesetAnims_EverGrande_VDests[] = {
     (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(NUM_TILES_IN_PRIMARY + 224)),
     (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(NUM_TILES_IN_PRIMARY + 228)),
     (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(NUM_TILES_IN_PRIMARY + 232)),
@@ -361,11 +340,10 @@ u16 *const gTilesetAnims_EverGrande_VDests[] =
     (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(NUM_TILES_IN_PRIMARY + 240)),
     (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(NUM_TILES_IN_PRIMARY + 244)),
     (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(NUM_TILES_IN_PRIMARY + 248)),
-    (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(NUM_TILES_IN_PRIMARY + 252)),
+    (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(NUM_TILES_IN_PRIMARY + 252))
 };
 
-const u16 *const gTilesetAnims_EverGrande_Flowers[] =
-{
+const u16 *const gTilesetAnims_EverGrande_Flowers[] = {
     gTilesetAnims_EverGrande_Flowers_Frame0,
     gTilesetAnims_EverGrande_Flowers_Frame1,
     gTilesetAnims_EverGrande_Flowers_Frame2,
@@ -373,16 +351,15 @@ const u16 *const gTilesetAnims_EverGrande_Flowers[] =
     gTilesetAnims_EverGrande_Flowers_Frame4,
     gTilesetAnims_EverGrande_Flowers_Frame5,
     gTilesetAnims_EverGrande_Flowers_Frame6,
-    gTilesetAnims_EverGrande_Flowers_Frame7,
+    gTilesetAnims_EverGrande_Flowers_Frame7
 };
 
 const u16 gTilesetAnims_Building_TvTurnedOn_Frame0[] = INCGFX_U16("data/tilesets/primary/building/anim/tv_turned_on/0.png", ".4bpp");
 const u16 gTilesetAnims_Building_TvTurnedOn_Frame1[] = INCGFX_U16("data/tilesets/primary/building/anim/tv_turned_on/1.png", ".4bpp");
 
-const u16 *const gTilesetAnims_Building_TvTurnedOn[] =
-{
+const u16 *const gTilesetAnims_Building_TvTurnedOn[] = {
     gTilesetAnims_Building_TvTurnedOn_Frame0,
-    gTilesetAnims_Building_TvTurnedOn_Frame1,
+    gTilesetAnims_Building_TvTurnedOn_Frame1
 };
 
 const u16 gTilesetAnims_SootopolisGym_SideWaterfall_Frame0[] = INCGFX_U16("data/tilesets/secondary/sootopolis_gym/anim/side_waterfall/0.png", ".4bpp");
@@ -392,18 +369,16 @@ const u16 gTilesetAnims_SootopolisGym_FrontWaterfall_Frame0[] = INCGFX_U16("data
 const u16 gTilesetAnims_SootopolisGym_FrontWaterfall_Frame1[] = INCGFX_U16("data/tilesets/secondary/sootopolis_gym/anim/front_waterfall/1.png", ".4bpp");
 const u16 gTilesetAnims_SootopolisGym_FrontWaterfall_Frame2[] = INCGFX_U16("data/tilesets/secondary/sootopolis_gym/anim/front_waterfall/2.png", ".4bpp");
 
-const u16 *const gTilesetAnims_SootopolisGym_SideWaterfall[] =
-{
+const u16 *const gTilesetAnims_SootopolisGym_SideWaterfall[] = {
     gTilesetAnims_SootopolisGym_SideWaterfall_Frame0,
     gTilesetAnims_SootopolisGym_SideWaterfall_Frame1,
-    gTilesetAnims_SootopolisGym_SideWaterfall_Frame2,
+    gTilesetAnims_SootopolisGym_SideWaterfall_Frame2
 };
 
-const u16 *const gTilesetAnims_SootopolisGym_FrontWaterfall[] =
-{
+const u16 *const gTilesetAnims_SootopolisGym_FrontWaterfall[] = {
     gTilesetAnims_SootopolisGym_FrontWaterfall_Frame0,
     gTilesetAnims_SootopolisGym_FrontWaterfall_Frame1,
-    gTilesetAnims_SootopolisGym_FrontWaterfall_Frame2,
+    gTilesetAnims_SootopolisGym_FrontWaterfall_Frame2
 };
 
 const u16 gTilesetAnims_EliteFour_FloorLight_Frame0[] = INCGFX_U16("data/tilesets/secondary/elite_four/anim/floor_light/0.png", ".4bpp");
@@ -414,38 +389,34 @@ const u16 gTilesetAnims_EliteFour_WallLights_Frame2[] = INCGFX_U16("data/tileset
 const u16 gTilesetAnims_EliteFour_WallLights_Frame3[] = INCGFX_U16("data/tilesets/secondary/elite_four/anim/wall_lights/3.png", ".4bpp");
 const u16 tileset_anims_space_5[16] = {};
 
-const u16 *const gTilesetAnims_EliteFour_WallLights[] =
-{
+const u16 *const gTilesetAnims_EliteFour_WallLights[] = {
     gTilesetAnims_EliteFour_WallLights_Frame0,
     gTilesetAnims_EliteFour_WallLights_Frame1,
     gTilesetAnims_EliteFour_WallLights_Frame2,
-    gTilesetAnims_EliteFour_WallLights_Frame3,
+    gTilesetAnims_EliteFour_WallLights_Frame3
 };
 
-const u16 *const gTilesetAnims_EliteFour_FloorLight[] =
-{
+const u16 *const gTilesetAnims_EliteFour_FloorLight[] = {
     gTilesetAnims_EliteFour_FloorLight_Frame0,
-    gTilesetAnims_EliteFour_FloorLight_Frame1,
+    gTilesetAnims_EliteFour_FloorLight_Frame1
 };
 
 const u16 gTilesetAnims_MauvilleGym_ElectricGates_Frame0[] = INCGFX_U16("data/tilesets/secondary/mauville_gym/anim/electric_gates/0.png", ".4bpp");
 const u16 gTilesetAnims_MauvilleGym_ElectricGates_Frame1[] = INCGFX_U16("data/tilesets/secondary/mauville_gym/anim/electric_gates/1.png", ".4bpp");
 const u16 tileset_anims_space_6[16] = {};
 
-const u16 *const gTilesetAnims_MauvilleGym_ElectricGates[] =
-{
+const u16 *const gTilesetAnims_MauvilleGym_ElectricGates[] = {
     gTilesetAnims_MauvilleGym_ElectricGates_Frame0,
-    gTilesetAnims_MauvilleGym_ElectricGates_Frame1,
+    gTilesetAnims_MauvilleGym_ElectricGates_Frame1
 };
 
 const u16 gTilesetAnims_BikeShop_BlinkingLights_Frame0[] = INCGFX_U16("data/tilesets/secondary/bike_shop/anim/blinking_lights/0.png", ".4bpp");
 const u16 gTilesetAnims_BikeShop_BlinkingLights_Frame1[] = INCGFX_U16("data/tilesets/secondary/bike_shop/anim/blinking_lights/1.png", ".4bpp");
 const u16 tileset_anims_space_7[16] = {};
 
-const u16 *const gTilesetAnims_BikeShop_BlinkingLights[] =
-{
+const u16 *const gTilesetAnims_BikeShop_BlinkingLights[] = {
     gTilesetAnims_BikeShop_BlinkingLights_Frame0,
-    gTilesetAnims_BikeShop_BlinkingLights_Frame1,
+    gTilesetAnims_BikeShop_BlinkingLights_Frame1
 };
 
 static void ResetTilesetAnimBuffer(void)
@@ -461,20 +432,17 @@ static void AppendTilesetAnimToBuffer(const u16 *src, u16 *dest, u16 size)
         sTilesetDMA3TransferBuffer[sTilesetDMA3TransferBufferSize].src = src;
         sTilesetDMA3TransferBuffer[sTilesetDMA3TransferBufferSize].dest = dest;
         sTilesetDMA3TransferBuffer[sTilesetDMA3TransferBufferSize].size = size;
-        sTilesetDMA3TransferBufferSize++;
+        sTilesetDMA3TransferBufferSize ++;
     }
 }
 
 void TransferTilesetAnimsBuffer(void)
 {
     int i;
-    for (i = 0; i < sTilesetDMA3TransferBufferSize; i++)
-    {
-        DmaCopy16(3,
-            sTilesetDMA3TransferBuffer[i].src,
-            sTilesetDMA3TransferBuffer[i].dest,
-            sTilesetDMA3TransferBuffer[i].size);
-    }
+
+    for (i = 0; i < sTilesetDMA3TransferBufferSize; i ++)
+        DmaCopy16(3, sTilesetDMA3TransferBuffer[i].src, sTilesetDMA3TransferBuffer[i].dest, sTilesetDMA3TransferBuffer[i].size);
+
     sTilesetDMA3TransferBufferSize = 0;
 }
 
@@ -494,21 +462,14 @@ void UpdateTilesetAnimations(void)
 {
     ResetTilesetAnimBuffer();
     if (++sPrimaryTilesetAnimCounter >= sPrimaryTilesetAnimCounterMax)
-    {
         sPrimaryTilesetAnimCounter = 0;
-    }
     if (++sSecondaryTilesetAnimCounter >= sSecondaryTilesetAnimCounterMax)
-    {
         sSecondaryTilesetAnimCounter = 0;
-    }
+
     if (sPrimaryTilesetAnimCallback)
-    {
         sPrimaryTilesetAnimCallback(sPrimaryTilesetAnimCounter);
-    }
     if (sSecondaryTilesetAnimCallback)
-    {
         sSecondaryTilesetAnimCallback(sSecondaryTilesetAnimCounter);
-    }
 }
 
 static void _InitPrimaryTilesetAnimation(void)
@@ -532,14 +493,14 @@ static void _InitSecondaryTilesetAnimation(void)
 void InitTilesetAnim_General(void)
 {
     sPrimaryTilesetAnimCounter = 0;
-    sPrimaryTilesetAnimCounterMax = 0x100;
+    sPrimaryTilesetAnimCounterMax = 256;
     sPrimaryTilesetAnimCallback = TilesetAnim_General;
 }
 
 void InitTilesetAnim_Building(void)
 {
     sPrimaryTilesetAnimCounter = 0;
-    sPrimaryTilesetAnimCounterMax = 0x100;
+    sPrimaryTilesetAnimCounterMax = 256;
     sPrimaryTilesetAnimCallback = TilesetAnim_Building;
 }
 
@@ -560,9 +521,7 @@ static void TilesetAnim_General(u16 timer)
 static void TilesetAnim_Building(u16 timer)
 {
     if (timer % 8 == 0)
-    {
         QueueAnimTiles_Building_TVTurnedOn(timer / 8);
-    }
 }
 
 static void QueueAnimTiles_General_Flower(u16 timer)
@@ -683,14 +642,14 @@ void InitTilesetAnim_Sootopolis(void)
 void InitTilesetAnim_Underwater(void)
 {
     sSecondaryTilesetAnimCounter = 0;
-    sSecondaryTilesetAnimCounterMax = 0x80;
+    sSecondaryTilesetAnimCounterMax = 128;
     sSecondaryTilesetAnimCallback = TilesetAnim_Underwater;
 }
 
 void InitTilesetAnim_SootopolisGym(void)
 {
     sSecondaryTilesetAnimCounter = 0;
-    sSecondaryTilesetAnimCounterMax = 0xf0;
+    sSecondaryTilesetAnimCounterMax = 240;
     sSecondaryTilesetAnimCallback = TilesetAnim_SootopolisGym;
 }
 
@@ -704,7 +663,7 @@ void InitTilesetAnim_Cave(void)
 void InitTilesetAnim_EliteFour(void)
 {
     sSecondaryTilesetAnimCounter = 0;
-    sSecondaryTilesetAnimCounterMax = 0x80;
+    sSecondaryTilesetAnimCounterMax = 128;
     sSecondaryTilesetAnimCallback = TilesetAnim_EliteFour;
 }
 
@@ -911,22 +870,16 @@ static void TilesetAnim_SootopolisGym(u16 timer)
 
 static void TilesetAnim_EliteFour(u16 timer)
 {
-    if (timer % 0x40 == 0)
-    {
-        QueueAnimTiles_EliteFour_GroundLights(timer / 0x40);
-    }
+    if (timer % 64 == 0)
+        QueueAnimTiles_EliteFour_GroundLights(timer / 64);
     if (timer % 8 == 1)
-    {
         QueueAnimTiles_EliteFour_WallLights(timer / 8);
-    }
 }
 
 static void TilesetAnim_BikeShop(u16 timer)
 {
     if (timer % 4 == 0)
-    {
         QueueAnimTiles_BikeShop_BlinkingLights(timer / 4);
-    }
 }
 
 static void QueueAnimTiles_Building_TVTurnedOn(u16 timer)
