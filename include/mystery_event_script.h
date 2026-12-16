@@ -19,8 +19,8 @@ u32 RunMysteryEventScript(u8 *script);
 void SetMysteryEventScriptStatus(u32 status);
 u16 GetRecordMixingGift(void);
 #if DEBUG
-bool8 TrySetMysteryEventScriptCRC(u8 *script, const u8 * sourceScript);
-bool8 TrySetMysteryEventScriptChecksum(u8 *script, const u8 * sourceScript);
+bool8 TrySetMysteryEventScriptCRC(u8 *script, const u8 *sourceScript);
+bool8 TrySetMysteryEventScriptChecksum(u8 *script, const u8 *sourceScript);
 #endif // DEBUG
 
 #endif // !__ASSEMBLER__
