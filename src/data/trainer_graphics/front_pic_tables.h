@@ -1,7 +1,3 @@
-#define TRAINER_SPRITE(trainerPic, sprite, size) [TRAINER_PIC_##trainerPic] = {(const u32 *)sprite, size, TRAINER_PIC_##trainerPic}
-
-#define TRAINER_PAL(trainerPic, pal) [TRAINER_PIC_##trainerPic] = {(const u32 *)pal, TRAINER_PIC_##trainerPic}
-
 const struct MonCoords gTrainerFrontPicCoords[] =
 {
     [TRAINER_PIC_RS_BRENDAN] = {.size = 8, .y_offset = 1},
@@ -89,6 +85,8 @@ const struct MonCoords gTrainerFrontPicCoords[] =
     [TRAINER_PIC_ELITE_FOUR_DRAKE] = {.size = 8, .y_offset = 1},
 };
 
+#define TRAINER_SPRITE(trainerPic, sprite, size) [TRAINER_PIC_##trainerPic] = {sprite, size, TRAINER_PIC_##trainerPic}
+
 const struct CompressedSpriteSheet gTrainerFrontPicTable[] =
 {
     TRAINER_SPRITE(RS_BRENDAN, gTrainerFrontPic_RubySapphireBrendan, TRAINER_PIC_SIZE),
@@ -142,8 +140,8 @@ const struct CompressedSpriteSheet gTrainerFrontPicTable[] =
     TRAINER_SPRITE(POKEMON_BREEDER_M, gTrainerFrontPic_PokemonBreederM, TRAINER_PIC_SIZE),
     TRAINER_SPRITE(POKEMON_RANGER_M, gTrainerFrontPic_PokemonRangerM, TRAINER_PIC_SIZE),
     TRAINER_SPRITE(POKEMON_RANGER_F, gTrainerFrontPic_PokemonRangerF, TRAINER_PIC_SIZE),
-    TRAINER_SPRITE(MAGMA_ADMIN_M, gTrainerFrontPic_MagmaAdminM, TRAINER_PIC_SIZE),
-    TRAINER_SPRITE(MAGMA_ADMIN_F, gTrainerFrontPic_MagmaAdminF, TRAINER_PIC_SIZE),
+    TRAINER_SPRITE(MAGMA_ADMIN_M, (const u32 *)gTrainerFrontPic_MagmaAdminM, TRAINER_PIC_SIZE),
+    TRAINER_SPRITE(MAGMA_ADMIN_F, (const u32 *)gTrainerFrontPic_MagmaAdminF, TRAINER_PIC_SIZE),
     TRAINER_SPRITE(AROMA_LADY, gTrainerFrontPic_AromaLady, TRAINER_PIC_SIZE),
     TRAINER_SPRITE(RUIN_MANIAC, gTrainerFrontPic_RuinManiac, TRAINER_PIC_SIZE),
     TRAINER_SPRITE(COOLTRAINER_M, gTrainerFrontPic_CoolTrainerM, TRAINER_PIC_SIZE),
@@ -160,7 +158,7 @@ const struct CompressedSpriteSheet gTrainerFrontPicTable[] =
     TRAINER_SPRITE(OLD_COUPLE, gTrainerFrontPic_OldCouple, TRAINER_PIC_SIZE),
     TRAINER_SPRITE(AQUA_ADMIN_M, gTrainerFrontPic_AquaAdminM, TRAINER_PIC_SIZE),
     TRAINER_SPRITE(AQUA_ADMIN_F, gTrainerFrontPic_AquaAdminF, TRAINER_PIC_SIZE),
-    TRAINER_SPRITE(UNUSED_AQUA, gTrainerFrontPic_UnusedAqua, TRAINER_PIC_SIZE),
+    TRAINER_SPRITE(UNUSED_AQUA, (const u32 *)gTrainerFrontPic_UnusedAqua, TRAINER_PIC_SIZE),
     TRAINER_SPRITE(AQUA_LEADER_ARCHIE, gTrainerFrontPic_AquaLeaderArchie, TRAINER_PIC_SIZE),
     TRAINER_SPRITE(LEADER_ROXANNE, gTrainerFrontPic_LeaderRoxanne, TRAINER_PIC_SIZE),
     TRAINER_SPRITE(LEADER_BRAWLY, gTrainerFrontPic_LeaderBrawly, TRAINER_PIC_SIZE),
@@ -169,12 +167,14 @@ const struct CompressedSpriteSheet gTrainerFrontPicTable[] =
     TRAINER_SPRITE(LEADER_NORMAN, gTrainerFrontPic_LeaderNorman, TRAINER_PIC_SIZE),
     TRAINER_SPRITE(LEADER_WINONA, gTrainerFrontPic_LeaderWinona, TRAINER_PIC_SIZE),
     TRAINER_SPRITE(LEADER_TATE_AND_LIZA, gTrainerFrontPic_LeaderTateAndLiza, TRAINER_PIC_SIZE),
-    TRAINER_SPRITE(WALLACE, gTrainerFrontPic_Wallace, TRAINER_PIC_SIZE),
+    TRAINER_SPRITE(WALLACE, (const u32 *)gTrainerFrontPic_Wallace, TRAINER_PIC_SIZE),
     TRAINER_SPRITE(ELITE_FOUR_SIDNEY, gTrainerFrontPic_EliteFourSidney, TRAINER_PIC_SIZE),
     TRAINER_SPRITE(ELITE_FOUR_PHOEBE, gTrainerFrontPic_EliteFourPhoebe, TRAINER_PIC_SIZE),
     TRAINER_SPRITE(ELITE_FOUR_GLACIA, gTrainerFrontPic_EliteFourGlacia, TRAINER_PIC_SIZE),
     TRAINER_SPRITE(ELITE_FOUR_DRAKE, gTrainerFrontPic_EliteFourDrake, TRAINER_PIC_SIZE),
 };
+
+#define TRAINER_PAL(trainerPic, pal) [TRAINER_PIC_##trainerPic] = {pal, TRAINER_PIC_##trainerPic}
 
 const struct CompressedSpritePalette gTrainerFrontPicPaletteTable[] =
 {
@@ -229,8 +229,8 @@ const struct CompressedSpritePalette gTrainerFrontPicPaletteTable[] =
     TRAINER_PAL(POKEMON_BREEDER_M, gTrainerPalette_PokemonBreederM),
     TRAINER_PAL(POKEMON_RANGER_M, gTrainerPalette_PokemonRangerM),
     TRAINER_PAL(POKEMON_RANGER_F, gTrainerPalette_PokemonRangerF),
-    TRAINER_PAL(MAGMA_ADMIN_M, gTrainerPalette_MagmaAdminM),
-    TRAINER_PAL(MAGMA_ADMIN_F, gTrainerPalette_MagmaAdminF),
+    TRAINER_PAL(MAGMA_ADMIN_M, (const u32 *)gTrainerPalette_MagmaAdminM),
+    TRAINER_PAL(MAGMA_ADMIN_F, (const u32 *)gTrainerPalette_MagmaAdminF),
     TRAINER_PAL(AROMA_LADY, gTrainerPalette_AromaLady),
     TRAINER_PAL(RUIN_MANIAC, gTrainerPalette_RuinManiac),
     TRAINER_PAL(COOLTRAINER_M, gTrainerPalette_CoolTrainerM),
@@ -247,7 +247,7 @@ const struct CompressedSpritePalette gTrainerFrontPicPaletteTable[] =
     TRAINER_PAL(OLD_COUPLE, gTrainerPalette_OldCouple),
     TRAINER_PAL(AQUA_ADMIN_M, gTrainerPalette_AquaAdminM),
     TRAINER_PAL(AQUA_ADMIN_F, gTrainerPalette_AquaAdminF),
-    TRAINER_PAL(UNUSED_AQUA, gTrainerPalette_UnusedAqua),
+    TRAINER_PAL(UNUSED_AQUA, (const u32 *)gTrainerPalette_UnusedAqua),
     TRAINER_PAL(AQUA_LEADER_ARCHIE, gTrainerPalette_AquaLeaderArchie),
     TRAINER_PAL(LEADER_ROXANNE, gTrainerPalette_LeaderRoxanne),
     TRAINER_PAL(LEADER_BRAWLY, gTrainerPalette_LeaderBrawly),
@@ -256,7 +256,7 @@ const struct CompressedSpritePalette gTrainerFrontPicPaletteTable[] =
     TRAINER_PAL(LEADER_NORMAN, gTrainerPalette_LeaderNorman),
     TRAINER_PAL(LEADER_WINONA, gTrainerPalette_LeaderWinona),
     TRAINER_PAL(LEADER_TATE_AND_LIZA, gTrainerPalette_LeaderTateAndLiza),
-    TRAINER_PAL(WALLACE, gTrainerPalette_Wallace),
+    TRAINER_PAL(WALLACE, (const u32 *)gTrainerPalette_Wallace),
     TRAINER_PAL(ELITE_FOUR_SIDNEY, gTrainerPalette_EliteFourSidney),
     TRAINER_PAL(ELITE_FOUR_PHOEBE, gTrainerPalette_EliteFourPhoebe),
     TRAINER_PAL(ELITE_FOUR_GLACIA, gTrainerPalette_EliteFourGlacia),

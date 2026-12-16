@@ -1,24 +1,15 @@
 #include "global.h"
-#include "data.h"
+#include "ewram.h"
 #include "battle_setup.h"
 #include "battle.h"
+#include "data.h"
 #include "graphics.h"
-#include "gba/types.h"
-#include "constants/battle_ai.h"
-#include "constants/species.h"
-#include "constants/moves.h"
 #include "constants/items.h"
-#include "constants/opponents.h"
+#include "constants/moves.h"
 #include "constants/trainers.h"
-
-#include "constants/pokemon.h"
-#include "ewram.h"
+#include "constants/battle_ai.h"
 
 #define BATTLER_OFFSET(i) (gSharedMem + 0x8000 + MON_PIC_SIZE * (i))
-
-#define SPECIES_SPRITE(species, sprite) [SPECIES_##species] = {(const u32 *)sprite, MON_PIC_SIZE, SPECIES_##species}
-#define SPECIES_PAL(species, pal) [SPECIES_##species] = {(const u32 *)pal, SPECIES_##species}
-#define SPECIES_SHINY_PAL(species, pal) [SPECIES_##species] = {(const u32 *)pal, SPECIES_##species + SPECIES_SHINY_TAG}
 
 const struct SpriteFrameImage gBattlerPicTable_PlayerLeft[] =
 {
@@ -38,8 +29,8 @@ const struct SpriteFrameImage gBattlerPicTable_OpponentLeft[] =
 
 const struct SpriteFrameImage gBattlerPicTable_PlayerRight[] =
 {
-    {BATTLER_OFFSET(8), MON_PIC_SIZE},
-    {BATTLER_OFFSET(9), MON_PIC_SIZE},
+    {BATTLER_OFFSET(8),  MON_PIC_SIZE},
+    {BATTLER_OFFSET(9),  MON_PIC_SIZE},
     {BATTLER_OFFSET(10), MON_PIC_SIZE},
     {BATTLER_OFFSET(11), MON_PIC_SIZE},
 };
@@ -85,7 +76,7 @@ static const union AffineAnimCmd sAffineAnim_Battler_Emerge[] =
 
 static const union AffineAnimCmd sAffineAnim_Battler_Return[] =
 {
-    AFFINEANIMCMD_FRAME(-0x2, -0x2, 0, 18),
+    AFFINEANIMCMD_FRAME( -0x2,  -0x2, 0, 18),
     AFFINEANIMCMD_FRAME(-0x10, -0x10, 0, 15),
     AFFINEANIMCMD_END,
 };
@@ -93,8 +84,8 @@ static const union AffineAnimCmd sAffineAnim_Battler_Return[] =
 static const union AffineAnimCmd sAffineAnim_Battler_HorizontalSquishLoop[] =
 {
     AFFINEANIMCMD_FRAME(0xA0, 0x100, 0, 0),
-    AFFINEANIMCMD_FRAME(0x4, 0x0, 0, 8),
-    AFFINEANIMCMD_FRAME(-0x4, 0x0, 0, 8),
+    AFFINEANIMCMD_FRAME( 0x4,   0x0, 0, 8),
+    AFFINEANIMCMD_FRAME(-0x4,   0x0, 0, 8),
     AFFINEANIMCMD_JUMP(1),
 };
 
@@ -126,7 +117,7 @@ static const union AffineAnimCmd sAffineAnim_Battler_GrowLarge[] =
 static const union AffineAnimCmd sAffineAnim_Battler_TipRight[] =
 {
     AFFINEANIMCMD_FRAME(0x0, 0x0, -3, 5),
-    AFFINEANIMCMD_FRAME(0x0, 0x0, 3, 5),
+    AFFINEANIMCMD_FRAME(0x0, 0x0,  3, 5),
     AFFINEANIMCMD_END,
 };
 
@@ -151,7 +142,7 @@ static const union AffineAnimCmd sAffineAnim_Battler_SpinShrink[] =
 
 static const union AffineAnimCmd sAffineAnim_Battler_TipLeft[] =
 {
-    AFFINEANIMCMD_FRAME(0x0, 0x0, 3, 5),
+    AFFINEANIMCMD_FRAME(0x0, 0x0,  3, 5),
     AFFINEANIMCMD_FRAME(0x0, 0x0, -3, 5),
     AFFINEANIMCMD_END,
 };
@@ -159,8 +150,8 @@ static const union AffineAnimCmd sAffineAnim_Battler_TipLeft[] =
 static const union AffineAnimCmd sAffineAnim_Battler_RotateUpAndBack[] =
 {
     AFFINEANIMCMD_FRAME(0x0, 0x0, -5, 20),
-    AFFINEANIMCMD_FRAME(0x0, 0x0, 0, 20),
-    AFFINEANIMCMD_FRAME(0x0, 0x0, 5, 20),
+    AFFINEANIMCMD_FRAME(0x0, 0x0,  0, 20),
+    AFFINEANIMCMD_FRAME(0x0, 0x0,  5, 20),
     AFFINEANIMCMD_END,
 };
 
@@ -200,6 +191,7 @@ const union AffineAnimCmd *const gAffineAnims_BattleSpriteContest[] =
     sAffineAnim_Battler_Spin,
 };
 
+
 static const union AnimCmd sAnim_MonPic_0[] =
 {
     ANIMCMD_FRAME(0, 0),
@@ -232,16 +224,21 @@ const union AnimCmd *const gAnims_MonPic[MAX_MON_PIC_FRAMES] =
     sAnim_MonPic_3,
 };
 
+#define SPECIES_SPRITE(species, sprite) [SPECIES_##species] = {sprite, MON_PIC_SIZE, SPECIES_##species}
+#define SPECIES_PAL(species, pal) [SPECIES_##species] = {pal, SPECIES_##species}
+#define SPECIES_SHINY_PAL(species, pal) [SPECIES_##species] = {pal, SPECIES_##species + SPECIES_SHINY_TAG}
+
 #include "data/pokemon_graphics/front_pic_coordinates.h"
 #include "data/pokemon_graphics/still_front_pic_table.h"
 #include "data/pokemon_graphics/back_pic_coordinates.h"
+
 #include "data/pokemon_graphics/back_pic_table.h"
 #include "data/pokemon_graphics/palette_table.h"
 #include "data/pokemon_graphics/shiny_palette_table.h"
+
 #include "data/trainer_graphics/front_pic_anims.h"
 #include "data/trainer_graphics/front_pic_tables.h"
 #include "data/trainer_graphics/back_pic_anims.h"
-
 #include "data/trainer_graphics/back_pic_tables.h"
 
 #include "data/pokemon_graphics/enemy_mon_elevation.h"
