@@ -39,7 +39,6 @@
 #include "party_menu.h"
 #include "data.h"
 #include "item.h"
-#include "reset_rtc_screen.h"
 #include "pokeblock.h"
 #include "ewram.h"
 #include "gba/flash_internal.h"
