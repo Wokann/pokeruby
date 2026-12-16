@@ -78,7 +78,7 @@ u8 CountPokemonInDaycare(struct DayCare *daycare)
     return count;
 }
 
-void InitDaycareMailRecordMixing(struct BoxPokemon * daycareMons, struct RecordMixingDaycareMail * mixMail)
+void InitDaycareMailRecordMixing(struct BoxPokemon *daycareMons, struct RecordMixingDaycareMail *mixMail)
 {
     u8 i;
     u8 numDaycareMons = 0;
@@ -128,9 +128,9 @@ static void StorePokemonInDaycare(struct Pokemon * mon, struct DayCare * daycare
     emptySlot = Daycare_FindEmptySpot(daycare->mons);
     if (MonHasMail(mon))
     {
-        StringCopy((names = daycare->misc.mail[emptySlot].names), gSaveBlock2.playerName);
+        StringCopy((names = daycare->misc.mail[emptySlot].otName), gSaveBlock2.playerName);
         PadNameString(names, EXT_CTRL_CODE_BEGIN);
-        names += PLAYER_NAME_LENGTH + 1;
+        names = daycare->misc.mail[emptySlot].monName;
         GetMonNickname2(mon, names);
         mailId = GetMonData(mon, MON_DATA_MAIL);
         daycare->misc.mail[emptySlot].message = gSaveBlock1.mail[mailId];
@@ -300,14 +300,14 @@ static void ClearDaycareMonMail(struct DaycareMail *mail)
     s32 i;
     u8 zero = 0;
 
-    for (i = PLAYER_NAME_LENGTH, names = &mail->names[PLAYER_NAME_LENGTH]; i >= 0; i--)
+    for (i = PLAYER_NAME_LENGTH, names = &mail->otName[PLAYER_NAME_LENGTH]; i >= 0; i--)
     {
         *names-- = zero;
     }
 
-    names2 = &mail->names[PLAYER_NAME_LENGTH + 1];
+    names2 = mail->monName;
     zero = 0;
-    names = &mail->names[ARRAY_COUNT(mail->names) - 1];
+    names = &mail->monName[ARRAY_COUNT(mail->monName) - 1];
     do *names-- = zero; while ((s32)names >= (s32)names2);
     ClearMail(&mail->message);
 }

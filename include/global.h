@@ -565,11 +565,13 @@ struct Mail
 
 struct DaycareMail
 {
-    /*0x00*/ struct Mail message;
-    /*0x24*/ u8 names[PLAYER_NAME_LENGTH + POKEMON_NAME_LENGTH + 2];
+    struct Mail message;
+    u8 otName[PLAYER_NAME_LENGTH + 1];
+    u8 monName[POKEMON_NAME_LENGTH + 1];
 };
 
-struct DayCareProgress {
+struct DayCareProgress
+{
     u32 steps[DAYCARE_MON_COUNT];
     u16 pendingEggPersonality;
     u8 stepCounter;
@@ -581,7 +583,8 @@ struct DayCareMisc
     struct DayCareProgress progress;
 };
 
-struct DayCare {
+struct DayCare
+{
     struct BoxPokemon mons[DAYCARE_MON_COUNT];
     struct DayCareMisc misc;
 };
