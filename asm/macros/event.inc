@@ -704,6 +704,8 @@
 	.endif
 	.endm
 
+	NO_MUSIC = FALSE
+
 	@ Starts a single trainer battle, takes a trainer, intro text, loss text, and an optional event script
 	@ when used with an event script, you can also pass in an optional flag to disable music
 	.macro trainerbattle_single trainer:req, intro_text:req, lose_text:req, event_script=FALSE, music=TRUE
