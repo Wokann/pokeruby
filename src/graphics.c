@@ -1185,7 +1185,7 @@ const u32 gSlotMachineMenu_Gfx[] = INCGFX_U32("graphics/slot_machine/german/menu
 #else
 const u32 gSlotMachineMenu_Gfx[] = INCGFX_U32("graphics/slot_machine/menu.png", ".4bpp.lz");
 #endif
-const u8 gBattleInterfaceStatusIcons_DynPal[] = INCGFX_U8("graphics/battle_interface/status.pal", ".gbapal");
+const u16 gBattleInterfaceStatusIcons_DynPal[] = INCGFX_U16("graphics/battle_interface/status.pal", ".gbapal");
 const u8 gBerryBlenderBetaArrow_Gfx[] = INCGFX_U8("graphics/berry_blender/arrow_old.png", ".4bpp"); // unused
 const u8 gBerryBlenderScoreSymbols_Gfx[] = INCGFX_U8("graphics/berry_blender/score_symbols.png", ".4bpp");
 const u8 gBerryBlenderParticles_Gfx[] = INCGFX_U8("graphics/berry_blender/particles.png", ".4bpp");
@@ -1295,7 +1295,7 @@ const u8 gPokenavBottomToolbar_Tilemap[] = INCBIN_U8("graphics/pokenav/german/bo
 #else
 const u8 gPokenavBottomToolbar_Tilemap[] = INCBIN_U8("graphics/pokenav/bottom_toolbar.bin");
 #endif
-const u8 gPartyMenuDescriptorStatus_Tilemap[] = INCBIN_U8("graphics/party_menu/descriptor_status_tilemap.bin");
+const u16 gPartyMenuDescriptorStatus_Tilemap[] = INCBIN_U16("graphics/party_menu/descriptor_status_tilemap.bin");
 const u8 gEasyChatBg2_Gfx[] = INCBIN_U8("graphics/easy_chat/bg2_gfx.bin");
 const u8 gEasyChatBg2_Pal[] = INCGFX_U8("graphics/easy_chat/bg2.pal", ".gbapal");
 const u8 gEasyChatBg2_Tilemap[] = INCGFX_U8("graphics/easy_chat/bg2.bin", ".lz");

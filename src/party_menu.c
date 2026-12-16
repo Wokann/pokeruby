@@ -16,6 +16,7 @@
 #include "decompress.h"
 #include "event_data.h"
 #include "evolution_scene.h"
+#include "graphics.h"
 #include "item.h"
 #include "item_use.h"
 #include "item_menu.h"
@@ -121,17 +122,6 @@ static EWRAM_DATA u8 sPartyMenuLayout = PARTY_LAYOUT_SINGLE;
 #include "data/party_menu.h"
 
 static void GetMedicineItemEffectMessage(u16);
-
-extern u16 gPartyMenuDescriptorStatus_Tilemap[];
-extern struct Coords8 const sPartyMenuMonTextTileCoords[12][PARTY_SIZE];
-
-extern const u8 gPartyMenuMisc_Gfx[];
-extern const u8 gPartyMenuMisc_Tilemap[];
-extern const u8 gPartyMenuMisc_Pal[];
-extern const u8 gPartyMenuHpBar_Gfx[];
-extern const u8 gPartyMenuOrderText_Gfx[];
-extern const u32 gStatusGfx_Icons[];
-extern const u32 gStatusPal_Icons[];
 
 void CB2_UpdatePartyMenu(void)
 {

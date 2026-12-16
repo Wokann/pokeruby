@@ -9,7 +9,7 @@ extern const u32 gBattleVSFrame_Tilemap[];
 extern const u32 gBattleVSFrame_Pal[];
 
 
-// data/graphics.s
+// pokeballs
 extern const u32 gBallGfx_Poke[];
 extern const u32 gBallPal_Poke[];
 extern const u32 gBallGfx_Great[];
@@ -2642,14 +2642,14 @@ extern const u8 gTrainerBackPic_RubySapphireBrendan[];
 extern const u8 gTrainerBackPic_RubySapphireMay[];
 extern const u8 gTrainerBackPic_Wally[];
 
-// data/graphics.s
+// Bag
 extern const u32 gBagMaleTiles[];
 extern const u32 gBagFemaleTiles[];
 extern const u32 gBagPalette[];
 extern const u32 gBagScreen_Gfx[];
 extern const u32 gBagScreenMale_Pal[];
 extern const u32 gBagScreenFemale_Pal[];
-extern const u16 gBagScreen_GfxTileMap[];
+extern const u8 gBagScreen_GfxTileMap[];
 extern const u32 gShopMenu_Gfx[];
 extern const u32 gShopMenu_Pal[];
 extern const u32 gShopMenu_Tilemap[];
@@ -2754,7 +2754,7 @@ extern const u32 gBerryPalette_Lansat[];
 extern const u32 gBerryPalette_Starf[];
 extern const u32 gBerryPalette_Enigma[];
 
-// data/graphics.s
+// Mail
 extern const u16 gMailPalette_Orange[];
 extern const u16 gMailPalette_Harbor[];
 extern const u16 gMailPalette_Glitter[];
@@ -2810,12 +2810,16 @@ extern const u8 gTradeGba_Gfx[];
 extern const u8 gTradeCursor_Gfx[];
 extern const u16 gTradeCursor_Pal[];
 extern const u16 gTradeMenu_Pal[];
-extern const u16 gTradeMenu_Gfx[];
+extern const u8 gTradeMenu_Gfx[];
 extern const u16 gTradeMenu_Tilemap[];
 extern const u16 gTradeMenuMonBox_Tilemap[];
 extern const u32 gBattleTextboxTiles[];
 extern const u16 gBattleTextboxTilemap[];
 extern const u32 gBattleTextboxPalette[];
+
+extern const u8 gDebugBattleCharmap_Gfx_lz[];
+extern const u8 gDebugBattleCharmap_Tilemap_lz[];
+extern const u8 gDebugBattleCharmap_Pal_lz[];
 
 extern const u8 gNamingScreenBackButton_Gfx[];
 extern const u8 gNamingScreenOKButton_Gfx[];
@@ -2903,7 +2907,15 @@ extern const u8 gSlotMachineReelTimeNumberGap_Gfx[];
 extern const u32 gSlotMachineDigitalDisplay_Gfx[];
 extern const u8 gPokenavBackground_Tilemap[];
 extern const u8 gPokenavBottomToolbar_Tilemap[];
-extern const u8 gPartyMenuDescriptorStatus_Tilemap[];
+
+// Party menu
+extern const u8 gPartyMenuMisc_Gfx[];
+extern const u8 gPartyMenuMisc_Tilemap[];
+extern const u8 gPartyMenuMisc_Pal[];
+extern const u8 gPartyMenuHpBar_Gfx[];
+extern const u8 gPartyMenuOrderText_Gfx[];
+extern const u16 gPartyMenuDescriptorStatus_Tilemap[];
+
 extern const u8 gEasyChatBg2_Gfx[];
 extern const u8 gEasyChatBg2_Pal[];
 extern const u8 gEasyChatBg2_Tilemap[];
@@ -3774,6 +3786,7 @@ extern const u32 gSummaryPage_InfoEgg_Tilemap[];
 extern const u8 gSummaryScreenTextTiles[];
 #endif
 
+extern const u16 gBattleInterfaceStatusIcons_DynPal[];
 extern const u32 gStatusGfx_Icons[];
 extern const u32 gStatusPal_Icons[];
 
@@ -3803,6 +3816,7 @@ extern const u16 gUsePokeblockUpDown_Pal[];
 
 extern const u32 gIntroCopyright_Gfx[];
 extern const u16 gIntroCopyright_Pal[16];
+extern const u8 gIntroCopyright_Tilemap[];
 
 // Object event pals
 extern const u16 gObjectEventPal_Brendan[];

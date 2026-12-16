@@ -24,6 +24,7 @@
 #include "decompress.h"
 #include "event_data.h"
 #include "evolution_scene.h"
+#include "graphics.h"
 #include "item.h"
 #include "item_menu.h"
 #include "link.h"
@@ -94,7 +95,6 @@ extern void HandleInputChooseAction(void);
 #endif
 
 extern const u8 gText_DebugFlyingMonHeight[];
-extern const u32 gBattleTextboxPalette[];
 extern const struct MonCoords gCastformFrontSpriteCoords[];
 extern const u8 gText_DebugFlyingMonLoadConfirm[];
 extern const u8 gText_DebugFlyingMonSaveConfirm[];
@@ -1338,10 +1338,6 @@ extern const u16 gDebugBattlePartyFieldData[][5];
 extern const u16 gDebugBattleFirstMoveFieldInitialValue[][5];
 extern const u32 gDebugBattleMoveCursorTilemapOffsets[][4];
 
-extern const u8 gDebugBattleCharmap_Gfx_lz[];
-extern const u8 gDebugBattleCharmap_Tilemap_lz[];
-extern const u8 gDebugBattleCharmap_Pal_lz[];
-
 void CB2_StartDebugBattlePartyEditor(void)
 {
     ResetDebugBattlePartyData();
@@ -1860,8 +1856,6 @@ extern const u16 gDebugBattleTypeFlags[];
 extern const u8 gDebugBattlePlayerNames[][6];
 extern const u8 gText_DebugBattleOtName[];
 extern const struct Pokeblock gDebugBattlePokeblocks[];
-
-extern void CB2_InitDebugBattleTransition(void);
 
 void StartDebugBattleFromPartyEditor(void)
 {
