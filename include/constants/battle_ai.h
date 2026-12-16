@@ -43,6 +43,12 @@ enum
 #define AI_SCRIPT_CHECK_VIABILITY     (1 << 1)
 #define AI_SCRIPT_TRY_TO_FAINT        (1 << 2)
 #define AI_SCRIPT_SETUP_FIRST_TURN    (1 << 3)
+#define AI_SCRIPT_RISKY                 (1 << 4)
+#define AI_SCRIPT_PREFER_POWER_EXTREMES (1 << 5)
+#define AI_SCRIPT_PREFER_BATON_PASS     (1 << 6)
+// Slot 7 runs AI_Nothing in Ruby and Sapphire.
+#define AI_SCRIPT_HP_AWARE              (1 << 8)
+#define AI_SCRIPT_TRY_SUNNY_DAY_START   (1 << 9)
 #define AI_SCRIPT_ROAMING               (1 << 29)
 #define AI_SCRIPT_SAFARI                (1 << 30)
 #define AI_SCRIPT_FIRST_BATTLE          (1 << 31)
