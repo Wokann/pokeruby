@@ -39,14 +39,15 @@ static u8 GetDaycareCompatibilityScore(struct DayCare *daycare);
 
 #include "data/pokemon/egg_moves.h"
 
-static const u8 *const sCompatibilityMessages[] = {
+static const u8 *const sCompatibilityMessages[] =
+{
     gDaycareText_GetAlongVeryWell,
     gDaycareText_GetAlong,
     gDaycareText_DontLikeOther,
     gDaycareText_PlayOther
 };
 
-static const u8 sJapaneseEggNickname[] = _("タマゴ");
+static const u8 sJapaneseEggNickname[] = _("タマゴ"); // "tamago" ("egg" in Japanese)
 
 u8 *GetMonNickname2(struct Pokemon *mon, u8 *dest)
 {
