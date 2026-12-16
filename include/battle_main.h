@@ -1,7 +1,6 @@
 #ifndef GUARD_BATTLE_MAIN_H
 #define GUARD_BATTLE_MAIN_H
 
-#ifndef __ASSEMBLER__
 struct LinkResultWindow
 {
     struct Window *window;
@@ -23,6 +22,7 @@ struct StatusFlagString
     const u8 *ptr;
 };
 
+// For displaying a multi battle partner's Pokémon in the party menu
 struct MultiPartnerMenuPokemon
 {
     /*0x00*/ u16 species;
@@ -36,9 +36,6 @@ struct MultiPartnerMenuPokemon
     /*0x1C*/ u8 gender;
     /*0x1D*/ u8 language;
 };
-
-struct Sprite;
-#endif // !__ASSEMBLER__
 
 // defines for the u8 array gTypeEffectiveness
 #define TYPE_EFFECT_ATK_TYPE(i) ((gTypeEffectiveness[i + 0]))
@@ -61,8 +58,10 @@ struct Sprite;
 #define BOUNCE_MON          0x0
 #define BOUNCE_HEALTHBOX    0x1
 
-#ifndef __ASSEMBLER__
 void CB2_InitBattle(void);
+#if DEBUG
+void CB2_StartDebugBattlePartyEditor(void);
+#endif
 void BattleMainCB2(void);
 void VBlankCB_Battle(void);
 void SpriteCB_VsLetterDummy(struct Sprite *sprite);
@@ -106,27 +105,27 @@ extern const struct SpriteTemplate gDebugBattleTransitionSprite;
 extern const struct OamData gOamData_BattleSpriteOpponentSide;
 extern const struct OamData gOamData_BattleSpritePlayerSide;
 extern const u8 gTypeEffectiveness[336];
-extern const u8 gTypeNames[][TYPE_NAME_LENGTH + 1];
+extern const u8 gTypeNames[NUMBER_OF_MON_TYPES][TYPE_NAME_LENGTH + 1];
 extern const struct TrainerMoney gTrainerMoneyTable[];
 extern const u8 gAbilityNames[][ABILITY_NAME_LENGTH + 1];
 extern const u8 *const gAbilityDescriptionPointers[];
 
-extern void (* const gTurnActionsFuncsTable[])(void);
-extern void (* const gEndTurnFuncsTable[])(void);
+extern void (*const gTurnActionsFuncsTable[])(void);
+extern void (*const gEndTurnFuncsTable[])(void);
+
+extern const u8 gStatusConditionString_PoisonJpn[8];
+extern const u8 gStatusConditionString_SleepJpn[8];
+extern const u8 gStatusConditionString_ParalysisJpn[8];
+extern const u8 gStatusConditionString_BurnJpn[8];
+extern const u8 gStatusConditionString_IceJpn[8];
+extern const u8 gStatusConditionString_ConfusionJpn[8];
+extern const u8 gStatusConditionString_LoveJpn[8];
+
+extern const struct StatusFlagString gStatusConditionStringsTable[7]; // status flag/text
+
 extern const u8 gPkblToEscapeFactor[][3];
 extern const u8 gGoNearCounterToCatchFactor[];
 extern const u8 gGoNearCounterToEscapeFactor[];
 extern const u16 gSoundMovesTable[];
-extern const struct StatusFlagString gStatusConditionStringsTable[7]; // status flag/text
-
-extern const u8 gStatusConditionString_PoisonJpn[];
-extern const u8 gStatusConditionString_SleepJpn[];
-extern const u8 gStatusConditionString_ParalysisJpn[];
-extern const u8 gStatusConditionString_BurnJpn[];
-extern const u8 gStatusConditionString_IceJpn[];
-extern const u8 gStatusConditionString_ConfusionJpn[];
-extern const u8 gStatusConditionString_LoveJpn[];
-
-#endif // !__ASSEMBLER__
 
 #endif // GUARD_BATTLE_MAIN_H

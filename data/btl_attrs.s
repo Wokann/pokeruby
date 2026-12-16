@@ -1,5 +1,4 @@
 #define __ASSEMBLER__ 1
-#include "battle_main.h"
 #include "pokeblock.h"
 #undef __ASSEMBLER__
 
@@ -8,7 +7,6 @@
 #include "constants/moves.h"
 #include "constants/species.h"
 #include "constants/pokemon.h"
-#include "constants/trainers.h"
 	.include "asm/macros.inc"
 	.include "constants/constants.inc"
 

@@ -3,10 +3,8 @@
 
 extern u8 gSharedMem[];
 
-// Note: we have duplicate ewram labels because its clear some memory
-// regions overlap others but have different definitions. Until some
-// dupes can be determined to be the same, they will be deliberate
-// seperated.
+// Different features reuse the same EWRAM. Keep separate names for
+// overlapping regions unless they refer to the same data.
 
 // battle_interface.c
 #define eBattleInterfaceGfxBuffer       ((u8 *)EWRAM_START)
@@ -17,9 +15,9 @@ extern u8 gSharedMem[];
 // field_weather.c
 #define eDroughtPaletteData             (*(struct WeatherPaletteData *)gSharedMem)
 
-// battle etc.
-// This overlaps with so many things it's not even funny
-// The actual data starts at 0x02014000
+// battle_main.c
+// The transfer buffer overlays the start of BattleStruct's padding.
+// The first field after the padding is linkSend at offset 0x14000.
 #define eMultiTxBuffer                  (*(union MultiBuffers *)gSharedMem)
 // This macro ensures that any changes to the battle struct
 // definition will not horribly break things in battle.
@@ -150,4 +148,4 @@ extern u8 gSharedMem[];
 #define ePokeblockCaseSpriteId          (gSharedMem[0x1FFFE])
 #define ePokeblockGfxState              (gSharedMem[0x1FFFF])
 
-#endif
+#endif // GUARD_EWRAM_H

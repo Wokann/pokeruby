@@ -1,19 +1,22 @@
 #ifndef GUARD_BATTLE_H
 #define GUARD_BATTLE_H
 
+// should they be included here or included individually by every file?
 #include "constants/battle.h"
 #include "battle_main.h"
 #include "battle_message.h"
+#include "battle_util.h"
 #include "constants/battle_script_commands.h"
 #include "battle_setup.h"
 #include "battle_script_commands.h"
+#include "battle_ai_switch_items.h"
+#include "battle_gfx_sfx_util.h"
 #include "battle_bg.h"
 #include "pokeball.h"
 #include "main.h"
 
-#define GET_BATTLER_POSITION(battler)     (gBattlerPositions[battler])
 #define GET_BATTLER_SIDE(battler)         (GetBattlerPosition(battler) & BIT_SIDE)
-#define GET_BATTLER_SIDE2(battler)        (GET_BATTLER_POSITION(battler) & BIT_SIDE)
+#define GET_BATTLER_SIDE2(battler)        (gBattlerPositions[battler] & BIT_SIDE)
 
 // Used to exclude moves learned temporarily by Transform or Mimic
 #define MOVE_IS_PERMANENT(battler, moveSlot)                        \
@@ -65,65 +68,61 @@ struct ResourceFlags
 
 struct DisableStruct
 {
-    /*0x00*/ u32 transformedMonPersonality;
-    /*0x04*/ u16 disabledMove;
-    /*0x06*/ u16 encoredMove;
-    /*0x08*/ u8 protectUses;
-    /*0x09*/ u8 stockpileCounter;
-    /*0x0A*/ u8 substituteHP;
-    /*0x0B*/ u8 disableTimer : 4;
-    /*0x0B*/ u8 disableTimerStartValue : 4;
-    /*0x0C*/ u8 encoredMovePos;
-    /*0x0D*/ u8 unkD;
-    /*0x0E*/ u8 encoreTimer : 4;
-    /*0x0E*/ u8 encoreTimerStartValue : 4;
-    /*0x0F*/ u8 perishSongTimer : 4;
-    /*0x0F*/ u8 perishSongTimerStartValue : 4;
-    /*0x10*/ u8 furyCutterCounter;
-    /*0x11*/ u8 rolloutTimer : 4;
-    /*0x11*/ u8 rolloutTimerStartValue : 4;
-    /*0x12*/ u8 chargeTimer : 4;
-    /*0x12*/ u8 chargeTimerStartValue : 4;
-    /*0x13*/ u8 tauntTimer:4;
-    /*0x13*/ u8 tauntTimer2:4;
-    /*0x14*/ u8 battlerPreventingEscape;
-    /*0x15*/ u8 battlerWithSureHit;
-    /*0x16*/ u8 isFirstTurn;
-    /*0x17*/ u8 unk17;
-    /*0x18*/ u8 truantCounter : 1;
-    /*0x18*/ u8 unk18_a : 3;
-    /*0x18*/ u8 mimickedMoves : 4;
-    /*0x19*/ u8 rechargeTimer;
-    /*0x1A*/ u8 unk1A[2];
+    u32 transformedMonPersonality;
+    u16 disabledMove;
+    u16 encoredMove;
+    u8 protectUses;
+    u8 stockpileCounter;
+    u8 substituteHP;
+    u8 disableTimer:4;
+    u8 disableTimerStartValue:4;
+    u8 encoredMovePos;
+    u8 filler_D; // Unused field.
+    u8 encoreTimer:4;
+    u8 encoreTimerStartValue:4;
+    u8 perishSongTimer:4;
+    u8 perishSongTimerStartValue:4;
+    u8 furyCutterCounter;
+    u8 rolloutTimer:4;
+    u8 rolloutTimerStartValue:4;
+    u8 chargeTimer:4;
+    u8 chargeTimerStartValue:4;
+    u8 tauntTimer:4;
+    u8 tauntTimer2:4;
+    u8 battlerPreventingEscape;
+    u8 battlerWithSureHit;
+    u8 isFirstTurn;
+    u8 filler_17; // Unused field.
+    u8 truantCounter:1;
+    u8 unk18_a:3;
+    u8 mimickedMoves:4;
+    u8 rechargeTimer;
+    u8 unk1A[2];
 };
 
 struct ProtectStruct
 {
-    /*field0*/
     u32 protected:1;
     u32 endured:1;
     u32 noValidMoves:1;
     u32 helpingHand:1;
     u32 bounceMove:1;
     u32 stealMove:1;
-    u32 flag0Unknown:1;
+    u32 flag0Unknown:1; // Only set to 0 once.
     u32 prlzImmobility:1;
-    /*field1*/
     u32 confusionSelfDmg:1;
     u32 targetNotAffected:1;
     u32 chargingTurn:1;
-    u32 fleeType:2; // For RunAway and Smoke Ball.
+    u32 fleeType:2; // 0: Normal, 1: FLEE_ITEM, 2: FLEE_ABILITY
     u32 usedImprisonedMove:1;
     u32 loveImmobility:1;
     u32 usedDisabledMove:1;
-    /*field2*/
     u32 usedTauntedMove:1;
-    u32 flag2Unknown:1;
+    u32 flag2Unknown:1; // Only set to 0 once. Checked in 'WasUnableToUseMove' function.
     u32 flinchImmobility:1;
     u32 notFirstStrike:1;
-    u32 free : 4;
-    /*field3*/
-    u32 field3 : 8;
+    u32 free:4;
+    u32 field3:8;
     s32 physicalDmg;
     s32 specialDmg;
     u8 physicalBattlerId;
@@ -152,17 +151,17 @@ struct SpecialStatus
 
 struct SideTimer
 {
-    u8 reflectTimer;        //0x0
-    u8 lightscreenTimer;    //0x1
-    u8 mistTimer;           //0x2
-    u8 combinedMoveBattlers; //0x3
-    u16 combinedMove;       //0x4
-    u8 spikesAmount;        //0x6
-    u8 safeguardTimer;      //0x7
-    u8 followmeTimer;       //0x8
-    u8 followmeTarget;      //0x9
-    u8 fieldA;              //0xA
-    u8 fieldB;              //0xB
+    u8 reflectTimer;
+    u8 lightscreenTimer;
+    u8 mistTimer;
+    u8 combinedMoveBattlers;
+    u16 combinedMove;
+    u8 spikesAmount;
+    u8 safeguardTimer;
+    u8 followmeTimer;
+    u8 followmeTarget;
+    u8 fieldA;
+    u8 fieldB;
 };
 
 struct WishFutureKnock
@@ -174,30 +173,30 @@ struct WishFutureKnock
     u8 wishCounter[MAX_BATTLERS_COUNT];
     u8 wishMonId[MAX_BATTLERS_COUNT];
     u8 weatherDuration;
-    u8 knockedOffMons[2];
+    u8 knockedOffMons[NUM_BATTLE_SIDES]; // Each battler is represented by a bit.
 };
 
-struct AI_ThinkingStruct /* 0x2016800 */
+struct AI_ThinkingStruct
 {
-    /*0x00*/ u8 aiState;
-    /*0x01*/ u8 movesetIndex;
-    /*0x02*/ u16 moveConsidered;
-    /*0x04*/ s8 score[4]; // score?
-    /*0x08*/ u32 funcResult;
-    /*0x0C*/ u32 aiFlags;
-    /*0x10*/ u8 aiAction;
-    /*0x11*/ u8 aiLogicId;
-    /*0x12*/ u8 filler12[6];
-    /*0x18*/ u8 simulatedRNG[4];
+    u8 aiState;
+    u8 movesetIndex;
+    u16 moveConsidered;
+    s8 score[MAX_MON_MOVES];
+    u32 funcResult;
+    u32 aiFlags;
+    u8 aiAction;
+    u8 aiLogicId;
+    u8 filler12[6];
+    u8 simulatedRNG[MAX_MON_MOVES];
 };
 
 struct BattleHistory
 {
-    /*0x00*/ u16 usedMoves[2][8]; // 0xFFFF means move not used (confuse self hit, etc)
-    /*0x20*/ u8 abilities[MAX_BATTLERS_COUNT / 2];
-    /*0x22*/ u8 itemEffects[MAX_BATTLERS_COUNT / 2];
-    /*0x24*/ u16 trainerItems[MAX_BATTLERS_COUNT];
-    /*0x2C*/ u8 itemsNo;
+    u16 usedMoves[MAX_BATTLERS_COUNT / 2][8]; // 0xFFFF means move not used (confuse self hit, etc)
+    u8 abilities[NUM_BATTLE_SIDES];
+    u8 itemEffects[NUM_BATTLE_SIDES];
+    u16 trainerItems[MAX_BATTLERS_COUNT];
+    u8 itemsNo;
 };
 
 struct BattleScriptsStack
@@ -208,7 +207,7 @@ struct BattleScriptsStack
 
 struct BattleCallbacksStack
 {
-    void* function[8];
+    void (*function[8])(void);
     u8 size;
 };
 
@@ -232,18 +231,17 @@ struct BattleResults
     u8 playerMonWasDamaged:1; // 0x5
     u8 usedMasterBall:1;      // 0x5
     u16 playerMon1Species;    // 0x6
-    u8 playerMon1Name[POKEMON_NAME_LENGTH];       // 0x8
-    u8 unk12; // unused
+    u8 playerMon1Name[POKEMON_NAME_LENGTH + 1];    // 0x8
     u8 battleTurnCounter;     // 0x13
-    u8 playerMon2Name[POKEMON_NAME_LENGTH];       // 0x14
-    u8 filler1E[2];
+    u8 playerMon2Name[POKEMON_NAME_LENGTH + 1];    // 0x14
+    u8 filler1F;           // 0x1F
     u16 lastOpponentSpecies;  // 0x20
     u16 lastUsedMovePlayer;   // 0x22
     u16 lastUsedMoveOpponent; // 0x24
     u16 playerMon2Species;    // 0x26
     u16 caughtMonSpecies;     // 0x28
-    u8 caughtMonNick[POKEMON_NAME_LENGTH];        // 0x2A
-    u8 filler34[2];
+    u8 caughtMonNick[POKEMON_NAME_LENGTH + 1];     // 0x2A
+    u8 filler35;           // 0x35
     u8 catchAttempts[POKEBALL_COUNT - 1];     // 0x36 Doesn't include Master ball
 };
 
@@ -265,7 +263,7 @@ struct LinkBattlerHeader
 union MultiBuffers
 {
     struct LinkBattlerHeader linkBattlerHeader;
-    struct MultiPartnerMenuPokemon multiBattleMons[3];
+    struct MultiPartnerMenuPokemon multiBattleMons[MULTI_PARTY_SIZE];
 };
 
 // Used internally
@@ -333,7 +331,7 @@ struct BattleStruct /* 0x2000000 */
     /*0x1608B*/ u8 linkBattleVsSpriteId_S;
     /*0x1608C*/ u8 chosenMovePositions[MAX_BATTLERS_COUNT];
     /*0x16090*/ s32 bideDmg;
-    /*0x16094*/ u8 stateIdAfterSelScript[4];
+    /*0x16094*/ u8 stateIdAfterSelScript[MAX_BATTLERS_COUNT];
     /*0x16098*/ u8 unk16098[3]; // unused
     /*0x1609B*/ u8 formToChangeInto;
     /*0x1609C*/ u8 drawlvlupboxState;
@@ -389,7 +387,7 @@ struct BattleStruct /* 0x2000000 */
     /*0x160FD*/ u8 debugAutoActionState;
     /*0x160FE*/ u8 debugAutoActionDelay;
     /*0x160FF*/ u8 unk160FF;
-	/*0x16100*/ u16 lastTakenMoveFrom[2 * 4];
+    /*0x16100*/ u16 lastTakenMoveFrom[MAX_BATTLERS_COUNT * (MAX_BATTLERS_COUNT / 2)]; // [target][attacker flank]
     /*0x16110*/ u8 wishPerishSongState;
     /*0x16111*/ u8 wishPerishSongBattlerId;
     /*0x16112*/ u8 multihitMoveEffect;
@@ -433,11 +431,11 @@ struct BattleStruct /* 0x2000000 */
 
 struct BattleSpriteInfo
 {
-    u8 invisible:1;
-    u8 lowHpSong:1;
-    u8 behindSubstitute:1;
-    u8 flag_x8:1;
-    u8 hpNumbersNoBars:1;
+    u8 invisible:1; // 0x1
+    u8 lowHpSong:1; // 0x2
+    u8 behindSubstitute:1; // 0x4
+    u8 flag_x8:1; // 0x8
+    u8 hpNumbersNoBars:1; // 0x10
     u16 transformSpecies;
 };
 
@@ -454,25 +452,34 @@ struct BattleAnimationInfo
 
 struct BattleHealthboxInfo
 {
- /*0x00*/ u8 partyStatusSummaryShown:1;
- /*0x00*/ u8 healthboxIsBouncing:1;
- /*0x00*/ u8 battlerIsBouncing:1;
- /*0x00*/ u8 ballAnimActive:1;
- /*0x00*/ u8 statusAnimActive:1;
- /*0x00*/ u8 animFromTableActive:1;
- /*0x00*/ u8 specialAnimActive:1;
- /*0x00*/ u8 triedShinyMonAnim:1;
- /*0x01*/ u8 finishedShinyMonAnim:1;
- /*0x01*/ u8 opponentDrawPartyStatusSummaryDelay:5;
- /*0x02*/ u8 healthboxBounceSpriteId;
- /*0x03*/ u8 battlerBounceSpriteId;
- /*0x04*/ u8 animationState;
- /*0x05*/ u8 partyStatusDelayTimer;
- /*0x06*/ u8 matrixNum;
- /*0x07*/ u8 shadowSpriteId;
- /*0x08*/ u8 soundTimer;
- /*0x09*/ u8 introEndDelay;
- /*0x0A*/ u8 fillerA[2];
+    u8 partyStatusSummaryShown:1;
+    u8 healthboxIsBouncing:1;
+    u8 battlerIsBouncing:1;
+    u8 ballAnimActive:1; // 0x8
+    u8 statusAnimActive:1; // x10
+    u8 animFromTableActive:1; // x20
+    u8 specialAnimActive:1; // x40
+    u8 triedShinyMonAnim:1;
+    u8 finishedShinyMonAnim:1;
+    u8 opponentDrawPartyStatusSummaryDelay:5;
+    u8 healthboxBounceSpriteId;
+    u8 battlerBounceSpriteId;
+    u8 animationState;
+    u8 partyStatusDelayTimer;
+    u8 matrixNum;
+    u8 shadowSpriteId;
+    u8 soundTimer;
+    u8 introEndDelay;
+    u8 fillerA[2];
+};
+
+struct BattleBarInfo
+{
+    u8 healthboxSpriteId;
+    s32 maxValue;
+    s32 oldValue;
+    s32 receivedValue;
+    s32 currValue;
 };
 
 #include "sprite.h"
@@ -552,13 +559,11 @@ extern u16 gPauseCounterBattle;
 extern u16 gPaydayMoney;
 extern u16 gRandomTurnNumber;
 extern u8 gBattleCommunication[BATTLE_COMMUNICATION_ENTRIES_COUNT];
-extern struct BattleHistory unk_2016A00;
 extern u8 gBattleOutcome;
 extern struct ProtectStruct gProtectStructs[MAX_BATTLERS_COUNT];
 extern struct SpecialStatus gSpecialStatuses[MAX_BATTLERS_COUNT];
 extern u16 gBattleWeather;
 extern struct WishFutureKnock gWishFutureKnock;
-extern struct AI_ThinkingStruct gAIThinkingSpace;
 extern u16 gIntroSlideFlags;
 extern u8 gSentPokesToOpponent[2];
 extern u16 gDynamicBasePower;
@@ -584,25 +589,5 @@ extern u8 gDebugBattleFlags;
 extern u8 gMultiUsePlayerCursor;
 extern u8 gNumberOfMovesToChoose;
 extern u8 gBattleControllerData[MAX_BATTLERS_COUNT];
-
-// src/battle_2.o
-void CB2_PreInitMultiBattle(void);
-void CB2_EndLinkBattle(void);
-void EndLinkBattleInSteps(void);
-void BattleIntroDrawTrainersOrMonsSprites(void);
-void BattleIntroPrintOpponentSendsOut(void);
-void BattleIntroOpponentSendsOutMonAnimation(void);
-void BattleIntroRecordMonsToDex(void);
-void BattleIntroPlayerSendsOutMonAnimation(void);
-void TryDoEventsBeforeFirstTurn(void);
-
-// asm/battle_2.o
-void HandleTurnActionSelectionState(void);
-
-void CB2_StartDebugBattlePartyEditor(void);
-
-// asm/battle_5.o
-
-int GameClear(void);
 
 #endif // GUARD_BATTLE_H

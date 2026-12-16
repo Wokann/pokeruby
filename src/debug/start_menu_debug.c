@@ -53,6 +53,8 @@ u8 gDebugTextModeDisplaySuspended;
 u32 gDebugForceFlashError;
 #endif
 
+int GameClear(void);
+
 void Task_DebugMenuTestMenuInput(u8);
 void DebugMenu_DisplayBuildDate(u8 x, u8 y);
 void DebugMenu_DisplayContinuousDate(u8 x, u8 y);
