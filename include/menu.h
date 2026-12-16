@@ -19,13 +19,10 @@ typedef bool8 (*MenuFunc)();
 struct MenuAction
 {
     const u8 *text;
-    MenuFunc func;
-};
-
-struct MenuAction2
-{
-    const u8 *text;
-    TaskFunc func;
+    union {
+        void (*void_u8)(u8);
+        u8 (*u8_void)(void);
+    } func;
 };
 
 extern const struct MenuAction gMenuYesNoItems[];

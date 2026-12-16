@@ -123,20 +123,20 @@ const u8 gText_TayaDebug_Trainer[] = _("Trainer");
 const u8 gText_TayaDebug_PokenavD[] = _("POKéNAV D");
 
 const struct MenuAction gMenuActions_TayaDebug_Page1[] = {
-    {gText_TayaDebug_Weather, TayaDebugMenu_Weather},
-    {gText_TayaDebug_LanettesPC, TayaDebugMenu_LanettesPC},
-    {gText_TayaDebug_SimpleText, TayaDebugMenu_SimpleText},
-    {gText_TayaDebug_OldMan, TayaDebugMenu_OldMan},
-    {gText_TayaDebug_Trend, TayaDebugMenu_Trend},
-    {gText_TayaDebug_TrendR, TayaDebugMenu_TrendR},
-    {gText_TayaDebug_TownFlags, TayaDebugMenu_TownFlags},
-    {gText_TayaDebug_AwardRibbon, TayaDebugMenu_AwardARibbon},
-    {gText_TayaDebug_PokemonLottery, TayaDebugMenu_PKMNLottery}
+    {gText_TayaDebug_Weather, {.u8_void = TayaDebugMenu_Weather}},
+    {gText_TayaDebug_LanettesPC, {.u8_void = TayaDebugMenu_LanettesPC}},
+    {gText_TayaDebug_SimpleText, {.u8_void = TayaDebugMenu_SimpleText}},
+    {gText_TayaDebug_OldMan, {.u8_void = TayaDebugMenu_OldMan}},
+    {gText_TayaDebug_Trend, {.u8_void = TayaDebugMenu_Trend}},
+    {gText_TayaDebug_TrendR, {.u8_void = TayaDebugMenu_TrendR}},
+    {gText_TayaDebug_TownFlags, {.u8_void = TayaDebugMenu_TownFlags}},
+    {gText_TayaDebug_AwardRibbon, {.u8_void = TayaDebugMenu_AwardARibbon}},
+    {gText_TayaDebug_PokemonLottery, {.u8_void = TayaDebugMenu_PKMNLottery}}
 };
 
 const struct MenuAction gMenuActions_TayaDebug_Page2[] = {
-    {gText_TayaDebug_Trainer, TayaDebugMenu_MarkTrainersAsDefeated},
-    {gText_TayaDebug_PokenavD, TayaDebugMenu_FillPokenavTestData}
+    {gText_TayaDebug_Trainer, {.u8_void = TayaDebugMenu_MarkTrainersAsDefeated}},
+    {gText_TayaDebug_PokenavD, {.u8_void = TayaDebugMenu_FillPokenavTestData}}
 };
 
 const struct {
@@ -656,7 +656,7 @@ bool8 TayaDebugMenu_HandleInput(void)
     switch (input)
     {
         default:
-            gMenuCallback = gTayaDebugMenuPages[sTayaTopMenuPage].menuActions[input].func;
+            gMenuCallback = gTayaDebugMenuPages[sTayaTopMenuPage].menuActions[input].func.u8_void;
             return FALSE;
         case MENU_NOTHING_CHOSEN:
             previousPage = sTayaTopMenuPage;

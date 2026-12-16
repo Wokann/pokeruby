@@ -19,14 +19,14 @@ const u8 gText_Sogabe8thRound[] = _("8th round");
 
 
 const struct MenuAction gSogabeBattleTowerRoundMenuActions[] = {
-    {gText_Sogabe1stRound, SogabeDebugMenu_SetRound},
-    {gText_Sogabe2ndRound, SogabeDebugMenu_SetRound},
-    {gText_Sogabe3rdRound, SogabeDebugMenu_SetRound},
-    {gText_Sogabe4thRound, SogabeDebugMenu_SetRound},
-    {gText_Sogabe5thRound, SogabeDebugMenu_SetRound},
-    {gText_Sogabe6thRound, SogabeDebugMenu_SetRound},
-    {gText_Sogabe7thRound, SogabeDebugMenu_SetRound},
-    {gText_Sogabe8thRound, SogabeDebugMenu_SetRound}
+    {gText_Sogabe1stRound, {.u8_void = SogabeDebugMenu_SetRound}},
+    {gText_Sogabe2ndRound, {.u8_void = SogabeDebugMenu_SetRound}},
+    {gText_Sogabe3rdRound, {.u8_void = SogabeDebugMenu_SetRound}},
+    {gText_Sogabe4thRound, {.u8_void = SogabeDebugMenu_SetRound}},
+    {gText_Sogabe5thRound, {.u8_void = SogabeDebugMenu_SetRound}},
+    {gText_Sogabe6thRound, {.u8_void = SogabeDebugMenu_SetRound}},
+    {gText_Sogabe7thRound, {.u8_void = SogabeDebugMenu_SetRound}},
+    {gText_Sogabe8thRound, {.u8_void = SogabeDebugMenu_SetRound}}
 };
 
 int InitSogabeDebugMenu(void)
@@ -54,7 +54,7 @@ static u8 SogabeDebugMenu_HandleInput(void)
     else
     {
         gBattleCommunication[0] = result;
-        gMenuCallback = gSogabeBattleTowerRoundMenuActions[result].func;
+        gMenuCallback = gSogabeBattleTowerRoundMenuActions[result].func.u8_void;
         return FALSE;
     }
 }

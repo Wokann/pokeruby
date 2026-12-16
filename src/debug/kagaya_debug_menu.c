@@ -34,9 +34,9 @@ const u8 gText_KagayaDebug_SlotMachine[] = _("Slot machine");
 
 const struct MenuAction gMenuActions_KagayaDebug[] =
 {
-	{ gText_KagayaDebug_TrainerCard, KagayaDebugMenu_ShowTrainerCard },
-	{ gText_KagayaDebug_LinkTrainerCard, KagayaDebugMenu_ShowTestLinkTrainerCard },
-	{ gText_KagayaDebug_SlotMachine, KagayaDebugMenu_PlaySlotMachine },
+	{ gText_KagayaDebug_TrainerCard, {.u8_void = KagayaDebugMenu_ShowTrainerCard}},
+	{ gText_KagayaDebug_LinkTrainerCard, {.u8_void = KagayaDebugMenu_ShowTestLinkTrainerCard}},
+	{ gText_KagayaDebug_SlotMachine, {.u8_void = KagayaDebugMenu_PlaySlotMachine}},
 };
 
 bool8 InitKagayaDebugMenu(void)
@@ -69,7 +69,7 @@ bool8 KagayaDebugMenu_ProcessInput(void)
     }
     else
     {
-        gMenuCallback = gMenuActions_KagayaDebug[input].func;
+        gMenuCallback = gMenuActions_KagayaDebug[input].func.u8_void;
         return FALSE;
     }
 }

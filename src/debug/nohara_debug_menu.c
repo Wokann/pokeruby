@@ -72,15 +72,15 @@ const u8 gText_NoharaDebug_OpenRegiDoors[] = _("Legends flag ON");
 const u8 gText_NoharaDebug_AddWinningStreaks[] = _("Add num of winning streaks");
 
 const struct MenuAction gMenuActions_NoharaDebug[] = {
-    {gText_NoharaDebug_TV, NoharaDebugMenu_TV},
-    {gText_NoharaDebug_FanClub, NoharaDebugMenu_Fan},
-    {gText_NoharaDebug_BattleVsDad, NoharaDebugMenu_BattleVSDad},
-    {gText_NoharaDebug_DadAfterBattle, NoharaDebugMenu_DadAfterBattle},
-    {gText_NoharaDebug_SootopolisCity, NoharaDebugMenu_SootopolisCity},
-    {gText_NoharaDebug_ShowMrBrineyAtHome, NoharaDebugMenu_ShowMrBrineyAtHome},
-    {gText_NoharaDebug_SetAshCount9999, NoharaDebugMenu_SetAshCount9999},
-    {gText_NoharaDebug_OpenRegiDoors, NoharaDebugMenu_OpenRegiDoors},
-    {gText_NoharaDebug_AddWinningStreaks, NoharaDebugMenu_AddNumWinningStreaks}
+    {gText_NoharaDebug_TV, {.u8_void = NoharaDebugMenu_TV}},
+    {gText_NoharaDebug_FanClub, {.u8_void = NoharaDebugMenu_Fan}},
+    {gText_NoharaDebug_BattleVsDad, {.u8_void = NoharaDebugMenu_BattleVSDad}},
+    {gText_NoharaDebug_DadAfterBattle, {.u8_void = NoharaDebugMenu_DadAfterBattle}},
+    {gText_NoharaDebug_SootopolisCity, {.u8_void = NoharaDebugMenu_SootopolisCity}},
+    {gText_NoharaDebug_ShowMrBrineyAtHome, {.u8_void = NoharaDebugMenu_ShowMrBrineyAtHome}},
+    {gText_NoharaDebug_SetAshCount9999, {.u8_void = NoharaDebugMenu_SetAshCount9999}},
+    {gText_NoharaDebug_OpenRegiDoors, {.u8_void = NoharaDebugMenu_OpenRegiDoors}},
+    {gText_NoharaDebug_AddWinningStreaks, {.u8_void = NoharaDebugMenu_AddNumWinningStreaks}}
 };
 
 bool8 InitNoharaDebugMenu(void)
@@ -99,7 +99,7 @@ bool8 NoharaDebugMenu_HandleInput(void)
     switch (input)
     {
         default:
-            gMenuCallback = gMenuActions_NoharaDebug[input].func;
+            gMenuCallback = gMenuActions_NoharaDebug[input].func.u8_void;
             return FALSE;
         case MENU_NOTHING_CHOSEN:
             return FALSE;
@@ -905,15 +905,15 @@ const u8 gText_NoharaDebug_Fan_Contest[] = _("P CONTEST");
 const u8 gText_NoharaDebug_Fan_BattleTower[] = _("P BATTLE TOWER");
 
 const struct MenuAction gMenuActions_NoharaDebug_Fan[] = {
-    {gText_NoharaDebug_Fan_Start, NoharaDebugMenu_Fan_InitProgress},
-    {gText_NoharaDebug_Fan_Increase, NoharaDebugMenu_Fan_GainRandomFan},
-    {gText_NoharaDebug_Fan_Reduce, NoharaDebugMenu_Fan_LoseRandomFan},
-    {gText_NoharaDebug_Fan_Points, NoharaDebugMenu_Fan_ShowPoints},
-    {gText_NoharaDebug_Fan_AddSixHours, NoharaDebugMenu_Fan_AddSixHours},
-    {gText_NoharaDebug_Fan_EliteFour, NoharaDebugMenu_Fan_ApplyDrakeFanCounter},
-    {gText_NoharaDebug_Fan_SecretBase, NoharaDebugMenu_Fan_ApplySecretBaseFanCounter},
-    {gText_NoharaDebug_Fan_Contest, NoharaDebugMenu_Fan_ApplyContestFanCounter},
-    {gText_NoharaDebug_Fan_BattleTower, NoharaDebugMenu_Fan_ApplyBattleTowerFanCounter}
+    {gText_NoharaDebug_Fan_Start, {.u8_void = NoharaDebugMenu_Fan_InitProgress}},
+    {gText_NoharaDebug_Fan_Increase, {.u8_void = NoharaDebugMenu_Fan_GainRandomFan}},
+    {gText_NoharaDebug_Fan_Reduce, {.u8_void = NoharaDebugMenu_Fan_LoseRandomFan}},
+    {gText_NoharaDebug_Fan_Points, {.u8_void = NoharaDebugMenu_Fan_ShowPoints}},
+    {gText_NoharaDebug_Fan_AddSixHours, {.u8_void = NoharaDebugMenu_Fan_AddSixHours}},
+    {gText_NoharaDebug_Fan_EliteFour, {.u8_void = NoharaDebugMenu_Fan_ApplyDrakeFanCounter}},
+    {gText_NoharaDebug_Fan_SecretBase, {.u8_void = NoharaDebugMenu_Fan_ApplySecretBaseFanCounter}},
+    {gText_NoharaDebug_Fan_Contest, {.u8_void = NoharaDebugMenu_Fan_ApplyContestFanCounter}},
+    {gText_NoharaDebug_Fan_BattleTower, {.u8_void = NoharaDebugMenu_Fan_ApplyBattleTowerFanCounter}}
 };
 
 bool8 NoharaDebugMenu_Fan(void)
@@ -932,7 +932,7 @@ bool8 NoharaDebugMenu_Fan_HandleInput(void)
     switch (input)
     {
         default:
-            gMenuCallback = gMenuActions_NoharaDebug_Fan[input].func;
+            gMenuCallback = gMenuActions_NoharaDebug_Fan[input].func.u8_void;
             return FALSE;
         case MENU_NOTHING_CHOSEN:
             return FALSE;

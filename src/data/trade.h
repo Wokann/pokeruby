@@ -369,10 +369,10 @@ static const u8 sTradeMessageWindowRects[][4] =
     [MSG_FRIEND_WANTS_TO_TRADE] = {7, 7, 23, 12}
 };
 
-static const struct MenuAction2 sSelectTradeMonActions[] =
+static const struct MenuAction sSelectTradeMonActions[] =
 {
-    {sText_Summary2, Task_DrawSelectionSummary},
-    {sText_Trade2,   Task_DrawSelectionTrade}
+    {sText_Summary2, {Task_DrawSelectionSummary}},
+    {sText_Trade2,   {Task_DrawSelectionTrade}}
 };
 
 static const u8 sTradePartyWindowColumnBounds[][2] =

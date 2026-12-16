@@ -140,32 +140,32 @@ COMMON_DATA MainCallback gPostMenuFieldCallback = NULL;
 
 // const data
 
-static const struct MenuAction2 sCursorOptions[] =
+static const struct MenuAction sCursorOptions[] =
 {
-    [MENU_SUMMARY] = {gText_Summary5, CursorCb_Summary},
-    [MENU_SWITCH] = {gText_Switch2, CursorCb_Switch},
-    [MENU_ITEM] = {gText_Item, CursorCb_Item},
-    [MENU_CANCEL1] = {gText_Cancel2, CursorCb_Cancel1},
-    [MENU_GIVE] = {gMenuText_Give, CursorCb_Give},
-    [MENU_TAKE_ITEM] = {gText_Take, CursorCb_TakeItem},
-    [MENU_TAKE_MAIL] = {gText_Take2, CursorCb_TakeMail},
-    [MENU_MAIL] = {gText_Mail, CursorCb_Mail},
-    [MENU_READ] = {gText_Read2, CursorCb_Read},
-    [MENU_CANCEL2] = {gText_Cancel2, CursorCb_Cancel2},
-    [MENU_FIELD_MOVES + FIELD_MOVE_CUT] = {gMoveNames[MOVE_CUT], CursorCb_FieldMove},
-    [MENU_FIELD_MOVES + FIELD_MOVE_FLASH] = {gMoveNames[MOVE_FLASH], CursorCb_FieldMove},
-    [MENU_FIELD_MOVES + FIELD_MOVE_ROCK_SMASH] = {gMoveNames[MOVE_ROCK_SMASH], CursorCb_FieldMove},
-    [MENU_FIELD_MOVES + FIELD_MOVE_STRENGTH] = {gMoveNames[MOVE_STRENGTH], CursorCb_FieldMove},
-    [MENU_FIELD_MOVES + FIELD_MOVE_SURF] = {gMoveNames[MOVE_SURF], CursorCb_FieldMove},
-    [MENU_FIELD_MOVES + FIELD_MOVE_FLY] = {gMoveNames[MOVE_FLY], CursorCb_FieldMove},
-    [MENU_FIELD_MOVES + FIELD_MOVE_DIVE] = {gMoveNames[MOVE_DIVE], CursorCb_FieldMove},
-    [MENU_FIELD_MOVES + FIELD_MOVE_WATERFALL] = {gMoveNames[MOVE_WATERFALL], CursorCb_FieldMove},
-    [MENU_FIELD_MOVES + FIELD_MOVE_TELEPORT] = {gMoveNames[MOVE_TELEPORT], CursorCb_FieldMove},
-    [MENU_FIELD_MOVES + FIELD_MOVE_DIG] = {gMoveNames[MOVE_DIG], CursorCb_FieldMove},
-    [MENU_FIELD_MOVES + FIELD_MOVE_SECRET_POWER] = {gMoveNames[MOVE_SECRET_POWER], CursorCb_FieldMove},
-    [MENU_FIELD_MOVES + FIELD_MOVE_MILK_DRINK] = {gMoveNames[MOVE_MILK_DRINK], CursorCb_FieldMove},
-    [MENU_FIELD_MOVES + FIELD_MOVE_SOFT_BOILED] = {gMoveNames[MOVE_SOFT_BOILED], CursorCb_FieldMove},
-    [MENU_FIELD_MOVES + FIELD_MOVE_SWEET_SCENT] = {gMoveNames[MOVE_SWEET_SCENT], CursorCb_FieldMove},
+    [MENU_SUMMARY] = {gText_Summary5, {CursorCb_Summary}},
+    [MENU_SWITCH] = {gText_Switch2, {CursorCb_Switch}},
+    [MENU_ITEM] = {gText_Item, {CursorCb_Item}},
+    [MENU_CANCEL1] = {gText_Cancel2, {CursorCb_Cancel1}},
+    [MENU_GIVE] = {gMenuText_Give, {CursorCb_Give}},
+    [MENU_TAKE_ITEM] = {gText_Take, {CursorCb_TakeItem}},
+    [MENU_TAKE_MAIL] = {gText_Take2, {CursorCb_TakeMail}},
+    [MENU_MAIL] = {gText_Mail, {CursorCb_Mail}},
+    [MENU_READ] = {gText_Read2, {CursorCb_Read}},
+    [MENU_CANCEL2] = {gText_Cancel2, {CursorCb_Cancel2}},
+    [MENU_FIELD_MOVES + FIELD_MOVE_CUT] = {gMoveNames[MOVE_CUT], {CursorCb_FieldMove}},
+    [MENU_FIELD_MOVES + FIELD_MOVE_FLASH] = {gMoveNames[MOVE_FLASH], {CursorCb_FieldMove}},
+    [MENU_FIELD_MOVES + FIELD_MOVE_ROCK_SMASH] = {gMoveNames[MOVE_ROCK_SMASH], {CursorCb_FieldMove}},
+    [MENU_FIELD_MOVES + FIELD_MOVE_STRENGTH] = {gMoveNames[MOVE_STRENGTH], {CursorCb_FieldMove}},
+    [MENU_FIELD_MOVES + FIELD_MOVE_SURF] = {gMoveNames[MOVE_SURF], {CursorCb_FieldMove}},
+    [MENU_FIELD_MOVES + FIELD_MOVE_FLY] = {gMoveNames[MOVE_FLY], {CursorCb_FieldMove}},
+    [MENU_FIELD_MOVES + FIELD_MOVE_DIVE] = {gMoveNames[MOVE_DIVE], {CursorCb_FieldMove}},
+    [MENU_FIELD_MOVES + FIELD_MOVE_WATERFALL] = {gMoveNames[MOVE_WATERFALL], {CursorCb_FieldMove}},
+    [MENU_FIELD_MOVES + FIELD_MOVE_TELEPORT] = {gMoveNames[MOVE_TELEPORT], {CursorCb_FieldMove}},
+    [MENU_FIELD_MOVES + FIELD_MOVE_DIG] = {gMoveNames[MOVE_DIG], {CursorCb_FieldMove}},
+    [MENU_FIELD_MOVES + FIELD_MOVE_SECRET_POWER] = {gMoveNames[MOVE_SECRET_POWER], {CursorCb_FieldMove}},
+    [MENU_FIELD_MOVES + FIELD_MOVE_MILK_DRINK] = {gMoveNames[MOVE_MILK_DRINK], {CursorCb_FieldMove}},
+    [MENU_FIELD_MOVES + FIELD_MOVE_SOFT_BOILED] = {gMoveNames[MOVE_SOFT_BOILED], {CursorCb_FieldMove}},
+    [MENU_FIELD_MOVES + FIELD_MOVE_SWEET_SCENT] = {gMoveNames[MOVE_SWEET_SCENT], {CursorCb_FieldMove}},
 };
 
 static const u16 sFieldMoves[FIELD_MOVES_COUNT + 1] =
@@ -258,14 +258,14 @@ static void SetPartyMonFieldSelectionActions(void)
     }
 }
 
-static void DrawPartyPopupMenuWithPrompt(u8 left, u8 top, u8 width, u8 noOfOptions, const struct MenuAction2 *menuActions, const u8 *order, u8 frameWidthId)
+static void DrawPartyPopupMenuWithPrompt(u8 left, u8 top, u8 width, u8 noOfOptions, const struct MenuAction *menuActions, const u8 *order, u8 frameWidthId)
 {
     PrintPartyMenuPromptText(PARTY_MSG_DO_WHAT_WITH_MON, frameWidthId);
     Menu_DrawStdWindowFrame(left, top, left + width, (noOfOptions * 2) + top + 1);
     PrintMenuActionTexts(left + 1, top + 1, noOfOptions, menuActions, order);
 }
 
-void DrawPartyPopupMenu(u8 left, u8 top, u8 width, u8 noOfOptions, const struct MenuAction2 *menuActions, const u8 *order)
+void DrawPartyPopupMenu(u8 left, u8 top, u8 width, u8 noOfOptions, const struct MenuAction *menuActions, const u8 *order)
 {
     DrawPartyPopupMenuWithPrompt(left, top, width, noOfOptions, menuActions, order, 1);
 }
@@ -323,7 +323,7 @@ static void Task_HandleSelectionMenuInput(u8 taskId)
         else if (JOY_NEW(A_BUTTON))
         {
             PlaySE(SE_SELECT);
-            sCursorOptions[sPokeMenuOptionsOrder[sPokeMenuCursorPos]].func(taskId);
+            sCursorOptions[sPokeMenuOptionsOrder[sPokeMenuCursorPos]].func.void_u8(taskId);
             SetTaskToWaitForLinkRecvQueueSpace(taskId);
         }
         else if (JOY_NEW(B_BUTTON))

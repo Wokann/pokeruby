@@ -30,7 +30,7 @@ struct PartyPopupMenu
 {
     /*0x0*/u8 numChoices; // number of menu choices
     /*0x1*/u8 width; // menu width (number of characters it can fit horizontally)
-    /*0x4*/const u8 *items;  // menu item ids (ids for a MenuAction2 array)
+    /*0x4*/const u8 *items;  // menu item ids (ids for a MenuAction array)
 };
 
 #define pmStatGrowths                  data
@@ -127,9 +127,9 @@ void PartyMenuTryDrawHPBar(u8 monIndex, struct Pokemon *pokemon);
 void PartyMenuDrawHPBars(void);
 void SwapPartyPokemon(struct Pokemon *mon1, struct Pokemon *mon2);
 void SetPartyPopupMenuOffsets(u8 menuIndex, u8 *left, u8 *top, const struct PartyPopupMenu *menu);
-void ShowPartyPopupMenu(u8 menuIndex, const struct PartyPopupMenu *menu, const struct MenuAction2 *menuActions, u8 cursorPos);
+void ShowPartyPopupMenu(u8 menuIndex, const struct PartyPopupMenu *menu, const struct MenuAction *menuActions, u8 cursorPos);
 void ClosePartyPopupMenu(u8 index, const struct PartyPopupMenu *menu);
-TaskFunc PartyMenuGetPopupMenuFunc(u8 menuIndex, const struct PartyPopupMenu *menus, const struct MenuAction2 *menuActions, u8 itemIndex);
+TaskFunc PartyMenuGetPopupMenuFunc(u8 menuIndex, const struct PartyPopupMenu *menus, const struct MenuAction *menuActions, u8 itemIndex);
 void FieldCallback_PrepareFadeInFromMenu(void);
 void CB2_UpdatePartyMenu(void);
 void ChangeBattleTowerPartyMenuSelection(u8 taskId, s8 directionPressed);
@@ -200,7 +200,7 @@ void Debug_CopyLastThreePartyMonsToMultiPartnerParty(void);
 
 void HandleDefaultPartyMenu(u8 taskId);
 void SetTaskToWaitForLinkRecvQueueSpace(u32 taskId);
-void DrawPartyPopupMenu(u8 left, u8 top, u8 width, u8 noOfOptions, const struct MenuAction2 *menuActions, const u8 *order);
+void DrawPartyPopupMenu(u8 left, u8 top, u8 width, u8 noOfOptions, const struct MenuAction *menuActions, const u8 *order);
 void DoPokemonMenu_Switch(u8 taskId);
 void Task_HandlePartyMenuItemUseInput(u8 taskId);
 void Task_ExitPartyMenuToBag(u8 taskId);

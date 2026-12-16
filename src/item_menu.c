@@ -163,18 +163,18 @@ static void ItemMenu_Give(u8);
 static void ItemMenu_CheckTag(u8);
 static void HandlePopupMenuAction_Confirm(u8);
 
-static const struct MenuAction2 sItemMenuActions[] =
+static const struct MenuAction sItemMenuActions[] =
 {
-    [ACTION_USE]           = {gMenuText_Use,                   ItemMenu_UseOutOfBattle},
-    [ACTION_TOSS]          = {gMenuText_Toss,                  ItemMenu_Toss},
-    [ACTION_CANCEL]        = {gText_Cancel2,                   ItemMenu_Cancel},
-    [ACTION_REGISTER]      = {gMenuText_Register,              ItemMenu_Register},
-    [ACTION_BATTLE_USE]    = {gMenuText_Use,                   ItemMenu_UseInBattle},
-    [ACTION_BATTLE_CANCEL] = {gText_Cancel2,                   ItemMenu_CancelBattle},
-    [ACTION_GIVE]          = {gMenuText_Give,                  ItemMenu_Give},
-    [ACTION_CHECK_TAG]     = {gMenuText_CheckTag,              ItemMenu_CheckTag},
-    [ACTION_DUMMY]         = {gText_EmptyString2, NULL},
-    [ACTION_CONFIRM]       = {gMenuText_Confirm,               HandlePopupMenuAction_Confirm},
+    [ACTION_USE]           = {gMenuText_Use,                   {ItemMenu_UseOutOfBattle}},
+    [ACTION_TOSS]          = {gMenuText_Toss,                  {ItemMenu_Toss}},
+    [ACTION_CANCEL]        = {gText_Cancel2,                   {ItemMenu_Cancel}},
+    [ACTION_REGISTER]      = {gMenuText_Register,              {ItemMenu_Register}},
+    [ACTION_BATTLE_USE]    = {gMenuText_Use,                   {ItemMenu_UseInBattle}},
+    [ACTION_BATTLE_CANCEL] = {gText_Cancel2,                   {ItemMenu_CancelBattle}},
+    [ACTION_GIVE]          = {gMenuText_Give,                  {ItemMenu_Give}},
+    [ACTION_CHECK_TAG]     = {gMenuText_CheckTag,              {ItemMenu_CheckTag}},
+    [ACTION_DUMMY]         = {gText_EmptyString2},
+    [ACTION_CONFIRM]       = {gMenuText_Confirm,               {HandlePopupMenuAction_Confirm}},
 };
 
 static const u8 sContextMenuItems_ByPocket[][6] =
@@ -1817,7 +1817,7 @@ static void Task_HandleTwoRowBagContextMenu(u8 taskId)
             {
                 gTasks[taskId].tBagHighlightedSlotPlusOne = 0;
                 CloseBagContextMenu(gBGTilemapBuffers[1]);
-                action = sItemMenuActions[sContextMenuItemsPtr[sPopupMenuSelection]].func;
+                action = sItemMenuActions[sContextMenuItemsPtr[sPopupMenuSelection]].func.void_u8;
                 action(taskId);
                 break;
             }
@@ -1826,7 +1826,7 @@ static void Task_HandleTwoRowBagContextMenu(u8 taskId)
                 gTasks[taskId].tBagHighlightedSlotPlusOne = 0;
                 PrintBagItemRows(taskId, gBagPocketScrollStates[sCurrentBagPocket].cursorPosition, gBagPocketScrollStates[sCurrentBagPocket].cursorPosition);
                 CloseBagContextMenu(gBGTilemapBuffers[1]);
-                action = sItemMenuActions[sContextMenuItemsPtr[3]].func;
+                action = sItemMenuActions[sContextMenuItemsPtr[3]].func.void_u8;
                 action(taskId);
                 break;
             }
@@ -1900,7 +1900,7 @@ static void Task_HandleThreeRowBagContextMenu(u8 taskId)
         {
             gTasks[taskId].tBagHighlightedSlotPlusOne = 0;
             CloseBagContextMenu(gBGTilemapBuffers[1]);
-            action = sItemMenuActions[sContextMenuItemsPtr[sPopupMenuSelection]].func;
+            action = sItemMenuActions[sContextMenuItemsPtr[sPopupMenuSelection]].func.void_u8;
             action(taskId);
             break;
         }
@@ -1909,7 +1909,7 @@ static void Task_HandleThreeRowBagContextMenu(u8 taskId)
             gTasks[taskId].tBagHighlightedSlotPlusOne = 0;
             PrintBagItemRows(taskId, gBagPocketScrollStates[sCurrentBagPocket].cursorPosition, gBagPocketScrollStates[sCurrentBagPocket].cursorPosition);
             CloseBagContextMenu(gBGTilemapBuffers[1]);
-            action = sItemMenuActions[sContextMenuItemsPtr[5]].func;
+            action = sItemMenuActions[sContextMenuItemsPtr[5]].func.void_u8;
             action(taskId);
             break;
         }
@@ -1984,13 +1984,13 @@ static void Task_HandleLinkBagContextMenu(u8 taskId)
             gTasks[taskId].tBagHighlightedSlotPlusOne = 0;
             PrintBagItemRows(taskId, gBagPocketScrollStates[sCurrentBagPocket].cursorPosition, gBagPocketScrollStates[sCurrentBagPocket].cursorPosition);
             CloseBagContextMenu(gBGTilemapBuffers[1]);
-            sItemMenuActions[sContextMenuItemsPtr[sPopupMenuSelection]].func(taskId);
+            sItemMenuActions[sContextMenuItemsPtr[sPopupMenuSelection]].func.void_u8(taskId);
         }
         else if (JOY_NEW(B_BUTTON))
         {
             gTasks[taskId].tBagHighlightedSlotPlusOne = 0;
             CloseBagContextMenu(gBGTilemapBuffers[1]);
-            sItemMenuActions[ACTION_CANCEL].func(taskId);
+            sItemMenuActions[ACTION_CANCEL].func.void_u8(taskId);
         }
     }
 }
@@ -2814,14 +2814,14 @@ static void Task_HandleBattleBagContextMenu(u8 taskId)
         gTasks[taskId].tBagHighlightedSlotPlusOne = 0;
         PrintBagItemRows(taskId, gBagPocketScrollStates[sCurrentBagPocket].cursorPosition, gBagPocketScrollStates[sCurrentBagPocket].cursorPosition);
         CloseBagContextMenu(gBGTilemapBuffers[1]);
-        sItemMenuActions[sContextMenuItemsPtr[sPopupMenuSelection]].func(taskId);
+        sItemMenuActions[sContextMenuItemsPtr[sPopupMenuSelection]].func.void_u8(taskId);
     }
     else if (JOY_NEW(B_BUTTON))
     {
         gTasks[taskId].tBagHighlightedSlotPlusOne = 0;
         PrintBagItemRows(taskId, gBagPocketScrollStates[sCurrentBagPocket].cursorPosition, gBagPocketScrollStates[sCurrentBagPocket].cursorPosition);
         CloseBagContextMenu(gBGTilemapBuffers[1]);
-        sItemMenuActions[ACTION_BATTLE_CANCEL].func(taskId);
+        sItemMenuActions[ACTION_BATTLE_CANCEL].func.void_u8(taskId);
     }
 }
 

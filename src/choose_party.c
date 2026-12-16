@@ -235,12 +235,12 @@ enum {
     ACTIONS_TOWER_SUMMARY_ONLY,
 };
 
-static const struct MenuAction2 sBattleTowerEntryMenuItems[] =
+static const struct MenuAction sBattleTowerEntryMenuItems[] =
 {
-    [MENU_TOWER_SUMMARY] = {gText_Summary5, BattleTowerEntryMenuCallback_Summary},
-    [MENU_TOWER_ENTER] = {gText_Enter, CursorCb_Enter},
-    [MENU_TOWER_NO_ENTRY] = {gText_NoEntry, CursorCb_NoEntry},
-    [MENU_TOWER_CANCEL] = {gText_Exit, BattleTowerEntryMenuCallback_Exit},
+    [MENU_TOWER_SUMMARY] = {gText_Summary5, {BattleTowerEntryMenuCallback_Summary}},
+    [MENU_TOWER_ENTER] = {gText_Enter, {CursorCb_Enter}},
+    [MENU_TOWER_NO_ENTRY] = {gText_NoEntry, {CursorCb_NoEntry}},
+    [MENU_TOWER_CANCEL] = {gText_Exit, {BattleTowerEntryMenuCallback_Exit}},
 };
 
 static const u8 sPartyMenuAction_EnterSummaryCancel[] = {MENU_TOWER_ENTER, MENU_TOWER_SUMMARY, MENU_TOWER_CANCEL};
@@ -798,11 +798,11 @@ enum {
     ACTIONS_DAYCARE_SUMMARY_ONLY,
 };
 
-static const struct MenuAction2 sDaycareStorageMenuItems[] =
+static const struct MenuAction sDaycareStorageMenuItems[] =
 {
-    [MENU_DAYCARE_STORE] = {gText_Store, CursorCb_Store},
-    [MENU_DAYCARE_SUMMARY] = {gText_Summary5, DaycareStorageMenuCallback_Summary},
-    [MENU_DAYCARE_CANCEL] = {gText_Exit, DaycareStorageMenuCallback_Exit},
+    [MENU_DAYCARE_STORE] = {gText_Store, {CursorCb_Store}},
+    [MENU_DAYCARE_SUMMARY] = {gText_Summary5, {DaycareStorageMenuCallback_Summary}},
+    [MENU_DAYCARE_CANCEL] = {gText_Exit, {DaycareStorageMenuCallback_Exit}},
 };
 
 static const u8 sPartyMenuAction_StoreSummaryCancel[] = {MENU_DAYCARE_STORE, MENU_DAYCARE_SUMMARY, MENU_DAYCARE_CANCEL};

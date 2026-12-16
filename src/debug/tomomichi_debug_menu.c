@@ -237,13 +237,13 @@ static const u8 sString_ControlFlags[] = _("Control flags");
 static const u8 sString_ControlWORK[] = _("Control WORK");
 
 static const struct MenuAction sMenuActions_TopMenu[] = {
-    {sString_ContestGraphics, ContestGraphics},
-    {sString_ArtMuseumGraphics, ArtMusGraphics},
-    {sString_PreviewData, PreviewData},
-    {sString_TrickHouse, TrickHouse},
-    {sString_ControlEvents, ControlEvents},
-    {sString_ControlFlags, ControlFlags},
-    {sString_ControlWORK, ControlWorks},
+    {sString_ContestGraphics, {.u8_void = ContestGraphics}},
+    {sString_ArtMuseumGraphics, {.u8_void = ArtMusGraphics}},
+    {sString_PreviewData, {.u8_void = PreviewData}},
+    {sString_TrickHouse, {.u8_void = TrickHouse}},
+    {sString_ControlEvents, {.u8_void = ControlEvents}},
+    {sString_ControlFlags, {.u8_void = ControlFlags}},
+    {sString_ControlWORK, {.u8_void = ControlWorks}},
 };
 
 #if (ENGLISH && REVISION == 0)
@@ -263,10 +263,10 @@ static const u8 sString_Contest_PokeArt[] = _("Poké Art");
 #endif
 
 static const struct MenuAction sMenuActions_ContestPicTest[] = {
-    {sString_Contest_PokemonNo, DummyMenuAction},
-    {sString_Contest_Personality, DummyMenuAction},
-    {sString_Contest_Type, DummyMenuAction},
-    {sString_Contest_PokeArt, ContestGraphics_Show}
+    {sString_Contest_PokemonNo, {.u8_void = DummyMenuAction}},
+    {sString_Contest_Personality, {.u8_void = DummyMenuAction}},
+    {sString_Contest_Type, {.u8_void = DummyMenuAction}},
+    {sString_Contest_PokeArt, {.u8_void = ContestGraphics_Show}}
 };
 
 #if (ENGLISH && REVISION == 0)
@@ -286,10 +286,10 @@ static const u8 sString_Contest_ArtMuseum_PokeArt[] = _("Poké Art");
 #endif
 
 static const struct MenuAction sMenuActions_ArtMuseumPicTest[] = {
-    {sString_Contest_ArtMuseum_PokemonNo, DummyMenuAction},
-    {sString_Contest_ArtMuseum_Personality, DummyMenuAction},
-    {sString_Contest_ArtMuseum_Type, DummyMenuAction},
-    {sString_Contest_ArtMuseum_PokeArt, MuseumGraphics_Show}
+    {sString_Contest_ArtMuseum_PokemonNo, {.u8_void = DummyMenuAction}},
+    {sString_Contest_ArtMuseum_Personality, {.u8_void = DummyMenuAction}},
+    {sString_Contest_ArtMuseum_Type, {.u8_void = DummyMenuAction}},
+    {sString_Contest_ArtMuseum_PokeArt, {.u8_void = MuseumGraphics_Show}}
 };
 
 #if (ENGLISH && REVISION == 0)
@@ -309,10 +309,10 @@ static const u8 sString_Contest_Preview_PokeArt[] = _("Poké Art");
 #endif
 
 static const struct MenuAction sMenuActions_PreviewPicTest[] = {
-    {sString_Contest_Preview_PokemonNo, DummyMenuAction},
-    {sString_Contest_Preview_Personality, DummyMenuAction},
-    {sString_Contest_Preview_Type, DummyMenuAction},
-    {sString_Contest_Preview_PokeArt, PreviewGraphics_Show}
+    {sString_Contest_Preview_PokemonNo, {.u8_void = DummyMenuAction}},
+    {sString_Contest_Preview_Personality, {.u8_void = DummyMenuAction}},
+    {sString_Contest_Preview_Type, {.u8_void = DummyMenuAction}},
+    {sString_Contest_Preview_PokeArt, {.u8_void = PreviewGraphics_Show}}
 };
 
 #if (ENGLISH && REVISION == 0)
@@ -330,16 +330,16 @@ static const u8 sString_TrickRelated_TrickMaster[] = _("Trick Master");
 #endif
 
 static const struct MenuAction sMenuActions_TrickRelated[] = {
-    {sString_TrickRelated_Level, TrickRelated_Level_InitSubmenu},
-    {sString_TrickRelated_TrickMaster, TrickRelated_TrickMaster_InitSubmenu}
+    {sString_TrickRelated_Level, {.u8_void = TrickRelated_Level_InitSubmenu}},
+    {sString_TrickRelated_TrickMaster, {.u8_void = TrickRelated_TrickMaster_InitSubmenu}}
 };
 
 static const u8 sString_Event1[] = DTR("パート1", "PART 1");
 static const u8 sString_Event2[] = DTR("パート2", "PART 2");
 
 static const struct MenuAction sMenuActions_ControlEvents[] = {
-    {sString_Event1, ControlEvents_InitSubmenu1},
-    {sString_Event2, ControlEvents_InitSubmenu2}
+    {sString_Event1, {.u8_void = ControlEvents_InitSubmenu1}},
+    {sString_Event2, {.u8_void = ControlEvents_InitSubmenu2}}
 };
 
 static const u8 sString_EventFlag[] = DTR("イベントFLAG", "EVENT FLAG");
@@ -351,13 +351,13 @@ static const u8 sString_FH[] = _("FH");
 static const u8 sString_FH_OBJ[] = _("FH-OBJ");
 
 static const struct MenuAction sMenuActions_ControlFlags[] = {
-    {sString_EventFlag, ControlFlags_EventFlag_InitSubmenu},
-    {sString_VanishFlag, ControlFlags_VanishFlag_InitSubmenu},
-    {sString_TrainerFlag, ControlFlags_TrainerFlag_InitSubmenu},
-    {sString_SysFlag, ControlFlags_SysFlag_InitSubmenu},
-    {sString_BallVanishFlag, ControlFlags_BallVanishFlag_InitSubmenu},
-    {sString_FH, ControlFlags_FH_InitSubmenu},
-    {sString_FH_OBJ, ControlFlags_FH_OBJ_InitSubmenu}
+    {sString_EventFlag, {.u8_void = ControlFlags_EventFlag_InitSubmenu}},
+    {sString_VanishFlag, {.u8_void = ControlFlags_VanishFlag_InitSubmenu}},
+    {sString_TrainerFlag, {.u8_void = ControlFlags_TrainerFlag_InitSubmenu}},
+    {sString_SysFlag, {.u8_void = ControlFlags_SysFlag_InitSubmenu}},
+    {sString_BallVanishFlag, {.u8_void = ControlFlags_BallVanishFlag_InitSubmenu}},
+    {sString_FH, {.u8_void = ControlFlags_FH_InitSubmenu}},
+    {sString_FH_OBJ, {.u8_void = ControlFlags_FH_OBJ_InitSubmenu}}
 };
 
 static const u8 sString_SaveWork[] = _("SAVEWORK");
@@ -368,12 +368,12 @@ static const u8 sString_AnsWork[] = _("ANSWORK");
 static const u8 sString_SaveWorkPart2[] = DTR("SAVEWORK パート2", "SAVEWORK PART 2");
 
 static const struct MenuAction sMenuActions_ControlWorks[] = {
-    {sString_SaveWork, ControlWorks_SaveWork_InitSubmenu},
-    {sString_SysWork, ControlWorks_SysWork_InitSubmenu},
-    {sString_LocalWork, ControlWorks_LocalWork_InitSubmenu},
-    {sString_ObjWork, ControlWorks_ObjWork_InitSubmenu},
-    {sString_AnsWork, ControlWorks_AnsWork_InitSubmenu},
-    {sString_SaveWorkPart2, ControlWorks_SaveWorkPart2_InitSubmenu}
+    {sString_SaveWork, {.u8_void = ControlWorks_SaveWork_InitSubmenu}},
+    {sString_SysWork, {.u8_void = ControlWorks_SysWork_InitSubmenu}},
+    {sString_LocalWork, {.u8_void = ControlWorks_LocalWork_InitSubmenu}},
+    {sString_ObjWork, {.u8_void = ControlWorks_ObjWork_InitSubmenu}},
+    {sString_AnsWork, {.u8_void = ControlWorks_AnsWork_InitSubmenu}},
+    {sString_SaveWorkPart2, {.u8_void = ControlWorks_SaveWorkPart2_InitSubmenu}}
 };
 
 static const u8 sString_Clear_go[] = DTR("クリアご", "POSTGAME");
@@ -387,15 +387,15 @@ static const u8 sString_Gezzu_ippai[] = DTR("グッズいっぱい", "Max Decora
 static const u8 sString_Coin_ippai[] = DTR("COINいっぱい", "Max COINS");
 
 static const struct MenuAction sMenuActions_ControlEvents_Events1[] = {
-    {sString_Clear_go, CallScript_DoHallOfFame},
-    {sString_Coin_kounyuuka, CallScript_GiveCoinCaseIfNotAlreadyOwned},
-    {sString_Oldale_supporter_set, CallScript_SetOldaleStateAfterRoute103Rival},
-    {sString_New_Mauville_open, CallScript_OpenNewMauville},
-    {sString_Renrakusen_ni_noreru, CallScript_GiveSSTicketAndDoHallOfFame},
-    {sString_Egg_tsuika, CallScript_GiveKyogreEgg},
-    {sString_Item_ippai, CallScript_FillBag},
-    {sString_Gezzu_ippai, CallScript_FillDecorationStorage},
-    {sString_Coin_ippai, CallScript_GiveAllCoins}
+    {sString_Clear_go, {.u8_void = CallScript_DoHallOfFame}},
+    {sString_Coin_kounyuuka, {.u8_void = CallScript_GiveCoinCaseIfNotAlreadyOwned}},
+    {sString_Oldale_supporter_set, {.u8_void = CallScript_SetOldaleStateAfterRoute103Rival}},
+    {sString_New_Mauville_open, {.u8_void = CallScript_OpenNewMauville}},
+    {sString_Renrakusen_ni_noreru, {.u8_void = CallScript_GiveSSTicketAndDoHallOfFame}},
+    {sString_Egg_tsuika, {.u8_void = CallScript_GiveKyogreEgg}},
+    {sString_Item_ippai, {.u8_void = CallScript_FillBag}},
+    {sString_Gezzu_ippai, {.u8_void = CallScript_FillDecorationStorage}},
+    {sString_Coin_ippai, {.u8_void = CallScript_GiveAllCoins}}
 };
 
 // Note: JP text says Dewford Gym for some reason.
@@ -407,26 +407,26 @@ static const u8 sString_BarboachEgg[] = DTR("ドジョッチ　タマゴ", "Get 
 static const u8 sString_ShroomishEgg[] = DTR("キノココ　タマゴ", "Get SHROOMISH EGG");
 
 static const struct MenuAction sMenuActions_ControlEvents_Events2[] = {
-    {sString_SootpolisGymOpen, CallScript_OpenSootopolisGym},
-    {sString_MoneyTo0, CallScript_SetMoneyTo0},
-    {sString_BarboachFull, CallScript_FillPartyWithShroomish},
-    {sString_ShroomishFull, CallScript_FillPartyWithBarboach},
-    {sString_BarboachEgg, CallScript_GiveShroomishEgg},
-    {sString_ShroomishEgg, CallScript_GiveBarboachEgg}
+    {sString_SootpolisGymOpen, {.u8_void = CallScript_OpenSootopolisGym}},
+    {sString_MoneyTo0, {.u8_void = CallScript_SetMoneyTo0}},
+    {sString_BarboachFull, {.u8_void = CallScript_FillPartyWithShroomish}},
+    {sString_ShroomishFull, {.u8_void = CallScript_FillPartyWithBarboach}},
+    {sString_BarboachEgg, {.u8_void = CallScript_GiveShroomishEgg}},
+    {sString_ShroomishEgg, {.u8_void = CallScript_GiveBarboachEgg}}
 };
 
 static const u8 sString_Answork_Mikansei[] = DTR("ANSWORK　みかんせい", "ANSWORK Incomplete");
 
 static const struct MenuAction sMenuActions_ControlEvents_AnsWork[] = {
-    {sString_Answork_Mikansei, DummyMenuAction}
+    {sString_Answork_Mikansei, {.u8_void = DummyMenuAction}}
 };
 
 static const u8 sString_FH_OBJ00_08[] = _("FHーOBJ00ー08");
 static const u8 sString_FH_OBJ09_15[] = _("FHーOBJ09ー15");
 
 static const struct MenuAction sMenuActions_ControlFlags_FH_OBJ[] = {
-    {sString_FH_OBJ00_08, ControlFlags_FH_OBJ00_08_InitSubsubmenu},
-    {sString_FH_OBJ09_15, ControlFlags_FH_OBJ09_15_InitSubsubmenu}
+    {sString_FH_OBJ00_08, {.u8_void = ControlFlags_FH_OBJ00_08_InitSubsubmenu}},
+    {sString_FH_OBJ09_15, {.u8_void = ControlFlags_FH_OBJ09_15_InitSubsubmenu}}
 };
 
 static const u8 sString_FH_OBJ00[] = _("FHーOBJ00");
@@ -440,15 +440,15 @@ static const u8 sString_FH_OBJ07[] = _("FHーOBJ07");
 static const u8 sString_FH_OBJ08[] = _("FHーOBJ08");
 
 static const struct MenuAction sMenuActions_ControlFlags_FH_OBJ00_08[] = {
-    {sString_FH_OBJ00, DummyMenuAction},
-    {sString_FH_OBJ01, DummyMenuAction},
-    {sString_FH_OBJ02, DummyMenuAction},
-    {sString_FH_OBJ03, DummyMenuAction},
-    {sString_FH_OBJ04, DummyMenuAction},
-    {sString_FH_OBJ05, DummyMenuAction},
-    {sString_FH_OBJ06, DummyMenuAction},
-    {sString_FH_OBJ07, DummyMenuAction},
-    {sString_FH_OBJ08, DummyMenuAction}
+    {sString_FH_OBJ00, {.u8_void = DummyMenuAction}},
+    {sString_FH_OBJ01, {.u8_void = DummyMenuAction}},
+    {sString_FH_OBJ02, {.u8_void = DummyMenuAction}},
+    {sString_FH_OBJ03, {.u8_void = DummyMenuAction}},
+    {sString_FH_OBJ04, {.u8_void = DummyMenuAction}},
+    {sString_FH_OBJ05, {.u8_void = DummyMenuAction}},
+    {sString_FH_OBJ06, {.u8_void = DummyMenuAction}},
+    {sString_FH_OBJ07, {.u8_void = DummyMenuAction}},
+    {sString_FH_OBJ08, {.u8_void = DummyMenuAction}}
 };
 
 static const u8 sString_FH_OBJ09[] = _("FH-OBJ09");
@@ -462,15 +462,15 @@ static const u8 sText_FH_OBJ09_15_Empty1[] = _("");
 static const u8 sText_FH_OBJ09_15_Empty2[] = _("");
 
 static const struct MenuAction sMenuActions_ControlFlags_FH_OBJ09_15[] = {
-    {sString_FH_OBJ09, DummyMenuAction},
-    {sString_FH_OBJ10, DummyMenuAction},
-    {sString_FH_OBJ11, DummyMenuAction},
-    {sString_FH_OBJ12, DummyMenuAction},
-    {sString_FH_OBJ13, DummyMenuAction},
-    {sString_FH_OBJ14, DummyMenuAction},
-    {sString_FH_OBJ15, DummyMenuAction},
-    {sText_FH_OBJ09_15_Empty1, DummyMenuAction},
-    {sText_FH_OBJ09_15_Empty2, DummyMenuAction}
+    {sString_FH_OBJ09, {.u8_void = DummyMenuAction}},
+    {sString_FH_OBJ10, {.u8_void = DummyMenuAction}},
+    {sString_FH_OBJ11, {.u8_void = DummyMenuAction}},
+    {sString_FH_OBJ12, {.u8_void = DummyMenuAction}},
+    {sString_FH_OBJ13, {.u8_void = DummyMenuAction}},
+    {sString_FH_OBJ14, {.u8_void = DummyMenuAction}},
+    {sString_FH_OBJ15, {.u8_void = DummyMenuAction}},
+    {sText_FH_OBJ09_15_Empty1, {.u8_void = DummyMenuAction}},
+    {sText_FH_OBJ09_15_Empty2, {.u8_void = DummyMenuAction}}
 };
 
 static const u8 sControlFlags_FH_OBJ_CountsArray[] = {9, 7};
@@ -484,8 +484,8 @@ static const u8 sText_FH00_08[] = _("FH-00-08");
 static const u8 sText_FH09_15[] = _("FH-09-15");
 
 static const struct MenuAction sMenuActions_ControlFlags_FH[] = {
-    {sText_FH00_08, ControlFlags_FH00_08_InitSubsubmenu},
-    {sText_FH09_15, ControlFlags_FH09_15_InitSubsubmenu}
+    {sText_FH00_08, {.u8_void = ControlFlags_FH00_08_InitSubsubmenu}},
+    {sText_FH09_15, {.u8_void = ControlFlags_FH09_15_InitSubsubmenu}}
 };
 
 static const u8 sText_FH00[] = _("FH-00");
@@ -499,15 +499,15 @@ static const u8 sText_FH07[] = _("FH-07");
 static const u8 sText_FH08[] = _("FH-08");
 
 static const struct MenuAction sMenuActions_ControlFlags_FH00_08[] = {
-    {sText_FH00, DummyMenuAction},
-    {sText_FH01, DummyMenuAction},
-    {sText_FH02, DummyMenuAction},
-    {sText_FH03, DummyMenuAction},
-    {sText_FH04, DummyMenuAction},
-    {sText_FH05, DummyMenuAction},
-    {sText_FH06, DummyMenuAction},
-    {sText_FH07, DummyMenuAction},
-    {sText_FH08, DummyMenuAction}
+    {sText_FH00, {.u8_void = DummyMenuAction}},
+    {sText_FH01, {.u8_void = DummyMenuAction}},
+    {sText_FH02, {.u8_void = DummyMenuAction}},
+    {sText_FH03, {.u8_void = DummyMenuAction}},
+    {sText_FH04, {.u8_void = DummyMenuAction}},
+    {sText_FH05, {.u8_void = DummyMenuAction}},
+    {sText_FH06, {.u8_void = DummyMenuAction}},
+    {sText_FH07, {.u8_void = DummyMenuAction}},
+    {sText_FH08, {.u8_void = DummyMenuAction}}
 };
 
 static const u8 sText_FH09[] = _("FHー09");
@@ -521,15 +521,15 @@ static const u8 sText_FH09_15_Empty1[] = _("");
 static const u8 sText_FH09_15_Empty2[] = _("");
 
 static const struct MenuAction sMenuActions_ControlFlags_FH09_15[] = {
-    {sText_FH09, DummyMenuAction},
-    {sText_FH10, DummyMenuAction},
-    {sText_FH11, DummyMenuAction},
-    {sText_FH12, DummyMenuAction},
-    {sText_FH13, DummyMenuAction},
-    {sText_FH14, DummyMenuAction},
-    {sText_FH15, DummyMenuAction},
-    {sText_FH09_15_Empty1, DummyMenuAction},
-    {sText_FH09_15_Empty2, DummyMenuAction}
+    {sText_FH09, {.u8_void = DummyMenuAction}},
+    {sText_FH10, {.u8_void = DummyMenuAction}},
+    {sText_FH11, {.u8_void = DummyMenuAction}},
+    {sText_FH12, {.u8_void = DummyMenuAction}},
+    {sText_FH13, {.u8_void = DummyMenuAction}},
+    {sText_FH14, {.u8_void = DummyMenuAction}},
+    {sText_FH15, {.u8_void = DummyMenuAction}},
+    {sText_FH09_15_Empty1, {.u8_void = DummyMenuAction}},
+    {sText_FH09_15_Empty2, {.u8_void = DummyMenuAction}}
 };
 
 static const u8 sControlFlags_FH_CountsArray[] = {9, 7};
@@ -550,15 +550,15 @@ static const u8 sText_SysFlag_Other4[] = DTR("そのた4", "Other 4");
 static const u8 sText_SysFlag_Landmarks[] = DTR("そのた　とうちゃく", "Others arrived");
 
 static const struct MenuAction sMenuActions_SysFlagCategories[] = {
-    {sText_SysFlag_Badges, ControlFlags_SysFlag_Badges_InitPage},
-    {sText_SysFlag_TownsVisited, ControlFlags_SysFlag_TownsVisited_InitPage},
-    {sText_SysFlag_CitiesVisited, ControlFlags_SysFlag_CitiesVisited_InitPage},
-    {sText_SysFlag_Acquired, ControlFlags_SysFlag_Acquired_InitPage},
-    {sText_SysFlag_Other1, ControlFlags_SysFlag_Other1_InitPage},
-    {sText_SysFlag_Other2, ControlFlags_SysFlag_Other2_InitPage},
-    {sText_SysFlag_Other3, ControlFlags_SysFlag_Other3_InitPage},
-    {sText_SysFlag_Other4, ControlFlags_SysFlag_Other4_InitPage},
-    {sText_SysFlag_Landmarks, ControlFlags_SysFlag_Landmarks_InitPage}
+    {sText_SysFlag_Badges, {.u8_void = ControlFlags_SysFlag_Badges_InitPage}},
+    {sText_SysFlag_TownsVisited, {.u8_void = ControlFlags_SysFlag_TownsVisited_InitPage}},
+    {sText_SysFlag_CitiesVisited, {.u8_void = ControlFlags_SysFlag_CitiesVisited_InitPage}},
+    {sText_SysFlag_Acquired, {.u8_void = ControlFlags_SysFlag_Acquired_InitPage}},
+    {sText_SysFlag_Other1, {.u8_void = ControlFlags_SysFlag_Other1_InitPage}},
+    {sText_SysFlag_Other2, {.u8_void = ControlFlags_SysFlag_Other2_InitPage}},
+    {sText_SysFlag_Other3, {.u8_void = ControlFlags_SysFlag_Other3_InitPage}},
+    {sText_SysFlag_Other4, {.u8_void = ControlFlags_SysFlag_Other4_InitPage}},
+    {sText_SysFlag_Landmarks, {.u8_void = ControlFlags_SysFlag_Landmarks_InitPage}}
 };
 
 static const u8 sText_SysFlag_GetBadge01[] = _("BATCH01ーGET");
@@ -571,14 +571,14 @@ static const u8 sText_SysFlag_GetBadge07[] = _("BATCH07ーGET");
 static const u8 sText_SysFlag_GetBadge08[] = _("BATCH08ーGET");
 
 static const struct MenuAction sMenuActions_SysFlags_Badges[] = {
-    {sText_SysFlag_GetBadge01, DummyMenuAction},
-    {sText_SysFlag_GetBadge02, DummyMenuAction},
-    {sText_SysFlag_GetBadge03, DummyMenuAction},
-    {sText_SysFlag_GetBadge04, DummyMenuAction},
-    {sText_SysFlag_GetBadge05, DummyMenuAction},
-    {sText_SysFlag_GetBadge06, DummyMenuAction},
-    {sText_SysFlag_GetBadge07, DummyMenuAction},
-    {sText_SysFlag_GetBadge08, DummyMenuAction}
+    {sText_SysFlag_GetBadge01, {.u8_void = DummyMenuAction}},
+    {sText_SysFlag_GetBadge02, {.u8_void = DummyMenuAction}},
+    {sText_SysFlag_GetBadge03, {.u8_void = DummyMenuAction}},
+    {sText_SysFlag_GetBadge04, {.u8_void = DummyMenuAction}},
+    {sText_SysFlag_GetBadge05, {.u8_void = DummyMenuAction}},
+    {sText_SysFlag_GetBadge06, {.u8_void = DummyMenuAction}},
+    {sText_SysFlag_GetBadge07, {.u8_void = DummyMenuAction}},
+    {sText_SysFlag_GetBadge08, {.u8_void = DummyMenuAction}}
 };
 
 static const u8 sText_SysFlag_VisitedLittlerootTown[] = _("T101ARRIVE");
@@ -590,13 +590,13 @@ static const u8 sText_SysFlag_VisitedVerdanturfTown[] = _("T106ARRIVE");
 static const u8 sText_SysFlag_VisitedPacifidlogTown[] = _("T107ARRIVE");
 
 static const struct MenuAction sMenuActions_SysFlags_TownsVisited[] = {
-    {sText_SysFlag_VisitedLittlerootTown, DummyMenuAction},
-    {sText_SysFlag_VisitedOldaleTown, DummyMenuAction},
-    {sText_SysFlag_VisitedDewfordTown, DummyMenuAction},
-    {sText_SysFlag_VisitedLavaridgeTown, DummyMenuAction},
-    {sText_SysFlag_VisitedFallarborTown, DummyMenuAction},
-    {sText_SysFlag_VisitedVerdanturfTown, DummyMenuAction},
-    {sText_SysFlag_VisitedPacifidlogTown, DummyMenuAction}
+    {sText_SysFlag_VisitedLittlerootTown, {.u8_void = DummyMenuAction}},
+    {sText_SysFlag_VisitedOldaleTown, {.u8_void = DummyMenuAction}},
+    {sText_SysFlag_VisitedDewfordTown, {.u8_void = DummyMenuAction}},
+    {sText_SysFlag_VisitedLavaridgeTown, {.u8_void = DummyMenuAction}},
+    {sText_SysFlag_VisitedFallarborTown, {.u8_void = DummyMenuAction}},
+    {sText_SysFlag_VisitedVerdanturfTown, {.u8_void = DummyMenuAction}},
+    {sText_SysFlag_VisitedPacifidlogTown, {.u8_void = DummyMenuAction}}
 };
 
 static const u8 sText_SysFlag_VisitedPetalburgCity[] = _("C101ARRIVE");
@@ -610,15 +610,15 @@ static const u8 sText_SysFlag_VisitedSootopolisCity[] = _("C108ARRIVE");
 static const u8 sText_SysFlag_VisitedEverGrandeCity[] = _("C109ARRIVE");
 
 static const struct MenuAction sMenuActions_SysFlags_CitiesVisited[] = {
-    {sText_SysFlag_VisitedPetalburgCity, DummyMenuAction},
-    {sText_SysFlag_VisitedSlateportCity, DummyMenuAction},
-    {sText_SysFlag_VisitedMauvilleCity, DummyMenuAction},
-    {sText_SysFlag_VisitedRustboroCity, DummyMenuAction},
-    {sText_SysFlag_VisitedFortreeCity, DummyMenuAction},
-    {sText_SysFlag_VisitedLilycoveCity, DummyMenuAction},
-    {sText_SysFlag_VisitedMossdeepCity, DummyMenuAction},
-    {sText_SysFlag_VisitedSootopolisCity, DummyMenuAction},
-    {sText_SysFlag_VisitedEverGrandeCity, DummyMenuAction}
+    {sText_SysFlag_VisitedPetalburgCity, {.u8_void = DummyMenuAction}},
+    {sText_SysFlag_VisitedSlateportCity, {.u8_void = DummyMenuAction}},
+    {sText_SysFlag_VisitedMauvilleCity, {.u8_void = DummyMenuAction}},
+    {sText_SysFlag_VisitedRustboroCity, {.u8_void = DummyMenuAction}},
+    {sText_SysFlag_VisitedFortreeCity, {.u8_void = DummyMenuAction}},
+    {sText_SysFlag_VisitedLilycoveCity, {.u8_void = DummyMenuAction}},
+    {sText_SysFlag_VisitedMossdeepCity, {.u8_void = DummyMenuAction}},
+    {sText_SysFlag_VisitedSootopolisCity, {.u8_void = DummyMenuAction}},
+    {sText_SysFlag_VisitedEverGrandeCity, {.u8_void = DummyMenuAction}}
 };
 
 static const u8 sText_SysFlag_PokemonGet[] = _("SYSーPOKEMONーGET");
@@ -627,10 +627,10 @@ static const u8 sText_SysFlag_PokenavGet[] = _("SYSーPOKEGEARーGET");
 static const u8 sText_SysFlag_RibbonGet[] = _("SYSーRIBBONーGET");
 
 static const struct MenuAction sMenuActions_SysFlags_Acquired[] = {
-    {sText_SysFlag_PokemonGet, DummyMenuAction},
-    {sText_SysFlag_PokedexGet, DummyMenuAction},
-    {sText_SysFlag_PokenavGet, DummyMenuAction},
-    {sText_SysFlag_RibbonGet, DummyMenuAction}
+    {sText_SysFlag_PokemonGet, {.u8_void = DummyMenuAction}},
+    {sText_SysFlag_PokedexGet, {.u8_void = DummyMenuAction}},
+    {sText_SysFlag_PokenavGet, {.u8_void = DummyMenuAction}},
+    {sText_SysFlag_RibbonGet, {.u8_void = DummyMenuAction}}
 };
 
 static const u8 sText_SysFlag_GameClear[] = _("SYSーGAMEーCLEAR");
@@ -644,15 +644,15 @@ static const u8 sText_SysFlag_SafariMode[] = _("SYSーSAFARIーMODE");
 static const u8 sText_SysFlag_CruiseMode[] = _("SYSーCRUISEーMODE");
 
 static const struct MenuAction sMenuActions_SysFlags_Other1[] = {
-    {sText_SysFlag_GameClear, DummyMenuAction},
-    {sText_SysFlag_ChatUsed, DummyMenuAction},
-    {sText_SysFlag_UnlockedTrendySayings, DummyMenuAction},
-    {sText_SysFlag_UseFlash, DummyMenuAction},
-    {sText_SysFlag_UseStrength, DummyMenuAction},
-    {sText_SysFlag_WeatherControl, DummyMenuAction},
-    {sText_SysFlag_CyclingRoad, DummyMenuAction},
-    {sText_SysFlag_SafariMode, DummyMenuAction},
-    {sText_SysFlag_CruiseMode, DummyMenuAction}
+    {sText_SysFlag_GameClear, {.u8_void = DummyMenuAction}},
+    {sText_SysFlag_ChatUsed, {.u8_void = DummyMenuAction}},
+    {sText_SysFlag_UnlockedTrendySayings, {.u8_void = DummyMenuAction}},
+    {sText_SysFlag_UseFlash, {.u8_void = DummyMenuAction}},
+    {sText_SysFlag_UseStrength, {.u8_void = DummyMenuAction}},
+    {sText_SysFlag_WeatherControl, {.u8_void = DummyMenuAction}},
+    {sText_SysFlag_CyclingRoad, {.u8_void = DummyMenuAction}},
+    {sText_SysFlag_SafariMode, {.u8_void = DummyMenuAction}},
+    {sText_SysFlag_CruiseMode, {.u8_void = DummyMenuAction}}
 };
 
 static const u8 sText_SysFlag_TvHome[] = _("SYSーTVーHOME");
@@ -666,15 +666,15 @@ static const u8 sText_SysFlag_CaveWonder[] = _("SYSーCAVEーWONDER");
 static const u8 sText_SysFlag_CaveBattle[] = _("SYSーCAVEーBATTLE");
 
 static const struct MenuAction sMenuActions_SysFlags_Other2[] = {
-    {sText_SysFlag_TvHome, DummyMenuAction},
-    {sText_SysFlag_TvWatch, DummyMenuAction},
-    {sText_SysFlag_TvStart, DummyMenuAction},
-    {sText_SysFlag_ChangedDewfordTrend, DummyMenuAction},
-    {sText_SysFlag_MixRecord, DummyMenuAction},
-    {sText_SysFlag_ClockSet, DummyMenuAction},
-    {sText_SysFlag_CaveShip, DummyMenuAction},
-    {sText_SysFlag_CaveWonder, DummyMenuAction},
-    {sText_SysFlag_CaveBattle, DummyMenuAction}
+    {sText_SysFlag_TvHome, {.u8_void = DummyMenuAction}},
+    {sText_SysFlag_TvWatch, {.u8_void = DummyMenuAction}},
+    {sText_SysFlag_TvStart, {.u8_void = DummyMenuAction}},
+    {sText_SysFlag_ChangedDewfordTrend, {.u8_void = DummyMenuAction}},
+    {sText_SysFlag_MixRecord, {.u8_void = DummyMenuAction}},
+    {sText_SysFlag_ClockSet, {.u8_void = DummyMenuAction}},
+    {sText_SysFlag_CaveShip, {.u8_void = DummyMenuAction}},
+    {sText_SysFlag_CaveWonder, {.u8_void = DummyMenuAction}},
+    {sText_SysFlag_CaveBattle, {.u8_void = DummyMenuAction}}
 };
 
 static const u8 sText_SysFlag_NationalDex[] = _("SYSーSPECIALーZUKAN");
@@ -688,15 +688,15 @@ static const u8 sText_SysFlag_RegicePuzzleCompleted[] = _("SYSーTENJIーWAIT");
 static const u8 sText_SysFlag_RegisteelPuzzleCompleted[] = _("SYSーTENJIーSORAWOTOBU");
 
 static const struct MenuAction sMenuActions_SysFlags_Other3[] = {
-    {sText_SysFlag_NationalDex, DummyMenuAction},
-    {sText_SysFlag_ShoalTide, DummyMenuAction},
-    {sText_SysFlag_RibbonGetOther3, DummyMenuAction},
-    {sText_SysFlag_LanettePc, DummyMenuAction},
-    {sText_SysFlag_MysteryEventEnabled, DummyMenuAction},
-    {sText_SysFlag_BrailleDig, DummyMenuAction},
-    {sText_SysFlag_RegirockPuzzleCompleted, DummyMenuAction},
-    {sText_SysFlag_RegicePuzzleCompleted, DummyMenuAction},
-    {sText_SysFlag_RegisteelPuzzleCompleted, DummyMenuAction}
+    {sText_SysFlag_NationalDex, {.u8_void = DummyMenuAction}},
+    {sText_SysFlag_ShoalTide, {.u8_void = DummyMenuAction}},
+    {sText_SysFlag_RibbonGetOther3, {.u8_void = DummyMenuAction}},
+    {sText_SysFlag_LanettePc, {.u8_void = DummyMenuAction}},
+    {sText_SysFlag_MysteryEventEnabled, {.u8_void = DummyMenuAction}},
+    {sText_SysFlag_BrailleDig, {.u8_void = DummyMenuAction}},
+    {sText_SysFlag_RegirockPuzzleCompleted, {.u8_void = DummyMenuAction}},
+    {sText_SysFlag_RegicePuzzleCompleted, {.u8_void = DummyMenuAction}},
+    {sText_SysFlag_RegisteelPuzzleCompleted, {.u8_void = DummyMenuAction}}
 };
 
 static const u8 sText_SysFlag_EncounterUpItem[] = _("SYSーENCーUPーITEM");
@@ -710,15 +710,15 @@ static const u8 sText_SysFlag_Other4_Empty1[] = _("");
 static const u8 sText_SysFlag_Other4_Empty2[] = _("");
 
 static const struct MenuAction sMenuActions_SysFlags_Other4[] = {
-    {sText_SysFlag_EncounterUpItem, DummyMenuAction},
-    {sText_SysFlag_EncounterDownItem, DummyMenuAction},
-    {sText_SysFlag_SouthernIslandShipEnabled, DummyMenuAction},
-    {sText_SysFlag_TvLati, DummyMenuAction},
-    {sText_SysFlag_ShoalItem, DummyMenuAction},
-    {sText_SysFlag_BDash, DummyMenuAction},
-    {sText_SysFlag_ControlObjectDelete, DummyMenuAction},
-    {sText_SysFlag_Other4_Empty1, DummyMenuAction},
-    {sText_SysFlag_Other4_Empty2, DummyMenuAction}
+    {sText_SysFlag_EncounterUpItem, {.u8_void = DummyMenuAction}},
+    {sText_SysFlag_EncounterDownItem, {.u8_void = DummyMenuAction}},
+    {sText_SysFlag_SouthernIslandShipEnabled, {.u8_void = DummyMenuAction}},
+    {sText_SysFlag_TvLati, {.u8_void = DummyMenuAction}},
+    {sText_SysFlag_ShoalItem, {.u8_void = DummyMenuAction}},
+    {sText_SysFlag_BDash, {.u8_void = DummyMenuAction}},
+    {sText_SysFlag_ControlObjectDelete, {.u8_void = DummyMenuAction}},
+    {sText_SysFlag_Other4_Empty1, {.u8_void = DummyMenuAction}},
+    {sText_SysFlag_Other4_Empty2, {.u8_void = DummyMenuAction}}
 };
 
 static const u8 sText_SysFlag_SeafloorCavernLandmark[] = _("SYSーARRIVEーSUBMARINECAVE");
@@ -732,15 +732,15 @@ static const u8 sText_SysFlag_Landmarks_Empty3[] = _("");
 static const u8 sText_SysFlag_Landmarks_Empty4[] = _("");
 
 static const struct MenuAction sMenuActions_SysFlags_Landmarks[] = {
-    {sText_SysFlag_SeafloorCavernLandmark, DummyMenuAction},
-    {sText_SysFlag_BattleTowerLandmark, DummyMenuAction},
-    {sText_SysFlag_SouthernIslandLandmark, DummyMenuAction},
-    {sText_SysFlag_PokemonLeagueFly, DummyMenuAction},
-    {sText_SysFlag_SkyPillarLandmark, DummyMenuAction},
-    {sText_SysFlag_Landmarks_Empty1, DummyMenuAction},
-    {sText_SysFlag_Landmarks_Empty2, DummyMenuAction},
-    {sText_SysFlag_Landmarks_Empty3, DummyMenuAction},
-    {sText_SysFlag_Landmarks_Empty4, DummyMenuAction}
+    {sText_SysFlag_SeafloorCavernLandmark, {.u8_void = DummyMenuAction}},
+    {sText_SysFlag_BattleTowerLandmark, {.u8_void = DummyMenuAction}},
+    {sText_SysFlag_SouthernIslandLandmark, {.u8_void = DummyMenuAction}},
+    {sText_SysFlag_PokemonLeagueFly, {.u8_void = DummyMenuAction}},
+    {sText_SysFlag_SkyPillarLandmark, {.u8_void = DummyMenuAction}},
+    {sText_SysFlag_Landmarks_Empty1, {.u8_void = DummyMenuAction}},
+    {sText_SysFlag_Landmarks_Empty2, {.u8_void = DummyMenuAction}},
+    {sText_SysFlag_Landmarks_Empty3, {.u8_void = DummyMenuAction}},
+    {sText_SysFlag_Landmarks_Empty4, {.u8_void = DummyMenuAction}}
 };
 
 static const u8 sSysFlagPageCounts[] = {8, 7, 9, 4, 9, 9, 9, 7, 5};
@@ -760,15 +760,15 @@ static const u16 sSysFlagPageFlags[][9] = {
 static const u8 sText_BallVanishFlag_Part1[] = DTR("FVーBALL　パート1", "FV-BALL PART 1");
 
 static const struct MenuAction sMenuActions_BallVanishFlagCategories[] = {
-	{sText_BallVanishFlag_Part1, ControlFlags_BallVanishFlag_Part1_InitPage}
+	{sText_BallVanishFlag_Part1, {.u8_void = ControlFlags_BallVanishFlag_Part1_InitPage}}
 };
 
 static const u8 sText_BallVanishFlag_AbandonedShipScanner[] = _("FVーBALL1ー78");
 static const u8 sText_BallVanishFlag_StevensHouseHM08[] = _("FVーBALL1ー133");
 
 static const struct MenuAction sMenuActions_BallVanishFlags_Part1[] = {
-	{sText_BallVanishFlag_AbandonedShipScanner, DummyMenuAction},
-	{sText_BallVanishFlag_StevensHouseHM08, DummyMenuAction}
+	{sText_BallVanishFlag_AbandonedShipScanner, {.u8_void = DummyMenuAction}},
+	{sText_BallVanishFlag_StevensHouseHM08, {.u8_void = DummyMenuAction}}
 };
 
 static const u8 sBallVanishFlagPageCounts[] = {2};
@@ -782,9 +782,9 @@ static const u8 sText_TrainerFlag_EliteFour[] = DTR("してんのう", "ELITE FO
 static const u8 sText_TrainerFlag_Wally[] = DTR("みつる/Champロード", "WALLY/VICTORY ROAD");
 
 static const struct MenuAction sMenuActions_TrainerFlagCategories[] = {
-	{sText_TrainerFlag_GymLeaders, ControlFlags_TrainerFlag_GymLeaders_InitPage},
-	{sText_TrainerFlag_EliteFour, ControlFlags_TrainerFlag_EliteFour_InitPage},
-	{sText_TrainerFlag_Wally, ControlFlags_TrainerFlag_Wally_InitPage}
+	{sText_TrainerFlag_GymLeaders, {.u8_void = ControlFlags_TrainerFlag_GymLeaders_InitPage}},
+	{sText_TrainerFlag_EliteFour, {.u8_void = ControlFlags_TrainerFlag_EliteFour_InitPage}},
+	{sText_TrainerFlag_Wally, {.u8_void = ControlFlags_TrainerFlag_Wally_InitPage}}
 };
 
 static const u8 sText_TrainerFlag_RustboroGym[] = _("FTーGYMー01ーLEADER");
@@ -797,14 +797,14 @@ static const u8 sText_TrainerFlag_MossdeepGym[] = _("FTーGYMー07ーLEADER");
 static const u8 sText_TrainerFlag_SootopolisGym[] = _("FTーGYMー08ーLEADER");
 
 static const struct MenuAction sMenuActions_TrainerFlags_GymLeaders[] = {
-	{sText_TrainerFlag_RustboroGym, DummyMenuAction},
-	{sText_TrainerFlag_DewfordGym, DummyMenuAction},
-	{sText_TrainerFlag_MauvilleGym, DummyMenuAction},
-	{sText_TrainerFlag_LavaridgeGym, DummyMenuAction},
-	{sText_TrainerFlag_PetalburgGym, DummyMenuAction},
-	{sText_TrainerFlag_FortreeGym, DummyMenuAction},
-	{sText_TrainerFlag_MossdeepGym, DummyMenuAction},
-	{sText_TrainerFlag_SootopolisGym, DummyMenuAction}
+	{sText_TrainerFlag_RustboroGym, {.u8_void = DummyMenuAction}},
+	{sText_TrainerFlag_DewfordGym, {.u8_void = DummyMenuAction}},
+	{sText_TrainerFlag_MauvilleGym, {.u8_void = DummyMenuAction}},
+	{sText_TrainerFlag_LavaridgeGym, {.u8_void = DummyMenuAction}},
+	{sText_TrainerFlag_PetalburgGym, {.u8_void = DummyMenuAction}},
+	{sText_TrainerFlag_FortreeGym, {.u8_void = DummyMenuAction}},
+	{sText_TrainerFlag_MossdeepGym, {.u8_void = DummyMenuAction}},
+	{sText_TrainerFlag_SootopolisGym, {.u8_void = DummyMenuAction}}
 };
 
 static const u8 sText_TrainerFlag_EliteFourSidney[] = _("FTーSHITENー01");
@@ -813,16 +813,16 @@ static const u8 sText_TrainerFlag_EliteFourGlacia[] = _("FTーSHITENー03");
 static const u8 sText_TrainerFlag_EliteFourDrake[] = _("FTーSHITENー04");
 
 static const struct MenuAction sMenuActions_TrainerFlags_EliteFour[] = {
-	{sText_TrainerFlag_EliteFourSidney, DummyMenuAction},
-	{sText_TrainerFlag_EliteFourPhoebe, DummyMenuAction},
-	{sText_TrainerFlag_EliteFourGlacia, DummyMenuAction},
-	{sText_TrainerFlag_EliteFourDrake, DummyMenuAction}
+	{sText_TrainerFlag_EliteFourSidney, {.u8_void = DummyMenuAction}},
+	{sText_TrainerFlag_EliteFourPhoebe, {.u8_void = DummyMenuAction}},
+	{sText_TrainerFlag_EliteFourGlacia, {.u8_void = DummyMenuAction}},
+	{sText_TrainerFlag_EliteFourDrake, {.u8_void = DummyMenuAction}}
 };
 
 static const u8 sText_TrainerFlag_WallyVictoryRoadCaption[] = _("FTーMITSURUー01ーCAVEーD1301");
 
 static const struct MenuAction sMenuActions_TrainerFlags_Wally[] = {
-	{sText_TrainerFlag_WallyVictoryRoadCaption, DummyMenuAction}
+	{sText_TrainerFlag_WallyVictoryRoadCaption, {.u8_void = DummyMenuAction}}
 };
 
 static const u8 sTrainerFlagPageCounts[] = {8, 4, 1};
@@ -843,15 +843,15 @@ static const u8 sText_VanishFlag_MrBriney[] = DTR("HAGI", "Mr. BRINEY");
 static const u8 sText_VanishFlag_Support[] = _("SUPPORT01");
 
 static const struct MenuAction sMenuActions_VanishFlagCategories[] = {
-	{sText_VanishFlag_Kecleon, ControlFlags_VanishFlag_Kecleon_InitPage},
-	{sText_VanishFlag_OtherAndSupport, ControlFlags_VanishFlag_OtherAndSupport_InitPage},
-	{sText_VanishFlag_BirchAndFighter, ControlFlags_VanishFlag_BirchAndFighter_InitPage},
-	{sText_VanishFlag_WallyAndWeather, ControlFlags_VanishFlag_WallyAndWeather_InitPage},
-	{sText_VanishFlag_OtherAndSteven, ControlFlags_VanishFlag_OtherAndSteven_InitPage},
-	{sText_VanishFlag_Pokemon, ControlFlags_VanishFlag_Pokemon_InitPage},
-	{sText_VanishFlag_MomAndSupport, ControlFlags_VanishFlag_MomAndSupport_InitPage},
-	{sText_VanishFlag_MrBriney, ControlFlags_VanishFlag_MrBriney_InitPage},
-	{sText_VanishFlag_Support, ControlFlags_VanishFlag_Support_InitPage}
+	{sText_VanishFlag_Kecleon, {.u8_void = ControlFlags_VanishFlag_Kecleon_InitPage}},
+	{sText_VanishFlag_OtherAndSupport, {.u8_void = ControlFlags_VanishFlag_OtherAndSupport_InitPage}},
+	{sText_VanishFlag_BirchAndFighter, {.u8_void = ControlFlags_VanishFlag_BirchAndFighter_InitPage}},
+	{sText_VanishFlag_WallyAndWeather, {.u8_void = ControlFlags_VanishFlag_WallyAndWeather_InitPage}},
+	{sText_VanishFlag_OtherAndSteven, {.u8_void = ControlFlags_VanishFlag_OtherAndSteven_InitPage}},
+	{sText_VanishFlag_Pokemon, {.u8_void = ControlFlags_VanishFlag_Pokemon_InitPage}},
+	{sText_VanishFlag_MomAndSupport, {.u8_void = ControlFlags_VanishFlag_MomAndSupport_InitPage}},
+	{sText_VanishFlag_MrBriney, {.u8_void = ControlFlags_VanishFlag_MrBriney_InitPage}},
+	{sText_VanishFlag_Support, {.u8_void = ControlFlags_VanishFlag_Support_InitPage}}
 };
 
 static const u8 sText_VanishFlag_Route120KecleonBridgeShadow[] = _("FVーKAKUREONBー01ーFIELDーR120");
@@ -865,15 +865,15 @@ static const u8 sText_VanishFlag_Route119Kecleon1[] = _("FVーKAKUREー01ーFIEL
 static const u8 sText_VanishFlag_Route119Kecleon2[] = _("FVーKAKUREー02ーFIELDーR119");
 
 static const struct MenuAction sMenuActions_VanishFlags_Kecleon[] = {
-	{sText_VanishFlag_Route120KecleonBridgeShadow, DummyMenuAction},
-	{sText_VanishFlag_Route120KecleonBridge, DummyMenuAction},
-	{sText_VanishFlag_Route120Kecleon1, DummyMenuAction},
-	{sText_VanishFlag_Route120Kecleon2, DummyMenuAction},
-	{sText_VanishFlag_Route120Kecleon3, DummyMenuAction},
-	{sText_VanishFlag_Route120Kecleon4, DummyMenuAction},
-	{sText_VanishFlag_Route120Kecleon5, DummyMenuAction},
-	{sText_VanishFlag_Route119Kecleon1, DummyMenuAction},
-	{sText_VanishFlag_Route119Kecleon2, DummyMenuAction}
+	{sText_VanishFlag_Route120KecleonBridgeShadow, {.u8_void = DummyMenuAction}},
+	{sText_VanishFlag_Route120KecleonBridge, {.u8_void = DummyMenuAction}},
+	{sText_VanishFlag_Route120Kecleon1, {.u8_void = DummyMenuAction}},
+	{sText_VanishFlag_Route120Kecleon2, {.u8_void = DummyMenuAction}},
+	{sText_VanishFlag_Route120Kecleon3, {.u8_void = DummyMenuAction}},
+	{sText_VanishFlag_Route120Kecleon4, {.u8_void = DummyMenuAction}},
+	{sText_VanishFlag_Route120Kecleon5, {.u8_void = DummyMenuAction}},
+	{sText_VanishFlag_Route119Kecleon1, {.u8_void = DummyMenuAction}},
+	{sText_VanishFlag_Route119Kecleon2, {.u8_void = DummyMenuAction}}
 };
 
 static const u8 sText_VanishFlag_BeldumBallStevensHouse[] = _("FVーBALLー01ーC107ーR0501");
@@ -887,15 +887,15 @@ static const u8 sText_VanishFlag_LittlerootTownMaysHouseRivalBedroom[] = _("FV�
 static const u8 sText_VanishFlag_LittlerootTownBrendansHouseRivalBedroom[] = _("FVーSUPPORTMー01ーT101ーR0102");
 
 static const struct MenuAction sMenuActions_VanishFlags_OtherAndSupport[] = {
-	{sText_VanishFlag_BeldumBallStevensHouse, DummyMenuAction},
-	{sText_VanishFlag_RustboroCityDevonEmployee, DummyMenuAction},
-	{sText_VanishFlag_UnderwaterSubmarineInteraction, DummyMenuAction},
-	{sText_VanishFlag_LilycoveMotelPeople, DummyMenuAction},
-	{sText_VanishFlag_RooftopLadyLilycoveMart, DummyMenuAction},
-	{sText_VanishFlag_TrickHouseEntranceMan, DummyMenuAction},
-	{sText_VanishFlag_SlateportCityHarborShipCaption, DummyMenuAction},
-	{sText_VanishFlag_LittlerootTownMaysHouseRivalBedroom, DummyMenuAction},
-	{sText_VanishFlag_LittlerootTownBrendansHouseRivalBedroom, DummyMenuAction}
+	{sText_VanishFlag_BeldumBallStevensHouse, {.u8_void = DummyMenuAction}},
+	{sText_VanishFlag_RustboroCityDevonEmployee, {.u8_void = DummyMenuAction}},
+	{sText_VanishFlag_UnderwaterSubmarineInteraction, {.u8_void = DummyMenuAction}},
+	{sText_VanishFlag_LilycoveMotelPeople, {.u8_void = DummyMenuAction}},
+	{sText_VanishFlag_RooftopLadyLilycoveMart, {.u8_void = DummyMenuAction}},
+	{sText_VanishFlag_TrickHouseEntranceMan, {.u8_void = DummyMenuAction}},
+	{sText_VanishFlag_SlateportCityHarborShipCaption, {.u8_void = DummyMenuAction}},
+	{sText_VanishFlag_LittlerootTownMaysHouseRivalBedroom, {.u8_void = DummyMenuAction}},
+	{sText_VanishFlag_LittlerootTownBrendansHouseRivalBedroom, {.u8_void = DummyMenuAction}}
 };
 
 static const u8 sText_VanishFlag_Route101BirchPoochyenaBattle[] = _("FVーODAMAKIー01ーFIELDーR101");
@@ -909,15 +909,15 @@ static const u8 sText_VanishFlag_VerdanturfTownWandasHouseWandasBoyfriend[] = _(
 static const u8 sText_VanishFlag_Route116WandasBoyfriend[] = _("FVーFIGHTERー01ーFIELDーR116");
 
 static const struct MenuAction sMenuActions_VanishFlags_BirchAndFighter[] = {
-	{sText_VanishFlag_Route101BirchPoochyenaBattle, DummyMenuAction},
-	{sText_VanishFlag_LittlerootTownBirchsLabBirch, DummyMenuAction},
-	{sText_VanishFlag_BirchsLabBirchEvaluationCaption, DummyMenuAction},
-	{sText_VanishFlag_Route101Birch, DummyMenuAction},
-	{sText_VanishFlag_Route103Birch, DummyMenuAction},
-	{sText_VanishFlag_BirchChampionsRoom, DummyMenuAction},
-	{sText_VanishFlag_RusturfTunnelWandasBoyfriend, DummyMenuAction},
-	{sText_VanishFlag_VerdanturfTownWandasHouseWandasBoyfriend, DummyMenuAction},
-	{sText_VanishFlag_Route116WandasBoyfriend, DummyMenuAction}
+	{sText_VanishFlag_Route101BirchPoochyenaBattle, {.u8_void = DummyMenuAction}},
+	{sText_VanishFlag_LittlerootTownBirchsLabBirch, {.u8_void = DummyMenuAction}},
+	{sText_VanishFlag_BirchsLabBirchEvaluationCaption, {.u8_void = DummyMenuAction}},
+	{sText_VanishFlag_Route101Birch, {.u8_void = DummyMenuAction}},
+	{sText_VanishFlag_Route103Birch, {.u8_void = DummyMenuAction}},
+	{sText_VanishFlag_BirchChampionsRoom, {.u8_void = DummyMenuAction}},
+	{sText_VanishFlag_RusturfTunnelWandasBoyfriend, {.u8_void = DummyMenuAction}},
+	{sText_VanishFlag_VerdanturfTownWandasHouseWandasBoyfriend, {.u8_void = DummyMenuAction}},
+	{sText_VanishFlag_Route116WandasBoyfriend, {.u8_void = DummyMenuAction}}
 };
 
 static const u8 sText_VanishFlag_PetalburgCityWally[] = _("FVーMITSURUー01ーFIELDーC101");
@@ -931,15 +931,15 @@ static const u8 sText_VanishFlag_WeatherInstitute1FWorkers[] = _("FVーTENKIー0
 static const u8 sText_VanishFlag_WeatherInstitute2FWorkers[] = _("FVーTENKIー01ーR119ーR102");
 
 static const struct MenuAction sMenuActions_VanishFlags_WallyAndWeather[] = {
-	{sText_VanishFlag_PetalburgCityWally, DummyMenuAction},
-	{sText_VanishFlag_VictoryRoadExitWally, DummyMenuAction},
-	{sText_VanishFlag_MauvilleCityWally, DummyMenuAction},
-	{sText_VanishFlag_VerdanturfTownWandasHouseWally, DummyMenuAction},
-	{sText_VanishFlag_VictoryRoadBattleWally, DummyMenuAction},
-	{sText_VanishFlag_PetalburgGymWally, DummyMenuAction},
-	{sText_VanishFlag_Route102WallyCaption, DummyMenuAction},
-	{sText_VanishFlag_WeatherInstitute1FWorkers, DummyMenuAction},
-	{sText_VanishFlag_WeatherInstitute2FWorkers, DummyMenuAction}
+	{sText_VanishFlag_PetalburgCityWally, {.u8_void = DummyMenuAction}},
+	{sText_VanishFlag_VictoryRoadExitWally, {.u8_void = DummyMenuAction}},
+	{sText_VanishFlag_MauvilleCityWally, {.u8_void = DummyMenuAction}},
+	{sText_VanishFlag_VerdanturfTownWandasHouseWally, {.u8_void = DummyMenuAction}},
+	{sText_VanishFlag_VictoryRoadBattleWally, {.u8_void = DummyMenuAction}},
+	{sText_VanishFlag_PetalburgGymWally, {.u8_void = DummyMenuAction}},
+	{sText_VanishFlag_Route102WallyCaption, {.u8_void = DummyMenuAction}},
+	{sText_VanishFlag_WeatherInstitute1FWorkers, {.u8_void = DummyMenuAction}},
+	{sText_VanishFlag_WeatherInstitute2FWorkers, {.u8_void = DummyMenuAction}}
 };
 
 static const u8 sText_VanishFlag_StevenGraniteCave[] = _("FVーDAIGOー01ーCAVEーD0504");
@@ -950,12 +950,12 @@ static const u8 sText_VanishFlag_Route120Steven[] = _("FVーDAIGOー01ーFIELD�
 static const u8 sText_VanishFlag_StevenSootopolis[] = _("FVーDAIGOー01ーFIELDーR108");
 
 static const struct MenuAction sMenuActions_VanishFlags_OtherAndSteven[] = {
-	{sText_VanishFlag_StevenGraniteCave, DummyMenuAction},
-	{sText_VanishFlag_StevenRoute128, DummyMenuAction},
-	{sText_VanishFlag_Route118Steven, DummyMenuAction},
-	{sText_VanishFlag_StevenStevensHouse, DummyMenuAction},
-	{sText_VanishFlag_Route120Steven, DummyMenuAction},
-	{sText_VanishFlag_StevenSootopolis, DummyMenuAction}
+	{sText_VanishFlag_StevenGraniteCave, {.u8_void = DummyMenuAction}},
+	{sText_VanishFlag_StevenRoute128, {.u8_void = DummyMenuAction}},
+	{sText_VanishFlag_Route118Steven, {.u8_void = DummyMenuAction}},
+	{sText_VanishFlag_StevenStevensHouse, {.u8_void = DummyMenuAction}},
+	{sText_VanishFlag_Route120Steven, {.u8_void = DummyMenuAction}},
+	{sText_VanishFlag_StevenSootopolis, {.u8_void = DummyMenuAction}}
 };
 
 static const u8 sText_VanishFlag_SeafloorCavernRoom9SleepingLegendary[] = _("FVーPOKE1ー02ーCAVEーD1111");
@@ -969,15 +969,15 @@ static const u8 sText_VanishFlag_RusturfTunnelPeeko[] = _("FVーPOKEMONー01ーC
 static const u8 sText_VanishFlag_BrineysHousePeeko[] = _("FVーPOKEMONー01ーR104ーR0101");
 
 static const struct MenuAction sMenuActions_VanishFlags_Pokemon[] = {
-	{sText_VanishFlag_SeafloorCavernRoom9SleepingLegendary, DummyMenuAction},
-	{sText_VanishFlag_D0601Pokemon1Caption, DummyMenuAction},
-	{sText_VanishFlag_D0601Pokemon2Caption, DummyMenuAction},
-	{sText_VanishFlag_Route101Poochyena, DummyMenuAction},
-	{sText_VanishFlag_LittlerootTownPlayersHouseMachoke1, DummyMenuAction},
-	{sText_VanishFlag_LittlerootTownPlayersHouseMachoke2, DummyMenuAction},
-	{sText_VanishFlag_SkyPillarTopRayquaza, DummyMenuAction},
-	{sText_VanishFlag_RusturfTunnelPeeko, DummyMenuAction},
-	{sText_VanishFlag_BrineysHousePeeko, DummyMenuAction}
+	{sText_VanishFlag_SeafloorCavernRoom9SleepingLegendary, {.u8_void = DummyMenuAction}},
+	{sText_VanishFlag_D0601Pokemon1Caption, {.u8_void = DummyMenuAction}},
+	{sText_VanishFlag_D0601Pokemon2Caption, {.u8_void = DummyMenuAction}},
+	{sText_VanishFlag_Route101Poochyena, {.u8_void = DummyMenuAction}},
+	{sText_VanishFlag_LittlerootTownPlayersHouseMachoke1, {.u8_void = DummyMenuAction}},
+	{sText_VanishFlag_LittlerootTownPlayersHouseMachoke2, {.u8_void = DummyMenuAction}},
+	{sText_VanishFlag_SkyPillarTopRayquaza, {.u8_void = DummyMenuAction}},
+	{sText_VanishFlag_RusturfTunnelPeeko, {.u8_void = DummyMenuAction}},
+	{sText_VanishFlag_BrineysHousePeeko, {.u8_void = DummyMenuAction}}
 };
 
 static const u8 sText_VanishFlag_LittlerootTownMomOutside[] = _("FVーMAMAー01ーFIELDーT101");
@@ -991,15 +991,15 @@ static const u8 sText_VanishFlag_Route119RivalOnBike[] = _("FVーSUPPORTー02ー
 static const u8 sText_VanishFlag_LavaridgeTownRivalOnBike[] = _("FVーSUPPORTー02ーFIELDーT104");
 
 static const struct MenuAction sMenuActions_VanishFlags_MomAndSupport[] = {
-	{sText_VanishFlag_LittlerootTownMomOutside, DummyMenuAction},
-	{sText_VanishFlag_LittlerootTownPlayersBedroomMom, DummyMenuAction},
-	{sText_VanishFlag_LittlerootTownBrendansHouseMom, DummyMenuAction},
-	{sText_VanishFlag_LittlerootTownMaysHouseMom, DummyMenuAction},
-	{sText_VanishFlag_LittlerootTownBrendansHouseMom2Caption, DummyMenuAction},
-	{sText_VanishFlag_LittlerootTownMaysHouseMom2Caption, DummyMenuAction},
-	{sText_VanishFlag_Route110RivalOnBike, DummyMenuAction},
-	{sText_VanishFlag_Route119RivalOnBike, DummyMenuAction},
-	{sText_VanishFlag_LavaridgeTownRivalOnBike, DummyMenuAction}
+	{sText_VanishFlag_LittlerootTownMomOutside, {.u8_void = DummyMenuAction}},
+	{sText_VanishFlag_LittlerootTownPlayersBedroomMom, {.u8_void = DummyMenuAction}},
+	{sText_VanishFlag_LittlerootTownBrendansHouseMom, {.u8_void = DummyMenuAction}},
+	{sText_VanishFlag_LittlerootTownMaysHouseMom, {.u8_void = DummyMenuAction}},
+	{sText_VanishFlag_LittlerootTownBrendansHouseMom2Caption, {.u8_void = DummyMenuAction}},
+	{sText_VanishFlag_LittlerootTownMaysHouseMom2Caption, {.u8_void = DummyMenuAction}},
+	{sText_VanishFlag_Route110RivalOnBike, {.u8_void = DummyMenuAction}},
+	{sText_VanishFlag_Route119RivalOnBike, {.u8_void = DummyMenuAction}},
+	{sText_VanishFlag_LavaridgeTownRivalOnBike, {.u8_void = DummyMenuAction}}
 };
 
 static const u8 sText_VanishFlag_Route104MrBriney[] = _("FVーHAGIー01ーFIELDーR104");
@@ -1013,15 +1013,15 @@ static const u8 sText_VanishFlag_Route116MrBriney[] = _("FVーHAGIー01ーFIELD�
 static const u8 sText_VanishFlag_BrineyAndPeekoSsTidal[] = _("FVーHAGIー01ーSPーSHIP01");
 
 static const struct MenuAction sMenuActions_VanishFlags_MrBriney[] = {
-	{sText_VanishFlag_Route104MrBriney, DummyMenuAction},
-	{sText_VanishFlag_BrineysHouseMrBriney, DummyMenuAction},
-	{sText_VanishFlag_MrBrineyDewfordTown, DummyMenuAction},
-	{sText_VanishFlag_Route109MrBriney, DummyMenuAction},
-	{sText_VanishFlag_SlateportCityHarborMrBrineyCaption, DummyMenuAction},
-	{sText_VanishFlag_SlateportCitySternsShipyardMrBriney, DummyMenuAction},
-	{sText_VanishFlag_RusturfTunnelBriney, DummyMenuAction},
-	{sText_VanishFlag_Route116MrBriney, DummyMenuAction},
-	{sText_VanishFlag_BrineyAndPeekoSsTidal, DummyMenuAction}
+	{sText_VanishFlag_Route104MrBriney, {.u8_void = DummyMenuAction}},
+	{sText_VanishFlag_BrineysHouseMrBriney, {.u8_void = DummyMenuAction}},
+	{sText_VanishFlag_MrBrineyDewfordTown, {.u8_void = DummyMenuAction}},
+	{sText_VanishFlag_Route109MrBriney, {.u8_void = DummyMenuAction}},
+	{sText_VanishFlag_SlateportCityHarborMrBrineyCaption, {.u8_void = DummyMenuAction}},
+	{sText_VanishFlag_SlateportCitySternsShipyardMrBriney, {.u8_void = DummyMenuAction}},
+	{sText_VanishFlag_RusturfTunnelBriney, {.u8_void = DummyMenuAction}},
+	{sText_VanishFlag_Route116MrBriney, {.u8_void = DummyMenuAction}},
+	{sText_VanishFlag_BrineyAndPeekoSsTidal, {.u8_void = DummyMenuAction}}
 };
 
 static const u8 sText_VanishFlag_LittlerootTownBirchsLabRival[] = _("FVーSUPPORTー01ーT101ーR0301");
@@ -1035,15 +1035,15 @@ static const u8 sText_VanishFlag_LavaridgeTownRival[] = _("FVーSUPPORTー01ーF
 static const u8 sText_VanishFlag_OldaleTownRival[] = _("FVーSUPPORTー01ーFIELDーT102");
 
 static const struct MenuAction sMenuActions_VanishFlags_Support[] = {
-	{sText_VanishFlag_LittlerootTownBirchsLabRival, DummyMenuAction},
-	{sText_VanishFlag_RivalChampionsRoom, DummyMenuAction},
-	{sText_VanishFlag_RustboroCityRival, DummyMenuAction},
-	{sText_VanishFlag_RivalLilycoveMart, DummyMenuAction},
-	{sText_VanishFlag_Route103Rival, DummyMenuAction},
-	{sText_VanishFlag_Route110Rival, DummyMenuAction},
-	{sText_VanishFlag_Route119Rival, DummyMenuAction},
-	{sText_VanishFlag_LavaridgeTownRival, DummyMenuAction},
-	{sText_VanishFlag_OldaleTownRival, DummyMenuAction}
+	{sText_VanishFlag_LittlerootTownBirchsLabRival, {.u8_void = DummyMenuAction}},
+	{sText_VanishFlag_RivalChampionsRoom, {.u8_void = DummyMenuAction}},
+	{sText_VanishFlag_RustboroCityRival, {.u8_void = DummyMenuAction}},
+	{sText_VanishFlag_RivalLilycoveMart, {.u8_void = DummyMenuAction}},
+	{sText_VanishFlag_Route103Rival, {.u8_void = DummyMenuAction}},
+	{sText_VanishFlag_Route110Rival, {.u8_void = DummyMenuAction}},
+	{sText_VanishFlag_Route119Rival, {.u8_void = DummyMenuAction}},
+	{sText_VanishFlag_LavaridgeTownRival, {.u8_void = DummyMenuAction}},
+	{sText_VanishFlag_OldaleTownRival, {.u8_void = DummyMenuAction}}
 };
 
 static const u8 sVanishFlagPageCounts[] = {9, 9, 9, 9, 6, 9, 9, 9, 9};
@@ -1072,15 +1072,15 @@ static const u8 sText_EventFlag_Other2[] = DTR("そのた2", "Other 2");
 static const u8 sText_EventFlag_Other6[] = DTR("そのた6", "Other 6");
 
 static const struct MenuAction sMenuActions_EventFlagCategories[] = {
-	{sText_EventFlag_FieldMovesAndDevon, ControlFlags_EventFlag_FieldMovesAndDevon_InitPage},
-	{sText_EventFlag_KeyItems, ControlFlags_EventFlag_KeyItems_InitPage},
-	{sText_EventFlag_Other1, ControlFlags_EventFlag_Other1_InitPage},
-	{sText_EventFlag_WallyAndDoors, ControlFlags_EventFlag_WallyAndDoors_InitPage},
-	{sText_EventFlag_TrickHouseAndGym, ControlFlags_EventFlag_TrickHouseAndGym_InitPage},
-	{sText_EventFlag_SupportAndOther, ControlFlags_EventFlag_SupportAndOther_InitPage},
-	{sText_EventFlag_FanClubAndOther, ControlFlags_EventFlag_FanClubAndOther_InitPage},
-	{sText_EventFlag_Other2, ControlFlags_EventFlag_Other2_InitPage},
-	{sText_EventFlag_Other6, ControlFlags_EventFlag_Other6_InitPage}
+	{sText_EventFlag_FieldMovesAndDevon, {.u8_void = ControlFlags_EventFlag_FieldMovesAndDevon_InitPage}},
+	{sText_EventFlag_KeyItems, {.u8_void = ControlFlags_EventFlag_KeyItems_InitPage}},
+	{sText_EventFlag_Other1, {.u8_void = ControlFlags_EventFlag_Other1_InitPage}},
+	{sText_EventFlag_WallyAndDoors, {.u8_void = ControlFlags_EventFlag_WallyAndDoors_InitPage}},
+	{sText_EventFlag_TrickHouseAndGym, {.u8_void = ControlFlags_EventFlag_TrickHouseAndGym_InitPage}},
+	{sText_EventFlag_SupportAndOther, {.u8_void = ControlFlags_EventFlag_SupportAndOther_InitPage}},
+	{sText_EventFlag_FanClubAndOther, {.u8_void = ControlFlags_EventFlag_FanClubAndOther_InitPage}},
+	{sText_EventFlag_Other2, {.u8_void = ControlFlags_EventFlag_Other2_InitPage}},
+	{sText_EventFlag_Other6, {.u8_void = ControlFlags_EventFlag_Other6_InitPage}}
 };
 
 static const u8 sText_EventFlag_ReceivedHMCut[] = _("FEーHWAZA01ーGET");
@@ -1094,15 +1094,15 @@ static const u8 sText_EventFlag_DevonGoodsStolen[] = _("FEーDEBONー01ーFIELD�
 static const u8 sText_EventFlag_RecoveredDevonGoods[] = _("FEーDEBONー02ーFIELDーC104");
 
 static const struct MenuAction sMenuActions_EventFlags_FieldMovesAndDevon[] = {
-    {sText_EventFlag_ReceivedHMCut, DummyMenuAction},
-    {sText_EventFlag_ReceivedHMFly, DummyMenuAction},
-    {sText_EventFlag_ReceivedHMSurf, DummyMenuAction},
-    {sText_EventFlag_ReceivedHMStrength, DummyMenuAction},
-    {sText_EventFlag_ReceivedHMFlash, DummyMenuAction},
-    {sText_EventFlag_ReceivedHMRockSmash, DummyMenuAction},
-    {sText_EventFlag_ReturnedDevonGoods, DummyMenuAction},
-    {sText_EventFlag_DevonGoodsStolen, DummyMenuAction},
-    {sText_EventFlag_RecoveredDevonGoods, DummyMenuAction}
+    {sText_EventFlag_ReceivedHMCut, {.u8_void = DummyMenuAction}},
+    {sText_EventFlag_ReceivedHMFly, {.u8_void = DummyMenuAction}},
+    {sText_EventFlag_ReceivedHMSurf, {.u8_void = DummyMenuAction}},
+    {sText_EventFlag_ReceivedHMStrength, {.u8_void = DummyMenuAction}},
+    {sText_EventFlag_ReceivedHMFlash, {.u8_void = DummyMenuAction}},
+    {sText_EventFlag_ReceivedHMRockSmash, {.u8_void = DummyMenuAction}},
+    {sText_EventFlag_ReturnedDevonGoods, {.u8_void = DummyMenuAction}},
+    {sText_EventFlag_DevonGoodsStolen, {.u8_void = DummyMenuAction}},
+    {sText_EventFlag_RecoveredDevonGoods, {.u8_void = DummyMenuAction}}
 };
 
 static const u8 sText_EventFlag_ReceivedBike[] = _("FEーCYCLEー01ーP01ーP01ーC103ーR0201");
@@ -1116,15 +1116,15 @@ static const u8 sText_EventFlag_ReceivedGoodRod[] = _("FEーIITURIZAOーGET");
 static const u8 sText_EventFlag_ReceivedSuperRod[] = _("FEーSUGOITURIZAOーGET");
 
 static const struct MenuAction sMenuActions_EventFlags_KeyItems[] = {
-    {sText_EventFlag_ReceivedBike, DummyMenuAction},
-    {sText_EventFlag_Route115ScoopCaption, DummyMenuAction},
-    {sText_EventFlag_Route114RopeCaption, DummyMenuAction},
-    {sText_EventFlag_Route119KamaCaption, DummyMenuAction},
-    {sText_EventFlag_ReceivedWailmerPail, DummyMenuAction},
-    {sText_EventFlag_ReceivedPokeblockCase, DummyMenuAction},
-    {sText_EventFlag_ReceivedOldRod, DummyMenuAction},
-    {sText_EventFlag_ReceivedGoodRod, DummyMenuAction},
-    {sText_EventFlag_ReceivedSuperRod, DummyMenuAction}
+    {sText_EventFlag_ReceivedBike, {.u8_void = DummyMenuAction}},
+    {sText_EventFlag_Route115ScoopCaption, {.u8_void = DummyMenuAction}},
+    {sText_EventFlag_Route114RopeCaption, {.u8_void = DummyMenuAction}},
+    {sText_EventFlag_Route119KamaCaption, {.u8_void = DummyMenuAction}},
+    {sText_EventFlag_ReceivedWailmerPail, {.u8_void = DummyMenuAction}},
+    {sText_EventFlag_ReceivedPokeblockCase, {.u8_void = DummyMenuAction}},
+    {sText_EventFlag_ReceivedOldRod, {.u8_void = DummyMenuAction}},
+    {sText_EventFlag_ReceivedGoodRod, {.u8_void = DummyMenuAction}},
+    {sText_EventFlag_ReceivedSuperRod, {.u8_void = DummyMenuAction}}
 };
 
 static const u8 sText_EventFlag_DefeatedEvilTeamMtChimney[] = _("FEーBOSSー01ーCAVEーD0701");
@@ -1138,15 +1138,15 @@ static const u8 sText_EventFlag_ReceivedRevivedFossilMon[] = _("FEーKASEKIーRE
 static const u8 sText_EventFlag_DefeatedSSTidalTrainers[] = _("FEーWINー01ーSPーSHIP01");
 
 static const struct MenuAction sMenuActions_EventFlags_Other1[] = {
-    {sText_EventFlag_DefeatedEvilTeamMtChimney, DummyMenuAction},
-    {sText_EventFlag_ExchangedScanner, DummyMenuAction},
-    {sText_EventFlag_LegendEscapedSeafloorCavern, DummyMenuAction},
-    {sText_EventFlag_LegendaryBattleCompleted, DummyMenuAction},
-    {sText_EventFlag_ReceivedRepeatBall, DummyMenuAction},
-    {sText_EventFlag_ReceivedSSTicket, DummyMenuAction},
-    {sText_EventFlag_KecleonFledFortree, DummyMenuAction},
-    {sText_EventFlag_ReceivedRevivedFossilMon, DummyMenuAction},
-    {sText_EventFlag_DefeatedSSTidalTrainers, DummyMenuAction}
+    {sText_EventFlag_DefeatedEvilTeamMtChimney, {.u8_void = DummyMenuAction}},
+    {sText_EventFlag_ExchangedScanner, {.u8_void = DummyMenuAction}},
+    {sText_EventFlag_LegendEscapedSeafloorCavern, {.u8_void = DummyMenuAction}},
+    {sText_EventFlag_LegendaryBattleCompleted, {.u8_void = DummyMenuAction}},
+    {sText_EventFlag_ReceivedRepeatBall, {.u8_void = DummyMenuAction}},
+    {sText_EventFlag_ReceivedSSTicket, {.u8_void = DummyMenuAction}},
+    {sText_EventFlag_KecleonFledFortree, {.u8_void = DummyMenuAction}},
+    {sText_EventFlag_ReceivedRevivedFossilMon, {.u8_void = DummyMenuAction}},
+    {sText_EventFlag_DefeatedSSTidalTrainers, {.u8_void = DummyMenuAction}}
 };
 
 static const u8 sText_EventFlag_VerdanturfTownWandasHouseWallyCaption[] = _("FEーMITSURUー01ーT106ーR0201");
@@ -1160,15 +1160,15 @@ static const u8 sText_EventFlag_UsedRoom4Key[] = _("FEーDOORーOPENー04ーCAVE
 static const u8 sText_EventFlag_UsedRoom6Key[] = _("FEーDOORーOPENー06ーCAVEーD1712");
 
 static const struct MenuAction sMenuActions_EventFlags_WallyAndDoors[] = {
-    {sText_EventFlag_VerdanturfTownWandasHouseWallyCaption, DummyMenuAction},
-    {sText_EventFlag_DefeatedWallyVictoryRoad, DummyMenuAction},
-    {sText_EventFlag_DefeatedWallyMauville, DummyMenuAction},
-    {sText_EventFlag_WallySpeech, DummyMenuAction},
-    {sText_EventFlag_DeclinedWallyBattleMauville, DummyMenuAction},
-    {sText_EventFlag_UsedRoom1Key, DummyMenuAction},
-    {sText_EventFlag_UsedRoom2Key, DummyMenuAction},
-    {sText_EventFlag_UsedRoom4Key, DummyMenuAction},
-    {sText_EventFlag_UsedRoom6Key, DummyMenuAction}
+    {sText_EventFlag_VerdanturfTownWandasHouseWallyCaption, {.u8_void = DummyMenuAction}},
+    {sText_EventFlag_DefeatedWallyVictoryRoad, {.u8_void = DummyMenuAction}},
+    {sText_EventFlag_DefeatedWallyMauville, {.u8_void = DummyMenuAction}},
+    {sText_EventFlag_WallySpeech, {.u8_void = DummyMenuAction}},
+    {sText_EventFlag_DeclinedWallyBattleMauville, {.u8_void = DummyMenuAction}},
+    {sText_EventFlag_UsedRoom1Key, {.u8_void = DummyMenuAction}},
+    {sText_EventFlag_UsedRoom2Key, {.u8_void = DummyMenuAction}},
+    {sText_EventFlag_UsedRoom4Key, {.u8_void = DummyMenuAction}},
+    {sText_EventFlag_UsedRoom6Key, {.u8_void = DummyMenuAction}}
 };
 
 static const u8 sText_EventFlag_TrickHousePuzzle7Switch1[] = _("FEーKARAKURI10ーSWITCHー01");
@@ -1182,15 +1182,15 @@ static const u8 sText_EventFlag_MossdeepGymSwitch3[] = _("FEーGYM07ーSWITCHー
 static const u8 sText_EventFlag_MossdeepGymSwitch4[] = _("FEーGYM07ーSWITCHー04");
 
 static const struct MenuAction sMenuActions_EventFlags_TrickHouseAndGym[] = {
-    {sText_EventFlag_TrickHousePuzzle7Switch1, DummyMenuAction},
-    {sText_EventFlag_TrickHousePuzzle7Switch2, DummyMenuAction},
-    {sText_EventFlag_TrickHousePuzzle7Switch3, DummyMenuAction},
-    {sText_EventFlag_TrickHousePuzzle7Switch4, DummyMenuAction},
-    {sText_EventFlag_TrickHousePuzzle7Switch5, DummyMenuAction},
-    {sText_EventFlag_MossdeepGymSwitch1, DummyMenuAction},
-    {sText_EventFlag_MossdeepGymSwitch2, DummyMenuAction},
-    {sText_EventFlag_MossdeepGymSwitch3, DummyMenuAction},
-    {sText_EventFlag_MossdeepGymSwitch4, DummyMenuAction}
+    {sText_EventFlag_TrickHousePuzzle7Switch1, {.u8_void = DummyMenuAction}},
+    {sText_EventFlag_TrickHousePuzzle7Switch2, {.u8_void = DummyMenuAction}},
+    {sText_EventFlag_TrickHousePuzzle7Switch3, {.u8_void = DummyMenuAction}},
+    {sText_EventFlag_TrickHousePuzzle7Switch4, {.u8_void = DummyMenuAction}},
+    {sText_EventFlag_TrickHousePuzzle7Switch5, {.u8_void = DummyMenuAction}},
+    {sText_EventFlag_MossdeepGymSwitch1, {.u8_void = DummyMenuAction}},
+    {sText_EventFlag_MossdeepGymSwitch2, {.u8_void = DummyMenuAction}},
+    {sText_EventFlag_MossdeepGymSwitch3, {.u8_void = DummyMenuAction}},
+    {sText_EventFlag_MossdeepGymSwitch4, {.u8_void = DummyMenuAction}}
 };
 
 static const u8 sText_EventFlag_DefeatedRivalRoute103[] = _("FEーSUPPORTー01ーFIELDーR103");
@@ -1204,15 +1204,15 @@ static const u8 sText_EventFlag_RescuedBirch[] = _("FEーODAMAKIー01ーP01ーT1
 static const u8 sText_EventFlag_PetalburgGymDadCaption[] = _("FEーPAPAー01ーP01ーC101ーR0201");
 
 static const struct MenuAction sMenuActions_EventFlags_SupportAndOther[] = {
-    {sText_EventFlag_DefeatedRivalRoute103, DummyMenuAction},
-    {sText_EventFlag_DeclinedRivalBattleLilycove, DummyMenuAction},
-    {sText_EventFlag_MetRivalRustboro, DummyMenuAction},
-    {sText_EventFlag_MetRivalLilycove, DummyMenuAction},
-    {sText_EventFlag_MetRivalInHouseAfterLilycove, DummyMenuAction},
-    {sText_EventFlag_LittlerootTownBrendansHouseMomCaption, DummyMenuAction},
-    {sText_EventFlag_SetWallClock, DummyMenuAction},
-    {sText_EventFlag_RescuedBirch, DummyMenuAction},
-    {sText_EventFlag_PetalburgGymDadCaption, DummyMenuAction}
+    {sText_EventFlag_DefeatedRivalRoute103, {.u8_void = DummyMenuAction}},
+    {sText_EventFlag_DeclinedRivalBattleLilycove, {.u8_void = DummyMenuAction}},
+    {sText_EventFlag_MetRivalRustboro, {.u8_void = DummyMenuAction}},
+    {sText_EventFlag_MetRivalLilycove, {.u8_void = DummyMenuAction}},
+    {sText_EventFlag_MetRivalInHouseAfterLilycove, {.u8_void = DummyMenuAction}},
+    {sText_EventFlag_LittlerootTownBrendansHouseMomCaption, {.u8_void = DummyMenuAction}},
+    {sText_EventFlag_SetWallClock, {.u8_void = DummyMenuAction}},
+    {sText_EventFlag_RescuedBirch, {.u8_void = DummyMenuAction}},
+    {sText_EventFlag_PetalburgGymDadCaption, {.u8_void = DummyMenuAction}}
 };
 
 static const u8 sText_EventFlag_ReceivedRedScarf[] = _("FEーDAISUKIーGOODSーFLAG01");
@@ -1226,15 +1226,15 @@ static const u8 sText_EventFlag_LinkContestRoomPokeball[] = _("FEーBALLー01ー
 static const u8 sText_EventFlag_MetRivalMom[] = _("FEーWOMAN2ー01ーP01ーT101ーR0201");
 
 static const struct MenuAction sMenuActions_EventFlags_FanClubAndOther[] = {
-    {sText_EventFlag_ReceivedRedScarf, DummyMenuAction},
-    {sText_EventFlag_ReceivedBlueScarf, DummyMenuAction},
-    {sText_EventFlag_ReceivedPinkScarf, DummyMenuAction},
-    {sText_EventFlag_ReceivedGreenScarf, DummyMenuAction},
-    {sText_EventFlag_ReceivedYellowScarf, DummyMenuAction},
-    {sText_EventFlag_PetalburgCityBasha1Caption, DummyMenuAction},
-    {sText_EventFlag_PetalburgCityBasha2Caption, DummyMenuAction},
-    {sText_EventFlag_LinkContestRoomPokeball, DummyMenuAction},
-    {sText_EventFlag_MetRivalMom, DummyMenuAction}
+    {sText_EventFlag_ReceivedRedScarf, {.u8_void = DummyMenuAction}},
+    {sText_EventFlag_ReceivedBlueScarf, {.u8_void = DummyMenuAction}},
+    {sText_EventFlag_ReceivedPinkScarf, {.u8_void = DummyMenuAction}},
+    {sText_EventFlag_ReceivedGreenScarf, {.u8_void = DummyMenuAction}},
+    {sText_EventFlag_ReceivedYellowScarf, {.u8_void = DummyMenuAction}},
+    {sText_EventFlag_PetalburgCityBasha1Caption, {.u8_void = DummyMenuAction}},
+    {sText_EventFlag_PetalburgCityBasha2Caption, {.u8_void = DummyMenuAction}},
+    {sText_EventFlag_LinkContestRoomPokeball, {.u8_void = DummyMenuAction}},
+    {sText_EventFlag_MetRivalMom, {.u8_void = DummyMenuAction}}
 };
 
 static const u8 sText_EventFlag_UsedStorageKey[] = _("FEーSOUKOーOPENーCAVEーD1704");
@@ -1248,15 +1248,15 @@ static const u8 sText_EventFlag_ReceivedRunningShoes[] = _("FEーDASHーSHOESー
 static const u8 sText_EventFlag_ReceivedDevonScope[] = _("FEーDEBONSUKOOPUーGET");
 
 static const struct MenuAction sMenuActions_EventFlags_Other2[] = {
-    {sText_EventFlag_UsedStorageKey, DummyMenuAction},
-    {sText_EventFlag_MetProfCosmo, DummyMenuAction},
-    {sText_EventFlag_ReceivedDollLanette, DummyMenuAction},
-    {sText_EventFlag_EvilTeamEscapedSternSpoke, DummyMenuAction},
-    {sText_EventFlag_ReturnedRedOrBlueOrb, DummyMenuAction},
-    {sText_EventFlag_EnteredEliteFour, DummyMenuAction},
-    {sText_EventFlag_ReceivedLavaridgeEgg, DummyMenuAction},
-    {sText_EventFlag_ReceivedRunningShoes, DummyMenuAction},
-    {sText_EventFlag_ReceivedDevonScope, DummyMenuAction}
+    {sText_EventFlag_UsedStorageKey, {.u8_void = DummyMenuAction}},
+    {sText_EventFlag_MetProfCosmo, {.u8_void = DummyMenuAction}},
+    {sText_EventFlag_ReceivedDollLanette, {.u8_void = DummyMenuAction}},
+    {sText_EventFlag_EvilTeamEscapedSternSpoke, {.u8_void = DummyMenuAction}},
+    {sText_EventFlag_ReturnedRedOrBlueOrb, {.u8_void = DummyMenuAction}},
+    {sText_EventFlag_EnteredEliteFour, {.u8_void = DummyMenuAction}},
+    {sText_EventFlag_ReceivedLavaridgeEgg, {.u8_void = DummyMenuAction}},
+    {sText_EventFlag_ReceivedRunningShoes, {.u8_void = DummyMenuAction}},
+    {sText_EventFlag_ReceivedDevonScope, {.u8_void = DummyMenuAction}}
 };
 
 static const u8 sText_EventFlag_BirchAideMet[] = _("FEーSTUDYM1ー01ーP01ーT101R0301");
@@ -1270,15 +1270,15 @@ static const u8 sText_EventFlag_Other6_Empty5[] = _("");
 static const u8 sText_EventFlag_Other6_Empty6[] = _("");
 
 static const struct MenuAction sMenuActions_EventFlags_Other6[] = {
-    {sText_EventFlag_BirchAideMet, DummyMenuAction},
-    {sText_EventFlag_DeclinedBike, DummyMenuAction},
-    {sText_EventFlag_ReceivedSecretPower, DummyMenuAction},
-    {sText_EventFlag_Other6_Empty1, DummyMenuAction},
-    {sText_EventFlag_Other6_Empty2, DummyMenuAction},
-    {sText_EventFlag_Other6_Empty3, DummyMenuAction},
-    {sText_EventFlag_Other6_Empty4, DummyMenuAction},
-    {sText_EventFlag_Other6_Empty5, DummyMenuAction},
-    {sText_EventFlag_Other6_Empty6, DummyMenuAction}
+    {sText_EventFlag_BirchAideMet, {.u8_void = DummyMenuAction}},
+    {sText_EventFlag_DeclinedBike, {.u8_void = DummyMenuAction}},
+    {sText_EventFlag_ReceivedSecretPower, {.u8_void = DummyMenuAction}},
+    {sText_EventFlag_Other6_Empty1, {.u8_void = DummyMenuAction}},
+    {sText_EventFlag_Other6_Empty2, {.u8_void = DummyMenuAction}},
+    {sText_EventFlag_Other6_Empty3, {.u8_void = DummyMenuAction}},
+    {sText_EventFlag_Other6_Empty4, {.u8_void = DummyMenuAction}},
+    {sText_EventFlag_Other6_Empty5, {.u8_void = DummyMenuAction}},
+    {sText_EventFlag_Other6_Empty6, {.u8_void = DummyMenuAction}}
 };
 
 static const u8 sEventFlagPageCounts[] = {9, 9, 9, 9, 9, 9, 9, 9, 3};
@@ -1302,11 +1302,11 @@ static const u8 sText_SysWork_Other1[] = DTR("そのた1", "Other 1");
 static const u8 sText_SysWork_Other2[] = DTR("そのた2", "Other 2");
 
 static const struct MenuAction sMenuActions_SysWorkCategories[] = {
-    {sText_SysWork_CyclingRoad, ControlWorks_SysWork_CyclingRoad_InitPage},
-    {sText_SysWork_SizeRecords, ControlWorks_SysWork_SizeRecords_InitPage},
-    {sText_SysWork_Counters, ControlWorks_SysWork_Counters_InitPage},
-    {sText_SysWork_Other1, ControlWorks_SysWork_Other1_InitPage},
-    {sText_SysWork_Other2, ControlWorks_SysWork_Other2_InitPage}
+    {sText_SysWork_CyclingRoad, {.u8_void = ControlWorks_SysWork_CyclingRoad_InitPage}},
+    {sText_SysWork_SizeRecords, {.u8_void = ControlWorks_SysWork_SizeRecords_InitPage}},
+    {sText_SysWork_Counters, {.u8_void = ControlWorks_SysWork_Counters_InitPage}},
+    {sText_SysWork_Other1, {.u8_void = ControlWorks_SysWork_Other1_InitPage}},
+    {sText_SysWork_Other2, {.u8_void = ControlWorks_SysWork_Other2_InitPage}}
 };
 
 static const u8 sText_SysWork_CyclingRoadCollisions[] = _("WKーCYCLEーROADーHIT");
@@ -1340,43 +1340,43 @@ static const u8 sText_SysWork_LotteryRandomHigh[] = _("WKーPOKELOTーRND2");
 static const u8 sText_SysWork_SecretBaseMap[] = _("WKーBASEーMAPNO");
 
 static const struct MenuAction sMenuActions_SysWork_CyclingRoad[] = {
-    {sText_SysWork_CyclingRoadCollisions, DummyMenuAction},
-    {sText_SysWork_CyclingRoadTimeLow, DummyMenuAction},
-    {sText_SysWork_CyclingRoadTimeHigh, DummyMenuAction}
+    {sText_SysWork_CyclingRoadCollisions, {.u8_void = DummyMenuAction}},
+    {sText_SysWork_CyclingRoadTimeLow, {.u8_void = DummyMenuAction}},
+    {sText_SysWork_CyclingRoadTimeHigh, {.u8_void = DummyMenuAction}}
 };
 
 static const struct MenuAction sMenuActions_SysWork_SizeRecords[] = {
-    {sText_SysWork_ShroomishSizeRecord, DummyMenuAction},
-    {sText_SysWork_BarboachSizeRecord, DummyMenuAction}
+    {sText_SysWork_ShroomishSizeRecord, {.u8_void = DummyMenuAction}},
+    {sText_SysWork_BarboachSizeRecord, {.u8_void = DummyMenuAction}}
 };
 
 static const struct MenuAction sMenuActions_SysWork_Counters[] = {
-    {sText_SysWork_RepelSteps, DummyMenuAction},
-    {sText_SysWork_IceSteps, DummyMenuAction},
-    {sText_SysWork_AshGatherCount, DummyMenuAction},
-    {sText_SysWork_CruiseSteps, DummyMenuAction},
-    {sText_SysWork_FriendshipSteps, DummyMenuAction},
-    {sText_SysWork_PoisonSteps, DummyMenuAction}
+    {sText_SysWork_RepelSteps, {.u8_void = DummyMenuAction}},
+    {sText_SysWork_IceSteps, {.u8_void = DummyMenuAction}},
+    {sText_SysWork_AshGatherCount, {.u8_void = DummyMenuAction}},
+    {sText_SysWork_CruiseSteps, {.u8_void = DummyMenuAction}},
+    {sText_SysWork_FriendshipSteps, {.u8_void = DummyMenuAction}},
+    {sText_SysWork_PoisonSteps, {.u8_void = DummyMenuAction}}
 };
 
 static const struct MenuAction sMenuActions_SysWork_Other1[] = {
-    {sText_SysWork_RecycleGoods, DummyMenuAction},
-    {sText_SysWork_StarterMon, DummyMenuAction},
-    {sText_SysWork_MirageRandomHigh, DummyMenuAction},
-    {sText_SysWork_MirageRandomLow, DummyMenuAction},
-    {sText_SysWork_Days, DummyMenuAction},
-    {sText_SysWork_FanClubFanCounter, DummyMenuAction},
-    {sText_SysWork_FanClubLoseFanTimer, DummyMenuAction},
-    {sText_SysWork_TrickHouseRoomsCompleted, DummyMenuAction},
-    {sText_SysWork_LotteryPrizeItem, DummyMenuAction}
+    {sText_SysWork_RecycleGoods, {.u8_void = DummyMenuAction}},
+    {sText_SysWork_StarterMon, {.u8_void = DummyMenuAction}},
+    {sText_SysWork_MirageRandomHigh, {.u8_void = DummyMenuAction}},
+    {sText_SysWork_MirageRandomLow, {.u8_void = DummyMenuAction}},
+    {sText_SysWork_Days, {.u8_void = DummyMenuAction}},
+    {sText_SysWork_FanClubFanCounter, {.u8_void = DummyMenuAction}},
+    {sText_SysWork_FanClubLoseFanTimer, {.u8_void = DummyMenuAction}},
+    {sText_SysWork_TrickHouseRoomsCompleted, {.u8_void = DummyMenuAction}},
+    {sText_SysWork_LotteryPrizeItem, {.u8_void = DummyMenuAction}}
 };
 
 static const struct MenuAction sMenuActions_SysWork_Other2[] = {
-    {sText_SysWork_NationalDex, DummyMenuAction},
-    {sText_SysWork_BirchState, DummyMenuAction},
-    {sText_SysWork_LotteryRandomLow, DummyMenuAction},
-    {sText_SysWork_LotteryRandomHigh, DummyMenuAction},
-    {sText_SysWork_SecretBaseMap, DummyMenuAction}
+    {sText_SysWork_NationalDex, {.u8_void = DummyMenuAction}},
+    {sText_SysWork_BirchState, {.u8_void = DummyMenuAction}},
+    {sText_SysWork_LotteryRandomLow, {.u8_void = DummyMenuAction}},
+    {sText_SysWork_LotteryRandomHigh, {.u8_void = DummyMenuAction}},
+    {sText_SysWork_SecretBaseMap, {.u8_void = DummyMenuAction}}
 };
 
 static const u8 sSysWorkPageCounts[] = {3, 2, 6, 9, 5};
@@ -1393,8 +1393,8 @@ static const u8 sText_ObjWork_0To8[] = _("OBJCHRWORK0ー8");
 static const u8 sText_ObjWork_9To15[] = _("OBJCHRWORK9ー15");
 
 static const struct MenuAction sMenuActions_ObjWorkCategories[] = {
-    {sText_ObjWork_0To8, ControlWorks_ObjWork_0To8_InitPage},
-    {sText_ObjWork_9To15, ControlWorks_ObjWork_9To15_InitPage}
+    {sText_ObjWork_0To8, {.u8_void = ControlWorks_ObjWork_0To8_InitPage}},
+    {sText_ObjWork_9To15, {.u8_void = ControlWorks_ObjWork_9To15_InitPage}}
 };
 
 static const u8 sText_ObjWork1[] = _("OBJCHRWORK1");
@@ -1416,25 +1416,25 @@ static const u8 sText_ObjWork15[] = _("OBJCHRWORK15");
 static const u8 sText_ObjWork16[] = _("OBJCHRWORK16");
 
 static const struct MenuAction sMenuActions_ObjWork_0To8[] = {
-    {sText_ObjWork1, DummyMenuAction},
-    {sText_ObjWork2, DummyMenuAction},
-    {sText_ObjWork3, DummyMenuAction},
-    {sText_ObjWork4, DummyMenuAction},
-    {sText_ObjWork5, DummyMenuAction},
-    {sText_ObjWork6, DummyMenuAction},
-    {sText_ObjWork7, DummyMenuAction},
-    {sText_ObjWork8, DummyMenuAction},
-    {sText_ObjWork9, DummyMenuAction}
+    {sText_ObjWork1, {.u8_void = DummyMenuAction}},
+    {sText_ObjWork2, {.u8_void = DummyMenuAction}},
+    {sText_ObjWork3, {.u8_void = DummyMenuAction}},
+    {sText_ObjWork4, {.u8_void = DummyMenuAction}},
+    {sText_ObjWork5, {.u8_void = DummyMenuAction}},
+    {sText_ObjWork6, {.u8_void = DummyMenuAction}},
+    {sText_ObjWork7, {.u8_void = DummyMenuAction}},
+    {sText_ObjWork8, {.u8_void = DummyMenuAction}},
+    {sText_ObjWork9, {.u8_void = DummyMenuAction}}
 };
 
 static const struct MenuAction sMenuActions_ObjWork_9To15[] = {
-    {sText_ObjWork10, DummyMenuAction},
-    {sText_ObjWork11, DummyMenuAction},
-    {sText_ObjWork12, DummyMenuAction},
-    {sText_ObjWork13, DummyMenuAction},
-    {sText_ObjWork14, DummyMenuAction},
-    {sText_ObjWork15, DummyMenuAction},
-    {sText_ObjWork16, DummyMenuAction}
+    {sText_ObjWork10, {.u8_void = DummyMenuAction}},
+    {sText_ObjWork11, {.u8_void = DummyMenuAction}},
+    {sText_ObjWork12, {.u8_void = DummyMenuAction}},
+    {sText_ObjWork13, {.u8_void = DummyMenuAction}},
+    {sText_ObjWork14, {.u8_void = DummyMenuAction}},
+    {sText_ObjWork15, {.u8_void = DummyMenuAction}},
+    {sText_ObjWork16, {.u8_void = DummyMenuAction}}
 };
 
 static const u8 sObjWorkPageCounts[] = {9, 7};
@@ -1452,12 +1452,12 @@ static const u8 sText_SaveWorkPart2_Other1[] = DTR("ソノタ1", "Other 1");
 static const u8 sText_SaveWorkPart2_Other2[] = DTR("ソノタ2", "Other 2");
 
 static const struct MenuAction sMenuActions_ControlWorks_SaveWorkPart2[] = {
-    {sText_SaveWorkPart2_CategorySpecial, ControlWorks_SaveWorkPart2_SP_InitSubsubmenu},
-    {sText_SaveWorkPart2_CategoryTrickHousePart1, ControlWorks_SaveWorkPart2_RoomR110Part1TrickHouse_InitSubsubmenu},
-    {sText_SaveWorkPart2_CategoryTrickHousePart2, ControlWorks_SaveWorkPart2_RoomR110Part2_InitSubsubmenu},
-    {sText_SaveWorkPart2_CategoryRoomRoute, ControlWorks_SaveWorkPart2_RoomLoad_InitSubsubmenu},
-    {sText_SaveWorkPart2_Other1, ControlWorks_SaveWorkPart2_Other1_InitSubsubmenu},
-    {sText_SaveWorkPart2_Other2, ControlWorks_SaveWorkPart2_Other2_InitSubsubmenu}
+    {sText_SaveWorkPart2_CategorySpecial, {.u8_void = ControlWorks_SaveWorkPart2_SP_InitSubsubmenu}},
+    {sText_SaveWorkPart2_CategoryTrickHousePart1, {.u8_void = ControlWorks_SaveWorkPart2_RoomR110Part1TrickHouse_InitSubsubmenu}},
+    {sText_SaveWorkPart2_CategoryTrickHousePart2, {.u8_void = ControlWorks_SaveWorkPart2_RoomR110Part2_InitSubsubmenu}},
+    {sText_SaveWorkPart2_CategoryRoomRoute, {.u8_void = ControlWorks_SaveWorkPart2_RoomLoad_InitSubsubmenu}},
+    {sText_SaveWorkPart2_Other1, {.u8_void = ControlWorks_SaveWorkPart2_Other1_InitSubsubmenu}},
+    {sText_SaveWorkPart2_Other2, {.u8_void = ControlWorks_SaveWorkPart2_Other2_InitSubsubmenu}}
 };
 
 static const u8 sText_SaveWorkPart2_ContestHallState[] = _("WKーSCENEーSPーCONTEST");
@@ -1521,74 +1521,74 @@ static const u8 sText_SaveWorkPart2_Other2_Empty2[] = _("");
 static const u8 sText_SaveWorkPart2_Other2_Empty3[] = _("");
 
 static const struct MenuAction sMenuActions_SaveWorkPart2_SP[] = {
-    {sText_SaveWorkPart2_ContestHallState, DummyMenuAction},
-    {sText_SaveWorkPart2_CableClubState, DummyMenuAction},
-    {sText_SaveWorkPart2_ContestType, DummyMenuAction},
-    {sText_SaveWorkPart2_ContestPrizePickup, DummyMenuAction},
-    {sText_SaveWorkPart2_LittlerootIntroState, DummyMenuAction},
-    {sText_SaveWorkPart2_SSTidalState, DummyMenuAction},
-    {sText_SaveWorkPart2_SP_Empty1, DummyMenuAction},
-    {sText_SaveWorkPart2_SP_Empty2, DummyMenuAction}
+    {sText_SaveWorkPart2_ContestHallState, {.u8_void = DummyMenuAction}},
+    {sText_SaveWorkPart2_CableClubState, {.u8_void = DummyMenuAction}},
+    {sText_SaveWorkPart2_ContestType, {.u8_void = DummyMenuAction}},
+    {sText_SaveWorkPart2_ContestPrizePickup, {.u8_void = DummyMenuAction}},
+    {sText_SaveWorkPart2_LittlerootIntroState, {.u8_void = DummyMenuAction}},
+    {sText_SaveWorkPart2_SSTidalState, {.u8_void = DummyMenuAction}},
+    {sText_SaveWorkPart2_SP_Empty1, {.u8_void = DummyMenuAction}},
+    {sText_SaveWorkPart2_SP_Empty2, {.u8_void = DummyMenuAction}}
 };
 
 static const struct MenuAction sMenuActions_SaveWorkPart2_RoomR110Part1TrickHouse[] = {
-    {sText_SaveWorkPart2_TrickHouseFoundTrickMaster, DummyMenuAction},
-    {sText_SaveWorkPart2_TrickHousePrizePickup, DummyMenuAction},
-    {sText_SaveWorkPart2_TrickHouseEnterFromCorridor, DummyMenuAction},
-    {sText_SaveWorkPart2_TrickHouseEntranceState, DummyMenuAction},
-    {sText_SaveWorkPart2_TrickHouseBeingWatchedState, DummyMenuAction},
-    {sText_SaveWorkPart2_TrickHousePart1_Empty1, DummyMenuAction},
-    {sText_SaveWorkPart2_TrickHousePart1_Empty2, DummyMenuAction},
-    {sText_SaveWorkPart2_TrickHousePart1_Empty3, DummyMenuAction},
-    {sText_SaveWorkPart2_TrickHousePart1_Empty4, DummyMenuAction}
+    {sText_SaveWorkPart2_TrickHouseFoundTrickMaster, {.u8_void = DummyMenuAction}},
+    {sText_SaveWorkPart2_TrickHousePrizePickup, {.u8_void = DummyMenuAction}},
+    {sText_SaveWorkPart2_TrickHouseEnterFromCorridor, {.u8_void = DummyMenuAction}},
+    {sText_SaveWorkPart2_TrickHouseEntranceState, {.u8_void = DummyMenuAction}},
+    {sText_SaveWorkPart2_TrickHouseBeingWatchedState, {.u8_void = DummyMenuAction}},
+    {sText_SaveWorkPart2_TrickHousePart1_Empty1, {.u8_void = DummyMenuAction}},
+    {sText_SaveWorkPart2_TrickHousePart1_Empty2, {.u8_void = DummyMenuAction}},
+    {sText_SaveWorkPart2_TrickHousePart1_Empty3, {.u8_void = DummyMenuAction}},
+    {sText_SaveWorkPart2_TrickHousePart1_Empty4, {.u8_void = DummyMenuAction}}
 };
 
 static const struct MenuAction sMenuActions_SaveWorkPart2_RoomR110Part2[] = {
-    {sText_SaveWorkPart2_TrickHousePuzzle1State, DummyMenuAction},
-    {sText_SaveWorkPart2_TrickHousePuzzle2State, DummyMenuAction},
-    {sText_SaveWorkPart2_TrickHousePuzzle3State, DummyMenuAction},
-    {sText_SaveWorkPart2_TrickHousePuzzle4State, DummyMenuAction},
-    {sText_SaveWorkPart2_TrickHousePuzzle5State, DummyMenuAction},
-    {sText_SaveWorkPart2_TrickHousePuzzle6State, DummyMenuAction},
-    {sText_SaveWorkPart2_TrickHousePuzzle7State, DummyMenuAction},
-    {sText_SaveWorkPart2_TrickHousePuzzle8State, DummyMenuAction},
-    {sText_SaveWorkPart2_TrickHousePuzzle7State2, DummyMenuAction}
+    {sText_SaveWorkPart2_TrickHousePuzzle1State, {.u8_void = DummyMenuAction}},
+    {sText_SaveWorkPart2_TrickHousePuzzle2State, {.u8_void = DummyMenuAction}},
+    {sText_SaveWorkPart2_TrickHousePuzzle3State, {.u8_void = DummyMenuAction}},
+    {sText_SaveWorkPart2_TrickHousePuzzle4State, {.u8_void = DummyMenuAction}},
+    {sText_SaveWorkPart2_TrickHousePuzzle5State, {.u8_void = DummyMenuAction}},
+    {sText_SaveWorkPart2_TrickHousePuzzle6State, {.u8_void = DummyMenuAction}},
+    {sText_SaveWorkPart2_TrickHousePuzzle7State, {.u8_void = DummyMenuAction}},
+    {sText_SaveWorkPart2_TrickHousePuzzle8State, {.u8_void = DummyMenuAction}},
+    {sText_SaveWorkPart2_TrickHousePuzzle7State2, {.u8_void = DummyMenuAction}}
 };
 
 static const struct MenuAction sMenuActions_SaveWorkPart2_RoomRoute[] = {
-    {sText_SaveWorkPart2_BrineyHouseState, DummyMenuAction},
-    {sText_SaveWorkPart2_GlassWorkshopState, DummyMenuAction},
-    {sText_SaveWorkPart2_RoomRoute_Empty1, DummyMenuAction},
-    {sText_SaveWorkPart2_RoomRoute_Empty2, DummyMenuAction},
-    {sText_SaveWorkPart2_RoomRoute_Empty3, DummyMenuAction},
-    {sText_SaveWorkPart2_RoomRoute_Empty4, DummyMenuAction},
-    {sText_SaveWorkPart2_RoomRoute_Empty5, DummyMenuAction},
-    {sText_SaveWorkPart2_RoomRoute_Empty6, DummyMenuAction},
-    {sText_SaveWorkPart2_RoomRoute_Empty7, DummyMenuAction}
+    {sText_SaveWorkPart2_BrineyHouseState, {.u8_void = DummyMenuAction}},
+    {sText_SaveWorkPart2_GlassWorkshopState, {.u8_void = DummyMenuAction}},
+    {sText_SaveWorkPart2_RoomRoute_Empty1, {.u8_void = DummyMenuAction}},
+    {sText_SaveWorkPart2_RoomRoute_Empty2, {.u8_void = DummyMenuAction}},
+    {sText_SaveWorkPart2_RoomRoute_Empty3, {.u8_void = DummyMenuAction}},
+    {sText_SaveWorkPart2_RoomRoute_Empty4, {.u8_void = DummyMenuAction}},
+    {sText_SaveWorkPart2_RoomRoute_Empty5, {.u8_void = DummyMenuAction}},
+    {sText_SaveWorkPart2_RoomRoute_Empty6, {.u8_void = DummyMenuAction}},
+    {sText_SaveWorkPart2_RoomRoute_Empty7, {.u8_void = DummyMenuAction}}
 };
 
 static const struct MenuAction sMenuActions_SaveWorkPart2_Other1[] = {
-    {sText_SaveWorkPart2_SecretBaseInitialized, DummyMenuAction},
-    {sText_SaveWorkPart2_BoardBrineyBoatState, DummyMenuAction},
-    {sText_SaveWorkPart2_BrineyLocation, DummyMenuAction},
-    {sText_SaveWorkPart2_InitSecretBase, DummyMenuAction},
-    {sText_SaveWorkPart2_LilycoveContestLobbyState, DummyMenuAction},
-    {sText_SaveWorkPart2_EliteFourState, DummyMenuAction},
-    {sText_SaveWorkPart2_CableCarStationState, DummyMenuAction},
-    {sText_SaveWorkPart2_SafariZoneState, DummyMenuAction},
-    {sText_SaveWorkPart2_CyclingChallengeState, DummyMenuAction}
+    {sText_SaveWorkPart2_SecretBaseInitialized, {.u8_void = DummyMenuAction}},
+    {sText_SaveWorkPart2_BoardBrineyBoatState, {.u8_void = DummyMenuAction}},
+    {sText_SaveWorkPart2_BrineyLocation, {.u8_void = DummyMenuAction}},
+    {sText_SaveWorkPart2_InitSecretBase, {.u8_void = DummyMenuAction}},
+    {sText_SaveWorkPart2_LilycoveContestLobbyState, {.u8_void = DummyMenuAction}},
+    {sText_SaveWorkPart2_EliteFourState, {.u8_void = DummyMenuAction}},
+    {sText_SaveWorkPart2_CableCarStationState, {.u8_void = DummyMenuAction}},
+    {sText_SaveWorkPart2_SafariZoneState, {.u8_void = DummyMenuAction}},
+    {sText_SaveWorkPart2_CyclingChallengeState, {.u8_void = DummyMenuAction}}
 };
 
 static const struct MenuAction sMenuActions_SaveWorkPart2_Other2[] = {
-    {sText_SaveWorkPart2_WeatherInstituteState, DummyMenuAction},
-    {sText_SaveWorkPart2_SlateportFanClubState, DummyMenuAction},
-    {sText_SaveWorkPart2_Route104TwinsCaption, DummyMenuAction},
-    {sText_SaveWorkPart2_BattleTowerBravoTrainerOn, DummyMenuAction},
-    {sText_SaveWorkPart2_MossdeepMysteryEventsState, DummyMenuAction},
-    {sText_SaveWorkPart2_WhichFossilRevived, DummyMenuAction},
-    {sText_SaveWorkPart2_Other2_Empty1, DummyMenuAction},
-    {sText_SaveWorkPart2_Other2_Empty2, DummyMenuAction},
-    {sText_SaveWorkPart2_Other2_Empty3, DummyMenuAction}
+    {sText_SaveWorkPart2_WeatherInstituteState, {.u8_void = DummyMenuAction}},
+    {sText_SaveWorkPart2_SlateportFanClubState, {.u8_void = DummyMenuAction}},
+    {sText_SaveWorkPart2_Route104TwinsCaption, {.u8_void = DummyMenuAction}},
+    {sText_SaveWorkPart2_BattleTowerBravoTrainerOn, {.u8_void = DummyMenuAction}},
+    {sText_SaveWorkPart2_MossdeepMysteryEventsState, {.u8_void = DummyMenuAction}},
+    {sText_SaveWorkPart2_WhichFossilRevived, {.u8_void = DummyMenuAction}},
+    {sText_SaveWorkPart2_Other2_Empty1, {.u8_void = DummyMenuAction}},
+    {sText_SaveWorkPart2_Other2_Empty2, {.u8_void = DummyMenuAction}},
+    {sText_SaveWorkPart2_Other2_Empty3, {.u8_void = DummyMenuAction}}
 };
 
 static const u8 sControlWorks_SaveWork_CountsArray[] = {6, 5, 9, 2, 9, 6};
@@ -1613,15 +1613,15 @@ static const u8 sString_Room_City[] = DTR("ルーム　シティ", "Room City");
 static const u8 sString_Dungeon_nai[] = DTR("ダンジョンない", "DUNGEON");
 
 static const struct MenuAction sMenuAction_ControlWorks_SaveWork[] = {
-    {sString_Town, ControlWorks_SaveWork_Town_InitSubsubmenu},
-    {sString_City, ControlWorks_SaveWork_City_InitSubsubmenu},
-    {sString_Route_101_to_109, ControlWorks_SaveWork_Route101To109_InitSubsubmenu},
-    {sString_Route_110_to_118, ControlWorks_SaveWork_Route110To118_InitSubsubmenu},
-    {sString_Route_119_to_127, ControlWorks_SaveWork_Route119To127_InitSubsubmenu},
-    {sString_Route_128_to_134, ControlWorks_SaveWork_Route128To134_InitSubsubmenu},
-    {sString_Room_Town, ControlWorks_SaveWork_RoomTown_InitSubsubmenu},
-    {sString_Room_City, ControlWorks_SaveWork_RoomCity_InitSubsubmenu},
-    {sString_Dungeon_nai, ControlWorks_SaveWork_Dungeon_InitSubsubmenu}
+    {sString_Town, {.u8_void = ControlWorks_SaveWork_Town_InitSubsubmenu}},
+    {sString_City, {.u8_void = ControlWorks_SaveWork_City_InitSubsubmenu}},
+    {sString_Route_101_to_109, {.u8_void = ControlWorks_SaveWork_Route101To109_InitSubsubmenu}},
+    {sString_Route_110_to_118, {.u8_void = ControlWorks_SaveWork_Route110To118_InitSubsubmenu}},
+    {sString_Route_119_to_127, {.u8_void = ControlWorks_SaveWork_Route119To127_InitSubsubmenu}},
+    {sString_Route_128_to_134, {.u8_void = ControlWorks_SaveWork_Route128To134_InitSubsubmenu}},
+    {sString_Room_Town, {.u8_void = ControlWorks_SaveWork_RoomTown_InitSubsubmenu}},
+    {sString_Room_City, {.u8_void = ControlWorks_SaveWork_RoomCity_InitSubsubmenu}},
+    {sString_Dungeon_nai, {.u8_void = ControlWorks_SaveWork_Dungeon_InitSubsubmenu}}
 };
 
 static const u8 sString_WK_SCENE_FIELD_T101[] = _("WKーSCENEーFIELDーT101");
@@ -1709,104 +1709,104 @@ static const u8 sString_WK_SCENE_CAVE_D0101[] = _("WKーSCENEーCAVEーD0101");
 static const u8 sString_WK_SCENE_CAVE_D1301[] = _("WKーSCENEーCAVEーD1301");
 
 static const struct MenuAction sMenuActions_SaveWork_Town[] = {
-    {sString_WK_SCENE_FIELD_T101, DummyMenuAction},
-    {sString_WK_SCENE_FIELD_T102, DummyMenuAction},
-    {sString_WK_SCENE_FIELD_T103, DummyMenuAction},
-    {sString_WK_SCENE_FIELD_T104, DummyMenuAction},
-    {sString_WK_BASE_POSNO, DummyMenuAction},
-    {sString_WK_SCENE_FIELD_T106, DummyMenuAction},
-    {sString_WK_SCENE_FIELD_T107, DummyMenuAction},
-    {sString_WK_SCENE_2_FIELD_T102, DummyMenuAction}
+    {sString_WK_SCENE_FIELD_T101, {.u8_void = DummyMenuAction}},
+    {sString_WK_SCENE_FIELD_T102, {.u8_void = DummyMenuAction}},
+    {sString_WK_SCENE_FIELD_T103, {.u8_void = DummyMenuAction}},
+    {sString_WK_SCENE_FIELD_T104, {.u8_void = DummyMenuAction}},
+    {sString_WK_BASE_POSNO, {.u8_void = DummyMenuAction}},
+    {sString_WK_SCENE_FIELD_T106, {.u8_void = DummyMenuAction}},
+    {sString_WK_SCENE_FIELD_T107, {.u8_void = DummyMenuAction}},
+    {sString_WK_SCENE_2_FIELD_T102, {.u8_void = DummyMenuAction}}
 };
 
 static const struct MenuAction sMenuActions_SaveWork_City[] = {
-    {sString_WK_SCENE_FIELD_C101, DummyMenuAction},
-    {sString_WK_SCENE_FIELD_C102, DummyMenuAction},
-    {sString_WK_SCENE_FIELD_C103, DummyMenuAction},
-    {sString_WK_SCENE_FIELD_C104, DummyMenuAction},
-    {sString_WK_SCENE_FIELD_C105, DummyMenuAction},
-    {sString_WK_SCENE_FIELD_C106, DummyMenuAction},
-    {sString_WK_SCENE_FIELD_C107, DummyMenuAction},
-    {sString_WK_SCENE_FIELD_C108, DummyMenuAction},
-    {sString_WK_SCENE_FIELD_C109, DummyMenuAction}
+    {sString_WK_SCENE_FIELD_C101, {.u8_void = DummyMenuAction}},
+    {sString_WK_SCENE_FIELD_C102, {.u8_void = DummyMenuAction}},
+    {sString_WK_SCENE_FIELD_C103, {.u8_void = DummyMenuAction}},
+    {sString_WK_SCENE_FIELD_C104, {.u8_void = DummyMenuAction}},
+    {sString_WK_SCENE_FIELD_C105, {.u8_void = DummyMenuAction}},
+    {sString_WK_SCENE_FIELD_C106, {.u8_void = DummyMenuAction}},
+    {sString_WK_SCENE_FIELD_C107, {.u8_void = DummyMenuAction}},
+    {sString_WK_SCENE_FIELD_C108, {.u8_void = DummyMenuAction}},
+    {sString_WK_SCENE_FIELD_C109, {.u8_void = DummyMenuAction}}
 };
 
 static const struct MenuAction sMenuActions_SaveWork_Route101To109[] = {
-    {sString_WK_SCENE_FIELD_R101, DummyMenuAction},
-    {sString_WK_SCENE_FIELD_R102, DummyMenuAction},
-    {sString_WK_SCENE_FIELD_R103, DummyMenuAction},
-    {sString_WK_SCENE_FIELD_R104, DummyMenuAction},
-    {sString_WK_SCENE_FIELD_R105, DummyMenuAction},
-    {sString_WK_SCENE_FIELD_R106, DummyMenuAction},
-    {sString_WK_SCENE_FIELD_R107, DummyMenuAction},
-    {sString_WK_SCENE_FIELD_R108, DummyMenuAction},
-    {sString_WK_SCENE_FIELD_R109, DummyMenuAction}
+    {sString_WK_SCENE_FIELD_R101, {.u8_void = DummyMenuAction}},
+    {sString_WK_SCENE_FIELD_R102, {.u8_void = DummyMenuAction}},
+    {sString_WK_SCENE_FIELD_R103, {.u8_void = DummyMenuAction}},
+    {sString_WK_SCENE_FIELD_R104, {.u8_void = DummyMenuAction}},
+    {sString_WK_SCENE_FIELD_R105, {.u8_void = DummyMenuAction}},
+    {sString_WK_SCENE_FIELD_R106, {.u8_void = DummyMenuAction}},
+    {sString_WK_SCENE_FIELD_R107, {.u8_void = DummyMenuAction}},
+    {sString_WK_SCENE_FIELD_R108, {.u8_void = DummyMenuAction}},
+    {sString_WK_SCENE_FIELD_R109, {.u8_void = DummyMenuAction}}
 };
 
 static const struct MenuAction sMenuActions_SaveWork_Route110To118[] = {
-    {sString_WK_SCENE_FIELD_R110, DummyMenuAction},
-    {sString_WK_SCENE_FIELD_R111, DummyMenuAction},
-    {sString_WK_SCENE_FIELD_R112, DummyMenuAction},
-    {sString_WK_SCENE_FIELD_R113, DummyMenuAction},
-    {sString_WK_SCENE_FIELD_R114, DummyMenuAction},
-    {sString_WK_SCENE_FIELD_R115, DummyMenuAction},
-    {sString_WK_SCENE_FIELD_R116, DummyMenuAction},
-    {sString_WK_SCENE_FIELD_R117, DummyMenuAction},
-    {sString_WK_SCENE_FIELD_R118, DummyMenuAction}
+    {sString_WK_SCENE_FIELD_R110, {.u8_void = DummyMenuAction}},
+    {sString_WK_SCENE_FIELD_R111, {.u8_void = DummyMenuAction}},
+    {sString_WK_SCENE_FIELD_R112, {.u8_void = DummyMenuAction}},
+    {sString_WK_SCENE_FIELD_R113, {.u8_void = DummyMenuAction}},
+    {sString_WK_SCENE_FIELD_R114, {.u8_void = DummyMenuAction}},
+    {sString_WK_SCENE_FIELD_R115, {.u8_void = DummyMenuAction}},
+    {sString_WK_SCENE_FIELD_R116, {.u8_void = DummyMenuAction}},
+    {sString_WK_SCENE_FIELD_R117, {.u8_void = DummyMenuAction}},
+    {sString_WK_SCENE_FIELD_R118, {.u8_void = DummyMenuAction}}
 };
 
 static const struct MenuAction sMenuActions_SaveWork_Route119To127[] = {
-    {sString_WK_SCENE_FIELD_R119, DummyMenuAction},
-    {sString_WK_SCENE_FIELD_R120, DummyMenuAction},
-    {sString_WK_SCENE_FIELD_R121, DummyMenuAction},
-    {sString_WK_SCENE_FIELD_R122, DummyMenuAction},
-    {sString_WK_SCENE_FIELD_R123, DummyMenuAction},
-    {sString_WK_SCENE_FIELD_R124, DummyMenuAction},
-    {sString_WK_SCENE_FIELD_R125, DummyMenuAction},
-    {sString_WK_SCENE_FIELD_R126, DummyMenuAction},
-    {sString_WK_SCENE_FIELD_R127, DummyMenuAction}
+    {sString_WK_SCENE_FIELD_R119, {.u8_void = DummyMenuAction}},
+    {sString_WK_SCENE_FIELD_R120, {.u8_void = DummyMenuAction}},
+    {sString_WK_SCENE_FIELD_R121, {.u8_void = DummyMenuAction}},
+    {sString_WK_SCENE_FIELD_R122, {.u8_void = DummyMenuAction}},
+    {sString_WK_SCENE_FIELD_R123, {.u8_void = DummyMenuAction}},
+    {sString_WK_SCENE_FIELD_R124, {.u8_void = DummyMenuAction}},
+    {sString_WK_SCENE_FIELD_R125, {.u8_void = DummyMenuAction}},
+    {sString_WK_SCENE_FIELD_R126, {.u8_void = DummyMenuAction}},
+    {sString_WK_SCENE_FIELD_R127, {.u8_void = DummyMenuAction}}
 };
 
 static const struct MenuAction sMenuActions_SaveWork_Route128To134[] = {
-    {sString_WK_SCENE_FIELD_R128, DummyMenuAction},
-    {sString_WK_SCENE_FIELD_R129, DummyMenuAction},
-    {sString_WK_SCENE_FIELD_R130, DummyMenuAction},
-    {sString_WK_SCENE_FIELD_R131, DummyMenuAction},
-    {sString_WK_SCENE_FIELD_R132, DummyMenuAction},
-    {sString_WK_SCENE_FIELD_R133, DummyMenuAction},
-    {sString_WK_SCENE_FIELD_R134, DummyMenuAction}
+    {sString_WK_SCENE_FIELD_R128, {.u8_void = DummyMenuAction}},
+    {sString_WK_SCENE_FIELD_R129, {.u8_void = DummyMenuAction}},
+    {sString_WK_SCENE_FIELD_R130, {.u8_void = DummyMenuAction}},
+    {sString_WK_SCENE_FIELD_R131, {.u8_void = DummyMenuAction}},
+    {sString_WK_SCENE_FIELD_R132, {.u8_void = DummyMenuAction}},
+    {sString_WK_SCENE_FIELD_R133, {.u8_void = DummyMenuAction}},
+    {sString_WK_SCENE_FIELD_R134, {.u8_void = DummyMenuAction}}
 };
 
 static const struct MenuAction sMenuActions_SaveWork_RoomTown[] = {
-    {sString_WK_SCENE_T101_R0101, DummyMenuAction},
-    {sString_WK_SCENE_T101_R0102, DummyMenuAction},
-    {sString_WK_SCENE_T101_R0301, DummyMenuAction},
-    {sString_WK_SCENE_T101_R0201, DummyMenuAction},
-    {sString_WK_SCENE_T101_R0202, DummyMenuAction}
+    {sString_WK_SCENE_T101_R0101, {.u8_void = DummyMenuAction}},
+    {sString_WK_SCENE_T101_R0102, {.u8_void = DummyMenuAction}},
+    {sString_WK_SCENE_T101_R0301, {.u8_void = DummyMenuAction}},
+    {sString_WK_SCENE_T101_R0201, {.u8_void = DummyMenuAction}},
+    {sString_WK_SCENE_T101_R0202, {.u8_void = DummyMenuAction}}
 };
 
 static const struct MenuAction sMenuActions_SaveWork_RoomCity[] = {
-    {sString_WK_SCENE_C101_R0201, DummyMenuAction},
-    {sString_WK_SCENE_C104_R0103, DummyMenuAction},
-    {sString_WK_SCENE_C103_R0101, DummyMenuAction},
-    {sString_WK_SCENE_C106_R0202, DummyMenuAction},
-    {sString_WK_SCENE_C106_R0401, DummyMenuAction},
-    {sString_WK_SCENE_C101_R0601, DummyMenuAction},
-    {sString_WK_SCENE_C102_R0501, DummyMenuAction},
-    {sString_WK_SCENE_C104_R0102, DummyMenuAction},
-    {sString_WK_SCENE_C107_R0501, DummyMenuAction}
+    {sString_WK_SCENE_C101_R0201, {.u8_void = DummyMenuAction}},
+    {sString_WK_SCENE_C104_R0103, {.u8_void = DummyMenuAction}},
+    {sString_WK_SCENE_C103_R0101, {.u8_void = DummyMenuAction}},
+    {sString_WK_SCENE_C106_R0202, {.u8_void = DummyMenuAction}},
+    {sString_WK_SCENE_C106_R0401, {.u8_void = DummyMenuAction}},
+    {sString_WK_SCENE_C101_R0601, {.u8_void = DummyMenuAction}},
+    {sString_WK_SCENE_C102_R0501, {.u8_void = DummyMenuAction}},
+    {sString_WK_SCENE_C104_R0102, {.u8_void = DummyMenuAction}},
+    {sString_WK_SCENE_C107_R0501, {.u8_void = DummyMenuAction}}
 };
 
 static const struct MenuAction sMenuActions_SaveWork_Dungeon[] = {
-    {sString_WK_SCENE_CAVE_D0601, DummyMenuAction},
-    {sString_WK_SCENE_CAVE_D0201, DummyMenuAction},
-    {sString_WK_SCENE_CAVE_D1206, DummyMenuAction},
-    {sString_WK_SCENE_CAVE_D1111, DummyMenuAction},
-    {sString_WK_SCENE_CAVE_D0701, DummyMenuAction},
-    {sString_WK_SCENE_CAVE_D0808, DummyMenuAction},
-    {sString_WK_SCENE_CAVE_D1602, DummyMenuAction},
-    {sString_WK_SCENE_CAVE_D0101, DummyMenuAction},
-    {sString_WK_SCENE_CAVE_D1301, DummyMenuAction}
+    {sString_WK_SCENE_CAVE_D0601, {.u8_void = DummyMenuAction}},
+    {sString_WK_SCENE_CAVE_D0201, {.u8_void = DummyMenuAction}},
+    {sString_WK_SCENE_CAVE_D1206, {.u8_void = DummyMenuAction}},
+    {sString_WK_SCENE_CAVE_D1111, {.u8_void = DummyMenuAction}},
+    {sString_WK_SCENE_CAVE_D0701, {.u8_void = DummyMenuAction}},
+    {sString_WK_SCENE_CAVE_D0808, {.u8_void = DummyMenuAction}},
+    {sString_WK_SCENE_CAVE_D1602, {.u8_void = DummyMenuAction}},
+    {sString_WK_SCENE_CAVE_D0101, {.u8_void = DummyMenuAction}},
+    {sString_WK_SCENE_CAVE_D1301, {.u8_void = DummyMenuAction}}
 };
 
 static const u8 sControlWorks_SaveWorkPageCounts[] = {8, 9, 9, 9, 9, 7, 6, 9, 9};
@@ -1827,8 +1827,8 @@ static const u8 sText_LocalWork_0To8[] = _("LOCALWORK0ー8");
 static const u8 sText_LocalWork_9To15[] = _("LOCALWORK9ー15");
 
 static const struct MenuAction sMenuActions_LocalWorkCategories[] = {
-    {sText_LocalWork_0To8, ControlWorks_LocalWork_0To8_InitPage},
-    {sText_LocalWork_9To15, ControlWorks_LocalWork_9To15_InitPage}
+    {sText_LocalWork_0To8, {.u8_void = ControlWorks_LocalWork_0To8_InitPage}},
+    {sText_LocalWork_9To15, {.u8_void = ControlWorks_LocalWork_9To15_InitPage}}
 };
 
 static const u8 sText_LocalWork0[] = _("LOCALWORK0");
@@ -1850,25 +1850,25 @@ static const u8 sText_LocalWork14[] = _("LOCALWORK14");
 static const u8 sText_LocalWork15[] = _("LOCALWORK15");
 
 static const struct MenuAction sMenuActions_LocalWork_0To8[] = {
-    {sText_LocalWork0, DummyMenuAction},
-    {sText_LocalWork1, DummyMenuAction},
-    {sText_LocalWork2, DummyMenuAction},
-    {sText_LocalWork3, DummyMenuAction},
-    {sText_LocalWork4, DummyMenuAction},
-    {sText_LocalWork5, DummyMenuAction},
-    {sText_LocalWork6, DummyMenuAction},
-    {sText_LocalWork7, DummyMenuAction},
-    {sText_LocalWork8, DummyMenuAction}
+    {sText_LocalWork0, {.u8_void = DummyMenuAction}},
+    {sText_LocalWork1, {.u8_void = DummyMenuAction}},
+    {sText_LocalWork2, {.u8_void = DummyMenuAction}},
+    {sText_LocalWork3, {.u8_void = DummyMenuAction}},
+    {sText_LocalWork4, {.u8_void = DummyMenuAction}},
+    {sText_LocalWork5, {.u8_void = DummyMenuAction}},
+    {sText_LocalWork6, {.u8_void = DummyMenuAction}},
+    {sText_LocalWork7, {.u8_void = DummyMenuAction}},
+    {sText_LocalWork8, {.u8_void = DummyMenuAction}}
 };
 
 static const struct MenuAction sMenuActions_LocalWork_9To15[] = {
-    {sText_LocalWork9, DummyMenuAction},
-    {sText_LocalWork10, DummyMenuAction},
-    {sText_LocalWork11, DummyMenuAction},
-    {sText_LocalWork12, DummyMenuAction},
-    {sText_LocalWork13, DummyMenuAction},
-    {sText_LocalWork14, DummyMenuAction},
-    {sText_LocalWork15, DummyMenuAction}
+    {sText_LocalWork9, {.u8_void = DummyMenuAction}},
+    {sText_LocalWork10, {.u8_void = DummyMenuAction}},
+    {sText_LocalWork11, {.u8_void = DummyMenuAction}},
+    {sText_LocalWork12, {.u8_void = DummyMenuAction}},
+    {sText_LocalWork13, {.u8_void = DummyMenuAction}},
+    {sText_LocalWork14, {.u8_void = DummyMenuAction}},
+    {sText_LocalWork15, {.u8_void = DummyMenuAction}}
 };
 
 static const u8 sLocalWorkPageCounts[] = {9, 7};
@@ -1901,14 +1901,14 @@ static const u8 sText_TrickHouseScene8[] = _("Scene8");
 #endif
 
 static const struct MenuAction sMenuActions_TrickHouseLevels[] = {
-    {sText_TrickHouseScene1, DummyMenuAction},
-    {sText_TrickHouseScene2, DummyMenuAction},
-    {sText_TrickHouseScene3, DummyMenuAction},
-    {sText_TrickHouseScene4, DummyMenuAction},
-    {sText_TrickHouseScene5, DummyMenuAction},
-    {sText_TrickHouseScene6, DummyMenuAction},
-    {sText_TrickHouseScene7, DummyMenuAction},
-    {sText_TrickHouseScene8, DummyMenuAction}
+    {sText_TrickHouseScene1, {.u8_void = DummyMenuAction}},
+    {sText_TrickHouseScene2, {.u8_void = DummyMenuAction}},
+    {sText_TrickHouseScene3, {.u8_void = DummyMenuAction}},
+    {sText_TrickHouseScene4, {.u8_void = DummyMenuAction}},
+    {sText_TrickHouseScene5, {.u8_void = DummyMenuAction}},
+    {sText_TrickHouseScene6, {.u8_void = DummyMenuAction}},
+    {sText_TrickHouseScene7, {.u8_void = DummyMenuAction}},
+    {sText_TrickHouseScene8, {.u8_void = DummyMenuAction}}
 };
 
 #if (ENGLISH && REVISION == 0)
@@ -1924,11 +1924,11 @@ static const u8 sText_TrickMasterRigTrick[] = _("Rig a trick");
 static const u8 sText_TrickMasterGone[] = _("MASTER is gone");
 
 static const struct MenuAction sMenuActions_TrickMasterEntranceStates[] = {
-    {sText_TrickMasterHidden, DummyMenuAction},
-    {sText_TrickMasterInsideHouse, DummyMenuAction},
-    {sText_TrickMasterPassReward, DummyMenuAction},
-    {sText_TrickMasterRigTrick, DummyMenuAction},
-    {sText_TrickMasterGone, DummyMenuAction}
+    {sText_TrickMasterHidden, {.u8_void = DummyMenuAction}},
+    {sText_TrickMasterInsideHouse, {.u8_void = DummyMenuAction}},
+    {sText_TrickMasterPassReward, {.u8_void = DummyMenuAction}},
+    {sText_TrickMasterRigTrick, {.u8_void = DummyMenuAction}},
+    {sText_TrickMasterGone, {.u8_void = DummyMenuAction}}
 };
 
 #if (ENGLISH && REVISION == 0)
@@ -1975,7 +1975,7 @@ static bool8 TopMenu_HandleInput(void)
     if (JOY_NEW(A_BUTTON))
     {
         PlaySE(SE_SELECT);
-        return sMenuActions_TopMenu[sTopMenuCursorPos].func();
+        return sMenuActions_TopMenu[sTopMenuCursorPos].func.u8_void();
     }
     if (JOY_NEW(B_BUTTON | START_BUTTON))
     {
@@ -2098,7 +2098,7 @@ static bool8 ContestGraphics_HandleInput(void)
     }
     if (input == 3)
     {
-        gMenuCallback = sMenuActions_ContestPicTest[3].func;
+        gMenuCallback = sMenuActions_ContestPicTest[3].func.u8_void;
         return FALSE;
     }
     return FALSE;
@@ -2131,7 +2131,7 @@ static bool8 ArtMusGraphics_HandleInput(void)
     }
     if (input == 3)
     {
-        gMenuCallback = sMenuActions_ArtMuseumPicTest[3].func;
+        gMenuCallback = sMenuActions_ArtMuseumPicTest[3].func.u8_void;
         return FALSE;
     }
     return FALSE;
@@ -2164,7 +2164,7 @@ static bool8 PreviewData_HandleInput(void)
     }
     if (input == 3)
     {
-        gMenuCallback = sMenuActions_PreviewPicTest[3].func;
+        gMenuCallback = sMenuActions_PreviewPicTest[3].func.u8_void;
         return FALSE;
     }
     return FALSE;
@@ -2185,7 +2185,7 @@ static bool8 TrickHouse_HandleInput(void)
     if (JOY_NEW(A_BUTTON))
     {
         PlaySE(SE_SELECT);
-        return sMenuActions_TrickRelated[sTrickRelatedMenuCursorPos].func();
+        return sMenuActions_TrickRelated[sTrickRelatedMenuCursorPos].func.u8_void();
     }
     if (JOY_NEW(B_BUTTON | START_BUTTON))
     {
@@ -2210,7 +2210,7 @@ static bool8 ControlEvents_HandleInput(void)
     if (JOY_NEW(A_BUTTON))
     {
         PlaySE(SE_SELECT);
-        return sMenuActions_ControlEvents[sControlEventsCursorPos].func();
+        return sMenuActions_ControlEvents[sControlEventsCursorPos].func.u8_void();
     }
     if (JOY_NEW(B_BUTTON | START_BUTTON))
     {
@@ -2235,7 +2235,7 @@ static bool8 ControlFlags_HandleInput(void)
     if (JOY_NEW(A_BUTTON))
     {
         PlaySE(SE_SELECT);
-        return sMenuActions_ControlFlags[sControlFlagsCursorPos].func();
+        return sMenuActions_ControlFlags[sControlFlagsCursorPos].func.u8_void();
     }
     if (JOY_NEW(B_BUTTON | START_BUTTON))
     {
@@ -2260,7 +2260,7 @@ static bool8 ControlWorks_HandleInput(void)
     if (JOY_NEW(A_BUTTON))
     {
         PlaySE(SE_SELECT);
-        return sMenuActions_ControlWorks[sControlWORKCursorPos].func();
+        return sMenuActions_ControlWorks[sControlWORKCursorPos].func.u8_void();
     }
     if (JOY_NEW(B_BUTTON | START_BUTTON))
     {
@@ -2301,7 +2301,7 @@ static bool8 ControlEvents_Events1_HandleInput(void)
         CloseMenu();
         return TRUE;
     }
-    gMenuCallback = sMenuActions_ControlEvents_Events1[input].func;
+    gMenuCallback = sMenuActions_ControlEvents_Events1[input].func.u8_void;
     return FALSE;
 }
 
@@ -2316,7 +2316,7 @@ static bool8 ControlEvents_Events2_HandleInput(void)
         CloseMenu();
         return TRUE;
     }
-    gMenuCallback = sMenuActions_ControlEvents_Events2[input].func;
+    gMenuCallback = sMenuActions_ControlEvents_Events2[input].func.u8_void;
     return FALSE;
 }
 
@@ -2486,7 +2486,7 @@ static bool8 ControlFlags_EventFlag_HandleCategoryInput(void)
         CloseMenu();
         return TRUE;
     }
-    gMenuCallback = sMenuActions_EventFlagCategories[input].func;
+    gMenuCallback = sMenuActions_EventFlagCategories[input].func.u8_void;
     return FALSE;
 }
 
@@ -2648,7 +2648,7 @@ static bool8 ControlFlags_VanishFlag_HandleCategoryInput(void)
         CloseMenu();
         return TRUE;
     }
-    gMenuCallback = sMenuActions_VanishFlagCategories[input].func;
+    gMenuCallback = sMenuActions_VanishFlagCategories[input].func.u8_void;
     return FALSE;
 }
 
@@ -2810,7 +2810,7 @@ static bool8 ControlFlags_TrainerFlag_HandleCategoryInput(void)
         CloseMenu();
         return TRUE;
     }
-    gMenuCallback = sMenuActions_TrainerFlagCategories[input].func;
+    gMenuCallback = sMenuActions_TrainerFlagCategories[input].func.u8_void;
     return FALSE;
 }
 
@@ -2906,7 +2906,7 @@ static bool8 ControlFlags_SysFlag_HandleCategoryInput(void)
         CloseMenu();
         return TRUE;
     }
-    gMenuCallback = sMenuActions_SysFlagCategories[input].func;
+    gMenuCallback = sMenuActions_SysFlagCategories[input].func.u8_void;
     return FALSE;
 }
 
@@ -3068,7 +3068,7 @@ static bool8 ControlFlags_FH_OBJ_HandleInput(void)
         CloseMenu();
         return TRUE;
     }
-    gMenuCallback = sMenuActions_ControlFlags_FH_OBJ[input].func;
+    gMenuCallback = sMenuActions_ControlFlags_FH_OBJ[input].func.u8_void;
     return FALSE;
 }
 
@@ -3153,7 +3153,7 @@ static bool8 ControlFlags_FH_HandleInput(void)
         CloseMenu();
         return TRUE;
     }
-    gMenuCallback = sMenuActions_ControlFlags_FH[input].func;
+    gMenuCallback = sMenuActions_ControlFlags_FH[input].func.u8_void;
     return FALSE;
 }
 
@@ -3238,7 +3238,7 @@ static bool8 ControlFlags_BallVanishFlag_HandleCategoryInput(void)
         CloseMenu();
         return TRUE;
     }
-    gMenuCallback = sMenuActions_BallVanishFlagCategories[input].func;
+    gMenuCallback = sMenuActions_BallVanishFlagCategories[input].func.u8_void;
     return FALSE;
 }
 
@@ -3361,7 +3361,7 @@ static bool8 ControlWorks_SaveWork_HandleInput(void)
         CloseMenu();
         return TRUE;
     }
-    gMenuCallback = sMenuAction_ControlWorks_SaveWork[input].func;
+    gMenuCallback = sMenuAction_ControlWorks_SaveWork[input].func.u8_void;
     return FALSE;
 }
 
@@ -3525,7 +3525,7 @@ static bool8 ControlWorks_SaveWorkPart2_HandleInput(void)
         CloseMenu();
         return TRUE;
     }
-    gMenuCallback = sMenuActions_ControlWorks_SaveWorkPart2[input].func;
+    gMenuCallback = sMenuActions_ControlWorks_SaveWorkPart2[input].func.u8_void;
     return FALSE;
 }
 
@@ -3656,7 +3656,7 @@ static bool8 ControlWorks_SysWork_HandleCategoryInput(void)
         CloseMenu();
         return TRUE;
     }
-    gMenuCallback = sMenuActions_SysWorkCategories[input].func;
+    gMenuCallback = sMenuActions_SysWorkCategories[input].func.u8_void;
     return FALSE;
 }
 
@@ -3776,7 +3776,7 @@ static bool8 ControlWorks_LocalWork_HandleCategoryInput(void)
         CloseMenu();
         return TRUE;
     }
-    gMenuCallback = sMenuActions_LocalWorkCategories[input].func;
+    gMenuCallback = sMenuActions_LocalWorkCategories[input].func.u8_void;
     return FALSE;
 }
 
@@ -3863,7 +3863,7 @@ static bool8 ControlWorks_ObjWork_HandleCategoryInput(void)
         CloseMenu();
         return TRUE;
     }
-    gMenuCallback = sMenuActions_ObjWorkCategories[input].func;
+    gMenuCallback = sMenuActions_ObjWorkCategories[input].func.u8_void;
     return FALSE;
 }
 

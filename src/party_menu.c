@@ -2502,7 +2502,7 @@ void SetPartyPopupMenuOffsets(u8 menuIndex, u8 *left, u8 *top, const struct Part
     *top = DISPLAY_TILE_HEIGHT - bottomOffset;
 }
 
-void ShowPartyPopupMenu(u8 menuIndex, const struct PartyPopupMenu *menu, const struct MenuAction2 *menuActions, u8 cursorPos)
+void ShowPartyPopupMenu(u8 menuIndex, const struct PartyPopupMenu *menu, const struct MenuAction *menuActions, u8 cursorPos)
 {
     u8 left;
     u8 top;
@@ -2524,10 +2524,10 @@ void ClosePartyPopupMenu(u8 index, const struct PartyPopupMenu *menu)
     Menu_DestroyCursor();
 }
 
-TaskFunc PartyMenuGetPopupMenuFunc(u8 menuIndex, const struct PartyPopupMenu *menus, const struct MenuAction2 *menuActions, u8 itemIndex)
+TaskFunc PartyMenuGetPopupMenuFunc(u8 menuIndex, const struct PartyPopupMenu *menus, const struct MenuAction *menuActions, u8 itemIndex)
 {
     u8 action = menus[menuIndex].items[itemIndex];
-    return menuActions[action].func;
+    return menuActions[action].func.void_u8;
 }
 
 #define tKeepOpen data[0]
