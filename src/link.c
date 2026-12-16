@@ -176,13 +176,12 @@ static const u8 sDebugMessages[7][12] =
 
 static const u8 sColorCodes[] = _("{HIGHLIGHT TRANSPARENT}{COLOR WHITE2}");
 
-const struct BlockRequest gBlockRequests[5] =
-{
-    [BLOCK_REQ_SIZE_NONE]  = {gBlockSendBuffer, 200},
-    [BLOCK_REQ_SIZE_200]   = {gBlockSendBuffer, 200},
-    [BLOCK_REQ_SIZE_100]   = {gBlockSendBuffer, 100},
-    [BLOCK_REQ_SIZE_220]   = {gBlockSendBuffer, 220},
-    [BLOCK_REQ_SIZE_40]    = {gBlockSendBuffer, 40},
+const struct BlockRequest gBlockRequests[5] = {
+    [BLOCK_REQ_SIZE_NONE] = {gBlockSendBuffer, 200},
+    [BLOCK_REQ_SIZE_200]  = {gBlockSendBuffer, 200},
+    [BLOCK_REQ_SIZE_100]  = {gBlockSendBuffer, 100},
+    [BLOCK_REQ_SIZE_220]  = {gBlockSendBuffer, 220},
+    [BLOCK_REQ_SIZE_40]   = {gBlockSendBuffer,  40}
 };
 
 static const u8 sTestString[] = _("テストな");
