@@ -1,6 +1,3 @@
-#ifndef POKERUBY_MOVEMENT_TYPE_FUNC_TABLES_H
-#define POKERUBY_MOVEMENT_TYPE_FUNC_TABLES_H
-
 u8 (*const gMovementTypeFuncs_WanderAround[])(struct ObjectEvent *, struct Sprite *) = {
     MovementType_WanderAround_Step0,
     MovementType_WanderAround_Step1,
@@ -8,7 +5,7 @@ u8 (*const gMovementTypeFuncs_WanderAround[])(struct ObjectEvent *, struct Sprit
     MovementType_WanderAround_Step3,
     MovementType_WanderAround_Step4,
     MovementType_WanderAround_Step5,
-    MovementType_WanderAround_Step6
+    MovementType_WanderAround_Step6,
 };
 
 const u8 gStandardDirections[] = {DIR_SOUTH, DIR_NORTH, DIR_WEST, DIR_EAST};
@@ -197,7 +194,7 @@ u8 (*const gMovementTypeFuncs_WalkBackAndForth[])(struct ObjectEvent *, struct S
 u8 (*const gMovementTypeFuncs_WalkSequenceUpRightLeftDown[])(struct ObjectEvent *, struct Sprite *) = {
     MovementType_WalkSequence_Step0,
     MovementType_WalkSequenceUpRightLeftDown_Step1,
-    MovementType_WalkSequence_Step2
+    MovementType_WalkSequence_Step2,
 };
 
 const u8 gUpRightLeftDownDirections[] = {DIR_NORTH, DIR_EAST, DIR_WEST, DIR_SOUTH};
@@ -205,7 +202,7 @@ const u8 gUpRightLeftDownDirections[] = {DIR_NORTH, DIR_EAST, DIR_WEST, DIR_SOUT
 u8 (*const gMovementTypeFuncs_WalkSequenceRightLeftDownUp[])(struct ObjectEvent *, struct Sprite *) = {
     MovementType_WalkSequence_Step0,
     MovementType_WalkSequenceRightLeftDownUp_Step1,
-    MovementType_WalkSequence_Step2
+    MovementType_WalkSequence_Step2,
 };
 
 const u8 gRightLeftDownUpDirections[] = {DIR_EAST, DIR_WEST, DIR_SOUTH, DIR_NORTH};
@@ -213,7 +210,7 @@ const u8 gRightLeftDownUpDirections[] = {DIR_EAST, DIR_WEST, DIR_SOUTH, DIR_NORT
 u8 (*const gMovementTypeFuncs_WalkSequenceDownUpRightLeft[])(struct ObjectEvent *, struct Sprite *) = {
     MovementType_WalkSequence_Step0,
     MovementType_WalkSequenceDownUpRightLeft_Step1,
-    MovementType_WalkSequence_Step2
+    MovementType_WalkSequence_Step2,
 };
 
 const u8 gDownUpRightLeftDirections[] = {DIR_SOUTH, DIR_NORTH, DIR_EAST, DIR_WEST};
@@ -221,7 +218,7 @@ const u8 gDownUpRightLeftDirections[] = {DIR_SOUTH, DIR_NORTH, DIR_EAST, DIR_WES
 u8 (*const gMovementTypeFuncs_WalkSequenceLeftDownUpRight[])(struct ObjectEvent *, struct Sprite *) = {
     MovementType_WalkSequence_Step0,
     MovementType_WalkSequenceLeftDownUpRight_Step1,
-    MovementType_WalkSequence_Step2
+    MovementType_WalkSequence_Step2,
 };
 
 const u8 gLeftDownUpRightDirections[] = {DIR_WEST, DIR_SOUTH, DIR_NORTH, DIR_EAST};
@@ -229,7 +226,7 @@ const u8 gLeftDownUpRightDirections[] = {DIR_WEST, DIR_SOUTH, DIR_NORTH, DIR_EAS
 u8 (*const gMovementTypeFuncs_WalkSequenceUpLeftRightDown[])(struct ObjectEvent *, struct Sprite *) = {
     MovementType_WalkSequence_Step0,
     MovementType_WalkSequenceUpLeftRightDown_Step1,
-    MovementType_WalkSequence_Step2
+    MovementType_WalkSequence_Step2,
 };
 
 const u8 gUpLeftRightDownDirections[] = {DIR_NORTH, DIR_WEST, DIR_EAST, DIR_SOUTH};
@@ -237,7 +234,7 @@ const u8 gUpLeftRightDownDirections[] = {DIR_NORTH, DIR_WEST, DIR_EAST, DIR_SOUT
 u8 (*const gMovementTypeFuncs_WalkSequenceLeftRightDownUp[])(struct ObjectEvent *, struct Sprite *) = {
     MovementType_WalkSequence_Step0,
     MovementType_WalkSequenceLeftRightDownUp_Step1,
-    MovementType_WalkSequence_Step2
+    MovementType_WalkSequence_Step2,
 };
 
 const u8 gLeftRightDownUpDirections[] = {DIR_WEST, DIR_EAST, DIR_SOUTH, DIR_NORTH};
@@ -245,13 +242,13 @@ const u8 gLeftRightDownUpDirections[] = {DIR_WEST, DIR_EAST, DIR_SOUTH, DIR_NORT
 u8 (*const gMovementTypeFuncs_WalkSequenceDownUpLeftRight[])(struct ObjectEvent *, struct Sprite *) = {
     MovementType_WalkSequence_Step0,
     MovementType_WalkSequenceDownUpLeftRight_Step1,
-    MovementType_WalkSequence_Step2
+    MovementType_WalkSequence_Step2,
 };
 
 u8 (*const gMovementTypeFuncs_WalkSequenceRightDownUpLeft[])(struct ObjectEvent *, struct Sprite *) = {
     MovementType_WalkSequence_Step0,
     MovementType_WalkSequenceRightDownUpLeft_Step1,
-    MovementType_WalkSequence_Step2
+    MovementType_WalkSequence_Step2,
 };
 
 const u8 gRightDownUpLeftDirections[] = {DIR_EAST, DIR_SOUTH, DIR_NORTH, DIR_WEST};
@@ -259,7 +256,7 @@ const u8 gRightDownUpLeftDirections[] = {DIR_EAST, DIR_SOUTH, DIR_NORTH, DIR_WES
 u8 (*const gMovementTypeFuncs_WalkSequenceLeftUpDownRight[])(struct ObjectEvent *, struct Sprite *) = {
     MovementType_WalkSequence_Step0,
     MovementType_WalkSequenceLeftUpDownRight_Step1,
-    MovementType_WalkSequence_Step2
+    MovementType_WalkSequence_Step2,
 };
 
 const u8 gLeftUpDownRightDirections[] = {DIR_WEST, DIR_NORTH, DIR_SOUTH, DIR_EAST};
@@ -267,7 +264,7 @@ const u8 gLeftUpDownRightDirections[] = {DIR_WEST, DIR_NORTH, DIR_SOUTH, DIR_EAS
 u8 (*const gMovementTypeFuncs_WalkSequenceUpDownRightLeft[])(struct ObjectEvent *, struct Sprite *) = {
     MovementType_WalkSequence_Step0,
     MovementType_WalkSequenceUpDownRightLeft_Step1,
-    MovementType_WalkSequence_Step2
+    MovementType_WalkSequence_Step2,
 };
 
 const u8 gUpDownRightLeftDirections[] = {DIR_NORTH, DIR_SOUTH, DIR_EAST, DIR_WEST};
@@ -275,7 +272,7 @@ const u8 gUpDownRightLeftDirections[] = {DIR_NORTH, DIR_SOUTH, DIR_EAST, DIR_WES
 u8 (*const gMovementTypeFuncs_WalkSequenceRightLeftUpDown[])(struct ObjectEvent *, struct Sprite *) = {
     MovementType_WalkSequence_Step0,
     MovementType_WalkSequenceRightLeftUpDown_Step1,
-    MovementType_WalkSequence_Step2
+    MovementType_WalkSequence_Step2,
 };
 
 const u8 gRightLeftUpDownDirections[] = {DIR_EAST, DIR_WEST, DIR_NORTH, DIR_SOUTH};
@@ -283,7 +280,7 @@ const u8 gRightLeftUpDownDirections[] = {DIR_EAST, DIR_WEST, DIR_NORTH, DIR_SOUT
 u8 (*const gMovementTypeFuncs_WalkSequenceDownRightLeftUp[])(struct ObjectEvent *, struct Sprite *) = {
     MovementType_WalkSequence_Step0,
     MovementType_WalkSequenceDownRightLeftUp_Step1,
-    MovementType_WalkSequence_Step2
+    MovementType_WalkSequence_Step2,
 };
 
 const u8 gDownRightLeftUpDirections[] = {DIR_SOUTH, DIR_EAST, DIR_WEST, DIR_NORTH};
@@ -291,7 +288,7 @@ const u8 gDownRightLeftUpDirections[] = {DIR_SOUTH, DIR_EAST, DIR_WEST, DIR_NORT
 u8 (*const gMovementTypeFuncs_WalkSequenceRightUpDownLeft[])(struct ObjectEvent *, struct Sprite *) = {
     MovementType_WalkSequence_Step0,
     MovementType_WalkSequenceRightUpDownLeft_Step1,
-    MovementType_WalkSequence_Step2
+    MovementType_WalkSequence_Step2,
 };
 
 const u8 gRightUpDownLeftDirections[] = {DIR_EAST, DIR_NORTH, DIR_SOUTH, DIR_WEST};
@@ -299,7 +296,7 @@ const u8 gRightUpDownLeftDirections[] = {DIR_EAST, DIR_NORTH, DIR_SOUTH, DIR_WES
 u8 (*const gMovementTypeFuncs_WalkSequenceUpDownLeftRight[])(struct ObjectEvent *, struct Sprite *) = {
     MovementType_WalkSequence_Step0,
     MovementType_WalkSequenceUpDownLeftRight_Step1,
-    MovementType_WalkSequence_Step2
+    MovementType_WalkSequence_Step2,
 };
 
 const u8 gUpDownLeftRightDirections[] = {DIR_NORTH, DIR_SOUTH, DIR_WEST, DIR_EAST};
@@ -307,7 +304,7 @@ const u8 gUpDownLeftRightDirections[] = {DIR_NORTH, DIR_SOUTH, DIR_WEST, DIR_EAS
 u8 (*const gMovementTypeFuncs_WalkSequenceLeftRightUpDown[])(struct ObjectEvent *, struct Sprite *) = {
     MovementType_WalkSequence_Step0,
     MovementType_WalkSequenceLeftRightUpDown_Step1,
-    MovementType_WalkSequence_Step2
+    MovementType_WalkSequence_Step2,
 };
 
 const u8 gLeftRightUpDownDirections[] = {DIR_WEST, DIR_EAST, DIR_NORTH, DIR_SOUTH};
@@ -315,7 +312,7 @@ const u8 gLeftRightUpDownDirections[] = {DIR_WEST, DIR_EAST, DIR_NORTH, DIR_SOUT
 u8 (*const gMovementTypeFuncs_WalkSequenceDownLeftRightUp[])(struct ObjectEvent *, struct Sprite *) = {
     MovementType_WalkSequence_Step0,
     MovementType_WalkSequenceDownLeftRightUp_Step1,
-    MovementType_WalkSequence_Step2
+    MovementType_WalkSequence_Step2,
 };
 
 const u8 gDownLeftRightUpDirections[] = {DIR_SOUTH, DIR_WEST, DIR_EAST, DIR_NORTH};
@@ -323,7 +320,7 @@ const u8 gDownLeftRightUpDirections[] = {DIR_SOUTH, DIR_WEST, DIR_EAST, DIR_NORT
 u8 (*const gMovementTypeFuncs_WalkSequenceUpLeftDownRight[])(struct ObjectEvent *, struct Sprite *) = {
     MovementType_WalkSequence_Step0,
     MovementType_WalkSequenceUpLeftDownRight_Step1,
-    MovementType_WalkSequence_Step2
+    MovementType_WalkSequence_Step2,
 };
 
 const u8 gUpLeftDownRightDirections[] = {DIR_NORTH, DIR_WEST, DIR_SOUTH, DIR_EAST};
@@ -331,7 +328,7 @@ const u8 gUpLeftDownRightDirections[] = {DIR_NORTH, DIR_WEST, DIR_SOUTH, DIR_EAS
 u8 (*const gMovementTypeFuncs_WalkSequenceDownRightUpLeft[])(struct ObjectEvent *, struct Sprite *) = {
     MovementType_WalkSequence_Step0,
     MovementType_WalkSequenceDownRightUpLeft_Step1,
-    MovementType_WalkSequence_Step2
+    MovementType_WalkSequence_Step2,
 };
 
 const u8 gDownRightUpLeftDirections[] = {DIR_SOUTH, DIR_EAST, DIR_NORTH, DIR_WEST};
@@ -339,7 +336,7 @@ const u8 gDownRightUpLeftDirections[] = {DIR_SOUTH, DIR_EAST, DIR_NORTH, DIR_WES
 u8 (*const gMovementTypeFuncs_WalkSequenceLeftDownRightUp[])(struct ObjectEvent *, struct Sprite *) = {
     MovementType_WalkSequence_Step0,
     MovementType_WalkSequenceLeftDownRightUp_Step1,
-    MovementType_WalkSequence_Step2
+    MovementType_WalkSequence_Step2,
 };
 
 const u8 gLeftDownRightUpDirections[] = {DIR_WEST, DIR_SOUTH, DIR_EAST, DIR_NORTH};
@@ -347,7 +344,7 @@ const u8 gLeftDownRightUpDirections[] = {DIR_WEST, DIR_SOUTH, DIR_EAST, DIR_NORT
 u8 (*const gMovementTypeFuncs_WalkSequenceRightUpLeftDown[])(struct ObjectEvent *, struct Sprite *) = {
     MovementType_WalkSequence_Step0,
     MovementType_WalkSequenceRightUpLeftDown_Step1,
-    MovementType_WalkSequence_Step2
+    MovementType_WalkSequence_Step2,
 };
 
 const u8 gRightUpLeftDownDirections[] = {DIR_EAST, DIR_NORTH, DIR_WEST, DIR_SOUTH};
@@ -355,7 +352,7 @@ const u8 gRightUpLeftDownDirections[] = {DIR_EAST, DIR_NORTH, DIR_WEST, DIR_SOUT
 u8 (*const gMovementTypeFuncs_WalkSequenceUpRightDownLeft[])(struct ObjectEvent *, struct Sprite *) = {
     MovementType_WalkSequence_Step0,
     MovementType_WalkSequenceUpRightDownLeft_Step1,
-    MovementType_WalkSequence_Step2
+    MovementType_WalkSequence_Step2,
 };
 
 const u8 gUpRightDownLeftDirections[] = {DIR_NORTH, DIR_EAST, DIR_SOUTH, DIR_WEST};
@@ -363,7 +360,7 @@ const u8 gUpRightDownLeftDirections[] = {DIR_NORTH, DIR_EAST, DIR_SOUTH, DIR_WES
 u8 (*const gMovementTypeFuncs_WalkSequenceDownLeftUpRight[])(struct ObjectEvent *, struct Sprite *) = {
     MovementType_WalkSequence_Step0,
     MovementType_WalkSequenceDownLeftUpRight_Step1,
-    MovementType_WalkSequence_Step2
+    MovementType_WalkSequence_Step2,
 };
 
 const u8 gDownLeftUpRightDirections[] = {DIR_SOUTH, DIR_WEST, DIR_NORTH, DIR_EAST};
@@ -371,7 +368,7 @@ const u8 gDownLeftUpRightDirections[] = {DIR_SOUTH, DIR_WEST, DIR_NORTH, DIR_EAS
 u8 (*const gMovementTypeFuncs_WalkSequenceLeftUpRightDown[])(struct ObjectEvent *, struct Sprite *) = {
     MovementType_WalkSequence_Step0,
     MovementType_WalkSequenceLeftUpRightDown_Step1,
-    MovementType_WalkSequence_Step2
+    MovementType_WalkSequence_Step2,
 };
 
 const u8 gLeftUpRightDownDirections[] = {DIR_WEST, DIR_NORTH, DIR_EAST, DIR_SOUTH};
@@ -379,7 +376,7 @@ const u8 gLeftUpRightDownDirections[] = {DIR_WEST, DIR_NORTH, DIR_EAST, DIR_SOUT
 u8 (*const gMovementTypeFuncs_WalkSequenceRightDownLeftUp[])(struct ObjectEvent *, struct Sprite *) = {
     MovementType_WalkSequence_Step0,
     MovementType_WalkSequenceRightDownLeftUp_Step1,
-    MovementType_WalkSequence_Step2
+    MovementType_WalkSequence_Step2,
 };
 
 const u8 gRightDownLeftUpDirections[] = {DIR_EAST, DIR_SOUTH, DIR_WEST, DIR_NORTH};
@@ -387,52 +384,50 @@ const u8 gRightDownLeftUpDirections[] = {DIR_EAST, DIR_SOUTH, DIR_WEST, DIR_NORT
 u8 (*const gMovementTypeFuncs_CopyPlayer[])(struct ObjectEvent *, struct Sprite *) = {
     MovementType_CopyPlayer_Step0,
     MovementType_CopyPlayer_Step1,
-    MovementType_CopyPlayer_Step2
+    MovementType_CopyPlayer_Step2,
 };
 
-u8 (*const gCopyPlayerMovementFuncs[])(struct ObjectEvent *, struct Sprite *, u8, bool8(u8)) = {
-    [COPY_MOVE_NONE] = CopyablePlayerMovement_None,
-    [COPY_MOVE_FACE] = CopyablePlayerMovement_FaceDirection,
-    [COPY_MOVE_WALK] = CopyablePlayerMovement_WalkNormal,
-    [COPY_MOVE_WALK_FAST] = CopyablePlayerMovement_WalkFast,
-    [COPY_MOVE_WALK_FASTER] = CopyablePlayerMovement_WalkFaster,
-    [COPY_MOVE_SLIDE] = CopyablePlayerMovement_Slide,
+bool8 (*const gCopyPlayerMovementFuncs[])(struct ObjectEvent *, struct Sprite *, u8, bool8(u8)) = {
+    [COPY_MOVE_NONE]          = CopyablePlayerMovement_None,
+    [COPY_MOVE_FACE]          = CopyablePlayerMovement_FaceDirection,
+    [COPY_MOVE_WALK]          = CopyablePlayerMovement_WalkNormal,
+    [COPY_MOVE_WALK_FAST]     = CopyablePlayerMovement_WalkFast,
+    [COPY_MOVE_WALK_FASTER]   = CopyablePlayerMovement_WalkFaster,
+    [COPY_MOVE_SLIDE]         = CopyablePlayerMovement_Slide,
     [COPY_MOVE_JUMP_IN_PLACE] = CopyablePlayerMovement_JumpInPlace,
-    [COPY_MOVE_JUMP] = CopyablePlayerMovement_Jump,
-    [COPY_MOVE_JUMP2] = CopyablePlayerMovement_Jump2,
-    [COPY_MOVE_EMPTY_1] = CopyablePlayerMovement_None,
-    [COPY_MOVE_EMPTY_2] = CopyablePlayerMovement_None,
+    [COPY_MOVE_JUMP]          = CopyablePlayerMovement_Jump,
+    [COPY_MOVE_JUMP2]         = CopyablePlayerMovement_Jump2,
+    [COPY_MOVE_EMPTY_1]       = CopyablePlayerMovement_None,
+    [COPY_MOVE_EMPTY_2]       = CopyablePlayerMovement_None,
 };
 
 u8 (*const gMovementTypeFuncs_CopyPlayerInGrass[])(struct ObjectEvent *, struct Sprite *) = {
     MovementType_CopyPlayer_Step0,
     MovementType_CopyPlayerInGrass_Step1,
-    MovementType_CopyPlayer_Step2
+    MovementType_CopyPlayer_Step2,
 };
 
 u8 (*const gMovementTypeFuncs_Buried[])(struct ObjectEvent *, struct Sprite *) = {
-    MovementType_Buried_Step0
+    MovementType_Buried_Step0,
 };
 
 u8 (*const gMovementTypeFuncs_WalkInPlace[])(struct ObjectEvent *, struct Sprite *) = {
     MovementType_WalkInPlace_Step0,
-    MovementType_MoveInPlace_Step1
+    MovementType_MoveInPlace_Step1,
 };
 
 u8 (*const gMovementTypeFuncs_JogInPlace[])(struct ObjectEvent *, struct Sprite *) = {
     MovementType_JogInPlace_Step0,
-    MovementType_MoveInPlace_Step1
+    MovementType_MoveInPlace_Step1,
 };
 
 u8 (*const gMovementTypeFuncs_RunInPlace[])(struct ObjectEvent *, struct Sprite *) = {
     MovementType_RunInPlace_Step0,
-    MovementType_MoveInPlace_Step1
+    MovementType_MoveInPlace_Step1,
 };
 
 u8 (*const gMovementTypeFuncs_Invisible[])(struct ObjectEvent *, struct Sprite *) = {
     MovementType_Invisible_Step0,
     MovementType_Invisible_Step1,
-    MovementType_Invisible_Step2
+    MovementType_Invisible_Step2,
 };
-
-#endif //POKERUBY_MOVEMENT_TYPE_FUNC_TABLES_H

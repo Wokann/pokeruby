@@ -1,6 +1,3 @@
-#ifndef POKERUBY_OBJECT_EVENT_GFX_H
-#define POKERUBY_OBJECT_EVENT_GFX_H
-
 const u32 gObjectEventPic_BrendanNormal[] = INCGFX_U32("graphics/object_events/pics/people/brendan/walking.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u32 gObjectEventPic_BrendanRunning[] = INCGFX_U32("graphics/object_events/pics/people/brendan/running.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPal_Brendan[] = INCGFX_U16("graphics/object_events/palettes/brendan.pal", ".gbapal");
@@ -288,7 +285,7 @@ const u32 gFieldEffectObjectPic_ShadowSmall[] = INCGFX_U32("graphics/field_effec
 const u32 gFieldEffectObjectPic_ShadowMedium[] = INCGFX_U32("graphics/field_effects/pics/shadow_medium.png", ".4bpp");
 const u32 gFieldEffectObjectPic_ShadowLarge[] = INCGFX_U32("graphics/field_effects/pics/shadow_large.png", ".4bpp");
 const u32 gFieldEffectObjectPic_ShadowExtraLarge[] = INCGFX_U32("graphics/field_effects/pics/shadow_extra_large.png", ".4bpp");
-const u32 filler_8368A08[0x48] = {};
+static const u32 sFiller[0x48] = {};
 const u8 gFieldEffectPic_CutGrass[] = INCGFX_U8("graphics/field_effects/pics/cut_grass.png", ".4bpp");
 const u32 gFieldEffectPic_CutGrass_Copy[] = INCGFX_U32("graphics/field_effects/pics/cut_grass.png", ".4bpp");
 const u16 gFieldEffectPal_CutGrass[] = INCGFX_U16("graphics/field_effects/palettes/cut_grass.pal", ".gbapal");
@@ -327,6 +324,3 @@ const u32 gFieldEffectObjectPic_Bubbles[] = INCGFX_U32("graphics/field_effects/p
 const u32 gFieldEffectObjectPic_SmallSparkle[] = INCGFX_U32("graphics/field_effects/pics/small_sparkle.png", ".4bpp", "-mwidth 2 -mheight 2");
 const u16 gFieldEffectPal_SmallSparkle[] = INCGFX_U16("graphics/field_effects/palettes/small_sparkle.pal", ".gbapal");
 const u32 gFieldEffectObjectPic_Bird[] = INCGFX_U32("graphics/field_effects/pics/bird.png", ".4bpp");
-
-
-#endif //POKERUBY_OBJECT_EVENT_GFX_H

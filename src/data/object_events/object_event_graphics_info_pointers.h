@@ -1,6 +1,3 @@
-#ifndef POKERUBY_OBJECT_EVENT_GRAPHICS_INFO_POINTERS_H
-#define POKERUBY_OBJECT_EVENT_GRAPHICS_INFO_POINTERS_H
-
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_BrendanNormal;
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_BrendanMachBike;
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_BrendanSurfing;
@@ -440,5 +437,3 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_LINK_BRENDAN] =              &gObjectEventGraphicsInfo_LinkBrendan,
     [OBJ_EVENT_GFX_LINK_MAY] =                  &gObjectEventGraphicsInfo_LinkMay
 };
-
-#endif //POKERUBY_OBJECT_EVENT_GRAPHICS_INFO_POINTERS_H
