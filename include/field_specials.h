@@ -6,17 +6,6 @@
 extern bool8 gBikeCyclingChallenge;
 extern u8 gBikeCollisions;
 
-struct ElevatorMenu {
-    u8 floorTextId;
-    s8 mapGroup;
-    s8 mapNum;
-    u8 unused;
-};
-
-extern u8 gScrollableMultichoice_NumItems;
-extern u8 gScrollableMultichoice_ItemIndex;
-extern u8 gScrollableMultichoice_ScrollArrowFlags;
-
 extern const u8 gFanClubMemberIds_Gain[NUM_TRAINER_FAN_CLUB_MEMBERS];
 extern const u8 gFanClubMemberIds_Lose[NUM_TRAINER_FAN_CLUB_MEMBERS];
 
