@@ -11,8 +11,7 @@ BattleTower_Lobby_OnResume:: @ 8160293
 	end
 
 BattleTower_Lobby_EventScript_RefreshShieldAwardMan:: @ 816029C
-	setvar VAR_0x8004, BATTLE_TOWER_FUNC_UPDATE_BEST_STREAK_STAT
-	special SetBattleTowerProperty
+	tower_set BATTLE_TOWER_FUNC_UPDATE_BEST_STREAK_STAT
 	goto_if_set FLAG_RECEIVED_GOLD_SHIELD, BattleTower_Lobby_EventScript_HideShieldAwardMan
 	goto_if_set FLAG_RECEIVED_SILVER_SHIELD, BattleTower_Lobby_EventScript_TryShowGoldShieldAwardMan
 	specialvar VAR_0x8007, GetBestBattleTowerStreak
@@ -73,8 +72,7 @@ BattleTower_Lobby_EventScript_WonChallenge:: @ 8160342
 	faceplayer
 	message BattleTower_Lobby_Text_CongratsBeatenSeven
 	waitmessage
-	setvar VAR_0x8004, BATTLE_TOWER_FUNC_CHALLENGE_STATUS
-	special BattleTowerUtil
+	tower_get BATTLE_TOWER_FUNC_CHALLENGE_STATUS
 	compare VAR_RESULT, BATTLE_TOWER_CHALLENGE_STATUS_PRIZE_BAG_FULL
 	goto_if_eq BattleTower_Lobby_EventScript_HandleChallengeRecordAndPrize
 	special AwardBattleTowerRibbons
@@ -86,14 +84,12 @@ BattleTower_Lobby_EventScript_WonChallenge:: @ 8160342
 	msgbox BattleTower_Lobby_Text_PutRibbonOnMons, MSGBOX_DEFAULT
 
 BattleTower_Lobby_EventScript_HandleChallengeRecordAndPrize:: @ 816037D
-	setvar VAR_0x8004, BATTLE_TOWER_FUNC_SKIP_PROGRESS_SAVE
-	special BattleTowerUtil
+	tower_get BATTLE_TOWER_FUNC_SKIP_PROGRESS_SAVE
 	compare VAR_RESULT, 1
 	goto_if_eq BattleTower_Lobby_EventScript_GiveChallengePrize
 	message BattleTower_Lobby_Text_RecordWillBeSaved
 	waitmessage
-	setvar VAR_0x8004, BATTLE_TOWER_FUNC_SAVE_WIN_STREAK
-	special SetBattleTowerProperty
+	tower_set BATTLE_TOWER_FUNC_SAVE_WIN_STREAK
 	special DetermineBattleTowerPrize
 	setvar VAR_0x8004, BATTLE_TOWER_SAVE_KEEP_STATUS
 	special SaveBattleTowerProgress
@@ -101,9 +97,7 @@ BattleTower_Lobby_EventScript_HandleChallengeRecordAndPrize:: @ 816037D
 	waitse
 
 BattleTower_Lobby_EventScript_GiveChallengePrize:: @ 81603AD
-	setvar VAR_0x8004, BATTLE_TOWER_FUNC_CHALLENGE_STATUS
-	setvar VAR_0x8005, BATTLE_TOWER_CHALLENGE_STATUS_BETWEEN_CHALLENGES
-	special SetBattleTowerProperty
+	tower_set BATTLE_TOWER_FUNC_CHALLENGE_STATUS, BATTLE_TOWER_CHALLENGE_STATUS_BETWEEN_CHALLENGES
 	message BattleTower_Lobby_Text_EarnedFabulousPrize
 	waitmessage
 	special GiveBattleTowerPrize
@@ -113,8 +107,7 @@ BattleTower_Lobby_EventScript_GiveChallengePrize:: @ 81603AD
 	waitmessage
 	playfanfare MUS_OBTAIN_ITEM
 	waitfanfare
-	setvar VAR_0x8004, BATTLE_TOWER_FUNC_GET_WIN_STREAK
-	special BattleTowerUtil
+	tower_get BATTLE_TOWER_FUNC_GET_WIN_STREAK
 	goto_if_ne VAR_RESULT, 49, BattleTower_Lobby_EventScript_LookForwardToChallenge
 	msgbox BattleTower_Lobby_Text_AboutToFace50thTrainer, MSGBOX_DEFAULT
 
@@ -140,8 +133,7 @@ BattleTower_Lobby_EventScript_LostChallenge:: @ 8160419
 	waitmessage
 	message BattleTower_Lobby_Text_RecordWillBeSaved
 	waitmessage
-	setvar VAR_0x8004, BATTLE_TOWER_FUNC_SAVE_WIN_STREAK
-	special SetBattleTowerProperty
+	tower_set BATTLE_TOWER_FUNC_SAVE_WIN_STREAK
 	setvar VAR_0x8004, BATTLE_TOWER_CHALLENGE_STATUS_INACTIVE
 	special SaveBattleTowerProgress
 	playse SE_SAVE
@@ -164,9 +156,7 @@ BattleTower_Lobby_EventScript_ResumeChallenge:: @ 816044B
 	special SaveBattleTowerProgress
 	playse SE_SAVE
 	waitse
-	setvar VAR_0x8004, BATTLE_TOWER_FUNC_SKIP_PROGRESS_SAVE
-	setvar VAR_0x8005, 0
-	special SetBattleTowerProperty
+	tower_set BATTLE_TOWER_FUNC_SKIP_PROGRESS_SAVE, 0
 	setvar VAR_TEMP_CHALLENGE_STATUS, 5
 	special SavePlayerParty
 	special SetBattleTowerParty
@@ -180,8 +170,7 @@ BattleTower_Lobby_EventScript_ResumeChallenge:: @ 816044B
 BattleTower_Lobby_EventScript_SinglesAttendant:: @ 816049E
 	lock
 	faceplayer
-	setvar VAR_0x8004, BATTLE_TOWER_FUNC_CHALLENGE_STATUS
-	special BattleTowerUtil
+	tower_get BATTLE_TOWER_FUNC_CHALLENGE_STATUS
 	compare VAR_RESULT, BATTLE_TOWER_CHALLENGE_STATUS_PRIZE_BAG_FULL
 	goto_if_eq BattleTower_Lobby_EventScript_WonChallenge
 	special SavePlayerParty
@@ -221,17 +210,11 @@ BattleTower_Lobby_EventScript_TryEnterSinglesChallenge:: @ 81604FA
 	case MULTI_B_PRESSED, BattleTower_Lobby_EventScript_LoadPartyCancelChallenge
 
 BattleTower_Lobby_EventScript_SaveBeforeSinglesChallenge:: @ 8160587
-	setvar VAR_0x8004, BATTLE_TOWER_FUNC_SAVE_PARTY
-	special SetBattleTowerProperty
+	tower_set BATTLE_TOWER_FUNC_SAVE_PARTY
 	setvar VAR_TEMP_CHALLENGE_STATUS, 0
-	setvar VAR_0x8004, BATTLE_TOWER_FUNC_RESET_STREAK
-	special SetBattleTowerProperty
-	setvar VAR_0x8004, BATTLE_TOWER_FUNC_CHALLENGE_STATUS
-	setvar VAR_0x8005, BATTLE_TOWER_CHALLENGE_STATUS_IN_PROGRESS
-	special SetBattleTowerProperty
-	setvar VAR_0x8004, BATTLE_TOWER_FUNC_SKIP_PROGRESS_SAVE
-	setvar VAR_0x8005, 0
-	special SetBattleTowerProperty
+	tower_set BATTLE_TOWER_FUNC_RESET_STREAK
+	tower_set BATTLE_TOWER_FUNC_CHALLENGE_STATUS, BATTLE_TOWER_CHALLENGE_STATUS_IN_PROGRESS
+	tower_set BATTLE_TOWER_FUNC_SKIP_PROGRESS_SAVE, 0
 	special LoadPlayerParty
 	closemessage
 	delay 2
@@ -268,8 +251,7 @@ BattleTower_Lobby_EventScript_NotEnoughValidMonsLv100Singles:: @ 8160635
 	goto BattleTower_Lobby_EventScript_EndCancelChallenge
 
 BattleTower_Lobby_EventScript_CancelChallengeSaveFailed:: @ 8160642
-	setvar VAR_0x8004, BATTLE_TOWER_FUNC_RESTORE_CHALLENGE_STATUS
-	special SetBattleTowerProperty
+	tower_set BATTLE_TOWER_FUNC_RESTORE_CHALLENGE_STATUS
 	goto BattleTower_Lobby_EventScript_CancelChallenge
 
 BattleTower_Lobby_EventScript_LoadPartyCancelChallenge:: @ 816064F
@@ -277,8 +259,7 @@ BattleTower_Lobby_EventScript_LoadPartyCancelChallenge:: @ 816064F
 
 BattleTower_Lobby_EventScript_CancelChallenge:: @ 8160652
 	msgbox BattleTower_Lobby_Text_LookForwardToAnotherChallenge, MSGBOX_DEFAULT
-	setvar VAR_0x8004, BATTLE_TOWER_FUNC_RESET_STREAK
-	special SetBattleTowerProperty
+	tower_set BATTLE_TOWER_FUNC_RESET_STREAK
 
 BattleTower_Lobby_EventScript_EndCancelChallenge:: @ 8160662
 	release
