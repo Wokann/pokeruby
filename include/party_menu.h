@@ -103,7 +103,7 @@ void PartyMenuEraseMsgBoxAndFrame(void);
 void CreatePartyMenuMonIcon(u8 taskId, u8 monIndex, u8 menuType, struct Pokemon *pokemon);
 void TryCreatePartyMenuMonIcon(u8 taskId, u8 monIndex, struct Pokemon *pokemon);
 u8 *GetMonNickname(struct Pokemon *mon, u8 *dest);
-u8 DisplayPartyMenuMessage(const u8 *message, bool8 keepOpen);
+u8 DisplayPartyMenuMessage(const u8 *str, bool8 keepOpen);
 void SetPartyMenuItemUseContext(u8 taskId, u16 itemId, TaskFunc callback);
 void Task_UpdateHeldItemSpriteAndResumeParent(u8 taskId);
 void DisplayGiveHeldItemMessage(u8 monIndex, u16 item, bool8 keepOpen);

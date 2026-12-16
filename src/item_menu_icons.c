@@ -209,9 +209,9 @@ static void LoadBerryGfx(u8 berryId)
     }
 }
 
-u8 CreateBerryTagSprite(u8 berryId, s16 x, s16 y)
+u8 CreateBerryTagSprite(u8 id, s16 x, s16 y)
 {
-    LoadBerryGfx(berryId);
+    LoadBerryGfx(id);
     return CreateSprite(&sBerryPicSpriteTemplate, x, y, 0);
 }
 

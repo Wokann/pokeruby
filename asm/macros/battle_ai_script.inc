@@ -302,7 +302,6 @@
 	.4byte \param2
 	.endm
 
-	@ BUG: Each matching party member advances the script pointer before the jump is read.
 	.macro if_status_not_in_party battler:req, status1:req, param2:req
 	.byte 0x35
 	.byte \battler

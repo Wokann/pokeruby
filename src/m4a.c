@@ -1727,9 +1727,9 @@ void SetPokemonCryRelease(u8 val)
     gPokemonCrySong.releaseValue = val;
 }
 
-void SetPokemonCryProgress(u32 sampleOffset)
+void SetPokemonCryProgress(u32 val)
 {
-    gPokemonCrySong.sampleOffset = sampleOffset;
+    gPokemonCrySong.sampleOffset = val;
 }
 
 bool32 IsPokemonCryPlaying(struct MusicPlayerInfo *mplayInfo)

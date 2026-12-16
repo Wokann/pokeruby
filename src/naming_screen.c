@@ -107,7 +107,7 @@ struct NamingScreenData
  /*0x34*/ const struct NamingScreenTemplate *template;
  /*0x38*/ u8 *destBuffer;
  /*0x3C*/ u16 keyRepeatStartDelayCopy;
- /*0x3E*/ u16 speciesOrPlayerGender;
+ /*0x3E*/ u16 monSpecies;
  /*0x40*/ u16 monGender;
  /*0x44*/ u32 monPersonality;
  /*0x48*/ MainCallback returnCallback;
@@ -238,9 +238,9 @@ static void CopyBackgroundTilemapToVram();
 static void NamingScreen_Dummy(u8, u8);
 static void PrintKeyboardKeys(u8);
 
-void DoNamingScreen(u8 templateNum, u8 *destBuffer, u16 speciesOrPlayerGender, u16 monGender, u32 monPersonality, MainCallback returnCallback)
+void DoNamingScreen(u8 templateNum, u8 *destBuffer, u16 monSpecies, u16 monGender, u32 monPersonality, MainCallback returnCallback)
 {
-    StoreNamingScreenParameters(templateNum, destBuffer, speciesOrPlayerGender, monGender, monPersonality, returnCallback);
+    StoreNamingScreenParameters(templateNum, destBuffer, monSpecies, monGender, monPersonality, returnCallback);
     SetMainCallback2(CB2_LoadNamingScreen);
 }
 
@@ -308,21 +308,21 @@ static void VBlankCB_NamingScreen(void)
 }
 
 #define tNamingScreenTemplateNum data[0]
-#define tNamingScreenSpeciesOrPlayerGender data[1]
+#define tNamingScreenMonSpecies data[1]
 #define tNamingScreenMonGender data[2]
 #define tNamingScreenMonPersonalityHigh data[3]
 #define tNamingScreenMonPersonalityLow data[4]
 #define tNamingScreenDestBuffer data[5]
 #define tNamingScreenReturnCallback data[7]
 
-static void StoreNamingScreenParameters(u8 templateNum, u8 *destBuffer, u16 speciesOrPlayerGender, u16 monGender, u32 monPersonality, MainCallback returnCallback)
+static void StoreNamingScreenParameters(u8 templateNum, u8 *destBuffer, u16 monSpecies, u16 monGender, u32 monPersonality, MainCallback returnCallback)
 {
     struct Task *task;
 
     //Create a task that does nothing, and use it as a temporary space to store parameters
     task = &gTasks[CreateTask(Task_NamingScreenParameterPlaceholder, 0xFF)];
     task->tNamingScreenTemplateNum = templateNum;
-    task->tNamingScreenSpeciesOrPlayerGender = speciesOrPlayerGender;
+    task->tNamingScreenMonSpecies = monSpecies;
     task->tNamingScreenMonGender = monGender;
     task->tNamingScreenMonPersonalityHigh = monPersonality >> 16;
     task->tNamingScreenMonPersonalityLow = monPersonality;
@@ -338,7 +338,7 @@ static void GetNamingScreenParameters(void)
     taskId = FindTaskIdByFunc(Task_NamingScreenParameterPlaceholder);
     task = &gTasks[taskId];
     sNamingScreen->templateNum = task->tNamingScreenTemplateNum;
-    sNamingScreen->speciesOrPlayerGender = task->tNamingScreenSpeciesOrPlayerGender;
+    sNamingScreen->monSpecies = task->tNamingScreenMonSpecies;
     sNamingScreen->monGender = task->tNamingScreenMonGender;
     sNamingScreen->monPersonality = (task->tNamingScreenMonPersonalityHigh << 16) | (u16)task->tNamingScreenMonPersonalityLow;
     LoadWordFromTwoHalfwords(&task->tNamingScreenDestBuffer, (u32 *)&sNamingScreen->destBuffer);
@@ -347,7 +347,7 @@ static void GetNamingScreenParameters(void)
 }
 
 #undef tNamingScreenTemplateNum
-#undef tNamingScreenSpeciesOrPlayerGender
+#undef tNamingScreenMonSpecies
 #undef tNamingScreenMonGender
 #undef tNamingScreenMonPersonalityHigh
 #undef tNamingScreenMonPersonalityLow
@@ -1482,7 +1482,7 @@ static void NamingScreen_CreatePlayerIcon(void)
     u8 rivalGfxId;
     u8 spriteId;
 
-    rivalGfxId = GetRivalAvatarGraphicsIdByStateIdAndGender(PLAYER_AVATAR_STATE_NORMAL, sNamingScreen->speciesOrPlayerGender);
+    rivalGfxId = GetRivalAvatarGraphicsIdByStateIdAndGender(PLAYER_AVATAR_STATE_NORMAL, sNamingScreen->monSpecies);
     spriteId = CreateObjectGraphicsSprite(rivalGfxId, SpriteCallbackDummy, 0x38, 0x18, 0);
     gSprites[spriteId].oam.priority = 3;
     StartSpriteAnim(&gSprites[spriteId], ANIM_STD_GO_SOUTH);
@@ -1502,7 +1502,7 @@ static void NamingScreen_CreateMonIcon(void)
     u8 spriteId;
 
     LoadMonIconPalettes();
-    spriteId = CreateMonIcon(sNamingScreen->speciesOrPlayerGender, SpriteCallbackDummy, 0x34, 0x18, 0, sNamingScreen->monPersonality);
+    spriteId = CreateMonIcon(sNamingScreen->monSpecies, SpriteCallbackDummy, 0x34, 0x18, 0, sNamingScreen->monPersonality);
     gSprites[spriteId].oam.priority = 3;
 }
 
@@ -2007,7 +2007,7 @@ static void DummyTextEntryTitlePreparation(void)
 
 static void BufferSpeciesNameForTitle(void)
 {
-    StringCopy(gStringVar1, gSpeciesNames[(s16)sNamingScreen->speciesOrPlayerGender]);
+    StringCopy(gStringVar1, gSpeciesNames[(s16)sNamingScreen->monSpecies]);
 }
 
 static void DummyGenderIcon(void)

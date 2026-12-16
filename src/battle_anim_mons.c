@@ -274,7 +274,7 @@ u8 GetBattlerElevation(u8 battler, u16 species)
     return ret;
 }
 
-u8 GetBattlerSpriteFinal_Y(u8 battler, u16 species, bool8 applyPicOffset)
+u8 GetBattlerSpriteFinal_Y(u8 battler, u16 species, bool8 a3)
 {
     u16 offset;
     u8 y;
@@ -289,7 +289,7 @@ u8 GetBattlerSpriteFinal_Y(u8 battler, u16 species, bool8 applyPicOffset)
         offset -= GetBattlerElevation(battler, species);
     }
     y = offset + sBattlerCoords[IS_DOUBLE_BATTLE()][GetBattlerPosition(battler)].y;
-    if (applyPicOffset)
+    if (a3)
     {
         if (GetBattlerSide(battler) == B_SIDE_PLAYER)
             y += 8;

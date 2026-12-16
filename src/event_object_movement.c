@@ -1481,7 +1481,7 @@ u8 SpawnSpecialObjectEvent(struct ObjectEventTemplate *objectEventTemplate)
     return TrySpawnObjectEventTemplate(objectEventTemplate, gSaveBlock1.location.mapNum, gSaveBlock1.location.mapGroup, cameraX, cameraY);
 }
 
-u8 SpawnSpecialObjectEventParameterized(u8 graphicsId, u8 movementType, u8 localId, s16 x, s16 y, u8 elevation)
+u8 SpawnSpecialObjectEventParameterized(u8 graphicsId, u8 movementBehavior, u8 localId, s16 x, s16 y, u8 elevation)
 {
     struct ObjectEventTemplate objectEventTemplate;
 
@@ -1493,7 +1493,7 @@ u8 SpawnSpecialObjectEventParameterized(u8 graphicsId, u8 movementType, u8 local
     objectEventTemplate.x = x;
     objectEventTemplate.y = y;
     objectEventTemplate.elevation = elevation;
-    objectEventTemplate.movementType = movementType;
+    objectEventTemplate.movementType = movementBehavior;
     objectEventTemplate.movementRangeX = 0;
     objectEventTemplate.movementRangeY = 0;
     objectEventTemplate.trainerType = TRAINER_TYPE_NONE;
@@ -1601,7 +1601,7 @@ u8 CreateVirtualObject(u8 graphicsId, u8 virtualObjId, s16 x, s16 y, u8 elevatio
     return spriteId;
 }
 
-void TrySpawnObjectEvents(s16 cameraDeltaX, s16 cameraDeltaY)
+void TrySpawnObjectEvents(s16 cameraX, s16 cameraY)
 {
     u8 i;
 
@@ -1621,7 +1621,7 @@ void TrySpawnObjectEvents(s16 cameraDeltaX, s16 cameraDeltaY)
 
             if (top <= npcY && bottom >= npcY && left <= npcX && right >= npcX
              && !FlagGet(template->flagId))
-                TrySpawnObjectEventTemplate(template, gSaveBlock1.location.mapNum, gSaveBlock1.location.mapGroup, cameraDeltaX, cameraDeltaY);
+                TrySpawnObjectEventTemplate(template, gSaveBlock1.location.mapNum, gSaveBlock1.location.mapGroup, cameraX, cameraY);
         }
     }
 }
@@ -2164,10 +2164,10 @@ static bool8 ObjectEventDoesElevationMatch(struct ObjectEvent *objectEvent, u8 e
     return TRUE;
 }
 
-void UpdateObjectEventsForCameraUpdate(s16 cameraDeltaX, s16 cameraDeltaY)
+void UpdateObjectEventsForCameraUpdate(s16 x, s16 y)
 {
     UpdateObjectEventCoordsForCameraUpdate();
-    TrySpawnObjectEvents(cameraDeltaX, cameraDeltaY);
+    TrySpawnObjectEvents(x, y);
     RemoveObjectEventsOutsideView();
 }
 

@@ -5,7 +5,7 @@
 
 // temporary vars
 // The first 0x10 vars are temporary--they are cleared every time a map is loaded.
-#define TEMP_VARS_START            VARS_START
+#define TEMP_VARS_START            0x4000
 #define VAR_TEMP_0                 (TEMP_VARS_START + 0x0)
 #define VAR_TEMP_1                 (TEMP_VARS_START + 0x1)
 #define VAR_TEMP_2                 (TEMP_VARS_START + 0x2)

@@ -232,7 +232,7 @@ u8 SmokescreenImpact(s16 x, s16 y, bool8 persist);
 // battle_anim_normal.c
 u32 UnpackSelectedBattlePalettes(s16 selector);
 
-u8 GetBattlerSpriteFinal_Y(u8 battler, u16 species, bool8 applyPicOffset);
+u8 GetBattlerSpriteFinal_Y(u8 battler, u16 species, bool8 a3);
 
 extern const struct OamData gOamData_AffineOff_ObjNormal_8x16;
 extern const struct OamData gOamData_AffineNormal_ObjBlend_16x16;

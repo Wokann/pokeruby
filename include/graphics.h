@@ -2443,7 +2443,7 @@ extern const u32 gMonBackPic_DoubleQuestionMark[];
 extern const u32 gMonPalette_DoubleQuestionMark[];
 extern const u32 gMonShinyPalette_DoubleQuestionMark[];
 extern const u32 gMonStillFrontPic_DoubleQuestionMark[];
-extern const u16 gMonIconPalettes[][PLTT_SIZE_4BPP / sizeof(u16)];
+extern const u16 gMonIconPalettes[][16];
 
 // trainer sprites
 extern const u32 gTrainerFrontPic_Hiker[];
@@ -2939,9 +2939,9 @@ extern const u32 gShopMenuMoney_Gfx[];
 extern const u32 gBattleInterface_BallStatusBarGfx[];
 extern const u16 gBattleInterface_BallStatusBarPal[];
 extern const u16 gBattleInterface_BallDisplayPal[];
-extern const u8 gHealthboxElementsGfxTable[][TILE_SIZE_4BPP];
+extern const u8 gHealthboxElementsGfxTable[][32];
 
-extern const u16 gNamingScreenMenu_Pal[6][PLTT_SIZE_4BPP / sizeof(u16)];
+extern const u16 gNamingScreenMenu_Pal[6][16];
 extern const u8 gNamingScreenMenu_Gfx[];
 extern const u8 gNamingScreenBackground_Tilemap[];
 extern const u16 gNamingScreenKeyboardUpper_Tilemap[];

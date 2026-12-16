@@ -131,12 +131,12 @@ void TextWindow_DrawStdFrame(struct Window *win, u8 left, u8 top, u8 right, u8 b
 }
 
 // Returns the tile data and palette for the specified frame type
-const struct TilesPal *GetWindowFrameTilesPal(u8 frameType)
+const struct TilesPal *GetWindowFrameTilesPal(u8 id)
 {
-    if (frameType >= WINDOW_FRAMES_COUNT)
+    if (id >= WINDOW_FRAMES_COUNT)
         return &sWindowFrames[0];
     else
-        return &sWindowFrames[frameType];
+        return &sWindowFrames[id];
 }
 
 static void LoadTextWindowTiles(u8 frameType, void *dest)

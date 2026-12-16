@@ -273,33 +273,33 @@ const u16 gBattleInterface_BallStatusBarPal[] = INCGFX_U16("graphics/battle_inte
 const u16 gBattleInterface_BallDisplayPal[] = INCGFX_U16("graphics/battle_interface/ball_display.png", ".gbapal");
 
 #if GERMAN
-const u8 gHealthboxElementsGfxTable[][TILE_SIZE_4BPP] = INCBIN_U8("graphics/battle_interface/german/hpbar.4bpp",
-                                                                  "graphics/battle_interface/expbar.4bpp",
-                                                                  "graphics/battle_interface/german/status.4bpp",
-                                                                  "graphics/battle_interface/misc.4bpp",
-                                                                  "graphics/battle_interface/hpbar_anim.4bpp",
-                                                                  "graphics/battle_interface/misc_frameend.4bpp",
-                                                                  "graphics/battle_interface/ball_display.4bpp",
-                                                                  "graphics/battle_interface/ball_caught_indicator.4bpp",
-                                                                  "graphics/battle_interface/german/status2.4bpp",
-                                                                  "graphics/battle_interface/german/status3.4bpp",
-                                                                  "graphics/battle_interface/german/status4.4bpp",
-                                                                  "graphics/battle_interface/healthbox_doubles_frameend.4bpp",
-                                                                  "graphics/battle_interface/healthbox_doubles_frameend_bar.4bpp");
+const u8 gHealthboxElementsGfxTable[][32] = INCBIN_U8("graphics/battle_interface/german/hpbar.4bpp",
+                                                  "graphics/battle_interface/expbar.4bpp",
+                                                  "graphics/battle_interface/german/status.4bpp",
+                                                  "graphics/battle_interface/misc.4bpp",
+                                                  "graphics/battle_interface/hpbar_anim.4bpp",
+                                                  "graphics/battle_interface/misc_frameend.4bpp",
+                                                  "graphics/battle_interface/ball_display.4bpp",
+                                                  "graphics/battle_interface/ball_caught_indicator.4bpp",
+                                                  "graphics/battle_interface/german/status2.4bpp", // these three duplicate sets of graphics are for the opponent/partner Pokémon
+                                                  "graphics/battle_interface/german/status3.4bpp",
+                                                  "graphics/battle_interface/german/status4.4bpp",
+                                                  "graphics/battle_interface/healthbox_doubles_frameend.4bpp",
+                                                  "graphics/battle_interface/healthbox_doubles_frameend_bar.4bpp");
 #else
-const u8 gHealthboxElementsGfxTable[][TILE_SIZE_4BPP] = INCBIN_U8("graphics/battle_interface/hpbar.4bpp",
-                                                                  "graphics/battle_interface/expbar.4bpp",
-                                                                  "graphics/battle_interface/status.4bpp",
-                                                                  "graphics/battle_interface/misc.4bpp",
-                                                                  "graphics/battle_interface/hpbar_anim.4bpp",
-                                                                  "graphics/battle_interface/misc_frameend.4bpp",
-                                                                  "graphics/battle_interface/ball_display.4bpp",
-                                                                  "graphics/battle_interface/ball_caught_indicator.4bpp",
-                                                                  "graphics/battle_interface/status2.4bpp",
-                                                                  "graphics/battle_interface/status3.4bpp",
-                                                                  "graphics/battle_interface/status4.4bpp",
-                                                                  "graphics/battle_interface/healthbox_doubles_frameend.4bpp",
-                                                                  "graphics/battle_interface/healthbox_doubles_frameend_bar.4bpp");
+const u8 gHealthboxElementsGfxTable[][32] = INCBIN_U8("graphics/battle_interface/hpbar.4bpp",
+                                                  "graphics/battle_interface/expbar.4bpp",
+                                                  "graphics/battle_interface/status.4bpp",
+                                                  "graphics/battle_interface/misc.4bpp",
+                                                  "graphics/battle_interface/hpbar_anim.4bpp",
+                                                  "graphics/battle_interface/misc_frameend.4bpp",
+                                                  "graphics/battle_interface/ball_display.4bpp",
+                                                  "graphics/battle_interface/ball_caught_indicator.4bpp",
+                                                  "graphics/battle_interface/status2.4bpp", // these three duplicate sets of graphics are for the opponent/partner Pokémon
+                                                  "graphics/battle_interface/status3.4bpp",
+                                                  "graphics/battle_interface/status4.4bpp",
+                                                  "graphics/battle_interface/healthbox_doubles_frameend.4bpp",
+                                                  "graphics/battle_interface/healthbox_doubles_frameend_bar.4bpp");
 #endif
 
 const u32 gBattleAnimSpriteGfx_FurySwipes[] = INCGFX_U32("graphics/battle_anims/sprites/fury_swipes.png", ".4bpp.lz");
@@ -1001,7 +1001,7 @@ const u8 gNamingScreenMenu_Gfx[] = INCGFX_U8("graphics/naming_screen/german/menu
 const u8 gNamingScreenMenu_Gfx[] = INCGFX_U8("graphics/naming_screen/menu.png", ".4bpp");
 #endif
 
-const u16 gNamingScreenMenu_Pal[][PLTT_SIZE_4BPP / sizeof(u16)] =
+const u16 gNamingScreenMenu_Pal[6][16] =
 {
     INCGFX_U16("graphics/naming_screen/menu.pal", ".gbapal"),
     INCGFX_U16("graphics/naming_screen/page_swap_lower.pal", ".gbapal"),
@@ -1201,7 +1201,7 @@ const u32 gTilesetTiles_General[] = INCGFX_U32("data/tilesets/primary/general/ge
 #else
 const u32 gTilesetTiles_General[] = INCGFX_U32("data/tilesets/primary/general/tiles.png", ".4bpp.lz");
 #endif
-const u16 gTilesetPalettes_General[][PLTT_SIZE_4BPP / sizeof(u16)] =
+const u16 gTilesetPalettes_General[][16] =
 {
     INCGFX_U16("data/tilesets/primary/general/palettes/00.pal", ".gbapal"),
     INCGFX_U16("data/tilesets/primary/general/palettes/01.pal", ".gbapal"),
@@ -1254,7 +1254,7 @@ const u8 gContestResultsTitleWords_Tilemap[] = INCBIN_U8("graphics/contest/resul
 #endif
 const u16 gMonMarkingsMenu_Pal[] = INCGFX_U16("graphics/interface/mon_markings_menu.pal", ".gbapal");
 
-const u16 gMonIconPalettes[][PLTT_SIZE_4BPP / sizeof(u16)] =
+const u16 gMonIconPalettes[][16] =
 {
     INCGFX_U16("graphics/pokemon/icon_palettes/icon_palette_0.pal", ".gbapal"),
     INCGFX_U16("graphics/pokemon/icon_palettes/icon_palette_1.pal", ".gbapal"),

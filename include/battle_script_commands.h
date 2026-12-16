@@ -4,7 +4,7 @@
 #include "constants/battle_script_commands.h"
 
 // Argument for 'clear' in HandleBattleWindow
-#define WINDOW_CLEAR TRUE
+#define WINDOW_CLEAR (1 << 0)
 
 // Arguments for 'xStart, yStart, xEnd, yEnd' in HandleBattleWindow
 #define YESNOBOX_X_Y 24, 8, 29, 13

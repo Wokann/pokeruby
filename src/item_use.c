@@ -285,11 +285,11 @@ static void ItemUseOnFieldCB_Rod(u8 taskId)
     DestroyTask(taskId);
 }
 
-void ItemUseOutOfBattle_Itemfinder(u8 taskId)
+void ItemUseOutOfBattle_Itemfinder(u8 var)
 {
     IncrementGameStat(GAME_STAT_USED_ITEMFINDER);
     gItemUseOnFieldCB = ItemUseOnFieldCB_Itemfinder;
-    SetUpItemUseOnFieldCallback(taskId);
+    SetUpItemUseOnFieldCallback(var);
 }
 
 static void ItemUseOnFieldCB_Itemfinder(u8 taskId)

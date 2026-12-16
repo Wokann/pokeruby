@@ -117,7 +117,7 @@ COMMON_DATA bool8 gLinkErrorOccurred = 0;
 COMMON_DATA u32 gLinkDebugFlags = 0;
 COMMON_DATA bool8 gRemoteLinkPlayersNotReceived[MAX_LINK_PLAYERS] = {0};
 struct LinkPlayer gLinkPlayers[MAX_LINK_PLAYERS];
-COMMON_DATA bool8 gBlockReceivedStatus[MAX_LINK_PLAYERS] = {0};
+COMMON_DATA u8 gBlockReceivedStatus[MAX_LINK_PLAYERS] = {0};
 COMMON_DATA u16 gLinkHeldKeys = 0;
 u16 sTimeOutCounter;
 struct LinkPlayer gLocalLinkPlayer;
@@ -130,8 +130,8 @@ COMMON_DATA bool8 gReadyToExitStandby[MAX_LINK_PLAYERS] = {0};
 u16 gLinkType;
 COMMON_DATA bool8 gReadyToCloseLink[MAX_LINK_PLAYERS] = {0};
 u16 gBlockRecvBuffer[MAX_LINK_PLAYERS][BLOCK_BUFFER_SIZE / sizeof(u16)];
-COMMON_DATA bool8 gSuppressLinkErrorMessage = 0;
-COMMON_DATA u8 gSavedLinkPlayerCount = 0;
+COMMON_DATA u8 gSuppressLinkErrorMessage = 0;
+COMMON_DATA bool8 gSavedLinkPlayerCount = 0;
 COMMON_DATA u16 gSendCmd[CMD_LENGTH] = {0};
 COMMON_DATA u8 gSavedMultiplayerId = 0;
 COMMON_DATA bool8 gReceivedRemoteLinkPlayers = 0;
@@ -761,9 +761,9 @@ bool8 IsLinkPlayerDataExchangeComplete(void)
     return isComplete;
 }
 
-u32 GetLinkPlayerTrainerId(u8 multiplayerId)
+u32 GetLinkPlayerTrainerId(u8 who)
 {
-    return gLinkPlayers[multiplayerId].trainerId;
+    return gLinkPlayers[who].trainerId;
 }
 
 void ResetLinkPlayers(void)
@@ -923,10 +923,10 @@ void ResetBlockReceivedFlags(void)
         gBlockReceivedStatus[i] = FALSE;
 }
 
-void ResetBlockReceivedFlag(u8 multiplayerId)
+void ResetBlockReceivedFlag(u8 who)
 {
-    if (gBlockReceivedStatus[multiplayerId])
-        gBlockReceivedStatus[multiplayerId] = FALSE;
+    if (gBlockReceivedStatus[who])
+        gBlockReceivedStatus[who] = FALSE;
 }
 
 void CheckShouldAdvanceLinkState(void)

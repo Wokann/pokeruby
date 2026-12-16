@@ -3,7 +3,7 @@
 
 #include "constants/tv.h"
 
-extern struct ItemSlot gMartPurchaseHistory[SMARTSHOPPER_NUM_ITEMS];
+extern struct ItemSlot gMartPurchaseHistory[3];
 
 void CreatePokemartMenu(const u16 *itemsForSale);
 void CreateDecorationShop1Menu(const u16 *itemsForSale);
