@@ -1,6 +1,178 @@
 #ifndef GUARD_POKEMON_STORAGE_SYSTEM_INTERNAL_H
 #define GUARD_POKEMON_STORAGE_SYSTEM_INTERNAL_H
 
+#include "pokemon_storage_system.h"
+struct PokemonStorageSystemFunc
+{
+    u8 (*func)(void);
+    s8 area;
+};
+
+struct StorageMenu {
+    const u8 *text;
+    int textId;
+};
+
+struct TilemapRectOp {
+    const u8 *src;
+    u8 *dest;
+    u16 size;
+    u16 height;
+    void (*func)(struct TilemapRectOp *data);
+};
+
+struct TilemapRectQueue {
+    struct TilemapRectOp *data;
+    u8 numActive;
+    u8 max;
+};
+
+struct PokemonStorageSystemData {
+    void (*callback)(void);
+    u8 state;
+    u8 boxOption;
+    u8 screenChangeType;
+    u8 scrollBackgroundTimer;
+    u16 bg3_Y;
+    u16 bg3_X;
+    struct PCScreenEffectStruct pcScreenEffect;
+    struct TilemapRectQueue tilemapRectQueue;
+    struct TilemapRectOp tilemapRectOps[8];
+    u8 partyMenuTilemapBuffer[0x800];
+    u16 partyMenuTilemapSourceY;
+    u16 partyMenuY;
+    u8 partyMenuUnused2;
+    u8 partyMenuMoveTimer;
+    u8 showPartyMenuState;
+    bool8 closeBoxFlashing;
+    u8 closeBoxFlashTimer;
+    bool8 closeBoxFlashState;
+    s16 newCurrBoxId;
+    u16 bg2_X;
+    u16 scrollSpeed;
+    u16 scrollTimer;
+    bool8 wallpaperOffset;
+    u8 scrollToBoxIdUnused;
+    u16 scrollUnused2;
+    u16 scrollDirectionUnused;
+    u16 scrollUnused3;
+    u16 scrollUnused4;
+    u16 scrollDirectionUnused2;
+    u16 scrollUnused5;
+    u16 scrollUnused6;
+    u8 boxTitleTiles[0x400];
+    u8 boxTitleCycleId;
+    u16 boxTitlePal[PLTT_SIZE_4BPP / sizeof(u16)];
+    u16 boxTitlePalOffset;
+    u16 boxTitleAltPalOffset;
+    struct Sprite *curBoxTitleSprites[2];
+    struct Sprite *nextBoxTitleSprites[2];
+    struct Sprite *arrowSprites[2];
+    u32 wallpaperPalBits;
+    u8 filler_0d0c[0x50];
+    u16 unkUnused1;
+    s16 wallpaperSetId;
+    s16 wallpaperId;
+    u16 wallpaperTilemap[20 * 18];
+    u8 wallpaperChangeState;
+    struct Sprite *movingMonSprite;
+    struct Sprite *partySprites[PARTY_SIZE]; // party
+    struct Sprite *boxMonsSprites[IN_BOX_COUNT]; // box
+    struct Sprite **shiftMonSpritePtr;
+    struct Sprite **releaseMonSpritePtr;
+    u16 numIconsPerSpecies[MAX_MON_ICONS];
+    u16 iconSpeciesList[MAX_MON_ICONS];
+    u8 shiftTimer;
+    u8 numPartyToCompact;
+    u16 iconScrollDistance;
+    s16 iconScrollPos;
+    s16 iconScrollSpeed;
+    u16 iconScrollNumIncoming;
+    u8 iconScrollCurColumn;
+    s8 iconScrollDirection;
+    u8 iconScrollState;
+    u8 iconScrollToBoxId;
+    u8 filler_117e[2];
+    struct StorageMenu menuItems[6];
+    u8 filler_11b0[8];
+    u8 menuItemsCount;
+    u8 menuWidth;
+    u16 menuLeft;
+    u16 menuTop;
+    u8 filler_11be;
+    struct Sprite *cursorSprite;
+    struct Sprite *cursorShadowSprite;
+    s32 cursorNewX;
+    s32 cursorNewY;
+    s32 cursorSpeedX;
+    s32 cursorSpeedY;
+    s16 cursorTargetX;
+    s16 cursorTargetY;
+    u16 cursorMoveSteps;
+    s8 cursorVerticalWrap;
+    s8 cursorHorizontalWrap;
+    u8 newCursorArea;
+    u8 newCursorPosition;
+    s8 cursorPrevHorizPos;
+    u8 cursorFlipTimer;
+    u8 cursorPalNums[4];
+    const u32 *displayMonPalette;
+    u32 displayMonPersonality;
+    u16 displayMonSpecies;
+    u16 displayMonItemId;
+    u8 filler_11f4[2];
+    bool8 setMosaic;
+    u8 displayMonMarkings;
+    u8 displayMonLevel;
+    bool8 displayMonIsEgg;
+    u8 displayMonName[0x15];
+    u8 displayMonNameText[0x25];
+    u8 displayMonSpeciesName[0x25];
+    u8 displayMonGenderLvlText[0x21];
+    u8 displayMonItemName[0x2a];
+    bool8 (*monPlaceChangeFunc)(void);
+    u8 monPlaceChangeState;
+    u8 shiftBoxId;
+    struct Sprite *markingComboSprite;
+    struct Sprite *waveformSprites[2];
+    u16 *markingComboTilesPtr;
+    struct MonMarkingsMenu markMenu;
+    struct ChooseBoxMenu chooseBoxMenu;
+    struct Pokemon movingMon;
+    struct Pokemon tempMon;
+    u8 canReleaseMon;
+    bool8 releaseStatusResolved;
+    u8 restrictedReleaseSurf;
+    u8 restrictedReleaseDive;
+    s8 releaseCheckBoxId;
+    s8 releaseCheckBoxPos;
+    s8 releaseBoxId;
+    s8 releaseBoxPos;
+    u16 releaseCheckState;
+    u16 restrictedMoveList[3];
+    u8 summaryMaxPos;
+    u8 summaryStartPos;
+    u8 summaryScreenMode;
+    union {
+        struct Pokemon *mon;
+        struct BoxPokemon *box;
+    } summaryMon;
+    u8 messageText[18];
+    u8 messageTextBoundary[62];
+    u8 releaseMonName[0x16];
+    u16 displayMonPalOffset;
+    u16 *displayMonTilePtr;
+    struct Sprite *displayMonSprite;
+    u16 displayMonPalBuffer[PLTT_SIZE_4BPP / sizeof(u16)];
+    u8 filler_2724[0x60];
+    u8 tileBuffer[MON_PIC_SIZE];
+    u8 filler_2f84[0x1800];
+    u8 unusedBuffer[MON_PIC_SIZE];
+};
+
+extern struct PokemonStorageSystemData *const gPokemonStorageSystemPtr;
+void TilemapRectQueue_Init(struct TilemapRectQueue *queue, struct TilemapRectOp *data, u8 max);
+
 #include "constants/pokemon_icon.h"
 
 enum {

@@ -29,6 +29,13 @@ enum {
 };
 
 enum {
+    CURSOR_AREA_IN_BOX,
+    CURSOR_AREA_IN_PARTY,
+    CURSOR_AREA_BOX_TITLE,
+    CURSOR_AREA_BUTTONS, // Party Pokémon and Close Box
+};
+
+enum {
     RELEASE_ANIM_RELEASE,
     RELEASE_ANIM_CAME_BACK,
 };

@@ -29,6 +29,10 @@
 #include "mail.h"
 #include "naming_screen.h"
 
+// Special box ids for the choose box menu
+#define BOXID_NONE_CHOSEN 200
+#define BOXID_CANCELED    201
+
 static void CreateMainMenu(u8 whichMenu);
 static void ChooseBoxMenu_CreateSprites(u8 curBox);
 static void ChooseBoxMenu_DestroySprites(void);
@@ -49,11 +53,15 @@ enum {
 static EWRAM_DATA u8 sPreviousBoxOption = OPTION_WITHDRAW;
 static EWRAM_DATA struct ChooseBoxMenu *sChooseBoxMenu = NULL;
 
-static const struct PSS_MenuStringPtrs sMainMenuTexts[OPTIONS_COUNT] = {
-    [OPTION_WITHDRAW] = {gText_WithdrawPokemon, gText_WithdrawMonDescription},
-    [OPTION_DEPOSIT] = {gText_DepositPokemon,  gText_DepositMonDescription},
-    [OPTION_MOVE_MONS] = {gText_MovePokemon,     gText_MoveMonDescription},
-    [OPTION_EXIT] = {gText_SeeYa,        gText_SeeYaDescription}
+struct {
+    const u8 *text;
+    const u8 *desc;
+} static const sMainMenuTexts[OPTIONS_COUNT] =
+{
+    [OPTION_WITHDRAW]   = {gText_WithdrawPokemon, gText_WithdrawMonDescription},
+    [OPTION_DEPOSIT]    = {gText_DepositPokemon,  gText_DepositMonDescription},
+    [OPTION_MOVE_MONS]  = {gText_MovePokemon,     gText_MoveMonDescription},
+    [OPTION_EXIT]       = {gText_SeeYa,           gText_SeeYaDescription}
 };
 
 #if DEBUG
