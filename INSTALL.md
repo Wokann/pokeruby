@@ -1,131 +1,182 @@
-# Prerequisites
+# Instructions
 
-| Linux | macOS | Windows 10 (build 18917+) | Windows 10 (1709+) | Windows Vista, 7, 8, 8.1, and 10 (1507, 1511, 1607, and 1703)
-| ----- | ----- | ------------------------- | ------------------ | ---------------------------------------------------------
-| none | [Xcode Command Line Tools package][xcode] | [Windows Subsystem for Linux 2][wsl2] | [Windows Subsystem for Linux][wsl] | MSYS2 (see below)
+These instructions explain how to set up the tools required to build **pokeruby**.
+Ruby and Sapphire use the same checkout, including German and Debug builds.
+For matching ROMs, install the host tools and ARM binutils first, then build
+and install agbcc. The [README](README.md) lists the supported ROMs and checksums.
 
-[xcode]: https://developer.apple.com/library/archive/technotes/tn2339/_index.html#//apple_ref/doc/uid/DTS40014588-CH1-DOWNLOADING_COMMAND_LINE_TOOLS_IS_NOT_AVAILABLE_IN_XCODE_FOR_MACOS_10_9__HOW_CAN_I_INSTALL_THEM_ON_MY_MACHINE_
-[wsl2]: https://docs.microsoft.com/windows/wsl/wsl2-install
-[wsl]: https://docs.microsoft.com/windows/wsl/install-win10
+## Windows
 
-The [prerelease version of the Linux subsystem](https://docs.microsoft.com/windows/wsl/install-legacy) available in the 1607 and 1703 releases of Windows 10 is obsolete so consider uninstalling it.
+### Windows 10/11 (WSL)
 
-Make sure that the `build-essential`, `git`, and `libpng-dev` packages are installed. The `build-essential` package includes the `make`, `gcc-core`, and `g++` packages so they do not have to be obtained separately. MSYS2 does not include `libpng-dev` so it must be built from source.
+Open an Ubuntu terminal and follow the [Debian/Ubuntu instructions](#debianubuntu-based-distributions).
+Keep both repositories in the Linux filesystem, for example under `~/decomps`.
+Run all build commands in the same environment.
 
-On Linux and Mac OS X, using `(dkp-)pacman`, install `gba-dev`. This will give you devkitARM and all its extensions.
+### Windows (MSYS2 or Cygwin)
 
-Install the **devkitARM** toolchain of [devkitPro](https://devkitpro.org/wiki/Getting_Started) and add its environment variables. For Windows versions without the Linux subsystem, the devkitPro [graphical installer](https://github.com/devkitPro/installer/releases) includes a preconfigured MSYS2 environment, thus the steps below are not required.
+Install devkitARM with the GBA development tools. In your chosen shell, install
+Git, GNU Make, GCC, G++, pkg-config, and the development headers and libraries
+for libpng and zlib. Check that `arm-none-eabi-as` and `arm-none-eabi-ld`
+are on your PATH. Continue with [Installation](#installation).
 
-	export DEVKITPRO=/opt/devkitpro
-	echo "export DEVKITPRO=$DEVKITPRO" >> ~/.bashrc
-	export DEVKITARM=$DEVKITPRO/devkitARM
-	echo "export DEVKITARM=$DEVKITARM" >> ~/.bashrc
+<details>
+<summary>Switching terminals</summary>
 
-### Platform-specific notes
-#### Mac OS X
-It is highly recommended that you use the [Homebrew](https://brew.sh) package manager. Suggested packages include `gcc`, `libpng`, `coreutils`, `git`, `make`, and `md5sha1sum`. Note that `make` will be aliased as `gmake` in Terminal, and `gcc` as `gcc-${VM}` where `${VM}` is the GCC major version (currently 9).
+Host executables built for one environment may not run in another.
+Rebuild agbcc in the new environment and reinstall it into pokeruby.
+Run `make clean-tools` in pokeruby before the next build.
+</details>
 
-# Installation
+## macOS
 
-To set up the repository:
+Install the Xcode Command Line Tools and devkitARM. The Makefile uses
+`arm-none-eabi-cpp` on macOS. With Homebrew, install the host dependencies:
 
-	git clone https://github.com/pret/pokeruby
-	git clone https://github.com/pret/agbcc
+```bash
+brew install git make libpng pkg-config
+```
 
-	cd ./agbcc
-	./build.sh
-	./install.sh ../pokeruby
+Use `gmake` for GNU Make if necessary. Continue with [Installation](#installation).
 
-	cd ../pokeruby
+## Linux
 
-To build Pokémon Ruby:
+### Debian/Ubuntu-based distributions
 
-	make ruby
+```bash
+sudo apt update
+sudo apt install build-essential binutils-arm-none-eabi git libpng-dev pkg-config
+```
 
-To build Pokémon Sapphire:
+### Arch Linux
 
-    make sapphire
+```bash
+sudo pacman -S base-devel arm-none-eabi-binutils arm-none-eabi-newlib git libpng pkgconf
+```
 
-The above two commands will build the English v1.0 version of the respective title. To build the 1.1 and 1.2 revisions, use the appropriate `_rev` target. For example, to build Ruby 1.2, run:
+### NixOS
 
-    make ruby_rev2
+```bash
+nix-shell -p pkgsCross.arm-embedded.stdenv.cc git pkg-config libpng
+```
 
-To also build debug targets (only v1.0 is currently supported), run either of the following:
+### Other distributions
 
-    make ruby_debug
-    make sapphire_debug
+Install Bash, Git, GNU Make, GCC, G++, ARM binutils (`arm-none-eabi-`),
+pkg-config, libpng and zlib development files, and `sha1sum` or `shasum`.
+On OpenBSD use `gmake` instead of `make`.
 
-To build one ROM and verify its SHA-1, prefix the target with `compare_`.
-For example, to check English Sapphire 1.2, run:
+## Installation
 
-    make -j16 compare_sapphire_rev2
+1. Start in the directory containing your pokeruby checkout. If you already
+   have this branch, keep it. To clone this branch, run:
 
-To check all 14 matching builds, run:
+   ```bash
+   git clone -b sync-name-from-pokeemerald-2 https://github.com/Wokann/pokeruby.git
+   ```
 
-    make -j16 compare_all
+2. Install agbcc into pokeruby. If you do not already have agbcc, run:
 
-The equivalent shell command is `./compare.sh -j16`. The configurations
-run in sequence and each build can use parallel jobs. The first failed
-build or checksum stops the check.
+   ```bash
+   git clone https://github.com/pret/agbcc
+   cd agbcc
+   ./build.sh
+   ./install.sh ../pokeruby
+   cd ..
+   ```
 
-## Notes
+   If you already built agbcc in the same environment, run only the install
+   step from the agbcc directory. The compiler is installed in
+   `pokeruby/tools/agbcc`. It is not a Git submodule.
 
-* If the base tools are not found on macOS in new Terminal sessions after the first successful build, run `echo "if [ -f ~/.bashrc ]; then . ~/.bashrc; fi" >> ~/.bash_profile` once to prevent the issue from occurring again. Verify that the `devkitarm-rules` package is installed as well; if not, install it by running `sudo dkp-pacman -S devkitarm-rules`.
+## Build pokeruby
 
-* If the repository was previously set up using Cygwin, delete the `.exe` files in the subfolders of the `tools` folder except for `agbcc` and try building again. [Learn the differences between MSYS2 and Cygwin.](https://github.com/msys2/msys2/wiki/How-does-MSYS2-differ-from-Cygwin)
+```bash
+cd pokeruby
+make
+```
 
-## German ROMs
+The default build produces **pokeruby.gba** (English Ruby 1.0).
+Make builds the host tools and generates the required data automatically.
+To build a specific ROM, pass one target from the table to `make`.
 
-English is the default. German builds use the same checkout and select
-their own texts, graphics and maps. No setup or restore step is needed.
+| Language | Release | Ruby | Sapphire |
+| --- | --- | --- | --- |
+| English | 1.0 | `ruby` | `sapphire` |
+| English | 1.1 | `ruby_rev1` | `sapphire_rev1` |
+| English | 1.2 | `ruby_rev2` | `sapphire_rev2` |
+| English | Debug | `ruby_debug` | `sapphire_debug` |
+| German | 1.0 | `ruby_de` | `sapphire_de` |
+| German | 1.1 | `ruby_de_rev1` | `sapphire_de_rev1` |
+| German | Debug | `ruby_de_debug` | `sapphire_de_debug` |
 
-    make ruby_de
-    make sapphire_de
-    make ruby_de_rev1
-    make sapphire_de_rev1
-    make ruby_de_debug
-    make sapphire_de_debug
+For example, to build German Sapphire 1.1, run:
 
-Use the corresponding compare target to build and verify a ROM, for
-example `make -j16 compare_ruby_de`. You can switch directly back to an English
-target such as `make -j16 compare_ruby`.
+```bash
+make sapphire_de_rev1
+```
+
+You can switch directly between English and German targets. No Git operations
+or language setup scripts are required. Build one configuration at a time
+because the targets share some generated files.
+
+# Building guidance
 
 ## Parallel builds
 
-See [the GNU docs](https://www.gnu.org/software/make/manual/html_node/Parallel.html) and [this Stack Exchange thread](https://unix.stackexchange.com/questions/208568) for more information.
+```bash
+make -j$(nproc) ruby
+```
 
-To speed up building, run:
+On macOS, use `sysctl -n hw.ncpu` instead of `nproc`.
 
-	make -j$(nproc)
+## Compare ROM to the original
 
-`nproc` is not available on macOS. The alternative is `sysctl -n hw.ncpu` ([relevant Stack Overflow thread](https://stackoverflow.com/questions/1715580)).
+```bash
+make compare
+```
+
+A matching default build ends with:
+
+```text
+pokeruby.gba: OK
+```
+
+Prefix any target in the table with `compare_` to build and verify that ROM
+in one step. For example:
+
+```bash
+make -j16 compare_sapphire_de_rev1
+```
+
+To verify all 14 matching ROMs, run `make -j16 compare_all` or
+`./compare.sh -j16`. The configurations run in sequence and each build can
+use parallel jobs. The first failure stops the check.
 
 ## Building without dependency scanning
 
-If only `.c` or `.s` files were changed, turn off the dependency scanning temporarily. Changes to any other files will be ignored and the build will either fail or not reflect those changes.
+Use `make NODEP=1` only when changes are confined to existing C or assembly
+sources. Changes to headers, included files and assets may be missed.
 
-	make NODEP=1
+## devkitARM's C compiler
 
-## Building with devkitARM's C compiler
+With devkitARM installed, run `make modern` to build with
+`arm-none-eabi-gcc`. This build is not intended to match the original ROM.
 
-This project supports the `arm-none-eabi-gcc` compiler included with devkitARM. To build this target, simply run:
+### Other toolchains
 
-	make modern
+To use another toolchain, point `TOOLCHAIN` at the directory containing
+its `bin` subdirectory:
 
-## Building with other toolchains
+```bash
+make TOOLCHAIN="/path/to/toolchain/here"
+```
 
-To build using a toolchain other than devkitARM, override the `TOOLCHAIN` environment variable with the path to your toolchain, which must contain the subdirectory `bin`.
+For the modern build the toolchain also needs `lib`, `include` and
+`arm-none-eabi` subdirectories.
 
-	make TOOLCHAIN="/path/to/toolchain/here"
+### Debug information
 
-The following is an example:
-
-	make TOOLCHAIN="/usr/local/arm-none-eabi"
-
-To compile the `modern` target with this toolchain, the subdirectories `lib`, `include`, and `arm-none-eabi` must also be present.
-
-## Debug information
-
-The default AGBCC build includes debugging information in the ELF file.
-For example, `make ruby` writes `pokeruby.elf`. The `_debug` targets select
-the debug version of the game and have their own ROM checksums.
+The default agbcc build includes debug information in **pokeruby.elf**.
+The `_debug` targets select the debug versions of the games, each with
+its own ROM checksum.
