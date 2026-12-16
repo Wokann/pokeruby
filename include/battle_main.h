@@ -8,6 +8,12 @@ struct TrainerMoney
     u8 baseMoney;
 };
 
+struct StatusFlagString
+{
+    const u8 *flag;
+    const u8 *ptr;
+};
+
 struct MultiPartnerMenuPokemon
 {
     /*0x00*/ u16 species;
@@ -36,6 +42,8 @@ struct Sprite;
 #define TYPE_MUL_NORMAL             10
 #define TYPE_MUL_SUPER_EFFECTIVE    20
 
+#define SOUND_MOVES_END 0xFFFF
+
 // special type table Ids
 #define TYPE_FORESIGHT  0xFE
 #define TYPE_ENDTABLE   0xFF
@@ -54,6 +62,12 @@ void EndBounceEffect(u8 battler, u8 which);
 void SwitchInClearSetData(void);
 void FaintClearSetData(void);
 void BattleTurnPassed(void);
+void HandleEndTurn_ContinueBattle(void);
+void HandleEndTurn_BattleWon(void);
+void HandleEndTurn_BattleLost(void);
+void HandleEndTurn_RanFromBattle(void);
+void HandleEndTurn_FinishBattle(void);
+void HandleEndTurn_MonFled(void);
 u8 IsRunningFromBattleImpossible(void);
 void SwitchPartyOrder(u8 battler);
 void SwapTurnOrder(u8 id1, u8 id2);
@@ -88,6 +102,14 @@ extern const u8 gTypeNames[][TYPE_NAME_LENGTH + 1];
 extern const struct TrainerMoney gTrainerMoneyTable[];
 extern const u8 gAbilityNames[][ABILITY_NAME_LENGTH + 1];
 extern const u8 *const gAbilityDescriptionPointers[];
+
+extern void (* const gTurnActionsFuncsTable[])(void);
+extern void (* const gEndTurnFuncsTable[])(void);
+extern const u8 gPkblToEscapeFactor[][3];
+extern const u8 gGoNearCounterToCatchFactor[];
+extern const u8 gGoNearCounterToEscapeFactor[];
+extern const u16 gSoundMovesTable[];
+extern const struct StatusFlagString gStatusConditionStringsTable[7]; // status flag/text
 
 extern const u8 gStatusConditionString_PoisonJpn[];
 extern const u8 gStatusConditionString_SleepJpn[];

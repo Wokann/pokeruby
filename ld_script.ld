@@ -386,6 +386,7 @@ SECTIONS {
         src/data.o(.rodata);
         src/battle_bg.o(.rodata);
         data/btl_attrs.o(.rodata);
+        src/battle_main_data.o(.rodata);
         src/battle_script_commands.o(.rodata);
         src/battle_controller_player.o(.rodata);
         src/battle_anim_smokescreen.o(.rodata);

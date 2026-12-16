@@ -1905,14 +1905,6 @@ static const u8 sText_EmptyStatus[] = {EOS, EOS, EOS, EOS, EOS, EOS, EOS, EOS}; 
 
 static EWRAM_DATA u8 sBattlerAbilities[MAX_BATTLERS_COUNT] = {0};
 
-struct StatusFlagString
-{
-    u8* flag;
-    u8* ptr;
-};
-
-extern const struct StatusFlagString gStatusConditionStringsTable[7]; // status flag/text
-
 // Ruby reuses this EWRAM pointer outside battles; retain its linked identity.
 extern struct BattleMsgData* gSelectedOrderFromParty;
 #define gBattleMsgDataPtr gSelectedOrderFromParty
