@@ -1,6 +1,7 @@
 #ifndef GUARD_CONSTANTS_EVENT_OBJECTS_H
 #define GUARD_CONSTANTS_EVENT_OBJECTS_H
 
+#include "constants/global.h"
 #include "constants/map_event_ids.h"
 
 #define OBJ_EVENT_GFX_BRENDAN_NORMAL               0
@@ -222,13 +223,14 @@
 #define OBJ_EVENT_GFX_LINK_BRENDAN               216
 #define OBJ_EVENT_GFX_LINK_MAY                   217
 
+// IDs 218-239 fall back to OBJ_EVENT_GFX_NINJA_BOY. Dynamic IDs start at 240.
 #define NUM_OBJ_EVENT_GFX                        218
 
 // These are dynamic object gfx ids.
 // They correspond with the values of the VAR_OBJ_GFX_ID_X vars.
 // More info about them in include/constants/vars.h
-#define OBJ_EVENT_GFX_VARS                       240
-#define OBJ_EVENT_GFX_VAR_0  (OBJ_EVENT_GFX_VARS + 0x0)
+#define OBJ_EVENT_GFX_VARS   240
+#define OBJ_EVENT_GFX_VAR_0  (OBJ_EVENT_GFX_VARS + 0x0) // 240
 #define OBJ_EVENT_GFX_VAR_1  (OBJ_EVENT_GFX_VARS + 0x1)
 #define OBJ_EVENT_GFX_VAR_2  (OBJ_EVENT_GFX_VARS + 0x2)
 #define OBJ_EVENT_GFX_VAR_3  (OBJ_EVENT_GFX_VARS + 0x3)
@@ -260,11 +262,11 @@
 // Each object event template gets an ID that can be used to refer to it in scripts and elsewhere.
 // This is referred to as the "local id" (and it's really just 1 + its index in the templates array).
 // There are a few special IDs reserved for objects that don't have templates in the map data -- one for the player
-// in regular offline play, five for linked players while playing Berry Blender, and one for an invisible object that
+// in regular offline play, four for linked players while playing Berry Blender, and one for an invisible object that
 // can be spawned for the camera to track instead of the player. Additionally, the value 0 is reserved as an "empty" indicator.
 #define LOCALID_NONE                         0
 #define LOCALID_CAMERA                     127
-#define LOCALID_BERRY_BLENDER_PLAYER_END   240
+#define LOCALID_BERRY_BLENDER_PLAYER_END   240 // This will use 4 (MAX_LINK_PLAYERS) IDs ending at 240, i.e. 237-240
 #define LOCALID_PLAYER                     255
 
 #endif  // GUARD_CONSTANTS_EVENT_OBJECTS_H

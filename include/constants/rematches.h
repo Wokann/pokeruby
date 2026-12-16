@@ -1,8 +1,6 @@
 #ifndef GUARD_REMATCHES_H
 #define GUARD_REMATCHES_H
 
-#define REMATCH_TABLE_ENTRIES 56
-
 // Indices into gRematchTable in the original Ruby/Sapphire order.
 enum {
     REMATCH_ROSE,
@@ -61,6 +59,7 @@ enum {
     REMATCH_TRENT,
     REMATCH_LOIS_AND_HAL,
     REMATCH_WALLY_VR,
+    REMATCH_TABLE_ENTRIES // The total number of rematch entries. Must be last in enum
 };
 
 #endif // GUARD_REMATCHES_H
