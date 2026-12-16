@@ -1213,7 +1213,7 @@ Common_EventScript_PlayerHandedOverTheItem:: @ 81A067F
 	message gText_PlayerHandedOverTheItem
 	waitmessage
 	waitfanfare
-	removeitem VAR_0x8004, 1
+	removeitem VAR_0x8004
 	return
 
 	.include "data/scripts/elite_four.inc"
