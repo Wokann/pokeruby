@@ -369,9 +369,9 @@ void ShowBattleTowerRecords(void)
 {
     u16 i;
     Menu_DrawStdWindowFrame(3, 1, 27, 17);
-    MenuPrint_Centered(gOtherText_BattleTowerResults, 3, 2, 0xC8);
+    MenuPrint_Centered(gText_BattleTowerResults, 3, 2, 0xC8);
     Menu_PrintText(gText_Lv502, 5, 6);
-    Menu_PrintText(gOtherText_Lv100, 5, 12);
+    Menu_PrintText(gText_Lv1002, 5, 12);
     for (i = 5; i < 26; i++)
     {
         Menu_PrintChar(CHAR_HYPHEN, i, 10);
