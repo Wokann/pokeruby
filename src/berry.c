@@ -1197,7 +1197,7 @@ static bool32 BerryTreeGrow(struct BerryTree *tree)
     return TRUE;
 }
 
-void BerryTreeTimeUpdate(s32 minutesPassed)
+void BerryTreeTimeUpdate(s32 minutes)
 {
     int i;
     struct BerryTree *tree;
@@ -1208,36 +1208,26 @@ void BerryTreeTimeUpdate(s32 minutesPassed)
 
         if (tree->berry != BERRY_NONE && tree->stage != BERRY_STAGE_NO_BERRY && tree->stopGrowth == FALSE)
         {
-            // the player has waited too long to water the berry. Reset the tree. This is because
-            // if the berry state is not in the unwatered state, the tree will grow anyway despite this
-            // check, which means BerryTreeGrow will handle the regrow process for this, removing the
-            // need for this check. This only handles the unwatered soil state.
-            if (minutesPassed >= GetStageDurationByBerryType(tree->berry) * 71)
+            // A planted tree lasts at most 8 stage durations plus 9 regrowth cycles of 7.
+            if (minutes >= GetStageDurationByBerryType(tree->berry) * 71)
             {
                 *tree = gBlankBerryTree;
             }
             else
             {
-                // because time is altered below, perhaps they thought it was unsafe to change it, even
-                // though that is not how passed arguments behave.
-                s32 time = minutesPassed;
+                // Each tree advances independently over the same elapsed time.
+                s32 time = minutes;
 
                 while (time != 0)
                 {
                     if (tree->minutesUntilNextStage > time)
                     {
-                        // its been X minutes since the last berry update, so update
-                        // minutesUntilNextStage appropriately to match the time offset
-                        // that has passed since the update.
                         tree->minutesUntilNextStage -= time;
                         break;
                     }
-                    // perform the subtraction the other way around to get the number of minutes since
-                    // the inferred stage update that occured, since minutesUntilNextStage is <= time.
-                    // we may need this variable to simulate multiple berry cycles in the while loop.
                     time -= tree->minutesUntilNextStage;
-                    tree->minutesUntilNextStage = GetStageDurationByBerryType(tree->berry); // since the tree was inferred to update, set the new minutesUntilNextStage.
-                    if (BerryTreeGrow(tree) == FALSE)
+                    tree->minutesUntilNextStage = GetStageDurationByBerryType(tree->berry);
+                    if (!BerryTreeGrow(tree))
                         break;
                     if (tree->stage == BERRY_STAGE_BERRIES)
                         tree->minutesUntilNextStage *= 4;
@@ -1456,7 +1446,7 @@ static const u8 sText_DebugBerryTreeStopGrowthLabel[] = _("\nHOOK:");
 static const u8 sText_DebugBerryTreeWateredFlagsLabel[] = _("\nWBIT:");
 static const u8 sText_DebugBerryTreeWateredContinuationLabel[] = _("");
 
-u8* Debug_BuildBerryTreeInfoString(void)
+u8 *Debug_BuildBerryTreeInfoString(void)
 {
     if (GetObjectEventScriptPointerPlayerFacing() != BerryTreeScript)
     {

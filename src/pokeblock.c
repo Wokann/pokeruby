@@ -1110,7 +1110,7 @@ s8 GetFirstFreePokeblockSlot(void)
     return -1;
 }
 
-bool8 AddPokeblock(const struct Pokeblock *pokeblock)
+bool32 AddPokeblock(const struct Pokeblock *pokeblock)
 {
     s8 slot = GetFirstFreePokeblockSlot();
     if (slot == -1)
@@ -1121,13 +1121,13 @@ bool8 AddPokeblock(const struct Pokeblock *pokeblock)
     return TRUE;
 }
 
-bool8 TryClearPokeblock(u8 pokeblockIdx)
+bool32 TryClearPokeblock(u8 pkblId)
 {
-    if (gSaveBlock1.pokeblocks[pokeblockIdx].color == PBLOCK_CLR_NONE)
+    if (gSaveBlock1.pokeblocks[pkblId].color == PBLOCK_CLR_NONE)
     {
         return FALSE;
     }
-    ClearPokeblock(pokeblockIdx);
+    ClearPokeblock(pkblId);
     return TRUE;
 }
 

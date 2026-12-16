@@ -6,7 +6,7 @@
 enum
 {
     PBLOCK_CLR_NONE,
-    PBLOCK_CLR_RED = 1,
+    PBLOCK_CLR_RED,
     PBLOCK_CLR_BLUE,
     PBLOCK_CLR_PINK,
     PBLOCK_CLR_GREEN,
@@ -42,13 +42,11 @@ enum
     PBLOCK_CASE_FEEDER,
 };
 
-#include "main.h"
-
 // use pokeblock
 extern u8 gPokeblockMonId;
 extern s16 gPokeblockGain;
 
-void ChooseMonToGivePokeblock(struct Pokeblock *pokeblock, MainCallback callback);
+void ChooseMonToGivePokeblock(struct Pokeblock *pokeblock, void (*callback)(void));
 u8 GetPartyIdFromSelectionId_(u8 selectionId);
 
 // pokeblock feed
@@ -69,8 +67,8 @@ u8 GetHighestPokeblocksFlavorLevel(const struct Pokeblock *pokeblock);
 u8 GetPokeblocksFeel(const struct Pokeblock *pokeblock);
 void SetPokeblockCaseContext(u8 caseId);
 s8 GetFirstFreePokeblockSlot(void);
-bool8 AddPokeblock(const struct Pokeblock *pokeblock);
-bool8 TryClearPokeblock(u8 pokeblockIdx);
+bool32 AddPokeblock(const struct Pokeblock *pokeblock);
+bool32 TryClearPokeblock(u8 pkblId);
 s16 GetPokeblockData(const struct Pokeblock *pokeblock, u8 field);
 s16 PokeblockGetGain(u8 nature, const struct Pokeblock *pokeblock);
 void PokeblockCopyName(const struct Pokeblock *pokeblock, u8 *dest);

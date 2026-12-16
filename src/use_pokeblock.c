@@ -145,7 +145,7 @@ static void PrintMenuWindowText(const u8 *message);
 static void CalculatePokeblockEffectiveness(struct Pokeblock *pokeblock, struct Pokemon *mon);
 static void SpriteCB_UpDown(struct Sprite *sprite);
 
-void ChooseMonToGivePokeblock(struct Pokeblock *pokeblock, MainCallback callback)
+void ChooseMonToGivePokeblock(struct Pokeblock *pokeblock, void (*callback)(void))
 {
     sInfo = &gPokenavState->info;
     sInfo->pokeblock = pokeblock;

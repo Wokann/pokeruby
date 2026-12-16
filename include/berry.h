@@ -11,7 +11,7 @@ bool32 ObjectEventInteractionWaterBerryTree(void);
 bool8 IsPlayerFacingEmptyBerryTreePatch(void);
 bool8 TryToWaterBerryTree(void);
 void ClearBerryTrees(void);
-void BerryTreeTimeUpdate(s32 minutesPassed);
+void BerryTreeTimeUpdate(s32 minutes);
 void PlantBerryTree(u8 id, u8 berry, u8 stage, bool8 allowGrowth);
 void RemoveBerryTree(u8 id);
 u8 GetBerryTypeByBerryTreeId(u8 id);
@@ -26,7 +26,7 @@ void ObjectEventInteractionRemoveBerryTree(void);
 bool8 PlayerHasBerries(void);
 void SetBerryTreesSeen(void);
 void Debug_SetEnigmaBerryFlavorsAndSmoothness(u8 spicy, u8 dry, u8 sweet, u8 bitter, u8 sour, u8 smoothness);
-u8 * Debug_BuildBerryTreeInfoString(void);
+u8 *Debug_BuildBerryTreeInfoString(void);
 
 extern const struct Berry gBerries[];
 
