@@ -800,7 +800,7 @@ static void Task_ClosePartyMenuAndSetFieldMoveCB2(u8 taskId)
 {
     if (!gPaletteFade.active)
     {
-        if (!IS_FLY(gTasks[taskId].tFieldMoveId) || ShouldDoBrailleFlyEffect())
+        if (!IS_FLY(gTasks[taskId].tFieldMoveId) || ShouldDoBrailleRegisteelEffect())
             SetMainCallback2(CB2_ReturnToField);
         else
             SetMainCallback2(CB2_OpenFlyMap);
@@ -860,10 +860,10 @@ static void FieldCallback_Fly(void)
 
 static bool8 SetUpFieldMove_Fly(void)
 {
-    if (ShouldDoBrailleFlyEffect())
+    if (ShouldDoBrailleRegisteelEffect())
     {
         gFieldCallback = FieldCallback_PrepareFadeInFromMenu;
-        gPostMenuFieldCallback = DoBrailleFlyEffect;
+        gPostMenuFieldCallback = DoBrailleRegisteelEffect;
         return TRUE;
     }
     if (Overworld_MapTypeAllowsTeleportAndFly(gMapHeader.mapType) == TRUE)

@@ -1,15 +1,12 @@
 #ifndef GUARD_BRAILLE_PUZZLES_H
 #define GUARD_BRAILLE_PUZZLES_H
 
-bool8 ShouldDoBrailleStrengthEffect(void);
-bool8 ShouldDoBrailleFlyEffect(void);
-void DoBrailleStrengthEffect(void);
+bool8 ShouldDoBrailleRegirockEffect(void);
+bool8 ShouldDoBrailleRegisteelEffect(void);
+void DoBrailleRegirockEffect(void);
 void UseFlyAncientTomb_Callback(void);
-void UseFlyAncientTomb_Finish(void);
-void Task_BrailleWait(u8 taskId);
-bool32 BrailleWait_CheckButtonPress(void);
 bool8 ShouldDoBrailleDigEffect(void);
 void DoBrailleDigEffect(void);
-void DoBrailleFlyEffect(void);
+void DoBrailleRegisteelEffect(void);
 
 #endif // GUARD_BRAILLE_PUZZLES_H
