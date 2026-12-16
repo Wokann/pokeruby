@@ -124,7 +124,7 @@ RustboroCity_DevonCorp_2F_EventScript_LileepReady:: @ 8157661
 	message RustboroCity_DevonCorp_2F_Text_ReceivedMonFromResearcher
 	waitfanfare
 	waitmessage
-	givemon SPECIES_LILEEP, 20, ITEM_NONE
+	givemon SPECIES_LILEEP, 20
 	msgbox gText_NicknameReceivedPokemon, MSGBOX_YESNO
 	call_if_eq VAR_RESULT, YES, Common_EventScript_NameReceivedPartyMon
 	release
@@ -142,7 +142,7 @@ RustboroCity_DevonCorp_2F_EventScript_AnorithReady:: @ 81576B4
 	message RustboroCity_DevonCorp_2F_Text_ReceivedMonFromResearcher
 	waitfanfare
 	waitmessage
-	givemon SPECIES_ANORITH, 20, ITEM_NONE
+	givemon SPECIES_ANORITH, 20
 	msgbox gText_NicknameReceivedPokemon, MSGBOX_YESNO
 	call_if_eq VAR_RESULT, YES, Common_EventScript_NameReceivedPartyMon
 	release
