@@ -982,7 +982,7 @@ EventScript_ResetMrBriney:: @ 819FC9F
 	goto_if_eq VAR_BRINEY_LOCATION, 3, EventScript_MoveMrBrineyToRoute109
 	end
 
-EventScript_MoveMrBrineyToHouse:
+EventScript_MoveMrBrineyToHouse::
 	setflag FLAG_HIDE_MR_BRINEY_DEWFORD_TOWN
 	setflag FLAG_HIDE_MR_BRINEY_BOAT_DEWFORD_TOWN
 	setflag FLAG_HIDE_ROUTE_109_MR_BRINEY
@@ -992,7 +992,7 @@ EventScript_MoveMrBrineyToHouse:
 	clearflag FLAG_HIDE_BRINEYS_HOUSE_PEEKO
 	end
 
-EventScript_MoveMrBrineyToDewford:
+EventScript_MoveMrBrineyToDewford::
 	setflag FLAG_HIDE_ROUTE_109_MR_BRINEY
 	setflag FLAG_HIDE_ROUTE_109_MR_BRINEY_BOAT
 	setflag FLAG_HIDE_ROUTE_104_MR_BRINEY
@@ -1003,7 +1003,7 @@ EventScript_MoveMrBrineyToDewford:
 	clearflag FLAG_HIDE_MR_BRINEY_BOAT_DEWFORD_TOWN
 	end
 
-EventScript_MoveMrBrineyToRoute109:
+EventScript_MoveMrBrineyToRoute109::
 	setflag FLAG_HIDE_ROUTE_104_MR_BRINEY
 	setflag FLAG_HIDE_ROUTE_104_MR_BRINEY_BOAT
 	setflag FLAG_HIDE_BRINEYS_HOUSE_MR_BRINEY
@@ -1146,7 +1146,7 @@ Common_EventScript_FerryDepart:: @ 81A040E
 	applywaitmovement VAR_0x8004, Movement_FerryDepart
 	return
 
-Movement_FerryDepart:: @ 81A041C
+Movement_FerryDepart: @ 81A041C
 	walk_slow_right
 	walk_slow_right
 	walk_slow_right
@@ -1177,7 +1177,7 @@ RusturfTunnel_EventScript_SetRusturfTunnelOpen:: @ 81A0442
 	setflag FLAG_RUSTURF_TUNNEL_OPENED
 	return
 
-EventScript_UnusedBoardFerry:
+EventScript_UnusedBoardFerry::
 	delay 30
 	applywaitmovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterUp
 	showplayer
