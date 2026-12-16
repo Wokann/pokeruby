@@ -310,7 +310,7 @@ gDebugLinkTimerStartCount:
 	.include "pokedex.o"
 	.include "pokemon_summary_screen.o"
 
-// huh?
+// Align the item menu block to 16 bytes before gItemUseOnFieldCB.
 	.align 4
 
 // item_menu.c
@@ -341,7 +341,7 @@ gWatanabeDebugTrainerAISelectionFlags:
 #if DEBUG
 	.space 0x54
 #else
-	.space 0x64  // huge gap?
+	.space 0x64  // Reserve the gap before gBardSong. Its original purpose is unknown.
 #endif
 
 	.include "mauville_old_man.o"

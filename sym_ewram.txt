@@ -368,8 +368,7 @@ src/fldeff_escalator.o(ewram_data);
 . = ALIGN(4); src/debug/nakamura_debug_menu.o(ewram_data);
 . = ALIGN(4); src/intro_credits_graphics.o(ewram_data);
 
-/* ??? */
-
+/* Align the text tile buffer to 8 bytes in Debug and 16 bytes otherwise. */
 #if DEBUG
     . = ALIGN(8);
 #else
