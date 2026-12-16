@@ -15,6 +15,7 @@
 #include "constants/field_tasks.h"
 #include "constants/flags.h"
 #include "constants/game_stat.h"
+#include "constants/item.h"
 #include "constants/items.h"
 #include "constants/event_objects.h"
 #include "constants/event_object_movement.h"
