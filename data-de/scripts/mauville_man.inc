@@ -103,7 +103,7 @@ MauvilleCity_PokemonCenter_1F_EventScript_TeachWord::
 @ Trader
 @-------------------------------------------------------------------------------
 
-MauvilleCity_PokemonCenter_1F_Text_WantToTradeDecor:: @ 81AE88F
+MauvilleCity_PokemonCenter_1F_Text_WantToTradeDecor: @ 81AE88F
 	.string "Hallo! Ich bin der HÄNDLER. Möchtest\n"
 	.string "du Dekorationen mit mir tauschen?$"
 
@@ -111,53 +111,53 @@ MauvilleCity_PokemonCenter_1F_Text_TraderFeelUnwanted:: @ 81AE8C6
 	.string "Oh...\n"
 	.string "Ich fühle mich überflüssig...$"
 
-MauvilleCity_PokemonCenter_1F_Text_WeveAlreadyTraded:: @ 81AE8DF
+MauvilleCity_PokemonCenter_1F_Text_WeveAlreadyTraded: @ 81AE8DF
 	.string "Aber wir beide haben doch bereits\n"
 	.string "Dekorationen ausgetauscht.$"
 
-MauvilleCity_PokemonCenter_1F_Text_PickADecorItem:: @ 81AE910
+MauvilleCity_PokemonCenter_1F_Text_PickADecorItem: @ 81AE910
 	.string "Wenn du etwas Dekoratives siehst, das\n"
 	.string "du haben möchtest, lass es mich wissen.$"
 
-MauvilleCity_PokemonCenter_1F_Text_YouDontWantAnything:: @ 81AE950
+MauvilleCity_PokemonCenter_1F_Text_YouDontWantAnything: @ 81AE950
 	.string "Du möchtest nichts haben?\n"
 	.string "Ich fühle mich so überflüssig...$"
 
-MauvilleCity_PokemonCenter_1F_Text_OnceBelongedToPlayerDoYouWantIt:: @ 81AE97C
+MauvilleCity_PokemonCenter_1F_Text_OnceBelongedToPlayerDoYouWantIt: @ 81AE97C
 	.string "Das dekorative Item gehörte einst\n"
 	.string "{STR_VAR_1}.\p"
 	.string "Möchtest du es haben?$"
 
-MauvilleCity_PokemonCenter_1F_Text_YouDontHaveAnyDecor:: @ 81AE9B6
+MauvilleCity_PokemonCenter_1F_Text_YouDontHaveAnyDecor: @ 81AE9B6
 	.string "Äh... Warte eine Sekunde. Du hast über-\n"
 	.string "haupt kein dekoratives Item!$"
 
-MauvilleCity_PokemonCenter_1F_Text_PickTheDecorToTrade:: @ 81AE9F8
+MauvilleCity_PokemonCenter_1F_Text_PickTheDecorToTrade: @ 81AE9F8
 	.string "Okay, wähle die Dekoration aus, die du\n"
 	.string "mit mir tauschen willst.$"
 
-MauvilleCity_PokemonCenter_1F_Text_YouDontWantToTrade:: @ 81AEA2B
+MauvilleCity_PokemonCenter_1F_Text_YouDontWantToTrade: @ 81AEA2B
 	.string "Du willst nicht mit mir tauschen?\n"
 	.string "Ich fühle mich überflüssig...$"
 
-MauvilleCity_PokemonCenter_1F_Text_YouveNoRoomForThis:: @ 81AEA57
+MauvilleCity_PokemonCenter_1F_Text_YouveNoRoomForThis: @ 81AEA57
 	.string "Du hast keinen Platz mehr für eine/n\n"
 	.string "{STR_VAR_2}.$"
 
-MauvilleCity_PokemonCenter_1F_Text_SoWellTradeTheseDecor:: @ 81AEA9B
+MauvilleCity_PokemonCenter_1F_Text_SoWellTradeTheseDecor: @ 81AEA9B
 	.string "Okay, dann lass uns tauschen:\n"
 	.string "{STR_VAR_3} gegen\l"
 	.string "{STR_VAR_2}!$"
 
-MauvilleCity_PokemonCenter_1F_Text_ThatDecorIsInUse:: @ 81AEAC3
+MauvilleCity_PokemonCenter_1F_Text_ThatDecorIsInUse: @ 81AEAC3
 	.string "Dieses Dekorationsstück ist im Ge-\n"
 	.string "brauch. Das kannst du nicht tauschen.$"
 
-MauvilleCity_PokemonCenter_1F_Text_SendDecorToYourPC:: @ 81AEAFB
+MauvilleCity_PokemonCenter_1F_Text_SendDecorToYourPC: @ 81AEAFB
 	.string "Dann lass uns tauschen! Ich werde meine\n"
 	.string "Dekorationen auf deinen PC senden.$"
 
-MauvilleCity_PokemonCenter_1F_Text_CantTradeThatOne:: @ 81AEB31
+MauvilleCity_PokemonCenter_1F_Text_CantTradeThatOne: @ 81AEB31
 	.string "Huups! Tut mir Leid!\n"
 	.string "Das ist ein ganz seltenes Stück!\l"
 	.string "Das kann ich nicht tauschen!\p"
@@ -246,7 +246,7 @@ MauvilleCity_PokemonCenter_1F_EventScript_NoRoomForDecor::
 @ Storyteller
 @-------------------------------------------------------------------------------
 
-MauvilleCity_PokemonCenter_1F_Text_WillYouHearMyTale:: @ 81AECC6
+MauvilleCity_PokemonCenter_1F_Text_WillYouHearMyTale: @ 81AECC6
 	.string "Ich bin der GESCHICHTENERZÄHLER.\n"
 	.string "Ich erzähle dir die Geschichten von\l"
 	.string "legendären TRAINERN.\p"
@@ -256,18 +256,18 @@ MauvilleCity_PokemonCenter_1F_Text_StorytellerFeelStifled:: @ 81AED1D
 	.string "Oh...\n"
 	.string "Keiner mag mich...$"
 
-MauvilleCity_PokemonCenter_1F_Text_WhichTaleToTell:: @ 81AED35
+MauvilleCity_PokemonCenter_1F_Text_WhichTaleToTell: @ 81AED35
 	.string "Ich kenne viele dieser Legenden.\n"
 	.string "Welche möchtest du hören?$"
 
-MauvilleCity_PokemonCenter_1F_Text_IKnowNoTales:: @ 81AED70
+MauvilleCity_PokemonCenter_1F_Text_IKnowNoTales: @ 81AED70
 	.string "Aber ich weiß nichts über legendäre\n"
 	.string "TRAINER. Also habe ich keine Ge-\l"
 	.string "schichte auf Lager.\p"
 	.string "Wo findet man wohl einen TRAINER, der\n"
 	.string "einer lebenden Legende gleicht?$"
 
-MauvilleCity_PokemonCenter_1F_Text_YouDidStatXTimes:: @ 81AEDE8
+MauvilleCity_PokemonCenter_1F_Text_YouDidStatXTimes: @ 81AEDE8
 	.string "Was ist?\n"
 	.string "Du... Du...\p"
 	.string "{STR_VAR_2}\n"
@@ -275,28 +275,28 @@ MauvilleCity_PokemonCenter_1F_Text_YouDidStatXTimes:: @ 81AEDE8
 	.string "Das ist einfach großartig!\n"
 	.string "Die Geburt einer neuen Legende!$"
 
-MauvilleCity_PokemonCenter_1F_Text_CouldThereBeOtherLegends:: @ 81AEE50
+MauvilleCity_PokemonCenter_1F_Text_CouldThereBeOtherLegends: @ 81AEE50
 	.string "Ich überlege, ob es nicht noch andere\n"
 	.string "TRAINER gibt, die mir beeindruckende\l"
 	.string "Geschichten erzählen können.$"
 
-MauvilleCity_PokemonCenter_1F_Text_HaveYouAnyLegendaryTales:: @ 81AEEB4
+MauvilleCity_PokemonCenter_1F_Text_HaveYouAnyLegendaryTales: @ 81AEEB4
 	.string "Bist du ein TRAINER?\p"
 	.string "Dann sag mir, ob du Geschichten\n"
 	.string "für mich hast, die legendär sind?$"
 
-MauvilleCity_PokemonCenter_1F_Text_HearAnotherLegendaryTale:: @ 81AEF0A
+MauvilleCity_PokemonCenter_1F_Text_HearAnotherLegendaryTale: @ 81AEF0A
 	.string "Übrigens... Möchtest du eine weitere\n"
 	.string "legendäre Geschichte hören?$"
 
-MauvilleCity_PokemonCenter_1F_Text_NotWorthyOfLegend:: @ 81AEF49
+MauvilleCity_PokemonCenter_1F_Text_NotWorthyOfLegend: @ 81AEF49
 	.string "Hmm...\n"
 	.string "Ich bin nicht zufrieden...\p"
 	.string "Ich wünschte, du würdest mir Neuig-\n"
 	.string "keiten erzählen, die den Titel Legende\l"
 	.string "verdienen.$"
 
-MauvilleCity_PokemonCenter_1F_Text_IWishMorePeopleWereInterested:: @ 81AEFA5
+MauvilleCity_PokemonCenter_1F_Text_IWishMorePeopleWereInterested: @ 81AEFA5
 	.string "Ich wollte, mehr Leute würden sich für\n"
 	.string "meine epischen Geschichten über\l"
 	.string "legendäre TRAINER interessieren.$"
@@ -880,7 +880,7 @@ MauvilleCity_PokemonCenter_1F_EventScript_CantRecordStory:
 @ Giddy
 @-------------------------------------------------------------------------------
 
-MauvilleCity_PokemonCenter_1F_Text_HearMyStory:: @ 81B092A
+MauvilleCity_PokemonCenter_1F_Text_HearMyStory: @ 81B092A
 	.string "Ich bin MÄRCHEN-MAN! Ich habe eine sehr\n"
 	.string "geistreiche Geschichte für dich!\p"
 	.string "Soll ich sie dir erzählen?$"
@@ -889,10 +889,10 @@ MauvilleCity_PokemonCenter_1F_Text_GiddyYouveDeflatedMe:: @ 81B097C
 	.string "Oh...\n"
 	.string "Du hast mir die Luft rausgelassen...$"
 
-MauvilleCity_PokemonCenter_1F_Text_AlsoIWasThinking:: @ 81B0998
+MauvilleCity_PokemonCenter_1F_Text_AlsoIWasThinking: @ 81B0998
 	.string "Und ich war in Gedanken vertieft...$"
 
-MauvilleCity_PokemonCenter_1F_Text_WeShouldChatAgain:: @ 81B09B0
+MauvilleCity_PokemonCenter_1F_Text_WeShouldChatAgain: @ 81B09B0
 	.string "Das wäre alles, glaube ich...\p"
 	.string "Wir sollten bald wieder ein Schwätzchen\n"
 	.string "halten! Tschüss!$"
@@ -944,20 +944,20 @@ MauvilleCity_PokemonCenter_1F_EventScript_ToldEnoughTales::
 MauvilleCity_PokemonCenter_1F_Text_BardTesting: @ 81B0A83
 	.string "BARDEN Test.$"
 
-MauvilleCity_PokemonCenter_1F_Text_WouldYouLikeToHearMySong:: @ 81B0A91
+MauvilleCity_PokemonCenter_1F_Text_WouldYouLikeToHearMySong: @ 81B0A91
 	.string "Hallo, ich bin der BARDE.\n"
 	.string "Möchtest du meinem Lied lauschen?$"
 
-MauvilleCity_PokemonCenter_1F_Text_BardFeelingTheBlues1:: @ 81B0AC3
+MauvilleCity_PokemonCenter_1F_Text_BardFeelingTheBlues1: @ 81B0AC3
 	.string "Oh...\n"
 	.string "Du überlässt mich meinem Blues?$"
 
-MauvilleCity_PokemonCenter_1F_Text_WishICouldPlaySongForOthers:: @ 81B0AED
+MauvilleCity_PokemonCenter_1F_Text_WishICouldPlaySongForOthers: @ 81B0AED
 	.string "Hach, was für ein bewegendes Lied...\n"
 	.string "Ich wünschte, ich könnte es für\l"
 	.string "andere spielen...$"
 
-MauvilleCity_PokemonCenter_1F_Text_WouldYouLikeToWriteSomeLyrics:: @ 81B0B2C
+MauvilleCity_PokemonCenter_1F_Text_WouldYouLikeToWriteSomeLyrics: @ 81B0B2C
 	.string "So?\n"
 	.string "Wie fandest du mein Lied?\p"
 	.string "Ich bin noch nicht ganz zufrieden mit\n"
@@ -965,36 +965,36 @@ MauvilleCity_PokemonCenter_1F_Text_WouldYouLikeToWriteSomeLyrics:: @ 81B0B2C
 	.string "Hast du nicht Lust, den Text für mich\n"
 	.string "neu zu schreiben?$"
 
-MauvilleCity_PokemonCenter_1F_Text_BardFeelingTheBlues2:: @ 81B0BA6
+MauvilleCity_PokemonCenter_1F_Text_BardFeelingTheBlues2: @ 81B0BA6
 	.string "Oh... Und wieder werde ich meinem\n"
 	.string "Blues überlassen.$"
 
-MauvilleCity_PokemonCenter_1F_Text_LetMeSingItForYou:: @ 81B0BD0
+MauvilleCity_PokemonCenter_1F_Text_LetMeSingItForYou: @ 81B0BD0
 	.string "Vielen herzlichen Dank!\n"
 	.string "Ich möchte für dich singen.$"
 
-MauvilleCity_PokemonCenter_1F_Text_ThatHowYouWantedSongToGo:: @ 81B0BFA
+MauvilleCity_PokemonCenter_1F_Text_ThatHowYouWantedSongToGo: @ 81B0BFA
 	.string "Hast du dir dein Lied so vorgestellt?$"
 
-MauvilleCity_PokemonCenter_1F_Text_IllSingThisSongForAWhile:: @ 81B0C23
+MauvilleCity_PokemonCenter_1F_Text_IllSingThisSongForAWhile: @ 81B0C23
 	.string "Okay! Das ist es! Dieses Lied werde\n"
 	.string "ich nun für eine Weile singen.$"
 
-MauvilleCity_PokemonCenter_1F_Text_TeachWhatsHipAndHappening:: @ 81B0C5B
+MauvilleCity_PokemonCenter_1F_Text_TeachWhatsHipAndHappening: @ 81B0C5B
 	.string "Hey, yo! Man nennt mich TRENDWIG. Ich\n"
 	.string "zeige dir, was hip ist und abgeht.$"
 
-MauvilleCity_PokemonCenter_1F_Text_IAlreadyTaughtYou:: @ 81B0CA7
+MauvilleCity_PokemonCenter_1F_Text_IAlreadyTaughtYou: @ 81B0CA7
 	.string "Aber, hey, ich habe dir doch schon ge-\n"
 	.string "zeigt, was hip ist und abgeht.\p"
 	.string "Ich will das auch anderen mitteilen.$"
 
-MauvilleCity_PokemonCenter_1F_Text_IveGotNothingNewToTeach:: @ 81B0D11
+MauvilleCity_PokemonCenter_1F_Text_IveGotNothingNewToTeach: @ 81B0D11
 	.string "Aber, hey, ich habe dir doch schon ge-\n"
 	.string "zeigt, was hip ist und abgeht.\p"
 	.string "Ich habe nichts mehr in petto.$"
 
-MauvilleCity_PokemonCenter_1F_Text_HaveYouHeardOfWord:: @ 81B0D75
+MauvilleCity_PokemonCenter_1F_Text_HaveYouHeardOfWord: @ 81B0D75
 	.string "Hast du schon von\n"
 	.string "“{STR_VAR_1}” gehört?\p"
 	.string "Was das heißt? Ähäm...\n"

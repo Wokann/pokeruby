@@ -57,7 +57,7 @@ Roulette_Text_KeepPlaying:: @ 81C41E3
 Roulette_Text_BoardWillBeCleared:: @ 81C41F1
 	.string "Der ROULETTE-Tisch wird abgeräumt.$"
 
-Roulette_Text_YouDontHaveACoinCase: @ 81C4215
+Roulette_Text_YouDontHaveACoinCase:: @ 81C4215
 	.string "Du hast keinen MÜNZKORB.$"
 
 Roulette_Text_CoinCaseIsFull:: @ 81C4231

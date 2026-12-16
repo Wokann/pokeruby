@@ -1282,7 +1282,7 @@ ContestLobby_Text_ContestReception:: @ 81A5DFC
 VerdanturfTown_ContestLobby_Text_EnterContest1:: @ 81A5E46
 FallarborTown_ContestLobby_Text_EnterContest1:: @ 81A5E46
 SlateportCity_ContestLobby_Text_EnterContest1:: @ 81A5E46
-LilycoveCity_ContestLobby_Text_EnterContest1:: @ 81A5E46
+LilycoveCity_ContestLobby_Text_EnterContest1: @ 81A5E46
 ContestLobby_Text_EnterContest1:: @ 81A5E46
 	.string "Would you like to enter your POKéMON\n"
 	.string "in our CONTESTS?$"
@@ -1290,14 +1290,14 @@ ContestLobby_Text_EnterContest1:: @ 81A5E46
 VerdanturfTown_ContestLobby_Text_WhichTopic1:: @ 81A5E7C
 FallarborTown_ContestLobby_Text_WhichTopic1:: @ 81A5E7C
 SlateportCity_ContestLobby_Text_WhichTopic1:: @ 81A5E7C
-LilycoveCity_ContestLobby_Text_WhichTopic1:: @ 81A5E7C
+LilycoveCity_ContestLobby_Text_WhichTopic1: @ 81A5E7C
 ContestLobby_Text_WhichTopic1:: @ 81A5E7C
 	.string "Which topic would you like?$"
 
 VerdanturfTown_ContestLobby_Text_ExplainContests:: @ 81A5E98
 FallarborTown_ContestLobby_Text_ExplainContests:: @ 81A5E98
 SlateportCity_ContestLobby_Text_ExplainContests:: @ 81A5E98
-LilycoveCity_ContestLobby_Text_ExplainContests:: @ 81A5E98
+LilycoveCity_ContestLobby_Text_ExplainContests: @ 81A5E98
 ContestLobby_Text_ExplainContests:: @ 81A5E98
 	.string "A POKéMON CONTEST involves four\n"
 	.string "TRAINERS entering one POKéMON each\l"
@@ -1320,7 +1320,7 @@ ContestLobby_Text_ExplainContests:: @ 81A5E98
 VerdanturfTown_ContestLobby_Text_ExplainContestTypes:: @ 81A609B
 FallarborTown_ContestLobby_Text_ExplainContestTypes:: @ 81A609B
 SlateportCity_ContestLobby_Text_ExplainContestTypes:: @ 81A609B
-LilycoveCity_ContestLobby_Text_ExplainContestTypes:: @ 81A609B
+LilycoveCity_ContestLobby_Text_ExplainContestTypes: @ 81A609B
 ContestLobby_Text_ExplainContestTypes:: @ 81A609B
 	.string "There are five kinds of CONTESTS.\p"
 	.string "COOL, BEAUTY, CUTE, SMART, and\n"
@@ -1331,7 +1331,7 @@ ContestLobby_Text_ExplainContestTypes:: @ 81A609B
 VerdanturfTown_ContestLobby_Text_ExplainContestRanks:: @ 81A613F
 FallarborTown_ContestLobby_Text_ExplainContestRanks:: @ 81A613F
 SlateportCity_ContestLobby_Text_ExplainContestRanks:: @ 81A613F
-LilycoveCity_ContestLobby_Text_ExplainContestRanks:: @ 81A613F
+LilycoveCity_ContestLobby_Text_ExplainContestRanks: @ 81A613F
 ContestLobby_Text_ExplainContestRanks:: @ 81A613F
 	.string "There are four ranks of POKéMON\n"
 	.string "CONTESTS.\p"
@@ -1353,7 +1353,7 @@ ContestLobby_Text_ExplainContestRanks:: @ 81A613F
 VerdanturfTown_ContestLobby_Text_EnterWhichPokemon1:: @ 81A6319
 FallarborTown_ContestLobby_Text_EnterWhichPokemon1:: @ 81A6319
 SlateportCity_ContestLobby_Text_EnterWhichPokemon1:: @ 81A6319
-LilycoveCity_ContestLobby_Text_EnterWhichPokemon1:: @ 81A6319
+LilycoveCity_ContestLobby_Text_EnterWhichPokemon1: @ 81A6319
 ContestLobby_Text_EnterWhichPokemon1:: @ 81A6319
 	.string "Which POKéMON would you like to enter?$"
 
@@ -1399,13 +1399,13 @@ ContestLobby_Text_ComeBackToEnterContest:: @ 81A65EA
 VerdanturfTown_ContestLobby_Text_EnterWhichContest1:: @ 81A6623
 FallarborTown_ContestLobby_Text_EnterWhichContest1:: @ 81A6623
 SlateportCity_ContestLobby_Text_EnterWhichContest1:: @ 81A6623
-LilycoveCity_ContestLobby_Text_EnterWhichContest1:: @ 81A6623
+LilycoveCity_ContestLobby_Text_EnterWhichContest1: @ 81A6623
 ContestLobby_Text_EnterWhichContest1:: @ 81A6623
 	.string "Which CONTEST would you like to enter?$"
 
 FallarborTown_ContestLobby_Text_MonNotQualifiedForRank:: @ 81A664A
 SlateportCity_ContestLobby_Text_MonNotQualifiedForRank:: @ 81A664A
-LilycoveCity_ContestLobby_Text_MonNotQualifiedForRank:: @ 81A664A
+LilycoveCity_ContestLobby_Text_MonNotQualifiedForRank: @ 81A664A
 ContestLobby_Text_MonNotQualifiedForRank:: @ 81A664A
 	.string "I'm terribly sorry, but your POKéMON\n"
 	.string "is not qualified to compete at this\l"
@@ -1414,7 +1414,7 @@ ContestLobby_Text_MonNotQualifiedForRank:: @ 81A664A
 VerdanturfTown_ContestLobby_Text_EggCannotTakePart:: @ 81A669F
 FallarborTown_ContestLobby_Text_EggCannotTakePart:: @ 81A669F
 SlateportCity_ContestLobby_Text_EggCannotTakePart:: @ 81A669F
-LilycoveCity_ContestLobby_Text_EggCannotTakePart:: @ 81A669F
+LilycoveCity_ContestLobby_Text_EggCannotTakePart: @ 81A669F
 ContestLobby_Text_EggCannotTakePart:: @ 81A669F
 	.string "I'm sorry, but an EGG cannot take part\n"
 	.string "in a POKéMON CONTEST.$"
@@ -1422,7 +1422,7 @@ ContestLobby_Text_EggCannotTakePart:: @ 81A669F
 VerdanturfTown_ContestLobby_Text_MonInNoConditionForContest:: @ 81A66DC
 FallarborTown_ContestLobby_Text_MonInNoConditionForContest:: @ 81A66DC
 SlateportCity_ContestLobby_Text_MonInNoConditionForContest:: @ 81A66DC
-LilycoveCity_ContestLobby_Text_MonInNoConditionForContest:: @ 81A66DC
+LilycoveCity_ContestLobby_Text_MonInNoConditionForContest: @ 81A66DC
 ContestLobby_Text_MonInNoConditionForContest:: @ 81A66DC
 	.string "Your POKéMON appears to be in no\n"
 	.string "condition to take part in a CONTEST...$"
@@ -1430,7 +1430,7 @@ ContestLobby_Text_MonInNoConditionForContest:: @ 81A66DC
 VerdanturfTown_ContestLobby_Text_AlreadyWonEnterAnyway:: @ 81A6724
 FallarborTown_ContestLobby_Text_AlreadyWonEnterAnyway:: @ 81A6724
 SlateportCity_ContestLobby_Text_AlreadyWonEnterAnyway:: @ 81A6724
-LilycoveCity_ContestLobby_Text_AlreadyWonEnterAnyway:: @ 81A6724
+LilycoveCity_ContestLobby_Text_AlreadyWonEnterAnyway: @ 81A6724
 ContestLobby_Text_AlreadyWonEnterAnyway:: @ 81A6724
 	.string "Oh, but that RIBBON...\p"
 	.string "Your POKéMON has won this CONTEST\n"
@@ -1441,14 +1441,14 @@ ContestLobby_Text_AlreadyWonEnterAnyway:: @ 81A6724
 VerdanturfTown_ContestLobby_Text_ConfirmContestMon:: @ 81A67A3
 FallarborTown_ContestLobby_Text_ConfirmContestMon:: @ 81A67A3
 SlateportCity_ContestLobby_Text_ConfirmContestMon:: @ 81A67A3
-LilycoveCity_ContestLobby_Text_ConfirmContestMon:: @ 81A67A3
+LilycoveCity_ContestLobby_Text_ConfirmContestMon: @ 81A67A3
 ContestLobby_Text_ConfirmContestMon:: @ 81A67A3
 	.string "Is that your CONTEST POKéMON?$"
 
 VerdanturfTown_ContestLobby_Text_YourMonIsEntryNum4:: @ 81A67C1
 FallarborTown_ContestLobby_Text_YourMonIsEntryNum4:: @ 81A67C1
 SlateportCity_ContestLobby_Text_YourMonIsEntryNum4:: @ 81A67C1
-LilycoveCity_ContestLobby_Text_YourMonIsEntryNum4:: @ 81A67C1
+LilycoveCity_ContestLobby_Text_YourMonIsEntryNum4: @ 81A67C1
 ContestLobby_Text_YourMonIsEntryNum4:: @ 81A67C1
 	.string "Okay, your POKéMON will be entered\n"
 	.string "in this CONTEST.\p"
@@ -1458,14 +1458,14 @@ ContestLobby_Text_YourMonIsEntryNum4:: @ 81A67C1
 VerdanturfTown_ContestLobby_Text_ComeThroughHere:: @ 81A6832
 FallarborTown_ContestLobby_Text_ComeThroughHere:: @ 81A6832
 SlateportCity_ContestLobby_Text_ComeThroughHere:: @ 81A6832
-LilycoveCity_ContestLobby_Text_ComeThroughHere:: @ 81A6832
+LilycoveCity_ContestLobby_Text_ComeThroughHere: @ 81A6832
 	.string "Please come in through here.\n"
 	.string "Good luck!$"
 
 VerdanturfTown_ContestLobby_Text_PokemonWonWeHavePrize:: @ 81A685A
 FallarborTown_ContestLobby_Text_PokemonWonWeHavePrize:: @ 81A685A
 SlateportCity_ContestLobby_Text_PokemonWonWeHavePrize:: @ 81A685A
-LilycoveCity_ContestLobby_Text_PokemonWonWeHavePrize:: @ 81A685A
+LilycoveCity_ContestLobby_Text_PokemonWonWeHavePrize: @ 81A685A
 ContestLobby_Text_PokemonWonWeHavePrize:: @ 81A685A
 	.string "Congratulations! Your POKéMON is the\n"
 	.string "CONTEST winner!\p"
@@ -1475,30 +1475,30 @@ ContestLobby_Text_PokemonWonWeHavePrize:: @ 81A685A
 VerdanturfTown_ContestLobby_Text_ComeBackForPrizeLater:: @ 81A68C6
 FallarborTown_ContestLobby_Text_ComeBackForPrizeLater:: @ 81A68C6
 SlateportCity_ContestLobby_Text_ComeBackForPrizeLater:: @ 81A68C6
-LilycoveCity_ContestLobby_Text_ComeBackForPrizeLater:: @ 81A68C6
+LilycoveCity_ContestLobby_Text_ComeBackForPrizeLater: @ 81A68C6
 ContestLobby_Text_ComeBackForPrizeLater:: @ 81A68C6
 	.string "Please come back for your prize\n"
 	.string "later on.$"
 
-ContestHall_Text_GettingStartedParticipantsAsFollows:: @ 81A68F0
+ContestHall_Text_GettingStartedParticipantsAsFollows: @ 81A68F0
 	.string "MC: Hello! We're just getting started\n"
 	.string "with a {STR_VAR_3} Rank POKéMON\l"
 	.string "{STR_VAR_2} CONTEST!\p"
 	.string "The participating TRAINERS and their\n"
 	.string "POKéMON are as follows:$"
 
-ContestHall_Text_GettingStartedParticipantsAsFollowsLink:: @ 81A6976
+ContestHall_Text_GettingStartedParticipantsAsFollowsLink: @ 81A6976
 	.string "MC: Hello! We're just getting started\n"
 	.string "with a 4-player linked POKéMON\l"
 	.string "{STR_VAR_2} CONTEST!\p"
 	.string "The participating TRAINERS and their\n"
 	.string "POKéMON are as follows:$"
 
-ContestHall_Text_EntryXTrainersMon:: @ 81A6A04
+ContestHall_Text_EntryXTrainersMon: @ 81A6A04
 	.string "MC: Entry No. {STR_VAR_2}!\n"
 	.string "{STR_VAR_1}'s {STR_VAR_3}!$"
 
-ContestHall_Text_SeenContestantsAudienceWillVote:: @ 81A6A1F
+ContestHall_Text_SeenContestantsAudienceWillVote: @ 81A6A1F
 	.string "MC: We've just seen the four POKéMON\n"
 	.string "contestants.\p"
 	.string "Now it's time for primary judging!\p"
@@ -1507,10 +1507,10 @@ ContestHall_Text_SeenContestantsAudienceWillVote:: @ 81A6A1F
 	.string "Without any further ado, let the\n"
 	.string "voting begin!$"
 
-ContestHall_Text_VotingUnderWay:: @ 81A6AE1
+ContestHall_Text_VotingUnderWay: @ 81A6AE1
 	.string "Voting under way...$"
 
-ContestHall_Text_VotingCompleteLetsAppeal:: @ 81A6AF5
+ContestHall_Text_VotingCompleteLetsAppeal: @ 81A6AF5
 	.string "Voting is now complete!\p"
 	.string "While the votes are being tallied,\n"
 	.string "let's move on to secondary judging!\p"
@@ -1521,49 +1521,49 @@ ContestHall_Text_VotingCompleteLetsAppeal:: @ 81A6AF5
 	.string "Let's see a little enthusiasm!\n"
 	.string "Let's appeal!$"
 
-ContestHall_Text_ThatsItForJudging:: @ 81A6C06
+ContestHall_Text_ThatsItForJudging: @ 81A6C06
 	.string "MC: That's it for judging!$"
 
-ContestHall_Text_ThankYouForAppeals:: @ 81A6C21
+ContestHall_Text_ThankYouForAppeals: @ 81A6C21
 	.string "Thank you all for a most wonderful\n"
 	.string "display of quality appeals!\p"
 	.string "This concludes all judging!\n"
 	.string "Thank you for your fine efforts!$"
 
-ContestHall_Text_JudgeLooksReady:: @ 81A6C9D
+ContestHall_Text_JudgeLooksReady: @ 81A6C9D
 	.string "Now, all that remains is the pulse-\n"
 	.string "pounding proclamation of the winner.\p"
 	.string "The JUDGE looks ready to make the\n"
 	.string "announcement!$"
 
-ContestHall_Text_WeWillNowDeclareWinner:: @ 81A6D16
+ContestHall_Text_WeWillNowDeclareWinner: @ 81A6D16
 	.string "JUDGE: I will now declare the winner!$"
 
-ContestHall_Text_CongratsTrainerXandMon:: @ 81A6D3C
+ContestHall_Text_CongratsTrainerXandMon: @ 81A6D3C
 	.string "MC: Entry No. {STR_VAR_2}!\p"
 	.string "{STR_VAR_3} and {STR_VAR_1},\n"
 	.string "congratulations!$"
 
-ContestHall_Text_ConferRibbonAsPrize:: @ 81A6D6A
+ContestHall_Text_ConferRibbonAsPrize: @ 81A6D6A
 	.string "We confer on you this RIBBON as your\n"
 	.string "prize!$"
 
-ContestHall_Text_ReceivedRibbon:: @ 81A6D96
+ContestHall_Text_ReceivedRibbon: @ 81A6D96
 	.string "{PLAYER} received a RIBBON.$"
 
-ContestHall_Text_PutRibbonOnMon:: @ 81A6DAC
+ContestHall_Text_PutRibbonOnMon: @ 81A6DAC
 	.string "{PLAYER} put the RIBBON on\n"
 	.string "{STR_VAR_1}.$"
 
-ContestHall_Text_AcceptYourPrize:: @ 81A6DC5
+ContestHall_Text_AcceptYourPrize: @ 81A6DC5
 	.string "MC: Here you are!\n"
 	.string "Please accept your prize!$"
 
-ContestHall_Text_CongratsPleaseCompeteAgain:: @ 81A6DF1
+ContestHall_Text_CongratsPleaseCompeteAgain: @ 81A6DF1
 	.string "MC: Congratulations!\n"
 	.string "Please do compete again!$"
 
-ContestHall_Text_PickUpPrizeAtCounterLater:: @ 81A6E1F
+ContestHall_Text_PickUpPrizeAtCounterLater: @ 81A6E1F
 	.string "Please pick up your prize at the\n"
 	.string "reception counter later.\l"
 	.string "Please do compete again!$"

@@ -281,7 +281,7 @@ BravoTrainerBattleTower_Text_Outro:: @ 81A8267
 	.string "Das war's für den Moment!\n"
 	.string "Bis zur nächsten Sendung!$"
 
-SlateportCity_PokemonFanClub_Text_InterviewRequestHasName:: @ 81A82F1
+SlateportCity_PokemonFanClub_Text_InterviewRequestHasName: @ 81A82F1
 	.string "Wow!\p"
 	.string "Es ist ganz offensichtlich, dass du\n"
 	.string "deine Liebe {STR_VAR_1} schenkst.\p"
@@ -292,37 +292,37 @@ SlateportCity_PokemonFanClub_Text_InterviewRequestHasName:: @ 81A82F1
 	.string "Würdest du mir bitte ein paar einfache\n"
 	.string "Fragen beantworten?$"
 
-SlateportCity_PokemonFanClub_Text_HereGoesQuickAnswers:: @ 81A83D0
+SlateportCity_PokemonFanClub_Text_HereGoesQuickAnswers: @ 81A83D0
 	.string "Großartig! Danke schön!\p"
 	.string "Okay, los geht's. Ich brauche\n"
 	.string "kurze, knappe Antworten, okay?$"
 
-SlateportCity_PokemonFanClub_Text_DescribeFeelingsFirstMetMon:: @ 81A8414
+SlateportCity_PokemonFanClub_Text_DescribeFeelingsFirstMetMon: @ 81A8414
 	.string "Als du {STR_VAR_1} zum ersten Mal ge-\n"
 	.string "sehen hast, was war das für\l"
 	.string "ein Gefühl?\p"
 	.string "Wie würdest du die Gefühle zu dem\n"
 	.string "Zeitpunkt beschreiben?$"
 
-SlateportCity_PokemonFanClub_Text_LikenMonToSomethingYouLike:: @ 81A8470
+SlateportCity_PokemonFanClub_Text_LikenMonToSomethingYouLike: @ 81A8470
 	.string "Du kümmerst dich liebevoll um\n"
 	.string "{STR_VAR_1}.\p"
 	.string "Wenn du es mit etwas vergleichen\n"
 	.string "würdest, das du magst, was wäre das?$"
 
-SlateportCity_PokemonFanClub_Text_WhatAttractedYouAboutMon:: @ 81A84D5
+SlateportCity_PokemonFanClub_Text_WhatAttractedYouAboutMon: @ 81A84D5
 	.string "Diese Frage bezieht sich auch auf dein\n"
 	.string "geliebtes {STR_VAR_1}.\p"
 	.string "Was hat dich an {STR_VAR_1} angezogen?$"
 
-SlateportCity_PokemonFanClub_Text_WhatDoPokemonMeanToYou:: @ 81A852D
+SlateportCity_PokemonFanClub_Text_WhatDoPokemonMeanToYou: @ 81A852D
 	.string "Okay, das ergibt einen Sinn.\p"
 	.string "Diese Frage mag vielleicht etwas schwer\n"
 	.string "sein, um sie kurz zu beantworten.\p"
 	.string "Also...\p"
 	.string "Was bedeuten POKéMON für dich?$"
 
-SlateportCity_PokemonFanClub_Text_ThatsAllForInterview:: @ 81A85A6
+SlateportCity_PokemonFanClub_Text_ThatsAllForInterview: @ 81A85A6
 	.string "Ich verstehe!\p"
 	.string "Hmhm...\p"
 	.string "Das war's! Danke, dass du mir deine\n"
@@ -334,16 +334,16 @@ SlateportCity_PokemonFanClub_Text_ThatsAllForInterview:: @ 81A85A6
 	.string "Okay, das ist alles.\n"
 	.string "Vielen Dank und leb wohl.$"
 
-SlateportCity_PokemonFanClub_Text_HereIfYouGetUrgeToTellMe:: @ 81A8667
+SlateportCity_PokemonFanClub_Text_HereIfYouGetUrgeToTellMe: @ 81A8667
 	.string "Oh, okay...\p"
 	.string "Nun, wenn du mir doch etwas über\n"
 	.string "POKéMON erzählen willst, ich bin hier.$"
 
-SlateportCity_PokemonFanClub_Text_EnjoyDoingInterviews:: @ 81A86B5
+SlateportCity_PokemonFanClub_Text_EnjoyDoingInterviews: @ 81A86B5
 	.string "Ich liebe meinen Job - ich lerne so viel\n"
 	.string "über POKéMON während der Interviews.$"
 
-SlateportCity_PokemonFanClub_Text_InterviewRequest:: @ 81A8704
+SlateportCity_PokemonFanClub_Text_InterviewRequest: @ 81A8704
 	.string "Hallo, du scheinst deinem {STR_VAR_1}\n"
 	.string "sehr nahe zu stehen.\p"
 	.string "Weißt du was?\n"
@@ -353,12 +353,12 @@ SlateportCity_PokemonFanClub_Text_InterviewRequest:: @ 81A8704
 	.string "Darf ich dich auch etwas über dein\n"
 	.string "{STR_VAR_1} fragen?$"
 
-SlateportCity_PokemonFanClub_Text_TellMeAnythingAboutYourMon:: @ 81A87CA
+SlateportCity_PokemonFanClub_Text_TellMeAnythingAboutYourMon: @ 81A87CA
 	.string "Wow, danke schön!\p"
 	.string "Dann erzähl mir doch einfach alles, was\n"
 	.string "dir an {STR_VAR_1} gefällt.$"
 
-SlateportCity_PokemonFanClub_Text_ThatsAllForInterview2:: @ 81A8818
+SlateportCity_PokemonFanClub_Text_ThatsAllForInterview2: @ 81A8818
 	.string "Wow...\n"
 	.string "Das ist ja ein interessanter Bericht.\p"
 	.string "Du stehst deinem {STR_VAR_1} sehr nahe,\n"
@@ -500,7 +500,7 @@ gTVFanClubText07:: @ 81A91C6
 	.string "Für heute sage ich Tschüss. Bis zum\l"
 	.string "nächsten Mal.$"
 
-SlateportCity_OceanicMuseum_1F_Text_InterviewRequest:: @ 81A927F
+SlateportCity_OceanicMuseum_1F_Text_InterviewRequest: @ 81A927F
 	.string "Ach!\n"
 	.string "Magst du vielleicht POKéMON?\p"
 	.string "Ich habe einen Vertrag mit einem Fern-\n"
@@ -510,32 +510,32 @@ SlateportCity_OceanicMuseum_1F_Text_InterviewRequest:: @ 81A927F
 	.string "Hättest du Lust, mir etwas von dir zu\n"
 	.string "erzählen?$"
 
-SlateportCity_OceanicMuseum_1F_Text_InterviewRequestShort:: @ 81A934C
+SlateportCity_OceanicMuseum_1F_Text_InterviewRequestShort: @ 81A934C
 	.string "Ich sammle aktuelle Geschichten von\n"
 	.string "POKéMON und ihren TRAINERN.\p"
 	.string "Hättest du Lust, mir etwas von dir zu\n"
 	.string "erzählen?$"
 
-SlateportCity_OceanicMuseum_1F_Text_TellMeExperienceInvolvingPokemon:: @ 81A93D1
+SlateportCity_OceanicMuseum_1F_Text_TellMeExperienceInvolvingPokemon: @ 81A93D1
 	.string "Oh, du hast Lust dazu?!?\n"
 	.string "Wunderbar! Danke schön!\p"
 	.string "Dann erzähl mir doch bitte von\n"
 	.string "interessanten Begebenheiten, in denen\l"
 	.string "POKéMON eine Rolle spielen.$"
 
-SlateportCity_OceanicMuseum_1F_Text_LetMeKnowIfYouHaveStory:: @ 81A9446
+SlateportCity_OceanicMuseum_1F_Text_LetMeKnowIfYouHaveStory: @ 81A9446
 	.string "Oh, ich versteh' schon...\p"
 	.string "Nun, wenn du mir eine interessante\n"
 	.string "Geschichte erzählen kannst, sag es mir.$"
 
-SlateportCity_OceanicMuseum_1F_Text_ThatsAllForInterview:: @ 81A949A
+SlateportCity_OceanicMuseum_1F_Text_ThatsAllForInterview: @ 81A949A
 	.string "Hach, eine erhebende Geschichte!\p"
 	.string "Ich bin sicher, deine Geschichte wird\n"
 	.string "im Fernsehen ausgestrahlt.\p"
 	.string "Irgendwann bestimmt. Also, verpasse\n"
 	.string "sie nicht!$"
 
-SlateportCity_OceanicMuseum_1F_Text_BetterWriteUpStory:: @ 81A952E
+SlateportCity_OceanicMuseum_1F_Text_BetterWriteUpStory: @ 81A952E
 	.string "Hmmm... Da habe ich eine wirklich gute\n"
 	.string "Geschichte für das Fernsehprogramm.\p"
 	.string "Ich sollte sie schnell aufschreiben!$"
@@ -1081,23 +1081,23 @@ gTVWorldOfMastersText02:: @ 81ABDF2
 	.string "Das war's für heute.\n"
 	.string "Bis zum nächsten Mal.$"
 
-GabbyAndTy_Text_GabbyPreFirstBattle:: @ 81ABED8
+GabbyAndTy_Text_GabbyPreFirstBattle: @ 81ABED8
 	.string "PIA: Oh! Wir haben hier viele stark\n"
 	.string "aussehende TRAINER gesehen!\p"
 	.string "Okay, Kamera ab!\n"
 	.string "Interviewen wir jemanden!$"
 
-GabbyAndTy_Text_GabbyIntro:: @ 81ABF50
+GabbyAndTy_Text_GabbyIntro: @ 81ABF50
 	.string "PIA: Oh! Du bist {PLAYER}! Hallo!\n"
 	.string "Erinnerst du dich an uns?\p"
 	.string "Zeigst du uns, wie stark du geworden\n"
 	.string "bist? Okay, das war das Stichwort.$"
 
-GabbyAndTy_Text_GabbyDefeatFirstTime:: @ 81ABFD3
+GabbyAndTy_Text_GabbyDefeatFirstTime: @ 81ABFD3
 	.string "PIA: Mein Gefühl hat nicht getrogen.\n"
 	.string "Der TRAINER ist wirklich erstaunlich.$"
 
-GabbyAndTy_Text_WhoAreYouInterview:: @ 81AC015
+GabbyAndTy_Text_WhoAreYouInterview: @ 81AC015
 	.string "PIA: Erstaunlich! Erstaunlich!\n"
 	.string "Wer bist du?!?\p"
 	.string "Ich wusste, wir erleben etwas Außer-\n"
@@ -1108,20 +1108,20 @@ GabbyAndTy_Text_WhoAreYouInterview:: @ 81AC015
 	.string "Würdest du uns auch etwas von deiner\n"
 	.string "Zeit zur Verfügung stellen?$"
 
-GabbyAndTy_Text_QuoteFromLastInterview:: @ 81AC10A
+GabbyAndTy_Text_QuoteFromLastInterview: @ 81AC10A
 	.string "PIA: “{STR_VAR_1}!”\p"
 	.string "Erinnerst du dich? Das hast du uns das\n"
 	.string "letzte Mal nach einem Kampf gesagt.\p"
 	.string "So etwas vergesse ich nie!$"
 
-GabbyAndTy_Text_YouStompedUsInterviewAgain:: @ 81AC18D
+GabbyAndTy_Text_YouStompedUsInterviewAgain: @ 81AC18D
 	.string "Als wir das letzte Mal kämpften, hast du\n"
 	.string "uns in den Boden gerammt, bevor wir\l"
 	.string "etwas dagegen tun konnten...\p"
 	.string "Und wie sieht es heute aus? Dürfen\n"
 	.string "wir dich noch einmal interviewen?$"
 
-GabbyAndTy_Text_YouThrewABallAtUsInterviewAgain:: @ 81AC219
+GabbyAndTy_Text_YouThrewABallAtUsInterviewAgain: @ 81AC219
 	.string "Hast du bei unserem letzten Kampf nicht\n"
 	.string "einen POKéBALL nach uns geworfen?\p"
 	.string "Wir waren geschockt! Daher haben wir\n"
@@ -1129,30 +1129,30 @@ GabbyAndTy_Text_YouThrewABallAtUsInterviewAgain:: @ 81AC219
 	.string "Was meinst du? Dürfen wir dich noch\n"
 	.string "einmal interviewen?$"
 
-GabbyAndTy_Text_CleverItemSkillsInterviewAgain:: @ 81AC2D6
+GabbyAndTy_Text_CleverItemSkillsInterviewAgain: @ 81AC2D6
 	.string "Bei unserem letzten Kampf hast du uns\n"
 	.string "mit dem Einsatz der Items geschlagen.\p"
 	.string "Was meinst du? Dürfen wir dich noch\n"
 	.string "einmal interviewen?$"
 
-GabbyAndTy_Text_WeLookedRespectableInterviewAgain:: @ 81AC355
+GabbyAndTy_Text_WeLookedRespectableInterviewAgain: @ 81AC355
 	.string "In unserem letzten Kampf haben wir uns\n"
 	.string "bemüht, nicht ganz so übel auszusehen.\p"
 	.string "Was meinst du? Dürfen wir dich noch\n"
 	.string "einmal interviewen?$"
 
-GabbyAndTy_Text_InterviewAgain:: @ 81AC3CF
+GabbyAndTy_Text_InterviewAgain: @ 81AC3CF
 	.string "Was meinst du? Dürfen wir dich noch\n"
 	.string "einmal interviewen?$"
 
-GabbyAndTy_Text_DescribeYourFeelings:: @ 81AC40F
+GabbyAndTy_Text_DescribeYourFeelings: @ 81AC40F
 	.string "Ja?\n"
 	.string "Wunderbar! Danke!\p"
 	.string "Okay. Wie würdest du deine Gefühle\n"
 	.string "hinsichtlich unseres Kampfes\l"
 	.string "beschreiben? Kurz und nett, bitte.$"
 
-GabbyAndTy_Text_PerfectWellBeSeeingYou:: @ 81AC487
+GabbyAndTy_Text_PerfectWellBeSeeingYou: @ 81AC487
 	.string "PIA: Mmm, yeah!\n"
 	.string "Das ist das perfekte Schlagwort!\p"
 	.string "Ich bin überzeugt, dass dies eine groß-\n"
@@ -1162,19 +1162,19 @@ GabbyAndTy_Text_PerfectWellBeSeeingYou:: @ 81AC487
 	.string "Okay!\n"
 	.string "Man sieht sich!$"
 
-GabbyAndTy_Text_DontGiveUpKeepingEyeOut:: @ 81AC553
+GabbyAndTy_Text_DontGiveUpKeepingEyeOut: @ 81AC553
 	.string "PIA: Oh...\p"
 	.string "Okay, aber gib nicht auf!\n"
 	.string "Wir werden dich weiter im Auge behalten!$"
 
-GabbyAndTy_Text_KeepingAnEyeOutForYou:: @ 81AC59E
+GabbyAndTy_Text_KeepingAnEyeOutForYou: @ 81AC59E
 	.string "PIA: Wir werden dich im Auge behalten!$"
 
-GabbyAndTy_Text_GabbyNotEnoughMons:: @ 81AC5CA
+GabbyAndTy_Text_GabbyNotEnoughMons: @ 81AC5CA
 	.string "PIA: Gibt es irgendwo einen starken\n"
 	.string "TRAINER mit vielen POKéMON?$"
 
-GabbyAndTy_Text_GiveUsAnInterviewThisTime:: @ 81AC60B
+GabbyAndTy_Text_GiveUsAnInterviewThisTime: @ 81AC60B
 	.string "PIA: Wow, das war was!\p"
 	.string "Seit unserem letzten Kampf bist du\n"
 	.string "stärker geworden - viel stärker.\p"
@@ -1183,37 +1183,37 @@ GabbyAndTy_Text_GiveUsAnInterviewThisTime:: @ 81AC60B
 	.string "Was meinst du? Dürfen wir dich noch\n"
 	.string "einmal interviewen?$"
 
-GabbyAndTy_Text_GabbyDefeat:: @ 81AC6F8
+GabbyAndTy_Text_GabbyDefeat: @ 81AC6F8
 	.string "PIA: Das war aber ein intensiver\n"
 	.string "Kampf! Hast du alles aufgezeichnet?!?$"
 
-GabbyAndTy_Text_TyPreFirstBattle:: @ 81AC73B
+GabbyAndTy_Text_TyPreFirstBattle: @ 81AC73B
 	.string "UDO: Hey, guck mal! Ein stark\n"
 	.string "aussehender TRAINER! Und das hier\l"
 	.string "an diesem Ort! Kamera ab!$"
 
-GabbyAndTy_Text_TyIntro:: @ 81AC790
+GabbyAndTy_Text_TyIntro: @ 81AC790
 	.string "UDO: Da schau her!\n"
 	.string "Ich erinnere mich an dich!\p"
 	.string "Ich werde den ganzen Kampf mit der\n"
 	.string "Kamera aufnehmen!$"
 
-GabbyAndTy_Text_TyPostBattle:: @ 81AC7E4
+GabbyAndTy_Text_TyPostBattle: @ 81AC7E4
 	.string "UDO: Du bist ein Naturtalent!\n"
 	.string "Du gibst mir erstklassiges Bildmaterial!$"
 
-GabbyAndTy_Text_TyNotEnoughMons:: @ 81AC820
+GabbyAndTy_Text_TyNotEnoughMons: @ 81AC820
 	.string "UDO: Du hast nur ein POKéMON?\n"
 	.string "Mehr nicht?\p"
 	.string "Wenn du mehr POKéMON hättest, wäre\n"
 	.string "das Bildmaterial viel, viel besser!$"
 
-GabbyAndTy_Text_TyDefeatFirstTime:: @ 81AC892
+GabbyAndTy_Text_TyDefeatFirstTime: @ 81AC892
 	.string "UDO: Wir haben tatsächlich einen\n"
 	.string "starken TRAINER entdeckt.\l"
 	.string "Das ist unser Durchbruch.$"
 
-GabbyAndTy_Text_TyDefeat:: @ 81AC8D7
+GabbyAndTy_Text_TyDefeat: @ 81AC8D7
 	.string "UDO: Ja, alles im Kasten!\n"
 	.string "Der ganze Kampf ist auf Band!$"
 
