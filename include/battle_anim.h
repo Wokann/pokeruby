@@ -166,7 +166,6 @@ enum
 };
 
 u8 GetBattlerSpriteCoord(u8 battler, u8 coordType);
-u8 GetBattlerSpriteFinal_Y(u8 battler, u16 species, bool8 applyPicOffset);
 
 bool8 IsBattlerSpritePresent(u8 battler);
 u8 GetAnimBattlerSpriteId(u8 animBattler);
@@ -177,12 +176,6 @@ void StoreSpriteCallbackInData6(struct Sprite *sprite, void (*callback)(struct S
 void SetSpritePrimaryCoordsFromSecondaryCoords(struct Sprite *sprite);
 u8 GetBattlerSpriteDefault_Y(u8 battler);
 u8 GetSubstituteSpriteDefault_Y(u8 battler);
-
-void AnimTask_AlphaFadeIn(u8 taskId);
-void AnimTask_BlendMonInAndOut(u8 task);
-void AnimTask_BlendPalInAndOutByTag(u8 task);
-void AnimTask_GetFrustrationPowerLevel(u8 taskId);
-void AnimTask_AttackerPunchWithTrace(u8 taskId);
 
 // battle_anim_status_effects.c
 #define STAT_ANIM_PLUS1  14
@@ -239,6 +232,8 @@ u8 SmokescreenImpact(s16 x, s16 y, bool8 persist);
 // battle_anim_normal.c
 u32 UnpackSelectedBattlePalettes(s16 selector);
 
+u8 GetBattlerSpriteFinal_Y(u8 battler, u16 species, bool8 applyPicOffset);
+
 extern const struct OamData gOamData_AffineOff_ObjNormal_8x16;
 extern const struct OamData gOamData_AffineNormal_ObjBlend_16x16;
 extern const struct OamData gOamData_AffineOff_ObjNormal_8x8;
@@ -283,34 +278,6 @@ extern const struct OamData gOamData_AffineDouble_ObjNormal_32x16;
 extern const struct OamData gOamData_AffineOff_ObjNormal_64x32;
 extern const struct OamData gOamData_AffineOff_ObjBlend_64x32;
 extern const struct OamData gOamData_AffineOff_ObjBlend_16x32;
-extern const struct OamData gOamData_AffineOff_ObjNormal_16x8;
-extern const struct OamData gOamData_AffineOff_ObjNormal_32x8;
-extern const struct OamData gOamData_AffineOff_ObjNormal_8x32;
-extern const struct OamData gOamData_AffineNormal_ObjNormal_16x8;
-extern const struct OamData gOamData_AffineNormal_ObjNormal_32x8;
-extern const struct OamData gOamData_AffineNormal_ObjNormal_32x16;
-extern const struct OamData gOamData_AffineNormal_ObjNormal_8x16;
-extern const struct OamData gOamData_AffineNormal_ObjNormal_8x32;
-extern const struct OamData gOamData_AffineNormal_ObjNormal_16x32;
-extern const struct OamData gOamData_AffineDouble_ObjNormal_16x8;
-extern const struct OamData gOamData_AffineDouble_ObjNormal_32x8;
-extern const struct OamData gOamData_AffineDouble_ObjNormal_64x32;
-extern const struct OamData gOamData_AffineDouble_ObjNormal_8x32;
-extern const struct OamData gOamData_AffineOff_ObjBlend_16x8;
-extern const struct OamData gOamData_AffineOff_ObjBlend_32x8;
-extern const struct OamData gOamData_AffineOff_ObjBlend_8x32;
-extern const struct OamData gOamData_AffineOff_ObjBlend_32x64;
-extern const struct OamData gOamData_AffineNormal_ObjBlend_16x8;
-extern const struct OamData gOamData_AffineNormal_ObjBlend_32x8;
-extern const struct OamData gOamData_AffineNormal_ObjBlend_32x16;
-extern const struct OamData gOamData_AffineNormal_ObjBlend_64x32;
-extern const struct OamData gOamData_AffineNormal_ObjBlend_8x32;
-extern const struct OamData gOamData_AffineNormal_ObjBlend_16x32;
-extern const struct OamData gOamData_AffineDouble_ObjBlend_16x8;
-extern const struct OamData gOamData_AffineDouble_ObjBlend_32x8;
-extern const struct OamData gOamData_AffineDouble_ObjBlend_8x32;
-extern const struct OamData gOamData_AffineDouble_ObjBlend_16x32;
-extern const struct OamData gOamData_AffineDouble_ObjBlend_32x64;
 
 extern const struct CompressedSpriteSheet gBattleAnimPicTable[];
 extern const struct CompressedSpritePalette gBattleAnimPaletteTable[];
