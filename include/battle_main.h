@@ -2,6 +2,15 @@
 #define GUARD_BATTLE_MAIN_H
 
 #ifndef __ASSEMBLER__
+struct LinkResultWindow
+{
+    struct Window *window;
+    u16 nameTileDataOffset;
+    u8 left;
+    u8 top;
+    u8 *pokeballTilemapDest;
+};
+
 struct TrainerMoney
 {
     u8 trainerClass;
@@ -94,6 +103,7 @@ void VBlankCB_Battle(void);
 
 extern struct MultiPartnerMenuPokemon gMultiPartnerParty[MULTI_PARTY_SIZE];
 
+extern const struct LinkResultWindow gLinkResultWindows[];
 extern const struct SpriteTemplate gDebugBattleTransitionSprite;
 extern const struct OamData gOamData_BattleSpritePlayerSide;
 extern const struct OamData gOamData_BattleSpriteOpponentSide;

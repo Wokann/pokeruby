@@ -56,6 +56,8 @@
 #include "ewram.h"
 #include "constants/battle_string_ids.h"
 #include "constants/trainers.h"
+
+static void SpriteCB_DebugBattleTransition(struct Sprite *sprite);
 void SpriteCB_DebugBattleTransition_Main(struct Sprite *);
 void SpriteCB_Flicker(struct Sprite *);
 void SpriteCB_MoveWildMonToRight(struct Sprite *sprite);
@@ -154,6 +156,34 @@ u32 gUnknown_03004284;
 struct Window gSharedTextWindow;
 struct Window gBattleWindowBg1;
 struct Window gBattleWindowBg2;
+
+static const struct ScanlineEffectParams sIntroScanlineParams16Bit =
+{
+    &REG_BG3HOFS, SCANLINE_EFFECT_DMACNT_16BIT, 1
+};
+
+const struct LinkResultWindow gLinkResultWindows[] =
+{
+    {&gBattleWindowBg1, 0x20, 19, 16, (u8 *)(BG_VRAM + 0xE104)},
+    {&gBattleWindowBg2, 0x40, 19, 16, (u8 *)(BG_VRAM + 0xF104)},
+    {&gBattleWindowBg1, 0x60, 19, 48, (u8 *)(BG_VRAM + 0xE204)},
+    {&gBattleWindowBg2, 0x80, 19, 48, (u8 *)(BG_VRAM + 0xF204)},
+    {&gBattleWindowBg1, 0x20, 19, 24, (u8 *)(BG_VRAM + 0xE1C4)},
+    {&gBattleWindowBg2, 0x40, 19, 24, (u8 *)(BG_VRAM + 0xF1C4)},
+};
+
+static const u8 sText_ShedinjaJpnName[] = _("ヌケニン"); // Nukenin
+
+const struct SpriteTemplate gDebugBattleTransitionSprite =
+{
+    .tileTag = 0,
+    .paletteTag = 0,
+    .oam = &gDummyOamData,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCB_DebugBattleTransition,
+};
 
 void CB2_InitBattle(void)
 {
@@ -947,7 +977,7 @@ void BattleMainCB2(void)
 #define sState data[0]
 #define sDelay data[4]
 
-void SpriteCB_DebugBattleTransition(struct Sprite *sprite)
+static void SpriteCB_DebugBattleTransition(struct Sprite *sprite)
 {
     sprite->sState = 0;
     sprite->callback = SpriteCB_DebugBattleTransition_Main;
