@@ -1,9 +1,9 @@
 #include "global.h"
 #include "constants/rgb.h"
 #include "battle_main.h"
-#include "battle_tower.h"
 #include "event_data.h"
 #include "field_screen_effect.h"
+#include "frontier_util.h"
 #include "main.h"
 #include "menu.h"
 #include "menu_helpers.h"
@@ -178,9 +178,9 @@ static bool8 GetBattleEntryEligibility(struct Pokemon *mon)
 
     // Check if the pkmn is in the ban list
     species = GetMonData(mon, MON_DATA_SPECIES);
-    while (gBattleTowerBannedSpecies[i] != 0xFFFF)
+    while (gFrontierBannedSpecies[i] != 0xFFFF)
     {
-        if (gBattleTowerBannedSpecies[i] == species)
+        if (gFrontierBannedSpecies[i] == species)
             return FALSE;
         i++;
     }

@@ -6,6 +6,7 @@
 #include "battle_setup.h"
 #include "battle_transition.h"
 #include "constants/battle_frontier.h"
+#include "constants/battle_frontier_mons.h"
 #include "constants/battle_tower.h"
 #include "constants/characters.h"
 #include "constants/easy_chat.h"
@@ -19,6 +20,7 @@
 #include "easy_chat.h"
 #include "event_data.h"
 #include "ewram.h"
+#include "frontier_util.h"
 #include "item.h"
 #include "main.h"
 #include "new_game.h"
@@ -40,71 +42,71 @@
 #include "data/battle_tower/trainers_de.h"
 #endif
 
-static const u16 sBattleTowerHeldItems[] =
+static const u16 sBattleFrontierHeldItems[] =
 {
-    [BATTLE_TOWER_ITEM_NONE]           = ITEM_NONE,
-    [BATTLE_TOWER_ITEM_KINGS_ROCK]     = ITEM_KINGS_ROCK,
-    [BATTLE_TOWER_ITEM_SITRUS_BERRY]   = ITEM_SITRUS_BERRY,
-    [BATTLE_TOWER_ITEM_ORAN_BERRY]     = ITEM_ORAN_BERRY,
-    [BATTLE_TOWER_ITEM_CHESTO_BERRY]   = ITEM_CHESTO_BERRY,
-    [BATTLE_TOWER_ITEM_HARD_STONE]     = ITEM_HARD_STONE,
-    [BATTLE_TOWER_ITEM_FOCUS_BAND]     = ITEM_FOCUS_BAND,
-    [BATTLE_TOWER_ITEM_PERSIM_BERRY]   = ITEM_PERSIM_BERRY,
-    [BATTLE_TOWER_ITEM_MIRACLE_SEED]   = ITEM_MIRACLE_SEED,
-    [BATTLE_TOWER_ITEM_BERRY_JUICE]    = ITEM_BERRY_JUICE,
-    [BATTLE_TOWER_ITEM_MACHO_BRACE]    = ITEM_MACHO_BRACE,
-    [BATTLE_TOWER_ITEM_SILVER_POWDER]  = ITEM_SILVER_POWDER,
-    [BATTLE_TOWER_ITEM_CHERI_BERRY]    = ITEM_CHERI_BERRY,
-    [BATTLE_TOWER_ITEM_BLACK_GLASSES]  = ITEM_BLACK_GLASSES,
-    [BATTLE_TOWER_ITEM_BLACK_BELT]     = ITEM_BLACK_BELT,
-    [BATTLE_TOWER_ITEM_SOUL_DEW]       = ITEM_SOUL_DEW,
-    [BATTLE_TOWER_ITEM_CHOICE_BAND]    = ITEM_CHOICE_BAND,
-    [BATTLE_TOWER_ITEM_MAGNET]         = ITEM_MAGNET,
-    [BATTLE_TOWER_ITEM_SILK_SCARF]     = ITEM_SILK_SCARF,
-    [BATTLE_TOWER_ITEM_WHITE_HERB]     = ITEM_WHITE_HERB,
-    [BATTLE_TOWER_ITEM_DEEP_SEA_SCALE] = ITEM_DEEP_SEA_SCALE,
-    [BATTLE_TOWER_ITEM_DEEP_SEA_TOOTH] = ITEM_DEEP_SEA_TOOTH,
-    [BATTLE_TOWER_ITEM_MYSTIC_WATER]   = ITEM_MYSTIC_WATER,
-    [BATTLE_TOWER_ITEM_SHARP_BEAK]     = ITEM_SHARP_BEAK,
-    [BATTLE_TOWER_ITEM_QUICK_CLAW]     = ITEM_QUICK_CLAW,
-    [BATTLE_TOWER_ITEM_LEFTOVERS]      = ITEM_LEFTOVERS,
-    [BATTLE_TOWER_ITEM_RAWST_BERRY]    = ITEM_RAWST_BERRY,
-    [BATTLE_TOWER_ITEM_LIGHT_BALL]     = ITEM_LIGHT_BALL,
-    [BATTLE_TOWER_ITEM_POISON_BARB]    = ITEM_POISON_BARB,
-    [BATTLE_TOWER_ITEM_NEVER_MELT_ICE] = ITEM_NEVER_MELT_ICE,
-    [BATTLE_TOWER_ITEM_ASPEAR_BERRY]   = ITEM_ASPEAR_BERRY,
-    [BATTLE_TOWER_ITEM_SPELL_TAG]      = ITEM_SPELL_TAG,
-    [BATTLE_TOWER_ITEM_BRIGHT_POWDER]  = ITEM_BRIGHT_POWDER,
-    [BATTLE_TOWER_ITEM_LEPPA_BERRY]    = ITEM_LEPPA_BERRY,
-    [BATTLE_TOWER_ITEM_SCOPE_LENS]     = ITEM_SCOPE_LENS,
-    [BATTLE_TOWER_ITEM_TWISTED_SPOON]  = ITEM_TWISTED_SPOON,
-    [BATTLE_TOWER_ITEM_METAL_COAT]     = ITEM_METAL_COAT,
-    [BATTLE_TOWER_ITEM_MENTAL_HERB]    = ITEM_MENTAL_HERB,
-    [BATTLE_TOWER_ITEM_CHARCOAL]       = ITEM_CHARCOAL,
-    [BATTLE_TOWER_ITEM_PECHA_BERRY]    = ITEM_PECHA_BERRY,
-    [BATTLE_TOWER_ITEM_SOFT_SAND]      = ITEM_SOFT_SAND,
-    [BATTLE_TOWER_ITEM_LUM_BERRY]      = ITEM_LUM_BERRY,
-    [BATTLE_TOWER_ITEM_DRAGON_SCALE]   = ITEM_DRAGON_SCALE,
-    [BATTLE_TOWER_ITEM_DRAGON_FANG]    = ITEM_DRAGON_FANG,
-    [BATTLE_TOWER_ITEM_IAPAPA_BERRY]   = ITEM_IAPAPA_BERRY,
-    [BATTLE_TOWER_ITEM_WIKI_BERRY]     = ITEM_WIKI_BERRY,
-    [BATTLE_TOWER_ITEM_SEA_INCENSE]    = ITEM_SEA_INCENSE,
-    [BATTLE_TOWER_ITEM_SHELL_BELL]     = ITEM_SHELL_BELL,
-    [BATTLE_TOWER_ITEM_SALAC_BERRY]    = ITEM_SALAC_BERRY,
-    [BATTLE_TOWER_ITEM_LANSAT_BERRY]   = ITEM_LANSAT_BERRY,
-    [BATTLE_TOWER_ITEM_APICOT_BERRY]   = ITEM_APICOT_BERRY,
-    [BATTLE_TOWER_ITEM_STARF_BERRY]    = ITEM_STARF_BERRY,
-    [BATTLE_TOWER_ITEM_LIECHI_BERRY]   = ITEM_LIECHI_BERRY,
-    [BATTLE_TOWER_ITEM_STICK]          = ITEM_STICK,
-    [BATTLE_TOWER_ITEM_LAX_INCENSE]    = ITEM_LAX_INCENSE,
-    [BATTLE_TOWER_ITEM_AGUAV_BERRY]    = ITEM_AGUAV_BERRY,
-    [BATTLE_TOWER_ITEM_FIGY_BERRY]     = ITEM_FIGY_BERRY,
-    [BATTLE_TOWER_ITEM_THICK_CLUB]     = ITEM_THICK_CLUB,
-    [BATTLE_TOWER_ITEM_MAGO_BERRY]     = ITEM_MAGO_BERRY,
-    [BATTLE_TOWER_ITEM_METAL_POWDER]   = ITEM_METAL_POWDER,
-    [BATTLE_TOWER_ITEM_PETAYA_BERRY]   = ITEM_PETAYA_BERRY,
-    [BATTLE_TOWER_ITEM_LUCKY_PUNCH]    = ITEM_LUCKY_PUNCH,
-    [BATTLE_TOWER_ITEM_GANLON_BERRY]   = ITEM_GANLON_BERRY,
+    [BATTLE_FRONTIER_ITEM_NONE]           = ITEM_NONE,
+    [BATTLE_FRONTIER_ITEM_KINGS_ROCK]     = ITEM_KINGS_ROCK,
+    [BATTLE_FRONTIER_ITEM_SITRUS_BERRY]   = ITEM_SITRUS_BERRY,
+    [BATTLE_FRONTIER_ITEM_ORAN_BERRY]     = ITEM_ORAN_BERRY,
+    [BATTLE_FRONTIER_ITEM_CHESTO_BERRY]   = ITEM_CHESTO_BERRY,
+    [BATTLE_FRONTIER_ITEM_HARD_STONE]     = ITEM_HARD_STONE,
+    [BATTLE_FRONTIER_ITEM_FOCUS_BAND]     = ITEM_FOCUS_BAND,
+    [BATTLE_FRONTIER_ITEM_PERSIM_BERRY]   = ITEM_PERSIM_BERRY,
+    [BATTLE_FRONTIER_ITEM_MIRACLE_SEED]   = ITEM_MIRACLE_SEED,
+    [BATTLE_FRONTIER_ITEM_BERRY_JUICE]    = ITEM_BERRY_JUICE,
+    [BATTLE_FRONTIER_ITEM_MACHO_BRACE]    = ITEM_MACHO_BRACE,
+    [BATTLE_FRONTIER_ITEM_SILVER_POWDER]  = ITEM_SILVER_POWDER,
+    [BATTLE_FRONTIER_ITEM_CHERI_BERRY]    = ITEM_CHERI_BERRY,
+    [BATTLE_FRONTIER_ITEM_BLACK_GLASSES]  = ITEM_BLACK_GLASSES,
+    [BATTLE_FRONTIER_ITEM_BLACK_BELT]     = ITEM_BLACK_BELT,
+    [BATTLE_FRONTIER_ITEM_SOUL_DEW]       = ITEM_SOUL_DEW,
+    [BATTLE_FRONTIER_ITEM_CHOICE_BAND]    = ITEM_CHOICE_BAND,
+    [BATTLE_FRONTIER_ITEM_MAGNET]         = ITEM_MAGNET,
+    [BATTLE_FRONTIER_ITEM_SILK_SCARF]     = ITEM_SILK_SCARF,
+    [BATTLE_FRONTIER_ITEM_WHITE_HERB]     = ITEM_WHITE_HERB,
+    [BATTLE_FRONTIER_ITEM_DEEP_SEA_SCALE] = ITEM_DEEP_SEA_SCALE,
+    [BATTLE_FRONTIER_ITEM_DEEP_SEA_TOOTH] = ITEM_DEEP_SEA_TOOTH,
+    [BATTLE_FRONTIER_ITEM_MYSTIC_WATER]   = ITEM_MYSTIC_WATER,
+    [BATTLE_FRONTIER_ITEM_SHARP_BEAK]     = ITEM_SHARP_BEAK,
+    [BATTLE_FRONTIER_ITEM_QUICK_CLAW]     = ITEM_QUICK_CLAW,
+    [BATTLE_FRONTIER_ITEM_LEFTOVERS]      = ITEM_LEFTOVERS,
+    [BATTLE_FRONTIER_ITEM_RAWST_BERRY]    = ITEM_RAWST_BERRY,
+    [BATTLE_FRONTIER_ITEM_LIGHT_BALL]     = ITEM_LIGHT_BALL,
+    [BATTLE_FRONTIER_ITEM_POISON_BARB]    = ITEM_POISON_BARB,
+    [BATTLE_FRONTIER_ITEM_NEVER_MELT_ICE] = ITEM_NEVER_MELT_ICE,
+    [BATTLE_FRONTIER_ITEM_ASPEAR_BERRY]   = ITEM_ASPEAR_BERRY,
+    [BATTLE_FRONTIER_ITEM_SPELL_TAG]      = ITEM_SPELL_TAG,
+    [BATTLE_FRONTIER_ITEM_BRIGHT_POWDER]  = ITEM_BRIGHT_POWDER,
+    [BATTLE_FRONTIER_ITEM_LEPPA_BERRY]    = ITEM_LEPPA_BERRY,
+    [BATTLE_FRONTIER_ITEM_SCOPE_LENS]     = ITEM_SCOPE_LENS,
+    [BATTLE_FRONTIER_ITEM_TWISTED_SPOON]  = ITEM_TWISTED_SPOON,
+    [BATTLE_FRONTIER_ITEM_METAL_COAT]     = ITEM_METAL_COAT,
+    [BATTLE_FRONTIER_ITEM_MENTAL_HERB]    = ITEM_MENTAL_HERB,
+    [BATTLE_FRONTIER_ITEM_CHARCOAL]       = ITEM_CHARCOAL,
+    [BATTLE_FRONTIER_ITEM_PECHA_BERRY]    = ITEM_PECHA_BERRY,
+    [BATTLE_FRONTIER_ITEM_SOFT_SAND]      = ITEM_SOFT_SAND,
+    [BATTLE_FRONTIER_ITEM_LUM_BERRY]      = ITEM_LUM_BERRY,
+    [BATTLE_FRONTIER_ITEM_DRAGON_SCALE]   = ITEM_DRAGON_SCALE,
+    [BATTLE_FRONTIER_ITEM_DRAGON_FANG]    = ITEM_DRAGON_FANG,
+    [BATTLE_FRONTIER_ITEM_IAPAPA_BERRY]   = ITEM_IAPAPA_BERRY,
+    [BATTLE_FRONTIER_ITEM_WIKI_BERRY]     = ITEM_WIKI_BERRY,
+    [BATTLE_FRONTIER_ITEM_SEA_INCENSE]    = ITEM_SEA_INCENSE,
+    [BATTLE_FRONTIER_ITEM_SHELL_BELL]     = ITEM_SHELL_BELL,
+    [BATTLE_FRONTIER_ITEM_SALAC_BERRY]    = ITEM_SALAC_BERRY,
+    [BATTLE_FRONTIER_ITEM_LANSAT_BERRY]   = ITEM_LANSAT_BERRY,
+    [BATTLE_FRONTIER_ITEM_APICOT_BERRY]   = ITEM_APICOT_BERRY,
+    [BATTLE_FRONTIER_ITEM_STARF_BERRY]    = ITEM_STARF_BERRY,
+    [BATTLE_FRONTIER_ITEM_LIECHI_BERRY]   = ITEM_LIECHI_BERRY,
+    [BATTLE_FRONTIER_ITEM_STICK]          = ITEM_STICK,
+    [BATTLE_FRONTIER_ITEM_LAX_INCENSE]    = ITEM_LAX_INCENSE,
+    [BATTLE_FRONTIER_ITEM_AGUAV_BERRY]    = ITEM_AGUAV_BERRY,
+    [BATTLE_FRONTIER_ITEM_FIGY_BERRY]     = ITEM_FIGY_BERRY,
+    [BATTLE_FRONTIER_ITEM_THICK_CLUB]     = ITEM_THICK_CLUB,
+    [BATTLE_FRONTIER_ITEM_MAGO_BERRY]     = ITEM_MAGO_BERRY,
+    [BATTLE_FRONTIER_ITEM_METAL_POWDER]   = ITEM_METAL_POWDER,
+    [BATTLE_FRONTIER_ITEM_PETAYA_BERRY]   = ITEM_PETAYA_BERRY,
+    [BATTLE_FRONTIER_ITEM_LUCKY_PUNCH]    = ITEM_LUCKY_PUNCH,
+    [BATTLE_FRONTIER_ITEM_GANLON_BERRY]   = ITEM_GANLON_BERRY,
 };
 
 #include "data/battle_tower/level_50_mons.h"
@@ -226,19 +228,10 @@ const u8 gTowerFemaleTrainerGfxIds[20] =
     OBJ_EVENT_GFX_LASS,
 };
 
-const u16 gBattleTowerBannedSpecies[] =
+const u16 gFrontierBannedSpecies[] =
 {
-    SPECIES_MEW,
-    SPECIES_MEWTWO,
-    SPECIES_HO_OH,
-    SPECIES_LUGIA,
-    SPECIES_CELEBI,
-    SPECIES_KYOGRE,
-    SPECIES_GROUDON,
-    SPECIES_RAYQUAZA,
-    SPECIES_JIRACHI,
-    SPECIES_DEOXYS,
-    0xFFFF,
+    SPECIES_MEW, SPECIES_MEWTWO, SPECIES_HO_OH, SPECIES_LUGIA, SPECIES_CELEBI,
+    SPECIES_KYOGRE, SPECIES_GROUDON, SPECIES_RAYQUAZA, SPECIES_JIRACHI, SPECIES_DEOXYS, 0xFFFF
 };
 
 // Item prizes for battle tower streaks of 5 or fewer sets.
@@ -388,7 +381,7 @@ bool8 ChooseSpecialBattleTowerTrainer(void)
     winStreak = GetCurrentBattleTowerWinStreak(battleTowerLevelType);
     if (ShouldBattleEReaderTrainer(battleTowerLevelType, winStreak))
     {
-        gSaveBlock2.battleTower.battleTowerTrainerId = BATTLE_TOWER_EREADER_TRAINER_ID;
+        gSaveBlock2.battleTower.battleTowerTrainerId = TRAINER_EREADER;
         retVal = TRUE;
     }
     else
@@ -422,7 +415,7 @@ bool8 ChooseSpecialBattleTowerTrainer(void)
         }
         else
         {
-            gSaveBlock2.battleTower.battleTowerTrainerId = trainerIds[Random() % numCandidates] + BATTLE_TOWER_RECORD_MIXING_TRAINER_BASE_ID;
+            gSaveBlock2.battleTower.battleTowerTrainerId = trainerIds[Random() % numCandidates] + TRAINER_RECORD_MIXING_FRIEND;
             retVal = TRUE;
         }
     }
@@ -510,10 +503,10 @@ void SetBattleTowerTrainerGfxId(u8 trainerId)
     u8 facilityClass;
     u8 trainerObjectGfxId;
 
-    if (trainerId < BATTLE_TOWER_RECORD_MIXING_TRAINER_BASE_ID)
+    if (trainerId < TRAINER_RECORD_MIXING_FRIEND)
         facilityClass = gBattleTowerTrainers[trainerId].facilityClass;
-    else if (trainerId < BATTLE_TOWER_EREADER_TRAINER_ID)
-        facilityClass = gSaveBlock2.battleTower.records[trainerId - BATTLE_TOWER_RECORD_MIXING_TRAINER_BASE_ID].facilityClass;
+    else if (trainerId < TRAINER_EREADER)
+        facilityClass = gSaveBlock2.battleTower.records[trainerId - TRAINER_RECORD_MIXING_FRIEND].facilityClass;
     else
         facilityClass = gSaveBlock2.battleTower.ereaderTrainer.facilityClass;
 
@@ -546,7 +539,7 @@ void SetBattleTowerTrainerGfxId(u8 trainerId)
 
 void SetEReaderTrainerGfxId(void)
 {
-    SetBattleTowerTrainerGfxId(BATTLE_TOWER_EREADER_TRAINER_ID);
+    SetBattleTowerTrainerGfxId(TRAINER_EREADER);
 }
 
 void PutNewBattleTowerRecord(struct RSBattleTowerRecord *record)
@@ -644,20 +637,20 @@ void PutNewBattleTowerRecord(struct RSBattleTowerRecord *record)
 
 u8 GetBattleTowerTrainerFrontSpriteId(void)
 {
-    if (gSaveBlock2.battleTower.battleTowerTrainerId == BATTLE_TOWER_EREADER_TRAINER_ID)
+    if (gSaveBlock2.battleTower.battleTowerTrainerId == TRAINER_EREADER)
         return gFacilityClassToPicIndex[gSaveBlock2.battleTower.ereaderTrainer.facilityClass];
-    else if (gSaveBlock2.battleTower.battleTowerTrainerId < BATTLE_TOWER_RECORD_MIXING_TRAINER_BASE_ID)
+    else if (gSaveBlock2.battleTower.battleTowerTrainerId < TRAINER_RECORD_MIXING_FRIEND)
         return gFacilityClassToPicIndex[gBattleTowerTrainers[gSaveBlock2.battleTower.battleTowerTrainerId].facilityClass];
     else
-        return gFacilityClassToPicIndex[gSaveBlock2.battleTower.records[gSaveBlock2.battleTower.battleTowerTrainerId - BATTLE_TOWER_RECORD_MIXING_TRAINER_BASE_ID].facilityClass];
+        return gFacilityClassToPicIndex[gSaveBlock2.battleTower.records[gSaveBlock2.battleTower.battleTowerTrainerId - TRAINER_RECORD_MIXING_FRIEND].facilityClass];
 }
 
 u8 GetBattleTowerOpponentClass(void)
 {
-    if (gSaveBlock2.battleTower.battleTowerTrainerId == BATTLE_TOWER_EREADER_TRAINER_ID)
+    if (gSaveBlock2.battleTower.battleTowerTrainerId == TRAINER_EREADER)
         return gFacilityClassToTrainerClass[gSaveBlock2.battleTower.ereaderTrainer.facilityClass];
-    else if (gSaveBlock2.battleTower.battleTowerTrainerId >= BATTLE_TOWER_RECORD_MIXING_TRAINER_BASE_ID)
-        return gFacilityClassToTrainerClass[gSaveBlock2.battleTower.records[gSaveBlock2.battleTower.battleTowerTrainerId - BATTLE_TOWER_RECORD_MIXING_TRAINER_BASE_ID].facilityClass];
+    else if (gSaveBlock2.battleTower.battleTowerTrainerId >= TRAINER_RECORD_MIXING_FRIEND)
+        return gFacilityClassToTrainerClass[gSaveBlock2.battleTower.records[gSaveBlock2.battleTower.battleTowerTrainerId - TRAINER_RECORD_MIXING_FRIEND].facilityClass];
     else
         return gFacilityClassToTrainerClass[gBattleTowerTrainers[gSaveBlock2.battleTower.battleTowerTrainerId].facilityClass];
 }
@@ -666,12 +659,12 @@ void GetBattleTowerTrainerName(u8* dest)
 {
     s32 i;
 
-    if (gSaveBlock2.battleTower.battleTowerTrainerId == BATTLE_TOWER_EREADER_TRAINER_ID)
+    if (gSaveBlock2.battleTower.battleTowerTrainerId == TRAINER_EREADER)
     {
         for (i = 0; i < PLAYER_NAME_LENGTH; i++)
             dest[i] = gSaveBlock2.battleTower.ereaderTrainer.name[i];
     }
-    else if (gSaveBlock2.battleTower.battleTowerTrainerId < BATTLE_TOWER_RECORD_MIXING_TRAINER_BASE_ID)
+    else if (gSaveBlock2.battleTower.battleTowerTrainerId < TRAINER_RECORD_MIXING_FRIEND)
     {
         for (i = 0; i < PLAYER_NAME_LENGTH; i++)
             dest[i] = gBattleTowerTrainers[gSaveBlock2.battleTower.battleTowerTrainerId].trainerName[i];
@@ -679,7 +672,7 @@ void GetBattleTowerTrainerName(u8* dest)
     else
     {
         for (i = 0; i < PLAYER_NAME_LENGTH; i++)
-            dest[i] = gSaveBlock2.battleTower.records[gSaveBlock2.battleTower.battleTowerTrainerId - BATTLE_TOWER_RECORD_MIXING_TRAINER_BASE_ID].name[i];
+            dest[i] = gSaveBlock2.battleTower.records[gSaveBlock2.battleTower.battleTowerTrainerId - TRAINER_RECORD_MIXING_FRIEND].name[i];
     }
 
     dest[i] = EOS;
@@ -740,13 +733,13 @@ void FillBattleTowerTrainerParty(void)
         fixedIV = MAX_PER_STAT_IVS;
         battleMonsOffset = 180;
     }
-    else if (gSaveBlock2.battleTower.battleTowerTrainerId < BATTLE_TOWER_RECORD_MIXING_TRAINER_BASE_ID)
+    else if (gSaveBlock2.battleTower.battleTowerTrainerId < TRAINER_RECORD_MIXING_FRIEND)
     {
         fixedIV = MAX_PER_STAT_IVS;
         battleMonsOffset = 200;
         monPoolSize = 100;
     }
-    else if (gSaveBlock2.battleTower.battleTowerTrainerId == BATTLE_TOWER_EREADER_TRAINER_ID)
+    else if (gSaveBlock2.battleTower.battleTowerTrainerId == TRAINER_EREADER)
     {
         // Load E-Reader trainer's party.
         for (partyIndex = 0; partyIndex < FRONTIER_PARTY_SIZE; partyIndex++)
@@ -760,7 +753,7 @@ void FillBattleTowerTrainerParty(void)
         {
             CreateBattleTowerMon(
                 &gEnemyParty[partyIndex],
-                &gSaveBlock2.battleTower.records[gSaveBlock2.battleTower.battleTowerTrainerId - BATTLE_TOWER_RECORD_MIXING_TRAINER_BASE_ID].party[partyIndex]);
+                &gSaveBlock2.battleTower.records[gSaveBlock2.battleTower.battleTowerTrainerId - TRAINER_RECORD_MIXING_FRIEND].party[partyIndex]);
         }
         return;
     }
@@ -809,7 +802,7 @@ void FillBattleTowerTrainerParty(void)
             for (j = 0; j < partyIndex; j++)
             {
                 if (GetMonData(&gEnemyParty[j], MON_DATA_HELD_ITEM, NULL) != ITEM_NONE
-                 && GetMonData(&gEnemyParty[j], MON_DATA_HELD_ITEM, NULL) == sBattleTowerHeldItems[battleTowerMons[battleMonIndex].itemTableId])
+                 && GetMonData(&gEnemyParty[j], MON_DATA_HELD_ITEM, NULL) == sBattleFrontierHeldItems[battleTowerMons[battleMonIndex].itemTableId])
                     break;
             }
 
@@ -848,7 +841,7 @@ void FillBattleTowerTrainerParty(void)
             }
 
             SetMonData(&gEnemyParty[partyIndex], MON_DATA_FRIENDSHIP, &friendship);
-            SetMonData(&gEnemyParty[partyIndex], MON_DATA_HELD_ITEM, &sBattleTowerHeldItems[battleTowerMons[battleMonIndex].itemTableId]);
+            SetMonData(&gEnemyParty[partyIndex], MON_DATA_HELD_ITEM, &sBattleFrontierHeldItems[battleTowerMons[battleMonIndex].itemTableId]);
 
             // The pokemon was successfully added to the trainer's party, so it's safe to move on to
             // the next party slot.
@@ -862,9 +855,9 @@ u32 CountBattleTowerBanlistCaught(void)
     s32 i;
     u32 numCaught = 0;
 
-    for (i = 0; gBattleTowerBannedSpecies[i] != 0xFFFF; i++)
+    for (i = 0; gFrontierBannedSpecies[i] != 0xFFFF; i++)
     {
-        if (GetSetPokedexFlag(SpeciesToNationalPokedexNum(gBattleTowerBannedSpecies[i]), FLAG_GET_CAUGHT))
+        if (GetSetPokedexFlag(SpeciesToNationalPokedexNum(gFrontierBannedSpecies[i]), FLAG_GET_CAUGHT))
             numCaught++;
     }
 
@@ -924,16 +917,16 @@ void AppendIfValid(u16 species, u16 heldItem, u16 hp, u8 battleTowerLevelType, u
 
     while (1)
     {
-        if (gBattleTowerBannedSpecies[counter] == 0xFFFF)
+        if (gFrontierBannedSpecies[counter] == 0xFFFF)
             break;
 
-        if (gBattleTowerBannedSpecies[counter] == species)
+        if (gFrontierBannedSpecies[counter] == species)
             break;
 
         counter++;
     }
 
-    if (gBattleTowerBannedSpecies[counter] != 0xFFFF)
+    if (gFrontierBannedSpecies[counter] != 0xFFFF)
         return;
 
     if (battleTowerLevelType == FRONTIER_LVL_50 && monLevel > FRONTIER_MAX_LEVEL_50)
@@ -987,8 +980,8 @@ void CheckBattleTowerPartyIneligibility(void)
 
         caughtBannedMons = CountBattleTowerBanlistCaught();
 
-        for (i = 0; gBattleTowerBannedSpecies[i] != 0xFFFF; i++)
-            counter = AppendCaughtBannedMonSpeciesName(gBattleTowerBannedSpecies[i], counter, caughtBannedMons);
+        for (i = 0; gFrontierBannedSpecies[i] != 0xFFFF; i++)
+            counter = AppendCaughtBannedMonSpeciesName(gFrontierBannedSpecies[i], counter, caughtBannedMons);
 
         if (counter == 0)
         {
@@ -1018,12 +1011,12 @@ void BattleTowerSpeechToString(u16 *words)
 
 void GetBattleTowerOpponentIntroSpeech(void)
 {
-    if (gSaveBlock2.battleTower.battleTowerTrainerId == BATTLE_TOWER_EREADER_TRAINER_ID)
+    if (gSaveBlock2.battleTower.battleTowerTrainerId == TRAINER_EREADER)
         BattleTowerSpeechToString(gSaveBlock2.battleTower.ereaderTrainer.greeting);
-    else if (gSaveBlock2.battleTower.battleTowerTrainerId < BATTLE_TOWER_RECORD_MIXING_TRAINER_BASE_ID)
+    else if (gSaveBlock2.battleTower.battleTowerTrainerId < TRAINER_RECORD_MIXING_FRIEND)
         BattleTowerSpeechToString((u16 *)gBattleTowerTrainers[gSaveBlock2.battleTower.battleTowerTrainerId].speechBefore);
     else
-        BattleTowerSpeechToString(gSaveBlock2.battleTower.records[gSaveBlock2.battleTower.battleTowerTrainerId - BATTLE_TOWER_RECORD_MIXING_TRAINER_BASE_ID].greeting);
+        BattleTowerSpeechToString(gSaveBlock2.battleTower.records[gSaveBlock2.battleTower.battleTowerTrainerId - TRAINER_RECORD_MIXING_FRIEND].greeting);
 }
 
 static void HandleSpecialTrainerBattleEnd(void)
@@ -1134,7 +1127,7 @@ void SetBattleTowerProperty(void)
             gSaveBlock2.battleTower.selectedPartyMons[i] = gSelectedOrderFromParty[i];
         break;
     case BATTLE_TOWER_FUNC_RECORD_WIN:
-        if (gSaveBlock2.battleTower.battleTowerTrainerId == BATTLE_TOWER_EREADER_TRAINER_ID)
+        if (gSaveBlock2.battleTower.battleTowerTrainerId == TRAINER_EREADER)
             ClearEReaderTrainer(&gSaveBlock2.battleTower.ereaderTrainer);
         if (gSaveBlock2.battleTower.totalBattleTowerWins < 9999)
             gSaveBlock2.battleTower.totalBattleTowerWins++;
@@ -1382,10 +1375,10 @@ void SetTowerInterviewData(void)
         gSaveBlock2.battleTower.firstMonNickname[i] = gBattleMons[0].nickname[i];
 }
 
-u16 GetCurrentBattleTowerWinStreak(u8 battleTowerLevelType)
+u16 GetCurrentBattleTowerWinStreak(u8 lvlMode)
 {
-    u16 winStreak = ((gSaveBlock2.battleTower.curStreakChallengesNum[battleTowerLevelType] - 1) * FRONTIER_STAGES_PER_CHALLENGE - 1)
-                    + gSaveBlock2.battleTower.curChallengeBattleNum[battleTowerLevelType];
+    u16 winStreak = ((gSaveBlock2.battleTower.curStreakChallengesNum[lvlMode] - 1) * FRONTIER_STAGES_PER_CHALLENGE - 1)
+                    + gSaveBlock2.battleTower.curChallengeBattleNum[lvlMode];
 
     if (winStreak > MAX_STREAK)
         return MAX_STREAK;
@@ -1501,14 +1494,14 @@ u8 GetEreaderTrainerClassId(void)
     return gFacilityClassToTrainerClass[gSaveBlock2.battleTower.ereaderTrainer.facilityClass];
 }
 
-void GetEreaderTrainerName(u8 *trainerName)
+void GetEreaderTrainerName(u8 *dst)
 {
     s32 i;
 
     for (i = 0; i < PLAYER_NAME_LENGTH; i++)
-        trainerName[i] = gSaveBlock2.battleTower.ereaderTrainer.name[i];
+        dst[i] = gSaveBlock2.battleTower.ereaderTrainer.name[i];
 
-    trainerName[i] = EOS;
+    dst[i] = EOS;
 }
 
 // Checks if the saved E-Reader trainer is valid.
@@ -1588,10 +1581,10 @@ void TryHideBattleTowerReporter(void)
 #if GERMAN
 u8 GetBattleTowerTrainerFacilityClass(void)
 {
-    if (gSaveBlock2.battleTower.battleTowerTrainerId == BATTLE_TOWER_EREADER_TRAINER_ID)
+    if (gSaveBlock2.battleTower.battleTowerTrainerId == TRAINER_EREADER)
         return gSaveBlock2.battleTower.ereaderTrainer.facilityClass;
-    else if (gSaveBlock2.battleTower.battleTowerTrainerId >= BATTLE_TOWER_RECORD_MIXING_TRAINER_BASE_ID)
-        return gSaveBlock2.battleTower.records[gSaveBlock2.battleTower.battleTowerTrainerId - BATTLE_TOWER_RECORD_MIXING_TRAINER_BASE_ID].facilityClass;
+    else if (gSaveBlock2.battleTower.battleTowerTrainerId >= TRAINER_RECORD_MIXING_FRIEND)
+        return gSaveBlock2.battleTower.records[gSaveBlock2.battleTower.battleTowerTrainerId - TRAINER_RECORD_MIXING_FRIEND].facilityClass;
     else
         return gBattleTowerTrainers[gSaveBlock2.battleTower.battleTowerTrainerId].facilityClass;
 }
