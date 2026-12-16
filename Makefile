@@ -289,7 +289,7 @@ $(BUILD_DIR)/sym_ewram.ld: sym_ewram.txt $(RAMSCRGEN)
 	$(RAMSCRGEN) ewram_data $(@:.ld=.txt) $(GAME_LANGUAGE) > $@
 
 $(BUILD_DIR)/sym_common.ld: sym_common.txt
-	$(CPP) -P $(CPPFLAGS) $< | sed -e "s#tools/#../../tools/#g" > $@
+	$(CPP) -P $(CPPFLAGS) $< -o $@
 
 $(C_OBJECTS): $(BUILD_DIR)/%.o: %.c
 	@echo "$(CC1) <flags> -o $@ $<"

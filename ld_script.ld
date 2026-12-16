@@ -24,10 +24,10 @@ SECTIONS {
         INCLUDE "sym_bss.ld"
         *(.bss);
 
-        /* .bss.code starts at 0x3000F60 */
+        /* .bss.code follows the version-specific .bss layout. */
         src/m4a.o(.bss.code);
 
-        /* COMMON starts at 0x3001760 */
+        /* COMMON follows the sound driver buffer. */
         INCLUDE "sym_common.ld"
         *libc.a:sbrkr.o(COMMON);
         *(COMMON);
@@ -382,7 +382,7 @@ SECTIONS {
         src/link.o(.rodata);
         src/rtc.o(.rodata);
         src/main_menu.o(.rodata);
-		src/battle_controllers.o(.rodata);
+        src/battle_controllers.o(.rodata);
         src/data.o(.rodata);
         src/battle_bg.o(.rodata);
         data/btl_attrs.o(.rodata);
@@ -394,7 +394,7 @@ SECTIONS {
         src/battle_ai_switch_items.o(.rodata);
         src/battle_controller_link_opponent.o(.rodata);
         src/data/battle_moves.o(.rodata);
-		src/battle_main.o(.rodata);
+        src/battle_main.o(.rodata);
         src/battle_util.o(.rodata);
         src/pokemon.o(.rodata);
         src/pokemon.o(.data); /* gEvolutionTable needs to be non-const to match */
@@ -470,7 +470,7 @@ SECTIONS {
         src/battle_anim_mon_movement.o(.rodata);
         src/item.o(.rodata);
         src/debug/matsuda_debug_menu.o(.rodata);
-		src/contest.o(.rodata);
+        src/contest.o(.rodata);
         src/shop.o(.rodata);
         src/fldeff_escalator.o(.rodata);
         src/berry.o(.rodata);
@@ -1016,7 +1016,7 @@ SECTIONS {
     lib_rodata :
     ALIGN(4)
     {
-		src/m4a.o(.rodata);
+        src/m4a.o(.rodata);
         src/agb_flash.o(.rodata);
         src/agb_flash_1m.o(.rodata);
         src/agb_flash_mx.o(.rodata);
@@ -1034,10 +1034,24 @@ SECTIONS {
         src/graphics.o(.rodata);
     } > ROM =0
 
-    /* DWARF 2 sections */
+    /* DWARF debug sections.
+       Symbols in the DWARF debugging sections are relative to the beginning
+       of the section so we begin them at 0.  */
+
+    /* DWARF 1 */
+    .debug          0 : { *(.debug) }
+    .line           0 : { *(.line) }
+
+    /* GNU DWARF 1 extensions */
+    .debug_srcinfo  0 : { *(.debug_srcinfo) }
+    .debug_sfnames  0 : { *(.debug_sfnames) }
+
+    /* DWARF 1.1 and DWARF 2 */
     .debug_aranges  0 : { *(.debug_aranges) }
     .debug_pubnames 0 : { *(.debug_pubnames) }
-    .debug_info     0 : { *(.debug_info) }
+
+    /* DWARF 2 */
+    .debug_info     0 : { *(.debug_info .gnu.linkonce.wi.*) }
     .debug_abbrev   0 : { *(.debug_abbrev) }
     .debug_line     0 : { *(.debug_line) }
     .debug_frame    0 : { *(.debug_frame) }
