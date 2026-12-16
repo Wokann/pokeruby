@@ -114,7 +114,7 @@ static void WriteMysteryEventScriptWord(u8 *dest, u32 word)
     dest[3] = word >> 24;
 }
 
-bool8 TrySetMysteryEventScriptChecksum(u8 *script, const u8 * sourceScript)
+bool8 TrySetMysteryEventScriptChecksum(u8 *script, const u8 *sourceScript)
 {
     int sourceScriptAddress = (int)sourceScript;
     if (script[0x0] == 1 && script[0x11] == 15 && !ReadMysteryEventScriptWord(script + 0x12))
@@ -129,7 +129,7 @@ bool8 TrySetMysteryEventScriptChecksum(u8 *script, const u8 * sourceScript)
     return FALSE;
 }
 
-bool8 TrySetMysteryEventScriptCRC(u8 *script, const u8 * sourceScript)
+bool8 TrySetMysteryEventScriptCRC(u8 *script, const u8 *sourceScript)
 {
     int sourceScriptAddress = (int)sourceScript;
     if (script[0x0] == 1 && script[0x11] == 16 && !ReadMysteryEventScriptWord(script + 0x12))
