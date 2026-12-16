@@ -235,12 +235,12 @@ int main(int argc, char **argv)
             std::string gfx_var_name = gfx_rule.first;
             gfx_var_name.erase(
                 std::remove_if(
-                    gfx_var_name.begin(),
-                    gfx_var_name.end(),
+                    gfx_var_name.begin(), 
+                    gfx_var_name.end(), 
                     [] (char c) { return c == '#' || c == ':' || c == '='; } // invalid chars in GNU Make variables
                 ), gfx_var_name.end()
             );
-
+            
             output
                 << "ifndef " << gfx_var_name << "\n"
                 << gfx_var_name << " := defined\n"

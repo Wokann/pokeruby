@@ -172,9 +172,9 @@ static std::vector<std::pair<std::string, std::uint32_t>> GetCommonSymbols_Share
 
     if (s_pseudoCommonSectionIndex) {
         std::vector<Symbol> commonSymbolVec;
-
+    
         Seek(s_symtabOffset);
-
+    
         for (std::uint32_t i = 0; i < s_symbolCount; i++)
         {
             Symbol sym;
@@ -186,7 +186,7 @@ static std::vector<std::pair<std::string, std::uint32_t>> GetCommonSymbols_Share
             if (sectionIndex == s_pseudoCommonSectionIndex)
                 commonSymbolVec.push_back(sym);
         }
-
+    
         for (const Symbol& sym : commonSymbolVec)
         {
             Seek(s_strtabOffset + sym.nameOffset);
