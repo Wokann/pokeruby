@@ -802,11 +802,11 @@ static void AddWallpapersMenu(u8 wallpaperSet);
 
 // .rodata
 
-static const u16 sScrollingBg_Pal[] = INCGFX_U16("graphics/pokemon_storage/scrolling_bg.png", ".gbapal");
+static const u16 sScrollingBg_Pal[]          = INCGFX_U16("graphics/pokemon_storage/scrolling_bg.pal", ".gbapal");
 
 static const u16 sScrollingBg_Gfx[] = INCGFX_U16("graphics/pokemon_storage/scrolling_bg.png", ".4bpp");
 
-static const u8 sScrollingBg_Tilemap[] = INCGFX_U8("graphics/pokemon_storage/scrolling_bg_map.bin", ".lz");
+static const u32 sScrollingBg_Tilemap[]      = INCGFX_U32("graphics/pokemon_storage/scrolling_bg.bin", ".lz");
 
 const u16 sUnknownTilemap[] = {
     0x1281,
