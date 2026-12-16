@@ -208,7 +208,15 @@ extern u8 gMonMenuSelection;
 extern u8 gSelectedMonPartyId;
 extern u8 gPartyMenuMessage_IsPrinting;
 extern u16 gPartyMenuItemId;
-extern u8 gSelectedOrderFromParty[FRONTIER_PARTY_SIZE];
+// Ruby and Sapphire reuse the same EWRAM word for battle messages and party selection.
+union BattleMessageOrPartyOrder
+{
+    struct BattleMsgData *battleMsgData;
+    u8 selectedOrder[FRONTIER_PARTY_SIZE];
+};
+
+extern union BattleMessageOrPartyOrder gBattleMessageOrPartyOrder;
+#define gSelectedOrderFromParty (gBattleMessageOrPartyOrder.selectedOrder)
 extern u8 gBattlePartyCurrentOrder[PARTY_SIZE / 2];
 
 #if DEBUG

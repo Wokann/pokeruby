@@ -3,6 +3,7 @@
 #include "battle.h"
 #include "battle_anim.h"
 #include "battle_message.h"
+#include "party_menu.h"
 #include "battle_controllers.h"
 #include "battle_ai_switch_items.h"
 #include "constants/berry.h"
@@ -20,7 +21,6 @@
 #include "string_util.h"
 #include "link.h"
 #include "battle_setup.h"
-#include "battle_tower.h"
 #include "constants/flags.h"
 #include "ewram.h"
 #include "constants/battle_string_ids.h"
@@ -912,9 +912,7 @@ static const u8 sText_EmptyStatus[] = {EOS, EOS, EOS, EOS, EOS, EOS, EOS, EOS}; 
 
 static EWRAM_DATA u8 sBattlerAbilities[MAX_BATTLERS_COUNT] = {0};
 
-// Ruby reuses this EWRAM pointer outside battles; retain its linked identity.
-extern struct BattleMsgData* gSelectedOrderFromParty;
-#define gBattleMsgDataPtr gSelectedOrderFromParty
+#define gBattleMsgDataPtr (gBattleMessageOrPartyOrder.battleMsgData)
 
 static void ChooseMoveUsedParticle(u8* textBuff);
 static void ChooseTypeOfMoveUsedString(u8* dst);
