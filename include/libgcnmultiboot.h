@@ -4,7 +4,7 @@
 struct GcmbStruct
 {
     u16 counters; // GCMB_STRUCT_COUNTER1 and GCMB_STRUCT_COUNTER2
-    u8 progress;
+    vu8 progress;
     u8 filler3[0x2C - 0x3];
 };
 
