@@ -66,8 +66,8 @@ struct MailRead
     /* 0xFF*/ u8 language;
     /*0x100*/ bool8 international;
     u8 pad101[3];
-    /*0x104*/ u8 * (*unusedParserSingle)(u8 *dst, u16 word);
-    /*0x108*/ u8 * (*unusedParserMultiple)(u8 *dst, u16* words, u16 arg2, u16 arg3);
+    /*0x104*/ u8 * (*parserSingle)(u8 *dest, u16 word);
+    /*0x108*/ u8 * (*parserMultiple)(u8 *dest, const u16 *src, u16 length1, u16 length2);
     /*0x10C*/ const struct MailLayout *layout;
 };
 
@@ -479,8 +479,8 @@ void ReadMail(struct Mail *mail, MainCallback exitCallback, bool8 hasText)
     {
         sMailRead->language = GAME_LANGUAGE;
         sMailRead->international = gSpecialVar_0x8004;
-        sMailRead->unusedParserSingle = CopyEasyChatWord;
-        sMailRead->unusedParserMultiple = ConvertEasyChatWordsToString;
+        sMailRead->parserSingle = CopyEasyChatWord;
+        sMailRead->parserMultiple = ConvertEasyChatWordsToString;
         sMailRead->mailType = gSpecialVar_0x8006;
     }
     else
@@ -488,8 +488,8 @@ void ReadMail(struct Mail *mail, MainCallback exitCallback, bool8 hasText)
     {
         sMailRead->language = GAME_LANGUAGE;
         sMailRead->international = TRUE;
-        sMailRead->unusedParserSingle = CopyEasyChatWord;
-        sMailRead->unusedParserMultiple = ConvertEasyChatWordsToString;
+        sMailRead->parserSingle = CopyEasyChatWord;
+        sMailRead->parserMultiple = ConvertEasyChatWordsToString;
         if (IS_ITEM_MAIL(mail->itemId))
         {
             sMailRead->mailType = ITEM_TO_MAIL(mail->itemId);

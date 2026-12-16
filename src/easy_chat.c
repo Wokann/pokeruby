@@ -280,7 +280,7 @@ void ShowEasyChatScreen(void)
     DoEasyChatScreen(gSpecialVar_0x8004, words, CB2_ReturnToFieldContinueScript, displayedPersonType);
 }
 
-void DoEasyChatScreen(u8 type, u16 *words, void (*exitCallback)(void), u8 displayedPersonType)
+void DoEasyChatScreen(u8 type, u16 *words, MainCallback exitCallback, u8 displayedPersonType)
 {
     gEasyChatScreen->exitCallback = exitCallback;
     gEasyChatScreen->savedPhrase = words;
@@ -602,13 +602,13 @@ void InitWordSelectSelection(void)
         u8 groupId;
 
         groupId = gEasyChatScreen->selectedGroupId;
-        gEasyChatScreen->numWordSelectRows = (gEasyChatScreen->numUnlockedWordsByGroup[groupId] + 1) / 2;
+        gEasyChatScreen->numWordSelectRows = (gEasyChatScreen->numUnlockedWordsByGroup[groupId] + 1) / NUM_WORD_SELECT_COLUMNS;
         for (i = 0; i < gEasyChatScreen->numWordSelectRows; i++)
-            gEasyChatScreen->wordSelectRowLengths[i] = 2;
+            gEasyChatScreen->wordSelectRowLengths[i] = NUM_WORD_SELECT_COLUMNS;
         i--;
-        gEasyChatScreen->wordSelectRowLengths[i] = gEasyChatScreen->numUnlockedWordsByGroup[groupId] % 2;
+        gEasyChatScreen->wordSelectRowLengths[i] = gEasyChatScreen->numUnlockedWordsByGroup[groupId] % NUM_WORD_SELECT_COLUMNS;
         if (gEasyChatScreen->wordSelectRowLengths[i] == 0)
-            gEasyChatScreen->wordSelectRowLengths[i] = 2;
+            gEasyChatScreen->wordSelectRowLengths[i] = NUM_WORD_SELECT_COLUMNS;
     }
     else
     {
@@ -616,13 +616,13 @@ void InitWordSelectSelection(void)
         u8 groupId;
 
         groupId = gEasyChatScreen->selectedGroupId;
-        gEasyChatScreen->numWordSelectRows = (gEasyChatScreen->numUnlockedAlphabetWords[groupId] + 1) / 2;
+        gEasyChatScreen->numWordSelectRows = (gEasyChatScreen->numUnlockedAlphabetWords[groupId] + 1) / NUM_WORD_SELECT_COLUMNS;
         for (i = 0; i < gEasyChatScreen->numWordSelectRows; i++)
-            gEasyChatScreen->wordSelectRowLengths[i] = 2;
+            gEasyChatScreen->wordSelectRowLengths[i] = NUM_WORD_SELECT_COLUMNS;
         i--;
-        gEasyChatScreen->wordSelectRowLengths[i] = gEasyChatScreen->numUnlockedAlphabetWords[groupId] % 2;
+        gEasyChatScreen->wordSelectRowLengths[i] = gEasyChatScreen->numUnlockedAlphabetWords[groupId] % NUM_WORD_SELECT_COLUMNS;
         if (gEasyChatScreen->wordSelectRowLengths[i] == 0)
-            gEasyChatScreen->wordSelectRowLengths[i] = 2;
+            gEasyChatScreen->wordSelectRowLengths[i] = NUM_WORD_SELECT_COLUMNS;
     }
     gEasyChatScreen->wordSelectRow = 0;
     gEasyChatScreen->wordSelectColumn = 0;
