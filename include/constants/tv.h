@@ -5,34 +5,49 @@
 #define POKENEWS_SLATEPORT    1
 #define POKENEWS_GAME_CORNER  2
 #define POKENEWS_LILYCOVE     3
-#define NUM_POKENEWS_TYPES    3 // Excludes POKENEWS_NONE
+#define NUM_POKENEWS_TYPES    3 // Excludes NONE
 
 #define POKENEWS_STATE_INACTIVE 0
 #define POKENEWS_STATE_UPCOMING 1
 #define POKENEWS_STATE_ACTIVE   2
 
+// Number of days to count down until the news event occurs.
+// Nothing is aired on TV the first day
 #define POKENEWS_COUNTDOWN 4
 
-enum
-{
-    TVSHOW_OFF_AIR = 0,
-    TVSHOW_FAN_CLUB_LETTER = 1,
-    TVSHOW_RECENT_HAPPENINGS,
-    TVSHOW_PKMN_FAN_CLUB_OPINIONS,
-    TVSHOW_DUMMY,
-    TVSHOW_NAME_RATER_SHOW,
-    TVSHOW_BRAVO_TRAINER_POKEMON_PROFILE,
-    TVSHOW_BRAVO_TRAINER_BATTLE_TOWER_PROFILE,
-    TVSHOW_POKEMON_TODAY_CAUGHT = 21,
-    TVSHOW_SMART_SHOPPER,
-    TVSHOW_POKEMON_TODAY_FAILED,
-    TVSHOW_FISHING_ADVICE,
-    TVSHOW_WORLD_OF_MASTERS,
-    TVSHOW_MASS_OUTBREAK = 41,
-};
+// TV shows are categorized as being in one of 3 groups
+// - TVGROUP_NORMAL, TV shows that can appear without Record Mixing
+// - TVGROUP_RECORD_MIX, TV shows that can only appear via Record Mixing
+// - TVGROUP_OUTBREAK, just contains TVSHOW_MASS_OUTBREAK
+// Each group was allotted 20 spaces arbitrarily, though none use all 20
 
+#define TVSHOW_OFF_AIR                              0
+
+// TVGROUP_NORMAL
+#define TVGROUP_NORMAL_START                        1
+#define TVSHOW_FAN_CLUB_LETTER                      1
+#define TVSHOW_RECENT_HAPPENINGS                    2
+#define TVSHOW_PKMN_FAN_CLUB_OPINIONS               3
+#define TVSHOW_DUMMY                                4
+#define TVSHOW_NAME_RATER_SHOW                      5
+#define TVSHOW_BRAVO_TRAINER_POKEMON_PROFILE        6
+#define TVSHOW_BRAVO_TRAINER_BATTLE_TOWER_PROFILE   7
+//
 #define TVGROUP_NORMAL_END                          20
+
+// TVGROUP_RECORD_MIX
+#define TVGROUP_RECORD_MIX_START                    21
+#define TVSHOW_POKEMON_TODAY_CAUGHT                 21
+#define TVSHOW_SMART_SHOPPER                        22
+#define TVSHOW_POKEMON_TODAY_FAILED                 23
+#define TVSHOW_FISHING_ADVICE                       24
+#define TVSHOW_WORLD_OF_MASTERS                     25
 #define TVGROUP_RECORD_MIX_END                      40
+
+// TVGROUP_OUTBREAK
+#define TVGROUP_OUTBREAK_START                      41
+#define TVSHOW_MASS_OUTBREAK                        41
+//
 #define TVGROUP_OUTBREAK_END                        60
 
 // The first 5 elements of gSaveBlock1.tvShows are reserved
