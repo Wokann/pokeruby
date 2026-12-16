@@ -57,8 +57,7 @@ endif
 
 # Debug fixes (always nonmatching)
 ifeq ($(DEBUG_FIX), 1)
-  COMPARE := 0
-  DEBUG = 1
+  override DEBUG := 1
 endif
 
 # Debug

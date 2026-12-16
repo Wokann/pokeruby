@@ -9,6 +9,12 @@ include config.mk
 ifeq (compare,$(MAKECMDGOALS))
   COMPARE := 1
 endif
+ifeq ($(DEBUG_FIX),1)
+  ifneq (,$(filter compare compare_%,$(MAKECMDGOALS)))
+    $(error DEBUG_FIX builds have no matching ROM checksum)
+  endif
+  override COMPARE := 0
+endif
 
 # Default make rule
 all: rom
@@ -84,7 +90,7 @@ INCLUDE_CPP_ARGS := $(INCLUDE_DIRS:%=-iquote %)
 INCLUDE_SCANINC_ARGS := $(INCLUDE_DIRS:%=-I %)
 
 O_LEVEL ?= 2
-CPPFLAGS := $(INCLUDE_CPP_ARGS) -Werror -Wno-trigraphs -D $(GAME_VERSION) -D REVISION=$(GAME_REVISION) -D $(GAME_LANGUAGE) -D=DEBUG_FIX$(DEBUG_FIX) -D STORAGE_DEBUG_FIX=$(DEBUG_FIX) -D DEBUG=$(DEBUG) -D MODERN=$(MODERN)
+CPPFLAGS := $(INCLUDE_CPP_ARGS) -Werror -Wno-trigraphs -D $(GAME_VERSION) -D REVISION=$(GAME_REVISION) -D $(GAME_LANGUAGE) -D DEBUG_FIX=$(DEBUG_FIX) -D DEBUG=$(DEBUG) -D MODERN=$(MODERN)
 ifeq ($(MODERN),0)
   CPPFLAGS += -I tools/agbcc/include -I tools/agbcc -nostdinc -undef -std=gnu89
   CC1 := tools/agbcc/bin/agbcc$(EXE)
@@ -228,8 +234,9 @@ clean-assets:
 
 tidy: tidynonmodern tidymodern
 
-# Include the selected configuration even for nonmatching DEBUG_FIX builds.
-CLEAN_BUILDS := $(sort $(ALL_BUILDS) $(patsubst %_modern,%,$(BUILD_NAME)))
+# Include translated Debug builds even when cleaning from a release target.
+FIXED_BUILDS := $(addsuffix _fixed,$(filter %_debug,$(ALL_BUILDS)))
+CLEAN_BUILDS := $(sort $(ALL_BUILDS) $(FIXED_BUILDS) $(patsubst %_modern,%,$(BUILD_NAME)))
 ALL_BUILDS_DIRS := $(CLEAN_BUILDS:%=$(BUILD_DIR)/%)
 MODERN_BUILDS_DIRS := $(CLEAN_BUILDS:%=$(BUILD_DIR)/%_modern)
 

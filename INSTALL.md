@@ -193,3 +193,13 @@ For the modern build the toolchain also needs `lib`, `include` and
 The default agbcc build includes debug information in **pokeruby.elf**.
 The `_debug` targets select the debug versions of the games, each with
 its own ROM checksum.
+
+To use the additional Debug menu translations, run:
+
+```bash
+make -j16 DEBUG_FIX=1 ruby_debug
+```
+
+This produces `pokeruby_debug_fixed.gba`. The option selects Debug mode
+and uses a separate build directory. These modified ROMs have no reference
+checksum. Omit `DEBUG_FIX=1` when running a comparison.

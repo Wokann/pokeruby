@@ -3054,7 +3054,7 @@ void InitPokeStorageMenu(void)
 }
 
 #if DEBUG
-#if STORAGE_DEBUG_FIX
+#if DEBUG_FIX
 const u8 gText_DebugPokeStorageSet[] = _("SET");
 #else
 const u8 gText_DebugPokeStorageSet[] = _("セットする");
