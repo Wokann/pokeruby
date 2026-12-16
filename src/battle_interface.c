@@ -1841,7 +1841,7 @@ static void TryAddPokeballIconToHealthbox(u8 healthboxSpriteId, bool8 noStatus)
     pltAdder = PLTT_ID(gSprites[healthboxSpriteId].oam.paletteNum);
     pltAdder += battler + 12;
     // I don't like writing the array index like this, but I can't get it to match otherwise.
-    FillPalette(statusPalId[gBattleInterfaceStatusIcons_DynPal], pltAdder + OBJ_PLTT_OFFSET, PLTT_SIZEOF(1));
+    FillPalette(statusPalId[gStatusIconColors], pltAdder + OBJ_PLTT_OFFSET, PLTT_SIZEOF(1));
     CpuCopy16(gPlttBufferUnfaded + OBJ_PLTT_OFFSET + pltAdder, (void *)(OBJ_PLTT + pltAdder * sizeof(u16)), PLTT_SIZEOF(1));
     CpuCopy32(statusGfxPtr, OBJ_VRAM0 + (gSprites[healthboxSpriteId].oam.tileNum + tileNumAdder) * TILE_SIZE_4BPP, 3 * TILE_SIZE_4BPP);
     if (IsDoubleBattle() == TRUE || GetBattlerSide(battler) == B_SIDE_OPPONENT)

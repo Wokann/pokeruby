@@ -275,11 +275,7 @@ const u16 gBattleInterface_BallDisplayPal[] = INCGFX_U16("graphics/battle_interf
 #if GERMAN
 const u8 gHealthboxElementsGfxTable[][TILE_SIZE_4BPP] = INCBIN_U8("graphics/battle_interface/german/hpbar.4bpp",
                                                                   "graphics/battle_interface/expbar.4bpp",
-                                                                  "graphics/battle_interface/german/status_psn.4bpp",
-                                                                  "graphics/battle_interface/status_par.4bpp",
-                                                                  "graphics/battle_interface/german/status_slp.4bpp",
-                                                                  "graphics/battle_interface/german/status_frz.4bpp",
-                                                                  "graphics/battle_interface/german/status_brn.4bpp",
+                                                                  "graphics/battle_interface/german/status.4bpp",
                                                                   "graphics/battle_interface/misc.4bpp",
                                                                   "graphics/battle_interface/hpbar_anim.4bpp",
                                                                   "graphics/battle_interface/misc_frameend.4bpp",
@@ -293,11 +289,7 @@ const u8 gHealthboxElementsGfxTable[][TILE_SIZE_4BPP] = INCBIN_U8("graphics/batt
 #else
 const u8 gHealthboxElementsGfxTable[][TILE_SIZE_4BPP] = INCBIN_U8("graphics/battle_interface/hpbar.4bpp",
                                                                   "graphics/battle_interface/expbar.4bpp",
-                                                                  "graphics/battle_interface/status_psn.4bpp",
-                                                                  "graphics/battle_interface/status_par.4bpp",
-                                                                  "graphics/battle_interface/status_slp.4bpp",
-                                                                  "graphics/battle_interface/status_frz.4bpp",
-                                                                  "graphics/battle_interface/status_brn.4bpp",
+                                                                  "graphics/battle_interface/status.4bpp",
                                                                   "graphics/battle_interface/misc.4bpp",
                                                                   "graphics/battle_interface/hpbar_anim.4bpp",
                                                                   "graphics/battle_interface/misc_frameend.4bpp",
@@ -1185,7 +1177,7 @@ const u32 gSlotMachineMenu_Gfx[] = INCGFX_U32("graphics/slot_machine/german/menu
 #else
 const u32 gSlotMachineMenu_Gfx[] = INCGFX_U32("graphics/slot_machine/menu.png", ".4bpp.lz");
 #endif
-const u16 gBattleInterfaceStatusIcons_DynPal[] = INCGFX_U16("graphics/battle_interface/status.pal", ".gbapal");
+const u16 gStatusIconColors[] = INCGFX_U16("graphics/battle_interface/status.pal", ".gbapal");
 const u8 gBerryBlenderBetaArrow_Gfx[] = INCGFX_U8("graphics/berry_blender/arrow_old.png", ".4bpp"); // unused
 const u8 gBerryBlenderScoreSymbols_Gfx[] = INCGFX_U8("graphics/berry_blender/score_symbols.png", ".4bpp");
 const u8 gBerryBlenderParticles_Gfx[] = INCGFX_U8("graphics/berry_blender/particles.png", ".4bpp");

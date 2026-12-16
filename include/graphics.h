@@ -2912,7 +2912,7 @@ extern const u32 gSummaryPage_InfoEgg_Tilemap[];
 extern const u8 gSummaryScreenTextTiles[];
 #endif
 
-extern const u16 gBattleInterfaceStatusIcons_DynPal[];
+extern const u16 gStatusIconColors[];
 
 extern const u32 gSummaryPage_Skills_Tilemap[];
 extern const u8 gSummaryPage_BattleMoves_Tilemap[];
