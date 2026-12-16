@@ -2,6 +2,7 @@
 #include "battle.h"
 #include "data.h"
 #include "constants/abilities.h"
+#include "constants/battle_move_effects.h"
 #include "constants/characters.h"
 #include "constants/item_effects.h"
 #include "constants/items.h"
@@ -24,6 +25,14 @@ COMMON_DATA u8 gPlayerPartyCount = 0;
 COMMON_DATA struct Pokemon gPlayerParty[PARTY_SIZE] = {0};
 COMMON_DATA u8 gEnemyPartyCount = 0;
 COMMON_DATA struct Pokemon gEnemyParty[PARTY_SIZE] = {0};
+
+#include "data/battle_moves.h"
+
+const struct CombinedMove gCombinedMoves[2] =
+{
+    {MOVE_EMBER, MOVE_GUST, MOVE_HEAT_WAVE},
+    {0xFFFF, 0xFFFF, 0xFFFF}
+};
 
 #define SPECIES_TO_HOENN(name)      [SPECIES_##name - 1] = HOENN_DEX_##name
 #define SPECIES_TO_NATIONAL(name)   [SPECIES_##name - 1] = NATIONAL_DEX_##name

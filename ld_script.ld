@@ -382,13 +382,13 @@ SECTIONS {
         src/battle_main.o(.rodata);
         data/btl_attrs.o(.rodata);
         src/battle_main_data.o(.rodata);
+        src/battle_util.o(.rodata);
         src/battle_script_commands.o(.rodata);
         src/battle_controller_player.o(.rodata);
         src/battle_anim_smokescreen.o(.rodata);
         src/battle_controller_opponent.o(.rodata);
         src/battle_ai_switch_items.o(.rodata);
         src/battle_controller_link_opponent.o(.rodata);
-        src/battle_util.o(.rodata);
         src/pokemon.o(.rodata);
         src/pokemon.o(.data); /* gEvolutionTable needs to be non-const to match */
         src/pokemon_2.o(.rodata);
