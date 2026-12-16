@@ -23,11 +23,11 @@
 	.equiv ROM_HEADER_NINTENDO_LOGO_OFFSET, 0x04
 	.equiv ROM_HEADER_NINTENDO_LOGO_LENGTH, 0x98
 	.equiv ROM_HEADER_NINTENDO_LOGO_END,    0xA0
-	
+
 	.equiv MBPROGRESS_NONE,                 0x00
 	.equiv MBPROGRESS_LOGO_CORRECT,         0x01
 	.equiv MBPROGRESS_READY_TO_BOOT,        0x02
-	
+
 	.equiv GCMB_MAGIC_BOOTKEY_HASHVAL,      0xBB
 	.equiv GCMB_MAGIC_BOOTKEY,              0xBB
 	.equiv GCMB_MAGIC_COUNTER2,             0xCC
@@ -60,7 +60,7 @@ GameCubeMultiBoot_Hash_SkipEor:
 	thumb_func_end GameCubeMultiBoot_Hash
 
 	thumb_func_start GameCubeMultiBoot_Main
-@ void GameCubeMultiBoot_Main(struct GameCubeMultiBoot *mb)@
+@ void GameCubeMultiBoot_Main(struct GameCubeMultiBoot *mb);
 GameCubeMultiBoot_Main: @ 81DCB4C
 	@ If there is no interrupt handler, skip counter manipulation
 	ldr r1, [r0, GCMB_STRUCT_SERIAL_INTR_HANDLER]
@@ -245,7 +245,7 @@ pool_Kawa: .ascii "Kawa" @ name of BIOS developer
 pool_NintendoLogo: .4byte RomHeaderNintendoLogo
 
 	thumb_func_start GameCubeMultiBoot_ExecuteProgram
-@ void GameCubeMultiBoot_ExecuteProgram(struct GameCubeMultiBoot *mb)@
+@ void GameCubeMultiBoot_ExecuteProgram(struct GameCubeMultiBoot *mb);
 GameCubeMultiBoot_ExecuteProgram: @ 81DCC4C
 	@ If there's no multiboot image ready, just return to caller
 	ldrb r1, [r0, GCMB_STRUCT_MBPROGRESS]
@@ -264,7 +264,7 @@ GameCubeMultiBoot_ExecuteProgram_Fail:
 	thumb_func_end GameCubeMultiBoot_ExecuteProgram
 
 	thumb_func_start GameCubeMultiBoot_Init
-@ void GameCubeMultiBoot_Init(struct GameCubeMultiBoot *mb)@
+@ void GameCubeMultiBoot_Init(struct GameCubeMultiBoot *mb);
 GameCubeMultiBoot_Init: @ 81DCC60
 	ldr r3, pool_InterruptRegs
 
@@ -335,7 +335,7 @@ GameCubeMultiBoot_Init_ClearStructLoop:
 	thumb_func_end GameCubeMultiBoot_Init
 
 	non_word_aligned_thumb_func_start GameCubeMultiBoot_HandleSerialInterrupt
-@ void GameCubeMultiBoot_HandleSerialInterrupt(struct GameCubeMultiBoot *mb)@
+@ void GameCubeMultiBoot_HandleSerialInterrupt(struct GameCubeMultiBoot *mb);
 GameCubeMultiBoot_HandleSerialInterrupt: @ 81DCCAA
 	ldr r3, pool_SerialRegs
 
@@ -586,7 +586,7 @@ GcMbIntrHandler_StopUnconditionally: @ 81DCDD8
 	thumb_func_end GameCubeMultiBoot_HandleSerialInterrupt
 
 	non_word_aligned_thumb_func_start GameCubeMultiBoot_Quit
-@ void GameCubeMultiBoot_Quit()@
+@ void GameCubeMultiBoot_Quit();
 GameCubeMultiBoot_Quit: @ 81DCDDA
 	ldr r3, pool_InterruptRegs
 
