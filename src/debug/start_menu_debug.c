@@ -41,6 +41,7 @@
 #include "item.h"
 #include "pokeblock.h"
 #include "ewram.h"
+#include "agb_flash.h"
 #include "gba/flash_internal.h"
 #include "gba/m4a_internal.h"
 #include "berry_blender.h"

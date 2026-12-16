@@ -43,6 +43,14 @@
 // indicate that no specific sector should be used.
 #define FULL_SAVE_SLOT 0xFFFF
 
+// SetDamagedSectorBits states
+enum
+{
+    ENABLE,
+    DISABLE,
+    CHECK // unused
+};
+
 // Do save types
 enum
 {
@@ -51,7 +59,7 @@ enum
     SAVE_BATTLE_TOWER,
     SAVE_HALL_OF_FAME,
     SAVE_OVERWRITE_DIFFERENT_FILE,
-    SAVE_HALL_OF_FAME_ERASE_BEFORE, // unused
+    SAVE_HALL_OF_FAME_ERASE_BEFORE // unused
 };
 
 // A save sector location holds a pointer to the data for a particular sector
@@ -97,7 +105,10 @@ bool8 LinkFullSave_SetLastSectorSignature(void);
 bool8 WriteSaveBlock2(void);
 bool8 WriteSaveBlock1Sector(void);
 u8 LoadGameSave(u8 saveType);
+
+#if DEBUG
 void DebugFixSaveChecksums(void);
+#endif
 
 // save_failed_screen.c
 void DoSaveFailedScreen(u8 saveType);

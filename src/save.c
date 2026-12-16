@@ -1,5 +1,6 @@
 #include "global.h"
 #include "gba/gba.h"
+#include "agb_flash.h"
 #include "gba/flash_internal.h"
 #include "save.h"
 #include "start_menu.h"
@@ -125,26 +126,19 @@ void Save_ResetSaveCounters(void)
     gDamagedSaveSectors = 0;
 }
 
-enum
-{
-    SECTOR_DAMAGED,
-    SECTOR_OK,
-    SECTOR_CHECK, // unused
-};
-
 static bool32 SetDamagedSectorBits(u8 op, u8 sectorId)
 {
     bool32 retVal = FALSE;
 
     switch (op)
     {
-    case SECTOR_DAMAGED:
+    case ENABLE:
         gDamagedSaveSectors |= (1 << sectorId);
         break;
-    case SECTOR_OK:
+    case DISABLE:
         gDamagedSaveSectors &= ~(1 << sectorId);
         break;
-    case SECTOR_CHECK: // unused
+    case CHECK: // unused
         if (gDamagedSaveSectors & (1 << sectorId))
             retVal = TRUE;
         break;
@@ -240,12 +234,12 @@ static u8 TryWriteSector(u8 sector, u8 *data)
 {
     if (ProgramFlashSectorAndVerify(sector, data)) // is damaged?
     {
-        SetDamagedSectorBits(SECTOR_DAMAGED, sector); // set damaged sector bits.
+        SetDamagedSectorBits(ENABLE, sector); // set damaged sector bits.
         return SAVE_STATUS_ERROR;
     }
     else
     {
-        SetDamagedSectorBits(SECTOR_OK, sector); // unset damaged sector bits. it's safe now.
+        SetDamagedSectorBits(DISABLE, sector); // unset damaged sector bits. it's safe now.
         return SAVE_STATUS_OK;
     }
 }
@@ -359,7 +353,7 @@ static u8 HandleReplaceSector(u16 sectorId, const struct SaveSectorLocation *loc
 
     if (status == SAVE_STATUS_ERROR)
     {
-        SetDamagedSectorBits(SECTOR_DAMAGED, sector);
+        SetDamagedSectorBits(ENABLE, sector);
         return SAVE_STATUS_ERROR;
     }
     else
@@ -377,12 +371,12 @@ static u8 HandleReplaceSector(u16 sectorId, const struct SaveSectorLocation *loc
 
         if (status == SAVE_STATUS_ERROR)
         {
-            SetDamagedSectorBits(SECTOR_DAMAGED, sector);
+            SetDamagedSectorBits(ENABLE, sector);
             return SAVE_STATUS_ERROR;
         }
         else
         {
-            SetDamagedSectorBits(SECTOR_OK, sector);
+            SetDamagedSectorBits(DISABLE, sector);
             return SAVE_STATUS_OK;
         }
     }
@@ -400,14 +394,14 @@ static u8 CopySectorSignatureByte(u16 sectorId, const struct SaveSectorLocation 
     if (ProgramFlashByte(sector, SECTOR_SIGNATURE_OFFSET, ((u8 *)gReadWriteSector)[SECTOR_SIGNATURE_OFFSET]))
     {
         // sector is damaged, so enable the bit in gDamagedSaveSectors and restore the last written sector and save counter.
-        SetDamagedSectorBits(SECTOR_DAMAGED, sector);
+        SetDamagedSectorBits(ENABLE, sector);
         gLastWrittenSector = gLastKnownGoodSector;
         gSaveCounter = gLastSaveCounter;
         return SAVE_STATUS_ERROR;
     }
     else
     {
-        SetDamagedSectorBits(SECTOR_OK, sector);
+        SetDamagedSectorBits(DISABLE, sector);
         return SAVE_STATUS_OK;
     }
 }
@@ -422,14 +416,14 @@ static u8 WriteSectorSignatureByte(u16 sectorId, const struct SaveSectorLocation
     if (ProgramFlashByte(sector, SECTOR_SIGNATURE_OFFSET, SECTOR_SIGNATURE & 0xFF))
     {
         // sector is damaged, so enable the bit in gDamagedSaveSectors and restore the last written sector and save counter.
-        SetDamagedSectorBits(SECTOR_DAMAGED, sector);
+        SetDamagedSectorBits(ENABLE, sector);
         gLastWrittenSector = gLastKnownGoodSector;
         gSaveCounter = gLastSaveCounter;
         return SAVE_STATUS_ERROR;
     }
     else
     {
-        SetDamagedSectorBits(SECTOR_OK, sector);
+        SetDamagedSectorBits(DISABLE, sector);
         return SAVE_STATUS_OK;
     }
 }
@@ -884,7 +878,7 @@ u8 TryWriteSpecialSaveSector(u8 *src, u16 size)
     for (i = 0; i < size; i++)
         section->data[i] = src[i];
 
-    sSpecialSaveSectorWriteStatus = ProgramFlashSectorAndVerifyNBytes(gSpecialSaveSectors[0], section, sizeof(struct SaveSector));
+    sSpecialSaveSectorWriteStatus = ProgramFlashSectorAndVerifyNBytes(gSpecialSaveSectors[0], (u8 *)section, sizeof(struct SaveSector));
 
     if (sSpecialSaveSectorWriteStatus)
         return SAVE_STATUS_ERROR;

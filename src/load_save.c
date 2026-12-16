@@ -1,9 +1,10 @@
 #include "global.h"
-#include "gba/flash_internal.h"
 #include "load_save.h"
 #include "main.h"
-#include "pokemon.h"
 #include "overworld.h"
+#include "pokemon.h"
+#include "gba/flash_internal.h"
+#include "agb_flash.h"
 
 COMMON_DATA bool32 gFlashMemoryPresent = 0;
 

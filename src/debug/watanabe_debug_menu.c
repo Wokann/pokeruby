@@ -8,7 +8,7 @@
 #include "decompress.h"
 #include "ewram.h"
 #include "random.h"
-#include "gba/flash_internal.h"
+#include "agb_flash.h"
 #include "constants/items.h"
 #include "constants/species.h"
 #include "constants/moves.h"
@@ -385,7 +385,7 @@ const u8 gWatanabeDebugFlashDataPrefix[] = {0x25, 0x20, 0x01, 0x08};
 
 void WatanabeDebug_ProgramFlashSector30(void)
 {
-    ProgramFlashSectorAndVerify(30, (void *)gWatanabeDebugFlashDataPrefix);
+    ProgramFlashSectorAndVerify(SECTOR_ID_SPECIAL_1, (void *)gWatanabeDebugFlashDataPrefix);
 }
 
 void CB2_WatanabeDebugSaveGame(void)
