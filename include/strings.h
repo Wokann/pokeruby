@@ -281,7 +281,7 @@ extern const u8 OtherText_TheField[];
 extern const u8 OtherText_TheField2[];
 extern const u8 gText_ThePC[];
 
-extern const u8 *const gBagMenu_ReturnToStrings[7];
+extern const u8 *const gBagMenu_ReturnToStrings[];
 
 extern const u8 gText_ReturnTo[];
 extern const u8 gText_WhatWouldYouLikeToDo[];
