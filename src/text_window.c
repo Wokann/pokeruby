@@ -1,9 +1,10 @@
 #include "global.h"
-#include "graphics.h"
-#include "text_window.h"
-#include "main.h"
-#include "palette.h"
 #include "text.h"
+#include "text_window.h"
+#include "window.h"
+#include "palette.h"
+#include "main.h"
+#include "graphics.h"
 
 #define STD_WINDOW_PALETTE_NUM 14
 
@@ -83,7 +84,7 @@ static const struct TilesPal sWindowFrames[WINDOW_FRAMES_COUNT] =
     {gTextWindowFrame17_Gfx, gTextWindowFrame17_Pal},
     {gTextWindowFrame18_Gfx, gTextWindowFrame18_Pal},
     {gTextWindowFrame19_Gfx, gTextWindowFrame19_Pal},
-    {gTextWindowFrame20_Gfx, gTextWindowFrame20_Pal},
+    {gTextWindowFrame20_Gfx, gTextWindowFrame20_Pal}
 };
 
 static const u16 sDialogueFrameTilemap[5][7] =
