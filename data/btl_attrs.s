@@ -1,9 +1,6 @@
-@ the second big chunk of data
-
 #define __ASSEMBLER__ 1
 #include "battle_main.h"
 #include "pokeblock.h"
-#include "scanline_effect.h"
 #undef __ASSEMBLER__
 
 #include "constants/battle.h"
@@ -16,57 +13,6 @@
 	.include "constants/constants.inc"
 
 	.section .rodata
-
-	.align 2
-sIntroScanlineParams16Bit:: @ 81F9674
-	.4byte REG_BG3HOFS
-	.4byte SCANLINE_EFFECT_DMACNT_16BIT
-	.4byte 1
-
-	.align 2
-gLinkResultWindows:: @ 81F9680
-	.4byte gBattleWindowBg1
-	.2byte 0x20
-	.byte 0x13
-	.byte 0x10
-	.4byte BG_VRAM + 0xE104
-
-	.4byte gBattleWindowBg2
-	.2byte 0x40
-	.byte 0x13
-	.byte 0x10
-	.4byte BG_VRAM + 0xF104
-
-	.4byte gBattleWindowBg1
-	.2byte 0x60
-	.byte 0x13
-	.byte 0x30
-	.4byte BG_VRAM + 0xE204
-
-	.4byte gBattleWindowBg2
-	.2byte 0x80
-	.byte 0x13
-	.byte 0x30
-	.4byte BG_VRAM + 0xF204
-
-	.4byte gBattleWindowBg1
-	.2byte 0x20
-	.byte 0x13
-	.byte 0x18
-	.4byte BG_VRAM + 0xE1C4
-
-	.4byte gBattleWindowBg2
-	.2byte 0x40
-	.byte 0x13
-	.byte 0x18
-	.4byte BG_VRAM + 0xF1C4
-
-sText_ShedinjaJpnName:: @ 81F96C8
-	.string "ヌケニン$" @ "Nukenin" (Shedinja)
-
-	.align 2
-gDebugBattleTransitionSprite:: @ 81F96D0
-	spr_template 0, 0, gDummyOamData, gDummySpriteAnimTable, NULL, gDummySpriteAffineAnimTable, SpriteCB_DebugBattleTransition
 
 .if DEBUG
 

@@ -23,16 +23,6 @@
 #include "constants/trainers.h"
 #include "constants/rgb.h"
 
-struct LinkResultWindow {
-    struct Window *window;
-    u16 nameTileDataOffset;
-    u8 left;
-    u8 top;
-    u8 *pokeballTilemapDest;
-};
-
-extern const struct LinkResultWindow gLinkResultWindows[];
-
 static const struct OamData sVsLetter_V_OamData = {
     .affineMode = ST_OAM_AFFINE_DOUBLE,
     .size = SPRITE_SIZE(64x64)
