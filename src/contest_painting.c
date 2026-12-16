@@ -17,6 +17,19 @@
 #include "string_util.h"
 #include "strings.h"
 #include "text.h"
+
+struct ContestPaintingBuffers
+{
+    u16 pixels[0x1000];
+    u16 palette[0x100];
+};
+
+struct LabelPair
+{
+    const u8 *prefix;
+    const u8 *suffix;
+};
+
 static u8 sHoldState;
 static u16 sMosaicVal;
 static u16 sFadeCounter;
@@ -100,7 +113,7 @@ static void VBlankCB_ContestPainting(void);
 static void _InitContestMonPixels(u8 *spriteGfx, u16 *palette, u16 (*destPixels)[MON_PIC_HEIGHT][MON_PIC_WIDTH]);
 static void CreateContestPaintingPicture(u8 contestWinnerId, bool8 isForArtist);
 
-void SetContestWinnerForPainting(u32 contestWinnerId)
+void SetContestWinnerForPainting(int contestWinnerId)
 {
     // Possibly a fakematch. Assigning to gCurContestWinner directly as in Emerald changes the generated code.
     struct ContestWinner *curWinner = &gCurContestWinner;
