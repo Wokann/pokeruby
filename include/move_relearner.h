@@ -3,4 +3,4 @@
 
 void TeachMoveRelearnerMove(void);
 
-#endif // GUARD_MOVE_RELEARNER_H
+#endif //GUARD_MOVE_RELEARNER_H

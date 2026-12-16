@@ -10,4 +10,4 @@ enum {
     SCROLL_ARROW_COUNT
 };
 
-#endif // GUARD_LIST_MENU_H
+#endif //GUARD_LIST_MENU_H

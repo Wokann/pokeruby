@@ -1,5 +1,4 @@
 #include "global.h"
-#include "constants/rgb.h"
 #include "decompress.h"
 #include "event_data.h"
 #include "graphics.h"
@@ -9,11 +8,14 @@
 #include "rtc.h"
 #include "scanline_effect.h"
 #include "sound.h"
+#include "sprite.h"
 #include "strings.h"
 #include "task.h"
 #include "trig.h"
 #include "wallclock.h"
+#include "constants/rgb.h"
 #include "constants/songs.h"
+
 static void CB2_WallClock(void);
 static void WallClockInit(void);
 static void Task_SetClock_WaitFadeIn(u8 taskId);

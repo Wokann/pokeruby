@@ -29,10 +29,10 @@ struct MailboxStruct
 };
 
 void ReshowPlayerPC(u8 var);
+void Mailbox_ReturnToMailListAfterDeposit(void);
 void NewGameInitPCItems(void);
 void BedroomPC(void);
 void PlayerPC(void);
 void ItemStorage_ReshowAfterBagMenu(void);
-void Mailbox_ReturnToMailListAfterDeposit(void);
 
-#endif // GUARD_PLAYER_PC_H
+#endif //GUARD_PLAYER_PC_H

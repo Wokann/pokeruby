@@ -251,4 +251,4 @@ struct GabbyAndTyData
     /*2b1b*/ u8 valB_5:3;
 };
 
-#endif // GUARD_GLOBAL_TV_H
+#endif //GUARD_GLOBAL_TV_H

@@ -4,4 +4,4 @@
 void RecordMixingPlayerSpotTriggered(void);
 void Task_RecordMixing_Main(u8 taskId);
 
-#endif // GUARD_RECORD_MIXING_H
+#endif //GUARD_RECORD_MIXING_H

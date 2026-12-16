@@ -16,4 +16,4 @@ void DoBerryBlending(void);
 void ShowBerryBlenderRecordWindow(void);
 void SetPlayerBerryData(u8 playerId, u16 itemId);
 
-#endif //GUARD_BERRY_BLENDER_H
+#endif // GUARD_BERRY_BLENDER_H

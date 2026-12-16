@@ -37,4 +37,4 @@ void TryPutPokemonTodayOnAir(void);
 u8 GetTVGroupByShowId(u8 kind);
 void CompactPokeNews(void);
 
-#endif // GUARD_TV_H
+#endif //GUARD_TV_H

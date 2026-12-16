@@ -262,4 +262,4 @@ enum {
     TRAINER_CLASS_SIS_AND_BRO
 };
 
-#endif // GUARD_TRAINERS_H
+#endif  // GUARD_TRAINERS_H

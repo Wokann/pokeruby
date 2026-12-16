@@ -3838,4 +3838,4 @@ extern const u8 gTrainerPalette_MagmaAdminM[];
 extern const u8 gTrainerPalette_UnusedAqua[];
 extern const u8 gTrainerPalette_Wallace[];
 
-#endif  // GUARD_GRAPHICS_H
+#endif //GUARD_GRAPHICS_H

@@ -318,4 +318,4 @@ u8 SpriteTileAllocBitmapOp(u16 bit, u8 op);
 
 extern const struct SpriteTemplate gDummySpriteTemplate;
 
-#endif // GUARD_SPRITE_H
+#endif //GUARD_SPRITE_H

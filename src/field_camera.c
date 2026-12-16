@@ -90,7 +90,7 @@ void FieldUpdateBgTilemapScroll(void)
     }
 }
 
-void GetCameraOffsetWithPan(u16 *x, u16 *y)
+void GetCameraOffsetWithPan(s16 *x, s16 *y)
 {
     *x = sFieldCameraOffset.xPixelOffset + sHorizontalCameraPan;
     *y = sFieldCameraOffset.yPixelOffset + sVerticalCameraPan + 8;

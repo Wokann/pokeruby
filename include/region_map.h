@@ -96,26 +96,26 @@ struct RegionMapState
 
 extern struct RegionMapState *const gRegionMapState;
 
-void InitRegionMap(struct RegionMap *regionMap, bool8 zoomed);
 void InitRegionMapData(struct RegionMap *regionMap, bool8 zoomed);
 bool8 LoadRegionMapGfx(void);
-void FreeRegionMapIconResources(void);
-u8 DoRegionMapInputCallback(void);
-void SetRegionMapDataForZoom(void);
-bool8 UpdateRegionMapZoom(void);
 void UpdateRegionMapVideoRegs(void);
-void PokedexAreaScreen_UpdateRegionMapVariablesAndVideoRegs(s16 x, s16 y);
-mapsec_u16_t CorrectSpecialMapSecId(mapsec_u16_t mapSecId);
-void CreateRegionMapCursor(u16 tileTag, u16 paletteTag);
+void InitRegionMap(struct RegionMap *regionMap, bool8 zoomed);
+u8 DoRegionMapInputCallback(void);
+bool8 UpdateRegionMapZoom(void);
+void FreeRegionMapIconResources(void);
+mapsec_u16_t GetRegionMapSecIdAt(u16 x, u16 y);
 void CreateRegionMapPlayerIcon(u16 tileTag, u16 paletteTag);
+void CreateRegionMapCursor(u16 tileTag, u16 paletteTag);
 const u8 *GetMapName(u8 *dest, mapsec_u16_t regionMapId, u16 padLength);
 const u8 *GetMapNameGeneric(u8 *dest, mapsec_u16_t mapSecId);
 const u8 *CopyLocationName(u8 *dest, mapsec_u16_t mapSecId);
+mapsec_u16_t CorrectSpecialMapSecId(mapsec_u16_t mapSecId);
+void PokedexAreaScreen_UpdateRegionMapVariablesAndVideoRegs(s16 x, s16 y);
 void CB2_OpenFlyMap(void);
 void CB2_OpenDebugRegionMap(void);
-mapsec_u16_t GetRegionMapSecIdAt(u16 x, u16 y);
 void TrySetPlayerIconBlink(void);
+void SetRegionMapDataForZoom(void);
 
 extern const struct RegionMapLocation gRegionMapEntries[];
 
-#endif // GUARD_REGION_MAP_H
+#endif //GUARD_REGION_MAP_H

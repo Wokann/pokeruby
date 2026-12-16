@@ -1261,4 +1261,4 @@ extern const u8 sText_Dot2[];
 // reset_rtc_screen
 extern const u8 gText_Confirm2[];
 
-#endif
+#endif // GUARD_STRINGS_H

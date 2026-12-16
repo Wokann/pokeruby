@@ -312,4 +312,4 @@ void SetStartledString(u8 contestant, u8 jam);
 #define eContestDebugMode         (gSharedMem[0x18000])
 #define eContestTempSave                (*(struct ContestTempSave *)(gSharedMem + 0x18004))
 
-#endif // GUARD_CONTEST_H
+#endif //GUARD_CONTEST_H

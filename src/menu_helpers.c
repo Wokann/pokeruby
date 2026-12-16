@@ -173,9 +173,9 @@ static void Task_CallYesOrNoCallback(u8 taskId)
     }
 }
 
-void DoYesNoFuncWithChoice(u8 taskId, const struct YesNoFuncTable *funcTable)
+void DoYesNoFuncWithChoice(u8 taskId, const struct YesNoFuncTable *data)
 {
-    sYesNo = *funcTable;
+    sYesNo = *data;
     gTasks[taskId].func = Task_CallYesOrNoCallback;
 }
 

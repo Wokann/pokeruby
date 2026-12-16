@@ -74,6 +74,8 @@ extern const struct YesNoFuncTable gSecretBasePC_SelectedDecorationActions[];
 extern const u8 gText_DecorationNameUnavailableInRoom[];
 
 void DoSecretBaseDecorationMenu(u8 taskId);
+void ShowDecorationOnMap(u16 mapX, u16 mapY, u16 decIdx);
+void DoPlayerRoomDecorationMenu(u8 taskId);
 void LoadDecorationMenuPalette(void);
 void HandleDecorationActionsMenuInput(u8 taskId);
 void PrintCurMainMenuDescription(void);
@@ -97,8 +99,6 @@ int PrintDecorationItemDescription(u8 itemIndex);
 void PrintDecorationItemDescription(u8 itemIndex);
 #endif
 void IdentifyOwnedDecorationsCurrentlyInUse(u8 taskId);
-bool8 IsSelectedDecorInThePC(void);
-void ShowDecorationOnMap(u16 mapX, u16 mapY, u16 decIdx);
 void Task_PlaceDecoration(u8 taskId);
 void ConfigureCameraObjectForPlacingDecoration(struct PlaceDecorationGraphicsDataBuffer *data, u8 decoIdx);
 void SetUpPlacingDecorationPlayerAvatar(u8 taskId, struct PlaceDecorationGraphicsDataBuffer *data);
@@ -119,14 +119,13 @@ void ReturnDecorationPrompt(u8 taskId);
 void StopPuttingAwayDecorationsPrompt(u8 taskId);
 void FieldCB_StopPuttingAwayDecorations(void);
 void TossDecorationPrompt(u8 taskId);
-
+bool8 IsSelectedDecorInThePC(void);
 void DecorationMenuAction_Decorate(u8 taskId);
 void DecorationItemsMenuAction_AttemptPlace(u8 taskId);
 void DecorationItemsMenuAction_Cancel(u8 taskId);
 void DecorationMenuAction_PutAway(u8 taskId);
 void DecorationMenuAction_Toss(u8 taskId);
 void DecorationItemsMenuAction_AttemptToss(u8 taskId);
-
 void DontTossDecoration(u8 taskId);
 void AttemptCancelPlaceDecoration(u8 taskId);
 void PlaceDecoration(u8 taskId);
@@ -134,6 +133,5 @@ void CancelDecorating(u8 taskId);
 void AttemptCancelPutAwayDecoration(u8 taskId);
 void StopPuttingAwayDecorations(u8 taskId);
 void TossDecoration(u8 taskId);
-void DoPlayerRoomDecorationMenu(u8 taskId);
 
-#endif // GUARD_DECORATION_H
+#endif //GUARD_DECORATION_H

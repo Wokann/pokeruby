@@ -13,9 +13,6 @@
 
 #define POKENEWS_COUNTDOWN 4
 
-#define NUM_NORMAL_TVSHOW_SLOTS 5
-#define TV_SHOWS_COUNT (NUM_NORMAL_TVSHOW_SLOTS + 20)
-
 enum
 {
     TVSHOW_OFF_AIR = 0,
@@ -34,11 +31,16 @@ enum
     TVSHOW_MASS_OUTBREAK = 41,
 };
 
-#define SMARTSHOPPER_NUM_ITEMS 3
-
 #define TVGROUP_NORMAL_END                          20
 #define TVGROUP_RECORD_MIX_END                      40
 #define TVGROUP_OUTBREAK_END                        60
+
+// The first 5 elements of gSaveBlock1.tvShows are reserved
+// for TV shows from TVGROUP_NORMAL. The remainder are for TV
+// shows from TVGROUP_RECORD_MIX.
+#define NUM_NORMAL_TVSHOW_SLOTS 5
+#define TV_SHOWS_COUNT (NUM_NORMAL_TVSHOW_SLOTS + 20)
+
 #define PLAYERS_HOUSE_TV_NONE  0
 #define PLAYERS_HOUSE_TV_LATI  1
 #define PLAYERS_HOUSE_TV_MOVIE 2
@@ -58,6 +60,8 @@ enum
 #define SMARTSHOPPER_STATE_CLERK_MAX      11
 #define SMARTSHOPPER_STATE_OUTRO_MAX      12
 
+#define SMARTSHOPPER_NUM_ITEMS 3
+
 // TV Show states for Bravo Trainer's Battle Tower interview
 #define BRAVOTOWER_STATE_INTRO                 0
 #define BRAVOTOWER_STATE_NEW_RECORD            1
@@ -75,4 +79,4 @@ enum
 #define BRAVOTOWER_STATE_RESPONSE_UNSATISFIED 13
 #define BRAVOTOWER_STATE_OUTRO                14
 
-#endif // GUARD_CONSTANTS_TV_H
+#endif //GUARD_CONSTANTS_TV_H
