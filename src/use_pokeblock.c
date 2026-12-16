@@ -278,7 +278,7 @@ static void LoadUsePokeblockMenu(void)
         case 11:
             gKeyRepeatStartDelay = 20;
             gPokenavState->playerPartyCount = CalculatePlayerPartyCount();
-            gPokenavState->needsDraw = 0;
+            gPokenavState->graph.needsDraw = 0;
             gPokenavState->portraitSprite = NULL;
             InitPartyConditionListParameters();
             gPokenavState->setupStep = 0;
@@ -315,7 +315,7 @@ static void LoadUsePokeblockMenu(void)
             sInfo->mainState++;
             break;
         case 17:
-            CalcPokeblockConditionGraphPositions(gPokenavState->conditions[0], gPokenavState->savedPositions[0]);
+            CalcPokeblockConditionGraphPositions(gPokenavState->graph.conditions[0], gPokenavState->graph.savedPositions[0]);
             ConditionGraph_InitResetScanline();
             sInfo->mainState++;
             break;
@@ -326,7 +326,7 @@ static void LoadUsePokeblockMenu(void)
             }
             break;
         case 19:
-            ConditionGraph_Update(gPokenavState->savedPositions[0]);
+            ConditionGraph_Update(gPokenavState->graph.savedPositions[0]);
             sInfo->mainState++;
             break;
         case 20:
@@ -569,8 +569,8 @@ static void ShowPokeblockResults(void)
             break;
         case 2:
             CalculateConditionEnhancements();
-            CalcPokeblockConditionGraphPositions(sInfo->conditionsAfterBlock, gPokenavState->savedPositions[CONDITION_GRAPH_LOAD_MAX - 1]);
-            StartPokeblockConditionGraphReset(gPokenavState->savedPositions[gPokenavState->loadId], gPokenavState->savedPositions[CONDITION_GRAPH_LOAD_MAX - 1]);
+            CalcPokeblockConditionGraphPositions(sInfo->conditionsAfterBlock, gPokenavState->graph.savedPositions[CONDITION_GRAPH_LOAD_MAX - 1]);
+            StartPokeblockConditionGraphReset(gPokenavState->graph.savedPositions[gPokenavState->loadId], gPokenavState->graph.savedPositions[CONDITION_GRAPH_LOAD_MAX - 1]);
             LoadAndCreateUpDownSprites();
             sInfo->mainState++;
             break;

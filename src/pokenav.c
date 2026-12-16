@@ -42,6 +42,21 @@ enum {
 
 #define SHIFT_RIGHT_ADJUSTED(n, s) (((n) >> (s)) + (((n) >> ((s) - 1)) & 1))
 
+static void CreateMovingBgDotsTask(void);
+static void UpdateConditionGraphMenuWindows(u16 bufferIndex);
+static void InitListItems(void);
+static void PrintListItems(u16 topIndex, u16 printStart, u16 numItems);
+static void InitMenuOptionGlow(void);
+static void ResetBldCnt(void);
+static void SpriteCB_OptionSlide(struct Sprite *sprite);
+static void LoadPokenavOptionPalettes(u8 menuType);
+static void InitConditionSparkles(u8 count, bool8 allowFirstShowAll);
+static void ShowAllConditionSparkles(void);
+static bool8 LoadNewSelection_CancelToMon(void);
+static bool8 LoadNewSelection_MonToCancel(void);
+static bool8 LoadNewSelection_MonToMon(void);
+static u8 *CopyConditionMonNameGender(u8 *str, u16 listId, u8 displayMode);
+
 // Static RAM declarations
 
 static EWRAM_DATA u8 sRegionMapLinkLandmarkPrintState[4] = {};
@@ -422,7 +437,7 @@ void Task_MoveBgDots(u8 taskId)
     }
 }
 
-void CreateMovingBgDotsTask(void)
+static void CreateMovingBgDotsTask(void)
 {
     gPokenavState->bg3ScrollOffset = 0;
     gPokenavState->bg3ScrollFrameCounter = 0;
@@ -840,7 +855,7 @@ void ConditionGraph_InitWindow(void)
     REG_WINOUT = (WINOUT_WIN01_BG_ALL | WINOUT_WIN01_OBJ) & ~WINOUT_WIN01_BG2;
 }
 
-void UpdateConditionGraphMenuWindows(u16 bufferIndex)
+static void UpdateConditionGraphMenuWindows(u16 bufferIndex)
 {
     Menu_PrintText(gPokenavState->nameText[bufferIndex], 13, 1);
 
@@ -988,7 +1003,7 @@ bool8 LoadPokenavListScreenStep(void)
     return TRUE;
 }
 
-void MoveListWindow(s16 delta)
+static void MoveListWindow(s16 delta)
 {
     s16 tilemapRow;
     s16 listIndex;
@@ -1107,7 +1122,7 @@ void ClearTrainerEyesListStats(void)
     Menu_EraseWindowRect(0, 9, 11, 16);
 }
 
-void InitListItems(void)
+static void InitListItems(void)
 {
     s16 visibleRowCount = (gPokenavState->lastVisibleListIndex - gPokenavState->windowTopIndex) + 1;
     if (visibleRowCount < POKENAV_LIST_ROWS)
@@ -1121,7 +1136,7 @@ bool8 LoadPokenavListRowsStep(void)
     return PrintPokenavListRowStep();
 }
 
-void PrintListItems(u16 topIndex, u16 printStart, u16 numItems)
+static void PrintListItems(u16 topIndex, u16 printStart, u16 numItems)
 {
     gPokenavState->printIndex = topIndex;
     gPokenavState->listTilemapRowToDraw = printStart;
@@ -2005,7 +2020,7 @@ void DisableMenuOptionHighlightWindow(void)
     REG_DISPCNT &= ~DISPCNT_WIN0_ON;
 }
 
-void InitMenuOptionGlow(void)
+static void InitMenuOptionGlow(void)
 {
     if (!gPokenavState->menuOptionBlendMode)
     {
@@ -2044,13 +2059,13 @@ void StartSelectedMenuOptionFadeOut(void)
     }
 }
 
-void ResetBldCnt(void)
+static void ResetBldCnt(void)
 {
     gPokenavState->menuOptionBlendMode = 0;
     REG_BLDCNT = BLDCNT_EFFECT_NONE;
 }
 
-void SpriteCB_OptionSlide(struct Sprite *sprite)
+static void SpriteCB_OptionSlide(struct Sprite *sprite)
 {
     sprite->x -= 8;
     if (sprite->x <= sprite->data[2])
@@ -2184,7 +2199,7 @@ void LoadMenuOptionSpriteSheet(u8 menuType)
     LoadSpriteSheet(&gPokenavState->menuOptionSpriteSheet);
 }
 
-void LoadPokenavOptionPalettes(u8 menuType)
+static void LoadPokenavOptionPalettes(u8 menuType)
 {
     struct SpritePalette spritePalette;
 
@@ -3305,7 +3320,7 @@ void SpriteCB_ConditionSparkle(struct Sprite *sprite)
     }
 }
 
-void InitConditionSparkles(u8 count, bool8 allowFirstShowAll)
+static void InitConditionSparkles(u8 count, bool8 allowFirstShowAll)
 {
     u16 i;
 
@@ -3333,7 +3348,7 @@ void InitConditionSparkles(u8 count, bool8 allowFirstShowAll)
     }
 }
 
-void ShowAllConditionSparkles(void)
+static void ShowAllConditionSparkles(void)
 {
     u16 i;
 
@@ -3607,24 +3622,24 @@ void GetMonConditionGraphData(s16 listId, u8 loadId)
     {
         boxId = gPokenavState->monData[listId].boxId;
         monId = gPokenavState->monData[listId].monId;
-        gPokenavState->conditions[loadId][CONDITION_COOL] = GetBoxOrPartyMonData(boxId, monId, MON_DATA_COOL, NULL);
-        gPokenavState->conditions[loadId][CONDITION_TOUGH] = GetBoxOrPartyMonData(boxId, monId, MON_DATA_TOUGH, NULL);
-        gPokenavState->conditions[loadId][CONDITION_SMART] = GetBoxOrPartyMonData(boxId, monId, MON_DATA_SMART, NULL);
-        gPokenavState->conditions[loadId][CONDITION_CUTE] = GetBoxOrPartyMonData(boxId, monId, MON_DATA_CUTE, NULL);
-        gPokenavState->conditions[loadId][CONDITION_BEAUTY] = GetBoxOrPartyMonData(boxId, monId, MON_DATA_BEAUTY, NULL);
+        gPokenavState->graph.conditions[loadId][CONDITION_COOL] = GetBoxOrPartyMonData(boxId, monId, MON_DATA_COOL, NULL);
+        gPokenavState->graph.conditions[loadId][CONDITION_TOUGH] = GetBoxOrPartyMonData(boxId, monId, MON_DATA_TOUGH, NULL);
+        gPokenavState->graph.conditions[loadId][CONDITION_SMART] = GetBoxOrPartyMonData(boxId, monId, MON_DATA_SMART, NULL);
+        gPokenavState->graph.conditions[loadId][CONDITION_CUTE] = GetBoxOrPartyMonData(boxId, monId, MON_DATA_CUTE, NULL);
+        gPokenavState->graph.conditions[loadId][CONDITION_BEAUTY] = GetBoxOrPartyMonData(boxId, monId, MON_DATA_BEAUTY, NULL);
 
         gPokenavState->numSparkles[loadId] = GET_NUM_CONDITION_SPARKLES(GetBoxOrPartyMonData(boxId, monId, MON_DATA_SHEEN, NULL));
 
         gPokenavState->monMarks[loadId] = GetBoxOrPartyMonData(boxId, monId, MON_DATA_MARKINGS, NULL);
-        ConditionGraph_CalcPositions(gPokenavState->conditions[loadId], gPokenavState->savedPositions[loadId]);
+        ConditionGraph_CalcPositions(gPokenavState->graph.conditions[loadId], gPokenavState->graph.savedPositions[loadId]);
     }
     else
     {
         for (i = 0; i < CONDITION_COUNT; i++)
         {
-            gPokenavState->conditions[loadId][i] = 0;
-            gPokenavState->savedPositions[loadId][i].x = CONDITION_GRAPH_CENTER_X;
-            gPokenavState->savedPositions[loadId][i].y = CONDITION_GRAPH_CENTER_Y;
+            gPokenavState->graph.conditions[loadId][i] = 0;
+            gPokenavState->graph.savedPositions[loadId][i].x = CONDITION_GRAPH_CENTER_X;
+            gPokenavState->graph.savedPositions[loadId][i].y = CONDITION_GRAPH_CENTER_Y;
         }
     }
 }
@@ -3860,7 +3875,7 @@ bool8 BuildConditionSearchResultsStep(void)
 
 void DoConditionGraphEnterTransition(void)
 {
-    ConditionGraph_SetNewPositions(gPokenavState->savedPositions[CONDITION_GRAPH_LOAD_MAX - 1], gPokenavState->savedPositions[gPokenavState->loadId]);
+    ConditionGraph_SetNewPositions(gPokenavState->graph.savedPositions[CONDITION_GRAPH_LOAD_MAX - 1], gPokenavState->graph.savedPositions[gPokenavState->loadId]);
     ConditionGraph_TryUpdate();
 }
 
@@ -3874,7 +3889,7 @@ bool8 ConditionMenu_UpdateMonEnter(void)
 void DoConditionGraphExitTransition(void)
 {
     if (gPokenavState->inSearchMode || gPokenavState->currIndex != gPokenavState->playerPartyCount)
-        ConditionGraph_SetNewPositions(gPokenavState->savedPositions[gPokenavState->loadId], gPokenavState->savedPositions[CONDITION_GRAPH_LOAD_MAX - 1]);
+        ConditionGraph_SetNewPositions(gPokenavState->graph.savedPositions[gPokenavState->loadId], gPokenavState->graph.savedPositions[CONDITION_GRAPH_LOAD_MAX - 1]);
 }
 
 bool8 ConditionMenu_UpdateMonExit(void)
@@ -3895,7 +3910,7 @@ void UpdateSelection(bool8 moveUp)
     else
         newLoadId = gPokenavState->nextLoadIdDown;
 
-    ConditionGraph_SetNewPositions(gPokenavState->savedPositions[gPokenavState->loadId], gPokenavState->savedPositions[newLoadId]);
+    ConditionGraph_SetNewPositions(gPokenavState->graph.savedPositions[gPokenavState->loadId], gPokenavState->graph.savedPositions[newLoadId]);
     startedOnMon = gPokenavState->monData[gPokenavState->currIndex].hasMon;
     if (moveUp)
     {
@@ -3942,7 +3957,7 @@ bool8 UpdateConditionGraphMonScroll(void)
     return gPokenavState->loadNewSelection();
 }
 
-bool8 LoadNewSelection_CancelToMon(void)
+static bool8 LoadNewSelection_CancelToMon(void)
 {
     switch (gPokenavState->helperState)
     {
@@ -3965,7 +3980,7 @@ bool8 LoadNewSelection_CancelToMon(void)
     return TRUE;
 }
 
-bool8 LoadNewSelection_MonToCancel(void)
+static bool8 LoadNewSelection_MonToCancel(void)
 {
     switch (gPokenavState->helperState)
     {
@@ -3984,7 +3999,7 @@ bool8 LoadNewSelection_MonToCancel(void)
     return TRUE;
 }
 
-bool8 LoadNewSelection_MonToMon(void)
+static bool8 LoadNewSelection_MonToMon(void)
 {
     switch (gPokenavState->helperState)
     {
@@ -4021,31 +4036,31 @@ void ConditionGraph_SetNewPositions(struct UCoords16 *old, struct UCoords16 *new
         increment = ((new[i].x - old[i].x) << 8) / CONDITION_GRAPH_UPDATE_STEPS;
         for (j = 0; j < CONDITION_GRAPH_UPDATE_STEPS - 1; j++)
         {
-            gPokenavState->newPositions[j][i].x = SHIFT_RIGHT_ADJUSTED(coord, 8);
+            gPokenavState->graph.newPositions[j][i].x = SHIFT_RIGHT_ADJUSTED(coord, 8);
             coord += increment;
         }
 
-        gPokenavState->newPositions[j][i].x = new[i].x;
+        gPokenavState->graph.newPositions[j][i].x = new[i].x;
         coord = old[i].y << 8;
         increment = ((new[i].y - old[i].y) << 8) / CONDITION_GRAPH_UPDATE_STEPS;
         for (j = 0; j < CONDITION_GRAPH_UPDATE_STEPS - 1; j++)
         {
-            gPokenavState->newPositions[j][i].y = SHIFT_RIGHT_ADJUSTED(coord, 8);
+            gPokenavState->graph.newPositions[j][i].y = SHIFT_RIGHT_ADJUSTED(coord, 8);
             coord += increment;
         }
 
-        gPokenavState->newPositions[j][i].y = new[i].y;
+        gPokenavState->graph.newPositions[j][i].y = new[i].y;
     }
 
-    gPokenavState->updateCounter = 0;
+    gPokenavState->graph.updateCounter = 0;
 }
 
 bool8 ConditionGraph_TryUpdate(void)
 {
-    if (gPokenavState->updateCounter < CONDITION_GRAPH_UPDATE_STEPS)
+    if (gPokenavState->graph.updateCounter < CONDITION_GRAPH_UPDATE_STEPS)
     {
-        ConditionGraph_Update(gPokenavState->newPositions[gPokenavState->updateCounter++]);
-        return gPokenavState->updateCounter != CONDITION_GRAPH_UPDATE_STEPS;
+        ConditionGraph_Update(gPokenavState->graph.newPositions[gPokenavState->graph.updateCounter++]);
+        return gPokenavState->graph.updateCounter != CONDITION_GRAPH_UPDATE_STEPS;
     }
     else
     {
@@ -4068,9 +4083,9 @@ void ConditionGraph_Update(struct UCoords16 *positions)
     u16 i;
 
     for (i = 0; i < CONDITION_COUNT; i++)
-        gPokenavState->curPositions[i] = positions[i];
+        gPokenavState->graph.curPositions[i] = positions[i];
 
-    gPokenavState->needsDraw = 1;
+    gPokenavState->graph.needsDraw = 1;
 }
 
 void ConditionGraph_CalcPositions(u8 *conditions, struct UCoords16 positions[])
@@ -4158,8 +4173,8 @@ static void ConditionGraph_CalcLine(u16 * scanline, struct UCoords16 * pos1, str
                 break;
         }
 
-        gPokenavState->bottom = top + i;
-        scanline += (gPokenavState->bottom - CONDITION_GRAPH_TOP_Y) * 2;
+        gPokenavState->graph.bottom = top + i;
+        scanline += (gPokenavState->graph.bottom - CONDITION_GRAPH_TOP_Y) * 2;
         for (; i < height; i++)
         {
             scanline[dir] = SHIFT_RIGHT_ADJUSTED(x, 10) + dir;
@@ -4184,8 +4199,8 @@ static void ConditionGraph_CalcLine(u16 * scanline, struct UCoords16 * pos1, str
             scanline += 2;
         }
 
-        gPokenavState->bottom = top + i;
-        overflowScanline += (gPokenavState->bottom - CONDITION_GRAPH_TOP_Y) * 2;
+        gPokenavState->graph.bottom = top + i;
+        overflowScanline += (gPokenavState->graph.bottom - CONDITION_GRAPH_TOP_Y) * 2;
         for (; i < height; i++)
         {
             overflowScanline[dir] = SHIFT_RIGHT_ADJUSTED(x, 10) + dir;
@@ -4197,7 +4212,7 @@ static void ConditionGraph_CalcLine(u16 * scanline, struct UCoords16 * pos1, str
     }
     else
     {
-        gPokenavState->bottom = top;
+        gPokenavState->graph.bottom = top;
         scanline += (top - CONDITION_GRAPH_TOP_Y) * 2;
         overflowScanline += (top - CONDITION_GRAPH_TOP_Y) * 2;
         scanline[1] = pos1->x + 1;
@@ -4216,37 +4231,37 @@ void ConditionGraph_CalcRightHalf(struct UCoords16 * curPositions)
     if (curPositions[GRAPH_COOL].y < curPositions[GRAPH_BEAUTY].y)
     {
         y = curPositions[GRAPH_COOL].y;
-        ConditionGraph_CalcLine((u16 *)gPokenavState->scanlineRight, &curPositions[GRAPH_COOL], &curPositions[GRAPH_BEAUTY], 1, NULL);
+        ConditionGraph_CalcLine((u16 *)gPokenavState->graph.scanlineRight, &curPositions[GRAPH_COOL], &curPositions[GRAPH_BEAUTY], 1, NULL);
     }
     else
     {
         y = curPositions[GRAPH_BEAUTY].y;
-        ConditionGraph_CalcLine((u16 *)gPokenavState->scanlineRight, &curPositions[GRAPH_BEAUTY], &curPositions[GRAPH_COOL], 0, NULL);
+        ConditionGraph_CalcLine((u16 *)gPokenavState->graph.scanlineRight, &curPositions[GRAPH_BEAUTY], &curPositions[GRAPH_COOL], 0, NULL);
     }
-    ConditionGraph_CalcLine((u16 *)gPokenavState->scanlineRight, &curPositions[GRAPH_BEAUTY], &curPositions[GRAPH_CUTE], 1, NULL);
+    ConditionGraph_CalcLine((u16 *)gPokenavState->graph.scanlineRight, &curPositions[GRAPH_BEAUTY], &curPositions[GRAPH_CUTE], 1, NULL);
 
     i = curPositions[GRAPH_CUTE].y <= curPositions[GRAPH_SMART].y;
-    ConditionGraph_CalcLine((u16 *)gPokenavState->scanlineRight, &curPositions[GRAPH_CUTE], &curPositions[GRAPH_SMART], i, (u16 *)gPokenavState->scanlineLeft);
+    ConditionGraph_CalcLine((u16 *)gPokenavState->graph.scanlineRight, &curPositions[GRAPH_CUTE], &curPositions[GRAPH_SMART], i, (u16 *)gPokenavState->graph.scanlineLeft);
     for (i = CONDITION_GRAPH_TOP_Y; i < y; i++)
     {
-        gPokenavState->scanlineRight[i - CONDITION_GRAPH_TOP_Y][0] = 0;
-        gPokenavState->scanlineRight[i - CONDITION_GRAPH_TOP_Y][1] = 0;
+        gPokenavState->graph.scanlineRight[i - CONDITION_GRAPH_TOP_Y][0] = 0;
+        gPokenavState->graph.scanlineRight[i - CONDITION_GRAPH_TOP_Y][1] = 0;
     }
 
-    for (i = curPositions[GRAPH_COOL].y; i <= gPokenavState->bottom; i++)
-        gPokenavState->scanlineRight[i - CONDITION_GRAPH_TOP_Y][0] = CONDITION_GRAPH_CENTER_X;
+    for (i = curPositions[GRAPH_COOL].y; i <= gPokenavState->graph.bottom; i++)
+        gPokenavState->graph.scanlineRight[i - CONDITION_GRAPH_TOP_Y][0] = CONDITION_GRAPH_CENTER_X;
 
-    bottom = max(gPokenavState->bottom, curPositions[GRAPH_CUTE].y);
+    bottom = max(gPokenavState->graph.bottom, curPositions[GRAPH_CUTE].y);
     for (i = bottom + 1; i < (CONDITION_GRAPH_BOTTOM_Y + 1); i++)
     {
-        gPokenavState->scanlineRight[i - CONDITION_GRAPH_TOP_Y][0] = 0;
-        gPokenavState->scanlineRight[i - CONDITION_GRAPH_TOP_Y][1] = 0;
+        gPokenavState->graph.scanlineRight[i - CONDITION_GRAPH_TOP_Y][0] = 0;
+        gPokenavState->graph.scanlineRight[i - CONDITION_GRAPH_TOP_Y][1] = 0;
     }
 
 //    for (i = 56; i < 122; i++)
 //    {
-//        if (gPokenavState->scanlineRight[i - 56][0] == 0 && gPokenavState->scanlineRight[i - 56][1] != 0)
-//            gPokenavState->scanlineRight[i - 56][0] = 155;
+//        if (gPokenavState->graph.scanlineRight[i - 56][0] == 0 && gPokenavState->graph.scanlineRight[i - 56][1] != 0)
+//            gPokenavState->graph.scanlineRight[i - 56][0] = 155;
 //    }
 }
 
@@ -4257,45 +4272,45 @@ void ConditionGraph_CalcLeftHalf(struct UCoords16 *curPositions)
     if (curPositions[GRAPH_COOL].y < curPositions[GRAPH_TOUGH].y)
     {
         y = curPositions[GRAPH_COOL].y;
-        ConditionGraph_CalcLine((u16 *)gPokenavState->scanlineLeft, &curPositions[GRAPH_COOL], &curPositions[GRAPH_TOUGH], 0, NULL);
+        ConditionGraph_CalcLine((u16 *)gPokenavState->graph.scanlineLeft, &curPositions[GRAPH_COOL], &curPositions[GRAPH_TOUGH], 0, NULL);
     }
     else
     {
         y = curPositions[GRAPH_TOUGH].y;
-        ConditionGraph_CalcLine((u16 *)gPokenavState->scanlineLeft, &curPositions[GRAPH_TOUGH], &curPositions[GRAPH_COOL], 1, NULL);
+        ConditionGraph_CalcLine((u16 *)gPokenavState->graph.scanlineLeft, &curPositions[GRAPH_TOUGH], &curPositions[GRAPH_COOL], 1, NULL);
     }
 
-    ConditionGraph_CalcLine((u16 *)gPokenavState->scanlineLeft, &curPositions[GRAPH_TOUGH], &curPositions[GRAPH_SMART], 0, NULL);
+    ConditionGraph_CalcLine((u16 *)gPokenavState->graph.scanlineLeft, &curPositions[GRAPH_TOUGH], &curPositions[GRAPH_SMART], 0, NULL);
 
     for (i = CONDITION_GRAPH_TOP_Y; i < y; i++)
     {
-        gPokenavState->scanlineLeft[i - CONDITION_GRAPH_TOP_Y][0] = 0;
-        gPokenavState->scanlineLeft[i - CONDITION_GRAPH_TOP_Y][1] = 0;
+        gPokenavState->graph.scanlineLeft[i - CONDITION_GRAPH_TOP_Y][0] = 0;
+        gPokenavState->graph.scanlineLeft[i - CONDITION_GRAPH_TOP_Y][1] = 0;
     }
 
-    for (i = curPositions[GRAPH_COOL].y; i <= gPokenavState->bottom; i++)
-        gPokenavState->scanlineLeft[i - CONDITION_GRAPH_TOP_Y][1] = CONDITION_GRAPH_CENTER_X;
+    for (i = curPositions[GRAPH_COOL].y; i <= gPokenavState->graph.bottom; i++)
+        gPokenavState->graph.scanlineLeft[i - CONDITION_GRAPH_TOP_Y][1] = CONDITION_GRAPH_CENTER_X;
 
-    bottom = max(gPokenavState->bottom, curPositions[GRAPH_SMART].y + 1);
+    bottom = max(gPokenavState->graph.bottom, curPositions[GRAPH_SMART].y + 1);
     for (i = bottom; i < (CONDITION_GRAPH_BOTTOM_Y + 1); i++)
     {
-        gPokenavState->scanlineLeft[i - CONDITION_GRAPH_TOP_Y][0] = 0;
-        gPokenavState->scanlineLeft[i - CONDITION_GRAPH_TOP_Y][1] = 0;
+        gPokenavState->graph.scanlineLeft[i - CONDITION_GRAPH_TOP_Y][0] = 0;
+        gPokenavState->graph.scanlineLeft[i - CONDITION_GRAPH_TOP_Y][1] = 0;
     }
 
 //    for (i = 0; i < 66; i++)
 //    {
-//        if (gPokenavState->scanlineLeft[i][0] >= gPokenavState->scanlineLeft[i][1])
+//        if (gPokenavState->graph.scanlineLeft[i][0] >= gPokenavState->graph.scanlineLeft[i][1])
 //        {
-//            gPokenavState->scanlineLeft[i][1] = 0;
-//            gPokenavState->scanlineLeft[i][0] = 0;
+//            gPokenavState->graph.scanlineLeft[i][1] = 0;
+//            gPokenavState->graph.scanlineLeft[i][0] = 0;
 //        }
 //    }
 }
 
 void ConditionGraph_InitResetScanline(void)
 {
-    gPokenavState->scanlineResetState = 0;
+    gPokenavState->graph.scanlineResetState = 0;
 }
 
 extern const struct ScanlineEffectParams gConditionGraphScanline;
@@ -4305,7 +4320,7 @@ bool8 ConditionGraph_ResetScanline(void)
     s32 i;
     struct ScanlineEffectParams params;
 
-    switch (gPokenavState->scanlineResetState)
+    switch (gPokenavState->graph.scanlineResetState)
     {
     case 0:
         ScanlineEffect_Clear();
@@ -4316,12 +4331,12 @@ bool8 ConditionGraph_ResetScanline(void)
             gScanlineEffectRegBuffers[1][16 + 2 * i] = WIN_RANGE(0, DISPLAY_WIDTH - 1);
             gScanlineEffectRegBuffers[1][17 + 2 * i] = WIN_RANGE(0, DISPLAY_WIDTH - 1);
         }
-        gPokenavState->scanlineResetState++;
+        gPokenavState->graph.scanlineResetState++;
         return TRUE;
     case 1:
         params = gConditionGraphScanline;
         ScanlineEffect_SetParams(params);
-        gPokenavState->scanlineResetState++;
+        gPokenavState->graph.scanlineResetState++;
         break;
     }
     return FALSE;
@@ -4337,16 +4352,16 @@ void ConditionGraph_Draw(void)
 {
     u16 i;
 
-    if (gPokenavState->needsDraw)
+    if (gPokenavState->graph.needsDraw)
     {
-        ConditionGraph_CalcRightHalf(gPokenavState->curPositions);
-        ConditionGraph_CalcLeftHalf(gPokenavState->curPositions);
+        ConditionGraph_CalcRightHalf(gPokenavState->graph.curPositions);
+        ConditionGraph_CalcLeftHalf(gPokenavState->graph.curPositions);
         for (i = 0; i < CONDITION_GRAPH_HEIGHT; i++)
         {
-            gScanlineEffectRegBuffers[1][(i + (CONDITION_GRAPH_TOP_Y - 1)) * 2 + 0] = gScanlineEffectRegBuffers[0][(i + (CONDITION_GRAPH_TOP_Y - 1)) * 2 + 0] = (gPokenavState->scanlineRight[i][0] << 8) | (gPokenavState->scanlineRight[i][1]);
-            gScanlineEffectRegBuffers[1][(i + (CONDITION_GRAPH_TOP_Y - 1)) * 2 + 1] = gScanlineEffectRegBuffers[0][(i + (CONDITION_GRAPH_TOP_Y - 1)) * 2 + 1] = (gPokenavState->scanlineLeft[i][0] << 8) | (gPokenavState->scanlineLeft[i][1]);
+            gScanlineEffectRegBuffers[1][(i + (CONDITION_GRAPH_TOP_Y - 1)) * 2 + 0] = gScanlineEffectRegBuffers[0][(i + (CONDITION_GRAPH_TOP_Y - 1)) * 2 + 0] = (gPokenavState->graph.scanlineRight[i][0] << 8) | (gPokenavState->graph.scanlineRight[i][1]);
+            gScanlineEffectRegBuffers[1][(i + (CONDITION_GRAPH_TOP_Y - 1)) * 2 + 1] = gScanlineEffectRegBuffers[0][(i + (CONDITION_GRAPH_TOP_Y - 1)) * 2 + 1] = (gPokenavState->graph.scanlineLeft[i][0] << 8) | (gPokenavState->graph.scanlineLeft[i][1]);
         }
-        gPokenavState->needsDraw = 0;
+        gPokenavState->graph.needsDraw = 0;
     }
 }
 
@@ -4354,18 +4369,18 @@ void ConditionGraph_DrawAtYOffset(u8 yOffset)
 {
     u16 i, scanlineOffset;
 
-    if (gPokenavState->needsDraw)
+    if (gPokenavState->graph.needsDraw)
     {
-        ConditionGraph_CalcRightHalf(gPokenavState->curPositions);
-        ConditionGraph_CalcLeftHalf(gPokenavState->curPositions);
+        ConditionGraph_CalcRightHalf(gPokenavState->graph.curPositions);
+        ConditionGraph_CalcLeftHalf(gPokenavState->graph.curPositions);
         scanlineOffset = 2 * ((CONDITION_GRAPH_TOP_Y - 1) - yOffset);
         for (i = 0; i < CONDITION_GRAPH_HEIGHT; i ++)
         {
-            gScanlineEffectRegBuffers[1][scanlineOffset + 0] = gScanlineEffectRegBuffers[0][scanlineOffset + 0] = (gPokenavState->scanlineRight[i][0] << 8) | (gPokenavState->scanlineRight[i][1]);
-            gScanlineEffectRegBuffers[1][scanlineOffset + 1] = gScanlineEffectRegBuffers[0][scanlineOffset + 1] = (gPokenavState->scanlineLeft[i][0] << 8) | (gPokenavState->scanlineLeft[i][1]);
+            gScanlineEffectRegBuffers[1][scanlineOffset + 0] = gScanlineEffectRegBuffers[0][scanlineOffset + 0] = (gPokenavState->graph.scanlineRight[i][0] << 8) | (gPokenavState->graph.scanlineRight[i][1]);
+            gScanlineEffectRegBuffers[1][scanlineOffset + 1] = gScanlineEffectRegBuffers[0][scanlineOffset + 1] = (gPokenavState->graph.scanlineLeft[i][0] << 8) | (gPokenavState->graph.scanlineLeft[i][1]);
             scanlineOffset += 2;
         }
-        gPokenavState->needsDraw = 0;
+        gPokenavState->graph.needsDraw = 0;
     }
 }
 
@@ -4665,7 +4680,7 @@ bool8 BuildRibbonsMonListStep(void)
     return TRUE;
 }
 
-u8 * CopyConditionMonNameGender(u8 * str, u16 listId, u8 sp4)
+static u8 *CopyConditionMonNameGender(u8 *str, u16 listId, u8 displayMode)
 {
     u8 * dest = str;
     u8 boxId = gPokenavState->monData[listId].boxId;
@@ -4744,7 +4759,7 @@ u8 * CopyConditionMonNameGender(u8 * str, u16 listId, u8 sp4)
         dest += 5;
 
         dest = ConvertIntToDecimalStringSimple(dest, level);
-        if (sp4 == 1)
+        if (displayMode == 1)
         {
             dest = AlignInt1InMenuWindow(dest, gPokenavState->monData[listId].data, 0x80, 0x01);
         }
