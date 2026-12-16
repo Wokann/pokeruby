@@ -111,7 +111,7 @@ static void InitBackupMapLayoutConnections(const struct MapHeader *mapHeader)
     for (i = 0; i < count; i++, connection++)
     {
         struct MapHeader const *cMap = GetMapHeaderFromConnection(connection);
-        u32 offset = connection->offset;
+        s32 offset = connection->offset;
 
         switch (connection->direction)
         {
@@ -329,7 +329,7 @@ u8 MapGridGetCollisionAt(s32 x, s32 y)
     return UNPACK_COLLISION(block);
 }
 
-u32 MapGridGetMetatileIdAt(s32 x, s32 y)
+s32 MapGridGetMetatileIdAt(s32 x, s32 y)
 {
     u16 block = GetMapGridBlockAt(x, y);
 
@@ -339,7 +339,7 @@ u32 MapGridGetMetatileIdAt(s32 x, s32 y)
     return UNPACK_METATILE(block);
 }
 
-u32 MapGridGetMetatileBehaviorAt(s32 x, s32 y)
+s32 MapGridGetMetatileBehaviorAt(s32 x, s32 y)
 {
     u16 metatile = MapGridGetMetatileIdAt(x, y);
     return UNPACK_BEHAVIOR(GetMetatileAttributesById(metatile));
@@ -781,13 +781,13 @@ static void LoadTilesetPalette(const struct Tileset *tileset, int destOffset, in
     }
 }
 
-void CopyPrimaryTilesetToVram(const struct MapLayout *mapLayout)
+void CopyPrimaryTilesetToVram(struct MapLayout const *mapLayout)
 {
     void *dest = (void*)(BG_VRAM);
     CopyTilesetToVram(mapLayout->primaryTileset, dest);
 }
 
-void CopySecondaryTilesetToVram(const struct MapLayout *mapLayout)
+void CopySecondaryTilesetToVram(struct MapLayout const *mapLayout)
 {
     void *dest = (void*)(BG_VRAM + NUM_TILES_IN_PRIMARY * TILE_SIZE_4BPP);
     CopyTilesetToVram(mapLayout->secondaryTileset, dest);

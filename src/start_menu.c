@@ -10,6 +10,7 @@
 #include "load_save.h"
 #include "m4a.h"
 #include "main.h"
+#include "event_object_movement.h"
 #include "event_object_lock.h"
 #include "menu.h"
 #include "new_game.h"
