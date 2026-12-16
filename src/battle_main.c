@@ -1263,7 +1263,7 @@ void CB2_InitEndLinkBattle(void)
     Text_InitWindowWithTemplate(&gBattleWindowBg2, &gBattleWindowTemplateBg2);
     InitBattleBgsVideo();
     LoadCompressedPalette(gBattleTextboxPalette, BG_PLTT_ID(0), 2 * PLTT_SIZE_4BPP);
-    ApplyPlayerChosenFrameToBattleMenu();
+    LoadBattleMenuWindowGfx();
     ResetSpriteData();
     ResetTasks();
     DrawBattleEntryBackground();

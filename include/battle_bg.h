@@ -5,7 +5,7 @@
 
 void CB2_InitDebugBattleTransition(void);
 void InitBattleBgsVideo(void);
-void ApplyPlayerChosenFrameToBattleMenu(void);
+void LoadBattleMenuWindowGfx(void);
 void DrawMainBattleBackground(void);
 void LoadBattleTextboxAndBackground(void);
 void InitLinkBattleVsScreen(u8 taskId);
