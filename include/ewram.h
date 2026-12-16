@@ -73,8 +73,8 @@ extern u8 gSharedMem[];
 #define ewramBerryPicTemp               (gSharedMem + 0x1000)
 
 // record_mixing.c
-#define eRecordMixTvShows               ((union TVShow (*)[TV_SHOWS_COUNT])(gSharedMem + 0x7000))
-#define eRecordMixPokeNews              ((struct PokeNews (*)[POKE_NEWS_COUNT])(gSharedMem + 0x7000)) // same addr as above
+#define eRecordMixTvShows               ((TVShow (*)[TV_SHOWS_COUNT])(gSharedMem + 0x7000))
+#define eRecordMixPokeNews              ((PokeNews (*)[POKE_NEWS_COUNT])(gSharedMem + 0x7000)) // same addr as above
 #define eLinkedDewfordTrendsBuffer      ((struct DewfordTrend *)(gSharedMem + 0x7800))
 #define eSavedDewfordTrendsBuffer       ((struct DewfordTrend *)(gSharedMem + 0x7900))
 

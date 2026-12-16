@@ -683,14 +683,14 @@ struct SaveBlock1 /* 0x02025734 */
     /*0x272C*/ u8 decorationCushions[10];
     /*0x2736*/ u8 padding_2736[2];
     /*0x2738*/ TVShow tvShows[TV_SHOWS_COUNT];
-    /*0x2ABC*/ struct PokeNews pokeNews[POKE_NEWS_COUNT];
+    /*0x2ABC*/ PokeNews pokeNews[POKE_NEWS_COUNT];
     /*0x2AFC*/ u16 outbreakPokemonSpecies;
     /*0x2AFE*/ u8 outbreakLocationMapNum;
     /*0x2AFF*/ u8 outbreakLocationMapGroup;
     /*0x2B00*/ u8 outbreakPokemonLevel;
     /*0x2B01*/ u8 outbreakUnused1;
     /*0x2B02*/ u16 outbreakUnused2;
-    /*0x2B04*/ u16 outbreakPokemonMoves[4];
+    /*0x2B04*/ u16 outbreakPokemonMoves[MAX_MON_MOVES];
     /*0x2B0C*/ u8 outbreakUnused3;
     /*0x2B0D*/ u8 outbreakPokemonProbability;
     /*0x2B0E*/ u16 outbreakDaysLeft;

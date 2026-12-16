@@ -43,17 +43,7 @@
 #include "constants/metatile_behaviors.h"
 #include "pokeball.h"
 
-#define LAST_TVSHOW_IDX (TV_SHOWS_COUNT - 1)
-
 #define rbernoulli(num, den) BernoulliTrial(0xFFFF * (num) / (den))
-
-enum {
-    TVGROUP_NONE,
-    TVGROUP_UNUSED,
-    TVGROUP_NORMAL,
-    TVGROUP_RECORD_MIX,
-    TVGROUP_OUTBREAK,
-};
 
 static void SetTVMetatilesOnMap(int width, int height, u16 metatileId);
 static u8 FindFirstActiveTVShowThatIsNotAMassOutbreak(void);
@@ -74,7 +64,7 @@ static void TryPutFishingAdviceOnAir(void);
 static void ResolveWorldOfMastersShow(u16 days);
 static void TryPutWorldOfMastersOnAir(void);
 static void TryPutRandomPokeNewsOnAir(void);
-static s8 GetFirstEmptyPokeNewsSlot(struct PokeNews *pokeNews);
+static s8 GetFirstEmptyPokeNewsSlot(PokeNews *pokeNews);
 static void ClearPokeNews(void);
 static void ClearPokeNewsBySlot(u8 i);
 static u8 FindAnyPokeNewsOnTheAir(void);
@@ -113,10 +103,10 @@ static void DeactivateShow(u8 showIdx);
 static void DeactivateShowIfNotSeenSpecies(u16 species, u8 showIdx);
 static void DeactivateGameCompleteShowsIfNotUnlocked(void);
 static void DeleteExcessMixedShows(void);
-static void SetMixedPokeNews(struct PokeNews player1[POKE_NEWS_COUNT], struct PokeNews player2[POKE_NEWS_COUNT], struct PokeNews player3[POKE_NEWS_COUNT], struct PokeNews player4[POKE_NEWS_COUNT]);
-static void InitTryMixPokeNewsShow(struct PokeNews *dest[POKE_NEWS_COUNT], struct PokeNews *src[POKE_NEWS_COUNT]);
-static bool8 TryMixPokeNewsShow(struct PokeNews *dest, struct PokeNews *src, s8 slot);
-static s8 GetPokeNewsSlotIfActive(struct PokeNews *pokeNews, u8 idx);
+static void SetMixedPokeNews(PokeNews player1[POKE_NEWS_COUNT], PokeNews player2[POKE_NEWS_COUNT], PokeNews player3[POKE_NEWS_COUNT], PokeNews player4[POKE_NEWS_COUNT]);
+static void InitTryMixPokeNewsShow(PokeNews *dest[POKE_NEWS_COUNT], PokeNews *src[POKE_NEWS_COUNT]);
+static bool8 TryMixPokeNewsShow(PokeNews *dest, PokeNews *src, s8 slot);
+static s8 GetPokeNewsSlotIfActive(PokeNews *pokeNews, u8 idx);
 static void ClearInvalidPokeNews(void);
 static void ClearPokeNewsIfGameNotComplete(void);
 static void DoTVShowBravoTrainerPokemonProfile(void);
@@ -556,7 +546,7 @@ void ResetGabbyAndTy(void)
     gSaveBlock1.gabbyAndTyData.mon1 = SPECIES_NONE;
     gSaveBlock1.gabbyAndTyData.mon2 = SPECIES_NONE;
     gSaveBlock1.gabbyAndTyData.lastMove = MOVE_NONE;
-    gSaveBlock1.gabbyAndTyData.quote = EC_EMPTY_WORD;
+    gSaveBlock1.gabbyAndTyData.quote[0] = EC_EMPTY_WORD;
     gSaveBlock1.gabbyAndTyData.battleTookMoreThanOneTurn = FALSE;
     gSaveBlock1.gabbyAndTyData.playerLostAMon = FALSE;
     gSaveBlock1.gabbyAndTyData.playerUsedHealingItem = FALSE;
@@ -648,11 +638,11 @@ bool8 IsGabbyAndTyShowOnTheAir(void)
 
 bool8 GabbyAndTyGetLastQuote(void)
 {
-    if (gSaveBlock1.gabbyAndTyData.quote == EC_EMPTY_WORD)
+    if (gSaveBlock1.gabbyAndTyData.quote[0] == EC_EMPTY_WORD)
         return FALSE;
 
-    CopyEasyChatWord(gStringVar1, gSaveBlock1.gabbyAndTyData.quote);
-    gSaveBlock1.gabbyAndTyData.quote |= EC_EMPTY_WORD;
+    CopyEasyChatWord(gStringVar1, gSaveBlock1.gabbyAndTyData.quote[0]);
+    gSaveBlock1.gabbyAndTyData.quote[0] |= EC_EMPTY_WORD;
     return TRUE;
 }
 
@@ -1284,7 +1274,7 @@ static void TryPutRandomPokeNewsOnAir(void)
     }
 }
 
-static s8 GetFirstEmptyPokeNewsSlot(struct PokeNews *pokeNews)
+static s8 GetFirstEmptyPokeNewsSlot(PokeNews *pokeNews)
 {
     s8 i;
 
@@ -1501,7 +1491,7 @@ void SetContestCategoryStringVarForInterview(void)
     CopyContestCategoryToStringVar(1, bravoTrainer->contestCategory);
 }
 
-void ConvertIntToDecimalString(u8 varIdx, s32 value)
+void ConvertIntToDecimalString(u8 varIdx, int value)
 {
     size_t nDigits = CountDigits(value);
 
@@ -2140,13 +2130,13 @@ static void DeleteExcessMixedShows(void);
 static void DeactivateShowsWithUnseenSpecies(void);
 static void DeactivateGameCompleteShowsIfNotUnlocked(void);
 
-void ReceiveTvShowsData(u8 * src, u32 size, u8 playersLinkId)
+void ReceiveTvShowsData(void *src, u32 size, u8 playersLinkId)
 {
     u8 i;
-    union TVShow (*tvShows)[TV_SHOWS_COUNT];
+    TVShow (*tvShows)[TV_SHOWS_COUNT];
 
     for (i = 0; i < MAX_LINK_PLAYERS; i++)
-        memcpy(eRecordMixTvShows[i], &src[i * size], TV_SHOWS_COUNT * sizeof(TVShow));
+        memcpy(eRecordMixTvShows[i], src + i * size, sizeof(eRecordMixTvShows[i]));
     tvShows = eRecordMixTvShows;
     switch (playersLinkId)
     {
@@ -2426,15 +2416,15 @@ static void DeleteExcessMixedShows(void)
         DeleteTVShowInArrayByIdx(gSaveBlock1.tvShows, showIdx+NUM_NORMAL_TVSHOW_SLOTS);
 }
 
-static void SetMixedPokeNews(struct PokeNews[POKE_NEWS_COUNT], struct PokeNews[POKE_NEWS_COUNT], struct PokeNews[POKE_NEWS_COUNT], struct PokeNews[POKE_NEWS_COUNT]);
+static void SetMixedPokeNews(PokeNews[POKE_NEWS_COUNT], PokeNews[POKE_NEWS_COUNT], PokeNews[POKE_NEWS_COUNT], PokeNews[POKE_NEWS_COUNT]);
 static void ClearInvalidPokeNews(void);
 static void ClearPokeNewsIfGameNotComplete(void);
-static s8 GetPokeNewsSlotIfActive(struct PokeNews[POKE_NEWS_COUNT], u8);
-static void InitTryMixPokeNewsShow(struct PokeNews *[POKE_NEWS_COUNT], struct PokeNews *[POKE_NEWS_COUNT]);
+static s8 GetPokeNewsSlotIfActive(PokeNews[POKE_NEWS_COUNT], u8);
+static void InitTryMixPokeNewsShow(PokeNews *[POKE_NEWS_COUNT], PokeNews *[POKE_NEWS_COUNT]);
 
-void ReceivePokeNewsData(void * src, u32 size, u8 playersLinkId)
+void ReceivePokeNewsData(void *src, u32 size, u8 playersLinkId)
 {
-    struct PokeNews (* pokeNews)[POKE_NEWS_COUNT];
+    PokeNews (*pokeNews)[POKE_NEWS_COUNT];
     u8 i;
 
     for (i = 0; i < MAX_LINK_PLAYERS; i++)
@@ -2460,12 +2450,12 @@ void ReceivePokeNewsData(void * src, u32 size, u8 playersLinkId)
     ClearPokeNewsIfGameNotComplete();
 }
 
-static void SetMixedPokeNews(struct PokeNews player1[POKE_NEWS_COUNT], struct PokeNews player2[POKE_NEWS_COUNT], struct PokeNews player3[POKE_NEWS_COUNT], struct PokeNews player4[POKE_NEWS_COUNT])
+static void SetMixedPokeNews(PokeNews player1[POKE_NEWS_COUNT], PokeNews player2[POKE_NEWS_COUNT], PokeNews player3[POKE_NEWS_COUNT], PokeNews player4[POKE_NEWS_COUNT])
 {
     u8 i;
     u8 j;
     u8 k;
-    struct PokeNews ** pokeNews[MAX_LINK_PLAYERS];
+    PokeNews **pokeNews[MAX_LINK_PLAYERS];
 
     pokeNews[0] = &player1;
     pokeNews[1] = &player2;
@@ -2490,10 +2480,10 @@ static void SetMixedPokeNews(struct PokeNews player1[POKE_NEWS_COUNT], struct Po
     }
 }
 
-static void InitTryMixPokeNewsShow(struct PokeNews *dest[POKE_NEWS_COUNT], struct PokeNews *src[POKE_NEWS_COUNT])
+static void InitTryMixPokeNewsShow(PokeNews *dest[POKE_NEWS_COUNT], PokeNews *src[POKE_NEWS_COUNT])
 {
-    struct PokeNews *destNews;
-    struct PokeNews *srcNews;
+    PokeNews *destNews;
+    PokeNews *srcNews;
 
     destNews = dest[0];
     srcNews = src[0];
@@ -2501,7 +2491,7 @@ static void InitTryMixPokeNewsShow(struct PokeNews *dest[POKE_NEWS_COUNT], struc
     TryMixPokeNewsShow(destNews, srcNews, sCurTVShowSlot);
 }
 
-static bool8 TryMixPokeNewsShow(struct PokeNews *dest, struct PokeNews *src, s8 slot)
+static bool8 TryMixPokeNewsShow(PokeNews *dest, PokeNews *src, s8 slot)
 {
     u8 i;
 
@@ -2518,7 +2508,7 @@ static bool8 TryMixPokeNewsShow(struct PokeNews *dest, struct PokeNews *src, s8 
     return TRUE;
 }
 
-static s8 GetPokeNewsSlotIfActive(struct PokeNews *pokeNews, u8 idx)
+static s8 GetPokeNewsSlotIfActive(PokeNews *pokeNews, u8 idx)
 {
     if (pokeNews[idx].kind == POKENEWS_NONE)
         return -1;
@@ -3238,7 +3228,7 @@ void DoTVShowInSearchOfTrainers(void)
         sTVShowState = 8;
         break;
     case 8:
-        CopyEasyChatWord(gStringVar1, gSaveBlock1.gabbyAndTyData.quote);
+        CopyEasyChatWord(gStringVar1, gSaveBlock1.gabbyAndTyData.quote[0]);
         StringCopy(gStringVar2, gSpeciesNames[gSaveBlock1.gabbyAndTyData.mon1]);
         StringCopy(gStringVar3, gSpeciesNames[gSaveBlock1.gabbyAndTyData.mon2]);
         gSpecialVar_Result = TRUE;
