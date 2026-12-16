@@ -11,7 +11,7 @@ SECTIONS {
     ALIGN(4)
     {
         INCLUDE "sym_ewram.ld"
-        *(ewram_data);
+        src/*.o(ewram_data);
 
         . = 0x40000;
     } > EWRAM
@@ -19,11 +19,18 @@ SECTIONS {
     iwram 0x3000000 (NOLOAD) :
     ALIGN(4)
     {
+        src/*.o(.bss);
+        data/*.o(.bss);
+        *libc.a:*.o(.bss*);
+        *libnosys.a:*.o(.bss*);
         *(.bss);
 
         src/m4a.o(.bss.code);
 
         src/*.o(common_data);
+        src/*.o(COMMON);
+        *libc.a:*.o(COMMON);
+        *libnosys.a:*.o(COMMON);
         *(COMMON);
         end = .;
         . = 0x8000;
@@ -35,29 +42,85 @@ SECTIONS {
     .text :
     ALIGN(4)
     {
-        src/rom_header.o(.text);
+        src/rom_header.o(.text*);
         src/rom_header_gf.o(.text.*);
         src/crt0.o(.text);
-        *(.text*);
+        src/main.o(.text);
+        src/*.o(.text*);
+        asm/*.o(.text*);
     } > ROM =0
 
     script_data :
     ALIGN(4)
     {
-        *(script_data);
+		data/*.o(script_data);
+    } > ROM =0
+
+    lib_text :
+    ALIGN(4)
+    {
+        src/libgcnmultiboot.o(.text);
+        src/m4a_1.o(.text);
+        src/m4a.o(.text);
+        src/agb_flash.o(.text);
+        src/agb_flash_1m.o(.text);
+        src/agb_flash_mx.o(.text);
+        src/siirtc.o(.text);
+        *libagbsyscall.a:*.o(.text*);
+        *libgcc.a:*.o(.text*);
+        *libc.a:*.o(.text*);
+        *libnosys.a:*.o(.text*);
+        src/libisagbprn.o(.text);
+        *(.text*);
     } > ROM =0
 
     .data :
     ALIGN(4)
     {
-        *(.data*);
+        src/*.o(.data*);
+        data/*.o(.data*);
     } > ROM =0
 
     .rodata :
     ALIGN(4)
     {
-        *(.rodata*);
+        src/*.o(.rodata*);
+        data/*.o(.rodata*);
     } > ROM =0
+
+    song_data :
+    ALIGN(4)
+    {
+        sound/songs/*.o(.rodata);
+    } > ROM =0
+
+    lib_rodata :
+    SUBALIGN(4)
+    {
+        src/m4a.o(.rodata);
+        src/agb_flash.o(.rodata);
+        src/agb_flash_1m.o(.rodata);
+        src/agb_flash_mx.o(.rodata);
+        src/agb_flash_le.o(.rodata);
+        src/siirtc.o(.rodata);
+        *libgcc.a:*.o(.rodata*);
+        *libc.a:*.o(.rodata*);
+        *libc.a:*.o(.data*);
+        src/libisagbprn.o(.rodata);
+    } =0
+
+    gfx_data :
+    ALIGN(4)
+    {
+        src/graphics.o(.rodata);
+    } > ROM =0
+
+    extra :
+    ALIGN(4)
+    {
+        *(.data*);
+        *(.rodata*);
+    } > ROM = 0
 
     /* DWARF debug sections.
        Symbols in the DWARF debugging sections are relative to the beginning

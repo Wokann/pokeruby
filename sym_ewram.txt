@@ -368,8 +368,7 @@ gBattleMonForms: /* 2024E84 */
 	.include "src/debug/nakamura_debug_menu.o"
 	.include "src/intro_credits_graphics.o"
 
-/* ??? */
-
+/* Align the text tile buffer to 8 bytes in Debug and 16 bytes otherwise. */
 #if DEBUG
 	.align 3
 #else
