@@ -162,7 +162,7 @@ const struct TrainerMonNoItemDefaultMoves gTrainerParty_Grunt12[] = {
     }
 };
 
-const struct TrainerMonNoItemDefaultMoves gTrainerParty_Grunt13[] = {
+const struct TrainerMonNoItemDefaultMoves gTrainerParty_AquaGruntMtChimney2[] = {
     {
 	.iv = 0,
 	.level = 20,
@@ -378,7 +378,7 @@ const struct TrainerMonNoItemDefaultMoves gTrainerParty_Matt[] = {
     }
 };
 
-const struct TrainerMonNoItemDefaultMoves gTrainerParty_Matt2[] = {
+const struct TrainerMonNoItemDefaultMoves gTrainerParty_MattMtChimney[] = {
     {
 	.iv = 50,
 	.level = 20,
@@ -440,7 +440,7 @@ const struct TrainerMonNoItemDefaultMoves gTrainerParty_Archie[] = {
     }
 };
 
-const struct TrainerMonNoItemDefaultMoves gTrainerParty_Archie3[] = {
+const struct TrainerMonNoItemDefaultMoves gTrainerParty_ArchieMtChimney[] = {
     {
 	.iv = 150,
 	.level = 24,
@@ -7858,7 +7858,7 @@ const struct TrainerMonNoItemDefaultMoves gTrainerParty_Maxie1[] = {
     }
 };
 
-const struct TrainerMonNoItemDefaultMoves gTrainerParty_Grunt28[] = {
+const struct TrainerMonNoItemDefaultMoves gTrainerParty_GruntMagmaHideout1[] = {
     {
 	.iv = 0,
 	.level = 32,
@@ -7871,7 +7871,7 @@ const struct TrainerMonNoItemDefaultMoves gTrainerParty_Grunt28[] = {
     }
 };
 
-const struct TrainerMonNoItemDefaultMoves gTrainerParty_Grunt29[] = {
+const struct TrainerMonNoItemDefaultMoves gTrainerParty_GruntMagmaHideout2[] = {
     {
 	.iv = 0,
 	.level = 30,
@@ -7894,7 +7894,7 @@ const struct TrainerMonNoItemDefaultMoves gTrainerParty_Grunt29[] = {
     }
 };
 
-const struct TrainerMonNoItemDefaultMoves gTrainerParty_Grunt30[] = {
+const struct TrainerMonNoItemDefaultMoves gTrainerParty_GruntMagmaHideout3[] = {
     {
 	.iv = 0,
 	.level = 32,
@@ -7907,7 +7907,7 @@ const struct TrainerMonNoItemDefaultMoves gTrainerParty_Grunt30[] = {
     }
 };
 
-const struct TrainerMonNoItemDefaultMoves gTrainerParty_Grunt31[] = {
+const struct TrainerMonNoItemDefaultMoves gTrainerParty_GruntMagmaHideout4[] = {
     {
 	.iv = 0,
 	.level = 33,
@@ -7915,7 +7915,7 @@ const struct TrainerMonNoItemDefaultMoves gTrainerParty_Grunt31[] = {
     }
 };
 
-const struct TrainerMonNoItemDefaultMoves gTrainerParty_Grunt32[] = {
+const struct TrainerMonNoItemDefaultMoves gTrainerParty_MagmaGruntSeafloorCavern1[] = {
     {
 	.iv = 0,
 	.level = 37,
@@ -7928,7 +7928,7 @@ const struct TrainerMonNoItemDefaultMoves gTrainerParty_Grunt32[] = {
     }
 };
 
-const struct TrainerMonNoItemDefaultMoves gTrainerParty_Grunt33[] = {
+const struct TrainerMonNoItemDefaultMoves gTrainerParty_MagmaGruntSeafloorCavern2[] = {
     {
 	.iv = 0,
 	.level = 38,
@@ -7936,7 +7936,7 @@ const struct TrainerMonNoItemDefaultMoves gTrainerParty_Grunt33[] = {
     }
 };
 
-const struct TrainerMonNoItemDefaultMoves gTrainerParty_Grunt34[] = {
+const struct TrainerMonNoItemDefaultMoves gTrainerParty_MagmaGruntSeafloorCavern3[] = {
     {
 	.iv = 0,
 	.level = 36,
@@ -7962,7 +7962,7 @@ const struct TrainerMonNoItemDefaultMoves gTrainerParty_Grunt35[] = {
     }
 };
 
-const struct TrainerMonNoItemDefaultMoves gTrainerParty_Grunt36[] = {
+const struct TrainerMonNoItemDefaultMoves gTrainerParty_MagmaGruntPetalburgWoods[] = {
     {
 	.iv = 0,
 	.level = 9,
@@ -8035,7 +8035,7 @@ const struct TrainerMonNoItemDefaultMoves gTrainerParty_Grunt41[] = {
     }
 };
 
-const struct TrainerMonNoItemDefaultMoves gTrainerParty_Grunt42[] = {
+const struct TrainerMonNoItemDefaultMoves gTrainerParty_MagmaGruntRusturfTunnel[] = {
     {
 	.iv = 0,
 	.level = 11,
@@ -8043,7 +8043,7 @@ const struct TrainerMonNoItemDefaultMoves gTrainerParty_Grunt42[] = {
     }
 };
 
-const struct TrainerMonNoItemDefaultMoves gTrainerParty_Grunt43[] = {
+const struct TrainerMonNoItemDefaultMoves gTrainerParty_MagmaGruntWeatherInst1[] = {
     {
 	.iv = 0,
 	.level = 27,
@@ -8056,7 +8056,7 @@ const struct TrainerMonNoItemDefaultMoves gTrainerParty_Grunt43[] = {
     }
 };
 
-const struct TrainerMonNoItemDefaultMoves gTrainerParty_Grunt44[] = {
+const struct TrainerMonNoItemDefaultMoves gTrainerParty_MagmaGruntWeatherInst2[] = {
     {
 	.iv = 0,
 	.level = 27,
@@ -8069,7 +8069,7 @@ const struct TrainerMonNoItemDefaultMoves gTrainerParty_Grunt44[] = {
     }
 };
 
-const struct TrainerMonNoItemDefaultMoves gTrainerParty_Grunt45[] = {
+const struct TrainerMonNoItemDefaultMoves gTrainerParty_MagmaGruntWeatherInst3[] = {
     {
 	.iv = 0,
 	.level = 26,
@@ -8087,7 +8087,7 @@ const struct TrainerMonNoItemDefaultMoves gTrainerParty_Grunt45[] = {
     }
 };
 
-const struct TrainerMonNoItemDefaultMoves gTrainerParty_Grunt46[] = {
+const struct TrainerMonNoItemDefaultMoves gTrainerParty_MagmaGruntMuseum1[] = {
     {
 	.iv = 0,
 	.level = 15,
@@ -8095,7 +8095,7 @@ const struct TrainerMonNoItemDefaultMoves gTrainerParty_Grunt46[] = {
     }
 };
 
-const struct TrainerMonNoItemDefaultMoves gTrainerParty_Grunt47[] = {
+const struct TrainerMonNoItemDefaultMoves gTrainerParty_MagmaGruntMuseum2[] = {
     {
 	.iv = 0,
 	.level = 14,
@@ -8116,7 +8116,7 @@ const struct TrainerMonNoItemDefaultMoves gTrainerParty_Grunt48[] = {
     }
 };
 
-const struct TrainerMonNoItemDefaultMoves gTrainerParty_Grunt49[] = {
+const struct TrainerMonNoItemDefaultMoves gTrainerParty_MagmaGruntMtPyre1[] = {
     {
 	.iv = 0,
 	.level = 30,
@@ -8134,7 +8134,7 @@ const struct TrainerMonNoItemDefaultMoves gTrainerParty_Grunt49[] = {
     }
 };
 
-const struct TrainerMonNoItemDefaultMoves gTrainerParty_Grunt50[] = {
+const struct TrainerMonNoItemDefaultMoves gTrainerParty_MagmaGruntMtPyre2[] = {
     {
 	.iv = 0,
 	.level = 31,
@@ -8147,7 +8147,7 @@ const struct TrainerMonNoItemDefaultMoves gTrainerParty_Grunt50[] = {
     }
 };
 
-const struct TrainerMonNoItemDefaultMoves gTrainerParty_Grunt51[] = {
+const struct TrainerMonNoItemDefaultMoves gTrainerParty_MagmaGruntMtPyre3[] = {
     {
 	.iv = 0,
 	.level = 31,
@@ -8160,7 +8160,7 @@ const struct TrainerMonNoItemDefaultMoves gTrainerParty_Grunt51[] = {
     }
 };
 
-const struct TrainerMonNoItemDefaultMoves gTrainerParty_Grunt52[] = {
+const struct TrainerMonNoItemDefaultMoves gTrainerParty_MagmaGruntWeatherInst4[] = {
     {
 	.iv = 0,
 	.level = 28,
@@ -8168,7 +8168,7 @@ const struct TrainerMonNoItemDefaultMoves gTrainerParty_Grunt52[] = {
     }
 };
 
-const struct TrainerMonNoItemDefaultMoves gTrainerParty_Grunt53[] = {
+const struct TrainerMonNoItemDefaultMoves gTrainerParty_GruntMagmaHideout5[] = {
     {
 	.iv = 0,
 	.level = 31,
@@ -8186,7 +8186,7 @@ const struct TrainerMonNoItemDefaultMoves gTrainerParty_Grunt53[] = {
     }
 };
 
-const struct TrainerMonNoItemDefaultMoves gTrainerParty_Grunt54[] = {
+const struct TrainerMonNoItemDefaultMoves gTrainerParty_GruntMagmaHideout6[] = {
     {
 	.iv = 0,
 	.level = 33,
@@ -8220,7 +8220,7 @@ const struct TrainerMonNoItemDefaultMoves gTrainerParty_Anonymous15[] = {
     }
 };
 
-const struct TrainerMonNoItemDefaultMoves gTrainerParty_Tabitha1[] = {
+const struct TrainerMonNoItemDefaultMoves gTrainerParty_TabithaMagmaHideout[] = {
     {
 	.iv = 50,
 	.level = 32,
@@ -8269,7 +8269,7 @@ const struct TrainerMonNoItemDefaultMoves gTrainerParty_Anonymous16[] = {
     }
 };
 
-const struct TrainerMonNoItemDefaultMoves gTrainerParty_Courtney1[] = {
+const struct TrainerMonNoItemDefaultMoves gTrainerParty_CourtneyWeatherInstitute[] = {
     {
 	.iv = 50,
 	.level = 28,
@@ -8282,7 +8282,7 @@ const struct TrainerMonNoItemDefaultMoves gTrainerParty_Courtney1[] = {
     }
 };
 
-const struct TrainerMonNoItemDefaultMoves gTrainerParty_Courtney2[] = {
+const struct TrainerMonNoItemDefaultMoves gTrainerParty_CourtneySeafloorCavern[] = {
     {
 	.iv = 50,
 	.level = 38,
@@ -8295,7 +8295,7 @@ const struct TrainerMonNoItemDefaultMoves gTrainerParty_Courtney2[] = {
     }
 };
 
-const struct TrainerMonNoItemDefaultMoves gTrainerParty_Maxie2[] = {
+const struct TrainerMonNoItemDefaultMoves gTrainerParty_MaxieSeafloorCavern[] = {
     {
 	.iv = 150,
 	.level = 41,
