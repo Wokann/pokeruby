@@ -43,18 +43,20 @@ struct Main
     /*0x43D*/ u8 inBattle:1;
 };
 
+#define GAME_CODE_LENGTH 4
+extern const u8 gGameVersion;
+extern const u8 gGameLanguage;
+extern const u8 RomHeaderGameCode[GAME_CODE_LENGTH];
+extern const u8 RomHeaderSoftwareVersion;
+
+extern u16 gKeyRepeatStartDelay;
 extern bool8 gLinkTransferringData;
 extern struct Main gMain;
 extern u16 gKeyRepeatContinueDelay;
 extern bool8 gSoftResetDisabled;
 extern IntrFunc gIntrTable[];
-
 extern bool8 gLinkVSyncDisabled;
 extern u32 IntrMain_Buffer[];
-extern const u8 gGameVersion;
-extern const u8 gGameLanguage;
-
-extern u16 gKeyRepeatStartDelay;
 
 void AgbMain(void);
 void SetMainCallback2(MainCallback callback);

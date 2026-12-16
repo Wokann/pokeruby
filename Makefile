@@ -277,24 +277,46 @@ else
 	$(AS) $(ASFLAGS) -W -o $@ $(C_BUILDDIR)/$*.s
 endif
 
-$(C_BUILDDIR)/%.d: $(C_SUBDIR)/%.c $(SCANINC)
-	@$(SCANINC) -M $@ -g $(ASSETS_DIR_NAME) $(INCLUDE_SCANINC_ARGS) -I tools/agbcc/include $<
-
-$(OBJ_DIR)/%.d: %.s $(SCANINC)
-	@$(SCANINC) -M $@ -g $(ASSETS_DIR_NAME) $(INCLUDE_SCANINC_ARGS) -I "" $<
-
 ifneq ($(NODEP),1)
-include $(C_OBJS:.o=.d) $(C_ASM_OBJS:.o=.d) $(ASM_OBJS:.o=.d) $(DATA_ASM_OBJS:.o=.d)
+$(C_OBJS:.o=.d) $(C_ASM_OBJS:.o=.d) $(ASM_OBJS:.o=.d) $(DATA_ASM_OBJS:.o=.d): $(SCANINC)
 endif
 
-# Only .s files in data need preproc
-$(DATA_ASM_BUILDDIR)/%.o: $(DATA_ASM_SUBDIR)/%.s
-	@echo "$(AS) <flags> -o $@ $<"
-	@$(PREPROC) $< charmap.txt | $(CPP) $(INCLUDE_SCANINC_ARGS) - | $(PREPROC) -ie $< charmap.txt | $(AS) $(ASFLAGS) -o $@
+$(C_BUILDDIR)/%.d: $(C_SUBDIR)/%.c
+	$(SCANINC) -M $@ -g $(ASSETS_DIR_NAME) $(INCLUDE_SCANINC_ARGS) -I tools/agbcc/include $<
 
-$(OBJ_DIR)/%.o: %.s
-	@echo "$(AS) <flags> -o $@ $<"
-	@$(AS) $(ASFLAGS) -o $@ $<
+ifneq ($(NODEP),1)
+-include $(addprefix $(OBJ_DIR)/,$(C_SRCS:.c=.d))
+endif
+
+$(ASM_BUILDDIR)/%.o: $(ASM_SUBDIR)/%.s
+	$(AS) $(ASFLAGS) -o $@ $<
+
+$(ASM_BUILDDIR)/%.d: $(ASM_SUBDIR)/%.s
+	$(SCANINC) -M $@ -g $(ASSETS_DIR_NAME) $(INCLUDE_SCANINC_ARGS) -I "" $<
+
+ifneq ($(NODEP),1)
+-include $(addprefix $(OBJ_DIR)/,$(ASM_SRCS:.s=.d))
+endif
+
+$(C_BUILDDIR)/%.o: $(C_SUBDIR)/%.s
+	$(PREPROC) $< charmap.txt | $(CPP) $(INCLUDE_SCANINC_ARGS) - | $(PREPROC) -ie $< charmap.txt | $(AS) $(ASFLAGS) -o $@
+
+$(C_BUILDDIR)/%.d: $(C_SUBDIR)/%.s
+	$(SCANINC) -M $@ -g $(ASSETS_DIR_NAME) $(INCLUDE_SCANINC_ARGS) -I "" $<
+
+ifneq ($(NODEP),1)
+-include $(addprefix $(OBJ_DIR)/,$(C_ASM_SRCS:.s=.d))
+endif
+
+$(DATA_ASM_BUILDDIR)/%.o: $(DATA_ASM_SUBDIR)/%.s
+	$(PREPROC) $< charmap.txt | $(CPP) $(INCLUDE_SCANINC_ARGS) -DMODERN=$(MODERN) - | $(PREPROC) -ie $< charmap.txt | $(AS) $(ASFLAGS) -o $@
+
+$(DATA_ASM_BUILDDIR)/%.d: $(DATA_ASM_SUBDIR)/%.s
+	$(SCANINC) -M $@ -g $(ASSETS_DIR_NAME) $(INCLUDE_SCANINC_ARGS) -I "" $<
+
+ifneq ($(NODEP),1)
+-include $(addprefix $(OBJ_DIR)/,$(DATA_ASM_SRCS:.s=.d))
+endif
 
 $(OBJ_DIR)/memory.ld: memory.txt tools/cpp-toplevel-only.awk
 	$(CPP) $(CPPFLAGS) -C -MMD -MP -MQ $@ -MF $(OBJ_DIR)/memory.d -x c-header $< | awk -f tools/cpp-toplevel-only.awk > $@
@@ -385,8 +407,8 @@ include map_data_rules.mk
 include json_data_rules.mk
 include audio_rules.mk
 
-# Both C and data assembly pass through preproc, including the map rules.
-$(C_OBJS) $(DATA_ASM_OBJS): charmap.txt $(PREPROC)
+# C and assembly in src/ and data/ pass through preproc.
+$(C_OBJS) $(C_ASM_OBJS) $(DATA_ASM_OBJS): charmap.txt $(PREPROC)
 
 # Standalone generation needs the same two host tools as normal setup.
 $(MAPJSON): $(TOOLS_DIR)/mapjson ;
