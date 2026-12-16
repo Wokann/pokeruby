@@ -16,16 +16,7 @@
 #include "field_specials.h"
 #include "sound.h"
 
-#define LAST_TVSHOW_IDX (TV_SHOWS_COUNT - 1)
 #define FANCLUB_COUNTER    0x007F
-
-enum {
-    TVGROUP_NONE,
-    TVGROUP_UNUSED,
-    TVGROUP_NORMAL,
-    TVGROUP_RECORD_MIX,
-    TVGROUP_OUTBREAK,
-};
 
 static u8 sTVDataTypeIndex;
 static u8 sTVDataSlotIndex;

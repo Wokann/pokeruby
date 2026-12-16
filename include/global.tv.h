@@ -234,7 +234,7 @@ struct GabbyAndTyData
     /*2b10*/ u16 mon1;
     /*2b12*/ u16 mon2;
     /*2b14*/ u16 lastMove;
-    /*2b16*/ u16 quote;
+    /*2b16*/ u16 quote[1];
     /*2b18*/ u8 mapnum;
     /*2b19*/ u8 battleNum;
     /*2b1a*/ u8 battleTookMoreThanOneTurn:1;

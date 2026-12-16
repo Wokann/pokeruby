@@ -257,7 +257,7 @@ void ShowEasyChatScreen(void)
         words = NULL;
         break;
     case EASY_CHAT_TYPE_GABBY_AND_TY:
-        words = &gSaveBlock1.gabbyAndTyData.quote;
+        words = gSaveBlock1.gabbyAndTyData.quote;
         *words = EC_EMPTY_WORD;
         displayedPersonType = EASY_CHAT_PERSON_REPORTER_FEMALE;
         break;

@@ -3,6 +3,16 @@
 
 #include "constants/tv.h"
 
+#define LAST_TVSHOW_IDX (TV_SHOWS_COUNT - 1)
+
+enum {
+    TVGROUP_NONE,
+    TVGROUP_UNUSED,
+    TVGROUP_NORMAL,
+    TVGROUP_RECORD_MIX,
+    TVGROUP_OUTBREAK,
+};
+
 extern u8 *const gTVStringVarPtrs[3];
 
 void DoTVShow(void);

@@ -43,17 +43,7 @@
 #include "constants/metatile_behaviors.h"
 #include "pokeball.h"
 
-#define LAST_TVSHOW_IDX (TV_SHOWS_COUNT - 1)
-
 #define rbernoulli(num, den) BernoulliTrial(0xFFFF * (num) / (den))
-
-enum {
-    TVGROUP_NONE,
-    TVGROUP_UNUSED,
-    TVGROUP_NORMAL,
-    TVGROUP_RECORD_MIX,
-    TVGROUP_OUTBREAK,
-};
 
 static void SetTVMetatilesOnMap(int width, int height, u16 metatileId);
 static u8 FindFirstActiveTVShowThatIsNotAMassOutbreak(void);
@@ -556,7 +546,7 @@ void ResetGabbyAndTy(void)
     gSaveBlock1.gabbyAndTyData.mon1 = SPECIES_NONE;
     gSaveBlock1.gabbyAndTyData.mon2 = SPECIES_NONE;
     gSaveBlock1.gabbyAndTyData.lastMove = MOVE_NONE;
-    gSaveBlock1.gabbyAndTyData.quote = EC_EMPTY_WORD;
+    gSaveBlock1.gabbyAndTyData.quote[0] = EC_EMPTY_WORD;
     gSaveBlock1.gabbyAndTyData.battleTookMoreThanOneTurn = FALSE;
     gSaveBlock1.gabbyAndTyData.playerLostAMon = FALSE;
     gSaveBlock1.gabbyAndTyData.playerUsedHealingItem = FALSE;
@@ -648,11 +638,11 @@ bool8 IsGabbyAndTyShowOnTheAir(void)
 
 bool8 GabbyAndTyGetLastQuote(void)
 {
-    if (gSaveBlock1.gabbyAndTyData.quote == EC_EMPTY_WORD)
+    if (gSaveBlock1.gabbyAndTyData.quote[0] == EC_EMPTY_WORD)
         return FALSE;
 
-    CopyEasyChatWord(gStringVar1, gSaveBlock1.gabbyAndTyData.quote);
-    gSaveBlock1.gabbyAndTyData.quote |= EC_EMPTY_WORD;
+    CopyEasyChatWord(gStringVar1, gSaveBlock1.gabbyAndTyData.quote[0]);
+    gSaveBlock1.gabbyAndTyData.quote[0] |= EC_EMPTY_WORD;
     return TRUE;
 }
 
@@ -3238,7 +3228,7 @@ void DoTVShowInSearchOfTrainers(void)
         sTVShowState = 8;
         break;
     case 8:
-        CopyEasyChatWord(gStringVar1, gSaveBlock1.gabbyAndTyData.quote);
+        CopyEasyChatWord(gStringVar1, gSaveBlock1.gabbyAndTyData.quote[0]);
         StringCopy(gStringVar2, gSpeciesNames[gSaveBlock1.gabbyAndTyData.mon1]);
         StringCopy(gStringVar3, gSpeciesNames[gSaveBlock1.gabbyAndTyData.mon2]);
         gSpecialVar_Result = TRUE;

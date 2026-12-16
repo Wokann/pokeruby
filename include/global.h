@@ -526,7 +526,7 @@ struct SaveBlock1 /* 0x02025734 */
     /*0x2B00*/ u8 outbreakPokemonLevel;
     /*0x2B01*/ u8 outbreakUnused1;
     /*0x2B02*/ u16 outbreakUnused2;
-    /*0x2B04*/ u16 outbreakPokemonMoves[4];
+    /*0x2B04*/ u16 outbreakPokemonMoves[MAX_MON_MOVES];
     /*0x2B0C*/ u8 outbreakUnused3;
     /*0x2B0D*/ u8 outbreakPokemonProbability;
     /*0x2B0E*/ u16 outbreakDaysLeft;
