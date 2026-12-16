@@ -5,10 +5,8 @@ GAME_VERSION  ?= RUBY
 GAME_REVISION ?= 0
 GAME_LANGUAGE ?= ENGLISH
 DEBUG         ?= 0
-MODERN        ?= 0
 DEBUG_FIX     ?= 0
 NONMATCHING   ?= 0
-COMPARE       ?= 0
 
 # For gbafix
 MAKER_CODE  := 01
@@ -73,11 +71,3 @@ endif
 ifeq ($(NONMATCHING), 1)
   BUILD_NAME := $(BUILD_NAME)_nonmatching
 endif
-
-# Modern GCC
-ifeq ($(MODERN), 0)
-  BUILD_NAME := $(BUILD_NAME)
-else
-  BUILD_NAME := $(BUILD_NAME)_modern
-endif
-

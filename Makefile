@@ -1,14 +1,23 @@
+# GBA rom header
+include config.mk
 KEEP_TEMPS  ?= 0
+
+# `File name`.gba ('_modern' will be appended to the modern builds)
+FILE_NAME := poke$(BUILD_NAME)
 BUILD_DIR := build
+
+# Builds the ROM using a modern compiler
+MODERN      ?= 0
+# Compares the ROM to a checksum of the original - only makes sense using when non-modern
+COMPARE     ?= 0
 
 ifeq (modern,$(MAKECMDGOALS))
   MODERN := 1
 endif
-include config.mk
-
 ifeq (compare,$(MAKECMDGOALS))
   COMPARE := 1
 endif
+
 ifneq (,$(filter 1,$(DEBUG_FIX) $(NONMATCHING)))
   ifneq (,$(filter compare compare_%,$(MAKECMDGOALS)))
     $(error DEBUG_FIX and NONMATCHING builds have no matching ROM checksum)
@@ -61,8 +70,19 @@ else
   CPP := $(PREFIX)cpp
 endif
 
-ROM := poke$(BUILD_NAME).gba
-OBJ_DIR := $(BUILD_DIR)/$(BUILD_NAME)
+ROM_NAME := $(FILE_NAME).gba
+OBJ_DIR_NAME := $(BUILD_DIR)/$(BUILD_NAME)
+MODERN_ROM_NAME := $(FILE_NAME)_modern.gba
+MODERN_OBJ_DIR_NAME := $(BUILD_DIR)/$(BUILD_NAME)_modern
+
+# Pick our active variables
+ifeq ($(MODERN),0)
+  ROM := $(ROM_NAME)
+  OBJ_DIR := $(OBJ_DIR_NAME)
+else
+  ROM := $(MODERN_ROM_NAME)
+  OBJ_DIR := $(MODERN_OBJ_DIR_NAME)
+endif
 ASSETS_DIR_NAME := $(OBJ_DIR)/assets
 ELF := $(ROM:.gba=.elf)
 MAP := $(ROM:.gba=.map)
@@ -83,18 +103,21 @@ MID_BUILDDIR = $(OBJ_DIR)/$(MID_SUBDIR)
 SHELL := bash -o pipefail
 
 # Set flags for tools
-ASFLAGS := -mcpu=arm7tdmi -I include --defsym $(GAME_VERSION)=1 --defsym REVISION=$(GAME_REVISION) --defsym DEBUG_FIX=$(DEBUG_FIX) --defsym $(GAME_LANGUAGE)=1 --defsym DEBUG=$(DEBUG) --defsym MODERN=$(MODERN)
+ASFLAGS := -mcpu=arm7tdmi --defsym MODERN=$(MODERN)
+ASFLAGS += -I include --defsym $(GAME_VERSION)=1 --defsym REVISION=$(GAME_REVISION) --defsym DEBUG_FIX=$(DEBUG_FIX) --defsym $(GAME_LANGUAGE)=1 --defsym DEBUG=$(DEBUG)
 
 INCLUDE_DIRS := include
 INCLUDE_CPP_ARGS := $(INCLUDE_DIRS:%=-iquote %)
 INCLUDE_SCANINC_ARGS := $(INCLUDE_DIRS:%=-I %)
 
 O_LEVEL ?= 2
-CPPFLAGS := $(INCLUDE_CPP_ARGS) -Werror -Wno-trigraphs -DMODERN=$(MODERN) -D $(GAME_VERSION) -D REVISION=$(GAME_REVISION) -D $(GAME_LANGUAGE) -D DEBUG_FIX=$(DEBUG_FIX) -D DEBUG=$(DEBUG)
+CPPFLAGS := $(INCLUDE_CPP_ARGS) -Wno-trigraphs -DMODERN=$(MODERN)
+CPPFLAGS += -Werror -D $(GAME_VERSION) -D REVISION=$(GAME_REVISION) -D $(GAME_LANGUAGE) -D DEBUG_FIX=$(DEBUG_FIX) -D DEBUG=$(DEBUG)
 ifeq ($(MODERN),0)
   CPPFLAGS += -I tools/agbcc/include -I tools/agbcc -nostdinc -undef -std=gnu89
   CC1 := tools/agbcc/bin/agbcc$(EXE)
-  override CFLAGS += -mthumb-interwork -Wimplicit -Wparentheses -Wunused -Werror -O$(O_LEVEL) -fhex-asm -g
+  override CFLAGS += -mthumb-interwork -Wimplicit -Wparentheses -Werror -O$(O_LEVEL) -fhex-asm -g
+  override CFLAGS += -Wunused
   LIBPATH := -L ../../tools/agbcc/lib
   LIB := $(LIBPATH) -lgcc -lc -L../../libagbsyscall -lagbsyscall
 else
@@ -230,11 +253,11 @@ clean: tidy clean-tools clean-generated clean-assets
 	@$(MAKE) clean -C libagbsyscall
 
 clean-assets:
-	$(RM) -r $(ASSETS_DIR_NAME)
-	$(RM) $(MID_SUBDIR)/*.s
-	$(RM) graphics/unused/redyellowgreen_frame.bin
-	$(RM) $(DATA_ASM_SUBDIR)/layouts/layouts.inc $(DATA_ASM_SUBDIR)/layouts/layouts_table.inc
-	$(RM) $(DATA_ASM_SUBDIR)/maps/connections.inc $(DATA_ASM_SUBDIR)/maps/events.inc $(DATA_ASM_SUBDIR)/maps/groups.inc $(DATA_ASM_SUBDIR)/maps/headers.inc
+	rm -rf $(ASSETS_DIR_NAME)
+	rm -f $(MID_SUBDIR)/*.s
+	rm -f graphics/unused/redyellowgreen_frame.bin
+	rm -f $(DATA_ASM_SUBDIR)/layouts/layouts.inc $(DATA_ASM_SUBDIR)/layouts/layouts_table.inc
+	rm -f $(DATA_ASM_SUBDIR)/maps/connections.inc $(DATA_ASM_SUBDIR)/maps/events.inc $(DATA_ASM_SUBDIR)/maps/groups.inc $(DATA_ASM_SUBDIR)/maps/headers.inc
 	find sound/direct_sound_samples -iname '*.bin' -exec rm {} +
 	find graphics $(DATA_ASM_SUBDIR)/tilesets \( -iname '*.1bpp' -o -iname '*.4bpp' -o -iname '*.8bpp' -o -iname '*.gbapal' -o -iname '*.lz' -o -iname '*.rl' -o -iname '*.latfont' -o -iname '*.hwjpnfont' -o -iname '*.fwjpnfont' \) -exec rm {} +
 	find $(DATA_ASM_SUBDIR)/maps \( -iname 'connections.inc' -o -iname 'events.inc' -o -iname 'header.inc' \) -exec rm {} +
@@ -243,18 +266,18 @@ tidy: tidynonmodern tidymodern
 
 # Include translated Debug and nonmatching builds when cleaning from a release target.
 FIXED_BUILDS := $(addsuffix _fixed,$(filter %_debug,$(ALL_BUILDS)))
-CLEAN_BUILDS := $(sort $(ALL_BUILDS) $(FIXED_BUILDS) $(patsubst %_modern,%,$(BUILD_NAME)))
+CLEAN_BUILDS := $(sort $(ALL_BUILDS) $(FIXED_BUILDS) $(BUILD_NAME))
 CLEAN_BUILDS += $(addsuffix _nonmatching,$(ALL_BUILDS) $(FIXED_BUILDS))
 ALL_BUILDS_DIRS := $(CLEAN_BUILDS:%=$(BUILD_DIR)/%)
 MODERN_BUILDS_DIRS := $(CLEAN_BUILDS:%=$(BUILD_DIR)/%_modern)
 
 tidynonmodern:
-	$(RM) $(CLEAN_BUILDS:%=poke%{.gba,.elf,.map})
-	$(RM) -r $(ALL_BUILDS_DIRS)
+	rm -f $(CLEAN_BUILDS:%=poke%{.gba,.elf,.map})
+	rm -rf $(ALL_BUILDS_DIRS)
 
 tidymodern:
-	$(RM) $(CLEAN_BUILDS:%=poke%_modern{.gba,.elf,.map})
-	$(RM) -r $(MODERN_BUILDS_DIRS)
+	rm -f $(CLEAN_BUILDS:%=poke%_modern{.gba,.elf,.map})
+	rm -rf $(MODERN_BUILDS_DIRS)
 
 GFX_OPTS :=
 
@@ -264,6 +287,8 @@ include map_data_rules.mk
 include json_data_rules.mk
 include audio_rules.mk
 
+# NOTE: Tools must have been built prior (FIXME)
+# so you can't really call this rule directly
 generated: $(AUTO_GEN_TARGETS)
 	@: # Silence the "Nothing to be done for `generated'" message, which some people were confusing for an error.
 
@@ -298,15 +323,18 @@ endif
 # Dependency rules (for the *.c & *.s sources to .o files)
 # Have to be explicit or else missing files won't be reported.
 
+# As a side effect, they're evaluated immediately instead of when the rule is invoked.
+# It doesn't look like $(shell) can be deferred so there might not be a better way (Icedude_907: there is soon).
+
 $(C_BUILDDIR)/%.o: $(C_SUBDIR)/%.c
 ifneq ($(KEEP_TEMPS),1)
 	@echo "$(CC1) <flags> -o $@ $<"
-	@$(CPP) $(CPPFLAGS) $< | $(PREPROC) -i -g $(ASSETS_DIR_NAME) $< charmap.txt | $(CC1) $(CFLAGS) -o - - | cat - <(echo -e ".text\n\t.align\t2, 0") | $(AS) $(ASFLAGS) -W -o $@ -
+	@$(CPP) $(CPPFLAGS) $< | $(PREPROC) -i -g $(ASSETS_DIR_NAME) $< charmap.txt | $(CC1) $(CFLAGS) -o - - | cat - <(echo -e ".text\n\t.align\t2, 0") | $(AS) $(ASFLAGS) -o $@ -
 else
 	@$(CPP) $(CPPFLAGS) $< -o $(C_BUILDDIR)/$*.i
 	@$(PREPROC) -g $(ASSETS_DIR_NAME) $(C_BUILDDIR)/$*.i charmap.txt | $(CC1) $(CFLAGS) -o $(C_BUILDDIR)/$*.s
 	@echo -e ".text\n\t.align\t2, 0\n" >> $(C_BUILDDIR)/$*.s
-	$(AS) $(ASFLAGS) -W -o $@ $(C_BUILDDIR)/$*.s
+	$(AS) $(ASFLAGS) -o $@ $(C_BUILDDIR)/$*.s
 endif
 
 $(C_BUILDDIR)/%.d: $(C_SUBDIR)/%.c
