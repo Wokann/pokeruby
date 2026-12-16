@@ -613,21 +613,21 @@ static const u16 sCriticalHitChance[] = {16, 8, 4, 3, 2};
 
 static const u32 sStatusFlagsForMoveEffects[NUM_MOVE_EFFECTS] =
 {
-    [MOVE_EFFECT_SLEEP]            = STATUS1_SLEEP,
-    [MOVE_EFFECT_POISON]           = STATUS1_POISON,
-    [MOVE_EFFECT_BURN]             = STATUS1_BURN,
-    [MOVE_EFFECT_FREEZE]           = STATUS1_FREEZE,
-    [MOVE_EFFECT_PARALYSIS]        = STATUS1_PARALYSIS,
-    [MOVE_EFFECT_TOXIC]            = STATUS1_TOXIC_POISON,
-    [MOVE_EFFECT_CONFUSION]        = STATUS2_CONFUSION,
-    [MOVE_EFFECT_FLINCH]           = STATUS2_FLINCHED,
-    [MOVE_EFFECT_UPROAR]           = STATUS2_UPROAR,
-    [MOVE_EFFECT_CHARGING]         = STATUS2_MULTIPLETURNS,
-    [MOVE_EFFECT_WRAP]             = STATUS2_WRAPPED,
-    [MOVE_EFFECT_RECHARGE]         = STATUS2_RECHARGE,
-    [MOVE_EFFECT_PREVENT_ESCAPE]   = STATUS2_ESCAPE_PREVENTION,
-    [MOVE_EFFECT_NIGHTMARE]        = STATUS2_NIGHTMARE,
-    [MOVE_EFFECT_THRASH]           = STATUS2_LOCK_CONFUSE,
+    [MOVE_EFFECT_SLEEP]          = STATUS1_SLEEP,
+    [MOVE_EFFECT_POISON]         = STATUS1_POISON,
+    [MOVE_EFFECT_BURN]           = STATUS1_BURN,
+    [MOVE_EFFECT_FREEZE]         = STATUS1_FREEZE,
+    [MOVE_EFFECT_PARALYSIS]      = STATUS1_PARALYSIS,
+    [MOVE_EFFECT_TOXIC]          = STATUS1_TOXIC_POISON,
+    [MOVE_EFFECT_CONFUSION]      = STATUS2_CONFUSION,
+    [MOVE_EFFECT_FLINCH]         = STATUS2_FLINCHED,
+    [MOVE_EFFECT_UPROAR]         = STATUS2_UPROAR,
+    [MOVE_EFFECT_CHARGING]       = STATUS2_MULTIPLETURNS,
+    [MOVE_EFFECT_WRAP]           = STATUS2_WRAPPED,
+    [MOVE_EFFECT_RECHARGE]       = STATUS2_RECHARGE,
+    [MOVE_EFFECT_PREVENT_ESCAPE] = STATUS2_ESCAPE_PREVENTION,
+    [MOVE_EFFECT_NIGHTMARE]      = STATUS2_NIGHTMARE,
+    [MOVE_EFFECT_THRASH]         = STATUS2_LOCK_CONFUSE,
 };
 
 static const u8 *const sMoveEffectBS_Ptrs[] =
@@ -673,7 +673,7 @@ static const u8 *const sMoveEffectBS_Ptrs[] =
     [MOVE_EFFECT_RECOIL_33]        = BattleScript_MoveEffectRecoil,
 };
 
-const u8 sUnreferencedBitMask1[] = {0, 1, 3, 7, 0xF, 0x1F, 0x3F};
+static const u8 sUnreferencedBitMask1[] = {0, 1, 3, 7, 0xF, 0x1F, 0x3F};
 
 static const u8 sRubyLevelUpStatBoxStats[] =
 {
@@ -775,6 +775,7 @@ static const u8 sEnvironmentToType[] =
     [BATTLE_ENVIRONMENT_PLAIN]      = TYPE_NORMAL,
 };
 
+// - ITEM_ULTRA_BALL skips Master Ball and ITEM_NONE
 static const u8 sBallCatchBonuses[] =
 {
     [ITEM_ULTRA_BALL - ITEM_ULTRA_BALL]  = 20,
